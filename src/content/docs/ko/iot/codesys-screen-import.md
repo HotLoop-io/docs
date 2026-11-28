@@ -58,7 +58,7 @@ CODESYS 스타일의 텍스트 스타일, 글꼴, 색은 HotLoop의 것입니다
 
 ## 파일을 읽는 방식
 
-CODESYS는 기본 내보내기가 있고 XML이라는 것만 문서화하며, 그 안에 무엇이 있는지는 문서화하지 않습니다. 여기의 리더는 IDE 자체가 쓰는 내용을 따릅니다(CODESYS 3.5 SP22, Visualization 4.10). 모든 요소는 설정을 번호가 붙은 멤버 목록으로 저장하며, 번호는 요소 설명 안에서 멤버 경로의 CRC-32입니다. 예를 들어 `m_StaticPosition.iX`이며 IDE가 자기 옆에 설치합니다. IDE의 요소 트리는 모든 경로를 ID와 함께 나열하며(`ITypeNode.CompletePath`와 `CRCIdNumber`), Invisible 변수(`m_pStateVariables..State.bInvisible`, 2880254039)와 Toggle color 변수(`m_pColorVariables..ToggleColor`, 1999528970)의 ID는 거기서 가져온 것입니다. 앞의 ID는 CODESYS Refrigerator 예제가 그룹의 `NOT Glob_Var.DoorOpen`을 저장하는 ID입니다. 테스트에는 IDE 자체의 내보내기에서 읽은 값이 들어 있습니다. 변수를 가지고 있지만 읽지 못하는 설정은 위와 같이 보고되므로, 화면이 완전하지 않은데 완전한 것처럼 가져와지는 일은 없습니다.
+CODESYS는 기본 내보내기가 있고 XML이라는 것만 문서화하며, 그 안에 무엇이 있는지는 문서화하지 않습니다. 여기의 리더는 IDE 자체가 쓰는 내용을 따릅니다(CODESYS 3.5 SP22, Visualization 4.10). 모든 요소는 설정을 번호가 붙은 멤버 목록으로 저장하며, 번호는 요소 설명 안에서 멤버 경로의 CRC-32입니다. 예를 들어 `m_StaticPosition.iX`이며 IDE가 자기 옆에 설치합니다. IDE의 요소 트리는 모든 경로를 ID와 함께 나열하며(`ITypeNode.CompletePath`와 `CRCIdNumber`), Invisible 변수(`m_pStateVariables..State.bInvisible`, 2880254039)와 Toggle color 변수(`m_pColorVariables..ToggleColor`, 1999528970)의 ID는 거기서 가져온 것입니다. 앞의 ID는 CODESYS Refrigerator 예제가 그룹의 `NOT Glob_Var.DoorOpen`을 저장하는 ID입니다. 테스트에는 IDE 자체의 내보내기에서 읽은 값이 들어 있습니다. CODESYS 자체 Refrigerator 예제(IDE에서 내보낸 Live_Visu)는 27개 요소 중 23개가 배치된 채 가져와지며, 보고되는 4개는 문 변수가 그룹을 숨기는 다각형으로 배경 그림에 남습니다(가져오기에서 각각의 이유와 함께 알려 줍니다). 변수를 가지고 있지만 읽지 못하는 설정은 위와 같이 보고되므로, 화면이 완전하지 않은데 완전한 것처럼 가져와지는 일은 없습니다.
 
 ## 다음 단계
 

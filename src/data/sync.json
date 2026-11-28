@@ -2,20 +2,20 @@
   "repos": {
     "hotloop": {
       "slug": "HotLoop-io/hotloop",
-      "ref": "gsrc",
-      "sha": "9da83baed866bf7b77858a670013988f1167a45f",
+      "ref": "v4.24.4",
+      "sha": "885b3ffc834d7bde5b728fe955aa589c5d848064",
       "release": {
-        "tag": "v4.24.3",
-        "version": "4.24.3",
+        "tag": "v4.24.4",
+        "version": "4.24.4",
         "prerelease": false,
         "publishedAt": null,
-        "sha": "2b4c446ece12592ad6c19bf0fade0da9795d00c6"
+        "sha": "885b3ffc834d7bde5b728fe955aa589c5d848064"
       }
     },
     "flow": {
       "slug": "HotLoop-io/hotloop-flow",
-      "ref": "glass/rename",
-      "sha": "90e94a0125029495b4c200bb41d0fd70ee5580aa",
+      "ref": "f4fc0e0a",
+      "sha": "f4fc0e0ad20b851b9716ce86351995b9c2e72431",
       "release": {
         "tag": "v2.17.2",
         "version": "2.17.2",
@@ -99,7 +99,7 @@
       "group": "The base",
       "title": "Entities",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/ENTITIES.md",
       "release": false
@@ -231,7 +231,7 @@
       "group": "Screens and alerts",
       "title": "HotLoop Glass",
       "label": "Glass",
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/DASHBOARDS.md",
       "release": false
@@ -242,7 +242,7 @@
       "group": "Screens and alerts",
       "title": "Screen files",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/SCREEN-FILE.md",
       "release": false
@@ -253,7 +253,7 @@
       "group": "Screens and alerts",
       "title": "Import a CODESYS screen",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/CODESYS-SCREEN-IMPORT.md",
       "release": false
@@ -275,7 +275,7 @@
       "group": "Screens and alerts",
       "title": "MCP",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/MCP.md",
       "release": false
@@ -286,7 +286,7 @@
       "group": "Devices and data",
       "title": "Protocols and drivers",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/PROTOCOLS.md",
       "release": false
@@ -308,7 +308,7 @@
       "group": "Devices and data",
       "title": "MQTT discovery",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/DISCOVERY.md",
       "release": false
@@ -341,7 +341,7 @@
       "group": "Devices and data",
       "title": "Integrations",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/INTEGRATIONS.md",
       "release": false
@@ -363,7 +363,7 @@
       "group": "Operate",
       "title": "Authentication and users",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/AUTH.md",
       "release": false
@@ -396,7 +396,7 @@
       "group": "Operate",
       "title": "The HTTP API",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/API.md",
       "release": false
@@ -451,7 +451,7 @@
       "group": "Reference",
       "title": "Edge Relay reference",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/EDGE-RELAY.md",
       "release": false
@@ -495,7 +495,7 @@
       "group": "Lineup",
       "title": "HotLoop products: eight on five release lines",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/PRODUCTS.md",
       "release": false
@@ -506,7 +506,7 @@
       "group": "Lineup",
       "title": "HotLoop roadmap",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/ROADMAP.md",
       "release": false
@@ -550,7 +550,7 @@
       "group": "Start here",
       "title": "Bring your Node-RED flows",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -605,7 +605,7 @@
       "group": "Review and test",
       "title": "Every deploy is a record",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -638,7 +638,7 @@
       "group": "Nodes",
       "title": "The palette",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -715,7 +715,7 @@
       "group": "Nodes",
       "title": "Node-RED compatibility",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "docs/compatibility.md",
       "release": false
@@ -847,7 +847,7 @@
       "group": "Project",
       "title": "Flow roadmap",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "docs/ROADMAP.md",
       "release": false
@@ -1312,6 +1312,17 @@
       "status": "released",
       "repo": "hotloop",
       "source": "docs/releases/4.24.3.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-24-4",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.24.4 release notes",
+      "label": "4.24.4",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.24.4.md",
       "release": true
     },
     {

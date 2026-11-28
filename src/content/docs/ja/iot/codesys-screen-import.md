@@ -58,7 +58,7 @@ CODESYS スタイルのテキストスタイル、フォント、色は HotLoop 
 
 ## ファイルの読み方
 
-CODESYSは、ネイティブのエクスポートがありXMLであることは文書化していますが、その中身は文書化していません。ここのリーダーは、IDE自身が書き出す内容に従います（CODESYS 3.5 SP22、Visualization 4.10）。各要素は設定を番号付きメンバーのリストとして保存し、その番号は要素の記述内でのメンバーのパスのCRC-32です。たとえば`m_StaticPosition.iX`で、IDEが自分の隣にインストールします。IDE自身の要素ツリーは、すべてのパスをIDとともに一覧にしており（`ITypeNode.CompletePath`と`CRCIdNumber`）、Invisible変数（`m_pStateVariables..State.bInvisible`、2880254039）とToggle color変数（`m_pColorVariables..ToggleColor`、1999528970）のIDはそこから得たものです。前者は、CODESYSのRefrigeratorの例がグループの`NOT Glob_Var.DoorOpen`を保存するIDです。テストには、IDE自身のエクスポートから読んだ値が入っています。変数を持つのに読まれない設定は上記のように報告されるため、画面が完全でないのに完全なものとして取り込まれることはありません。
+CODESYSは、ネイティブのエクスポートがありXMLであることは文書化していますが、その中身は文書化していません。ここのリーダーは、IDE自身が書き出す内容に従います（CODESYS 3.5 SP22、Visualization 4.10）。各要素は設定を番号付きメンバーのリストとして保存し、その番号は要素の記述内でのメンバーのパスのCRC-32です。たとえば`m_StaticPosition.iX`で、IDEが自分の隣にインストールします。IDE自身の要素ツリーは、すべてのパスをIDとともに一覧にしており（`ITypeNode.CompletePath`と`CRCIdNumber`）、Invisible変数（`m_pStateVariables..State.bInvisible`、2880254039）とToggle color変数（`m_pColorVariables..ToggleColor`、1999528970）のIDはそこから得たものです。前者は、CODESYSのRefrigeratorの例がグループの`NOT Glob_Var.DoorOpen`を保存するIDです。テストには、IDE自身のエクスポートから読んだ値が入っています。CODESYS自身のRefrigeratorの例(IDEからエクスポートしたLive_Visu)は27個の要素のうち23個が配置された状態で取り込まれます。報告される4個は、ドアの変数がグループを隠しているポリゴンで、背景画像に残ります(取り込み時に、それぞれの理由とともに伝えます)。変数を持つのに読まれない設定は上記のように報告されるため、画面が完全でないのに完全なものとして取り込まれることはありません。
 
 ## 次のステップ
 

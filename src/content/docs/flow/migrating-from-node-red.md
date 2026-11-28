@@ -91,7 +91,7 @@ stated plainly so you can decide against it. Signed WASM plugins are Flow's
 answer for what you write yourself: see [Plugins without npm](/flow/plugins/).
 
 The community nodes a plant leans on are another matter. Flow runs the Node-RED
-Modbus, dashboard (drawn as HotLoop Glass), PostgreSQL and e-mail types natively, in Go, under
+Modbus, dashboard, PostgreSQL and e-mail types natively, in Go, under
 their own type names, so a flow that uses them loads and runs unchanged, and so
 do the `Buffer` and `setInterval` that the function nodes around them call. What
 runs, what differs and what was proven is docs/node-red-types.md.

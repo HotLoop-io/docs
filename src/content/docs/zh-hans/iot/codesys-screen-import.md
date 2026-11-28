@@ -58,7 +58,7 @@ CODESYS 样式的文字样式、字体和颜色是 HotLoop 的：画面跟随 Ho
 
 ## 它如何读取文件
 
-CODESYS 说明了原生导出存在并且是 XML，但没有说明其中有什么。这里的读取器遵循 IDE 自己写出的内容（CODESYS 3.5 SP22，Visualization 4.10）：每个元素把其设置存为带编号的成员列表，编号是该成员在元素描述中的路径的 CRC-32，例如 `m_StaticPosition.iX`，由 IDE 安装在自己旁边。IDE 自己的元素树列出了每条路径及其 id（`ITypeNode.CompletePath` 和 `CRCIdNumber`）；不可见变量（`m_pStateVariables..State.bInvisible`，2880254039）和切换颜色变量（`m_pColorVariables..ToggleColor`，1999528970）的 id 就来自那里，前者正是 CODESYS Refrigerator 示例用来存储其组的 `NOT Glob_Var.DoorOpen` 的 id。测试中包含从 IDE 自己的导出读取的值。带有变量但未被读取的设置会如上所述被报告，所以界面绝不会在不完整时被当作完整导入。
+CODESYS 说明了原生导出存在并且是 XML，但没有说明其中有什么。这里的读取器遵循 IDE 自己写出的内容（CODESYS 3.5 SP22，Visualization 4.10）：每个元素把其设置存为带编号的成员列表，编号是该成员在元素描述中的路径的 CRC-32，例如 `m_StaticPosition.iX`，由 IDE 安装在自己旁边。IDE 自己的元素树列出了每条路径及其 id（`ITypeNode.CompletePath` 和 `CRCIdNumber`）；不可见变量（`m_pStateVariables..State.bInvisible`，2880254039）和切换颜色变量（`m_pColorVariables..ToggleColor`，1999528970）的 id 就来自那里，前者正是 CODESYS Refrigerator 示例用来存储其组的 `NOT Glob_Var.DoorOpen` 的 id。测试中包含从 IDE 自己的导出读取的值。CODESYS 自带的 Refrigerator 示例（其 Live_Visu，从 IDE 导出）导入时 27 个元素中有 23 个被放置；报告的 4 个是其组被门变量隐藏的多边形，它们留在背景图片中（导入时会说明，每个都附带原因）。带有变量但未被读取的设置会如上所述被报告，所以界面绝不会在不完整时被当作完整导入。
 
 ## 下一步
 
