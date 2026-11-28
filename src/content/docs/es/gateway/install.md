@@ -108,7 +108,7 @@ Active el temporizador de Podman una vez por caja y el Gateway se actualiza solo
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-El contenedor de la base de datos no sigue `:stable`, a propósito, y una actualización que no puede arrancar se revierte. [La actualización automática de :stable](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer una reversión y cómo retener las actualizaciones hasta que usted lo diga. Estas son las unidades que se ejecutaron de verdad: sin root bajo systemd, incluida una actualización que migra, luego no puede arrancar y se revierte. Desde entonces también se ha ejecutado en hardware real (2026-11-17).
+El contenedor de la base de datos no sigue `:stable`, a propósito, y una actualización que no puede arrancar se revierte. [Actualizaciones seguras](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer una reversión y cómo retener las actualizaciones hasta que usted lo diga. Estas son las unidades que se ejecutaron de verdad: sin root bajo systemd, incluida una actualización que migra, luego no puede arrancar y se revierte. Desde entonces también se ha ejecutado en hardware real (2026-11-17).
 
 ## Después
 

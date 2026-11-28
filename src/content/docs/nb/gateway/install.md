@@ -108,7 +108,7 @@ Slå på Podmans timer én gang per boks, så oppdaterer Gateway seg selv:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Databasecontaineren følger ikke `:stable`, med vilje, og en oppdatering som ikke kan starte rulles tilbake. [Den automatiske :stable-oppdateringen](/nb/install/auto-update/) forteller hva en oppdatering gjør, hva en tilbakerulling ikke kan angre, og hvordan du holder oppdateringer tilbake til du sier fra. Dette er enhetene som faktisk ble kjørt: rootless under systemd, inkludert en oppdatering som migrerer, så ikke kan starte og rulles tilbake. Siden har de også kjørt på bar metall (2026-11-17).
+Databasecontaineren følger ikke `:stable`, med vilje, og en oppdatering som ikke kan starte rulles tilbake. [Trygge oppdateringer](/nb/install/auto-update/) forteller hva en oppdatering gjør, hva en tilbakerulling ikke kan angre, og hvordan du holder oppdateringer tilbake til du sier fra. Dette er enhetene som faktisk ble kjørt: rootless under systemd, inkludert en oppdatering som migrerer, så ikke kan starte og rulles tilbake. Siden har de også kjørt på bar metall (2026-11-17).
 
 ## Deretter
 

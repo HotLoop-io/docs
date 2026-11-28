@@ -104,7 +104,7 @@ La unidad sigue `:stable`, y Podman la actualiza cuando el temporizador está ac
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Una imagen nueva migra la base de datos al arrancar, y si no puede arrancar, Podman vuelve a poner la anterior. El contenedor de la base de datos no sigue `:stable`, a propósito. [La actualización automática de :stable](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer un retroceso y cómo retener las actualizaciones hasta que usted diga. Haga una copia de seguridad antes de activar las actualizaciones.
+Una imagen nueva migra la base de datos al arrancar, y si no puede arrancar, Podman vuelve a poner la anterior. El contenedor de la base de datos no sigue `:stable`, a propósito. [Actualizaciones seguras](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer un retroceso y cómo retener las actualizaciones hasta que usted diga. Haga una copia de seguridad antes de activar las actualizaciones.
 
 ## Pasar a un producto superior
 

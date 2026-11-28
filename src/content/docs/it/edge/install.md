@@ -96,7 +96,7 @@ L'unità segue `:stable`, e Podman la aggiorna quando il timer è attivo:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Una nuova immagine migra il database all'avvio, e se non riesce a partire, Podman rimette quella precedente. Il contenitore del database non segue `:stable`, di proposito. [L'aggiornamento automatico di :stable](/it/install/auto-update/) spiega che cosa fa un aggiornamento, che cosa un ritorno indietro non può annullare e come sospendere gli aggiornamenti finché non lo dite voi. Fate un backup prima di attivare gli aggiornamenti.
+Una nuova immagine migra il database all'avvio, e se non riesce a partire, Podman rimette quella precedente. Il contenitore del database non segue `:stable`, di proposito. [Aggiornamenti sicuri](/it/install/auto-update/) spiega che cosa fa un aggiornamento, che cosa un ritorno indietro non può annullare e come sospendere gli aggiornamenti finché non lo dite voi. Fate un backup prima di attivare gli aggiornamenti.
 
 ## Passare a un prodotto superiore
 

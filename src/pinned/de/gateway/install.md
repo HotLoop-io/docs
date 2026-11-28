@@ -106,7 +106,7 @@ Schalten Sie den Timer von Podman einmal pro Box ein, und das Gateway aktualisie
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Der Datenbank-Container folgt absichtlich nicht `:stable`, und ein Update, das nicht startet, wird zurückgerollt. [Das :stable-Auto-Update](/de/install/auto-update/) sagt, was ein Update tut, was ein Rollback nicht rückgängig machen kann und wie Sie Updates anhalten, bis Sie es sagen. Das sind die Units, die wirklich gelaufen sind: rootless unter systemd, auch ein Update, das migriert, dann nicht starten kann und zurückgerollt wird. Seitdem lief es auch auf Bare Metal (2026-11-17).
+Der Datenbank-Container folgt absichtlich nicht `:stable`, und ein Update, das nicht startet, wird zurückgerollt. [Sichere Updates](/de/install/auto-update/) sagt, was ein Update tut, was ein Rollback nicht rückgängig machen kann und wie Sie Updates anhalten, bis Sie es sagen. Das sind die Units, die wirklich gelaufen sind: rootless unter systemd, auch ein Update, das migriert, dann nicht starten kann und zurückgerollt wird. Seitdem lief es auch auf Bare Metal (2026-11-17).
 
 ## Danach
 

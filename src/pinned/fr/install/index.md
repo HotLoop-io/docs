@@ -13,7 +13,7 @@ Il y a deux façons d'exécuter un produit HotLoop pour de bon : Helm sur k3s o
 |---|---|---|
 | Un cluster k3s ou Kubernetes | Helm | [k3s et Helm](/fr/install/helm/) |
 | Un Pi, un NUC ou un petit PC industriel, sans cluster | Podman Quadlet | [Podman Quadlet](/fr/install/quadlet/) |
-| L'un ou l'autre, et vous voulez savoir comment se comportent les mises à jour | | [La mise à jour automatique de :stable](/fr/install/auto-update/) |
+| L'un ou l'autre, et vous voulez savoir comment se comportent les mises à jour | | [Mises à jour sûres](/fr/install/auto-update/) |
 
 ## Ce que vous pouvez installer aujourd'hui
 

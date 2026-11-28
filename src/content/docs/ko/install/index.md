@@ -15,7 +15,7 @@ HotLoop 제품을 제대로 운영하는 방법은 두 가지입니다. k3s 또�
 |---|---|---|
 | k3s 또는 Kubernetes 클러스터 | Helm | [k3s와 Helm](/ko/install/helm/) |
 | 클러스터 없는 Pi, NUC 또는 소형 산업용 PC | Podman Quadlet | [Podman Quadlet](/ko/install/quadlet/) |
-| 둘 중 어느 쪽이든, 업데이트가 어떻게 동작하는지 알고 싶을 때 | | [:stable 자동 업데이트](/ko/install/auto-update/) |
+| 둘 중 어느 쪽이든, 업데이트가 어떻게 동작하는지 알고 싶을 때 | | [안전한 업데이트](/ko/install/auto-update/) |
 
 ## 오늘 설치할 수 있는 것
 

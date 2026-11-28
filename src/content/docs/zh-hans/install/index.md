@@ -15,7 +15,7 @@ editUrl: false
 |---|---|---|
 | 一个 k3s 或 Kubernetes 集群 | Helm | [k3s 和 Helm](/zh-hans/install/helm/) |
 | 一块 Pi、一台 NUC 或一台小型工控机，没有集群 | Podman Quadlet | [Podman Quadlet](/zh-hans/install/quadlet/) |
-| 两者皆可，并且想了解更新的行为 | | [:stable 自动更新](/zh-hans/install/auto-update/) |
+| 两者皆可，并且想了解更新的行为 | | [安全更新](/zh-hans/install/auto-update/) |
 
 ## 今天可以安装的产品
 

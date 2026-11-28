@@ -108,7 +108,7 @@ curl -s localhost:8080/api/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-数据库容器有意不跟随 `:stable`，而且无法启动的更新会被回滚。[:stable 自动更新](/zh-hans/install/auto-update/)说明了一次更新做什么、回滚无法撤销什么，以及如何在你发话之前暂停更新。这些是真正运行过的单元：在 systemd 下以无 root 方式运行，包括一次先迁移、随后无法启动并被回滚的更新。此后它也已在裸机上运行过（2026-11-17）。
+数据库容器有意不跟随 `:stable`，而且无法启动的更新会被回滚。[安全更新](/zh-hans/install/auto-update/)说明了一次更新做什么、回滚无法撤销什么，以及如何在你发话之前暂停更新。这些是真正运行过的单元：在 systemd 下以无 root 方式运行，包括一次先迁移、随后无法启动并被回滚的更新。此后它也已在裸机上运行过（2026-11-17）。
 
 ## 接下来
 

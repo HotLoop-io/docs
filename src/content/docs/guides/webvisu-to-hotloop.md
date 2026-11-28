@@ -33,7 +33,7 @@ Nothing is saved until nothing is in the way. A button or a setpoint on a tag th
 
 ## What you get
 
-Readouts, labels, lamps, switches, buttons, meters, and the pipes and vessels behind them come across, with each element in its pixel place and the screen drawn as one scaled picture, so it holds its shape on a wall panel and on a phone. Invisible and toggle color variables become rules on the symbols. [Import a CODESYS screen](/iot/codesys-screen-import/) has the full table and the list of what does not come across, said one line each in the import and never dropped quietly.
+Readouts, labels, lamps, switches, buttons, meters, and the pipes and vessels behind them come across, with each element in its pixel place and the screen drawn as one scaled picture, so it holds its shape on a wall panel and on a phone. Invisible and toggle color variables become rules on the symbols. [CODESYS screen import](/iot/codesys-screen-import/) has the full table and the list of what does not come across, said one line each in the import and never dropped quietly.
 
 ## Then
 

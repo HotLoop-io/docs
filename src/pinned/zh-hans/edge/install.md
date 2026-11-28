@@ -94,7 +94,7 @@ curl -s localhost:8080/api/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-新镜像在启动时迁移数据库，如果无法启动，Podman 会换回前一个镜像。数据库容器有意不跟随 `:stable`。更新做什么、回滚无法撤销什么，以及如何暂停更新直到你说可以，见 [:stable 自动更新](/zh-hans/install/auto-update/)。启用更新之前先做一次备份。
+新镜像在启动时迁移数据库，如果无法启动，Podman 会换回前一个镜像。数据库容器有意不跟随 `:stable`。更新做什么、回滚无法撤销什么，以及如何暂停更新直到你说可以，见 [安全更新](/zh-hans/install/auto-update/)。启用更新之前先做一次备份。
 
 ## 升级到更大的产品
 

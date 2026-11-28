@@ -13,7 +13,7 @@ HotLoop उत्पाद को असल में चलाने के द
 |---|---|---|
 | k3s या Kubernetes क्लस्टर | Helm | [k3s और Helm](/hi/install/helm/) |
 | Pi, NUC या छोटा औद्योगिक PC, बिना क्लस्टर के | Podman Quadlet | [Podman Quadlet](/hi/install/quadlet/) |
-| दोनों में से कोई, और आप जानना चाहते हैं कि अपडेट कैसे व्यवहार करते हैं | | [:stable का स्वचालित अपडेट](/hi/install/auto-update/) |
+| दोनों में से कोई, और आप जानना चाहते हैं कि अपडेट कैसे व्यवहार करते हैं | | [सुरक्षित अपडेट](/hi/install/auto-update/) |
 
 ## आज आप क्या इंस्टॉल कर सकते हैं
 

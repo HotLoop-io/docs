@@ -15,7 +15,7 @@ There are two ways to run a HotLoop product for real: Helm on k3s or any Kuberne
 |---|---|---|
 | A k3s or Kubernetes cluster | Helm | [k3s and Helm](/install/helm/) |
 | A Pi, a NUC or a small industrial PC, no cluster | Podman Quadlet | [Podman Quadlet](/install/quadlet/) |
-| Either, and you want to know how updates behave | | [The :stable auto-update](/install/auto-update/) |
+| Either, and you want to know how updates behave | | [Safe updates](/install/auto-update/) |
 
 ## What you can install today
 

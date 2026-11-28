@@ -104,7 +104,7 @@ Unit theo dõi `:stable`, và Podman cập nhật nó khi bộ hẹn giờ bật
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Image mới sẽ chuyển đổi cơ sở dữ liệu khi lên, và nếu không khởi động được, Podman đặt lại image trước đó. Container cơ sở dữ liệu không theo `:stable`, có chủ ý. [Tự động cập nhật :stable](/vi/install/auto-update/) nói một bản cập nhật làm gì, việc quay lui không hoàn tác được gì, và cách giữ các bản cập nhật lại cho đến khi bạn cho phép. Hãy sao lưu trước khi bật cập nhật.
+Image mới sẽ chuyển đổi cơ sở dữ liệu khi lên, và nếu không khởi động được, Podman đặt lại image trước đó. Container cơ sở dữ liệu không theo `:stable`, có chủ ý. [Cập nhật an toàn](/vi/install/auto-update/) nói một bản cập nhật làm gì, việc quay lui không hoàn tác được gì, và cách giữ các bản cập nhật lại cho đến khi bạn cho phép. Hãy sao lưu trước khi bật cập nhật.
 
 ## Nâng lên sản phẩm lớn hơn
 

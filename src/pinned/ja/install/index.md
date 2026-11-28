@@ -13,7 +13,7 @@ HotLoop 製品を本番で動かす方法は 2 つです。k3s など任意の K
 |---|---|---|
 | k3s または Kubernetes クラスター | Helm | [k3s と Helm](/ja/install/helm/) |
 | クラスターのない Pi、NUC、または小型の産業用 PC | Podman Quadlet | [Podman Quadlet](/ja/install/quadlet/) |
-| どちらでも、アップデートの挙動を知りたい場合 | | [:stable の自動アップデート](/ja/install/auto-update/) |
+| どちらでも、アップデートの挙動を知りたい場合 | | [安全なアップデート](/ja/install/auto-update/) |
 
 ## 今日インストールできるもの
 
