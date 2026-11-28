@@ -14,14 +14,14 @@
     },
     "flow": {
       "slug": "HotLoop-io/hotloop-flow",
-      "ref": "origin/glass/rename",
-      "sha": "1b823ac336e734dfc922b19540100ca9372d8bed",
+      "ref": "v2.18.0",
+      "sha": "31987a7ca800454673b4b5252a997a2b41b94aa9",
       "release": {
-        "tag": "v2.17.2",
-        "version": "2.17.2",
+        "tag": "v2.18.0",
+        "version": "2.18.0",
         "prerelease": false,
         "publishedAt": null,
-        "sha": "f4fc0e0ad20b851b9716ce86351995b9c2e72431"
+        "sha": "725b4c44895f4af4ef205223ccf493b5ddbc8dfa"
       }
     },
     "cascade": {
@@ -550,7 +550,7 @@
       "group": "Start here",
       "title": "Bring your Node-RED flows",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -605,7 +605,7 @@
       "group": "Review and test",
       "title": "Every deploy is a record",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -638,7 +638,7 @@
       "group": "Nodes",
       "title": "The palette",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -715,7 +715,7 @@
       "group": "Nodes",
       "title": "Node-RED compatibility",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "docs/compatibility.md",
       "release": false
@@ -847,7 +847,7 @@
       "group": "Project",
       "title": "Flow roadmap",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "docs/ROADMAP.md",
       "release": false
@@ -1598,6 +1598,17 @@
       "status": "released",
       "repo": "flow",
       "source": "docs/releases/2.17.2.md",
+      "release": true
+    },
+    {
+      "slug": "releases/flow-2-18-0",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.18.0 release notes",
+      "label": "2.18.0",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.18.0.md",
       "release": true
     },
     {
