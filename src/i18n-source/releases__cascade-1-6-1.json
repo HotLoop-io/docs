@@ -1,0 +1,34 @@
+{
+  "page": "releases/cascade-1-6-1",
+  "english": "src/content/docs/releases/cascade-1-6-1.md",
+  "langs": {
+    "es": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "fr": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "it": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "de": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "nb": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "bg": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "el": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "ko": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "ja": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "vi": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "hi": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "zh-hans": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"],
+    "ar": ["28bb22a3fe03","d98f38049572","e310aa20842a","b4bdc62f88de","f7274810f5b8","ca3636b519a1","6783ffae7c8f"]
+  },
+  "versions": {
+    "es": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "fr": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "it": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "de": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "nb": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "bg": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "el": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "ko": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "ja": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "vi": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "hi": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "zh-hans": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"},
+    "ar": {"hotloop":"4.24.4","flow":"2.18.0","cascade":"1.6.1"}
+  }
+}

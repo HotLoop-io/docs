@@ -65,7 +65,7 @@ Hecho. Los workflows de un proyecto viven en un repositorio Git, un archivo cada
 
 ## Escala
 
-Construido de esta fase: el rol de webhook (su propio Deployment en la variante dividida del chart), un límite de concurrencia por flujo de trabajo y varios mains contra una misma base de datos. Lo que no hemos hecho es la prueba que fijamos para esta fase: matar un main durante una programación de nivel de minuto y no encontrar ninguna ejecución duplicada ni perdida en una hora.
+Construido de esta fase: el rol de webhook (su propio Deployment en la variante dividida del chart), un límite de concurrencia por flujo de trabajo y varios mains contra una misma base de datos. La prueba que fijamos para esta fase pasó el 2026-11-23: dos main sobre una base de datos, uno de ellos terminado siete veces en el límite de un intervalo durante una programación de 60 minutos de una ejecución por minuto, y 62 ejecuciones en 62 intervalos, ninguna perdida y ninguna duplicada.
 
 ## Conectores
 

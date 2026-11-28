@@ -26,14 +26,14 @@
     },
     "cascade": {
       "slug": "HotLoop-io/hotloop-cascade",
-      "ref": "beb5fb76",
-      "sha": "beb5fb766bd91c3d5d602fa4e54c4f5f7ff76925",
+      "ref": "v1.6.1",
+      "sha": "28d1ad25f4de14bc24c81365679966529b0c45ba",
       "release": {
-        "tag": "v1.6.0",
-        "version": "1.6.0",
+        "tag": "v1.6.1",
+        "version": "1.6.1",
         "prerelease": false,
         "publishedAt": null,
-        "sha": "beb5fb766bd91c3d5d602fa4e54c4f5f7ff76925"
+        "sha": "45b72bf982a5f99160582cfa44e78c032f9a27d1"
       }
     }
   },
@@ -1928,6 +1928,17 @@
       "status": "released",
       "repo": "cascade",
       "source": "docs/release-notes/1.6.0.md",
+      "release": true
+    },
+    {
+      "slug": "releases/cascade-1-6-1",
+      "product": "releases",
+      "group": "HotLoop Cascade",
+      "title": "HotLoop Cascade 1.6.1 release notes",
+      "label": "1.6.1",
+      "status": "released",
+      "repo": "cascade",
+      "source": "docs/release-notes/1.6.1.md",
       "release": true
     }
   ],
