@@ -103,7 +103,7 @@ These terms apply to everyone who downloads, installs or uses HotLoop. They expl
 
 ## 10. Support
 
-10.1 Community support is on GitHub Discussions, at our discretion and without any promise of response time. Support is provided by EmberNet, HotLoop's Gold Licensee: write to info@hotloop.ai.
+10.1 Community support is on GitHub Discussions, at our discretion and without any promise of response time. Support, SLAs and warranties are provided by Fireball, HotLoop's commercial partner. EmberNet, HotLoop's Gold Licensee, packages and deploys HotLoop from the App Store. Write to info@hotloop.ai.
 
 10.2 Paid support, service levels and rollouts, if you want them, come from a systems integrator you hire, not from these terms.
 
