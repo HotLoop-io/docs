@@ -15,7 +15,7 @@ Ein HotLoop-Produkt läuft auf zwei Arten richtig: mit Helm auf k3s oder jedem K
 |---|---|---|
 | Einen k3s- oder Kubernetes-Cluster | Helm | [k3s und Helm](/de/install/helm/) |
 | Einen Pi, einen NUC oder einen kleinen Industrie-PC, ohne Cluster | Podman Quadlet | [Podman Quadlet](/de/install/quadlet/) |
-| Beides, und Sie wollen wissen, wie sich Updates verhalten | | [Das automatische Update von :stable](/de/install/auto-update/) |
+| Beides, und Sie wollen wissen, wie sich Updates verhalten | | [Sichere Updates](/de/install/auto-update/) |
 
 ## Was Sie heute installieren können
 

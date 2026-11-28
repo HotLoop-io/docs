@@ -1,5 +1,5 @@
 ---
-title: "Publication Sparkplug et store-and-forward"
+title: "Publication Sparkplug et stockage-retransmission"
 description: "Publiez tout ce qu'un équipement lit vers un Gateway central en nœud Sparkplug B, mettez en tampon sur disque si la liaison tombe, puis rejouez dans l'ordre."
 ---
 

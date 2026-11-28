@@ -102,7 +102,7 @@ Enheten følger `:stable`, og Podman flytter den når tidsuret er på:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Et nytt image migrerer databasen på vei opp, og hvis det ikke kan starte, setter Podman det forrige tilbake. Databasecontaineren følger bevisst ikke `:stable`. [Den automatiske oppdateringen av :stable](/nb/install/auto-update/) forklarer hva en oppdatering gjør, hva en tilbakerulling ikke kan angre, og hvordan du holder oppdateringer tilbake til du sier fra. Ta en sikkerhetskopi før du slår på oppdateringer.
+Et nytt image migrerer databasen på vei opp, og hvis det ikke kan starte, setter Podman det forrige tilbake. Databasecontaineren følger bevisst ikke `:stable`. [Trygge oppdateringer](/nb/install/auto-update/) forklarer hva en oppdatering gjør, hva en tilbakerulling ikke kan angre, og hvordan du holder oppdateringer tilbake til du sier fra. Ta en sikkerhetskopi før du slår på oppdateringer.
 
 ## Gå opp til et større produkt
 

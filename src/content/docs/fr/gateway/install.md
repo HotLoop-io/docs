@@ -108,7 +108,7 @@ Activez le minuteur de Podman une fois par boîtier et le Gateway se met à jour
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Le conteneur de la base ne suit pas `:stable`, c'est voulu, et une mise à jour qui ne peut pas démarrer est annulée. [La mise à jour automatique de :stable](/fr/install/auto-update/) dit ce que fait une mise à jour, ce qu'un retour arrière ne peut pas défaire et comment suspendre les mises à jour jusqu'à ce que vous le disiez. Ce sont les unités qui ont réellement tourné : sans root sous systemd, y compris une mise à jour qui migre, puis ne peut pas démarrer et est annulée. Elles ont depuis tourné sur du matériel réel (2026-11-17).
+Le conteneur de la base ne suit pas `:stable`, c'est voulu, et une mise à jour qui ne peut pas démarrer est annulée. [Mises à jour sûres](/fr/install/auto-update/) dit ce que fait une mise à jour, ce qu'un retour arrière ne peut pas défaire et comment suspendre les mises à jour jusqu'à ce que vous le disiez. Ce sont les unités qui ont réellement tourné : sans root sous systemd, y compris une mise à jour qui migre, puis ne peut pas démarrer et est annulée. Elles ont depuis tourné sur du matériel réel (2026-11-17).
 
 ## Ensuite
 

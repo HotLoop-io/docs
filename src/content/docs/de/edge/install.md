@@ -96,7 +96,7 @@ Die Unit folgt `:stable`, und Podman zieht sie nach, sobald der Timer an ist:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Ein neues Image migriert beim Hochfahren die Datenbank, und wenn es nicht starten kann, setzt Podman das vorherige zurück. Der Datenbank-Container folgt `:stable` absichtlich nicht. [Das automatische Update von :stable](/de/install/auto-update/) sagt, was ein Update tut, was ein Rollback nicht rückgängig machen kann und wie Sie Updates anhalten, bis Sie es sagen. Machen Sie eine Sicherung, bevor Sie Updates einschalten.
+Ein neues Image migriert beim Hochfahren die Datenbank, und wenn es nicht starten kann, setzt Podman das vorherige zurück. Der Datenbank-Container folgt `:stable` absichtlich nicht. [Sichere Updates](/de/install/auto-update/) sagt, was ein Update tut, was ein Rollback nicht rückgängig machen kann und wie Sie Updates anhalten, bis Sie es sagen. Machen Sie eine Sicherung, bevor Sie Updates einschalten.
 
 ## Auf ein größeres Produkt wechseln
 

@@ -96,7 +96,7 @@ L'unité suit `:stable`, et Podman la met à jour une fois la minuterie activée
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Une nouvelle image migre la base de données au démarrage, et si elle ne peut pas démarrer, Podman remet la précédente. Le conteneur de la base ne suit pas `:stable`, c'est voulu. [La mise à jour automatique de :stable](/fr/install/auto-update/) dit ce que fait une mise à jour, ce qu'un retour arrière ne peut pas défaire et comment suspendre les mises à jour jusqu'à votre feu vert. Faites une sauvegarde avant d'activer les mises à jour.
+Une nouvelle image migre la base de données au démarrage, et si elle ne peut pas démarrer, Podman remet la précédente. Le conteneur de la base ne suit pas `:stable`, c'est voulu. [Mises à jour sûres](/fr/install/auto-update/) dit ce que fait une mise à jour, ce qu'un retour arrière ne peut pas défaire et comment suspendre les mises à jour jusqu'à votre feu vert. Faites une sauvegarde avant d'activer les mises à jour.
 
 ## Passer à un produit supérieur
 

@@ -13,7 +13,7 @@ Det er to måter å kjøre et HotLoop-produkt på for alvor: Helm på k3s eller 
 |---|---|---|
 | En k3s- eller Kubernetes-klynge | Helm | [k3s og Helm](/nb/install/helm/) |
 | En Pi, en NUC eller en liten industri-PC, uten klynge | Podman Quadlet | [Podman Quadlet](/nb/install/quadlet/) |
-| Begge deler, og du vil vite hvordan oppdateringer oppfører seg | | [Den automatiske oppdateringen av :stable](/nb/install/auto-update/) |
+| Begge deler, og du vil vite hvordan oppdateringer oppfører seg | | [Trygge oppdateringer](/nb/install/auto-update/) |
 
 ## Hva du kan installere i dag
 

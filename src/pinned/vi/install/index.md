@@ -13,7 +13,7 @@ Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s
 |---|---|---|
 | Một cụm k3s hoặc Kubernetes | Helm | [k3s và Helm](/vi/install/helm/) |
 | Một Pi, một NUC hoặc một máy tính công nghiệp nhỏ, không có cụm | Podman Quadlet | [Podman Quadlet](/vi/install/quadlet/) |
-| Cái nào cũng được, và bạn muốn biết các bản cập nhật hoạt động ra sao | | [Tự động cập nhật của :stable](/vi/install/auto-update/) |
+| Cái nào cũng được, và bạn muốn biết các bản cập nhật hoạt động ra sao | | [Cập nhật an toàn](/vi/install/auto-update/) |
 
 ## Những gì bạn cài được hôm nay
 

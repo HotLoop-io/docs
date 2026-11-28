@@ -1,5 +1,5 @@
 ---
-title: "Sparkplug 発行と蓄積転送"
+title: "Sparkplug パブリッシュとストアアンドフォワード"
 description: "機器が読み取ったすべてを Sparkplug B エッジノードとして中央の Gateway に発行し、回線が切れたらディスクに貯めて、順番どおりに再送します。"
 ---
 

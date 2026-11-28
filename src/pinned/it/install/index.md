@@ -13,7 +13,7 @@ Ci sono due modi per far girare davvero un prodotto HotLoop: Helm su k3s o su qu
 |---|---|---|
 | Un cluster k3s o Kubernetes | Helm | [k3s e Helm](/it/install/helm/) |
 | Un Pi, un NUC o un piccolo PC industriale, senza cluster | Podman Quadlet | [Podman Quadlet](/it/install/quadlet/) |
-| L'uno o l'altro, e vuoi sapere come si comportano gli aggiornamenti | | [L'aggiornamento automatico di :stable](/it/install/auto-update/) |
+| L'uno o l'altro, e vuoi sapere come si comportano gli aggiornamenti | | [Aggiornamenti sicuri](/it/install/auto-update/) |
 
 ## Cosa puoi installare oggi
 

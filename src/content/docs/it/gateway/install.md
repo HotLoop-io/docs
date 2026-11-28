@@ -108,7 +108,7 @@ Attivate il timer di Podman una volta per macchina e il Gateway si aggiorna da s
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Il container del database non segue `:stable`, di proposito, e un aggiornamento che non riesce ad avviarsi viene annullato. [L'aggiornamento automatico di :stable](/it/install/auto-update/) dice cosa fa un aggiornamento, cosa un rollback non può annullare e come sospendere gli aggiornamenti finché non lo dite voi. Queste sono le unit che sono state eseguite davvero: senza root sotto systemd, compreso un aggiornamento che migra, poi non riesce ad avviarsi e viene annullato. Da allora è stato eseguito anche su hardware reale (2026-11-17).
+Il container del database non segue `:stable`, di proposito, e un aggiornamento che non riesce ad avviarsi viene annullato. [Aggiornamenti sicuri](/it/install/auto-update/) dice cosa fa un aggiornamento, cosa un rollback non può annullare e come sospendere gli aggiornamenti finché non lo dite voi. Queste sono le unit che sono state eseguite davvero: senza root sotto systemd, compreso un aggiornamento che migra, poi non riesce ad avviarsi e viene annullato. Da allora è stato eseguito anche su hardware reale (2026-11-17).
 
 ## Poi
 

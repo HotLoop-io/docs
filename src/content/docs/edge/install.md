@@ -96,7 +96,7 @@ The unit follows `:stable`, and Podman moves it once the timer is on:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-A new image migrates the database on its way up, and if it can't start, Podman puts the previous one back. The database container does not follow `:stable`, on purpose. [The :stable auto-update](/install/auto-update/) says what an update does, what a rollback cannot undo, and how to hold updates until you say. Take a backup before you turn updates on.
+A new image migrates the database on its way up, and if it can't start, Podman puts the previous one back. The database container does not follow `:stable`, on purpose. [Safe updates](/install/auto-update/) says what an update does, what a rollback cannot undo, and how to hold updates until you say. Take a backup before you turn updates on.
 
 ## Moving up a product
 

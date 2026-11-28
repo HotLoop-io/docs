@@ -13,7 +13,7 @@ sidebar:
 |---|---|---|
 | Ένα cluster k3s ή Kubernetes | Helm | [k3s και Helm](/el/install/helm/) |
 | Ένα Pi, ένα NUC ή έναν μικρό βιομηχανικό υπολογιστή, χωρίς cluster | Podman Quadlet | [Podman Quadlet](/el/install/quadlet/) |
-| Όποιο από τα δύο, και θέλετε να ξέρετε πώς συμπεριφέρονται οι ενημερώσεις | | [Η αυτόματη ενημέρωση του :stable](/el/install/auto-update/) |
+| Όποιο από τα δύο, και θέλετε να ξέρετε πώς συμπεριφέρονται οι ενημερώσεις | | [Ασφαλείς ενημερώσεις](/el/install/auto-update/) |
 
 ## Τι μπορείτε να εγκαταστήσετε σήμερα
 

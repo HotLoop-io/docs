@@ -15,7 +15,7 @@ editUrl: false
 |---|---|---|
 | عنقود k3s أو Kubernetes | Helm | [k3s وHelm](/ar/install/helm/) |
 | جهاز Pi أو NUC أو حاسوب صناعي صغير، بلا عنقود | Podman Quadlet | [Podman Quadlet](/ar/install/quadlet/) |
-| أيًّا منهما، وتريد معرفة كيف تتصرف التحديثات | | [التحديث التلقائي لـ :stable](/ar/install/auto-update/) |
+| أيًّا منهما، وتريد معرفة كيف تتصرف التحديثات | | [تحديثات آمنة](/ar/install/auto-update/) |
 
 ## ما يمكنك تثبيته اليوم
 

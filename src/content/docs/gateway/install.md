@@ -108,7 +108,7 @@ Turn Podman's timer on once per box and the Gateway updates itself:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-The database container does not follow `:stable`, on purpose, and an update that can't start is rolled back. [The :stable auto-update](/install/auto-update/) says what an update does, what a rollback cannot undo, and how to hold updates until you say. These are the units that were run for real: rootless under systemd, including an update that migrates and then can't start and gets rolled back. It has since been run on bare metal (2026-11-17).
+The database container does not follow `:stable`, on purpose, and an update that can't start is rolled back. [Safe updates](/install/auto-update/) says what an update does, what a rollback cannot undo, and how to hold updates until you say. These are the units that were run for real: rootless under systemd, including an update that migrates and then can't start and gets rolled back. It has since been run on bare metal (2026-11-17).
 
 ## Then
 

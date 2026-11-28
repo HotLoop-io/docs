@@ -106,7 +106,7 @@ Bật timer của Podman một lần cho mỗi hộp và Gateway tự cập nh�
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Container cơ sở dữ liệu không theo `:stable`, và đó là chủ ý, còn một bản cập nhật không khởi động được sẽ bị hoàn lại. [Cập nhật tự động :stable](/vi/install/auto-update/) nói bản cập nhật làm gì, việc hoàn lại không thể xóa điều gì và cách giữ các bản cập nhật cho đến khi bạn nói. Đây là các unit đã thực sự được chạy: không cần root dưới systemd, kể cả một bản cập nhật có di chuyển dữ liệu, sau đó không khởi động được và bị hoàn lại. Từ đó nó cũng đã chạy trên phần cứng thật (2026-11-17).
+Container cơ sở dữ liệu không theo `:stable`, và đó là chủ ý, còn một bản cập nhật không khởi động được sẽ bị hoàn lại. [Cập nhật an toàn](/vi/install/auto-update/) nói bản cập nhật làm gì, việc hoàn lại không thể xóa điều gì và cách giữ các bản cập nhật cho đến khi bạn nói. Đây là các unit đã thực sự được chạy: không cần root dưới systemd, kể cả một bản cập nhật có di chuyển dữ liệu, sau đó không khởi động được và bị hoàn lại. Từ đó nó cũng đã chạy trên phần cứng thật (2026-11-17).
 
 ## Sau đó
 
