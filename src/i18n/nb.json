@@ -65,6 +65,7 @@
   "s.included": "Inkludert fra {product}",
   "s.releaseNotes": "Utgivelsesnotater",
   "s.allReleases": "Alle utgivelser",
+  "s.coreReleaseNotes": "Utgivelsesnotater (HotLoop core)",
   "s.roadmap": "Veikart for HotLoop",
   "s.business": "Bruke HotLoop i en bedrift",
   "s.license": "Lisens",

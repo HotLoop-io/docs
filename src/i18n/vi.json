@@ -65,6 +65,7 @@
   "s.included": "Có sẵn từ {product}",
   "s.releaseNotes": "Ghi chú phát hành",
   "s.allReleases": "Mọi bản phát hành",
+  "s.coreReleaseNotes": "Ghi chú phát hành (HotLoop core)",
   "s.roadmap": "Lộ trình HotLoop",
   "s.business": "Dùng HotLoop trong doanh nghiệp",
   "s.license": "Giấy phép",

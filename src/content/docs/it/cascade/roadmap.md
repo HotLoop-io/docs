@@ -65,7 +65,7 @@ Fatto. I workflow di un progetto vivono in un repository Git, un file ciascuno, 
 
 ## Scala
 
-Costruito di questa fase: il ruolo webhook (un proprio Deployment nella forma divisa del chart), un limite di concorrenza per flusso di lavoro e molti main su un solo database. Quello che non abbiamo fatto è il test fissato per questa fase: uccidere un main durante una pianificazione al minuto e non trovare nessuna esecuzione duplicata né mancata nell'arco di un'ora.
+Costruito di questa fase: il ruolo webhook (un proprio Deployment nella forma divisa del chart), un limite di concorrenza per flusso di lavoro e molti main su un solo database. Il test fissato per questa fase è stato superato il 2026-11-23: due main su un database, uno dei quali ucciso sette volte al confine di uno slot durante una pianificazione di 60 minuti a un'esecuzione al minuto, e 62 esecuzioni in 62 slot, nessuna mancata e nessuna duplicata.
 
 ## Connettori
 

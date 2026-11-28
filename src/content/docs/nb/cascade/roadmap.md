@@ -65,7 +65,7 @@ Ferdig. Et prosjekts arbeidsflyter bor i et Git-depot, én fil hver, oppkalt ett
 
 ## Skala
 
-Bygget fra denne fasen: webhook-rollen (en egen Deployment i den delte formen av chartet), en samtidighetsgrense per arbeidsflyt og mange mains mot én database. Det vi ikke har gjort, er testen vi satte for denne fasen: å drepe en main under en tidsplan på minuttnivå og ikke finne noen duplikat eller manglende kjøring over en time.
+Bygget fra denne fasen: webhook-rollen (en egen Deployment i den delte formen av chartet), en samtidighetsgrense per arbeidsflyt og mange mains mot én database. Testen vi satte for denne fasen ble bestått 2026-11-23: to mains mot én database, den ene drept sju ganger ved en tidsluke-grense gjennom en tidsplan på 60 minutter med ett kjøring i minuttet, og 62 kjøringer i 62 tidsluker, ingen manglet og ingen ble duplisert.
 
 ## Kontakter
 

@@ -10,6 +10,8 @@ const ws = (s) => new RegExp(s.trim().split(/\s+/).map((w) => w.replace(/[.*+?^$
 
 // Every page. These never have to match.
 export const GLOBAL = [
+  // Cascade's roadmap source still says the minute-level kill test is not done. It passed on 2026-11-23: a 60 minute schedule of one run a minute, two mains on one database, seven kills, 62 runs in 62 slots, none missed and none duplicated.
+  { sub: [/What we have not done is the test we set for this phase, killing a main\s+during a minute-level schedule and finding no duplicate and no missed run over an\s+hour\./, "The test we set for this phase passed on 2026-11-23: two mains on one database, one of them killed seven times at a slot boundary across a 60 minute schedule of one run a minute, and 62 runs in 62 slots, none missed and none duplicated."], only: /^cascade\/roadmap$/ },
   // The Dashboards page is HotLoop Glass now. A release note written before that keeps the word it was written with, so a link label the sync takes from the page's title goes back (Patrick 2026-11-28: past release notes stay as written).
   { sub: [/\[HotLoop Glass\]\(\/iot\/dashboards\//g, '[Dashboards](/iot/dashboards/'], only: /^releases\/hotloop-(?:[0-3]|4-(?:\d|1\d|2[0-3])|4-24-[0-3])(?:-|$)/ },
   // Cascade's own docs name one another by file. On this site each is a page, and the sentence that only points at a file goes.

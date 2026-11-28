@@ -65,7 +65,7 @@ Và các màn hình mà trình soạn thảo còn thiếu: Thông tin đăng nh�
 
 ## Quy mô
 
-Đã xây dựng từ giai đoạn này: vai trò webhook (Deployment riêng trong dạng tách rời của chart), giới hạn đồng thời cho từng quy trình, và nhiều main chạy trên một cơ sở dữ liệu. Điều chúng tôi chưa làm là bài kiểm thử đặt ra cho giai đoạn này: tắt một main trong lúc có lịch chạy theo phút và không thấy lần chạy trùng hay lần chạy bị bỏ sót nào trong một giờ.
+Đã xây dựng từ giai đoạn này: vai trò webhook (Deployment riêng trong dạng tách rời của chart), giới hạn đồng thời cho từng quy trình, và nhiều main chạy trên một cơ sở dữ liệu. Bài kiểm thử đặt ra cho giai đoạn này đã đạt vào 2026-11-23: hai main trên một cơ sở dữ liệu, một trong hai bị tắt bảy lần ở ranh giới khe giờ trong lịch 60 phút chạy mỗi phút một lần, và 62 lần chạy trong 62 khe, không lần nào bị bỏ sót và không lần nào chạy trùng.
 
 ## Trình kết nối
 

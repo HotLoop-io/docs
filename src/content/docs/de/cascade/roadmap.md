@@ -65,7 +65,7 @@ Fertig. Die Workflows eines Projekts liegen in einem Git-Repository, je eine Dat
 
 ## Skalierung
 
-Aus dieser Phase gebaut: die Webhook-Rolle (ein eigenes Deployment in der geteilten Form des Charts), ein Parallelitätslimit pro Workflow und viele Mains gegen eine Datenbank. Was wir nicht gemacht haben, ist der Test, den wir für diese Phase gesetzt haben: einen Main während eines minutengenauen Zeitplans beenden und über eine Stunde keine doppelte und keine verpasste Ausführung finden.
+Aus dieser Phase gebaut: die Webhook-Rolle (ein eigenes Deployment in der geteilten Form des Charts), ein Parallelitätslimit pro Workflow und viele Mains gegen eine Datenbank. Was wir nicht gemacht haben, ist der Test, den wir für diese Phase gesetzt haben: Der Test, den wir für diese Phase gesetzt haben, wurde am 2026-11-23 bestanden: zwei Mains auf einer Datenbank, einer davon siebenmal an einer Slot-Grenze beendet, über einen 60-Minuten-Zeitplan mit einer Ausführung pro Minute, und 62 Ausführungen in 62 Slots, keine verpasst und keine doppelt.
 
 ## Konnektoren
 

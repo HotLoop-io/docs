@@ -65,7 +65,7 @@ Fait. Les workflows d'un projet vivent dans un dépôt Git, un fichier chacun, n
 
 ## Mise à l'échelle
 
-Construit pour cette phase : le rôle webhook (son propre Deployment dans la variante séparée du chart), une limite de concurrence par flux de travail, et plusieurs mains contre une même base de données. Ce que nous n'avons pas fait, c'est le test fixé pour cette phase : tuer un main pendant une planification à la minute et ne trouver ni exécution en double ni exécution manquée sur une heure.
+Construit pour cette phase : le rôle webhook (son propre Deployment dans la variante séparée du chart), une limite de concurrence par flux de travail, et plusieurs mains contre une même base de données. Le test fixé pour cette phase a réussi le 2026-11-23 : deux main sur une base de données, l'un d'eux tué sept fois à la limite d'un créneau pendant une planification de 60 minutes à une exécution par minute, et 62 exécutions sur 62 créneaux, aucune manquée et aucune en double.
 
 ## Connecteurs
 
