@@ -605,7 +605,7 @@ Toppraden: kjøretidstellere, alarmoppsummeringen, anleggets navn og hvilket pro
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.0"
+  "version": "4.24.3"
 }
 ```
 
@@ -1251,7 +1251,7 @@ Det nyeste bildet fra et kamera eller et bilde, som bytene HotLoop holder: `Cont
 
 ### `PUT /api/entities/{entity_id}`
 
-Endrer bare feltene du sender. Bare for administratorer: entity_id er navnet hver automasjon, hvert dashbord og hver agent refererer til entiteten med, og å endre det er konfigurasjon.
+Endrer bare feltene du sender. Bare for administratorer: entity_id er navnet hver automasjon, hvert Glass-skjermbilde og hver agent refererer til entiteten med, og å endre det er konfigurasjon.
 
 | Felt | Type | <span class="sr-only">Detaljer</span> |
 |---|---|---|
@@ -1880,13 +1880,13 @@ Lager en regel fra den og armerer den. Operatører har `blueprints.apply`: hvilk
 {"dry_run":true,"automation":{"id":"infeed_too_long","...":"..."},"check":{"automation_id":"infeed_too_long","steps":[{"step":"1","type":"log_event","verdict":"not_checked"},{"step":"2","type":"condition","input":"true","verdict":"ok","detail":"true now"},{"step":"3","type":"call_service","input":"motor.stop motor.infeed_pump {}","verdict":"would_write","detail":"would write false to line-02/M1_Run"}]}}
 ```
 
-## Dashbord
+## Glass
 
-Sider med kort, for rollene og skjermene som trenger dem. Et dashbord kommanderer ingenting: et kort nevner en tag, en entitet, et skript eller en oppskrift, og knappen skriver gjennom [`POST /api/write`](#post-apiwrite) som personen som trykket. Veggtavlen er ett av dem. Alt står i [Dashbord](/nb/iot/dashboards/).
+Sider med kort, for rollene og skjermene som trenger dem. Et Glass-skjermbilde kommanderer ingenting: et kort nevner en tag, en entitet, et skript eller en oppskrift, og knappen skriver gjennom [`POST /api/write`](#post-apiwrite) som personen som trykket. Veggtavlen er ett av dem. Alt står i [HotLoop Glass](/nb/iot/dashboards/).
 
 ### `GET /api/dashboards`
 
-Dashbordene den som kaller blir tilbudt, i den rekkefølgen bytteren viser dem, veggtavlen inkludert. Den som har `dashboards.write` blir tilbudt alle.
+Glass-skjermbildene den som kaller blir tilbudt, i den rekkefølgen bytteren viser dem, veggtavlen inkludert. Den som har `dashboards.write` blir tilbudt alle.
 
 ```json
 [{"id":"wall","name":"Wall board","description":"The tags pinned on the Board screen, as gauges.","kind":"wall","roles":[],"homeFor":[],"screens":["wall-tv"],"position":0,"cards":[],"version":2,"updatedBy":"ada"},
@@ -1897,13 +1897,13 @@ Dashbordene den som kaller blir tilbudt, i den rekkefølgen bytteren viser dem, 
 
 Bygger ett. Bare for administratorer. `id` (små bokstaver, sifre, bindestreker og understreker, starter med en bokstav), `name`, og eventuelt `description`, `roles`, `homeFor`, `screens`, `position` og `cards`. `201` ved `version` 1, med hvert korts størrelse og konfigurasjon i den formen de ble lagret.
 
-Et kort er `id`, `type`, `title`, `w` (1 til 12 kolonner), `h` (1 til 8 rader) og en `config`. Typene og konfigurasjonene deres står i [Dashbord](/nb/iot/dashboards/#kortene). Det kontrolleres før det lagres:
+Et kort er `id`, `type`, `title`, `w` (1 til 12 kolonner), `h` (1 til 8 rader) og en `config`. Typene og konfigurasjonene deres står i [HotLoop Glass](/nb/iot/dashboards/#kortene). Det kontrolleres før det lagres:
 
 - en konfigurasjonsnøkkel typen ikke har, et tall utenfor området, en kamera- eller plantegningsadresse med en pålogging eller et token i, eller mer enn 60 kort gir en `400`;
 - et kort som nevner en tag, entitet, skript eller oppskrift som ikke finnes gir en `400` som nevner den;
 - en `button` på en tag som ikke er skrivbar, eller med et tall utenfor tagens område, gir en `400`: porten ville avvist hvert trykk;
 - en rolle som ikke finnes gir en `400`;
-- en `id` som er tatt, en skjerm et annet dashbord allerede har, eller en rollestartside et annet dashbord allerede er, gir en `409`.
+- en `id` som er tatt, en skjerm et annet Glass-skjermbilde allerede har, eller en rollestartside et annet Glass-skjermbilde allerede er, gir en `409`.
 
 ### `GET /api/dashboards/{id}`
 
@@ -1911,7 +1911,7 @@ Ett, som i listen. `404` hvis det ikke finnes noe, og også hvis den som kaller 
 
 ### `PUT /api/dashboards/{id}`
 
-Erstatter det. Bare for administratorer. Bodyen er dashbordet slik `GET` svarte, med `version` satt til versjonen det ble lest ved: **den er påkrevd**, og en lagring som nevner en versjon som ikke lenger er gjeldende gir en `409` som sier hva den gjeldende er, fordi alternativet er å stille slette det den siste som lagret nettopp har bygd. `id` kan utelates fra bodyen, `kind` kan ikke endres, og `createdAt`, `updatedAt` og `updatedBy` tilhører serveren og ignoreres. `200` med dashbordet ved neste versjon.
+Erstatter det. Bare for administratorer. Bodyen er Glass-skjermbildet slik `GET` svarte, med `version` satt til versjonen det ble lest ved: **den er påkrevd**, og en lagring som nevner en versjon som ikke lenger er gjeldende gir en `409` som sier hva den gjeldende er, fordi alternativet er å stille slette det den siste som lagret nettopp har bygd. `id` kan utelates fra bodyen, `kind` kan ikke endres, og `createdAt`, `updatedAt` og `updatedBy` tilhører serveren og ignoreres. `200` med Glass-skjermbildet ved neste versjon.
 
 Veggtavlen tar en `PUT` for tilordningene sine (`roles`, `homeFor`, `screens`, `position`) og ingenting annet: den har ingen kort, så en med kort gir en `400`. Målerne er tavlens tagger, `GET` og `PUT /api/board`.
 
@@ -1923,16 +1923,16 @@ Bygging, lagring og sletting logges som `config`-hendelser på subjektet `dashbo
 
 ### `GET /api/dashboards/{id}/export`
 
-Dashbordet som en skjermfil: et versjonert JSON-dokument som [`POST /api/dashboards/import`](#post-apidashboardsimport) laster inn i en annen installasjon. Det svarer som et vedlegg kalt `<id>.hotloop-screen.json`. Den som kaller trenger `dashboards.read` og må bli tilbudt dashbordet, som for `GET` av ett. Veggtavlen gir en `400`: det er en installasjons festede målere, ikke en layout. Formatet står i [Skjermfiler](/nb/iot/screen-file/).
+Glass-skjermbildet som en skjermfil: et versjonert JSON-dokument som [`POST /api/dashboards/import`](#post-apidashboardsimport) laster inn i en annen installasjon. Det svarer som et vedlegg kalt `<id>.hotloop-screen.json`. Den som kaller trenger `dashboards.read` og må bli tilbudt Glass-skjermbildet, som for `GET` av ett. Veggtavlen gir en `400`: det er en installasjons festede målere, ikke en layout. Formatet står i [Skjermfiler](/nb/iot/screen-file/).
 
 ### `POST /api/dashboards/import`
 
-Leser en skjermfil, kontrollerer den mot denne installasjonen og lagrer den som et nytt dashbord. Bare for administratorer, og den kan ikke lagre det `POST /api/dashboards` ville avvist. Bodyen er selve filen, eller `{"file": {...}}` med alternativer ved siden av:
+Leser en skjermfil, kontrollerer den mot denne installasjonen og lagrer den som et nytt Glass-skjermbilde. Bare for administratorer, og den kan ikke lagre det `POST /api/dashboards` ville avvist. Bodyen er selve filen, eller `{"file": {...}}` med alternativer ved siden av:
 
 | Alternativ | <span class="sr-only">Detaljer</span> |
 |---|---|
 | `id`, `name` | Lagre det under en annen id eller et annet navn. |
-| `replace` | Hvis id-en er tatt, lagre over det dashbordet ved gjeldende versjon. Uten den gir en id som er tatt en `409`. |
+| `replace` | Hvis id-en er tatt, lagre over det Glass-skjermbildet ved gjeldende versjon. Uten den gir en id som er tatt en `409`. |
 | `skipAssignments` | Utelat filens `screens` og `homeFor`, som tilhører installasjonen som lagde den. `roles` blir. |
 | `remap` | Hva ting skal hete her: `tags` (hel nøkkel til hel nøkkel, slik filen nevner taggen eller slik den leses etter at `devices` har flyttet den), `devices` (id til id, som også flytter enhetsdelen av hver tag som ikke er nevnt i `tags`), `entities`, `scripts`, `recipes` og `equipment` (id til id). En oppføring ingenting på skjermen brukte er en advarsel. |
 | `dryRun` | Svar med rapporten og lagre ingenting. Alltid `200`. |
@@ -1947,7 +1947,7 @@ Svaret er en rapport enten noe ble lagret eller ikke:
  "requires":{"tags":[{"key":"press-01/Zone1_Temp","writable":false}],"entities":[],"scripts":[],"recipes":[],"devices":[],"equipment":[]}}
 ```
 
-Hver manglende referanse listes, ikke bare den første. En `kind` er `file` (ikke en skjermfil, feil format, en nyere formatversjon enn denne bygget leser, eller et felt den ikke kjenner), `screen` (dashbordets egne regler: et dårlig kort, en rolle som ikke finnes, for stort), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (en knapp eller et settpunkt på en tag som ikke er skrivbar), `assignment` (et skjermnavn eller en rollestartside som et annet dashbord har) eller `exists` (id-en er tatt). En import med et eneste problem lagrer ingenting: `400`, eller `409` når det eneste problemet er `exists` eller `assignment`, med samme rapport. Suksess er `201`, eller `200` når den erstattet et, med rapporten og det lagrede `dashboard`. Det logges som en `config`-hendelse på subjektet `dashboard:<id>`.
+Hver manglende referanse listes, ikke bare den første. En `kind` er `file` (ikke en skjermfil, feil format, en nyere formatversjon enn denne bygget leser, eller et felt den ikke kjenner), `screen` (Glass-skjermbildets egne regler: et dårlig kort, en rolle som ikke finnes, for stort), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (en knapp eller et settpunkt på en tag som ikke er skrivbar), `assignment` (et skjermnavn eller en rollestartside som et annet Glass-skjermbilde har) eller `exists` (id-en er tatt). En import med et eneste problem lagrer ingenting: `400`, eller `409` når det eneste problemet er `exists` eller `assignment`, med samme rapport. Suksess er `201`, eller `200` når den erstattet et, med rapporten og det lagrede `dashboard`. Det logges som en `config`-hendelse på subjektet `dashboard:<id>`.
 
 ## Webhooks
 
@@ -2312,7 +2312,7 @@ Hver endring, skriving, pålogging og tilkoblingsovergang, nyeste først.
 
 ### `GET /api/stream`
 
-Server-sent events, én vei, så lenge du holder den åpen. SSE i stedet for en WebSocket fordi trafikken bare går én vei, og en hendelsesstrøm kobler seg til igjen av seg selv når poden starter på nytt under et åpent dashbord. `EventSource` sender sesjonscookien; et skript sender bearer-tokenet.
+Server-sent events, én vei, så lenge du holder den åpen. SSE i stedet for en WebSocket fordi trafikken bare går én vei, og en hendelsesstrøm kobler seg til igjen av seg selv når poden starter på nytt under et åpent Glass-skjermbilde. `EventSource` sender sesjonscookien; et skript sender bearer-tokenet.
 
 Ved tilkobling får du `retry: 3000` og så det nåværende bildet, slik at en skjerm er fylt før noe endrer seg:
 
@@ -2382,7 +2382,7 @@ svarer med en `Mcp-Session-Id`-header og serverens egenskaper og instruksjoner.
 
 ### `GET /manifest.webmanifest`
 
-Web-app-manifestet som lar en telefon installere grensesnittet som en app: produkt- og anleggsnavnet, `display` `standalone`, temafargene, ikonene (192 og 512 piksler PNG, en maskerbar 512 og SVG-en) og snarveier til Alarmer og Dashbord. Hver URL i det er relativ til manifestets egen, så den er riktig uansett hvor HotLoop er montert. Navnet følger anleggsnavnet satt i Innstillinger, og svaret er `Cache-Control: no-cache` slik at en omdøping vises ved neste blikk. Ingen sesjon: en telefon spør før noen har logget inn. Se [Dashbord](/nb/iot/dashboards/#på-en-telefon).
+Web-app-manifestet som lar en telefon installere grensesnittet som en app: produkt- og anleggsnavnet, `display` `standalone`, temafargene, ikonene (192 og 512 piksler PNG, en maskerbar 512 og SVG-en) og snarveier til Alarmer og Glass. Hver URL i det er relativ til manifestets egen, så den er riktig uansett hvor HotLoop er montert. Navnet følger anleggsnavnet satt i Innstillinger, og svaret er `Cache-Control: no-cache` slik at en omdøping vises ved neste blikk. Ingen sesjon: en telefon spør før noen har logget inn. Se [HotLoop Glass](/nb/iot/dashboards/#på-en-telefon).
 
 ### `GET /sw.js`
 

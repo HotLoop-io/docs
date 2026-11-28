@@ -275,7 +275,7 @@ Các công cụ cũng tồn tại trong `--mcp-stdio`: tiến trình dựng cùn
 | `update_recipe` | `PUT /api/recipes/{id}` | `recipes.write` |
 | `delete_recipe` | `DELETE /api/recipes/{id}` | `recipes.write` |
 
-**Bảng điều khiển và bảng board**
+**Màn hình Glass và bảng board**
 
 | Công cụ | Route | Quyền |
 |---|---|---|
@@ -293,11 +293,11 @@ Các công cụ cũng tồn tại trong `--mcp-stdio`: tiến trình dựng cùn
 
 `import_codesys_alarms` nhận tệp mà Export Alarms của CODESYS IDE đã ghi, dưới dạng `contentBase64` (các byte đúng như trên đĩa, mà IDE ghi bằng UTF-16) hoặc `content` (văn bản, nếu bạn có dưới dạng văn bản), với `deviceId` mà các báo động thuộc về và, nếu bạn muốn, `application` và `defaultPriority`. Để nguyên thì nó chỉ xem trước: nói báo động nào sẽ được đưa sang và cái nào không, không lưu gì và không cần lý do. Với `apply` true nó lưu chúng thành định nghĩa báo động, và khi đó nó cần lý do và công tắc ghi MCP như mọi công cụ thay đổi cấu hình.
 
-`screen_export` trả lời một bảng điều khiển dưới dạng tệp màn hình HotLoop ([Tệp màn hình](/vi/iot/screen-file/)), và `screen_import` nhận một tệp, trên bản cài đặt này hoặc bản khác. Nó hỏi trước: `dryRun` là true trừ khi bạn nói false, và chạy thử không lưu gì và trả lời bằng báo cáo với mọi vấn đề được liệt kê và các tham chiếu cho `remap`. Một lần nhập thật cần `dryRun` false, một lý do và công tắc ghi MCP, và một id đã tồn tại bị từ chối trừ khi `replace` là true. Màn hình là dữ liệu của khách hàng, nên tệp là cách nó di chuyển giữa các bản cài đặt, không bao giờ là mã.
+`screen_export` trả lời một màn hình Glass dưới dạng tệp màn hình HotLoop ([Tệp màn hình](/vi/iot/screen-file/)), và `screen_import` nhận một tệp, trên bản cài đặt này hoặc bản khác. Nó hỏi trước: `dryRun` là true trừ khi bạn nói false, và chạy thử không lưu gì và trả lời bằng báo cáo với mọi vấn đề được liệt kê và các tham chiếu cho `remap`. Một lần nhập thật cần `dryRun` false, một lý do và công tắc ghi MCP, và một id đã tồn tại bị từ chối trừ khi `replace` là true. Màn hình là dữ liệu của khách hàng, nên tệp là cách nó di chuyển giữa các bản cài đặt, không bao giờ là mã.
 
 ### Đọc và chạy thử
 
-Một tác tử có thể thay đổi một bảng điều khiển, một broker hay một nút của cây thiết bị phải có thể đọc trước những gì đang có, nên mỗi đối tượng mà một công cụ ở trên thay đổi đều có một lần đọc ở đây, và các lần chạy thử của trình soạn thảo cũng là công cụ. Mỗi cái là một route chạy qua bộ xử lý riêng của nó với quyền đọc mà route đó yêu cầu. Một lần đọc trả lời không cần lý do và không cần công tắc ghi, và một bên gọi mà vai trò ghi loại trừ vẫn có thể thực hiện chúng, vì chúng mang quyền đọc và không gì hơn. Ba lần chạy thử (`validate_automation`, `validate_script` và `browse_device`) không thay đổi gì; hai cái kiểm tra một thân yêu cầu mang quyền ghi mà route của chúng yêu cầu, nên chúng nằm sau vai trò ghi.
+Một tác tử có thể thay đổi một màn hình Glass, một broker hay một nút của cây thiết bị phải có thể đọc trước những gì đang có, nên mỗi đối tượng mà một công cụ ở trên thay đổi đều có một lần đọc ở đây, và các lần chạy thử của trình soạn thảo cũng là công cụ. Mỗi cái là một route chạy qua bộ xử lý riêng của nó với quyền đọc mà route đó yêu cầu. Một lần đọc trả lời không cần lý do và không cần công tắc ghi, và một bên gọi mà vai trò ghi loại trừ vẫn có thể thực hiện chúng, vì chúng mang quyền đọc và không gì hơn. Ba lần chạy thử (`validate_automation`, `validate_script` và `browse_device`) không thay đổi gì; hai cái kiểm tra một thân yêu cầu mang quyền ghi mà route của chúng yêu cầu, nên chúng nằm sau vai trò ghi.
 
 | Công cụ | Route | Quyền |
 |---|---|---|

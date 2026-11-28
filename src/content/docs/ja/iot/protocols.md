@@ -285,7 +285,7 @@ CODESYS Control ランタイム(Linux SL、ARM64、Raspberry Pi、Windows、仮�
 2. ダウンロードします。Symbol Configuration のない PLC は、セットアップに、追加するよう伝えるメッセージで応答します。
 3. 変数が HotLoop から書き込み可能になるのは、そのシンボルが `readwrite` で、接続するユーザーに書き込みが許可されている場合(デバイスの *Symbol Rights*)だけです。HotLoop はアクセスレベルを読み取り、どちらが書き込みを拒否したかを伝えます。
 
-出典: [CODESYS ヘルプ、Symbol Configuration](https://content.helpme-codesys.com/en/CODESYS%20Communication/_cds_symbolconfiguration.html)と [IEC Symbol Set](https://content.helpme-codesys.com/en/CODESYS%20Communication/_comm_symbol_configuration.html)(シンボル名は `<application>.<POU>.<variable>`、アクセスはシンボルごとに読み取り、書き込み、実行、グループの権限はデバイスの Symbol Rights タブにあり、OPC UA にはコントローラー上の証明書が必要)、[IEC 61131-3 向け PLCopen OPC UA 情報モデル](https://reference.opcfoundation.org/IEC61131-3/v100/docs/)(リリース 1.02、下のレイアウト)、OPC UA Part 5(OperationLimits)。ノード ID は、このドライバーの作成時に基準とした 4.22.0.0 ランタイムが返したもので、正確な `|var|` の綴りは公開された契約ではなくランタイムのものです。そのため、タグはシンボルで指定し、ノード ID はドライバーが作ります。
+出典: [CODESYS ヘルプ、Symbol Configuration](https://content.helpme-codesys.com/en/CODESYS%20Communication/_cds_symbolconfiguration.html)と [IEC Symbol Set](https://content.helpme-codesys.com/en/CODESYS%20Communication/_comm_symbol_configuration.html)(シンボル名は `<application>.<POU>.<variable>`、アクセスはシンボルごとに読み取り、書き込み、実行、グループの権限はデバイスの Symbol Rights タブにあり、OPC UA にはコントローラー上の証明書が必要)、[IEC 61131-3 向け PLCopen OPC UA 情報モデル](https://plcopen.org/system/files/downloads/plcopen_opc_ua_information_model_for_iec61131-3_version1.02.pdf)(リリース 1.02、下のレイアウト)、OPC UA Part 5(OperationLimits)。ノード ID は、このドライバーの作成時に基準とした 4.22.0.0 ランタイムが返したもので、正確な `|var|` の綴りは公開された契約ではなくランタイムのものです。そのため、タグはシンボルで指定し、ノード ID はドライバーが作ります。
 
 **レイアウト。**ランタイムは OPC UA Device Integration の `DeviceSet` に、PLC 用のデバイスを 1 つ、その下に `Resources`、さらにその下にアプリケーションを公開し、その中に `GlobalVars`(変数リスト)と `Programs` があります。変数のノードは、名前空間 `CODESYSSPV3/3S/IecVarAccess` の `ns=<n>;s=|var|<device>.<application>.<list or program>.<variable>` です。ドライバーはブラウズでデバイスとアプリケーションを見つけるので、プロジェクト名が変わってもタグは残ります。
 
@@ -302,7 +302,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **Discover tags** は、アプリケーションがエクスポートするものを、その型で一覧します。STRING は `string`、BYTE は `uint16`、TIME は `int64`(ミリ秒)、列挙は `int32`、整数の幅はそのまま、REAL と LREAL は `float` です。ランタイムは STRING、BYTE、TIME を PLCopen モデルの型として伝えます(例: `ns=3;i=3013`)。ドライバーは `HasSubtype` 参照をたどって、それが属する標準の型を求めます。BYTE への書き込みを Byte として送るのもこの方法です。各変数は、そのシンボルに与えられたアクセスを持ちます。構造体と配列は中まで辿り、フィールドごと、要素ごとに 1 つのポイントになります。ランタイム自身のプロパティ(`|vprop|`)、タスクリスト、Server オブジェクトは除外します。
 
-配列は最初の 32 要素(`arrayElements`)を一覧します。1000 要素のバッファはダッシュボードにとって 1000 個の項目ではないからで、タグはシンボルで任意の要素を指定できます。一覧は `browseMaxNodes` で止まり、そのことを伝えます。`browseRoot` にシンボル(`Application.GVL_Demo`)を指定すると、アプリケーションの一部を一覧します。ブラウズは幅優先なので、リストの変数はその配列の要素より先に来ます。応答は、ランタイムが受け付けるサイズに収められます(1000 要素の配列が 100 個ある応答では、ランタイムは接続を閉じます)。
+配列は最初の 32 要素(`arrayElements`)を一覧します。1000 要素のバッファはGlass画面にとって 1000 個の項目ではないからで、タグはシンボルで任意の要素を指定できます。一覧は `browseMaxNodes` で止まり、そのことを伝えます。`browseRoot` にシンボル(`Application.GVL_Demo`)を指定すると、アプリケーションの一部を一覧します。ブラウズは幅優先なので、リストの変数はその配列の要素より先に来ます。応答は、ランタイムが受け付けるサイズに収められます(1000 要素の配列が 100 個ある応答では、ランタイムは接続を閉じます)。
 
 設定：OPC UAのオプションと、`device`（PLCの名前。ランタイムが複数を列挙するときだけ）、`application`（Applicationという名前のものがないときだけ）、`arrayElements`、`alarmSymbol`（HotLoop Alarmsブロック。探索を省くためだけ）。綴りを間違えたオプションは、有効なものを列挙するエラーになります。パスワードはシークレットで、すべてのデバイスのシークレットと同様に保存され、伏せ字になります。
 
@@ -316,7 +316,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **書き込み。**タグは、すべてのデバイスと同様に、誰かが書き込み可能と印を付けるまで読み取り専用で、セットアップが作るものは一つも書き込み可能ではありません。その上で、書き込みのゲートは OPC UA と同じで、その手前に PLC 側の半分が加わります。読み取り専用でエクスポートされたシンボルや、ユーザーに書き込みが許可されていないシンボルへの書き込みは、PLC の言葉で拒否され、送信されません。
 
-**統合フローからのセットアップ**(`codesys`): ランタイムのアドレス、OPC UA のセキュリティに関する質問、そして必要に応じて、保持するポイントの最初のダッシュボード(WebVisu になるはずだった画面。[統合](/ja/iot/integrations/#codesys)を参照)。コンテナー内の 4.22.0.0 ランタイムで検証しました。それが意味しないことは、状況の表を参照してください。
+**統合フローからのセットアップ**(`codesys`): ランタイムのアドレス、OPC UA のセキュリティに関する質問、そして必要に応じて、保持するポイントの最初のGlass画面(WebVisu になるはずだった画面。[統合](/ja/iot/integrations/#codesys)を参照)。コンテナー内の 4.22.0.0 ランタイムで検証しました。それが意味しないことは、状況の表を参照してください。
 
 ### Modbus TCP/RTU
 

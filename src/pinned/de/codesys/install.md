@@ -55,7 +55,7 @@ Der OPC-UA-Server, der eingebettete Broker, die Edge-Veröffentlichung und Backu
 kubectl -n <namespace> logs deploy/<release>-provision
 ```
 
-Ein guter Start meldet, dass das Gerät mit seinen Variablen eingerichtet wurde, keine davon schreibbar, und dass die Alarme und der Bildschirm angelegt wurden. Öffnen Sie den HotLoop-Service, melden Sie sich als `admin` an und sehen Sie sich Geräte und Dashboards an. Das Admin-Passwort steht im Release-Secret, genau wie bei jedem HotLoop-Chart.
+Ein guter Start meldet, dass das Gerät mit seinen Variablen eingerichtet wurde, keine davon schreibbar, und dass die Alarme und der Bildschirm angelegt wurden. Öffnen Sie den HotLoop-Service, melden Sie sich als `admin` an und sehen Sie sich Geräte und Glass an. Das Admin-Passwort steht im Release-Secret, genau wie bei jedem HotLoop-Chart.
 
 ## Anmeldung über das Dashboard
 

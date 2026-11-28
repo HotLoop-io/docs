@@ -18,7 +18,7 @@ Bộ cấp phát đọc lại nó ở mỗi lượt, nên hồ sơ mới hơn đ
 | `revision` | Một số nguyên từ 1. Màn hình và các báo động chỉ được thay khi nó cao hơn bản sửa đổi đã tạo ra chúng. |
 | `device` | `id`, `name`, `options` (các tùy chọn của trình kết nối, như `browseRoot`, `arrayElements` và `browseMaxNodes`) và `points`, tên các biến mà HotLoop giữ từ PLC. |
 | `alarms` | Các định nghĩa báo động của HotLoop, mỗi định nghĩa có một `id`. |
-| `dashboard` | Một màn hình HotLoop, có một `id`. [Bảng điều khiển](/vi/iot/dashboards/) là một danh sách thẻ. |
+| `dashboard` | Một màn hình HotLoop, có một `id`. [Màn hình Glass](/vi/iot/dashboards/) là một danh sách thẻ. |
 
 Một hồ sơ tạo một màn hình. Nó tạo một thiết bị từ `device`, hoặc nhiều thiết bị từ `devices`, được mô tả tiếp theo.
 
@@ -60,7 +60,7 @@ Hồ sơ có thể mang `devices` bên cạnh `device` hoặc thay cho nó. Mỗ
 }
 ```
 
-`tag` của một thẻ là id của thiết bị, một dấu gạch chéo và tên của điểm. Các loại thẻ, điều kiện báo động và các khóa còn lại của một màn hình giống như trong [bảng điều khiển](/vi/iot/dashboards/) của HotLoop và [API HTTP](/vi/iot/api/).
+`tag` của một thẻ là id của thiết bị, một dấu gạch chéo và tên của điểm. Các loại thẻ, điều kiện báo động và các khóa còn lại của một màn hình giống như trong [màn hình Glass](/vi/iot/dashboards/) của HotLoop và [API HTTP](/vi/iot/api/).
 
 ## Bộ cấp phát làm gì với nó
 

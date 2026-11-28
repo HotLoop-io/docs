@@ -30,7 +30,7 @@ Sobald ein Tag zum ersten Mal beschreibbar gemacht wird, erhält er außerdem ei
 | int- und float-Familien | `number` |
 | `string`, `text`, `char` | `text` |
 
-Eine Steuer-Entität wird nie entfernt, weil ihr Tag entschärft wurde. Das Schreibtor lehnt Schreibzugriffe auf einen entschärften Tag ab wie bisher, und das Attribut `armed` der Entität wird `false`, damit ein Bildschirm die Steuerung ausgrauen kann. Die Entität zu behalten ist der Sinn der Sache: Eine Automatisierung oder ein Dashboard, die `switch.press_01_pump` nennen, sollen nicht brechen, nur weil jemand die Pumpe für eine Schicht entschärft hat.
+Eine Steuer-Entität wird nie entfernt, weil ihr Tag entschärft wurde. Das Schreibtor lehnt Schreibzugriffe auf einen entschärften Tag ab wie bisher, und das Attribut `armed` der Entität wird `false`, damit ein Bildschirm die Steuerung ausgrauen kann. Die Entität zu behalten ist der Sinn der Sache: Eine Automatisierung oder eine Glass-Bildschirmseite, die `switch.press_01_pump` nennen, sollen nicht brechen, nur weil jemand die Pumpe für eine Schicht entschärft hat.
 
 Bestehende Tags bekommen ihre Entitäten im Upgrade selbst: Die Migration `0005_entities.sql` legt für jeden Tag eine Lese-Entität und für jeden bereits beschreibbaren Tag eine Steuer-Entität an, in derselben Transaktion, die die Tabellen erstellt. Entweder hat jeder Tag seine Entität, wenn die neue Version ihre erste Anfrage bedient, oder es hat sich nichts geändert.
 
@@ -197,7 +197,7 @@ Die Entitäts-Endpunkte verwenden Feldnamen in snake_case (`entity_id`, `last_ch
 | `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` für `alarm`) | Ruft einen Dienst auf einer Entität auf. Siehe [Dienste](#dienste). `?dry_run=true` fragt, was er tun würde, statt es zu tun; siehe [Erst fragen](#erst-fragen-der-probelauf) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Jeder Schreibzugriff, den Dienstaufrufe auf einer Entität gemacht haben oder der abgelehnt wurde, neueste zuerst |
 
-Jede Rolle hat `entities.read`: Der Zustand einer Entität ist der Wert eines Tags unter anderem Namen, den ein Betrachter schon lesen kann. Nur der Administrator hat `entities.write`: Die entity_id ist der Name, unter dem jede Automatisierung, jedes Dashboard und jeder Agent die Entität anspricht, und ihn zu ändern ist Konfiguration, nicht Betrieb.
+Jede Rolle hat `entities.read`: Der Zustand einer Entität ist der Wert eines Tags unter anderem Namen, den ein Betrachter schon lesen kann. Nur der Administrator hat `entities.write`: Die entity_id ist der Name, unter dem jede Automatisierung, jede Glass-Bildschirmseite und jeder Agent die Entität anspricht, und ihn zu ändern ist Konfiguration, nicht Betrieb.
 
 Ein `PUT`-Body ändert nur die Felder, die er nennt. Unbekannte Felder werden abgelehnt, ebenso die Identitätsfelder (`unique_id`, `domain`, `platform`, das Gerät und die Bindungen):
 

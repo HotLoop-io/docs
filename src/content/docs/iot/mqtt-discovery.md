@@ -520,7 +520,7 @@ A camera's or an image's picture is held in memory, the latest one per
 component, up to 4 MiB, and served by `GET /api/entities/{entity_id}/image`.
 HotLoop keeps it only if the bytes are a JPEG, PNG, GIF or WebP, whatever the
 config's `content_type` claims: an SVG is a document that runs script, and a
-"picture" that runs script on whoever opens the dashboard is a hole. Its tag
+"picture" that runs script on whoever opens the Glass screen is a hole. Its tag
 holds a short hash, so the history says when the picture changed without a
 database full of JPEGs. An image announced by URL is a link: HotLoop shows it,
 only if it's http or https, and never fetches it, because a server that

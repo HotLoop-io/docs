@@ -285,7 +285,7 @@ CODESYS Control 런타임(Linux SL, ARM64, Raspberry Pi, Windows, 가상 PLC)을
 2. 다운로드합니다. Symbol Configuration이 없는 PLC는 설정할 때 추가하라는 메시지로 응답합니다.
 3. 변수는 심볼이 `readwrite`이고 연결하는 사용자에게 쓰기가 허용된 경우에만(장치의 *Symbol Rights*) HotLoop에서 쓸 수 있습니다. HotLoop은 접근 수준을 읽고 둘 중 어느 쪽이 쓰기를 거부했는지 알려 줍니다.
 
-출처: [CODESYS 도움말, Symbol Configuration](https://content.helpme-codesys.com/en/CODESYS%20Communication/_cds_symbolconfiguration.html)과 [IEC Symbol Set](https://content.helpme-codesys.com/en/CODESYS%20Communication/_comm_symbol_configuration.html)(심볼 이름은 `<application>.<POU>.<variable>`, 접근은 심볼마다 읽기, 쓰기, 실행, 그룹의 권한은 장치의 Symbol Rights 탭에 있으며, OPC UA에는 컨트롤러의 인증서가 필요), [IEC 61131-3용 PLCopen OPC UA 정보 모델](https://reference.opcfoundation.org/IEC61131-3/v100/docs/)(릴리스 1.02, 아래 레이아웃), OPC UA Part 5(OperationLimits). 노드 ID는 이 드라이버를 작성할 때 기준으로 삼은 4.22.0.0 런타임이 응답한 것이며, 정확한 `|var|` 표기는 공개된 계약이 아니라 런타임의 것입니다. 그래서 태그를 심볼로 지정하고 노드 ID는 드라이버가 만듭니다.
+출처: [CODESYS 도움말, Symbol Configuration](https://content.helpme-codesys.com/en/CODESYS%20Communication/_cds_symbolconfiguration.html)과 [IEC Symbol Set](https://content.helpme-codesys.com/en/CODESYS%20Communication/_comm_symbol_configuration.html)(심볼 이름은 `<application>.<POU>.<variable>`, 접근은 심볼마다 읽기, 쓰기, 실행, 그룹의 권한은 장치의 Symbol Rights 탭에 있으며, OPC UA에는 컨트롤러의 인증서가 필요), [IEC 61131-3용 PLCopen OPC UA 정보 모델](https://plcopen.org/system/files/downloads/plcopen_opc_ua_information_model_for_iec61131-3_version1.02.pdf)(릴리스 1.02, 아래 레이아웃), OPC UA Part 5(OperationLimits). 노드 ID는 이 드라이버를 작성할 때 기준으로 삼은 4.22.0.0 런타임이 응답한 것이며, 정확한 `|var|` 표기는 공개된 계약이 아니라 런타임의 것입니다. 그래서 태그를 심볼로 지정하고 노드 ID는 드라이버가 만듭니다.
 
 **레이아웃.** 런타임은 OPC UA Device Integration `DeviceSet`에 PLC용 장치 하나를 게시하고, 그 아래에 `Resources`, 그 아래에 애플리케이션을 두며, 그 안에 `GlobalVars`(변수 목록)와 `Programs`가 있습니다. 변수의 노드는 네임스페이스 `CODESYSSPV3/3S/IecVarAccess`의 `ns=<n>;s=|var|<device>.<application>.<list or program>.<variable>`입니다. 드라이버는 탐색으로 장치와 애플리케이션을 찾으므로, 프로젝트 이름이 바뀌어도 태그는 유지됩니다.
 
@@ -302,7 +302,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **Discover tags**는 애플리케이션이 내보내는 것을 그 타입으로 나열합니다. STRING은 `string`, BYTE는 `uint16`, TIME은 `int64`(밀리초), 열거형은 `int32`, 정수 폭은 그대로, REAL과 LREAL은 `float`입니다. 런타임은 STRING, BYTE, TIME을 PLCopen 모델의 타입으로 알려 줍니다(예: `ns=3;i=3013`). 드라이버는 `HasSubtype` 참조를 따라 그것이 속한 표준 타입을 찾으며, BYTE에 쓰는 값을 Byte로 보내는 것도 이 방법입니다. 각 변수는 심볼에 부여된 접근 권한을 가집니다. 구조체와 배열은 안으로 들어가 필드마다, 요소마다 포인트 하나가 됩니다. 런타임 자체의 속성(`|vprop|`), 태스크 목록, Server 객체는 제외합니다.
 
-배열은 처음 32개 요소(`arrayElements`)만 나열합니다. 요소가 천 개인 버퍼는 대시보드에서 천 가지 항목이 아니기 때문이며, 태그는 심볼로 어떤 요소든 지정할 수 있습니다. 목록은 `browseMaxNodes`에서 멈추고 그렇다고 알려 줍니다. `browseRoot`를 심볼(`Application.GVL_Demo`)로 설정하면 애플리케이션의 한 부분을 나열합니다. 탐색은 너비 우선이므로 목록의 변수가 그 배열의 요소보다 먼저 나오며, 응답은 런타임이 받아들이는 크기로 제한됩니다(천 개 요소 배열 백 개의 응답에서는 런타임이 연결을 닫습니다).
+배열은 처음 32개 요소(`arrayElements`)만 나열합니다. 요소가 천 개인 버퍼는 Glass 화면에서 천 가지 항목이 아니기 때문이며, 태그는 심볼로 어떤 요소든 지정할 수 있습니다. 목록은 `browseMaxNodes`에서 멈추고 그렇다고 알려 줍니다. `browseRoot`를 심볼(`Application.GVL_Demo`)로 설정하면 애플리케이션의 한 부분을 나열합니다. 탐색은 너비 우선이므로 목록의 변수가 그 배열의 요소보다 먼저 나오며, 응답은 런타임이 받아들이는 크기로 제한됩니다(천 개 요소 배열 백 개의 응답에서는 런타임이 연결을 닫습니다).
 
 구성: OPC UA 옵션과 `device`(PLC의 이름, 런타임에 둘 이상 있을 때만), `application`(Application이라는 이름이 없을 때만), `arrayElements`, `alarmSymbol`(HotLoop Alarms 블록, 검색을 건너뛰는 용도로만). 철자가 틀린 옵션은 유효한 옵션을 나열하는 오류가 됩니다. 비밀번호는 시크릿이며 모든 장치 시크릿처럼 저장되고 가려집니다.
 
@@ -316,7 +316,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **쓰기.** 태그는 모든 장치와 마찬가지로 누군가 쓰기 가능으로 표시하기 전에는 읽기 전용이며, 설정이 만드는 태그는 어느 것도 쓰기 가능이 아닙니다. 그다음 쓰기 관문은 OPC UA와 같고, 앞에 PLC 쪽 절반이 더해집니다. 읽기 전용으로 내보낸 심볼이나 사용자에게 쓰기가 허용되지 않은 심볼에 대한 쓰기는 PLC가 알려 주는 사유와 함께 거부되며 전송되지 않습니다.
 
-**통합 흐름에서 설정**(`codesys`): 런타임의 주소, OPC UA 보안 질문, 그리고 선택적으로 보관할 포인트의 첫 대시보드(WebVisu가 되었을 화면. [통합](/ko/iot/integrations/#codesys) 참조). 컨테이너의 4.22.0.0 런타임으로 검증했습니다. 그것이 무엇을 뜻하지 않는지는 상태 표를 참조하십시오.
+**통합 흐름에서 설정**(`codesys`): 런타임의 주소, OPC UA 보안 질문, 그리고 선택적으로 보관할 포인트의 첫 Glass 화면(WebVisu가 되었을 화면. [통합](/ko/iot/integrations/#codesys) 참조). 컨테이너의 4.22.0.0 런타임으로 검증했습니다. 그것이 무엇을 뜻하지 않는지는 상태 표를 참조하십시오.
 
 ### Modbus TCP/RTU
 

@@ -48,7 +48,7 @@ hotloop hash-password -password 'something-long'
 | 角色 | 可以做什么 |
 |---|---|
 | **admin** | 一切：`*`。包括创建、停用和删除用户。 |
-| **operator** | 读取每个画面。写入变量（`POST /api/write`）和向命令实体下达指令（`POST /api/services/...`），设置辅助项（`helpers.write`，见[辅助项](/zh-hans/iot/helpers/)），运行和停止脚本（`scripts.run`，见[脚本](/zh-hans/iot/scripts/)），应用配方（`recipes.apply`，见[配方](/zh-hans/iot/recipes/)），从蓝图创建规则并升级规则（`blueprints.apply`，见[蓝图](/zh-hans/iot/blueprints/)），查看提供给该角色的仪表板（`dashboards.read`，见[仪表板](/zh-hans/iot/dashboards/)），读取用电量及其成本（`energy.read`，见[能源](/zh-hans/iot/energy/)；创建电表或电价是 `energy.write`，属于 admin），重新排列看板，确认、搁置、取消搁置报警，触发自动化。不能编辑设备、变量、报警、自动化、脚本、配方、蓝图或仪表板的*定义*，也不能管理用户。 |
+| **operator** | 读取每个画面。写入变量（`POST /api/write`）和向命令实体下达指令（`POST /api/services/...`），设置辅助项（`helpers.write`，见[辅助项](/zh-hans/iot/helpers/)），运行和停止脚本（`scripts.run`，见[脚本](/zh-hans/iot/scripts/)），应用配方（`recipes.apply`，见[配方](/zh-hans/iot/recipes/)），从蓝图创建规则并升级规则（`blueprints.apply`，见[蓝图](/zh-hans/iot/blueprints/)），查看提供给该角色的 Glass 画面（`dashboards.read`，见[HotLoop Glass](/zh-hans/iot/dashboards/)），读取用电量及其成本（`energy.read`，见[能源](/zh-hans/iot/energy/)；创建电表或电价是 `energy.write`，属于 admin），重新排列看板，确认、搁置、取消搁置报警，触发自动化。不能编辑设备、变量、报警、自动化、脚本、配方、蓝图或 Glass 画面的*定义*，也不能管理用户。 |
 | **viewer** | 读取每个画面。别的都不行。 |
 
 可以给用户一份明确的 `permissions` 列表来取代角色，它**完全替换**角色而不是在角色之上追加，一个用户要么是“operator 角色”，要么是“恰好这些权限”，绝不是两者兼有，这样要知道某人能做什么，只需要看一个地方。
@@ -61,11 +61,11 @@ hotloop hash-password -password 'something-long'
 
 ### 操作员看到什么
 
-面板是一块实体屏幕：HotLoop 在 `/?screen=<name>` 打开（见[仪表板](/zh-hans/iot/dashboards/#角色和屏幕)）。没有人登录时，它只显示一个输入框，“PIN 或工牌”，看不到工厂的任何内容。输入 PIN 后按 Enter，或者刷工牌。面板会打开它的仪表板，角落里显示当前登录的人和一个**退出登录**按钮，因为平时显示这些的页眉在面板上没有。按下写入按钮，会像其他地方一样要求确认并填写原因，写入会记在这个人名下。
+面板是一块实体屏幕：HotLoop 在 `/?screen=<name>` 打开（见[HotLoop Glass](/zh-hans/iot/dashboards/#角色和屏幕)）。没有人登录时，它只显示一个输入框，“PIN 或工牌”，看不到工厂的任何内容。输入 PIN 后按 Enter，或者刷工牌。面板会打开它的 Glass 画面，角落里显示当前登录的人和一个**退出登录**按钮，因为平时显示这些的页眉在面板上没有。按下写入按钮，会像其他地方一样要求确认并填写原因，写入会记在这个人名下。
 
 空闲时限到后仍没人触碰屏幕，面板会让这个人退出并回到 PIN 输入框。服务器和页面一样会强制执行：空闲这么久的自助终端会话会被删除，之后用它的 Cookie 发出的写入会被 `401` 拒绝，所以关闭页面，或者页面卡死，都不会让某人一直处于登录状态。如果面板必须改用密码，输入框下面的“使用密码”就是普通登录，有普通的 12 小时，没有空闲限制，因为那是某个人自己的登录。
 
-算作触碰的有：点按、点击、按键或写入。不算的有：仪表板刷新数字，或实时推送，无论有没有人在场，它们都会继续。
+算作触碰的有：点按、点击、按键或写入。不算的有：Glass 画面刷新数字，或实时推送，无论有没有人在场，它们都会继续。
 
 ### 设置方法
 

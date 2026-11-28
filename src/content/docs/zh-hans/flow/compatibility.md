@@ -18,7 +18,7 @@ description: "逐个节点列出与 Node-RED 的每一处有意差异及其原�
 
 ## 完全不支持的内容
 
-**大多数 Node-RED 社区节点。** 它们是需要 Node.js 的 npm 包。需要 Node 的包不可能在这里运行。工厂实际依赖的 Modbus、仪表盘、PostgreSQL 和电子邮件，以各自的类型名称原生运行：参见 node-red-types.md。其他任何节点都会自行失败，并指明其类型，流程的其余部分照常启动。
+**大多数 Node-RED 社区节点。** 它们是需要 Node.js 的 npm 包。需要 Node 的包不可能在这里运行。工厂实际依赖的 Modbus、仪表盘节点（HotLoop Glass）、PostgreSQL 和电子邮件，以各自的类型名称原生运行：参见 node-red-types.md。其他任何节点都会自行失败，并指明其类型，流程的其余部分照常启动。
 
 ## JSONata
 
@@ -78,11 +78,11 @@ description: "逐个节点列出与 Node-RED 的每一处有意差异及其原�
 | `ui-group` | 部分 | Dashboard 2（FlowFuse）的配置，被接受，以便包含它的流程能原样加载和保存。Dashboard 2 的组件（ui-text、ui-button 等）没有提供，所以不会绘制任何内容。请使用 ui_ 节点。 |
 | `ui-page` | 部分 | Dashboard 2（FlowFuse）的配置，被接受，以便包含它的流程能原样加载和保存。Dashboard 2 的组件（ui-text、ui-button 等）没有提供，所以不会绘制任何内容。请使用 ui_ 节点。 |
 | `ui-theme` | 部分 | Dashboard 2（FlowFuse）的配置，被接受，以便包含它的流程能原样加载和保存。Dashboard 2 的组件（ui-text、ui-button 等）没有提供，所以不会绘制任何内容。请使用 ui_ 节点。 |
-| `ui_base` | 部分 | 仪表盘的主题：使用其名称（深色或浅色）和基础颜色。自定义字体、大小、组件颜色和站点标题会被接受，但不会应用。 |
+| `ui_base` | 部分 | HotLoop Glass 的主题：使用其名称（深色或浅色）和基础颜色。自定义字体、大小、组件颜色和站点标题会被接受，但不会应用。 |
 | `ui_group` | 部分 | 标签页上的一张卡片，宽度为 width 列，按标签页的顺序排列。它的组件排布在这么多列的网格中。 |
 | `ui_link` | 部分 | 一个打开其他地址的菜单项，仅限 http 或 https。图标被接受，但不会绘制。 |
 | `ui_spacer` | 部分 | 分组网格中的一个空单元格，width 列乘 height 行。它不显示任何内容，也不发送任何内容。 |
-| `ui_tab` | 部分 | 仪表盘的一个页面，按其顺序出现在菜单中。图标被接受，但不会绘制。被禁用或隐藏的标签页会被略过。 |
+| `ui_tab` | 部分 | HotLoop Glass 的一个页面，按其顺序出现在菜单中。图标被接受，但不会绘制。被禁用或隐藏的标签页会被略过。 |
 | `websocket-client` | 部分 | 向外连接，连接断开时自动重连，支持负载模式或整条消息模式。wss:// URL 与 Node-RED 一样，用系统根证书或 tls-config 的 CA，连同其客户端证书和服务器名称来检查服务器。 |
 | `websocket-listener` | 部分 | 提供一个 websocket 路径，支持负载模式或整条消息模式。该路径与 HTTP In 节点共用流程的路由表，因此不能遮住编辑器或管理 API，也不会与其他节点的路径冲突。停止读取的客户端会被断开，而不是无限制地排队，这是 Node-RED 不做的。 |
 

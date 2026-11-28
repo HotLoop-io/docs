@@ -18,7 +18,7 @@ Ein Knoten, der nur teilweise kompatibel ist und nicht sagt, wie, ist schlimmer 
 
 ## Gar nicht unterstützt
 
-**Die meisten Community-Knoten von Node-RED.** Es sind npm-Pakete, die Node.js brauchen. Es gibt keine Möglichkeit, dass ein Paket, das Node braucht, hier funktioniert. Die, auf die sich ein Werk verlässt, Modbus, das Dashboard, PostgreSQL und E-Mail, laufen nativ unter ihren eigenen Typnamen: siehe node-red-types.md. Jeder andere scheitert von selbst, mit genanntem Typ, und der Rest des Flows startet.
+**Die meisten Community-Knoten von Node-RED.** Es sind npm-Pakete, die Node.js brauchen. Es gibt keine Möglichkeit, dass ein Paket, das Node braucht, hier funktioniert. Die, auf die sich ein Werk verlässt, Modbus, die Dashboard-Knoten (HotLoop Glass), PostgreSQL und E-Mail, laufen nativ unter ihren eigenen Typnamen: siehe node-red-types.md. Jeder andere scheitert von selbst, mit genanntem Typ, und der Rest des Flows startet.
 
 ## JSONata
 
@@ -78,11 +78,11 @@ Drei Unterschiede zu Node-RED. `$moment` wird mit einem Fehler abgelehnt, der `$
 | `ui-group` | teilweise | Konfiguration von Dashboard 2 (FlowFuse), akzeptiert, damit ein Flow, der sie enthält, unverändert geladen und gespeichert wird. Die Widgets von Dashboard 2 (ui-text, ui-button und die übrigen) werden nicht bereitgestellt, daher zeichnet nichts es. Verwenden Sie die ui_-Knoten. |
 | `ui-page` | teilweise | Konfiguration von Dashboard 2 (FlowFuse), akzeptiert, damit ein Flow, der sie enthält, unverändert geladen und gespeichert wird. Die Widgets von Dashboard 2 (ui-text, ui-button und die übrigen) werden nicht bereitgestellt, daher zeichnet nichts es. Verwenden Sie die ui_-Knoten. |
 | `ui-theme` | teilweise | Konfiguration von Dashboard 2 (FlowFuse), akzeptiert, damit ein Flow, der sie enthält, unverändert geladen und gespeichert wird. Die Widgets von Dashboard 2 (ui-text, ui-button und die übrigen) werden nicht bereitgestellt, daher zeichnet nichts es. Verwenden Sie die ui_-Knoten. |
-| `ui_base` | teilweise | Das Design des Dashboards: Sein Name (dunkel oder hell) und die Grundfarbe werden verwendet. Eigene Schriften, Größen, Widget-Farben und der Seitentitel werden akzeptiert und nicht angewendet. |
+| `ui_base` | teilweise | Das Design von HotLoop Glass: Sein Name (dunkel oder hell) und die Grundfarbe werden verwendet. Eigene Schriften, Größen, Widget-Farben und der Seitentitel werden akzeptiert und nicht angewendet. |
 | `ui_group` | teilweise | Eine Karte auf einem Tab, width Spalten breit, in der Reihenfolge des Tabs. Ihre Widgets werden in einem Raster dieser Spaltenzahl angeordnet. |
 | `ui_link` | teilweise | Ein Menüeintrag, der eine andere Adresse öffnet, nur http oder https. Das Symbol wird akzeptiert und nicht gezeichnet. |
 | `ui_spacer` | teilweise | Eine leere Zelle im Raster der Gruppe, width Spalten mal height Zeilen. Sie zeigt nichts und sendet nichts. |
-| `ui_tab` | teilweise | Eine Seite des Dashboards, im Menü nach ihrer Reihenfolge. Das Symbol wird akzeptiert und nicht gezeichnet. Ein deaktivierter oder versteckter Tab wird weggelassen. |
+| `ui_tab` | teilweise | Eine Seite von HotLoop Glass, im Menü nach ihrer Reihenfolge. Das Symbol wird akzeptiert und nicht gezeichnet. Ein deaktivierter oder versteckter Tab wird weggelassen. |
 | `websocket-client` | teilweise | Verbindet sich nach außen und verbindet sich von selbst neu, wenn die Verbindung abbricht, im Nutzdaten-Modus oder im Ganze-Nachricht-Modus. Eine wss://-URL prüft den Server gegen die Systemwurzeln oder gegen die CA einer tls-config, mit ihrem Clientzertifikat und Servernamen, wie in Node-RED. |
 | `websocket-listener` | teilweise | Stellt einen Websocket-Pfad bereit, im Nutzdaten-Modus oder im Ganze-Nachricht-Modus. Der Pfad teilt sich die Routentabelle des Flows mit den HTTP-In-Knoten, sodass er weder den Editor noch die Admin-API überdecken noch mit dem Pfad eines anderen Knotens kollidieren kann. Ein Client, der aufhört zu lesen, wird getrennt, statt ohne Grenze in eine Warteschlange gestellt zu werden, was Node-RED nicht tut. |
 

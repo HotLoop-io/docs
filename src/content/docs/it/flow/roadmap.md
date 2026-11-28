@@ -165,7 +165,7 @@ Vanno in parallelo alle fasi. Nessuno sceglie un motore di flussi perché le ha,
 - Il progetto originale ha ancora la riga; non abbiamo chiesto loro di accettare la modifica
 - [x] Il test di svuotamento del collegamento durevole poteva contare uno scartato in più di quelli campionati come in coda. Il test era sbagliato, non la coda: aspettava 28 messaggi su 30 su disco e poi teneva lo svuotamento esattamente a ciò che aveva visto, mentre lo spool contava ancora gli ultimi. Quanti dei 30 sono su disco quando il collegamento va via dipende dai tempi, quindi ora tiene lo svuotamento a ciò che ha visto come minimo e ai 30 inviati come massimo
 - [x] Il test di kill del collegamento durevole passava in locale e falliva su un runner più lento. La coda contava un messaggio come in attesa prima che fosse su disco, così una copia presa nel momento in cui il conteggio arrivava a 100 poteva essere corta di uno. Ora conta dopo il commit
-- [x] L'editor, il testo dei nodi e la pagina della dashboard in 13 lingue oltre all'inglese, con un glossario condiviso
+- [x] L'editor, il testo dei nodi e la pagina Glass in 13 lingue oltre all'inglese, con un glossario condiviso
 - [x] Kafka out, e ntfy, gotify e discord out, con le impostazioni di notifica che core ha già
 - [x] Un collegamento durevole verso InfluxDB si mette in pari a lotti fino a 256, così un'ora di arretrato si svuota in secondi e non in minuti
 - [x] I nodi connettore di Node-RED che serve a una migrazione di impianto (server Modbus su un'interfaccia di rete, e-mail, postgres e i nodi della dashboard), eseguiti in modo nativo

@@ -16,7 +16,7 @@ El aprovisionador lo vuelve a leer en cada pasada, así que un perfil más nuevo
 | `revision` | Un número entero desde 1. La pantalla y las alarmas solo se reemplazan cuando es mayor que la revisión que las creó. |
 | `device` | `id`, `name`, `options` (las opciones del conector, como `browseRoot`, `arrayElements` y `browseMaxNodes`) y `points`, los nombres de variable que HotLoop conserva del PLC. |
 | `alarms` | Definiciones de alarma de HotLoop, cada una con un `id`. |
-| `dashboard` | Una pantalla de HotLoop, con un `id`. Un [panel](/es/iot/dashboards/) es una lista de tarjetas. |
+| `dashboard` | Una pantalla de HotLoop, con un `id`. Una [pantalla Glass](/es/iot/dashboards/) es una lista de tarjetas. |
 
 Un perfil crea una pantalla. Crea un dispositivo a partir de `device`, o varios a partir de `devices`, que se describe a continuación.
 
@@ -58,7 +58,7 @@ Este es el perfil que hay detrás de las capturas de la [vista general](/es/code
 }
 ```
 
-El `tag` de una tarjeta es el id del dispositivo, una barra y el nombre del punto. Los tipos de tarjeta, las condiciones de alarma y el resto de las claves de una pantalla son los mismos que en los [paneles](/es/iot/dashboards/) de HotLoop y [la API HTTP](/es/iot/api/).
+El `tag` de una tarjeta es el id del dispositivo, una barra y el nombre del punto. Los tipos de tarjeta, las condiciones de alarma y el resto de las claves de una pantalla son los mismos que en las [pantallas Glass](/es/iot/dashboards/) de HotLoop y [la API HTTP](/es/iot/api/).
 
 ## Qué hace el aprovisionador con él
 

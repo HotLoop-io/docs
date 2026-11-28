@@ -18,7 +18,7 @@ Un nodo que es compatible solo en parte y no dice cómo es peor que uno claramen
 
 ## Lo que no se admite en absoluto
 
-**La mayoría de los nodos de la comunidad de Node-RED.** Son paquetes npm que necesitan Node.js. No hay forma de que un paquete que necesita Node funcione aquí. Los que una planta usa de verdad, Modbus, el panel, PostgreSQL y el correo electrónico, se ejecutan de forma nativa con sus propios nombres de tipo: consulte node-red-types.md. Cualquier otro falla por sí solo, con su tipo indicado, y el resto del flujo arranca.
+**La mayoría de los nodos de la comunidad de Node-RED.** Son paquetes npm que necesitan Node.js. No hay forma de que un paquete que necesita Node funcione aquí. Los que una planta usa de verdad, Modbus, los nodos de dashboard (HotLoop Glass), PostgreSQL y el correo electrónico, se ejecutan de forma nativa con sus propios nombres de tipo: consulte node-red-types.md. Cualquier otro falla por sí solo, con su tipo indicado, y el resto del flujo arranca.
 
 ## JSONata
 
@@ -78,11 +78,11 @@ Tres diferencias con Node-RED. `$moment` se rechaza con un error que nombra `$fr
 | `ui-group` | parcial | Configuración de Dashboard 2 (FlowFuse), aceptada para que un flujo que la contiene se cargue y se guarde sin cambios. Los widgets de Dashboard 2 (ui-text, ui-button y el resto) no se proporcionan, así que nada lo dibuja. Use los nodos ui_. |
 | `ui-page` | parcial | Configuración de Dashboard 2 (FlowFuse), aceptada para que un flujo que la contiene se cargue y se guarde sin cambios. Los widgets de Dashboard 2 (ui-text, ui-button y el resto) no se proporcionan, así que nada lo dibuja. Use los nodos ui_. |
 | `ui-theme` | parcial | Configuración de Dashboard 2 (FlowFuse), aceptada para que un flujo que la contiene se cargue y se guarde sin cambios. Los widgets de Dashboard 2 (ui-text, ui-button y el resto) no se proporcionan, así que nada lo dibuja. Use los nodos ui_. |
-| `ui_base` | parcial | El tema del panel: se usan su nombre (oscuro o claro) y el color base. Las fuentes personalizadas, los tamaños, los colores de los widgets y el título del sitio se aceptan y no se aplican. |
+| `ui_base` | parcial | El tema de HotLoop Glass: se usan su nombre (oscuro o claro) y el color base. Las fuentes personalizadas, los tamaños, los colores de los widgets y el título del sitio se aceptan y no se aplican. |
 | `ui_group` | parcial | Una tarjeta en una pestaña, de width columnas de ancho, en el orden de la pestaña. Sus widgets se distribuyen en una cuadrícula de esas columnas. |
 | `ui_link` | parcial | Una entrada de menú que abre otra dirección, solo http o https. El icono se acepta y no se dibuja. |
 | `ui_spacer` | parcial | Una celda vacía en la cuadrícula del grupo, de width columnas por height filas. No muestra nada y no envía nada. |
-| `ui_tab` | parcial | Una página del panel, en el menú según su orden. El icono se acepta y no se dibuja. Una pestaña desactivada u oculta se omite. |
+| `ui_tab` | parcial | Una página de HotLoop Glass, en el menú según su orden. El icono se acepta y no se dibuja. Una pestaña desactivada u oculta se omite. |
 | `websocket-client` | parcial | Se conecta hacia fuera y se reconecta por sí solo cuando la conexión se cae, en modo de carga útil o en modo de mensaje completo. Una URL wss:// comprueba el servidor con las raíces del sistema, o con la CA de un tls-config, con su certificado de cliente y su nombre de servidor, como en Node-RED. |
 | `websocket-listener` | parcial | Sirve una ruta websocket, en modo de carga útil o en modo de mensaje completo. La ruta comparte la tabla de rutas del flujo con los nodos HTTP In, así que no puede tapar el editor ni la API de administración y no puede chocar con la ruta de otro nodo. Un cliente que deja de leer se desconecta en lugar de acumular cola sin límite, algo que Node-RED no hace. |
 

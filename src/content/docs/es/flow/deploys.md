@@ -83,7 +83,7 @@ Se niega de tres maneras, antes de escribir nada. Un `HotLoop-Flow-Deployment-Re
 
 **Import y Export** hacen lo mismo para una selección, un flujo o todo, con un cuadro para copiar, un botón Download y un selector de archivos al importar. La basura recibe un motivo («el id a aparece dos veces», «la entrada 1 no tiene id») y el diálogo sigue abierto. Un tipo de nodo que este runtime no tiene entra en gris y con trazo discontinuo, y la importación le dice cuáles, porque un nodo descartado en silencio es peor que uno ruidoso.
 
-Una pantalla forma parte de ese archivo. El panel de control que dibuja un flujo (`ui_tab`, `ui_group` y los widgets) son nodos del flujo, así que las pantallas de un cliente viajan con sus flujos por Export e Import, y ninguna vive dentro de HotLoop Flow.
+Una pantalla forma parte de ese archivo. Las pantallas HotLoop Glass que dibuja un flujo (`ui_tab`, `ui_group` y los widgets) son nodos del flujo, así que las pantallas de un cliente viajan con sus flujos por Export e Import, y ninguna vive dentro de HotLoop Flow.
 
 **Los subflujos se editan en su propio lienzo.** Pulse *+ subflow* y se abre con sus puertos de entrada y salida. Conéctelos a los nodos de dentro como cualquier otra cosa. *Subflow properties* fija el nombre, el color, cuántas salidas tiene y las propiedades que puede definir una instancia. Las instancias en los flujos acompañan cuando cambia la forma, y la paleta lista todos los subflujos para que suelte uno. Haga doble clic en una instancia para darle su propio nombre y su propio valor para cada propiedad. Un subflujo no puede colocarse dentro de sí mismo ni dentro de uno que lo contiene, y uno que aún está en uso no puede borrarse. El editor lo dice en lugar de dejar que lo descubra el siguiente despliegue.
 

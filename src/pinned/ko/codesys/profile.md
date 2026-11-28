@@ -16,7 +16,7 @@ sidebar:
 | `revision` | 1부터 시작하는 정수. 화면과 알람은 이 값이 그것들을 만든 리비전보다 높을 때만 교체됩니다. |
 | `device` | `id`, `name`, `options`(`browseRoot`, `arrayElements`, `browseMaxNodes` 같은 커넥터 옵션), 그리고 HotLoop이 PLC에서 유지할 변수 이름인 `points`. |
 | `alarms` | `id`가 각각 있는 HotLoop 알람 정의. |
-| `dashboard` | `id`가 있는 HotLoop 화면 하나. [대시보드](/ko/iot/dashboards/)는 카드의 목록입니다. |
+| `dashboard` | `id`가 있는 HotLoop 화면 하나. [Glass 화면](/ko/iot/dashboards/)은 카드의 목록입니다. |
 
 프로필 하나는 화면 하나를 만듭니다. `device`로 장치 하나를, 또는 아래에서 설명하는 `devices`로 여러 개를 만듭니다.
 
@@ -58,7 +58,7 @@ sidebar:
 }
 ```
 
-카드의 `tag`는 장치 id, 슬래시, 포인트 이름입니다. 카드 유형, 알람 조건, 화면의 나머지 키는 HotLoop의 [대시보드](/ko/iot/dashboards/) 및 [HTTP API](/ko/iot/api/)와 같습니다.
+카드의 `tag`는 장치 id, 슬래시, 포인트 이름입니다. 카드 유형, 알람 조건, 화면의 나머지 키는 HotLoop의 [Glass 화면](/ko/iot/dashboards/) 및 [HTTP API](/ko/iot/api/)와 같습니다.
 
 ## 프로비저너가 프로필로 하는 일
 

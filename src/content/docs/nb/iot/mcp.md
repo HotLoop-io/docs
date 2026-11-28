@@ -275,7 +275,7 @@ Verktøyene finnes også i `--mcp-stdio`: prosessen bygger den samme API-servere
 | `update_recipe` | `PUT /api/recipes/{id}` | `recipes.write` |
 | `delete_recipe` | `DELETE /api/recipes/{id}` | `recipes.write` |
 
-**Dashbord og tavlen**
+**Glass-skjermbilder og tavlen**
 
 | Verktøy | Rute | Tillatelse |
 |---|---|---|
@@ -293,11 +293,11 @@ Verktøyene finnes også i `--mcp-stdio`: prosessen bygger den samme API-servere
 
 `import_codesys_alarms` tar filen CODESYS-IDE-ets Export Alarms skrev, som `contentBase64` (bytene slik de er på disk, som IDE-et skriver som UTF-16) eller som `content` (teksten, hvis du har den som tekst), med `deviceId` alarmene hører til og, hvis du vil ha dem, `application` og `defaultPriority`. La i fred gir den bare en forhåndsvisning: den sier hvilke alarmer som ville kommet over og hvilke som ikke ville, lagrer ingenting og trenger ingen begrunnelse. Med `apply` true lagrer den dem som alarmdefinisjoner, og da trenger den en begrunnelse og MCP-skrivebryteren som hvert verktøy som endrer konfigurasjon.
 
-`screen_export` svarer et dashbord som en HotLoop-skjermfil ([Skjermfiler](/nb/iot/screen-file/)), og `screen_import` tar imot en, på denne installasjonen eller en annen. Den spør først: `dryRun` er true med mindre du sier false, og en prøvekjøring lagrer ingenting og svarer med rapporten med hvert problem listet og referansene til `remap`. En ekte import trenger `dryRun` false, en begrunnelse og MCP-skrivebryteren, og en id som finnes avvises med mindre `replace` er true. Skjermen er kundens data, så filen er måten den flyttes mellom installasjoner, aldri kode.
+`screen_export` svarer et Glass-skjermbilde som en HotLoop-skjermfil ([Skjermfiler](/nb/iot/screen-file/)), og `screen_import` tar imot en, på denne installasjonen eller en annen. Den spør først: `dryRun` er true med mindre du sier false, og en prøvekjøring lagrer ingenting og svarer med rapporten med hvert problem listet og referansene til `remap`. En ekte import trenger `dryRun` false, en begrunnelse og MCP-skrivebryteren, og en id som finnes avvises med mindre `replace` er true. Skjermen er kundens data, så filen er måten den flyttes mellom installasjoner, aldri kode.
 
 ### Lesinger og prøvekjøringer
 
-En agent som kan endre et dashbord, en megler eller en node i utstyrstreet må kunne lese hva som er der først, så hvert objekt et verktøy ovenfor endrer har en lesing her, og redigerernes prøvekjøringer er også verktøy. Hver er en rute kjørt gjennom sin egen håndterer med lesetillatelsen den ruten ber om. En lesing svarer uten begrunnelse og uten skrivebryteren, og en kaller skriverollen utelater kan likevel gjøre dem, fordi de bærer en lesetillatelse og ingenting mer. De tre prøvekjøringene (`validate_automation`, `validate_script` og `browse_device`) endrer ingenting; de to som sjekker en body bærer skrivetillatelsen ruten ber om, så de blir bak skriverollen.
+En agent som kan endre et Glass-skjermbilde, en megler eller en node i utstyrstreet må kunne lese hva som er der først, så hvert objekt et verktøy ovenfor endrer har en lesing her, og redigerernes prøvekjøringer er også verktøy. Hver er en rute kjørt gjennom sin egen håndterer med lesetillatelsen den ruten ber om. En lesing svarer uten begrunnelse og uten skrivebryteren, og en kaller skriverollen utelater kan likevel gjøre dem, fordi de bærer en lesetillatelse og ingenting mer. De tre prøvekjøringene (`validate_automation`, `validate_script` og `browse_device`) endrer ingenting; de to som sjekker en body bærer skrivetillatelsen ruten ber om, så de blir bak skriverollen.
 
 | Verktøy | Rute | Tillatelse |
 |---|---|---|

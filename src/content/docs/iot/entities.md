@@ -47,7 +47,7 @@ The first time a tag is made writable it also gets a **control entity**:
 A control entity is never removed because its tag was disarmed. The write gate
 refuses writes to a disarmed tag the way it always has, and the entity's
 `armed` attribute goes `false` so a screen can gray the control out. Keeping the
-entity is the point: an automation or a dashboard that names
+entity is the point: an automation or a Glass screen that names
 `switch.press_01_pump` should not break because somebody disarmed the pump for
 a shift.
 
@@ -337,7 +337,7 @@ understands this one.
 
 Every role holds `entities.read`: an entity's state is a tag's value under
 another name, which a viewer can already read. Only admin holds
-`entities.write`: the entity_id is the name every automation, dashboard and
+`entities.write`: the entity_id is the name every automation, Glass screen and
 agent refers to the entity by, and changing it is configuration, not
 operation.
 

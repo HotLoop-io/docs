@@ -1,6 +1,6 @@
 ---
 title: "Oversikt over HotLoop IoT"
-description: "HotLoop IoT er automatiseringsgrunnlaget: entiteter, automasjoner, dashbord, alarmer, MQTT-oppdagelse og alle drivere, i Go, på SQLite eller PostgreSQL."
+description: "HotLoop IoT er automatiseringsgrunnlaget: entiteter, automasjoner, Glass-skjermbilder, alarmer, MQTT-oppdagelse og drivere, i Go, på SQLite eller Postgres."
 sidebar:
   label: "Oversikt"
 ---
@@ -18,10 +18,10 @@ Et større produkt tar aldri noe fra det. [Edge](/nb/edge/overview/) er IoT plus
 - **Entiteter og utstyrstreet.** Hver tag får en entitet med en id som aldri endres, hengt på ett ISA-95-tre. [Entiteter](/nb/iot/entities/), [utstyrstreet](/nb/iot/equipment/).
 - **Automasjoner, blueprints, skript og oppskrifter.** Regler som kompileres når du lagrer, navngitte sekvenser og settpunktsett som går gjennom skriveporten. [Automasjoner](/nb/iot/automations/), [blueprints](/nb/iot/blueprints/), [skript](/nb/iot/scripts/), [oppskrifter](/nb/iot/recipes/).
 - **Hjelpere, loggboken og solen.** Verdiene folkene dine eier, én tidslinje over alt som skjedde, og soloppgang regnet ut på boksen. [Hjelpere](/nb/iot/helpers/), [loggbok](/nb/iot/logbook/), [solen](/nb/iot/sun/).
-- **Dashbord, varsler og MCP.** Skjermbilder bygget per rolle, alarmer som ringer en telefon og en agent som kan lese anlegget og bare røre det du har armert. [Dashbord](/nb/iot/dashboards/), [varsler](/nb/iot/notifications/), [MCP](/nb/iot/mcp/).
+- **Glass, varsler og MCP.** HotLoop Glass-skjermbilder bygget per rolle, alarmer som varsler en telefon og en agent som kan lese anlegget og bare røre det du har armert. [HotLoop Glass](/nb/iot/dashboards/), [varsler](/nb/iot/notifications/), [MCP](/nb/iot/mcp/).
 - **Alle protokolldrivere (en CODESYS-runtime etter symbolnavn og OPC UA PubSub over UADP inkludert), MQTT med oppdagelse og en innebygd broker.** [Protokoller](/nb/iot/protocols/), [brokeren](/nb/iot/broker/), [MQTT-oppdagelse](/nb/iot/mqtt-discovery/), [nettverksoppdagelse](/nb/iot/network-discovery/).
 - **UniFi, skrivebeskyttet til du armerer en kommando,** og **historikk skrevet ut til din egen database eller til en Kafka-broker.** UniFi leser nettverket, og de få punktene som er kommandoer (en lokaliserings-LED, en omstart, en PoE-strømsyklus, et trådløst nettverk på eller av, en klientblokkering) gjør ingenting før noen merker den taggen som skrivbar. [UniFi](/nb/iot/unifi/), [historian-mål](/nb/iot/historian-targets/).
-- **Vær, energi, skjermbilder som reiser og tretten språk til.** En takstasjon er én entitet. En måler er en tag lest som brukt energi, lagret i 15-minutters intervaller med tariff og effektavgift. Et dashbord eksporteres til en fil og importeres i en annen installasjon, og en CODESYS-visualisering importeres som et skjermbilde. Nettgrensesnittet snakker engelsk og tretten språk til. [Energi](/nb/iot/energy/), [vær](/nb/iot/weather/), [skjermfiler](/nb/iot/screen-file/), [CODESYS-skjermbilder](/nb/iot/codesys-screen-import/), [språk](/nb/iot/languages/).
+- **Vær, energi, skjermbilder som reiser og tretten språk til.** En takstasjon er én entitet. En måler er en tag lest som brukt energi, lagret i 15-minutters intervaller med tariff og effektavgift. Et Glass-skjermbilde eksporteres til en fil og importeres i en annen installasjon, og en CODESYS-visualisering importeres som et skjermbilde. Nettgrensesnittet snakker engelsk og tretten språk til. [Energi](/nb/iot/energy/), [vær](/nb/iot/weather/), [skjermfiler](/nb/iot/screen-file/), [CODESYS-skjermbilder](/nb/iot/codesys-screen-import/), [språk](/nb/iot/languages/).
 - **Brukere, sikkerhetskopier og migreringer som bare legger til.** [Autentisering](/nb/iot/authentication/), [sikkerhetskopier](/nb/iot/backup/), [migreringer](/nb/iot/migrations/) og [HTTP-API-et](/nb/iot/api/).
 
 [Skriveporten](/nb/gateway/write-gate/) er den ene siden du bør lese før et ekte anlegg ser noe av dette. Den gjelder for alle produkter.

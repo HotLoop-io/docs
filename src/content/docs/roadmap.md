@@ -13,7 +13,7 @@ list it isn't getting done, so put it on the list.
 **HotLoop is an automation platform for the plant floor, written from scratch
 in Go.** One static binary. No Python, no runtime to babysit, no privileged
 container, no capability it doesn't need. Entities, automations, helpers,
-scripts, a logbook, dashboards, notifications, MCP, and MQTT with discovery, on
+scripts, a logbook, Glass screens, notifications, MCP, and MQTT with discovery, on
 top of the industrial layer: real PLC protocols, a real historian, ISA-18.2
 alarms, OPC UA, Sparkplug B.
 
@@ -31,7 +31,7 @@ you need.
 
 | Product | What it is | Databases | Where it stands |
 |---|---|---|---|
-| **HotLoop IoT** | Entities, automations, helpers, scripts, the logbook, dashboards, notifications, MCP, MQTT with discovery, the ISA-18.2 alarm engine, backups and every driver. The base Edge and the Gateway are built on | SQLite or Postgres | Split out: its own image (`hotloop-iot`, amd64, arm64, arm/v7), chart and Quadlet units, built and published by every tag. Shipped in 4.18.10 |
+| **HotLoop IoT** | Entities, automations, helpers, scripts, the logbook, Glass screens, notifications, MCP, MQTT with discovery, the ISA-18.2 alarm engine, backups and every driver. The base Edge and the Gateway are built on | SQLite or Postgres | Split out: its own image (`hotloop-iot`, amd64, arm64, arm/v7), chart and Quadlet units, built and published by every tag. Shipped in 4.18.10 |
 | **HotLoop Edge** | IoT, plus the OPC UA server, store and forward upstream, and local screens at the machine | SQLite, Postgres or TimescaleDB | Split out: its own image (`hotloop-edge`, amd64, arm64, arm/v7), chart and Quadlet units, built and published by every tag. Shipped in 4.18.10 (the Gateway runs at the edge and publishes Sparkplug upstream since 4.5.0) |
 | **HotLoop Gateway** | Edge, plus fleet, multi-site and scheduled reports. The site brain | SQLite, Postgres or TimescaleDB | Shipping |
 | **HotLoop Edge Relay** | Dumb and tough: poll, forward, survive. No database, no UI. Its own product, not Edge with the screen unplugged | none | Shipping. Every release publishes its image and chart from 4.16.0 on |
@@ -138,14 +138,14 @@ thing is in [Entities](/iot/entities/) and [the equipment tree and labels](/iot/
 - [x] The automation language: condition, wait and stop steps in a sequence,
       and `forSec` on a state trigger ("on for five minutes")
 
-### Phase 3: dashboards
+### Phase 3: Glass screens
 
 This is where "better and cooler" has to be obvious from across the room.
 
-- [x] Dashboard builder: cards, drag and drop, as many dashboards as you want.
+- [x] Glass screen builder: cards, drag and drop, as many Glass screens as you want.
       Saves name the version they started from, so two people building one
-      page can't overwrite each other unseen; see [Dashboards](/iot/dashboards/)
-- [x] Screen files: a dashboard saved as a versioned file and imported into
+      page can't overwrite each other unseen; see [HotLoop Glass](/iot/dashboards/)
+- [x] Screen files: a Glass screen saved as a versioned file and imported into
       another install, so a customer's screens are theirs and never part of the
       product; every missing tag or device is listed and mapped before anything is
       saved. See [Screen files](/iot/screen-file/)
@@ -153,12 +153,12 @@ This is where "better and cooler" has to be obvious from across the room.
       confirmation, script buttons, alarm lists, markdown, camera, a floor plan
       with live tags on it, recipe pickers and the plant status strip. A card
       commands nothing itself; a button writes through the write gate
-- [x] Per-role and per-screen dashboards; the wall board is one of them, in the
+- [x] Per-role and per-screen Glass screens; the wall board is one of them, in the
       same switcher and taking the same assignments
 - [x] Looks the same on a panel PC, a laptop and a phone: one layout that
       folds from twelve columns to one, tested at five widths
 - [x] The web UI in English and 13 more languages: Spanish, French, Italian, German, Norwegian, Bulgarian, Greek, Korean, Japanese, Vietnamese, Hindi, Simplified Chinese and Arabic (right to left), chosen in the top bar and kept in the browser. See [Languages](/iot/languages/)
-- Built so the Edge HMI can be made from it: a dashboard bound to a screen name
+- Built so the Edge HMI can be made from it: a Glass screen bound to a screen name
   opens at `/?screen=<name>` with no header and no tabs
 ### Phase 4: integrations and discovery
 
@@ -184,7 +184,7 @@ This is where "better and cooler" has to be obvious from across the room.
       until a deployment gives it both. Tested against real avahi, MiniDLNA
       and udhcpc; not yet against real devices on the bench. See
       [Network discovery](/iot/network-discovery/)
-- [x] CODESYS, the PLC's variables by the names the programmer gave them, through the runtime's own OPC UA server: discovery of what the application exports, reads and writes, a first dashboard from the setup, and a reconnect with no hands after a restart or a download. Proven against a 4.22.0.0 runtime in a container running HotLoop's lab program and a second, much larger program, and on bare metal (2026-11-17). See [CODESYS](/iot/protocols/#codesys)
+- [x] CODESYS, the PLC's variables by the names the programmer gave them, through the runtime's own OPC UA server: discovery of what the application exports, reads and writes, a first Glass screen from the setup, and a reconnect with no hands after a restart or a download. Proven against a 4.22.0.0 runtime in a container running HotLoop's lab program and a second, much larger program, and on bare metal (2026-11-17). See [CODESYS](/iot/protocols/#codesys)
 - [x] BACnet/IP and SNMP, read-only, see [Protocols and drivers](/iot/protocols/)
 - [x] ONVIF cameras: discovery (WS-Discovery), device information, every media
       profile's stream and snapshot address (Media and Media2), PTZ position and
@@ -218,7 +218,7 @@ This is where "better and cooler" has to be obvious from across the room.
 
 ### Phase 5: energy, phones, notifications
 
-- [x] Energy: kWh, gas, water, compressed air, and cost per unit made. One energy dashboard, pointed at a factory floor.
+- [x] Energy: kWh, gas, water, compressed air, and cost per unit made. One energy Glass screen, pointed at a factory floor.
       A meter is a tag read as a counter or a power, kept in 15 minute buckets in
       the database (migration 0029), priced as it is counted by a flat or
       time-of-use tariff, so a price changed later never changes what last month
@@ -453,7 +453,7 @@ Every product is checked against the current stable Ignition release, so a plant
       watch the queue replay. The one thing that blocked on the uplink was
       the edge publisher's start, and it took the whole Edge down with it
       at boot; fixed with store and forward. The HMI screens themselves
-      come with the Phase 3 dashboards
+      come with the Phase 3 Glass screens
 - [x] HMI writes that name a human. On your own computer you're already signed
       in, so a write goes straight through and logs you. A shared kiosk panel
       signs operators in with a PIN or badge and signs them out when idle,
@@ -672,7 +672,7 @@ say what changed for a running site.
 - [x] **MCP could read most of what it could not change.** Twenty-seven tools
       commanded equipment, ran scripts and applied recipes, and a blueprint could
       be previewed but never made into a rule, an alarm could be acknowledged but
-      not shelved, and no device, tag, helper, rule, script, recipe, dashboard or
+      not shelved, and no device, tag, helper, rule, script, recipe, Glass screen or
       UniFi network could be made or changed at all. Sixty-four tools now do, and
       forty-two more reach the administrator's own functions (users, settings,
       backups, escalation, historian targets, broker logins, the fleet, reports),
@@ -686,7 +686,7 @@ say what changed for a running site.
       CODESYS Export Alarms file, and the only way to do it from an agent was
       curl. `import_codesys_alarms` previews and applies it through the same
       route, with a reason on apply. Twenty-four reads now sit beside the
-      writes they belong to (alarm definitions, dashboards, the board, the equipment tree, labels,
+      writes they belong to (alarm definitions, Glass screens, the board, the equipment tree, labels,
       discovered devices, network finds, brokers, integrations, blueprints,
       scripts, runs, the UniFi consoles and their networks), and
       `validate_automation`, `validate_script` and `browse_device` are the

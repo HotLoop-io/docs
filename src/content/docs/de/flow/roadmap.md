@@ -165,7 +165,7 @@ Diese laufen neben den Phasen her. Niemand wählt eine Flow-Engine, weil sie sie
 - Das ursprüngliche Projekt hat die Zeile noch; wir haben nicht darum gebeten, die Änderung zu übernehmen
 - [x] Der Purge-Test der dauerhaften Verbindung konnte einen Verworfenen mehr zählen, als er als eingereiht abgetastet hatte. Der Test war falsch, nicht die Warteschlange: Er wartete auf 28 von 30 Nachrichten auf der Platte und hielt den Purge dann auf genau das, was er gesehen hatte, während der Spool die letzten noch zählte. Wie viele der 30 auf der Platte sind, wenn die Verbindung geht, hängt vom Timing ab, also hält er den Purge jetzt auf das Gesehene als Untergrenze und auf die 30 gesendeten als Obergrenze
 - [x] Der Kill-Test der dauerhaften Verbindung bestand lokal und scheiterte auf einem langsameren Runner. Die Warteschlange zählte eine Nachricht als wartend, bevor sie auf der Platte war, sodass eine Kopie, die genau dann gezogen wurde, als der Zähler 100 erreichte, um eine zu kurz sein konnte. Jetzt zählt sie nach dem Commit
-- [x] Der Editor, der Knotentext und die Dashboard-Seite in 13 Sprachen außer Englisch, mit einem gemeinsamen Glossar
+- [x] Der Editor, der Knotentext und die Glass-Seite in 13 Sprachen außer Englisch, mit einem gemeinsamen Glossar
 - [x] Kafka out sowie ntfy, gotify und discord out, mit den Benachrichtigungseinstellungen, die der Kern schon hat
 - [x] Eine dauerhafte Verbindung zu InfluxDB holt in Stapeln von bis zu 256 auf, sodass ein Rückstau von einer Stunde in Sekunden statt Minuten abgebaut wird
 - [x] Die Node-RED-Konnektorknoten, die eine Werksmigration braucht (Modbus-Server an einer Netzwerkschnittstelle, E-Mail, postgres und die Dashboard-Knoten), nativ ausgeführt

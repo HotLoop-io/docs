@@ -9,7 +9,7 @@ Sus operadores ya tienen una pantalla de CODESYS. Expórtela desde el IDE, impó
 
 En el IDE de CODESYS, seleccione la visualización en el árbol del proyecto y use **Proyecto, Exportar** (la exportación nativa de CODESYS, un archivo `.export`). No **Exportar PLCopenXML**: ese archivo no lleva ninguna visualización, y HotLoop lo dice si lo elige.
 
-En la pantalla Paneles, **Importar**, elija el archivo `.export` y **Leer el archivo**. Le dice:
+En la pantalla Glass, **Importar**, elija el archivo `.export` y **Leer el archivo**. Le dice:
 
 * la visualización que encontró (un archivo con varias le pregunta cuál),
 * cada tag que la pantalla lee y que esta instalación no tiene. Las variables llegan como `plc/<GVL>.<variable>`: asigne el dispositivo `plc` al dispositivo de HotLoop en el que está el PLC y todos los tags se mueven a la vez, o asigne los tags uno por uno,
@@ -58,7 +58,7 @@ Los estilos de texto, las fuentes y los colores del estilo de CODESYS son los de
 
 ## Cómo lee el archivo
 
-CODESYS documenta que la exportación nativa existe y es XML, pero no documenta qué contiene. El lector de aquí sigue lo que escribe el propio IDE (CODESYS 3.5 SP22, Visualization 4.10): cada elemento guarda sus ajustes como una lista de miembros numerados, y el número es el CRC-32 de la ruta del miembro en la descripción del elemento, como `m_StaticPosition.iX`, que el IDE instala a su lado. Los árboles de elementos del propio IDE enumeran cada ruta con su id (`ITypeNode.CompletePath` y `CRCIdNumber`); los ids de la variable de invisibilidad (`m_pStateVariables..State.bInvisible`, 2880254039) y de la variable de cambio de color (`m_pColorVariables..ToggleColor`, 1999528970) salen de ahí, y el primero es el id con el que el ejemplo Refrigerator de CODESYS guarda el `NOT Glob_Var.DoorOpen` de su grupo. Las pruebas contienen valores leídos de la exportación del propio IDE. Un ajuste que lleva una variable y no se lee se informa como arriba, así que una pantalla nunca se importa como completa cuando no lo es.
+CODESYS documenta que la exportación nativa existe y es XML, pero no documenta qué contiene. El lector de aquí sigue lo que escribe el propio IDE (CODESYS 3.5 SP22, Visualization 4.10): cada elemento guarda sus ajustes como una lista de miembros numerados, y el número es el CRC-32 de la ruta del miembro en la descripción del elemento, como `m_StaticPosition.iX`, que el IDE instala a su lado. Los árboles de elementos del propio IDE enumeran cada ruta con su id (`ITypeNode.CompletePath` y `CRCIdNumber`); los ids de la variable de invisibilidad (`m_pStateVariables..State.bInvisible`, 2880254039) y de la variable de cambio de color (`m_pColorVariables..ToggleColor`, 1999528970) salen de ahí, y el primero es el id con el que el ejemplo Refrigerator de CODESYS guarda el `NOT Glob_Var.DoorOpen` de su grupo. Las pruebas contienen valores leídos de la exportación del propio IDE. El ejemplo Refrigerator del propio CODESYS (su Live_Visu, exportado desde el IDE) se importa con 23 de sus 27 elementos colocados; los 4 que informa son polígonos cuyo grupo oculta la variable de la puerta, que permanecen en la imagen de fondo (se dice en la importación, cada uno con su motivo). Un ajuste que lleva una variable y no se lee se informa como arriba, así que una pantalla nunca se importa como completa cuando no lo es.
 
 ## El siguiente paso
 

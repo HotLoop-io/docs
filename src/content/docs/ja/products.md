@@ -25,7 +25,7 @@ HotLoop は現場のための 8 つの製品です。サイトとともに成長
 | <span class="sr-only">詳細</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
 |---|---|---|---|---|
 | 用途 | オートメーションの土台。Pi、NUC、キャビネットの中の箱 | 機械のそばに置く箱。上位との接続が切れても動き続けます | サイトの頭脳 | ポーリングして、転送して、生き残る。データベースも UI もありません |
-| エンティティ、オートメーション、ヘルパー、スクリプト、レシピ、ブループリント、ダッシュボード、ログブック、お知らせ、MCP、ディスカバリー付き MQTT、ISA-18.2 アラーム、バックアップ、すべてのドライバー | はい | はい | はい | ドライバーのみ |
+| エンティティ、オートメーション、ヘルパー、スクリプト、レシピ、ブループリント、Glass画面、ログブック、お知らせ、MCP、ディスカバリー付き MQTT、ISA-18.2 アラーム、バックアップ、すべてのドライバー | はい | はい | はい | ドライバーのみ |
 | OPC UA サーバー、蓄積転送付きの Sparkplug エッジ配信 | | はい | はい | 配信のみ |
 | フリート、マルチサイト、定期レポート | | | はい | |
 | イメージ | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |

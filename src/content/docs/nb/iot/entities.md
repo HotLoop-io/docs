@@ -30,7 +30,7 @@ Første gang en tag gjøres skrivbar, får den også en **styre-entitet**:
 | int- og float-familiene | `number` |
 | `string`, `text`, `char` | `text` |
 
-En styre-entitet fjernes aldri fordi taggen ble avarmert. Skriveporten avviser skriving til en avarmert tag slik den alltid har gjort, og attributtet `armed` på entiteten blir `false`, så et skjermbilde kan gråe ut kontrollen. Å beholde entiteten er hele poenget: en automatisering eller et dashbord som nevner `switch.press_01_pump` skal ikke gå i stykker fordi noen avarmerte pumpen for et skift.
+En styre-entitet fjernes aldri fordi taggen ble avarmert. Skriveporten avviser skriving til en avarmert tag slik den alltid har gjort, og attributtet `armed` på entiteten blir `false`, så et skjermbilde kan gråe ut kontrollen. Å beholde entiteten er hele poenget: en automatisering eller et Glass-skjermbilde som nevner `switch.press_01_pump` skal ikke gå i stykker fordi noen avarmerte pumpen for et skift.
 
 Eksisterende tags får entitetene sine i selve oppgraderingen: migreringen `0005_entities.sql` fyller inn en lese-entitet for hver tag og en styre-entitet for hver tag som allerede er skrivbar, i den samme transaksjonen som oppretter tabellene. Enten har hver tag entiteten sin når den nye versjonen betjener sin første forespørsel, eller så er ingenting endret.
 
@@ -197,7 +197,7 @@ Entitets-endepunktene bruker feltnavn i snake_case (`entity_id`, `last_changed`)
 | `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` for `alarm`) | Kaller en tjeneste på én entitet. Se [Tjenester](#tjenester). `?dry_run=true` spør hva den ville gjort i stedet for å gjøre det; se [Spørre først](#spørre-først-prøvekjøringen) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Hver skriving tjenestekall har gjort eller fått avvist på én entitet, nyeste først |
 
-Hver rolle har `entities.read`: tilstanden til en entitet er verdien til en tag under et annet navn, som en leser allerede kan lese. Bare administrator har `entities.write`: entity_id er navnet hver automatisering, dashbord og agent viser til entiteten med, og å endre det er konfigurasjon, ikke drift.
+Hver rolle har `entities.read`: tilstanden til en entitet er verdien til en tag under et annet navn, som en leser allerede kan lese. Bare administrator har `entities.write`: entity_id er navnet hver automatisering, Glass-skjermbilde og agent viser til entiteten med, og å endre det er konfigurasjon, ikke drift.
 
 En `PUT`-body endrer bare feltene den nevner. Ukjente felt avvises, og det samme gjelder identitetsfeltene (`unique_id`, `domain`, `platform`, enheten og bindingene):
 

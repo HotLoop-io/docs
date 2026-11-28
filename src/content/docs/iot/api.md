@@ -793,7 +793,7 @@ binary and a Helm install can't) and is left out otherwise.
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.3"
+  "version": "4.24.4"
 }
 ```
 
@@ -1731,7 +1731,7 @@ for an entity that isn't one, or before a picture has arrived. The state's
 ### `PUT /api/entities/{entity_id}`
 
 Changes only the fields you send. Admin-only: the entity_id is the name every
-automation, dashboard and agent refers to it by, and changing it is
+automation, Glass screen and agent refers to it by, and changing it is
 configuration.
 
 | Field | Type | <span class="sr-only">Details</span> |
@@ -2700,17 +2700,17 @@ in `check.error` in the gate's words. Nothing is stored, written or audited.
 {"dry_run":true,"automation":{"id":"infeed_too_long","...":"..."},"check":{"automation_id":"infeed_too_long","steps":[{"step":"1","type":"log_event","verdict":"not_checked"},{"step":"2","type":"condition","input":"true","verdict":"ok","detail":"true now"},{"step":"3","type":"call_service","input":"motor.stop motor.infeed_pump {}","verdict":"would_write","detail":"would write false to line-02/M1_Run"}]}}
 ```
 
-## Dashboards
+## Glass
 
-Pages of cards, for the roles and the screens that need them. A dashboard
+Pages of cards, for the roles and the screens that need them. A Glass screen
 commands nothing: a card names a tag, an entity, a script or a recipe, and its
 button writes through [`POST /api/write`](#post-apiwrite) as the person who
 pressed it. The wall board is one of them. Everything is in
-[Dashboards](/iot/dashboards/).
+[HotLoop Glass](/iot/dashboards/).
 
 ### `GET /api/dashboards`
 
-The dashboards the caller is offered, in the order the switcher shows them,
+The Glass screens the caller is offered, in the order the switcher shows them,
 the wall board included. Whoever holds `dashboards.write` is offered all of
 them.
 
@@ -2728,7 +2728,7 @@ with every card's size and config in the form that was stored.
 
 A card is `id`, `type`, `title`, `w` (1 to 12 columns), `h` (1 to 8 rows) and a
 `config`. The types and their configs are in
-[Dashboards](/iot/dashboards/#the-cards). It is checked before it is stored:
+[HotLoop Glass](/iot/dashboards/#the-cards). It is checked before it is stored:
 
 - a config key the type does not have, a number out of range, a camera or
   floor-plan address with a login or token in it, or more than 60 cards is a
@@ -2738,8 +2738,8 @@ A card is `id`, `type`, `title`, `w` (1 to 12 columns), `h` (1 to 8 rows) and a
 - a `button` on a tag that is not writable, or with a number outside the tag's
   range, is a `400`: the gate would refuse every press;
 - a role that does not exist is a `400`;
-- an `id` that is taken, a screen another dashboard already has, or a role's
-  home another dashboard already is, is a `409`.
+- an `id` that is taken, a screen another Glass screen already has, or a role's
+  home another Glass screen already is, is a `409`.
 
 ### `GET /api/dashboards/{id}`
 
@@ -2748,13 +2748,13 @@ offered it.
 
 ### `PUT /api/dashboards/{id}`
 
-Replaces it. Admin-only. The body is the dashboard as `GET` answered it, with
+Replaces it. Admin-only. The body is the Glass screen as `GET` answered it, with
 `version` set to the version it was read at: **it is required**, and a save
 that names a version that is no longer current is a `409` saying what the
 current one is, because the alternative is quietly deleting what the last
 person to save just built. The `id` may be left out of the body, `kind` cannot
 change, and `createdAt`, `updatedAt` and `updatedBy` are the server's and
-ignored. `200` with the dashboard at the next version.
+ignored. `200` with the Glass screen at the next version.
 
 The wall board takes a `PUT` for its assignments (`roles`, `homeFor`,
 `screens`, `position`) and nothing else: it has no cards, so one with cards is
@@ -2771,24 +2771,24 @@ Builds, saves and deletes are logged as `config` events on subject
 
 ### `GET /api/dashboards/{id}/export`
 
-The dashboard as a screen file: a versioned JSON document that
+The Glass screen as a screen file: a versioned JSON document that
 [`POST /api/dashboards/import`](#post-apidashboardsimport) loads into another
 install. It answers as an attachment named `<id>.hotloop-screen.json`. The
-caller needs `dashboards.read` and has to be offered the dashboard, as for
+caller needs `dashboards.read` and has to be offered the Glass screen, as for
 `GET` one. The wall board is a `400`: it is an install's pinned gauges, not a
 layout. The format is in [Screen files](/iot/screen-file/).
 
 ### `POST /api/dashboards/import`
 
 Reads a screen file, checks it against this install, and saves it as a new
-dashboard. Admin-only, and it cannot save what `POST /api/dashboards` would
+Glass screen. Admin-only, and it cannot save what `POST /api/dashboards` would
 refuse. The body is the file itself, or `{"file": {...}}` with options beside
 it:
 
 | Option | <span class="sr-only">Details</span> |
 |---|---|
 | `id`, `name` | Save it under another id or name. |
-| `replace` | If the id is taken, save over that dashboard at its current version. Without it a taken id is a `409`. |
+| `replace` | If the id is taken, save over that Glass screen at its current version. Without it a taken id is a `409`. |
 | `skipAssignments` | Leave off the file's `screens` and `homeFor`, which belong to the install that made it. `roles` stay. |
 | `remap` | What to call things here: `tags` (whole key to whole key, as the file names the tag or as it reads once `devices` has moved it), `devices` (id to id, which also moves the device part of every tag not named in `tags`), `entities`, `scripts`, `recipes`, and `equipment` (id to id). An entry that nothing on the screen used is a warning. |
 | `dryRun` | Answer the report and save nothing. Always `200`. |
@@ -2805,11 +2805,11 @@ The answer is a report whether or not anything was saved:
 
 Every missing reference is listed, not just the first. A `kind` is `file`
 (not a screen file, the wrong format, a newer format version than this build
-reads, or a field it does not know), `screen` (the dashboard's own rules: a
+reads, or a field it does not know), `screen` (the Glass screen's own rules: a
 bad card, a role that does not exist, too large), `tag`, `entity`, `script`,
 `recipe`, `device`, `equipment`, `writable` (a button or setpoint on a tag that
 is not writable), `assignment` (a screen name or a role's home that another
-dashboard holds) or `exists` (the id is taken). An import with any problem
+Glass screen holds) or `exists` (the id is taken). An import with any problem
 saves nothing: `400`, or `409` when the only trouble is `exists` or
 `assignment`, with the same report. Success is `201`, or `200` when it replaced
 one, with the report and the saved `dashboard`. It is logged as a `config`
@@ -3368,7 +3368,7 @@ in the process answering.
 
 Server-sent events, one way, for as long as you hold it open. SSE rather than
 a WebSocket because the traffic only goes one way, and an event stream
-reconnects on its own when the pod restarts under an open dashboard.
+reconnects on its own when the pod restarts under an open Glass screen.
 `EventSource` sends the session cookie; a script sends the bearer token.
 
 On connect you get `retry: 3000` and then the current picture, so a screen is
@@ -3467,12 +3467,12 @@ instructions.
 
 The web app manifest that lets a phone install the UI as an app: the product and
 plant name, `display` `standalone`, the theme colors, the icons (192 and 512
-pixel PNGs, a maskable 512 and the SVG) and shortcuts to Alarms and Dashboards.
+pixel PNGs, a maskable 512 and the SVG) and shortcuts to Alarms and Glass.
 Every URL in it is relative to the manifest's own, so it is right wherever HotLoop
 is mounted. The name follows the plant name set in Settings, and the answer is
 `Cache-Control: no-cache` so a rename shows on the next look. No session: a phone
 asks before anybody has signed in. See
-[Dashboards](/iot/dashboards/#on-a-phone).
+[HotLoop Glass](/iot/dashboards/#on-a-phone).
 
 ### `GET /sw.js`
 

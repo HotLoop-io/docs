@@ -18,7 +18,7 @@ In the CODESYS IDE, select the visualization in the project tree and use
 **Export PLCopenXML**: that file has no visualization in it, and HotLoop says so
 if you pick it.
 
-On the Dashboards screen, **Import**, choose the `.export` file, **Read the
+On the Glass screen, **Import**, choose the `.export` file, **Read the
 file**. It tells you:
 
 * the visualization it found (a file with several asks you which),
@@ -97,7 +97,7 @@ to itself. The IDE's own element trees list every path with its id
 (`m_pStateVariables..State.bInvisible`, 2880254039) and the toggle color variable
 (`m_pColorVariables..ToggleColor`, 1999528970) come from there, and the first is
 the id the CODESYS Refrigerator example stores its group's `NOT Glob_Var.DoorOpen`
-at. The tests hold values read from the IDE's own export. A setting that
+at. The tests hold values read from the IDE's own export. CODESYS's own Refrigerator example (its Live_Visu, exported from the IDE) imports with 23 of its 27 elements placed; the 4 it reports are polygons whose group the door variable hides, which stay in the background picture (said in the import, each with its reason). A setting that
 carries a variable and is not read is reported as above, so a screen is never
 imported as complete when it is not.
 

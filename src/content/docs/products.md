@@ -30,7 +30,7 @@ The table that follows compares the four core products.
 | <span class="sr-only">Details</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
 |---|---|---|---|---|
 | What it's for | The automation base. A Pi, a NUC, a box in a closet | A box at the machine, with the uplink allowed to die | The site brain | Poll, forward, survive. No database, no UI |
-| Entities, automations, helpers, scripts, recipes, blueprints, dashboards, logbook, notifications, MCP, MQTT with discovery, ISA-18.2 alarms, backups, every driver | yes | yes | yes | drivers only |
+| Entities, automations, helpers, scripts, recipes, blueprints, Glass screens, logbook, notifications, MCP, MQTT with discovery, ISA-18.2 alarms, backups, every driver | yes | yes | yes | drivers only |
 | OPC UA server, Sparkplug edge publishing with store and forward | | yes | yes | publishing only |
 | Fleet, multi-site, scheduled reports | | | yes | |
 | Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |

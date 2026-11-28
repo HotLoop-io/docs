@@ -605,7 +605,7 @@ OPC UA サーバーへのサインイン用にユーザーに紐づけられた�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.0"
+  "version": "4.24.3"
 }
 ```
 
@@ -1251,7 +1251,7 @@ HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブロ
 
 ### `PUT /api/entities/{entity_id}`
 
-送ったフィールドだけを変更します。管理者専用です。entity_id は、すべてのオートメーション、ダッシュボード、エージェントがそのエンティティを参照する名前であり、変更は構成の変更だからです。
+送ったフィールドだけを変更します。管理者専用です。entity_id は、すべてのオートメーション、Glass画面、エージェントがそのエンティティを参照する名前であり、変更は構成の変更だからです。
 
 | フィールド | 型 | <span class="sr-only">詳細</span> |
 |---|---|---|
@@ -1880,13 +1880,13 @@ CODESYS IDE の Export Alarms が書き出すファイル(アラームグルー�
 {"dry_run":true,"automation":{"id":"infeed_too_long","...":"..."},"check":{"automation_id":"infeed_too_long","steps":[{"step":"1","type":"log_event","verdict":"not_checked"},{"step":"2","type":"condition","input":"true","verdict":"ok","detail":"true now"},{"step":"3","type":"call_service","input":"motor.stop motor.infeed_pump {}","verdict":"would_write","detail":"would write false to line-02/M1_Run"}]}}
 ```
 
-## ダッシュボード
+## Glass
 
-必要とするロールと画面のための、カードのページです。ダッシュボードは何も命令しません。カードはタグ、エンティティ、スクリプト、またはレシピを指し、そのボタンは押した人として [`POST /api/write`](#post-apiwrite) を通じて書き込みます。ウォールボードもその1つです。詳しくは[ダッシュボード](/ja/iot/dashboards/)にあります。
+必要とするロールと画面のための、カードのページです。Glass画面は何も命令しません。カードはタグ、エンティティ、スクリプト、またはレシピを指し、そのボタンは押した人として [`POST /api/write`](#post-apiwrite) を通じて書き込みます。ウォールボードもその1つです。詳しくは[HotLoop Glass](/ja/iot/dashboards/)にあります。
 
 ### `GET /api/dashboards`
 
-呼び出し元に提示されるダッシュボードを、切り替えが表示する順に、ウォールボードを含めて返します。`dashboards.write` を持つ人にはすべてが提示されます。
+呼び出し元に提示されるGlass画面を、切り替えが表示する順に、ウォールボードを含めて返します。`dashboards.write` を持つ人にはすべてが提示されます。
 
 ```json
 [{"id":"wall","name":"Wall board","description":"The tags pinned on the Board screen, as gauges.","kind":"wall","roles":[],"homeFor":[],"screens":["wall-tv"],"position":0,"cards":[],"version":2,"updatedBy":"ada"},
@@ -1897,13 +1897,13 @@ CODESYS IDE の Export Alarms が書き出すファイル(アラームグルー�
 
 1つ作ります。管理者のみ。`id`(小文字、数字、ハイフン、アンダースコアで、文字から始めます)、`name`、任意で `description`、`roles`、`homeFor`、`screens`、`position`、`cards`。`version` 1 で `201`、すべてのカードのサイズと設定が保存された形で入ります。
 
-カードは `id`、`type`、`title`、`w`(1 から 12 列)、`h`(1 から 8 行)、`config` です。種類とその設定は[ダッシュボード](/ja/iot/dashboards/#カード)にあります。保存前に確認されます。
+カードは `id`、`type`、`title`、`w`(1 から 12 列)、`h`(1 から 8 行)、`config` です。種類とその設定は[HotLoop Glass](/ja/iot/dashboards/#カード)にあります。保存前に確認されます。
 
 - タイプにない設定キー、範囲外の数値、ログインやトークンを含むカメラまたはフロアプランのアドレス、または 60 を超えるカードは `400` です。
 - 存在しないタグ、エンティティ、スクリプト、レシピを指すカードは、それを挙げて `400` です。
 - 書き込み不可のタグへの `button`、またはタグの範囲外の数値は `400` です。ゲートがすべての押下を拒否するためです。
 - 存在しないロールは `400` です。
-- 使用済みの `id`、別のダッシュボードがすでに持つ画面、または別のダッシュボードがすでにホームになっているロールのホームは `409` です。
+- 使用済みの `id`、別のGlass画面がすでに持つ画面、または別のGlass画面がすでにホームになっているロールのホームは `409` です。
 
 ### `GET /api/dashboards/{id}`
 
@@ -1911,7 +1911,7 @@ CODESYS IDE の Export Alarms が書き出すファイル(アラームグルー�
 
 ### `PUT /api/dashboards/{id}`
 
-置き換えます。管理者のみ。本文は `GET` が返したダッシュボードで、`version` には読み取ったときのバージョンを設定します。**必須です。** すでに現在ではないバージョンを指定した保存は、現在のバージョンを示す `409` になります。そうしないと、最後に保存した人が作ったばかりのものが黙って消えてしまうからです。本文の `id` は省略でき、`kind` は変更できず、`createdAt`、`updatedAt`、`updatedBy` はサーバーのものなので無視されます。次のバージョンのダッシュボードとともに `200`。
+置き換えます。管理者のみ。本文は `GET` が返したGlass画面で、`version` には読み取ったときのバージョンを設定します。**必須です。** すでに現在ではないバージョンを指定した保存は、現在のバージョンを示す `409` になります。そうしないと、最後に保存した人が作ったばかりのものが黙って消えてしまうからです。本文の `id` は省略でき、`kind` は変更できず、`createdAt`、`updatedAt`、`updatedBy` はサーバーのものなので無視されます。次のバージョンのGlass画面とともに `200`。
 
 ウォールボードは、割り当て(`roles`、`homeFor`、`screens`、`position`)にのみ `PUT` を受け付け、それ以外は受け付けません。カードがないため、カードのあるものは `400` です。ゲージはボードのタグで、`GET` と `PUT /api/board` です。
 
@@ -1923,16 +1923,16 @@ CODESYS IDE の Export Alarms が書き出すファイル(アラームグルー�
 
 ### `GET /api/dashboards/{id}/export`
 
-画面ファイルとしてのダッシュボードです。バージョン付きの JSON ドキュメントで、[`POST /api/dashboards/import`](#post-apidashboardsimport) が別のインストールに読み込みます。`<id>.hotloop-screen.json` という添付ファイルとして応答します。呼び出し元には `dashboards.read` が必要で、そのダッシュボードが提示されている必要があります。1つの `GET` と同じです。ウォールボードは `400` です。レイアウトではなく、インストールに固定されたゲージだからです。形式は[画面ファイル](/ja/iot/screen-file/)にあります。
+画面ファイルとしてのGlass画面です。バージョン付きの JSON ドキュメントで、[`POST /api/dashboards/import`](#post-apidashboardsimport) が別のインストールに読み込みます。`<id>.hotloop-screen.json` という添付ファイルとして応答します。呼び出し元には `dashboards.read` が必要で、そのGlass画面が提示されている必要があります。1つの `GET` と同じです。ウォールボードは `400` です。レイアウトではなく、インストールに固定されたゲージだからです。形式は[画面ファイル](/ja/iot/screen-file/)にあります。
 
 ### `POST /api/dashboards/import`
 
-画面ファイルを読み取り、このインストールに照らして確認し、新しいダッシュボードとして保存します。管理者のみで、`POST /api/dashboards` が拒否するものは保存できません。本文はファイルそのもの、またはオプションを並べた `{"file": {...}}` です。
+画面ファイルを読み取り、このインストールに照らして確認し、新しいGlass画面として保存します。管理者のみで、`POST /api/dashboards` が拒否するものは保存できません。本文はファイルそのもの、またはオプションを並べた `{"file": {...}}` です。
 
 | オプション | <span class="sr-only">詳細</span> |
 |---|---|
 | `id`, `name` | 別の id または名前で保存します。 |
-| `replace` | id が使用済みの場合、そのダッシュボードを現在のバージョンのまま上書きして保存します。これがないと、使用済みの id は `409` です。 |
+| `replace` | id が使用済みの場合、そのGlass画面を現在のバージョンのまま上書きして保存します。これがないと、使用済みの id は `409` です。 |
 | `skipAssignments` | ファイルを作ったインストールに属する `screens` と `homeFor` を除きます。`roles` は残ります。 |
 | `remap` | ここでの呼び名です。`tags`(ファイルがタグを指すとおり、または `devices` が移動した後に読めるとおりの、キー全体からキー全体へ)、`devices`(id から id へ。`tags` で指定されていないすべてのタグのデバイス部分も移動します)、`entities`、`scripts`、`recipes`、`equipment`(id から id へ)。画面で何も使っていないエントリーは警告です。 |
 | `dryRun` | レポートを返し、何も保存しません。常に `200` です。 |
@@ -1947,7 +1947,7 @@ CODESYS IDE の Export Alarms が書き出すファイル(アラームグルー�
  "requires":{"tags":[{"key":"press-01/Zone1_Temp","writable":false}],"entities":[],"scripts":[],"recipes":[],"devices":[],"equipment":[]}}
 ```
 
-欠けている参照は、最初の1つだけでなくすべてが一覧になります。`kind` は `file`(画面ファイルではない、形式が違う、このビルドが読むより新しい形式バージョン、または未知のフィールド)、`screen`(ダッシュボード自体の規則: 不正なカード、存在しないロール、大きすぎる)、`tag`、`entity`、`script`、`recipe`、`device`、`equipment`、`writable`(書き込み不可のタグのボタンまたは設定値)、`assignment`(別のダッシュボードが持つ画面名またはロールのホーム)、`exists`(id が使用済み)のいずれかです。問題が1つでもあるインポートは何も保存せず、`400` になります。問題が `exists` または `assignment` だけの場合は、同じレポートとともに `409` です。成功は `201`、既存のものを置き換えた場合は `200` で、レポートと保存された `dashboard` が付きます。サブジェクト `dashboard:<id>` の `config` イベントとして記録されます。
+欠けている参照は、最初の1つだけでなくすべてが一覧になります。`kind` は `file`(画面ファイルではない、形式が違う、このビルドが読むより新しい形式バージョン、または未知のフィールド)、`screen`(Glass画面自体の規則: 不正なカード、存在しないロール、大きすぎる)、`tag`、`entity`、`script`、`recipe`、`device`、`equipment`、`writable`(書き込み不可のタグのボタンまたは設定値)、`assignment`(別のGlass画面が持つ画面名またはロールのホーム)、`exists`(id が使用済み)のいずれかです。問題が1つでもあるインポートは何も保存せず、`400` になります。問題が `exists` または `assignment` だけの場合は、同じレポートとともに `409` です。成功は `201`、既存のものを置き換えた場合は `200` で、レポートと保存された `dashboard` が付きます。サブジェクト `dashboard:<id>` の `config` イベントとして記録されます。
 
 ## Webhook
 
@@ -2312,7 +2312,7 @@ HotLoop が自身のデータベースに加えて履歴を書き込む、プラ
 
 ### `GET /api/stream`
 
-開いている間の、一方向のサーバー送信イベントです。トラフィックが一方向にしか流れないため、WebSocket ではなく SSE を使い、開いているダッシュボードの下でポッドが再起動しても、イベントストリームは自分で再接続します。`EventSource` はセッションクッキーを送り、スクリプトはベアラートークンを送ります。
+開いている間の、一方向のサーバー送信イベントです。トラフィックが一方向にしか流れないため、WebSocket ではなく SSE を使い、開いているGlass画面の下でポッドが再起動しても、イベントストリームは自分で再接続します。`EventSource` はセッションクッキーを送り、スクリプトはベアラートークンを送ります。
 
 接続すると `retry: 3000` に続いて現在の状況が届くので、何かが変わる前に画面が埋まります。
 
@@ -2382,7 +2382,7 @@ Accept: application/json, text/event-stream
 
 ### `GET /manifest.webmanifest`
 
-携帯電話が UI をアプリとしてインストールできるようにする Web アプリマニフェストです。製品名とプラント名、`display` `standalone`、テーマカラー、アイコン(192 と 512 ピクセルの PNG、マスク可能な 512、SVG)、アラームとダッシュボードへのショートカットが含まれます。その中のすべての URL はマニフェスト自身を基準にした相対パスなので、HotLoop がどこにマウントされていても正しく動きます。名前は設定で決めたプラント名に従い、応答は `Cache-Control: no-cache` なので、名前を変えると次に見たときに反映されます。セッションなし: 携帯電話は誰かがサインインする前に要求します。[ダッシュボード](/ja/iot/dashboards/#スマートフォンで)を参照してください。
+携帯電話が UI をアプリとしてインストールできるようにする Web アプリマニフェストです。製品名とプラント名、`display` `standalone`、テーマカラー、アイコン(192 と 512 ピクセルの PNG、マスク可能な 512、SVG)、アラームとGlassへのショートカットが含まれます。その中のすべての URL はマニフェスト自身を基準にした相対パスなので、HotLoop がどこにマウントされていても正しく動きます。名前は設定で決めたプラント名に従い、応答は `Cache-Control: no-cache` なので、名前を変えると次に見たときに反映されます。セッションなし: 携帯電話は誰かがサインインする前に要求します。[HotLoop Glass](/ja/iot/dashboards/#スマートフォンで)を参照してください。
 
 ### `GET /sw.js`
 

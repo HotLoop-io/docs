@@ -275,7 +275,7 @@ Les outils existent aussi dans `--mcp-stdio` : le processus construit le même s
 | `update_recipe` | `PUT /api/recipes/{id}` | `recipes.write` |
 | `delete_recipe` | `DELETE /api/recipes/{id}` | `recipes.write` |
 
-**Tableaux de bord et le board**
+**Écrans Glass et le board**
 
 | Outil | Route | Permission |
 |---|---|---|
@@ -293,11 +293,11 @@ Les outils existent aussi dans `--mcp-stdio` : le processus construit le même s
 
 `import_codesys_alarms` prend le fichier qu'a écrit Export Alarms de l'IDE CODESYS, sous la forme `contentBase64` (les octets tels qu'ils sont sur le disque, que l'IDE écrit en UTF-16) ou `content` (le texte, si vous l'avez en texte), avec le `deviceId` auquel appartiennent les alarmes et, si vous les voulez, `application` et `defaultPriority`. Laissé tel quel, il ne fait qu'un aperçu : il dit quelles alarmes passeraient et lesquelles non, n'enregistre rien et n'a pas besoin de motif. Avec `apply` true, il les enregistre comme définitions d'alarme, et il lui faut alors un motif et l'interrupteur d'écriture MCP comme à tout outil qui modifie la configuration.
 
-`screen_export` répond un tableau de bord sous forme de fichier d'écran HotLoop ([Fichiers d'écran](/fr/iot/screen-file/)), et `screen_import` en reçoit un, sur cette installation ou une autre. Il demande d'abord : `dryRun` vaut true sauf si vous dites false, et une simulation n'enregistre rien et répond par le rapport avec chaque problème listé et les références à `remap`. Un vrai import exige `dryRun` false, un motif et l'interrupteur d'écriture MCP, et un id qui existe est refusé sauf si `replace` vaut true. L'écran est la donnée du client, donc le fichier est la façon dont il circule d'une installation à l'autre, jamais du code.
+`screen_export` répond un écran Glass sous forme de fichier d'écran HotLoop ([Fichiers d'écran](/fr/iot/screen-file/)), et `screen_import` en reçoit un, sur cette installation ou une autre. Il demande d'abord : `dryRun` vaut true sauf si vous dites false, et une simulation n'enregistre rien et répond par le rapport avec chaque problème listé et les références à `remap`. Un vrai import exige `dryRun` false, un motif et l'interrupteur d'écriture MCP, et un id qui existe est refusé sauf si `replace` vaut true. L'écran est la donnée du client, donc le fichier est la façon dont il circule d'une installation à l'autre, jamais du code.
 
 ### Lectures et simulations
 
-Un agent qui peut modifier un tableau de bord, un broker ou un nœud de l'arbre des équipements doit d'abord pouvoir lire ce qui s'y trouve, donc chaque objet qu'un outil ci-dessus modifie a ici une lecture, et les simulations des éditeurs sont aussi des outils. Chacune est une route exécutée par son propre gestionnaire avec la permission de lecture que cette route demande. Une lecture répond sans motif et sans l'interrupteur d'écriture, et un appelant que le rôle d'écriture exclut peut tout de même les faire, parce qu'elles portent une permission de lecture et rien de plus. Les trois simulations (`validate_automation`, `validate_script` et `browse_device`) ne changent rien ; les deux qui vérifient un corps portent la permission d'écriture que demande leur route, donc elles restent derrière le rôle d'écriture.
+Un agent qui peut modifier un écran Glass, un broker ou un nœud de l'arbre des équipements doit d'abord pouvoir lire ce qui s'y trouve, donc chaque objet qu'un outil ci-dessus modifie a ici une lecture, et les simulations des éditeurs sont aussi des outils. Chacune est une route exécutée par son propre gestionnaire avec la permission de lecture que cette route demande. Une lecture répond sans motif et sans l'interrupteur d'écriture, et un appelant que le rôle d'écriture exclut peut tout de même les faire, parce qu'elles portent une permission de lecture et rien de plus. Les trois simulations (`validate_automation`, `validate_script` et `browse_device`) ne changent rien ; les deux qui vérifient un corps portent la permission d'écriture que demande leur route, donc elles restent derrière le rôle d'écriture.
 
 | Outil | Route | Permission |
 |---|---|---|

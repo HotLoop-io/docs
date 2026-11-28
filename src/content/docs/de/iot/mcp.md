@@ -275,7 +275,7 @@ Die Tools gibt es auch in `--mcp-stdio`: der Prozess baut denselben API-Server u
 | `update_recipe` | `PUT /api/recipes/{id}` | `recipes.write` |
 | `delete_recipe` | `DELETE /api/recipes/{id}` | `recipes.write` |
 
-**Dashboards und das Board**
+**Glass-Bildschirmseiten und das Board**
 
 | Tool | Route | Berechtigung |
 |---|---|---|
@@ -293,11 +293,11 @@ Die Tools gibt es auch in `--mcp-stdio`: der Prozess baut denselben API-Server u
 
 `import_codesys_alarms` nimmt die Datei, die Export Alarms der CODESYS-IDE geschrieben hat, als `contentBase64` (die Bytes, wie sie auf der Platte sind, die die IDE als UTF-16 schreibt) oder als `content` (den Text, wenn Sie ihn als Text haben), mit der `deviceId`, zu der die Alarme gehören, und, wenn Sie sie wollen, `application` und `defaultPriority`. Allein gelassen zeigt es nur eine Vorschau: es sagt, welche Alarme übernommen würden und welche nicht, speichert nichts und braucht keine Begründung. Mit `apply` true speichert es sie als Alarmdefinitionen, und dann braucht es eine Begründung und den MCP-Schreibschalter wie jedes Tool, das die Konfiguration ändert.
 
-`screen_export` antwortet ein Dashboard als HotLoop-Bildschirmdatei ([Bildschirmdateien](/de/iot/screen-file/)), und `screen_import` nimmt eine entgegen, auf dieser Installation oder einer anderen. Es fragt zuerst: `dryRun` ist true, außer Sie sagen false, und ein Probelauf speichert nichts und antwortet mit dem Bericht mit jedem aufgeführten Problem und den Verweisen für `remap`. Ein echter Import braucht `dryRun` false, eine Begründung und den MCP-Schreibschalter, und eine ID, die existiert, wird abgelehnt, außer `replace` ist true. Der Bildschirm sind Daten des Kunden, die Datei ist also der Weg, wie er zwischen Installationen wandert, nie Code.
+`screen_export` antwortet eine Glass-Bildschirmseite als HotLoop-Bildschirmdatei ([Bildschirmdateien](/de/iot/screen-file/)), und `screen_import` nimmt eine entgegen, auf dieser Installation oder einer anderen. Es fragt zuerst: `dryRun` ist true, außer Sie sagen false, und ein Probelauf speichert nichts und antwortet mit dem Bericht mit jedem aufgeführten Problem und den Verweisen für `remap`. Ein echter Import braucht `dryRun` false, eine Begründung und den MCP-Schreibschalter, und eine ID, die existiert, wird abgelehnt, außer `replace` ist true. Der Bildschirm sind Daten des Kunden, die Datei ist also der Weg, wie er zwischen Installationen wandert, nie Code.
 
 ### Lesevorgänge und Probeläufe
 
-Ein Agent, der ein Dashboard, einen Broker oder einen Knoten des Ausrüstungsbaums ändern kann, muss zuerst lesen können, was da ist, also hat jedes Objekt, das ein obiges Tool ändert, hier einen Lesevorgang, und die Probeläufe der Editoren sind ebenfalls Tools. Jedes ist eine Route, die durch ihren eigenen Handler läuft, mit der Leseberechtigung, die diese Route verlangt. Ein Lesevorgang antwortet ohne Begründung und ohne den Schreibschalter, und ein Aufrufer, den die Schreibrolle ausschließt, kann sie trotzdem machen, weil sie eine Leseberechtigung tragen und nichts weiter. Die drei Probeläufe (`validate_automation`, `validate_script` und `browse_device`) ändern nichts; die zwei, die einen Body prüfen, tragen die Schreibberechtigung, die ihre Route verlangt, bleiben also hinter der Schreibrolle.
+Ein Agent, der eine Glass-Bildschirmseite, einen Broker oder einen Knoten des Ausrüstungsbaums ändern kann, muss zuerst lesen können, was da ist, also hat jedes Objekt, das ein obiges Tool ändert, hier einen Lesevorgang, und die Probeläufe der Editoren sind ebenfalls Tools. Jedes ist eine Route, die durch ihren eigenen Handler läuft, mit der Leseberechtigung, die diese Route verlangt. Ein Lesevorgang antwortet ohne Begründung und ohne den Schreibschalter, und ein Aufrufer, den die Schreibrolle ausschließt, kann sie trotzdem machen, weil sie eine Leseberechtigung tragen und nichts weiter. Die drei Probeläufe (`validate_automation`, `validate_script` und `browse_device`) ändern nichts; die zwei, die einen Body prüfen, tragen die Schreibberechtigung, die ihre Route verlangt, bleiben also hinter der Schreibrolle.
 
 | Tool | Route | Berechtigung |
 |---|---|---|

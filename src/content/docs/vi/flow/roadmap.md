@@ -165,7 +165,7 @@ Những mục này chạy song song với các giai đoạn. Không ai chọn m�
 - Upstream vẫn còn dòng đó; chúng tôi không đề nghị họ nhận thay đổi này
 - [x] Kiểm thử dọn dây bền vững có thể đếm nhiều hơn một thông điệp bị bỏ so với số đã lấy mẫu là đang trong hàng đợi. Sai là ở kiểm thử, không phải hàng đợi: nó đợi 28 trong 30 thông điệp nằm trên đĩa rồi bắt việc dọn phải đúng bằng những gì nó đã thấy, trong khi bộ đệm ghi vẫn đang đếm những cái cuối. Có bao nhiêu trong 30 cái nằm trên đĩa khi dây biến mất phụ thuộc vào thời điểm, nên giờ nó coi những gì đã thấy là mức sàn và 30 cái đã gửi là mức trần
 - [x] Kiểm thử kill dây bền vững đạt trên máy cục bộ và hỏng trên một runner chậm hơn. Hàng đợi đếm một thông điệp là đang chờ trước khi nó nằm trên đĩa, nên một bản sao lấy đúng lúc số đếm chạm 100 có thể thiếu một. Giờ nó đếm sau khi commit
-- [x] Trình soạn thảo, phần mô tả nút và trang bảng điều khiển bằng 13 ngôn ngữ ngoài tiếng Anh, với một bảng thuật ngữ dùng chung
+- [x] Trình soạn thảo, phần mô tả nút và trang Glass bằng 13 ngôn ngữ ngoài tiếng Anh, với một bảng thuật ngữ dùng chung
 - [x] Kafka out, cùng ntfy, gotify và discord out, với các cài đặt thông báo mà core đã có
 - [x] Một dây bền vững tới InfluxDB bắt kịp theo lô tối đa 256, nên một giờ tồn đọng được xả trong vài giây thay vì vài phút
 - [x] Các nút kết nối Node-RED mà việc chuyển một nhà máy cần (máy chủ Modbus trên một giao diện mạng, email, postgres và các nút bảng điều khiển), chạy nguyên bản

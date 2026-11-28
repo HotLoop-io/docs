@@ -635,7 +635,7 @@ and [IEC Symbol Set](https://content.helpme-codesys.com/en/CODESYS%20Communicati
 (the symbol name is `<application>.<POU>.<variable>`, access is read, write or
 execute per symbol, the groups' rights are on the device's Symbol Rights tab, and
 OPC UA needs a certificate on the controller); the
-[PLCopen OPC UA information model for IEC 61131-3](https://reference.opcfoundation.org/IEC61131-3/v100/docs/)
+[PLCopen OPC UA information model for IEC 61131-3](https://plcopen.org/system/files/downloads/plcopen_opc_ua_information_model_for_iec61131-3_version1.02.pdf)
 (release 1.02, the layout below); OPC UA Part 5 (OperationLimits). The node ids are
 what a 4.22.0.0 runtime answered, which this driver was written against; the
 exact `|var|` spelling is the runtime's, not a published contract, which is why a
@@ -670,7 +670,7 @@ array are walked into: one point per field and per element. It leaves out the
 runtime's own properties (`|vprop|`), the task list and the Server object.
 
 An array lists its first 32 elements (`arrayElements`), because a buffer of a
-thousand elements is not a thousand things for a dashboard, and a tag can address
+thousand elements is not a thousand things for a Glass screen, and a tag can address
 any element by its symbol regardless. The list stops at `browseMaxNodes` and
 says so; `browseRoot` set to a symbol (`Application.GVL_Demo`) lists one part of
 the application. Browsing is breadth first, so the variables of a list come
@@ -737,7 +737,7 @@ the PLC's half in front of it: a write to a symbol exported read-only, or one th
 refused in the PLC's words and never sent.
 
 **Set up from the integrations flow** (`codesys`): the runtime's address, the
-OPC UA security questions, and optionally a first dashboard of the points kept
+OPC UA security questions, and optionally a first Glass screen of the points kept
 (the screen WebVisu would have been; see
 [Integrations](/iot/integrations/#codesys)). Verified against a 4.22.0.0 runtime
 in a container; see the status table for what that is not.

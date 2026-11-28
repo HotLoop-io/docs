@@ -25,7 +25,7 @@ HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT
 | <span class="sr-only">详情</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
 |---|---|---|---|---|
 | 适用场景 | 自动化的基础。一台 Pi、一台 NUC、柜子里的一个盒子 | 机器旁的盒子，上行链路断了也照常运行 | 站点的大脑 | 轮询、转发、扛住故障。没有数据库，没有界面 |
-| 实体、自动化、辅助项、脚本、配方、蓝图、仪表板、日志簿、通知、MCP、带发现功能的 MQTT、ISA-18.2 报警、备份和所有驱动 | 是 | 是 | 是 | 仅驱动 |
+| 实体、自动化、辅助项、脚本、配方、蓝图、Glass 画面、日志簿、通知、MCP、带发现功能的 MQTT、ISA-18.2 报警、备份和所有驱动 | 是 | 是 | 是 | 仅驱动 |
 | OPC UA 服务器、带存储转发的 Sparkplug 边缘发布 | | 是 | 是 | 仅发布 |
 | 设备群、多站点、定时报表 | | | 是 | |
 | 镜像 | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |

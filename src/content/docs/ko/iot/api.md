@@ -605,7 +605,7 @@ OPC UA 서버 로그인을 위해 사용자에 연결된 모든 X.509 인증서�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.0"
+  "version": "4.24.3"
 }
 ```
 
@@ -1251,7 +1251,7 @@ HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입
 
 ### `PUT /api/entities/{entity_id}`
 
-보낸 필드만 변경합니다. 관리자 전용입니다. entity_id는 모든 자동화, 대시보드, 에이전트가 엔티티를 가리키는 이름이므로 이를 바꾸는 것은 구성 변경입니다.
+보낸 필드만 변경합니다. 관리자 전용입니다. entity_id는 모든 자동화, Glass 화면, 에이전트가 엔티티를 가리키는 이름이므로 이를 바꾸는 것은 구성 변경입니다.
 
 | 필드 | 유형 | <span class="sr-only">세부 정보</span> |
 |---|---|---|
@@ -1880,13 +1880,13 @@ CODESYS IDE의 Export Alarms가 쓰는 파일(알람 그룹 내보내기, `.csv`
 {"dry_run":true,"automation":{"id":"infeed_too_long","...":"..."},"check":{"automation_id":"infeed_too_long","steps":[{"step":"1","type":"log_event","verdict":"not_checked"},{"step":"2","type":"condition","input":"true","verdict":"ok","detail":"true now"},{"step":"3","type":"call_service","input":"motor.stop motor.infeed_pump {}","verdict":"would_write","detail":"would write false to line-02/M1_Run"}]}}
 ```
 
-## 대시보드
+## Glass
 
-이를 필요로 하는 역할과 화면을 위한 카드 페이지입니다. 대시보드는 아무것도 명령하지 않습니다. 카드는 태그, 엔티티, 스크립트 또는 레시피를 가리키고, 카드의 버튼은 누른 사람의 이름으로 [`POST /api/write`](#post-apiwrite)를 통해 씁니다. 월 보드도 그중 하나입니다. 모든 내용은 [대시보드](/ko/iot/dashboards/)에 있습니다.
+이를 필요로 하는 역할과 화면을 위한 카드 페이지입니다. Glass 화면은 아무것도 명령하지 않습니다. 카드는 태그, 엔티티, 스크립트 또는 레시피를 가리키고, 카드의 버튼은 누른 사람의 이름으로 [`POST /api/write`](#post-apiwrite)를 통해 씁니다. 월 보드도 그중 하나입니다. 모든 내용은 [HotLoop Glass](/ko/iot/dashboards/)에 있습니다.
 
 ### `GET /api/dashboards`
 
-호출자에게 제공되는 대시보드를 전환기가 보여 주는 순서대로, 월 보드를 포함해 돌려줍니다. `dashboards.write` 권한이 있으면 모두 제공됩니다.
+호출자에게 제공되는 Glass 화면을 전환기가 보여 주는 순서대로, 월 보드를 포함해 돌려줍니다. `dashboards.write` 권한이 있으면 모두 제공됩니다.
 
 ```json
 [{"id":"wall","name":"Wall board","description":"The tags pinned on the Board screen, as gauges.","kind":"wall","roles":[],"homeFor":[],"screens":["wall-tv"],"position":0,"cards":[],"version":2,"updatedBy":"ada"},
@@ -1897,13 +1897,13 @@ CODESYS IDE의 Export Alarms가 쓰는 파일(알람 그룹 내보내기, `.csv`
 
 하나를 만듭니다. 관리자 전용. `id`(소문자, 숫자, 하이픈, 밑줄이며 문자로 시작), `name`, 그리고 선택으로 `description`, `roles`, `homeFor`, `screens`, `position`, `cards`. `version` 1로 `201`이며, 모든 카드의 크기와 설정이 저장된 형태로 들어 있습니다.
 
-카드는 `id`, `type`, `title`, `w`(1에서 12열), `h`(1에서 8행), `config`입니다. 유형과 그 설정은 [대시보드](/ko/iot/dashboards/#카드)에 있습니다. 저장하기 전에 점검합니다.
+카드는 `id`, `type`, `title`, `w`(1에서 12열), `h`(1에서 8행), `config`입니다. 유형과 그 설정은 [HotLoop Glass](/ko/iot/dashboards/#카드)에 있습니다. 저장하기 전에 점검합니다.
 
 - 유형에 없는 설정 키, 범위를 벗어난 숫자, 로그인이나 토큰이 들어 있는 카메라 또는 평면도 주소, 또는 60개를 넘는 카드는 `400`입니다.
 - 존재하지 않는 태그, 엔티티, 스크립트 또는 레시피를 가리키는 카드는 그것을 짚어 `400`입니다.
 - 쓸 수 없는 태그에 대한 `button`, 또는 태그의 범위를 벗어난 숫자는 `400`입니다. 게이트가 모든 누름을 거부할 것이기 때문입니다.
 - 존재하지 않는 역할은 `400`입니다.
-- 이미 쓰는 `id`, 다른 대시보드가 이미 가진 화면, 또는 다른 대시보드가 이미 홈인 역할의 홈은 `409`입니다.
+- 이미 쓰는 `id`, 다른 Glass 화면이 이미 가진 화면, 또는 다른 Glass 화면이 이미 홈인 역할의 홈은 `409`입니다.
 
 ### `GET /api/dashboards/{id}`
 
@@ -1911,7 +1911,7 @@ CODESYS IDE의 Export Alarms가 쓰는 파일(알람 그룹 내보내기, `.csv`
 
 ### `PUT /api/dashboards/{id}`
 
-교체합니다. 관리자 전용. 본문은 `GET`이 돌려준 대시보드이며, `version`은 읽은 시점의 버전으로 설정합니다. **필수입니다.** 더는 현재가 아닌 버전을 지정한 저장은 현재 버전이 무엇인지 알려 주는 `409`가 됩니다. 그렇지 않으면 마지막으로 저장한 사람이 방금 만든 것이 조용히 지워지기 때문입니다. 본문에서 `id`는 생략할 수 있고, `kind`는 바꿀 수 없으며, `createdAt`, `updatedAt`, `updatedBy`는 서버의 것이므로 무시됩니다. 다음 버전의 대시보드와 함께 `200`.
+교체합니다. 관리자 전용. 본문은 `GET`이 돌려준 Glass 화면이며, `version`은 읽은 시점의 버전으로 설정합니다. **필수입니다.** 더는 현재가 아닌 버전을 지정한 저장은 현재 버전이 무엇인지 알려 주는 `409`가 됩니다. 그렇지 않으면 마지막으로 저장한 사람이 방금 만든 것이 조용히 지워지기 때문입니다. 본문에서 `id`는 생략할 수 있고, `kind`는 바꿀 수 없으며, `createdAt`, `updatedAt`, `updatedBy`는 서버의 것이므로 무시됩니다. 다음 버전의 Glass 화면과 함께 `200`.
 
 월 보드는 할당(`roles`, `homeFor`, `screens`, `position`)에 대해서만 `PUT`을 받고 그 밖에는 받지 않습니다. 카드가 없으므로 카드가 있는 것은 `400`입니다. 게이지는 보드의 태그이며 `GET`과 `PUT /api/board`입니다.
 
@@ -1923,16 +1923,16 @@ CODESYS IDE의 Export Alarms가 쓰는 파일(알람 그룹 내보내기, `.csv`
 
 ### `GET /api/dashboards/{id}/export`
 
-화면 파일로 된 대시보드입니다. 버전이 있는 JSON 문서이며 [`POST /api/dashboards/import`](#post-apidashboardsimport)가 다른 설치로 불러옵니다. `<id>.hotloop-screen.json`이라는 첨부 파일로 응답합니다. 호출자는 `dashboards.read`가 필요하고 해당 대시보드가 제공되어야 하며, 하나를 `GET`할 때와 같습니다. 월 보드는 `400`입니다. 레이아웃이 아니라 설치에 고정된 게이지이기 때문입니다. 형식은 [화면 파일](/ko/iot/screen-file/)에 있습니다.
+화면 파일로 된 Glass 화면입니다. 버전이 있는 JSON 문서이며 [`POST /api/dashboards/import`](#post-apidashboardsimport)가 다른 설치로 불러옵니다. `<id>.hotloop-screen.json`이라는 첨부 파일로 응답합니다. 호출자는 `dashboards.read`가 필요하고 해당 Glass 화면이 제공되어야 하며, 하나를 `GET`할 때와 같습니다. 월 보드는 `400`입니다. 레이아웃이 아니라 설치에 고정된 게이지이기 때문입니다. 형식은 [화면 파일](/ko/iot/screen-file/)에 있습니다.
 
 ### `POST /api/dashboards/import`
 
-화면 파일을 읽어 이 설치에 맞는지 점검하고 새 대시보드로 저장합니다. 관리자 전용이며, `POST /api/dashboards`가 거부할 것은 저장할 수 없습니다. 본문은 파일 자체이거나, 옵션을 옆에 둔 `{"file": {...}}`입니다.
+화면 파일을 읽어 이 설치에 맞는지 점검하고 새 Glass 화면으로 저장합니다. 관리자 전용이며, `POST /api/dashboards`가 거부할 것은 저장할 수 없습니다. 본문은 파일 자체이거나, 옵션을 옆에 둔 `{"file": {...}}`입니다.
 
 | 옵션 | <span class="sr-only">세부 정보</span> |
 |---|---|
 | `id`, `name` | 다른 id나 이름으로 저장합니다. |
-| `replace` | id가 이미 쓰이면 그 대시보드를 현재 버전에서 덮어씁니다. 이것이 없으면 이미 쓰는 id는 `409`입니다. |
+| `replace` | id가 이미 쓰이면 그 Glass 화면을 현재 버전에서 덮어씁니다. 이것이 없으면 이미 쓰는 id는 `409`입니다. |
 | `skipAssignments` | 파일을 만든 설치에 속하는 `screens`와 `homeFor`를 제외합니다. `roles`는 유지됩니다. |
 | `remap` | 여기서 무엇이라 부를지입니다. `tags`(파일이 태그를 가리키는 그대로, 또는 `devices`가 옮긴 뒤에 읽히는 그대로의 전체 키에서 전체 키로), `devices`(id에서 id로, `tags`에 없는 모든 태그의 장치 부분도 함께 옮깁니다), `entities`, `scripts`, `recipes`, `equipment`(id에서 id로). 화면에서 아무것도 쓰지 않은 항목은 경고입니다. |
 | `dryRun` | 보고서를 응답하고 아무것도 저장하지 않습니다. 항상 `200`입니다. |
@@ -1947,7 +1947,7 @@ CODESYS IDE의 Export Alarms가 쓰는 파일(알람 그룹 내보내기, `.csv`
  "requires":{"tags":[{"key":"press-01/Zone1_Temp","writable":false}],"entities":[],"scripts":[],"recipes":[],"devices":[],"equipment":[]}}
 ```
 
-빠진 참조는 첫 번째만이 아니라 모두 나열됩니다. `kind`는 `file`(화면 파일이 아님, 잘못된 형식, 이 빌드가 읽는 것보다 새로운 형식 버전, 또는 모르는 필드), `screen`(대시보드 자체의 규칙: 잘못된 카드, 존재하지 않는 역할, 너무 큼), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable`(쓸 수 없는 태그의 버튼 또는 설정값), `assignment`(다른 대시보드가 가진 화면 이름 또는 역할의 홈), `exists`(id가 이미 쓰임) 중 하나입니다. 문제가 하나라도 있는 가져오기는 아무것도 저장하지 않습니다. `400`이며, 문제가 `exists`나 `assignment`뿐이면 같은 보고서와 함께 `409`입니다. 성공은 `201`이고, 기존 것을 교체하면 `200`이며 보고서와 저장된 `dashboard`가 함께 옵니다. 주체 `dashboard:<id>`에 대한 `config` 이벤트로 기록됩니다.
+빠진 참조는 첫 번째만이 아니라 모두 나열됩니다. `kind`는 `file`(화면 파일이 아님, 잘못된 형식, 이 빌드가 읽는 것보다 새로운 형식 버전, 또는 모르는 필드), `screen`(Glass 화면 자체의 규칙: 잘못된 카드, 존재하지 않는 역할, 너무 큼), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable`(쓸 수 없는 태그의 버튼 또는 설정값), `assignment`(다른 Glass 화면이 가진 화면 이름 또는 역할의 홈), `exists`(id가 이미 쓰임) 중 하나입니다. 문제가 하나라도 있는 가져오기는 아무것도 저장하지 않습니다. `400`이며, 문제가 `exists`나 `assignment`뿐이면 같은 보고서와 함께 `409`입니다. 성공은 `201`이고, 기존 것을 교체하면 `200`이며 보고서와 저장된 `dashboard`가 함께 옵니다. 주체 `dashboard:<id>`에 대한 `config` 이벤트로 기록됩니다.
 
 ## 웹훅
 
@@ -2312,7 +2312,7 @@ HotLoop이 자체 데이터베이스에 더해 이력을 기록하는 공장 자
 
 ### `GET /api/stream`
 
-서버 전송 이벤트이며 열어 두는 동안 한 방향입니다. 트래픽이 한 방향으로만 가기 때문에 WebSocket이 아니라 SSE를 쓰며, 이벤트 스트림은 열린 대시보드 아래에서 파드가 재시작될 때 스스로 다시 연결됩니다. `EventSource`는 세션 쿠키를 보내고, 스크립트는 베어러 토큰을 보냅니다.
+서버 전송 이벤트이며 열어 두는 동안 한 방향입니다. 트래픽이 한 방향으로만 가기 때문에 WebSocket이 아니라 SSE를 쓰며, 이벤트 스트림은 열린 Glass 화면 아래에서 파드가 재시작될 때 스스로 다시 연결됩니다. `EventSource`는 세션 쿠키를 보내고, 스크립트는 베어러 토큰을 보냅니다.
 
 연결하면 `retry: 3000`과 현재 상태를 받으므로, 무엇이 바뀌기 전에 화면이 채워집니다.
 
@@ -2382,7 +2382,7 @@ Accept: application/json, text/event-stream
 
 ### `GET /manifest.webmanifest`
 
-휴대폰이 UI를 앱으로 설치할 수 있게 하는 웹 앱 매니페스트입니다. 제품과 공장 이름, `display` `standalone`, 테마 색상, 아이콘(192와 512 픽셀 PNG, 마스크 가능한 512와 SVG), 알람과 대시보드로 가는 바로 가기가 들어 있습니다. 그 안의 모든 URL은 매니페스트 자체를 기준으로 한 상대 경로이므로 HotLoop이 어디에 마운트되어 있든 맞습니다. 이름은 설정에서 정한 공장 이름을 따르며, 응답은 `Cache-Control: no-cache`이므로 이름을 바꾸면 다음 조회에서 보입니다. 세션 없음: 휴대폰은 아무도 로그인하기 전에 요청합니다. [대시보드](/ko/iot/dashboards/#휴대폰에서)를 참고하세요.
+휴대폰이 UI를 앱으로 설치할 수 있게 하는 웹 앱 매니페스트입니다. 제품과 공장 이름, `display` `standalone`, 테마 색상, 아이콘(192와 512 픽셀 PNG, 마스크 가능한 512와 SVG), 알람과 Glass로 가는 바로 가기가 들어 있습니다. 그 안의 모든 URL은 매니페스트 자체를 기준으로 한 상대 경로이므로 HotLoop이 어디에 마운트되어 있든 맞습니다. 이름은 설정에서 정한 공장 이름을 따르며, 응답은 `Cache-Control: no-cache`이므로 이름을 바꾸면 다음 조회에서 보입니다. 세션 없음: 휴대폰은 아무도 로그인하기 전에 요청합니다. [HotLoop Glass](/ko/iot/dashboards/#휴대폰에서)를 참고하세요.
 
 ### `GET /sw.js`
 

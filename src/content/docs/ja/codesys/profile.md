@@ -18,7 +18,7 @@ editUrl: false
 | `revision` | 1から始まる整数。画面とアラームは、この値がそれらを作ったリビジョンより大きいときだけ置き換えられます。 |
 | `device` | `id`、`name`、`options`(`browseRoot`、`arrayElements`、`browseMaxNodes`などのコネクターのオプション)、そしてHotLoopがPLCから保持する変数名である`points`。 |
 | `alarms` | HotLoopのアラーム定義。それぞれに`id`があります。 |
-| `dashboard` | `id`を持つHotLoopの画面1つ。[ダッシュボード](/ja/iot/dashboards/)はカードの一覧です。 |
+| `dashboard` | `id`を持つHotLoopの画面1つ。[Glass画面](/ja/iot/dashboards/)はカードの一覧です。 |
 
 1つのプロファイルは画面1つを作ります。`device`からデバイス1つを、または次に説明する`devices`から複数を作ります。
 
@@ -60,7 +60,7 @@ editUrl: false
 }
 ```
 
-カードの`tag`は、デバイスid、スラッシュ、ポイントの名前です。カードの種類、アラームの条件、画面のその他のキーは、HotLoopの[ダッシュボード](/ja/iot/dashboards/)と[HTTP API](/ja/iot/api/)と同じです。
+カードの`tag`は、デバイスid、スラッシュ、ポイントの名前です。カードの種類、アラームの条件、画面のその他のキーは、HotLoopの[Glass画面](/ja/iot/dashboards/)と[HTTP API](/ja/iot/api/)と同じです。
 
 ## プロビジョナーがプロファイルで行うこと
 

@@ -275,7 +275,7 @@ save_tag done.
 | `update_recipe` | `PUT /api/recipes/{id}` | `recipes.write` |
 | `delete_recipe` | `DELETE /api/recipes/{id}` | `recipes.write` |
 
-**仪表板与看板**
+**Glass 画面与看板**
 
 | 工具 | 路由 | 权限 |
 |---|---|---|
@@ -293,11 +293,11 @@ save_tag done.
 
 `import_codesys_alarms` 接受 CODESYS IDE 的 Export Alarms 写出的文件，形式为 `contentBase64`（磁盘上的原样字节，IDE 以 UTF-16 写出）或 `content`（如果你有文本形式的话），以及这些报警所属的 `deviceId`，如果需要，还有 `application` 和 `defaultPriority`。放着不管时它只做预览：说明哪些报警会被导入、哪些不会，不保存任何东西，也不需要原因。`apply` 为 true 时，它把这些报警保存为报警定义，此时它需要原因和 MCP 写入开关，就像每个更改配置的工具一样。
 
-`screen_export` 把仪表板作为 HotLoop 画面文件回答（[画面文件](/zh-hans/iot/screen-file/)），`screen_import` 在本次安装或另一次安装上接收一个。它先询问：`dryRun` 为 true，除非你说 false，试运行不保存任何东西，并以列出每个问题的报告和用于 `remap` 的引用来回答。真正的导入需要 `dryRun` 为 false、一个原因和 MCP 写入开关，已存在的 id 会被拒绝，除非 `replace` 为 true。画面是客户的数据，所以文件就是它在各次安装之间迁移的方式，绝不是代码。
+`screen_export` 把 Glass 画面作为 HotLoop 画面文件回答（[画面文件](/zh-hans/iot/screen-file/)），`screen_import` 在本次安装或另一次安装上接收一个。它先询问：`dryRun` 为 true，除非你说 false，试运行不保存任何东西，并以列出每个问题的报告和用于 `remap` 的引用来回答。真正的导入需要 `dryRun` 为 false、一个原因和 MCP 写入开关，已存在的 id 会被拒绝，除非 `replace` 为 true。画面是客户的数据，所以文件就是它在各次安装之间迁移的方式，绝不是代码。
 
 ### 读取与试运行
 
-能够更改仪表板、代理或设备树节点的代理，必须先能读取那里有什么，所以上面某个工具更改的每种对象在这里都有一个读取，编辑器的试运行也是工具。每一个都是一个经过自己处理程序运行的路由，使用该路由所要求的读取权限。读取回答时不需要原因，也不需要写入开关，被写入角色排除在外的调用方仍然可以进行，因为它们只带有读取权限，别无其他。三个试运行（`validate_automation`、`validate_script` 和 `browse_device`）不改变任何东西；检查请求体的那两个带有它们的路由所要求的写入权限，所以仍处于写入角色之后。
+能够更改 Glass 画面、代理或设备树节点的代理，必须先能读取那里有什么，所以上面某个工具更改的每种对象在这里都有一个读取，编辑器的试运行也是工具。每一个都是一个经过自己处理程序运行的路由，使用该路由所要求的读取权限。读取回答时不需要原因，也不需要写入开关，被写入角色排除在外的调用方仍然可以进行，因为它们只带有读取权限，别无其他。三个试运行（`validate_automation`、`validate_script` 和 `browse_device`）不改变任何东西；检查请求体的那两个带有它们的路由所要求的写入权限，所以仍处于写入角色之后。
 
 | 工具 | 路由 | 权限 |
 |---|---|---|

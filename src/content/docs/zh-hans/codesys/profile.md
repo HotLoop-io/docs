@@ -18,7 +18,7 @@ editUrl: false
 | `revision` | 从 1 开始的整数。只有当它高于创建画面和报警的那个修订号时，画面和报警才会被替换。 |
 | `device` | `id`、`name`、`options`（连接器的选项，如 `browseRoot`、`arrayElements` 和 `browseMaxNodes`），以及 `points`，即 HotLoop 从 PLC 中保留的变量名。 |
 | `alarms` | HotLoop 报警定义，每个都带有一个 `id`。 |
-| `dashboard` | 一个 HotLoop 画面，带有一个 `id`。[仪表板](/zh-hans/iot/dashboards/)是一组卡片的列表。 |
+| `dashboard` | 一个 HotLoop 画面，带有一个 `id`。[Glass 画面](/zh-hans/iot/dashboards/)是一组卡片的列表。 |
 
 一个配置文件生成一个画面。它用 `device` 生成一个设备，或用 `devices` 生成多个设备，下面会说明。
 
@@ -60,7 +60,7 @@ editUrl: false
 }
 ```
 
-卡片的 `tag` 是设备 id、一个斜杠和点的名称。卡片类型、报警条件和画面的其余键，与 HotLoop 的[仪表板](/zh-hans/iot/dashboards/)和 [HTTP API](/zh-hans/iot/api/) 中相同。
+卡片的 `tag` 是设备 id、一个斜杠和点的名称。卡片类型、报警条件和画面的其余键，与 HotLoop 的[Glass 画面](/zh-hans/iot/dashboards/)和 [HTTP API](/zh-hans/iot/api/) 中相同。
 
 ## 配置器如何处理它
 

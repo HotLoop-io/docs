@@ -3,7 +3,7 @@ title: "Integrasjoner"
 description: "Pek HotLoop mot en enhet du kjenner adressen til, se hva som faktisk er der, og behold punktene du vil ha. SNMP, BACnet/IP og OPC UA, skrivebeskyttet."
 ---
 
-En integrasjon er måten du peker HotLoop mot en type enhet du kjenner adressen til, svarer på noen spørsmål, ser hva som faktisk finnes på den, og beholder punktene du vil ha. Den lager enheten og taggene dens. Entiteter følger av taggene slik de gjør for alle tags, så de nye punktene finnes i entitets-API-et, i automasjoner og på dashbord et minutt senere.
+En integrasjon er måten du peker HotLoop mot en type enhet du kjenner adressen til, svarer på noen spørsmål, ser hva som faktisk finnes på den, og beholder punktene du vil ha. Den lager enheten og taggene dens. Entiteter følger av taggene slik de gjør for alle tags, så de nye punktene finnes i entitets-API-et, i automasjoner og på Glass-skjermbilder et minutt senere.
 
 Det finnes tre måter en enhet kommer inn i HotLoop på, og de er laget for å fungere side om side:
 
@@ -58,7 +58,7 @@ Proben kobler til runtimens OPC UA-server, finner PLS-en og applikasjonen, og li
 
 En CODESYS-enhet leses én gang i sekundet, som er hvor ofte driveren ber runtimens OPC UA-server om å se på hver variabel, så et skjermbilde ligger omtrent ett sekund bak PLS-en og ikke mer. Runtimens egen standard er fem sekunder, noe som er tregt for et skjermbilde: en pumpe starter, og siden sier det fem sekunder senere. Endre enhetens pollingintervall, eller dens `samplingIntervalMs`, for å be om mer; gulvet hver enhet holdes til og serverens OperationLimits gjelder fortsatt.
 
-Sett opp med `"dashboard": true` i forespørselen, så får punktene du beholder også et dashbord oppkalt etter enheten: en overskrift, en trend av tallene som beveger seg, enhetens alarmer og et verdikort for hvert punkt under en overskrift for variabellisten. Det er et første skjermbilde laget av programmet slik det er, og det redigeres som alle dashbord. Ingenting på det styrer noe, og hver tag er fortsatt skrivebeskyttet til den armeres.
+Sett opp med `"dashboard": true` i forespørselen, så får punktene du beholder også et Glass-skjermbilde oppkalt etter enheten: en overskrift, en trend av tallene som beveger seg, enhetens alarmer og et verdikort for hvert punkt under en overskrift for variabellisten. Det er et første skjermbilde laget av programmet slik det er, og det redigeres som alle Glass-skjermbilder. Ingenting på det styrer noe, og hver tag er fortsatt skrivebeskyttet til den armeres.
 
 En PLS med en runtime som starter på nytt eller et nytt program som lastes ned, tas opp igjen av seg selv: se [CODESYS-driveren](/nb/iot/protocols/#codesys).
 
@@ -68,7 +68,7 @@ Tre kall, i rekkefølge, og de to første lagrer ingenting.
 
 1. **Spør.** `GET /api/integrations` lister hver integrasjon og spørsmålene dens. Hvert spørsmål har en type (`text`, `number`, `bool`, `choice` eller `secret`), en standardverdi, om det er påkrevd og, når det bare betyr noe etter et annet svar, `showWhen`. Et skjermbilde tegnes ut fra dette og ingenting annet, og derfor trenger en ny integrasjon ikke et nytt skjermbilde.
 2. **Se.** `POST /api/integrations/{id}/probe` tar svarene, sjekker dem, kobler til den ekte enheten med integrasjonens egen driver og melder hva den er og hva den har: et foreslått navn, hva den sier om seg selv, notater verdt å lese og hvert punkt den fant som en tag-formet post med en `sample` av det den leste, så du kan sammenligne med tallet på maskinens eget display.
-3. **Behold.** `POST /api/integrations/{id}/setup` tar de samme svarene og navnene på punktene som skal beholdes (ingen navngitt beholder de som er markert `suggested`), lager enheten og taggene og laster runtimen på nytt. Enheten er aktivert og pollet. En integrasjon som kan legge ut et første dashbord (CODESYS) gjør det når forespørselen har `"dashboard": true`, og svarer med dashbordets id.
+3. **Behold.** `POST /api/integrations/{id}/setup` tar de samme svarene og navnene på punktene som skal beholdes (ingen navngitt beholder de som er markert `suggested`), lager enheten og taggene og laster runtimen på nytt. Enheten er aktivert og pollet. En integrasjon som kan legge ut et første Glass-skjermbilde (CODESYS) gjør det når forespørselen har `"dashboard": true`, og svarer med Glass-skjermbildets id.
 
 Oppsettet ser på enheten igjen i stedet for å stole på proben. Hva en klient tror den fant for et minutt siden, er en påstand, og punktene sjekkes mot enheten slik den er når enheten lages. Et navn som ikke finnes på den, er en `400`, ikke et punkt som hoppes over, fordi noen ba om det ved navn.
 

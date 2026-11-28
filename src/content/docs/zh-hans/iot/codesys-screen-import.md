@@ -9,7 +9,7 @@ description: "从 IDE 导出 CODESYS 可视化，并将其作为基于 PLC 变�
 
 在 CODESYS IDE 中，在项目树里选中该可视化，使用**项目、导出**（CODESYS 原生导出，生成 `.export` 文件）。不要用**导出 PLCopenXML**：那个文件里没有可视化，如果您选了它，HotLoop 会这样告诉您。
 
-在仪表板界面选择**导入**，选择 `.export` 文件，再点**读取文件**。它会告诉您：
+在 Glass 界面选择**导入**，选择 `.export` 文件，再点**读取文件**。它会告诉您：
 
 * 找到的可视化（如果文件里有多个，会问您选哪一个），
 * 画面读取而本安装中没有的每个变量。这些变量以 `plc/<GVL>.<variable>` 的形式到来：把设备 `plc` 映射到 PLC 所在的 HotLoop 设备，所有变量一次就迁移过去，也可以逐个映射变量，
@@ -58,7 +58,7 @@ CODESYS 样式的文字样式、字体和颜色是 HotLoop 的：画面跟随 Ho
 
 ## 它如何读取文件
 
-CODESYS 说明了原生导出存在并且是 XML，但没有说明其中有什么。这里的读取器遵循 IDE 自己写出的内容（CODESYS 3.5 SP22，Visualization 4.10）：每个元素把其设置存为带编号的成员列表，编号是该成员在元素描述中的路径的 CRC-32，例如 `m_StaticPosition.iX`，由 IDE 安装在自己旁边。IDE 自己的元素树列出了每条路径及其 id（`ITypeNode.CompletePath` 和 `CRCIdNumber`）；不可见变量（`m_pStateVariables..State.bInvisible`，2880254039）和切换颜色变量（`m_pColorVariables..ToggleColor`，1999528970）的 id 就来自那里，前者正是 CODESYS Refrigerator 示例用来存储其组的 `NOT Glob_Var.DoorOpen` 的 id。测试中包含从 IDE 自己的导出读取的值。带有变量但未被读取的设置会如上所述被报告，所以界面绝不会在不完整时被当作完整导入。
+CODESYS 说明了原生导出存在并且是 XML，但没有说明其中有什么。这里的读取器遵循 IDE 自己写出的内容（CODESYS 3.5 SP22，Visualization 4.10）：每个元素把其设置存为带编号的成员列表，编号是该成员在元素描述中的路径的 CRC-32，例如 `m_StaticPosition.iX`，由 IDE 安装在自己旁边。IDE 自己的元素树列出了每条路径及其 id（`ITypeNode.CompletePath` 和 `CRCIdNumber`）；不可见变量（`m_pStateVariables..State.bInvisible`，2880254039）和切换颜色变量（`m_pColorVariables..ToggleColor`，1999528970）的 id 就来自那里，前者正是 CODESYS Refrigerator 示例用来存储其组的 `NOT Glob_Var.DoorOpen` 的 id。测试中包含从 IDE 自己的导出读取的值。CODESYS 自带的 Refrigerator 示例（其 Live_Visu，从 IDE 导出）导入时 27 个元素中有 23 个被放置；报告的 4 个是其组被门变量隐藏的多边形，它们留在背景图片中（导入时会说明，每个都附带原因）。带有变量但未被读取的设置会如上所述被报告，所以界面绝不会在不完整时被当作完整导入。
 
 ## 下一步
 

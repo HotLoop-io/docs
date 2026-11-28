@@ -25,7 +25,7 @@ Tabellen under sammenligner de fire kjerneproduktene.
 | <span class="sr-only">Detaljer</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
 |---|---|---|---|---|
 | Hva det er til | Automasjonsbasen. En Pi, en NUC, en boks i et skap | En boks ved maskinen, som fortsetter selv om forbindelsen oppover dør | Lokasjonens hjerne | Hent, videresend, overlev. Ingen database, ingen brukerflate |
-| Entiteter, automasjoner, hjelpere, skript, oppskrifter, blueprints, dashbord, logg, varslinger, MCP, MQTT med oppdagelse, ISA-18.2-alarmer, sikkerhetskopier og alle drivere | ja | ja | ja | bare drivere |
+| Entiteter, automasjoner, hjelpere, skript, oppskrifter, blueprints, Glass-skjermbilder, logg, varslinger, MCP, MQTT med oppdagelse, ISA-18.2-alarmer, sikkerhetskopier og alle drivere | ja | ja | ja | bare drivere |
 | OPC UA-server, Sparkplug-publisering ved kanten med lagring og videresending | | ja | ja | bare publisering |
 | Flåte, flere lokasjoner, planlagte rapporter | | | ja | |
 | Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |

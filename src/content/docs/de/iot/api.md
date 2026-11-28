@@ -605,7 +605,7 @@ Die Kopfleiste: Laufzeitzähler, die Alarmübersicht, der Name der Anlage und we
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.0"
+  "version": "4.24.3"
 }
 ```
 
@@ -1251,7 +1251,7 @@ Das neueste Bild einer Kamera oder eines Bildes, als die Bytes, die HotLoop häl
 
 ### `PUT /api/entities/{entity_id}`
 
-Ändert nur die Felder, die Sie senden. Nur für Administratoren: Die entity_id ist der Name, unter dem jede Automatisierung, jedes Dashboard und jeder Agent die Entität anspricht, und sie zu ändern ist Konfiguration.
+Ändert nur die Felder, die Sie senden. Nur für Administratoren: Die entity_id ist der Name, unter dem jede Automatisierung, jede Glass-Bildschirmseite und jeder Agent die Entität anspricht, und sie zu ändern ist Konfiguration.
 
 | Feld | Typ | <span class="sr-only">Details</span> |
 |---|---|---|
@@ -1880,13 +1880,13 @@ Erzeugt daraus eine Regel und schaltet sie scharf. Bediener haben `blueprints.ap
 {"dry_run":true,"automation":{"id":"infeed_too_long","...":"..."},"check":{"automation_id":"infeed_too_long","steps":[{"step":"1","type":"log_event","verdict":"not_checked"},{"step":"2","type":"condition","input":"true","verdict":"ok","detail":"true now"},{"step":"3","type":"call_service","input":"motor.stop motor.infeed_pump {}","verdict":"would_write","detail":"would write false to line-02/M1_Run"}]}}
 ```
 
-## Dashboards
+## Glass
 
-Seiten aus Karten, für die Rollen und die Bildschirme, die sie brauchen. Ein Dashboard befiehlt nichts: Eine Karte nennt einen Tag, eine Entität, ein Skript oder ein Rezept, und ihre Schaltfläche schreibt über [`POST /api/write`](#post-apiwrite) als die Person, die sie gedrückt hat. Die Wandtafel ist eines davon. Alles steht unter [Dashboards](/de/iot/dashboards/).
+Seiten aus Karten, für die Rollen und die Bildschirme, die sie brauchen. Eine Glass-Bildschirmseite befiehlt nichts: Eine Karte nennt einen Tag, eine Entität, ein Skript oder ein Rezept, und ihre Schaltfläche schreibt über [`POST /api/write`](#post-apiwrite) als die Person, die sie gedrückt hat. Die Wandtafel ist eines davon. Alles steht unter [HotLoop Glass](/de/iot/dashboards/).
 
 ### `GET /api/dashboards`
 
-Die Dashboards, die dem Aufrufer angeboten werden, in der Reihenfolge, in der der Umschalter sie zeigt, die Wandtafel eingeschlossen. Wer `dashboards.write` hat, dem werden alle angeboten.
+Die Glass-Bildschirmseiten, die dem Aufrufer angeboten werden, in der Reihenfolge, in der der Umschalter sie zeigt, die Wandtafel eingeschlossen. Wer `dashboards.write` hat, dem werden alle angeboten.
 
 ```json
 [{"id":"wall","name":"Wall board","description":"The tags pinned on the Board screen, as gauges.","kind":"wall","roles":[],"homeFor":[],"screens":["wall-tv"],"position":0,"cards":[],"version":2,"updatedBy":"ada"},
@@ -1897,13 +1897,13 @@ Die Dashboards, die dem Aufrufer angeboten werden, in der Reihenfolge, in der de
 
 Baut eines. Nur für Administratoren. `id` (Kleinbuchstaben, Ziffern, Bindestriche und Unterstriche, beginnend mit einem Buchstaben), `name`, und optional `description`, `roles`, `homeFor`, `screens`, `position` und `cards`. `201` mit `version` 1, mit Größe und Konfiguration jeder Karte in der Form, in der sie gespeichert wurden.
 
-Eine Karte besteht aus `id`, `type`, `title`, `w` (1 bis 12 Spalten), `h` (1 bis 8 Zeilen) und einer `config`. Die Typen und ihre Konfigurationen stehen unter [Dashboards](/de/iot/dashboards/#die-karten). Es wird vor dem Speichern geprüft:
+Eine Karte besteht aus `id`, `type`, `title`, `w` (1 bis 12 Spalten), `h` (1 bis 8 Zeilen) und einer `config`. Die Typen und ihre Konfigurationen stehen unter [HotLoop Glass](/de/iot/dashboards/#die-karten). Es wird vor dem Speichern geprüft:
 
 - ein Konfigurationsschlüssel, den der Typ nicht hat, eine Zahl außerhalb des Bereichs, eine Kamera- oder Grundrissadresse mit einem Login oder Token darin oder mehr als 60 Karten ergibt einen `400`;
 - eine Karte, die einen Tag, eine Entität, ein Skript oder ein Rezept nennt, das nicht existiert, ergibt einen `400`, der es nennt;
 - ein `button` auf einem Tag, der nicht beschreibbar ist, oder mit einer Zahl außerhalb des Bereichs des Tags ergibt einen `400`: Das Gate würde jeden Druck ablehnen;
 - eine Rolle, die nicht existiert, ergibt einen `400`;
-- eine vergebene `id`, ein Bildschirm, den ein anderes Dashboard schon hat, oder eine Startseite einer Rolle, die ein anderes Dashboard schon ist, ergibt einen `409`.
+- eine vergebene `id`, ein Bildschirm, den eine andere Glass-Bildschirmseite schon hat, oder eine Startseite einer Rolle, die eine andere Glass-Bildschirmseite schon ist, ergibt einen `409`.
 
 ### `GET /api/dashboards/{id}`
 
@@ -1911,7 +1911,7 @@ Eines, wie in der Liste. `404`, wenn es keines gibt, und auch, wenn es dem Aufru
 
 ### `PUT /api/dashboards/{id}`
 
-Ersetzt es. Nur für Administratoren. Der Body ist das Dashboard, wie `GET` es geantwortet hat, mit `version` auf die Version gesetzt, bei der es gelesen wurde: **Sie ist Pflicht**, und ein Speichern, das eine Version nennt, die nicht mehr die aktuelle ist, ergibt einen `409`, der sagt, welche die aktuelle ist, denn die Alternative ist, stillschweigend zu löschen, was die letzte Person, die gespeichert hat, gerade gebaut hat. Die `id` darf im Body entfallen, `kind` kann sich nicht ändern, und `createdAt`, `updatedAt` und `updatedBy` gehören dem Server und werden ignoriert. `200` mit dem Dashboard in der nächsten Version.
+Ersetzt es. Nur für Administratoren. Der Body ist die Glass-Bildschirmseite, wie `GET` es geantwortet hat, mit `version` auf die Version gesetzt, bei der es gelesen wurde: **Sie ist Pflicht**, und ein Speichern, das eine Version nennt, die nicht mehr die aktuelle ist, ergibt einen `409`, der sagt, welche die aktuelle ist, denn die Alternative ist, stillschweigend zu löschen, was die letzte Person, die gespeichert hat, gerade gebaut hat. Die `id` darf im Body entfallen, `kind` kann sich nicht ändern, und `createdAt`, `updatedAt` und `updatedBy` gehören dem Server und werden ignoriert. `200` mit der Glass-Bildschirmseite in der nächsten Version.
 
 Die Wandtafel nimmt ein `PUT` nur für ihre Zuweisungen (`roles`, `homeFor`, `screens`, `position`) und sonst nichts: Sie hat keine Karten, daher ergibt eines mit Karten einen `400`. Ihre Anzeigen sind die Tags der Tafel, `GET` und `PUT /api/board`.
 
@@ -1923,16 +1923,16 @@ Anlegen, Speichern und Löschen werden als `config`-Ereignisse zum Subjekt `dash
 
 ### `GET /api/dashboards/{id}/export`
 
-Das Dashboard als Bildschirmdatei: ein versioniertes JSON-Dokument, das [`POST /api/dashboards/import`](#post-apidashboardsimport) in eine andere Installation lädt. Es antwortet als Anhang namens `<id>.hotloop-screen.json`. Der Aufrufer braucht `dashboards.read` und muss das Dashboard angeboten bekommen, wie bei `GET` eines einzelnen. Die Wandtafel ergibt einen `400`: Sie sind die angehefteten Anzeigen einer Installation, kein Layout. Das Format steht unter [Bildschirmdateien](/de/iot/screen-file/).
+Die Glass-Bildschirmseite als Bildschirmdatei: ein versioniertes JSON-Dokument, das [`POST /api/dashboards/import`](#post-apidashboardsimport) in eine andere Installation lädt. Es antwortet als Anhang namens `<id>.hotloop-screen.json`. Der Aufrufer braucht `dashboards.read` und muss die Glass-Bildschirmseite angeboten bekommen, wie bei `GET` eines einzelnen. Die Wandtafel ergibt einen `400`: Sie sind die angehefteten Anzeigen einer Installation, kein Layout. Das Format steht unter [Bildschirmdateien](/de/iot/screen-file/).
 
 ### `POST /api/dashboards/import`
 
-Liest eine Bildschirmdatei, prüft sie gegen diese Installation und speichert sie als neues Dashboard. Nur für Administratoren, und es kann nichts speichern, was `POST /api/dashboards` ablehnen würde. Der Body ist die Datei selbst oder `{"file": {...}}` mit Optionen daneben:
+Liest eine Bildschirmdatei, prüft sie gegen diese Installation und speichert sie als neue Glass-Bildschirmseite. Nur für Administratoren, und es kann nichts speichern, was `POST /api/dashboards` ablehnen würde. Der Body ist die Datei selbst oder `{"file": {...}}` mit Optionen daneben:
 
 | Option | <span class="sr-only">Details</span> |
 |---|---|
 | `id`, `name` | Unter einer anderen id oder einem anderen Namen speichern. |
-| `replace` | Ist die id vergeben, über dieses Dashboard in seiner aktuellen Version speichern. Ohne sie ergibt eine vergebene id einen `409`. |
+| `replace` | Ist die id vergeben, über diese Glass-Bildschirmseite in seiner aktuellen Version speichern. Ohne sie ergibt eine vergebene id einen `409`. |
 | `skipAssignments` | `screens` und `homeFor` der Datei weglassen, die zu der Installation gehören, die sie erzeugt hat. `roles` bleiben. |
 | `remap` | Wie die Dinge hier heißen sollen: `tags` (ganzer Schlüssel auf ganzen Schlüssel, so wie die Datei den Tag nennt oder wie er lautet, nachdem `devices` ihn verschoben hat), `devices` (id auf id, was auch den Geräteteil jedes nicht in `tags` genannten Tags verschiebt), `entities`, `scripts`, `recipes` und `equipment` (id auf id). Ein Eintrag, den nichts auf dem Bildschirm verwendet hat, ist eine Warnung. |
 | `dryRun` | Den Bericht beantworten und nichts speichern. Immer `200`. |
@@ -1947,7 +1947,7 @@ Die Antwort ist ein Bericht, ob etwas gespeichert wurde oder nicht:
  "requires":{"tags":[{"key":"press-01/Zone1_Temp","writable":false}],"entities":[],"scripts":[],"recipes":[],"devices":[],"equipment":[]}}
 ```
 
-Jede fehlende Referenz wird aufgelistet, nicht nur die erste. Ein `kind` ist `file` (keine Bildschirmdatei, das falsche Format, eine neuere Formatversion, als dieser Build liest, oder ein Feld, das er nicht kennt), `screen` (die eigenen Regeln des Dashboards: eine fehlerhafte Karte, eine Rolle, die nicht existiert, zu groß), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (eine Schaltfläche oder ein Sollwert auf einem nicht beschreibbaren Tag), `assignment` (ein Bildschirmname oder eine Startseite einer Rolle, die ein anderes Dashboard hält) oder `exists` (die id ist vergeben). Ein Import mit irgendeinem Problem speichert nichts: `400`, oder `409`, wenn das einzige Problem `exists` oder `assignment` ist, mit demselben Bericht. Erfolg ist `201`, oder `200`, wenn er eines ersetzt hat, mit dem Bericht und dem gespeicherten `dashboard`. Es wird als `config`-Ereignis zum Subjekt `dashboard:<id>` protokolliert.
+Jede fehlende Referenz wird aufgelistet, nicht nur die erste. Ein `kind` ist `file` (keine Bildschirmdatei, das falsche Format, eine neuere Formatversion, als dieser Build liest, oder ein Feld, das er nicht kennt), `screen` (die eigenen Regeln der Glass-Bildschirmseite: eine fehlerhafte Karte, eine Rolle, die nicht existiert, zu groß), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (eine Schaltfläche oder ein Sollwert auf einem nicht beschreibbaren Tag), `assignment` (ein Bildschirmname oder eine Startseite einer Rolle, die eine andere Glass-Bildschirmseite hält) oder `exists` (die id ist vergeben). Ein Import mit irgendeinem Problem speichert nichts: `400`, oder `409`, wenn das einzige Problem `exists` oder `assignment` ist, mit demselben Bericht. Erfolg ist `201`, oder `200`, wenn er eines ersetzt hat, mit dem Bericht und dem gespeicherten `dashboard`. Es wird als `config`-Ereignis zum Subjekt `dashboard:<id>` protokolliert.
 
 ## Webhooks
 
@@ -2312,7 +2312,7 @@ Eine Zeitleiste dessen, was passiert ist, neueste zuerst: Zustandsänderungen vo
 
 ### `GET /api/stream`
 
-Server-Sent Events, in eine Richtung, solange Sie es offen halten. SSE statt eines WebSockets, weil der Verkehr nur in eine Richtung geht und ein Ereignisstrom sich von selbst neu verbindet, wenn der Pod unter einem offenen Dashboard neu startet. `EventSource` sendet das Sitzungs-Cookie; ein Skript sendet das Bearer-Token.
+Server-Sent Events, in eine Richtung, solange Sie es offen halten. SSE statt eines WebSockets, weil der Verkehr nur in eine Richtung geht und ein Ereignisstrom sich von selbst neu verbindet, wenn der Pod unter einer offenen Glass-Bildschirmseite neu startet. `EventSource` sendet das Sitzungs-Cookie; ein Skript sendet das Bearer-Token.
 
 Beim Verbinden erhalten Sie `retry: 3000` und dann das aktuelle Bild, sodass ein Bildschirm gefüllt ist, bevor sich etwas ändert:
 
@@ -2382,7 +2382,7 @@ antwortet mit einem `Mcp-Session-Id`-Header und den Fähigkeiten und Anweisungen
 
 ### `GET /manifest.webmanifest`
 
-Das Web-App-Manifest, mit dem ein Telefon die Oberfläche als App installieren kann: der Produkt- und Anlagenname, `display` `standalone`, die Themenfarben, die Icons (PNGs mit 192 und 512 Pixeln, ein maskierbares 512er und das SVG) und Verknüpfungen zu Alarmen und Dashboards. Jede URL darin ist relativ zu der des Manifests selbst, sodass sie dort stimmt, wo HotLoop auch eingehängt ist. Der Name folgt dem in den Einstellungen gesetzten Anlagennamen, und die Antwort ist `Cache-Control: no-cache`, damit eine Umbenennung beim nächsten Blick sichtbar ist. Keine Sitzung: Ein Telefon fragt, bevor sich jemand angemeldet hat. Siehe [Dashboards](/de/iot/dashboards/#auf-einem-telefon).
+Das Web-App-Manifest, mit dem ein Telefon die Oberfläche als App installieren kann: der Produkt- und Anlagenname, `display` `standalone`, die Themenfarben, die Icons (PNGs mit 192 und 512 Pixeln, ein maskierbares 512er und das SVG) und Verknüpfungen zu Alarmen und Glass. Jede URL darin ist relativ zu der des Manifests selbst, sodass sie dort stimmt, wo HotLoop auch eingehängt ist. Der Name folgt dem in den Einstellungen gesetzten Anlagennamen, und die Antwort ist `Cache-Control: no-cache`, damit eine Umbenennung beim nächsten Blick sichtbar ist. Keine Sitzung: Ein Telefon fragt, bevor sich jemand angemeldet hat. Siehe [HotLoop Glass](/de/iot/dashboards/#auf-einem-telefon).
 
 ### `GET /sw.js`
 

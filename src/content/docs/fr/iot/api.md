@@ -605,7 +605,7 @@ La barre d'en-tête : compteurs du runtime, le résumé des alarmes, le nom de l
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.0"
+  "version": "4.24.3"
 }
 ```
 
@@ -1251,7 +1251,7 @@ La dernière image d'une caméra ou d'une image, sous forme des octets que HotLo
 
 ### `PUT /api/entities/{entity_id}`
 
-Ne change que les champs envoyés. Réservé aux administrateurs : l'entity_id est le nom par lequel toute automatisation, tout tableau de bord et tout agent la désigne, et le changer relève de la configuration.
+Ne change que les champs envoyés. Réservé aux administrateurs : l'entity_id est le nom par lequel toute automatisation, tout écran Glass et tout agent la désigne, et le changer relève de la configuration.
 
 | Champ | Type | <span class="sr-only">Détails</span> |
 |---|---|---|
@@ -1880,13 +1880,13 @@ En fait une règle et l'arme. Les opérateurs détiennent `blueprints.apply` : q
 {"dry_run":true,"automation":{"id":"infeed_too_long","...":"..."},"check":{"automation_id":"infeed_too_long","steps":[{"step":"1","type":"log_event","verdict":"not_checked"},{"step":"2","type":"condition","input":"true","verdict":"ok","detail":"true now"},{"step":"3","type":"call_service","input":"motor.stop motor.infeed_pump {}","verdict":"would_write","detail":"would write false to line-02/M1_Run"}]}}
 ```
 
-## Tableaux de bord
+## Glass
 
-Des pages de cartes, pour les rôles et les écrans qui en ont besoin. Un tableau de bord ne commande rien : une carte nomme un tag, une entité, un script ou une recette, et son bouton écrit via [`POST /api/write`](#post-apiwrite) au nom de la personne qui l'a pressé. Le tableau mural en est un. Tout est dans [Tableaux de bord](/fr/iot/dashboards/).
+Des pages de cartes, pour les rôles et les écrans qui en ont besoin. Un écran Glass ne commande rien : une carte nomme un tag, une entité, un script ou une recette, et son bouton écrit via [`POST /api/write`](#post-apiwrite) au nom de la personne qui l'a pressé. Le tableau mural en est un. Tout est dans [HotLoop Glass](/fr/iot/dashboards/).
 
 ### `GET /api/dashboards`
 
-Les tableaux de bord proposés à l'appelant, dans l'ordre où le sélecteur les montre, tableau mural compris. Quiconque détient `dashboards.write` se les voit tous proposer.
+Les écrans Glass proposés à l'appelant, dans l'ordre où le sélecteur les montre, tableau mural compris. Quiconque détient `dashboards.write` se les voit tous proposer.
 
 ```json
 [{"id":"wall","name":"Wall board","description":"The tags pinned on the Board screen, as gauges.","kind":"wall","roles":[],"homeFor":[],"screens":["wall-tv"],"position":0,"cards":[],"version":2,"updatedBy":"ada"},
@@ -1897,13 +1897,13 @@ Les tableaux de bord proposés à l'appelant, dans l'ordre où le sélecteur les
 
 En construit un. Réservé aux administrateurs. `id` (lettres minuscules, chiffres, tirets et tirets bas, en commençant par une lettre), `name`, et facultativement `description`, `roles`, `homeFor`, `screens`, `position` et `cards`. `201` en `version` 1, avec la taille et la config de chaque carte sous la forme où elles ont été stockées.
 
-Une carte est `id`, `type`, `title`, `w` (de 1 à 12 colonnes), `h` (de 1 à 8 lignes) et un `config`. Les types et leurs configs sont dans [Tableaux de bord](/fr/iot/dashboards/#les-cartes). Il est vérifié avant d'être stocké :
+Une carte est `id`, `type`, `title`, `w` (de 1 à 12 colonnes), `h` (de 1 à 8 lignes) et un `config`. Les types et leurs configs sont dans [HotLoop Glass](/fr/iot/dashboards/#les-cartes). Il est vérifié avant d'être stocké :
 
 - une clé de config que le type n'a pas, un nombre hors plage, une adresse de caméra ou de plan avec un identifiant ou un jeton dedans, ou plus de 60 cartes donne un `400` ;
 - une carte qui nomme un tag, une entité, un script ou une recette qui n'existe pas donne un `400` qui le nomme ;
 - un `button` sur un tag non inscriptible, ou avec un nombre hors de la plage du tag, donne un `400` : la porte refuserait chaque pression ;
 - un rôle qui n'existe pas donne un `400` ;
-- un `id` déjà pris, un écran qu'un autre tableau de bord a déjà, ou une page d'accueil de rôle qu'un autre tableau de bord est déjà, donne un `409`.
+- un `id` déjà pris, un écran qu'un autre écran Glass a déjà, ou une page d'accueil de rôle qu'un autre écran Glass est déjà, donne un `409`.
 
 ### `GET /api/dashboards/{id}`
 
@@ -1911,7 +1911,7 @@ Un tableau de bord, comme dans la liste. `404` s'il n'y en a pas, et aussi si l'
 
 ### `PUT /api/dashboards/{id}`
 
-Le remplace. Réservé aux administrateurs. Le corps est le tableau de bord tel que `GET` l'a renvoyé, avec `version` fixée à la version à laquelle il a été lu : **elle est obligatoire**, et un enregistrement qui nomme une version qui n'est plus la courante donne un `409` disant laquelle est la courante, parce que l'alternative est de supprimer discrètement ce que la dernière personne à enregistrer vient de construire. L'`id` peut être omis du corps, `kind` ne peut pas changer, et `createdAt`, `updatedAt` et `updatedBy` sont ceux du serveur et ignorés. `200` avec le tableau de bord à la version suivante.
+Le remplace. Réservé aux administrateurs. Le corps est l'écran Glass tel que `GET` l'a renvoyé, avec `version` fixée à la version à laquelle il a été lu : **elle est obligatoire**, et un enregistrement qui nomme une version qui n'est plus la courante donne un `409` disant laquelle est la courante, parce que l'alternative est de supprimer discrètement ce que la dernière personne à enregistrer vient de construire. L'`id` peut être omis du corps, `kind` ne peut pas changer, et `createdAt`, `updatedAt` et `updatedBy` sont ceux du serveur et ignorés. `200` avec l'écran Glass à la version suivante.
 
 Le tableau mural accepte un `PUT` pour ses affectations (`roles`, `homeFor`, `screens`, `position`) et rien d'autre : il n'a pas de cartes, donc un avec des cartes donne un `400`. Ses jauges sont les tags du tableau, `GET` et `PUT /api/board`.
 
@@ -1923,16 +1923,16 @@ Les créations, enregistrements et suppressions sont journalisés comme des év�
 
 ### `GET /api/dashboards/{id}/export`
 
-Le tableau de bord sous forme de fichier d'écran : un document JSON versionné que [`POST /api/dashboards/import`](#post-apidashboardsimport) charge dans une autre installation. Il répond comme une pièce jointe nommée `<id>.hotloop-screen.json`. L'appelant a besoin de `dashboards.read` et doit se voir proposer le tableau de bord, comme pour `GET` d'un seul. Le tableau mural donne un `400` : ce sont les jauges épinglées d'une installation, pas une mise en page. Le format est décrit dans [Fichiers d'écran](/fr/iot/screen-file/).
+L'écran Glass sous forme de fichier d'écran : un document JSON versionné que [`POST /api/dashboards/import`](#post-apidashboardsimport) charge dans une autre installation. Il répond comme une pièce jointe nommée `<id>.hotloop-screen.json`. L'appelant a besoin de `dashboards.read` et doit se voir proposer l'écran Glass, comme pour `GET` d'un seul. Le tableau mural donne un `400` : ce sont les jauges épinglées d'une installation, pas une mise en page. Le format est décrit dans [Fichiers d'écran](/fr/iot/screen-file/).
 
 ### `POST /api/dashboards/import`
 
-Lit un fichier d'écran, le vérifie par rapport à cette installation et l'enregistre comme un nouveau tableau de bord. Réservé aux administrateurs, et il ne peut pas enregistrer ce que `POST /api/dashboards` refuserait. Le corps est le fichier lui-même, ou `{"file": {...}}` avec des options à côté :
+Lit un fichier d'écran, le vérifie par rapport à cette installation et l'enregistre comme un nouvel écran Glass. Réservé aux administrateurs, et il ne peut pas enregistrer ce que `POST /api/dashboards` refuserait. Le corps est le fichier lui-même, ou `{"file": {...}}` avec des options à côté :
 
 | Option | <span class="sr-only">Détails</span> |
 |---|---|
 | `id`, `name` | L'enregistrer sous un autre identifiant ou un autre nom. |
-| `replace` | Si l'identifiant est pris, enregistrer par-dessus ce tableau de bord à sa version courante. Sans elle, un identifiant pris donne un `409`. |
+| `replace` | Si l'identifiant est pris, enregistrer par-dessus cet écran Glass à sa version courante. Sans elle, un identifiant pris donne un `409`. |
 | `skipAssignments` | Laisser de côté les `screens` et `homeFor` du fichier, qui appartiennent à l'installation qui l'a créé. Les `roles` restent. |
 | `remap` | Comment nommer les choses ici : `tags` (clé entière vers clé entière, telle que le fichier nomme le tag ou telle qu'elle se lit une fois que `devices` l'a déplacé), `devices` (identifiant vers identifiant, ce qui déplace aussi la partie appareil de chaque tag non nommé dans `tags`), `entities`, `scripts`, `recipes` et `equipment` (identifiant vers identifiant). Une entrée dont rien sur l'écran ne se servait est un avertissement. |
 | `dryRun` | Répondre le rapport et ne rien enregistrer. Toujours `200`. |
@@ -1947,7 +1947,7 @@ La réponse est un rapport, qu'on ait enregistré quelque chose ou non :
  "requires":{"tags":[{"key":"press-01/Zone1_Temp","writable":false}],"entities":[],"scripts":[],"recipes":[],"devices":[],"equipment":[]}}
 ```
 
-Chaque référence manquante est listée, pas seulement la première. Un `kind` est `file` (pas un fichier d'écran, le mauvais format, une version de format plus récente que celle que lit cette version, ou un champ qu'elle ne connaît pas), `screen` (les règles propres du tableau de bord : une mauvaise carte, un rôle qui n'existe pas, trop grand), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (un bouton ou une consigne sur un tag non inscriptible), `assignment` (un nom d'écran ou une page d'accueil de rôle qu'un autre tableau de bord détient) ou `exists` (l'identifiant est pris). Un import qui a le moindre problème n'enregistre rien : `400`, ou `409` quand le seul souci est `exists` ou `assignment`, avec le même rapport. Le succès est `201`, ou `200` quand il en a remplacé un, avec le rapport et le `dashboard` enregistré. Il est journalisé comme un événement `config` sur le sujet `dashboard:<id>`.
+Chaque référence manquante est listée, pas seulement la première. Un `kind` est `file` (pas un fichier d'écran, le mauvais format, une version de format plus récente que celle que lit cette version, ou un champ qu'elle ne connaît pas), `screen` (les règles propres de l'écran Glass : une mauvaise carte, un rôle qui n'existe pas, trop grand), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (un bouton ou une consigne sur un tag non inscriptible), `assignment` (un nom d'écran ou une page d'accueil de rôle qu'un autre écran Glass détient) ou `exists` (l'identifiant est pris). Un import qui a le moindre problème n'enregistre rien : `400`, ou `409` quand le seul souci est `exists` ou `assignment`, avec le même rapport. Le succès est `201`, ou `200` quand il en a remplacé un, avec le rapport et le `dashboard` enregistré. Il est journalisé comme un événement `config` sur le sujet `dashboard:<id>`.
 
 ## Webhooks
 
@@ -2312,7 +2312,7 @@ Une seule chronologie de ce qui s'est passé, du plus récent au plus ancien : c
 
 ### `GET /api/stream`
 
-Des événements envoyés par le serveur, à sens unique, tant que vous le gardez ouvert. SSE plutôt qu'un WebSocket parce que le trafic ne va que dans un sens, et qu'un flux d'événements se reconnecte tout seul quand le pod redémarre sous un tableau de bord ouvert. `EventSource` envoie le cookie de session ; un script envoie le jeton bearer.
+Des événements envoyés par le serveur, à sens unique, tant que vous le gardez ouvert. SSE plutôt qu'un WebSocket parce que le trafic ne va que dans un sens, et qu'un flux d'événements se reconnecte tout seul quand le pod redémarre sous un écran Glass ouvert. `EventSource` envoie le cookie de session ; un script envoie le jeton bearer.
 
 À la connexion vous recevez `retry: 3000` puis l'image courante, pour qu'un écran soit rempli avant que quoi que ce soit change :
 
@@ -2382,7 +2382,7 @@ répond avec un en-tête `Mcp-Session-Id` et les capacités et instructions du s
 
 ### `GET /manifest.webmanifest`
 
-Le manifeste d'application web qui permet à un téléphone d'installer l'interface comme une application : le nom du produit et de l'usine, `display` `standalone`, les couleurs du thème, les icônes (PNG de 192 et 512 pixels, un 512 masquable et le SVG) et des raccourcis vers Alarmes et Tableaux de bord. Chaque URL qu'il contient est relative à celle du manifeste lui-même, donc elle est juste où que HotLoop soit monté. Le nom suit le nom d'usine défini dans Paramètres, et la réponse est `Cache-Control: no-cache` pour qu'un renommage se voie au prochain coup d'œil. Pas de session : un téléphone demande avant que quiconque se soit connecté. Voir [Tableaux de bord](/fr/iot/dashboards/#sur-un-téléphone).
+Le manifeste d'application web qui permet à un téléphone d'installer l'interface comme une application : le nom du produit et de l'usine, `display` `standalone`, les couleurs du thème, les icônes (PNG de 192 et 512 pixels, un 512 masquable et le SVG) et des raccourcis vers Alarmes et Glass. Chaque URL qu'il contient est relative à celle du manifeste lui-même, donc elle est juste où que HotLoop soit monté. Le nom suit le nom d'usine défini dans Paramètres, et la réponse est `Cache-Control: no-cache` pour qu'un renommage se voie au prochain coup d'œil. Pas de session : un téléphone demande avant que quiconque se soit connecté. Voir [HotLoop Glass](/fr/iot/dashboards/#sur-un-téléphone).
 
 ### `GET /sw.js`
 

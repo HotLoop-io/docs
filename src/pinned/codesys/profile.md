@@ -16,7 +16,7 @@ The provisioner reads it again at every pass, so a newer profile reaches a runni
 | `revision` | A whole number from 1. The screen and the alarms are replaced only when this is higher than the revision that made them. |
 | `device` | `id`, `name`, `options` (the connector's options, such as `browseRoot`, `arrayElements`, and `browseMaxNodes`), and `points`, the variable names HotLoop keeps from the PLC. |
 | `alarms` | HotLoop alarm definitions, each with an `id`. |
-| `dashboard` | One HotLoop screen, with an `id`. A [dashboard](/iot/dashboards/) is a list of cards. |
+| `dashboard` | One HotLoop screen, with an `id`. A [Glass screen](/iot/dashboards/) is a list of cards. |
 
 One profile makes one screen. It makes one device from `device`, or several from `devices`, which is described next.
 
@@ -58,7 +58,7 @@ This is the profile behind the screenshots on the [overview](/codesys/overview/)
 }
 ```
 
-A card's `tag` is the device id, a slash, and the point's name. The card types, the alarm conditions, and the rest of a screen's keys are the same as in HotLoop's [dashboards](/iot/dashboards/) and [the HTTP API](/iot/api/).
+A card's `tag` is the device id, a slash, and the point's name. The card types, the alarm conditions, and the rest of a screen's keys are the same as in HotLoop's [Glass screens](/iot/dashboards/) and [the HTTP API](/iot/api/).
 
 ## What the provisioner does with it
 

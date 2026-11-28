@@ -30,7 +30,7 @@ La primera vez que un tag se hace escribible, recibe también una **entidad de c
 | familias int y float | `number` |
 | `string`, `text`, `char` | `text` |
 
-Una entidad de control nunca se elimina porque su tag se haya desarmado. La puerta de escritura rechaza las escrituras a un tag desarmado como siempre lo ha hecho, y el atributo `armed` de la entidad pasa a `false` para que una pantalla pueda atenuar el control. Conservar la entidad es el objetivo: una automatización o un panel que nombra `switch.press_01_pump` no debe romperse porque alguien haya desarmado la bomba durante un turno.
+Una entidad de control nunca se elimina porque su tag se haya desarmado. La puerta de escritura rechaza las escrituras a un tag desarmado como siempre lo ha hecho, y el atributo `armed` de la entidad pasa a `false` para que una pantalla pueda atenuar el control. Conservar la entidad es el objetivo: una automatización o una pantalla Glass que nombra `switch.press_01_pump` no debe romperse porque alguien haya desarmado la bomba durante un turno.
 
 Los tags existentes reciben sus entidades en la propia actualización: la migración `0005_entities.sql` crea una entidad de lectura para cada tag y una entidad de control para cada tag que ya es escribible, en la misma transacción que crea las tablas. O bien cada tag tiene su entidad cuando la nueva versión atiende su primera petición, o bien no ha cambiado nada.
 
@@ -197,7 +197,7 @@ Los endpoints de entidades usan nombres de campo en snake_case (`entity_id`, `la
 | `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` para `alarm`) | Llama a un servicio sobre una entidad. Consulte [Servicios](#servicios). `?dry_run=true` pregunta qué haría en lugar de hacerlo; consulte [Preguntar primero](#preguntar-primero-la-simulación) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Todas las escrituras que las llamadas a servicios hicieron o vieron rechazadas sobre una entidad, de la más reciente a la más antigua |
 
-Todos los roles tienen `entities.read`: el estado de una entidad es el valor de un tag con otro nombre, que un visor ya puede leer. Solo el administrador tiene `entities.write`: el entity_id es el nombre con el que se refieren a la entidad todas las automatizaciones, paneles y agentes, y cambiarlo es configuración, no operación.
+Todos los roles tienen `entities.read`: el estado de una entidad es el valor de un tag con otro nombre, que un visor ya puede leer. Solo el administrador tiene `entities.write`: el entity_id es el nombre con el que se refieren a la entidad todas las automatizaciones, pantallas Glass y agentes, y cambiarlo es configuración, no operación.
 
 Un cuerpo `PUT` cambia solo los campos que nombra. Los campos desconocidos se rechazan, y también los campos de identidad (`unique_id`, `domain`, `platform`, el dispositivo y los vínculos):
 

@@ -422,7 +422,7 @@ and never opens its port.
 | `update_recipe` | `PUT /api/recipes/{id}` | `recipes.write` |
 | `delete_recipe` | `DELETE /api/recipes/{id}` | `recipes.write` |
 
-**Dashboards and the board**
+**Glass screens and the board**
 
 | Tool | Route | Permission |
 |---|---|---|
@@ -446,7 +446,7 @@ says which alarms would come across and which would not, saves nothing, and need
 no reason. With `apply` true it saves them as alarm definitions, and then it needs
 a reason and the MCP write switch like every tool that changes configuration.
 
-`screen_export` answers a dashboard as a HotLoop screen file ([Screen files](/iot/screen-file/)),
+`screen_export` answers a Glass screen as a HotLoop screen file ([Screen files](/iot/screen-file/)),
 and `screen_import` takes one in, on this install or another. It asks first:
 `dryRun` is true unless you say false, and a dry run saves nothing and answers the
 report with every problem listed and the references to `remap`. A real import
@@ -456,7 +456,7 @@ is the way it moves between installs, never code.
 
 ### Reads and dry runs
 
-An agent that can change a dashboard, a broker or a node of the equipment tree
+An agent that can change a Glass screen, a broker or a node of the equipment tree
 has to be able to read what is there first, so each object a tool above changes
 has a read here, and the editors' dry runs are tools too. Each is one route run
 through its own handler with the read permission that route asks for. A read

@@ -201,7 +201,7 @@ error="write /etc/edge-relay/devices.json.tmp: open /etc/edge-relay/devices.json
 两个端点，都没有认证，都是只读的：
 
 - `GET /healthz`，进程在运行。仅此而已。某个设备断开，并不意味着这个进程不健康。
-- `GET /status`，一份快照：按连接状态统计的设备数、变量数、转发队列当前的深度、编译进来的协议列表，以及 `uplink`：代理是否已连接，回放是否在进行，转发队列里有什么、磁盘占用多少，以及在上限处丢弃了多少（见 Edge Publish 页面的“上行链路中断时”）。没有变量值，没有设备地址，没有配置，这是一个监控界面，不是 Gateway 仪表板的缩小副本。`version`、`imageDigest` 和 `updateMode` 说明这是哪个构建，以及它是否暂挂更新。它还会在 `config` 下说明正在运行哪个设备文件：`source`（`local` 或 `pushed`）、`path`、它的 sha256 `digest`、`appliedAt`，以及 `rejected`，即 Relay 最近一次拒绝的文件及原因，直到其后的推送生效为止。给的是摘要，不是文件：Gateway 可以拿它与自己推送的内容比对，而文件里的地址和凭据不会通过无认证的端口泄露。文件中有 `discovery` 代理时，它还会在 `discovery` 下说明每个代理的状况以及它发现了多少设备（见[发现](#发现-41810)）。
+- `GET /status`，一份快照：按连接状态统计的设备数、变量数、转发队列当前的深度、编译进来的协议列表，以及 `uplink`：代理是否已连接，回放是否在进行，转发队列里有什么、磁盘占用多少，以及在上限处丢弃了多少（见 Edge Publish 页面的“上行链路中断时”）。没有变量值，没有设备地址，没有配置，这是一个监控界面，不是 Gateway Glass 画面的缩小副本。`version`、`imageDigest` 和 `updateMode` 说明这是哪个构建，以及它是否暂挂更新。它还会在 `config` 下说明正在运行哪个设备文件：`source`（`local` 或 `pushed`）、`path`、它的 sha256 `digest`、`appliedAt`，以及 `rejected`，即 Relay 最近一次拒绝的文件及原因，直到其后的推送生效为止。给的是摘要，不是文件：Gateway 可以拿它与自己推送的内容比对，而文件里的地址和凭据不会通过无认证的端口泄露。文件中有 `discovery` 代理时，它还会在 `discovery` 下说明每个代理的状况以及它发现了多少设备（见[发现](#发现-41810)）。
 
 两者前面有意不设认证：Edge Relay 没有用户数据库、会话存储，也没有可据以构建它们的身份系统，而为两个不暴露任何敏感内容的端点加一个共享令牌，只是做样子而不是安全。请把它运行在设备本身所处的任何网络边界之后，这与 Gateway 自己的 `auth.insecure` 模式对部署在可信代理之后所记录的要求相同。
 

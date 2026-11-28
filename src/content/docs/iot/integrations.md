@@ -9,7 +9,7 @@ An integration is how you point HotLoop at a kind of device you know the
 address of, answer a few questions, see what is actually on it, and keep the
 points you want. It makes the device and its tags. Entities follow from the tags
 the way they do for every tag, so the new points are on the entity API, in
-automations and on dashboards a minute later.
+automations and on Glass screens a minute later.
 
 There are three ways a device gets into HotLoop, and they are meant to sit side
 by side:
@@ -114,10 +114,10 @@ the device's poll interval, or its `samplingIntervalMs`, to ask for more; the
 floor every device is held to and the server's OperationLimits still apply.
 
 Set up with `"dashboard": true` in the request and the points you keep also get
-a dashboard named for the device: a heading, a trend of the numbers that move,
+a Glass screen named for the device: a heading, a trend of the numbers that move,
 the device's alarms, and a value card for each point under a heading for its
 variable list. It is a first screen made from the program as it is, and it is
-edited like any dashboard. Nothing on it commands anything, and every tag is
+edited like any Glass screen. Nothing on it commands anything, and every tag is
 still read-only until armed.
 
 A PLC with a restarting runtime or a new program downloaded is picked up again
@@ -142,8 +142,8 @@ Three calls, in order, and the first two save nothing.
    names of the points to keep (none named keeps the ones marked
    `suggested`), creates the device and its tags and reloads the runtime. The
    device is enabled and polling. An integration that can lay out a first
-   dashboard (CODESYS) does when the request has `"dashboard": true`, and
-   answers with the dashboard's id.
+   Glass screen (CODESYS) does when the request has `"dashboard": true`, and
+   answers with the Glass screen's id.
 
 Setup looks at the device again instead of trusting the probe. A client's idea
 of what it found a minute ago is a claim, and the points are checked against the

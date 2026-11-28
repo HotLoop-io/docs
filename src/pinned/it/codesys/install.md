@@ -55,7 +55,7 @@ Il server OPC UA, il broker integrato, la pubblicazione sull'edge e i backup son
 kubectl -n <namespace> logs deploy/<release>-provision
 ```
 
-Un buon avvio dice che il dispositivo è stato impostato con le sue variabili, nessuna scrivibile, e che sono stati creati gli allarmi e la schermata. Si apre il servizio HotLoop, si accede come `admin` e si guarda Dispositivi e Dashboard. La password di admin è nel Secret della release, come per qualsiasi chart HotLoop.
+Un buon avvio dice che il dispositivo è stato impostato con le sue variabili, nessuna scrivibile, e che sono stati creati gli allarmi e la schermata. Si apre il servizio HotLoop, si accede come `admin` e si guarda Dispositivi e Glass. La password di admin è nel Secret della release, come per qualsiasi chart HotLoop.
 
 ## Accesso dal dashboard
 

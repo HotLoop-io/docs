@@ -13,7 +13,7 @@ description: "Flow के साथ आने वाला हर नोड प�
 | अनुक्रम | split, join, sort, batch |
 | पार्सर | csv, html, json, xml, yaml |
 | स्टोरेज | file, file in, watch, influxdb out, postgres, postgresql |
-| डैशबोर्ड | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template, और पृष्ठ का लेआउट बनाने वाले ui_base, ui_tab, ui_group, ui_link और ui_spacer |
+| Glass (Node-RED के डैशबोर्ड नोड) | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template, और पृष्ठ का लेआउट बनाने वाले ui_base, ui_tab, ui_group, ui_link और ui_spacer |
 | खोज | scan, netinfo, OT सेगमेंट की सूची बनाने के लिए |
 | कॉन्फ़िग | hotloop-flow-ntfy, hotloop-flow-gotify, hotloop-flow-discord-bot, hotloop-flow-kafka, mqtt-broker, websocket-listener, websocket-client, influxdb, postgres, modbus, s7, ethernetip, opcua, sparkplug, hotloop, mcp-server, modbus-client, postgreSQLConfig |
 | FlowLab | constant, math, compare, logic, wait, bundle, field, build array, while loop, for loop, body in, body out, serial port, serial read, serial write, parse reading, stable value, log to text file, log to TDMS file, statistics, integral, derivative, filter, read DAQ task, mqtt out, postgres out, control, indicator, chart |

@@ -18,7 +18,7 @@ Le provisionneur le relit à chaque passage, donc un profil plus récent atteint
 | `revision` | Un entier à partir de 1. L'écran et les alarmes ne sont remplacés que lorsqu'il est supérieur à la révision qui les a créés. |
 | `device` | `id`, `name`, `options` (les options du connecteur, comme `browseRoot`, `arrayElements` et `browseMaxNodes`) et `points`, les noms de variables que HotLoop garde de l'automate. |
 | `alarms` | Des définitions d'alarmes HotLoop, chacune avec un `id`. |
-| `dashboard` | Un écran HotLoop, avec un `id`. Un [tableau de bord](/fr/iot/dashboards/) est une liste de cartes. |
+| `dashboard` | Un écran HotLoop, avec un `id`. Un [écran Glass](/fr/iot/dashboards/) est une liste de cartes. |
 
 Un profil produit un écran. Il produit un appareil à partir de `device`, ou plusieurs à partir de `devices`, décrit ensuite.
 
@@ -60,7 +60,7 @@ Voici le profil derrière les captures de la [vue d'ensemble](/fr/codesys/overvi
 }
 ```
 
-Le `tag` d'une carte est l'id de l'appareil, une barre oblique et le nom du point. Les types de cartes, les conditions d'alarme et le reste des clés d'un écran sont les mêmes que dans les [tableaux de bord](/fr/iot/dashboards/) de HotLoop et [l'API HTTP](/fr/iot/api/).
+Le `tag` d'une carte est l'id de l'appareil, une barre oblique et le nom du point. Les types de cartes, les conditions d'alarme et le reste des clés d'un écran sont les mêmes que dans les [écrans Glass](/fr/iot/dashboards/) de HotLoop et [l'API HTTP](/fr/iot/api/).
 
 ## Ce que le provisionneur en fait
 

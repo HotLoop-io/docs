@@ -55,7 +55,7 @@ Le serveur OPC UA, le broker intégré, la publication en edge et les sauvegarde
 kubectl -n <namespace> logs deploy/<release>-provision
 ```
 
-Un bon démarrage indique que l'appareil a été mis en place avec ses variables, aucune modifiable, et que les alarmes et l'écran ont été créés. Ouvrez le service HotLoop, connectez-vous en tant que `admin` et regardez Appareils et Tableaux de bord. Le mot de passe admin est dans le Secret de la release, comme pour tout chart HotLoop.
+Un bon démarrage indique que l'appareil a été mis en place avec ses variables, aucune modifiable, et que les alarmes et l'écran ont été créés. Ouvrez le service HotLoop, connectez-vous en tant que `admin` et regardez Appareils et Glass. Le mot de passe admin est dans le Secret de la release, comme pour tout chart HotLoop.
 
 ## Connexion depuis le dashboard
 

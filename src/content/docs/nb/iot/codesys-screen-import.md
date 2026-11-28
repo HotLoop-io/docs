@@ -9,7 +9,7 @@ Operatørene dine har allerede en CODESYS-skjerm. Eksporter den fra IDE-en, impo
 
 I CODESYS-IDE-en velger du visualiseringen i prosjekttreet og bruker **Prosjekt, Eksporter** (CODESYS sin egen eksport, en `.export`-fil). Ikke **Eksporter PLCopenXML**: den filen har ingen visualisering i seg, og HotLoop sier fra hvis du velger den.
 
-På Dashbord-skjermen velger du **Importer**, velger `.export`-filen og **Les filen**. Den forteller deg:
+På Glass-skjermen velger du **Importer**, velger `.export`-filen og **Les filen**. Den forteller deg:
 
 * visualiseringen den fant (en fil med flere spør deg hvilken),
 * hver tag skjermen leser som denne installasjonen ikke har. Variablene kommer som `plc/<GVL>.<variable>`: koble enheten `plc` til HotLoop-enheten PLS-en står på, så flytter alle taggene seg samtidig, eller koble taggene én og én,
@@ -58,7 +58,7 @@ Tekststilene, skriftene og fargene i CODESYS-stilen er HotLoops: skjermen følge
 
 ## Hvordan den leser filen
 
-CODESYS dokumenterer at den native eksporten finnes og er XML, og dokumenterer ikke hva som er i den. Leseren her følger det IDE-et selv skriver (CODESYS 3.5 SP22, Visualization 4.10): hvert element lagrer innstillingene sine som en liste med nummererte medlemmer, og nummeret er CRC-32 av medlemmets sti i elementets beskrivelse, for eksempel `m_StaticPosition.iX`, som IDE-et installerer ved siden av seg. IDE-ets egne elementtrær lister hver sti med sin id (`ITypeNode.CompletePath` og `CRCIdNumber`); id-ene til usynlig-variabelen (`m_pStateVariables..State.bInvisible`, 2880254039) og fargeskifte-variabelen (`m_pColorVariables..ToggleColor`, 1999528970) kommer derfra, og den første er id-en CODESYS-eksemplet Refrigerator lagrer gruppens `NOT Glob_Var.DoorOpen` på. Testene har verdier lest fra IDE-ets egen eksport. En innstilling som bærer en variabel og ikke leses, rapporteres som over, så en skjerm importeres aldri som komplett når den ikke er det.
+CODESYS dokumenterer at den native eksporten finnes og er XML, og dokumenterer ikke hva som er i den. Leseren her følger det IDE-et selv skriver (CODESYS 3.5 SP22, Visualization 4.10): hvert element lagrer innstillingene sine som en liste med nummererte medlemmer, og nummeret er CRC-32 av medlemmets sti i elementets beskrivelse, for eksempel `m_StaticPosition.iX`, som IDE-et installerer ved siden av seg. IDE-ets egne elementtrær lister hver sti med sin id (`ITypeNode.CompletePath` og `CRCIdNumber`); id-ene til usynlig-variabelen (`m_pStateVariables..State.bInvisible`, 2880254039) og fargeskifte-variabelen (`m_pColorVariables..ToggleColor`, 1999528970) kommer derfra, og den første er id-en CODESYS-eksemplet Refrigerator lagrer gruppens `NOT Glob_Var.DoorOpen` på. Testene har verdier lest fra IDE-ets egen eksport. CODESYS sitt eget Refrigerator-eksempel (dets Live_Visu, eksportert fra IDE-et) importeres med 23 av 27 elementer plassert; de 4 som rapporteres er polygoner der gruppen skjules av dørvariabelen, og de blir værende i bakgrunnsbildet (det sies i importen, hver med sin grunn). En innstilling som bærer en variabel og ikke leses, rapporteres som over, så en skjerm importeres aldri som komplett når den ikke er det.
 
 ## Neste steg
 

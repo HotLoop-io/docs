@@ -165,7 +165,7 @@ Ils avancent en parallèle des phases. Personne ne choisit un moteur de flux par
 - Le projet d'origine a encore la ligne ; nous ne lui avons pas demandé de reprendre le changement
 - [x] Le test de purge de liaison durable pouvait compter un rejeté de plus que ce qu'il avait échantillonné comme en file. Le test avait tort, pas la file : il attendait 28 messages sur 30 sur disque puis tenait la purge à exactement ce qu'il avait vu, alors que le spool comptait encore les derniers. Combien des 30 sont sur disque quand la liaison part dépend du timing, il tient donc maintenant la purge à ce qu'il a vu comme plancher et aux 30 envoyés comme plafond
 - [x] Le test d'arrêt brutal de liaison durable passait en local et échouait sur un runner plus lent. La file comptait un message comme en attente avant qu'il soit sur disque, si bien qu'une copie prise à l'instant où le compte atteignait 100 pouvait avoir un message de moins. Elle compte maintenant après le commit
-- [x] L'éditeur, le texte des nœuds et la page du tableau de bord en 13 langues en plus de l'anglais, avec un glossaire partagé
+- [x] L'éditeur, le texte des nœuds et la page Glass en 13 langues en plus de l'anglais, avec un glossaire partagé
 - [x] Kafka out, et ntfy, gotify et discord out, avec les réglages de notification que core a déjà
 - [x] Une liaison durable vers InfluxDB se rattrape par lots allant jusqu'à 256, si bien qu'une heure de retard se vide en secondes et non en minutes
 - [x] Les nœuds connecteurs Node-RED dont une migration d'usine a besoin (serveur Modbus sur une interface réseau, e-mail, postgres et les nœuds du tableau de bord), exécutés en natif

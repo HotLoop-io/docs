@@ -18,7 +18,7 @@ En node som bare delvis er kompatibel og ikke sier hvordan, er verre enn en som 
 
 ## Ikke støttet i det hele tatt
 
-**De fleste Node-RED-fellesskapsnodene.** De er npm-pakker som trenger Node.js. Det finnes ingen måte å få en pakke som trenger Node til å virke her. De et anlegg støtter seg på, Modbus, dashbordet, PostgreSQL og e-post, kjører nativt under sine egne typenavn: se node-red-types.md. Alle andre feiler av seg selv, med typen oppgitt, og resten av flyten starter.
+**De fleste Node-RED-fellesskapsnodene.** De er npm-pakker som trenger Node.js. Det finnes ingen måte å få en pakke som trenger Node til å virke her. De et anlegg støtter seg på, Modbus, dashbordnodene (HotLoop Glass), PostgreSQL og e-post, kjører nativt under sine egne typenavn: se node-red-types.md. Alle andre feiler av seg selv, med typen oppgitt, og resten av flyten starter.
 
 ## JSONata
 
@@ -78,11 +78,11 @@ Tre forskjeller fra Node-RED. `$moment` avvises med en feil som nevner `$fromMil
 | `ui-group` | delvis | Konfigurasjon for Dashboard 2 (FlowFuse), godtatt slik at en flyt som har den lastes og lagres uendret. Widgetene i Dashboard 2 (ui-text, ui-button og resten) følger ikke med, så ingenting tegner den. Bruk ui_-nodene. |
 | `ui-page` | delvis | Konfigurasjon for Dashboard 2 (FlowFuse), godtatt slik at en flyt som har den lastes og lagres uendret. Widgetene i Dashboard 2 (ui-text, ui-button og resten) følger ikke med, så ingenting tegner den. Bruk ui_-nodene. |
 | `ui-theme` | delvis | Konfigurasjon for Dashboard 2 (FlowFuse), godtatt slik at en flyt som har den lastes og lagres uendret. Widgetene i Dashboard 2 (ui-text, ui-button og resten) følger ikke med, så ingenting tegner den. Bruk ui_-nodene. |
-| `ui_base` | delvis | Dashbordets tema: navnet (mørkt eller lyst) og grunnfargen brukes. Egne skrifter, størrelser, widgetfarger og områdetittel godtas og brukes ikke. |
+| `ui_base` | delvis | Temaet til HotLoop Glass: navnet (mørkt eller lyst) og grunnfargen brukes. Egne skrifter, størrelser, widgetfarger og områdetittel godtas og brukes ikke. |
 | `ui_group` | delvis | Et kort på en fane, width kolonner bredt, i fanens rekkefølge. Widgetene legges ut i et rutenett med så mange kolonner. |
 | `ui_link` | delvis | En menyoppføring som åpner en annen adresse, bare http eller https. Ikonet godtas og tegnes ikke. |
 | `ui_spacer` | delvis | En tom celle i gruppens rutenett, width kolonner ganger height rader. Den viser ingenting og sender ingenting. |
-| `ui_tab` | delvis | En side i dashbordet, i menyen etter rekkefølgen sin. Ikonet godtas og tegnes ikke. En deaktivert eller skjult fane utelates. |
+| `ui_tab` | delvis | En side i HotLoop Glass, i menyen etter rekkefølgen sin. Ikonet godtas og tegnes ikke. En deaktivert eller skjult fane utelates. |
 | `websocket-client` | delvis | Kobler ut og kobler til på nytt av seg selv når tilkoblingen faller, i nyttelastmodus eller helmeldingsmodus. En wss://-URL kontrollerer serveren mot systemets rotsertifikater, eller mot CA-en til en tls-config, med klientsertifikatet og servernavnet, som i Node-RED. |
 | `websocket-listener` | delvis | Serverer en websocket-sti, i nyttelastmodus eller helmeldingsmodus. Stien deler flytens rutetabell med HTTP In-nodene, så den kan ikke skygge for editoren eller admin-API-et og kan ikke kollidere med stien til en annen node. En klient som slutter å lese, kobles fra i stedet for å stå i kø uten grense, noe Node-RED ikke gjør. |
 
