@@ -26,8 +26,8 @@
     },
     "cascade": {
       "slug": "HotLoop-io/hotloop-cascade",
-      "ref": "v1.6.1",
-      "sha": "28d1ad25f4de14bc24c81365679966529b0c45ba",
+      "ref": "2daf8fe",
+      "sha": "2daf8fea806f7fbd8517e04d8c37c28b70a44981",
       "release": {
         "tag": "v1.6.1",
         "version": "1.6.1",
@@ -1034,7 +1034,7 @@
       "group": "Project",
       "title": "Cascade roadmap",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "cascade",
       "source": "docs/ROADMAP.md",
       "release": false
