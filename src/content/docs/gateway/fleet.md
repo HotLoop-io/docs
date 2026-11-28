@@ -7,8 +7,7 @@ editUrl: false
 
 Fleet management, since 4.7.0, lets the Gateway track registered edge relays, whether they're alive, and, for an
 authorized operator, ask one to rebirth, restart, or adopt a newly pushed
-config. Off by default (`HOTLOOP_FLEET_ENABLED`): a deployment with no edge
-relays has no broker to point this at.
+config. Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your edge relays publish to.
 
 ## What it is not
 

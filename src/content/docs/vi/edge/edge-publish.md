@@ -1,5 +1,5 @@
 ---
-title: "Edge Publish và lưu rồi chuyển tiếp"
+title: "Xuất bản Sparkplug và lưu rồi chuyển tiếp"
 description: "Xuất bản mọi thứ một máy đọc được lên Gateway trung tâm dưới dạng nút biên Sparkplug B, đệm xuống đĩa khi đường truyền đứt và phát lại theo đúng thứ tự."
 ---
 

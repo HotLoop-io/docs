@@ -1,5 +1,5 @@
 ---
-title: "MCP pour les agents"
+title: "Accès pour les agents"
 description: "Laissez un agent lire toute l'usine et ne toucher que ce que vous avez armé, par la porte d'écriture, avec le motif de chaque écriture consigné."
 ---
 
@@ -69,7 +69,7 @@ En mode stdio, toute la journalisation va sur stderr. Tout ce qui serait écrit 
 
 ## Outils
 
-Cent soixante et onze : vingt-sept qui lisent l'usine et la commandent, soixante-neuf qui modifient sa configuration ([plus bas](#modifier-la-configuration)), trente-trois lectures et simulations qui vont avec ([plus bas](#lectures-et-simulations)) et quarante-deux d'administration ([plus bas](#administration)).
+Plus de cent soixante-dix: vingt-sept qui lisent l'usine et la commandent, soixante-neuf qui modifient sa configuration ([plus bas](#modifier-la-configuration)), trente-trois lectures et simulations qui vont avec ([plus bas](#lectures-et-simulations)) et quarante-deux d'administration ([plus bas](#administration)).
 
 | Outil | Fait |
 |---|---|
@@ -127,7 +127,7 @@ Il passe par `entity.Services`, le même exécuteur que `POST /api/services/...`
 
 ### Le journal de bord
 
-`get_logbook` est la chronologie que sert `GET /api/logbook` (voir [Le journal de bord](/fr/iot/logbook/)) : changements d'état, écritures, transitions d'alarme, exécutions d'automatisations et changements de configuration, du plus récent au plus ancien. Il se restreint par `entity`, par `equipment` (id, nom ou chemin, et tout ce qui est en dessous ; un nom qui correspond à deux nœuds est une erreur qui liste les deux), par `actor` (une partie : `mcp:` trouve tout ce qu'a fait n'importe quel agent), par `kinds`, et par `minutes` en arrière (par défaut un jour). Une page qui en a d'autres derrière elle se termine en disant quoi passer comme `before` pour la suivante. Pour « que s'est-il passé avant que ça tourne mal », c'est le meilleur `recent_events` : les propres changements d'état de l'équipement y sont, et les lignes de la porte d'écriture n'y sont pas deux fois.
+`get_logbook` est la chronologie que sert `GET /api/logbook` (voir [Journal d'activité](/fr/iot/logbook/)) : changements d'état, écritures, transitions d'alarme, exécutions d'automatisations et changements de configuration, du plus récent au plus ancien. Il se restreint par `entity`, par `equipment` (id, nom ou chemin, et tout ce qui est en dessous ; un nom qui correspond à deux nœuds est une erreur qui liste les deux), par `actor` (une partie : `mcp:` trouve tout ce qu'a fait n'importe quel agent), par `kinds`, et par `minutes` en arrière (par défaut un jour). Une page qui en a d'autres derrière elle se termine en disant quoi passer comme `before` pour la suivante. Pour « que s'est-il passé avant que ça tourne mal », c'est le meilleur `recent_events` : les propres changements d'état de l'équipement y sont, et les lignes de la porte d'écriture n'y sont pas deux fois.
 
 ### Scripts
 
@@ -140,7 +140,7 @@ L'exécution est celle du script, sous la forme `script:<id>`, avec la source `m
 
 ### Recettes
 
-Une recette est un ensemble de consignes que l'usine applique ensemble, une qualité de produit ou un changement de série, de sorte qu'un agent charge les chiffres propres de l'usine au lieu de les écrire un par un. Voir [Recettes](/fr/iot/recipes/). `list_recipes` montre les cibles de chacune dans l'ordre et les paramètres qu'elle prend. `validate_recipe` demande si une recette s'appliquerait maintenant et donne toutes les raisons pour lesquelles non, sans rien écrire. `apply_recipe` prend `recipeId`, `params`, un `version` facultatif et un `reason` **obligatoire**.
+Une recette est un ensemble de consignes que l'usine applique ensemble, une qualité de produit ou un changement de série, de sorte qu'un agent charge les chiffres propres de l'usine au lieu de les écrire un par un. Voir [Recettes de consignes](/fr/iot/recipes/). `list_recipes` montre les cibles de chacune dans l'ordre et les paramètres qu'elle prend. `validate_recipe` demande si une recette s'appliquerait maintenant et donne toutes les raisons pour lesquelles non, sans rien écrire. `apply_recipe` prend `recipeId`, `params`, un `version` facultatif et un `reason` **obligatoire**.
 
 Elle est d'abord vérifiée en entier et refusée en entier, sans rien écrire, si une valeur devait être refusée ; les valeurs hors plage sont refusées, jamais ajustées. Ensuite les cibles partent dans l'ordre sous un seul id d'appel, la première qui échoue arrête les suivantes, et rien n'est annulé. La réponse dit, cible par cible, ce qui est parti et si l'appareil a relu la valeur. Les écritures sont celles de l'agent, avec la source `mcp`, donc la porte s'applique à chacune ; avec les écritures désactivées (`HOTLOOP_ALLOW_WRITES`), `apply_recipe` refuse avant de vérifier quoi que ce soit. Une recette qui nomme sa propre permission d'application est destinée aux personnes à qui elle est accordée, et un agent n'en fait pas partie.
 

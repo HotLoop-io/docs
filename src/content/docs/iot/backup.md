@@ -117,7 +117,7 @@ its monthly partitions exist, so they land in its default partition. The
 logbook's maintenance, when a recording Gateway starts, makes last month's and
 this month's partitions around the rows that belong in them, and deletes older
 rows from the default partition as they pass the retention, so the retention
-reaches every restored row. See [the logbook](/iot/logbook/).
+reaches every restored row. See [Logbook](/iot/logbook/).
 
 Scripts come back with their history. A run the backup caught in the middle
 comes back `running`, and the Gateway's first start marks it cancelled,
@@ -127,7 +127,7 @@ a run. See [Scripts](/iot/scripts/).
 Recipes come back with every version and every application. An application
 the backup caught halfway comes back `applying`, and the Gateway's first start
 marks it `failed`, pointing at its call id in the write audit: nothing resumes
-one, and nothing undoes one. See [Recipes](/iot/recipes/).
+one, and nothing undoes one. See [Setpoint recipes](/iot/recipes/).
 
 `schema_migrations` is deliberately excluded: `store.Migrate` rebuilds it,
 and every table's DDL, from the embedded migrations. It is the one entry in

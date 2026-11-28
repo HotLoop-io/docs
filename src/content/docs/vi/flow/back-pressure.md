@@ -1,5 +1,5 @@
 ---
-title: "Áp lực ngược, hiện rõ"
+title: "Giới hạn hàng đợi"
 description: "Một mức trần cho mọi hàng đợi, một chính sách cho điều xảy ra ở mức trần và một biểu đồ về mọi tin nhắn không vừa, trước khi nó thành một lần bị OOM kill."
 ---
 

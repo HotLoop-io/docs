@@ -1,11 +1,11 @@
 ---
-title: "Move a CODESYS WebVisu screen to HotLoop"
-description: "Export a CODESYS visualization from the IDE and import it into HotLoop as a screen on the same PLC variables, listing every element it could not place."
+title: "Convert CODESYS WebVisu to HTML5 in HotLoop"
+description: "Convert CODESYS WebVisu to HTML5 in HotLoop: export the visualization from the IDE and import it as a Glass screen on the same PLC variables."
 sidebar:
   label: "WebVisu to HotLoop"
 ---
 
-Your operators already have a CODESYS screen. This is how to run it in HotLoop, outside the runtime, on the same PLC variables.
+Your operators already have a CODESYS screen. This is how to convert CODESYS WebVisu to HTML5: run the screen in HotLoop, in any browser and outside the runtime, on the same PLC variables.
 
 ## Before you start
 

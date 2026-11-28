@@ -137,7 +137,7 @@ Diese Tabelle gilt für Entitäten eines einzelnen Tags. Ein Komposit ist streng
 - `last_updated` bewegt sich, wenn sich `state`, `quality` oder ein Attribut ändert.
 - `last_reported` ist der Zeitstempel des Messwerts, aus dem der Zustand stammt. Er fehlt, bis es einen gibt.
 
-Der Zustand wird berechnet, nicht gespeichert, aber das Logbuch hält den neuesten Zustand jeder Entität und wann er sich zuletzt geändert hat (`entity_last_state`, siehe [Das Logbuch](/de/iot/logbook/)). Nach einem Neustart **behält** eine Entität, deren Zustand gleich zurückkommt, ihr `last_changed`: Eine Pumpe, die seit Dienstag läuft, sagt weiter Dienstag. Die Zustände unavailable und unknown, die der Tag einer Entität durchläuft, während sein Gerät sich neu verbindet, zählen nicht als Änderung. Ein Zustand, der sich geändert hat, während das Gateway stand, bekommt ein neues `last_changed` und eine Zeile im Logbuch. Numerische Entitäten (Sensoren, Zahlen, Regelkreise, Zähler) und Tasten werden nicht verfolgt, ihr Wert beginnt, wie das `last_updated` jeder Entität, nach dem Neustart von vorn.
+Der Zustand wird berechnet, nicht gespeichert, aber das Logbuch hält den neuesten Zustand jeder Entität und wann er sich zuletzt geändert hat (`entity_last_state`, siehe [Logbuch](/de/iot/logbook/)). Nach einem Neustart **behält** eine Entität, deren Zustand gleich zurückkommt, ihr `last_changed`: Eine Pumpe, die seit Dienstag läuft, sagt weiter Dienstag. Die Zustände unavailable und unknown, die der Tag einer Entität durchläuft, während sein Gerät sich neu verbindet, zählen nicht als Änderung. Ein Zustand, der sich geändert hat, während das Gateway stand, bekommt ein neues `last_changed` und eine Zeile im Logbuch. Numerische Entitäten (Sensoren, Zahlen, Regelkreise, Zähler) und Tasten werden nicht verfolgt, ihr Wert beginnt, wie das `last_updated` jeder Entität, nach dem Neustart von vorn.
 
 ### Attribute
 
@@ -218,7 +218,7 @@ Ein `PUT`-Body ändert nur die Felder, die er nennt. Unbekannte Felder werden ab
 
 `options` nimmt `min`, `max` und `step` bei einer `number` (sie engen ein, was ein Bildschirm anbietet; das Schreibtor prüft trotzdem den eigenen Bereich des Tags) und `max_length` und `pattern` bei einem `text`. Die Optionen eines Komposits gehören ihm selbst (siehe jede Domäne weiter unten), und ein `PUT`, das sie ändert, wird gegen seine Tags geprüft, genau wie die Erstellung. `sensor`, `binary_sensor`, `switch` und `alarm` nehmen keine.
 
-Eine Entität hat außerdem einen Platz im Anlagenbaum und eine Reihe von Bezeichnungen: `equipment_id` (null, um ihrem Gerät zu folgen), die schreibgeschützte `area_id`, nach der Clients gruppieren, und `labels`. `PUT` nimmt `equipment_id` und `labels` wie jedes andere Feld. Siehe [den Anlagenbaum und die Bezeichnungen](/de/iot/equipment/).
+Eine Entität hat außerdem einen Platz im Anlagenbaum und eine Reihe von Bezeichnungen: `equipment_id` (null, um ihrem Gerät zu folgen), die schreibgeschützte `area_id`, nach der Clients gruppieren, und `labels`. `PUT` nimmt `equipment_id` und `labels` wie jedes andere Feld. Siehe [Anlagenbaum](/de/iot/equipment/).
 
 ## Dienste
 
@@ -602,7 +602,7 @@ Helfer sind die zweite: `input_boolean`, `input_number`, `input_select`, `input_
 
 Skripte sind die dritte: Jedes Skript ist eine `script`-Entität, `script.<id>`, an, solange ein Lauf davon in irgendeinem Prozess läuft, und aus, wenn keiner läuft. `turn_on` führt es mit den Dienstdaten als seinen Feldern aus, `turn_off` stoppt es, beide mit `scripts.run`. Das Löschen eines Skripts verwaist seine Entität, wie das Löschen einer Alarmdefinition. Siehe [Skripte](/de/iot/scripts/).
 
-Rezepte sind die vierte: Jedes Rezept ist eine `scene`-Entität, `scene.<id>`, deren Zustand ist, wann sie zuletzt in die Anlage geschrieben hat, und deren Attribute sagen, wie ihre neueste Anwendung verlief. `turn_on` wendet es an, mit `recipes.apply` und der eigenen Berechtigung des Rezepts, wenn es eine nennt. Das Löschen eines Rezepts verwaist seine Entität. Siehe [Rezepte](/de/iot/recipes/).
+Rezepte sind die vierte: Jedes Rezept ist eine `scene`-Entität, `scene.<id>`, deren Zustand ist, wann sie zuletzt in die Anlage geschrieben hat, und deren Attribute sagen, wie ihre neueste Anwendung verlief. `turn_on` wendet es an, mit `recipes.apply` und der eigenen Berechtigung des Rezepts, wenn es eine nennt. Das Löschen eines Rezepts verwaist seine Entität. Siehe [Sollwert-Rezepte](/de/iot/recipes/).
 
 Die Sonne ist die fünfte: `binary_sensor.sun_up`, `sensor.sun_elevation` und `sensor.sun_azimuth`, jede Sekunde aus Breiten- und Längengrad des Standorts berechnet, auf dem Gerät. Sie werden gelesen und nehmen keine Dienste an. Ein Standort ohne Ortsangabe hat keine, und solche, die noch aus der Zeit übrig sind, als er eine hatte, lesen sich als nicht verfügbar und sagen, welche Variablen zu setzen sind. Siehe [die Sonne](/de/iot/sun/).
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Agenten bekommen `list_entities`, `get_states` und `call_service`. `call_service` läuft über denselben Dienst-Runner wie `POST /api/services/...`, sodass der Aufruf eines Agenten vom MCP-Schalter wie `write_tag` begrenzt und gegen die Entität mit der Quelle `mcp` protokolliert wird. Siehe [MCP](/de/iot/mcp/#entitäten).
+Agenten bekommen `list_entities`, `get_states` und `call_service`. `call_service` läuft über denselben Dienst-Runner wie `POST /api/services/...`, sodass der Aufruf eines Agenten vom MCP-Schalter wie `write_tag` begrenzt und gegen die Entität mit der Quelle `mcp` protokolliert wird. Siehe [Agentenzugriff](/de/iot/mcp/#entitäten).
 
 ### Automatisierungen
 
@@ -660,11 +660,11 @@ Das Fenster zeigt den Zustand und seine Zeitstempel, die Bedienelemente, eine St
 
 **Neue Anlage** (Administrator) baut ein Komposit: Wählen Sie die Domäne, benennen Sie es und wählen Sie für jede Rolle einen Tag. Jeder Rolle werden nur Tags eines passenden Typs angeboten, und eine Befehlsrolle zeigt die nicht scharfen Tags deaktiviert, statt sie zu verbergen. Was erforderlich ist, ist markiert, wird aber vom Formular nicht durchgesetzt: Das Register entscheidet, und seine Ablehnung wird so gezeigt, wie es sie geschrieben hat.
 
-**Werk** ist der Anlagenbaum und die Bezeichnungen. Siehe [Der Anlagenbaum und die Bezeichnungen](/de/iot/equipment/).
+**Werk** ist der Anlagenbaum und die Bezeichnungen. Siehe [Anlagenbaum](/de/iot/equipment/).
 
 ## Sicherung und Wiederherstellung
 
-`entities` und `entity_bindings` sind in der Sicherung, entity_id, Anpassungen und alles. Das schließt Komposite ein, jede Rolle und jede Option, was für sie mehr zählt als für alles andere: Die Entität eines Tags ließe sich aus ihrem Tag neu aufbauen, aber nichts kann ein Komposit neu aufbauen außer der Sicherung. Alarm-Entitäten kommen mit ihren Definitionen zurück, und eine wiederhergestellte Definition ohne Entität bekommt beim ersten Abgleich eine. Eine Sicherung, die vor dieser Version erstellt wurde, hat keine der beiden Tabellen; stellen Sie sie wieder her, starten Sie das Gateway, und der erste Abgleich des Registers gibt jedem wiederhergestellten Tag seine Entität. `entity_labels` ist ebenfalls in der Sicherung, und die Wiederherstellung einer Sicherung aus der Zeit vor dem Anlagenbaum wird in [Der Anlagenbaum und die Bezeichnungen](/de/iot/equipment/) behandelt.
+`entities` und `entity_bindings` sind in der Sicherung, entity_id, Anpassungen und alles. Das schließt Komposite ein, jede Rolle und jede Option, was für sie mehr zählt als für alles andere: Die Entität eines Tags ließe sich aus ihrem Tag neu aufbauen, aber nichts kann ein Komposit neu aufbauen außer der Sicherung. Alarm-Entitäten kommen mit ihren Definitionen zurück, und eine wiederhergestellte Definition ohne Entität bekommt beim ersten Abgleich eine. Eine Sicherung, die vor dieser Version erstellt wurde, hat keine der beiden Tabellen; stellen Sie sie wieder her, starten Sie das Gateway, und der erste Abgleich des Registers gibt jedem wiederhergestellten Tag seine Entität. `entity_labels` ist ebenfalls in der Sicherung, und die Wiederherstellung einer Sicherung aus der Zeit vor dem Anlagenbaum wird in [Anlagenbaum](/de/iot/equipment/) behandelt.
 
 Die Migration 0007 fügt `write_audit` drei Spalten hinzu. Eine Sicherung, die davor erstellt wurde, lässt sich weiterhin wiederherstellen: Die Wiederherstellung lädt eine Datei mit weniger Spalten als die heutige Tabelle in die vorderen Spalten und lässt die neuen ihre Standardwerte nehmen, weil eine Migration, die eine Spalte hinzufügt, sie immer hinten anhängt. Eine Sicherung aus einer neueren Version wird weiterhin abgelehnt. Siehe [Sicherungen und Wiederherstellung](/de/iot/backup/).
 

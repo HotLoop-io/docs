@@ -208,11 +208,11 @@ SmartPower PDU는 다른 장치와 마찬가지로 Network Application에 등록
 
 ## UniFi Protect
 
-별도의 장치이며 프로토콜은 `unifi-protect`입니다. Protect에는 자체 API와 자체 키가 있기 때문입니다. 태그, 이벤트 스트림, 쓰기는 [프로토콜과 드라이버](/ko/iot/protocols/#unifi-protect)를 참조하십시오. Integration API는 콘솔이 문서화한 것이며(`/proxy/protect/integration/v1`, 키는 `X-API-KEY` 헤더), 키는 콘솔의 Integrations 페이지에서 만듭니다. 이 키는 따로 폐기할 수 있으며 Network 로그인에는 영향이 없습니다. 인증서는 Network 장치와 같은 방식으로 고정합니다. 카메라 움직임에는 이벤트 웹소켓이 필요합니다. 연결이 끊긴 동안 카메라의 움직임은 불량으로 읽히고 `site.events_live`는 0으로 읽힙니다. 센서 자체의 상태는 REST 레코드에 있으며 정상으로 유지됩니다.
+별도의 장치이며 프로토콜은 `unifi-protect`입니다. Protect에는 자체 API와 자체 키가 있기 때문입니다. 태그, 이벤트 스트림, 쓰기는 [네이티브 드라이버](/ko/iot/protocols/#unifi-protect)를 참조하십시오. Integration API는 콘솔이 문서화한 것이며(`/proxy/protect/integration/v1`, 키는 `X-API-KEY` 헤더), 키는 콘솔의 Integrations 페이지에서 만듭니다. 이 키는 따로 폐기할 수 있으며 Network 로그인에는 영향이 없습니다. 인증서는 Network 장치와 같은 방식으로 고정합니다. 카메라 움직임에는 이벤트 웹소켓이 필요합니다. 연결이 끊긴 동안 카메라의 움직임은 불량으로 읽히고 `site.events_live`는 0으로 읽힙니다. 센서 자체의 상태는 REST 레코드에 있으며 정상으로 유지됩니다.
 
 ## UniFi Access
 
-별도의 장치이며 프로토콜은 `unifi-access`이고, 자체 API 토큰과 포트 12445를 사용합니다. [프로토콜과 드라이버](/ko/iot/protocols/#unifi-access)를 참조하십시오. 잠금 해제는 다른 쓰기와 같은 쓰기입니다. 사람이 `door.<id>.unlock`을 무장하면 쓰기 게이트와 감사가 적용되며, 화면, 자동화, MCP 모두 마찬가지입니다.
+별도의 장치이며 프로토콜은 `unifi-access`이고, 자체 API 토큰과 포트 12445를 사용합니다. [네이티브 드라이버](/ko/iot/protocols/#unifi-access)를 참조하십시오. 잠금 해제는 다른 쓰기와 같은 쓰기입니다. 사람이 `door.<id>.unlock`을 무장하면 쓰기 게이트와 감사가 적용되며, 화면, 자동화, MCP 모두 마찬가지입니다.
 
 ## 검증된 내용
 

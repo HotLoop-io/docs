@@ -15,7 +15,7 @@ sidebar:
 
 ## الاستعداد
 
-يتولى EmberNet، الـ Gold Licensee لدى HotLoop، الدعم والترخيص. راسل [info@hotloop.ai](mailto:info@hotloop.ai). أخبرنا بما تريد تشغيله وعلى كم جهاز وأين، وسنجهّزك بالترخيص المناسب.
+يتولى EmberNet، الـ Gold Licensee لدى HotLoop، تغليف HotLoop وإعداد ترخيصك. راسل [info@hotloop.ai](mailto:info@hotloop.ai). أخبرنا بما تريد تشغيله وعلى كم جهاز وأين، وسنجهّزك بالترخيص المناسب.
 
 ## منصات الشركاء
 
@@ -23,7 +23,7 @@ sidebar:
 
 ## الدعم
 
-يُقدَّم البرنامج كما هو، دون ضمان. تجد مساعدة المجتمع في [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions). وإذا احتاج مصنعك إلى من يتحمل مسؤولية نشر أو اتفاقيات SLA أو ضمان، فهذا يأتي من متكامل الأنظمة الذي توظفه.
+Fireball هي الشريك التجاري لـ HotLoop وتقدم الدعم واتفاقيات مستوى الخدمة والضمانات. مساعدة المجتمع على [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions).
 
 ## ما زلت غير متأكد؟
 

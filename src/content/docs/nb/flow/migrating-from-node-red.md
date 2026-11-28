@@ -1,5 +1,5 @@
 ---
-title: "Ta med Node-RED-flytene dine"
+title: "Flytimport"
 description: "Importer en flows.json fra Node-RED uendret, se hva hver node blir til, og hva Flow nekter å kjøre og hvorfor."
 ---
 

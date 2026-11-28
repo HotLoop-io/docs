@@ -73,7 +73,7 @@ Esportate sulla prima installazione. Sulla seconda, assicuratevi che i dispositi
 
 ## Una visualizzazione CODESYS
 
-La stessa importazione legge una visualizzazione CODESYS (l'esportazione nativa dell'IDE) e ne ricava la schermata, dicendo cosa ha lasciato fuori: [Importare una schermata CODESYS](/it/iot/codesys-screen-import/).
+La stessa importazione legge una visualizzazione CODESYS (l'esportazione nativa dell'IDE) e ne ricava la schermata, dicendo cosa ha lasciato fuori: [Importazione schermate CODESYS](/it/iot/codesys-screen-import/).
 
 ## Cosa non c'è nella versione 1
 

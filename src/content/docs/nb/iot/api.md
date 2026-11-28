@@ -7,7 +7,7 @@ Hvert kall Gateway svarer på over HTTP, hva det trenger, hva det tar imot og hv
 
 Denne siden kontrolleres mot koden. Listen over ruter og hvem som kan kalle dem er derfor ikke en beskrivelse av API-et slik det en gang var. Formene på forespørslene og svarene nedenfor er hentet fra en Gateway som kjørte; testene sjekker dem ikke, så hvis du endrer en handler, endre seksjonen dens her også.
 
-Bakgrunnen for hver funksjon ligger på funksjonens egen side: [Autentisering og brukere](/nb/iot/authentication/), [Entiteter](/nb/iot/entities/), [utstyrstreet og etikettene](/nb/iot/equipment/), [Automasjoner](/nb/iot/automations/), [Planlagte rapporter](/nb/gateway/reports/), [Flåtestyring](/nb/gateway/fleet/), [Alarmvarsler](/nb/iot/notifications/), [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/) og [MCP](/nb/iot/mcp/). Denne siden er listen, de andre gir begrunnelsene.
+Bakgrunnen for hver funksjon ligger på funksjonens egen side: [Autentisering og brukere](/nb/iot/authentication/), [Entiteter](/nb/iot/entities/), [Anleggstre](/nb/iot/equipment/), [Automasjoner](/nb/iot/automations/), [Planlagte rapporter](/nb/gateway/reports/), [Flåtestyring](/nb/gateway/fleet/), [Alarmvarsler](/nb/iot/notifications/), [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/) og [Agenttilgang](/nb/iot/mcp/). Denne siden er listen, de andre gir begrunnelsene.
 
 ## Konvensjoner
 
@@ -565,7 +565,7 @@ Tar bort PIN-en eller adgangskortet og logger kontoen ut av hvert kioskpanel den
 
 ### `GET /api/opcua/certificates`
 
-Hvert X.509-sertifikat knyttet til en bruker for innlogging på OPC UA-serveren (se [OPC UA-serveren](/nb/edge/opc-ua-server/#x509-brukersertifikater)), det nyeste først: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Hvert har `thumbprint` (SHA-256 av DER-formen, heksadesimalt med små bokstaver), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` og `revokedBy` etter tilbakekalling, `lastUsed` etter bruk, og `state`: `active`, `revoked`, `expired` eller `not yet valid`. Bare et aktivt sertifikat logger noen inn. `serverAcceptsCertificates` sier om OPC UA-serveren er på og har `HOTLOOP_OPCUA_SERVER_ALLOW_X509` satt; sertifikatene beholdes uansett. Bare det offentlige sertifikatet lagres eller sendes.
+Hvert X.509-sertifikat knyttet til en bruker for innlogging på OPC UA-serveren (se [OPC UA-server](/nb/edge/opc-ua-server/#x509-brukersertifikater)), det nyeste først: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Hvert har `thumbprint` (SHA-256 av DER-formen, heksadesimalt med små bokstaver), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` og `revokedBy` etter tilbakekalling, `lastUsed` etter bruk, og `state`: `active`, `revoked`, `expired` eller `not yet valid`. Bare et aktivt sertifikat logger noen inn. `serverAcceptsCertificates` sier om OPC UA-serveren er på og har `HOTLOOP_OPCUA_SERVER_ALLOW_X509` satt; sertifikatene beholdes uansett. Bare det offentlige sertifikatet lagres eller sendes.
 
 ### `GET /api/users/{username}/certificates`
 
@@ -645,7 +645,7 @@ Alle påloggingsdata i `target` eller `lastError` til en utgående server fjerne
 
 ## Enheter
 
-En enhet er én tilkobling over én protokoll. Hva som går i `config` og `address`, avhenger av protokollen: se [Protokoller og drivere](/nb/iot/protocols/).
+En enhet er én tilkobling over én protokoll. Hva som går i `config` og `address`, avhenger av protokollen: se [Innebygde drivere](/nb/iot/protocols/).
 
 ### `GET /api/devices`
 
@@ -676,7 +676,7 @@ Oppretter enheten hvis `id` er ny, og erstatter den ellers. Det finnes ingen `PU
 | `description` | string | |
 | `pollIntervalMs`, `timeoutMs` | int | 0 tar kjøretidens standard. Avlesningsintervallet har `HOTLOOP_MIN_POLL_INTERVAL` som gulv |
 | `site`, `area`, `line` | string | Plasserer enheten i utstyrstreet etter navn og oppretter noder ved behov |
-| `equipmentId` | int | Plasserer den i stedet på en node i treet; `site`, `area` og `line` kommer da fra noden. Se [utstyrstreet og etikettene](/nb/iot/equipment/) |
+| `equipmentId` | int | Plasserer den i stedet på en node i treet; `site`, `area` og `line` kommer da fra noden. Se [Anleggstre](/nb/iot/equipment/) |
 | `config` | object | Protokollens egne alternativer. Påloggingsinformasjon følger [skrive-bare-reglene](#hemmeligheter-er-bare-skrivbare) |
 
 Kjøretidsfelt (`state`, `lastPoll`, `tagCount` og så videre) er skrivebeskyttet; sender du dem tilbake, ignoreres de. Svarer med den lagrede enheten, sladdet. `400` for en protokoll uten driver, en mislykket validering eller en regel for påloggingsinformasjon; kjøretiden laster seg på nytt med den med en gang.
@@ -820,7 +820,7 @@ Lager de vanlige alarmene for lokasjonen ut fra det konsollen har nå, som vanli
 
 ### `GET /api/unifi-protect/{id}/cameras/{camera}/snapshot`
 
-Det aktuelle bildet fra et Protect-kamera, en JPEG (`Content-Type: image/jpeg`, `Cache-Control: no-store`), hentet fra konsollen når det blir bedt om; dette er den ene UniFi-ruten som gjør en forespørsel på egen hånd. `{id}` er en enhet med protokollen `unifi-protect` og `{camera}` konsollens id for kameraet (`<id>` i taggen `cam.<id>.online`). `404` når enheten ikke er en tilkoblet Protect-enhet, og `502` med konsollens grunn når kameraet er frakoblet eller konsollen avviser nøkkelen. Se [Protokoller og drivere](/nb/iot/protocols/#unifi-protect).
+Det aktuelle bildet fra et Protect-kamera, en JPEG (`Content-Type: image/jpeg`, `Cache-Control: no-store`), hentet fra konsollen når det blir bedt om; dette er den ene UniFi-ruten som gjør en forespørsel på egen hånd. `{id}` er en enhet med protokollen `unifi-protect` og `{camera}` konsollens id for kameraet (`<id>` i taggen `cam.<id>.online`). `404` når enheten ikke er en tilkoblet Protect-enhet, og `502` med konsollens grunn når kameraet er frakoblet eller konsollen avviser nøkkelen. Se [Innebygde drivere](/nb/iot/protocols/#unifi-protect).
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
@@ -976,7 +976,7 @@ Probér nå: en mDNS-spørring og et SSDP-søk på hvert grensesnitt der nettver
 
 ## Integrasjoner
 
-Oppsettsflyten for en type enhet en person peker HotLoop mot: spør hva integrasjonen trenger, se på den ekte enheten med svarene, og lag enheten og tagsene ut fra det som ble funnet. Se [Integrasjoner](/nb/iot/integrations/).
+Oppsettsflyten for en type enhet en person peker HotLoop mot: spør hva integrasjonen trenger, se på den ekte enheten med svarene, og lag enheten og tagsene ut fra det som ble funnet. Se [Veiledede integrasjoner](/nb/iot/integrations/).
 
 **Ingenting her armerer noe.** Hver tag et oppsett lager, er skrivebeskyttet. Å armere en er `POST /api/tags` som alle andre punkter.
 
@@ -1084,7 +1084,7 @@ Oppretter taggen hvis `deviceId` og `name` er nye, og erstatter den ellers.
 | `writable` | bool | **Armerer taggen for skriving, fra alle veier: brukergrensesnitt, automasjoner, entiteter, MCP.** Utelatt er den `false` |
 | `hasRange`, `minValue`, `maxValue` | bool, number, number | Med `hasRange` avvises en skriving utenfor området (aldri avkortet) |
 | `scale`, `offset` | number | teknisk verdi = rå x skala + forskyvning. En skala på 0 regnes som 1 |
-| `noData` | list | Råverdier som betyr «ingen måling», hver `{"raw", "reason"}`. `raw` er en streng (`"0x8005"`, `"-32763"`) eller et bart tall, og kommer tilbake som en streng. En avlesning der råverdien står på listen, har dårlig kvalitet med den `reason`, sjekket før `scale` og `offset`. Opptil 32 koder. En kode som ikke er et helt tall, er oppført to ganger eller ikke kan være punktets type, er `400`. Se [Protokoller og drivere](/nb/iot/protocols/#verdier-uten-data) for hva man skriver for hver type og Yokogawa DX-eksemplet |
+| `noData` | list | Råverdier som betyr «ingen måling», hver `{"raw", "reason"}`. `raw` er en streng (`"0x8005"`, `"-32763"`) eller et bart tall, og kommer tilbake som en streng. En avlesning der råverdien står på listen, har dårlig kvalitet med den `reason`, sjekket før `scale` og `offset`. Opptil 32 koder. En kode som ikke er et helt tall, er oppført to ganger eller ikke kan være punktets type, er `400`. Se [Innebygde drivere](/nb/iot/protocols/#verdier-uten-data) for hva man skriver for hver type og Yokogawa DX-eksemplet |
 | `deadband`, `deadbandPercent` | number | Endringer mindre enn dette skrives ikke til historikken |
 | `deviceClass` | string | Klassen entitetene til taggen starter med (`power`, `connectivity`, `temperature`...), når det betyr noe for domenet deres. Tas når taggen opprettes og ignoreres ved erstatning: fra da av eier entiteten klassen, så endre den der |
 
@@ -1451,7 +1451,7 @@ Sletter hjelperen og verdien. Bare for administratorer. `{"deleted":"timer.purge
 
 ## Utstyr og etiketter
 
-ISA-95-treet (virksomhet, lokasjon, område, linje, celle, enhet, utstyr) og frie etiketter. I snake_case. Alle roller leser; bare en administrator endrer, fordi å gi nytt navn til en node eller flytte den skriver om lokasjon, område og linje for hver enhet under den. Se [utstyrstreet og etikettene](/nb/iot/equipment/).
+ISA-95-treet (virksomhet, lokasjon, område, linje, celle, enhet, utstyr) og frie etiketter. I snake_case. Alle roller leser; bare en administrator endrer, fordi å gi nytt navn til en node eller flytte den skriver om lokasjon, område og linje for hver enhet under den. Se [Anleggstre](/nb/iot/equipment/).
 
 ### `GET /api/equipment`
 
@@ -1739,7 +1739,7 @@ Kjøringene, nyeste først, med sporene sine. `?limit=` (standard 50, høyst 100
 
 ## Oppskrifter
 
-Sett med verdier som brukes sammen: settpunktene for en produktkvalitet, en omstilling. Hver av dem er også en entitet, `scene.<id>`. En oppskrift kontrolleres i sin helhet før noe går ut og avvises i sin helhet uansett grunn; målene går deretter ut i rekkefølge under én og samme kall-id, det første som feiler stopper resten, og ingenting angres; hver skrevet verdi leses tilbake fra enheten. Alt står i [Oppskrifter](/nb/iot/recipes/).
+Sett med verdier som brukes sammen: settpunktene for en produktkvalitet, en omstilling. Hver av dem er også en entitet, `scene.<id>`. En oppskrift kontrolleres i sin helhet før noe går ut og avvises i sin helhet uansett grunn; målene går deretter ut i rekkefølge under én og samme kall-id, det første som feiler stopper resten, og ingenting angres; hver skrevet verdi leses tilbake fra enheten. Alt står i [Settpunktoppskrifter](/nb/iot/recipes/).
 
 En oppskrifts navn, beskrivelse, utstyrsnode og tillatelse endres på stedet. Det den skriver (`targets`, `params`, `precondition`, `verify_sec`) er en versjon, og versjoner endres aldri: å lagre nytt innhold lagrer den neste.
 
@@ -1936,7 +1936,7 @@ Leser en skjermfil, kontrollerer den mot denne installasjonen og lagrer den som 
 | `skipAssignments` | Utelat filens `screens` og `homeFor`, som tilhører installasjonen som lagde den. `roles` blir. |
 | `remap` | Hva ting skal hete her: `tags` (hel nøkkel til hel nøkkel, slik filen nevner taggen eller slik den leses etter at `devices` har flyttet den), `devices` (id til id, som også flytter enhetsdelen av hver tag som ikke er nevnt i `tags`), `entities`, `scripts`, `recipes` og `equipment` (id til id). En oppføring ingenting på skjermen brukte er en advarsel. |
 | `dryRun` | Svar med rapporten og lagre ingenting. Alltid `200`. |
-| `codesys`, `visualization` | I stedet for `file`: teksten i en innebygd CODESYS-eksport, og visualiseringen som skal tas når den inneholder flere. Rapporten har da en `conversion` med hva hvert element ble og hva som ble utelatt. Se [Importer en CODESYS-skjerm](/nb/iot/codesys-screen-import/). |
+| `codesys`, `visualization` | I stedet for `file`: teksten i en innebygd CODESYS-eksport, og visualiseringen som skal tas når den inneholder flere. Rapporten har da en `conversion` med hva hvert element ble og hva som ble utelatt. Se [CODESYS-skjermimport](/nb/iot/codesys-screen-import/). |
 
 Svaret er en rapport enten noe ble lagret eller ikke:
 
@@ -2140,7 +2140,7 @@ HTML leveres med en `sandbox`-Content-Security-Policy: en rapport er et dokument
 
 ### `GET /api/sites`
 
-Hver lokasjon Gatewayen føderer, spurt om anleggsstatusen sin over MCP parallelt, 6 sekunder hver, slik at én død lokasjon ikke kan holde opp resten. Lokasjonene er de utgående MCP-serverne i konfigurasjonen. Se [MCP](/nb/iot/mcp/#føderere-anlegg).
+Hver lokasjon Gatewayen føderer, spurt om anleggsstatusen sin over MCP parallelt, 6 sekunder hver, slik at én død lokasjon ikke kan holde opp resten. Lokasjonene er de utgående MCP-serverne i konfigurasjonen. Se [Agenttilgang](/nb/iot/mcp/#føderere-anlegg).
 
 ```json
 {"configured":true,
@@ -2283,7 +2283,7 @@ Hver endring, skriving, pålogging og tilkoblingsovergang, nyeste først.
 
 ### `GET /api/logbook`
 
-Én tidslinje over det som skjedde, nyeste først: tilstandsendringer i entiteter, skrivinger, alarmoverganger, kjøringer av automasjoner og skript, og konfigurasjonsendringer og tjenestekall fra systemloggen. Sporene leses der de er og slås sammen, slik at hvert beholder sin egen oppbevaring. Numeriske avlesninger er ikke med: det er det `GET /api/history` er til for. Se [loggboken](/nb/iot/logbook/).
+Én tidslinje over det som skjedde, nyeste først: tilstandsendringer i entiteter, skrivinger, alarmoverganger, kjøringer av automasjoner og skript, og konfigurasjonsendringer og tjenestekall fra systemloggen. Sporene leses der de er og slås sammen, slik at hvert beholder sin egen oppbevaring. Numeriske avlesninger er ikke med: det er det `GET /api/history` er til for. Se [Loggbok](/nb/iot/logbook/).
 
 | Spørring | <span class="sr-only">Detaljer</span> |
 |---|---|
@@ -2366,7 +2366,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-Uten noe token konfigurert lager HotLoop ett ved første oppstart og beholder det i databasen sin (`hotloop mcp-token` skriver det ut), slik at endepunktet aldri er åpent. En agent er en som kaller som alle andre: den leser og skriver, skrivingene går gjennom samme skrive-port som alle andres, og de revideres som `mcp:<client name>`. Verktøyene og ressursene står i [MCP](/nb/iot/mcp/).
+Uten noe token konfigurert lager HotLoop ett ved første oppstart og beholder det i databasen sin (`hotloop mcp-token` skriver det ut), slik at endepunktet aldri er åpent. En agent er en som kaller som alle andre: den leser og skriver, skrivingene går gjennom samme skrive-port som alle andres, og de revideres som `mcp:<client name>`. Verktøyene og ressursene står i [Agenttilgang](/nb/iot/mcp/).
 
 ```
 POST /mcp

@@ -7,7 +7,7 @@ HotLoop ha un proprio accesso dalla 4.4.0, e ogni prodotto lo richiede per impos
 
 ## In breve
 
-- **Utenti locali, password bcrypt, sessioni sul server.** Non c'è ancora un provider di identità esterno; vedi [MCP](/it/iot/mcp/) per il perimetro separato a token bearer che protegge l'interfaccia degli agenti, e che questo non sostituisce.
+- **Utenti locali, password bcrypt, sessioni sul server.** Non c'è ancora un provider di identità esterno; vedi [Accesso per gli agenti](/it/iot/mcp/) per il perimetro separato a token bearer che protegge l'interfaccia degli agenti, e che questo non sostituisce.
 - **Tre ruoli: admin, operator, viewer.** L'admin può fare tutto, inclusa la gestione degli utenti. L'operator può leggere tutto e scrivere tag, riconoscere gli allarmi e avviare le automazioni. Il viewer può leggere tutto e nient'altro. A un utente si può anche dare un elenco esplicito di autorizzazioni al posto di un ruolo, per tutto ciò che è più ristretto.
 - **Una sessione è un cookie o un token bearer**, quello che al client riesce più comodo. L'interfaccia del browser usa il cookie; uno script o un altro servizio usa `Authorization: Bearer <token>`.
 - **Un pannello condiviso fa accedere le persone con un PIN o un badge** e le disconnette quando nessuno lo tocca, così ogni scrittura porta il nome di una persona. Vedi [Pannelli kiosk](#pannelli-kiosk-pin-o-badge-e-disconnessione-per-inattività).
@@ -48,7 +48,7 @@ L'account admin così creato è un **avvio iniziale**, non un interruttore di re
 | Ruolo | Cosa può fare |
 |---|---|
 | **admin** | Tutto: `*`. Compreso creare, disabilitare ed eliminare utenti. |
-| **operator** | Leggere ogni schermata. Scrivere tag (`POST /api/write`) e comandare entità (`POST /api/services/...`), impostare helper (`helpers.write`, vedi [Helper](/it/iot/helpers/)), avviare e fermare script (`scripts.run`, vedi [Script](/it/iot/scripts/)), applicare ricette (`recipes.apply`, vedi [Ricette](/it/iot/recipes/)), creare una regola da un blueprint e aggiornarla (`blueprints.apply`, vedi [Blueprint](/it/iot/blueprints/)), vedere le schermate Glass offerte al ruolo (`dashboards.read`, vedi [HotLoop Glass](/it/iot/dashboards/)), leggere l'energia usata e quanto è costata (`energy.read`, vedi [Energia](/it/iot/energy/); creare un contatore o una tariffa è `energy.write`, compito di un admin), riorganizzare la bacheca, riconoscere, sospendere e riattivare gli allarmi, avviare le automazioni. Non può modificare le *definizioni* di dispositivi, tag, allarmi, automazioni, script, ricette, blueprint o schermate Glass, e non può gestire gli utenti. |
+| **operator** | Leggere ogni schermata. Scrivere tag (`POST /api/write`) e comandare entità (`POST /api/services/...`), impostare helper (`helpers.write`, vedi [Helper](/it/iot/helpers/)), avviare e fermare script (`scripts.run`, vedi [Script](/it/iot/scripts/)), applicare ricette (`recipes.apply`, vedi [Ricette di setpoint](/it/iot/recipes/)), creare una regola da un blueprint e aggiornarla (`blueprints.apply`, vedi [Blueprint](/it/iot/blueprints/)), vedere le schermate Glass offerte al ruolo (`dashboards.read`, vedi [HotLoop Glass](/it/iot/dashboards/)), leggere l'energia usata e quanto è costata (`energy.read`, vedi [Energia](/it/iot/energy/); creare un contatore o una tariffa è `energy.write`, compito di un admin), riorganizzare la bacheca, riconoscere, sospendere e riattivare gli allarmi, avviare le automazioni. Non può modificare le *definizioni* di dispositivi, tag, allarmi, automazioni, script, ricette, blueprint o schermate Glass, e non può gestire gli utenti. |
 | **viewer** | Leggere ogni schermata. Nient'altro. |
 
 A un utente si può dare un elenco esplicito di `permissions` al posto di un ruolo, che **sostituisce** del tutto il ruolo anziché aggiungersi: un utente è "il ruolo operator" oppure "esattamente queste autorizzazioni", mai entrambi, così c'è un solo posto dove guardare per sapere cosa può fare qualcuno.
@@ -113,7 +113,7 @@ Una password o un PIN errati vengono contati sull'**account** su cui sono stati 
 
 Solo admin. Nell'interfaccia è **Impostazioni, Utenti**: ogni account con il suo ruolo, se è attivo e quando ha fatto l'ultimo accesso, con Aggiungi un utente, Modifica (ruolo, e disattivazione), Nuova password ed Elimina. Non viene disegnato nulla per chi non ha `users.manage`, né quando l'autenticazione è disattivata. Un account le cui autorizzazioni sono state elencate una per una appare come `custom` con quante sono, e Modifica mantiene l'elenco a meno che non scegliate un ruolo, che lo sostituisce. Le stesse operazioni tramite l'API REST:
 
-Una password è di 8-72 byte: 72 è il limite proprio di bcrypt, e una più lunga viene rifiutata dicendolo. Funziona allo stesso modo via OPC UA (vedi [Il server OPC UA](/it/edge/opc-ua-server/#chi-può-accedere)); nelle versioni precedenti una password di oltre 64 byte poteva accedere qui e non là.
+Una password è di 8-72 byte: 72 è il limite proprio di bcrypt, e una più lunga viene rifiutata dicendolo. Funziona allo stesso modo via OPC UA (vedi [Server OPC UA](/it/edge/opc-ua-server/#chi-può-accedere)); nelle versioni precedenti una password di oltre 64 byte poteva accedere qui e non là.
 
 ```sh
 # List

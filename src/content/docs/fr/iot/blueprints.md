@@ -118,7 +118,7 @@ Supprimer un blueprint dont une règle est issue est refusé, avec le nom des r�
 
 ## Agents
 
-Un agent reçoit `list_blueprints`, `preview_blueprint` et `instantiate_blueprint` (ainsi que `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` et `delete_blueprint`) : il trouve le bon blueprint, détermine les entrées, montre ce que ferait la règle et la crée, par la route que l'écran utilise, avec les mêmes contrôles d'entrées et le nom de l'agent inscrit dans le journal de bord. Une règle est un ordre permanent de commander des équipements chaque fois que son déclencheur se produit, donc l'aperçu vient d'abord, et chaque écriture que la règle fait ensuite rencontre la barrière d'écriture. Voir [MCP](/fr/iot/mcp/#blueprints).
+Un agent reçoit `list_blueprints`, `preview_blueprint` et `instantiate_blueprint` (ainsi que `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` et `delete_blueprint`) : il trouve le bon blueprint, détermine les entrées, montre ce que ferait la règle et la crée, par la route que l'écran utilise, avec les mêmes contrôles d'entrées et le nom de l'agent inscrit dans le journal de bord. Une règle est un ordre permanent de commander des équipements chaque fois que son déclencheur se produit, donc l'aperçu vient d'abord, et chaque écriture que la règle fait ensuite rencontre la barrière d'écriture. Voir [Accès pour les agents](/fr/iot/mcp/#blueprints).
 
 ## Où tout cela est conservé
 

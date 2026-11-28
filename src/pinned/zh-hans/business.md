@@ -15,7 +15,7 @@ sidebar:
 
 ## 做好准备
 
-支持和许可由 HotLoop 的 Gold Licensee EmberNet 负责。请发邮件到 [info@hotloop.ai](mailto:info@hotloop.ai)。告诉我们您想运行什么、在多少台机器上、在哪里，我们会为您配好合适的许可证。
+HotLoop 的 Gold Licensee EmberNet 负责打包 HotLoop 并为您配置许可证。请发邮件到 [info@hotloop.ai](mailto:info@hotloop.ai)。告诉我们您想运行什么、在多少台机器上、在哪里，我们会为您配好合适的许可证。
 
 ## 合作伙伴平台
 
@@ -23,7 +23,7 @@ HotLoop 运行在合作伙伴平台上，EmberNet 就是其中之一。每款产
 
 ## 支持
 
-软件按现状提供，不附带保证。社区帮助在 [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions)。如果您的工厂需要有人对部署、SLA 或质保负责，这由您聘请的系统集成商提供。
+Fireball 是 HotLoop 的商业合作伙伴，提供支持、SLA 和保修。社区帮助在 [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions)。
 
 ## 仍然不确定？
 

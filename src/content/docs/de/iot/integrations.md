@@ -1,5 +1,5 @@
 ---
-title: "Integrationen"
+title: "Geführte Integrationen"
 description: "Richten Sie HotLoop auf ein Gerät mit bekannter Adresse, sehen Sie, was darauf ist, und behalten Sie die Punkte. SNMP, BACnet/IP, OPC UA, nur lesend."
 ---
 

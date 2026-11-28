@@ -123,7 +123,7 @@ OPC UA の書き込み経路を作るなら、その関門を通し、プリン�
 
 ダッシュボードのタスクマネージャーは、ボックスの CPU、メモリ、ディスク、リアルタイムのジッターを、ボックス自身から読みます。HotLoop がそれらをデバイスとして公開し、サーバーがその履歴を提供する([履歴](#履歴))ので、ダッシュボードがそのために自分のデータベースを読むことはありません。何が作られていて、どう有効にするかは次のとおりです。
 
-* **デバイス。** `HOTLOOP_BOX_HEALTH_NODE` を設定すると(チャートが Kubernetes ノードの名前に設定します)、HotLoop は ID がまさにその名前のデバイスを、プロトコル `boxhealth`([プロトコルとドライバー](/ja/iot/protocols/#ボックスの状態))で作ります。タグは `cpu_util_pct`、`mem_util_pct`、`disk_util_pct`(ボックス自身のディスク)、`data_util_pct`(HotLoop がデータを置くボリューム)で、`HOTLOOP_BOX_HEALTH_JITTER_FILE` がリアルタイムエージェントの書く JSON ファイルを指しているときだけ、`rtos_jitter_core1_us`、`rtos_jitter_core2_us`、`rtos_jitter_core3_us` が加わります。これらの OPC UA ノード ID は、名前空間 `urn:hotloop:ua:gateway` にあり、文字列識別子は `<device id>/<tag>` です。
+* **デバイス。** `HOTLOOP_BOX_HEALTH_NODE` を設定すると(チャートが Kubernetes ノードの名前に設定します)、HotLoop は ID がまさにその名前のデバイスを、プロトコル `boxhealth`([ネイティブドライバー](/ja/iot/protocols/#ボックスの状態))で作ります。タグは `cpu_util_pct`、`mem_util_pct`、`disk_util_pct`(ボックス自身のディスク)、`data_util_pct`(HotLoop がデータを置くボリューム)で、`HOTLOOP_BOX_HEALTH_JITTER_FILE` がリアルタイムエージェントの書く JSON ファイルを指しているときだけ、`rtos_jitter_core1_us`、`rtos_jitter_core2_us`、`rtos_jitter_core3_us` が加わります。これらの OPC UA ノード ID は、名前空間 `urn:hotloop:ua:gateway` にあり、文字列識別子は `<device id>/<tag>` です。
 * **ボックスの数値。** チャートはホストのルートを `/host` に、その `/proc` を `/host/proc` に、どちらも読み取り専用でマウントし、ノード名を**既定で**設定します(`opcuaServer.dashboard.boxHealth.enabled: true`)。そのため HotLoop をインストールした時点で、ダッシュボードのタスクマネージャーが動きます。読むのは `/host` の statfs と CPU、メモリのカウンターだけで、権限は追加しません。制限付きの Pod Security プロファイルを適用しているクラスターは hostPath を拒否します。その場合は `enabled: false`(デバイスもマウントもなし)か、`hostMount: false`(デバイスは作られますが、ボックスのディスクと CPU は Bad と読み取られ、何をマウントすべきかが示されます)に設定してください。このデバイスに OPC UA サーバーは必要ありません。
 * **読み取りだけができるログイン。** チャートは初回インストール時に、`tags.read` と `values.read` だけを持つ(ロールではなく明示的な権限リスト)ユーザー `embernet-dashboard-read` を作り、生成したパスワードを Secret `<release>-opcua-dashboard`(キーは `username`、`password`、`password-hash`)に保存します。アップグレードでローテーションされることはありません。すでにあるアカウントが再起動で変更されることもありません。
 * **ダッシュボードの証明書。** ダッシュボードは、証明書ごとに 1 つのキーを `<sha1 thumbprint>.crt` という名前で持つ Secret `<release>-opcua-trust` を作ります。チャートはこれを任意で `/etc/hotloop/opcua-trust` にマウントし、サーバーはそのファイルを `trusted/`(`HOTLOOP_OPCUA_SERVER_TRUST_DIR`)に保ちます。起動時と 30 秒ごとに、新しいファイルは追加され、変更されたファイルは書き直され、Secret から消えたファイルは再び取り除かれます。オペレーターが `trusted/` に置いたファイルには決して触れず、同じ名前の Secret のキーより優先されます。
@@ -200,7 +200,7 @@ OPC UA はユーザーだけでなくアプリケーションも認証します�
 
 **アプリケーションの信頼リストとは別物です。** `<PKI_DIR>/trusted/` にあるクライアントアプリケーションの証明書は、クライアントがセキュアチャネルを開けるようにするもので、ログインではありません。ユーザー証明書は別のオブジェクトで、人のものであり、ユーザーにアタッチされます。クライアント側では 1 つの証明書が両方に使えますが、サーバーは 2 つの別の行為として扱います。
 
-**HotLoop 自身のクライアント**も、この方法でサインインします。[プロトコルとドライバー](/ja/iot/protocols/#opc-ua)の `userCertificate` と `userPrivateKey` を参照してください。
+**HotLoop 自身のクライアント**も、この方法でサインインします。[ネイティブドライバー](/ja/iot/protocols/#opc-ua)の `userCertificate` と `userPrivateKey` を参照してください。
 
 未実装のもの: クライアント証明書を保証するものとして信頼される認証局と、それをユーザーに対応づける名前のルール。レジストリは、クライアント証明書を 1 つずつアタッチするプラントを対象にしています。CA はそれに置き換わるものではなく、追加される機能になります。
 
@@ -274,7 +274,7 @@ Ignition Gateway(ポート 8088 の Web UI)では、次のようにします。
 
 - **`Bad_SecurityChecksFailed` は 2 つの別の意味を持ちます。** Ignition は、HotLoop が Ignition の証明書を拒否したとき(手順 4。メッセージに理由なし)と、Ignition が HotLoop の証明書を拒否したとき(手順 5。メッセージに *unable to find valid certification path*)で、同じステータスを表示します。まず HotLoop の `rejected/` を見てください。
 - **HotLoop を再デプロイしても証明書は保たれます。** 4.15.3 までは違いました。証明書がコンテナーのホスト名を含む必要があり、それはコンテナーを作り直すたびに変わるため、アップグレードのたびに新しい証明書が作られ、誰かが再び信頼するまで Ignition はサーバーを拒否していました。[サーバー証明書](#サーバー証明書)を参照してください。PKI ボリュームを失った場合は、証明書は変わります。
-- **数値と宣言されたテキストタグは `Bad_TypeMismatch` と読み取られます。** HotLoop はタグを宣言された型で公開するため、「RUNNING」を保持する `float` タグは Double になれません。4.15.3 までの Discover tags が作ったタグは、すべて `float` と宣言されていました。[プロトコルとドライバー](/ja/iot/protocols/#opc-ua)を参照してください。`string` と宣言してください。
+- **数値と宣言されたテキストタグは `Bad_TypeMismatch` と読み取られます。** HotLoop はタグを宣言された型で公開するため、「RUNNING」を保持する `float` タグは Double になれません。4.15.3 までの Discover tags が作ったタグは、すべて `float` と宣言されていました。[ネイティブドライバー](/ja/iot/protocols/#opc-ua)を参照してください。`string` と宣言してください。
 - **書き込みは拒否され、Ignition は理由をぼかします。** HotLoop は `Bad_NotWritable` と応答します。Ignition 自身の OPC UA サーバーは、同じタグへの書き込みを求められると、汎用の `Bad`(0x80000000)しか返しません。Ignition のタグの値は変わりません。
 - **非推奨のポリシーは、オンにした場合にだけ動きます。** Ignition は `Basic128Rsa15` と `Basic256` を提供します。接続では `Basic256Sha256` か `Aes` のポリシーのどれかを選んでください。
 - **トライアル。** ライセンスのない 8.3 のゲートウェイは 2 時間動いたあと、Gateway の Web UI でトライアルをリセットするまで実行を止めます。期限が切れるとタグは古くなりますが、それは Ignition の動作であり、接続の問題ではありません。

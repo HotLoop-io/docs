@@ -7,7 +7,7 @@ Mọi lệnh gọi mà Gateway trả lời qua HTTP, mỗi lệnh cần gì, nh�
 
 Trang này được kiểm tra đối chiếu với mã nguồn. Vì vậy danh sách các route và người được gọi chúng không phải là mô tả một API như nó từng là. Hình dạng của các yêu cầu và phản hồi bên dưới được lấy từ một Gateway đang chạy; các bài kiểm thử không kiểm tra chúng, nên nếu bạn đổi một handler, hãy đổi cả mục của nó ở đây.
 
-Bối cảnh sâu hơn của từng tính năng nằm ở trang riêng của tính năng đó: [Xác thực và người dùng](/vi/iot/authentication/), [Thực thể](/vi/iot/entities/), [cây thiết bị và nhãn](/vi/iot/equipment/), [Tự động hóa](/vi/iot/automations/), [Báo cáo theo lịch](/vi/gateway/reports/), [Quản lý đội thiết bị](/vi/gateway/fleet/), [Thông báo báo động](/vi/iot/notifications/), [Sao lưu và khôi phục](/vi/iot/backup/) và [MCP](/vi/iot/mcp/). Trang này là danh sách; các trang kia nêu lý do.
+Bối cảnh sâu hơn của từng tính năng nằm ở trang riêng của tính năng đó: [Xác thực và người dùng](/vi/iot/authentication/), [Thực thể](/vi/iot/entities/), [Cây nhà máy](/vi/iot/equipment/), [Tự động hóa](/vi/iot/automations/), [Báo cáo theo lịch](/vi/gateway/reports/), [Quản lý đội thiết bị](/vi/gateway/fleet/), [Thông báo báo động](/vi/iot/notifications/), [Sao lưu và khôi phục](/vi/iot/backup/) và [Truy cập cho tác tử](/vi/iot/mcp/). Trang này là danh sách; các trang kia nêu lý do.
 
 ## Quy ước
 
@@ -565,7 +565,7 @@ Gỡ PIN hoặc thẻ và đăng xuất tài khoản khỏi mọi bảng điều
 
 ### `GET /api/opcua/certificates`
 
-Mọi chứng chỉ X.509 gắn với người dùng để đăng nhập vào máy chủ OPC UA (xem [máy chủ OPC UA](/vi/edge/opc-ua-server/#chứng-chỉ-người-dùng-x509)), mới nhất trước: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Mỗi chứng chỉ có `thumbprint` (SHA-256 của dạng DER, hex chữ thường), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` và `revokedBy` khi đã thu hồi, `lastUsed` khi đã dùng, và `state`: `active`, `revoked`, `expired` hoặc `not yet valid`. Chỉ chứng chỉ đang hoạt động mới đăng nhập được. `serverAcceptsCertificates` cho biết máy chủ OPC UA có đang bật và đã đặt `HOTLOOP_OPCUA_SERVER_ALLOW_X509` hay không; chứng chỉ được giữ trong cả hai trường hợp. Chỉ chứng chỉ công khai được lưu hoặc gửi.
+Mọi chứng chỉ X.509 gắn với người dùng để đăng nhập vào máy chủ OPC UA (xem [Máy chủ OPC UA](/vi/edge/opc-ua-server/#chứng-chỉ-người-dùng-x509)), mới nhất trước: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Mỗi chứng chỉ có `thumbprint` (SHA-256 của dạng DER, hex chữ thường), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` và `revokedBy` khi đã thu hồi, `lastUsed` khi đã dùng, và `state`: `active`, `revoked`, `expired` hoặc `not yet valid`. Chỉ chứng chỉ đang hoạt động mới đăng nhập được. `serverAcceptsCertificates` cho biết máy chủ OPC UA có đang bật và đã đặt `HOTLOOP_OPCUA_SERVER_ALLOW_X509` hay không; chứng chỉ được giữ trong cả hai trường hợp. Chỉ chứng chỉ công khai được lưu hoặc gửi.
 
 ### `GET /api/users/{username}/certificates`
 
@@ -645,7 +645,7 @@ Mọi thông tin xác thực trong `target` hoặc `lastError` của máy chủ 
 
 ## Thiết bị
 
-Một thiết bị là một kết nối qua một giao thức. Nội dung trong `config` và `address` phụ thuộc vào giao thức: xem [Giao thức và trình điều khiển](/vi/iot/protocols/).
+Một thiết bị là một kết nối qua một giao thức. Nội dung trong `config` và `address` phụ thuộc vào giao thức: xem [Trình điều khiển gốc](/vi/iot/protocols/).
 
 ### `GET /api/devices`
 
@@ -676,7 +676,7 @@ Tạo thiết bị nếu `id` là mới, thay thế nếu không. Không có `PU
 | `description` | string | |
 | `pollIntervalMs`, `timeoutMs` | int | 0 lấy giá trị mặc định của runtime. Khoảng thăm dò có mức sàn là `HOTLOOP_MIN_POLL_INTERVAL` |
 | `site`, `area`, `line` | string | Đặt thiết bị vào cây thiết bị theo tên, tạo các nút khi cần |
-| `equipmentId` | int | Thay vào đó đặt nó vào một nút của cây; khi đó `site`, `area` và `line` lấy từ nút. Xem [cây thiết bị và nhãn](/vi/iot/equipment/) |
+| `equipmentId` | int | Thay vào đó đặt nó vào một nút của cây; khi đó `site`, `area` và `line` lấy từ nút. Xem [Cây nhà máy](/vi/iot/equipment/) |
 | `config` | object | Các tùy chọn riêng của giao thức. Thông tin xác thực theo [quy tắc chỉ ghi](#bí-mật-chỉ-ghi-không-đọc) |
 
 Các trường runtime (`state`, `lastPoll`, `tagCount` v.v.) chỉ đọc; gửi lại thì bị bỏ qua. Trả về thiết bị đã lưu, đã che thông tin nhạy cảm. `400` cho giao thức không có trình điều khiển, kiểm tra không đạt hoặc vi phạm quy tắc thông tin xác thực; runtime tải lại ngay với nó.
@@ -820,7 +820,7 @@ Tạo các báo động thường dùng cho site từ những gì bảng điều
 
 ### `GET /api/unifi-protect/{id}/cameras/{camera}/snapshot`
 
-Ảnh hiện tại của một camera Protect, một JPEG (`Content-Type: image/jpeg`, `Cache-Control: no-store`), lấy từ console khi được yêu cầu; đây là route UniFi duy nhất tự gửi một yêu cầu. `{id}` là một thiết bị có giao thức `unifi-protect` và `{camera}` là id mà console đặt cho camera (phần `<id>` trong tag `cam.<id>.online` của nó). `404` khi thiết bị không phải là thiết bị Protect đang kết nối, và `502` kèm lý do của console khi camera ngoại tuyến hoặc console từ chối khóa. Xem [Giao thức và driver](/vi/iot/protocols/#unifi-protect).
+Ảnh hiện tại của một camera Protect, một JPEG (`Content-Type: image/jpeg`, `Cache-Control: no-store`), lấy từ console khi được yêu cầu; đây là route UniFi duy nhất tự gửi một yêu cầu. `{id}` là một thiết bị có giao thức `unifi-protect` và `{camera}` là id mà console đặt cho camera (phần `<id>` trong tag `cam.<id>.online` của nó). `404` khi thiết bị không phải là thiết bị Protect đang kết nối, và `502` kèm lý do của console khi camera ngoại tuyến hoặc console từ chối khóa. Xem [Trình điều khiển gốc](/vi/iot/protocols/#unifi-protect).
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
@@ -976,7 +976,7 @@ Thăm dò ngay: một truy vấn mDNS và một lần tìm SSDP trên mọi giao
 
 ## Tích hợp
 
-Luồng cấu hình cho một loại thiết bị mà người dùng chỉ HotLoop tới: hỏi tích hợp cần gì, xem thiết bị thật với các câu trả lời, và tạo thiết bị cùng các tag của nó từ những gì tìm thấy. Xem [Tích hợp](/vi/iot/integrations/).
+Luồng cấu hình cho một loại thiết bị mà người dùng chỉ HotLoop tới: hỏi tích hợp cần gì, xem thiết bị thật với các câu trả lời, và tạo thiết bị cùng các tag của nó từ những gì tìm thấy. Xem [Tích hợp có hướng dẫn](/vi/iot/integrations/).
 
 **Không gì ở đây kích hoạt gì.** Mọi tag do một lần thiết lập tạo ra đều chỉ đọc. Kích hoạt một tag là `POST /api/tags` như mọi điểm khác.
 
@@ -1084,7 +1084,7 @@ Tạo tag nếu `deviceId` và `name` là mới, thay thế nếu không.
 | `writable` | bool | **Kích hoạt tag để ghi, từ mọi đường: giao diện, tự động hóa, thực thể, MCP.** Bỏ sót là `false` |
 | `hasRange`, `minValue`, `maxValue` | bool, number, number | Với `hasRange`, thao tác ghi ngoài phạm vi bị từ chối (không bao giờ bị cắt) |
 | `scale`, `offset` | number | giá trị kỹ thuật = thô x hệ số + độ lệch. Hệ số 0 tính là 1 |
-| `noData` | list | Các giá trị thô có nghĩa là "không có phép đo", mỗi giá trị `{"raw", "reason"}`. `raw` là chuỗi (`"0x8005"`, `"-32763"`) hoặc một số trần, và được trả về dưới dạng chuỗi. Một lần đọc có giá trị thô nằm trong danh sách có chất lượng xấu với `reason` đó, được kiểm tra trước `scale` và `offset`. Tối đa 32 mã. Mã không phải số nguyên, bị liệt kê hai lần hoặc không thể là kiểu của điểm là `400`. Xem [Giao thức và trình điều khiển](/vi/iot/protocols/#giá-trị-không-có-dữ-liệu) để biết cần viết gì cho từng kiểu và ví dụ Yokogawa DX |
+| `noData` | list | Các giá trị thô có nghĩa là "không có phép đo", mỗi giá trị `{"raw", "reason"}`. `raw` là chuỗi (`"0x8005"`, `"-32763"`) hoặc một số trần, và được trả về dưới dạng chuỗi. Một lần đọc có giá trị thô nằm trong danh sách có chất lượng xấu với `reason` đó, được kiểm tra trước `scale` và `offset`. Tối đa 32 mã. Mã không phải số nguyên, bị liệt kê hai lần hoặc không thể là kiểu của điểm là `400`. Xem [Trình điều khiển gốc](/vi/iot/protocols/#giá-trị-không-có-dữ-liệu) để biết cần viết gì cho từng kiểu và ví dụ Yokogawa DX |
 | `deadband`, `deadbandPercent` | number | Các thay đổi nhỏ hơn mức này không được ghi vào lịch sử |
 | `deviceClass` | string | Lớp mà các thực thể của tag bắt đầu với (`power`, `connectivity`, `temperature`...), khi nó có nghĩa với miền của chúng. Được lấy khi tạo tag và bị bỏ qua khi thay thế: từ đó thực thể sở hữu lớp của mình, nên hãy đổi nó ở đó |
 
@@ -1451,7 +1451,7 @@ Xóa trợ thủ và giá trị của nó. Chỉ dành cho quản trị viên. `
 
 ## Thiết bị và nhãn
 
-Cây ISA-95 (doanh nghiệp, địa điểm, khu vực, dây chuyền, cell, đơn vị, thiết bị) và các nhãn tự do. Dùng snake_case. Mọi vai trò đều đọc được; chỉ quản trị viên mới thay đổi, vì đổi tên hoặc di chuyển một nút sẽ ghi lại địa điểm, khu vực và dây chuyền của mọi thiết bị bên dưới. Xem [cây thiết bị và nhãn](/vi/iot/equipment/).
+Cây ISA-95 (doanh nghiệp, địa điểm, khu vực, dây chuyền, cell, đơn vị, thiết bị) và các nhãn tự do. Dùng snake_case. Mọi vai trò đều đọc được; chỉ quản trị viên mới thay đổi, vì đổi tên hoặc di chuyển một nút sẽ ghi lại địa điểm, khu vực và dây chuyền của mọi thiết bị bên dưới. Xem [Cây nhà máy](/vi/iot/equipment/).
 
 ### `GET /api/equipment`
 
@@ -1739,7 +1739,7 @@ Các lần chạy của nó, mới nhất trước, kèm dấu vết. `?limit=` 
 
 ## Công thức
 
-Các bộ giá trị được áp dụng cùng nhau: giá trị đặt của một loại sản phẩm, một lần đổi sản phẩm. Mỗi bộ cũng là một thực thể, `scene.<id>`. Công thức được kiểm tra trọn vẹn trước khi có gì được gửi đi và bị từ chối trọn vẹn vì bất kỳ lý do nào; các mục tiêu của nó sau đó được gửi theo thứ tự dưới một id lệnh gọi duy nhất, mục tiêu đầu tiên thất bại sẽ dừng phần còn lại và không có gì được hoàn tác; mọi giá trị đã ghi đều được đọc lại từ thiết bị. Tất cả có trong [Công thức](/vi/iot/recipes/).
+Các bộ giá trị được áp dụng cùng nhau: giá trị đặt của một loại sản phẩm, một lần đổi sản phẩm. Mỗi bộ cũng là một thực thể, `scene.<id>`. Công thức được kiểm tra trọn vẹn trước khi có gì được gửi đi và bị từ chối trọn vẹn vì bất kỳ lý do nào; các mục tiêu của nó sau đó được gửi theo thứ tự dưới một id lệnh gọi duy nhất, mục tiêu đầu tiên thất bại sẽ dừng phần còn lại và không có gì được hoàn tác; mọi giá trị đã ghi đều được đọc lại từ thiết bị. Tất cả có trong [Công thức điểm đặt](/vi/iot/recipes/).
 
 Tên, mô tả, nút thiết bị và quyền của một công thức thay đổi ngay tại chỗ. Những gì nó ghi (`targets`, `params`, `precondition`, `verify_sec`) là một phiên bản, và phiên bản không bao giờ bị sửa: lưu nội dung mới sẽ lưu phiên bản kế tiếp.
 
@@ -2140,7 +2140,7 @@ HTML được phục vụ với Content-Security-Policy `sandbox`: báo cáo là
 
 ### `GET /api/sites`
 
-Mọi địa điểm mà Gateway liên kết, được hỏi trạng thái nhà máy qua MCP song song, mỗi địa điểm 6 giây, để một địa điểm chết không thể giữ chân các địa điểm còn lại. Các địa điểm là các máy chủ MCP đi ra trong cấu hình. Xem [MCP](/vi/iot/mcp/#liên-hợp-các-địa-điểm).
+Mọi địa điểm mà Gateway liên kết, được hỏi trạng thái nhà máy qua MCP song song, mỗi địa điểm 6 giây, để một địa điểm chết không thể giữ chân các địa điểm còn lại. Các địa điểm là các máy chủ MCP đi ra trong cấu hình. Xem [Truy cập cho tác tử](/vi/iot/mcp/#liên-hợp-các-địa-điểm).
 
 ```json
 {"configured":true,
@@ -2283,7 +2283,7 @@ Mọi thay đổi, lần ghi, lần đăng nhập và chuyển đổi kết nố
 
 ### `GET /api/logbook`
 
-Một dòng thời gian duy nhất về những gì đã xảy ra, mới nhất trước: thay đổi trạng thái thực thể, các lần ghi, chuyển đổi báo động, các lần chạy tự động hóa và script, cùng thay đổi cấu hình và lệnh gọi dịch vụ từ nhật ký hệ thống. Các dấu vết được đọc tại nơi chúng nằm và hợp nhất, nên mỗi cái giữ thời hạn lưu trữ riêng. Các số đọc dạng số không có trong đó: đó là việc của `GET /api/history`. Xem [nhật ký sự kiện](/vi/iot/logbook/).
+Một dòng thời gian duy nhất về những gì đã xảy ra, mới nhất trước: thay đổi trạng thái thực thể, các lần ghi, chuyển đổi báo động, các lần chạy tự động hóa và script, cùng thay đổi cấu hình và lệnh gọi dịch vụ từ nhật ký hệ thống. Các dấu vết được đọc tại nơi chúng nằm và hợp nhất, nên mỗi cái giữ thời hạn lưu trữ riêng. Các số đọc dạng số không có trong đó: đó là việc của `GET /api/history`. Xem [Nhật ký](/vi/iot/logbook/).
 
 | Truy vấn | <span class="sr-only">Chi tiết</span> |
 |---|---|
@@ -2366,7 +2366,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-Khi chưa cấu hình token, HotLoop tạo một token ở lần khởi động đầu tiên và giữ trong cơ sở dữ liệu của nó (`hotloop mcp-token` in ra), nên endpoint không bao giờ mở. Một agent là một người gọi như mọi người khác: nó đọc và ghi, các lần ghi của nó đi qua cùng cổng ghi như của mọi người, và được kiểm toán dưới `mcp:<client name>`. Các công cụ và tài nguyên nằm trong [MCP](/vi/iot/mcp/).
+Khi chưa cấu hình token, HotLoop tạo một token ở lần khởi động đầu tiên và giữ trong cơ sở dữ liệu của nó (`hotloop mcp-token` in ra), nên endpoint không bao giờ mở. Một agent là một người gọi như mọi người khác: nó đọc và ghi, các lần ghi của nó đi qua cùng cổng ghi như của mọi người, và được kiểm toán dưới `mcp:<client name>`. Các công cụ và tài nguyên nằm trong [Truy cập cho tác tử](/vi/iot/mcp/).
 
 ```
 POST /mcp

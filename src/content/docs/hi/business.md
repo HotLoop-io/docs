@@ -17,7 +17,7 @@ editUrl: false
 
 ## तैयारी
 
-सहायता और लाइसेंसिंग EmberNet संभालती है, जो HotLoop की Gold Licensee है। [info@hotloop.ai](mailto:info@hotloop.ai) पर ईमेल करें। बताएं कि आप क्या चलाना चाहते हैं, कितनी मशीनों पर और कहां, और हम आपको सही लाइसेंस के साथ तैयार करेंगे।
+EmberNet, जो HotLoop की Gold Licensee है, HotLoop को पैकेज करती है और आपका लाइसेंस सेट करती है। [info@hotloop.ai](mailto:info@hotloop.ai) पर ईमेल करें। बताएं कि आप क्या चलाना चाहते हैं, कितनी मशीनों पर और कहां, और हम आपको सही लाइसेंस के साथ तैयार करेंगे।
 
 ## पार्टनर प्लेटफ़ॉर्म
 
@@ -25,7 +25,7 @@ HotLoop पार्टनर प्लेटफ़ॉर्म पर चलत
 
 ## सहायता
 
-सॉफ़्टवेयर जैसा है वैसा, बिना वारंटी के आता है। समुदाय की मदद [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions) पर है। अगर आपके प्लांट को रोलआउट, SLA या वारंटी की ज़िम्मेदारी लेने वाला चाहिए, तो वह आपके द्वारा रखे गए सिस्टम इंटीग्रेटर से मिलता है।
+Fireball HotLoop की कमर्शियल पार्टनर है और सपोर्ट, SLA और वारंटी देती है। कम्युनिटी की मदद [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions) पर है।
 
 ## अब भी पक्का नहीं?
 

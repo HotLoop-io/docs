@@ -1,5 +1,5 @@
 ---
-title: "Edge Publish 与存储转发"
+title: "Sparkplug 发布与存储转发"
 description: "把一台设备读到的一切，以 Sparkplug B 边缘节点的身份发布到中央 Gateway，链路中断时缓冲到磁盘，恢复后按顺序回放。"
 ---
 

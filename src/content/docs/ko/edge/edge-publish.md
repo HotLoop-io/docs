@@ -1,5 +1,5 @@
 ---
-title: "Edge Publish와 저장 후 전달"
+title: "Sparkplug 게시와 저장 후 전달"
 description: "장비가 읽은 모든 값을 Sparkplug B 엣지 노드로서 중앙 Gateway에 게시하고, 링크가 끊기면 디스크에 버퍼링한 뒤 순서대로 재전송합니다."
 ---
 

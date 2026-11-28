@@ -1,5 +1,5 @@
 ---
-title: "Node-RED のフローをそのまま移行"
+title: "フローのインポート"
 description: "Node-RED の flows.json を変更せずにインポートし、ノードごとの対応と、Flow が実行を拒否するものとその理由を確認できます。"
 ---
 

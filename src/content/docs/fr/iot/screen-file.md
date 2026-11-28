@@ -73,7 +73,7 @@ Exportez sur la première installation. Sur la seconde, assurez-vous que les app
 
 ## Une visualisation CODESYS
 
-Le même import lit une visualisation CODESYS (l'export natif de l'IDE) et en fait l'écran, en disant ce qu'il a laissé de côté : [Importer un écran CODESYS](/fr/iot/codesys-screen-import/).
+Le même import lit une visualisation CODESYS (l'export natif de l'IDE) et en fait l'écran, en disant ce qu'il a laissé de côté : [Import d'écrans CODESYS](/fr/iot/codesys-screen-import/).
 
 ## Ce qui n'est pas dans la version 1
 

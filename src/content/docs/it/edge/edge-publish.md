@@ -1,5 +1,5 @@
 ---
-title: "Edge Publish e store-and-forward"
+title: "Pubblicazione Sparkplug e store-and-forward"
 description: "Pubblica tutto ciò che un dispositivo legge su un Gateway centrale come nodo edge Sparkplug B, accoda su disco se il collegamento cade e riproduce in ordine."
 ---
 

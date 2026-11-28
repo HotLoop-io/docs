@@ -78,7 +78,7 @@ Questo tocca un driver che gli impianti eseguono, quindi chiaramente: il driver 
 - **Non ancora.** La sicurezza dei messaggi (messaggi firmati o cifrati) viene rifiutata per nome, così come i messaggi frammentati, la discovery, gli eventi e i campi struttura. I frame delta vengono letti ma non inviati.
 - **Array.** Un campo che è un array viene letto nei messaggi Variant e DataValue, e in RawData quando il DataSet del dispositivo dice come è disposto (`"Float[250]"` per un array con il suo conteggio, `"Float*250"` per 250 campi separati). Un tag nomina un elemento, `1000/3[17]`, e Browse li elenca.
 - **Dove ascolta.** Il gruppo, la porta e la scheda di rete sono del dispositivo. Funzionano sia un gruppo multicast su una scheda indicata sia una porta unicast su questa macchina.
-- [Protocolli e driver](/it/iot/protocols/#opc-ua-pubsub-uadp) ha la configurazione e i limiti.
+- [Driver nativi](/it/iot/protocols/#opc-ua-pubsub-uadp) ha la configurazione e i limiti.
 
 ### Immagini e un secondo set di schermate
 

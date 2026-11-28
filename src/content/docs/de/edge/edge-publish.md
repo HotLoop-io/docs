@@ -1,5 +1,5 @@
 ---
-title: "Edge Publish und Store-and-Forward"
+title: "Sparkplug-Publishing und Store-and-Forward"
 description: "Alles, was ein Gerät liest, als Sparkplug-B-Edge-Knoten an ein zentrales Gateway veröffentlichen, bei Abbruch puffern und der Reihe nach nachliefern."
 ---
 

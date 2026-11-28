@@ -137,7 +137,7 @@ Esa tabla es para entidades de un solo tag. Un compuesto es más estricto (una l
 - `last_updated` se mueve cuando cambian `state`, `quality` o cualquier atributo.
 - `last_reported` es la marca de tiempo de la lectura de la que salió el estado. No existe hasta que hay una.
 
-El estado se calcula, no se almacena, pero el libro de registro guarda el estado más reciente de cada entidad y cuándo cambió por última vez (`entity_last_state`, consulte [El registro de actividad](/es/iot/logbook/)). Tras un reinicio, una entidad cuyo estado vuelve igual **conserva su `last_changed`**: una bomba en marcha desde el martes sigue diciendo martes. Los estados unavailable y unknown por los que pasa la entidad de un tag mientras su dispositivo se reconecta no cuentan como un cambio. Un estado que sí cambió mientras el Gateway estaba parado recibe un `last_changed` nuevo y una línea en el libro de registro. Las entidades numéricas (sensores, números, lazos, contadores) y los botones no se siguen, así que las suyas, como el `last_updated` de todas las entidades, empiezan de nuevo desde el reinicio.
+El estado se calcula, no se almacena, pero el libro de registro guarda el estado más reciente de cada entidad y cuándo cambió por última vez (`entity_last_state`, consulte [Registro de actividad](/es/iot/logbook/)). Tras un reinicio, una entidad cuyo estado vuelve igual **conserva su `last_changed`**: una bomba en marcha desde el martes sigue diciendo martes. Los estados unavailable y unknown por los que pasa la entidad de un tag mientras su dispositivo se reconecta no cuentan como un cambio. Un estado que sí cambió mientras el Gateway estaba parado recibe un `last_changed` nuevo y una línea en el libro de registro. Las entidades numéricas (sensores, números, lazos, contadores) y los botones no se siguen, así que las suyas, como el `last_updated` de todas las entidades, empiezan de nuevo desde el reinicio.
 
 ### Atributos
 
@@ -218,7 +218,7 @@ Un cuerpo `PUT` cambia solo los campos que nombra. Los campos desconocidos se re
 
 `options` admite `min`, `max` y `step` en un `number` (acotan lo que ofrece una pantalla; la puerta de escritura sigue comprobando el rango propio del tag) y `max_length` y `pattern` en un `text`. Las opciones de un compuesto son suyas (consulte cada dominio más abajo), y un `PUT` que las cambia se comprueba contra sus tags exactamente igual que la creación. `sensor`, `binary_sensor`, `switch` y `alarm` no admiten ninguna.
 
-Una entidad también tiene un lugar en el árbol de equipos y un conjunto de etiquetas: `equipment_id` (null para seguir a su dispositivo), el `area_id` de solo lectura con el que agrupan los clientes, y `labels`. `PUT` admite `equipment_id` y `labels` como cualquier otro campo. Consulte [el árbol de equipos y las etiquetas](/es/iot/equipment/).
+Una entidad también tiene un lugar en el árbol de equipos y un conjunto de etiquetas: `equipment_id` (null para seguir a su dispositivo), el `area_id` de solo lectura con el que agrupan los clientes, y `labels`. `PUT` admite `equipment_id` y `labels` como cualquier otro campo. Consulte [Árbol de planta](/es/iot/equipment/).
 
 ## Servicios
 
@@ -602,7 +602,7 @@ Los ayudantes son la segunda: `input_boolean`, `input_number`, `input_select`, `
 
 Los scripts son la tercera: todo script es una entidad `script`, `script.<id>`, activa mientras hay una ejecución suya en marcha en cualquier proceso e inactiva cuando no hay ninguna. `turn_on` lo ejecuta con los datos del servicio como sus campos, `turn_off` lo detiene, ambos con `scripts.run`. Eliminar un script deja huérfana su entidad, como eliminar una definición de alarma. Consulte [Scripts de procedimientos](/es/iot/scripts/).
 
-Las recetas son la cuarta: toda receta es una entidad `scene`, `scene.<id>`, cuyo estado es cuándo escribió por última vez en la planta y cuyos atributos dicen cómo fue su aplicación más reciente. `turn_on` la aplica, con `recipes.apply` y el permiso propio de la receta cuando lo nombra. Eliminar una receta deja huérfana su entidad. Consulte [Recetas de producto](/es/iot/recipes/).
+Las recetas son la cuarta: toda receta es una entidad `scene`, `scene.<id>`, cuyo estado es cuándo escribió por última vez en la planta y cuyos atributos dicen cómo fue su aplicación más reciente. `turn_on` la aplica, con `recipes.apply` y el permiso propio de la receta cuando lo nombra. Eliminar una receta deja huérfana su entidad. Consulte [Recetas de consignas](/es/iot/recipes/).
 
 El sol es la quinta: `binary_sensor.sun_up`, `sensor.sun_elevation` y `sensor.sun_azimuth`, calculados cada segundo a partir de la latitud y la longitud del sitio, en el propio equipo. Se leen y no admiten servicios. Un sitio sin ubicación no los tiene, y los que quedan de cuando la tuvo aparecen como no disponibles e indican qué variables definir. Consulte [el sol](/es/iot/sun/).
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Los agentes disponen de `list_entities`, `get_states` y `call_service`. `call_service` pasa por el mismo ejecutor de servicios que `POST /api/services/...`, así que la llamada de un agente queda controlada por el interruptor MCP como `write_tag` y auditada contra la entidad con el origen `mcp`. Consulte [MCP](/es/iot/mcp/#entidades).
+Los agentes disponen de `list_entities`, `get_states` y `call_service`. `call_service` pasa por el mismo ejecutor de servicios que `POST /api/services/...`, así que la llamada de un agente queda controlada por el interruptor MCP como `write_tag` y auditada contra la entidad con el origen `mcp`. Consulte [Acceso para agentes](/es/iot/mcp/#entidades).
 
 ### Automatizaciones
 
@@ -660,11 +660,11 @@ El panel tiene el estado y sus marcas de tiempo, los controles, una hora, seis h
 
 **Nuevo equipo** (administrador) construye un compuesto: elija el dominio, póngale nombre y elija un tag para cada rol. A cada rol solo se le ofrecen tags de un tipo que le encaje, y un rol de orden muestra los tags que no están armados como deshabilitados en lugar de ocultarlos. Lo obligatorio está marcado pero el formulario no lo impone: decide el registro, y su rechazo se muestra tal como lo escribió.
 
-**Planta** es el árbol de equipos y las etiquetas. Consulte [El árbol de equipos y las etiquetas](/es/iot/equipment/).
+**Planta** es el árbol de equipos y las etiquetas. Consulte [Árbol de planta](/es/iot/equipment/).
 
 ## Copia de seguridad y restauración
 
-`entities` y `entity_bindings` están en la copia de seguridad, con el entity_id, las personalizaciones y todo. Eso incluye los compuestos, con todos sus roles y todas sus opciones, que importa más para ellos que para cualquier otra cosa: la entidad de un tag se podría reconstruir desde su tag, pero nada puede reconstruir un compuesto salvo la copia de seguridad. Las entidades de alarma vuelven con sus definiciones, y una definición restaurada sin entidad recibe una en la primera sincronización. Una copia de seguridad hecha antes de esta versión no tiene ninguna de las dos tablas; restáurela, arranque el Gateway, y la primera sincronización del registro da a cada tag restaurado su entidad. `entity_labels` también está en la copia de seguridad, y la restauración de una copia anterior al árbol de equipos se explica en [El árbol de equipos y las etiquetas](/es/iot/equipment/).
+`entities` y `entity_bindings` están en la copia de seguridad, con el entity_id, las personalizaciones y todo. Eso incluye los compuestos, con todos sus roles y todas sus opciones, que importa más para ellos que para cualquier otra cosa: la entidad de un tag se podría reconstruir desde su tag, pero nada puede reconstruir un compuesto salvo la copia de seguridad. Las entidades de alarma vuelven con sus definiciones, y una definición restaurada sin entidad recibe una en la primera sincronización. Una copia de seguridad hecha antes de esta versión no tiene ninguna de las dos tablas; restáurela, arranque el Gateway, y la primera sincronización del registro da a cada tag restaurado su entidad. `entity_labels` también está en la copia de seguridad, y la restauración de una copia anterior al árbol de equipos se explica en [Árbol de planta](/es/iot/equipment/).
 
 La migración 0007 añade tres columnas a `write_audit`. Una copia de seguridad hecha antes de ella sigue restaurándose: la restauración carga un archivo con menos columnas que la tabla de hoy en las columnas iniciales y deja que las nuevas tomen sus valores por defecto, porque una migración que añade una columna siempre la añade al final. Una copia de una versión más nueva sigue siendo rechazada. Consulte [Copias de seguridad y restauración](/es/iot/backup/).
 

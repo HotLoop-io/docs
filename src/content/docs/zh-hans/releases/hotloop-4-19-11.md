@@ -14,7 +14,7 @@ HMI 仪表板卡片和在 [4.19.8](/zh-hans/releases/hotloop-4-19-8/) 之后加�
 - **设定值卡片。** 用于有人键入的数字的仪表板卡片:温度、速度、液位。它知道 tag 的单位和限值(卡片只能收窄 tag 的范围,绝不能放宽),在字段下面说明输入有什么问题,并在输入正确之前保持 **Set** 关闭,先带着当前值和一条供审计记录用的原因来询问,并通过 `POST /api/write` 写入,所以总写入开关、tag 的可写标记、角色的权限和审计行与其他任何写入都一样。然后它说明设备保存着什么:“Read back 70 C from the device: it is the value sent”,或者在 PLC 接受了写入却保存着别的值时说“The device reports 60 C, not 70 C”。在读数匹配之后它还会观察两秒,因为把写入的值拉回自己限值的 PLC,会先让那个值短暂显示一下。当 tag 没有良好的读数时,卡片会说设备没有应答,并关闭它的字段和 **Set**。参见[仪表板](/zh-hans/iot/dashboards/)。
 - **符号页面卡片。** 一幅机器的图画:泵、电机、风扇、阀门、罐、加热器、指示灯、管道、读数和标签,按像素放在背景上,并根据它们的 tag 状态绘制,除了颜色还有文字,报警时是红色或暖色,tag 没有良好读数时变淡,在用户要求系统减少动态效果时保持静止。每个符号都由 HotLoop 绘制。它不发出任何命令:旁边的设定值卡片或按钮卡片才会。参见[仪表板](/zh-hans/iot/dashboards/)。
 - **对 CODESYS 或 OPC UA tag 的写入在写入后立即从 PLC 读回。** 订阅只发送变化,所以一个写入 PLC 已经持有的值的配方从未被确认过。现在运行时在一次已写入的操作之后自己读取该点,设定值卡片的“read back”就是这次读数。
-- **CODESYS 设备每秒读取一次,而不是每五秒。** 这是驱动要求运行时的 OPC UA 服务器查看每个变量的频率;运行时自己默认的五秒曾让一台泵看起来晚了五秒才启动。修改设备的轮询间隔或它的 `samplingIntervalMs` 可以要求更频繁。参见[集成](/zh-hans/iot/integrations/)。
+- **CODESYS 设备每秒读取一次,而不是每五秒。** 这是驱动要求运行时的 OPC UA 服务器查看每个变量的频率;运行时自己默认的五秒曾让一台泵看起来晚了五秒才启动。修改设备的轮询间隔或它的 `samplingIntervalMs` 可以要求更频繁。参见[引导式集成](/zh-hans/iot/integrations/)。
 - **报警可以从 CODESYS 项目导入。** `POST /api/alarms/import/codesys`(权限 `alarms.write`)读取 CODESYS IDE 的 Export Alarms 写出的文件,UTF-16(IDE 写出的样子)或 UTF-8,带 `?deviceId=`,以及可选的 `?application=` 和 `?defaultPriority=`。没有 `?apply=true` 时不会保存任何东西,回答会说明将会导入什么。数字报警、UpperLimit 和 LowerLimit 连同它们的消息和延迟会被带过来;IDE 能写出的其他任何东西都不会被读取,并连同它的行和原因出现在 `skipped` 里,因为 CODESYS 没有记录其布局,只有真实导出显示过的内容才会被读取。参见 [HTTP API](/zh-hans/iot/api/#post-apialarmsimportcodesys)。
 - **旧画面的文字在句子里没有破折号。** 工厂会读每一个字。
 

@@ -73,7 +73,7 @@ Exportieren Sie auf der ersten Installation. Stellen Sie auf der zweiten sicher,
 
 ## Eine CODESYS-Visualisierung
 
-Derselbe Import liest eine CODESYS-Visualisierung (den nativen Export der IDE) und macht daraus den Bildschirm, wobei er sagt, was er ausgelassen hat: [Einen CODESYS-Bildschirm importieren](/de/iot/codesys-screen-import/).
+Derselbe Import liest eine CODESYS-Visualisierung (den nativen Export der IDE) und macht daraus den Bildschirm, wobei er sagt, was er ausgelassen hat: [CODESYS-Bildschirmimport](/de/iot/codesys-screen-import/).
 
 ## Was nicht in Version 1 ist
 

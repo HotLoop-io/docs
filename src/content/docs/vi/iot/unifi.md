@@ -208,11 +208,11 @@ Một ổ cắm có thể là một cỗ máy, nên ở đây không có gì chu
 
 ## UniFi Protect
 
-Một thiết bị riêng, giao thức `unifi-protect`, vì Protect có API riêng và khóa riêng. Xem [Giao thức và driver](/vi/iot/protocols/#unifi-protect) về các tag, luồng sự kiện và các lần ghi. Integration API là API mà console ghi tài liệu (`/proxy/protect/integration/v1`, khóa trong header `X-API-KEY`), và khóa được tạo ở trang Integrations của console; nó có thể bị thu hồi riêng, điều này không ảnh hưởng đến đăng nhập Network. Chứng chỉ được ghim giống như với thiết bị Network. Chuyển động của camera cần websocket sự kiện: khi nó ngừng, chuyển động của camera đọc ra lỗi và `site.events_live` đọc ra 0. Trạng thái riêng của các cảm biến nằm trong bản ghi REST và vẫn tốt.
+Một thiết bị riêng, giao thức `unifi-protect`, vì Protect có API riêng và khóa riêng. Xem [Trình điều khiển gốc](/vi/iot/protocols/#unifi-protect) về các tag, luồng sự kiện và các lần ghi. Integration API là API mà console ghi tài liệu (`/proxy/protect/integration/v1`, khóa trong header `X-API-KEY`), và khóa được tạo ở trang Integrations của console; nó có thể bị thu hồi riêng, điều này không ảnh hưởng đến đăng nhập Network. Chứng chỉ được ghim giống như với thiết bị Network. Chuyển động của camera cần websocket sự kiện: khi nó ngừng, chuyển động của camera đọc ra lỗi và `site.events_live` đọc ra 0. Trạng thái riêng của các cảm biến nằm trong bản ghi REST và vẫn tốt.
 
 ## UniFi Access
 
-Một thiết bị riêng, giao thức `unifi-access`, với token API của nó và cổng 12445. Xem [Giao thức và driver](/vi/iot/protocols/#unifi-access). Mở khóa là một lần ghi như mọi lần ghi khác: một người lên cò `door.<id>.unlock`, và cổng ghi cùng kiểm toán áp dụng, từ màn hình, một tự động hóa hay MCP đều như nhau.
+Một thiết bị riêng, giao thức `unifi-access`, với token API của nó và cổng 12445. Xem [Trình điều khiển gốc](/vi/iot/protocols/#unifi-access). Mở khóa là một lần ghi như mọi lần ghi khác: một người lên cò `door.<id>.unlock`, và cổng ghi cùng kiểm toán áp dụng, từ màn hình, một tự động hóa hay MCP đều như nhau.
 
 ## Những gì đã được xác minh
 

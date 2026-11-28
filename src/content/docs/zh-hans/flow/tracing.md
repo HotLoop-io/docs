@@ -1,5 +1,5 @@
 ---
-title: "追踪与回放"
+title: "消息追踪"
 description: "点击一条调试消息就能看到它走过的路径，在草稿中回放，把追踪变成测试，并把 span 发送到 OpenTelemetry。"
 ---
 

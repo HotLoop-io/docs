@@ -144,7 +144,7 @@ install the way it was on the first.
 
 The same import reads a CODESYS visualization (the IDE's native export) and
 makes the screen from it, saying what it left out:
-[Import a CODESYS screen](/iot/codesys-screen-import/).
+[CODESYS screen import](/iot/codesys-screen-import/).
 
 ## What is not in version 1
 

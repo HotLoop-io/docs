@@ -7,7 +7,7 @@ HotLoop har sin egen innlogging siden 4.4.0, og hvert produkt krever den som sta
 
 ## Kort fortalt
 
-- **Lokale brukere, bcrypt-passord, økter på serveren.** Ingen ekstern identitetsleverandør ennå; se [MCP](/nb/iot/mcp/) for den separate bearer-token-sikringen rundt agentgrensesnittet, som dette ikke erstatter.
+- **Lokale brukere, bcrypt-passord, økter på serveren.** Ingen ekstern identitetsleverandør ennå; se [Agenttilgang](/nb/iot/mcp/) for den separate bearer-token-sikringen rundt agentgrensesnittet, som dette ikke erstatter.
 - **Tre roller: admin, operator, viewer.** Rollen admin kan gjøre alt, også administrere brukere. Rollen operator kan lese alt og skrive tags, kvittere alarmer og utløse automasjoner. Rollen viewer kan lese alt og ingenting annet. En bruker kan også få en eksplisitt liste med tillatelser i stedet for en rolle, for alt som skal være snevrere.
 - **En økt er en cookie eller et bearer-token**, det som er enklest for klienten. Nettleserens grensesnitt bruker cookien; et skript eller en annen tjeneste bruker `Authorization: Bearer <token>`.
 - **Et delt panel logger folk inn med PIN eller adgangskort** og logger dem ut når ingen rører det, så hver skriving der har en persons navn. Se [Kioskpaneler](#kioskpaneler-pin-eller-adgangskort-og-utlogging-ved-inaktivitet).
@@ -48,7 +48,7 @@ Admin-kontoen som opprettes slik er en **oppstartskonto**, ikke en tilbakestilli
 | Rolle | Kan |
 |---|---|
 | **admin** | Alt: `*`. Også opprette, deaktivere og slette brukere. |
-| **operator** | Lese alle skjermer. Skrive tags (`POST /api/write`) og styre entiteter (`POST /api/services/...`), sette hjelpere (`helpers.write`, se [Hjelpere](/nb/iot/helpers/)), kjøre og stoppe skript (`scripts.run`, se [Skript](/nb/iot/scripts/)), bruke oppskrifter (`recipes.apply`, se [Oppskrifter](/nb/iot/recipes/)), lage en regel fra en blueprint og oppgradere den (`blueprints.apply`, se [Blueprints](/nb/iot/blueprints/)), se Glass-skjermbildene som tilbys rollen (`dashboards.read`, se [HotLoop Glass](/nb/iot/dashboards/)), lese energien som er brukt og hva den kostet (`energy.read`, se [Energi](/nb/iot/energy/); å lage en måler eller en tariff er `energy.write`, en admins oppgave), ordne om tavlen, kvittere, utsette og gjenoppta alarmer, utløse automasjoner. Kan ikke redigere *definisjonene* av enheter, tags, alarmer, automasjoner, skript, oppskrifter, blueprints eller Glass-skjermbilder, og kan ikke administrere brukere. |
+| **operator** | Lese alle skjermer. Skrive tags (`POST /api/write`) og styre entiteter (`POST /api/services/...`), sette hjelpere (`helpers.write`, se [Hjelpere](/nb/iot/helpers/)), kjøre og stoppe skript (`scripts.run`, se [Skript](/nb/iot/scripts/)), bruke oppskrifter (`recipes.apply`, se [Settpunktoppskrifter](/nb/iot/recipes/)), lage en regel fra en blueprint og oppgradere den (`blueprints.apply`, se [Blueprints](/nb/iot/blueprints/)), se Glass-skjermbildene som tilbys rollen (`dashboards.read`, se [HotLoop Glass](/nb/iot/dashboards/)), lese energien som er brukt og hva den kostet (`energy.read`, se [Energi](/nb/iot/energy/); å lage en måler eller en tariff er `energy.write`, en admins oppgave), ordne om tavlen, kvittere, utsette og gjenoppta alarmer, utløse automasjoner. Kan ikke redigere *definisjonene* av enheter, tags, alarmer, automasjoner, skript, oppskrifter, blueprints eller Glass-skjermbilder, og kan ikke administrere brukere. |
 | **viewer** | Lese alle skjermer. Ingenting annet. |
 
 En bruker kan få en eksplisitt `permissions`-liste i stedet for en rolle, som **erstatter** rollen helt i stedet for å legges til: en bruker er enten «rollen operator» eller «akkurat disse tillatelsene», aldri begge, så det finnes ett sted å se for å vite hva noen kan gjøre.
@@ -113,7 +113,7 @@ Et feil passord eller en feil PIN telles mot **kontoen** det ble prøvd på. Ti 
 
 Bare admin. I grensesnittet er det **Innstillinger, Brukere**: hver konto med rolle, om den er på, og når den sist logget inn, med Legg til en bruker, Rediger (rolle, og å slå den av), Nytt passord og Slett. Ingenting tegnes for noen uten `users.manage`, eller når autentisering er av. En konto hvis tillatelser ble listet én og én vises som `custom` med hvor mange, og Rediger beholder listen med mindre du velger en rolle, som erstatter den. De samme tingene via REST-API-et:
 
-Et passord er 8 til 72 byte: 72 er bcrypts egen grense, og et lengre avvises med det oppgitt. Det fungerer likt over OPC UA (se [OPC UA-serveren](/nb/edge/opc-ua-server/#hvem-som-kan-logge-inn)); i tidligere versjoner kunne et passord over 64 byte logge inn her og ikke der.
+Et passord er 8 til 72 byte: 72 er bcrypts egen grense, og et lengre avvises med det oppgitt. Det fungerer likt over OPC UA (se [OPC UA-server](/nb/edge/opc-ua-server/#hvem-som-kan-logge-inn)); i tidligere versjoner kunne et passord over 64 byte logge inn her og ikke der.
 
 ```sh
 # List

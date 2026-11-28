@@ -16,10 +16,10 @@ request and response shapes below were taken from a running Gateway; the tests
 do not check those, so if you change a handler, change its section here too.
 
 Deeper background lives with each feature: [Authentication and users](/iot/authentication/),
-[Entities](/iot/entities/), [the equipment tree and labels](/iot/equipment/),
+[Entities](/iot/entities/), [Plant tree](/iot/equipment/),
 [Automations](/iot/automations/), [Scheduled reports](/gateway/reports/),
 [Fleet management](/gateway/fleet/), [Alarm notifications](/iot/notifications/), [Backups and restore](/iot/backup/) and
-[MCP](/iot/mcp/). This file is the list; those are the reasons.
+[Agent access](/iot/mcp/). This file is the list; those are the reasons.
 
 ## Conventions
 
@@ -724,7 +724,7 @@ user.
 ### `GET /api/opcua/certificates`
 
 Every X.509 certificate attached to a user for signing in to the OPC UA server
-(see [the OPC UA server](/edge/opc-ua-server/#x509-user-certificates)), newest first:
+(see [OPC UA server](/edge/opc-ua-server/#x509-user-certificates)), newest first:
 `{"serverAcceptsCertificates":false,"certificates":[...]}`. Each has `thumbprint`
 (SHA-256 of the DER form, lower case hex), `username`, `label`, `subject`,
 `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` and `revokedBy` once
@@ -839,7 +839,7 @@ this. The MCP token itself is only ever `tokenSet`.
 ## Devices
 
 A device is one connection over one protocol. What goes in `config` and
-`address` depends on the protocol: see [Protocols and drivers](/iot/protocols/).
+`address` depends on the protocol: see [Native drivers](/iot/protocols/).
 
 ### `GET /api/devices`
 
@@ -872,7 +872,7 @@ Creates the device if the `id` is new, replaces it if not. There is no `PUT`.
 | `description` | string | |
 | `pollIntervalMs`, `timeoutMs` | int | 0 takes the runtime default. The poll interval is floored at `HOTLOOP_MIN_POLL_INTERVAL` |
 | `site`, `area`, `line` | string | Places the device on the equipment tree by name, creating nodes as needed |
-| `equipmentId` | int | Places it on a tree node instead; `site`, `area` and `line` then come from the node. See [the equipment tree and labels](/iot/equipment/) |
+| `equipmentId` | int | Places it on a tree node instead; `site`, `area` and `line` then come from the node. See [Plant tree](/iot/equipment/) |
 | `config` | object | The protocol's own options. Credentials follow the [write-only rules](#secrets-are-write-only) |
 
 Runtime fields (`state`, `lastPoll`, `tagCount` and so on) are read-only;
@@ -1114,7 +1114,7 @@ the one UniFi route that makes a request of its own. `{id}` is a device with the
 protocol `unifi-protect` and `{camera}` the console's id for the camera (the
 `<id>` in its `cam.<id>.online` tag). `404` when the device is not a connected
 Protect device, and `502` with the console's reason when the camera is offline or
-the console refuses the key. See [Protocols and drivers](/iot/protocols/#unifi-protect).
+the console refuses the key. See [Native drivers](/iot/protocols/#unifi-protect).
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
@@ -1360,7 +1360,7 @@ the deployment can.
 
 The config flow for a kind of device a person points HotLoop at: ask what the
 integration needs, look at the real device with the answers, and make the
-device and its tags from what was found. See [Integrations](/iot/integrations/).
+device and its tags from what was found. See [Guided integrations](/iot/integrations/).
 
 **Nothing here arms anything.** Every tag a setup makes is read-only. Arming
 one is `POST /api/tags` like every other point.
@@ -1504,7 +1504,7 @@ Creates the tag if `deviceId` and `name` are new, replaces it if not.
 | `writable` | bool | **Arms the tag for writing, from every path: UI, automations, entities, MCP.** Left out is `false` |
 | `hasRange`, `minValue`, `maxValue` | bool, number, number | With `hasRange`, a write outside the range is refused (never clamped) |
 | `scale`, `offset` | number | engineering = raw x scale + offset. A scale of 0 is 1 |
-| `noData` | list | Raw values that mean "no measurement", each `{"raw", "reason"}`. `raw` is a string (`"0x8005"`, `"-32763"`) or a bare number, and comes back as a string. A reading whose raw value is on the list is bad quality with that `reason`, checked before `scale` and `offset`. Up to 32 codes. A code that is not a whole number, is listed twice, or can't be the point's type is `400`. See [Protocols and drivers](/iot/protocols/#no-data-values) for what to write for each type and the Yokogawa DX example |
+| `noData` | list | Raw values that mean "no measurement", each `{"raw", "reason"}`. `raw` is a string (`"0x8005"`, `"-32763"`) or a bare number, and comes back as a string. A reading whose raw value is on the list is bad quality with that `reason`, checked before `scale` and `offset`. Up to 32 codes. A code that is not a whole number, is listed twice, or can't be the point's type is `400`. See [Native drivers](/iot/protocols/#no-data-values) for what to write for each type and the Yokogawa DX example |
 | `deadband`, `deadbandPercent` | number | Changes smaller than this are not written to history |
 | `deviceClass` | string | The class the tag's entities start with (`power`, `connectivity`, `temperature`...), when it means something for their domain. Taken when the tag is created and ignored on a replace: from then on the entity owns its class, so change it there |
 
@@ -2048,7 +2048,7 @@ here.
 The ISA-95 tree (enterprise, site, area, line, cell, unit, equipment) and
 free-form labels. Snake_case. Every role reads; only an admin changes, because
 renaming or moving a node rewrites the site, area and line of every device
-under it. See [the equipment tree and labels](/iot/equipment/).
+under it. See [Plant tree](/iot/equipment/).
 
 ### `GET /api/equipment`
 
@@ -2474,7 +2474,7 @@ Each one is also an entity, `scene.<id>`.
 A recipe is checked whole before anything goes out and refused whole on any
 reason; its targets then go out in order under one call id, the first that
 fails stops the rest, and nothing is undone; every written value is read back
-from the device. Everything is in [Recipes](/iot/recipes/).
+from the device. Everything is in [Setpoint recipes](/iot/recipes/).
 
 A recipe's name, description, equipment node and permission change in place.
 What it writes (`targets`, `params`, `precondition`, `verify_sec`) is a
@@ -2629,7 +2629,7 @@ ordinary rule. The rule keeps the version it was made from; editing the
 blueprint changes no rule, and moving one to a newer version is
 [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every
 write the rule makes goes through the write gate as `automation:<id>`.
-Everything is in [Blueprints](/iot/blueprints/).
+Everything is in [Rule blueprints](/iot/blueprints/).
 
 ### `GET /api/blueprints`
 
@@ -2792,7 +2792,7 @@ it:
 | `skipAssignments` | Leave off the file's `screens` and `homeFor`, which belong to the install that made it. `roles` stay. |
 | `remap` | What to call things here: `tags` (whole key to whole key, as the file names the tag or as it reads once `devices` has moved it), `devices` (id to id, which also moves the device part of every tag not named in `tags`), `entities`, `scripts`, `recipes`, and `equipment` (id to id). An entry that nothing on the screen used is a warning. |
 | `dryRun` | Answer the report and save nothing. Always `200`. |
-| `codesys`, `visualization` | In place of `file`: the text of a CODESYS native export, and the visualization to take when it holds several. The report then has a `conversion` with what each element became and what was left out. See [Import a CODESYS screen](/iot/codesys-screen-import/). |
+| `codesys`, `visualization` | In place of `file`: the text of a CODESYS native export, and the visualization to take when it holds several. The report then has a `conversion` with what each element became and what was left out. See [CODESYS screen import](/iot/codesys-screen-import/). |
 
 The answer is a report whether or not anything was saved:
 
@@ -3109,7 +3109,7 @@ that does not exist.
 Every site the Gateway federates, asked for its plant status over MCP in
 parallel, 6 seconds each, so one dead site cannot hold up the rest. The sites
 are the outbound MCP servers in the config. See
-[MCP](/iot/mcp/#federating-sites).
+[Agent access](/iot/mcp/#federating-sites).
 
 ```json
 {"configured":true,
@@ -3329,7 +3329,7 @@ One timeline of what happened, newest first: entity state changes, writes,
 alarm transitions, automation and script runs, and configuration changes and
 service calls from the system log. The trails are read where they are and merged, so
 each keeps its own retention. Numeric readings are not in it: that is what
-`GET /api/history` is for. See [the logbook](/iot/logbook/).
+`GET /api/history` is for. See [Logbook](/iot/logbook/).
 
 | Query | <span class="sr-only">Details</span> |
 |---|---|
@@ -3448,7 +3448,7 @@ With no token configured, HotLoop makes one at its first start and keeps it in
 its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any
 other: it reads and writes, its writes go through the same write gate
 as everybody's, and they are audited as `mcp:<client name>`. The tools
-and resources are in [MCP](/iot/mcp/).
+and resources are in [Agent access](/iot/mcp/).
 
 ```
 POST /mcp

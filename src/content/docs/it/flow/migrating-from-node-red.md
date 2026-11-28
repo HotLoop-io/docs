@@ -1,5 +1,5 @@
 ---
-title: "Porta i tuoi flussi Node-RED"
+title: "Importazione dei flussi"
 description: "Importa un flows.json di Node-RED senza modifiche, vedi a cosa corrisponde ogni nodo e cosa Flow rifiuta di eseguire e perché."
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Panoramica di HotLoop Gateway"
-description: "Un gateway industriale: dodici driver nativi, uno storico che conserva la qualità, allarmi ISA-18.2, MCP per gli agenti e un solo punto di scrittura."
+description: "Un gateway industriale: diciotto driver nativi, uno storico che conserva la qualità, allarmi ISA-18.2, MCP per gli agenti e un solo punto di scrittura."
 sidebar:
   label: "Panoramica"
 ---
@@ -22,7 +22,7 @@ Le basi, in {{hotloop}} e in ogni versione fino alla 4.16.0:
 - [Installazione](/it/gateway/install/) è Helm dal chart pubblicato o Podman Quadlet su un box, la chiave da salvare e i pochi valori da impostare prima che uno stabilimento vero lo veda.
 - [Aggiornamento](/it/gateway/upgrading/) è la procedura che conserva i dati, dalla 4.17.0, dalla 4.16.0 o dalla 4.3.1, e ogni modifica all'API su cui inciampa uno script.
 - [Il punto di scrittura](/it/gateway/write-gate/) elenca tutti i controlli tra una richiesta e una macchina, nell'ordine in cui il codice li esegue, e che cosa risponde ogni rifiuto.
-- [Protocolli](/it/iot/protocols/) dice con precisione fin dove è stato provato ogni driver, compresi i due eseguiti su hardware reale il 2026-11-17, S7comm ed EtherNet/IP.
+- [Driver nativi](/it/iot/protocols/) elenca tutti e diciotto, e gli altri otto protocolli che arrivano tramite la modalità gateway.
 - [Automazioni](/it/iot/automations/) tratta trigger, condizioni e azioni, e perché una regola viene compilata al salvataggio e non quando scatta alle 3 di notte.
 - [Model Context Protocol](/it/iot/mcp/) è il Gateway come server e client MCP, e come un solo Gateway legge tutti i siti.
 
@@ -34,7 +34,7 @@ Novità della 4.18.10 rispetto alla 4.17.0: la gamma di quattro prodotti, la sce
 
 Novità della 4.17.0 rispetto alla 4.16.0:
 
-- [Ricette](/it/iot/recipes/), [Script](/it/iot/scripts/), [Blueprint](/it/iot/blueprints/), [Helper](/it/iot/helpers/), [Registro](/it/iot/logbook/) e [UniFi Network](/it/iot/unifi/). [Le note di rilascio](/it/releases/hotloop-4-17-0/) dicono che cosa ottieni da ciascuno.
+- [Ricette](/it/iot/recipes/), [Script](/it/iot/scripts/), [Blueprint](/it/iot/blueprints/), [Helper](/it/iot/helpers/), [Registro delle attività](/it/iot/logbook/) e [UniFi Network](/it/iot/unifi/). [Le note di rilascio](/it/releases/hotloop-4-17-0/) dicono che cosa ottieni da ciascuno.
 
 ## Che cosa fa con i dati
 
@@ -62,7 +62,7 @@ Novità della 4.17.0 rispetto alla 4.16.0:
 
 HotLoop è un'unica base di codice distribuita come quattro prodotti, tutti rilasciati insieme da un solo tag: IoT, Edge, il Gateway e l'Edge Relay. Il Gateway è il vertice: tutto ciò che c'è in IoT ed Edge, più gestione della flotta, riepiloghi multisito e report pianificati. Le funzioni dividono i prodotti. I protocolli mai: ogni prodotto parla tutti i protocolli che abbiamo, così nessuno deve salire di livello per leggere il PLC del proprio banco. [La gamma](/it/products/) spiega che cosa porta ciascuno.
 
-Tutti e quattro sono installabili oggi, tutti in {{hotloop}}. Il relay ha la sua immagine e il suo chart, circa 15 MB contro i 37 del Gateway, senza database né interfaccia. La gestione della flotta del Gateway tiene traccia e comanda ogni relay registrato, ed è solo API (`/api/fleet`): nell'interfaccia non c'è una schermata Flotta.
+Tutti e quattro sono installabili oggi, tutti in {{hotloop}}. Il relay ha la sua immagine e il suo chart, circa 15 MB contro i 37 del Gateway, senza database né interfaccia. La gestione della flotta del Gateway tiene traccia e comanda ogni relay registrato dalla schermata Flotta, e ogni controllo è disponibile anche tramite API (`/api/fleet`).
 
 La usate in uno stabilimento? [Usare HotLoop in azienda](/it/business/) spiega le licenze e come contattarci.
 

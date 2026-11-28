@@ -1,5 +1,5 @@
 ---
-title: "Integrasjoner"
+title: "Veiledede integrasjoner"
 description: "Pek HotLoop mot en enhet du kjenner adressen til, se hva som faktisk er der, og behold punktene du vil ha. SNMP, BACnet/IP og OPC UA, skrivebeskyttet."
 ---
 

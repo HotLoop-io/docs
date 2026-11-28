@@ -208,11 +208,11 @@ Una salida puede ser una máquina, así que nada de aquí conmuta una salida a m
 
 ## UniFi Protect
 
-Un dispositivo aparte, protocolo `unifi-protect`, porque Protect tiene su propia API y su propia clave. Vea [Protocolos y drivers](/es/iot/protocols/#unifi-protect) para los tags, el flujo de eventos y las escrituras. La Integration API es la que documenta la consola (`/proxy/protect/integration/v1`, la clave en la cabecera `X-API-KEY`), y la clave se crea en la página Integrations de la consola; se puede revocar por separado, lo que no afecta al inicio de sesión de Network. El certificado se fija igual que para el dispositivo Network. El movimiento de las cámaras necesita el websocket de eventos: mientras está caído el movimiento de la cámara se lee como erróneo y `site.events_live` vale 0. El estado propio de los sensores está en el registro REST y sigue siendo bueno.
+Un dispositivo aparte, protocolo `unifi-protect`, porque Protect tiene su propia API y su propia clave. Vea [Controladores nativos](/es/iot/protocols/#unifi-protect) para los tags, el flujo de eventos y las escrituras. La Integration API es la que documenta la consola (`/proxy/protect/integration/v1`, la clave en la cabecera `X-API-KEY`), y la clave se crea en la página Integrations de la consola; se puede revocar por separado, lo que no afecta al inicio de sesión de Network. El certificado se fija igual que para el dispositivo Network. El movimiento de las cámaras necesita el websocket de eventos: mientras está caído el movimiento de la cámara se lee como erróneo y `site.events_live` vale 0. El estado propio de los sensores está en el registro REST y sigue siendo bueno.
 
 ## UniFi Access
 
-Un dispositivo aparte, protocolo `unifi-access`, con su token de API y el puerto 12445. Vea [Protocolos y drivers](/es/iot/protocols/#unifi-access). Desbloquear es una escritura como cualquier otra: una persona arma `door.<id>.unlock`, y la compuerta de escritura y la auditoría se aplican, desde la pantalla, una automatización o MCP por igual.
+Un dispositivo aparte, protocolo `unifi-access`, con su token de API y el puerto 12445. Vea [Controladores nativos](/es/iot/protocols/#unifi-access). Desbloquear es una escritura como cualquier otra: una persona arma `door.<id>.unlock`, y la compuerta de escritura y la auditoría se aplican, desde la pantalla, una automatización o MCP por igual.
 
 ## Qué está verificado
 

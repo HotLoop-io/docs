@@ -137,7 +137,7 @@ Quella tabella vale per le entità di un solo tag. Un composito è più rigoroso
 - `last_updated` si sposta quando cambiano `state`, `quality` o un attributo qualsiasi.
 - `last_reported` è il timestamp della lettura da cui è venuto lo stato. Manca finché non ce n'è una.
 
-Lo stato è calcolato, non memorizzato, ma il registro delle attività conserva lo stato più recente di ogni entità e quando è cambiato l'ultima volta (`entity_last_state`, vedi [Il registro delle attività](/it/iot/logbook/)). Dopo un riavvio, un'entità il cui stato torna uguale **mantiene il suo `last_changed`**: una pompa in marcia da martedì dice ancora martedì. Gli stati unavailable e unknown che l'entità di un tag attraversa mentre il suo dispositivo si riconnette non contano come un cambiamento. Uno stato che è cambiato mentre il Gateway era fermo riceve un `last_changed` nuovo e una riga nel registro delle attività. Le entità numeriche (sensori, numeri, anelli, contatori) e i pulsanti non vengono tracciati, quindi i loro, come `last_updated` di ogni entità, ripartono dal riavvio.
+Lo stato è calcolato, non memorizzato, ma il registro delle attività conserva lo stato più recente di ogni entità e quando è cambiato l'ultima volta (`entity_last_state`, vedi [Registro delle attività](/it/iot/logbook/)). Dopo un riavvio, un'entità il cui stato torna uguale **mantiene il suo `last_changed`**: una pompa in marcia da martedì dice ancora martedì. Gli stati unavailable e unknown che l'entità di un tag attraversa mentre il suo dispositivo si riconnette non contano come un cambiamento. Uno stato che è cambiato mentre il Gateway era fermo riceve un `last_changed` nuovo e una riga nel registro delle attività. Le entità numeriche (sensori, numeri, anelli, contatori) e i pulsanti non vengono tracciati, quindi i loro, come `last_updated` di ogni entità, ripartono dal riavvio.
 
 ### Attributi
 
@@ -218,7 +218,7 @@ Un corpo `PUT` cambia solo i campi che nomina. I campi sconosciuti sono rifiutat
 
 `options` accetta `min`, `max` e `step` su un `number` (restringono ciò che offre una schermata; il write gate controlla comunque l'intervallo proprio del tag) e `max_length` e `pattern` su un `text`. Le opzioni di un composito sono sue (vedi ogni dominio più avanti), e un `PUT` che le cambia viene controllato contro i suoi tag esattamente come la creazione. `sensor`, `binary_sensor`, `switch` e `alarm` non ne accettano.
 
-Un'entità ha anche un posto nell'albero delle apparecchiature e un insieme di etichette: `equipment_id` (null per seguire il suo dispositivo), l'`area_id` di sola lettura con cui i client raggruppano, e `labels`. `PUT` accetta `equipment_id` e `labels` come ogni altro campo. Vedi [l'albero delle apparecchiature e le etichette](/it/iot/equipment/).
+Un'entità ha anche un posto nell'albero delle apparecchiature e un insieme di etichette: `equipment_id` (null per seguire il suo dispositivo), l'`area_id` di sola lettura con cui i client raggruppano, e `labels`. `PUT` accetta `equipment_id` e `labels` come ogni altro campo. Vedi [Albero dell'impianto](/it/iot/equipment/).
 
 ## Servizi
 
@@ -602,7 +602,7 @@ Gli helper sono la seconda: `input_boolean`, `input_number`, `input_select`, `in
 
 Gli script sono la terza: ogni script è un'entità `script`, `script.<id>`, accesa mentre è in corso un'esecuzione in qualunque processo e spenta quando non ce n'è nessuna. `turn_on` lo esegue con i dati del servizio come suoi campi, `turn_off` lo ferma, entrambi con `scripts.run`. Eliminare uno script rende orfana la sua entità, come eliminare una definizione di allarme. Vedi [Script di procedura](/it/iot/scripts/).
 
-Le ricette sono la quarta: ogni ricetta è un'entità `scene`, `scene.<id>`, il cui stato è quando ha scritto per l'ultima volta sull'impianto e i cui attributi dicono com'è andata la sua applicazione più recente. `turn_on` la applica, con `recipes.apply` e il permesso proprio della ricetta quando ne nomina uno. Eliminare una ricetta rende orfana la sua entità. Vedi [Ricette di prodotto](/it/iot/recipes/).
+Le ricette sono la quarta: ogni ricetta è un'entità `scene`, `scene.<id>`, il cui stato è quando ha scritto per l'ultima volta sull'impianto e i cui attributi dicono com'è andata la sua applicazione più recente. `turn_on` la applica, con `recipes.apply` e il permesso proprio della ricetta quando ne nomina uno. Eliminare una ricetta rende orfana la sua entità. Vedi [Ricette di setpoint](/it/iot/recipes/).
 
 Il sole è la quinta: `binary_sensor.sun_up`, `sensor.sun_elevation` e `sensor.sun_azimuth`, calcolati ogni secondo dalla latitudine e longitudine del sito, sulla macchina. Si leggono e non accettano servizi. Un sito senza posizione non li ha, e quelli rimasti da quando ce l'aveva risultano non disponibili e dicono quali variabili impostare. Vedi [il sole](/it/iot/sun/).
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Gli agenti dispongono di `list_entities`, `get_states` e `call_service`. `call_service` passa dallo stesso esecutore di servizi di `POST /api/services/...`, quindi la chiamata di un agente è controllata dall'interruttore MCP come `write_tag` e sottoposta ad audit contro l'entità con origine `mcp`. Vedi [MCP](/it/iot/mcp/#entità).
+Gli agenti dispongono di `list_entities`, `get_states` e `call_service`. `call_service` passa dallo stesso esecutore di servizi di `POST /api/services/...`, quindi la chiamata di un agente è controllata dall'interruttore MCP come `write_tag` e sottoposta ad audit contro l'entità con origine `mcp`. Vedi [Accesso per gli agenti](/it/iot/mcp/#entità).
 
 ### Automazioni
 
@@ -660,11 +660,11 @@ Il pannello ha lo stato e i suoi timestamp, i controlli, un'ora, sei ore o un gi
 
 **Nuova apparecchiatura** (amministratore) costruisce un composito: si sceglie il dominio, gli si dà un nome e si sceglie un tag per ogni ruolo. A ogni ruolo vengono offerti solo tag di un tipo adatto, e un ruolo di comando mostra i tag non armati come disabilitati invece di nasconderli. Ciò che è obbligatorio è segnato ma non imposto dal modulo: decide il registro, e il suo rifiuto viene mostrato come l'ha scritto.
 
-**Stabilimento** è l'albero delle apparecchiature e le etichette. Vedi [L'albero delle apparecchiature e le etichette](/it/iot/equipment/).
+**Stabilimento** è l'albero delle apparecchiature e le etichette. Vedi [Albero dell'impianto](/it/iot/equipment/).
 
 ## Backup e ripristino
 
-`entities` e `entity_bindings` sono nel backup, entity_id, personalizzazioni e tutto. Questo include i compositi, con ogni ruolo e ogni opzione, il che conta più per loro che per qualsiasi altra cosa: l'entità di un tag si potrebbe ricostruire dal suo tag, ma nulla può ricostruire un composito tranne il backup. Le entità di allarme tornano con le loro definizioni, e una definizione ripristinata senza entità ne riceve una alla prima sincronizzazione. Un backup fatto prima di questa versione non ha nessuna delle due tabelle; lo si ripristina, si avvia il Gateway, e la prima sincronizzazione del registro dà a ogni tag ripristinato la sua entità. Anche `entity_labels` è nel backup, e il ripristino di un backup precedente all'albero delle apparecchiature è trattato in [L'albero delle apparecchiature e le etichette](/it/iot/equipment/).
+`entities` e `entity_bindings` sono nel backup, entity_id, personalizzazioni e tutto. Questo include i compositi, con ogni ruolo e ogni opzione, il che conta più per loro che per qualsiasi altra cosa: l'entità di un tag si potrebbe ricostruire dal suo tag, ma nulla può ricostruire un composito tranne il backup. Le entità di allarme tornano con le loro definizioni, e una definizione ripristinata senza entità ne riceve una alla prima sincronizzazione. Un backup fatto prima di questa versione non ha nessuna delle due tabelle; lo si ripristina, si avvia il Gateway, e la prima sincronizzazione del registro dà a ogni tag ripristinato la sua entità. Anche `entity_labels` è nel backup, e il ripristino di un backup precedente all'albero delle apparecchiature è trattato in [Albero dell'impianto](/it/iot/equipment/).
 
 La migrazione 0007 aggiunge tre colonne a `write_audit`. Un backup fatto prima di essa si ripristina comunque: il ripristino carica un file con meno colonne della tabella di oggi nelle colonne iniziali e lascia che le nuove prendano i valori predefiniti, perché una migrazione che aggiunge una colonna la aggiunge sempre in coda. Un backup di una versione più recente viene ancora rifiutato. Vedi [Backup e ripristino](/it/iot/backup/).
 

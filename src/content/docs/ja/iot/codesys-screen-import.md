@@ -1,5 +1,5 @@
 ---
-title: "CODESYS の画面をインポート"
+title: "CODESYS 画面のインポート"
 description: "IDE から CODESYS のビジュアライゼーションをエクスポートし、PLC の変数に対する HotLoop の画面としてインポートします。配置できなかった要素は最初に一覧で示します。"
 ---
 

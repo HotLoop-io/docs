@@ -1,5 +1,5 @@
 ---
-title: "OPC UA-serveren"
+title: "OPC UA-server"
 description: "Publiser konfigurerte enheter og tags som et skrivebeskyttet OPC UA-adresserom, så SCADA-systemet du allerede eier ser alle tags uten ny driver."
 ---
 
@@ -123,7 +123,7 @@ Historian lagrer en måling når den går ut av dødbåndet, ikke ved hver avsp�
 
 Oppgavebehandleren i dashbordet leser CPU, minne, disk og sanntidsjitter fra selve maskinen: HotLoop publiserer dem som en enhet og serveren leverer historikken deres ([Historikk](#historikk)), så dashbordet leser aldri sin egen database for dem. Hva som er bygget, og hvordan det slås på:
 
-* **Enheten.** Med `HOTLOOP_BOX_HEALTH_NODE` satt (chartet setter den til navnet på Kubernetes-noden) lager HotLoop en enhet med nøyaktig det navnet som ID, med protokollen `boxhealth` ([Protokoller og drivere](/nb/iot/protocols/#boksens-helse)). Taggene er `cpu_util_pct`, `mem_util_pct`, `disk_util_pct` (maskinens egen disk), `data_util_pct` (volumet HotLoop holder dataene sine på) og, bare når `HOTLOOP_BOX_HEALTH_JITTER_FILE` peker på JSON-filen en sanntidsagent skriver, `rtos_jitter_core1_us`, `rtos_jitter_core2_us` og `rtos_jitter_core3_us`. OPC UA-node-ID-ene deres ligger i navneområdet `urn:hotloop:ua:gateway` med streng-identifikatoren `<device id>/<tag>`.
+* **Enheten.** Med `HOTLOOP_BOX_HEALTH_NODE` satt (chartet setter den til navnet på Kubernetes-noden) lager HotLoop en enhet med nøyaktig det navnet som ID, med protokollen `boxhealth` ([Innebygde drivere](/nb/iot/protocols/#boksens-helse)). Taggene er `cpu_util_pct`, `mem_util_pct`, `disk_util_pct` (maskinens egen disk), `data_util_pct` (volumet HotLoop holder dataene sine på) og, bare når `HOTLOOP_BOX_HEALTH_JITTER_FILE` peker på JSON-filen en sanntidsagent skriver, `rtos_jitter_core1_us`, `rtos_jitter_core2_us` og `rtos_jitter_core3_us`. OPC UA-node-ID-ene deres ligger i navneområdet `urn:hotloop:ua:gateway` med streng-identifikatoren `<device id>/<tag>`.
 * **Maskinens tall.** Chartet monterer vertens rot på `/host` og dens `/proc` på `/host/proc`, begge skrivebeskyttet, og setter nodenavnet, **som standard** (`opcuaServer.dashboard.boxHealth.enabled: true`), så oppgavebehandleren i dashbordet fungerer med en gang HotLoop er installert. Bare en statfs av `/host` og tellerne for CPU og minne leses, og ingen rettigheter legges til. En klynge som håndhever den begrensede Pod Security-profilen avviser en hostPath: der setter du `enabled: false` (ingen enhet, ingen monteringer) eller `hostMount: false` (enheten, men maskinens disk og CPU leser Bad og sier hva som må monteres). Enheten trenger ikke OPC UA-serveren.
 * **En pålogging som kan lese og ingenting annet.** Chartet lager brukeren `embernet-dashboard-read` med nøyaktig `tags.read` og `values.read` (en eksplisitt tillatelsesliste, aldri en rolle) ved første installasjon, og holder det genererte passordet i Secret `<release>-opcua-dashboard` (nøklene `username`, `password` og `password-hash`). En oppgradering roterer det aldri. En konto som finnes endres aldri av en omstart.
 * **Dashbordets sertifikat.** Dashbordet lager Secret `<release>-opcua-trust`, én nøkkel per sertifikat med navnet `<sha1 thumbprint>.crt`. Chartet monterer den, valgfritt, på `/etc/hotloop/opcua-trust`, og serveren holder disse filene i `trusted/` (`HOTLOOP_OPCUA_SERVER_TRUST_DIR`): ved oppstart og hvert 30. sekund legges en ny fil til, en endret skrives på nytt, og en som forsvinner fra Secret fjernes igjen. En fil en operatør har lagt i `trusted/` røres aldri, og vinner over en Secret-nøkkel med samme navn.
@@ -200,7 +200,7 @@ En klient kan logge inn med et sertifikat i stedet for et passord. Av som standa
 
 **Ikke applikasjonenes tillitsliste.** Et klientapplikasjonssertifikat i `<PKI_DIR>/trusted/` lar klienten åpne en sikker kanal; det er ikke en pålogging. Et brukersertifikat er et annet objekt: en persons, koblet til en bruker. Ett sertifikat kan tjene som begge på klientsiden, men serveren behandler dem som to handlinger.
 
-**HotLoops egen klient** logger inn på denne måten også: se `userCertificate` og `userPrivateKey` i [Protokoller og drivere](/nb/iot/protocols/#opc-ua).
+**HotLoops egen klient** logger inn på denne måten også: se `userCertificate` og `userPrivateKey` i [Innebygde drivere](/nb/iot/protocols/#opc-ua).
 
 Ikke bygget: en sertifiseringsinstans det stoles på for å gå god for klientsertifikater, og en navneregel som kobler dem til brukere. Registeret dekker et anlegg som kobler klientsertifikatene sine til én og én; en CA ville vært et tillegg til det, ikke en erstatning.
 
@@ -274,7 +274,7 @@ Det samme, som filer eller via REST-API-et:
 
 - **`Bad_SecurityChecksFailed` betyr to forskjellige ting.** Ignition viser samme status når HotLoop avviser Ignitions sertifikat (trinn 4; meldingen har ingen årsak) og når Ignition avviser HotLoops (trinn 5; meldingen sier *unable to find valid certification path*). Se først i HotLoops `rejected/`.
 - **En ny utrulling av HotLoop beholder sertifikatet.** Til og med 4.15.3 gjorde den ikke det: sertifikatet måtte dekke containerens vertsnavn, som endres hver gang containeren lages på nytt, så hver oppgradering laget et nytt sertifikat og Ignition avviste serveren til noen stolte på det igjen. Se [Serversertifikat](#serversertifikat). Sertifikatet endres fortsatt hvis PKI-volumet går tapt.
-- **En tekst-tag deklarert som numerisk leser `Bad_TypeMismatch`.** HotLoop publiserer en tag som typen den er deklarert som, og en `float`-tag som inneholder «RUNNING» kan ikke være en Double. Tags laget av Discover tags til og med 4.15.3 var alle deklarert som `float`; se [Protokoller og drivere](/nb/iot/protocols/#opc-ua). Deklarer dem som `string`.
+- **En tekst-tag deklarert som numerisk leser `Bad_TypeMismatch`.** HotLoop publiserer en tag som typen den er deklarert som, og en `float`-tag som inneholder «RUNNING» kan ikke være en Double. Tags laget av Discover tags til og med 4.15.3 var alle deklarert som `float`; se [Innebygde drivere](/nb/iot/protocols/#opc-ua). Deklarer dem som `string`.
 - **Skriving avvises, og Ignition gjør årsaken uklar.** HotLoop svarer `Bad_NotWritable`. Ignitions egen OPC UA-server, bedt om å skrive til samme tag, sender bare et generisk `Bad` (0x80000000) videre. Verdien til Ignition-taggen endres ikke.
 - **De utdaterte policyene fungerer bare når de er slått på.** Ignition tilbyr `Basic128Rsa15` og `Basic256`. Velg `Basic256Sha256` eller en av `Aes`-policyene i tilkoblingen.
 - **Prøveperioden.** En Ignition 8.3-gateway uten lisens kjører i to timer og slutter så å kjøre til prøveperioden nullstilles i Gatewayens nettgrensesnitt. Tags blir utdaterte når den går ut; det er Ignition, ikke tilkoblingen.

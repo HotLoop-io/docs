@@ -1,5 +1,5 @@
 ---
-title: "Importer en CODESYS-skjerm"
+title: "CODESYS-skjermimport"
 description: "Eksporter en CODESYS-visualisering fra IDE-en og importer den som en HotLoop-skjerm på PLS-ens variabler, med elementer som ikke kunne plasseres først."
 ---
 

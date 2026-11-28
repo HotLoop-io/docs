@@ -1,5 +1,5 @@
 ---
-title: "Contrapresión, a la vista"
+title: "Límites de cola"
 description: "Un techo en cada cola, una política para lo que ocurre en el techo y un gráfico de cada mensaje que no cupo, antes de que acabe en un cierre por memoria."
 ---
 

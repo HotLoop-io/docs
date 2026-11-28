@@ -1,5 +1,5 @@
 ---
-title: "HotLoop 集成"
+title: "引导式集成"
 description: "把 HotLoop 指向您知道地址的设备，查看实际内容，保留您想要的点。支持 SNMP、BACnet/IP 和 OPC UA，只读。"
 ---
 

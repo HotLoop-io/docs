@@ -3,7 +3,7 @@ title: "Gestion de parc"
 description: "Suivez chaque Edge Relay par ses naissances et morts Sparkplug, et envoyez rebirth, redémarrage ou fichier d'appareils sans aller jusqu'au boîtier."
 ---
 
-La gestion de parc, depuis 4.7.0, permet à la Gateway de suivre les edge relays enregistrés, de savoir s'ils sont vivants et, pour un opérateur autorisé, de demander à l'un d'eux un rebirth, un redémarrage ou l'adoption d'une configuration qui vient d'être envoyée. Désactivée par défaut (`HOTLOOP_FLEET_ENABLED`) : un déploiement sans edge relays n'a pas de broker vers lequel la pointer.
+La gestion de parc, depuis 4.7.0, permet à la Gateway de suivre les edge relays enregistrés, de savoir s'ils sont vivants et, pour un opérateur autorisé, de demander à l'un d'eux un rebirth, un redémarrage ou l'adoption d'une configuration qui vient d'être envoyée. Activez-la avec `HOTLOOP_FLEET_ENABLED` et pointez-la vers le broker sur lequel vos edge relays publient.
 
 ## Ce qu'il n'est pas
 

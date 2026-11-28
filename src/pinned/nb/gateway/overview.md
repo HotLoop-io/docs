@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Gateway i korte trekk"
-description: "En industriell gateway: tolv innebygde drivere, en historian som tar vare på kvaliteten, ISA-18.2-alarmer, MCP for agenter og én skriveport uten omveier."
+description: "En industriell gateway: atten innebygde drivere, en historian som tar vare på kvaliteten, ISA-18.2-alarmer, MCP for agenter og én skriveport uten omveier."
 sidebar:
   label: "Oversikt"
 ---
@@ -22,7 +22,7 @@ Grunnmuren, i {{hotloop}} og i alle utgivelser tilbake til 4.16.0:
 - [Installasjon](/nb/gateway/install/) er Helm fra det publiserte chartet eller Podman Quadlet på en boks, nøkkelen du må sikkerhetskopiere og de få verdiene du setter før et ekte anlegg ser det.
 - [Oppgradering](/nb/gateway/upgrading/) er framgangsmåten som beholder dataene dine, fra 4.17.0, 4.16.0 eller 4.3.1, og hver API-endring et skript kommer til å snuble i.
 - [Skriveporten](/nb/gateway/write-gate/) er hver kontroll mellom en forespørsel og en maskin, i den rekkefølgen koden kjører dem, og hva hver avvisning svarer.
-- [Protokoller](/nb/iot/protocols/) sier nøyaktig hvor langt hver driver er bevist, blant dem de to som ble kjørt på fysisk maskinvare 2026-11-17, S7comm og EtherNet/IP.
+- [Innebygde drivere](/nb/iot/protocols/) lister alle atten, og de åtte andre protokollene som kommer inn gjennom gateway-modus.
 - [Automasjoner](/nb/iot/automations/) dekker utløsere, vilkår og handlinger, og hvorfor en regel kompileres når du lagrer den og ikke når den utløses klokka 3 om natta.
 - [Model Context Protocol](/nb/iot/mcp/) er Gateway som MCP-server og -klient, og hvordan én Gateway leser alle lokasjoner.
 
@@ -62,7 +62,7 @@ Nytt i 4.17.0, og ikke i 4.16.0:
 
 HotLoop er én kodebase levert som fire produkter, alle utgitt sammen fra én tag: IoT, Edge, Gateway og Edge Relay. Gateway er toppen: alt i IoT og Edge, pluss flåtestyring, oppsummeringer på tvers av lokasjoner og planlagte rapporter. Funksjoner skiller produktene. Protokoller gjør aldri det: alle produkter snakker alle protokollene vi har, så ingen må kjøpe seg opp et nivå for å lese PLS-en på benken sin. [Produktlinjen](/nb/products/) viser hva hvert produkt har.
 
-Alle fire kan installeres i dag, alle i {{hotloop}}. Relayet har eget image og eget chart, omtrent 15 MB mot Gateways 37, uten database og uten grensesnitt. Flåtestyringen i Gateway sporer og styrer hvert registrerte relay, og den er bare API (`/api/fleet`): det finnes ikke noe Flåte-skjermbilde i grensesnittet.
+Alle fire kan installeres i dag, alle i {{hotloop}}. Relayet har eget image og eget chart, omtrent 15 MB mot Gateways 37, uten database og uten grensesnitt. Flåtestyringen i Gateway sporer og styrer hvert registrerte relay fra Flåte-skjermbildet, og alle kontrollene finnes også i API-et (`/api/fleet`).
 
 Bruker du det på et anlegg? [Bruke HotLoop i en bedrift](/nb/business/) forklarer lisensiering og hvordan du når oss.
 

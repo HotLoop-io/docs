@@ -3,7 +3,7 @@ title: "Flottenverwaltung"
 description: "Verfolgen Sie jedes Edge Relay über seine Sparkplug-Births und -Deaths und senden Sie Rebirth, Neustart oder eine neue Gerätedatei, ohne zur Box zu fahren."
 ---
 
-Die Flottenverwaltung, seit 4.7.0, lässt das Gateway registrierte Edge Relays verfolgen, zeigt, ob sie leben, und erlaubt einem berechtigten Bediener, eines zu einem Rebirth, einem Neustart oder zur Übernahme einer neu gesendeten Konfiguration aufzufordern. Standardmäßig aus (`HOTLOOP_FLEET_ENABLED`): Eine Installation ohne Edge Relays hat keinen Broker, auf den man sie richten könnte.
+Die Flottenverwaltung, seit 4.7.0, lässt das Gateway registrierte Edge Relays verfolgen, zeigt, ob sie leben, und erlaubt einem berechtigten Bediener, eines zu einem Rebirth, einem Neustart oder zur Übernahme einer neu gesendeten Konfiguration aufzufordern. Schalten Sie sie mit `HOTLOOP_FLEET_ENABLED` ein und richten Sie sie auf den Broker, auf dem Ihre Edge Relays veröffentlichen.
 
 ## Was es nicht ist
 

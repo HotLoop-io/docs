@@ -126,7 +126,7 @@ opcuaClient:
     size: 64Mi
 ```
 
-Un dispositivo che si connette a un server OPC UA protetto, o che accede con un nome utente e una password che il server richiede cifrati, conserva un certificato e un archivio di fiducia dei certificati server approvati (`HOTLOOP_OPCUA_CLIENT_PKI_DIR`, `/data/opcua-client-pki`). Attivalo prima di aggiungere un dispositivo simile: il filesystem radice è di sola lettura, quindi senza il volume il dispositivo segnala un errore che lo dice invece di connettersi con certificati che andrebbero persi al riavvio successivo. È disattivato per impostazione predefinita perché aggiunge un PersistentVolumeClaim a un'installazione esistente, che resta in Pending su un cluster senza StorageClass predefinita. I dispositivi anonimi su un canale non protetto non lo usano. Approvare il certificato di un server, e tutto il resto su questi dispositivi, è in [Protocolli e driver](/it/iot/protocols/#opc-ua-sicurezza-e-credenziali).
+Un dispositivo che si connette a un server OPC UA protetto, o che accede con un nome utente e una password che il server richiede cifrati, conserva un certificato e un archivio di fiducia dei certificati server approvati (`HOTLOOP_OPCUA_CLIENT_PKI_DIR`, `/data/opcua-client-pki`). Attivalo prima di aggiungere un dispositivo simile: il filesystem radice è di sola lettura, quindi senza il volume il dispositivo segnala un errore che lo dice invece di connettersi con certificati che andrebbero persi al riavvio successivo. È disattivato per impostazione predefinita perché aggiunge un PersistentVolumeClaim a un'installazione esistente, che resta in Pending su un cluster senza StorageClass predefinita. I dispositivi anonimi su un canale non protetto non lo usano. Approvare il certificato di un server, e tutto il resto su questi dispositivi, è in [Driver nativi](/it/iot/protocols/#opc-ua-sicurezza-e-credenziali).
 
 ### Rete
 
@@ -185,7 +185,7 @@ nodeSelector:
 
 ### Pubblicare a monte con Sparkplug
 
-Un Gateway edge può anche pubblicare tutto ciò che legge verso uno centrale, come nodo edge Sparkplug B. Vedi [Pubblicazione edge e store-and-forward](/it/edge/edge-publish/) per cosa pubblica e come si comporta la coda di inoltro; questo è il lato del chart.
+Un Gateway edge può anche pubblicare tutto ciò che legge verso uno centrale, come nodo edge Sparkplug B. Vedi [Pubblicazione Sparkplug e store-and-forward](/it/edge/edge-publish/) per cosa pubblica e come si comporta la coda di inoltro; questo è il lato del chart.
 
 ```yaml
 edgePublish:

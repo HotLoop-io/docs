@@ -1,5 +1,5 @@
 ---
-title: "MCP für Agenten"
+title: "Agentenzugriff"
 description: "Ein Agent liest die ganze Anlage und fasst nur an, was Sie scharf geschaltet haben, durch das Schreib-Gate, mit Begründung jedes Schreibvorgangs im Protokoll."
 ---
 
@@ -69,7 +69,7 @@ Im stdio-Modus geht die gesamte Protokollierung nach stderr. Alles, was auf stdo
 
 ## Tools
 
-Einhunderteinundsiebzig: siebenundzwanzig, die die Anlage lesen und befehlen, neunundsechzig, die ihre Konfiguration ändern ([unten](#konfiguration-ändern)), dreiunddreißig Lesevorgänge und Probeläufe, die dazugehören ([unten](#lesevorgänge-und-probeläufe)), und zweiundvierzig für die Administration ([unten](#administration)).
+Mehr als einhundertsiebzig: siebenundzwanzig, die die Anlage lesen und befehlen, neunundsechzig, die ihre Konfiguration ändern ([unten](#konfiguration-ändern)), dreiunddreißig Lesevorgänge und Probeläufe, die dazugehören ([unten](#lesevorgänge-und-probeläufe)), und zweiundvierzig für die Administration ([unten](#administration)).
 
 | Werkzeug | Tut |
 |---|---|
@@ -127,7 +127,7 @@ Es läuft über `entity.Services`, denselben Ausführer, den `POST /api/services
 
 ### Das Logbuch
 
-`get_logbook` ist die Zeitleiste, die `GET /api/logbook` liefert (siehe [Das Logbuch](/de/iot/logbook/)): Zustandsänderungen, Schreibvorgänge, Alarmübergänge, Automatisierungsläufe und Konfigurationsänderungen, neueste zuerst. Es lässt sich einschränken nach `entity`, nach `equipment` (ID, Name oder Pfad, und alles darunter; ein Name, der auf zwei Knoten passt, ist ein Fehler, der beide aufführt), nach `actor` (ein Teil davon: `mcp:` findet alles, was ein Agent getan hat), nach `kinds` und nach `minutes` zurück (Standard ein Tag). Eine Seite mit mehr danach endet mit der Angabe, was für die nächste als `before` zu übergeben ist. Für „was geschah, bevor das schiefging“ ist es das bessere `recent_events`: die eigenen Zustandsänderungen der Ausrüstung sind darin, und die Zeilen des Schreib-Gates sind nicht doppelt darin.
+`get_logbook` ist die Zeitleiste, die `GET /api/logbook` liefert (siehe [Logbuch](/de/iot/logbook/)): Zustandsänderungen, Schreibvorgänge, Alarmübergänge, Automatisierungsläufe und Konfigurationsänderungen, neueste zuerst. Es lässt sich einschränken nach `entity`, nach `equipment` (ID, Name oder Pfad, und alles darunter; ein Name, der auf zwei Knoten passt, ist ein Fehler, der beide aufführt), nach `actor` (ein Teil davon: `mcp:` findet alles, was ein Agent getan hat), nach `kinds` und nach `minutes` zurück (Standard ein Tag). Eine Seite mit mehr danach endet mit der Angabe, was für die nächste als `before` zu übergeben ist. Für „was geschah, bevor das schiefging“ ist es das bessere `recent_events`: die eigenen Zustandsänderungen der Ausrüstung sind darin, und die Zeilen des Schreib-Gates sind nicht doppelt darin.
 
 ### Skripte
 
@@ -140,7 +140,7 @@ Der Lauf gehört dem Skript, als `script:<id>`, mit der Quelle `mcp`, sodass jed
 
 ### Rezepte
 
-Ein Rezept ist ein Satz Sollwerte, die die Anlage gemeinsam anwendet, eine Produktsorte oder ein Umrüsten, damit ein Agent die eigenen Zahlen der Anlage lädt, statt sie einzeln zu schreiben. Siehe [Rezepte](/de/iot/recipes/). `list_recipes` zeigt die Ziele jedes Rezepts der Reihe nach und die Parameter, die es nimmt. `validate_recipe` fragt, ob eines jetzt angewendet würde, und nennt jeden Grund, aus dem nicht, ohne etwas zu schreiben. `apply_recipe` nimmt `recipeId`, `params`, ein optionales `version` und ein **erforderliches** `reason`.
+Ein Rezept ist ein Satz Sollwerte, die die Anlage gemeinsam anwendet, eine Produktsorte oder ein Umrüsten, damit ein Agent die eigenen Zahlen der Anlage lädt, statt sie einzeln zu schreiben. Siehe [Sollwert-Rezepte](/de/iot/recipes/). `list_recipes` zeigt die Ziele jedes Rezepts der Reihe nach und die Parameter, die es nimmt. `validate_recipe` fragt, ob eines jetzt angewendet würde, und nennt jeden Grund, aus dem nicht, ohne etwas zu schreiben. `apply_recipe` nimmt `recipeId`, `params`, ein optionales `version` und ein **erforderliches** `reason`.
 
 Es wird zuerst ganz geprüft und ganz abgelehnt, ohne etwas zu schreiben, wenn irgendein Wert abgelehnt würde; Werte außerhalb des Bereichs werden abgelehnt, nie angepasst. Dann gehen die Ziele der Reihe nach unter einer Aufruf-ID hinaus, das erste, das fehlschlägt, stoppt den Rest, und nichts wird rückgängig gemacht. Die Antwort sagt Ziel für Ziel, was hinausging und ob das Gerät den Wert zurückgelesen hat. Die Schreibvorgänge sind die des Agenten, mit der Quelle `mcp`, das Gate gilt also für jeden; bei abgeschaltetem Schreiben (`HOTLOOP_ALLOW_WRITES`) lehnt `apply_recipe` ab, bevor irgendetwas geprüft wird. Ein Rezept, das eine eigene Anwendungsberechtigung nennt, ist für die Personen, denen sie erteilt wurde, und ein Agent gehört nicht dazu.
 

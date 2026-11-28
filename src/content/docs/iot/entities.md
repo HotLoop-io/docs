@@ -244,7 +244,7 @@ the alarm engine's (see [Alarm entities](#alarm-entities)).
 
 State is computed, not stored, but the logbook keeps every entity's newest
 state and when it last changed (`entity_last_state`, see
-[The logbook](/iot/logbook/)). After a restart, an entity whose state comes back
+[Logbook](/iot/logbook/)). After a restart, an entity whose state comes back
 the same **keeps its `last_changed`**: a pump running since Tuesday still says
 Tuesday. The unavailable and unknown a tag entity passes through while its
 device reconnects do not count as a change. A state that did change while the
@@ -370,7 +370,7 @@ take none.
 An entity also has a place on the equipment tree and a set of labels:
 `equipment_id` (null to follow its device), the read-only `area_id` clients
 group by, and `labels`. `PUT` takes `equipment_id` and `labels` like any
-other field. See [the equipment tree and labels](/iot/equipment/).
+other field. See [Plant tree](/iot/equipment/).
 
 ## Services
 
@@ -1000,7 +1000,7 @@ Recipes are the fourth: every recipe is a `scene` entity,
 `scene.<id>`, whose state is when it last wrote to the plant and whose
 attributes say how its newest application went. `turn_on` applies it, with
 `recipes.apply` and the recipe's own permission when it names one. Deleting a
-recipe orphans its entity. See [Recipes](/iot/recipes/).
+recipe orphans its entity. See [Setpoint recipes](/iot/recipes/).
 
 The sun is the fifth: `binary_sensor.sun_up`,
 `sensor.sun_elevation` and `sensor.sun_azimuth`, worked out every second from
@@ -1034,7 +1034,7 @@ reading, so a screen is populated before anything changes. The `values`,
 Agents get `list_entities`, `get_states` and `call_service`. `call_service`
 runs through the same service runner as `POST /api/services/...`, so an agent's
 call is gated by the MCP switch like `write_tag` and audited against the entity
-with source `mcp`. See [MCP](/iot/mcp/#entities).
+with source `mcp`. See [Agent access](/iot/mcp/#entities).
 
 ### Automations
 
@@ -1128,7 +1128,7 @@ of hiding them. What is required is marked but not enforced by the form: the
 registry decides, and its refusal is shown as it wrote it.
 
 **Plant** is the equipment tree and the labels. See
-[The equipment tree and labels](/iot/equipment/).
+[Plant tree](/iot/equipment/).
 
 ## Backup and restore
 
@@ -1141,7 +1141,7 @@ restored definition with no entity gets one on the first sync. A backup taken be
 neither table; restore it, start the Gateway, and the registry's first sync
 gives every restored tag its entity. `entity_labels` is in the backup too, and
 restoring a backup from before the equipment tree is covered in
-[The equipment tree and labels](/iot/equipment/).
+[Plant tree](/iot/equipment/).
 
 Migration 0007 adds three columns to `write_audit`. A backup taken before it
 still restores: restore loads a file with fewer columns than today's table into

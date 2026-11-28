@@ -78,7 +78,7 @@ Esto toca un driver que las plantas ejecutan, así que con claridad: el driver O
 - **Todavía no.** La seguridad de mensajes (mensajes firmados o cifrados) se rechaza por su nombre, igual que los mensajes fragmentados, el descubrimiento, los eventos y los campos de estructura. Las tramas delta se leen pero no se envían.
 - **Arrays.** Un campo que es un array se lee en mensajes Variant y DataValue, y en RawData cuando el DataSet del dispositivo dice cómo está dispuesto (`"Float[250]"` para un array con su recuento, `"Float*250"` para 250 campos separados). Un tag nombra un elemento, `1000/3[17]`, y Browse los lista.
 - **Dónde escucha.** El grupo, el puerto y la tarjeta de red son del propio dispositivo. Funcionan un grupo multicast en una tarjeta con nombre y un puerto unicast en esta máquina.
-- [Protocolos y drivers](/es/iot/protocols/#opc-ua-pubsub-uadp) tiene la configuración y los límites.
+- [Controladores nativos](/es/iot/protocols/#opc-ua-pubsub-uadp) tiene la configuración y los límites.
 
 ### Imágenes y un segundo conjunto de pantallas
 

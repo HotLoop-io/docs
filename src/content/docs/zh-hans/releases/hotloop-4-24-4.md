@@ -10,7 +10,7 @@ sidebar:
 ## 变更内容
 
 - **HotLoop Glass。** 菜单里的 Dashboards 条目现在是 Glass，连同它的新建、设置、导出和导入按钮、空状态和帮助文字。周围的文字用平实的语言翻译成西班牙语、法语、意大利语、德语、挪威语、保加利亚语、希腊语、韩语、日语、越南语、印地语、中文和阿拉伯语。手机上安装的应用在报警旁边提供一个 Glass 快捷方式。参见 [HotLoop Glass](/zh-hans/iot/dashboards/)，它保留原名，所以每个链接都照常有效。
-- **消息也写作 Glass。** 说明谁搭建、保存、导入或删除了画面的 Logbook 行、写入按钮留在审计记录里的原因（`Glass screen <id> / <card>`）、保存或导入返回的错误，以及搭建、修改、导出和导入画面的 MCP 工具的描述，都使用新名字。参见 [MCP](/zh-hans/iot/mcp/) 和[画面文件](/zh-hans/iot/screen-file/)。
+- **消息也写作 Glass。** 说明谁搭建、保存、导入或删除了画面的 Logbook 行、写入按钮留在审计记录里的原因（`Glass screen <id> / <card>`）、保存或导入返回的错误，以及搭建、修改、导出和导入画面的 MCP 工具的描述，都使用新名字。参见 [代理访问](/zh-hans/iot/mcp/) 和[画面文件](/zh-hans/iot/screen-file/)。
 
 ## 迁移
 

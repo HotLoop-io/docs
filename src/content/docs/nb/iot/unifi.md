@@ -208,11 +208,11 @@ Et uttak kan være en maskin, så ingenting her slår om et uttak med mindre en 
 
 ## UniFi Protect
 
-En egen enhet, protokoll `unifi-protect`, fordi Protect har sitt eget API og sin egen nøkkel. Se [Protokoller og drivere](/nb/iot/protocols/#unifi-protect) for taggene, hendelsesstrømmen og skrivingene. Integration API er den konsollen dokumenterer (`/proxy/protect/integration/v1`, nøkkelen i `X-API-KEY`-headeren), og nøkkelen lages på konsollens Integrations-side; den kan tilbakekalles alene, noe som ikke berører Network-påloggingen. Sertifikatet festes som for Network-enheten. Kamerabevegelse trenger hendelses-websocketen: mens den er nede, leses kameraets bevegelse som dårlig og `site.events_live` leser 0. Sensorenes egen tilstand ligger i REST-posten og forblir god.
+En egen enhet, protokoll `unifi-protect`, fordi Protect har sitt eget API og sin egen nøkkel. Se [Innebygde drivere](/nb/iot/protocols/#unifi-protect) for taggene, hendelsesstrømmen og skrivingene. Integration API er den konsollen dokumenterer (`/proxy/protect/integration/v1`, nøkkelen i `X-API-KEY`-headeren), og nøkkelen lages på konsollens Integrations-side; den kan tilbakekalles alene, noe som ikke berører Network-påloggingen. Sertifikatet festes som for Network-enheten. Kamerabevegelse trenger hendelses-websocketen: mens den er nede, leses kameraets bevegelse som dårlig og `site.events_live` leser 0. Sensorenes egen tilstand ligger i REST-posten og forblir god.
 
 ## UniFi Access
 
-En egen enhet, protokoll `unifi-access`, med sitt API-token og port 12445. Se [Protokoller og drivere](/nb/iot/protocols/#unifi-access). Å låse opp er en skriving som alle andre: en person armerer `door.<id>.unlock`, og skriveporten og revisjonen gjelder, fra skjermen, en automasjon eller MCP likt.
+En egen enhet, protokoll `unifi-access`, med sitt API-token og port 12445. Se [Innebygde drivere](/nb/iot/protocols/#unifi-access). Å låse opp er en skriving som alle andre: en person armerer `door.<id>.unlock`, og skriveporten og revisjonen gjelder, fra skjermen, en automasjon eller MCP likt.
 
 ## Hva som er verifisert
 

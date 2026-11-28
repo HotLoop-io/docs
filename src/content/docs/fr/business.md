@@ -17,7 +17,7 @@ Plus que ce que l'on croit, et c'est voulu. Si une entreprise ou toute autre str
 
 ## Se mettre en place
 
-Le support et les licences sont gérés par EmberNet, Gold Licensee de HotLoop. Écrivez à [info@hotloop.ai](mailto:info@hotloop.ai). Dites-nous ce que vous voulez exécuter, sur combien de machines et où, et nous vous mettrons en règle avec la licence qui convient.
+EmberNet, Gold Licensee de HotLoop, empaquette HotLoop et prépare votre licence. Écrivez à [info@hotloop.ai](mailto:info@hotloop.ai). Dites-nous ce que vous voulez exécuter, sur combien de machines et où, et nous vous mettrons en règle avec la licence qui convient.
 
 ## Plateformes partenaires
 
@@ -25,7 +25,7 @@ HotLoop fonctionne sur des plateformes partenaires, et EmberNet en est une. La d
 
 ## Support
 
-Le logiciel est fourni tel quel, sans garantie. L'aide de la communauté se trouve sur [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions). Si votre usine a besoin de quelqu'un qui s'engage sur un déploiement, des SLA ou une garantie, cela vient de l'intégrateur de systèmes que vous engagez.
+Fireball est le partenaire commercial de HotLoop et assure le support, les SLA et les garanties. L'aide de la communauté se trouve sur [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions).
 
 ## Un doute ?
 

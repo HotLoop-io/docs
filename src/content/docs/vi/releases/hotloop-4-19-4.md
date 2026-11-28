@@ -78,7 +78,7 @@ HotLoop đọc và ghi một PLC CODESYS qua chính máy chủ OPC UA của runt
 - **Chưa có.** Bảo mật thông điệp (thông điệp có chữ ký hoặc mã hóa) bị từ chối đích danh, cũng như thông điệp phân mảnh, khám phá, sự kiện và trường cấu trúc. Khung delta được đọc nhưng không được gửi.
 - **Mảng.** Một trường là mảng được đọc trong thông điệp Variant và DataValue, và trong RawData khi DataSet của thiết bị cho biết nó được bố trí thế nào (`"Float[250]"` cho một mảng có số phần tử, `"Float*250"` cho 250 trường riêng). Một tag nêu tên một phần tử, `1000/3[17]`, và Browse liệt kê chúng.
 - **Nó lắng nghe ở đâu.** Nhóm, cổng và card mạng là của riêng thiết bị. Cả nhóm multicast trên một card có tên và một cổng unicast trên máy này đều hoạt động.
-- [Giao thức và driver](/vi/iot/protocols/#opc-ua-pubsub-uadp) có phần thiết lập và các giới hạn.
+- [Trình điều khiển gốc](/vi/iot/protocols/#opc-ua-pubsub-uadp) có phần thiết lập và các giới hạn.
 
 ### Image, và bộ màn hình thứ hai
 

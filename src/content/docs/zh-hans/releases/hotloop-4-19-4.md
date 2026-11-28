@@ -78,7 +78,7 @@ HotLoop 按 CODESYS 文档所述,通过运行时自己的 OPC UA 服务器读写
 - **尚未支持。** 消息安全(签名或加密的消息)会被点名拒绝,分块消息、发现、事件和结构字段也一样。delta 帧会被读取但不发送。
 - **数组。** 数组字段在 Variant 和 DataValue 消息中会被读取,在设备的 DataSet 说明了其布局时,RawData 中也会被读取(带个数的数组用 `"Float[250]"`,250 个独立字段用 `"Float*250"`)。tag 指向一个元素,如 `1000/3[17]`,Browse 会列出它们。
 - **它在哪里监听。** 组、端口和网卡都是设备自己的。具名网卡上的组播组和这台机器上的单播端口都可以使用。
-- 设置和限制见[协议与驱动](/zh-hans/iot/protocols/#opc-ua-pubsub-uadp)。
+- 设置和限制见[原生驱动](/zh-hans/iot/protocols/#opc-ua-pubsub-uadp)。
 
 ### 镜像,以及第二套画面
 

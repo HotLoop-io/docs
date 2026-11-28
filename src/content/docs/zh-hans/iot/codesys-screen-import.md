@@ -1,5 +1,5 @@
 ---
-title: "导入 CODESYS 画面"
+title: "CODESYS 画面导入"
 description: "从 IDE 导出 CODESYS 可视化，并将其作为基于 PLC 变量的 HotLoop 画面导入，无法放置的元素会首先列出。"
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "MCP for agenter"
+title: "Agenttilgang"
 description: "La en agent lese hele anlegget og bare røre det du har armert, gjennom skrive-porten, med oppgitt begrunnelse logget ved siden av hver skriving."
 ---
 
@@ -69,7 +69,7 @@ I stdio-modus går all logging til stderr. Alt som skrives til stdout ville øde
 
 ## Verktøy
 
-Ett hundre og sytti-ett: tjuesju som leser anlegget og kommanderer det, sekstini som endrer konfigurasjonen ([under](#endre-konfigurasjon)), trettitre lesinger og prøvekjøringer som hører til ([under](#lesinger-og-prøvekjøringer)) og førtito for administrasjon ([under](#administrasjon)).
+Mer enn hundre og sytti: tjuesju som leser anlegget og kommanderer det, sekstini som endrer konfigurasjonen ([under](#endre-konfigurasjon)), trettitre lesinger og prøvekjøringer som hører til ([under](#lesinger-og-prøvekjøringer)) og førtito for administrasjon ([under](#administrasjon)).
 
 | Verktøy | Gjør |
 |---|---|
@@ -127,7 +127,7 @@ Det går gjennom `entity.Services`, den samme kjøreren `POST /api/services/...`
 
 ### Loggboken
 
-`get_logbook` er tidslinjen `GET /api/logbook` serverer (se [Loggboken](/nb/iot/logbook/)): tilstandsendringer, skrivinger, alarmoverganger, automasjonskjøringer og konfigurasjonsendringer, nyeste først. Den snevres inn etter `entity`, etter `equipment` (id, navn eller sti, og alt under; et navn som matcher to noder er en feil som lister begge), etter `actor` (en del av den: `mcp:` finner alt noen agent gjorde), etter `kinds`, og etter `minutes` tilbake (standard et døgn). En side med mer etter seg ender med å si hva som skal sendes som `before` for neste. For «hva skjedde før dette gikk galt» er den den bedre `recent_events`: utstyrets egne tilstandsendringer er i den, og skriveportens linjer er ikke der to ganger.
+`get_logbook` er tidslinjen `GET /api/logbook` serverer (se [Loggbok](/nb/iot/logbook/)): tilstandsendringer, skrivinger, alarmoverganger, automasjonskjøringer og konfigurasjonsendringer, nyeste først. Den snevres inn etter `entity`, etter `equipment` (id, navn eller sti, og alt under; et navn som matcher to noder er en feil som lister begge), etter `actor` (en del av den: `mcp:` finner alt noen agent gjorde), etter `kinds`, og etter `minutes` tilbake (standard et døgn). En side med mer etter seg ender med å si hva som skal sendes som `before` for neste. For «hva skjedde før dette gikk galt» er den den bedre `recent_events`: utstyrets egne tilstandsendringer er i den, og skriveportens linjer er ikke der to ganger.
 
 ### Skript
 
@@ -140,7 +140,7 @@ Kjøringen er skriptets, som `script:<id>`, med kilden `mcp`, så hver skriving 
 
 ### Oppskrifter
 
-En oppskrift er et sett settpunkter anlegget anvender sammen, en produktkvalitet eller en omstilling, så en agent laster anleggets egne tall i stedet for å skrive dem ett om gangen. Se [Oppskrifter](/nb/iot/recipes/). `list_recipes` viser hver enkelts mål i rekkefølge og parameterne den tar. `validate_recipe` spør om en ville blitt anvendt nå og gir alle grunner til at den ikke ville, uten å skrive noe. `apply_recipe` tar `recipeId`, `params`, en valgfri `version` og en **påkrevd** `reason`.
+En oppskrift er et sett settpunkter anlegget anvender sammen, en produktkvalitet eller en omstilling, så en agent laster anleggets egne tall i stedet for å skrive dem ett om gangen. Se [Settpunktoppskrifter](/nb/iot/recipes/). `list_recipes` viser hver enkelts mål i rekkefølge og parameterne den tar. `validate_recipe` spør om en ville blitt anvendt nå og gir alle grunner til at den ikke ville, uten å skrive noe. `apply_recipe` tar `recipeId`, `params`, en valgfri `version` og en **påkrevd** `reason`.
 
 Den sjekkes først i sin helhet og avvises i sin helhet, uten at noe skrives, hvis noen verdi ville blitt avvist; verdier utenfor området avvises, aldri justeres. Så går målene ut i rekkefølge under én kall-id, det første som feiler stopper resten, og ingenting angres. Svaret sier, mål for mål, hva som gikk ut og om enheten leste verdien tilbake. Skrivingene er agentens, med kilden `mcp`, så porten gjelder for hver; med skriving slått av (`HOTLOOP_ALLOW_WRITES`) avviser `apply_recipe` før noe sjekkes. En oppskrift som nevner sin egen anvendelsestillatelse er for personene som har fått den, og en agent er ikke en av dem.
 

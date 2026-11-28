@@ -1,5 +1,5 @@
 ---
-title: "Ihre Node-RED-Flows übernehmen"
+title: "Flow-Import"
 description: "Importieren Sie eine flows.json aus Node-RED unverändert, sehen Sie, worauf jeder Knoten abgebildet wird und was Flow nicht ausführt und warum."
 ---
 

@@ -78,7 +78,7 @@ Das berührt einen Treiber, den Anlagen betreiben, also klar gesagt: Der OPC-UA-
 - **Noch nicht.** Nachrichtensicherheit (signierte oder verschlüsselte Nachrichten) wird namentlich abgelehnt, ebenso wie segmentierte Nachrichten, Discovery, Ereignisse und Strukturfelder. Delta-Frames werden gelesen, aber nicht gesendet.
 - **Arrays.** Ein Feld, das ein Array ist, wird in Variant- und DataValue-Nachrichten gelesen, und in RawData, wenn das DataSet des Geräts sagt, wie es angelegt ist (`"Float[250]"` für ein Array mit seiner Anzahl, `"Float*250"` für 250 einzelne Felder). Ein Tag nennt ein Element, `1000/3[17]`, und Browse listet sie auf.
 - **Wo es hört.** Gruppe, Port und Netzwerkkarte gehören dem Gerät. Eine Multicast-Gruppe auf einer benannten Karte und ein Unicast-Port auf dieser Maschine funktionieren beide.
-- [Protokolle und Treiber](/de/iot/protocols/#opc-ua-pubsub-uadp) hat die Einrichtung und die Grenzen.
+- [Native Treiber](/de/iot/protocols/#opc-ua-pubsub-uadp) hat die Einrichtung und die Grenzen.
 
 ### Images und ein zweiter Satz Bildschirme
 

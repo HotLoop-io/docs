@@ -1,5 +1,5 @@
 ---
-title: "Sporing og avspilling"
+title: "Meldingssporing"
 description: "Klikk på en feilsøkingsmelding og se hvor den gikk, spill den av i et utkast, gjør et spor om til en test og send spans til OpenTelemetry."
 ---
 

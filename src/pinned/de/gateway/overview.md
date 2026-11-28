@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Gateway im Überblick"
-description: "Ein Industrie-Gateway: zwölf native Treiber, ein Historian mit Qualität, ISA-18.2-Alarme, MCP für Agenten und ein Schreib-Gate, an dem keiner vorbeikommt."
+description: "Ein Industrie-Gateway: achtzehn native Treiber, ein Historian mit Qualität, ISA-18.2-Alarme, MCP für Agenten und ein Schreib-Gate, an dem keiner vorbeikommt."
 sidebar:
   label: "Übersicht"
 ---
@@ -22,7 +22,7 @@ Das Fundament, in {{hotloop}} und in jedem Release bis zurück zu 4.16.0:
 - [Installation](/de/gateway/install/) ist Helm aus dem veröffentlichten Chart oder Podman Quadlet auf einer Box, der zu sichernde Schlüssel und die wenigen Werte, die Sie setzen, bevor ein echtes Werk es sieht.
 - [Upgrade](/de/gateway/upgrading/) ist das Verfahren, das Ihre Daten behält, ab 4.17.0, 4.16.0 oder 4.3.1, und jede API-Änderung, über die ein Skript stolpern wird.
 - [Das Schreib-Gate](/de/gateway/write-gate/) ist jede Prüfung zwischen einer Anfrage und einer Maschine, in der Reihenfolge, in der der Code sie ausführt, und was jede Ablehnung antwortet.
-- [Protokolle](/de/iot/protocols/) sagt genau, wie weit jeder Treiber erprobt ist, auch die beiden, die am 2026-11-17 auf echter Hardware liefen, S7comm und EtherNet/IP.
+- [Native Treiber](/de/iot/protocols/) listet alle achtzehn auf, dazu die acht weiteren Protokolle, die über den Gateway-Modus hereinkommen.
 - [Automatisierungen](/de/iot/automations/) behandelt Auslöser, Bedingungen und Aktionen und warum eine Regel beim Speichern kompiliert wird und nicht erst, wenn sie um 3 Uhr nachts auslöst.
 - [Model Context Protocol](/de/iot/mcp/) ist das Gateway als MCP-Server und -Client, und wie ein Gateway alle Standorte liest.
 
@@ -62,7 +62,7 @@ Neu in 4.17.0 gegenüber 4.16.0:
 
 HotLoop ist eine Codebasis, die als vier Produkte ausgeliefert wird, alle gemeinsam aus einem Tag veröffentlicht: IoT, Edge, das Gateway und das Edge Relay. Das Gateway ist die Spitze: alles aus IoT und Edge, dazu Flottenverwaltung, standortübergreifende Zusammenfassungen und geplante Berichte. Funktionen trennen die Produkte. Protokolle nie: Jedes Produkt spricht jedes Protokoll, das wir haben, damit niemand eine Stufe höher kaufen muss, um die SPS auf dem eigenen Prüfstand zu lesen. [Die Produktreihe](/de/products/) zeigt, was jedes mitbringt.
 
-Alle vier sind heute installierbar, alle in {{hotloop}}. Das Relay hat ein eigenes Image und ein eigenes Chart, etwa 15 MB gegenüber 37 beim Gateway, ohne Datenbank und ohne Oberfläche. Die Flottenverwaltung des Gateways verfolgt und steuert jedes registrierte Relay und ist nur über die API erreichbar (`/api/fleet`): In der Oberfläche gibt es keinen Flotten-Bildschirm.
+Alle vier sind heute installierbar, alle in {{hotloop}}. Das Relay hat ein eigenes Image und ein eigenes Chart, etwa 15 MB gegenüber 37 beim Gateway, ohne Datenbank und ohne Oberfläche. Die Flottenverwaltung des Gateways verfolgt und steuert jedes registrierte Relay über den Flotten-Bildschirm, und jede Steuerung gibt es auch über die API (`/api/fleet`).
 
 Im Einsatz in einem Werk? [HotLoop im Unternehmen nutzen](/de/business/) behandelt die Lizenzierung und wie Sie uns erreichen.
 

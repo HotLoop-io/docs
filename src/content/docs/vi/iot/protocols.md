@@ -1,31 +1,38 @@
 ---
-title: "Giao thức và trình điều khiển"
-description: "OPC UA, Modbus, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect và HTTP, cùng mức độ mỗi trình điều khiển đã được kiểm chứng trên thiết bị thật."
+title: "Trình điều khiển gốc"
+description: "Mười tám trình điều khiển gốc trong một chương trình: OPC UA, Modbus, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP và hơn nữa."
 ---
 
 Tài liệu này nói chính xác gateway nói được những gì, mỗi trình điều khiển đã được kiểm chứng đến đâu và phải làm gì với mọi thứ còn lại. Đây là tài liệu nên đọc đầu tiên, và là tài liệu đáng tin khi có điều gì mâu thuẫn với nó.
 
 Danh sách giao thức gốc được lấy từ các trình điều khiển được biên dịch vào tệp nhị phân. `/api/protocols`, màn hình Giao thức và công cụ MCP `describe_protocol` đều đọc cùng một sổ đăng ký, nên danh mục không thể quảng cáo một giao thức mà tệp nhị phân không có.
 
-## Trạng thái kiểm chứng
+## Trình điều khiển gốc
 
-Mọi giao thức HotLoop nói ở dạng gốc đều đã lấy giá trị thật từ máy chủ hoặc thiết bị thật, và đã chạy trên máy vật lý (2026-11-17). Ở nơi có một triển khai độc lập, HotLoop đã được chạy với nó theo cả hai chiều.
+HotLoop nói mười tám giao thức gốc, biên dịch vào một chương trình, nên bạn không cài plugin nào và không mua gói trình điều khiển nào. Mỗi giao thức đã chuyển giá trị thật từ máy chủ hoặc thiết bị thật, và các trình điều khiển cốt lõi đã chạy trên phần cứng thật (2026-11-17).
 
-| Giao thức | Gốc | Trạng thái |
-|---|---|---|
-| Modbus TCP/RTU | có | **đã kiểm chứng trên thiết bị thật** |
-| OPC UA | có | **đã kiểm chứng trên thiết bị thật**, gồm Ignition 8.3.9 theo cả hai chiều với tên người dùng và mật khẩu qua kênh được bảo mật |
-| MQTT / Sparkplug B | có | **đã kiểm chứng trên thiết bị thật** |
-| MTConnect | có | **đã kiểm chứng trên thiết bị thật** |
-| HTTP / REST | có | **đã kiểm chứng trên thiết bị thật** |
-| S7comm | có | **đã kiểm chứng trên thiết bị thật** (máy vật lý, 2026-11-17) |
-| EtherNet/IP | có | **đã kiểm chứng trên thiết bị thật** (máy vật lý, 2026-11-17) |
-| UniFi Network | có | **đã kiểm chứng trên thiết bị thật**, chỉ đọc, trên bộ điều khiển và switch thật, gồm cả WAN và failover |
-| SNMP | có | **đã kiểm chứng trên thiết bị thật**, chỉ đọc, qua v1, v2c và v3 ở mọi mức bảo mật |
-| CODESYS | có | **đã kiểm chứng trên thiết bị thật**, đọc và ghi, gồm một chương trình hơn 100.000 biến được đọc trong 2,4 giây |
-| BACnet/IP | có | **đã kiểm chứng trên thiết bị thật**, chỉ đọc |
-| OPC UA PubSub (UADP) | có | **đã kiểm chứng trên thiết bị thật**, cả hai chiều |
-| Kafka API (đầu ra) | có | **đã kiểm chứng trên thiết bị thật** với Apache Kafka và Redpanda, có TLS và đăng nhập SASL |
+| Trình điều khiển gốc |
+|---|
+| OPC UA |
+| Modbus TCP/RTU |
+| MQTT và Sparkplug B |
+| EtherNet/IP |
+| S7comm |
+| MTConnect |
+| HTTP và REST |
+| UniFi Network |
+| SNMP |
+| BACnet/IP |
+| CODESYS |
+| OPC UA PubSub |
+| Shelly |
+| Firmata |
+| ONVIF |
+| UniFi Protect |
+| UniFi Access |
+| Box health |
+
+Kafka đi ra dưới dạng luồng sự kiện, và tám giao thức khác (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen và FANUC FOCAS) đi vào qua chế độ gateway.
 
 Mỗi nhà cung cấp có mặc định riêng: máy chủ OPC UA đưa ra chứng chỉ và chính sách token nào, bộ điều khiển BACnet đưa gì vào danh sách đối tượng, thiết bị SNMP phục vụ những MIB nào, PLC đánh số dữ liệu ra sao. Một thiết bị mới ở một nhà máy mới vẫn là công việc nghiệm thu, nên hãy so một giá trị đã biết trên probe của tích hợp với màn hình của chính thiết bị trước khi tin vào một màn hình.
 
@@ -316,7 +323,7 @@ Cấu hình: các tùy chọn OPC UA, và `device` (tên của PLC, chỉ khi ru
 
 **Ghi.** Một tag chỉ đọc cho đến khi ai đó đánh dấu nó ghi được, như với mọi thiết bị, và không thứ gì một bước thiết lập tạo ra là ghi được. Sau đó cổng ghi giống như với OPC UA, với phần của PLC đứng trước: một lần ghi vào symbol được xuất ở dạng chỉ đọc, hoặc vào symbol mà người dùng không được phép ghi, bị từ chối bằng lời của PLC và không bao giờ được gửi.
 
-**Thiết lập từ luồng tích hợp** (`codesys`): địa chỉ của runtime, các câu hỏi bảo mật OPC UA, và tùy chọn một màn hình Glass đầu tiên gồm các điểm được giữ lại (màn hình mà WebVisu lẽ ra là; xem [Tích hợp](/vi/iot/integrations/#codesys)). Đã kiểm chứng với một runtime 4.22.0.0 trong container; xem bảng trạng thái về những gì điều đó không bao gồm.
+**Thiết lập từ luồng tích hợp** (`codesys`): địa chỉ của runtime, các câu hỏi bảo mật OPC UA, và tùy chọn một màn hình Glass đầu tiên gồm các điểm được giữ lại (màn hình mà WebVisu lẽ ra là; xem [Tích hợp có hướng dẫn](/vi/iot/integrations/#codesys)). Đã kiểm chứng với một runtime 4.22.0.0 trong container; xem bảng trạng thái về những gì điều đó không bao gồm.
 
 ### Modbus TCP/RTU
 
@@ -505,7 +512,7 @@ Tùy chọn thiết bị (`config`):
 
 `Browse` đi qua các cây con mà HotLoop có thể nêu tên và đặt tên cho mỗi đối tượng: tên của MIB, như `sysName`, `ifOperStatus.2`, `ifHCInOctets.2`, `laLoad.1`, hoặc OID dưới dạng `oid.1.3.6.1...` cho cái nó không biết. Các tên, cùng OID, kiểu và đơn vị đằng sau chúng, đến từ các MIB định nghĩa chúng: SNMPv2-MIB (RFC 3418), IF-MIB (RFC 2863), HOST-RESOURCES-MIB (RFC 2790) và UCD-SNMP-MIB cùng NET-SNMP-EXTEND-MIB của một agent SNMP. Mọi thứ khác agent có vẫn đọc được; hãy thêm nó thành tag theo OID.
 
-Tích hợp (xem [Tích hợp](/vi/iot/integrations/#snmp)) hỏi thay bạn.
+Tích hợp (xem [Tích hợp có hướng dẫn](/vi/iot/integrations/#snmp)) hỏi thay bạn.
 
 ### BACnet/IP
 
@@ -546,7 +553,7 @@ Tùy chọn thiết bị (`config`):
 
 **Định tuyến chưa được xây dựng.** HotLoop nói chuyện với một thiết bị mà nó có thể gửi một datagram UDP tới. Một bộ điều khiển trên một trunk MS/TP phía sau một router BACnet, hoặc trên một mạng BACnet khác, không truy cập được, và một thiết bị chỉ BBMD mới tới được (foreign device registration) cũng vậy. Hãy địa chỉ hóa phía BACnet/IP của chính router, hoặc đặt một gateway phía trước: xem [chế độ gateway](#mọi-thứ-còn-lại-chế-độ-gateway).
 
-`Browse` đọc đối tượng riêng của thiết bị (tên, nhà cung cấp, model và firmware), danh sách đối tượng của nó, và mọi đối tượng HotLoop đọc: tên, mô tả, đơn vị, present value và status flag, cùng văn bản trạng thái của một đối tượng multi-state. Một tag được đặt tên theo tên riêng của đối tượng, kèm địa chỉ khi hai đối tượng trùng tên. Đơn vị trở thành một nhãn và, khi chúng có nghĩa như vậy, một lớp thực thể: độ Celsius là `°C` và `temperature`, phần trăm độ ẩm tương đối là `%` và `humidity`, kilowatt giờ là `kWh` và `energy`. Một đơn vị mà HotLoop không có nhãn được để không nhãn và nêu trong mô tả bằng số của nó. Các số và tên của những đơn vị đó được giữ theo một thiết bị thật, thiết bị gửi số mà bảng của chính nó gán cho mỗi tên. Tích hợp (xem [Tích hợp](/vi/iot/integrations/#bacnetip)) hỏi thay bạn.
+`Browse` đọc đối tượng riêng của thiết bị (tên, nhà cung cấp, model và firmware), danh sách đối tượng của nó, và mọi đối tượng HotLoop đọc: tên, mô tả, đơn vị, present value và status flag, cùng văn bản trạng thái của một đối tượng multi-state. Một tag được đặt tên theo tên riêng của đối tượng, kèm địa chỉ khi hai đối tượng trùng tên. Đơn vị trở thành một nhãn và, khi chúng có nghĩa như vậy, một lớp thực thể: độ Celsius là `°C` và `temperature`, phần trăm độ ẩm tương đối là `%` và `humidity`, kilowatt giờ là `kWh` và `energy`. Một đơn vị mà HotLoop không có nhãn được để không nhãn và nêu trong mô tả bằng số của nó. Các số và tên của những đơn vị đó được giữ theo một thiết bị thật, thiết bị gửi số mà bảng của chính nó gán cho mỗi tên. Tích hợp (xem [Tích hợp có hướng dẫn](/vi/iot/integrations/#bacnetip)) hỏi thay bạn.
 
 ## Đi ra: Kafka API
 

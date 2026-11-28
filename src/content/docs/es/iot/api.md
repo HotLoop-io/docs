@@ -7,7 +7,7 @@ Todas las llamadas que atiende el Gateway por HTTP, lo que necesita cada una, lo
 
 Esta página se comprueba contra el código. Por eso la lista de rutas y de quién puede llamarlas no es una descripción de cómo era la API en otro momento. Las formas de las solicitudes y las respuestas de más abajo se tomaron de un Gateway en ejecución; las pruebas no las comprueban, así que si cambia un manejador, cambie también su sección aquí.
 
-El contexto de cada función está en su propia página: [Autenticación y usuarios](/es/iot/authentication/), [Entidades](/es/iot/entities/), [el árbol de equipos y las etiquetas](/es/iot/equipment/), [Automatizaciones](/es/iot/automations/), [Informes programados](/es/gateway/reports/), [Gestión de flota](/es/gateway/fleet/), [Notificaciones de alarmas](/es/iot/notifications/), [Copias de seguridad y restauración](/es/iot/backup/) y [MCP](/es/iot/mcp/). Esta página es la lista; aquellas explican el porqué.
+El contexto de cada función está en su propia página: [Autenticación y usuarios](/es/iot/authentication/), [Entidades](/es/iot/entities/), [Árbol de planta](/es/iot/equipment/), [Automatizaciones](/es/iot/automations/), [Informes programados](/es/gateway/reports/), [Gestión de flota](/es/gateway/fleet/), [Notificaciones de alarmas](/es/iot/notifications/), [Copias de seguridad y restauración](/es/iot/backup/) y [Acceso para agentes](/es/iot/mcp/). Esta página es la lista; aquellas explican el porqué.
 
 ## Convenciones
 
@@ -565,7 +565,7 @@ Quita el PIN o la credencial y cierra la sesión de la cuenta en todos los panel
 
 ### `GET /api/opcua/certificates`
 
-Todos los certificados X.509 asociados a un usuario para iniciar sesión en el servidor OPC UA (consulte [el servidor OPC UA](/es/edge/opc-ua-server/#certificados-de-usuario-x509)), del más reciente al más antiguo: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Cada uno tiene `thumbprint` (SHA-256 de la forma DER, en hexadecimal minúscula), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` y `revokedBy` una vez revocado, `lastUsed` una vez usado, y `state`: `active`, `revoked`, `expired` o `not yet valid`. Solo un certificado activo permite iniciar sesión. `serverAcceptsCertificates` indica si el servidor OPC UA está activo y tiene `HOTLOOP_OPCUA_SERVER_ALLOW_X509` definido; los certificados se conservan en ambos casos. Solo se guarda o se envía el certificado público.
+Todos los certificados X.509 asociados a un usuario para iniciar sesión en el servidor OPC UA (consulte [Servidor OPC UA](/es/edge/opc-ua-server/#certificados-de-usuario-x509)), del más reciente al más antiguo: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Cada uno tiene `thumbprint` (SHA-256 de la forma DER, en hexadecimal minúscula), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` y `revokedBy` una vez revocado, `lastUsed` una vez usado, y `state`: `active`, `revoked`, `expired` o `not yet valid`. Solo un certificado activo permite iniciar sesión. `serverAcceptsCertificates` indica si el servidor OPC UA está activo y tiene `HOTLOOP_OPCUA_SERVER_ALLOW_X509` definido; los certificados se conservan en ambos casos. Solo se guarda o se envía el certificado público.
 
 ### `GET /api/users/{username}/certificates`
 
@@ -645,7 +645,7 @@ Cualquier credencial en el `target` o el `lastError` de un servidor saliente se 
 
 ## Dispositivos
 
-Un dispositivo es una conexión por un protocolo. Lo que va en `config` y `address` depende del protocolo: consulte [Protocolos y controladores](/es/iot/protocols/).
+Un dispositivo es una conexión por un protocolo. Lo que va en `config` y `address` depende del protocolo: consulte [Controladores nativos](/es/iot/protocols/).
 
 ### `GET /api/devices`
 
@@ -676,7 +676,7 @@ Crea el dispositivo si el `id` es nuevo y lo reemplaza si no. No hay `PUT`.
 | `description` | string | |
 | `pollIntervalMs`, `timeoutMs` | int | 0 toma el valor por defecto del runtime. El intervalo de consulta tiene como mínimo `HOTLOOP_MIN_POLL_INTERVAL` |
 | `site`, `area`, `line` | string | Coloca el dispositivo en el árbol de equipos por nombre, creando los nodos que haga falta |
-| `equipmentId` | int | Lo coloca en un nodo del árbol en su lugar; `site`, `area` y `line` salen entonces del nodo. Consulte [el árbol de equipos y las etiquetas](/es/iot/equipment/) |
+| `equipmentId` | int | Lo coloca en un nodo del árbol en su lugar; `site`, `area` y `line` salen entonces del nodo. Consulte [Árbol de planta](/es/iot/equipment/) |
 | `config` | object | Las opciones propias del protocolo. Las credenciales siguen las [reglas de solo escritura](#los-secretos-son-de-solo-escritura) |
 
 Los campos de runtime (`state`, `lastPoll`, `tagCount` y demás) son de solo lectura; si los devuelve, se ignoran. Responde con el dispositivo guardado, censurado. `400` para un protocolo sin controlador, una validación fallida o una regla de credenciales; el runtime se recarga con él de inmediato.
@@ -820,7 +820,7 @@ Crea las alarmas habituales del sitio a partir de lo que tiene ahora la consola,
 
 ### `GET /api/unifi-protect/{id}/cameras/{camera}/snapshot`
 
-La imagen actual de una cámara Protect, un JPEG (`Content-Type: image/jpeg`, `Cache-Control: no-store`), que se obtiene de la consola cuando se pide; es la única ruta de UniFi que hace una petición por su cuenta. `{id}` es un dispositivo con el protocolo `unifi-protect` y `{camera}` el id que la consola da a la cámara (el `<id>` de su tag `cam.<id>.online`). `404` cuando el dispositivo no es un dispositivo Protect conectado, y `502` con el motivo de la consola cuando la cámara está sin conexión o la consola rechaza la clave. Vea [Protocolos y drivers](/es/iot/protocols/#unifi-protect).
+La imagen actual de una cámara Protect, un JPEG (`Content-Type: image/jpeg`, `Cache-Control: no-store`), que se obtiene de la consola cuando se pide; es la única ruta de UniFi que hace una petición por su cuenta. `{id}` es un dispositivo con el protocolo `unifi-protect` y `{camera}` el id que la consola da a la cámara (el `<id>` de su tag `cam.<id>.online`). `404` cuando el dispositivo no es un dispositivo Protect conectado, y `502` con el motivo de la consola cuando la cámara está sin conexión o la consola rechaza la clave. Vea [Controladores nativos](/es/iot/protocols/#unifi-protect).
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
@@ -976,7 +976,7 @@ Sondea ahora: una consulta mDNS y una búsqueda SSDP en cada interfaz cuya red f
 
 ## Integraciones
 
-El flujo de configuración para un tipo de dispositivo al que una persona apunta HotLoop: preguntar qué necesita la integración, mirar el dispositivo real con las respuestas y crear el dispositivo y sus tags a partir de lo encontrado. Consulte [Integraciones](/es/iot/integrations/).
+El flujo de configuración para un tipo de dispositivo al que una persona apunta HotLoop: preguntar qué necesita la integración, mirar el dispositivo real con las respuestas y crear el dispositivo y sus tags a partir de lo encontrado. Consulte [Integraciones guiadas](/es/iot/integrations/).
 
 **Nada de esto arma nada.** Todo tag que crea una configuración es de solo lectura. Armarlo es `POST /api/tags` como cualquier otro punto.
 
@@ -1084,7 +1084,7 @@ Crea el tag si `deviceId` y `name` son nuevos, y lo reemplaza si no.
 | `writable` | bool | **Arma el tag para escribir, desde todas las vías: interfaz, automatizaciones, entidades, MCP.** Si se omite, es `false` |
 | `hasRange`, `minValue`, `maxValue` | bool, number, number | Con `hasRange`, una escritura fuera del rango se rechaza (nunca se recorta) |
 | `scale`, `offset` | number | ingeniería = bruto x escala + desfase. Una escala de 0 vale 1 |
-| `noData` | list | Valores brutos que significan «sin medición», cada uno `{"raw", "reason"}`. `raw` es una cadena (`"0x8005"`, `"-32763"`) o un número suelto, y se devuelve como cadena. Una lectura cuyo valor bruto está en la lista tiene calidad mala con ese `reason`, y se comprueba antes de `scale` y `offset`. Hasta 32 códigos. Un código que no es un número entero, que está dos veces en la lista o que no puede ser del tipo del punto es `400`. Consulte [Protocolos y controladores](/es/iot/protocols/#valores-sin-datos) para saber qué escribir en cada tipo y el ejemplo de Yokogawa DX |
+| `noData` | list | Valores brutos que significan «sin medición», cada uno `{"raw", "reason"}`. `raw` es una cadena (`"0x8005"`, `"-32763"`) o un número suelto, y se devuelve como cadena. Una lectura cuyo valor bruto está en la lista tiene calidad mala con ese `reason`, y se comprueba antes de `scale` y `offset`. Hasta 32 códigos. Un código que no es un número entero, que está dos veces en la lista o que no puede ser del tipo del punto es `400`. Consulte [Controladores nativos](/es/iot/protocols/#valores-sin-datos) para saber qué escribir en cada tipo y el ejemplo de Yokogawa DX |
 | `deadband`, `deadbandPercent` | number | Los cambios menores que esto no se escriben en el historial |
 | `deviceClass` | string | La clase con la que empiezan las entidades del tag (`power`, `connectivity`, `temperature`...), cuando significa algo para su dominio. Se toma al crear el tag y se ignora al reemplazar: desde entonces la clase es de la entidad, así que cámbiela allí |
 
@@ -1451,7 +1451,7 @@ Elimina el ayudante y su valor. Solo para administradores. `{"deleted":"timer.pu
 
 ## Equipos y etiquetas
 
-El árbol ISA-95 (empresa, sitio, área, línea, celda, unidad, equipo) y las etiquetas de formato libre. En snake_case. Todos los roles leen; solo un administrador cambia, porque renombrar o mover un nodo reescribe el sitio, el área y la línea de cada dispositivo que cuelga de él. Véase [el árbol de equipos y las etiquetas](/es/iot/equipment/).
+El árbol ISA-95 (empresa, sitio, área, línea, celda, unidad, equipo) y las etiquetas de formato libre. En snake_case. Todos los roles leen; solo un administrador cambia, porque renombrar o mover un nodo reescribe el sitio, el área y la línea de cada dispositivo que cuelga de él. Véase [Árbol de planta](/es/iot/equipment/).
 
 ### `GET /api/equipment`
 
@@ -1739,7 +1739,7 @@ Sus ejecuciones, de la más reciente a la más antigua, con sus trazas. `?limit=
 
 ## Recetas
 
-Conjuntos de valores que se aplican juntos: los puntos de consigna de un grado de producto, un cambio de formato. Cada uno es también una entidad, `scene.<id>`. Una receta se comprueba entera antes de que salga nada y se rechaza entera por cualquier motivo; sus objetivos salen después en orden bajo un mismo id de llamada, el primero que falla detiene al resto y nada se deshace; cada valor escrito se vuelve a leer del dispositivo. Todo está en [Recetas](/es/iot/recipes/).
+Conjuntos de valores que se aplican juntos: los puntos de consigna de un grado de producto, un cambio de formato. Cada uno es también una entidad, `scene.<id>`. Una receta se comprueba entera antes de que salga nada y se rechaza entera por cualquier motivo; sus objetivos salen después en orden bajo un mismo id de llamada, el primero que falla detiene al resto y nada se deshace; cada valor escrito se vuelve a leer del dispositivo. Todo está en [Recetas de consignas](/es/iot/recipes/).
 
 El nombre, la descripción, el nodo de equipo y el permiso de una receta cambian en el sitio. Lo que escribe (`targets`, `params`, `precondition`, `verify_sec`) es una versión, y las versiones nunca se modifican: guardar contenido nuevo almacena la siguiente.
 
@@ -1936,7 +1936,7 @@ Lee un archivo de pantalla, lo comprueba contra esta instalación y lo guarda co
 | `skipAssignments` | Omite los `screens` y `homeFor` del archivo, que pertenecen a la instalación que lo creó. Los `roles` se quedan. |
 | `remap` | Cómo llamar a las cosas aquí: `tags` (clave completa a clave completa, tal como el archivo nombra el tag o como se lee una vez que `devices` lo ha movido), `devices` (id a id, lo que también mueve la parte de dispositivo de cada tag no nombrado en `tags`), `entities`, `scripts`, `recipes` y `equipment` (id a id). Una entrada que nada en la pantalla usó es una advertencia. |
 | `dryRun` | Responder el informe y no guardar nada. Siempre `200`. |
-| `codesys`, `visualization` | En lugar de `file`: el texto de una exportación nativa de CODESYS, y la visualización que tomar cuando contiene varias. El informe incluye entonces un `conversion` con lo que se convirtió cada elemento y lo que se dejó fuera. Véase [Importar una pantalla de CODESYS](/es/iot/codesys-screen-import/). |
+| `codesys`, `visualization` | En lugar de `file`: el texto de una exportación nativa de CODESYS, y la visualización que tomar cuando contiene varias. El informe incluye entonces un `conversion` con lo que se convirtió cada elemento y lo que se dejó fuera. Véase [Importación de pantallas CODESYS](/es/iot/codesys-screen-import/). |
 
 La respuesta es un informe, se haya guardado algo o no:
 
@@ -2140,7 +2140,7 @@ El HTML se sirve con una Content-Security-Policy `sandbox`: un informe es un doc
 
 ### `GET /api/sites`
 
-Cada sitio que el Gateway federa, al que se le pide su estado de planta por MCP en paralelo, 6 segundos cada uno, para que un sitio caído no retenga a los demás. Los sitios son los servidores MCP salientes de la configuración. Véase [MCP](/es/iot/mcp/#federar-sitios).
+Cada sitio que el Gateway federa, al que se le pide su estado de planta por MCP en paralelo, 6 segundos cada uno, para que un sitio caído no retenga a los demás. Los sitios son los servidores MCP salientes de la configuración. Véase [Acceso para agentes](/es/iot/mcp/#federar-sitios).
 
 ```json
 {"configured":true,
@@ -2283,7 +2283,7 @@ Cada cambio, escritura, inicio de sesión y transición de conexión, de lo más
 
 ### `GET /api/logbook`
 
-Una sola cronología de lo que pasó, de lo más reciente a lo más antiguo: cambios de estado de entidades, escrituras, transiciones de alarmas, ejecuciones de automatizaciones y scripts, y cambios de configuración y llamadas a servicios del registro del sistema. Los rastros se leen donde están y se combinan, de modo que cada uno conserva su propia retención. Las lecturas numéricas no están en él: para eso sirve `GET /api/history`. Véase [el registro de actividad](/es/iot/logbook/).
+Una sola cronología de lo que pasó, de lo más reciente a lo más antiguo: cambios de estado de entidades, escrituras, transiciones de alarmas, ejecuciones de automatizaciones y scripts, y cambios de configuración y llamadas a servicios del registro del sistema. Los rastros se leen donde están y se combinan, de modo que cada uno conserva su propia retención. Las lecturas numéricas no están en él: para eso sirve `GET /api/history`. Véase [Registro de actividad](/es/iot/logbook/).
 
 | Consulta | <span class="sr-only">Detalles</span> |
 |---|---|
@@ -2366,7 +2366,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-Sin ningún token configurado, HotLoop crea uno en su primer arranque y lo guarda en su base de datos (`hotloop mcp-token` lo imprime), de modo que el endpoint nunca queda abierto. Un agente es un llamador como cualquier otro: lee y escribe, sus escrituras pasan por la misma puerta de escritura que las de todos, y se auditan como `mcp:<client name>`. Las herramientas y los recursos están en [MCP](/es/iot/mcp/).
+Sin ningún token configurado, HotLoop crea uno en su primer arranque y lo guarda en su base de datos (`hotloop mcp-token` lo imprime), de modo que el endpoint nunca queda abierto. Un agente es un llamador como cualquier otro: lee y escribe, sus escrituras pasan por la misma puerta de escritura que las de todos, y se auditan como `mcp:<client name>`. Las herramientas y los recursos están en [Acceso para agentes](/es/iot/mcp/).
 
 ```
 POST /mcp

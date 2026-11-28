@@ -17,7 +17,7 @@ Nhiều hơn người ta nghĩ, và đó là cố ý. Nếu một doanh nghiệp
 
 ## Chuẩn bị
 
-Hỗ trợ và giấy phép do EmberNet, Gold Licensee của HotLoop, đảm nhiệm. Hãy gửi email tới [info@hotloop.ai](mailto:info@hotloop.ai). Cho chúng tôi biết bạn muốn chạy gì, trên bao nhiêu máy và ở đâu, chúng tôi sẽ chuẩn bị giấy phép phù hợp.
+EmberNet, Gold Licensee của HotLoop, đóng gói HotLoop và thiết lập giấy phép cho bạn. Hãy gửi email tới [info@hotloop.ai](mailto:info@hotloop.ai). Cho chúng tôi biết bạn muốn chạy gì, trên bao nhiêu máy và ở đâu, chúng tôi sẽ chuẩn bị giấy phép phù hợp.
 
 ## Nền tảng đối tác
 
@@ -25,7 +25,7 @@ HotLoop chạy trên các nền tảng đối tác, và EmberNet là một trong
 
 ## Hỗ trợ
 
-Phần mềm được cung cấp nguyên trạng, không bảo hành. Cộng đồng giúp đỡ tại [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions). Nếu nhà máy của bạn cần người chịu trách nhiệm về triển khai, SLA hay bảo hành, điều đó đến từ đơn vị tích hợp hệ thống mà bạn thuê.
+Fireball là đối tác thương mại của HotLoop và cung cấp hỗ trợ, SLA và bảo hành. Cộng đồng hỗ trợ trên [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions).
 
 ## Vẫn chưa chắc?
 

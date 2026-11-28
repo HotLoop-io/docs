@@ -1,5 +1,5 @@
 ---
-title: "Tích hợp"
+title: "Tích hợp có hướng dẫn"
 description: "Trỏ HotLoop tới thiết bị bạn biết địa chỉ, xem thực tế trên đó có gì và giữ lại các điểm cần. Hỗ trợ SNMP, BACnet/IP, OPC UA, chỉ đọc."
 ---
 

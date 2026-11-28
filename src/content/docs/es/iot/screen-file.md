@@ -73,7 +73,7 @@ Exporte en la primera instalación. En la segunda, asegúrese de que existen los
 
 ## Una visualización de CODESYS
 
-La misma importación lee una visualización de CODESYS (la exportación nativa del IDE) y construye la pantalla a partir de ella, diciendo qué dejó fuera: [Importar una pantalla de CODESYS](/es/iot/codesys-screen-import/).
+La misma importación lee una visualización de CODESYS (la exportación nativa del IDE) y construye la pantalla a partir de ella, diciendo qué dejó fuera: [Importación de pantallas CODESYS](/es/iot/codesys-screen-import/).
 
 ## Lo que no está en la versión 1
 

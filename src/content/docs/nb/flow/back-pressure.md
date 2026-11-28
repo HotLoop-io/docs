@@ -1,5 +1,5 @@
 ---
-title: "Mottrykk, synlig"
+title: "Køtak"
 description: "Et tak på hver kø, en regel for hva som skjer ved taket, og en graf over hver melding som ikke fikk plass, før det ender som en OOM-kill."
 ---
 

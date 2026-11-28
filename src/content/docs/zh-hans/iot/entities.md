@@ -137,7 +137,7 @@ description: "实体注册表是每个自动化、辅助变量、脚本和画面
 - `last_updated` 在 `state`、`quality` 或任何属性变化时移动。
 - `last_reported` 是状态所依据的那次读数的时间戳。在有读数之前它不存在。
 
-状态是计算出来的，不是存储的，但日志簿会保存每个实体的最新状态及其最后一次变化的时间（`entity_last_state`，参见[日志簿](/zh-hans/iot/logbook/)）。重启之后，状态恢复后保持不变的实体**保留它的 `last_changed`**：从周二起一直在运行的水泵，仍然显示周二。变量实体在设备重新连接期间经历的 unavailable 和 unknown 不算作变化。Gateway 停机期间确实发生了变化的状态会得到新的 `last_changed`，并在日志簿中记一行。数值型实体（传感器、数值、回路、计数器）和按钮不被跟踪，所以它们的 `last_updated`，和所有实体的 last_updated 一样，从重启起重新开始。
+状态是计算出来的，不是存储的，但日志簿会保存每个实体的最新状态及其最后一次变化的时间（`entity_last_state`，参见[日志簿与事件时间线](/zh-hans/iot/logbook/)）。重启之后，状态恢复后保持不变的实体**保留它的 `last_changed`**：从周二起一直在运行的水泵，仍然显示周二。变量实体在设备重新连接期间经历的 unavailable 和 unknown 不算作变化。Gateway 停机期间确实发生了变化的状态会得到新的 `last_changed`，并在日志簿中记一行。数值型实体（传感器、数值、回路、计数器）和按钮不被跟踪，所以它们的 `last_updated`，和所有实体的 last_updated 一样，从重启起重新开始。
 
 ### 属性
 
@@ -218,7 +218,7 @@ description: "实体注册表是每个自动化、辅助变量、脚本和画面
 
 `options` 在 `number` 上接受 `min`、`max` 和 `step`（它们收窄画面提供的范围；无论如何，写入闸门仍会检查变量自己的量程），在 `text` 上接受 `max_length` 和 `pattern`。复合实体的选项是它自己的（见下面的各个域），修改它们的 `PUT` 会像创建时一样，按它的变量进行检查。`sensor`、`binary_sensor`、`switch` 和 `alarm` 不接受任何选项。
 
-实体在设备树上也有一个位置和一组标签：`equipment_id`（null 表示跟随其设备）、客户端用来分组的只读 `area_id`，以及 `labels`。`PUT` 像对待其他字段一样接受 `equipment_id` 和 `labels`。参见[设备树和标签](/zh-hans/iot/equipment/)。
+实体在设备树上也有一个位置和一组标签：`equipment_id`（null 表示跟随其设备）、客户端用来分组的只读 `area_id`，以及 `labels`。`PUT` 像对待其他字段一样接受 `equipment_id` 和 `labels`。参见[工厂树](/zh-hans/iot/equipment/)。
 
 ## 服务
 
@@ -602,7 +602,7 @@ POST /api/services/number/set_value
 
 脚本是第三个：每个脚本都是一个 `script` 实体 `script.<id>`，当它在任何进程中有运行时为开，没有时为关。`turn_on` 以服务数据作为它的字段来运行它，`turn_off` 则停止它，两者都需要 `scripts.run`。删除脚本会让它的实体成为孤儿，就像删除报警定义一样。参见[脚本](/zh-hans/iot/scripts/)。
 
-配方是第四个：每个配方都是一个 `scene` 实体 `scene.<id>`，它的状态是它最后一次向工厂写入的时间，它的属性说明其最新一次应用的进行情况。`turn_on` 用 `recipes.apply` 应用它，当配方指定了权限时，还要用配方自己的权限。删除配方会让它的实体成为孤儿。参见[配方](/zh-hans/iot/recipes/)。
+配方是第四个：每个配方都是一个 `scene` 实体 `scene.<id>`，它的状态是它最后一次向工厂写入的时间，它的属性说明其最新一次应用的进行情况。`turn_on` 用 `recipes.apply` 应用它，当配方指定了权限时，还要用配方自己的权限。删除配方会让它的实体成为孤儿。参见[设定值配方](/zh-hans/iot/recipes/)。
 
 太阳是第五个：`binary_sensor.sun_up`、`sensor.sun_elevation` 和 `sensor.sun_azimuth`，根据站点的纬度和经度在设备本机上每秒计算。它们只读，不接受任何服务。没有位置的站点没有它们，而在它曾有位置时遗留下来的那些读数为 unavailable，并说明应设置哪些变量。参见[太阳](/zh-hans/iot/sun/)。
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-智能体可以使用 `list_entities`、`get_states` 和 `call_service`。`call_service` 与 `POST /api/services/...` 走同一个服务运行器，所以智能体的调用像 `write_tag` 一样受 MCP 开关控制，并以来源 `mcp` 针对实体进行审计。参见 [MCP](/zh-hans/iot/mcp/#实体)。
+智能体可以使用 `list_entities`、`get_states` 和 `call_service`。`call_service` 与 `POST /api/services/...` 走同一个服务运行器，所以智能体的调用像 `write_tag` 一样受 MCP 开关控制，并以来源 `mcp` 针对实体进行审计。参见 [代理访问](/zh-hans/iot/mcp/#实体)。
 
 ### 自动化
 
@@ -660,11 +660,11 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 **新建设备**（管理员）构建复合实体：选择域，给它命名，并为每个角色选择一个变量。每个角色只提供类型合适的变量，指令角色会把尚未布防的变量显示为禁用，而不是隐藏它们。必填项会被标出，但表单不强制执行：由注册表来决定，它的拒绝会按它所写的原样显示。
 
-**工厂**是设备树和标签。参见[设备树和标签](/zh-hans/iot/equipment/)。
+**工厂**是设备树和标签。参见[工厂树](/zh-hans/iot/equipment/)。
 
 ## 备份与恢复
 
-`entities` 和 `entity_bindings` 在备份中，包括 entity_id 和所有自定义内容。其中包括复合实体、每个角色和每个选项，这对复合实体比对任何东西都更重要：变量的实体可以由它的变量重建，但除了备份，没有任何东西能重建复合实体。报警实体随它们的定义一起恢复，已恢复但没有实体的定义会在第一次同步时得到一个。在此版本之前制作的备份没有这两张表；恢复它，启动 Gateway，注册表的第一次同步会给每个已恢复的变量配上它的实体。`entity_labels` 也在备份中，而恢复设备树出现之前制作的备份，在[设备树和标签](/zh-hans/iot/equipment/)中有说明。
+`entities` 和 `entity_bindings` 在备份中，包括 entity_id 和所有自定义内容。其中包括复合实体、每个角色和每个选项，这对复合实体比对任何东西都更重要：变量的实体可以由它的变量重建，但除了备份，没有任何东西能重建复合实体。报警实体随它们的定义一起恢复，已恢复但没有实体的定义会在第一次同步时得到一个。在此版本之前制作的备份没有这两张表；恢复它，启动 Gateway，注册表的第一次同步会给每个已恢复的变量配上它的实体。`entity_labels` 也在备份中，而恢复设备树出现之前制作的备份，在[工厂树](/zh-hans/iot/equipment/)中有说明。
 
 迁移 0007 向 `write_audit` 添加了三列。在它之前制作的备份仍可恢复：恢复会把列数少于当前数据表的文件加载到前面的列中，并让新列取默认值，因为添加列的迁移总是把它追加在末尾。来自更新版本的备份仍会被拒绝。参见[备份与恢复](/zh-hans/iot/backup/)。
 

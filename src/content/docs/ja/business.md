@@ -17,7 +17,7 @@ editUrl: false
 
 ## 準備の進め方
 
-サポートとライセンスは、HotLoop の Gold Licensee である EmberNet が担当します。[info@hotloop.ai](mailto:info@hotloop.ai) までご連絡ください。何を、何台で、どこで動かしたいかを伝えていただければ、適切なライセンスをご用意します。
+HotLoop の Gold Licensee である EmberNet が HotLoop をパッケージ化し、ライセンスを設定します。[info@hotloop.ai](mailto:info@hotloop.ai) までご連絡ください。何を、何台で、どこで動かしたいかを伝えていただければ、適切なライセンスをご用意します。
 
 ## パートナープラットフォーム
 
@@ -25,7 +25,7 @@ HotLoop はパートナープラットフォーム上で動き、EmberNet はそ
 
 ## サポート
 
-ソフトウェアは現状のまま、保証なしで提供されます。コミュニティの助けは [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions) で得られます。導入、SLA、保証に責任を持つ相手が必要な場合は、雇用するシステムインテグレーターが担います。
+Fireball は HotLoop の商用パートナーとして、サポート、SLA、保証を提供します。コミュニティのサポートは [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions) にあります。
 
 ## まだ迷っていますか?
 

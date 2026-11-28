@@ -194,6 +194,10 @@ export const PRE = {
     { sub: [ws("have no data yet in any of the tables `internal/backup.Tables` lists (a brand new, empty database is the normal case; `store.Migrate` will build the schema in step 3)."), 'have no data yet in any of the backed-up tables (a brand new, empty database is the normal case; the schema will be built in step 3).'] },
   ],
   'gateway/fleet': [
+    { sub: [ws('Off by default (`HOTLOOP_FLEET_ENABLED`): a deployment with no edge relays has no broker to point this at.'), 'Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your edge relays publish to.'] },
+  ],
+  'iot/mcp': [
+    { sub: [ws('One hundred and seventy-one of them:'), 'More than one hundred and seventy of them:'] },
   ],
   'gateway/reports': [
     { sub: [ws('Alarm email is `internal/notify`.'), 'Alarm email is its own feature, [alarm notifications](/iot/notifications/).'] },
@@ -359,25 +363,33 @@ RSS is the process's own resident memory, read from \`/proc\`. It is not what \`
   ],
 
   'iot/protocols': [
-    { rewrite: 'Verification status', text: `Every protocol HotLoop speaks natively has moved real values off a real server or device, and has been run on bare metal (2026-11-17). Where an independent implementation exists, HotLoop was run against it in both directions.
+    { rewrite: 'Verification status', text: `HotLoop speaks eighteen protocols natively, compiled into one program, so you install no plugin and buy no driver pack. Every one has moved real values off a real server or device, and the core drivers have been run on bare metal (2026-11-17).
 
-| Protocol | Native | Status |
-|---|---|---|
-| Modbus TCP/RTU | yes | **verified live** |
-| OPC UA | yes | **verified live**, including Ignition 8.3.9 in both directions with a user name and password over a secured channel |
-| MQTT / Sparkplug B | yes | **verified live** |
-| MTConnect | yes | **verified live** |
-| HTTP / REST | yes | **verified live** |
-| S7comm | yes | **verified live** (bare metal, 2026-11-17) |
-| EtherNet/IP | yes | **verified live** (bare metal, 2026-11-17) |
-| UniFi Network | yes | **verified live**, read-only, on real consoles and switches, WAN and failover included |
-| SNMP | yes | **verified live**, read-only, over v1, v2c and v3 at every security level |
-| CODESYS | yes | **verified live**, reads and writes, including a program of over 100,000 variables read in 2.4 seconds |
-| BACnet/IP | yes | **verified live**, read-only |
-| OPC UA PubSub (UADP) | yes | **verified live**, both directions |
-| Kafka API (output) | yes | **verified live** against Apache Kafka and Redpanda, with TLS and a SASL login |
+| Native driver |
+|---|
+| OPC UA |
+| Modbus TCP/RTU |
+| MQTT and Sparkplug B |
+| EtherNet/IP |
+| S7comm |
+| MTConnect |
+| HTTP and REST |
+| UniFi Network |
+| SNMP |
+| BACnet/IP |
+| CODESYS |
+| OPC UA PubSub |
+| Shelly |
+| Firmata |
+| ONVIF |
+| UniFi Protect |
+| UniFi Access |
+| Box health |
+
+Kafka goes out as an event stream, and eight more protocols (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen, and FANUC FOCAS) come in through gateway mode.
 
 Vendors differ about their defaults: which certificates and token policies an OPC UA server offers, what a BACnet controller puts in its object list, which MIBs an SNMP device serves, how a PLC numbers its data. A new device at a new site is still a commissioning job, so compare a known value on the integration's probe with the device's own display before you trust a screen.` },
+    { sub: [/^## Verification status$/m, '## Native drivers'] },
     { rewrite: 'What was tested, and what was not', text: `OPC UA has been run against Ignition 8.3.9 and against independent OPC UA servers, with anonymous and user name and password sign-in over \`None\`, \`Sign\` and \`SignAndEncrypt\`, and on bare metal on 2026-11-17. Each production server has its own habits about which policies it offers and how it turns away a certificate, so treat a first connection to a new vendor's server as commissioning.
 
 What to know:

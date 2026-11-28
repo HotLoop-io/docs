@@ -1,5 +1,5 @@
 ---
-title: "MCP para agentes"
+title: "Acceso para agentes"
 description: "Deje que un agente lea toda la planta y toque solo lo que usted armó, a través de la puerta de escritura, con el motivo de cada escritura registrado."
 ---
 
@@ -69,7 +69,7 @@ En modo stdio todo el registro va a stderr. Cualquier cosa escrita en stdout cor
 
 ## Herramientas
 
-Ciento setenta y una: veintisiete que leen la planta y la comandan, sesenta y nueve que cambian su configuración ([abajo](#cambiar-la-configuración)), treinta y tres lecturas y simulaciones que las acompañan ([abajo](#lecturas-y-simulaciones)) y cuarenta y dos de administración ([abajo](#administración)).
+Más de ciento setenta: veintisiete que leen la planta y la comandan, sesenta y nueve que cambian su configuración ([abajo](#cambiar-la-configuración)), treinta y tres lecturas y simulaciones que las acompañan ([abajo](#lecturas-y-simulaciones)) y cuarenta y dos de administración ([abajo](#administración)).
 
 | Herramienta | Qué hace |
 |---|---|
@@ -127,7 +127,7 @@ Pasa por `entity.Services`, el mismo ejecutor que usa `POST /api/services/...`, 
 
 ### El libro de registro
 
-`get_logbook` es la línea de tiempo que sirve `GET /api/logbook` (véase [El libro de registro](/es/iot/logbook/)): cambios de estado, escrituras, transiciones de alarma, ejecuciones de automatizaciones y cambios de configuración, primero lo más nuevo. Se acota por `entity`, por `equipment` (id, nombre o ruta, y todo lo que haya debajo; un nombre que coincide con dos nodos es un error que lista ambos), por `actor` (parte de él: `mcp:` encuentra todo lo que hizo cualquier agente), por `kinds`, y por `minutes` hacia atrás (por defecto un día). Una página con más a continuación termina diciendo qué pasar como `before` para la siguiente. Para "qué pasó antes de que esto fallara" es el mejor `recent_events`: los propios cambios de estado del equipo están en él, y las líneas de la puerta de escritura no están dos veces.
+`get_logbook` es la línea de tiempo que sirve `GET /api/logbook` (véase [Registro de actividad](/es/iot/logbook/)): cambios de estado, escrituras, transiciones de alarma, ejecuciones de automatizaciones y cambios de configuración, primero lo más nuevo. Se acota por `entity`, por `equipment` (id, nombre o ruta, y todo lo que haya debajo; un nombre que coincide con dos nodos es un error que lista ambos), por `actor` (parte de él: `mcp:` encuentra todo lo que hizo cualquier agente), por `kinds`, y por `minutes` hacia atrás (por defecto un día). Una página con más a continuación termina diciendo qué pasar como `before` para la siguiente. Para "qué pasó antes de que esto fallara" es el mejor `recent_events`: los propios cambios de estado del equipo están en él, y las líneas de la puerta de escritura no están dos veces.
 
 ### Scripts
 
@@ -140,7 +140,7 @@ La ejecución es del script, como `script:<id>`, con el origen `mcp`, de modo qu
 
 ### Recetas
 
-Una receta es un conjunto de consignas que la planta aplica juntas, un grado de producto o un cambio de formato, de modo que un agente carga los números propios de la planta en lugar de escribirlos uno a uno. Véase [Recetas](/es/iot/recipes/). `list_recipes` muestra los objetivos de cada una en orden y los parámetros que toma. `validate_recipe` pregunta si una se aplicaría ahora mismo y da todos los motivos por los que no, sin escribir nada. `apply_recipe` toma `recipeId`, `params`, un `version` opcional y un `reason` **obligatorio**.
+Una receta es un conjunto de consignas que la planta aplica juntas, un grado de producto o un cambio de formato, de modo que un agente carga los números propios de la planta en lugar de escribirlos uno a uno. Véase [Recetas de consignas](/es/iot/recipes/). `list_recipes` muestra los objetivos de cada una en orden y los parámetros que toma. `validate_recipe` pregunta si una se aplicaría ahora mismo y da todos los motivos por los que no, sin escribir nada. `apply_recipe` toma `recipeId`, `params`, un `version` opcional y un `reason` **obligatorio**.
 
 Se comprueba entera primero y se rechaza entera, sin escribir nada, si algún valor fuese rechazado; los valores fuera de rango se rechazan, nunca se ajustan. Después los objetivos salen en orden bajo un único id de llamada, el primero que falla detiene al resto, y nada se deshace. La respuesta dice, objetivo por objetivo, qué salió y si el dispositivo leyó de vuelta el valor. Las escrituras son del agente, con el origen `mcp`, así que la puerta se aplica a cada una; con las escrituras desactivadas (`HOTLOOP_ALLOW_WRITES`), `apply_recipe` rechaza antes de comprobar nada. Una receta que nombra su propio permiso de aplicación es para las personas a las que se les concede, y un agente no es una de ellas.
 

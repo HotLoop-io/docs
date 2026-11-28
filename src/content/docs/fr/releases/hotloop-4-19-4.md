@@ -78,7 +78,7 @@ Cela touche un pilote que des usines font tourner, donc clairement : le pilote O
 - **Pas encore.** La sécurité des messages (messages signés ou chiffrés) est refusée nommément, tout comme les messages fragmentés, la découverte, les événements et les champs de structure. Les trames delta sont lues mais pas envoyées.
 - **Tableaux.** Un champ qui est un tableau est lu dans les messages Variant et DataValue, et dans RawData quand le DataSet de l'équipement dit comment il est disposé (`"Float[250]"` pour un tableau avec son nombre, `"Float*250"` pour 250 champs séparés). Un tag nomme un élément, `1000/3[17]`, et Browse les liste.
 - **Où il écoute.** Le groupe, le port et la carte réseau sont ceux de l'équipement. Un groupe multicast sur une carte désignée et un port unicast sur cette machine fonctionnent tous deux.
-- [Protocoles et pilotes](/fr/iot/protocols/#opc-ua-pubsub-uadp) donne la mise en place et les limites.
+- [Pilotes natifs](/fr/iot/protocols/#opc-ua-pubsub-uadp) donne la mise en place et les limites.
 
 ### Images, et un second jeu d'écrans
 

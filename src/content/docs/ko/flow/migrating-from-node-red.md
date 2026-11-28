@@ -1,5 +1,5 @@
 ---
-title: "Node-RED 플로를 그대로 가져오기"
+title: "플로 가져오기"
 description: "Node-RED의 flows.json을 변경 없이 가져오고, 노드별로 무엇에 대응하는지와 Flow가 실행을 거부하는 항목과 그 이유를 확인하세요."
 ---
 

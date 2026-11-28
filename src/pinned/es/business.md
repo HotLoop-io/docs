@@ -1,8 +1,8 @@
 ---
-title: Usar HotLoop en una empresa
-description: Cómo trata la licencia de HotLoop el uso empresarial, qué cuenta como uso empresarial y cómo prepararse para él.
+title: "Usar HotLoop en una empresa"
+description: "Cómo trata la licencia de HotLoop el uso empresarial, qué cuenta como uso empresarial y cómo prepararse para él."
 sidebar:
-  label: Usar HotLoop en una empresa
+  label: "Usar HotLoop en una empresa"
 ---
 
 ¿Va a ejecutar HotLoop en el trabajo? Así lo trata la licencia y así se prepara.
@@ -15,7 +15,7 @@ Más de lo que la gente espera, y es a propósito. Si lo ejecuta una empresa u o
 
 ## Cómo prepararse
 
-El soporte y las licencias los gestiona EmberNet, Gold Licensee de HotLoop. Escriba a [info@hotloop.ai](mailto:info@hotloop.ai). Cuéntenos qué quiere ejecutar, en cuántas máquinas y dónde, y le prepararemos con la licencia adecuada.
+EmberNet, Gold Licensee de HotLoop, empaqueta HotLoop y prepara su licencia. Escriba a [info@hotloop.ai](mailto:info@hotloop.ai). Cuéntenos qué quiere ejecutar, en cuántas máquinas y dónde, y le prepararemos con la licencia adecuada.
 
 ## Plataformas asociadas
 
@@ -23,7 +23,7 @@ HotLoop funciona en plataformas asociadas, y EmberNet es una de ellas. La docume
 
 ## Soporte
 
-El software se entrega tal cual, sin garantía. La ayuda de la comunidad está en [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions). Si su planta necesita a alguien responsable de un despliegue, de SLA o de una garantía, eso lo da el integrador de sistemas que contrate.
+Fireball es el socio comercial de HotLoop y ofrece soporte, SLA y garantías. La ayuda de la comunidad está en [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions).
 
 ## ¿Aún no lo tiene claro?
 
