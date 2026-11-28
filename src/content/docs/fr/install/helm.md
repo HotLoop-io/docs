@@ -185,7 +185,7 @@ nodeSelector:
 
 ### Publier vers l'amont avec Sparkplug
 
-Un Gateway en périphérie peut aussi publier tout ce qu'il lit vers un Gateway central, comme nœud de périphérie Sparkplug B. Voir [Publication Sparkplug et stockage-retransmission](/fr/edge/edge-publish/) pour ce qu'il publie et le comportement de la file de retransmission ; ceci est le côté chart.
+Un Gateway en périphérie peut aussi publier tout ce qu'il lit vers un Gateway central, comme nœud de périphérie Sparkplug B. Voir [Publication Sparkplug et store-and-forward](/fr/edge/edge-publish/) pour ce qu'il publie et le comportement de la file de retransmission ; ceci est le côté chart.
 
 ```yaml
 edgePublish:

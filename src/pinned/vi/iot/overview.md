@@ -1,6 +1,6 @@
 ---
 title: "Tổng quan về HotLoop IoT"
-description: "HotLoop IoT là nền tảng tự động hóa: thực thể, tự động hóa, màn hình Glass, báo động, MQTT và mọi trình điều khiển gốc, viết bằng Go, chạy trên SQLite hoặc Postgres."
+description: "HotLoop IoT là nền tảng tự động hóa: thực thể, tự động hóa, màn hình Glass, báo động, MQTT và mọi trình điều khiển gốc, bằng Go, trên SQLite hoặc Postgres."
 sidebar:
   label: "Tổng quan"
 ---

@@ -1,5 +1,5 @@
 ---
-title: "CODESYS WebVisu を HTML5 に変換"
+title: "CODESYS WebVisu→HTML5 変換"
 description: "HotLoop で CODESYS WebVisu を HTML5 に変換します。IDE からビジュアライゼーションをエクスポートし、同じ PLC 変数の Glass 画面としてインポートします。"
 sidebar:
   label: "WebVisu から HotLoop へ"

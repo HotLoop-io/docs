@@ -1,6 +1,6 @@
 ---
 title: "Oversikt over HotLoop IoT"
-description: "HotLoop IoT er automatiseringsgrunnlaget: entiteter, automasjoner, Glass-skjermbilder, alarmer, MQTT-oppdagelse og alle innebygde drivere, i Go, på SQLite eller Postgres."
+description: "HotLoop IoT er automatiseringsgrunnlaget: entiteter, automasjoner, Glass-skjermbilder, alarmer, MQTT og innebygde drivere, i Go, på SQLite eller Postgres."
 sidebar:
   label: "Oversikt"
 ---

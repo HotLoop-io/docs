@@ -1,6 +1,6 @@
 ---
 title: "Resumen de HotLoop IoT"
-description: "HotLoop IoT es la base de automatización: entidades, automatizaciones, pantallas Glass, alarmas, MQTT y todos los controladores nativos, en Go, con SQLite o Postgres."
+description: "HotLoop IoT es la base de automatización: entidades, automatizaciones, pantallas Glass, alarmas, MQTT y todos los controladores nativos, con SQLite o Postgres."
 sidebar:
   label: "Resumen"
 ---

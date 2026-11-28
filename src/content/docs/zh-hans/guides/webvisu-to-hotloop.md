@@ -1,5 +1,5 @@
 ---
-title: "将 CODESYS WebVisu 转换为 HTML5"
+title: "CODESYS WebVisu 转 HTML5"
 description: "在 HotLoop 中把 CODESYS WebVisu 转换为 HTML5：从 IDE 导出可视化，并作为 Glass 画面导入，使用同一台 PLC 的变量。"
 sidebar:
   label: "从 WebVisu 到 HotLoop"
