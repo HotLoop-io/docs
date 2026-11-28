@@ -14,8 +14,8 @@
     },
     "flow": {
       "slug": "HotLoop-io/hotloop-flow",
-      "ref": "f4fc0e0a",
-      "sha": "f4fc0e0ad20b851b9716ce86351995b9c2e72431",
+      "ref": "origin/glass/rename",
+      "sha": "1b823ac336e734dfc922b19540100ca9372d8bed",
       "release": {
         "tag": "v2.17.2",
         "version": "2.17.2",
@@ -550,7 +550,7 @@
       "group": "Start here",
       "title": "Bring your Node-RED flows",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -605,7 +605,7 @@
       "group": "Review and test",
       "title": "Every deploy is a record",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -638,7 +638,7 @@
       "group": "Nodes",
       "title": "The palette",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -715,7 +715,7 @@
       "group": "Nodes",
       "title": "Node-RED compatibility",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "docs/compatibility.md",
       "release": false
@@ -847,7 +847,7 @@
       "group": "Project",
       "title": "Flow roadmap",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "docs/ROADMAP.md",
       "release": false
