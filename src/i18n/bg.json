@@ -65,6 +65,7 @@
   "s.included": "Включено от {product}",
   "s.releaseNotes": "Бележки към версиите",
   "s.allReleases": "Всички версии",
+  "s.coreReleaseNotes": "Бележки към изданията (HotLoop core)",
   "s.roadmap": "Пътна карта на HotLoop",
   "s.business": "HotLoop в бизнеса",
   "s.license": "Лиценз",

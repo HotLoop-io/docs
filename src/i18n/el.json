@@ -65,6 +65,7 @@
   "s.included": "Περιλαμβάνεται από το {product}",
   "s.releaseNotes": "Σημειώσεις έκδοσης",
   "s.allReleases": "Όλες οι εκδόσεις",
+  "s.coreReleaseNotes": "Σημειώσεις έκδοσης (HotLoop core)",
   "s.roadmap": "Οδικός χάρτης του HotLoop",
   "s.business": "Το HotLoop σε επιχείρηση",
   "s.license": "Άδεια",

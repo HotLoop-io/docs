@@ -65,6 +65,7 @@
   "s.included": "{product}에서 포함됨",
   "s.releaseNotes": "릴리스 노트",
   "s.allReleases": "모든 릴리스",
+  "s.coreReleaseNotes": "릴리스 노트 (HotLoop core)",
   "s.roadmap": "HotLoop 로드맵",
   "s.business": "기업에서 HotLoop 사용하기",
   "s.license": "라이선스",

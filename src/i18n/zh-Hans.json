@@ -65,6 +65,7 @@
   "s.included": "包含自 {product}",
   "s.releaseNotes": "发布说明",
   "s.allReleases": "全部发布",
+  "s.coreReleaseNotes": "发布说明（HotLoop core）",
   "s.roadmap": "HotLoop 路线图",
   "s.business": "在企业中使用 HotLoop",
   "s.license": "许可证",

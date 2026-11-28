@@ -34,7 +34,7 @@ const CAT = Object.fromEntries(
 const FOLDER = { 'zh-Hans': 'zh-hans' };
 const SIDEBAR = {
   'The lineup': 's.lineup', Install: 's.install', 'Install HotLoop': 's.installHotloop', Overview: 's.overview',
-  'The write gate': 's.writeGate', Upgrading: 's.upgrading', 'Release notes': 's.releaseNotes', 'All releases': 's.allReleases',
+  'The write gate': 's.writeGate', Upgrading: 's.upgrading', 'Release notes': 's.releaseNotes', 'All releases': 's.allReleases', 'Release notes (HotLoop core)': 's.coreReleaseNotes',
   'HotLoop roadmap': 's.roadmap', 'Using HotLoop in a business': 's.business', License: 's.license', Terms: 's.terms', Roadmap: 'pk.roadmap',
 };
 const fill = (str, vars) => str.replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m);

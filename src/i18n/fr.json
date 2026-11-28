@@ -65,6 +65,7 @@
   "s.included": "Inclus depuis {product}",
   "s.releaseNotes": "Notes de version",
   "s.allReleases": "Toutes les versions",
+  "s.coreReleaseNotes": "Notes de version (HotLoop core)",
   "s.roadmap": "Feuille de route HotLoop",
   "s.business": "Utiliser HotLoop en entreprise",
   "s.license": "Licence",
