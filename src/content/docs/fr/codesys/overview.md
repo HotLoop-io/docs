@@ -10,7 +10,7 @@ HotLoop for CODESYS, c'est HotLoop qui tourne sur le même nœud qu'un runtime C
 
 C'est l'un des huit produits HotLoop, avec sa propre ligne de versions. Le chart le plus récent est le 0.3.8, publié le 2026-11-16. En dessous se trouve HotLoop Edge, donc tout ce que disent les [pages Edge](/fr/edge/overview/) est vrai ici aussi.
 
-![L'écran Line 2 : quatre cartes de valeur, une jauge, une courbe de quinze minutes et une liste d'alarmes](/codesys/screen.png)
+![L'écran Glass Line 2 : quatre cartes de valeur, une jauge, une courbe de quinze minutes et une liste d'alarmes](/codesys/screen.png)
 ![La même, en mode sombre](/codesys/screen-dark.png)
 
 C'est un vrai essai : l'interface par défaut de HotLoop lisant un runtime CODESYS Control for Linux SL 4.22.0.0. Le programme de l'automate est le programme de démonstration de HotLoop, donc les chiffres sont ceux de la démo. Les libellés (Line 2, Mixer temperature, Riverside Bottling) sont inventés et posés par le [profil](/fr/codesys/profile/).

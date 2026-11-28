@@ -10,7 +10,7 @@ HotLoop for CODESYS 就是和 CODESYS 运行时运行在同一个节点上的 Ho
 
 它是 HotLoop 八个产品之一，有自己的发布线。最新的 chart 是 0.3.8，发布于 2026-11-16。它下面是 HotLoop Edge，所以 [Edge 页面](/zh-hans/edge/overview/)上的内容在这里同样成立。
 
-![Line 2 画面：四张数值卡片、一个仪表、十五分钟趋势和报警列表](/codesys/screen.png)
+![Line 2 Glass 画面：四张数值卡片、一个仪表、十五分钟趋势和报警列表](/codesys/screen.png)
 ![同一画面，深色模式](/codesys/screen-dark.png)
 
 这是一次真实运行：HotLoop 的默认界面读取 CODESYS Control for Linux SL 4.22.0.0 运行时。PLC 程序是 HotLoop 自己的演示程序，所以数字是演示的数字。标签（Line 2、Mixer temperature、Riverside Bottling）是虚构的，由[配置文件](/zh-hans/codesys/profile/)放上去。

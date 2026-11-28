@@ -10,7 +10,7 @@ HotLoop for CODESYS er HotLoop som kjører på samme node som en CODESYS-kjøret
 
 Det er ett av de åtte HotLoop-produktene, og har sin egen utgivelseslinje. Det nyeste chartet er 0.3.8, publisert 2026-11-16. Under det ligger HotLoop Edge, så alt på [Edge-sidene](/nb/edge/overview/) gjelder også her.
 
-![Skjermbildet Line 2: fire verdikort, en måler, en femten minutters trend og en alarmliste](/codesys/screen.png)
+![Glass-skjermbildet Line 2: fire verdikort, en måler, en femten minutters trend og en alarmliste](/codesys/screen.png)
 ![Det samme, i mørkt](/codesys/screen-dark.png)
 
 Dette er en ekte kjøring: HotLoops standardgrensesnitt som leser en CODESYS Control for Linux SL 4.22.0.0-kjøretid. PLS-programmet er HotLoops eget demoprogram, så tallene er demoens. Etikettene (Line 2, Mixer temperature, Riverside Bottling) er funnet på og satt inn av [profilen](/nb/codesys/profile/).

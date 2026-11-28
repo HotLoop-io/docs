@@ -10,7 +10,7 @@ HotLoop for CODESYS là HotLoop chạy trên cùng một nút với runtime CODE
 
 Đây là một trong tám sản phẩm HotLoop và có dòng phát hành riêng. Chart mới nhất là 0.3.8, xuất bản ngày 2026-11-16. Bên dưới là HotLoop Edge, nên mọi điều trên [các trang Edge](/vi/edge/overview/) cũng đúng ở đây.
 
-![Màn hình Line 2: bốn thẻ giá trị, một đồng hồ, xu hướng mười lăm phút và danh sách cảnh báo](/codesys/screen.png)
+![Màn hình Glass Line 2: bốn thẻ giá trị, một đồng hồ, xu hướng mười lăm phút và danh sách cảnh báo](/codesys/screen.png)
 ![Cùng màn hình, ở chế độ tối](/codesys/screen-dark.png)
 
 Đó là một lần chạy thật: giao diện mặc định của HotLoop đọc một runtime CODESYS Control for Linux SL 4.22.0.0. Chương trình PLC là chương trình demo của chính HotLoop nên các con số là của demo. Các nhãn (Line 2, Mixer temperature, Riverside Bottling) là bịa ra và do [hồ sơ](/vi/codesys/profile/) đặt vào.

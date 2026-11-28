@@ -10,7 +10,7 @@ HotLoop for CODESYS هو HotLoop يعمل على العقدة نفسها الت�
 
 وهو أحد منتجات HotLoop الثمانية، وله خط إصدارات خاص به. أحدث chart هو 0.3.8، نُشر في 2026-11-16. وتحته HotLoop Edge، فكل ما في [صفحات Edge](/ar/edge/overview/) صحيح هنا أيضًا.
 
-![شاشة Line 2: أربع بطاقات قيم، ومؤشر، واتجاه لخمس عشرة دقيقة، وقائمة إنذارات](/codesys/screen.png)
+![شاشة Glass لـ Line 2: أربع بطاقات قيم، ومؤشر، واتجاه لخمس عشرة دقيقة، وقائمة إنذارات](/codesys/screen.png)
 ![الشاشة نفسها، في الوضع الداكن](/codesys/screen-dark.png)
 
 هذا تشغيل حقيقي: واجهة HotLoop الافتراضية تقرأ بيئة تشغيل CODESYS Control for Linux SL 4.22.0.0. وبرنامج PLC هو برنامج HotLoop التجريبي نفسه، فالأرقام أرقام العرض التجريبي. أما التسميات (Line 2 وMixer temperature وRiverside Bottling) فمختلقة ويضعها [الملف التعريفي](/ar/codesys/profile/).
