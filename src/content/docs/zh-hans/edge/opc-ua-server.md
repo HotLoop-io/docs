@@ -123,7 +123,7 @@ OPC UA 写入路径必须经过那道关口，把其主体带入审计追踪，�
 
 仪表板的任务管理器直接从机器本身读取其 CPU、内存、磁盘和实时抖动：HotLoop 把它们发布为一个设备，服务器提供它们的历史（[历史](#历史)），所以仪表板从不为此读取自己的数据库。已构建的内容，以及如何开启：
 
-* **设备。** 设置了 `HOTLOOP_BOX_HEALTH_NODE`（Chart 把它设为 Kubernetes 节点的名称）时，HotLoop 会创建一个 ID 恰为该名称的设备，协议为 `boxhealth`（[协议和驱动](/zh-hans/iot/protocols/#设备健康)）。它的变量是 `cpu_util_pct`、`mem_util_pct`、`disk_util_pct`（机器自己的磁盘）、`data_util_pct`（HotLoop 存放数据的卷），并且仅当 `HOTLOOP_BOX_HEALTH_JITTER_FILE` 指向实时代理写入的 JSON 文件时，才有 `rtos_jitter_core1_us`、`rtos_jitter_core2_us` 和 `rtos_jitter_core3_us`。它们的 OPC UA 节点 ID 位于命名空间 `urn:hotloop:ua:gateway` 中，字符串标识符为 `<device id>/<tag>`。
+* **设备。** 设置了 `HOTLOOP_BOX_HEALTH_NODE`（Chart 把它设为 Kubernetes 节点的名称）时，HotLoop 会创建一个 ID 恰为该名称的设备，协议为 `boxhealth`（[原生驱动](/zh-hans/iot/protocols/#设备健康)）。它的变量是 `cpu_util_pct`、`mem_util_pct`、`disk_util_pct`（机器自己的磁盘）、`data_util_pct`（HotLoop 存放数据的卷），并且仅当 `HOTLOOP_BOX_HEALTH_JITTER_FILE` 指向实时代理写入的 JSON 文件时，才有 `rtos_jitter_core1_us`、`rtos_jitter_core2_us` 和 `rtos_jitter_core3_us`。它们的 OPC UA 节点 ID 位于命名空间 `urn:hotloop:ua:gateway` 中，字符串标识符为 `<device id>/<tag>`。
 * **机器的数据。** Chart 把主机根目录挂载到 `/host`，把其 `/proc` 挂载到 `/host/proc`，均为只读，并且**默认**设置节点名称（`opcuaServer.dashboard.boxHealth.enabled: true`），所以 HotLoop 一安装，仪表板的任务管理器就能工作。只读取 `/host` 的 statfs 以及 CPU 和内存计数器，不增加任何特权。强制执行 restricted Pod Security 配置的集群会拒绝 hostPath：在那里请设置 `enabled: false`（没有设备，没有挂载）或 `hostMount: false`（有设备，但机器的磁盘和 CPU 读出 Bad，并说明需要挂载什么）。该设备不需要 OPC UA 服务器。
 * **只能读取、别无其他的登录。** Chart 在首次安装时创建用户 `embernet-dashboard-read`，恰好拥有 `tags.read` 和 `values.read`（明确的权限列表，绝不是角色），并把其生成的密码保存在 Secret `<release>-opcua-dashboard` 中（键为 `username`、`password` 和 `password-hash`）。升级从不轮换它。已存在的账户从不会因重启而改变。
 * **仪表板的证书。** 仪表板创建 Secret `<release>-opcua-trust`，每个证书一个键，名为 `<sha1 thumbprint>.crt`。Chart 以可选方式把它挂载到 `/etc/hotloop/opcua-trust`，服务器把这些文件保存在 `trusted/` 中（`HOTLOOP_OPCUA_SERVER_TRUST_DIR`）：启动时以及每 30 秒，新文件会被添加，变化的文件会被重写，离开 Secret 的文件会再次被移除。操作员放进 `trusted/` 的文件从不被触碰，并且优先于同名的 Secret 键。
@@ -200,7 +200,7 @@ OPC UA 既认证用户，也认证应用。服务器在 `<PKI_DIR>/trusted/` 中
 
 **不是应用信任列表。** `<PKI_DIR>/trusted/` 中的客户端应用证书让客户端能够打开安全通道，它不是登录。用户证书是另一种对象：属于某个人，附加到某个用户。同一个证书在客户端一侧可以两用，但服务器把它们视为两种行为。
 
-**HotLoop 自己的客户端**也以这种方式登录：参见[协议和驱动](/zh-hans/iot/protocols/#opc-ua)中的 `userCertificate` 和 `userPrivateKey`。
+**HotLoop 自己的客户端**也以这种方式登录：参见[原生驱动](/zh-hans/iot/protocols/#opc-ua)中的 `userCertificate` 和 `userPrivateKey`。
 
 未构建的内容：被信任为客户端证书担保的认证机构，以及把它们映射到用户的名称规则。注册表适用于逐个附加客户端证书的工厂；CA 会是对它的补充，而不是替代。
 
@@ -274,7 +274,7 @@ OPC UA 既认证用户，也认证应用。服务器在 `<PKI_DIR>/trusted/` 中
 
 - **`Bad_SecurityChecksFailed` 有两种不同的含义。** 当 HotLoop 拒绝 Ignition 的证书时（第 4 步；消息里没有原因），以及当 Ignition 拒绝 HotLoop 的证书时（第 5 步；消息说 *unable to find valid certification path*），Ignition 显示同样的状态。请先看 HotLoop 的 `rejected/`。
 - **重新部署 HotLoop 会保留其证书。** 到 4.15.3 之前并非如此：证书必须覆盖容器的主机名，而每次重新创建容器它都会变，所以每次升级都会产生新证书，Ignition 会拒绝服务器，直到有人再次信任它。参见[服务器证书](#服务器证书)。如果 PKI 卷丢失，证书仍会改变。
-- **声明为数值的文本变量读出 `Bad_TypeMismatch`。** HotLoop 按变量声明的类型发布它，而保存着“RUNNING”的 `float` 变量不可能是 Double。到 4.15.3 之前，由 Discover tags 创建的变量全都声明为 `float`；参见[协议和驱动](/zh-hans/iot/protocols/#opc-ua)。请把它们声明为 `string`。
+- **声明为数值的文本变量读出 `Bad_TypeMismatch`。** HotLoop 按变量声明的类型发布它，而保存着“RUNNING”的 `float` 变量不可能是 Double。到 4.15.3 之前，由 Discover tags 创建的变量全都声明为 `float`；参见[原生驱动](/zh-hans/iot/protocols/#opc-ua)。请把它们声明为 `string`。
 - **写入被拒绝，而 Ignition 模糊了原因。** HotLoop 应答 `Bad_NotWritable`。Ignition 自己的 OPC UA 服务器被要求写入同一个变量时，只传回一个通用的 `Bad`（0x80000000）。Ignition 变量的值不会改变。
 - **已弃用的策略只有在开启后才能使用。** Ignition 提供 `Basic128Rsa15` 和 `Basic256`。请在连接中选择 `Basic256Sha256` 或某个 `Aes` 策略。
 - **试用期。** 未授权的 8.3 网关运行两小时后停止执行，直到在 Gateway 的 Web 界面中重置试用。试用到期时变量会过期；这是 Ignition 的行为，不是连接的问题。

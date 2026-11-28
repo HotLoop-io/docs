@@ -1,31 +1,38 @@
 ---
-title: "Protocolli e driver"
-description: "OPC UA, Modbus, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect e HTTP, con quanto ogni driver è stato provato su apparecchiature reali."
+title: "Driver nativi"
+description: "Diciotto driver nativi in un solo programma: OPC UA, Modbus, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP e altri."
 ---
 
 Questo documento dice esattamente che cosa parla il gateway, fino a che punto è stato verificato ogni driver e che cosa fare per tutto il resto. È la prima cosa da leggere e quella di cui fidarsi quando qualcosa non coincide.
 
 L'elenco dei protocolli nativi deriva dai driver compilati nel binario: `/api/protocols`, la schermata Protocolli e lo strumento MCP `describe_protocol` leggono tutti lo stesso registro. Il catalogo non può annunciare un protocollo che il binario non ha.
 
-## Stato della verifica
+## Driver nativi
 
-Ogni protocollo che HotLoop parla in modo nativo ha spostato valori reali da un server o dispositivo reale ed è stato eseguito su hardware reale (2026-11-17). Dove esiste un'implementazione indipendente, HotLoop è stato eseguito contro di essa in entrambe le direzioni.
+HotLoop parla diciotto protocolli in modo nativo, compilati in un solo programma, quindi non installi alcun plugin e non compri alcun pacchetto di driver. Ognuno ha spostato valori reali da un server o dispositivo reale, e i driver principali sono stati eseguiti su hardware fisico (2026-11-17).
 
-| Protocollo | Nativo | Stato |
-|---|---|---|
-| Modbus TCP/RTU | sì | **verificato dal vivo** |
-| OPC UA | sì | **verificato dal vivo**, compreso Ignition 8.3.9 in entrambe le direzioni con nome utente e password su un canale protetto |
-| MQTT / Sparkplug B | sì | **verificato dal vivo** |
-| MTConnect | sì | **verificato dal vivo** |
-| HTTP / REST | sì | **verificato dal vivo** |
-| S7comm | sì | **verificato dal vivo** (hardware reale, 2026-11-17) |
-| EtherNet/IP | sì | **verificato dal vivo** (hardware reale, 2026-11-17) |
-| UniFi Network | sì | **verificato dal vivo**, in sola lettura, su console e switch reali, compresi i collegamenti WAN e il failover |
-| SNMP | sì | **verificato dal vivo**, in sola lettura, su v1, v2c e v3 a ogni livello di sicurezza |
-| CODESYS | sì | **verificato dal vivo**, letture e scritture, compreso un programma di oltre 100.000 variabili letto in 2,4 secondi |
-| BACnet/IP | sì | **verificato dal vivo**, in sola lettura |
-| OPC UA PubSub (UADP) | sì | **verificato dal vivo**, in entrambe le direzioni |
-| API Kafka (uscita) | sì | **verificato dal vivo** con Apache Kafka e Redpanda, con TLS e un accesso SASL |
+| Driver nativo |
+|---|
+| OPC UA |
+| Modbus TCP/RTU |
+| MQTT e Sparkplug B |
+| EtherNet/IP |
+| S7comm |
+| MTConnect |
+| HTTP e REST |
+| UniFi Network |
+| SNMP |
+| BACnet/IP |
+| CODESYS |
+| OPC UA PubSub |
+| Shelly |
+| Firmata |
+| ONVIF |
+| UniFi Protect |
+| UniFi Access |
+| Box health |
+
+Kafka esce come flusso di eventi, e altri otto protocolli (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen e FANUC FOCAS) entrano tramite la modalità gateway.
 
 I produttori differiscono sui valori predefiniti: quali certificati e politiche di token offre un server OPC UA, che cosa mette un controller BACnet nel suo elenco di oggetti, quali MIB serve un dispositivo SNMP, come un PLC numera i propri dati. Un dispositivo nuovo in un sito nuovo resta un lavoro di messa in servizio, quindi confronta un valore noto sulla sonda dell'integrazione con il display del dispositivo prima di fidarti di una schermata.
 
@@ -69,7 +76,7 @@ Fino alla 4.15.0 il driver sapeva fare solo una connessione anonima e non protet
 | `securityMode` | `None` | `None`, `Sign` o `SignAndEncrypt`. Se omesso con un `securityPolicy` diverso da `None`, è `SignAndEncrypt`. |
 | `securityPolicy` | la migliore che il server offre per la modalità | `None`, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` o `Aes256_Sha256_RsaPss`. `Basic128Rsa15` e `Basic256` vengono rifiutate. |
 | `username`, `password` | anonimo | Autenticazione con nome utente. |
-| `userCertificate`, `userPrivateKey` | nessuno | Autenticazione utente X.509: la sessione accede come l'utente a cui il server associa questo certificato, senza password. Entrambi in PEM, da impostare insieme. La chiave è RSA (la libreria OPC UA firma solo con RSA; una chiave EC viene rifiutata dicendolo) ed è un segreto come la password: sigillata a riposo, oscurata in ogni risposta dell'API, mai registrata nei log. Il certificato è quello dell'utente, non il certificato dell'applicazione client in `certFile`. Se è impostato anche un `username`, si usa il certificato. Con il server di HotLoop stesso, il certificato deve prima essere associato a un utente ([Il server OPC UA](/it/edge/opc-ua-server/#certificati-utente-x509)). |
+| `userCertificate`, `userPrivateKey` | nessuno | Autenticazione utente X.509: la sessione accede come l'utente a cui il server associa questo certificato, senza password. Entrambi in PEM, da impostare insieme. La chiave è RSA (la libreria OPC UA firma solo con RSA; una chiave EC viene rifiutata dicendolo) ed è un segreto come la password: sigillata a riposo, oscurata in ogni risposta dell'API, mai registrata nei log. Il certificato è quello dell'utente, non il certificato dell'applicazione client in `certFile`. Se è impostato anche un `username`, si usa il certificato. Con il server di HotLoop stesso, il certificato deve prima essere associato a un utente ([Server OPC UA](/it/edge/opc-ua-server/#certificati-utente-x509)). |
 | `allowInsecureCredentials` | `false` | Consente l'invio di una password su un canale non protetto (`securityMode` `None`), o quando nulla la cifra. |
 | `certFile`, `keyFile` | generati | Il certificato dell'applicazione di questo client e la sua chiave RSA, per una modalità protetta. Imposta entrambi o nessuno. |
 | `pkiDir` | `HOTLOOP_OPCUA_CLIENT_PKI_DIR` (`/data/opcua-client-pki`) | Dove risiedono il certificato generato e gli archivi `trusted/` e `rejected/`. |
@@ -211,7 +218,7 @@ Un gateway Ignition 8.3 di serie ti fermerà quattro volte prima che HotLoop pos
 
 In questa direzione è stato esercitato solo ciò che il server della 8.3 offre di fabbrica: `Basic256Sha256` e `SignAndEncrypt`.
 
-**Anche l'altra direzione è verificata: il client OPC UA di Ignition 8.3.9 legge il server OPC UA di HotLoop**, con accesso come visualizzatore HotLoop, su ogni politica e modalità di sicurezza che Ignition offre. La configurazione, la fiducia dei certificati in entrambe le direzioni, le trappole e la matrice delle politiche sono in [Il server OPC UA](/it/edge/opc-ua-server/#ignition-83-come-client). Ha trovato due bug di HotLoop, entrambi corretti: il server generava un nuovo certificato ogni volta che il suo container veniva ricreato, il che rompeva la fiducia di Ignition dopo ogni aggiornamento, e Scopri i tag dichiarava ogni tag come float, quindi un tag di testo arrivava a Ignition come `Bad_TypeMismatch` (sopra).
+**Anche l'altra direzione è verificata: il client OPC UA di Ignition 8.3.9 legge il server OPC UA di HotLoop**, con accesso come visualizzatore HotLoop, su ogni politica e modalità di sicurezza che Ignition offre. La configurazione, la fiducia dei certificati in entrambe le direzioni, le trappole e la matrice delle politiche sono in [Server OPC UA](/it/edge/opc-ua-server/#ignition-83-come-client). Ha trovato due bug di HotLoop, entrambi corretti: il server generava un nuovo certificato ogni volta che il suo container veniva ricreato, il che rompeva la fiducia di Ignition dopo ogni aggiornamento, e Scopri i tag dichiarava ogni tag come float, quindi un tag di testo arrivava a Ignition come `Bad_TypeMismatch` (sopra).
 
 Il nodo edge Sparkplug di HotLoop e l'Edge Relay contro l'MQTT Engine di Ignition sono i prossimi, e non sono fatti.
 
@@ -316,7 +323,7 @@ Configurazione: le opzioni OPC UA, e `device` (il nome del PLC, solo se il runti
 
 **Scritture.** Un tag è in sola lettura finché qualcuno non lo segna come scrivibile, come per ogni dispositivo, e nulla di ciò che crea una configurazione lo è. Poi la porta di scrittura è quella di OPC UA, con la parte del PLC davanti: una scrittura su un simbolo esportato in sola lettura, o che l'utente non può scrivere, viene rifiutata con le parole del PLC e mai inviata.
 
-**Configurazione dal flusso delle integrazioni** (`codesys`): l'indirizzo del runtime, le domande di sicurezza OPC UA e, facoltativamente, una prima schermata Glass dei punti conservati (la schermata che sarebbe stata WebVisu; vedi [Integrazioni](/it/iot/integrations/#codesys)). Verificato contro un runtime 4.22.0.0 in un container; vedi la tabella di stato per ciò che questo non copre.
+**Configurazione dal flusso delle integrazioni** (`codesys`): l'indirizzo del runtime, le domande di sicurezza OPC UA e, facoltativamente, una prima schermata Glass dei punti conservati (la schermata che sarebbe stata WebVisu; vedi [Integrazioni guidate](/it/iot/integrations/#codesys)). Verificato contro un runtime 4.22.0.0 in un container; vedi la tabella di stato per ciò che questo non copre.
 
 ### Modbus TCP/RTU
 
@@ -426,7 +433,7 @@ Una richiesta serve ogni tag del dispositivo. `Browse` percorre il documento e s
 
 ### Stato di salute della macchina
 
-La macchina su cui gira HotLoop, come dispositivo di sola lettura: `cpu_util_pct` (tempo CPU non inattivo dall'ultima lettura), `mem_util_pct` (MemTotal rispetto a MemAvailable), `disk_util_pct` (il disco della macchina, uno statfs della radice dell'host montata in sola lettura in `diskPath`, `/host` per impostazione predefinita), `data_util_pct` (il volume in `dataPath`, `/data`, o la cartella esistente più vicina sopra di essa quando lì non è ancora montato nulla), e da `rtos_jitter_core1_us` a `core3_us` quando `jitterFile` nomina il file JSON `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}` che un agente real-time riscrive (un file più vecchio di cinque minuti si legge come cattivo). CPU e memoria vengono da `procRoot` (`/proc`, o `/host/proc` quando è montato quello dell'host). Un valore che non può essere letto ha qualità cattiva con il motivo, mai zero. Il dispositivo è creato da `HOTLOOP_BOX_HEALTH_NODE` ([Il server OPC UA](/it/edge/opc-ua-server/#stato-di-salute-della-macchina-per-la-dashboard-embernet)).
+La macchina su cui gira HotLoop, come dispositivo di sola lettura: `cpu_util_pct` (tempo CPU non inattivo dall'ultima lettura), `mem_util_pct` (MemTotal rispetto a MemAvailable), `disk_util_pct` (il disco della macchina, uno statfs della radice dell'host montata in sola lettura in `diskPath`, `/host` per impostazione predefinita), `data_util_pct` (il volume in `dataPath`, `/data`, o la cartella esistente più vicina sopra di essa quando lì non è ancora montato nulla), e da `rtos_jitter_core1_us` a `core3_us` quando `jitterFile` nomina il file JSON `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}` che un agente real-time riscrive (un file più vecchio di cinque minuti si legge come cattivo). CPU e memoria vengono da `procRoot` (`/proc`, o `/host/proc` quando è montato quello dell'host). Un valore che non può essere letto ha qualità cattiva con il motivo, mai zero. Il dispositivo è creato da `HOTLOOP_BOX_HEALTH_NODE` ([Server OPC UA](/it/edge/opc-ua-server/#stato-di-salute-della-macchina-per-la-dashboard-embernet)).
 
 ### Shelly
 
@@ -505,7 +512,7 @@ L'indirizzo è `host` o `host:port`, porta 161 per impostazione predefinita.
 
 `Browse` percorre i sottoalberi che HotLoop sa nominare e dà un nome a ogni oggetto: quello della MIB, come `sysName`, `ifOperStatus.2`, `ifHCInOctets.2`, `laLoad.1`, oppure l'OID come `oid.1.3.6.1...` per uno che non conosce. I nomi, e gli OID, i tipi e le unità che ci stanno dietro, provengono dalle MIB che li definiscono: SNMPv2-MIB (RFC 3418), IF-MIB (RFC 2863), HOST-RESOURCES-MIB (RFC 2790) e UCD-SNMP-MIB e NET-SNMP-EXTEND-MIB di un agente SNMP. Tutto il resto che l'agente ha si legge comunque; aggiungilo come tag per OID.
 
-L'integrazione (vedi [Integrazioni](/it/iot/integrations/#snmp)) fa le richieste per te.
+L'integrazione (vedi [Integrazioni guidate](/it/iot/integrations/#snmp)) fa le richieste per te.
 
 ### BACnet/IP
 
@@ -546,7 +553,7 @@ L'indirizzo è `host` o `host:port`, porta 47808 per impostazione predefinita. N
 
 **Il routing non è realizzato.** HotLoop parla con un dispositivo a cui può inviare un datagramma UDP. Un controller su una dorsale MS/TP dietro un router BACnet, o su un'altra rete BACnet, non è raggiungibile, e nemmeno un dispositivo raggiungibile solo da un BBMD (registrazione come foreign device). Indirizza il lato BACnet/IP del router stesso, oppure metti un gateway davanti: vedi [modalità gateway](#tutto-il-resto-modalità-gateway).
 
-`Browse` legge l'oggetto proprio del dispositivo (il suo nome, produttore, modello e firmware), la sua lista di oggetti, e ogni oggetto che HotLoop legge: nome, descrizione, unità, valore corrente e flag di stato, e il testo di stato di un oggetto multi-stato. Un tag prende il nome proprio dell'oggetto, con l'indirizzo aggiunto quando due oggetti lo condividono. Le unità diventano un'etichetta e, dove ne significano una, una classe di entità: i gradi Celsius sono `°C` e `temperature`, l'umidità relativa percentuale è `%` e `humidity`, il chilowattora è `kWh` e `energy`. Un'unità per cui HotLoop non ha etichetta viene lasciata senza etichetta e nominata nella descrizione dal suo numero. I numeri e i nomi di quelle unità sono verificati su un dispositivo reale, che invia il numero che la sua tabella dà a ciascun nome. L'integrazione (vedi [Integrazioni](/it/iot/integrations/#bacnetip)) fa le richieste per te.
+`Browse` legge l'oggetto proprio del dispositivo (il suo nome, produttore, modello e firmware), la sua lista di oggetti, e ogni oggetto che HotLoop legge: nome, descrizione, unità, valore corrente e flag di stato, e il testo di stato di un oggetto multi-stato. Un tag prende il nome proprio dell'oggetto, con l'indirizzo aggiunto quando due oggetti lo condividono. Le unità diventano un'etichetta e, dove ne significano una, una classe di entità: i gradi Celsius sono `°C` e `temperature`, l'umidità relativa percentuale è `%` e `humidity`, il chilowattora è `kWh` e `energy`. Un'unità per cui HotLoop non ha etichetta viene lasciata senza etichetta e nominata nella descrizione dal suo numero. I numeri e i nomi di quelle unità sono verificati su un dispositivo reale, che invia il numero che la sua tabella dà a ciascun nome. L'integrazione (vedi [Integrazioni guidate](/it/iot/integrations/#bacnetip)) fa le richieste per te.
 
 ## In uscita: l'API Kafka
 

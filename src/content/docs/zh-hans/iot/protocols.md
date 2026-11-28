@@ -1,31 +1,38 @@
 ---
-title: "协议与驱动"
-description: "支持 OPC UA、Modbus、MQTT 与 Sparkplug B、EtherNet/IP、S7comm、MTConnect 和 HTTP，并说明每个驱动已在真实设备上验证到什么程度。"
+title: "原生驱动"
+description: "一个程序内置十八个原生驱动：OPC UA、Modbus、MQTT 与 Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP 等。"
 ---
 
 本文准确说明网关支持哪些协议、每个驱动已验证到什么程度，以及其余协议该怎么处理。请先读这一篇，与它不一致时，以它为准。
 
 原生协议列表来自编译进二进制文件的驱动。`/api/protocols`、协议界面和 MCP 的 `describe_protocol` 工具读取的是同一个注册表，因此目录不会宣称二进制文件中没有的协议。
 
-## 验证状态
+## 原生驱动
 
-HotLoop 原生支持的每个协议，都已从真实服务器或设备读取过真实数值，并在裸机上运行过(2026-11-17)。有独立实现的地方，HotLoop 已与其双向运行过。
+HotLoop 原生支持十八种协议，全部编译进一个程序，因此您无需安装插件，也无需购买驱动包。每一种都已从真实的服务器或设备上读写过真实数值，核心驱动也已在真实硬件上运行过（2026-11-17）。
 
-| 协议 | 原生 | 状态 |
-|---|---|---|
-| Modbus TCP/RTU | 是 | **已在实机验证** |
-| OPC UA | 是 | **已在实机验证**，包括与 Ignition 8.3.9 在加密通道上用用户名和密码双向连接 |
-| MQTT / Sparkplug B | 是 | **已在实机验证** |
-| MTConnect | 是 | **已在实机验证** |
-| HTTP / REST | 是 | **已在实机验证** |
-| S7comm | 是 | **已在实机验证**(裸机，2026-11-17) |
-| EtherNet/IP | 是 | **已在实机验证**(裸机，2026-11-17) |
-| UniFi Network | 是 | **已在实机验证**，只读，在真实控制台和交换机上，包括 WAN 和故障切换 |
-| SNMP | 是 | **已在实机验证**，只读，覆盖 v1、v2c 和 v3 的所有安全级别 |
-| CODESYS | 是 | **已在实机验证**，可读可写，包括 2.4 秒读完一个超过 100,000 个变量的程序 |
-| BACnet/IP | 是 | **已在实机验证**，只读 |
-| OPC UA PubSub (UADP) | 是 | **已在实机验证**，双向 |
-| Kafka API(输出) | 是 | 已针对 Apache Kafka 和 Redpanda,**在实机验证**，支持 TLS 和 SASL 登录 |
+| 原生驱动 |
+|---|
+| OPC UA |
+| Modbus TCP/RTU |
+| MQTT 和 Sparkplug B |
+| EtherNet/IP |
+| S7comm |
+| MTConnect |
+| HTTP 和 REST |
+| UniFi Network |
+| SNMP |
+| BACnet/IP |
+| CODESYS |
+| OPC UA PubSub |
+| Shelly |
+| Firmata |
+| ONVIF |
+| UniFi Protect |
+| UniFi Access |
+| Box health |
+
+Kafka 以事件流的形式输出，另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过网关模式接入。
 
 各厂商的默认值不同：OPC UA 服务器提供哪些证书和令牌策略，BACnet 控制器在对象列表里放什么，SNMP 设备提供哪些 MIB,PLC 如何给数据编号。新现场的新设备仍然是调试工作，所以在信任某个界面之前，请把集成探针上的一个已知值与设备自己的显示对比。
 
@@ -316,7 +323,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **写入。**与所有设备一样，变量在有人把它标记为可写之前都是只读的，设置过程创建的任何变量都不可写。之后写入的关卡与 OPC UA 相同，前面还多一道 PLC 一侧的关卡：对以只读方式导出的符号，或用户无权写入的符号的写入，会以 PLC 的说法被拒绝，并且从不发送。
 
-**通过集成流程设置**(`codesys`):运行时的地址、OPC UA 安全问题，以及可选的由所保留的点组成的第一个 Glass 画面(也就是 WebVisu 本来会显示的画面；参见[集成](/zh-hans/iot/integrations/#codesys))。已针对容器中的 4.22.0.0 运行时验证；它不涵盖的内容见状态表。
+**通过集成流程设置**(`codesys`):运行时的地址、OPC UA 安全问题，以及可选的由所保留的点组成的第一个 Glass 画面(也就是 WebVisu 本来会显示的画面；参见[引导式集成](/zh-hans/iot/integrations/#codesys))。已针对容器中的 4.22.0.0 运行时验证；它不涵盖的内容见状态表。
 
 ### Modbus TCP/RTU
 
@@ -505,7 +512,7 @@ Access 控制台的门，通过端口 12445 上的 Access 开发者 API，使用
 
 `Browse` 遍历 HotLoop 能说出名称的子树，并给每个对象命名：使用 MIB 的名称，如 `sysName`、`ifOperStatus.2`、`ifHCInOctets.2`、`laLoad.1`，对于不认识的对象则是形如 `oid.1.3.6.1...` 的 OID。这些名称以及其背后的 OID、类型和单位，来自定义它们的 MIB:SNMPv2-MIB(RFC 3418)、IF-MIB(RFC 2863)、HOST-RESOURCES-MIB(RFC 2790)，以及 SNMP 代理的 UCD-SNMP-MIB 和 NET-SNMP-EXTEND-MIB。代理拥有的其他一切仍可读取；按 OID 把它添加为变量即可。
 
-集成(参见[集成](/zh-hans/iot/integrations/#snmp))会替你完成询问。
+集成(参见[引导式集成](/zh-hans/iot/integrations/#snmp))会替你完成询问。
 
 ### BACnet/IP
 
@@ -546,7 +553,7 @@ multi-state-value:2           present value of a multi-state value
 
 **未实现路由。**HotLoop 与它能向其发送 UDP 数据报的设备通信。位于 BACnet 路由器后面 MS/TP 干线上的控制器，或位于另一个 BACnet 网络上的控制器，无法访问，只有 BBMD 才能到达的设备(foreign device registration)也一样。请寻址路由器自己的 BACnet/IP 一侧，或在前面放一个网关：参见[网关模式](#其他一切网关模式)。
 
-`Browse` 读取设备自己的对象(其名称、厂商、型号和固件)、其对象列表，以及 HotLoop 所读取的每个对象：名称、描述、单位、当前值和状态标志，以及多状态对象的状态文本。变量以对象自己的名称命名，当两个对象同名时再加上地址。单位会变成标签，并且在有对应含义时变成实体类别：摄氏度是 `°C` 和 `temperature`，相对湿度百分比是 `%` 和 `humidity`，千瓦时是 `kWh` 和 `energy`。HotLoop 没有标签的单位保持无标签，并在描述中以其编号标明。这些单位的编号和名称与真实设备相符，设备发送的是它自己的表为每个名称给出的编号。集成(参见[集成](/zh-hans/iot/integrations/#bacnetip))会替你完成询问。
+`Browse` 读取设备自己的对象(其名称、厂商、型号和固件)、其对象列表，以及 HotLoop 所读取的每个对象：名称、描述、单位、当前值和状态标志，以及多状态对象的状态文本。变量以对象自己的名称命名，当两个对象同名时再加上地址。单位会变成标签，并且在有对应含义时变成实体类别：摄氏度是 `°C` 和 `temperature`，相对湿度百分比是 `%` 和 `humidity`，千瓦时是 `kWh` 和 `energy`。HotLoop 没有标签的单位保持无标签，并在描述中以其编号标明。这些单位的编号和名称与真实设备相符，设备发送的是它自己的表为每个名称给出的编号。集成(参见[引导式集成](/zh-hans/iot/integrations/#bacnetip))会替你完成询问。
 
 ## 向外发送：Kafka API
 

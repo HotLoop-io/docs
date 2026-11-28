@@ -1,5 +1,5 @@
 ---
-title: "La actualización automática :stable"
+title: "Actualizaciones seguras"
 description: "Cada equipo sigue la etiqueta stable. Qué hace una actualización, qué no deshace una reversión y cómo retenerlas hasta que usted decida."
 ---
 

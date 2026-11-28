@@ -1,5 +1,5 @@
 ---
-title: "Traçage et rejeu"
+title: "Trace des messages"
 description: "Cliquez sur un message de débogage pour voir son trajet, rejouez-le dans un brouillon, faites d'une trace un test et envoyez des spans à OpenTelemetry."
 ---
 

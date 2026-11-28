@@ -1,5 +1,5 @@
 ---
-title: "Importer un écran CODESYS"
+title: "Import d'écrans CODESYS"
 description: "Exportez une visualisation CODESYS depuis l'IDE et importez-la comme écran HotLoop sur les variables de l'automate, avec les éléments non placés en tête."
 ---
 

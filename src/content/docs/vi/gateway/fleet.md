@@ -3,7 +3,7 @@ title: "Quản lý đội thiết bị"
 description: "Theo dõi mọi Edge Relay qua các lần sinh và chết Sparkplug, rồi gửi rebirth, khởi động lại hay tệp thiết bị mới mà không cần ra tận máy."
 ---
 
-Quản lý đội thiết bị, từ 4.7.0, cho phép Gateway theo dõi các edge relay đã đăng ký, xem chúng còn sống không và, với người vận hành được cấp quyền, yêu cầu một relay rebirth, khởi động lại hoặc nhận cấu hình vừa đẩy xuống. Mặc định tắt (`HOTLOOP_FLEET_ENABLED`): một hệ thống không có edge relay thì không có broker nào để trỏ tính năng này vào.
+Quản lý đội thiết bị, từ 4.7.0, cho phép Gateway theo dõi các edge relay đã đăng ký, xem chúng còn sống không và, với người vận hành được cấp quyền, yêu cầu một relay rebirth, khởi động lại hoặc nhận cấu hình vừa đẩy xuống. Bật bằng `HOTLOOP_FLEET_ENABLED` và trỏ nó tới broker mà các edge relay của bạn xuất bản lên.
 
 ## Nó không phải là gì
 

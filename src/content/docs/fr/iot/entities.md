@@ -137,7 +137,7 @@ Ce tableau vaut pour les entités d'un seul tag. Un composite est plus strict (u
 - `last_updated` bouge lorsque `state`, `quality` ou un attribut change.
 - `last_reported` est l'horodatage de la lecture dont vient l'état. Il est absent tant qu'il n'y en a pas.
 
-L'état est calculé, pas stocké, mais le journal d'activité garde l'état le plus récent de chaque entité et le moment de son dernier changement (`entity_last_state`, voir [Le journal d'activité](/fr/iot/logbook/)). Après un redémarrage, une entité dont l'état revient identique **garde son `last_changed`** : une pompe en marche depuis mardi dit toujours mardi. Les états unavailable et unknown que traverse l'entité d'un tag pendant que son appareil se reconnecte ne comptent pas comme un changement. Un état qui a bien changé pendant que le Gateway était arrêté reçoit un `last_changed` neuf, et une ligne dans le journal d'activité. Les entités numériques (capteurs, nombres, boucles, compteurs) et les boutons ne sont pas suivis, de sorte que les leurs, comme le `last_updated` de toutes les entités, repartent du redémarrage.
+L'état est calculé, pas stocké, mais le journal d'activité garde l'état le plus récent de chaque entité et le moment de son dernier changement (`entity_last_state`, voir [Journal d'activité](/fr/iot/logbook/)). Après un redémarrage, une entité dont l'état revient identique **garde son `last_changed`** : une pompe en marche depuis mardi dit toujours mardi. Les états unavailable et unknown que traverse l'entité d'un tag pendant que son appareil se reconnecte ne comptent pas comme un changement. Un état qui a bien changé pendant que le Gateway était arrêté reçoit un `last_changed` neuf, et une ligne dans le journal d'activité. Les entités numériques (capteurs, nombres, boucles, compteurs) et les boutons ne sont pas suivis, de sorte que les leurs, comme le `last_updated` de toutes les entités, repartent du redémarrage.
 
 ### Attributs
 
@@ -218,7 +218,7 @@ Un corps `PUT` ne modifie que les champs qu'il nomme. Les champs inconnus sont r
 
 `options` accepte `min`, `max` et `step` sur un `number` (ils restreignent ce qu'un écran propose ; la porte d'écriture vérifie toujours la plage propre du tag) et `max_length` et `pattern` sur un `text`. Les options d'un composite lui sont propres (voir chaque domaine plus bas), et un `PUT` qui les modifie est vérifié contre ses tags exactement comme l'a été la création. `sensor`, `binary_sensor`, `switch` et `alarm` n'en acceptent aucune.
 
-Une entité a aussi une place dans l'arbre des équipements et un ensemble de libellés : `equipment_id` (null pour suivre son appareil), le `area_id` en lecture seule selon lequel les clients regroupent, et `labels`. `PUT` accepte `equipment_id` et `labels` comme n'importe quel autre champ. Voir [l'arbre des équipements et les libellés](/fr/iot/equipment/).
+Une entité a aussi une place dans l'arbre des équipements et un ensemble de libellés : `equipment_id` (null pour suivre son appareil), le `area_id` en lecture seule selon lequel les clients regroupent, et `labels`. `PUT` accepte `equipment_id` et `labels` comme n'importe quel autre champ. Voir [Arbre de l'usine](/fr/iot/equipment/).
 
 ## Services
 
@@ -602,7 +602,7 @@ Les assistants sont la deuxième : `input_boolean`, `input_number`, `input_selec
 
 Les scripts sont la troisième : chaque script est une entité `script`, `script.<id>`, active tant qu'une exécution en cours existe dans un processus quelconque et inactive quand il n'y en a aucune. `turn_on` l'exécute avec les données du service comme champs, `turn_off` l'arrête, tous deux avec `scripts.run`. Supprimer un script met son entité en orpheline, comme supprimer une définition d'alarme. Voir [Scripts de procédure](/fr/iot/scripts/).
 
-Les recettes sont la quatrième : chaque recette est une entité `scene`, `scene.<id>`, dont l'état est le moment de sa dernière écriture vers l'usine et dont les attributs disent comment s'est passée sa plus récente application. `turn_on` l'applique, avec `recipes.apply` et l'autorisation propre de la recette quand elle en nomme une. Supprimer une recette met son entité en orpheline. Voir [Recettes de produit](/fr/iot/recipes/).
+Les recettes sont la quatrième : chaque recette est une entité `scene`, `scene.<id>`, dont l'état est le moment de sa dernière écriture vers l'usine et dont les attributs disent comment s'est passée sa plus récente application. `turn_on` l'applique, avec `recipes.apply` et l'autorisation propre de la recette quand elle en nomme une. Supprimer une recette met son entité en orpheline. Voir [Recettes de consignes](/fr/iot/recipes/).
 
 Le soleil est la cinquième : `binary_sensor.sun_up`, `sensor.sun_elevation` et `sensor.sun_azimuth`, calculés chaque seconde à partir de la latitude et de la longitude du site, sur la machine. Ils se lisent et n'acceptent aucun service. Un site sans position n'en a pas, et ceux qui restent de l'époque où il en avait une apparaissent indisponibles et disent quelles variables définir. Voir [le soleil](/fr/iot/sun/).
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Les agents disposent de `list_entities`, `get_states` et `call_service`. `call_service` passe par le même exécuteur de services que `POST /api/services/...`, de sorte que l'appel d'un agent est contrôlé par l'interrupteur MCP comme `write_tag` et audité contre l'entité avec la source `mcp`. Voir [MCP](/fr/iot/mcp/#entités).
+Les agents disposent de `list_entities`, `get_states` et `call_service`. `call_service` passe par le même exécuteur de services que `POST /api/services/...`, de sorte que l'appel d'un agent est contrôlé par l'interrupteur MCP comme `write_tag` et audité contre l'entité avec la source `mcp`. Voir [Accès pour les agents](/fr/iot/mcp/#entités).
 
 ### Automatisations
 
@@ -660,11 +660,11 @@ Le panneau contient l'état et ses horodatages, les commandes, une heure, six he
 
 **Nouvel équipement** (administrateur) construit un composite : choisissez le domaine, nommez-le, et choisissez un tag pour chaque rôle. Chaque rôle ne se voit proposer que des tags d'un type qui lui convient, et un rôle de commande montre les tags qui ne sont pas armés comme désactivés au lieu de les cacher. Ce qui est obligatoire est marqué mais n'est pas imposé par le formulaire : le registre décide, et son refus est affiché tel qu'il l'a écrit.
 
-**Usine** est l'arbre des équipements et les libellés. Voir [L'arbre des équipements et les libellés](/fr/iot/equipment/).
+**Usine** est l'arbre des équipements et les libellés. Voir [Arbre de l'usine](/fr/iot/equipment/).
 
 ## Sauvegarde et restauration
 
-`entities` et `entity_bindings` sont dans la sauvegarde, entity_id, personnalisations et tout. Cela inclut les composites, avec chaque rôle et chaque option, ce qui compte plus pour eux que pour tout le reste : l'entité d'un tag pourrait être reconstruite à partir de son tag, mais rien ne peut reconstruire un composite, sauf la sauvegarde. Les entités d'alarme reviennent avec leurs définitions, et une définition restaurée sans entité en reçoit une à la première synchronisation. Une sauvegarde faite avant cette version n'a aucune des deux tables ; restaurez-la, démarrez le Gateway, et la première synchronisation du registre donne à chaque tag restauré son entité. `entity_labels` est aussi dans la sauvegarde, et la restauration d'une sauvegarde antérieure à l'arbre des équipements est traitée dans [L'arbre des équipements et les libellés](/fr/iot/equipment/).
+`entities` et `entity_bindings` sont dans la sauvegarde, entity_id, personnalisations et tout. Cela inclut les composites, avec chaque rôle et chaque option, ce qui compte plus pour eux que pour tout le reste : l'entité d'un tag pourrait être reconstruite à partir de son tag, mais rien ne peut reconstruire un composite, sauf la sauvegarde. Les entités d'alarme reviennent avec leurs définitions, et une définition restaurée sans entité en reçoit une à la première synchronisation. Une sauvegarde faite avant cette version n'a aucune des deux tables ; restaurez-la, démarrez le Gateway, et la première synchronisation du registre donne à chaque tag restauré son entité. `entity_labels` est aussi dans la sauvegarde, et la restauration d'une sauvegarde antérieure à l'arbre des équipements est traitée dans [Arbre de l'usine](/fr/iot/equipment/).
 
 La migration 0007 ajoute trois colonnes à `write_audit`. Une sauvegarde faite avant elle se restaure toujours : la restauration charge un fichier qui a moins de colonnes que la table d'aujourd'hui dans les premières colonnes et laisse les nouvelles prendre leurs valeurs par défaut, car une migration qui ajoute une colonne l'ajoute toujours à la fin. Une sauvegarde d'une version plus récente est toujours refusée. Voir [Sauvegardes et restauration](/fr/iot/backup/).
 

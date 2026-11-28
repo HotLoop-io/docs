@@ -93,7 +93,7 @@ the Gateway too.
 The foundation. Every automation, helper, script and screen in HotLoop talks
 about entities, so they came first.
 Merged in PRs 1 through 6, after 4.15.3, and first released in 4.16.0. The whole
-thing is in [Entities](/iot/entities/) and [the equipment tree and labels](/iot/equipment/).
+thing is in [Entities](/iot/entities/) and [Plant tree](/iot/equipment/).
 
 - [x] Entity model: typed domains (sensor, binary sensor, switch, number, select,
       button, text, plus OT ones: valve, motor, PID loop, counter, alarm), a
@@ -128,13 +128,13 @@ thing is in [Entities](/iot/entities/) and [the equipment tree and labels](/iot/
       audited. Checked whole and refused whole, never clamped, written in order
       under one call id and never rolled back, read back from the device,
       immutable versions, applied from the UI, a rule, a script or MCP; see
-      [Recipes](/iot/recipes/)
+      [Setpoint recipes](/iot/recipes/)
 - [x] Logbook: one timeline of every state change, write, alarm and automation
-      run, per entity and per area ([The logbook](/iot/logbook/))
+      run, per entity and per area ([Logbook](/iot/logbook/))
 - [x] Blueprints: reusable automation templates. Typed inputs refused out of
       range, never clamped; a rule keeps the version it was made from until
       somebody reviews the upgrade and takes it; four built in; see
-      [Blueprints](/iot/blueprints/)
+      [Rule blueprints](/iot/blueprints/)
 - [x] The automation language: condition, wait and stop steps in a sequence,
       and `forSec` on a state trigger ("on for five minutes")
 
@@ -185,22 +185,22 @@ This is where "better and cooler" has to be obvious from across the room.
       and udhcpc; not yet against real devices on the bench. See
       [Network discovery](/iot/network-discovery/)
 - [x] CODESYS, the PLC's variables by the names the programmer gave them, through the runtime's own OPC UA server: discovery of what the application exports, reads and writes, a first Glass screen from the setup, and a reconnect with no hands after a restart or a download. Proven against a 4.22.0.0 runtime in a container running HotLoop's lab program and a second, much larger program, and on bare metal (2026-11-17). See [CODESYS](/iot/protocols/#codesys)
-- [x] BACnet/IP and SNMP, read-only, see [Protocols and drivers](/iot/protocols/)
+- [x] BACnet/IP and SNMP, read-only, see [Native drivers](/iot/protocols/)
 - [x] ONVIF cameras: discovery (WS-Discovery), device information, every media
       profile's stream and snapshot address (Media and Media2), PTZ position and
       commands, and the camera's own events as tags and logbook lines. Run
       against onvif_srvd, an ONVIF stack generated from ONVIF's own WSDL files, and
       every request held to ONVIF's schemas; no physical camera has been on the
-      bench. See ONVIF.md and [Protocols and drivers](/iot/protocols/#onvif)
+      bench. See ONVIF.md and [Native drivers](/iot/protocols/#onvif)
 - [x] Shelly native: Gen2 and later over RPC and a live websocket (a change and a
       button press arrive the moment they happen), and Gen1 over its own HTTP
       interface. Held to recordings of real devices; no Shelly has been on the
-      bench. See SHELLY.md and [Protocols and drivers](/iot/protocols/#shelly)
+      bench. See SHELLY.md and [Native drivers](/iot/protocols/#shelly)
 - [x] **Firmata**, for Arduinos over USB serial or TCP: digital and analog I/O, PWM,
       servo and I2C. Run against the Arduino project's own StandardFirmata on a
       simulated Uno (the firmware answers, not a program of ours); no physical
       board has been on the bench. See FIRMATA.md and
-      [Protocols and drivers](/iot/protocols/#firmata)
+      [Native drivers](/iot/protocols/#firmata)
 - [ ] UniFi, see [UniFi](#unifi)
 - [x] Sun, for anything outdoors: `binary_sensor.sun_up`, the sun's elevation
       and azimuth, and `sun` triggers at dawn, sunrise, noon, sunset and dusk
@@ -345,7 +345,7 @@ In order. Nothing in here writes to a controller until U5.
       cycle its port once, then alarm. Once, not forever.
       Built: the `device_silent_cycle_its_port` blueprint, on top of the port
       power cycle with its 15 minute cooldown and its protected ports, see
-      [Blueprints](/iot/blueprints/). The box stays unticked until it has cycled
+      [Rule blueprints](/iot/blueprints/). The box stays unticked until it has cycled
       a real PoE device's port on a real switch
 
 ### Protect, Access, and power
@@ -360,13 +360,13 @@ on real gear follows at the office.
       Built to the OpenAPI document for 7.4.102, with every path matching it: the `unifi-protect` device, cameras, sensors, lights and
       sirens as tags, motion and smart detections from the events stream, the
       siren and the alarm trigger as writes, and a snapshot route. Left: a
-      snapshot attached to an alarm notification. See [Protocols and drivers](/iot/protocols/#unifi-protect)
+      snapshot attached to an alarm notification. See [Native drivers](/iot/protocols/#unifi-protect)
 - [x] **Access.** Door position, door events into the logbook, and unlock as a
       write through the gate. Unlock from MCP is allowed through the write gate
       like any other write, and audited like any other write.
       Built to what the maintained open client records: the `unifi-access` device, each door's position
       and lock as tags, door events in the logbook, and unlock as a write. See
-      [Protocols and drivers](/iot/protocols/#unifi-access)
+      [Native drivers](/iot/protocols/#unifi-access)
 - [x] **SmartPower PDU.** Outlet power, on, off and cycle as tags, feeding the
       Phase 5 energy work. Built to the console's own outlet API: outlet on, power, current, voltage and cycle as tags of the UniFi
       Network device. See [UniFi Network](/iot/unifi/#smartpower-pdu-outlets)
@@ -400,17 +400,17 @@ back up and patch, and they are not adopting ours to get a trend.
 - [x] Subscribe to UADP over UDP, unicast or multicast, as a device
       (`opcua-pubsub`): Variant, DataValue and RawData fields, key, delta and
       keep alive frames, lost-message and configuration-change handling. See
-      [Protocols and drivers](/iot/protocols/#opc-ua-pubsub-uadp)
+      [Native drivers](/iot/protocols/#opc-ua-pubsub-uadp)
 - [x] Publish tags as UADP, in Edge and Gateway, beside the OPC UA server
-- [x] The OPC UA server answers HistoryRead from the history the Gateway keeps, raw and processed, so a client reads a tag's past from HotLoop itself. Only a variable the session may read is served. See [the OPC UA server](/edge/opc-ua-server/)
+- [x] The OPC UA server answers HistoryRead from the history the Gateway keeps, raw and processed, so a client reads a tag's past from HotLoop itself. Only a variable the session may read is served. See [OPC UA server](/edge/opc-ua-server/)
 - [x] A CODESYS publisher against it: HotLoop Transmitter 1.1.0, the CODESYS
       UADP publisher library, read by this subscriber (4.19.2) against a live
       CODESYS Control for Linux SL runtime
 - [ ] Message security (signed and encrypted NetworkMessages). Left: a Security Key Service (keys are static), and a
-      Siemens or Beckhoff publisher. See [Protocols and drivers](/iot/protocols/#opc-ua-pubsub-uadp)
+      Siemens or Beckhoff publisher. See [Native drivers](/iot/protocols/#opc-ua-pubsub-uadp)
 - [x] Delta frames from the publisher, as an option (`HOTLOOP_UADP_PUBLISH_DELTA_FRAMES`): only
       the changed fields between key frames. See
-      [Protocols and drivers](/iot/protocols/)
+      [Native drivers](/iot/protocols/)
 - [ ] DataSetMetaData and discovery messages
       so a subscriber can name the fields; array and structure fields in what
       the publisher sends, and structure fields in what the subscriber reads; events.
@@ -588,7 +588,7 @@ say what changed for a running site.
       `HOTLOOP_OPCUA_SERVER_ALLOW_X509` is set. The device driver signs in the
       same way with `userCertificate` and `userPrivateKey` (RSA, the key sealed
       like a password). A trusted CA with a name rule is not
-      built; see [the OPC UA server](/edge/opc-ua-server/#x509-user-certificates)
+      built; see [OPC UA server](/edge/opc-ua-server/#x509-user-certificates)
 - [x] Our OPC UA server always offered the deprecated `Basic128Rsa15` and
       `Basic256` policies. Off by default now, with
       `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` to turn them back on for a
@@ -626,7 +626,7 @@ say what changed for a running site.
       (every integer width, byte and word order, float patterns in hex), and
       every other driver that decodes a number checks the same list. Proven
       against a Modbus server that isn't ours, with all eight DX codes. Fixed,
-      see [Protocols and drivers](/iot/protocols/#no-data-values)
+      see [Native drivers](/iot/protocols/#no-data-values)
 - [x] A Modbus device that went silent with its socket open (pulled cable, hung
       PLC) was marked degraded, not down, and its entities sat on their last
       value until TCP gave up. Now it's down within one poll plus twice its
@@ -668,7 +668,7 @@ say what changed for a running site.
       `allowWrites`, which stays the master switch for the UI, the API and agents
       alike (off by default); a user's permissions, a tag's writable mark and its
       range apply to an agent as they do to the screen. The docs no longer tell
-      anybody to run a read-only agent. Fixed, see [MCP](/iot/mcp/#writing)
+      anybody to run a read-only agent. Fixed, see [Agent access](/iot/mcp/#writing)
 - [x] **MCP could read most of what it could not change.** Twenty-seven tools
       commanded equipment, ran scripts and applied recipes, and a blueprint could
       be previewed but never made into a rule, an alarm could be acknowledged but
@@ -680,7 +680,7 @@ say what changed for a running site.
       that route asks for, a reason, and the agent in the log. The write switches
       are the deployment's and have no route, so the settings route refuses them
       for an agent as it does for a screen. Fixed, see
-      [MCP](/iot/mcp/#changing-configuration)
+      [Agent access](/iot/mcp/#changing-configuration)
 - [x] **MCP could not bring in a CODESYS alarm export, read back most of what it
       changed, or check a body before saving it.** The alarms screen imports a
       CODESYS Export Alarms file, and the only way to do it from an agent was
@@ -692,14 +692,14 @@ say what changed for a running site.
       `validate_automation`, `validate_script` and `browse_device` are the
       editors' dry runs. A caller the write role leaves out can make the plain
       reads and nothing else. One hundred and sixty-three tools. `screen_export` and `screen_import` carry a screen between installs, the import a dry run unless told otherwise. Fixed, see
-      [MCP](/iot/mcp/#reads-and-dry-runs)
+      [Agent access](/iot/mcp/#reads-and-dry-runs)
 - [x] The MCP endpoint was open to anybody who could reach the port when no
       `HOTLOOP_MCP_TOKEN` was set (every chart sets one; a bare binary or a
       Quadlet unit didn't), and the process only said so in its log. It makes a
       token at its first start and keeps it in its database, `hotloop mcp-token`
       prints it, and a call without it is a `401`. Proved against the built
       binary: no token 401, a wrong one 401, the right one 200, the same one
-      after a restart. Fixed, see [MCP](/iot/mcp/)
+      after a restart. Fixed, see [Agent access](/iot/mcp/)
 - [x] **An 8 port switch's faceplate widened the whole page by about 115px on a
       phone.** Each column asked for 54px, so the eight were wider than the
       screen and the top bar and every card slid sideways with them. A port is a

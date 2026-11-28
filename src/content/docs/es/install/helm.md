@@ -126,7 +126,7 @@ opcuaClient:
     size: 64Mi
 ```
 
-Un dispositivo que se conecta a un servidor OPC UA seguro, o que inicia sesión con un usuario y una contraseña que el servidor exige cifradas, guarda un certificado y un almacén de confianza de certificados de servidor aprobados (`HOTLOOP_OPCUA_CLIENT_PKI_DIR`, `/data/opcua-client-pki`). Active esto antes de añadir un dispositivo así: el sistema de archivos raíz es de solo lectura, así que sin el volumen el dispositivo informa de un error que lo dice en lugar de conectarse con certificados que se perderían en el siguiente reinicio. Está desactivado por defecto porque añade un PersistentVolumeClaim a una instalación existente, que se queda en Pending en un clúster sin StorageClass por defecto. Los dispositivos anónimos en un canal sin protección no lo usan. Aprobar el certificado de un servidor, y todo lo demás sobre estos dispositivos, está en [Protocolos y drivers](/es/iot/protocols/#opc-ua-seguridad-y-credenciales).
+Un dispositivo que se conecta a un servidor OPC UA seguro, o que inicia sesión con un usuario y una contraseña que el servidor exige cifradas, guarda un certificado y un almacén de confianza de certificados de servidor aprobados (`HOTLOOP_OPCUA_CLIENT_PKI_DIR`, `/data/opcua-client-pki`). Active esto antes de añadir un dispositivo así: el sistema de archivos raíz es de solo lectura, así que sin el volumen el dispositivo informa de un error que lo dice en lugar de conectarse con certificados que se perderían en el siguiente reinicio. Está desactivado por defecto porque añade un PersistentVolumeClaim a una instalación existente, que se queda en Pending en un clúster sin StorageClass por defecto. Los dispositivos anónimos en un canal sin protección no lo usan. Aprobar el certificado de un servidor, y todo lo demás sobre estos dispositivos, está en [Controladores nativos](/es/iot/protocols/#opc-ua-seguridad-y-credenciales).
 
 ### Red
 
@@ -185,7 +185,7 @@ nodeSelector:
 
 ### Publicar hacia arriba con Sparkplug
 
-Un Gateway del borde también puede publicar todo lo que lee en uno central, como nodo de borde Sparkplug B. Consulte [Publicación en el borde y almacenamiento y reenvío](/es/edge/edge-publish/) para saber qué publica y cómo se comporta la cola de reenvío; esto es la parte del chart.
+Un Gateway del borde también puede publicar todo lo que lee en uno central, como nodo de borde Sparkplug B. Consulte [Publicación Sparkplug y almacenar y reenviar](/es/edge/edge-publish/) para saber qué publica y cómo se comporta la cola de reenvío; esto es la parte del chart.
 
 ```yaml
 edgePublish:

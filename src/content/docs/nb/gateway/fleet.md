@@ -3,7 +3,7 @@ title: "Flåtestyring"
 description: "Følg hvert Edge Relay gjennom Sparkplug-fødsler og -dødsfall, og send rebirth, omstart eller en ny enhetsfil uten å kjøre ut til boksen."
 ---
 
-Flåtestyring, siden 4.7.0, lar Gateway holde styr på registrerte edge relays, om de lever, og, for en autorisert operatør, be ett om å gjøre rebirth, starte på nytt eller ta i bruk en nylig sendt konfigurasjon. Av som standard (`HOTLOOP_FLEET_ENABLED`): en installasjon uten edge relays har ingen broker å peke den mot.
+Flåtestyring, siden 4.7.0, lar Gateway holde styr på registrerte edge relays, om de lever, og, for en autorisert operatør, be ett om å gjøre rebirth, starte på nytt eller ta i bruk en nylig sendt konfigurasjon. Slå den på med `HOTLOOP_FLEET_ENABLED` og pek den mot brokeren som edge relayene dine publiserer til.
 
 ## Hva det ikke er
 

@@ -426,7 +426,7 @@ the device's own inform, so the tests give it that way.
 ## UniFi Protect
 
 A separate device, protocol `unifi-protect`, because Protect has its own API and its
-own key. See [Protocols and drivers](/iot/protocols/#unifi-protect) for the tags, the events stream
+own key. See [Native drivers](/iot/protocols/#unifi-protect) for the tags, the events stream
 and the writes. The Integration API is the one the console documents
 (`/proxy/protect/integration/v1`, the key in the `X-API-KEY` header), and the
 key is made in the console's Integrations page; it can be revoked on its own, which
@@ -438,7 +438,7 @@ record and stays good.
 ## UniFi Access
 
 A separate device, protocol `unifi-access`, with its API token and port 12445. See
-[Protocols and drivers](/iot/protocols/#unifi-access). Unlocking is a write like any other: a
+[Native drivers](/iot/protocols/#unifi-access). Unlocking is a write like any other: a
 person arms `door.<id>.unlock`, and the write gate and the audit apply, from the screen,
 an automation or MCP alike.
 

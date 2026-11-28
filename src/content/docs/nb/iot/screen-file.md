@@ -73,7 +73,7 @@ Eksporter på den første installasjonen. På den andre må du sørge for at enh
 
 ## En CODESYS-visualisering
 
-Den samme importen leser en CODESYS-visualisering (IDE-ens egen eksport) og lager skjermen av den, og sier hva den utelot: [Importer en CODESYS-skjerm](/nb/iot/codesys-screen-import/).
+Den samme importen leser en CODESYS-visualisering (IDE-ens egen eksport) og lager skjermen av den, og sier hva den utelot: [CODESYS-skjermimport](/nb/iot/codesys-screen-import/).
 
 ## Hva som ikke er i versjon 1
 

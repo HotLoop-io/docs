@@ -73,7 +73,7 @@ UTF-8 JSON，最大 4 MiB。
 
 ## CODESYS 可视化
 
-同样的导入可以读取 CODESYS 可视化（IDE 的原生导出）并据此生成画面，同时说明它省略了什么：[导入 CODESYS 画面](/zh-hans/iot/codesys-screen-import/)。
+同样的导入可以读取 CODESYS 可视化（IDE 的原生导出）并据此生成画面，同时说明它省略了什么：[CODESYS 画面导入](/zh-hans/iot/codesys-screen-import/)。
 
 ## 版本 1 中没有的内容
 

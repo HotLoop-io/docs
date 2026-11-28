@@ -1,5 +1,5 @@
 ---
-title: "自动更新 :stable"
+title: "安全更新"
 description: "每台设备都跟随 stable 标签，由 Podman 移动该标签。说明更新做什么、回滚无法撤销什么，以及如何在您批准之前暂缓更新。"
 ---
 

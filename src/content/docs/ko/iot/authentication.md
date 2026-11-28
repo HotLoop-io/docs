@@ -7,7 +7,7 @@ HotLoop은 4.4.0부터 자체 로그인을 갖추고 있으며, 모든 제품이
 
 ## 요약
 
-- **로컬 사용자, bcrypt 비밀번호, 서버 측 세션.** 외부 ID 공급자는 아직 없습니다. 에이전트 인터페이스를 보호하는 별도의 Bearer 토큰 경계는 [MCP](/ko/iot/mcp/)를 참고하세요. 이 인증은 그 경계를 대체하지 않습니다.
+- **로컬 사용자, bcrypt 비밀번호, 서버 측 세션.** 외부 ID 공급자는 아직 없습니다. 에이전트 인터페이스를 보호하는 별도의 Bearer 토큰 경계는 [에이전트 액세스](/ko/iot/mcp/)를 참고하세요. 이 인증은 그 경계를 대체하지 않습니다.
 - **세 가지 역할: admin, operator, viewer.** admin은 사용자 관리를 포함해 모든 일을 할 수 있습니다. operator는 모든 것을 읽고, 태그를 쓰고, 알람을 확인하고, 자동화를 실행할 수 있습니다. viewer는 모든 것을 읽을 수만 있습니다. 더 좁은 권한이 필요하면 역할 대신 명시적인 권한 목록을 사용자에게 줄 수도 있습니다.
 - **세션은 쿠키 또는 Bearer 토큰입니다.** 클라이언트에 더 편한 쪽을 쓰면 됩니다. 브라우저 UI는 쿠키를 쓰고, 스크립트나 다른 서비스는 `Authorization: Bearer <token>`을 씁니다.
 - **공용 패널은 PIN 또는 배지로 로그인하고** 아무도 만지지 않으면 로그아웃하므로, 그곳의 모든 쓰기에는 사람의 이름이 남습니다. [키오스크 패널](#키오스크-패널-pin-또는-배지-그리고-유휴-로그아웃)을 참고하세요.
@@ -48,7 +48,7 @@ hotloop hash-password -password 'something-long'
 | 역할 | 할 수 있는 일 |
 |---|---|
 | **admin** | 모든 것: `*`. 사용자 생성, 비활성화, 삭제를 포함합니다. |
-| **operator** | 모든 화면을 읽습니다. 태그 쓰기(`POST /api/write`)와 명령 엔티티(`POST /api/services/...`), 헬퍼 설정(`helpers.write`, [헬퍼](/ko/iot/helpers/) 참고), 스크립트 실행과 중지(`scripts.run`, [스크립트](/ko/iot/scripts/) 참고), 레시피 적용(`recipes.apply`, [레시피](/ko/iot/recipes/) 참고), 블루프린트로 규칙 만들기와 업그레이드(`blueprints.apply`, [블루프린트](/ko/iot/blueprints/) 참고), 해당 역할에 제공되는 Glass 화면 보기(`dashboards.read`, [HotLoop Glass](/ko/iot/dashboards/) 참고), 사용한 에너지와 비용 읽기(`energy.read`, [에너지](/ko/iot/energy/) 참고. 미터나 요금제를 만드는 것은 admin의 `energy.write`입니다), 보드 재배치, 알람 확인/보류/보류 해제, 자동화 실행이 가능합니다. 장치, 태그, 알람, 자동화, 스크립트, 레시피, 블루프린트, Glass 화면의 *정의*는 편집할 수 없고, 사용자도 관리할 수 없습니다. |
+| **operator** | 모든 화면을 읽습니다. 태그 쓰기(`POST /api/write`)와 명령 엔티티(`POST /api/services/...`), 헬퍼 설정(`helpers.write`, [헬퍼](/ko/iot/helpers/) 참고), 스크립트 실행과 중지(`scripts.run`, [스크립트](/ko/iot/scripts/) 참고), 레시피 적용(`recipes.apply`, [설정값 레시피](/ko/iot/recipes/) 참고), 블루프린트로 규칙 만들기와 업그레이드(`blueprints.apply`, [블루프린트](/ko/iot/blueprints/) 참고), 해당 역할에 제공되는 Glass 화면 보기(`dashboards.read`, [HotLoop Glass](/ko/iot/dashboards/) 참고), 사용한 에너지와 비용 읽기(`energy.read`, [에너지](/ko/iot/energy/) 참고. 미터나 요금제를 만드는 것은 admin의 `energy.write`입니다), 보드 재배치, 알람 확인/보류/보류 해제, 자동화 실행이 가능합니다. 장치, 태그, 알람, 자동화, 스크립트, 레시피, 블루프린트, Glass 화면의 *정의*는 편집할 수 없고, 사용자도 관리할 수 없습니다. |
 | **viewer** | 모든 화면을 읽습니다. 그 외에는 아무것도 할 수 없습니다. |
 
 역할 대신 명시적인 `permissions` 목록을 사용자에게 줄 수 있으며, 이 목록은 역할에 더해지는 것이 아니라 역할을 **완전히 대체합니다**. 사용자는 "operator 역할"이거나 "정확히 이 권한들"이거나 둘 중 하나이고 둘 다는 아니므로, 누군가가 무엇을 할 수 있는지 확인할 곳은 한 군데뿐입니다.

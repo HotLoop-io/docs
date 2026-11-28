@@ -208,11 +208,11 @@ Una presa può essere una macchina, quindi nulla qui ne commuta una se una perso
 
 ## UniFi Protect
 
-Un dispositivo separato, protocollo `unifi-protect`, perché Protect ha una propria API e una propria chiave. Vedi [Protocolli e driver](/it/iot/protocols/#unifi-protect) per i tag, il flusso di eventi e le scritture. L'Integration API è quella che la console documenta (`/proxy/protect/integration/v1`, la chiave nell'intestazione `X-API-KEY`), e la chiave si crea nella pagina Integrations della console; può essere revocata da sola, e ciò non tocca l'accesso a Network. Il certificato è fissato come per il dispositivo Network. Il movimento delle telecamere richiede il websocket degli eventi: finché è giù, il movimento della telecamera si legge come errato e `site.events_live` legge 0. Lo stato proprio dei sensori è nel record REST e resta buono.
+Un dispositivo separato, protocollo `unifi-protect`, perché Protect ha una propria API e una propria chiave. Vedi [Driver nativi](/it/iot/protocols/#unifi-protect) per i tag, il flusso di eventi e le scritture. L'Integration API è quella che la console documenta (`/proxy/protect/integration/v1`, la chiave nell'intestazione `X-API-KEY`), e la chiave si crea nella pagina Integrations della console; può essere revocata da sola, e ciò non tocca l'accesso a Network. Il certificato è fissato come per il dispositivo Network. Il movimento delle telecamere richiede il websocket degli eventi: finché è giù, il movimento della telecamera si legge come errato e `site.events_live` legge 0. Lo stato proprio dei sensori è nel record REST e resta buono.
 
 ## UniFi Access
 
-Un dispositivo separato, protocollo `unifi-access`, con il suo token API e la porta 12445. Vedi [Protocolli e driver](/it/iot/protocols/#unifi-access). Sbloccare è una scrittura come ogni altra: una persona arma `door.<id>.unlock`, e il varco di scrittura e l'audit si applicano, dalla schermata, da un'automazione o da MCP allo stesso modo.
+Un dispositivo separato, protocollo `unifi-access`, con il suo token API e la porta 12445. Vedi [Driver nativi](/it/iot/protocols/#unifi-access). Sbloccare è una scrittura come ogni altra: una persona arma `door.<id>.unlock`, e il varco di scrittura e l'audit si applicano, dalla schermata, da un'automazione o da MCP allo stesso modo.
 
 ## Cosa è verificato
 

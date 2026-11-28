@@ -7,7 +7,7 @@ HotLoop 自 4.4.0 起有了自己的登录，每个产品默认都要求登录�
 
 ## 简要说明
 
-- **本地用户、bcrypt 密码、服务器端会话。** 目前没有外部身份提供方，保护代理接口的另一道 Bearer 令牌边界见 [MCP](/zh-hans/iot/mcp/)，本机制不取代它。
+- **本地用户、bcrypt 密码、服务器端会话。** 目前没有外部身份提供方，保护代理接口的另一道 Bearer 令牌边界见 [代理访问](/zh-hans/iot/mcp/)，本机制不取代它。
 - **三种角色：admin、operator、viewer。** admin 可以做所有事，包括管理用户。operator 可以读取一切，写入变量、确认报警、触发自动化。viewer 可以读取一切，别的都不行。也可以给用户一份明确的权限列表来取代角色，用于更窄的需求。
 - **会话是一个 Cookie 或一个 Bearer 令牌**，客户端觉得哪个方便就用哪个。浏览器界面使用 Cookie，脚本或其他服务使用 `Authorization: Bearer <token>`。
 - **共用面板用 PIN 或工牌登录**，没人操作时自动退出，所以那里的每一次写入都是某个人的名字。见[自助终端面板](#自助终端面板pin-或工牌以及空闲退出)。
@@ -48,7 +48,7 @@ hotloop hash-password -password 'something-long'
 | 角色 | 可以做什么 |
 |---|---|
 | **admin** | 一切：`*`。包括创建、停用和删除用户。 |
-| **operator** | 读取每个画面。写入变量（`POST /api/write`）和向命令实体下达指令（`POST /api/services/...`），设置辅助项（`helpers.write`，见[辅助项](/zh-hans/iot/helpers/)），运行和停止脚本（`scripts.run`，见[脚本](/zh-hans/iot/scripts/)），应用配方（`recipes.apply`，见[配方](/zh-hans/iot/recipes/)），从蓝图创建规则并升级规则（`blueprints.apply`，见[蓝图](/zh-hans/iot/blueprints/)），查看提供给该角色的 Glass 画面（`dashboards.read`，见[HotLoop Glass](/zh-hans/iot/dashboards/)），读取用电量及其成本（`energy.read`，见[能源](/zh-hans/iot/energy/)；创建电表或电价是 `energy.write`，属于 admin），重新排列看板，确认、搁置、取消搁置报警，触发自动化。不能编辑设备、变量、报警、自动化、脚本、配方、蓝图或 Glass 画面的*定义*，也不能管理用户。 |
+| **operator** | 读取每个画面。写入变量（`POST /api/write`）和向命令实体下达指令（`POST /api/services/...`），设置辅助项（`helpers.write`，见[辅助项](/zh-hans/iot/helpers/)），运行和停止脚本（`scripts.run`，见[脚本](/zh-hans/iot/scripts/)），应用配方（`recipes.apply`，见[设定值配方](/zh-hans/iot/recipes/)），从蓝图创建规则并升级规则（`blueprints.apply`，见[蓝图](/zh-hans/iot/blueprints/)），查看提供给该角色的 Glass 画面（`dashboards.read`，见[HotLoop Glass](/zh-hans/iot/dashboards/)），读取用电量及其成本（`energy.read`，见[能源](/zh-hans/iot/energy/)；创建电表或电价是 `energy.write`，属于 admin），重新排列看板，确认、搁置、取消搁置报警，触发自动化。不能编辑设备、变量、报警、自动化、脚本、配方、蓝图或 Glass 画面的*定义*，也不能管理用户。 |
 | **viewer** | 读取每个画面。别的都不行。 |
 
 可以给用户一份明确的 `permissions` 列表来取代角色，它**完全替换**角色而不是在角色之上追加，一个用户要么是“operator 角色”，要么是“恰好这些权限”，绝不是两者兼有，这样要知道某人能做什么，只需要看一个地方。

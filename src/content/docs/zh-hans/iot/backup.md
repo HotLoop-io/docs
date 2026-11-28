@@ -47,11 +47,11 @@ energy_buckets → fleet_members → report_definitions →
 report_runs → entity_state_log → tag_history
 ```
 
-（节选；`backup.Tables` 是完整列表，包含实体和设备表以及 `entity_last_state`。）日志簿的 `entity_state_log` 在两种历史模式下都按月分区，排在 `tag_history` 之前，后者是唯一比它更大的表。恢复在它的任何月度分区存在之前加载其行，所以这些行会落入默认分区。日志簿的维护在记录数据的 Gateway 启动时，会围绕属于它们的行创建上个月和这个月的分区，并在旧行超过保留期时将其从默认分区中删除，因此保留期会作用于每一条恢复的行。参见[日志簿](/zh-hans/iot/logbook/)。
+（节选；`backup.Tables` 是完整列表，包含实体和设备表以及 `entity_last_state`。）日志簿的 `entity_state_log` 在两种历史模式下都按月分区，排在 `tag_history` 之前，后者是唯一比它更大的表。恢复在它的任何月度分区存在之前加载其行，所以这些行会落入默认分区。日志簿的维护在记录数据的 Gateway 启动时，会围绕属于它们的行创建上个月和这个月的分区，并在旧行超过保留期时将其从默认分区中删除，因此保留期会作用于每一条恢复的行。参见[日志簿与事件时间线](/zh-hans/iot/logbook/)。
 
 脚本会带着它们的历史一起回来。备份在运行中途抓到的一次运行会以 `running` 回来，Gateway 第一次启动时把它标记为已取消，`interrupted by restart`，与被崩溃打断的运行相同：没有任何东西会继续一次运行。参见[脚本](/zh-hans/iot/scripts/)。
 
-配方会带着每个版本和每次应用一起回来。备份在应用到一半时抓到的应用会以 `applying` 回来，Gateway 第一次启动时把它标记为 `failed`，并指向它在写入审计中的调用 id：没有任何东西会继续一次，也没有任何东西会撤销一次。参见[配方](/zh-hans/iot/recipes/)。
+配方会带着每个版本和每次应用一起回来。备份在应用到一半时抓到的应用会以 `applying` 回来，Gateway 第一次启动时把它标记为 `failed`，并指向它在写入审计中的调用 id：没有任何东西会继续一次，也没有任何东西会撤销一次。参见[设定值配方](/zh-hans/iot/recipes/)。
 
 `schema_migrations` 被刻意排除：`store.Migrate` 会根据内嵌的迁移重建它以及每张表的 DDL。它是 `backup.ExcludedTables` 中唯一的条目，该列表记录了每张被排除的表为什么被排除。
 

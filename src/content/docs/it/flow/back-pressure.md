@@ -1,5 +1,5 @@
 ---
-title: "Back-pressure, in piena vista"
+title: "Limiti di coda"
 description: "Un tetto su ogni coda, una regola per ciò che accade al tetto e un grafico di ogni messaggio che non ci è stato, prima che diventi un arresto per memoria."
 ---
 

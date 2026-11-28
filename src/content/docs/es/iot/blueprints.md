@@ -118,7 +118,7 @@ Se rechaza eliminar un blueprint con el que se haya hecho alguna regla, y se nom
 
 ## Agentes
 
-Un agente recibe `list_blueprints`, `preview_blueprint` e `instantiate_blueprint` (y `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` y `delete_blueprint`): encuentra el blueprint adecuado, deduce las entradas, muestra lo que haría la regla y la crea, por la misma ruta que usa la pantalla, con las mismas comprobaciones de entradas y el nombre del agente anotado en el libro de registro. Una regla es una orden permanente de dar órdenes a los equipos cada vez que se dispara su disparador, así que la vista previa va primero, y cada escritura que la regla haga después se encuentra con la puerta de escritura. Consulte [MCP](/es/iot/mcp/#blueprints).
+Un agente recibe `list_blueprints`, `preview_blueprint` e `instantiate_blueprint` (y `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` y `delete_blueprint`): encuentra el blueprint adecuado, deduce las entradas, muestra lo que haría la regla y la crea, por la misma ruta que usa la pantalla, con las mismas comprobaciones de entradas y el nombre del agente anotado en el libro de registro. Una regla es una orden permanente de dar órdenes a los equipos cada vez que se dispara su disparador, así que la vista previa va primero, y cada escritura que la regla haga después se encuentra con la puerta de escritura. Consulte [Acceso para agentes](/es/iot/mcp/#blueprints).
 
 ## Dónde queda todo
 

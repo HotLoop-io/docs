@@ -7,7 +7,7 @@ Gateway 通过 HTTP 响应的每一个调用，以及每个调用需要什么、
 
 本页会与代码对照检查。因此路由列表以及谁可以调用它们，并不是对某个旧版 API 的描述。下面的请求和响应格式取自一个正在运行的 Gateway，测试并不检查这些格式，所以如果您修改了某个处理程序，请同时修改本页中对应的部分。
 
-每项功能更深入的背景见各自的页面：[认证与用户](/zh-hans/iot/authentication/)、[实体](/zh-hans/iot/entities/)、[设备树与标签](/zh-hans/iot/equipment/)、[自动化](/zh-hans/iot/automations/)、[计划报表](/zh-hans/gateway/reports/)、[设备群管理](/zh-hans/gateway/fleet/)、[报警通知](/zh-hans/iot/notifications/)、[备份与恢复](/zh-hans/iot/backup/)和 [MCP](/zh-hans/iot/mcp/)。本页是清单，那些页面讲原因。
+每项功能更深入的背景见各自的页面：[认证与用户](/zh-hans/iot/authentication/)、[实体](/zh-hans/iot/entities/)、[工厂树](/zh-hans/iot/equipment/)、[自动化](/zh-hans/iot/automations/)、[计划报表](/zh-hans/gateway/reports/)、[设备群管理](/zh-hans/gateway/fleet/)、[报警通知](/zh-hans/iot/notifications/)、[备份与恢复](/zh-hans/iot/backup/)和 [代理访问](/zh-hans/iot/mcp/)。本页是清单，那些页面讲原因。
 
 ## 约定
 
@@ -645,7 +645,7 @@ Gateway 知道的每一种协议，以及本构建是否带有它的驱动。
 
 ## 设备
 
-设备是通过一种协议建立的一个连接。`config` 和 `address` 里放什么取决于协议：参见[协议与驱动](/zh-hans/iot/protocols/)。
+设备是通过一种协议建立的一个连接。`config` 和 `address` 里放什么取决于协议：参见[原生驱动](/zh-hans/iot/protocols/)。
 
 ### `GET /api/devices`
 
@@ -676,7 +676,7 @@ Gateway 知道的每一种协议，以及本构建是否带有它的驱动。
 | `description` | string | |
 | `pollIntervalMs`, `timeoutMs` | int | 0 表示取运行时默认值。轮询间隔的下限是 `HOTLOOP_MIN_POLL_INTERVAL` |
 | `site`, `area`, `line` | string | 按名称把设备放入设备树，必要时创建节点 |
-| `equipmentId` | int | 改为把它放在树的某个节点上；此时 `site`、`area` 和 `line` 取自该节点。参见[设备树与标签](/zh-hans/iot/equipment/) |
+| `equipmentId` | int | 改为把它放在树的某个节点上；此时 `site`、`area` 和 `line` 取自该节点。参见[工厂树](/zh-hans/iot/equipment/) |
 | `config` | object | 协议自己的选项。凭据遵循[只写规则](#机密只写不读) |
 
 运行时字段（`state`、`lastPoll`、`tagCount` 等）是只读的；发回去也会被忽略。返回已保存的设备，已作脱敏处理。协议没有驱动、校验失败或违反凭据规则时返回 `400`；运行时会立即带着它重新加载。
@@ -820,7 +820,7 @@ HotLoop 拥有的每个 UniFi 设备，无论是否在运行，供 UniFi 界面�
 
 ### `GET /api/unifi-protect/{id}/cameras/{camera}/snapshot`
 
-Protect 摄像头的当前画面，一张 JPEG（`Content-Type: image/jpeg`，`Cache-Control: no-store`），在被请求时从控制台获取；这是唯一会自己发出请求的 UniFi 路由。`{id}` 是协议为 `unifi-protect` 的设备，`{camera}` 是控制台给摄像头的 id（其变量 `cam.<id>.online` 中的 `<id>`）。当设备不是已连接的 Protect 设备时返回 `404`；当摄像头离线或控制台拒绝密钥时返回 `502` 并附上控制台给出的原因。参见[协议与驱动](/zh-hans/iot/protocols/#unifi-protect)。
+Protect 摄像头的当前画面，一张 JPEG（`Content-Type: image/jpeg`，`Cache-Control: no-store`），在被请求时从控制台获取；这是唯一会自己发出请求的 UniFi 路由。`{id}` 是协议为 `unifi-protect` 的设备，`{camera}` 是控制台给摄像头的 id（其变量 `cam.<id>.online` 中的 `<id>`）。当设备不是已连接的 Protect 设备时返回 `404`；当摄像头离线或控制台拒绝密钥时返回 `502` 并附上控制台给出的原因。参见[原生驱动](/zh-hans/iot/protocols/#unifi-protect)。
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
@@ -976,7 +976,7 @@ ONVIF 摄像头配置文件的当前画面，一张 JPEG（`Content-Type` 与摄
 
 ## 集成
 
-针对人让 HotLoop 去对接的某一类设备的配置流程：询问该集成需要什么，用答案去查看真实设备，并根据发现的内容创建设备及其变量。参见[集成](/zh-hans/iot/integrations/)。
+针对人让 HotLoop 去对接的某一类设备的配置流程：询问该集成需要什么，用答案去查看真实设备，并根据发现的内容创建设备及其变量。参见[引导式集成](/zh-hans/iot/integrations/)。
 
 **这里没有任何东西会启用任何东西。** 一次设置创建的每个变量都是只读的。启用它是 `POST /api/tags`，和其他所有点一样。
 
@@ -1084,7 +1084,7 @@ ONVIF 摄像头配置文件的当前画面，一张 JPEG（`Content-Type` 与摄
 | `writable` | bool | **从所有途径（界面、自动化、实体、MCP）启用该变量的写入。** 省略时为 `false` |
 | `hasRange`, `minValue`, `maxValue` | bool, number, number | 设置了 `hasRange` 时，超出范围的写入会被拒绝（绝不截断） |
 | `scale`, `offset` | number | 工程值 = 原始值 x 比例 + 偏移。比例为 0 时按 1 处理 |
-| `noData` | list | 表示“没有测量值”的原始值，每项是 `{"raw", "reason"}`。`raw` 是字符串（`"0x8005"`、`"-32763"`）或裸数字，并以字符串形式返回。原始值在该列表中的读数，质量为坏并带该 `reason`，在 `scale` 和 `offset` 之前检查。最多 32 个代码。不是整数、被列出两次或不可能是该点类型的代码返回 `400`。每种类型该怎么写以及 Yokogawa DX 的示例，参见[协议与驱动](/zh-hans/iot/protocols/#无数据值) |
+| `noData` | list | 表示“没有测量值”的原始值，每项是 `{"raw", "reason"}`。`raw` 是字符串（`"0x8005"`、`"-32763"`）或裸数字，并以字符串形式返回。原始值在该列表中的读数，质量为坏并带该 `reason`，在 `scale` 和 `offset` 之前检查。最多 32 个代码。不是整数、被列出两次或不可能是该点类型的代码返回 `400`。每种类型该怎么写以及 Yokogawa DX 的示例，参见[原生驱动](/zh-hans/iot/protocols/#无数据值) |
 | `deadband`, `deadbandPercent` | number | 小于该值的变化不会写入历史数据 |
 | `deviceClass` | string | 变量的实体起始所用的类别（`power`、`connectivity`、`temperature` 等），在对其领域有意义时使用。创建变量时采用，替换时忽略：此后类别归实体所有，请在那里修改 |
 
@@ -1451,7 +1451,7 @@ ONVIF 摄像头配置文件的当前画面，一张 JPEG（`Content-Type` 与摄
 
 ## 设备与标签
 
-ISA-95 树（企业、站点、区域、产线、单元、设备单元、设备）以及自由格式的标签。使用 snake_case。所有角色都可读取；只有管理员可以修改，因为重命名或移动一个节点会重写其下每台设备的站点、区域和产线。参见[设备树与标签](/zh-hans/iot/equipment/)。
+ISA-95 树（企业、站点、区域、产线、单元、设备单元、设备）以及自由格式的标签。使用 snake_case。所有角色都可读取；只有管理员可以修改，因为重命名或移动一个节点会重写其下每台设备的站点、区域和产线。参见[工厂树](/zh-hans/iot/equipment/)。
 
 ### `GET /api/equipment`
 
@@ -1739,7 +1739,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 ## 配方
 
-一起应用的一组值:某个产品等级的设定值,一次换型。每一组同时也是一个实体,`scene.<id>`。配方在任何内容发出之前会被整体检查,并因任何原因被整体拒绝;它的目标随后在同一个调用 id 下按顺序发出,第一个失败的会停止其余的,且不会撤销任何东西;写入的每个值都会从设备读回。全部内容见[配方](/zh-hans/iot/recipes/)。
+一起应用的一组值:某个产品等级的设定值,一次换型。每一组同时也是一个实体,`scene.<id>`。配方在任何内容发出之前会被整体检查,并因任何原因被整体拒绝;它的目标随后在同一个调用 id 下按顺序发出,第一个失败的会停止其余的,且不会撤销任何东西;写入的每个值都会从设备读回。全部内容见[设定值配方](/zh-hans/iot/recipes/)。
 
 配方的名称、描述、设备节点和权限就地更改。它所写入的内容(`targets`、`params`、`precondition`、`verify_sec`)是一个版本,而版本永远不会被修改:保存新内容会存为下一个版本。
 
@@ -1936,7 +1936,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 | `skipAssignments` | 去掉文件中的 `screens` 和 `homeFor`,它们属于创建该文件的安装。`roles` 保留。 |
 | `remap` | 在这里如何称呼各项:`tags`(整键到整键,按文件指出变量的方式,或在 `devices` 移动它之后读取的方式)、`devices`(id 到 id,同时也会移动 `tags` 中未指明的每个变量的设备部分)、`entities`、`scripts`、`recipes` 和 `equipment`(id 到 id)。屏幕上没有任何东西使用的条目是一条警告。 |
 | `dryRun` | 返回报告,不保存任何内容。始终为 `200`。 |
-| `codesys`, `visualization` | 代替 `file`:CODESYS 原生导出的文本,以及它包含多个时要取用的可视化。此时报告中带有一个 `conversion`,说明每个元素变成了什么、什么被舍弃。参见[导入 CODESYS 屏幕](/zh-hans/iot/codesys-screen-import/)。 |
+| `codesys`, `visualization` | 代替 `file`:CODESYS 原生导出的文本,以及它包含多个时要取用的可视化。此时报告中带有一个 `conversion`,说明每个元素变成了什么、什么被舍弃。参见[CODESYS 画面导入](/zh-hans/iot/codesys-screen-import/)。 |
 
 无论是否保存了内容,响应都是一份报告:
 
@@ -2140,7 +2140,7 @@ HTML 以 `sandbox` Content-Security-Policy 提供:报表是用来阅读的文档
 
 ### `GET /api/sites`
 
-Gateway 联合的每个站点,通过 MCP 并行询问其工厂状态,每个 6 秒,这样一个失联的站点就不会拖住其余站点。站点就是配置中的出站 MCP 服务器。参见 [MCP](/zh-hans/iot/mcp/#站点联合)。
+Gateway 联合的每个站点,通过 MCP 并行询问其工厂状态,每个 6 秒,这样一个失联的站点就不会拖住其余站点。站点就是配置中的出站 MCP 服务器。参见 [代理访问](/zh-hans/iot/mcp/#站点联合)。
 
 ```json
 {"configured":true,
@@ -2283,7 +2283,7 @@ OPC UA 服务器正在做什么，以及客户端如何登录。`state` 是 `act
 
 ### `GET /api/logbook`
 
-一条关于发生了什么的时间线,最新的在前:实体状态变化、写入、报警转换、自动化和脚本的运行,以及来自系统日志的配置更改和服务调用。各条轨迹在原处被读取并合并,所以每条保留自己的保留期。数值读数不在其中:那是 `GET /api/history` 的用途。参见[日志簿](/zh-hans/iot/logbook/)。
+一条关于发生了什么的时间线,最新的在前:实体状态变化、写入、报警转换、自动化和脚本的运行,以及来自系统日志的配置更改和服务调用。各条轨迹在原处被读取并合并,所以每条保留自己的保留期。数值读数不在其中:那是 `GET /api/history` 的用途。参见[日志簿与事件时间线](/zh-hans/iot/logbook/)。
 
 | 查询 | <span class="sr-only">详情</span> |
 |---|---|
@@ -2366,7 +2366,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-未配置令牌时,HotLoop 会在首次启动时生成一个并保存在它的数据库中(`hotloop mcp-token` 会打印它),所以端点永远不会敞开。智能体和其他调用者一样:它读取和写入,它的写入与所有人的写入一样经过同一个写入门,并以 `mcp:<client name>` 被审计。工具和资源见 [MCP](/zh-hans/iot/mcp/)。
+未配置令牌时,HotLoop 会在首次启动时生成一个并保存在它的数据库中(`hotloop mcp-token` 会打印它),所以端点永远不会敞开。智能体和其他调用者一样:它读取和写入,它的写入与所有人的写入一样经过同一个写入门,并以 `mcp:<client name>` 被审计。工具和资源见 [代理访问](/zh-hans/iot/mcp/)。
 
 ```
 POST /mcp

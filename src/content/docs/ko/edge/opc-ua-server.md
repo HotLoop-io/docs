@@ -123,7 +123,7 @@ OPC UA 쓰기 경로라면 그 게이트를 거치고, 주체를 감사 추적�
 
 대시보드의 작업 관리자는 장비의 CPU, 메모리, 디스크, 실시간 지터를 장비 자체에서 읽습니다. HotLoop이 이를 장치로 게시하고 서버가 그 이력([이력](#이력))을 제공하므로, 대시보드는 이를 위해 자체 데이터베이스를 읽지 않습니다. 무엇이 구현되어 있고 어떻게 켜는지는 다음과 같습니다.
 
-* **장치.** `HOTLOOP_BOX_HEALTH_NODE`를 설정하면(차트가 Kubernetes 노드 이름으로 설정합니다) HotLoop이 정확히 그 이름을 ID로 가진 장치를 `boxhealth` 프로토콜([프로토콜과 드라이버](/ko/iot/protocols/#박스-상태))로 만듭니다. 태그는 `cpu_util_pct`, `mem_util_pct`, `disk_util_pct`(장비 자체의 디스크), `data_util_pct`(HotLoop이 데이터를 두는 볼륨)이며, `HOTLOOP_BOX_HEALTH_JITTER_FILE`이 실시간 에이전트가 쓰는 JSON 파일을 가리킬 때만 `rtos_jitter_core1_us`, `rtos_jitter_core2_us`, `rtos_jitter_core3_us`가 추가됩니다. 이들의 OPC UA 노드 ID는 네임스페이스 `urn:hotloop:ua:gateway`에서 문자열 식별자 `<device id>/<tag>`를 가집니다.
+* **장치.** `HOTLOOP_BOX_HEALTH_NODE`를 설정하면(차트가 Kubernetes 노드 이름으로 설정합니다) HotLoop이 정확히 그 이름을 ID로 가진 장치를 `boxhealth` 프로토콜([네이티브 드라이버](/ko/iot/protocols/#박스-상태))로 만듭니다. 태그는 `cpu_util_pct`, `mem_util_pct`, `disk_util_pct`(장비 자체의 디스크), `data_util_pct`(HotLoop이 데이터를 두는 볼륨)이며, `HOTLOOP_BOX_HEALTH_JITTER_FILE`이 실시간 에이전트가 쓰는 JSON 파일을 가리킬 때만 `rtos_jitter_core1_us`, `rtos_jitter_core2_us`, `rtos_jitter_core3_us`가 추가됩니다. 이들의 OPC UA 노드 ID는 네임스페이스 `urn:hotloop:ua:gateway`에서 문자열 식별자 `<device id>/<tag>`를 가집니다.
 * **장비의 수치.** 차트는 호스트의 루트를 `/host`에, 호스트의 `/proc`를 `/host/proc`에 둘 다 읽기 전용으로 마운트하고 노드 이름을 **기본으로** 설정합니다(`opcuaServer.dashboard.boxHealth.enabled: true`). 그래서 HotLoop을 설치하는 즉시 대시보드의 작업 관리자가 동작합니다. `/host`의 statfs와 CPU, 메모리 카운터만 읽고 추가 권한은 주지 않습니다. 제한된 Pod Security 프로필을 적용하는 클러스터는 hostPath를 거부합니다. 그런 곳에서는 `enabled: false`(장치도 마운트도 없음) 또는 `hostMount: false`(장치는 있지만 장비의 디스크와 CPU가 Bad로 읽히고 무엇을 마운트해야 하는지 알려 줌)로 설정하세요. 이 장치에는 OPC UA 서버가 필요하지 않습니다.
 * **읽기만 되는 로그인.** 차트는 첫 설치 때 정확히 `tags.read`와 `values.read`(역할이 아니라 명시적 권한 목록)를 가진 사용자 `embernet-dashboard-read`를 만들고, 생성된 비밀번호를 Secret `<release>-opcua-dashboard`(키 `username`, `password`, `password-hash`)에 보관합니다. 업그레이드해도 비밀번호는 바뀌지 않습니다. 이미 있는 계정은 재시작으로 바뀌지 않습니다.
 * **대시보드의 인증서.** 대시보드는 인증서마다 키 하나, 이름은 `<sha1 thumbprint>.crt`인 Secret `<release>-opcua-trust`를 만듭니다. 차트는 이를 선택 사항으로 `/etc/hotloop/opcua-trust`에 마운트하고, 서버는 그 파일들을 `trusted/`(`HOTLOOP_OPCUA_SERVER_TRUST_DIR`)에 유지합니다. 시작할 때와 30초마다 새 파일은 추가하고, 바뀐 파일은 다시 쓰고, Secret에서 빠진 파일은 다시 제거합니다. 운영자가 `trusted/`에 직접 넣은 파일은 건드리지 않으며, 같은 이름의 Secret 키보다 우선합니다.
@@ -200,7 +200,7 @@ OPC UA는 사용자뿐 아니라 애플리케이션도 인증합니다. 서버�
 
 **애플리케이션 신뢰 목록과 다릅니다.** `<PKI_DIR>/trusted/`에 있는 클라이언트 애플리케이션 인증서는 클라이언트가 보안 채널을 열 수 있게 할 뿐 로그인이 아닙니다. 사용자 인증서는 다른 객체로, 사람의 것이며 사용자에게 연결됩니다. 클라이언트 쪽에서는 하나의 인증서가 둘 다에 쓰일 수 있지만, 서버는 이를 두 가지 행위로 다룹니다.
 
-**HotLoop 자체 클라이언트**도 이 방식으로 로그인합니다. [프로토콜과 드라이버](/ko/iot/protocols/#opc-ua)의 `userCertificate`와 `userPrivateKey`를 참조하세요.
+**HotLoop 자체 클라이언트**도 이 방식으로 로그인합니다. [네이티브 드라이버](/ko/iot/protocols/#opc-ua)의 `userCertificate`와 `userPrivateKey`를 참조하세요.
 
 구현되지 않은 것: 클라이언트 인증서를 보증하도록 신뢰되는 인증 기관, 그리고 이를 사용자에 대응시키는 이름 규칙. 레지스트리는 클라이언트 인증서를 하나씩 연결하는 공장을 다루며, CA는 이를 대체하는 것이 아니라 보태는 기능이 될 것입니다.
 
@@ -274,7 +274,7 @@ Ignition Gateway(포트 8088의 웹 UI)에서는 다음과 같이 합니다.
 
 - **`Bad_SecurityChecksFailed`는 두 가지 다른 뜻입니다.** Ignition은 HotLoop이 Ignition의 인증서를 거부할 때(4단계, 메시지에 이유가 없음)와 Ignition이 HotLoop의 인증서를 거부할 때(5단계, 메시지에 *unable to find valid certification path*가 나옴) 같은 상태를 보여 줍니다. 먼저 HotLoop의 `rejected/`를 보세요.
 - **HotLoop을 다시 배포해도 인증서가 유지됩니다.** 4.15.3까지는 그렇지 않았습니다. 인증서가 컨테이너를 다시 만들 때마다 바뀌는 컨테이너 호스트 이름을 포함해야 해서, 업그레이드할 때마다 새 인증서가 만들어졌고 누군가 다시 신뢰할 때까지 Ignition이 서버를 거부했습니다. [서버 인증서](#서버-인증서)를 참조하세요. PKI 볼륨을 잃으면 인증서는 여전히 바뀝니다.
-- **숫자로 선언된 텍스트 태그는 `Bad_TypeMismatch`로 읽힙니다.** HotLoop은 태그를 선언된 형식으로 게시하며, "RUNNING"을 담은 `float` 태그는 Double일 수 없습니다. 4.15.3까지 Discover tags가 만든 태그는 모두 `float`로 선언되었습니다. [프로토콜과 드라이버](/ko/iot/protocols/#opc-ua)를 참조하세요. `string`으로 선언하세요.
+- **숫자로 선언된 텍스트 태그는 `Bad_TypeMismatch`로 읽힙니다.** HotLoop은 태그를 선언된 형식으로 게시하며, "RUNNING"을 담은 `float` 태그는 Double일 수 없습니다. 4.15.3까지 Discover tags가 만든 태그는 모두 `float`로 선언되었습니다. [네이티브 드라이버](/ko/iot/protocols/#opc-ua)를 참조하세요. `string`으로 선언하세요.
 - **쓰기는 거부되며 Ignition은 이유를 흐립니다.** HotLoop은 `Bad_NotWritable`로 응답합니다. Ignition 자체의 OPC UA 서버는 같은 태그에 쓰도록 하면 일반적인 `Bad`(0x80000000)만 전달합니다. Ignition 태그의 값은 바뀌지 않습니다.
 - **더 이상 권장되지 않는 정책은 켜 둔 경우에만 동작합니다.** Ignition은 `Basic128Rsa15`와 `Basic256`을 제공합니다. 연결에서 `Basic256Sha256` 또는 `Aes` 정책 중 하나를 선택하세요.
 - **체험 기간.** 라이선스가 없는 8.3 게이트웨이는 두 시간 동안 실행된 뒤 Gateway 웹 UI에서 체험을 초기화할 때까지 실행을 멈춥니다. 만료되면 태그가 오래된 값이 되는데, 이는 연결이 아니라 Ignition의 동작입니다.

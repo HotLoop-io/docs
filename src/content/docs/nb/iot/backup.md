@@ -47,11 +47,11 @@ energy_buckets → fleet_members → report_definitions →
 report_runs → entity_state_log → tag_history
 ```
 
-(Forkortet; `backup.Tables` er hele listen, med entitets- og utstyrstabellene og `entity_last_state`.) Loggbokens `entity_state_log` er partisjonert per måned i begge historikkmodusene og kommer rett før `tag_history`, den eneste tabellen som er større. En gjenoppretting laster radene før noen av de månedlige partisjonene finnes, så de havner i standardpartisjonen. Loggbokens vedlikehold, når en Gateway som tar opp, starter, lager forrige og denne månedens partisjoner rundt radene som hører hjemme i dem, og sletter eldre rader fra standardpartisjonen etter hvert som de passerer oppbevaringstiden, så oppbevaringen når hver gjenopprettet rad. Se [loggboken](/nb/iot/logbook/).
+(Forkortet; `backup.Tables` er hele listen, med entitets- og utstyrstabellene og `entity_last_state`.) Loggbokens `entity_state_log` er partisjonert per måned i begge historikkmodusene og kommer rett før `tag_history`, den eneste tabellen som er større. En gjenoppretting laster radene før noen av de månedlige partisjonene finnes, så de havner i standardpartisjonen. Loggbokens vedlikehold, når en Gateway som tar opp, starter, lager forrige og denne månedens partisjoner rundt radene som hører hjemme i dem, og sletter eldre rader fra standardpartisjonen etter hvert som de passerer oppbevaringstiden, så oppbevaringen når hver gjenopprettet rad. Se [Loggbok](/nb/iot/logbook/).
 
 Skript kommer tilbake med historikken sin. En kjøring sikkerhetskopien tok midt i, kommer tilbake som `running`, og Gateways første oppstart markerer den som avbrutt, `interrupted by restart`, på samme måte som en kjøring et krasj kuttet: ingenting gjenopptar en kjøring. Se [Skript](/nb/iot/scripts/).
 
-Oppskrifter kommer tilbake med hver versjon og hver anvendelse. En anvendelse sikkerhetskopien tok halvveis, kommer tilbake som `applying`, og Gateways første oppstart markerer den som `failed`, med peker til kall-iden i skriverevisjonen: ingenting gjenopptar en, og ingenting angrer en. Se [Oppskrifter](/nb/iot/recipes/).
+Oppskrifter kommer tilbake med hver versjon og hver anvendelse. En anvendelse sikkerhetskopien tok halvveis, kommer tilbake som `applying`, og Gateways første oppstart markerer den som `failed`, med peker til kall-iden i skriverevisjonen: ingenting gjenopptar en, og ingenting angrer en. Se [Settpunktoppskrifter](/nb/iot/recipes/).
 
 `schema_migrations` er med vilje utelatt: `store.Migrate` bygger den opp igjen, sammen med DDL-en til hver tabell, fra de innebygde migreringene. Den er den eneste oppføringen i `backup.ExcludedTables`, som registrerer hvorfor hver utelatt tabell er utelatt.
 

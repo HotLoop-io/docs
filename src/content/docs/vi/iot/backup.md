@@ -47,11 +47,11 @@ energy_buckets → fleet_members → report_definitions →
 report_runs → entity_state_log → tag_history
 ```
 
-(Rút gọn; `backup.Tables` là toàn bộ danh sách, bao gồm các bảng thực thể và thiết bị cùng `entity_last_state`.) `entity_state_log` của nhật ký được phân vùng theo tháng ở cả hai chế độ lịch sử và đứng ngay trước `tag_history`, bảng duy nhất lớn hơn. Việc khôi phục nạp các hàng của nó trước khi bất kỳ phân vùng tháng nào tồn tại, nên chúng rơi vào phân vùng mặc định. Phần bảo trì của nhật ký, khi một Gateway có ghi dữ liệu khởi động, tạo phân vùng của tháng trước và tháng này quanh các hàng thuộc về chúng, và xóa các hàng cũ hơn khỏi phân vùng mặc định khi chúng quá thời hạn lưu giữ, nên thời hạn lưu giữ áp dụng cho mọi hàng được khôi phục. Xem [nhật ký](/vi/iot/logbook/).
+(Rút gọn; `backup.Tables` là toàn bộ danh sách, bao gồm các bảng thực thể và thiết bị cùng `entity_last_state`.) `entity_state_log` của nhật ký được phân vùng theo tháng ở cả hai chế độ lịch sử và đứng ngay trước `tag_history`, bảng duy nhất lớn hơn. Việc khôi phục nạp các hàng của nó trước khi bất kỳ phân vùng tháng nào tồn tại, nên chúng rơi vào phân vùng mặc định. Phần bảo trì của nhật ký, khi một Gateway có ghi dữ liệu khởi động, tạo phân vùng của tháng trước và tháng này quanh các hàng thuộc về chúng, và xóa các hàng cũ hơn khỏi phân vùng mặc định khi chúng quá thời hạn lưu giữ, nên thời hạn lưu giữ áp dụng cho mọi hàng được khôi phục. Xem [Nhật ký](/vi/iot/logbook/).
 
 Các script quay lại cùng lịch sử của chúng. Một lần chạy mà bản sao lưu bắt gặp giữa chừng quay lại với trạng thái `running`, và lần khởi động đầu tiên của Gateway đánh dấu nó là đã hủy, `interrupted by restart`, giống như một lần chạy bị sự cố cắt ngang: không gì tiếp tục một lần chạy. Xem [Script](/vi/iot/scripts/).
 
-Các công thức quay lại cùng mọi phiên bản và mọi lần áp dụng. Một lần áp dụng mà bản sao lưu bắt gặp giữa chừng quay lại với trạng thái `applying`, và lần khởi động đầu tiên của Gateway đánh dấu nó là `failed`, trỏ tới id lệnh gọi của nó trong kiểm toán ghi: không gì tiếp tục một lần như vậy, và không gì hoàn tác một lần như vậy. Xem [Công thức](/vi/iot/recipes/).
+Các công thức quay lại cùng mọi phiên bản và mọi lần áp dụng. Một lần áp dụng mà bản sao lưu bắt gặp giữa chừng quay lại với trạng thái `applying`, và lần khởi động đầu tiên của Gateway đánh dấu nó là `failed`, trỏ tới id lệnh gọi của nó trong kiểm toán ghi: không gì tiếp tục một lần như vậy, và không gì hoàn tác một lần như vậy. Xem [Công thức điểm đặt](/vi/iot/recipes/).
 
 `schema_migrations` được loại trừ có chủ đích: `store.Migrate` dựng lại nó, cùng DDL của mọi bảng, từ các migration được nhúng. Đó là mục duy nhất trong `backup.ExcludedTables`, nơi ghi lại lý do từng bảng bị loại trừ.
 

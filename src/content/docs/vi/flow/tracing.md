@@ -1,5 +1,5 @@
 ---
-title: "Truy vết và phát lại"
+title: "Truy vết thông điệp"
 description: "Bấm vào một thông điệp gỡ lỗi để thấy nó đã đi đâu, phát lại trong bản nháp, biến một lần truy vết thành bài kiểm thử và gửi span tới OpenTelemetry."
 ---
 

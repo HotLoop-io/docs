@@ -208,11 +208,11 @@ SmartPower PDUは、ほかのデバイスと同じようにNetwork Application�
 
 ## UniFi Protect
 
-別のデバイスで、プロトコルは`unifi-protect`です。Protectには独自のAPIと独自のキーがあるためです。タグ、イベントストリーム、書き込みについては[プロトコルとドライバー](/ja/iot/protocols/#unifi-protect)を参照してください。Integration APIはコンソールが文書化しているもの（`/proxy/protect/integration/v1`、キーは`X-API-KEY`ヘッダー）で、キーはコンソールのIntegrationsページで作成します。単独で取り消すことができ、Networkのログインには影響しません。証明書は、Networkデバイスと同様に固定されます。カメラの動きにはイベントのウェブソケットが必要です。切れている間、カメラの動きは不良と読まれ、`site.events_live`は0と読まれます。センサー自身の状態はRESTのレコードにあり、良好のままです。
+別のデバイスで、プロトコルは`unifi-protect`です。Protectには独自のAPIと独自のキーがあるためです。タグ、イベントストリーム、書き込みについては[ネイティブドライバー](/ja/iot/protocols/#unifi-protect)を参照してください。Integration APIはコンソールが文書化しているもの（`/proxy/protect/integration/v1`、キーは`X-API-KEY`ヘッダー）で、キーはコンソールのIntegrationsページで作成します。単独で取り消すことができ、Networkのログインには影響しません。証明書は、Networkデバイスと同様に固定されます。カメラの動きにはイベントのウェブソケットが必要です。切れている間、カメラの動きは不良と読まれ、`site.events_live`は0と読まれます。センサー自身の状態はRESTのレコードにあり、良好のままです。
 
 ## UniFi Access
 
-別のデバイスで、プロトコルは`unifi-access`、独自のAPIトークンとポート12445を使います。[プロトコルとドライバー](/ja/iot/protocols/#unifi-access)を参照してください。解錠はほかの書き込みと同じ書き込みです。人が`door.<id>.unlock`を武装すると、書き込みゲートと監査が適用されます。画面、オートメーション、MCPのどれからでも同じです。
+別のデバイスで、プロトコルは`unifi-access`、独自のAPIトークンとポート12445を使います。[ネイティブドライバー](/ja/iot/protocols/#unifi-access)を参照してください。解錠はほかの書き込みと同じ書き込みです。人が`door.<id>.unlock`を武装すると、書き込みゲートと監査が適用されます。画面、オートメーション、MCPのどれからでも同じです。
 
 ## 検証済みの内容
 

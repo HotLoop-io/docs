@@ -1,5 +1,5 @@
 ---
-title: "Edge Publish og lagre og videresende"
+title: "Sparkplug-publisering og lagre og videresende"
 description: "Publiser alt en enhet leser til en sentral Gateway som en Sparkplug B-kantnode, bufre på disk når forbindelsen faller og spill av i riktig rekkefølge."
 ---
 

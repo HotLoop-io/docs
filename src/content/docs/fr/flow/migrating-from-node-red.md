@@ -1,5 +1,5 @@
 ---
-title: "Importez vos flux Node-RED"
+title: "Import de flux"
 description: "Importez un flows.json de Node-RED tel quel, voyez à quoi chaque nœud correspond et ce que Flow refuse d'exécuter, avec la raison."
 ---
 

@@ -118,7 +118,7 @@ Hvorfor operatører kan lage regler: blueprintet er stedet der en ingeniør best
 
 ## Agenter
 
-En agent får `list_blueprints`, `preview_blueprint` og `instantiate_blueprint` (og `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` og `delete_blueprint`): den finner riktig blueprint, finner ut inndataene, viser hva regelen ville gjort og lager den, gjennom samme rute som skjermen bruker, med de samme inndatakontrollene og agentens navn på det i loggboken. En regel er en stående ordre om å styre utstyr hver gang utløseren trigger, så forhåndsvisningen kommer først, og hver skriving regelen gjør etterpå, møter skriveporten. Se [MCP](/nb/iot/mcp/#blueprints).
+En agent får `list_blueprints`, `preview_blueprint` og `instantiate_blueprint` (og `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` og `delete_blueprint`): den finner riktig blueprint, finner ut inndataene, viser hva regelen ville gjort og lager den, gjennom samme rute som skjermen bruker, med de samme inndatakontrollene og agentens navn på det i loggboken. En regel er en stående ordre om å styre utstyr hver gang utløseren trigger, så forhåndsvisningen kommer først, og hver skriving regelen gjør etterpå, møter skriveporten. Se [Agenttilgang](/nb/iot/mcp/#blueprints).
 
 ## Hvor alt havner
 

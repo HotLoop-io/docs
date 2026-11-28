@@ -1,5 +1,5 @@
 ---
-title: "Das automatische Update :stable"
+title: "Sichere Updates"
 description: "Jedes Gerät folgt dem Tag stable. Was ein Update tut, was ein Rollback nicht rückgängig macht und wie Sie Updates bis zu Ihrer Freigabe anhalten."
 ---
 

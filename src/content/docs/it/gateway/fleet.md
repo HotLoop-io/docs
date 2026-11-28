@@ -3,7 +3,7 @@ title: "Gestione della flotta"
 description: "Segui ogni Edge Relay dalle sue nascite e morti Sparkplug e invia rebirth, riavvio o un nuovo file dei dispositivi senza andare fino al box."
 ---
 
-La gestione della flotta, dalla 4.7.0, permette al Gateway di tenere traccia degli edge relay registrati, di sapere se sono vivi e, per un operatore autorizzato, di chiedere a uno di fare rebirth, riavviarsi o adottare una configurazione appena inviata. Disattivata per impostazione predefinita (`HOTLOOP_FLEET_ENABLED`): un'installazione senza edge relay non ha un broker a cui puntarla.
+La gestione della flotta, dalla 4.7.0, permette al Gateway di tenere traccia degli edge relay registrati, di sapere se sono vivi e, per un operatore autorizzato, di chiedere a uno di fare rebirth, riavviarsi o adottare una configurazione appena inviata. Si attiva con `HOTLOOP_FLEET_ENABLED` e si punta al broker su cui pubblicano i tuoi edge relay.
 
 ## Che cosa non è
 

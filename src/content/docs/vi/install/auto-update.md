@@ -1,5 +1,5 @@
 ---
-title: "Tự động cập nhật :stable"
+title: "Cập nhật an toàn"
 description: "Mọi thiết bị theo thẻ stable. Cập nhật làm gì, hoàn tác không khôi phục được gì, và cách giữ cập nhật lại cho đến khi bạn đồng ý."
 ---
 

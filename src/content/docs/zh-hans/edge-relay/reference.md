@@ -90,7 +90,7 @@ Relay 不保存它听到的任何内容。`homeassistant/` 和 Tasmota 的配置
 
 ### 设备文件中的凭据 (4.15.0)
 
-Relay 的 OPC UA 驱动就是 Gateway 的驱动，所以设备可以在其 `config` 块中携带 OPC UA 的 `username` 和 `password`（以及[协议与驱动](/zh-hans/iot/protocols/#opc-ua安全与凭据)中的安全选项），任何其他协议的设备也可以（MQTT 和 HTTP 密码、HTTP 头、地址中的凭据）。这些内容在设备文件里是明文的，而 Relay 没有可用来遮盖它们的 API（4.15.1 为 Gateway 增加的 API 脱敏不适用于它；见[认证与用户](/zh-hans/iot/authentication/#凭据仍是明文的地方)），所以文件放在哪里很重要：
+Relay 的 OPC UA 驱动就是 Gateway 的驱动，所以设备可以在其 `config` 块中携带 OPC UA 的 `username` 和 `password`（以及[原生驱动](/zh-hans/iot/protocols/#opc-ua安全与凭据)中的安全选项），任何其他协议的设备也可以（MQTT 和 HTTP 密码、HTTP 头、地址中的凭据）。这些内容在设备文件里是明文的，而 Relay 没有可用来遮盖它们的 API（4.15.1 为 Gateway 增加的 API 脱敏不适用于它；见[认证与用户](/zh-hans/iot/authentication/#凭据仍是明文的地方)），所以文件放在哪里很重要：
 
 - **在 Helm 图表中，请使用 `devicesSecret`。** 在图表的 `devices` 和 `tags` 值中设置的设备会渲染成 ConfigMap，命名空间内任何有权读取 ConfigMap 的人都能读到，并且它们还会保存在 Helm 发布记录中。对于带凭据的设备，请把整个设备文件放进一个 Secret，键为 `devices.json`，并在 `devicesSecret` 中写上它的名字；Secret 会替代 ConfigMap 被挂载，此时不会创建 ConfigMap。
 - **推送的设备文件同样带有这些凭据。** 用 `POST /api/fleet/{id}/config` 推送的文件，会以 retained 方式发布到一个 MQTT 主题，所以代理必须启用 TLS，并限制谁可以读取 `hotloop/edge-relay-config/#`，否则任何能订阅它的人都能读到其中的每一项凭据。Relay 以 `0600` 权限把推送的文件写到它的数据卷上（图表和 Quadlet 单元里都是 `/data/pushed-devices.json`），所以它也在 PVC 上，而不是在 Secret 里。

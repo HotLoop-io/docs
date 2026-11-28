@@ -126,7 +126,7 @@ opcuaClient:
     size: 64Mi
 ```
 
-Un appareil qui se connecte à un serveur OPC UA sécurisé, ou qui s'authentifie avec un nom d'utilisateur et un mot de passe que le serveur exige chiffrés, garde un certificat et un magasin de confiance des certificats de serveur approuvés (`HOTLOOP_OPCUA_CLIENT_PKI_DIR`, `/data/opcua-client-pki`). Activez-le avant d'ajouter un tel appareil : le système de fichiers racine est en lecture seule, donc sans le volume l'appareil signale une erreur qui le dit au lieu de se connecter avec des certificats qui seraient perdus au prochain redémarrage. Il est désactivé par défaut parce qu'il ajoute un PersistentVolumeClaim à une installation existante, qui reste en Pending sur un cluster sans StorageClass par défaut. Les appareils anonymes sur un canal non sécurisé ne l'utilisent pas. Approuver le certificat d'un serveur, et tout le reste de ces appareils, est dans [Protocoles et drivers](/fr/iot/protocols/#opc-ua-sécurité-et-identifiants).
+Un appareil qui se connecte à un serveur OPC UA sécurisé, ou qui s'authentifie avec un nom d'utilisateur et un mot de passe que le serveur exige chiffrés, garde un certificat et un magasin de confiance des certificats de serveur approuvés (`HOTLOOP_OPCUA_CLIENT_PKI_DIR`, `/data/opcua-client-pki`). Activez-le avant d'ajouter un tel appareil : le système de fichiers racine est en lecture seule, donc sans le volume l'appareil signale une erreur qui le dit au lieu de se connecter avec des certificats qui seraient perdus au prochain redémarrage. Il est désactivé par défaut parce qu'il ajoute un PersistentVolumeClaim à une installation existante, qui reste en Pending sur un cluster sans StorageClass par défaut. Les appareils anonymes sur un canal non sécurisé ne l'utilisent pas. Approuver le certificat d'un serveur, et tout le reste de ces appareils, est dans [Pilotes natifs](/fr/iot/protocols/#opc-ua-sécurité-et-identifiants).
 
 ### Réseau
 
@@ -185,7 +185,7 @@ nodeSelector:
 
 ### Publier vers l'amont avec Sparkplug
 
-Un Gateway en périphérie peut aussi publier tout ce qu'il lit vers un Gateway central, comme nœud de périphérie Sparkplug B. Voir [Publication en périphérie et stockage et retransmission](/fr/edge/edge-publish/) pour ce qu'il publie et le comportement de la file de retransmission ; ceci est le côté chart.
+Un Gateway en périphérie peut aussi publier tout ce qu'il lit vers un Gateway central, comme nœud de périphérie Sparkplug B. Voir [Publication Sparkplug et store-and-forward](/fr/edge/edge-publish/) pour ce qu'il publie et le comportement de la file de retransmission ; ceci est le côté chart.
 
 ```yaml
 edgePublish:

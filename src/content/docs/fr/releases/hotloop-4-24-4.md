@@ -10,7 +10,7 @@ Les écrans que vous construisez dans HotLoop ont un nom : Glass. Le menu dit Gl
 ## Ce qui a changé
 
 - **HotLoop Glass.** L'entrée Dashboards du menu devient Glass, avec ses boutons Nouveau, Paramètres, Exporter et Importer, ses états vides et son texte d'aide. Les mots qui l'entourent sont traduits simplement en espagnol, français, italien, allemand, norvégien, bulgare, grec, coréen, japonais, vietnamien, hindi, chinois et arabe. L'application installée sur un téléphone propose un raccourci Glass à côté d'Alarmes. Voir [HotLoop Glass](/fr/iot/dashboards/), qui garde son nom pour que tous les liens continuent de fonctionner.
-- **Les messages disent Glass aussi.** La ligne du Logbook qui dit qui a créé, enregistré, importé ou supprimé un écran, la raison qu'un bouton d'écriture laisse dans la piste d'audit (`Glass screen <id> / <card>`), les erreurs que renvoient un enregistrement ou un import, et les descriptions des outils MCP qui créent, modifient, exportent et importent un écran utilisent tous le nouveau nom. Voir [MCP](/fr/iot/mcp/) et [Fichiers d'écran](/fr/iot/screen-file/).
+- **Les messages disent Glass aussi.** La ligne du Logbook qui dit qui a créé, enregistré, importé ou supprimé un écran, la raison qu'un bouton d'écriture laisse dans la piste d'audit (`Glass screen <id> / <card>`), les erreurs que renvoient un enregistrement ou un import, et les descriptions des outils MCP qui créent, modifient, exportent et importent un écran utilisent tous le nouveau nom. Voir [Accès pour les agents](/fr/iot/mcp/) et [Fichiers d'écran](/fr/iot/screen-file/).
 
 ## Migrations
 

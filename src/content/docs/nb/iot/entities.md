@@ -137,7 +137,7 @@ Den tabellen gjelder entiteter for én tag. Et sammensatt utstyr er strengere (e
 - `last_updated` flytter seg når `state`, `quality` eller et attributt endres.
 - `last_reported` er tidsstemplet for avlesningen tilstanden kom fra. Det mangler til det finnes en.
 
-Tilstanden beregnes, den lagres ikke, men loggboken beholder den nyeste tilstanden til hver entitet og når den sist endret seg (`entity_last_state`, se [Loggboken](/nb/iot/logbook/)). Etter en omstart **beholder** en entitet der tilstanden kommer tilbake lik, sin `last_changed`: en pumpe som har gått siden tirsdag sier fortsatt tirsdag. Tilstandene unavailable og unknown som en tag-entitet går gjennom mens enheten kobler til på nytt, teller ikke som en endring. En tilstand som endret seg mens Gateway var nede, får en ny `last_changed` og en linje i loggboken. Numeriske entiteter (sensorer, tall, sløyfer, tellere) og knapper spores ikke, så deres, som `last_updated` for alle entiteter, begynner på nytt fra omstarten.
+Tilstanden beregnes, den lagres ikke, men loggboken beholder den nyeste tilstanden til hver entitet og når den sist endret seg (`entity_last_state`, se [Loggbok](/nb/iot/logbook/)). Etter en omstart **beholder** en entitet der tilstanden kommer tilbake lik, sin `last_changed`: en pumpe som har gått siden tirsdag sier fortsatt tirsdag. Tilstandene unavailable og unknown som en tag-entitet går gjennom mens enheten kobler til på nytt, teller ikke som en endring. En tilstand som endret seg mens Gateway var nede, får en ny `last_changed` og en linje i loggboken. Numeriske entiteter (sensorer, tall, sløyfer, tellere) og knapper spores ikke, så deres, som `last_updated` for alle entiteter, begynner på nytt fra omstarten.
 
 ### Attributter
 
@@ -218,7 +218,7 @@ En `PUT`-body endrer bare feltene den nevner. Ukjente felt avvises, og det samme
 
 `options` tar `min`, `max` og `step` på en `number` (de snevrer inn det et skjermbilde tilbyr; skriveporten sjekker likevel taggens eget område) og `max_length` og `pattern` på en `text`. Alternativene til et sammensatt utstyr er dets egne (se hvert domene nedenfor), og en `PUT` som endrer dem sjekkes mot taggene nøyaktig som opprettingen. `sensor`, `binary_sensor`, `switch` og `alarm` tar ingen.
 
-En entitet har også en plass i utstyrstreet og et sett etiketter: `equipment_id` (null for å følge enheten sin), den skrivebeskyttede `area_id` som klienter grupperer etter, og `labels`. `PUT` tar `equipment_id` og `labels` som alle andre felt. Se [utstyrstreet og etikettene](/nb/iot/equipment/).
+En entitet har også en plass i utstyrstreet og et sett etiketter: `equipment_id` (null for å følge enheten sin), den skrivebeskyttede `area_id` som klienter grupperer etter, og `labels`. `PUT` tar `equipment_id` og `labels` som alle andre felt. Se [Anleggstre](/nb/iot/equipment/).
 
 ## Tjenester
 
@@ -602,7 +602,7 @@ Hjelpere er den andre: `input_boolean`, `input_number`, `input_select`, `input_t
 
 Skript er den tredje: hvert skript er en `script`-entitet, `script.<id>`, på mens en kjøring av det pågår i en hvilken som helst prosess og av når ingen gjør det. `turn_on` kjører det med tjenestedataene som felt, `turn_off` stopper det, begge med `scripts.run`. Å slette et skript gjør entiteten foreldreløs, som å slette en alarmdefinisjon. Se [Skript](/nb/iot/scripts/).
 
-Oppskrifter er den fjerde: hver oppskrift er en `scene`-entitet, `scene.<id>`, hvis tilstand er når den sist skrev til anlegget og hvis attributter sier hvordan den nyeste bruken gikk. `turn_on` bruker den, med `recipes.apply` og oppskriftens egen tillatelse når den nevner en. Å slette en oppskrift gjør entiteten foreldreløs. Se [Oppskrifter](/nb/iot/recipes/).
+Oppskrifter er den fjerde: hver oppskrift er en `scene`-entitet, `scene.<id>`, hvis tilstand er når den sist skrev til anlegget og hvis attributter sier hvordan den nyeste bruken gikk. `turn_on` bruker den, med `recipes.apply` og oppskriftens egen tillatelse når den nevner en. Å slette en oppskrift gjør entiteten foreldreløs. Se [Settpunktoppskrifter](/nb/iot/recipes/).
 
 Solen er den femte: `binary_sensor.sun_up`, `sensor.sun_elevation` og `sensor.sun_azimuth`, regnet ut hvert sekund fra stedets breddegrad og lengdegrad, på maskinen. De leses og tar ingen tjenester. Et sted uten posisjon har dem ikke, og de som er igjen fra da det hadde en, leses som utilgjengelige og sier hvilke variabler som skal settes. Se [solen](/nb/iot/sun/).
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Agenter får `list_entities`, `get_states` og `call_service`. `call_service` går gjennom samme tjenestekjører som `POST /api/services/...`, så en agents kall styres av MCP-bryteren som `write_tag` og revideres mot entiteten med kilde `mcp`. Se [MCP](/nb/iot/mcp/#entiteter).
+Agenter får `list_entities`, `get_states` og `call_service`. `call_service` går gjennom samme tjenestekjører som `POST /api/services/...`, så en agents kall styres av MCP-bryteren som `write_tag` og revideres mot entiteten med kilde `mcp`. Se [Agenttilgang](/nb/iot/mcp/#entiteter).
 
 ### Automatiseringer
 
@@ -660,11 +660,11 @@ Skuffen har tilstanden og tidsstemplene, kontrollene, en time, seks timer eller 
 
 **Nytt utstyr** (administrator) bygger et sammensatt utstyr: velg domenet, gi det et navn og velg en tag for hver rolle. Hver rolle tilbys bare tags av en type som passer, og en kommandorolle viser tags som ikke er armert som deaktiverte i stedet for å skjule dem. Det som er påkrevd er markert, men ikke håndhevet av skjemaet: registeret avgjør, og avvisningen vises slik det skrev den.
 
-**Anlegg** er utstyrstreet og etikettene. Se [Utstyrstreet og etikettene](/nb/iot/equipment/).
+**Anlegg** er utstyrstreet og etikettene. Se [Anleggstre](/nb/iot/equipment/).
 
 ## Sikkerhetskopi og gjenoppretting
 
-`entities` og `entity_bindings` er med i sikkerhetskopien, entity_id, tilpasninger og alt. Det gjelder også sammensatte utstyr, hver rolle og hvert alternativ, som betyr mer for dem enn for noe annet: entiteten til en tag kunne bygges opp igjen fra taggen, men ingenting kan bygge opp et sammensatt utstyr unntatt sikkerhetskopien. Alarm-entiteter kommer tilbake med definisjonene sine, og en gjenopprettet definisjon uten entitet får en ved første synkronisering. En sikkerhetskopi tatt før denne versjonen har ingen av tabellene; gjenopprett den, start Gateway, og registerets første synkronisering gir hver gjenopprettet tag entiteten sin. `entity_labels` er også med i sikkerhetskopien, og gjenoppretting av en sikkerhetskopi fra før utstyrstreet er dekket i [Utstyrstreet og etikettene](/nb/iot/equipment/).
+`entities` og `entity_bindings` er med i sikkerhetskopien, entity_id, tilpasninger og alt. Det gjelder også sammensatte utstyr, hver rolle og hvert alternativ, som betyr mer for dem enn for noe annet: entiteten til en tag kunne bygges opp igjen fra taggen, men ingenting kan bygge opp et sammensatt utstyr unntatt sikkerhetskopien. Alarm-entiteter kommer tilbake med definisjonene sine, og en gjenopprettet definisjon uten entitet får en ved første synkronisering. En sikkerhetskopi tatt før denne versjonen har ingen av tabellene; gjenopprett den, start Gateway, og registerets første synkronisering gir hver gjenopprettet tag entiteten sin. `entity_labels` er også med i sikkerhetskopien, og gjenoppretting av en sikkerhetskopi fra før utstyrstreet er dekket i [Anleggstre](/nb/iot/equipment/).
 
 Migrering 0007 legger til tre kolonner i `write_audit`. En sikkerhetskopi tatt før den kan fortsatt gjenopprettes: gjenopprettingen laster en fil med færre kolonner enn dagens tabell inn i de første kolonnene og lar de nye få standardverdiene sine, fordi en migrering som legger til en kolonne alltid legger den til bakerst. En sikkerhetskopi fra en nyere versjon avvises fortsatt. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/).
 

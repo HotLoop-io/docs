@@ -208,11 +208,11 @@ Une prise peut être une machine, donc rien ici n'en commute une sauf si une per
 
 ## UniFi Protect
 
-Un appareil à part, de protocole `unifi-protect`, parce que Protect a sa propre API et sa propre clé. Voir [Protocoles et drivers](/fr/iot/protocols/#unifi-protect) pour les tags, le flux d'événements et les écritures. L'Integration API est celle que documente la console (`/proxy/protect/integration/v1`, la clé dans l'en-tête `X-API-KEY`), et la clé se crée dans la page Integrations de la console ; elle peut être révoquée séparément, ce qui ne touche pas la connexion Network. Le certificat est épinglé comme pour l'appareil Network. Le mouvement des caméras demande le websocket d'événements : tant qu'il est coupé, le mouvement de la caméra lit mauvais et `site.events_live` lit 0. L'état propre des capteurs est dans l'enregistrement REST et reste bon.
+Un appareil à part, de protocole `unifi-protect`, parce que Protect a sa propre API et sa propre clé. Voir [Pilotes natifs](/fr/iot/protocols/#unifi-protect) pour les tags, le flux d'événements et les écritures. L'Integration API est celle que documente la console (`/proxy/protect/integration/v1`, la clé dans l'en-tête `X-API-KEY`), et la clé se crée dans la page Integrations de la console ; elle peut être révoquée séparément, ce qui ne touche pas la connexion Network. Le certificat est épinglé comme pour l'appareil Network. Le mouvement des caméras demande le websocket d'événements : tant qu'il est coupé, le mouvement de la caméra lit mauvais et `site.events_live` lit 0. L'état propre des capteurs est dans l'enregistrement REST et reste bon.
 
 ## UniFi Access
 
-Un appareil à part, de protocole `unifi-access`, avec son jeton d'API et le port 12445. Voir [Protocoles et drivers](/fr/iot/protocols/#unifi-access). Déverrouiller est une écriture comme une autre : une personne arme `door.<id>.unlock`, et le sas d'écriture et l'audit s'appliquent, depuis l'écran, une automatisation ou MCP indifféremment.
+Un appareil à part, de protocole `unifi-access`, avec son jeton d'API et le port 12445. Voir [Pilotes natifs](/fr/iot/protocols/#unifi-access). Déverrouiller est une écriture comme une autre : une personne arme `door.<id>.unlock`, et le sas d'écriture et l'audit s'appliquent, depuis l'écran, une automatisation ou MCP indifféremment.
 
 ## Ce qui est vérifié
 

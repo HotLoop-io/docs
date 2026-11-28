@@ -81,7 +81,7 @@ This touches a driver plants run, so plainly: the OPC UA driver asked for 200 no
 - **Not yet.** Message security (signed or encrypted messages) is refused by name, as are chunked messages, discovery, events and structure fields. Delta frames are read but not sent.
 - **Arrays.** A field that is an array is read in Variant and DataValue messages, and in RawData when the device's DataSet says how it is laid out (`"Float[250]"` for an array with its count, `"Float*250"` for 250 separate fields). A tag names one element, `1000/3[17]`, and Browse lists them.
 - **Where it listens.** The group, the port and the network card are the device's own. A multicast group on a named card and a unicast port on this machine both work.
-- [Protocols and drivers](/iot/protocols/#opc-ua-pubsub-uadp) has the setup and the limits.
+- [Native drivers](/iot/protocols/#opc-ua-pubsub-uadp) has the setup and the limits.
 
 ### Images, and a second set of screens
 

@@ -1,5 +1,5 @@
 ---
-title: "Importar una pantalla de CODESYS"
+title: "Importación de pantallas CODESYS"
 description: "Exporte una visualización de CODESYS desde el IDE e impórtela como pantalla de HotLoop sobre las variables del PLC, con los elementos no colocados primero."
 ---
 

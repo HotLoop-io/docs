@@ -12,7 +12,7 @@ The screens you build in HotLoop have a name: Glass. The menu says Glass, every 
 ## What changed
 
 - **HotLoop Glass.** The Dashboards entry in the menu is Glass, with its New, Settings, Export and Import buttons, its empty states and its help text. The surrounding words are translated plainly in Spanish, French, Italian, German, Norwegian, Bulgarian, Greek, Korean, Japanese, Vietnamese, Hindi, Chinese and Arabic. A phone's installed app offers a Glass shortcut beside Alarms. See [HotLoop Glass](/iot/dashboards/), which keeps its name so every link to it still works.
-- **The messages say Glass too.** The Logbook line that says who built, saved, imported or deleted a screen, the reason a write button leaves in the audit trail (`Glass screen <id> / <card>`), the errors a save or an import answers with, and the descriptions of the MCP tools that build, change, export and import a screen all use the new name. See [MCP](/iot/mcp/) and [Screen files](/iot/screen-file/).
+- **The messages say Glass too.** The Logbook line that says who built, saved, imported or deleted a screen, the reason a write button leaves in the audit trail (`Glass screen <id> / <card>`), the errors a save or an import answers with, and the descriptions of the MCP tools that build, change, export and import a screen all use the new name. See [Agent access](/iot/mcp/) and [Screen files](/iot/screen-file/).
 
 ## Migrations
 

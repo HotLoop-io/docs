@@ -1,5 +1,5 @@
 ---
-title: "MCP cho tác tử"
+title: "Truy cập cho tác tử"
 description: "Cho phép một tác tử đọc toàn bộ nhà máy và chỉ chạm vào những gì bạn đã kích hoạt, qua cổng ghi, với lý do nêu rõ được ghi lại bên cạnh mỗi lần ghi."
 ---
 
@@ -69,7 +69,7 @@ Cùng tệp nhị phân phục vụ MCP trên stdin và stdout với `--mcp-stdi
 
 ## Công cụ
 
-Một trăm bảy mươi mốt: hai mươi bảy công cụ đọc nhà máy và ra lệnh cho nó, sáu mươi chín công cụ thay đổi cấu hình của nó ([bên dưới](#thay-đổi-cấu-hình)), ba mươi ba lần đọc và chạy thử đi kèm ([bên dưới](#đọc-và-chạy-thử)) và bốn mươi hai công cụ quản trị ([bên dưới](#quản-trị)).
+Hơn một trăm bảy mươi: hai mươi bảy công cụ đọc nhà máy và ra lệnh cho nó, sáu mươi chín công cụ thay đổi cấu hình của nó ([bên dưới](#thay-đổi-cấu-hình)), ba mươi ba lần đọc và chạy thử đi kèm ([bên dưới](#đọc-và-chạy-thử)) và bốn mươi hai công cụ quản trị ([bên dưới](#quản-trị)).
 
 | Công cụ | Làm gì |
 |---|---|
@@ -127,7 +127,7 @@ Nó đi qua `entity.Services`, cùng bộ thực thi mà `POST /api/services/...
 
 ### Sổ nhật ký
 
-`get_logbook` là dòng thời gian mà `GET /api/logbook` phục vụ (xem [Sổ nhật ký](/vi/iot/logbook/)): thay đổi trạng thái, lần ghi, chuyển trạng thái báo động, lần chạy tự động hóa và thay đổi cấu hình, mới nhất trước. Nó thu hẹp theo `entity`, theo `equipment` (id, tên hoặc đường dẫn, và mọi thứ bên dưới; một tên khớp hai nút là lỗi liệt kê cả hai), theo `actor` (một phần của nó: `mcp:` tìm mọi thứ bất kỳ tác tử nào đã làm), theo `kinds`, và theo `minutes` lùi lại (mặc định một ngày). Một trang còn nữa phía sau kết thúc bằng việc nói cần truyền gì làm `before` cho trang kế tiếp. Với "chuyện gì đã xảy ra trước khi việc này hỏng" thì nó là `recent_events` tốt hơn: các thay đổi trạng thái riêng của thiết bị nằm trong đó, và các dòng của cổng ghi không xuất hiện hai lần.
+`get_logbook` là dòng thời gian mà `GET /api/logbook` phục vụ (xem [Nhật ký](/vi/iot/logbook/)): thay đổi trạng thái, lần ghi, chuyển trạng thái báo động, lần chạy tự động hóa và thay đổi cấu hình, mới nhất trước. Nó thu hẹp theo `entity`, theo `equipment` (id, tên hoặc đường dẫn, và mọi thứ bên dưới; một tên khớp hai nút là lỗi liệt kê cả hai), theo `actor` (một phần của nó: `mcp:` tìm mọi thứ bất kỳ tác tử nào đã làm), theo `kinds`, và theo `minutes` lùi lại (mặc định một ngày). Một trang còn nữa phía sau kết thúc bằng việc nói cần truyền gì làm `before` cho trang kế tiếp. Với "chuyện gì đã xảy ra trước khi việc này hỏng" thì nó là `recent_events` tốt hơn: các thay đổi trạng thái riêng của thiết bị nằm trong đó, và các dòng của cổng ghi không xuất hiện hai lần.
 
 ### Script
 
@@ -140,7 +140,7 @@ Lần chạy là của script, dưới dạng `script:<id>`, với nguồn `mcp`
 
 ### Công thức
 
-Công thức là một tập giá trị đặt mà nhà máy áp dụng cùng nhau, một cấp sản phẩm hay một lần chuyển đổi, để tác tử nạp các con số riêng của nhà máy thay vì ghi từng cái. Xem [Công thức](/vi/iot/recipes/). `list_recipes` hiển thị các mục tiêu của mỗi công thức theo thứ tự và các tham số nó nhận. `validate_recipe` hỏi liệu một công thức có được áp dụng ngay bây giờ không và đưa ra mọi lý do nó sẽ không, mà không ghi gì. `apply_recipe` nhận `recipeId`, `params`, `version` tùy chọn và một `reason` **bắt buộc**.
+Công thức là một tập giá trị đặt mà nhà máy áp dụng cùng nhau, một cấp sản phẩm hay một lần chuyển đổi, để tác tử nạp các con số riêng của nhà máy thay vì ghi từng cái. Xem [Công thức điểm đặt](/vi/iot/recipes/). `list_recipes` hiển thị các mục tiêu của mỗi công thức theo thứ tự và các tham số nó nhận. `validate_recipe` hỏi liệu một công thức có được áp dụng ngay bây giờ không và đưa ra mọi lý do nó sẽ không, mà không ghi gì. `apply_recipe` nhận `recipeId`, `params`, `version` tùy chọn và một `reason` **bắt buộc**.
 
 Trước hết nó được kiểm tra toàn bộ và bị từ chối toàn bộ, không ghi gì, nếu có giá trị nào sẽ bị từ chối; giá trị ngoài phạm vi bị từ chối, không bao giờ được điều chỉnh. Sau đó các mục tiêu đi ra theo thứ tự dưới một id cuộc gọi, mục tiêu đầu tiên thất bại sẽ dừng phần còn lại, và không có gì được hoàn tác. Câu trả lời nói, từng mục tiêu một, điều gì đã đi ra và thiết bị có đọc lại giá trị không. Các lần ghi là của tác tử, với nguồn `mcp`, nên cổng áp dụng cho từng lần; khi việc ghi bị tắt (`HOTLOOP_ALLOW_WRITES`), `apply_recipe` từ chối trước khi kiểm tra bất cứ gì. Một công thức nêu quyền áp dụng riêng của nó dành cho những người được cấp quyền, và tác tử không nằm trong số đó.
 

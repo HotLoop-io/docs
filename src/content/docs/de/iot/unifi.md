@@ -208,11 +208,11 @@ Eine Steckdose kann eine Maschine sein, also schaltet hier nichts eine um, wenn 
 
 ## UniFi Protect
 
-Ein eigenes Gerät, Protokoll `unifi-protect`, weil Protect seine eigene API und seinen eigenen Schlüssel hat. Siehe [Protokolle und Treiber](/de/iot/protocols/#unifi-protect) für die Tags, den Ereignisstrom und die Schreibzugriffe. Die Integration API ist die, die die Konsole dokumentiert (`/proxy/protect/integration/v1`, der Schlüssel im Header `X-API-KEY`), und der Schlüssel wird auf der Seite Integrations der Konsole erzeugt; er lässt sich für sich widerrufen, was das Network-Login nicht berührt. Das Zertifikat wird wie beim Network-Gerät angeheftet. Kamerabewegung braucht den Events-Websocket: Solange er unten ist, liest sich die Bewegung der Kamera als schlecht und `site.events_live` liest 0. Der eigene Zustand der Sensoren steht im REST-Datensatz und bleibt gut.
+Ein eigenes Gerät, Protokoll `unifi-protect`, weil Protect seine eigene API und seinen eigenen Schlüssel hat. Siehe [Native Treiber](/de/iot/protocols/#unifi-protect) für die Tags, den Ereignisstrom und die Schreibzugriffe. Die Integration API ist die, die die Konsole dokumentiert (`/proxy/protect/integration/v1`, der Schlüssel im Header `X-API-KEY`), und der Schlüssel wird auf der Seite Integrations der Konsole erzeugt; er lässt sich für sich widerrufen, was das Network-Login nicht berührt. Das Zertifikat wird wie beim Network-Gerät angeheftet. Kamerabewegung braucht den Events-Websocket: Solange er unten ist, liest sich die Bewegung der Kamera als schlecht und `site.events_live` liest 0. Der eigene Zustand der Sensoren steht im REST-Datensatz und bleibt gut.
 
 ## UniFi Access
 
-Ein eigenes Gerät, Protokoll `unifi-access`, mit seinem API-Token und Port 12445. Siehe [Protokolle und Treiber](/de/iot/protocols/#unifi-access). Entriegeln ist ein Schreibzugriff wie jeder andere: Eine Person macht `door.<id>.unlock` scharf, und das Schreib-Tor und das Audit gelten, vom Bildschirm, aus einer Automatisierung oder über MCP gleichermaßen.
+Ein eigenes Gerät, Protokoll `unifi-access`, mit seinem API-Token und Port 12445. Siehe [Native Treiber](/de/iot/protocols/#unifi-access). Entriegeln ist ein Schreibzugriff wie jeder andere: Eine Person macht `door.<id>.unlock` scharf, und das Schreib-Tor und das Audit gelten, vom Bildschirm, aus einer Automatisierung oder über MCP gleichermaßen.
 
 ## Was verifiziert ist
 

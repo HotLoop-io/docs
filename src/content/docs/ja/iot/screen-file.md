@@ -73,7 +73,7 @@ UTF-8 の JSON で、最大 4 MiB です。
 
 ## CODESYS のビジュアライゼーション
 
-同じインポートが CODESYS のビジュアライゼーション(IDE のネイティブエクスポート)を読み、そこから画面を作り、省いたものを伝えます。[CODESYS の画面をインポート](/ja/iot/codesys-screen-import/)を参照してください。
+同じインポートが CODESYS のビジュアライゼーション(IDE のネイティブエクスポート)を読み、そこから画面を作り、省いたものを伝えます。[CODESYS 画面のインポート](/ja/iot/codesys-screen-import/)を参照してください。
 
 ## バージョン 1 にないもの
 

@@ -12,7 +12,7 @@ deployment that really is isolated behind the dashboard and wants to say so, see
 ## The short version
 
 - **Local users, bcrypt passwords, server-side sessions.** No external
-  identity provider yet, see [MCP](/iot/mcp/) for the separate bearer-token
+  identity provider yet, see [Agent access](/iot/mcp/) for the separate bearer-token
   perimeter that protects the agent interface, which this does not replace.
 - **Three roles: admin, operator, viewer.** Admin can do everything, including
   manage users. Operator can read everything and write tags, acknowledge
@@ -70,7 +70,7 @@ same `values.yaml` must not silently revert someone's password.
 | Role | Can do |
 |---|---|
 | **admin** | Everything: `*`. Including creating, disabling and deleting users. |
-| **operator** | Read every screen. Write tags (`POST /api/write`) and command entities (`POST /api/services/...`), set helpers (`helpers.write`, see [Helpers](/iot/helpers/)), run and stop scripts (`scripts.run`, see [Scripts](/iot/scripts/)), apply recipes (`recipes.apply`, see [Recipes](/iot/recipes/)), make a rule from a blueprint and upgrade one (`blueprints.apply`, see [Blueprints](/iot/blueprints/)), see the Glass screens offered to the role (`dashboards.read`, see [HotLoop Glass](/iot/dashboards/)), read the energy used and what it cost (`energy.read`, see [Energy](/iot/energy/); making a meter or a tariff is `energy.write`, an admin's), rearrange the board, acknowledge/shelve/unshelve alarms, trigger automations. Cannot edit device, tag, alarm, automation, script, recipe, blueprint or Glass screen *definitions*, and cannot manage users. |
+| **operator** | Read every screen. Write tags (`POST /api/write`) and command entities (`POST /api/services/...`), set helpers (`helpers.write`, see [Helpers](/iot/helpers/)), run and stop scripts (`scripts.run`, see [Scripts](/iot/scripts/)), apply recipes (`recipes.apply`, see [Setpoint recipes](/iot/recipes/)), make a rule from a blueprint and upgrade one (`blueprints.apply`, see [Rule blueprints](/iot/blueprints/)), see the Glass screens offered to the role (`dashboards.read`, see [HotLoop Glass](/iot/dashboards/)), read the energy used and what it cost (`energy.read`, see [Energy](/iot/energy/); making a meter or a tariff is `energy.write`, an admin's), rearrange the board, acknowledge/shelve/unshelve alarms, trigger automations. Cannot edit device, tag, alarm, automation, script, recipe, blueprint or Glass screen *definitions*, and cannot manage users. |
 | **viewer** | Read every screen. Nothing else. |
 
 A user can be given an explicit `permissions` list instead of a role, which
@@ -251,7 +251,7 @@ you pick a role, which replaces it. The same things over the REST API:
 
 A password is 8 to 72 bytes: 72 is bcrypt's own limit, and one longer is refused
 with that said. It works the same over OPC UA (see
-[The OPC UA server](/edge/opc-ua-server/#who-may-log-in)); in earlier releases a password over
+[OPC UA server](/edge/opc-ua-server/#who-may-log-in)); in earlier releases a password over
 64 bytes could sign in here and not there.
 
 ```sh

@@ -1,5 +1,5 @@
 ---
-title: "Tracciamento e replay"
+title: "Traccia dei messaggi"
 description: "Clicca un messaggio di debug e vedi dove è andato, riproducilo in una bozza, trasforma una traccia in test e invia gli span a OpenTelemetry."
 ---
 

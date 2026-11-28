@@ -137,7 +137,7 @@ Bảng đó dành cho thực thể của một Tag. Thực thể ghép nghiêm n
 - `last_updated` di chuyển khi `state`, `quality` hoặc bất kỳ thuộc tính nào thay đổi.
 - `last_reported` là dấu thời gian của lần đọc mà trạng thái được lấy từ đó. Nó không có cho đến khi có một lần đọc.
 
-Trạng thái được tính chứ không được lưu, nhưng sổ nhật ký giữ trạng thái mới nhất của mọi thực thể và lúc nó thay đổi lần cuối (`entity_last_state`, xem [Sổ nhật ký](/vi/iot/logbook/)). Sau khi khởi động lại, một thực thể có trạng thái quay lại giống như trước **giữ nguyên `last_changed`**: một máy bơm chạy từ thứ Ba vẫn báo thứ Ba. Các trạng thái unavailable và unknown mà thực thể Tag đi qua trong lúc thiết bị kết nối lại không tính là một thay đổi. Một trạng thái thật sự đã thay đổi trong lúc Gateway ngừng hoạt động sẽ nhận `last_changed` mới, và một dòng trong sổ nhật ký. Các thực thể số (cảm biến, số, vòng điều khiển, bộ đếm) và nút bấm không được theo dõi, nên `last_updated` của chúng, như của mọi thực thể, bắt đầu lại từ lúc khởi động lại.
+Trạng thái được tính chứ không được lưu, nhưng sổ nhật ký giữ trạng thái mới nhất của mọi thực thể và lúc nó thay đổi lần cuối (`entity_last_state`, xem [Nhật ký](/vi/iot/logbook/)). Sau khi khởi động lại, một thực thể có trạng thái quay lại giống như trước **giữ nguyên `last_changed`**: một máy bơm chạy từ thứ Ba vẫn báo thứ Ba. Các trạng thái unavailable và unknown mà thực thể Tag đi qua trong lúc thiết bị kết nối lại không tính là một thay đổi. Một trạng thái thật sự đã thay đổi trong lúc Gateway ngừng hoạt động sẽ nhận `last_changed` mới, và một dòng trong sổ nhật ký. Các thực thể số (cảm biến, số, vòng điều khiển, bộ đếm) và nút bấm không được theo dõi, nên `last_updated` của chúng, như của mọi thực thể, bắt đầu lại từ lúc khởi động lại.
 
 ### Thuộc tính
 
@@ -218,7 +218,7 @@ Một `PUT` chỉ đổi những trường mà nó nêu tên. Trường không x
 
 `options` nhận `min`, `max` và `step` trên một `number` (chúng thu hẹp những gì màn hình đưa ra; cổng ghi vẫn kiểm tra dải riêng của Tag bất kể thế nào) và `max_length` cùng `pattern` trên một `text`. Các tùy chọn của thực thể ghép là của riêng nó (xem từng miền bên dưới), và một `PUT` làm đổi chúng được kiểm tra với các Tag của nó y như lúc tạo. `sensor`, `binary_sensor`, `switch` và `alarm` không nhận tùy chọn nào.
 
-Một thực thể cũng có một vị trí trên cây thiết bị và một tập nhãn: `equipment_id` (null để theo thiết bị của nó), `area_id` chỉ đọc mà client dùng để nhóm, và `labels`. `PUT` nhận `equipment_id` và `labels` như mọi trường khác. Xem [cây thiết bị và nhãn](/vi/iot/equipment/).
+Một thực thể cũng có một vị trí trên cây thiết bị và một tập nhãn: `equipment_id` (null để theo thiết bị của nó), `area_id` chỉ đọc mà client dùng để nhóm, và `labels`. `PUT` nhận `equipment_id` và `labels` như mọi trường khác. Xem [Cây nhà máy](/vi/iot/equipment/).
 
 ## Dịch vụ
 
@@ -602,7 +602,7 @@ Helper là nền tảng thứ hai: `input_boolean`, `input_number`, `input_selec
 
 Script là nền tảng thứ ba: mỗi script là một thực thể `script`, `script.<id>`, bật khi một lần chạy của nó đang diễn ra ở bất kỳ tiến trình nào và tắt khi không có lần nào. `turn_on` chạy nó với dữ liệu dịch vụ làm các trường của nó, `turn_off` dừng nó, cả hai cần `scripts.run`. Xóa một script làm thực thể của nó mồ côi, như xóa một định nghĩa báo động. Xem [Script](/vi/iot/scripts/).
 
-Công thức là nền tảng thứ tư: mỗi công thức là một thực thể `scene`, `scene.<id>`, mà trạng thái là lúc nó ghi vào nhà máy gần nhất và các thuộc tính cho biết lần áp dụng mới nhất của nó đã diễn ra thế nào. `turn_on` áp dụng nó, với `recipes.apply` và quyền riêng của công thức khi nó nêu một quyền. Xóa một công thức làm thực thể của nó mồ côi. Xem [Công thức](/vi/iot/recipes/).
+Công thức là nền tảng thứ tư: mỗi công thức là một thực thể `scene`, `scene.<id>`, mà trạng thái là lúc nó ghi vào nhà máy gần nhất và các thuộc tính cho biết lần áp dụng mới nhất của nó đã diễn ra thế nào. `turn_on` áp dụng nó, với `recipes.apply` và quyền riêng của công thức khi nó nêu một quyền. Xóa một công thức làm thực thể của nó mồ côi. Xem [Công thức điểm đặt](/vi/iot/recipes/).
 
 Mặt trời là nền tảng thứ năm: `binary_sensor.sun_up`, `sensor.sun_elevation` và `sensor.sun_azimuth`, được tính mỗi giây từ vĩ độ và kinh độ của địa điểm, ngay trên thiết bị. Chúng chỉ đọc và không nhận dịch vụ nào. Một địa điểm không có vị trí thì không có chúng, và những cái còn sót lại từ lúc nó có vị trí đọc là unavailable và cho biết phải đặt các biến nào. Xem [mặt trời](/vi/iot/sun/).
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Các tác tử có `list_entities`, `get_states` và `call_service`. `call_service` chạy qua cùng bộ chạy dịch vụ như `POST /api/services/...`, nên lệnh gọi của một tác tử bị công tắc MCP chặn như `write_tag` và được kiểm toán lên thực thể với nguồn `mcp`. Xem [MCP](/vi/iot/mcp/#thực-thể).
+Các tác tử có `list_entities`, `get_states` và `call_service`. `call_service` chạy qua cùng bộ chạy dịch vụ như `POST /api/services/...`, nên lệnh gọi của một tác tử bị công tắc MCP chặn như `write_tag` và được kiểm toán lên thực thể với nguồn `mcp`. Xem [Truy cập cho tác tử](/vi/iot/mcp/#thực-thể).
 
 ### Tự động hóa
 
@@ -660,11 +660,11 @@ Ngăn bên có trạng thái và các dấu thời gian của nó, các điều 
 
 **Thiết bị mới** (quản trị viên) tạo một thực thể ghép: chọn miền, đặt tên, và chọn một Tag cho từng vai trò. Mỗi vai trò chỉ được đưa ra những Tag có kiểu phù hợp, và một vai trò lệnh hiện các Tag chưa được kích hoạt ở dạng bị vô hiệu hóa thay vì giấu chúng. Những gì bắt buộc được đánh dấu nhưng biểu mẫu không ép buộc: sổ đăng ký quyết định, và lời từ chối của nó được hiện đúng như nó viết.
 
-**Nhà máy** là cây thiết bị và các nhãn. Xem [Cây thiết bị và nhãn](/vi/iot/equipment/).
+**Nhà máy** là cây thiết bị và các nhãn. Xem [Cây nhà máy](/vi/iot/equipment/).
 
 ## Sao lưu và khôi phục
 
-`entities` và `entity_bindings` nằm trong bản sao lưu, cả entity_id lẫn các tùy chỉnh. Điều đó bao gồm các thực thể ghép, mọi vai trò và mọi tùy chọn, vốn quan trọng với chúng hơn bất cứ thứ gì: thực thể của một Tag có thể được dựng lại từ Tag của nó, nhưng không gì dựng lại được một thực thể ghép ngoài bản sao lưu. Thực thể báo động quay lại cùng các định nghĩa của chúng, và một định nghĩa đã khôi phục mà chưa có thực thể sẽ nhận một cái ở lần đồng bộ đầu tiên. Bản sao lưu được tạo trước phiên bản này không có bảng nào trong hai bảng đó; hãy khôi phục nó, khởi động Gateway, và lần đồng bộ đầu tiên của sổ đăng ký sẽ cho mọi Tag đã khôi phục thực thể của nó. `entity_labels` cũng nằm trong bản sao lưu, và việc khôi phục một bản sao lưu từ trước khi có cây thiết bị được nêu trong [Cây thiết bị và nhãn](/vi/iot/equipment/).
+`entities` và `entity_bindings` nằm trong bản sao lưu, cả entity_id lẫn các tùy chỉnh. Điều đó bao gồm các thực thể ghép, mọi vai trò và mọi tùy chọn, vốn quan trọng với chúng hơn bất cứ thứ gì: thực thể của một Tag có thể được dựng lại từ Tag của nó, nhưng không gì dựng lại được một thực thể ghép ngoài bản sao lưu. Thực thể báo động quay lại cùng các định nghĩa của chúng, và một định nghĩa đã khôi phục mà chưa có thực thể sẽ nhận một cái ở lần đồng bộ đầu tiên. Bản sao lưu được tạo trước phiên bản này không có bảng nào trong hai bảng đó; hãy khôi phục nó, khởi động Gateway, và lần đồng bộ đầu tiên của sổ đăng ký sẽ cho mọi Tag đã khôi phục thực thể của nó. `entity_labels` cũng nằm trong bản sao lưu, và việc khôi phục một bản sao lưu từ trước khi có cây thiết bị được nêu trong [Cây nhà máy](/vi/iot/equipment/).
 
 Migration 0007 thêm ba cột vào `write_audit`. Bản sao lưu được tạo trước nó vẫn khôi phục được: việc khôi phục nạp một tệp có ít cột hơn bảng hiện nay vào các cột đầu và để các cột mới nhận giá trị mặc định, vì một migration thêm cột luôn thêm nó vào cuối. Bản sao lưu từ một phiên bản mới hơn vẫn bị từ chối. Xem [Sao lưu và khôi phục](/vi/iot/backup/).
 

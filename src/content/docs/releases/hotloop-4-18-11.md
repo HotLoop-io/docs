@@ -130,7 +130,7 @@ What changed in 4.18.11.
   device behind. OPC UA goes through it first. Why it matters: a new kind of
   device used to need its own screen and its own idea of what a setup does, and
   now adding one is the same three steps.
-  [Integrations](/iot/integrations/).
+  [Guided integrations](/iot/integrations/).
 - HotLoop never sends a SET, because a SET can
   change a switch. There is no default community, since `public` is how a plant's
   switches get read by whoever asks. The community and the v3 passphrases are

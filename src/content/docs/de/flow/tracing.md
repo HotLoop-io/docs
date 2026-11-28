@@ -1,5 +1,5 @@
 ---
-title: "Tracing und Replay"
+title: "Nachrichten-Trace"
 description: "Klicken Sie auf eine Debug-Meldung und sehen Sie ihren Weg, spielen Sie sie im Entwurf ab, machen Sie einen Test daraus und senden Sie Spans an OpenTelemetry."
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Rastreo y repetición"
+title: "Traza de mensajes"
 description: "Haga clic en un mensaje de depuración y vea por dónde fue, repítalo en un borrador, convierta un rastreo en prueba y envíe spans a OpenTelemetry."
 ---
 

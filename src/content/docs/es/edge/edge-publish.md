@@ -1,5 +1,5 @@
 ---
-title: "Edge Publish y almacenar y reenviar"
+title: "Publicación Sparkplug y almacenar y reenviar"
 description: "Publica todo lo que lee un equipo en un Gateway central como nodo de borde Sparkplug B, guarda en disco cuando el enlace cae y reenvía en orden."
 ---
 

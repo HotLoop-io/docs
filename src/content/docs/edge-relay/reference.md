@@ -154,7 +154,7 @@ not say where a broker is, or what topic a problem was on.
 
 The relay's OPC UA driver is the Gateway's, so a device can carry an OPC UA
 `username` and `password` (and the security options in
-[Protocols and drivers](/iot/protocols/#opc-ua-security-and-credentials)) in its `config`
+[Native drivers](/iot/protocols/#opc-ua-security-and-credentials)) in its `config`
 block, and so can a device of any other protocol (MQTT and HTTP passwords, HTTP
 headers, credentials in an address). Those are in the device file in the clear, and
 the relay has no API to hide them behind (the API redaction added to the Gateway

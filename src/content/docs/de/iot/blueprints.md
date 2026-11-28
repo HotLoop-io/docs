@@ -118,7 +118,7 @@ Das Löschen eines Blueprints, aus dem eine Regel erstellt wurde, wird abgelehnt
 
 ## Agenten
 
-Ein Agent erhält `list_blueprints`, `preview_blueprint` und `instantiate_blueprint` (und `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` und `delete_blueprint`): Er findet den richtigen Blueprint, ermittelt die Eingaben, zeigt, was die Regel tun würde, und erstellt sie, über denselben Weg wie der Bildschirm, mit denselben Eingabeprüfungen und dem Namen des Agenten im Logbuch. Eine Regel ist ein Dauerauftrag, Anlagen jedes Mal anzusteuern, wenn ihr Auslöser feuert, deshalb kommt die Vorschau zuerst, und jeder Schreibzugriff, den die Regel danach macht, trifft auf das Schreib-Gate. Siehe [MCP](/de/iot/mcp/#blueprints).
+Ein Agent erhält `list_blueprints`, `preview_blueprint` und `instantiate_blueprint` (und `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` und `delete_blueprint`): Er findet den richtigen Blueprint, ermittelt die Eingaben, zeigt, was die Regel tun würde, und erstellt sie, über denselben Weg wie der Bildschirm, mit denselben Eingabeprüfungen und dem Namen des Agenten im Logbuch. Eine Regel ist ein Dauerauftrag, Anlagen jedes Mal anzusteuern, wenn ihr Auslöser feuert, deshalb kommt die Vorschau zuerst, und jeder Schreibzugriff, den die Regel danach macht, trifft auf das Schreib-Gate. Siehe [Agentenzugriff](/de/iot/mcp/#blueprints).
 
 ## Wo alles landet
 

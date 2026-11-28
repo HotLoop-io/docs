@@ -1,31 +1,38 @@
 ---
-title: "Protokoller og drivere"
-description: "OPC UA, Modbus, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect og HTTP, med hvor langt hver driver er bevist mot ekte utstyr."
+title: "Innebygde drivere"
+description: "Atten innebygde drivere i ett program: OPC UA, Modbus, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP og flere."
 ---
 
 Dette dokumentet sier nøyaktig hva gatewayen snakker, nøyaktig hvor langt hver driver er verifisert, og hva du gjør med alt annet. Det er det første du bør lese, og det du kan stole på når noe er uenig med det.
 
 Listen over native protokoller utledes fra driverne som er kompilert inn i binærfilen: `/api/protocols`, Protokoller-skjermen og MCP-verktøyet `describe_protocol` leser alle samme register. Katalogen kan ikke love en protokoll som binærfilen ikke har.
 
-## Verifiseringsstatus
+## Innebygde drivere
 
-Hver protokoll HotLoop snakker nativt har flyttet ekte verdier fra en ekte server eller enhet, og er kjørt på ekte maskinvare (2026-11-17). Der det finnes en uavhengig implementasjon, er HotLoop kjørt mot den i begge retninger.
+HotLoop snakker atten protokoller innebygd, kompilert inn i ett program, så du installerer ingen plugin og kjøper ingen driverpakke. Hver av dem har flyttet ekte verdier fra en ekte server eller enhet, og kjernedriverne har kjørt på ekte maskinvare (2026-11-17).
 
-| Protokoll | Nativ | Status |
-|---|---|---|
-| Modbus TCP/RTU | ja | **verifisert live** |
-| OPC UA | ja | **verifisert live**, inkludert Ignition 8.3.9 i begge retninger med brukernavn og passord over en sikret kanal |
-| MQTT / Sparkplug B | ja | **verifisert live** |
-| MTConnect | ja | **verifisert live** |
-| HTTP / REST | ja | **verifisert live** |
-| S7comm | ja | **verifisert live** (ekte maskinvare, 2026-11-17) |
-| EtherNet/IP | ja | **verifisert live** (ekte maskinvare, 2026-11-17) |
-| UniFi Network | ja | **verifisert live**, skrivebeskyttet, på ekte konsoller og svitsjer, WAN-lenker og failover inkludert |
-| SNMP | ja | **verifisert live**, skrivebeskyttet, over v1, v2c og v3 på alle sikkerhetsnivåer |
-| CODESYS | ja | **verifisert live**, lesing og skriving, inkludert et program med over 100 000 variabler lest på 2,4 sekunder |
-| BACnet/IP | ja | **verifisert live**, skrivebeskyttet |
-| OPC UA PubSub (UADP) | ja | **verifisert live**, i begge retninger |
-| Kafka-API (ut) | ja | **verifisert live** mot Apache Kafka og Redpanda, med TLS og en SASL-pålogging |
+| Innebygd driver |
+|---|
+| OPC UA |
+| Modbus TCP/RTU |
+| MQTT og Sparkplug B |
+| EtherNet/IP |
+| S7comm |
+| MTConnect |
+| HTTP og REST |
+| UniFi Network |
+| SNMP |
+| BACnet/IP |
+| CODESYS |
+| OPC UA PubSub |
+| Shelly |
+| Firmata |
+| ONVIF |
+| UniFi Protect |
+| UniFi Access |
+| Box health |
+
+Kafka går ut som en hendelsesstrøm, og åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom gateway-modus.
 
 Leverandører er ulike når det gjelder standardverdier: hvilke sertifikater og tokenpolicyer en OPC UA-server tilbyr, hva en BACnet-kontroller legger i objektlisten sin, hvilke MIB-er en SNMP-enhet serverer, hvordan en PLS nummererer dataene sine. En ny enhet på et nytt anlegg er fortsatt et igangkjøringsarbeid, så sammenlign en kjent verdi på integrasjonens probe med enhetens egen visning før du stoler på et skjermbilde.
 
@@ -69,7 +76,7 @@ Frem til 4.15.0 kunne driveren bare lage en anonym, usikret tilkobling, og ikke 
 | `securityMode` | `None` | `None`, `Sign` eller `SignAndEncrypt`. Utelatt sammen med en `securityPolicy` som ikke er `None`, er den `SignAndEncrypt`. |
 | `securityPolicy` | den beste serveren tilbyr for modusen | `None`, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` eller `Aes256_Sha256_RsaPss`. `Basic128Rsa15` og `Basic256` avvises. |
 | `username`, `password` | anonym | Autentisering med brukernavn. |
-| `userCertificate`, `userPrivateKey` | ingen | X.509-brukerautentisering: økten logger inn som den brukeren serveren tilordner dette sertifikatet til, uten passord. Begge som PEM, satt sammen. Nøkkelen er RSA (OPC UA-biblioteket signerer bare med RSA; en EC-nøkkel avvises med det oppgitt) og er en hemmelighet som passordet: forseglet i hvile, sladdet i hvert API-svar, aldri logget. Sertifikatet er brukerens, ikke klientapplikasjonssertifikatet i `certFile`. Er det også satt et `username`, brukes sertifikatet. Mot HotLoops egen server må sertifikatet først knyttes til en bruker ([OPC UA-serveren](/nb/edge/opc-ua-server/#x509-brukersertifikater)). |
+| `userCertificate`, `userPrivateKey` | ingen | X.509-brukerautentisering: økten logger inn som den brukeren serveren tilordner dette sertifikatet til, uten passord. Begge som PEM, satt sammen. Nøkkelen er RSA (OPC UA-biblioteket signerer bare med RSA; en EC-nøkkel avvises med det oppgitt) og er en hemmelighet som passordet: forseglet i hvile, sladdet i hvert API-svar, aldri logget. Sertifikatet er brukerens, ikke klientapplikasjonssertifikatet i `certFile`. Er det også satt et `username`, brukes sertifikatet. Mot HotLoops egen server må sertifikatet først knyttes til en bruker ([OPC UA-server](/nb/edge/opc-ua-server/#x509-brukersertifikater)). |
 | `allowInsecureCredentials` | `false` | Tillater at et passord sendes over en usikret kanal (`securityMode` `None`), eller når ingenting krypterer det. |
 | `certFile`, `keyFile` | generert | Denne klientens applikasjonssertifikat og RSA-nøkkelen, for en sikret modus. Sett begge eller ingen. |
 | `pkiDir` | `HOTLOOP_OPCUA_CLIENT_PKI_DIR` (`/data/opcua-client-pki`) | Hvor det genererte sertifikatet og lagrene `trusted/` og `rejected/` ligger. |
@@ -211,7 +218,7 @@ En standard Ignition 8.3-gateway stopper deg fire ganger før HotLoop får sagt 
 
 Bare det 8.3-serveren tilbyr rett ut av boksen ble prøvd i denne retningen: `Basic256Sha256` og `SignAndEncrypt`.
 
-**Den andre retningen er også verifisert: Ignition 8.3.9 sin OPC UA-klient leser HotLoops OPC UA-server**, pålogget som en HotLoop-seer, over hver sikkerhetspolicy og modus Ignition tilbyr. Oppsettet, sertifikattilliten begge veier, fallgruvene og policymatrisen står i [OPC UA-serveren](/nb/edge/opc-ua-server/#ignition-83-som-klient). Den fant to HotLoop-feil, begge rettet: serveren laget et nytt sertifikat hver gang containeren ble gjenopprettet, noe som brøt Ignitions tillit etter hver oppgradering, og Oppdag tagger deklarerte hver tag som float, så en teksttag nådde Ignition som `Bad_TypeMismatch` (ovenfor).
+**Den andre retningen er også verifisert: Ignition 8.3.9 sin OPC UA-klient leser HotLoops OPC UA-server**, pålogget som en HotLoop-seer, over hver sikkerhetspolicy og modus Ignition tilbyr. Oppsettet, sertifikattilliten begge veier, fallgruvene og policymatrisen står i [OPC UA-server](/nb/edge/opc-ua-server/#ignition-83-som-klient). Den fant to HotLoop-feil, begge rettet: serveren laget et nytt sertifikat hver gang containeren ble gjenopprettet, noe som brøt Ignitions tillit etter hver oppgradering, og Oppdag tagger deklarerte hver tag som float, så en teksttag nådde Ignition som `Bad_TypeMismatch` (ovenfor).
 
 HotLoops Sparkplug-edge-node og Edge Relay mot Ignitions MQTT Engine er neste, og er ikke gjort.
 
@@ -316,7 +323,7 @@ Konfigurasjon: OPC UA-alternativene, og `device` (PLS-ens navn, bare hvis runtim
 
 **Skriving.** En tag er skrivebeskyttet til noen merker den som skrivbar, som for alle enheter, og ingenting et oppsett oppretter er det. Deretter er skriveporten som for OPC UA, med PLS-ens halvdel foran: en skriving til et symbol som er eksportert skrivebeskyttet, eller som brukeren ikke har lov til å skrive, avvises med PLS-ens egne ord og sendes aldri.
 
-**Oppsett fra integrasjonsflyten** (`codesys`): runtimens adresse, OPC UA-sikkerhetsspørsmålene og eventuelt et første Glass-skjermbilde med punktene som lagres (skjermen WebVisu ville ha vært; se [Integrasjoner](/nb/iot/integrations/#codesys)). Verifisert mot en 4.22.0.0-runtime i en container; se statustabellen for hva det ikke dekker.
+**Oppsett fra integrasjonsflyten** (`codesys`): runtimens adresse, OPC UA-sikkerhetsspørsmålene og eventuelt et første Glass-skjermbilde med punktene som lagres (skjermen WebVisu ville ha vært; se [Veiledede integrasjoner](/nb/iot/integrations/#codesys)). Verifisert mot en 4.22.0.0-runtime i en container; se statustabellen for hva det ikke dekker.
 
 ### Modbus TCP/RTU
 
@@ -426,7 +433,7 @@ Den tredje formen er den som betyr noe: disse API-ene elsker å returnere en uor
 
 ### Boksens helse
 
-Maskinen HotLoop kjører på, som en skrivebeskyttet enhet: `cpu_util_pct` (CPU-tid som ikke er inaktiv siden forrige lesing), `mem_util_pct` (MemTotal mot MemAvailable), `disk_util_pct` (maskinens disk, en statfs av vertens rot montert skrivebeskyttet på `diskPath`, `/host` som standard), `data_util_pct` (volumet på `dataPath`, `/data`, eller nærmeste mappe over som finnes når ingenting er montert der ennå), og `rtos_jitter_core1_us` til `core3_us` når `jitterFile` navngir JSON-filen `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}` som en sanntidsagent skriver på nytt (en fil eldre enn fem minutter leses som dårlig). CPU og minne kommer fra `procRoot` (`/proc`, eller `/host/proc` når vertens er montert). En verdi som ikke kan leses har dårlig kvalitet med årsaken, aldri null. Enheten lages av `HOTLOOP_BOX_HEALTH_NODE` ([OPC UA-serveren](/nb/edge/opc-ua-server/#maskinhelse-for-embernet-dashbordet)).
+Maskinen HotLoop kjører på, som en skrivebeskyttet enhet: `cpu_util_pct` (CPU-tid som ikke er inaktiv siden forrige lesing), `mem_util_pct` (MemTotal mot MemAvailable), `disk_util_pct` (maskinens disk, en statfs av vertens rot montert skrivebeskyttet på `diskPath`, `/host` som standard), `data_util_pct` (volumet på `dataPath`, `/data`, eller nærmeste mappe over som finnes når ingenting er montert der ennå), og `rtos_jitter_core1_us` til `core3_us` når `jitterFile` navngir JSON-filen `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}` som en sanntidsagent skriver på nytt (en fil eldre enn fem minutter leses som dårlig). CPU og minne kommer fra `procRoot` (`/proc`, eller `/host/proc` når vertens er montert). En verdi som ikke kan leses har dårlig kvalitet med årsaken, aldri null. Enheten lages av `HOTLOOP_BOX_HEALTH_NODE` ([OPC UA-server](/nb/edge/opc-ua-server/#maskinhelse-for-embernet-dashbordet)).
 
 ### Shelly
 
@@ -505,7 +512,7 @@ Adressen er `host` eller `host:port`, port 161 som standard.
 
 `Browse` går gjennom undertrærne HotLoop kan navngi og gir hvert objekt et navn: MIB-ens, som `sysName`, `ifOperStatus.2`, `ifHCInOctets.2`, `laLoad.1`, eller OID-en som `oid.1.3.6.1...` for et objekt den ikke kjenner. Navnene, og OID-ene, typene og enhetene bak dem, kommer fra MIB-ene som definerer dem: SNMPv2-MIB (RFC 3418), IF-MIB (RFC 2863), HOST-RESOURCES-MIB (RFC 2790) og en SNMP-agents UCD-SNMP-MIB og NET-SNMP-EXTEND-MIB. Alt annet agenten har kan fortsatt leses; legg det til som en tag med OID.
 
-Integrasjonen (se [Integrasjoner](/nb/iot/integrations/#snmp)) gjør forespørslene for deg.
+Integrasjonen (se [Veiledede integrasjoner](/nb/iot/integrations/#snmp)) gjør forespørslene for deg.
 
 ### BACnet/IP
 
@@ -546,7 +553,7 @@ Adressen er `host` eller `host:port`, port 47808 som standard. Ingenting i BACne
 
 **Ruting er ikke bygget.** HotLoop snakker med en enhet den kan sende et UDP-datagram til. En kontroller på en MS/TP-stamme bak en BACnet-ruter, eller på et annet BACnet-nettverk, kan ikke nås, og det kan heller ikke en enhet bare en BBMD kan nå (foreign device-registrering). Adresser ruterens egen BACnet/IP-side, eller sett en gateway foran: se [gateway-modus](#alt-annet-gateway-modus).
 
-`Browse` leser enhetens eget objekt (navn, leverandør, modell og fastvare), objektlisten og hvert objekt HotLoop leser: navn, beskrivelse, enheter, present value og statusflagg, og tilstandsteksten til et multi-state-objekt. En tag får objektets eget navn, med adressen lagt til når to objekter deler det. Enheter blir en etikett og, der de betyr en, en entitetsklasse: grader Celsius er `°C` og `temperature`, prosent relativ fuktighet er `%` og `humidity`, kilowattimer er `kWh` og `energy`. En enhet HotLoop ikke har en etikett for blir stående uten etikett og navngis i beskrivelsen med nummeret sitt. Numrene og navnene på disse enhetene er holdt mot en ekte enhet, som sender nummeret sin egen tabell gir hvert navn. Integrasjonen (se [Integrasjoner](/nb/iot/integrations/#bacnetip)) gjør forespørslene for deg.
+`Browse` leser enhetens eget objekt (navn, leverandør, modell og fastvare), objektlisten og hvert objekt HotLoop leser: navn, beskrivelse, enheter, present value og statusflagg, og tilstandsteksten til et multi-state-objekt. En tag får objektets eget navn, med adressen lagt til når to objekter deler det. Enheter blir en etikett og, der de betyr en, en entitetsklasse: grader Celsius er `°C` og `temperature`, prosent relativ fuktighet er `%` og `humidity`, kilowattimer er `kWh` og `energy`. En enhet HotLoop ikke har en etikett for blir stående uten etikett og navngis i beskrivelsen med nummeret sitt. Numrene og navnene på disse enhetene er holdt mot en ekte enhet, som sender nummeret sin egen tabell gir hvert navn. Integrasjonen (se [Veiledede integrasjoner](/nb/iot/integrations/#bacnetip)) gjør forespørslene for deg.
 
 ## Ut: Kafka-API-et
 

@@ -10,7 +10,7 @@ Các màn hình bạn dựng trong HotLoop có một cái tên: Glass. Menu ghi 
 ## Có gì thay đổi
 
 - **HotLoop Glass.** Mục Dashboards trong menu nay là Glass, cùng các nút Mới, Cài đặt, Xuất và Nhập, các trạng thái trống và văn bản trợ giúp của nó. Những từ xung quanh được dịch đơn giản sang tiếng Tây Ban Nha, Pháp, Ý, Đức, Na Uy, Bulgaria, Hy Lạp, Hàn, Nhật, Việt, Hindi, Trung và Ả Rập. Ứng dụng đã cài trên điện thoại có lối tắt Glass cạnh Báo động. Xem [HotLoop Glass](/vi/iot/dashboards/), trang giữ nguyên tên để mọi liên kết vẫn hoạt động.
-- **Các thông báo cũng ghi Glass.** Dòng Logbook cho biết ai đã dựng, lưu, nhập hoặc xóa một màn hình, lý do một nút ghi để lại trong nhật ký kiểm toán (`Glass screen <id> / <card>`), các lỗi mà một lần lưu hay một lần nhập trả về, và mô tả của các công cụ MCP dựng, đổi, xuất và nhập một màn hình đều dùng tên mới. Xem [MCP](/vi/iot/mcp/) và [Tệp màn hình](/vi/iot/screen-file/).
+- **Các thông báo cũng ghi Glass.** Dòng Logbook cho biết ai đã dựng, lưu, nhập hoặc xóa một màn hình, lý do một nút ghi để lại trong nhật ký kiểm toán (`Glass screen <id> / <card>`), các lỗi mà một lần lưu hay một lần nhập trả về, và mô tả của các công cụ MCP dựng, đổi, xuất và nhập một màn hình đều dùng tên mới. Xem [Truy cập cho tác tử](/vi/iot/mcp/) và [Tệp màn hình](/vi/iot/screen-file/).
 
 ## Migration
 

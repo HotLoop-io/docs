@@ -1,5 +1,5 @@
 ---
-title: "L'aggiornamento automatico :stable"
+title: "Aggiornamenti sicuri"
 description: "Ogni macchina segue il tag stable. Cosa fa un aggiornamento, cosa un rollback non annulla e come sospenderlo finché non decidi tu."
 ---
 

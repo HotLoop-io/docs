@@ -208,11 +208,11 @@ SmartPower PDU 像任何设备一样被纳入 Network Application，其 `outlet_
 
 ## UniFi Protect
 
-这是一个单独的设备，协议为 `unifi-protect`，因为 Protect 有自己的 API 和自己的密钥。变量、事件流和写入请参见[协议与驱动](/zh-hans/iot/protocols/#unifi-protect)。Integration API 是控制台文档中说明的那个（`/proxy/protect/integration/v1`，密钥放在 `X-API-KEY` 标头中），密钥在控制台的 Integrations 页面创建；它可以单独撤销，这不会影响 Network 的登录。证书的固定方式与 Network 设备相同。摄像头移动检测需要事件 websocket：它断开期间，摄像头的移动读数为坏值，`site.events_live` 读出 0。传感器自身的状态在 REST 记录中，仍然是好的。
+这是一个单独的设备，协议为 `unifi-protect`，因为 Protect 有自己的 API 和自己的密钥。变量、事件流和写入请参见[原生驱动](/zh-hans/iot/protocols/#unifi-protect)。Integration API 是控制台文档中说明的那个（`/proxy/protect/integration/v1`，密钥放在 `X-API-KEY` 标头中），密钥在控制台的 Integrations 页面创建；它可以单独撤销，这不会影响 Network 的登录。证书的固定方式与 Network 设备相同。摄像头移动检测需要事件 websocket：它断开期间，摄像头的移动读数为坏值，`site.events_live` 读出 0。传感器自身的状态在 REST 记录中，仍然是好的。
 
 ## UniFi Access
 
-这是一个单独的设备，协议为 `unifi-access`，使用其 API 令牌和端口 12445。参见[协议与驱动](/zh-hans/iot/protocols/#unifi-access)。解锁和其他写入一样：由人使 `door.<id>.unlock` 处于待命状态，然后写入关口和审计就会生效，无论是从界面、自动化还是 MCP 发起都是如此。
+这是一个单独的设备，协议为 `unifi-access`，使用其 API 令牌和端口 12445。参见[原生驱动](/zh-hans/iot/protocols/#unifi-access)。解锁和其他写入一样：由人使 `door.<id>.unlock` 处于待命状态，然后写入关口和审计就会生效，无论是从界面、自动化还是 MCP 发起都是如此。
 
 ## 已验证的内容
 

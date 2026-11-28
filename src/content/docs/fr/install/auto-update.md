@@ -1,5 +1,5 @@
 ---
-title: "La mise à jour automatique :stable"
+title: "Mises à jour sûres"
 description: "Chaque machine suit l'étiquette stable. Ce que fait une mise à jour, ce qu'un retour arrière ne défait pas, et comment la suspendre à votre feu vert."
 ---
 

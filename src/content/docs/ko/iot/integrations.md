@@ -1,5 +1,5 @@
 ---
-title: "HotLoop 통합"
+title: "가이드형 통합"
 description: "HotLoop를 주소를 아는 장치에 연결해 실제 내용을 확인하고 원하는 포인트를 유지합니다. SNMP, BACnet/IP, OPC UA 지원, 읽기 전용입니다."
 ---
 

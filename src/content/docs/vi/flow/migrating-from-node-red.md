@@ -1,5 +1,5 @@
 ---
-title: "Đưa luồng Node-RED của bạn sang"
+title: "Nhập luồng"
 description: "Nhập flows.json của Node-RED nguyên vẹn, xem từng nút tương ứng với gì và Flow từ chối chạy những gì, cùng lý do."
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Den automatiske oppdateringen :stable"
+title: "Trygge oppdateringer"
 description: "Hver maskin følger taggen stable. Hva en oppdatering gjør, hva en tilbakerulling ikke angrer, og hvordan du holder den tilbake til du sier fra."
 ---
 

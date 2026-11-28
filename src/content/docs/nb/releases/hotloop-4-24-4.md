@@ -10,7 +10,7 @@ Skjermbildene du bygger i HotLoop har et navn: Glass. Menyen sier Glass, og hver
 ## Hva som er endret
 
 - **HotLoop Glass.** Menypunktet Dashbord heter nå Glass, med knappene Ny, Innstillinger, Eksporter og Importer, tomtilstandene og hjelpeteksten. Ordene rundt er oversatt enkelt til spansk, fransk, italiensk, tysk, norsk, bulgarsk, gresk, koreansk, japansk, vietnamesisk, hindi, kinesisk og arabisk. Appen installert på en telefon tilbyr en Glass-snarvei ved siden av Alarmer. Se [HotLoop Glass](/nb/iot/dashboards/), som beholder navnet slik at hver lenke fortsatt fungerer.
-- **Meldingene sier også Glass.** Logglinjen som sier hvem som bygde, lagret, importerte eller slettet et skjermbilde, årsaken en skriveknapp legger igjen i revisjonssporet (`Glass screen <id> / <card>`), feilene en lagring eller en import svarer med, og beskrivelsene av MCP-verktøyene som bygger, endrer, eksporterer og importerer et skjermbilde bruker alle det nye navnet. Se [MCP](/nb/iot/mcp/) og [Skjermfiler](/nb/iot/screen-file/).
+- **Meldingene sier også Glass.** Logglinjen som sier hvem som bygde, lagret, importerte eller slettet et skjermbilde, årsaken en skriveknapp legger igjen i revisjonssporet (`Glass screen <id> / <card>`), feilene en lagring eller en import svarer med, og beskrivelsene av MCP-verktøyene som bygger, endrer, eksporterer og importerer et skjermbilde bruker alle det nye navnet. Se [Agenttilgang](/nb/iot/mcp/) og [Skjermfiler](/nb/iot/screen-file/).
 
 ## Migreringer
 

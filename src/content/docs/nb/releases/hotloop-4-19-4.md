@@ -78,7 +78,7 @@ Dette berører en driver anlegg kjører, så uten omsvøp: OPC UA-driveren ba om
 - **Ikke ennå.** Meldingssikkerhet (signerte eller krypterte meldinger) avvises ved navn, det samme gjelder oppdelte meldinger, discovery, hendelser og strukturfelt. Delta-rammer leses, men sendes ikke.
 - **Arrays.** Et felt som er et array, leses i Variant- og DataValue-meldinger, og i RawData når enhetens DataSet sier hvordan det er lagt ut (`"Float[250]"` for et array med antallet, `"Float*250"` for 250 separate felt). En tag navngir ett element, `1000/3[17]`, og Browse lister dem.
 - **Hvor den lytter.** Gruppen, porten og nettverkskortet er enhetens egne. En multicast-gruppe på et navngitt kort og en unicast-port på denne maskinen fungerer begge.
-- [Protokoller og drivere](/nb/iot/protocols/#opc-ua-pubsub-uadp) har oppsettet og grensene.
+- [Innebygde drivere](/nb/iot/protocols/#opc-ua-pubsub-uadp) har oppsettet og grensene.
 
 ### Images, og et andre sett skjermer
 

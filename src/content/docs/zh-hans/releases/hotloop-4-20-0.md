@@ -19,7 +19,7 @@ sidebar:
   - 抽屉为它的滚动条留出位置,所以里面的卡片在加载历史时不会移动。
 - **HotLoop 无法访问时的登录会说明原因并自行恢复。** 从未登录过或已登出的手机在没有连接时打开页面,会得到登录画面,上面有一句话说明 HotLoop 从这里没有应答。页面每三秒再问一次,连接恢复时不用碰就会重新加载。这是旧行为,被保留了下来。
 - **MCP 可以修改它能读取的一切。** 过去有二十七个工具读取工厂并命令设备;现在有 128 个。另外六十四个修改配置:设备和 tag、发现和 broker、UniFi 网络、实体、helper、设备和标签、报警、自动化和 blueprint(代理现在可以从 blueprint 创建规则,以前它只能预览)、脚本、配方、仪表板,以及画面能保存的其余内容。三十七个触及管理员自己的功能:用户和 PIN、设置、备份、升级、historian 目标、broker 登录、edge relay 车队和报告。没有一个是第二套实现。每个都是 REST API 的一个路由,由该路由自己的处理器运行,所以验证、权限检查、运行时重载和审计行都是该路由的,代理作为操作主体。
-- **变更前面有什么。** 开关 `HOTLOOP_ALLOW_MCP_WRITES`(默认开启)必须开启,并且设置了 `HOTLOOP_MCP_OIDC_WRITE_ROLE` 的调用者必须持有该角色。调用只带它的路由所要求的那一个权限(`devices.write`、`alarms.write`、`users.manage`、`settings.write` 等),没有它就用路由自己的话拒绝。每次变更都需要一个 `reason`,在系统日志里记为一条 `config` 行,与路由自己的那一行并列。命令设备仍然是 `write_tag`、`call_service`、`run_script`、`apply_recipe` 和 `trigger_automation`,位于 `HOTLOOP_ALLOW_WRITES`、tag 的可写标记及其范围之后。把 tag、规则或配方设为可写是配置,在被使用之前不命令任何东西;它那时命令的内容会遇到同一个关口。两个写入开关没有路由,所以 `save_settings` 对代理拒绝它们,就像 Settings 画面一样,代理也不能打开它自己的写入所等待的开关。用户的密码经过调用的方式与经过 API 一样,审计行从不携带它。这些工具在 `--mcp-stdio` 下也存在。每个工具、它的路由和它的权限见 [MCP](/zh-hans/iot/mcp/#更改配置)。
+- **变更前面有什么。** 开关 `HOTLOOP_ALLOW_MCP_WRITES`(默认开启)必须开启,并且设置了 `HOTLOOP_MCP_OIDC_WRITE_ROLE` 的调用者必须持有该角色。调用只带它的路由所要求的那一个权限(`devices.write`、`alarms.write`、`users.manage`、`settings.write` 等),没有它就用路由自己的话拒绝。每次变更都需要一个 `reason`,在系统日志里记为一条 `config` 行,与路由自己的那一行并列。命令设备仍然是 `write_tag`、`call_service`、`run_script`、`apply_recipe` 和 `trigger_automation`,位于 `HOTLOOP_ALLOW_WRITES`、tag 的可写标记及其范围之后。把 tag、规则或配方设为可写是配置,在被使用之前不命令任何东西;它那时命令的内容会遇到同一个关口。两个写入开关没有路由,所以 `save_settings` 对代理拒绝它们,就像 Settings 画面一样,代理也不能打开它自己的写入所等待的开关。用户的密码经过调用的方式与经过 API 一样,审计行从不携带它。这些工具在 `--mcp-stdio` 下也存在。每个工具、它的路由和它的权限见 [代理访问](/zh-hans/iot/mcp/#更改配置)。
 
 ## API 变更
 

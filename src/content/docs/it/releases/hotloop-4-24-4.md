@@ -10,7 +10,7 @@ Le schermate che costruisci in HotLoop hanno un nome: Glass. Il menu dice Glass,
 ## Cosa è cambiato
 
 - **HotLoop Glass.** La voce Dashboard del menu è Glass, con i suoi pulsanti Nuova, Impostazioni, Esporta e Importa, i suoi stati vuoti e il suo testo di aiuto. Le parole intorno sono tradotte in modo semplice in spagnolo, francese, italiano, tedesco, norvegese, bulgaro, greco, coreano, giapponese, vietnamita, hindi, cinese e arabo. L'app installata su un telefono offre una scorciatoia a Glass accanto ad Allarmi. Vedi [HotLoop Glass](/it/iot/dashboards/), che conserva il suo nome così ogni link continua a funzionare.
-- **Anche i messaggi dicono Glass.** La riga del Logbook che dice chi ha creato, salvato, importato o eliminato una schermata, il motivo che un pulsante di scrittura lascia nel registro di controllo (`Glass screen <id> / <card>`), gli errori con cui rispondono un salvataggio o un'importazione e le descrizioni degli strumenti MCP che creano, modificano, esportano e importano una schermata usano tutti il nuovo nome. Vedi [MCP](/it/iot/mcp/) e [File di schermata](/it/iot/screen-file/).
+- **Anche i messaggi dicono Glass.** La riga del Logbook che dice chi ha creato, salvato, importato o eliminato una schermata, il motivo che un pulsante di scrittura lascia nel registro di controllo (`Glass screen <id> / <card>`), gli errori con cui rispondono un salvataggio o un'importazione e le descrizioni degli strumenti MCP che creano, modificano, esportano e importano una schermata usano tutti il nuovo nome. Vedi [Accesso per gli agenti](/it/iot/mcp/) e [File di schermata](/it/iot/screen-file/).
 
 ## Migrazioni
 

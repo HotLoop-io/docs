@@ -1,5 +1,5 @@
 ---
-title: "Einen CODESYS-Bildschirm importieren"
+title: "CODESYS-Bildschirmimport"
 description: "Exportieren Sie eine CODESYS-Visualisierung aus der IDE und importieren Sie sie als HotLoop-Bildschirm auf SPS-Variablen, nicht platzierbare Elemente zuerst."
 ---
 

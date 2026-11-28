@@ -17,7 +17,7 @@ Mehr, als man erwartet, und das mit Absicht. Wenn ein Unternehmen oder eine ande
 
 ## Einrichtung
 
-Support und Lizenzierung übernimmt EmberNet, der Gold Licensee von HotLoop. Schreiben Sie an [info@hotloop.ai](mailto:info@hotloop.ai). Sagen Sie uns, was Sie betreiben wollen, auf wie vielen Maschinen und wo, und wir richten Sie mit der passenden Lizenz ein.
+EmberNet, der Gold Licensee von HotLoop, paketiert HotLoop und richtet Ihre Lizenz ein. Schreiben Sie an [info@hotloop.ai](mailto:info@hotloop.ai). Sagen Sie uns, was Sie betreiben wollen, auf wie vielen Maschinen und wo, und wir richten Sie mit der passenden Lizenz ein.
 
 ## Partnerplattformen
 
@@ -25,7 +25,7 @@ HotLoop läuft auf Partnerplattformen, und EmberNet ist eine davon. Die Dokument
 
 ## Support
 
-Die Software wird wie besehen geliefert, ohne Gewährleistung. Hilfe aus der Community gibt es in den [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions). Wenn Ihr Werk jemanden braucht, der für eine Einführung, SLAs oder eine Gewährleistung geradesteht, kommt das vom Systemintegrator, den Sie beauftragen.
+Fireball ist der Vertriebspartner von HotLoop und bietet Support, SLAs und Gewährleistungen. Hilfe aus der Community gibt es in den [GitHub Discussions](https://github.com/orgs/HotLoop-io/discussions).
 
 ## Noch unsicher?
 

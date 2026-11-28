@@ -176,7 +176,7 @@ restart. It is off by default because it adds a PersistentVolumeClaim to an
 existing install, which stays Pending on a cluster with no default StorageClass.
 Anonymous devices on an unsecured channel do not use it. Approving a server's
 certificate, and everything else about these devices, is in
-[Protocols and drivers](/iot/protocols/#opc-ua-security-and-credentials).
+[Native drivers](/iot/protocols/#opc-ua-security-and-credentials).
 
 ### Networking
 
@@ -240,7 +240,7 @@ nodeSelector:
 ### Publishing upstream over Sparkplug
 
 An edge Gateway can also publish everything it reads to a central one, as a
-Sparkplug B edge node. See [Edge publish and store-and-forward](/edge/edge-publish/) for what it
+Sparkplug B edge node. See [Sparkplug publishing and store-and-forward](/edge/edge-publish/) for what it
 publishes and how the forward queue behaves; this is the chart side.
 
 ```yaml
