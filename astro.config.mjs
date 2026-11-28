@@ -197,6 +197,8 @@ export default defineConfig({
         // in every language. The loader is src/analytics-loader.js.
         { tag: 'script', content: readFileSync(new URL('./src/analytics-loader.js', import.meta.url), 'utf8') },
         { tag: 'script', content: DETECT },
+        // Old anchors the HotLoop Glass rename changed keep working (src/anchor-aliases.js).
+        { tag: 'script', content: readFileSync(new URL('./src/anchor-aliases.js', import.meta.url), 'utf8') },
         // Structured data. It says what this site is and who publishes it, and
         // nothing else. It ties the docs to the same organization as hotloop.io.
         {
