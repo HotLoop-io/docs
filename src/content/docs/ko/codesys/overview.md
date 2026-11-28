@@ -10,7 +10,7 @@ HotLoop for CODESYS는 CODESYS 런타임과 같은 노드에서 실행되는 Hot
 
 HotLoop 제품 여덟 가지 중 하나이며 자체 릴리스 라인이 있습니다. 가장 최신 차트는 2026-11-16에 게시된 0.3.8입니다. 그 아래에는 HotLoop Edge가 있으므로 [Edge 페이지](/ko/edge/overview/)의 내용은 여기에도 모두 해당합니다.
 
-![Line 2 화면: 값 카드 네 개, 게이지 하나, 15분 추세, 알람 목록](/codesys/screen.png)
+![Line 2 Glass 화면: 값 카드 네 개, 게이지 하나, 15분 추세, 알람 목록](/codesys/screen.png)
 ![같은 화면, 어두운 모드](/codesys/screen-dark.png)
 
 실제 실행 화면입니다. HotLoop의 기본 인터페이스가 CODESYS Control for Linux SL 4.22.0.0 런타임을 읽고 있습니다. PLC 프로그램은 HotLoop의 데모 프로그램이므로 숫자는 데모의 값입니다. 레이블(Line 2, Mixer temperature, Riverside Bottling)은 지어낸 것이며 [프로필](/ko/codesys/profile/)이 넣은 것입니다.

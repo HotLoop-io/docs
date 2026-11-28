@@ -10,7 +10,7 @@ HotLoop for CODESYS ist HotLoop, das auf demselben Knoten läuft wie eine CODESY
 
 Es ist eines der acht HotLoop-Produkte und hat seine eigene Release-Linie. Das neueste Chart ist 0.3.8, veröffentlicht am 2026-11-16. Darunter liegt HotLoop Edge, alles auf den [Edge-Seiten](/de/edge/overview/) gilt also auch hier.
 
-![Das Bild Line 2: vier Wertkarten, eine Anzeige, ein Fünfzehn-Minuten-Trend und eine Alarmliste](/codesys/screen.png)
+![Das Glass-Bild Line 2: vier Wertkarten, eine Anzeige, ein Fünfzehn-Minuten-Trend und eine Alarmliste](/codesys/screen.png)
 ![Dasselbe, dunkel](/codesys/screen-dark.png)
 
 Das ist ein echter Lauf: die Standardoberfläche von HotLoop liest eine CODESYS Control for Linux SL 4.22.0.0 Runtime. Das SPS-Programm ist das Demoprogramm von HotLoop, die Zahlen sind also die der Demo. Die Beschriftungen (Line 2, Mixer temperature, Riverside Bottling) sind erfunden und werden vom [Profil](/de/codesys/profile/) gesetzt.

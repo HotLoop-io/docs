@@ -10,7 +10,7 @@ HotLoop for CODESYS は、CODESYS ランタイムと同じノードで動く Hot
 
 HotLoop の 8 つの製品の 1 つで、独自のリリースラインを持ちます。最新のチャートは 2026-11-16 公開の 0.3.8 です。その下には HotLoop Edge があるため、[Edge のページ](/ja/edge/overview/)の内容はここにもすべて当てはまります。
 
-![Line 2 画面: 値カード 4 枚、ゲージ 1 つ、15 分間のトレンド、アラーム一覧](/codesys/screen.png)
+![Line 2 Glass 画面: 値カード 4 枚、ゲージ 1 つ、15 分間のトレンド、アラーム一覧](/codesys/screen.png)
 ![同じ画面、ダークモード](/codesys/screen-dark.png)
 
 これは実際の実行です。HotLoop の標準インターフェースが CODESYS Control for Linux SL 4.22.0.0 ランタイムを読んでいます。PLC のプログラムは HotLoop 自身のデモプログラムなので、数値はデモのものです。ラベル (Line 2、Mixer temperature、Riverside Bottling) は架空のもので、[プロファイル](/ja/codesys/profile/)が付けています。

@@ -10,7 +10,7 @@ HotLoop for CODESYS वह HotLoop है जो CODESYS रनटाइम व�
 
 यह HotLoop के आठ उत्पादों में से एक है, और इसकी अपनी रिलीज़ लाइन है। सबसे नया चार्ट 0.3.8 है, जो 2026-11-16 को प्रकाशित हुआ। इसके नीचे HotLoop Edge है, इसलिए [Edge पेज](/hi/edge/overview/) पर जो कुछ भी है वह यहाँ भी सच है।
 
-![Line 2 स्क्रीन: चार मान कार्ड, एक गेज, पंद्रह मिनट का ट्रेंड और अलार्म सूची](/codesys/screen.png)
+![Line 2 Glass स्क्रीन: चार मान कार्ड, एक गेज, पंद्रह मिनट का ट्रेंड और अलार्म सूची](/codesys/screen.png)
 ![वही, डार्क मोड में](/codesys/screen-dark.png)
 
 यह असली रन है: HotLoop का डिफ़ॉल्ट इंटरफ़ेस CODESYS Control for Linux SL 4.22.0.0 रनटाइम को पढ़ रहा है। PLC प्रोग्राम HotLoop का अपना डेमो प्रोग्राम है, इसलिए संख्याएँ डेमो की हैं। लेबल (Line 2, Mixer temperature, Riverside Bottling) गढ़े हुए हैं और [प्रोफ़ाइल](/hi/codesys/profile/) ने डाले हैं।
