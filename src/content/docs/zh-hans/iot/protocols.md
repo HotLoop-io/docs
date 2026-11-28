@@ -285,7 +285,7 @@ HotLoop 的 Sparkplug 边缘节点和 Edge Relay 与 Ignition 的 MQTT Engine �
 2. 下载。没有 Symbol Configuration 的 PLC 会用一条消息回应设置，提示去添加一个。
 3. 只有当变量的符号为 `readwrite`，并且它所连接的用户被允许写入时(设备的 *Symbol Rights*)，变量才可以从 HotLoop 写入。HotLoop 会读取访问级别，并说明是两者中的哪一个拒绝了写入。
 
-来源：[CODESYS 帮助，Symbol Configuration](https://content.helpme-codesys.com/en/CODESYS%20Communication/_cds_symbolconfiguration.html)和 [IEC Symbol Set](https://content.helpme-codesys.com/en/CODESYS%20Communication/_comm_symbol_configuration.html)(符号名为 `<application>.<POU>.<variable>`，访问权限按符号分为读、写或执行，各组的权限在设备的 Symbol Rights 选项卡上，OPC UA 需要控制器上有证书);[面向 IEC 61131-3 的 PLCopen OPC UA 信息模型](https://reference.opcfoundation.org/IEC61131-3/v100/docs/)(1.02 版，下面的布局);OPC UA Part 5(OperationLimits)。节点 id 是 4.22.0.0 运行时所应答的，这个驱动就是据此编写的；`|var|` 的确切拼写是运行时自己的，并不是公布的契约，所以变量按符号寻址，由驱动来构造节点 id。
+来源：[CODESYS 帮助，Symbol Configuration](https://content.helpme-codesys.com/en/CODESYS%20Communication/_cds_symbolconfiguration.html)和 [IEC Symbol Set](https://content.helpme-codesys.com/en/CODESYS%20Communication/_comm_symbol_configuration.html)(符号名为 `<application>.<POU>.<variable>`，访问权限按符号分为读、写或执行，各组的权限在设备的 Symbol Rights 选项卡上，OPC UA 需要控制器上有证书);[面向 IEC 61131-3 的 PLCopen OPC UA 信息模型](https://plcopen.org/system/files/downloads/plcopen_opc_ua_information_model_for_iec61131-3_version1.02.pdf)(1.02 版，下面的布局);OPC UA Part 5(OperationLimits)。节点 id 是 4.22.0.0 运行时所应答的，这个驱动就是据此编写的；`|var|` 的确切拼写是运行时自己的，并不是公布的契约，所以变量按符号寻址，由驱动来构造节点 id。
 
 **布局。**运行时在 OPC UA Device Integration 的 `DeviceSet` 中发布一个代表 PLC 的设备，其下是 `Resources`，再往下是应用，应用之下有 `GlobalVars`(变量列表)和 `Programs`。变量的节点是命名空间 `CODESYSSPV3/3S/IecVarAccess` 中的 `ns=<n>;s=|var|<device>.<application>.<list or program>.<variable>`。驱动通过浏览找到设备和应用，所以项目改名后变量依然有效。
 
@@ -302,7 +302,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **Discover tags** 按应用导出内容的类型列出它们：STRING 是 `string`,BYTE 是 `uint16`,TIME 是 `int64`(毫秒)，枚举是 `int32`，整数宽度保持不变，REAL 和 LREAL 是 `float`。运行时说某个 STRING、BYTE 或 TIME 是 PLCopen 模型的类型(例如 `ns=3;i=3013`);驱动顺着它的 `HasSubtype` 引用找到它所属的标准类型，向 BYTE 的写入也是这样作为 Byte 发送的。每个变量带有其符号被赋予的访问权限。结构体和数组会被展开：每个字段、每个元素各是一个点。它会省略运行时自己的属性(`|vprop|`)、任务列表和 Server 对象。
 
-数组只列出前 32 个元素(`arrayElements`)，因为一千个元素的缓冲区对仪表板来说不是一千样东西，而变量仍可以按符号寻址任意元素。列表在 `browseMaxNodes` 处停止并说明这一点；把 `browseRoot` 设为某个符号(`Application.GVL_Demo`)会列出应用的一部分。浏览按广度优先，所以一个列表中的变量先于它的数组元素出现，应答的大小被控制在运行时可接受的范围内(对于一百个各有一千个元素的数组的应答，它会关闭连接)。
+数组只列出前 32 个元素(`arrayElements`)，因为一千个元素的缓冲区对 Glass 画面来说不是一千样东西，而变量仍可以按符号寻址任意元素。列表在 `browseMaxNodes` 处停止并说明这一点；把 `browseRoot` 设为某个符号(`Application.GVL_Demo`)会列出应用的一部分。浏览按广度优先，所以一个列表中的变量先于它的数组元素出现，应答的大小被控制在运行时可接受的范围内(对于一百个各有一千个元素的数组的应答，它会关闭连接)。
 
 配置：OPC UA 选项，以及 `device`（PLC 的名称，仅当运行时列出不止一个时）、`application`（仅当没有一个叫 Application 时）、`arrayElements`、`alarmSymbol`（HotLoop Alarms 功能块，仅用于跳过对它的搜索）。拼错的选项会产生一个列出有效选项的错误。密码是密钥，像每个设备密钥一样被存储和隐藏。
 
@@ -316,7 +316,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **写入。**与所有设备一样，变量在有人把它标记为可写之前都是只读的，设置过程创建的任何变量都不可写。之后写入的关卡与 OPC UA 相同，前面还多一道 PLC 一侧的关卡：对以只读方式导出的符号，或用户无权写入的符号的写入，会以 PLC 的说法被拒绝，并且从不发送。
 
-**通过集成流程设置**(`codesys`):运行时的地址、OPC UA 安全问题，以及可选的由所保留的点组成的第一个仪表板(也就是 WebVisu 本来会显示的画面；参见[集成](/zh-hans/iot/integrations/#codesys))。已针对容器中的 4.22.0.0 运行时验证；它不涵盖的内容见状态表。
+**通过集成流程设置**(`codesys`):运行时的地址、OPC UA 安全问题，以及可选的由所保留的点组成的第一个 Glass 画面(也就是 WebVisu 本来会显示的画面；参见[集成](/zh-hans/iot/integrations/#codesys))。已针对容器中的 4.22.0.0 运行时验证；它不涵盖的内容见状态表。
 
 ### Modbus TCP/RTU
 

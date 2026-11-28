@@ -3,7 +3,7 @@ title: "Integraciones"
 description: "Apunte HotLoop a un dispositivo con dirección conocida, vea lo que hay de verdad y conserve los puntos que quiera. SNMP, BACnet/IP y OPC UA, solo lectura."
 ---
 
-Una integración es la forma de apuntar HotLoop a un tipo de dispositivo cuya dirección conoce, responder unas pocas preguntas, ver qué hay realmente en él y conservar los puntos que quiere. Crea el dispositivo y sus tags. Las entidades salen de los tags igual que con cualquier tag, así que los puntos nuevos están en la API de entidades, en las automatizaciones y en los paneles un minuto después.
+Una integración es la forma de apuntar HotLoop a un tipo de dispositivo cuya dirección conoce, responder unas pocas preguntas, ver qué hay realmente en él y conservar los puntos que quiere. Crea el dispositivo y sus tags. Las entidades salen de los tags igual que con cualquier tag, así que los puntos nuevos están en la API de entidades, en las automatizaciones y en las pantallas Glass un minuto después.
 
 Hay tres formas de que un dispositivo entre en HotLoop, y están pensadas para convivir:
 
@@ -58,7 +58,7 @@ La sonda se conecta al servidor OPC UA del runtime, encuentra el PLC y su aplica
 
 Un dispositivo CODESYS se lee una vez por segundo, que es la frecuencia con la que el driver pide al servidor OPC UA del runtime que mire cada variable, así que una pantalla va como mucho un segundo por detrás del PLC. El valor por defecto del propio runtime son cinco segundos, lo cual es lento para una pantalla: una bomba arranca y la página lo dice cinco segundos después. Cambie el intervalo de sondeo del dispositivo, o su `samplingIntervalMs`, para pedir más; el mínimo al que se somete cada dispositivo y los OperationLimits del servidor siguen aplicándose.
 
-Configure con `"dashboard": true` en la petición y los puntos que conserve también reciben un panel con el nombre del dispositivo: un encabezado, una tendencia de los números que se mueven, las alarmas del dispositivo y una tarjeta de valor para cada punto bajo un encabezado para su lista de variables. Es una primera pantalla hecha a partir del programa tal como está, y se edita como cualquier panel. Nada en ella manda nada, y todos los tags siguen siendo de solo lectura hasta que se arman.
+Configure con `"dashboard": true` en la petición y los puntos que conserve también reciben una pantalla Glass con el nombre del dispositivo: un encabezado, una tendencia de los números que se mueven, las alarmas del dispositivo y una tarjeta de valor para cada punto bajo un encabezado para su lista de variables. Es una primera pantalla hecha a partir del programa tal como está, y se edita como cualquier pantalla Glass. Nada en ella manda nada, y todos los tags siguen siendo de solo lectura hasta que se arman.
 
 Un PLC con un runtime que se reinicia o un programa nuevo descargado se recupera solo: vea [el driver CODESYS](/es/iot/protocols/#codesys).
 
@@ -68,7 +68,7 @@ Tres llamadas, en orden, y las dos primeras no guardan nada.
 
 1. **Preguntar.** `GET /api/integrations` lista todas las integraciones y sus preguntas. Cada pregunta tiene un tipo (`text`, `number`, `bool`, `choice` o `secret`), un valor por defecto, si es obligatoria y, cuando solo importa tras otra respuesta, `showWhen`. Una pantalla se dibuja a partir de eso y nada más, y por eso una integración nueva no necesita una pantalla nueva.
 2. **Mirar.** `POST /api/integrations/{id}/probe` recibe las respuestas, las comprueba, se conecta al dispositivo real con el propio driver de la integración e informa de qué es y qué tiene: un nombre sugerido, lo que dice de sí mismo, notas que vale la pena leer y cada punto que encontró como un registro con forma de tag con un `sample` de lo que leyó, para que pueda compararlo con el número de la pantalla de la propia máquina.
-3. **Conservar.** `POST /api/integrations/{id}/setup` recibe las mismas respuestas y los nombres de los puntos que se conservan (si no se nombra ninguno, conserva los marcados como `suggested`), crea el dispositivo y sus tags y recarga el runtime. El dispositivo queda habilitado y sondeando. Una integración que puede preparar un primer panel (CODESYS) lo hace cuando la petición lleva `"dashboard": true`, y responde con el id del panel.
+3. **Conservar.** `POST /api/integrations/{id}/setup` recibe las mismas respuestas y los nombres de los puntos que se conservan (si no se nombra ninguno, conserva los marcados como `suggested`), crea el dispositivo y sus tags y recarga el runtime. El dispositivo queda habilitado y sondeando. Una integración que puede preparar una primera pantalla Glass (CODESYS) lo hace cuando la petición lleva `"dashboard": true`, y responde con el id de la pantalla Glass.
 
 La configuración vuelve a mirar el dispositivo en lugar de fiarse de la sonda. Lo que un cliente cree que encontró hace un minuto es una afirmación, y los puntos se comprueban contra el dispositivo tal como está cuando se crea. Un nombre que no está en él es un `400`, no un punto omitido, porque alguien lo pidió por su nombre.
 

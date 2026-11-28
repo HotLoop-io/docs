@@ -9,7 +9,7 @@ Người vận hành của bạn đã có sẵn một màn hình CODESYS. Hãy x
 
 Trong CODESYS IDE, chọn trực quan hóa trong cây dự án và dùng **Project, Export** (kiểu xuất gốc của CODESYS, một tệp `.export`). Không phải **Export PLCopenXML**: tệp đó không có trực quan hóa nào, và HotLoop sẽ báo như vậy nếu bạn chọn nó.
 
-Trên màn hình Bảng điều khiển, chọn **Nhập**, chọn tệp `.export`, rồi **Đọc tệp**. Nó cho bạn biết:
+Trên màn hình Glass, chọn **Nhập**, chọn tệp `.export`, rồi **Đọc tệp**. Nó cho bạn biết:
 
 * trực quan hóa mà nó tìm thấy (tệp có nhiều trực quan hóa sẽ hỏi bạn chọn cái nào),
 * mọi tag mà màn hình đọc mà bản cài đặt này chưa có. Các biến đến dưới dạng `plc/<GVL>.<variable>`: ánh xạ thiết bị `plc` tới thiết bị HotLoop mà PLC đang nối vào và mọi tag chuyển cùng lúc, hoặc ánh xạ từng tag một,

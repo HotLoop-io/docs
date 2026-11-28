@@ -447,7 +447,7 @@ Two endpoints, both unauthenticated, both read-only:
   and what the forward queue holds, weighs on disk and has dropped at its
   bound (see the Edge publish page, "When the uplink is down"). No
   tag values, no device addresses, no configuration, this is a monitoring
-  surface, not a smaller copy of the Gateway's dashboard. `version`,
+  surface, not a smaller copy of the Gateway's Glass screen. `version`,
   `imageDigest` and `updateMode` say what build it is and whether it holds
   updates. It also says which
   device file is running, under `config`: `source` (`local` or

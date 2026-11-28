@@ -9,7 +9,7 @@ Sus operadores ya tienen una pantalla de CODESYS. Expórtela desde el IDE, impó
 
 En el IDE de CODESYS, seleccione la visualización en el árbol del proyecto y use **Proyecto, Exportar** (la exportación nativa de CODESYS, un archivo `.export`). No **Exportar PLCopenXML**: ese archivo no lleva ninguna visualización, y HotLoop lo dice si lo elige.
 
-En la pantalla Paneles, **Importar**, elija el archivo `.export` y **Leer el archivo**. Le dice:
+En la pantalla Glass, **Importar**, elija el archivo `.export` y **Leer el archivo**. Le dice:
 
 * la visualización que encontró (un archivo con varias le pregunta cuál),
 * cada tag que la pantalla lee y que esta instalación no tiene. Las variables llegan como `plc/<GVL>.<variable>`: asigne el dispositivo `plc` al dispositivo de HotLoop en el que está el PLC y todos los tags se mueven a la vez, o asigne los tags uno por uno,

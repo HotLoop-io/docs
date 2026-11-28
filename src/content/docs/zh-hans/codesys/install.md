@@ -57,7 +57,7 @@ OPC UA 服务器、内嵌 broker、边缘发布和备份是关闭的，因为运
 kubectl -n <namespace> logs deploy/<release>-provision
 ```
 
-一次良好的启动会说明设备已连同其变量设置好，没有可写的变量，并且报警和画面已创建。打开 HotLoop 服务，以 `admin` 登录，查看设备和仪表板。admin 密码在 release 的 Secret 中，与任何 HotLoop Chart 一样。
+一次良好的启动会说明设备已连同其变量设置好，没有可写的变量，并且报警和画面已创建。打开 HotLoop 服务，以 `admin` 登录，查看设备和 Glass。admin 密码在 release 的 Secret 中，与任何 HotLoop Chart 一样。
 
 ## 从仪表板登录
 

@@ -27,7 +27,7 @@ The divergences are deliberate. Every recipient on a fan-out gets its own copy, 
 
 ## 4. Decide about community nodes
 
-Most Node-RED community nodes do not run in Flow, because they are npm packages that need Node.js. The ones a plant leans on do: Flow runs the Node-RED Modbus, dashboard, PostgreSQL, and e-mail types natively, in Go, under their own type names, so a flow that uses them loads and runs unchanged. Any other community node fails by itself with its type named, and the rest of the flow starts. For what you write yourself, [signed WebAssembly plugins](/flow/plugins/) take the place of an npm package.
+Most Node-RED community nodes do not run in Flow, because they are npm packages that need Node.js. The ones a plant leans on do: Flow runs the Node-RED Modbus, dashboard (drawn as HotLoop Glass), PostgreSQL, and e-mail types natively, in Go, under their own type names, so a flow that uses them loads and runs unchanged. Any other community node fails by itself with its type named, and the rest of the flow starts. For what you write yourself, [signed WebAssembly plugins](/flow/plugins/) take the place of an npm package.
 
 ## 5. Bring the credentials
 

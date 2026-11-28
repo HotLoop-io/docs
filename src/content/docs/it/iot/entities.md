@@ -30,7 +30,7 @@ La prima volta che un tag diventa scrivibile riceve anche un' **entità di coman
 | famiglie int e float | `number` |
 | `string`, `text`, `char` | `text` |
 
-Un'entità di comando non viene mai rimossa perché il suo tag è stato disarmato. Il write gate rifiuta le scritture su un tag disarmato come ha sempre fatto, e l'attributo `armed` dell'entità passa a `false` così che una schermata possa schiarire il comando. Mantenere l'entità è proprio lo scopo: un'automazione o una dashboard che nomina `switch.press_01_pump` non deve rompersi perché qualcuno ha disarmato la pompa per un turno.
+Un'entità di comando non viene mai rimossa perché il suo tag è stato disarmato. Il write gate rifiuta le scritture su un tag disarmato come ha sempre fatto, e l'attributo `armed` dell'entità passa a `false` così che una schermata possa schiarire il comando. Mantenere l'entità è proprio lo scopo: un'automazione o una schermata Glass che nomina `switch.press_01_pump` non deve rompersi perché qualcuno ha disarmato la pompa per un turno.
 
 I tag esistenti ricevono le loro entità nell'aggiornamento stesso: la migrazione `0005_entities.sql` crea un'entità di lettura per ogni tag e un'entità di comando per ogni tag già scrivibile, nella stessa transazione che crea le tabelle. O ogni tag ha la sua entità quando la nuova versione serve la prima richiesta, o non è cambiato nulla.
 
@@ -197,7 +197,7 @@ Gli endpoint delle entità usano nomi di campo in snake_case (`entity_id`, `last
 | `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` per `alarm`) | Chiama un servizio su un'entità. Vedi [Servizi](#servizi). `?dry_run=true` chiede che cosa farebbe invece di farlo; vedi [Chiedere prima](#chiedere-prima-la-simulazione) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Ogni scrittura che le chiamate di servizio hanno fatto o si sono viste rifiutare su un'entità, dalla più recente |
 
-Ogni ruolo ha `entities.read`: lo stato di un'entità è il valore di un tag sotto un altro nome, che un visualizzatore può già leggere. Solo l'amministratore ha `entities.write`: l'entity_id è il nome con cui ogni automazione, dashboard e agente si riferisce all'entità, e cambiarlo è configurazione, non operatività.
+Ogni ruolo ha `entities.read`: lo stato di un'entità è il valore di un tag sotto un altro nome, che un visualizzatore può già leggere. Solo l'amministratore ha `entities.write`: l'entity_id è il nome con cui ogni automazione, schermata Glass e agente si riferisce all'entità, e cambiarlo è configurazione, non operatività.
 
 Un corpo `PUT` cambia solo i campi che nomina. I campi sconosciuti sono rifiutati, come i campi di identità (`unique_id`, `domain`, `platform`, il dispositivo e le associazioni):
 

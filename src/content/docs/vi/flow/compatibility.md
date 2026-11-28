@@ -18,7 +18,7 @@ Một nút chỉ tương thích một phần mà không nói rõ ở đâu còn 
 
 ## Hoàn toàn không được hỗ trợ
 
-**Hầu hết các nút cộng đồng của Node-RED.** Chúng là các gói npm cần Node.js. Không có cách nào để một gói cần Node chạy được ở đây. Những nút mà một nhà máy dựa vào, Modbus, bảng điều khiển, PostgreSQL và email, chạy nguyên bản dưới tên loại riêng của chúng: xem node-red-types.md. Mọi nút khác tự thất bại, kèm tên loại của nó, và phần còn lại của luồng vẫn khởi động.
+**Hầu hết các nút cộng đồng của Node-RED.** Chúng là các gói npm cần Node.js. Không có cách nào để một gói cần Node chạy được ở đây. Những nút mà một nhà máy dựa vào, Modbus, các nút dashboard (HotLoop Glass), PostgreSQL và email, chạy nguyên bản dưới tên loại riêng của chúng: xem node-red-types.md. Mọi nút khác tự thất bại, kèm tên loại của nó, và phần còn lại của luồng vẫn khởi động.
 
 ## JSONata
 
@@ -78,11 +78,11 @@ Có ba điểm khác với Node-RED. `$moment` bị từ chối bằng một l�
 | `ui-group` | một phần | Cấu hình của Dashboard 2 (FlowFuse), được chấp nhận để một luồng chứa nó được nạp và lưu mà không thay đổi. Các widget của Dashboard 2 (ui-text, ui-button và các widget còn lại) không được cung cấp, nên không có gì vẽ nó. Hãy dùng các nút ui_. |
 | `ui-page` | một phần | Cấu hình của Dashboard 2 (FlowFuse), được chấp nhận để một luồng chứa nó được nạp và lưu mà không thay đổi. Các widget của Dashboard 2 (ui-text, ui-button và các widget còn lại) không được cung cấp, nên không có gì vẽ nó. Hãy dùng các nút ui_. |
 | `ui-theme` | một phần | Cấu hình của Dashboard 2 (FlowFuse), được chấp nhận để một luồng chứa nó được nạp và lưu mà không thay đổi. Các widget của Dashboard 2 (ui-text, ui-button và các widget còn lại) không được cung cấp, nên không có gì vẽ nó. Hãy dùng các nút ui_. |
-| `ui_base` | một phần | Chủ đề của bảng điều khiển: tên của nó (tối hoặc sáng) và màu cơ bản được dùng. Phông chữ tùy chỉnh, kích thước, màu widget và tiêu đề trang được chấp nhận và không được áp dụng. |
+| `ui_base` | một phần | Chủ đề của HotLoop Glass: tên của nó (tối hoặc sáng) và màu cơ bản được dùng. Phông chữ tùy chỉnh, kích thước, màu widget và tiêu đề trang được chấp nhận và không được áp dụng. |
 | `ui_group` | một phần | Một thẻ trên một tab, rộng width cột, theo thứ tự của tab. Các widget của nó được bố trí trong một lưới có số cột đó. |
 | `ui_link` | một phần | Một mục menu mở một địa chỉ khác, chỉ http hoặc https. Biểu tượng được chấp nhận và không được vẽ. |
 | `ui_spacer` | một phần | Một ô trống trong lưới của nhóm, width cột nhân height hàng. Nó không hiển thị gì và không gửi gì. |
-| `ui_tab` | một phần | Một trang của bảng điều khiển, trong menu theo thứ tự của nó. Biểu tượng được chấp nhận và không được vẽ. Một tab bị vô hiệu hóa hoặc bị ẩn sẽ bị bỏ qua. |
+| `ui_tab` | một phần | Một trang của HotLoop Glass, trong menu theo thứ tự của nó. Biểu tượng được chấp nhận và không được vẽ. Một tab bị vô hiệu hóa hoặc bị ẩn sẽ bị bỏ qua. |
 | `websocket-client` | một phần | Kết nối ra ngoài và tự kết nối lại khi kết nối bị rớt, ở chế độ tải trọng hoặc chế độ cả thông điệp. Một URL wss:// kiểm tra máy chủ với các chứng chỉ gốc của hệ thống, hoặc với CA của một tls-config, cùng chứng chỉ máy khách và tên máy chủ của nó, như trong Node-RED. |
 | `websocket-listener` | một phần | Phục vụ một đường dẫn websocket, ở chế độ tải trọng hoặc chế độ cả thông điệp. Đường dẫn dùng chung bảng định tuyến của luồng với các nút HTTP In, nên nó không thể che khuất trình soạn thảo hay API quản trị và không thể trùng với đường dẫn của nút khác. Một máy khách ngừng đọc sẽ bị ngắt kết nối thay vì xếp hàng không giới hạn, điều mà Node-RED không làm. |
 

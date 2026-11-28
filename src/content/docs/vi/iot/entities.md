@@ -30,7 +30,7 @@ Lần đầu một Tag được cho phép ghi, nó cũng có thêm một **thự
 | nhóm int và float | `number` |
 | `string`, `text`, `char` | `text` |
 
-Thực thể điều khiển không bao giờ bị xóa vì Tag của nó đã được hủy kích hoạt. Cổng ghi vẫn từ chối ghi vào Tag đã hủy kích hoạt như vẫn luôn làm, và thuộc tính `armed` của thực thể chuyển thành `false` để màn hình có thể làm xám phần điều khiển. Giữ lại thực thể chính là mục đích: một tự động hóa hay một bảng điều khiển gọi `switch.press_01_pump` không nên hỏng chỉ vì ai đó đã hủy kích hoạt máy bơm trong một ca.
+Thực thể điều khiển không bao giờ bị xóa vì Tag của nó đã được hủy kích hoạt. Cổng ghi vẫn từ chối ghi vào Tag đã hủy kích hoạt như vẫn luôn làm, và thuộc tính `armed` của thực thể chuyển thành `false` để màn hình có thể làm xám phần điều khiển. Giữ lại thực thể chính là mục đích: một tự động hóa hay một màn hình Glass gọi `switch.press_01_pump` không nên hỏng chỉ vì ai đó đã hủy kích hoạt máy bơm trong một ca.
 
 Các Tag có sẵn có thực thể ngay trong lúc nâng cấp: migration `0005_entities.sql` điền một thực thể đọc cho mọi Tag và một thực thể điều khiển cho mọi Tag đã cho phép ghi, trong cùng giao dịch tạo các bảng. Hoặc là mọi Tag đều có thực thể khi phiên bản mới phục vụ yêu cầu đầu tiên, hoặc là không có gì thay đổi.
 
@@ -197,7 +197,7 @@ Các endpoint thực thể dùng tên trường snake_case (`entity_id`, `last_c
 | `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` cho `alarm`) | Gọi một dịch vụ trên một thực thể. Xem [Dịch vụ](#dịch-vụ). `?dry_run=true` hỏi nó sẽ làm gì thay vì làm; xem [Hỏi trước](#hỏi-trước-chạy-thử) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Mọi lần ghi mà các lệnh gọi dịch vụ đã thực hiện hoặc bị từ chối trên một thực thể, mới nhất trước |
 
-Mọi vai trò đều có `entities.read`: trạng thái của một thực thể là giá trị của một Tag dưới một tên khác, mà người xem vốn đã đọc được. Chỉ quản trị viên có `entities.write`: entity_id là tên mà mọi tự động hóa, bảng điều khiển và tác tử dùng để gọi thực thể, và đổi nó là cấu hình chứ không phải vận hành.
+Mọi vai trò đều có `entities.read`: trạng thái của một thực thể là giá trị của một Tag dưới một tên khác, mà người xem vốn đã đọc được. Chỉ quản trị viên có `entities.write`: entity_id là tên mà mọi tự động hóa, màn hình Glass và tác tử dùng để gọi thực thể, và đổi nó là cấu hình chứ không phải vận hành.
 
 Một `PUT` chỉ đổi những trường mà nó nêu tên. Trường không xác định bị từ chối, trường danh tính cũng vậy (`unique_id`, `domain`, `platform`, thiết bị và các liên kết):
 

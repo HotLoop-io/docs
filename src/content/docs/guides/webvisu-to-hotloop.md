@@ -17,7 +17,7 @@ Select the visualization in the project tree and use **Project, Export**, which 
 
 ## 2. Read the file
 
-On the Dashboards screen choose **Import**, pick the `.export` file, and press **Read the file**. Before anything is saved it tells you:
+On the Glass screen choose **Import**, pick the `.export` file, and press **Read the file**. Before anything is saved it tells you:
 
 - the visualization it found, and asks which if the file holds several,
 - every tag the screen reads that this install does not have,

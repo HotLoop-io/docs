@@ -13,7 +13,7 @@ description: "Flow が備えるすべてのノード種別を、完全、一部�
 | シーケンス | split, join, sort, batch |
 | パーサー | csv, html, json, xml, yaml |
 | ストレージ | file, file in, watch, influxdb out, postgres, postgresql |
-| ダッシュボード | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template、およびページを構成する ui_base, ui_tab, ui_group, ui_link, ui_spacer |
+| Glass(Node-RED のダッシュボードノード) | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template、およびページを構成する ui_base, ui_tab, ui_group, ui_link, ui_spacer |
 | ディスカバー | scan, netinfo、OT セグメントの棚卸し用 |
 | 設定 | hotloop-flow-ntfy, hotloop-flow-gotify, hotloop-flow-discord-bot, hotloop-flow-kafka, mqtt-broker, websocket-listener, websocket-client, influxdb, postgres, modbus, s7, ethernetip, opcua, sparkplug, hotloop, mcp-server, modbus-client, postgreSQLConfig |
 | FlowLab | constant, math, compare, logic, wait, bundle, field, build array, while loop, for loop, body in, body out, serial port, serial read, serial write, parse reading, stable value, log to text file, log to TDMS file, statistics, integral, derivative, filter, read DAQ task, mqtt out, postgres out, control, indicator, chart |

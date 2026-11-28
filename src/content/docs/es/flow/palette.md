@@ -13,7 +13,7 @@ description: "Cada tipo de nodo que incluye Flow, marcado como completo, parcial
 | Secuencia | split, join, sort, batch |
 | Analizador | csv, html, json, xml, yaml |
 | Almacenamiento | file, file in, watch, influxdb out, postgres, postgresql |
-| Panel | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template, y los ui_base, ui_tab, ui_group, ui_link y ui_spacer que organizan la página |
+| Glass (nodos dashboard de Node-RED) | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template, y los ui_base, ui_tab, ui_group, ui_link y ui_spacer que organizan la página |
 | Descubrimiento | scan, netinfo, para inventariar un segmento de OT |
 | Configuración | hotloop-flow-ntfy, hotloop-flow-gotify, hotloop-flow-discord-bot, hotloop-flow-kafka, mqtt-broker, websocket-listener, websocket-client, influxdb, postgres, modbus, s7, ethernetip, opcua, sparkplug, hotloop, mcp-server, modbus-client, postgreSQLConfig |
 | FlowLab | constant, math, compare, logic, wait, bundle, field, build array, while loop, for loop, body in, body out, serial port, serial read, serial write, parse reading, stable value, log to text file, log to TDMS file, statistics, integral, derivative, filter, read DAQ task, mqtt out, postgres out, control, indicator, chart |

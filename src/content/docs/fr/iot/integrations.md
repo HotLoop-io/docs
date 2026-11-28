@@ -3,7 +3,7 @@ title: "Intégrations"
 description: "Pointez HotLoop vers un appareil dont vous avez l'adresse, voyez ce qu'il contient et gardez les points voulus. SNMP, BACnet/IP et OPC UA, lecture seule."
 ---
 
-Une intégration est le moyen de pointer HotLoop vers un type d'appareil dont vous connaissez l'adresse, de répondre à quelques questions, de voir ce qu'il contient réellement et de garder les points que vous voulez. Elle crée l'appareil et ses tags. Les entités découlent des tags comme pour n'importe quel tag, de sorte que les nouveaux points sont dans l'API des entités, dans les automatisations et sur les tableaux de bord une minute plus tard.
+Une intégration est le moyen de pointer HotLoop vers un type d'appareil dont vous connaissez l'adresse, de répondre à quelques questions, de voir ce qu'il contient réellement et de garder les points que vous voulez. Elle crée l'appareil et ses tags. Les entités découlent des tags comme pour n'importe quel tag, de sorte que les nouveaux points sont dans l'API des entités, dans les automatisations et sur les écrans Glass une minute plus tard.
 
 Il y a trois façons pour un appareil d'entrer dans HotLoop, et elles sont faites pour coexister :
 
@@ -58,7 +58,7 @@ La sonde se connecte au serveur OPC UA du runtime, trouve l'automate et son appl
 
 Un appareil CODESYS est lu une fois par seconde, ce qui correspond à la fréquence à laquelle le pilote demande au serveur OPC UA du runtime d'observer chaque variable, de sorte qu'un écran a au plus une seconde de retard sur l'automate. La valeur par défaut du runtime lui-même est de cinq secondes, ce qui est lent pour un écran : une pompe démarre et la page l'indique cinq secondes plus tard. Modifiez l'intervalle d'interrogation de l'appareil, ou son `samplingIntervalMs`, pour en demander davantage ; le plancher auquel chaque appareil est soumis et les OperationLimits du serveur continuent de s'appliquer.
 
-Configurez avec `"dashboard": true` dans la requête et les points que vous gardez reçoivent aussi un tableau de bord portant le nom de l'appareil : un titre, une tendance des nombres qui bougent, les alarmes de l'appareil et une carte de valeur pour chaque point sous un titre pour sa liste de variables. C'est un premier écran fait à partir du programme tel qu'il est, et il se modifie comme n'importe quel tableau de bord. Rien dessus ne commande quoi que ce soit, et chaque tag reste en lecture seule jusqu'à son armement.
+Configurez avec `"dashboard": true` dans la requête et les points que vous gardez reçoivent aussi un écran Glass portant le nom de l'appareil : un titre, une tendance des nombres qui bougent, les alarmes de l'appareil et une carte de valeur pour chaque point sous un titre pour sa liste de variables. C'est un premier écran fait à partir du programme tel qu'il est, et il se modifie comme n'importe quel écran Glass. Rien dessus ne commande quoi que ce soit, et chaque tag reste en lecture seule jusqu'à son armement.
 
 Un automate dont le runtime redémarre ou dont un nouveau programme est téléchargé est repris tout seul : voir [le pilote CODESYS](/fr/iot/protocols/#codesys).
 
@@ -68,7 +68,7 @@ Trois appels, dans l'ordre, et les deux premiers n'enregistrent rien.
 
 1. **Demander.** `GET /api/integrations` liste toutes les intégrations et leurs questions. Chaque question a un genre (`text`, `number`, `bool`, `choice` ou `secret`), une valeur par défaut, un caractère obligatoire ou non et, quand elle ne compte qu'après une autre réponse, `showWhen`. Un écran est dessiné à partir de cela et de rien d'autre, ce qui explique qu'une nouvelle intégration n'ait pas besoin d'un nouvel écran.
 2. **Regarder.** `POST /api/integrations/{id}/probe` prend les réponses, les vérifie, se connecte au vrai appareil avec le pilote propre à l'intégration, et indique ce qu'il est et ce qu'il contient : un nom suggéré, ce qu'il dit de lui-même, des notes à lire et chaque point trouvé sous forme d'enregistrement en forme de tag avec un `sample` de ce qui a été lu, pour que vous puissiez le comparer au nombre affiché sur l'écran de la machine elle-même.
-3. **Garder.** `POST /api/integrations/{id}/setup` prend les mêmes réponses et les noms des points à garder (aucun nom donné garde ceux marqués `suggested`), crée l'appareil et ses tags et recharge le runtime. L'appareil est activé et interrogé. Une intégration capable de composer un premier tableau de bord (CODESYS) le fait quand la requête contient `"dashboard": true`, et répond avec l'identifiant du tableau de bord.
+3. **Garder.** `POST /api/integrations/{id}/setup` prend les mêmes réponses et les noms des points à garder (aucun nom donné garde ceux marqués `suggested`), crée l'appareil et ses tags et recharge le runtime. L'appareil est activé et interrogé. Une intégration capable de composer un premier écran Glass (CODESYS) le fait quand la requête contient `"dashboard": true`, et répond avec l'identifiant de l'écran Glass.
 
 La configuration regarde l'appareil de nouveau au lieu de se fier à la sonde. Ce qu'un client croit avoir trouvé il y a une minute est une affirmation, et les points sont vérifiés par rapport à l'appareil tel qu'il est au moment où il est créé. Un nom qui n'y figure pas donne une erreur `400`, pas un point ignoré, car quelqu'un l'a demandé par son nom.
 

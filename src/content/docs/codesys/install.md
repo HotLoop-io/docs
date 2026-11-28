@@ -57,7 +57,7 @@ The OPC UA server, the embedded broker, edge publishing, and backups are off, be
 kubectl -n <namespace> logs deploy/<release>-provision
 ```
 
-A good start says the device was set up with its variables, none writable, and that the alarms and the screen were made. Open the HotLoop service, sign in as `admin`, and look at Devices and Dashboards. The admin password is in the release Secret, the same as any HotLoop chart.
+A good start says the device was set up with its variables, none writable, and that the alarms and the screen were made. Open the HotLoop service, sign in as `admin`, and look at Devices and Glass. The admin password is in the release Secret, the same as any HotLoop chart.
 
 ## Sign-in from the dashboard
 

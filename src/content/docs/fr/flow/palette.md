@@ -13,7 +13,7 @@ description: "Chaque type de nœud livré avec Flow, classé complet, partiel, d
 | Séquence | split, join, sort, batch |
 | Analyseur | csv, html, json, xml, yaml |
 | Stockage | file, file in, watch, influxdb out, postgres, postgresql |
-| Tableau de bord | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template, et les ui_base, ui_tab, ui_group, ui_link et ui_spacer qui mettent la page en forme |
+| Glass (nœuds dashboard de Node-RED) | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template, et les ui_base, ui_tab, ui_group, ui_link et ui_spacer qui mettent la page en forme |
 | Découverte | scan, netinfo, pour inventorier un segment OT |
 | Configuration | hotloop-flow-ntfy, hotloop-flow-gotify, hotloop-flow-discord-bot, hotloop-flow-kafka, mqtt-broker, websocket-listener, websocket-client, influxdb, postgres, modbus, s7, ethernetip, opcua, sparkplug, hotloop, mcp-server, modbus-client, postgreSQLConfig |
 | FlowLab | constant, math, compare, logic, wait, bundle, field, build array, while loop, for loop, body in, body out, serial port, serial read, serial write, parse reading, stable value, log to text file, log to TDMS file, statistics, integral, derivative, filter, read DAQ task, mqtt out, postgres out, control, indicator, chart |

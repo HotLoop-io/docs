@@ -57,7 +57,7 @@ helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.10 -n <name
 kubectl -n <namespace> logs deploy/<release>-provision
 ```
 
-يقول البدء الجيد إن الجهاز هُيّئ مع متغيراته، وليس أيٌّ منها قابلًا للكتابة، وإن الإنذارات والشاشة أُنشئت. افتح خدمة HotLoop، وسجّل الدخول بصفة `admin`، وانظر إلى الأجهزة ولوحات التحكم. كلمة مرور admin في Secret الخاص بالإصدار، مثل أي chart في HotLoop.
+يقول البدء الجيد إن الجهاز هُيّئ مع متغيراته، وليس أيٌّ منها قابلًا للكتابة، وإن الإنذارات والشاشة أُنشئت. افتح خدمة HotLoop، وسجّل الدخول بصفة `admin`، وانظر إلى الأجهزة وGlass. كلمة مرور admin في Secret الخاص بالإصدار، مثل أي chart في HotLoop.
 
 ## تسجيل الدخول من لوحة التحكم
 

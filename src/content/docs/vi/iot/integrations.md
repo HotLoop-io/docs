@@ -3,7 +3,7 @@ title: "Tích hợp"
 description: "Trỏ HotLoop tới thiết bị bạn biết địa chỉ, xem thực tế trên đó có gì và giữ lại các điểm cần. Hỗ trợ SNMP, BACnet/IP, OPC UA, chỉ đọc."
 ---
 
-Tích hợp là cách để trỏ HotLoop tới một loại thiết bị mà bạn biết địa chỉ, trả lời vài câu hỏi, xem thực tế trên đó có gì và giữ lại các điểm bạn muốn. Nó tạo ra thiết bị và các tag của thiết bị. Thực thể được tạo từ các tag như với mọi tag khác, nên các điểm mới sẽ có trong API thực thể, trong tự động hóa và trên bảng điều khiển sau một phút.
+Tích hợp là cách để trỏ HotLoop tới một loại thiết bị mà bạn biết địa chỉ, trả lời vài câu hỏi, xem thực tế trên đó có gì và giữ lại các điểm bạn muốn. Nó tạo ra thiết bị và các tag của thiết bị. Thực thể được tạo từ các tag như với mọi tag khác, nên các điểm mới sẽ có trong API thực thể, trong tự động hóa và trên màn hình Glass sau một phút.
 
 Có ba cách để một thiết bị vào HotLoop, và chúng được thiết kế để dùng song song:
 
@@ -58,7 +58,7 @@ Bộ thăm dò kết nối với máy chủ OPC UA của runtime, tìm PLC và �
 
 Thiết bị CODESYS được đọc mỗi giây một lần, đó là tần suất trình điều khiển yêu cầu máy chủ OPC UA của runtime theo dõi từng biến, nên màn hình chỉ chậm hơn PLC khoảng một giây và không hơn. Mặc định của chính runtime là năm giây, vốn chậm đối với màn hình: bơm khởi động và trang báo năm giây sau. Hãy đổi chu kỳ thăm dò của thiết bị, hoặc `samplingIntervalMs` của nó, để yêu cầu nhiều hơn; mức sàn áp dụng cho mọi thiết bị và OperationLimits của máy chủ vẫn được áp dụng.
 
-Thiết lập với `"dashboard": true` trong yêu cầu thì các điểm bạn giữ lại còn có thêm một bảng điều khiển mang tên thiết bị: một tiêu đề, xu hướng của các con số thay đổi, các cảnh báo của thiết bị và một thẻ giá trị cho từng điểm dưới tiêu đề của danh sách biến. Đó là màn hình đầu tiên được tạo từ chương trình đúng như hiện có, và được chỉnh sửa như mọi bảng điều khiển. Không có gì trên đó ra lệnh bất cứ điều gì, và mọi tag vẫn chỉ đọc cho đến khi được kích hoạt.
+Thiết lập với `"dashboard": true` trong yêu cầu thì các điểm bạn giữ lại còn có thêm một màn hình Glass mang tên thiết bị: một tiêu đề, xu hướng của các con số thay đổi, các cảnh báo của thiết bị và một thẻ giá trị cho từng điểm dưới tiêu đề của danh sách biến. Đó là màn hình đầu tiên được tạo từ chương trình đúng như hiện có, và được chỉnh sửa như mọi màn hình Glass. Không có gì trên đó ra lệnh bất cứ điều gì, và mọi tag vẫn chỉ đọc cho đến khi được kích hoạt.
 
 PLC có runtime khởi động lại hoặc có chương trình mới được tải xuống sẽ tự được kết nối lại: xem [trình điều khiển CODESYS](/vi/iot/protocols/#codesys).
 
@@ -68,7 +68,7 @@ Ba lệnh gọi, theo thứ tự, và hai lệnh đầu không lưu gì.
 
 1. **Hỏi.** `GET /api/integrations` liệt kê mọi tích hợp và các câu hỏi của chúng. Mỗi câu hỏi có một loại (`text`, `number`, `bool`, `choice` hoặc `secret`), một giá trị mặc định, bắt buộc hay không và, khi chỉ có ý nghĩa sau một câu trả lời khác, `showWhen`. Màn hình được vẽ từ đó và không gì khác, vì vậy một tích hợp mới không cần màn hình mới.
 2. **Xem.** `POST /api/integrations/{id}/probe` nhận các câu trả lời, kiểm tra chúng, kết nối tới thiết bị thật bằng trình điều khiển riêng của tích hợp và báo cáo nó là gì và có gì: một tên gợi ý, những gì nó nói về chính mình, các ghi chú đáng đọc và mọi điểm tìm thấy dưới dạng bản ghi có hình dạng của tag với `sample` của giá trị đã đọc, để bạn so sánh với con số trên màn hình của chính máy.
-3. **Giữ.** `POST /api/integrations/{id}/setup` nhận cùng các câu trả lời và tên của các điểm cần giữ (không nêu tên nào thì giữ những điểm được đánh dấu `suggested`), tạo thiết bị và các tag của nó rồi tải lại runtime. Thiết bị được bật và đang được thăm dò. Tích hợp có thể bố trí bảng điều khiển đầu tiên (CODESYS) sẽ làm vậy khi yêu cầu có `"dashboard": true`, và trả về id của bảng điều khiển.
+3. **Giữ.** `POST /api/integrations/{id}/setup` nhận cùng các câu trả lời và tên của các điểm cần giữ (không nêu tên nào thì giữ những điểm được đánh dấu `suggested`), tạo thiết bị và các tag của nó rồi tải lại runtime. Thiết bị được bật và đang được thăm dò. Tích hợp có thể bố trí màn hình Glass đầu tiên (CODESYS) sẽ làm vậy khi yêu cầu có `"dashboard": true`, và trả về id của màn hình Glass.
 
 Bước thiết lập xem lại thiết bị thay vì tin vào bộ thăm dò. Điều mà một client nghĩ nó đã tìm thấy một phút trước là một lời khẳng định, và các điểm được kiểm tra với thiết bị đúng như lúc thiết bị được tạo. Một tên không có trên thiết bị là lỗi `400`, không phải một điểm bị bỏ qua, vì có người đã yêu cầu nó theo tên.
 

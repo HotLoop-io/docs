@@ -57,7 +57,7 @@ El servidor OPC UA, el broker integrado, la publicación en el edge y las copias
 kubectl -n <namespace> logs deploy/<release>-provision
 ```
 
-Un buen arranque dice que el dispositivo se configuró con sus variables, ninguna escribible, y que se crearon las alarmas y la pantalla. Abra el servicio de HotLoop, inicie sesión como `admin` y mire Dispositivos y Paneles. La contraseña de admin está en el Secret de la versión, igual que en cualquier chart de HotLoop.
+Un buen arranque dice que el dispositivo se configuró con sus variables, ninguna escribible, y que se crearon las alarmas y la pantalla. Abra el servicio de HotLoop, inicie sesión como `admin` y mire Dispositivos y Glass. La contraseña de admin está en el Secret de la versión, igual que en cualquier chart de HotLoop.
 
 ## Inicio de sesión desde el dashboard
 

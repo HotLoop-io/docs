@@ -10,6 +10,8 @@ const ws = (s) => new RegExp(s.trim().split(/\s+/).map((w) => w.replace(/[.*+?^$
 
 // Every page. These never have to match.
 export const GLOBAL = [
+  // The Dashboards page is HotLoop Glass now. A release note written before that keeps the word it was written with, so a link label the sync takes from the page's title goes back (Patrick 2026-11-28: past release notes stay as written).
+  { sub: [/\[HotLoop Glass\]\(\/iot\/dashboards\//g, '[Dashboards](/iot/dashboards/'], only: /^releases\/hotloop-(?:[0-3]|4-(?:\d|1\d|2[0-3])|4-24-[0-3])(?:-|$)/ },
   // Cascade's own docs name one another by file. On this site each is a page, and the sentence that only points at a file goes.
   { sub: [/,? and `docs\/(?:APPROVALS|AI|GIT|CONNECTORS)\.md` has [^.]*\./g, '.'], only: /^(?:cascade\/|releases\/cascade-)/ },
   { cut: /`docs\/(?:APPROVALS|AI|GIT|CONNECTORS)\.md` has /, only: /^(?:cascade\/|releases\/cascade-)/ },
@@ -262,6 +264,10 @@ export const PAGE = {
   ],
   'iot/api': [
     { sub: [/"library":"github\.com\/gopcua\/opcua"/, '"library":"..."'] },
+    { sub: [/restarts under an open dashboard\./, 'restarts under an open Glass screen.'] },
+  ],
+  'iot/screen-file': [
+    { sub: [/Flow's dashboard is part of its flows,/, "Flow's Glass screens are part of its flows,"] },
   ],
   'releases/hotloop-4-19-10': [
     { drop: /^The emulator looks the controller up by name once/ },

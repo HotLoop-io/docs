@@ -1,6 +1,6 @@
 ---
 title: "HotLoop IoT 개요"
-description: "HotLoop IoT는 자동화의 기반입니다. 엔티티, 자동화, 대시보드, 알람, MQTT, 모든 프로토콜 드라이버를 Go로 만들었고 SQLite나 PostgreSQL에서 동작합니다."
+description: "HotLoop IoT는 자동화의 기반입니다. 엔티티, 자동화, Glass 화면, 알람, MQTT, 모든 프로토콜 드라이버를 Go로 만들었고 SQLite나 Postgres에서 동작합니다."
 sidebar:
   label: "개요"
 ---
@@ -18,10 +18,10 @@ IoT는 Edge와 Gateway가 그 위에 만들어진 기반입니다. 눈앞의 박
 - **엔티티와 설비 트리.** 모든 태그는 절대 바뀌지 않는 ID를 가진 엔티티가 되어 하나의 ISA-95 트리에 걸립니다. [엔티티](/ko/iot/entities/), [설비 트리](/ko/iot/equipment/).
 - **자동화, 블루프린트, 스크립트, 레시피.** 저장할 때 컴파일되는 규칙, 이름 붙은 시퀀스, 쓰기 게이트를 거치는 설정값 세트입니다. [자동화](/ko/iot/automations/), [블루프린트](/ko/iot/blueprints/), [스크립트](/ko/iot/scripts/), [레시피](/ko/iot/recipes/).
 - **헬퍼, 로그북, 태양.** 팀이 직접 관리하는 값, 일어난 모든 일의 하나의 타임라인, 박스에서 계산하는 일출 시각입니다. [헬퍼](/ko/iot/helpers/), [로그북](/ko/iot/logbook/), [태양](/ko/iot/sun/).
-- **대시보드, 알림, MCP.** 역할별로 만든 화면, 전화를 울리는 알람, 공장을 읽고 사용자가 활성화한 것만 건드릴 수 있는 에이전트입니다. [대시보드](/ko/iot/dashboards/), [알림](/ko/iot/notifications/), [MCP](/ko/iot/mcp/).
+- **Glass, 알림, MCP.** 역할별로 만든 HotLoop Glass 화면, 전화로 알려 주는 알람, 공장을 읽고 활성화한 것만 건드릴 수 있는 에이전트입니다. [HotLoop Glass](/ko/iot/dashboards/), [알림](/ko/iot/notifications/), [MCP](/ko/iot/mcp/).
 - **모든 프로토콜 드라이버(심볼 이름 기반 CODESYS 런타임과 UADP 기반 OPC UA PubSub 포함), 디스커버리를 갖춘 MQTT, 내장 브로커.** [프로토콜](/ko/iot/protocols/), [브로커](/ko/iot/broker/), [MQTT 디스커버리](/ko/iot/mqtt-discovery/), [네트워크 디스커버리](/ko/iot/network-discovery/).
 - **명령을 활성화하기 전까지 읽기 전용인 UniFi,** 그리고 **자체 데이터베이스나 Kafka 브로커에 기록되는 이력.** UniFi는 네트워크를 읽으며, 명령인 몇 개의 포인트(위치 확인 LED, 재시작, PoE 전원 사이클, 무선 네트워크 켜기와 끄기, 클라이언트 차단)는 누군가 그 태그를 쓰기 가능으로 표시하기 전까지 아무것도 하지 않습니다. [UniFi](/ko/iot/unifi/), [히스토리안 대상](/ko/iot/historian-targets/).
-- **날씨, 에너지, 함께 이동하는 화면, 그리고 13개 언어 추가.** 지붕 위 기상 관측소 하나가 엔티티 하나입니다. 계량기는 사용한 에너지로 읽는 태그이며, 요금제와 수요 요금과 함께 15분 단위로 보관됩니다. 대시보드는 파일로 내보내 다른 설치에 가져올 수 있고, CODESYS 시각화는 화면으로 가져옵니다. 웹 UI는 영어와 13개 언어를 지원합니다. [에너지](/ko/iot/energy/), [날씨](/ko/iot/weather/), [화면 파일](/ko/iot/screen-file/), [CODESYS 화면](/ko/iot/codesys-screen-import/), [언어](/ko/iot/languages/).
+- **날씨, 에너지, 함께 이동하는 화면, 그리고 13개 언어 추가.** 지붕 위 기상 관측소 하나가 엔티티 하나입니다. 계량기는 사용한 에너지로 읽는 태그이며, 요금제와 수요 요금과 함께 15분 단위로 보관됩니다. Glass 화면은 파일로 내보내 다른 설치에 가져올 수 있고, CODESYS 시각화는 화면으로 가져옵니다. 웹 UI는 영어와 13개 언어를 지원합니다. [에너지](/ko/iot/energy/), [날씨](/ko/iot/weather/), [화면 파일](/ko/iot/screen-file/), [CODESYS 화면](/ko/iot/codesys-screen-import/), [언어](/ko/iot/languages/).
 - **사용자, 백업, 추가만 하는 마이그레이션.** [인증](/ko/iot/authentication/), [백업](/ko/iot/backup/), [마이그레이션](/ko/iot/migrations/), [HTTP API](/ko/iot/api/).
 
 [쓰기 게이트](/ko/gateway/write-gate/)는 실제 공장이 이 중 무엇이든 보기 전에 읽어야 할 한 페이지입니다. 모든 제품에 적용됩니다.

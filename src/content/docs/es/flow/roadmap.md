@@ -165,7 +165,7 @@ Van en paralelo a las fases. Nadie elige un motor de flujos por tenerlas, pero m
 - El proyecto original todavía tiene la línea; no les pedimos que aceptaran el cambio
 - [x] La prueba de purga del cable duradero podía contar uno más de descartados de los que había muestreado como en cola. La prueba estaba mal, no la cola: esperaba 28 de 30 mensajes en disco y luego exigía a la purga exactamente lo que había visto, mientras el spool aún contaba los últimos. Cuántos de los 30 están en disco cuando se va el cable depende del momento, así que ahora exige a la purga lo que vio como mínimo y los 30 enviados como máximo
 - [x] La prueba de matar el cable duradero pasaba en local y fallaba en un runner más lento. La cola contaba un mensaje como en espera antes de que estuviera en disco, así que una copia tomada en el momento en que la cuenta llegaba a 100 podía quedarse corta por uno. Ahora cuenta después del commit
-- [x] El editor, el texto de los nodos y la página del panel en 13 idiomas además del inglés, con un glosario compartido
+- [x] El editor, el texto de los nodos y la página de Glass en 13 idiomas además del inglés, con un glosario compartido
 - [x] Kafka de salida, y ntfy, gotify y discord de salida, con los ajustes de notificación que ya tiene core
 - [x] Un cable duradero a InfluxDB se pone al día en lotes de hasta 256, así que una hora de atraso se vacía en segundos y no en minutos
 - [x] Los nodos conectores de Node-RED que necesita una migración de planta (servidor Modbus en una interfaz de red, correo, postgres y los nodos del panel), ejecutados de forma nativa

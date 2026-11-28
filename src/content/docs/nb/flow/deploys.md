@@ -83,7 +83,7 @@ Den avviser på tre måter, før noe skrives. En foreldet `HotLoop-Flow-Deployme
 
 **Import og Export** gjør det samme for et utvalg, én flyt eller alt, med en boks å kopiere fra, en Download-knapp og en filvelger på vei inn. Søppel får en begrunnelse («id-en a forekommer to ganger», «oppføring 1 har ingen id») og dialogen forblir åpen. En nodetype denne kjøretiden ikke har kommer inn grå og stiplet, og importen forteller deg hvilke, fordi en node som stille forkastes er verre enn en som lager lyd.
 
-En skjerm er en del av den filen. Dashbordet en flyt tegner (`ui_tab`, `ui_group` og widgetene) er noder i flyten, så en kundes skjermer reiser med flytene deres gjennom Export og Import, og ingen av dem bor i HotLoop Flow selv.
+En skjerm er en del av den filen. HotLoop Glass-skjermbildene en flyt tegner (`ui_tab`, `ui_group` og widgetene) er noder i flyten, så en kundes skjermer reiser med flytene deres gjennom Export og Import, og ingen av dem bor i HotLoop Flow selv.
 
 **Subflyter redigeres på sitt eget lerret.** Trykk *+ subflow*, og den åpnes med inn- og utgangsportene sine. Koble dem til nodene inni som alt annet. *Subflow properties* setter navnet, fargen, hvor mange utganger den har og egenskapene en instans kan sette. Instanser i flyter følger med når formen endres, og paletten lister hver subflyt så du kan slippe en. Dobbeltklikk på en instans for å gi den et eget navn og en egen verdi for hver egenskap. En subflyt kan ikke plasseres inni seg selv eller inni en som inneholder den, og en som fortsatt er i bruk kan ikke slettes. Editoren sier det i stedet for å la neste utrulling finne det ut.
 

@@ -165,7 +165,7 @@ Disse går ved siden av fasene. Ingen velger en flytmotor fordi den har dem, men
 - Opprinnelsesprosjektet har fortsatt linjen; vi ba dem ikke om å ta imot endringen
 - [x] Utrensktesten for den varige koblingen kunne telle én mer droppet enn den hadde sett som i kø. Det var testen som var feil, ikke køen: den ventet på 28 av 30 meldinger på disk og holdt så utrenskingen til nøyaktig det den hadde sett, mens spoolen fortsatt telte de siste. Hvor mange av de 30 som er på disk når koblingen går, avhenger av timing, så nå holder den utrenskingen til det den så som gulv og til de 30 sendte som tak
 - [x] Drepetesten for den varige koblingen besto lokalt og feilet på en tregere runner. Køen telte en melding som ventende før den var på disk, så en kopi tatt i det øyeblikket telleren nådde 100 kunne være én for kort. Den teller etter commit nå
-- [x] Editoren, nodeteksten og dashbordsiden på 13 språk i tillegg til engelsk, med én felles ordliste
+- [x] Editoren, nodeteksten og Glass-siden på 13 språk i tillegg til engelsk, med én felles ordliste
 - [x] Kafka out, og ntfy, gotify og discord out, med varslingsinnstillingene core allerede har
 - [x] En varig kobling til InfluxDB tar igjen i partier på opptil 256, så en times etterslep tømmes på sekunder og ikke minutter
 - [x] Node-RED-koblingsnodene en fabrikkmigrering trenger (Modbus-server på et nettverksgrensesnitt, e-post, postgres og dashbordnodene), kjørt naturlig

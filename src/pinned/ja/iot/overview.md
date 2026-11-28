@@ -1,6 +1,6 @@
 ---
 title: "HotLoop IoT の概要"
-description: "HotLoop IoT はオートメーションの基盤です。エンティティ、オートメーション、ダッシュボード、アラーム、MQTT、全プロトコルドライバーを Go で実装し、SQLite か PostgreSQL で動きます。"
+description: "HotLoop IoT はオートメーションの基盤です。エンティティ、オートメーション、Glass画面、アラーム、MQTT、全プロトコルドライバーを Go で実装し、SQLite か Postgres で動きます。"
 sidebar:
   label: "概要"
 ---
@@ -18,10 +18,10 @@ IoT は、Edge と Gateway が土台にしている基盤です。目の前の�
 - **エンティティと設備ツリー。** すべてのタグは、決して変わらない ID を持つエンティティになり、1 本の ISA-95 ツリーにぶら下がります。[エンティティ](/ja/iot/entities/)、[設備ツリー](/ja/iot/equipment/)。
 - **オートメーション、ブループリント、スクリプト、レシピ。** 保存時にコンパイルされるルール、名前付きシーケンス、書き込みゲートを通る設定値セットです。[オートメーション](/ja/iot/automations/)、[ブループリント](/ja/iot/blueprints/)、[スクリプト](/ja/iot/scripts/)、[レシピ](/ja/iot/recipes/)。
 - **ヘルパー、ログブック、太陽。** 現場の人が持つ値、起きたことすべての 1 本のタイムライン、ボックス上で計算する日の出です。[ヘルパー](/ja/iot/helpers/)、[ログブック](/ja/iot/logbook/)、[太陽](/ja/iot/sun/)。
-- **ダッシュボード、通知、MCP。** ロールごとに作る画面、電話を鳴らすアラーム、工場を読み取り、有効にしたものだけに触れるエージェントです。[ダッシュボード](/ja/iot/dashboards/)、[通知](/ja/iot/notifications/)、[MCP](/ja/iot/mcp/)。
+- **Glass、通知、MCP。** ロールごとに作る HotLoop Glass 画面、電話を鳴らすアラーム、プラントを読み取り、有効にしたものだけに触れるエージェントです。[HotLoop Glass](/ja/iot/dashboards/)、[通知](/ja/iot/notifications/)、[MCP](/ja/iot/mcp/)。
 - **すべてのプロトコルドライバー(シンボル名による CODESYS ランタイムと UADP 上の OPC UA PubSub を含む)、ディスカバリー付き MQTT、組み込みブローカー。** [プロトコル](/ja/iot/protocols/)、[ブローカー](/ja/iot/broker/)、[MQTT ディスカバリー](/ja/iot/mqtt-discovery/)、[ネットワークディスカバリー](/ja/iot/network-discovery/)。
 - **コマンドを有効にするまで読み取り専用の UniFi、** そして **自分のデータベースや Kafka ブローカーへ書き出す履歴。** UniFi はネットワークを読み取ります。コマンドにあたるいくつかのポイント(位置確認 LED、再起動、PoE の電源サイクル、無線ネットワークのオンとオフ、クライアントのブロック)は、誰かがそのタグを書き込み可能にするまで何もしません。[UniFi](/ja/iot/unifi/)、[ヒストリアンの出力先](/ja/iot/historian-targets/)。
-- **天気、エネルギー、持ち運べる画面、さらに 13 言語。** 屋根の観測所は 1 つのエンティティです。メーターは使用エネルギーとして読み取るタグで、料金表とデマンド料金つきで 15 分ごとに蓄積されます。ダッシュボードはファイルに書き出して別のインストールに取り込め、CODESYS のビジュアライゼーションは画面として取り込めます。Web UI は英語とさらに 13 言語に対応しています。[エネルギー](/ja/iot/energy/)、[天気](/ja/iot/weather/)、[画面ファイル](/ja/iot/screen-file/)、[CODESYS の画面](/ja/iot/codesys-screen-import/)、[言語](/ja/iot/languages/)。
+- **天気、エネルギー、持ち運べる画面、さらに 13 言語。** 屋根の観測所は 1 つのエンティティです。メーターは使用エネルギーとして読み取るタグで、料金表とデマンド料金つきで 15 分ごとに蓄積されます。Glass画面はファイルに書き出して別のインストールに取り込め、CODESYS のビジュアライゼーションは画面として取り込めます。Web UI は英語とさらに 13 言語に対応しています。[エネルギー](/ja/iot/energy/)、[天気](/ja/iot/weather/)、[画面ファイル](/ja/iot/screen-file/)、[CODESYS の画面](/ja/iot/codesys-screen-import/)、[言語](/ja/iot/languages/)。
 - **ユーザー、バックアップ、追加しかしないマイグレーション。** [認証](/ja/iot/authentication/)、[バックアップ](/ja/iot/backup/)、[マイグレーション](/ja/iot/migrations/)、[HTTP API](/ja/iot/api/)。
 
 [書き込みゲート](/ja/gateway/write-gate/)は、実際の工場がこれらを使う前に必ず読むべき 1 ページです。すべての製品に適用されます。

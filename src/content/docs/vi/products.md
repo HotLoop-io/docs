@@ -25,7 +25,7 @@ Bảng sau so sánh bốn sản phẩm của core.
 | <span class="sr-only">Chi tiết</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
 |---|---|---|---|---|
 | Dùng để làm gì | Nền tảng tự động hóa. Một Pi, một NUC, một hộp trong tủ | Một hộp cạnh máy, vẫn chạy khi đường lên trên bị đứt | Bộ não của địa điểm | Thăm dò, chuyển tiếp, trụ vững. Không cơ sở dữ liệu, không giao diện |
-| Thực thể, tự động hóa, trợ thủ, script, công thức, bản mẫu, bảng điều khiển, nhật ký, thông báo, MCP, MQTT có khám phá, báo động ISA-18.2, sao lưu và mọi trình điều khiển | có | có | có | chỉ trình điều khiển |
+| Thực thể, tự động hóa, trợ thủ, script, công thức, bản mẫu, màn hình Glass, nhật ký, thông báo, MCP, MQTT có khám phá, báo động ISA-18.2, sao lưu và mọi trình điều khiển | có | có | có | chỉ trình điều khiển |
 | Máy chủ OPC UA, xuất bản Sparkplug ở rìa có lưu rồi chuyển tiếp | | có | có | chỉ xuất bản |
 | Đội thiết bị, nhiều địa điểm, báo cáo theo lịch | | | có | |
 | Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |

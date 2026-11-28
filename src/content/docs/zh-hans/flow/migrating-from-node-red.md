@@ -31,7 +31,7 @@ hotloop-flow import flows.json
 
 **大多数 Node-RED 社区节点在这里无法运行。** 它们是需要 Node.js 的 npm 包，而且不会有哪个未来版本能让需要 Node 的包突然运行起来。这是为了小体积和沙箱所付出的代价，明说出来是为了让你可以据此决定取舍。对于你自己编写的部分，签名的 WASM 插件是 Flow 的答案：参见[无需 npm 的插件](/zh-hans/flow/plugins/)。
 
-工厂所依赖的社区节点则是另一回事。Flow 用 Go 原生运行 Node-RED 的 Modbus、仪表板、PostgreSQL 和电子邮件类型，使用它们自己的类型名，所以使用这些节点的流程无需修改即可加载和运行，周围函数节点所调用的 `Buffer` 和 `setInterval` 也一样。哪些能运行、哪些有差异、哪些已被验证，见 docs/node-red-types.md。流程中任何其他社区节点都会单独失败并标明其类型，流程的其余部分照常启动。
+工厂所依赖的社区节点则是另一回事。Flow 用 Go 原生运行 Node-RED 的 Modbus、dashboard（绘制为 HotLoop Glass）、PostgreSQL 和电子邮件类型，使用它们自己的类型名，所以使用这些节点的流程无需修改即可加载和运行，周围函数节点所调用的 `Buffer` 和 `setInterval` 也一样。哪些能运行、哪些有差异、哪些已被验证，见 docs/node-red-types.md。流程中任何其他社区节点都会单独失败并标明其类型，流程的其余部分照常启动。
 
 JSONata 曾经排在导入流程会出问题的清单之首。不能用的 13 项都在测试中固定下来并附有各自的原因，其中十项仍会报错，只是错误代码不同。`$moment` 是你唯一会怀念的 Node-RED 函数，它会告诉你该用什么来替代，而不是悄悄失败。
 

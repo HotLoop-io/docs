@@ -16,7 +16,7 @@ Der Provisioner liest es bei jedem Durchlauf neu, sodass ein neueres Profil ohne
 | `revision` | Eine ganze Zahl ab 1. Bildschirm und Alarme werden nur ersetzt, wenn sie höher ist als die Revision, die sie erzeugt hat. |
 | `device` | `id`, `name`, `options` (die Optionen des Konnektors, etwa `browseRoot`, `arrayElements` und `browseMaxNodes`) und `points`, die Variablennamen, die HotLoop aus der SPS behält. |
 | `alarms` | HotLoop-Alarmdefinitionen, jede mit einer `id`. |
-| `dashboard` | Ein HotLoop-Bildschirm mit einer `id`. Ein [Dashboard](/de/iot/dashboards/) ist eine Liste von Karten. |
+| `dashboard` | Ein HotLoop-Bildschirm mit einer `id`. Eine [Glass-Bildschirmseite](/de/iot/dashboards/) ist eine Liste von Karten. |
 
 Ein Profil erzeugt einen Bildschirm. Es erzeugt ein Gerät aus `device` oder mehrere aus `devices`, was als Nächstes beschrieben wird.
 
@@ -58,7 +58,7 @@ Das ist das Profil hinter den Bildschirmfotos der [Übersicht](/de/codesys/overv
 }
 ```
 
-Der `tag` einer Karte ist die Geräte-ID, ein Schrägstrich und der Name des Punkts. Die Kartentypen, die Alarmbedingungen und die übrigen Schlüssel eines Bildschirms sind dieselben wie in den [Dashboards](/de/iot/dashboards/) von HotLoop und [der HTTP-API](/de/iot/api/).
+Der `tag` einer Karte ist die Geräte-ID, ein Schrägstrich und der Name des Punkts. Die Kartentypen, die Alarmbedingungen und die übrigen Schlüssel eines Bildschirms sind dieselben wie in den [Glass-Bildschirmseiten](/de/iot/dashboards/) von HotLoop und [der HTTP-API](/de/iot/api/).
 
 ## Was der Provisioner damit tut
 

@@ -70,7 +70,7 @@ same `values.yaml` must not silently revert someone's password.
 | Role | Can do |
 |---|---|
 | **admin** | Everything: `*`. Including creating, disabling and deleting users. |
-| **operator** | Read every screen. Write tags (`POST /api/write`) and command entities (`POST /api/services/...`), set helpers (`helpers.write`, see [Helpers](/iot/helpers/)), run and stop scripts (`scripts.run`, see [Scripts](/iot/scripts/)), apply recipes (`recipes.apply`, see [Recipes](/iot/recipes/)), make a rule from a blueprint and upgrade one (`blueprints.apply`, see [Blueprints](/iot/blueprints/)), see the dashboards offered to the role (`dashboards.read`, see [Dashboards](/iot/dashboards/)), read the energy used and what it cost (`energy.read`, see [Energy](/iot/energy/); making a meter or a tariff is `energy.write`, an admin's), rearrange the board, acknowledge/shelve/unshelve alarms, trigger automations. Cannot edit device, tag, alarm, automation, script, recipe, blueprint or dashboard *definitions*, and cannot manage users. |
+| **operator** | Read every screen. Write tags (`POST /api/write`) and command entities (`POST /api/services/...`), set helpers (`helpers.write`, see [Helpers](/iot/helpers/)), run and stop scripts (`scripts.run`, see [Scripts](/iot/scripts/)), apply recipes (`recipes.apply`, see [Recipes](/iot/recipes/)), make a rule from a blueprint and upgrade one (`blueprints.apply`, see [Blueprints](/iot/blueprints/)), see the Glass screens offered to the role (`dashboards.read`, see [HotLoop Glass](/iot/dashboards/)), read the energy used and what it cost (`energy.read`, see [Energy](/iot/energy/); making a meter or a tariff is `energy.write`, an admin's), rearrange the board, acknowledge/shelve/unshelve alarms, trigger automations. Cannot edit device, tag, alarm, automation, script, recipe, blueprint or Glass screen *definitions*, and cannot manage users. |
 | **viewer** | Read every screen. Nothing else. |
 
 A user can be given an explicit `permissions` list instead of a role, which
@@ -94,9 +94,9 @@ nobody is touching it.
 ### What the operator sees
 
 A panel is a physical screen: HotLoop opened at `/?screen=<name>` (see
-[Dashboards](/iot/dashboards/#roles-and-screens)). With nobody signed in, it shows
+[HotLoop Glass](/iot/dashboards/#roles-and-screens)). With nobody signed in, it shows
 one field, "PIN or badge", and nothing of the plant. Type the PIN and press Enter,
-or scan the badge. The panel opens its dashboard, with who is signed in and a
+or scan the badge. The panel opens its Glass screen, with who is signed in and a
 **Sign out** button in the corner, because the header that would normally say it
 is gone on a panel. Pressing a write button asks for the confirmation and the
 reason as anywhere else, and the write is recorded against that person.
@@ -111,7 +111,7 @@ it has the ordinary 12 hours and no idle limit, because that is somebody's own
 login.
 
 What counts as touching: a tap, a click, a key, or a write. What does not: the
-dashboard refreshing its numbers, or the live feed, which go on whether anybody
+Glass screen refreshing its numbers, or the live feed, which go on whether anybody
 is there or not.
 
 ### Setting it up

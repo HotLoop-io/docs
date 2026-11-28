@@ -25,7 +25,7 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
 | <span class="sr-only">세부 정보</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
 |---|---|---|---|---|
 | 용도 | 자동화의 기반. Pi, NUC, 캐비닛 속 박스 | 기계 옆 박스. 상위 연결이 끊겨도 계속 동작합니다 | 사이트의 두뇌 | 폴링하고, 전달하고, 살아남습니다. 데이터베이스도 UI도 없습니다 |
-| 엔티티, 자동화, 헬퍼, 스크립트, 레시피, 블루프린트, 대시보드, 로그북, 알림, MCP, 디스커버리를 지원하는 MQTT, ISA-18.2 알람, 백업, 모든 드라이버 | 예 | 예 | 예 | 드라이버만 |
+| 엔티티, 자동화, 헬퍼, 스크립트, 레시피, 블루프린트, Glass 화면, 로그북, 알림, MCP, 디스커버리를 지원하는 MQTT, ISA-18.2 알람, 백업, 모든 드라이버 | 예 | 예 | 예 | 드라이버만 |
 | OPC UA 서버, 저장 후 전달을 갖춘 Sparkplug 엣지 퍼블리싱 | | 예 | 예 | 퍼블리싱만 |
 | 플릿, 멀티 사이트, 예약 보고서 | | | 예 | |
 | 이미지 | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |

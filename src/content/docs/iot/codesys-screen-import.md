@@ -18,7 +18,7 @@ In the CODESYS IDE, select the visualization in the project tree and use
 **Export PLCopenXML**: that file has no visualization in it, and HotLoop says so
 if you pick it.
 
-On the Dashboards screen, **Import**, choose the `.export` file, **Read the
+On the Glass screen, **Import**, choose the `.export` file, **Read the
 file**. It tells you:
 
 * the visualization it found (a file with several asks you which),

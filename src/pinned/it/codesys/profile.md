@@ -16,7 +16,7 @@ Il provisioner lo rilegge a ogni passaggio, quindi un profilo più recente raggi
 | `revision` | Un numero intero da 1. La schermata e gli allarmi vengono sostituiti solo quando è maggiore della revisione che li ha creati. |
 | `device` | `id`, `name`, `options` (le opzioni del connettore, come `browseRoot`, `arrayElements` e `browseMaxNodes`) e `points`, i nomi delle variabili che HotLoop mantiene dal PLC. |
 | `alarms` | Definizioni di allarme di HotLoop, ciascuna con un `id`. |
-| `dashboard` | Una schermata di HotLoop, con un `id`. Un [dashboard](/it/iot/dashboards/) è un elenco di schede. |
+| `dashboard` | Una schermata di HotLoop, con un `id`. Una [schermata Glass](/it/iot/dashboards/) è un elenco di schede. |
 
 Un profilo crea una schermata. Crea un dispositivo da `device`, o più dispositivi da `devices`, descritto di seguito.
 
@@ -58,7 +58,7 @@ Questo è il profilo dietro le schermate della [panoramica](/it/codesys/overview
 }
 ```
 
-Il `tag` di una scheda è l'id del dispositivo, una barra e il nome del punto. I tipi di scheda, le condizioni di allarme e il resto delle chiavi di una schermata sono gli stessi dei [dashboard](/it/iot/dashboards/) di HotLoop e dell'[API HTTP](/it/iot/api/).
+Il `tag` di una scheda è l'id del dispositivo, una barra e il nome del punto. I tipi di scheda, le condizioni di allarme e il resto delle chiavi di una schermata sono gli stessi delle [schermate Glass](/it/iot/dashboards/) di HotLoop e dell'[API HTTP](/it/iot/api/).
 
 ## Che cosa ne fa il provisioner
 

@@ -55,7 +55,7 @@ OPC UA-serveren, den innebygde brokeren, edge-publisering og sikkerhetskopier er
 kubectl -n <namespace> logs deploy/<release>-provision
 ```
 
-En god oppstart sier at enheten ble satt opp med variablene sine, ingen skrivbare, og at alarmene og skjermbildet ble laget. Åpne HotLoop-tjenesten, logg inn som `admin` og se på Enheter og Dashbord. Admin-passordet ligger i release-Secret, akkurat som i alle HotLoop-chart.
+En god oppstart sier at enheten ble satt opp med variablene sine, ingen skrivbare, og at alarmene og skjermbildet ble laget. Åpne HotLoop-tjenesten, logg inn som `admin` og se på Enheter og Glass. Admin-passordet ligger i release-Secret, akkurat som i alle HotLoop-chart.
 
 ## Innlogging fra dashbordet
 

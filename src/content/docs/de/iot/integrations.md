@@ -3,7 +3,7 @@ title: "Integrationen"
 description: "Richten Sie HotLoop auf ein Gerät mit bekannter Adresse, sehen Sie, was darauf ist, und behalten Sie die Punkte. SNMP, BACnet/IP, OPC UA, nur lesend."
 ---
 
-Eine Integration ist der Weg, HotLoop auf eine Art Gerät zu richten, dessen Adresse Sie kennen, ein paar Fragen zu beantworten, zu sehen, was tatsächlich darauf ist, und die gewünschten Punkte zu behalten. Sie legt das Gerät und seine Tags an. Die Entitäten ergeben sich aus den Tags wie bei jedem Tag, sodass die neuen Punkte eine Minute später in der Entitäten-API, in Automatisierungen und auf Dashboards erscheinen.
+Eine Integration ist der Weg, HotLoop auf eine Art Gerät zu richten, dessen Adresse Sie kennen, ein paar Fragen zu beantworten, zu sehen, was tatsächlich darauf ist, und die gewünschten Punkte zu behalten. Sie legt das Gerät und seine Tags an. Die Entitäten ergeben sich aus den Tags wie bei jedem Tag, sodass die neuen Punkte eine Minute später in der Entitäten-API, in Automatisierungen und auf Glass-Bildschirmseiten erscheinen.
 
 Es gibt drei Wege, wie ein Gerät in HotLoop gelangt, und sie sind dafür gedacht, nebeneinander zu bestehen:
 
@@ -58,7 +58,7 @@ Die Sonde verbindet sich mit dem OPC-UA-Server der Runtime, findet die SPS und i
 
 Ein CODESYS-Gerät wird einmal pro Sekunde gelesen, so oft, wie der Treiber den OPC-UA-Server der Runtime bittet, jede Variable zu beobachten, sodass ein Bildschirm der SPS höchstens etwa eine Sekunde hinterherhinkt. Der Standard der Runtime selbst sind fünf Sekunden, was für einen Bildschirm langsam ist: Eine Pumpe startet, und die Seite sagt es fünf Sekunden später. Ändern Sie das Abfrageintervall des Geräts oder sein `samplingIntervalMs`, um mehr zu verlangen; die Untergrenze, an die jedes Gerät gebunden ist, und die OperationLimits des Servers gelten weiterhin.
 
-Richten Sie mit `"dashboard": true` in der Anfrage ein, und die Punkte, die Sie behalten, bekommen außerdem ein nach dem Gerät benanntes Dashboard: eine Überschrift, einen Trend der Zahlen, die sich bewegen, die Alarme des Geräts und eine Wertkarte für jeden Punkt unter einer Überschrift für seine Variablenliste. Es ist ein erster Bildschirm, gebaut aus dem Programm, wie es ist, und er wird wie jedes Dashboard bearbeitet. Nichts darauf steuert irgendetwas, und jeder Tag bleibt schreibgeschützt, bis er scharfgeschaltet wird.
+Richten Sie mit `"dashboard": true` in der Anfrage ein, und die Punkte, die Sie behalten, bekommen außerdem eine nach dem Gerät benannte Glass-Bildschirmseite: eine Überschrift, einen Trend der Zahlen, die sich bewegen, die Alarme des Geräts und eine Wertkarte für jeden Punkt unter einer Überschrift für seine Variablenliste. Es ist ein erster Bildschirm, gebaut aus dem Programm, wie es ist, und er wird wie jede Glass-Bildschirmseite bearbeitet. Nichts darauf steuert irgendetwas, und jeder Tag bleibt schreibgeschützt, bis er scharfgeschaltet wird.
 
 Eine SPS, deren Runtime neu startet oder auf die ein neues Programm geladen wird, wird von selbst wieder aufgenommen: Siehe [den CODESYS-Treiber](/de/iot/protocols/#codesys).
 
@@ -68,7 +68,7 @@ Drei Aufrufe, der Reihe nach, und die ersten beiden speichern nichts.
 
 1. **Fragen.** `GET /api/integrations` listet jede Integration und ihre Fragen auf. Jede Frage hat eine Art (`text`, `number`, `bool`, `choice` oder `secret`), einen Standardwert, die Angabe, ob sie erforderlich ist, und, wenn sie erst nach einer anderen Antwort zählt, `showWhen`. Ein Bildschirm wird daraus und aus nichts sonst gezeichnet, weshalb eine neue Integration keinen neuen Bildschirm braucht.
 2. **Ansehen.** `POST /api/integrations/{id}/probe` nimmt die Antworten, prüft sie, verbindet sich mit dem echten Gerät über den eigenen Treiber der Integration und meldet, was es ist und was es hat: einen vorgeschlagenen Namen, was es über sich selbst sagt, lesenswerte Hinweise und jeden gefundenen Punkt als Tag-förmigen Datensatz mit einem `sample` des Gelesenen, sodass Sie ihn mit der Zahl auf dem Display der Maschine selbst vergleichen können.
-3. **Behalten.** `POST /api/integrations/{id}/setup` nimmt dieselben Antworten und die Namen der zu behaltenden Punkte (ohne Nennung behält es die als `suggested` markierten), legt das Gerät und seine Tags an und lädt die Runtime neu. Das Gerät ist aktiviert und wird abgefragt. Eine Integration, die ein erstes Dashboard anlegen kann (CODESYS), tut das, wenn die Anfrage `"dashboard": true` enthält, und antwortet mit der ID des Dashboards.
+3. **Behalten.** `POST /api/integrations/{id}/setup` nimmt dieselben Antworten und die Namen der zu behaltenden Punkte (ohne Nennung behält es die als `suggested` markierten), legt das Gerät und seine Tags an und lädt die Runtime neu. Das Gerät ist aktiviert und wird abgefragt. Eine Integration, die eine erste Glass-Bildschirmseite anlegen kann (CODESYS), tut das, wenn die Anfrage `"dashboard": true` enthält, und antwortet mit der ID der Glass-Bildschirmseite.
 
 Die Einrichtung sieht sich das Gerät erneut an, statt der Sonde zu trauen. Was ein Client vor einer Minute gefunden zu haben glaubt, ist eine Behauptung, und die Punkte werden gegen das Gerät geprüft, wie es beim Anlegen ist. Ein Name, den es nicht gibt, ist ein `400`, kein übersprungener Punkt, weil jemand ihn ausdrücklich verlangt hat.
 

@@ -605,7 +605,7 @@ La barra di intestazione: contatori del runtime, il riepilogo degli allarmi, il 
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.0"
+  "version": "4.24.3"
 }
 ```
 
@@ -1251,7 +1251,7 @@ L'ultima immagine di una telecamera o di un'immagine, come i byte che HotLoop co
 
 ### `PUT /api/entities/{entity_id}`
 
-Cambia solo i campi inviati. Solo per amministratori: l'entity_id è il nome con cui ogni automazione, dashboard e agente si riferisce all'entità, e cambiarlo è configurazione.
+Cambia solo i campi inviati. Solo per amministratori: l'entity_id è il nome con cui ogni automazione, schermata Glass e agente si riferisce all'entità, e cambiarlo è configurazione.
 
 | Campo | Tipo | <span class="sr-only">Dettagli</span> |
 |---|---|---|
@@ -1880,13 +1880,13 @@ Crea una regola da esso e la arma. Gli operatori hanno `blueprints.apply`: quale
 {"dry_run":true,"automation":{"id":"infeed_too_long","...":"..."},"check":{"automation_id":"infeed_too_long","steps":[{"step":"1","type":"log_event","verdict":"not_checked"},{"step":"2","type":"condition","input":"true","verdict":"ok","detail":"true now"},{"step":"3","type":"call_service","input":"motor.stop motor.infeed_pump {}","verdict":"would_write","detail":"would write false to line-02/M1_Run"}]}}
 ```
 
-## Dashboard
+## Glass
 
-Pagine di schede, per i ruoli e gli schermi che ne hanno bisogno. Una dashboard non comanda nulla: una scheda nomina un tag, un'entità, uno script o una ricetta, e il suo pulsante scrive tramite [`POST /api/write`](#post-apiwrite) come la persona che l'ha premuto. La bacheca a parete è una di queste. Tutto è in [Dashboard](/it/iot/dashboards/).
+Pagine di schede, per i ruoli e gli schermi che ne hanno bisogno. Una schermata Glass non comanda nulla: una scheda nomina un tag, un'entità, uno script o una ricetta, e il suo pulsante scrive tramite [`POST /api/write`](#post-apiwrite) come la persona che l'ha premuto. La bacheca a parete è una di queste. Tutto è in [HotLoop Glass](/it/iot/dashboards/).
 
 ### `GET /api/dashboards`
 
-Le dashboard offerte a chi chiama, nell'ordine in cui le mostra il selettore, bacheca a parete compresa. Chi ha `dashboards.write` se le vede offrire tutte.
+Le schermate Glass offerte a chi chiama, nell'ordine in cui le mostra il selettore, bacheca a parete compresa. Chi ha `dashboards.write` se le vede offrire tutte.
 
 ```json
 [{"id":"wall","name":"Wall board","description":"The tags pinned on the Board screen, as gauges.","kind":"wall","roles":[],"homeFor":[],"screens":["wall-tv"],"position":0,"cards":[],"version":2,"updatedBy":"ada"},
@@ -1897,13 +1897,13 @@ Le dashboard offerte a chi chiama, nell'ordine in cui le mostra il selettore, ba
 
 Ne costruisce una. Solo per amministratori. `id` (lettere minuscole, cifre, trattini e trattini bassi, iniziando con una lettera), `name`, e facoltativamente `description`, `roles`, `homeFor`, `screens`, `position` e `cards`. `201` con `version` 1, con dimensione e configurazione di ogni scheda nella forma in cui sono state memorizzate.
 
-Una scheda è `id`, `type`, `title`, `w` (da 1 a 12 colonne), `h` (da 1 a 8 righe) e un `config`. I tipi e le loro configurazioni sono in [Dashboard](/it/iot/dashboards/#le-schede). Viene controllata prima di essere memorizzata:
+Una scheda è `id`, `type`, `title`, `w` (da 1 a 12 colonne), `h` (da 1 a 8 righe) e un `config`. I tipi e le loro configurazioni sono in [HotLoop Glass](/it/iot/dashboards/#le-schede). Viene controllata prima di essere memorizzata:
 
 - una chiave di configurazione che il tipo non ha, un numero fuori intervallo, un indirizzo di telecamera o di planimetria con un login o un token dentro, o più di 60 schede dà un `400`;
 - una scheda che nomina un tag, un'entità, uno script o una ricetta che non esiste dà un `400` che la nomina;
 - un `button` su un tag non scrivibile, o con un numero fuori dall'intervallo del tag, dà un `400`: il gate rifiuterebbe ogni pressione;
 - un ruolo che non esiste dà un `400`;
-- un `id` già usato, uno schermo che un'altra dashboard ha già, o una home di ruolo che un'altra dashboard è già, dà un `409`.
+- un `id` già usato, uno schermo che un'altra schermata Glass ha già, o una home di ruolo che un'altra schermata Glass è già, dà un `409`.
 
 ### `GET /api/dashboards/{id}`
 
@@ -1911,7 +1911,7 @@ Una, come nell'elenco. `404` se non esiste, e anche se a chi chiama non viene of
 
 ### `PUT /api/dashboards/{id}`
 
-La sostituisce. Solo per amministratori. Il corpo è la dashboard come l'ha restituita `GET`, con `version` impostata alla versione a cui è stata letta: **è obbligatoria**, e un salvataggio che nomina una versione che non è più quella corrente dà un `409` che dice qual è quella corrente, perché l'alternativa è cancellare in silenzio ciò che l'ultima persona che ha salvato ha appena costruito. L'`id` può essere omesso dal corpo, `kind` non può cambiare, e `createdAt`, `updatedAt` e `updatedBy` sono del server e vengono ignorati. `200` con la dashboard alla versione successiva.
+La sostituisce. Solo per amministratori. Il corpo è la schermata Glass come l'ha restituita `GET`, con `version` impostata alla versione a cui è stata letta: **è obbligatoria**, e un salvataggio che nomina una versione che non è più quella corrente dà un `409` che dice qual è quella corrente, perché l'alternativa è cancellare in silenzio ciò che l'ultima persona che ha salvato ha appena costruito. L'`id` può essere omesso dal corpo, `kind` non può cambiare, e `createdAt`, `updatedAt` e `updatedBy` sono del server e vengono ignorati. `200` con la schermata Glass alla versione successiva.
 
 La bacheca a parete accetta un `PUT` per le sue assegnazioni (`roles`, `homeFor`, `screens`, `position`) e nient'altro: non ha schede, quindi una con schede dà un `400`. I suoi indicatori sono i tag della bacheca, `GET` e `PUT /api/board`.
 
@@ -1923,16 +1923,16 @@ Creazioni, salvataggi ed eliminazioni vengono registrati come eventi `config` su
 
 ### `GET /api/dashboards/{id}/export`
 
-La dashboard come file di schermata: un documento JSON con versione che [`POST /api/dashboards/import`](#post-apidashboardsimport) carica in un'altra installazione. Risponde come un allegato chiamato `<id>.hotloop-screen.json`. Chi chiama ha bisogno di `dashboards.read` e deve vedersi offrire la dashboard, come per `GET` di una. La bacheca a parete dà un `400`: sono gli indicatori fissati di un'installazione, non un layout. Il formato è in [File di schermata](/it/iot/screen-file/).
+La schermata Glass come file di schermata: un documento JSON con versione che [`POST /api/dashboards/import`](#post-apidashboardsimport) carica in un'altra installazione. Risponde come un allegato chiamato `<id>.hotloop-screen.json`. Chi chiama ha bisogno di `dashboards.read` e deve vedersi offrire la schermata Glass, come per `GET` di una. La bacheca a parete dà un `400`: sono gli indicatori fissati di un'installazione, non un layout. Il formato è in [File di schermata](/it/iot/screen-file/).
 
 ### `POST /api/dashboards/import`
 
-Legge un file di schermata, lo controlla rispetto a questa installazione e lo salva come nuova dashboard. Solo per amministratori, e non può salvare ciò che `POST /api/dashboards` rifiuterebbe. Il corpo è il file stesso, oppure `{"file": {...}}` con opzioni accanto:
+Legge un file di schermata, lo controlla rispetto a questa installazione e lo salva come nuova schermata Glass. Solo per amministratori, e non può salvare ciò che `POST /api/dashboards` rifiuterebbe. Il corpo è il file stesso, oppure `{"file": {...}}` con opzioni accanto:
 
 | Opzione | <span class="sr-only">Dettagli</span> |
 |---|---|
 | `id`, `name` | Salvarlo con un altro id o nome. |
-| `replace` | Se l'id è già usato, salvare sopra quella dashboard alla sua versione corrente. Senza, un id già usato dà un `409`. |
+| `replace` | Se l'id è già usato, salvare sopra quella schermata Glass alla sua versione corrente. Senza, un id già usato dà un `409`. |
 | `skipAssignments` | Lasciare fuori `screens` e `homeFor` del file, che appartengono all'installazione che lo ha creato. I `roles` restano. |
 | `remap` | Come chiamare le cose qui: `tags` (chiave intera verso chiave intera, come il file nomina il tag o come si legge una volta che `devices` lo ha spostato), `devices` (id verso id, il che sposta anche la parte dispositivo di ogni tag non nominato in `tags`), `entities`, `scripts`, `recipes` ed `equipment` (id verso id). Una voce che nulla sullo schermo usava è un avviso. |
 | `dryRun` | Rispondere con il rapporto e non salvare nulla. Sempre `200`. |
@@ -1947,7 +1947,7 @@ La risposta è un rapporto, che sia stato salvato qualcosa o no:
  "requires":{"tags":[{"key":"press-01/Zone1_Temp","writable":false}],"entities":[],"scripts":[],"recipes":[],"devices":[],"equipment":[]}}
 ```
 
-Ogni riferimento mancante è elencato, non solo il primo. Un `kind` è `file` (non è un file di schermata, il formato sbagliato, una versione di formato più recente di quella che legge questa build, o un campo che non conosce), `screen` (le regole proprie della dashboard: una scheda errata, un ruolo che non esiste, troppo grande), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (un pulsante o setpoint su un tag non scrivibile), `assignment` (un nome di schermo o una home di ruolo che un'altra dashboard possiede) o `exists` (l'id è già usato). Un'importazione con un qualsiasi problema non salva nulla: `400`, o `409` quando l'unico problema è `exists` o `assignment`, con lo stesso rapporto. Il successo è `201`, o `200` quando ne ha sostituita una, con il rapporto e il `dashboard` salvato. Viene registrata come evento `config` sul soggetto `dashboard:<id>`.
+Ogni riferimento mancante è elencato, non solo il primo. Un `kind` è `file` (non è un file di schermata, il formato sbagliato, una versione di formato più recente di quella che legge questa build, o un campo che non conosce), `screen` (le regole proprie della schermata Glass: una scheda errata, un ruolo che non esiste, troppo grande), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (un pulsante o setpoint su un tag non scrivibile), `assignment` (un nome di schermo o una home di ruolo che un'altra schermata Glass possiede) o `exists` (l'id è già usato). Un'importazione con un qualsiasi problema non salva nulla: `400`, o `409` quando l'unico problema è `exists` o `assignment`, con lo stesso rapporto. Il successo è `201`, o `200` quando ne ha sostituita una, con il rapporto e il `dashboard` salvato. Viene registrata come evento `config` sul soggetto `dashboard:<id>`.
 
 ## Webhook
 
@@ -2312,7 +2312,7 @@ Un'unica cronologia di ciò che è successo, dal più recente: cambi di stato de
 
 ### `GET /api/stream`
 
-Server-sent events, a senso unico, finché lo tieni aperto. SSE invece di un WebSocket perché il traffico va solo in un senso, e un flusso di eventi si riconnette da solo quando il pod si riavvia sotto una dashboard aperta. `EventSource` invia il cookie di sessione; uno script invia il token bearer.
+Server-sent events, a senso unico, finché lo tieni aperto. SSE invece di un WebSocket perché il traffico va solo in un senso, e un flusso di eventi si riconnette da solo quando il pod si riavvia sotto una schermata Glass aperta. `EventSource` invia il cookie di sessione; uno script invia il token bearer.
 
 Alla connessione ricevi `retry: 3000` e poi il quadro attuale, così uno schermo è popolato prima che cambi qualcosa:
 
@@ -2382,7 +2382,7 @@ risponde con un'intestazione `Mcp-Session-Id` e le capacità e le istruzioni del
 
 ### `GET /manifest.webmanifest`
 
-Il manifest dell'app web che permette a un telefono di installare l'interfaccia come app: il nome del prodotto e dell'impianto, `display` `standalone`, i colori del tema, le icone (PNG da 192 e 512 pixel, una 512 maskable e l'SVG) e le scorciatoie ad Allarmi e Dashboard. Ogni URL al suo interno è relativo a quello del manifest stesso, quindi è giusto ovunque sia montato HotLoop. Il nome segue il nome dell'impianto impostato in Impostazioni, e la risposta è `Cache-Control: no-cache` così che una ridenominazione si veda alla prossima occhiata. Nessuna sessione: un telefono chiede prima che qualcuno abbia effettuato l'accesso. Vedi [Dashboard](/it/iot/dashboards/#su-un-telefono).
+Il manifest dell'app web che permette a un telefono di installare l'interfaccia come app: il nome del prodotto e dell'impianto, `display` `standalone`, i colori del tema, le icone (PNG da 192 e 512 pixel, una 512 maskable e l'SVG) e le scorciatoie ad Allarmi e Glass. Ogni URL al suo interno è relativo a quello del manifest stesso, quindi è giusto ovunque sia montato HotLoop. Il nome segue il nome dell'impianto impostato in Impostazioni, e la risposta è `Cache-Control: no-cache` così che una ridenominazione si veda alla prossima occhiata. Nessuna sessione: un telefono chiede prima che qualcuno abbia effettuato l'accesso. Vedi [HotLoop Glass](/it/iot/dashboards/#su-un-telefono).
 
 ### `GET /sw.js`
 

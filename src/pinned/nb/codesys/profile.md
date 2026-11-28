@@ -16,7 +16,7 @@ Klargjøreren leser den på nytt ved hver runde, slik at en nyere profil når en
 | `revision` | Et heltall fra 1. Skjermbildet og alarmene erstattes bare når det er høyere enn revisjonen som laget dem. |
 | `device` | `id`, `name`, `options` (koblingens alternativer, som `browseRoot`, `arrayElements` og `browseMaxNodes`) og `points`, variabelnavnene HotLoop beholder fra PLS-en. |
 | `alarms` | HotLoop-alarmdefinisjoner, hver med en `id`. |
-| `dashboard` | Ett HotLoop-skjermbilde, med en `id`. Et [dashbord](/nb/iot/dashboards/) er en liste med kort. |
+| `dashboard` | Ett HotLoop-skjermbilde, med en `id`. Et [Glass-skjermbilde](/nb/iot/dashboards/) er en liste med kort. |
 
 En profil lager ett skjermbilde. Den lager én enhet fra `device`, eller flere fra `devices`, som beskrives neste. 
 
@@ -58,7 +58,7 @@ Dette er profilen bak skjermbildene på [oversikten](/nb/codesys/overview/), mot
 }
 ```
 
-Et korts `tag` er enhets-id-en, en skråstrek og punktets navn. Korttypene, alarmbetingelsene og resten av et skjermbildes nøkler er de samme som i HotLoops [dashbord](/nb/iot/dashboards/) og [HTTP-API-et](/nb/iot/api/).
+Et korts `tag` er enhets-id-en, en skråstrek og punktets navn. Korttypene, alarmbetingelsene og resten av et skjermbildes nøkler er de samme som i HotLoops [Glass-skjermbilder](/nb/iot/dashboards/) og [HTTP-API-et](/nb/iot/api/).
 
 ## Hva klargjøreren gjør med den
 

@@ -13,7 +13,7 @@ description: "كل نوع عقدة يأتي مع Flow، موسوم بأنه كا
 | التسلسل | split, join, sort, batch |
 | المحلل | csv, html, json, xml, yaml |
 | التخزين | file, file in, watch, influxdb out, postgres, postgresql |
-| لوحة المعلومات | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template، والعقد ui_base, ui_tab, ui_group, ui_link, ui_spacer التي تنسّق الصفحة |
+| Glass (عقد لوحة المعلومات في Node-RED) | ui_text, ui_numeric, ui_button, ui_switch, ui_text_input, ui_led, ui_gauge, ui_chart, ui_template، والعقد ui_base, ui_tab, ui_group, ui_link, ui_spacer التي تنسّق الصفحة |
 | الاكتشاف | scan, netinfo، لجرد قطاع OT |
 | الإعداد | hotloop-flow-ntfy, hotloop-flow-gotify, hotloop-flow-discord-bot, hotloop-flow-kafka, mqtt-broker, websocket-listener, websocket-client, influxdb, postgres, modbus, s7, ethernetip, opcua, sparkplug, hotloop, mcp-server, modbus-client, postgreSQLConfig |
 | FlowLab | constant, math, compare, logic, wait, bundle, field, build array, while loop, for loop, body in, body out, serial port, serial read, serial write, parse reading, stable value, log to text file, log to TDMS file, statistics, integral, derivative, filter, read DAQ task, mqtt out, postgres out, control, indicator, chart |

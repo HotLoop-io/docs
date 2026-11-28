@@ -605,7 +605,7 @@ Thanh tiêu đề: bộ đếm runtime, tóm tắt báo động, tên nhà máy 
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.0"
+  "version": "4.24.3"
 }
 ```
 
@@ -1251,7 +1251,7 @@ Hình ảnh mới nhất của một camera hoặc một hình ảnh, dưới d�
 
 ### `PUT /api/entities/{entity_id}`
 
-Chỉ đổi các trường bạn gửi. Chỉ dành cho quản trị viên: entity_id là tên mà mọi tự động hóa, bảng điều khiển và tác tử dùng để gọi thực thể, và đổi nó là cấu hình.
+Chỉ đổi các trường bạn gửi. Chỉ dành cho quản trị viên: entity_id là tên mà mọi tự động hóa, màn hình Glass và tác tử dùng để gọi thực thể, và đổi nó là cấu hình.
 
 | Trường | Kiểu | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
@@ -1880,13 +1880,13 @@ Tạo một quy tắc từ nó và armed quy tắc đó. Người vận hành c�
 {"dry_run":true,"automation":{"id":"infeed_too_long","...":"..."},"check":{"automation_id":"infeed_too_long","steps":[{"step":"1","type":"log_event","verdict":"not_checked"},{"step":"2","type":"condition","input":"true","verdict":"ok","detail":"true now"},{"step":"3","type":"call_service","input":"motor.stop motor.infeed_pump {}","verdict":"would_write","detail":"would write false to line-02/M1_Run"}]}}
 ```
 
-## Bảng điều khiển
+## Glass
 
-Các trang gồm những thẻ, dành cho các vai trò và màn hình cần chúng. Một bảng điều khiển không ra lệnh gì: một thẻ nêu một tag, một thực thể, một script hoặc một công thức, và nút của nó ghi thông qua [`POST /api/write`](#post-apiwrite) với tư cách người đã nhấn. Bảng treo tường là một trong số đó. Tất cả có trong [Bảng điều khiển](/vi/iot/dashboards/).
+Các trang gồm những thẻ, dành cho các vai trò và màn hình cần chúng. Một màn hình Glass không ra lệnh gì: một thẻ nêu một tag, một thực thể, một script hoặc một công thức, và nút của nó ghi thông qua [`POST /api/write`](#post-apiwrite) với tư cách người đã nhấn. Bảng treo tường là một trong số đó. Tất cả có trong [HotLoop Glass](/vi/iot/dashboards/).
 
 ### `GET /api/dashboards`
 
-Các bảng điều khiển được đề nghị cho người gọi, theo thứ tự bộ chuyển hiển thị, kể cả bảng treo tường. Ai có `dashboards.write` được đề nghị tất cả.
+Các màn hình Glass được đề nghị cho người gọi, theo thứ tự bộ chuyển hiển thị, kể cả bảng treo tường. Ai có `dashboards.write` được đề nghị tất cả.
 
 ```json
 [{"id":"wall","name":"Wall board","description":"The tags pinned on the Board screen, as gauges.","kind":"wall","roles":[],"homeFor":[],"screens":["wall-tv"],"position":0,"cards":[],"version":2,"updatedBy":"ada"},
@@ -1897,13 +1897,13 @@ Các bảng điều khiển được đề nghị cho người gọi, theo thứ
 
 Dựng một bảng. Chỉ dành cho quản trị viên. `id` (chữ thường, chữ số, dấu gạch ngang và gạch dưới, bắt đầu bằng một chữ cái), `name`, và tùy chọn `description`, `roles`, `homeFor`, `screens`, `position` và `cards`. `201` ở `version` 1, với kích thước và cấu hình của mỗi thẻ ở dạng đã lưu.
 
-Một thẻ gồm `id`, `type`, `title`, `w` (1 đến 12 cột), `h` (1 đến 8 hàng) và một `config`. Các kiểu và cấu hình của chúng nằm trong [Bảng điều khiển](/vi/iot/dashboards/#các-thẻ). Nó được kiểm tra trước khi lưu:
+Một thẻ gồm `id`, `type`, `title`, `w` (1 đến 12 cột), `h` (1 đến 8 hàng) và một `config`. Các kiểu và cấu hình của chúng nằm trong [HotLoop Glass](/vi/iot/dashboards/#các-thẻ). Nó được kiểm tra trước khi lưu:
 
 - một khóa cấu hình mà kiểu không có, một số ngoài phạm vi, một địa chỉ camera hoặc sơ đồ mặt bằng có thông tin đăng nhập hoặc token trong đó, hoặc hơn 60 thẻ sẽ trả về `400`;
 - một thẻ nêu một tag, thực thể, script hoặc công thức không tồn tại sẽ trả về `400` nêu tên nó;
 - một `button` trên tag không ghi được, hoặc với một số ngoài phạm vi của tag, trả về `400`: cổng sẽ từ chối mọi lần nhấn;
 - một vai trò không tồn tại trả về `400`;
-- một `id` đã có người dùng, một màn hình mà bảng khác đã có, hoặc trang chủ của một vai trò mà bảng khác đã là, trả về `409`.
+- một `id` đã có người dùng, một màn hình mà màn hình Glass khác đã có, hoặc trang chủ của một vai trò mà màn hình Glass khác đã là, trả về `409`.
 
 ### `GET /api/dashboards/{id}`
 
@@ -1911,7 +1911,7 @@ Một bảng, như trong danh sách. `404` nếu không có, và cả khi ngư�
 
 ### `PUT /api/dashboards/{id}`
 
-Thay thế nó. Chỉ dành cho quản trị viên. Nội dung gửi kèm là bảng điều khiển như `GET` đã trả về, với `version` đặt ở phiên bản lúc nó được đọc: **bắt buộc có**, và một lần lưu nêu phiên bản không còn là hiện tại sẽ trả về `409` cho biết phiên bản hiện tại là gì, vì lựa chọn còn lại là lặng lẽ xóa những gì người lưu cuối cùng vừa dựng. Có thể bỏ `id` khỏi nội dung, `kind` không thể đổi, còn `createdAt`, `updatedAt` và `updatedBy` thuộc về máy chủ và bị bỏ qua. `200` cùng bảng ở phiên bản kế tiếp.
+Thay thế nó. Chỉ dành cho quản trị viên. Nội dung gửi kèm là màn hình Glass như `GET` đã trả về, với `version` đặt ở phiên bản lúc nó được đọc: **bắt buộc có**, và một lần lưu nêu phiên bản không còn là hiện tại sẽ trả về `409` cho biết phiên bản hiện tại là gì, vì lựa chọn còn lại là lặng lẽ xóa những gì người lưu cuối cùng vừa dựng. Có thể bỏ `id` khỏi nội dung, `kind` không thể đổi, còn `createdAt`, `updatedAt` và `updatedBy` thuộc về máy chủ và bị bỏ qua. `200` cùng màn hình Glass ở phiên bản kế tiếp.
 
 Bảng treo tường nhận `PUT` chỉ cho các phân công của nó (`roles`, `homeFor`, `screens`, `position`) và không gì khác: nó không có thẻ, nên bảng có thẻ trả về `400`. Các đồng hồ của nó là các tag của bảng, `GET` và `PUT /api/board`.
 
@@ -1923,16 +1923,16 @@ Việc dựng, lưu và xóa được ghi nhật ký là các sự kiện `confi
 
 ### `GET /api/dashboards/{id}/export`
 
-Bảng điều khiển dưới dạng tệp màn hình: một tài liệu JSON có phiên bản mà [`POST /api/dashboards/import`](#post-apidashboardsimport) nạp vào một bản cài đặt khác. Nó phản hồi dưới dạng tệp đính kèm tên `<id>.hotloop-screen.json`. Người gọi cần `dashboards.read` và phải được đề nghị bảng đó, như với `GET` một bảng. Bảng treo tường trả về `400`: đó là các đồng hồ được ghim của một bản cài đặt, không phải bố cục. Định dạng nằm trong [Tệp màn hình](/vi/iot/screen-file/).
+Màn hình Glass dưới dạng tệp màn hình: một tài liệu JSON có phiên bản mà [`POST /api/dashboards/import`](#post-apidashboardsimport) nạp vào một bản cài đặt khác. Nó phản hồi dưới dạng tệp đính kèm tên `<id>.hotloop-screen.json`. Người gọi cần `dashboards.read` và phải được đề nghị màn hình Glass đó, như với `GET` một màn hình Glass. Bảng treo tường trả về `400`: đó là các đồng hồ được ghim của một bản cài đặt, không phải bố cục. Định dạng nằm trong [Tệp màn hình](/vi/iot/screen-file/).
 
 ### `POST /api/dashboards/import`
 
-Đọc một tệp màn hình, kiểm tra nó với bản cài đặt này và lưu thành một bảng điều khiển mới. Chỉ dành cho quản trị viên, và nó không thể lưu thứ mà `POST /api/dashboards` sẽ từ chối. Nội dung gửi kèm là chính tệp, hoặc `{"file": {...}}` với các tùy chọn bên cạnh:
+Đọc một tệp màn hình, kiểm tra nó với bản cài đặt này và lưu thành một màn hình Glass mới. Chỉ dành cho quản trị viên, và nó không thể lưu thứ mà `POST /api/dashboards` sẽ từ chối. Nội dung gửi kèm là chính tệp, hoặc `{"file": {...}}` với các tùy chọn bên cạnh:
 
 | Tùy chọn | <span class="sr-only">Chi tiết</span> |
 |---|---|
 | `id`, `name` | Lưu dưới id hoặc tên khác. |
-| `replace` | Nếu id đã có người dùng, lưu đè lên bảng đó ở phiên bản hiện tại của nó. Không có tùy chọn này thì id đã có người dùng trả về `409`. |
+| `replace` | Nếu id đã có người dùng, lưu đè lên màn hình Glass đó ở phiên bản hiện tại của nó. Không có tùy chọn này thì id đã có người dùng trả về `409`. |
 | `skipAssignments` | Bỏ `screens` và `homeFor` của tệp, vốn thuộc về bản cài đặt đã tạo ra nó. `roles` được giữ lại. |
 | `remap` | Gọi các thứ ở đây là gì: `tags` (khóa đầy đủ sang khóa đầy đủ, như tệp nêu tag hoặc như nó đọc được sau khi `devices` đã chuyển nó), `devices` (id sang id, cũng chuyển phần thiết bị của mọi tag không nêu trong `tags`), `entities`, `scripts`, `recipes` và `equipment` (id sang id). Một mục mà không thứ gì trên màn hình dùng là một cảnh báo. |
 | `dryRun` | Trả về báo cáo và không lưu gì. Luôn là `200`. |
@@ -1947,7 +1947,7 @@ Phản hồi là một báo cáo dù có lưu gì hay không:
  "requires":{"tags":[{"key":"press-01/Zone1_Temp","writable":false}],"entities":[],"scripts":[],"recipes":[],"devices":[],"equipment":[]}}
 ```
 
-Mọi tham chiếu thiếu đều được liệt kê, không chỉ cái đầu tiên. Một `kind` là `file` (không phải tệp màn hình, sai định dạng, phiên bản định dạng mới hơn bản dựng này đọc được, hoặc một trường mà nó không biết), `screen` (các quy tắc riêng của bảng điều khiển: một thẻ sai, một vai trò không tồn tại, quá lớn), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (một nút hoặc giá trị đặt trên tag không ghi được), `assignment` (tên màn hình hoặc trang chủ của một vai trò mà bảng khác đang giữ) hoặc `exists` (id đã có người dùng). Một lần nhập có bất kỳ vấn đề nào sẽ không lưu gì: `400`, hoặc `409` khi vấn đề duy nhất là `exists` hoặc `assignment`, với cùng báo cáo. Thành công là `201`, hoặc `200` khi nó đã thay thế một bảng, kèm báo cáo và `dashboard` đã lưu. Nó được ghi nhật ký là sự kiện `config` trên đối tượng `dashboard:<id>`.
+Mọi tham chiếu thiếu đều được liệt kê, không chỉ cái đầu tiên. Một `kind` là `file` (không phải tệp màn hình, sai định dạng, phiên bản định dạng mới hơn bản dựng này đọc được, hoặc một trường mà nó không biết), `screen` (các quy tắc riêng của màn hình Glass: một thẻ sai, một vai trò không tồn tại, quá lớn), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (một nút hoặc giá trị đặt trên tag không ghi được), `assignment` (tên màn hình hoặc trang chủ của một vai trò mà màn hình Glass khác đang giữ) hoặc `exists` (id đã có người dùng). Một lần nhập có bất kỳ vấn đề nào sẽ không lưu gì: `400`, hoặc `409` khi vấn đề duy nhất là `exists` hoặc `assignment`, với cùng báo cáo. Thành công là `201`, hoặc `200` khi nó đã thay thế một màn hình Glass, kèm báo cáo và `dashboard` đã lưu. Nó được ghi nhật ký là sự kiện `config` trên đối tượng `dashboard:<id>`.
 
 ## Webhook
 
@@ -2312,7 +2312,7 @@ Một dòng thời gian duy nhất về những gì đã xảy ra, mới nhất 
 
 ### `GET /api/stream`
 
-Server-sent events, một chiều, chừng nào bạn còn giữ nó mở. Dùng SSE thay vì WebSocket vì lưu lượng chỉ đi một chiều, và một luồng sự kiện tự kết nối lại khi pod khởi động lại bên dưới một bảng điều khiển đang mở. `EventSource` gửi cookie phiên; một script gửi bearer token.
+Server-sent events, một chiều, chừng nào bạn còn giữ nó mở. Dùng SSE thay vì WebSocket vì lưu lượng chỉ đi một chiều, và một luồng sự kiện tự kết nối lại khi pod khởi động lại bên dưới một màn hình Glass đang mở. `EventSource` gửi cookie phiên; một script gửi bearer token.
 
 Khi kết nối bạn nhận `retry: 3000` rồi bức tranh hiện tại, để màn hình được điền đầy trước khi có gì thay đổi:
 
@@ -2382,7 +2382,7 @@ phản hồi với header `Mcp-Session-Id` cùng các khả năng và hướng d
 
 ### `GET /manifest.webmanifest`
 
-Manifest ứng dụng web cho phép điện thoại cài giao diện như một ứng dụng: tên sản phẩm và nhà máy, `display` `standalone`, các màu giao diện, các biểu tượng (PNG 192 và 512 điểm ảnh, một bản 512 maskable và SVG) và lối tắt tới Báo động và Bảng điều khiển. Mọi URL trong đó đều tương đối so với URL của chính manifest, nên đúng ở bất cứ nơi nào HotLoop được gắn. Tên theo tên nhà máy đặt trong Cài đặt, và phản hồi là `Cache-Control: no-cache` để việc đổi tên hiện ra ở lần xem kế tiếp. Không có phiên: điện thoại hỏi trước khi có ai đăng nhập. Xem [Bảng điều khiển](/vi/iot/dashboards/#trên-điện-thoại).
+Manifest ứng dụng web cho phép điện thoại cài giao diện như một ứng dụng: tên sản phẩm và nhà máy, `display` `standalone`, các màu giao diện, các biểu tượng (PNG 192 và 512 điểm ảnh, một bản 512 maskable và SVG) và lối tắt tới Báo động và Glass. Mọi URL trong đó đều tương đối so với URL của chính manifest, nên đúng ở bất cứ nơi nào HotLoop được gắn. Tên theo tên nhà máy đặt trong Cài đặt, và phản hồi là `Cache-Control: no-cache` để việc đổi tên hiện ra ở lần xem kế tiếp. Không có phiên: điện thoại hỏi trước khi có ai đăng nhập. Xem [HotLoop Glass](/vi/iot/dashboards/#trên-điện-thoại).
 
 ### `GET /sw.js`
 

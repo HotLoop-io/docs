@@ -57,7 +57,7 @@ Máy chủ OPC UA, broker nhúng, xuất bản từ edge và sao lưu đều t�
 kubectl -n <namespace> logs deploy/<release>-provision
 ```
 
-Một lần khởi động tốt cho biết thiết bị đã được thiết lập cùng các biến của nó, không biến nào ghi được, và các báo động cùng màn hình đã được tạo. Mở dịch vụ HotLoop, đăng nhập bằng `admin`, rồi xem Thiết bị và Bảng điều khiển. Mật khẩu admin nằm trong Secret của release, giống mọi chart HotLoop.
+Một lần khởi động tốt cho biết thiết bị đã được thiết lập cùng các biến của nó, không biến nào ghi được, và các báo động cùng màn hình đã được tạo. Mở dịch vụ HotLoop, đăng nhập bằng `admin`, rồi xem Thiết bị và Glass. Mật khẩu admin nằm trong Secret của release, giống mọi chart HotLoop.
 
 ## Đăng nhập từ dashboard
 

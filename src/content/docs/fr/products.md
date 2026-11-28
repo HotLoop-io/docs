@@ -25,7 +25,7 @@ Le tableau suivant compare les quatre produits du core.
 | <span class="sr-only">Détails</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
 |---|---|---|---|---|
 | À quoi il sert | La base d'automatisation. Un Pi, un NUC, un boîtier dans un placard | Un boîtier à côté de la machine, qui continue de tourner même si la liaison montante tombe | Le cerveau du site | Interroger, transmettre, survivre. Sans base de données ni interface |
-| Entités, automatisations, assistants, scripts, recettes, modèles, tableaux de bord, journal, notifications, MCP, MQTT avec découverte, alarmes ISA-18.2, sauvegardes, tous les pilotes | oui | oui | oui | pilotes seulement |
+| Entités, automatisations, assistants, scripts, recettes, modèles, écrans Glass, journal, notifications, MCP, MQTT avec découverte, alarmes ISA-18.2, sauvegardes, tous les pilotes | oui | oui | oui | pilotes seulement |
 | Serveur OPC UA, publication Sparkplug en périphérie avec stockage et retransmission | | oui | oui | publication seulement |
 | Parc, multi-sites, rapports planifiés | | | oui | |
 | Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |

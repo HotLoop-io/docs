@@ -83,7 +83,7 @@ Nó từ chối theo ba cách, trước khi có gì được ghi. Một `HotLoop
 
 **Import và Export** làm điều tương tự cho một vùng chọn, một luồng, hoặc tất cả, với một ô để sao chép, nút Download và bộ chọn tệp khi nhập. Rác nhận được một lý do ("id a xuất hiện hai lần", "mục 1 không có id") và hộp thoại vẫn mở. Một loại nút mà runtime này không có sẽ vào với màu xám và nét đứt, và phần nhập cho bạn biết là loại nào, vì một nút bị bỏ lặng lẽ còn tệ hơn một nút ồn ào.
 
-Một màn hình là một phần của tệp đó. Bảng điều khiển mà một luồng vẽ (`ui_tab`, `ui_group` và các widget) là các nút trong luồng, nên màn hình của khách hàng đi cùng luồng của họ qua Export và Import, và không cái nào nằm trong chính HotLoop Flow.
+Một màn hình là một phần của tệp đó. Các màn hình HotLoop Glass mà một luồng vẽ (`ui_tab`, `ui_group` và các widget) là các nút trong luồng, nên màn hình của khách hàng đi cùng luồng của họ qua Export và Import, và không cái nào nằm trong chính HotLoop Flow.
 
 **Subflow được chỉnh sửa trên canvas riêng.** Nhấn *+ subflow* và nó mở ra cùng các cổng vào và ra. Nối chúng với các nút bên trong như mọi thứ khác. *Subflow properties* đặt tên, màu, số đầu ra và các thuộc tính mà một thể hiện có thể đặt. Các thể hiện trên luồng đi theo khi hình dạng thay đổi, và bảng chọn liệt kê mọi subflow để bạn thả một cái vào. Nhấp đúp vào một thể hiện để đặt cho nó tên riêng và giá trị riêng cho từng thuộc tính. Một subflow không thể đặt bên trong chính nó hay bên trong một subflow chứa nó, và một cái còn đang dùng không thể bị xóa. Trình soạn thảo nói vậy thay vì để lần triển khai tiếp theo phát hiện ra.
 

@@ -9,7 +9,7 @@ Vos opérateurs ont déjà un écran CODESYS. Exportez-le depuis l'IDE, importez
 
 Dans l'IDE CODESYS, sélectionnez la visualisation dans l'arborescence du projet et utilisez **Projet, Exporter** (l'export natif de CODESYS, un fichier `.export`). Pas **Exporter PLCopenXML** : ce fichier ne contient aucune visualisation, et HotLoop vous le dit si vous le choisissez.
 
-Sur l'écran Tableaux de bord, **Importer**, choisissez le fichier `.export`, **Lire le fichier**. Il vous indique :
+Sur l'écran Glass, **Importer**, choisissez le fichier `.export`, **Lire le fichier**. Il vous indique :
 
 * la visualisation trouvée (un fichier qui en contient plusieurs vous demande laquelle),
 * chaque tag que l'écran lit et que cette installation n'a pas. Les variables arrivent sous la forme `plc/<GVL>.<variable>` : associez l'appareil `plc` à l'appareil HotLoop sur lequel se trouve l'automate et tous les tags suivent d'un coup, ou associez les tags un par un,

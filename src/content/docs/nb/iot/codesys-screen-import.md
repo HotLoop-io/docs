@@ -9,7 +9,7 @@ Operatørene dine har allerede en CODESYS-skjerm. Eksporter den fra IDE-en, impo
 
 I CODESYS-IDE-en velger du visualiseringen i prosjekttreet og bruker **Prosjekt, Eksporter** (CODESYS sin egen eksport, en `.export`-fil). Ikke **Eksporter PLCopenXML**: den filen har ingen visualisering i seg, og HotLoop sier fra hvis du velger den.
 
-På Dashbord-skjermen velger du **Importer**, velger `.export`-filen og **Les filen**. Den forteller deg:
+På Glass-skjermen velger du **Importer**, velger `.export`-filen og **Les filen**. Den forteller deg:
 
 * visualiseringen den fant (en fil med flere spør deg hvilken),
 * hver tag skjermen leser som denne installasjonen ikke har. Variablene kommer som `plc/<GVL>.<variable>`: koble enheten `plc` til HotLoop-enheten PLS-en står på, så flytter alle taggene seg samtidig, eller koble taggene én og én,

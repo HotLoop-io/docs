@@ -275,7 +275,7 @@ Las herramientas existen también en `--mcp-stdio`: el proceso construye el mism
 | `update_recipe` | `PUT /api/recipes/{id}` | `recipes.write` |
 | `delete_recipe` | `DELETE /api/recipes/{id}` | `recipes.write` |
 
-**Paneles y el tablero**
+**Pantallas Glass y el tablero**
 
 | Herramienta | Ruta | Permiso |
 |---|---|---|
@@ -293,11 +293,11 @@ Las herramientas existen también en `--mcp-stdio`: el proceso construye el mism
 
 `import_codesys_alarms` toma el archivo que escribió Export Alarms del IDE de CODESYS, como `contentBase64` (los bytes tal como están en disco, que el IDE escribe en UTF-16) o como `content` (el texto, si lo tiene como texto), con el `deviceId` al que pertenecen las alarmas y, si las quiere, `application` y `defaultPriority`. Si se deja así solo hace una vista previa: dice qué alarmas pasarían y cuáles no, no guarda nada y no necesita motivo. Con `apply` true las guarda como definiciones de alarma, y entonces necesita un motivo y el interruptor de escritura MCP como toda herramienta que cambia la configuración.
 
-`screen_export` responde un panel como un archivo de pantalla de HotLoop ([Archivos de pantalla](/es/iot/screen-file/)), y `screen_import` recibe uno, en esta instalación o en otra. Pregunta primero: `dryRun` es true salvo que diga false, y una simulación no guarda nada y responde con el informe con cada problema listado y las referencias para `remap`. Una importación real necesita `dryRun` false, un motivo y el interruptor de escritura MCP, y un id que ya existe se rechaza salvo que `replace` sea true. La pantalla son datos del cliente, así que el archivo es la forma en que se mueve entre instalaciones, nunca código.
+`screen_export` responde una pantalla Glass como un archivo de pantalla de HotLoop ([Archivos de pantalla](/es/iot/screen-file/)), y `screen_import` recibe uno, en esta instalación o en otra. Pregunta primero: `dryRun` es true salvo que diga false, y una simulación no guarda nada y responde con el informe con cada problema listado y las referencias para `remap`. Una importación real necesita `dryRun` false, un motivo y el interruptor de escritura MCP, y un id que ya existe se rechaza salvo que `replace` sea true. La pantalla son datos del cliente, así que el archivo es la forma en que se mueve entre instalaciones, nunca código.
 
 ### Lecturas y simulaciones
 
-Un agente que puede cambiar un panel, un broker o un nodo del árbol de equipos tiene que poder leer primero lo que hay, de modo que cada objeto que cambia una herramienta de arriba tiene aquí una lectura, y las simulaciones de los editores también son herramientas. Cada una es una ruta ejecutada por su propio manejador con el permiso de lectura que esa ruta pide. Una lectura responde sin motivo y sin el interruptor de escritura, y un llamante que el rol de escritura deja fuera aun así puede hacerlas, porque llevan un permiso de lectura y nada más. Las tres simulaciones (`validate_automation`, `validate_script` y `browse_device`) no cambian nada; las dos que comprueban un cuerpo llevan el permiso de escritura que pide su ruta, así que quedan detrás del rol de escritura.
+Un agente que puede cambiar una pantalla Glass, un broker o un nodo del árbol de equipos tiene que poder leer primero lo que hay, de modo que cada objeto que cambia una herramienta de arriba tiene aquí una lectura, y las simulaciones de los editores también son herramientas. Cada una es una ruta ejecutada por su propio manejador con el permiso de lectura que esa ruta pide. Una lectura responde sin motivo y sin el interruptor de escritura, y un llamante que el rol de escritura deja fuera aun así puede hacerlas, porque llevan un permiso de lectura y nada más. Las tres simulaciones (`validate_automation`, `validate_script` y `browse_device`) no cambian nada; las dos que comprueban un cuerpo llevan el permiso de escritura que pide su ruta, así que quedan detrás del rol de escritura.
 
 | Herramienta | Ruta | Permiso |
 |---|---|---|

@@ -9,7 +9,7 @@ Ihre Bediener haben schon einen CODESYS-Bildschirm. Exportieren Sie ihn aus der 
 
 Wählen Sie in der CODESYS-IDE die Visualisierung im Projektbaum aus und verwenden Sie **Projekt, Exportieren** (der native CODESYS-Export, eine `.export`-Datei). Nicht **PLCopenXML exportieren**: Diese Datei enthält keine Visualisierung, und HotLoop sagt das, wenn Sie sie wählen.
 
-Auf dem Bildschirm Dashboards **Importieren**, die `.export`-Datei wählen, **Datei lesen**. Es zeigt Ihnen:
+Auf dem Bildschirm Glass **Importieren**, die `.export`-Datei wählen, **Datei lesen**. Es zeigt Ihnen:
 
 * die gefundene Visualisierung (bei einer Datei mit mehreren fragt es, welche),
 * jedes Tag, das der Bildschirm liest und das diese Installation nicht hat. Die Variablen kommen als `plc/<GVL>.<variable>` an: Ordnen Sie das Gerät `plc` dem HotLoop-Gerät zu, an dem die SPS hängt, und alle Tags ziehen auf einmal um, oder ordnen Sie die Tags einzeln zu,

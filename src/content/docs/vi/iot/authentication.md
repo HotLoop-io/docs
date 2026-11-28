@@ -48,7 +48,7 @@ Tài khoản admin được tạo ra ở đây là **khởi tạo ban đầu**, 
 | Vai trò | Làm được gì |
 |---|---|
 | **admin** | Mọi thứ: `*`. Kể cả tạo, vô hiệu hóa và xóa người dùng. |
-| **operator** | Đọc mọi màn hình. Ghi tag (`POST /api/write`) và ra lệnh cho thực thể (`POST /api/services/...`), đặt helper (`helpers.write`, xem [Helper](/vi/iot/helpers/)), chạy và dừng script (`scripts.run`, xem [Script](/vi/iot/scripts/)), áp dụng recipe (`recipes.apply`, xem [Recipe](/vi/iot/recipes/)), tạo quy tắc từ blueprint và nâng cấp quy tắc đó (`blueprints.apply`, xem [Blueprint](/vi/iot/blueprints/)), xem các bảng điều khiển dành cho vai trò đó (`dashboards.read`, xem [Bảng điều khiển](/vi/iot/dashboards/)), đọc năng lượng đã dùng và chi phí (`energy.read`, xem [Năng lượng](/vi/iot/energy/); tạo đồng hồ đo hay biểu giá là `energy.write`, của admin), sắp xếp lại bảng, xác nhận/hoãn/bỏ hoãn báo động, kích hoạt tự động hóa. Không sửa được *định nghĩa* thiết bị, tag, báo động, tự động hóa, script, recipe, blueprint hay bảng điều khiển, và không quản lý được người dùng. |
+| **operator** | Đọc mọi màn hình. Ghi tag (`POST /api/write`) và ra lệnh cho thực thể (`POST /api/services/...`), đặt helper (`helpers.write`, xem [Helper](/vi/iot/helpers/)), chạy và dừng script (`scripts.run`, xem [Script](/vi/iot/scripts/)), áp dụng recipe (`recipes.apply`, xem [Recipe](/vi/iot/recipes/)), tạo quy tắc từ blueprint và nâng cấp quy tắc đó (`blueprints.apply`, xem [Blueprint](/vi/iot/blueprints/)), xem các màn hình Glass dành cho vai trò đó (`dashboards.read`, xem [HotLoop Glass](/vi/iot/dashboards/)), đọc năng lượng đã dùng và chi phí (`energy.read`, xem [Năng lượng](/vi/iot/energy/); tạo đồng hồ đo hay biểu giá là `energy.write`, của admin), sắp xếp lại bảng, xác nhận/hoãn/bỏ hoãn báo động, kích hoạt tự động hóa. Không sửa được *định nghĩa* thiết bị, tag, báo động, tự động hóa, script, recipe, blueprint hay màn hình Glass, và không quản lý được người dùng. |
 | **viewer** | Đọc mọi màn hình. Không làm gì khác. |
 
 Một người dùng có thể được cấp danh sách `permissions` tường minh thay cho vai trò, danh sách này **thay thế** hoàn toàn vai trò chứ không cộng thêm, một người dùng hoặc là "vai trò operator" hoặc là "đúng những quyền này", không bao giờ cả hai, nên chỉ có một nơi để xem ai đó làm được gì.
@@ -61,11 +61,11 @@ Trên máy tính của chính bạn, bạn đã đăng nhập sẵn: bạn nhậ
 
 ### Người vận hành thấy gì
 
-Một bảng là một màn hình vật lý: HotLoop được mở tại `/?screen=<name>` (xem [Bảng điều khiển](/vi/iot/dashboards/#vai-trò-và-màn-hình)). Khi chưa ai đăng nhập, bảng chỉ hiện một ô, "PIN hoặc thẻ", và không có gì của nhà máy. Nhập PIN rồi nhấn Enter, hoặc quét thẻ. Bảng mở bảng điều khiển của nó, kèm người đang đăng nhập và nút **Đăng xuất** ở góc, vì phần đầu trang thường nói điều đó không có trên bảng. Khi nhấn một nút ghi, bảng hỏi xác nhận và lý do như mọi nơi khác, và lần ghi được ghi nhận cho người đó.
+Một bảng là một màn hình vật lý: HotLoop được mở tại `/?screen=<name>` (xem [HotLoop Glass](/vi/iot/dashboards/#vai-trò-và-màn-hình)). Khi chưa ai đăng nhập, bảng chỉ hiện một ô, "PIN hoặc thẻ", và không có gì của nhà máy. Nhập PIN rồi nhấn Enter, hoặc quét thẻ. Bảng mở màn hình Glass của nó, kèm người đang đăng nhập và nút **Đăng xuất** ở góc, vì phần đầu trang thường nói điều đó không có trên bảng. Khi nhấn một nút ghi, bảng hỏi xác nhận và lý do như mọi nơi khác, và lần ghi được ghi nhận cho người đó.
 
 Sau thời hạn nhàn rỗi mà không ai chạm vào màn hình, bảng đăng xuất người đó và quay lại ô nhập PIN. Máy chủ cũng thực thi điều này chứ không chỉ trang: một phiên kiosk đã nhàn rỗi chừng đó thời gian sẽ bị xóa, và một lần ghi gửi kèm cookie của nó sau đó bị từ chối với `401`, nên đóng trang, hoặc một trang bị treo, không để ai đó vẫn đăng nhập. Nếu bảng phải dùng mật khẩu, "Dùng mật khẩu" bên dưới ô là cách đăng nhập thông thường, với 12 giờ thông thường và không có giới hạn nhàn rỗi, vì đó là đăng nhập riêng của người đó.
 
-Những gì được tính là chạm: một lần chạm, một cú nhấp, một phím, hoặc một lần ghi. Những gì không: bảng điều khiển làm mới các con số, hoặc luồng trực tiếp, vốn vẫn chạy dù có ai ở đó hay không.
+Những gì được tính là chạm: một lần chạm, một cú nhấp, một phím, hoặc một lần ghi. Những gì không: màn hình Glass làm mới các con số, hoặc luồng trực tiếp, vốn vẫn chạy dù có ai ở đó hay không.
 
 ### Thiết lập
 

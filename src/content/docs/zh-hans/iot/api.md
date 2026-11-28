@@ -605,7 +605,7 @@ Readiness。用 5 秒的时间预算对数据库做 ping。
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.0"
+  "version": "4.24.3"
 }
 ```
 
@@ -1251,7 +1251,7 @@ ONVIF 摄像头配置文件的当前画面，一张 JPEG（`Content-Type` 与摄
 
 ### `PUT /api/entities/{entity_id}`
 
-只修改您发送的字段。仅限管理员：entity_id 是每个自动化、仪表板和代理引用该实体所用的名称，修改它属于配置。
+只修改您发送的字段。仅限管理员：entity_id 是每个自动化、Glass 画面和代理引用该实体所用的名称，修改它属于配置。
 
 | 字段 | 类型 | <span class="sr-only">详情</span> |
 |---|---|---|
@@ -1880,13 +1880,13 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 {"dry_run":true,"automation":{"id":"infeed_too_long","...":"..."},"check":{"automation_id":"infeed_too_long","steps":[{"step":"1","type":"log_event","verdict":"not_checked"},{"step":"2","type":"condition","input":"true","verdict":"ok","detail":"true now"},{"step":"3","type":"call_service","input":"motor.stop motor.infeed_pump {}","verdict":"would_write","detail":"would write false to line-02/M1_Run"}]}}
 ```
 
-## 仪表板
+## Glass
 
-由卡片组成的页面,供需要它们的角色和屏幕使用。仪表板不下达任何命令:卡片指向一个变量、实体、脚本或配方,它的按钮以按下它的人的身份通过 [`POST /api/write`](#post-apiwrite) 写入。墙板就是其中之一。全部内容见[仪表板](/zh-hans/iot/dashboards/)。
+由卡片组成的页面,供需要它们的角色和屏幕使用。Glass 画面不下达任何命令:卡片指向一个变量、实体、脚本或配方,它的按钮以按下它的人的身份通过 [`POST /api/write`](#post-apiwrite) 写入。墙板就是其中之一。全部内容见[HotLoop Glass](/zh-hans/iot/dashboards/)。
 
 ### `GET /api/dashboards`
 
-提供给调用者的仪表板,按切换器显示的顺序,包括墙板。拥有 `dashboards.write` 的人会被提供全部。
+提供给调用者的 Glass 画面,按切换器显示的顺序,包括墙板。拥有 `dashboards.write` 的人会被提供全部。
 
 ```json
 [{"id":"wall","name":"Wall board","description":"The tags pinned on the Board screen, as gauges.","kind":"wall","roles":[],"homeFor":[],"screens":["wall-tv"],"position":0,"cards":[],"version":2,"updatedBy":"ada"},
@@ -1897,13 +1897,13 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 构建一个。仅限管理员。`id`(小写字母、数字、连字符和下划线,以字母开头)、`name`,以及可选的 `description`、`roles`、`homeFor`、`screens`、`position` 和 `cards`。`version` 为 1 时返回 `201`,每张卡片的大小和配置都是其被存储的形式。
 
-一张卡片包含 `id`、`type`、`title`、`w`(1 到 12 列)、`h`(1 到 8 行)和一个 `config`。类型及其配置见[仪表板](/zh-hans/iot/dashboards/#卡片)。它在保存前会被检查:
+一张卡片包含 `id`、`type`、`title`、`w`(1 到 12 列)、`h`(1 到 8 行)和一个 `config`。类型及其配置见[HotLoop Glass](/zh-hans/iot/dashboards/#卡片)。它在保存前会被检查:
 
 - 类型中没有的配置键、超出范围的数字、带有登录信息或令牌的摄像头或平面图地址,或超过 60 张卡片,会返回 `400`;
 - 指向不存在的变量、实体、脚本或配方的卡片,会返回 `400` 并指出它;
 - 指向不可写变量的 `button`,或数字超出变量范围,会返回 `400`:写入门会拒绝每一次按下;
 - 不存在的角色会返回 `400`;
-- 已被占用的 `id`、另一个仪表板已有的屏幕,或另一个仪表板已经是的角色主页,会返回 `409`。
+- 已被占用的 `id`、另一个 Glass 画面已有的屏幕,或另一个 Glass 画面已经是的角色主页,会返回 `409`。
 
 ### `GET /api/dashboards/{id}`
 
@@ -1911,7 +1911,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 ### `PUT /api/dashboards/{id}`
 
-替换它。仅限管理员。请求体是 `GET` 所返回的仪表板,`version` 设为读取时的版本:**它是必填的**,保存时指定的版本若已不是当前版本,会返回 `409` 并说明当前版本是什么,因为另一种做法是悄悄删除最后一位保存者刚刚构建的内容。请求体中的 `id` 可以省略,`kind` 不能更改,`createdAt`、`updatedAt` 和 `updatedBy` 由服务器管理,会被忽略。返回 `200` 和下一个版本的仪表板。
+替换它。仅限管理员。请求体是 `GET` 所返回的 Glass 画面,`version` 设为读取时的版本:**它是必填的**,保存时指定的版本若已不是当前版本,会返回 `409` 并说明当前版本是什么,因为另一种做法是悄悄删除最后一位保存者刚刚构建的内容。请求体中的 `id` 可以省略,`kind` 不能更改,`createdAt`、`updatedAt` 和 `updatedBy` 由服务器管理,会被忽略。返回 `200` 和下一个版本的 Glass 画面。
 
 墙板只接受针对它的分配(`roles`、`homeFor`、`screens`、`position`)的 `PUT`,别无其他:它没有卡片,所以带卡片的请求会返回 `400`。它的仪表是墙板的变量,`GET` 和 `PUT /api/board`。
 
@@ -1923,16 +1923,16 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 ### `GET /api/dashboards/{id}/export`
 
-作为屏幕文件的仪表板:一份带版本的 JSON 文档,[`POST /api/dashboards/import`](#post-apidashboardsimport) 会把它加载到另一个安装中。它以名为 `<id>.hotloop-screen.json` 的附件响应。调用者需要 `dashboards.read`,并且必须被提供该仪表板,与 `GET` 单个仪表板相同。墙板返回 `400`:它是一个安装的固定仪表,而不是布局。格式见[屏幕文件](/zh-hans/iot/screen-file/)。
+作为屏幕文件的 Glass 画面:一份带版本的 JSON 文档,[`POST /api/dashboards/import`](#post-apidashboardsimport) 会把它加载到另一个安装中。它以名为 `<id>.hotloop-screen.json` 的附件响应。调用者需要 `dashboards.read`,并且必须被提供该 Glass 画面,与 `GET` 单个 Glass 画面相同。墙板返回 `400`:它是一个安装的固定仪表,而不是布局。格式见[屏幕文件](/zh-hans/iot/screen-file/)。
 
 ### `POST /api/dashboards/import`
 
-读取一个屏幕文件,对照此安装进行检查,并保存为新的仪表板。仅限管理员,并且它不能保存 `POST /api/dashboards` 会拒绝的内容。请求体是文件本身,或带有选项的 `{"file": {...}}`:
+读取一个屏幕文件,对照此安装进行检查,并保存为新的 Glass 画面。仅限管理员,并且它不能保存 `POST /api/dashboards` 会拒绝的内容。请求体是文件本身,或带有选项的 `{"file": {...}}`:
 
 | 选项 | <span class="sr-only">详情</span> |
 |---|---|
 | `id`, `name` | 以另一个 id 或名称保存。 |
-| `replace` | 如果 id 已被占用,就在该仪表板的当前版本上覆盖保存。没有它时,已被占用的 id 返回 `409`。 |
+| `replace` | 如果 id 已被占用,就在该 Glass 画面的当前版本上覆盖保存。没有它时,已被占用的 id 返回 `409`。 |
 | `skipAssignments` | 去掉文件中的 `screens` 和 `homeFor`,它们属于创建该文件的安装。`roles` 保留。 |
 | `remap` | 在这里如何称呼各项:`tags`(整键到整键,按文件指出变量的方式,或在 `devices` 移动它之后读取的方式)、`devices`(id 到 id,同时也会移动 `tags` 中未指明的每个变量的设备部分)、`entities`、`scripts`、`recipes` 和 `equipment`(id 到 id)。屏幕上没有任何东西使用的条目是一条警告。 |
 | `dryRun` | 返回报告,不保存任何内容。始终为 `200`。 |
@@ -1947,7 +1947,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
  "requires":{"tags":[{"key":"press-01/Zone1_Temp","writable":false}],"entities":[],"scripts":[],"recipes":[],"devices":[],"equipment":[]}}
 ```
 
-每个缺失的引用都会被列出,而不仅仅是第一个。`kind` 为 `file`(不是屏幕文件、格式错误、比此版本所能读取的更新的格式版本,或它不认识的字段)、`screen`(仪表板自身的规则:错误的卡片、不存在的角色、过大)、`tag`、`entity`、`script`、`recipe`、`device`、`equipment`、`writable`(不可写变量上的按钮或设定值)、`assignment`(另一个仪表板持有的屏幕名称或角色主页)或 `exists`(id 已被占用)。有任何问题的导入不会保存任何内容:返回 `400`,当唯一的问题是 `exists` 或 `assignment` 时返回 `409`,报告相同。成功为 `201`,替换了已有仪表板时为 `200`,带有报告和已保存的 `dashboard`。它会作为 `config` 事件记录在主体 `dashboard:<id>` 上。
+每个缺失的引用都会被列出,而不仅仅是第一个。`kind` 为 `file`(不是屏幕文件、格式错误、比此版本所能读取的更新的格式版本,或它不认识的字段)、`screen`(Glass 画面自身的规则:错误的卡片、不存在的角色、过大)、`tag`、`entity`、`script`、`recipe`、`device`、`equipment`、`writable`(不可写变量上的按钮或设定值)、`assignment`(另一个 Glass 画面持有的屏幕名称或角色主页)或 `exists`(id 已被占用)。有任何问题的导入不会保存任何内容:返回 `400`,当唯一的问题是 `exists` 或 `assignment` 时返回 `409`,报告相同。成功为 `201`,替换了已有 Glass 画面时为 `200`,带有报告和已保存的 `dashboard`。它会作为 `config` 事件记录在主体 `dashboard:<id>` 上。
 
 ## Webhook
 
@@ -2312,7 +2312,7 @@ OPC UA 服务器正在做什么，以及客户端如何登录。`state` 是 `act
 
 ### `GET /api/stream`
 
-服务器发送事件,单向,只要你保持它打开。使用 SSE 而不是 WebSocket,因为流量只朝一个方向走,而且事件流在 pod 于打开的仪表板下重启时会自行重连。`EventSource` 发送会话 Cookie;脚本发送 bearer 令牌。
+服务器发送事件,单向,只要你保持它打开。使用 SSE 而不是 WebSocket,因为流量只朝一个方向走,而且事件流在 pod 于打开的 Glass 画面下重启时会自行重连。`EventSource` 发送会话 Cookie;脚本发送 bearer 令牌。
 
 连接时你会收到 `retry: 3000`,然后是当前的画面,这样屏幕在任何东西变化之前就已填满:
 
@@ -2382,7 +2382,7 @@ Accept: application/json, text/event-stream
 
 ### `GET /manifest.webmanifest`
 
-Web 应用清单,让手机能把界面安装为应用:产品和工厂名称、`display` `standalone`、主题颜色、图标(192 和 512 像素的 PNG、一个可遮罩的 512 以及 SVG),以及指向报警和仪表板的快捷方式。其中每个 URL 都相对于清单自身的 URL,所以无论 HotLoop 挂载在哪里都是正确的。名称跟随在设置中设定的工厂名称,响应为 `Cache-Control: no-cache`,这样改名在下次查看时就会显示。没有会话:手机在任何人登录之前就会请求。参见[仪表板](/zh-hans/iot/dashboards/#在手机上)。
+Web 应用清单,让手机能把界面安装为应用:产品和工厂名称、`display` `standalone`、主题颜色、图标(192 和 512 像素的 PNG、一个可遮罩的 512 以及 SVG),以及指向报警和 Glass 的快捷方式。其中每个 URL 都相对于清单自身的 URL,所以无论 HotLoop 挂载在哪里都是正确的。名称跟随在设置中设定的工厂名称,响应为 `Cache-Control: no-cache`,这样改名在下次查看时就会显示。没有会话:手机在任何人登录之前就会请求。参见[HotLoop Glass](/zh-hans/iot/dashboards/#在手机上)。
 
 ### `GET /sw.js`
 
