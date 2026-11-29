@@ -1,11 +1,19 @@
 ---
-title: "برامج التشغيل الأصلية"
-description: "ثمانية عشر مشغّلًا أصيلًا في برنامج واحد: OPC UA وModbus وMQTT وSparkplug B وEtherNet/IP وS7comm وMTConnect وHTTP وغيرها."
+title: "مشغّلات أصيلة لبوابة PLC"
+description: "بوابة PLC بثمانية عشر مشغّلًا أصيلًا: بوابة OPC UA، وبوابة Modbus TCP، وMQTT Sparkplug B، وبوابة EtherNet/IP، وS7comm، وMTConnect، وHTTP."
 ---
 
 يوضح هذا المستند بدقة ما يتحدث به البوابة، ومدى التحقق من كل برنامج تشغيل، وما يجب فعله مع كل ما عدا ذلك. إنه أول ما ينبغي قراءته، والمرجع الذي يُعتمد عليه عند أي تعارض معه.
 
 تُشتق قائمة البروتوكولات الأصلية من برامج التشغيل المضمّنة في الملف التنفيذي. وتقرأ `/api/protocols` وشاشة البروتوكولات وأداة MCP `describe_protocol` السجل نفسه، ولذلك لا يمكن للفهرس أن يعلن عن بروتوكول لا يملكه الملف التنفيذي.
+
+## برنامج بوابة EtherNet/IP لأرضية المصنع
+
+اجلب وسوم EtherNet/IP إلى فضاء الأسماء نفسه الذي تستخدمه Modbus وOPC UA وMQTT. [جرّب HotLoop مجانًا](/ar/iot/install/).
+
+## هل HotLoop بوابة PLC لأكثر من Modbus؟
+
+نعم. يأتي HotLoop بثمانية عشر مشغّلًا أصيلًا، منها OPC UA وModbus TCP وRTU وMQTT وSparkplug B وEtherNet/IP وS7comm وMTConnect وBACnet/IP وSNMP. ويذكر كل مشغّل ما اختُبر عليه. وبوصفه بوابة PLC فهو بوابة Modbus TCP وبوابة OPC UA وبوابة MQTT Sparkplug B وبوابة Siemens S7 في برنامج واحد.
 
 ## برامج التشغيل الأصلية
 

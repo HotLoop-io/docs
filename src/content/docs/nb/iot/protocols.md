@@ -1,11 +1,19 @@
 ---
-title: "Innebygde drivere"
-description: "Atten innebygde drivere i ett program: OPC UA, Modbus, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP og flere."
+title: "Native drivere for en PLS-gateway"
+description: "En PLS-gateway med atten native drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
 ---
 
 Dette dokumentet sier nøyaktig hva gatewayen snakker, nøyaktig hvor langt hver driver er verifisert, og hva du gjør med alt annet. Det er det første du bør lese, og det du kan stole på når noe er uenig med det.
 
 Listen over native protokoller utledes fra driverne som er kompilert inn i binærfilen: `/api/protocols`, Protokoller-skjermen og MCP-verktøyet `describe_protocol` leser alle samme register. Katalogen kan ikke love en protokoll som binærfilen ikke har.
+
+## EtherNet/IP-gateway-programvare for fabrikkgulvet
+
+Ta EtherNet/IP-tagger inn i samme navnerom som Modbus, OPC UA og MQTT. [Prøv HotLoop gratis](/nb/iot/install/).
+
+## Er HotLoop en PLS-gateway for mer enn Modbus?
+
+Ja. HotLoop leveres med atten native drivere, blant annet OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver sier hva den er testet mot. Som PLS-gateway er den en Modbus TCP-gateway, en OPC UA-gateway, en MQTT Sparkplug B-gateway og en Siemens S7-gateway i ett program.
 
 ## Innebygde drivere
 

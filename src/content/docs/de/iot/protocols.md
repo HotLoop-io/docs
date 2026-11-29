@@ -1,11 +1,19 @@
 ---
-title: "Native Treiber"
-description: "Achtzehn native Treiber in einem Programm: OPC UA, Modbus, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP und mehr."
+title: "Native Treiber für ein SPS-Gateway"
+description: "Ein SPS-Gateway mit achtzehn nativen Treibern: OPC-UA-Gateway, Modbus-TCP-Gateway, MQTT Sparkplug B, EtherNet/IP-Gateway, S7comm, MTConnect und HTTP."
 ---
 
 Dieses Dokument sagt genau, was das Gateway spricht, wie weit jeder Treiber verifiziert wurde und was bei allem anderen zu tun ist. Es ist das Erste, was Sie lesen sollten, und das, auf das Sie sich verlassen, wenn etwas davon abweicht.
 
 Die Liste der nativen Protokolle wird aus den in die Binärdatei einkompilierten Treibern abgeleitet: `/api/protocols`, die Protokolle-Ansicht und das MCP-Werkzeug `describe_protocol` lesen alle dieselbe Registry. Der Katalog kann kein Protokoll bewerben, das die Binärdatei nicht hat.
+
+## EtherNet/IP-Gateway-Software für die Fertigung
+
+Bringen Sie EtherNet/IP-Tags in denselben Namensraum wie Modbus, OPC UA und MQTT. [HotLoop kostenlos testen](/de/iot/install/).
+
+## Ist HotLoop ein SPS-Gateway für mehr als Modbus?
+
+Ja. HotLoop liefert achtzehn native Treiber, darunter OPC UA, Modbus TCP und RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP und SNMP. Jeder Treiber nennt, wogegen er getestet wurde. Als SPS-Gateway ist es ein Modbus-TCP-Gateway, ein OPC-UA-Gateway, ein MQTT-Sparkplug-B-Gateway und ein Siemens-S7-Gateway in einem Programm.
 
 ## Native Treiber
 

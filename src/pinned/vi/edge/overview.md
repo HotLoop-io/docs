@@ -1,6 +1,6 @@
 ---
-title: "Tổng quan về HotLoop Edge"
-description: "HotLoop Edge là IoT cộng với lớp máy: máy chủ OPC UA, phát hành Sparkplug B và lưu rồi chuyển tiếp giúp nhà máy vẫn chạy khi đường lên bị mất."
+title: "Edge HMI: tổng quan HotLoop Edge"
+description: "Edge HMI với HotLoop Glass ngay tại máy: IoT cùng máy chủ OPC UA, xuất bản Sparkplug B và lưu rồi chuyển tiếp, chịu được khi mất đường truyền."
 sidebar:
   label: "Tổng quan"
 ---
@@ -12,6 +12,10 @@ Image là `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, build cho amd64, arm64 
 Edge là một hộp được bắt vít cạnh dây chuyền. Nó đọc máy, chạy các quy tắc ngay trên máy, vẫn hoạt động khi WAN mất và báo cho phần còn lại của nhà máy biết nó đã thấy gì. Nó chạy qua cùng cổng ghi như mọi thứ khác.
 
 Nó có mọi thứ [IoT](/vi/iot/overview/) có, cộng thêm hai thứ.
+
+## Edge HMI, ngay tại máy
+
+Bạn cần một màn hình cạnh máy. HotLoop Glass là edge HMI trong trình duyệt, trên bất kỳ hộp giá rẻ nào đặt cạnh máy. Đó là phần mềm HMI cho PC bảng điều khiển có chế độ kiosk: gắn một màn hình vào màn hình vật lý và chế độ bảng điều khiển mở nó toàn màn hình. Dùng nó bên cạnh Ignition Edge, hoặc chọn nó làm phương án thay thế Ignition Edge ở những nhà máy không cần giấy phép. [Dùng thử HotLoop miễn phí](/vi/edge/install/).
 
 ## Edge bổ sung gì
 

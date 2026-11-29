@@ -1,6 +1,6 @@
 ---
-title: "HotLoop Edge の概要"
-description: "HotLoop Edge は IoT に機械レイヤーを加えたものです。OPC UA サーバー、Sparkplug B の発行、上位回線が切れても工場を止めない蓄積転送を備えています。"
+title: "エッジ HMI と HotLoop Edge 概要"
+description: "機械のそばで HotLoop Glass を使うエッジ HMI。IoT に OPC UA サーバー、Sparkplug B 発行、回線断に耐える蓄積転送を加えました。"
 sidebar:
   label: "概要"
 ---
@@ -12,6 +12,10 @@ sidebar:
 Edge は、ラインの脇に取り付けるボックスです。機械を読み取り、機械の上でルールを実行し、WAN が落ちても動き続け、見たことを工場のほかの部分に伝えます。ほかのすべてと同じ書き込みゲートで動きます。
 
 [IoT](/ja/iot/overview/) が持つものはすべて備え、そこに 2 つが加わります。
+
+## 機械のすぐそばのエッジ HMI
+
+機械のそばに画面が必要です。HotLoop Glass は、機械のそばに置く低コストの箱で、ブラウザで動くエッジ HMI です。キオスクモードを備えたパネル PC 向けの HMI ソフトウェアです。画面を物理ディスプレイに割り当てると、パネルモードが全画面で開きます。Ignition Edge と並べて使うことも、ライセンスが不要な現場では Ignition Edge の代替として選ぶこともできます。[HotLoop を無料でお試しください](/ja/edge/install/)。
 
 ## Edge が加えるもの
 

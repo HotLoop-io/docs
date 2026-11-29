@@ -1,11 +1,19 @@
 ---
-title: "原生驱动"
-description: "一个程序内置十八个原生驱动：OPC UA、Modbus、MQTT 与 Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP 等。"
+title: "PLC 网关的原生驱动"
+description: "带十八个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
 ---
 
 本文准确说明网关支持哪些协议、每个驱动已验证到什么程度，以及其余协议该怎么处理。请先读这一篇，与它不一致时，以它为准。
 
 原生协议列表来自编译进二进制文件的驱动。`/api/protocols`、协议界面和 MCP 的 `describe_protocol` 工具读取的是同一个注册表，因此目录不会宣称二进制文件中没有的协议。
+
+## 面向车间的 EtherNet/IP 网关软件
+
+把 EtherNet/IP 标签带进与 Modbus、OPC UA 和 MQTT 相同的命名空间。[免费试用 HotLoop](/zh-hans/iot/install/)。
+
+## HotLoop 是不止 Modbus 的 PLC 网关吗？
+
+是。HotLoop 自带十八个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 与 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都列出它测试过的对象。作为 PLC 网关，它在一个程序里同时是 Modbus TCP 网关、OPC UA 网关、MQTT Sparkplug B 网关和 Siemens S7 网关。
 
 ## 原生驱动
 

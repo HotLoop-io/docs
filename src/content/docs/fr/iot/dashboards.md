@@ -1,6 +1,6 @@
 ---
-title: "HotLoop Glass : écrans par rôle"
-description: "Les écrans Glass sont des pages de cartes par rôle ou par écran : jauges, tendances, listes et boutons, disposés pareil sur PC panneau, portable et téléphone."
+title: "IHM haute performance et IHM web"
+description: "Logiciel d'IHM haute performance et d'IHM web dans le navigateur. HotLoop Glass tourne sur un panneau, un mur et un téléphone. Gratuit, sans clé de licence."
 sidebar:
   label: "Glass"
 ---
@@ -8,6 +8,22 @@ sidebar:
 HotLoop Glass est l'endroit où vivent les écrans de l'usine, et un écran Glass est une page de cartes que quelqu'un a construite. Des jauges, des tendances, des listes d'entités, un bouton qui démarre la pompe, un plan d'usine avec les températures placées là où sont les zones. Construisez-en autant que l'usine en a besoin, donnez chacun aux rôles qui en ont besoin ou à l'unique écran sur lequel il vit, et l'ancien Board n'est que l'un d'eux.
 
 Il est dans HotLoop IoT, Edge et Gateway. L'Edge Relay n'a ni interface ni écrans Glass. L'IHM d'Edge est construite avec cette page et rien d'autre, ce qui explique que le reste soit comme il est.
+
+## IHM haute performance, conçue pour ISA-101
+
+Des écrans surchargés ralentissent les opérateurs. HotLoop Glass vous donne des écrans d'opérateur haute performance, conformes à ISA-101, qui restent calmes quand la ligne est chargée. [Parlez à un ingénieur](https://hotloop.io/talk-to-an-engineer/).
+
+## Une IHM ISA-101 que les opérateurs lisent d'un coup d'œil
+
+L'IHM ISA-101 est la manière de garder l'image propre. HotLoop Glass suit cette pratique pour que votre équipe voie l'état de la ligne, pas un mur de couleurs. [Essayez HotLoop gratuitement](/fr/iot/install/).
+
+## IHM web et logiciel d'IHM web dans le navigateur
+
+Arrêtez de construire un client différent pour chaque poste. HotLoop Glass est une IHM web et un logiciel d'IHM web que vous ouvrez dans un navigateur. [Essayez HotLoop gratuitement](/fr/iot/install/).
+
+## IHM mobile et IHM dans le navigateur, sur l'appareil que vous avez déjà
+
+L'IHM mobile et l'IHM dans le navigateur, c'est le même écran sur un téléphone, une tablette ou un panneau. HotLoop Glass est cet écran, et c'est un logiciel d'IHM adaptatif : une seule mise en page qui passe d'un PC de panneau à un téléphone. [Téléchargez HotLoop](/fr/iot/install/) et ouvrez Glass sur votre téléphone.
 
 ## Pourquoi il est construit ainsi
 

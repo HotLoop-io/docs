@@ -1,7 +1,7 @@
 ---
 reviewed: hotloop=4.24.4
-title: "HotLoop Edge overview"
-description: "HotLoop Edge is IoT plus the machine layer: an OPC UA server, Sparkplug B publishing, and store-and-forward that keeps the plant running with the uplink down."
+title: "Edge HMI: HotLoop Edge Overview"
+description: "Edge HMI with HotLoop Glass at the machine: IoT plus an OPC UA server, Sparkplug B publishing, and store-and-forward that rides out the uplink."
 sidebar:
   label: "Overview"
 ---
@@ -13,6 +13,10 @@ The image is `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}` built for amd64, arm6
 Edge is a box bolted next to a line. It reads the machine, runs the rules on the machine, keeps working when the WAN goes down, and tells the rest of the plant what it saw. It runs on the same write gate as everything else.
 
 It has everything [IoT](/iot/overview/) has, and two things on top.
+
+## Edge HMI, right at the machine
+
+You need a screen next to the machine. HotLoop Glass is edge HMI in a browser, on any low-cost box next to a machine. It is panel PC HMI software with an HMI kiosk mode: bind a screen to a physical display and panel mode opens it full bleed. Run it beside Ignition Edge, or choose it as an Ignition Edge alternative on the sites that need no license. [Try HotLoop free](/edge/install/).
 
 ## What Edge adds
 

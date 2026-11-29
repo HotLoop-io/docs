@@ -1,6 +1,6 @@
 ---
-title: "HotLoop Glass: màn hình theo vai trò"
-description: "Màn hình Glass là các trang thẻ dựng theo vai trò hoặc theo màn hình: đồng hồ đo, xu hướng, danh sách và nút, bố cục như nhau trên PC bảng, laptop, điện thoại."
+title: "HMI hiệu năng cao và HMI web"
+description: "Phần mềm HMI hiệu năng cao và HMI web trong trình duyệt. HotLoop Glass chạy trên bảng điều khiển, trên tường và trên điện thoại. Miễn phí, không khóa giấy phép."
 sidebar:
   label: "Glass"
 ---
@@ -8,6 +8,22 @@ sidebar:
 HotLoop Glass là nơi các màn hình của nhà máy nằm, và một màn hình Glass là một trang thẻ do ai đó dựng nên. Đồng hồ đo, xu hướng, danh sách thực thể, một nút khởi động máy bơm, một sơ đồ mặt bằng với nhiệt độ đặt đúng chỗ các khu vực. Nhà máy cần bao nhiêu thì dựng bấy nhiêu, giao mỗi bảng cho các vai trò cần nó hoặc cho đúng một màn hình nơi nó nằm, và Board cũ chỉ là một trong số đó.
 
 Có trong HotLoop IoT, Edge và Gateway. Edge Relay không có giao diện và không có màn hình Glass. Edge HMI được dựng hoàn toàn từ trang này, và đó là lý do phần còn lại có hình dạng như bây giờ.
+
+## HMI hiệu năng cao, xây dựng cho ISA-101
+
+Màn hình rối làm người vận hành chậm lại. HotLoop Glass mang đến màn hình vận hành hiệu năng cao theo ISA-101, vẫn bình tĩnh khi dây chuyền bận rộn. [Trao đổi với một kỹ sư](https://hotloop.io/talk-to-an-engineer/).
+
+## HMI ISA-101 mà người vận hành đọc được trong một cái nhìn
+
+HMI ISA-101 là cách giữ cho bức tranh gọn gàng. HotLoop Glass theo cách làm đó để đội của bạn thấy trạng thái dây chuyền, không phải một bức tường màu sắc. [Dùng thử HotLoop miễn phí](/vi/iot/install/).
+
+## HMI web và phần mềm HMI nền web trong trình duyệt
+
+Đừng xây một client riêng cho từng trạm nữa. HotLoop Glass là HMI web và phần mềm HMI nền web mà bạn mở trong trình duyệt. [Dùng thử HotLoop miễn phí](/vi/iot/install/).
+
+## HMI di động và HMI trên trình duyệt ngay trên thiết bị bạn đang có
+
+HMI di động và HMI trên trình duyệt nghĩa là cùng một màn hình trên điện thoại, máy tính bảng hay bảng điều khiển. HotLoop Glass là màn hình đó, và là phần mềm HMI đáp ứng: một bố cục co giãn từ PC bảng điều khiển đến điện thoại. [Tải HotLoop](/vi/iot/install/) và mở Glass trên điện thoại của bạn.
 
 ## Vì sao được dựng như vậy
 

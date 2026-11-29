@@ -1,11 +1,19 @@
 ---
-title: "Εγγενή προγράμματα οδήγησης"
-description: "Δεκαοκτώ εγγενείς οδηγοί σε ένα πρόγραμμα: OPC UA, Modbus, MQTT και Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP και άλλα."
+title: "Εγγενείς drivers για πύλη PLC"
+description: "Μια πύλη PLC με δεκαοχτώ εγγενείς drivers: πύλη OPC UA, πύλη Modbus TCP, MQTT Sparkplug B, πύλη EtherNet/IP, S7comm, MTConnect και HTTP."
 ---
 
 Αυτό το έγγραφο λέει ακριβώς τι μιλάει η πύλη, μέχρι πού έχει επαληθευτεί κάθε driver και τι να κάνετε για όλα τα υπόλοιπα. Είναι το πρώτο που πρέπει να διαβάσετε και αυτό στο οποίο πρέπει να βασιστείτε όταν κάτι διαφωνεί μαζί του.
 
 Η λίστα των εγγενών πρωτοκόλλων προκύπτει από τους drivers που είναι μεταγλωττισμένοι μέσα στο εκτελέσιμο: το `/api/protocols`, η οθόνη Πρωτόκολλα και το εργαλείο MCP `describe_protocol` διαβάζουν όλα το ίδιο μητρώο. Ο κατάλογος δεν μπορεί να διαφημίσει πρωτόκολλο που δεν έχει το εκτελέσιμο.
+
+## Λογισμικό πύλης EtherNet/IP για το εργοστάσιο
+
+Φέρτε τα tags EtherNet/IP στον ίδιο χώρο ονομάτων με το Modbus, το OPC UA και το MQTT. [Δοκιμάστε το HotLoop δωρεάν](/el/iot/install/).
+
+## Είναι το HotLoop πύλη PLC για κάτι περισσότερο από Modbus;
+
+Ναι. Το HotLoop περιλαμβάνει δεκαοχτώ εγγενείς drivers, μεταξύ άλλων OPC UA, Modbus TCP και RTU, MQTT και Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP και SNMP. Κάθε driver δείχνει με τι δοκιμάστηκε. Ως πύλη PLC είναι πύλη Modbus TCP, πύλη OPC UA, πύλη MQTT Sparkplug B και πύλη Siemens S7 σε ένα πρόγραμμα.
 
 ## Εγγενή προγράμματα οδήγησης
 

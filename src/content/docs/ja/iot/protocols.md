@@ -1,11 +1,19 @@
 ---
-title: "ネイティブドライバー"
-description: "1 つのプログラムに 18 種のネイティブドライバー: OPC UA、Modbus、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP など。"
+title: "PLC ゲートウェイのネイティブドライバー"
+description: "ネイティブドライバー 18 種の PLC ゲートウェイ。OPC UA、Modbus TCP、MQTT Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP に対応。"
 ---
 
 このドキュメントは、ゲートウェイが何を話せるのか、各ドライバーをどこまで検証したのか、それ以外のものにはどう対処するのかを正確に説明します。最初に読むべきドキュメントであり、他の記述と食い違うときに信頼すべきものです。
 
 ネイティブプロトコルの一覧は、バイナリにコンパイルされたドライバーから導かれます。`/api/protocols`、プロトコル画面、MCP の `describe_protocol` ツールはすべて同じレジストリを読むため、カタログがバイナリにないプロトコルを載せることはありません。
+
+## 現場向けの EtherNet/IP ゲートウェイソフトウェア
+
+EtherNet/IP のタグを、Modbus、OPC UA、MQTT と同じ名前空間に取り込みます。[HotLoop を無料でお試しください](/ja/iot/install/)。
+
+## HotLoop は Modbus 以外にも使える PLC ゲートウェイですか
+
+はい。HotLoop には、OPC UA、Modbus TCP と RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP、SNMP を含むネイティブドライバー 18 種が入っています。各ドライバーには、何に対して試験したかが記載されています。PLC ゲートウェイとして、Modbus TCP ゲートウェイ、OPC UA ゲートウェイ、MQTT Sparkplug B ゲートウェイ、Siemens S7 ゲートウェイを 1 つのプログラムにまとめています。
 
 ## ネイティブドライバー
 

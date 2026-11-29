@@ -1,11 +1,19 @@
 ---
-title: "Controladores nativos"
-description: "Dieciocho controladores nativos en un solo programa: OPC UA, Modbus, MQTT y Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP y más."
+title: "Drivers nativos para un gateway de PLC"
+description: "Un gateway de PLC con dieciocho drivers nativos: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect y HTTP."
 ---
 
 Este documento dice con exactitud qué habla el gateway, hasta dónde se ha verificado cada controlador y qué hacer con todo lo demás. Es lo primero que hay que leer y aquello en lo que hay que confiar cuando algo no coincide con él.
 
 La lista de protocolos nativos se deriva de los controladores compilados en el binario: `/api/protocols`, la pantalla Protocolos y la herramienta MCP `describe_protocol` leen el mismo registro. El catálogo no puede anunciar un protocolo que el binario no tiene.
+
+## Software de gateway EtherNet/IP para la planta
+
+Lleve las tags de EtherNet/IP al mismo espacio de nombres que Modbus, OPC UA y MQTT. [Pruebe HotLoop gratis](/es/iot/install/).
+
+## ¿Es HotLoop un gateway de PLC para algo más que Modbus?
+
+Sí. HotLoop incluye dieciocho drivers nativos, entre ellos OPC UA, Modbus TCP y RTU, MQTT y Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP y SNMP. Cada driver indica contra qué se probó. Como gateway de PLC es un gateway Modbus TCP, un gateway OPC UA, un gateway MQTT Sparkplug B y un gateway Siemens S7 en un solo programa.
 
 ## Controladores nativos
 
