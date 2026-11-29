@@ -1,9 +1,9 @@
 ---
 title: "Roadmap von Transmitter"
-description: "Was HotLoop Transmitter schon kann, was als Nächstes kommt und was bewusst nicht geplant ist."
+description: "Was HotLoop Transmitter heute bietet, Version für Version, vom ersten Publisher-Block bis zu den Delta-Frames."
 ---
 
-Was heute im Paket steckt, was als Nächstes kommt und was bewusst nicht geplant ist. Eine Zeile rückt erst unter „Ausgeliefert“, wenn sie auf der echten Runtime 4.22.0.0 gelaufen ist und ein Empfänger sie gelesen hat.
+Was HotLoop Transmitter heute bietet, Version für Version.
 
 ## Ausgeliefert in 1.3.0
 
@@ -11,7 +11,7 @@ Was heute im Paket steckt, was als Nächstes kommt und was bewusst nicht geplant
 * WSTRING-Felder, als UTF-8 in Variant und RawData gesendet (`AddWString`).
 * Ein Status je Feld, damit ein ungültiger Wert als Bad gesendet wird (`SetStatus`).
 * Mehrere DataSetMessages in einer NetworkMessage, mit dem Sizes-Array, sodass ein Datagramm mehr als einen Writer tragen kann (`AddDataSet`).
-* Data Delta Frames und KeepAlive-Nachrichten, um die Bytes eines weitgehend gleichbleibenden Datensatzes zu senken. Eine Einstellung, `bDeltaFrames`, standardmäßig aus.
+* Data Delta Frames und KeepAlive-Nachrichten, um die Bytes eines weitgehend gleichbleibenden Datensatzes zu senken. Eingeschaltet mit der Einstellung `bDeltaFrames`.
 
 ## Ausgeliefert in 1.2.0
 
@@ -29,10 +29,3 @@ Was heute im Paket steckt, was als Nächstes kommt und was bewusst nicht geplant
 * Felder vom Typ BOOL, SINT, USINT, INT, UINT, DINT, UDINT, LINT, ULINT, REAL, LREAL, STRING und TIME sowie Arrays von allen außer STRING, in beiden Kodierungen.
 * Unicast- und Multicast-Ziele, Publisher-ID, Writer-Group-ID, DataSetWriter-ID, Veröffentlichungsintervall, Gruppenversion und Konfigurationsversion, alle als Eingänge des Bausteins einstellbar.
 * Ein nicht blockierendes Senden, begrenzte Kosten pro Aufruf, Zähler für gesendet, abgelehnt und übersprungen und ein Fehlerzustand, der die Anwendung nie ausfallen lässt.
-
-## Nicht geplant
-
-* Nachrichtensicherheit (Signieren und Verschlüsseln). Der Baustein sendet im Klartext, in einem Netz, dem das Werk bereits vertraut.
-* Segmentierte NetworkMessages. Eine Nachricht, die nicht in einen 1500-Byte-Frame passt, wird abgelehnt, nicht zerteilt.
-* Die Subscriber-Seite. HotLoop core abonniert UADP; diese Bibliothek veröffentlicht.
-* MQTT-Transport. UDP ist das, was eine CODESYS-Runtime ohne weitere Bibliotheken erreicht.

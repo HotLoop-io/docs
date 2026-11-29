@@ -1,9 +1,9 @@
 ---
 title: "Transmitter 로드맵"
-description: "HotLoop Transmitter가 이미 만든 것, 다음에 올 것, 그리고 의도적으로 계획하지 않은 것."
+description: "HotLoop Transmitter가 오늘 제공하는 것을 버전별로, 첫 퍼블리셔 블록부터 델타 프레임까지."
 ---
 
-오늘 패키지에 들어 있는 것, 다음에 올 것, 의도적으로 계획하지 않은 것입니다. 한 항목은 실제 4.22.0.0 런타임에서 실행되고 수신기가 읽어 본 뒤에야 "출시됨"으로 옮겨집니다.
+HotLoop Transmitter가 오늘 제공하는 것을 버전별로 정리했습니다.
 
 ## 1.3.0에서 출시
 
@@ -11,7 +11,7 @@ description: "HotLoop Transmitter가 이미 만든 것, 다음에 올 것, 그�
 * Variant와 RawData에서 UTF-8로 전송되는 WSTRING 필드(`AddWString`).
 * 필드별 상태. Bad 값이 Bad로 전송됩니다(`SetStatus`).
 * Sizes 배열을 사용해 하나의 NetworkMessage에 여러 DataSetMessage를 담아, 데이터그램 하나가 둘 이상의 writer를 실을 수 있습니다(`AddDataSet`).
-* 거의 변하지 않는 데이터셋의 바이트를 줄이는 Data Delta Frame과 KeepAlive 메시지. 설정(`bDeltaFrames`)이며 기본값은 꺼짐입니다.
+* 거의 변하지 않는 데이터셋의 바이트를 줄이는 Data Delta Frame과 KeepAlive 메시지. 설정 `bDeltaFrames`로 켭니다.
 
 ## 1.2.0에서 출시
 
@@ -29,10 +29,3 @@ description: "HotLoop Transmitter가 이미 만든 것, 다음에 올 것, 그�
 * BOOL, SINT, USINT, INT, UINT, DINT, UDINT, LINT, ULINT, REAL, LREAL, STRING, TIME 필드와 STRING을 뺀 모든 타입의 배열, 두 인코딩 모두.
 * 유니캐스트와 멀티캐스트 대상, publisher id, writer group id, dataset writer id, 발행 주기, 그룹 버전, 구성 버전. 모두 블록의 입력으로 설정합니다.
 * 논블로킹 전송, 호출당 제한된 비용, 전송, 거부, 건너뜀 카운터, 그리고 애플리케이션을 폴트시키지 않는 오류 상태.
-
-## 계획 없음
-
-* 메시지 보안(서명과 암호화). 이 블록은 공장이 이미 신뢰하는 네트워크에서 평문으로 보냅니다.
-* 분할된 NetworkMessage. 1500바이트 프레임 하나에 들어가지 않는 메시지는 나누지 않고 거부합니다.
-* 구독자 쪽. HotLoop core가 UADP를 구독하고, 이 라이브러리는 발행합니다.
-* MQTT 전송. UDP는 CODESYS 런타임이 다른 라이브러리 없이 닿는 방식입니다.

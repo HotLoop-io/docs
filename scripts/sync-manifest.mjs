@@ -120,7 +120,7 @@ export const PAGES = [
   { product: 'shared', group: 'Install', slug: 'install/quadlet', repo: 'hotloop', file: 'deploy/quadlet/README.md', stopAt: 'Updates', title: 'Podman Quadlet', description: 'Run HotLoop as real systemd services on a Pi or small industrial PC with Podman Quadlet, with no Docker, no Compose and no cluster.' },
   { product: 'shared', group: 'Install', slug: 'install/auto-update', repo: 'hotloop', file: 'deploy/quadlet/README.md', sections: ['Updates'], title: 'Safe updates', description: 'Every box follows the stable tag and Podman moves it. What an update does, what a rollback cannot undo, and how to hold updates until you say.' },
   { product: 'shared', group: 'Lineup', slug: 'products', repo: 'hotloop', file: 'docs/PRODUCTS.md', title: 'HotLoop products: eight on five release lines', description: 'Eight products on five release lines, what each core product has, which database each runs, how to install them and how to move a site up.' },
-  { product: 'shared', group: 'Lineup', slug: 'roadmap', repo: 'hotloop', file: 'docs/ROADMAP.md', title: 'HotLoop roadmap', description: "What HotLoop is, what is left to build and what is broken, in the order it gets done, for HotLoop core. Flow and Cascade link their own." },
+  { product: 'shared', group: 'Lineup', slug: 'roadmap', repo: 'hotloop', file: 'docs/ROADMAP.md', title: 'HotLoop roadmap', description: "What HotLoop core ships today and what it does next: drivers, Glass screens, Edge, Fleet management, and OPC UA PubSub." },
 
   // ---- HotLoop Flow ----
   { product: 'flow', group: 'Start here', slug: 'flow/overview', repo: 'flow', file: 'README.md', intro: true, sections: ['The numbers'], title: 'HotLoop Flow', description: 'A visual flow engine for the plant floor in one Go binary, with a ceiling on every queue, reviewable deploys and your existing Node-RED flows loaded unchanged.' },
@@ -153,7 +153,7 @@ export const PAGES = [
   { product: 'flow', group: 'Project', slug: 'flow/where-it-stands', repo: 'flow', file: 'README.md', sections: ['Where it stands'], title: 'Where Flow stands', description: 'What Flow has been proven against on real equipment, and where it came from before it was HotLoop Flow.' },
   { product: 'flow', group: 'Project', slug: 'flow/benchmarks', repo: 'flow', file: 'docs/bench/README.md', title: 'Benchmarks', description: 'Flow\'s measured start time, memory, throughput and latency on a desktop and a Raspberry Pi 5, what the numbers are not, and how to run the same test yourself.' },
   { product: 'flow', group: 'Project', slug: 'flow/building', repo: 'flow', file: 'README.md', sections: ['Building'], title: 'Building Flow', description: 'Build the Flow binary from source: one static binary with the editor inside it, no C library underneath.' },
-  { product: 'flow', group: 'Project', slug: 'flow/roadmap', repo: 'flow', file: 'docs/ROADMAP.md', title: 'Flow roadmap', description: 'The phases of Flow, what is done and what is next, including the editor rewrite in Astro.' },
+  { product: 'flow', group: 'Project', slug: 'flow/roadmap', repo: 'flow', file: 'docs/ROADMAP.md', title: 'Flow roadmap', description: "What Flow ships today, from history and rollback to warm standby and FlowLab, and what it does next." },
 
   // ---- HotLoop Cascade ----
   { product: 'cascade', group: 'Start here', slug: 'cascade/overview', repo: 'cascade', file: 'README.md', intro: true, sections: ["What it won't do"], title: 'HotLoop Cascade', description: 'Workflows that get the plant talking to everything else, checkpointed so a retry is a database row, in one static Go binary.' },
@@ -172,7 +172,7 @@ export const PAGES = [
   { product: 'cascade', group: 'Governance', slug: 'cascade/governance', repo: 'cascade', file: 'docs/GOVERNANCE.md', title: 'Governing a Cascade instance', description: 'Variables, folders, annotated runs, redaction, insights, outside secrets and log streaming, for a plant with a growing pile of workflows.' },
   { product: 'cascade', group: 'Install', slug: 'cascade/quadlet', repo: 'cascade', file: 'deploy/quadlet/README.md', title: 'Cascade with Podman Quadlet', description: 'Run Cascade as systemd services with Podman Quadlet, on SQLite or with Postgres and a separate worker, with an update window you control.' },
   { product: 'cascade', group: 'Install', slug: 'cascade/building', repo: 'cascade', file: 'README.md', sections: ['Building'], title: 'Building Cascade', description: 'Build the Cascade binary and image, and choose the database Cascade runs on.' },
-  { product: 'cascade', group: 'Project', slug: 'cascade/roadmap', repo: 'cascade', file: 'docs/ROADMAP.md', title: 'Cascade roadmap', description: 'What Cascade has built, what each release shipped, and what is not built and not scheduled.' },
+  { product: 'cascade', group: 'Project', slug: 'cascade/roadmap', repo: 'cascade', file: 'docs/ROADMAP.md', title: 'Cascade roadmap', description: "What Cascade ships today, from identity and approvals to Git and AI steps, and what it does next." },
 ];
 
 // Release notes are every file in docs/releases, found on the ref, not listed here.
@@ -236,11 +236,6 @@ Object.assign(SLUG_RULES, {
   'releases/flow-2-3-0': [
     [ws('v6 (Apache-2.0)'), 'v6 (permissively licensed)'],
   ],
-  roadmap: [
-    // The roadmap is the core's. Say so, and say where the other two lines keep theirs. Links are HTML because the link pass runs after the rules and would drop a site path.
-    [ws('HotLoop core ships as four products out of one codebase. See [Products](#products).'),
-      'HotLoop is eight products for the plant floor: four that grow with a site (IoT, Edge, Gateway, and Edge Relay), plus Flow for wiring, Cascade for workflows, HotLoop for CODESYS for the PLC\'s own screen, and Transmitter for putting a PLC\'s values on the wire. This roadmap is for HotLoop core, the four products that come out of one codebase. See [Products](#products). Flow, Cascade, HotLoop for CODESYS, and Transmitter keep their own, in <a href="/flow/roadmap/">the Flow roadmap</a>, <a href="/cascade/roadmap/">the Cascade roadmap</a>, <a href="/codesys/roadmap/">the HotLoop for CODESYS roadmap</a>, and <a href="/transmitter/roadmap/">the Transmitter roadmap</a>.'],
-  ],
   'products': [
     [ws('HotLoop core is four products, one codebase, one tag. Every core release ships all four in lockstep,'),
       'HotLoop is eight products for the plant floor: four that grow with a site (IoT, Edge, Gateway, and Edge Relay), plus Flow for wiring, Cascade for workflows, HotLoop for CODESYS for the PLC\'s own screen, and Transmitter for putting a PLC\'s values on the wire.\n\nThey ship on five release lines. **HotLoop core** is IoT, Edge, Gateway, and Edge Relay: four products, one codebase, one tag. Every core release ships all four in lockstep,'],
@@ -260,11 +255,5 @@ Object.assign(SLUG_RULES, {
   ],
   'cascade/overview': [
     [ws("scoped API keys and HA workers ship to everyone. There is no license check anywhere in the code, so there's nothing to rug-pull later."), 'scoped API keys and HA workers are all in the one binary. There is no license check anywhere in the code.'],
-  ],
-  'cascade/roadmap': [
-    [ws('Everything here is free. No phase is a paid tier, and no license check exists anywhere in the code, so there is nothing to rug-pull later.'), 'No license check exists anywhere in the code.'],
-  ],
-  'flow/roadmap': [
-    [ws("Flow keeps its own license, which was Apache-2.0 when this was decided and is"), "Flow keeps its own license, which was a different one when this was decided and is"],
   ],
 });
