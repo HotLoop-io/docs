@@ -1,11 +1,17 @@
 ---
-title: "OPC UA to MQTT as Sparkplug B"
-description: "Read an OPC UA server by subscription and publish it to an MQTT broker as Sparkplug B with the HotLoop Edge Relay, then bring it back as OPC UA for your SCADA."
+title: "OPC UA Gateway to MQTT as Sparkplug B"
+description: "An OPC UA gateway for the plant: read an OPC UA server by subscription, publish it to MQTT as Sparkplug B, then serve it back as OPC UA."
 sidebar:
   label: "OPC UA to MQTT"
 ---
 
 A machine offers an OPC UA server. The rest of the plant wants the values on MQTT. HotLoop reads the server by subscription and republishes it as Sparkplug B, and it can serve the same values back out as OPC UA for a SCADA.
+
+Eighteen native drivers, OPC UA, Modbus and Sparkplug B in one namespace. Free to use, no license keys. [Try HotLoop free on your OPC UA server](/iot/install/).
+
+## OPC UA PubSub, next to your OPC UA gateway
+
+Keep PubSub in the same stream as the rest of the plant. [Try HotLoop free](/iot/install/).
 
 ## Point the Edge Relay at the server
 

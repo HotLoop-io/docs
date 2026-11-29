@@ -1,11 +1,19 @@
 ---
-title: "네이티브 드라이버"
-description: "하나의 프로그램에 담긴 네이티브 드라이버 18개: OPC UA, Modbus, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP 등."
+title: "PLC 게이트웨이용 네이티브 드라이버"
+description: "네이티브 드라이버 18종의 PLC 게이트웨이: OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP."
 ---
 
 이 문서는 게이트웨이가 정확히 어떤 프로토콜을 사용하는지, 각 드라이버를 어디까지 검증했는지, 그 밖의 프로토콜은 어떻게 해야 하는지를 설명합니다. 가장 먼저 읽을 문서이며, 다른 내용과 다를 때 이 문서를 기준으로 삼으십시오.
 
 네이티브 프로토콜 목록은 바이너리에 컴파일된 드라이버에서 만들어집니다. `/api/protocols`, 프로토콜 화면, MCP `describe_protocol` 도구가 모두 같은 레지스트리를 읽으므로, 카탈로그에는 바이너리에 없는 프로토콜이 나오지 않습니다.
+
+## 현장을 위한 EtherNet/IP 게이트웨이 소프트웨어
+
+EtherNet/IP 태그를 Modbus, OPC UA, MQTT와 같은 네임스페이스로 가져오세요. [HotLoop을 무료로 써 보세요](/ko/iot/install/).
+
+## HotLoop은 Modbus 이상을 다루는 PLC 게이트웨이인가요?
+
+네. HotLoop에는 OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP를 포함한 네이티브 드라이버 18종이 들어 있습니다. 드라이버마다 무엇으로 시험했는지 적혀 있습니다. PLC 게이트웨이로서 Modbus TCP 게이트웨이, OPC UA 게이트웨이, MQTT Sparkplug B 게이트웨이, Siemens S7 게이트웨이를 하나의 프로그램에 담았습니다.
 
 ## 네이티브 드라이버
 

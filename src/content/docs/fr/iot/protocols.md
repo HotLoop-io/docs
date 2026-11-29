@@ -1,11 +1,19 @@
 ---
-title: "Pilotes natifs"
-description: "Dix-huit pilotes natifs dans un seul programme : OPC UA, Modbus, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP et plus."
+title: "Pilotes natifs d'une passerelle PLC"
+description: "Une passerelle PLC avec dix-huit pilotes natifs : passerelle OPC UA, passerelle Modbus TCP, MQTT Sparkplug B, passerelle EtherNet/IP, S7comm, MTConnect et HTTP."
 ---
 
 Ce document dit exactement ce que parle la passerelle, jusqu'où chaque pilote a été vérifié et que faire pour tout le reste. C'est la première chose à lire, et celle à laquelle se fier quand quelque chose la contredit.
 
 La liste des protocoles natifs est dérivée des pilotes compilés dans le binaire : `/api/protocols`, l'écran Protocoles et l'outil MCP `describe_protocol` lisent tous le même registre. Le catalogue ne peut pas annoncer un protocole que le binaire n'a pas.
+
+## Logiciel de passerelle EtherNet/IP pour l'atelier
+
+Amenez les tags EtherNet/IP dans le même espace de noms que Modbus, OPC UA et MQTT. [Essayez HotLoop gratuitement](/fr/iot/install/).
+
+## HotLoop est-il une passerelle PLC pour plus que Modbus ?
+
+Oui. HotLoop fournit dix-huit pilotes natifs, dont OPC UA, Modbus TCP et RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP et SNMP. Chaque pilote indique ce contre quoi il a été testé. Comme passerelle PLC, c'est une passerelle Modbus TCP, une passerelle OPC UA, une passerelle MQTT Sparkplug B et une passerelle Siemens S7 dans un seul programme.
 
 ## Pilotes natifs
 

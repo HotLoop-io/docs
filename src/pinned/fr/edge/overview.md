@@ -1,6 +1,6 @@
 ---
-title: "Vue d'ensemble de HotLoop Edge"
-description: "HotLoop Edge, c'est IoT plus la couche machine : serveur OPC UA, Sparkplug B et stockage et retransmission pour garder l'usine en marche sans liaison."
+title: "IHM de périphérie : HotLoop Edge"
+description: "IHM de périphérie avec HotLoop Glass à la machine : IoT plus un serveur OPC UA, publication Sparkplug B et stockage et retransmission qui tiennent sans liaison."
 sidebar:
   label: "Vue d'ensemble"
 ---
@@ -12,6 +12,10 @@ L'image est `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, construite pour amd64
 Edge est un boîtier fixé à côté d'une ligne. Il lit la machine, exécute les règles sur la machine, continue de travailler quand le WAN tombe et dit au reste de l'usine ce qu'il a vu. Il passe par la même porte d'écriture que tout le reste.
 
 Il a tout ce qu'a [IoT](/fr/iot/overview/), et deux choses en plus.
+
+## IHM de périphérie, juste à la machine
+
+Vous avez besoin d'un écran à côté de la machine. HotLoop Glass est une IHM de périphérie dans un navigateur, sur n'importe quel boîtier économique à côté de la machine. C'est un logiciel d'IHM pour PC de panneau avec mode kiosque : associez un écran à un affichage physique et le mode panneau l'ouvre en plein écran. Utilisez-le à côté d'Ignition Edge, ou choisissez-le comme alternative à Ignition Edge sur les sites qui n'ont pas besoin de licence. [Essayez HotLoop gratuitement](/fr/edge/install/).
 
 ## Ce qu'Edge ajoute
 

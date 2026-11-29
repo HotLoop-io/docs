@@ -1,11 +1,19 @@
 ---
-title: "नेटिव ड्राइवर"
-description: "एक प्रोग्राम में अठारह नेटिव ड्राइवर: OPC UA, Modbus, MQTT और Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP और अन्य।"
+title: "PLC गेटवे के लिए नेटिव ड्राइवर"
+description: "अठारह नेटिव ड्राइवर वाला PLC गेटवे: OPC UA गेटवे, Modbus TCP गेटवे, MQTT Sparkplug B, EtherNet/IP गेटवे, S7comm, MTConnect और HTTP।"
 ---
 
 यह दस्तावेज़ ठीक-ठीक बताता है कि गेटवे कौन-से प्रोटोकॉल बोलता है, हर ड्राइवर को कितनी दूर तक सत्यापित किया गया है, और बाकी सबके लिए क्या करना है। इसे सबसे पहले पढ़ें, और कुछ भी इससे मेल न खाए तो इसी पर भरोसा करें।
 
 नेटिव प्रोटोकॉल की सूची बाइनरी में कंपाइल किए गए ड्राइवरों से बनती है। `/api/protocols`, प्रोटोकॉल स्क्रीन और MCP का `describe_protocol` टूल, तीनों एक ही रजिस्ट्री पढ़ते हैं, इसलिए कैटलॉग ऐसा कोई प्रोटोकॉल नहीं दिखा सकता जो बाइनरी में न हो।
+
+## प्लांट फ़्लोर के लिए EtherNet/IP गेटवे सॉफ़्टवेयर
+
+EtherNet/IP टैग को Modbus, OPC UA और MQTT वाले उसी नेमस्पेस में लाएँ। [HotLoop को मुफ़्त में आज़माएँ](/hi/iot/install/)।
+
+## क्या HotLoop Modbus से आगे का PLC गेटवे है?
+
+हाँ। HotLoop अठारह नेटिव ड्राइवर के साथ आता है, जिनमें OPC UA, Modbus TCP और RTU, MQTT और Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP और SNMP शामिल हैं। हर ड्राइवर बताता है कि उसे किसके विरुद्ध परखा गया। PLC गेटवे के रूप में यह एक ही प्रोग्राम में Modbus TCP गेटवे, OPC UA गेटवे, MQTT Sparkplug B गेटवे और Siemens S7 गेटवे है।
 
 ## नेटिव ड्राइवर
 

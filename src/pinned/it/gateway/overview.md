@@ -1,6 +1,6 @@
 ---
-title: "Panoramica di HotLoop Gateway"
-description: "Un gateway industriale: diciotto driver nativi, uno storico che conserva la qualità, allarmi ISA-18.2, MCP per gli agenti e un solo punto di scrittura."
+title: "Gateway PLC, historian PLC e historian MQTT"
+description: "Historian PLC e historian MQTT in un solo box, con gestione allarmi ISA-18.2 e un gateway PLC. Diciotto driver nativi. Uso gratuito."
 sidebar:
   label: "Panoramica"
 ---
@@ -14,6 +14,14 @@ HotLoop Gateway legge il tuo stabilimento. Interroga PLC e server nel loro proto
 Può anche comandare quelle apparecchiature, quindi ogni valore diretto a un dispositivo passa da [un solo punto di scrittura](/it/gateway/write-gate/). Le scritture sono disattivate alla consegna, ogni tag è di sola lettura finché qualcuno non lo arma, un valore fuori intervallo viene rifiutato invece di essere limitato, e ogni tentativo viene registrato prima di toccare il cavo, rifiuti compresi.
 
 È scritto in Go, da zero: un solo binario statico su una base distroless, senza sidecar né interprete, eseguito da un utente non root con tutte le capability rimosse su un filesystem root di sola lettura.
+
+## Historian PLC e software historian industriale, accanto alla macchina
+
+Lo storico va accanto al PLC. Il software historian industriale dentro Gateway memorizza ogni lettura. Nessuna chiave di licenza, nessun server a parte. È software historian PLC che mantiene la qualità di ogni valore. [Provi HotLoop gratis](/it/iot/install/).
+
+## Historian MQTT e gestione allarmi ISA-18.2 nello stesso box
+
+L'historian MQTT memorizza ogni topic. La gestione allarmi ISA-18.2 tiene ogni evento nel registro, così la gestione degli allarmi smette di vivere in un foglio di calcolo. Il software di gestione allarmi industriali che conserva il registro fa parte dello stesso box. [Scarichi HotLoop](/it/iot/install/) e inizi a registrare.
 
 ## Da dove iniziare
 

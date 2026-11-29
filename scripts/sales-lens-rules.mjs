@@ -164,6 +164,15 @@ export const PRE = {
     { sub: [ws('The method and the rest of the caveats are in docs/bench/.'), 'The [benchmarks page](/flow/benchmarks/) has the method and the caveats.'] },
   ],
   'iot/protocols': [
+    { sub: [ws('## Native drivers'), `## EtherNet/IP gateway software for the plant floor
+
+Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Try HotLoop free](/iot/install/).
+
+## Is HotLoop a PLC gateway for more than Modbus?
+
+Yes. HotLoop ships eighteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+
+## Native drivers`] },
     { sub: [ws('A bare string is rejected as an address. gopcua would happily read `Temperature` as `ns=0;s=Temperature`, which means a typo parses cleanly into a node that does not exist and the tag reads bad forever.'),
       'A bare string is rejected as an address. Read as `ns=0;s=Temperature`, a typo would parse cleanly into a node that does not exist and the tag would read bad forever.'] },
     { sub: [ws("Every OPC UA server has one, and on opc-plc it was hundreds of variables mixed in with the plant's own."), "Every OPC UA server has one, and it can be hundreds of variables mixed in with the plant's own."] },
@@ -472,6 +481,25 @@ const VOICE = {
   'iot/protocols': [
     { sub: [ws('would add nine more things to get subtly wrong'), 'would add eight more things to get subtly wrong'] },
     { sub: [ws('The previous version of this product had sixteen protocol files of which fifteen returned `"not implemented"`, while the catalog advertised all sixteen. A test now enforces'), 'A test enforces'] },
+  ],
+  'iot/dashboards': [
+    { sub: [ws('## Why it is built this way'), `## High performance HMI, built for ISA-101
+
+Cluttered screens slow operators down. HotLoop Glass gives you high-performance, ISA-101 operator screens that stay calm when the line is busy. [Talk to an engineer](https://hotloop.io/talk-to-an-engineer/).
+
+## ISA-101 HMI that operators can read at a glance
+
+ISA-101 HMI is how you keep the picture clean. HotLoop Glass follows that practice so your team sees the state of the line, not a wall of color. [Try HotLoop free](/iot/install/).
+
+## Web HMI and web-based HMI software in the browser
+
+Stop building a separate client for every station. HotLoop Glass is web HMI and web-based HMI software you open in a browser. [Try HotLoop free](/iot/install/).
+
+## Mobile HMI and browser-based HMI on the device you already have
+
+Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a panel. HotLoop Glass is that screen, and it is responsive HMI software: one layout folds from a panel PC down to a phone. [Download HotLoop](/iot/install/) and open Glass on your phone.
+
+## Why it is built this way`] },
   ],
   'iot/authentication': [
     { sub: [ws("HotLoop has its own logins, roles and tokens, since 4.4.0. Before that the EmberNet dashboard's reverse proxy and a NetworkPolicy were the whole perimeter, and the actor recorded against a write came from a header the proxy set, spoofable by anything else on the same segment that could reach the port. That is no longer the default. It is still available, deliberately,"),

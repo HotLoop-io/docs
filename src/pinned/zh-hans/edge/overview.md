@@ -1,6 +1,6 @@
 ---
-title: "HotLoop Edge 概览"
-description: "HotLoop Edge 是 IoT 加上机器层：OPC UA 服务器、Sparkplug B 发布，以及在上行链路中断时让工厂继续运行的存储转发。"
+title: "边缘 HMI：HotLoop Edge 概览"
+description: "在机器旁用 HotLoop Glass 做边缘 HMI：IoT 加 OPC UA 服务器、Sparkplug B 发布，以及断线也撑得住的存储转发。"
 sidebar:
   label: "概览"
 ---
@@ -12,6 +12,10 @@ sidebar:
 Edge 是装在产线旁边的一个盒子。它读取机器，在机器上运行规则，WAN 断开时继续工作，并把看到的情况告诉工厂的其余部分。它和其他一切一样走同一个写入关口。
 
 它拥有 [IoT](/zh-hans/iot/overview/) 的全部功能，外加两样东西。
+
+## 就在机器旁的边缘 HMI
+
+你需要在机器旁放一块屏幕。HotLoop Glass 是在浏览器里运行的边缘 HMI，可跑在机器旁任何低成本盒子上。它是带 kiosk 模式的面板 PC HMI 软件：把一个画面绑定到物理显示器，面板模式就会全屏打开它。可以与 Ignition Edge 并用，也可以在不需要许可证的现场把它当作 Ignition Edge 的替代方案。[免费试用 HotLoop](/zh-hans/edge/install/)。
 
 ## Edge 增加了什么
 

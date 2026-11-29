@@ -1,6 +1,6 @@
 ---
-title: "HotLoop Glass: skjermbilder per rolle"
-description: "Glass-skjermbilder er kortsider per rolle eller skjerm: målere, trender, entitetslister og knapper, med samme oppsett på panel-PC, bærbar og telefon."
+title: "Høytytende HMI og web-HMI"
+description: "Høytytende HMI og web-HMI-programvare i nettleseren. HotLoop Glass kjører på et panel, på en vegg og på en telefon. Gratis, uten lisensnøkler."
 sidebar:
   label: "Glass"
 ---
@@ -8,6 +8,22 @@ sidebar:
 HotLoop Glass er der anleggets skjermbilder bor, og et Glass-skjermbilde er en side med kort som noen har bygd. Målere, trender, lister over entiteter, en knapp som starter pumpa, en planløsning med temperaturene plassert der sonene er. Bygg så mange anlegget trenger, gi hvert til rollene som trenger det eller til den ene skjermen det bor på, og den gamle Board er bare ett av dem.
 
 Det finnes i HotLoop IoT, Edge og Gateway. Edge Relay har ikke noe brukergrensesnitt og ingen Glass-skjermbilder. Edge-HMI-en er bygd av denne siden og ingenting annet, og det er grunnen til at resten er slik det er.
+
+## Høytytende HMI, bygget for ISA-101
+
+Rotete skjermbilder bremser operatørene. HotLoop Glass gir deg høytytende operatørbilder etter ISA-101 som holder seg rolige når linjen er travel. [Snakk med en ingeniør](https://hotloop.io/talk-to-an-engineer/).
+
+## ISA-101 HMI som operatørene leser med et blikk
+
+ISA-101 HMI er måten du holder bildet rent på. HotLoop Glass følger den praksisen, så teamet ditt ser tilstanden på linjen og ikke en vegg av farger. [Prøv HotLoop gratis](/nb/iot/install/).
+
+## Web-HMI og nettbasert HMI-programvare i nettleseren
+
+Slutt å bygge en egen klient for hver stasjon. HotLoop Glass er web-HMI og nettbasert HMI-programvare du åpner i en nettleser. [Prøv HotLoop gratis](/nb/iot/install/).
+
+## Mobil HMI og nettleserbasert HMI på enheten du allerede har
+
+Mobil HMI og nettleserbasert HMI betyr samme skjermbilde på en telefon, et nettbrett eller et panel. HotLoop Glass er det skjermbildet, og det er responsiv HMI-programvare: én layout som tilpasser seg fra panel-PC til telefon. [Last ned HotLoop](/nb/iot/install/) og åpne Glass på telefonen din.
 
 ## Hvorfor det er bygd slik
 

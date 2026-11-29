@@ -1,6 +1,6 @@
 ---
-title: "HotLoop Glass：按角色的画面"
-description: "Glass 画面是按角色或按画面搭建的卡片页面：仪表、趋势、实体列表和按钮，在面板 PC、笔记本电脑和手机上布局一致。"
+title: "高性能 HMI 与 Web HMI"
+description: "在浏览器里使用的高性能 HMI 与 Web HMI 软件。HotLoop Glass 可在面板、墙屏和手机上运行。免费，无需许可证密钥。"
 sidebar:
   label: "Glass"
 ---
@@ -8,6 +8,22 @@ sidebar:
 HotLoop Glass 是工厂画面所在之处，Glass 画面是某个人搭建的一页卡片。可以放仪表盘、趋势、实体列表、启动水泵的按钮，还有把各区温度摆在对应位置的平面图。工厂需要多少就建多少，把每一个交给需要它的角色，或交给它所在的那块屏幕，原来的 Board 只是其中之一。
 
 HotLoop IoT、Edge 和 Gateway 中都有。Edge Relay 没有界面，也就没有 Glass 画面。Edge HMI 完全由这一页搭成，其余部分之所以是现在这个样子，原因就在这里。
+
+## 为 ISA-101 而建的高性能 HMI
+
+杂乱的画面会拖慢操作员。HotLoop Glass 为你提供符合 ISA-101 的高性能操作画面，产线再忙也保持清爽。[与工程师聊聊](https://hotloop.io/talk-to-an-engineer/)。
+
+## 操作员一眼就能读懂的 ISA-101 HMI
+
+ISA-101 HMI 是保持画面干净的方法。HotLoop Glass 遵循这套做法，让团队看到产线的状态，而不是一面色彩墙。[免费试用 HotLoop](/zh-hans/iot/install/)。
+
+## 浏览器里的 Web HMI 与基于 Web 的 HMI 软件
+
+别再为每个工位单独做一个客户端。HotLoop Glass 是在浏览器中打开的 Web HMI，也是基于 Web 的 HMI 软件。[免费试用 HotLoop](/zh-hans/iot/install/)。
+
+## 用现成设备就能用的移动 HMI 与浏览器 HMI
+
+移动 HMI 与浏览器 HMI，意味着同一个画面出现在手机、平板或面板上。HotLoop Glass 就是这个画面，也是自适应的 HMI 软件：同一套布局从面板 PC 一直适配到手机。[下载 HotLoop](/zh-hans/iot/install/)，在手机上打开 Glass。
 
 ## 为什么这样设计
 

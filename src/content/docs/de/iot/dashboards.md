@@ -1,6 +1,6 @@
 ---
-title: "HotLoop Glass: Seiten nach Rolle"
-description: "Glass-Bildschirmseiten sind Kartenseiten pro Rolle oder Bildschirm: Anzeigen, Trends, Listen und Schaltflächen, gleich auf Panel-PC, Laptop und Telefon."
+title: "Hochleistungs-HMI und Web-HMI"
+description: "Hochleistungs-HMI und Web-HMI-Software im Browser. HotLoop Glass läuft auf einem Panel, an der Wand und auf dem Telefon. Kostenlos, ohne Lizenzschlüssel."
 sidebar:
   label: "Glass"
 ---
@@ -8,6 +8,22 @@ sidebar:
 HotLoop Glass ist der Ort, an dem die Bildschirme der Anlage leben, und eine Glass-Bildschirmseite ist eine Seite aus Karten, die jemand gebaut hat. Anzeigen, Trends, Listen von Entitäten, eine Taste, die die Pumpe startet, ein Hallenplan, auf dem die Temperaturen dort sitzen, wo die Zonen sind. Bauen Sie so viele, wie das Werk braucht, geben Sie jedes den Rollen, die es brauchen, oder dem einen Bildschirm, auf dem es lebt, und das alte Board ist nur eines davon.
 
 Es ist in HotLoop IoT, Edge und Gateway. Das Edge Relay hat keine Oberfläche und keine Glass-Bildschirmseiten. Die Edge-HMI ist aus dieser Seite gebaut und aus nichts sonst, und das ist der Grund, warum der Rest so ist, wie er ist.
+
+## Hochleistungs-HMI, gebaut für ISA-101
+
+Überladene Bildschirme bremsen die Bediener. HotLoop Glass liefert Hochleistungs-Bedienbilder nach ISA-101, die ruhig bleiben, wenn die Linie ausgelastet ist. [Sprechen Sie mit einem Ingenieur](https://hotloop.io/talk-to-an-engineer/).
+
+## ISA-101-HMI, das Bediener auf einen Blick lesen
+
+ISA-101-HMI hält das Bild sauber. HotLoop Glass folgt dieser Praxis, damit Ihr Team den Zustand der Linie sieht und keine Wand aus Farben. [HotLoop kostenlos testen](/de/iot/install/).
+
+## Web-HMI und webbasierte HMI-Software im Browser
+
+Bauen Sie nicht mehr für jede Station einen eigenen Client. HotLoop Glass ist Web-HMI und webbasierte HMI-Software, die Sie im Browser öffnen. [HotLoop kostenlos testen](/de/iot/install/).
+
+## Mobile HMI und browserbasierte HMI auf dem Gerät, das Sie schon haben
+
+Mobile HMI und browserbasierte HMI bedeuten dasselbe Bild auf dem Telefon, dem Tablet oder dem Panel. HotLoop Glass ist dieses Bild und responsive HMI-Software: ein Layout, das sich vom Panel-PC bis zum Telefon anpasst. [HotLoop herunterladen](/de/iot/install/) und Glass auf dem Telefon öffnen.
 
 ## Warum es so gebaut ist
 

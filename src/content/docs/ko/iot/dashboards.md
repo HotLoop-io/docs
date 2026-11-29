@@ -1,6 +1,6 @@
 ---
-title: "HotLoop Glass: 역할별 화면"
-description: "Glass 화면은 역할별 또는 화면별로 만드는 카드 페이지로, 게이지, 추이, 엔티티 목록, 버튼을 패널 PC, 노트북, 휴대폰에서 같은 배치로 보여 줍니다."
+title: "고성능 HMI와 웹 HMI"
+description: "브라우저에서 쓰는 고성능 HMI와 웹 HMI 소프트웨어. HotLoop Glass는 패널, 벽면, 휴대폰에서 실행됩니다. 무료이며 라이선스 키가 없습니다."
 sidebar:
   label: "Glass"
 ---
@@ -8,6 +8,22 @@ sidebar:
 HotLoop Glass는 공장의 화면이 있는 곳이고, Glass 화면은 누군가 만든 카드 페이지입니다. 게이지, 트렌드, 엔티티 목록, 펌프를 기동하는 버튼, 각 구역의 온도를 그 구역 위치에 놓은 평면도가 들어갑니다. 공장에 필요한 만큼 만들고, 각 Glass 화면을 그것이 필요한 역할이나 그것이 놓이는 화면 하나에 지정하면 됩니다. 예전의 Board는 그중 하나일 뿐입니다.
 
 HotLoop IoT, Edge, Gateway에 있습니다. Edge Relay에는 UI가 없으므로 Glass 화면도 없습니다. Edge HMI는 이 페이지만으로 만들어지며, 나머지가 지금과 같은 모양인 이유도 거기에 있습니다.
+
+## ISA-101에 맞춰 만든 고성능 HMI
+
+복잡한 화면은 운전원을 느리게 합니다. HotLoop Glass는 라인이 바쁠 때도 차분하게 유지되는 고성능 ISA-101 운전 화면을 제공합니다. [엔지니어와 상담하세요](https://hotloop.io/talk-to-an-engineer/).
+
+## 운전원이 한눈에 읽는 ISA-101 HMI
+
+ISA-101 HMI는 화면을 깔끔하게 유지하는 방법입니다. HotLoop Glass는 이 방식을 따라, 팀이 색의 벽이 아니라 라인의 상태를 보게 합니다. [HotLoop을 무료로 써 보세요](/ko/iot/install/).
+
+## 브라우저에서 쓰는 웹 HMI와 웹 기반 HMI 소프트웨어
+
+스테이션마다 다른 클라이언트를 만들지 마세요. HotLoop Glass는 브라우저에서 여는 웹 HMI이자 웹 기반 HMI 소프트웨어입니다. [HotLoop을 무료로 써 보세요](/ko/iot/install/).
+
+## 이미 가진 기기에서 쓰는 모바일 HMI와 브라우저 기반 HMI
+
+모바일 HMI와 브라우저 기반 HMI는 휴대폰, 태블릿, 패널에서 같은 화면을 쓴다는 뜻입니다. HotLoop Glass가 바로 그 화면이며, 반응형 HMI 소프트웨어입니다. 하나의 레이아웃이 패널 PC에서 휴대폰까지 맞춰집니다. [HotLoop을 내려받아](/ko/iot/install/) 휴대폰에서 Glass를 여세요.
 
 ## 이렇게 만든 이유
 

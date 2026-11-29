@@ -1,11 +1,19 @@
 ---
-title: "Trình điều khiển gốc"
-description: "Mười tám trình điều khiển gốc trong một chương trình: OPC UA, Modbus, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP và hơn nữa."
+title: "Driver gốc cho gateway PLC"
+description: "Gateway PLC với mười tám driver gốc: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect và HTTP."
 ---
 
 Tài liệu này nói chính xác gateway nói được những gì, mỗi trình điều khiển đã được kiểm chứng đến đâu và phải làm gì với mọi thứ còn lại. Đây là tài liệu nên đọc đầu tiên, và là tài liệu đáng tin khi có điều gì mâu thuẫn với nó.
 
 Danh sách giao thức gốc được lấy từ các trình điều khiển được biên dịch vào tệp nhị phân. `/api/protocols`, màn hình Giao thức và công cụ MCP `describe_protocol` đều đọc cùng một sổ đăng ký, nên danh mục không thể quảng cáo một giao thức mà tệp nhị phân không có.
+
+## Phần mềm gateway EtherNet/IP cho sàn nhà máy
+
+Đưa các tag EtherNet/IP vào cùng không gian tên với Modbus, OPC UA và MQTT. [Dùng thử HotLoop miễn phí](/vi/iot/install/).
+
+## HotLoop có phải gateway PLC cho nhiều hơn Modbus không?
+
+Có. HotLoop có mười tám driver gốc, gồm OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi driver ghi rõ nó đã được kiểm thử với gì. Là một gateway PLC, nó là gateway Modbus TCP, gateway OPC UA, gateway MQTT Sparkplug B và gateway Siemens S7 trong một chương trình.
 
 ## Trình điều khiển gốc
 

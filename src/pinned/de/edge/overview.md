@@ -1,6 +1,6 @@
 ---
-title: "HotLoop Edge im Überblick"
-description: "HotLoop Edge ist IoT plus Maschinenebene: OPC-UA-Server, Sparkplug B und Store and Forward, das das Werk bei gekappter Verbindung am Laufen hält."
+title: "Edge-HMI: Überblick über HotLoop Edge"
+description: "Edge-HMI mit HotLoop Glass an der Maschine: IoT plus OPC-UA-Server, Sparkplug-B-Veröffentlichung und Store-and-Forward, das ohne Verbindung durchhält."
 sidebar:
   label: "Übersicht"
 ---
@@ -12,6 +12,10 @@ Das Image ist `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, gebaut für amd64, 
 Edge ist eine Box, die neben einer Linie festgeschraubt wird. Sie liest die Maschine, führt die Regeln an der Maschine aus, arbeitet weiter, wenn das WAN ausfällt, und sagt dem Rest des Werks, was sie gesehen hat. Sie nutzt dasselbe Schreib-Gate wie alles andere.
 
 Sie kann alles, was [IoT](/de/iot/overview/) kann, und zwei Dinge obendrauf.
+
+## Edge-HMI, direkt an der Maschine
+
+Sie brauchen einen Bildschirm neben der Maschine. HotLoop Glass ist Edge-HMI im Browser, auf jeder günstigen Box neben der Maschine. Es ist HMI-Software für Panel-PCs mit Kiosk-Modus: Binden Sie ein Bild an ein physisches Display, und der Panel-Modus öffnet es im Vollbild. Nutzen Sie es neben Ignition Edge oder wählen Sie es als Ignition-Edge-Alternative für Standorte, die keine Lizenz brauchen. [HotLoop kostenlos testen](/de/edge/install/).
 
 ## Was Edge dazubringt
 
