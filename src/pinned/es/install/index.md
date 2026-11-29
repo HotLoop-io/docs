@@ -32,10 +32,10 @@ HotLoop IoT, Edge, Gateway y Edge Relay salen de una misma etiqueta, en bloque, 
 
 ## Instalar desde el App Store de EmberNet
 
-En EmberNet, la instalación es el App Store. Ejecuta por usted el mismo chart de Helm, en el nodo que elija, así que no hay chart que añadir, ni archivo de valores, ni línea de comandos. Lo cronometramos en un nodo real: 1 minuto y 25 segundos desde que se abre el App Store hasta ver lecturas en vivo en el tablero.
+En EmberNet, la instalación es el App Store. Ejecuta por usted el mismo chart de Helm, en el nodo que elija, así que no hay chart que añadir, ni archivo de valores, ni línea de comandos. Lo cronometramos en un nodo real: 1 minuto y 24 segundos desde que se abre el App Store hasta ver lecturas en vivo en el tablero.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Instalación de HotLoop Gateway desde el App Store de EmberNet, del inicio a los datos en vivo en 1 minuto y 25 segundos" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Instalación de HotLoop Gateway desde el App Store de EmberNet, del inicio a los datos en vivo en 1 minuto y 24 segundos" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Su navegador no puede reproducir este vídeo. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Descargarlo</a>.

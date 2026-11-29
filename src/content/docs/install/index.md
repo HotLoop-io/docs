@@ -34,10 +34,10 @@ HotLoop IoT, Edge, Gateway, and the Edge Relay come out of one tag, in lockstep,
 
 ## Install from the EmberNet App Store
 
-On EmberNet, the install is the App Store. It runs the same Helm chart for you, on the node you pick, so there is no chart to add, no values file, and no command line. We timed it on a real node: 1 minute 25 seconds from opening the App Store to live readings on the board.
+On EmberNet, the install is the App Store. It runs the same Helm chart for you, on the node you pick, so there is no chart to add, no values file, and no command line. We timed it on a real node: 1 minute 24 seconds from opening the App Store to live readings on the board.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNet App Store, start to live data in 1 minute 25 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNet App Store, start to live data in 1 minute 24 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Your browser cannot play this video. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Download it</a>.

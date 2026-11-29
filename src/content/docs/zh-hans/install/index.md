@@ -34,10 +34,10 @@ HotLoop IoT、Edge、Gateway 和 Edge Relay 出自同一个标签，同步发布
 
 ## 从 EmberNet App Store 安装
 
-在 EmberNet 上，安装就是 App Store。它会替你在所选节点上运行同一个 Helm 图表，所以不用添加图表，不用值文件，也不用命令行。我们在一台真实节点上计了时：从打开 App Store 到看板上出现实时读数，用了 1 分 25 秒。
+在 EmberNet 上，安装就是 App Store。它会替你在所选节点上运行同一个 Helm 图表，所以不用添加图表，不用值文件，也不用命令行。我们在一台真实节点上计了时：从打开 App Store 到看板上出现实时读数，用了 1 分 24 秒。
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="从 EmberNet App Store 安装 HotLoop Gateway，从开始到实时数据用时 1 分 25 秒" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="从 EmberNet App Store 安装 HotLoop Gateway，从开始到实时数据用时 1 分 24 秒" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 您的浏览器无法播放此视频。 <a href="/embernet-install/install-hotloop-on-embernet.mp4">下载视频</a>.

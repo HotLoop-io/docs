@@ -32,10 +32,10 @@ sidebar:
 
 ## Εγκατάσταση από το EmberNet App Store
 
-Στο EmberNet, η εγκατάσταση είναι το App Store. Εκτελεί για εσάς το ίδιο Helm chart στον κόμβο που επιλέγετε, οπότε δεν προσθέτετε chart, δεν χρειάζεστε αρχείο τιμών και δεν γράφετε εντολές. Το χρονομετρήσαμε σε πραγματικό κόμβο: 1 λεπτό και 25 δευτερόλεπτα από το άνοιγμα του App Store μέχρι τις ζωντανές μετρήσεις στον πίνακα.
+Στο EmberNet, η εγκατάσταση είναι το App Store. Εκτελεί για εσάς το ίδιο Helm chart στον κόμβο που επιλέγετε, οπότε δεν προσθέτετε chart, δεν χρειάζεστε αρχείο τιμών και δεν γράφετε εντολές. Το χρονομετρήσαμε σε πραγματικό κόμβο: 1 λεπτό και 24 δευτερόλεπτα από το άνοιγμα του App Store μέχρι τις ζωντανές μετρήσεις στον πίνακα.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Εγκατάσταση του HotLoop Gateway από το EmberNet App Store, από την αρχή έως τα ζωντανά δεδομένα σε 1 λεπτό και 25 δευτερόλεπτα" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Εγκατάσταση του HotLoop Gateway από το EmberNet App Store, από την αρχή έως τα ζωντανά δεδομένα σε 1 λεπτό και 24 δευτερόλεπτα" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Το πρόγραμμα περιήγησής σας δεν μπορεί να αναπαραγάγει αυτό το βίντεο. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Κατεβάστε το</a>.

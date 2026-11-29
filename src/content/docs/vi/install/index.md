@@ -34,10 +34,10 @@ HotLoop IoT, Edge, Gateway và Edge Relay ra cùng một thẻ, đồng bộ, n�
 
 ## Cài đặt từ EmberNet App Store
 
-Trên EmberNet, cài đặt chính là App Store. Nó chạy giúp bạn cùng một biểu đồ Helm trên nút bạn chọn, nên không cần thêm biểu đồ, không cần tệp giá trị và không cần dòng lệnh. Chúng tôi đã bấm giờ trên một nút thật: 1 phút 25 giây từ lúc mở App Store đến khi bảng hiện số đọc trực tiếp.
+Trên EmberNet, cài đặt chính là App Store. Nó chạy giúp bạn cùng một biểu đồ Helm trên nút bạn chọn, nên không cần thêm biểu đồ, không cần tệp giá trị và không cần dòng lệnh. Chúng tôi đã bấm giờ trên một nút thật: 1 phút 24 giây từ lúc mở App Store đến khi bảng hiện số đọc trực tiếp.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Cài đặt HotLoop Gateway từ EmberNet App Store, từ lúc bắt đầu đến dữ liệu trực tiếp trong 1 phút 25 giây" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Cài đặt HotLoop Gateway từ EmberNet App Store, từ lúc bắt đầu đến dữ liệu trực tiếp trong 1 phút 24 giây" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Trình duyệt của bạn không phát được video này. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Tải xuống</a>.

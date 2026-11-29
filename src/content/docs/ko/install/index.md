@@ -34,10 +34,10 @@ HotLoop IoT, Edge, Gateway, Edge Relay는 하나의 태그에서 함께 나오�
 
 ## EmberNet App Store에서 설치하기
 
-EmberNet에서는 설치가 곧 App Store입니다. 선택한 노드에 같은 Helm 차트를 대신 실행해 주므로 차트를 추가할 필요도, 값 파일도, 명령줄도 없습니다. 실제 노드에서 시간을 재 보니 App Store를 열고 보드에 실시간 값이 나올 때까지 1분 25초가 걸렸습니다.
+EmberNet에서는 설치가 곧 App Store입니다. 선택한 노드에 같은 Helm 차트를 대신 실행해 주므로 차트를 추가할 필요도, 값 파일도, 명령줄도 없습니다. 실제 노드에서 시간을 재 보니 App Store를 열고 보드에 실시간 값이 나올 때까지 1분 24초가 걸렸습니다.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store에서 HotLoop Gateway를 설치하는 영상. 시작부터 실시간 데이터까지 1분 25초" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store에서 HotLoop Gateway를 설치하는 영상. 시작부터 실시간 데이터까지 1분 24초" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 이 브라우저에서는 영상을 재생할 수 없습니다. <a href="/embernet-install/install-hotloop-on-embernet.mp4">내려받기</a>.
