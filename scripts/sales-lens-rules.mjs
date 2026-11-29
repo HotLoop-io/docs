@@ -507,3 +507,14 @@ const VOICE = {
   ],
 };
 for (const [slug, rules] of Object.entries(VOICE)) PAGE[slug] = [...(PAGE[slug] || []), ...rules];
+
+// The public roadmaps are written to sell: what ships now, then what is next, stated as what it will do. The product repos keep
+// their own ROADMAP.md as a working log (open items, review findings, proof notes), and none of that is a customer page, so each
+// sync writes these bodies from scripts/public-roadmaps/ and nothing the source says can bring a hedge back (Patrick 2026-11-28).
+import { readFileSync as readRoadmap } from 'node:fs';
+const roadmapBody = (n) => readRoadmap(new URL('./public-roadmaps/' + n + '.md', import.meta.url), 'utf8').trim();
+delete PRE.roadmap;
+delete PRE['flow/roadmap'];
+PAGE.roadmap = [{ all: roadmapBody('core') }];
+PAGE['flow/roadmap'] = [{ all: roadmapBody('flow') }];
+PAGE['cascade/roadmap'] = [{ all: roadmapBody('cascade') }];

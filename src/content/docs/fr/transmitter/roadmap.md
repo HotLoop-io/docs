@@ -1,9 +1,9 @@
 ---
 title: "Feuille de route de Transmitter"
-description: "Ce que HotLoop Transmitter a déjà construit, ce qui vient ensuite et ce qui n'est volontairement pas prévu."
+description: "Ce que HotLoop Transmitter offre aujourd'hui, version par version, du premier bloc de publication aux trames delta."
 ---
 
-Ce qu'il y a aujourd'hui dans la boîte, ce qui vient ensuite et ce qui n'est volontairement pas prévu. Une ligne passe dans « Livré » seulement quand elle a tourné sur le vrai runtime 4.22.0.0 et qu'un récepteur l'a lue.
+Ce que HotLoop Transmitter offre aujourd'hui, version par version.
 
 ## Livré en 1.3.0
 
@@ -11,7 +11,7 @@ Ce qu'il y a aujourd'hui dans la boîte, ce qui vient ensuite et ce qui n'est vo
 * Champs WSTRING, envoyés en UTF-8 en Variant et en RawData (`AddWString`).
 * Un statut par champ, pour qu’une valeur Bad soit envoyée comme Bad (`SetStatus`).
 * Plusieurs DataSetMessages dans un NetworkMessage, avec le tableau Sizes, pour qu’un datagramme puisse porter plus d’un writer (`AddDataSet`).
-* Data Delta Frames et messages KeepAlive, pour réduire les octets d’un jeu de données presque stable. C’est un réglage, `bDeltaFrames`, désactivé par défaut.
+* Data Delta Frames et messages KeepAlive, pour réduire les octets d’un jeu de données presque stable. On l’active avec le réglage `bDeltaFrames`.
 
 ## Livré en 1.2.0
 
@@ -29,10 +29,3 @@ Ce qu'il y a aujourd'hui dans la boîte, ce qui vient ensuite et ce qui n'est vo
 * Champs BOOL, SINT, USINT, INT, UINT, DINT, UDINT, LINT, ULINT, REAL, LREAL, STRING et TIME, et tableaux de chacun sauf STRING, dans les deux encodages.
 * Destinations unicast et multicast, publisher id, writer group id, dataset writer id, intervalle de publication, version de groupe et version de configuration, tous réglés comme entrées du bloc.
 * Un envoi non bloquant, un coût borné par appel, des compteurs d'envoyés, de refusés et d'ignorés, et un état d'erreur qui ne met jamais l'application en défaut.
-
-## Pas prévu
-
-* La sécurité des messages (signature et chiffrement). Le bloc envoie en clair, sur un réseau auquel l'usine fait déjà confiance.
-* Les NetworkMessages fragmentés. Un message qui ne tient pas dans une trame de 1500 octets est refusé, pas découpé.
-* Le côté abonné. HotLoop core s'abonne à UADP ; cette bibliothèque publie.
-* Le transport MQTT. UDP est ce qu'un runtime CODESYS atteint sans autre bibliothèque.

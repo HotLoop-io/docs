@@ -1,10 +1,9 @@
 ---
 title: "Transmitter roadmap"
-description: "What HotLoop Transmitter has built, what is next, and what is deliberately not planned."
+description: "What HotLoop Transmitter ships today, release by release, from the first publisher block to delta frames."
 ---
 
-What is in the box today, what is next, and what is deliberately not planned. A line moves to "Shipped" only
-when it has run on the real 4.22.0.0 runtime and a receiver has read it.
+What HotLoop Transmitter ships today, release by release.
 
 ## Shipped in 1.3.0
 
@@ -12,7 +11,7 @@ when it has run on the real 4.22.0.0 runtime and a receiver has read it.
 * WSTRING fields, sent as UTF-8 in Variant and RawData (`AddWString`).
 * A per-field status, so a Bad value is sent as Bad (`SetStatus`).
 * Several DataSetMessages in one NetworkMessage, with the Sizes array, so one datagram can carry more than one writer (`AddDataSet`).
-* Data Delta Frames and KeepAlive messages, to cut the bytes of a mostly steady dataset. A setting, `bDeltaFrames`, off by default.
+* Data Delta Frames and KeepAlive messages, to cut the bytes of a mostly steady dataset, switched on with the setting `bDeltaFrames`.
 
 ## Shipped in 1.2.0
 
@@ -34,10 +33,3 @@ when it has run on the real 4.22.0.0 runtime and a receiver has read it.
   group version and configuration version, all set as inputs of the block.
 * A non-blocking send, a bounded cost per call, counters for sent, refused and skipped, and an error state that
   never faults the application.
-
-## Not planned
-
-* Message security (signing and encryption). The block sends in the clear, on a network the plant already trusts.
-* Chunked NetworkMessages. A message that does not fit in one 1500 byte frame is refused, not split.
-* The subscriber side. HotLoop core subscribes to UADP; this library publishes.
-* MQTT transport. UDP is what a CODESYS runtime reaches without more libraries.

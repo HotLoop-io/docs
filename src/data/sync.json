@@ -1034,7 +1034,7 @@
       "group": "Project",
       "title": "Cascade roadmap",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "cascade",
       "source": "docs/ROADMAP.md",
       "release": false
