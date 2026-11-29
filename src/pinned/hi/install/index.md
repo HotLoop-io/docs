@@ -32,10 +32,10 @@ HotLoop IoT, Edge, Gateway और Edge Relay एक ही टैग से, ए
 
 ## EmberNet App Store से इंस्टॉल करें
 
-EmberNet पर इंस्टॉल का मतलब है App Store। यह आपके चुने हुए नोड पर वही Helm चार्ट आपके लिए चला देता है, इसलिए न कोई चार्ट जोड़ना है, न values फ़ाइल चाहिए, न कमांड लाइन। हमने एक असली नोड पर समय नापा: App Store खोलने से लेकर बोर्ड पर लाइव रीडिंग आने तक 1 मिनट 25 सेकंड।
+EmberNet पर इंस्टॉल का मतलब है App Store। यह आपके चुने हुए नोड पर वही Helm चार्ट आपके लिए चला देता है, इसलिए न कोई चार्ट जोड़ना है, न values फ़ाइल चाहिए, न कमांड लाइन। हमने एक असली नोड पर समय नापा: App Store खोलने से लेकर बोर्ड पर लाइव रीडिंग आने तक 1 मिनट 24 सेकंड।
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store से HotLoop Gateway इंस्टॉल करना, शुरू से लाइव डेटा तक 1 मिनट 25 सेकंड में" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store से HotLoop Gateway इंस्टॉल करना, शुरू से लाइव डेटा तक 1 मिनट 24 सेकंड में" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 आपका ब्राउज़र यह वीडियो नहीं चला सकता। <a href="/embernet-install/install-hotloop-on-embernet.mp4">डाउनलोड करें</a>.

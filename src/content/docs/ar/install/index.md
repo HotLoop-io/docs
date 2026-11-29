@@ -34,10 +34,10 @@ editUrl: false
 
 ## التثبيت من EmberNet App Store
 
-على EmberNet، التثبيت هو App Store. يشغّل لك مخطط Helm نفسه على العقدة التي تختارها، فلا مخطط تضيفه ولا ملف قيم ولا سطر أوامر. قسنا الزمن على عقدة حقيقية: دقيقة و25 ثانية من فتح App Store إلى ظهور القراءات الحية على اللوحة.
+على EmberNet، التثبيت هو App Store. يشغّل لك مخطط Helm نفسه على العقدة التي تختارها، فلا مخطط تضيفه ولا ملف قيم ولا سطر أوامر. قسنا الزمن على عقدة حقيقية: دقيقة و24 ثانية من فتح App Store إلى ظهور القراءات الحية على اللوحة.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="تثبيت HotLoop Gateway من EmberNet App Store، من البداية إلى البيانات الحية في دقيقة و25 ثانية" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="تثبيت HotLoop Gateway من EmberNet App Store، من البداية إلى البيانات الحية في دقيقة و24 ثانية" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 لا يستطيع متصفحك تشغيل هذا الفيديو. <a href="/embernet-install/install-hotloop-on-embernet.mp4">نزّله</a>.

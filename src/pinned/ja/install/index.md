@@ -32,10 +32,10 @@ HotLoop IoT、Edge、Gateway、Edge Relay は 1 つのタグから同時に出�
 
 ## EmberNet App Store からインストールする
 
-EmberNet では、インストールは App Store です。選んだノードに、同じ Helm チャートを代わりに入れるので、チャートの追加も、値ファイルも、コマンドラインも要りません。実機のノードで計ったところ、App Store を開いてからボードにライブの値が出るまで1分25秒でした。
+EmberNet では、インストールは App Store です。選んだノードに、同じ Helm チャートを代わりに入れるので、チャートの追加も、値ファイルも、コマンドラインも要りません。実機のノードで計ったところ、App Store を開いてからボードにライブの値が出るまで1分24秒でした。
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store から HotLoop Gateway をインストールする様子。開始からライブデータまで1分25秒" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store から HotLoop Gateway をインストールする様子。開始からライブデータまで1分24秒" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 お使いのブラウザではこの動画を再生できません。 <a href="/embernet-install/install-hotloop-on-embernet.mp4">ダウンロード</a>.
