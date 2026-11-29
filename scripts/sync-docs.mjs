@@ -336,7 +336,8 @@ function rewriteLinks(text, page) {
     if (!/^`?(?:[\w.-]+\/)*[\w.-]+\.md`?$/.test(label.trim())) return label;
     // The sales lens already says these by name (sales-lens-rules.mjs), so they stay for it.
     if (/^`?docs\/(?:PRODUCTS|EDGE-RELAY|EDGE-PUBLISH|DEPLOYMENT|ROADMAP|MCP|FLEET|NOTIFY)\.md`?$/.test(label.trim())) return label;
-    const title = mainPages.get(dest)?.entry.title;
+    // A page can say how a link to it reads (`linkLabel`) when its title is a search title and too long to read inline.
+    const title = mainPages.get(dest)?.entry.linkLabel ?? mainPages.get(dest)?.entry.title;
     if (!title) return label;
     return /^The /.test(title) && /[A-Za-z0-9,;)] $/.test(str.slice(Math.max(0, off - 2), off)) ? 'the' + title.slice(3) : title;
   };

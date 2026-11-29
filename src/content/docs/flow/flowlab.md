@@ -241,8 +241,7 @@ does. Flow only moves the data. A refusal from the server or the driver comes ou
 `callTimeoutSec` is a timeout. The task lives for the run and is cleared on the server
 when the run ends, so the hardware is free again.
 
-Analog voltage in, analog current in, and thermocouple temperature in,
-finite or continuous, with a sample clock and an optional digital start trigger.
+Analog voltage in, analog current in, and thermocouple temperature in, finite or continuous, with a sample clock and an optional digital start trigger.
 
 The node has been run against a stand-in server that speaks the same calls and answers with a sine wave, and on bare metal (2026-11-17).
 

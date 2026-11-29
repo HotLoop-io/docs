@@ -63,3 +63,4 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 ## What it has been run against
 
 Proven on two real Flow processes against a real PostgreSQL and a Modbus TCP server that logs every write, one writing a tagged value every 200 ms from each install: with the writer killed mid stream, the standby took over after one lease, and no write from the standby came before the last write of the writer or after it (0 and 0); with the writer frozen for longer than the lease and thawed, it did not write again; with the writer stopped cleanly, the standby took over in 0.35 seconds. A test for each write path above shows a standby's or a stale holder's write is refused before anything is sent, and shows the same write is sent when the gate is open.
+
