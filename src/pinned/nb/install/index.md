@@ -32,10 +32,10 @@ HotLoop IoT, Edge, Gateway og Edge Relay kommer fra én tagg, i takt, så de del
 
 ## Installer fra EmberNet App Store
 
-På EmberNet er installasjonen App Store. Den kjører den samme Helm-charten for deg, på noden du velger, så du trenger ingen chart å legge til, ingen verdifil og ingen kommandolinje. Vi tok tiden på en ekte node: 1 minutt og 10 sekunder fra App Store åpnes til levende målinger på tavlen.
+På EmberNet er installasjonen App Store. Den kjører den samme Helm-charten for deg, på noden du velger, så du trenger ingen chart å legge til, ingen verdifil og ingen kommandolinje. Vi tok tiden på en ekte node: 1 minutt og 25 sekunder fra App Store åpnes til levende målinger på tavlen.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="HotLoop Gateway installeres fra EmberNet App Store, fra start til levende data på 1 minutt og 10 sekunder" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="HotLoop Gateway installeres fra EmberNet App Store, fra start til levende data på 1 minutt og 25 sekunder" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Nettleseren din kan ikke spille av denne videoen. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Last den ned</a>.
@@ -63,13 +63,13 @@ Nettleseren din kan ikke spille av denne videoen. <a href="/embernet-install/ins
 
 5. Trykk **Start**. EmberCORE logger deg inn, og HotLoop åpnes med boksens egen tilstand allerede i avlesning, så det første du ser er levende data.
 
-   ![HotLoop Gateway åpnet i EmberCORE og pålogget, med én enhet, 4 av 4 tagger som rapporterer og ingen alarmer](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![HotLoop Gateway åpnet i EmberCORE og pålogget, med én enhet, 4 av 4 tagger som rapporterer og ingen alarmer, med Glass i menyen](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. Fest taggene du bryr deg om, så blir de levende målere på tavlen.
 
    ![Dialogen for å feste tagger til tavlen, med taggene for CPU, minne og disk på noden](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![HotLoop-tavlen med levende målere for CPU-, minne- og diskbruk på noden](/embernet-install/hotloop-install-08-board-live.webp)
+   ![HotLoop-tavlen med levende målere for CPU-, minne- og diskbruk på noden, med Glass i menyen](/embernet-install/hotloop-install-08-board-live.webp)
 
 EmberNet-dokumentasjonen går gjennom den samme installasjonen side for side: [HotLoop Gateway på EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
 

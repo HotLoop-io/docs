@@ -34,10 +34,10 @@ HotLoop IoT, Edge, Gateway, Edge Relay는 하나의 태그에서 함께 나오�
 
 ## EmberNet App Store에서 설치하기
 
-EmberNet에서는 설치가 곧 App Store입니다. 선택한 노드에 같은 Helm 차트를 대신 실행해 주므로 차트를 추가할 필요도, 값 파일도, 명령줄도 없습니다. 실제 노드에서 시간을 재 보니 App Store를 열고 보드에 실시간 값이 나올 때까지 1분 10초가 걸렸습니다.
+EmberNet에서는 설치가 곧 App Store입니다. 선택한 노드에 같은 Helm 차트를 대신 실행해 주므로 차트를 추가할 필요도, 값 파일도, 명령줄도 없습니다. 실제 노드에서 시간을 재 보니 App Store를 열고 보드에 실시간 값이 나올 때까지 1분 25초가 걸렸습니다.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store에서 HotLoop Gateway를 설치하는 영상. 시작부터 실시간 데이터까지 1분 10초" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store에서 HotLoop Gateway를 설치하는 영상. 시작부터 실시간 데이터까지 1분 25초" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 이 브라우저에서는 영상을 재생할 수 없습니다. <a href="/embernet-install/install-hotloop-on-embernet.mp4">내려받기</a>.
@@ -65,13 +65,13 @@ EmberNet에서는 설치가 곧 App Store입니다. 선택한 노드에 같은 H
 
 5. **실행**을 누릅니다. EmberCORE가 로그인시켜 주고, 박스 자체의 상태가 이미 읽히는 채로 HotLoop이 열리므로 가장 먼저 보이는 것은 실시간 데이터입니다.
 
-   ![EmberCORE 안에서 로그인된 채 열린 HotLoop Gateway. 장치 1대, 태그 4개 중 4개 보고 중, 알람 없음](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![EmberCORE 안에서 로그인된 채 열린 HotLoop Gateway. 장치 1대, 태그 4개 중 4개 보고 중, 알람 없음, 메뉴에 Glass 표시](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. 중요한 태그를 고정하면 보드의 실시간 게이지가 됩니다.
 
    ![노드의 CPU, 메모리, 디스크 태그가 보이는 보드 태그 고정 대화 상자](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![노드의 CPU, 메모리, 디스크 사용률을 실시간 게이지로 보여 주는 HotLoop 보드](/embernet-install/hotloop-install-08-board-live.webp)
+   ![노드의 CPU, 메모리, 디스크 사용률을 실시간 게이지로 보여 주는 HotLoop 보드, 메뉴에 Glass 표시](/embernet-install/hotloop-install-08-board-live.webp)
 
 EmberNet 문서에서도 같은 설치 과정을 페이지별로 안내합니다. [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
 

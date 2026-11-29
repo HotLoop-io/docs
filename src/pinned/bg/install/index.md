@@ -32,10 +32,10 @@ HotLoop IoT, Edge, Gateway и Edge Relay излизат от един етике
 
 ## Инсталиране от EmberNet App Store
 
-В EmberNet инсталирането е App Store. Той изпълнява вместо вас същата Helm диаграма на избрания от вас възел, така че няма диаграма за добавяне, файл със стойности или команден ред. Засякохме времето на истински възел: 1 минута и 10 секунди от отварянето на App Store до показанията на живо върху таблото.
+В EmberNet инсталирането е App Store. Той изпълнява вместо вас същата Helm диаграма на избрания от вас възел, така че няма диаграма за добавяне, файл със стойности или команден ред. Засякохме времето на истински възел: 1 минута и 25 секунди от отварянето на App Store до показанията на живо върху таблото.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Инсталиране на HotLoop Gateway от EmberNet App Store, от началото до данните на живо за 1 минута и 10 секунди" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Инсталиране на HotLoop Gateway от EmberNet App Store, от началото до данните на живо за 1 минута и 25 секунди" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Браузърът ви не може да възпроизведе това видео. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Изтеглете го</a>.
@@ -63,13 +63,13 @@ HotLoop IoT, Edge, Gateway и Edge Relay излизат от един етике
 
 5. Натиснете **Стартирай**. EmberCORE ви вписва, а HotLoop се отваря с вече четящо се състояние на самата кутия, така че първото, което виждате, са данни на живо.
 
-   ![HotLoop Gateway, отворен в EmberCORE и вписан, с едно устройство, 4 от 4 тага, които отчитат, и без аларми](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![HotLoop Gateway, отворен в EmberCORE и вписан, с едно устройство, 4 от 4 тага, които отчитат, и без аларми, с Glass в менюто](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. Закачете таговете, които са ви важни, и те стават индикатори на живо върху таблото.
 
    ![Диалогът за закачане на тагове към таблото със таговете за процесор, памет и диск на възела](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![Таблото на HotLoop с индикатори на живо за процесора, паметта и диска на възела](/embernet-install/hotloop-install-08-board-live.webp)
+   ![Таблото на HotLoop с индикатори на живо за процесора, паметта и диска на възела, с Glass в менюто](/embernet-install/hotloop-install-08-board-live.webp)
 
 Документацията на EmberNet показва същото инсталиране страница по страница: [HotLoop Gateway в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
 

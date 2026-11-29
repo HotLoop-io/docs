@@ -34,10 +34,10 @@ HotLoop IoT, Edge, Gateway y Edge Relay salen de una misma etiqueta, en bloque, 
 
 ## Instalar desde el App Store de EmberNet
 
-En EmberNet, la instalación es el App Store. Ejecuta por usted el mismo chart de Helm, en el nodo que elija, así que no hay chart que añadir, ni archivo de valores, ni línea de comandos. Lo cronometramos en un nodo real: 1 minuto y 10 segundos desde que se abre el App Store hasta ver lecturas en vivo en el tablero.
+En EmberNet, la instalación es el App Store. Ejecuta por usted el mismo chart de Helm, en el nodo que elija, así que no hay chart que añadir, ni archivo de valores, ni línea de comandos. Lo cronometramos en un nodo real: 1 minuto y 25 segundos desde que se abre el App Store hasta ver lecturas en vivo en el tablero.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Instalación de HotLoop Gateway desde el App Store de EmberNet, del inicio a los datos en vivo en 1 minuto y 10 segundos" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Instalación de HotLoop Gateway desde el App Store de EmberNet, del inicio a los datos en vivo en 1 minuto y 25 segundos" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Su navegador no puede reproducir este vídeo. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Descargarlo</a>.
@@ -65,13 +65,13 @@ Su navegador no puede reproducir este vídeo. <a href="/embernet-install/install
 
 5. Pulse **Iniciar**. EmberCORE le da acceso, y HotLoop se abre con el estado de la propia máquina ya en lectura, así que lo primero que ve son datos en vivo.
 
-   ![HotLoop Gateway abierto en EmberCORE y con la sesión iniciada, con un dispositivo, 4 de 4 etiquetas informando y sin alarmas](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![HotLoop Gateway abierto en EmberCORE y con la sesión iniciada, con un dispositivo, 4 de 4 etiquetas informando y sin alarmas, con Glass en el menú](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. Fije las etiquetas que le importan y se convierten en indicadores en vivo en el tablero.
 
    ![El cuadro para fijar etiquetas en el tablero, con las etiquetas de CPU, memoria y disco del nodo](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![El tablero de HotLoop con indicadores en vivo de CPU, memoria y disco del nodo](/embernet-install/hotloop-install-08-board-live.webp)
+   ![El tablero de HotLoop con indicadores en vivo de CPU, memoria y disco del nodo, con Glass en el menú](/embernet-install/hotloop-install-08-board-live.webp)
 
 La documentación de EmberNet recorre la misma instalación página por página: [HotLoop Gateway en EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
 

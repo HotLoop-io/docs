@@ -32,10 +32,10 @@ HotLoop IoT, Edge, Gateway và Edge Relay ra cùng một thẻ, đồng bộ, n�
 
 ## Cài đặt từ EmberNet App Store
 
-Trên EmberNet, cài đặt chính là App Store. Nó chạy giúp bạn cùng một biểu đồ Helm trên nút bạn chọn, nên không cần thêm biểu đồ, không cần tệp giá trị và không cần dòng lệnh. Chúng tôi đã bấm giờ trên một nút thật: 1 phút 10 giây từ lúc mở App Store đến khi bảng hiện số đọc trực tiếp.
+Trên EmberNet, cài đặt chính là App Store. Nó chạy giúp bạn cùng một biểu đồ Helm trên nút bạn chọn, nên không cần thêm biểu đồ, không cần tệp giá trị và không cần dòng lệnh. Chúng tôi đã bấm giờ trên một nút thật: 1 phút 25 giây từ lúc mở App Store đến khi bảng hiện số đọc trực tiếp.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Cài đặt HotLoop Gateway từ EmberNet App Store, từ lúc bắt đầu đến dữ liệu trực tiếp trong 1 phút 10 giây" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Cài đặt HotLoop Gateway từ EmberNet App Store, từ lúc bắt đầu đến dữ liệu trực tiếp trong 1 phút 25 giây" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Trình duyệt của bạn không phát được video này. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Tải xuống</a>.
@@ -63,13 +63,13 @@ Trình duyệt của bạn không phát được video này. <a href="/embernet-
 
 5. Bấm **Khởi chạy**. EmberCORE đăng nhập cho bạn, và HotLoop mở ra khi tình trạng của chính thiết bị đã được đọc sẵn, nên điều đầu tiên bạn thấy là dữ liệu trực tiếp.
 
-   ![HotLoop Gateway mở trong EmberCORE và đã đăng nhập, với một thiết bị, 4 trên 4 tag đang báo và không có cảnh báo](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![HotLoop Gateway mở trong EmberCORE và đã đăng nhập, với một thiết bị, 4 trên 4 tag đang báo và không có cảnh báo, với Glass trong menu](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. Ghim các thẻ tag bạn quan tâm và chúng thành đồng hồ trực tiếp trên bảng.
 
    ![Hộp thoại ghim tag lên bảng, liệt kê các tag CPU, bộ nhớ và ổ đĩa của nút](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![Bảng HotLoop với đồng hồ trực tiếp cho mức dùng CPU, bộ nhớ và ổ đĩa của nút](/embernet-install/hotloop-install-08-board-live.webp)
+   ![Bảng HotLoop với đồng hồ trực tiếp cho mức dùng CPU, bộ nhớ và ổ đĩa của nút, với Glass trong menu](/embernet-install/hotloop-install-08-board-live.webp)
 
 Tài liệu EmberNet cũng hướng dẫn cùng cách cài đặt này theo từng trang: [HotLoop Gateway trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
 

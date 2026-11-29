@@ -34,10 +34,10 @@ editUrl: false
 
 ## Εγκατάσταση από το EmberNet App Store
 
-Στο EmberNet, η εγκατάσταση είναι το App Store. Εκτελεί για εσάς το ίδιο Helm chart στον κόμβο που επιλέγετε, οπότε δεν προσθέτετε chart, δεν χρειάζεστε αρχείο τιμών και δεν γράφετε εντολές. Το χρονομετρήσαμε σε πραγματικό κόμβο: 1 λεπτό και 10 δευτερόλεπτα από το άνοιγμα του App Store μέχρι τις ζωντανές μετρήσεις στον πίνακα.
+Στο EmberNet, η εγκατάσταση είναι το App Store. Εκτελεί για εσάς το ίδιο Helm chart στον κόμβο που επιλέγετε, οπότε δεν προσθέτετε chart, δεν χρειάζεστε αρχείο τιμών και δεν γράφετε εντολές. Το χρονομετρήσαμε σε πραγματικό κόμβο: 1 λεπτό και 25 δευτερόλεπτα από το άνοιγμα του App Store μέχρι τις ζωντανές μετρήσεις στον πίνακα.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Εγκατάσταση του HotLoop Gateway από το EmberNet App Store, από την αρχή έως τα ζωντανά δεδομένα σε 1 λεπτό και 10 δευτερόλεπτα" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Εγκατάσταση του HotLoop Gateway από το EmberNet App Store, από την αρχή έως τα ζωντανά δεδομένα σε 1 λεπτό και 25 δευτερόλεπτα" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Το πρόγραμμα περιήγησής σας δεν μπορεί να αναπαραγάγει αυτό το βίντεο. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Κατεβάστε το</a>.
@@ -65,13 +65,13 @@ editUrl: false
 
 5. Πατήστε **Εκκίνηση**. Το EmberCORE σας συνδέει και το HotLoop ανοίγει με την κατάσταση του ίδιου του κουτιού ήδη σε ανάγνωση, οπότε το πρώτο που βλέπετε είναι ζωντανά δεδομένα.
 
-   ![Το HotLoop Gateway ανοιχτό μέσα στο EmberCORE και συνδεδεμένο, με μία συσκευή, 4 στα 4 tags να αναφέρουν και καμία ειδοποίηση](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![Το HotLoop Gateway ανοιχτό μέσα στο EmberCORE και συνδεδεμένο, με μία συσκευή, 4 στα 4 tags να αναφέρουν και καμία ειδοποίηση, με το Glass στο μενού](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. Καρφιτσώστε τα tags που σας ενδιαφέρουν και γίνονται ζωντανά όργανα στον πίνακα.
 
    ![Το παράθυρο για το καρφίτσωμα tags στον πίνακα, με τα tags επεξεργαστή, μνήμης και δίσκου του κόμβου](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![Ο πίνακας του HotLoop με ζωντανά όργανα για τη χρήση επεξεργαστή, μνήμης και δίσκου του κόμβου](/embernet-install/hotloop-install-08-board-live.webp)
+   ![Ο πίνακας του HotLoop με ζωντανά όργανα για τη χρήση επεξεργαστή, μνήμης και δίσκου του κόμβου, με το Glass στο μενού](/embernet-install/hotloop-install-08-board-live.webp)
 
 Η τεκμηρίωση του EmberNet δείχνει την ίδια εγκατάσταση σελίδα προς σελίδα: [HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
 
