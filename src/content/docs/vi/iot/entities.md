@@ -75,7 +75,7 @@ Xóa cả một thiết bị thì khác: các thực thể của nó đi cùng, 
 
 Thực thể báo động theo định nghĩa báo động của chúng bằng cùng các quy tắc: xóa định nghĩa thì thực thể bị mồ côi, lưu một định nghĩa có cùng id thì thực thể được nhận lại.
 
-Thực thể ghép không bao giờ bị mồ côi. Nó được tạo có chủ ý, nên nó tồn tại cho đến khi ai đó xóa; trong lúc một Tag của nó đã mất, nó ở trạng thái `unavailable`.
+Thực thể ghép không bao giờ bị mồ côi. Nó được tạo nên nó tồn tại cho đến khi ai đó xóa; trong lúc một Tag của nó đã mất, nó ở trạng thái `unavailable`.
 
 `DELETE /api/entities/{entity_id}` xóa một thực thể ghép hoặc một thực thể mồ côi. Nó từ chối (409) thực thể của một Tag hay một định nghĩa báo động mà thứ nó bao quanh vẫn còn, và cho biết cách để nó biến mất: xóa Tag hoặc định nghĩa, rồi xóa thực thể mồ côi. Xóa một thực thể còn sống chỉ khiến lần đồng bộ kế tiếp tạo lại nó dưới một ID mới, và làm hỏng mọi thứ gọi tên nó trong khoảng giữa. Để gỡ nó khỏi màn hình, hãy ẩn hoặc tắt nó.
 
@@ -182,7 +182,7 @@ Một lớp thiết bị cho biết một giá trị là gì (`temperature`, `pr
 
 ## API
 
-Các endpoint thực thể dùng tên trường snake_case (`entity_id`, `last_changed`) chứ không phải camelCase thường dùng của API này. Điều đó có chủ ý: API thực thể tồn tại để bất cứ thứ gì đã hiểu dạng đó đều hiểu được cái này.
+Các endpoint thực thể dùng tên trường snake_case (`entity_id`, `last_changed`) chứ không phải camelCase thường dùng của API này. API thực thể tồn tại để bất cứ thứ gì đã hiểu dạng đó đều hiểu được cái này.
 
 | Endpoint | Quyền | Chức năng |
 |---|---|---|
@@ -633,7 +633,7 @@ Cả hai đều theo móc `OnStateChanged` của công cụ, đó là lý do cá
 
 **Thực thể** liệt kê mọi thực thể dưới vị trí của nó trên cây thiết bị (vị trí riêng của nó, nếu không thì của thiết bị), với cây ở bên cạnh, và lọc theo vị trí, miền, nhãn, văn bản và chất lượng. Bên trong một vị trí, thiết bị đứng trước (báo động, động cơ, van, vòng điều khiển, select, nút bấm, bộ đếm), rồi đến những gì có thể ra lệnh, rồi đến các số đọc thô.
 
-Theo mặc định màn hình hiện mỗi tín hiệu một lần. Mô hình thực thể có chủ ý cho một điểm vài thực thể, và mỗi cái giữ ID của nó, nhưng vẽ thành các ô thì đó là cùng một tín hiệu hai hay ba lần: một Tag đã kích hoạt là một cảm biến và một công tắc, và một Tag đã liên kết vào một động cơ vẫn là cảm biến riêng của nó. Trên một dây chuyền thật, điều đó làm số ô tăng gần gấp đôi và chôn vùi thiết bị. Vì vậy màn hình gộp:
+Theo mặc định màn hình hiện mỗi tín hiệu một lần. Mô hình thực thể cho một điểm vài thực thể, và mỗi cái giữ ID của nó, nhưng vẽ thành các ô thì đó là cùng một tín hiệu hai hay ba lần: một Tag đã kích hoạt là một cảm biến và một công tắc, và một Tag đã liên kết vào một động cơ vẫn là cảm biến riêng của nó. Trên một dây chuyền thật, điều đó làm số ô tăng gần gấp đôi và chôn vùi thiết bị. Vì vậy màn hình gộp:
 
 - Thực thể đọc của một Tag nằm sau thực thể điều khiển của nó. Công tắc hoặc số là cái ô, vì nó đã hiện trạng thái trực tiếp, và ngăn bên của nó ghi "cũng có dạng cảm biến" kèm entity_id của cảm biến, cho ai đang nối một tự động hóa hay một tác tử vào nó.
 - Một Tag đã liên kết vào một thực thể ghép nằm bên trong thực thể ghép, cả hai thực thể của nó. Ngăn bên của thực thể ghép liệt kê các tín hiệu của nó: các vai trò, Tag, thứ nó đang đọc, và các entity_id đọc và điều khiển của nó. Một Tag nằm trong hai thực thể ghép thì vào cái đầu tiên theo tên.

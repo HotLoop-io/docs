@@ -202,6 +202,6 @@ Le nœud fait encore tout son travail jusqu'au fil. Le MQTT Out calcule toujours
 | scan | `range`, `ports` | `devices` |
 | netinfo | | `interfaces` |
 
-Quelques points qu'un test ne vérifie pas, volontairement, parce qu'ils relèvent de la machine et non du flux : la liste d'autorisation de `exec`, les périmètres de chemins et de découverte, et les certificats d'un `tls-config`. Sous test, rien ne s'exécute, ne s'ouvre, ne se sonde ni ne se compose, il n'y a donc rien à cloisonner ni à chiffrer, et le déploiement répond toujours de tout cela sur la machine où il atterrit.
+Quelques points qu'un test ne vérifie pas, parce qu'ils relèvent de la machine et non du flux: la liste d'autorisation de `exec`, les périmètres de chemins et de découverte, et les certificats d'un `tls-config`. Sous test, rien ne s'exécute, ne s'ouvre, ne se sonde ni ne se compose, il n'y a donc rien à cloisonner ni à chiffrer, et le déploiement répond toujours de tout cela sur la machine où il atterrit.
 
 La preuve est un test qui pointe chacun de ces nœuds vers un port TCP, un port UDP et un répertoire que le test détient, fait passer une lecture par tous, vérifie octet par octet ce que chacun aurait envoyé, puis compte : zéro connexion, zéro datagramme, aucun fichier écrit, rien d'exécuté. Un nœud qui sort vers l'extérieur sans substitut est refusé par son nom avant que quoi que ce soit s'exécute, et le test de la palette échoue si quelqu'un en ajoute un.

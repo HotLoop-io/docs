@@ -17,7 +17,7 @@ Ingen Docker Compose-fil, og det kommer ingen. Quadlet overleverer containeren t
 
 ## Hva enhver installasjon trenger
 
-Uansett hvilken vei du velger, starter ikke Flow uten tre ting, og hver av disse avvisningene er med vilje:
+Uansett hvilken vei du velger, starter ikke Flow uten tre ting:
 
 - **En administratorkonto.** Et brukernavn og en **bcrypt-hash** av passordet, aldri selve passordet. `hotloop-flow hash-password -password '...'` lager en, og imaget kan kjøre den for deg. Alt som ikke er en bcrypt-hash, er en oppstartsfeil, så et klartekstpassord kan ikke havne i en konfigurasjonsfil ved et uhell.
 - **En legitimasjonshemmelighet.** Den krypterer hvert meglerpassord og hver databasepålogging flytene dine inneholder. **Mister du den, er den legitimasjonen borte**, og det ser ut som en helt ren oppstart helt til MQTT slutter å autentisere. Generer den én gang, lagre den et sted som overlever maskinen, og la aldri noe generere den på nytt.
@@ -54,7 +54,7 @@ helm install line3-flows hotloop-flow/hotloop-flow \
 
 ### Én instans, én pod
 
-Flere instanser betyr flere **releaser**, ikke flere replikaer, og chartet fester `replicaCount: 1` med vilje. Flow holder flyttilstand og åpne forbindelser til meglere og PLS-er, så to pods bak én Service ville begge abonnert og begge skrevet, og historikeren din ville stille fått alt to ganger. Trenger du mer? Installer en andre release med egne flyter.
+Flere instanser betyr flere **releaser**, ikke flere replikaer, og chartet fester `replicaCount: 1`, som gir én enkelt sannhetskilde for instansen. Flow holder flyttilstand og åpne forbindelser til meglere og PLS-er, så to pods bak én Service ville begge abonnert og begge skrevet, og historikeren din ville stille fått alt to ganger. Trenger du mer? Installer en andre release med egne flyter.
 
 ### Ressurser
 

@@ -85,8 +85,8 @@ Các tác nhân đọc và tạo trạm bằng những công cụ mà mọi th�
 
 `call_service` trên một thực thể thời tiết bị từ chối: nó không nhận dịch vụ.
 
-## Những gì nó không làm
+## Những gì bạn nhận được
 
-* Không dự báo. Không có dự báo nếu không hỏi một bên khác, và HotLoop không làm vậy.
-* Không ghi nhiệt độ của một trạm thành các dòng nhật ký, giống như không cảm biến nào làm. Lịch sử là của tag: đường xu hướng trên ô là của tag nhiệt độ, và mọi tag khác nằm trong historian như bất kỳ tag nào.
-* Không đọc trạm thay bạn. Trạm đến trước hết dưới dạng các tag: hãy thêm thiết bị của nó (MQTT, Modbus hoặc OPC UA), rồi gắn các tag.
+* **Số đọc của chính trạm của bạn.** Thời tiết là những gì trạm của bạn đo, không có dịch vụ dự báo xen vào.
+* **Lịch sử là của tag.** Đường xu hướng trên ô là của tag nhiệt độ, và mọi tag khác nằm trong historian như bất kỳ tag nào.
+* **Trạm đến trước dưới dạng tag.** Thêm thiết bị của nó (MQTT, Modbus hoặc OPC UA) rồi gắn các tag.

@@ -202,6 +202,6 @@ El nodo sigue haciendo todo su trabajo hasta llegar al cable. El MQTT Out sigue 
 | scan | `range`, `ports` | `devices` |
 | netinfo | | `interfaces` |
 
-Hay algunas cosas que una prueba no comprueba, a propósito, porque pertenecen al equipo y no al flujo: la lista de permitidos de `exec`, los ámbitos de rutas y descubrimiento y los certificados de un `tls-config`. En una prueba nada se ejecuta, abre, sondea ni marca, así que no hay nada que acotar ni cifrar, y el despliegue sigue respondiendo ante todos ellos en el equipo donde aterriza.
+Hay algunas cosas que una prueba no comprueba, porque pertenecen al equipo y no al flujo: la lista de permitidos de `exec`, los ámbitos de rutas y descubrimiento y los certificados de un `tls-config`. En una prueba nada se ejecuta, abre, sondea ni marca, así que no hay nada que acotar ni cifrar, y el despliegue sigue respondiendo ante todos ellos en el equipo donde aterriza.
 
 La prueba que lo demuestra apunta todos esos nodos a un puerto TCP, un puerto UDP y un directorio que la propia prueba controla, pasa una lectura por todos ellos, comprueba byte a byte lo que cada uno habría enviado y después cuenta: cero conexiones, cero datagramas, ningún archivo escrito, nada ejecutado. Un nodo que sale al exterior y no tiene sustituto se rechaza por su nombre antes de que se ejecute nada, y la prueba de la paleta falla si alguien añade uno.

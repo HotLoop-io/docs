@@ -13,7 +13,7 @@ Un appareil HotLoop correspond à **un site sur une console**. Le Cloud Gateway 
 
 1. **Créez un compte local sur la console.** Settings, Admins & Users, Add Admin, cochez **Restrict to Local Access Only**, rôle **View Only**. Un compte cloud Ubiquiti ne peut se connecter que depuis l'application : il exige le MFA, et la console répond 403 à un script. Le nôtre s'appelle `hotloop-ro`.
 2. **Ajoutez l'appareil.** Protocole `unifi`, adresse : l'URL de la console, `https://host` pour une console sous UniFi OS (Cloud Gateway, Dream Machine, UniFi OS Server), `https://host:8443` pour la Network Application auto-hébergée. Un intervalle d'interrogation de 15 s convient bien ; le pilote ne lit jamais une console plus d'une fois toutes les 10 s, quelle que soit la valeur réglée.
-3. **Enregistrez sans empreinte.** La première connexion échoue, volontairement, avec l'empreinte du certificat présenté par la console. Vérifiez que c'est bien votre console (la console affiche son certificat, ou `openssl s_client -connect host:443` passé dans `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
+3. **Enregistrez sans empreinte.** La première connexion échoue, avec l'empreinte du certificat présenté par la console. Vérifiez que c'est bien votre console (la console affiche son certificat, ou `openssl s_client -connect host:443` passé dans `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
    | sha256sum` donne le même résultat), collez-la dans `certFingerprint`, puis enregistrez.
 4. Les tags se créent d'eux-mêmes à l'interrogation suivante. Voir plus bas.
 

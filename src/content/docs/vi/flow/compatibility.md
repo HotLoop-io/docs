@@ -16,9 +16,9 @@ Một nút chỉ tương thích một phần mà không nói rõ ở đâu còn 
 | **khác biệt** | Cố ý hoạt động khác đi. Phần ghi chú nói vì sao. |
 | **chỉ có ở HotLoop Flow** | Không có nút tương đương trong Node-RED. |
 
-## Hoàn toàn không được hỗ trợ
+## Nút của cộng đồng
 
-**Hầu hết các nút cộng đồng của Node-RED.** Chúng là các gói npm cần Node.js. Không có cách nào để một gói cần Node chạy được ở đây. Những nút mà một nhà máy dựa vào, Modbus, các nút dashboard (HotLoop Glass), PostgreSQL và email, chạy nguyên bản dưới tên loại riêng của chúng: xem node-red-types.md. Mọi nút khác tự thất bại, kèm tên loại của nó, và phần còn lại của luồng vẫn khởi động.
+**Nút gốc cho những nút nhà máy dựa vào nhiều nhất.** Modbus, các nút bảng điều khiển (HotLoop Glass), PostgreSQL và e-mail chạy gốc dưới tên kiểu riêng: xem node-red-types.md. Một nút không có kiểu gốc tự thất bại, nêu tên kiểu của nó, và phần còn lại của luồng vẫn khởi động.
 
 ## JSONata
 

@@ -13,7 +13,7 @@ description: "把 UniFi 控制台的交换机、端口、PoE、WAN 故障切换�
 
 1. **在控制台上创建本地账户。** Settings、Admins & Users、Add Admin，勾选 **Restrict to Local Access Only**，角色选 **View Only**。Ubiquiti 云账户只能通过应用登录：它需要 MFA，控制台对脚本会返回 403。我们的账户叫 `hotloop-ro`。
 2. **添加设备。** 协议填 `unifi`，地址填控制台的 URL：运行 UniFi OS 的控制台（Cloud Gateway、Dream Machine、UniFi OS Server）用 `https://host`，自托管的 Network Application 用 `https://host:8443`。轮询间隔 15 秒比较合适；无论如何设置，驱动读取同一个控制台的间隔都不会短于 10 秒。
-3. **不填指纹先保存。** 第一次连接会故意失败，并给出控制台所出示证书的指纹。请确认这确实是您的控制台（控制台会显示它的证书，或者把 `openssl s_client -connect host:443` 的输出通过 `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
+3. **不填指纹先保存。** 第一次连接会失败，并给出控制台所出示证书的指纹。请确认这确实是您的控制台（控制台会显示它的证书，或者把 `openssl s_client -connect host:443` 的输出通过 `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
    | sha256sum` 处理，得到的结果相同），把它粘贴到 `certFingerprint`，然后保存。
 4. 变量会在下一次轮询时自动创建。见下文。
 

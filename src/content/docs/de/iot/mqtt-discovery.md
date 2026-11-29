@@ -209,9 +209,9 @@ Wo das Format einen Filter anders dokumentiert als das Standard-Jinja, folgt Hot
 
 Werte werden so dargestellt, wie es Pythons `str()` tut, weil dagegen die Konfigurationen jedes Publishers geschrieben wurden: `True`, `None`, `21.0` bleibt `21.0`. Das ist nicht kosmetisch. Zigbee2MQTTs Kontaktsensor kündigt `payload_on: false` an und passt auf das dargestellte `False`.
 
-**Ein fehlender Schlüssel ist ein Fehler, außer er wurde behandelt.** `{{ value_json.temperature }}` bei einer Nutzlast ohne ihn ist ein schlechter Messwert, der das sagt, kein leerer String. `default`, `is defined` und ein bloßes `{% if value_json.x %}` behandeln ihn absichtlich und sind in Ordnung.
+**Ein fehlender Schlüssel ist ein Fehler, außer er wurde behandelt.** `{{ value_json.temperature }}` bei einer Nutzlast ohne ihn ist ein schlechter Messwert, der das sagt, kein leerer String. `default`, `is defined` und ein bloßes `{% if value_json.x %}` behandeln ihn und sind in Ordnung.
 
-**Außerhalb der Teilmenge wird abgelehnt, wenn die Konfiguration eintrifft**, mit Stelle: „value template not supported: filter `regex_findall_index` is not supported at column 12“. Die Komponente wird trotzdem angelegt, damit man sieht, dass es sie gibt, und sie liest mit dieser Begründung schlecht. Es gibt kein bestmögliches Teil-Rendering und kein „stattdessen die Rohnutzlast verwenden“. Zwei echte Templates werden absichtlich abgelehnt: `now()` (ein Wert, der davon abhängt, wann HotLoop ihn ausgewertet hat, ist kein Messwert des Geräts), und ein Zigbee2MQTT-Ereignis-Template, das Regex-Muster mit Namensräumen und `regex_findall` baut.
+**Außerhalb der Teilmenge wird abgelehnt, wenn die Konfiguration eintrifft**, mit Stelle: „value template not supported: filter `regex_findall_index` is not supported at column 12“. Die Komponente wird trotzdem angelegt, damit man sieht, dass es sie gibt, und sie liest mit dieser Begründung schlecht. Es gibt kein bestmögliches Teil-Rendering und kein „stattdessen die Rohnutzlast verwenden“. Zwei echte Templates werden abgelehnt: `now()` (ein Wert, der davon abhängt, wann HotLoop ihn ausgewertet hat, ist kein Messwert des Geräts), und ein Zigbee2MQTT-Ereignis-Template, das Regex-Muster mit Namensräumen und `regex_findall` baut.
 
 Grenzen: 4 KiB Template, Verschachtelung 32 tief, 64 KiB Ausgabe, 64-Bit-Ganzzahlen (ein Überlauf ist ein Fehler, kein Umbruch).
 
@@ -297,7 +297,7 @@ Ein Client je Broker, `hotloop-disc-embedded`, geteilt vom Listener und vom Trei
 
 Viele Anlagen betreiben schon einen Broker: einen Mosquitto, der die UNS ist, den, den eine Zigbee2MQTT-Box mitgebracht hat. HotLoop hört auch auf diese. Einstellungen, MQTT, Broker hinzufügen: eine ID (sie benennt den Broker in jedem Gerät, das von ihm kam), wo er ist, ein Zugang und das Präfix, unter dem seine Publisher ankündigen. Der Broker muss nicht an sein, und HotLoop braucht dafür nicht den eingebetteten.
 
-Drei Dinge sind anders als bei HotLoops eigenem Broker, mit Absicht:
+Drei Dinge sind anders als bei HotLoops eigenem Broker:
 
 - **Geräte warten im Posteingang.** An einem betriebsamen Anlagen-Broker heißt „von selbst erscheinen“ dreihundert Geräte auf dem Bildschirm vor dem Mittagessen. Ein angekündigtes Gerät wird also auf der Bildschirmseite Erkannt aufgelistet, ohne etwas anzulegen und ohne zu lesen, bis jemand es annimmt. Dann wird es angelegt, es liest, und seine Punkte lassen sich wie jeder andere scharf schalten. Ein Broker, dem Sie zutrauen, alles bei Ihnen abzuladen, lässt sich auf „Geräte erscheinen von selbst“ umstellen.
 - **Kein Last Will.** HotLoop verbindet sich ohne einen. Ein `offline`-Will an einem gemeinsamen Broker würde jedem anderen Publisher darauf sagen, dass etwas verschwunden ist, obwohl es nur HotLoop war. Die Tests prüfen das CONNECT-Paket selbst und ziehen der Verbindung den Stecker, um zu beweisen, dass nichts gesagt wird.

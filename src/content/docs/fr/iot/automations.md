@@ -310,7 +310,7 @@ Le script s'exécute comme `script:<id>`, avec la source de cette règle, `autom
 
 ### apply_recipe
 
-Applique une [recette](/fr/iot/recipes/) : un ensemble de consignes qui partent ensemble, une qualité de produit ou un changement de série. `params` sont ses paramètres et `paramExpressions` sont évaluées quand l'étape s'exécute et fusionnées par-dessus ; `version` applique volontairement une version plus ancienne, et omise, c'est la version courante.
+Applique une [recette](/fr/iot/recipes/): un ensemble de consignes qui partent ensemble, une qualité de produit ou un changement de série. `params` sont ses paramètres et `paramExpressions` sont évaluées quand l'étape s'exécute et fusionnées par-dessus; `version` applique une version plus ancienne, et omise, c'est la version courante.
 
 ```json
 {
@@ -363,7 +363,7 @@ Ce qui se passe quand une règle est déclenchée alors qu'une exécution préc�
 | `restart` | abandonne l'exécution en cours et recommence |
 | `parallel` | exécute les deux |
 
-`queue` est plafonnée à une exécution en attente, exprès. Une règle qui n'arrive pas à suivre accumulerait sinon un retard de commandes qui partiraient toutes contre une usine dont l'état a changé entre-temps.
+`queue` est plafonnée à une exécution en attente. Une règle qui n'arrive pas à suivre accumulerait sinon un retard de commandes qui partiraient toutes contre une usine dont l'état a changé entre-temps.
 
 `minIntervalSec` limite le débit quel que soit le rythme des déclenchements, une sécurité contre un tag qui vibre et use un appareil jusqu'à la corde. Une exécution manuelle depuis l'interface ou MCP contourne la limite de débit (quelqu'un l'a voulu) mais pas le mode d'exécution (deux exécutions simultanées sont aussi dangereuses, qui que ce soit qui les lance).
 

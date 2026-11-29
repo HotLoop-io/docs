@@ -22,7 +22,7 @@ under the same lock. A restart gets your counter back and it carries on from
 there, and a `CompareAndSwap` against a value that came back from disk still
 works, including the integer a function node stored.
 
-What you give up is on purpose: writes are behind. A changed value waits
+What you give up: writes are behind. A changed value waits
 `store.context.flushInterval` (30 seconds) and everything changed in that window
 goes to the file in one transaction. Ten thousand increments of one counter in a
 window are one row written. A value set to what it already was is no write at
@@ -114,7 +114,7 @@ fill the quota with a queue nobody can see.
 
 **While the wire is healthy there is a loss window.** What is in memory is the
 target's inbox and the call it is making, and a `kill -9` or a power cut takes
-it. That is the price of writing nothing, and we accepted it on purpose: with an
+it. That is the price of writing nothing, and we accepted it: with an
 inbox of 1024 and a fast target it is the messages from about one poll. Once the
 wire is spilling, which is when the target is down and the data is at risk, there
 is no window. The kill -9 test below is done mid-outage for that reason, with the

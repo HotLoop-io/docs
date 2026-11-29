@@ -32,7 +32,7 @@ The reading is HotLoop core's CODESYS connector, which is the OPC UA driver plus
 
 ## What it does by itself
 
-Once HotLoop and the node's own runtime both answer, the provisioner sets up the profile's device, its variables, its alarms, and its screen. Then it looks again every five minutes. A variable of the profile that the PLC has gained since is added. One the PLC no longer has reads bad with the server's reason. The screen and the alarms are made when missing and replaced only when the profile's `revision` is higher than the one that made them, so a change a person made survives until a newer profile is shipped on purpose.
+Once HotLoop and the node's own runtime both answer, the provisioner sets up the profile's device, its variables, its alarms, and its screen. Then it looks again every five minutes. A variable of the profile that the PLC has gained since is added. One the PLC no longer has reads bad with the server's reason. The screen and the alarms are made when missing and replaced only when the profile's `revision` is higher than the one that made them, so a change a person made survives until a newer profile is shipped.
 
 ## What it won't do
 

@@ -158,7 +158,7 @@ networkPolicy:
 
 HotLoop 目前用它做什么：暂时什么都不做。HotLoop 自己没有蓝牙、Z-Wave 或 USB 串口的代码（Zigbee 通过 MQTT 上的 Zigbee2MQTT 桥接而来，见[内置 MQTT 代理](/zh-hans/iot/broker/)）；这是某个功能，或读取无线电的 sidecar，所需要的访问，在被要求之前就已就位。
 
-代价，是有意且已决定的：pod 在节点上是 root（特权，带有节点的 `/dev`）,chart 的 NetworkPolicy 默认值对其覆盖范围仍然开启。pod 仍留在 pod 网络上。用 `--set hardware.privileged=false --set hardware.usbDevices.enabled=false --set hardware.bluetooth.enabled=false` 可关闭任意部分；三个全部关闭时，渲染结果逐行与 4.19.6 渲染的 pod 相同（非 root、丢弃所有 capability、只读根、pod 网络）。对于需要节点网络的场景，设置 `hardware.bluetooth.hostNetwork=true`（或 `hostNetwork=true`）：页面随后在节点的每个地址上通过 `service.targetPort` 应答，每个节点每个端口一个 HotLoop,NetworkPolicy 不适用于该 pod，并且 `nodeSelector` 会把它固定到应该看到该无线电的节点。
+代价：pod 在节点上是 root（特权，带有节点的 `/dev`）,chart 的 NetworkPolicy 默认值对其覆盖范围仍然开启。pod 仍留在 pod 网络上。用 `--set hardware.privileged=false --set hardware.usbDevices.enabled=false --set hardware.bluetooth.enabled=false` 可关闭任意部分；三个全部关闭时，渲染结果逐行与 4.19.6 渲染的 pod 相同（非 root、丢弃所有 capability、只读根、pod 网络）。对于需要节点网络的场景，设置 `hardware.bluetooth.hostNetwork=true`（或 `hostNetwork=true`）：页面随后在节点的每个地址上通过 `service.targetPort` 应答，每个节点每个端口一个 HotLoop,NetworkPolicy 不适用于该 pod，并且 `nodeSelector` 会把它固定到应该看到该无线电的节点。
 
 ### 边缘部署
 

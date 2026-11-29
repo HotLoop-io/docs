@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-C'est voulu. Un bouton que n'importe qui sur le serveur peut presser n'est pas une valeur par défaut à livrer : les serveurs accumulent du monde.
+Un bouton que n'importe qui sur le serveur peut presser n'est pas une valeur par défaut à livrer : les serveurs accumulent du monde.
 
 **Qui a pressé.** Un acquittement depuis Discord est enregistré sous `discord:<username>#<user id>` (l'identifiant, car un nom d'utilisateur Discord peut changer et l'identifiant non), avec la note « acknowledged from Discord by alice (1010...) ». Pour l'enregistrer sous l'utilisateur HotLoop, associez-les : `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. L'association ne fait que nommer l'acteur. Elle ne vérifie pas les permissions de l'utilisateur HotLoop : c'est le rôle Discord qui décide qui peut presser.
 
@@ -334,7 +334,7 @@ Une étape est due `afterMinutes` après la précédente, et la première étape
 La chaîne vaut pour une occurrence d'une alarme, et elle s'arrête, avec une ligne qui dit pourquoi, quand l'un de ces cas se produit :
 
 - **Quelqu'un l'acquitte.** De n'importe où : l'écran d'alarmes, le bouton Acquitter sur ntfy ou Discord, l'API, une automatisation. Tous finissent dans le moteur d'alarmes, et avant chaque étape l'escaladeur demande au moteur si cette occurrence est toujours non acquittée. Un crochet qui arrive en retard ne peut pas lui faire prévenir pour une alarme que quelqu'un a déjà traitée.
-- **Elle revient à la normale.** L'alarme est toujours dans la liste d'alarmes et attend un acquittement, mais personne n'est réveillé pour quelque chose qui s'est réglé tout seul. C'est un choix que nous avons fait exprès ; changez le seuil ou les étapes si vous en voulez un autre.
+- **Elle revient à la normale.** L'alarme est toujours dans la liste d'alarmes et attend un acquittement, mais personne n'est réveillé pour quelque chose qui s'est réglé tout seul. Changez le seuil ou les étapes si vous en voulez un autre.
 - **Elle est mise en attente.**
 - **Elle se redéclenche.** C'est une nouvelle occurrence avec sa propre chaîne, comptée depuis son propre déclenchement. La chaîne d'hier ne prévient jamais pour l'alarme d'aujourd'hui.
 

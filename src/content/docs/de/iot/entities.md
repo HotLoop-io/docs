@@ -69,13 +69,13 @@ Die ersten drei leiten sich von dem ab, was die Entität umhüllt, und genau das
 
 Wird ein Tag gelöscht, werden seine Entitäten **verwaist**, nicht gelöscht: `orphaned_at` wird gesetzt und der Zustand wird `unavailable`. Kommt derselbe Tag zurück, über den Tag-Editor oder einen erneuten Import per Browse, findet das Register die verwaiste Entität über `unique_id` und übernimmt sie wieder. Ihre entity_id, ihr Name, ihre Geräteklasse, ihr Symbol und jede andere Anpassung kommen mit ihr zurück.
 
-Das ist Absicht. In einem Werk wird ein Tag viel öfter gelöscht und neu importiert, als jemand "vergiss alles über diesen Punkt" meint, und eine Automatisierung, die `sensor.oven_temperature` nennt, soll dabei weiterlaufen.
+In einem Werk wird ein Tag viel öfter gelöscht und neu importiert, als jemand "vergiss alles über diesen Punkt" meint, und eine Automatisierung, die `sensor.oven_temperature` nennt, soll dabei weiterlaufen.
 
 Ein ganzes Gerät zu löschen ist etwas anderes: Seine Entitäten gehen mit ihm, genau wie seine Tags. Das schließt ein Komposit ein, dessen Tags alle auf diesem Gerät liegen. Ein Komposit, das mehrere Geräte umspannt, gehört zu keinem und verliert nur seinen Zustand, wenn eines davon geht.
 
 Alarm-Entitäten folgen ihren Alarmdefinitionen nach denselben Regeln: Löschen Sie die Definition, wird ihre Entität verwaist; speichern Sie eine Definition mit derselben ID, wird sie wieder übernommen.
 
-Ein Komposit wird nie verwaist. Es wurde absichtlich gebaut und bleibt deshalb, bis jemand es löscht; solange einer seiner Tags fehlt, ist es `unavailable`.
+Ein Komposit wird nie verwaist. Es wurde gebaut und bleibt deshalb, bis jemand es löscht; solange einer seiner Tags fehlt, ist es `unavailable`.
 
 `DELETE /api/entities/{entity_id}` löscht ein Komposit oder eine verwaiste Entität. Es lehnt (409) die Entität eines Tags oder einer Alarmdefinition ab, die noch hat, was sie umhüllt, und sagt, wie sie verschwindet: erst den Tag oder die Definition löschen, dann die verwaiste Entität. Eine lebendige zu löschen würde nur dazu führen, dass der nächste Abgleich sie unter einer neuen ID wieder anlegt und bis dahin alles bricht, was sie nennt. Um sie von Bildschirmen zu nehmen, blenden Sie sie aus oder deaktivieren Sie sie.
 
@@ -182,7 +182,7 @@ Eine Geräteklasse sagt, was ein Wert ist (`temperature`, `pressure`, `volume_fl
 
 ## API
 
-Die Entitäts-Endpunkte verwenden Feldnamen in snake_case (`entity_id`, `last_changed`) statt des sonst in dieser API üblichen camelCase. Das ist Absicht: Die Entitäts-API gibt es, damit alles, was diese Form schon versteht, auch diese versteht.
+Die Entitäts-Endpunkte verwenden Feldnamen in snake_case (`entity_id`, `last_changed`) statt des sonst in dieser API üblichen camelCase. Die Entitäts-API gibt es, damit alles, was diese Form schon versteht, auch diese versteht.
 
 | Endpunkt | Berechtigung | Zweck |
 |---|---|---|
@@ -633,7 +633,7 @@ Beide folgen dem Hook `OnStateChanged` der Engine, weshalb die Regeln in [Wie di
 
 **Entitäten** listet jede Entität unter ihrem Platz im Anlagenbaum (ihrem eigenen, sonst dem ihres Geräts), mit dem Baum an der Seite, und filtert nach Platz, Domäne, Bezeichnung, Text und Qualität. Innerhalb eines Platzes kommen zuerst die Anlagen (Alarme, Motoren, Ventile, Regelkreise, Selects, Tasten, Zähler), dann das, was bedient werden kann, dann die Rohmesswerte.
 
-Standardmäßig zeigt der Bildschirm jedes Signal einmal. Das Entitätsmodell gibt einem Punkt absichtlich mehrere Entitäten, und jede behält ihre ID, aber als Kacheln gezeichnet ist das dasselbe Signal zwei- oder dreimal: Ein scharfer Tag ist ein Sensor und ein Schalter, und ein in einen Motor gebundener Tag ist immer noch sein eigener Sensor. An einer echten Linie verdoppelte das ungefähr die Kacheln und begrub die Anlagen. Also faltet der Bildschirm:
+Standardmäßig zeigt der Bildschirm jedes Signal einmal. Das Entitätsmodell gibt einem Punkt mehrere Entitäten, und jede behält ihre ID, aber als Kacheln gezeichnet ist das dasselbe Signal zwei- oder dreimal: Ein scharfer Tag ist ein Sensor und ein Schalter, und ein in einen Motor gebundener Tag ist immer noch sein eigener Sensor. An einer echten Linie verdoppelte das ungefähr die Kacheln und begrub die Anlagen. Also faltet der Bildschirm:
 
 - Die Lese-Entität eines Tags sitzt hinter seiner Steuer-Entität. Der Schalter oder die Zahl ist die Kachel, da sie schon den Live-Zustand zeigt, und ihr Fenster sagt "auch verfügbar als" mit der entity_id des Sensors, für jeden, der eine Automatisierung oder einen Agenten daran anschließt.
 - Ein in ein Komposit gebundener Tag sitzt im Komposit, beide seiner Entitäten. Das Fenster des Komposits listet seine Signale: die Rollen, den Tag, was er jetzt liest, und seine Lese- und Steuer-entity_ids. Ein Tag in zwei Kompositen kommt nach Namen in das erste.

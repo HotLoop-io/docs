@@ -48,7 +48,7 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-在跟随 `:stable` 的盒子上，下一次更新就能修复，因为 `:stable` 会移到最新的版本，而它认识每一个迁移。在此之前，该单元停在“activating”。这是故意的：一个停机并说明原因的盒子，胜过一个在运行却出错的盒子。
+在跟随 `:stable` 的盒子上，下一次更新就能修复，因为 `:stable` 会移到最新的版本，而它认识每一个迁移。在此之前，该单元停在“activating”。一个停机并说明原因的盒子，胜过一个在运行却出错的盒子。
 
 无论启动时是否迁移（`HOTLOOP_DB_MIGRATE`），保护机制都会运行，恢复数据时也会运行，因为恢复以同样的方式打开数据库。保护机制出现之前的数据库没有 `app_version` 列，也不可能包含比读取它的版本更新的迁移，所以它可以启动；该列会在带有保护机制的版本首次启动时添加。
 

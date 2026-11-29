@@ -17,7 +17,7 @@ Nessun file Docker Compose, e non ce ne sarà uno. Quadlet affida il container a
 
 ## Cosa serve a ogni installazione
 
-Qualunque strada scegliate, Flow non si avvia senza tre cose, e ognuno di questi rifiuti è voluto:
+Qualunque strada scegliate, Flow non si avvia senza tre cose:
 
 - **Un account amministratore.** Un nome utente e un **hash bcrypt** della sua password, mai la password stessa. `hotloop-flow hash-password -password '...'` ne genera uno, e l'immagine può eseguirlo per voi. Tutto ciò che non è un hash bcrypt è un errore di avvio, quindi una password in chiaro non può finire in un file di configurazione per caso.
 - **Un segreto delle credenziali.** Cifra ogni password di broker e ogni accesso a database che i vostri flussi contengono. **Se lo perdete, quelle credenziali sono perse**, e sembra un avvio perfettamente pulito finché MQTT non smette di autenticarsi. Generatelo una volta, conservatelo in un posto che sopravviva alla macchina e non lasciate che nulla lo rigeneri.
@@ -54,7 +54,7 @@ helm install line3-flows hotloop-flow/hotloop-flow \
 
 ### Un'istanza, un pod
 
-Multi-istanza significa più **release**, non più repliche, e il chart fissa `replicaCount: 1` di proposito. Flow detiene lo stato dei flussi e connessioni aperte verso broker e PLC, quindi due pod dietro un solo Service si sottoscriverebbero entrambi e scriverebbero entrambi, e il vostro historian riceverebbe tutto due volte senza dirlo. Ne serve di più? Installate una seconda release con i propri flussi.
+Multi-istanza significa più **release**, non più repliche, e il chart fissa `replicaCount: 1`, il che mantiene un'unica fonte di verità per l'istanza. Flow detiene lo stato dei flussi e connessioni aperte verso broker e PLC, quindi due pod dietro un solo Service si sottoscriverebbero entrambi e scriverebbero entrambi, e il vostro historian riceverebbe tutto due volte senza dirlo. Ne serve di più? Installate una seconda release con i propri flussi.
 
 ### Risorse
 

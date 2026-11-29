@@ -48,7 +48,7 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-`:stable`을 따르는 박스에서는 다음 업데이트가 이를 해결합니다. `:stable`이 모든 마이그레이션을 아는 최신 릴리스로 옮겨 가기 때문입니다. 그때까지 유닛은 "activating"에 머뭅니다. 의도된 동작입니다. 멈춰 있으면서 이유를 알려 주는 박스가, 동작하면서 틀린 박스보다 낫습니다.
+`:Stable`을 따르는 박스에서는 다음 업데이트가 이를 해결합니다. `:stable`이 모든 마이그레이션을 아는 최신 릴리스로 옮겨 가기 때문입니다. 그때까지 유닛은 "activating"에 머뭅니다. 멈춰 있으면서 이유를 알려 주는 박스가, 동작하면서 틀린 박스보다 낫습니다.
 
 가드는 시작 시 마이그레이션 여부(`HOTLOOP_DB_MIGRATE`)와 관계없이, 그리고 같은 방식으로 데이터베이스를 여는 복원 때에도 실행됩니다. 가드 이전의 데이터베이스는 `app_version` 열이 없고, 읽는 릴리스보다 새로운 마이그레이션을 가질 수 없으므로 시작합니다. 열은 가드가 있는 릴리스가 처음 시작될 때 추가됩니다.
 

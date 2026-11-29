@@ -104,7 +104,7 @@ Når du lagrer enheten, send plassholderen (eller utelat nøkkelen) for å behol
 
 Det meste av API-et er camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), slik det har vært siden første versjon og slik `TagValue`-kontrakten til EmberNet-dashbordet krever.
 
-Endepunktene for entiteter, tilstander, tjenester, utstyr og etiketter er snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). Det er med vilje: entitets-API-et bruker den vanlige formen for entitet, tilstand og tjeneste, slik at alt som allerede snakker den, snakker dette også, og utstyrstreet er områderegisteret i entitetsmodellen, formet for de samme brukerne. Der de to møtes, beholder hver side sin egen skrivemåte: en enhet har `equipmentId`, en entitet har `equipment_id`.
+Endepunktene for entiteter, tilstander, tjenester, utstyr og etiketter er snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). Entitets-API-et bruker den vanlige formen for entitet, tilstand og tjeneste, slik at alt som allerede snakker den, snakker dette også, og utstyrstreet er områderegisteret i entitetsmodellen, formet for de samme brukerne. Der de to møtes, beholder hver side sin egen skrivemåte: en enhet har `equipmentId`, en entitet har `equipment_id`.
 
 ### Tidspunkter, varigheter og tag-nøkler
 
@@ -427,7 +427,7 @@ For kubelet og lastbalansererne. Ingen av dem trenger en økt: en probe har inge
 
 ### `GET /healthz`
 
-Liveness. `200` med teksten `ok` så lenge prosessen serverer HTTP. Den rører ikke databasen, med vilje: et databaseavbrudd skal ta poden ut av rotasjon, ikke få den startet på nytt i en løkke.
+Liveness. `200` med teksten `ok` så lenge prosessen serverer HTTP. Den rører ikke databasen: et databaseavbrudd skal ta poden ut av rotasjon, ikke få den startet på nytt i en løkke.
 
 ### `GET /readyz`
 
@@ -1515,7 +1515,7 @@ Fjerner den fra alt som bærer den. `{"deleted":"critical"}`, eller `404`.
 
 ### `PUT /api/devices/{id}/labels`
 
-`{"labels": ["critical"]}` erstatter hele settet på en enhet. Svarer `{"id":"tank-farm","labels":["critical"]}`. Hver etikett må finnes (`400` med navnene på de som mangler), og enheten også (`404`). Etiketter er med vilje ikke en del av `POST /api/devices`: hver klient som lagrer en enhet sender hele enheten uten dem, og ville slettet dem ved hver lagring.
+`{"labels": ["critical"]}` erstatter hele settet på en enhet. Svarer `{"id":"tank-farm","labels":["critical"]}`. Hver etikett må finnes (`400` med navnene på de som mangler), og enheten også (`404`). Etiketter er ikke en del av `POST /api/devices`: hver klient som lagrer en enhet sender hele enheten uten dem, og ville slettet dem ved hver lagring.
 
 ## Alarmer
 
@@ -1809,7 +1809,7 @@ Bruker den. Operatører har `recipes.apply`. En oppskrift som nevner en egen til
 {"params":{"speed":250},"reason":"grade A for the 2pm run","version":0,"resume":0}
 ```
 
-Alt er valgfritt, og det er bodyen også. `version` bruker en eldre versjon med vilje; utelatt, den gjeldende. `resume` er id-en til en tidligere bruk av denne oppskriften som stoppet halvveis: målene som ikke ble skrevet går ut som en ny bruk, med dens versjon og parametere, og `parent` sier hvilken den fullfører.
+Alt er valgfritt, og det er bodyen også. `version` bruker en eldre versjon; utelatt, den gjeldende. `resume` er id-en til en tidligere bruk av denne oppskriften som stoppet halvveis: målene som ikke ble skrevet går ut som en ny bruk, med dens versjon og parametere, og `parent` sier hvilken den fullfører.
 
 Den svarer når hver verdi er skrevet og lest tilbake, noe som tar opptil oppskriftens `verify_sec`:
 
@@ -2038,7 +2038,7 @@ Erstatter hele policyen, ikke en patch, og svarer det `GET` ville svart. Den gje
 
 ### `POST /api/notify/ack/{token}`
 
-**Kvitter**-knappen på en ntfy-varsling. Telefonen som trykker på den har ingen sesjon å sende, så det er **ingen sesjon og ingen tillatelse**: det signerte tokenet i stien er autorisasjonen, og alt det autoriserer er å kvittere ett tilfelle av én alarm, én gang, før det utløper (`HOTLOOP_NOTIFY_ACK_TTL`, 12 timer som standard). En knapp fra gårsdagens tur kan ikke kvittere dagens. Det er en `POST` med vilje: lenkeforhåndsvisere og sikkerhetsskannere åpner lenker på egen hånd, og en alarm må aldri kvitteres av en robot. Ingen body. Den svarer med alarmen som kvittert (formen, fra håndtereren; de andre eksemplene i dette dokumentet ble tatt opp fra en kjørende Gateway, dette ble ikke det, fordi den Gatewayen ikke hadde ntfy):
+**Kvitter**-knappen på en ntfy-varsling. Telefonen som trykker på den har ingen sesjon å sende, så det er **ingen sesjon og ingen tillatelse**: det signerte tokenet i stien er autorisasjonen, og alt det autoriserer er å kvittere ett tilfelle av én alarm, én gang, før det utløper (`HOTLOOP_NOTIFY_ACK_TTL`, 12 timer som standard). En knapp fra gårsdagens tur kan ikke kvittere dagens. Det er en `POST`: lenkeforhåndsvisere og sikkerhetsskannere åpner lenker på egen hånd, og en alarm må aldri kvitteres av en robot. Ingen body. Den svarer med alarmen som kvittert (formen, fra håndtereren; de andre eksemplene i dette dokumentet ble tatt opp fra en kjørende Gateway, dette ble ikke det, fordi den Gatewayen ikke hadde ntfy):
 
 ```json
 {"acknowledged":true,"alarmId":"extruder-temp-hi","name":"Extruder temperature high","state":"ack-active","ackedBy":"notify:ntfy"}
@@ -2064,7 +2064,7 @@ Svaret bærer `Access-Control-Allow-Origin: *` slik at ntfy-webappen kan trykke 
 
 ## Sikkerhetskopier
 
-Logiske databaseøyeblikksbilder, bare med tabelldata. Trenger `HOTLOOP_BACKUP_ENABLED`. Begge bare for administratorer: en liste viser radantallet i hver tabell, brukere og sesjoner inkludert. **Det finnes ikke noe gjenopprettingsendepunkt**, med vilje: gjenoppretting er et flagg på binærfilen, kjørt én gang av noen som vet at databasen er ment å ta imot den, aldri et nettverkskall mot en som er i drift. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#gjenopprette-en-sikkerhetskopi).
+Logiske databaseøyeblikksbilder, bare med tabelldata. Trenger `HOTLOOP_BACKUP_ENABLED`. Begge bare for administratorer: en liste viser radantallet i hver tabell, brukere og sesjoner inkludert. **Det finnes ikke noe gjenopprettingsendepunkt**: gjenoppretting er et flagg på binærfilen, kjørt én gang av noen som vet at databasen er ment å ta imot den, aldri et nettverkskall mot en som er i drift. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#gjenopprette-en-sikkerhetskopi).
 
 ### `GET /api/backup`
 

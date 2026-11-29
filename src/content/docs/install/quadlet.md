@@ -63,7 +63,7 @@ History writes all day, and SD cards die of exactly that.
 ### Why every product uses the same names
 
 The unit names, the volume names and the secret names are identical in
-`iot/`, `edge/` and `gateway/`, on purpose. Moving a box up a product is
+`iot/`, `edge/` and `gateway/`. Moving a box up a product is
 copying the bigger product's `hotloop.container` and `hotloop-db.container`
 over yours:
 

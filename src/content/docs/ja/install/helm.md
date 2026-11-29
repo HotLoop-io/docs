@@ -158,7 +158,7 @@ networkPolicy:
 
 現時点で HotLoop がこれで行うことは、まだ何もありません。HotLoop には Bluetooth、Z-Wave、USB シリアル用の独自のコードがありません(Zigbee は MQTT 上の Zigbee2MQTT ブリッジ経由で入ります。[組み込みの MQTT ブローカー](/ja/iot/broker/)を参照)。これは、機能や無線機を読むサイドカーが必要とするアクセスを、求められる前に用意しておくものです。
 
-その代償は、意図したもので、決定済みです。ポッドはノード上で root(特権、ノードの `/dev` 付き)で、チャートの NetworkPolicy の既定は、それが対象とする範囲についてオンのままです。ポッドはポッドネットワークに留まります。`--set hardware.privileged=false --set hardware.usbDevices.enabled=false --set hardware.bluetooth.enabled=false` でどの部分もオフにでき、3 つともオフにすると、出力は 1 行ずつ 4.19.6 が出力したポッド(root でなく、すべての capability を削除、読み取り専用ルート、ポッドネットワーク)と同じです。ノードのネットワークが必要なものには、`hardware.bluetooth.hostNetwork=true`(または `hostNetwork=true`)を設定してください。すると、ページはノードのすべてのアドレスの `service.targetPort` で応答し、HotLoop はノードごと、ポートごとに 1 つになり、NetworkPolicy はポッドに適用されず、`nodeSelector` が、その無線機を見るべきノードにポッドを固定します。
+その代償は次のとおりです。ポッドはノード上で root(特権、ノードの `/dev` 付き)で、チャートの NetworkPolicy の既定は、それが対象とする範囲についてオンのままです。ポッドはポッドネットワークに留まります。`--set hardware.privileged=false --set hardware.usbDevices.enabled=false --set hardware.bluetooth.enabled=false` でどの部分もオフにでき、3 つともオフにすると、出力は 1 行ずつ 4.19.6 が出力したポッド(root でなく、すべての capability を削除、読み取り専用ルート、ポッドネットワーク)と同じです。ノードのネットワークが必要なものには、`hardware.bluetooth.hostNetwork=true`(または `hostNetwork=true`)を設定してください。すると、ページはノードのすべてのアドレスの `service.targetPort` で応答し、HotLoop はノードごと、ポートごとに 1 つになり、NetworkPolicy はポッドに適用されず、`nodeSelector` が、その無線機を見るべきノードにポッドを固定します。
 
 ### エッジのデプロイ
 

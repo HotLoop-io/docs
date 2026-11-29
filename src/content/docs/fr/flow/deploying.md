@@ -17,7 +17,7 @@ Pas de fichier Docker Compose, et il n'y en aura pas. Quadlet confie le conteneu
 
 ## Ce dont toute installation a besoin
 
-Quelle que soit la voie choisie, Flow ne démarre pas sans trois choses, et chacun de ces refus est voulu :
+Quelle que soit la voie choisie, Flow ne démarre pas sans trois choses:
 
 - **Un compte administrateur.** Un nom d'utilisateur et un **hash bcrypt** de son mot de passe, jamais le mot de passe lui-même. `hotloop-flow hash-password -password '...'` en génère un, et l'image peut l'exécuter pour vous. Tout ce qui n'est pas un hash bcrypt est une erreur de démarrage, si bien qu'un mot de passe en clair ne peut pas finir dans un fichier de configuration par accident.
 - **Un secret d'identifiants.** Il chiffre chaque mot de passe de broker et chaque identifiant de base de données que contiennent vos flux. **Perdez-le et ces identifiants disparaissent**, et cela ressemble à un démarrage parfaitement propre jusqu'à ce que MQTT cesse de s'authentifier. Générez-le une fois, stockez-le quelque part qui survive à la machine, et ne laissez jamais rien le régénérer.
@@ -54,7 +54,7 @@ helm install line3-flows hotloop-flow/hotloop-flow \
 
 ### Une instance, un pod
 
-Multi-instance signifie plusieurs **releases**, pas plusieurs réplicas, et le chart fixe `replicaCount: 1` volontairement. Flow détient l'état des flux et des connexions ouvertes vers des brokers et des automates, si bien que deux pods derrière un même Service s'abonneraient tous deux et écriraient tous deux, et votre historien recevrait tout en double sans rien dire. Besoin de plus ? Installez une seconde release avec ses propres flux.
+Multi-instance signifie plusieurs **releases**, pas plusieurs réplicas, et le chart fixe `replicaCount: 1`, ce qui garde une source de vérité unique pour l'instance. Flow détient l'état des flux et des connexions ouvertes vers des brokers et des automates, si bien que deux pods derrière un même Service s'abonneraient tous deux et écriraient tous deux, et votre historien recevrait tout en double sans rien dire. Besoin de plus ? Installez une seconde release avec ses propres flux.
 
 ### Ressources
 

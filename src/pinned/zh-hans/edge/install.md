@@ -5,7 +5,7 @@ sidebar:
   label: "安装"
 ---
 
-HotLoop Edge 首次发布于 4.18.10。镜像是 `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`，为 amd64、arm64 和 arm/v7 构建，图表是与产品系列其余部分同一个 Helm 仓库中的 `hotloop-edge`。两者都无需登录即可拉取。我们特意没有提供 Docker 或 Compose 路径，从会随会话一起结束的 shell 里直接敲一条 `podman run` 也不算安装。
+HotLoop Edge 首次发布于 4.18.10。镜像是 `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`，为 amd64、arm64 和 arm/v7 构建，图表是与产品系列其余部分同一个 Helm 仓库中的 `hotloop-edge`。两者都无需登录即可拉取。我们没有提供 Docker 或 Compose 路径，从会随会话一起结束的 shell 里直接敲一条 `podman run` 也不算安装。
 
 有集群就用 Helm。没有集群的工业 PC 或 Pi 用 Podman Quadlet。数据库只需选一次：TimescaleDB（默认）、普通 PostgreSQL，或完全不需要数据库容器的 SQLite 文件。
 
@@ -94,7 +94,7 @@ curl -s localhost:8080/api/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-新镜像在启动时迁移数据库，如果无法启动，Podman 会换回前一个镜像。数据库容器有意不跟随 `:stable`。更新做什么、回滚无法撤销什么，以及如何暂停更新直到你说可以，见 [安全更新](/zh-hans/install/auto-update/)。启用更新之前先做一次备份。
+新镜像在启动时迁移数据库，如果无法启动，Podman 会换回前一个镜像。数据库容器，因此数据库升级始终是由您来迈出的一步不跟随 `:stable`。更新做什么、回滚无法撤销什么，以及如何暂停更新直到你说可以，见 [安全更新](/zh-hans/install/auto-update/)。启用更新之前先做一次备份。
 
 ## 升级到更大的产品
 

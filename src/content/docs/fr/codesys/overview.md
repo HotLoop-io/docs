@@ -31,7 +31,7 @@ La lecture est faite par le connecteur CODESYS de HotLoop core, c'est-à-dire le
 
 ## Ce qu'il fait tout seul
 
-Quand HotLoop et le runtime du nœud répondent tous deux, le provisioner met en place l'appareil du profil, ses variables, ses alarmes et son écran. Puis il regarde de nouveau toutes les cinq minutes. Une variable du profil que l'automate a gagnée depuis est ajoutée. Une que l'automate n'a plus se lit comme mauvaise avec la raison donnée par le serveur. L'écran et les alarmes sont créés quand ils manquent et ne sont remplacés que lorsque le `revision` du profil est supérieur à celui qui les a créés, donc une modification faite par une personne survit jusqu'à ce qu'un profil plus récent soit livré exprès.
+Quand HotLoop et le runtime du nœud répondent tous deux, le provisioner met en place l'appareil du profil, ses variables, ses alarmes et son écran. Puis il regarde de nouveau toutes les cinq minutes. Une variable du profil que l'automate a gagnée depuis est ajoutée. Une que l'automate n'a plus se lit comme mauvaise avec la raison donnée par le serveur. L'écran et les alarmes sont créés quand ils manquent et ne sont remplacés que lorsque le `revision` du profil est supérieur à celui qui les a créés, donc une modification faite par une personne survit jusqu'à ce qu'un profil plus récent soit livré.
 
 ## Ce qu'il ne fera pas
 

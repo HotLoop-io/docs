@@ -11,7 +11,7 @@ Un flusso esegue un guest WASM tramite un plugin: un modulo firmato con un descr
 
 Un plugin può essere scritto in Rust, TinyGo, Zig o AssemblyScript invece che in JavaScript, così l'elaborazione del segnale che un flusso OT vuole davvero gira compilata, con un tetto di memoria con cui non si discute.
 
-L'ABI del guest è fatta di tre export, due dei quali sono hook dell'allocatore, ed è piccola di proposito. Ogni export è superficie d'attacco, e una cosa in più che ogni autore di guest deve fare bene.
+L'ABI del guest è fatta di tre export, due dei quali sono hook dell'allocatore, ed è piccola. Ogni export è superficie d'attacco, e una cosa in più che ogni autore di guest deve fare bene.
 
 | Export | Firma | Obbligatorio |
 |---|---|---|
@@ -21,7 +21,7 @@ L'ABI del guest è fatta di tre export, due dei quali sono hook dell'allocatore,
 
 Il risultato `i64` impacchetta un offset nei 32 bit alti e una lunghezza nei 32 bassi, e punta a una risposta JSON nella memoria del guest stesso. Tutto attraversa come JSON, quindi un guest in qualsiasi linguaggio può produrlo senza un compilatore di schemi condiviso.
 
-I limiti sono piccoli di proposito. Questo gira su hardware edge accanto ai flussi che contano davvero, e un nodo che ha bisogno di più dovrebbe doverlo dire:
+I limiti sono piccoli. Questo gira su hardware edge accanto ai flussi che contano davvero, e un nodo che ha bisogno di più dovrebbe doverlo dire:
 
 | Limite | l'interprete JavaScript | WASM |
 |---|---|---|

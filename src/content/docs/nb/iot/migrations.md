@@ -48,7 +48,7 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-På en boks som følger `:stable` fikser neste oppdatering det, for `:stable` flyttes til den nyeste utgivelsen, som kjenner hver migrering. Enheten står da i «activating». Det er med vilje: en boks som er nede og sier hvorfor, er bedre enn en boks som er oppe og feil.
+På en boks som følger `:stable` fikser neste oppdatering det, for `:stable` flyttes til den nyeste utgivelsen, som kjenner hver migrering. Enheten står da i «activating». En boks som er nede og sier hvorfor, er bedre enn en boks som er oppe og feil.
 
 Vernet kjører enten oppstarten migrerer eller ikke (`HOTLOOP_DB_MIGRATE`), og ved en gjenoppretting, som åpner databasen på samme måte. En database fra før vernet har ingen `app_version`-kolonne og kan ikke inneholde en migrering nyere enn utgivelsen som leser den, så den starter; kolonnen legges til ved første oppstart av en utgivelse som har vernet.
 

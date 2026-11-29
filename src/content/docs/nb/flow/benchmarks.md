@@ -9,7 +9,7 @@ Flow svarer på omtrent 15 000 forespørsler i sekundet på en stasjonær og omt
 
 ## Flyten
 
-Fem noder: et HTTP-endepunkt, tre egenskapsendringer, et svar. Ingenting i den er rask med vilje. Det er formen på en liten ekte flyt, som er det en ytelsestest av en flytmotor bør handle om. Lastgeneratoren er lukket sløyfe: hver klient sender neste forespørsel når den forrige kom tilbake, så den måler hva den andre enden kan ta unna og kan ikke produsere den misvisende forsinkelsen en åpen sløyfe melder når målet faller etter.
+Fem noder: et HTTP-endepunkt, tre egenskapsendringer, et svar. Det er formen på en liten ekte flyt, som er det en ytelsestest av en flytmotor bør handle om. Lastgeneratoren er lukket sløyfe: hver klient sender neste forespørsel når den forrige kom tilbake, så den måler hva den andre enden kan ta unna og kan ikke produsere den misvisende forsinkelsen en åpen sløyfe melder når målet faller etter.
 
 ## Kjør den selv
 

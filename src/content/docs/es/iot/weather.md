@@ -85,8 +85,8 @@ Los agentes leen y crean una estación con las herramientas que tiene toda entid
 
 `call_service` sobre una entidad meteorológica se rechaza: no admite servicios.
 
-## Lo que no hace
+## Lo que obtiene
 
-* No pronostica. No hay pronóstico sin preguntarle a otro, y HotLoop no lo hace.
-* No registra la temperatura de una estación como filas del registro, igual que ningún sensor. El historial es el del tag: la línea de tendencia del mosaico es la del tag de temperatura, y cada uno de los demás tags está en el historian como cualquier otro.
-* No lee una estación por usted. La estación llega primero como tags: añada su dispositivo (MQTT, Modbus u OPC UA) y luego enlace los tags.
+* **Las lecturas de su propia estación.** El tiempo es lo que mide su estación, sin ningún servicio de previsión de por medio.
+* **El historial es el del tag.** La línea de tendencia del mosaico es la del tag de temperatura, y todos los demás tags están en el historiador como cualquier otro.
+* **La estación llega primero como tags.** Añada su dispositivo (MQTT, Modbus u OPC UA) y luego enlace los tags.

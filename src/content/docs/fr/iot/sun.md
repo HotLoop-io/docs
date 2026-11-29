@@ -28,7 +28,7 @@ Sans elles, il n'y a pas d'entités du soleil, et une règle avec un déclencheu
 
 Elles sont de plateforme `sun`, elles se lisent et n'acceptent aucun service. `sun_up` est calculé exactement, il bascule donc à la seconde même où se déclenchent les déclencheurs de lever et de coucher, et non d'après l'élévation arrondie.
 
-L'élévation et l'azimut sont en degrés entiers, volontairement. Le soleil se déplace d'environ un quart de degré par minute. À un dixième de degré, cela ferait un nouvel état, une ligne de journal et un point d'historique toutes les 24 secondes, toute la journée, tous les jours, pour chaque capteur, pour une précision sur laquelle personne n'automatise. Une règle qui veut « le soleil est à plus de 10 degrés » l'obtient au degré près.
+L'élévation et l'azimut sont en degrés entiers. Le soleil se déplace d'environ un quart de degré par minute. À un dixième de degré, cela ferait un nouvel état, une ligne de journal et un point d'historique toutes les 24 secondes, toute la journée, tous les jours, pour chaque capteur, pour une précision sur laquelle personne n'automatise. Une règle qui veut « le soleil est à plus de 10 degrés » l'obtient au degré près.
 
 Sous le soleil de minuit ou dans la nuit polaire, le prochain coucher ou lever peut être à des semaines, et l'attribut dit quand. S'il n'y en a pas dans l'année, il indique `none within a year` au lieu d'être discrètement omis.
 

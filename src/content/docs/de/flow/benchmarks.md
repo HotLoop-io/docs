@@ -9,7 +9,7 @@ Flow beantwortet etwa 15.000 Anfragen pro Sekunde auf einem Desktop und etwa 13.
 
 ## Der Flow
 
-Fünf Knoten: ein HTTP-Endpunkt, drei Eigenschaftsänderungen, eine Antwort. Nichts darin ist absichtlich schnell. Es ist die Form eines kleinen echten Flows, und darum sollte es bei einem Benchmark einer Flow-Engine gehen. Der Lastgenerator arbeitet im geschlossenen Regelkreis: Jeder Client sendet die nächste Anfrage, wenn die letzte zurückkam, er misst also, was die Gegenseite aufnehmen kann, und kann nicht die irreführende Latenz erzeugen, die ein Generator mit offenem Kreis meldet, wenn das Ziel zurückfällt.
+Fünf Knoten: ein HTTP-Endpunkt, drei Eigenschaftsänderungen, eine Antwort. Es ist die Form eines kleinen echten Flows, und darum sollte es bei einem Benchmark einer Flow-Engine gehen. Der Lastgenerator arbeitet im geschlossenen Regelkreis: Jeder Client sendet die nächste Anfrage, wenn die letzte zurückkam, er misst also, was die Gegenseite aufnehmen kann, und kann nicht die irreführende Latenz erzeugen, die ein Generator mit offenem Kreis meldet, wenn das Ziel zurückfällt.
 
 ## Selbst ausführen
 
@@ -50,7 +50,7 @@ Gemessen auf einem Raspberry Pi 5 mit 8 GB, Takt auf 2.0 GHz begrenzt, als Pod a
 
 ### Was diese Zahlen nicht sind
 
-**Der HTTP-Durchsatz schließt den HTTP-Stack ein.** Mit Absicht: Das erlebt ein Client Ihres Flows. Es ist keine Messung des Schedulers. Die Engine-Zeilen sind es, ganz ohne E/A im Pfad.
+**Der HTTP-Durchsatz schließt den HTTP-Stack ein.** Das erlebt ein Client Ihres Flows. Es ist keine Messung des Schedulers. Die Engine-Zeilen sind es, ganz ohne E/A im Pfad.
 
 **Eine Flow-Form, eine Nutzlastgröße, eine Parallelität.** Ein Flow mit echter E/A, einer MQTT-Veröffentlichung oder einem Datenbankschreibvorgang, wird von dieser E/A dominiert. Diese Zahlen sind der Eigenaufwand der Laufzeit, kein Versprechen für jede Last.
 

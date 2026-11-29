@@ -91,7 +91,7 @@ and the database's can't.
   A tag that floated across majors would do it to a plant's historian during an
   unrelated restart. Pinning the major is the minimum, and not an "endpoint
   pin" in the sense the rule above is about. The one move HotLoop has made, 16
-  to 17, is `hotloop-db-upgrade.container`, run on purpose when you copy the
+  to 17, is `hotloop-db-upgrade.container`, run when you copy the
   new units in.
 - A **minor release** (16.14 to 16.15) needs no dump and restore. The same page
   adds that some "might require additional steps so always read the release

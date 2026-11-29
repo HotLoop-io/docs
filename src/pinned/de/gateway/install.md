@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Gateway {{hotloop}} wird als Container-Image für amd64 und arm64 ausgeliefert, etwa 37 MB auf amd64 und 35 MB auf arm64, dazu ein Helm-Chart. Beides lässt sich ohne Anmeldung laden. Es behält die Namen, unter denen es bis 4.17.0 erschien, Image `ghcr.io/hotloop-io/hotloop` und Chart `hotloop`, damit niemand, der es betreibt, etwas ändern muss. Läuft schon ein älteres Release? Nicht darüber installieren. [Upgrade](/de/gateway/upgrading/) beschreibt den Weg ab 4.17.0, ein schlichtes `helm upgrade`, und die Wege ab 4.16.0 und 4.3.1, die in Etappen gehen.
 
-Zwei Wege, es wirklich zu betreiben: das Helm-Chart auf jedem Kubernetes, k3s eingeschlossen, und Podman Quadlet auf einer Box ohne Cluster, weiter unten. Einen Docker- oder Compose-Weg gibt es absichtlich nicht, und ein bloßes `podman run` aus einer Shell, die mit der Sitzung stirbt, ist keine Installation.
+Zwei Wege, es wirklich zu betreiben: das Helm-Chart auf jedem Kubernetes, k3s eingeschlossen, und Podman Quadlet auf einer Box ohne Cluster, weiter unten. Einen Docker- oder Compose-Weg gibt es nicht, und ein bloßes `podman run` aus einer Shell, die mit der Sitzung stirbt, ist keine Installation.
 
 ## Helm
 
@@ -44,7 +44,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 Öffnen Sie `http://localhost:8080`. Dieses Admin-Konto ist ein Startkonto, kein Zurücksetzen-Schalter. Sobald es existiert, bewirkt eine Änderung von `auth.admin.password` plus Upgrade nichts, sodass ein in der Oberfläche gesetztes Passwort nie vom nächsten Deploy überschrieben wird.
 
-Fügen Sie jetzt ein Gerät hinzu, lassen Sie seine Tags erkennen und versuchen Sie, auf eines zu schreiben. Das geht nicht. Mit Absicht. Jeder Tag beginnt schreibgeschützt und wird einzeln scharf geschaltet, und `safety.allowWrites` bleibt aus, bis Sie entscheiden, dass dieser Pod Maschinen bewegen darf. Niemandes erster Tag mit HotLoop sollte damit enden, dass eine Presse etwas tut, worum niemand gebeten hat.
+Fügen Sie jetzt ein Gerät hinzu, lassen Sie seine Tags erkennen und versuchen Sie, auf eines zu schreiben. Das geht nicht. Jeder Tag beginnt schreibgeschützt und wird einzeln scharf geschaltet, und `safety.allowWrites` bleibt aus, bis Sie entscheiden, dass dieser Pod Maschinen bewegen darf. Niemandes erster Tag mit HotLoop sollte damit enden, dass eine Presse etwas tut, worum niemand gebeten hat.
 
 ## Boxzustand und Host-Mount
 
@@ -106,7 +106,7 @@ Schalten Sie den Timer von Podman einmal pro Box ein, und das Gateway aktualisie
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Der Datenbank-Container folgt absichtlich nicht `:stable`, und ein Update, das nicht startet, wird zurückgerollt. [Sichere Updates](/de/install/auto-update/) sagt, was ein Update tut, was ein Rollback nicht rückgängig machen kann und wie Sie Updates anhalten, bis Sie es sagen. Das sind die Units, die wirklich gelaufen sind: rootless unter systemd, auch ein Update, das migriert, dann nicht starten kann und zurückgerollt wird. Seitdem lief es auch auf Bare Metal (2026-11-17).
+Der Datenbank-Container folgt, damit ein Datenbank-Upgrade immer ein Schritt ist, den Sie selbst gehen nicht `:stable`, und ein Update, das nicht startet, wird zurückgerollt. [Sichere Updates](/de/install/auto-update/) sagt, was ein Update tut, was ein Rollback nicht rückgängig machen kann und wie Sie Updates anhalten, bis Sie es sagen. Das sind die Units, die wirklich gelaufen sind: rootless unter systemd, auch ein Update, das migriert, dann nicht starten kann und zurückgerollt wird. Seitdem lief es auch auf Bare Metal (2026-11-17).
 
 ## Danach
 

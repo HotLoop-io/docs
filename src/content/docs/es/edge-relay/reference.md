@@ -264,7 +264,7 @@ Llenar el tope, lo que hará una cola sin límite (`queueMaxBytes: 0`; el valor 
 
 ### Desde la App Store de EmberNet
 
-La tienda lista el relay como HotLoop Edge Relay, uno por nodo. Un despliegue desde la tienda entrega al chart tres cosas: el nombre visible (el nombre de la release), un selector de nodo y las etiquetas del tenant. No tiene formulario para pedir nada más, y el relay no puede funcionar sin un broker y un grupo Sparkplug. Por eso un despliegue del relay desde la tienda se detiene en el renderizado, a propósito, con un error en el registro del job helm-install que nombra lo que falta e imprime el comando exacto para arreglarlo.
+La tienda lista el relay como HotLoop Edge Relay, uno por nodo. Un despliegue desde la tienda entrega al chart tres cosas: el nombre visible (el nombre de la release), un selector de nodo y las etiquetas del tenant. No tiene formulario para pedir nada más, y el relay no puede funcionar sin un broker y un grupo Sparkplug. Por eso un despliegue del relay desde la tienda se detiene en el renderizado, con un error en el registro del job helm-install que nombra lo que falta e imprime el comando exacto para arreglarlo.
 
 No le dimos un broker por defecto, porque no hay ninguno que sea cierto para la planta de nadie, y un relay apuntando a una dirección inventada parecería desplegado mientras no reenvía nada. Tampoco puede quedarse esperando un archivo de dispositivos enviado: un envío llega por la conexión al broker que todavía no tiene.
 
@@ -286,4 +286,4 @@ edgePublish:
 
 Una vez en marcha aparece en Apps en ejecución con el nombre que le dio la tienda, con el icono de HotLoop, limitado al tenant que lo desplegó, y sin botón de LANZAR. Esto último es deliberado: el chart lo etiqueta `embernet.ai/gui-type: none`, porque `/healthz` y `/status` son para una sonda y el curl de un operador, no una página en un iframe.
 
-El relay y el Gateway comparten número de versión. Una release no arranca a menos que ambos charts lleven la versión del tag y la unidad Quadlet del relay siga `:stable`, así que el relay recibe una versión nueva en cada release haya cambiado o no su propio código. Es a propósito: un número por el que preguntar, y ningún chart de relay apuntando a una imagen de relay que nadie publicó. La unidad Quadlet antes fijaba el número de la release, que es lo contrario de cómo funciona una caja que se actualiza sola.
+El relay y el Gateway comparten número de versión. Una release no arranca a menos que ambos charts lleven la versión del tag y la unidad Quadlet del relay siga `:stable`, así que el relay recibe una versión nueva en cada release haya cambiado o no su propio código. Un número por el que preguntar, y ningún chart de relay apuntando a una imagen de relay que nadie publicó. La unidad Quadlet antes fijaba el número de la release, que es lo contrario de cómo funciona una caja que se actualiza sola.

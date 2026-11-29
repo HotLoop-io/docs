@@ -1,9 +1,9 @@
 ---
 title: "Quando Flow rifiuta di partire"
-description: "Gli errori di avvio che Flow dà di proposito, che cosa significa ciascuno e la correzione in una riga."
+description: "Gli errori di avvio che Flow dà che cosa significa ciascuno e la correzione in una riga."
 ---
 
-Oltre ai semplici errori di configurazione (un refuso nel YAML, una porta fuori intervallo), rifiuta di partire per cinque motivi, tutti voluti. Ognuno stampa la correzione invece di una traccia dello stack, perché chi la legge sta guardando un CrashLoopBackOff e non ha bisogno dei miei percorsi Go.
+Oltre ai semplici errori di configurazione (un refuso nel YAML, una porta fuori intervallo), rifiuta di partire per cinque motivi. Ognuno stampa la correzione invece di una traccia dello stack, perché chi la legge sta guardando un CrashLoopBackOff e non ha bisogno dei miei percorsi Go.
 
 | Rifiuto | Correzione |
 |---|---|

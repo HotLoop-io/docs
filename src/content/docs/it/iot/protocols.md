@@ -71,7 +71,7 @@ Una stringa semplice viene rifiutata come indirizzo. Letto come `ns=0;s=Temperat
 
 Configurazione: le opzioni di sicurezza, identità e certificato sono descritte in [OPC UA: sicurezza e credenziali](#opc-ua-sicurezza-e-credenziali). Le altre sono `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` e `browseServerNodes`. Il nome di un'opzione che il driver non conosce è un errore che elenca quelle che conosce, non un'impostazione ignorata in silenzio: un errore di battitura in `securityMode` si connetterebbe senza alcuna sicurezza e sembrerebbe esattamente un dispositivo funzionante.
 
-**Scopri i tag esclude l'oggetto `Server` del server stesso** (`i=2253`: il suo stato, le capacità, la diagnostica, l'array degli spazi dei nomi e la configurazione). Ogni server OPC UA ne ha uno, e possono essere centinaia di variabili mescolate a quelle dell'impianto. Imposta `browseServerNodes` su `true` sul dispositivo per riaverle, oppure imposta `browseRoot` su `i=2253` per guardarci dentro di proposito; un'esplorazione che parte da lì lo percorre comunque.
+**Scopri i tag esclude l'oggetto `Server` del server stesso** (`i=2253`: il suo stato, le capacità, la diagnostica, l'array degli spazi dei nomi e la configurazione). Ogni server OPC UA ne ha uno, e possono essere centinaia di variabili mescolate a quelle dell'impianto. Imposta `browseServerNodes` su `true` sul dispositivo per riaverle, oppure imposta `browseRoot` su `i=2253` per guardarci dentro; un'esplorazione che parte da lì lo percorre comunque.
 
 ### OPC UA: sicurezza e credenziali
 
@@ -134,7 +134,7 @@ this device's serverCertThumbprints. Until then this device will not connect
 Confronta l'impronta con il display del server stesso prima di approvare: quel confronto è l'intera decisione di fiducia. Poi esegui `mv` del file in `trusted/` (vengono letti sia file PEM sia DER) e il dispositivo si connette al tentativo successivo, che avviene entro l'intervallo di riconnessione del runtime. Alcuni dettagli:
 
 - La fiducia è per il certificato esatto, non per una catena. Un server il cui certificato è emesso da una CA si approva mettendo in `trusted/` il certificato di quel server, come per uno autofirmato. Fidarsi di una CA non è supportato.
-- Un certificato scaduto ma approvato da un operatore resta fidato, con un avviso nel log a ogni connessione. Rifiutarne uno che un operatore ha approvato di proposito lo spingerebbe soltanto verso `insecureSkipVerify`.
+- Un certificato scaduto ma approvato da un operatore resta fidato, con un avviso nel log a ogni connessione. Rifiutarne uno che un operatore ha approvato lo spingerebbe soltanto verso `insecureSkipVerify`.
 - Un file in `trusted/` che non è un certificato viene saltato e segnalato, e non rende irraggiungibili gli altri server approvati.
 - `rejected/` contiene al massimo 256 file, quindi un server che presenta un certificato diverso a ogni connessione non può riempire il disco. Oltre questo limite la connessione viene comunque rifiutata, e il messaggio dice che il file non è stato conservato e come approvare comunque il certificato.
 - `insecureSkipVerify` disattiva il controllo. Una parte lungo il percorso può allora impersonare il server e leggere ciò che gli viene inviato, password compresa. È disattivata per impostazione predefinita e avvisa, con l'impronta del certificato, a ogni connessione.
@@ -524,7 +524,7 @@ L'integrazione (vedi [Integrazioni guidate](/it/iot/integrations/#snmp)) fa le r
 
 ### BACnet/IP
 
-Un controller di automazione degli edifici, un contatore, un termostato: qualsiasi cosa sulla rete IP che parli BACnet. Sola lettura. HotLoop non scrive mai una proprietà BACnet, perché una scrittura atterra su un'uscita comandabile attraverso un array di priorità, e una priorità lasciata impostata tiene l'apparecchiatura dove è stata messa molto dopo che chi l'ha impostata è tornato a casa. È una funzione da progettare di proposito, non da lasciare in giro.
+Un controller di automazione degli edifici, un contatore, un termostato: qualsiasi cosa sulla rete IP che parli BACnet. Sola lettura. HotLoop non scrive mai una proprietà BACnet, perché una scrittura atterra su un'uscita comandabile attraverso un array di priorità, e una priorità lasciata impostata tiene l'apparecchiatura dove è stata messa molto dopo che chi l'ha impostata è tornato a casa. È una funzione da progettare non da lasciare in giro.
 
 È tenuto a frame registrati da un dispositivo reale, decodificati da test che girano sempre, e a quel dispositivo nei collaudi.
 

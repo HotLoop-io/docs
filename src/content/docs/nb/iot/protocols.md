@@ -71,7 +71,7 @@ En ren streng avvises som adresse. Lest som `ns=0;s=Temperature` ville en skrive
 
 Konfigurasjon: sikkerhets-, identitets- og sertifikatalternativene er beskrevet under [OPC UA: sikkerhet og legitimasjon](#opc-ua-sikkerhet-og-legitimasjon). De øvrige er `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` og `browseServerNodes`. Et alternativnavn driveren ikke kjenner er en feil som lister de den kjenner, ikke en innstilling som stille ignoreres: en skrivefeil i `securityMode` ville ellers koble til helt uten sikkerhet og se akkurat ut som en fungerende enhet.
 
-**Oppdag tagger utelater serverens eget `Server`-objekt** (`i=2253`: status, kapabiliteter, diagnostikk, namespace-tabell og konfigurasjon). Hver OPC UA-server har ett, og det kan være hundrevis av variabler blandet med anleggets egne. Sett `browseServerNodes` til `true` på enheten for å få dem tilbake, eller sett `browseRoot` til `i=2253` for å se inni det med vilje; en browsing som starter der går likevel gjennom det.
+**Oppdag tagger utelater serverens eget `Server`-objekt** (`i=2253`: status, kapabiliteter, diagnostikk, namespace-tabell og konfigurasjon). Hver OPC UA-server har ett, og det kan være hundrevis av variabler blandet med anleggets egne. Sett `browseServerNodes` til `true` på enheten for å få dem tilbake, eller sett `browseRoot` til `i=2253` for å se inni det; en browsing som starter der går likevel gjennom det.
 
 ### OPC UA: sikkerhet og legitimasjon
 
@@ -134,7 +134,7 @@ this device's serverCertThumbprints. Until then this device will not connect
 Sjekk fingeravtrykket mot serverens egen visning før du godkjenner: den sammenligningen er hele tillitsavgjørelsen. Deretter `mv` filen inn i `trusted/` (både PEM- og DER-filer leses), og enheten kobler til ved neste forsøk, som kommer innenfor runtimens gjentilkoblingsintervall. Noen detaljer:
 
 - Tilliten gjelder det nøyaktige sertifikatet, ikke en kjede. En server hvis sertifikat er utstedt av en CA godkjennes ved å legge serverens eget sertifikat i `trusted/`, på samme måte som et selvsignert. Å stole på en CA støttes ikke.
-- Et sertifikat som er utløpt, men godkjent av en operatør, stoles det fortsatt på, med en advarsel i loggen ved hver tilkobling. Å avvise et en operatør godkjente med vilje ville bare presset ham mot `insecureSkipVerify`.
+- Et sertifikat som er utløpt, men godkjent av en operatør, stoles det fortsatt på, med en advarsel i loggen ved hver tilkobling. Å avvise et en operatør godkjente ville bare presset ham mot `insecureSkipVerify`.
 - En fil i `trusted/` som ikke er et sertifikat hoppes over og rapporteres, og gjør ikke de andre godkjente serverne utilgjengelige.
 - `rejected/` rommer høyst 256 filer, så en server som presenterer et annet sertifikat ved hver tilkobling ikke kan fylle disken. Utover det avvises tilkoblingen fortsatt, og meldingen sier at filen ikke ble beholdt og hvordan sertifikatet likevel kan godkjennes.
 - `insecureSkipVerify` slår kontrollen av. En part på veien kan da utgi seg for serveren og lese det som sendes til den, passordet inkludert. Den er av som standard og advarer, med sertifikatets fingeravtrykk, ved hver tilkobling.

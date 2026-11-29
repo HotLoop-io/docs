@@ -161,7 +161,7 @@ has been since the first version and as the EmberNet dashboard's `TagValue`
 contract requires.
 
 The entity, state, service, equipment and label endpoints are snake_case
-(`entity_id`, `last_changed`, `parent_id`, `label_id`). That is on purpose: the entity API uses the common entity, state and service shape, so that anything which already speaks it speaks this, and the equipment tree is the entity model's area registry, shaped
+(`entity_id`, `last_changed`, `parent_id`, `label_id`). The entity API uses the common entity, state and service shape, so that anything which already speaks it speaks this, and the equipment tree is the entity model's area registry, shaped
 for the same consumers. Where the two meet, each side keeps its own case: a
 device has `equipmentId`, an entity has `equipment_id`.
 
@@ -531,7 +531,7 @@ account, and neither says anything about the plant.
 ### `GET /healthz`
 
 Liveness. `200` with the text `ok` as long as the process is serving HTTP.
-It does not touch the database, on purpose: a database outage should take the
+It does not touch the database: a database outage should take the
 pod out of rotation, not get it restarted in a loop.
 
 ### `GET /readyz`
@@ -2131,7 +2131,7 @@ Removes it from everything carrying it. `{"deleted":"critical"}`, or `404`.
 `{"labels": ["critical"]}` replaces the whole set on a device. Answers
 `{"id":"tank-farm","labels":["critical"]}`. Every label must exist (`400`
 naming the missing ones), and the device too (`404`). Labels are not part of
-`POST /api/devices` on purpose: every client that saves a device sends the
+`POST /api/devices`: every client that saves a device sends the
 whole device without them, and would wipe them on every save.
 
 ## Alarms
@@ -2582,7 +2582,7 @@ history with their name on it.
 ```
 
 Everything is optional, and so is the body. `version` applies an older
-version on purpose; left out, the current one. `resume` is the id of an
+version; left out, the current one. `resume` is the id of an
 earlier application of this recipe that stopped halfway: its targets that
 were not written go out as a new application, with its version and
 parameters, and `parent` says which it finishes.
@@ -2972,7 +2972,7 @@ no session to send, so there is **no session and no permission**: the signed
 token in the path is the authorization, and all it authorizes is
 acknowledging one occurrence of one alarm, once, before it expires
 (`HOTLOOP_NOTIFY_ACK_TTL`, 12 hours by default). A button from yesterday's trip
-cannot acknowledge today's. It is a `POST` on purpose: link previewers and
+cannot acknowledge today's. It is a `POST`: link previewers and
 security scanners open links on their own, and an alarm must never be
 acknowledged by a robot. No body. It answers with the alarm as acknowledged (the
 shape, from the handler; the other examples in this document were captured from
@@ -3009,7 +3009,7 @@ is never logged or returned anywhere. See
 
 Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`.
 Both admin-only: a listing shows every table's row count, users and sessions
-included. **There is no restore endpoint**, on purpose: restoring is a flag on
+included. **There is no restore endpoint**: restoring is a flag on
 the binary, run once by somebody who knows the database is meant to receive it,
 never a network call against a live one. See
 [Backups and restore](/iot/backup/#restoring-a-backup).

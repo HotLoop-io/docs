@@ -174,7 +174,7 @@ Gli strumenti con corpo prendono un `body`, lo stesso JSON che prende l'API REST
 | `change_settings` | `PATCH /api/v1/settings` | `instance.settings` | scrittura |
 | `describe_tool_body` | non è una route: lo schema JSON che accetta il corpo di uno strumento | qualsiasi chiave autenticata | lettura |
 
-## Lasciato fuori di proposito
+## Rotte che richiedono una persona connessa
 
 Dieci route respingono da sole una chiave, perché vogliono una persona autenticata, e il server MCP non finge il contrario: creare una chiave API, creare una chiave di account di servizio, creare un token SCIM, aggiungere, modificare ed eliminare un provider di segreti esterno, aggiungere, modificare ed eliminare una destinazione dei log, e la password di una persona. Una chiave che potesse coniare chiavi, o cambiare dove viene inviato il registro di audit, è una chiave trapelata che può tenersi in vita. Ognuna di queste sarebbe uno strumento che risponderebbe sempre e solo «non consentito», quindi nessuna è offerta. Tutto il resto è uno strumento: elencare le destinazioni dei log, i provider di segreti e i token SCIM, revocare un token SCIM, provare un provider o una destinazione, elencare e revocare le chiavi, aprire il webhook di prova di un flusso di lavoro e avviare un accesso OAuth2, che restituisce l'indirizzo che una persona poi apre. Una chiave può revocare se stessa, che è la prima cosa che dovrebbe poter fare chi ha una chiave trapelata.
 

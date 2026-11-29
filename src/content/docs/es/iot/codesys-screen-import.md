@@ -42,17 +42,17 @@ El informe lleva los habituales `problems`, `warnings` y `remapped`, y un `conve
 
 Cada elemento conserva su posición en píxeles: la página es la tarjeta de símbolos, dibujada como una sola imagen escalada, así que la pantalla mantiene su forma a cualquier tamaño y en un teléfono.
 
-## Lo que no pasa a HotLoop
+## Cómo llega el resto
 
 Se dice en la importación, una línea por cada uno, y nunca se descarta en silencio:
 
-* un tipo de elemento sin símbolo en HotLoop (una gráfica de trazas, una tabla, un deslizador, un elemento de imagen y el resto de la caja de herramientas),
-* una variable que es una expresión (`Temp * 2`, `a AND b`, un elemento de matriz): HotLoop muestra un tag, así que añada un tag para la expresión y apunte una lectura hacia él,
-* una variable de invisibilidad o de cambio de color en una forma que se dibuja en la imagen de fondo (una tubería, un recipiente, un marco): la imagen es una sola, así que la forma siempre está y conserva su color. Se dice en la importación, con la variable,
-* cualquier otro ajuste dirigido por un valor del PLC (una variable de color para el relleno, el marco o el texto, un movimiento, un parpadeo, una lista de textos): el símbolo está como se dibujó, y la regla se informa cuando su variable es una variable simple,
-* una curva de Bézier se dibuja como líneas rectas entre sus puntos, y un elemento girado no se gira,
-* el tamaño de la página, que la exportación no contiene: la página es tan grande como el elemento más exterior, más un margen,
-* el texto de más de 40 caracteres se corta, y los diales son números, no diales.
+* **Los elementos sin símbolo de HotLoop** (una traza, una tabla, un deslizador, un elemento de imagen y el resto de la caja de herramientas) se listan con el motivo, así que usted coloca una tarjeta de HotLoop para cada uno.
+* **Una variable que es una expresión** (`Temp * 2`, `a AND b`, un elemento de matriz): HotLoop muestra un tag, así que añada un tag para la expresión y apunte un indicador a él.
+* **Una variable de invisibilidad o de cambio de color en una forma dibujada en la imagen de fondo** (una tubería, un recipiente, un marco): la imagen es una sola, así que la forma sigue dibujada y conserva su color, y la importación lo dice con la variable.
+* **Cualquier otro ajuste dirigido por un valor del PLC** (una variable de color para el relleno, el marco o el texto, un movimiento, un parpadeo, una lista de textos): el símbolo llega tal como se dibujó, y la regla se informa cuando su variable es simple.
+* **Una curva bezier** se dibuja como líneas rectas entre sus puntos, y un elemento girado conserva su lugar y se dibuja sin girar.
+* **El tamaño de página**, que la exportación no guarda: la página es tan grande como el elemento más externo, más un margen.
+* **El texto de más de 40 caracteres** se corta, y los diales llegan como números.
 
 Los estilos de texto, las fuentes y los colores del estilo de CODESYS son los de HotLoop: la pantalla sigue el tema de HotLoop.
 

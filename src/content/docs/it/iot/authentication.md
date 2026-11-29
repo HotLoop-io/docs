@@ -102,12 +102,12 @@ Una password o un PIN errati vengono contati sull'**account** su cui sono stati 
 - **Quale pannello è quale.** L'indirizzo del client: il primo salto di `X-Forwarded-For` quando un proxy l'ha impostato, altrimenti quello della connessione stessa, che è anche ciò che registra l'elenco delle sessioni. Prima dell'accesso non si sa niente di meglio: non c'è ancora una sessione, e un cookie consegnato dal server è uno che il client può buttare per far ripartire l'attesa. Quindi dietro un proxy che imposta `X-Forwarded-For` ogni pannello attende per conto suo. Dietro uno che non lo fa, tutti i pannelli condividono l'indirizzo del proxy e si rallentano a vicenda, al massimo del tetto. E un client che raggiunge direttamente la porta può inviare un proprio `X-Forwarded-For` e schivare l'attesa. Per questo è un rallentamento e il blocco dell'account è il controllo: per un tentativo che conta, usate la forma con nome utente, oppure valori di badge lunghi e casuali.
 - **Dice che l'account esiste.** Il `429` è per un account che esiste, quindi dice a chi prova dei nomi quali esistono. È ciò che è un blocco.
 
-### Cosa non fa
+### Che cosa fa il pannello
 
-- **Un codice da solo non si può bloccare.** Vedi [Il blocco](#il-blocco-dopo-password-e-pin-errati), che spiega perché.
-- **Nessun avviso prima della disconnessione.** Il pannello torna al campo del PIN quando il tempo è scaduto.
-- **Un pannello lasciato connesso con una password** (come andava usato un pannello prima di questo) funziona ancora come prima e scrive ancora come quell'account. Non date a un pannello condiviso un accesso da operatore permanente; date un PIN alle persone che lo usano.
-- **Nessun driver per lettori, nessun SSO, nessuna autorizzazione per pannello.**
+- **Il blocco segue l'account.** Una password, o un PIN con il suo nome utente, si blocca come descritto in [Il blocco](#il-blocco-dopo-password-e-pin-errati).
+- **Disconnette quando il tempo è scaduto.** Il pannello torna al campo del PIN.
+- **Un pannello connesso con una password** (come si doveva gestire prima) continua a funzionare come prima e scrive ancora come quell'account. Per un pannello condiviso, date PIN alle persone che lo usano e nessun accesso operatore permanente.
+- **Un lettore di tipo tastiera è il lettore di badge.** I permessi sono quelli della persona connessa.
 
 ## Gestire gli utenti
 
@@ -168,7 +168,7 @@ Il percorso di un file di chiave (`keyFile`) non è materiale di chiave e viene 
 
 Gli elenchi qui sopra sono verificati nel codice. Un test legge la struttura delle opzioni di ogni driver e fallisce quando un'opzione non è né nell'elenco delle credenziali né in quello delle opzioni note per non esserlo (`plainConfigKeys`), quando una mappa di voci libere o un campo di testo libero non è nell'elenco delle credenziali, e quando uno dei due elenchi nomina qualcosa che nessun driver legge. Così una nuova opzione non può essere rilasciata senza che qualcuno decida di quale si tratta.
 
-Come rete di sicurezza sotto gli elenchi, qualsiasi chiave a qualsiasi profondità della configurazione di un dispositivo viene nascosta per nome, in qualsiasi protocollo, quando contiene `password`, `passwd`, `passphrase`, `pwd`, `secret`, `token`, `apikey`, `authorization`, `credential`, `private`, `bearer`, `cookie`, `basicauth`, `signature`, `jwt`, `oauth`, `sessionid` o `connectionstring`, oppure termina con `key`, oppure ha come parola intera una tra `pass`, `pw`, `pwd`, `passwd`, `auth`, `cred`, `creds`, `sig`, `signature`, `sas`, `jwt`, `otp`, `pin` o `psk`. Le parole sono separate alla punteggiatura e ai passaggi da minuscola a maiuscola, quindi `db_pass`, `smtp_pw`, `apiAuth` e `sasToken` contano, e `bypass`, `compass`, `passive`, `authority` e `pinned` no. Maiuscole e punteggiatura sono ignorate, come le grafie che `encoding/json` leggerebbe comunque come la stessa chiave (una s lunga per s, il segno Kelvin per k). La regola delle parole brevi è brusca di proposito: una chiave che nessuno ha esaminato, come `authMode`, resta nascosta finché non viene aggiunta a `plainConfigKeys`.
+Come rete di sicurezza sotto gli elenchi, qualsiasi chiave a qualsiasi profondità della configurazione di un dispositivo viene nascosta per nome, in qualsiasi protocollo, quando contiene `password`, `passwd`, `passphrase`, `pwd`, `secret`, `token`, `apikey`, `authorization`, `credential`, `private`, `bearer`, `cookie`, `basicauth`, `signature`, `jwt`, `oauth`, `sessionid` o `connectionstring`, oppure termina con `key`, oppure ha come parola intera una tra `pass`, `pw`, `pwd`, `passwd`, `auth`, `cred`, `creds`, `sig`, `signature`, `sas`, `jwt`, `otp`, `pin` o `psk`. Le parole sono separate alla punteggiatura e ai passaggi da minuscola a maiuscola, quindi `db_pass`, `smtp_pw`, `apiAuth` e `sasToken` contano, e `bypass`, `compass`, `passive`, `authority` e `pinned` no. Maiuscole e punteggiatura sono ignorate, come le grafie che `encoding/json` leggerebbe comunque come la stessa chiave (una s lunga per s, il segno Kelvin per k). La regola delle parole brevi è brusca: una chiave che nessuno ha esaminato, come `authMode`, resta nascosta finché non viene aggiunta a `plainConfigKeys`.
 
 Un valore nascosto per nome, e tutto ciò che sta sotto una chiave del genere, viene sostituito qualunque sia il suo tipo (un numero viene nascosto come una stringa), tranne un booleano, che non può essere una credenziale. Una stringa che porta una credenziale nel suo testo viene nascosta per intero ovunque sia: una riga di comando con `--password hunter2`, una coppia `password=...` o una stringa di connessione, `Authorization: Bearer ...`. Un dispositivo senza credenziale impostata non ne mostra nessuna, così "nessuna password" e "una password che non posso vedere" si distinguono. Una configurazione che non si può leggere come JSON viene mostrata come `{}` anziché così com'è.
 
@@ -233,7 +233,7 @@ Impostate `HOTLOOP_AUTH_INSECURE=true` (o `auth.insecure: true` nel chart) per f
 
 È una scelta reale e difendibile per un'installazione in cui la NetworkPolicy della dashboard EmberNet è il vero perimetro e nient'altro può raggiungere il pod. Non è più l'impostazione predefinita perché è facile credere che quella condizione sia vera e difficile verificarla da dentro il pod: il senso della 4.4.0 è che un errore in una NetworkPolicy, o un'installazione che si scopre non essere dietro la dashboard dopotutto, non deve significare anche che `actor(r)` restituisca qualcosa scelto da un attaccante.
 
-`config.Validate` rifiuta di avviarsi con l'autenticazione né abilitata né riconosciuta in questo modo, proprio perché "nessuna autenticazione" sia sempre una decisione che qualcuno ha preso di proposito, scritta nella configurazione stessa dell'installazione, e non un valore predefinito che nessuno ha scelto.
+`config.Validate` rifiuta di avviarsi con l'autenticazione né abilitata né riconosciuta in questo modo, proprio perché "nessuna autenticazione" sia sempre una decisione che qualcuno ha preso scritta nella configurazione stessa dell'installazione, e non un valore predefinito che nessuno ha scelto.
 
 ## Accedere dalla dashboard EmberNet
 

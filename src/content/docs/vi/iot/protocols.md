@@ -134,7 +134,7 @@ this device's serverCertThumbprints. Until then this device will not connect
 Hãy kiểm tra dấu vân tay với màn hình của chính máy chủ trước khi chấp thuận: phép so sánh đó là toàn bộ quyết định tin cậy. Sau đó `mv` tệp vào `trusted/` (cả tệp PEM và DER đều được đọc), và thiết bị sẽ kết nối ở lần thử kế tiếp, nằm trong khoảng thời gian kết nối lại của runtime. Một vài chi tiết:
 
 - Sự tin cậy dựa trên đúng chứng chỉ đó, không dựa trên chuỗi. Một máy chủ có chứng chỉ do CA cấp được chấp thuận bằng cách đặt chính chứng chỉ của máy chủ đó vào `trusted/`, giống chứng chỉ tự ký. Tin tưởng một CA không được hỗ trợ.
-- Một chứng chỉ đã hết hạn nhưng đã được người vận hành chấp thuận vẫn được tin, kèm một cảnh báo trong log ở mỗi lần kết nối. Từ chối thứ mà người vận hành đã chấp thuận có chủ đích chỉ đẩy họ về phía `insecureSkipVerify`.
+- Một chứng chỉ đã hết hạn nhưng đã được người vận hành chấp thuận vẫn được tin, kèm một cảnh báo trong log ở mỗi lần kết nối. Từ chối thứ mà người vận hành đã chấp thuận chỉ đẩy họ về phía `insecureSkipVerify`.
 - Một tệp trong `trusted/` không phải là chứng chỉ sẽ bị bỏ qua và được báo cáo, và không làm các máy chủ đã chấp thuận khác không truy cập được.
 - `rejected/` chứa tối đa 256 tệp, nên một máy chủ đưa ra chứng chỉ khác ở mỗi kết nối không thể làm đầy đĩa. Quá mức đó kết nối vẫn bị từ chối, và thông báo nói rằng tệp không được giữ lại và cách vẫn chấp thuận chứng chỉ.
 - `insecureSkipVerify` tắt việc kiểm tra. Khi đó một bên nằm trên đường truyền có thể mạo danh máy chủ và đọc những gì gửi tới nó, kể cả mật khẩu. Mặc định nó tắt và cảnh báo, kèm dấu vân tay của chứng chỉ, ở mỗi lần kết nối.
@@ -524,7 +524,7 @@ Tích hợp (xem [Tích hợp có hướng dẫn](/vi/iot/integrations/#snmp)) h
 
 ### BACnet/IP
 
-Một bộ điều khiển tự động hóa tòa nhà, một đồng hồ, một bộ điều nhiệt: bất cứ thứ gì trên mạng IP nói BACnet. Chỉ đọc. HotLoop không bao giờ ghi một thuộc tính BACnet, vì một lần ghi rơi vào một đầu ra điều khiển được qua một priority array, và một mức ưu tiên còn đặt sẽ giữ thiết bị ở nơi nó được đặt rất lâu sau khi người đặt đã về nhà. Đó là một tính năng phải được thiết kế có chủ đích, không phải thứ để lăn lóc ở đó.
+Một bộ điều khiển tự động hóa tòa nhà, một đồng hồ, một bộ điều nhiệt: bất cứ thứ gì trên mạng IP nói BACnet. Chỉ đọc. HotLoop không bao giờ ghi một thuộc tính BACnet, vì một lần ghi rơi vào một đầu ra điều khiển được qua một priority array, và một mức ưu tiên còn đặt sẽ giữ thiết bị ở nơi nó được đặt rất lâu sau khi người đặt đã về nhà. Đó là một tính năng phải được thiết kế không phải thứ để lăn lóc ở đó.
 
 Nó được giữ theo các khung ghi từ một thiết bị thật, được giải mã bởi các bài kiểm tra luôn chạy, và theo thiết bị đó khi kiểm thử.
 

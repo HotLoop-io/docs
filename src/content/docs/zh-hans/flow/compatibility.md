@@ -16,9 +16,9 @@ description: "逐个节点列出与 Node-RED 的每一处有意差异及其原�
 | **有差异** | 有意采用不同的行为。备注会说明原因。 |
 | **HotLoop Flow 专有** | Node-RED 中没有对应节点。 |
 
-## 完全不支持的内容
+## 社区节点
 
-**大多数 Node-RED 社区节点。** 它们是需要 Node.js 的 npm 包。需要 Node 的包不可能在这里运行。工厂实际依赖的 Modbus、仪表盘节点（HotLoop Glass）、PostgreSQL 和电子邮件，以各自的类型名称原生运行：参见 node-red-types.md。其他任何节点都会自行失败，并指明其类型，流程的其余部分照常启动。
+**为工厂最依赖的节点提供原生节点。** Modbus、仪表板节点（HotLoop Glass）、PostgreSQL 和电子邮件以各自的类型名原生运行：参见 node-red-types.md。没有原生类型的节点会自行失败并给出其类型名，流程的其余部分照常启动。
 
 ## JSONata
 

@@ -188,7 +188,7 @@ error="write /etc/edge-relay/devices.json.tmp: open /etc/edge-relay/devices.json
 
 그리고 Relay는 이전 목록을 계속 폴링했습니다. Gateway는 `config pushed`라고 했고 재시작도 이루어졌지만 아무것도 바뀌지 않았습니다. 푸시에 자체 위치를 주는 것으로 해결되었습니다.
 
-- **`HOTLOOP_EDGE_RELAY_PUSHED_FILE`**은 푸시가 기록되는 위치입니다. 차트는 이를 PVC의 `/data/pushed-devices.json`으로 설정하며(values.yaml의 `pushedDevicesFile`), Quadlet 유닛도 이름 있는 데이터 볼륨에 같은 경로로 설정합니다. 둘 다 컨테이너보다 오래 가며 PVC는 재스케줄링 후에도 유지됩니다. 이는 의도된 것입니다. emptyDir도 쓰기는 가능하지만 Pod가 이동하는 순간 사라지며, 노드 드레인 뒤에 Relay가 조용히 이전 장치 목록으로 돌아가는 것은 같은 버그가 모양만 바뀐 것입니다.
+- **`HOTLOOP_EDGE_RELAY_PUSHED_FILE`**은 푸시가 기록되는 위치입니다. 차트는 이를 PVC의 `/data/pushed-devices.json`으로 설정하며(values.yaml의 `pushedDevicesFile`), Quadlet 유닛도 이름 있는 데이터 볼륨에 같은 경로로 설정합니다. 둘 다 컨테이너보다 오래 가며 PVC는 재스케줄링 후에도 유지됩니다. 이는  emptyDir도 쓰기는 가능하지만 Pod가 이동하는 순간 사라지며, 노드 드레인 뒤에 Relay가 조용히 이전 장치 목록으로 돌아가는 것은 같은 버그가 모양만 바뀐 것입니다.
 - **푸시된 파일이 우선합니다.** 부팅 시 Relay는 푸시된 파일이 있으면 그것을 불러오고, 없을 때만 로컬 파일을 불러옵니다. 이는 재시작 후에도, 재스케줄링 후에도, 브로커가 retained 푸시를 잃은 뒤(영속성 없는 Mosquitto 재시작)에도, `devices`나 `tags`를 바꾸는 `helm upgrade` 후에도 유지됩니다. 푸시는 더 새롭고 의도적인 변경이며, 어차피 브로커가 다음 부팅 때 retained 사본을 그대로 돌려줄 것이므로 로컬 파일을 우선하면 한 번의 재시작 동안만 유지될 것입니다. 로그의 첫 줄들은 어느 파일로 부팅했는지 알려 줍니다. `booting from the pushed device file; the local one is ignored until the push is cleared`
 - **로컬 파일로 돌아가기**(차트의 `devices` 또는 Quadlet의 `/etc/edge-relay/devices.json`)는 Gateway에서 `DELETE /api/fleet/{id}/config`를 실행하는 것입니다. 삭제하면 브로커의 retained 푸시가 지워져 이후 부팅에서는 적용되지 않으며, 그 시점에 연결되어 있는 Relay는 로컬 파일을 불러오고 푸시된 파일을 삭제하고 `the config push was cleared; the local device file takes over`를 로그에 남기며, 푸시가 적용되는 것과 같은 방식으로 로컬 파일을 즉시 적용합니다. 로컬 파일을 불러올 수 없으면 Relay는 푸시된 파일을 실행 상태와 디스크에 그대로 두고 로그와 `/status`에 그렇게 알립니다. 먼저 지우면 다음 재시작에서 손상된 파일로 부팅하는 Relay가 되기 때문입니다. 로컬 파일을 고치고 삭제를 다시 보내십시오. Relay가 **온라인일 때** 하십시오. 해제는 retained되지 않으므로, 그동안 오프라인이던 Relay는 해제를 듣지 못하고 푸시된 파일을 유지합니다. Relay를 올리고 삭제를 다시 보내십시오. 반복해도 안전합니다.
 - 푸시된 파일이 있지만 불러올 수 없는 경우(디스크 오류, 또는 더 엄격한 규칙을 가진 이후 릴리스)는 오류로 기록되며, Relay는 멈춰 있지 않고 로컬 파일로 부팅합니다.
@@ -264,7 +264,7 @@ emptyDir은 Pod가 존재하는 동안만 유지됩니다. 같은 Pod 안에서 
 
 ### EmberNet App Store에서
 
-스토어에는 Relay가 노드당 하나씩 HotLoop Edge Relay로 올라 있습니다. 스토어 배포는 차트에 세 가지를 전달합니다. 표시 이름(릴리스 이름), 노드 셀렉터, 테넌트 레이블입니다. 그 외에는 물어볼 폼이 없으며, Relay는 브로커와 Sparkplug 그룹 없이는 실행될 수 없습니다. 그래서 Relay의 스토어 배포는 의도적으로 렌더링 단계에서 멈추고, helm-install 작업 로그에 무엇이 빠졌는지와 고치는 정확한 명령을 담은 오류를 남깁니다.
+스토어에는 Relay가 노드당 하나씩 HotLoop Edge Relay로 올라 있습니다. 스토어 배포는 차트에 세 가지를 전달합니다. 표시 이름(릴리스 이름), 노드 셀렉터, 테넌트 레이블입니다. 그 외에는 물어볼 폼이 없으며, Relay는 브로커와 Sparkplug 그룹 없이는 실행될 수 없습니다. 그래서 Relay의 스토어 배포는 렌더링 단계에서 멈추고, helm-install 작업 로그에 무엇이 빠졌는지와 고치는 정확한 명령을 담은 오류를 남깁니다.
 
 기본 브로커는 주지 않았습니다. 누구의 공장에도 맞는 브로커는 없으며, 만들어 낸 주소를 가리키는 Relay는 아무것도 전달하지 않는데도 배포된 것처럼 보일 것이기 때문입니다. 푸시된 장치 파일을 기다릴 수도 없습니다. 푸시는 아직 존재하지 않는 브로커 연결로 도착하기 때문입니다.
 
@@ -286,4 +286,4 @@ edgePublish:
 
 올라오면 Running Apps에 스토어가 부여한 이름으로 HotLoop 아이콘과 함께 표시되며, 배포한 테넌트로 범위가 한정되고 LAUNCH 버튼은 없습니다. 이 마지막 부분은 의도적입니다. 차트가 `embernet.ai/gui-type: none` 레이블을 붙이는 이유는 `/healthz`와 `/status`가 프로브와 운영자의 curl을 위한 것이지 iframe에 들어갈 페이지가 아니기 때문입니다.
 
-Relay와 Gateway는 버전 번호를 공유합니다. 두 차트가 태그의 버전을 갖고 Relay의 Quadlet 유닛이 `:stable`을 따르지 않으면 릴리스가 시작되지 않으므로, Relay 자체 코드가 바뀌었는지와 관계없이 매 릴리스마다 새 버전을 받습니다. 의도된 것입니다. 물어볼 숫자가 하나이고, 아무도 푸시하지 않은 Relay 이미지를 가리키는 Relay 차트가 없습니다. Quadlet 유닛은 예전에 릴리스 번호를 고정했는데, 스스로 업데이트하는 장비의 방식과는 반대입니다.
+Relay와 Gateway는 버전 번호를 공유합니다. 두 차트가 태그의 버전을 갖고 Relay의 Quadlet 유닛이 `:stable`을 따르지 않으면 릴리스가 시작되지 않으므로, Relay 자체 코드가 바뀌었는지와 관계없이 매 릴리스마다 새 버전을 받습니다. 물어볼 숫자가 하나이고, 아무도 푸시하지 않은 Relay 이미지를 가리키는 Relay 차트가 없습니다. Quadlet 유닛은 예전에 릴리스 번호를 고정했는데, 스스로 업데이트하는 장비의 방식과는 반대입니다.

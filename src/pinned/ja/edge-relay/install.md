@@ -43,7 +43,7 @@ sidebar:
 
 これは Gateway の API が受け付けるのと同じデバイスとタグの形で、同じルールで検査されます。デバイスには HotLoop が知っているプロトコルが必要で、タグには存在するデバイスが必要です。さらにリレーは、2 回宣言されたデバイス id と、一度も宣言されていないデバイスを指すタグを拒否します。手で編集したファイルが犯すこの 2 つの誤りは、データベースなら代わりに見つけてくれたはずのものです。
 
-ローカルファイルは起動時と、プッシュが消去されたときに読み込まれます。変更したらリレーを再起動してください。意図的に監視していません。Gateway からプッシュされたデバイスファイルが、すぐに反映されるもので、存在する間はこのファイルより優先されます。
+ローカルファイルは起動時と、プッシュが消去されたときに読み込まれます。変更したらリレーを再起動してください。Gateway からプッシュされたデバイスファイルが、すぐに反映されるもので、存在する間はこのファイルより優先されます。
 
 このファイルには、自分から名乗り出るデバイスを探すためにリレーが待ち受ける MQTT ブローカーの `discovery` リストも入れられます。読み取り専用です。形式は[リファレンス](/ja/edge-relay/reference/)にあります。
 
@@ -94,7 +94,7 @@ helm upgrade press-line-3 hotloop/hotloop-edge-relay --version {{hotloop}} \
 
 `--reuse-values` ではなく `--reset-then-reuse-values` です。通常のものは、リリースがすでに持っている値をそのまま適用し、新しいチャートが追加したデフォルトを飛ばします。4.16.0 でインストールしたリレーでこれを実行すると `pushedDevicesFile` が失われ、プッシュが再び読み取り専用のマウントで失敗しますが、何も失敗せず、知らせてもくれません。
 
-その後、インストールのメモは、デバイスが設定されていないと警告します。意図的に空のままにしたチャートの `devices` リストを数えているからです。代わりに `/status` を確認してください。
+その後、インストールのメモは、デバイスが設定されていないと警告します。空のままにしたチャートの `devices` リストを数えているからです。代わりに `/status` を確認してください。
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -168,7 +168,7 @@ Secret=edge-relay-broker-password,type=env,target=HOTLOOP_EDGE_PUBLISH_PASSWORD
 Volume=/etc/edge-relay/devices.json:/etc/edge-relay/devices.json:ro,Z
 Volume=edge-relay-data.volume:/data
 
-# Only reachable from this host. /status has no auth, on purpose.
+# Only reachable from this host, so /status needs no auth.
 PublishPort=127.0.0.1:8081:8081
 
 User=65532:65532
@@ -239,7 +239,7 @@ extraEnv:
     value: tcp://gateway.plant.local:1883
 ```
 
-次に、各リレーをグループとノードで登録します。登録は意図したものです。ブローカーにただ現れたリレーは、誰かがそう言うまでフリートのメンバーではありません。`fleet.write` を持つユーザーとして、これを `/api/fleet` に `POST` します。
+次に、各リレーをグループとノードで登録します。ブローカーにただ現れたリレーは、誰かがそう言うまでフリートのメンバーではありません。`Fleet.write` を持つユーザーとして、これを `/api/fleet` に `POST` します。
 
 ```json
 {

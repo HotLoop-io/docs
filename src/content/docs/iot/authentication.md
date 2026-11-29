@@ -228,16 +228,12 @@ the PIN sign-in alike, and each lock is in the system log (category `auth`).
 - **It says the account exists.** The `429` is for an account that exists, so it
   tells someone trying names which ones do. That is what a lockout is.
 
-### What it does not do
+### What the panel does
 
-- **A code on its own can't be locked out.** See
-  [The lockout](#the-lockout-after-wrong-passwords-and-pins), which says why.
-- **No warning before it signs out.** The panel goes back to the PIN field when
-  the time is up.
-- **A panel left signed in with a password** (the way a panel had to be run before
-  this) still works as it did and still writes as that account. Give a shared
-  panel no standing operator login; give the people at it PINs.
-- **No reader driver, no SSO, no per-panel permissions.**
+- **Lockout follows the account.** A password, or a PIN with its user name, locks out as described in [The lockout](#the-lockout-after-wrong-passwords-and-pins).
+- **It signs out when the time is up.** The panel goes back to the PIN field.
+- **A panel signed in with a password** (the way a panel had to be run before this) keeps working as it did and still writes as that account. For a shared panel, give the people at it PINs and no standing operator login.
+- **A keyboard-style reader is the badge reader.** Permissions are the signed-in person's own.
 
 ## Managing users
 
@@ -333,7 +329,7 @@ lowercase-to-uppercase boundaries, so `db_pass`, `smtp_pw`, `apiAuth`, and
 `sasToken` count and `bypass`, `compass`, `passive`, `authority`, and `pinned` do
 not. Case and punctuation are ignored, and so are spellings that `encoding/json`
 would still read as the same key (a long s for s, the Kelvin sign for k). The
-short-word rule is blunt on purpose: a key nobody has reviewed, such as `authMode`,
+short-word rule is blunt: a key nobody has reviewed, such as `authMode`,
 is hidden until it is added to `plainConfigKeys`.
 
 A value that is hidden by name, and everything beneath a key that is, is replaced
@@ -480,7 +476,7 @@ turns out not to be behind the dashboard after all, should not also mean
 
 `config.Validate` refuses to start with auth neither enabled nor
 acknowledged this way, specifically so "no auth" is always a decision someone
-made on purpose, written down in the deployment's own configuration, rather
+made, written down in the deployment's own configuration, rather
 than a default nobody chose.
 
 ## Signing in from the EmberNet dashboard

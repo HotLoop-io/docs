@@ -11,7 +11,7 @@ Chaque produit HotLoop est sous le HotLoop Source License Agreement 1.0 : IoT, 
 
 ## Ce qui compte comme usage en entreprise
 
-Plus que ce que l'on croit, et c'est voulu. Si une entreprise ou toute autre structure à but lucratif l'exécute, ou si vous l'exécutez pour elle, considérez-le comme un usage en entreprise. L'usage purement interne compte. Ne rien facturer à personne compte. Que HotLoop vous fasse gagner ou économiser de l'argent n'entre pas en ligne de compte. Mieux vaut le savoir avant d'avoir bâti l'automatisation d'une usine entière sur « c'est seulement interne ».
+Plus que les gens ne l'imaginent, pour que la ligne soit claire pour tout le monde. Si une entreprise ou toute autre structure à but lucratif l'exécute, ou si vous l'exécutez pour elle, considérez-le comme un usage en entreprise. L'usage purement interne compte. Ne rien facturer à personne compte. Que HotLoop vous fasse gagner ou économiser de l'argent n'entre pas en ligne de compte. Mieux vaut le savoir avant d'avoir bâti l'automatisation d'une usine entière sur « c'est seulement interne ».
 
 ## Se mettre en place
 

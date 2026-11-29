@@ -310,7 +310,7 @@ Skriptet kjører som `script:<id>`, med denne regelens kilde, `automation`, på 
 
 ### apply_recipe
 
-Bruker en [oppskrift](/nb/iot/recipes/): et sett settpunkter som går ut samtidig, en produktkvalitet eller en omstilling. `params` er parameterne og `paramExpressions` evalueres når steget kjører og legges over; `version` bruker en eldre versjon med vilje, og utelatt betyr den gjeldende.
+Bruker en [oppskrift](/nb/iot/recipes/): et sett settpunkter som går ut samtidig, en produktkvalitet eller en omstilling. `params` er parameterne og `paramExpressions` evalueres når steget kjører og legges over; `version` bruker en eldre versjon og utelatt betyr den gjeldende.
 
 ```json
 {
@@ -363,7 +363,7 @@ Hva som skjer når en regel utløses mens en forrige kjøring fortsatt pågår.
 | `restart` | forkast den pågående kjøringen og start på nytt |
 | `parallel` | kjør begge |
 
-`queue` er med vilje begrenset til én ventende kjøring. En regel som ikke henger med, ville ellers bygd opp en bunke kommandoer som alle avfyres mot et anlegg hvis tilstand har gått videre.
+`queue` er begrenset til én ventende kjøring. En regel som ikke henger med, ville ellers bygd opp en bunke kommandoer som alle avfyres mot et anlegg hvis tilstand har gått videre.
 
 `minIntervalSec` begrenser raten uansett utløserrate, en sikring mot en tag som vibrerer og kjører en enhet i senk. En manuell kjøring fra brukergrensesnittet eller MCP omgår ratebegrensningen (noen mente det) men ikke kjøremodusen (to samtidige kjøringer er like farlige hvem som enn startet dem).
 

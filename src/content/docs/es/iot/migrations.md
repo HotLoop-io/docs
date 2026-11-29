@@ -48,7 +48,7 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-En una caja que sigue `:stable`, la siguiente actualización lo arregla, porque `:stable` pasa a la versión más nueva, que conoce todas las migraciones. Mientras tanto la unidad se queda en «activating». Es a propósito: una caja caída que dice por qué es mejor que una caja en marcha y equivocada.
+En una caja que sigue `:stable`, la siguiente actualización lo arregla, porque `:stable` pasa a la versión más nueva, que conoce todas las migraciones. Mientras tanto la unidad se queda en «activating». Una caja caída que dice por qué es mejor que una caja en marcha y equivocada.
 
 La protección actúa tanto si el arranque migra como si no (`HOTLOOP_DB_MIGRATE`), y en una restauración, que abre la base de datos del mismo modo. Una base de datos anterior a la protección no tiene la columna `app_version` y no puede contener una migración más nueva que la versión que la lee, así que arranca; la columna se añade en el primer arranque de una versión que tenga la protección.
 

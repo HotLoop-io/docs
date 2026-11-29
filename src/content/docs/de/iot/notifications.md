@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-Das ist Absicht. Eine Schaltfläche, die jeder auf dem Server drücken kann, ist keine Voreinstellung, die man ausliefert: Server sammeln Leute.
+Eine Schaltfläche, die jeder auf dem Server drücken kann, ist keine Voreinstellung, die man ausliefert: Server sammeln Leute.
 
 **Wer gedrückt hat.** Eine Quittierung aus Discord wird unter `discord:<username>#<user id>` erfasst (die ID, weil sich ein Discord-Benutzername ändern kann und die ID nicht), mit dem Vermerk "acknowledged from Discord by alice (1010...)". Um sie stattdessen unter dem HotLoop-Benutzer zu erfassen, ordnen Sie sie zu: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. Die Zuordnung benennt nur den Akteur. Sie prüft nicht die Berechtigungen des HotLoop-Benutzers: Die Discord-Rolle entscheidet, wer drücken darf.
 
@@ -334,7 +334,7 @@ Ein Schritt ist `afterMinutes` nach dem vorherigen fällig, der erste Schritt `a
 Die Kette gilt für ein Vorkommnis eines Alarms und stoppt, mit einer Zeile, die den Grund nennt, wenn eines davon eintritt:
 
 - **Jemand quittiert ihn.** Von überall: Alarmbildschirm, die Schaltfläche Quittieren in ntfy oder Discord, die API, eine Automatisierung. Alle enden in der Alarm-Engine, und vor jedem Schritt fragt der Eskalator die Engine, ob dieses Vorkommnis noch unquittiert ist. Ein verspäteter Hook kann ihn nicht dazu bringen, einen Alarm zu melden, den schon jemand bearbeitet hat.
-- **Er wird wieder normal.** Der Alarm steht weiter auf der Alarmliste und braucht jemanden zum Quittieren, aber niemand wird für etwas geweckt, das sich von selbst erledigt hat. Das ist eine Entscheidung, die wir mit Absicht getroffen haben; ändern Sie Grenze oder Schritte, wenn Sie eine andere wollen.
+- **Er wird wieder normal.** Der Alarm steht weiter auf der Alarmliste und braucht jemanden zum Quittieren, aber niemand wird für etwas geweckt, das sich von selbst erledigt hat. Ändern Sie Grenze oder Schritte, wenn Sie eine andere wollen.
 - **Er wird ausgeblendet.**
 - **Er löst erneut aus.** Das ist ein neues Vorkommnis mit eigener Kette, gezählt ab seinem eigenen Kommen. Die Kette von gestern ruft nie für den Alarm von heute.
 

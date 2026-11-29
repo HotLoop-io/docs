@@ -102,12 +102,12 @@ curl -X DELETE -H "Authorization: Bearer $TOKEN" https://gateway/api/users/olga/
 - **哪个面板是哪个。** 客户端地址：代理设置了 `X-Forwarded-For` 时取它的第一跳，否则取连接本身的地址，会话列表记录的也是它。登录之前没有更好的信息：还没有会话，而服务器发出的 Cookie，客户端可以丢弃来重新开始等待。所以在设置 `X-Forwarded-For` 的代理之后，每个面板各自等待。在不设置的代理之后，所有面板共用代理的地址，彼此拖慢，最多到上限。而且能直接访问端口的客户端可以自己发送 `X-Forwarded-For` 来躲开等待。这就是为什么这只是减速，账号上的锁定才是控制手段：对于要紧的猜测，请使用带用户名的形式，或者很长的随机工牌值。
 - **它会说明账号存在。** `429` 只针对存在的账号，所以会告诉试名字的人哪些名字是存在的。锁定本来就是这样。
 
-### 它不做什么
+### 面板做什么
 
-- **单独的代码无法被锁定。** 原因见[锁定](#密码和-pin-输错后的锁定)。
-- **退出之前没有警告。** 时间一到，面板就回到 PIN 输入框。
-- **用密码一直保持登录的面板**（在此之前面板只能这样运行）仍和原来一样工作，仍以该账号写入。不要给共用面板配常驻的 operator 登录，而是给使用它的人发 PIN。
-- **没有读卡器驱动，没有 SSO，没有按面板区分的权限。**
+- **锁定跟随账号。** 密码，或带用户名的 PIN，按[锁定](#密码和-pin-输错后的锁定)所述被锁定。
+- **时间到了就退出登录。** 面板回到 PIN 输入框。
+- **用密码登录的面板**（以前面板只能这样运行）仍按原样工作，仍以该账号写入。对共用面板，请给使用它的人发 PIN，不要保留常驻的操作员登录。
+- **像键盘一样工作的读卡器就是工牌读卡器。** 权限就是登录者本人的权限。
 
 ## 管理用户
 
@@ -168,7 +168,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/jso
 
 以上列表是在代码中检查的。一个测试会读取每个驱动的选项结构，并在以下情况失败：某个选项既不在凭据列表中，也不在已知不是凭据的选项列表（`plainConfigKeys`）中；自由格式条目的映射或自由文本字段不在凭据列表中；任一列表列出了没有驱动会读取的内容。所以一个新选项，在有人决定它属于哪一类之前，不可能发布。
 
-作为这些列表之下的兜底，设备配置中任何深度的任何键，在任何协议中，只要包含 `password`、`passwd`、`passphrase`、`pwd`、`secret`、`token`、`apikey`、`authorization`、`credential`、`private`、`bearer`、`cookie`、`basicauth`、`signature`、`jwt`、`oauth`、`sessionid` 或 `connectionstring`，或以 `key` 结尾，或含有 `pass`、`pw`、`pwd`、`passwd`、`auth`、`cred`、`creds`、`sig`、`signature`、`sas`、`jwt`、`otp`、`pin` 或 `psk` 中的任何一个完整单词，就会按名称被隐藏。单词在标点处以及小写转大写的边界处拆分，所以 `db_pass`、`smtp_pw`、`apiAuth` 和 `sasToken` 算，而 `bypass`、`compass`、`passive`、`authority` 和 `pinned` 不算。大小写和标点会被忽略，`encoding/json` 仍会读成同一个键的写法也一样（用长 s 代替 s，用开尔文符号代替 k）。短词规则故意定得很粗：一个没人审查过的键，比如 `authMode`，在被加入 `plainConfigKeys` 之前一直是隐藏的。
+作为这些列表之下的兜底，设备配置中任何深度的任何键，在任何协议中，只要包含 `password`、`passwd`、`passphrase`、`pwd`、`secret`、`token`、`apikey`、`authorization`、`credential`、`private`、`bearer`、`cookie`、`basicauth`、`signature`、`jwt`、`oauth`、`sessionid` 或 `connectionstring`，或以 `key` 结尾，或含有 `pass`、`pw`、`pwd`、`passwd`、`auth`、`cred`、`creds`、`sig`、`signature`、`sas`、`jwt`、`otp`、`pin` 或 `psk` 中的任何一个完整单词，就会按名称被隐藏。单词在标点处以及小写转大写的边界处拆分，所以 `db_pass`、`smtp_pw`、`apiAuth` 和 `sasToken` 算，而 `bypass`、`compass`、`passive`、`authority` 和 `pinned` 不算。大小写和标点会被忽略，`encoding/json` 仍会读成同一个键的写法也一样（用长 s 代替 s，用开尔文符号代替 k）。短词规则定得很粗：一个没人审查过的键，比如 `authMode`，在被加入 `plainConfigKeys` 之前一直是隐藏的。
 
 按名称被隐藏的值，以及这种键之下的一切，无论是什么类型都会被替换（数字和字符串一样被隐藏），布尔值除外，因为它不可能是凭据。文本中带有凭据的字符串，无论在哪里都整体隐藏：带 `--password hunter2` 的命令行、`password=...` 键值对或连接字符串、`Authorization: Bearer ...`。没有设置凭据的设备什么也不显示，所以“没有密码”和“有一个我看不到的密码”可以区分开。无法解析为 JSON 的配置显示为 `{}`，而不是原样显示。
 
@@ -233,7 +233,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/jso
 
 对于 EmberNet 仪表板自己的 NetworkPolicy 才是真正的边界、没有其他东西能访问该 Pod 的部署，这是一个真实且站得住脚的选择。它不再是默认值，是因为这个条件很容易让人相信成立，却很难从 Pod 内部验证，4.4.0 的全部意义在于：NetworkPolicy 的一次失误，或者一个最终发现并不在仪表板之后的部署，不应该同时意味着 `actor(r)` 返回攻击者选的内容。
 
-当认证既没有启用、也没有以这种方式确认时，`config.Validate` 拒绝启动，正是为了让“不认证”始终是某人有意做出的决定，写在部署自己的配置中，而不是一个没人选过的默认值。
+当认证既没有启用、也没有以这种方式确认时，`config.Validate` 拒绝启动，正是为了让“不认证”始终是某人做出的决定，写在部署自己的配置中，而不是一个没人选过的默认值。
 
 ## 从 EmberNet 仪表板登录
 

@@ -13,7 +13,7 @@ Un dispositivo HotLoop è **un sito su una console**. Il Cloud Gateway e l'Expre
 
 1. **Creare un account locale sulla console.** Settings, Admins & Users, Add Admin, spuntare **Restrict to Local Access Only**, ruolo **View Only**. Un account cloud Ubiquiti non può accedere da nulla che non sia l'app: richiede MFA, e la console risponde 403 a uno script. Il nostro si chiama `hotloop-ro`.
 2. **Aggiungere il dispositivo.** Protocollo `unifi`, indirizzo l'URL della console: `https://host` per una console con UniFi OS (Cloud Gateway, Dream Machine, UniFi OS Server), `https://host:8443` per la Network Application self-hosted. Un intervallo di polling di 15 s va bene; il driver non legge mai una console più di una volta ogni 10 s, qualunque sia il valore impostato.
-3. **Salvare senza impronta.** La prima connessione fallisce, di proposito, con l'impronta del certificato presentato dalla console. Verificare che sia la vostra console (la console mostra il suo certificato, oppure `openssl s_client -connect host:443` passato in `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
+3. **Salvare senza impronta.** La prima connessione fallisce, con l'impronta del certificato presentato dalla console. Verificare che sia la vostra console (la console mostra il suo certificato, oppure `openssl s_client -connect host:443` passato in `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
    | sha256sum` dà lo stesso risultato), incollarla in `certFingerprint` e salvare.
 4. I tag si creano da soli al polling successivo. Vedere sotto.
 

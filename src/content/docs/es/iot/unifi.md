@@ -13,7 +13,7 @@ Un dispositivo de HotLoop es **un sitio en una consola**. El Cloud Gateway y el 
 
 1. **Cree una cuenta local en la consola.** Settings, Admins & Users, Add Admin, marque **Restrict to Local Access Only**, rol **View Only**. Una cuenta en la nube de Ubiquiti solo puede iniciar sesión desde la app: exige MFA, y la consola responde 403 a un script. La nuestra se llama `hotloop-ro`.
 2. **Agregue el dispositivo.** Protocolo `unifi`, y como dirección la URL de la consola: `https://host` para una consola con UniFi OS (Cloud Gateway, Dream Machine, UniFi OS Server), `https://host:8443` para la Network Application autoalojada. Un intervalo de sondeo de 15 s es razonable; el driver nunca lee una consola más de una vez cada 10 s, sea cual sea el valor configurado.
-3. **Guarde sin huella.** La primera conexión falla, a propósito, con la huella del certificado que presentó la consola. Compruebe que es su consola (la consola muestra su certificado, o `openssl s_client -connect host:443` pasado por `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
+3. **Guarde sin huella.** La primera conexión falla, con la huella del certificado que presentó la consola. Compruebe que es su consola (la consola muestra su certificado, o `openssl s_client -connect host:443` pasado por `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
    | sha256sum` da lo mismo), péguela en `certFingerprint` y guarde.
 4. Los tags se crean solos en el siguiente sondeo. Vea más abajo.
 

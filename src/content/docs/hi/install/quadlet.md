@@ -34,7 +34,7 @@ description: "Docker, Compose और क्लस्टर के बिना, 
 
 ### सभी उत्पाद एक ही नाम क्यों इस्तेमाल करते हैं
 
-यूनिट, वॉल्यूम और सीक्रेट के नाम `iot/`, `edge/` और `gateway/` में जानबूझकर एक जैसे हैं। किसी मशीन को ऊपर के उत्पाद पर ले जाना यानी बड़े उत्पाद की `hotloop.container` और `hotloop-db.container` को अपनी फ़ाइलों पर कॉपी करना:
+यूनिट, वॉल्यूम और सीक्रेट के नाम `iot/`, `edge/` और `gateway/` में एक जैसे हैं। किसी मशीन को ऊपर के उत्पाद पर ले जाना यानी बड़े उत्पाद की `hotloop.container` और `hotloop-db.container` को अपनी फ़ाइलों पर कॉपी करना:
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

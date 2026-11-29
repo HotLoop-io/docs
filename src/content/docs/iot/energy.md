@@ -184,13 +184,8 @@ Three tables hold it (migration 0029): `energy_meters`, `energy_meter_state` and
 meters and to each bucket. The migrations only add. A bucket is about
 100 bytes, so a meter is about 3.5 MB a year.
 
-## What it does not do
+## What you set up
 
-* **It does not know your shifts.** A shift is named in the request, as
-  `shift:06:00-14:00`; there is no list of the plant's shifts to pick from, and a
-  shift not on a quarter hour is refused because the buckets are quarter hours.
-* **It does not bill demand for you.** The charge is the highest quarter hour in
-  the window times the price; a utility's ratchets, minimum demands and power
-  factor charges are not in it.
-* **It does not read a meter for you.** The tag arrives first: add the device
-  (Modbus, MQTT, OPC UA, or Emberburn for a simulated one), then make the meter.
+* **Name a shift in the request.** A shift is named as `shift:06:00-14:00`, on a quarter hour, because the buckets are quarter hours.
+* **Demand is the highest quarter hour.** The charge is the highest quarter hour in the window times the price. A utility's ratchets, minimum demands and power factor charges are the utility's to apply to those figures.
+* **The tag arrives first.** Add the device (Modbus, MQTT, OPC UA, or Emberburn for a simulated one), then make the meter.

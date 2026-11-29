@@ -102,9 +102,9 @@ kubectl port-forward svc/line3-flows 1880:8080
 
 Brukeren er `admin`. Før 2.0.2 fungerte aldri det genererte passordet, fordi hashen appen sjekket ble laget av et annet tilfeldig passord enn det charten lagret. Å oppgradere en utgivelse som er installert slik, fikser det på stedet, og verken passordet eller legitimasjonshemmeligheten endres.
 
-En utgivelse er én instans, og charten fester `replicaCount: 1` med vilje. Hver instans holder flyttilstand og levende forbindelser til brokere og PLS-er. To pods bak én Service ville begge abonnere og begge skrive, og InfluxDB ville i det stille lagret hver måling to ganger. For å kjøre flere installerer du en annen utgivelse med egne flyter. To utgivelser kan også dele én jobb, med en lease som bare lar én av dem skrive til utstyr om gangen: [en varm standby med lease](/nb/flow/failover/).
+En utgivelse er én instans, og charten fester `replicaCount: 1`, som gir én enkelt sannhetskilde for instansen. Hver instans holder flyttilstand og levende forbindelser til brokere og PLS-er. To pods bak én Service ville begge abonnere og begge skrive, og InfluxDB ville i det stille lagret hver måling to ganger. For å kjøre flere installerer du en annen utgivelse med egne flyter. To utgivelser kan også dele én jobb, med en lease som bare lar én av dem skrive til utstyr om gangen: [en varm standby med lease](/nb/flow/failover/).
 
-Den er liten med vilje også. Standard `resources.preset` er `small`, som ber om 10m CPU og 64Mi minne. Flow-prosessen målte 16.6 MiB resident i ro, så den blir planlagt på en kantnode med 64Mi til overs, der node-red-chartens standardforespørsel på 512Mi ville stått i Pending.
+Den er liten også. Standard `resources.preset` er `small`, som ber om 10m CPU og 64Mi minne. Flow-prosessen målte 16.6 MiB resident i ro, så den blir planlagt på en kantnode med 64Mi til overs, der node-red-chartens standardforespørsel på 512Mi ville stått i Pending.
 
 Poden kjører som uid 65532 på et skrivebeskyttet rotfilsystem, uten rettighetseskalering, med `RuntimeDefault`-seccomp og alle Linux-capabilities fjernet, oppdagelse inkludert. Til og med 2.0.4 la charten til `NET_RAW` og `NET_ADMIN` når oppdagelse var på, for ARP-sveip ingen noen gang skrev. 2.0.5 sluttet med det, og du trenger ikke endre noe du har satt.
 
@@ -161,6 +161,6 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET='<the secret>'
 
 ## Hvis du kommer fra Emberwire 0.1.0
 
-2.x er et rent brudd, med vilje: 0.1.0 hadde ingen brukere å ødelegge for, og et kompatibilitetslag uten brukere er bare et sted der feil kan bo. `EMBERWIRE_*`-variablene er nå `HOTLOOP_FLOW_*`, de to databasekonfigurasjonsnodetypene er `hotloop-flow-influxdb` og `hotloop-flow-postgres`, WASM-moduler eksporterer `hotloop_flow_*`, målingene heter `hotloop_flow_*`, og utrullingshodet er `HotLoop-Flow-Deployment-Rev`.
+2.x er et rent brudd: 0.1.0 hadde ingen brukere å ødelegge for, og et kompatibilitetslag uten brukere er bare et sted der feil kan bo. `EMBERWIRE_*`-variablene er nå `HOTLOOP_FLOW_*`, de to databasekonfigurasjonsnodetypene er `hotloop-flow-influxdb` og `hotloop-flow-postgres`, WASM-moduler eksporterer `hotloop_flow_*`, målingene heter `hotloop_flow_*`, og utrullingshodet er `HotLoop-Flow-Deployment-Rev`.
 
 En legitimasjonsfil fra 0.1.0 kan ikke leses. Siden 2.0.1 sier Flow det ved oppstart: den nevner filen, sier at Emberwire skrev den, og ber deg legge den til side og skrive inn legitimasjonen på nytt. 0.1.0-imaget ligger fortsatt på `ghcr.io/embernet-ai/emberwire:0.1.0`, og [utgivelsesnotatene](https://hotloop.io/releases/flow/) lister hvert brudd.

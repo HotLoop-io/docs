@@ -310,7 +310,7 @@ Das Skript läuft als `script:<id>`, mit der Quelle dieser Regel, `automation`, 
 
 ### apply_recipe
 
-Wendet ein [Rezept](/de/iot/recipes/) an: eine Gruppe von Sollwerten, die zusammen hinausgehen, eine Produktsorte oder ein Umrüsten. `params` sind seine Parameter, und `paramExpressions` werden ausgewertet, wenn der Schritt läuft, und darübergelegt; `version` wendet absichtlich eine ältere Version an, und weggelassen heißt die aktuelle.
+Wendet ein [Rezept](/de/iot/recipes/) an: eine Gruppe von Sollwerten, die zusammen hinausgehen, eine Produktsorte oder ein Umrüsten. `params` sind seine Parameter, und `paramExpressions` werden ausgewertet, wenn der Schritt läuft, und darübergelegt; `version` wendet eine ältere Version an, und weggelassen heißt die aktuelle.
 
 ```json
 {
@@ -363,7 +363,7 @@ Was passiert, wenn eine Regel auslöst, während ein vorheriger Lauf noch läuft
 | `restart` | verwirft den aktuellen Lauf und beginnt neu |
 | `parallel` | führt beide aus |
 
-`queue` ist absichtlich auf einen wartenden Lauf begrenzt. Eine Regel, die nicht mithalten kann, würde sonst einen Rückstau an Befehlen aufbauen, die alle gegen eine Anlage feuern, deren Zustand sich weiterbewegt hat.
+`queue` ist auf einen wartenden Lauf begrenzt. Eine Regel, die nicht mithalten kann, würde sonst einen Rückstau an Befehlen aufbauen, die alle gegen eine Anlage feuern, deren Zustand sich weiterbewegt hat.
 
 `minIntervalSec` begrenzt die Rate unabhängig von der Auslöserate, eine Absicherung gegen einen flatternden Tag, der ein Gerät kaputt treibt. Ein manueller Lauf aus der Oberfläche oder über MCP umgeht das Ratenlimit (jemand hat es so gemeint), aber nicht den Laufmodus (zwei gleichzeitige Läufe sind gleich gefährlich, wer sie auch startet).
 

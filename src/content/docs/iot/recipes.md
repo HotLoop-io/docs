@@ -219,7 +219,7 @@ last Tuesday is always answerable.
 - A save made to a version somebody else has since replaced is refused, `409`,
   rather than quietly throwing their change away. The editor sends the version
   it was editing.
-- An older version can be applied on purpose: pick it in the apply drawer, or
+- An older version can be applied: pick it in the apply drawer, or
   `"version": 2`. The application says it was version 2.
 - The Versions drawer shows every version with who saved it, their note, and
   what changed from the one before it, target by target.

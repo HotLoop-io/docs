@@ -99,8 +99,8 @@ Các bộ lọc `meters` và `per` của chi phí mỗi đơn vị là tham số
 
 Ba bảng lưu nó (migration 0029): `energy_meters`, `energy_meter_state` và `energy_buckets`, tất cả đều có trong bản sao lưu. Migration 0030 thêm giá công suất vào các đồng hồ đo và vào mỗi khoảng. Các migration chỉ thêm vào. Một khoảng khoảng 100 byte, nên một đồng hồ đo khoảng 3,5 MB mỗi năm.
 
-## Những gì nó không làm
+## Những gì bạn thiết lập
 
-* **Nó không biết các ca của bạn.** Một ca được nêu trong yêu cầu, như `shift:06:00-14:00`; không có danh sách các ca của nhà máy để chọn, và một ca không rơi vào một phần tư giờ bị từ chối vì các khoảng là các phần tư giờ.
-* **Nó không tính phí công suất thay bạn.** Khoản phí là phần tư giờ cao nhất trong cửa sổ nhân với giá; các bậc thang, công suất tối thiểu và phí hệ số công suất của công ty điện lực không có trong đó.
-* **Nó không đọc đồng hồ đo thay bạn.** Tag đến trước: hãy thêm thiết bị (Modbus, MQTT, OPC UA, hoặc Emberburn cho thiết bị mô phỏng), rồi tạo đồng hồ đo.
+* **Đặt tên ca trong yêu cầu.** Ca được đặt tên như `shift:06:00-14:00`, theo mười lăm phút, vì các khoảng là mười lăm phút.
+* **Nhu cầu là mười lăm phút cao nhất.** Phí là mười lăm phút cao nhất trong cửa sổ nhân với giá. Các cơ chế ratchet, nhu cầu tối thiểu và phí hệ số công suất của công ty điện do công ty điện áp dụng lên các con số đó.
+* **Tag đến trước.** Thêm thiết bị (Modbus, MQTT, OPC UA, hoặc Emberburn cho thiết bị mô phỏng) rồi tạo đồng hồ đo.

@@ -99,8 +99,8 @@ Los filtros `meters` y `per` del coste por unidad son parámetros de consulta RE
 
 Lo guardan tres tablas (migración 0029): `energy_meters`, `energy_meter_state` y `energy_buckets`, todas en la copia de seguridad. La migración 0030 añade el precio de demanda a los medidores y a cada tramo. Las migraciones solo añaden. Un tramo ocupa unos 100 bytes, así que un medidor son unos 3,5 MB al año.
 
-## Lo que no hace
+## Lo que usted configura
 
-* **No conoce sus turnos.** Un turno se nombra en la petición, como `shift:06:00-14:00`; no hay una lista de los turnos de la planta donde elegir, y se rechaza un turno que no cae en un cuarto de hora porque los tramos son de cuarto de hora.
-* **No le factura la demanda.** El cargo es el cuarto de hora más alto de la ventana por el precio; los escalonamientos, las demandas mínimas y los cargos por factor de potencia de una compañía eléctrica no están incluidos.
-* **No lee un medidor por usted.** Primero llega el tag: añada el dispositivo (Modbus, MQTT, OPC UA o Emberburn para uno simulado) y después cree el medidor.
+* **Nombre un turno en la petición.** Un turno se nombra como `shift:06:00-14:00`, en un cuarto de hora, porque los intervalos son cuartos de hora.
+* **La demanda es el cuarto de hora más alto.** El cargo es el cuarto de hora más alto de la ventana multiplicado por el precio. Los ratchets, las demandas mínimas y los cargos por factor de potencia de la compañía eléctrica son de ella para aplicarlos a esas cifras.
+* **Primero llega el tag.** Añada el dispositivo (Modbus, MQTT, OPC UA, o Emberburn para uno simulado) y luego cree el contador.

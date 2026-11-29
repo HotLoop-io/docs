@@ -64,5 +64,5 @@ A card's `tag` is the device id, a slash, and the point's name. The card types, 
 
 - **It makes the device** if there isn't one, and adds any variable of `points` that the PLC has and the device does not.
 - **It never writes to the PLC.** Every tag it makes is read-only, and a profile has no way to mark one writable.
-- **It makes the alarms and the screen** when they are missing, and replaces them only when `revision` is higher than the one that made them. A change a person made to the screen in HotLoop therefore survives until a newer profile ships on purpose.
+- **It makes the alarms and the screen** when they are missing, and replaces them only when `revision` is higher than the one that made them. A change a person made to the screen in HotLoop therefore survives until a newer profile ships.
 - **It keeps looking.** Every five minutes, and sooner after a pass that could not finish, because the runtime or HotLoop was not answering yet.

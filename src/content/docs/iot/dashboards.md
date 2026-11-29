@@ -512,7 +512,7 @@ database restored from a backup taken before Glass screens has it again.
 
 ## What isn't here
 
-- **Pixel-exact layouts.** On purpose, above. If a machine's HMI really needs a
+- **Pixel-exact layouts.** See above. If a machine's HMI really needs a
   control at a fixed spot, that is a screen built for that machine, and it is not
   what this is.
 - **Per-card visibility.** A Glass screen is offered to roles; a card isn't. Two

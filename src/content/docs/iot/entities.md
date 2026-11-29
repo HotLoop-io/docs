@@ -67,7 +67,7 @@ and the write gate like every other write. There is no other door. See
 
 Equipment that is more than one tag (a pump with a run command, a running
 contact and a fault; a valve with limit switches; a PID loop) is a
-**composite** you build on purpose out of the tags it is made of. See
+**composite** you build out of the tags it is made of. See
 [Composite equipment](#composite-equipment).
 
 ## Entity IDs
@@ -133,7 +133,7 @@ Alarm entities follow their alarm definitions by the same rules: delete the
 definition and its entity is orphaned, save a definition with the same id and
 it is re-adopted.
 
-A composite is never orphaned. It was built on purpose, so it stays until
+A composite is never orphaned. It was built, so it stays until
 somebody deletes it; while one of its tags is gone it is `unavailable`.
 
 `DELETE /api/entities/{entity_id}` deletes a composite, or an orphan. It
@@ -318,8 +318,7 @@ usually comes in. The full table is `model.DeviceClasses`.
 ## API
 
 Entity endpoints use snake_case field names (`entity_id`,
-`last_changed`) rather than this API's usual camelCase. That is on purpose: the
-entity API exists so that anything which already understands that shape
+`last_changed`) rather than this API's usual camelCase. The entity API exists so that anything which already understands that shape
 understands this one.
 
 | Endpoint | Permission | What |
@@ -1056,7 +1055,7 @@ first (alarms, motors, valves, loops, selects, buttons, counters), then what
 can be commanded, then the raw readings.
 
 By default the screen shows each signal once. The entity model gives one
-point several entities on purpose, and every one of them keeps its id, but
+point several entities, and every one of them keeps its id, but
 drawn as tiles that is the same signal two or three times: an armed tag is a
 sensor and a switch, and a tag bound into a motor is still its own sensor. On
 a real line that roughly doubled the tiles and buried the equipment. So the

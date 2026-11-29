@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-Det er med vilje. En knapp som hvem som helst på serveren kan trykke på, er ikke en standard å levere: Servere samler folk.
+ En knapp som hvem som helst på serveren kan trykke på, er ikke en standard å levere: Servere samler folk.
 
 **Hvem som trykket.** En kvittering fra Discord registreres under `discord:<username>#<user id>` (id-en, fordi et Discord-brukernavn kan endres og id-en ikke), med notatet "acknowledged from Discord by alice (1010...)". For å registrere den under HotLoop-brukeren i stedet, tilordne dem: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. Tilordningen navngir bare aktøren. Den sjekker ikke HotLoop-brukerens tillatelser: Discord-rollen avgjør hvem som kan trykke.
 
@@ -334,7 +334,7 @@ Et trinn forfaller `afterMinutes` etter det forrige, og det første trinnet `aft
 Kjeden gjelder én forekomst av én alarm, og den stopper, med en rad som sier hvorfor, når noe av dette skjer:
 
 - **Noen kvitterer den.** Fra hvor som helst: alarmskjermen, Kvitter-knappen i ntfy eller Discord, API-et, en automatisering. Alle ender i alarmmotoren, og før hvert trinn går ut spør eskalatoren motoren om denne forekomsten fortsatt er ukvittert. En krok som kommer sent kan ikke få den til å varsle for en alarm noen allerede har svart på.
-- **Den går til normal.** Alarmen står fortsatt på alarmlisten og trenger noen som kvitterer, men ingen vekkes for noe som ordnet seg selv. Det er et valg vi tok med vilje; endre grensen eller trinnene hvis du vil ha et annet.
+- **Den går til normal.** Alarmen står fortsatt på alarmlisten og trenger noen som kvitterer, men ingen vekkes for noe som ordnet seg selv. Endre grensen eller trinnene hvis du vil ha et annet.
 - **Den utsettes.**
 - **Den utløses igjen.** Det er en ny forekomst med sin egen kjede, regnet fra sin egen utløsning. Gårsdagens kjede varsler aldri for dagens alarm.
 

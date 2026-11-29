@@ -21,13 +21,9 @@ build if one does not.
 | **divergent** | Deliberately behaves differently. The notes say why. |
 | **hotloop-flow-only** | No Node-RED counterpart. |
 
-## Not supported at all
+## Community nodes
 
-**Most Node-RED community nodes.** They are npm packages that need Node.js.
-There is no version of this where a package that needs Node works. The ones a plant
-leans on, Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail, run natively under
-their own type names: see node-red-types.md. Any other fails by itself, with its type
-named, and the rest of the flow starts.
+**Native nodes for the ones a plant leans on.** Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail run natively under their own type names: see node-red-types.md. A node that has no native type fails by itself, with its type named, and the rest of the flow starts.
 
 ## JSONata
 

@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT first shipped in 4.18.10. The image is `ghcr.io/hotloop-io/hotloop-iot:4.24.4`, built for amd64, arm64 and arm/v7, and the chart is `hotloop-iot` in the same Helm repository as the rest of the lineup. Both pull with no login. There is no Docker or Compose path, on purpose, and a bare `podman run` from a shell that dies with the session isn't an install.
+HotLoop IoT first shipped in 4.18.10. The image is `ghcr.io/hotloop-io/hotloop-iot:4.24.4`, built for amd64, arm64 and arm/v7, and the chart is `hotloop-iot` in the same Helm repository as the rest of the lineup. Both pull with no login. There is no Docker or Compose path, and a bare `podman run` from a shell that dies with the session isn't an install.
 
 Two ways in. A cluster gets Helm. A Pi, a NUC, or a small industrial PC with no cluster gets Podman Quadlet. Either way the database is a choice you make once: PostgreSQL 17 (the default), or a SQLite file with no database container at all.
 
@@ -104,7 +104,7 @@ The unit follows `:stable`, and Podman moves it once the timer is on:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-A new image migrates the database on its way up, and if it can't start, Podman puts the previous one back. The database container does not follow `:stable`, on purpose. [Safe updates](/install/auto-update/) says what an update does, what a rollback cannot undo, and how to hold updates until you say. Take a backup before you turn updates on.
+A new image migrates the database on its way up, and if it can't start, Podman puts the previous one back. The database container does not follow `:stable`, so a database upgrade is always a step you take. [Safe updates](/install/auto-update/) says what an update does, what a rollback cannot undo, and how to hold updates until you say. Take a backup before you turn updates on.
 
 ## Moving up a product
 

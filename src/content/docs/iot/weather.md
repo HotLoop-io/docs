@@ -121,12 +121,8 @@ tells them what a station takes:
 
 `call_service` on a weather entity is refused: it takes no service.
 
-## What it does not do
+## What you get
 
-* It does not forecast. There is no forecast without asking somebody else, and
-  HotLoop does not.
-* It does not log a station's temperature as logbook rows, the way no sensor does.
-  The history is the tag's: the trend line on the tile is the temperature tag's,
-  and every other tag is in the historian like any other.
-* It does not read a station for you. The station arrives as tags first: add
-  its device (MQTT, Modbus or OPC UA), then bind the tags.
+* **Your station's own readings.** Weather is what your station measures, with no forecast service in the way.
+* **History is the tag's.** The trend line on the tile is the temperature tag's, and every other tag is in the historian like any other.
+* **The station arrives as tags first.** Add its device (MQTT, Modbus or OPC UA), then bind the tags.

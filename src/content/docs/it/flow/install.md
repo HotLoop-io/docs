@@ -102,9 +102,9 @@ kubectl port-forward svc/line3-flows 1880:8080
 
 L'utente è `admin`. Prima della 2.0.2 quella password generata non funzionava mai, perché l'hash controllato dall'applicazione era stato ricavato da una password casuale diversa da quella salvata dal chart. Aggiornare una versione installata in quel modo lo corregge sul posto, e né la password né il segreto delle credenziali cambiano.
 
-Una versione è un'istanza, e il chart fissa `replicaCount: 1` di proposito. Ogni istanza tiene lo stato dei flussi e connessioni vive con broker e PLC. Due pod dietro un solo Service si sottoscriverebbero e scriverebbero entrambi, e InfluxDB salverebbe in silenzio ogni lettura due volte. Per farne girare di più si installa un'altra versione con i propri flussi. Due versioni possono anche condividere un compito, con un lease che lascia scrivere sull'apparecchiatura una sola alla volta: [uno standby caldo con lease](/it/flow/failover/).
+Una versione è un'istanza, e il chart fissa `replicaCount: 1`, il che mantiene un'unica fonte di verità per l'istanza. Ogni istanza tiene lo stato dei flussi e connessioni vive con broker e PLC. Due pod dietro un solo Service si sottoscriverebbero e scriverebbero entrambi, e InfluxDB salverebbe in silenzio ogni lettura due volte. Per farne girare di più si installa un'altra versione con i propri flussi. Due versioni possono anche condividere un compito, con un lease che lascia scrivere sull'apparecchiatura una sola alla volta: [uno standby caldo con lease](/it/flow/failover/).
 
-È piccolo anche questo di proposito. Il `resources.preset` predefinito è `small`, che richiede 10m di CPU e 64Mi di memoria. Il processo di Flow ha misurato 16.6 MiB residenti a riposo, quindi viene pianificato su un nodo edge con 64Mi liberi, dove la richiesta predefinita di 512Mi del chart node-red resterebbe in Pending.
+È piccolo anche questo. Il `resources.preset` predefinito è `small`, che richiede 10m di CPU e 64Mi di memoria. Il processo di Flow ha misurato 16.6 MiB residenti a riposo, quindi viene pianificato su un nodo edge con 64Mi liberi, dove la richiesta predefinita di 512Mi del chart node-red resterebbe in Pending.
 
 Il pod gira con uid 65532 su un filesystem root in sola lettura, senza escalation dei privilegi, con seccomp `RuntimeDefault` e ogni capability di Linux rimossa, discovery compresa. Fino alla 2.0.4 il chart aggiungeva `NET_RAW` e `NET_ADMIN` ogni volta che la discovery era attiva, per scansioni ARP che nessuno ha mai scritto. La 2.0.5 ha smesso, e non serve cambiare nulla di ciò che si è impostato.
 
@@ -161,6 +161,6 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET='<the secret>'
 
 ## Se si arriva da Emberwire 0.1.0
 
-La 2.x è una rottura netta, di proposito: la 0.1.0 non aveva utenti da rompere, e uno strato di compatibilità senza utenti è solo un posto dove vivono i bug. Le variabili `EMBERWIRE_*` ora sono `HOTLOOP_FLOW_*`, i due tipi di nodo di configurazione del database sono `hotloop-flow-influxdb` e `hotloop-flow-postgres`, i moduli WASM esportano `hotloop_flow_*`, le metriche sono `hotloop_flow_*` e l'intestazione di rilascio è `HotLoop-Flow-Deployment-Rev`.
+La 2.x è una rottura netta: la 0.1.0 non aveva utenti da rompere, e uno strato di compatibilità senza utenti è solo un posto dove vivono i bug. Le variabili `EMBERWIRE_*` ora sono `HOTLOOP_FLOW_*`, i due tipi di nodo di configurazione del database sono `hotloop-flow-influxdb` e `hotloop-flow-postgres`, i moduli WASM esportano `hotloop_flow_*`, le metriche sono `hotloop_flow_*` e l'intestazione di rilascio è `HotLoop-Flow-Deployment-Rev`.
 
 Un file di credenziali della 0.1.0 non può essere letto. Dalla 2.0.1 Flow lo dice all'avvio: nomina il file, dice che l'ha scritto Emberwire e indica di metterlo da parte e inserire di nuovo le credenziali. L'immagine 0.1.0 è ancora a `ghcr.io/embernet-ai/emberwire:0.1.0`, e le [note di rilascio](https://hotloop.io/releases/flow/) elencano ogni rottura.

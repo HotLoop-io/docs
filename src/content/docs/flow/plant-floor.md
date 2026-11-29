@@ -144,7 +144,7 @@ words, which say which.
 `hotloop script` runs a script (`POST /api/scripts/{id}/run`) with the fields
 you give it, and `hotloop recipe` applies a recipe
 (`POST /api/recipes/{id}/apply`) with its parameters and, if you want one, an
-older version on purpose. Both are HotLoop's own: it checks every field and
+older version. Both are HotLoop's own: it checks every field and
 parameter and never moves a value to fit, runs every write through its write
 gate, and keeps the record. Flow sends the reason `flow:<node id>`, with your
 own words after it if the node has a reason, and HotLoop records that beside the

@@ -174,7 +174,7 @@ Las herramientas con cuerpo reciben un `body`, el mismo JSON que acepta la API R
 | `change_settings` | `PATCH /api/v1/settings` | `instance.settings` | escritura |
 | `describe_tool_body` | no es una ruta: el esquema JSON que acepta el cuerpo de una herramienta | cualquier clave con sesión | lectura |
 
-## Dejado fuera a propósito
+## Rutas que necesitan a una persona con sesión iniciada
 
 Diez rutas rechazan por sí mismas a una clave, porque quieren a una persona con sesión iniciada, y el servidor MCP no finge lo contrario: crear una clave de API, crear una clave de cuenta de servicio, crear un token SCIM, añadir, cambiar y eliminar un proveedor de secretos externo, añadir, cambiar y eliminar un destino de registros, y la contraseña de una persona. Una clave que pudiera acuñar claves, o cambiar adónde se envía el registro de auditoría, es una clave filtrada que puede mantenerse viva. Cada una de ellas sería una herramienta que solo respondería «no permitido», así que no se ofrece ninguna. Todo lo que está junto a ellas es una herramienta: listar los destinos de registros, los proveedores de secretos y los tokens SCIM, revocar un token SCIM, probar un proveedor o un destino, listar y revocar claves, abrir el webhook de prueba de un flujo de trabajo y empezar un inicio de sesión OAuth2, que devuelve la dirección que luego abre una persona. Una clave puede revocarse a sí misma, que es lo primero que debería poder hacer quien tiene una clave filtrada.
 

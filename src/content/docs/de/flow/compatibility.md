@@ -16,9 +16,9 @@ Ein Knoten, der nur teilweise kompatibel ist und nicht sagt, wie, ist schlimmer 
 | **abweichend** | Verhält sich bewusst anders. Die Hinweise nennen den Grund. |
 | **nur HotLoop Flow** | Kein Node-RED-Gegenstück. |
 
-## Gar nicht unterstützt
+## Community-Knoten
 
-**Die meisten Community-Knoten von Node-RED.** Es sind npm-Pakete, die Node.js brauchen. Es gibt keine Möglichkeit, dass ein Paket, das Node braucht, hier funktioniert. Die, auf die sich ein Werk verlässt, Modbus, die Dashboard-Knoten (HotLoop Glass), PostgreSQL und E-Mail, laufen nativ unter ihren eigenen Typnamen: siehe node-red-types.md. Jeder andere scheitert von selbst, mit genanntem Typ, und der Rest des Flows startet.
+**Native Knoten für die, auf die sich eine Anlage am meisten stützt.** Modbus, die Dashboard-Knoten (HotLoop Glass), PostgreSQL und E-Mail laufen nativ unter ihren eigenen Typnamen: siehe node-red-types.md. Ein Knoten ohne nativen Typ schlägt von allein fehl, mit seinem Typ genannt, und der Rest des Flows startet.
 
 ## JSONata
 

@@ -174,7 +174,7 @@ Các công cụ có nội dung nhận một `body`, cùng JSON mà REST API nh�
 | `change_settings` | `PATCH /api/v1/settings` | `instance.settings` | ghi |
 | `describe_tool_body` | không phải tuyến: lược đồ JSON mà nội dung của công cụ nhận | mọi khóa đã đăng nhập | đọc |
 
-## Cố ý để ngoài
+## Các route cần một người đã đăng nhập
 
 Mười tuyến tự từ chối khóa vì chúng cần một người đã đăng nhập, và máy chủ MCP không giả vờ khác đi: tạo khóa API, tạo khóa tài khoản dịch vụ, tạo token SCIM, thêm, đổi và xóa nhà cung cấp bí mật bên ngoài, thêm, đổi và xóa đích nhận nhật ký, và mật khẩu của chính một người. Một khóa có thể đúc ra khóa, hoặc đổi nơi gửi nhật ký kiểm toán, là một khóa bị lộ có thể tự giữ mình còn hiệu lực. Mỗi tuyến trong số đó sẽ là một công cụ chỉ luôn trả lời "không được phép", nên không cái nào được cung cấp. Mọi thứ còn lại đều là công cụ: liệt kê các đích nhận nhật ký, nhà cung cấp bí mật và token SCIM, thu hồi token SCIM, thử một nhà cung cấp hoặc một đích, liệt kê và thu hồi khóa, mở webhook thử của một quy trình, và bắt đầu đăng nhập OAuth2, trả về địa chỉ mà một người sau đó mở. Một khóa có thể tự thu hồi mình, và đó là điều đầu tiên người giữ khóa bị lộ nên làm được.
 

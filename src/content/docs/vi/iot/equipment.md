@@ -112,7 +112,7 @@ Mọi thay đổi đều vào nhật ký hệ thống, danh mục `config`, ch�
 
 ## Sao lưu và khôi phục
 
-`equipment`, `labels`, `entity_labels` và `device_labels` nằm trong bản sao lưu, các cột `equipment_id` mới cũng vậy. `equipment` tham chiếu chính nó (`parent_id`), điều mà một lần khôi phục không thể sắp thứ tự: sau khi một nút được di chuyển, nút cha rất dễ được lưu sau nút con của nó. Ràng buộc là `DEFERRABLE INITIALLY DEFERRED`, nên nó được kiểm tra khi lần khôi phục commit, khi mọi dòng đã vào, và điều tương tự áp dụng cho bất cứ thứ gì ghi lại cây bằng nhiều hơn một câu lệnh. Bài kiểm thử bảo vệ sao lưu chỉ cho phép một bảng tham chiếu chính nó khi ràng buộc đó được hoãn, và bài kiểm thử đi và về cố ý lưu một nút con trước nút cha của nó.
+`equipment`, `labels`, `entity_labels` và `device_labels` nằm trong bản sao lưu, các cột `equipment_id` mới cũng vậy. `equipment` tham chiếu chính nó (`parent_id`), điều mà một lần khôi phục không thể sắp thứ tự: sau khi một nút được di chuyển, nút cha rất dễ được lưu sau nút con của nó. Ràng buộc là `DEFERRABLE INITIALLY DEFERRED`, nên nó được kiểm tra khi lần khôi phục commit, khi mọi dòng đã vào, và điều tương tự áp dụng cho bất cứ thứ gì ghi lại cây bằng nhiều hơn một câu lệnh. Bài kiểm thử bảo vệ sao lưu chỉ cho phép một bảng tham chiếu chính nó khi ràng buộc đó được hoãn, và bài kiểm thử đi và về lưu một nút con trước nút cha của nó.
 
 Một bản sao lưu được tạo trước phiên bản này vẫn khôi phục được. Các tệp `devices` và `entities` của nó ít hơn một cột; lần khôi phục nạp chúng vào các cột đầu của bảng (cột mới luôn được thêm vào cuối) và cột mới nhận giá trị mặc định. Rồi, trong cùng giao dịch, nó đặt mọi thiết bị được khôi phục vào cây theo văn bản của chúng, như bản nâng cấp sẽ làm.
 

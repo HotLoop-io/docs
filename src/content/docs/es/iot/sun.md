@@ -28,7 +28,7 @@ Si las omite, no hay entidades del sol, y una regla con disparador solar no qued
 
 Son de la plataforma `sun`, se leen y no admiten servicios. `sun_up` se calcula con exactitud, así que cambia en el mismo segundo en que se disparan los disparadores de amanecer y atardecer, y no según la elevación redondeada.
 
-La elevación y el acimut van en grados enteros a propósito. El sol se mueve un cuarto de grado por minuto. Con una décima de grado eso sería un estado nuevo, una fila en el registro y un punto de historial cada 24 segundos, todo el día, todos los días, por cada sensor, para una precisión sobre la que nadie automatiza. Una regla que quiere «el sol está a más de 10 grados» la obtiene al grado.
+La elevación y el acimut van en grados enteros. El sol se mueve un cuarto de grado por minuto. Con una décima de grado eso sería un estado nuevo, una fila en el registro y un punto de historial cada 24 segundos, todo el día, todos los días, por cada sensor, para una precisión sobre la que nadie automatiza. Una regla que quiere «el sol está a más de 10 grados» la obtiene al grado.
 
 Bajo el sol de medianoche o en la noche polar, el próximo atardecer o amanecer puede estar a semanas, y el atributo dice cuándo. Si no hay ninguno dentro de un año, dice `none within a year` en lugar de omitirse en silencio.
 

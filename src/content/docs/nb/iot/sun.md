@@ -28,7 +28,7 @@ Utelater du dem, finnes det ingen sol-entiteter, og en regel med solutløser bli
 
 De er plattform `sun`, de leses, og de tar ingen tjenester. `sun_up` regnes ut nøyaktig, så den skifter i samme sekund som utløserne for soloppgang og solnedgang utløses, ikke etter den avrundede høyden.
 
-Høyde og asimut er hele grader med vilje. Solen flytter seg omtrent en kvart grad i minuttet. Med en tiendedels grad ville det blitt en ny tilstand, en loggbokrad og et historikkpunkt hvert 24. sekund, hele dagen, hver dag, per sensor, for en presisjon ingen automatiserer på. En regel som vil ha «solen står mer enn 10 grader opp» får det på graden.
+Høyde og asimut er hele grader. Solen flytter seg omtrent en kvart grad i minuttet. Med en tiendedels grad ville det blitt en ny tilstand, en loggbokrad og et historikkpunkt hvert 24. sekund, hele dagen, hver dag, per sensor, for en presisjon ingen automatiserer på. En regel som vil ha «solen står mer enn 10 grader opp» får det på graden.
 
 Under midnattssolen eller i mørketiden kan neste solnedgang eller soloppgang være uker unna, og attributtet sier når. Finnes det ingen innen et år, står det `none within a year` i stedet for at den bare uteblir i det stille.
 

@@ -8,7 +8,7 @@ sidebar:
 
 HotLoop Gateway {{hotloop}} ships as a container image for amd64 and arm64, about 37 MB on amd64 and 35 MB on arm64, and a Helm chart. Both pull with no login. It keeps the names it shipped under through 4.17.0, image `ghcr.io/hotloop-io/hotloop` and chart `hotloop`, so nobody running it has to change a thing. Already running an older release? Don't install over it. [Upgrading](/gateway/upgrading/) has the path from 4.17.0, which is a plain `helm upgrade`, and the paths from 4.16.0 and 4.3.1, which go in hops.
 
-Two ways to run it for real: the Helm chart on any Kubernetes, k3s included, and Podman Quadlet on a box that isn't in a cluster, below. There's no Docker or Compose path, on purpose, and a bare `podman run` from a shell that dies with the session isn't an install.
+Two ways to run it for real: the Helm chart on any Kubernetes, k3s included, and Podman Quadlet on a box that isn't in a cluster, below. There's no Docker or Compose path, and a bare `podman run` from a shell that dies with the session isn't an install.
 
 ## Helm
 
@@ -45,7 +45,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 Open `http://localhost:8080`. That admin account is a bootstrap, not a reset switch. Once it exists, changing `auth.admin.password` and upgrading does nothing, so a password somebody set in the UI never gets clobbered by the next deploy.
 
-Now add a device, discover its tags, and try to write to one. You can't. That's on purpose. Every tag starts read-only and gets armed one at a time, and `safety.allowWrites` stays off until you decide this pod gets to move machinery. Nobody's first day with HotLoop should end with a press doing something they didn't ask for.
+Now add a device, discover its tags, and try to write to one. You can't. Every tag starts read-only and gets armed one at a time, and `safety.allowWrites` stays off until you decide this pod gets to move machinery. Nobody's first day with HotLoop should end with a press doing something they didn't ask for.
 
 ## Box health and the host mount
 
@@ -107,7 +107,7 @@ Turn Podman's timer on once per box and the Gateway updates itself:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-The database container does not follow `:stable`, on purpose, and an update that can't start is rolled back. [Safe updates](/install/auto-update/) says what an update does, what a rollback cannot undo, and how to hold updates until you say. These are the units that were run for real: rootless under systemd, including an update that migrates and then can't start and gets rolled back. It has since been run on bare metal (2026-11-17).
+The database container does not follow `:stable`, so a database upgrade is always a step you take, and an update that can't start is rolled back. [Safe updates](/install/auto-update/) says what an update does, what a rollback cannot undo, and how to hold updates until you say. These are the units that were run for real: rootless under systemd, including an update that migrates and then can't start and gets rolled back. It has since been run on bare metal (2026-11-17).
 
 ## Then
 

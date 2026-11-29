@@ -17,7 +17,7 @@ delivered on time. On by default (`HOTLOOP_REPORTS_ENABLED`), in the binary and 
   run, listed, and downloaded through `/api/reports`. A UI is a separate piece of
   work.
 - **CSV and HTML only.** No PDF. Producing a good PDF in pure Go, with no
-  external binary (the runtime image has none, on purpose), means choosing a PDF
+  external binary (the runtime image has none), means choosing a PDF
   library and a layout engine, and that is a decision of its own. The HTML file
   is self-contained and prints cleanly from any browser, which covers "I need a
   PDF" for now.

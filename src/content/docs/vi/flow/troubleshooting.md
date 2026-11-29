@@ -1,9 +1,9 @@
 ---
 title: "Khi Flow từ chối khởi động"
-description: "Các lỗi khởi động mà Flow cố ý đưa ra, mỗi lỗi nghĩa là gì và cách sửa trong một dòng."
+description: "Các lỗi khởi động mà Flow đưa ra, mỗi lỗi nghĩa là gì và cách sửa trong một dòng."
 ---
 
-Ngoài các lỗi cấu hình đơn giản (gõ sai trong YAML, cổng ngoài phạm vi), nó từ chối khởi động vì năm lý do, tất cả đều có chủ ý. Mỗi lỗi in ra cách sửa thay vì dấu vết ngăn xếp, vì người đọc đang nhìn một CrashLoopBackOff và không cần các đường dẫn Go của tôi.
+Ngoài các lỗi cấu hình đơn giản (gõ sai trong YAML, cổng ngoài phạm vi), nó từ chối khởi động vì năm lý do. Mỗi lỗi in ra cách sửa thay vì dấu vết ngăn xếp, vì người đọc đang nhìn một CrashLoopBackOff và không cần các đường dẫn Go của tôi.
 
 | Từ chối | Cách sửa |
 |---|---|

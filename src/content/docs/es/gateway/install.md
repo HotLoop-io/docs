@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Gateway 4.24.4 se entrega como una imagen de contenedor para amd64 y arm64, de unos 37 MB en amd64 y 35 MB en arm64, y un chart de Helm. Ambos se descargan sin iniciar sesión. Conserva los nombres con los que salió hasta la 4.17.0, imagen `ghcr.io/hotloop-io/hotloop` y chart `hotloop`, así que nadie que lo ejecute tiene que cambiar nada. ¿Ya tiene una versión anterior en marcha? No instale encima. [Actualización](/es/gateway/upgrading/) explica el camino desde la 4.17.0, que es un simple `helm upgrade`, y los caminos desde la 4.16.0 y la 4.3.1, que van por etapas.
 
-Hay dos formas de ejecutarlo de verdad: el chart de Helm en cualquier Kubernetes, k3s incluido, y Podman Quadlet en una caja que no está en un clúster, más abajo. No hay camino con Docker ni Compose, a propósito, y un simple `podman run` desde una shell que muere con la sesión no es una instalación.
+Hay dos formas de ejecutarlo de verdad: el chart de Helm en cualquier Kubernetes, k3s incluido, y Podman Quadlet en una caja que no está en un clúster, más abajo. No hay camino con Docker ni Compose, y un simple `podman run` desde una shell que muere con la sesión no es una instalación.
 
 ## Helm
 
@@ -46,7 +46,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 Abra `http://localhost:8080`. Esa cuenta de administrador es un arranque, no un interruptor de restablecimiento. Una vez que existe, cambiar `auth.admin.password` y actualizar no hace nada, de modo que una contraseña que alguien puso en la interfaz nunca la pisa el siguiente despliegue.
 
-Ahora añada un dispositivo, descubra sus tags e intente escribir en uno. No puede. Es a propósito. Cada tag empieza de solo lectura y se arma de uno en uno, y `safety.allowWrites` sigue desactivado hasta que usted decida que este pod puede mover maquinaria. Nadie debería terminar su primer día con HotLoop con una prensa haciendo algo que no pidió.
+Ahora añada un dispositivo, descubra sus tags e intente escribir en uno. No puede. Cada tag empieza de solo lectura y se arma de uno en uno, y `safety.allowWrites` sigue desactivado hasta que usted decida que este pod puede mover maquinaria. Nadie debería terminar su primer día con HotLoop con una prensa haciendo algo que no pidió.
 
 ## Salud de la caja y el montaje del host
 
@@ -108,7 +108,7 @@ Active el temporizador de Podman una vez por caja y el Gateway se actualiza solo
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-El contenedor de la base de datos no sigue `:stable`, a propósito, y una actualización que no puede arrancar se revierte. [Actualizaciones seguras](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer una reversión y cómo retener las actualizaciones hasta que usted lo diga. Estas son las unidades que se ejecutaron de verdad: sin root bajo systemd, incluida una actualización que migra, luego no puede arrancar y se revierte. Desde entonces también se ha ejecutado en hardware real (2026-11-17).
+El contenedor de la base de datos no sigue `:stable`, así que una actualización de la base de datos siempre es un paso que usted da, y una actualización que no puede arrancar se revierte. [Actualizaciones seguras](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer una reversión y cómo retener las actualizaciones hasta que usted lo diga. Estas son las unidades que se ejecutaron de verdad: sin root bajo systemd, incluida una actualización que migra, luego no puede arrancar y se revierte. Desde entonces también se ha ejecutado en hardware real (2026-11-17).
 
 ## Después
 

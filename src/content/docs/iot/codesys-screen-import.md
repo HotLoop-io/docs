@@ -62,25 +62,17 @@ The report has the usual `problems`, `warnings` and `remapped`, and a
 Every element keeps its pixel place: the page is the symbols card, drawn as one
 scaled picture, so the screen holds its shape at any size and on a phone.
 
-## What does not come across
+## How the rest comes across
 
 Said in the import, one line each, never dropped quietly:
 
-* an element type with no HotLoop symbol (a trace, a table, a slider, an image
-  element, and the rest of the toolbox),
-* a variable that is an expression (`Temp * 2`, `a AND b`, an array element):
-  HotLoop shows a tag, so add a tag for the expression and point a readout at it,
-* an invisible or toggle color variable on a shape that is drawn into the
-  background picture (a pipe, a vessel, a frame): the picture is one image, so the
-  shape is always there and keeps its color. Said in the import, with the variable,
-* any other setting driven by a PLC value (a color variable for the fill, frame or
-  text, a movement, a blink, a text list): the symbol is there as it was drawn,
-  and the rule is reported when its variable is a plain one,
-* a bezier curve is drawn as straight lines between its points, and a rotated
-  element is not rotated,
-* the page size, which the export does not hold: the page is as big as the
-  outermost element, plus a margin,
-* text longer than 40 characters is cut, and the dials are numbers, not dials.
+* **Elements with no HotLoop symbol** (a trace, a table, a slider, an image element, and the rest of the toolbox) are listed with the reason, so you place a HotLoop card for each.
+* **A variable that is an expression** (`Temp * 2`, `a AND b`, an array element): HotLoop shows a tag, so add a tag for the expression and point a readout at it.
+* **An invisible or toggle color variable on a shape drawn into the background picture** (a pipe, a vessel, a frame): the picture is one image, so the shape stays drawn and keeps its color, and the import says so with the variable.
+* **Any other setting driven by a PLC value** (a color variable for the fill, frame or text, a movement, a blink, a text list): the symbol comes across as it was drawn, and the rule is reported when its variable is a plain one.
+* **A bezier curve** is drawn as straight lines between its points, and a rotated element keeps its place and is drawn unrotated.
+* **The page size**, which the export does not hold: the page is as big as the outermost element, plus a margin.
+* **Text longer than 40 characters** is cut, and dials come across as numbers.
 
 The text styles, fonts and colors of the CODESYS style are HotLoop's: the screen
 follows HotLoop's theme.

@@ -125,7 +125,7 @@ Tên, mô tả, nút thiết bị và quyền của một công thức thuộc v
 
 - Chỉ đổi tên, hoặc chỉ đổi ghi chú, không tạo phiên bản.
 - Một lần lưu lên phiên bản mà người khác đã thay thế kể từ đó bị từ chối, `409`, thay vì lặng lẽ vứt bỏ thay đổi của họ. Trình soạn thảo gửi phiên bản nó đang chỉnh sửa.
-- Có thể cố ý áp dụng một phiên bản cũ hơn: chọn nó trong ngăn áp dụng, hoặc `"version": 2`. Lần áp dụng cho biết đó là phiên bản 2.
+- Có thể áp dụng một phiên bản cũ hơn: chọn nó trong ngăn áp dụng, hoặc `"version": 2`. Lần áp dụng cho biết đó là phiên bản 2.
 - Ngăn Phiên bản hiển thị mọi phiên bản cùng người đã lưu, ghi chú của họ và những gì đã đổi so với phiên bản trước, theo từng đích.
 
 Xóa một công thức xóa các phiên bản của nó. Các lần áp dụng của nó được giữ lại: chúng là những gì đã được gửi xuống nhà máy, và lịch sử đó tồn tại lâu hơn công thức.

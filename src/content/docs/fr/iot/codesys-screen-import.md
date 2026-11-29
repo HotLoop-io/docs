@@ -42,17 +42,17 @@ Le rapport comporte les habituels `problems`, `warnings` et `remapped`, et un `c
 
 Chaque élément garde sa place en pixels : la page est la carte des symboles, dessinée comme une seule image mise à l'échelle, donc l'écran garde sa forme à toute taille et sur un téléphone.
 
-## Ce qui ne passe pas
+## Comment le reste passe
 
 Dit dans l'import, une ligne chacun, jamais abandonné en silence :
 
-* un type d'élément sans symbole HotLoop (une courbe, un tableau, un curseur, un élément image et le reste de la boîte à outils),
-* une variable qui est une expression (`Temp * 2`, `a AND b`, un élément de tableau) : HotLoop affiche un tag, donc ajoutez un tag pour l'expression et pointez un afficheur dessus,
-* une variable d'invisibilité ou de changement de couleur sur une forme dessinée dans l'image d'arrière-plan (un tuyau, un réservoir, un cadre) : l'image est une seule image, donc la forme est toujours là et garde sa couleur. Dit dans l'import, avec la variable,
-* tout autre réglage piloté par une valeur de l'automate (une variable de couleur pour le remplissage, le cadre ou le texte, un mouvement, un clignotement, une liste de textes) : le symbole est là comme il a été dessiné, et la règle est signalée quand sa variable est une variable simple,
-* une courbe de Bézier est dessinée en lignes droites entre ses points, et un élément pivoté n'est pas pivoté,
-* la taille de la page, que l'export ne contient pas : la page est aussi grande que l'élément le plus extérieur, plus une marge,
-* un texte de plus de 40 caractères est coupé, et les cadrans sont des nombres, pas des cadrans.
+* **Les éléments sans symbole HotLoop** (une trace, un tableau, un curseur, un élément image et le reste de la boîte à outils) sont listés avec la raison, de sorte que vous placez une carte HotLoop pour chacun.
+* **Une variable qui est une expression** (`Temp * 2`, `a AND b`, un élément de tableau) : HotLoop affiche un tag, donc ajoutez un tag pour l'expression et pointez un affichage dessus.
+* **Une variable d'invisibilité ou de changement de couleur sur une forme dessinée dans l'image de fond** (un tuyau, une cuve, un cadre) : l'image est unique, donc la forme reste dessinée et garde sa couleur, et l'import le dit avec la variable.
+* **Tout autre réglage piloté par une valeur d'automate** (une variable de couleur pour le remplissage, le cadre ou le texte, un mouvement, un clignotement, une liste de textes) : le symbole arrive tel qu'il a été dessiné, et la règle est signalée quand sa variable est simple.
+* **Une courbe de Bézier** est dessinée en segments droits entre ses points, et un élément pivoté garde sa place et est dessiné sans rotation.
+* **La taille de la page**, que l'export ne conserve pas : la page est aussi grande que l'élément le plus extérieur, plus une marge.
+* **Un texte de plus de 40 caractères** est coupé, et les cadrans arrivent sous forme de nombres.
 
 Les styles de texte, les polices et les couleurs du style CODESYS sont ceux de HotLoop : l'écran suit le thème de HotLoop.
 

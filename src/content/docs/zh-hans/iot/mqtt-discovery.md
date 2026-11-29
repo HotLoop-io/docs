@@ -209,9 +209,9 @@ Shelly Gen2、Gen3 或 Gen4 不声明任何东西。没有可等待的配置主�
 
 值按 Python 的 `str()` 的方式渲染，因为每个发布方的配置都是照着它写的：`True`、`None`，`21.0` 仍是 `21.0`。这不是装饰。Zigbee2MQTT 的接触传感器声明 `payload_on: false`，并与渲染出的 `False` 匹配。
 
-**缺少的键就是错误，除非已经处理。** 在没有它的负载上写 `{{ value_json.temperature }}` 是会说明这一点的不良读数，而不是空字符串。`default`、`is defined` 和单独的 `{% if value_json.x %}` 是有意处理它的，没有问题。
+**缺少的键就是错误，除非已经处理。** 在没有它的负载上写 `{{ value_json.temperature }}` 是会说明这一点的不良读数，而不是空字符串。`default`、`is defined` 和单独的 `{% if value_json.x %}` 是处理它的，没有问题。
 
-**超出子集的，在配置到达时被拒绝**，并指出位置：“value template not supported: filter `regex_findall_index` is not supported at column 12”。组件仍会被创建，让你看到它存在，并带着这个原因读取为不良。没有尽力而为的部分渲染，也没有“改用原始负载”。两个真实的模板被有意拒绝：`now()`（取决于 HotLoop 何时求值的值不是对设备的读数），以及一个用命名空间和 `regex_findall` 构建正则模式的 Zigbee2MQTT 事件模板。
+**超出子集的，在配置到达时被拒绝**，并指出位置：“value template not supported: filter `regex_findall_index` is not supported at column 12”。组件仍会被创建，让你看到它存在，并带着这个原因读取为不良。没有尽力而为的部分渲染，也没有“改用原始负载”。两个真实的模板被拒绝：`now()`（取决于 HotLoop 何时求值的值不是对设备的读数），以及一个用命名空间和 `regex_findall` 构建正则模式的 Zigbee2MQTT 事件模板。
 
 限制：模板 4 KiB，嵌套 32 层，输出 64 KiB，64 位整数（溢出是错误，不是回绕）。
 
@@ -297,7 +297,7 @@ JSON 模式灯的状态消息会被合并，因为该模式只发送变化的部
 
 很多工厂已经运行着代理：一台作为 UNS 的 Mosquitto，或是一个 Zigbee2MQTT 盒子自带的那台。HotLoop 也监听它们。设置，MQTT，添加代理：一个 id（它在来自该代理的每台设备中为代理命名）、它在哪里、一个登录，以及它的发布方所用的声明前缀。代理不必开着，HotLoop 做这件事也不需要内置代理。
 
-有三点与 HotLoop 自己的代理不同，是有意为之：
+有三点与 HotLoop 自己的代理不同，是：
 
 - **设备在收件箱里等待。** 在繁忙的工厂代理上，“自己出现”意味着午饭前屏幕上有三百台设备。所以已声明的设备会列在已发现画面上，不创建任何东西、也不读取，直到有人接受它。然后它被创建、开始读取，它的各点可以像其他任何点一样被启用。你信得过、可以任由其倾倒一切的代理，可以切换为“设备自己出现”。
 - **没有遗嘱。** HotLoop 连接时不带遗嘱。共享代理上的 `offline` 遗嘱会告诉那里的其他所有发布方有东西消失了，而其实只是 HotLoop。测试会检查 CONNECT 数据包本身，并拔掉连接来证明什么也没有说。

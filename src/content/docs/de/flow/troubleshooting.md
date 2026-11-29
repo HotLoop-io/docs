@@ -1,9 +1,9 @@
 ---
 title: "Wenn Flow den Start verweigert"
-description: "Die Startfehler, die Flow absichtlich ausgibt, was jeder bedeutet und die Lösung in einer Zeile."
+description: "Die Startfehler, die Flow ausgibt, was jeder bedeutet und die Lösung in einer Zeile."
 ---
 
-Abgesehen von den einfachen Konfigurationsfehlern (ein Tippfehler im YAML, ein Port außerhalb des Bereichs) verweigert es den Start aus fünf Gründen, alle mit Absicht. Jeder gibt die Lösung aus statt eines Stack-Traces, denn wer ihn liest, starrt auf einen CrashLoopBackOff und braucht meine Go-Pfade nicht.
+Abgesehen von den einfachen Konfigurationsfehlern (ein Tippfehler im YAML, ein Port außerhalb des Bereichs) verweigert es den Start aus fünf Gründen. Jeder gibt die Lösung aus statt eines Stack-Traces, denn wer ihn liest, starrt auf einen CrashLoopBackOff und braucht meine Go-Pfade nicht.
 
 | Verweigerung | Lösung |
 |---|---|

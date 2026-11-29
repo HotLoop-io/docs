@@ -34,7 +34,7 @@ Tres secretos de Podman guardan lo que no debe ir en un archivo: `hotloop-db-pas
 
 ### Por qué todos los productos usan los mismos nombres
 
-Los nombres de unidad, de volumen y de secreto son idénticos en `iot/`, `edge/` y `gateway/`, a propósito. Subir un equipo de producto es copiar el `hotloop.container` y el `hotloop-db.container` del producto mayor sobre los suyos:
+Los nombres de unidad, de volumen y de secreto son idénticos en `iot/`, `edge/` y `gateway/`. Subir un equipo de producto es copiar el `hotloop.container` y el `hotloop-db.container` del producto mayor sobre los suyos:
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

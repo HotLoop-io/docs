@@ -9,7 +9,7 @@ Flow répond à environ 15 000 requêtes par seconde sur un poste de bureau et �
 
 ## Le flux
 
-Cinq nœuds : un point de terminaison HTTP, trois modifications de propriétés, une réponse. Rien n'y est rapide exprès. C'est la forme d'un petit flux réel, ce dont doit traiter un benchmark de moteur de flux. Le générateur de charge fonctionne en boucle fermée : chaque client envoie la requête suivante quand la précédente est revenue, il mesure donc ce que l'autre bout peut absorber et ne peut pas produire la latence trompeuse qu'un générateur en boucle ouverte rapporte quand la cible prend du retard.
+Cinq nœuds: un point de terminaison HTTP, trois modifications de propriétés, une réponse. C'est la forme d'un petit flux réel, ce dont doit traiter un benchmark de moteur de flux. Le générateur de charge fonctionne en boucle fermée: chaque client envoie la requête suivante quand la précédente est revenue, il mesure donc ce que l'autre bout peut absorber et ne peut pas produire la latence trompeuse qu'un générateur en boucle ouverte rapporte quand la cible prend du retard.
 
 ## Faites-le vous-même
 
@@ -50,7 +50,7 @@ Maintenue pendant 600 secondes, la même commande sur la même carte se stabilis
 
 ### Ce que ces chiffres ne sont pas
 
-**Le débit HTTP inclut la pile HTTP.** C'est voulu : c'est ce que vit un client de votre flux. Ce n'est pas une mesure de l'ordonnanceur. Les lignes du moteur, elles, en sont une, sans aucune E/S sur le chemin.
+**Le débit HTTP inclut la pile HTTP.** C'est ce que vit un client de votre flux. Ce n'est pas une mesure de l'ordonnanceur. Les lignes du moteur, elles, en sont une, sans aucune E/S sur le chemin.
 
 **Une forme de flux, une taille de charge utile, une concurrence.** Un flux qui fait de vraies E/S, une publication MQTT ou une écriture en base, est dominé par ces E/S. Ces chiffres sont la surcharge propre de l'exécution, pas une promesse sur chaque charge de travail.
 

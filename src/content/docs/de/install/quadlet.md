@@ -34,7 +34,7 @@ Drei Podman-Secrets halten, was nicht in eine Datei gehört: `hotloop-db-passwor
 
 ### Warum alle Produkte dieselben Namen verwenden
 
-Die Namen der Units, der Volumes und der Secrets sind in `iot/`, `edge/` und `gateway/` absichtlich identisch. Ein Gerät auf das nächsthöhere Produkt zu heben heißt, die `hotloop.container` und die `hotloop-db.container` des größeren Produkts über Ihre zu kopieren:
+Die Namen der Units, der Volumes und der Secrets sind in `iot/`, `edge/` und `gateway/` identisch. Ein Gerät auf das nächsthöhere Produkt zu heben heißt, die `hotloop.container` und die `hotloop-db.container` des größeren Produkts über Ihre zu kopieren:
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

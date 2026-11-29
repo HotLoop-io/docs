@@ -127,7 +127,7 @@ SIGTERM, a restart) writes what is in memory to the disk first and loses
 nothing. A cut link loses nothing either way, because the first thing the
 node does when the link stops confirming is move memory to the disk. The one
 case this design does not cover is the process dying with the link up, and it
-is not covered on purpose.
+is not covered.
 
 `HOTLOOP_EDGE_PUBLISH_QUEUE_MAX_BYTES` bounds the outage queue, and the default
 is 64 MiB, about two minutes of outage at 2,000 readings a second (the rig

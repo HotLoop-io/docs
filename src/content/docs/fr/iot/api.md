@@ -104,7 +104,7 @@ Quand vous enregistrez l'appareil, envoyez le marqueur (ou laissez la clé de c�
 
 La plus grande partie de l'API est en camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), comme depuis la première version et comme l'exige le contrat `TagValue` du tableau de bord EmberNet.
 
-Les endpoints des entités, états, services, équipements et libellés sont en snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). C'est voulu : l'API des entités reprend la forme courante d'entité, d'état et de service, de sorte que tout ce qui la parle déjà parle aussi celle-ci, et l'arbre des équipements est le registre des zones du modèle d'entités, mis en forme pour les mêmes consommateurs. Là où les deux se rejoignent, chaque côté garde sa casse : un appareil a `equipmentId`, une entité a `equipment_id`.
+Les endpoints des entités, états, services, équipements et libellés sont en snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). L'API des entités reprend la forme courante d'entité, d'état et de service, de sorte que tout ce qui la parle déjà parle aussi celle-ci, et l'arbre des équipements est le registre des zones du modèle d'entités, mis en forme pour les mêmes consommateurs. Là où les deux se rejoignent, chaque côté garde sa casse : un appareil a `equipmentId`, une entité a `equipment_id`.
 
 ### Horodatages, durées et clés de tag
 
@@ -427,7 +427,7 @@ Pour le kubelet et les répartiteurs de charge. Aucun n'a besoin d'une session :
 
 ### `GET /healthz`
 
-Liveness. `200` avec le texte `ok` tant que le processus sert du HTTP. Elle ne touche pas la base de données, volontairement : une panne de la base doit sortir le pod de la rotation, pas le faire redémarrer en boucle.
+Liveness. `200` avec le texte `ok` tant que le processus sert du HTTP. Elle ne touche pas la base de données: une panne de la base doit sortir le pod de la rotation, pas le faire redémarrer en boucle.
 
 ### `GET /readyz`
 
@@ -1515,7 +1515,7 @@ Le retire de tout ce qui le porte. `{"deleted":"critical"}`, ou `404`.
 
 ### `PUT /api/devices/{id}/labels`
 
-`{"labels": ["critical"]}` remplace tout l'ensemble d'un appareil. Répond `{"id":"tank-farm","labels":["critical"]}`. Chaque libellé doit exister (`400` avec le nom de ceux qui manquent), et l'appareil aussi (`404`). Les libellés ne font volontairement pas partie de `POST /api/devices` : tout client qui enregistre un appareil envoie l'appareil complet sans eux, et les effacerait à chaque enregistrement.
+`{"labels": ["critical"]}` remplace tout l'ensemble d'un appareil. Répond `{"id":"tank-farm","labels":["critical"]}`. Chaque libellé doit exister (`400` avec le nom de ceux qui manquent), et l'appareil aussi (`404`). Les libellés ne font pas partie de `POST /api/devices`: tout client qui enregistre un appareil envoie l'appareil complet sans eux, et les effacerait à chaque enregistrement.
 
 ## Alarmes
 
@@ -1809,7 +1809,7 @@ L'applique. Les opérateurs détiennent `recipes.apply`. Une recette qui nomme u
 {"params":{"speed":250},"reason":"grade A for the 2pm run","version":0,"resume":0}
 ```
 
-Tout est facultatif, et le corps aussi. `version` applique volontairement une version plus ancienne ; omis, la version courante. `resume` est l'identifiant d'une application précédente de cette recette qui s'est arrêtée à mi-chemin : ses cibles qui n'ont pas été écrites partent comme une nouvelle application, avec sa version et ses paramètres, et `parent` dit laquelle elle termine.
+Tout est facultatif, et le corps aussi. `version` applique une version plus ancienne; omis, la version courante. `resume` est l'identifiant d'une application précédente de cette recette qui s'est arrêtée à mi-chemin: ses cibles qui n'ont pas été écrites partent comme une nouvelle application, avec sa version et ses paramètres, et `parent` dit laquelle elle termine.
 
 Il répond une fois chaque valeur écrite et relue, ce qui prend au plus le `verify_sec` de la recette :
 
@@ -2038,7 +2038,7 @@ Remplace toute la politique, ce n'est pas un correctif partiel, et répond ce qu
 
 ### `POST /api/notify/ack/{token}`
 
-Le bouton **Acquitter** d'une notification ntfy. Le téléphone qui le presse n'a pas de session à envoyer, donc il n'y a **ni session ni permission** : le jeton signé du chemin est l'autorisation, et tout ce qu'il autorise, c'est acquitter une occurrence d'une alarme, une fois, avant son expiration (`HOTLOOP_NOTIFY_ACK_TTL`, 12 heures par défaut). Un bouton du déplacement d'hier ne peut pas acquitter celle d'aujourd'hui. C'est un `POST` exprès : les aperçus de liens et les scanners de sécurité ouvrent les liens tout seuls, et une alarme ne doit jamais être acquittée par un robot. Pas de corps. Il répond avec l'alarme acquittée (la forme, tirée du gestionnaire ; les autres exemples de ce document ont été capturés sur un Gateway en marche, celui-ci non, parce que ce Gateway n'avait pas ntfy) :
+Le bouton **Acquitter** d'une notification ntfy. Le téléphone qui le presse n'a pas de session à envoyer, donc il n'y a **ni session ni permission**: le jeton signé du chemin est l'autorisation, et tout ce qu'il autorise, c'est acquitter une occurrence d'une alarme, une fois, avant son expiration (`HOTLOOP_NOTIFY_ACK_TTL`, 12 heures par défaut). Un bouton du déplacement d'hier ne peut pas acquitter celle d'aujourd'hui. C'est un `POST`: les aperçus de liens et les scanners de sécurité ouvrent les liens tout seuls, et une alarme ne doit jamais être acquittée par un robot. Pas de corps. Il répond avec l'alarme acquittée (la forme, tirée du gestionnaire; les autres exemples de ce document ont été capturés sur un Gateway en marche, celui-ci non, parce que ce Gateway n'avait pas ntfy):
 
 ```json
 {"acknowledged":true,"alarmId":"extruder-temp-hi","name":"Extruder temperature high","state":"ack-active","ackedBy":"notify:ntfy"}
@@ -2064,7 +2064,7 @@ La réponse porte `Access-Control-Allow-Origin: *` pour que l'application web nt
 
 ## Sauvegardes
 
-Des instantanés logiques de la base de données, des seules données de tables. Nécessite `HOTLOOP_BACKUP_ENABLED`. Les deux réservés aux administrateurs : une liste montre le nombre de lignes de chaque table, utilisateurs et sessions compris. **Il n'y a pas de point d'accès de restauration**, exprès : restaurer est une option du binaire, lancée une fois par quelqu'un qui sait que la base est faite pour la recevoir, jamais un appel réseau contre une base en service. Voir [Sauvegardes et restauration](/fr/iot/backup/#restaurer-une-sauvegarde).
+Des instantanés logiques de la base de données, des seules données de tables. Nécessite `HOTLOOP_BACKUP_ENABLED`. Les deux réservés aux administrateurs: une liste montre le nombre de lignes de chaque table, utilisateurs et sessions compris. **Il n'y a pas de point d'accès de restauration**: restaurer est une option du binaire, lancée une fois par quelqu'un qui sait que la base est faite pour la recevoir, jamais un appel réseau contre une base en service. Voir [Sauvegardes et restauration](/fr/iot/backup/#restaurer-une-sauvegarde).
 
 ### `GET /api/backup`
 
@@ -2211,7 +2211,7 @@ Répond tous les paramètres, comme `GET`. Toute autre clé donne un 400 qui la 
 {"error":"safety.allowWrites is set by the deployment and cannot be changed here"}
 ```
 
-C'est voulu. Les interrupteurs d'écriture décident si ce processus peut mouvoir des machines, et un contrôle qu'on peut activer depuis le navigateur même qui émet les écritures n'est pas un contrôle. Les changer est un déploiement.
+Les interrupteurs d'écriture décident si ce processus peut mouvoir des machines, et un contrôle qu'on peut activer depuis le navigateur même qui émet les écritures n'est pas un contrôle. Les changer est un déploiement.
 
 ## Cibles de l'historien
 

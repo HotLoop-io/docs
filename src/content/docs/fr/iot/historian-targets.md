@@ -40,7 +40,7 @@ Les six mêmes colonnes que l'historique propre de HotLoop, si bien qu'une requ�
 | `string_val` | Le texte, ou vide pour un nombre |
 | `quality` | `good`, `bad` ou `uncertain` |
 
-La clé primaire est `(device_id, tag_name, ts)`, appareil et tag en premier car une tendance demande un tag dans le temps. Cette clé explique aussi pourquoi envoyer une mesure deux fois est sans danger : cela donne une seule ligne. Le rattrapage ci-dessous s'appuie volontairement là-dessus.
+La clé primaire est `(device_id, tag_name, ts)`, appareil et tag en premier car une tendance demande un tag dans le temps. Cette clé explique aussi pourquoi envoyer une mesure deux fois est sans danger: cela donne une seule ligne. Le rattrapage ci-dessous s'appuie là-dessus.
 
 ## Quand une cible est indisponible
 
@@ -225,7 +225,7 @@ Un nombre est `value` ; le texte est `text` avec `value` nul ; JSON ne peut pas 
 `detail` est le JSON que portait la ligne, en JSON, ou du texte quand ce n'était pas du JSON. Les lignes concernant les cibles de l'historien elles-mêmes sont exclues, sinon un broker indisponible signalerait sa propre panne à lui-même.
 
 **C'est au moins une fois, et les événements sont au mieux.**
-- Mesures : la livraison est acquittée par chaque réplica synchronisé, et le rattrapage après une panne recouvre volontairement ce qui était déjà parti, donc une mesure peut arriver deux fois. `deviceId`, `tag` et `ts` désignent un doublon ; un consommateur qui y tient écarte la répétition. Une mesure qui n'atteint jamais le broker est due et envoyée depuis l'historique propre de HotLoop, comme pour une base de données.
+- Mesures: la livraison est acquittée par chaque réplica synchronisé, et le rattrapage après une panne recouvre ce qui était déjà parti, donc une mesure peut arriver deux fois. `deviceId`, `tag` et `ts` désignent un doublon; un consommateur qui y tient écarte la répétition. Une mesure qui n'atteint jamais le broker est due et envoyée depuis l'historique propre de HotLoop, comme pour une base de données.
 - Les événements sont le flux en direct. Il n'existe pas d'historique à partir duquel les rattraper, donc un événement produit pendant l'absence du broker, ou au-delà d'un tampon plein, est perdu, et l'état de la cible le compte (`eventsLost`) et la carte Paramètres l'indique.
 - Un broker qui disparaît au milieu d'une écriture rend la cible **indisponible** en 25 secondes, et les mesures de cette écriture sont dues. (franz-go attendrait sinon indéfiniment une écriture dont il ne peut pas prouver qu'elle n'est pas arrivée ; HotLoop le laisse abandonner, ce qui explique qu'un doublon soit possible.)
 - Une mesure que le broker n'acceptera jamais (plus grosse que ce qu'un message peut être) est refusée isolément, comptée et nommée dans le journal système, et le reste de son lot part quand même.

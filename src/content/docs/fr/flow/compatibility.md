@@ -16,9 +16,9 @@ Un nœud en partie compatible qui ne dit pas comment est pire qu'un nœud franch
 | **divergent** | Se comporte volontairement autrement. Les notes disent pourquoi. |
 | **propre à HotLoop Flow** | Sans équivalent dans Node-RED. |
 
-## Ce qui n'est pas pris en charge du tout
+## Nœuds de la communauté
 
-**La plupart des nœuds communautaires de Node-RED.** Ce sont des paquets npm qui ont besoin de Node.js. Un paquet qui a besoin de Node ne peut pas fonctionner ici, quoi qu'on fasse. Ceux sur lesquels une usine s'appuie, Modbus, les nœuds dashboard (HotLoop Glass), PostgreSQL et l'e-mail, s'exécutent nativement sous leurs propres noms de type : voir node-red-types.md. Tout autre échoue tout seul, avec son type indiqué, et le reste du flux démarre.
+**Des nœuds natifs pour ceux dont une usine a le plus besoin.** Modbus, les nœuds de tableau de bord (HotLoop Glass), PostgreSQL et le courriel tournent en natif sous leurs propres noms de type : voir node-red-types.md. Un nœud sans type natif échoue seul, avec son type nommé, et le reste du flux démarre.
 
 ## JSONata
 

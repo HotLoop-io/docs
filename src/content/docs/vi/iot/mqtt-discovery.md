@@ -209,9 +209,9 @@ Khi định dạng ghi tài liệu một bộ lọc khác với Jinja tiêu chu�
 
 Các giá trị được hiển thị theo cách `str()` của Python hiển thị, vì cấu hình của mọi nhà xuất bản được viết theo đó: `True`, `None`, `21.0` vẫn là `21.0`. Đó không phải chuyện thẩm mỹ. Cảm biến tiếp điểm của Zigbee2MQTT thông báo `payload_on: false` và khớp với `False` đã hiển thị.
 
-**Một khóa bị thiếu là lỗi trừ khi đã được xử lý.** `{{ value_json.temperature }}` trên payload không có nó là một lần đọc xấu nói rõ như vậy, không phải chuỗi rỗng. `default`, `is defined` và một `{% if value_json.x %}` trần xử lý nó có chủ đích, và ổn.
+**Một khóa bị thiếu là lỗi trừ khi đã được xử lý.** `{{ value_json.temperature }}` trên payload không có nó là một lần đọc xấu nói rõ như vậy, không phải chuỗi rỗng. `default`, `is defined` và một `{% if value_json.x %}` trần xử lý nó và ổn.
 
-**Ngoài tập con, bị từ chối khi cấu hình đến**, kèm vị trí: "value template not supported: filter `regex_findall_index` is not supported at column 12". Thành phần vẫn được tạo, để bạn thấy nó tồn tại, và đọc xấu với lý do đó. Không có kết xuất một phần theo nỗ lực tối đa và không có "dùng payload thô thay thế". Hai mẫu thật bị từ chối có chủ đích: `now()` (giá trị phụ thuộc vào lúc HotLoop đánh giá nó không phải là lần đọc của thiết bị), và một mẫu sự kiện Zigbee2MQTT dựng các mẫu regex với không gian tên và `regex_findall`.
+**Ngoài tập con, bị từ chối khi cấu hình đến**, kèm vị trí: "value template not supported: filter `regex_findall_index` is not supported at column 12". Thành phần vẫn được tạo, để bạn thấy nó tồn tại, và đọc xấu với lý do đó. Không có kết xuất một phần theo nỗ lực tối đa và không có "dùng payload thô thay thế". Hai mẫu thật bị từ chối: `now()` (giá trị phụ thuộc vào lúc HotLoop đánh giá nó không phải là lần đọc của thiết bị), và một mẫu sự kiện Zigbee2MQTT dựng các mẫu regex với không gian tên và `regex_findall`.
 
 Giới hạn: mẫu 4 KiB, lồng 32 cấp, đầu ra 64 KiB, số nguyên 64 bit (tràn số là lỗi, không phải quay vòng).
 
@@ -297,7 +297,7 @@ Một máy khách cho mỗi broker, `hotloop-disc-embedded`, được dùng chun
 
 Nhiều nhà máy đã chạy sẵn một broker: một Mosquitto là UNS, cái mà một hộp Zigbee2MQTT mang theo. HotLoop cũng lắng nghe những broker đó. Cài đặt, MQTT, thêm một broker: một id (nó đặt tên broker trong mọi thiết bị đến từ đó), nó ở đâu, một thông tin đăng nhập và tiền tố mà các nhà xuất bản của nó thông báo dưới đó. Broker không cần bật, và HotLoop không cần broker nhúng để làm việc này.
 
-Ba điều khác với broker riêng của HotLoop, có chủ đích:
+Ba điều khác với broker riêng của HotLoop:
 
 - **Thiết bị chờ trong hộp thư đến.** Trên một broker nhà máy bận rộn, "tự hiện ra" nghĩa là ba trăm thiết bị trên màn hình trước bữa trưa. Vì vậy một thiết bị đã thông báo được liệt kê trên màn hình Đã phát hiện, không tạo gì và không đọc, cho đến khi ai đó chấp nhận. Khi đó nó được tạo, nó đọc, và các điểm của nó có thể được kích hoạt như bất kỳ cái nào khác. Một broker mà bạn tin tưởng đủ để đổ mọi thứ lên bạn có thể được chuyển sang "thiết bị tự hiện ra".
 - **Không last will.** HotLoop kết nối mà không có. Một will `offline` trên broker dùng chung sẽ báo cho mọi nhà xuất bản khác trên đó rằng có gì đó đã mất, trong khi chỉ là HotLoop. Các bài kiểm thử kiểm tra chính gói CONNECT, và rút phích cắm kết nối để chứng minh không có gì được nói.

@@ -42,17 +42,17 @@ Rapporten har de vanlige `problems`, `warnings` og `remapped`, og en `conversion
 
 Hvert element beholder pikselplassen sin: siden er symbolkortet, tegnet som ett skalert bilde, så skjermen holder formen i alle størrelser og på en telefon.
 
-## Hva som ikke kommer med
+## Hvordan resten kommer med
 
 Sagt i importen, én linje hver, aldri droppet i det stille:
 
-* en elementtype uten HotLoop-symbol (en trend, en tabell, en glidebryter, et bildeelement og resten av verktøykassa),
-* en variabel som er et uttrykk (`Temp * 2`, `a AND b`, et matriseelement): HotLoop viser en tag, så legg til en tag for uttrykket og pek en avlesning på den,
-* en variabel for usynlig eller skiftende farge på en form som er tegnet inn i bakgrunnsbildet (et rør, en beholder, en ramme): bildet er ett bilde, så formen er alltid der og beholder fargen sin. Sies i importen, med variabelen,
-* enhver annen innstilling styrt av en PLS-verdi (en fargevariabel for fyll, ramme eller tekst, en bevegelse, en blink, en tekstliste): symbolet er der slik det ble tegnet, og regelen rapporteres når variabelen er en vanlig variabel,
-* en Bézier-kurve tegnes som rette linjer mellom punktene sine, og et rotert element blir ikke rotert,
-* sidestørrelsen, som eksporten ikke inneholder: siden er like stor som det ytterste elementet, pluss en marg,
-* tekst lengre enn 40 tegn kuttes, og skivene er tall, ikke skiver.
+* **Elementer uten HotLoop-symbol** (en trace, en tabell, en glider, et bildeelement og resten av verktøykassen) listes med årsaken, så du plasserer et HotLoop-kort for hvert.
+* **En variabel som er et uttrykk** (`Temp * 2`, `a AND b`, et matriseelement): HotLoop viser en tag, så legg til en tag for uttrykket og pek en avlesning mot den.
+* **En usynlig- eller fargebyttevariabel på en form tegnet inn i bakgrunnsbildet** (et rør, en beholder, en ramme): bildet er ett enkelt, så formen forblir tegnet og beholder fargen, og importen sier det med variabelen.
+* **Enhver annen innstilling styrt av en PLS-verdi** (en fargevariabel for fyll, ramme eller tekst, en bevegelse, en blink, en tekstliste): symbolet kommer slik det ble tegnet, og regelen rapporteres når variabelen er en enkel en.
+* **En bezierkurve** tegnes som rette linjer mellom punktene, og et rotert element beholder plassen sin og tegnes uten rotasjon.
+* **Sidestørrelsen**, som eksporten ikke holder: siden er like stor som det ytterste elementet, pluss en marg.
+* **Tekst lengre enn 40 tegn** kuttes, og skiver kommer som tall.
 
 Tekststilene, skriftene og fargene i CODESYS-stilen er HotLoops: skjermen følger HotLoops tema.
 

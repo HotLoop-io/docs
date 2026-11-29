@@ -42,17 +42,17 @@ Der Bericht hat die üblichen `problems`, `warnings` und `remapped` und ein `con
 
 Jedes Element behält seinen Pixelplatz: Die Seite ist die Symbolkarte, als ein skaliertes Bild gezeichnet, der Bildschirm behält also in jeder Größe und auf dem Telefon seine Form.
 
-## Was nicht mitkommt
+## Wie der Rest ankommt
 
 Im Import gesagt, eine Zeile je Fall, nie stillschweigend weggelassen:
 
-* ein Elementtyp ohne HotLoop-Symbol (ein Trend, eine Tabelle, ein Schieberegler, ein Bildelement und der Rest des Werkzeugkastens),
-* eine Variable, die ein Ausdruck ist (`Temp * 2`, `a AND b`, ein Array-Element): HotLoop zeigt ein Tag, also legen Sie ein Tag für den Ausdruck an und richten eine Anzeige darauf,
-* eine Invisible- oder Toggle-color-Variable an einer Form, die in das Hintergrundbild gezeichnet ist (eine Rohrleitung, ein Behälter, ein Rahmen): Das Bild ist ein einziges Bild, also ist die Form immer da und behält ihre Farbe. Wird im Import mit der Variablen gemeldet,
-* jede andere von einem SPS-Wert gesteuerte Einstellung (eine Farbvariable für Füllung, Rahmen oder Text, eine Bewegung, ein Blinken, eine Textliste): Das Symbol ist da, wie es gezeichnet war, und die Regel wird gemeldet, wenn ihre Variable eine einfache Variable ist,
-* eine Bézierkurve wird als gerade Linien zwischen ihren Punkten gezeichnet, und ein gedrehtes Element wird nicht gedreht,
-* die Seitengröße, die der Export nicht enthält: Die Seite ist so groß wie das äußerste Element, plus ein Rand,
-* Text, der länger als 40 Zeichen ist, wird abgeschnitten, und die Zeiger sind Zahlen, keine Zeiger.
+* **Elemente ohne HotLoop-Symbol** (eine Kurve, eine Tabelle, ein Schieberegler, ein Bildelement und der Rest der Toolbox) werden mit dem Grund aufgelistet, sodass Sie für jedes eine HotLoop-Karte platzieren.
+* **Eine Variable, die ein Ausdruck ist** (`Temp * 2`, `a AND b`, ein Array-Element): HotLoop zeigt ein Tag, also legen Sie ein Tag für den Ausdruck an und richten eine Anzeige darauf.
+* **Eine Unsichtbar- oder Farbwechsel-Variable an einer Form, die ins Hintergrundbild gezeichnet ist** (ein Rohr, ein Behälter, ein Rahmen): Das Bild ist ein einziges, also bleibt die Form gezeichnet und behält ihre Farbe, und der Import sagt das mit der Variable.
+* **Jede andere Einstellung, die ein SPS-Wert steuert** (eine Farbvariable für Füllung, Rahmen oder Text, eine Bewegung, ein Blinken, eine Textliste): Das Symbol kommt so an, wie es gezeichnet war, und die Regel wird gemeldet, wenn ihre Variable eine einfache ist.
+* **Eine Bézierkurve** wird als gerade Linien zwischen ihren Punkten gezeichnet, und ein gedrehtes Element behält seinen Platz und wird ungedreht gezeichnet.
+* **Die Seitengröße**, die der Export nicht enthält: Die Seite ist so groß wie das äußerste Element plus ein Rand.
+* **Text über 40 Zeichen** wird gekürzt, und Zeigerinstrumente kommen als Zahlen an.
 
 Die Textstile, Schriften und Farben des CODESYS-Stils sind die von HotLoop: Der Bildschirm folgt dem Theme von HotLoop.
 

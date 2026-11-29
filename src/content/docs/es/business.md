@@ -13,7 +13,7 @@ Todos los productos HotLoop se rigen por el HotLoop Source License Agreement 1.0
 
 ## Qué cuenta como uso empresarial
 
-Más de lo que la gente espera, y es a propósito. Si lo ejecuta una empresa u otra entidad con ánimo de lucro, o usted lo ejecuta para ella, trátelo como uso empresarial. El uso puramente interno cuenta. No cobrar a nadie cuenta. Que HotLoop le haga ganar dinero o ahorrarlo no entra en la cuenta. Mejor saberlo antes de haber montado la automatización de toda una planta sobre un "es solo interno".
+Más de lo que la gente espera, para que la línea quede clara para todos. Si lo ejecuta una empresa u otra entidad con ánimo de lucro, o usted lo ejecuta para ella, trátelo como uso empresarial. El uso puramente interno cuenta. No cobrar a nadie cuenta. Que HotLoop le haga ganar dinero o ahorrarlo no entra en la cuenta. Mejor saberlo antes de haber montado la automatización de toda una planta sobre un "es solo interno".
 
 ## Cómo prepararse
 

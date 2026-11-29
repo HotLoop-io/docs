@@ -104,7 +104,7 @@ Khi lưu thiết bị, hãy gửi chỗ giữ chỗ (hoặc bỏ khóa đi) đ�
 
 Phần lớn API dùng camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), như từ phiên bản đầu tiên và như hợp đồng `TagValue` của bảng điều khiển EmberNet yêu cầu.
 
-Các endpoint về thực thể, trạng thái, dịch vụ, thiết bị trong cây và nhãn dùng snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). Đó là cố ý: API thực thể dùng dạng thông thường của thực thể, trạng thái và dịch vụ, để bất cứ thứ gì đã nói được dạng đó cũng nói được API này, và cây thiết bị là sổ đăng ký khu vực của mô hình thực thể, có dạng dành cho cùng những bên dùng. Ở chỗ hai bên gặp nhau, mỗi bên giữ kiểu viết của mình: thiết bị có `equipmentId`, thực thể có `equipment_id`.
+Các endpoint về thực thể, trạng thái, dịch vụ, thiết bị trong cây và nhãn dùng snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). API thực thể dùng dạng thông thường của thực thể, trạng thái và dịch vụ, để bất cứ thứ gì đã nói được dạng đó cũng nói được API này, và cây thiết bị là sổ đăng ký khu vực của mô hình thực thể, có dạng dành cho cùng những bên dùng. Ở chỗ hai bên gặp nhau, mỗi bên giữ kiểu viết của mình: thiết bị có `equipmentId`, thực thể có `equipment_id`.
 
 ### Thời gian, khoảng thời gian và khóa tag
 
@@ -427,7 +427,7 @@ Dành cho kubelet và các bộ cân bằng tải. Không cái nào cần phiên
 
 ### `GET /healthz`
 
-Liveness. `200` kèm văn bản `ok` miễn là tiến trình còn phục vụ HTTP. Nó không đụng tới cơ sở dữ liệu, có chủ ý: sự cố cơ sở dữ liệu nên đưa pod ra khỏi vòng phục vụ, chứ không phải khiến nó khởi động lại liên tục.
+Liveness. `200` kèm văn bản `ok` miễn là tiến trình còn phục vụ HTTP. Nó không đụng tới cơ sở dữ liệu: sự cố cơ sở dữ liệu nên đưa pod ra khỏi vòng phục vụ, chứ không phải khiến nó khởi động lại liên tục.
 
 ### `GET /readyz`
 
@@ -1515,7 +1515,7 @@ Gỡ nhãn khỏi mọi thứ đang mang nó. `{"deleted":"critical"}`, hoặc `
 
 ### `PUT /api/devices/{id}/labels`
 
-`{"labels": ["critical"]}` thay toàn bộ tập nhãn của một thiết bị. Trả về `{"id":"tank-farm","labels":["critical"]}`. Mọi nhãn phải tồn tại (`400` kèm tên các nhãn còn thiếu), và thiết bị cũng vậy (`404`). Nhãn cố ý không thuộc `POST /api/devices`: mọi client lưu thiết bị đều gửi cả thiết bị mà không có nhãn, và sẽ xóa sạch nhãn ở mỗi lần lưu.
+`{"labels": ["critical"]}` thay toàn bộ tập nhãn của một thiết bị. Trả về `{"id":"tank-farm","labels":["critical"]}`. Mọi nhãn phải tồn tại (`400` kèm tên các nhãn còn thiếu), và thiết bị cũng vậy (`404`). Nhãn không thuộc `POST /api/devices`: mọi client lưu thiết bị đều gửi cả thiết bị mà không có nhãn, và sẽ xóa sạch nhãn ở mỗi lần lưu.
 
 ## Báo động
 
@@ -1809,7 +1809,7 @@ Các tham số mà nó không nhận sẽ trả về `400`, như với lần áp
 {"params":{"speed":250},"reason":"grade A for the 2pm run","version":0,"resume":0}
 ```
 
-Mọi thứ đều tùy chọn, và nội dung gửi kèm cũng vậy. `version` áp dụng có chủ ý một phiên bản cũ hơn; bỏ đi thì dùng phiên bản hiện tại. `resume` là id của một lần áp dụng trước đó của công thức này đã dừng giữa chừng: các mục tiêu của nó chưa được ghi sẽ được gửi như một lần áp dụng mới, với phiên bản và tham số của nó, và `parent` cho biết nó hoàn tất lần nào.
+Mọi thứ đều tùy chọn, và nội dung gửi kèm cũng vậy. `version` áp dụng một phiên bản cũ hơn; bỏ đi thì dùng phiên bản hiện tại. `resume` là id của một lần áp dụng trước đó của công thức này đã dừng giữa chừng: các mục tiêu của nó chưa được ghi sẽ được gửi như một lần áp dụng mới, với phiên bản và tham số của nó, và `parent` cho biết nó hoàn tất lần nào.
 
 Nó phản hồi khi mọi giá trị đã được ghi và đọc lại, việc này mất tối đa `verify_sec` của công thức:
 
@@ -2038,7 +2038,7 @@ Thay toàn bộ chính sách, không phải một bản vá, và trả lời nh�
 
 ### `POST /api/notify/ack/{token}`
 
-Nút **Xác nhận** trên một thông báo ntfy. Điện thoại nhấn nó không có phiên để gửi, nên **không có phiên và không có quyền**: token đã ký trong đường dẫn là sự ủy quyền, và tất cả những gì nó ủy quyền là xác nhận một lần xảy ra của một báo động, một lần, trước khi hết hạn (`HOTLOOP_NOTIFY_ACK_TTL`, mặc định 12 giờ). Nút từ chuyến đi hôm qua không thể xác nhận báo động hôm nay. Nó là `POST` có chủ ý: trình xem trước liên kết và trình quét bảo mật tự mở liên kết, và một báo động không bao giờ được để robot xác nhận. Không có nội dung gửi kèm. Nó phản hồi với báo động đã xác nhận (dạng, lấy từ trình xử lý; các ví dụ khác trong tài liệu này được chụp từ một Gateway đang chạy, ví dụ này thì không, vì Gateway đó không có ntfy):
+Nút **Xác nhận** trên một thông báo ntfy. Điện thoại nhấn nó không có phiên để gửi, nên **không có phiên và không có quyền**: token đã ký trong đường dẫn là sự ủy quyền, và tất cả những gì nó ủy quyền là xác nhận một lần xảy ra của một báo động, một lần, trước khi hết hạn (`HOTLOOP_NOTIFY_ACK_TTL`, mặc định 12 giờ). Nút từ chuyến đi hôm qua không thể xác nhận báo động hôm nay. Nó là `POST`: trình xem trước liên kết và trình quét bảo mật tự mở liên kết, và một báo động không bao giờ được để robot xác nhận. Không có nội dung gửi kèm. Nó phản hồi với báo động đã xác nhận (dạng, lấy từ trình xử lý; các ví dụ khác trong tài liệu này được chụp từ một Gateway đang chạy, ví dụ này thì không, vì Gateway đó không có ntfy):
 
 ```json
 {"acknowledged":true,"alarmId":"extruder-temp-hi","name":"Extruder temperature high","state":"ack-active","ackedBy":"notify:ntfy"}
@@ -2064,7 +2064,7 @@ Phản hồi mang `Access-Control-Allow-Origin: *` để ứng dụng web ntfy c
 
 ## Sao lưu
 
-Các ảnh chụp logic của cơ sở dữ liệu, chỉ gồm dữ liệu bảng. Cần `HOTLOOP_BACKUP_ENABLED`. Cả hai chỉ dành cho quản trị viên: danh sách cho thấy số hàng của mọi bảng, kể cả người dùng và phiên. **Không có endpoint khôi phục**, có chủ ý: khôi phục là một cờ của tệp nhị phân, được chạy một lần bởi người biết rằng cơ sở dữ liệu sẵn sàng nhận nó, không bao giờ là một lệnh gọi mạng vào cơ sở đang chạy. Xem [Sao lưu và khôi phục](/vi/iot/backup/#khôi-phục-một-bản-sao-lưu).
+Các ảnh chụp logic của cơ sở dữ liệu, chỉ gồm dữ liệu bảng. Cần `HOTLOOP_BACKUP_ENABLED`. Cả hai chỉ dành cho quản trị viên: danh sách cho thấy số hàng của mọi bảng, kể cả người dùng và phiên. **Không có endpoint khôi phục**: khôi phục là một cờ của tệp nhị phân, được chạy một lần bởi người biết rằng cơ sở dữ liệu sẵn sàng nhận nó, không bao giờ là một lệnh gọi mạng vào cơ sở đang chạy. Xem [Sao lưu và khôi phục](/vi/iot/backup/#khôi-phục-một-bản-sao-lưu).
 
 ### `GET /api/backup`
 

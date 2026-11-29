@@ -66,5 +66,5 @@ El `tag` de una tarjeta es el id del dispositivo, una barra y el nombre del punt
 
 - **Crea el dispositivo** si no hay uno, y añade cualquier variable de `points` que el PLC tenga y el dispositivo no.
 - **Nunca escribe en el PLC.** Cada tag que crea es de solo lectura, y un perfil no tiene forma de marcar uno como escribible.
-- **Crea las alarmas y la pantalla** cuando faltan, y las reemplaza solo cuando `revision` es mayor que la que las creó. Un cambio que una persona hizo en la pantalla en HotLoop sobrevive, por tanto, hasta que se publica a propósito un perfil más nuevo.
+- **Crea las alarmas y la pantalla** cuando faltan, y las reemplaza solo cuando `revision` es mayor que la que las creó. Un cambio que una persona hizo en la pantalla en HotLoop sobrevive, por tanto, hasta que se publica un perfil más nuevo.
 - **Sigue mirando.** Cada cinco minutos, y antes tras una pasada que no pudo terminar, porque el runtime o HotLoop todavía no respondían.

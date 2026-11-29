@@ -16,9 +16,9 @@ En node som bare delvis er kompatibel og ikke sier hvordan, er verre enn en som 
 | **avvikende** | Oppfører seg bevisst annerledes. Merknadene sier hvorfor. |
 | **kun HotLoop Flow** | Ingen motpart i Node-RED. |
 
-## Ikke støttet i det hele tatt
+## Fellesskapsnoder
 
-**De fleste Node-RED-fellesskapsnodene.** De er npm-pakker som trenger Node.js. Det finnes ingen måte å få en pakke som trenger Node til å virke her. De et anlegg støtter seg på, Modbus, dashbordnodene (HotLoop Glass), PostgreSQL og e-post, kjører nativt under sine egne typenavn: se node-red-types.md. Alle andre feiler av seg selv, med typen oppgitt, og resten av flyten starter.
+**Native noder for de et anlegg trenger mest.** Modbus, dashbordnodene (HotLoop Glass), PostgreSQL og e-post kjører nativt under egne typenavn: se node-red-types.md. En node uten nativ type feiler av seg selv, med typen navngitt, og resten av flyten starter.
 
 ## JSONata
 

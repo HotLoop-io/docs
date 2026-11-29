@@ -40,7 +40,7 @@ Le stesse sei colonne dello storico di HotLoop, così una query scritta per uno 
 | `string_val` | Il testo, oppure vuoto per un numero |
 | `quality` | `good`, `bad` o `uncertain` |
 
-La chiave primaria è `(device_id, tag_name, ts)`, con dispositivo e tag per primi perché un andamento chiede un tag nel tempo. Quella chiave è anche il motivo per cui inviare una lettura due volte è innocuo: è una sola riga. L'allineamento qui sotto si appoggia su questo di proposito.
+La chiave primaria è `(device_id, tag_name, ts)`, con dispositivo e tag per primi perché un andamento chiede un tag nel tempo. Quella chiave è anche il motivo per cui inviare una lettura due volte è innocuo: è una sola riga. L'allineamento qui sotto si appoggia su questo.
 
 ## Quando una destinazione non è attiva
 
@@ -225,7 +225,7 @@ Un numero è `value`; il testo è `text` con `value` nullo; JSON non può portar
 `detail` è il JSON che la riga portava, come JSON, oppure testo quando non era JSON. Le righe sulle destinazioni dello storico stesse sono escluse, altrimenti un broker non attivo segnalerebbe a se stesso il proprio guasto.
 
 **È almeno una volta, e gli eventi sono al meglio possibile.**
-- Letture: la consegna è confermata da ogni replica sincronizzata, e l'allineamento dopo un'interruzione si sovrappone di proposito a ciò che era già partito, quindi una lettura può arrivare due volte. `deviceId`, `tag` e `ts` identificano un duplicato; un consumatore a cui importa scarta il ripetuto. Una lettura che non raggiunge mai il broker è dovuta e viene inviata dallo storico di HotLoop, come per un database.
+- Letture: la consegna è confermata da ogni replica sincronizzata, e l'allineamento dopo un'interruzione si sovrappone a ciò che era già partito, quindi una lettura può arrivare due volte. `deviceId`, `tag` e `ts` identificano un duplicato; un consumatore a cui importa scarta il ripetuto. Una lettura che non raggiunge mai il broker è dovuta e viene inviata dallo storico di HotLoop, come per un database.
 - Gli eventi sono il flusso in tempo reale. Non esiste uno storico da cui allinearli, quindi un evento prodotto mentre il broker è assente, o oltre un buffer pieno, va perso, e lo stato della destinazione lo conta (`eventsLost`) e la scheda Impostazioni lo mostra.
 - Un broker che sparisce a metà di una scrittura rende la destinazione **non attiva** entro 25 secondi, e le letture di quella scrittura sono dovute. (franz-go altrimenti aspetterebbe all'infinito una scrittura di cui non può provare che non sia arrivata; HotLoop lo lascia rinunciare, ed è per questo che un duplicato è possibile.)
 - Una lettura che il broker non accetterà mai (più grande di quanto possa essere un messaggio) viene rifiutata da sola, contata e nominata nel log di sistema, e il resto del suo lotto parte comunque.

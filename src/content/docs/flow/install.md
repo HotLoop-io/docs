@@ -102,9 +102,9 @@ kubectl port-forward svc/line3-flows 1880:8080
 
 The user is `admin`. Before 2.0.2 that generated password never worked, because the hash the app checked was made from a different random password than the one the chart stored. Upgrading a release installed that way fixes it in place, and neither the password nor the credential secret changes.
 
-One release is one instance, and the chart pins `replicaCount: 1` on purpose. Each instance holds flow state and live connections to brokers and PLCs. Two pods behind one Service would both subscribe and both write, and InfluxDB would quietly store every reading twice. To run more, install another release with its own flows. Two releases can also share one job, with a lease that lets only one of them write to equipment at a time: [a warm standby with a lease](/flow/failover/).
+One release is one instance, and the chart pins `replicaCount: 1`, which keeps a single source of truth for the instance. Each instance holds flow state and live connections to brokers and PLCs. Two pods behind one Service would both subscribe and both write, and InfluxDB would quietly store every reading twice. To run more, install another release with its own flows. Two releases can also share one job, with a lease that lets only one of them write to equipment at a time: [a warm standby with a lease](/flow/failover/).
 
-It's small on purpose too. The default `resources.preset` is `small`, requesting 10m of CPU and 64Mi of memory. Flow's process measured 16.6 MiB resident at idle, so it schedules on an edge node with 64Mi to spare, where the node-red chart's default 512Mi request would sit in Pending.
+It's small too. The default `resources.preset` is `small`, requesting 10m of CPU and 64Mi of memory. Flow's process measured 16.6 MiB resident at idle, so it schedules on an edge node with 64Mi to spare, where the node-red chart's default 512Mi request would sit in Pending.
 
 The pod runs as uid 65532 on a read-only root filesystem, with no privilege escalation, `RuntimeDefault` seccomp, and every Linux capability dropped, discovery included. Up to 2.0.4 the chart added `NET_RAW` and `NET_ADMIN` whenever discovery was on, for ARP sweeps nobody ever wrote. 2.0.5 stopped, and you don't need to change anything you set.
 
@@ -161,6 +161,6 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET='<the secret>'
 
 ## Coming from Emberwire 0.1.0
 
-2.x is a clean break, on purpose: 0.1.0 had no users to break, and a compatibility layer with no users is just a place for bugs to live. The `EMBERWIRE_*` variables are `HOTLOOP_FLOW_*` now, the two database config node types are `hotloop-flow-influxdb` and `hotloop-flow-postgres`, WASM modules export `hotloop_flow_*`, metrics are `hotloop_flow_*`, and the deploy header is `HotLoop-Flow-Deployment-Rev`.
+2.x is a clean break: 0.1.0 had no users to break, and a compatibility layer with no users is just a place for bugs to live. The `EMBERWIRE_*` variables are `HOTLOOP_FLOW_*` now, the two database config node types are `hotloop-flow-influxdb` and `hotloop-flow-postgres`, WASM modules export `hotloop_flow_*`, metrics are `hotloop_flow_*`, and the deploy header is `HotLoop-Flow-Deployment-Rev`.
 
 A credentials file from 0.1.0 can't be read. Since 2.0.1 Flow says so at startup: it names the file, says Emberwire wrote it, and tells you to move it aside and enter the credentials again. The 0.1.0 image is still at `ghcr.io/embernet-ai/emberwire:0.1.0`, and the [release notes](https://hotloop.io/releases/flow/) list every break.

@@ -17,7 +17,7 @@ Không có tệp Docker Compose, và sẽ không có. Quadlet giao container cho
 
 ## Mọi bản cài đều cần gì
 
-Dù chọn cách nào, Flow không khởi động nếu thiếu ba thứ, và mỗi lần từ chối này đều có chủ đích:
+Dù chọn cách nào, Flow không khởi động nếu thiếu ba thứ:
 
 - **Một tài khoản quản trị.** Một tên người dùng và một **băm bcrypt** của mật khẩu, không bao giờ là chính mật khẩu. `hotloop-flow hash-password -password '...'` tạo ra một cái, và image có thể chạy nó giúp bạn. Bất cứ thứ gì không phải băm bcrypt đều là lỗi khởi động, nên mật khẩu dạng văn bản thuần không thể vô tình lọt vào tệp cấu hình.
 - **Một bí mật thông tin xác thực.** Nó mã hóa mọi mật khẩu broker và mọi đăng nhập cơ sở dữ liệu mà các luồng của bạn giữ. **Mất nó thì những thông tin xác thực đó mất theo**, và trông như một lần khởi động hoàn toàn sạch sẽ cho đến khi MQTT ngừng xác thực. Hãy tạo một lần, lưu ở nơi sống lâu hơn máy, và đừng bao giờ để thứ gì tạo lại nó.
@@ -54,7 +54,7 @@ helm install line3-flows hotloop-flow/hotloop-flow \
 
 ### Một instance, một pod
 
-Nhiều instance nghĩa là nhiều **release**, không phải nhiều replica, và chart cố định `replicaCount: 1` có chủ đích. Flow giữ trạng thái luồng và các kết nối mở tới broker và PLC, nên hai pod sau một Service sẽ cùng đăng ký và cùng ghi, và historian của bạn sẽ lặng lẽ nhận mọi thứ hai lần. Cần nhiều hơn? Hãy cài release thứ hai với các luồng riêng.
+Nhiều instance nghĩa là nhiều **release**, không phải nhiều replica, và chart cố định `replicaCount: 1`, giúp giữ một nguồn sự thật duy nhất cho phiên bản. Flow giữ trạng thái luồng và các kết nối mở tới broker và PLC, nên hai pod sau một Service sẽ cùng đăng ký và cùng ghi, và historian của bạn sẽ lặng lẽ nhận mọi thứ hai lần. Cần nhiều hơn? Hãy cài release thứ hai với các luồng riêng.
 
 ### Tài nguyên
 

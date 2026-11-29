@@ -71,7 +71,7 @@ there), or restore a backup taken by HotLoop 4.18.10 or earlier
 
 On a box that follows `:stable` the next update fixes it, because `:stable`
 moves to the newest release, which knows every migration. The unit then sits
-"activating" until it does. That is on purpose: a box that is down and says why
+"activating" until it does. A box that is down and says why
 beats a box that is up and wrong.
 
 The guard runs whether or not the start migrates (`HOTLOOP_DB_MIGRATE`), and on

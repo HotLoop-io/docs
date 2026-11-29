@@ -38,7 +38,7 @@ Anche ogni definizione di allarme riceve un' **entità di allarme**, allo stesso
 
 Comandare un'entità di comando (accendere un interruttore, impostare un numero) è una chiamata di servizio, e una chiamata di servizio è una serie di scritture di tag tramite `runtime.Manager.Write` e il write gate, come ogni altra scrittura. Non esiste un'altra porta. Vedi [Servizi](#servizi).
 
-Un'apparecchiatura che è più di un tag (una pompa con un comando di marcia, un contatto di marcia e un guasto; una valvola con i finecorsa; un anello PID) è un **composito** che si costruisce apposta con i tag di cui è fatta. Vedi [Apparecchiature composite](#apparecchiature-composite).
+Un'apparecchiatura che è più di un tag (una pompa con un comando di marcia, un contatto di marcia e un guasto; una valvola con i finecorsa; un anello PID) è un **composito** che si costruisce con i tag di cui è fatta. Vedi [Apparecchiature composite](#apparecchiature-composite).
 
 ## ID delle entità
 
@@ -69,13 +69,13 @@ I primi tre derivano da ciò che l'entità avvolge, ed è questo che permette a 
 
 Se si elimina un tag, le sue entità diventano **orfane**, non vengono eliminate: `orphaned_at` viene impostato e lo stato passa a `unavailable`. Se lo stesso tag torna, dall'editor dei tag o da una reimportazione dal browser, il registro trova l'orfana tramite `unique_id` e la riadotta. Con essa tornano il suo entity_id, il nome, la classe di dispositivo, l'icona e ogni altra personalizzazione.
 
-È voluto. In uno stabilimento un tag viene eliminato e reimportato molto più spesso di quanto qualcuno voglia dire "dimentica tutto di questo punto", e un'automazione che nomina `sensor.oven_temperature` deve continuare a funzionare nonostante questo.
+In uno stabilimento un tag viene eliminato e reimportato molto più spesso di quanto qualcuno voglia dire "dimentica tutto di questo punto", e un'automazione che nomina `sensor.oven_temperature` deve continuare a funzionare nonostante questo.
 
 Eliminare un intero dispositivo è diverso: le sue entità se ne vanno con lui, come i suoi tag. Questo include un composito i cui tag sono tutti su quel dispositivo. Un composito che si estende su più dispositivi non appartiene a nessuno, e quando uno se ne va perde solo il suo stato.
 
 Le entità di allarme seguono le loro definizioni di allarme con le stesse regole: eliminando la definizione la sua entità diventa orfana, salvando una definizione con lo stesso id viene riadottata.
 
-Un composito non diventa mai orfano. È stato costruito apposta, quindi resta finché qualcuno non lo elimina; mentre manca uno dei suoi tag è `unavailable`.
+Un composito non diventa mai orfano. È stato costruito quindi resta finché qualcuno non lo elimina; mentre manca uno dei suoi tag è `unavailable`.
 
 `DELETE /api/entities/{entity_id}` elimina un composito o un'orfana. Rifiuta (409) l'entità di un tag o di una definizione di allarme che ha ancora ciò che avvolge, e dice come sparisce: si elimina il tag o la definizione, poi l'orfana. Eliminare un'entità viva farebbe solo sì che la sincronizzazione successiva la rimetta con un nuovo id, rompendo nel frattempo tutto ciò che la nomina. Per toglierla dalle schermate, nasconderla o disabilitarla.
 
@@ -182,7 +182,7 @@ Una classe di dispositivo dice che cos'è un valore (`temperature`, `pressure`, 
 
 ## API
 
-Gli endpoint delle entità usano nomi di campo in snake_case (`entity_id`, `last_changed`) invece del camelCase abituale di questa API. È voluto: l'API delle entità esiste perché tutto ciò che già capisce quella forma capisca anche questa.
+Gli endpoint delle entità usano nomi di campo in snake_case (`entity_id`, `last_changed`) invece del camelCase abituale di questa API. L'API delle entità esiste perché tutto ciò che già capisce quella forma capisca anche questa.
 
 | Endpoint | Permesso | Funzione |
 |---|---|---|
@@ -633,7 +633,7 @@ Entrambi seguono l'hook `OnStateChanged` del motore, ed è per questo che contan
 
 **Entità** elenca ogni entità sotto il suo posto nell'albero delle apparecchiature (il proprio, altrimenti quello del suo dispositivo), con l'albero a lato, e filtra per posto, dominio, etichetta, testo e qualità. All'interno di un posto prima vengono le apparecchiature (allarmi, motori, valvole, anelli, select, pulsanti, contatori), poi ciò che si può comandare, poi le letture grezze.
 
-Per impostazione predefinita la schermata mostra ogni segnale una volta sola. Il modello delle entità dà apposta più entità a uno stesso punto, e ognuna mantiene il proprio id, ma disegnate come tessere sono lo stesso segnale due o tre volte: un tag armato è un sensore e un interruttore, e un tag associato a un motore è comunque il proprio sensore. Su una linea reale questo raddoppiava più o meno le tessere e seppelliva le apparecchiature. Quindi la schermata raggruppa:
+Per impostazione predefinita la schermata mostra ogni segnale una volta sola. Il modello delle entità dà più entità a uno stesso punto, e ognuna mantiene il proprio id, ma disegnate come tessere sono lo stesso segnale due o tre volte: un tag armato è un sensore e un interruttore, e un tag associato a un motore è comunque il proprio sensore. Su una linea reale questo raddoppiava più o meno le tessere e seppelliva le apparecchiature. Quindi la schermata raggruppa:
 
 - L'entità di lettura di un tag sta dietro la sua entità di comando. L'interruttore o il numero è la tessera, visto che mostra già lo stato in tempo reale, e il suo pannello dice "disponibile anche come" con l'entity_id del sensore, per chi sta collegando un'automazione o un agente.
 - Un tag associato a un composito sta dentro il composito, con entrambe le sue entità. Il pannello del composito elenca i suoi segnali: i ruoli, il tag, ciò che legge ora, e i suoi entity_id di lettura e di comando. Un tag in due compositi va nel primo per nome.

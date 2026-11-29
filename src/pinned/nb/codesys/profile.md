@@ -64,5 +64,5 @@ Et korts `tag` er enhets-id-en, en skråstrek og punktets navn. Korttypene, alar
 
 - **Den lager enheten** hvis det ikke finnes en, og legger til hver variabel i `points` som PLS-en har og enheten ikke har.
 - **Den skriver aldri til PLS-en.** Hver tag den lager, er skrivebeskyttet, og en profil har ingen måte å merke en som skrivbar.
-- **Den lager alarmene og skjermbildet** når de mangler, og erstatter dem bare når `revision` er høyere enn den som lagde dem. En endring en person har gjort i skjermbildet i HotLoop, overlever derfor til en nyere profil blir sluppet med vilje.
+- **Den lager alarmene og skjermbildet** når de mangler, og erstatter dem bare når `revision` er høyere enn den som lagde dem. En endring en person har gjort i skjermbildet i HotLoop, overlever derfor til en nyere profil blir sluppet.
 - **Den fortsetter å se etter.** Hvert femte minutt, og tidligere etter en runde som ikke kunne bli ferdig, fordi kjøretiden eller HotLoop ikke svarte ennå.

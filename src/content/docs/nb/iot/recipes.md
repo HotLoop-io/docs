@@ -125,7 +125,7 @@ En oppskrifts navn, beskrivelse, utstyrsnode og rettighet tilhører oppskriften 
 
 - Å endre bare navnet, eller bare notatet, lager ingen versjon.
 - En lagring gjort mot en versjon noen andre har erstattet siden, avvises, `409`, i stedet for å kaste endringen deres i stillhet. Redigeringsprogrammet sender versjonen det redigerte.
-- En eldre versjon kan brukes med vilje: velg den i anvendelsesskuffen, eller `"version": 2`. Anvendelsen sier at det var versjon 2.
+- En eldre versjon kan brukes: velg den i anvendelsesskuffen, eller `"version": 2`. Anvendelsen sier at det var versjon 2.
 - Versjoner-skuffen viser hver versjon med hvem som lagret den, notatet deres og hva som endret seg fra den før, mål for mål.
 
 Å slette en oppskrift sletter versjonene. Anvendelsene beholdes: de er det som ble sendt til anlegget, og den historikken overlever oppskriften.

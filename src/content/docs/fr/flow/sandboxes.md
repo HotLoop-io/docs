@@ -11,7 +11,7 @@ Un flux exécute un invité WASM via un plugin : un module signé avec un descri
 
 Un plugin peut être écrit en Rust, TinyGo, Zig ou AssemblyScript au lieu de JavaScript, si bien que le traitement du signal qu'un flux OT veut vraiment s'exécute compilé, avec un plafond de mémoire qu'on ne peut pas discuter.
 
-L'ABI de l'invité tient en trois exports, dont deux crochets d'allocateur, et elle est aussi petite exprès. Chaque export est une surface d'attaque, et une chose de plus que chaque auteur d'invité doit réussir.
+L'ABI de l'invité tient en trois exports, dont deux crochets d'allocateur, et elle est aussi petite. Chaque export est une surface d'attaque, et une chose de plus que chaque auteur d'invité doit réussir.
 
 | Export | Signature | Requis |
 |---|---|---|
@@ -21,7 +21,7 @@ L'ABI de l'invité tient en trois exports, dont deux crochets d'allocateur, et e
 
 Le résultat `i64` empaquette un décalage dans les 32 bits de poids fort et une longueur dans les 32 de poids faible, pointant vers une réponse JSON dans la mémoire propre à l'invité. Tout traverse en JSON, si bien qu'un invité dans n'importe quel langage peut le produire sans compilateur de schéma partagé.
 
-Les limites sont petites exprès. Cela tourne sur du matériel de périphérie à côté des flux qui comptent vraiment, et un nœud qui a besoin de plus doit le dire :
+Les limites sont petites. Cela tourne sur du matériel de périphérie à côté des flux qui comptent vraiment, et un nœud qui a besoin de plus doit le dire:
 
 | Limite | l'interpréteur JavaScript | WASM |
 |---|---|---|

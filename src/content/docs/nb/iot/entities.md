@@ -38,7 +38,7 @@ Hver alarmdefinisjon får også en **alarm-entitet**, på samme måte: se [Alarm
 
 Å styre en styre-entitet (slå på en bryter, sette et tall) er et tjenestekall, og et tjenestekall er tag-skriving gjennom `runtime.Manager.Write` og skriveporten, som all annen skriving. Det finnes ingen annen dør. Se [Tjenester](#tjenester).
 
-Utstyr som er mer enn én tag (en pumpe med startkommando, en gå-kontakt og en feil; en ventil med endebrytere; en PID-sløyfe) er et **sammensatt utstyr** som du bygger med vilje av taggene det består av. Se [Sammensatt utstyr](#sammensatt-utstyr).
+Utstyr som er mer enn én tag (en pumpe med startkommando, en gå-kontakt og en feil; en ventil med endebrytere; en PID-sløyfe) er et **sammensatt utstyr** som du bygger av taggene det består av. Se [Sammensatt utstyr](#sammensatt-utstyr).
 
 ## Entitets-id-er
 
@@ -75,7 +75,7 @@ Det er bevisst. På et anlegg slettes og importeres en tag på nytt mye oftere e
 
 Alarm-entiteter følger alarmdefinisjonene sine etter de samme reglene: slett definisjonen, og entiteten blir foreldreløs; lagre en definisjon med samme id, og den tas over igjen.
 
-Et sammensatt utstyr blir aldri foreldreløst. Det ble bygd med vilje, så det blir stående til noen sletter det; mens en av taggene mangler, er det `unavailable`.
+Et sammensatt utstyr blir aldri foreldreløst. Det ble bygd så det blir stående til noen sletter det; mens en av taggene mangler, er det `unavailable`.
 
 `DELETE /api/entities/{entity_id}` sletter et sammensatt utstyr eller en foreldreløs entitet. Det avviser (409) entiteten til en tag eller alarmdefinisjon som fortsatt har det den pakker inn, og sier hvordan den forsvinner: slett taggen eller definisjonen, deretter den foreldreløse. Å slette en levende ville bare fått neste synkronisering til å legge den tilbake under en ny id, og ødelagt alt som nevner den i mellomtiden. For å ta den bort fra skjermbildene, skjul eller deaktiver den.
 
@@ -182,7 +182,7 @@ En enhetsklasse sier hva en verdi er (`temperature`, `pressure`, `volume_flow_ra
 
 ## API
 
-Entitets-endepunktene bruker feltnavn i snake_case (`entity_id`, `last_changed`) i stedet for det vanlige camelCase i dette API-et. Det er med vilje: entitets-API-et finnes for at alt som allerede forstår den formen, skal forstå også denne.
+Entitets-endepunktene bruker feltnavn i snake_case (`entity_id`, `last_changed`) i stedet for det vanlige camelCase i dette API-et. Entitets-API-et finnes for at alt som allerede forstår den formen, skal forstå også denne.
 
 | Endepunkt | Tillatelse | Hva |
 |---|---|---|
@@ -633,7 +633,7 @@ Begge følger motorens `OnStateChanged`-krok, og det er derfor reglene i [Hvorda
 
 **Entiteter** lister hver entitet under plassen sin i utstyrstreet (sin egen, ellers enhetens), med treet ved siden av, og filtrerer på plass, domene, etikett, tekst og kvalitet. Innenfor en plass kommer utstyret først (alarmer, motorer, ventiler, sløyfer, selects, knapper, tellere), så det som kan styres, så de rå avlesningene.
 
-Som standard viser skjermbildet hvert signal én gang. Entitetsmodellen gir med vilje ett punkt flere entiteter, og hver beholder id-en sin, men tegnet som fliser er det samme signalet to eller tre ganger: en armert tag er en sensor og en bryter, og en tag bundet inn i en motor er fortsatt sin egen sensor. På en ekte linje doblet det omtrent flisene og begravde utstyret. Så skjermbildet folder:
+Som standard viser skjermbildet hvert signal én gang. Entitetsmodellen gir ett punkt flere entiteter, og hver beholder id-en sin, men tegnet som fliser er det samme signalet to eller tre ganger: en armert tag er en sensor og en bryter, og en tag bundet inn i en motor er fortsatt sin egen sensor. På en ekte linje doblet det omtrent flisene og begravde utstyret. Så skjermbildet folder:
 
 - Lese-entiteten til en tag ligger bak styre-entiteten sin. Bryteren eller tallet er flisen, siden den allerede viser levende tilstand, og skuffen dens sier "også tilgjengelig som" med sensorens entity_id, for den som kobler en automatisering eller en agent til den.
 - En tag bundet inn i et sammensatt utstyr ligger inne i utstyret, begge entitetene. Skuffen til det sammensatte utstyret lister signalene: rollene, taggen, hva den leser nå, og lese- og styre-entity_id-ene. En tag i to sammensatte utstyr går inn i det første etter navn.

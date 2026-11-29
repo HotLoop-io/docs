@@ -202,6 +202,6 @@ Der Knoten erledigt weiterhin seine ganze Arbeit bis kurz vor die Leitung. Der M
 | scan | `range`, `ports` | `devices` |
 | netinfo | | `interfaces` |
 
-Einiges prüft ein Test absichtlich nicht, weil es zur Maschine gehört und nicht zum Flow: die Positivliste von `exec`, die Pfad- und Discovery-Bereiche und die Zertifikate einer `tls-config`. Unter einem Test wird nichts ausgeführt, geöffnet, sondiert oder angewählt, es gibt also nichts einzugrenzen oder zu verschlüsseln, und der Deploy muss sich auf der Maschine, auf der er landet, weiterhin an all das halten.
+Einiges prüft ein Test nicht, weil es zur Maschine gehört und nicht zum Flow: die Positivliste von `exec`, die Pfad- und Discovery-Bereiche und die Zertifikate einer `tls-config`. Unter einem Test wird nichts ausgeführt, geöffnet, sondiert oder angewählt, es gibt also nichts einzugrenzen oder zu verschlüsseln, und der Deploy muss sich auf der Maschine, auf der er landet, weiterhin an all das halten.
 
 Der Beleg ist ein Test, der jeden dieser Knoten auf einen TCP-Port, einen UDP-Port und ein Verzeichnis richtet, die der Test hält, eine Messung durch alle schickt, Byte für Byte prüft, was jeder gesendet hätte, und dann zählt: null Verbindungen, null Datagramme, keine Dateien geschrieben, nichts ausgeführt. Ein Knoten, der nach außen greift und keinen Stellvertreter hat, wird mit Namen abgewiesen, bevor irgendetwas läuft, und der Palettentest scheitert, wenn jemand einen hinzufügt.

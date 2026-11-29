@@ -69,7 +69,7 @@ Khi nó chạy, Podman tải `:stable`, và nếu digest đã đổi thì khởi
 
 Để giữ các bản cập nhật cho đến khi bạn cho phép, hãy để bộ hẹn giờ tắt và chạy `sudo podman auto-update` khi bạn sẵn sàng. Để chúng chỉ chạy trong một khung giờ, hãy cài `update-window.conf` (phần đầu tệp hướng dẫn cách làm).
 
-Hai việc mà quay lui không thể hoàn tác. Migration chỉ đi một chiều, nên hãy sao lưu trước khi bật cập nhật. Bản phát hành nào đổi một bảng theo cách bản cũ không đọc được sẽ nói rõ trong ghi chú phát hành. Và cơ sở dữ liệu: image của nó được ghim vào một tag chính xác và không mang nhãn cập nhật, có chủ ý. Một máy chủ mới không khởi động được thì hoàn tác bằng cách đặt lại image cũ, còn image cơ sở dữ liệu mới có thể khởi động, đổi thư mục dữ liệu, rồi sau đó mới lộ ra là một sai lầm. Trong PostgreSQL 18, việc đó là sửa tag, sau khi đọc ghi chú phát hành và sao lưu.
+Hai việc mà quay lui không thể hoàn tác. Migration chỉ đi một chiều, nên hãy sao lưu trước khi bật cập nhật. Bản phát hành nào đổi một bảng theo cách bản cũ không đọc được sẽ nói rõ trong ghi chú phát hành. Và cơ sở dữ liệu: image của nó được ghim vào một tag chính xác và không mang nhãn cập nhật, nên nâng cấp cơ sở dữ liệu luôn là một bước do bạn thực hiện. Một máy chủ mới không khởi động được thì hoàn tác bằng cách đặt lại image cũ, còn image cơ sở dữ liệu mới có thể khởi động, đổi thư mục dữ liệu, rồi sau đó mới lộ ra là một sai lầm. Trong PostgreSQL 18, việc đó là sửa tag, sau khi đọc ghi chú phát hành và sao lưu.
 
 Ở kiểu PostgreSQL, máy chủ và từng worker là các unit riêng, nên một bản cập nhật không khởi động được chỉ quay lui unit đó chứ không phải unit bên cạnh.
 

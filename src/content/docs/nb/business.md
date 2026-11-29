@@ -13,7 +13,7 @@ Alle HotLoop-produkter følger HotLoop Source License Agreement 1.0: IoT, Edge, 
 
 ## Hva som regnes som forretningsbruk
 
-Mer enn folk venter, og det er med vilje. Hvis en bedrift eller en annen virksomhet med fortjeneste som mål kjører det, eller du kjører det for dem, behandler du det som forretningsbruk. Ren intern bruk teller. Å ikke ta betalt av noen teller. Om HotLoop tjener eller sparer deg penger, spiller ingen rolle. Bedre å vite det før du har bygget et helt anleggs automatisering på «det er bare internt».
+Mer enn folk venter, slik at grensen er tydelig for alle. Hvis en bedrift eller en annen virksomhet med fortjeneste som mål kjører det, eller du kjører det for dem, behandler du det som forretningsbruk. Ren intern bruk teller. Å ikke ta betalt av noen teller. Om HotLoop tjener eller sparer deg penger, spiller ingen rolle. Bedre å vite det før du har bygget et helt anleggs automatisering på «det er bare internt».
 
 ## Komme i gang
 

@@ -99,8 +99,8 @@ Filtrene `meters` og `per` for kostnad per enhet er REST-spørringsparametere.
 
 Tre tabeller holder det (migrering 0029): `energy_meters`, `energy_meter_state` og `energy_buckets`, alle i sikkerhetskopien. Migrering 0030 legger effektprisen til målerne og til hver bolk. Migreringene legger bare til. En bolk er rundt 100 byte, så en måler er rundt 3,5 MB i året.
 
-## Hva den ikke gjør
+## Det du setter opp
 
-* **Den kjenner ikke skiftene dine.** Et skift navngis i forespørselen, som `shift:06:00-14:00`; det finnes ingen liste over anleggets skift å velge fra, og et skift som ikke ligger på et kvarter, avvises fordi bolkene er kvarter.
-* **Den fakturerer ikke effekt for deg.** Avgiften er det høyeste kvarteret i vinduet ganger prisen; et kraftselskaps trinn, minimumseffekter og avgifter for effektfaktor er ikke med.
-* **Den leser ikke en måler for deg.** Taggen kommer først: legg til enheten (Modbus, MQTT, OPC UA, eller Emberburn for en simulert), og lag så måleren.
+* **Navngi et skift i forespørselen.** Et skift navngis som `shift:06:00-14:00`, på et kvarter, fordi intervallene er kvarter.
+* **Effekt er det høyeste kvarteret.** Avgiften er det høyeste kvarteret i vinduet ganger prisen. Energiselskapets ratchets, minimumsuttak og effektfaktoravgifter er selskapets å bruke på de tallene.
+* **Taggen kommer først.** Legg til enheten (Modbus, MQTT, OPC UA, eller Emberburn for en simulert) og lag deretter måleren.

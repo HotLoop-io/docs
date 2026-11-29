@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop Edge は 4.18.10 で初めて公開されました。イメージは amd64、arm64、arm/v7 向けにビルドされた `ghcr.io/hotloop-io/hotloop-edge:4.24.4` で、チャートはほかの製品と同じ Helm リポジトリにある `hotloop-edge` です。どちらもログインなしで取得できます。Docker や Compose の経路はあえて用意していません。セッションとともに終了するシェルから実行しただけの `podman run` は、インストールとは言えません。
+HotLoop Edge は 4.18.10 で初めて公開されました。イメージは amd64、arm64、arm/v7 向けにビルドされた `ghcr.io/hotloop-io/hotloop-edge:4.24.4` で、チャートはほかの製品と同じ Helm リポジトリにある `hotloop-edge` です。どちらもログインなしで取得できます。Docker や Compose の経路は用意していません。セッションとともに終了するシェルから実行しただけの `podman run` は、インストールとは言えません。
 
 クラスターには Helm を使います。クラスターのない産業用 PC や Pi には Podman Quadlet を使います。データベースは一度だけ選びます。TimescaleDB(既定)、通常の PostgreSQL、またはデータベースコンテナを一切使わない SQLite ファイルです。
 
@@ -96,7 +96,7 @@ Edge で通常の PostgreSQL を使いたい場合は、TimescaleDB のユニッ
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-新しいイメージは起動時にデータベースを移行し、起動できなければ Podman が前のイメージに戻します。データベースのコンテナは、意図的に `:stable` に追従しません。更新が何をするか、ロールバックで元に戻せないもの、指示するまで更新を保留する方法は [安全なアップデート](/ja/install/auto-update/)にあります。更新を有効にする前にバックアップを取ってください。
+新しいイメージは起動時にデータベースを移行し、起動できなければ Podman が前のイメージに戻します。データベースのコンテナは，そのためデータベースのアップグレードは常に自分で行う手順です `:stable` に追従しません。更新が何をするか、ロールバックで元に戻せないもの、指示するまで更新を保留する方法は [安全なアップデート](/ja/install/auto-update/)にあります。更新を有効にする前にバックアップを取ってください。
 
 ## 上位の製品へ移る
 

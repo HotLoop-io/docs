@@ -138,7 +138,7 @@ tools and why.
 None of them is a second implementation. Each runs the admin API's own handler
 for the same job as the caller the endpoint authenticated, so a deploy meets
 everything a deploy from the editor meets: the document has to parse, the
-revision has to be the current one (an empty one overwrites on purpose), wires
+revision has to be the current one (an empty one overwrites), wires
 that disagree about what travels on them are refused, plugins that are not
 allowed are refused, and flow tests that fail refuse the deploy, each in the
 route's own words. The deployment history records the caller and the note, and

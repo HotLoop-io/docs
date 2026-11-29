@@ -174,7 +174,7 @@ Verktøy med innhold tar en `body`, den samme JSON-en REST-API-et tar. `describe
 | `change_settings` | `PATCH /api/v1/settings` | `instance.settings` | skriving |
 | `describe_tool_body` | ikke en rute: JSON-skjemaet som innholdet til et verktøy bruker | enhver innlogget nøkkel | lesing |
 
-## Utelatt med vilje
+## Ruter som krever en innlogget person
 
 Ti ruter avviser en nøkkel selv, fordi de vil ha en innlogget person, og MCP-serveren later ikke som noe annet: å lage en API-nøkkel, å lage en tjenestekontonøkkel, å lage et SCIM-token, å legge til, endre og slette en ekstern hemmelighetsleverandør, å legge til, endre og slette et loggmål, og en persons eget passord. En nøkkel som kunne lage nøkler, eller endre hvor revisjonsloggen sendes, er en lekket nøkkel som kan holde seg selv i live. Hver av dem ville vært et verktøy som bare svarte «ikke tillatt», så ingen tilbys. Alt ved siden av er et verktøy: å liste loggmålene, hemmelighetsleverandørene og SCIM-tokenene, å tilbakekalle et SCIM-token, å teste en leverandør eller et mål, å liste og tilbakekalle nøkler, å åpne en arbeidsflyts testwebhook og å starte en OAuth2-innlogging, som gir tilbake adressen en person så åpner. En nøkkel kan tilbakekalle seg selv, som er det første innehaveren av en lekket nøkkel bør kunne gjøre.
 

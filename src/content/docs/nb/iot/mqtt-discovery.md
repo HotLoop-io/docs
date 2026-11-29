@@ -209,9 +209,9 @@ Der formatet dokumenterer et filter annerledes enn standard Jinja, følger HotLo
 
 Verdier gjengis slik Pythons `str()` gjengir dem, fordi det er det alle publishernes konfigurasjoner ble skrevet mot: `True`, `None`, `21.0` forblir `21.0`. Det er ikke kosmetisk. Zigbee2MQTTs kontaktsensor kunngjør `payload_on: false` og matcher det gjengitte `False`.
 
-**En manglende nøkkel er en feil med mindre den er håndtert.** `{{ value_json.temperature }}` på en nyttelast uten den er en dårlig lesing som sier det, ikke en tom streng. `default`, `is defined` og en bar `{% if value_json.x %}` håndterer den med vilje, og er i orden.
+**En manglende nøkkel er en feil med mindre den er håndtert.** `{{ value_json.temperature }}` på en nyttelast uten den er en dårlig lesing som sier det, ikke en tom streng. `default`, `is defined` og en bar `{% if value_json.x %}` håndterer den og er i orden.
 
-**Utenfor delmengden avvises ved ankomst av konfigurasjonen**, med hvor: "value template not supported: filter `regex_findall_index` is not supported at column 12". Komponenten lages likevel, så du kan se at den finnes, og den leser dårlig med den begrunnelsen. Det finnes ingen delvis gjengivelse etter beste evne og ingen "bruk råe nyttelast i stedet". To ekte maler avvises med vilje: `now()` (en verdi som avhenger av når HotLoop evaluerte den er ikke en lesing av enheten), og en Zigbee2MQTT-hendelsesmal som bygger regex-mønstre med navnerom og `regex_findall`.
+**Utenfor delmengden avvises ved ankomst av konfigurasjonen**, med hvor: "value template not supported: filter `regex_findall_index` is not supported at column 12". Komponenten lages likevel, så du kan se at den finnes, og den leser dårlig med den begrunnelsen. Det finnes ingen delvis gjengivelse etter beste evne og ingen "bruk råe nyttelast i stedet". To ekte maler avvises: `now()` (en verdi som avhenger av når HotLoop evaluerte den er ikke en lesing av enheten), og en Zigbee2MQTT-hendelsesmal som bygger regex-mønstre med navnerom og `regex_findall`.
 
 Grenser: 4 KiB mal, nesting 32 dyp, 64 KiB utdata, 64-biters heltall (et overløp er en feil, ikke en omslutning).
 
@@ -297,7 +297,7 @@ Oppdagelsen kjører på den innebygde megleren (se [den innebygde MQTT-megleren]
 
 Mange anlegg kjører allerede en megler: en Mosquitto som er UNS-en, den en Zigbee2MQTT-boks tok med seg. HotLoop lytter til de også. Innstillinger, MQTT, legg til en megler: en id (den navngir megleren i hver enhet som kom fra den), hvor den er, en pålogging og prefikset publisherne kunngjør under. Megleren trenger ikke være på, og HotLoop trenger ikke den innebygde for å gjøre dette.
 
-Tre ting er annerledes enn HotLoops egen megler, med vilje:
+Tre ting er annerledes enn HotLoops egen megler:
 
 - **Enheter venter i innboksen.** På en travel anleggsmegler betyr "dukker opp av seg selv" tre hundre enheter på skjermen før lunsj. Så en kunngjort enhet listes på Oppdaget-skjermen, uten at noe lages og uten lesing, til noen godtar den. Da lages den, den leser, og punktene kan armeres som alle andre. En megler du stoler nok på til å la dumpe alt hos deg kan stilles til "enheter dukker opp av seg selv".
 - **Ingen last will.** HotLoop kobler til uten. En `offline`-will på en delt megler ville sagt til alle andre publishere der at noe forsvant, når det bare var HotLoop. Testene sjekker selve CONNECT-pakken, og trekker ut kontakten på forbindelsen for å bevise at ingenting sies.

@@ -85,8 +85,8 @@ Agenter leser og bygger en stasjon med verktøyene hver entitet har, og ett som 
 
 `call_service` på en vær-entitet avvises: den tar ingen tjeneste.
 
-## Hva den ikke gjør
+## Det du får
 
-* Den lager ikke værvarsel. Det finnes ikke noe varsel uten å spørre noen andre, og det gjør ikke HotLoop.
-* Den logger ikke temperaturen til en stasjon som loggbokrader, slik ingen sensor gjør. Historikken er taggens: trendlinjen på flisen er temperatur-taggens, og alle andre tagger ligger i historian som alle andre.
-* Den leser ikke en stasjon for deg. Stasjonen kommer først som tagger: legg til enheten (MQTT, Modbus eller OPC UA), og bind så taggene.
+* **Din egen stasjons målinger.** Vær er det stasjonen din måler, uten en prognosetjeneste imellom.
+* **Historikken er taggens.** Trendlinjen på flisen er temperaturtaggens, og alle andre tagger ligger i historianen som alle andre.
+* **Stasjonen kommer først som tagger.** Legg til enheten (MQTT, Modbus eller OPC UA) og bind deretter taggene.

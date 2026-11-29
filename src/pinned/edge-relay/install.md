@@ -44,7 +44,7 @@ Both ways read the same document: the devices to poll and the tags to read on th
 
 These are the same device and tag shapes the Gateway's API takes, checked with the same rules: a device needs a protocol HotLoop knows, and a tag needs a device that exists. On top of that the relay refuses a device id declared twice and a tag pointing at a device that was never declared, the two mistakes a hand-edited file makes that a database would have caught for you.
 
-The local file is read at start, and again when a push is cleared. Change it, restart the relay. It isn't watched, on purpose. A device file pushed from a Gateway is the one that applies live, and it wins over this one for as long as it exists.
+The local file is read at start, and again when a push is cleared. Change it, restart the relay. It isn't watched. A device file pushed from a Gateway is the one that applies live, and it wins over this one for as long as it exists.
 
 The file can also carry a `discovery` list of MQTT brokers the relay listens to for devices that announce themselves, read-only. [The reference](/edge-relay/reference/) has the format.
 
@@ -95,7 +95,7 @@ helm upgrade press-line-3 hotloop/hotloop-edge-relay --version {{hotloop}} \
 
 `--reset-then-reuse-values`, not `--reuse-values`. The plain one replays the values the release already has and skips any default a newer chart added. Run it on a relay installed at 4.16.0 and it drops `pushedDevicesFile`, so a push goes right back to dying on the read-only mount, and nothing fails to tell you.
 
-The install notes will then warn that no devices are configured. They're counting the chart's `devices` list, which you left empty on purpose. Check `/status` instead:
+The install notes will then warn that no devices are configured. They're counting the chart's `devices` list, which you left empty. Check `/status` instead:
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -169,7 +169,7 @@ Secret=edge-relay-broker-password,type=env,target=HOTLOOP_EDGE_PUBLISH_PASSWORD
 Volume=/etc/edge-relay/devices.json:/etc/edge-relay/devices.json:ro,Z
 Volume=edge-relay-data.volume:/data
 
-# Only reachable from this host. /status has no auth, on purpose.
+# Only reachable from this host, so /status needs no auth.
 PublishPort=127.0.0.1:8081:8081
 
 User=65532:65532
@@ -240,7 +240,7 @@ extraEnv:
     value: tcp://gateway.plant.local:1883
 ```
 
-Then register each relay by its group and node. Registering is on purpose: a relay that just shows up on the broker isn't a fleet member until somebody says it is. `POST` this to `/api/fleet` as a user with `fleet.write`:
+Then register each relay by its group and node. A relay that just shows up on the broker isn't a fleet member until somebody says it is. `POST` this to `/api/fleet` as a user with `fleet.write`:
 
 ```json
 {

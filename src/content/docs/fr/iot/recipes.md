@@ -125,7 +125,7 @@ Le nom, la description, le nœud d'équipement et le droit d'une recette sont ce
 
 - Ne changer que le nom, ou que la note, ne crée pas de version.
 - Un enregistrement fait sur une version que quelqu'un d'autre a remplacée depuis est refusé, `409`, plutôt que de jeter discrètement son changement. L'éditeur envoie la version qu'il éditait.
-- Une version plus ancienne peut être appliquée exprès : choisissez-la dans le tiroir d'application, ou `"version": 2`. L'application indique que c'était la version 2.
+- Une version plus ancienne peut être appliquée: choisissez-la dans le tiroir d'application, ou `"version": 2`. L'application indique que c'était la version 2.
 - Le tiroir Versions montre chaque version avec son auteur, sa note, et ce qui a changé par rapport à la précédente, cible par cible.
 
 Supprimer une recette supprime ses versions. Ses applications sont conservées : elles sont ce qui a été envoyé à l'usine, et cet historique survit à la recette.

@@ -63,7 +63,7 @@ reads the other:
 
 The primary key is `(device_id, tag_name, ts)`, device and tag first because
 a trend asks for one tag over time. That key is also why sending a reading
-twice is harmless: it's one row. The catch-up below leans on that on purpose.
+twice is harmless: it's one row. The catch-up below leans on that.
 
 ## When a target is down
 
@@ -364,7 +364,7 @@ down would report itself down to itself.
 
 **It is at least once, and events are best effort.**
 - Readings: delivery is acknowledged by every in-sync replica, and the catch-up
-  after an outage overlaps what already went out on purpose, so a reading can
+  after an outage overlaps what already went out, so a reading can
   arrive twice. `deviceId`, `tag` and `ts` name a duplicate; a consumer that
   cares drops the repeat. A reading that never reaches the broker is owed and
   sent from HotLoop's own history, the same as for a database.

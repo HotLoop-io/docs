@@ -99,8 +99,8 @@ Les filtres `meters` et `per` du coût par unité sont des paramètres de requê
 
 Trois tables le contiennent (migration 0029) : `energy_meters`, `energy_meter_state` et `energy_buckets`, toutes dans la sauvegarde. La migration 0030 ajoute le prix de puissance aux compteurs et à chaque tranche. Les migrations ne font qu'ajouter. Une tranche pèse environ 100 octets, donc un compteur pèse environ 3,5 Mo par an.
 
-## Ce qu'il ne fait pas
+## Ce que vous configurez
 
-* **Il ne connaît pas vos équipes.** Une équipe est nommée dans la requête, sous la forme `shift:06:00-14:00` ; il n'y a pas de liste des équipes de l'usine où choisir, et une équipe qui ne tombe pas sur un quart d'heure est refusée parce que les tranches sont des quarts d'heure.
-* **Il ne facture pas la puissance à votre place.** La charge est le quart d'heure le plus élevé de la fenêtre multiplié par le prix ; les cliquets, les puissances minimales et les charges de facteur de puissance d'un fournisseur n'y figurent pas.
-* **Il ne lit pas un compteur à votre place.** Le tag arrive d'abord : ajoutez l'appareil (Modbus, MQTT, OPC UA, ou Emberburn pour un appareil simulé), puis créez le compteur.
+* **Nommez un poste dans la requête.** Un poste se nomme `shift:06:00-14:00`, sur un quart d'heure, parce que les intervalles sont des quarts d'heure.
+* **La puissance appelée est le quart d'heure le plus haut.** La charge est le quart d'heure le plus haut de la fenêtre multiplié par le prix. Les cliquets, les puissances minimales et les charges de facteur de puissance du fournisseur d'énergie lui reviennent pour ces chiffres.
+* **Le tag arrive d'abord.** Ajoutez l'appareil (Modbus, MQTT, OPC UA, ou Emberburn pour un appareil simulé), puis créez le compteur.

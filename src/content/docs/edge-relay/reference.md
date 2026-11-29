@@ -570,7 +570,7 @@ The store lists the relay as HotLoop Edge Relay, one per node. A store deploy
 hands the chart three things: the display name (the release name), a node
 selector, and the tenant labels. It has no form to ask for anything else, and
 the relay can't run without a broker and a Sparkplug group. So a store deploy
-of the relay stops at the render, on purpose, with an error in the helm-install
+of the relay stops at the render, with an error in the helm-install
 job's log that names what's missing and prints the exact command to fix it.
 
 We didn't give it a default broker, because there isn't one that's true for
@@ -604,6 +604,6 @@ page in an iframe.
 The relay and the Gateway share a version number. A release won't start unless
 both charts carry the tag's version and the relay's Quadlet unit follows
 `:stable`, so the relay gets a new version every release whether its own code
-changed or not. That's on purpose: one number to ask about, and no relay chart
+changed or not. One number to ask about, and no relay chart
 pointing at a relay image nobody pushed. The Quadlet unit used to pin the
 release number, which is the opposite of how a box that updates itself works.

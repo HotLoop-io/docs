@@ -64,5 +64,5 @@ Le `tag` d'une carte est l'id de l'appareil, une barre oblique et le nom du poin
 
 - **Il crée l'appareil** s'il n'y en a pas, et ajoute toute variable de `points` que l'automate a et que l'appareil n'a pas.
 - **Il n'écrit jamais dans l'automate.** Chaque tag qu'il crée est en lecture seule, et un profil n'a aucun moyen d'en marquer un comme modifiable.
-- **Il crée les alarmes et l'écran** quand ils manquent, et ne les remplace que lorsque `revision` est supérieure à celle qui les a créés. Un changement qu'une personne a fait à l'écran dans HotLoop survit donc jusqu'à la sortie volontaire d'un profil plus récent.
+- **Il crée les alarmes et l'écran** quand ils manquent, et ne les remplace que lorsque `revision` est supérieure à celle qui les a créés. Un changement qu'une personne a fait à l'écran dans HotLoop survit donc jusqu'à la sortie d'un profil plus récent.
 - **Il continue de regarder.** Toutes les cinq minutes, et plus tôt après un passage qui n'a pas pu se terminer, parce que le runtime ou HotLoop ne répondait pas encore.

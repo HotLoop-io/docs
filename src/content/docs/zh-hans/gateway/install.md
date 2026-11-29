@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Gateway 4.24.4 以 amd64 和 arm64 的容器镜像（amd64 约 37 MB，arm64 约 35 MB）和一个 Helm 图表的形式发布。两者都无需登录即可拉取。它沿用 4.17.0 之前使用的名称，镜像 `ghcr.io/hotloop-io/hotloop` 和图表 `hotloop`，所以已经在运行它的人不必改动任何东西。已经在运行旧版本？不要在上面直接安装。[升级](/zh-hans/gateway/upgrading/)给出了从 4.17.0 升级的路径，只是一次普通的 `helm upgrade`，也给出了从 4.16.0 和 4.3.1 分步升级的路径。
 
-真正运行它有两种方式：在任何 Kubernetes（包括 k3s）上用 Helm 图表，以及在不在集群里的机器上用 Podman Quadlet，见下文。我们特意没有提供 Docker 或 Compose 路径，从会随会话一起结束的 shell 里直接敲一条 `podman run` 也不算安装。
+真正运行它有两种方式：在任何 Kubernetes（包括 k3s）上用 Helm 图表，以及在不在集群里的机器上用 Podman Quadlet，见下文。我们没有提供 Docker 或 Compose 路径，从会随会话一起结束的 shell 里直接敲一条 `podman run` 也不算安装。
 
 ## Helm
 
@@ -46,7 +46,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 打开 `http://localhost:8080`。那个 admin 账户只是用来引导的，不是重置开关。一旦它存在，修改 `auth.admin.password` 再升级不会有任何效果，所以有人在界面里设置的密码绝不会被下一次部署覆盖。
 
-现在添加一台设备，发现它的标签，然后试着向其中一个写入。你写不进去。这是有意为之。每个标签一开始都是只读的，需要逐个启用，而 `safety.allowWrites` 在你决定这个 Pod 可以驱动机器之前一直保持关闭。任何人使用 HotLoop 的第一天，都不应该以冲压机做了没人要求的动作收场。
+现在添加一台设备，发现它的标签，然后试着向其中一个写入。你写不进去。 每个标签一开始都是只读的，需要逐个启用，而 `safety.allowWrites` 在你决定这个 Pod 可以驱动机器之前一直保持关闭。任何人使用 HotLoop 的第一天，都不应该以冲压机做了没人要求的动作收场。
 
 ## 机器健康状况和宿主机挂载
 
@@ -108,7 +108,7 @@ curl -s localhost:8080/api/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-数据库容器有意不跟随 `:stable`，而且无法启动的更新会被回滚。[安全更新](/zh-hans/install/auto-update/)说明了一次更新做什么、回滚无法撤销什么，以及如何在你发话之前暂停更新。这些是真正运行过的单元：在 systemd 下以无 root 方式运行，包括一次先迁移、随后无法启动并被回滚的更新。此后它也已在裸机上运行过（2026-11-17）。
+数据库容器，因此数据库升级始终是由您来迈出的一步不跟随 `:stable`，而且无法启动的更新会被回滚。[安全更新](/zh-hans/install/auto-update/)说明了一次更新做什么、回滚无法撤销什么，以及如何在你发话之前暂停更新。这些是真正运行过的单元：在 systemd 下以无 root 方式运行，包括一次先迁移、随后无法启动并被回滚的更新。此后它也已在裸机上运行过（2026-11-17）。
 
 ## 接下来
 
