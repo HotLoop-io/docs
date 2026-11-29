@@ -518,6 +518,4 @@ database restored from a backup taken before Glass screens has it again.
 - **Per-card visibility.** A Glass screen is offered to roles; a card isn't. Two
   audiences with different cards are two Glass screens.
 - **A tile map.** See the `map` card.
-- **Holding a button.** A button writes once when pressed. A momentary control
-  that writes on press and again on release is a different card and isn't built.
 - **Glass screens in the Edge Relay.** It has no UI.

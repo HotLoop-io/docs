@@ -204,8 +204,6 @@ Ein Client kann sich mit einem Zertifikat statt mit einem Passwort anmelden. Sta
 
 Nicht gebaut: eine Zertifizierungsstelle, der man zutraut, für Client-Zertifikate zu bürgen, und eine Namensregel, die sie Benutzern zuordnet. Das Register deckt ein Werk ab, das seine Client-Zertifikate einzeln anhängt; eine CA wäre eine Ergänzung dazu, kein Ersatz.
 
-**RsaEncryptedSecret, das Format, das OPC UA über 64 Byte verlangt.** OPC 10000-4 7.40.4 sagt, dass ein Client ein Passwort über 64 Byte bei einer RSA-Sicherheitsrichtlinie als RsaEncryptedSecret (7.40.2.4) verschlüsselt, nicht im alten Format. Der eigene Client der OPC Foundation macht genau das, und der OPC-UA-Client von HotLoop jetzt auch. Der Server liest beides. Er schaut zuerst auf den Anfang des Tokens: Bei einem RsaEncryptedSecret werden Sicherheitsrichtlinie, Zertifikat, Signaturzeit, Signatur, Padding und die Nonce der Sitzung geprüft, und das Passwort wird nur herausgegeben, wenn alles stimmt; alles andere geht an den alten Decoder, sodass sich ein Client, der das alte Format über 64 Byte sendet, weiterhin anmeldet. Abgedeckt sind alle RSA-Richtlinien, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` und `Aes256_Sha256_RsaPss`, sowie `Basic128Rsa15` und `Basic256`, wenn sie eingeschaltet sind. Bewiesen gegen den Reference Server und den ConsoleReferenceClient der OPC Foundation (UA-.NETStandard 2.0.2) in beide Richtungen, mit einem Benutzer, dessen Passwort 10, 64, 65, 72, 100 und 200 Byte lang ist.
-
 ### Server-Diagnose ist entfernt
 
 Die Diagnoseknoten pro Sitzung der Bibliothek würden jedem angemeldeten Benutzer erlauben, den Benutzernamen und die Client-Adresse jeder anderen Sitzung zu durchsuchen, daher sind sie ausgeschaltet, und das Objekt `Server/ServerDiagnostics` ist aus dem Adressraum entfernt (die Bibliothek schreibt ihre Zähler außerdem ohne Sperre).
@@ -319,6 +317,6 @@ Der Server wird im Modus `--mcp-stdio` nicht gestartet: Dort startet ein Agent d
 
 `opcuaServer.*` in `charts/hotloop/values.yaml`. Das Einschalten fügt einen Service hinzu (`<release>-opcua`, standardmäßig ClusterIP; LoadBalancer oder NodePort ist eine bewusste Wahl für einen Client außerhalb des Clusters), einen PVC für das PKI-Verzeichnis (`opcuaServer.persistence`; geht er verloren, muss jeder Client einem neuen Zertifikat vertrauen), den Container-Port und, damit `networkPolicy.enabled` und `opcuaServer.enabled` zusammen nicht stillschweigend einen lauschenden Server hinterlassen, den niemand erreicht, den Port in der Ingress-Regel der Standard-NetworkPolicy. Eine eigene `networkPolicy.ingress` ersetzt diese Regel, wie beim Broker, und muss den Port dann selbst aufführen. `opcuaServer.tls.existingSecret` liefert ein Secret `kubernetes.io/tls` statt eines erzeugten Zertifikats.
 
-## Was verifiziert ist und was nicht
+## Wogegen es gelaufen ist
 
 HotLoop wurde mit echten Geräten und echten Servern betrieben, und am 2026-11-17 auf echter Hardware.

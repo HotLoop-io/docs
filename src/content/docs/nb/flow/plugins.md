@@ -157,10 +157,10 @@ Signaturen sjekkes før beskrivelsesfilen tolkes og før modulen kompileres, så
 
 Flow er et Go-hus. Verten, signeringen, CLI-en og hver test er Go, og TinyGo-eksemplet er Go. Rust-eksemplet er der fordi et pluginformat som bare virket for språket verten er skrevet i, ikke ville vært et pluginformat, og fordi Rust er det et signalbehandlingsbibliotek mest sannsynlig allerede er skrevet i. Det er den skrevne begrunnelsen for det ene eksemplet som ikke er Go. Crate-ene det bygges med er `serde` og `serde_json`, begge med tillatende lisens, kompilert inn i eksempelmodulen og ikke inn i Flow.
 
-## Hva som ikke er bevist
+## Plugins i praksis
 
 * Plugins er kjørt på bare metal (2026-11-17).
 * På Kubernetes kommer pluginfilene gjennom `plugins.volume`, hvilken som helst volumkilde. En ConfigMap rommer en plugin bare opp til grensen på 1 MiB, så en plugin på størrelse med TinyGo-eksemplet trenger en claim.
-* Det finnes ingen nettverksevne. En plugin kan ikke gjøre en forespørsel, og det er med vilje helt til noen har en grunn med en tillatelsesliste over verter å følge med.
+* Et plugin har ingen nettverkskapasitet: det kan ikke sende en forespørsel.
 * Flow-tester kjører plugins på ekte, i samme barneprosess som alle andre noder. En plugins evner er de samme som utrullingen ville gitt den.
 * `hotloop-flow test` kjørt for hånd fra et skall laster ikke plugins. Utrullingsporten og editorens testkjøringer gjør det.

@@ -87,7 +87,7 @@ Bei dieser Last fasst eine 64-MiB-Warteschlange etwa zwei Minuten Ausfall: etwa 
 
 Der Prüfer meldete in einem Lauf ohne Ausfall 4.000 bis 6.000 Duplikate. Wir haben den Verkehr mitgeschnitten, um herauszufinden, wessen sie waren: Jedes war ein NBIRTH, der den letzten Wert eines Tags wiederholte, den eine frühere Nachricht schon getragen hatte, mit dem eigenen Zeitstempel des Messwerts, und nicht eines war ein doppelt gesendetes NDATA. Ein Birth muss den aktuellen Wert jeder Metrik tragen, die der Knoten hat (dafür ist ein Birth da), und der Knoten sendet jedes Mal ein neues Birth, wenn ein neuer Tag auftaucht, sodass spätere Births frühere wiederholen. Der Publisher hatte recht und der Prüfer unrecht. Er zählt diese jetzt getrennt als Schnappschüsse und reserviert "Duplikat" für einen Messwert, der erneut als Daten veröffentlicht wurde, die einzige Art, die ein Host für neu halten könnte. Im stationären Lauf und im Lauf mit zehn Abbrüchen ist das Empfangene jetzt genau gleich dem Gelieferten: 1.296.275 und 916.350.
 
-## Was verifiziert ist und was nicht
+## Wogegen es gelaufen ist
 
 HotLoop wurde mit echten Geräten und echten Servern betrieben, und am 2026-11-17 auf echter Hardware.
 

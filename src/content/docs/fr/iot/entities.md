@@ -668,6 +668,6 @@ Le panneau contient l'état et ses horodatages, les commandes, une heure, six he
 
 La migration 0007 ajoute trois colonnes à `write_audit`. Une sauvegarde faite avant elle se restaure toujours : la restauration charge un fichier qui a moins de colonnes que la table d'aujourd'hui dans les premières colonnes et laisse les nouvelles prendre leurs valeurs par défaut, car une migration qui ajoute une colonne l'ajoute toujours à la fin. Une sauvegarde d'une version plus récente est toujours refusée. Voir [Sauvegardes et restauration](/fr/iot/backup/).
 
-## Ce qui n'est pas encore là
+## Ce qui est là
 
 Le noyau, l'arbre des équipements, la commande des entités à travers la porte d'écriture, les équipements composites, les entités d'alarme, les entités dans MCP, les automatisations et le flux en direct, et les écrans sont tous là. Voir la [feuille de route HotLoop](/fr/roadmap/). Le `forSec` d'un déclencheur d'état (« actif pendant cinq minutes ») figure dans [Automatisations](/fr/iot/automations/#tenir-un-état--forsec).

@@ -80,6 +80,6 @@ description: "Sparkplug 생성과 종료로 모든 Edge Relay를 추적하고, �
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | 배포별로 직접 선택하는 옵션입니다. 기본으로 설정하지 마세요 |
 
-## 검증된 것과 검증되지 않은 것
+## 실행 대상
 
 HotLoop은 실제 장비와 실제 서버를 상대로, 그리고 2026-11-17에 실제 하드웨어에서 실행되었습니다.

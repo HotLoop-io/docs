@@ -29,3 +29,11 @@ Những gì HotLoop Transmitter cung cấp hôm nay, từng phiên bản.
 * Các trường BOOL, SINT, USINT, INT, UINT, DINT, UDINT, LINT, ULINT, REAL, LREAL, STRING và TIME, và mảng của mọi kiểu trừ STRING, ở cả hai kiểu mã hóa.
 * Đích unicast và multicast, publisher id, writer group id, dataset writer id, khoảng xuất bản, phiên bản nhóm và phiên bản cấu hình, tất cả đặt làm đầu vào của khối.
 * Gửi không chặn, chi phí mỗi lần gọi có giới hạn, bộ đếm số đã gửi, bị từ chối và bị bỏ qua, và một trạng thái lỗi không bao giờ làm ứng dụng bị lỗi.
+
+## Tiếp theo
+
+- **Runtime CODESYS ARM64.** Transmitter sẽ chạy như một ứng dụng trên runtime CODESYS Control for Linux ARM64, tải từ IDE xuống thiết bị arm64.
+- **Thêm runtime và CPU của CODESYS.** Bộ xuất bản sẽ chạy trên nhiều runtime và dòng bộ xử lý CODESYS hơn, bên cạnh runtime Control for Linux SL 4.22.0.0 mà nó chạy hôm nay.
+- **CPU big-endian.** Transmitter sẽ xuất bản giá trị đúng từ bộ xử lý big-endian.
+- **Multicast qua mạng nhà máy.** Bộ xuất bản sẽ gửi tới một nhóm multicast mà bộ nhận trên các máy khác và đoạn mạng khác đọc.
+- **Nút của riêng khách hàng.** Transmitter sẽ chạy trên nút PLC của khách hàng, xuất bản giá trị của nhà máy đó tới HotLoop.

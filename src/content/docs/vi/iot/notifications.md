@@ -485,6 +485,6 @@ Phản hồi báo cáo kết quả của từng kênh thay vì một kết quả
 }
 ```
 
-## Những gì đã và chưa được kiểm chứng
+## Đã chạy với những gì
 
 HotLoop đã được chạy với thiết bị thật và máy chủ thật, và trên bare metal vào 2026-11-17.

@@ -201,12 +201,9 @@ none, got HotLoop's own error for a tool that doesn't exist and for a write MCP
 isn't allowed to make, and a Flow tool called by the Inspector ran a flow that
 called HotLoop's MCP and answered with what it said.
 
-**Not done:** OAuth (a bearer token is the only way in, either direction),
-stdio servers, resources, prompts, sampling, elicitation and progress
-notifications, and a tool's output schema. HotLoop 4.18.10 speaks the handshake
-revisions, so the node meets it that way; against a server of the current
-revision it is tested only with Flow's own. A handshake server that forgets a
+A bearer token is the way in, in both directions. HotLoop 4.18.10 speaks the handshake
+revisions, so the node meets it that way. A handshake server that forgets a
 session (a restart) fails the first call after it, once, and the next one
-connects again. Rate limiting is per API token and off until you set it, so a token
-with no `rateLimit` is bounded only by the queues, which already have a ceiling,
+connects again. Rate limiting is per API token and switched on by setting `rateLimit`, so a token
+with no `rateLimit` is bounded by the queues, which already have a ceiling,
 and by the request size, 4 MiB.

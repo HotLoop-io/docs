@@ -204,8 +204,6 @@ OPC UA는 사용자뿐 아니라 애플리케이션도 인증합니다. 서버�
 
 구현되지 않은 것: 클라이언트 인증서를 보증하도록 신뢰되는 인증 기관, 그리고 이를 사용자에 대응시키는 이름 규칙. 레지스트리는 클라이언트 인증서를 하나씩 연결하는 공장을 다루며, CA는 이를 대체하는 것이 아니라 보태는 기능이 될 것입니다.
 
-**RsaEncryptedSecret, OPC UA가 64바이트 초과에 요구하는 형식.** OPC 10000-4 7.40.4는 클라이언트가 RSA 보안 정책에서 64바이트를 넘는 비밀번호를 이전 형식이 아니라 RsaEncryptedSecret(7.40.2.4)으로 암호화한다고 말합니다. OPC Foundation의 자체 클라이언트가 정확히 그렇게 하며, 이제 HotLoop의 OPC UA 클라이언트도 그렇게 합니다. 서버는 둘 다 읽습니다. 먼저 토큰의 시작을 봅니다. RsaEncryptedSecret은 보안 정책, 인증서, 서명 시각, 서명, 패딩, 세션의 논스를 검사하고 모두 성립할 때만 비밀번호를 내놓으며, 그 밖의 것은 이전 디코더로 가므로 64바이트를 넘는 이전 형식을 보내는 클라이언트도 계속 로그인됩니다. 모든 RSA 정책, 즉 `Basic256Sha256`, `Aes128_Sha256_RsaOaep`, `Aes256_Sha256_RsaPss`와, 켜져 있을 때의 `Basic128Rsa15`, `Basic256`을 다룹니다. OPC Foundation의 Reference Server와 ConsoleReferenceClient(UA-.NETStandard 2.0.2)를 상대로 양방향 검증했으며, 비밀번호가 10, 64, 65, 72, 100, 200바이트인 사용자로 시험했습니다.
-
 ### 서버 진단은 제거되었습니다
 
 라이브러리의 세션별 진단 노드를 쓰면 로그인한 모든 사용자가 다른 모든 세션의 사용자 이름과 클라이언트 주소를 탐색할 수 있어서 꺼 두었고, `Server/ServerDiagnostics` 객체는 주소 공간에서 제거되었습니다(라이브러리가 카운터를 잠금 없이 쓰기도 합니다).
@@ -319,6 +317,6 @@ Ignition Gateway(포트 8088의 웹 UI)에서는 다음과 같이 합니다.
 
 `charts/hotloop/values.yaml`의 `opcuaServer.*`입니다. 이를 켜면 Service(`<release>-opcua`, 기본은 ClusterIP이며 클러스터 밖 클라이언트를 위한 LoadBalancer나 NodePort는 의도적인 선택), PKI 디렉터리용 PVC(`opcuaServer.persistence`, 잃으면 모든 클라이언트가 새 인증서를 신뢰해야 함), 컨테이너 포트가 추가되며, `networkPolicy.enabled`와 `opcuaServer.enabled`를 함께 켰을 때 아무도 닿을 수 없는 서버가 조용히 수신 대기하는 일이 없도록 기본 NetworkPolicy의 ingress 규칙에 이 포트가 들어갑니다. 사용자 지정 `networkPolicy.ingress`는 브로커와 마찬가지로 그 규칙을 대체하므로 이때는 포트를 직접 나열해야 합니다. `opcuaServer.tls.existingSecret`은 생성된 인증서 대신 `kubernetes.io/tls` Secret을 제공합니다.
 
-## 검증된 것과 그렇지 않은 것
+## 실행 대상
 
 HotLoop는 실제 장비와 실제 서버를 대상으로 실행했으며, 2026-11-17에는 실제 장비에서도 실행했습니다.

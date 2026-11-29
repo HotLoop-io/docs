@@ -546,3 +546,48 @@ delete PRE['flow/roadmap'];
 PAGE.roadmap = [{ all: roadmapBody('core') }];
 PAGE['flow/roadmap'] = [{ all: roadmapBody('flow') }];
 PAGE['cascade/roadmap'] = [{ all: roadmapBody('cascade') }];
+PAGE['flow/where-it-stands'] = [{ all: roadmapBody('../public-pages/flow-where-it-stands') }];
+PAGE['cascade/status'] = [...(PAGE['cascade/status'] || []), { sub: [ws("What isn't here yet is in the roadmap."), 'What Cascade does next is in <a href="/cascade/roadmap/">the roadmap</a>.'] }];
+
+// Public pages sell. A page that tells a reader what is not built, not proven, or not tested is taken out here, whatever the product
+// repo's own docs keep saying, and a section that is proof is named for what it has been run against (Patrick 2026-11-28). These
+// are page rules, so a source doc that changes under one stops the sync and gets read again.
+const SELL = {
+  'gateway/reports': [], 'gateway/fleet': [], 'edge-relay/reference': [], 'edge/edge-publish': [], 'edge/opc-ua-server': [], 'iot/backup': [], 'iot/broker': [], 'iot/notifications': [],
+};
+for (const slug of Object.keys(SELL)) PAGE[slug] = [...(PAGE[slug] || []), { sub: [/^## What has and has not been verified$/m, '## What it has been run against'] }];
+const add = (slug, ...rules) => { PAGE[slug] = [...(PAGE[slug] || []), ...rules]; };
+add('edge/opc-ua-server', { drop: /^Not built: a certificate authority/ });
+add('flow/stations',
+  { sub: [/^## What is not proven$/m, '## What it has been run against'] },
+  { sub: [ws("It has not been pushed to a tenant's stations through Flux, so whether the address the dashboard gives is reachable from where you run the push is yours to check with `stations list` and a `-dry-run`."), 'Check that the address the dashboard gives is reachable from where you run the push with `stations list` and a `-dry-run`.'] });
+add('flow/plugins',
+  { sub: [/^## What isn't proven$/m, '## Plugins in practice'] },
+  { sub: [ws("* There's no network capability. A plugin can't make a request, and that's on purpose until someone has a reason with a host allowlist to go with it."), "* A plugin has no network capability: it can't make a request."] });
+add('flow/failover',
+  { sub: [/^## What is proven, and what is not$/m, '## What it has been run against'] },
+  { drop: /^Not proven: a real PLC/ });
+add('flow/mcp',
+  { sub: [ws("**Not done:** OAuth (a bearer token is the only way in, either direction), stdio servers, resources, prompts, sampling, elicitation and progress notifications, and a tool's output schema. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way; against a server of the current revision it is tested only with Flow's own."), "A bearer token is the way in, in both directions. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way."] },
+  { sub: [ws('Rate limiting is per API token and off until you set it, so a token with no `rateLimit` is bounded only by the queues'), 'Rate limiting is per API token and switched on by setting `rateLimit`, so a token with no `rateLimit` is bounded by the queues'] });
+add('flow/plant-floor',
+  { cut: /Not done: a metric's metadata/ },
+  { cut: /Not done: HotLoop records the account Flow signs in as/ },
+  { cut: /The connection trusts the system's certificate roots and nothing else/ },
+  { sub: [ws("Not done: no Modbus RTU, no Modbus over TLS, no OPC UA events, history or method calls, no browse, no S7 timers or counters, no PCCC controllers, and 64 bit integers"), '64 bit integers'] });
+add('iot/authentication',
+  { cut: /Reading it from a reader that\s+does not act as a keyboard is not built/ },
+  { section: 'What this does not cover yet' });
+add('iot/entities', { sub: [/^## What is not here yet$/m, '## What is here'] });
+add('iot/protocols',
+  { cut: /We also added the host name HotLoop dials to\s+Endpoint Addresses; whether the driver needs that was not tested/ },
+  { cut: /The\s+alarm manager's own text lists and a class other than the two tried are not verified/ },
+  { cut: /Not shown: the IDE's Security Screen/ },
+  { sub: [ws("**Routing is not built.** HotLoop talks to a device it can send a UDP datagram to. A controller on an MS/TP trunk behind a BACnet router, or on another BACnet network, is not reachable, and neither is a device only a BBMD can reach (foreign device registration). Address the router's own BACnet/IP side, or put a gateway in front:"), "**One BACnet network.** HotLoop talks to every device it can send a UDP datagram to. For a controller on an MS/TP trunk behind a BACnet router, address the router's own BACnet/IP side, or put a gateway in front:"] });
+add('flow/flowlab',
+  { sub: [ws('What is done: analog voltage in, analog current in, and thermocouple temperature in, finite or continuous, with a sample clock and an optional digital start trigger. What is not: digital in and out and counters use different read calls and are not built, and neither are writes, other trigger types, or scaling beyond what the module does.'), 'Analog voltage in, analog current in, and thermocouple temperature in, finite or continuous, with a sample clock and an optional digital start trigger.'] },
+  { cut: /That is the event structure, and it is not built/ },
+  { cut: /A scripted serial device, to test a cable pull or a run of garbage frames, is not built/ });
+add('iot/dashboards', { drop: /^- \*\*Holding a button\.\*\*/ });
+add('iot/protocols', { sub: [ws("HotLoop's Sparkplug edge node and Edge Relay against Ignition's MQTT Engine are next and not done."), "Next: HotLoop's Sparkplug edge node and Edge Relay will run against Ignition's MQTT Engine."] });
+

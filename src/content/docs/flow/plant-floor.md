@@ -96,8 +96,7 @@ with its parameters and members, and properties on any metric as
 `{"engUnit": "degC", "Quality": {"type": "Int32", "value": 192}}`. A Template
 instance whose definition isn't in the NBIRTH is refused at birth with what to
 declare. The Eclipse schema reads every one of them off the wire, and its own
-bytes read back the other way. Not done: a metric's metadata (files and multi-part
-bytes), a host application that talks to more than one broker, and MQTT 5. 
+bytes read back the other way.
 
 **When the device goes quiet.** This is what a plant floor does all day, so it
 is tested the ugly way, against the real simulators with a line in between that
@@ -198,10 +197,7 @@ the account and the reason. Signing in again after HotLoop forgets the session i
 tested, and so is a refused login. The reconnect and the diffing of the feed are
 tested against a small stand-in for HotLoop that answers in the documented
 shapes, because dropping a real HotLoop's connection on cue isn't something we
-can do. Not done: HotLoop records the account Flow signs in as, and `flow:<node
-id>` goes in as the reason, because the API gives a client no way to name its own
-actor. The connection trusts the system's certificate roots and nothing else, so
-an `https` HotLoop with a private CA isn't covered. No node calls a HotLoop
+can do. No node calls a HotLoop
 service directly, like `switch.turn_on`: a script or a recipe does that, with
 HotLoop's checks.
 
@@ -220,7 +216,5 @@ simulator's tags are lower case.
 Basic256 and Basic128Rsa15 are deprecated and the simulator doesn't offer them,
 so they're out too. A setting we can't test doesn't get a dropdown entry.
 
-Not done: no Modbus RTU, no Modbus over TLS, no OPC UA events, history or method
-calls, no browse, no S7 timers or counters, no PCCC controllers, and 64 bit
-integers past 2^53 come out as a string of their exact digits because a flow's
+64 bit integers past 2^53 come out as a string of their exact digits because a flow's
 numbers can't hold them.

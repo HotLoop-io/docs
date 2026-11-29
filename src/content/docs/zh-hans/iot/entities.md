@@ -668,6 +668,6 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 迁移 0007 向 `write_audit` 添加了三列。在它之前制作的备份仍可恢复：恢复会把列数少于当前数据表的文件加载到前面的列中，并让新列取默认值，因为添加列的迁移总是把它追加在末尾。来自更新版本的备份仍会被拒绝。参见[备份与恢复](/zh-hans/iot/backup/)。
 
-## 目前尚未提供的内容
+## 已有的内容
 
 核心、设备树、通过写入闸门向实体下达指令、复合设备、报警实体、MCP 中的实体、自动化和实时数据流，以及各个画面，现已全部具备。参见 [HotLoop 路线图](/zh-hans/roadmap/)。state 触发器的 `forSec`（“开启五分钟”）在[自动化](/zh-hans/iot/automations/#保持一个状态forsec)中。

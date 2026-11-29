@@ -204,8 +204,6 @@ En klient kan logge inn med et sertifikat i stedet for et passord. Av som standa
 
 Ikke bygget: en sertifiseringsinstans det stoles på for å gå god for klientsertifikater, og en navneregel som kobler dem til brukere. Registeret dekker et anlegg som kobler klientsertifikatene sine til én og én; en CA ville vært et tillegg til det, ikke en erstatning.
 
-**RsaEncryptedSecret, formatet OPC UA ber om over 64 byte.** OPC 10000-4 7.40.4 sier at en klient krypterer et passord på over 64 byte på en RSA-sikkerhetspolicy som en RsaEncryptedSecret (7.40.2.4), ikke i det gamle formatet. OPC Foundations egen klient gjør akkurat det, og det gjør nå også HotLoops OPC UA-klient. Serveren leser begge. Den ser først på starten av tokenet: En RsaEncryptedSecret kontrolleres for sikkerhetspolicy, sertifikat, signeringstidspunkt, signatur, utfylling og øktens nonce, og gir fra seg passordet bare når alt stemmer; alt annet går til den gamle dekoderen, slik at en klient som sender det gamle formatet over 64 byte fortsatt logger inn. Alle RSA-policyer er dekket, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` og `Aes256_Sha256_RsaPss`, og `Basic128Rsa15` og `Basic256` når de er slått på. Det er bevist mot OPC Foundations Reference Server og ConsoleReferenceClient (UA-.NETStandard 2.0.2) i begge retninger, med en bruker hvis passord er på 10, 64, 65, 72, 100 og 200 byte.
-
 ### Serverdiagnostikk er fjernet
 
 Bibliotekets diagnostikknoder per økt ville latt enhver pålogget bruker bla i brukernavn og klientadresse for alle andre økter, så de er slått av, og objektet `Server/ServerDiagnostics` er fjernet fra adresserommet (biblioteket skriver dessuten tellerne sine uten lås).
@@ -319,6 +317,6 @@ Serveren startes ikke i modusen `--mcp-stdio`: der starter en agent denne binær
 
 `opcuaServer.*` i `charts/hotloop/values.yaml`. Å slå den på legger til en Service (`<release>-opcua`, ClusterIP som standard; LoadBalancer eller NodePort er et bevisst valg for en klient utenfor klyngen), en PVC for PKI-mappen (`opcuaServer.persistence`; å miste den betyr at hver klient må stole på et nytt sertifikat), containerporten og, slik at `networkPolicy.enabled` og `opcuaServer.enabled` sammen ikke i det stille etterlater en lyttende server ingenting når fram til, porten i ingress-regelen til standard NetworkPolicy. En egen `networkPolicy.ingress` erstatter den regelen, som for megleren, og må da selv liste porten. `opcuaServer.tls.existingSecret` leverer en Secret av typen `kubernetes.io/tls` i stedet for et generert sertifikat.
 
-## Hva som er verifisert og hva som ikke er det
+## Det det har kjørt mot
 
 HotLoop er kjørt mot ekte utstyr og ekte servere, og på ekte maskinvare 2026-11-17.

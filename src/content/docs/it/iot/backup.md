@@ -161,6 +161,6 @@ Ciò che viene controllato in ingresso è ciò che viene controllato per qualsia
 
 `--restore-from=<dir>` è un'opzione da riga di comando del binario `hotloop`, non una variabile d'ambiente; vedere "Ripristinare un backup" più sopra.
 
-## Che cosa è stato verificato e che cosa no
+## Contro che cosa è stato eseguito
 
 HotLoop è stato eseguito su apparecchiature reali e server reali, e su bare metal il 2026-11-17.

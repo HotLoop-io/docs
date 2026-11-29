@@ -239,5 +239,4 @@ La tabella è `dashboards`, aggiunta nella migrazione 0023 per PostgreSQL, Times
 - **Layout esatti al pixel.** Di proposito, vedi sopra. Se l'HMI di una macchina ha davvero bisogno di un controllo in un punto fisso, quella è una schermata costruita per quella macchina, e non è ciò che è questa.
 - **Visibilità per scheda.** Una schermata Glass viene offerta ai ruoli; una scheda no. Due pubblici con schede diverse sono due schermate Glass.
 - **Una mappa a tessere.** Vedi la scheda `map`.
-- **Tenere premuto un pulsante.** Un pulsante scrive una volta alla pressione. Un controllo momentaneo che scrive alla pressione e di nuovo al rilascio è un'altra scheda e non è costruito.
 - **Schermate Glass nell'Edge Relay.** Non ha interfaccia.

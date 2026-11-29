@@ -485,6 +485,6 @@ Die Antwort meldet das Ergebnis jedes Kanals für sich statt eines einzigen Erfo
 }
 ```
 
-## Was geprüft wurde und was nicht
+## Wogegen es gelaufen ist
 
 HotLoop wurde gegen echte Anlagen und echte Server betrieben, und auf Bare Metal am 2026-11-17.

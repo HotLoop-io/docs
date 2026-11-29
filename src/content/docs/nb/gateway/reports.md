@@ -211,6 +211,6 @@ Rapportdefinisjoner og kjøreposter er brukerdata og del av databasens sikkerhet
 
 Å legge disse to tabellene til sikkerhetskopilisten er den typen endring som er lett å glemme, så sikkerhetskopipakken har nå vern for det. En test lister hver tabell i skjemaet og feiler hvis noen ikke står verken i `backup.Tables` eller i en eksplisitt utelatelsesliste med en begrunnelse. En annen sjekker at `Tables` står i fremmednøkkelrekkefølge, og leser fremmednøklene fra databasen. Rundturstesten sår en rapportdefinisjon og en kjøring og sjekker de gjenopprettede verdiene og sekvensen.
 
-## Hva som er og ikke er verifisert
+## Det det har kjørt mot
 
 HotLoop er kjørt mot ekte utstyr og ekte servere, og på bare metal 2026-11-17.

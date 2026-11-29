@@ -80,6 +80,6 @@ Zwei Ebenen, bewusst nicht eine:
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Opt-in pro Deployment; nie standardmäßig setzen |
 
-## Was geprüft wurde und was nicht
+## Wogegen es gelaufen ist
 
 HotLoop wurde gegen echte Anlagen und echte Server betrieben, und am 2026-11-17 auf echter Hardware.

@@ -227,7 +227,7 @@ Variablennamen und Standardwerte sind identisch mit der `RuntimeConfig` des Gate
 
 Dazu jede Variable `HOTLOOP_EDGE_PUBLISH_*`, die die Seite Edge Publish dokumentiert, mit einem Unterschied: `HOTLOOP_EDGE_PUBLISH_ENABLED` wird ignoriert, und das Weiterleiten ist immer an. Das, was es liest, zu veröffentlichen, ist der ganze Zweck dieser Binärdatei, keine Option wie auf dem Gateway.
 
-## Was verifiziert ist und was nicht
+## Wogegen es gelaufen ist
 
 HotLoop wurde mit echten Geräten und echten Servern betrieben, und am 2026-11-17 auf echter Hardware.
 

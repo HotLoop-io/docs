@@ -87,7 +87,7 @@ Une version précédente a trouvé l'autre moitié de ce pour quoi ce travail é
 
 Le juge signalait de 4 000 à 6 000 doublons dans une exécution sans panne. Nous avons capturé le trafic pour savoir à qui ils étaient : chacun était un NBIRTH répétant la dernière valeur d'un tag qu'un message antérieur avait déjà portée, avec l'horodatage propre de la lecture, et pas un seul n'était un NDATA envoyé deux fois. Un birth doit porter la valeur actuelle de chaque métrique du nœud (c'est à cela que sert un birth), et le nœud refait un birth chaque fois qu'un nouveau tag apparaît, de sorte que les births suivants répètent les précédents. Le publieur avait raison et le juge avait tort. Il les compte désormais à part comme des instantanés et réserve « doublon » à une lecture publiée de nouveau comme donnée, le seul type qu'un hôte pourrait prendre pour une nouvelle. Dans l'exécution stable et dans celle des dix arrêts, le nombre reçu est maintenant exactement égal au nombre fourni : 1 296 275 et 916 350.
 
-## Ce qui a été vérifié ou non
+## Ce contre quoi il a tourné
 
 HotLoop a été exécuté sur du vrai matériel et de vrais serveurs, et sur du matériel réel le 2026-11-17.
 

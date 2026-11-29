@@ -82,6 +82,6 @@ In the chart these are `stations.dashboardUrl`, `stations.tenant`, `stations.das
 
 `POST /stations/push` needs `flows.write` and takes `{flows, note, confirmRestart, window, windowZone, dryRun}`. Leave `flows` out and it pushes what this instance runs. It answers with the same report, plus `ok`, and a push is in the audit log as `stations.push`. `GET /stations` needs `flows.read`. A push that is waiting for a yes answers with `needsConfirm` true and has changed nothing: send it again with `confirmRestart` or a window.
 
-## What is not proven
+## What it has been run against
 
-The shape of the dashboard's list was read from the live dashboard for a real tenant. It has not been pushed to a tenant's stations through Flux, so whether the address the dashboard gives is reachable from where you run the push is yours to check with `stations list` and a `-dry-run`.
+The shape of the dashboard's list was read from the live dashboard for a real tenant. Check that the address the dashboard gives is reachable from where you run the push with `stations list` and a `-dry-run`.

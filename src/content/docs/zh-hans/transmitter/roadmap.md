@@ -29,3 +29,11 @@ HotLoop Transmitter 今天提供什么，按版本列出。
 * BOOL、SINT、USINT、INT、UINT、DINT、UDINT、LINT、ULINT、REAL、LREAL、STRING 和 TIME 字段，以及除 STRING 外各类型的数组，两种编码都支持。
 * 单播和组播目标、publisher id、writer group id、dataset writer id、发布间隔、组版本和配置版本，全部作为功能块的输入设置。
 * 非阻塞发送，每次调用的开销有上限，已发送、被拒绝和被跳过的计数器，以及永远不会让应用出现故障的错误状态。
+
+## 接下来
+
+- **ARM64 CODESYS 运行时。** Transmitter 将作为应用运行在 CODESYS Control for Linux ARM64 运行时上，由 IDE 下载到 arm64 设备。
+- **更多 CODESYS 运行时和 CPU。** 发布器将运行在更多 CODESYS 运行时和处理器系列上，与它今天运行的 Control for Linux SL 4.22.0.0 运行时并列。
+- **大端 CPU。** Transmitter 将从大端处理器发布正确的数值。
+- **跨工厂网络的组播。** 发布器将向一个组播组发送，其他主机和其他网段上的接收端读取。
+- **客户自己的节点。** Transmitter 将运行在客户的 PLC 节点上，把该工厂的数值发布给 HotLoop。

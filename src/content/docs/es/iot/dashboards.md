@@ -239,5 +239,4 @@ La tabla es `dashboards`, añadida en la migración 0023 para PostgreSQL, Timesc
 - **Diseños exactos al píxel.** A propósito, arriba. Si la HMI de una máquina necesita de verdad un control en un lugar fijo, eso es una pantalla construida para esa máquina, y no es lo que es esto.
 - **Visibilidad por tarjeta.** Una pantalla Glass se ofrece a roles; una tarjeta no. Dos audiencias con tarjetas distintas son dos pantallas Glass.
 - **Un mapa de teselas.** Consulte la tarjeta `map`.
-- **Mantener un botón pulsado.** Un botón escribe una vez al pulsarlo. Un control momentáneo que escribe al pulsar y otra vez al soltar es una tarjeta distinta y no está construida.
 - **Pantallas Glass en el Edge Relay.** No tiene interfaz.

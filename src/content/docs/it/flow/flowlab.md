@@ -144,7 +144,7 @@ Una porta che sparisce, come un cavo staccato o un adattatore scollegato, è un 
 
 `y` sono i campioni come array per un canale, o un array di array, uno per canale nell'ordine in cui li hai indicati. `dt` sono i secondi tra i campioni, uno diviso la frequenza, quindi la durata di un blocco in secondi è il numero dei suoi campioni per `dt`: 1.000 campioni a 1.000 campioni al secondo coprono 1,000 s. Il clock del dispositivo stesso data i campioni, come sempre. Flow sposta soltanto i dati. Un rifiuto del server o del driver esce su `err` con il codice e il testo del driver, e un server che non risponde entro `callTimeoutSec` è un timeout. L'attività vive per tutta l'esecuzione e viene cancellata sul server quando finisce, così l'hardware torna libero.
 
-Che cosa è fatto: ingresso analogico di tensione, ingresso analogico di corrente e temperatura da termocoppia, finiti o continui, con un clock di campionamento e un trigger digitale di avvio facoltativo. Che cosa no: ingressi e uscite digitali e contatori usano altre chiamate di lettura e non sono costruiti, come non lo sono le scritture, altri tipi di trigger o la scala oltre ciò che fa il modulo.
+Ingresso di tensione analogica, ingresso di corrente analogica e ingresso di temperatura da termocoppia, finiti o continui, con un clock di campionamento e un trigger di avvio digitale opzionale.
 
 Il nodo è stato eseguito contro un server sostitutivo che parla le stesse chiamate e risponde con una sinusoide, e su hardware reale (2026-11-17).
 
@@ -171,7 +171,7 @@ Uno slider e un knob hanno bisogno di un valore minimo e di uno massimo. Un knob
 
 Ogni pulsante, campo, interruttore e manopola del pannello è grande almeno 44 pixel in entrambe le direzioni, e la pagina non scorre di lato su un telefono da 390 pixel.
 
-Un controllo viene scritto quando cambia, e il diagramma lo legge quando il nodo di controllo viene eseguito; non esiste un controllo che avvii un'esecuzione o faccia scattare un nodo da solo quando cambia. È la struttura a eventi, e non è costruita.
+Un controllo viene scritto quando cambia, e il diagramma lo legge quando il nodo di controllo viene eseguito; non esiste un controllo che avvii un'esecuzione o faccia scattare un nodo da solo quando cambia.
 
 ## Che cosa non è
 
@@ -193,7 +193,7 @@ tests:
         Reading: {min: 12, max: 13}
 ```
 
-Un controllo che il diagramma non ha, un valore che rifiuta, un indicatore che non lo è, un nome condiviso da due elementi e un diagramma che non può essere eseguito sono errori con il loro motivo. Un diagramma con un nodo che uscirebbe dal test (una porta seriale, uno strumento, un dispositivo di acquisizione dati, MQTT in uscita, una scrittura HotLoop, un file di log) viene rifiutato, perché un test di diagramma non ha un sostituto per loro. Un dispositivo seriale simulato, per provare un cavo staccato o una serie di frame spazzatura, non è costruito.
+Un controllo che il diagramma non ha, un valore che rifiuta, un indicatore che non lo è, un nome condiviso da due elementi e un diagramma che non può essere eseguito sono errori con il loro motivo. Un diagramma con un nodo che uscirebbe dal test (una porta seriale, uno strumento, un dispositivo di acquisizione dati, MQTT in uscita, una scrittura HotLoop, un file di log) viene rifiutato, perché un test di diagramma non ha un sostituto per loro.
 
 ## L'elenco errori in CI/CD
 

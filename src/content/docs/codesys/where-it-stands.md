@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-This page is what is published, and how far HotLoop for CODESYS has been run.
+This page is what is published, and what HotLoop for CODESYS has been run against.
 
 ## What is out
 
@@ -15,7 +15,7 @@ This page is what is published, and how far HotLoop for CODESYS has been run.
 - **The provisioner image.** `ghcr.io/hotloop-io/hotloop-provision` at 0.3.3 pulls with no login, for amd64 and for arm64, and the chart runs it.
 - **The App Store listing.** It is in the EmberCORE App Store, and EmberNet installs it onto your tenant.
 
-## How far it has been run
+## What it has been run against
 
 The chart on a k3s node with Store-shaped values, a real CODESYS Control for Linux SL 4.22.0.0 runtime on the same node running a demo program, and a HotLoop Edge image.
 
@@ -26,10 +26,10 @@ The chart on a k3s node with Store-shaped values, a real CODESYS Control for Lin
 - A signed sign-in from the dashboard signed a person in as an operator or an admin, and a wrong app, a wrong tenant, an expired one, a wrong issuer, and a tampered one were each refused.
 - The published chart renders from the live index with Helm.
 
-The connector under it, HotLoop core's CODESYS driver, is verified live against a CODESYS Control for Linux SL 4.22.0.0 runtime, for reads and writes, and on bare metal (2026-11-17). Writes are there in the connector, and this product never turns them on.
+The connector under it, HotLoop core's CODESYS driver, is verified live against a CODESYS Control for Linux SL 4.22.0.0 runtime, for reads and writes, and on bare metal (2026-11-17).
 
 All of it has also been run on bare metal (2026-11-17).
 
-## What a profile can't do yet
+## What a profile makes
 
-A profile makes one screen. It makes one device from `device`, or several of any protocol from `devices`, and there is no way to mark a variable writable from it, on purpose.
+A profile makes one screen. It makes one device from `device`, or several of any protocol from `devices`. What it does next is in [the roadmap](/codesys/roadmap/).

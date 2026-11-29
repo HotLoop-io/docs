@@ -668,6 +668,6 @@ Das Fenster zeigt den Zustand und seine Zeitstempel, die Bedienelemente, eine St
 
 Die Migration 0007 fügt `write_audit` drei Spalten hinzu. Eine Sicherung, die davor erstellt wurde, lässt sich weiterhin wiederherstellen: Die Wiederherstellung lädt eine Datei mit weniger Spalten als die heutige Tabelle in die vorderen Spalten und lässt die neuen ihre Standardwerte nehmen, weil eine Migration, die eine Spalte hinzufügt, sie immer hinten anhängt. Eine Sicherung aus einer neueren Version wird weiterhin abgelehnt. Siehe [Sicherungen und Wiederherstellung](/de/iot/backup/).
 
-## Was noch nicht da ist
+## Was schon da ist
 
 Der Kern, der Anlagenbaum, das Bedienen von Entitäten durch das Schreibtor, zusammengesetzte Anlagen, Alarm-Entitäten, Entitäten in MCP, Automatisierungen und der Live-Feed sowie die Bildschirme sind alle da. Siehe die [HotLoop-Roadmap](/de/roadmap/). Das `forSec` eines Zustands-Triggers ("fünf Minuten lang an") steht in [Automatisierungen](/de/iot/automations/#einen-zustand-halten-forsec).

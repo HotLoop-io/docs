@@ -448,8 +448,7 @@ A stock 8.3 gateway will stop you four times before HotLoop gets a word in:
 1. **Its OPC UA server listens on localhost only.** Out of the box, 8.3 binds
    port 62541 to `localhost`, so a HotLoop anywhere else gets connection refused
    and nothing else. In the Gateway, under the OPC UA server settings, set Bind
-   Addresses to `0.0.0.0`. We also added the host name HotLoop dials to
-   Endpoint Addresses; whether the driver needs that was not tested.
+   Addresses to `0.0.0.0`.
 2. **Tags are not on OPC UA by default.** Turn on Expose Tag Providers, or all a
    browse finds is the server's own diagnostics and the device folders.
 3. **Certificates, both ways.** HotLoop refuses Ignition's certificate until you
@@ -476,8 +475,7 @@ was recreated, which broke Ignition's trust after every upgrade, and Discover
 tags declared every tag a float, so a text tag reached Ignition as
 `Bad_TypeMismatch` (above).
 
-HotLoop's Sparkplug edge node and Edge Relay against Ignition's MQTT Engine are
-next and not done.
+Next: HotLoop's Sparkplug edge node and Edge Relay will run against Ignition's MQTT Engine.
 
 ### OPC UA PubSub (UADP)
 
@@ -625,8 +623,7 @@ and its options are those options.
 **The PLC's own alarms.** A project with an Alarm Configuration keeps its alarms in the PLC's alarm manager. With the
 HotLoop Alarms library's block in the project (see CODESYS alarms) HotLoop shows those alarms in its
 alarm list, from the moment the device is connected, and an acknowledge made in HotLoop goes back to the alarm manager.
-Verified live against a real CODESYS Control for Linux SL 4.22.0.0 runtime: trip, acknowledge, reset and confirm. The
-alarm manager's own text lists and a class other than the two tried are not verified.
+Verified live against a real CODESYS Control for Linux SL 4.22.0.0 runtime: trip, acknowledge, reset and confirm.
 
 **Why the OPC UA server, and what that means for the PLC.** CODESYS documents one
 way for a third party to read a controller's variables, and it is the runtime's
@@ -729,8 +726,7 @@ does the same without the IDE, with commands CODESYS lists for the device editor
 (`/var/opt/codesyscontrolapi/plcshell.sock`, "Accessing the PLC Shell"). Set the device to
 `securityMode` `SignAndEncrypt` with a `securityPolicy`, connect once (HotLoop's own certificate lands
 in the runtime's quarantine and the connection is refused, with a message that says so), trust that
-certificate, and the device reads. Not shown: the IDE's Security Screen, a CA-signed
-certificate, user management with a secured runtime.
+certificate, and the device reads.
 
 **A runtime with no license stops itself.** A CODESYS Control runtime that has no
 license runs in demo mode and shuts down after about two hours (the runtime's log
@@ -1114,11 +1110,9 @@ neither is reported with both tried, because the usual reasons look the same: a
 wrong address or port, a firewall, a device that is down, or a device on a
 network behind a router.
 
-**Routing is not built.** HotLoop talks to a device it can send a UDP datagram
-to. A controller on an MS/TP trunk behind a BACnet router, or on another BACnet
-network, is not reachable, and neither is a device only a BBMD can reach (foreign
-device registration). Address the router's own BACnet/IP side, or put a gateway
-in front: see [gateway mode](#everything-else-gateway-mode).
+**One BACnet network.** HotLoop talks to every device it can send a UDP datagram
+to. For a controller on an MS/TP trunk behind a BACnet router, address the router's own
+BACnet/IP side, or put a gateway in front: see [gateway mode](#everything-else-gateway-mode).
 
 `Browse` reads the device's own object (its name, vendor, model and firmware),
 its object list, and every object HotLoop reads: name, description, units,

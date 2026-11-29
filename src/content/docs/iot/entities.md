@@ -1149,7 +1149,7 @@ the leading columns and lets the new ones take their defaults, because a
 migration that adds a column always appends it. A backup from a newer version
 is still refused. See [Backups and restore](/iot/backup/).
 
-## What is not here yet
+## What is here
 
 The core, the equipment tree, commanding entities through the write gate,
 composite equipment, alarm entities, entities in MCP, automations and the

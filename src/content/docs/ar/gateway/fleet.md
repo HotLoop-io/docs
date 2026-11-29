@@ -80,6 +80,6 @@ description: "تتبّع كل Edge Relay من خلال ولادات Sparkplug و
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | خيار يُفعَّل لكل نشر على حدة؛ لا تضبطه افتراضيًا أبدًا |
 
-## ما تم التحقق منه وما لم يتم
+## ما شُغّل عليه
 
 شُغّل HotLoop مقابل معدات وخوادم حقيقية، وعلى عتاد حقيقي في 2026-11-17.

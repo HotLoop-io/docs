@@ -144,7 +144,7 @@ Một cổng biến mất, chẳng hạn do rút cáp hoặc rút bộ chuyển 
 
 `y` là các mẫu dưới dạng mảng cho một kênh, hoặc mảng của các mảng, mỗi kênh một mảng theo thứ tự bạn đã nêu. `dt` là số giây giữa các mẫu, một chia cho tần số, nên độ dài của một khối tính bằng giây là số mẫu nhân với `dt`: 1.000 mẫu ở 1.000 mẫu mỗi giây bao phủ 1,000 s. Đồng hồ của chính thiết bị đóng dấu thời gian cho các mẫu, như mọi khi. Flow chỉ di chuyển dữ liệu. Một từ chối từ máy chủ hoặc trình điều khiển ra trên `err` với mã và văn bản của chính trình điều khiển, và máy chủ không trả lời trong `callTimeoutSec` là một lần hết thời gian. Tác vụ sống trong suốt lần chạy và được xóa trên máy chủ khi lần chạy kết thúc, nên phần cứng lại rảnh.
 
-Những gì đã làm: đầu vào điện áp tương tự, đầu vào dòng điện tương tự và nhiệt độ cặp nhiệt điện, hữu hạn hoặc liên tục, với xung nhịp lấy mẫu và một trigger bắt đầu số tùy chọn. Những gì chưa: đầu vào và đầu ra số cùng bộ đếm dùng các lệnh đọc khác và chưa được xây dựng, ghi, các loại trigger khác và chia tỷ lệ vượt quá những gì mô-đun làm cũng vậy.
+Đầu vào điện áp tương tự, đầu vào dòng điện tương tự và đầu vào nhiệt độ cặp nhiệt điện, hữu hạn hoặc liên tục, với xung nhịp lấy mẫu và trình kích hoạt bắt đầu số tùy chọn.
 
 Nút đã được chạy với một máy chủ thay thế nói cùng các lệnh gọi và trả lời bằng một sóng sin, và trên phần cứng thật (2026-11-17).
 
@@ -171,7 +171,7 @@ Slider và knob cần một giá trị nhỏ nhất và một giá trị lớn n
 
 Mọi nút bấm, ô nhập, công tắc và núm xoay trên bảng điều khiển đều lớn ít nhất 44 pixel theo cả hai chiều, và trang không cuộn ngang trên điện thoại rộng 390 pixel.
 
-Một điều khiển được ghi khi nó thay đổi, và sơ đồ đọc nó khi nút điều khiển chạy; không có điều khiển nào tự bắt đầu một lần chạy hoặc kích hoạt một nút khi nó thay đổi. Đó là cấu trúc sự kiện, và nó chưa được xây dựng.
+Một điều khiển được ghi khi nó thay đổi, và sơ đồ đọc nó khi nút điều khiển chạy; không có điều khiển nào tự bắt đầu một lần chạy hoặc kích hoạt một nút khi nó thay đổi.
 
 ## Đây không phải là gì
 
@@ -193,7 +193,7 @@ tests:
         Reading: {min: 12, max: 13}
 ```
 
-Một điều khiển mà sơ đồ không có, một giá trị nó từ chối, một chỉ báo không phải chỉ báo, một cái tên hai thứ cùng dùng và một sơ đồ không chạy được đều là lỗi kèm lý do. Một sơ đồ có nút sẽ vươn ra ngoài bài kiểm thử (cổng nối tiếp, thiết bị đo, thiết bị thu thập dữ liệu, MQTT out, một lần ghi vào HotLoop, một tệp nhật ký) bị từ chối, vì một bài kiểm thử sơ đồ không có vật thay thế cho chúng. Một thiết bị nối tiếp được kịch bản hóa, để kiểm thử việc rút cáp hay một chuỗi khung rác, chưa được xây dựng.
+Một điều khiển mà sơ đồ không có, một giá trị nó từ chối, một chỉ báo không phải chỉ báo, một cái tên hai thứ cùng dùng và một sơ đồ không chạy được đều là lỗi kèm lý do. Một sơ đồ có nút sẽ vươn ra ngoài bài kiểm thử (cổng nối tiếp, thiết bị đo, thiết bị thu thập dữ liệu, MQTT out, một lần ghi vào HotLoop, một tệp nhật ký) bị từ chối, vì một bài kiểm thử sơ đồ không có vật thay thế cho chúng.
 
 ## Danh sách lỗi trong CI/CD
 

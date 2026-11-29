@@ -668,6 +668,6 @@ Ngăn bên có trạng thái và các dấu thời gian của nó, các điều 
 
 Migration 0007 thêm ba cột vào `write_audit`. Bản sao lưu được tạo trước nó vẫn khôi phục được: việc khôi phục nạp một tệp có ít cột hơn bảng hiện nay vào các cột đầu và để các cột mới nhận giá trị mặc định, vì một migration thêm cột luôn thêm nó vào cuối. Bản sao lưu từ một phiên bản mới hơn vẫn bị từ chối. Xem [Sao lưu và khôi phục](/vi/iot/backup/).
 
-## Những gì chưa có
+## Những gì đã có
 
 Lõi, cây thiết bị, ra lệnh cho thực thể qua cổng ghi, thiết bị ghép, thực thể báo động, thực thể trong MCP, tự động hóa và luồng trực tiếp, cùng các màn hình, đều đã có ở đây. Xem [Lộ trình HotLoop](/vi/roadmap/). `forSec` của một trigger state ("bật trong năm phút") nằm trong [Tự động hóa](/vi/iot/automations/#giữ-một-trạng-thái-forsec).

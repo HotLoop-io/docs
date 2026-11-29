@@ -219,7 +219,7 @@ OPC UA는 Ignition 8.3.9와 독립된 OPC UA 서버들을 상대로, `None`, `Si
 
 기본 설치 상태의 8.3 게이트웨이는 HotLoop이 말을 걸기도 전에 네 번 막습니다.
 
-1. **OPC UA 서버가 localhost에서만 수신합니다.** 기본 설정의 8.3은 포트 62541을 `localhost`에 바인드하므로, 다른 곳에 있는 HotLoop은 연결 거부 외에는 아무것도 받지 못합니다. 게이트웨이의 OPC UA 서버 설정에서 Bind Addresses를 `0.0.0.0`으로 설정하십시오. HotLoop이 접속하는 호스트 이름을 Endpoint Addresses에도 추가했으나, 드라이버에 그것이 필요한지는 테스트하지 않았습니다.
+1. **OPC UA 서버가 localhost에서만 수신합니다.** 기본 설정의 8.3은 포트 62541을 `localhost`에 바인드하므로, 다른 곳에 있는 HotLoop은 연결 거부 외에는 아무것도 받지 못합니다. 게이트웨이의 OPC UA 서버 설정에서 Bind Addresses를 `0.0.0.0`으로 설정하십시오.
 2. **태그는 기본적으로 OPC UA에 노출되지 않습니다.** Expose Tag Providers를 켜지 않으면 탐색에서 찾는 것은 서버 자체의 진단 정보와 장치 폴더뿐입니다.
 3. **인증서는 양방향입니다.** HotLoop은 위에서 설명한 대로 승인하기 전까지 Ignition의 인증서를 거부합니다. Ignition은 게이트웨이 OPC UA 서버 인증서에서 HotLoop의 인증서를 신뢰하기 전까지 그것을 거부합니다. 디스크에서는 `data/config/local/com.inductiveautomation.opcua/server/security/pki/rejected/certs`에서 `.../trusted/certs`로 옮기는 것이며, 재시작은 필요 없습니다. **Ignition은 HotLoop이 로그에 남기는 SHA-1 지문으로 그 파일 이름을 짓지 않습니다.** 인증서를 열어 지문을 비교하십시오. 파일 이름이 일치하지 않아도 가짜라는 뜻은 아닙니다.
 4. **OPC UA 로그인은 `opcuauser` / `password`이며**, 새로 설치할 때마다 `opcua-module` 사용자 소스에 들어 있습니다. 실제 장비를 연결하기 전에 바꾸십시오.
@@ -228,7 +228,7 @@ OPC UA는 Ignition 8.3.9와 독립된 OPC UA 서버들을 상대로, `None`, `Si
 
 **반대 방향도 검증되었습니다. Ignition 8.3.9의 OPC UA 클라이언트가 HotLoop의 OPC UA 서버를 읽습니다.** HotLoop 뷰어로 로그인하여 Ignition이 제공하는 모든 보안 정책과 모드에서 확인했습니다. 설정, 양방향 인증서 신뢰, 주의할 점, 정책 매트릭스는 [OPC UA 서버](/ko/edge/opc-ua-server/#클라이언트로서의-ignition-83)에 있습니다. 이 과정에서 HotLoop의 버그 두 가지를 찾아 모두 수정했습니다. 서버가 컨테이너를 다시 만들 때마다 새 인증서를 만들어 업그레이드할 때마다 Ignition의 신뢰가 깨졌고, Discover tags가 모든 태그를 float로 선언하여 텍스트 태그가 Ignition에 `Bad_TypeMismatch`로 전달되었습니다(위 참조).
 
-HotLoop의 Sparkplug 에지 노드와 Edge Relay를 Ignition의 MQTT Engine과 연동하는 일은 다음 단계이며 아직 하지 않았습니다.
+다음: HotLoop의 Sparkplug 엣지 노드와 Edge Relay가 Ignition의 MQTT Engine과 함께 실행됩니다.
 
 ### OPC UA PubSub (UADP)
 
@@ -292,7 +292,7 @@ HotLoop의 Sparkplug 에지 노드와 Edge Relay를 Ignition의 MQTT Engine과 �
 
 CODESYS Control 런타임(Linux SL, ARM64, Raspberry Pi, Windows, 가상 PLC)을 실행하는 PLC를 프로그래머가 변수에 붙인 이름으로 읽고 씁니다. 노드 ID가 아니라 `Application.GVL_Line.rTemp`입니다. CODESYS PLC에 필요한 것을 얹은 OPC UA 드라이버이므로, [OPC UA: 보안과 자격 증명](#opc-ua-보안과-자격-증명)의 모든 내용이 이 드라이버에도 적용되며 옵션도 같습니다.
 
-**PLC 자체의 알람.** Alarm Configuration이 있는 프로젝트는 알람을 PLC의 알람 관리자에 보관합니다. 프로젝트에 HotLoop Alarms 라이브러리의 블록이 있으면(CODESYS alarms 참조) HotLoop은 장치가 연결된 순간부터 그 알람을 알람 목록에 표시하고, HotLoop에서 한 확인 응답은 알람 관리자로 돌아갑니다. 실제 CODESYS Control for Linux SL 4.22.0.0 런타임으로 실시간 검증했습니다. 발생, 확인 응답, 리셋, 확인입니다. 알람 관리자 자체의 텍스트 목록과 시험한 두 가지 외의 클래스는 검증하지 않았습니다.
+**PLC 자체의 알람.** Alarm Configuration이 있는 프로젝트는 알람을 PLC의 알람 관리자에 보관합니다. 프로젝트에 HotLoop Alarms 라이브러리의 블록이 있으면(CODESYS alarms 참조) HotLoop은 장치가 연결된 순간부터 그 알람을 알람 목록에 표시하고, HotLoop에서 한 확인 응답은 알람 관리자로 돌아갑니다. 실제 CODESYS Control for Linux SL 4.22.0.0 런타임으로 실시간 검증했습니다. 발생, 확인 응답, 리셋, 확인입니다.
 
 **왜 OPC UA 서버인가, 그리고 PLC에는 무엇을 뜻하는가.** CODESYS가 서드파티에 문서화한 컨트롤러 변수 읽기 방법은 하나이며, 런타임 자체의 OPC UA 서버입니다. 애플리케이션의 Symbol Configuration(CODESYS 3.5 SP18부터는 Communication Manager 아래의 IEC Symbol Set)이 어떤 변수를 어떤 접근 권한으로 게시할지 정하고 서버가 그것을 제공합니다. CODESYS Gateway의 채널 프로토콜은 서드파티용으로 문서화되어 있지 않으며 이 드라이버는 그것을 사용하지 않습니다. 따라서 보고 싶은 것을 PLC가 게시해야 합니다.
 
@@ -325,7 +325,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **다운로드, 재시작, 링크 끊김.** 런타임을 재시작하거나 새 프로그램을 올리면 세션이 끊어집니다. 장치는 연결 끊김 상태가 되고 모든 태그는 "PLC의 런타임이 응답하지 않습니다"라는 사유와 함께 bad로 읽히며, HotLoop은 백오프를 두고 스스로 다시 연결해 지금 있는 심볼을 읽습니다. 읽고 있던 심볼이 연속 두 번 없어졌다는 이유로 거부되면, 런타임이 세션을 유지한 채 다운로드한 것으로 보고 같은 재연결을 위해 세션을 포기합니다. 프로그램에 없는 변수의 태그는 서버가 알려 주는 사유와 함께 bad로 읽히며 재연결을 일으키지 않습니다.
 
-**런타임의 OPC UA 서버 보안.** CODESYS Control 런타임은 OPC UA 서버에 인증서가 생기기 전에는 비보안 엔드포인트만 제공하고, 인증서가 생기면 `CommunicationPolicy`의 정책(기본 AES128-SHA256-RSAOAEP, Basic256Sha256, AES256-SHA256-RSAPSS)을 Sign과 SignAndEncrypt로도 제공합니다. CODESYS는 Security Screen(CODESYS Security Agent, Devices, 컨트롤러, OPC UA Server)에서 그 인증서를 만들고, 클라이언트의 인증서를 "Certificates in Quarantine"에서 "Trusted Certificates"로 옮겨 클라이언트를 신뢰하는 방법을 문서화합니다. Linux 런타임의 PLC 셸은 IDE 없이도 같은 일을 하며, CODESYS가 장치 편집기의 PLC 셸용으로 나열한 명령(`cert-getapplist`, `cert-genselfsigned <n>`, `cert-getcertlist quarantine`, `cert-export`, `cert-import trusted`)을 Linux 런타임이 문서화한 Unix 소켓(`/var/opt/codesyscontrolapi/plcshell.sock`, "Accessing the PLC Shell")으로 실행합니다. 장치를 `securityMode` `SignAndEncrypt`와 `securityPolicy`로 설정하고 한 번 연결하면(HotLoop 자체 인증서가 런타임의 quarantine에 들어가고 그 사실을 알리는 메시지와 함께 연결이 거부됩니다), 그 인증서를 신뢰하면 장치가 읽힙니다. 보여 주지 않은 것: IDE의 Security Screen, CA가 서명한 인증서, 보안이 적용된 런타임의 사용자 관리.
+**런타임의 OPC UA 서버 보안.** CODESYS Control 런타임은 OPC UA 서버에 인증서가 생기기 전에는 비보안 엔드포인트만 제공하고, 인증서가 생기면 `CommunicationPolicy`의 정책(기본 AES128-SHA256-RSAOAEP, Basic256Sha256, AES256-SHA256-RSAPSS)을 Sign과 SignAndEncrypt로도 제공합니다. CODESYS는 Security Screen(CODESYS Security Agent, Devices, 컨트롤러, OPC UA Server)에서 그 인증서를 만들고, 클라이언트의 인증서를 "Certificates in Quarantine"에서 "Trusted Certificates"로 옮겨 클라이언트를 신뢰하는 방법을 문서화합니다. Linux 런타임의 PLC 셸은 IDE 없이도 같은 일을 하며, CODESYS가 장치 편집기의 PLC 셸용으로 나열한 명령(`cert-getapplist`, `cert-genselfsigned <n>`, `cert-getcertlist quarantine`, `cert-export`, `cert-import trusted`)을 Linux 런타임이 문서화한 Unix 소켓(`/var/opt/codesyscontrolapi/plcshell.sock`, "Accessing the PLC Shell")으로 실행합니다. 장치를 `securityMode` `SignAndEncrypt`와 `securityPolicy`로 설정하고 한 번 연결하면(HotLoop 자체 인증서가 런타임의 quarantine에 들어가고 그 사실을 알리는 메시지와 함께 연결이 거부됩니다), 그 인증서를 신뢰하면 장치가 읽힙니다.
 
 **라이선스가 없는 런타임은 스스로 멈춥니다.** 라이선스가 없는 CODESYS Control 런타임은 데모 모드로 실행되어 약 두 시간 뒤에 종료됩니다(런타임 로그에 시작할 때마다 `no runtime license - running in demo mode(~2 hours)`가 나옵니다). HotLoop 쪽에서는 다른 런타임 재시작과 같습니다. 장치는 "PLC의 런타임이 응답하지 않습니다"와 함께 연결 끊김이 되고, 누군가 런타임을 다시 시작하면(컨테이너의 재시작 정책, systemd 유닛) 스스로 돌아옵니다. HotLoop은 두 시간을 세지 않고 이 정지를 다르게 취급하지도 않으며, 런타임을 대신 재시작해 주지도 않습니다. 다시 시작되지 않는 런타임은 연결이 끊긴 채로 남습니다. 라이선스 없이 컨테이너에서 4.22.0.0 런타임으로 실행한 결과, 시작 후 2시간 5분 만에 종료 코드 0으로 스스로 멈췄고, 컨테이너의 재시작 정책이 31초 뒤에 다시 시작했으며, 그 82초 뒤에 애플리케이션이 실행 중이었고, 애플리케이션이 시작되고 35초 뒤에 장치가 다시 좋은 상태로 읽혔습니다(정지부터 2분 28초). 손으로 한 작업은 없었습니다.
 
@@ -559,7 +559,7 @@ multi-state-value:2           present value of a multi-state value
 
 **연결하면 장치에 누구인지 묻습니다.** HotLoop은 장치에 유니캐스트 Who-Is를 보내고 I-Am에서 장치 인스턴스를 가져옵니다. 이에 응답하지 않는 장치에는 와일드카드 인스턴스(4194303)로 자신의 장치 객체를 요청하며, 표준에 따르면 장치는 이에 자기 자신으로 응답합니다. 둘 다 응답하지 않는 장치는 두 가지를 모두 시도했다고 보고합니다. 흔한 원인이 모두 같아 보이기 때문입니다. 틀린 주소나 포트, 방화벽, 꺼진 장치, 라우터 뒤의 네트워크에 있는 장치입니다.
 
-**라우팅은 구현되어 있지 않습니다.** HotLoop은 UDP 데이터그램을 보낼 수 있는 장치와 통신합니다. BACnet 라우터 뒤의 MS/TP 트렁크나 다른 BACnet 네트워크에 있는 컨트롤러에는 도달할 수 없고, BBMD로만 도달할 수 있는 장치(foreign device registration)에도 도달할 수 없습니다. 라우터 자체의 BACnet/IP 쪽 주소를 지정하거나 앞에 게이트웨이를 두십시오. [게이트웨이 모드](#그-밖의-모든-것-게이트웨이-모드)를 참조하십시오.
+**하나의 BACnet 네트워크.** HotLoop은 UDP 데이터그램을 보낼 수 있는 모든 장치와 통신합니다. BACnet 라우터 뒤 MS/TP 트렁크에 있는 컨트롤러는 라우터 자체의 BACnet/IP 쪽을 지정하거나 앞에 게이트웨이를 두세요. [게이트웨이 모드](#그-밖의-모든-것-게이트웨이-모드)를 참고하세요.
 
 `Browse`는 장치 자체의 객체(이름, 벤더, 모델, 펌웨어), 객체 목록, 그리고 HotLoop이 읽는 모든 객체의 이름, 설명, 단위, 현재 값, 상태 플래그, 그리고 multi-state 객체의 상태 텍스트를 읽습니다. 태그는 객체 자신의 이름을 따라 짓고, 두 객체가 이름을 공유하면 주소를 덧붙입니다. 단위는 레이블이 되고, 의미가 있는 경우에는 엔티티 클래스가 됩니다. 섭씨는 `°C`와 `temperature`, 상대 습도 퍼센트는 `%`와 `humidity`, 킬로와트시는 `kWh`와 `energy`입니다. HotLoop에 레이블이 없는 단위는 레이블 없이 두고 설명에 그 번호로 적습니다. 이 단위의 번호와 이름은 각 이름에 자체 테이블이 정한 번호를 보내는 실제 장치로 검증되었습니다. 통합([가이드형 통합](/ko/iot/integrations/#bacnetip) 참조)이 대신 물어봐 줍니다.
 

@@ -29,3 +29,11 @@ HotLoop Transmitter가 오늘 제공하는 것을 버전별로 정리했습니�
 * BOOL, SINT, USINT, INT, UINT, DINT, UDINT, LINT, ULINT, REAL, LREAL, STRING, TIME 필드와 STRING을 뺀 모든 타입의 배열, 두 인코딩 모두.
 * 유니캐스트와 멀티캐스트 대상, publisher id, writer group id, dataset writer id, 발행 주기, 그룹 버전, 구성 버전. 모두 블록의 입력으로 설정합니다.
 * 논블로킹 전송, 호출당 제한된 비용, 전송, 거부, 건너뜀 카운터, 그리고 애플리케이션을 폴트시키지 않는 오류 상태.
+
+## 다음
+
+- **ARM64 CODESYS 런타임.** Transmitter가 CODESYS Control for Linux ARM64 런타임에서 앱으로 실행되며, IDE에서 arm64 장치로 내려받습니다.
+- **더 많은 CODESYS 런타임과 CPU.** 퍼블리셔가 오늘 실행되는 Control for Linux SL 4.22.0.0 런타임 외에 더 많은 CODESYS 런타임과 프로세서 계열에서 실행됩니다.
+- **빅엔디언 CPU.** Transmitter가 빅엔디언 프로세서에서도 올바른 값을 게시합니다.
+- **플랜트 네트워크를 가로지르는 멀티캐스트.** 퍼블리셔가 다른 호스트와 다른 세그먼트의 수신기가 읽는 멀티캐스트 그룹으로 보냅니다.
+- **고객 자체 노드.** Transmitter가 고객의 PLC 노드에서 실행되어 그 플랜트의 값을 HotLoop으로 게시합니다.

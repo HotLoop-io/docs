@@ -227,7 +227,7 @@ Mêmes noms de variables et mêmes valeurs par défaut que la `RuntimeConfig` du
 
 Plus chaque variable `HOTLOOP_EDGE_PUBLISH_*` que documente la page Edge publish, avec une différence : `HOTLOOP_EDGE_PUBLISH_ENABLED` est ignorée et la transmission est toujours active ; publier ce qu'il lit est toute la raison d'être de ce binaire, pas une option comme sur le Gateway.
 
-## Ce qui a été vérifié ou non
+## Ce contre quoi il a tourné
 
 HotLoop a été exécuté sur du vrai matériel et de vrais serveurs, et sur du matériel réel le 2026-11-17.
 

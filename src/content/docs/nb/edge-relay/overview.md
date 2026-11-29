@@ -35,7 +35,7 @@ Ingenting på releet avgjør hvem som kan starte det på nytt eller sende det en
 
 Så lås ned brokeren. ACL-en bør bare la Gateways egne legitimasjoner publisere NCMD og konfigurasjonstopicet. Og sett TLS på brokeren før du sender en enhetsfil med passord i: en sending publiseres retained, og alle som kan abonnere på det topicet kan lese hver legitimasjon i filen.
 
-## Hvor langt det er bevist
+## Det det har kjørt mot
 
 Edge Relay er kjørt fra ende til ende mot en ekte Mosquitto-broker, med en måling som gikk gjennom hele binærfilen og kom frem til en vanlig MQTT-abonnent som en riktig verdsatt Sparkplug B NDATA. Flåtekommandoer og konfigurasjonssending, også en sending retainet før releet i det hele tatt startet, er kjørt mot en ekte broker, og den direkte anvendelsen er kjørt mot ekte Modbus TCP- og OPC UA-enheter: én sending legger til en enhet, fjerner en, endrer en annen og lar en fjerde være, uten NDEATH og uten brutt økt på den som ikke endret seg. En endring anvendt mens brokeren er avkuttet og målinger hoper seg opp tømmer hele køen etterpå.
 

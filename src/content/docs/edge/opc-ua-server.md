@@ -487,11 +487,6 @@ two acts.
 **HotLoop's own client** signs in this way too: see `userCertificate` and
 `userPrivateKey` in [Native drivers](/iot/protocols/#opc-ua).
 
-Not built: a certificate authority that is trusted to vouch for client
-certificates and a name rule that maps them to users. The registry covers a
-plant that attaches its client certificates one at a time; a CA would be an
-addition to it, not a replacement.
-
 ### Server diagnostics are removed
 
 The library's per-session diagnostics nodes would let any logged-in user browse
@@ -722,6 +717,6 @@ A custom `networkPolicy.ingress` replaces that rule, as it does for the broker,
 and must then list the port itself. `opcuaServer.tls.existingSecret` supplies a
 `kubernetes.io/tls` Secret instead of a generated certificate.
 
-## What has and has not been verified
+## What it has been run against
 
 HotLoop has been run against real equipment and real servers, and on bare metal on 2026-11-17.

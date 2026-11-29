@@ -33,7 +33,7 @@ Không có gì trên relay quyết định ai được khởi động lại nó 
 
 Vì vậy hãy khóa broker lại. ACL của nó chỉ nên cho thông tin xác thực của chính Gateway đăng NCMD và topic cấu hình. Và hãy bật TLS trên broker trước khi đẩy một tệp thiết bị có mật khẩu bên trong: một lần đẩy được đăng ở dạng retained, và bất kỳ ai đăng ký được topic đó đều đọc được mọi thông tin xác thực trong tệp.
 
-## Đã được chứng minh đến đâu
+## Đã chạy với những gì
 
 Edge Relay đã được chạy từ đầu đến cuối với một broker Mosquitto thật, với một giá trị đọc đi qua toàn bộ tệp nhị phân và đến một bên đăng ký MQTT thông thường dưới dạng Sparkplug B NDATA có giá trị đúng. Các lệnh đội thiết bị và việc đẩy cấu hình, gồm cả một lần đẩy retained trước khi relay kịp khởi động, đã được chạy với một broker thật, và việc áp dụng trực tiếp đã được chạy với các thiết bị Modbus TCP và OPC UA thật: một lần đẩy thêm một thiết bị, bỏ một thiết bị, đổi một thiết bị khác và để yên thiết bị thứ tư, không có NDEATH và không rớt phiên ở thiết bị không đổi. Một thay đổi được áp dụng khi broker bị cắt và các giá trị đọc dồn lại sẽ xả toàn bộ hàng đợi sau đó.
 

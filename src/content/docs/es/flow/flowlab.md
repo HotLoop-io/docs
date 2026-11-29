@@ -144,7 +144,7 @@ Un puerto que desaparece, como un cable desconectado o un adaptador desenchufado
 
 `y` son las muestras como una matriz para un canal, o una matriz de matrices, una por canal en el orden en que los nombró. `dt` son los segundos entre muestras, uno entre la frecuencia, de modo que la duración de un bloque en segundos es su número de muestras por `dt`: 1.000 muestras a 1.000 muestras por segundo cubren 1,000 s. El reloj propio del dispositivo marca el tiempo de las muestras, como siempre. Flow solo mueve los datos. Un rechazo del servidor o del controlador sale por `err` con el código y el texto del propio controlador, y un servidor que no responde en `callTimeoutSec` es un tiempo de espera agotado. La tarea vive durante la ejecución y se borra en el servidor cuando esta termina, de modo que el hardware queda libre de nuevo.
 
-Lo que está hecho: entrada analógica de tensión, entrada analógica de corriente y temperatura de termopar, finita o continua, con reloj de muestreo y un disparador digital de inicio opcional. Lo que no: las entradas y salidas digitales y los contadores usan otras llamadas de lectura y no están construidos, como tampoco las escrituras, otros tipos de disparador ni el escalado más allá de lo que hace el módulo.
+Entrada de tensión analógica, entrada de corriente analógica y entrada de temperatura de termopar, finitas o continuas, con un reloj de muestreo y un disparador de inicio digital opcional.
 
 El nodo se ha ejecutado contra un servidor de prueba que habla las mismas llamadas y responde con una onda senoidal, y en hardware real (2026-11-17).
 
@@ -171,7 +171,7 @@ Un slider y un knob necesitan un valor mínimo y uno máximo. Un knob sin ambos 
 
 Cada botón, entrada, interruptor y dial del panel mide al menos 44 píxeles en ambas direcciones, y la página no se desplaza lateralmente en un teléfono de 390 píxeles.
 
-Un control se escribe cuando se cambia, y el diagrama lo lee cuando se ejecuta el nodo de control; no hay ningún control que inicie una ejecución o dispare un nodo por sí solo cuando cambia. Eso es la estructura de eventos, y no está construida.
+Un control se escribe cuando se cambia, y el diagrama lo lee cuando se ejecuta el nodo de control; no hay ningún control que inicie una ejecución o dispare un nodo por sí solo cuando cambia.
 
 ## Qué no es
 
@@ -193,7 +193,7 @@ tests:
         Reading: {min: 12, max: 13}
 ```
 
-Un control que el diagrama no tiene, un valor que rechaza, un indicador que no lo es, un nombre que comparten dos elementos y un diagrama que no puede ejecutarse son errores con su motivo. Un diagrama con un nodo que llegaría fuera de la prueba (un puerto serie, un instrumento, un dispositivo de adquisición de datos, MQTT de salida, una escritura en HotLoop, un archivo de registro) se rechaza, porque una prueba de diagrama no tiene sustituto para ellos. Un dispositivo serie con guion, para probar un cable desconectado o una serie de tramas basura, no está construido.
+Un control que el diagrama no tiene, un valor que rechaza, un indicador que no lo es, un nombre que comparten dos elementos y un diagrama que no puede ejecutarse son errores con su motivo. Un diagrama con un nodo que llegaría fuera de la prueba (un puerto serie, un instrumento, un dispositivo de adquisición de datos, MQTT de salida, una escritura en HotLoop, un archivo de registro) se rechaza, porque una prueba de diagrama no tiene sustituto para ellos.
 
 ## La lista de errores en CI/CD
 

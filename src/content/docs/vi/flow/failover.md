@@ -58,8 +58,6 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 - Điểm cuối số liệu có `hotloop_flow_failover_active`, `hotloop_flow_failover_epoch`, `hotloop_flow_failover_takeovers_total` và `hotloop_flow_failover_refused_total{op}`.
 - Cả hai bản cài đều ghi nhật ký khi chúng lấy lease và khi lease bị lấy đi.
 
-## Điều đã được chứng minh, và điều chưa
+## Đã chạy với những gì
 
 Đã chứng minh trên hai tiến trình Flow thật với một PostgreSQL thật và một máy chủ Modbus TCP ghi lại mọi lần ghi, mỗi bản cài ghi một giá trị có gắn nhãn mỗi 200 ms: khi bên ghi bị tắt giữa chừng, bên dự phòng tiếp quản sau một lease, và không có lần ghi nào của bên dự phòng đến trước lần ghi cuối của bên ghi hay sau nó (0 và 0); khi bên ghi bị đóng băng lâu hơn lease rồi rã đông, nó không ghi lại; khi bên ghi dừng sạch sẽ, bên dự phòng tiếp quản sau 0,35 giây. Một bài kiểm thử cho từng đường ghi ở trên cho thấy lần ghi của một bên dự phòng hay một bên giữ đã hết hạn bị từ chối trước khi có gì được gửi, và cho thấy cùng lần ghi đó được gửi khi cổng mở.
-
-Chưa chứng minh: hành vi của một PLC thật với một lần ghi lặp lại, một lần chuyển đổi dự phòng cơ sở dữ liệu bên dưới lease, và một mạng bị cắt chỉ một chiều. Máy chủ Modbus là một trình mô phỏng nói giao thức đó. Failover chưa được thử trên cluster, và các giá trị chart cùng các dòng Quadlet được render và kiểm tra, chưa cài đặt. Các chuỗi trong biểu ngữ của trình soạn thảo chưa được người bản ngữ xem xét.

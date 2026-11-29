@@ -668,6 +668,6 @@ Skuffen har tilstanden og tidsstemplene, kontrollene, en time, seks timer eller 
 
 Migrering 0007 legger til tre kolonner i `write_audit`. En sikkerhetskopi tatt før den kan fortsatt gjenopprettes: gjenopprettingen laster en fil med færre kolonner enn dagens tabell inn i de første kolonnene og lar de nye få standardverdiene sine, fordi en migrering som legger til en kolonne alltid legger den til bakerst. En sikkerhetskopi fra en nyere versjon avvises fortsatt. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/).
 
-## Hva som ikke er her ennå
+## Det som er her
 
 Kjernen, utstyrstreet, styring av entiteter gjennom skriveporten, sammensatt utstyr, alarm-entiteter, entiteter i MCP, automatiseringer og direktestrømmen, og skjermbildene er alle her. Se [HotLoop-veikart](/nb/roadmap/). En tilstandstriggers `forSec` ("på i fem minutter") står i [Automatiseringer](/nb/iot/automations/#å-holde-en-tilstand-forsec).

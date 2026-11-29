@@ -211,6 +211,6 @@ Le definizioni dei report e i record di esecuzione sono dati utente e fanno part
 
 Aggiungere queste due tabelle all'elenco del backup è il tipo di modifica che è facile dimenticare, quindi il pacchetto di backup ora ha delle protezioni. Un test elenca ogni tabella dello schema e fallisce se una non è né in `backup.Tables` né in un elenco di esclusione esplicito con un motivo. Un altro verifica che `Tables` sia in ordine di chiavi esterne, leggendo le chiavi esterne dal database. Il test di andata e ritorno semina una definizione di report e un'esecuzione e verifica i valori ripristinati e la sequenza.
 
-## Cosa è stato verificato e cosa no
+## Contro che cosa è stato eseguito
 
 HotLoop è stato eseguito su apparecchiature e server reali, e su hardware reale il 2026-11-17.

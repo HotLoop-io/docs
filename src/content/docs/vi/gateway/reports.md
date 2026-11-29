@@ -211,6 +211,6 @@ Khối `reports` của chart có `enabled`, `runTimeout`, `maxEmailBytes` và `p
 
 Thêm hai bảng này vào danh sách sao lưu là kiểu thay đổi dễ bị quên, nên gói sao lưu giờ có các rào chắn cho việc đó. Một bài kiểm thử liệt kê mọi bảng trong lược đồ và thất bại nếu có bảng không nằm trong `backup.Tables` cũng không nằm trong một danh sách loại trừ tường minh kèm lý do. Bài khác kiểm tra `Tables` theo thứ tự khóa ngoại, đọc các khóa ngoại từ cơ sở dữ liệu. Bài kiểm thử khứ hồi gieo một định nghĩa báo cáo và một lần chạy rồi kiểm tra các giá trị được khôi phục và chuỗi số.
 
-## Điều đã được kiểm chứng và điều chưa
+## Đã chạy với những gì
 
 HotLoop đã được chạy trên thiết bị thật và máy chủ thật, và trên phần cứng thật vào 2026-11-17.

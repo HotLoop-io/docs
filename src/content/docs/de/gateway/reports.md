@@ -211,6 +211,6 @@ Berichtsdefinitionen und Laufeinträge sind Benutzerdaten und Teil des Datenbank
 
 Diese beiden Tabellen zur Backup-Liste hinzuzufügen ist die Art von Änderung, die man leicht vergisst, deshalb hat das Backup-Paket jetzt Schutzvorrichtungen dafür. Ein Test listet jede Tabelle des Schemas auf und schlägt fehl, wenn eine weder in `backup.Tables` noch in einer expliziten Ausschlussliste mit Begründung steht. Ein weiterer prüft, dass `Tables` in Fremdschlüsselreihenfolge steht, und liest die Fremdschlüssel aus der Datenbank. Der Round-Trip-Test legt eine Berichtsdefinition und einen Lauf an und prüft die wiederhergestellten Werte und die Sequenz.
 
-## Was geprüft wurde und was nicht
+## Wogegen es gelaufen ist
 
 HotLoop wurde gegen echte Anlagen und echte Server ausgeführt, und am 2026-11-17 auf echter Hardware.

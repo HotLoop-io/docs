@@ -227,7 +227,7 @@ error="write /etc/edge-relay/devices.json.tmp: open /etc/edge-relay/devices.json
 
 そして、Edge Publish のページに記載されているすべての `HOTLOOP_EDGE_PUBLISH_*` 変数があり、違いが 1 つあります。`HOTLOOP_EDGE_PUBLISH_ENABLED` は無視され、転送は常にオンです。読み取ったものを発行することがこのバイナリの存在理由であり、Gateway のようにオプトインの機能ではありません。
 
-## 検証済みの内容と、そうでない内容
+## 動かした相手
 
 HotLoop は実際の機器と実際のサーバーに対して実行しており、2026-11-17 には実機でも実行しました。
 

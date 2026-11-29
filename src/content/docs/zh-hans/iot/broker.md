@@ -74,6 +74,6 @@ broker 启用后，明文 TCP 监听器（`HOTLOOP_BROKER_LISTEN_ADDR`，默认 
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | 监听自我宣告的设备；参见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/) |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | 宣告所使用的主题前缀 |
 
-## 哪些已验证，哪些没有
+## 已运行的对象
 
 HotLoop 已经在真实设备和真实服务器上运行过，并于 2026-11-17 在真实硬件上运行过。

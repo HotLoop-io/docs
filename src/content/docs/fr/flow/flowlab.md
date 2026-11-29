@@ -144,7 +144,7 @@ Un port qui disparaît, comme un câble débranché ou un adaptateur retiré, es
 
 `y` est l'ensemble des échantillons sous forme de tableau pour un canal, ou un tableau de tableaux, un par canal dans l'ordre où vous les avez nommés. `dt` est le nombre de secondes entre échantillons, un sur la fréquence, donc la durée d'un bloc en secondes est son nombre d'échantillons fois `dt` : 1 000 échantillons à 1 000 échantillons par seconde couvrent 1,000 s. L'horloge propre de l'appareil date les échantillons, comme toujours. Flow ne fait que déplacer les données. Un refus du serveur ou du pilote ressort sur `err` avec le code et le texte du pilote, et un serveur qui ne répond pas dans `callTimeoutSec` est un dépassement de délai. La tâche vit le temps de l'exécution et est effacée sur le serveur à sa fin, de sorte que le matériel est de nouveau libre.
 
-Ce qui est fait : entrée analogique en tension, entrée analogique en courant et température de thermocouple, finies ou continues, avec une horloge d'échantillonnage et un déclencheur numérique de départ facultatif. Ce qui ne l'est pas : les entrées et sorties numériques et les compteurs utilisent d'autres appels de lecture et ne sont pas construits, pas plus que les écritures, les autres types de déclencheur ou la mise à l'échelle au-delà de ce que fait le module.
+Entrée de tension analogique, entrée de courant analogique et entrée de température de thermocouple, finies ou continues, avec une horloge d'échantillonnage et un déclencheur de démarrage numérique facultatif.
 
 Le nœud a été exécuté contre un serveur de substitution qui parle les mêmes appels et répond par une sinusoïde, et sur du matériel réel (2026-11-17).
 
@@ -171,7 +171,7 @@ Un slider et un knob ont besoin d'une plus petite et d'une plus grande valeur. U
 
 Chaque bouton, saisie, interrupteur et cadran du panneau mesure au moins 44 pixels dans les deux sens, et la page ne défile pas latéralement sur un téléphone de 390 pixels.
 
-Un contrôle est écrit quand on le change, et le diagramme le lit quand le nœud de contrôle s'exécute ; aucun contrôle ne lance une exécution ni ne déclenche un nœud de lui-même quand il change. C'est la structure d'événements, et elle n'est pas construite.
+Un contrôle est écrit quand on le change, et le diagramme le lit quand le nœud de contrôle s'exécute ; aucun contrôle ne lance une exécution ni ne déclenche un nœud de lui-même quand il change.
 
 ## Ce que ce n'est pas
 
@@ -193,7 +193,7 @@ tests:
         Reading: {min: 12, max: 13}
 ```
 
-Un contrôle que le diagramme n'a pas, une valeur qu'il refuse, un indicateur qui n'en est pas un, un nom que deux éléments partagent et un diagramme qui ne peut pas s'exécuter sont des erreurs avec leur raison. Un diagramme avec un nœud qui atteindrait l'extérieur du test (un port série, un instrument, un appareil d'acquisition de données, MQTT en sortie, une écriture HotLoop, un fichier journal) est refusé, parce qu'un test de diagramme n'a pas de substitut pour eux. Un appareil série scripté, pour tester un câble débranché ou une série de trames parasites, n'est pas construit.
+Un contrôle que le diagramme n'a pas, une valeur qu'il refuse, un indicateur qui n'en est pas un, un nom que deux éléments partagent et un diagramme qui ne peut pas s'exécuter sont des erreurs avec leur raison. Un diagramme avec un nœud qui atteindrait l'extérieur du test (un port série, un instrument, un appareil d'acquisition de données, MQTT en sortie, une écriture HotLoop, un fichier journal) est refusé, parce qu'un test de diagramme n'a pas de substitut pour eux.
 
 ## La liste d'erreurs en CI/CD
 

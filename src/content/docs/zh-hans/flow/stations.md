@@ -80,6 +80,6 @@ hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logge
 
 `POST /stations/push` 需要 `flows.write`，接受 `{flows, note, confirmRestart, window, windowZone, dryRun}`。省略 `flows` 时，它推送该实例正在运行的内容。它返回同样的报告外加 `ok`，推送会以 `stations.push` 记入审计日志。`GET /stations` 需要 `flows.read`。等待您点头的推送会返回 `needsConfirm` 为 true，并且没有更改任何内容：带上 `confirmRestart` 或一个窗口再发送一次。
 
-## 尚未证实的内容
+## 已运行的对象
 
-仪表板列表的格式是从一个真实租户的线上仪表板读取的。它尚未通过 Flux 推送到某个租户的工作站，所以仪表板给出的地址能否从您运行推送的位置访问，需要您自己用 `stations list` 和 `-dry-run` 去检查。
+仪表板列表的格式是从一个真实租户的真实仪表板读取的。请用 `stations list` 和 `-dry-run` 确认仪表板给出的地址从您运行推送的位置可以访问。

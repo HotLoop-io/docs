@@ -211,6 +211,6 @@ Las definiciones de informes y los registros de ejecución son datos de usuario 
 
 Añadir estas dos tablas a la lista de copias es el tipo de cambio que es fácil olvidar, así que el paquete de copias de seguridad ahora tiene protecciones para ello. Una prueba lista todas las tablas del esquema y falla si alguna no está ni en `backup.Tables` ni en una lista de exclusión explícita con su motivo. Otra comprueba que `Tables` esté en orden de claves foráneas, leyendo las claves foráneas de la base de datos. La prueba de ida y vuelta siembra una definición de informe y una ejecución y comprueba los valores restaurados y la secuencia.
 
-## Qué se ha verificado y qué no
+## Contra qué se ha ejecutado
 
 HotLoop se ha ejecutado con equipos reales y servidores reales, y en hardware real el 2026-11-17.

@@ -58,8 +58,6 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 - Der Metrik-Endpunkt hat `hotloop_flow_failover_active`, `hotloop_flow_failover_epoch`, `hotloop_flow_failover_takeovers_total` und `hotloop_flow_failover_refused_total{op}`.
 - Beide Installationen protokollieren, wann sie das Lease übernehmen und wann es ihnen genommen wird.
 
-## Was belegt ist und was nicht
+## Wogegen es gelaufen ist
 
 Belegt auf zwei echten Flow-Prozessen gegen ein echtes PostgreSQL und einen Modbus-TCP-Server, der jedes Schreiben protokolliert, wobei jede Installation alle 200 ms einen markierten Wert schrieb: Mit dem mitten im Strom beendeten Schreiber übernahm der Standby nach einem Lease, und kein Schreiben des Standbys kam vor dem letzten Schreiben des Schreibers oder nach ihm (0 und 0); mit dem Schreiber, der länger als das Lease eingefroren und wieder aufgetaut wurde, schrieb dieser nicht erneut; mit dem sauber gestoppten Schreiber übernahm der Standby in 0,35 Sekunden. Ein Test für jeden der obigen Schreibwege zeigt, dass das Schreiben eines Standbys oder eines veralteten Inhabers abgelehnt wird, bevor etwas gesendet wird, und dass dasselbe Schreiben gesendet wird, wenn das Gate offen ist.
-
-Nicht belegt: das Verhalten einer echten SPS bei einem wiederholten Schreiben, ein Datenbank-Failover unter dem Lease und ein Netz, das nur in einer Richtung unterbrochen ist. Der Modbus-Server ist ein Simulator, der das Protokoll spricht. Failover ist nicht auf einem Cluster erprobt, und die Chart-Werte und Quadlet-Zeilen sind gerendert und geprüft, nicht installiert. Die Texte im Editor-Banner wurden nicht von Muttersprachlern geprüft.

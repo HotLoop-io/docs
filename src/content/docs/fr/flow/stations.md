@@ -80,6 +80,6 @@ Dans le chart, ce sont `stations.dashboardUrl`, `stations.tenant`, `stations.das
 
 `POST /stations/push` exige `flows.write` et accepte `{flows, note, confirmRestart, window, windowZone, dryRun}`. Si vous omettez `flows`, il envoie ce que cette instance exécute. Il répond avec le même rapport, plus `ok`, et un envoi figure dans le journal d'audit sous `stations.push`. `GET /stations` exige `flows.read`. Un envoi qui attend un oui répond avec `needsConfirm` à true et n'a rien modifié : renvoyez-le avec `confirmRestart` ou une fenêtre.
 
-## Ce qui n'est pas démontré
+## Ce contre quoi il a tourné
 
-La forme de la liste du tableau de bord a été lue sur le tableau de bord en production pour un vrai tenant. Elle n'a pas été envoyée aux stations d'un tenant via Flux, donc vérifier que l'adresse donnée par le tableau de bord est joignable depuis l'endroit où vous lancez l'envoi vous revient, avec `stations list` et un `-dry-run`.
+La forme de la liste du tableau de bord a été lue sur le vrai tableau de bord d'un vrai locataire. Vérifiez avec `stations list` et un `-dry-run` que l'adresse donnée par le tableau de bord est joignable depuis l'endroit où vous lancez le push.

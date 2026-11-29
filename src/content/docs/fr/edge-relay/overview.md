@@ -35,7 +35,7 @@ Rien sur le relay ne décide qui peut le redémarrer ou lui pousser un fichier d
 
 Verrouillez donc le broker. Son ACL ne doit laisser publier NCMD et le topic de configuration qu'aux identifiants de la Gateway elle-même. Et mettez TLS sur le broker avant de pousser un fichier d'appareils contenant des mots de passe : une poussée est publiée en retenu, et quiconque peut s'abonner à ce topic peut lire tous les identifiants du fichier.
 
-## Jusqu'où il a été éprouvé
+## Ce contre quoi il a tourné
 
 Edge Relay a été exécuté de bout en bout face à un vrai broker Mosquitto, avec une lecture traversant tout le binaire et arrivant à un abonné MQTT ordinaire sous forme d'un NDATA Sparkplug B à la valeur correcte. Les commandes de parc et la poussée de configuration, y compris une poussée retenue avant même le démarrage du relay, ont été exécutées face à un vrai broker, et l'application à chaud a été exécutée face à de vrais appareils Modbus TCP et OPC UA : une poussée ajoute un appareil, en retire un, en modifie un autre et en laisse un quatrième tranquille, sans NDEATH et sans session coupée sur celui qui n'a pas changé. Un changement appliqué pendant que le broker est coupé et que les lectures s'accumulent vide ensuite toute la file.
 

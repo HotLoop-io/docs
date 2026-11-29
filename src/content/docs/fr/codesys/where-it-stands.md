@@ -6,7 +6,7 @@ sidebar:
 editUrl: false
 ---
 
-Cette page décrit ce qui est publié et jusqu'où HotLoop for CODESYS a tourné.
+Cette page recense ce qui est publié et ce contre quoi HotLoop for CODESYS a tourné.
 
 ## Ce qui est sorti
 
@@ -14,7 +14,7 @@ Cette page décrit ce qui est publié et jusqu'où HotLoop for CODESYS a tourné
 - **L'image du provisioner.** `ghcr.io/hotloop-io/hotloop-provision` en 0.3.3 se récupère sans connexion, pour amd64 et pour arm64, et le chart la fait tourner.
 - **La fiche App Store.** Elle est dans l'App Store EmberCORE, et EmberNet l'installe sur votre tenant.
 
-## Jusqu'où il a tourné
+## Ce contre quoi il a tourné
 
 Le chart sur un nœud k3s avec des valeurs au format du Store, un vrai runtime CODESYS Control for Linux SL 4.22.0.0 sur le même nœud exécutant un programme de démonstration, et une image HotLoop Edge.
 
@@ -25,10 +25,10 @@ Le chart sur un nœud k3s avec des valeurs au format du Store, un vrai runtime C
 - Une connexion signée depuis le tableau de bord a connecté une personne comme opérateur ou comme administrateur, et une mauvaise application, un mauvais tenant, une assertion expirée, un mauvais émetteur et une assertion altérée ont chacun été refusés.
 - Le chart publié se rend depuis l'index en ligne avec Helm.
 
-Le connecteur en dessous, le driver CODESYS de HotLoop core, est vérifié en direct contre un runtime CODESYS Control for Linux SL 4.22.0.0, en lecture et en écriture, et sur machine physique sans système d'exploitation (2026-11-17). Les écritures existent dans le connecteur, et ce produit ne les active jamais.
+Le connecteur en dessous, le driver CODESYS de HotLoop core, est vérifié en direct contre un runtime CODESYS Control for Linux SL 4.22.0.0, en lecture et en écriture, et sur machine physique sans système d'exploitation (2026-11-17).
 
 Tout cela a aussi tourné sur machine physique sans système d'exploitation (2026-11-17).
 
-## Ce qu'un profil ne peut pas encore faire
+## Ce que crée un profil
 
-Un profil crée un écran. Il crée un appareil à partir de `device`, ou plusieurs de n'importe quel protocole à partir de `devices`, et il n'y a aucun moyen d'y marquer une variable comme inscriptible, volontairement.
+Un profil crée un écran. Il crée un appareil à partir de `device`, ou plusieurs de n'importe quel protocole à partir de `devices`. Ce qu'il fera ensuite figure dans [la feuille de route](/fr/codesys/roadmap/).

@@ -161,6 +161,6 @@ Det som kontrolleres på vei inn, er det som kontrolleres for enhver gjenopprett
 
 `--restore-from=<dir>` er et kommandolinjeflagg på `hotloop`-binærfilen, ikke en miljøvariabel, se «Gjenopprette en sikkerhetskopi» ovenfor.
 
-## Hva som er og ikke er verifisert
+## Det det har kjørt mot
 
 HotLoop er kjørt mot ekte utstyr og ekte servere, og på bare metal 2026-11-17.

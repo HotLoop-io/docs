@@ -161,6 +161,6 @@ Restore it with HotLoop <its version> or a later release
 
 `--restore-from=<dir>`은 환경 변수가 아니라 `hotloop` 바이너리의 명령줄 플래그입니다. 위의 "백업 복원"을 참고하세요.
 
-## 검증된 것과 검증되지 않은 것
+## 실행 대상
 
 HotLoop은 실제 장비와 실제 서버를 상대로, 그리고 2026-11-17에는 베어메탈에서 실행되었습니다.

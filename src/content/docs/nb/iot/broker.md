@@ -74,6 +74,6 @@ Denne pakken genererer ikke et eget sertifikat, selvsignert eller på annen måt
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | Lytt etter enheter som melder seg selv; se [MQTT-oppdagelse](/nb/iot/mqtt-discovery/) |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | Topicprefikset annonseringene kommer under |
 
-## Hva som er verifisert og hva som ikke er det
+## Det det har kjørt mot
 
 HotLoop er kjørt mot ekte utstyr og ekte servere, og på ekte maskinvare 2026-11-17.

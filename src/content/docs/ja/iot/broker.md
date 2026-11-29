@@ -74,6 +74,6 @@ SMTP チャネルが 1 つの接続内で行う STARTTLS のアップグレー�
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | 自分自身を通知するデバイスを待ち受けます。[MQTT ディスカバリー](/ja/iot/mqtt-discovery/)を参照 |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | 通知が届くトピックのプレフィックス |
 
-## 検証済みの内容と、そうでない内容
+## 動かした相手
 
 HotLoop は実際の機器と実際のサーバーに対して実行しており、2026-11-17 には実機でも実行しました。

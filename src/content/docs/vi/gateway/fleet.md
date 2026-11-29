@@ -80,6 +80,6 @@ Hai lớp, cố ý không phải một:
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Tùy chọn riêng của từng lần triển khai; đừng bao giờ đặt mặc định |
 
-## Điều đã kiểm chứng và điều chưa
+## Đã chạy với những gì
 
 HotLoop đã được chạy với thiết bị thật và máy chủ thật, và trên phần cứng thật vào 2026-11-17.

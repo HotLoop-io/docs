@@ -33,3 +33,11 @@ What HotLoop Transmitter ships today, release by release.
   group version and configuration version, all set as inputs of the block.
 * A non-blocking send, a bounded cost per call, counters for sent, refused and skipped, and an error state that
   never faults the application.
+
+## Next
+
+- **The arm64 CODESYS runtime.** Transmitter will run as an app on a CODESYS Control for Linux ARM64 runtime, downloaded from the IDE to an arm64 device.
+- **More CODESYS runtimes and CPUs.** The publisher will run on more CODESYS runtimes and processor families, beside the Control for Linux SL 4.22.0.0 runtime it runs on today.
+- **Big-endian CPUs.** Transmitter will publish correct values from big-endian processors.
+- **Multicast across a plant network.** The publisher will send to a multicast group that receivers on other hosts and other segments read.
+- **A customer's own node.** Transmitter will run on a customer's PLC node, publishing that plant's values to HotLoop.

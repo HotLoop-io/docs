@@ -161,6 +161,6 @@ Restore it with HotLoop <its version> or a later release
 
 `--restore-from=<dir>` 是 `hotloop` 二进制文件的命令行标志，不是环境变量，参见上面的“恢复备份”。
 
-## 已验证与未验证的内容
+## 已运行的对象
 
 HotLoop 已在真实设备和真实服务器上运行，并于 2026-11-17 在裸机上运行。

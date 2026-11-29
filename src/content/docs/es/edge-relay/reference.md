@@ -227,7 +227,7 @@ Los nombres de variable y los valores por defecto son idénticos a los de la `Ru
 
 Más cada variable `HOTLOOP_EDGE_PUBLISH_*` que documenta la página Edge publish, con una diferencia: `HOTLOOP_EDGE_PUBLISH_ENABLED` se ignora y el reenvío está siempre activo; publicar lo que lee es todo el propósito de este binario, no una función opcional como en el Gateway.
 
-## Qué se ha verificado y qué no
+## Contra qué se ha ejecutado
 
 HotLoop se ha ejecutado con equipos reales y servidores reales, y en hardware real el 2026-11-17.
 

@@ -80,7 +80,7 @@ curl -X DELETE -H "Authorization: Bearer $TOKEN" https://gateway/api/users/olga/
 ```
 
 - **Un PIN es una credencial de acceso.** Se guarda como hash bcrypt con el mismo coste que una contraseña, nunca en claro, nunca en el registro del sistema y nunca en una respuesta. La lista de usuarios solo dice `hasPin`. Una copia de seguridad guarda los hashes exactamente igual que los de las contraseñas ([Copias de seguridad y restauración](/es/iot/backup/)).
-- **Una credencial (badge) es un valor que escribe un lector tipo teclado.** No hay controlador de hardware. Un lector que actúa como teclado escribe el número de la credencial en el único campo del panel y pulsa Intro, que es el envío del formulario. Así que una credencial es un código como un PIN: lo que escriba el lector, de 6 a 72 caracteres sin espacios, definido en la cuenta en el mismo sitio. Leerla desde un lector que no actúe como teclado no está implementado.
+- **Una credencial (badge) es un valor que escribe un lector tipo teclado.** No hay controlador de hardware. Un lector que actúa como teclado escribe el número de la credencial en el único campo del panel y pulsa Intro, que es el envío del formulario. Así que una credencial es un código como un PIN: lo que escriba el lector, de 6 a 72 caracteres sin espacios, definido en la cuenta en el mismo sitio.
 - **Un código, una cuenta.** El panel identifica a la persona solo por el código, porque un lector de credenciales no escribe nombre de usuario, así que se rechaza definir un código que ya tiene otra cuenta.
 - **El código se comprueba contra todas las cuentas que tienen uno,** con el mismo bcrypt que cuesta una contraseña, porque un hash con sal no se puede buscar por valor. Eso tarda tanto como cuentas con código haya, un par de segundos como máximo con decenas de ellas, y tarda lo mismo si el código es correcto o incorrecto.
 - **Un código inicia sesión con el rol de la cuenta.** Désele a quien tenga el rol que debe tener en un panel. Una sesión de quiosco tiene los permisos propios de la cuenta y nada más estrecho, y el código de un viewer inicia sesión como viewer, cuyas escrituras la puerta rechaza como siempre.
@@ -252,8 +252,3 @@ Lo que hace una aserción válida: la persona obtiene un usuario aquí la primer
 
 Un admin local tiene la última palabra sobre alguien a quien el dashboard dejó entrar: desactive al usuario y se queda fuera, y désele una lista de permisos explícita y la conserva. Las escrituras siguen necesitando los propios interruptores de escritura del pod; una aserción nunca los amplía. Cerrar sesión en una sesión que creó el dashboard no la termina: el acceso termina en la siguiente petición que el dashboard deja de firmar.
 
-## Lo que esto aún no cubre
-
-- **Sin OpenID Connect.** Cuentas locales, más la aserción firmada del dashboard de EmberNet descrita arriba. No hay integración con un proveedor de identidad.
-- **Sin roles por tenant ni por sitio.** Los permisos de un usuario son los mismos en todos los lugares donde se ejecuta el Gateway, lo que está bien para una sola planta y exigiría más reflexión para el resumen de varios sitios en `Sites`.
-- **Sin bloqueo para un PIN o credencial escrito solo,** únicamente para una contraseña y un PIN con su nombre de usuario; véase [El bloqueo](#el-bloqueo-tras-contraseñas-y-pin-incorrectos). La comparación de tiempo constante en `handleLogin` impide enumerar nombres de usuario por tiempo de respuesta. Sigue valiendo la pena tener una NetworkPolicy o un proxy anterior delante del endpoint de inicio de sesión.

@@ -485,6 +485,6 @@ Svaret rapporterer hver kanals eget utfall i stedet for én enkelt suksess eller
 }
 ```
 
-## Hva som er og ikke er verifisert
+## Det det har kjørt mot
 
 HotLoop er kjørt mot ekte utstyr og ekte servere, og på bare metal 2026-11-17.

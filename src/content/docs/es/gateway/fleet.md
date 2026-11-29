@@ -80,6 +80,6 @@ Dos capas, deliberadamente no una:
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Opción de cada despliegue; nunca la active por defecto |
 
-## Qué se ha verificado y qué no
+## Contra qué se ha ejecutado
 
 HotLoop se ha ejecutado contra equipos y servidores reales, y en hardware real el 2026-11-17.

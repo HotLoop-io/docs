@@ -6,7 +6,7 @@ sidebar:
 editUrl: false
 ---
 
-Esta página es lo que está publicado, y hasta dónde se ha ejecutado HotLoop for CODESYS.
+Esta página recoge lo que está publicado y contra qué se ha ejecutado HotLoop for CODESYS.
 
 ## Qué hay publicado
 
@@ -14,7 +14,7 @@ Esta página es lo que está publicado, y hasta dónde se ha ejecutado HotLoop f
 - **La imagen del provisioner.** `ghcr.io/hotloop-io/hotloop-provision` en 0.3.3 se descarga sin iniciar sesión, para amd64 y para arm64, y el chart la ejecuta.
 - **La ficha del App Store.** Está en el App Store de EmberCORE, y EmberNet la instala en su tenant.
 
-## Hasta dónde se ha ejecutado
+## Contra qué se ha ejecutado
 
 El chart en un nodo k3s con valores con la forma del Store, un runtime real CODESYS Control for Linux SL 4.22.0.0 en el mismo nodo ejecutando un programa de demostración, y una imagen de HotLoop Edge.
 
@@ -25,10 +25,10 @@ El chart en un nodo k3s con valores con la forma del Store, un runtime real CODE
 - Un inicio de sesión firmado desde el panel inició sesión a una persona como operador o como administrador, y una aplicación equivocada, un tenant equivocado, uno caducado, un emisor equivocado y uno manipulado fueron rechazados cada uno.
 - El chart publicado se renderiza desde el índice en vivo con Helm.
 
-El conector que hay debajo, el driver CODESYS de HotLoop core, está verificado en vivo contra un runtime CODESYS Control for Linux SL 4.22.0.0, para lecturas y escrituras, y en hardware sin sistema operativo (2026-11-17). Las escrituras existen en el conector, y este producto nunca las activa.
+El conector que hay debajo, el driver CODESYS de HotLoop core, está verificado en vivo contra un runtime CODESYS Control for Linux SL 4.22.0.0, para lecturas y escrituras, y en hardware sin sistema operativo (2026-11-17).
 
 Todo ello se ha ejecutado también en hardware sin sistema operativo (2026-11-17).
 
-## Lo que un perfil todavía no puede hacer
+## Lo que crea un perfil
 
-Un perfil crea una pantalla. Crea un dispositivo a partir de `device`, o varios de cualquier protocolo a partir de `devices`, y no hay forma de marcar una variable como escribible desde él, a propósito.
+Un perfil crea una pantalla. Crea un dispositivo desde `device`, o varios de cualquier protocolo desde `devices`. Lo que hará después está en [la hoja de ruta](/es/codesys/roadmap/).

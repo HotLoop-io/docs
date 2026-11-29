@@ -204,8 +204,6 @@ OPC UA 既认证用户，也认证应用。服务器在 `<PKI_DIR>/trusted/` 中
 
 未构建的内容：被信任为客户端证书担保的认证机构，以及把它们映射到用户的名称规则。注册表适用于逐个附加客户端证书的工厂；CA 会是对它的补充，而不是替代。
 
-**RsaEncryptedSecret，OPC UA 对超过 64 字节的密码所要求的格式。** OPC 10000-4 7.40.4 规定，客户端在 RSA 安全策略下，把超过 64 字节的密码加密为 RsaEncryptedSecret（7.40.2.4），而不是旧格式。OPC Foundation 自己的客户端正是这样做的，现在 HotLoop 的 OPC UA 客户端也是这样。服务器两种都读。它先看令牌的开头：对 RsaEncryptedSecret，会检查其安全策略、证书、签名时间、签名、填充和会话的 nonce，只有全部成立才交出密码；其他情况都交给旧解码器，因此以旧格式发送超过 64 字节密码的客户端仍然可以登录。所有 RSA 策略都在覆盖范围内，即 `Basic256Sha256`、`Aes128_Sha256_RsaOaep` 和 `Aes256_Sha256_RsaPss`，以及启用时的 `Basic128Rsa15` 和 `Basic256`。已对照 OPC Foundation 的 Reference Server 和 ConsoleReferenceClient（UA-.NETStandard 2.0.2）在两个方向上验证，所用用户的密码长度分别为 10、64、65、72、100 和 200 字节。
-
 ### 服务器诊断已移除
 
 库的逐会话诊断节点会让任何已登录用户浏览其他所有会话的用户名和客户端地址，所以已将其关闭，`Server/ServerDiagnostics` 对象也已从地址空间中移除（库还在没有加锁的情况下写入其计数器）。
@@ -319,6 +317,6 @@ OPC UA 既认证用户，也认证应用。服务器在 `<PKI_DIR>/trusted/` 中
 
 `charts/hotloop/values.yaml` 中的 `opcuaServer.*`。启用它会增加一个 Service（`<release>-opcua`，默认 ClusterIP；LoadBalancer 或 NodePort 是面向集群外客户端的有意选择）、一个用于 PKI 目录的 PVC（`opcuaServer.persistence`；丢失它意味着每个客户端都必须信任新证书）、容器端口，并且为了让 `networkPolicy.enabled` 和 `opcuaServer.enabled` 同时开启时不会悄悄留下一个无人可达的监听服务器，还会把该端口加入默认 NetworkPolicy 的 ingress 规则。自定义的 `networkPolicy.ingress` 会像对 broker 那样替换该规则，此时必须自己列出该端口。`opcuaServer.tls.existingSecret` 提供一个 `kubernetes.io/tls` Secret，以代替生成的证书。
 
-## 哪些已验证，哪些没有
+## 已运行的对象
 
 HotLoop 已经在真实设备和真实服务器上运行过，并于 2026-11-17 在真实硬件上运行过。
