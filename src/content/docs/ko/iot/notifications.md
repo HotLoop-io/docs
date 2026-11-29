@@ -485,6 +485,6 @@ Helm 차트에서는 `notify.ntfy`, `notify.gotify`, `notify.discordWebhook`, `n
 }
 ```
 
-## 검증된 것과 검증되지 않은 것
+## 실행 대상
 
 HotLoop은 실제 장비와 실제 서버에 대해 실행되었으며, 2026-11-17에는 베어메탈에서 실행되었습니다.

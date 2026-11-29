@@ -161,6 +161,6 @@ Những gì được kiểm tra khi nạp vào là những gì được kiểm t
 
 `--restore-from=<dir>` là cờ dòng lệnh của tệp nhị phân `hotloop`, không phải biến môi trường, xem "Khôi phục một bản sao lưu" ở trên.
 
-## Những gì đã và chưa được kiểm chứng
+## Đã chạy với những gì
 
 HotLoop đã được chạy trên thiết bị thật và máy chủ thật, và trên bare metal vào 2026-11-17.

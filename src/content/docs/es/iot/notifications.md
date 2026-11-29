@@ -485,6 +485,6 @@ La respuesta informa del resultado propio de cada canal en lugar de un único é
 }
 ```
 
-## Qué se ha verificado y qué no
+## Contra qué se ha ejecutado
 
 HotLoop se ha ejecutado contra equipos y servidores reales, y en bare metal el 2026-11-17.

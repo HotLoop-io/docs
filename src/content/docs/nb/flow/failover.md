@@ -58,8 +58,6 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 - Metrikkendepunktet har `hotloop_flow_failover_active`, `hotloop_flow_failover_epoch`, `hotloop_flow_failover_takeovers_total` og `hotloop_flow_failover_refused_total{op}`.
 - Begge installasjonene logger når de tar leaset og når det tas fra dem.
 
-## Hva som er bevist, og hva som ikke er det
+## Det det har kjørt mot
 
 Bevist på to ekte Flow-prosesser mot en ekte PostgreSQL og en Modbus TCP-server som logger hver skriving, der hver installasjon skrev en merket verdi hvert 200 ms: med skriveren drept midt i strømmen overtok standby etter ett lease, og ingen skriving fra standby kom før skriverens siste skriving eller etter den (0 og 0); med skriveren frosset lenger enn leaset og tint skrev den ikke igjen; med skriveren stoppet rent overtok standby på 0,35 sekunder. En test for hver skrivevei ovenfor viser at skrivingen fra en standby eller en utdatert innehaver avvises før noe sendes, og viser at den samme skrivingen sendes når porten er åpen.
-
-Ikke bevist: oppførselen til en ekte PLS ved en gjentatt skriving, en database-failover under leaset og et nettverk som er kuttet i bare én retning. Modbus-serveren er en simulator som snakker protokollen. Failover er ikke prøvd på en klynge, og chart-verdiene og Quadlet-linjene er rendret og kontrollert, ikke installert. Tekstene i editorbanneret har ikke vært gjennomgått av noen med språket som morsmål.

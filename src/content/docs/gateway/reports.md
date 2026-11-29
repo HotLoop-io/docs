@@ -383,6 +383,6 @@ exclusion list with a reason. Another checks that `Tables` is in foreign-key
 order, reading the foreign keys from the database. The round-trip test seeds a
 report definition and a run and checks the restored values and the sequence.
 
-## What has and has not been verified
+## What it has been run against
 
 HotLoop has been run against real equipment and real servers, and on bare metal on 2026-11-17.

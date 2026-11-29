@@ -288,7 +288,7 @@ reading published again as data, which is the only kind a host could mistake
 for a new one. In the steady run and the ten-kill run, received now equals
 handed out exactly: 1,296,275 and 916,350.
 
-## What has and has not been verified
+## What it has been run against
 
 HotLoop has been run against real equipment and real servers, and on bare metal on 2026-11-17.
 

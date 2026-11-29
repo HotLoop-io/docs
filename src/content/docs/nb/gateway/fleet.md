@@ -80,6 +80,6 @@ To lag, med vilje ikke ett:
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Opt-in per utrulling; sett aldri dette som standard |
 
-## Hva som er verifisert og hva som ikke er det
+## Det det har kjørt mot
 
 HotLoop er kjørt mot ekte utstyr og ekte servere, og på fysisk maskinvare 2026-11-17.

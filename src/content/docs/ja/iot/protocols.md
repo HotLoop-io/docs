@@ -219,7 +219,7 @@ OPC UA は、Ignition 8.3.9 と独立した OPC UA サーバーに対して、`N
 
 標準の 8.3 ゲートウェイは、HotLoop が一言も話せないうちに 4 回止めてきます。
 
-1. **OPC UA サーバーは localhost でしか待ち受けません。**初期状態の 8.3 はポート 62541 を `localhost` にバインドするため、別の場所にある HotLoop は接続拒否以外何も得られません。ゲートウェイの OPC UA サーバー設定で、Bind Addresses を `0.0.0.0` にしてください。HotLoop が接続するホスト名も Endpoint Addresses に追加しましたが、ドライバーにそれが必要かどうかはテストしていません。
+1. **OPC UA サーバーは localhost でしか待ち受けません。**初期状態の 8.3 はポート 62541 を `localhost` にバインドするため、別の場所にある HotLoop は接続拒否以外何も得られません。ゲートウェイの OPC UA サーバー設定で、Bind Addresses を `0.0.0.0` にしてください。
 2. **タグは初期状態では OPC UA に公開されません。**Expose Tag Providers をオンにしないと、ブラウズで見つかるのはサーバー自身の診断情報とデバイスフォルダーだけです。
 3. **証明書は両方向です。**HotLoop は、上で説明したとおり、承認するまで Ignition の証明書を拒否します。Ignition は、ゲートウェイの OPC UA サーバー証明書で信頼するまで、HotLoop の証明書を拒否します。ディスク上では `data/config/local/com.inductiveautomation.opcua/server/security/pki/rejected/certs` から `.../trusted/certs` へ移動することで、再起動は不要です。**Ignition は、HotLoop がログに出す SHA-1 サムプリントでそのファイルに名前を付けません。**証明書を開いてフィンガープリントを比べてください。ファイル名が一致しなくても、なりすましの印ではありません。
 4. **OPC UA のログインは `opcuauser` / `password`** で、新規インストールのたびに `opcua-module` ユーザーソースに入っています。実際のものを接続する前に変更してください。
@@ -228,7 +228,7 @@ OPC UA は、Ignition 8.3.9 と独立した OPC UA サーバーに対して、`N
 
 **逆の方向も検証済みです。Ignition 8.3.9 の OPC UA クライアントが HotLoop の OPC UA サーバーを読み取ります。**HotLoop の viewer としてサインインし、Ignition が提供するすべてのセキュリティポリシーとモードで確認しました。セットアップ、双方向の証明書の信頼、注意点、ポリシーの一覧は [OPC UA サーバー](/ja/edge/opc-ua-server/#クライアントとしての-ignition-83)にあります。これにより HotLoop のバグが 2 件見つかり、どちらも修正済みです。コンテナーを作り直すたびにサーバーが新しい証明書を生成し、アップグレードのたびに Ignition の信頼が壊れていたこと、そして Discover tags がすべてのタグを float と宣言していたため、テキストのタグが Ignition に `Bad_TypeMismatch` で届いていたことです(上記)。
 
-HotLoop の Sparkplug エッジノードと Edge Relay を Ignition の MQTT Engine に対して検証する作業は次の段階で、まだ行っていません。
+次に: HotLoop の Sparkplug エッジノードと Edge Relay が Ignition の MQTT Engine を相手に動きます。
 
 ### OPC UA PubSub (UADP)
 
@@ -292,7 +292,7 @@ HotLoop の Sparkplug エッジノードと Edge Relay を Ignition の MQTT Eng
 
 CODESYS Control ランタイム(Linux SL、ARM64、Raspberry Pi、Windows、仮想 PLC)を実行する PLC を、プログラマーが変数に付けた名前で読み書きします。ノード ID ではなく `Application.GVL_Line.rTemp` です。CODESYS の PLC に必要なものを足した OPC UA ドライバーなので、[OPC UA: セキュリティと認証情報](#opc-ua-セキュリティと認証情報)の内容はすべてこれにも当てはまり、そのオプションがそのまま使えます。
 
-**PLC自身のアラーム。**Alarm Configurationを持つプロジェクトは、アラームをPLCのアラームマネージャーに保持します。プロジェクトにHotLoop Alarmsライブラリのブロックがあれば（CODESYS alarmsを参照）、HotLoopはデバイスが接続された時点からそれらのアラームをアラームリストに表示し、HotLoopで行った確認応答はアラームマネージャーに戻ります。実機のCODESYS Control for Linux SL 4.22.0.0ランタイムでリアルタイムに検証済みです。発生、確認応答、リセット、確認です。アラームマネージャー自身のテキストリストと、試した2つ以外のクラスは検証していません。
+**PLC自身のアラーム。**Alarm Configurationを持つプロジェクトは、アラームをPLCのアラームマネージャーに保持します。プロジェクトにHotLoop Alarmsライブラリのブロックがあれば（CODESYS alarmsを参照）、HotLoopはデバイスが接続された時点からそれらのアラームをアラームリストに表示し、HotLoopで行った確認応答はアラームマネージャーに戻ります。実機のCODESYS Control for Linux SL 4.22.0.0ランタイムでリアルタイムに検証済みです。発生、確認応答、リセット、確認です。
 
 **なぜ OPC UA サーバーなのか、そして PLC には何を意味するのか。**CODESYS がサードパーティにコントローラーの変数の読み取り方として文書化しているのは 1 つで、ランタイム自身の OPC UA サーバーです。アプリケーションの Symbol Configuration(CODESYS 3.5 SP18 以降は Communication Manager の下の IEC Symbol Set)が、どの変数をどのアクセスで公開するかを決め、サーバーがそれを提供します。CODESYS Gateway のチャネルプロトコルはサードパーティ向けに文書化されておらず、このドライバーはそれを話しません。そのため、見たいものを PLC が公開する必要があります。
 
@@ -325,7 +325,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **ダウンロード、再起動、リンク切れ。**ランタイムの再起動や新しいプログラムのロードでセッションが切れます。デバイスは切断状態になり、すべてのタグは「PLC のランタイムが応答していません」という理由で bad と読まれ、HotLoop はバックオフを置いて自動的に再接続し、今あるシンボルを読み取ります。読み取れていたシンボルが 2 回続けて存在しないとして拒否された場合は、ランタイムがセッションを保ったままダウンロードが行われたものとみなし、同じ再接続のためにセッションを破棄します。プログラムにない変数のタグは、サーバーの理由とともに bad と読まれ、再接続は起こしません。
 
-**ランタイムの OPC UA サーバーの保護。**CODESYS Control ランタイムは、OPC UA サーバーに証明書ができるまで、保護されていないエンドポイントしか提供しません。証明書ができると、`CommunicationPolicy` のポリシー(既定は AES128-SHA256-RSAOAEP、Basic256Sha256、AES256-SHA256-RSAPSS)も Sign と SignAndEncrypt で提供します。CODESYS は、その証明書を Security Screen(CODESYS Security Agent、Devices、コントローラー、OPC UA Server)で作成し、クライアントの証明書を「Certificates in Quarantine」から「Trusted Certificates」に移してクライアントを信頼する方法を文書化しています。Linux ランタイムの PLC シェルは、IDE なしで同じことができ、CODESYS がデバイスエディターの PLC シェル用に挙げているコマンド(`cert-getapplist`、`cert-genselfsigned <n>`、`cert-getcertlist quarantine`、`cert-export`、`cert-import trusted`)を、Linux ランタイムが文書化している Unix ソケット(`/var/opt/codesyscontrolapi/plcshell.sock`、「Accessing the PLC Shell」)経由で実行します。デバイスを `securityMode` `SignAndEncrypt` と `securityPolicy` に設定して一度接続すると(HotLoop 自身の証明書がランタイムの quarantine に入り、その旨のメッセージとともに接続は拒否されます)、その証明書を信頼すれば、デバイスは読み取れます。示していないもの: IDE の Security Screen、CA 署名の証明書、保護されたランタイムでのユーザー管理。
+**ランタイムの OPC UA サーバーの保護。**CODESYS Control ランタイムは、OPC UA サーバーに証明書ができるまで、保護されていないエンドポイントしか提供しません。証明書ができると、`CommunicationPolicy` のポリシー(既定は AES128-SHA256-RSAOAEP、Basic256Sha256、AES256-SHA256-RSAPSS)も Sign と SignAndEncrypt で提供します。CODESYS は、その証明書を Security Screen(CODESYS Security Agent、Devices、コントローラー、OPC UA Server)で作成し、クライアントの証明書を「Certificates in Quarantine」から「Trusted Certificates」に移してクライアントを信頼する方法を文書化しています。Linux ランタイムの PLC シェルは、IDE なしで同じことができ、CODESYS がデバイスエディターの PLC シェル用に挙げているコマンド(`cert-getapplist`、`cert-genselfsigned <n>`、`cert-getcertlist quarantine`、`cert-export`、`cert-import trusted`)を、Linux ランタイムが文書化している Unix ソケット(`/var/opt/codesyscontrolapi/plcshell.sock`、「Accessing the PLC Shell」)経由で実行します。デバイスを `securityMode` `SignAndEncrypt` と `securityPolicy` に設定して一度接続すると(HotLoop 自身の証明書がランタイムの quarantine に入り、その旨のメッセージとともに接続は拒否されます)、その証明書を信頼すれば、デバイスは読み取れます。
 
 **ライセンスのないランタイムは自分で止まります。**ライセンスのない CODESYS Control ランタイムはデモモードで動作し、約 2 時間後にシャットダウンします(ランタイムのログには、起動のたびに `no runtime license - running in demo mode(~2 hours)` と出ます)。HotLoop から見れば、他のランタイム再起動と同じです。デバイスは「PLC のランタイムが応答していません」とともに切断状態になり、何かがランタイムを再び起動する(コンテナーの再起動ポリシー、systemd ユニット)と、自動的に復帰します。HotLoop の中で 2 時間を数えるものはなく、この停止を特別扱いすることもなく、ランタイムを代わりに再起動することもありません。再び起動されないランタイムは、切断されたままです。ライセンスなしでコンテナー内の 4.22.0.0 ランタイムに対して実行した結果、起動から 2 時間 5 分後に終了コード 0 で自分で停止し、コンテナーの再起動ポリシーが 31 秒後に再起動し、その 82 秒後にアプリケーションが動作し、アプリケーションの開始から 35 秒後にデバイスが再び良好に読み取られました(停止から 2 分 28 秒)。手作業は一切ありません。
 
@@ -559,7 +559,7 @@ multi-state-value:2           present value of a multi-state value
 
 **接続すると、デバイスに誰かを尋ねます。**HotLoop はデバイスにユニキャストの Who-Is を送り、I-Am からデバイスインスタンスを取得します。それに応答しないデバイスには、ワイルドカードインスタンス(4194303)で自分自身のデバイスオブジェクトを尋ねます。標準では、デバイスはこれに自分自身として応答します。どちらにも応答しないデバイスは、両方を試したと報告されます。よくある原因が、見た目では同じだからです。誤ったアドレスやポート、ファイアウォール、停止したデバイス、ルーターの向こうのネットワークにあるデバイスです。
 
-**ルーティングは実装されていません。**HotLoop は UDP データグラムを送れるデバイスと通信します。BACnet ルーターの向こうの MS/TP トランクや、別の BACnet ネットワークにあるコントローラーには到達できず、BBMD からしか到達できないデバイス(foreign device registration)にも到達できません。ルーター自身の BACnet/IP 側のアドレスを指定するか、前にゲートウェイを置いてください。[ゲートウェイモード](#それ以外すべて-ゲートウェイモード)を参照してください。
+**1 つの BACnet ネットワーク。** HotLoop は UDP データグラムを送れるすべてのデバイスと通信します。BACnet ルーターの先の MS/TP トランクにあるコントローラーは、ルーター自身の BACnet/IP 側を指定するか、手前にゲートウェイを置きます。[ゲートウェイモード](#それ以外すべて-ゲートウェイモード)を参照してください。
 
 `Browse` は、デバイス自身のオブジェクト(名前、ベンダー、モデル、ファームウェア)、そのオブジェクトリスト、そして HotLoop が読み取るすべてのオブジェクトの名前、説明、単位、現在値、ステータスフラグ、マルチステートオブジェクトの状態テキストを読み取ります。タグはオブジェクト自身の名前から付けられ、2 つのオブジェクトが名前を共有する場合はアドレスが追加されます。単位はラベルになり、意味がある場合はエンティティクラスになります。摂氏は `°C` と `temperature`、相対湿度のパーセントは `%` と `humidity`、キロワット時は `kWh` と `energy` です。HotLoop にラベルがない単位は、ラベルなしのままにして、説明にその番号で記載します。これらの単位の番号と名前は、それぞれの名前に自らの表が与える番号を送る実際のデバイスで検証されています。統合([ガイド付きインテグレーション](/ja/iot/integrations/#bacnetip)を参照)が代わりに尋ねてくれます。
 

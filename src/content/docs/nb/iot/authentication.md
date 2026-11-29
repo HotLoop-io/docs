@@ -80,7 +80,7 @@ curl -X DELETE -H "Authorization: Bearer $TOKEN" https://gateway/api/users/olga/
 ```
 
 - **En PIN er en legitimasjon.** Den lagres som en bcrypt-hash med samme kostnad som et passord, aldri i klartekst, aldri i systemloggen og aldri i et svar. Brukerlisten sier bare `hasPin`. En sikkerhetskopi inneholder hashene akkurat som de for passord ([Sikkerhetskopier og gjenoppretting](/nb/iot/backup/)).
-- **Et adgangskort er en verdi som en tastaturleser skriver.** Det finnes ingen maskinvaredriver. En leser som oppfører seg som et tastatur skriver kortets nummer i panelets ene felt og trykker Enter, som er innsendingen av skjemaet. Så et adgangskort er en kode som en PIN: det leseren skriver, 6 til 72 tegn uten mellomrom, satt på kontoen på samme sted. Å lese det fra en leser som ikke oppfører seg som et tastatur er ikke bygget.
+- **Et adgangskort er en verdi som en tastaturleser skriver.** Det finnes ingen maskinvaredriver. En leser som oppfører seg som et tastatur skriver kortets nummer i panelets ene felt og trykker Enter, som er innsendingen av skjemaet. Så et adgangskort er en kode som en PIN: det leseren skriver, 6 til 72 tegn uten mellomrom, satt på kontoen på samme sted.
 - **Én kode, én konto.** Panelet finner personen ut fra koden alene, siden en kortleser ikke skriver brukernavn, så å sette en kode som en annen konto har, blir avvist.
 - **Koden sjekkes mot hver konto som har en,** med den samme bcrypt som et passord koster, fordi en saltet hash ikke kan slås opp etter verdi. Det tar like lang tid som det er kontoer med koder, et par sekunder i verste fall med titalls, og det tar like lang tid enten koden er riktig eller feil.
 - **En kode logger inn med kontoens rolle.** Gi den til noen hvis rolle er den de skal ha ved et panel. En kioskøkt har kontoens egne tillatelser og ingenting snevrere, og en viewers kode logger inn en viewer, hvis skrivinger porten avviser som alltid.
@@ -252,8 +252,3 @@ Hva en god påstand gjør: personen får en bruker her første gang dashbordet g
 
 En lokal admin har det siste ordet om noen dashbordet slapp inn: deaktiver brukeren og de blir ute, og gi dem en eksplisitt tillatelsesliste og de beholder den. Skrivinger trenger fortsatt podens egne skrivebrytere; en påstand utvider dem aldri. Å logge ut av en økt dashbordet laget avslutter den ikke: tilgangen slutter ved neste forespørsel dashbordet slutter å signere.
 
-## Hva dette ikke dekker ennå
-
-- **Ingen OpenID Connect.** Lokale kontoer, pluss EmberNet-dashbordets signerte påstand beskrevet ovenfor. En integrasjon med en identitetsleverandør er ikke bygget.
-- **Ingen roller per tenant eller per sted.** En brukers tillatelser er de samme overalt der Gatewayen kjører, noe som er greit for ett anlegg og ville trengt mer omtanke for flerstedsoppsummeringen i `Sites`.
-- **Ingen låsing for en PIN eller et adgangskort skrevet alene,** bare for et passord og en PIN med brukernavnet sitt; se [Låsingen](#låsing-etter-feil-passord-og-pin). Sammenligningen i konstant tid i `handleLogin` hindrer at brukernavn kan telles opp ut fra svartid. En NetworkPolicy eller en proxy oppstrøms er fortsatt verdt å ha foran innloggingsendepunktet.

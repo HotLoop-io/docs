@@ -157,10 +157,10 @@ Chữ ký được kiểm tra trước khi bộ mô tả được phân tích v�
 
 Flow là một ngôi nhà Go. Máy chủ, việc ký, CLI và mọi bài kiểm thử đều là Go, và ví dụ TinyGo cũng là Go. Ví dụ Rust có mặt vì một định dạng plugin chỉ hoạt động với ngôn ngữ mà máy chủ được viết bằng thì không phải là định dạng plugin, và vì Rust là ngôn ngữ mà một thư viện xử lý tín hiệu nhiều khả năng đã được viết sẵn. Đó là lý do bằng văn bản cho ví dụ duy nhất không phải Go. Các crate nó build cùng là `serde` và `serde_json`, đều có giấy phép dễ dãi, được biên dịch vào mô-đun ví dụ chứ không vào Flow.
 
-## Những gì chưa được chứng minh
+## Plugin trong thực tế
 
 * Plugin đã được chạy trên phần cứng thật (2026-11-17).
 * Trên Kubernetes, các tệp của plugin đến qua `plugins.volume`, bất kỳ nguồn volume nào. ConfigMap chỉ chứa được một plugin tới giới hạn 1 MiB của nó, nên một plugin cỡ ví dụ TinyGo cần một claim.
-* Không có capability mạng. Plugin không thể gửi yêu cầu, và đó là chủ ý cho đến khi ai đó có lý do kèm theo danh sách máy chủ được phép.
+* Plugin không có khả năng mạng: nó không thể gửi yêu cầu.
 * Các bài kiểm thử Flow chạy plugin thật, trong cùng tiến trình con với mọi nút khác. Các capability của plugin giống như những gì việc triển khai sẽ cấp cho nó.
 * `hotloop-flow test` chạy bằng tay từ shell không nạp plugin. Cổng triển khai và các lần chạy kiểm thử của trình chỉnh sửa thì có.

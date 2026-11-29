@@ -161,6 +161,6 @@ Ce qui est vérifié à l'entrée est ce qui est vérifié pour toute restaurati
 
 `--restore-from=<dir>` est une option de ligne de commande du binaire `hotloop`, pas une variable d'environnement ; voir « Restaurer une sauvegarde » ci-dessus.
 
-## Ce qui a été vérifié et ce qui ne l'a pas été
+## Ce contre quoi il a tourné
 
 HotLoop a été exécuté sur de vrais équipements et de vrais serveurs, et sur du bare metal le 2026-11-17.

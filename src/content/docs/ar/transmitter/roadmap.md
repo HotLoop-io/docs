@@ -29,3 +29,11 @@ description: "ما يقدمه HotLoop Transmitter اليوم، إصدارًا ب
 * حقول BOOL وSINT وUSINT وINT وUINT وDINT وUDINT وLINT وULINT وREAL وLREAL وSTRING وTIME، ومصفوفات كل ما سبق عدا STRING، في الترميزين معًا.
 * وجهات unicast وmulticast، وpublisher id وwriter group id وdataset writer id، وفاصل النشر، وإصدار المجموعة وإصدار الإعداد، وكلها تُضبط كمداخل للكتلة.
 * إرسال غير حاجب، وتكلفة محدودة لكل استدعاء، وعدّادات للمرسَل والمرفوض والمتخطّى، وحالة خطأ لا تتسبب أبدًا في عطل التطبيق.
+
+## التالي
+
+- **بيئة تشغيل CODESYS على ARM64.** سيعمل Transmitter كتطبيق على بيئة تشغيل CODESYS Control for Linux ARM64، يُنزَّل من IDE إلى جهاز arm64.
+- **المزيد من بيئات تشغيل CODESYS والمعالجات.** سيعمل الناشر على المزيد من بيئات تشغيل CODESYS وعائلات المعالجات، إلى جانب بيئة Control for Linux SL 4.22.0.0 التي يعمل عليها اليوم.
+- **معالجات big-endian.** سينشر Transmitter قيمًا صحيحة من معالجات big-endian.
+- **Multicast عبر شبكة المصنع.** سيرسل الناشر إلى مجموعة multicast يقرؤها مستقبِلون على مضيفين وقطاعات أخرى.
+- **عقدة العميل نفسه.** سيعمل Transmitter على عقدة PLC لدى عميل وينشر قيم ذلك المصنع إلى HotLoop.

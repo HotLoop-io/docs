@@ -485,6 +485,6 @@ La risposta riporta l'esito di ciascun canale invece di un unico successo o fall
 }
 ```
 
-## Che cosa è stato verificato e che cosa no
+## Contro che cosa è stato eseguito
 
 HotLoop è stato eseguito contro apparecchiature e server reali, e su bare metal il 2026-11-17.

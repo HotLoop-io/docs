@@ -495,7 +495,7 @@ with one difference: `HOTLOOP_EDGE_PUBLISH_ENABLED` is ignored and forwarding is
 always on, publishing what it reads is this binary's entire purpose, not an
 opt-in feature the way it is on the Gateway.
 
-## What has and has not been verified
+## What it has been run against
 
 HotLoop has been run against real equipment and real servers, and on bare metal on 2026-11-17.
 

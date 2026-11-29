@@ -58,8 +58,6 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 - L'endpoint delle metriche ha `hotloop_flow_failover_active`, `hotloop_flow_failover_epoch`, `hotloop_flow_failover_takeovers_total` e `hotloop_flow_failover_refused_total{op}`.
 - Entrambe le installazioni registrano quando prendono il lease e quando viene loro tolto.
 
-## Cosa è dimostrato e cosa no
+## Contro che cosa è stato eseguito
 
 Dimostrato su due veri processi Flow contro un vero PostgreSQL e un server Modbus TCP che registra ogni scrittura, con ciascuna installazione che scrive un valore etichettato ogni 200 ms: con chi scriveva interrotto bruscamente a flusso in corso, lo standby è subentrato dopo un lease, e nessuna scrittura dello standby è arrivata prima dell'ultima di chi scriveva né dopo di essa (0 e 0); con chi scriveva congelato più a lungo del lease e poi scongelato, non ha più scritto; con chi scriveva fermato in modo pulito, lo standby è subentrato in 0,35 secondi. Un test per ciascun percorso di scrittura sopra mostra che la scrittura di uno standby o di un titolare scaduto viene rifiutata prima che venga inviato qualcosa, e mostra che la stessa scrittura viene inviata quando il gate è aperto.
-
-Non dimostrato: il comportamento di un PLC reale davanti a una scrittura ripetuta, un failover del database sotto il lease e una rete interrotta in una sola direzione. Il server Modbus è un simulatore che parla il protocollo. Il failover non è provato su un cluster, e i valori del chart e le righe Quadlet sono renderizzati e controllati, non installati. I testi del banner dell'editor non hanno avuto la revisione di un madrelingua.

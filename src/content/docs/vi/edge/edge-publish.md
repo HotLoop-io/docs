@@ -87,7 +87,7 @@ Một bản dựng trước đó đã tìm ra nửa còn lại của mục đíc
 
 Bộ phân xử từng báo 4.000 đến 6.000 bản trùng trong một lần chạy không có sự cố. Chúng tôi bắt lưu lượng để tìm xem của ai: mỗi cái đều là một NBIRTH lặp lại giá trị cuối của một tag mà một thông điệp trước đã mang, với dấu thời gian của chính giá trị đọc đó, và không có cái nào là một NDATA gửi hai lần. Một birth phải mang giá trị hiện tại của mọi metric mà nút có (đó là mục đích của birth), và nút birth lại mỗi khi một tag mới xuất hiện, nên các birth sau lặp lại các birth trước. Bộ xuất bản đúng và bộ phân xử sai. Giờ nó đếm riêng những cái đó là ảnh chụp và dành "trùng" cho một giá trị đọc được xuất bản lại dưới dạng dữ liệu, loại duy nhất mà host có thể nhầm là mới. Trong lần chạy ổn định và lần chạy mười cú kill, số nhận được giờ bằng đúng số đã đưa ra: 1.296.275 và 916.350.
 
-## Những gì đã được xác minh và chưa được xác minh
+## Đã chạy với những gì
 
 HotLoop đã được chạy với thiết bị thật và máy chủ thật, và trên phần cứng thật vào 2026-11-17.
 

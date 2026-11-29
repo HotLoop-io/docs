@@ -74,6 +74,6 @@ Dieses Paket erzeugt kein eigenes Zertifikat, weder selbstsigniert noch anderwei
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | Lauscht auf Geräte, die sich ankündigen; siehe [MQTT-Erkennung](/de/iot/mqtt-discovery/) |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | Das Topic-Präfix, unter dem die Ankündigungen eintreffen |
 
-## Was verifiziert ist und was nicht
+## Wogegen es gelaufen ist
 
 HotLoop wurde mit echten Geräten und echten Servern betrieben, und am 2026-11-17 auf echter Hardware.

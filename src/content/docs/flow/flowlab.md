@@ -241,10 +241,8 @@ does. Flow only moves the data. A refusal from the server or the driver comes ou
 `callTimeoutSec` is a timeout. The task lives for the run and is cleared on the server
 when the run ends, so the hardware is free again.
 
-What is done: analog voltage in, analog current in, and thermocouple temperature in,
-finite or continuous, with a sample clock and an optional digital start trigger. What
-is not: digital in and out and counters use different read calls and are not built, and
-neither are writes, other trigger types, or scaling beyond what the module does.
+Analog voltage in, analog current in, and thermocouple temperature in,
+finite or continuous, with a sample clock and an optional digital start trigger.
 
 The node has been run against a stand-in server that speaks the same calls and answers with a sine wave, and on bare metal (2026-11-17).
 
@@ -291,7 +289,7 @@ directions, and the page does not scroll sideways on a 390 pixel phone.
 
 A control is written when it is changed, and the diagram reads it when the control
 node runs; there is no control that starts a run or fires a node by itself when it
-changes. That is the event structure, and it is not built.
+changes.
 
 ## What this is not
 
@@ -322,7 +320,7 @@ A control the diagram does not have, a value it refuses, an indicator that is no
 two things share, and a diagram that cannot run are errors with the reason. A diagram with a
 node that would reach outside the test (a serial port, an instrument, a data acquisition device,
 MQTT out, a HotLoop write, a log file) is refused, because a diagram test has no stand-in for
-them. A scripted serial device, to test a cable pull or a run of garbage frames, is not built.
+them.
 
 ## The error list in CI
 

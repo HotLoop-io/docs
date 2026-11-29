@@ -227,7 +227,7 @@ error="write /etc/edge-relay/devices.json.tmp: open /etc/edge-relay/devices.json
 
 بالإضافة إلى كل متغير `HOTLOOP_EDGE_PUBLISH_*` توثّقه صفحة Edge Publish، مع فرق واحد: يُتجاهل `HOTLOOP_EDGE_PUBLISH_ENABLED` ويكون الإرسال مفعّلًا دائمًا، لأن نشر ما يقرؤه هو الغاية الكاملة لهذا الملف التنفيذي، وليس ميزة اختيارية كما في Gateway.
 
-## ما جرى التحقق منه وما لم يجرِ
+## ما شُغّل عليه
 
 شُغّل HotLoop على معدات حقيقية وخوادم حقيقية، وعلى عتاد حقيقي في 2026-11-17.
 

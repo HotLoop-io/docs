@@ -80,7 +80,7 @@ curl -X DELETE -H "Authorization: Bearer $TOKEN" https://gateway/api/users/olga/
 ```
 
 - **PIN là một thông tin xác thực.** Nó được lưu dưới dạng mã băm bcrypt với cùng chi phí như mật khẩu, không bao giờ ở dạng rõ, không bao giờ trong nhật ký hệ thống và không bao giờ trong phản hồi. Danh sách người dùng chỉ ghi `hasPin`. Một bản sao lưu giữ các mã băm này đúng như giữ mã băm mật khẩu ([Sao lưu và khôi phục](/vi/iot/backup/)).
-- **Thẻ là một giá trị mà đầu đọc kiểu bàn phím gõ ra.** Không có trình điều khiển phần cứng. Một đầu đọc hoạt động như bàn phím gõ số của thẻ vào một ô duy nhất của bảng rồi nhấn Enter, tức là biểu mẫu được gửi. Vì vậy thẻ là một mã như PIN: bất cứ thứ gì đầu đọc gõ, từ 6 đến 72 ký tự và không có khoảng trắng, được đặt trên tài khoản ở cùng chỗ. Đọc từ đầu đọc không hoạt động như bàn phím thì chưa được xây dựng.
+- **Thẻ là một giá trị mà đầu đọc kiểu bàn phím gõ ra.** Không có trình điều khiển phần cứng. Một đầu đọc hoạt động như bàn phím gõ số của thẻ vào một ô duy nhất của bảng rồi nhấn Enter, tức là biểu mẫu được gửi. Vì vậy thẻ là một mã như PIN: bất cứ thứ gì đầu đọc gõ, từ 6 đến 72 ký tự và không có khoảng trắng, được đặt trên tài khoản ở cùng chỗ.
 - **Một mã, một tài khoản.** Bảng tìm ra người đó chỉ bằng mã, vì đầu đọc thẻ không gõ tên người dùng, nên việc đặt một mã mà tài khoản khác đang dùng sẽ bị từ chối.
 - **Mã được kiểm tra với mọi tài khoản có mã,** bằng cùng bcrypt như mật khẩu, vì mã băm có salt không thể tra cứu theo giá trị. Việc đó mất thời gian tương ứng số tài khoản có mã, tệ nhất vài giây khi có hàng chục tài khoản, và mất cùng thời gian dù mã đúng hay sai.
 - **Một mã đăng nhập với vai trò của tài khoản.** Hãy đưa nó cho người có vai trò đúng với những gì họ nên có ở bảng. Một phiên kiosk là quyền của chính tài khoản và không hẹp hơn, và mã của một viewer đăng nhập một viewer, mà những lần ghi của họ cổng vẫn từ chối như mọi khi.
@@ -252,8 +252,3 @@ Một khẳng định hợp lệ làm gì: người đó có một người dùn
 
 Một admin cục bộ giữ tiếng nói cuối cùng với người mà bảng điều khiển đã cho vào: vô hiệu hóa người dùng thì họ không vào được, và cấp cho họ danh sách quyền tường minh thì họ giữ danh sách đó. Việc ghi vẫn cần các công tắc ghi riêng của pod; một khẳng định không bao giờ mở rộng chúng. Đăng xuất khỏi một phiên mà bảng điều khiển tạo ra không kết thúc nó: quyền truy cập kết thúc ở yêu cầu kế tiếp mà bảng điều khiển ngừng ký.
 
-## Những gì chưa được bao gồm
-
-- **Không có OpenID Connect.** Có tài khoản cục bộ, cộng với khẳng định có chữ ký của bảng điều khiển EmberNet ở trên. Tích hợp nhà cung cấp danh tính chưa được xây dựng.
-- **Không có vai trò theo khách hàng hay theo địa điểm.** Quyền của một người dùng giống nhau ở mọi nơi Gateway chạy, điều này ổn cho một nhà máy và sẽ cần cân nhắc thêm cho phần tổng hợp nhiều địa điểm trong `Sites`.
-- **Không có khóa cho PIN hay thẻ nhập riêng,** chỉ cho mật khẩu và PIN kèm tên người dùng; xem [Khóa](#khóa-sau-khi-nhập-sai-mật-khẩu-và-pin). So sánh an toàn về thời gian trong `handleLogin` ngăn việc dò tên người dùng qua thời gian phản hồi. NetworkPolicy hoặc một proxy phía trước vẫn đáng có trước điểm cuối đăng nhập.

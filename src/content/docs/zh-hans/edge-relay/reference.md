@@ -227,7 +227,7 @@ error="write /etc/edge-relay/devices.json.tmp: open /etc/edge-relay/devices.json
 
 外加 Edge Publish 页面所记录的每一个 `HOTLOOP_EDGE_PUBLISH_*` 变量，只有一处不同：`HOTLOOP_EDGE_PUBLISH_ENABLED` 被忽略，转发始终开启，因为发布它读到的内容就是这个二进制文件存在的全部意义，而不像在 Gateway 上那样是可选功能。
 
-## 哪些已验证，哪些没有
+## 已运行的对象
 
 HotLoop 已经在真实设备和真实服务器上运行过，并于 2026-11-17 在真实硬件上运行过。
 

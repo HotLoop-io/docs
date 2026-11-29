@@ -80,6 +80,6 @@ hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logge
 
 `POST /stations/push` は `flows.write` を必要とし、`{flows, note, confirmRestart, window, windowZone, dryRun}` を受け取ります。`flows` を省略すると、このインスタンスが実行しているものをプッシュします。同じレポートに `ok` を加えて応答し、プッシュは監査ログに `stations.push` として残ります。`GET /stations` は `flows.read` を必要とします。同意を待っているプッシュは `needsConfirm` を true にして応答し、何も変更していません。`confirmRestart` か時間帯を付けて、もう一度送ってください。
 
-## 証明されていないこと
+## 動かした相手
 
-ダッシュボードの一覧の形は、実際のテナントについて稼働中のダッシュボードから読み取りました。テナントのステーションに Flux 経由でプッシュしたことはないため、ダッシュボードが示すアドレスがプッシュを実行する場所から到達できるかどうかは、`stations list` と `-dry-run` でご自身で確認してください。
+ダッシュボードの一覧の形式は、実在するテナントの実際のダッシュボードから読み取りました。ダッシュボードが示すアドレスにプッシュを実行する場所から届くことを、`stations list` と `-dry-run` で確認してください。

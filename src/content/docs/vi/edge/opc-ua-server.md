@@ -204,8 +204,6 @@ Client có thể đăng nhập bằng chứng chỉ thay vì mật khẩu. Mặc
 
 Chưa xây dựng: một tổ chức cấp chứng chỉ được tin cậy để bảo chứng cho chứng chỉ client và một quy tắc tên ánh xạ chúng tới người dùng. Sổ đăng ký phục vụ nhà máy đính kèm từng chứng chỉ client một; một CA sẽ là phần bổ sung cho nó, không phải thay thế.
 
-**RsaEncryptedSecret, định dạng OPC UA yêu cầu cho mật khẩu trên 64 byte.** OPC 10000-4 7.40.4 nói rằng client mã hóa mật khẩu dài hơn 64 byte trên một chính sách bảo mật RSA dưới dạng RsaEncryptedSecret (7.40.2.4), không phải theo định dạng cũ. Client riêng của OPC Foundation làm đúng như vậy, và nay client OPC UA của HotLoop cũng thế. Server đọc cả hai. Nó nhìn phần đầu của token trước: với RsaEncryptedSecret, nó kiểm tra chính sách bảo mật, chứng chỉ, thời điểm ký, chữ ký, phần đệm và nonce của phiên, và chỉ trao mật khẩu khi tất cả đều đúng; mọi thứ khác đi vào bộ giải mã cũ, nên một client gửi định dạng cũ trên 64 byte vẫn đăng nhập được. Mọi chính sách RSA đều được bao phủ, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` và `Aes256_Sha256_RsaPss`, cùng `Basic128Rsa15` và `Basic256` khi chúng được bật. Điều này đã được kiểm chứng với Reference Server và ConsoleReferenceClient của OPC Foundation (UA-.NETStandard 2.0.2) theo cả hai chiều, với một người dùng có mật khẩu dài 10, 64, 65, 72, 100 và 200 byte.
-
 ### Chẩn đoán máy chủ đã bị gỡ
 
 Các nút chẩn đoán theo từng phiên của thư viện cho phép bất kỳ người dùng đã đăng nhập nào duyệt tên đăng nhập và địa chỉ client của mọi phiên khác, nên chúng được tắt, và đối tượng `Server/ServerDiagnostics` bị gỡ khỏi không gian địa chỉ (thư viện cũng ghi bộ đếm của nó mà không có khóa).
@@ -319,6 +317,6 @@ Máy chủ không được khởi động ở chế độ `--mcp-stdio`: đó l�
 
 `opcuaServer.*` trong `charts/hotloop/values.yaml`. Bật nó sẽ thêm một Service (`<release>-opcua`, mặc định ClusterIP; LoadBalancer hoặc NodePort là lựa chọn có chủ ý cho client ngoài cụm), một PVC cho thư mục PKI (`opcuaServer.persistence`; mất nó nghĩa là mọi client phải tin cậy một chứng chỉ mới), cổng của container và, để `networkPolicy.enabled` và `opcuaServer.enabled` cùng bật không lặng lẽ để lại một máy chủ đang lắng nghe mà không gì tới được, cổng trong quy tắc ingress của NetworkPolicy mặc định. `networkPolicy.ingress` tùy chỉnh thay thế quy tắc đó, như với broker, và khi ấy phải tự liệt kê cổng. `opcuaServer.tls.existingSecret` cung cấp một Secret `kubernetes.io/tls` thay cho chứng chỉ được sinh.
 
-## Những gì đã được xác minh và chưa được xác minh
+## Đã chạy với những gì
 
 HotLoop đã được chạy với thiết bị thật và máy chủ thật, và trên phần cứng thật vào 2026-11-17.

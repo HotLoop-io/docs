@@ -136,8 +136,7 @@ curl -X DELETE -H "Authorization: Bearer $TOKEN" https://gateway/api/users/olga/
   driver. A reader that acts as a keyboard types the badge's number into the
   panel's one field and presses Enter, which is the form submitting. So a badge
   is a code like a PIN: whatever the reader types, 6 to 72 characters with no
-  spaces, set on the account in the same place. Reading it from a reader that
-  does not act as a keyboard is not built.
+  spaces, set on the account in the same place.
 - **One code, one account.** The panel finds the person by the code alone, since
   a badge reader types no user name, so setting a code another account has is
   refused.
@@ -520,17 +519,3 @@ user and they stay out, and give them an explicit permission list and they keep
 it. Writes still need the pod's own write switches; an assertion never widens
 them. Signing out of a session the dashboard made does nothing to end it: access
 ends at the next request the dashboard stops signing.
-
-## What this does not cover yet
-
-- **No OpenID Connect.** Local accounts, plus the EmberNet dashboard's signed
-  assertion above. An identity-provider integration is not built.
-- **No per-tenant or per-site roles.** A user's permissions are the same
-  everywhere the Gateway runs, which is fine for one plant and would need
-  more thought for the multi-site rollup in `Sites`.
-- **No lockout for a PIN or badge typed on its own,** only for a password and a
-  PIN with its user name; see
-  [The lockout](#the-lockout-after-wrong-passwords-and-pins). The timing-safe
-  comparison in `handleLogin` stops username enumeration by response time. A
-  NetworkPolicy or an upstream proxy is still worth having in front of the login
-  endpoint.

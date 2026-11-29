@@ -144,7 +144,7 @@ Ein Port, der verschwindet, etwa durch ein gezogenes Kabel oder einen abgezogene
 
 `y` sind die Samples als Array für einen Kanal oder ein Array aus Arrays, eines pro Kanal in der Reihenfolge, in der Sie sie genannt haben. `dt` sind die Sekunden zwischen den Samples, eins durch die Rate, die Länge eines Blocks in Sekunden ist also seine Samplezahl mal `dt`: 1.000 Samples bei 1.000 Samples pro Sekunde decken 1,000 s ab. Die Uhr des Geräts selbst gibt den Samples ihre Zeit, wie immer. Flow bewegt nur die Daten. Eine Ablehnung des Servers oder des Treibers kommt auf `err` mit dem eigenen Code und Text des Treibers heraus, und ein Server, der nicht innerhalb von `callTimeoutSec` antwortet, ist ein Timeout. Die Task lebt für die Ausführung und wird auf dem Server gelöscht, wenn die Ausführung endet, sodass die Hardware wieder frei ist.
 
-Was fertig ist: analoger Spannungseingang, analoger Stromeingang und Thermoelement-Temperatur, endlich oder kontinuierlich, mit Abtasttakt und einem optionalen digitalen Starttrigger. Was nicht: Digitalein- und -ausgänge und Zähler nutzen andere Leseaufrufe und sind nicht gebaut, ebenso wenig Schreibvorgänge, andere Triggertypen oder Skalierung über das hinaus, was das Modul selbst tut.
+Analoger Spannungseingang, analoger Stromeingang und Thermoelement-Temperatureingang, endlich oder kontinuierlich, mit einem Abtasttakt und einem optionalen digitalen Starttrigger.
 
 Der Knoten ist gegen einen Ersatzserver gelaufen, der dieselben Aufrufe spricht und mit einer Sinuswelle antwortet, und auf echter Hardware (2026-11-17).
 
@@ -171,7 +171,7 @@ Ein slider und ein knob brauchen einen kleinsten und einen größten Wert. Ein k
 
 Jede Schaltfläche, jedes Eingabefeld, jeder Schalter und jeder Regler im Panel ist in beiden Richtungen mindestens 44 Pixel groß, und die Seite scrollt auf einem Telefon mit 390 Pixeln nicht zur Seite.
 
-Ein Bedienelement wird geschrieben, wenn es geändert wird, und das Diagramm liest es, wenn der Bedienelement-Knoten läuft; kein Bedienelement startet von sich aus eine Ausführung oder löst einen Knoten aus, wenn es sich ändert. Das wäre die Ereignisstruktur, und sie ist nicht gebaut.
+Ein Bedienelement wird geschrieben, wenn es geändert wird, und das Diagramm liest es, wenn der Bedienelement-Knoten läuft; kein Bedienelement startet von sich aus eine Ausführung oder löst einen Knoten aus, wenn es sich ändert.
 
 ## Was das nicht ist
 
@@ -193,7 +193,7 @@ tests:
         Reading: {min: 12, max: 13}
 ```
 
-Ein Bedienelement, das das Diagramm nicht hat, ein Wert, den es ablehnt, eine Anzeige, die keine ist, ein Name, den zwei Dinge teilen, und ein Diagramm, das nicht laufen kann, sind Fehler mit Begründung. Ein Diagramm mit einem Knoten, der aus dem Test hinausreichen würde (eine serielle Schnittstelle, ein Messgerät, ein Datenerfassungsgerät, MQTT out, ein HotLoop-Schreibvorgang, eine Protokolldatei), wird abgelehnt, weil ein Diagrammtest dafür keinen Ersatz hat. Ein geskriptetes serielles Gerät, um einen gezogenen Stecker oder eine Folge von Müllframes zu testen, ist nicht gebaut.
+Ein Bedienelement, das das Diagramm nicht hat, ein Wert, den es ablehnt, eine Anzeige, die keine ist, ein Name, den zwei Dinge teilen, und ein Diagramm, das nicht laufen kann, sind Fehler mit Begründung. Ein Diagramm mit einem Knoten, der aus dem Test hinausreichen würde (eine serielle Schnittstelle, ein Messgerät, ein Datenerfassungsgerät, MQTT out, ein HotLoop-Schreibvorgang, eine Protokolldatei), wird abgelehnt, weil ein Diagrammtest dafür keinen Ersatz hat.
 
 ## Die Fehlerliste in CI/CD
 

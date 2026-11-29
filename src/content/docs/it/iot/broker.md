@@ -74,6 +74,6 @@ Questo pacchetto non genera un certificato proprio, autofirmato o altro, perché
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | Ascolta i dispositivi che si annunciano; vedere il [rilevamento MQTT](/it/iot/mqtt-discovery/) |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | Il prefisso di topic sotto cui arrivano gli annunci |
 
-## Cosa è stato verificato e cosa no
+## Contro che cosa è stato eseguito
 
 HotLoop è stato eseguito su apparecchiature reali e server reali, e su hardware reale il 2026-11-17.

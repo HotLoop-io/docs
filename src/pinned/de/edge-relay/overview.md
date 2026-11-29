@@ -33,7 +33,7 @@ Nichts auf dem Relay entscheidet, wer es neu starten oder ihm eine Gerätedatei 
 
 Sperren Sie also den Broker ab. Seine ACL sollte nur den eigenen Zugangsdaten des Gateways erlauben, NCMD und das Konfigurations-Topic zu veröffentlichen. Und schalten Sie TLS auf dem Broker ein, bevor Sie eine Gerätedatei mit Passwörtern darin senden: Eine Übertragung wird retained veröffentlicht, und jeder, der dieses Topic abonnieren kann, kann jede Zugangsdaten in der Datei lesen.
 
-## Wie weit es erprobt ist
+## Wogegen es gelaufen ist
 
 Das Edge Relay wurde durchgängig gegen einen echten Mosquitto-Broker ausgeführt, wobei ein Messwert das ganze Binary durchlief und bei einem gewöhnlichen MQTT-Abonnenten als korrekt bewertetes Sparkplug-B-NDATA ankam. Flottenbefehle und Konfigurationsübertragung, auch eine retained gesendete Übertragung, noch bevor das Relay startete, wurden gegen einen echten Broker ausgeführt, und die Live-Anwendung wurde gegen echte Modbus-TCP- und OPC-UA-Geräte ausgeführt: Eine Übertragung fügt ein Gerät hinzu, entfernt eines, ändert ein weiteres und lässt ein viertes in Ruhe, ohne NDEATH und ohne abgebrochene Sitzung bei dem, das sich nicht geändert hat. Eine Änderung, die angewendet wird, während der Broker abgeschnitten ist und sich Messwerte stauen, leert danach die ganze Warteschlange.
 

@@ -375,6 +375,6 @@ past any id restored into it.
 
 `--restore-from=<dir>` is a command-line flag on the `hotloop` binary, not an environment variable, see "Restoring a backup" above.
 
-## What has and has not been verified
+## What it has been run against
 
 HotLoop has been run against real equipment and real servers, and on bare metal on 2026-11-17.

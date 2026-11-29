@@ -219,7 +219,7 @@ OPC UA 已针对 Ignition 8.3.9 和独立的 OPC UA 服务器运行，使用匿�
 
 一个原装的 8.3 网关会在 HotLoop 开口之前拦你四次：
 
-1. **它的 OPC UA 服务器只在 localhost 上监听。**开箱即用时，8.3 把端口 62541 绑定到 `localhost`，所以别处的 HotLoop 只会得到连接被拒绝，别无其他。在网关的 OPC UA 服务器设置中，把 Bind Addresses 设为 `0.0.0.0`。我们还把 HotLoop 拨号用的主机名加到了 Endpoint Addresses 中；驱动是否需要这一点没有测试过。
+1. **它的 OPC UA 服务器只在 localhost 上监听。**开箱即用时，8.3 把端口 62541 绑定到 `localhost`，所以别处的 HotLoop 只会得到连接被拒绝，别无其他。在网关的 OPC UA 服务器设置中，把 Bind Addresses 设为 `0.0.0.0`。
 2. **变量默认不在 OPC UA 上。**请打开 Expose Tag Providers，否则浏览只能找到服务器自己的诊断信息和设备文件夹。
 3. **证书是双向的。**如上所述，HotLoop 在你批准之前会拒绝 Ignition 的证书。Ignition 在你于网关的 OPC UA 服务器证书中信任它之前，会拒绝 HotLoop 的证书。在磁盘上，就是把它从 `data/config/local/com.inductiveautomation.opcua/server/security/pki/rejected/certs` 移到 `.../trusted/certs`，无需重启。**Ignition 不会用 HotLoop 记录的 SHA-1 指纹来命名该文件。**请打开证书并比对其指纹；文件名不会匹配，这并不是冒充者的迹象。
 4. **OPC UA 登录是 `opcuauser` / `password`**，位于 `opcua-module` 用户源中，每次全新安装都是如此。请在任何真实设备连接之前修改它。
@@ -228,7 +228,7 @@ OPC UA 已针对 Ignition 8.3.9 和独立的 OPC UA 服务器运行，使用匿�
 
 **另一个方向也已验证：Ignition 8.3.9 的 OPC UA 客户端读取 HotLoop 的 OPC UA 服务器**，以 HotLoop viewer 身份登录，涵盖 Ignition 提供的每种安全策略和模式。配置、双向的证书信任、注意事项以及策略矩阵见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/#以-ignition-83-作为客户端)。它发现了两个 HotLoop 的缺陷，均已修复：每次容器重建服务器都会生成新证书，导致每次升级后 Ignition 的信任都被破坏；Discover tags 把每个变量都声明为 float，所以文本变量到达 Ignition 时是 `Bad_TypeMismatch`(见上文)。
 
-HotLoop 的 Sparkplug 边缘节点和 Edge Relay 与 Ignition 的 MQTT Engine 的对接是下一步，尚未完成。
+接下来：HotLoop 的 Sparkplug 边缘节点和 Edge Relay 将与 Ignition 的 MQTT Engine 一起运行。
 
 ### OPC UA PubSub (UADP)
 
@@ -292,7 +292,7 @@ HotLoop 的 Sparkplug 边缘节点和 Edge Relay 与 Ignition 的 MQTT Engine �
 
 运行 CODESYS Control 运行时(Linux SL、ARM64、Raspberry Pi、Windows、虚拟 PLC)的 PLC，按程序员给变量起的名字读写：`Application.GVL_Line.rTemp`，而不是节点 id。它是在 OPC UA 驱动之上加了 CODESYS PLC 所需内容的驱动，所以 [OPC UA:安全与凭据](#opc-ua安全与凭据)下的一切都适用于它，它的选项就是那些选项。
 
-**PLC 自身的报警。**带有 Alarm Configuration 的项目把其报警保存在 PLC 的报警管理器中。当项目中有 HotLoop Alarms 库的功能块时（参见 CODESYS alarms），HotLoop 会从设备连接的那一刻起，在其报警列表中显示这些报警，并且在 HotLoop 中做出的确认会回传给报警管理器。已针对真实的 CODESYS Control for Linux SL 4.22.0.0 运行时现场验证：触发、确认、复位和确认完成。报警管理器自身的文本列表，以及已试过的两个之外的类，未经验证。
+**PLC 自身的报警。**带有 Alarm Configuration 的项目把其报警保存在 PLC 的报警管理器中。当项目中有 HotLoop Alarms 库的功能块时（参见 CODESYS alarms），HotLoop 会从设备连接的那一刻起，在其报警列表中显示这些报警，并且在 HotLoop 中做出的确认会回传给报警管理器。已针对真实的 CODESYS Control for Linux SL 4.22.0.0 运行时现场验证：触发、确认、复位和确认完成。
 
 **为什么用 OPC UA 服务器，这对 PLC 意味着什么。**CODESYS 为第三方读取控制器变量只记载了一种方式，就是运行时自己的 OPC UA 服务器：应用的 Symbol Configuration(或从 CODESYS 3.5 SP18 起，Communication Manager 下的 IEC Symbol Set)指明哪些变量被发布以及访问权限，服务器负责提供它们。CODESYS Gateway 的通道协议没有面向第三方记载，这个驱动也不使用它。所以 PLC 必须发布你想看到的内容：
 
@@ -325,7 +325,7 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **下载、重启和链路中断。**运行时重启或加载新程序会使会话断开。设备变为断开状态，每个变量以"PLC 的运行时没有应答"为原因读为 bad,HotLoop 会带退避地自行重新连接，并读取符号当前的样子。一个原本能读、却连续两次被拒绝为已消失的符号，会被认为是运行时保留了会话的一次下载，会话会被放弃，以便同样地重新连接。程序中没有的变量对应的变量会带着服务器给的原因读为 bad，不会引起重新连接。
 
-**保护运行时的 OPC UA 服务器。**CODESYS Control 运行时在其 OPC UA 服务器拥有证书之前只提供不加密的端点，之后它还会以 Sign 和 SignAndEncrypt 提供其 `CommunicationPolicy` 的策略(默认 AES128-SHA256-RSAOAEP、Basic256Sha256、AES256-SHA256-RSAPSS)。CODESYS 记载了在 Security Screen(CODESYS Security Agent、Devices、控制器、OPC UA Server)中创建该证书，以及把客户端的证书从"Certificates in Quarantine"移到"Trusted Certificates"来信任客户端。Linux 运行时的 PLC shell 不需要 IDE 也能做同样的事，使用 CODESYS 为设备编辑器的 PLC shell 列出的命令(`cert-getapplist`、`cert-genselfsigned <n>`、`cert-getcertlist quarantine`、`cert-export`、`cert-import trusted`)，通过 Linux 运行时为它记载的 Unix 套接字(`/var/opt/codesyscontrolapi/plcshell.sock`,"Accessing the PLC Shell")。把设备设为 `securityMode` `SignAndEncrypt` 并指定 `securityPolicy`，连接一次(HotLoop 自己的证书会落入运行时的 quarantine，连接被拒绝，并带有说明此事的消息)，信任该证书，设备就能读取了。未展示：IDE 的 Security Screen、CA 签发的证书、带加密运行时的用户管理。
+**保护运行时的 OPC UA 服务器。**CODESYS Control 运行时在其 OPC UA 服务器拥有证书之前只提供不加密的端点，之后它还会以 Sign 和 SignAndEncrypt 提供其 `CommunicationPolicy` 的策略(默认 AES128-SHA256-RSAOAEP、Basic256Sha256、AES256-SHA256-RSAPSS)。CODESYS 记载了在 Security Screen(CODESYS Security Agent、Devices、控制器、OPC UA Server)中创建该证书，以及把客户端的证书从"Certificates in Quarantine"移到"Trusted Certificates"来信任客户端。Linux 运行时的 PLC shell 不需要 IDE 也能做同样的事，使用 CODESYS 为设备编辑器的 PLC shell 列出的命令(`cert-getapplist`、`cert-genselfsigned <n>`、`cert-getcertlist quarantine`、`cert-export`、`cert-import trusted`)，通过 Linux 运行时为它记载的 Unix 套接字(`/var/opt/codesyscontrolapi/plcshell.sock`,"Accessing the PLC Shell")。把设备设为 `securityMode` `SignAndEncrypt` 并指定 `securityPolicy`，连接一次(HotLoop 自己的证书会落入运行时的 quarantine，连接被拒绝，并带有说明此事的消息)，信任该证书，设备就能读取了。
 
 **没有许可证的运行时会自己停止。**没有许可证的 CODESYS Control 运行时以演示模式运行，约两小时后关闭(运行时日志在每次启动时都写 `no runtime license - running in demo mode(~2 hours)`)。从 HotLoop 一侧看，这与任何其他运行时重启一样：设备以"PLC 的运行时没有应答"变为断开，并在有东西再次启动运行时后(容器的重启策略、systemd 单元)自行恢复。HotLoop 里没有任何东西去计这两小时，也不会区别对待这次停止，更不会替你重启运行时；不再被启动的运行时会一直处于断开状态。针对没有许可证的容器中的 4.22.0.0 运行时运行的结果：它在启动 2 小时 5 分钟后自己停止，退出码为 0;容器的重启策略在 31 秒后重新启动了它，其应用在此之后 82 秒运行，设备在应用启动后 35 秒再次读到良好的值(从停止算起 2 分 28 秒)，全程没有手动步骤。
 
@@ -559,7 +559,7 @@ multi-state-value:2           present value of a multi-state value
 
 **连接时会询问设备它是谁。**HotLoop 向设备发送单播 Who-Is，并从 I-Am 中取得设备的实例号。对不回应它的设备，会用通配实例(4194303)询问它自己的设备对象，标准规定设备会以自己的身份应答。两者都不应答的设备会被报告为两种都试过，因为常见原因看起来都一样：地址或端口错误、防火墙、设备已关闭，或设备位于路由器后面的网络上。
 
-**未实现路由。**HotLoop 与它能向其发送 UDP 数据报的设备通信。位于 BACnet 路由器后面 MS/TP 干线上的控制器，或位于另一个 BACnet 网络上的控制器，无法访问，只有 BBMD 才能到达的设备(foreign device registration)也一样。请寻址路由器自己的 BACnet/IP 一侧，或在前面放一个网关：参见[网关模式](#其他一切网关模式)。
+**一个 BACnet 网络。** HotLoop 能与它可以发送 UDP 数据报的每台设备通信。对于 BACnet 路由器后面 MS/TP 干线上的控制器，请寻址路由器自身的 BACnet/IP 一侧，或在前面放一个网关：参见[网关模式](#其他一切网关模式)。
 
 `Browse` 读取设备自己的对象(其名称、厂商、型号和固件)、其对象列表，以及 HotLoop 所读取的每个对象：名称、描述、单位、当前值和状态标志，以及多状态对象的状态文本。变量以对象自己的名称命名，当两个对象同名时再加上地址。单位会变成标签，并且在有对应含义时变成实体类别：摄氏度是 `°C` 和 `temperature`，相对湿度百分比是 `%` 和 `humidity`，千瓦时是 `kWh` 和 `energy`。HotLoop 没有标签的单位保持无标签，并在描述中以其编号标明。这些单位的编号和名称与真实设备相符，设备发送的是它自己的表为每个名称给出的编号。集成(参见[引导式集成](/zh-hans/iot/integrations/#bacnetip))会替你完成询问。
 

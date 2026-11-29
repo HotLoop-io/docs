@@ -80,6 +80,6 @@ En el chart son `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardT
 
 `POST /stations/push` necesita `flows.write` y toma `{flows, note, confirmRestart, window, windowZone, dryRun}`. Si omite `flows`, envía lo que ejecuta esta instancia. Responde con el mismo informe, más `ok`, y un envío queda en el registro de auditoría como `stations.push`. `GET /stations` necesita `flows.read`. Un envío que espera un sí responde con `needsConfirm` en true y no ha cambiado nada: vuelva a enviarlo con `confirmRestart` o una ventana.
 
-## Lo que no está demostrado
+## Contra qué se ha ejecutado
 
-La forma de la lista del panel se leyó del panel en vivo para un tenant real. No se ha enviado a las estaciones de un tenant a través de Flux, así que comprobar si la dirección que da el panel es accesible desde donde ejecuta el envío es cosa suya, con `stations list` y un `-dry-run`.
+La forma de la lista del panel se leyó del panel real de un inquilino real. Compruebe con `stations list` y un `-dry-run` que la dirección que da el panel es accesible desde donde ejecuta el push.

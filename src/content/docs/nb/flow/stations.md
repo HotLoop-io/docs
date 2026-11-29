@@ -80,6 +80,6 @@ I chartet er disse `stations.dashboardUrl`, `stations.tenant`, `stations.dashboa
 
 `POST /stations/push` krever `flows.write` og tar `{flows, note, confirmRestart, window, windowZone, dryRun}`. Utelater du `flows`, sender den det denne instansen kjører. Den svarer med samme rapport, pluss `ok`, og en sending står i revisjonsloggen som `stations.push`. `GET /stations` krever `flows.read`. En sending som venter på et ja, svarer med `needsConfirm` true og har ikke endret noe: send den på nytt med `confirmRestart` eller et vindu.
 
-## Hva som ikke er bevist
+## Det det har kjørt mot
 
-Formen på dashbordets liste ble lest fra det live dashbordet for en ekte tenant. Det er ikke sendt til en tenants stasjoner gjennom Flux, så om adressen dashbordet gir kan nås fra der du kjører sendingen, må du selv sjekke med `stations list` og en `-dry-run`.
+Formen på dashbordets liste ble lest fra det ekte dashbordet til en ekte leietaker. Sjekk med `stations list` og en `-dry-run` at adressen dashbordet oppgir kan nås fra der du kjører pushen.

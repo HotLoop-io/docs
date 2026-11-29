@@ -240,14 +240,13 @@ written in. That's the written reason for the one non-Go example. The crates it
 builds with are `serde` and `serde_json`, both permissively licensed, compiled into
 the example module and not into Flow.
 
-## What isn't proven
+## Plugins in practice
 
 * Plugins have been run on bare metal (2026-11-17).
 * On Kubernetes the plugin files arrive through `plugins.volume`, any volume
   source. A ConfigMap holds a plugin only up to its 1 MiB limit, so a plugin the
   size of the TinyGo example wants a claim.
-* There's no network capability. A plugin can't make a request, and that's on
-  purpose until someone has a reason with a host allowlist to go with it.
+* A plugin has no network capability: it can't make a request.
 * Flow tests run plugins for real, in the same child process as every other node.
   A plugin's capabilities are the same ones the deploy would give it.
 * `hotloop-flow test` run by hand from a shell doesn't load plugins. The deploy

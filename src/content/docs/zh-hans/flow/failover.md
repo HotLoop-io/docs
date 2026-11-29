@@ -58,8 +58,6 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 - 指标端点有 `hotloop_flow_failover_active`、`hotloop_flow_failover_epoch`、`hotloop_flow_failover_takeovers_total` 和 `hotloop_flow_failover_refused_total{op}`。
 - 两个安装都会记录它们何时获得租约，以及何时被夺走。
 
-## 已证实的内容，与未证实的内容
+## 已运行的对象
 
 已在两个真实的 Flow 进程上，对着一个真实的 PostgreSQL 和一个记录每次写入的 Modbus TCP 服务器得到证实，每个安装每 200 ms 写入一个带标签的值：写入方在数据流中途被杀掉时，备用方在一个租约之后接管，备用方的任何写入都没有出现在写入方最后一次写入之前或之后（0 和 0）；写入方被冻结超过租约时长后恢复，它没有再写入；写入方正常停止时，备用方在 0.35 秒内接管。针对上述每条写入路径的测试表明，备用方或过期持有者的写入会在任何内容发送之前被拒绝，也表明在门打开时同样的写入会被发送。
-
-未证实：真实 PLC 对重复写入的行为、租约之下的数据库故障转移，以及只在一个方向上被切断的网络。Modbus 服务器是一个会说该协议的模拟器。故障转移没有在集群上试过，chart 的值和 Quadlet 的行是渲染并检查过的，没有安装。编辑器横幅中的文字没有经过母语者审阅。

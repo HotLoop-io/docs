@@ -33,7 +33,7 @@ Nada en el relay decide quién puede reiniciarlo o enviarle un archivo de dispos
 
 Así que blinde el broker. Su ACL debe dejar que solo las credenciales del propio Gateway publiquen NCMD y el tópico de configuración. Y ponga TLS en el broker antes de enviar un archivo de dispositivos con contraseñas dentro: un envío se publica retenido, y cualquiera que pueda suscribirse a ese tópico puede leer todas las credenciales del archivo.
 
-## Hasta dónde se ha probado
+## Contra qué se ha ejecutado
 
 Edge Relay se ha ejecutado de punta a punta contra un broker Mosquitto real, con una lectura atravesando todo el binario y llegando a un suscriptor MQTT normal como un NDATA de Sparkplug B con el valor correcto. Las órdenes de flota y el envío de configuración, incluido un envío retenido antes de que el relay arrancara, se han ejecutado contra un broker real, y la aplicación en vivo se ha ejecutado contra dispositivos reales Modbus TCP y OPC UA: un envío añade un dispositivo, quita otro, cambia un tercero y deja en paz a un cuarto, sin NDEATH y sin sesión caída en el que no cambió. Un cambio aplicado mientras el broker está cortado y las lecturas se acumulan vacía luego toda la cola.
 

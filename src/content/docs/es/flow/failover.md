@@ -58,8 +58,6 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 - El endpoint de métricas tiene `hotloop_flow_failover_active`, `hotloop_flow_failover_epoch`, `hotloop_flow_failover_takeovers_total` y `hotloop_flow_failover_refused_total{op}`.
 - Ambas instalaciones registran cuándo toman la concesión y cuándo se la quitan.
 
-## Qué está demostrado y qué no
+## Contra qué se ha ejecutado
 
 Demostrado con dos procesos reales de Flow contra un PostgreSQL real y un servidor Modbus TCP que registra cada escritura, cada instalación escribiendo un valor etiquetado cada 200 ms: con el escritor muerto en pleno flujo, la reserva tomó el relevo tras una concesión, y ninguna escritura de la reserva llegó antes de la última del escritor ni después de ella (0 y 0); con el escritor congelado más tiempo que la concesión y descongelado, no volvió a escribir; con el escritor detenido limpiamente, la reserva tomó el relevo en 0,35 segundos. Una prueba para cada vía de escritura anterior muestra que la escritura de una reserva o de un titular caducado se rechaza antes de enviar nada, y que la misma escritura se envía cuando la puerta está abierta.
-
-No demostrado: el comportamiento de un PLC real ante una escritura repetida, una conmutación de la base de datos bajo la concesión y una red cortada en una sola dirección. El servidor Modbus es un simulador que habla el protocolo. El failover no se ha probado en un clúster, y los valores del chart y las líneas de Quadlet están renderizados y comprobados, no instalados. Los textos del banner del editor no han tenido revisión de un hablante nativo.

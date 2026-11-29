@@ -239,5 +239,4 @@ Die Tabelle ist `dashboards`, hinzugefügt in Migration 0023 für PostgreSQL, Ti
 - **Pixelgenaue Layouts.** Absichtlich, siehe oben. Wenn die HMI einer Maschine wirklich ein Bedienelement an einer festen Stelle braucht, ist das ein für diese Maschine gebauter Bildschirm, und es ist nicht das, was dies hier ist.
 - **Sichtbarkeit pro Karte.** Eine Glass-Bildschirmseite wird Rollen angeboten; eine Karte nicht. Zwei Zielgruppen mit verschiedenen Karten sind zwei Glass-Bildschirmseiten.
 - **Eine Kachelkarte.** Siehe die Karte `map`.
-- **Eine Taste halten.** Eine Taste schreibt einmal beim Drücken. Ein Tippschalter, der beim Drücken und beim Loslassen schreibt, ist eine andere Karte und nicht gebaut.
 - **Glass-Bildschirmseiten im Edge Relay.** Es hat keine Oberfläche.

@@ -204,8 +204,6 @@ Un client può accedere con un certificato al posto di una password. Disattivato
 
 Non costruito: una autorità di certificazione di cui ci si fida per garantire i certificati client e una regola sui nomi che li associ agli utenti. Il registro copre uno stabilimento che collega i suoi certificati client uno alla volta; una CA sarebbe un'aggiunta al registro, non un sostituto.
 
-**RsaEncryptedSecret, il formato che OPC UA chiede oltre i 64 byte.** OPC 10000-4 7.40.4 dice che un client cifra una password più lunga di 64 byte su una policy di sicurezza RSA come RsaEncryptedSecret (7.40.2.4), non nel formato precedente. Il client della stessa OPC Foundation fa esattamente questo, e ora lo fa anche il client OPC UA di HotLoop. Il server legge entrambi. Guarda prima l'inizio del token: di un RsaEncryptedSecret vengono controllati la policy di sicurezza, il certificato, l'ora di firma, la firma, il padding e il nonce della sessione, e la password viene consegnata solo quando valgono tutti; qualsiasi altra cosa va al decodificatore precedente, così un client che invia il formato precedente oltre i 64 byte accede comunque. Sono coperte tutte le policy RSA, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` e `Aes256_Sha256_RsaPss`, e `Basic128Rsa15` e `Basic256` quando sono attivate. È verificato contro il Reference Server e il ConsoleReferenceClient della OPC Foundation (UA-.NETStandard 2.0.2) in entrambe le direzioni, con un utente la cui password è di 10, 64, 65, 72, 100 e 200 byte.
-
 ### La diagnostica del server è rimossa
 
 I nodi di diagnostica per sessione della libreria permetterebbero a qualsiasi utente connesso di navigare il nome utente e l'indirizzo client di tutte le altre sessioni, quindi sono disattivati, e l'oggetto `Server/ServerDiagnostics` è rimosso dallo spazio degli indirizzi (la libreria scrive inoltre i suoi contatori senza blocco).
@@ -319,6 +317,6 @@ Il server non viene avviato in modalità `--mcp-stdio`: lì un agente lancia que
 
 `opcuaServer.*` in `charts/hotloop/values.yaml`. Attivarlo aggiunge un Service (`<release>-opcua`, ClusterIP per impostazione predefinita; LoadBalancer o NodePort è una scelta deliberata per un client fuori dal cluster), un PVC per la cartella PKI (`opcuaServer.persistence`; perderlo significa che ogni client deve fidarsi di un nuovo certificato), la porta del container e, perché `networkPolicy.enabled` e `opcuaServer.enabled` insieme non lascino in silenzio un server in ascolto che nulla può raggiungere, la porta nella regola di ingress della NetworkPolicy predefinita. Un `networkPolicy.ingress` personalizzato sostituisce quella regola, come per il broker, e deve poi elencare lui stesso la porta. `opcuaServer.tls.existingSecret` fornisce un Secret `kubernetes.io/tls` al posto di un certificato generato.
 
-## Cosa è stato verificato e cosa no
+## Contro che cosa è stato eseguito
 
 HotLoop è stato eseguito su apparecchiature reali e server reali, e su hardware reale il 2026-11-17.

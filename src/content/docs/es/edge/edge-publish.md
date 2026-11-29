@@ -87,7 +87,7 @@ A esa carga, una cola de 64 MiB contiene unos dos minutos de interrupción: unas
 
 El juez solía informar de entre 4.000 y 6.000 duplicados en una ejecución sin interrupción. Capturamos el tráfico para averiguar de quién eran: todos eran un NBIRTH que repetía el último valor de un tag que un mensaje anterior ya había llevado, con la marca de tiempo propia de la lectura, y ni uno solo era un NDATA enviado dos veces. Un birth tiene que llevar el valor actual de cada métrica que tiene el nodo (para eso sirve un birth), y el nodo hace birth de nuevo cada vez que aparece un tag nuevo, así que los births posteriores repiten los anteriores. El publicador tenía razón y el juez estaba equivocado. Ahora los cuenta aparte como instantáneas y reserva "duplicado" para una lectura publicada otra vez como dato, que es el único tipo que un host podría confundir con una nueva. En la ejecución estable y en la de diez terminaciones, lo recibido es ahora exactamente igual a lo entregado: 1.296.275 y 916.350.
 
-## Qué se ha verificado y qué no
+## Contra qué se ha ejecutado
 
 HotLoop se ha ejecutado con equipos reales y servidores reales, y en hardware real el 2026-11-17.
 

@@ -211,6 +211,6 @@ Les définitions de rapports et les enregistrements d'exécution sont des donné
 
 Ajouter ces deux tables à la liste de sauvegarde est le genre de changement qu'on oublie facilement, le paquet de sauvegarde a donc maintenant des garde-fous. Un test liste chaque table du schéma et échoue si l'une n'est ni dans `backup.Tables` ni dans une liste d'exclusion explicite avec un motif. Un autre vérifie que `Tables` est dans l'ordre des clés étrangères, en lisant les clés étrangères depuis la base de données. Le test aller-retour sème une définition de rapport et une exécution et vérifie les valeurs restaurées et la séquence.
 
-## Ce qui a été vérifié et ce qui ne l'a pas été
+## Ce contre quoi il a tourné
 
 HotLoop a été exécuté sur du vrai matériel et de vrais serveurs, et sur du matériel réel le 2026-11-17.

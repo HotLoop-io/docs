@@ -80,7 +80,7 @@ curl -X DELETE -H "Authorization: Bearer $TOKEN" https://gateway/api/users/olga/
 ```
 
 - **Un PIN è una credenziale.** È memorizzato come hash bcrypt con lo stesso costo di una password, mai in chiaro, mai nel log di sistema e mai in una risposta. L'elenco degli utenti dice solo `hasPin`. Un backup conserva gli hash esattamente come quelli delle password ([Backup e ripristino](/it/iot/backup/)).
-- **Un badge è un valore digitato da un lettore a tastiera.** Non c'è un driver hardware. Un lettore che si comporta come una tastiera digita il numero del badge nell'unico campo del pannello e preme Invio, che è l'invio del modulo. Quindi un badge è un codice come un PIN: ciò che digita il lettore, da 6 a 72 caratteri senza spazi, impostato sull'account nello stesso posto. Leggerlo da un lettore che non si comporta come una tastiera non è realizzato.
+- **Un badge è un valore digitato da un lettore a tastiera.** Non c'è un driver hardware. Un lettore che si comporta come una tastiera digita il numero del badge nell'unico campo del pannello e preme Invio, che è l'invio del modulo. Quindi un badge è un codice come un PIN: ciò che digita il lettore, da 6 a 72 caratteri senza spazi, impostato sull'account nello stesso posto.
 - **Un codice, un account.** Il pannello trova la persona dal solo codice, dato che un lettore di badge non digita un nome utente, quindi impostare un codice che ha già un altro account viene rifiutato.
 - **Il codice viene verificato rispetto a ogni account che ne ha uno,** con lo stesso bcrypt che costa una password, perché un hash con salt non si può cercare per valore. Ci mette tanto quanti sono gli account con un codice, un paio di secondi al massimo con decine di account, e ci mette lo stesso tempo che il codice sia giusto o sbagliato.
 - **Un codice accede con il ruolo dell'account.** Datelo a chi ha il ruolo che deve avere a un pannello. Una sessione kiosk ha le autorizzazioni proprie dell'account e nulla di più ristretto, e il codice di un viewer fa accedere un viewer, le cui scritture il gate rifiuta come sempre.
@@ -252,8 +252,3 @@ Cosa fa un'asserzione valida: la persona ottiene un utente qui la prima volta ch
 
 Un admin locale ha l'ultima parola su qualcuno che la dashboard ha lasciato entrare: disabilitate l'utente e resta fuori, dategli un elenco di autorizzazioni esplicito e lo mantiene. Le scritture hanno ancora bisogno degli interruttori di scrittura del pod; un'asserzione non li amplia mai. Uscire da una sessione creata dalla dashboard non la termina: l'accesso finisce alla prima richiesta che la dashboard smette di firmare.
 
-## Cosa questo non copre ancora
-
-- **Nessun OpenID Connect.** Account locali, più l'asserzione firmata della dashboard EmberNet descritta sopra. Un'integrazione con un provider di identità non è realizzata.
-- **Nessun ruolo per tenant o per sito.** Le autorizzazioni di un utente sono le stesse ovunque giri il Gateway, il che va bene per un solo stabilimento e richiederebbe più riflessione per il riepilogo multisito in `Sites`.
-- **Nessun blocco per un PIN o badge digitato da solo,** solo per una password e per un PIN con il suo nome utente; vedi [Il blocco](#il-blocco-dopo-password-e-pin-errati). Il confronto a tempo costante in `handleLogin` impedisce di enumerare i nomi utente dal tempo di risposta. Una NetworkPolicy o un proxy a monte resta utile davanti all'endpoint di accesso.

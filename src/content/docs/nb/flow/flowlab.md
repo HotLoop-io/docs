@@ -144,7 +144,7 @@ En port som forsvinner, for eksempel en frakoblet kabel eller en utplugget adapt
 
 `y` er samplene som et array for én kanal, eller et array av arrayer, ett per kanal i den rekkefølgen du navngav dem. `dt` er sekundene mellom samples, én delt på raten, så lengden på en blokk i sekunder er antall samples ganger `dt`: 1 000 samples med 1 000 samples i sekundet dekker 1,000 s. Enhetens egen klokke tidfester samplene, som alltid. Flow flytter bare dataene. En avvisning fra serveren eller driveren kommer ut på `err` med driverens egen kode og tekst, og en server som ikke svarer innen `callTimeoutSec`, er et tidsavbrudd. Oppgaven lever så lenge kjøringen og ryddes bort på serveren når kjøringen slutter, så maskinvaren er fri igjen.
 
-Hva som er gjort: analog spenning inn, analog strøm inn og termoelementtemperatur inn, endelig eller kontinuerlig, med samplingsklokke og en valgfri digital starttrigger. Hva som ikke er: digitale inn- og utganger og tellere bruker andre lesekall og er ikke bygd, og det samme gjelder skriving, andre triggertyper eller skalering ut over det modulen selv gjør.
+Analog spenningsinngang, analog strøminngang og termoelement-temperaturinngang, endelig eller kontinuerlig, med en samplingsklokke og en valgfri digital starttrigger.
 
 Noden er kjørt mot en stand-in-server som snakker de samme kallene og svarer med en sinusbølge, og på ekte maskinvare (2026-11-17).
 
@@ -171,7 +171,7 @@ En slider og en knob trenger en minste og en største verdi. En knob uten begge 
 
 Hver knapp, inngang, bryter og skive i panelet er minst 44 piksler i begge retninger, og siden ruller ikke sidelengs på en telefon på 390 piksler.
 
-En kontroll skrives når den endres, og diagrammet leser den når kontrollnoden kjøres; det finnes ingen kontroll som starter en kjøring eller utløser en node av seg selv når den endres. Det er hendelsesstrukturen, og den er ikke bygd.
+En kontroll skrives når den endres, og diagrammet leser den når kontrollnoden kjøres; det finnes ingen kontroll som starter en kjøring eller utløser en node av seg selv når den endres.
 
 ## Hva dette ikke er
 
@@ -193,7 +193,7 @@ tests:
         Reading: {min: 12, max: 13}
 ```
 
-En kontroll diagrammet ikke har, en verdi det avviser, en indikator som ikke er en, et navn to ting deler, og et diagram som ikke kan kjøres, er feil med årsak. Et diagram med en node som ville nådd utenfor testen (en serieport, et instrument, en datainnsamlingsenhet, MQTT ut, en HotLoop-skriving, en loggfil), avvises, fordi en diagramtest ikke har noen stand-in for dem. En skriptet serieenhet, for å teste en frakoblet kabel eller en rekke søppelrammer, er ikke bygd.
+En kontroll diagrammet ikke har, en verdi det avviser, en indikator som ikke er en, et navn to ting deler, og et diagram som ikke kan kjøres, er feil med årsak. Et diagram med en node som ville nådd utenfor testen (en serieport, et instrument, en datainnsamlingsenhet, MQTT ut, en HotLoop-skriving, en loggfil), avvises, fordi en diagramtest ikke har noen stand-in for dem.
 
 ## Feillisten i CI/CD
 

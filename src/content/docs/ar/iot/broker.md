@@ -74,6 +74,6 @@ Zigbee2MQTT هو الحالة الخاصة: جسر واحد يعلن عن كل �
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | يستمع للأجهزة التي تعلن عن نفسها؛ انظر [اكتشاف MQTT](/ar/iot/mqtt-discovery/) |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | بادئة الموضوع التي تصل تحتها الإعلانات |
 
-## ما جرى التحقق منه وما لم يجرِ
+## ما شُغّل عليه
 
 شُغّل HotLoop على معدات حقيقية وخوادم حقيقية، وعلى عتاد حقيقي في 2026-11-17.

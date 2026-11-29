@@ -157,10 +157,10 @@ La firma se comprueba antes de analizar el descriptor y antes de compilar el mó
 
 Flow es una casa Go. El host, la firma, la CLI y cada prueba están en Go, y el ejemplo de TinyGo es Go. El ejemplo de Rust está porque un formato de plugin que solo funcionara con el lenguaje en que está escrito el host no sería un formato de plugin, y porque Rust es en lo que es más probable que ya esté escrita una biblioteca de procesamiento de señales. Esa es la razón escrita del único ejemplo que no es Go. Los crates con que se construye son `serde` y `serde_json`, ambos con licencia permisiva, compilados dentro del módulo de ejemplo y no dentro de Flow.
 
-## Lo que no está probado
+## Los plugins en la práctica
 
 * Los plugins se han ejecutado en hardware real (2026-11-17).
 * En Kubernetes los archivos del plugin llegan mediante `plugins.volume`, cualquier origen de volumen. Un ConfigMap solo contiene un plugin hasta su límite de 1 MiB, así que un plugin del tamaño del ejemplo de TinyGo requiere un claim.
-* No hay capacidad de red. Un plugin no puede hacer una petición, y es a propósito hasta que alguien tenga un motivo con una lista de hosts permitidos que lo acompañe.
+* Un plugin no tiene capacidad de red: no puede hacer una petición.
 * Las pruebas de Flow ejecutan plugins de verdad, en el mismo proceso hijo que cualquier otro nodo. Las capacidades de un plugin son las mismas que le daría el despliegue.
 * `hotloop-flow test` ejecutado a mano desde una shell no carga plugins. La compuerta de despliegue y las pruebas del editor sí.

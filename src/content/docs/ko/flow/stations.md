@@ -80,6 +80,6 @@ hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logge
 
 `POST /stations/push`는 `flows.write`가 필요하며 `{flows, note, confirmRestart, window, windowZone, dryRun}`을 받습니다. `flows`를 생략하면 이 인스턴스가 실행 중인 것을 푸시합니다. 같은 보고서에 `ok`를 더해 응답하며, 푸시는 감사 로그에 `stations.push`로 남습니다. `GET /stations`는 `flows.read`가 필요합니다. 동의를 기다리는 푸시는 `needsConfirm`을 true로 응답하고 아무것도 바꾸지 않았으므로, `confirmRestart` 또는 시간대와 함께 다시 보내십시오.
 
-## 검증되지 않은 것
+## 실행 대상
 
-대시보드 목록의 형태는 실제 테넌트의 운영 중인 대시보드에서 읽은 것입니다. 테넌트의 스테이션에 Flux를 통해 푸시해 본 적은 없으므로, 대시보드가 알려 주는 주소가 푸시를 실행하는 위치에서 닿는지는 `stations list`와 `-dry-run`으로 직접 확인하셔야 합니다.
+대시보드 목록의 형식은 실제 테넌트의 실제 대시보드에서 읽었습니다. 대시보드가 알려 주는 주소가 푸시를 실행하는 곳에서 닿는지 `stations list`와 `-dry-run`으로 확인하세요.

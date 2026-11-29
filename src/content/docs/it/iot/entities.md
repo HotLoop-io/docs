@@ -668,6 +668,6 @@ Il pannello ha lo stato e i suoi timestamp, i controlli, un'ora, sei ore o un gi
 
 La migrazione 0007 aggiunge tre colonne a `write_audit`. Un backup fatto prima di essa si ripristina comunque: il ripristino carica un file con meno colonne della tabella di oggi nelle colonne iniziali e lascia che le nuove prendano i valori predefiniti, perché una migrazione che aggiunge una colonna la aggiunge sempre in coda. Un backup di una versione più recente viene ancora rifiutato. Vedi [Backup e ripristino](/it/iot/backup/).
 
-## Che cosa non c'è ancora
+## Cosa c'è già
 
 Il nucleo, l'albero delle apparecchiature, il comando delle entità attraverso il write gate, le apparecchiature composite, le entità di allarme, le entità in MCP, le automazioni e il flusso in tempo reale, e le schermate ci sono tutti. Vedi la [roadmap di HotLoop](/it/roadmap/). Il `forSec` di un trigger di stato ("acceso per cinque minuti") è in [Automazioni](/it/iot/automations/#mantenere-uno-stato-forsec).

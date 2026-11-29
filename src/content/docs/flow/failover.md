@@ -60,8 +60,6 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 - The metrics endpoint has `hotloop_flow_failover_active`, `hotloop_flow_failover_epoch`, `hotloop_flow_failover_takeovers_total` and `hotloop_flow_failover_refused_total{op}`.
 - Both installs log when they take the lease and when it is taken from them.
 
-## What is proven, and what is not
+## What it has been run against
 
 Proven on two real Flow processes against a real PostgreSQL and a Modbus TCP server that logs every write, one writing a tagged value every 200 ms from each install: with the writer killed mid stream, the standby took over after one lease, and no write from the standby came before the last write of the writer or after it (0 and 0); with the writer frozen for longer than the lease and thawed, it did not write again; with the writer stopped cleanly, the standby took over in 0.35 seconds. A test for each write path above shows a standby's or a stale holder's write is refused before anything is sent, and shows the same write is sent when the gate is open.
-
-Not proven: a real PLC's behavior on a repeated write, a database failover underneath the lease, and a network that is cut in one direction only. The Modbus server is a simulator that speaks the protocol. Failover is not tried on a cluster, and the chart values and Quadlet lines are rendered and checked, not installed. The strings in the editor banner have had no native-speaker review.

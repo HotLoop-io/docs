@@ -227,7 +227,7 @@ Nomi di variabile e valori predefiniti identici a quelli della `RuntimeConfig` d
 
 Più ogni variabile `HOTLOOP_EDGE_PUBLISH_*` che la pagina Edge publish documenta, con una differenza: `HOTLOOP_EDGE_PUBLISH_ENABLED` viene ignorata e l'inoltro è sempre attivo; pubblicare ciò che legge è l'intero scopo di questo binario, non una funzione opzionale come sul Gateway.
 
-## Cosa è stato verificato e cosa no
+## Contro che cosa è stato eseguito
 
 HotLoop è stato eseguito su apparecchiature reali e server reali, e su hardware reale il 2026-11-17.
 

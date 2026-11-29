@@ -80,6 +80,6 @@ Trong chart chúng là `stations.dashboardUrl`, `stations.tenant`, `stations.das
 
 `POST /stations/push` cần `flows.write` và nhận `{flows, note, confirmRestart, window, windowZone, dryRun}`. Bỏ `flows` thì nó đẩy những gì instance này đang chạy. Nó trả lời bằng cùng báo cáo, thêm `ok`, và một lần đẩy nằm trong nhật ký kiểm toán là `stations.push`. `GET /stations` cần `flows.read`. Một lần đẩy đang chờ một lời đồng ý trả lời với `needsConfirm` là true và chưa thay đổi gì: hãy gửi lại với `confirmRestart` hoặc một khung giờ.
 
-## Những gì chưa được chứng minh
+## Đã chạy với những gì
 
-Dạng của danh sách bảng điều khiển được đọc từ bảng điều khiển đang chạy cho một tenant thật. Nó chưa được đẩy tới các trạm của một tenant qua Flux, nên việc địa chỉ mà bảng điều khiển cung cấp có truy cập được từ nơi bạn chạy lệnh đẩy hay không là việc bạn tự kiểm tra bằng `stations list` và `-dry-run`.
+Dạng của danh sách trên bảng điều khiển được đọc từ bảng điều khiển thật của một tenant thật. Hãy kiểm tra bằng `stations list` và một `-dry-run` rằng địa chỉ bảng điều khiển đưa ra truy cập được từ nơi bạn chạy push.

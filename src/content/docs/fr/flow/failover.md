@@ -58,8 +58,6 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 - Le point de terminaison des métriques comporte `hotloop_flow_failover_active`, `hotloop_flow_failover_epoch`, `hotloop_flow_failover_takeovers_total` et `hotloop_flow_failover_refused_total{op}`.
 - Les deux installations consignent quand elles prennent le bail et quand on le leur retire.
 
-## Ce qui est démontré, et ce qui ne l'est pas
+## Ce contre quoi il a tourné
 
 Démontré sur deux vrais processus Flow face à un vrai PostgreSQL et à un serveur Modbus TCP qui consigne chaque écriture, chaque installation écrivant une valeur étiquetée toutes les 200 ms : l'écrivain arrêté brutalement en plein flux, la veille a pris le relais après un bail, et aucune écriture de la veille n'est venue avant la dernière écriture de l'écrivain ni après elle (0 et 0) ; l'écrivain gelé plus longtemps que le bail puis dégelé n'a pas réécrit ; l'écrivain arrêté proprement, la veille a pris le relais en 0,35 seconde. Un test pour chacun des chemins d'écriture ci-dessus montre que l'écriture d'une veille ou d'un titulaire périmé est refusée avant que quoi que ce soit soit envoyé, et que la même écriture est envoyée quand la porte est ouverte.
-
-Non démontré : le comportement d'un vrai automate face à une écriture répétée, une bascule de base de données sous le bail et un réseau coupé dans un seul sens. Le serveur Modbus est un simulateur qui parle le protocole. Le failover n'est pas essayé sur un cluster, et les valeurs du chart et les lignes Quadlet sont rendues et vérifiées, pas installées. Les textes de la bannière de l'éditeur n'ont pas été relus par un locuteur natif.

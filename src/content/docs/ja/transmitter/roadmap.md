@@ -29,3 +29,11 @@ HotLoop Transmitter が今日提供するものを、バージョンごとにま
 * BOOL、SINT、USINT、INT、UINT、DINT、UDINT、LINT、ULINT、REAL、LREAL、STRING、TIME のフィールドと、STRING を除くすべての配列。両方のエンコーディングに対応。
 * ユニキャストとマルチキャストの宛先、publisher id、writer group id、dataset writer id、発行間隔、グループバージョン、構成バージョン。すべてブロックの入力で設定します。
 * ノンブロッキング送信、呼び出しごとの上限付きコスト、送信数・拒否数・スキップ数のカウンター、そしてアプリケーションをフォールトさせないエラー状態。
+
+## 次に
+
+- **ARM64 の CODESYS ランタイム。** Transmitter が CODESYS Control for Linux ARM64 ランタイム上のアプリとして動き、IDE から arm64 デバイスにダウンロードされます。
+- **より多くの CODESYS ランタイムと CPU。** パブリッシャーが、今日動いている Control for Linux SL 4.22.0.0 ランタイムに加えて、より多くの CODESYS ランタイムとプロセッサーファミリーで動きます。
+- **ビッグエンディアン CPU。** Transmitter がビッグエンディアンのプロセッサーから正しい値を発行します。
+- **プラントネットワークをまたぐマルチキャスト。** パブリッシャーが、ほかのホストやほかのセグメントの受信側が読むマルチキャストグループに送信します。
+- **お客様自身のノード。** Transmitter がお客様の PLC ノードで動き、そのプラントの値を HotLoop に発行します。

@@ -161,6 +161,6 @@ Was beim Einspielen geprüft wird, ist das, was bei jeder Wiederherstellung gepr
 
 `--restore-from=<dir>` ist eine Befehlszeilenoption der `hotloop`-Binärdatei, keine Umgebungsvariable, siehe „Eine Sicherung wiederherstellen“ oben.
 
-## Was geprüft wurde und was nicht
+## Wogegen es gelaufen ist
 
 HotLoop wurde gegen echte Anlagen und echte Server betrieben, und am 2026-11-17 auf Bare Metal.

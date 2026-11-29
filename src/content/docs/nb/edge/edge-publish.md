@@ -87,7 +87,7 @@ Ved den belastningen rommer en kø på 64 MiB omtrent to minutter avbrudd: omtre
 
 Dommeren pleide å rapportere 4 000 til 6 000 duplikater i en kjøring uten avbrudd. Vi fanget trafikken for å finne ut hvem sine de var: Hver eneste var en NBIRTH som gjentok den siste verdien til en tagg en tidligere melding allerede hadde båret, med avlesningens eget tidsstempel, og ikke én var en NDATA sendt to ganger. En birth må bære den nåværende verdien til hver metrikk noden har (det er det en birth er til for), og noden sender birth på nytt hver gang en ny tagg dukker opp, så senere births gjentar tidligere. Utgiveren hadde rett og dommeren tok feil. Den teller nå disse separat som øyeblikksbilder og beholder "duplikat" for en avlesning som er publisert på nytt som data, den eneste typen en vert kan ta for ny. I den jevne kjøringen og kjøringen med ti drap er mottatt nå nøyaktig lik overlevert: 1 296 275 og 916 350.
 
-## Hva som er verifisert og hva som ikke er det
+## Det det har kjørt mot
 
 HotLoop er kjørt mot ekte utstyr og ekte servere, og på ekte maskinvare 2026-11-17.
 

@@ -668,6 +668,6 @@ El panel tiene el estado y sus marcas de tiempo, los controles, una hora, seis h
 
 La migración 0007 añade tres columnas a `write_audit`. Una copia de seguridad hecha antes de ella sigue restaurándose: la restauración carga un archivo con menos columnas que la tabla de hoy en las columnas iniciales y deja que las nuevas tomen sus valores por defecto, porque una migración que añade una columna siempre la añade al final. Una copia de una versión más nueva sigue siendo rechazada. Consulte [Copias de seguridad y restauración](/es/iot/backup/).
 
-## Lo que todavía no está aquí
+## Lo que ya está aquí
 
 El núcleo, el árbol de equipos, las órdenes a entidades a través de la puerta de escritura, los equipos compuestos, las entidades de alarma, las entidades en MCP, las automatizaciones y el flujo en vivo, y las pantallas ya están aquí. Consulte la [hoja de ruta de HotLoop](/es/roadmap/). El `forSec` de un disparador de estado ("activo durante cinco minutos") está en [Automatizaciones](/es/iot/automations/#mantener-un-estado-forsec).

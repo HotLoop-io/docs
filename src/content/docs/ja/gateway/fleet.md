@@ -80,6 +80,6 @@ description: "Sparkplug の誕生と終了で Edge Relay を追跡し、現地�
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | デプロイごとに自分で選ぶオプションです。既定では絶対に設定しないでください |
 
-## 検証済みのことと未検証のこと
+## 動かした相手
 
 HotLoop は実際の機器と実際のサーバーを相手に、また 2026-11-17 に実機で動かしました。

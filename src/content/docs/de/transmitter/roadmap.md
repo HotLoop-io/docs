@@ -29,3 +29,11 @@ Was HotLoop Transmitter heute bietet, Version für Version.
 * Felder vom Typ BOOL, SINT, USINT, INT, UINT, DINT, UDINT, LINT, ULINT, REAL, LREAL, STRING und TIME sowie Arrays von allen außer STRING, in beiden Kodierungen.
 * Unicast- und Multicast-Ziele, Publisher-ID, Writer-Group-ID, DataSetWriter-ID, Veröffentlichungsintervall, Gruppenversion und Konfigurationsversion, alle als Eingänge des Bausteins einstellbar.
 * Ein nicht blockierendes Senden, begrenzte Kosten pro Aufruf, Zähler für gesendet, abgelehnt und übersprungen und ein Fehlerzustand, der die Anwendung nie ausfallen lässt.
+
+## Als Nächstes
+
+- **Die ARM64-CODESYS-Runtime.** Transmitter läuft als App auf einer CODESYS-Control-for-Linux-ARM64-Runtime, aus der IDE auf ein arm64-Gerät geladen.
+- **Mehr CODESYS-Runtimes und CPUs.** Der Publisher läuft auf mehr CODESYS-Runtimes und Prozessorfamilien, neben der Control-for-Linux-SL-4.22.0.0-Runtime, auf der er heute läuft.
+- **Big-Endian-CPUs.** Transmitter veröffentlicht korrekte Werte von Big-Endian-Prozessoren.
+- **Multicast über ein Anlagennetz.** Der Publisher sendet an eine Multicast-Gruppe, die Empfänger auf anderen Hosts und anderen Segmenten lesen.
+- **Der eigene Knoten eines Kunden.** Transmitter läuft auf dem SPS-Knoten eines Kunden und veröffentlicht die Werte dieser Anlage an HotLoop.

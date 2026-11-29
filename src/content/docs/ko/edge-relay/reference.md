@@ -227,7 +227,7 @@ error="write /etc/edge-relay/devices.json.tmp: open /etc/edge-relay/devices.json
 
 그리고 Edge Publish 페이지에 문서화된 모든 `HOTLOOP_EDGE_PUBLISH_*` 변수가 있으며, 한 가지 차이가 있습니다. `HOTLOOP_EDGE_PUBLISH_ENABLED`는 무시되고 전달은 항상 켜져 있습니다. 읽은 것을 게시하는 것이 이 바이너리의 존재 이유이므로, Gateway에서처럼 선택 사항인 기능이 아닙니다.
 
-## 검증된 것과 그렇지 않은 것
+## 실행 대상
 
 HotLoop는 실제 장비와 실제 서버를 대상으로 실행했으며, 2026-11-17에는 실제 장비에서도 실행했습니다.
 

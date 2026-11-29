@@ -6,7 +6,7 @@ sidebar:
 editUrl: false
 ---
 
-Trang này nói những gì đã được xuất bản và HotLoop for CODESYS đã được chạy đến đâu.
+Trang này cho biết những gì đã được xuất bản và HotLoop for CODESYS đã chạy với những gì.
 
 ## Những gì đã ra mắt
 
@@ -14,7 +14,7 @@ Trang này nói những gì đã được xuất bản và HotLoop for CODESYS �
 - **Ảnh provisioner.** `ghcr.io/hotloop-io/hotloop-provision` ở 0.3.3 kéo về được mà không cần đăng nhập, cho amd64 và arm64, và chart chạy nó.
 - **Mục trong App Store.** Nó có trong App Store của EmberCORE, và EmberNet cài nó vào tenant của bạn.
 
-## Đã chạy đến đâu
+## Đã chạy với những gì
 
 Chart trên một nút k3s với các giá trị theo dạng Store, một runtime CODESYS Control for Linux SL 4.22.0.0 thật trên cùng nút chạy một chương trình demo, và một ảnh HotLoop Edge.
 
@@ -25,10 +25,10 @@ Chart trên một nút k3s với các giá trị theo dạng Store, một runtim
 - Một lần đăng nhập có chữ ký từ bảng điều khiển đã đăng nhập một người với vai trò người vận hành hoặc quản trị viên, còn ứng dụng sai, tenant sai, bản hết hạn, nhà phát hành sai và bản bị can thiệp đều bị từ chối.
 - Chart đã xuất bản được kết xuất từ chỉ mục trực tiếp bằng Helm.
 
-Trình kết nối bên dưới, driver CODESYS của HotLoop core, đã được kiểm chứng trực tiếp với runtime CODESYS Control for Linux SL 4.22.0.0, cho cả đọc và ghi, và trên phần cứng không có hệ điều hành (2026-11-17). Chức năng ghi có trong trình kết nối, và sản phẩm này không bao giờ bật nó.
+Trình kết nối bên dưới, driver CODESYS của HotLoop core, đã được kiểm chứng trực tiếp với runtime CODESYS Control for Linux SL 4.22.0.0, cho cả đọc và ghi, và trên phần cứng không có hệ điều hành (2026-11-17).
 
 Tất cả những điều đó cũng đã được chạy trên phần cứng không có hệ điều hành (2026-11-17).
 
-## Hồ sơ chưa làm được gì
+## Một profile tạo ra gì
 
-Một hồ sơ tạo ra một màn hình. Nó tạo một thiết bị từ `device`, hoặc nhiều thiết bị thuộc bất kỳ giao thức nào từ `devices`, và cố ý không có cách nào đánh dấu một biến là ghi được từ hồ sơ.
+Một profile tạo ra một màn hình. Nó tạo một thiết bị từ `device`, hoặc nhiều thiết bị của bất kỳ giao thức nào từ `devices`. Việc tiếp theo nằm trong [lộ trình](/vi/codesys/roadmap/).

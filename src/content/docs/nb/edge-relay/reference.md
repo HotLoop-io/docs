@@ -227,7 +227,7 @@ Samme variabelnavn og standardverdier som Gateways egen `RuntimeConfig`; se avsn
 
 Pluss hver `HOTLOOP_EDGE_PUBLISH_*`-variabel siden Edge publish dokumenterer, med én forskjell: `HOTLOOP_EDGE_PUBLISH_ENABLED` ignoreres og videresendingen er alltid på; å publisere det den leser er hele hensikten med denne binærfilen, ikke et valg slik det er på Gateway.
 
-## Hva som er verifisert og hva som ikke er det
+## Det det har kjørt mot
 
 HotLoop er kjørt mot ekte utstyr og ekte servere, og på ekte maskinvare 2026-11-17.
 

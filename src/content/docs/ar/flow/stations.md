@@ -80,6 +80,6 @@ hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logge
 
 يحتاج `POST /stations/push` إلى `flows.write` ويقبل `{flows, note, confirmRestart, window, windowZone, dryRun}`. وإذا حذفت `flows` دفع ما يشغّله هذا المثيل. ويجيب بالتقرير نفسه مع `ok`، ويُسجَّل الدفع في سجل التدقيق باسم `stations.push`. ويحتاج `GET /stations` إلى `flows.read`. والدفع الذي ينتظر موافقة يجيب بـ `needsConfirm` قيمتها true ولم يغيّر شيئًا: أرسله مجددًا مع `confirmRestart` أو نافذة.
 
-## ما لم يثبت
+## ما شُغّل عليه
 
-قُرئ شكل قائمة لوحة المعلومات من لوحة المعلومات المباشرة لمستأجر حقيقي. ولم يُدفع إلى محطات مستأجر عبر Flux، لذلك فإن التحقق من إمكان الوصول إلى العنوان الذي تعطيه لوحة المعلومات من المكان الذي تشغّل منه الدفع أمر عليك، بـ `stations list` و`-dry-run`.
+شكل قائمة لوحة التحكم قُرئ من لوحة تحكم حقيقية لمستأجر حقيقي. تحقق عبر `stations list` و`-dry-run` من أن العنوان الذي تعطيه اللوحة يمكن الوصول إليه من حيث تشغّل الدفع.

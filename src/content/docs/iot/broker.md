@@ -161,6 +161,6 @@ is always the operator's to provide.
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | Listen for devices announcing themselves; see [MQTT discovery](/iot/mqtt-discovery/) |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | The topic prefix announcements arrive under |
 
-## What has and has not been verified
+## What it has been run against
 
 HotLoop has been run against real equipment and real servers, and on bare metal on 2026-11-17.

@@ -29,3 +29,11 @@ Ciò che HotLoop Transmitter offre oggi, versione per versione.
 * Campi BOOL, SINT, USINT, INT, UINT, DINT, UDINT, LINT, ULINT, REAL, LREAL, STRING e TIME, e array di tutti tranne STRING, in entrambe le codifiche.
 * Destinazioni unicast e multicast, publisher id, writer group id, dataset writer id, intervallo di pubblicazione, versione del gruppo e versione della configurazione, tutti impostati come ingressi del blocco.
 * Un invio non bloccante, un costo limitato per chiamata, contatori di inviati, rifiutati e saltati, e uno stato di errore che non manda mai in errore l'applicazione.
+
+## Prossimamente
+
+- **Il runtime CODESYS ARM64.** Transmitter girerà come app su un runtime CODESYS Control for Linux ARM64, scaricata dall'IDE su un dispositivo arm64.
+- **Più runtime e CPU CODESYS.** Il publisher girerà su più runtime e famiglie di processori CODESYS, accanto al runtime Control for Linux SL 4.22.0.0 su cui gira oggi.
+- **CPU big-endian.** Transmitter pubblicherà valori corretti da processori big-endian.
+- **Multicast su una rete d'impianto.** Il publisher invierà a un gruppo multicast letto da ricevitori su altri host e altri segmenti.
+- **Il nodo di un cliente.** Transmitter girerà sul nodo PLC di un cliente, pubblicando i valori di quell'impianto verso HotLoop.

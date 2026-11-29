@@ -161,6 +161,6 @@ Restore it with HotLoop <its version> or a later release
 
 `--restore-from=<dir>`は、環境変数ではなく`hotloop`バイナリのコマンドラインフラグです。上の「バックアップの復元」を参照してください。
 
-## 検証されたことと、されていないこと
+## 動かした相手
 
 HotLoopは、実機と実サーバーを相手に、そして2026-11-17にはベアメタル上で実行されています。

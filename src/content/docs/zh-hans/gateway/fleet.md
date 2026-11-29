@@ -80,6 +80,6 @@ description: "通过 Sparkplug 的出生与死亡消息跟踪每个 Edge Relay�
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | 由各个部署自行选择；绝不要默认开启 |
 
-## 已验证与未验证的内容
+## 已运行的对象
 
 HotLoop 已在真实设备和真实服务器上运行，并于 2026-11-17 在真实硬件上运行过。

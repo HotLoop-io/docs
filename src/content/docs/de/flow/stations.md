@@ -80,6 +80,6 @@ Im Chart sind es `stations.dashboardUrl`, `stations.tenant`, `stations.dashboard
 
 `POST /stations/push` braucht `flows.write` und nimmt `{flows, note, confirmRestart, window, windowZone, dryRun}`. Lassen Sie `flows` weg, sendet es, was diese Instanz ausführt. Es antwortet mit demselben Bericht plus `ok`, und ein Senden steht im Audit-Log als `stations.push`. `GET /stations` braucht `flows.read`. Ein Senden, das auf ein Ja wartet, antwortet mit `needsConfirm` true und hat nichts geändert: Senden Sie es erneut mit `confirmRestart` oder einem Fenster.
 
-## Was nicht belegt ist
+## Wogegen es gelaufen ist
 
-Die Form der Dashboard-Liste wurde am Live-Dashboard für einen echten Tenant gelesen. Es wurde noch nicht über Flux an die Stationen eines Tenants gesendet, also ist es Ihre Sache, mit `stations list` und einem `-dry-run` zu prüfen, ob die vom Dashboard genannte Adresse von dort erreichbar ist, wo Sie senden.
+Die Form der Liste des Dashboards wurde vom echten Dashboard eines echten Mandanten gelesen. Prüfen Sie mit `stations list` und einem `-dry-run`, dass die vom Dashboard gelieferte Adresse von dort erreichbar ist, wo Sie den Push ausführen.

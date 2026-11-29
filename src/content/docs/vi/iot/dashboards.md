@@ -239,5 +239,4 @@ Bảng dữ liệu là `dashboards`, thêm trong migration 0023 cho PostgreSQL, 
 - **Bố cục chính xác đến điểm ảnh.** Cố ý như vậy, như đã nói ở trên. Nếu HMI của một cỗ máy thật sự cần một điều khiển ở vị trí cố định, đó là một màn hình dựng cho cỗ máy ấy, và không phải việc của tính năng này.
 - **Hiển thị theo từng thẻ.** Một màn hình Glass được cấp cho các vai trò; một thẻ thì không. Hai nhóm người xem với các thẻ khác nhau là hai màn hình Glass.
 - **Bản đồ ô.** Xem thẻ `map`.
-- **Giữ nút.** Một nút ghi một lần khi bấm. Một điều khiển tức thời ghi khi nhấn và ghi lại khi thả là một thẻ khác và chưa được xây dựng.
 - **Màn hình Glass trong Edge Relay.** Nó không có giao diện.

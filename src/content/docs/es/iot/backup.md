@@ -161,6 +161,6 @@ Lo que se comprueba al entrar es lo que se comprueba en cualquier restauración:
 
 `--restore-from=<dir>` es una opción de línea de comandos del binario `hotloop`, no una variable de entorno; consulte "Restaurar una copia" más arriba.
 
-## Qué se ha verificado y qué no
+## Contra qué se ha ejecutado
 
 HotLoop se ha ejecutado con equipos reales y servidores reales, y en bare metal el 2026-11-17.

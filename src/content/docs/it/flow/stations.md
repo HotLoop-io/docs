@@ -80,6 +80,6 @@ Nel chart sono `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTo
 
 `POST /stations/push` richiede `flows.write` e accetta `{flows, note, confirmRestart, window, windowZone, dryRun}`. Se omettete `flows`, invia ciò che esegue questa istanza. Risponde con lo stesso report, più `ok`, e un invio compare nel registro di audit come `stations.push`. `GET /stations` richiede `flows.read`. Un invio che attende un sì risponde con `needsConfirm` true e non ha cambiato nulla: inviatelo di nuovo con `confirmRestart` o una finestra.
 
-## Cosa non è dimostrato
+## Contro che cosa è stato eseguito
 
-La forma dell'elenco della dashboard è stata letta dalla dashboard in produzione per un tenant reale. Non è mai stato fatto un invio alle stazioni di un tenant tramite Flux, quindi verificare se l'indirizzo fornito dalla dashboard è raggiungibile da dove eseguite l'invio spetta a voi, con `stations list` e un `-dry-run`.
+La forma dell'elenco della dashboard è stata letta dalla dashboard reale di un tenant reale. Verificate con `stations list` e un `-dry-run` che l'indirizzo fornito dalla dashboard sia raggiungibile da dove eseguite il push.

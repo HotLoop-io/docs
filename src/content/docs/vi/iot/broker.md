@@ -74,6 +74,6 @@ Gói này không tạo chứng chỉ riêng, tự ký hay loại nào khác, vì
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | Lắng nghe các thiết bị tự thông báo; xem [khám phá MQTT](/vi/iot/mqtt-discovery/) |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | Tiền tố topic mà các thông báo đến dưới đó |
 
-## Những gì đã được xác minh và chưa được xác minh
+## Đã chạy với những gì
 
 HotLoop đã được chạy với thiết bị thật và máy chủ thật, và trên phần cứng thật vào 2026-11-17.

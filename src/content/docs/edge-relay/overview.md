@@ -35,7 +35,7 @@ Nothing on the relay decides who may restart it or push it a device file. The Ga
 
 So lock the broker down. Its ACL should let only the Gateway's own credentials publish NCMD and the config topic. And put TLS on the broker before you push a device file with passwords in it: a push is published retained, and anyone who can subscribe to that topic can read every credential in the file.
 
-## How far it has been proven
+## What it has been run against
 
 Edge Relay has been run end to end against a real Mosquitto broker, with a reading going through the whole binary and arriving at a plain MQTT subscriber as a correctly valued Sparkplug B NDATA. Fleet commands and config push, including a push retained before the relay even started, have been run against a real broker, and the live apply has been run against real Modbus TCP and OPC UA devices: one push adds a device, removes one, changes another, and leaves a fourth alone, with no NDEATH and no dropped session on the one that did not change. A change applied while the broker is cut off and readings are piling up drains the whole queue afterwards.
 

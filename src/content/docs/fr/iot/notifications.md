@@ -485,6 +485,6 @@ La réponse indique le résultat propre de chaque canal plutôt qu'un simple suc
 }
 ```
 
-## Ce qui a été vérifié et ce qui ne l'a pas été
+## Ce contre quoi il a tourné
 
 HotLoop a été exécuté contre de vrais équipements et de vrais serveurs, et sur machine nue le 2026-11-17.

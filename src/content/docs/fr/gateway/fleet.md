@@ -80,6 +80,6 @@ Deux couches, délibérément pas une seule :
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | À activer par déploiement ; ne le réglez jamais par défaut |
 
-## Ce qui a été vérifié et ce qui ne l'a pas été
+## Ce contre quoi il a tourné
 
 HotLoop a été exécuté face à de vrais équipements et de vrais serveurs, et sur du matériel réel le 2026-11-17.

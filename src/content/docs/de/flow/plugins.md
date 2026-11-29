@@ -157,10 +157,10 @@ Die Signatur wird geprüft, bevor der Descriptor geparst und bevor das Modul kom
 
 Flow ist ein Go-Haus. Der Host, das Signieren, die CLI und jeder Test sind Go, und das TinyGo-Beispiel ist Go. Das Rust-Beispiel gibt es, weil ein Plugin-Format, das nur für die Sprache funktionierte, in der der Host geschrieben ist, kein Plugin-Format wäre, und weil Rust die Sprache ist, in der eine Signalverarbeitungsbibliothek am ehesten schon geschrieben ist. Das ist die schriftliche Begründung für das eine Nicht-Go-Beispiel. Die Crates, mit denen es gebaut wird, sind `serde` und `serde_json`, beide permissiv lizenziert, in das Beispielmodul hineinkompiliert und nicht in Flow.
 
-## Was nicht bewiesen ist
+## Plugins in der Praxis
 
 * Plugins wurden auf Bare Metal ausgeführt (2026-11-17).
 * Auf Kubernetes kommen die Plugin-Dateien über `plugins.volume`, jede Volume-Quelle. Eine ConfigMap fasst ein Plugin nur bis zu ihrem Limit von 1 MiB, ein Plugin von der Größe des TinyGo-Beispiels braucht also einen Claim.
-* Es gibt keine Netzwerk-Capability. Ein Plugin kann keine Anfrage stellen, und das ist Absicht, bis jemand einen Grund mit einer passenden Host-Allowlist hat.
+* Ein Plugin hat keine Netzwerkfähigkeit: Es kann keine Anfrage stellen.
 * Flow-Tests führen Plugins echt aus, im selben Kindprozess wie jeden anderen Knoten. Die Capabilities eines Plugins sind dieselben, die das Deploy ihm geben würde.
 * `hotloop-flow test`, von Hand in einer Shell ausgeführt, lädt keine Plugins. Das Deploy-Gate und die Testläufe des Editors tun es.

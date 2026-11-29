@@ -227,7 +227,7 @@ Tên biến và giá trị mặc định giống hệt `RuntimeConfig` của ch�
 
 Cộng với mọi biến `HOTLOOP_EDGE_PUBLISH_*` mà trang Edge Publish ghi, với một khác biệt: `HOTLOOP_EDGE_PUBLISH_ENABLED` bị bỏ qua và việc chuyển tiếp luôn bật, vì xuất bản những gì nó đọc là toàn bộ mục đích của tệp nhị phân này, không phải một tính năng tùy chọn như trên Gateway.
 
-## Những gì đã được xác minh và chưa được xác minh
+## Đã chạy với những gì
 
 HotLoop đã được chạy với thiết bị thật và máy chủ thật, và trên phần cứng thật vào 2026-11-17.
 

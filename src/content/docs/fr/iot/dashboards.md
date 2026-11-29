@@ -239,5 +239,4 @@ La table est `dashboards`, ajoutée dans la migration 0023 pour PostgreSQL, Time
 - **Des dispositions exactes au pixel.** Exprès, voir plus haut. Si l'IHM d'une machine a vraiment besoin d'une commande à un endroit fixe, c'est un écran construit pour cette machine, et ce n'est pas ce que ceci est.
 - **Une visibilité par carte.** Un écran Glass est proposé à des rôles ; une carte non. Deux publics avec des cartes différentes sont deux écrans Glass.
 - **Une carte à tuiles.** Voir la carte `map`.
-- **Maintenir un bouton.** Un bouton écrit une fois à l'appui. Une commande momentanée qui écrit à l'appui et de nouveau au relâchement est une autre carte et n'est pas construite.
 - **Des écrans Glass dans l'Edge Relay.** Il n'a pas d'interface.

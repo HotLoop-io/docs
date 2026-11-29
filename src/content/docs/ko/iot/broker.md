@@ -74,6 +74,6 @@ SMTP 채널이 단일 연결 안에서 STARTTLS로 업그레이드하는 것과 
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | 스스로를 알리는 장치를 수신, [MQTT 디스커버리](/ko/iot/mqtt-discovery/) 참조 |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | 알림이 도착하는 토픽 접두사 |
 
-## 검증된 것과 그렇지 않은 것
+## 실행 대상
 
 HotLoop는 실제 장비와 실제 서버를 대상으로 실행했으며, 2026-11-17에는 실제 장비에서도 실행했습니다.

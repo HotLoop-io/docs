@@ -239,5 +239,4 @@ Tabellen er `dashboards`, lagt til i migrering 0023 for PostgreSQL, TimescaleDB 
 - **Pikselnøyaktige oppsett.** Med vilje, se over. Hvis en maskins HMI virkelig trenger en kontroll på et fast sted, er det en skjerm bygd for den maskinen, og det er ikke det dette er.
 - **Synlighet per kort.** Et Glass-skjermbilde tilbys roller; et kort ikke. To målgrupper med ulike kort er to Glass-skjermbilder.
 - **Et flisekart.** Se `map`-kortet.
-- **Å holde en knapp.** En knapp skriver én gang når den trykkes. En momentan kontroll som skriver ved trykk og igjen ved slipp, er et annet kort og er ikke bygd.
 - **Glass-skjermbilder i Edge Relay.** Det har ikke noe brukergrensesnitt.

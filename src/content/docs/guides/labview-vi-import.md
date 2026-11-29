@@ -44,7 +44,7 @@ LabVIEW numbers its primitives, and the table of what each number does belongs t
 
 The dialog also says, every time, that these are not read: the settings inside nodes, the front panel controls' defaults, ranges, and formats, the front panel layout, and the contents of the VIs it calls. Each called VI is another file, so import it too.
 
-## How far it has been proven
+## What it has been run against
 
 The reader was run over all 425 VIs of the MIT-licensed NI icon editor, saved by LabVIEW. The number of wires it reads equals the number of signals the independent pylabview reader finds in the same file on every one, with no wire missing a source or an owner and no VI refused. [FlowLab](/flow/flowlab/) has the rest of the diagram model, and the [Flow quick start](/flow/quick-start/) gets you a runtime to import into.
 
