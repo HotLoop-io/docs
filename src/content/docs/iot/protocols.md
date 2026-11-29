@@ -1110,9 +1110,7 @@ neither is reported with both tried, because the usual reasons look the same: a
 wrong address or port, a firewall, a device that is down, or a device on a
 network behind a router.
 
-**One BACnet network.** HotLoop talks to every device it can send a UDP datagram
-to. For a controller on an MS/TP trunk behind a BACnet router, address the router's own
-BACnet/IP side, or put a gateway in front: see [gateway mode](#everything-else-gateway-mode).
+**One BACnet network.** HotLoop talks to every device it can send a UDP datagram to. For a controller on an MS/TP trunk behind a BACnet router, address the router's own BACnet/IP side, or put a gateway in front: see [gateway mode](#everything-else-gateway-mode).
 
 `Browse` reads the device's own object (its name, vendor, model and firmware),
 its object list, and every object HotLoop reads: name, description, units,

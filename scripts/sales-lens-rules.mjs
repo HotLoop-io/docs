@@ -164,15 +164,6 @@ export const PRE = {
     { sub: [ws('The method and the rest of the caveats are in docs/bench/.'), 'The [benchmarks page](/flow/benchmarks/) has the method and the caveats.'] },
   ],
   'iot/protocols': [
-    { sub: [ws('## Native drivers'), `## EtherNet/IP gateway software for the plant floor
-
-Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Try HotLoop free](/iot/install/).
-
-## Is HotLoop a PLC gateway for more than Modbus?
-
-Yes. HotLoop ships eighteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
-
-## Native drivers`] },
     { sub: [ws('A bare string is rejected as an address. gopcua would happily read `Temperature` as `ns=0;s=Temperature`, which means a typo parses cleanly into a node that does not exist and the tag reads bad forever.'),
       'A bare string is rejected as an address. Read as `ns=0;s=Temperature`, a typo would parse cleanly into a node that does not exist and the tag would read bad forever.'] },
     { sub: [ws("Every OPC UA server has one, and on opc-plc it was hundreds of variables mixed in with the plant's own."), "Every OPC UA server has one, and it can be hundreds of variables mixed in with the plant's own."] },
@@ -590,4 +581,13 @@ add('flow/flowlab',
   { cut: /A scripted serial device, to test a cable pull or a run of garbage frames, is not built/ });
 add('iot/dashboards', { drop: /^- \*\*Holding a button\.\*\*/ });
 add('iot/protocols', { sub: [ws("HotLoop's Sparkplug edge node and Edge Relay against Ignition's MQTT Engine are next and not done."), "Next: HotLoop's Sparkplug edge node and Edge Relay will run against Ignition's MQTT Engine."] });
+// The keyword block goes in front of the Native drivers heading, which the page gets from the rename in the page rules above, so it has to run after them (it was in PRE, where the heading does not exist yet).
+add('iot/protocols', { sub: [ws('## Native drivers'), `## EtherNet/IP gateway software for the plant floor
 
+Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Try HotLoop free](/iot/install/).
+
+## Is HotLoop a PLC gateway for more than Modbus?
+
+Yes. HotLoop ships eighteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+
+## Native drivers`] });
