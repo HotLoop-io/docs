@@ -38,7 +38,7 @@ Cada definición de alarma recibe también una **entidad de alarma**, del mismo 
 
 Dar una orden a una entidad de control (encender un interruptor, fijar un número) es una llamada a un servicio, y una llamada a un servicio son escrituras de tags a través de `runtime.Manager.Write` y la puerta de escritura, como cualquier otra escritura. No hay otra puerta. Consulte [Servicios](#servicios).
 
-Un equipo que es más de un tag (una bomba con una orden de marcha, un contacto de marcha y un fallo; una válvula con finales de carrera; un lazo PID) es un **compuesto** que usted construye a propósito con los tags de los que está hecho. Consulte [Equipos compuestos](#equipos-compuestos).
+Un equipo que es más de un tag (una bomba con una orden de marcha, un contacto de marcha y un fallo; una válvula con finales de carrera; un lazo PID) es un **compuesto** que usted construye con los tags de los que está hecho. Consulte [Equipos compuestos](#equipos-compuestos).
 
 ## ID de entidad
 
@@ -75,7 +75,7 @@ Eliminar un dispositivo entero es distinto: sus entidades se van con él, igual 
 
 Las entidades de alarma siguen a sus definiciones de alarma con las mismas reglas: si elimina la definición, su entidad queda huérfana; si guarda una definición con el mismo id, se readopta.
 
-Un compuesto nunca queda huérfano. Se construyó a propósito, así que permanece hasta que alguien lo elimine; mientras falta uno de sus tags, está `unavailable`.
+Un compuesto nunca queda huérfano. Se construyó así que permanece hasta que alguien lo elimine; mientras falta uno de sus tags, está `unavailable`.
 
 `DELETE /api/entities/{entity_id}` elimina un compuesto o una huérfana. Rechaza (409) la entidad de un tag o de una definición de alarma que todavía tiene lo que envuelve, y dice cómo se retira: elimine el tag o la definición y después la huérfana. Eliminar una entidad viva solo haría que la siguiente sincronización la volviera a poner con un id nuevo, y rompería entretanto todo lo que la nombra. Para quitarla de las pantallas, ocúltela o deshabilítela.
 
@@ -182,7 +182,7 @@ Una clase de dispositivo dice qué es un valor (`temperature`, `pressure`, `volu
 
 ## API
 
-Los endpoints de entidades usan nombres de campo en snake_case (`entity_id`, `last_changed`) en lugar del camelCase habitual de esta API. Es a propósito: la API de entidades existe para que cualquier cosa que ya entienda esa forma entienda esta.
+Los endpoints de entidades usan nombres de campo en snake_case (`entity_id`, `last_changed`) en lugar del camelCase habitual de esta API. La API de entidades existe para que cualquier cosa que ya entienda esa forma entienda esta.
 
 | Endpoint | Permiso | Qué hace |
 |---|---|---|
@@ -633,7 +633,7 @@ Ambos siguen el gancho `OnStateChanged` del motor, y por eso importan las reglas
 
 **Entidades** enumera todas las entidades bajo su lugar en el árbol de equipos (el suyo propio o, si no, el de su dispositivo), con el árbol al lado, y filtra por lugar, dominio, etiqueta, texto y calidad. Dentro de un lugar va primero el equipo (alarmas, motores, válvulas, lazos, selects, botones, contadores), luego lo que admite órdenes y por último las lecturas en bruto.
 
-Por defecto la pantalla muestra cada señal una sola vez. El modelo de entidades da a propósito varias entidades a un mismo punto, y cada una conserva su id, pero dibujadas como tarjetas son la misma señal dos o tres veces: un tag armado es un sensor y un interruptor, y un tag vinculado a un motor sigue siendo su propio sensor. En una línea real eso duplicaba aproximadamente las tarjetas y sepultaba los equipos. Por eso la pantalla las agrupa:
+Por defecto la pantalla muestra cada señal una sola vez. El modelo de entidades da varias entidades a un mismo punto, y cada una conserva su id, pero dibujadas como tarjetas son la misma señal dos o tres veces: un tag armado es un sensor y un interruptor, y un tag vinculado a un motor sigue siendo su propio sensor. En una línea real eso duplicaba aproximadamente las tarjetas y sepultaba los equipos. Por eso la pantalla las agrupa:
 
 - La entidad de lectura de un tag queda detrás de su entidad de control. El interruptor o el número es la tarjeta, ya que muestra el estado en vivo, y su panel dice "también disponible como" con el entity_id del sensor, para quien esté conectando una automatización o un agente.
 - Un tag vinculado a un compuesto queda dentro del compuesto, con sus dos entidades. El panel del compuesto enumera sus señales: los roles, el tag, lo que lee ahora y los entity_id de lectura y de control. Un tag que está en dos compuestos entra en el primero por nombre.

@@ -310,7 +310,7 @@ attrs['switch.press_01_pump']['armed'] == true
 
 ### apply_recipe
 
-应用一个[配方](/zh-hans/iot/recipes/)：一组一起下发的设定值，一个产品牌号或一次换产。`params` 是它的参数，`paramExpressions` 在步骤运行时求值并合并覆盖其上；`version` 会刻意应用较旧的版本，省略则表示当前版本。
+应用一个[配方](/zh-hans/iot/recipes/)：一组一起下发的设定值，一个产品牌号或一次换产。`params` 是它的参数，`paramExpressions` 在步骤运行时求值并合并覆盖其上；`version` 会应用较旧的版本，省略则表示当前版本。
 
 ```json
 {
@@ -363,7 +363,7 @@ attrs['switch.press_01_pump']['armed'] == true
 | `restart` | 放弃当前运行并重新开始 |
 | `parallel` | 两个一起运行 |
 
-`queue` 被刻意限制为最多一个待运行。跟不上的规则否则会攒下一堆命令，全部砸向一个状态早已变化的工厂。
+`queue` 被限制为最多一个待运行。跟不上的规则否则会攒下一堆命令，全部砸向一个状态早已变化的工厂。
 
 `minIntervalSec` 不管触发频率如何都限制速率，防止抖动的变量把设备折腾坏。从界面或 MCP 手动运行会绕过速率限制（有人是故意的），但不会绕过运行模式（两次并发运行同样危险，不管是谁启动的）。
 

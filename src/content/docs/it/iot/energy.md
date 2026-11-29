@@ -99,8 +99,8 @@ I filtri `meters` e `per` del costo per unità sono parametri di query REST.
 
 Lo conservano tre tabelle (migrazione 0029): `energy_meters`, `energy_meter_state` e `energy_buckets`, tutte nel backup. La migrazione 0030 aggiunge il prezzo di potenza ai contatori e a ogni intervallo. Le migrazioni si limitano ad aggiungere. Un intervallo pesa circa 100 byte, quindi un contatore pesa circa 3,5 MB all'anno.
 
-## Che cosa non fa
+## Che cosa configurate
 
-* **Non conosce i vostri turni.** Un turno viene indicato nella richiesta, come `shift:06:00-14:00`; non c'è un elenco dei turni dell'impianto da cui scegliere, e un turno che non cade su un quarto d'ora viene rifiutato perché gli intervalli sono quarti d'ora.
-* **Non fattura la potenza per voi.** L'addebito è il quarto d'ora più alto della finestra per il prezzo; i meccanismi a scatto, le potenze minime e gli addebiti per fattore di potenza di un fornitore non ci sono.
-* **Non legge un contatore per voi.** Prima arriva il tag: aggiungete il dispositivo (Modbus, MQTT, OPC UA, oppure Emberburn per uno simulato), poi create il contatore.
+* **Indicate un turno nella richiesta.** Un turno si indica come `shift:06:00-14:00`, su un quarto d'ora, perché gli intervalli sono quarti d'ora.
+* **La potenza impegnata è il quarto d'ora più alto.** L'addebito è il quarto d'ora più alto della finestra moltiplicato per il prezzo. Ratchet, potenze minime e addebiti del fattore di potenza dell'azienda elettrica spettano a lei da applicare a quelle cifre.
+* **Prima arriva il tag.** Aggiungete il dispositivo (Modbus, MQTT, OPC UA, o Emberburn per uno simulato), poi create il contatore.

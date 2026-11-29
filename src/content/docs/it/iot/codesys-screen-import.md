@@ -42,17 +42,17 @@ Il rapporto ha i consueti `problems`, `warnings` e `remapped`, e un `conversion`
 
 Ogni elemento mantiene la sua posizione in pixel: la pagina è la scheda dei simboli, disegnata come un'unica immagine scalata, quindi la schermata mantiene la sua forma a qualsiasi dimensione e su un telefono.
 
-## Cosa non passa
+## Come passa il resto
 
 Detto nell'importazione, una riga ciascuno, mai scartato in silenzio:
 
-* un tipo di elemento senza simbolo HotLoop (un grafico di tracce, una tabella, un cursore, un elemento immagine e il resto della casella degli strumenti),
-* una variabile che è un'espressione (`Temp * 2`, `a AND b`, un elemento di array): HotLoop mostra un tag, quindi aggiungete un tag per l'espressione e puntate una lettura su di esso,
-* una variabile di invisibilità o di cambio colore su una forma disegnata nell'immagine di sfondo (una tubazione, un recipiente, una cornice): l'immagine è una sola, quindi la forma c'è sempre e mantiene il suo colore. Detto nell'importazione, con la variabile,
-* qualsiasi altra impostazione guidata da un valore del PLC (una variabile di colore per riempimento, cornice o testo, un movimento, un lampeggio, un elenco di testi): il simbolo c'è com'era disegnato, e la regola viene segnalata quando la sua variabile è una variabile semplice,
-* una curva di Bézier viene disegnata come linee rette tra i suoi punti, e un elemento ruotato non viene ruotato,
-* la dimensione della pagina, che l'esportazione non contiene: la pagina è grande quanto l'elemento più esterno, più un margine,
-* il testo più lungo di 40 caratteri viene tagliato, e i quadranti sono numeri, non quadranti.
+* **Gli elementi senza simbolo HotLoop** (una traccia, una tabella, un cursore, un elemento immagine e il resto della casella degli strumenti) sono elencati con il motivo, così posizionate una scheda HotLoop per ciascuno.
+* **Una variabile che è un'espressione** (`Temp * 2`, `a AND b`, un elemento di array): HotLoop mostra un tag, quindi aggiungete un tag per l'espressione e puntate un indicatore su di esso.
+* **Una variabile di invisibilità o di cambio colore su una forma disegnata nell'immagine di sfondo** (un tubo, un serbatoio, una cornice): l'immagine è una sola, quindi la forma resta disegnata e mantiene il colore, e l'importazione lo dice con la variabile.
+* **Qualsiasi altra impostazione guidata da un valore del PLC** (una variabile di colore per riempimento, cornice o testo, un movimento, un lampeggio, un elenco di testi): il simbolo arriva com'era disegnato, e la regola viene segnalata quando la sua variabile è semplice.
+* **Una curva di Bézier** è disegnata come segmenti retti tra i suoi punti, e un elemento ruotato mantiene il suo posto ed è disegnato non ruotato.
+* **La dimensione della pagina**, che l'esportazione non conserva: la pagina è grande quanto l'elemento più esterno, più un margine.
+* **Il testo più lungo di 40 caratteri** viene tagliato, e i quadranti arrivano come numeri.
 
 Gli stili di testo, i caratteri e i colori dello stile CODESYS sono quelli di HotLoop: la schermata segue il tema di HotLoop.
 

@@ -5,7 +5,7 @@ sidebar:
   label: "설치"
 ---
 
-HotLoop IoT는 4.18.10에서 처음 출시되었습니다. 이미지는 amd64, arm64, arm/v7용으로 빌드된 `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`이고, 차트는 나머지 제품군과 같은 Helm 저장소에 있는 `hotloop-iot`입니다. 둘 다 로그인 없이 받을 수 있습니다. Docker나 Compose 경로는 의도적으로 없으며, 세션과 함께 사라지는 셸에서 실행한 단순한 `podman run`은 설치가 아닙니다.
+HotLoop IoT는 4.18.10에서 처음 출시되었습니다. 이미지는 amd64, arm64, arm/v7용으로 빌드된 `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`이고, 차트는 나머지 제품군과 같은 Helm 저장소에 있는 `hotloop-iot`입니다. 둘 다 로그인 없이 받을 수 있습니다. Docker나 Compose 경로는 없으며, 세션과 함께 사라지는 셸에서 실행한 단순한 `podman run`은 설치가 아닙니다.
 
 방법은 두 가지입니다. 클러스터에는 Helm을 씁니다. 클러스터가 없는 Pi, NUC, 작은 산업용 PC에는 Podman Quadlet을 씁니다. 어느 쪽이든 데이터베이스는 한 번만 고르면 됩니다. PostgreSQL 17(기본값) 또는 데이터베이스 컨테이너가 전혀 없는 SQLite 파일입니다.
 
@@ -102,7 +102,7 @@ SQLite 파일을 대신 쓰려면 `iot/sqlite/`의 파일만 쓰고 위 디렉�
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-새 이미지는 올라오면서 데이터베이스를 마이그레이션하고, 시작하지 못하면 Podman이 이전 이미지로 되돌립니다. 데이터베이스 컨테이너는 의도적으로 `:stable`을 따르지 않습니다. 업데이트가 하는 일, 롤백이 되돌릴 수 없는 것, 지시할 때까지 업데이트를 보류하는 방법은 [안전한 업데이트](/ko/install/auto-update/)에 있습니다. 업데이트를 켜기 전에 백업을 받으세요.
+새 이미지는 올라오면서 데이터베이스를 마이그레이션하고, 시작하지 못하면 Podman이 이전 이미지로 되돌립니다. 데이터베이스 컨테이너는, 그래서 데이터베이스 업그레이드는 항상 직접 하는 단계입니다 `:stable`을 따르지 않습니다. 업데이트가 하는 일, 롤백이 되돌릴 수 없는 것, 지시할 때까지 업데이트를 보류하는 방법은 [안전한 업데이트](/ko/install/auto-update/)에 있습니다. 업데이트를 켜기 전에 백업을 받으세요.
 
 ## 상위 제품으로 옮기기
 

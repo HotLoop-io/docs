@@ -104,7 +104,7 @@ Quando salvate il dispositivo, inviate il segnaposto (o lasciate fuori la chiave
 
 La maggior parte dell'API è in camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), come dalla prima versione e come richiede il contratto `TagValue` della dashboard EmberNet.
 
-Gli endpoint di entità, stati, servizi, apparecchiature ed etichette sono in snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). È voluto: l'API delle entità usa la forma comune di entità, stato e servizio, così tutto ciò che già la parla parla anche questa, e l'albero delle apparecchiature è il registro delle aree del modello di entità, con la forma attesa dagli stessi consumatori. Dove i due si incontrano, ciascun lato mantiene la propria scrittura: un dispositivo ha `equipmentId`, un'entità ha `equipment_id`.
+Gli endpoint di entità, stati, servizi, apparecchiature ed etichette sono in snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). L'API delle entità usa la forma comune di entità, stato e servizio, così tutto ciò che già la parla parla anche questa, e l'albero delle apparecchiature è il registro delle aree del modello di entità, con la forma attesa dagli stessi consumatori. Dove i due si incontrano, ciascun lato mantiene la propria scrittura: un dispositivo ha `equipmentId`, un'entità ha `equipment_id`.
 
 ### Orari, durate e chiavi dei tag
 
@@ -427,7 +427,7 @@ Per il kubelet e i load balancer. Nessuno dei due ha bisogno di una sessione: un
 
 ### `GET /healthz`
 
-Liveness. `200` con il testo `ok` finché il processo serve HTTP. Non tocca il database, di proposito: un'interruzione del database deve togliere il pod dalla rotazione, non farlo riavviare in un ciclo.
+Liveness. `200` con il testo `ok` finché il processo serve HTTP. Non tocca il database: un'interruzione del database deve togliere il pod dalla rotazione, non farlo riavviare in un ciclo.
 
 ### `GET /readyz`
 
@@ -1515,7 +1515,7 @@ La toglie da tutto ciò che la porta. `{"deleted":"critical"}`, oppure `404`.
 
 ### `PUT /api/devices/{id}/labels`
 
-`{"labels": ["critical"]}` sostituisce l'intero insieme di un dispositivo. Risponde `{"id":"tank-farm","labels":["critical"]}`. Ogni etichetta deve esistere (`400` con i nomi di quelle mancanti), e anche il dispositivo (`404`). Le etichette non fanno parte di `POST /api/devices` di proposito: ogni client che salva un dispositivo invia il dispositivo intero senza di esse, e le cancellerebbe a ogni salvataggio.
+`{"labels": ["critical"]}` sostituisce l'intero insieme di un dispositivo. Risponde `{"id":"tank-farm","labels":["critical"]}`. Ogni etichetta deve esistere (`400` con i nomi di quelle mancanti), e anche il dispositivo (`404`). Le etichette non fanno parte di `POST /api/devices`: ogni client che salva un dispositivo invia il dispositivo intero senza di esse, e le cancellerebbe a ogni salvataggio.
 
 ## Allarmi
 
@@ -1809,7 +1809,7 @@ La applica. Gli operatori hanno `recipes.apply`. Una ricetta che nomina un perme
 {"params":{"speed":250},"reason":"grade A for the 2pm run","version":0,"resume":0}
 ```
 
-Tutto è facoltativo, e il corpo pure. `version` applica di proposito una versione più vecchia; se omessa, quella corrente. `resume` è l'id di una precedente applicazione di questa ricetta che si è fermata a metà: i suoi obiettivi che non erano stati scritti partono come una nuova applicazione, con la sua versione e i suoi parametri, e `parent` dice quale completa.
+Tutto è facoltativo, e il corpo pure. `version` applica una versione più vecchia; se omessa, quella corrente. `resume` è l'id di una precedente applicazione di questa ricetta che si è fermata a metà: i suoi obiettivi che non erano stati scritti partono come una nuova applicazione, con la sua versione e i suoi parametri, e `parent` dice quale completa.
 
 Risponde quando ogni valore è stato scritto e riletto, cosa che richiede al massimo il `verify_sec` della ricetta:
 
@@ -2038,7 +2038,7 @@ Sostituisce l'intera politica, non è una patch, e risponde ciò che rispondereb
 
 ### `POST /api/notify/ack/{token}`
 
-Il pulsante **Riconosci** di una notifica ntfy. Il telefono che lo preme non ha una sessione da inviare, quindi **nessuna sessione e nessun permesso**: il token firmato nel percorso è l'autorizzazione, e tutto ciò che autorizza è riconoscere un'occorrenza di un allarme, una volta, prima che scada (`HOTLOOP_NOTIFY_ACK_TTL`, 12 ore per impostazione predefinita). Un pulsante del viaggio di ieri non può riconoscere quello di oggi. È un `POST` di proposito: le anteprime dei link e gli scanner di sicurezza aprono i link da soli, e un allarme non deve mai essere riconosciuto da un robot. Nessun corpo. Risponde con l'allarme riconosciuto (la forma, dal gestore; gli altri esempi di questo documento sono stati catturati da un Gateway in esecuzione, questo no, perché quel Gateway non aveva ntfy):
+Il pulsante **Riconosci** di una notifica ntfy. Il telefono che lo preme non ha una sessione da inviare, quindi **nessuna sessione e nessun permesso**: il token firmato nel percorso è l'autorizzazione, e tutto ciò che autorizza è riconoscere un'occorrenza di un allarme, una volta, prima che scada (`HOTLOOP_NOTIFY_ACK_TTL`, 12 ore per impostazione predefinita). Un pulsante del viaggio di ieri non può riconoscere quello di oggi. È un `POST`: le anteprime dei link e gli scanner di sicurezza aprono i link da soli, e un allarme non deve mai essere riconosciuto da un robot. Nessun corpo. Risponde con l'allarme riconosciuto (la forma, dal gestore; gli altri esempi di questo documento sono stati catturati da un Gateway in esecuzione, questo no, perché quel Gateway non aveva ntfy):
 
 ```json
 {"acknowledged":true,"alarmId":"extruder-temp-hi","name":"Extruder temperature high","state":"ack-active","ackedBy":"notify:ntfy"}
@@ -2064,7 +2064,7 @@ La risposta porta `Access-Control-Allow-Origin: *` così che l'app web di ntfy p
 
 ## Backup
 
-Snapshot logici del database, solo dei dati delle tabelle. Richiede `HOTLOOP_BACKUP_ENABLED`. Entrambi solo per amministratori: un elenco mostra il numero di righe di ogni tabella, utenti e sessioni compresi. **Non esiste un endpoint di ripristino**, di proposito: ripristinare è un'opzione del binario, eseguita una volta da qualcuno che sa che il database è fatto per riceverlo, mai una chiamata di rete contro uno in esercizio. Vedi [Backup e ripristino](/it/iot/backup/#ripristinare-un-backup).
+Snapshot logici del database, solo dei dati delle tabelle. Richiede `HOTLOOP_BACKUP_ENABLED`. Entrambi solo per amministratori: un elenco mostra il numero di righe di ogni tabella, utenti e sessioni compresi. **Non esiste un endpoint di ripristino**: ripristinare è un'opzione del binario, eseguita una volta da qualcuno che sa che il database è fatto per riceverlo, mai una chiamata di rete contro uno in esercizio. Vedi [Backup e ripristino](/it/iot/backup/#ripristinare-un-backup).
 
 ### `GET /api/backup`
 
@@ -2211,7 +2211,7 @@ Risponde con tutte le impostazioni, come fa `GET`. Qualsiasi altra chiave dà un
 {"error":"safety.allowWrites is set by the deployment and cannot be changed here"}
 ```
 
-È voluto. Gli interruttori di scrittura decidono se questo processo può muovere macchinari, e un controllo che si può attivare dallo stesso browser che emette le scritture non è un controllo. Cambiarli è un deployment.
+Gli interruttori di scrittura decidono se questo processo può muovere macchinari, e un controllo che si può attivare dallo stesso browser che emette le scritture non è un controllo. Cambiarli è un deployment.
 
 ## Destinazioni dello storico
 

@@ -102,12 +102,12 @@ Một mật khẩu hoặc PIN sai được tính cho **tài khoản** bị thử
 - **Bảng nào là bảng nào.** Địa chỉ máy khách: bước nhảy đầu tiên của `X-Forwarded-For` khi proxy có đặt, nếu không thì địa chỉ của chính kết nối, cũng là thứ mà danh sách phiên ghi lại. Trước khi đăng nhập không biết gì tốt hơn: chưa có phiên, và một cookie do máy chủ phát ra là thứ máy khách có thể vứt đi để bắt đầu lại thời gian chờ. Vì vậy sau một proxy có đặt `X-Forwarded-For`, mỗi bảng chờ riêng. Sau proxy không đặt, mọi bảng dùng chung địa chỉ của proxy và làm chậm lẫn nhau, tối đa bằng mức trần. Và một máy khách truy cập thẳng được vào cổng có thể tự gửi `X-Forwarded-For` để né thời gian chờ. Vì thế đây là biện pháp làm chậm, còn khóa trên tài khoản mới là biện pháp kiểm soát: với kiểu đoán mò đáng lo, hãy dùng dạng có tên người dùng, hoặc giá trị thẻ dài và ngẫu nhiên.
 - **Nó cho biết tài khoản tồn tại.** `429` dành cho tài khoản có thật, nên nó cho kẻ đang thử tên biết tên nào có. Khóa vốn là như vậy.
 
-### Những gì nó không làm
+### Bảng điều khiển làm gì
 
-- **Một mã đứng riêng không thể bị khóa.** Xem [Khóa](#khóa-sau-khi-nhập-sai-mật-khẩu-và-pin), nơi nói rõ lý do.
-- **Không cảnh báo trước khi đăng xuất.** Bảng quay lại ô PIN khi hết giờ.
-- **Một bảng để nguyên đăng nhập bằng mật khẩu** (cách phải chạy bảng trước đây) vẫn hoạt động như cũ và vẫn ghi dưới tài khoản đó. Đừng cho bảng dùng chung một đăng nhập operator thường trực; hãy cấp PIN cho những người ở đó.
-- **Không có trình điều khiển đầu đọc, không có SSO, không có quyền theo từng bảng.**
+- **Khóa theo tài khoản.** Mật khẩu, hoặc PIN kèm tên người dùng, bị khóa như mô tả ở [Khóa](#khóa-sau-khi-nhập-sai-mật-khẩu-và-pin).
+- **Nó đăng xuất khi hết giờ.** Bảng quay về ô nhập PIN.
+- **Bảng đăng nhập bằng mật khẩu** (cách phải vận hành bảng trước đây) vẫn chạy như cũ và vẫn ghi với tư cách tài khoản đó. Với bảng dùng chung, hãy cấp PIN cho những người dùng nó và không để đăng nhập vận hành viên thường trực.
+- **Đầu đọc hoạt động như bàn phím là đầu đọc thẻ.** Quyền là của chính người đã đăng nhập.
 
 ## Quản lý người dùng
 
@@ -168,7 +168,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/jso
 
 Các danh sách trên được kiểm tra trong mã. Một bài kiểm thử đọc cấu trúc tùy chọn của mọi trình điều khiển và thất bại khi một tùy chọn không nằm trong danh sách thông tin xác thực cũng không nằm trong danh sách các tùy chọn đã biết không phải thông tin xác thực (`plainConfigKeys`), khi một map các mục tự do hay một trường văn bản tự do không nằm trong danh sách thông tin xác thực, và khi một trong hai danh sách nêu tên thứ mà không trình điều khiển nào đọc. Nhờ vậy một tùy chọn mới không thể được phát hành khi chưa ai quyết định nó thuộc loại nào.
 
-Như một tấm lưới an toàn bên dưới các danh sách, mọi khóa ở bất kỳ độ sâu nào trong cấu hình của thiết bị đều bị ẩn theo tên, ở bất kỳ giao thức nào, khi nó chứa `password`, `passwd`, `passphrase`, `pwd`, `secret`, `token`, `apikey`, `authorization`, `credential`, `private`, `bearer`, `cookie`, `basicauth`, `signature`, `jwt`, `oauth`, `sessionid`, hoặc `connectionstring`, hoặc kết thúc bằng `key`, hoặc có nguyên một từ trong số `pass`, `pw`, `pwd`, `passwd`, `auth`, `cred`, `creds`, `sig`, `signature`, `sas`, `jwt`, `otp`, `pin`, hoặc `psk`. Các từ được tách ở dấu câu và ở ranh giới chữ thường sang chữ hoa, nên `db_pass`, `smtp_pw`, `apiAuth`, và `sasToken` được tính còn `bypass`, `compass`, `passive`, `authority`, và `pinned` thì không. Chữ hoa chữ thường và dấu câu bị bỏ qua, cả những cách viết mà `encoding/json` vẫn đọc là cùng một khóa (chữ s dài thay cho s, ký hiệu Kelvin thay cho k). Quy tắc từ ngắn cố ý thô: một khóa chưa ai xem xét, như `authMode`, bị ẩn cho đến khi nó được thêm vào `plainConfigKeys`.
+Như một tấm lưới an toàn bên dưới các danh sách, mọi khóa ở bất kỳ độ sâu nào trong cấu hình của thiết bị đều bị ẩn theo tên, ở bất kỳ giao thức nào, khi nó chứa `password`, `passwd`, `passphrase`, `pwd`, `secret`, `token`, `apikey`, `authorization`, `credential`, `private`, `bearer`, `cookie`, `basicauth`, `signature`, `jwt`, `oauth`, `sessionid`, hoặc `connectionstring`, hoặc kết thúc bằng `key`, hoặc có nguyên một từ trong số `pass`, `pw`, `pwd`, `passwd`, `auth`, `cred`, `creds`, `sig`, `signature`, `sas`, `jwt`, `otp`, `pin`, hoặc `psk`. Các từ được tách ở dấu câu và ở ranh giới chữ thường sang chữ hoa, nên `db_pass`, `smtp_pw`, `apiAuth`, và `sasToken` được tính còn `bypass`, `compass`, `passive`, `authority`, và `pinned` thì không. Chữ hoa chữ thường và dấu câu bị bỏ qua, cả những cách viết mà `encoding/json` vẫn đọc là cùng một khóa (chữ s dài thay cho s, ký hiệu Kelvin thay cho k). Quy tắc từ ngắn thô: một khóa chưa ai xem xét, như `authMode`, bị ẩn cho đến khi nó được thêm vào `plainConfigKeys`.
 
 Một giá trị bị ẩn theo tên, và mọi thứ bên dưới một khóa như vậy, bị thay thế bất kể kiểu của nó (một số cũng bị ẩn như một chuỗi), trừ boolean, vốn không thể là thông tin xác thực. Một chuỗi mang thông tin xác thực trong văn bản của nó bị ẩn toàn bộ ở bất cứ đâu: một dòng lệnh có `--password hunter2`, một cặp `password=...` hay một chuỗi kết nối, `Authorization: Bearer ...`. Một thiết bị không có thông tin xác thực nào thì không hiện gì, nên "không có mật khẩu" và "có mật khẩu mà tôi không nhìn thấy" phân biệt được. Một cấu hình không đọc được dưới dạng JSON được hiển thị là `{}` chứ không phải nguyên dạng.
 
@@ -233,7 +233,7 @@ ghi `j.smith`, tên người dùng trên phiên đã thực hiện lời gọi, 
 
 Đây là một lựa chọn thực tế, có thể bảo vệ được cho hệ thống mà NetworkPolicy của chính bảng điều khiển EmberNet là vành đai thật sự và không gì khác tới được pod. Nó không còn là mặc định vì điều kiện đó dễ tin là đúng mà khó kiểm chứng từ bên trong pod, toàn bộ ý nghĩa của 4.4.0 là một sai sót trong NetworkPolicy, hay một hệ thống hóa ra không nằm sau bảng điều khiển, cũng không được khiến `actor(r)` trả về thứ mà kẻ tấn công đã chọn.
 
-`config.Validate` từ chối khởi động khi xác thực không được bật cũng không được xác nhận theo cách này, chính để "không xác thực" luôn là quyết định ai đó đưa ra có chủ đích, được viết ra trong cấu hình của chính hệ thống, chứ không phải một mặc định không ai chọn.
+`config.Validate` từ chối khởi động khi xác thực không được bật cũng không được xác nhận theo cách này, chính để "không xác thực" luôn là quyết định ai đó đưa ra được viết ra trong cấu hình của chính hệ thống, chứ không phải một mặc định không ai chọn.
 
 ## Đăng nhập từ bảng điều khiển EmberNet
 

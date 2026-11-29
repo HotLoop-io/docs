@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-这是有意为之。服务器里任何人都能按的按钮，不是应该作为默认值交付的东西：服务器总是会不断积累人。
+ 服务器里任何人都能按的按钮，不是应该作为默认值交付的东西：服务器总是会不断积累人。
 
 **是谁按的。** 来自 Discord 的确认会记录在 `discord:<username>#<user id>` 之下（用 id 是因为 Discord 用户名可以更改而 id 不能），备注为“acknowledged from Discord by alice (1010...)”。要记录在 HotLoop 用户名下，请建立映射：`HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`。映射只是指明操作者是谁。它不会检查该 HotLoop 用户的权限：谁能按由 Discord 角色决定。
 
@@ -334,7 +334,7 @@ ntfy 通知上的确认按钮，是向 `HOTLOOP_PUBLIC_URL` 上的 `POST /api/no
 这条链针对的是一个报警的一次触发，当下面任何一件事发生时，它会停止，并留下一行说明原因：
 
 - **有人确认了它。** 无论从哪里：报警界面、ntfy 或 Discord 上的确认按钮、API、自动化。它们都会汇入报警引擎，在每一步发出之前，升级器都会询问引擎这次触发是否仍未确认。迟到的钩子不能让它去通知一个已经有人处理的报警。
-- **它恢复正常了。** 该报警仍在报警列表上，需要有人确认，但不会为一件自己好了的事叫醒任何人。这是我们有意做出的决定；如果您想要不同的结果，请更改下限或步骤。
+- **它恢复正常了。** 该报警仍在报警列表上，需要有人确认，但不会为一件自己好了的事叫醒任何人。如果您想要不同的结果，请更改下限或步骤。
 - **它被搁置了。**
 - **它再次跳闸。** 那是一次新的触发，有它自己的链，从它自己的触发时刻开始计时。昨天的链永远不会为今天的报警发出通知。
 

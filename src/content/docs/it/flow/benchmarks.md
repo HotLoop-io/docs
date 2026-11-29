@@ -9,7 +9,7 @@ Flow risponde a circa 15.000 richieste al secondo su un desktop e a circa 13.000
 
 ## Il flusso
 
-Cinque nodi: un endpoint HTTP, tre modifiche di proprietà, una risposta. Nulla è veloce di proposito. È la forma di un piccolo flusso reale, che è ciò di cui deve occuparsi il benchmark di un motore di flussi. Il generatore di carico è a ciclo chiuso: ogni client invia la richiesta successiva quando è tornata la precedente, quindi misura ciò che l'altro capo può assorbire e non può produrre la latenza fuorviante che riporta un generatore a ciclo aperto quando il bersaglio resta indietro.
+Cinque nodi: un endpoint HTTP, tre modifiche di proprietà, una risposta. È la forma di un piccolo flusso reale, che è ciò di cui deve occuparsi il benchmark di un motore di flussi. Il generatore di carico è a ciclo chiuso: ogni client invia la richiesta successiva quando è tornata la precedente, quindi misura ciò che l'altro capo può assorbire e non può produrre la latenza fuorviante che riporta un generatore a ciclo aperto quando il bersaglio resta indietro.
 
 ## Provalo tu stesso
 

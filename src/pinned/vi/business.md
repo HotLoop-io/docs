@@ -11,7 +11,7 @@ Mọi sản phẩm HotLoop đều theo HotLoop Source License Agreement 1.0: IoT
 
 ## Những gì được tính là dùng cho doanh nghiệp
 
-Nhiều hơn người ta nghĩ, và đó là cố ý. Nếu một doanh nghiệp hay tổ chức vì lợi nhuận chạy nó, hoặc bạn chạy nó cho họ, hãy coi đó là dùng cho doanh nghiệp. Chỉ dùng nội bộ cũng tính. Không thu tiền ai cũng tính. HotLoop giúp bạn kiếm tiền hay tiết kiệm tiền không liên quan. Biết điều đó trước khi xây tự động hóa cho cả một nhà máy trên câu “chỉ dùng nội bộ” thì tốt hơn nhiều.
+Rộng hơn người ta nghĩ, để ranh giới rõ ràng với mọi người. Nếu một doanh nghiệp hay tổ chức vì lợi nhuận chạy nó, hoặc bạn chạy nó cho họ, hãy coi đó là dùng cho doanh nghiệp. Chỉ dùng nội bộ cũng tính. Không thu tiền ai cũng tính. HotLoop giúp bạn kiếm tiền hay tiết kiệm tiền không liên quan. Biết điều đó trước khi xây tự động hóa cho cả một nhà máy trên câu “chỉ dùng nội bộ” thì tốt hơn nhiều.
 
 ## Chuẩn bị
 

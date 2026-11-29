@@ -64,5 +64,5 @@ Hồ sơ có thể mang `devices` bên cạnh `device` hoặc thay cho nó. Mỗ
 
 - **Nó tạo thiết bị** nếu chưa có, và thêm mọi biến trong `points` mà PLC có còn thiết bị thì chưa.
 - **Nó không bao giờ ghi vào PLC.** Mọi tag nó tạo đều chỉ đọc, và hồ sơ không có cách nào đánh dấu một tag là ghi được.
-- **Nó tạo các báo động và màn hình** khi chúng thiếu, và chỉ thay chúng khi `revision` cao hơn bản đã tạo ra chúng. Vì vậy, một thay đổi mà một người đã làm trên màn hình trong HotLoop vẫn còn cho đến khi một hồ sơ mới hơn được phát hành có chủ ý.
+- **Nó tạo các báo động và màn hình** khi chúng thiếu, và chỉ thay chúng khi `revision` cao hơn bản đã tạo ra chúng. Vì vậy, một thay đổi mà một người đã làm trên màn hình trong HotLoop vẫn còn cho đến khi một hồ sơ mới hơn được phát hành.
 - **Nó tiếp tục xem xét.** Mỗi năm phút, và sớm hơn sau một lượt không thể hoàn tất, vì runtime hoặc HotLoop chưa trả lời.

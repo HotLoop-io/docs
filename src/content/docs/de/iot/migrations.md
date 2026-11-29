@@ -48,7 +48,7 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-Auf einer Box, die `:stable` folgt, behebt das nächste Update es, denn `:stable` rückt auf das neueste Release vor, das jede Migration kennt. Die Unit steht dann auf »activating«. Das ist Absicht: Eine Box, die ausgefallen ist und sagt warum, ist besser als eine Box, die läuft und falsch liegt.
+Auf einer Box, die `:stable` folgt, behebt das nächste Update es, denn `:stable` rückt auf das neueste Release vor, das jede Migration kennt. Die Unit steht dann auf »activating«. Eine Box, die ausgefallen ist und sagt warum, ist besser als eine Box, die läuft und falsch liegt.
 
 Die Sperre läuft, ob der Start migriert oder nicht (`HOTLOOP_DB_MIGRATE`), und bei einer Wiederherstellung, die die Datenbank auf dieselbe Weise öffnet. Eine Datenbank aus der Zeit vor der Sperre hat keine Spalte `app_version` und kann keine Migration enthalten, die neuer ist als das Release, das sie liest, also startet sie; die Spalte wird beim ersten Start eines Releases mit der Sperre hinzugefügt.
 

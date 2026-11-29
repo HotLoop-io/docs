@@ -125,8 +125,7 @@ device.
 
 **Discover tags leaves out the server's own `Server` object** (`i=2253`: its
 status, capabilities, diagnostics, namespace array and configuration). Every OPC UA server has one, and it can be hundreds of variables mixed in with the plant's own. Set `browseServerNodes` to `true` on
-the device to get them back, or set `browseRoot` to `i=2253` to look inside it
-on purpose; a browse that starts there still walks it.
+the device to get them back, or set `browseRoot` to `i=2253` to look inside it; a browse that starts there still walks it.
 
 ### OPC UA: security and credentials
 
@@ -247,7 +246,7 @@ which is within the runtime's reconnect interval. Some details:
   `trusted/`, the same as a self-signed one. Trusting a CA is not supported.
 - A certificate that has expired but was approved by an operator is still
   trusted, with a warning in the log on each connect. Refusing one an operator
-  approved on purpose would only push them toward `insecureSkipVerify`.
+  approved would only push them toward `insecureSkipVerify`.
 - A file in `trusted/` that is not a certificate is skipped and reported, and
   does not make the other approved servers unreachable.
 - `rejected/` holds at most 256 files, so a server that presents a different
@@ -1035,7 +1034,7 @@ A building automation controller, a meter, a thermostat: anything on the IP
 network that speaks BACnet. Read-only. HotLoop never writes a BACnet property,
 because a write lands on a commandable output through a priority array, and a
 priority that is left set holds the equipment where it was put after whoever set
-it has gone home. That is a feature to design on purpose, not one to leave
+it has gone home. That is a feature to design, not one to leave
 lying around.
 
 It is held to

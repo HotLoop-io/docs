@@ -12,7 +12,7 @@ server:
   adminRoot: /              # where the editor and admin API live
   httpRoot: /               # where a flow's HTTP In nodes live
   readTimeout: 60s          # generous: a big deploy over a slow edge link is legitimate
-  writeTimeout: 0s          # zero on purpose, the comms websocket is long-lived
+  writeTimeout: 0s          # zero, because the comms websocket is long-lived
   shutdownTimeout: 20s
   maxRequestBytes: 33554432 # 32 MiB, bounds a flow deploy
 

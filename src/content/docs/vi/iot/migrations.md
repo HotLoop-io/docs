@@ -48,7 +48,7 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-Trên một hộp theo dõi `:stable`, bản cập nhật tiếp theo sẽ sửa được, vì `:stable` chuyển sang bản phát hành mới nhất, bản biết mọi migration. Khi đó unit nằm ở trạng thái "activating". Đó là cố ý: một hộp ngừng hoạt động và nói rõ lý do tốt hơn một hộp đang chạy mà sai.
+Trên một hộp theo dõi `:stable`, bản cập nhật tiếp theo sẽ sửa được, vì `:stable` chuyển sang bản phát hành mới nhất, bản biết mọi migration. Khi đó unit nằm ở trạng thái "activating". Một hộp ngừng hoạt động và nói rõ lý do tốt hơn một hộp đang chạy mà sai.
 
 Lớp bảo vệ chạy dù lúc khởi động có migrate hay không (`HOTLOOP_DB_MIGRATE`), và khi khôi phục, vốn mở cơ sở dữ liệu theo cùng cách. Một cơ sở dữ liệu từ trước khi có lớp bảo vệ không có cột `app_version` và không thể chứa migration mới hơn bản phát hành đang đọc nó, nên nó khởi động; cột được thêm vào ở lần khởi động đầu tiên của một bản phát hành có lớp bảo vệ.
 

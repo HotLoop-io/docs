@@ -27,8 +27,7 @@ A plugin can be written in Rust, TinyGo, Zig or AssemblyScript instead of
 JavaScript, so the signal processing an OT flow actually wants runs compiled,
 with a memory ceiling it can't argue with.
 
-The guest ABI is three exports, two of them allocator hooks, and it's that small
-on purpose. Every export is attack surface, and one more thing every guest
+The guest ABI is three exports, two of them allocator hooks, and it's that small. Every export is attack surface, and one more thing every guest
 author has to get right.
 
 | Export | Signature | Required |
@@ -42,7 +41,7 @@ pointing at a JSON response in the guest's own memory. Everything crosses as
 JSON, so a guest in any language can produce it without a shared schema
 compiler.
 
-The limits are small on purpose. This runs on edge hardware next to the flows
+The limits are small. This runs on edge hardware next to the flows
 that actually matter, and a node that needs more should have to say so:
 
 | Limit | the JavaScript interpreter | WASM |

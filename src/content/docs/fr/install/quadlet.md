@@ -34,7 +34,7 @@ Trois secrets Podman contiennent ce qui n'a pas sa place dans un fichier : `hotl
 
 ### Pourquoi tous les produits utilisent les mêmes noms
 
-Les noms d'unités, de volumes et de secrets sont identiques dans `iot/`, `edge/` et `gateway/`, volontairement. Faire monter une machine d'un produit, c'est copier le `hotloop.container` et le `hotloop-db.container` du produit supérieur par-dessus les vôtres :
+Les noms d'unités, de volumes et de secrets sont identiques dans `iot/`, `edge/` et `gateway/`. Faire monter une machine d'un produit, c'est copier le `hotloop.container` et le `hotloop-db.container` du produit supérieur par-dessus les vôtres:
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

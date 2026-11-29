@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Gateway {{hotloop}} leveres som et containerbilde for amd64 og arm64, rundt 37 MB på amd64 og 35 MB på arm64, og et Helm-chart. Begge lastes ned uten innlogging. Det beholder navnene det kom ut med til og med 4.17.0, bilde `ghcr.io/hotloop-io/hotloop` og chart `hotloop`, så ingen som kjører det må endre noe. Kjører du allerede en eldre versjon? Ikke installer over den. [Oppgradering](/nb/gateway/upgrading/) har veien fra 4.17.0, som er en vanlig `helm upgrade`, og veiene fra 4.16.0 og 4.3.1, som går i etapper.
 
-To måter å kjøre det på for alvor: Helm-chartet på hvilket som helst Kubernetes, k3s inkludert, og Podman Quadlet på en boks som ikke er i en klynge, lenger ned. Det finnes bevisst ingen Docker- eller Compose-vei, og en bar `podman run` fra et skall som dør med økten er ikke en installasjon.
+To måter å kjøre det på for alvor: Helm-chartet på hvilket som helst Kubernetes, k3s inkludert, og Podman Quadlet på en boks som ikke er i en klynge, lenger ned. Det finnes ingen Docker- eller Compose-vei, og en bar `podman run` fra et skall som dør med økten er ikke en installasjon.
 
 ## Helm
 
@@ -44,7 +44,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 Åpne `http://localhost:8080`. Den admin-kontoen er en oppstartskonto, ikke en tilbakestillingsbryter. Når den først finnes, gjør det ingenting å endre `auth.admin.password` og oppgradere, så et passord noen har satt i grensesnittet blir aldri overskrevet av neste utrulling.
 
-Legg nå til en enhet, oppdag taggene dens og prøv å skrive til en av dem. Det går ikke. Det er med vilje. Hver tag starter skrivebeskyttet og slås på én om gangen, og `safety.allowWrites` forblir av til du bestemmer at denne poden får flytte maskineri. Ingens første dag med HotLoop bør ende med en presse som gjør noe ingen ba om.
+Legg nå til en enhet, oppdag taggene dens og prøv å skrive til en av dem. Det går ikke. Hver tag starter skrivebeskyttet og slås på én om gangen, og `safety.allowWrites` forblir av til du bestemmer at denne poden får flytte maskineri. Ingens første dag med HotLoop bør ende med en presse som gjør noe ingen ba om.
 
 ## Boksens helse og vertsmonteringen
 
@@ -106,7 +106,7 @@ Slå på Podmans timer én gang per boks, så oppdaterer Gateway seg selv:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Databasecontaineren følger ikke `:stable`, med vilje, og en oppdatering som ikke kan starte rulles tilbake. [Trygge oppdateringer](/nb/install/auto-update/) forteller hva en oppdatering gjør, hva en tilbakerulling ikke kan angre, og hvordan du holder oppdateringer tilbake til du sier fra. Dette er enhetene som faktisk ble kjørt: rootless under systemd, inkludert en oppdatering som migrerer, så ikke kan starte og rulles tilbake. Siden har de også kjørt på bar metall (2026-11-17).
+Databasecontaineren følger ikke `:stable`, slik at en databaseoppgradering alltid er et steg du selv tar, og en oppdatering som ikke kan starte rulles tilbake. [Trygge oppdateringer](/nb/install/auto-update/) forteller hva en oppdatering gjør, hva en tilbakerulling ikke kan angre, og hvordan du holder oppdateringer tilbake til du sier fra. Dette er enhetene som faktisk ble kjørt: rootless under systemd, inkludert en oppdatering som migrerer, så ikke kan starte og rulles tilbake. Siden har de også kjørt på bar metall (2026-11-17).
 
 ## Deretter
 

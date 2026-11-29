@@ -100,7 +100,7 @@ kubectl port-forward svc/line3-flows 1880:8080
 
 사용자는 `admin`입니다. 2.0.2 이전에는 생성된 그 비밀번호가 전혀 동작하지 않았는데, 앱이 확인하는 해시가 차트가 저장한 것과 다른 무작위 비밀번호로 만들어졌기 때문입니다. 그렇게 설치된 릴리스를 업그레이드하면 그 자리에서 고쳐지며, 비밀번호와 자격 증명 시크릿은 바뀌지 않습니다.
 
-릴리스 하나는 인스턴스 하나이며, 차트는 일부러 `replicaCount: 1`로 고정합니다. 인스턴스마다 플로 상태와 브로커 및 PLC에 대한 실시간 연결을 갖습니다. 하나의 Service 뒤에 파드가 둘이면 둘 다 구독하고 둘 다 기록하므로, InfluxDB가 모든 측정값을 조용히 두 번 저장하게 됩니다. 더 돌리려면 자체 플로를 가진 다른 릴리스를 설치하십시오. 두 릴리스가 하나의 작업을 나눠 맡을 수도 있으며, 리스를 통해 한 번에 하나만 장비에 쓰게 합니다. [리스를 쓰는 웜 스탠바이](/ko/flow/failover/)입니다.
+릴리스 하나는 인스턴스 하나이며, 차트는, 인스턴스의 단일한 진실 공급원을 지켜 줍니다 `replicaCount: 1`로 고정합니다. 인스턴스마다 플로 상태와 브로커 및 PLC에 대한 실시간 연결을 갖습니다. 하나의 Service 뒤에 파드가 둘이면 둘 다 구독하고 둘 다 기록하므로, InfluxDB가 모든 측정값을 조용히 두 번 저장하게 됩니다. 더 돌리려면 자체 플로를 가진 다른 릴리스를 설치하십시오. 두 릴리스가 하나의 작업을 나눠 맡을 수도 있으며, 리스를 통해 한 번에 하나만 장비에 쓰게 합니다. [리스를 쓰는 웜 스탠바이](/ko/flow/failover/)입니다.
 
 작게 만든 것도 의도입니다. 기본 `resources.preset`은 `small`이며 CPU 10m와 메모리 64Mi를 요청합니다. Flow 프로세스는 유휴 시 상주 메모리 16.6 MiB로 측정되었으므로, 64Mi의 여유가 있는 엣지 노드에도 스케줄되지만, node-red 차트의 기본 요청 512Mi는 Pending에 머물 것입니다.
 
@@ -159,6 +159,6 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET='<the secret>'
 
 ## Emberwire 0.1.0에서 오시는 경우
 
-2.x는 의도한 깔끔한 단절입니다. 0.1.0에는 깨뜨릴 사용자가 없었고, 사용자가 없는 호환 계층은 버그가 자리 잡을 곳일 뿐입니다. `EMBERWIRE_*` 변수는 이제 `HOTLOOP_FLOW_*`이고, 데이터베이스 구성 노드 유형 두 개는 `hotloop-flow-influxdb`와 `hotloop-flow-postgres`이며, WASM 모듈은 `hotloop_flow_*`를 내보내고, 지표는 `hotloop_flow_*`이고, 배포 헤더는 `HotLoop-Flow-Deployment-Rev`입니다.
+2.x는 깔끔한 단절입니다. 0.1.0에는 깨뜨릴 사용자가 없었고, 사용자가 없는 호환 계층은 버그가 자리 잡을 곳일 뿐입니다. `EMBERWIRE_*` 변수는 이제 `HOTLOOP_FLOW_*`이고, 데이터베이스 구성 노드 유형 두 개는 `hotloop-flow-influxdb`와 `hotloop-flow-postgres`이며, WASM 모듈은 `hotloop_flow_*`를 내보내고, 지표는 `hotloop_flow_*`이고, 배포 헤더는 `HotLoop-Flow-Deployment-Rev`입니다.
 
 0.1.0의 자격 증명 파일은 읽을 수 없습니다. 2.0.1부터 Flow는 시작할 때 이를 알려 줍니다. 파일 이름을 밝히고, Emberwire가 쓴 파일임을 말하며, 옆으로 치워 두고 자격 증명을 다시 입력하라고 안내합니다. 0.1.0 이미지는 여전히 `ghcr.io/embernet-ai/emberwire:0.1.0`에 있으며, [릴리스 노트](https://hotloop.io/releases/flow/)에 모든 단절이 나열되어 있습니다.

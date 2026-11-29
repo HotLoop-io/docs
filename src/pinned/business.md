@@ -11,7 +11,7 @@ Every HotLoop product is under the HotLoop Source License Agreement 1.0: IoT, Ed
 
 ## What counts as business use
 
-More than people expect, and that's on purpose. If a business or any other for-profit is the one running it, or you're running it for them, treat it as business use. Purely internal use counts. Charging nobody counts. Whether HotLoop is making you money or saving you money doesn't enter into it. Better to know that before you've built a plant's worth of automation on "it's only internal."
+More than people expect, so the line is clear for everyone. If a business or any other for-profit is the one running it, or you're running it for them, treat it as business use. Purely internal use counts. Charging nobody counts. Whether HotLoop is making you money or saving you money doesn't enter into it. Better to know that before you've built a plant's worth of automation on "it's only internal."
 
 ## Getting set up
 

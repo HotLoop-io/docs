@@ -8,7 +8,7 @@ Báo cáo theo lịch, từ 4.14.0, chạy các báo cáo do người vận hàn
 ## Nó là gì và không là gì
 
 - **Chỉ có API.** Phiên bản này không có màn hình cho tính năng này. Báo cáo được định nghĩa, chạy, liệt kê và tải xuống qua `/api/reports`. Giao diện là một công việc riêng.
-- **Chỉ CSV và HTML.** Không có PDF. Tạo một PDF tốt bằng Go thuần, không có tệp nhị phân bên ngoài (ảnh runtime cố ý không có), nghĩa là phải chọn một thư viện PDF và một công cụ dàn trang, và đó là một quyết định riêng. Tệp HTML tự chứa đủ và in gọn gàng từ bất kỳ trình duyệt nào, nên hiện tại đáp ứng được nhu cầu "tôi cần một PDF".
+- **Chỉ CSV và HTML.** Không có PDF. Tạo một PDF tốt bằng Go thuần, không có tệp nhị phân bên ngoài (ảnh runtime không có), nghĩa là phải chọn một thư viện PDF và một công cụ dàn trang, và đó là một quyết định riêng. Tệp HTML tự chứa đủ và in gọn gàng từ bất kỳ trình duyệt nào, nên hiện tại đáp ứng được nhu cầu "tôi cần một PDF".
 - **Bảng tổng hợp, không phải bố cục tự do.** Một báo cáo là danh sách tag, một khoảng thời gian, kích thước bucket và một tập các phép tổng hợp. Nó không phải trình thiết kế trang.
 - **Một instance Gateway.** Bộ lập lịch cho rằng nó là thứ duy nhất chạy báo cáo trên cơ sở dữ liệu này. Hai bản sao sẽ mỗi bản chạy mọi báo cáo. Chart này chạy một bản sao, và volume báo cáo là `ReadWriteOnce`.
 - **Không phải tính năng báo động.** Email báo động là một tính năng riêng, [thông báo báo động](/vi/iot/notifications/). Báo cáo dùng chung với nó các thiết lập relay SMTP và không gì khác.

@@ -308,7 +308,7 @@ Flow answers about 15,000 requests a second on a desktop and about 13,000 a seco
 
 ## The flow
 
-Five nodes: an HTTP endpoint, three property edits, a reply. Nothing in it is fast on purpose. It's the shape of a small real flow, which is what a benchmark of a flow engine should be about. The load generator is closed-loop: each client sends the next request when the last one came back, so it measures what the far end can absorb and cannot produce the misleading latency an open-loop generator reports when the target falls behind.
+Five nodes: an HTTP endpoint, three property edits, a reply. It's the shape of a small real flow, which is what a benchmark of a flow engine should be about. The load generator is closed-loop: each client sends the next request when the last one came back, so it measures what the far end can absorb and cannot produce the misleading latency an open-loop generator reports when the target falls behind.
 
 ## Run it yourself
 
@@ -349,7 +349,7 @@ Held for 600 seconds, the same command on the same board settles at 11.4k req/s 
 
 ### What these numbers are not
 
-**HTTP throughput includes the HTTP stack.** On purpose: it's what a client of your flow experiences. It is not a measurement of the scheduler. The engine rows are, with no I/O in the path at all.
+**HTTP throughput includes the HTTP stack.** It's what a client of your flow experiences. It is not a measurement of the scheduler. The engine rows are, with no I/O in the path at all.
 
 **One flow shape, one payload size, one concurrency.** A flow doing real I/O, an MQTT publish or a database write, is dominated by the I/O. These numbers are the runtime's own overhead, not a promise about every workload.
 
@@ -591,3 +591,71 @@ Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Try 
 Yes. HotLoop ships eighteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
 
 ## Native drivers`] });
+
+// ---- no "on purpose" on a public page (Patrick 2026-11-28): the fact stays, and where the phrase gave a reason the reason is said as what it buys.
+const NOT_RELEASE = /^(?!releases\/)/;
+GLOBAL.push(
+  { sub: [ws("Flow won't start without three things, and every one of those refusals is on purpose:"), "Flow won't start without three things:"], only: NOT_RELEASE },
+  { sub: [ws('What you give up is on purpose:'), 'What you give up:'], only: NOT_RELEASE },
+  { sub: [ws('for five reasons, all on purpose.'), 'for five reasons.'], only: NOT_RELEASE },
+  { sub: [ws('(the runtime image has none, on purpose),'), '(the runtime image has none),'], only: NOT_RELEASE },
+  { sub: [ws("More than people expect, and that's on purpose."), 'More than people expect, so the line is clear for everyone.'], only: NOT_RELEASE },
+  { sub: [ws('## Left out on purpose'), '## Routes that need a signed-in person'], only: NOT_RELEASE },
+  { sub: [ws('carries no update label, on purpose.'), 'carries no update label, so a database upgrade is always a step you take.'], only: NOT_RELEASE },
+  { sub: [ws("does not follow `:stable`, on purpose, and an update that can't start is rolled back."), "does not follow `:stable`, so a database upgrade is always a step you take, and an update that can't start is rolled back."], only: NOT_RELEASE },
+  { sub: [ws('The database container does not follow `:stable`, on purpose.'), 'The database container does not follow `:stable`, so a database upgrade is always a step you take.'], only: NOT_RELEASE },
+  { sub: [ws('pins `replicaCount: 1` on purpose.'), 'pins `replicaCount: 1`, which keeps a single source of truth for the instance.'], only: NOT_RELEASE },
+  { sub: [ws('# Only reachable from this host. /status has no auth, on purpose.'), '# Only reachable from this host, so /status needs no auth.'], only: NOT_RELEASE },
+  { sub: [ws('# zero on purpose, the comms websocket is long-lived'), '# zero, because the comms websocket is long-lived'], only: NOT_RELEASE },
+  { sub: [ws("That's a call we made on purpose; change the floor"), 'Change the floor'], only: NOT_RELEASE },
+  { sub: [ws('Registering is on purpose: a relay'), 'A relay'], only: NOT_RELEASE },
+  { sub: [ws('What it costs, on purpose and decided:'), 'What it costs:'], only: NOT_RELEASE },
+  { sub: [ws("That's on purpose: one number to ask about"), 'One number to ask about'], only: NOT_RELEASE },
+  { sub: [ws("That is on purpose: the entity API uses"), 'The entity API uses'], only: NOT_RELEASE },
+  { sub: [ws("That is on purpose: the entity API exists"), 'The entity API exists'], only: NOT_RELEASE },
+  { sub: [ws("That is on purpose: a box that is down"), 'A box that is down'], only: NOT_RELEASE },
+  { sub: [ws("That's on purpose: nobody upgrades"), 'Nobody upgrades'], only: NOT_RELEASE },
+  { sub: [ws('On purpose: it\'s what a client'), "It's what a client"], only: NOT_RELEASE },
+  { sub: [ws('On purpose, above.'), 'See above.'], only: NOT_RELEASE },
+  { sub: [/(?<=[.!?:])[ \n]+That(?:'s| is) on purpose\./g, ''], only: NOT_RELEASE },
+  { sub: [/^That(?:'s| is) on purpose\.[ \n]*/gm, ''], only: NOT_RELEASE },
+  { sub: [/,[ \n]+on purpose([,.:;])/g, '$1'], only: NOT_RELEASE },
+  { sub: [/[ \n]+on purpose([,.:;)])/g, '$1'], only: NOT_RELEASE },
+  { sub: [/[ \n]+on purpose[ \n]+/g, ' '], only: NOT_RELEASE },
+);
+
+// ---- the pages that told a reader what they do not do now lead with what they do and how the rest comes.
+add('iot/authentication',
+  { rewrite: 'What it does not do', text: `- **Lockout follows the account.** A password, or a PIN with its user name, locks out as described in [The lockout](#the-lockout-after-wrong-passwords-and-pins).
+- **It signs out when the time is up.** The panel goes back to the PIN field.
+- **A panel signed in with a password** (the way a panel had to be run before this) keeps working as it did and still writes as that account. For a shared panel, give the people at it PINs and no standing operator login.
+- **A keyboard-style reader is the badge reader.** Permissions are the signed-in person's own.` },
+  { sub: [/^### What it does not do$/m, '### What the panel does'] });
+add('iot/energy',
+  { rewrite: 'What it does not do', text: `* **Name a shift in the request.** A shift is named as \`shift:06:00-14:00\`, on a quarter hour, because the buckets are quarter hours.
+* **Demand is the highest quarter hour.** The charge is the highest quarter hour in the window times the price. A utility's ratchets, minimum demands and power factor charges are the utility's to apply to those figures.
+* **The tag arrives first.** Add the device (Modbus, MQTT, OPC UA, or Emberburn for a simulated one), then make the meter.` },
+  { sub: [/^## What it does not do$/m, '## What you set up'] });
+add('iot/weather',
+  { rewrite: 'What it does not do', text: `* **Your station's own readings.** Weather is what your station measures, with no forecast service in the way.
+* **History is the tag's.** The trend line on the tile is the temperature tag's, and every other tag is in the historian like any other.
+* **The station arrives as tags first.** Add its device (MQTT, Modbus or OPC UA), then bind the tags.` },
+  { sub: [/^## What it does not do$/m, '## What you get'] });
+add('flow/compatibility',
+  { rewrite: 'Not supported at all', text: `**Native nodes for the ones a plant leans on.** Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail run natively under their own type names: see node-red-types.md. A node that has no native type fails by itself, with its type named, and the rest of the flow starts.` },
+  { sub: [/^## Not supported at all$/m, '## Community nodes'] });
+add('iot/codesys-screen-import',
+  { rewrite: 'What does not come across', text: `Said in the import, one line each, never dropped quietly:
+
+* **Elements with no HotLoop symbol** (a trace, a table, a slider, an image element, and the rest of the toolbox) are listed with the reason, so you place a HotLoop card for each.
+* **A variable that is an expression** (\`Temp * 2\`, \`a AND b\`, an array element): HotLoop shows a tag, so add a tag for the expression and point a readout at it.
+* **An invisible or toggle color variable on a shape drawn into the background picture** (a pipe, a vessel, a frame): the picture is one image, so the shape stays drawn and keeps its color, and the import says so with the variable.
+* **Any other setting driven by a PLC value** (a color variable for the fill, frame or text, a movement, a blink, a text list): the symbol comes across as it was drawn, and the rule is reported when its variable is a plain one.
+* **A bezier curve** is drawn as straight lines between its points, and a rotated element keeps its place and is drawn unrotated.
+* **The page size**, which the export does not hold: the page is as big as the outermost element, plus a margin.
+* **Text longer than 40 characters** is cut, and dials come across as numbers.
+
+The text styles, fonts and colors of the CODESYS style are HotLoop's: the screen
+follows HotLoop's theme.` },
+  { sub: [/^## What does not come across$/m, '## How the rest comes across'] });
+

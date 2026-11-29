@@ -69,7 +69,7 @@ Når den utløses, henter Podman `:stable`, og hvis digesten er endret, starter 
 
 For å holde oppdateringer tilbake til du sier fra, lar du timeren være av og kjører `sudo podman auto-update` når du er klar. For å la dem skje bare i et vindu, installerer du `update-window.conf` (toppteksten forklarer hvordan).
 
-To ting en tilbakerulling ikke kan angre. Migreringer går bare framover, så ta en sikkerhetskopi før du slår på oppdateringer. En versjon som endrer en tabell slik at den gamle ikke kan lese den, sier fra om det i utgivelsesnotatene. Og databasen: imaget er festet til en eksakt tag og har med vilje ingen oppdateringsetikett. En ny server som ikke starter, angres ved å legge det gamle imaget tilbake, mens et nytt databaseimage kan starte, endre datakatalogen og først deretter vise seg å være en feil. Innenfor PostgreSQL 18 er det en endring av taggen, etter utgivelsesnotatene og en sikkerhetskopi.
+To ting en tilbakerulling ikke kan angre. Migreringer går bare framover, så ta en sikkerhetskopi før du slår på oppdateringer. En versjon som endrer en tabell slik at den gamle ikke kan lese den, sier fra om det i utgivelsesnotatene. Og databasen: imaget er festet til en eksakt tag og har, slik at en databaseoppgradering alltid er et steg du selv tar ingen oppdateringsetikett. En ny server som ikke starter, angres ved å legge det gamle imaget tilbake, mens et nytt databaseimage kan starte, endre datakatalogen og først deretter vise seg å være en feil. Innenfor PostgreSQL 18 er det en endring av taggen, etter utgivelsesnotatene og en sikkerhetskopi.
 
 I PostgreSQL-varianten er serveren og hver worker egne enheter, så en oppdatering som ikke starter, ruller tilbake akkurat den enheten og ikke den ved siden av.
 

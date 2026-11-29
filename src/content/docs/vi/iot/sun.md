@@ -28,7 +28,7 @@ Nếu bỏ trống, sẽ không có thực thể mặt trời, và một quy t�
 
 Chúng thuộc nền tảng `sun`, chỉ đọc và không nhận dịch vụ nào. `sun_up` được tính chính xác, nên nó đổi đúng giây mà các trigger mặt trời mọc và lặn chạy, không dựa vào độ cao đã làm tròn.
 
-Độ cao và phương vị là độ nguyên có chủ ý. Mặt trời di chuyển khoảng một phần tư độ mỗi phút. Ở mức một phần mười độ, cứ 24 giây sẽ có một trạng thái mới, một dòng nhật ký và một điểm lịch sử, cả ngày, mỗi ngày, cho từng cảm biến, chỉ để có độ chính xác mà không ai dùng để tự động hóa. Một quy tắc cần «mặt trời cao hơn 10 độ» có được điều đó theo từng độ.
+Độ cao và phương vị là độ nguyên. Mặt trời di chuyển khoảng một phần tư độ mỗi phút. Ở mức một phần mười độ, cứ 24 giây sẽ có một trạng thái mới, một dòng nhật ký và một điểm lịch sử, cả ngày, mỗi ngày, cho từng cảm biến, chỉ để có độ chính xác mà không ai dùng để tự động hóa. Một quy tắc cần «mặt trời cao hơn 10 độ» có được điều đó theo từng độ.
 
 Dưới mặt trời nửa đêm hay trong đêm địa cực, lần mặt trời lặn hoặc mọc kế tiếp có thể còn vài tuần, và thuộc tính cho biết khi nào. Nếu trong một năm không có lần nào, nó ghi `none within a year` thay vì lặng lẽ bị bỏ qua.
 

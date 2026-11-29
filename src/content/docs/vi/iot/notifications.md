@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-Điều này là có chủ ý. Một nút mà ai trong máy chủ cũng nhấn được không phải là mặc định nên giao ra: máy chủ thì lúc nào cũng tích tụ thêm người.
+ Một nút mà ai trong máy chủ cũng nhấn được không phải là mặc định nên giao ra: máy chủ thì lúc nào cũng tích tụ thêm người.
 
 **Ai đã nhấn.** Một lần xác nhận từ Discord được ghi dưới `discord:<username>#<user id>` (dùng id vì tên người dùng Discord có thể đổi còn id thì không), kèm ghi chú "acknowledged from Discord by alice (1010...)". Để ghi dưới người dùng HotLoop, hãy ánh xạ họ: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. Việc ánh xạ chỉ đặt tên cho người thực hiện. Nó không kiểm tra quyền của người dùng HotLoop: vai trò Discord quyết định ai được nhấn.
 
@@ -334,7 +334,7 @@ Một bước đến hạn `afterMinutes` sau bước trước nó, và bước 
 Chuỗi dành cho một lần phát sinh của một báo động, và nó dừng, kèm một dòng ghi lý do, khi bất kỳ điều nào sau đây xảy ra:
 
 - **Ai đó xác nhận nó.** Từ bất kỳ đâu: màn hình báo động, nút Xác nhận trên ntfy hoặc Discord, API, một tự động hóa. Tất cả đều kết thúc ở bộ máy báo động, và trước khi mỗi bước đi ra, bộ leo thang hỏi bộ máy xem lần phát sinh này còn chưa xác nhận không. Một hook đến muộn không thể khiến nó báo một báo động mà ai đó đã xử lý.
-- **Nó trở lại bình thường.** Báo động vẫn còn trong danh sách báo động chờ người xác nhận, nhưng không ai bị đánh thức vì thứ đã tự hết. Đó là quyết định chúng tôi cố ý đưa ra; hãy đổi ngưỡng hoặc các bước nếu bạn muốn khác.
+- **Nó trở lại bình thường.** Báo động vẫn còn trong danh sách báo động chờ người xác nhận, nhưng không ai bị đánh thức vì thứ đã tự hết. Hãy đổi ngưỡng hoặc các bước nếu bạn muốn khác.
 - **Nó bị hoãn.**
 - **Nó ngắt lần nữa.** Đó là một lần phát sinh mới với chuỗi riêng, tính từ lần phát sinh của chính nó. Chuỗi hôm qua không bao giờ báo cho báo động hôm nay.
 

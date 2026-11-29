@@ -174,7 +174,7 @@ Les outils à corps prennent un `body`, le même JSON que prend l'API REST. `des
 | `change_settings` | `PATCH /api/v1/settings` | `instance.settings` | écriture |
 | `describe_tool_body` | pas une route : le schéma JSON que prend le corps d'un outil | toute clé connectée | lecture |
 
-## Laissé de côté volontairement
+## Routes qui exigent une personne connectée
 
 Dix routes écartent d'elles-mêmes une clé, parce qu'elles veulent une personne connectée, et le serveur MCP ne fait pas semblant du contraire : créer une clé d'API, créer une clé de compte de service, créer un jeton SCIM, ajouter, modifier et supprimer un fournisseur de secrets externe, ajouter, modifier et supprimer une destination de journaux, et le mot de passe d'une personne. Une clé qui pourrait fabriquer des clés, ou changer la destination du journal d'audit, est une clé volée qui peut se maintenir en vie. Chacune de ces routes serait un outil qui ne répondrait jamais que « non autorisé », donc aucune n'est proposée. Tout le reste est un outil : lister les destinations de journaux, les fournisseurs de secrets et les jetons SCIM, révoquer un jeton SCIM, tester un fournisseur ou une destination, lister et révoquer des clés, ouvrir le webhook de test d'un flux de travail et lancer une connexion OAuth2, qui renvoie l'adresse qu'une personne ouvre ensuite. Une clé peut se révoquer elle-même, ce que celui qui détient une clé volée devrait pouvoir faire en premier.
 

@@ -40,7 +40,7 @@ De samme seks kolonnene som HotLoops egen historikk har, slik at et søk skrevet
 | `string_val` | Teksten, eller tomt for et tall |
 | `quality` | `good`, `bad` eller `uncertain` |
 
-Primærnøkkelen er `(device_id, tag_name, ts)`, enhet og tag først fordi en trend ber om én tag over tid. Den nøkkelen er også grunnen til at det er ufarlig å sende en måling to ganger: det blir én rad. Innhentingen nedenfor bygger på det med vilje.
+Primærnøkkelen er `(device_id, tag_name, ts)`, enhet og tag først fordi en trend ber om én tag over tid. Den nøkkelen er også grunnen til at det er ufarlig å sende en måling to ganger: det blir én rad. Innhentingen nedenfor bygger på det.
 
 ## Når et mål er nede
 
@@ -225,7 +225,7 @@ Et tall er `value`; tekst er `text` med `value` null; JSON kan ikke bære NaN el
 `detail` er JSON-en linjen bar, som JSON, eller tekst når den ikke var JSON. Linjer om selve historian-målene er utelatt, ellers ville en broker som er nede, meldt seg selv nede til seg selv.
 
 **Det er minst én gang, og hendelser er best effort.**
-- Målinger: Leveringen bekreftes av hver synkroniserte replika, og innhentingen etter et avbrudd overlapper med vilje det som allerede gikk ut, så en måling kan komme to ganger. `deviceId`, `tag` og `ts` angir en duplikat; en forbruker som bryr seg, kaster gjentakelsen. En måling som aldri når brokeren, er skyldt og sendes fra HotLoops egen historikk, akkurat som for en database.
+- Målinger: Leveringen bekreftes av hver synkroniserte replika, og innhentingen etter et avbrudd overlapper det som allerede gikk ut, så en måling kan komme to ganger. `deviceId`, `tag` og `ts` angir en duplikat; en forbruker som bryr seg, kaster gjentakelsen. En måling som aldri når brokeren, er skyldt og sendes fra HotLoops egen historikk, akkurat som for en database.
 - Hendelser er livestrømmen. Det finnes ingen historikk å ta dem igjen fra, så en hendelse som produseres mens brokeren er borte, eller forbi en full buffer, går tapt, og målets status teller den (`eventsLost`) og innstillingskortet sier det.
 - En broker som forsvinner midt i en skriving, gjør målet **nede** innen 25 sekunder, og målingene i den skrivingen er skyldt. (franz-go ville ellers ventet for alltid på en skriving det ikke kan bevise at ikke kom frem; HotLoop lar det gi opp, og det er derfor en duplikat er mulig.)
 - En måling brokeren aldri vil ta imot (større enn en melding kan være) avvises for seg, telles og nevnes i systemloggen, og resten av gruppen går likevel.

@@ -43,7 +43,7 @@ Cả hai cách đều đọc cùng một tài liệu: các thiết bị cần th
 
 Đây là cùng dạng thiết bị và tag mà API của Gateway nhận, được kiểm tra theo cùng quy tắc: thiết bị cần một giao thức mà HotLoop biết, và tag cần một thiết bị tồn tại. Ngoài ra relay từ chối id thiết bị khai báo hai lần và tag trỏ tới thiết bị chưa từng được khai báo, hai lỗi mà tệp sửa tay hay mắc và cơ sở dữ liệu lẽ ra đã bắt giúp bạn.
 
-Tệp cục bộ được đọc khi khởi động, và đọc lại khi một lệnh đẩy bị xóa. Hãy sửa nó rồi khởi động lại relay. Nó không được theo dõi, cố ý. Tệp thiết bị được đẩy từ Gateway là tệp được áp dụng trực tiếp, và nó được ưu tiên hơn tệp này chừng nào còn tồn tại.
+Tệp cục bộ được đọc khi khởi động, và đọc lại khi một lệnh đẩy bị xóa. Hãy sửa nó rồi khởi động lại relay. Nó không được theo dõi. Tệp thiết bị được đẩy từ Gateway là tệp được áp dụng trực tiếp, và nó được ưu tiên hơn tệp này chừng nào còn tồn tại.
 
 Tệp cũng có thể mang danh sách `discovery` các MQTT broker mà relay lắng nghe để tìm thiết bị tự thông báo, chỉ đọc. [Tài liệu tham chiếu](/vi/edge-relay/reference/) có định dạng.
 
@@ -94,7 +94,7 @@ helm upgrade press-line-3 hotloop/hotloop-edge-relay --version {{hotloop}} \
 
 `--reset-then-reuse-values`, không phải `--reuse-values`. Bản thường phát lại các giá trị release đã có và bỏ qua mọi giá trị mặc định mà chart mới hơn thêm vào. Chạy nó trên relay cài ở 4.16.0 sẽ làm mất `pushedDevicesFile`, nên lệnh đẩy lại chết ở mount chỉ đọc, và không có gì thất bại để báo cho bạn.
 
-Ghi chú cài đặt khi đó sẽ cảnh báo rằng chưa có thiết bị nào được cấu hình. Chúng đang đếm danh sách `devices` của chart, mà bạn cố ý để trống. Hãy kiểm tra `/status` thay vào đó:
+Ghi chú cài đặt khi đó sẽ cảnh báo rằng chưa có thiết bị nào được cấu hình. Chúng đang đếm danh sách `devices` của chart, mà bạn để trống. Hãy kiểm tra `/status` thay vào đó:
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -168,7 +168,7 @@ Secret=edge-relay-broker-password,type=env,target=HOTLOOP_EDGE_PUBLISH_PASSWORD
 Volume=/etc/edge-relay/devices.json:/etc/edge-relay/devices.json:ro,Z
 Volume=edge-relay-data.volume:/data
 
-# Only reachable from this host. /status has no auth, on purpose.
+# Only reachable from this host, so /status needs no auth.
 PublishPort=127.0.0.1:8081:8081
 
 User=65532:65532
@@ -239,7 +239,7 @@ extraEnv:
     value: tcp://gateway.plant.local:1883
 ```
 
-Sau đó đăng ký từng relay theo nhóm và node. Việc đăng ký là có chủ ý: một relay chỉ xuất hiện trên broker thì chưa phải thành viên đội thiết bị cho đến khi ai đó nói vậy. Gửi `POST` nội dung này tới `/api/fleet` với tư cách người dùng có `fleet.write`:
+Sau đó đăng ký từng relay theo nhóm và node. Một relay chỉ xuất hiện trên broker thì chưa phải thành viên đội thiết bị cho đến khi ai đó nói vậy. Gửi `POST` nội dung này tới `/api/fleet` với tư cách người dùng có `fleet.write`:
 
 ```json
 {

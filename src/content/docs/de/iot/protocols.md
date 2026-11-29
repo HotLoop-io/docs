@@ -71,7 +71,7 @@ Eine einfache Zeichenkette wird als Adresse abgelehnt. Als `ns=0;s=Temperature` 
 
 Konfiguration: Die Sicherheits-, Identitäts- und Zertifikatsoptionen sind unter [OPC UA: Sicherheit und Zugangsdaten](#opc-ua-sicherheit-und-zugangsdaten) beschrieben. Die übrigen sind `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` und `browseServerNodes`. Ein Optionsname, den der Treiber nicht kennt, ist ein Fehler, der die bekannten auflistet, keine still ignorierte Einstellung: Ein Tippfehler in `securityMode` würde sonst völlig ohne Sicherheit verbinden und genau wie ein funktionierendes Gerät aussehen.
 
-**Tags entdecken lässt das eigene `Server`-Objekt des Servers weg** (`i=2253`: sein Status, seine Fähigkeiten, Diagnose, das Namespace-Array und die Konfiguration). Jeder OPC-UA-Server hat eines, und es können Hunderte von Variablen sein, die sich mit denen der Anlage mischen. Setzen Sie `browseServerNodes` am Gerät auf `true`, um sie zurückzubekommen, oder setzen Sie `browseRoot` auf `i=2253`, um bewusst hineinzuschauen; ein Browse, der dort beginnt, durchläuft ihn trotzdem.
+**Tags entdecken lässt das eigene `Server`-Objekt des Servers weg** (`i=2253`: sein Status, seine Fähigkeiten, Diagnose, das Namespace-Array und die Konfiguration). Jeder OPC-UA-Server hat eines, und es können Hunderte von Variablen sein, die sich mit denen der Anlage mischen. Setzen Sie `browseServerNodes` am Gerät auf `true`, um sie zurückzubekommen, oder setzen Sie `browseRoot` auf `i=2253`, um hineinzuschauen; ein Browse, der dort beginnt, durchläuft ihn trotzdem.
 
 ### OPC UA: Sicherheit und Zugangsdaten
 
@@ -134,7 +134,7 @@ this device's serverCertThumbprints. Until then this device will not connect
 Prüfen Sie den Fingerabdruck an der eigenen Anzeige des Servers, bevor Sie genehmigen: Dieser Vergleich ist die gesamte Vertrauensentscheidung. Verschieben Sie die Datei dann mit `mv` nach `trusted/` (PEM- und DER-Dateien werden beide gelesen), und das Gerät verbindet sich beim nächsten Versuch, der innerhalb des Wiederverbindungsintervalls der Runtime liegt. Einige Einzelheiten:
 
 - Vertraut wird dem exakten Zertifikat, nicht einer Kette. Ein Server, dessen Zertifikat von einer CA ausgestellt ist, wird genehmigt, indem das eigene Zertifikat dieses Servers in `trusted/` abgelegt wird, genau wie bei einem selbstsignierten. Einer CA zu vertrauen wird nicht unterstützt.
-- Ein abgelaufenes, aber von einem Bediener genehmigtes Zertifikat gilt weiterhin als vertrauenswürdig, mit einer Warnung im Log bei jeder Verbindung. Eines abzulehnen, das ein Bediener absichtlich genehmigt hat, triebe ihn nur zu `insecureSkipVerify`.
+- Ein abgelaufenes, aber von einem Bediener genehmigtes Zertifikat gilt weiterhin als vertrauenswürdig, mit einer Warnung im Log bei jeder Verbindung. Eines abzulehnen, das ein Bediener genehmigt hat, triebe ihn nur zu `insecureSkipVerify`.
 - Eine Datei in `trusted/`, die kein Zertifikat ist, wird übersprungen und gemeldet und macht die anderen genehmigten Server nicht unerreichbar.
 - `rejected/` enthält höchstens 256 Dateien, sodass ein Server, der bei jeder Verbindung ein anderes Zertifikat vorlegt, die Platte nicht füllen kann. Darüber hinaus wird die Verbindung weiterhin abgelehnt, und die Meldung sagt, dass die Datei nicht behalten wurde und wie sich das Zertifikat trotzdem genehmigen lässt.
 - `insecureSkipVerify` schaltet die Prüfung ab. Eine Partei auf dem Weg kann dann den Server vortäuschen und mitlesen, was an ihn gesendet wird, auch das Passwort. Es ist standardmäßig aus und warnt bei jeder Verbindung mit dem Fingerabdruck des Zertifikats.
@@ -524,7 +524,7 @@ Die Integration (siehe [Geführte Integrationen](/de/iot/integrations/#snmp)) ü
 
 ### BACnet/IP
 
-Ein Gebäudeautomations-Controller, ein Zähler, ein Thermostat: alles im IP-Netzwerk, das BACnet spricht. Nur lesend. HotLoop schreibt nie eine BACnet-Eigenschaft, weil ein Schreibvorgang über ein Prioritäts-Array auf einem ansteuerbaren Ausgang landet und eine gesetzt gelassene Priorität die Anlage dort hält, wo sie hingestellt wurde, lange nachdem derjenige, der sie gesetzt hat, nach Hause gegangen ist. Das ist ein Merkmal, das man mit Absicht entwirft, nicht eines, das man herumliegen lässt.
+Ein Gebäudeautomations-Controller, ein Zähler, ein Thermostat: alles im IP-Netzwerk, das BACnet spricht. Nur lesend. HotLoop schreibt nie eine BACnet-Eigenschaft, weil ein Schreibvorgang über ein Prioritäts-Array auf einem ansteuerbaren Ausgang landet und eine gesetzt gelassene Priorität die Anlage dort hält, wo sie hingestellt wurde, lange nachdem derjenige, der sie gesetzt hat, nach Hause gegangen ist. Das ist ein Merkmal, das man entwirft, nicht eines, das man herumliegen lässt.
 
 Es wird an Frames gemessen, die von einem echten Gerät aufgezeichnet wurden, dekodiert von Tests, die immer laufen, und im Test an diesem Gerät.
 

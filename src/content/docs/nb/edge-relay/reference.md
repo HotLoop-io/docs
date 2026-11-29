@@ -264,7 +264,7 @@ En emptyDir lever så lenge poden. En container-omstart i samme pod beholder den
 
 ### Fra EmberNet App Store
 
-Butikken lister relayen som HotLoop Edge Relay, én per node. En butikk-utrulling gir charten tre ting: visningsnavnet (release-navnet), en nodevelger og tenant-etikettene. Den har intet skjema å spørre om noe annet, og relayen kan ikke kjøre uten en megler og en Sparkplug-gruppe. Derfor stopper en butikk-utrulling av relayen ved rendringen, med vilje, med en feil i loggen til helm-install-jobben som navngir det som mangler og skriver ut den nøyaktige kommandoen for å rette det.
+Butikken lister relayen som HotLoop Edge Relay, én per node. En butikk-utrulling gir charten tre ting: visningsnavnet (release-navnet), en nodevelger og tenant-etikettene. Den har intet skjema å spørre om noe annet, og relayen kan ikke kjøre uten en megler og en Sparkplug-gruppe. Derfor stopper en butikk-utrulling av relayen ved rendringen, med en feil i loggen til helm-install-jobben som navngir det som mangler og skriver ut den nøyaktige kommandoen for å rette det.
 
 Vi ga den ingen standardmegler, fordi det ikke finnes noen som stemmer for noens anlegg, og en relay pekt mot en oppdiktet adresse ville sett utrullet ut mens den videresender ingenting. Den kan heller ikke bare sitte og vente på en sendt enhetsfil: en sending kommer over meglerforbindelsen den ennå ikke har.
 
@@ -286,4 +286,4 @@ edgePublish:
 
 Når den er oppe, vises den i Kjørende apper under navnet butikken ga den, med HotLoop-ikonet, avgrenset til tenanten som rullet den ut, og uten STARTE-knapp. Det siste er bevisst: charten merker den `embernet.ai/gui-type: none`, fordi `/healthz` og `/status` er for en probe og en operatørs curl, ikke en side i en iframe.
 
-Relayen og Gateway deler et versjonsnummer. En release starter ikke med mindre begge chartene har taggens versjon og relayens Quadlet-enhet følger `:stable`, så relayen får en ny versjon hver release enten dens egen kode er endret eller ikke. Det er med vilje: ett nummer å spørre om, og ingen relay-chart som peker på et relay-image ingen har pushet. Quadlet-enheten pleide å pinne release-nummeret, det motsatte av hvordan en boks som oppdaterer seg selv, fungerer.
+Relayen og Gateway deler et versjonsnummer. En release starter ikke med mindre begge chartene har taggens versjon og relayens Quadlet-enhet følger `:stable`, så relayen får en ny versjon hver release enten dens egen kode er endret eller ikke. Ett nummer å spørre om, og ingen relay-chart som peker på et relay-image ingen har pushet. Quadlet-enheten pleide å pinne release-nummeret, det motsatte av hvordan en boks som oppdaterer seg selv, fungerer.

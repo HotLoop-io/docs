@@ -310,7 +310,7 @@ Tập lệnh chạy dưới dạng `script:<id>`, với nguồn của quy tắc 
 
 ### apply_recipe
 
-Áp dụng một [công thức](/vi/iot/recipes/): một bộ giá trị đặt cùng được gửi đi, một mác sản phẩm hay một lần đổi chuyền. `params` là các tham số của nó và `paramExpressions` được đánh giá khi bước chạy và gộp lên trên; `version` cố ý áp dụng một phiên bản cũ hơn, và bỏ trống nghĩa là bản hiện tại.
+Áp dụng một [công thức](/vi/iot/recipes/): một bộ giá trị đặt cùng được gửi đi, một mác sản phẩm hay một lần đổi chuyền. `params` là các tham số của nó và `paramExpressions` được đánh giá khi bước chạy và gộp lên trên; `version` áp dụng một phiên bản cũ hơn, và bỏ trống nghĩa là bản hiện tại.
 
 ```json
 {
@@ -363,7 +363,7 @@ Chuyện gì xảy ra khi một quy tắc được kích hoạt trong lúc lần
 | `restart` | bỏ lần chạy hiện tại và bắt đầu lại |
 | `parallel` | chạy cả hai |
 
-`queue` bị giới hạn ở một lần chạy chờ, có chủ ý. Một quy tắc không theo kịp sẽ nếu không thì dồn lại một đống lệnh cùng nổ vào một nhà máy mà trạng thái đã đi tiếp.
+`queue` bị giới hạn ở một lần chạy chờ. Một quy tắc không theo kịp sẽ nếu không thì dồn lại một đống lệnh cùng nổ vào một nhà máy mà trạng thái đã đi tiếp.
 
 `minIntervalSec` giới hạn tốc độ bất kể tốc độ kích hoạt, một lớp bảo vệ trước một tag chập chờn làm thiết bị hỏng. Chạy thủ công từ giao diện hoặc MCP bỏ qua giới hạn tốc độ (có người chủ ý làm) nhưng không bỏ qua chế độ chạy (hai lần chạy đồng thời đều nguy hiểm như nhau dù ai bắt đầu).
 

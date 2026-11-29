@@ -14,7 +14,7 @@ which one to use, and nothing in Cascade sends a prompt anywhere else. There is
 no hosted service, no account with us and nothing to turn on: run a model on a
 box you own, or use a hosted service with your own key. Every call goes through
 the egress policy like any other outbound call, so a model on your plant
-network has to be allowed on purpose (`HOTLOOP_CASCADE_EGRESS_ALLOW`, by host
+network has to be allowed (`HOTLOOP_CASCADE_EGRESS_ALLOW`, by host
 name or CIDR).
 
 ## The credential

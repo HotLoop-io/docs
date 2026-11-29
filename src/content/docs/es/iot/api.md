@@ -104,7 +104,7 @@ Al guardar el dispositivo, envíe el marcador (o deje fuera la clave) para conse
 
 La mayor parte de la API es camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), como desde la primera versión y como exige el contrato `TagValue` del panel de EmberNet.
 
-Los endpoints de entidades, estados, servicios, equipos y etiquetas son snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). Es a propósito: la API de entidades usa la forma habitual de entidad, estado y servicio, de modo que todo lo que ya la habla habla también esta, y el árbol de equipos es el registro de áreas del modelo de entidades, con la forma que esperan los mismos consumidores. Donde ambos se encuentran, cada lado conserva su estilo: un dispositivo tiene `equipmentId`, una entidad tiene `equipment_id`.
+Los endpoints de entidades, estados, servicios, equipos y etiquetas son snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). La API de entidades usa la forma habitual de entidad, estado y servicio, de modo que todo lo que ya la habla habla también esta, y el árbol de equipos es el registro de áreas del modelo de entidades, con la forma que esperan los mismos consumidores. Donde ambos se encuentran, cada lado conserva su estilo: un dispositivo tiene `equipmentId`, una entidad tiene `equipment_id`.
 
 ### Horas, duraciones y claves de tag
 
@@ -427,7 +427,7 @@ Para el kubelet y los balanceadores de carga. Ninguno necesita una sesión: una 
 
 ### `GET /healthz`
 
-Liveness. `200` con el texto `ok` mientras el proceso atienda HTTP. No toca la base de datos, a propósito: una caída de la base de datos debe sacar el pod de la rotación, no reiniciarlo en bucle.
+Liveness. `200` con el texto `ok` mientras el proceso atienda HTTP. No toca la base de datos: una caída de la base de datos debe sacar el pod de la rotación, no reiniciarlo en bucle.
 
 ### `GET /readyz`
 
@@ -1515,7 +1515,7 @@ La quita de todo lo que la lleva. `{"deleted":"critical"}`, o `404`.
 
 ### `PUT /api/devices/{id}/labels`
 
-`{"labels": ["critical"]}` reemplaza todo el conjunto de un dispositivo. Responde `{"id":"tank-farm","labels":["critical"]}`. Toda etiqueta debe existir (`400` con los nombres de las que faltan) y el dispositivo también (`404`). Las etiquetas no forman parte de `POST /api/devices` a propósito: todo cliente que guarda un dispositivo envía el dispositivo completo sin ellas, y las borraría en cada guardado.
+`{"labels": ["critical"]}` reemplaza todo el conjunto de un dispositivo. Responde `{"id":"tank-farm","labels":["critical"]}`. Toda etiqueta debe existir (`400` con los nombres de las que faltan) y el dispositivo también (`404`). Las etiquetas no forman parte de `POST /api/devices`: todo cliente que guarda un dispositivo envía el dispositivo completo sin ellas, y las borraría en cada guardado.
 
 ## Alarmas
 
@@ -1809,7 +1809,7 @@ La aplica. Los operadores tienen `recipes.apply`. Una receta que nombra un permi
 {"params":{"speed":250},"reason":"grade A for the 2pm run","version":0,"resume":0}
 ```
 
-Todo es opcional, y el cuerpo también. `version` aplica una versión anterior a propósito; si se omite, la actual. `resume` es el id de una aplicación anterior de esta receta que se detuvo a medias: sus objetivos que no se escribieron salen como una aplicación nueva, con su versión y sus parámetros, y `parent` dice cuál termina.
+Todo es opcional, y el cuerpo también. `version` aplica una versión anterior; si se omite, la actual. `resume` es el id de una aplicación anterior de esta receta que se detuvo a medias: sus objetivos que no se escribieron salen como una aplicación nueva, con su versión y sus parámetros, y `parent` dice cuál termina.
 
 Responde cuando cada valor se ha escrito y vuelto a leer, lo que tarda como máximo el `verify_sec` de la receta:
 
@@ -2038,7 +2038,7 @@ Reemplaza la política entera, no es un parche, y responde lo que respondería `
 
 ### `POST /api/notify/ack/{token}`
 
-El botón **Reconocer** de una notificación de ntfy. El teléfono que lo pulsa no tiene sesión que enviar, así que **no hay sesión ni permiso**: el token firmado de la ruta es la autorización, y lo único que autoriza es reconocer una aparición de una alarma, una vez, antes de que caduque (`HOTLOOP_NOTIFY_ACK_TTL`, 12 horas por defecto). Un botón del viaje de ayer no puede reconocer la de hoy. Es un `POST` a propósito: los previsualizadores de enlaces y los escáneres de seguridad abren enlaces por su cuenta, y una alarma nunca debe ser reconocida por un robot. Sin cuerpo. Responde con la alarma reconocida (la forma, tomada del manejador; los demás ejemplos de este documento se capturaron de un Gateway en ejecución, este no, porque ese Gateway no tenía ntfy):
+El botón **Reconocer** de una notificación de ntfy. El teléfono que lo pulsa no tiene sesión que enviar, así que **no hay sesión ni permiso**: el token firmado de la ruta es la autorización, y lo único que autoriza es reconocer una aparición de una alarma, una vez, antes de que caduque (`HOTLOOP_NOTIFY_ACK_TTL`, 12 horas por defecto). Un botón del viaje de ayer no puede reconocer la de hoy. Es un `POST`: los previsualizadores de enlaces y los escáneres de seguridad abren enlaces por su cuenta, y una alarma nunca debe ser reconocida por un robot. Sin cuerpo. Responde con la alarma reconocida (la forma, tomada del manejador; los demás ejemplos de este documento se capturaron de un Gateway en ejecución, este no, porque ese Gateway no tenía ntfy):
 
 ```json
 {"acknowledged":true,"alarmId":"extruder-temp-hi","name":"Extruder temperature high","state":"ack-active","ackedBy":"notify:ntfy"}
@@ -2064,7 +2064,7 @@ La respuesta lleva `Access-Control-Allow-Origin: *` para que la aplicación web 
 
 ## Copias de seguridad
 
-Instantáneas lógicas de la base de datos, solo con los datos de las tablas. Necesita `HOTLOOP_BACKUP_ENABLED`. Ambas solo para administradores: un listado muestra el número de filas de cada tabla, usuarios y sesiones incluidos. **No hay endpoint de restauración**, a propósito: restaurar es una opción del binario, que ejecuta una sola vez alguien que sabe que la base de datos está pensada para recibirla, nunca una llamada de red contra una en vivo. Véase [Copias de seguridad y restauración](/es/iot/backup/#restaurar-una-copia).
+Instantáneas lógicas de la base de datos, solo con los datos de las tablas. Necesita `HOTLOOP_BACKUP_ENABLED`. Ambas solo para administradores: un listado muestra el número de filas de cada tabla, usuarios y sesiones incluidos. **No hay endpoint de restauración**: restaurar es una opción del binario, que ejecuta una sola vez alguien que sabe que la base de datos está pensada para recibirla, nunca una llamada de red contra una en vivo. Véase [Copias de seguridad y restauración](/es/iot/backup/#restaurar-una-copia).
 
 ### `GET /api/backup`
 

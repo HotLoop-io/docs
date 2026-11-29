@@ -66,5 +66,5 @@ Der `tag` einer Karte ist die Geräte-ID, ein Schrägstrich und der Name des Pun
 
 - **Er legt das Gerät an**, wenn es keines gibt, und fügt jede Variable aus `points` hinzu, die die SPS hat und das Gerät nicht.
 - **Er schreibt nie in die SPS.** Jeder Tag, den er anlegt, ist schreibgeschützt, und ein Profil hat keine Möglichkeit, einen als schreibbar zu markieren.
-- **Er legt die Alarme und den Bildschirm an**, wenn sie fehlen, und ersetzt sie nur, wenn `revision` höher ist als die, die sie erzeugt hat. Eine Änderung, die eine Person in HotLoop am Bildschirm vorgenommen hat, bleibt also erhalten, bis absichtlich ein neueres Profil ausgeliefert wird.
+- **Er legt die Alarme und den Bildschirm an**, wenn sie fehlen, und ersetzt sie nur, wenn `revision` höher ist als die, die sie erzeugt hat. Eine Änderung, die eine Person in HotLoop am Bildschirm vorgenommen hat, bleibt also erhalten, bis ein neueres Profil ausgeliefert wird.
 - **Er schaut weiter nach.** Alle fünf Minuten, und früher nach einem Durchlauf, der nicht fertig werden konnte, weil die Runtime oder HotLoop noch nicht antworteten.

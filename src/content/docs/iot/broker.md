@@ -83,7 +83,7 @@ it's why the Discovered screen shows who announced what.
 
 **`HOTLOOP_BROKER_USERS`** is the old list of `user:password` pairs (only the
 first colon splits, so a password may contain one). These can do anything, on
-every topic, exactly like 4.16 and 4.17. That's on purpose: nobody upgrades
+every topic, exactly like 4.16 and 4.17. Nobody upgrades
 into a plant whose Sparkplug traffic suddenly bounces off an ACL they never
 wrote. It also means each of those logins is a key to the whole plant. Move
 devices to logins made in HotLoop and keep the env ones for the things that

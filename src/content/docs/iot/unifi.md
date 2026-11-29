@@ -35,7 +35,7 @@ each console has its own local accounts.
    Server), `https://host:8443` for the self-hosted Network Application. Poll
    interval 15 s is about right; the driver never reads a console more than once
    every 10 s whatever it's set to.
-3. **Save without a fingerprint.** The first connect fails, on purpose, with the
+3. **Save without a fingerprint.** The first connect fails, with the
    fingerprint of the certificate the console presented. Check it's your console
    (the console shows its certificate, or `openssl s_client -connect host:443`
    piped through `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der

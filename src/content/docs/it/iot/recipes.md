@@ -125,7 +125,7 @@ Il nome, la descrizione, il nodo dell'apparecchiatura e il permesso di una ricet
 
 - Cambiare solo il nome, o solo la nota, non crea una versione.
 - Un salvataggio fatto su una versione che qualcun altro ha nel frattempo sostituito viene rifiutato, `409`, invece di buttare via in silenzio la sua modifica. L'editor invia la versione che stava modificando.
-- Una versione più vecchia può essere applicata di proposito: sceglila nel pannello di applicazione, oppure `"version": 2`. L'applicazione dice che era la versione 2.
+- Una versione più vecchia può essere applicata: sceglila nel pannello di applicazione, oppure `"version": 2`. L'applicazione dice che era la versione 2.
 - Il pannello Versioni mostra ogni versione con chi l'ha salvata, la sua nota e che cosa è cambiato rispetto alla precedente, destinazione per destinazione.
 
 Eliminare una ricetta ne elimina le versioni. Le sue applicazioni vengono conservate: sono ciò che è stato inviato allo stabilimento, e quella cronologia sopravvive alla ricetta.

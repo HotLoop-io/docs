@@ -210,7 +210,7 @@ gives any tool's schema, so the first call is right.
 | `change_settings` | `PATCH /api/v1/settings` | `instance.settings` | write |
 | `describe_tool_body` | not a route: the JSON Schema a tool's body takes | any signed in key | read |
 
-## Left out on purpose
+## Routes that need a signed-in person
 
 Ten routes turn a key away themselves, because they want a person signed in, and
 the MCP server doesn't pretend otherwise: making an API key, making a service

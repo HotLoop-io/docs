@@ -31,7 +31,7 @@ Lesingen gjøres av CODESYS-konnektoren i HotLoop core, som er OPC UA-driveren p
 
 ## Hva den gjør av seg selv
 
-Så snart både HotLoop og nodens egen kjøretid svarer, setter provisioneren opp profilens enhet, variabler, alarmer og skjermbilde. Deretter ser den etter igjen hvert femte minutt. En variabel i profilen som PLS-en har fått siden, legges til. En som PLS-en ikke lenger har, leses som dårlig med serverens grunn. Skjermbildet og alarmene lages når de mangler og erstattes bare når profilens `revision` er høyere enn den som laget dem, så en endring en person har gjort overlever til en nyere profil leveres med vilje.
+Så snart både HotLoop og nodens egen kjøretid svarer, setter provisioneren opp profilens enhet, variabler, alarmer og skjermbilde. Deretter ser den etter igjen hvert femte minutt. En variabel i profilen som PLS-en har fått siden, legges til. En som PLS-en ikke lenger har, leses som dårlig med serverens grunn. Skjermbildet og alarmene lages når de mangler og erstattes bare når profilens `revision` er høyere enn den som laget dem, så en endring en person har gjort overlever til en nyere profil leveres.
 
 ## Hva den ikke gjør
 

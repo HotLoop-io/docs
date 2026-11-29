@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-Es a propósito. Un botón que pueda pulsar cualquiera del servidor no es un valor por defecto que se deba enviar: los servidores acumulan gente.
+ Un botón que pueda pulsar cualquiera del servidor no es un valor por defecto que se deba enviar: los servidores acumulan gente.
 
 **Quién lo pulsó.** Un reconocimiento desde Discord se registra bajo `discord:<username>#<user id>` (el id, porque un nombre de usuario de Discord puede cambiar y el id no), con la nota "acknowledged from Discord by alice (1010...)". Para registrarlo bajo el usuario de HotLoop, asígnelos: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. La asignación solo nombra al autor. No comprueba los permisos del usuario de HotLoop: el rol de Discord es lo que decide quién puede pulsar.
 
@@ -334,7 +334,7 @@ Un paso vence `afterMinutes` después del anterior, y el primer paso `afterMinut
 La cadena es para una ocurrencia de una alarma, y se detiene, con una fila que dice por qué, cuando ocurre cualquiera de estas cosas:
 
 - **Alguien la reconoce.** Desde cualquier sitio: la pantalla de alarmas, el botón Reconocer de ntfy o Discord, la API, una automatización. Todos terminan en el motor de alarmas, y antes de que salga cada paso el escalador pregunta al motor si esta ocurrencia sigue sin reconocer. Un gancho que llegue tarde no puede hacer que avise de una alarma que alguien ya atendió.
-- **Vuelve a la normalidad.** La alarma sigue en la lista necesitando que alguien la reconozca, pero nadie se despierta por algo que se arregló solo. Es una decisión que tomamos a propósito; cambie el umbral o los pasos si quiere otra.
+- **Vuelve a la normalidad.** La alarma sigue en la lista necesitando que alguien la reconozca, pero nadie se despierta por algo que se arregló solo. Cambie el umbral o los pasos si quiere otra.
 - **Se pospone.**
 - **Se activa otra vez.** Es una ocurrencia nueva con su propia cadena, contada desde su propia activación. La cadena de ayer nunca avisa de la alarma de hoy.
 

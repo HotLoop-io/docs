@@ -13,7 +13,7 @@ Ein HotLoop-Gerät ist **ein Standort auf einer Konsole**. Das Cloud Gateway und
 
 1. **Legen Sie ein lokales Konto auf der Konsole an.** Settings, Admins & Users, Add Admin, **Restrict to Local Access Only** anhaken, Rolle **View Only**. Ein Ubiquiti-Cloud-Konto kann sich nur über die App anmelden: Es verlangt MFA, und die Konsole antwortet einem Skript mit 403. Unseres heißt `hotloop-ro`.
 2. **Fügen Sie das Gerät hinzu.** Protokoll `unifi`, als Adresse die URL der Konsole: `https://host` für eine Konsole mit UniFi OS (Cloud Gateway, Dream Machine, UniFi OS Server), `https://host:8443` für die selbst gehostete Network Application. Ein Abfrageintervall von 15 s passt ungefähr; der Treiber liest eine Konsole nie öfter als alle 10 s, egal was eingestellt ist.
-3. **Ohne Fingerabdruck speichern.** Die erste Verbindung schlägt absichtlich fehl, mit dem Fingerabdruck des Zertifikats, das die Konsole vorgelegt hat. Prüfen Sie, dass es Ihre Konsole ist (die Konsole zeigt ihr Zertifikat, oder `openssl s_client -connect host:443` durch `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
+3. **Ohne Fingerabdruck speichern.** Die erste Verbindung schlägt fehl, mit dem Fingerabdruck des Zertifikats, das die Konsole vorgelegt hat. Prüfen Sie, dass es Ihre Konsole ist (die Konsole zeigt ihr Zertifikat, oder `openssl s_client -connect host:443` durch `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
    | sha256sum` geleitet liefert dasselbe), tragen Sie ihn in `certFingerprint` ein und speichern Sie.
 4. Die Tags legen sich bei der nächsten Abfrage von selbst an. Siehe unten.
 

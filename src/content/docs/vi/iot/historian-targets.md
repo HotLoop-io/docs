@@ -40,7 +40,7 @@ Cùng sáu cột như lịch sử riêng của HotLoop, nên truy vấn viết c
 | `string_val` | Văn bản, hoặc để trống nếu là số |
 | `quality` | `good`, `bad` hoặc `uncertain` |
 
-Khóa chính là `(device_id, tag_name, ts)`, thiết bị và tag đứng trước vì xu hướng hỏi một tag theo thời gian. Khóa đó cũng là lý do gửi một số đo hai lần là vô hại: vẫn chỉ là một hàng. Phần bắt kịp bên dưới dựa vào điều này một cách có chủ ý.
+Khóa chính là `(device_id, tag_name, ts)`, thiết bị và tag đứng trước vì xu hướng hỏi một tag theo thời gian. Khóa đó cũng là lý do gửi một số đo hai lần là vô hại: vẫn chỉ là một hàng. Phần bắt kịp bên dưới dựa vào điều này một cách.
 
 ## Khi một đích ngừng hoạt động
 
@@ -225,7 +225,7 @@ Con số là `value`; văn bản là `text` còn `value` là null; JSON không m
 `detail` là JSON mà dòng đó mang theo, dưới dạng JSON, hoặc văn bản khi nó không phải JSON. Các dòng về chính các đích của historian bị loại ra, nếu không một broker đang ngừng sẽ tự báo cho chính nó rằng nó ngừng.
 
 **Giao ít nhất một lần, và sự kiện là nỗ lực tối đa.**
-- Số đo: việc giao được mọi bản sao đồng bộ xác nhận, và việc bắt kịp sau sự cố cố ý chồng lên phần đã gửi, nên một số đo có thể đến hai lần. `deviceId`, `tag` và `ts` xác định một bản trùng; bên tiêu thụ nào quan tâm sẽ bỏ bản lặp. Số đo không bao giờ tới broker là phần còn nợ và được gửi từ lịch sử riêng của HotLoop, giống như với cơ sở dữ liệu.
+- Số đo: việc giao được mọi bản sao đồng bộ xác nhận, và việc bắt kịp sau sự cố chồng lên phần đã gửi, nên một số đo có thể đến hai lần. `deviceId`, `tag` và `ts` xác định một bản trùng; bên tiêu thụ nào quan tâm sẽ bỏ bản lặp. Số đo không bao giờ tới broker là phần còn nợ và được gửi từ lịch sử riêng của HotLoop, giống như với cơ sở dữ liệu.
 - Sự kiện là luồng trực tiếp. Không có lịch sử của chúng để bắt kịp, nên sự kiện sinh ra khi broker vắng mặt, hoặc vượt quá bộ đệm đầy, sẽ bị mất, và trạng thái của đích đếm số đó (`eventsLost`) và thẻ Cài đặt hiển thị.
 - Broker biến mất giữa chừng một lần ghi sẽ khiến đích **ngừng** trong vòng 25 giây, và các số đo trong lần ghi đó là phần còn nợ. (Nếu không, franz-go sẽ chờ mãi một lần ghi mà nó không thể chứng minh là chưa tới nơi; HotLoop để nó bỏ cuộc, và đó là lý do bản trùng có thể xảy ra.)
 - Số đo mà broker sẽ không bao giờ nhận (lớn hơn mức một thông điệp cho phép) bị từ chối riêng lẻ, được đếm và nêu tên trong nhật ký hệ thống, còn phần còn lại của lô vẫn đi tiếp.

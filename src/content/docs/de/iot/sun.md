@@ -28,7 +28,7 @@ Lassen Sie sie weg, gibt es keine Sonnen-Entitäten, und eine Regel mit Sonnen-A
 
 Sie gehören zur Plattform `sun`, sie werden gelesen und nehmen keine Services an. `sun_up` wird exakt berechnet, es wechselt also in derselben Sekunde, in der die Auslöser für Sonnenaufgang und Sonnenuntergang feuern, und nicht anhand der gerundeten Elevation.
 
-Elevation und Azimut sind absichtlich ganze Grad. Die Sonne wandert etwa ein Viertelgrad pro Minute. Bei einem Zehntelgrad wäre das alle 24 Sekunden ein neuer Zustand, eine Logbuchzeile und ein Verlaufspunkt, den ganzen Tag, jeden Tag, pro Sensor, für eine Genauigkeit, auf die niemand automatisiert. Eine Regel, die »die Sonne steht mehr als 10 Grad hoch« will, bekommt das auf das Grad genau.
+Elevation und Azimut sind ganze Grad. Die Sonne wandert etwa ein Viertelgrad pro Minute. Bei einem Zehntelgrad wäre das alle 24 Sekunden ein neuer Zustand, eine Logbuchzeile und ein Verlaufspunkt, den ganzen Tag, jeden Tag, pro Sensor, für eine Genauigkeit, auf die niemand automatisiert. Eine Regel, die »die Sonne steht mehr als 10 Grad hoch« will, bekommt das auf das Grad genau.
 
 Unter der Mitternachtssonne oder in der Polarnacht kann der nächste Sonnenuntergang oder Sonnenaufgang Wochen entfernt sein, und das Attribut sagt, wann. Gibt es innerhalb eines Jahres keinen, steht dort `none within a year`, statt dass es stillschweigend fehlt.
 

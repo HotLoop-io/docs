@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT est sorti pour la première fois dans la 4.18.10. L'image est `ghcr.io/hotloop-io/hotloop-iot:4.24.4`, construite pour amd64, arm64 et arm/v7, et le chart est `hotloop-iot` dans le même dépôt Helm que le reste de la gamme. Les deux se téléchargent sans connexion. Il n'y a pas de voie Docker ni Compose, c'est voulu, et un simple `podman run` lancé depuis un shell qui meurt avec la session n'est pas une installation.
+HotLoop IoT est sorti pour la première fois dans la 4.18.10. L'image est `ghcr.io/hotloop-io/hotloop-iot:4.24.4`, construite pour amd64, arm64 et arm/v7, et le chart est `hotloop-iot` dans le même dépôt Helm que le reste de la gamme. Les deux se téléchargent sans connexion. Il n'y a pas de voie Docker ni Compose, et un simple `podman run` lancé depuis un shell qui meurt avec la session n'est pas une installation.
 
 Deux voies. Un cluster utilise Helm. Un Pi, un NUC ou un petit PC industriel sans cluster utilise Podman Quadlet. Dans les deux cas, la base de données se choisit une seule fois : PostgreSQL 17 (par défaut) ou un fichier SQLite sans aucun conteneur de base de données.
 
@@ -104,7 +104,7 @@ L'unité suit `:stable`, et Podman la met à jour une fois la minuterie activée
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Une nouvelle image migre la base de données au démarrage, et si elle ne peut pas démarrer, Podman remet la précédente. Le conteneur de la base ne suit pas `:stable`, c'est voulu. [Mises à jour sûres](/fr/install/auto-update/) dit ce que fait une mise à jour, ce qu'un retour arrière ne peut pas défaire et comment suspendre les mises à jour jusqu'à votre feu vert. Faites une sauvegarde avant d'activer les mises à jour.
+Une nouvelle image migre la base de données au démarrage, et si elle ne peut pas démarrer, Podman remet la précédente. Le conteneur de la base ne suit pas `:stable`, si bien qu'une mise à jour de la base de données est toujours une étape que vous décidez. [Mises à jour sûres](/fr/install/auto-update/) dit ce que fait une mise à jour, ce qu'un retour arrière ne peut pas défaire et comment suspendre les mises à jour jusqu'à votre feu vert. Faites une sauvegarde avant d'activer les mises à jour.
 
 ## Passer à un produit supérieur
 

@@ -11,7 +11,7 @@ Un flujo ejecuta un invitado WASM mediante un plugin: un módulo firmado con un 
 
 Un plugin puede escribirse en Rust, TinyGo, Zig o AssemblyScript en lugar de JavaScript, de modo que el procesamiento de señal que un flujo de OT realmente quiere se ejecuta compilado, con un techo de memoria con el que no se puede discutir.
 
-La ABI del invitado son tres exportaciones, dos de ellas ganchos del asignador, y es tan pequeña a propósito. Cada exportación es superficie de ataque, y una cosa más que cada autor de invitados tiene que hacer bien.
+La ABI del invitado son tres exportaciones, dos de ellas ganchos del asignador, y es tan pequeña. Cada exportación es superficie de ataque, y una cosa más que cada autor de invitados tiene que hacer bien.
 
 | Exportación | Firma | Obligatoria |
 |---|---|---|
@@ -21,7 +21,7 @@ La ABI del invitado son tres exportaciones, dos de ellas ganchos del asignador, 
 
 El resultado `i64` empaqueta un desplazamiento en los 32 bits altos y una longitud en los 32 bajos, y apunta a una respuesta JSON en la memoria del propio invitado. Todo cruza como JSON, de modo que un invitado en cualquier lenguaje puede producirlo sin un compilador de esquemas compartido.
 
-Los límites son pequeños a propósito. Esto se ejecuta en hardware de borde junto a los flujos que de verdad importan, y un nodo que necesita más debería tener que decirlo:
+Los límites son pequeños. Esto se ejecuta en hardware de borde junto a los flujos que de verdad importan, y un nodo que necesita más debería tener que decirlo:
 
 | Límite | el intérprete de JavaScript | WASM |
 |---|---|---|

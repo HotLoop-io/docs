@@ -236,7 +236,7 @@ Die Tabelle ist `dashboards`, hinzugefügt in Migration 0023 für PostgreSQL, Ti
 
 ## Was nicht dabei ist
 
-- **Pixelgenaue Layouts.** Absichtlich, siehe oben. Wenn die HMI einer Maschine wirklich ein Bedienelement an einer festen Stelle braucht, ist das ein für diese Maschine gebauter Bildschirm, und es ist nicht das, was dies hier ist.
+- **Pixelgenaue Layouts.** Siehe oben. Wenn die HMI einer Maschine wirklich ein Bedienelement an einer festen Stelle braucht, ist das ein für diese Maschine gebauter Bildschirm, und es ist nicht das, was dies hier ist.
 - **Sichtbarkeit pro Karte.** Eine Glass-Bildschirmseite wird Rollen angeboten; eine Karte nicht. Zwei Zielgruppen mit verschiedenen Karten sind zwei Glass-Bildschirmseiten.
 - **Eine Kachelkarte.** Siehe die Karte `map`.
 - **Glass-Bildschirmseiten im Edge Relay.** Es hat keine Oberfläche.

@@ -45,7 +45,7 @@ editUrl: false
 
 Gateway의 API가 받는 것과 같은 장치 및 태그 형식이며 같은 규칙으로 검사합니다. 장치에는 HotLoop이 아는 프로토콜이 필요하고, 태그에는 존재하는 장치가 필요합니다. 거기에 더해 릴레이는 두 번 선언된 장치 id와, 한 번도 선언되지 않은 장치를 가리키는 태그를 거부합니다. 손으로 편집한 파일에서 생기는 이 두 가지 실수는 데이터베이스였다면 대신 잡아 주었을 것입니다.
 
-로컬 파일은 시작할 때, 그리고 푸시가 지워질 때 다시 읽습니다. 바꾸고 릴레이를 다시 시작하세요. 일부러 감시하지 않습니다. Gateway에서 푸시된 장치 파일이 실시간으로 적용되는 파일이며, 존재하는 동안은 이 파일보다 우선합니다.
+로컬 파일은 시작할 때, 그리고 푸시가 지워질 때 다시 읽습니다. 바꾸고 릴레이를 다시 시작하세요. 감시하지 않습니다. Gateway에서 푸시된 장치 파일이 실시간으로 적용되는 파일이며, 존재하는 동안은 이 파일보다 우선합니다.
 
 이 파일은 스스로 알리는 장치를 찾기 위해 릴레이가 수신하는 MQTT 브로커의 `discovery` 목록도 담을 수 있으며, 읽기 전용입니다. 형식은 [레퍼런스](/ko/edge-relay/reference/)에 있습니다.
 
@@ -96,7 +96,7 @@ helm upgrade press-line-3 hotloop/hotloop-edge-relay --version 4.24.4 \
 
 `--reuse-values`가 아니라 `--reset-then-reuse-values`입니다. 일반 옵션은 릴리스가 이미 가진 값을 그대로 다시 적용하고 새 차트가 추가한 기본값을 건너뜁니다. 4.16.0에 설치된 릴레이에서 실행하면 `pushedDevicesFile`이 빠지고, 푸시가 다시 읽기 전용 마운트에서 실패하는데 아무것도 실패하지 않아 알려 주지 않습니다.
 
-설치 안내문은 그러면 장치가 구성되지 않았다고 경고합니다. 일부러 비워 둔 차트의 `devices` 목록을 세기 때문입니다. 대신 `/status`를 확인하세요.
+설치 안내문은 그러면 장치가 구성되지 않았다고 경고합니다. 비워 둔 차트의 `devices` 목록을 세기 때문입니다. 대신 `/status`를 확인하세요.
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -170,7 +170,7 @@ Secret=edge-relay-broker-password,type=env,target=HOTLOOP_EDGE_PUBLISH_PASSWORD
 Volume=/etc/edge-relay/devices.json:/etc/edge-relay/devices.json:ro,Z
 Volume=edge-relay-data.volume:/data
 
-# Only reachable from this host. /status has no auth, on purpose.
+# Only reachable from this host, so /status needs no auth.
 PublishPort=127.0.0.1:8081:8081
 
 User=65532:65532
@@ -241,7 +241,7 @@ extraEnv:
     value: tcp://gateway.plant.local:1883
 ```
 
-그다음 각 릴레이를 그룹과 노드로 등록하세요. 등록은 의도된 절차입니다. 브로커에 그냥 나타난 릴레이는 누군가 그렇다고 말하기 전까지 플릿 구성원이 아닙니다. `fleet.write` 권한이 있는 사용자로 이것을 `/api/fleet`에 `POST`하세요.
+그다음 각 릴레이를 그룹과 노드로 등록하세요. 브로커에 그냥 나타난 릴레이는 누군가 그렇다고 말하기 전까지 플릿 구성원이 아닙니다. `Fleet.write` 권한이 있는 사용자로 이것을 `/api/fleet`에 `POST`하세요.
 
 ```json
 {

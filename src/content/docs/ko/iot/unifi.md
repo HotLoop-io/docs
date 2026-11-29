@@ -13,7 +13,7 @@ HotLoop 장치 하나는 **콘솔 하나의 사이트 하나**입니다. Cloud G
 
 1. **콘솔에서 로컬 계정을 만듭니다.** Settings, Admins & Users, Add Admin에서 **Restrict to Local Access Only**를 선택하고 역할은 **View Only**로 합니다. Ubiquiti 클라우드 계정은 앱 외에는 로그인할 수 없습니다. MFA가 필요하며, 스크립트에는 콘솔이 403으로 응답합니다. 저희는 `hotloop-ro`라는 이름을 씁니다.
 2. **장치를 추가합니다.** 프로토콜은 `unifi`, 주소는 콘솔의 URL입니다. UniFi OS가 실행되는 콘솔(Cloud Gateway, Dream Machine, UniFi OS Server)은 `https://host`, 자체 호스팅 Network Application은 `https://host:8443`을 씁니다. 폴링 간격은 15초 정도가 적당합니다. 드라이버는 설정값과 관계없이 콘솔을 10초에 한 번보다 자주 읽지 않습니다.
-3. **지문 없이 저장합니다.** 첫 연결은 의도적으로 실패하며, 콘솔이 제시한 인증서의 지문을 보여 줍니다. 본인의 콘솔이 맞는지 확인한 뒤(콘솔이 인증서를 보여 주며, `openssl s_client -connect host:443`의 출력을 `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
+3. **지문 없이 저장합니다.** 첫 연결은 실패하며, 콘솔이 제시한 인증서의 지문을 보여 줍니다. 본인의 콘솔이 맞는지 확인한 뒤(콘솔이 인증서를 보여 주며, `openssl s_client -connect host:443`의 출력을 `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
    | sha256sum`에 넘겨도 같은 값이 나옵니다) `certFingerprint`에 붙여 넣고 저장합니다.
 4. 태그는 다음 폴링에서 저절로 만들어집니다. 아래를 참고하십시오.
 

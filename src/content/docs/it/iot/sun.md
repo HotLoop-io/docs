@@ -28,7 +28,7 @@ Se le omettete, non ci sono entità del sole e una regola con un trigger solare 
 
 Sono di piattaforma `sun`, si leggono e non accettano servizi. `sun_up` è calcolato esattamente, quindi cambia nello stesso secondo in cui scattano i trigger di alba e tramonto, non in base all'elevazione arrotondata.
 
-Elevazione e azimut sono in gradi interi di proposito. Il sole si muove di circa un quarto di grado al minuto. A un decimo di grado sarebbe un nuovo stato, una riga di registro e un punto di storico ogni 24 secondi, tutto il giorno, ogni giorno, per ogni sensore, per una precisione su cui nessuno automatizza. Una regola che vuole «il sole è sopra i 10 gradi» la ottiene al grado.
+Elevazione e azimut sono in gradi interi. Il sole si muove di circa un quarto di grado al minuto. A un decimo di grado sarebbe un nuovo stato, una riga di registro e un punto di storico ogni 24 secondi, tutto il giorno, ogni giorno, per ogni sensore, per una precisione su cui nessuno automatizza. Una regola che vuole «il sole è sopra i 10 gradi» la ottiene al grado.
 
 Sotto il sole di mezzanotte o nella notte polare, il prossimo tramonto o la prossima alba possono essere a settimane di distanza, e l'attributo dice quando. Se non ce n'è uno entro un anno, riporta `none within a year` invece di essere omesso in silenzio.
 

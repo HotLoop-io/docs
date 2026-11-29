@@ -204,7 +204,7 @@ DEFERRED`, so it is checked when the restore commits, once every row is in,
 and the same goes for anything else that rewrites the tree in more than one
 statement. The backup guard test allows a table to reference itself only when
 that constraint is deferred, and the round-trip test stores a child before its
-parent on purpose.
+parent.
 
 A backup taken before this version still restores. Its `devices` and
 `entities` files have one column fewer; the restore loads them into the

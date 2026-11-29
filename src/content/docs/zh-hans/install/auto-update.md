@@ -36,7 +36,7 @@ sudo systemctl enable --now podman-auto-update.timer
 
 应用带有自动更新标签。数据库容器没有，它的 `Image=` 是一个精确的标签。原因是应用的更新可以撤销，而数据库的更新不能。
 
-- **PostgreSQL 主版本**（16 到 17）不是一次重启。PostgreSQL 的版本策略指出，数据目录无法在主版本之间保持向后兼容，需要转储再重新加载，或使用 `pg_upgrade`（[postgresql.org/support/versioning](https://www.postgresql.org/support/versioning/)）。一个在主版本之间浮动的标签，会在一次无关的重启中对工厂的历史数据库做这件事。固定主版本是最低要求，它不是上面规则所指的“端点固定”。HotLoop 做过的唯一一次跨越，16 到 17，是 `hotloop-db-upgrade.container`，在您复制新单元时有意运行。
+- **PostgreSQL 主版本**（16 到 17）不是一次重启。PostgreSQL 的版本策略指出，数据目录无法在主版本之间保持向后兼容，需要转储再重新加载，或使用 `pg_upgrade`（[postgresql.org/support/versioning](https://www.postgresql.org/support/versioning/)）。一个在主版本之间浮动的标签，会在一次无关的重启中对工厂的历史数据库做这件事。固定主版本是最低要求，它不是上面规则所指的“端点固定”。HotLoop 做过的唯一一次跨越，16 到 17，是 `hotloop-db-upgrade.container`，在您复制新单元时运行。
 - **次版本**（16.14 到 16.15）不需要转储和恢复。同一页还补充说，有些版本“可能需要额外步骤，所以务必先阅读发布说明”。无人值守的设备不会读发布说明。
 - **TimescaleDB**（Gateway 和 Edge）是另一半。应用在使用更新的镜像启动时会自己运行 `ALTER EXTENSION timescaledb UPDATE`，而扩展更新是对数据库的单向更改：事后放回旧镜像并不能撤销它。浮动的 Timescale 标签会让应用可逆的更新拖着一个不可逆的更新一起来。
 - 一个能启动并运行的新数据库镜像，并不等于健康的镜像。健康检查只能区分起不来的容器和起得来的容器，仅此而已。历史数据库是否扛过了引擎升级，不是 `pg_isready` 能回答的。

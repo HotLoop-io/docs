@@ -48,7 +48,7 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-Sur un boîtier qui suit `:stable`, la mise à jour suivante règle le problème, car `:stable` passe à la version la plus récente, qui connaît toutes les migrations. L'unité reste alors en « activating ». C'est voulu : un boîtier arrêté qui dit pourquoi vaut mieux qu'un boîtier en marche et dans l'erreur.
+Sur un boîtier qui suit `:stable`, la mise à jour suivante règle le problème, car `:stable` passe à la version la plus récente, qui connaît toutes les migrations. L'unité reste alors en « activating ». Un boîtier arrêté qui dit pourquoi vaut mieux qu'un boîtier en marche et dans l'erreur.
 
 La protection s'exécute que le démarrage migre ou non (`HOTLOOP_DB_MIGRATE`), et lors d'une restauration, qui ouvre la base de données de la même façon. Une base de données antérieure à la protection n'a pas de colonne `app_version` et ne peut pas contenir une migration plus récente que la version qui la lit, donc elle démarre ; la colonne est ajoutée au premier démarrage d'une version qui a la protection.
 

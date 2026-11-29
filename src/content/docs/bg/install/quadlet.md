@@ -34,7 +34,7 @@ description: "Пуснете HotLoop като истински systemd услу�
 
 ### Защо всички продукти ползват едни и същи имена
 
-Имената на единиците, томовете и секретите са еднакви в `iot/`, `edge/` и `gateway/`, нарочно. Преместването на устройство към по-голям продукт е копиране на `hotloop.container` и `hotloop-db.container` на по-големия продукт върху вашите:
+Имената на единиците, томовете и секретите са еднакви в `iot/`, `edge/` и `gateway/`. Преместването на устройство към по-голям продукт е копиране на `hotloop.container` и `hotloop-db.container` на по-големия продукт върху вашите:
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

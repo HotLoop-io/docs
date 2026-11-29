@@ -326,7 +326,7 @@ before the historian is.
 | scan | `range`, `ports` | `devices` |
 | netinfo | | `interfaces` |
 
-A few things a test doesn't check, on purpose, because they belong to the box
+A few things a test doesn't check, because they belong to the box
 and not the flow: the `exec` allowlist, the path and discovery scopes, and the
 certificates in a `tls-config`. Nothing runs, opens, probes or dials under a
 test, so there's nothing for them to fence in or encrypt, and the deploy still

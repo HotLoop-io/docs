@@ -40,7 +40,7 @@ Dieselben sechs Spalten wie in der eigenen Historie von HotLoop, damit eine Abfr
 | `string_val` | Der Text, oder leer bei einer Zahl |
 | `quality` | `good`, `bad` oder `uncertain` |
 
-Der Primärschlüssel ist `(device_id, tag_name, ts)`, Gerät und Tag zuerst, weil ein Verlauf einen Tag über die Zeit abfragt. Dieser Schlüssel ist auch der Grund, warum es harmlos ist, eine Messung zweimal zu senden: Es ist eine Zeile. Das Nachholen unten stützt sich absichtlich darauf.
+Der Primärschlüssel ist `(device_id, tag_name, ts)`, Gerät und Tag zuerst, weil ein Verlauf einen Tag über die Zeit abfragt. Dieser Schlüssel ist auch der Grund, warum es harmlos ist, eine Messung zweimal zu senden: Es ist eine Zeile. Das Nachholen unten stützt sich darauf.
 
 ## Wenn ein Ziel nicht erreichbar ist
 
@@ -225,7 +225,7 @@ Eine Zahl ist `value`; Text ist `text` mit `value` null; JSON kann weder NaN noc
 `detail` ist das JSON, das die Zeile trug, als JSON, oder Text, wenn es kein JSON war. Zeilen über die Historian-Ziele selbst bleiben draußen, sonst würde ein ausgefallener Broker seinen Ausfall an sich selbst melden.
 
 **Es ist mindestens einmal, und Ereignisse sind nach bestem Bemühen.**
-- Messungen: Die Zustellung wird von jedem synchronen Replikat bestätigt, und das Nachholen nach einem Ausfall überlappt absichtlich mit dem, was schon hinausgegangen ist, daher kann eine Messung zweimal ankommen. `deviceId`, `tag` und `ts` bezeichnen ein Duplikat; ein Verbraucher, dem das wichtig ist, verwirft die Wiederholung. Eine Messung, die den Broker nie erreicht, ist geschuldet und wird aus der eigenen Historie von HotLoop gesendet, wie bei einer Datenbank.
+- Messungen: Die Zustellung wird von jedem synchronen Replikat bestätigt, und das Nachholen nach einem Ausfall überlappt mit dem, was schon hinausgegangen ist, daher kann eine Messung zweimal ankommen. `deviceId`, `tag` und `ts` bezeichnen ein Duplikat; ein Verbraucher, dem das wichtig ist, verwirft die Wiederholung. Eine Messung, die den Broker nie erreicht, ist geschuldet und wird aus der eigenen Historie von HotLoop gesendet, wie bei einer Datenbank.
 - Ereignisse sind der Live-Strom. Es gibt keine Historie, aus der man sie nachholen könnte, daher geht ein Ereignis verloren, das erzeugt wird, während der Broker weg ist oder ein voller Puffer überschritten wird, und der Status des Ziels zählt es (`eventsLost`) und die Karte in den Einstellungen zeigt es.
 - Ein Broker, der mitten in einem Schreibvorgang verschwindet, macht das Ziel innerhalb von 25 Sekunden **nicht erreichbar**, und die Messungen dieses Schreibvorgangs sind geschuldet. (franz-go würde sonst ewig auf einen Schreibvorgang warten, von dem es nicht beweisen kann, dass er nicht angekommen ist; HotLoop lässt es aufgeben, weshalb ein Duplikat möglich ist.)
 - Eine Messung, die der Broker nie annehmen wird (größer, als eine Nachricht sein darf), wird für sich abgelehnt, gezählt und im Systemprotokoll genannt, und der Rest ihres Stapels geht trotzdem hinaus.

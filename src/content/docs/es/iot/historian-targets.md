@@ -40,7 +40,7 @@ Las mismas seis columnas que tiene el historial propio de HotLoop, de modo que u
 | `string_val` | El texto, o vacío si la lectura es un número |
 | `quality` | `good`, `bad` o `uncertain` |
 
-La clave primaria es `(device_id, tag_name, ts)`, con dispositivo y tag primero porque una tendencia pide un tag a lo largo del tiempo. Esa clave es también la razón de que enviar una lectura dos veces sea inofensivo: es una sola fila. La puesta al día de abajo se apoya en eso a propósito.
+La clave primaria es `(device_id, tag_name, ts)`, con dispositivo y tag primero porque una tendencia pide un tag a lo largo del tiempo. Esa clave es también la razón de que enviar una lectura dos veces sea inofensivo: es una sola fila. La puesta al día de abajo se apoya en eso.
 
 ## Cuando un destino está caído
 
@@ -225,7 +225,7 @@ Un número es `value`; el texto es `text` con `value` nulo; JSON no puede llevar
 `detail` es el JSON que llevaba la línea, como JSON, o texto cuando no era JSON. Las líneas sobre los propios destinos del historiador se dejan fuera; si no, un broker caído informaría de su propia caída a sí mismo.
 
 **Es al menos una vez, y los eventos son de mejor esfuerzo.**
-- Lecturas: la entrega la confirman todas las réplicas sincronizadas, y la puesta al día tras una caída solapa a propósito lo que ya salió, así que una lectura puede llegar dos veces. `deviceId`, `tag` y `ts` identifican un duplicado; un consumidor al que le importe descarta la repetida. Una lectura que nunca llega al broker se debe y se envía desde el historial propio de HotLoop, igual que con una base de datos.
+- Lecturas: la entrega la confirman todas las réplicas sincronizadas, y la puesta al día tras una caída solapa lo que ya salió, así que una lectura puede llegar dos veces. `deviceId`, `tag` y `ts` identifican un duplicado; un consumidor al que le importe descarta la repetida. Una lectura que nunca llega al broker se debe y se envía desde el historial propio de HotLoop, igual que con una base de datos.
 - Los eventos son el flujo en vivo. No hay historial de ellos desde el que ponerse al día, así que uno producido mientras el broker no está, o más allá de un búfer lleno, se pierde, y el estado del destino lo cuenta (`eventsLost`) y la tarjeta de Ajustes lo dice.
 - Un broker que desaparece en mitad de una escritura deja el destino **caído** en 25 segundos, y las lecturas de esa escritura se deben. (franz-go esperaría para siempre una escritura de la que no puede probar que no llegó; HotLoop le deja rendirse, y por eso es posible un duplicado.)
 - Una lectura que el broker nunca aceptará (mayor de lo que puede ser un mensaje) se rechaza por sí sola, se cuenta y se nombra en el registro del sistema, y el resto de su lote sigue su camino.

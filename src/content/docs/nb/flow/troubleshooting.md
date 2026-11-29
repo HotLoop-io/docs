@@ -1,9 +1,9 @@
 ---
 title: "Når Flow nekter å starte"
-description: "Oppstartsfeilene Flow gir med vilje, hva hver av dem betyr og løsningen på én linje."
+description: "Oppstartsfeilene Flow gir hva hver av dem betyr og løsningen på én linje."
 ---
 
-Utenom de vanlige konfigurasjonsfeilene (en skrivefeil i YAML, en port utenfor området) nekter den å starte av fem grunner, alle med vilje. Hver av dem skriver ut løsningen i stedet for en stakksporing, fordi den som leser den ser på en CrashLoopBackOff og ikke trenger Go-stiene mine.
+Utenom de vanlige konfigurasjonsfeilene (en skrivefeil i YAML, en port utenfor området) nekter den å starte av fem grunner. Hver av dem skriver ut løsningen i stedet for en stakksporing, fordi den som leser den ser på en CrashLoopBackOff og ikke trenger Go-stiene mine.
 
 | Avvisning | Løsning |
 |---|---|

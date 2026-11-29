@@ -42,17 +42,17 @@ Báo cáo có các mục quen thuộc `problems`, `warnings` và `remapped`, cù
 
 Mỗi phần tử giữ nguyên vị trí theo điểm ảnh: trang là thẻ biểu tượng, được vẽ như một hình được co giãn, nên màn hình giữ nguyên hình dạng ở mọi kích thước và trên điện thoại.
 
-## Những gì không được chuyển sang
+## Phần còn lại sang như thế nào
 
 Được nêu trong lúc nhập, mỗi thứ một dòng, không bao giờ bị bỏ lặng lẽ:
 
-* một loại phần tử không có biểu tượng HotLoop (đồ thị vết, bảng, thanh trượt, phần tử hình ảnh và phần còn lại của hộp công cụ),
-* một biến là biểu thức (`Temp * 2`, `a AND b`, một phần tử mảng): HotLoop hiển thị một tag, nên hãy thêm một tag cho biểu thức và trỏ một ô hiển thị vào đó,
-* một biến ẩn hoặc đổi màu trên một hình được vẽ vào ảnh nền (một đường ống, một bình chứa, một khung): ảnh nền là một hình duy nhất, nên hình luôn ở đó và giữ màu của nó. Được nêu trong kết quả nhập, kèm biến,
-* mọi cài đặt khác do giá trị PLC điều khiển (biến màu cho phần tô, khung hoặc chữ, một chuyển động, một lần nhấp nháy, một danh sách văn bản): ký hiệu vẫn ở đó như đã vẽ, và quy tắc được báo cáo khi biến của nó là biến đơn giản,
-* đường cong Bézier được vẽ thành các đoạn thẳng giữa các điểm của nó, và phần tử bị xoay không được xoay,
-* kích thước trang, thứ mà tệp xuất không chứa: trang lớn bằng phần tử ngoài cùng cộng thêm lề,
-* chữ dài hơn 40 ký tự bị cắt, và các mặt số là con số, không phải mặt số.
+* **Các phần tử không có ký hiệu HotLoop** (một vết, một bảng, một thanh trượt, một phần tử ảnh và phần còn lại của hộp công cụ) được liệt kê kèm lý do, nên bạn đặt một thẻ HotLoop cho mỗi cái.
+* **Một biến là biểu thức** (`Temp * 2`, `a AND b`, một phần tử mảng): HotLoop hiển thị một tag, nên hãy thêm tag cho biểu thức và trỏ một ô hiển thị vào đó.
+* **Biến ẩn hoặc đổi màu trên một hình được vẽ vào ảnh nền** (một đường ống, một bình, một khung): ảnh chỉ là một, nên hình vẫn được vẽ và giữ màu, và phần nhập nói điều đó kèm biến.
+* **Mọi thiết lập khác do giá trị PLC điều khiển** (biến màu cho nền, khung hoặc chữ, một chuyển động, một nhấp nháy, một danh sách chữ): ký hiệu sang như đã vẽ, và quy tắc được báo khi biến của nó là biến đơn giản.
+* **Đường cong bezier** được vẽ thành các đoạn thẳng giữa các điểm, và phần tử bị xoay giữ nguyên vị trí và được vẽ không xoay.
+* **Kích thước trang**, mà tệp xuất không giữ: trang lớn bằng phần tử ngoài cùng cộng một lề.
+* **Chữ dài hơn 40 ký tự** bị cắt, và mặt đồng hồ sang dưới dạng số.
 
 Kiểu chữ, phông chữ và màu của phong cách CODESYS là của HotLoop: màn hình theo giao diện của HotLoop.
 

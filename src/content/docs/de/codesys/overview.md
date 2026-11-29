@@ -31,7 +31,7 @@ Gelesen wird über den CODESYS-Konnektor von HotLoop core, das ist der OPC-UA-Tr
 
 ## Was es von allein tut
 
-Sobald HotLoop und die Runtime des Knotens beide antworten, richtet der Provisioner das Gerät des Profils, seine Variablen, seine Alarme und sein Bild ein. Danach schaut er alle fünf Minuten wieder nach. Eine Variable des Profils, die die SPS inzwischen bekommen hat, wird hinzugefügt. Eine, die die SPS nicht mehr hat, wird mit dem Grund des Servers als schlecht gelesen. Das Bild und die Alarme werden angelegt, wenn sie fehlen, und nur ersetzt, wenn das `revision` des Profils höher ist als das, das sie erzeugt hat, sodass eine Änderung von Hand erhalten bleibt, bis absichtlich ein neueres Profil ausgeliefert wird.
+Sobald HotLoop und die Runtime des Knotens beide antworten, richtet der Provisioner das Gerät des Profils, seine Variablen, seine Alarme und sein Bild ein. Danach schaut er alle fünf Minuten wieder nach. Eine Variable des Profils, die die SPS inzwischen bekommen hat, wird hinzugefügt. Eine, die die SPS nicht mehr hat, wird mit dem Grund des Servers als schlecht gelesen. Das Bild und die Alarme werden angelegt, wenn sie fehlen, und nur ersetzt, wenn das `revision` des Profils höher ist als das, das sie erzeugt hat, sodass eine Änderung von Hand erhalten bleibt, bis ein neueres Profil ausgeliefert wird.
 
 ## Was es nicht tut
 

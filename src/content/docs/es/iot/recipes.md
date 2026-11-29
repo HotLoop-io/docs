@@ -125,7 +125,7 @@ El nombre, la descripción, el nodo de equipo y el permiso de una receta son de 
 
 - Cambiar solo el nombre, o solo la nota, no crea versión.
 - Un guardado hecho sobre una versión que alguien más ha sustituido desde entonces se rechaza, `409`, en lugar de tirar su cambio en silencio. El editor envía la versión que estaba editando.
-- Se puede aplicar a propósito una versión anterior: elíjala en el panel de aplicación, o `"version": 2`. La aplicación indica que fue la versión 2.
+- Se puede aplicar una versión anterior: elíjala en el panel de aplicación, o `"version": 2`. La aplicación indica que fue la versión 2.
 - El panel Versiones muestra cada versión con quién la guardó, su nota y qué cambió respecto a la anterior, destino por destino.
 
 Eliminar una receta elimina sus versiones. Sus aplicaciones se conservan: son lo que se envió a la planta, y ese historial sobrevive a la receta.

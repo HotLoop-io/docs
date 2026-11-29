@@ -13,7 +13,7 @@ Một thiết bị HotLoop là **một site trên một bảng điều khiển**
 
 1. **Tạo một tài khoản cục bộ trên bảng điều khiển.** Settings, Admins & Users, Add Admin, đánh dấu **Restrict to Local Access Only**, vai trò **View Only**. Tài khoản đám mây của Ubiquiti không thể đăng nhập từ bất kỳ nơi nào ngoài ứng dụng: nó yêu cầu MFA, và bảng điều khiển trả lời script bằng 403. Tài khoản của chúng tôi tên là `hotloop-ro`.
 2. **Thêm thiết bị.** Giao thức `unifi`, địa chỉ là URL của bảng điều khiển: `https://host` cho bảng điều khiển chạy UniFi OS (Cloud Gateway, Dream Machine, UniFi OS Server), `https://host:8443` cho Network Application tự lưu trữ. Chu kỳ thăm dò 15 giây là hợp lý; trình điều khiển không bao giờ đọc một bảng điều khiển thường xuyên hơn một lần mỗi 10 giây, bất kể giá trị được đặt là bao nhiêu.
-3. **Lưu mà không có dấu vân tay.** Lần kết nối đầu tiên thất bại, có chủ ý, kèm dấu vân tay của chứng chỉ mà bảng điều khiển đưa ra. Hãy kiểm tra xem đó có đúng là bảng điều khiển của bạn không (bảng điều khiển hiển thị chứng chỉ của nó, hoặc `openssl s_client -connect host:443` chuyển qua `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
+3. **Lưu mà không có dấu vân tay.** Lần kết nối đầu tiên thất bại, kèm dấu vân tay của chứng chỉ mà bảng điều khiển đưa ra. Hãy kiểm tra xem đó có đúng là bảng điều khiển của bạn không (bảng điều khiển hiển thị chứng chỉ của nó, hoặc `openssl s_client -connect host:443` chuyển qua `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
    | sha256sum` cho cùng kết quả), dán vào `certFingerprint` rồi lưu.
 4. Các tag tự được tạo ở lần thăm dò kế tiếp. Xem bên dưới.
 

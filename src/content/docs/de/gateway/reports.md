@@ -8,7 +8,7 @@ Geplante Berichte, seit 4.14.0, führen vom Bediener definierte Berichte nach Ze
 ## Was es ist und was nicht
 
 - **Nur API.** In dieser Version gibt es dafür keinen Bildschirm. Berichte werden über `/api/reports` definiert, ausgeführt, aufgelistet und heruntergeladen. Eine Oberfläche ist eine eigene Arbeit.
-- **Nur CSV und HTML.** Kein PDF. Ein gutes PDF in reinem Go ohne externes Binary zu erzeugen (das Runtime-Image hat absichtlich keines) bedeutet, eine PDF-Bibliothek und eine Layout-Engine zu wählen, und das ist eine eigene Entscheidung. Die HTML-Datei ist in sich geschlossen und druckt sauber aus jedem Browser, was vorerst das "Ich brauche ein PDF" abdeckt.
+- **Nur CSV und HTML.** Kein PDF. Ein gutes PDF in reinem Go ohne externes Binary zu erzeugen (das Runtime-Image hat keines) bedeutet, eine PDF-Bibliothek und eine Layout-Engine zu wählen, und das ist eine eigene Entscheidung. Die HTML-Datei ist in sich geschlossen und druckt sauber aus jedem Browser, was vorerst das "Ich brauche ein PDF" abdeckt.
 - **Tabellen aus Aggregaten, keine freien Layouts.** Ein Bericht ist eine Liste von Tags, ein Fenster, eine Bucket-Größe und eine Menge von Aggregationen. Er ist kein Seitendesigner.
 - **Eine Gateway-Instanz.** Der Scheduler geht davon aus, dass er der Einzige ist, der Berichte gegen diese Datenbank ausführt. Zwei Replikate würden jeweils jeden Bericht auslösen. Dieses Chart betreibt ein Replikat, und das Berichte-Volume ist `ReadWriteOnce`.
 - **Kein Alarm-Feature.** Alarm-E-Mail ist ein eigenes Feature, die [Alarmbenachrichtigungen](/de/iot/notifications/). Berichte teilen mit ihr die SMTP-Relay-Einstellungen und sonst nichts.

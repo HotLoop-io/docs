@@ -416,14 +416,14 @@ and matches the rendered `False`.
 
 **A missing key is an error unless you handled it.** `{{ value_json.temperature }}`
 on a payload without one is a bad reading saying so, not an empty string.
-`default`, `is defined` and a bare `{% if value_json.x %}` handle it on purpose,
+`default`, `is defined` and a bare `{% if value_json.x %}` handle it,
 and are fine.
 
 **Outside the subset, refused when the config arrives**, with where: "value
 template not supported: filter `regex_findall_index` is not supported at column
 12". The component is still made, so you can see it exists, and it reads bad
 with that reason. There's no best-effort partial render and no "use the raw
-payload instead". Two real templates are refused on purpose: `now()` (a value
+payload instead". Two real templates are refused: `now()` (a value
 that depends on when HotLoop evaluated it isn't a reading of the device), and a
 Zigbee2MQTT event template that builds regex patterns with namespaces and
 `regex_findall`.
@@ -588,7 +588,7 @@ add a broker: an id (it names the broker in every device that came from it),
 where it is, a login, and the prefix its publishers announce under. The broker
 doesn't have to be on, and HotLoop doesn't need the embedded one to do this.
 
-Three things are different from HotLoop's own broker, on purpose:
+Three things are different from HotLoop's own broker:
 
 - **Devices wait in the inbox.** On a busy plant broker, "show up on their
   own" means three hundred devices on the screen before lunch. So an announced

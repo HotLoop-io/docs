@@ -5,7 +5,7 @@ sidebar:
   label: "Cài đặt"
 ---
 
-HotLoop IoT ra mắt lần đầu trong 4.18.10. Image là `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, build cho amd64, arm64 và arm/v7, còn chart là `hotloop-iot` trong cùng kho Helm với phần còn lại của dòng sản phẩm. Cả hai đều tải về không cần đăng nhập. Không có đường Docker hay Compose, và đó là chủ ý, còn một lệnh `podman run` trần chạy từ shell chết theo phiên thì không phải là cài đặt.
+HotLoop IoT ra mắt lần đầu trong 4.18.10. Image là `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, build cho amd64, arm64 và arm/v7, còn chart là `hotloop-iot` trong cùng kho Helm với phần còn lại của dòng sản phẩm. Cả hai đều tải về không cần đăng nhập. Không có đường Docker hay Compose, và đó là còn một lệnh `podman run` trần chạy từ shell chết theo phiên thì không phải là cài đặt.
 
 Có hai cách. Cụm máy chủ dùng Helm. Pi, NUC hoặc PC công nghiệp nhỏ không có cụm dùng Podman Quadlet. Dù cách nào, cơ sở dữ liệu chỉ chọn một lần: PostgreSQL 17 (mặc định) hoặc một tệp SQLite không cần container cơ sở dữ liệu nào.
 
@@ -102,7 +102,7 @@ Unit theo dõi `:stable`, và Podman cập nhật nó khi bộ hẹn giờ bật
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Image mới sẽ chuyển đổi cơ sở dữ liệu khi lên, và nếu không khởi động được, Podman đặt lại image trước đó. Container cơ sở dữ liệu không theo `:stable`, có chủ ý. [Cập nhật an toàn](/vi/install/auto-update/) nói một bản cập nhật làm gì, việc quay lui không hoàn tác được gì, và cách giữ các bản cập nhật lại cho đến khi bạn cho phép. Hãy sao lưu trước khi bật cập nhật.
+Image mới sẽ chuyển đổi cơ sở dữ liệu khi lên, và nếu không khởi động được, Podman đặt lại image trước đó. Container cơ sở dữ liệu không theo `:stable`, nên nâng cấp cơ sở dữ liệu luôn là một bước do bạn thực hiện. [Cập nhật an toàn](/vi/install/auto-update/) nói một bản cập nhật làm gì, việc quay lui không hoàn tác được gì, và cách giữ các bản cập nhật lại cho đến khi bạn cho phép. Hãy sao lưu trước khi bật cập nhật.
 
 ## Nâng lên sản phẩm lớn hơn
 

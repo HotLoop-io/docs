@@ -209,9 +209,9 @@ Donde el formato documenta un filtro de manera distinta del Jinja estándar, Hot
 
 Los valores se representan como los representa el `str()` de Python, porque contra eso se escribieron las configuraciones de todos los publicadores: `True`, `None`, `21.0` sigue siendo `21.0`. No es cosmético. El sensor de contacto de Zigbee2MQTT anuncia `payload_on: false` y coincide con el `False` representado.
 
-**Una clave que falta es un error salvo que se haya tratado.** `{{ value_json.temperature }}` sobre una carga que no la tiene es una lectura mala que lo dice, no una cadena vacía. `default`, `is defined` y un `{% if value_json.x %}` a secas lo tratan a propósito, y están bien.
+**Una clave que falta es un error salvo que se haya tratado.** `{{ value_json.temperature }}` sobre una carga que no la tiene es una lectura mala que lo dice, no una cadena vacía. `default`, `is defined` y un `{% if value_json.x %}` a secas lo tratan y están bien.
 
-**Fuera del subconjunto, se rechaza cuando llega la configuración**, con el lugar: "value template not supported: filter `regex_findall_index` is not supported at column 12". El componente se crea igualmente, para que se vea que existe, y lee mal con ese motivo. No hay un renderizado parcial de mejor esfuerzo ni un "usar la carga sin procesar". Dos plantillas reales se rechazan a propósito: `now()` (un valor que depende de cuándo lo evaluó HotLoop no es una lectura del dispositivo), y una plantilla de evento de Zigbee2MQTT que construye patrones regex con espacios de nombres y `regex_findall`.
+**Fuera del subconjunto, se rechaza cuando llega la configuración**, con el lugar: "value template not supported: filter `regex_findall_index` is not supported at column 12". El componente se crea igualmente, para que se vea que existe, y lee mal con ese motivo. No hay un renderizado parcial de mejor esfuerzo ni un "usar la carga sin procesar". Dos plantillas reales se rechazan: `now()` (un valor que depende de cuándo lo evaluó HotLoop no es una lectura del dispositivo), y una plantilla de evento de Zigbee2MQTT que construye patrones regex con espacios de nombres y `regex_findall`.
 
 Límites: 4 KiB de plantilla, anidamiento de 32 niveles, 64 KiB de salida, enteros de 64 bits (un desbordamiento es un error, no un envolvimiento).
 
@@ -297,7 +297,7 @@ Un cliente por broker, `hotloop-disc-embedded`, compartido por el oyente y el dr
 
 Muchas plantas ya tienen un broker: un Mosquitto que es la UNS, el que trajo consigo una caja con Zigbee2MQTT. HotLoop también escucha esos. Ajustes, MQTT, añadir un broker: un id (que da nombre al broker en cada dispositivo que vino de él), dónde está, un acceso y el prefijo bajo el que anuncian sus publicadores. El broker no tiene que estar activado, y HotLoop no necesita el integrado para hacer esto.
 
-Tres cosas son distintas del broker propio de HotLoop, a propósito:
+Tres cosas son distintas del broker propio de HotLoop:
 
 - **Los dispositivos esperan en la bandeja.** En un broker de planta con mucha actividad, "aparecer solos" significa trescientos dispositivos en pantalla antes de comer. Así que un dispositivo anunciado se lista en la pantalla Descubiertos, sin crear nada y sin leer, hasta que alguien lo acepta. Entonces se crea, lee, y sus puntos se pueden armar como cualquier otro. Un broker en el que confíe para volcarle todo puede cambiarse a "los dispositivos aparecen solos".
 - **Sin última voluntad.** HotLoop se conecta sin ella. Una voluntad `offline` en un broker compartido diría a todos los demás publicadores que algo desapareció, cuando solo era HotLoop. Las pruebas comprueban el propio paquete CONNECT, y cortan la conexión para demostrar que no se dice nada.

@@ -470,7 +470,7 @@ itself is refused when it is saved.
 Applies a [recipe](/iot/recipes/): a set of setpoints that go out together, a
 product grade or a changeover. `params` are its parameters and
 `paramExpressions` are evaluated when the step runs and merged over them;
-`version` applies an older version on purpose, and left out means the
+`version` applies an older version, and left out means the
 current one.
 
 ```json
@@ -534,7 +534,7 @@ What happens when a rule is triggered while a previous run is still going.
 | `restart` | abandon the current run and start again |
 | `parallel` | run both |
 
-`queue` is capped at one pending run on purpose. A rule that cannot keep up
+`queue` is capped at one pending run. A rule that cannot keep up
 would otherwise build a backlog of commands that all fire against a plant whose
 state has moved on.
 

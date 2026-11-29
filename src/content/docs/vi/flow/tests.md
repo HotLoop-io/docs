@@ -202,6 +202,6 @@ Nút vẫn làm trọn công việc của mình cho đến sát đường dây. 
 | scan | `range`, `ports` | `devices` |
 | netinfo | | `interfaces` |
 
-Có vài thứ bài kiểm thử không kiểm tra, có chủ ý, vì chúng thuộc về thiết bị chứ không phải luồng: danh sách cho phép của `exec`, các phạm vi đường dẫn và khám phá, và chứng chỉ trong `tls-config`. Trong kiểm thử không có gì được chạy, mở, thăm dò hay quay số, nên không có gì để rào lại hay mã hóa, và việc triển khai vẫn chịu trách nhiệm về tất cả chúng trên thiết bị mà nó đến.
+Có vài thứ bài kiểm thử không kiểm tra, vì chúng thuộc về thiết bị chứ không phải luồng: danh sách cho phép của `exec`, các phạm vi đường dẫn và khám phá, và chứng chỉ trong `tls-config`. Trong kiểm thử không có gì được chạy, mở, thăm dò hay quay số, nên không có gì để rào lại hay mã hóa, và việc triển khai vẫn chịu trách nhiệm về tất cả chúng trên thiết bị mà nó đến.
 
 Bằng chứng là một bài kiểm thử trỏ từng nút trong số đó tới một cổng TCP, một cổng UDP và một thư mục mà bài kiểm thử nắm giữ, cho một số đọc đi qua tất cả, kiểm tra từng byte xem mỗi nút sẽ gửi gì, rồi đếm: không kết nối, không datagram, không tệp nào được ghi, không gì được thực thi. Nút vươn ra ngoài mà không có bản giả sẽ bị từ chối theo tên trước khi có gì chạy, và bài kiểm thử bảng nút thất bại nếu ai đó thêm một nút như vậy.

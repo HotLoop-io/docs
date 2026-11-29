@@ -11,7 +11,7 @@ Ein Flow führt einen WASM-Gast über ein Plugin aus: ein signiertes Modul mit e
 
 Ein Plugin kann statt in JavaScript auch in Rust, TinyGo, Zig oder AssemblyScript geschrieben sein, sodass die Signalverarbeitung, die ein OT-Flow wirklich will, kompiliert läuft, mit einer Speicherobergrenze, mit der man nicht verhandeln kann.
 
-Die Gast-ABI besteht aus drei Exporten, zwei davon Allokator-Hooks, und ist mit Absicht so klein. Jeder Export ist Angriffsfläche und eine Sache mehr, die jeder Gast-Autor richtig machen muss.
+Die Gast-ABI besteht aus drei Exporten, zwei davon Allokator-Hooks, und ist so klein. Jeder Export ist Angriffsfläche und eine Sache mehr, die jeder Gast-Autor richtig machen muss.
 
 | Export | Signatur | Erforderlich |
 |---|---|---|
@@ -21,7 +21,7 @@ Die Gast-ABI besteht aus drei Exporten, zwei davon Allokator-Hooks, und ist mit 
 
 Das `i64`-Ergebnis packt einen Offset in die oberen 32 Bit und eine Länge in die unteren 32, und zeigt auf eine JSON-Antwort im eigenen Speicher des Gasts. Alles läuft als JSON hindurch, sodass ein Gast in jeder Sprache es ohne gemeinsamen Schema-Compiler erzeugen kann.
 
-Die Grenzen sind mit Absicht klein. Das läuft auf Edge-Hardware neben den Flows, auf die es wirklich ankommt, und ein Knoten, der mehr braucht, soll das sagen müssen:
+Die Grenzen sind klein. Das läuft auf Edge-Hardware neben den Flows, auf die es wirklich ankommt, und ein Knoten, der mehr braucht, soll das sagen müssen:
 
 | Grenze | der JavaScript-Interpreter | WASM |
 |---|---|---|

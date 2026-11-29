@@ -31,7 +31,7 @@ Việc đọc do trình kết nối CODESYS của HotLoop core thực hiện, t�
 
 ## Nó tự làm gì
 
-Khi HotLoop và runtime của nút đều trả lời, provisioner thiết lập thiết bị của hồ sơ, các biến, cảnh báo và màn hình. Sau đó nó xem lại mỗi năm phút. Một biến của hồ sơ mà PLC có thêm sau đó sẽ được thêm vào. Một biến PLC không còn sẽ được đọc là xấu kèm lý do của máy chủ. Màn hình và cảnh báo được tạo khi còn thiếu và chỉ được thay khi `revision` của hồ sơ cao hơn bản đã tạo ra chúng, nên thay đổi do người làm vẫn giữ nguyên cho đến khi một hồ sơ mới hơn được cố ý phát hành.
+Khi HotLoop và runtime của nút đều trả lời, provisioner thiết lập thiết bị của hồ sơ, các biến, cảnh báo và màn hình. Sau đó nó xem lại mỗi năm phút. Một biến của hồ sơ mà PLC có thêm sau đó sẽ được thêm vào. Một biến PLC không còn sẽ được đọc là xấu kèm lý do của máy chủ. Màn hình và cảnh báo được tạo khi còn thiếu và chỉ được thay khi `revision` của hồ sơ cao hơn bản đã tạo ra chúng, nên thay đổi do người làm vẫn giữ nguyên cho đến khi một hồ sơ mới hơn được phát hành.
 
 ## Nó sẽ không làm gì
 

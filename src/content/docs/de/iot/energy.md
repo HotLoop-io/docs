@@ -99,8 +99,8 @@ Die Filter `meters` und `per` der Kosten pro Einheit sind REST-Abfrageparameter.
 
 Drei Tabellen halten es (Migration 0029): `energy_meters`, `energy_meter_state` und `energy_buckets`, alle in der Sicherung. Migration 0030 fügt den Leistungspreis den Zählern und jedem Abschnitt hinzu. Die Migrationen fügen nur hinzu. Ein Abschnitt hat etwa 100 Byte, ein Zähler also etwa 3,5 MB im Jahr.
 
-## Was es nicht tut
+## Was Sie einrichten
 
-* **Es kennt Ihre Schichten nicht.** Eine Schicht wird in der Anfrage genannt, als `shift:06:00-14:00`; es gibt keine Liste der Schichten des Werks zur Auswahl, und eine Schicht, die nicht auf einer Viertelstunde liegt, wird abgelehnt, weil die Abschnitte Viertelstunden sind.
-* **Es rechnet den Leistungspreis nicht für Sie ab.** Die Gebühr ist die höchste Viertelstunde im Fenster mal dem Preis; Staffelungen, Mindestleistungen und Blindleistungsgebühren eines Versorgers sind darin nicht enthalten.
-* **Es liest keinen Zähler für Sie.** Zuerst kommt das Tag: Fügen Sie das Gerät hinzu (Modbus, MQTT, OPC UA oder Emberburn für ein simuliertes), dann legen Sie den Zähler an.
+* **Nennen Sie eine Schicht in der Anfrage.** Eine Schicht wird als `shift:06:00-14:00` genannt, auf einer Viertelstunde, weil die Intervalle Viertelstunden sind.
+* **Die Leistung ist die höchste Viertelstunde.** Die Gebühr ist die höchste Viertelstunde im Fenster mal dem Preis. Ratchets, Mindestleistungen und Blindleistungsgebühren des Versorgers wendet der Versorger auf diese Zahlen an.
+* **Zuerst kommt das Tag.** Fügen Sie das Gerät hinzu (Modbus, MQTT, OPC UA oder Emberburn für ein simuliertes) und legen Sie dann den Zähler an.

@@ -13,7 +13,7 @@ Ogni prodotto HotLoop è sotto l'HotLoop Source License Agreement 1.0: IoT, Edge
 
 ## Cosa conta come uso aziendale
 
-Più di quanto la gente si aspetti, ed è voluto. Se lo esegue un'azienda o qualsiasi altra entità a scopo di lucro, o lo esegui tu per conto suo, trattalo come uso aziendale. L'uso puramente interno conta. Non far pagare nessuno conta. Che HotLoop ti faccia guadagnare o risparmiare denaro non entra nel conto. Meglio saperlo prima di aver costruito l'automazione di un intero stabilimento su un «è solo interno».
+Più di quanto la gente si aspetti, così il confine è chiaro per tutti. Se lo esegue un'azienda o qualsiasi altra entità a scopo di lucro, o lo esegui tu per conto suo, trattalo come uso aziendale. L'uso puramente interno conta. Non far pagare nessuno conta. Che HotLoop ti faccia guadagnare o risparmiare denaro non entra nel conto. Meglio saperlo prima di aver costruito l'automazione di un intero stabilimento su un «è solo interno».
 
 ## Metterti in regola
 

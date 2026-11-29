@@ -21,8 +21,7 @@ that can be down when you need it.
 
 ## What every install needs
 
-Whichever way you go, Flow won't start without three things, and every one of
-those refusals is on purpose:
+Whichever way you go, Flow won't start without three things:
 
 - **An admin account.** A username and a **bcrypt hash** of its password, never
   the password itself. `hotloop-flow hash-password -password '...'` makes one,
@@ -80,7 +79,7 @@ you'd rather. `auth.passwordHash` wins when both are set.
 ### One instance, one pod
 
 Multi-instance means multiple **releases**, not multiple replicas, and the chart
-pins `replicaCount: 1` on purpose. Flow holds flow state and open connections to
+pins `replicaCount: 1`, which keeps a single source of truth for the instance. Flow holds flow state and open connections to
 brokers and PLCs, so two pods behind one Service would both subscribe and both
 write, and your historian would quietly get everything twice. Need more? Install
 a second release with its own flows.

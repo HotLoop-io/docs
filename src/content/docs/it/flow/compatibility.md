@@ -16,9 +16,9 @@ Un nodo compatibile solo in parte che non dice come è peggio di uno chiaramente
 | **divergente** | Si comporta volutamente in modo diverso. Le note dicono perché. |
 | **solo HotLoop Flow** | Nessun equivalente in Node-RED. |
 
-## Non supportato affatto
+## Nodi della community
 
-**La maggior parte dei nodi della community di Node-RED.** Sono pacchetti npm che richiedono Node.js. Non esiste modo di far funzionare qui un pacchetto che richiede Node. Quelli su cui un impianto fa affidamento, Modbus, i nodi dashboard (HotLoop Glass), PostgreSQL e la posta elettronica, funzionano in modo nativo con i loro nomi di tipo: vedi node-red-types.md. Qualsiasi altro fallisce da solo, con il suo tipo indicato, e il resto del flusso si avvia.
+**Nodi nativi per quelli di cui un impianto ha più bisogno.** Modbus, i nodi della dashboard (HotLoop Glass), PostgreSQL ed e-mail girano in modo nativo con i propri nomi di tipo: vedi node-red-types.md. Un nodo senza tipo nativo fallisce da solo, con il suo tipo indicato, e il resto del flusso parte.
 
 ## JSONata
 

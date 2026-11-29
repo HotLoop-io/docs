@@ -102,9 +102,9 @@ kubectl port-forward svc/line3-flows 1880:8080
 
 Người dùng là `admin`. Trước 2.0.2, mật khẩu được tạo ra đó chưa bao giờ dùng được, vì hash mà ứng dụng kiểm tra được tạo từ một mật khẩu ngẫu nhiên khác với mật khẩu chart đã lưu. Nâng cấp một bản phát hành cài theo cách đó sẽ sửa nó tại chỗ, và cả mật khẩu lẫn bí mật thông tin xác thực đều không đổi.
 
-Một bản phát hành là một thể hiện, và chart cố ý ghim `replicaCount: 1`. Mỗi thể hiện giữ trạng thái luồng và các kết nối sống tới broker và PLC. Hai pod sau cùng một Service sẽ cùng đăng ký và cùng ghi, và InfluxDB sẽ lặng lẽ lưu mỗi số đọc hai lần. Để chạy nhiều hơn, hãy cài một bản phát hành khác với các luồng riêng. Hai bản phát hành cũng có thể chia sẻ một công việc, với một lease chỉ cho một bản ghi vào thiết bị tại một thời điểm: [chế độ chờ nóng với lease](/vi/flow/failover/).
+Một bản phát hành là một thể hiện, và chart, giúp giữ một nguồn sự thật duy nhất cho phiên bản ghim `replicaCount: 1`. Mỗi thể hiện giữ trạng thái luồng và các kết nối sống tới broker và PLC. Hai pod sau cùng một Service sẽ cùng đăng ký và cùng ghi, và InfluxDB sẽ lặng lẽ lưu mỗi số đọc hai lần. Để chạy nhiều hơn, hãy cài một bản phát hành khác với các luồng riêng. Hai bản phát hành cũng có thể chia sẻ một công việc, với một lease chỉ cho một bản ghi vào thiết bị tại một thời điểm: [chế độ chờ nóng với lease](/vi/flow/failover/).
 
-Nó cũng nhỏ có chủ ý. `resources.preset` mặc định là `small`, yêu cầu 10m CPU và 64Mi bộ nhớ. Tiến trình của Flow đo được 16.6 MiB thường trú khi nhàn rỗi, nên nó được lập lịch trên một nút biên còn dư 64Mi, nơi yêu cầu mặc định 512Mi của chart node-red sẽ nằm ở Pending.
+Nó cũng nhỏ. `resources.preset` mặc định là `small`, yêu cầu 10m CPU và 64Mi bộ nhớ. Tiến trình của Flow đo được 16.6 MiB thường trú khi nhàn rỗi, nên nó được lập lịch trên một nút biên còn dư 64Mi, nơi yêu cầu mặc định 512Mi của chart node-red sẽ nằm ở Pending.
 
 Pod chạy với uid 65532 trên hệ thống tệp gốc chỉ đọc, không nâng đặc quyền, seccomp `RuntimeDefault` và mọi capability của Linux bị bỏ, kể cả khi bật khám phá. Đến 2.0.4, chart thêm `NET_RAW` và `NET_ADMIN` mỗi khi khám phá bật, cho các lần quét ARP mà chưa ai từng viết. 2.0.5 đã dừng việc đó, và bạn không cần đổi gì trong những gì đã đặt.
 
@@ -161,6 +161,6 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET='<the secret>'
 
 ## Nếu bạn đến từ Emberwire 0.1.0
 
-2.x là một lần cắt gọn có chủ ý: 0.1.0 không có người dùng nào để làm hỏng, và một lớp tương thích không có người dùng chỉ là chỗ cho lỗi trú ngụ. Các biến `EMBERWIRE_*` giờ là `HOTLOOP_FLOW_*`, hai loại nút cấu hình cơ sở dữ liệu là `hotloop-flow-influxdb` và `hotloop-flow-postgres`, mô-đun WASM xuất `hotloop_flow_*`, các chỉ số là `hotloop_flow_*`, và tiêu đề triển khai là `HotLoop-Flow-Deployment-Rev`.
+2.x là một lần cắt gọn: 0.1.0 không có người dùng nào để làm hỏng, và một lớp tương thích không có người dùng chỉ là chỗ cho lỗi trú ngụ. Các biến `EMBERWIRE_*` giờ là `HOTLOOP_FLOW_*`, hai loại nút cấu hình cơ sở dữ liệu là `hotloop-flow-influxdb` và `hotloop-flow-postgres`, mô-đun WASM xuất `hotloop_flow_*`, các chỉ số là `hotloop_flow_*`, và tiêu đề triển khai là `HotLoop-Flow-Deployment-Rev`.
 
 Tệp thông tin xác thực từ 0.1.0 không thể đọc được. Từ 2.0.1, Flow nói điều đó khi khởi động: nó nêu tên tệp, nói rằng Emberwire đã ghi nó, và yêu cầu bạn đặt nó sang một bên rồi nhập lại thông tin xác thực. Image 0.1.0 vẫn ở `ghcr.io/embernet-ai/emberwire:0.1.0`, và [ghi chú phát hành](https://hotloop.io/releases/flow/) liệt kê mọi lần đứt gãy.

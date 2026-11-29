@@ -31,7 +31,7 @@ La lettura è fatta dal connettore CODESYS di HotLoop core, cioè il driver OPC 
 
 ## Cosa fa da solo
 
-Quando HotLoop e il runtime del nodo rispondono entrambi, il provisioner configura il dispositivo del profilo, le sue variabili, i suoi allarmi e la sua schermata. Poi controlla di nuovo ogni cinque minuti. Una variabile del profilo che il PLC ha acquisito nel frattempo viene aggiunta. Una che il PLC non ha più si legge come cattiva con il motivo del server. La schermata e gli allarmi vengono creati quando mancano e sostituiti solo quando il `revision` del profilo è maggiore di quello che li ha creati, quindi una modifica fatta da una persona sopravvive finché non viene consegnato di proposito un profilo più recente.
+Quando HotLoop e il runtime del nodo rispondono entrambi, il provisioner configura il dispositivo del profilo, le sue variabili, i suoi allarmi e la sua schermata. Poi controlla di nuovo ogni cinque minuti. Una variabile del profilo che il PLC ha acquisito nel frattempo viene aggiunta. Una che il PLC non ha più si legge come cattiva con il motivo del server. La schermata e gli allarmi vengono creati quando mancano e sostituiti solo quando il `revision` del profilo è maggiore di quello che li ha creati, quindi una modifica fatta da una persona sopravvive finché non viene consegnato un profilo più recente.
 
 ## Cosa non farà
 

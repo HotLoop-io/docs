@@ -5,7 +5,7 @@ sidebar:
   label: "Instalación"
 ---
 
-HotLoop IoT se lanzó por primera vez en la 4.18.10. La imagen es `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, compilada para amd64, arm64 y arm/v7, y el chart es `hotloop-iot` en el mismo repositorio Helm que el resto de la gama. Ambos se descargan sin iniciar sesión. No hay camino con Docker ni Compose, a propósito, y un simple `podman run` desde una shell que muere con la sesión no es una instalación.
+HotLoop IoT se lanzó por primera vez en la 4.18.10. La imagen es `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, compilada para amd64, arm64 y arm/v7, y el chart es `hotloop-iot` en el mismo repositorio Helm que el resto de la gama. Ambos se descargan sin iniciar sesión. No hay camino con Docker ni Compose, y un simple `podman run` desde una shell que muere con la sesión no es una instalación.
 
 Hay dos vías. Un clúster usa Helm. Una Pi, un NUC o un pequeño PC industrial sin clúster usa Podman Quadlet. En ambos casos la base de datos se elige una sola vez: PostgreSQL 17 (la predeterminada) o un archivo SQLite sin contenedor de base de datos.
 
@@ -102,7 +102,7 @@ La unidad sigue `:stable`, y Podman la actualiza cuando el temporizador está ac
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Una imagen nueva migra la base de datos al arrancar, y si no puede arrancar, Podman vuelve a poner la anterior. El contenedor de la base de datos no sigue `:stable`, a propósito. [Actualizaciones seguras](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer un retroceso y cómo retener las actualizaciones hasta que usted diga. Haga una copia de seguridad antes de activar las actualizaciones.
+Una imagen nueva migra la base de datos al arrancar, y si no puede arrancar, Podman vuelve a poner la anterior. El contenedor de la base de datos no sigue `:stable`, así que una actualización de la base de datos siempre es un paso que usted da. [Actualizaciones seguras](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer un retroceso y cómo retener las actualizaciones hasta que usted diga. Haga una copia de seguridad antes de activar las actualizaciones.
 
 ## Pasar a un producto superior
 

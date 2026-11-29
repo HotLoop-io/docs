@@ -100,9 +100,9 @@ kubectl port-forward svc/line3-flows 1880:8080
 
 用户是 `admin`。2.0.2 之前，生成的那个密码从来无法使用，因为应用检查的哈希是由一个与 chart 保存的不同的随机密码生成的。升级以这种方式安装的版本即可就地修复，密码和凭据密钥都不会改变。
 
-一个版本就是一个实例，chart 有意固定 `replicaCount: 1`。每个实例都持有流程状态以及与代理和 PLC 的实时连接。同一个 Service 后面的两个 Pod 会都去订阅、都去写入，InfluxDB 会悄悄把每条读数存两遍。要运行更多实例，请安装另一个带有自己流程的版本。两个版本也可以共同承担一项工作，通过租约让同一时刻只有一个能向设备写入：[带租约的热备](/zh-hans/flow/failover/)。
+一个版本就是一个实例，chart，这让该实例只有一个事实来源固定 `replicaCount: 1`。每个实例都持有流程状态以及与代理和 PLC 的实时连接。同一个 Service 后面的两个 Pod 会都去订阅、都去写入，InfluxDB 会悄悄把每条读数存两遍。要运行更多实例，请安装另一个带有自己流程的版本。两个版本也可以共同承担一项工作，通过租约让同一时刻只有一个能向设备写入：[带租约的热备](/zh-hans/flow/failover/)。
 
-它也是有意做得很小。默认的 `resources.preset` 是 `small`，请求 10m CPU 和 64Mi 内存。Flow 的进程在空闲时测得常驻内存 16.6 MiB，所以它可以调度到只剩 64Mi 的边缘节点上，而 node-red chart 默认的 512Mi 请求会一直停在 Pending。
+默认的 `resources.preset` 是 `small`，请求 10m CPU 和 64Mi 内存。Flow 的进程在空闲时测得常驻内存 16.6 MiB，所以它可以调度到只剩 64Mi 的边缘节点上，而 node-red chart 默认的 512Mi 请求会一直停在 Pending。
 
 Pod 以 uid 65532 运行，根文件系统只读，没有权限提升，使用 `RuntimeDefault` seccomp，并去掉所有 Linux capability，包括发现功能所需的。直到 2.0.4，只要开启发现，chart 就会添加 `NET_RAW` 和 `NET_ADMIN`，用于一个从来没人写过的 ARP 扫描。2.0.5 停止了这样做，您不需要更改已设置的任何内容。
 
@@ -159,6 +159,6 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET='<the secret>'
 
 ## 从 Emberwire 0.1.0 迁移
 
-2.x 是有意为之的干净断裂：0.1.0 没有用户可供破坏，没有用户的兼容层只是缺陷滋生的地方。`EMBERWIRE_*` 变量现在是 `HOTLOOP_FLOW_*`，两种数据库配置节点类型是 `hotloop-flow-influxdb` 和 `hotloop-flow-postgres`，WASM 模块导出 `hotloop_flow_*`，指标是 `hotloop_flow_*`，部署头是 `HotLoop-Flow-Deployment-Rev`。
+2.1.0 没有用户可供破坏，没有用户的兼容层只是缺陷滋生的地方。`EMBERWIRE_*` 变量现在是 `HOTLOOP_FLOW_*`，两种数据库配置节点类型是 `hotloop-flow-influxdb` 和 `hotloop-flow-postgres`，WASM 模块导出 `hotloop_flow_*`，指标是 `hotloop_flow_*`，部署头是 `HotLoop-Flow-Deployment-Rev`。
 
 0.1.0 的凭据文件无法读取。从 2.0.1 起，Flow 会在启动时说明这一点：它指出文件名，说明是 Emberwire 写的，并请您把它放到一边，重新输入凭据。0.1.0 镜像仍在 `ghcr.io/embernet-ai/emberwire:0.1.0`，[发布说明](https://hotloop.io/releases/flow/)列出了每一次断裂。

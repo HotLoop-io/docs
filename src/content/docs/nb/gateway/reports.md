@@ -8,7 +8,7 @@ Planlagte rapporter, siden 4.14.0, kjører rapporter definert av operatøren ett
 ## Hva det er, og hva det ikke er
 
 - **Bare API.** Det finnes ingen skjerm for dette i denne versjonen. Rapporter defineres, kjøres, listes og lastes ned gjennom `/api/reports`. Et brukergrensesnitt er et eget arbeid.
-- **Bare CSV og HTML.** Ingen PDF. Å lage en god PDF i ren Go, uten noen ekstern binærfil (kjøretidsbildet har ingen, med vilje), betyr å velge et PDF-bibliotek og en layoutmotor, og det er en egen beslutning. HTML-filen er selvstendig og skrives ut pent fra hvilken som helst nettleser, noe som foreløpig dekker «jeg trenger en PDF».
+- **Bare CSV og HTML.** Ingen PDF. Å lage en god PDF i ren Go, uten noen ekstern binærfil (kjøretidsbildet har ingen), betyr å velge et PDF-bibliotek og en layoutmotor, og det er en egen beslutning. HTML-filen er selvstendig og skrives ut pent fra hvilken som helst nettleser, noe som foreløpig dekker «jeg trenger en PDF».
 - **Tabeller med aggregater, ikke fri layout.** En rapport er en liste med tagger, et vindu, en bøttestørrelse og et sett med aggregeringer. Det er ikke en sidedesigner.
 - **Én Gateway-instans.** Planleggeren forutsetter at den er den eneste som kjører rapporter mot denne databasen. To replikaer ville hver utløst hver rapport. Dette chartet kjører én replika, og rapportvolumet er `ReadWriteOnce`.
 - **Ikke en alarmfunksjon.** Alarm-e-post er en egen funksjon, [alarmvarsler](/nb/iot/notifications/). Rapportene deler SMTP-relé-innstillingene med den og ingenting annet.

@@ -174,7 +174,7 @@ Werkzeuge mit Body nehmen einen `body`, dasselbe JSON, das die REST-API nimmt. `
 | `change_settings` | `PATCH /api/v1/settings` | `instance.settings` | schreiben |
 | `describe_tool_body` | keine Route: das JSON-Schema, das der Body eines Werkzeugs erwartet | jeder angemeldete Schlüssel | lesen |
 
-## Mit Absicht weggelassen
+## Routen, die eine angemeldete Person brauchen
 
 Zehn Routen weisen einen Schlüssel selbst ab, weil sie eine angemeldete Person wollen, und der MCP-Server tut nicht so, als wäre es anders: einen API-Schlüssel erstellen, einen Dienstkonto-Schlüssel erstellen, ein SCIM-Token erstellen, einen externen Geheimnisanbieter hinzufügen, ändern und löschen, ein Log-Ziel hinzufügen, ändern und löschen, und das eigene Passwort einer Person. Ein Schlüssel, der Schlüssel prägen oder ändern könnte, wohin das Audit-Log geschickt wird, ist ein geleakter Schlüssel, der sich selbst am Leben halten kann. Jede davon wäre ein Werkzeug, das immer nur „nicht erlaubt“ antworten würde, also wird keine angeboten. Alles daneben ist ein Werkzeug: die Log-Ziele, die Geheimnisanbieter und die SCIM-Tokens auflisten, ein SCIM-Token widerrufen, einen Anbieter oder ein Ziel testen, Schlüssel auflisten und widerrufen, den Test-Webhook eines Workflows öffnen und eine OAuth2-Anmeldung starten, die die Adresse zurückgibt, die eine Person dann öffnet. Ein Schlüssel kann sich selbst widerrufen, und genau das sollte der Inhaber eines geleakten Schlüssels als Erstes tun können.
 

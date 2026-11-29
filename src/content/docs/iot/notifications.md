@@ -376,7 +376,7 @@ and HotLoop says so at startup:
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-That's on purpose. A button anyone in the server can press is not a default to
+A button anyone in the server can press is not a default to
 ship: servers collect people.
 
 **Who pressed it.** An acknowledgement from Discord is recorded under
@@ -662,7 +662,7 @@ why, when any of these happens:
   can't make it page an alarm somebody already answered.
 - **It returns to normal.** The alarm is still on the alarm list needing
   somebody to acknowledge it, but nobody is woken up for something that fixed
-  itself. That's a call we made on purpose; change the floor or the steps if you
+  itself. Change the floor or the steps if you
   want a different one.
 - **It's shelved.**
 - **It trips again.** That's a new occurrence with its own chain, counted from

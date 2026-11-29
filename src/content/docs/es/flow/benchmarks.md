@@ -9,7 +9,7 @@ Flow responde unas 15 000 solicitudes por segundo en un equipo de escritorio y u
 
 ## El flujo
 
-Cinco nodos: un endpoint HTTP, tres ediciones de propiedades y una respuesta. Nada en él es rápido a propósito. Es la forma de un flujo real pequeño, que es de lo que debe tratar una prueba de rendimiento de un motor de flujos. El generador de carga es de bucle cerrado: cada cliente envía la siguiente solicitud cuando vuelve la anterior, así que mide lo que el otro extremo puede absorber y no puede producir la latencia engañosa que informa un generador de bucle abierto cuando el destino se queda atrás.
+Cinco nodos: un endpoint HTTP, tres ediciones de propiedades y una respuesta. Es la forma de un flujo real pequeño, que es de lo que debe tratar una prueba de rendimiento de un motor de flujos. El generador de carga es de bucle cerrado: cada cliente envía la siguiente solicitud cuando vuelve la anterior, así que mide lo que el otro extremo puede absorber y no puede producir la latencia engañosa que informa un generador de bucle abierto cuando el destino se queda atrás.
 
 ## Pruébelo usted mismo
 

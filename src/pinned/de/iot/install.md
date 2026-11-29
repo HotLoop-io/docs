@@ -5,7 +5,7 @@ sidebar:
   label: "Installation"
 ---
 
-HotLoop IoT erschien erstmals in 4.18.10. Das Image ist `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, gebaut für amd64, arm64 und arm/v7, und das Chart ist `hotloop-iot` im selben Helm-Repository wie der Rest der Produktreihe. Beides lässt sich ohne Anmeldung laden. Es gibt absichtlich keinen Docker- oder Compose-Weg, und ein bloßes `podman run` aus einer Shell, die mit der Sitzung stirbt, ist keine Installation.
+HotLoop IoT erschien erstmals in 4.18.10. Das Image ist `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, gebaut für amd64, arm64 und arm/v7, und das Chart ist `hotloop-iot` im selben Helm-Repository wie der Rest der Produktreihe. Beides lässt sich ohne Anmeldung laden. Es gibt keinen Docker- oder Compose-Weg, und ein bloßes `podman run` aus einer Shell, die mit der Sitzung stirbt, ist keine Installation.
 
 Zwei Wege. Ein Cluster nimmt Helm. Ein Pi, ein NUC oder ein kleiner Industrie-PC ohne Cluster nimmt Podman Quadlet. So oder so wählen Sie die Datenbank einmal: PostgreSQL 17 (der Standard) oder eine SQLite-Datei ganz ohne Datenbank-Container.
 
@@ -102,7 +102,7 @@ Die Unit folgt `:stable`, und Podman zieht sie nach, sobald der Timer an ist:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Ein neues Image migriert beim Hochfahren die Datenbank, und wenn es nicht starten kann, setzt Podman das vorherige zurück. Der Datenbank-Container folgt `:stable` absichtlich nicht. [Sichere Updates](/de/install/auto-update/) sagt, was ein Update tut, was ein Rollback nicht rückgängig machen kann und wie Sie Updates anhalten, bis Sie es sagen. Machen Sie eine Sicherung, bevor Sie Updates einschalten.
+Ein neues Image migriert beim Hochfahren die Datenbank, und wenn es nicht starten kann, setzt Podman das vorherige zurück. Der Datenbank-Container folgt `:stable`, damit ein Datenbank-Upgrade immer ein Schritt ist, den Sie selbst gehen nicht. [Sichere Updates](/de/install/auto-update/) sagt, was ein Update tut, was ein Rollback nicht rückgängig machen kann und wie Sie Updates anhalten, bis Sie es sagen. Machen Sie eine Sicherung, bevor Sie Updates einschalten.
 
 ## Auf ein größeres Produkt wechseln
 

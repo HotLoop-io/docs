@@ -104,7 +104,7 @@ Wenn Sie das Gerät speichern, senden Sie den Platzhalter (oder lassen Sie den S
 
 Der größte Teil der API ist camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), wie seit der ersten Version und wie es der `TagValue`-Vertrag des EmberNet-Dashboards verlangt.
 
-Die Endpunkte für Entitäten, Zustände, Dienste, Anlagen und Bezeichnungen sind snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). Das ist Absicht: Die Entitäten-API nutzt die gängige Form von Entität, Zustand und Dienst, damit alles, was sie schon spricht, auch diese spricht, und der Anlagenbaum ist das Bereichsregister des Entitätenmodells, geformt für dieselben Abnehmer. Wo beide aufeinandertreffen, behält jede Seite ihre eigene Schreibweise: Ein Gerät hat `equipmentId`, eine Entität hat `equipment_id`.
+Die Endpunkte für Entitäten, Zustände, Dienste, Anlagen und Bezeichnungen sind snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). Die Entitäten-API nutzt die gängige Form von Entität, Zustand und Dienst, damit alles, was sie schon spricht, auch diese spricht, und der Anlagenbaum ist das Bereichsregister des Entitätenmodells, geformt für dieselben Abnehmer. Wo beide aufeinandertreffen, behält jede Seite ihre eigene Schreibweise: Ein Gerät hat `equipmentId`, eine Entität hat `equipment_id`.
 
 ### Zeiten, Dauern und Tag-Schlüssel
 
@@ -427,7 +427,7 @@ Für den kubelet und Load Balancer. Keiner braucht eine Sitzung: Eine Sonde hat 
 
 ### `GET /healthz`
 
-Liveness. `200` mit dem Text `ok`, solange der Prozess HTTP bedient. Sie berührt die Datenbank absichtlich nicht: Ein Datenbankausfall soll den Pod aus der Rotation nehmen, nicht in einer Schleife neu starten.
+Liveness. `200` mit dem Text `ok`, solange der Prozess HTTP bedient. Sie berührt die Datenbank nicht: Ein Datenbankausfall soll den Pod aus der Rotation nehmen, nicht in einer Schleife neu starten.
 
 ### `GET /readyz`
 
@@ -1515,7 +1515,7 @@ Entfernt sie von allem, was sie trägt. `{"deleted":"critical"}` oder `404`.
 
 ### `PUT /api/devices/{id}/labels`
 
-`{"labels": ["critical"]}` ersetzt die ganze Menge an einem Gerät. Antwortet mit `{"id":"tank-farm","labels":["critical"]}`. Jede Bezeichnung muss existieren (`400` mit den Namen der fehlenden), und das Gerät auch (`404`). Bezeichnungen sind absichtlich nicht Teil von `POST /api/devices`: Jeder Client, der ein Gerät speichert, sendet das ganze Gerät ohne sie und würde sie bei jedem Speichern löschen.
+`{"labels": ["critical"]}` ersetzt die ganze Menge an einem Gerät. Antwortet mit `{"id":"tank-farm","labels":["critical"]}`. Jede Bezeichnung muss existieren (`400` mit den Namen der fehlenden), und das Gerät auch (`404`). Bezeichnungen sind nicht Teil von `POST /api/devices`: Jeder Client, der ein Gerät speichert, sendet das ganze Gerät ohne sie und würde sie bei jedem Speichern löschen.
 
 ## Alarme
 
@@ -1809,7 +1809,7 @@ Wendet es an. Bediener haben `recipes.apply`. Ein Rezept, das eine eigene Berech
 {"params":{"speed":250},"reason":"grade A for the 2pm run","version":0,"resume":0}
 ```
 
-Alles ist optional, ebenso der Body. `version` wendet absichtlich eine ältere Version an; ohne sie die aktuelle. `resume` ist die id einer früheren Anwendung dieses Rezepts, die auf halbem Weg stehen blieb: Ihre Ziele, die nicht geschrieben wurden, gehen als neue Anwendung hinaus, mit ihrer Version und ihren Parametern, und `parent` sagt, welche sie beendet.
+Alles ist optional, ebenso der Body. `version` wendet eine ältere Version an; ohne sie die aktuelle. `resume` ist die id einer früheren Anwendung dieses Rezepts, die auf halbem Weg stehen blieb: Ihre Ziele, die nicht geschrieben wurden, gehen als neue Anwendung hinaus, mit ihrer Version und ihren Parametern, und `parent` sagt, welche sie beendet.
 
 Es antwortet, sobald jeder Wert geschrieben und zurückgelesen wurde, was bis zu `verify_sec` des Rezepts dauert:
 
@@ -2038,7 +2038,7 @@ Ersetzt die ganze Richtlinie, kein Patch, und antwortet mit dem, was `GET` antwo
 
 ### `POST /api/notify/ack/{token}`
 
-Die Schaltfläche **Quittieren** an einer ntfy-Benachrichtigung. Das Telefon, das sie drückt, hat keine Sitzung zum Senden, daher gibt es **keine Sitzung und keine Berechtigung**: Das signierte Token im Pfad ist die Autorisierung, und alles, was es autorisiert, ist, ein Auftreten eines Alarms einmal zu quittieren, bevor es abläuft (`HOTLOOP_NOTIFY_ACK_TTL`, standardmäßig 12 Stunden). Eine Schaltfläche von der Fahrt gestern kann den von heute nicht quittieren. Es ist absichtlich ein `POST`: Link-Vorschauen und Sicherheitsscanner öffnen Links von selbst, und ein Alarm darf nie von einem Roboter quittiert werden. Kein Body. Es antwortet mit dem quittierten Alarm (die Form, aus dem Handler; die anderen Beispiele in diesem Dokument wurden von einem laufenden Gateway aufgenommen, dieses nicht, weil dieses Gateway kein ntfy hatte):
+Die Schaltfläche **Quittieren** an einer ntfy-Benachrichtigung. Das Telefon, das sie drückt, hat keine Sitzung zum Senden, daher gibt es **keine Sitzung und keine Berechtigung**: Das signierte Token im Pfad ist die Autorisierung, und alles, was es autorisiert, ist, ein Auftreten eines Alarms einmal zu quittieren, bevor es abläuft (`HOTLOOP_NOTIFY_ACK_TTL`, standardmäßig 12 Stunden). Eine Schaltfläche von der Fahrt gestern kann den von heute nicht quittieren. Es ist ein `POST`: Link-Vorschauen und Sicherheitsscanner öffnen Links von selbst, und ein Alarm darf nie von einem Roboter quittiert werden. Kein Body. Es antwortet mit dem quittierten Alarm (die Form, aus dem Handler; die anderen Beispiele in diesem Dokument wurden von einem laufenden Gateway aufgenommen, dieses nicht, weil dieses Gateway kein ntfy hatte):
 
 ```json
 {"acknowledged":true,"alarmId":"extruder-temp-hi","name":"Extruder temperature high","state":"ack-active","ackedBy":"notify:ntfy"}
@@ -2064,7 +2064,7 @@ Die Antwort trägt `Access-Control-Allow-Origin: *`, damit die ntfy-Web-App ihn 
 
 ## Sicherungen
 
-Logische Datenbank-Snapshots, nur mit Tabellendaten. Braucht `HOTLOOP_BACKUP_ENABLED`. Beide nur für Administratoren: Eine Auflistung zeigt die Zeilenzahl jeder Tabelle, Benutzer und Sitzungen eingeschlossen. **Es gibt keinen Restore-Endpunkt**, mit Absicht: Wiederherstellen ist ein Flag der Binärdatei, einmal ausgeführt von jemandem, der weiß, dass die Datenbank sie aufnehmen soll, nie ein Netzwerkaufruf gegen eine laufende. Siehe [Sicherungen und Wiederherstellung](/de/iot/backup/#eine-sicherung-wiederherstellen).
+Logische Datenbank-Snapshots, nur mit Tabellendaten. Braucht `HOTLOOP_BACKUP_ENABLED`. Beide nur für Administratoren: Eine Auflistung zeigt die Zeilenzahl jeder Tabelle, Benutzer und Sitzungen eingeschlossen. **Es gibt keinen Restore-Endpunkt**: Wiederherstellen ist ein Flag der Binärdatei, einmal ausgeführt von jemandem, der weiß, dass die Datenbank sie aufnehmen soll, nie ein Netzwerkaufruf gegen eine laufende. Siehe [Sicherungen und Wiederherstellung](/de/iot/backup/#eine-sicherung-wiederherstellen).
 
 ### `GET /api/backup`
 
@@ -2211,7 +2211,7 @@ Antwortet mit den vollständigen Einstellungen, wie `GET`. Jeder andere Schlüss
 {"error":"safety.allowWrites is set by the deployment and cannot be changed here"}
 ```
 
-Das ist Absicht. Die Schreibschalter entscheiden, ob dieser Prozess Maschinen bewegen kann, und eine Kontrolle, die sich vom selben Browser einschalten lässt, der die Schreibzugriffe ausgibt, ist keine Kontrolle. Sie zu ändern ist ein Deployment.
+Die Schreibschalter entscheiden, ob dieser Prozess Maschinen bewegen kann, und eine Kontrolle, die sich vom selben Browser einschalten lässt, der die Schreibzugriffe ausgibt, ist keine Kontrolle. Sie zu ändern ist ein Deployment.
 
 ## Historian-Ziele
 

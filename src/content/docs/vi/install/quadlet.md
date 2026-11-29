@@ -34,7 +34,7 @@ Ba secret của Podman giữ những gì không nên nằm trong tệp: `hotloop
 
 ### Vì sao mọi sản phẩm dùng cùng tên
 
-Tên unit, tên volume và tên secret giống hệt nhau trong `iot/`, `edge/` và `gateway/`, có chủ ý. Nâng một máy lên sản phẩm lớn hơn là sao chép `hotloop.container` và `hotloop-db.container` của sản phẩm lớn hơn đè lên của bạn:
+Tên unit, tên volume và tên secret giống hệt nhau trong `iot/`, `edge/` và `gateway/`. Nâng một máy lên sản phẩm lớn hơn là sao chép `hotloop.container` và `hotloop-db.container` của sản phẩm lớn hơn đè lên của bạn:
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

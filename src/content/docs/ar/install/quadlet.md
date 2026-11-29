@@ -34,7 +34,7 @@ description: "شغّل HotLoop كخدمات systemd حقيقية على Pi أو 
 
 ### لماذا تستخدم كل المنتجات الأسماء نفسها
 
-أسماء الوحدات والمجلدات الحجمية والأسرار متطابقة في `iot/` و`edge/` و`gateway/`، عن قصد. الارتقاء بجهاز إلى منتج أكبر هو نسخ `hotloop.container` و`hotloop-db.container` من المنتج الأكبر فوق ملفاتك:
+أسماء الوحدات والمجلدات الحجمية والأسرار متطابقة في `iot/` و`edge/` و`gateway/`،. الارتقاء بجهاز إلى منتج أكبر هو نسخ `hotloop.container` و`hotloop-db.container` من المنتج الأكبر فوق ملفاتك:
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

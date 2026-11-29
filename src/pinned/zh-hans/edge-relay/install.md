@@ -43,7 +43,7 @@ sidebar:
 
 这与 Gateway 的 API 接受的设备和变量格式相同，按相同的规则检查：设备需要 HotLoop 认识的协议，变量需要一个存在的设备。此外，中继会拒绝被声明两次的设备 id，以及指向从未声明过的设备的变量，这是手工编辑的文件会犯的两种错误，而数据库本来会替您拦下它们。
 
-本地文件在启动时读取，在推送被清除时再读一次。修改它，然后重启中继。它不会被监视，这是有意的。从 Gateway 推送的设备文件才是实时生效的那一份，只要它存在，就优先于这份文件。
+本地文件在启动时读取，在推送被清除时再读一次。修改它，然后重启中继。从 Gateway 推送的设备文件才是实时生效的那一份，只要它存在，就优先于这份文件。
 
 文件还可以带一个 `discovery` 列表，列出中继监听的 MQTT 代理，用来发现主动宣告自己的设备，只读。格式见[参考](/zh-hans/edge-relay/reference/)。
 
@@ -94,7 +94,7 @@ helm upgrade press-line-3 hotloop/hotloop-edge-relay --version {{hotloop}} \
 
 用 `--reset-then-reuse-values`，而不是 `--reuse-values`。普通的那个会重放 release 已有的值，并跳过较新 chart 新增的任何默认值。在 4.16.0 上安装的中继上运行它，会丢掉 `pushedDevicesFile`，于是推送又会死在只读挂载上，而且没有任何失败来提醒您。
 
-安装说明随后会警告没有配置设备。它们统计的是 chart 的 `devices` 列表，而您是有意把它留空的。请改查 `/status`：
+安装说明随后会警告没有配置设备。它们统计的是 chart 的 `devices` 列表，而您是把它留空的。请改查 `/status`：
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -168,7 +168,7 @@ Secret=edge-relay-broker-password,type=env,target=HOTLOOP_EDGE_PUBLISH_PASSWORD
 Volume=/etc/edge-relay/devices.json:/etc/edge-relay/devices.json:ro,Z
 Volume=edge-relay-data.volume:/data
 
-# Only reachable from this host. /status has no auth, on purpose.
+# Only reachable from this host, so /status needs no auth.
 PublishPort=127.0.0.1:8081:8081
 
 User=65532:65532
@@ -239,7 +239,7 @@ extraEnv:
     value: tcp://gateway.plant.local:1883
 ```
 
-然后按组和节点注册每个中继。注册是有意为之：只是出现在代理上的中继，在有人说它是之前，并不是设备群成员。以拥有 `fleet.write` 的用户身份，把下面的内容 `POST` 到 `/api/fleet`：
+然后按组和节点注册每个中继。只是出现在代理上的中继，在有人说它是之前，并不是设备群成员。以拥有 `fleet.write` 的用户身份，把下面的内容 `POST` 到 `/api/fleet`：
 
 ```json
 {

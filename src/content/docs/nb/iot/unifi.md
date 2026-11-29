@@ -13,7 +13,7 @@ Dette er driveren, OT-overvåkingen som bygger på den, skjermbildene, hendelses
 
 1. **Opprett en lokal konto på konsollen.** Settings, Admins & Users, Add Admin, huk av **Restrict to Local Access Only**, rolle **View Only**. En Ubiquiti-skykonto kan bare logge inn fra appen: den krever MFA, og konsollen svarer et skript med 403. Vår heter `hotloop-ro`.
 2. **Legg til enheten.** Protokoll `unifi`, adresse konsollens URL: `https://host` for en konsoll som kjører UniFi OS (Cloud Gateway, Dream Machine, UniFi OS Server), `https://host:8443` for den selvdrevne Network Application. Et pollingintervall på 15 s er passe; driveren leser aldri en konsoll oftere enn hvert 10. sekund, uansett hva den er satt til.
-3. **Lagre uten fingeravtrykk.** Den første tilkoblingen feiler, med vilje, med fingeravtrykket til sertifikatet konsollen viste frem. Sjekk at det er din konsoll (konsollen viser sertifikatet sitt, eller `openssl s_client -connect host:443` sendt gjennom `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
+3. **Lagre uten fingeravtrykk.** Den første tilkoblingen feiler, med fingeravtrykket til sertifikatet konsollen viste frem. Sjekk at det er din konsoll (konsollen viser sertifikatet sitt, eller `openssl s_client -connect host:443` sendt gjennom `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
    | sha256sum` gir det samme), lim det inn i `certFingerprint` og lagre.
 4. Taggene opprettes av seg selv ved neste polling. Se nedenfor.
 

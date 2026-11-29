@@ -11,7 +11,7 @@ En flyt kjører en WASM-gjest gjennom en plugin: en signert modul med en beskriv
 
 En plugin kan skrives i Rust, TinyGo, Zig eller AssemblyScript i stedet for JavaScript, så signalbehandlingen en OT-flyt faktisk vil ha, kjører kompilert, med et minnetak den ikke kan krangle med.
 
-Gjeste-ABI-et er tre eksporter, to av dem allokatorkroker, og det er så lite med vilje. Hver eksport er angrepsflate og én ting til hver gjesteforfatter må gjøre riktig.
+Gjeste-ABI-et er tre eksporter, to av dem allokatorkroker, og det er så lite. Hver eksport er angrepsflate og én ting til hver gjesteforfatter må gjøre riktig.
 
 | Eksport | Signatur | Påkrevd |
 |---|---|---|
@@ -21,7 +21,7 @@ Gjeste-ABI-et er tre eksporter, to av dem allokatorkroker, og det er så lite me
 
 `i64`-resultatet pakker en forskyvning i de høye 32 bitene og en lengde i de lave 32, og peker på et JSON-svar i gjestens eget minne. Alt krysser som JSON, så en gjest i et hvilket som helst språk kan lage det uten en delt skjemakompilator.
 
-Grensene er små med vilje. Dette kjører på kantmaskinvare ved siden av flytene som virkelig betyr noe, og en node som trenger mer, bør måtte si fra:
+Grensene er små. Dette kjører på kantmaskinvare ved siden av flytene som virkelig betyr noe, og en node som trenger mer, bør måtte si fra:
 
 | Grense | JavaScript-tolken | WASM |
 |---|---|---|

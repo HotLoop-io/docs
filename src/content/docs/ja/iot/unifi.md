@@ -13,7 +13,7 @@ HotLoop のデバイス 1 台は**1 つのコンソールの 1 つのサイト**
 
 1. **コンソールにローカルアカウントを作成します。** Settings、Admins & Users、Add Admin の順に進み、**Restrict to Local Access Only** にチェックを入れ、ロールを **View Only** にします。Ubiquiti のクラウドアカウントはアプリ以外ではログインできません。MFA が必要で、スクリプトに対してコンソールは 403 を返します。当社では `hotloop-ro` という名前にしています。
 2. **デバイスを追加します。** プロトコルは `unifi`、アドレスはコンソールの URL です。UniFi OS で動作するコンソール(Cloud Gateway、Dream Machine、UniFi OS Server)は `https://host`、セルフホストの Network Application は `https://host:8443` です。ポーリング間隔は 15 秒が目安です。ドライバーは設定値にかかわらず、1 つのコンソールを 10 秒に 1 回より頻繁には読みません。
-3. **フィンガープリントなしで保存します。** 最初の接続は意図的に失敗し、コンソールが提示した証明書のフィンガープリントが表示されます。ご自身のコンソールであることを確認し(コンソールに証明書が表示されます。または `openssl s_client -connect host:443` の出力を `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
+3. **フィンガープリントなしで保存します。** 最初の接続は失敗し、コンソールが提示した証明書のフィンガープリントが表示されます。ご自身のコンソールであることを確認し(コンソールに証明書が表示されます。または `openssl s_client -connect host:443` の出力を `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
    | sha256sum` に渡しても同じ値になります)、`certFingerprint` に貼り付けて保存します。
 4. タグは次のポーリングで自動的に作成されます。詳しくは以下を参照してください。
 

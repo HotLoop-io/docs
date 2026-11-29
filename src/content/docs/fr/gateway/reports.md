@@ -8,7 +8,7 @@ Les rapports planifiés, depuis 4.14.0, exécutent des rapports définis par l'o
 ## Ce que c'est, et ce que ce n'est pas
 
 - **API uniquement.** Il n'y a pas d'écran pour cela dans cette version. Les rapports se définissent, s'exécutent, se listent et se téléchargent via `/api/reports`. Une interface est un chantier à part.
-- **CSV et HTML uniquement.** Pas de PDF. Produire un bon PDF en Go pur, sans binaire externe (l'image d'exécution n'en contient aucun, volontairement), suppose de choisir une bibliothèque PDF et un moteur de mise en page, et c'est une décision en soi. Le fichier HTML est autonome et s'imprime proprement depuis n'importe quel navigateur, ce qui couvre pour l'instant le « il me faut un PDF ».
+- **CSV et HTML uniquement.** Pas de PDF. Produire un bon PDF en Go pur, sans binaire externe (l'image d'exécution n'en contient aucun), suppose de choisir une bibliothèque PDF et un moteur de mise en page, et c'est une décision en soi. Le fichier HTML est autonome et s'imprime proprement depuis n'importe quel navigateur, ce qui couvre pour l'instant le « il me faut un PDF ».
 - **Des tableaux d'agrégats, pas des mises en page libres.** Un rapport est une liste de tags, une fenêtre, une taille de tranche et un ensemble d'agrégations. Ce n'est pas un outil de mise en page.
 - **Une seule instance de Gateway.** Le planificateur suppose qu'il est le seul à exécuter des rapports sur cette base de données. Deux réplicas lanceraient chacun tous les rapports. Ce chart exécute un réplica, et le volume des rapports est `ReadWriteOnce`.
 - **Pas une fonction d'alarme.** L'e-mail d'alarme est une fonction à part, les [notifications d'alarme](/fr/iot/notifications/). Les rapports partagent avec elle les réglages du relais SMTP et rien d'autre.

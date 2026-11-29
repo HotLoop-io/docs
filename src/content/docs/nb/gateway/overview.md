@@ -66,7 +66,7 @@ Nytt i 4.17.0, og ikke i 4.16.0:
 
 **Oversikt, Enheter, Tags, Trender, Alarmer, Automasjoner og Protokoller** er arbeidsskjermbildene. 4.17.0 legger til fire: **Loggbok** er tidslinjen, **Skript** kjører navngitte sekvenser med et skjema for feltene deres, **Settpunktoppskrifter** bruker et sett med settpunkter og viser nøyaktig hva som gikk ut (en verdi som ikke ble lest tilbake vises gul, aldri grønn), og **Regel-blueprints** gjør en regel med blanke felt om til en ekte regel, med **Sjekk først** som viser hva den ville gjort før den finnes. Siden 4.18.10 lister **Enheter** også det oppdagingen fant, skrivebeskyttet til en administrator godtar det. **Lokasjoner** leser på tvers av anlegg, og en lokasjon som ikke svarer vises som utilgjengelig, med årsak, og holdes utenfor sammendraget. Å telle et anlegg du ikke når som null alarmer er slik et hovedkontor bestemmer at alt er bra den verste natta i året.
 
-**Innstillinger** er det Gateway faktisk kjører med: hver innstilling, den gjeldende verdien og om den kom fra databasen, en miljøvariabel eller standarden. Når den gjør noe du ikke forventet, er det her du finner ut hvorfor. Sikkerhetsbryterne er skrivebeskyttet der med vilje, fordi hovedkontrollen over om denne prosessen kan styre utstyr ikke hører hjemme bak den samme nettleserøkta som utsteder skrivingene.
+**Innstillinger** er det Gateway faktisk kjører med: hver innstilling, den gjeldende verdien og om den kom fra databasen, en miljøvariabel eller standarden. Når den gjør noe du ikke forventet, er det her du finner ut hvorfor. Sikkerhetsbryterne er skrivebeskyttet der fordi hovedkontrollen over om denne prosessen kan styre utstyr ikke hører hjemme bak den samme nettleserøkta som utsteder skrivingene.
 
 ## Hvor den sitter i produktlinjen
 

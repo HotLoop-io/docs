@@ -1,9 +1,9 @@
 ---
 title: "Quand Flow refuse de démarrer"
-description: "Les erreurs de démarrage que Flow produit exprès, ce que chacune signifie et la correction en une ligne."
+description: "Les erreurs de démarrage que Flow produit ce que chacune signifie et la correction en une ligne."
 ---
 
-Hormis les erreurs de configuration ordinaires (une faute de frappe dans le YAML, un port hors plage), il refuse de démarrer pour cinq raisons, toutes voulues. Chacune affiche la correction au lieu d'une trace de pile, parce que celui qui la lit regarde un CrashLoopBackOff et n'a pas besoin de mes chemins Go.
+Hormis les erreurs de configuration ordinaires (une faute de frappe dans le YAML, un port hors plage), il refuse de démarrer pour cinq raisons. Chacune affiche la correction au lieu d'une trace de pile, parce que celui qui la lit regarde un CrashLoopBackOff et n'a pas besoin de mes chemins Go.
 
 | Refus | Correction |
 |---|---|

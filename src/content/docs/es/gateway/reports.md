@@ -8,7 +8,7 @@ Los informes programados, desde 4.14.0, ejecutan informes definidos por el opera
 ## Qué es y qué no es
 
 - **Solo API.** En esta versión no hay pantalla para esto. Los informes se definen, ejecutan, listan y descargan mediante `/api/reports`. Una interfaz es un trabajo aparte.
-- **Solo CSV y HTML.** Sin PDF. Producir un buen PDF en Go puro, sin ningún binario externo (la imagen de runtime no lleva ninguno, a propósito), implica elegir una biblioteca de PDF y un motor de maquetación, y eso es una decisión en sí misma. El archivo HTML es autocontenido y se imprime bien desde cualquier navegador, lo que cubre por ahora el "necesito un PDF".
+- **Solo CSV y HTML.** Sin PDF. Producir un buen PDF en Go puro, sin ningún binario externo (la imagen de runtime no lleva ninguno), implica elegir una biblioteca de PDF y un motor de maquetación, y eso es una decisión en sí misma. El archivo HTML es autocontenido y se imprime bien desde cualquier navegador, lo que cubre por ahora el "necesito un PDF".
 - **Tablas de agregados, no maquetas libres.** Un informe es una lista de tags, una ventana, un tamaño de intervalo y un conjunto de agregaciones. No es un diseñador de páginas.
 - **Una sola instancia de Gateway.** El planificador asume que es lo único que ejecuta informes contra esta base de datos. Con dos réplicas, cada una lanzaría todos los informes. Este chart ejecuta una réplica, y el volumen de informes es `ReadWriteOnce`.
 - **No es una función de alarmas.** El correo de alarmas es otra función, las [notificaciones de alarma](/es/iot/notifications/). Los informes comparten con ella los ajustes del relé SMTP y nada más.

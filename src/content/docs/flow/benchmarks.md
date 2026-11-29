@@ -11,7 +11,7 @@ Flow answers about 15,000 requests a second on a desktop and about 13,000 a seco
 
 ## The flow
 
-Five nodes: an HTTP endpoint, three property edits, a reply. Nothing in it is fast on purpose. It's the shape of a small real flow, which is what a benchmark of a flow engine should be about. The load generator is closed-loop: each client sends the next request when the last one came back, so it measures what the far end can absorb and cannot produce the misleading latency an open-loop generator reports when the target falls behind.
+Five nodes: an HTTP endpoint, three property edits, a reply. It's the shape of a small real flow, which is what a benchmark of a flow engine should be about. The load generator is closed-loop: each client sends the next request when the last one came back, so it measures what the far end can absorb and cannot produce the misleading latency an open-loop generator reports when the target falls behind.
 
 ## Run it yourself
 
@@ -52,7 +52,7 @@ Held for 600 seconds, the same command on the same board settles at 11.4k req/s 
 
 ### What these numbers are not
 
-**HTTP throughput includes the HTTP stack.** On purpose: it's what a client of your flow experiences. It is not a measurement of the scheduler. The engine rows are, with no I/O in the path at all.
+**HTTP throughput includes the HTTP stack.** It's what a client of your flow experiences. It is not a measurement of the scheduler. The engine rows are, with no I/O in the path at all.
 
 **One flow shape, one payload size, one concurrency.** A flow doing real I/O, an MQTT publish or a database write, is dominated by the I/O. These numbers are the runtime's own overhead, not a promise about every workload.
 

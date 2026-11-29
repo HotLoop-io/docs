@@ -34,7 +34,7 @@ Docker は使わず、セッションとともに終了するシェルからの�
 
 ### すべての製品が同じ名前を使う理由
 
-ユニット、ボリューム、シークレットの名前は、`iot/`、`edge/`、`gateway/` で意図的にまったく同じです。機器を上位の製品に上げるには、上位製品の `hotloop.container` と `hotloop-db.container` を手元のものに上書きコピーします。
+ユニット、ボリューム、シークレットの名前は、`iot/`、`edge/`、`gateway/` でまったく同じです。機器を上位の製品に上げるには、上位製品の `hotloop.container` と `hotloop-db.container` を手元のものに上書きコピーします。
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

@@ -43,7 +43,7 @@ They're platform `sun`, they read, and they take no services. `sun_up` is
 worked out exactly, so it flips on the same second the sunrise and sunset
 triggers fire, not off the rounded elevation.
 
-Elevation and azimuth are whole degrees on purpose. The sun moves about a
+Elevation and azimuth are whole degrees. The sun moves about a
 quarter of a degree a minute. At a tenth of a degree that's a new state, a
 logbook row and a history point every 24 seconds, all day, every day, per
 sensor, for precision nobody automates on. A rule that wants "the sun is more

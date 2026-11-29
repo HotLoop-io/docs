@@ -264,7 +264,7 @@ Làm đầy giới hạn, điều mà một hàng đợi đặt không giới h�
 
 ### Từ EmberNet App Store
 
-Cửa hàng liệt kê Relay là HotLoop Edge Relay, mỗi nút một cái. Một lần triển khai từ cửa hàng đưa cho biểu đồ ba thứ: tên hiển thị (tên bản phát hành), một bộ chọn nút và các nhãn của tenant. Nó không có biểu mẫu để hỏi thêm gì khác, và Relay không thể chạy nếu thiếu broker và một nhóm Sparkplug. Vì vậy một lần triển khai Relay từ cửa hàng dừng ở bước kết xuất, có chủ ý, với một lỗi trong nhật ký của tác vụ helm-install nêu rõ còn thiếu gì và in ra đúng lệnh để sửa.
+Cửa hàng liệt kê Relay là HotLoop Edge Relay, mỗi nút một cái. Một lần triển khai từ cửa hàng đưa cho biểu đồ ba thứ: tên hiển thị (tên bản phát hành), một bộ chọn nút và các nhãn của tenant. Nó không có biểu mẫu để hỏi thêm gì khác, và Relay không thể chạy nếu thiếu broker và một nhóm Sparkplug. Vì vậy một lần triển khai Relay từ cửa hàng dừng ở bước kết xuất, với một lỗi trong nhật ký của tác vụ helm-install nêu rõ còn thiếu gì và in ra đúng lệnh để sửa.
 
 Chúng tôi không đặt broker mặc định, vì không có broker nào đúng cho nhà máy của bất kỳ ai, và một Relay trỏ tới một địa chỉ bịa ra sẽ trông như đã triển khai trong khi nó không chuyển tiếp gì. Nó cũng không thể ngồi chờ một tệp thiết bị được đẩy: một lần đẩy đến qua kết nối broker mà nó chưa có.
 
@@ -286,4 +286,4 @@ edgePublish:
 
 Khi đã chạy, nó hiện trong Running Apps dưới tên mà cửa hàng đặt, với biểu tượng HotLoop, trong phạm vi tenant đã triển khai nó, và không có nút LAUNCH. Phần cuối đó là có chủ ý: biểu đồ gắn nhãn `embernet.ai/gui-type: none`, vì `/healthz` và `/status` dành cho một probe và lệnh curl của người vận hành, không phải một trang trong iframe.
 
-Relay và Gateway dùng chung một số phiên bản. Một bản phát hành sẽ không bắt đầu trừ khi cả hai biểu đồ mang phiên bản của thẻ và đơn vị Quadlet của Relay theo `:stable`, nên Relay nhận phiên bản mới ở mọi bản phát hành dù mã của chính nó có đổi hay không. Đó là có chủ ý: một con số để hỏi, và không có biểu đồ Relay nào trỏ tới một image Relay mà không ai đã đẩy. Đơn vị Quadlet từng ghim số phiên bản phát hành, ngược hẳn với cách một máy tự cập nhật hoạt động.
+Relay và Gateway dùng chung một số phiên bản. Một bản phát hành sẽ không bắt đầu trừ khi cả hai biểu đồ mang phiên bản của thẻ và đơn vị Quadlet của Relay theo `:stable`, nên Relay nhận phiên bản mới ở mọi bản phát hành dù mã của chính nó có đổi hay không. Một con số để hỏi, và không có biểu đồ Relay nào trỏ tới một image Relay mà không ai đã đẩy. Đơn vị Quadlet từng ghim số phiên bản phát hành, ngược hẳn với cách một máy tự cập nhật hoạt động.

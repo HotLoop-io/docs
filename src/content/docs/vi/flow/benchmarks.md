@@ -9,7 +9,7 @@ Flow phản hồi khoảng 15.000 yêu cầu mỗi giây trên máy tính để 
 
 ## Luồng
 
-Năm nút: một điểm cuối HTTP, ba lần chỉnh sửa thuộc tính, một phản hồi. Không có gì trong đó nhanh một cách cố ý. Đó là hình dạng của một luồng thật nhỏ, đúng là thứ mà một bài kiểm thử hiệu năng của công cụ chạy luồng cần nói tới. Bộ tạo tải chạy vòng kín: mỗi máy khách gửi yêu cầu tiếp theo khi yêu cầu trước quay về, nên nó đo thứ mà đầu bên kia có thể tiếp nhận và không thể tạo ra độ trễ gây hiểu lầm mà bộ tạo tải vòng hở báo cáo khi mục tiêu bị tụt lại.
+Năm nút: một điểm cuối HTTP, ba lần chỉnh sửa thuộc tính, một phản hồi. Đó là hình dạng của một luồng thật nhỏ, đúng là thứ mà một bài kiểm thử hiệu năng của công cụ chạy luồng cần nói tới. Bộ tạo tải chạy vòng kín: mỗi máy khách gửi yêu cầu tiếp theo khi yêu cầu trước quay về, nên nó đo thứ mà đầu bên kia có thể tiếp nhận và không thể tạo ra độ trễ gây hiểu lầm mà bộ tạo tải vòng hở báo cáo khi mục tiêu bị tụt lại.
 
 ## Tự chạy thử
 

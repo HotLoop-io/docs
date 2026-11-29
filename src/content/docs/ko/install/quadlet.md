@@ -34,7 +34,7 @@ Docker도 없고, 세션과 함께 죽는 셸에서 실행하는 단발성 `podm
 
 ### 모든 제품이 같은 이름을 쓰는 이유
 
-유닛, 볼륨, 시크릿의 이름은 `iot/`, `edge/`, `gateway/`에서 의도적으로 똑같습니다. 장비를 상위 제품으로 올리는 일은 상위 제품의 `hotloop.container`와 `hotloop-db.container`를 기존 파일 위에 복사하는 것입니다.
+유닛, 볼륨, 시크릿의 이름은 `iot/`, `edge/`, `gateway/`에서 똑같습니다. 장비를 상위 제품으로 올리는 일은 상위 제품의 `hotloop.container`와 `hotloop-db.container`를 기존 파일 위에 복사하는 것입니다.
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

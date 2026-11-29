@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-È voluto. Un pulsante che chiunque nel server può premere non è un'impostazione predefinita da distribuire: i server accumulano persone.
+Un pulsante che chiunque nel server può premere non è un'impostazione predefinita da distribuire: i server accumulano persone.
 
 **Chi ha premuto.** Un riconoscimento da Discord viene registrato come `discord:<username>#<user id>` (l'id, perché un nome utente Discord può cambiare e l'id no), con la nota "acknowledged from Discord by alice (1010...)". Per registrarlo con l'utente HotLoop, associali: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. L'associazione dà solo il nome dell'autore. Non controlla i permessi dell'utente HotLoop: è il ruolo Discord a decidere chi può premere.
 
@@ -334,7 +334,7 @@ Un passo è dovuto `afterMinutes` dopo il precedente, e il primo passo `afterMin
 La catena vale per un'occorrenza di un allarme, e si ferma, con una riga che dice perché, quando accade una di queste cose:
 
 - **Qualcuno lo riconosce.** Da qualunque parte: la schermata allarmi, il pulsante Riconosci su ntfy o Discord, l'API, un'automazione. Tutti finiscono nel motore allarmi, e prima che parta ogni passo l'escalator chiede al motore se questa occorrenza è ancora non riconosciuta. Un hook che arriva in ritardo non può farlo avvisare per un allarme che qualcuno ha già gestito.
-- **Rientra.** L'allarme è ancora nell'elenco e attende un riconoscimento, ma nessuno viene svegliato per qualcosa che si è risolto da solo. È una scelta fatta apposta; cambia la soglia o i passi se ne vuoi un'altra.
+- **Rientra.** L'allarme è ancora nell'elenco e attende un riconoscimento, ma nessuno viene svegliato per qualcosa che si è risolto da solo. Cambia la soglia o i passi se ne vuoi un'altra.
 - **Viene sospeso.**
 - **Scatta di nuovo.** È una nuova occorrenza con la sua catena, contata dalla propria attivazione. La catena di ieri non avvisa mai per l'allarme di oggi.
 

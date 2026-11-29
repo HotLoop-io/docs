@@ -202,6 +202,6 @@ Il nodo fa comunque tutto il suo lavoro fino al cavo. L'MQTT Out calcola ancora 
 | scan | `range`, `ports` | `devices` |
 | netinfo | | `interfaces` |
 
-Alcune cose un test non le verifica, di proposito, perché appartengono alla macchina e non al flusso: la lista di consentiti di `exec`, gli ambiti di percorsi e discovery e i certificati di un `tls-config`. Sotto test nulla viene eseguito, aperto, sondato o chiamato, quindi non c'è nulla da delimitare o cifrare, e il deploy risponde ancora di tutto questo sulla macchina su cui arriva.
+Alcune cose un test non le verifica, perché appartengono alla macchina e non al flusso: la lista di consentiti di `exec`, gli ambiti di percorsi e discovery e i certificati di un `tls-config`. Sotto test nulla viene eseguito, aperto, sondato o chiamato, quindi non c'è nulla da delimitare o cifrare, e il deploy risponde ancora di tutto questo sulla macchina su cui arriva.
 
 La prova è un test che punta ciascuno di quei nodi a una porta TCP, a una porta UDP e a una directory che il test possiede, fa passare una lettura da tutti, verifica byte per byte che cosa ciascuno avrebbe inviato e poi conta: zero connessioni, zero datagrammi, nessun file scritto, nulla eseguito. Un nodo che esce all'esterno e non ha controparte viene rifiutato per nome prima che giri qualunque cosa, e il test della palette fallisce se qualcuno ne aggiunge uno.

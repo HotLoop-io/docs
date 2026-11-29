@@ -85,8 +85,8 @@ Gli agenti leggono e creano una stazione con gli strumenti che ha ogni entità, 
 
 `call_service` su un'entità meteo viene rifiutato: non accetta servizi.
 
-## Cosa non fa
+## Che cosa ottenete
 
-* Non fa previsioni. Non c'è previsione senza chiedere a qualcun altro, e HotLoop non lo fa.
-* Non registra la temperatura di una stazione come righe del registro, come nessun sensore. Lo storico è quello del tag: la linea di tendenza sul riquadro è quella del tag di temperatura, e ogni altro tag è nell'historian come qualsiasi altro.
-* Non legge una stazione al posto vostro. La stazione arriva prima come tag: aggiungete il suo dispositivo (MQTT, Modbus o OPC UA), poi associate i tag.
+* **Le letture della vostra stazione.** Il meteo è ciò che misura la vostra stazione, senza un servizio di previsioni di mezzo.
+* **Lo storico è quello del tag.** La linea di tendenza della tessera è quella del tag di temperatura, e ogni altro tag è nello storico come qualunque altro.
+* **La stazione arriva prima come tag.** Aggiungete il suo dispositivo (MQTT, Modbus o OPC UA), poi collegate i tag.

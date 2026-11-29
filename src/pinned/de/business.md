@@ -11,7 +11,7 @@ Jedes HotLoop-Produkt steht unter dem HotLoop Source License Agreement 1.0: IoT,
 
 ## Was als geschäftliche Nutzung zählt
 
-Mehr, als man erwartet, und das mit Absicht. Wenn ein Unternehmen oder eine andere gewinnorientierte Stelle es betreibt, oder Sie es für sie betreiben, behandeln Sie es als geschäftliche Nutzung. Rein interne Nutzung zählt. Niemandem etwas zu berechnen zählt. Ob HotLoop Ihnen Geld einbringt oder spart, spielt keine Rolle. Besser, Sie wissen das, bevor Sie die Automatisierung eines ganzen Werks auf ein „es ist nur intern“ gebaut haben.
+Mehr, als die Leute erwarten, damit die Grenze für alle klar ist. Wenn ein Unternehmen oder eine andere gewinnorientierte Stelle es betreibt, oder Sie es für sie betreiben, behandeln Sie es als geschäftliche Nutzung. Rein interne Nutzung zählt. Niemandem etwas zu berechnen zählt. Ob HotLoop Ihnen Geld einbringt oder spart, spielt keine Rolle. Besser, Sie wissen das, bevor Sie die Automatisierung eines ganzen Werks auf ein „es ist nur intern“ gebaut haben.
 
 ## Einrichtung
 

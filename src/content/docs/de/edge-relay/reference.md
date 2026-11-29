@@ -264,7 +264,7 @@ Eine Warteschlange ohne Grenze (`queueMaxBytes: 0`; der Standard ist 64 MiB) fü
 
 ### Aus dem EmberNet App Store
 
-Der Store listet das Relay als HotLoop Edge Relay, eines pro Node. Ein Store-Deploy übergibt dem Chart drei Dinge: den Anzeigenamen (der Release-Name), einen Node-Selector und die Tenant-Labels. Er hat kein Formular für sonst etwas, und das Relay kann ohne Broker und Sparkplug-Gruppe nicht laufen. Deshalb bleibt ein Store-Deploy des Relays absichtlich beim Rendern stehen, mit einem Fehler im Log des helm-install-Jobs, der nennt, was fehlt, und den genauen Befehl zur Behebung ausgibt.
+Der Store listet das Relay als HotLoop Edge Relay, eines pro Node. Ein Store-Deploy übergibt dem Chart drei Dinge: den Anzeigenamen (der Release-Name), einen Node-Selector und die Tenant-Labels. Er hat kein Formular für sonst etwas, und das Relay kann ohne Broker und Sparkplug-Gruppe nicht laufen. Deshalb bleibt ein Store-Deploy des Relays beim Rendern stehen, mit einem Fehler im Log des helm-install-Jobs, der nennt, was fehlt, und den genauen Befehl zur Behebung ausgibt.
 
 Wir haben ihm keinen Standard-Broker gegeben, weil es keinen gibt, der für irgendjemandes Anlage stimmt, und ein Relay, das auf eine erfundene Adresse zeigt, würde bereitgestellt aussehen, während es nichts weiterleitet. Es kann auch nicht einfach auf eine gepushte Gerätedatei warten: Ein Push kommt über die Broker-Verbindung, die es noch nicht hat.
 
@@ -286,4 +286,4 @@ edgePublish:
 
 Sobald es läuft, erscheint es unter Laufende Apps mit dem Namen, den der Store vergeben hat, mit dem HotLoop-Symbol, begrenzt auf den Tenant, der es bereitgestellt hat, und ohne Schaltfläche STARTEN. Das Letzte ist Absicht: Das Chart labelt es `embernet.ai/gui-type: none`, weil `/healthz` und `/status` für eine Probe und das curl eines Operators gedacht sind, nicht für eine Seite in einem iframe.
 
-Relay und Gateway teilen sich eine Versionsnummer. Ein Release startet nicht, wenn nicht beide Charts die Version des Tags tragen und die Quadlet-Unit des Relays `:stable` folgt, daher bekommt das Relay mit jedem Release eine neue Version, ob sich sein eigener Code geändert hat oder nicht. Das ist Absicht: eine Nummer zum Nachfragen, und kein Relay-Chart, das auf ein Relay-Image zeigt, das niemand gepusht hat. Die Quadlet-Unit hat früher die Release-Nummer gepinnt, das Gegenteil dessen, wie eine Box funktioniert, die sich selbst aktualisiert.
+Relay und Gateway teilen sich eine Versionsnummer. Ein Release startet nicht, wenn nicht beide Charts die Version des Tags tragen und die Quadlet-Unit des Relays `:stable` folgt, daher bekommt das Relay mit jedem Release eine neue Version, ob sich sein eigener Code geändert hat oder nicht. Eine Nummer zum Nachfragen, und kein Relay-Chart, das auf ein Relay-Image zeigt, das niemand gepusht hat. Die Quadlet-Unit hat früher die Release-Nummer gepinnt, das Gegenteil dessen, wie eine Box funktioniert, die sich selbst aktualisiert.

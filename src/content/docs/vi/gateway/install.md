@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Gateway 4.24.4 được phát hành dưới dạng image container cho amd64 và arm64, khoảng 37 MB trên amd64 và 35 MB trên arm64, cùng một Helm chart. Cả hai đều tải về không cần đăng nhập. Nó giữ nguyên các tên đã dùng đến 4.17.0, image `ghcr.io/hotloop-io/hotloop` và chart `hotloop`, nên ai đang chạy nó không phải đổi gì. Đang chạy một bản phát hành cũ hơn? Đừng cài đè lên. [Nâng cấp](/vi/gateway/upgrading/) có đường đi từ 4.17.0, chỉ là một lệnh `helm upgrade` thông thường, và các đường đi từ 4.16.0 và 4.3.1, đi theo từng chặng.
 
-Có hai cách chạy thật: Helm chart trên mọi Kubernetes, kể cả k3s, và Podman Quadlet trên một hộp không nằm trong cụm, ở bên dưới. Không có đường Docker hay Compose, và đó là chủ ý, còn một lệnh `podman run` trần chạy từ shell chết theo phiên thì không phải là cài đặt.
+Có hai cách chạy thật: Helm chart trên mọi Kubernetes, kể cả k3s, và Podman Quadlet trên một hộp không nằm trong cụm, ở bên dưới. Không có đường Docker hay Compose, và đó là còn một lệnh `podman run` trần chạy từ shell chết theo phiên thì không phải là cài đặt.
 
 ## Helm
 
@@ -46,7 +46,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 Mở `http://localhost:8080`. Tài khoản admin đó chỉ để khởi tạo, không phải công tắc đặt lại. Khi nó đã tồn tại, đổi `auth.admin.password` rồi nâng cấp sẽ không làm gì cả, nên mật khẩu ai đó đặt trong giao diện không bao giờ bị lần triển khai sau ghi đè.
 
-Bây giờ hãy thêm một thiết bị, khám phá các tag của nó và thử ghi vào một tag. Bạn không ghi được. Đó là chủ ý. Mọi tag bắt đầu ở chế độ chỉ đọc và được kích hoạt từng cái một, còn `safety.allowWrites` vẫn tắt cho đến khi bạn quyết định pod này được phép điều khiển máy móc. Ngày đầu tiên của bất kỳ ai với HotLoop không nên kết thúc bằng việc một chiếc máy ép làm điều không ai yêu cầu.
+Bây giờ hãy thêm một thiết bị, khám phá các tag của nó và thử ghi vào một tag. Bạn không ghi được. Mọi tag bắt đầu ở chế độ chỉ đọc và được kích hoạt từng cái một, còn `safety.allowWrites` vẫn tắt cho đến khi bạn quyết định pod này được phép điều khiển máy móc. Ngày đầu tiên của bất kỳ ai với HotLoop không nên kết thúc bằng việc một chiếc máy ép làm điều không ai yêu cầu.
 
 ## Tình trạng hộp và phần gắn của host
 
@@ -108,7 +108,7 @@ Bật timer của Podman một lần cho mỗi hộp và Gateway tự cập nh�
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Container cơ sở dữ liệu không theo `:stable`, và đó là chủ ý, còn một bản cập nhật không khởi động được sẽ bị hoàn lại. [Cập nhật an toàn](/vi/install/auto-update/) nói bản cập nhật làm gì, việc hoàn lại không thể xóa điều gì và cách giữ các bản cập nhật cho đến khi bạn nói. Đây là các unit đã thực sự được chạy: không cần root dưới systemd, kể cả một bản cập nhật có di chuyển dữ liệu, sau đó không khởi động được và bị hoàn lại. Từ đó nó cũng đã chạy trên phần cứng thật (2026-11-17).
+Container cơ sở dữ liệu không theo `:stable`, và đó là, nên nâng cấp cơ sở dữ liệu luôn là một bước do bạn thực hiện, còn một bản cập nhật không khởi động được sẽ bị hoàn lại. [Cập nhật an toàn](/vi/install/auto-update/) nói bản cập nhật làm gì, việc hoàn lại không thể xóa điều gì và cách giữ các bản cập nhật cho đến khi bạn nói. Đây là các unit đã thực sự được chạy: không cần root dưới systemd, kể cả một bản cập nhật có di chuyển dữ liệu, sau đó không khởi động được và bị hoàn lại. Từ đó nó cũng đã chạy trên phần cứng thật (2026-11-17).
 
 ## Sau đó
 

@@ -100,7 +100,7 @@ window, install `update-window.conf` (its header says how).
 Two things a rollback can't undo. Migrations only go forward, so take a backup
 before you turn updates on. A release that changes a table in a way the old one
 can't read says so in its release notes. And the database: its image is pinned
-to an exact tag and carries no update label, on purpose. A new server image that
+to an exact tag and carries no update label, so a database upgrade is always a step you take. A new server image that
 can't start is undone by putting the old image back, and a new database image
 can start, change the data directory, and only then turn out to be a mistake.
 Within PostgreSQL 18 that is an edit to the tag, after the release notes and a

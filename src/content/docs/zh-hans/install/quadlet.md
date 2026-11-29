@@ -34,7 +34,7 @@ description: "用 Podman Quadlet 在 Pi 或小型工业 PC 上把 HotLoop 作为
 
 ### 为什么所有产品使用相同的名称
 
-单元名、卷名和密钥名在 `iot/`、`edge/` 和 `gateway/` 中完全相同，这是有意为之。把设备升到更大的产品，就是把更大产品的 `hotloop.container` 和 `hotloop-db.container` 复制到您的文件之上：
+单元名、卷名和密钥名在 `iot/`、`edge/` 和 `gateway/` 中完全相同，这是。把设备升到更大的产品，就是把更大产品的 `hotloop.container` 和 `hotloop-db.container` 复制到您的文件之上：
 
 ```sh
 sudo cp gateway/hotloop.container gateway/hotloop-db.container \

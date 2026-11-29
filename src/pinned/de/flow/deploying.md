@@ -15,7 +15,7 @@ Keine Docker-Compose-Datei, und es wird auch keine geben. Quadlet übergibt den 
 
 ## Was jede Installation braucht
 
-Welchen Weg Sie auch wählen: Flow startet nicht ohne drei Dinge, und jede dieser Verweigerungen ist Absicht:
+Welchen Weg Sie auch wählen: Flow startet nicht ohne drei Dinge:
 
 - **Ein Administratorkonto.** Ein Benutzername und ein **bcrypt-Hash** seines Passworts, nie das Passwort selbst. `hotloop-flow hash-password -password '...'` erzeugt einen, und das Image kann das für Sie ausführen. Alles, was kein bcrypt-Hash ist, ist ein Startfehler, sodass ein Klartextpasswort nicht versehentlich in einer Konfigurationsdatei landen kann.
 - **Ein Zugangsdaten-Geheimnis.** Es verschlüsselt jedes Broker-Passwort und jeden Datenbank-Login, die Ihre Flows enthalten. **Gehen Sie es verloren, sind diese Zugangsdaten weg**, und es sieht nach einem völlig sauberen Start aus, bis MQTT aufhört, sich zu authentifizieren. Erzeugen Sie es einmal, bewahren Sie es an einem Ort auf, der die Maschine überlebt, und lassen Sie nie etwas es neu erzeugen.
@@ -52,7 +52,7 @@ helm install line3-flows hotloop-flow/hotloop-flow \
 
 ### Eine Instanz, ein Pod
 
-Mehrere Instanzen bedeutet mehrere **Releases**, nicht mehrere Replikas, und das Chart legt `replicaCount: 1` mit Absicht fest. Flow hält Flow-Zustand und offene Verbindungen zu Brokern und SPSen, sodass zwei Pods hinter einem Service beide abonnieren und beide schreiben würden und Ihr Historian stillschweigend alles doppelt bekäme. Brauchen Sie mehr? Installieren Sie ein zweites Release mit eigenen Flows.
+Mehrere Instanzen bedeutet mehrere **Releases**, nicht mehrere Replikas, und das Chart legt `replicaCount: 1`, was eine einzige Quelle der Wahrheit für die Instanz bewahrt fest. Flow hält Flow-Zustand und offene Verbindungen zu Brokern und SPSen, sodass zwei Pods hinter einem Service beide abonnieren und beide schreiben würden und Ihr Historian stillschweigend alles doppelt bekäme. Brauchen Sie mehr? Installieren Sie ein zweites Release mit eigenen Flows.
 
 ### Ressourcen
 

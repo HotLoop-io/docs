@@ -8,7 +8,7 @@ I report programmati, da 4.14.0, eseguono report definiti dall'operatore secondo
 ## Cosa sono e cosa non sono
 
 - **Solo API.** In questa versione non c'è una schermata. I report si definiscono, eseguono, elencano e scaricano tramite `/api/reports`. Un'interfaccia è un lavoro a parte.
-- **Solo CSV e HTML.** Niente PDF. Produrre un buon PDF in Go puro, senza binari esterni (l'immagine di runtime non ne ha, di proposito), significa scegliere una libreria PDF e un motore di impaginazione, ed è una decisione a sé. Il file HTML è autonomo e si stampa bene da qualsiasi browser, il che per ora copre il "mi serve un PDF".
+- **Solo CSV e HTML.** Niente PDF. Produrre un buon PDF in Go puro, senza binari esterni (l'immagine di runtime non ne ha), significa scegliere una libreria PDF e un motore di impaginazione, ed è una decisione a sé. Il file HTML è autonomo e si stampa bene da qualsiasi browser, il che per ora copre il "mi serve un PDF".
 - **Tabelle di aggregati, non impaginazioni libere.** Un report è un elenco di tag, una finestra, una dimensione di intervallo e un insieme di aggregazioni. Non è un editor di pagine.
 - **Una sola istanza del Gateway.** Lo scheduler presume di essere l'unico a eseguire report su questo database. Due repliche lancerebbero ciascuna ogni report. Questo chart esegue una replica, e il volume dei report è `ReadWriteOnce`.
 - **Non è una funzione degli allarmi.** L'e-mail degli allarmi è una funzione a sé, le [notifiche di allarme](/it/iot/notifications/). I report ne condividono le impostazioni del relay SMTP e nient'altro.

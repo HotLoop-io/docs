@@ -85,8 +85,8 @@ Agenten lesen und bauen eine Station mit den Werkzeugen, die jede Entität hat, 
 
 `call_service` auf einer Wetter-Entität wird abgelehnt: Sie nimmt keinen Service an.
 
-## Was es nicht tut
+## Was Sie bekommen
 
-* Es macht keine Vorhersage. Eine Vorhersage gibt es nicht, ohne jemand anderen zu fragen, und HotLoop tut das nicht.
-* Es schreibt die Temperatur einer Station nicht als Logbuchzeilen, wie es kein Sensor tut. Der Verlauf ist der des Tags: Die Trendlinie auf der Kachel gehört zum Temperatur-Tag, und jedes andere Tag liegt im Historian wie jedes andere.
-* Es liest eine Station nicht für Sie. Die Station kommt zuerst als Tags an: Fügen Sie ihr Gerät hinzu (MQTT, Modbus oder OPC UA) und binden Sie dann die Tags.
+* **Die Messwerte Ihrer eigenen Station.** Wetter ist, was Ihre Station misst, ohne Vorhersagedienst dazwischen.
+* **Der Verlauf ist der des Tags.** Die Trendlinie der Kachel ist die des Temperatur-Tags, und jedes andere Tag liegt wie jedes andere im Historian.
+* **Die Station kommt zuerst als Tags.** Fügen Sie ihr Gerät hinzu (MQTT, Modbus oder OPC UA) und binden Sie dann die Tags.

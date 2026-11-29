@@ -5,7 +5,7 @@ sidebar:
   label: "Installasjon"
 ---
 
-HotLoop Edge kom første gang i 4.18.10. Imaget er `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, bygget for amd64, arm64 og arm/v7, og chartet er `hotloop-edge` i samme Helm-repository som resten av produktrekken. Begge lastes ned uten innlogging. Det finnes bevisst ingen Docker- eller Compose-vei, og en bar `podman run` fra et skall som dør med økten er ikke en installasjon.
+HotLoop Edge kom første gang i 4.18.10. Imaget er `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, bygget for amd64, arm64 og arm/v7, og chartet er `hotloop-edge` i samme Helm-repository som resten av produktrekken. Begge lastes ned uten innlogging. Det finnes ingen Docker- eller Compose-vei, og en bar `podman run` fra et skall som dør med økten er ikke en installasjon.
 
 Et cluster bruker Helm. En industri-PC eller en Pi uten cluster bruker Podman Quadlet. Databasen velger du én gang: TimescaleDB (standard), vanlig PostgreSQL eller en SQLite-fil helt uten databasecontainer.
 
@@ -94,7 +94,7 @@ Enheten følger `:stable`, og Podman flytter den når tidsuret er på:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Et nytt image migrerer databasen på vei opp, og hvis det ikke kan starte, setter Podman det forrige tilbake. Databasecontaineren følger bevisst ikke `:stable`. [Trygge oppdateringer](/nb/install/auto-update/) forklarer hva en oppdatering gjør, hva en tilbakerulling ikke kan angre, og hvordan du holder oppdateringer tilbake til du sier fra. Ta en sikkerhetskopi før du slår på oppdateringer.
+Et nytt image migrerer databasen på vei opp, og hvis det ikke kan starte, setter Podman det forrige tilbake. Databasecontaineren følger, slik at en databaseoppgradering alltid er et steg du selv tar ikke `:stable`. [Trygge oppdateringer](/nb/install/auto-update/) forklarer hva en oppdatering gjør, hva en tilbakerulling ikke kan angre, og hvordan du holder oppdateringer tilbake til du sier fra. Ta en sikkerhetskopi før du slår på oppdateringer.
 
 ## Gå opp til et større produkt
 

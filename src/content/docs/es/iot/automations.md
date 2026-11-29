@@ -310,7 +310,7 @@ El script se ejecuta como `script:<id>`, con el origen de esta regla, `automatio
 
 ### apply_recipe
 
-Aplica una [receta](/es/iot/recipes/): un conjunto de consignas que salen juntas, un grado de producto o un cambio de formato. `params` son sus parámetros y `paramExpressions` se evalúan cuando el paso se ejecuta y se combinan sobre ellos; `version` aplica una versión anterior a propósito, y si se omite es la actual.
+Aplica una [receta](/es/iot/recipes/): un conjunto de consignas que salen juntas, un grado de producto o un cambio de formato. `params` son sus parámetros y `paramExpressions` se evalúan cuando el paso se ejecuta y se combinan sobre ellos; `version` aplica una versión anterior y si se omite es la actual.
 
 ```json
 {
@@ -363,7 +363,7 @@ Qué ocurre cuando una regla se dispara mientras una ejecución anterior sigue e
 | `restart` | abandona la ejecución actual y empieza de nuevo |
 | `parallel` | ejecuta ambas |
 
-`queue` está limitada a una ejecución pendiente a propósito. Una regla que no puede seguir el ritmo acumularía de otro modo una cola de órdenes que se disparan todas contra una planta cuyo estado ya cambió.
+`queue` está limitada a una ejecución pendiente. Una regla que no puede seguir el ritmo acumularía de otro modo una cola de órdenes que se disparan todas contra una planta cuyo estado ya cambió.
 
 `minIntervalSec` limita la frecuencia sea cual sea la tasa de disparos, un respaldo contra un tag que vibra y machaca un dispositivo. Una ejecución manual desde la interfaz o MCP se salta el límite de frecuencia (alguien lo quiso así) pero no el modo de ejecución (dos ejecuciones simultáneas son igual de peligrosas las inicie quien las inicie).
 

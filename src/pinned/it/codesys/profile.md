@@ -64,5 +64,5 @@ Il `tag` di una scheda è l'id del dispositivo, una barra e il nome del punto. I
 
 - **Crea il dispositivo** se non ce n'è uno, e aggiunge ogni variabile di `points` che il PLC ha e il dispositivo no.
 - **Non scrive mai nel PLC.** Ogni tag che crea è in sola lettura, e un profilo non ha modo di segnarne uno come scrivibile.
-- **Crea gli allarmi e la schermata** quando mancano, e li sostituisce solo quando `revision` è maggiore di quella che li ha creati. Una modifica fatta da una persona alla schermata in HotLoop sopravvive quindi finché non esce di proposito un profilo più recente.
+- **Crea gli allarmi e la schermata** quando mancano, e li sostituisce solo quando `revision` è maggiore di quella che li ha creati. Una modifica fatta da una persona alla schermata in HotLoop sopravvive quindi finché non esce un profilo più recente.
 - **Continua a controllare.** Ogni cinque minuti, e prima dopo un passaggio che non ha potuto terminare, perché il runtime o HotLoop non rispondevano ancora.

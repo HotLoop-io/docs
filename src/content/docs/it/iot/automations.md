@@ -310,7 +310,7 @@ Lo script gira come `script:<id>`, con l'origine di questa regola, `automation`,
 
 ### apply_recipe
 
-Applica una [ricetta](/it/iot/recipes/): un insieme di setpoint che partono insieme, un grado di prodotto o un cambio formato. `params` sono i suoi parametri e `paramExpressions` vengono valutate quando il passo gira e fuse sopra; `version` applica volutamente una versione più vecchia, e se omessa è quella corrente.
+Applica una [ricetta](/it/iot/recipes/): un insieme di setpoint che partono insieme, un grado di prodotto o un cambio formato. `params` sono i suoi parametri e `paramExpressions` vengono valutate quando il passo gira e fuse sopra; `version` applica una versione più vecchia, e se omessa è quella corrente.
 
 ```json
 {
@@ -363,7 +363,7 @@ Cosa succede quando una regola viene attivata mentre un'esecuzione precedente è
 | `restart` | abbandona l'esecuzione corrente e riparte |
 | `parallel` | esegue entrambe |
 
-`queue` è limitata a un'esecuzione in sospeso di proposito. Una regola che non riesce a stare al passo accumulerebbe altrimenti un arretrato di comandi che partono tutti contro un impianto il cui stato è nel frattempo cambiato.
+`queue` è limitata a un'esecuzione in sospeso. Una regola che non riesce a stare al passo accumulerebbe altrimenti un arretrato di comandi che partono tutti contro un impianto il cui stato è nel frattempo cambiato.
 
 `minIntervalSec` limita la frequenza a prescindere dal ritmo dei trigger, una protezione contro un tag che vibra e martella un dispositivo fino a distruggerlo. Un'esecuzione manuale dalla UI o da MCP aggira il limite di frequenza (qualcuno lo voleva) ma non il modo di esecuzione (due esecuzioni concorrenti sono ugualmente pericolose chiunque le abbia avviate).
 

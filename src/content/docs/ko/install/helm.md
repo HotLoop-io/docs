@@ -158,7 +158,7 @@ networkPolicy:
 
 오늘 HotLoop이 이것으로 하는 일은 아직 없습니다. HotLoop에는 Bluetooth, Z-Wave, USB 시리얼용 자체 코드가 없습니다(Zigbee는 MQTT 위의 Zigbee2MQTT 브리지를 통해 들어옵니다. [내장 MQTT 브로커](/ko/iot/broker/) 참조). 기능이나 무선 장치를 읽는 사이드카가 필요로 할 접근을, 요청받기 전에 미리 갖춰 둔 것입니다.
 
-그 대가는 의도적이고 결정된 것입니다. 파드는 노드에서 root이고(특권, 노드의 `/dev` 포함), 차트의 NetworkPolicy 기본값은 그것이 다루는 범위에 대해 켜진 채로 유지됩니다. 파드는 파드 네트워크에 남습니다. `--set hardware.privileged=false --set hardware.usbDevices.enabled=false --set hardware.bluetooth.enabled=false`로 어느 부분이든 끌 수 있으며, 셋 다 끄면 결과는 한 줄 한 줄 4.19.6이 렌더링한 파드(root 아님, 모든 capability 제거, 읽기 전용 루트, 파드 네트워크)와 같습니다. 노드의 네트워크가 필요한 경우에는 `hardware.bluetooth.hostNetwork=true`(또는 `hostNetwork=true`)를 설정하세요. 그러면 페이지가 노드의 모든 주소에서 `service.targetPort`로 응답하고, 노드당 포트당 HotLoop 하나만 가능하며, NetworkPolicy는 파드에 적용되지 않고, `nodeSelector`가 무선 장치를 봐야 하는 노드에 파드를 고정합니다.
+그 대가는 이렇습니다. 파드는 노드에서 root이고(특권, 노드의 `/dev` 포함), 차트의 NetworkPolicy 기본값은 그것이 다루는 범위에 대해 켜진 채로 유지됩니다. 파드는 파드 네트워크에 남습니다. `--set hardware.privileged=false --set hardware.usbDevices.enabled=false --set hardware.bluetooth.enabled=false`로 어느 부분이든 끌 수 있으며, 셋 다 끄면 결과는 한 줄 한 줄 4.19.6이 렌더링한 파드(root 아님, 모든 capability 제거, 읽기 전용 루트, 파드 네트워크)와 같습니다. 노드의 네트워크가 필요한 경우에는 `hardware.bluetooth.hostNetwork=true`(또는 `hostNetwork=true`)를 설정하세요. 그러면 페이지가 노드의 모든 주소에서 `service.targetPort`로 응답하고, 노드당 포트당 HotLoop 하나만 가능하며, NetworkPolicy는 파드에 적용되지 않고, `nodeSelector`가 무선 장치를 봐야 하는 노드에 파드를 고정합니다.
 
 ### 엣지 배포
 

@@ -125,7 +125,7 @@ Name, Beschreibung, Anlagenknoten und Recht eines Rezepts gehören dem Rezept un
 
 - Nur den Namen oder nur die Notiz zu ändern, erzeugt keine Version.
 - Ein Speichern auf eine Version, die jemand anderes inzwischen ersetzt hat, wird abgelehnt, `409`, statt seine Änderung stillschweigend wegzuwerfen. Der Editor sendet die Version, die er bearbeitet hat.
-- Eine ältere Version kann absichtlich angewendet werden: Wählen Sie sie in der Anwenden-Schublade, oder `"version": 2`. Die Anwendung gibt an, dass es Version 2 war.
+- Eine ältere Version kann angewendet werden: Wählen Sie sie in der Anwenden-Schublade, oder `"version": 2`. Die Anwendung gibt an, dass es Version 2 war.
 - Die Schublade Versionen zeigt jede Version mit dem, der sie gespeichert hat, seiner Notiz und dem, was sich gegenüber der vorherigen geändert hat, Ziel für Ziel.
 
 Das Löschen eines Rezepts löscht seine Versionen. Seine Anwendungen bleiben erhalten: Sie sind das, was ans Werk gesendet wurde, und dieser Verlauf überlebt das Rezept.

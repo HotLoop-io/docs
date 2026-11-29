@@ -45,7 +45,7 @@ Begge måtene leser det samme dokumentet: enhetene som skal avspørres og taggen
 
 Dette er de samme enhets- og tag-formene Gateways API tar imot, sjekket med de samme reglene: en enhet trenger en protokoll HotLoop kjenner, og en tag trenger en enhet som finnes. I tillegg avviser releet en enhets-id deklarert to ganger og en tag som peker til en enhet som aldri ble deklarert, de to feilene en håndredigert fil gjør som en database ville ha fanget for deg.
 
-Den lokale filen leses ved oppstart, og på nytt når en push fjernes. Endre den, start releet på nytt. Den overvåkes ikke, med vilje. En enhetsfil pushet fra en Gateway er den som gjelder live, og den vinner over denne så lenge den finnes.
+Den lokale filen leses ved oppstart, og på nytt når en push fjernes. Endre den, start releet på nytt. Den overvåkes ikke. En enhetsfil pushet fra en Gateway er den som gjelder live, og den vinner over denne så lenge den finnes.
 
 Filen kan også inneholde en `discovery`-liste med MQTT-brokere releet lytter til for enheter som melder seg selv, bare lesing. [Referansen](/nb/edge-relay/reference/) har formatet.
 
@@ -96,7 +96,7 @@ helm upgrade press-line-3 hotloop/hotloop-edge-relay --version 4.24.4 \
 
 `--reset-then-reuse-values`, ikke `--reuse-values`. Den vanlige spiller av verdiene releasen allerede har og hopper over alle standardverdier et nyere chart la til. Kjør den på et relé installert i 4.16.0, så mister det `pushedDevicesFile`, slik at en push igjen dør på den skrivebeskyttede monteringen, og ingenting feiler for å varsle deg.
 
-Installasjonsnotatene advarer da om at ingen enheter er konfigurert. De teller chartets `devices`-liste, som du lot stå tom med vilje. Sjekk `/status` i stedet:
+Installasjonsnotatene advarer da om at ingen enheter er konfigurert. De teller chartets `devices`-liste, som du lot stå tom. Sjekk `/status` i stedet:
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -170,7 +170,7 @@ Secret=edge-relay-broker-password,type=env,target=HOTLOOP_EDGE_PUBLISH_PASSWORD
 Volume=/etc/edge-relay/devices.json:/etc/edge-relay/devices.json:ro,Z
 Volume=edge-relay-data.volume:/data
 
-# Only reachable from this host. /status has no auth, on purpose.
+# Only reachable from this host, so /status needs no auth.
 PublishPort=127.0.0.1:8081:8081
 
 User=65532:65532
@@ -241,7 +241,7 @@ extraEnv:
     value: tcp://gateway.plant.local:1883
 ```
 
-Registrer så hvert relé med gruppe og node. Registreringen er med vilje: et relé som bare dukker opp på brokeren, er ikke et flåtemedlem før noen sier det. Send med `POST` dette til `/api/fleet` som en bruker med `fleet.write`:
+Registrer så hvert relé med gruppe og node. Et relé som bare dukker opp på brokeren, er ikke et flåtemedlem før noen sier det. Send med `POST` dette til `/api/fleet` som en bruker med `fleet.write`:
 
 ```json
 {

@@ -5,7 +5,7 @@ sidebar:
   label: "Installazione"
 ---
 
-HotLoop IoT è uscito per la prima volta nella 4.18.10. L'immagine è `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, compilata per amd64, arm64 e arm/v7, e il chart è `hotloop-iot` nello stesso repository Helm del resto della gamma. Entrambi si scaricano senza accesso. Non c'è un percorso con Docker o Compose, di proposito, e un semplice `podman run` lanciato da una shell che muore con la sessione non è un'installazione.
+HotLoop IoT è uscito per la prima volta nella 4.18.10. L'immagine è `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, compilata per amd64, arm64 e arm/v7, e il chart è `hotloop-iot` nello stesso repository Helm del resto della gamma. Entrambi si scaricano senza accesso. Non c'è un percorso con Docker o Compose, e un semplice `podman run` lanciato da una shell che muore con la sessione non è un'installazione.
 
 Due strade. Un cluster usa Helm. Un Pi, un NUC o un piccolo PC industriale senza cluster usa Podman Quadlet. In entrambi i casi il database si sceglie una volta sola: PostgreSQL 17 (predefinito) o un file SQLite senza alcun contenitore di database.
 
@@ -102,7 +102,7 @@ L'unità segue `:stable`, e Podman la aggiorna quando il timer è attivo:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Una nuova immagine migra il database all'avvio, e se non riesce a partire, Podman rimette quella precedente. Il contenitore del database non segue `:stable`, di proposito. [Aggiornamenti sicuri](/it/install/auto-update/) spiega che cosa fa un aggiornamento, che cosa un ritorno indietro non può annullare e come sospendere gli aggiornamenti finché non lo dite voi. Fate un backup prima di attivare gli aggiornamenti.
+Una nuova immagine migra il database all'avvio, e se non riesce a partire, Podman rimette quella precedente. Il contenitore del database non segue `:stable`, così un aggiornamento del database è sempre un passo che fate voi. [Aggiornamenti sicuri](/it/install/auto-update/) spiega che cosa fa un aggiornamento, che cosa un ritorno indietro non può annullare e come sospendere gli aggiornamenti finché non lo dite voi. Fate un backup prima di attivare gli aggiornamenti.
 
 ## Passare a un prodotto superiore
 

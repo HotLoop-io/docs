@@ -102,12 +102,12 @@ Et feil passord eller en feil PIN telles mot **kontoen** det ble prøvd på. Ti 
 - **Hvilket panel som er hvilket.** Klientadressen: første hopp i `X-Forwarded-For` når en proxy har satt en, ellers tilkoblingens egen, som også er det øktlisten registrerer. Noe bedre er ikke kjent før innlogging: det finnes ingen økt ennå, og en cookie utdelt av serveren er en klienten kan kaste for å starte ventingen på nytt. Så bak en proxy som setter `X-Forwarded-For` venter hvert panel for seg. Bak en som ikke gjør det, deler alle panelene proxyens adresse og bremser hverandre, med høyst taket. Og en klient som når porten direkte kan sende sin egen `X-Forwarded-For` og unngå ventingen. Derfor er dette en bremsing og låsen på kontoen kontrollen: for gjetting som betyr noe, bruk formen med brukernavn, eller lange tilfeldige kortverdier.
 - **Det sier at kontoen finnes.** `429` gjelder en konto som finnes, så den forteller den som prøver navn hvilke som finnes. Det er det en lås er.
 
-### Hva det ikke gjør
+### Hva panelet gjør
 
-- **En kode alene kan ikke låses ute.** Se [Låsingen](#låsing-etter-feil-passord-og-pin), som sier hvorfor.
-- **Ingen advarsel før utlogging.** Panelet går tilbake til PIN-feltet når tiden er ute.
-- **Et panel som står innlogget med passord** (slik et panel måtte kjøres før dette) fungerer fortsatt som før og skriver fortsatt som den kontoen. Ikke gi et delt panel en fast operatørinnlogging; gi folkene ved det PIN-koder.
-- **Ingen leserdriver, ingen SSO, ingen tillatelser per panel.**
+- **Utestengingen følger kontoen.** Et passord, eller en PIN med brukernavnet sitt, stenges ute slik [Utestengingen](#låsing-etter-feil-passord-og-pin) beskriver.
+- **Det logger ut når tiden er ute.** Panelet går tilbake til PIN-feltet.
+- **Et panel som er logget inn med passord** (slik et panel måtte kjøres før) fungerer som før og skriver fortsatt som den kontoen. For et delt panel gir du personene ved det PIN-koder og ingen fast operatørinnlogging.
+- **En leser som oppfører seg som et tastatur er adgangskortleseren.** Tillatelsene er den innloggede personens egne.
 
 ## Administrere brukere
 
@@ -168,7 +168,7 @@ En sti til en nøkkelfil (`keyFile`) er ikke nøkkelmateriale og vises. Det er h
 
 Listene ovenfor kontrolleres i koden. En test leser hver drivers alternativstruktur og feiler når et alternativ verken står på listen over legitimasjon eller på listen over alternativer som er kjent for ikke å være det (`plainConfigKeys`), når et kart med frie oppføringer eller et fritekstfelt ikke står på legitimasjonslisten, og når en av listene nevner noe ingen driver leser. Så et nytt alternativ kan ikke slippes uten at noen bestemmer hvilket det er.
 
-Som et sikkerhetsnett under listene skjules enhver nøkkel på enhver dybde i en enhets konfigurasjon ut fra navnet, i alle protokoller, når den inneholder `password`, `passwd`, `passphrase`, `pwd`, `secret`, `token`, `apikey`, `authorization`, `credential`, `private`, `bearer`, `cookie`, `basicauth`, `signature`, `jwt`, `oauth`, `sessionid` eller `connectionstring`, eller ender på `key`, eller har som helt ord ett av `pass`, `pw`, `pwd`, `passwd`, `auth`, `cred`, `creds`, `sig`, `signature`, `sas`, `jwt`, `otp`, `pin` eller `psk`. Ord deles ved skilletegn og ved overganger fra liten til stor bokstav, så `db_pass`, `smtp_pw`, `apiAuth` og `sasToken` teller, og `bypass`, `compass`, `passive`, `authority` og `pinned` gjør det ikke. Store og små bokstaver og skilletegn ignoreres, og det samme gjelder skrivemåter som `encoding/json` fortsatt ville lest som samme nøkkel (en lang s for s, Kelvin-tegnet for k). Regelen for korte ord er bevisst grov: en nøkkel ingen har gjennomgått, som `authMode`, er skjult til den legges til i `plainConfigKeys`.
+Som et sikkerhetsnett under listene skjules enhver nøkkel på enhver dybde i en enhets konfigurasjon ut fra navnet, i alle protokoller, når den inneholder `password`, `passwd`, `passphrase`, `pwd`, `secret`, `token`, `apikey`, `authorization`, `credential`, `private`, `bearer`, `cookie`, `basicauth`, `signature`, `jwt`, `oauth`, `sessionid` eller `connectionstring`, eller ender på `key`, eller har som helt ord ett av `pass`, `pw`, `pwd`, `passwd`, `auth`, `cred`, `creds`, `sig`, `signature`, `sas`, `jwt`, `otp`, `pin` eller `psk`. Ord deles ved skilletegn og ved overganger fra liten til stor bokstav, så `db_pass`, `smtp_pw`, `apiAuth` og `sasToken` teller, og `bypass`, `compass`, `passive`, `authority` og `pinned` gjør det ikke. Store og små bokstaver og skilletegn ignoreres, og det samme gjelder skrivemåter som `encoding/json` fortsatt ville lest som samme nøkkel (en lang s for s, Kelvin-tegnet for k). Regelen for korte ord er grov: en nøkkel ingen har gjennomgått, som `authMode`, er skjult til den legges til i `plainConfigKeys`.
 
 En verdi som skjules ut fra navnet, og alt under en slik nøkkel, erstattes uansett type (et tall skjules like godt som en streng), unntatt en boolsk verdi, som ikke kan være legitimasjon. En streng som bærer legitimasjon i teksten sin skjules helt uansett hvor den står: en kommandolinje med `--password hunter2`, et `password=...`-par eller en tilkoblingsstreng, `Authorization: Bearer ...`. En enhet uten satt legitimasjon viser ingen, så «ikke noe passord» og «et passord jeg ikke kan se» kan skilles. En konfigurasjon som ikke kan leses som JSON vises som `{}` i stedet for som den er.
 
@@ -233,7 +233,7 @@ Sett `HOTLOOP_AUTH_INSECURE=true` (eller chartets `auth.insecure: true`) for å 
 
 Dette er et reelt og forsvarlig valg for en installasjon der EmberNet-dashbordets egen NetworkPolicy er den faktiske perimeteren og ingenting annet kan nå poden. Det er ikke lenger standard fordi det er lett å tro at den betingelsen stemmer og vanskelig å bekrefte innenfra selve poden: hele poenget med 4.4.0 er at en feil i en NetworkPolicy, eller en installasjon som viser seg ikke å være bak dashbordet likevel, ikke også skal bety at `actor(r)` returnerer noe en angriper har valgt.
 
-`config.Validate` nekter å starte når autentisering verken er slått på eller bekreftet på denne måten, nettopp for at «ingen autentisering» alltid skal være en beslutning noen har tatt med vilje, skrevet ned i installasjonens egen konfigurasjon, og ikke en standard ingen valgte.
+`config.Validate` nekter å starte når autentisering verken er slått på eller bekreftet på denne måten, nettopp for at «ingen autentisering» alltid skal være en beslutning noen har tatt skrevet ned i installasjonens egen konfigurasjon, og ikke en standard ingen valgte.
 
 ## Innlogging fra EmberNet-dashbordet
 

@@ -43,7 +43,7 @@ Las dos formas leen el mismo documento: los dispositivos que se consultan y los 
 
 Son las mismas formas de dispositivo y tag que acepta la API del Gateway, comprobadas con las mismas reglas: un dispositivo necesita un protocolo que HotLoop conozca, y un tag necesita un dispositivo que exista. Además, el relay rechaza un id de dispositivo declarado dos veces y un tag que apunta a un dispositivo que nunca se declaró, los dos errores que comete un archivo editado a mano y que una base de datos habría detectado por usted.
 
-El archivo local se lee al arrancar y de nuevo cuando se borra un envío. Cámbielo y reinicie el relay. No se vigila, a propósito. Un archivo de dispositivos enviado desde un Gateway es el que se aplica en vivo, y prevalece sobre este mientras exista.
+El archivo local se lee al arrancar y de nuevo cuando se borra un envío. Cámbielo y reinicie el relay. No se vigila. Un archivo de dispositivos enviado desde un Gateway es el que se aplica en vivo, y prevalece sobre este mientras exista.
 
 El archivo también puede llevar una lista `discovery` de brokers MQTT a los que el relay escucha para descubrir dispositivos que se anuncian, solo en lectura. [La referencia](/es/edge-relay/reference/) tiene el formato.
 
@@ -94,7 +94,7 @@ helm upgrade press-line-3 hotloop/hotloop-edge-relay --version {{hotloop}} \
 
 `--reset-then-reuse-values`, no `--reuse-values`. El simple reaplica los valores que la release ya tiene y se salta cualquier valor por defecto que un chart más nuevo haya añadido. Ejecútelo en un relay instalado en 4.16.0 y descarta `pushedDevicesFile`, de modo que un envío vuelve a fallar en el montaje de solo lectura, y nada falla para avisarle.
 
-Las notas de instalación avisarán entonces de que no hay dispositivos configurados. Están contando la lista `devices` del chart, que usted dejó vacía a propósito. Compruebe `/status` en su lugar:
+Las notas de instalación avisarán entonces de que no hay dispositivos configurados. Están contando la lista `devices` del chart, que usted dejó vacía. Compruebe `/status` en su lugar:
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -168,7 +168,7 @@ Secret=edge-relay-broker-password,type=env,target=HOTLOOP_EDGE_PUBLISH_PASSWORD
 Volume=/etc/edge-relay/devices.json:/etc/edge-relay/devices.json:ro,Z
 Volume=edge-relay-data.volume:/data
 
-# Only reachable from this host. /status has no auth, on purpose.
+# Only reachable from this host, so /status needs no auth.
 PublishPort=127.0.0.1:8081:8081
 
 User=65532:65532
@@ -239,7 +239,7 @@ extraEnv:
     value: tcp://gateway.plant.local:1883
 ```
 
-Después registre cada relay por su grupo y nodo. Registrar es a propósito: un relay que simplemente aparece en el broker no es miembro de la flota hasta que alguien lo dice. Envíe con `POST` esto a `/api/fleet` como usuario con `fleet.write`:
+Después registre cada relay por su grupo y nodo. Un relay que simplemente aparece en el broker no es miembro de la flota hasta que alguien lo dice. Envíe con `POST` esto a `/api/fleet` como usuario con `fleet.write`:
 
 ```json
 {

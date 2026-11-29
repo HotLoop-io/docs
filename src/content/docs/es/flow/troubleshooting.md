@@ -1,9 +1,9 @@
 ---
 title: "Cuando Flow se niega a arrancar"
-description: "Los errores de arranque que Flow da a propósito, qué significa cada uno y la solución de una línea."
+description: "Los errores de arranque que Flow da qué significa cada uno y la solución de una línea."
 ---
 
-Más allá de los errores de configuración simples (un error tipográfico en el YAML, un puerto fuera de rango), se niega a arrancar por cinco motivos, todos a propósito. Cada uno imprime la solución en lugar de una traza de pila, porque quien lo lee está mirando un CrashLoopBackOff y no necesita mis rutas de Go.
+Más allá de los errores de configuración simples (un error tipográfico en el YAML, un puerto fuera de rango), se niega a arrancar por cinco motivos. Cada uno imprime la solución en lugar de una traza de pila, porque quien lo lee está mirando un CrashLoopBackOff y no necesita mis rutas de Go.
 
 | Rechazo | Solución |
 |---|---|
