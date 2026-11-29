@@ -34,10 +34,10 @@ HotLoop IoT, Edge, Gateway, and the Edge Relay come out of one tag, in lockstep,
 
 ## Install from the EmberNet App Store
 
-On EmberNet, the install is the App Store. It runs the same Helm chart for you, on the node you pick, so there is no chart to add, no values file, and no command line. We timed it on a real node: 1 minute 10 seconds from opening the App Store to live readings on the board.
+On EmberNet, the install is the App Store. It runs the same Helm chart for you, on the node you pick, so there is no chart to add, no values file, and no command line. We timed it on a real node: 1 minute 25 seconds from opening the App Store to live readings on the board.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNet App Store, start to live data in 1 minute 10 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNet App Store, start to live data in 1 minute 25 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Your browser cannot play this video. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Download it</a>.
@@ -65,13 +65,13 @@ Your browser cannot play this video. <a href="/embernet-install/install-hotloop-
 
 5. Press **Launch**. EmberCORE signs you in, and HotLoop opens with the box's own health already reading, so the first thing you see is live data.
 
-   ![HotLoop Gateway open inside EmberCORE and signed in, showing one device with 4 of 4 tags reporting and no alarms](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![HotLoop Gateway open inside EmberCORE and signed in, showing one device with 4 of 4 tags reporting and no alarms, with Glass in the menu](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. Pin the tags you care about, and they become live gauges on the board.
 
    ![The Pin a tag to the board dialog listing the node's CPU, memory, and disk tags](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![The HotLoop board with live gauges for CPU, memory, and disk utilization on the node](/embernet-install/hotloop-install-08-board-live.webp)
+   ![The HotLoop board with live gauges for CPU, memory, and disk utilization on the node, with Glass in the menu](/embernet-install/hotloop-install-08-board-live.webp)
 
 The EmberNet docs walk the same install with a page for each app: [HotLoop Gateway on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
 

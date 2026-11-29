@@ -34,10 +34,10 @@ HotLoop IoT, Edge, Gateway et Edge Relay sortent d'un même tag, en bloc, donc i
 
 ## Installer depuis l'App Store EmberNet
 
-Sur EmberNet, l'installation, c'est l'App Store. Il exécute pour vous le même chart Helm, sur le nœud que vous choisissez : pas de chart à ajouter, pas de fichier de valeurs, pas de ligne de commande. Nous l'avons chronométré sur un vrai nœud : 1 minute 10 secondes entre l'ouverture de l'App Store et les mesures en direct sur le tableau.
+Sur EmberNet, l'installation, c'est l'App Store. Il exécute pour vous le même chart Helm, sur le nœud que vous choisissez : pas de chart à ajouter, pas de fichier de valeurs, pas de ligne de commande. Nous l'avons chronométré sur un vrai nœud : 1 minute 25 secondes entre l'ouverture de l'App Store et les mesures en direct sur le tableau.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installation de HotLoop Gateway depuis l'App Store EmberNet, du départ aux données en direct en 1 minute 10 secondes" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installation de HotLoop Gateway depuis l'App Store EmberNet, du départ aux données en direct en 1 minute 25 secondes" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Votre navigateur ne peut pas lire cette vidéo. <a href="/embernet-install/install-hotloop-on-embernet.mp4">La télécharger</a>.
@@ -65,13 +65,13 @@ Votre navigateur ne peut pas lire cette vidéo. <a href="/embernet-install/insta
 
 5. Appuyez sur **Lancer**. EmberCORE vous connecte, et HotLoop s'ouvre avec l'état de la machine déjà en lecture : la première chose que vous voyez, ce sont des données en direct.
 
-   ![HotLoop Gateway ouvert dans EmberCORE et connecté, avec un appareil, 4 tags sur 4 qui remontent et aucune alarme](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![HotLoop Gateway ouvert dans EmberCORE et connecté, avec un appareil, 4 tags sur 4 qui remontent et aucune alarme, avec Glass dans le menu](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. Épinglez les tags qui comptent pour vous, et ils deviennent des jauges en direct sur le tableau.
 
    ![La boîte de dialogue pour épingler des tags, avec les tags de processeur, de mémoire et de disque du nœud](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![Le tableau HotLoop avec des jauges en direct pour le processeur, la mémoire et le disque du nœud](/embernet-install/hotloop-install-08-board-live.webp)
+   ![Le tableau HotLoop avec des jauges en direct pour le processeur, la mémoire et le disque du nœud, avec Glass dans le menu](/embernet-install/hotloop-install-08-board-live.webp)
 
 La documentation EmberNet déroule la même installation page par page : [HotLoop Gateway sur EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
 

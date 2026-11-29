@@ -32,10 +32,10 @@ sidebar:
 
 ## التثبيت من EmberNet App Store
 
-على EmberNet، التثبيت هو App Store. يشغّل لك مخطط Helm نفسه على العقدة التي تختارها، فلا مخطط تضيفه ولا ملف قيم ولا سطر أوامر. قسنا الزمن على عقدة حقيقية: دقيقة و10 ثوانٍ من فتح App Store إلى ظهور القراءات الحية على اللوحة.
+على EmberNet، التثبيت هو App Store. يشغّل لك مخطط Helm نفسه على العقدة التي تختارها، فلا مخطط تضيفه ولا ملف قيم ولا سطر أوامر. قسنا الزمن على عقدة حقيقية: دقيقة و25 ثانية من فتح App Store إلى ظهور القراءات الحية على اللوحة.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="تثبيت HotLoop Gateway من EmberNet App Store، من البداية إلى البيانات الحية في دقيقة و10 ثوانٍ" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="تثبيت HotLoop Gateway من EmberNet App Store، من البداية إلى البيانات الحية في دقيقة و25 ثانية" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 لا يستطيع متصفحك تشغيل هذا الفيديو. <a href="/embernet-install/install-hotloop-on-embernet.mp4">نزّله</a>.
@@ -63,13 +63,13 @@ sidebar:
 
 5. اضغط **تشغيل**. يسجّل EmberCORE دخولك، ويُفتح HotLoop وحالة الجهاز نفسها تُقرأ بالفعل، فأول ما تراه بيانات حية.
 
-   ![HotLoop Gateway مفتوح داخل EmberCORE وقد سُجّل الدخول، مع جهاز واحد و4 من 4 وسوم تُبلغ ولا إنذارات](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![HotLoop Gateway مفتوح داخل EmberCORE وقد سُجّل الدخول، مع جهاز واحد و4 من 4 وسوم تُبلغ ولا إنذارات، مع Glass في القائمة](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. ثبّت الوسوم التي تهمك فتصبح مؤشرات حية على اللوحة.
 
    ![مربع حوار تثبيت الوسوم على اللوحة، وفيه وسوم المعالج والذاكرة والقرص للعقدة](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![لوحة HotLoop بمؤشرات حية لاستخدام المعالج والذاكرة والقرص على العقدة](/embernet-install/hotloop-install-08-board-live.webp)
+   ![لوحة HotLoop بمؤشرات حية لاستخدام المعالج والذاكرة والقرص على العقدة، مع Glass في القائمة](/embernet-install/hotloop-install-08-board-live.webp)
 
 توثيق EmberNet يشرح التثبيت نفسه صفحة بصفحة: [HotLoop Gateway على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
 

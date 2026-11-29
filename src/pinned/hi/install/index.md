@@ -32,10 +32,10 @@ HotLoop IoT, Edge, Gateway और Edge Relay एक ही टैग से, ए
 
 ## EmberNet App Store से इंस्टॉल करें
 
-EmberNet पर इंस्टॉल का मतलब है App Store। यह आपके चुने हुए नोड पर वही Helm चार्ट आपके लिए चला देता है, इसलिए न कोई चार्ट जोड़ना है, न values फ़ाइल चाहिए, न कमांड लाइन। हमने एक असली नोड पर समय नापा: App Store खोलने से लेकर बोर्ड पर लाइव रीडिंग आने तक 1 मिनट 10 सेकंड।
+EmberNet पर इंस्टॉल का मतलब है App Store। यह आपके चुने हुए नोड पर वही Helm चार्ट आपके लिए चला देता है, इसलिए न कोई चार्ट जोड़ना है, न values फ़ाइल चाहिए, न कमांड लाइन। हमने एक असली नोड पर समय नापा: App Store खोलने से लेकर बोर्ड पर लाइव रीडिंग आने तक 1 मिनट 25 सेकंड।
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store से HotLoop Gateway इंस्टॉल करना, शुरू से लाइव डेटा तक 1 मिनट 10 सेकंड में" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store से HotLoop Gateway इंस्टॉल करना, शुरू से लाइव डेटा तक 1 मिनट 25 सेकंड में" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 आपका ब्राउज़र यह वीडियो नहीं चला सकता। <a href="/embernet-install/install-hotloop-on-embernet.mp4">डाउनलोड करें</a>.
@@ -63,13 +63,13 @@ EmberNet पर इंस्टॉल का मतलब है App Store। �
 
 5. **लॉन्च करें** दबाएँ। EmberCORE आपको साइन इन कर देता है, और HotLoop इस तरह खुलता है कि बॉक्स की अपनी स्थिति पहले से पढ़ी जा रही होती है, यानी सबसे पहले आपको लाइव डेटा दिखता है।
 
-   ![EmberCORE के भीतर साइन इन के साथ खुला HotLoop Gateway, जिसमें एक डिवाइस, 4 में से 4 टैग रिपोर्ट करते हुए और कोई अलार्म नहीं](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![EmberCORE के भीतर साइन इन के साथ खुला HotLoop Gateway, जिसमें एक डिवाइस, 4 में से 4 टैग रिपोर्ट करते हुए और कोई अलार्म नहीं, मेनू में Glass के साथ](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. जो टैग आपके काम के हैं उन्हें पिन करें, और वे बोर्ड पर लाइव गेज बन जाते हैं।
 
    ![बोर्ड पर टैग पिन करने का डायलॉग, जिसमें नोड के CPU, मेमोरी और डिस्क के टैग हैं](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![नोड के CPU, मेमोरी और डिस्क उपयोग के लाइव गेज वाला HotLoop बोर्ड](/embernet-install/hotloop-install-08-board-live.webp)
+   ![नोड के CPU, मेमोरी और डिस्क उपयोग के लाइव गेज वाला HotLoop बोर्ड, मेनू में Glass के साथ](/embernet-install/hotloop-install-08-board-live.webp)
 
 EmberNet के दस्तावेज़ भी यही इंस्टॉल पेज दर पेज समझाते हैं: [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)।
 

@@ -32,10 +32,10 @@ HotLoop IoT、Edge、Gateway 和 Edge Relay 出自同一个标签，同步发布
 
 ## 从 EmberNet App Store 安装
 
-在 EmberNet 上，安装就是 App Store。它会替你在所选节点上运行同一个 Helm 图表，所以不用添加图表，不用值文件，也不用命令行。我们在一台真实节点上计了时：从打开 App Store 到看板上出现实时读数，用了 1 分 10 秒。
+在 EmberNet 上，安装就是 App Store。它会替你在所选节点上运行同一个 Helm 图表，所以不用添加图表，不用值文件，也不用命令行。我们在一台真实节点上计了时：从打开 App Store 到看板上出现实时读数，用了 1 分 25 秒。
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="从 EmberNet App Store 安装 HotLoop Gateway，从开始到实时数据用时 1 分 10 秒" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="从 EmberNet App Store 安装 HotLoop Gateway，从开始到实时数据用时 1 分 25 秒" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 您的浏览器无法播放此视频。 <a href="/embernet-install/install-hotloop-on-embernet.mp4">下载视频</a>.
@@ -63,13 +63,13 @@ HotLoop IoT、Edge、Gateway 和 Edge Relay 出自同一个标签，同步发布
 
 5. 点 **启动**。EmberCORE 会为你登录，HotLoop 打开时这台设备自身的状态已经在读取，所以你最先看到的就是实时数据。
 
-   ![在 EmberCORE 中已登录并打开的 HotLoop Gateway，显示 1 台设备、4 个标签中 4 个正在上报、没有告警](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![在 EmberCORE 中已登录并打开的 HotLoop Gateway，显示 1 台设备、4 个标签中 4 个正在上报、没有告警，菜单中有 Glass](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. 把你关心的标签固定下来，它们就成了看板上的实时仪表。
 
    ![把标签固定到看板的对话框，列出节点的 CPU、内存和磁盘标签](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![HotLoop 看板，用实时仪表显示节点的 CPU、内存和磁盘使用率](/embernet-install/hotloop-install-08-board-live.webp)
+   ![HotLoop 看板，用实时仪表显示节点的 CPU、内存和磁盘使用率，菜单中有 Glass](/embernet-install/hotloop-install-08-board-live.webp)
 
 EmberNet 文档也逐页讲解同样的安装过程：[EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)。
 

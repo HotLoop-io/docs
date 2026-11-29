@@ -34,10 +34,10 @@ HotLoop IoT、Edge、Gateway、Edge Relay は 1 つのタグから同時に出�
 
 ## EmberNet App Store からインストールする
 
-EmberNet では、インストールは App Store です。選んだノードに、同じ Helm チャートを代わりに入れるので、チャートの追加も、値ファイルも、コマンドラインも要りません。実機のノードで計ったところ、App Store を開いてからボードにライブの値が出るまで1分10秒でした。
+EmberNet では、インストールは App Store です。選んだノードに、同じ Helm チャートを代わりに入れるので、チャートの追加も、値ファイルも、コマンドラインも要りません。実機のノードで計ったところ、App Store を開いてからボードにライブの値が出るまで1分25秒でした。
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store から HotLoop Gateway をインストールする様子。開始からライブデータまで1分10秒" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store から HotLoop Gateway をインストールする様子。開始からライブデータまで1分25秒" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 お使いのブラウザではこの動画を再生できません。 <a href="/embernet-install/install-hotloop-on-embernet.mp4">ダウンロード</a>.
@@ -65,13 +65,13 @@ EmberNet では、インストールは App Store です。選んだノードに
 
 5. **起動** を押します。EmberCORE がサインインさせ、ボックス自身の状態がすでに読み取られた状態で HotLoop が開くので、最初に見えるのはライブデータです。
 
-   ![EmberCORE の中でサインイン済みで開いた HotLoop Gateway。デバイス1台、4 タグ中 4 つが報告中、アラームなし](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
+   ![EmberCORE の中でサインイン済みで開いた HotLoop Gateway。デバイス1台、4 タグ中 4 つが報告中、アラームなし、メニューに Glass がある](/embernet-install/hotloop-install-06-hotloop-signed-in.webp)
 
 6. 気になるタグをピン留めすると、ボード上のライブゲージになります。
 
    ![ノードの CPU、メモリ、ディスクのタグが並ぶ、ボードへのタグのピン留め画面](/embernet-install/hotloop-install-07-pin-a-tag.webp)
 
-   ![ノードの CPU、メモリ、ディスク使用率のライブゲージが並ぶ HotLoop のボード](/embernet-install/hotloop-install-08-board-live.webp)
+   ![ノードの CPU、メモリ、ディスク使用率のライブゲージが並ぶ HotLoop のボード、メニューに Glass がある](/embernet-install/hotloop-install-08-board-live.webp)
 
 EmberNet のドキュメントでも、同じインストールをページごとに順に説明しています。[EmberNet 上の HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
 
