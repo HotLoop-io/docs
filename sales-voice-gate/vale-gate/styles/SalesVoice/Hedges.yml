@@ -1,0 +1,10 @@
+extends: existence
+message: "Hedge '%s' on a claim. Make one confident claim instead."
+level: error
+ignorecase: true
+tokens:
+  - '(?:may|might|could)\s+(?:help|be able|improve|reduce|increase|save|cut|boost|allow|enable|support|be as|look like|be worth|be the best|deliver|pay)'
+  - should consider
+  - perhaps
+  - possibly
+  - TBD

@@ -1,0 +1,12 @@
+extends: substitution
+message: "Use '%s' instead of '%s'."
+level: error
+ignorecase: true
+swap:
+  vendor[- ]neutral: works with the brands you run
+  vendor[- ]agnostic: works with the brands you run
+  AI[- ]resistant: built to withstand an AI-powered attack
+  (?:IEC|ISA)[- ]?62443[- ](?:certified|compliant|aligned): IEC 62443
+  runs on time: deterministic enough to run real control logic
+  identical setup: each machine's own saved setup
+  same setup: each machine's own saved setup

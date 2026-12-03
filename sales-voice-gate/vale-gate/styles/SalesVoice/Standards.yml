@@ -1,0 +1,12 @@
+extends: existence
+message: "'%s' is a weasel word on a standard. List the standard by name and stop."
+level: error
+nonword: true
+tokens:
+  - '(?<![-])(?<!tool, )(?<!guidance, )(?<!approach, )\b[Aa]ligned (?:with|to) (?:the )?(?:ISA|IEC|NIST|ISO|SOC|NERC|CMMC|HIPAA|GDPR|FDA|every framework|frameworks|the frameworks|the standard|the other framework)'
+  - '\bAligned, not certified'
+  - '\bframeworks? (?:\w+ )?(?:is |are )?aligned with\b'
+  - '\b[Aa]ligned with the guide'
+  - '\b[Aa]ligns with the frameworks'
+  - '\balignment,? not certification'
+  - '\b(?:IEC|ISA)[ /-]?(?:IEC )?62443 alignment'

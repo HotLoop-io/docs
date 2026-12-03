@@ -1,0 +1,757 @@
+{
+  "business": {
+    "SentenceLength": 3
+  },
+  "cascade/ai": {
+    "Grade": 1,
+    "SentenceLength": 11
+  },
+  "cascade/approvals": {
+    "SentenceLength": 2
+  },
+  "cascade/building": {
+    "SentenceLength": 1
+  },
+  "cascade/connectors": {
+    "SentenceLength": 16
+  },
+  "cascade/editor": {
+    "Grade": 1,
+    "SentenceLength": 17
+  },
+  "cascade/file-steps": {
+    "Grade": 1,
+    "SentenceLength": 1
+  },
+  "cascade/git": {
+    "Grade": 1,
+    "SentenceLength": 17
+  },
+  "cascade/governance": {
+    "SentenceLength": 71
+  },
+  "cascade/identity": {
+    "SentenceLength": 44
+  },
+  "cascade/importing": {
+    "Grade": 1,
+    "SentenceLength": 3
+  },
+  "cascade/mcp": {
+    "SentenceLength": 18
+  },
+  "cascade/observability": {
+    "Grade": 1,
+    "SentenceLength": 4
+  },
+  "cascade/overview": {
+    "SentenceLength": 4
+  },
+  "cascade/quadlet": {
+    "Grade": 1,
+    "SentenceLength": 16
+  },
+  "cascade/roadmap": {
+    "SentenceLength": 7
+  },
+  "cascade/running": {
+    "SentenceLength": 4
+  },
+  "cascade/status": {
+    "SentenceLength": 9
+  },
+  "codesys/install": {
+    "SentenceLength": 14
+  },
+  "codesys/overview": {
+    "SentenceLength": 9
+  },
+  "codesys/profile": {
+    "SentenceLength": 10
+  },
+  "codesys/roadmap": {
+    "SentenceLength": 4
+  },
+  "codesys/where-it-stands": {
+    "SentenceLength": 5
+  },
+  "edge-relay/install": {
+    "Grade": 1,
+    "SentenceLength": 37
+  },
+  "edge-relay/overview": {
+    "Grade": 1,
+    "SentenceLength": 23
+  },
+  "edge-relay/reference": {
+    "Grade": 1,
+    "SentenceLength": 107
+  },
+  "edge/edge-publish": {
+    "Grade": 1,
+    "SentenceLength": 79
+  },
+  "edge/install": {
+    "SentenceLength": 24
+  },
+  "edge/opc-ua-server": {
+    "Grade": 1,
+    "SentenceLength": 131
+  },
+  "edge/overview": {
+    "SentenceLength": 11
+  },
+  "flow/admin-api": {
+    "Grade": 1,
+    "SentenceLength": 8
+  },
+  "flow/back-pressure": {
+    "Grade": 1,
+    "SentenceLength": 11
+  },
+  "flow/benchmarks": {
+    "SentenceLength": 10
+  },
+  "flow/building": {
+    "Grade": 1,
+    "SentenceLength": 2
+  },
+  "flow/compatibility": {
+    "SentenceLength": 3
+  },
+  "flow/configuration": {
+    "Grade": 1,
+    "SentenceLength": 6
+  },
+  "flow/deploying": {
+    "SentenceLength": 40
+  },
+  "flow/deploys": {
+    "SentenceLength": 62
+  },
+  "flow/durable-state": {
+    "SentenceLength": 50
+  },
+  "flow/editor": {
+    "SentenceLength": 5
+  },
+  "flow/failover": {
+    "Grade": 1,
+    "SentenceLength": 21
+  },
+  "flow/flowlab": {
+    "Grade": 1,
+    "SentenceLength": 127
+  },
+  "flow/install": {
+    "SentenceLength": 36
+  },
+  "flow/mcp": {
+    "Grade": 1,
+    "SentenceLength": 45
+  },
+  "flow/metrics": {
+    "Grade": 1,
+    "SentenceLength": 3
+  },
+  "flow/migrating-from-node-red": {
+    "Grade": 1,
+    "SentenceLength": 31
+  },
+  "flow/overview": {
+    "SentenceLength": 10
+  },
+  "flow/palette": {
+    "Grade": 1,
+    "SentenceLength": 18
+  },
+  "flow/plant-floor": {
+    "Grade": 1,
+    "SentenceLength": 55
+  },
+  "flow/plugins": {
+    "SentenceLength": 25
+  },
+  "flow/quick-start": {
+    "SentenceLength": 4
+  },
+  "flow/roadmap": {
+    "SentenceLength": 6
+  },
+  "flow/sandboxes": {
+    "Grade": 1,
+    "SentenceLength": 8
+  },
+  "flow/security": {
+    "Grade": 1,
+    "SentenceLength": 35
+  },
+  "flow/stations": {
+    "SentenceLength": 20
+  },
+  "flow/store-and-forward": {
+    "Grade": 1,
+    "SentenceLength": 13
+  },
+  "flow/subflows": {
+    "Grade": 1,
+    "SentenceLength": 4
+  },
+  "flow/tests": {
+    "Grade": 1,
+    "SentenceLength": 48
+  },
+  "flow/tracing": {
+    "SentenceLength": 28
+  },
+  "flow/troubleshooting": {
+    "Grade": 1,
+    "SentenceLength": 6
+  },
+  "flow/typed-wires": {
+    "SentenceLength": 19
+  },
+  "flow/where-it-stands": {
+    "Grade": 1,
+    "SentenceLength": 7
+  },
+  "gateway/automations": {
+    "Grade": 1
+  },
+  "gateway/blueprints": {
+    "Grade": 1
+  },
+  "gateway/fleet": {
+    "Grade": 1,
+    "SentenceLength": 34
+  },
+  "gateway/helpers": {
+    "Grade": 1
+  },
+  "gateway/install": {
+    "SentenceLength": 30
+  },
+  "gateway/logbook": {
+    "Grade": 1
+  },
+  "gateway/mcp": {
+    "Grade": 1
+  },
+  "gateway/overview": {
+    "SentenceLength": 33
+  },
+  "gateway/protocols": {
+    "Grade": 1
+  },
+  "gateway/recipes": {
+    "Grade": 1
+  },
+  "gateway/reports": {
+    "SentenceLength": 38
+  },
+  "gateway/scripts": {
+    "Grade": 1
+  },
+  "gateway/unifi": {
+    "Grade": 1
+  },
+  "gateway/upgrading": {
+    "SentenceLength": 106,
+    "Lawyering": 1
+  },
+  "gateway/write-gate": {
+    "SentenceLength": 31
+  },
+  "getting-started.html": {
+    "Grade": 1
+  },
+  "guides/labview-vi-import": {
+    "SentenceLength": 16
+  },
+  "guides/modbus-to-mqtt": {
+    "SentenceLength": 14
+  },
+  "guides/node-red-to-flow": {
+    "SentenceLength": 18
+  },
+  "guides/opc-ua-to-mqtt": {
+    "SentenceLength": 7
+  },
+  "guides/unified-namespace": {
+    "SentenceLength": 14
+  },
+  "guides/webvisu-to-hotloop": {
+    "SentenceLength": 8
+  },
+  "home": {
+    "SentenceLength": 5
+  },
+  "install": {
+    "SentenceLength": 9
+  },
+  "install/auto-update": {
+    "Grade": 1,
+    "SentenceLength": 30,
+    "Lawyering": 1
+  },
+  "install/helm": {
+    "Grade": 1,
+    "SentenceLength": 92
+  },
+  "install/quadlet": {
+    "Grade": 1,
+    "SentenceLength": 27
+  },
+  "iot/api": {
+    "SentenceLength": 309
+  },
+  "iot/authentication": {
+    "Grade": 1,
+    "SentenceLength": 88
+  },
+  "iot/automations": {
+    "SentenceLength": 78
+  },
+  "iot/backup": {
+    "Grade": 1,
+    "SentenceLength": 73,
+    "Hedges": 1
+  },
+  "iot/blueprints": {
+    "SentenceLength": 27
+  },
+  "iot/broker": {
+    "Grade": 1,
+    "SentenceLength": 31
+  },
+  "iot/codesys-screen-import": {
+    "Grade": 1,
+    "SentenceLength": 27
+  },
+  "iot/dashboards": {
+    "SentenceLength": 159
+  },
+  "iot/energy": {
+    "SentenceLength": 31
+  },
+  "iot/entities": {
+    "Grade": 1,
+    "SentenceLength": 159
+  },
+  "iot/equipment": {
+    "Grade": 1,
+    "SentenceLength": 39
+  },
+  "iot/helpers": {
+    "SentenceLength": 34
+  },
+  "iot/historian-targets": {
+    "SentenceLength": 52
+  },
+  "iot/install": {
+    "SentenceLength": 19
+  },
+  "iot/integrations": {
+    "Grade": 1,
+    "SentenceLength": 40
+  },
+  "iot/languages": {
+    "Grade": 1,
+    "SentenceLength": 9
+  },
+  "iot/logbook": {
+    "SentenceLength": 31
+  },
+  "iot/mcp": {
+    "SentenceLength": 84
+  },
+  "iot/migrations": {
+    "SentenceLength": 11
+  },
+  "iot/mqtt-discovery": {
+    "Grade": 1,
+    "SentenceLength": 117
+  },
+  "iot/network-discovery": {
+    "SentenceLength": 22
+  },
+  "iot/notifications": {
+    "Grade": 1,
+    "SentenceLength": 138,
+    "Lawyering": 2
+  },
+  "iot/overview": {
+    "SentenceLength": 8
+  },
+  "iot/protocols": {
+    "Grade": 1,
+    "SentenceLength": 254
+  },
+  "iot/recipes": {
+    "SentenceLength": 41
+  },
+  "iot/screen-file": {
+    "SentenceLength": 20
+  },
+  "iot/scripts": {
+    "SentenceLength": 36
+  },
+  "iot/sun": {
+    "SentenceLength": 18,
+    "Lawyering": 1
+  },
+  "iot/unifi": {
+    "SentenceLength": 85
+  },
+  "iot/weather": {
+    "SentenceLength": 16
+  },
+  "licensing": {
+    "Grade": 1
+  },
+  "licensing.html": {
+    "Grade": 1
+  },
+  "products": {
+    "SentenceLength": 25
+  },
+  "releases": {
+    "SentenceLength": 2
+  },
+  "releases/cascade-0-1-1": {
+    "SentenceLength": 7
+  },
+  "releases/cascade-0-1-2": {
+    "SentenceLength": 1
+  },
+  "releases/cascade-1-0-0": {
+    "Grade": 1,
+    "SentenceLength": 20
+  },
+  "releases/cascade-1-0-1": {
+    "SentenceLength": 3
+  },
+  "releases/cascade-1-0-2": {
+    "SentenceLength": 7
+  },
+  "releases/cascade-1-1-0": {
+    "SentenceLength": 14
+  },
+  "releases/cascade-1-1-1": {
+    "SentenceLength": 3
+  },
+  "releases/cascade-1-2-0": {
+    "SentenceLength": 5
+  },
+  "releases/cascade-1-2-1": {
+    "SentenceLength": 3
+  },
+  "releases/cascade-1-3-0": {
+    "SentenceLength": 13
+  },
+  "releases/cascade-1-3-1": {
+    "SentenceLength": 3
+  },
+  "releases/cascade-1-4-0": {
+    "SentenceLength": 22
+  },
+  "releases/cascade-1-4-0-rc-1": {
+    "SentenceLength": 21
+  },
+  "releases/cascade-1-4-1": {
+    "SentenceLength": 5
+  },
+  "releases/cascade-1-4-2": {
+    "SentenceLength": 5
+  },
+  "releases/cascade-1-5-0": {
+    "SentenceLength": 7
+  },
+  "releases/cascade-1-5-1": {
+    "SentenceLength": 2
+  },
+  "releases/cascade-1-6-0": {
+    "SentenceLength": 16
+  },
+  "releases/cascade-1-6-1": {
+    "SentenceLength": 1
+  },
+  "releases/codesys-0-3-0": {
+    "SentenceLength": 6
+  },
+  "releases/codesys-0-3-1": {
+    "SentenceLength": 4
+  },
+  "releases/codesys-0-3-10": {
+    "SentenceLength": 5
+  },
+  "releases/codesys-0-3-2": {
+    "SentenceLength": 3
+  },
+  "releases/codesys-0-3-3": {
+    "SentenceLength": 3
+  },
+  "releases/codesys-0-3-4": {
+    "SentenceLength": 2
+  },
+  "releases/codesys-0-3-5": {
+    "SentenceLength": 3
+  },
+  "releases/codesys-0-3-7": {
+    "Grade": 1,
+    "SentenceLength": 2
+  },
+  "releases/codesys-0-3-8": {
+    "SentenceLength": 2
+  },
+  "releases/core": {
+    "SentenceLength": 2
+  },
+  "releases/flow-2-1-0": {
+    "SentenceLength": 17
+  },
+  "releases/flow-2-10-0": {
+    "SentenceLength": 19
+  },
+  "releases/flow-2-10-1": {
+    "SentenceLength": 2
+  },
+  "releases/flow-2-10-2": {
+    "SentenceLength": 1
+  },
+  "releases/flow-2-11-0": {
+    "SentenceLength": 18
+  },
+  "releases/flow-2-11-1": {
+    "SentenceLength": 3
+  },
+  "releases/flow-2-12-0": {
+    "SentenceLength": 28
+  },
+  "releases/flow-2-12-1": {
+    "SentenceLength": 2
+  },
+  "releases/flow-2-13-0": {
+    "Grade": 1,
+    "SentenceLength": 22
+  },
+  "releases/flow-2-13-1": {
+    "SentenceLength": 2
+  },
+  "releases/flow-2-14-0": {
+    "SentenceLength": 12
+  },
+  "releases/flow-2-14-1": {
+    "SentenceLength": 2
+  },
+  "releases/flow-2-15-0": {
+    "SentenceLength": 16
+  },
+  "releases/flow-2-15-1": {
+    "SentenceLength": 2
+  },
+  "releases/flow-2-16-0": {
+    "Grade": 1,
+    "SentenceLength": 22
+  },
+  "releases/flow-2-16-1": {
+    "SentenceLength": 3
+  },
+  "releases/flow-2-16-2": {
+    "SentenceLength": 8
+  },
+  "releases/flow-2-16-3": {
+    "SentenceLength": 9
+  },
+  "releases/flow-2-16-4": {
+    "SentenceLength": 9
+  },
+  "releases/flow-2-16-5": {
+    "SentenceLength": 8
+  },
+  "releases/flow-2-16-6": {
+    "SentenceLength": 9
+  },
+  "releases/flow-2-16-7": {
+    "SentenceLength": 6
+  },
+  "releases/flow-2-16-8": {
+    "SentenceLength": 8
+  },
+  "releases/flow-2-17-1": {
+    "SentenceLength": 18
+  },
+  "releases/flow-2-17-2": {
+    "SentenceLength": 3
+  },
+  "releases/flow-2-18-0": {
+    "SentenceLength": 6
+  },
+  "releases/flow-2-2-0": {
+    "SentenceLength": 18
+  },
+  "releases/flow-2-3-0": {
+    "SentenceLength": 39
+  },
+  "releases/flow-2-4-0": {
+    "SentenceLength": 9
+  },
+  "releases/flow-2-5-0": {
+    "SentenceLength": 14
+  },
+  "releases/flow-2-6-0": {
+    "SentenceLength": 5
+  },
+  "releases/flow-2-7-0": {
+    "SentenceLength": 19
+  },
+  "releases/flow-2-7-1": {
+    "SentenceLength": 3
+  },
+  "releases/flow-2-8-0": {
+    "SentenceLength": 11
+  },
+  "releases/flow-2-8-1": {
+    "SentenceLength": 3
+  },
+  "releases/flow-2-9-0": {
+    "SentenceLength": 13
+  },
+  "releases/flow-2-9-1": {
+    "SentenceLength": 6
+  },
+  "releases/hotloop-4-16-0": {
+    "Grade": 1,
+    "SentenceLength": 9
+  },
+  "releases/hotloop-4-17-0": {
+    "Grade": 1,
+    "SentenceLength": 11
+  },
+  "releases/hotloop-4-18-10": {
+    "SentenceLength": 25
+  },
+  "releases/hotloop-4-18-11": {
+    "SentenceLength": 67,
+    "Lawyering": 1
+  },
+  "releases/hotloop-4-18-3": {
+    "Grade": 1
+  },
+  "releases/hotloop-4-19-10": {
+    "SentenceLength": 2
+  },
+  "releases/hotloop-4-19-11": {
+    "SentenceLength": 20
+  },
+  "releases/hotloop-4-19-4": {
+    "SentenceLength": 58
+  },
+  "releases/hotloop-4-19-5": {
+    "SentenceLength": 3
+  },
+  "releases/hotloop-4-19-8": {
+    "Grade": 1,
+    "SentenceLength": 35
+  },
+  "releases/hotloop-4-20-0": {
+    "SentenceLength": 13
+  },
+  "releases/hotloop-4-20-1": {
+    "SentenceLength": 3
+  },
+  "releases/hotloop-4-20-2": {
+    "Grade": 1,
+    "SentenceLength": 10
+  },
+  "releases/hotloop-4-21-0": {
+    "Grade": 1,
+    "SentenceLength": 10
+  },
+  "releases/hotloop-4-21-1": {
+    "SentenceLength": 4
+  },
+  "releases/hotloop-4-22-0": {
+    "SentenceLength": 5
+  },
+  "releases/hotloop-4-22-1": {
+    "SentenceLength": 3
+  },
+  "releases/hotloop-4-23-1": {
+    "SentenceLength": 8
+  },
+  "releases/hotloop-4-23-2": {
+    "SentenceLength": 16
+  },
+  "releases/hotloop-4-23-3": {
+    "SentenceLength": 3
+  },
+  "releases/hotloop-4-23-4": {
+    "SentenceLength": 6
+  },
+  "releases/hotloop-4-23-5": {
+    "SentenceLength": 8
+  },
+  "releases/hotloop-4-23-6": {
+    "Grade": 1,
+    "SentenceLength": 25
+  },
+  "releases/hotloop-4-24-0": {
+    "SentenceLength": 6
+  },
+  "releases/hotloop-4-24-2": {
+    "SentenceLength": 9
+  },
+  "releases/hotloop-4-24-3": {
+    "Grade": 1,
+    "SentenceLength": 4
+  },
+  "releases/hotloop-4-24-4": {
+    "SentenceLength": 3
+  },
+  "releases/transmitter-1-0-0": {
+    "Grade": 1,
+    "SentenceLength": 17
+  },
+  "releases/transmitter-1-1-0": {
+    "SentenceLength": 14
+  },
+  "releases/transmitter-1-2-0": {
+    "Grade": 1,
+    "SentenceLength": 15
+  },
+  "releases/transmitter-1-3-0": {
+    "SentenceLength": 13
+  },
+  "roadmap": {
+    "SentenceLength": 9
+  },
+  "transmitter/api": {
+    "SentenceLength": 2
+  },
+  "transmitter/embernet": {
+    "SentenceLength": 1
+  },
+  "transmitter/install": {
+    "Grade": 1,
+    "SentenceLength": 6
+  },
+  "transmitter/overview": {
+    "SentenceLength": 7
+  },
+  "transmitter/proof": {
+    "Grade": 1,
+    "SentenceLength": 10
+  },
+  "transmitter/roadmap": {
+    "Grade": 1,
+    "SentenceLength": 8
+  },
+  "transmitter/timing": {
+    "SentenceLength": 6
+  },
+  "transmitter/wire-format": {
+    "Grade": 1,
+    "SentenceLength": 22
+  }
+}

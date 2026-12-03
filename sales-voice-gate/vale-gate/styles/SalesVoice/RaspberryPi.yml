@@ -1,0 +1,5 @@
+extends: existence
+message: "Don't name '%s' in HotLoop copy. Say it runs on any low-cost box next to a machine."
+level: error
+tokens:
+  - Raspberry Pi

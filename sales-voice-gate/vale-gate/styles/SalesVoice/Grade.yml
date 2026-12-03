@@ -1,0 +1,6 @@
+extends: readability
+message: "Grade level is %s. Keep it at 8 or lower."
+level: error
+grade: 8
+metrics:
+  - Flesch-Kincaid

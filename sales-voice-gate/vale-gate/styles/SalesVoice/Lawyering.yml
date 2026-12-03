@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' reads as a caveat or filler. Write it as a positive decision or cut it."
+level: error
+ignorecase: true
+tokens:
+  - fine print
+  - disclaimer
+  - caveat
+  - n/m
+  - not certified

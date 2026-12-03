@@ -1,0 +1,5 @@
+extends: existence
+message: "'%s' stays off EmberNet pages. The EmberNet side runs HotLoop for logic."
+level: error
+raw:
+  - '(?<!groov View and |groov View HMI and )\bNode-RED\b(?! flow files)'

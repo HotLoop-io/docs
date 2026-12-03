@@ -1,0 +1,8 @@
+extends: existence
+message: "'%s' stays off the sites."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\bmicroservices\b'
+  - '(?<![“"])\bwe use AI\b'
