@@ -1,0 +1,5 @@
+extends: metric
+message: "Hero has %s words. Cap the hero at 40."
+level: error
+formula: words
+condition: "> 40.0"

@@ -1,0 +1,6 @@
+extends: metric
+message: "Sentence has %s words. Keep every sentence to 20 words or fewer."
+level: error
+scope: sentence
+formula: words
+condition: "> 20.0"

@@ -1,0 +1,5 @@
+extends: metric
+message: "Page has %s words. Keep a landing page between 250 and 725."
+level: warning
+formula: words
+condition: "> 725.0 || words < 250.0"

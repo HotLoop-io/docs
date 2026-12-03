@@ -1,0 +1,6 @@
+extends: existence
+message: "'%s' is a speed or scale claim buyers argue with. Sell the outcome or use real numbers (40+ nodes in under 5 days)."
+level: error
+ignorecase: true
+tokens:
+  - thousands of nodes

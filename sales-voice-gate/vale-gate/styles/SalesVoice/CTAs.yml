@@ -1,0 +1,5 @@
+extends: existence
+message: "'%s' is a dead CTA. Name the outcome as verb plus object (Start the free Pilot, Talk to an engineer)."
+level: error
+raw:
+  - '(?<!, )\b(?:Learn more|Get started|Get Started|Click here|Read more)\b'
