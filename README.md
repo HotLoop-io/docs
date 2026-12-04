@@ -35,6 +35,8 @@ The sync ends by checking the translations (next section). If it lists stale pag
 
 **A new release page carries its 13 translations in the same pull request.** The sync writes `releases/<product>-<version>.md` in English, and the sync and the build fail with `needs its 13 translations` until `es fr it de nb bg el ko ja vi hi zh-hans ar` have it too. Translate it with the builder below (`skeleton.mjs releases/<product>-<version>`, which carries over every line the repo already has in 13 languages, then `put.mjs` or `fill.mjs`, then `build.mjs`). hotloop.io already holds the same release in 13 languages, so read its entry in `src/content/releases-i18n/` first and keep the same words.
 
+**Every tag gets a page, the multi-arch bump included.** A release is not done until each version that has a tag has its `releases/<product>-<version>.md` page and its 13 translations. Before you close the release, run `git ls-remote --tags https://github.com/HotLoop-io/<repo>.git` and compare the versions with `ls src/content/docs/releases`; add every one that is missing, not only the newest. A bump-only multi-arch version is a short page, built the same way: the sync writes it from the repo's `docs/releases/<version>.md`.
+
 ## Translations
 
 English plus thirteen languages (es fr it de nb bg el ko ja vi hi zh-hans ar). A page is translated in all thirteen or not at all, and a page that is not translated is served in English under the language folder, with a notice, noindex, out of the sitemap and out of every hreflang list (`src/routeData.ts`).

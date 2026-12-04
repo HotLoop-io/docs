@@ -3,12 +3,18 @@ title: "릴리스 노트"
 description: "HotLoop core, Flow, Cascade, HotLoop for CODESYS, Transmitter의 모든 릴리스에 담긴 내용과 다음 릴리스에 올 내용을 최신순으로 보여 줍니다."
 ---
 
-릴리스마다 나온 날 쓴 자기 페이지가 있습니다. "다음 릴리스에서 제공"이라고 표시된 노트는 아직 나오지 않은 릴리스를 설명하므로, 그 안의 내용은 설치되어 있는 것에 들어 있지 않습니다. 최신 HotLoop core 릴리스는 4.24.4, 최신 Flow 릴리스는 2.18.0, 최신 Cascade 릴리스는 1.6.1입니다.
+릴리스마다 나온 날 쓴 자기 페이지가 있습니다. "다음 릴리스에서 제공"이라고 표시된 노트는 아직 나오지 않은 릴리스를 설명하므로, 그 안의 내용은 설치되어 있는 것에 들어 있지 않습니다. 최신 HotLoop core 릴리스는 4.25.2, 최신 Flow 릴리스는 2.18.0, 최신 Cascade 릴리스는 1.6.1입니다.
 
 ## HotLoop core
 
 IoT, Edge, Gateway, Edge Relay는 하나의 태그에서 함께 나오므로 [하나의 릴리스 노트](/ko/releases/core/)를 공유합니다.
 
+- [core 4.25.2 릴리스 노트](/ko/releases/hotloop-4-25-2/)
+- [core 4.25.1 릴리스 노트](/ko/releases/hotloop-4-25-1/)
+- [core 4.25.0 릴리스 노트](/ko/releases/hotloop-4-25-0/)
+- [core 4.24.7 릴리스 노트](/ko/releases/hotloop-4-24-7/)
+- [core 4.24.6 릴리스 노트](/ko/releases/hotloop-4-24-6/)
+- [core 4.24.5 릴리스 노트](/ko/releases/hotloop-4-24-5/)
 - [core 4.24.4 릴리스 노트](/ko/releases/hotloop-4-24-4/)
 - [core 4.24.3 릴리스 노트](/ko/releases/hotloop-4-24-3/)
 - [core 4.24.2 릴리스 노트](/ko/releases/hotloop-4-24-2/)

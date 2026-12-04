@@ -5,12 +5,18 @@ description: "What shipped in every HotLoop core, Flow, Cascade, HotLoop for COD
 editUrl: false
 ---
 
-Every release has its own page, written the day it shipped. A note marked "coming in the next release" describes a release that is not out yet, so nothing in it is in what you have installed. The latest HotLoop core release is 4.24.4, the latest Flow release is 2.18.0, and the latest Cascade release is 1.6.1.
+Every release has its own page, written the day it shipped. A note marked "coming in the next release" describes a release that is not out yet, so nothing in it is in what you have installed. The latest HotLoop core release is 4.25.2, the latest Flow release is 2.18.0, and the latest Cascade release is 1.6.1.
 
 ## HotLoop core
 
 IoT, Edge, Gateway and Edge Relay release together from one tag, so they share [one set of release notes](/releases/core/).
 
+- [HotLoop core 4.25.2 release notes](/releases/hotloop-4-25-2/)
+- [HotLoop core 4.25.1 release notes](/releases/hotloop-4-25-1/)
+- [HotLoop core 4.25.0 release notes](/releases/hotloop-4-25-0/)
+- [HotLoop core 4.24.7 release notes](/releases/hotloop-4-24-7/)
+- [HotLoop core 4.24.6 release notes](/releases/hotloop-4-24-6/)
+- [HotLoop core 4.24.5 release notes](/releases/hotloop-4-24-5/)
 - [HotLoop core 4.24.4 release notes](/releases/hotloop-4-24-4/)
 - [HotLoop core 4.24.3 release notes](/releases/hotloop-4-24-3/)
 - [HotLoop core 4.24.2 release notes](/releases/hotloop-4-24-2/)
