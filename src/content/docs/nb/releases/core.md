@@ -5,10 +5,16 @@ sidebar:
   label: "Alle core-utgivelser"
 ---
 
-HotLoop IoT, Edge, Gateway og Edge Relay er én kodebase og kommer sammen fra én tagg, så det finnes ett sett utgivelsesnotater for alle fire, og dette er det. Den nyeste er 4.24.4. De samme notatene står på [hotloop.io](https://hotloop.io/releases/core/), med datoen hver kom ut. Flow, Cascade, HotLoop for CODESYS og Transmitter har sine egne, i [indeksen over utgivelsesnotater](/nb/releases/).
+HotLoop IoT, Edge, Gateway og Edge Relay er én kodebase og kommer sammen fra én tagg, så det finnes ett sett utgivelsesnotater for alle fire, og dette er det. Den nyeste er 4.25.2. De samme notatene står på [hotloop.io](https://hotloop.io/releases/core/), med datoen hver kom ut. Flow, Cascade, HotLoop for CODESYS og Transmitter har sine egne, i [indeksen over utgivelsesnotater](/nb/releases/).
 
 Hver utgivelse har sin egen side, skrevet dagen den kom ut. Et notat merket «kommer i neste utgivelse» beskriver en utgivelse som ikke er ute ennå, så ingenting i det er i det du har installert.
 
+- [Utgivelsesnotater: HotLoop core 4.25.2](/nb/releases/hotloop-4-25-2/)
+- [Utgivelsesnotater: HotLoop core 4.25.1](/nb/releases/hotloop-4-25-1/)
+- [Utgivelsesnotater: HotLoop core 4.25.0](/nb/releases/hotloop-4-25-0/)
+- [Utgivelsesnotater: HotLoop core 4.24.7](/nb/releases/hotloop-4-24-7/)
+- [Utgivelsesnotater: HotLoop core 4.24.6](/nb/releases/hotloop-4-24-6/)
+- [Utgivelsesnotater: HotLoop core 4.24.5](/nb/releases/hotloop-4-24-5/)
 - [Utgivelsesnotater: HotLoop core 4.24.4](/nb/releases/hotloop-4-24-4/)
 - [Utgivelsesnotater: HotLoop core 4.24.3](/nb/releases/hotloop-4-24-3/)
 - [Utgivelsesnotater: HotLoop core 4.24.2](/nb/releases/hotloop-4-24-2/)

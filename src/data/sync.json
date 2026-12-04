@@ -1326,6 +1326,72 @@
       "release": true
     },
     {
+      "slug": "releases/hotloop-4-24-5",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.24.5 release notes",
+      "label": "4.24.5",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.24.5.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-24-6",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.24.6 release notes",
+      "label": "4.24.6",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.24.6.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-24-7",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.24.7 release notes",
+      "label": "4.24.7",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.24.7.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-0",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.0 release notes",
+      "label": "4.25.0",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.0.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-1",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.1 release notes",
+      "label": "4.25.1",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.1.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-2",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.2 release notes",
+      "label": "4.25.2",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.2.md",
+      "release": true
+    },
+    {
       "slug": "releases/flow-2-1-0",
       "product": "releases",
       "group": "HotLoop Flow",

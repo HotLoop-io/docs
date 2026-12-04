@@ -5,10 +5,16 @@ sidebar:
   label: "Toutes les versions du core"
 ---
 
-HotLoop IoT, Edge, Gateway et Edge Relay sont une seule base de code et sortent ensemble d'une même étiquette ; il y a donc un seul jeu de notes de version pour les quatre, et c'est celui-ci. La dernière est la 4.24.4. Les mêmes notes sont sur [hotloop.io](https://hotloop.io/releases/core/), avec la date de chacune. Flow, Cascade, HotLoop for CODESYS et Transmitter ont les leurs, dans l'[index des notes de version](/fr/releases/).
+HotLoop IoT, Edge, Gateway et Edge Relay sont une seule base de code et sortent ensemble d'une même étiquette ; il y a donc un seul jeu de notes de version pour les quatre, et c'est celui-ci. La dernière est la 4.25.2. Les mêmes notes sont sur [hotloop.io](https://hotloop.io/releases/core/), avec la date de chacune. Flow, Cascade, HotLoop for CODESYS et Transmitter ont les leurs, dans l'[index des notes de version](/fr/releases/).
 
 Chaque version a sa propre page, écrite le jour de sa sortie. Une note marquée « arrive dans la prochaine version » décrit une version qui n'est pas encore sortie : rien de ce qu'elle dit n'est dans ce que vous avez installé.
 
+- [Notes de version: HotLoop core 4.25.2](/fr/releases/hotloop-4-25-2/)
+- [Notes de version: HotLoop core 4.25.1](/fr/releases/hotloop-4-25-1/)
+- [Notes de version: HotLoop core 4.25.0](/fr/releases/hotloop-4-25-0/)
+- [Notes de version: HotLoop core 4.24.7](/fr/releases/hotloop-4-24-7/)
+- [Notes de version: HotLoop core 4.24.6](/fr/releases/hotloop-4-24-6/)
+- [Notes de version: HotLoop core 4.24.5](/fr/releases/hotloop-4-24-5/)
 - [Notes de version: HotLoop core 4.24.4](/fr/releases/hotloop-4-24-4/)
 - [Notes de version: HotLoop core 4.24.3](/fr/releases/hotloop-4-24-3/)
 - [Notes de version: HotLoop core 4.24.2](/fr/releases/hotloop-4-24-2/)
