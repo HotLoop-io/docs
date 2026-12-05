@@ -61,7 +61,7 @@ Une requête sans clé, avec une mauvaise clé, une clé révoquée ou expirée,
 Deux lignes pour une écriture. La ligne de la route elle-même a l'agent pour acteur, avec le type `mcp`, la clé, à qui elle est et le client :
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

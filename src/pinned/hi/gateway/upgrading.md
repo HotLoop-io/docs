@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Gateway को {{hotloop}} पर अपग्रेड करना"
-description: "4.22.1 से यह तीन नए माइग्रेशन वाला एक helm upgrade है। 4.18.11 से एजेंट लिख सकते हैं। 4.18.10 से डेटाबेस PostgreSQL 17 पर चला जाता है।"
+description: "किसी भी रिलीज़ से HotLoop Gateway अपग्रेड करें। छह रास्ते सादा helm upgrade, तीन जोड़े गए माइग्रेशन और PostgreSQL 17 में बदलाव को कवर करते हैं।"
 sidebar:
   label: "अपग्रेड"
 ---

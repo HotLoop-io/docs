@@ -1,6 +1,6 @@
 ---
 title: "Installare HotLoop Flow con Podman o Helm"
-description: "Eseguire HotLoop Flow {{flow}} con Podman o Quadlet, su Kubernetes con Helm o dal sorgente. Parte bloccato: si imposta prima una password di amministratore."
+description: "Eseguire HotLoop Flow con Podman o Quadlet, su Kubernetes con Helm o dal sorgente. Parte bloccato: si imposta prima una password di amministratore."
 sidebar:
   label: "Installazione"
 ---

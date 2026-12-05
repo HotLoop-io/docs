@@ -1,6 +1,6 @@
 ---
 title: "تثبيت HotLoop Edge {{hotloop}}"
-description: "ثبّت HotLoop Edge {{hotloop}} على k3s باستخدام Helm أو على حاسوب صناعي باستخدام Podman Quadlet، ثم فعّل خادم OPC UA ونشر Sparkplug."
+description: "ثبّت HotLoop Edge على k3s باستخدام Helm أو على حاسوب صناعي باستخدام Podman Quadlet، ثم فعّل خادم OPC UA ونشر Sparkplug."
 sidebar:
   label: "التثبيت"
 ---

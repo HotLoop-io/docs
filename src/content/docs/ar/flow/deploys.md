@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 كلمة المرور هي رمز وصول من خادم git، وتذهب إلى `HOTLOOP_FLOW_GIT_PASSWORD` من Secret، لا إلى الملف أبدًا (ويعمل أيضًا `HOTLOOP_FLOW_GIT_URL` و`HOTLOOP_FLOW_GIT_USERNAME`). يُرفض عنوان URL الذي فيه كلمة مرور عند البدء، فيمكن دائمًا تسجيل URL في السجل. `http://` و`https://` فقط: ليس في الصورة ملف git ثنائي لـ `file://` ولا مفاتيح لـ `ssh://`، ومرآة تفشل عند كل push أسوأ من مرآة ترفض البدء. وتقول الاسترجاعات وخطوط الأساس عند البدء ما هي في الـ commit، ويحمل كل commit ذيل `Flow-Deployment: N`، وهو ما تستأنف به عملية أُعيد تشغيلها، أو عملية مُسح نسخها (clone)، تمامًا من حيث يقول المستودع إنها وصلت، دون تكرار.

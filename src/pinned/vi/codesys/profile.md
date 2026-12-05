@@ -1,6 +1,6 @@
 ---
 title: "Hồ sơ"
-description: "Đầu vào duy nhất của HotLoop for CODESYS: một tệp JSON có bản sửa đổi, thiết bị cùng các biến, các báo động và một màn hình, và cách bộ cấp phát áp dụng nó."
+description: "Đầu vào duy nhất của HotLoop for CODESYS: một tệp JSON có bản sửa đổi, thiết bị cùng các biến, báo động và một màn hình, và cách bộ cấp phát áp dụng nó."
 sidebar:
   label: "Hồ sơ"
 ---

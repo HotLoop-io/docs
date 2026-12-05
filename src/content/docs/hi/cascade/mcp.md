@@ -61,7 +61,7 @@ curl -s -X POST https://cascade.plant.example/api/v1/api-keys \
 एक लिखने पर दो पंक्तियाँ। रूट की अपनी पंक्ति में एजेंट कर्ता है, प्रकार `mcp`, कुंजी, वह किसकी है और क्लाइंट:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

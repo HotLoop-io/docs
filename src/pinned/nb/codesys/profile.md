@@ -1,6 +1,6 @@
 ---
 title: "Profilen"
-description: "Den ene inndataen til HotLoop for CODESYS: en JSON-fil med en revisjon, enheten og variablene, alarmene og ett skjermbilde, og hvordan klargjøreren bruker den."
+description: "Den ene inndataen til HotLoop for CODESYS: en JSON-fil med revisjon, enheten og variablene, alarmer og ett skjermbilde, og hvordan klargjøreren bruker den."
 sidebar:
   label: "Profilen"
 ---

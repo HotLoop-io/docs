@@ -1,6 +1,6 @@
 ---
 title: "تثبيت HotLoop Flow باستخدام Podman أو Helm"
-description: "شغّل HotLoop Flow {{flow}} باستخدام Podman أو Quadlet، أو على Kubernetes باستخدام Helm، أو من المصدر. يبدأ مقفلًا، لذا عيّن كلمة مرور المسؤول أولًا."
+description: "شغّل HotLoop Flow باستخدام Podman أو Quadlet، أو على Kubernetes باستخدام Helm، أو من المصدر. يبدأ مقفلًا، لذا عيّن كلمة مرور المسؤول أولًا."
 sidebar:
   label: "التثبيت"
 ---

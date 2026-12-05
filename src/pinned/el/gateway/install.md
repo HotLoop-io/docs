@@ -1,6 +1,6 @@
 ---
 title: "Εγκατάσταση HotLoop Gateway {{hotloop}} με Helm"
-description: "Εγκαταστήστε το HotLoop Gateway {{hotloop}} από το δημοσιευμένο chart Helm σε k3s ή Kubernetes, συνδεθείτε και ορίστε τα βασικά πριν το δει εργοστάσιο."
+description: "Εγκαταστήστε το HotLoop Gateway από το δημοσιευμένο chart Helm σε k3s ή Kubernetes, συνδεθείτε και ορίστε τα βασικά πριν το δει εργοστάσιο."
 sidebar:
   label: "Εγκατάσταση"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Ytelsestester"
-description: "Målt oppstartstid, minne, gjennomstrømning og forsinkelse for Flow på en stasjonær og en Raspberry Pi 5, hva tallene ikke er, og hvordan du kjører testen selv."
+description: "Målt oppstartstid, minne, gjennomstrømning og forsinkelse for Flow på en stasjonær og en Raspberry Pi 5, hva tallene ikke er, og hvordan du kjører testen."
 ---
 
 Bare absolutte tall. En sammenstilling side om side flytter seg hver gang boksen endres, og ender opp med å beskrive det andre mer enn dette.

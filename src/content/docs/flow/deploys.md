@@ -294,7 +294,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 The password is an access token from the git server, and it goes in

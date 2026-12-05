@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Flow mit Podman oder Helm einrichten"
-description: "HotLoop Flow {{flow}} mit Podman oder Quadlet, auf Kubernetes mit Helm oder aus dem Quellcode. Es startet gesperrt, setzen Sie zuerst ein Admin-Passwort."
+description: "HotLoop Flow mit Podman oder Quadlet, auf Kubernetes mit Helm oder aus dem Quellcode. Es startet gesperrt, setzen Sie zuerst ein Admin-Passwort."
 sidebar:
   label: "Installation"
 ---

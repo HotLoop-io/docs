@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Flow, il motore di flussi visuale"
-description: "Un motore di flussi visuale per l'impianto in un binario Go, con un tetto per coda, rilasci rivedibili e i flussi Node-RED esistenti caricati senza modifiche."
+description: "Un motore di flussi visuale per l'impianto in un binario Go, con un tetto per coda, rilasci rivedibili e i flussi Node-RED caricati senza modifiche."
 ---
 
 **Cablare l'impianto. Rivederlo come codice.**

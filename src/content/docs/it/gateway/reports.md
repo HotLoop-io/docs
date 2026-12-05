@@ -31,7 +31,7 @@ Le definizioni sono dati modificati dall'operatore, salvati nel database come di
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ Le definizioni sono dati modificati dall'operatore, salvati nel database come di
 | `aggregations` | Una o più tra `min`, `max`, `avg`, `first`, `last` o `count`, ciascuna al massimo una volta. |
 | `schedule` | Vedi sotto. |
 | `format` | `csv`, `html` o `both`. Il valore predefinito è `csv`. |
-| `recipients` | Facoltativo. Solo indirizzi semplici (`ops@example.com`, non `Ops <ops@example.com>`). Al massimo 20. |
+| `recipients` | Facoltativo. Solo indirizzi semplici (`support@example.com`, non `Support <support@example.com>`). Al massimo 20. |
 | `retain` | Quante esecuzioni conservare. Da 1 a 1000. Il valore predefinito è 30. |
 
 `PUT` sostituisce l'intera definizione. Un client può leggere un report, cambiare un campo e rimandarlo così com'è: i campi di sola lettura che il server aggiunge (`nextRunAt`, `lastRun`, `lastRunAt`, `createdAt` e `updatedAt`) vengono accettati e ignorati.

@@ -30,7 +30,7 @@ L'endpoint non è mai aperto. Eseguite il binario senza `HOTLOOP_MCP_TOKEN` (un'
 
 ### Con un login Vord o un'asserzione dell'hub
 
-Il token statico dice quale client ha chiamato; non può dire quale persona. Con OIDC impostato, `/mcp` accetta anche `Authorization: Bearer <jwt>`, e l'email della persona verificata diventa l'attore di audit: una scrittura finisce come `mcp:pat@example.com` invece di `mcp:<client name>`. Il comportamento senza di esso è invariato, e il token statico continua a funzionare accanto (senza token statico impostato, entra solo un JWT verificato).
+Il token statico dice quale client ha chiamato; non può dire quale persona. Con OIDC impostato, `/mcp` accetta anche `Authorization: Bearer <jwt>`, e l'email della persona verificata diventa l'attore di audit: una scrittura finisce come `mcp:support@example.com` invece di `mcp:<client name>`. Il comportamento senza di esso è invariato, e il token statico continua a funzionare accanto (senza token statico impostato, entra solo un JWT verificato).
 
 | Variabile | Valore del chart | Cosa fa |
 |---|---|---|

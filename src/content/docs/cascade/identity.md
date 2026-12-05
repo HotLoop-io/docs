@@ -114,7 +114,7 @@ group filter `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(obj
 id `entryUUID`, email `mail`, name `cn`.
 
 The defaults for `ad`: a user is found by `sAMAccountName` or by user principal
-name, so `alice` and `alice@plant.example` both work, and a disabled account is
+name, so `helpdesk` and `helpdesk@plant.example` both work, and a disabled account is
 left out of the search. Groups use the nested-membership rule
 (`member:1.2.840.113556.1.4.1941:={dn}`), so someone in a group that is inside a
 mapped group gets the role too. The id is `objectGUID`, written as a GUID, email

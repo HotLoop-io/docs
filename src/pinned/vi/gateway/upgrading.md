@@ -1,6 +1,6 @@
 ---
 title: "Nâng cấp HotLoop Gateway lên {{hotloop}}"
-description: "Từ 4.22.1 chỉ là một lần helm upgrade với ba migration mới. Từ 4.18.11 agent có thể ghi. Từ 4.18.10 cơ sở dữ liệu chuyển sang PostgreSQL 17."
+description: "Nâng cấp HotLoop Gateway từ bất kỳ bản phát hành nào. Sáu lộ trình: một lần helm upgrade đơn giản, ba migration thêm vào và chuyển sang PostgreSQL 17."
 sidebar:
   label: "Nâng cấp"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "ترقية HotLoop Gateway إلى {{hotloop}}"
-description: "من 4.22.1 هي أمر helm upgrade واحد مع ثلاث عمليات ترحيل جديدة. من 4.18.11 يستطيع الوكلاء الكتابة. ومن 4.18.10 تنتقل قاعدة البيانات إلى PostgreSQL 17."
+description: "رقِّ HotLoop Gateway من أي إصدار. تغطي ستة مسارات أمر helm upgrade البسيط وثلاث عمليات ترحيل مضافة والانتقال إلى PostgreSQL 17."
 sidebar:
   label: "الترقية"
 ---

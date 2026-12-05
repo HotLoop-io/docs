@@ -31,7 +31,7 @@ Definisjoner er operatørredigerte data, lagret i databasen som enheter, tagger,
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ Definisjoner er operatørredigerte data, lagret i databasen som enheter, tagger,
 | `aggregations` | Én eller flere av `min`, `max`, `avg`, `first`, `last` eller `count`, hver høyst én gang. |
 | `schedule` | Se nedenfor. |
 | `format` | `csv`, `html` eller `both`. Standard er `csv`. |
-| `recipients` | Valgfritt. Bare enkle adresser (`ops@example.com`, ikke `Ops <ops@example.com>`). Høyst 20. |
+| `recipients` | Valgfritt. Bare enkle adresser (`support@example.com`, ikke `Support <support@example.com>`). Høyst 20. |
 | `retain` | Hvor mange kjøringer som beholdes. 1 til 1000. Standard er 30. |
 
 `PUT` erstatter hele definisjonen. En klient kan lese en rapport, endre ett felt og sende den tilbake som den er: de skrivebeskyttede feltene serveren legger til (`nextRunAt`, `lastRun`, `lastRunAt`, `createdAt` og `updatedAt`) godtas og ignoreres.

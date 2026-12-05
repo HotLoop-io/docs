@@ -31,7 +31,7 @@ description: "أرقام السجل التاريخي وفق جدول بصيغة 
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ description: "أرقام السجل التاريخي وفق جدول بصيغة 
 | `aggregations` | واحد أو أكثر من `min` و`max` و`avg` و`first` و`last` و`count`، كل منها مرة واحدة على الأكثر. |
 | `schedule` | انظر أدناه. |
 | `format` | `csv` أو `html` أو `both`. الافتراضي `csv`. |
-| `recipients` | اختياري. عناوين بسيطة فقط (`ops@example.com`، لا `Ops <ops@example.com>`). 20 على الأكثر. |
+| `recipients` | اختياري. عناوين بسيطة فقط (`support@example.com`، لا `Support <support@example.com>`). 20 على الأكثر. |
 | `retain` | عدد مرات التشغيل المحتفظ بها. من 1 إلى 1000. الافتراضي 30. |
 
 يستبدل `PUT` التعريف بأكمله. يستطيع العميل قراءة تقرير وتغيير حقل وإعادته كما هو: الحقول للقراءة فقط التي يضيفها الخادم (`nextRunAt` و`lastRun` و`lastRunAt` و`createdAt` و`updatedAt`) تُقبل وتُتجاهل.

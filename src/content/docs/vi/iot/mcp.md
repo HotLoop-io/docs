@@ -30,7 +30,7 @@ Việc kiểm tra token nằm trước bộ xử lý, nên một bên gọi chư
 
 ### Với đăng nhập Vord hoặc khẳng định từ hub
 
-Token tĩnh cho biết máy khách nào đã gọi; nó không thể cho biết người nào. Khi đặt OIDC, `/mcp` cũng nhận `Authorization: Bearer <jwt>`, và email của người đã xác minh trở thành tác nhân kiểm toán: một lần ghi được ghi nhận là `mcp:pat@example.com` thay vì `mcp:<client name>`. Hành vi khi không đặt nó không đổi, và token tĩnh vẫn hoạt động bên cạnh (khi không đặt token tĩnh, chỉ JWT đã xác minh mới vào được).
+Token tĩnh cho biết máy khách nào đã gọi; nó không thể cho biết người nào. Khi đặt OIDC, `/mcp` cũng nhận `Authorization: Bearer <jwt>`, và email của người đã xác minh trở thành tác nhân kiểm toán: một lần ghi được ghi nhận là `mcp:support@example.com` thay vì `mcp:<client name>`. Hành vi khi không đặt nó không đổi, và token tĩnh vẫn hoạt động bên cạnh (khi không đặt token tĩnh, chỉ JWT đã xác minh mới vào được).
 
 | Biến | Giá trị chart | Tác dụng |
 |---|---|---|

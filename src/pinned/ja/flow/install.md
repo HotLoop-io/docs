@@ -1,6 +1,6 @@
 ---
 title: "Podman と Helm で Flow を導入"
-description: "HotLoop Flow {{flow}} を Podman、Quadlet、Helm、またはソースから実行します。ロックされた状態で起動するので、先に管理者パスワードを設定してください。"
+description: "HotLoop Flow を Podman、Quadlet、Helm、またはソースから実行します。ロックされた状態で起動するので、先に管理者パスワードを設定してください。"
 sidebar:
   label: "インストール"
 ---

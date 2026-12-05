@@ -75,7 +75,7 @@ curl -X PUT $CASCADE/api/v1/projects/$PROJECT/members/$USER -d '{"role":"line-le
 
 `ldap`의 기본값: 사용자 필터 `(&(objectClass=inetOrgPerson)(uid={username}))`, 그룹 필터 `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`, ID `entryUUID`, 이메일 `mail`, 이름 `cn`.
 
-`ad`의 기본값: 사용자는 `sAMAccountName` 또는 사용자 계정 이름(UPN)으로 찾으므로 `alice`와 `alice@plant.example` 둘 다 작동하고, 비활성 계정은 검색에서 빠집니다. 그룹은 중첩 멤버십 규칙(`member:1.2.840.113556.1.4.1941:={dn}`)을 쓰므로, 매핑된 그룹 안에 들어 있는 그룹의 구성원도 그 역할을 받습니다. ID는 `objectGUID`를 GUID로 적은 것, 이메일은 `mail`, 이름은 `displayName`입니다.
+`ad`의 기본값: 사용자는 `sAMAccountName` 또는 사용자 계정 이름(UPN)으로 찾으므로 `helpdesk`와 `helpdesk@plant.example` 둘 다 작동하고, 비활성 계정은 검색에서 빠집니다. 그룹은 중첩 멤버십 규칙(`member:1.2.840.113556.1.4.1941:={dn}`)을 쓰므로, 매핑된 그룹 안에 들어 있는 그룹의 구성원도 그 역할을 받습니다. ID는 `objectGUID`를 GUID로 적은 것, 이메일은 `mail`, 이름은 `displayName`입니다.
 
 ### 알아 두어야 할 점
 

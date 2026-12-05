@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 Passordet er et tilgangstoken fra git-serveren, og det legges i `HOTLOOP_FLOW_GIT_PASSWORD` fra en Secret, aldri i filen (`HOTLOOP_FLOW_GIT_URL` og `HOTLOOP_FLOW_GIT_USERNAME` virker også). En URL med passord i avvises ved oppstart, så URL-en alltid kan logges. Bare `http://` og `https://`: containerimaget har ingen git-binærfil for `file://` og ingen nøkler for `ssh://`, og et speil som feiler på hver push er verre enn et som nekter å starte. Tilbakerullinger og oppstartsgrunnlinjer sier hva de er i committen, og hver commit bærer en `Flow-Deployment: N`-trailer, som er hvordan en omstartet prosess, eller en der klonen ble slettet, tar opp igjen akkurat der repositoryet sier den kom til, uten duplikat.

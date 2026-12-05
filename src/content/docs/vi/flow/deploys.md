@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 Mật khẩu là một token truy cập từ máy chủ git, và nó đi vào `HOTLOOP_FLOW_GIT_PASSWORD` từ một Secret, không bao giờ vào tệp (`HOTLOOP_FLOW_GIT_URL` và `HOTLOOP_FLOW_GIT_USERNAME` cũng dùng được). Một URL có mật khẩu bên trong bị từ chối lúc khởi động, nên URL luôn có thể được ghi nhật ký. Chỉ `http://` và `https://`: image không có tệp nhị phân git cho `file://` và không có khóa cho `ssh://`, và một bản sao thất bại ở mỗi lần push còn tệ hơn một bản sao từ chối khởi động. Các lần khôi phục và đường cơ sở lúc khởi động nói rõ chúng là gì trong commit, và mỗi commit mang một trailer `Flow-Deployment: N`, nhờ đó một tiến trình khởi động lại, hay một tiến trình có bản clone bị xóa, tiếp tục đúng chỗ mà kho mã nói nó đã tới, không trùng lặp.

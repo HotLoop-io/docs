@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 La contraseña es un token de acceso del servidor git, y va en `HOTLOOP_FLOW_GIT_PASSWORD` desde un Secret, nunca en el archivo (`HOTLOOP_FLOW_GIT_URL` y `HOTLOOP_FLOW_GIT_USERNAME` también funcionan). Una URL con contraseña se rechaza al arrancar, de modo que la URL siempre se puede registrar en el log. Solo `http://` y `https://`: la imagen no tiene binario de git para `file://` ni claves para `ssh://`, y un espejo que falla en cada push es peor que uno que se niega a arrancar. Las reversiones y las bases de arranque dicen lo que son en el commit, y cada commit lleva un trailer `Flow-Deployment: N`, que es como un proceso reiniciado, o uno cuyo clon se borró, retoma exactamente por donde dice el repositorio que iba, sin duplicados.

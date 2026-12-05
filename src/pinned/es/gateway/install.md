@@ -1,6 +1,6 @@
 ---
 title: "Instalar HotLoop Gateway {{hotloop}} con Helm"
-description: "Instale HotLoop Gateway {{hotloop}} desde el chart de Helm en k3s o cualquier Kubernetes, inicie sesión y ajuste lo importante antes de que lo vea una planta."
+description: "Instale HotLoop Gateway desde el chart de Helm en k3s o cualquier Kubernetes, inicie sesión y ajuste lo importante antes de que lo vea una planta."
 sidebar:
   label: "Instalación"
 ---

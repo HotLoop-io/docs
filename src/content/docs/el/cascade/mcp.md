@@ -61,7 +61,7 @@ curl -s -X POST https://cascade.plant.example/api/v1/api-keys \
 Δύο γραμμές για μια εγγραφή. Η γραμμή της ίδιας της διαδρομής έχει τον πράκτορα ως ενεργούντα, με τύπο `mcp`, το κλειδί, ποιανού είναι και τον πελάτη:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

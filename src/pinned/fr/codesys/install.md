@@ -1,6 +1,6 @@
 ---
 title: "Installer HotLoop for CODESYS"
-description: "Installez HotLoop for CODESYS depuis l'App Store d'EmberCORE ou avec Helm : ce qu'il faut au nœud, le Secret du profil, ce qu'il fait seul, comment le vérifier."
+description: "Installez HotLoop for CODESYS depuis l'App Store d'EmberCORE ou avec Helm : besoins du nœud, Secret du profil, ce qu'il fait seul, et comment vérifier."
 sidebar:
   label: "Installer"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Installer HotLoop Flow med Podman eller Helm"
-description: "Kjør HotLoop Flow {{flow}} med Podman eller Quadlet, på Kubernetes med Helm eller fra kildekoden. Den starter låst, så sett et administratorpassord først."
+description: "Kjør HotLoop Flow med Podman eller Quadlet, på Kubernetes med Helm eller fra kildekoden. Den starter låst, så sett et administratorpassord først."
 sidebar:
   label: "Installasjon"
 ---

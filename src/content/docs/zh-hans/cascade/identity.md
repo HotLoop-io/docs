@@ -75,7 +75,7 @@ curl -X PUT $CASCADE/api/v1/projects/$PROJECT/members/$USER -d '{"role":"line-le
 
 `ldap` 的默认值：用户过滤器 `(&(objectClass=inetOrgPerson)(uid={username}))`，组过滤器 `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`，ID `entryUUID`，电子邮件 `mail`，名称 `cn`。
 
-`ad` 的默认值：用户通过 `sAMAccountName` 或用户主体名称查找，所以 `alice` 和 `alice@plant.example` 都可以，已禁用的账号会被排除在搜索之外。组使用嵌套成员规则（`member:1.2.840.113556.1.4.1941:={dn}`），所以处于某个已映射组内部的组中的人，也会得到该角色。ID 是 `objectGUID`，写成 GUID，电子邮件 `mail`，名称 `displayName`。
+`ad` 的默认值：用户通过 `sAMAccountName` 或用户主体名称查找，所以 `helpdesk` 和 `helpdesk@plant.example` 都可以，已禁用的账号会被排除在搜索之外。组使用嵌套成员规则（`member:1.2.840.113556.1.4.1941:={dn}`），所以处于某个已映射组内部的组中的人，也会得到该角色。ID 是 `objectGUID`，写成 GUID，电子邮件 `mail`，名称 `displayName`。
 
 ### 需要了解
 

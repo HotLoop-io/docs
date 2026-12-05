@@ -1,6 +1,6 @@
 ---
 title: "Podman या Helm से HotLoop Flow इंस्टॉल करें"
-description: "HotLoop Flow {{flow}} को Podman या Quadlet से, Helm के साथ Kubernetes पर, या सोर्स से चलाएँ। यह लॉक होकर शुरू होता है, इसलिए पहले एडमिन पासवर्ड सेट करें।"
+description: "HotLoop Flow को Podman या Quadlet से, Helm के साथ Kubernetes पर, या सोर्स से चलाएँ। यह लॉक होकर शुरू होता है, इसलिए पहले एडमिन पासवर्ड सेट करें।"
 sidebar:
   label: "इंस्टॉल"
 ---

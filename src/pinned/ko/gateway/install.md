@@ -1,6 +1,6 @@
 ---
 title: "Gateway {{hotloop}} Helm 설치"
-description: "게시된 Helm 차트로 k3s 또는 모든 Kubernetes에 HotLoop Gateway {{hotloop}}를 설치하고, 로그인한 뒤 실제 공장에 보이기 전에 꼭 필요한 값을 설정합니다."
+description: "게시된 Helm 차트로 k3s 또는 모든 Kubernetes에 HotLoop Gateway를 설치하고, 로그인한 뒤 실제 공장에 보이기 전에 꼭 필요한 값을 설정합니다."
 sidebar:
   label: "설치"
 ---

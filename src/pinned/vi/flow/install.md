@@ -1,6 +1,6 @@
 ---
 title: "Cài đặt HotLoop Flow bằng Podman hoặc Helm"
-description: "Chạy HotLoop Flow {{flow}} bằng Podman hoặc Quadlet, trên Kubernetes bằng Helm, hoặc từ mã nguồn. Nó khởi động ở trạng thái khóa, nên hãy đặt mật khẩu quản trị."
+description: "Chạy HotLoop Flow bằng Podman hoặc Quadlet, trên Kubernetes bằng Helm, hoặc từ mã nguồn. Nó khởi động ở trạng thái khóa, nên hãy đặt mật khẩu quản trị."
 sidebar:
   label: "Cài đặt"
 ---

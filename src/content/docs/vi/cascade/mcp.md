@@ -61,7 +61,7 @@ Một yêu cầu không có khóa, có khóa sai, khóa đã thu hồi hoặc h�
 Hai dòng cho một lần ghi. Dòng của chính tuyến có tác tử làm chủ thể, với loại `mcp`, khóa, khóa của ai và ứng dụng khách:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Edge {{hotloop}} 導入"
-description: "HotLoop Edge {{hotloop}} を Helm で k3s に、または Podman Quadlet で産業用 PC にインストールし、OPC UA サーバーと Sparkplug 発行を有効にします。"
+description: "HotLoop Edge を Helm で k3s に、または Podman Quadlet で産業用 PC にインストールし、OPC UA サーバーと Sparkplug 発行を有効にします。"
 sidebar:
   label: "インストール"
 ---

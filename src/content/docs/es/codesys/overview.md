@@ -1,6 +1,6 @@
 ---
 title: "HotLoop for CODESYS: resumen"
-description: "HotLoop junto a un runtime de CODESYS: pantallas y alarmas para un PLC CODESYS, leídas por el servidor OPC UA del propio runtime, sin instalar nada en CODESYS."
+description: "HotLoop junto a un runtime CODESYS: pantallas y alarmas para un PLC CODESYS, leídas por el servidor OPC UA del runtime, sin instalar nada en CODESYS."
 sidebar:
   label: "Resumen"
 editUrl: false

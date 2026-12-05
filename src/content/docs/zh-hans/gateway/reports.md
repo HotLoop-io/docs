@@ -31,7 +31,7 @@ description: "按计划生成历史库数据，输出为 CSV 或 HTML，保存�
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ description: "按计划生成历史库数据，输出为 CSV 或 HTML，保存�
 | `aggregations` | `min`、`max`、`avg`、`first`、`last` 或 `count` 中的一个或多个，每个至多一次。 |
 | `schedule` | 见下文。 |
 | `format` | `csv`、`html` 或 `both`。默认为 `csv`。 |
-| `recipients` | 可选。仅限普通地址（`ops@example.com`，不能是 `Ops <ops@example.com>`）。至多 20 个。 |
+| `recipients` | 可选。仅限普通地址（`support@example.com`，不能是 `Support <support@example.com>`）。至多 20 个。 |
 | `retain` | 保留多少次运行。1 到 1000。默认为 30。 |
 
 `PUT` 会替换整个定义。客户端可以读取一份报表，修改一个字段，再原样发回：服务器添加的只读字段（`nextRunAt`、`lastRun`、`lastRunAt`、`createdAt` 和 `updatedAt`）会被接受并忽略。

@@ -61,7 +61,7 @@ curl -s -X POST https://cascade.plant.example/api/v1/api-keys \
 쓰기 하나에 행이 둘입니다. 경로 자체의 행은 에이전트를 행위자로 하며, 유형 `mcp`, 키, 키의 소유자, 클라이언트가 들어 있습니다.
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

@@ -1,6 +1,6 @@
 ---
 title: "Installer HotLoop Gateway {{hotloop}} avec Helm"
-description: "Installez HotLoop Gateway {{hotloop}} depuis le chart Helm publié sur k3s ou tout Kubernetes, connectez-vous et réglez l'essentiel avant qu'une usine ne le voie."
+description: "Installez HotLoop Gateway depuis le chart Helm publié sur k3s ou tout Kubernetes, connectez-vous et réglez l'essentiel avant qu'une usine ne le voie."
 sidebar:
   label: "Installation"
 ---

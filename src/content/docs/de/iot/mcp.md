@@ -30,7 +30,7 @@ Der Endpunkt ist nie offen. Starten Sie die Binärdatei ohne `HOTLOOP_MCP_TOKEN`
 
 ### Mit einer Vord-Anmeldung oder einer Hub-Assertion
 
-Das statische Token sagt, welcher Client aufgerufen hat; es kann nicht sagen, welche Person. Bei gesetztem OIDC nimmt `/mcp` auch `Authorization: Bearer <jwt>` an, und die E-Mail der verifizierten Person wird zum Audit-Akteur: ein Schreibvorgang landet als `mcp:pat@example.com` statt als `mcp:<client name>`. Das Verhalten ohne OIDC bleibt unverändert, und das statische Token funktioniert daneben weiter (ohne gesetztes statisches Token kommt nur ein verifiziertes JWT hinein).
+Das statische Token sagt, welcher Client aufgerufen hat; es kann nicht sagen, welche Person. Bei gesetztem OIDC nimmt `/mcp` auch `Authorization: Bearer <jwt>` an, und die E-Mail der verifizierten Person wird zum Audit-Akteur: ein Schreibvorgang landet als `mcp:support@example.com` statt als `mcp:<client name>`. Das Verhalten ohne OIDC bleibt unverändert, und das statische Token funktioniert daneben weiter (ohne gesetztes statisches Token kommt nur ein verifiziertes JWT hinein).
 
 | Variable | Chart-Wert | Zweck |
 |---|---|---|

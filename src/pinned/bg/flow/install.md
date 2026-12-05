@@ -1,6 +1,6 @@
 ---
 title: "Инсталиране на HotLoop Flow с Podman или Helm"
-description: "Стартирайте HotLoop Flow {{flow}} с Podman или Quadlet, в Kubernetes с Helm или от кода. Стартира заключен, затова първо задайте администраторска парола."
+description: "Стартирайте HotLoop Flow с Podman или Quadlet, в Kubernetes с Helm или от кода. Стартира заключен, затова първо задайте администраторска парола."
 sidebar:
   label: "Инсталиране"
 ---

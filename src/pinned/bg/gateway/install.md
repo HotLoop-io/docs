@@ -1,6 +1,6 @@
 ---
 title: "Инсталиране на HotLoop Gateway {{hotloop}} с Helm"
-description: "Инсталирайте HotLoop Gateway {{hotloop}} от публикуваната Helm диаграма на k3s или всеки Kubernetes, влезте и задайте най-важното, преди да го види реален завод."
+description: "Инсталирайте HotLoop Gateway от публикуваната Helm диаграма на k3s или всеки Kubernetes, влезте и задайте най-важното, преди да го види реален завод."
 sidebar:
   label: "Инсталиране"
 ---

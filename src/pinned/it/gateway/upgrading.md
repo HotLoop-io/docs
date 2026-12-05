@@ -1,6 +1,6 @@
 ---
 title: "Aggiornare HotLoop Gateway a {{hotloop}}"
-description: "Da 4.22.1 è un helm upgrade con tre migrazioni in più. Da 4.18.11 gli agenti possono scrivere. Da 4.18.10 il database passa a PostgreSQL 17."
+description: "Aggiorni HotLoop Gateway da qualsiasi versione. Sei percorsi coprono un helm upgrade semplice, tre migrazioni aggiunte e il passaggio a PostgreSQL 17."
 sidebar:
   label: "Aggiornamento"
 ---

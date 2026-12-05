@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Gateway {{hotloop}} mit Helm installieren"
-description: "HotLoop Gateway {{hotloop}} aus dem veröffentlichten Helm-Chart auf k3s oder Kubernetes installieren, anmelden und einstellen, was zählt, bevor ein Werk es sieht."
+description: "HotLoop Gateway aus dem veröffentlichten Helm-Chart auf k3s oder Kubernetes installieren, anmelden und einstellen, was zählt, bevor ein Werk es sieht."
 sidebar:
   label: "Installation"
 ---

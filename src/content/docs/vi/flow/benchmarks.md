@@ -1,6 +1,6 @@
 ---
 title: "Kiểm thử hiệu năng"
-description: "Thời gian khởi động, bộ nhớ, thông lượng và độ trễ đo được của Flow trên máy tính để bàn và Raspberry Pi 5, những con số này không phải là gì và cách chạy lại."
+description: "Thời gian khởi động, bộ nhớ, thông lượng và độ trễ đo được của Flow trên máy tính để bàn và Raspberry Pi 5, các con số không phải là gì, cách chạy lại."
 ---
 
 Chỉ có số liệu tuyệt đối. Một bảng so sánh song song thay đổi mỗi khi hộp thay đổi, và rốt cuộc mô tả thứ kia nhiều hơn thứ này.

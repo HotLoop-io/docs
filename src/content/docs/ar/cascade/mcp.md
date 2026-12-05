@@ -61,7 +61,7 @@ curl -s -X POST https://cascade.plant.example/api/v1/api-keys \
 سطران لكل عملية كتابة. سطر المسار نفسه يكون الوكيل فيه هو الفاعل، بنوع `mcp`، والمفتاح، ولمن هو، والعميل:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

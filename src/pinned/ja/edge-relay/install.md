@@ -1,6 +1,6 @@
 ---
 title: "Relay の Helm・Quadlet 導入"
-description: "HotLoop Edge Relay {{hotloop}} を、クラスターでは Helm で、Pi や産業用 PC では Podman Quadlet の systemd サービスとして動かします。ユニットファイルを全文掲載。"
+description: "HotLoop Edge Relay を、クラスターでは Helm で、Pi や産業用 PC では Podman Quadlet の systemd サービスとして動かします。ユニットファイルを全文掲載。"
 sidebar:
   label: "インストール"
 ---

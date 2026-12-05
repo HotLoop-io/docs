@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 密码是 git 服务器的访问令牌，通过 Secret 放进 `HOTLOOP_FLOW_GIT_PASSWORD`，绝不放进文件（`HOTLOOP_FLOW_GIT_URL` 和 `HOTLOOP_FLOW_GIT_USERNAME` 也可用）。带有密码的 URL 在启动时会被拒绝，所以 URL 始终可以记入日志。仅支持 `http://` 和 `https://`：镜像里没有用于 `file://` 的 git 二进制，也没有用于 `ssh://` 的密钥，而每次推送都失败的镜像比拒绝启动的镜像更糟。回滚和启动基线会在提交中说明自己是什么，并且每次提交都带有 `Flow-Deployment: N` 尾注，重启后的进程，或克隆被清除的进程，就靠它从仓库所说的位置准确接着往下走，不会重复。

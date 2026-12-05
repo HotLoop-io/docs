@@ -1,6 +1,6 @@
 ---
 title: "Helm या Quadlet से Edge Relay इंस्टॉल करें"
-description: "HotLoop Edge Relay {{hotloop}} को क्लस्टर पर Helm से चलाएँ, या Pi या औद्योगिक PC पर Podman Quadlet के systemd सेवा के रूप में। यूनिट फ़ाइलें पूरी दी गई हैं।"
+description: "HotLoop Edge Relay को क्लस्टर पर Helm से चलाएँ, या Pi या औद्योगिक PC पर Podman Quadlet के systemd सेवा के रूप में। यूनिट फ़ाइलें पूरी दी गई हैं।"
 sidebar:
   label: "इंस्टॉल"
 ---

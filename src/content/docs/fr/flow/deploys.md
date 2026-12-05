@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 Le mot de passe est un jeton d'accès du serveur git, et il va dans `HOTLOOP_FLOW_GIT_PASSWORD` depuis un Secret, jamais dans le fichier (`HOTLOOP_FLOW_GIT_URL` et `HOTLOOP_FLOW_GIT_USERNAME` fonctionnent aussi). Une URL contenant un mot de passe est refusée au démarrage, si bien que l'URL peut toujours être journalisée. `http://` et `https://` seulement : l'image n'a pas de binaire git pour `file://` ni de clés pour `ssh://`, et un miroir qui échoue à chaque push est pire qu'un miroir qui refuse de démarrer. Les retours arrière et les bases de démarrage disent ce qu'ils sont dans le commit, et chaque commit porte un trailer `Flow-Deployment: N`, ce qui permet à un processus redémarré, ou dont le clone a été effacé, de reprendre exactement là où le dépôt dit qu'il en était, sans doublon.

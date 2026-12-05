@@ -1,7 +1,7 @@
 ---
 reviewed: hotloop=4.24.4
 title: "Install the Edge Relay with Helm or Quadlet"
-description: "Run HotLoop Edge Relay {{hotloop}} on a cluster with Helm, or on a Pi or industrial PC as a systemd service with Podman Quadlet. The unit files are here in full."
+description: "Run HotLoop Edge Relay on a cluster with Helm. Or run it on a Pi or industrial PC with Podman Quadlet. Unit files are here."
 sidebar:
   label: "Install"
 ---

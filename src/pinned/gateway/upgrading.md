@@ -1,7 +1,7 @@
 ---
 reviewed: hotloop=4.24.4
 title: "Upgrading HotLoop Gateway to {{hotloop}}"
-description: "From 4.22.1 it is a helm upgrade with three added migrations. From 4.18.11 agents can write. From 4.18.10 the database moves to PostgreSQL 17."
+description: "Upgrade HotLoop Gateway from any release. Six paths cover a plain helm upgrade, three added migrations, and the move to PostgreSQL 17."
 sidebar:
   label: "Upgrading"
 ---

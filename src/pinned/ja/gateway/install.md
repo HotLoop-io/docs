@@ -1,6 +1,6 @@
 ---
 title: "Gateway {{hotloop}} Helm 導入"
-description: "公開されている Helm チャートから HotLoop Gateway {{hotloop}} を k3s や任意の Kubernetes にインストールし、サインインして、実際の工場に見せる前に大事な設定を済ませます。"
+description: "公開されている Helm チャートから HotLoop Gateway を k3s や任意の Kubernetes にインストールし、サインインして、実際の工場に見せる前に大事な設定を済ませます。"
 sidebar:
   label: "インストール"
 ---

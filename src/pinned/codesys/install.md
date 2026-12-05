@@ -1,6 +1,6 @@
 ---
 title: "Install HotLoop for CODESYS"
-description: "Install HotLoop for CODESYS from the EmberCORE App Store or with Helm: what the node needs, the profile Secret, what it does by itself, and how to check it."
+description: "Install HotLoop for CODESYS from the EmberCORE App Store or with Helm. See what the node needs, what it does itself, and how to check it."
 sidebar:
   label: "Install"
 ---

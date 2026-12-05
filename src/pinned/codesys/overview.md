@@ -1,6 +1,6 @@
 ---
 title: "HotLoop for CODESYS"
-description: "HotLoop beside a CODESYS runtime: the screens and alarms for a CODESYS PLC, read through the runtime's own OPC UA server, with nothing installed in CODESYS."
+description: "HotLoop sits beside a CODESYS runtime. It shows screens and alarms for a CODESYS PLC over the runtime's own OPC UA server. Nothing is installed in CODESYS."
 sidebar:
   label: "Overview"
 ---

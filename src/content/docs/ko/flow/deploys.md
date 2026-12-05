@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 비밀번호는 git 서버의 액세스 토큰이며, 파일이 아니라 Secret에서 `HOTLOOP_FLOW_GIT_PASSWORD`로 들어갑니다(`HOTLOOP_FLOW_GIT_URL`과 `HOTLOOP_FLOW_GIT_USERNAME`도 사용할 수 있습니다). 비밀번호가 들어 있는 URL은 시작할 때 거부되므로 URL은 언제나 로그에 남길 수 있습니다. `http://`와 `https://`만 지원합니다. 이미지에는 `file://`용 git 바이너리도 `ssh://`용 키도 없으며, 푸시마다 실패하는 미러는 시작을 거부하는 미러보다 나쁩니다. 롤백과 시작 기준선은 커밋에서 자신이 무엇인지 밝히고, 모든 커밋은 `Flow-Deployment: N` 트레일러를 가지며, 이것으로 재시작한 프로세스나 클론이 지워진 프로세스가 저장소가 말하는 지점에서 중복 없이 정확히 이어갑니다.

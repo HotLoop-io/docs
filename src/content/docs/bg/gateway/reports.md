@@ -31,7 +31,7 @@ description: "Числа от историка по график като CSV и
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ description: "Числа от историка по график като CSV и
 | `aggregations` | Една или повече от `min`, `max`, `avg`, `first`, `last` или `count`, всяка най-много веднъж. |
 | `schedule` | Вижте по-долу. |
 | `format` | `csv`, `html` или `both`. По подразбиране `csv`. |
-| `recipients` | По избор. Само обикновени адреси (`ops@example.com`, не `Ops <ops@example.com>`). Най-много 20. |
+| `recipients` | По избор. Само обикновени адреси (`support@example.com`, не `Support <support@example.com>`). Най-много 20. |
 | `retain` | Колко изпълнения да се пазят. От 1 до 1000. По подразбиране 30. |
 
 `PUT` заменя цялата дефиниция. Клиент може да прочете отчет, да промени едно поле и да го върне такъв, какъвто е: полетата само за четене, които сървърът добавя (`nextRunAt`, `lastRun`, `lastRunAt`, `createdAt` и `updatedAt`), се приемат и се игнорират.

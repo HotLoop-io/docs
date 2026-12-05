@@ -50,7 +50,7 @@ until it sends `Authorization: Bearer <that token>`.
 
 The static token says which client called; it cannot say which person. With
 OIDC set, `/mcp` also takes `Authorization: Bearer <jwt>`, and the verified
-person's email becomes the audit actor: a write lands as `mcp:pat@example.com`
+person's email becomes the audit actor: a write lands as `mcp:support@example.com`
 instead of `mcp:<client name>`. Behavior with it unset is unchanged, and the
 static token keeps working beside it (with no static token set, only a verified
 JWT gets in).

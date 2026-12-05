@@ -1,6 +1,6 @@
 ---
 title: "The profile"
-description: "The one input to HotLoop for CODESYS: a JSON file with a revision, the device and its variables, the alarms, and one screen, and how the provisioner applies it."
+description: "Feed HotLoop for CODESYS one JSON file. It holds a revision, the device and its variables, alarms, and one screen."
 sidebar:
   label: "The profile"
 ---

@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 パスワードは git サーバーのアクセストークンで、ファイルではなく Secret から `HOTLOOP_FLOW_GIT_PASSWORD` に入れます(`HOTLOOP_FLOW_GIT_URL` と `HOTLOOP_FLOW_GIT_USERNAME` も使えます)。パスワードを含む URL は起動時に拒否されるので、URL はいつでもログに出せます。`http://` と `https://` のみです。イメージには `file://` 用の git バイナリも `ssh://` 用の鍵もなく、プッシュのたびに失敗するミラーは、起動を拒否するミラーより悪いからです。ロールバックと起動時のベースラインは、コミットの中で自分が何であるかを示し、すべてのコミットに `Flow-Deployment: N` トレーラーが付きます。これにより、再起動したプロセスや、クローンが消えたプロセスが、リポジトリが示す地点から、重複なしにそのまま再開します。

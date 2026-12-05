@@ -75,7 +75,7 @@ Ce sont tous des variables d'environnement. Avec le chart Helm, mettez-les dans 
 
 Les valeurs par défaut de `ldap` : filtre d'utilisateur `(&(objectClass=inetOrgPerson)(uid={username}))`, filtre de groupe `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`, identifiant `entryUUID`, e-mail `mail`, nom `cn`.
 
-Les valeurs par défaut de `ad` : un utilisateur est trouvé par `sAMAccountName` ou par nom d'utilisateur principal, si bien que `alice` et `alice@plant.example` fonctionnent tous les deux, et un compte désactivé est écarté de la recherche. Les groupes utilisent la règle d'appartenance imbriquée (`member:1.2.840.113556.1.4.1941:={dn}`) : quelqu'un qui est dans un groupe contenu dans un groupe associé reçoit donc aussi le rôle. L'identifiant est `objectGUID`, écrit en GUID, l'e-mail `mail`, le nom `displayName`.
+Les valeurs par défaut de `ad` : un utilisateur est trouvé par `sAMAccountName` ou par nom d'utilisateur principal, si bien que `helpdesk` et `helpdesk@plant.example` fonctionnent tous les deux, et un compte désactivé est écarté de la recherche. Les groupes utilisent la règle d'appartenance imbriquée (`member:1.2.840.113556.1.4.1941:={dn}`) : quelqu'un qui est dans un groupe contenu dans un groupe associé reçoit donc aussi le rôle. L'identifiant est `objectGUID`, écrit en GUID, l'e-mail `mail`, le nom `displayName`.
 
 ### Bon à savoir
 

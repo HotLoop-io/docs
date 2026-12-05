@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Flow, el motor de flujos visual"
-description: "Un motor de flujos visual para la planta en un solo binario Go, con un tope en cada cola, despliegues revisables y sus flujos de Node-RED cargados sin cambios."
+description: "Un motor de flujos visual para la planta en un binario Go, con un tope en cada cola, despliegues revisables y sus flujos de Node-RED cargados sin cambios."
 ---
 
 **Cablee la planta. Revísela como código.**

@@ -1,6 +1,6 @@
 ---
 title: "Gateway를 {{hotloop}}로 업그레이드"
-description: "4.22.1부터는 마이그레이션 3개가 추가된 helm upgrade 한 번이면 됩니다. 4.18.11부터 에이전트가 쓸 수 있고, 4.18.10부터 DB가 PostgreSQL 17로 바뀝니다."
+description: "어떤 릴리스에서든 HotLoop Gateway를 업그레이드합니다. 단순한 helm upgrade, 추가된 마이그레이션 3개, PostgreSQL 17 전환까지 여섯 가지 경로를 다룹니다."
 sidebar:
   label: "업그레이드"
 ---
