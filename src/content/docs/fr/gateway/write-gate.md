@@ -1,6 +1,6 @@
 ---
 title: "La porte d'écriture : écritures sûres"
-description: "Toute écriture, depuis un écran, l'API, une règle, un script, une recette ou un agent, passe par une fonction. Ce qu'elle vérifie et ce que répondent les refus."
+description: "Toute écriture, d'où qu'elle vienne (écran, API, règle, script, recette, agent), passe par une fonction. Ce qu'elle vérifie, ce que disent les refus."
 sidebar:
   label: "La porte d'écriture"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "MCP in beide Richtungen"
-description: "Ein Agent kann einen Flow als Werkzeug aufrufen, und ein Flow kann ein Werkzeug auf jedem MCP-Server aufrufen, mit drei Knoten und einem Konfigurationsknoten."
+description: "Ein Agent kann einen Flow als Werkzeug aufrufen, ein Flow ein Werkzeug auf jedem MCP-Server, mit drei Knoten und einem Konfigknoten."
 ---
 
 Ein Agent, der das Model Context Protocol spricht, kann einen Flow als Werkzeug aufrufen, und ein Flow kann ein Werkzeug auf jedem MCP-Server aufrufen, auch auf dem von HotLoop. Das erledigen drei Knoten und ein Konfigurationsknoten: `mcp tool` und `mcp result` stellen einen Flow bereit, `mcp client` ruft über eine `hotloop-flow-mcp-server`-Verbindung nach außen auf. Wenn Sie nur Sensoren mit Dashboards verbinden, können Sie das alles überspringen: Ein Flow, der keinen dieser Knoten nutzt, macht nie einen MCP-Aufruf, und die einzigen Werkzeuge, die Flow selbst bereitstellt, sind die, die seine Flows lesen und ändern ([weiter unten](#die-eigenen-werkzeuge-von-flow)).

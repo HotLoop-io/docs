@@ -1,6 +1,6 @@
 ---
 title: "Was auf der Leitung steht"
-description: "Die NetworkMessage und DataSetMessage, die HotLoop Transmitter sendet, Byte für Byte, mit den Abschnitten aus OPC 10000-14 und 10000-6, die jede definieren."
+description: "NetworkMessage und DataSetMessage von HotLoop Transmitter, Byte für Byte, mit den Abschnitten aus OPC 10000-14 und 10000-6, die sie definieren."
 ---
 
 Jedes Byte unten stammt aus OPC 10000-14 (Teil 14, PubSub) Version 1.05 und OPC 10000-6 (Teil 6, Mappings), gelesen auf reference.opcfoundation.org am 2026-10-31. Die Abschnittsnummern sind die, die Sie aufschlagen, wenn ein Byte falsch aussieht. Nichts hiervon wurde durch den Blick auf die Pakete eines anderen Herstellers gelernt.

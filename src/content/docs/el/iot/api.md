@@ -2016,7 +2016,7 @@ ISA-18.2: η ενεργοποίηση, η αναγνώριση και η επι�
 Η πολιτική κλιμάκωσης συναγερμών, τα κανάλια που μπορεί να κατονομάσει ένα βήμα και οι αλυσίδες που είναι ανοιχτές αυτή τη στιγμή. Το `available` είναι `false`, με απενεργοποιημένη πολιτική και χωρίς κανάλια, όταν το `HOTLOOP_NOTIFY_ENABLED` δεν είναι ορισμένο· η απάντηση παραμένει `200`. Μόνο για διαχειριστές τόσο για ανάγνωση όσο και για εγγραφή: η πολιτική περιέχει τα ntfy topics των ανθρώπων, που σε διακομιστή που τον φτάνει ο καθένας είναι κωδικοί πρόσβασης.
 
 ```json
-{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
+{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
 ```
 
 Τα `channels` είναι αυτά που έχει ρυθμίσει αυτό το HotLoop, που είναι όλα όσα μπορεί να κατονομάσει ένα βήμα. Το `active` είναι κάθε συναγερμός που διατρέχει την αλυσίδα: πόσες αποστολές έχουν φύγει από όσες έχει η πολιτική (βήματα, μετά επαναλήψεις), και πότε είναι η επόμενη. Αν δεν έχει αποθηκευτεί τίποτα ακόμη είναι `{"policy":{"enabled":false},...}`: απενεργοποιημένη, χωρίς τίποτα μέσα.
@@ -2027,7 +2027,7 @@ ISA-18.2: η ενεργοποίηση, η αναγνώριση και η επι�
 
 ```json
 {"enabled":true,"minPriority":"high",
- "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],
+ "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],
  "steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],
  "repeatEveryMinutes":15,"repeatTimes":2}
 ```
@@ -2085,7 +2085,7 @@ ISA-18.2: η ενεργοποίηση, η αναγνώριση και η επι�
 ### `GET /api/reports`
 
 ```json
-{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["shift-lead@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
+{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["dispatch@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
 ```
 
 Κάθε ορισμός φέρει `nextRunAt` και την πιο πρόσφατη εκτέλεσή του ως `lastRun`.
@@ -2111,7 +2111,7 @@ ISA-18.2: η ενεργοποίηση, η αναγνώριση και η επι�
 Τον εκτελεί τώρα και περιμένει. Το `?deliver=false` τον παράγει και τον αποθηκεύει χωρίς να στείλει email σε κανέναν, για να δοκιμάσετε έναν ορισμό. Το `200` σημαίνει ότι η εκτέλεση έγινε· το δικό της `status` λέει αν η αναφορά δούλεψε. Μια εκτέλεση που αποτυγχάνει είναι αποτέλεσμα, όχι κακό αίτημα, και καταγράφεται και στις δύο περιπτώσεις.
 
 ```json
-{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["shift-lead@example.com"]}
+{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["dispatch@example.com"]}
 ```
 
 `400` για `deliver` που δεν είναι true ή false, `404` για άγνωστη αναφορά.

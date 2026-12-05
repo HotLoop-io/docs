@@ -1,6 +1,6 @@
 ---
 title: "Blueprint di regole"
-description: "Scrivi una regola una volta, con degli spazi vuoti, e compilala per ogni pompa. Ogni regola tiene la sua versione del blueprint: una modifica non ne cambia 40."
+description: "Scrivi una regola una volta, con spazi vuoti, e compilala per ogni pompa. Ogni regola tiene la sua versione del blueprint: una modifica non ne cambia 40."
 ---
 
 Un blueprint è una regola scritta una volta sola, con degli spazi vuoti. «Quando *questo motore* è in funzione da più di *questo tempo*, segnalalo e fermalo se *te lo chiedo io*.» Chi sa che cosa deve fare la regola la scrive una volta. Tutti gli altri compilano gli spazi, per pompa, per serbatoio, per linea, e ottengono alla fine un'automazione normale.

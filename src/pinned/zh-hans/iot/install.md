@@ -1,6 +1,6 @@
 ---
 title: "安装 HotLoop IoT {{hotloop}}"
-description: "用 Helm 在 k3s 上，或在 Pi 或小型 PC 上以 Podman Quadlet 的 systemd 服务方式，搭配 PostgreSQL 或 SQLite 文件安装 HotLoop IoT {{hotloop}}。"
+description: "用 Helm 在 k3s 上，或在小型 PC 上以 Podman Quadlet 的 systemd 服务方式，搭配 PostgreSQL 或 SQLite 文件安装 HotLoop IoT。"
 sidebar:
   label: "安装"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Plafonds de file"
-description: "Un plafond sur chaque file, une règle pour ce qui arrive au plafond et un graphique de chaque message qui n'a pas tenu, avant l'arrêt par manque de mémoire."
+description: "Un plafond sur chaque file, une règle pour ce qui l'atteint et un graphique de chaque message écarté, avant l'arrêt par manque de mémoire."
 ---
 
 Voilà tout le projet. La défaillance typique d'un moteur de flux sur un boîtier en périphérie est un pod qui gonfle en silence jusqu'à ce que le kubelet le tue, et le journal qu'il laisse n'explique rien à celui qui tient l'astreinte. Alors chaque endroit où un message ou un octet peut s'accumuler a un plafond, et chaque plafond est une décision écrite et documentée dans [Compatibilité Node-RED](/fr/flow/compatibility/), pas une limite que nous avons fixée sans jamais la mentionner.

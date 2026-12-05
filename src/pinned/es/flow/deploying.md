@@ -1,6 +1,6 @@
 ---
 title: "Despliegue de Flow"
-description: "Flow en Kubernetes con Helm, en una máquina con Podman y Quadlet, o con un simple podman run, más las copias de seguridad y el secreto que nunca debe perder."
+description: "Flow en Kubernetes con Helm, en una máquina con Podman y Quadlet, o con un simple podman run, más copias de seguridad y el secreto que nunca debe perder."
 ---
 
 Tres vías de entrada, todas con la misma imagen, `ghcr.io/hotloop-io/hotloop-flow`, compilada para amd64 y arm64:

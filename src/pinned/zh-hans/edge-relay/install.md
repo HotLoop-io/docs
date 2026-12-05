@@ -1,6 +1,6 @@
 ---
 title: "Helm 与 Quadlet 安装 Relay"
-description: "在集群上用 Helm 运行 HotLoop Edge Relay，或在树莓派、工控机上用 Podman Quadlet 作为 systemd 服务运行。附完整的 unit 文件。"
+description: "在集群上用 Helm 运行 HotLoop Edge Relay，或在低成本盒子或工控机上用 Podman Quadlet 作为 systemd 服务运行。附完整的 unit 文件。"
 sidebar:
   label: "安装"
 ---

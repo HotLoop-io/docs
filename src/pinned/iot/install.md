@@ -1,7 +1,7 @@
 ---
 reviewed: hotloop=4.24.4
 title: "Install HotLoop IoT {{hotloop}}"
-description: "Install HotLoop IoT {{hotloop}} on k3s with Helm, or on a Pi or small PC as systemd services with Podman Quadlet, on PostgreSQL, or a SQLite file."
+description: "Install HotLoop IoT on k3s with Helm. Or run it on a small PC as systemd services with Podman Quadlet. Use PostgreSQL or a SQLite file."
 sidebar:
   label: "Install"
 ---

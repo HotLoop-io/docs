@@ -1,6 +1,6 @@
 ---
 title: "Météo"
-description: "Une station météo de toit en une seule entité, avec point de rosée, indice de chaleur et refroidissement éolien calculés sur le boîtier, sans service cloud."
+description: "Une station météo de toit en une seule entité, avec point de rosée, indice de chaleur et refroidissement éolien calculés sur la machine, sans cloud."
 ---
 
 Une station météo sur le toit de l'usine, comme une seule chose à l'écran. HotLoop n'appelle personne pour savoir qu'il pleut. C'est la station qui le dit : une Ecowitt ou une Tempest en MQTT, une Davis ou une Vaisala en Modbus, n'importe laquelle en OPC UA. Une mesure de l'une d'elles est déjà un tag, et une entité météo, ce sont les tags d'une station, chacun dans son rôle : la température, l'humidité, la pression, le vent, la pluie et l'ensoleillement.

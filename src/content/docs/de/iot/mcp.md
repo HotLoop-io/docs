@@ -1,6 +1,6 @@
 ---
 title: "Agentenzugriff"
-description: "Ein Agent liest die ganze Anlage und fasst nur an, was Sie scharf geschaltet haben, durch das Schreib-Gate, mit Begründung jedes Schreibvorgangs im Protokoll."
+description: "Ein Agent liest die Anlage und fasst nur an, was Sie scharf geschaltet haben, über das Schreib-Gate, mit Begründung zu jedem Schreibvorgang im Log."
 ---
 
 Das Gateway spricht MCP in beide Richtungen: Agenten können die Anlage lesen und steuern, und eine Automatisierungsregel kann ein Tool an anderer Stelle aufrufen.

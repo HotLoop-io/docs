@@ -2016,7 +2016,7 @@ Sendet jetzt eine synthetische Alarmbenachrichtigung über jeden konfigurierten 
 Die Alarmeskalationsrichtlinie, die Kanäle, die ein Schritt nennen darf, und die Ketten, die gerade offen sind. `available` ist `false`, mit abgeschalteter Richtlinie und ohne Kanäle, wenn `HOTLOOP_NOTIFY_ENABLED` nicht gesetzt ist; die Antwort ist trotzdem `200`. Nur für Administratoren, beim Lesen und beim Schreiben: Die Richtlinie enthält die ntfy-Topics von Personen, und das sind auf einem Server, den jeder erreicht, Passwörter.
 
 ```json
-{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
+{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
 ```
 
 `channels` sind die, die dieses HotLoop konfiguriert hat, und das ist alles, was ein Schritt nennen kann. `active` ist jeder Alarm, der gerade die Kette entlanggeführt wird: wie viele Sendungen von wie vielen, die die Richtlinie hat, hinausgegangen sind (Schritte, dann Wiederholungen), und wann die nächste fällig ist. Noch nichts gespeichert ist `{"policy":{"enabled":false},...}`: aus, mit nichts darin.
@@ -2027,7 +2027,7 @@ Ersetzt die ganze Richtlinie, kein Patch, und antwortet mit dem, was `GET` antwo
 
 ```json
 {"enabled":true,"minPriority":"high",
- "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],
+ "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],
  "steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],
  "repeatEveryMinutes":15,"repeatTimes":2}
 ```
@@ -2085,7 +2085,7 @@ Historian-Zusammenfassungen als CSV und HTML, nach Zeitplan, per E-Mail oder Dow
 ### `GET /api/reports`
 
 ```json
-{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["shift-lead@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
+{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["dispatch@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
 ```
 
 Jede Definition trägt `nextRunAt` und ihren jüngsten Lauf als `lastRun`.
@@ -2111,7 +2111,7 @@ Löscht sie samt ihren Läufen und Dateien und bricht einen laufenden Lauf ab. `
 Führt sie jetzt aus und wartet. `?deliver=false` erzeugt und speichert sie, ohne jemandem eine E-Mail zu senden, zum Ausprobieren einer Definition. `200` heißt, der Lauf hat stattgefunden; sein eigener `status` sagt, ob der Bericht funktioniert hat. Ein Lauf, der fehlschlägt, ist ein Ergebnis, keine fehlerhafte Anfrage, und wird in beiden Fällen aufgezeichnet.
 
 ```json
-{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["shift-lead@example.com"]}
+{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["dispatch@example.com"]}
 ```
 
 `400` für ein `deliver`, das nicht true oder false ist, `404` für einen unbekannten Bericht.

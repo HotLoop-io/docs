@@ -1,6 +1,6 @@
 ---
 title: "MQTT-Erkennung"
-description: "ESPHome, Zigbee2MQTT, Tasmota oder Shelly am Broker anmelden: Das Gerät erscheint schreibgeschützt, bis ein admin es annimmt und jeden Punkt scharf schaltet."
+description: "ESPHome, Zigbee2MQTT, Tasmota oder Shelly am Broker anmelden: Das Gerät erscheint nur lesbar, bis ein admin es annimmt und jeden Punkt freischaltet."
 ---
 
 Richten Sie ein Gerät auf den Broker von HotLoop, und es erscheint. Seine Sensoren lesen, seine Schalter zeigen ihren Zustand, seine Entitäten tragen die Namen, Einheiten und Klassen, die es angekündigt hat. Niemand tippt eine Tag-Liste.

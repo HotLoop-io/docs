@@ -1,6 +1,6 @@
 ---
 title: "Benchmark delle prestazioni"
-description: "Tempo di avvio, memoria, throughput e latenza misurati di Flow su un desktop e su un Raspberry Pi 5, cosa questi numeri non sono e come ripetere il test."
+description: "Tempo di avvio, memoria, throughput e latenza misurati di Flow su un desktop e su un box economico, cosa questi numeri non sono e come ripetere il test."
 ---
 
 Solo numeri assoluti. Una tabella affiancata si sposta ogni volta che cambia la macchina e finisce per descrivere l'altro prodotto più di questo.

@@ -1,6 +1,6 @@
 ---
 title: "IHM haute performance et IHM web"
-description: "Logiciel d'IHM haute performance et d'IHM web dans le navigateur. HotLoop Glass tourne sur un panneau, un mur et un téléphone. Gratuit, sans clé de licence."
+description: "Logiciel d'IHM haute performance et IHM web dans le navigateur. HotLoop Glass tourne sur un panneau, un mur, un téléphone. Gratuit, sans clé de licence."
 sidebar:
   label: "Glass"
 ---

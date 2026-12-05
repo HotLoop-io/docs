@@ -1,6 +1,6 @@
 ---
 title: "Métricas de Flow"
-description: "Las métricas de Prometheus que Flow expone por nodo, para que un cable saturado o una bandeja llena aparezcan en un gráfico antes de convertirse en una caída."
+description: "Las métricas de Prometheus que Flow expone por nodo, para que un cable saturado o una bandeja llena aparezcan en un gráfico antes de la caída."
 ---
 
 Prometheus en `/metrics`, por nodo, con las etiquetas `node` y `type` en todo lo que es por nodo. Sin sidecar exportador, porque una caja de borde no tiene espacio para uno y no debería hacerle falta un segundo contenedor para saber que su bandeja de entrada está llena.

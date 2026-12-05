@@ -1,7 +1,7 @@
 ---
 reviewed: hotloop=4.24.4
 title: "HotLoop IoT overview"
-description: "HotLoop IoT is the automation base: entities, automations, Glass screens, alarms, MQTT discovery, and every native driver, on SQLite or Postgres, built in Go."
+description: "HotLoop IoT is the automation base. It has entities, automations, Glass screens, alarms, MQTT discovery, and native drivers. It runs on SQLite or Postgres."
 sidebar:
   label: "Overview"
 ---

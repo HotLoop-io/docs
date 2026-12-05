@@ -1,6 +1,6 @@
 ---
 title: "Внедряване на Flow"
-description: "Flow в Kubernetes с Helm, на машина с Podman и Quadlet или с обикновен podman run, плюс резервни копия и единствената тайна, която никога не бива да губите."
+description: "Flow в Kubernetes с Helm, на машина с Podman и Quadlet или с обикновен podman run, плюс резервни копия и тайната, която не бива да губите."
 ---
 
 Три начина да влезете, всички със същия образ, `ghcr.io/hotloop-io/hotloop-flow`, изграден за amd64 и arm64:

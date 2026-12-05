@@ -1,6 +1,6 @@
 ---
 title: "Il server MCP"
-description: "Cascade ha un server MCP che legge e scrive: 91 strumenti, ciascuno una route dell'API con il proprio gestore, il suo permesso, un motivo e una riga di audit."
+description: "Cascade ha un server MCP che legge e scrive: 91 strumenti, ciascuno una route dell'API con gestore, permesso, motivo e riga di audit."
 ---
 
 Cascade ha un server MCP, e legge e scrive. Viene fornito attivo, su `/mcp`, allo stesso indirizzo dell'API e dell'editor, e un agente che si collega può fare ciò che può fare la persona titolare della sua chiave e nulla di più. Non c'è una modalità di sola lettura da aggirare, perché un server che un agente può guardare e non toccare è una pagina di stato, e ne hai già una.

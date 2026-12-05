@@ -74,7 +74,7 @@ export const PAGES = [
   { product: 'iot', group: 'The base', slug: 'iot/entities', repo: 'hotloop', file: 'docs/ENTITIES.md', title: 'Entities', description: 'The entity registry every automation, helper, script and screen is built on: ids that never change, domains, services and the API that reads them.' },
   { product: 'iot', group: 'The base', slug: 'iot/equipment', repo: 'hotloop', file: 'docs/EQUIPMENT.md', title: 'Plant tree', description: 'One ISA-95 tree of enterprise, site, area, line, cell, unit and equipment, plus labels, so rules and agents talk about the pump and not register 40001.' },
   { product: 'iot', group: 'The base', slug: 'iot/helpers', repo: 'hotloop', file: 'docs/HELPERS.md', title: 'Helpers', description: "The values a plant's people own, like a batch target or which shift is on: toggles, numbers, selects, text, counters, timers and schedules." },
-  { product: 'iot', group: 'The base', slug: 'iot/logbook', repo: 'hotloop', file: 'docs/LOGBOOK.md', title: 'Logbook', description: 'State changes, writes, alarms, rule runs and config changes on one timeline, for the plant, one area or one entity, so what happened right before is one list.' },
+  { product: 'iot', group: 'The base', slug: 'iot/logbook', repo: 'hotloop', file: 'docs/LOGBOOK.md', title: 'Logbook', description: 'State changes, writes, alarms, rule runs and config changes on one timeline for the plant, an area, or an entity. What happened right before is one list.' },
   { product: 'iot', group: 'The base', slug: 'iot/sun', repo: 'hotloop', file: 'docs/SUN.md', title: 'The sun', description: 'Sunrise, sunset, dawn, dusk and the sun position worked out on the box from a latitude and longitude, with no weather service and no internet.' },
   { product: 'iot', group: 'The base', slug: 'iot/weather', repo: 'hotloop', file: 'docs/WEATHER.md', title: 'Weather', description: 'A roof weather station as one entity, with the dew point, heat index and wind chill worked out on the box, and no cloud service called.' },
   { product: 'iot', group: 'The base', slug: 'iot/energy', repo: 'hotloop', file: 'docs/ENERGY.md', title: 'Energy', description: 'Meters kept in 15 minute buckets, a tariff that prices each bucket when it is made, a demand charge, shifts, and the cost of a unit made.' },
@@ -87,7 +87,7 @@ export const PAGES = [
 
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/dashboards', repo: 'hotloop', file: 'docs/DASHBOARDS.md', title: 'High Performance HMI and Web HMI', label: 'Glass', linkLabel: 'HotLoop Glass', description: 'High performance HMI and web HMI software in a browser. HotLoop Glass runs on a panel, a wall and a phone. Free, no license keys.' },
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/screen-file', repo: 'hotloop', file: 'docs/SCREEN-FILE.md', title: 'Screen files', description: 'Export a Glass screen to a file and import it into another install, with every tag, device and script it names listed and a mapping for names that differ.' },
-  { product: 'iot', group: 'Screens and alerts', slug: 'iot/codesys-screen-import', repo: 'hotloop', file: 'docs/CODESYS-SCREEN-IMPORT.md', title: 'CODESYS screen import', description: 'Export a CODESYS visualization from the IDE and import it as a HotLoop screen on the PLC\'s variables, with every element that could not be placed listed first.' },
+  { product: 'iot', group: 'Screens and alerts', slug: 'iot/codesys-screen-import', repo: 'hotloop', file: 'docs/CODESYS-SCREEN-IMPORT.md', title: 'CODESYS screen import', description: 'Export a CODESYS visualization from the IDE. Import it as a HotLoop screen on the PLC\'s variables. Parts that cannot be placed are listed first.' },
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/notifications', repo: 'hotloop', file: 'docs/NOTIFY.md', title: 'Alarm notifications', description: 'ntfy, Gotify, Discord, webhooks and email. Press Acknowledge on your phone and the alarm is acknowledged, signed and single use.' },
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/mcp', repo: 'hotloop', file: 'docs/MCP.md', title: 'Agent access', description: 'Let an agent read the whole plant and touch only what you armed, through the write gate, with a stated reason logged next to every write.' },
 
@@ -95,8 +95,8 @@ export const PAGES = [
   { product: 'iot', group: 'Devices and data', slug: 'iot/broker', repo: 'hotloop', file: 'docs/BROKER.md', title: 'The embedded MQTT broker', description: 'A broker in the same process, so one small box can be the whole install, with its listeners, accounts and the settings that turn it on.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/mqtt-discovery', repo: 'hotloop', file: 'docs/DISCOVERY.md', title: 'MQTT discovery', description: 'Point ESPHome, Zigbee2MQTT, Tasmota or a Shelly at the broker and it shows up, read-only until an admin accepts it and arms each point.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/network-discovery', repo: 'hotloop', file: 'docs/NETWORK-DISCOVERY.md', title: 'Network discovery', description: 'HotLoop listens with mDNS, SSDP and DHCP and shows what is on the plant network, and sends nothing unless you list a network to probe.' },
-  { product: 'iot', group: 'Devices and data', slug: 'iot/unifi', repo: 'hotloop', file: 'docs/UNIFI.md', title: 'UniFi Network', description: 'Switches, ports, PoE, WAN failover and clients read from a UniFi console as ordinary tags, with screens, events, and a few commands that stay off until armed.' },
-  { product: 'iot', group: 'Devices and data', slug: 'iot/integrations', repo: 'hotloop', file: 'docs/INTEGRATIONS.md', title: 'Guided integrations', description: 'Point HotLoop at a device you know the address of, look at the real thing, and keep the points you want. SNMP, BACnet/IP, and OPC UA, read-only, nothing armed.' },
+  { product: 'iot', group: 'Devices and data', slug: 'iot/unifi', repo: 'hotloop', file: 'docs/UNIFI.md', title: 'UniFi Network', description: 'Read switches, ports, PoE, WAN failover and clients from a UniFi console as ordinary tags. Get screens and events. Commands stay off until armed.' },
+  { product: 'iot', group: 'Devices and data', slug: 'iot/integrations', repo: 'hotloop', file: 'docs/INTEGRATIONS.md', title: 'Guided integrations', description: 'Point HotLoop at a device by address, look at the real thing, and keep the points you want. SNMP, BACnet/IP, and OPC UA, read-only, nothing armed.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/historian-targets', repo: 'hotloop', file: 'docs/HISTORIAN-TARGETS.md', title: 'Historian targets', description: "Write every reading HotLoop keeps out to the plant's own PostgreSQL, TimescaleDB, SQL Server, InfluxDB or MySQL and MariaDB as well." },
 
   { product: 'iot', group: 'Operate', slug: 'iot/authentication', repo: 'hotloop', file: 'docs/AUTH.md', title: 'Authentication and users', description: 'Logins, roles, tokens and the users screen, and what a deployment behind a trusted proxy has to say out loud to skip them.' },
@@ -151,7 +151,7 @@ export const PAGES = [
   { product: 'flow', group: 'Run it', slug: 'flow/deploying', repo: 'flow', file: 'docs/deploying.md', title: 'Deploying Flow', description: 'Flow on Kubernetes with Helm, on a box with Podman and Quadlet, or with a plain podman run, plus backups and the one secret you must never lose.' },
   { product: 'flow', group: 'Run it', slug: 'flow/troubleshooting', repo: 'flow', file: 'README.md', sections: ['When it refuses to start'], title: 'When it refuses to start', description: 'The startup errors Flow gives, what each one means and the one-line fix.' },
   { product: 'flow', group: 'Project', slug: 'flow/where-it-stands', repo: 'flow', file: 'README.md', sections: ['Where it stands'], title: 'Where Flow stands', description: "What Flow runs against on real equipment, and where it came from before it was HotLoop Flow." },
-  { product: 'flow', group: 'Project', slug: 'flow/benchmarks', repo: 'flow', file: 'docs/bench/README.md', title: 'Benchmarks', description: 'See Flow\'s measured start time, memory, throughput and latency on a desktop and a Raspberry Pi 5. Learn what the numbers mean, and rerun them.' },
+  { product: 'flow', group: 'Project', slug: 'flow/benchmarks', repo: 'flow', file: 'docs/bench/README.md', title: 'Benchmarks', description: 'See Flow\'s measured start time, memory, throughput and latency on a desktop and a low-cost box. Learn what the numbers mean, and rerun them.' },
   { product: 'flow', group: 'Project', slug: 'flow/building', repo: 'flow', file: 'README.md', sections: ['Building'], title: 'Building Flow', description: 'Build the Flow binary from source: one static binary with the editor inside it, no C library underneath.' },
   { product: 'flow', group: 'Project', slug: 'flow/roadmap', repo: 'flow', file: 'docs/ROADMAP.md', title: 'Flow roadmap', description: "What Flow ships today, from history and rollback to warm standby and FlowLab, and what it does next." },
 
@@ -234,6 +234,10 @@ Object.assign(SLUG_RULES, {
   ],
   'iot/mcp': [
     [/mcp:pat@example\.com/g, 'mcp:support@example.com'],
+  ],
+  'iot/api': [
+    [/ana@plant\.test/g, 'support@plant.test'],
+    [/shift-lead@example\.com/g, 'dispatch@example.com'],
   ],
   // Core's source now carries the measured queue figures itself, so the old rewrites are gone. It still ends the paragraph on the estimate the 4.18.10 notes quoted, which is a past figure told for its own sake, so that sentence comes off.
   'edge/edge-publish': [

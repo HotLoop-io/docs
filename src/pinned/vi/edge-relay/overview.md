@@ -1,6 +1,6 @@
 ---
 title: "Tổng quan về HotLoop Edge Relay"
-description: "Một nút biên Sparkplug B không có giao diện. Nó thăm dò bằng driver của Gateway, chuyển tiếp và đệm vào đĩa khi đường truyền rớt. Không có cơ sở dữ liệu hay UI."
+description: "Một nút biên Sparkplug B không có giao diện. Nó thăm dò bằng driver của Gateway, chuyển tiếp và đệm vào đĩa khi đường truyền rớt. Không có CSDL hay UI."
 sidebar:
   label: "Tổng quan"
 ---

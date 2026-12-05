@@ -1,6 +1,6 @@
 ---
 title: "Exécuter Cascade"
-description: "Exécutez Cascade avec Podman Quadlet ou avec Helm sur k3s, sur SQLite ou Postgres, avec le contrôle de santé qu'utilisent les unités et les sondes du chart."
+description: "Exécutez Cascade avec Podman Quadlet ou avec Helm sur k3s, sur SQLite ou Postgres, avec le contrôle de santé des unités et des sondes du chart."
 ---
 
 Sur un hôte Podman, `deploy/quadlet` contient des unités systemd. Un fichier et un volume, c'est Cascade sur SQLite ; `deploy/quadlet/postgres` comprend le serveur, un worker et PostgreSQL sur un réseau dédié. Les deux démarrent au boot, redémarrent en cas d'échec et s'exécutent en lecture seule, sans root, avec toutes les capabilities retirées. Son README explique la marche à suivre.

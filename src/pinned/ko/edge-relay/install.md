@@ -1,6 +1,6 @@
 ---
 title: "Edge Relay Helm·Quadlet"
-description: "HotLoop Edge Relay를 클러스터에서는 Helm으로, Pi나 산업용 PC에서는 Podman Quadlet systemd 서비스로 실행합니다. 유닛 파일 전체 수록."
+description: "HotLoop Edge Relay를 클러스터에서는 Helm으로, 저가형 박스나 산업용 PC에서는 Podman Quadlet systemd 서비스로 실행합니다. 유닛 파일 전체 수록."
 sidebar:
   label: "설치"
 ---

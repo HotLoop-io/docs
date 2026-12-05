@@ -1,6 +1,6 @@
 ---
 title: "Blueprint cho quy tắc"
-description: "Viết một quy tắc một lần, chừa chỗ trống, rồi điền cho từng máy bơm. Mỗi quy tắc giữ phiên bản blueprint đã tạo ra nó, nên một lần sửa không đổi 40 quy tắc."
+description: "Viết một quy tắc một lần, chừa chỗ trống, rồi điền cho từng máy bơm. Mỗi quy tắc giữ phiên bản blueprint của nó, nên một lần sửa không đổi 40 quy tắc."
 ---
 
 Blueprint là một quy tắc được viết một lần, có chừa chỗ trống. "Khi *động cơ này* chạy lâu hơn *khoảng thời gian này*, hãy báo, và dừng nó nếu *tôi yêu cầu*." Người hiểu quy tắc cần làm gì sẽ viết nó một lần. Những người còn lại điền vào chỗ trống, cho từng máy bơm, từng bồn, từng dây chuyền, và nhận được một tự động hóa bình thường ở đầu bên kia.

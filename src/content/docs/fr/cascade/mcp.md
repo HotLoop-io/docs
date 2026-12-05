@@ -1,6 +1,6 @@
 ---
 title: "Le serveur MCP"
-description: "Cascade a un serveur MCP qui lit et écrit : 91 outils, chacun une route de l'API avec son propre gestionnaire, sa permission, un motif et une ligne d'audit."
+description: "Cascade a un serveur MCP qui lit et écrit : 91 outils, chacun une route de l'API avec son gestionnaire, sa permission, un motif et une ligne d'audit."
 ---
 
 Cascade a un serveur MCP, et il lit et écrit. Il est livré activé, sur `/mcp`, à la même adresse que l'API et l'éditeur, et un agent qui s'y connecte peut faire ce que peut faire la personne qui détient sa clé, et rien de plus. Il n'y a pas de mode lecture seule à contourner, parce qu'un serveur qu'un agent peut regarder sans y toucher est une page d'état, et vous en avez déjà une.

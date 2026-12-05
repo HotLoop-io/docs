@@ -1,6 +1,6 @@
 ---
 title: "Script di procedura"
-description: "Scrivi un ciclo una volta, dagli un nome e avvialo da una regola, una schermata o MCP. La prova a vuoto passa dal vero cancello di scrittura prima di tutto."
+description: "Scrivi un ciclo una volta, dagli un nome e avvialo da regola, schermata o MCP. La prova a vuoto usa il vero cancello di scrittura prima di muovere nulla."
 ---
 
 Uno script è una sequenza di passi con un nome. Il ciclo CIP. Lo spurgo della linea. Il cambio verso il prodotto B. Ogni stabilimento ha una manciata di procedure che esegue ogni volta esattamente allo stesso modo, e il giorno in cui qualcuno ne copia una in una quarta automazione e corregge un passo solo in tre di esse è il giorno in cui ti morde. Quindi la scrivi una volta, le dai un nome, e tutto ciò che ne ha bisogno la chiama con quel nome: un operatore dalla schermata Script, una regola con un passo `call_script`, un agente con `run_script`, qualunque cosa tramite `POST /api/services/script/turn_on`.

@@ -1,6 +1,6 @@
 ---
 title: "Migrationen fügen nur hinzu"
-description: "Warum eine Migration nie etwas löscht, umbenennt oder im Typ ändert, damit ein missglücktes Update ohne Datenverlust auf das letzte Release zurückgehen kann."
+description: "Warum eine Migration nie etwas löscht, umbenennt oder im Typ ändert, damit ein missglücktes Update ohne Datenverlust aufs letzte Release zurückgeht."
 ---
 
 Eine Migration fügt hinzu. Sie löscht, benennt oder ändert nie den Typ von irgendetwas, verschärft nie eine Spalte oder eine Einschränkung, durch die das letzte Release schreibt, und löscht nie Daten. Das ist die ganze Regel, und ein Test lässt den Build scheitern, wenn eine Migration sie bricht.

@@ -1,6 +1,6 @@
 ---
 title: "MCP, en las dos direcciones"
-description: "Un agente puede llamar a un flujo como herramienta, y un flujo puede llamar a una herramienta de cualquier servidor MCP, con tres nodos y uno de configuración."
+description: "Un agente puede llamar a un flujo como herramienta, y un flujo a una herramienta de cualquier servidor MCP, con tres nodos y uno de ajustes."
 ---
 
 Un agente que habla el Model Context Protocol puede llamar a un flujo como herramienta, y un flujo puede llamar a una herramienta de cualquier servidor MCP, incluido el de HotLoop. Lo hacen tres nodos y un nodo de configuración: `mcp tool` y `mcp result` sirven un flujo, y `mcp client`, sobre una conexión `hotloop-flow-mcp-server`, llama hacia fuera. Si solo conecta sensores a paneles, puede saltarse todo esto: un flujo que no usa ninguno de estos nodos nunca hace una llamada MCP, y las únicas herramientas que Flow sirve por su cuenta son las que leen y cambian sus flujos ([más abajo](#las-herramientas-propias-de-flow)).

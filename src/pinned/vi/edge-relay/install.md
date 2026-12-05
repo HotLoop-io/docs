@@ -1,6 +1,6 @@
 ---
 title: "Cài Edge Relay bằng Helm hoặc Quadlet"
-description: "Chạy HotLoop Edge Relay trên cluster bằng Helm, hoặc trên Pi hay PC công nghiệp như dịch vụ systemd với Podman Quadlet. Có đầy đủ các tệp unit."
+description: "Chạy HotLoop Edge Relay trên cluster bằng Helm, hoặc trên hộp giá rẻ hay PC công nghiệp như dịch vụ systemd với Podman Quadlet. Có đầy đủ các tệp unit."
 sidebar:
   label: "Cài đặt"
 ---

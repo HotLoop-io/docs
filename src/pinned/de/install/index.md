@@ -1,6 +1,6 @@
 ---
 title: "HotLoop installieren"
-description: "So wird jedes HotLoop-Produkt installiert: Helm auf k3s oder Kubernetes, oder Podman Quadlet auf einer Box, die dem Stable-Tag folgt und sich selbst updatet."
+description: "Jedes HotLoop-Produkt installieren: Helm auf k3s oder Kubernetes, oder Podman Quadlet auf einer Box, die dem Stable-Tag folgt und sich selbst updatet."
 sidebar:
   label: "Installation"
 ---

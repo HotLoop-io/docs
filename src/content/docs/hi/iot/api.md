@@ -2016,7 +2016,7 @@ Glass स्क्रीन, स्क्रीन फ़ाइल के रू
 अलार्म एस्केलेशन नीति, वे चैनल जिनका नाम कोई चरण ले सकता है, और अभी खुली शृंखलाएँ। जब `HOTLOOP_NOTIFY_ENABLED` सेट न हो तब `available` `false` होता है, नीति बंद और कोई चैनल नहीं; उत्तर फिर भी `200` है। पढ़ने और लिखने दोनों के लिए केवल एडमिन: नीति में लोगों के ntfy टॉपिक होते हैं, जो ऐसे सर्वर पर जहाँ कोई भी पहुँच सके, पासवर्ड जैसे हैं।
 
 ```json
-{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
+{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
 ```
 
 `channels` वे हैं जो इस HotLoop में कॉन्फ़िगर हैं, और कोई चरण इतना ही नाम ले सकता है। `active` हर वह अलार्म है जो शृंखला में आगे बढ़ाया जा रहा है: नीति में जितने भेजने हैं उनमें से कितने जा चुके (चरण, फिर दोहराव), और अगला कब देय है। अभी कुछ सहेजा न हो तो `{"policy":{"enabled":false},...}`: बंद, उसमें कुछ नहीं।
@@ -2027,7 +2027,7 @@ Glass स्क्रीन, स्क्रीन फ़ाइल के रू
 
 ```json
 {"enabled":true,"minPriority":"high",
- "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],
+ "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],
  "steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],
  "repeatEveryMinutes":15,"repeatTimes":2}
 ```
@@ -2085,7 +2085,7 @@ ntfy सूचना का **स्वीकार करें** बटन। 
 ### `GET /api/reports`
 
 ```json
-{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["shift-lead@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
+{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["dispatch@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
 ```
 
 हर परिभाषा `nextRunAt` और अपना सबसे हालिया रन `lastRun` के रूप में रखती है।
@@ -2111,7 +2111,7 @@ ntfy सूचना का **स्वीकार करें** बटन। 
 उसे अभी चलाता है और इंतज़ार करता है। `?deliver=false` किसी को ईमेल किए बिना उसे बनाता और सहेजता है, परिभाषा को आज़माने के लिए। `200` का मतलब है कि रन हुआ; रिपोर्ट चली या नहीं यह उसका अपना `status` बताता है। विफल रन एक नतीजा है, ग़लत अनुरोध नहीं, और वह दोनों हालात में दर्ज होता है।
 
 ```json
-{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["shift-lead@example.com"]}
+{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["dispatch@example.com"]}
 ```
 
 ऐसे `deliver` के लिए `400` जो true या false न हो, अज्ञात रिपोर्ट के लिए `404`।

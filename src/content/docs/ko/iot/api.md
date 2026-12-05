@@ -2016,7 +2016,7 @@ CODESYS IDE의 Export Alarms가 쓰는 파일(알람 그룹 내보내기, `.csv`
 알람 에스컬레이션 정책, 단계가 지정할 수 있는 채널, 지금 열려 있는 체인입니다. `HOTLOOP_NOTIFY_ENABLED`가 설정되지 않았으면 `available`은 `false`이고 정책은 꺼져 있으며 채널은 없습니다. 이때도 응답은 `200`입니다. 읽기와 쓰기 모두 관리자 전용입니다. 정책에는 사람들의 ntfy 토픽이 들어 있고, 누구나 접근할 수 있는 서버에서 이는 비밀번호와 같기 때문입니다.
 
 ```json
-{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
+{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
 ```
 
 `channels`는 이 HotLoop에 구성된 것이며, 단계가 지정할 수 있는 전부입니다. `active`는 체인을 따라 진행 중인 모든 알람입니다. 정책이 가진 전송 횟수(단계, 그다음 반복) 중 몇 번이 나갔는지, 다음은 언제인지를 보여 줍니다. 아직 저장된 것이 없으면 `{"policy":{"enabled":false},...}`입니다. 꺼져 있고 아무것도 들어 있지 않습니다.
@@ -2027,7 +2027,7 @@ CODESYS IDE의 Export Alarms가 쓰는 파일(알람 그룹 내보내기, `.csv`
 
 ```json
 {"enabled":true,"minPriority":"high",
- "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],
+ "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],
  "steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],
  "repeatEveryMinutes":15,"repeatTimes":2}
 ```
@@ -2085,7 +2085,7 @@ ntfy 알림의 **확인** 버튼입니다. 이를 누르는 휴대폰에는 보�
 ### `GET /api/reports`
 
 ```json
-{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["shift-lead@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
+{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["dispatch@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
 ```
 
 각 정의에는 `nextRunAt`과 가장 최근 실행이 `lastRun`으로 들어 있습니다.
@@ -2111,7 +2111,7 @@ ntfy 알림의 **확인** 버튼입니다. 이를 누르는 휴대폰에는 보�
 지금 실행하고 기다립니다. `?deliver=false`는 아무에게도 이메일을 보내지 않고 생성해 저장하며, 정의를 시험해 볼 때 씁니다. `200`은 실행이 이루어졌다는 뜻이고, 보고서가 잘 만들어졌는지는 그 자체의 `status`가 알려 줍니다. 실패한 실행은 잘못된 요청이 아니라 결과이며, 어느 쪽이든 기록됩니다.
 
 ```json
-{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["shift-lead@example.com"]}
+{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["dispatch@example.com"]}
 ```
 
 true나 false가 아닌 `deliver`는 `400`, 알 수 없는 보고서는 `404`.

@@ -1,6 +1,6 @@
 ---
 title: "Scripts de procédure"
-description: "Écrivez un cycle une fois, nommez-le, lancez-le depuis une règle, un écran ou MCP. L'essai à blanc passe par la vraie barrière d'écriture avant tout mouvement."
+description: "Écrivez un cycle une fois, nommez-le, lancez-le d'une règle, d'un écran ou de MCP. L'essai à blanc passe par la vraie barrière d'écriture avant tout geste."
 ---
 
 Un script est une suite d'étapes qui porte un nom. Le cycle CIP. La purge de la ligne. Le changement de série vers le produit B. Toute usine a une poignée de procédures qu'elle exécute exactement de la même façon à chaque fois, et le jour où quelqu'un en copie une dans une quatrième automatisation et corrige une étape dans trois seulement, c'est ce jour-là que ça vous mord. Alors on l'écrit une fois, on lui donne un nom, et tout ce qui en a besoin l'appelle par ce nom : un opérateur depuis l'écran Scripts, une règle avec une étape `call_script`, un agent avec `run_script`, n'importe quoi via `POST /api/services/script/turn_on`.

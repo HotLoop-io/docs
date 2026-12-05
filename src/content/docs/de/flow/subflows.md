@@ -1,6 +1,6 @@
 ---
 title: "Subflows in HotLoop Flow"
-description: "Fassen Sie mehrere Knoten zu einem wiederverwendbaren Knoten mit eigenen Eigenschaften zusammen und sehen Sie, was ein Subflow mit dem umgebenden Flow teilt."
+description: "Fassen Sie Knoten zu einem wiederverwendbaren Knoten mit eigenen Eigenschaften zusammen und sehen Sie, was ein Subflow mit dem Flow teilt."
 ---
 
 Jede Instanz bekommt eine eigene Kopie der Knoten der Vorlage, einen eigenen Flow-Kontext und eigene aufgelöste Eigenschaften. Dieselbe Vorlage zeigt in einer Instanz `4.2 bar` und in der nächsten `4.2 kPa`, von Anfang bis Ende über ein echtes Deployment geprüft und nicht in einem Unit-Test nur behauptet.

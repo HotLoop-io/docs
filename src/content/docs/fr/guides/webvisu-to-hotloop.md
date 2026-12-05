@@ -1,6 +1,6 @@
 ---
 title: "Convertir CODESYS WebVisu en HTML5"
-description: "Convertissez CODESYS WebVisu en HTML5 dans HotLoop : exportez la visualisation depuis l'IDE et importez-la en écran Glass sur les mêmes variables d'automate."
+description: "Convertissez CODESYS WebVisu en HTML5 dans HotLoop : exportez la visualisation de l'IDE, importez-la en écran Glass sur les mêmes variables d'automate."
 sidebar:
   label: "WebVisu vers HotLoop"
 ---

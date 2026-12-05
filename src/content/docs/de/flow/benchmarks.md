@@ -1,6 +1,6 @@
 ---
 title: "Leistungs-Benchmarks"
-description: "Gemessene Startzeit, Speicher, Durchsatz und Latenz von Flow auf Desktop und Raspberry Pi 5, was die Zahlen nicht sind und wie Sie den Test wiederholen."
+description: "Gemessene Startzeit, Speicher, Durchsatz und Latenz von Flow auf Desktop und günstiger Box, was die Zahlen nicht sind und wie Sie den Test wiederholen."
 ---
 
 Nur absolute Zahlen. Eine Gegenüberstellung verschiebt sich jedes Mal, wenn sich die Box ändert, und beschreibt am Ende mehr das andere Produkt als dieses.

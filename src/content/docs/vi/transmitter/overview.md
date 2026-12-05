@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Transmitter: tổng quan"
-description: "Thư viện CODESYS viết bằng Structured Text trên SysSocket UDP, xuất bản giá trị PLC dưới dạng OPC UA PubSub (UADP), không cần thư viện hay công cụ nào khác."
+description: "Thư viện CODESYS viết bằng Structured Text trên SysSocket UDP, xuất bản giá trị PLC thành OPC UA PubSub (UADP), không cần thư viện hay công cụ khác."
 ---
 
 HotLoop Transmitter đưa giá trị của PLC lên mạng dưới dạng OPC UA PubSub, đúng như Phần 14 của đặc tả OPC UA quy định, từ một thư viện bạn thêm vào dự án CODESYS. Nó là bộ truyền theo nghĩa của vòng đo lường: phần đặt giá trị quá trình lên đường truyền để thiết bị khác đọc được.

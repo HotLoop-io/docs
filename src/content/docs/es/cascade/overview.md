@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Cascade: flujos de trabajo"
-description: "Flujos de trabajo que conectan la planta con todo lo demás, con puntos de control: un reintento es una fila en la base de datos. Un único binario Go estático."
+description: "Flujos de trabajo que conectan la planta con todo, con puntos de control: un reintento es una fila en la base de datos. Un solo binario Go estático."
 ---
 
 Cascade hace que la planta hable con todo lo demás. Una alarma, un webhook, una programación, una fila nueva o una ráfaga de MQTT se convierte en un lote de elementos, y los elementos pasan por pasos que llaman a sistemas reales con credenciales reales. Si una API deja de responder o el equipo se reinicia a mitad de camino, el trabajo termina igualmente, porque cada paso tiene un punto de control y un reintento es una fila en la base de datos.

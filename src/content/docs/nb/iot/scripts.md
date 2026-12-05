@@ -1,6 +1,6 @@
 ---
 title: "Skript"
-description: "Skriv en syklus én gang, gi den et navn og kjør den fra en regel, en skjerm eller MCP. En prøvekjøring går gjennom den ekte skriveporten før noe beveger seg."
+description: "Skriv en syklus én gang, gi den navn og kjør den fra en regel, skjerm eller MCP. En prøvekjøring går gjennom den ekte skriveporten før noe flytter seg."
 ---
 
 Et skript er en sekvens av trinn med et navn. CIP-syklusen. Spylingen av linja. Omstillingen til produkt B. Hvert anlegg har en håndfull prosedyrer det kjører nøyaktig likt hver gang, og dagen noen kopierer én inn i en fjerde automasjon og retter ett trinn i bare tre av dem, er dagen det biter deg. Så du skriver den én gang, gir den et navn, og alt som trenger den, kaller den ved det navnet: en operatør fra Skript-skjermen, en regel med et `call_script`-trinn, en agent med `run_script`, hva som helst gjennom `POST /api/services/script/turn_on`.

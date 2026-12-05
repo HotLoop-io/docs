@@ -1,6 +1,6 @@
 ---
 title: "Cada despliegue deja un registro"
-description: "Quién, cuándo, por qué y los bytes exactos de cada despliegue, comparados nodo a nodo en la API, la CLI y git, con una reversión que conserva las credenciales."
+description: "Quién, cuándo, por qué y los bytes exactos de cada despliegue, comparados nodo a nodo en la API, la CLI y git, con reversión que conserva las credenciales."
 ---
 
 «Qué cambió, quién lo cambió, devuélvalo como estaba» es lo primero que pregunta cualquiera cuando una línea se detiene. Tres archivos `.bak` no responden nada de eso. No saben quién, se renuevan tras tres guardados, y el que necesita siempre es el cuarto.

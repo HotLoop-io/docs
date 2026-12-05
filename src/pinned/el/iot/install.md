@@ -1,6 +1,6 @@
 ---
 title: "Εγκατάσταση του HotLoop IoT {{hotloop}}"
-description: "Εγκαταστήστε το HotLoop IoT {{hotloop}} σε k3s με Helm ή σε Pi ή μικρό PC ως υπηρεσίες systemd με Podman Quadlet, σε PostgreSQL ή αρχείο SQLite."
+description: "Εγκαταστήστε το HotLoop IoT σε k3s με Helm ή σε μικρό PC ως υπηρεσίες systemd με Podman Quadlet, σε PostgreSQL ή αρχείο SQLite."
 sidebar:
   label: "Εγκατάσταση"
 ---

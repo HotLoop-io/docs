@@ -1,6 +1,6 @@
 ---
 title: "Journal d'activité"
-description: "Changements d'état, écritures, alarmes, exécutions de règles et changements de configuration sur une seule chronologie, pour l'usine, une zone ou une entité."
+description: "Changements d'état, écritures, alarmes, exécutions de règles et changements de configuration sur une chronologie, pour l'usine, une zone ou une entité."
 ---
 
 Une seule chronologie de ce qui s'est passé dans l'usine, le plus récent d'abord : la pompe s'est mise en marche, quelqu'un a écrit 180 dans la consigne de la zone 1, l'alarme de température haute a été déclenchée puis acquittée, l'automatisation de refroidissement s'est exécutée, un appareil a été reconfiguré. Pour toute l'usine, un endroit de l'arbre des équipements et tout ce qui est dessous, ou une seule entité. C'est l'onglet Journal, une section du tiroir de chaque entité, `GET /api/logbook` (voir [l'API HTTP](/fr/iot/api/#journal-de-bord)) et l'outil MCP `get_logbook` (voir [Accès pour les agents](/fr/iot/mcp/)).

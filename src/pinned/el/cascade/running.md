@@ -1,6 +1,6 @@
 ---
 title: "Εκτέλεση του Cascade"
-description: "Εκτελέστε το Cascade με Podman Quadlet ή με Helm στο k3s, πάνω σε SQLite ή Postgres, με τον έλεγχο υγείας που χρησιμοποιούν οι μονάδες και οι probes του chart."
+description: "Εκτελέστε το Cascade με Podman Quadlet ή με Helm στο k3s, πάνω σε SQLite ή Postgres, με τον έλεγχο υγείας των μονάδων και των probes του chart."
 ---
 
 Σε έναν υπολογιστή με Podman, το `deploy/quadlet` έχει μονάδες systemd. Ένα αρχείο και ένας τόμος είναι το Cascade σε SQLite· το `deploy/quadlet/postgres` είναι ο διακομιστής, ένας worker και η PostgreSQL σε δικό τους δίκτυο. Και τα δύο ξεκινούν με την εκκίνηση, επανεκκινούν σε αποτυχία και τρέχουν μόνο για ανάγνωση, χωρίς root και χωρίς καμία capability. Το README του τα εξηγεί βήμα προς βήμα.

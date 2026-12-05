@@ -1,6 +1,6 @@
 ---
 title: "Archivos de pantalla"
-description: "Exporte una pantalla Glass a un archivo e impórtelo en otra instalación, con cada tag, dispositivo y script listado y una asignación para nombres distintos."
+description: "Exporte una pantalla Glass a un archivo e impórtela en otra instalación, con cada tag, dispositivo y script listado y un mapeo para nombres distintos."
 ---
 
 Una pantalla es del cliente, y viaja como un archivo. Exporte una pantalla Glass de una instalación, impórtelo en otra, y nada de él vive en el código de HotLoop: ni la maquetación, ni los nombres de los tags, ni el texto. El mismo archivo funciona en HotLoop IoT, Edge y Gateway, porque ejecutan un solo conjunto de pantallas Glass ([HotLoop Glass](/es/iot/dashboards/)).

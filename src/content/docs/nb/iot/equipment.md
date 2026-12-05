@@ -1,6 +1,6 @@
 ---
 title: "Anleggstre"
-description: "Ett ISA-95-tre med foretak, lokasjon, område, linje, celle, enhet og utstyr, pluss etiketter, så regler og agenter snakker om pumpa og ikke om register 40001."
+description: "Ett ISA-95-tre med foretak, lokasjon, område, linje, celle, enhet og utstyr, pluss etiketter, så regler og agenter snakker om pumpa, ikke register 40001."
 ---
 
 Et anlegg har allerede en måte å organisere seg på, og hvert SCADA-, MES- og historian-system det eier bruker den: ISA-95. Foretak, lokasjon, område, linje, celle, enhet, utstyr. Det er det HotLoop bruker, ett tre, og ikke én liste for etasjer, en annen for områder og en tredje for enheter. Se [Entiteter](/nb/iot/entities/) for det som henger under det.

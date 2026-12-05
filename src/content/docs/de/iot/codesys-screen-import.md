@@ -1,6 +1,6 @@
 ---
 title: "CODESYS-Bildschirmimport"
-description: "Exportieren Sie eine CODESYS-Visualisierung aus der IDE und importieren Sie sie als HotLoop-Bildschirm auf SPS-Variablen, nicht platzierbare Elemente zuerst."
+description: "CODESYS-Visualisierung aus der IDE exportieren und als HotLoop-Bildschirm auf SPS-Variablen importieren, nicht platzierbare Elemente zuerst."
 ---
 
 Ihre Bediener haben schon einen CODESYS-Bildschirm. Exportieren Sie ihn aus der IDE, importieren Sie ihn in HotLoop, und er öffnet sich als HotLoop-Bildschirm auf den Variablen derselben SPS. Das ist der Weg weg von WebVisu: Die SPS führt weiter ihr Programm aus, HotLoop liest es über den OPC-UA-Connector, und der Bildschirm gehört HotLoop. HotLoop for CODESYS führt Edge aus, also ist dies auch sein Import.

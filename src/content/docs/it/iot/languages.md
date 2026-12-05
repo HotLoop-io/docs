@@ -1,6 +1,6 @@
 ---
 title: "Lingue dell'interfaccia web"
-description: "L'interfaccia web in inglese e in altre tredici lingue, con l'arabo disposto da destra a sinistra, da scegliere nella barra in alto o nella scheda di accesso."
+description: "L'interfaccia web in inglese e in altre tredici lingue, arabo da destra a sinistra, da scegliere in alto o nella scheda di accesso."
 ---
 
 L'interfaccia web di HotLoop IoT, Edge e Gateway (e di HotLoop for CODESYS, che esegue l'interfaccia di Edge) è disponibile in inglese e in altre 13 lingue: spagnolo (es), francese (fr), italiano (it), tedesco (de), norvegese bokmål (nb), bulgaro (bg), greco (el), coreano (ko), giapponese (ja), vietnamita (vi), hindi (hi), cinese semplificato (zh-Hans) e arabo (ar, disposto da destra a sinistra).

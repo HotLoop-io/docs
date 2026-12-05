@@ -1,6 +1,6 @@
 ---
 title: "Envoi vers les stations d'un tenant"
-description: "Un fichier de flux et ses diagrammes FlowLab sur chaque installation Flow d'un tenant, une à une, vérifiée à chaque fois, avec retour arrière en cas d'échec."
+description: "Un fichier de flux et ses diagrammes FlowLab sur chaque Flow d'un tenant, une à une, vérifiée à chaque fois, avec retour arrière si échec."
 ---
 
 Un tenant EmberNet peut exécuter plusieurs installations de HotLoop Flow, une par usine ou par ligne. Nous appelons chacune une station. Cette page explique comment placer un fichier de flux, donc un ensemble de diagrammes FlowLab, sur toutes, vérifier chacune et remettre une station en l'état si elle échoue.

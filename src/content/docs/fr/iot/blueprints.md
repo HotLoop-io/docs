@@ -1,6 +1,6 @@
 ---
 title: "Blueprints de règles"
-description: "Écrivez une règle une fois, avec des blancs, et remplissez-la pour chaque pompe. Chaque règle garde sa version du blueprint : modifier ne change pas 40 règles."
+description: "Écrivez une règle avec des blancs, remplissez-la pour chaque pompe. Chaque règle garde sa version du blueprint : une modif ne change pas 40 règles."
 ---
 
 Un blueprint est une règle écrite une seule fois, avec des blancs. « Quand *ce moteur* tourne depuis plus de *cette durée*, signale-le, et arrête-le si *je te le demande*. » Quelqu'un qui sait ce que la règle doit faire l'écrit une fois. Tous les autres remplissent les blancs, par pompe, par cuve, par ligne, et obtiennent à l'arrivée une automatisation ordinaire.

@@ -1,6 +1,6 @@
 ---
 title: "Riferimento di Edge Relay"
-description: "Il nodo Sparkplug B senza interfaccia che interroga e inoltra: cosa fa, ogni impostazione, la coda su disco, la configurazione di flotta e come si distribuisce."
+description: "Nodo Sparkplug B senza interfaccia che interroga e inoltra: cosa fa, ogni impostazione, la coda su disco, la config di flotta e come si distribuisce."
 ---
 
 L'Edge Relay, dalla 4.6.0, è un secondo binario e funziona da solo: un nodo edge Sparkplug B che interroga e inoltra, senza database, senza interfaccia web, senza autenticazione e senza percorso di scrittura. È fatto per girare su un Pi o su un piccolo PC industriale in periferia e inoltra tutto ciò che legge a un Gateway completo, che gira altrove con un vero database, tramite lo stesso publisher Sparkplug B aggiunto dalla 4.5.0.

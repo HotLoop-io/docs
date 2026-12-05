@@ -1,6 +1,6 @@
 ---
 title: "Gobernar una instancia de Cascade"
-description: "Variables, carpetas, ejecuciones anotadas, redacción, insights, secretos externos y envío de logs, para una planta con una pila creciente de flujos de trabajo."
+description: "Variables, carpetas, ejecuciones anotadas, redacción, insights, secretos externos y envío de logs, para una planta con muchos flujos de trabajo."
 ---
 
 Cómo mantiene una planta bajo control una pila creciente de flujos de trabajo: ajustes compartidos, carpetas, ejecuciones anotadas, redacción, números a lo largo del tiempo, secretos externos, envío de logs y dónde viven los datos grandes. Todo esto es gratis y está en todas las compilaciones.

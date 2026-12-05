@@ -1,6 +1,6 @@
 ---
 title: "Energia"
-description: "Contatori in intervalli da 15 minuti, una tariffa che prezza ogni intervallo alla sua creazione, una quota di potenza, i turni e il costo di un'unità prodotta."
+description: "Contatori a intervalli di 15 minuti, una tariffa che prezza ogni intervallo alla creazione, una quota di potenza, i turni e il costo di un'unità prodotta."
 ---
 
 Ciò che l'impianto consuma e ciò che costa: chilowattora, gas, acqua, aria compressa e costo di un'unità prodotta, su un'unica schermata, pensata per un reparto produttivo. Nessun hardware nuovo e nessun protocollo nuovo. Un contatore è un tag che HotLoop già legge, e questa è la contabilità costruita sopra: ciò che il tag ha contato, conservato nel database e prezzato.

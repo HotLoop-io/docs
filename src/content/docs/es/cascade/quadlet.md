@@ -1,6 +1,6 @@
 ---
 title: "Cascade en Podman Quadlet"
-description: "Ejecute Cascade como servicios systemd con Podman Quadlet, sobre SQLite o con Postgres y un worker aparte, con una ventana de actualización que usted controla."
+description: "Ejecute Cascade como servicios systemd con Podman Quadlet, sobre SQLite o con Postgres y un worker aparte, con ventana de actualización a su elección."
 ---
 
 Hay dos formas de ejecutarlo. Las dos piden Podman 5.0 o superior y una instalación como root, para que arranquen con el equipo sin que nadie haya iniciado sesión. Las dos siguen `ghcr.io/hotloop-io/hotloop-cascade:stable`, lo ejecutan en modo de solo lectura, sin privilegios de root y con todas las capacidades retiradas, y dejan que systemd lo reinicie. Las actualizaciones y cómo se revierten están al final.

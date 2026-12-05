@@ -1,6 +1,6 @@
 ---
 title: "Skjermfiler"
-description: "Eksporter et Glass-skjermbilde til en fil og importer det i en annen installasjon, med hver tag, enhet og skript listet opp og en kobling for navn som er ulike."
+description: "Eksporter et Glass-skjermbilde til en fil og importer det i en annen installasjon, med hver tag, enhet og skript listet opp og en kobling for andre navn."
 ---
 
 En skjerm tilhører kunden, og den reiser som en fil. Eksporter et Glass-skjermbilde fra én installasjon, importer det i en annen, og ingenting av det bor i HotLoops kode: ikke oppsettet, ikke tagnavnene, ikke teksten. Den samme filen fungerer i HotLoop IoT, Edge og Gateway, fordi de kjører ett sett Glass-skjermbilder ([HotLoop Glass](/nb/iot/dashboards/)).

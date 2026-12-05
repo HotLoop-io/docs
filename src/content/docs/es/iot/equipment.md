@@ -1,6 +1,6 @@
 ---
 title: "Árbol de planta"
-description: "Un solo árbol ISA-95 de empresa, sitio, área, línea, celda, unidad y equipo, más etiquetas, para que reglas y agentes hablen de la bomba y no del registro 40001"
+description: "Un árbol ISA-95 de empresa, sitio, área, línea, celda, unidad y equipo, más etiquetas, para que reglas y agentes hablen de la bomba, no del registro 40001"
 ---
 
 Una planta ya tiene su propia forma de organizarse, y todo SCADA, MES e historian que posee la usa: ISA-95. Empresa, sitio, área, línea, celda, unidad, equipo. Eso es lo que usa HotLoop: un único árbol, y no una lista aparte para las plantas, otra para las áreas y una tercera para los dispositivos. Consulte [Entidades](/es/iot/entities/) para ver qué cuelga de él.
