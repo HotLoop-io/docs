@@ -59,8 +59,7 @@ to run.
 - **Webhook**: a POST of HotLoop's own JSON body (`alarmId`, `name`,
   `priority`, `priorityLabel`, `message`, `deviceId`, `tagName`, `raisedAt`,
   `event`, which is `raised`, or `escalated` for an escalation) to a configured URL. It works with anything that takes whatever
-  JSON you send it: your own script behind a small HTTP listener, Node-RED, n8n,
-  or a "catch any webhook" trigger in a workflow tool. (Pointed at an ntfy
+  JSON you send it: your own script behind a small HTTP listener, Node-RED, or a "catch any webhook" trigger in a workflow tool. (Pointed at an ntfy
   topic it pages, with the raw JSON as the text; use the ntfy channel above
   instead.) A summary (see "Rate limits and summaries") has `event`
   `summary` and an `alarms` list naming every alarm in it. It does not work with services that want the body in their own

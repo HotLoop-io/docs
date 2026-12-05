@@ -235,6 +235,10 @@ Object.assign(SLUG_RULES, {
   'iot/mcp': [
     [/mcp:pat@example\.com/g, 'mcp:support@example.com'],
   ],
+  // Public copy never names n8n (Sentry voice-hotloop-brand).
+  'iot/notifications': [
+    [ws('Node-RED, n8n,\n  or a'), 'Node-RED, or a'],
+  ],
   'iot/api': [
     [/ana@plant\.test/g, 'support@plant.test'],
     [/shift-lead@example\.com/g, 'dispatch@example.com'],

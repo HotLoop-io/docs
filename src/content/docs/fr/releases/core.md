@@ -1,6 +1,6 @@
 ---
 title: "Notes de version de HotLoop core"
-description: "Un seul jeu de notes de version pour HotLoop IoT, Edge, Gateway et Edge Relay, qui sortent d'une même étiquette sur une même version, la plus récente d'abord."
+description: "Un seul jeu de notes de version pour HotLoop IoT, Edge, Gateway et Edge Relay, qui sortent d'une même étiquette et version, la plus récente d'abord."
 sidebar:
   label: "Toutes les versions du core"
 ---

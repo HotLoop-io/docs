@@ -1,6 +1,6 @@
 ---
 title: "Notes de version"
-description: "Ce qu'a apporté chaque version de HotLoop core, Flow, Cascade, HotLoop for CODESYS et Transmitter, et ce qui arrive dans la suivante, la plus récente d'abord."
+description: "Ce qu'a apporté chaque version de HotLoop core, Flow, Cascade, HotLoop for CODESYS et Transmitter, et ce qui suit, la plus récente d'abord."
 ---
 
 Chaque version a sa propre page, écrite le jour de sa sortie. Une note marquée « arrive dans la prochaine version » décrit une version qui n'est pas encore sortie : rien de ce qu'elle dit n'est dans ce que vous avez installé. La dernière version de HotLoop core est la 4.25.2, la dernière de Flow est la 2.18.0 et la dernière de Cascade est la 1.6.1.
