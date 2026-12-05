@@ -1,6 +1,6 @@
 ---
 title: "Note di rilascio di HotLoop core"
-description: "Un unico insieme di note di rilascio per HotLoop IoT, Edge, Gateway ed Edge Relay, che escono da un solo tag con una sola versione, la più recente per prima."
+description: "Un unico insieme di note di rilascio per HotLoop IoT, Edge, Gateway ed Edge Relay, che escono da un solo tag e versione, la più recente per prima."
 sidebar:
   label: "Tutte le versioni core"
 ---
