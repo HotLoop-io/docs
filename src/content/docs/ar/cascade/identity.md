@@ -75,7 +75,7 @@ curl -X PUT $CASCADE/api/v1/projects/$PROJECT/members/$USER -d '{"role":"line-le
 
 القيم الافتراضية لـ `ldap`: مرشّح المستخدم `(&(objectClass=inetOrgPerson)(uid={username}))`، ومرشّح المجموعة `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`، والمعرّف `entryUUID`، والبريد `mail`، والاسم `cn`.
 
-القيم الافتراضية لـ `ad`: يُعثر على المستخدم بـ `sAMAccountName` أو باسم المستخدم الأساسي، فيعمل `alice` و`alice@plant.example` كلاهما، ويُستبعد الحساب المعطّل من البحث. وتستخدم المجموعات قاعدة العضوية المتداخلة (`member:1.2.840.113556.1.4.1941:={dn}`)، فمن كان في مجموعة داخل مجموعة معيّنة يحصل على الدور أيضًا. المعرّف هو `objectGUID` مكتوبًا بصيغة GUID، والبريد `mail`، والاسم `displayName`.
+القيم الافتراضية لـ `ad`: يُعثر على المستخدم بـ `sAMAccountName` أو باسم المستخدم الأساسي، فيعمل `helpdesk` و`helpdesk@plant.example` كلاهما، ويُستبعد الحساب المعطّل من البحث. وتستخدم المجموعات قاعدة العضوية المتداخلة (`member:1.2.840.113556.1.4.1941:={dn}`)، فمن كان في مجموعة داخل مجموعة معيّنة يحصل على الدور أيضًا. المعرّف هو `objectGUID` مكتوبًا بصيغة GUID، والبريد `mail`، والاسم `displayName`.
 
 ### ما ينبغي معرفته
 

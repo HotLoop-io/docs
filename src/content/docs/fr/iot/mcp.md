@@ -30,7 +30,7 @@ Le point d'accès n'est jamais ouvert. Lancez le binaire sans `HOTLOOP_MCP_TOKEN
 
 ### Avec une connexion Vord ou une assertion du hub
 
-Le jeton statique dit quel client a appelé ; il ne peut pas dire quelle personne. Avec OIDC défini, `/mcp` accepte aussi `Authorization: Bearer <jwt>`, et l'e-mail de la personne vérifiée devient l'acteur d'audit : une écriture arrive sous la forme `mcp:pat@example.com` au lieu de `mcp:<client name>`. Le comportement sans lui est inchangé, et le jeton statique continue de fonctionner à côté (sans jeton statique défini, seul un JWT vérifié entre).
+Le jeton statique dit quel client a appelé ; il ne peut pas dire quelle personne. Avec OIDC défini, `/mcp` accepte aussi `Authorization: Bearer <jwt>`, et l'e-mail de la personne vérifiée devient l'acteur d'audit : une écriture arrive sous la forme `mcp:support@example.com` au lieu de `mcp:<client name>`. Le comportement sans lui est inchangé, et le jeton statique continue de fonctionner à côté (sans jeton statique défini, seul un JWT vérifié entre).
 
 | Variable | Valeur du chart | Fonction |
 |---|---|---|

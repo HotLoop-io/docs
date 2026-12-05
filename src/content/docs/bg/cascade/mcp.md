@@ -61,7 +61,7 @@ curl -s -X POST https://cascade.plant.example/api/v1/api-keys \
 Два реда за един запис. Собственият ред на маршрута има агента като действащо лице, с тип `mcp`, ключа, чий е той и клиента:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

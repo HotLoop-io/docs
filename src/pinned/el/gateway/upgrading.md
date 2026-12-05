@@ -1,6 +1,6 @@
 ---
 title: "Αναβάθμιση του HotLoop Gateway στο {{hotloop}}"
-description: "Από το 4.22.1 είναι ένα helm upgrade με τρεις νέες μεταβάσεις. Από το 4.18.11 οι πράκτορες μπορούν να γράφουν. Από το 4.18.10 η βάση περνά στην PostgreSQL 17."
+description: "Αναβαθμίστε το HotLoop Gateway από οποιαδήποτε έκδοση. Έξι διαδρομές: απλό helm upgrade, τρεις νέες μεταβάσεις και μετάβαση στην PostgreSQL 17."
 sidebar:
   label: "Αναβάθμιση"
 ---

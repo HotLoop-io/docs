@@ -75,7 +75,7 @@ curl -X PUT $CASCADE/api/v1/projects/$PROJECT/members/$USER -d '{"role":"line-le
 
 `ldap` के डिफ़ॉल्ट: यूज़र फ़िल्टर `(&(objectClass=inetOrgPerson)(uid={username}))`, ग्रुप फ़िल्टर `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`, आईडी `entryUUID`, ईमेल `mail`, नाम `cn`।
 
-`ad` के डिफ़ॉल्ट: यूज़र `sAMAccountName` या यूज़र प्रिंसिपल नेम से मिलता है, इसलिए `alice` और `alice@plant.example` दोनों चलते हैं, और अक्षम खाता खोज से बाहर रहता है। समूह नेस्टेड सदस्यता नियम (`member:1.2.840.113556.1.4.1941:={dn}`) का उपयोग करते हैं, इसलिए मैप किए समूह के अंदर के समूह में जो है उसे भी भूमिका मिलती है। आईडी `objectGUID` है, GUID के रूप में लिखी हुई, ईमेल `mail`, नाम `displayName`।
+`ad` के डिफ़ॉल्ट: यूज़र `sAMAccountName` या यूज़र प्रिंसिपल नेम से मिलता है, इसलिए `helpdesk` और `helpdesk@plant.example` दोनों चलते हैं, और अक्षम खाता खोज से बाहर रहता है। समूह नेस्टेड सदस्यता नियम (`member:1.2.840.113556.1.4.1941:={dn}`) का उपयोग करते हैं, इसलिए मैप किए समूह के अंदर के समूह में जो है उसे भी भूमिका मिलती है। आईडी `objectGUID` है, GUID के रूप में लिखी हुई, ईमेल `mail`, नाम `displayName`।
 
 ### ध्यान रखने की बातें
 

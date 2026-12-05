@@ -61,7 +61,7 @@ Una petición sin clave, con una incorrecta, con una revocada o caducada, o cuya
 Dos filas por cada escritura. La fila de la propia ruta tiene al agente como actor, con el tipo `mcp`, la clave, de quién es y el cliente:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

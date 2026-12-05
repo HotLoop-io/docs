@@ -31,7 +31,7 @@ Les définitions sont des données modifiées par l'opérateur, stockées dans l
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ Les définitions sont des données modifiées par l'opérateur, stockées dans l
 | `aggregations` | Une ou plusieurs parmi `min`, `max`, `avg`, `first`, `last` ou `count`, chacune au plus une fois. |
 | `schedule` | Voir plus bas. |
 | `format` | `csv`, `html` ou `both`. Par défaut `csv`. |
-| `recipients` | Facultatif. Adresses simples uniquement (`ops@example.com`, pas `Ops <ops@example.com>`). 20 au maximum. |
+| `recipients` | Facultatif. Adresses simples uniquement (`support@example.com`, pas `Support <support@example.com>`). 20 au maximum. |
 | `retain` | Combien d'exécutions conserver. De 1 à 1000. Par défaut 30. |
 
 `PUT` remplace toute la définition. Un client peut lire un rapport, modifier un champ et le renvoyer tel quel : les champs en lecture seule ajoutés par le serveur (`nextRunAt`, `lastRun`, `lastRunAt`, `createdAt` et `updatedAt`) sont acceptés et ignorés.

@@ -1,6 +1,6 @@
 ---
 title: "Cài đặt HotLoop Edge {{hotloop}}"
-description: "Cài HotLoop Edge {{hotloop}} lên k3s bằng Helm hoặc lên PC công nghiệp bằng Podman Quadlet, rồi bật máy chủ OPC UA và phát hành Sparkplug."
+description: "Cài HotLoop Edge lên k3s bằng Helm hoặc lên PC công nghiệp bằng Podman Quadlet, rồi bật máy chủ OPC UA và phát hành Sparkplug."
 sidebar:
   label: "Cài đặt"
 ---

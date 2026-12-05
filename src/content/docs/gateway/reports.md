@@ -48,7 +48,7 @@ alarm definitions, and fleet members, and managed through the API. Example:
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -64,7 +64,7 @@ alarm definitions, and fleet members, and managed through the API. Example:
 | `aggregations` | One or more of `min`, `max`, `avg`, `first`, `last`, or `count`, each at most once. |
 | `schedule` | See below. |
 | `format` | `csv`, `html`, or `both`. Defaults to `csv`. |
-| `recipients` | Optional. Plain addresses only (`ops@example.com`, not `Ops <ops@example.com>`). At most 20. |
+| `recipients` | Optional. Plain addresses only (`support@example.com`, not `Support <support@example.com>`). At most 20. |
 | `retain` | How many runs to keep. 1 to 1000. Defaults to 30. |
 
 `PUT` replaces the whole definition. A client can read a report, change one

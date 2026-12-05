@@ -31,7 +31,7 @@ description: "हिस्टोरियन के आँकड़े समय
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ description: "हिस्टोरियन के आँकड़े समय
 | `aggregations` | `min`, `max`, `avg`, `first`, `last` या `count` में से एक या अधिक, हर एक अधिकतम एक बार। |
 | `schedule` | नीचे देखें। |
 | `format` | `csv`, `html` या `both`। डिफ़ॉल्ट `csv`। |
-| `recipients` | वैकल्पिक। केवल सादे पते (`ops@example.com`, `Ops <ops@example.com>` नहीं)। अधिकतम 20। |
+| `recipients` | वैकल्पिक। केवल सादे पते (`support@example.com`, `Support <support@example.com>` नहीं)। अधिकतम 20। |
 | `retain` | कितने रन रखने हैं। 1 से 1000। डिफ़ॉल्ट 30। |
 
 `PUT` पूरी परिभाषा बदल देता है। क्लाइंट रिपोर्ट पढ़ सकता है, एक फ़ील्ड बदल सकता है और उसे जैसा है वैसा वापस भेज सकता है: सर्वर जो केवल पढ़ने योग्य फ़ील्ड जोड़ता है (`nextRunAt`, `lastRun`, `lastRunAt`, `createdAt` और `updatedAt`) स्वीकार किए जाते हैं और अनदेखे कर दिए जाते हैं।

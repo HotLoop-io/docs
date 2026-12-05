@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 Das Passwort ist ein Zugriffstoken des git-Servers und kommt aus einem Secret in `HOTLOOP_FLOW_GIT_PASSWORD`, nie in die Datei (`HOTLOOP_FLOW_GIT_URL` und `HOTLOOP_FLOW_GIT_USERNAME` funktionieren ebenfalls). Eine URL mit Passwort wird beim Start abgelehnt, die URL lässt sich also immer protokollieren. Nur `http://` und `https://`: Das Image hat kein git-Binary für `file://` und keine Schlüssel für `ssh://`, und ein Spiegel, der bei jedem Push fehlschlägt, ist schlimmer als einer, der sich weigert zu starten. Rollbacks und Start-Baselines sagen im Commit, was sie sind, und jeder Commit trägt einen `Flow-Deployment: N`-Trailer, so macht ein neu gestarteter Prozess, oder einer, dessen Klon gelöscht wurde, genau dort weiter, wo das Repository sagt, dass er angekommen war, ohne Duplikat.

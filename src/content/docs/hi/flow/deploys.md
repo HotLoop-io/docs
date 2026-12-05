@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 पासवर्ड git सर्वर का एक्सेस टोकन है, और वह फ़ाइल में कभी नहीं, एक Secret से `HOTLOOP_FLOW_GIT_PASSWORD` में जाता है (`HOTLOOP_FLOW_GIT_URL` और `HOTLOOP_FLOW_GIT_USERNAME` भी काम करते हैं)। जिस URL में पासवर्ड हो उसे स्टार्टअप पर अस्वीकार किया जाता है, इसलिए URL हमेशा लॉग किया जा सकता है। केवल `http://` और `https://`: इमेज में `file://` के लिए git बाइनरी नहीं है और `ssh://` के लिए कुंजियाँ नहीं, और हर पुश पर विफल होने वाला मिरर स्टार्ट करने से मना करने वाले से बदतर है। रोलबैक और स्टार्टअप बेसलाइन कमिट में बताते हैं कि वे क्या हैं, और हर कमिट एक `Flow-Deployment: N` ट्रेलर रखता है, जिससे दोबारा शुरू हुई प्रक्रिया, या वह जिसका क्लोन मिट गया, ठीक वहीं से बिना दोहराव के आगे चलती है जहाँ रिपॉज़िटरी कहती है कि वह पहुँची थी।

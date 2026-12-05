@@ -30,7 +30,7 @@ Endepunktet er aldri åpent. Kjør binærfilen uten `HOTLOOP_MCP_TOKEN` (en Quad
 
 ### Med en Vord-pålogging eller en hub-assertion
 
-Det statiske tokenet sier hvilken klient som kalte; det kan ikke si hvilken person. Med OIDC satt tar `/mcp` også `Authorization: Bearer <jwt>`, og den verifiserte personens e-post blir revisjonsaktøren: en skriving havner som `mcp:pat@example.com` i stedet for `mcp:<client name>`. Oppførselen uten det er uendret, og det statiske tokenet fortsetter å virke ved siden av (uten statisk token satt slipper bare en verifisert JWT inn).
+Det statiske tokenet sier hvilken klient som kalte; det kan ikke si hvilken person. Med OIDC satt tar `/mcp` også `Authorization: Bearer <jwt>`, og den verifiserte personens e-post blir revisjonsaktøren: en skriving havner som `mcp:support@example.com` i stedet for `mcp:<client name>`. Oppførselen uten det er uendret, og det statiske tokenet fortsetter å virke ved siden av (uten statisk token satt slipper bare en verifisert JWT inn).
 
 | Variabel | Chart-verdi | Gjør |
 |---|---|---|

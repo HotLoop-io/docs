@@ -1,6 +1,6 @@
 ---
 title: "Cài HotLoop Gateway {{hotloop}} bằng Helm"
-description: "Cài HotLoop Gateway {{hotloop}} từ Helm chart đã phát hành trên k3s hoặc Kubernetes, đăng nhập và đặt những thứ quan trọng trước khi một nhà máy thật thấy nó."
+description: "Cài HotLoop Gateway từ Helm chart đã phát hành trên k3s hoặc Kubernetes, đăng nhập và đặt những thứ quan trọng trước khi một nhà máy thật thấy nó."
 sidebar:
   label: "Cài đặt"
 ---

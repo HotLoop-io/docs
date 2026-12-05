@@ -1,6 +1,6 @@
 ---
 title: "用 Podman 或 Helm 安装 Flow"
-description: "用 Podman 或 Quadlet、在 Kubernetes 上用 Helm，或从源码运行 HotLoop Flow {{flow}}。它启动时是锁定的，所以请先设置管理员密码。"
+description: "用 Podman 或 Quadlet、在 Kubernetes 上用 Helm，或从源码运行 HotLoop Flow。它启动时是锁定的，所以请先设置管理员密码。"
 sidebar:
   label: "安装"
 ---

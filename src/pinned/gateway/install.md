@@ -1,7 +1,7 @@
 ---
 reviewed: hotloop=4.24.4
 title: "Install HotLoop Gateway {{hotloop}} with Helm"
-description: "Install HotLoop Gateway {{hotloop}} from the published Helm chart on k3s or any Kubernetes, sign in, and set what matters before a real plant sees it."
+description: "Install HotLoop Gateway from the Helm chart on k3s or any Kubernetes. Sign in, then set what matters before a real plant sees it."
 sidebar:
   label: "Install"
 ---

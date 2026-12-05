@@ -75,7 +75,7 @@ Alle er miljøvariabler. Med Helm-charten legger du dem i `env`, og bindepassord
 
 Standardverdiene for `ldap`: brukerfilter `(&(objectClass=inetOrgPerson)(uid={username}))`, gruppefilter `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`, id `entryUUID`, e-post `mail`, navn `cn`.
 
-Standardverdiene for `ad`: En bruker finnes med `sAMAccountName` eller med brukerens hovednavn, så både `alice` og `alice@plant.example` virker, og en deaktivert konto holdes utenfor søket. Grupper bruker regelen for nøstet medlemskap (`member:1.2.840.113556.1.4.1941:={dn}`), så den som er i en gruppe som ligger inni en koblet gruppe, får også rollen. Id-en er `objectGUID`, skrevet som GUID, e-post `mail`, navn `displayName`.
+Standardverdiene for `ad`: En bruker finnes med `sAMAccountName` eller med brukerens hovednavn, så både `helpdesk` og `helpdesk@plant.example` virker, og en deaktivert konto holdes utenfor søket. Grupper bruker regelen for nøstet medlemskap (`member:1.2.840.113556.1.4.1941:={dn}`), så den som er i en gruppe som ligger inni en koblet gruppe, får også rollen. Id-en er `objectGUID`, skrevet som GUID, e-post `mail`, navn `displayName`.
 
 ### Dette bør du vite
 

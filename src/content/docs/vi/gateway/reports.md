@@ -31,7 +31,7 @@ Các định nghĩa là dữ liệu do vận hành viên chỉnh sửa, lưu tro
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ Các định nghĩa là dữ liệu do vận hành viên chỉnh sửa, lưu tro
 | `aggregations` | Một hoặc nhiều trong `min`, `max`, `avg`, `first`, `last` hoặc `count`, mỗi phép tối đa một lần. |
 | `schedule` | Xem bên dưới. |
 | `format` | `csv`, `html` hoặc `both`. Mặc định là `csv`. |
-| `recipients` | Tùy chọn. Chỉ địa chỉ thuần (`ops@example.com`, không phải `Ops <ops@example.com>`). Tối đa 20. |
+| `recipients` | Tùy chọn. Chỉ địa chỉ thuần (`support@example.com`, không phải `Support <support@example.com>`). Tối đa 20. |
 | `retain` | Số lần chạy cần giữ. 1 đến 1000. Mặc định là 30. |
 
 `PUT` thay thế toàn bộ định nghĩa. Một client có thể đọc báo cáo, đổi một trường và gửi lại nguyên trạng: các trường chỉ đọc mà máy chủ thêm vào (`nextRunAt`, `lastRun`, `lastRunAt`, `createdAt` và `updatedAt`) được chấp nhận và bỏ qua.

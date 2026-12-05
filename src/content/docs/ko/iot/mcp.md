@@ -30,7 +30,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 ### Vord 로그인 또는 허브 어서션으로
 
-정적 토큰은 어느 클라이언트가 호출했는지는 알려 주지만 어느 사람인지는 알려 주지 못합니다. OIDC를 설정하면 `/mcp`는 `Authorization: Bearer <jwt>`도 받으며, 검증된 사람의 이메일이 감사 행위자가 됩니다. 쓰기는 `mcp:<client name>` 대신 `mcp:pat@example.com`으로 기록됩니다. 설정하지 않았을 때의 동작은 그대로이고, 정적 토큰도 함께 계속 작동합니다(정적 토큰을 설정하지 않으면 검증된 JWT만 들어옵니다).
+정적 토큰은 어느 클라이언트가 호출했는지는 알려 주지만 어느 사람인지는 알려 주지 못합니다. OIDC를 설정하면 `/mcp`는 `Authorization: Bearer <jwt>`도 받으며, 검증된 사람의 이메일이 감사 행위자가 됩니다. 쓰기는 `mcp:<client name>` 대신 `mcp:support@example.com`으로 기록됩니다. 설정하지 않았을 때의 동작은 그대로이고, 정적 토큰도 함께 계속 작동합니다(정적 토큰을 설정하지 않으면 검증된 JWT만 들어옵니다).
 
 | 변수 | 차트 값 | 역할 |
 |---|---|---|

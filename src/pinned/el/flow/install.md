@@ -1,6 +1,6 @@
 ---
 title: "Εγκατάσταση του HotLoop Flow με Podman ή Helm"
-description: "Τρέξτε το HotLoop Flow {{flow}} με Podman ή Quadlet, σε Kubernetes με Helm, ή από πηγαίο κώδικα. Ξεκινά κλειδωμένο, γι' αυτό ορίστε πρώτα κωδικό διαχειριστή."
+description: "Τρέξτε το HotLoop Flow με Podman ή Quadlet, σε Kubernetes με Helm, ή από πηγαίο κώδικα. Ξεκινά κλειδωμένο, γι' αυτό ορίστε πρώτα κωδικό διαχειριστή."
 sidebar:
   label: "Εγκατάσταση"
 ---

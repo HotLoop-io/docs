@@ -1,6 +1,6 @@
 ---
 title: "El editor de Cascade"
-description: "El editor viene en el binario de Cascade: carpetas, un lienzo con ejecutar hasta aquí, ejecuciones paso a paso, credenciales, proyectos, usuarios y auditoría."
+description: "El editor viene en el binario de Cascade: carpetas, lienzo con ejecutar hasta aquí, ejecuciones paso a paso, credenciales, proyectos, usuarios y auditoría."
 ---
 
 El editor está integrado en el binario, así que no hay nada más que ejecutar y no descarga nada de ningún sitio: abra la dirección en la que escucha el servidor e inicie sesión. Es una aplicación Astro con islas de Svelte, compilada a archivos estáticos al construir la imagen, con los mismos colores y tipografía que cualquier otra pantalla de HotLoop, en claro u oscuro según su sistema hasta que elija.

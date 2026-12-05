@@ -1,6 +1,6 @@
 ---
 title: "Benchmarks de performance"
-description: "Démarrage, mémoire, débit et latence mesurés de Flow sur un poste de bureau et un Raspberry Pi 5, ce que ces chiffres ne sont pas et comment refaire le test."
+description: "Démarrage, mémoire, débit et latence mesurés de Flow sur un poste et un Raspberry Pi 5, ce que ces chiffres ne sont pas, et comment refaire le test."
 ---
 
 Des chiffres absolus uniquement. Un tableau comparatif bouge chaque fois que la machine change, et il finit par décrire l'autre produit plus que celui-ci.

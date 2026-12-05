@@ -61,7 +61,7 @@ En forespørsel uten nøkkel, med feil nøkkel, med en tilbakekalt eller utløpt
 To rader for en skriving. Rutens egen rad har agenten som aktør, med typen `mcp`, nøkkelen, hvem den tilhører og klienten:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

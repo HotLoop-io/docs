@@ -75,7 +75,7 @@ Sono tutte variabili d'ambiente. Con il chart Helm vanno in `env`, e la password
 
 I valori predefiniti per `ldap`: filtro utente `(&(objectClass=inetOrgPerson)(uid={username}))`, filtro gruppo `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`, id `entryUUID`, email `mail`, nome `cn`.
 
-I valori predefiniti per `ad`: un utente si trova per `sAMAccountName` o per user principal name, quindi funzionano sia `alice` sia `alice@plant.example`, e un account disabilitato resta fuori dalla ricerca. I gruppi usano la regola di appartenenza annidata (`member:1.2.840.113556.1.4.1941:={dn}`), quindi chi è in un gruppo contenuto in un gruppo mappato riceve anch'esso il ruolo. L'id è `objectGUID`, scritto come GUID, email `mail`, nome `displayName`.
+I valori predefiniti per `ad`: un utente si trova per `sAMAccountName` o per user principal name, quindi funzionano sia `helpdesk` sia `helpdesk@plant.example`, e un account disabilitato resta fuori dalla ricerca. I gruppi usano la regola di appartenenza annidata (`member:1.2.840.113556.1.4.1941:={dn}`), quindi chi è in un gruppo contenuto in un gruppo mappato riceve anch'esso il ruolo. L'id è `objectGUID`, scritto come GUID, email `mail`, nome `displayName`.
 
 ### Da sapere
 

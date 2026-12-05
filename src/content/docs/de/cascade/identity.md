@@ -75,7 +75,7 @@ Alle sind Umgebungsvariablen. Beim Helm-Chart gehören sie in `env`, das Bind-Pa
 
 Die Standardwerte für `ldap`: Benutzerfilter `(&(objectClass=inetOrgPerson)(uid={username}))`, Gruppenfilter `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`, ID `entryUUID`, E-Mail `mail`, Name `cn`.
 
-Die Standardwerte für `ad`: Ein Benutzer wird über `sAMAccountName` oder den User Principal Name gefunden, sodass `alice` und `alice@plant.example` beide funktionieren, und ein deaktiviertes Konto bleibt aus der Suche draußen. Gruppen nutzen die Regel für verschachtelte Mitgliedschaft (`member:1.2.840.113556.1.4.1941:={dn}`), sodass auch jemand in einer Gruppe, die in einer zugeordneten Gruppe liegt, die Rolle erhält. Die ID ist `objectGUID`, als GUID geschrieben, E-Mail `mail`, Name `displayName`.
+Die Standardwerte für `ad`: Ein Benutzer wird über `sAMAccountName` oder den User Principal Name gefunden, sodass `helpdesk` und `helpdesk@plant.example` beide funktionieren, und ein deaktiviertes Konto bleibt aus der Suche draußen. Gruppen nutzen die Regel für verschachtelte Mitgliedschaft (`member:1.2.840.113556.1.4.1941:={dn}`), sodass auch jemand in einer Gruppe, die in einer zugeordneten Gruppe liegt, die Rolle erhält. Die ID ist `objectGUID`, als GUID geschrieben, E-Mail `mail`, Name `displayName`.
 
 ### Das sollten Sie wissen
 

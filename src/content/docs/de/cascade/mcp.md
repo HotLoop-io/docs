@@ -61,7 +61,7 @@ Eine Anfrage ohne Schlüssel, mit einem falschen, widerrufenen oder abgelaufenen
 Zwei Zeilen pro Schreibvorgang. Die Zeile der Route selbst hat den Agenten als Akteur, mit dem Typ `mcp`, dem Schlüssel, wem er gehört und dem Client:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

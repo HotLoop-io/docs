@@ -61,7 +61,7 @@ curl -s -X POST https://cascade.plant.example/api/v1/api-keys \
 書き込み1回につき2行です。ルート自身の行では、エージェントが実行者となり、種類は`mcp`、キー、その持ち主、クライアントが入ります。
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

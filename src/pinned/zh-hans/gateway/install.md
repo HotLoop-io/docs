@@ -1,6 +1,6 @@
 ---
 title: "安装 Gateway {{hotloop}}（Helm）"
-description: "用已发布的 Helm 图表在 k3s 或任意 Kubernetes 上安装 HotLoop Gateway {{hotloop}}，登录，并在真实工厂看到它之前设置好关键项。"
+description: "用已发布的 Helm 图表在 k3s 或任意 Kubernetes 上安装 HotLoop Gateway，登录，并在真实工厂看到它之前设置好关键项。"
 sidebar:
   label: "安装"
 ---

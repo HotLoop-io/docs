@@ -31,7 +31,7 @@ description: "ヒストリアンの数値をスケジュールどおりに CSV �
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ description: "ヒストリアンの数値をスケジュールどおりに CSV �
 | `aggregations` | `min`、`max`、`avg`、`first`、`last`、`count` の 1 つ以上で、それぞれ最大 1 回です。 |
 | `schedule` | 以下を参照してください。 |
 | `format` | `csv`、`html`、`both`。デフォルトは `csv` です。 |
-| `recipients` | 省略可。通常のアドレスのみ(`ops@example.com` は可、`Ops <ops@example.com>` は不可)。最大 20 件。 |
+| `recipients` | 省略可。通常のアドレスのみ(`support@example.com` は可、`Support <support@example.com>` は不可)。最大 20 件。 |
 | `retain` | 保持する実行の数。1 から 1000。デフォルトは 30 です。 |
 
 `PUT` は定義全体を置き換えます。クライアントはレポートを読み、フィールドを 1 つ変えて、そのまま送り返せます。サーバーが追加する読み取り専用のフィールド(`nextRunAt`、`lastRun`、`lastRunAt`、`createdAt`、`updatedAt`)は受け付けられて無視されます。

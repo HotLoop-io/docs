@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Flow, die visuelle Flow-Engine"
-description: "Eine visuelle Flow-Engine für die Fertigung in einem Go-Binary, mit Obergrenze je Warteschlange, prüfbaren Deployments und Ihren Node-RED-Flows unverändert."
+description: "Eine visuelle Flow-Engine für die Fertigung in einem Go-Binary, mit Obergrenze je Warteschlange, prüfbaren Deployments und Ihren Node-RED-Flows 1:1."
 ---
 
 **Verdrahten Sie die Anlage. Prüfen Sie sie wie Code.**

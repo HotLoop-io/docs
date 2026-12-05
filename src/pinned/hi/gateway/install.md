@@ -1,6 +1,6 @@
 ---
 title: "Helm से HotLoop Gateway {{hotloop}} इंस्टॉल करें"
-description: "प्रकाशित Helm चार्ट से HotLoop Gateway {{hotloop}} को k3s या Kubernetes पर इंस्टॉल करें, साइन इन करें और असली प्लांट के सामने आने से पहले ज़रूरी सेटिंग तय करें।"
+description: "प्रकाशित Helm चार्ट से HotLoop Gateway को k3s या Kubernetes पर इंस्टॉल करें, साइन इन करें और असली प्लांट के सामने आने से पहले ज़रूरी सेटिंग तय करें।"
 sidebar:
   label: "इंस्टॉल"
 ---

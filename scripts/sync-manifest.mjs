@@ -123,7 +123,7 @@ export const PAGES = [
   { product: 'shared', group: 'Lineup', slug: 'roadmap', repo: 'hotloop', file: 'docs/ROADMAP.md', title: 'HotLoop roadmap', description: "What HotLoop core ships today and what it does next: drivers, Glass screens, Edge, Fleet management, and OPC UA PubSub." },
 
   // ---- HotLoop Flow ----
-  { product: 'flow', group: 'Start here', slug: 'flow/overview', repo: 'flow', file: 'README.md', intro: true, sections: ['The numbers'], title: 'HotLoop Flow', description: 'A visual flow engine for the plant floor in one Go binary, with a ceiling on every queue, reviewable deploys and your existing Node-RED flows loaded unchanged.' },
+  { product: 'flow', group: 'Start here', slug: 'flow/overview', repo: 'flow', file: 'README.md', intro: true, sections: ['The numbers'], title: 'HotLoop Flow', description: 'Run a visual flow engine for the plant floor in one Go binary. Every queue has a ceiling, deploys are reviewable, and Node-RED flows load unchanged.' },
   { product: 'flow', group: 'Start here', slug: 'flow/editor', repo: 'flow', file: 'README.md', sections: ['What it looks like'], title: 'The Flow editor', description: 'The Flow editor in light and dark: the canvas with the debug dock and runtime table, the review before a deploy, a traced message, and the sign-in screens.' },
   { product: 'flow', group: 'Start here', slug: 'flow/quick-start', repo: 'flow', file: 'README.md', sections: ['Quick start'], title: 'Quick start', description: 'Build or run HotLoop Flow, set the admin account and credential secret it insists on, and start it, from source or from the image.' },
   { product: 'flow', group: 'Start here', slug: 'flow/migrating-from-node-red', repo: 'flow', file: 'README.md', sections: ['Bring your flows'], title: 'Flow import', description: 'Import a Node-RED flows.json unchanged, see what it maps to node by node, and what Flow refuses to run and why.' },
@@ -137,7 +137,7 @@ export const PAGES = [
   { product: 'flow', group: 'Nodes', slug: 'flow/palette', repo: 'flow', file: 'README.md', sections: ['The palette'], title: 'The palette', description: 'Every node type Flow ships, labeled full, partial, divergent or Flow-only, with the difference from Node-RED written down.' },
   { product: 'flow', group: 'Nodes', slug: 'flow/plant-floor', repo: 'flow', file: 'README.md', sections: ['The plant floor'], title: 'The plant floor', description: 'Modbus TCP, OPC UA, Sparkplug B and the other nodes that talk to PLCs and brokers, and what each has been run against.' },
   { product: 'flow', group: 'Nodes', slug: 'flow/sandboxes', repo: 'flow', file: 'README.md', sections: ['Two sandboxes, and only one of them runs flows yet'], title: 'Two sandboxes', description: 'How the Function node and the WebAssembly sandbox are fenced, what each can touch, and how a plugin runs in the second one.' },
-  { product: 'flow', group: 'Nodes', slug: 'flow/flowlab', repo: 'flow', file: 'docs/diagrams.md', title: 'FlowLab', description: 'Run a tab as a diagram for test benches and data loggers: nodes run when inputs are ready, with loops, an error wire, a serial port, a panel and a debugger.' },
+  { product: 'flow', group: 'Nodes', slug: 'flow/flowlab', repo: 'flow', file: 'docs/diagrams.md', title: 'FlowLab', description: 'Run a tab as a diagram for test benches and data loggers. Nodes run when inputs are ready, with loops, error wires, a serial port, panels, and a debugger.' },
   { product: 'flow', group: 'Nodes', slug: 'flow/plugins', repo: 'flow', file: 'docs/plugins.md', title: 'Plugins without npm', description: 'A plugin is a signed WebAssembly module with a memory ceiling, a timeout and a descriptor, and it gets no host access unless you grant it.' },
   { product: 'flow', group: 'Nodes', slug: 'flow/typed-wires', repo: 'flow', file: 'README.md', sections: ['Typed wires'], title: 'Typed wires', description: 'Put a JSON Schema on the json node and check messages on a wire, so a wrong shape lands at a Catch node and names every bad field.' },
   { product: 'flow', group: 'Run it', slug: 'flow/mcp', repo: 'flow', file: 'README.md', sections: ['MCP, in both directions'], title: 'MCP, in both directions', description: 'An agent can call a flow as a tool, and a flow can call a tool on any MCP server, with three nodes and one config node.' },
@@ -151,14 +151,14 @@ export const PAGES = [
   { product: 'flow', group: 'Run it', slug: 'flow/deploying', repo: 'flow', file: 'docs/deploying.md', title: 'Deploying Flow', description: 'Flow on Kubernetes with Helm, on a box with Podman and Quadlet, or with a plain podman run, plus backups and the one secret you must never lose.' },
   { product: 'flow', group: 'Run it', slug: 'flow/troubleshooting', repo: 'flow', file: 'README.md', sections: ['When it refuses to start'], title: 'When it refuses to start', description: 'The startup errors Flow gives, what each one means and the one-line fix.' },
   { product: 'flow', group: 'Project', slug: 'flow/where-it-stands', repo: 'flow', file: 'README.md', sections: ['Where it stands'], title: 'Where Flow stands', description: "What Flow runs against on real equipment, and where it came from before it was HotLoop Flow." },
-  { product: 'flow', group: 'Project', slug: 'flow/benchmarks', repo: 'flow', file: 'docs/bench/README.md', title: 'Benchmarks', description: 'Flow\'s measured start time, memory, throughput and latency on a desktop and a Raspberry Pi 5, what the numbers are not, and how to run the same test yourself.' },
+  { product: 'flow', group: 'Project', slug: 'flow/benchmarks', repo: 'flow', file: 'docs/bench/README.md', title: 'Benchmarks', description: 'See Flow\'s measured start time, memory, throughput and latency on a desktop and a Raspberry Pi 5. Learn what the numbers mean, and rerun them.' },
   { product: 'flow', group: 'Project', slug: 'flow/building', repo: 'flow', file: 'README.md', sections: ['Building'], title: 'Building Flow', description: 'Build the Flow binary from source: one static binary with the editor inside it, no C library underneath.' },
   { product: 'flow', group: 'Project', slug: 'flow/roadmap', repo: 'flow', file: 'docs/ROADMAP.md', title: 'Flow roadmap', description: "What Flow ships today, from history and rollback to warm standby and FlowLab, and what it does next." },
 
   // ---- HotLoop Cascade ----
   { product: 'cascade', group: 'Start here', slug: 'cascade/overview', repo: 'cascade', file: 'README.md', intro: true, sections: ["What it won't do"], title: 'HotLoop Cascade', description: 'Workflows that get the plant talking to everything else, checkpointed so a retry is a database row, in one static Go binary.' },
   { product: 'cascade', group: 'Start here', slug: 'cascade/status', repo: 'cascade', file: 'README.md', sections: ['Where it stands'], title: 'Where Cascade stands', description: "Cascade is released: what is in it, and where the image and chart live." },
-  { product: 'cascade', group: 'Use it', slug: 'cascade/editor', repo: 'cascade', file: 'README.md', sections: ['The editor'], title: 'The editor', description: 'The editor is built into the Cascade binary: folders, a canvas with run to here, runs drawn step by step, credentials, projects, users, the audit log, settings.' },
+  { product: 'cascade', group: 'Use it', slug: 'cascade/editor', repo: 'cascade', file: 'README.md', sections: ['The editor'], title: 'The editor', description: 'The editor is in the Cascade binary. It has folders, a canvas with run to here, step-by-step runs, credentials, projects, users, audit, and settings.' },
   { product: 'cascade', group: 'Use it', slug: 'cascade/running', repo: 'cascade', file: 'README.md', sections: ['Running it'], title: 'Running Cascade', description: 'Run Cascade with Podman Quadlet or Helm on k3s, on SQLite or Postgres, with the health check the units and the chart probes use.' },
   { product: 'cascade', group: 'Use it', slug: 'cascade/approvals', repo: 'cascade', file: 'README.md', sections: ['Asking a person'], title: 'Asking a person', description: 'A run stops and asks someone on their phone, and keeps who said yes: approvals in every language, a record in the editor, the API and the audit log.' },
   { product: 'cascade', group: 'Use it', slug: 'cascade/ai', repo: 'cascade', file: 'docs/AI.md', title: 'AI steps', description: 'Ask a model you run or have a key for, or let an agent use your other workflows as its tools, with nothing sent anywhere the credential does not name.' },
@@ -215,6 +215,26 @@ export const SLUG_RULES = {
 };
 
 Object.assign(SLUG_RULES, {
+  // Sentry's 2026-12-05 run: plcopen.org moved the information model PDF off /system/files, and the examples use role inboxes, not a person's name.
+  'iot/protocols': [
+    [/https:\/\/plcopen\.org\/system\/files\/downloads\/plcopen_opc_ua_information_model_for_iec61131-3_version1\.02\.pdf/g, 'https://www.plcopen.org/download_file/view/16bedd4c-ff89-4abd-917a-18f419a7a29e/'],
+  ],
+  'cascade/identity': [
+    [ws('`alice` and `alice@plant.example` both work'), '`helpdesk` and `helpdesk@plant.example` both work'],
+  ],
+  'cascade/mcp': [
+    [ws('line 4 agent (ops@plant.example)'), 'line 4 agent (service@plant.example)'],
+  ],
+  'flow/deploys': [
+    [ws('dana deploys, the commit is from dana@plant.example'), 'service deploys, the commit is from service@plant.example'],
+  ],
+  'gateway/reports': [
+    [ws('Ops <ops@example.com>'), 'Support <support@example.com>'],
+    [/ops@example\.com/g, 'support@example.com'],
+  ],
+  'iot/mcp': [
+    [/mcp:pat@example\.com/g, 'mcp:support@example.com'],
+  ],
   // Core's source now carries the measured queue figures itself, so the old rewrites are gone. It still ends the paragraph on the estimate the 4.18.10 notes quoted, which is a past figure told for its own sake, so that sentence comes off.
   'edge/edge-publish': [
     [ws(" The 4.18.10 release notes quote about two and three quarter minutes and about 180 bytes a reading; those were an estimate, and these are measured."), ''],

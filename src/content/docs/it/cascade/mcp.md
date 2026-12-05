@@ -61,7 +61,7 @@ Una richiesta senza chiave, con una chiave sbagliata, revocata o scaduta, o la c
 Due righe per una scrittura. La riga della route ha l'agente come attore, con tipo `mcp`, la chiave, di chi è e il client:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

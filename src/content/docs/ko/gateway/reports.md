@@ -31,7 +31,7 @@ description: "히스토리언 수치를 일정에 따라 CSV 또는 HTML로 만�
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ description: "히스토리언 수치를 일정에 따라 CSV 또는 HTML로 만�
 | `aggregations` | `min`, `max`, `avg`, `first`, `last`, `count` 중 하나 이상이며 각각 최대 한 번씩 씁니다. |
 | `schedule` | 아래를 보세요. |
 | `format` | `csv`, `html`, `both`. 기본값은 `csv`입니다. |
-| `recipients` | 선택 사항. 일반 주소만 허용합니다(`ops@example.com`이며 `Ops <ops@example.com>`은 안 됩니다). 최대 20개. |
+| `recipients` | 선택 사항. 일반 주소만 허용합니다(`support@example.com`이며 `Support <support@example.com>`은 안 됩니다). 최대 20개. |
 | `retain` | 보관할 실행 횟수. 1에서 1000. 기본값은 30입니다. |
 
 `PUT`은 정의 전체를 교체합니다. 클라이언트는 보고서를 읽고 필드 하나를 바꿔 그대로 다시 보낼 수 있습니다. 서버가 추가하는 읽기 전용 필드(`nextRunAt`, `lastRun`, `lastRunAt`, `createdAt`, `updatedAt`)는 받아들여진 뒤 무시됩니다.

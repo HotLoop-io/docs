@@ -31,7 +31,7 @@ description: "Αριθμοί του historian με πρόγραμμα, ως CSV 
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ description: "Αριθμοί του historian με πρόγραμμα, ως CSV 
 | `aggregations` | Μία ή περισσότερες από `min`, `max`, `avg`, `first`, `last` ή `count`, καθεμία το πολύ μία φορά. |
 | `schedule` | Δείτε παρακάτω. |
 | `format` | `csv`, `html` ή `both`. Προεπιλογή `csv`. |
-| `recipients` | Προαιρετικό. Μόνο απλές διευθύνσεις (`ops@example.com`, όχι `Ops <ops@example.com>`). Το πολύ 20. |
+| `recipients` | Προαιρετικό. Μόνο απλές διευθύνσεις (`support@example.com`, όχι `Support <support@example.com>`). Το πολύ 20. |
 | `retain` | Πόσες εκτελέσεις να διατηρούνται. 1 έως 1000. Προεπιλογή 30. |
 
 Το `PUT` αντικαθιστά ολόκληρο τον ορισμό. Ένας πελάτης μπορεί να διαβάσει μια αναφορά, να αλλάξει ένα πεδίο και να την στείλει πίσω όπως είναι: τα πεδία μόνο για ανάγνωση που προσθέτει ο διακομιστής (`nextRunAt`, `lastRun`, `lastRunAt`, `createdAt` και `updatedAt`) γίνονται δεκτά και αγνοούνται.

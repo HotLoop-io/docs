@@ -1,6 +1,6 @@
 ---
 title: "تثبيت HotLoop Gateway {{hotloop}} باستخدام Helm"
-description: "ثبّت HotLoop Gateway {{hotloop}} من مخطط Helm المنشور على k3s أو أي Kubernetes، وسجّل الدخول، واضبط ما يهم قبل أن يراه مصنع حقيقي."
+description: "ثبّت HotLoop Gateway من مخطط Helm المنشور على k3s أو أي Kubernetes، وسجّل الدخول، واضبط ما يهم قبل أن يراه مصنع حقيقي."
 sidebar:
   label: "التثبيت"
 ---

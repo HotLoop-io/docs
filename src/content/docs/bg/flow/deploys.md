@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 Паролата е токен за достъп от git сървъра и отива в `HOTLOOP_FLOW_GIT_PASSWORD` от Secret, никога във файла (`HOTLOOP_FLOW_GIT_URL` и `HOTLOOP_FLOW_GIT_USERNAME` също работят). URL с парола в него се отказва при стартиране, така че URL винаги може да се записва в журнала. Само `http://` и `https://`: образът няма git двоичен файл за `file://` и няма ключове за `ssh://`, а огледало, което се проваля при всеки push, е по-лошо от такова, което отказва да стартира. Връщанията назад и базовите линии при стартиране казват какво са в комита, а всеки комит носи trailer `Flow-Deployment: N`, чрез който рестартиран процес, или такъв, чийто клон е изтрит, продължава точно оттам, докъдето хранилището казва, че е стигнал, без дубликат.

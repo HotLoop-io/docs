@@ -1,6 +1,6 @@
 ---
 title: "Il profilo"
-description: "L'unico input di HotLoop for CODESYS: un JSON con revisione, il dispositivo e le sue variabili, gli allarmi e una schermata, e come lo applica il provisioner."
+description: "L'unico input di HotLoop for CODESYS: un JSON con revisione, il dispositivo e le sue variabili, allarmi e una schermata, e come lo applica il provisioner."
 sidebar:
   label: "Il profilo"
 ---

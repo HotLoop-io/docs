@@ -31,7 +31,7 @@ Definitionen sind vom Bediener bearbeitete Daten, in der Datenbank gespeichert w
   "aggregations": ["min", "max", "avg", "count"],
   "schedule": {"kind": "daily", "at": "03:00"},
   "format": "both",
-  "recipients": ["ops@example.com"],
+  "recipients": ["support@example.com"],
   "retain": 30
 }
 ```
@@ -47,7 +47,7 @@ Definitionen sind vom Bediener bearbeitete Daten, in der Datenbank gespeichert w
 | `aggregations` | Eine oder mehrere aus `min`, `max`, `avg`, `first`, `last` oder `count`, jede höchstens einmal. |
 | `schedule` | Siehe unten. |
 | `format` | `csv`, `html` oder `both`. Standard ist `csv`. |
-| `recipients` | Optional. Nur einfache Adressen (`ops@example.com`, nicht `Ops <ops@example.com>`). Höchstens 20. |
+| `recipients` | Optional. Nur einfache Adressen (`support@example.com`, nicht `Support <support@example.com>`). Höchstens 20. |
 | `retain` | Wie viele Läufe aufbewahrt werden. 1 bis 1000. Standard ist 30. |
 
 `PUT` ersetzt die gesamte Definition. Ein Client kann einen Bericht lesen, ein Feld ändern und ihn unverändert zurückschicken: Die schreibgeschützten Felder, die der Server ergänzt (`nextRunAt`, `lastRun`, `lastRunAt`, `createdAt` und `updatedAt`), werden akzeptiert und ignoriert.

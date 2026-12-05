@@ -92,7 +92,7 @@ Two rows for a write. The route's own row has the agent as its actor, with type
 `mcp`, the key, whose it is and the client:
 
 ```
-actor:  mcp, "line 4 agent (ops@plant.example) via claude-desktop"
+actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
 action: workflow.created
 ```
 

@@ -136,7 +136,7 @@ history:
     url: https://git.plant.example/line3/flows.git
     branch: main              # one nobody else pushes to
     path: flows.json
-    emailDomain: plant.example  # dana deploys, the commit is from dana@plant.example
+    emailDomain: plant.example  # service deploys, the commit is from service@plant.example
 ```
 
 Ο κωδικός είναι ένα token πρόσβασης από τον διακομιστή git, και μπαίνει στο `HOTLOOP_FLOW_GIT_PASSWORD` από ένα Secret, ποτέ στο αρχείο (δουλεύουν και τα `HOTLOOP_FLOW_GIT_URL` και `HOTLOOP_FLOW_GIT_USERNAME`). Ένα URL με κωδικό μέσα απορρίπτεται κατά την εκκίνηση, ώστε το URL να μπορεί πάντα να καταγράφεται. Μόνο `http://` και `https://`: η εικόνα δεν έχει δυαδικό git για `file://` ούτε κλειδιά για `ssh://`, και ένας καθρέφτης που αποτυγχάνει σε κάθε push είναι χειρότερος από έναν που αρνείται να ξεκινήσει. Οι επαναφορές και οι βάσεις εκκίνησης λένε τι είναι στο commit, και κάθε commit φέρει ένα trailer `Flow-Deployment: N`, που είναι ο τρόπος με τον οποίο μια διεργασία που ξεκίνησε ξανά, ή μια της οποίας το clone σβήστηκε, συνεχίζει ακριβώς από εκεί που λέει το αποθετήριο ότι έφτασε, χωρίς διπλότυπο.

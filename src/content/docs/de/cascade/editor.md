@@ -1,6 +1,6 @@
 ---
 title: "Der Cascade-Editor"
-description: "Der Editor steckt in der Cascade-Binärdatei: Ordner, Arbeitsfläche, Ausführungen Schritt für Schritt, Zugangsdaten, Projekte, Benutzer, Audit und Einstellungen."
+description: "Der Editor steckt in der Cascade-Binärdatei: Ordner, Arbeitsfläche, Schritt-für-Schritt-Läufe, Zugangsdaten, Projekte, Benutzer, Audit, Einstellungen."
 ---
 
 Der Editor steckt in der Binärdatei, also gibt es nichts weiter zu starten, und er lädt nichts von irgendwoher nach: Öffnen Sie die Adresse, auf der der Server lauscht, und melden Sie sich an. Es ist eine Astro-App mit Svelte-Islands, beim Bauen des Images zu statischen Dateien gebaut, in denselben Farben und derselben Schrift wie jeder andere HotLoop-Bildschirm, hell oder dunkel nach Ihrem System, bis Sie wählen.

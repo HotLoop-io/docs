@@ -1,6 +1,6 @@
 ---
 title: "Εγκατάσταση του HotLoop Edge {{hotloop}}"
-description: "Εγκαταστήστε το HotLoop Edge {{hotloop}} σε k3s με Helm ή σε βιομηχανικό PC με Podman Quadlet και ενεργοποιήστε τον διακομιστή OPC UA και το Sparkplug."
+description: "Εγκαταστήστε το HotLoop Edge σε k3s με Helm ή σε βιομηχανικό PC με Podman Quadlet και ενεργοποιήστε τον διακομιστή OPC UA και το Sparkplug."
 sidebar:
   label: "Εγκατάσταση"
 ---

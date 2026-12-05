@@ -75,7 +75,7 @@ Tất cả đều là biến môi trường. Với Helm chart, đặt chúng tro
 
 Các giá trị mặc định của `ldap`: bộ lọc người dùng `(&(objectClass=inetOrgPerson)(uid={username}))`, bộ lọc nhóm `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`, ID `entryUUID`, email `mail`, tên `cn`.
 
-Các giá trị mặc định của `ad`: người dùng được tìm theo `sAMAccountName` hoặc theo tên chính của người dùng, nên cả `alice` lẫn `alice@plant.example` đều dùng được, và tài khoản bị vô hiệu hóa bị loại khỏi tìm kiếm. Các nhóm dùng quy tắc thành viên lồng nhau (`member:1.2.840.113556.1.4.1941:={dn}`), nên người ở trong một nhóm nằm bên trong nhóm được ánh xạ cũng nhận vai trò. ID là `objectGUID`, viết dưới dạng GUID, email `mail`, tên `displayName`.
+Các giá trị mặc định của `ad`: người dùng được tìm theo `sAMAccountName` hoặc theo tên chính của người dùng, nên cả `helpdesk` lẫn `helpdesk@plant.example` đều dùng được, và tài khoản bị vô hiệu hóa bị loại khỏi tìm kiếm. Các nhóm dùng quy tắc thành viên lồng nhau (`member:1.2.840.113556.1.4.1941:={dn}`), nên người ở trong một nhóm nằm bên trong nhóm được ánh xạ cũng nhận vai trò. ID là `objectGUID`, viết dưới dạng GUID, email `mail`, tên `displayName`.
 
 ### Cần biết
 

@@ -1,6 +1,6 @@
 ---
 title: "Installer HotLoop Edge {{hotloop}}"
-description: "Installez HotLoop Edge {{hotloop}} sur k3s avec Helm ou sur un PC industriel avec Podman Quadlet, puis activez le serveur OPC UA et la publication Sparkplug."
+description: "Installez HotLoop Edge sur k3s avec Helm ou sur un PC industriel avec Podman Quadlet, puis activez le serveur OPC UA et la publication Sparkplug."
 sidebar:
   label: "Installation"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Trình soạn thảo của Cascade"
-description: "Trình soạn thảo nằm trong tệp nhị phân Cascade: thư mục, canvas có Chạy tới đây, các lần chạy vẽ từng bước, thông tin đăng nhập, dự án, người dùng, kiểm toán."
+description: "Trình soạn thảo nằm trong tệp nhị phân Cascade: thư mục, canvas có Chạy tới đây, chạy từng bước, thông tin đăng nhập, dự án, người dùng, kiểm toán."
 ---
 
 Trình soạn thảo được tích hợp sẵn trong tệp nhị phân, nên không có gì khác phải chạy và nó không tải gì từ bất cứ đâu: mở địa chỉ mà máy chủ đang lắng nghe rồi đăng nhập. Đó là một ứng dụng Astro với các island Svelte, được dựng thành tệp tĩnh khi xây dựng image, cùng màu sắc và phông chữ với mọi màn hình HotLoop khác, sáng hoặc tối theo hệ thống của bạn cho đến khi bạn chọn.

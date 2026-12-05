@@ -30,7 +30,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 ### 使用 Vord 登录或枢纽断言
 
-静态令牌能说明是哪个客户端调用的，却说明不了是哪个人。设置 OIDC 后，`/mcp` 也接受 `Authorization: Bearer <jwt>`，经过验证的人的邮箱成为审计操作者：写入会记为 `mcp:pat@example.com`，而不是 `mcp:<client name>`。未设置时行为不变，静态令牌继续在它旁边工作（没有设置静态令牌时，只有经过验证的 JWT 才能进入）。
+静态令牌能说明是哪个客户端调用的，却说明不了是哪个人。设置 OIDC 后，`/mcp` 也接受 `Authorization: Bearer <jwt>`，经过验证的人的邮箱成为审计操作者：写入会记为 `mcp:support@example.com`，而不是 `mcp:<client name>`。未设置时行为不变，静态令牌继续在它旁边工作（没有设置静态令牌时，只有经过验证的 JWT 才能进入）。
 
 | 变量 | 图表值 | 作用 |
 |---|---|---|

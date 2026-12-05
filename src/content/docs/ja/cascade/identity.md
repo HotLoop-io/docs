@@ -75,7 +75,7 @@ curl -X PUT $CASCADE/api/v1/projects/$PROJECT/members/$USER -d '{"role":"line-le
 
 `ldap`の既定値: ユーザーフィルター `(&(objectClass=inetOrgPerson)(uid={username}))`、グループフィルター `(&(|(objectClass=groupOfNames)(objectClass=groupOfUniqueNames)(objectClass=group))(member={dn}))`、ID `entryUUID`、メール `mail`、名前 `cn`。
 
-`ad`の既定値: ユーザーは`sAMAccountName`またはユーザープリンシパル名で見つかるため、`alice`でも`alice@plant.example`でも使え、無効なアカウントは検索から外れます。グループは入れ子のメンバーシップ規則(`member:1.2.840.113556.1.4.1941:={dn}`)を使うので、割り当て済みグループの中にあるグループのメンバーもそのロールを受け取ります。IDは`objectGUID`をGUID形式にしたもの、メールは`mail`、名前は`displayName`です。
+`ad`の既定値: ユーザーは`sAMAccountName`またはユーザープリンシパル名で見つかるため、`helpdesk`でも`helpdesk@plant.example`でも使え、無効なアカウントは検索から外れます。グループは入れ子のメンバーシップ規則(`member:1.2.840.113556.1.4.1941:={dn}`)を使うので、割り当て済みグループの中にあるグループのメンバーもそのロールを受け取ります。IDは`objectGUID`をGUID形式にしたもの、メールは`mail`、名前は`displayName`です。
 
 ### 知っておくこと
 
