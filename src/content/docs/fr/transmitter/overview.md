@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Transmitter : présentation"
-description: "Une bibliothèque CODESYS en Structured Text sur SysSocket UDP qui publie les valeurs de l'automate en OPC UA PubSub (UADP), sans autre bibliothèque ni outil."
+description: "Une bibliothèque CODESYS en Structured Text sur SysSocket UDP qui publie les valeurs de l'automate en OPC UA PubSub (UADP), sans autre bibliothèque."
 ---
 
 HotLoop Transmitter met les valeurs d'un automate sur le réseau en OPC UA PubSub, comme le prévoit la partie 14 de la spécification OPC UA, à partir d'une bibliothèque que vous ajoutez au projet CODESYS. C'est un transmetteur au sens de la boucle d'instrumentation : l'élément qui met la valeur du procédé sur le fil pour que quelqu'un d'autre puisse la lire.

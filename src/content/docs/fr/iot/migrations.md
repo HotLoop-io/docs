@@ -1,6 +1,6 @@
 ---
 title: "Les migrations ne font qu'ajouter"
-description: "Pourquoi une migration ne supprime, ne renomme ni ne retype jamais rien, pour qu'une mise à jour ratée revienne à la dernière version sans perdre une ligne."
+description: "Pourquoi une migration ne supprime, ne renomme ni ne retype jamais rien, pour qu'une mise à jour ratée revienne à la dernière version sans perte."
 ---
 
 Une migration ajoute. Elle ne supprime, ne renomme ni ne change jamais le type de rien, ne durcit jamais une colonne ou une contrainte par laquelle la version précédente écrit, et ne supprime jamais de données. C'est toute la règle, et un test fait échouer la compilation quand une migration l'enfreint.

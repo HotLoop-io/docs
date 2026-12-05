@@ -1,6 +1,6 @@
 ---
 title: "HMI hiệu năng cao và HMI web"
-description: "Phần mềm HMI hiệu năng cao và HMI web trong trình duyệt. HotLoop Glass chạy trên bảng điều khiển, trên tường và trên điện thoại. Miễn phí, không khóa giấy phép."
+description: "Phần mềm HMI hiệu năng cao và HMI web trong trình duyệt. HotLoop Glass chạy trên bảng điều khiển, tường và điện thoại. Miễn phí, không khóa giấy phép."
 sidebar:
   label: "Glass"
 ---

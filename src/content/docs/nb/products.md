@@ -1,6 +1,6 @@
 ---
 title: "HotLoop-produkter: åtte på fem linjer"
-description: "Åtte produkter på fem utgivelseslinjer: hva hvert kjerneprodukt har, databasen det bruker, hvordan du installerer dem og hvordan en lokasjon går opp et produkt."
+description: "Åtte produkter på fem utgivelseslinjer: hva hvert kjerneprodukt har, databasen det bruker, hvordan du installerer dem og hvordan en lokasjon oppgraderer."
 ---
 
 HotLoop er åtte produkter for fabrikkgulvet: fire som vokser med en lokasjon (IoT, Edge, Gateway og Edge Relay), pluss Flow for logikk og kobling, Cascade for arbeidsflyter, HotLoop for CODESYS for PLS-ens egen skjerm og Transmitter for å legge verdiene fra en PLS ut på nettverket.

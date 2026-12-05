@@ -1,6 +1,6 @@
 ---
 title: "Avvio rapido di HotLoop Flow"
-description: "Compilare o eseguire HotLoop Flow, impostare l'account amministratore e il segreto delle credenziali che richiede, e avviarlo, dal sorgente o dall'immagine."
+description: "Compilare o eseguire HotLoop Flow, imposta l'account amministratore e il segreto delle credenziali, e avvialo, dal sorgente o dall'immagine."
 ---
 
 Dal sorgente:

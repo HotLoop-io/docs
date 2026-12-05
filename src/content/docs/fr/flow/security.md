@@ -1,6 +1,6 @@
 ---
 title: "Posture de sécurité"
-description: "Sans connexion, pas de démarrage, exec est désactivé, les nœuds de fichiers sont bornés et les identifiants chiffrés. Ce que Flow refuse et comment l'ouvrir."
+description: "Sans connexion, pas de démarrage, exec est désactivé, les nœuds de fichiers bornés, les identifiants chiffrés. Ce que Flow refuse et comment l'ouvrir."
 ---
 
 La règle de fond: quiconque peut déployer un flux peut faire faire des choses à la machine, car c'est à cela que servent les flux. Donc « qui peut déployer un flux » est décidé par l'opérateur, et jamais par une valeur par défaut.

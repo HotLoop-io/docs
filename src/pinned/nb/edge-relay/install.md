@@ -1,6 +1,6 @@
 ---
 title: "Installer Edge Relay med Helm eller Quadlet"
-description: "Kjør HotLoop Edge Relay på en klynge med Helm, eller på en Pi eller industri-PC som systemd-tjeneste med Podman Quadlet. Unit-filene i sin helhet."
+description: "Kjør HotLoop Edge Relay på en klynge med Helm, eller på en billig boks eller industri-PC som systemd-tjeneste med Podman Quadlet. Unit-filene i sin helhet."
 sidebar:
   label: "Installasjon"
 ---

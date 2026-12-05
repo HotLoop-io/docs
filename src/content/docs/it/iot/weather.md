@@ -1,6 +1,6 @@
 ---
 title: "Meteo"
-description: "Una stazione meteo sul tetto come un'unica entità, con punto di rugiada, indice di calore e temperatura percepita calcolati sulla scatola, senza servizi cloud."
+description: "Una stazione meteo sul tetto come un'unica entità, con punto di rugiada, indice di calore e temperatura percepita calcolati in locale, senza cloud."
 ---
 
 Una stazione meteo sul tetto dell'impianto, come un'unica cosa sullo schermo. HotLoop non telefona a nessuno per sapere che piove. Lo dice la stazione: una Ecowitt o una Tempest via MQTT, una Davis o una Vaisala via Modbus, qualsiasi altra via OPC UA. Una lettura di una qualsiasi di queste è già un tag, e un'entità meteo sono i tag di una stazione, ciascuno nel suo ruolo: la temperatura, l'umidità, la pressione, il vento, la pioggia e la luce solare.

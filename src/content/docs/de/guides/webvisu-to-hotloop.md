@@ -1,6 +1,6 @@
 ---
 title: "CODESYS WebVisu in HTML5 konvertieren"
-description: "CODESYS WebVisu in HotLoop in HTML5 konvertieren: die Visualisierung aus der IDE exportieren und als Glass-Bildschirm auf denselben SPS-Variablen importieren."
+description: "CODESYS WebVisu in HotLoop zu HTML5 machen: die Visualisierung aus der IDE exportieren, als Glass-Bildschirm auf denselben SPS-Variablen importieren."
 sidebar:
   label: "WebVisu zu HotLoop"
 ---

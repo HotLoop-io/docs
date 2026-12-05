@@ -1,6 +1,6 @@
 ---
 title: "Im Blick behalten"
-description: "Zustand, Bereitschaft, Prometheus-Metriken und Traces je Ausführung und Schritt, damit ein hängender Auftrag im Diagramm auftaucht, nicht in einer Beschwerde."
+description: "Zustand, Bereitschaft, Prometheus-Metriken und Traces je Lauf und Schritt, damit ein hängender Auftrag im Diagramm erscheint, nicht in einer Beschwerde."
 ---
 
 `/healthz` sagt, dass der Prozess läuft. `/readyz` sagt, dass er seine Arbeit tun kann: Die Datenbank antwortet und hat das Schema, das diese Binärdatei braucht. `/metrics` ist Prometheus: Ausführungen nach Status und wie lange sie dauerten, die Zeit in jedem Schrittyp, wie viele Ausführungen in der Warteschlange sind, laufen oder warten und wie lange die älteste schon wartet, Webhook-Latenz, OAuth-Erneuerungsfehler und welche Auslöser eine Verbindung halten. Sie teilen sich die Hauptadresse oder haben mit `HOTLOOP_CASCADE_OPS_LISTEN` eine eigene (ein Worker hat keine andere Adresse und nutzt `:8081`). `HOTLOOP_CASCADE_METRICS_TOKEN` sorgt dafür, dass `/metrics` ein Bearer-Token verlangt.

@@ -1,6 +1,6 @@
 ---
 title: "Pubblicazione Sparkplug e store-and-forward"
-description: "Pubblica tutto ciò che un dispositivo legge su un Gateway centrale come nodo edge Sparkplug B, accoda su disco se il collegamento cade e riproduce in ordine."
+description: "Pubblica ciò che un dispositivo legge su un Gateway centrale come nodo edge Sparkplug B, accoda su disco se il collegamento cade e riproduce in ordine."
 ---
 
 Edge Publish, dalla 4.5.0, trasforma HotLoop in un **nodo edge** Sparkplug B che pubblica tutto ciò che legge su un Gateway centrale via MQTT, nella direzione opposta al driver MQTT esistente, che consuma Sparkplug come host primario. Ecco cosa significa eseguirlo.

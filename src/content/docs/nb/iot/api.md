@@ -2016,7 +2016,7 @@ Sender nå en syntetisk alarmvarsling gjennom hver konfigurerte kanal, slik at d
 Alarmeskaleringspolicyen, kanalene et steg kan nevne og kjedene som er åpne akkurat nå. `available` er `false`, med en avslått policy og ingen kanaler, når `HOTLOOP_NOTIFY_ENABLED` ikke er satt; svaret er fortsatt `200`. Bare for administratorer for både lesing og skriving: policyen inneholder folks ntfy-topics, som på en server hvem som helst kan nå er passord.
 
 ```json
-{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
+{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
 ```
 
 `channels` er de denne HotLoop har konfigurert, som er alt et steg kan nevne. `active` er hver alarm som blir gått nedover kjeden: hvor mange utsendelser som har gått ut av hvor mange policyen har (steg, så repetisjoner), og når neste forfaller. Ingenting lagret ennå er `{"policy":{"enabled":false},...}`: av, med ingenting i.
@@ -2027,7 +2027,7 @@ Erstatter hele policyen, ikke en patch, og svarer det `GET` ville svart. Den gje
 
 ```json
 {"enabled":true,"minPriority":"high",
- "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],
+ "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],
  "steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],
  "repeatEveryMinutes":15,"repeatTimes":2}
 ```
@@ -2085,7 +2085,7 @@ Historian-sammendrag som CSV og HTML, etter en tidsplan, på e-post eller som ne
 ### `GET /api/reports`
 
 ```json
-{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["shift-lead@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
+{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["dispatch@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
 ```
 
 Hver definisjon bærer `nextRunAt` og den nyeste kjøringen som `lastRun`.
@@ -2111,7 +2111,7 @@ Sletter den med kjøringene og filene, og avbryter en kjøring som pågår. `{"d
 Kjører den nå og venter. `?deliver=false` lager og lagrer den uten å sende e-post til noen, for å prøve ut en definisjon. `200` betyr at kjøringen skjedde; dens egen `status` sier om rapporten fungerte. En kjøring som feiler er et resultat, ikke en dårlig forespørsel, og den registreres uansett.
 
 ```json
-{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["shift-lead@example.com"]}
+{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["dispatch@example.com"]}
 ```
 
 `400` for en `deliver` som ikke er true eller false, `404` for en ukjent rapport.

@@ -1,6 +1,6 @@
 ---
 title: "Le migrazioni aggiungono soltanto"
-description: "Perché una migrazione non elimina, non rinomina e non cambia mai il tipo di nulla, così un aggiornamento fallito torna all'ultima versione senza perdere righe."
+description: "Perché una migrazione non elimina, non rinomina e non cambia mai il tipo di nulla, così un aggiornamento fallito torna all'ultima versione senza perdite."
 ---
 
 Una migrazione aggiunge. Non elimina, non rinomina e non cambia mai il tipo di nulla, non irrigidisce mai una colonna o un vincolo su cui scrive la versione precedente, e non cancella mai dati. Questa è tutta la regola, e un test fa fallire la build quando una migrazione la viola.

@@ -1,6 +1,6 @@
 ---
 title: "File di schermata"
-description: "Esportate una schermata Glass in un file e importatela in un'altra installazione, con ogni tag, dispositivo e script elencato e una mappatura per nomi diversi."
+description: "Esportate una schermata Glass in un file e importatela in un'altra installazione, con ogni tag, dispositivo e script elencato e una mappatura dei nomi."
 ---
 
 Una schermata è del cliente, e viaggia come file. Esportate una schermata Glass da un'installazione, importatela in un'altra, e nulla di essa vive nel codice di HotLoop: né il layout, né i nomi dei tag, né il testo. Lo stesso file funziona in HotLoop IoT, Edge e Gateway, perché eseguono un unico insieme di schermate Glass ([HotLoop Glass](/it/iot/dashboards/)).

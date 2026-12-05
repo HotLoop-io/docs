@@ -1,6 +1,6 @@
 ---
 title: "Plugins ohne npm"
-description: "Ein Plugin ist ein signiertes WebAssembly-Modul mit Speicherobergrenze, Timeout und Descriptor und erhält keinen Host-Zugriff, solange Sie ihn nicht gewähren."
+description: "Ein Plugin ist ein signiertes WebAssembly-Modul mit Speicherobergrenze, Timeout und Descriptor und bekommt keinen Host-Zugriff ohne Ihre Freigabe."
 ---
 
 Ein Node-RED-Community-Knoten ist ein npm-Paket. Er braucht Node.js auf der Box und läuft nach der Installation im Prozess der Runtime selbst, mit allem, was dieser Prozess erreichen kann. Flow führt solche Knoten nicht aus und wird es nie tun, deshalb macht es stattdessen Folgendes: Ein Plugin ist ein WebAssembly-Modul in einer Sandbox mit Speicherobergrenze und Timeout, es kommt mit einem Descriptor, aus dem der Editor seinen Dialog zeichnet, es ist signiert, und es erhält keinen Host-Zugriff, es sei denn, es fragt danach und Sie gewähren ihn.

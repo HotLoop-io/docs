@@ -2016,7 +2016,7 @@ CODESYS IDE の Export Alarms が書き出すファイル(アラームグルー�
 アラームのエスカレーションポリシー、ステップが指定できるチャネル、いま開いているチェーンです。`HOTLOOP_NOTIFY_ENABLED` が設定されていないと、`available` は `false` でポリシーはオフ、チャネルはありません。その場合も応答は `200` です。読み取りも書き込みも管理者のみです。ポリシーには人々の ntfy トピックが含まれ、誰でも到達できるサーバーではそれがパスワードになるためです。
 
 ```json
-{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
+{"available":true,"policy":{"enabled":true,"minPriority":"high","contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],"steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],"repeatEveryMinutes":15,"repeatTimes":2},"channels":["smtp","ntfy","gotify"],"active":[{"alarmId":"boiler-hi","name":"Boiler Trip","raisedAt":"2026-10-21T03:00:00Z","sent":1,"total":4,"nextAt":"2026-10-21T03:15:00Z"}],"limits":{"steps":10,"contacts":50,"repeats":20,"minutes":1440}}
 ```
 
 `channels` はこの HotLoop に設定されているもので、ステップが指定できるのはそれだけです。`active` はチェーンをたどっているすべてのアラームです。ポリシーにある送信回数(ステップ、次に繰り返し)のうちいくつが送られたか、次がいつ予定されているかを示します。まだ何も保存されていなければ `{"policy":{"enabled":false},...}` で、オフで何も入っていません。
@@ -2027,7 +2027,7 @@ CODESYS IDE の Export Alarms が書き出すファイル(アラームグルー�
 
 ```json
 {"enabled":true,"minPriority":"high",
- "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["ana@plant.test"]}],
+ "contacts":[{"name":"Ana","ntfyTopic":"ana-phone-3f9c","emails":["support@plant.test"]}],
  "steps":[{"afterMinutes":5,"contacts":["Ana"]},{"afterMinutes":10,"channels":["gotify"]}],
  "repeatEveryMinutes":15,"repeatTimes":2}
 ```
@@ -2085,7 +2085,7 @@ ntfy 通知の**確認**ボタンです。これを押す携帯電話には送�
 ### `GET /api/reports`
 
 ```json
-{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["shift-lead@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
+{"configured":true,"reports":[{"id":"line1-hourly","name":"Line 1 hourly","enabled":true,"tags":[{"deviceId":"extruder-1","tagName":"Temperature"},{"deviceId":"extruder-1","tagName":"Pressure"}],"window":{"count":1,"unit":"hours","end":"run_time"},"bucket":"window","aggregations":["min","max","avg"],"schedule":{"kind":"daily","at":"06:00"},"format":"both","recipients":["dispatch@example.com"],"retain":10,"createdAt":"2026-09-27T20:29:23.300978Z","updatedAt":"2026-09-27T20:29:23.300978Z","nextRunAt":"2026-09-28T06:00:00Z"}],"smtpConfigured":true,"timezone":"UTC"}
 ```
 
 各定義には `nextRunAt` と、直近の実行が `lastRun` として入ります。
@@ -2111,7 +2111,7 @@ ntfy 通知の**確認**ボタンです。これを押す携帯電話には送�
 いま実行して待ちます。`?deliver=false` は、誰にもメールを送らずに生成して保存し、定義を試すときに使います。`200` は実行が行われたという意味で、レポートがうまくいったかどうかは、その `status` が示します。失敗した実行は不正なリクエストではなく結果であり、どちらの場合も記録されます。
 
 ```json
-{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["shift-lead@example.com"]}
+{"id":1,"reportId":"line1-hourly","trigger":"manual","actor":"admin","status":"succeeded","startedAt":"2026-09-27T20:29:54.06926Z","finishedAt":"2026-09-27T20:29:54.092456655Z","windowStart":"2026-09-27T19:29:54.06926Z","windowEnd":"2026-09-27T20:29:54.06926Z","tags":2,"rows":2,"readings":984,"excluded":2,"files":[{"format":"csv","name":"20260927T202954Z-1.csv","bytes":338},{"format":"html","name":"20260927T202954Z-1.html","bytes":2430}],"emailStatus":"skipped","emailTo":["dispatch@example.com"]}
 ```
 
 true でも false でもない `deliver` は `400`、不明なレポートは `404`。

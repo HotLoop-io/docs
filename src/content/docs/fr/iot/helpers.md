@@ -1,6 +1,6 @@
 ---
 title: "Assistants"
-description: "Les valeurs qui appartiennent aux gens de l'usine, comme l'objectif de lot ou l'équipe : interrupteurs, nombres, listes, textes, compteurs, minuteries, horaires"
+description: "Les valeurs des gens de l'usine, comme l'objectif de lot ou l'équipe : interrupteurs, nombres, listes, textes, compteurs, minuteries, plannings"
 ---
 
 Un assistant est une valeur qui appartient aux gens de l'usine et non à un automate. « La ligne 2 est en changement de série. » « L'objectif de lot du jour est de 1 250 kg. » « L'équipe B est en poste. » « Douze pièces rebutées depuis la dernière remise à zéro. » « Il reste neuf minutes à la purge. » Rien de tout cela ne vit dans un registre, et tout cela est exactement ce que les règles et les écrans ont besoin de savoir.

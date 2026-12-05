@@ -1,6 +1,6 @@
 ---
 title: "Nachrichten-Trace"
-description: "Klicken Sie auf eine Debug-Meldung und sehen Sie ihren Weg, spielen Sie sie im Entwurf ab, machen Sie einen Test daraus und senden Sie Spans an OpenTelemetry."
+description: "Klicken Sie auf eine Debug-Meldung, sehen Sie ihren Weg, spielen Sie sie im Entwurf ab, machen Sie einen Test daraus, senden Sie Spans an OpenTelemetry."
 ---
 
 Ein Wert läuft um 2 Uhr nachts aus dem Ruder, und die Debug-Leiste nennt Ihnen den Wert. Sie sagt Ihnen nicht, welcher der neun durchlaufenen Knoten ihn verändert hat, wie lange der langsame ihn festhielt oder wie er beim Eingang aussah. Das finden Sie heraus, indem Sie Debug-Knoten über den Flow verstreuen, deployen, warten, bis es wieder passiert, und sie wieder entfernen.

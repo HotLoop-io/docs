@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Cascade: flussi di lavoro"
-description: "Flussi di lavoro che mettono l'impianto in dialogo con tutto il resto, con checkpoint: un nuovo tentativo è una riga nel database. Un solo binario Go statico."
+description: "Flussi di lavoro che collegano l'impianto a tutto il resto, con checkpoint: un nuovo tentativo è una riga nel database. Un solo binario Go statico."
 ---
 
 Cascade fa dialogare l'impianto con tutto il resto. Un allarme, un webhook, una pianificazione, una nuova riga o una raffica MQTT diventa un lotto di elementi, e gli elementi attraversano passaggi che chiamano sistemi reali con credenziali reali. Se un'API non risponde o la macchina si riavvia a metà strada, il lavoro termina comunque, perché ogni passaggio ha un checkpoint e un nuovo tentativo è una riga nel database.

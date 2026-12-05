@@ -1,6 +1,6 @@
 ---
 title: "Sprachen der Weboberfläche"
-description: "Die Weboberfläche auf Englisch und dreizehn weiteren Sprachen, Arabisch von rechts nach links gesetzt, wählbar in der oberen Leiste oder auf der Anmeldekarte."
+description: "Weboberfläche auf Englisch und dreizehn weiteren Sprachen, Arabisch von rechts nach links gesetzt, wählbar oben in der Leiste oder auf der Anmeldekarte."
 ---
 
 Die Weboberfläche von HotLoop IoT, Edge und Gateway (und von HotLoop for CODESYS, das die Edge-Oberfläche ausführt) gibt es auf Englisch und in 13 weiteren Sprachen: Spanisch (es), Französisch (fr), Italienisch (it), Deutsch (de), Norwegisch Bokmål (nb), Bulgarisch (bg), Griechisch (el), Koreanisch (ko), Japanisch (ja), Vietnamesisch (vi), Hindi (hi), vereinfachtes Chinesisch (zh-Hans) und Arabisch (ar, von rechts nach links gesetzt).

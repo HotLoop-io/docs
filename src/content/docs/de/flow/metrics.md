@@ -1,6 +1,6 @@
 ---
 title: "Flow-Kennzahlen"
-description: "Die Prometheus-Kennzahlen, die Flow pro Knoten bereitstellt, damit sich eine gestaute Verbindung oder ein voller Eingang im Diagramm zeigt, bevor sie ausfällt."
+description: "Prometheus-Kennzahlen, die Flow pro Knoten bereitstellt, damit eine gestaute Verbindung oder ein voller Eingang im Diagramm erscheint, bevor sie ausfällt."
 ---
 
 Prometheus unter `/metrics`, pro Knoten, mit den Labels `node` und `type` auf allem, was pro Knoten gilt. Kein Exporter-Sidecar, weil eine Edge-Box dafür keinen Platz hat und Sie keinen zweiten Container brauchen sollten, um zu erfahren, dass Ihr Eingang voll ist.

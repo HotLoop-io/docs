@@ -1,6 +1,6 @@
 ---
 title: "UniFi-nettverk"
-description: "Svitsjer, porter, PoE, WAN-failover og klienter fra en UniFi-konsoll som vanlige tags, med skjermbilder, hendelser og kommandoer som er av til du slår dem på."
+description: "Svitsjer, porter, PoE, WAN-failover og klienter fra UniFi-konsoll som vanlige tags, med skjermbilder, hendelser og kommandoer som er av til du slår på."
 ---
 
 Nettverket på et anlegg er utstyr. Når en PLS blir stille, er det første spørsmålet «er det PLS-en, eller porten på svitsjen den er koblet til», og til nå lå svaret i UniFi-appen på telefonen til noen. Derfor leser HotLoop selve UniFi-konsollen: hver svitsj, hver port, PoE-forbruk, WAN-lenkene og helsen til lokasjonen, som vanlige tags. Da fungerer alarmer, trender, entiteter, automasjoner, OPC UA og MCP på dem uten å vite at UniFi finnes.

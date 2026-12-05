@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Transmitter: Überblick"
-description: "Eine CODESYS-Bibliothek in Structured Text über SysSocket UDP, die SPS-Werte als OPC UA PubSub (UADP) veröffentlicht, ohne weitere Bibliothek oder Konfigurator."
+description: "CODESYS-Bibliothek in Structured Text über SysSocket UDP, die SPS-Werte als OPC UA PubSub (UADP) veröffentlicht, ohne weitere Bibliothek und Konfigurator."
 ---
 
 HotLoop Transmitter stellt die Werte einer SPS als OPC UA PubSub ins Netz, so wie es Teil 14 der OPC-UA-Spezifikation vorsieht, aus einer Bibliothek, die Sie in das CODESYS-Projekt legen. Es ist ein Transmitter im Sinne der Messschleife: das Teil, das den Prozesswert auf die Leitung bringt, damit ihn etwas anderes lesen kann.

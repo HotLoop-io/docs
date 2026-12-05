@@ -1,6 +1,6 @@
 ---
 title: "Editoren i HotLoop Flow"
-description: "Flow-editoren i lyst og mørkt: lerretet med feilsøkingsfeltet og kjøretidstabellen, gjennomgangen før en utrulling, en sporet melding og innloggingsskjermene."
+description: "Flow-editoren i lyst og mørkt: lerretet med feilsøkingsfeltet og kjøretidstabellen, gjennomgangen før utrulling, en sporet melding og innloggingsskjermene."
 ---
 
 Den følger systemet ditt, lyst eller mørkt, og hvert bilde nedenfor vises begge veier, det lyse først. Alle bildene nedenfor kommer fra `web/shots/screenshots.sh`, som starter den ekte binæren og en ekte nettleser, så de tas på nytt når editoren endres og kan ikke drive over til en attrapp. Anlegget på lerretet er en ovnslinje med to utrullinger bak seg.

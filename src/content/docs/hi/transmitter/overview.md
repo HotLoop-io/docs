@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Transmitter: अवलोकन"
-description: "SysSocket UDP पर Structured Text में लिखी CODESYS लाइब्रेरी, जो बिना किसी और लाइब्रेरी या कॉन्फ़िगरेटर के PLC के मान OPC UA PubSub (UADP) में प्रकाशित करती है।"
+description: "SysSocket UDP पर Structured Text में लिखी CODESYS लाइब्रेरी, जो बिना और लाइब्रेरी या कॉन्फ़िगरेटर के PLC के मान OPC UA PubSub (UADP) में प्रकाशित करती है।"
 ---
 
 HotLoop Transmitter एक लाइब्रेरी से PLC के मान OPC UA PubSub के रूप में नेटवर्क पर रखता है, ठीक वैसे जैसे OPC UA विनिर्देश का भाग 14 कहता है, और यह लाइब्रेरी आप CODESYS प्रोजेक्ट में जोड़ते हैं। यह इंस्ट्रूमेंट लूप के अर्थ में ट्रांसमीटर है: वह हिस्सा जो प्रोसेस का मान लाइन पर रखता है ताकि कोई और उसे पढ़ सके।

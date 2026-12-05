@@ -1,6 +1,6 @@
 ---
 title: "k3s y Helm"
-description: "Despliegue cualquier chart de HotLoop en k3s o en cualquier Kubernetes: los valores que conviene fijar, la base de datos, las actualizaciones y reversiones."
+description: "Despliegue cualquier chart de HotLoop en k3s o Kubernetes: los valores que conviene fijar, la base de datos, actualizaciones y reversiones."
 ---
 
 El chart despliega dos cargas de trabajo: el gateway (un Deployment, que no guarda ningún estado duradero propio) y TimescaleDB (un StatefulSet con un volumen). Ese es el valor por defecto. `database.type` elige otra base de datos: PostgreSQL simple, o SQLite, que no es una segunda carga de trabajo en absoluto ([SQLite](#sqlite), más abajo).

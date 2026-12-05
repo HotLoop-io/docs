@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Transmitter"
-description: "A CODESYS library, written in Structured Text over SysSocket UDP, that publishes PLC values as OPC UA PubSub (UADP) with no other library and no configurator."
+description: "A CODESYS library in Structured Text. It sends PLC values as OPC UA PubSub (UADP) over SysSocket UDP. No other library. No configurator."
 ---
 
 HotLoop Transmitter puts a PLC's values on the network as OPC UA PubSub, the way Part 14 of the OPC UA spec says to,

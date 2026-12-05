@@ -1,6 +1,6 @@
 ---
 title: "تثبيت Edge Relay بـ Helm أو Quadlet"
-description: "شغّل HotLoop Edge Relay على عنقود بـHelm، أو على Pi أو حاسوب صناعي كخدمة systemd بـPodman Quadlet. ملفات الوحدة كاملة هنا."
+description: "شغّل HotLoop Edge Relay على عنقود بـHelm، أو على صندوق منخفض التكلفة أو حاسوب صناعي كخدمة systemd بـPodman Quadlet. ملفات الوحدة كاملة هنا."
 sidebar:
   label: "التثبيت"
 ---

@@ -1,6 +1,6 @@
 ---
 title: "Skrivegrinda: trygg skriving til utstyr"
-description: "Hver skriving, fra en skjerm, API-et, en regel, et skript, en oppskrift eller en agent, går gjennom én funksjon. Hva den sjekker, og hva avvisningene svarer."
+description: "Hver skriving, fra en skjerm, API-et, en regel, et skript, oppskrift eller agent, går gjennom én funksjon. Hva den sjekker og hva avvisningene sier."
 sidebar:
   label: "Skrivegrinda"
 ---

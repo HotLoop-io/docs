@@ -1,6 +1,6 @@
 ---
 title: "Schnellstart für HotLoop Flow"
-description: "Bauen oder starten Sie HotLoop Flow, legen Sie das verlangte Administratorkonto und Zugangsdaten-Geheimnis fest und starten Sie es aus Quellcode oder Image."
+description: "Bauen oder starten Sie HotLoop Flow, legen Sie Administratorkonto und Zugangsdaten-Geheimnis fest und starten Sie aus Quellcode oder Image."
 ---
 
 Aus dem Quellcode:

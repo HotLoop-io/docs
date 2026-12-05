@@ -1,6 +1,6 @@
 ---
 title: "Instalar el Edge Relay con Helm o Quadlet"
-description: "Ejecute HotLoop Edge Relay en un clúster con Helm, o en una Pi o un PC industrial como servicio systemd con Podman Quadlet. Unidades completas."
+description: "Ejecute HotLoop Edge Relay en un clúster con Helm, o en una caja económica o un PC industrial como servicio systemd con Podman Quadlet. Unidades completas."
 sidebar:
   label: "Instalación"
 ---

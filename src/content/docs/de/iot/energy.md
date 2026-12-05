@@ -1,6 +1,6 @@
 ---
 title: "Energie"
-description: "Zähler in 15-Minuten-Abschnitten, ein Tarif, der jeden Abschnitt beim Anlegen bepreist, ein Leistungspreis, Schichten und die Kosten einer gefertigten Einheit."
+description: "Zähler in 15-Minuten-Takt, ein Tarif, der jeden Abschnitt beim Anlegen bepreist, Leistungspreis, Schichten und die Kosten einer gefertigten Einheit."
 ---
 
 Was das Werk verbraucht und was es kostet: Kilowattstunden, Gas, Wasser, Druckluft und die Kosten einer gefertigten Einheit, auf einem Bildschirm, gemacht für eine Fertigungshalle. Keine neue Hardware und kein neues Protokoll. Ein Zähler ist ein Tag, das HotLoop schon liest, und das hier ist die Buchhaltung darüber: was das Tag gezählt hat, in der Datenbank gehalten und bepreist.

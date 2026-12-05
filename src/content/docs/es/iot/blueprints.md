@@ -1,6 +1,6 @@
 ---
 title: "Blueprints de reglas"
-description: "Escriba una regla una vez, con huecos, y rellénela para cada bomba. Cada regla conserva su versión del blueprint, así que una edición no cambia cuarenta reglas."
+description: "Escriba una regla una vez con huecos y rellénela para cada bomba. Cada regla guarda su versión del blueprint, así que una edición no toca cuarenta reglas."
 ---
 
 Un blueprint es una regla escrita una sola vez con huecos. «Cuando *este motor* lleve funcionando más que *este tiempo*, avisa, y páralo si *yo te lo pido*». Alguien que sabe lo que la regla debe hacer la escribe una vez. Los demás rellenan los huecos, por bomba, por depósito, por línea, y obtienen una automatización normal al otro lado.

@@ -1,6 +1,6 @@
 ---
 title: "Τι πάει στη γραμμή"
-description: "Το NetworkMessage και το DataSetMessage που στέλνει το HotLoop Transmitter, byte προς byte, με τις ενότητες των OPC 10000-14 και 10000-6 που ορίζουν το καθένα."
+description: "NetworkMessage και DataSetMessage του HotLoop Transmitter, byte προς byte, με τις ενότητες των OPC 10000-14 και 10000-6 που ορίζουν το καθένα."
 ---
 
 Κάθε byte παρακάτω προέρχεται από το OPC 10000-14 (Μέρος 14, PubSub) έκδοση 1.05 και το OPC 10000-6 (Μέρος 6, αντιστοιχίσεις), που διαβάστηκαν στο reference.opcfoundation.org στις 2026-10-31. Οι αριθμοί ενοτήτων είναι αυτοί που ανοίγετε όταν ένα byte φαίνεται λάθος. Τίποτα από αυτά δεν μαθεύτηκε κοιτάζοντας πακέτα άλλου κατασκευαστή.

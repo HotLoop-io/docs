@@ -1,6 +1,6 @@
 ---
 title: "Pruebas de rendimiento"
-description: "Arranque, memoria, rendimiento y latencia medidos de Flow en un escritorio y en una Raspberry Pi 5, lo que esas cifras no son y cómo repetir la prueba."
+description: "Arranque, memoria, rendimiento y latencia medidos de Flow en un escritorio y en una caja económica, lo que esas cifras no son y cómo repetir la prueba."
 ---
 
 Solo cifras absolutas. Una tabla comparativa se mueve cada vez que cambia el equipo y acaba describiendo más lo otro que esto.

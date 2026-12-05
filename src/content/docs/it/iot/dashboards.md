@@ -1,6 +1,6 @@
 ---
 title: "HMI ad alte prestazioni e HMI web"
-description: "Software HMI ad alte prestazioni e HMI web nel browser. HotLoop Glass funziona su un pannello, su una parete e su un telefono. Gratis, senza chiavi di licenza."
+description: "Software HMI ad alte prestazioni e HMI web nel browser. HotLoop Glass funziona su un pannello, una parete e un telefono. Gratis, senza chiavi di licenza."
 sidebar:
   label: "Glass"
 ---

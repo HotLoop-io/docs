@@ -1,6 +1,6 @@
 ---
 title: "Publication Sparkplug et store-and-forward"
-description: "Publiez tout ce qu'un équipement lit vers un Gateway central en nœud Sparkplug B, mettez en tampon sur disque si la liaison tombe, puis rejouez dans l'ordre."
+description: "Publiez tout ce qu'un équipement lit vers un Gateway central en nœud Sparkplug B, tamponnez sur disque si la liaison tombe, puis rejouez dans l'ordre."
 ---
 
 Edge Publish, depuis la 4.5.0, fait de HotLoop un **nœud de périphérie** Sparkplug B qui publie tout ce qu'il lit vers un Gateway central par MQTT, dans le sens inverse du pilote MQTT existant, qui consomme Sparkplug comme hôte principal. Voilà ce que veut dire l'exécuter.

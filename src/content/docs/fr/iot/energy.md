@@ -1,6 +1,6 @@
 ---
 title: "Énergie"
-description: "Compteurs en tranches de 15 minutes, un tarif qui chiffre chaque tranche à sa création, une pénalité de puissance, les équipes et le coût d'une unité produite."
+description: "Compteurs par tranches de 15 minutes, un tarif qui chiffre chaque tranche à sa création, une pénalité de puissance, les équipes, le coût par unité."
 ---
 
 Ce que l'usine consomme et ce que cela coûte : kilowattheures, gaz, eau, air comprimé et coût d'une unité produite, sur un seul écran, pensé pour un atelier. Pas de nouveau matériel ni de nouveau protocole. Un compteur est un tag que HotLoop lit déjà, et ceci est la comptabilité posée par-dessus : ce que le tag a compté, conservé dans la base de données et chiffré.

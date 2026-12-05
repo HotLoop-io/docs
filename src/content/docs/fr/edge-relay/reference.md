@@ -1,6 +1,6 @@
 ---
 title: "Référence d'Edge Relay"
-description: "Le nœud Sparkplug B sans interface qui interroge et transmet : ce qu'il fait, chaque réglage, la file sur disque, la configuration de flotte et le déploiement."
+description: "Le nœud Sparkplug B sans interface qui interroge et relaie : ce qu'il fait, chaque réglage, la file sur disque, la config de flotte et le déploiement."
 ---
 
 L'Edge Relay, depuis la 4.6.0, est un second binaire qui tourne seul : un nœud edge Sparkplug B qui interroge et transmet, sans base de données, sans interface web, sans authentification et sans chemin d'écriture. Il est fait pour tourner sur un Pi ou un petit PC industriel en périphérie et transmet tout ce qu'il lit à un Gateway complet, qui tourne ailleurs avec une vraie base de données, par le même éditeur Sparkplug B que la 4.5.0 a ajouté.

@@ -1,6 +1,6 @@
 ---
 title: "Instalar HotLoop IoT {{hotloop}}"
-description: "Instale HotLoop IoT {{hotloop}} en k3s con Helm, o en una Pi o PC pequeño como servicios systemd con Podman Quadlet, con PostgreSQL o un archivo SQLite."
+description: "Instale HotLoop IoT en k3s con Helm, o en un PC pequeño como servicios systemd con Podman Quadlet, con PostgreSQL o un archivo SQLite."
 sidebar:
   label: "Instalación"
 ---

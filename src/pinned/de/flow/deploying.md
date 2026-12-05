@@ -1,6 +1,6 @@
 ---
 title: "Flow bereitstellen"
-description: "Flow auf Kubernetes mit Helm, auf einer Maschine mit Podman und Quadlet oder per podman run, dazu Backups und das eine Geheimnis, das nie verloren gehen darf."
+description: "Flow auf Kubernetes mit Helm, auf einer Maschine mit Podman und Quadlet oder podman run, dazu Backups und das Geheimnis, das nie verloren gehen darf."
 ---
 
 Drei Wege hinein, alle mit demselben Image, `ghcr.io/hotloop-io/hotloop-flow`, gebaut für amd64 und arm64:

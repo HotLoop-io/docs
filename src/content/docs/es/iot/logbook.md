@@ -1,6 +1,6 @@
 ---
 title: "Registro de actividad"
-description: "Cambios de estado, escrituras, alarmas, ejecuciones de reglas y cambios de configuración en una sola línea de tiempo, para la planta, un área o una entidad."
+description: "Cambios de estado, escrituras, alarmas, ejecuciones de reglas y cambios de configuración en una línea de tiempo, para la planta, un área o una entidad."
 ---
 
 Una sola línea de tiempo de lo que pasó en la planta, lo más reciente primero: la bomba arrancó, alguien escribió 180 en la consigna de la zona 1, se disparó y se reconoció la alarma de temperatura alta, se ejecutó la automatización de enfriamiento, se reconfiguró un dispositivo. Para toda la planta, un lugar del árbol de equipos y todo lo que hay debajo, o una sola entidad. Es la pestaña Registro, una sección del panel de cada entidad, `GET /api/logbook` (consulte [la API HTTP](/es/iot/api/#registro-de-actividad)) y la herramienta MCP `get_logbook` (consulte [Acceso para agentes](/es/iot/mcp/)).

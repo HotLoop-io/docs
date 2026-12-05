@@ -1,6 +1,6 @@
 ---
 title: "Cài đặt HotLoop IoT {{hotloop}}"
-description: "Cài HotLoop IoT {{hotloop}} lên k3s bằng Helm, hoặc lên Pi hay PC nhỏ dưới dạng dịch vụ systemd bằng Podman Quadlet, với PostgreSQL hoặc tệp SQLite."
+description: "Cài HotLoop IoT lên k3s bằng Helm, hoặc lên PC nhỏ dưới dạng dịch vụ systemd bằng Podman Quadlet, với PostgreSQL hoặc tệp SQLite."
 sidebar:
   label: "Cài đặt"
 ---

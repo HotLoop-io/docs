@@ -1,6 +1,6 @@
 ---
 title: "Cascade mit Podman Quadlet"
-description: "Cascade als systemd-Dienste mit Podman Quadlet betreiben, auf SQLite oder mit Postgres und eigenem Worker, mit einem Update-Fenster, das Sie selbst bestimmen."
+description: "Cascade als systemd-Dienste mit Podman Quadlet betreiben, auf SQLite oder mit Postgres und eigenem Worker, mit Update-Fenster nach Ihrer Wahl."
 ---
 
 Es gibt zwei Wege, Cascade zu betreiben. Beide brauchen Podman 5.0 oder neuer und eine Installation als root, damit sie beim Hochfahren starten, auch wenn niemand angemeldet ist. Beide folgen `ghcr.io/hotloop-io/hotloop-cascade:stable`, führen es schreibgeschützt und ohne Root-Rechte aus, mit allen Capabilities entzogen, und lassen systemd es neu starten. Updates und ihr Rollback stehen am Ende.

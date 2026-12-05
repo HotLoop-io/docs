@@ -1,6 +1,6 @@
 ---
 title: "Scripts de procedimientos"
-description: "Escriba un ciclo una vez, póngale nombre y ejecútelo desde una regla, una pantalla o MCP. La prueba pasa por la puerta de escritura real antes de mover nada."
+description: "Escriba un ciclo una vez, nómbrelo y ejecútelo desde una regla, una pantalla o MCP. La prueba usa la puerta de escritura real antes de mover nada."
 ---
 
 Un script es una secuencia de pasos con un nombre. El ciclo CIP. La purga de la línea. El cambio al producto B. Toda planta tiene un puñado de procedimientos que ejecuta exactamente igual cada vez, y el día que alguien copia uno en una cuarta automatización y corrige un paso en solo tres de ellas es el día en que le muerde. Así que se escribe una vez, se le da un nombre, y todo lo que lo necesita lo llama por ese nombre: un operador desde la pantalla Scripts, una regla con un paso `call_script`, un agente con `run_script`, cualquier cosa mediante `POST /api/services/script/turn_on`.

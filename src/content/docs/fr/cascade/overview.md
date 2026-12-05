@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Cascade : flux de travail"
-description: "Des flux de travail qui font parler l'usine à tout le reste, avec points de reprise : un nouvel essai n'est qu'une ligne en base. Un seul binaire Go statique."
+description: "Des flux de travail qui relient l'usine à tout le reste, avec points de reprise : un nouvel essai n'est qu'une ligne en base. Un binaire Go statique."
 ---
 
 Cascade fait parler l'usine à tout le reste. Une alarme, un webhook, une planification, une nouvelle ligne ou une rafale MQTT devient un lot d'éléments, et ces éléments traversent des étapes qui appellent de vrais systèmes avec de vrais identifiants. Si une API tombe ou si la machine redémarre en cours de route, le travail se termine quand même, car chaque étape est enregistrée comme point de reprise et un nouvel essai est une ligne dans la base de données.

@@ -1,6 +1,6 @@
 ---
 title: "HotLoop IoT {{hotloop}} 설치"
-description: "HotLoop IoT {{hotloop}}을 Helm으로 k3s에, 또는 Pi나 작은 PC에 Podman Quadlet으로 PostgreSQL 또는 SQLite와 함께 설치합니다."
+description: "HotLoop IoT를 Helm으로 k3s에, 또는 작은 PC에 Podman Quadlet으로 PostgreSQL 또는 SQLite와 함께 설치합니다."
 sidebar:
   label: "설치"
 ---

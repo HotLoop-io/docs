@@ -1,6 +1,6 @@
 ---
 title: "k3s và Helm"
-description: "Triển khai bất kỳ chart HotLoop nào trên k3s hoặc Kubernetes: các giá trị nên đặt, lựa chọn cơ sở dữ liệu, nâng cấp, hoàn tác và một bản cài tốt trông ra sao."
+description: "Triển khai chart HotLoop bất kỳ trên k3s hoặc Kubernetes: các giá trị nên đặt, lựa chọn cơ sở dữ liệu, nâng cấp, hoàn tác và một bản cài tốt trông thế nào."
 ---
 
 Chart triển khai hai khối lượng công việc: gateway (một Deployment, không giữ trạng thái bền vững nào của riêng nó) và TimescaleDB (một StatefulSet có volume). Đó là mặc định. `database.type` chọn một cơ sở dữ liệu khác: PostgreSQL thuần, hoặc SQLite, vốn hoàn toàn không phải khối lượng công việc thứ hai ([SQLite](#sqlite), bên dưới).

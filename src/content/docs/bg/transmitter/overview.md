@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Transmitter: преглед"
-description: "Библиотека за CODESYS на Structured Text върху SysSocket UDP, която публикува стойностите на PLC като OPC UA PubSub (UADP), без друга библиотека и конфигуратор."
+description: "Библиотека за CODESYS на Structured Text върху SysSocket UDP, публикува стойностите на PLC като OPC UA PubSub (UADP) без друга библиотека или конфигуратор."
 ---
 
 HotLoop Transmitter пуска стойностите на PLC в мрежата като OPC UA PubSub, така както го описва част 14 от спецификацията на OPC UA, от библиотека, която добавяте към проекта в CODESYS. Това е трансмитер в смисъла на измервателния контур: частта, която поставя стойността на процеса на линията, за да може нещо друго да я прочете.

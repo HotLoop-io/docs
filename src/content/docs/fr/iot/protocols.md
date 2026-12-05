@@ -1,6 +1,6 @@
 ---
 title: "Pilotes natifs d'une passerelle PLC"
-description: "Une passerelle PLC avec dix-huit pilotes natifs : passerelle OPC UA, passerelle Modbus TCP, MQTT Sparkplug B, passerelle EtherNet/IP, S7comm, MTConnect et HTTP."
+description: "Passerelle PLC avec dix-huit pilotes natifs : passerelle OPC UA, passerelle Modbus TCP, MQTT Sparkplug B, passerelle EtherNet/IP, S7comm, MTConnect, HTTP."
 ---
 
 Ce document dit exactement ce que parle la passerelle, jusqu'où chaque pilote a été vérifié et que faire pour tout le reste. C'est la première chose à lire, et celle à laquelle se fier quand quelque chose la contredit.

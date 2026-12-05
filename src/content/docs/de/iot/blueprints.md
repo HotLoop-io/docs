@@ -1,6 +1,6 @@
 ---
 title: "Regel-Blueprints"
-description: "Schreiben Sie eine Regel einmal mit Lücken und füllen Sie sie je Pumpe aus. Jede Regel behält ihre Blueprint-Version, eine Änderung betrifft nie vierzig Regeln."
+description: "Schreiben Sie eine Regel einmal mit Lücken, füllen Sie sie je Pumpe aus. Jede Regel behält ihre Blueprint-Version, eine Änderung trifft nie vierzig Regeln."
 ---
 
 Ein Blueprint ist eine Regel, die einmal mit Lücken geschrieben wird. „Wenn *dieser Motor* länger als *diese Zeit* gelaufen ist, melde es, und halte ihn an, wenn *ich es verlange*.“ Wer weiß, was die Regel tun soll, schreibt sie ein einziges Mal. Alle anderen füllen die Lücken aus, je Pumpe, je Tank, je Linie, und bekommen am Ende eine ganz gewöhnliche Automatisierung.

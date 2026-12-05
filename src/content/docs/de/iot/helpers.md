@@ -1,6 +1,6 @@
 ---
 title: "Helfer"
-description: "Die Werte, die den Leuten im Werk gehören, etwa das Chargenziel oder welche Schicht läuft: Schalter, Zahlen, Auswahllisten, Texte, Zähler, Timer und Zeitpläne."
+description: "Werte, die den Leuten im Werk gehören, etwa das Chargenziel oder die laufende Schicht: Schalter, Zahlen, Auswahllisten, Texte, Zähler, Timer und Zeitpläne."
 ---
 
 Ein Helfer ist ein Wert, der den Leuten im Werk gehört und nicht einer SPS. „Linie 2 ist im Umrüsten.“ „Das Chargenziel für heute sind 1.250 kg.“ „Schicht B läuft.“ „Zwölf Teile Ausschuss seit dem letzten Zurücksetzen.“ „Die Spülung hat noch neun Minuten.“ Nichts davon steht in einem Register, und alles davon ist genau das, was Regeln und Bildschirme wissen müssen.

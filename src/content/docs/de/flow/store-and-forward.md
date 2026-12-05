@@ -1,6 +1,6 @@
 ---
 title: "Store and Forward in HotLoop Flow"
-description: "Als dauerhaft markierte Verbindung: Nachrichten gehen der Reihe nach auf die Platte, wenn der Knoten dahinter nicht mehr antwortet, und überstehen ein kill -9."
+description: "Als dauerhaft markierte Verbindung: Nachrichten gehen der Reihe nach auf die Platte, wenn der Folgeknoten nicht antwortet, und überstehen ein kill -9."
 ---
 
 Markieren Sie eine Verbindung als dauerhaft: Solange der Knoten am anderen Ende mithält, ist sie eine gewöhnliche Verbindung und schreibt nichts auf die Platte. In dem Moment, in dem dieser Knoten keine Nachrichten mehr annimmt, läuft die Verbindung in dieselbe SQLite-Datei über, bevor der Sender weitermacht, und eine Pumpe liefert sie, die älteste zuerst, aus, bis das Ziel jede annimmt, in Stapeln von bis zu 256 für ein Ziel, das in eine Datenbank in einem Rutsch schreibt (InfluxDB tut das), und einzeln bei allen anderen. Fällt also der Historian aus, stauen sich die Messwerte auf der Platte, statt den Flow zu blockieren oder verworfen zu werden, und gehen der Reihe nach hinein, wenn er zurückkommt. Der Preis dafür, dass im gesunden Zustand nichts geschrieben wird, ist, dass ein `kill -9` dann verliert, was im Speicher war, ungefähr einen Abfragezyklus, und wir sagen das lieber hier, als es Sie selbst herausfinden zu lassen.
