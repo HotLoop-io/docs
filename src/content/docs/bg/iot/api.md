@@ -3,8 +3,8 @@ title: "HTTP API на HotLoop"
 description: "Всяко извикване, на което HotLoop отговаря през HTTP, какво изисква, какво приема и какво връща. Уеб интерфейсът не използва нищо друго."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/bg/releases/) say what moved.
+:::note[Какво предстои]
+Тази страница обхваща и няколко неща, които са по-нови от HotLoop core 4.25.7, последното издание. Част от тях може да я няма в това, което сте инсталирали. [Бележките към изданията](/bg/releases/) казват какво е променено.
 :::
 
 Всяко извикване, на което Gateway отговаря по HTTP, какво изисква, какво приема и какво връща. Уеб интерфейсът не използва нищо друго: зад екраните няма частен API, така че всичко, което интерфейсът може да прави, един скрипт може да го прави със същите извиквания и същите разрешения.
@@ -68,10 +68,10 @@ HTTP/1.1 403 Forbidden
 |---|---|
 | 400 | Заявката е грешна: повредено тяло, поле, което не минава проверката, непознато поле, липсващ параметър, непозната услуга |
 | 401 | Няма сесия, изтекла е, или паролата при входа е грешна |
-| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | Потребителят няма разрешението, или Safe writes е отказал записа по политика: записите са изключени, тагът не е въоръжен, същността е изключена |
 | 404 | Това, което е посочено в пътя или в тялото, не съществува |
 | 409 | Вече съществува, или е в състояние, което не позволява това: аларма, която не е отложена, възел, който още има наследници, същност без известно състояние за превключване, скрипт, който вече работи, рецепта, която е била отказана или вече се прилага |
-| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
+| 422 | Стойност, която Safe writes е отказал по същество: извън обхвата на тага, извън стъпката на същност |
 | 502 | Устройството е отговорило със своя грешка и тялото са нейните думи; или рецепта е започнала и не всички цели са изпълнени, а тялото казва кои са изпратени и кои не |
 | 503 | Устройството не е свързано, или алармения механизъм не работи |
 | 500 | Повреда вътре в сървъра. Тялото е `internal error (ref …); the server log has the detail under that ref` и нищо повече, а дневникът има цялата грешка под този номер. Единственото 500 с истинско съобщение е натискане на бутон, чието пускане не е излязло, защото това съобщение казва точно какво да се провери |
@@ -182,9 +182,9 @@ HotLoop се доставя като IoT, Edge, Gateway и Edge Relay от ед�
 | `dashboards.write` | не | не | да |
 | `energy.read` | да | да | да |
 | `energy.write` | не | не | да |
-| `protocols.read` | yes | yes | yes |
-| `protocols.write` | no | no | yes |
-| `protocols.console` | no | no | yes |
+| `protocols.read` | да | yes | да |
+| `protocols.write` | не | no | да |
+| `protocols.console` | не | no | да |
 | `fleet.read` | да | да | да |
 | `fleet.write` | не | да | да |
 | `fleet.rebirth` | не | да | да |
@@ -195,7 +195,7 @@ HotLoop се доставя като IoT, Edge, Gateway и Edge Relay от ед�
 | `notify.escalation` | не | не | да |
 | `backup.read` | не | не | да |
 | `backup.run` | не | не | да |
-| `backup.restore` | no | no | yes |
+| `backup.restore` | не | no | да |
 | `reports.read` | да | да | да |
 | `reports.run` | не | да | да |
 | `reports.write` | не | не | да |
@@ -592,7 +592,7 @@ Readiness. Пингва базата данни с бюджет от 5 секу�
 
 ### `GET /api/opcua/certificates`
 
-Всеки X.509 сертификат, прикрепен към потребител за вход в OPC UA сървъра (вижте [OPC UA сървър](/bg/edge/opc-ua-server/#x509-user-certificates)), най-новият първи: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Всеки има `thumbprint` (SHA-256 на DER формата, шестнайсетични малки букви), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` и `revokedBy` след отмяна, `lastUsed` след употреба, и `state`: `active`, `revoked`, `expired` или `not yet valid`. Само активен сертификат вкарва някого. `serverAcceptsCertificates` казва дали OPC UA сървърът е включен и има зададено `HOTLOOP_OPCUA_SERVER_ALLOW_X509`; сертификатите се пазят и в двата случая. Съхранява се и се изпраща само публичният сертификат.
+Всеки X.509 сертификат, прикрепен към потребител за вход в OPC UA сървъра (вижте [OPC UA сървър](/bg/edge/opc-ua-server/#потребителски-сертификати-x509)), най-новият първи: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Всеки има `thumbprint` (SHA-256 на DER формата, шестнайсетични малки букви), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` и `revokedBy` след отмяна, `lastUsed` след употреба, и `state`: `active`, `revoked`, `expired` или `not yet valid`. Само активен сертификат вкарва някого. `serverAcceptsCertificates` казва дали OPC UA сървърът е включен и има зададено `HOTLOOP_OPCUA_SERVER_ALLOW_X509`; сертификатите се пазят и в двата случая. Съхранява се и се изпраща само публичният сертификат.
 
 ### `GET /api/users/{username}/certificates`
 
@@ -646,53 +646,53 @@ Readiness. Пингва базата данни с бюджет от 5 секу�
 
 ### `GET /api/protocols/defs`
 
-Every text and serial protocol definition: the ones that ship in the binary and the plant's own, newest version of each, with what it speaks, the actions it can send, the states it reads and which devices use it. See [Serial and text protocol devices](/bg/iot/serial-protocols/).
+Всяка дефиниция на текстов и сериен протокол: тези, които идват в бинарния файл, и собствените на завода, най-новата версия на всяка, с това, което говори, действията, които може да изпраща, състоянията, които чете, и устройствата, които я ползват. Вижте [Серийни и текстови устройства](/bg/iot/serial-protocols/).
 
 ```json
 [{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
 ```
 
-`origin` is `shipped`, `user` (written here), `signed` (installed with a signature from a signer this node trusts) or `community` (installed without one).
+`origin` е `shipped`, `user` (написана тук), `signed` (инсталирана с подпис на подписващ, на когото този възел има доверие) или `community` (инсталирана без подпис).
 
 ### `POST /api/protocols/defs`
 
-Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. The definition is parsed, every problem it can have without a device is checked, and every one of its test vectors is run; one that has a problem or a failing vector is `400` and nothing is stored. A version that exists is `409` (a version is never replaced), and so is one older than the newest stored, and so is an id that ships with HotLoop. `201` with the stored version.
+Записва нова версия на дефиниция. Само за администратори. Тяло: `{"source": "<the YAML>", "changelog": "what changed"}`. Дефиницията се разбира, проверява се всеки проблем, който може да има без устройство, и се изпълнява всеки от нейните тестови вектори; дефиниция с проблем или с вектор, който пропада, получава `400` и нищо не се записва. Версия, която вече съществува, получава `409` (версия никога не се заменя), както и версия, по-стара от най-новата записана, и id, което идва с HotLoop. `201` със записаната версия.
 
 ### `POST /api/protocols/defs/check`
 
-The same checks on a draft, storing nothing: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. It runs the draft's script in the sandbox, which stops it at its CPU and memory limit, so a script that loops forever answers as a failed check.
+Същите проверки върху чернова, без да се записва нищо: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. Изпълнява скрипта на черновата в пясъчника, който го спира при лимита му за CPU и памет, така че скрипт, който се върти безкрайно, отговаря като неуспешна проверка.
 
 ### `POST /api/protocols/defs/import`
 
-Installs a bundle (the body is the bundle file, see the bundle route). Admin-only. A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is stored as `signed`; one with no signature is stored as `community`, which runs in the sandbox with no credentials; one whose signature is there and wrong is `400`. The same vector checks as saving apply.
+Инсталира пакет (тялото е файлът на пакета, вижте маршрута за пакета). Само за администратори. Пакет, чийто подпис се проверява спрямо подписващ в `HOTLOOP_PROTOCOL_SIGNERS`, се записва като `signed`; такъв без подпис се записва като `community`, който работи в пясъчника без идентификационни данни; такъв, чийто подпис е налице и е грешен, получава `400`. Важат същите проверки на векторите като при записване.
 
 ### `GET /api/protocols/defs/{id}`
 
-One definition in full: its source, parsed form, every stored version, and its test vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+Една дефиниция изцяло: нейният източник, разбраната ѝ форма, всяка записана версия и тестовите ѝ вектори, изпълнени сега. `?version=1.0.0` за по-стара версия. `404`, ако няма такава.
 
 ### `DELETE /api/protocols/defs/{id}`
 
-Deletes the plant's definition, every version. Admin-only. `409` while a device uses it, and for one that ships with HotLoop. `204`.
+Изтрива дефиницията на завода, всички версии. Само за администратори. `409`, докато устройство я ползва, и за такава, която идва с HotLoop. `204`.
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-The definition as a bundle file (`hotloop-protocol/1`), with the signature it was installed with, for another node or for the EmberNet App Store's review. `?version=` for an older version.
+Дефиницията като файл на пакет (`hotloop-protocol/1`), с подписа, с който е инсталирана, за друг възел или за прегледа на App Store на EmberNet. `?version=` за по-стара версия.
 
 ### `POST /api/protocols/console`
 
-Opens a console for the editor: this server connects to `address` speaking the draft in `source`, with an optional `transport` override (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201` with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for fifteen minutes closes. `503` when the address cannot be reached.
+Отваря конзола за редактора: този сървър се свързва към `address` и говори черновата от `source`, с незадължително `transport`, което замества това на дефиницията (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` и `setId`. Само за администратори. `201` с `{"id": "lab:ab12cd34ef"}`. Най-много четири са отворени едновременно; такава, която никой не докосва петнайсет минути, се затваря. `503`, когато адресът не може да бъде достигнат.
 
 ### `GET /api/protocols/console/{id}/events`
 
-A server-sent event stream of everything the session does: `line` events (`tx` and `rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`) and `states` events with every state's latest value. `{id}` is a console from the route above, or a device's id to watch the session that device already has.
+Поток от събития, изпращани от сървъра, за всичко, което прави сесията: събития `line` (`tx` и `rx` с байтовете като текст и в шестнайсетичен вид, `state` с това, което е дала една рамка, `error`, `note`) и събития `states` с последната стойност на всяко състояние. `{id}` е конзола от маршрута по-горе или id на устройство, за да се наблюдава сесията, която това устройство вече има.
 
 ### `POST /api/protocols/console/{id}/send`
 
-Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+Изпраща през тази сесия. Само за администратори. Тяло: `{"text": "PW?"}` (терминаторът и контролната сума на дефиницията се добавят; работят `\r \n \t \0 \\ \xHH`; `"raw": true` изпраща точно това, което е написано), `{"hex": "AA 11 FE 00 0F"}` или `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` чака съвпадаща рамка и я връща като `reply`.
 
 ### `DELETE /api/protocols/console/{id}`
 
-Closes a console opened with `POST /api/protocols/console`. `204`.
+Затваря конзола, отворена с `POST /api/protocols/console`. `204`.
 
 ### `GET /api/diagnostics`
 
@@ -846,11 +846,11 @@ Closes a console opened with `POST /api/protocols/console`. `204`.
 
 ### `GET /api/unifi/{id}/known`
 
-Every known device on the site's networks: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
+Всяко известно устройство в мрежите на обекта: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` и `homePort` са мястото, където принадлежи наблюдавано устройство, и се пропускат, когато то няма свое място.
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
-`{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes its name or watch. `watch` gives it tags and the offline alarm; a device that's allowed on but comes and goes (a maintenance laptop) is accepted without it. A watched device that is on a switch port belongs on that port from the first time it is accepted, and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on now its home (it was moved). `400` if the network was never marked OT.
+`{"name":"PLC-07","watch":true}` приема устройство в мрежата или сменя името му или наблюдението му. `watch` му дава тагове и аларма за изключване от мрежата; устройство, което е разрешено, но идва и си отива (лаптоп за поддръжка), се приема без нея. Наблюдавано устройство, което е на порт на суич, принадлежи на този порт от първия път, когато е прието, и втора аларма се вдига, когато бъде видяно навсякъде другаде; `"rehome": true` прави порта, на който е сега, негово място (преместено е). `400`, ако мрежата никога не е била маркирана като OT.
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -901,7 +901,7 @@ SSID-тата на обекта с `enabled`, мрежата, в която са
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
-An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera sent it, `Cache-Control: no-store`), fetched from the camera when it is asked for, with the camera's own login. `{id}` is a device with the protocol `onvif` and `{profile}` the camera's token for the media profile (the `<token>` in its `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF device, and `502` with the camera's reason when it will not give one. See [ONVIF cameras](/bg/iot/onvif/).
+Текущата картина на профил на ONVIF камера, JPEG (`Content-Type` така, както го е изпратила камерата, `Cache-Control: no-store`), взета от камерата при поискване, със собствения вход на камерата. `{id}` е устройство с протокол `onvif`, а `{profile}` е токенът на камерата за медийния профил (`<token>` в тага му `profile.<token>.snapshot_uri`). `404`, когато устройството не е свързано ONVIF устройство, и `502` с причината на камерата, когато тя не дава такава. Вижте [ONVIF камери](/bg/iot/onvif/).
 
 ### `POST /api/onvif/discover`
 
@@ -1219,7 +1219,7 @@ An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera 
 
 ### `POST /api/write`
 
-Writes one value to one tag, through Safe writes.
+Записва една стойност в един таг, през Safe writes.
 
 | Поле | Тип | <span class="sr-only">Подробности</span> |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Writes one value to one tag, through Safe writes.
 
 ### `POST /api/services/{domain}/{service}`
 
-Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but tag writes through the same Safe writes as `POST /api/write`.
+Командва една същност: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. Една същност, една услуга, едно извикване. Отдолу няма нищо друго освен записи в тагове през същите Safe writes като `POST /api/write`.
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1490,7 +1490,7 @@ Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm
 
 Заявка, която истинското извикване би отхвърлило преди всяка проверка (няма такава същност, непозната услуга, данни, които услугата не приема, превключване без известно състояние), отговаря със статуса и грешката на истинското извикване; така е и при липсващо разрешение. `dry_run` е `true` или `false` и нищо друго: `yes` е 400, не догадка, защото погрешната догадка превръща въпроса в команда. Вижте [Същности](/bg/iot/entities/#първо-въпрос-пробното-изпълнение).
 
-**Why the permission is checked in the handler.** It needs `values.write`, the same as writing the tag directly, because that is all it is; an `alarm` entity's services need `alarms.ack` instead, the same as the alarm screen, a helper's need `helpers.write`, which an operator holds, and a script's need `scripts.run`, the same as `POST /api/scripts/{id}/run`, and a scene's need `recipes.apply` and the recipe's own permission when it names one, the same as `POST /api/recipes/{id}/apply`. The check is made inside the handler rather than in front of it so that a refusal for want of it is sent to Safe writes and **audited against the entity** like every other refusal, with the value that was asked for. A user without the permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and nothing. A helper writes no tag, so a helper's refusal, this one included, is a warning in the system log (`GET /api/events`) against the helper instead, and so is a script's. A scene's refusal is a refused application in the recipe's history, with the user on it.
+**Защо разрешението се проверява в обработчика.** Нужно е `values.write`, както при директен запис в тага, защото това е всичко, което е; услугите на същност `alarm` изискват вместо това `alarms.ack`, както екранът за аларми, тези на помощник изискват `helpers.write`, което оператор има, тези на скрипт изискват `scripts.run`, както `POST /api/scripts/{id}/run`, а тези на сцена изискват `recipes.apply` и собственото разрешение на рецептата, когато тя назовава такова, както `POST /api/recipes/{id}/apply`. Проверката се прави вътре в обработчика, а не пред него, за да може отказ заради липсата ѝ да стигне до Safe writes и **да се одитира срещу същността** като всеки друг отказ, със стойността, която е поискана. Потребител без разрешението получава 403 и ред в `GET /api/writes?entity=...`, а не 403 и нищо повече. Помощникът не записва никакъв таг, така че отказът за помощник, този също, е вместо това предупреждение в системния дневник (`GET /api/events`) срещу помощника, и същото важи за скрипт. Отказът за сцена е отказано прилагане в историята на рецептата, с потребителя до него.
 
 ## Помощници
 
@@ -1742,27 +1742,27 @@ ISA-18.2: възникването, потвърждаването и връща
 
 Истинското приема `{"version": 2}`, версията, която показа пробното, и `inputs` за всичко, което новата версия изисква. Blueprint, който междувременно е тръгнал напред, или правило, надградено от някой друг в този интервал, дава `409`: влиза това, което е прегледано, или не влиза нищо. Липсващ вход дава `400`. `200` със същата форма, като `automation` е правилото, както е запазено. Записва се като `automation upgraded from blueprint pump_watch version 1 to 2`. С една и съща версия и нови `inputs` така се променят входовете на правило. `400` за правило, написано на ръка; `404`, ако blueprint-ът, от който е дошло, вече го няма.
 
-## Home Assistant import
+## Импорт от Home Assistant
 
-Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in [Import a Home Assistant backup](/bg/iot/home-assistant-import/).
+Пренесете резервно копие на Home Assistant. Неговите автоматизации, скриптове и сцени стават правила и скриптове на HotLoop. Всяко негово устройство се свързва със същността, която HotLoop вече има за него. Две заявки, защото качването може да е гигабайти. Първата чете копието, отговаря с план и не създава нищо. Втората потвърждава този план по токена му. Всичко е в [Импорт на резервно копие от Home Assistant](/bg/iot/home-assistant-import/).
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both `automations.write` and `scripts.write`, so an admin. Nothing is made. `200` with the token and the plan:
+Тялото на заявката е копието, файлът `.tar`, който прави Home Assistant. Изпратете го както е (`Content-Type: application/x-tar`, до 4 GiB). Нужни са и `automations.write`, и `scripts.write`, така че администратор. Нищо не се създава. `200` с токена и плана:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup, or a backup protected with a password.
+Всеки елемент има статус. `ready` е точен и назовава само същности, които HotLoop има. `waiting` е точен, но назовава същност, която HotLoop още няма: добавете устройството и импортирайте отново. `unsupported` означава, че част от него няма точен еквивалент в HotLoop. Нищо от него не се създава, а `reasons` казва коя част. `exists` означава, че HotLoop има правило или скрипт с това id, което импорт не е създал. Импортът не заменя написаното от човек. `400` за файл, който не е резервно копие на Home Assistant, или копие, защитено с парола.
 
 ### `POST /api/import/home-assistant/{token}`
 
-Confirms the plan the token names, once, for the user who uploaded it, within 30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`. Makes every `ready` item that is not skipped: scripts and scenes first, then rules, and one reload. Each item answers for itself, so one that fails does not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for a token that was used, expired, or is another user's.
+Потвърждава плана, който токенът назовава, веднъж, за потребителя, който го е качил, в рамките на 30 минути. Тялото може да назове елементи, които да се оставят настрана: `{"skip":["automation:night_motion"]}`. Създава всеки елемент `ready`, който не е пропуснат: първо скриптовете и сцените, после правилата, и едно презареждане. Всеки елемент отговаря за себе си, така че един, който пропадне, не спира другите. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` за токен, който е използван, изтекъл или е на друг потребител.
 
 ## Скриптове
 
-Named sequences of actions, run on demand: from here, from a rule's `call_script` step, from MCP's `run_script`, or through the script's entity (`script.turn_on`). The sequence is the automation language. Every write a step makes goes through Safe writes as `script:<id>`, with the source of whoever started it. Everything is in [Scripts](/bg/iot/scripts/).
+Именувани последователности от действия, изпълнявани при поискване: оттук, от стъпката `call_script` на правило, от `run_script` на MCP или през същността на скрипта (`script.turn_on`). Последователността е езикът на автоматизацията. Всеки запис, който стъпка прави, минава през Safe writes като `script:<id>`, с източника на този, който го е стартирал. Всичко е в [Скриптове](/bg/iot/scripts/).
 
 ### `GET /api/scripts`
 
@@ -1888,7 +1888,7 @@ Named sequences of actions, run on demand: from here, from a rule's `call_script
 
 ### `POST /api/recipes/{id}/validate`
 
-Would it apply right now? Operators hold `recipes.apply`. The body is an apply's, and nothing is written, recorded or logged. Every check an application makes before it writes is made: the parameters, the recipe's own permission, the precondition, the data expressions, whether another application is writing to one of its entities, and every target put to the Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and every target's own: `would_write`, `refused` with the reason, or `not_sent`.
+Би ли се приложило в момента? Операторите имат `recipes.apply`. Тялото е това на едно прилагане и нищо не се записва, отбелязва или вписва. Прави се всяка проверка, която прилагането прави преди да запише: параметрите, собственото разрешение на рецептата, предусловието, изразите за данни, дали друго прилагане записва в една от нейните същности и всяка цел, подложена на проверките на Safe writes. `200` с присъдата, `would_apply` или `refused`, и тази на всяка цел: `would_write`, `refused` с причината, или `not_sent`.
 
 ```json
 {"dry_run":true,"application":{"recipe_id":"grade_a","version":3,"params":{"speed":250},"status":"refused","targets":[{"index":1,"entity_id":"number.line_02_zone1_sp","service":"set_value","data":{"value":210},"status":"would_write"},{"index":2,"entity_id":"number.line_02_speed","service":"set_value","data":{"value":250},"status":"refused","error":"line-02/Speed: this tag is not marked writable"}],"started_at":"2026-09-28T11:04:00Z","error":"target 2 (set_value number.line_02_speed): line-02/Speed: this tag is not marked writable"}}
@@ -1931,7 +1931,7 @@ Would it apply right now? Operators hold `recipes.apply`. The body is an apply's
 
 ## Blueprints
 
-An automation written once with typed blanks in it, filled in to make an ordinary rule. The rule keeps the version it was made from; editing the blueprint changes no rule, and moving one to a newer version is [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every write the rule makes goes through Safe writes as `automation:<id>`. Everything is in [Rule blueprints](/bg/iot/blueprints/).
+Автоматизация, написана веднъж с типизирани празнини, които се попълват, за да се направи обикновено правило. Правилото запазва версията, от която е направено; редактирането на blueprint не променя никое правило, а преместването на правило на по-нова версия е [надграждане](#post-apiautomationsidblueprint-upgrade), което някой иска. Всеки запис, който правилото прави, минава през Safe writes като `automation:<id>`. Всичко е в [Blueprint за правила](/bg/iot/blueprints/).
 
 ### `GET /api/blueprints`
 
@@ -2006,7 +2006,7 @@ An automation written once with typed blanks in it, filled in to make an ordinar
 
 ### `POST /api/home/dashboards`
 
-Builds the Glass screens a home starts with, from its entities and the rooms they are in: `home` (the status strip, a button for each `scene_` script, the open alarms) and one screen for each area (`home_kitchen`), with a card each for its lights, switches, doors and locks, climate, sensors and controls, and `home_other` for entities in no area. `?dry_run=true` answers what it would do and does nothing. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. A screen the pack built before is rebuilt, keeping its roles, home roles, screens and position; one made by hand under the same id is skipped, and the answer says why. See [the home pack](/bg/iot/home-pack/).
+Изгражда екраните Glass, с които започва един дом, от неговите същности и стаите, в които са: `home` (лентата със състоянието, бутон за всеки скрипт `scene_`, отворените аларми) и един екран за всяка зона (`home_kitchen`), с по една карта за осветлението, превключвателите, вратите и ключалките, климата, сензорите и управлението, и `home_other` за същности, които не са в никоя зона. `?dry_run=true` отговаря какво би направил и не прави нищо. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. Екран, който пакетът е изградил преди, се изгражда отново, запазвайки ролите, домашните роли, екраните и позицията си; такъв, направен на ръка с това id, се пропуска, а отговорът казва защо. Вижте [Пакетът за дома](/bg/iot/home-pack/).
 
 ### `PUT /api/dashboards/{id}`
 
@@ -2050,21 +2050,21 @@ Builds the Glass screens a home starts with, from its entities and the rooms the
 
 ### `POST /api/dashboards/import/perspective`
 
-Reads an Ignition Perspective project and makes a Glass panel of every view, keeping each view's layout, components, bindings, handlers, popups and role checks ([Perspective import](/bg/iot/perspective-import/)). The body is the file itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB. Admin-only. The options are query parameters:
+Чете проект на Ignition Perspective и прави панел Glass от всеки изглед, запазвайки оформлението, компонентите, връзките, обработчиците, изскачащите прозорци и проверките на ролите на всеки изглед ([Импорт от Perspective](/bg/iot/perspective-import/)). Тялото е самият файл: резервно копие на gateway (`.gwbk`) или експорт на проект (`.zip`), до 64 MB. Само за администратори. Опциите са параметри на заявката:
 
-| Option | <span class="sr-only">Details</span> |
+| Опция | <span class="sr-only">Подробности</span> |
 |---|---|
-| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
-| `project` | Which project of a backup that has several. |
-| `prefix` | Put this on every screen id. |
-| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
-| `dryRun` | Answer the report and save nothing. Always `200`. |
+| `provider` | Кое устройство е всеки доставчик на тагове, `name:device`, като `provider=edge:plc-1`; повторете го за повече. Доставчик, който проектът назовава без устройство, е проблем `device`. |
+| `project` | Кой проект от копие, което има няколко. |
+| `prefix` | Слага се пред id на всеки екран. |
+| `replace` | Записва върху екран Glass, който има това id. Без него заето id дава `409`. |
+| `dryRun` | Отговаря с доклада и не записва нищо. Винаги `200`. |
 
-Every tag the screens read or write has to be here, as a tag on a device or a helper of the same name; the report lists what is not. A tag a handler writes that is not marked writable is marked writable by the import, because a screen that writes it could only be refused otherwise (it needs `tags.write` as well as `dashboards.write`), and `armed` lists each one. The report has `import` (what came across by type, and everything that did not with the view, the element and the reason, never dropped quietly), `tags` (read, write and how many times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves nothing. Success is `201`, and it is logged as a `config` event.
+Всеки таг, който екраните четат или записват, трябва да е тук, като таг на устройство или като помощник със същото име; докладът изброява това, което липсва. Таг, който обработчик записва и който не е маркиран като записваем, се маркира като записваем от импорта, защото екран, който го записва, иначе би могъл само да бъде отказан (нужно е `tags.write` освен `dashboards.write`), а `armed` изброява всеки такъв. Докладът има `import` (какво е преминало по тип, и всичко, което не е, с изгледа, елемента и причината, никога тихо пропуснато), `tags` (четене, запис и колко пъти faceplate е отварян със собствени параметри), създадените `screens` и обичайните `problems`. Импорт с какъвто и да е проблем не записва нищо. Успехът е `201` и се вписва като събитие `config`.
 
 ### `GET /api/panels`
 
-The Glass panels the caller may open: one entry for each panel card on a screen the caller is offered, with where it is and what opens it. A popup and an embedded view name a panel by its `path`, and a button that navigates names it by its `route`; `hidden` says a person does not open it from the tab bar (a faceplate, a popup, the header).
+Панелите Glass, които извикващият може да отвори: по един запис за всяка карта на панел върху екран, предложен на извикващия, с това къде е и какво я отваря. Изскачащ прозорец и вграден изглед назовават панел по неговия `path`, а бутон, който навигира, го назовава по неговия `route`; `hidden` казва, че човек не го отваря от лентата с раздели (faceplate, изскачащ прозорец, заглавната част).
 
 ```json
 [{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
@@ -2072,11 +2072,11 @@ The Glass panels the caller may open: one entry for each panel card on a screen 
 
 ### `GET /api/panels/compile`
 
-One panel with its expressions and handlers as the trees the server parsed, for the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer is `{"dashboard","card","panel"}`; each element has `bind` (a property and its expression tree), `on` (an event and its statement list) and `transform`. A float written in a handler is `{"float":1}` and a bare number is a whole number, because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches. A panel the caller is not offered answers `404`, as one that is not there.
+Един панел с изразите и обработчиците му във вид на дърветата, които сървърът е разбрал, за да ги изпълни браузърът. Назовете го по `path`, или по `dashboard` и `card`. Отговорът е `{"dashboard","card","panel"}`; всеки елемент има `bind` (свойство и дървото на неговия израз), `on` (събитие и списъка му с оператори) и `transform`. Float, записан в обработчик, е `{"float":1}`, а гол брой е цяло число, защото JSON не различава 1 от 1.0. Носи `ETag`; `304`, когато съвпада. Панел, който не е предложен на извикващия, отговаря `404`, като че ли го няма.
 
 ### `GET /api/tags/kinds`
 
-The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. A handler keeps a whole number whole and a real one real, and a reading on the wire is only a number. No address is returned.
+Видът на всеки таг като една буква, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. Обработчикът държи цялото число цяло, а реалното реално, а показание по кабела е само число. Не се връща никакъв адрес.
 
 ## Webhooks
 
@@ -2193,7 +2193,7 @@ The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i
 
 ## Резервни копия
 
-Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Admin-only: a listing shows every table's row count, users and sessions included, and a restore replaces them. Restoring on a running gateway is a route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or with nothing running, it is also a flag on the binary. See [Backups and restore](/bg/iot/backup/#възстановяване-на-копие).
+Логически снимки на базата данни, само на данните от таблиците. Нужно е `HOTLOOP_BACKUP_ENABLED`. Само за администратори: списъкът показва броя редове на всяка таблица, включително потребителите и сесиите, а възстановяването ги замества. Възстановяването на работещ gateway е маршрут (`backup.restore`) и инструмент на MCP (`restore_backup`); на нова машина или с нищо работещо е и флаг на бинарния файл. Вижте [Резервни копия и възстановяване](/bg/iot/backup/#възстановяване-на-копие).
 
 ### `GET /api/backup`
 
@@ -2209,7 +2209,7 @@ Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Adm
 
 ### `POST /api/backup/{name}/restore`
 
-Replaces the database's data with the named backup from the volume, in one transaction: a backup the schema cannot hold, or a failure partway through, leaves the database as it was. The body is optional, `{"keepUnreadableCredentials": true}` restores a backup whose device credentials are sealed with a key this HotLoop does not have, and each such device asks for its credentials again. Afterwards the stored credentials are sealed with this HotLoop's key and the runtime reloads onto the restored plant. Needs `backup.restore` (admin). Answers `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an unknown name is a 404, and a restore the database refused is a 400 that says so.
+Замества данните на базата с тези от посоченото копие от тома, в една транзакция: копие, което схемата не може да побере, или грешка по средата оставя базата, каквато е била. Тялото е незадължително; `{"keepUnreadableCredentials": true}` възстановява копие, чиито идентификационни данни на устройства са запечатани с ключ, който този HotLoop няма, и всяко такова устройство отново иска своите данни. След това записаните данни са запечатани с ключа на този HotLoop и средата за изпълнение се презарежда върху възстановения завод. Нужно е `backup.restore` (администратор). Отговаря `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; непознато име е 404, а възстановяване, което базата е отказала, е 400, което го казва.
 
 ## Планирани отчети
 
@@ -2333,12 +2333,12 @@ HTML се сервира със `sandbox` Content-Security-Policy: отчетъ�
 | `ui.lockoutAttempts` | цяло число, от 0 до 100: грешни пароли или PIN кодове подред, които заключват един акаунт. По подразбиране 10, а 0 означава без заключване |
 | `ui.panelDelaySeconds` | цяло число секунди, от 0 до 30: най-много колко чака един киоск панел, преди да провери следващия PIN, въведен без потребителско име, след грешни. По подразбиране 3, а 0 означава без чакане |
 | `ui.lockoutSeconds` | цяло число секунди, от 10 до 86400: колко дълго остава заключен един заключен акаунт. По подразбиране 300 |
-| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/bg/edge/opc-ua-server/). Edge and Gateway |
-| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/bg/edge/edge-publish/). Edge and Gateway |
-| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/bg/iot/broker/) |
-| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/bg/iot/backup/) |
+| `ui.opcuaServerEnabled` | bool: сървърът OPC UA, в групата Вградени услуги. Влиза в сила веднага; вижте [OPC UA сървър](/bg/edge/opc-ua-server/). Edge и Gateway |
+| `ui.edgePublishEnabled` | bool: store-and-forward, собственият превключвател на записаната цел на издателя на Edge. Влиза в сила веднага; вижте [Публикуване Sparkplug и store-and-forward](/bg/edge/edge-publish/). Edge и Gateway |
+| `ui.brokerEnabled` | bool: вграденият MQTT брокер. Влиза в сила веднага; вижте [Вграденият MQTT брокер](/bg/iot/broker/) |
+| `ui.backupEnabled` | bool: резервните копия на базата данни, графикът и маршрутите. Влиза в сила веднага; вижте [Резервни копия и възстановяване](/bg/iot/backup/) |
 
-The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
+Четирите записа във Вградени услуги носят още `state` (`running`, `off`, `idle`, или `restart`, когато промяната чака следващото стартиране), `running`, `applies` (`live` или `restart`) и, за неактивна, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). Услуга, която е помолена да стартира и не може (порт, който сте избрали, е зает), отговаря 400 с причината и нищо не се записва. Изборът се пази в базата данни, има предимство пред променливата `HOTLOOP_*_ENABLED` и остава след рестарт и надграждане.
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -2505,7 +2505,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-With no token configured, HotLoop makes one at its first start and keeps it in its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any other: it reads and writes, its writes go through the same Safe writes as everybody's, and they are audited as `mcp:<client name>`. The tools and resources are in [Agent access](/bg/iot/mcp/).
+Без конфигуриран токен HotLoop създава такъв при първото си стартиране и го пази в базата си (`hotloop mcp-token` го отпечатва), така че крайната точка никога не е отворена. Агентът е извикващ като всеки друг: чете и записва, записите му минават през същите Safe writes като на всички и се одитират като `mcp:<client name>`. Инструментите и ресурсите са в [Достъп за агенти](/bg/iot/mcp/).
 
 ```
 POST /mcp

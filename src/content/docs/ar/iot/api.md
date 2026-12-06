@@ -3,8 +3,8 @@ title: "واجهة HTTP البرمجية"
 description: "كل استدعاء يردّ عليه HotLoop عبر HTTP، وما يحتاجه وما يقبله وما يعيده. واجهة الويب لا تستخدم شيئاً غيره."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/ar/releases/) say what moved.
+:::note[ما هو قادم]
+تغطي هذه الصفحة أيضًا بعض الأمور الأحدث من HotLoop core 4.25.7، وهو آخر إصدار. قد لا يكون جزء منها موجودًا فيما ثبّتّه. تذكر [ملاحظات الإصدار](/ar/releases/) ما الذي تغيّر.
 :::
 
 كل استدعاء يجيب عنه Gateway عبر HTTP، وما يحتاجه، وما يقبله، وما يعيده. واجهة الويب لا تستخدم شيئًا غير ذلك: لا توجد واجهة برمجية خاصة خلف الشاشات، فكل ما تستطيع الواجهة فعله يستطيع سكربت فعله بالاستدعاءات نفسها والصلاحيات نفسها.
@@ -68,10 +68,10 @@ HTTP/1.1 403 Forbidden
 |---|---|
 | 400 | الطلب خاطئ: جسم مشوّه، أو حقل لا يجتاز التحقق، أو حقل غير معروف، أو معامل ناقص، أو خدمة غير معروفة |
 | 401 | لا توجد جلسة، أو انتهت صلاحيتها، أو كلمة المرور خاطئة عند تسجيل الدخول |
-| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | ليس لدى المستخدم الصلاحية، أو رفضت Safe writes الكتابة بحكم السياسة: الكتابة متوقفة، أو الوسم غير مُسلَّح، أو الكيان معطّل |
 | 404 | ما ذُكر في المسار أو الجسم غير موجود |
 | 409 | موجود بالفعل، أو في حالة لا تسمح بهذا: إنذار غير مؤجَّل، أو عقدة ما زال لها أبناء، أو كيان بلا حالة معروفة للتبديل، أو سكربت يعمل بالفعل، أو وصفة رُفضت أو تُطبَّق بالفعل |
-| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
+| 422 | قيمة رفضتها Safe writes في جوهرها: خارج نطاق الوسم، أو خارج خطوة الكيان |
 | 502 | ردّ الجهاز بخطأ من عنده والجسم هو كلماته؛ أو بدأت وصفة ولم تصل كل الأهداف، ويبيّن الجسم ما أُرسل وما لم يُرسل |
 | 503 | الجهاز غير متصل، أو محرك الإنذارات لا يعمل |
 | 500 | عطل داخل الخادم. الجسم هو `internal error (ref …); the server log has the detail under that ref` ولا شيء غيره، وفي السجل الخطأ كاملًا تحت ذلك المرجع. الـ 500 الوحيد الذي يحمل رسالة حقيقية هو ضغطة زر لم يخرج تحريرها، لأن تلك الرسالة تقول بالضبط ما الذي يجب فحصه |
@@ -182,9 +182,9 @@ HTTP/1.1 403 Forbidden
 | `dashboards.write` | لا | لا | نعم |
 | `energy.read` | نعم | نعم | نعم |
 | `energy.write` | لا | لا | نعم |
-| `protocols.read` | yes | yes | yes |
-| `protocols.write` | no | no | yes |
-| `protocols.console` | no | no | yes |
+| `protocols.read` | نعم | yes | نعم |
+| `protocols.write` | لا | no | نعم |
+| `protocols.console` | لا | no | نعم |
 | `fleet.read` | نعم | نعم | نعم |
 | `fleet.write` | لا | نعم | نعم |
 | `fleet.rebirth` | لا | نعم | نعم |
@@ -195,7 +195,7 @@ HTTP/1.1 403 Forbidden
 | `notify.escalation` | لا | لا | نعم |
 | `backup.read` | لا | لا | نعم |
 | `backup.run` | لا | لا | نعم |
-| `backup.restore` | no | no | yes |
+| `backup.restore` | لا | no | نعم |
 | `reports.read` | نعم | نعم | نعم |
 | `reports.run` | لا | نعم | نعم |
 | `reports.write` | لا | لا | نعم |
@@ -592,7 +592,7 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 
 ### `GET /api/opcua/certificates`
 
-كل شهادة X.509 مرتبطة بمستخدم لتسجيل الدخول إلى خادم OPC UA (راجع [خادم OPC UA](/ar/edge/opc-ua-server/#x509-user-certificates))، الأحدث أولًا: `{"serverAcceptsCertificates":false,"certificates":[...]}`. لكل شهادة `thumbprint` (SHA-256 لصيغة DER، بالست عشري بأحرف صغيرة) و`username` و`label` و`subject` و`notBefore` و`notAfter` و`addedBy` و`addedAt`، و`revokedAt` و`revokedBy` بعد الإبطال، و`lastUsed` بعد الاستخدام، و`state`: `active` أو `revoked` أو `expired` أو `not yet valid`. لا تُدخل أحدًا إلا الشهادة الفعّالة. يبيّن `serverAcceptsCertificates` هل خادم OPC UA يعمل وقد ضُبط فيه `HOTLOOP_OPCUA_SERVER_ALLOW_X509`؛ وتُحفظ الشهادات في الحالتين. لا تُخزَّن أو تُرسل إلا الشهادة العامة.
+كل شهادة X.509 مرتبطة بمستخدم لتسجيل الدخول إلى خادم OPC UA (راجع [خادم OPC UA](/ar/edge/opc-ua-server/#شهادات-المستخدم-x509))، الأحدث أولًا: `{"serverAcceptsCertificates":false,"certificates":[...]}`. لكل شهادة `thumbprint` (SHA-256 لصيغة DER، بالست عشري بأحرف صغيرة) و`username` و`label` و`subject` و`notBefore` و`notAfter` و`addedBy` و`addedAt`، و`revokedAt` و`revokedBy` بعد الإبطال، و`lastUsed` بعد الاستخدام، و`state`: `active` أو `revoked` أو `expired` أو `not yet valid`. لا تُدخل أحدًا إلا الشهادة الفعّالة. يبيّن `serverAcceptsCertificates` هل خادم OPC UA يعمل وقد ضُبط فيه `HOTLOOP_OPCUA_SERVER_ALLOW_X509`؛ وتُحفظ الشهادات في الحالتين. لا تُخزَّن أو تُرسل إلا الشهادة العامة.
 
 ### `GET /api/users/{username}/certificates`
 
@@ -646,53 +646,53 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 
 ### `GET /api/protocols/defs`
 
-Every text and serial protocol definition: the ones that ship in the binary and the plant's own, newest version of each, with what it speaks, the actions it can send, the states it reads and which devices use it. See [Serial and text protocol devices](/ar/iot/serial-protocols/).
+كل تعريف لبروتوكول نصي أو تسلسلي: ما يأتي داخل الملف التنفيذي وما هو خاص بالمصنع، بأحدث نسخة من كل منها، مع ما يتحدثه، والإجراءات التي يستطيع إرسالها، والحالات التي يقرؤها، والأجهزة التي تستخدمه. انظر [أجهزة البروتوكولات التسلسلية والنصية](/ar/iot/serial-protocols/).
 
 ```json
 [{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
 ```
 
-`origin` is `shipped`, `user` (written here), `signed` (installed with a signature from a signer this node trusts) or `community` (installed without one).
+`origin` هو `shipped`، أو `user` (كُتب هنا)، أو `signed` (ثُبّت بتوقيع من موقِّع تثق به هذه العقدة)، أو `community` (ثُبّت دون توقيع).
 
 ### `POST /api/protocols/defs`
 
-Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. The definition is parsed, every problem it can have without a device is checked, and every one of its test vectors is run; one that has a problem or a failing vector is `400` and nothing is stored. A version that exists is `409` (a version is never replaced), and so is one older than the newest stored, and so is an id that ships with HotLoop. `201` with the stored version.
+يحفظ نسخة جديدة من تعريف. للمسؤول فقط. الجسم: `{"source": "<the YAML>", "changelog": "what changed"}`. يُحلَّل التعريف، ويُفحص كل ما قد يكون فيه من مشكلات دون جهاز، ويُشغَّل كل متجه اختبار من متجهاته؛ والتعريف الذي فيه مشكلة أو متجه فاشل يُجاب بـ `400` ولا يُحفظ شيء. النسخة الموجودة تُجاب بـ `409` (النسخة لا تُستبدل أبدًا)، وكذلك نسخة أقدم من أحدث نسخة محفوظة، ومعرّف يأتي مع HotLoop. `201` مع النسخة المحفوظة.
 
 ### `POST /api/protocols/defs/check`
 
-The same checks on a draft, storing nothing: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. It runs the draft's script in the sandbox, which stops it at its CPU and memory limit, so a script that loops forever answers as a failed check.
+الفحوص نفسها على مسودة دون حفظ أي شيء: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. يشغّل سكربت المسودة في الصندوق المعزول الذي يوقفه عند حد المعالج والذاكرة، فالسكربت الذي يدور بلا نهاية يُجاب كأنه فحص فاشل.
 
 ### `POST /api/protocols/defs/import`
 
-Installs a bundle (the body is the bundle file, see the bundle route). Admin-only. A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is stored as `signed`; one with no signature is stored as `community`, which runs in the sandbox with no credentials; one whose signature is there and wrong is `400`. The same vector checks as saving apply.
+يثبّت حزمة (الجسم هو ملف الحزمة، انظر مسار الحزمة). للمسؤول فقط. الحزمة التي يُتحقق من توقيعها بموقِّع في `HOTLOOP_PROTOCOL_SIGNERS` تُحفظ بوصفها `signed`؛ والتي بلا توقيع تُحفظ بوصفها `community`، وتعمل في الصندوق المعزول دون بيانات اعتماد؛ والتي توقيعها موجود وخاطئ تُجاب بـ `400`. تسري فحوص المتجهات نفسها كما عند الحفظ.
 
 ### `GET /api/protocols/defs/{id}`
 
-One definition in full: its source, parsed form, every stored version, and its test vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+تعريف واحد كاملًا: مصدره، وصورته المحلَّلة، وكل نسخة محفوظة منه، ومتجهات اختباره مشغَّلة الآن. `?version=1.0.0` لنسخة أقدم. `404` إن لم يوجد.
 
 ### `DELETE /api/protocols/defs/{id}`
 
-Deletes the plant's definition, every version. Admin-only. `409` while a device uses it, and for one that ships with HotLoop. `204`.
+يحذف تعريف المصنع، بكل نسخه. للمسؤول فقط. `409` ما دام جهاز يستخدمه، ولتعريف يأتي مع HotLoop. `204`.
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-The definition as a bundle file (`hotloop-protocol/1`), with the signature it was installed with, for another node or for the EmberNet App Store's review. `?version=` for an older version.
+التعريف في ملف حزمة (`hotloop-protocol/1`)، مع التوقيع الذي ثُبّت به، لعقدة أخرى أو لمراجعة App Store في EmberNet. `?version=` لنسخة أقدم.
 
 ### `POST /api/protocols/console`
 
-Opens a console for the editor: this server connects to `address` speaking the draft in `source`, with an optional `transport` override (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201` with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for fifteen minutes closes. `503` when the address cannot be reached.
+يفتح وحدة تحكم للمحرر: يتصل هذا الخادم بـ `address` متحدثًا مسودة `source`، مع `transport` اختياري يستبدل ما في التعريف (`type` و`port` و`baud` و`dataBits` و`parity` و`stopBits`) و`username` و`password` و`setId`. للمسؤول فقط. `201` مع `{"id": "lab:ab12cd34ef"}`. يُفتح أربع منها على الأكثر في وقت واحد؛ والتي لا يلمسها أحد خمس عشرة دقيقة تُغلق. `503` عندما يتعذر الوصول إلى العنوان.
 
 ### `GET /api/protocols/console/{id}/events`
 
-A server-sent event stream of everything the session does: `line` events (`tx` and `rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`) and `states` events with every state's latest value. `{id}` is a console from the route above, or a device's id to watch the session that device already has.
+تدفق أحداث يرسلها الخادم لكل ما تفعله الجلسة: أحداث `line` (`tx` و`rx` مع البايتات نصًّا وبالست عشري، و`state` بما أعطاه إطار، و`error` و`note`) وأحداث `states` بآخر قيمة لكل حالة. `{id}` هو وحدة تحكم من المسار أعلاه، أو معرّف جهاز لمراقبة الجلسة التي لدى ذلك الجهاز أصلًا.
 
 ### `POST /api/protocols/console/{id}/send`
 
-Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+يرسل عبر تلك الجلسة. للمسؤول فقط. الجسم: `{"text": "PW?"}` (تُضاف نهاية الرسالة ومجموع التحقق الخاصان بالتعريف؛ وتعمل `\r \n \t \0 \\ \xHH`؛ و`"raw": true` يرسل ما كُتب بالضبط)، أو `{"hex": "AA 11 FE 00 0F"}`، أو `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` ينتظر إطارًا مطابقًا ويعيده في `reply`.
 
 ### `DELETE /api/protocols/console/{id}`
 
-Closes a console opened with `POST /api/protocols/console`. `204`.
+يغلق وحدة تحكم فُتحت بـ `POST /api/protocols/console`. `204`.
 
 ### `GET /api/diagnostics`
 
@@ -846,11 +846,11 @@ Closes a console opened with `POST /api/protocols/console`. `204`.
 
 ### `GET /api/unifi/{id}/known`
 
-Every known device on the site's networks: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
+كل جهاز معروف في شبكات الموقع: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` و`homePort` هما المكان الذي ينتمي إليه الجهاز المراقَب، ويُحذفان عندما لا يكون له مكان.
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
-`{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes its name or watch. `watch` gives it tags and the offline alarm; a device that's allowed on but comes and goes (a maintenance laptop) is accepted without it. A watched device that is on a switch port belongs on that port from the first time it is accepted, and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on now its home (it was moved). `400` if the network was never marked OT.
+`{"name":"PLC-07","watch":true}` يقبل جهازًا في الشبكة، أو يغيّر اسمه أو مراقبته. `watch` يمنحه وسومًا وإنذار الانقطاع عن الشبكة؛ والجهاز المسموح به لكنه يأتي ويذهب (حاسوب صيانة محمول) يُقبل بدونها. الجهاز المراقَب الموصول بمنفذ مبدّل ينتمي إلى ذلك المنفذ منذ أول مرة يُقبل فيها، ويُرفع إنذار ثانٍ عند رؤيته في أي مكان آخر؛ و`"rehome": true` يجعل المنفذ الذي هو عليه الآن مكانه (لقد نُقل). `400` إن لم تُوسَم الشبكة قط بأنها OT.
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -901,7 +901,7 @@ Every known device on the site's networks: `[{"deviceId":"plant-net","networkId"
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
-An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera sent it, `Cache-Control: no-store`), fetched from the camera when it is asked for, with the camera's own login. `{id}` is a device with the protocol `onvif` and `{profile}` the camera's token for the media profile (the `<token>` in its `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF device, and `502` with the camera's reason when it will not give one. See [ONVIF cameras](/ar/iot/onvif/).
+الصورة الحالية لملف تعريف كاميرا ONVIF، بصيغة JPEG (`Content-Type` كما أرسلته الكاميرا، و`Cache-Control: no-store`)، تُجلب من الكاميرا عند طلبها، بتسجيل الدخول الخاص بالكاميرا. `{id}` جهاز ببروتوكول `onvif` و`{profile}` رمز الكاميرا لملف تعريف الوسائط (`<token>` في وسمه `profile.<token>.snapshot_uri`). `404` عندما لا يكون الجهاز جهاز ONVIF متصلًا، و`502` مع سبب الكاميرا عندما لا تعطي صورة. انظر [كاميرات ONVIF](/ar/iot/onvif/).
 
 ### `POST /api/onvif/discover`
 
@@ -1219,7 +1219,7 @@ An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera 
 
 ### `POST /api/write`
 
-Writes one value to one tag, through Safe writes.
+يكتب قيمة واحدة في وسم واحد، عبر Safe writes.
 
 | الحقل | النوع | <span class="sr-only">التفاصيل</span> |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Writes one value to one tag, through Safe writes.
 
 ### `POST /api/services/{domain}/{service}`
 
-Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but tag writes through the same Safe writes as `POST /api/write`.
+يأمر كيانًا واحدًا: `switch/turn_on` و`number/set_value` و`motor/start` و`alarm/acknowledge`. كيان واحد، وخدمة واحدة، واستدعاء واحد. وتحته لا شيء سوى كتابات الوسوم عبر Safe writes نفسها التي يستخدمها `POST /api/write`.
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1490,7 +1490,7 @@ Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm
 
 الطلب الذي كان الاستدعاء الحقيقي سيرده قبل أي فحص (لا كيان كهذا، أو خدمة غير معروفة، أو بيانات لا تقبلها الخدمة، أو تبديل بلا حالة معروفة) يردّ بحالة الاستدعاء الحقيقي وخطئه؛ وكذلك غياب الصلاحية. و`dry_run` هي `true` أو `false` ولا شيء غير ذلك: `yes` هي 400، لا تخمين، لأن التخمين الخاطئ يحوّل السؤال إلى أمر. راجع [الكيانات](/ar/iot/entities/#السؤال-أولًا-التشغيل-التجريبي).
 
-**Why the permission is checked in the handler.** It needs `values.write`, the same as writing the tag directly, because that is all it is; an `alarm` entity's services need `alarms.ack` instead, the same as the alarm screen, a helper's need `helpers.write`, which an operator holds, and a script's need `scripts.run`, the same as `POST /api/scripts/{id}/run`, and a scene's need `recipes.apply` and the recipe's own permission when it names one, the same as `POST /api/recipes/{id}/apply`. The check is made inside the handler rather than in front of it so that a refusal for want of it is sent to Safe writes and **audited against the entity** like every other refusal, with the value that was asked for. A user without the permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and nothing. A helper writes no tag, so a helper's refusal, this one included, is a warning in the system log (`GET /api/events`) against the helper instead, and so is a script's. A scene's refusal is a refused application in the recipe's history, with the user on it.
+**لماذا تُفحص الصلاحية في المعالج.** يحتاج إلى `values.write`، مثل كتابة الوسم مباشرة، لأن هذا كل ما في الأمر؛ وخدمات كيان `alarm` تحتاج بدلًا منه إلى `alarms.ack`، مثل شاشة الإنذارات، وخدمات المساعد تحتاج `helpers.write` الذي يملكه المشغّل، وخدمات السكربت تحتاج `scripts.run`، مثل `POST /api/scripts/{id}/run`، وخدمات المشهد تحتاج `recipes.apply` وصلاحية الوصفة نفسها حين تسمّي واحدة، مثل `POST /api/recipes/{id}/apply`. يُجرى الفحص داخل المعالج لا أمامه كي يصل رفض غياب الصلاحية إلى Safe writes و**يُدقَّق على الكيان** مثل كل رفض آخر، مع القيمة التي طُلبت. المستخدم بلا الصلاحية يحصل على 403 وسطر في `GET /api/writes?entity=...`، لا على 403 ولا شيء غيره. والمساعد لا يكتب أي وسم، لذلك فإن رفض المساعد، هذا منه أيضًا، يكون بدلًا من ذلك تحذيرًا في سجل النظام (`GET /api/events`) على المساعد، وكذلك رفض السكربت. ورفض المشهد تطبيق مرفوض في تاريخ الوصفة، عليه اسم المستخدم.
 
 ## المساعدات
 
@@ -1742,27 +1742,27 @@ ISA-18.2: التفعيل والإقرار والعودة إلى الوضع ال�
 
 التنفيذ الفعلي يأخذ `{"version": 2}`، وهو الإصدار الذي أظهرته التجربة، و`inputs` لكل ما يحتاجه الإصدار الجديد. blueprint تقدّم منذ ذلك الحين، أو قاعدة رقّاها أحدهم في الأثناء، يعطي `409`: ما روجع هو ما يدخل، وإلا فلا يدخل شيء. المدخل الناقص يعطي `400`. `200` بالشكل نفسه، حيث `automation` هي القاعدة كما حُفظت. يُسجَّل بصيغة `automation upgraded from blueprint pump_watch version 1 to 2`. مع الإصدار نفسه و`inputs` جديدة، هذه هي طريقة تغيير مدخلات القاعدة. `400` لقاعدة مكتوبة يدوياً؛ و`404` إذا لم يعد الـ blueprint الذي جاءت منه موجوداً.
 
-## Home Assistant import
+## الاستيراد من Home Assistant
 
-Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in [Import a Home Assistant backup](/ar/iot/home-assistant-import/).
+انقل نسخة احتياطية من Home Assistant. تصبح أتمتتها وسكربتاتها ومشاهدها قواعد وسكربتات في HotLoop. ويُطابَق كل جهاز فيها مع الكيان الذي لدى HotLoop له أصلًا. طلبان، لأن الرفع قد يبلغ غيغابايتات. الأول يقرأ النسخة ويجيب بخطة ولا ينشئ شيئًا. والثاني يؤكد تلك الخطة برمزها. كل شيء في [استيراد نسخة Home Assistant](/ar/iot/home-assistant-import/).
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both `automations.write` and `scripts.write`, so an admin. Nothing is made. `200` with the token and the plan:
+جسم الطلب هو النسخة الاحتياطية، ملف `.tar` الذي ينتجه Home Assistant. أرسله كما هو (`Content-Type: application/x-tar`، حتى 4 GiB). يحتاج إلى `automations.write` و`scripts.write` معًا، أي مسؤولًا. لا يُنشأ شيء. `200` مع الرمز والخطة:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup, or a backup protected with a password.
+لكل عنصر حالة. `ready` دقيق ولا يسمّي إلا كيانات لدى HotLoop. `waiting` دقيق، لكنه يسمّي كيانًا ليس لدى HotLoop بعد: أضف الجهاز واستورد من جديد. `unsupported` يعني أن جزءًا منه لا نظير دقيقًا له في HotLoop. لا يُنشأ منه شيء، و`reasons` تقول أي جزء. `exists` يعني أن لدى HotLoop قاعدة أو سكربتًا بهذا المعرّف لم ينشئه استيراد. الاستيراد لا يستبدل ما كتبه إنسان. `400` لملف ليس نسخة احتياطية من Home Assistant، أو نسخة محمية بكلمة مرور.
 
 ### `POST /api/import/home-assistant/{token}`
 
-Confirms the plan the token names, once, for the user who uploaded it, within 30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`. Makes every `ready` item that is not skipped: scripts and scenes first, then rules, and one reload. Each item answers for itself, so one that fails does not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for a token that was used, expired, or is another user's.
+يؤكد الخطة التي يسمّيها الرمز، مرة واحدة، للمستخدم الذي رفعها، خلال 30 دقيقة. قد يسمّي الجسم عناصر تُترك: `{"skip":["automation:night_motion"]}`. ينشئ كل عنصر `ready` لم يُتخطَّ: السكربتات والمشاهد أولًا، ثم القواعد، وإعادة تحميل واحدة. يجيب كل عنصر عن نفسه، فالذي يفشل لا يوقف الباقي. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` لرمز استُخدم أو انتهت صلاحيته أو هو لمستخدم آخر.
 
 ## السكربتات
 
-Named sequences of actions, run on demand: from here, from a rule's `call_script` step, from MCP's `run_script`, or through the script's entity (`script.turn_on`). The sequence is the automation language. Every write a step makes goes through Safe writes as `script:<id>`, with the source of whoever started it. Everything is in [Scripts](/ar/iot/scripts/).
+تسلسلات إجراءات مسمّاة، تُشغَّل عند الطلب: من هنا، أو من خطوة `call_script` في قاعدة، أو من `run_script` في MCP، أو عبر كيان السكربت (`script.turn_on`). التسلسل هو لغة الأتمتة. وكل كتابة تجريها خطوة تمر عبر Safe writes بوصفها `script:<id>`، مع مصدر من بدأها. كل شيء في [السكربتات](/ar/iot/scripts/).
 
 ### `GET /api/scripts`
 
@@ -1888,7 +1888,7 @@ Named sequences of actions, run on demand: from here, from a rule's `call_script
 
 ### `POST /api/recipes/{id}/validate`
 
-Would it apply right now? Operators hold `recipes.apply`. The body is an apply's, and nothing is written, recorded or logged. Every check an application makes before it writes is made: the parameters, the recipe's own permission, the precondition, the data expressions, whether another application is writing to one of its entities, and every target put to the Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and every target's own: `would_write`, `refused` with the reason, or `not_sent`.
+هل كان سيُطبَّق الآن؟ المشغّلون يملكون `recipes.apply`. الجسم هو جسم تطبيق، ولا يُكتب شيء ولا يُسجَّل ولا يُدوَّن. يُجرى كل فحص يجريه التطبيق قبل أن يكتب: المعاملات، وصلاحية الوصفة نفسها، والشرط المسبق، وتعابير البيانات، وهل تكتب عملية تطبيق أخرى في أحد كياناتها، وكل هدف يُعرض على فحوص Safe writes. `200` مع الحكم، `would_apply` أو `refused`، وحكم كل هدف: `would_write`، أو `refused` مع السبب، أو `not_sent`.
 
 ```json
 {"dry_run":true,"application":{"recipe_id":"grade_a","version":3,"params":{"speed":250},"status":"refused","targets":[{"index":1,"entity_id":"number.line_02_zone1_sp","service":"set_value","data":{"value":210},"status":"would_write"},{"index":2,"entity_id":"number.line_02_speed","service":"set_value","data":{"value":250},"status":"refused","error":"line-02/Speed: this tag is not marked writable"}],"started_at":"2026-09-28T11:04:00Z","error":"target 2 (set_value number.line_02_speed): line-02/Speed: this tag is not marked writable"}}
@@ -1931,7 +1931,7 @@ Would it apply right now? Operators hold `recipes.apply`. The body is an apply's
 
 ## Blueprints
 
-An automation written once with typed blanks in it, filled in to make an ordinary rule. The rule keeps the version it was made from; editing the blueprint changes no rule, and moving one to a newer version is [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every write the rule makes goes through Safe writes as `automation:<id>`. Everything is in [Rule blueprints](/ar/iot/blueprints/).
+أتمتة تُكتب مرة واحدة بفراغات محدّدة النوع تُملأ لإنشاء قاعدة عادية. تحتفظ القاعدة بالنسخة التي أُنشئت منها؛ وتحرير blueprint لا يغيّر أي قاعدة، ونقل قاعدة إلى نسخة أحدث هو [ترقية](#post-apiautomationsidblueprint-upgrade) يطلبها أحد. وكل كتابة تجريها القاعدة تمر عبر Safe writes بوصفها `automation:<id>`. كل شيء في [Blueprints للقواعد](/ar/iot/blueprints/).
 
 ### `GET /api/blueprints`
 
@@ -2006,7 +2006,7 @@ An automation written once with typed blanks in it, filled in to make an ordinar
 
 ### `POST /api/home/dashboards`
 
-Builds the Glass screens a home starts with, from its entities and the rooms they are in: `home` (the status strip, a button for each `scene_` script, the open alarms) and one screen for each area (`home_kitchen`), with a card each for its lights, switches, doors and locks, climate, sensors and controls, and `home_other` for entities in no area. `?dry_run=true` answers what it would do and does nothing. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. A screen the pack built before is rebuilt, keeping its roles, home roles, screens and position; one made by hand under the same id is skipped, and the answer says why. See [the home pack](/ar/iot/home-pack/).
+يبني شاشات Glass التي يبدأ بها المنزل، من كياناته والغرف التي هي فيها: `home` (شريط الحالة، وزر لكل سكربت `scene_`، والإنذارات المفتوحة) وشاشة لكل منطقة (`home_kitchen`)، مع بطاقة لكل من الإضاءة والمفاتيح والأبواب والأقفال والتكييف والحسّاسات وعناصر التحكم، و`home_other` للكيانات التي ليست في أي منطقة. `?dry_run=true` يجيب بما كان سيفعله ولا يفعل شيئًا. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. الشاشة التي بنتها الحزمة من قبل تُبنى من جديد مع الاحتفاظ بأدوارها وأدوار المنزل وشاشاتها وموضعها؛ والتي صُنعت يدويًا بالمعرّف نفسه تُتخطّى، ويقول الجواب لماذا. انظر [حزمة المنزل](/ar/iot/home-pack/).
 
 ### `PUT /api/dashboards/{id}`
 
@@ -2050,21 +2050,21 @@ Builds the Glass screens a home starts with, from its entities and the rooms the
 
 ### `POST /api/dashboards/import/perspective`
 
-Reads an Ignition Perspective project and makes a Glass panel of every view, keeping each view's layout, components, bindings, handlers, popups and role checks ([Perspective import](/ar/iot/perspective-import/)). The body is the file itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB. Admin-only. The options are query parameters:
+يقرأ مشروع Ignition Perspective ويصنع لوحة Glass من كل عرض، محتفظًا بتخطيط كل عرض ومكوناته وارتباطاته ومعالجاته ونوافذه المنبثقة وفحوص أدواره ([استيراد Perspective](/ar/iot/perspective-import/)). الجسم هو الملف نفسه: نسخة احتياطية لـ gateway (`.gwbk`) أو تصدير مشروع (`.zip`)، حتى 64 MB. للمسؤول فقط. الخيارات معاملات استعلام:
 
-| Option | <span class="sr-only">Details</span> |
+| الخيار | <span class="sr-only">التفاصيل</span> |
 |---|---|
-| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
-| `project` | Which project of a backup that has several. |
-| `prefix` | Put this on every screen id. |
-| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
-| `dryRun` | Answer the report and save nothing. Always `200`. |
+| `provider` | أي جهاز هو كل موفّر وسوم، `name:device`، مثل `provider=edge:plc-1`؛ كرّره للمزيد. الموفّر الذي يسمّيه المشروع دون جهاز هو مشكلة `device`. |
+| `project` | أي مشروع من نسخة فيها عدة مشاريع. |
+| `prefix` | يوضع أمام معرّف كل شاشة. |
+| `replace` | يحفظ فوق شاشة Glass لها المعرّف. بدونه يعطي المعرّف المأخوذ `409`. |
+| `dryRun` | يجيب بالتقرير ولا يحفظ شيئًا. دائمًا `200`. |
 
-Every tag the screens read or write has to be here, as a tag on a device or a helper of the same name; the report lists what is not. A tag a handler writes that is not marked writable is marked writable by the import, because a screen that writes it could only be refused otherwise (it needs `tags.write` as well as `dashboards.write`), and `armed` lists each one. The report has `import` (what came across by type, and everything that did not with the view, the element and the reason, never dropped quietly), `tags` (read, write and how many times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves nothing. Success is `201`, and it is logged as a `config` event.
+كل وسم تقرؤه الشاشات أو تكتبه يجب أن يكون هنا، وسمًا على جهاز أو مساعدًا بالاسم نفسه؛ ويسرد التقرير ما ليس هنا. الوسم الذي يكتبه معالج وليس موسومًا بأنه قابل للكتابة يوسمه الاستيراد قابلًا للكتابة، لأن الشاشة التي تكتبه لا يمكن إلا أن تُرفض لولا ذلك (تحتاج `tags.write` إضافةً إلى `dashboards.write`)، و`armed` يسرد كل واحد منها. في التقرير `import` (ما انتقل بحسب النوع، وكل ما لم ينتقل مع العرض والعنصر والسبب، فلا يُسقَط شيء بصمت)، و`tags` (القراءة والكتابة وعدد مرات فتح faceplate بمعاملاته الخاصة)، و`screens` التي صنعها، و`problems` المعتادة. الاستيراد الذي فيه أي مشكلة لا يحفظ شيئًا. النجاح هو `201`، ويُسجَّل حدث `config`.
 
 ### `GET /api/panels`
 
-The Glass panels the caller may open: one entry for each panel card on a screen the caller is offered, with where it is and what opens it. A popup and an embedded view name a panel by its `path`, and a button that navigates names it by its `route`; `hidden` says a person does not open it from the tab bar (a faceplate, a popup, the header).
+لوحات Glass التي يستطيع المتّصل فتحها: مدخل لكل بطاقة لوحة في شاشة معروضة على المتّصل، مع مكانها وما يفتحها. النافذة المنبثقة والعرض المضمَّن يسمّيان اللوحة بـ `path`، والزر الذي ينتقل يسمّيها بـ `route`؛ و`hidden` يقول إن الشخص لا يفتحها من شريط التبويبات (faceplate أو نافذة منبثقة أو الترويسة).
 
 ```json
 [{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
@@ -2072,11 +2072,11 @@ The Glass panels the caller may open: one entry for each panel card on a screen 
 
 ### `GET /api/panels/compile`
 
-One panel with its expressions and handlers as the trees the server parsed, for the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer is `{"dashboard","card","panel"}`; each element has `bind` (a property and its expression tree), `on` (an event and its statement list) and `transform`. A float written in a handler is `{"float":1}` and a bare number is a whole number, because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches. A panel the caller is not offered answers `404`, as one that is not there.
+لوحة واحدة بتعابيرها ومعالجاتها على هيئة الأشجار التي حلّلها الخادم، ليشغّلها المتصفح. سمِّها بـ `path`، أو بـ `dashboard` و`card`. الجواب `{"dashboard","card","panel"}`؛ ولكل عنصر `bind` (خاصية وشجرة تعبيرها) و`on` (حدث وقائمة عباراته) و`transform`. القيمة العشرية المكتوبة في معالج هي `{"float":1}` والرقم المجرد عدد صحيح، لأن JSON لا يفرّق بين 1 و1.0. يحمل `ETag`؛ و`304` عندما يطابق. اللوحة غير المعروضة على المتّصل تجيب `404`، كأنها غير موجودة.
 
 ### `GET /api/tags/kinds`
 
-The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. A handler keeps a whole number whole and a real one real, and a reading on the wire is only a number. No address is returned.
+نوع كل وسم بحرف واحد، `{"press-01/Zone1_Temp":"f"}`: `b` منطقي، و`i` صحيح، و`f` عشري، و`s` نصي. يُبقي المعالج العدد الصحيح صحيحًا والحقيقي حقيقيًا، والقراءة على الخط مجرد رقم. لا يُرجع أي عنوان.
 
 ## Webhooks
 
@@ -2193,7 +2193,7 @@ The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i
 
 ## النسخ الاحتياطية
 
-Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Admin-only: a listing shows every table's row count, users and sessions included, and a restore replaces them. Restoring on a running gateway is a route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or with nothing running, it is also a flag on the binary. See [Backups and restore](/ar/iot/backup/#استعادة-نسخة-احتياطية).
+لقطات منطقية لقاعدة البيانات، لبيانات الجداول فقط. يحتاج إلى `HOTLOOP_BACKUP_ENABLED`. للمسؤول فقط: القائمة تعرض عدد صفوف كل جدول، بما فيها المستخدمون والجلسات، والاستعادة تستبدلها. الاستعادة على gateway يعمل هي مسار (`backup.restore`) وأداة MCP (`restore_backup`)؛ وعلى جهاز جديد، أو دون شيء يعمل، هي أيضًا خيار في الملف التنفيذي. انظر [النسخ الاحتياطي والاستعادة](/ar/iot/backup/#استعادة-نسخة-احتياطية).
 
 ### `GET /api/backup`
 
@@ -2209,7 +2209,7 @@ Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Adm
 
 ### `POST /api/backup/{name}/restore`
 
-Replaces the database's data with the named backup from the volume, in one transaction: a backup the schema cannot hold, or a failure partway through, leaves the database as it was. The body is optional, `{"keepUnreadableCredentials": true}` restores a backup whose device credentials are sealed with a key this HotLoop does not have, and each such device asks for its credentials again. Afterwards the stored credentials are sealed with this HotLoop's key and the runtime reloads onto the restored plant. Needs `backup.restore` (admin). Answers `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an unknown name is a 404, and a restore the database refused is a 400 that says so.
+يستبدل بيانات قاعدة البيانات ببيانات النسخة المسماة من وحدة التخزين، في معاملة واحدة: النسخة التي لا يستوعبها المخطط، أو فشل في منتصف العملية، يترك قاعدة البيانات كما كانت. الجسم اختياري؛ و`{"keepUnreadableCredentials": true}` يستعيد نسخة بيانات اعتماد أجهزتها مختومة بمفتاح ليس لدى HotLoop هذا، وكل جهاز كهذا يطلب بيانات اعتماده من جديد. بعد ذلك تُختم بيانات الاعتماد المحفوظة بمفتاح HotLoop هذا ويُعاد تحميل وقت التشغيل على المصنع المستعاد. يحتاج إلى `backup.restore` (المسؤول). يجيب `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`؛ والاسم المجهول 404، والاستعادة التي رفضتها قاعدة البيانات 400 يقول ذلك.
 
 ## تقارير مجدولة
 
@@ -2333,12 +2333,12 @@ extruder-1,Temperature,C,2026-09-27T19:29:54+00:00,2026-09-27T20:29:54+00:00,19.
 | `ui.lockoutAttempts` | عدد صحيح، من 0 إلى 100: كلمات مرور أو أرقام PIN خاطئة متتالية تقفل حساباً. الافتراضي 10، و0 يعني بلا قفل |
 | `ui.panelDelaySeconds` | عدد صحيح من الثواني، من 0 إلى 30: أقصى ما تنتظره لوحة الكشك قبل فحص رقم PIN التالي المُدخل بلا اسم مستخدم، بعد أرقام خاطئة. الافتراضي 3، و0 يعني بلا انتظار |
 | `ui.lockoutSeconds` | عدد صحيح من الثواني، من 10 إلى 86400: كم يبقى الحساب المقفل مقفلاً. الافتراضي 300 |
-| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/ar/edge/opc-ua-server/). Edge and Gateway |
-| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/ar/edge/edge-publish/). Edge and Gateway |
-| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/ar/iot/broker/) |
-| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/ar/iot/backup/) |
+| `ui.opcuaServerEnabled` | bool: خادم OPC UA، في مجموعة الخدمات المدمجة. يسري فورًا؛ انظر [خادم OPC UA](/ar/edge/opc-ua-server/). Edge وGateway |
+| `ui.edgePublishEnabled` | bool: التخزين ثم الإرسال، مفتاح الوجهة المحفوظة لناشر Edge نفسها. يسري فورًا؛ انظر [نشر Sparkplug والتخزين ثم الإرسال](/ar/edge/edge-publish/). Edge وGateway |
+| `ui.brokerEnabled` | bool: وسيط MQTT المدمج. يسري فورًا؛ انظر [وسيط MQTT المدمج](/ar/iot/broker/) |
+| `ui.backupEnabled` | bool: النسخ الاحتياطية لقاعدة البيانات والجدول والمسارات. يسري فورًا؛ انظر [النسخ الاحتياطي والاستعادة](/ar/iot/backup/) |
 
-The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
+تحمل مداخل الخدمات المدمجة الأربعة أيضًا `state` (`running` أو `off` أو `idle`، أو `restart` عندما ينتظر التغيير التشغيل التالي) و`running` و`applies` (`live` أو `restart`) و`reason` للخدمة الخاملة (`port-taken` أو `no-auth` أو `no-destination` أو `failed`). الخدمة التي يُطلب منها أن تبدأ ولا تستطيع (منفذ اخترته مشغول) تجيب 400 مع السبب، ولا يُحفظ شيء. يُحفظ الاختيار في قاعدة البيانات، ويتقدم على المتغير `HOTLOOP_*_ENABLED`، ويبقى عبر إعادة التشغيل والترقية.
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -2505,7 +2505,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-With no token configured, HotLoop makes one at its first start and keeps it in its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any other: it reads and writes, its writes go through the same Safe writes as everybody's, and they are audited as `mcp:<client name>`. The tools and resources are in [Agent access](/ar/iot/mcp/).
+إن لم يُضبط رمز، ينشئ HotLoop واحدًا عند أول تشغيل ويحفظه في قاعدة بياناته (`hotloop mcp-token` يطبعه)، فلا تكون نقطة الاتصال مفتوحة أبدًا. الوكيل متّصل كأي متّصل آخر: يقرأ ويكتب، وتمر كتاباته عبر Safe writes نفسها التي يمر بها الجميع، وتُدقَّق بوصفها `mcp:<client name>`. الأدوات والموارد في [وصول الوكلاء](/ar/iot/mcp/).
 
 ```
 POST /mcp

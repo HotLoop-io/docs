@@ -3,8 +3,8 @@ title: "Πρόσβαση για πράκτορες"
 description: "Αφήστε έναν πράκτορα να διαβάζει όλο το εργοστάσιο και να αγγίζει μόνο όσα έχετε οπλίσει, μέσω της πύλης εγγραφής, με λόγο σε κάθε εγγραφή."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/el/releases/) say what moved.
+:::note[Όσα έρχονται]
+Αυτή η σελίδα καλύπτει και μερικά πράγματα νεότερα από το HotLoop core 4.25.7, την τελευταία έκδοση. Μέρος τους μπορεί να μην υπάρχει σε αυτό που έχετε εγκαταστήσει. Οι [σημειώσεις έκδοσης](/el/releases/) λένε τι άλλαξε.
 :::
 
 Το gateway μιλά MCP προς τις δύο κατευθύνσεις: οι πράκτορες μπορούν να διαβάσουν και να οδηγήσουν το εργοστάσιο, και ένας κανόνας αυτοματοποίησης μπορεί να καλέσει ένα εργαλείο αλλού.
@@ -73,7 +73,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 ## Εργαλεία
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#αλλαγή-διαμόρφωσης)), thirty-six reads and dry runs that go with them ([below](#αναγνώσεις-και-δοκιμαστικές-εκτελέσεις)) and forty-three for administration ([below](#διαχείριση)).
+Εκατόν εβδομήντα οκτώ από αυτά: είκοσι επτά που διαβάζουν το εργοστάσιο και του δίνουν εντολές, εβδομήντα δύο που αλλάζουν τη ρύθμισή του ([παρακάτω](#αλλαγή-διαμόρφωσης)), τριάντα έξι αναγνώσεις και δοκιμαστικές εκτελέσεις που τα συνοδεύουν ([παρακάτω](#αναγνώσεις-και-δοκιμαστικές-εκτελέσεις)) και σαράντα τρία για τη διαχείριση ([παρακάτω](#διαχείριση)).
 
 | Εργαλείο | Τι κάνει |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **εφαρμόζει μια συνταγή**: ελέγχεται ολόκληρη, γράφεται με σειρά, διαβάζεται πίσω |
 | `list_blueprints` | τα blueprints που συμπληρώνουν οι άνθρωποι για να φτιάξουν κανόνες, οι είσοδοι και οι εκδόσεις τους |
 | `preview_blueprint` | ο κανόνας που θα έφτιαχνε ένα blueprint με δεδομένες εισόδους, και τι θα έκανε τώρα· δεν φτιάχνει τίποτα |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | πού είναι μια συσκευή στο δίκτυο του εργοστασίου: η θύρα switch της, αν η θύρα έχει σύνδεση, πότε την είδε τελευταία η κονσόλα UniFi και, για μια παρακολουθούμενη, πού ανήκει και αν μετακινήθηκε |
 | `get_network_topology` | το δίκτυο του εργοστασίου όπως το σχεδιάζει η κονσόλα UniFi: τι είναι συνδεδεμένο σε τι, η κατάσταση κάθε συσκευής, και οι συσκευές HotLoop που χάνουν το δίκτυό τους αν πέσει |
 | `get_network_events` | τα νεότερα γεγονότα που έχει αναφέρει μια κονσόλα UniFi, και αν το websocket γεγονότων είναι ζωντανό |
 
@@ -121,7 +121,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#εγγραφή).
+Περνά από το `entity.Services`, τον ίδιο εκτελεστή που χρησιμοποιεί το `POST /api/services/...`, που μετατρέπει την κλήση σε εγγραφές μέσω του Safe writes. Δείτε [Εγγραφή](#εγγραφή).
 
 ### Το δίκτυο
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### Το ημερολόγιο
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/el/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+Το `get_logbook` είναι η χρονολογική γραμμή που εξυπηρετεί το `GET /api/logbook` (δείτε [Ημερολόγιο](/el/iot/logbook/)): αλλαγές κατάστασης, εγγραφές, μεταβάσεις συναγερμών, εκτελέσεις αυτοματισμών και αλλαγές ρύθμισης, τα νεότερα πρώτα. Περιορίζεται με `entity`, με `equipment` (id, όνομα ή διαδρομή, και ό,τι είναι από κάτω· ένα όνομα που ταιριάζει σε δύο κόμβους είναι σφάλμα που τους απαριθμεί και τους δύο), με `actor` (μέρος του: το `mcp:` βρίσκει ό,τι έκανε οποιοσδήποτε πράκτορας), με `kinds` και με `minutes` πίσω (προεπιλογή μία μέρα). Μια σελίδα με περισσότερα μετά τελειώνει λέγοντας τι να περαστεί ως `before` για την επόμενη. Για το "τι έγινε πριν στραβώσει αυτό" είναι το καλύτερο `recent_events`: οι δικές του αλλαγές κατάστασης του εξοπλισμού είναι μέσα, και οι γραμμές του Safe writes δεν είναι δύο φορές.
 
 ### Σενάρια
 
@@ -152,11 +152,11 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 Ένα blueprint είναι ένας κανόνας που γράφτηκε μία φορά με τυποποιημένα κενά: ποιος κινητήρας, πόση ώρα, ποιο όριο. Βλ. [Blueprints](/el/iot/blueprints/). Το `list_blueprints` λέει τι δέχεται το καθένα. Το `preview_blueprint` δέχεται `blueprintId`, `automationId` και `inputs`, και απαντά με τον κανόνα που θα έφτιαχνε και τι θα έκανε αυτός ο κανόνας αν ενεργοποιούνταν τώρα, με κάθε εγγραφή να υπόκειται στους ελέγχους της πύλης. Οι είσοδοι ελέγχονται ακριβώς όπως τις ελέγχει η οθόνη: εκτός εύρους απορρίπτεται, δεν προσαρμόζεται.
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#αλλαγή-διαμόρφωσης).
+Το `instantiate_blueprint` φτιάχνει τον κανόνα, από τη διαδρομή που χρησιμοποιεί η οθόνη Blueprints: οι ίδιοι έλεγχοι, και ο κανόνας μπαίνει στο ημερολόγιο με τον πράκτορα ως αυτόν που τον έφτιαξε. Ένας κανόνας είναι μόνιμη εντολή να δίνεται εντολή στον εξοπλισμό κάθε φορά που ενεργοποιείται η σκανδάλη του, οπότε ο πράκτορας κοιτά πρώτα: το `preview_blueprint` δεν αποθηκεύει τίποτα και δεν γράφει τίποτα, και απαντιέται είτε οι εγγραφές είναι ενεργές είτε όχι. Κάθε εγγραφή που κάνει στη συνέχεια ο κανόνας που φτιάχτηκε συναντά το Safe writes, όπως για κανόνα που έφτιαξε άνθρωπος. Δείτε [Αλλαγή της ρύθμισης](#αλλαγή-διαμόρφωσης).
 
 ## Αλλαγή διαμόρφωσης
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+Ό,τι μπορεί να διαβάσει ένας πράκτορας, μπορεί και να το αλλάξει. Τα εργαλεία παραπάνω που διαβάζουν το εργοστάσιο έχουν αντίστοιχα που το αλλάζουν, εβδομήντα, και κανένα δεν είναι δεύτερη υλοποίηση: το καθένα είναι μία διαδρομή του REST API, και μια κλήση τρέχει μέσα από τον δικό της χειριστή της διαδρομής. Η επικύρωση, ο έλεγχος δικαιωμάτων, η επαναφόρτωση του runtime και η γραμμή ελέγχου είναι της διαδρομής, με τον πράκτορα ως φορέα (`mcp:<client>`, ή `mcp:<email>` με σύνδεση Vord), οπότε μια συσκευή χωρίς driver, ένας κανόνας που δεν μεταγλωττίζεται, μια είσοδος blueprint εκτός εύρους ή ένα tag για το οποίο δεν έχει γίνει δεκτή η ανακαλυφθείσα συσκευή απορρίπτονται με τα λόγια που δείχνει η οθόνη, και δεν άλλαξε τίποτα.
 
 Καθένα δέχεται τις τιμές διαδρομής της διαδρομής με όνομα (`id`, `device`, `name`...), `body`, το ίδιο JSON που δέχεται το API ([Το HTTP API](/el/iot/api/) έχει κάθε body), και **υποχρεωτικό** `reason`. Ο λόγος καταγράφεται ως γραμμή `config` στο αρχείο καταγραφής συστήματος δίπλα σε αυτή της ίδιας της διαδρομής, με αναφορά σε ό,τι άλλαξε.
 
@@ -302,7 +302,7 @@ save_tag done.
 
 Το `screen_export` απαντά μια οθόνη Glass ως αρχείο οθόνης HotLoop ([Αρχεία οθόνης](/el/iot/screen-file/)), και το `screen_import` δέχεται ένα, σε αυτή την εγκατάσταση ή σε άλλη. Ρωτά πρώτα: το `dryRun` είναι true εκτός αν πείτε false, και μια δοκιμαστική εκτέλεση δεν αποθηκεύει τίποτα και απαντά με την αναφορά με κάθε πρόβλημα απαριθμημένο και τις αναφορές για `remap`. Μια πραγματική εισαγωγή χρειάζεται `dryRun` false, λόγο και τον διακόπτη εγγραφής MCP, και ένα id που υπάρχει απορρίπτεται εκτός αν το `replace` είναι true. Η οθόνη είναι δεδομένα του πελάτη, οπότε το αρχείο είναι ο τρόπος που μετακινείται μεταξύ εγκαταστάσεων, ποτέ κώδικας.
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/el/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+Το `perspective_import` παίρνει ένα έργο Ignition Perspective (αντίγραφο ασφαλείας gateway ή εξαγωγή έργου, ως `archiveBase64`) και το κάνει πάνελ Glass, με το `providers` να ονομάζει ποια συσκευή είναι κάθε πάροχος tags ([Εισαγωγή Perspective](/el/iot/perspective-import/)). Ρωτά πρώτα με τον ίδιο τρόπο: το `dryRun` είναι true εκτός αν πείτε false, και η αναφορά απαριθμεί κάθε προβολή, στοιχείο και χειριστή που δεν πέρασε, και κάθε tag που λείπει. Μια πραγματική εισαγωγή χρειάζεται `dryRun` false, έναν λόγο και τον διακόπτη εγγραφής του MCP.
 
 ### Αναγνώσεις και δοκιμαστικές εκτελέσεις
 
@@ -349,7 +349,7 @@ save_tag done.
 
 ### Διαχείριση
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+Οι λογαριασμοί χρηστών, οι ρυθμίσεις, τα αντίγραφα ασφαλείας, η πολιτική κλιμάκωσης, οι προορισμοί του historian, οι συνδέσεις του broker, ο στόλος των edge relays και οι προγραμματισμένες αναφορές ανήκουν στον διαχειριστή, και είναι κι αυτά εργαλεία: σαράντα τρία, με το ίδιο μοτίβο όπως τα υπόλοιπα. Το καθένα είναι μία διαδρομή που τρέχει από τον δικό της χειριστή με το δικαίωμα που ζητά αυτή η διαδρομή (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), έναν λόγο για κάθε αλλαγή και τον πράκτορα στη γραμμή ελέγχου. Μια διαδρομή που αρνείται, αρνείται έναν πράκτορα με τα ίδια λόγια. Οι αναγνώσεις (τα εργαλεία `list_` και `get_`) δεν χρειάζονται λόγο ούτε διακόπτη εγγραφής, και χρειάζονται ακόμη τον ρόλο εγγραφής του καλούντος όταν έχει οριστεί, επειδή το δικαίωμα που φέρουν είναι του διαχειριστή. Τα εργαλεία στόλου και αναφορών υπάρχουν μόνο σε προϊόν που έχει τη λειτουργία.
 
 Δύο πράγματα ανήκουν στις ίδιες τις διαδρομές και αξίζει να τα γνωρίζετε πριν βασιστείτε σε ένα εργαλείο:
 
@@ -514,5 +514,5 @@ HOTLOOP_MCP_SERVER_2_TOKEN=…
 Οι ίδιες οι οδηγίες του διακομιστή το καλύπτουν, αλλά για όποιον γράφει ένα prompt γύρω από αυτό:
 
 - Οι καταστάσεις συναγερμών ακολουθούν το ISA-18.2. Το `rtn-unack` σημαίνει συναγερμό που επανήλθε από μόνος του πριν τον δει κανείς, αξίζει ακόμη να αναφερθεί, και είναι η κατάσταση που αποδεικνύει ότι η επιβεβαίωση και η επαναφορά στο φυσιολογικό είναι ανεξάρτητες.
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- `query_history` με κάδους, όχι ακατέργαστο, για οτιδήποτε μεγαλύτερο από λίγα λεπτά. Μια μέρα δεδομένων ανά δευτερόλεπτο είναι 86.400 σημεία ανά tag. Οι κάδοι ακολουθούν την Ποιότητα ανάγνωσης: οι κακές και αβέβαιες αναγνώσεις μετριούνται στο `badReadings`, δεν μπαίνουν ποτέ στον μέσο όρο, και ένας κάδος χωρίς τίποτα καλό έχει μηδενικό μέσο όρο.
 - Το `recent_events` είναι ο τρόπος να ανασυνθέσετε ένα περιστατικό: συνδέσεις συσκευών, εγγραφές, μεταβάσεις συναγερμών, εκτελέσεις αυτοματοποιήσεων και αλλαγές διαμόρφωσης, με σειρά, καθεμία με τον ενεργούντα που την προκάλεσε.

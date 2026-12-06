@@ -5,7 +5,7 @@ description: "المبدّلات والمنافذ وPoE والتحويل الا�
 
 شبكة المصنع جزء من المعدات. حين يصمت PLC يكون السؤال الأول: «هل المشكلة في PLC أم في منفذ المبدّل المتصل به؟»، وحتى الآن كانت الإجابة في تطبيق UniFi على هاتف أحدهم. لذلك يقرأ HotLoop وحدة تحكم UniFi نفسها: كل مبدّل وكل منفذ واستهلاك PoE ووصلات WAN وحالة الموقع، كوسوم عادية. وبهذا تعمل الإنذارات والاتجاهات والكيانات والأتمتة وOPC UA وMCP عليها دون أن تعرف بوجود UniFi.
 
-This is the driver, the OT watch on top of it, the screens, the events stream and the first commands (U1 to U5 on the [roadmap](/ar/roadmap/)). **It reads the network, and it changes it only when a person has armed a tag for it.** Every tag is made read-only. The few points that are commands (below, "Commands") go through Safe writes like any tag: nothing sends one until somebody marks that tag writable, and a console account that is View Only is refused by the console itself. For everything except the commands the account it uses can be View Only.
+هذا هو برنامج التشغيل، ومراقبة OT فوقه، والشاشات، وتدفق الأحداث، وأولى الأوامر (U1 إلى U5 في [خارطة الطريق](/ar/roadmap/)). **يقرأ الشبكة، ولا يغيّرها إلا عندما يسلّح شخص وسمًا لذلك.** كل وسم يُنشأ للقراءة فقط. والنقاط القليلة التي هي أوامر (أدناه، "الأوامر") تمر عبر Safe writes مثل أي وسم: لا شيء يرسل أمرًا حتى يعلّم أحد ذلك الوسم بأنه قابل للكتابة، وحساب وحدة التحكم من نوع View Only ترفضه وحدة التحكم نفسها. وفي كل شيء عدا الأوامر يمكن أن يكون الحساب الذي يستخدمه View Only.
 
 ## إضافة وحدة تحكم
 
@@ -59,12 +59,12 @@ This is the driver, the OT watch on top of it, the screens, the events stream an
 | `d.<mac>.fw` | نص | إصدار البرنامج الثابت |
 | `d.<mac>.wan<N>.up` | bool, connectivity | الـ WAN رقم N **حيّ** بحسب فحوص الحالة الخاصة بالبوابة نفسها (`last_wan_interfaces` ثم `last_wan_status`). ليس `up` الخاص بكتلة WAN الذي يعني أنه مُهيّأ. وحدة التحكم التي لا تعطي أيًا منهما تقرأ بحالة سيئة، ولا تكون up أبدًا |
 | `d.<mac>.wan<N>.latency_ms` | float, ms | زمن استجابته، جيد فقط ما دام الـ WAN حيًّا |
-| `d.<mac>.wan<N>.rx_bps`, `.tx_bps` | float, bit/s | What the WAN is carrying now, download and upload, from the gateway's own `rx_bytes-r` and `tx_bytes-r` on the WAN block. Good only while the WAN is alive. The Overview draws a trace for each |
+| `d.<mac>.wan<N>.rx_bps` و`.tx_bps` | float, bit/s | ما تحمله WAN الآن، تنزيلًا ورفعًا، من `rx_bytes-r` و`tx_bytes-r` الخاصَّين بالبوابة نفسها في كتلة WAN. صالح فقط ما دامت WAN حية. ترسم النظرة العامة أثرًا لكل منهما |
 | `d.<mac>.wan<N>.availability_pct` | float, % | التوفر بحسب مراقبات البوابة نفسها خلال نافذتها (يوم)، حين تبلغ عنه |
 | `d.<mac>.wan.active` | نص | أي WAN يحمل الحركة: الـ WAN الخاص بالوصلة الصاعدة إن كان حيًّا، وإلا فأول WAN حيّ، و`none` إن لم يوجد |
 | `d.<mac>.wan.failover` | bool, problem | الحركة تمر عبر غير الـ WAN الأول: المصنع يعمل على الاحتياطي |
 | `p.<mac>.<nn>.up` | bool, connectivity | وصلة المنفذ |
-| `p.<mac>.<nn>.enabled` | bool | The port is turned on. Writable: `false` turns the port off (see Commands) |
+| `p.<mac>.<nn>.enabled` | bool | المنفذ مفعَّل. قابل للكتابة: `false` يعطّل المنفذ (انظر الأوامر) |
 | `p.<mac>.<nn>.speed_mbps` | int, Mbit/s | سرعة الوصلة؛ 0، سليم، على منفذ بلا وصلة |
 | `p.<mac>.<nn>.rx_bps`, `.tx_bps` | float, bit/s | الحركة |
 | `p.<mac>.<nn>.errors` | int | أخطاء الاستقبال زائد الإرسال |
@@ -87,7 +87,7 @@ This is the driver, the OT watch on top of it, the screens, the events stream an
 
 ## الأوامر
 
-Eight kinds of point are commands. Each is created read-only like every other tag, and does nothing until someone marks it writable. The account HotLoop logs in with has to be a local Administrator for these; as View Only the console answers HTTP 403 and HotLoop says so, and nothing changes.
+ثمانية أنواع من النقاط هي أوامر. يُنشأ كل منها للقراءة فقط مثل أي وسم آخر، ولا يفعل شيئًا حتى يعلّمه أحد بأنه قابل للكتابة. الحساب الذي يسجّل به HotLoop الدخول يجب أن يكون Administrator محليًا لهذه؛ ومع View Only تجيب وحدة التحكم HTTP 403 ويقول HotLoop ذلك، ولا يتغيّر شيء.
 
 | الوسم | الكتابة | ما تفعله وحدة التحكم |
 |---|---|---|
@@ -95,14 +95,14 @@ Eight kinds of point are commands. Each is created read-only like every other ta
 | `d.<mac>.restart` | `true` | تعيد تشغيل الجهاز في المرة التالية التي يبلّغ فيها. `false` لا تفعل شيئًا. تقرأ 0. |
 | `p.<mac>.<nn>.power_cycle` | `true` | تقطع PoE عن المنفذ ثم تعيده. `false` لا تفعل شيئًا. تقرأ 0. |
 | `p.<mac>.<nn>.poe_mode` | `auto` أو `off` أو `pasv24` أو `passthrough` | يضبط وضع PoE للمنفذ. تُقرأ إعدادات المنفذ الأخرى في المبدّل أولًا وتُرسل مرة أخرى مع التغيير، فلا يضيع أي منها. ويُرفض `off` على منفذ يحمل الشبكة، كما تُرفض دورة التغذية. |
-| `p.<mac>.<nn>.enabled` | `false` or `true` | Turns the port off, or back on. A port that carries the network (an uplink, or one another piece of equipment hangs off) is never turned off, as for a power cycle. Turning it back on removes what the console added, so a port that had no settings goes back to having none, and a name or any other setting somebody gave the port stays. |
-| `n.<network>.unknown_port_enabled` | `false` or `true` | `false` turns off the switch port of the newest unknown wired device on an OT network, so a stranger plugged into the SCADA switch is off it, not just named. It is refused when the stranger is not alone on the port, when it is on a port that carries the network, and when the device is not wired. `true` turns back on every port turned off this way. Reads 1 while none is off. |
+| `p.<mac>.<nn>.enabled` | `false` أو `true` | يعطّل المنفذ، أو يعيد تفعيله. المنفذ الذي يحمل الشبكة (وصلة صاعدة، أو منفذ يتدلّى منه جهاز آخر) لا يُعطَّل أبدًا، كما في دورة الطاقة. وإعادة التفعيل تزيل ما أضافته وحدة التحكم، فالمنفذ الذي لم تكن له إعدادات يعود بلا إعدادات، والاسم أو أي إعداد آخر أعطاه أحد للمنفذ يبقى. |
+| `n.<network>.unknown_port_enabled` | `false` أو `true` | `false` يعطّل منفذ المبدّل لأحدث جهاز سلكي مجهول في شبكة OT، فيصبح الغريب الموصول بمبدّل SCADA خارجه، لا مجرد مسمّى. يُرفض عندما لا يكون الغريب وحده على المنفذ، وعندما يكون على منفذ يحمل الشبكة، وعندما لا يكون الجهاز سلكيًا. و`true` يعيد تفعيل كل منفذ عُطّل بهذه الطريقة. يُقرأ 1 ما دام لا منفذ معطّل. |
 | `w.<id>.enabled` | `true` أو `false` | تشغّل شبكة لاسلكية أو توقفها. يُرسل ذلك الحقل وحده، فتبقى عبارة المرور وكل الإعدادات الأخرى. `<id>` هو معرّف وحدة التحكم للشبكة، ولا يتغير بإعادة التسمية. |
 | `c.<mac>.blocked` | `true` أو `false` | تحجب عميلًا مراقبًا من الشبكة، أو تسمح له بالعودة. النقطة موجودة لعميل رأته وحدة التحكم. |
 
 ليس فيها تحديد موقع ولا وضع PoE ولا تعطيل منافذ، وإجراءات العملاء فيها هي ترخيص الضيوف فقط (دون حظر)، وتحديث Wifi Broadcast يستبدل الشبكة كلها. وتحتاج أيضًا إلى مفتاح API، وهو بيانات اعتماد ثانية. لذلك يرسل HotLoop كل هذا عبر أوامر وحدة التحكم نفسها، بجلسة واحدة وتسجيل دخول واحد لكل شيء، كما تفعل واجهة الويب.
 
-**How a port is turned off.** The console's own "Disabled" port state is a port override with `port_security_enabled` on and nothing on its list of allowed MAC addresses (`port_security_mac_address` empty): no device may pass. The console then writes `forward: "disabled"` and `tagged_vlan_mgmt: "block_all"` itself, and the port table reads `enabled` false. A port override of `forward: "disabled"` on its own is stored back as `all`, and the console has no built-in Disabled port profile (`rest/portconf` is empty) to point a port at, which is why 10.6 looked as if it could not do it. Taking the override back off turns the port on.
+**كيف يُعطَّل المنفذ.** حالة المنفذ "Disabled" في وحدة التحكم نفسها هي port override مع تفعيل `port_security_enabled` وبلا شيء في قائمة عناوين MAC المسموح بها (`port_security_mac_address` فارغة): لا جهاز يستطيع المرور. ثم تكتب وحدة التحكم بنفسها `forward: "disabled"` و`tagged_vlan_mgmt: "block_all"`، ويقرأ جدول المنافذ `enabled` false. والـ port override الذي فيه `forward: "disabled"` وحده يُخزَّن عائدًا إلى `all`، وليس في وحدة التحكم ملف منفذ Disabled مدمج (`rest/portconf` فارغ) يُوجَّه المنفذ إليه، وهذا هو سبب أن 10.6 بدت كأنها لا تستطيع ذلك. وإزالة الـ override تعيد تفعيل المنفذ.
 
 قد تضر دورة الطاقة بالمصنع (أتمتة تعيد تشغيل PLC كل دقيقتين تحرق مزوّد الطاقة فيه)، لذلك تسري قاعدتان أيًا كان الطالب: تُجرى دورة الطاقة على المنفذ مرة واحدة كحد أقصى كل 15 دقيقة (يُحفظ وقت آخر دورة في قاعدة البيانات، فلا تنساه إعادة التشغيل، وتُرفض الدورة التي لا يمكن التحقق من وقتها)، ولا تُجرى دورة على منفذ يحمل الشبكة أبدًا. هذه وصلة صاعدة، وأي منفذ يتدلى منه معدّ آخر بحسب طوبولوجيا وحدة التحكم نفسها؛ والمنفذ الذي يغذّي احتياطي 5G واحد منها. يذكر الرفض أي قاعدة كانت. الأمر الذي ترفضه وحدة التحكم نفسها لا يستهلك مهلة الانتظار.
 
@@ -131,7 +131,7 @@ Eight kinds of point are commands. Each is created read-only like every other ta
 
 علّم شبكة على أنها OT (`PUT /api/unifi/{id}/networks/{network}` مع `{"ot": true}`)، ثم اقبل ما عليها: كل شيء كما هو الآن في استدعاء واحد (`POST .../accept-all`)، أو جهازًا جهازًا. يؤدي التعليم إلى إنشاء الإنذار **«Unknown device on SCADA»**، بالأولوية 1، على `n.<network>.unknown`. يُذكر أحدث غريب في `n.<network>.unknown_last`، مع عنوان MAC الخاص به، وما يسمّي به نفسه، وعنوان IP، ومنفذ المبدّل أو SSID الذي دخل منه.
 
-A known device can be **watched** (`"watch": true`): it gets the same tags and the same off-the-network alarm as a linked one. A watched device that is on a cable belongs on the switch port it was plugged into when it was accepted, and a second alarm, **"PLC-07 on a different port"**, raises when it turns up anywhere else: another port, another switch, or the air. Somebody moved the cable, or somebody is on the rack. Moved on purpose? Accept it again as it is, with `{"watch": true, "rehome": true}`, and that port is its home. A device accepted in its first seconds on the network, before the console has placed it on a port, takes its home from the port the console first puts it on. A PLC is watched. A maintenance laptop that's allowed on but comes and goes is known and not watched, or it pages somebody every time it leaves.
+يمكن **مراقبة** الجهاز المعروف (`"watch": true`): يحصل على الوسوم نفسها وإنذار الانقطاع عن الشبكة نفسه كالجهاز المرتبط. الجهاز المراقَب الموصول بكبل ينتمي إلى منفذ المبدّل الذي كان موصولًا به عندما قُبل، ويُرفع إنذار ثانٍ، **"PLC-07 on a different port"**، عندما يظهر في أي مكان آخر: منفذ آخر أو مبدّل آخر أو الهواء. نقل أحد الكبل، أو أحد ما عند الرف. نُقل عمدًا؟ اقبله من جديد كما هو، بـ `{"watch": true, "rehome": true}`، فيصبح ذلك المنفذ مكانه. والجهاز المقبول في أولى ثوانيه على الشبكة، قبل أن تضعه وحدة التحكم على منفذ، يأخذ مكانه من المنفذ الذي تضعه عليه وحدة التحكم أولًا. PLC يُراقَب. والحاسوب المحمول للصيانة المسموح به لكنه يأتي ويذهب معروف وغير مراقَب، وإلا نبّه أحدًا في كل مرة يغادر.
 
 الإنذارات تعريفات إنذار عادية. أجّلها وأقرّ بها وأرسلها إلى Discord وعدّل تأخيرها. أزل المراقبة أو الربط أو علامة OT فيزيل HotLoop الإنذار الذي أنشأه لها، فلا يُبقي وسم لا يقرؤه أحد إنذارًا مفتوحًا. الإنذار الذي كتبه مسؤول يدويًا لا يُمسّ أبدًا.
 
@@ -144,14 +144,14 @@ A known device can be **watched** (`"watch": true`): it gets the same tags and t
 | `n.<network>.clients` | int | العملاء على الشبكة الآن، المتصلون بحسب الاختبار أعلاه. تحصل كل شبكة LAN على وسم |
 | `n.<network>.unknown` | int | على شبكة OT: العملاء المتصلون غير الموجودين في قائمة المعروفين لديها |
 | `n.<network>.unknown_last` | نص | أحدث واحد منهم، بالكلمات. فارغ حين لا يوجد أي منهم |
-| `n.<network>.unknown_port_enabled` | bool | On an OT network: 1 while no port has been turned off for an unknown device through it. Writable (see Commands) |
+| `n.<network>.unknown_port_enabled` | bool | في شبكة OT: 1 ما دام لا منفذ عُطّل لجهاز مجهول من خلالها. قابل للكتابة (انظر الأوامر) |
 | `c.<mac>.online` | bool, connectivity | عميل مراقَب أو مربوط على الشبكة |
 | `c.<mac>.ip` | نص | عنوان IP الخاص به، كما رأته وحدة التحكم آخر مرة |
 | `c.<mac>.sw_mac`, `.sw_port` | نص, int | المبدّل والمنفذ اللذان يتصل بهما عميل سلكي. يبقيان بعد سحب الكابل: أين *كان* هو المقصود |
 | `c.<mac>.port_up` | bool, connectivity | وصلة ذلك المنفذ. سيئة حين يسقط المبدّل نفسه من وحدة التحكم، لأن لا أحد يعرف حينها |
 | `c.<mac>.last_seen_s` | int, s | الثواني منذ آخر مرة رأته فيها وحدة التحكم |
-| `c.<mac>.home` | text | The switch and port it belongs on: where it was when it was accepted as watched (or accepted again with `"rehome": true`) |
-| `c.<mac>.moved` | bool, problem | It is on the network from any port but its home, or from the air when it belongs on a cable. Off the network is not moved: that is the offline alarm's |
+| `c.<mac>.home` | text | المبدّل والمنفذ اللذان ينتمي إليهما: حيث كان عندما قُبل بوصفه مراقَبًا (أو قُبل من جديد بـ `"rehome": true`) |
+| `c.<mac>.moved` | bool, problem | هو في الشبكة من أي منفذ عدا مكانه، أو من الهواء عندما يكون مكانه كبلًا. الانقطاع عن الشبكة ليس نقلًا: هذا شأن إنذار الانقطاع |
 
 `<network>` هو معرّف الشبكة في وحدة التحكم، لذلك لا يكسر تغيير اسم SCADA في التطبيق أي شيء. الشبكة المعلَّمة OT التي حذفتها وحدة التحكم بعد ذلك تقرأ بحالة سيئة مع هذا السبب، ولا تقرأ صفرًا صامتًا أبدًا. العميل الذي لم تره وحدة التحكم قط يقرأ `online` بالقيمة 0 والباقي بحالة سيئة، ويقول ذلك.
 
@@ -165,7 +165,7 @@ A known device can be **watched** (`"watch": true`): it gets the same tags and t
 
 لتبويب UniFi ست عروض ومحدّد لوحدة التحكم. كل ما فيه هو آخر قراءة لبرنامج التشغيل لوحدة التحكم، لذلك فإن تركه مفتوحًا لا يكلّف وحدة التحكم شيئًا ولا يمكن أن يكون سبب 429. يسأل HotLoop من جديد كل بضع ثوانٍ، ولا يعيد الرسم إلا إذا تغيّر شيء، فتبقى الخريطة التي مررها أحدهم إلى الزاوية حيث تركها.
 
-- **Overview.** One card per console. At the top of a gateway's is the WAN   strip: a segment per WAN, green when the gateway's own health check says   it's alive, red when it isn't, the one carrying traffic outlined. When the   site is running on a backup the whole strip goes amber and says which one   and since when. That "since" is when HotLoop first read it that way, not when   the gateway switched, and a HotLoop that started while the site was already   on the 5G says so from its own start. We won't print a time we don't have.   Below it: devices online, clients wired and wireless, clients per network,   the devices the console has lost, and the latest events. A WAN the console   says nothing about is gray and says "no liveness reported", never green.   Every WAN that reports a latency has a trace beside the number, the same   line the entity tiles draw, from HotLoop's own buffer of that tag. Every live WAN   also has a download and an upload, each with its own trace, from the gateway's   own counters, in Mbit/s or Gbit/s. An admin   gets **Create the usual alarms** at the bottom of the card, see   [the starter alarms](#الإنذارات-الابتدائية).
+- **النظرة العامة.** بطاقة واحدة لكل وحدة تحكم. في أعلى بطاقة البوابة شريط WAN: قطعة لكل WAN، خضراء عندما يقول فحص السلامة في البوابة نفسها إنها حية، وحمراء عندما لا، وتُحاط التي تحمل الحركة بإطار. وعندما يعمل الموقع على خط احتياطي يصير الشريط كله كهرمانيًا ويقول أي خط ومنذ متى. وهذا "منذ" هو عندما قرأه HotLoop أول مرة هكذا، لا عندما بدّلت البوابة، وHotLoop الذي بدأ والموقع على 5G أصلًا يقول ذلك منذ بدايته هو. لن نطبع وقتًا لا نملكه. تحته: الأجهزة المتصلة، والعملاء السلكيون واللاسلكيون، والعملاء لكل شبكة، والأجهزة التي فقدتها وحدة التحكم، وآخر الأحداث. وأي WAN لا تقول وحدة التحكم شيئًا عنها تكون رمادية وتقول "no liveness reported"، ولا تكون خضراء أبدًا. كل WAN تبلّغ عن زمن استجابة لها أثر بجانب الرقم، هو الخط نفسه الذي ترسمه بلاط الكيانات، من المخزن المؤقت الخاص بـ HotLoop لذلك الوسم. وكل WAN حية لها أيضًا تنزيل ورفع، لكل منهما أثره، من عدّادات البوابة نفسها، بوحدة Mbit/s أو Gbit/s. يحصل المسؤول على **Create the usual alarms** في أسفل البطاقة، انظر [الإنذارات الأولية](#الإنذارات-الابتدائية).
 - **الخريطة.** من اليسار إلى اليمين انطلاقًا من البوابة. تُرسم بالطريقة نفسها في كل مرة (شجرة مرتبة، بلا فيزياء، المدخلات نفسها تعطي البكسلات نفسها)، فلا تهتز على لوحة جدارية. الكابلات هي `downlink_table` الخاصة بوحدة التحكم نفسها: مبدّل موصول بآخر فقط لأن وحدة التحكم تقول ذلك. الجهاز الذي لا يسرد شيء أنه موصول بأي شيء يقف وحده ويقول «no uplink listed». لن نعلّقه بالبوابة بالتخمين ثم نخطئ في وجهة شبكة PLC. العملاء السلكيون يجلسون على المبدّل والمنفذ اللذين تعلّمتهم وحدة التحكم عليهما، واللاسلكيون على نقطة الوصول وSSID الخاصين بهم، ويُعدّون في شارة على البطاقة. انقر جهازًا فيُعتَّم كل ما ليس في اتجاه التدفق منه، وتسرد اللوحة الجانبية ما هو كذلك، وعملاءه، وخطوط شجرة Plant التي يغذّيها: أجهزة HotLoop المربوطة بعميل تحته، لكل منها مسار المعدات الذي تقع فيه. تُكبَّر الخريطة وتُحرَّك: بالقرص بإصبعين، أو السحب بإصبع، أو ctrl مع التمرير أو قرص لوحة اللمس حول المؤشر، أو أزرار الزائد والناقص وFit، من الخريطة كاملة حتى ثمانية أضعاف. هي SVG خالص، فتبقى حادة عند أي مقياس، ويبقى المكان الذي وضعتها فيه أثناء تحديث الشاشة. السحب الذي ينتهي على جهاز لا يحدّده. يضع **Plant overlay** أجهزة HotLoop المربوطة بعميل في صندوق منقّط لكل خط من شجرة Plant، إلى يمين الشبكة ومعنون بمسار الخط، لكل جهاز كابل إلى منفذ المبدّل المتصل به، وما تقوله الشبكة عنه (up أو down أو لم يُرَ) وما يقوله HotLoop عنه. الجهاز المربوط الذي ليس على أي خط يكون في صندوق اسمه «Not on the Plant tree». يبقى مفعّلًا بعد أن تشغّله. وحدتا تحكم صورة واحدة: صندوق من وحدة تحكم أخرى يقرؤها HotLoop وتسرده هذه الوحدة كعميل سلكي يُرسم هنا مع شجرته الفرعية، منقّطًا ومعلَّمًا «separate console». تُصدَّر الخريطة بصيغة SVG لملف الموقع.
 - **الأجهزة.** جدول، والنقر على أحدها يفتح واجهته: المنافذ مرسومة كاللوحة الأمامية، صف واحد لمبدّل صغير، وصفان لـ 24 و48 منفذًا مع الفردية فوق الزوجية. أخضر لوصلة، ورمادي لعدمها، و**أحمر لمنفذ كان up ثم سقط** (يتذكر HotLoop أنه كان up منذ بدأ المراقبة)، ومنقّط لمنفذ معطّل، وبرق PoE (الواط في تلميح المنفذ وتفاصيله)، وسهم على الوصلة الصاعدة. انقر منفذًا لترى من عليه وما الموصول به ووضع PoE والواط والحركة، مع أثر لما استقبله وأرسله. الجهاز الذي فقدته وحدة التحكم لا يعرض أرقامًا ولا وصلات منافذ، لأن آخر ما قاله لم يعد حاليًا.
 - **العملاء.** قابل للبحث بالاسم أو MAC أو IP، مع مكانه، ومتى رأته وحدة التحكم آخر مرة، ومعروف أو غير معروف على شبكة OT، وجهاز HotLoop المربوط به. يقبل المسؤولون عميلًا غير معروف من الصف.
@@ -219,7 +219,7 @@ websocket الأحداث في وحدة التحكم (`/proxy/network/wss/s/<site
 
 ## UniFi Access
 
-A separate device, protocol `unifi-access`, with its API token and port 12445. See [Native drivers](/ar/iot/protocols/#unifi-access). Unlocking is a write like any other: a person arms `door.<id>.unlock`, and Safe writes and the audit apply, from the screen, an automation or MCP alike.
+جهاز منفصل ببروتوكول `unifi-access`، مع رمز API الخاص به والمنفذ 12445. انظر [برامج التشغيل الأصيلة](/ar/iot/protocols/#unifi-access). الفتح كتابة مثل أي كتابة: يسلّح شخص `door.<id>.unlock`، وتسري Safe writes والتدقيق، من الشاشة أو من أتمتة أو من MCP على حد سواء.
 
 ## ما الذي جرى التحقق منه
 
