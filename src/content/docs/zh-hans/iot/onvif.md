@@ -1,0 +1,46 @@
+---
+title: "ONVIF 摄像机"
+description: "用地址和登录信息添加任何 ONVIF 摄像机、编码器或 NVR。视频流、快照、云台转动以及移动和破坏事件都会成为变量。"
+---
+
+任何支持 ONVIF 的 IP 摄像机、编码器或 NVR，凭地址和登录信息即可加入 HotLoop。你会得到它的品牌和固件、每个配置文件的实时流地址和快照、云台的水平、俯仰和变焦，以及摄像机自身的事件（移动、破坏、数字输入），这些事件在发生的那一秒就成为变量并记入日志簿。有人可以允许摄像机转动、转到预置位或停止，HotLoop 里的报警也能做同样的事。
+
+## 查找摄像机
+
+`POST /api/onvif/discover` 从每个网络接口发出标准的 ONVIF 探测，并列出每台应答的摄像机：它的地址、名称、硬件和所支持的配置文件（S、T、G）。它不会添加任何东西。把你想要的摄像机作为协议为 `onvif` 的设备添加即可。
+
+## 添加一台
+
+1. 添加一个协议为 `onvif` 的设备，地址为摄像机的地址（`192.168.1.50`、`192.168.1.50:8080`，或完整的设备服务 URL）。
+2. 把登录信息放进设备选项：`{"username":"...","password":"..."}`。密码和所有设备密码一样加密存储。
+3. 变量会自动添加。在有人允许之前，没有任何东西可以写入。
+
+HotLoop 用你给出的地址访问摄像机的每一项服务，因为 NAT 后面或容器里的摄像机常常报告一个别人无法访问的地址。如果摄像机的服务确实分布在不同的主机上，请添加 `"keepXAddrHosts":true`。
+
+## 您得到什么
+
+| 变量 | 含义 |
+|---|---|
+| `device.manufacturer`, `.model`, `.firmware`, `.serial`, `.hardware_id`, `.online` | 摄像机是什么，以及它是否应答了最近一次轮询 |
+| `profile.<token>.stream_uri`, `.snapshot_uri`, `.encoding`, `.width`, `.height` | 每个媒体配置文件 |
+| `ptz.<token>.pan`, `.tilt`, `.zoom`, `.moving` | PTZ 摄像机指向哪里，采用 ONVIF 自己的 -1 到 1 范围 |
+| `event.<topic>\|<source>\|<item>` | 摄像机报告正在发生的事 |
+
+带有 Media2（配置文件 T）的摄像机通过它读取，其余通过 Media 读取。只提供较早的能力调用的摄像机，则通过那个调用读取。
+
+## 转动摄像机
+
+| 写入 | 效果 |
+|---|---|
+| `ptz.<token>.move` | `"pan,tilt,zoom"` 或 `"pan,tilt,zoom,seconds"`，各速度为 -1 到 1；`"0,0,0"` 或 `"stop"` 为停止 |
+| `ptz.<token>.absolute` | `"pan,tilt,zoom"`，转到该位置 |
+| `ptz.<token>.goto_preset` | 预置位的名称或令牌 |
+| `ptz.<token>.stop`, `.home` | `true`：停止，或回到原位 |
+
+## 图片
+
+`GET /api/onvif/<device>/profiles/<token>/snapshot` 返回摄像机当前的 JPEG，在你请求时用摄像机自己的登录信息获取。Glass 画面可以显示它，自动化规则可以把它附在通知上。
+
+## 事件
+
+HotLoop 订阅摄像机的事件服务并保持订阅有效，摄像机断开后会重新建立。保存状态的摄像机（当前是否有移动、某个输入的电平）会在订阅开始时把状态告诉 HotLoop，所以变量从第一秒起就是正确的，之后的每次变化都记在摄像机名下的日志簿里："Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true"。

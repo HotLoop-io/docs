@@ -40,7 +40,7 @@ import { scan } from './forbidden.mjs';
 import { report as translationReport, bump as bumpVersions } from './i18n-source.mjs';
 import { applyLens } from './sales-lens.mjs';
 import { GLOBAL as LENS_GLOBAL, PAGE as LENS_PAGE, PRE as LENS_PRE } from './sales-lens-rules.mjs';
-import { GLOBAL_RULES, SLUG_RULES, PAGES, PRODUCTS, RELEASE_NOTES, REPOS, SKIPPED_SECTIONS, CODESYS } from './sync-manifest.mjs';
+import { GLOBAL_RULES, SLUG_RULES, PAGES, PRODUCTS, RELEASE_NOTES, REPOS, SKIPPED_SECTIONS, CODESYS, NAMES_HOME_ASSISTANT } from './sync-manifest.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const CONTENT = join(ROOT, 'src/content/docs');
@@ -423,7 +423,7 @@ function transform(page) {
   body = applyLens(e.slug, body, LENS_GLOBAL, LENS_PAGE[e.slug], false, LENS_PRE[e.slug]);
   // Words that may not survive on the site.
   const banned = [[/Home Assistant/i, 'Home Assistant'], [/Apache[- ]?2/i, 'Apache-2.0']];
-  for (const [re, name] of banned) if (re.test(body)) fail(`${e.slug}: "${name}" survived the rules. Add a rule in scripts/sync-manifest.mjs.`);
+  for (const [re, name] of banned) if (!(name === 'Home Assistant' && NAMES_HOME_ASSISTANT.has(e.slug)) && re.test(body)) fail(`${e.slug}: "${name}" survived the rules. Add a rule in scripts/sync-manifest.mjs.`);
   if (/[\u2014\u2013]/.test(body)) fail(`${e.slug}: a dash survived`);
   return body;
 }

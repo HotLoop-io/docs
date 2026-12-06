@@ -1,0 +1,139 @@
+---
+title: "Serielle und Textprotokoll-Geräte"
+description: "Bringen Sie AV-Receiver, Projektoren, Displays, Matrizen, Beleuchtung und Poolgeräte mit einem Treiber online. Definitionen schreiben, testen, teilen."
+sidebar:
+  badge:
+    text: Next release
+    variant: caution
+---
+
+:::caution[Kommt mit der nächsten Version]
+HotLoop core 4.25.7 ist die neueste Version und enthält noch nicht, was diese Seite beschreibt. Eine Installation von 4.25.7 stimmt nicht mit dieser Seite überein.
+:::
+
+Viele Geräte sprechen Textzeilen oder einfache Frames über einen Socket oder eine serielle Schnittstelle: AV-Receiver, Projektoren, Displays, Matrixschalter, Lichtprozessoren, Pool- und Alarmsteuerungen. HotLoop hat einen Treiber für alle, `serialdef`, und das Protokoll steckt nicht im Treiber. Es ist eine **Definition**, die innerhalb von HotLoop geschrieben wird: eine kleine YAML-Datei für die Rahmung, ein optionales Lua-Skript in der Sandbox für das, was eine Vorlage nicht sagen kann, und Testvektoren, die vor dem Speichern bestehen müssen. Etwa fünfundzwanzig Familien sind enthalten. Jeder kann eine schreiben, hinzufügen und teilen.
+
+## Ein Gerät hinzufügen
+
+1. Fügen Sie ein Gerät mit dem Protokoll `serialdef` hinzu.
+2. Die Adresse sagt, wo und wie:
+
+   | Adresse | Was sie bewirkt |
+   |---|---|
+   | `192.168.1.40` oder `192.168.1.40:23` | ein Textprotokoll auf einem Socket, am Port der Definition, wenn keiner angegeben ist |
+   | `tcp://host:4999` | dasselbe, ausdrücklich gesagt; auch ein serieller Adapter in seinem einfachen Socket-Modus |
+   | `rfc2217://host:4001` | eine serielle Schnittstelle an einem Netzwerkadapter, der RFC 2217 spricht. Baudrate, Datenbits, Parität und Stoppbits werden an den Adapter gesendet, sodass die Einstellungen der Definition die Leitung erreichen |
+   | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | eine serielle Schnittstelle dieses Rechners, etwa ein USB-Adapter |
+
+3. Die Optionen: `{"definition":"denon-avr-telnet"}`. Alle: `definition` (die Id), `version` (legt eine Version fest; leer ist die neueste), `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`, um die Leitungseinstellungen der Definition zu überschreiben), `username`, `password` und `setId` (dem Skript der Definition als `opts.username`, `opts.password` und `opts.id` übergeben) sowie `staleSeconds` (ein Zustand, der älter ist, wird als schlecht gelesen).
+4. Tags. Die Adresse eines Tags ist ein **Zustand**, den die Definition liest (`power`, `volume`), oder eine **Aktion**, die sie senden kann (`action:power_on` oder `action:output_set?id=3` mit festen Parametern). Ein Zustand ist schreibgeschützt, es sei denn, eine Aktion der Definition sagt, dass sie ihn `sets`, und dann sendet das Schreiben des Tags diese Aktion mit dem geschriebenen Wert. Browse listet jeden Zustand und jede Aktion der Definition.
+
+Dieselbe Definition läuft unverändert über einen Socket, einen seriellen Netzwerkadapter und eine serielle USB-Schnittstelle: Nur die Adresse (und die Leitungseinstellungen) ändern sich. Eine Verbindung, die steht, deren Gerät aber verstummt ist, gilt als unterbrochen, wenn es dreimal so lange wie seine langsamste Abfrage nichts gesagt hat, und die Runtime verbindet sich neu, wie bei jedem Treiber.
+
+Modbus ist kein Textprotokoll, und der Modbus-Treiber von HotLoop spricht bereits Modbus TCP, RTU und über TCP getunneltes RTU, also ist ein Adapter in seinem Modbus-Modus (ein USR-W610, ein Waveshare-Gateway, ein Elfin EW11) ein Modbus-Gerät. Der Texttreiber ist für die Roh- und RFC-2217-Modi des Adapters.
+
+## Eine Definition
+
+```yaml
+id: denon-avr-telnet            # lower case; the name a device's options use
+version: 1.0.0                  # semver; every save is a new version, never a replacement
+label: Denon AVR (telnet or RS-232)
+transport: { type: tcp, port: 23, baud: 9600 }     # tcp, rfc2217 or serial; the device can override
+framing:
+  encoding: ascii               # ascii, utf8 or binary
+  terminator: "\r"              # ends a frame, both ways; send_terminator to differ
+  idle_timeout_ms: 200          # or end a frame after this much silence
+  gap_ms: 50                    # least time between two commands sent
+checksum: none                  # none, sum8, neg8, xor8, crc16-modbus, crc16-xmodem, crc32
+polling:
+  - { command: "PW?", every_s: 30 }
+map:
+  - action: power_on
+    format: "PWON"
+  - action: volume_set
+    format: "MV{volume:02d}"    # {name:03d}, {name:02x}, {name:.1f}, {name:s}; {{ and }} are braces
+    param: volume               # what the one value written to a tag is called in the format
+    sets: volume                # writing the tag called volume sends this
+  - state: power
+    match: "^PW(ON|STANDBY)$"   # a regular expression (Go's syntax)
+    value: "$1"                 # default: group 1, or the whole match
+tests:
+  - { in: "PWON\r", state: { power: "ON" } }
+  - { action: power_on, out: "PWON\r" }
+```
+
+Alles, was eine Definition sagen kann:
+
+* **transport**: `type`, `port`, `baud`, `data_bits`, `parity` (`none`, `even`, `odd`), `stop_bits`.
+* **framing**: `encoding`, `terminator`, `send_terminator`, `fixed_length`, `idle_timeout_ms`, `max_frame` (Standard 4096; eine Zeile, die nie endet, wird hier abgeschnitten), `gap_ms`, `reply_timeout_ms` (Standard 2000). Ein Skript `frame()` kann rahmen, was diese nicht können.
+* **checksum**: ein Name oder `{type, encode: raw|hex, lower}`. Sie wird an das Gesendete angehängt (vor dem Terminator), und beim Empfangenen wird sie geprüft und entfernt. Ein Frame mit falscher Prüfsumme wird verworfen und gezählt, und seine Zustände werden nicht gelesen. `verify: false` behält das Entfernen und lässt die Prüfung weg.
+* **connect**: Befehle, die bei jedem Öffnen der Sitzung gesendet werden. **chat**: `{match, send}`-Paare, die auf eine Eingabeaufforderung antworten, die das Gerät ohne Zeilenende lässt (`login:`), einmal pro Sitzung. **keepalive**: eine Abfrage, die nur auf einer ruhigen Leitung gesendet wird.
+* **polling**: `command` (Klartext, mit angehängter Prüfsumme und Terminator) oder `action` (eine Aktion der Map), `every_s` und `reply`, ein Ausdruck, auf den die Antwort passen muss.
+* **map**: `action`-Regeln (`format`, `param`, `sets`, `reply`) und `state`-Regeln (`match`, `value`, `lookup`). Ein Zustandsname kann tragen, was der Treffer fand: `state: "zone${1}_volume"`. Jede Zustandsregel, die auf einen Frame passt, setzt ihren Zustand, ein Frame kann also mehrere setzen.
+* **discovery**: was zum Finden des Geräts bekannt ist (`method`, `name`); sie beschreibt, und die Adresse verbindet.
+* **tests**: Testvektoren. `{in, state}` speist Bytes ein (`in_hex` für Binär) und prüft die Zustände, die sie ergeben; `{in, ignored: true}` sagt, dass sie keine ergeben; `{in, dropped: true}` sagt, dass der Frame abgelehnt wird (eine falsche Prüfsumme); `{action, params, out}` prüft die Bytes, die eine Aktion sendet.
+* **script**: Lua, unten.
+
+Ein Schlüssel, den eine Definition verwendet und den HotLoop nicht kennt, ist ein Fehler, ebenso jeder reguläre Ausdruck, der nicht kompiliert, ein Format mit einem Feld, das es nicht füllen kann, eine Prüfsumme, die es nicht hat, und eine Definition ohne Testvektoren. Jedes Problem wird gemeldet, nicht nur das erste.
+
+## Die Lua-Hälfte
+
+Für das, was YAML nicht sagen kann: einen Header mit Längenpräfix, eine Prüfsumme über einen Teil eines Frames, eine binäre Antwort, JSON. Das Skript ist Lua 5.3, ausgeführt von einem in Go geschriebenen Lua, ohne cgo und ohne C-Bibliothek. Lua 5.3 hat, was ein Protokoll braucht: 64-Bit-Ganzzahlen, Bitoperatoren, `string.pack` und `string.unpack`. Jeder Aufruf in ein Skript erhält ein Budget an CPU-Ticks, Speicher und Echtzeit. Die VM stoppt ihn in dem Moment, in dem eines aufgebraucht ist, wo auch immer er steht: ein `while true do end`, eine Mustersuche, die nie endet, ein String, der verdoppelt wird, bis dem Rechner der Speicher ausgeht. Der Fehler sagt, welches. Der Frame geht verloren, und der Treiber und alle anderen Verbindungen bleiben oben.
+
+Ein Skript sieht `base`, `string`, `table`, `math` und `utf8` und sonst nichts: kein `io`, `os`, `package`, `debug`, `coroutine`, kein `load`, `dofile`, `loadfile`, `require` oder `print`. Es gibt keine Datei, keinen Prozess, kein Netzwerk und keine Möglichkeit, weiteren Code zu laden. Sein einziger Ausgang ist `hl`: `hl.sum8`, `hl.neg8`, `hl.xor8`, `hl.crc16_modbus`, `hl.crc16_xmodem`, `hl.crc32` (jede liefert die rohen Prüfbytes), `hl.md5`, `hl.sha256`, `hl.hex`, `hl.unhex`, `hl.json_decode`, `hl.json_encode` und `hl.log`. Über das Gerät erfährt es als `opts` (`opts.username`, `opts.password`, `opts.id`).
+
+Die Hooks, alle optional, alle globale Funktionen:
+
+| Hook | Aufgerufen | Liefert |
+|---|---|---|
+| `frame(buf)` | mit den bisher empfangenen Bytes | wie viele Bytes von `buf` ein vollständiger Frame sind; `0` für noch mehr nötig; eine negative Zahl, um so viele wegzuwerfen |
+| `parse(frame)` | mit jedem Frame (Prüfsumme bereits geprüft und entfernt) | eine Tabelle aus `state = value`, oder nichts |
+| `format(action, params)` | für eine Aktion, deren Map-Eintrag kein `format` hat | die zu sendenden Bytes, genau (das Skript besitzt die Rahmung) |
+| `on_connect()` | wenn die Sitzung geöffnet wird | eine Liste von Byte-Strings zum Senden |
+| `prepare(text)` | für ausgehenden Text, vor seiner Prüfsumme und seinem Terminator | der zu sendende Text: ein Längenpräfix, ein Login-Token |
+
+Grenzen pro Aufruf: 5.000.000 Ticks, 16 MiB und 250 ms.
+
+## Der Editor und die Live-Konsole
+
+**Build, Serial protocols** ist die Bibliothek: was mitgeliefert wird, was diese Anlage geschrieben oder installiert hat, mit dem, was jede spricht, und wer sie nutzt. Öffnen Sie eine, um sie zu bearbeiten. Die Definition wird beim Tippen geprüft: jedes Problem und jeder Testvektor, so ausgeführt, wie er im Treiber liefe. **Eine Definition lässt sich erst speichern, wenn ihre Testvektoren bestehen**, und Speichern erzeugt immer eine neue Version (die Version in der Datei muss höher sein als die neueste). Die mitgelieferten sind schreibgeschützt; kopieren Sie eine, um sie zu ändern.
+
+Die Konsole liegt rechts vom Editor. Geben Sie ihr eine Adresse, und sie verbindet sich mit dem Entwurf, zeigt jedes gesendete und empfangene Byte (Text und Hex), jeden von den Frames gelieferten Zustand und jeden Fehler, und sendet Text (Terminator und Prüfsumme werden angefügt; "genau wie getippt" und Hex gibt es auch), eine Aktion mit ihren Parametern, und wartet auf eine Antwort, die zu einem Ausdruck passt, den Sie angeben. Oder hängen Sie sich an ein Gerät, das die Definition schon ausführt, um über dessen eigene Sitzung zu beobachten und zu senden (eine serielle Schnittstelle oder ein Gerät, das nur einen Client erlaubt, lässt sich nicht zweimal öffnen). Die Konsole sendet Bytes an Anlagen, deshalb ist sie `protocols.console`, Administrator.
+
+## Teilen
+
+Eine Definition reist als **Bundle**: `GET /api/protocols/defs/{id}/bundle` erzeugt die Datei, `POST /api/protocols/defs/import` installiert eines. Ein Bundle trägt eine Signatur eines Signierers. Die Signierer, denen ein Knoten vertraut, stehen in der Datei, die `HOTLOOP_PROTOCOL_SIGNERS` nennt (ein `name base64-ed25519-public-key` pro Zeile). Ein Bundle mit geprüfter Signatur wird als **signed** installiert und läuft mit dem Vertrauen der mitgelieferten. Eines ohne Signatur wird als **community** installiert: Es läuft trotzdem, aber in der Sandbox mit halbem Budget und ohne Zugangsdaten (`opts` enthält nur `id`), und trägt das Abzeichen, bis ein Prüfer es signiert. Eine vorhandene, aber falsche Signatur wird abgelehnt. Ein Benutzer kann eine Definition immer privat halten: Eine hier gespeicherte Definition gehört der Anlage selbst.
+
+## Was mitgeliefert wird
+
+Jede Definition wird mit Testvektoren geliefert, die bestehen müssen. Etwa fünfundzwanzig Familien sind in der Box:
+
+| Familie | Wie sie spricht |
+|---|---|
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Marantz AVR (`marantz-avr-telnet`) | derselbe Befehlssatz wie Denon |
+| Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP, TCP 60128, ein 16-Byte-Header, ein kurzes Skript |
+| Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
+| PJLink (`pjlink`) | ASCII, TCP 4352, mit dem md5-Passwort-Handshake |
+| Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
+| Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
+| BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |
+| Sony Bravia (`sony-bravia-simple-ip`) | Simple IP, 24-Byte-Zeilen, TCP 20060 |
+| LG Gewerbe (`lg-commercial-display`) | `ka 00 01`, Antworten enden mit `x` |
+| Samsung MDC (`samsung-mdc`) | binär, 0xAA, eine Summe, ein Skript |
+| Lutron Integration (`lutron-integration`) | `#OUTPUT,3,1,75`, Telnet-Login |
+| Global Cache iTach (`globalcache-itach`) | ASCII, TCP 4998 |
+| Russound RIO (`russound-rio`) | `GET`/`SET`/`WATCH`, TCP 9621 |
+| Nuvo Grand Concerto (`nuvo-grand-concerto`) | `*Z1VOL33`, `#Z1,ON,SRC4,VOL60`, 57600 |
+| Pentair IntelliCenter (`pentair-intellicenter`) | zeilenweise getrenntes JSON, TCP 6681, ein Skript |
+| Jandy AquaLink RS (`jandy-aqualink-rs`) | `#POOLTMP ?` und `!00 POOLTMP = 75 F` am RS Serial Adapter |
+| CoolMasterNet (`coolmasternet`) | `ls2`, `on L1.100` |
+| Elk M1 (`elk-m1`) | `06as0066`, eine Länge und eine zweistellige Prüfung, ein Skript |
+| DSC IT-100 (`dsc-it100`) | dreistellige Befehle, eine zweistellige Prüfung |
+| Extron SIS (`extron-sis`) | `2!`, `In2 All` |
+| Kramer Protocol 3000 (`kramer-protocol-3000`) | `#ROUTE 1,1,2`, `~01@ROUTE 1,1,2 OK` |
+| Victron VE.Direct (`victron-vedirect`) | Textmodus, ein Feld pro Zeile |
+| Anthem MRX (`anthem-mrx`) | `Z1POW1;` |
+| Rotel (`rotel-ascii`) | `power_on!`, `power=on$` |
+
+Alles andere, was Text oder einfache Frames spricht, ist eine Definition, die Sie im Editor schreiben, gegen das Gerät. Die Transporte wurden gegen Software ausgeführt, die jemand anderes geschrieben hat: siehe [Text- und serielle Protokolle](/de/iot/protocols/).

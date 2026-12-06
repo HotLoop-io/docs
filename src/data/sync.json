@@ -259,6 +259,39 @@
       "release": false
     },
     {
+      "slug": "iot/home-pack",
+      "product": "iot",
+      "group": "Screens and alerts",
+      "title": "The home pack",
+      "label": null,
+      "status": "next",
+      "repo": "hotloop",
+      "source": "docs/HOME-PACK.md",
+      "release": false
+    },
+    {
+      "slug": "iot/perspective-import",
+      "product": "iot",
+      "group": "Screens and alerts",
+      "title": "Perspective import",
+      "label": null,
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/PERSPECTIVE-IMPORT.md",
+      "release": false
+    },
+    {
+      "slug": "iot/codesys-alarms",
+      "product": "iot",
+      "group": "Screens and alerts",
+      "title": "CODESYS PLC alarms",
+      "label": null,
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/CODESYS-ALARMS.md",
+      "release": false
+    },
+    {
       "slug": "iot/notifications",
       "product": "iot",
       "group": "Screens and alerts",
@@ -289,6 +322,50 @@
       "status": "released",
       "repo": "hotloop",
       "source": "docs/PROTOCOLS.md",
+      "release": false
+    },
+    {
+      "slug": "iot/serial-protocols",
+      "product": "iot",
+      "group": "Devices and data",
+      "title": "Serial and text protocol devices",
+      "label": null,
+      "status": "next",
+      "repo": "hotloop",
+      "source": "docs/SERIAL-PROTOCOLS.md",
+      "release": false
+    },
+    {
+      "slug": "iot/firmata",
+      "product": "iot",
+      "group": "Devices and data",
+      "title": "Arduino I/O",
+      "label": null,
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/FIRMATA.md",
+      "release": false
+    },
+    {
+      "slug": "iot/onvif",
+      "product": "iot",
+      "group": "Devices and data",
+      "title": "ONVIF cameras",
+      "label": null,
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/ONVIF.md",
+      "release": false
+    },
+    {
+      "slug": "iot/shelly",
+      "product": "iot",
+      "group": "Devices and data",
+      "title": "Shelly devices",
+      "label": null,
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/SHELLY.md",
       "release": false
     },
     {
@@ -344,6 +421,17 @@
       "status": "released",
       "repo": "hotloop",
       "source": "docs/INTEGRATIONS.md",
+      "release": false
+    },
+    {
+      "slug": "iot/home-assistant-import",
+      "product": "iot",
+      "group": "Devices and data",
+      "title": "Import a Home Assistant backup",
+      "label": null,
+      "status": "next",
+      "repo": "hotloop",
+      "source": "docs/HA-IMPORT.md",
       "release": false
     },
     {
