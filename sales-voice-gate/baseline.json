@@ -727,6 +727,21 @@
   "releases/hotloop-4-25-2": {
     "SentenceLength": 7
   },
+  "releases/hotloop-4-25-3": {
+    "SentenceLength": 8
+  },
+  "releases/hotloop-4-25-4": {
+    "SentenceLength": 3
+  },
+  "releases/hotloop-4-25-5": {
+    "SentenceLength": 5
+  },
+  "releases/hotloop-4-25-6": {
+    "SentenceLength": 5
+  },
+  "releases/hotloop-4-25-7": {
+    "SentenceLength": 3
+  },
   "releases/transmitter-1-0-0": {
     "Grade": 1,
     "SentenceLength": 17

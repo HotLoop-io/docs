@@ -79,7 +79,7 @@ export const GLOBAL = [
   // Core 4.24.5 and newer: a release note says what shipped. How a build was staged, how far a rig took it and where the source README lives stay in the source.
   { only: /^releases\/hotloop-4-(?:24-(?:[5-9]|\d\d)|2[5-9]-\d+)$/, cut: /\bBuilt for amd64(?: only)?; the multi-arch build follows as the next version\.|^Read the README at v[\d.]+ for the details\./ },
   { only: /^releases\/hotloop-4-(?:24-(?:[5-9]|\d\d)|2[5-9]-\d+)$/, section: 'What is not proven' },
-  { only: /^releases\/hotloop-4-(?:24-(?:[5-9]|\d\d)|2[5-9]-\d+)$/, sub: [/ \((?:Perspective import|Security levels)\)/g, ''] },
+  { only: /^releases\/hotloop-4-(?:24-(?:[5-9]|\d\d)|2[5-9]-\d+)$/, sub: [/ \((?:Perspective import|Security levels|\[(?:Perspective import|Security levels)\]\([^)]*\))\)/g, ''] },
   { drop: /^(?:```|~~~)[^\n]*\n[\s\S]*?(?:go test|\.\/internal|test\/(?:run|e2e|web|services|fullsuite|prevrelease|pgupgrade|storeforward|screenshots)|HOTLOOP_[A-Z_]*(?:UPDATE_DOCS|SOAK)[A-Z_]*=)/ },
 ];
 
