@@ -3,8 +3,8 @@ title: "에이전트 액세스"
 description: "에이전트가 공장 전체를 읽고, 활성화한 것만 쓰기 게이트를 거쳐 건드리게 하며, 모든 쓰기 옆에 명시한 사유를 기록합니다."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/ko/releases/) say what moved.
+:::note[앞으로 나올 내용도 다룹니다]
+이 페이지는 최신 릴리스인 HotLoop core 4.25.7보다 새로운 몇 가지도 다룹니다. 설치한 버전에는 들어 있지 않은 부분이 있을 수 있습니다. 무엇이 바뀌었는지는 [릴리스 노트](/ko/releases/)에 나와 있습니다.
 :::
 
 게이트웨이는 양방향으로 MCP를 사용합니다. 에이전트는 공장을 읽고 구동할 수 있고, 자동화 규칙은 다른 곳의 도구를 호출할 수 있습니다.
@@ -73,7 +73,7 @@ stdio 모드에서는 모든 로그가 stderr로 갑니다. stdout에 쓰이는 
 
 ## 도구
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#구성-변경)), thirty-six reads and dry runs that go with them ([below](#읽기와-드라이런)) and forty-three for administration ([below](#관리)).
+모두 178개입니다. 설비를 읽고 명령하는 것이 27개, 구성을 바꾸는 것이 72개([아래](#구성-변경)), 이에 딸린 읽기와 시험 실행이 36개([아래](#읽기와-드라이런)), 관리용이 43개([아래](#관리))입니다.
 
 | 도구 | 하는 일 |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **레시피 적용**: 전체를 검사하고 순서대로 쓰고 다시 읽음 |
 | `list_blueprints` | 규칙을 만들기 위해 사람들이 채우는 블루프린트, 입력과 버전 |
 | `preview_blueprint` | 주어진 입력으로 블루프린트가 만들 규칙과 그것이 지금 할 일, 아무것도 만들지 않음 |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | 장치가 설비 네트워크 어디에 있는지: 스위치 포트, 포트에 링크가 있는지, UniFi 콘솔이 마지막으로 본 시각, 그리고 감시 대상이면 어디에 속하는지와 옮겨졌는지 여부 |
 | `get_network_topology` | UniFi 콘솔이 그리는 공장 네트워크: 무엇이 무엇에 연결되어 있는지, 각 장치의 상태, 그것이 다운되면 네트워크를 잃는 HotLoop 장치 |
 | `get_network_events` | UniFi 콘솔이 보고한 최신 이벤트와 이벤트 웹소켓이 살아 있는지 여부 |
 
@@ -121,7 +121,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#쓰기).
+이것은 `entity.Services`를 거칩니다. `POST /api/services/...`가 쓰는 것과 같은 실행기이며, 호출을 Safe writes를 거치는 쓰기로 바꿉니다. [쓰기](#쓰기)를 참조하십시오.
 
 ### 네트워크
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### 로그북
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/ko/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook`은 `GET /api/logbook`이 제공하는 타임라인입니다([로그북](/ko/iot/logbook/) 참조). 상태 변화, 쓰기, 알람 전이, 자동화 실행, 구성 변경이 최신순으로 나옵니다. `entity`, `equipment`(ID, 이름 또는 경로, 그리고 그 아래 모든 것. 두 노드와 일치하는 이름은 둘을 나열하는 오류가 됩니다), `actor`(일부로도 가능하며, `mcp:`는 모든 에이전트가 한 일을 찾습니다), `kinds`, 거슬러 올라갈 `minutes`(기본값은 하루)로 좁힐 수 있습니다. 뒤에 더 있는 페이지는 다음 `before`에 무엇을 넘겨야 하는지를 알려 주며 끝납니다. "이 일이 잘못되기 전에 무슨 일이 있었나"를 알아보려면 `recent_events`보다 낫습니다. 설비 자신의 상태 변화가 들어 있고, Safe writes의 행이 두 번 나오지 않습니다.
 
 ### 스크립트
 
@@ -152,11 +152,11 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 블루프린트는 한 번 작성한 규칙에 형식이 있는 빈칸이 들어 있는 것입니다. 어느 모터인지, 얼마 동안인지, 한계는 무엇인지입니다. [블루프린트](/ko/iot/blueprints/)를 참고하세요. `list_blueprints`는 각각이 받는 것을 알려 줍니다. `preview_blueprint`는 `blueprintId`, `automationId`, `inputs`를 받아, 만들어질 규칙과 그 규칙이 지금 발동하면 할 일을 응답하며, 모든 쓰기는 게이트의 검사에 부쳐집니다. 입력은 화면이 검사하는 것과 똑같이 검사되며, 범위를 벗어난 값은 조정되지 않고 거부됩니다.
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#구성-변경).
+`instantiate_blueprint`는 블루프린트 화면이 쓰는 경로로 규칙을 만듭니다. 같은 검사가 수행되고, 규칙은 에이전트를 만든 주체로 하여 로그북에 남습니다. 규칙은 트리거가 발동할 때마다 설비에 명령하는 상시 지시입니다. 그래서 에이전트는 먼저 살핍니다. `preview_blueprint`는 아무것도 저장하지 않고 아무것도 쓰지 않으며, 쓰기가 켜져 있든 아니든 응답합니다. 만들어진 규칙이 이후에 하는 모든 쓰기는 사람이 만든 규칙의 경우와 같이 Safe writes를 거칩니다. [구성 변경](#구성-변경)을 참조하십시오.
 
 ## 구성 변경
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+에이전트가 읽을 수 있는 것은 모두 바꿀 수도 있습니다. 설비를 읽는 위의 도구에는 그것을 바꾸는 짝이 있으며, 70개입니다. 어느 것도 두 번째 구현이 아닙니다. 각각이 REST API의 경로 하나이고, 호출은 그 경로 자신의 핸들러를 통해 실행됩니다. 검증, 권한 확인, 런타임 다시 불러오기, 감사 행은 그 경로의 것이며, 수행 주체는 에이전트(`mcp:<client>`, Vord 로그인이면 `mcp:<email>`)입니다. 그래서 드라이버가 없는 장치, 컴파일되지 않는 규칙, 범위를 벗어난 블루프린트 입력, 승인되지 않은 검색된 장치의 태그는 화면이 보여 주는 것과 같은 문구로 거부되고 아무것도 바뀌지 않습니다.
 
 각각은 경로의 경로 값을 이름으로(`id`, `device`, `name`...), `body`(API가 받는 것과 같은 JSON, [HTTP API](/ko/iot/api/)에 모든 body가 있음), 그리고 **필수** `reason`을 받습니다. 사유는 경로 자체의 줄 옆에 시스템 로그의 `config` 줄로, 바뀐 대상과 함께 기록됩니다.
 
@@ -302,7 +302,7 @@ save_tag done.
 
 `screen_export`는 Glass 화면을 HotLoop 화면 파일([화면 파일](/ko/iot/screen-file/))로 응답하고, `screen_import`는 이 설치 또는 다른 설치에서 하나를 가져옵니다. 먼저 묻습니다. `dryRun`은 false라고 하지 않으면 true이며, 드라이런은 아무것도 저장하지 않고 모든 문제가 나열된 보고서와 `remap`을 위한 참조로 응답합니다. 실제 가져오기에는 `dryRun` false, 사유, MCP 쓰기 스위치가 필요하며, 이미 있는 id는 `replace`가 true가 아니면 거부됩니다. 화면은 고객의 데이터이므로 파일이 설치 간에 옮겨지는 방법이며 코드가 되는 일은 없습니다.
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/ko/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+`perspective_import`는 Ignition Perspective 프로젝트(게이트웨이 백업 또는 프로젝트 내보내기, `archiveBase64`로)를 Glass 패널로 가져옵니다. `providers`로 각 태그 공급자가 어떤 장치인지 지정합니다([Perspective 가져오기](/ko/iot/perspective-import/)). 이것도 같은 방식으로 먼저 묻습니다. `dryRun`은 false라고 하지 않는 한 true이며, 보고서에는 넘어오지 못한 모든 뷰, 요소, 핸들러와 빠진 모든 태그가 나옵니다. 실제 가져오기에는 `dryRun`을 false로 하고, 사유를 적고, MCP 쓰기 스위치를 켜야 합니다.
 
 ### 읽기와 드라이런
 
@@ -349,7 +349,7 @@ Glass 화면, 브로커, 설비 트리의 노드를 바꿀 수 있는 에이전�
 
 ### 관리
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+사용자 계정, 설정, 백업, 에스컬레이션 정책, 히스토리안 대상, 브로커 로그인, Edge Relay 플릿, 예약 보고서는 관리자의 것이며, 이것들도 도구입니다. 43개이고 나머지와 같은 방식입니다. 각각이 경로 하나를 그 경로가 요구하는 권한(`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...)으로, 모든 변경에 사유를 붙여, 감사 행에 에이전트를 남기며 실행합니다. 거부하는 경로는 에이전트에게도 같은 문구로 거부합니다. 읽기(`list_`와 `get_` 도구)에는 사유도 쓰기 스위치도 필요 없지만, 이들이 가진 권한이 관리자의 것이므로 쓰기 역할이 설정되어 있으면 호출자에게 그 역할이 필요합니다. 플릿과 보고서 도구는 그 기능이 있는 제품에만 있습니다.
 
 두 가지는 경로 자체의 것이므로 도구에 의존하기 전에 알아 둘 만합니다.
 
@@ -514,5 +514,5 @@ HOTLOOP_MCP_SERVER_2_TOKEN=…
 서버 자체의 지침이 이를 다루지만, 이를 중심으로 프롬프트를 작성하는 사람을 위해 적습니다.
 
 - 알람 상태는 ISA-18.2를 따릅니다. `rtn-unack`은 아무도 보기 전에 스스로 정상 복귀한 알람을 뜻하며, 여전히 보고할 가치가 있고, 확인과 정상 복귀가 서로 독립적임을 증명하는 상태입니다.
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- `query_history`는 몇 분보다 긴 구간에는 원시 값이 아니라 버킷으로 씁니다. 1초 간격 데이터 하루는 태그당 86,400개 점입니다. 버킷은 읽기 품질을 따르며, 불량 및 불확실한 읽기는 `badReadings`에 세어지고 평균에는 절대 들어가지 않으며, 양호한 읽기가 하나도 없는 버킷의 평균은 null입니다.
 - `recent_events`는 사건을 재구성하는 방법입니다. 장치 연결, 쓰기, 알람 전이, 자동화 실행, 구성 변경이 순서대로, 각각 그것을 일으킨 행위자와 함께 나옵니다.

@@ -5,9 +5,9 @@ description: "설정한 장치와 태그를 읽기 전용 OPC UA 주소 공간�
 
 HotLoop의 OPC UA 서버는 4.13.0부터 Gateway에 설정된 장치와 태그를 OPC UA 주소 공간으로 게시합니다. 그래서 타사 OPC UA 클라이언트, SCADA 패키지, HMI, 히스토리안, UaExpert 같은 테스트 도구가 상대편을 위한 HotLoop 드라이버를 따로 만들 필요 없이 Gateway의 실시간 태그를 읽을 수 있습니다.
 
-On by default (`HOTLOOP_OPCUA_SERVER_ENABLED`), in the binary and in the Helm chart. It comes up with HotLoop authentication on and a login of its own, `opcua-reader`, which HotLoop makes with a generated password that Settings shows an admin (`GET /api/opcua/server`); it can read tags and values and nothing else. With HotLoop authentication off there are no users to log in as, so the server idles and says so (it does not refuse to start). If 4840 is taken by another OPC UA server on the box it idles and says so; a port you chose that cannot be bound is an error: opening a listener on a plant network is something a deployment does. Default port 4840. In the Helm charts the Services always publish 4840 (`opcuaServer.service.port`) and point at the container's named port, so a pod on the node's network that has to listen elsewhere (`opcuaServer.port`, because a CODESYS runtime holds the node's 4840) is still dialed on 4840 through its Service.
+기본으로 켜져 있습니다(`HOTLOOP_OPCUA_SERVER_ENABLED`). 바이너리와 Helm 차트 모두에 들어 있습니다. HotLoop 인증이 켜진 상태에서 자체 로그인 `opcua-reader`와 함께 시작합니다. 이 비밀번호는 HotLoop이 생성하며, 관리자는 설정에서 확인할 수 있습니다(`GET /api/opcua/server`). 이 사용자는 태그와 값을 읽을 수만 있고 그 밖의 일은 할 수 없습니다. HotLoop 인증이 꺼져 있으면 로그인할 사용자가 없으므로 서버는 대기하며 그렇다고 알립니다(시작을 거부하지는 않습니다). 4840을 같은 장비의 다른 OPC UA 서버가 쓰고 있어도 대기하며 그렇다고 알립니다. 다만 직접 고른 포트를 바인드할 수 없으면 오류입니다. 공장 네트워크에서 리스너를 여는 것은 배포가 하는 일이기 때문입니다. 기본 포트는 4840입니다. Helm 차트에서 Service는 항상 4840(`opcuaServer.service.port`)을 공개하고 컨테이너의 이름 있는 포트를 가리킵니다. 그래서 노드 네트워크의 Pod가 다른 포트에서 수신해야 하는 경우(CODESYS 런타임이 노드의 4840을 쓰고 있어서 `opcuaServer.port`를 쓰는 경우)에도 Service를 통해 4840으로 접속할 수 있습니다.
 
-**It reads and writes.** A client whose user holds `values.write` writes a tag marked writable, through Safe writes: see [Writing a tag](#writing-a-tag). It serves the history of every tag as well: see [History](#이력).
+**읽기도 쓰기도 합니다.** `values.write` 권한이 있는 사용자의 클라이언트는 쓰기 가능으로 표시된 태그에 Safe writes를 거쳐 쓸 수 있습니다. [태그에 쓰기](#태그에-쓰기)를 참조하십시오. 모든 태그의 이력도 제공합니다. [이력](#이력)을 참조하십시오.
 
 ## 공개되는 내용
 
@@ -99,36 +99,36 @@ Good은 연결된 장치에서, 현재 세션의 폴링으로, 읽기 값이 양
 
 삭제 전의 지연은 장식이 아닙니다. 라이브러리의 Browse는 노드의 참조 목록을 읽고 두 단계 사이에 잠금을 잡지 않은 채 각 대상을 조회하는데, 그 사이에 대상 하나가 사라지면 장치나 Objects 폴더가 없는 것처럼 *부모* 탐색이 `BadNodeIdUnknown`으로 실패합니다. 예전에는 노드를 바로 삭제했고, 태그가 제거되는 동안 장치를 탐색하거나 장치가 편집되는 동안 태그를 읽던 클라이언트가 실제로 있는 노드가 없다는 응답을 받을 수 있었습니다.
 
-## Writing a tag
+## 태그에 쓰기
 
-A client writes a tag's value the way it writes any OPC UA variable. The write goes through the same Safe writes gate every other door uses (the web UI, the API, an automation, MCP), so there is one set of rules and one audit trail. (The one other method the server answers is GetSecurityKeys, for the account that holds `pubsub.keys`: see [Security Key Service](#security-key-service). It returns keys and writes nothing.)
+클라이언트는 다른 OPC UA 변수에 쓰는 것과 같은 방식으로 태그 값을 씁니다. 이 쓰기는 다른 모든 진입로(웹 UI, API, 자동화, MCP)가 거치는 것과 같은 Safe writes 관문을 통과하므로, 규칙과 감사 기록이 하나뿐입니다. (서버가 응답하는 다른 메서드는 GetSecurityKeys 하나이며, `pubsub.keys` 권한이 있는 계정용입니다. [Security Key Service](#security-key-service)를 참조하십시오. 이 메서드는 키를 반환할 뿐 아무것도 쓰지 않습니다.)
 
-- the session's user must hold `values.write`, as `POST /api/write` needs. Such   a user is given the Operator role as well as Observer, and the node's   `UserAccessLevel` for that session then includes `CurrentWrite`. A viewer's   write is refused `BadUserAccessDenied`, and so is an anonymous session's;
-- the tag must be marked `writable`. A writable tag's node says so in its   `AccessLevel` (`CurrentWrite`) before a client tries, and any other tag   answers `BadNotWritable`;
-- `safety.allowWrites` decides whether anything can write at all (refused   `BadUserAccessDenied` when it is off), and the tag's range applies   (`BadOutOfRange`, never clamped);
-- a device that is not connected answers `BadNoCommunication`, and one that   takes the write and fails it answers `BadCommunicationError`;
-- every attempt, refused or not, is a row in the write audit with the user as   the actor and `opcua` as the source, and a certificate session writes as the   user its certificate is attached to.
+- 세션의 사용자는 `POST /api/write`가 요구하는 것과 같이 `values.write` 권한이 있어야 합니다. 이런 사용자에게는 Observer 역할에 더해 Operator 역할도 부여되며, 그 세션에서 노드의 `UserAccessLevel`에 `CurrentWrite`가 포함됩니다. 뷰어의 쓰기는 `BadUserAccessDenied`로 거부되고, 익명 세션도 마찬가지입니다.
+- 태그는 `writable`로 표시되어 있어야 합니다. 쓰기 가능한 태그의 노드는 클라이언트가 시도하기 전에 `AccessLevel`(`CurrentWrite`)로 이를 알립니다. 그 밖의 태그는 `BadNotWritable`로 응답합니다.
+- `safety.allowWrites`가 아예 쓰기를 허용할지 결정하고(꺼져 있으면 `BadUserAccessDenied`로 거부), 태그의 범위가 적용됩니다(`BadOutOfRange`. 값을 잘라 맞추지 않습니다).
+- 연결되지 않은 장치는 `BadNoCommunication`으로 응답하고, 쓰기를 받았으나 실패한 장치는 `BadCommunicationError`로 응답합니다.
+- 거부되었든 아니든 모든 시도는 쓰기 감사에 한 행으로 남으며, 실행자는 해당 사용자, 소스는 `opcua`입니다. 인증서 세션은 그 인증서가 연결된 사용자로서 씁니다.
 
-Values are in engineering units, as they are read: a tag scaled by 0.1 takes `80.5` and the device gets register 805. The property nodes (engineering units and range) and the history cannot be written.
+값은 읽을 때와 같은 공학 단위입니다. 0.1로 스케일된 태그는 `80.5`를 받고 장치에는 레지스터 805가 기록됩니다. 속성 노드(공학 단위와 범위)와 이력에는 쓸 수 없습니다.
 
 ## Security Key Service
 
-The server is also a Security Key Service for OPC UA PubSub (OPC 10000-14, section 8). A publisher or a subscriber, HotLoop's or anyone's, calls `GetSecurityKeys` on the PublishSubscribe object (`ns=0;i=14443`, method `ns=0;i=15215`) with a SecurityGroupId, a StartingTokenId (0 for the current key) and how many future keys it wants, and gets the policy, the first SecurityTokenId, the keys and the time to the next one. The keys rotate on their lifetime; see [Native drivers](/ko/iot/protocols/#opc-ua-pubsub-uadp) for the groups (`HOTLOOP_UADP_SKS_ENABLED`, on, and `HOTLOOP_UADP_SKS_GROUPS`) and for how a HotLoop publisher and subscriber fetch them.
+서버는 OPC UA PubSub용 Security Key Service이기도 합니다(OPC 10000-14, 8절). 퍼블리셔나 구독자(HotLoop의 것이든 다른 누구의 것이든)가 PublishSubscribe 오브젝트(`ns=0;i=14443`, 메서드 `ns=0;i=15215`)의 `GetSecurityKeys`를 SecurityGroupId, StartingTokenId(현재 키는 0), 원하는 미래 키의 개수와 함께 호출하면, 정책, 첫 SecurityTokenId, 키, 다음 키까지의 시간이 반환됩니다. 키는 수명에 따라 교체됩니다. 그룹(`HOTLOOP_UADP_SKS_ENABLED`(켜짐)과 `HOTLOOP_UADP_SKS_GROUPS`)과 HotLoop 퍼블리셔와 구독자가 키를 가져오는 방법은 [네이티브 드라이버](/ko/iot/protocols/#opc-ua-pubsub-uadp)를 참조하십시오.
 
-Who may call it:
+호출할 수 있는 대상은 다음과 같습니다.
 
-- a session on a **Sign and Encrypt** channel, as the specification asks; any other channel   gets `BadSecurityModeInsufficient`;
-- a HotLoop user who can sign in over OPC UA (tags.read and values.read) **and** holds   `pubsub.keys`. The admin role holds every permission; any other user is given   `pubsub.keys` in an explicit permission list (`users.manage`). The user's session has   the SecurityKeyServerAccess role, which holds Call and nothing else; the account is an   Observer besides, so it browses and reads what an Observer does;
-- for the groups the group's `users` list names, or any group when it names none. A group   that does not exist is answered `BadUserAccessDenied`, the same as one the user may not   have.
+- 사양이 요구하는 대로 **Sign and Encrypt** 채널의 세션. 다른 채널은 `BadSecurityModeInsufficient`를 받습니다.
+- OPC UA로 로그인할 수 있고(tags.read와 values.read) **그리고** `pubsub.keys` 권한이 있는 HotLoop 사용자. admin 역할은 모든 권한을 가집니다. 그 밖의 사용자에게는 명시적 권한 목록에서 `pubsub.keys`를 부여합니다(`users.manage`). 그 사용자의 세션에는 Call만 가진 SecurityKeyServerAccess 역할이 붙으며, 계정은 Observer이기도 하므로 Observer가 하는 만큼 탐색하고 읽습니다.
+- 그룹의 `users` 목록에 이름이 있는 그룹에 대해, 또는 이름이 하나도 없으면 모든 그룹에 대해. 존재하지 않는 그룹에는 `BadUserAccessDenied`로 응답하며, 사용자에게 허용되지 않은 그룹과 같은 응답입니다.
 
-This is the one method the server answers. Every call that returns keys is in the system log with the user and the group.
+이것이 서버가 응답하는 유일한 메서드입니다. 키를 반환하는 모든 호출은 사용자와 그룹과 함께 시스템 로그에 남습니다.
 
 ## 이력
 
 모든 태그 노드는 이력화되며 HistoryRead 접근 수준을 가집니다. 서버는 OPC UA HistoryRead 서비스에 HotLoop 자체의 이력, 즉 `/api/history`가 제공하는 것과 같은 읽기 값으로 응답하므로, OPC UA 연결 반대편의 클라이언트는 두 번째 데이터베이스 없이 Gateway가 보관한 내용을 읽습니다. 사용자에게는 값 읽기와 같은 권한(`tags.read`와 `values.read`)이 필요하며, 값 읽기와 같은 방식으로, 로그인할 때 한 번이 아니라 세션의 사용자에 대해 확인됩니다.
 
 - **Raw**(`ReadRawModifiedDetails`): 구간 안의 읽기 값으로, 각각 고유한 품질을 상태로, 고유한 타임스탬프를 가집니다. 시작이 끝보다 앞이면 정방향으로, 뒤이면 역방향으로 최신 값부터 읽습니다. 시작은 포함하고 끝은 제외하며(OPC UA 10000-11, 4.6절), 클라이언트가 경계를 요청하면 시작 시점 또는 그 직전의 읽기 값과 끝에서 구간 밖의 첫 읽기 값이 추가됩니다. `NumValuesPerNode`는 한 번의 호출이 노드 하나에 대해 돌려주는 개수이며, 그보다 많거나 10,000개를 넘으면 페이지로 나뉘어 오고 각 페이지에는 5분 동안 한 번만 쓸 수 있는 연속 지점이 붙습니다(동시에 최대 1,000개 유지). 아무것도 없는 구간은 `Good_NoData`입니다. 수정된 이력은 거부됩니다(`BadHistoryOperationUnsupported`). 여기서는 어떤 것도 수정되거나 삭제되지 않습니다.
-- **Processed** (`ReadProcessedDetails`): Average, Minimum, Maximum, Count,   Start, End and Total, over intervals of `ProcessingInterval` from the start   time, by Reading quality (README, "Reading quality"): only good readings   with a finite number count. An interval with none is `Good_NoData` (Count   says 0), and one with readings left out reads `Uncertain_DataSubNormal`, so   the number is never better than what was in it. Another aggregate is refused   for that node (`BadAggregateNotSupported`), a string tag has none, and a   window of more than 10,000 intervals or 500,000 readings is refused   (`BadTooManyOperations`) rather than cut short. Only a forward window with   both ends is answered.
+- **처리됨**(`ReadProcessedDetails`): Average, Minimum, Maximum, Count, Start, End, Total을 시작 시각부터 `ProcessingInterval` 간격으로 계산하며, 품질 처리는 Reading quality(README의 "Reading quality")를 따라 유한한 숫자가 있는 양호한 읽기만 셉니다. 양호한 읽기가 없는 구간은 `Good_NoData`이고(Count는 0), 읽기가 빠진 구간은 `Uncertain_DataSubNormal`로 읽히므로 숫자가 실제 내용보다 좋아 보이는 일은 없습니다. 다른 집계는 해당 노드에 대해 거부되고(`BadAggregateNotSupported`), 문자열 태그에는 집계가 없으며, 10,000개 구간이나 500,000개 읽기를 넘는 범위는 중간에 자르지 않고 거부됩니다(`BadTooManyOperations`). 양 끝이 있는 정방향 범위에만 응답합니다.
 - **At time**(`ReadAtTimeDetails`): 각 시각에 태그가 가지고 있던 값, 즉 그 시각 또는 그 이전의 마지막 읽기 값에 요청한 시각을 타임스탬프로 붙여 돌려줍니다. 읽기 값은 누군가 실제로 측정한 값이므로 보간하지 않으며, 태그의 첫 읽기 값보다 앞선 시각은 `Bad_NoData`입니다.
 - **이벤트**는 제공되지 않으며 `BadHistoryOperationUnsupported`입니다. 장치나 그 밖의 객체에도 이력이 없고, 속성 노드(`EngineeringUnits`, `EURange`)에는 HistoryRead가 없습니다.
 
@@ -187,7 +187,7 @@ OPC UA는 사용자뿐 아니라 애플리케이션도 인증합니다. 서버�
 
 **권한은 로그인할 때만이 아니라 사용할 때도 확인합니다.** 라이브러리는 탐색, 읽기, 구독 샘플마다 세션의 역할을 요청하며, 그 응답은 사용자 데이터베이스의 짧은 캐시(10초)에서 나옵니다. 사용 안 함으로 바뀌거나 삭제되거나 권한을 잃은 사용자는 클라이언트가 다시 연결할 때가 아니라 그 간격 안에 활성 세션에서 접근 권한을 잃고, 모니터링 항목은 Bad로 바뀝니다. 조회에 실패하면 "아니오"로 취급합니다.
 
-**Anonymous sessions are off** (`HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS`) and no anonymous token is offered unless opted into, with a startup warning. X.509 user identity tokens are on, and are offered unless `HOTLOOP_OPCUA_SERVER_ALLOW_X509` is set to `false` (see [X.509 user certificates](#x509-user-certificates)). If HotLoop's own authentication is off (`HOTLOOP_AUTH_INSECURE`) there are no users to log in as, and the server refuses to start unless anonymous access is opted into.
+**익명 세션은 꺼져 있습니다**(`HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS`). 명시적으로 켜지 않으면 익명 토큰은 제공되지 않으며, 켜면 시작할 때 경고가 나옵니다. X.509 사용자 ID 토큰은 켜져 있고, `HOTLOOP_OPCUA_SERVER_ALLOW_X509`를 `false`로 설정하지 않는 한 제공됩니다([X.509 사용자 인증서](#x509-사용자-인증서) 참조). HotLoop 자체 인증이 꺼져 있으면(`HOTLOOP_AUTH_INSECURE`) 로그인할 사용자가 없으므로, 익명 접근을 명시적으로 켜지 않는 한 서버는 시작을 거부합니다.
 
 로그인에 성공하면 HTTP 로그인과 같은 방식으로 시스템 로그에 기록됩니다. 로그인 실패는 인증되지 않은 호출자가 감사 추적을 채울 수 없도록 이유와 함께 프로세스 로그에만 기록됩니다. 비밀번호 확인은 한 번에 최대 4건만 실행됩니다. 각각이 일부러 느리게 만든 bcrypt 비교이고, OPC UA에는 HTTP 앞단에 있는 것 같은 속도 제한기가 없기 때문입니다. 그 밖에는 HTTP 로그인과 마찬가지로 잠금이나 속도 제한이 없습니다.
 
@@ -195,29 +195,29 @@ OPC UA는 사용자뿐 아니라 애플리케이션도 인증합니다. 서버�
 
 **HotLoop이 허용하는 모든 길이의 비밀번호, 최대 72바이트(bcrypt의 한도)까지 로그인할 수 있습니다.** 이전 릴리스에서는 65~72바이트 비밀번호가 웹 UI에는 로그인되었지만 여기서는 되지 않았습니다(`BadIdentityTokenRejected`). 길이에 비밀번호와 32바이트 서버 nonce가 함께 계산되어 비밀번호는 64바이트까지였습니다. RSA나 사양 어디에도 이를 요구하는 내용이 없습니다. 토큰은 필요한 만큼의 블록으로 암호화되고 디코더는 이미 모든 블록을 읽습니다. 이제 검사는 길이가 32 이상이고 실제로 복호화된 바이트 수를 넘지 않는지를 확인하며, 이는 다음에 만들어지는 버퍼의 크기를 정하므로 원래 이 검사가 보장하려던 것입니다. 도착한 것보다 많다고 주장하는 길이는 여전히 거부되므로, 클라이언트가 서버에게 보내지 않은 만큼을 할당하게 만들 수 없습니다. 업스트림 `main`(2026-11-16 확인)에는 아직 그 제한이 있으며, 이 변경은 HotLoop-io/opcua의 풀 리퀘스트로 업스트림에 제안되어 있습니다.
 
-**RsaEncryptedSecret, the format OPC UA asks for over 64 bytes.** OPC 10000-4 7.40.4 says a client encrypts a password longer than 64 bytes on an RSA security policy as an RsaEncryptedSecret (7.40.2.4), not in the legacy format. The OPC Foundation's own client does exactly that, and so does HotLoop's OPC UA client now. The server reads both. It looks at the start of the token first: an RsaEncryptedSecret is checked for its security policy, its certificate, its signing time, its signature, its padding and the session's nonce, and gives up the password only when all of them hold; anything else goes to the legacy decoder, so a client that sends the legacy format over 64 bytes still signs in. Every RSA policy is covered, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` and `Aes256_Sha256_RsaPss`, and `Basic128Rsa15` and `Basic256` when they are switched on. It is proved against the OPC Foundation's Reference Server and ConsoleReferenceClient (UA-.NETStandard 2.0.2) in both directions, with a user whose password is 10, 64, 65, 72, 100 and 200 bytes.
+**RsaEncryptedSecret, 64바이트를 넘을 때 OPC UA가 요구하는 형식.** OPC 10000-4 7.40.4는 RSA 보안 정책에서 64바이트보다 긴 비밀번호를 보낼 때 클라이언트가 기존 형식이 아니라 RsaEncryptedSecret(7.40.2.4)으로 암호화한다고 정합니다. OPC Foundation의 자체 클라이언트가 바로 그렇게 하며, 이제 HotLoop의 OPC UA 클라이언트도 그렇게 합니다. 서버는 둘 다 읽습니다. 먼저 토큰의 시작을 봅니다. RsaEncryptedSecret은 보안 정책, 인증서, 서명 시각, 서명, 패딩, 세션의 nonce를 확인하고, 모두 맞을 때만 비밀번호를 내줍니다. 그 외에는 기존 디코더로 넘어가므로, 64바이트를 넘는 기존 형식을 보내는 클라이언트도 계속 로그인됩니다. 모든 RSA 정책을 다루며, `Basic256Sha256`, `Aes128_Sha256_RsaOaep`, `Aes256_Sha256_RsaPss`, 그리고 켜져 있을 때의 `Basic128Rsa15`와 `Basic256`이 포함됩니다. OPC Foundation의 Reference Server와 ConsoleReferenceClient(UA-.NETStandard 2.0.2)를 상대로, 비밀번호가 10, 64, 65, 72, 100, 200바이트인 사용자로 양방향 모두 검증했습니다.
 
-### X.509 user certificates
+### X.509 사용자 인증서
 
-A client can sign in with a certificate instead of a password. On by default (`HOTLOOP_OPCUA_SERVER_ALLOW_X509`, chart `opcuaServer.allowX509`): the server offers the Certificate user token on its secured endpoints and says so at start. Set it to `false` and no endpoint offers one and a certificate login is refused.
+클라이언트는 비밀번호 대신 인증서로 로그인할 수 있습니다. 기본으로 켜져 있으며(`HOTLOOP_OPCUA_SERVER_ALLOW_X509`, 차트에서는 `opcuaServer.allowX509`), 서버는 보안 엔드포인트에서 Certificate 사용자 토큰을 제공하고 시작할 때 그렇게 알립니다. `false`로 설정하면 어떤 엔드포인트도 제공하지 않고 인증서 로그인은 거부됩니다.
 
-**How a certificate maps to a user.** An admin attaches the certificate to a HotLoop user: Settings, OPC UA certificates, Attach a certificate (or the API, `POST /api/users/{username}/certificates`, or the `add_user_certificate` MCP tool). The registry keeps the public certificate, its SHA-256 thumbprint, who attached it and when, whether it is revoked, and when it last signed in. A client that presents it and proves it holds the private key signs in **as that user**. Nothing else is configured and nothing about the certificate itself is trusted: the common name is not looked at, there is no CA to operate, and a certificate nobody attached does nothing.
+**인증서가 사용자에 대응되는 방식.** 관리자가 인증서를 HotLoop 사용자에게 연결합니다. 설정, OPC UA 인증서, 인증서 연결에서 하며(또는 API `POST /api/users/{username}/certificates`, 또는 MCP 도구 `add_user_certificate`) 레지스트리는 공개 인증서, SHA-256 지문, 연결한 사람과 시각, 취소 여부, 마지막 로그인 시각을 보관합니다. 그 인증서를 제시하고 개인 키를 가지고 있음을 증명하는 클라이언트는 **그 사용자로** 로그인합니다. 다른 설정은 필요 없고 인증서 자체의 어떤 것도 신뢰하지 않습니다. 일반 이름은 보지 않고, 운영할 CA도 없으며, 아무도 연결하지 않은 인증서는 아무 일도 하지 않습니다.
+
+**토큰이 담는 것.** 클라이언트는 자신의 인증서와 그것을 발급한 인증서들을 이어서 보낼 수 있으며, 첫 번째가 연결된 인증서이고 나머지는 무시됩니다.
 
 **키 증명.** 라이브러리는 서버 인증서와 세션 nonce에 대한 토큰의 서명을 확인하며, 이는 개인 키를 가진 쪽만 만들 수 있습니다. 다른 키의 서명과 함께 제시된 인증서는 거부됩니다.
 
-**Proof of the key.** The library checks the token's signature over the server certificate and the session nonce, which only the holder of the private key can make; a certificate presented with a signature from another key is refused.
+**할 수 있는 일.** 정확히 그 사용자가 할 수 있는 일입니다. 로그인하려면 사용자가 활성화되어 있고 비밀번호 로그인과 같은 쌍인 `tags.read`와 `values.read` 권한이 있어야 하며, 세션은 비밀번호 세션처럼 10초마다 확인됩니다. 비활성화되거나 권한을 잃은 사용자는 그 간격 안에 진행 중인 인증서 세션을 잃습니다. 쓰기도 비밀번호 세션과 같이 그 사용자로서, 그 사용자에게 `values.write` 권한이 있는 곳에서만 가능합니다([태그에 쓰기](#태그에-쓰기) 참조).
 
-**What it may do.** Exactly what the user may do. The sign-in needs the user to be enabled and to hold `tags.read` and `values.read`, the same pair as a password login, and the session is checked every 10 seconds like one: a user who is disabled or loses the permission loses a live certificate session within that interval. It writes like a password session does: as the user, and only where that user holds `values.write` (see [Writing a tag](#writing-a-tag)).
+**거부되며 이유는 로그에 남습니다.** 등록되지 않았거나, 취소되었거나, 만료되었거나, 아직 유효하지 않거나, 사용자가 없어졌거나, 사용 안 함이거나, 권한이 없는 인증서는 모두 같은 응답 `BadUserAccessDenied`를 받으므로 클라이언트는 어느 경우인지 알 수 없습니다. 이유는 프로세스 로그와 감사 추적에 남습니다.
 
-**Refused, with a reason in the log.** A certificate that is not registered, is revoked, has expired, is not valid yet, or whose user is gone, disabled or without the permission gets `BadUserAccessDenied`, the same answer for all of them, so a client learns nothing about which. The reason goes to the process log and the audit trail.
+**취소.** 같은 화면에서 취소하세요(또는 `POST .../{thumbprint}/revoke`). 즉시 로그인이 중단되고, 그 인증서로 열린 세션은 10초 안에 종료됩니다. 취소된 인증서는 취소한 사람과 시각과 함께 목록에 남으므로, 거부된 로그인은 "알 수 없음"이 아니라 "취소됨"으로 읽힙니다. 잊으려면 삭제하세요. 백업에는 취소 내역을 포함한 레지스트리가 담깁니다.
 
-**Revoking.** Revoke it on the same screen (or `POST .../{thumbprint}/revoke`). It stops signing in at once and a session open with it ends within 10 seconds. A revoked certificate stays listed, with who revoked it and when, so a refused login reads "revoked" and not "unknown"; delete it to forget it. Backups carry the registry, revocations included.
+**감사.** 인증서 로그인은 모두 사용자, 인증서의 지문과 주체, 클라이언트 애플리케이션을 적은 로그북 항목(카테고리 auth)입니다. 거부도 이유와 함께 항목으로 남습니다. 같은 거부를 되풀이하는 클라이언트는 시도마다가 아니라 그 인증서와 이유에 대해 1분에 한 항목만 쓰며, 모든 거부는 그래도 프로세스 로그에 남습니다. 인증서의 연결, 취소, 삭제도 수행한 사람과 함께 항목이 됩니다. 개인 키는 어느 항목에도 없고 HotLoop은 개인 키를 가지지 않습니다. 공개 인증서만 전송되거나 저장됩니다.
 
-**Audit.** Every certificate sign-in is a logbook entry (category auth) naming the user, the certificate's thumbprint and subject, and the client application. Every refusal is one too, with the reason. A client retrying the same refusal writes one entry a minute for that certificate and reason, not one a try; every refusal is still in the process log. Attaching, revoking and deleting a certificate are entries with who did it. The private key is never in any of them, and HotLoop never has one: only public certificates are sent or stored.
+**애플리케이션 신뢰 목록과 다릅니다.** `<PKI_DIR>/trusted/`에 있는 클라이언트 애플리케이션 인증서는 클라이언트가 보안 채널을 열 수 있게 할 뿐 로그인이 아닙니다. 사용자 인증서는 다른 객체로, 사람의 것이며 사용자에게 연결됩니다. 클라이언트 쪽에서는 하나의 인증서가 둘 다에 쓰일 수 있지만, 서버는 이를 두 가지 행위로 다룹니다.
 
-**Not the application trust list.** A client application certificate in `<PKI_DIR>/trusted/` lets the client open a secure channel; it is not a login. A user certificate is a different object: a person's, attached to a user. One certificate can serve as both on the client side, but the server treats them as two acts.
-
-**HotLoop's own client** signs in this way too: see `userCertificate` and `userPrivateKey` in [Native drivers](/ko/iot/protocols/#opc-ua).
+**HotLoop 자체 클라이언트**도 이 방식으로 로그인합니다. [네이티브 드라이버](/ko/iot/protocols/#opc-ua)의 `userCertificate`와 `userPrivateKey`를 참조하세요.
 
 ### 서버 진단은 제거되었습니다
 
@@ -261,7 +261,7 @@ UaExpert나 다른 클라이언트에서는 다음과 같이 합니다.
 HotLoop 쪽에서 Ignition보다 먼저 할 일입니다.
 
 1. 서버를 켜고 `HOTLOOP_OPCUA_SERVER_ENDPOINT_HOST`를 Ignition이 Gateway에 접속할 때 쓰는 이름으로 설정합니다. 그 이름은 서버가 알리는 모든 엔드포인트 URL과 인증서에 들어갑니다.
-2. Create a HotLoop user for Ignition with the **viewer** role (an admin does it    with `POST /api/users`; see [Authentication and users](/ko/iot/authentication/)). Any role with `tags.read` and    `values.read` signs in. Give it `values.write` as well (the operator role has    it) and Ignition can write the tags marked writable.
+2. Ignition용 HotLoop 사용자를 **viewer** 역할로 만듭니다(관리자가 `POST /api/users`로 합니다. [인증과 사용자](/ko/iot/authentication/) 참조). `tags.read`와 `values.read` 권한이 있는 역할이면 로그인됩니다. `values.write`도 부여하면(operator 역할에는 있습니다) Ignition이 쓰기 가능으로 표시된 태그에 쓸 수 있습니다.
 
 Ignition Gateway(포트 8088의 웹 UI)에서는 다음과 같이 합니다.
 
@@ -306,9 +306,9 @@ Ignition Gateway(포트 8088의 웹 UI)에서는 다음과 같이 합니다.
 
 `None`은 `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE`를 설정하지 않으면 제공되지 않으며, 시험하지 않았습니다.
 
-## Switching it off and on
+## 끄고 켜기
 
-An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.opcuaServerEnabled`, true or false). Off closes the port at once and disconnects every client, and a client that tries is refused; on opens it again and it serves the live tags, with no restart. The choice is kept in the database, wins over `HOTLOOP_OPCUA_SERVER_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (its port is taken, or HotLoop sign-in is off and there are no users to log in as). Every change is on the record in the system log with who made it.
+관리자는 설정의 기본 제공 서비스에서, 또는 MCP의 `save_settings`(`ui.opcuaServerEnabled`, true 또는 false)로 끄거나 다시 켤 수 있습니다. 끄면 포트가 즉시 닫히고 모든 클라이언트의 연결이 끊어지며 접속을 시도하는 클라이언트는 거부됩니다. 켜면 포트가 다시 열리고 재시작 없이 라이브 태그를 제공합니다. 이 선택은 데이터베이스에 저장되고 `HOTLOOP_OPCUA_SERVER_ENABLED`보다 우선하며 재시작과 업그레이드 후에도 유지됩니다. 이 변수는 한 번도 선택한 적 없는 설치의 기본값일 뿐입니다. 항목에는 실행 중인지 표시되고, 켜져 있는데 실행되지 않는다면 그 이유(포트가 사용 중이거나, HotLoop 로그인이 꺼져 있어 로그인할 사용자가 없음)가 표시됩니다. 모든 변경은 누가 했는지와 함께 시스템 로그에 기록됩니다.
 
 ## 구성
 
@@ -324,7 +324,7 @@ An admin turns it off or back on from Settings, Built-in services, or with MCP's
 | `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE` | `false` | SecurityPolicy None을 제공합니다. 시작할 때 경고합니다 |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS` | `false` | ID가 없는 세션을 받습니다. 시작할 때 경고합니다 |
 | `HOTLOOP_OPCUA_SERVER_TRUST_ALL_CLIENT_CERTS` | `false` | 클라이언트 인증서 승인을 건너뜁니다. 시작할 때 경고합니다 |
-| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `true` | Offer the Certificate user token: a client signs in with a certificate attached to a user ([X.509 user certificates](#x509-user-certificates)). Noted at startup |
+| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `true` | Certificate 사용자 토큰을 제공합니다. 클라이언트는 사용자에게 연결된 인증서로 로그인합니다([X.509 사용자 인증서](#x509-사용자-인증서)). 시작할 때 알립니다 |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` | `false` | 오래된 클라이언트를 위해 권장되지 않는 `Basic128Rsa15`와 `Basic256` 정책을 제공합니다([전송](#전송)). 시작할 때 경고합니다 |
 | `HOTLOOP_OPCUA_SERVER_MAX_SESSIONS` | `20` | 0 = 제한 없음 |
 | `HOTLOOP_OPCUA_SERVER_MAX_SUBSCRIPTIONS` | `200` | 0 = 제한 없음 |

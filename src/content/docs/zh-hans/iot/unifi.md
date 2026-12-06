@@ -5,7 +5,7 @@ description: "把 UniFi 控制台的交换机、端口、PoE、WAN 故障切换�
 
 工厂的网络也是设备。PLC 不再响应时，第一个问题是“是 PLC 的问题，还是它所接交换机端口的问题”，而到现在为止，答案一直在某个人手机上的 UniFi 应用里。所以 HotLoop 直接读取 UniFi 控制台本身：每台交换机、每个端口、PoE 功耗、WAN 链路和站点的健康状况，都作为普通变量。这样，报警、趋势、实体、自动化、OPC UA 和 MCP 都可以直接使用这些变量，无需知道 UniFi 的存在。
 
-This is the driver, the OT watch on top of it, the screens, the events stream and the first commands (U1 to U5 on the [roadmap](/zh-hans/roadmap/)). **It reads the network, and it changes it only when a person has armed a tag for it.** Every tag is made read-only. The few points that are commands (below, "Commands") go through Safe writes like any tag: nothing sends one until somebody marks that tag writable, and a console account that is View Only is refused by the console itself. For everything except the commands the account it uses can be View Only.
+这是驱动、其上的 OT 监控、界面、事件流和最初的几条命令（见[路线图](/zh-hans/roadmap/)中的 U1 到 U5）。**它读取网络，只有在有人为它启用了某个变量时才会修改网络。** 每个变量创建时都是只读的。少数属于命令的点（见下文“命令”）和其他变量一样经过 Safe writes：在有人把该变量标记为可写之前，什么都不会发出，而 View Only 的控制台账户会被控制台本身拒绝。除命令之外，其余一切使用的账户可以是 View Only。
 
 ## 添加控制台
 
@@ -59,12 +59,12 @@ This is the driver, the OT watch on top of it, the screens, the events stream an
 | `d.<mac>.fw` | 文本 | 固件版本 |
 | `d.<mac>.wan<N>.up` | bool, connectivity | 按网关自己的健康检查（先看 `last_wan_interfaces`，再看 `last_wan_status`），WAN N 是**存活**的。不是 WAN 块里的 `up`，那个只表示已配置。两者都不提供的控制台读为坏值，绝不会是 up |
 | `d.<mac>.wan<N>.latency_ms` | float, ms | 它的延迟，仅在 WAN 存活时有效 |
-| `d.<mac>.wan<N>.rx_bps`, `.tx_bps` | float, bit/s | What the WAN is carrying now, download and upload, from the gateway's own `rx_bytes-r` and `tx_bytes-r` on the WAN block. Good only while the WAN is alive. The Overview draws a trace for each |
+| `d.<mac>.wan<N>.rx_bps`, `.tx_bps` | float, bit/s | WAN 当前的承载量，下载和上传，来自网关自己在 WAN 块上的 `rx_bytes-r` 和 `tx_bytes-r`。仅在 WAN 存活时有效。概览为每一项画出一条走势线 |
 | `d.<mac>.wan<N>.availability_pct` | float, % | 按网关自己的监控在其统计窗口（一天）内得出的可用率，在它提供时才有 |
 | `d.<mac>.wan.active` | 文本 | 哪条 WAN 在承载流量：上行链路所用的 WAN（若存活），否则是第一条存活的 WAN，没有则为 `none` |
 | `d.<mac>.wan.failover` | bool, problem | 流量走的不是第一条 WAN：工厂正在使用备用线路 |
 | `p.<mac>.<nn>.up` | bool, connectivity | 端口链路 |
-| `p.<mac>.<nn>.enabled` | bool | The port is turned on. Writable: `false` turns the port off (see Commands) |
+| `p.<mac>.<nn>.enabled` | bool | 端口已开启。可写：`false` 关闭端口（见命令） |
 | `p.<mac>.<nn>.speed_mbps` | int, Mbit/s | 链路速率；无链路的端口为 0，属正常 |
 | `p.<mac>.<nn>.rx_bps`, `.tx_bps` | float, bit/s | 流量 |
 | `p.<mac>.<nn>.errors` | int | 接收与发送错误之和 |
@@ -87,7 +87,7 @@ Edge Relay 也可以轮询控制台。它读取其设备文件中声明的变量
 
 ## 命令
 
-Eight kinds of point are commands. Each is created read-only like every other tag, and does nothing until someone marks it writable. The account HotLoop logs in with has to be a local Administrator for these; as View Only the console answers HTTP 403 and HotLoop says so, and nothing changes.
+有八种点是命令。每一种创建时都和其他变量一样是只读的，在有人把它标记为可写之前不会做任何事。对这些命令，HotLoop 登录所用的账户必须是本地 Administrator；如果是 View Only，控制台会返回 HTTP 403，HotLoop 会如实说明，并且不会更改任何东西。
 
 | 变量 | 写入 | 控制台的动作 |
 |---|---|---|
@@ -95,14 +95,14 @@ Eight kinds of point are commands. Each is created read-only like every other ta
 | `d.<mac>.restart` | `true` | 在设备下次上报时将其重启。`false` 什么也不做。读为 0。 |
 | `p.<mac>.<nn>.power_cycle` | `true` | 先关闭再开启该端口的 PoE。`false` 什么也不做。读为 0。 |
 | `p.<mac>.<nn>.poe_mode` | `auto`、`off`、`pasv24` 或 `passthrough` | 设置端口的 PoE 模式。交换机的其他端口设置会先被读取，并随改动一起发回，所以不会丢失任何设置。在承载网络的端口上 `off` 会被拒绝，电源循环也是如此。 |
-| `p.<mac>.<nn>.enabled` | `false` or `true` | Turns the port off, or back on. A port that carries the network (an uplink, or one another piece of equipment hangs off) is never turned off, as for a power cycle. Turning it back on removes what the console added, so a port that had no settings goes back to having none, and a name or any other setting somebody gave the port stays. |
-| `n.<network>.unknown_port_enabled` | `false` or `true` | `false` turns off the switch port of the newest unknown wired device on an OT network, so a stranger plugged into the SCADA switch is off it, not just named. It is refused when the stranger is not alone on the port, when it is on a port that carries the network, and when the device is not wired. `true` turns back on every port turned off this way. Reads 1 while none is off. |
+| `p.<mac>.<nn>.enabled` | `false` 或 `true` | 关闭端口，或重新打开。承载网络的端口（上行链路，或挂着其他设备的端口）永远不会被关闭，与断电重启一样。重新打开会移除控制台添加的内容，因此原本没有设置的端口会恢复为没有设置，而别人给端口起的名字或其他设置会保留。 |
+| `n.<network>.unknown_port_enabled` | `false` 或 `true` | `false` 会关闭 OT 网络上最新的未知有线设备所在的交换机端口，这样插在 SCADA 交换机上的陌生设备就被断开了，而不只是被命名。如果陌生设备不是该端口上唯一的设备、该端口承载着网络，或设备不是有线的，则会被拒绝。`true` 会重新打开以这种方式关闭的所有端口。没有端口被关闭时读为 1。 |
 | `w.<id>.enabled` | `true` 或 `false` | 开启或关闭一个无线网络。只发送这一个字段，所以密码和其他所有设置都保持不变。`<id>` 是控制台给该网络的 ID，改名不会改变它。 |
 | `c.<mac>.blocked` | `true` 或 `false` | 阻止被监视的客户端接入网络，或让它重新接入。该点只对控制台见过的客户端存在。 |
 
 它没有定位、没有 PoE 模式、也没有端口禁用，其客户端操作只有访客授权（不能阻止），而且 Wifi Broadcast 的更新会替换整个网络。它还需要 API 密钥，也就是第二个凭据。所以 HotLoop 像网页界面那样，通过控制台自己的命令发送所有这些，一切共用一个会话和一次登录。
 
-**How a port is turned off.** The console's own "Disabled" port state is a port override with `port_security_enabled` on and nothing on its list of allowed MAC addresses (`port_security_mac_address` empty): no device may pass. The console then writes `forward: "disabled"` and `tagged_vlan_mgmt: "block_all"` itself, and the port table reads `enabled` false. A port override of `forward: "disabled"` on its own is stored back as `all`, and the console has no built-in Disabled port profile (`rest/portconf` is empty) to point a port at, which is why 10.6 looked as if it could not do it. Taking the override back off turns the port on.
+**端口是怎样被关闭的。** 控制台自己的“Disabled”端口状态，是一个端口覆盖：`port_security_enabled` 开启，且允许的 MAC 地址列表为空（`port_security_mac_address` 为空），任何设备都不能通过。随后控制台自己写入 `forward: "disabled"` 和 `tagged_vlan_mgmt: "block_all"`，端口表把 `enabled` 读为 false。只有 `forward: "disabled"` 的端口覆盖会被存回为 `all`，而且控制台没有内置可指派给端口的 Disabled 端口配置（`rest/portconf` 为空），这就是 10.6 看起来做不到的原因。把覆盖再移除，端口就开启了。
 
 电源循环可能伤害工厂（一个每两分钟重启一次 PLC 的自动化会烧坏它的电源），所以无论谁提出请求，都遵守两条规则：同一个端口 15 分钟内最多循环一次（上次循环的时间保存在数据库中，所以重启不会让它被忘记，而时间无法核实的循环会被拒绝），并且承载网络的端口绝不循环。那是上行链路，以及按控制台自己的拓扑有其他设备挂在其下的任何端口；给 5G 备用线路供电的端口就是其中之一。拒绝时会说明是哪条规则。被控制台自己拒绝的命令不会消耗冷却时间。
 
@@ -131,7 +131,7 @@ Eight kinds of point are commands. Each is created read-only like every other ta
 
 把一个网络标记为 OT（`PUT /api/unifi/{id}/networks/{network}`，请求体为 `{"ot": true}`），然后接受其中已有的设备：一次调用接受当前的全部（`POST .../accept-all`），或者一台一台接受。标记之后会在 `n.<network>.unknown` 上生成报警 **“Unknown device on SCADA”**，优先级 1。最新的陌生设备会在 `n.<network>.unknown_last` 中被点名，附带它的 MAC、它自称的名字、IP，以及它接入所用的交换机端口或 SSID。
 
-A known device can be **watched** (`"watch": true`): it gets the same tags and the same off-the-network alarm as a linked one. A watched device that is on a cable belongs on the switch port it was plugged into when it was accepted, and a second alarm, **"PLC-07 on a different port"**, raises when it turns up anywhere else: another port, another switch, or the air. Somebody moved the cable, or somebody is on the rack. Moved on purpose? Accept it again as it is, with `{"watch": true, "rehome": true}`, and that port is its home. A device accepted in its first seconds on the network, before the console has placed it on a port, takes its home from the port the console first puts it on. A PLC is watched. A maintenance laptop that's allowed on but comes and goes is known and not watched, or it pages somebody every time it leaves.
+已知设备可以被**监视**（`"watch": true`）：它获得与已关联设备相同的变量和相同的离开网络报警。接在线缆上的受监视设备，属于它被接受时所插的交换机端口；当它出现在其他任何地方（另一个端口、另一台交换机或无线）时，会触发第二个报警**“PLC-07 on a different port”**。有人动了线缆，或者有人在机架里。是有意移动的？以现状再次接受它，使用 `{"watch": true, "rehome": true}`，那个端口就成了它的归属。在加入网络的头几秒内、控制台还没为它指派端口之前被接受的设备，以控制台最先指派的端口为归属。PLC 是受监视的。获准接入但时来时走的维护笔记本是已知设备，不受监视，否则它每次离开都会通知某个人。
 
 这些报警是普通的报警定义。可以搁置、确认、发送到 Discord、编辑它们的延时。取消监视、关联或 OT 标记，HotLoop 就会撤掉它为此创建的报警，所以没人再读的变量不会让一条报警一直开着。管理员手写的报警则绝不会被碰。
 
@@ -144,14 +144,14 @@ A known device can be **watched** (`"watch": true`): it gets the same tags and t
 | `n.<network>.clients` | int | 当前在网络上的客户端数，按上面的判定为在线。每个 LAN 网络都有一个 |
 | `n.<network>.unknown` | int | 在 OT 网络上：不在其已知列表中的在线客户端 |
 | `n.<network>.unknown_last` | 文本 | 其中最新的一个，用文字描述。没有时为空 |
-| `n.<network>.unknown_port_enabled` | bool | On an OT network: 1 while no port has been turned off for an unknown device through it. Writable (see Commands) |
+| `n.<network>.unknown_port_enabled` | bool | 在 OT 网络上：没有任何端口因未知设备而被关闭时为 1。可写（见命令） |
 | `c.<mac>.online` | bool, connectivity | 在网络上的受监视或已关联客户端 |
 | `c.<mac>.ip` | 文本 | 它的 IP，即控制台最后一次看到的 |
 | `c.<mac>.sw_mac`, `.sw_port` | 文本, int | 有线客户端所在的交换机和端口。网线拔掉后仍会保留：它*曾经*在哪里才是关键 |
 | `c.<mac>.port_up` | bool, connectivity | 该端口的链路。交换机本身从控制台上掉线时为坏值，因为那时没人知道 |
 | `c.<mac>.last_seen_s` | int, s | 控制台上一次看到它至今的秒数 |
-| `c.<mac>.home` | text | The switch and port it belongs on: where it was when it was accepted as watched (or accepted again with `"rehome": true`) |
-| `c.<mac>.moved` | bool, problem | It is on the network from any port but its home, or from the air when it belongs on a cable. Off the network is not moved: that is the offline alarm's |
+| `c.<mac>.home` | text | 它应当所在的交换机和端口：它被接受为受监视设备时（或以 `"rehome": true` 再次接受时）所在的位置 |
+| `c.<mac>.moved` | bool, problem | 它从其归属之外的任何端口接入网络，或本应接在线缆上却来自无线。离开网络不算移动：那是离线报警的事 |
 
 `<network>` 是控制台中该网络的 ID，所以在应用里给 SCADA 改名不会破坏任何东西。被标记为 OT、之后被控制台删除的网络会带着这个原因读为坏值，绝不会是悄悄的零。控制台从未见过的客户端读为 `online` 0，其余为坏值，并且会说明这一点。
 
@@ -165,7 +165,7 @@ A known device can be **watched** (`"watch": true`): it gets the same tags and t
 
 UniFi 标签页有六个视图和一个控制台选择器。其中的所有内容都是驱动最近一次对控制台的读数，所以让它一直开着不会给控制台增加任何负担，也不会是招来 429 的原因。它每隔几秒向 HotLoop 再询问一次，只在有变化时才重绘，所以有人滚动到角落的地图会停留在他们放的位置。
 
-- **Overview.** One card per console. At the top of a gateway's is the WAN   strip: a segment per WAN, green when the gateway's own health check says   it's alive, red when it isn't, the one carrying traffic outlined. When the   site is running on a backup the whole strip goes amber and says which one   and since when. That "since" is when HotLoop first read it that way, not when   the gateway switched, and a HotLoop that started while the site was already   on the 5G says so from its own start. We won't print a time we don't have.   Below it: devices online, clients wired and wireless, clients per network,   the devices the console has lost, and the latest events. A WAN the console   says nothing about is gray and says "no liveness reported", never green.   Every WAN that reports a latency has a trace beside the number, the same   line the entity tiles draw, from HotLoop's own buffer of that tag. Every live WAN   also has a download and an upload, each with its own trace, from the gateway's   own counters, in Mbit/s or Gbit/s. An admin   gets **Create the usual alarms** at the bottom of the card, see   [the starter alarms](#起始报警).
+- **概览。** 每个控制台一张卡片。网关卡片的顶部是 WAN 条：每个 WAN 一段，网关自己的健康检查说它存活时为绿色，否则为红色，承载流量的那一段带轮廓。站点在备用线路上运行时，整条变为琥珀色，并说明是哪一条以及从什么时候开始。这个“从什么时候”是 HotLoop 第一次读到这种状态的时刻，不是网关切换的时刻；站点已经在 5G 上时才启动的 HotLoop，会说明是从它自己启动时开始。我们不会打印我们没有的时间。下面是：在线设备、有线和无线客户端、各网络的客户端、控制台丢失的设备，以及最新事件。控制台没有任何说明的 WAN 为灰色，并显示“未报告存活状态”，绝不会是绿色。每个报告延迟的 WAN 在数字旁边都有一条走势线，与实体磁贴画的线相同，来自 HotLoop 自己对该变量的缓冲。每个存活的 WAN 还有下载和上传，各有自己的走势线，来自网关自己的计数器，单位为 Mbit/s 或 Gbit/s。管理员会在卡片底部看到**创建常用报警**，见[初始报警](#起始报警)。
 - **地图。** 从网关出发，由左向右。每次都以相同的方式布局（整齐的树形，没有物理模拟，相同的输入得到相同的像素），所以在墙上的看板上不会抖动。线缆就是控制台自己的 `downlink_table`：一台交换机接在另一台上，仅仅因为控制台这么说。没有任何记录说明它接在哪里的设备会单独存在，并显示“no uplink listed”。我们不会凭猜测把它挂到网关上，然后在 PLC 的网络通向哪里这件事上出错。有线客户端放在控制台学到它们的交换机和端口上，无线客户端放在它们的 AP 和 SSID 上，数量显示在卡片上的一个标签里。点击一个设备，不在它下游的一切都会变暗，侧面板会列出在它下游的内容、它的客户端，以及它所供电的 Plant 树上的产线：关联到它下方某个客户端的 HotLoop 设备，每个都带有它所在的设备路径。地图可以缩放和移动：双指捏合、单指拖动、按住 ctrl 滚动或在触控板上围绕指针捏合，或者使用加号、减号和 Fit 按钮，从整幅地图放大到最多八倍。它是纯 SVG，所以在任何缩放比例下都保持清晰，在界面刷新时，您放置的位置也保持不变。以某个设备为终点的拖动不会选中它。**Plant overlay** 把关联到某个客户端的 HotLoop 设备放进 Plant 树上每条产线各自的虚线框中，位于网络右侧，并标有产线路径，每个设备都有一条线连到它所插的交换机端口，以及网络对它的说法（up、down 或未见到）和 HotLoop 对它的说法。已关联但不属于任何产线的设备在名为“Not on the Plant tree”的框里。打开之后它保持开启。两个控制台是同一幅图：HotLoop 所读取的另一台控制台的设备，如果本控制台把它列为有线客户端，就会连同它自己的子树画在这里，用虚线并标记为“separate console”。地图可以导出为 SVG，用于站点档案。
 - **设备。** 一张表，点击其中一个会看到它的面板图：端口按前面板的样子绘制，小型交换机一排，24 口和 48 口为两排，奇数口在偶数口上方。绿色表示有链路，灰色表示没有，**红色表示曾经 up 后来掉线的端口**（HotLoop 记得自开始监视以来它曾是 up），虚线表示已禁用，PoE 闪电标记（瓦数在端口的提示和详情中），上行链路上有一个箭头。点击端口可以看到上面有谁、接了什么、PoE 模式、瓦数和流量，并附有它收发情况的走势线。控制台已经丢失的设备不显示数字和端口链路，因为它最后说的内容已不是最新的。
 - **客户端。** 可按名称、MAC 或 IP 搜索，显示它在哪里、控制台最后一次看到它的时间、在 OT 网络上是已知还是未知，以及与它关联的 HotLoop 设备。管理员可以直接在该行上接受未知客户端。
@@ -219,7 +219,7 @@ SmartPower PDU 像任何设备一样被纳入 Network Application，其 `outlet_
 
 ## UniFi Access
 
-A separate device, protocol `unifi-access`, with its API token and port 12445. See [Native drivers](/zh-hans/iot/protocols/#unifi-access). Unlocking is a write like any other: a person arms `door.<id>.unlock`, and Safe writes and the audit apply, from the screen, an automation or MCP alike.
+这是一个独立的设备，协议为 `unifi-access`，使用它自己的 API 令牌和端口 12445。见[原生驱动](/zh-hans/iot/protocols/#unifi-access)。开锁与其他写入一样：由人启用 `door.<id>.unlock`，无论从界面、自动化还是 MCP，Safe writes 和审计都适用。
 
 ## 已验证的内容
 

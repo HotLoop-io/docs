@@ -5,9 +5,9 @@ description: "把配置好的设备和变量发布为只读的 OPC UA 地址空�
 
 HotLoop 的 OPC UA 服务器自 4.13.0 起，把 Gateway 中配置的设备和变量发布为 OPC UA 地址空间。第三方 OPC UA 客户端、SCADA 软件包、HMI、历史数据库，或 UaExpert 这类测试工具，都可以读取 Gateway 的实时变量，无需任何人为另一端编写 HotLoop 驱动。
 
-On by default (`HOTLOOP_OPCUA_SERVER_ENABLED`), in the binary and in the Helm chart. It comes up with HotLoop authentication on and a login of its own, `opcua-reader`, which HotLoop makes with a generated password that Settings shows an admin (`GET /api/opcua/server`); it can read tags and values and nothing else. With HotLoop authentication off there are no users to log in as, so the server idles and says so (it does not refuse to start). If 4840 is taken by another OPC UA server on the box it idles and says so; a port you chose that cannot be bound is an error: opening a listener on a plant network is something a deployment does. Default port 4840. In the Helm charts the Services always publish 4840 (`opcuaServer.service.port`) and point at the container's named port, so a pod on the node's network that has to listen elsewhere (`opcuaServer.port`, because a CODESYS runtime holds the node's 4840) is still dialed on 4840 through its Service.
+默认开启（`HOTLOOP_OPCUA_SERVER_ENABLED`），二进制和 Helm chart 里都是。它启动时 HotLoop 认证处于开启状态，并带有自己的登录账户 `opcua-reader`，密码由 HotLoop 生成，管理员可以在设置中看到（`GET /api/opcua/server`）；这个账户可以读取变量和值，除此之外什么都做不了。HotLoop 认证关闭时没有可登录的用户，服务器会空转并说明这一点（它不会拒绝启动）。如果 4840 被同一台机器上的另一个 OPC UA 服务器占用，它也会空转并说明；而你自己指定的端口无法绑定则是错误：在工厂网络上打开监听端口，是部署要做的事。默认端口是 4840。在 Helm chart 中，Service 始终发布 4840（`opcuaServer.service.port`），并指向容器的命名端口，所以位于节点网络上、必须监听其他端口的 Pod（`opcuaServer.port`，因为 CODESYS 运行时占用了节点的 4840）仍然可以通过它的 Service 在 4840 上被访问。
 
-**It reads and writes.** A client whose user holds `values.write` writes a tag marked writable, through Safe writes: see [Writing a tag](#writing-a-tag). It serves the history of every tag as well: see [History](#历史).
+**它既读也写。** 用户拥有 `values.write` 的客户端，可以通过 Safe writes 写入标记为可写的变量：见[写入变量](#写入变量)。它也提供每个变量的历史：见[历史](#历史)。
 
 ## 暴露的内容
 
@@ -99,36 +99,36 @@ On by default (`HOTLOOP_OPCUA_SERVER_ENABLED`), in the binary and in the Helm ch
 
 删除前的延迟不是摆设。库的 Browse 先读取节点的引用列表，再逐个查找目标，两步之间不持有锁，如果其间有目标消失，就会让*父节点*的浏览以 `BadNodeIdUnknown` 失败，仿佛设备或 Objects 文件夹不存在。我们以前直接删除节点，于是在移除变量时浏览设备的客户端，或在编辑设备时读取变量的客户端，可能被告知一个完全真实的节点并不存在。
 
-## Writing a tag
+## 写入变量
 
-A client writes a tag's value the way it writes any OPC UA variable. The write goes through the same Safe writes gate every other door uses (the web UI, the API, an automation, MCP), so there is one set of rules and one audit trail. (The one other method the server answers is GetSecurityKeys, for the account that holds `pubsub.keys`: see [Security Key Service](#security-key-service). It returns keys and writes nothing.)
+客户端写入变量值的方式，与写入任何 OPC UA 变量一样。这次写入经过和其他所有入口（网页界面、API、自动化、MCP）相同的 Safe writes 关口，所以规则只有一套，审计记录也只有一份。（服务器应答的另一个方法是 GetSecurityKeys，面向持有 `pubsub.keys` 的账户：见 [Security Key Service](#security-key-service)。它返回密钥，不写入任何东西。）
 
-- the session's user must hold `values.write`, as `POST /api/write` needs. Such   a user is given the Operator role as well as Observer, and the node's   `UserAccessLevel` for that session then includes `CurrentWrite`. A viewer's   write is refused `BadUserAccessDenied`, and so is an anonymous session's;
-- the tag must be marked `writable`. A writable tag's node says so in its   `AccessLevel` (`CurrentWrite`) before a client tries, and any other tag   answers `BadNotWritable`;
-- `safety.allowWrites` decides whether anything can write at all (refused   `BadUserAccessDenied` when it is off), and the tag's range applies   (`BadOutOfRange`, never clamped);
-- a device that is not connected answers `BadNoCommunication`, and one that   takes the write and fails it answers `BadCommunicationError`;
-- every attempt, refused or not, is a row in the write audit with the user as   the actor and `opcua` as the source, and a certificate session writes as the   user its certificate is attached to.
+- 会话的用户必须拥有 `values.write`，与 `POST /api/write` 的要求相同。这样的用户除 Observer 外还会获得 Operator 角色，该会话中节点的 `UserAccessLevel` 随之包含 `CurrentWrite`。查看者的写入会被拒绝并返回 `BadUserAccessDenied`，匿名会话也一样；
+- 变量必须标记为 `writable`。可写变量的节点在客户端尝试之前，就在它的 `AccessLevel`（`CurrentWrite`）中说明了这一点，其他变量则返回 `BadNotWritable`；
+- `safety.allowWrites` 决定是否允许任何写入（关闭时被拒绝并返回 `BadUserAccessDenied`），并且变量的范围同样适用（`BadOutOfRange`，绝不截断）；
+- 未连接的设备返回 `BadNoCommunication`，接收了写入但执行失败的设备返回 `BadCommunicationError`；
+- 每一次尝试，无论是否被拒绝，都在写入审计中占一行，操作者是该用户，来源是 `opcua`；证书会话以该证书所关联的用户身份写入。
 
-Values are in engineering units, as they are read: a tag scaled by 0.1 takes `80.5` and the device gets register 805. The property nodes (engineering units and range) and the history cannot be written.
+值使用工程单位，与读取时相同：缩放为 0.1 的变量接收 `80.5`，设备得到寄存器 805。属性节点（工程单位和范围）以及历史不能写入。
 
 ## Security Key Service
 
-The server is also a Security Key Service for OPC UA PubSub (OPC 10000-14, section 8). A publisher or a subscriber, HotLoop's or anyone's, calls `GetSecurityKeys` on the PublishSubscribe object (`ns=0;i=14443`, method `ns=0;i=15215`) with a SecurityGroupId, a StartingTokenId (0 for the current key) and how many future keys it wants, and gets the policy, the first SecurityTokenId, the keys and the time to the next one. The keys rotate on their lifetime; see [Native drivers](/zh-hans/iot/protocols/#opc-ua-pubsub-uadp) for the groups (`HOTLOOP_UADP_SKS_ENABLED`, on, and `HOTLOOP_UADP_SKS_GROUPS`) and for how a HotLoop publisher and subscriber fetch them.
+服务器同时也是 OPC UA PubSub 的 Security Key Service（OPC 10000-14，第 8 节）。发布者或订阅者（无论是 HotLoop 的还是别人的）在 PublishSubscribe 对象（`ns=0;i=14443`，方法 `ns=0;i=15215`）上调用 `GetSecurityKeys`，传入 SecurityGroupId、StartingTokenId（0 表示当前密钥）以及想要多少个未来密钥，就会得到策略、第一个 SecurityTokenId、密钥以及到下一个密钥的时间。密钥按其生命周期轮换；关于这些组（`HOTLOOP_UADP_SKS_ENABLED`，开启，以及 `HOTLOOP_UADP_SKS_GROUPS`），以及 HotLoop 发布者和订阅者如何获取密钥，见[原生驱动](/zh-hans/iot/protocols/#opc-ua-pubsub-uadp)。
 
-Who may call it:
+谁可以调用：
 
-- a session on a **Sign and Encrypt** channel, as the specification asks; any other channel   gets `BadSecurityModeInsufficient`;
-- a HotLoop user who can sign in over OPC UA (tags.read and values.read) **and** holds   `pubsub.keys`. The admin role holds every permission; any other user is given   `pubsub.keys` in an explicit permission list (`users.manage`). The user's session has   the SecurityKeyServerAccess role, which holds Call and nothing else; the account is an   Observer besides, so it browses and reads what an Observer does;
-- for the groups the group's `users` list names, or any group when it names none. A group   that does not exist is answered `BadUserAccessDenied`, the same as one the user may not   have.
+- 处于 **Sign and Encrypt** 通道上的会话，如规范所要求；其他通道会得到 `BadSecurityModeInsufficient`；
+- 能通过 OPC UA 登录的 HotLoop 用户（tags.read 和 values.read），**并且**拥有 `pubsub.keys`。admin 角色拥有全部权限；其他用户通过明确的权限列表获得 `pubsub.keys`（`users.manage`）。该用户的会话拥有 SecurityKeyServerAccess 角色，它只有 Call 权限；该账户同时是 Observer，所以能浏览和读取 Observer 能读到的内容；
+- 对于组的 `users` 列表中点名的用户可用该组；如果列表没有点名任何人，则对任何组都可用。不存在的组会得到 `BadUserAccessDenied`，与用户无权使用的组相同。
 
-This is the one method the server answers. Every call that returns keys is in the system log with the user and the group.
+这是服务器应答的唯一方法。每一次返回密钥的调用，都会连同用户和组一起记入系统日志。
 
 ## 历史
 
 每个变量节点都会记录历史，并带有 HistoryRead 访问级别。服务器用 HotLoop 自己的历史应答 OPC UA 的 HistoryRead 服务，也就是 `/api/history` 所提供的同样读数，因此 OPC UA 连接另一端的客户端无需第二个数据库，就能读到 Gateway 保存的内容。用户需要的权限与读取值相同（`tags.read` 和 `values.read`），检查方式也与读取值相同，针对会话的用户进行，而不只是登录时检查一次。
 
 - **Raw**（`ReadRawModifiedDetails`）：窗口内的读数，每个读数以自己的质量作为状态，并带有自己的时间戳。起点早于终点时向前读取，起点晚于终点时向后读取，最新的在前。起点包含在内，终点不含（OPC UA 10000-11，第 4.6 节），除非客户端请求边界，此时会加上起点处或之前的读数，以及终点处窗口外的第一个读数。`NumValuesPerNode` 是一次调用为一个节点返回的数量；超过它，或超过 10,000，则分页返回，每页带有一个有效期五分钟、仅能使用一次的续传点（同时最多保留 1,000 个）。什么都没有的窗口是 `Good_NoData`。修改过的历史会被拒绝（`BadHistoryOperationUnsupported`）：这里的任何内容都不会被修改或删除。
-- **Processed** (`ReadProcessedDetails`): Average, Minimum, Maximum, Count,   Start, End and Total, over intervals of `ProcessingInterval` from the start   time, by Reading quality (README, "Reading quality"): only good readings   with a finite number count. An interval with none is `Good_NoData` (Count   says 0), and one with readings left out reads `Uncertain_DataSubNormal`, so   the number is never better than what was in it. Another aggregate is refused   for that node (`BadAggregateNotSupported`), a string tag has none, and a   window of more than 10,000 intervals or 500,000 readings is refused   (`BadTooManyOperations`) rather than cut short. Only a forward window with   both ends is answered.
+- **处理后**（`ReadProcessedDetails`）：Average、Minimum、Maximum、Count、Start、End 和 Total，从开始时间起按 `ProcessingInterval` 的间隔计算，按读取质量处理（README，“Reading quality”）：只有数值有限的良好读数才会计入。没有良好读数的间隔是 `Good_NoData`（Count 为 0），有读数被剔除的间隔读为 `Uncertain_DataSubNormal`，所以结果绝不会比其中的内容更好。其他聚合对该节点会被拒绝（`BadAggregateNotSupported`），字符串变量没有聚合，超过 10,000 个间隔或 500,000 个读数的窗口会被拒绝（`BadTooManyOperations`），而不是被截断。只应答两端都有的正向窗口。
 - **At time**（`ReadAtTimeDetails`）：变量在每个时刻所持有的值，即该时刻或之前的最后一个读数，并盖上所请求时刻的时间戳。它从不插值，因为读数是有人取到的值；早于变量第一个读数的时刻是 `Bad_NoData`。
 - **事件**不提供：`BadHistoryOperationUnsupported`。设备或其他对象同样没有历史，属性节点（`EngineeringUnits`、`EURange`）也不带 HistoryRead。
 
@@ -187,7 +187,7 @@ OPC UA 既认证用户，也认证应用。服务器在 `<PKI_DIR>/trusted/` 中
 
 **权限在使用时检查，而不只是在登录时。** 库在每次浏览、读取和订阅采样时都会请求会话的角色；这些由用户数据库的短期缓存（10 s）应答。被禁用、被删除或被收回权限的用户会在该间隔内失去在线会话的访问权，其监控项变为 Bad，而不是等到其客户端下次重连。查询失败视为“否”。
 
-**Anonymous sessions are off** (`HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS`) and no anonymous token is offered unless opted into, with a startup warning. X.509 user identity tokens are on, and are offered unless `HOTLOOP_OPCUA_SERVER_ALLOW_X509` is set to `false` (see [X.509 user certificates](#x509-user-certificates)). If HotLoop's own authentication is off (`HOTLOOP_AUTH_INSECURE`) there are no users to log in as, and the server refuses to start unless anonymous access is opted into.
+**匿名会话是关闭的**（`HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS`），除非主动选择开启，否则不提供匿名令牌，开启时启动会有警告。X.509 用户身份令牌是开启的，除非把 `HOTLOOP_OPCUA_SERVER_ALLOW_X509` 设为 `false`，否则会提供（见 [X.509 用户证书](#x509-用户证书)）。如果 HotLoop 自己的认证关闭（`HOTLOOP_AUTH_INSECURE`），就没有可登录的用户，服务器会拒绝启动，除非主动选择开启匿名访问。
 
 成功的登录会像 HTTP 登录一样记入系统日志。失败的登录只连同原因记入进程日志，这样未认证的调用方就无法塞满审计追踪。同一时间最多运行四次密码检查，因为每次都是有意放慢的 bcrypt 比较，而 OPC UA 没有 HTTP 前面那种限速器的对应物；除此之外没有锁定或速率限制，与 HTTP 登录相同。
 
@@ -195,29 +195,29 @@ OPC UA 既认证用户，也认证应用。服务器在 `<PKI_DIR>/trusted/` 中
 
 **HotLoop 接受的任何长度的密码，最长 72 字节（bcrypt 的上限），都可以登录。** 在更早的版本中，65 到 72 字节的密码可以登录 Web 界面，却不能在这里登录（`BadIdentityTokenRejected`）。长度把密码加上 32 字节的服务器 nonce 一起计算，所以密码最多只能到 64 字节。RSA 和规范中都没有这样的要求：令牌按需要加密成任意多个块，而解码器本来就读取全部块。现在的检查是长度至少为 32，且不超过实际解密的字节数，这正是该检查本应保证的，因为它决定了随后创建的缓冲区大小。声称比实际到达的更多的长度仍然会被拒绝，所以客户端无法让服务器分配它并未发送的内容。上游 `main`（2026-11-16 检查）仍有这个上限；该改动已作为来自 HotLoop-io/opcua 的拉取请求提交给上游。
 
-**RsaEncryptedSecret, the format OPC UA asks for over 64 bytes.** OPC 10000-4 7.40.4 says a client encrypts a password longer than 64 bytes on an RSA security policy as an RsaEncryptedSecret (7.40.2.4), not in the legacy format. The OPC Foundation's own client does exactly that, and so does HotLoop's OPC UA client now. The server reads both. It looks at the start of the token first: an RsaEncryptedSecret is checked for its security policy, its certificate, its signing time, its signature, its padding and the session's nonce, and gives up the password only when all of them hold; anything else goes to the legacy decoder, so a client that sends the legacy format over 64 bytes still signs in. Every RSA policy is covered, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` and `Aes256_Sha256_RsaPss`, and `Basic128Rsa15` and `Basic256` when they are switched on. It is proved against the OPC Foundation's Reference Server and ConsoleReferenceClient (UA-.NETStandard 2.0.2) in both directions, with a user whose password is 10, 64, 65, 72, 100 and 200 bytes.
+**RsaEncryptedSecret，OPC UA 对超过 64 字节的密码所要求的格式。** OPC 10000-4 7.40.4 规定，在 RSA 安全策略下，客户端要把超过 64 字节的密码加密为 RsaEncryptedSecret（7.40.2.4），而不是旧格式。OPC Foundation 自己的客户端正是这样做的，HotLoop 的 OPC UA 客户端现在也是如此。服务器两种都能读。它先看令牌的开头：RsaEncryptedSecret 会检查其安全策略、证书、签名时间、签名、填充和会话的 nonce，全部成立才交出密码；其他情况交给旧格式解码器，所以发送超过 64 字节旧格式的客户端仍然可以登录。所有 RSA 策略都支持，包括 `Basic256Sha256`、`Aes128_Sha256_RsaOaep` 和 `Aes256_Sha256_RsaPss`，以及开启时的 `Basic128Rsa15` 和 `Basic256`。它已对照 OPC Foundation 的 Reference Server 和 ConsoleReferenceClient（UA-.NETStandard 2.0.2）做了双向验证，用户的密码长度分别为 10、64、65、72、100 和 200 字节。
 
-### X.509 user certificates
+### X.509 用户证书
 
-A client can sign in with a certificate instead of a password. On by default (`HOTLOOP_OPCUA_SERVER_ALLOW_X509`, chart `opcuaServer.allowX509`): the server offers the Certificate user token on its secured endpoints and says so at start. Set it to `false` and no endpoint offers one and a certificate login is refused.
+客户端可以用证书代替密码登录。默认开启（`HOTLOOP_OPCUA_SERVER_ALLOW_X509`，chart 中为 `opcuaServer.allowX509`）：服务器在其安全端点上提供 Certificate 用户令牌，并在启动时说明。设为 `false` 后，没有任何端点提供该令牌，证书登录会被拒绝。
 
-**How a certificate maps to a user.** An admin attaches the certificate to a HotLoop user: Settings, OPC UA certificates, Attach a certificate (or the API, `POST /api/users/{username}/certificates`, or the `add_user_certificate` MCP tool). The registry keeps the public certificate, its SHA-256 thumbprint, who attached it and when, whether it is revoked, and when it last signed in. A client that presents it and proves it holds the private key signs in **as that user**. Nothing else is configured and nothing about the certificate itself is trusted: the common name is not looked at, there is no CA to operate, and a certificate nobody attached does nothing.
+**证书如何对应到用户。** 管理员把证书附加到某个 HotLoop 用户：设置，OPC UA 证书，附加证书（或使用 API `POST /api/users/{username}/certificates`，或 MCP 工具 `add_user_certificate`）。注册表保存公钥证书、其 SHA-256 指纹、谁在何时附加的、是否已撤销，以及最近一次登录的时间。出示该证书并证明持有私钥的客户端，会**以该用户**登录。不需要配置其他任何内容，证书本身的任何内容都不被信任：不看通用名称，没有需要运营的 CA，没有人附加的证书什么也不做。
+
+**令牌携带什么。** 客户端可以先发送自己的证书，再发送签发它的那些证书；第一个是已被附加的证书，其余的会被忽略。
 
 **密钥证明。** 库会检查令牌对服务器证书和会话 nonce 的签名，只有私钥持有者才能生成；用另一把密钥的签名出示的证书会被拒绝。
 
-**Proof of the key.** The library checks the token's signature over the server certificate and the session nonce, which only the holder of the private key can make; a certificate presented with a signature from another key is refused.
+**它能做什么。** 恰好是该用户能做的事。登录要求用户已启用，并拥有 `tags.read` 和 `values.read`，与密码登录是同一对权限，会话也像密码会话一样每 10 秒检查一次：被停用或失去权限的用户，会在该间隔内失去正在使用的证书会话。它的写入方式与密码会话相同：以该用户的身份，并且只在该用户拥有 `values.write` 的地方（见[写入变量](#写入变量)）。
 
-**What it may do.** Exactly what the user may do. The sign-in needs the user to be enabled and to hold `tags.read` and `values.read`, the same pair as a password login, and the session is checked every 10 seconds like one: a user who is disabled or loses the permission loses a live certificate session within that interval. It writes like a password session does: as the user, and only where that user holds `values.write` (see [Writing a tag](#writing-a-tag)).
+**被拒绝，原因记入日志。** 未注册、已撤销、已过期、尚未生效的证书，或其用户已不存在、已禁用或没有权限的证书，都会收到 `BadUserAccessDenied`，对所有这些情况应答相同，所以客户端无法得知属于哪一种。原因会记入进程日志和审计追踪。
 
-**Refused, with a reason in the log.** A certificate that is not registered, is revoked, has expired, is not valid yet, or whose user is gone, disabled or without the permission gets `BadUserAccessDenied`, the same answer for all of them, so a client learns nothing about which. The reason goes to the process log and the audit trail.
+**撤销。** 在同一界面撤销它（或使用 `POST .../{thumbprint}/revoke`）。它会立即停止登录，用它打开的会话会在 10 秒内结束。已撤销的证书仍会保留在列表中，并注明谁在何时撤销，所以被拒绝的登录读作“已撤销”而不是“未知”；删除它即可忘记它。备份会带上注册表，包括撤销记录。
 
-**Revoking.** Revoke it on the same screen (or `POST .../{thumbprint}/revoke`). It stops signing in at once and a session open with it ends within 10 seconds. A revoked certificate stays listed, with who revoked it and when, so a refused login reads "revoked" and not "unknown"; delete it to forget it. Backups carry the registry, revocations included.
+**审计。** 每次证书登录都是一条日志簿条目（类别 auth），写明用户、证书的指纹和使用者，以及客户端应用。每次拒绝同样如此，并附原因。反复重试同一拒绝的客户端，对该证书和原因每分钟写一条，而不是每次尝试写一条；每次拒绝仍然都在进程日志中。附加、撤销和删除证书是带有操作者的条目。私钥从不在其中任何一条里，HotLoop 也从不持有私钥：只发送或保存公钥证书。
 
-**Audit.** Every certificate sign-in is a logbook entry (category auth) naming the user, the certificate's thumbprint and subject, and the client application. Every refusal is one too, with the reason. A client retrying the same refusal writes one entry a minute for that certificate and reason, not one a try; every refusal is still in the process log. Attaching, revoking and deleting a certificate are entries with who did it. The private key is never in any of them, and HotLoop never has one: only public certificates are sent or stored.
+**不是应用信任列表。** `<PKI_DIR>/trusted/` 中的客户端应用证书让客户端能够打开安全通道，它不是登录。用户证书是另一种对象：属于某个人，附加到某个用户。同一个证书在客户端一侧可以两用，但服务器把它们视为两种行为。
 
-**Not the application trust list.** A client application certificate in `<PKI_DIR>/trusted/` lets the client open a secure channel; it is not a login. A user certificate is a different object: a person's, attached to a user. One certificate can serve as both on the client side, but the server treats them as two acts.
-
-**HotLoop's own client** signs in this way too: see `userCertificate` and `userPrivateKey` in [Native drivers](/zh-hans/iot/protocols/#opc-ua).
+**HotLoop 自己的客户端**也以这种方式登录：参见[原生驱动](/zh-hans/iot/protocols/#opc-ua)中的 `userCertificate` 和 `userPrivateKey`。
 
 ### 服务器诊断已移除
 
@@ -261,7 +261,7 @@ A client can sign in with a certificate instead of a password. On by default (`H
 在 HotLoop 一侧，先于 Ignition 完成：
 
 1. 开启服务器，并把 `HOTLOOP_OPCUA_SERVER_ENDPOINT_HOST` 设为 Ignition 访问 Gateway 所用的名称。该名称出现在服务器通告的每个端点 URL 以及它的证书中。
-2. Create a HotLoop user for Ignition with the **viewer** role (an admin does it    with `POST /api/users`; see [Authentication and users](/zh-hans/iot/authentication/)). Any role with `tags.read` and    `values.read` signs in. Give it `values.write` as well (the operator role has    it) and Ignition can write the tags marked writable.
+2. 为 Ignition 创建一个 **viewer** 角色的 HotLoop 用户（管理员用 `POST /api/users` 完成；见[认证与用户](/zh-hans/iot/authentication/)）。任何拥有 `tags.read` 和 `values.read` 的角色都可以登录。再给它 `values.write`（operator 角色有这项权限），Ignition 就可以写入标记为可写的变量。
 
 在 Ignition Gateway 中（端口 8088 上的 Web 界面）：
 
@@ -306,9 +306,9 @@ A client can sign in with a certificate instead of a password. On by default (`H
 
 除非设置了 `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE`，否则不提供 `None`，也未测试过。
 
-## Switching it off and on
+## 关闭与开启
 
-An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.opcuaServerEnabled`, true or false). Off closes the port at once and disconnects every client, and a client that tries is refused; on opens it again and it serves the live tags, with no restart. The choice is kept in the database, wins over `HOTLOOP_OPCUA_SERVER_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (its port is taken, or HotLoop sign-in is off and there are no users to log in as). Every change is on the record in the system log with who made it.
+管理员可以在设置的内置服务中关闭或重新开启它，也可以通过 MCP 的 `save_settings`（`ui.opcuaServerEnabled`，true 或 false）。关闭会立即关闭端口并断开所有客户端，尝试连接的客户端会被拒绝；开启会重新打开端口并提供实时变量，无需重启。这个选择保存在数据库中，优先于 `HOTLOOP_OPCUA_SERVER_ENABLED`，重启和升级后依然保留；该环境变量只是从未做过选择的安装的默认值。条目会显示它是否在运行，以及开启却没有运行时的原因（端口被占用，或 HotLoop 登录已关闭因而没有可登录的用户）。每一次更改都会连同操作者记入系统日志。
 
 ## 配置
 
@@ -324,7 +324,7 @@ An admin turns it off or back on from Settings, Built-in services, or with MCP's
 | `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE` | `false` | 提供安全策略 None。启动时有警告 |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS` | `false` | 接受没有身份的会话。启动时有警告 |
 | `HOTLOOP_OPCUA_SERVER_TRUST_ALL_CLIENT_CERTS` | `false` | 跳过客户端证书批准。启动时有警告 |
-| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `true` | Offer the Certificate user token: a client signs in with a certificate attached to a user ([X.509 user certificates](#x509-user-certificates)). Noted at startup |
+| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `true` | 提供 Certificate 用户令牌：客户端使用关联到某个用户的证书登录（[X.509 用户证书](#x509-用户证书)）。启动时会记录 |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` | `false` | 为旧客户端提供已弃用的 `Basic128Rsa15` 和 `Basic256` 策略（[传输](#传输)）。启动时有警告 |
 | `HOTLOOP_OPCUA_SERVER_MAX_SESSIONS` | `20` | 0 = 不限 |
 | `HOTLOOP_OPCUA_SERVER_MAX_SUBSCRIPTIONS` | `200` | 0 = 不限 |

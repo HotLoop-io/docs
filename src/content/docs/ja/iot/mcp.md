@@ -3,8 +3,8 @@ title: "エージェントアクセス"
 description: "エージェントに工場全体を読み取らせ、有効にしたものだけを書き込みゲート経由で操作させ、書き込みごとに理由を記録します。"
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/ja/releases/) say what moved.
+:::note[これから登場するものも扱っています]
+このページには、最新リリースである HotLoop core 4.25.7 より新しい内容も少し含まれています。インストール済みのものには入っていない部分があるかもしれません。何が変わったかは[リリースノート](/ja/releases/)で確認できます。
 :::
 
 ゲートウェイは MCP を双方向で話します。エージェントは工場を読み取って操作でき、オートメーションのルールは別の場所のツールを呼び出せます。
@@ -73,7 +73,7 @@ stdio モードでは、すべてのログが stderr に出力されます。std
 
 ## ツール
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#構成の変更)), thirty-six reads and dry runs that go with them ([below](#読み取りとドライラン)) and forty-three for administration ([below](#管理)).
+全部で 178 個あります。プラントを読み取り、操作する 27 個、設定を変更する 72 個([後述](#構成の変更))、それに付随する読み取りとドライランの 36 個([後述](#読み取りとドライラン))、管理用の 43 個([後述](#管理))です。
 
 | ツール | 内容 |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **レシピを適用する**: 全体を検査し、順に書き込み、読み戻す |
 | `list_blueprints` | ルールを作るために人が入力するブループリント、その入力とバージョン |
 | `preview_blueprint` | 与えた入力でブループリントが作るルールと、それが今何をするか。何も作らない |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | デバイスがプラントネットワークのどこにいるか。スイッチポート、ポートにリンクがあるか、UniFi コンソールが最後にそれを見た時刻、そして監視対象なら、どこに属しているか、移動したかどうか |
 | `get_network_topology` | UniFi コンソールが描く工場ネットワーク: 何が何につながっているか、各デバイスの状態、そのスイッチが落ちるとネットワークを失う HotLoop デバイス |
 | `get_network_events` | UniFi コンソールが報告した最新のイベントと、イベント WebSocket が稼働中かどうか |
 
@@ -121,7 +121,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#書き込み).
+これは `entity.Services` を通ります。`POST /api/services/...` が使うのと同じランナーで、呼び出しを Safe writes 経由の書き込みに変えます。[書き込み](#書き込み)を参照してください。
 
 ### ネットワーク
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### ログブック
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/ja/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook` は、`GET /api/logbook` が提供するタイムラインです([ログブック](/ja/iot/logbook/)を参照)。状態の変化、書き込み、アラームの遷移、オートメーションの実行、設定の変更が、新しい順に並びます。`entity`、`equipment`(ID、名前、パス、およびその配下すべて。2 つのノードに一致する名前は、両方を挙げるエラーになります)、`actor`(一部で可。`mcp:` ならどのエージェントが行ったことも見つかります)、`kinds`、さかのぼる `minutes`(既定は 1 日)で絞り込めます。続きがあるページは、次の `before` に何を渡せばよいかを示して終わります。「これがおかしくなる前に何が起きたか」を知るには、`recent_events` よりこちらのほうが優れています。設備自身の状態の変化が含まれ、Safe writes の行が二重に出ることもありません。
 
 ### スクリプト
 
@@ -152,11 +152,11 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ブループリントは、型付きの空欄を持つルールを一度書いたものです。どのモーター、どれだけの時間、どの上限か、といったものです。[ブループリント](/ja/iot/blueprints/)を参照してください。`list_blueprints` は、それぞれが受け取るものを伝えます。`preview_blueprint` は `blueprintId`、`automationId`、`inputs` を受け取り、作られるルールと、そのルールが今発火したら何をするかを、すべての書き込みをゲートの検査にかけたうえで応答します。入力は画面が検査するのとまったく同じように検査され、範囲外の値は調整されず拒否されます。
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#構成の変更).
+`instantiate_blueprint` は、ブループリント画面が使うのと同じ経路でルールを作ります。同じチェックが行われ、ルールは、作成者をエージェントとしてログブックに記録されます。ルールは、トリガーが発火するたびに設備へ命令する常設の指示です。そのためエージェントは先に確認します。`preview_blueprint` は何も保存せず何も書き込まず、書き込みがオンかどうかにかかわらず応答します。作られたルールがその後行うすべての書き込みは、人が作ったルールの場合と同じく Safe writes を通ります。[設定の変更](#構成の変更)を参照してください。
 
 ## 構成の変更
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+エージェントが読み取れるものは、すべて変更もできます。プラントを読み取る上記のツールには、それを変更する対のツールがあり、70 個あります。どれも 2 つ目の実装ではありません。それぞれが REST API の 1 つの経路であり、呼び出しはその経路自身のハンドラーを通して実行されます。検証、権限チェック、ランタイムの再読み込み、監査の行はその経路のものであり、実行者はエージェント(`mcp:<client>`、Vord ログインでは `mcp:<email>`)です。そのため、ドライバーのないデバイス、コンパイルできないルール、範囲外のブループリント入力、受け入れていない検出デバイスのタグは、画面に表示されるのと同じ文言で拒否され、何も変更されません。
 
 それぞれが、ルートのパス値を名前で(`id`、`device`、`name`...)、`body`(API が受け取るのと同じ JSON で、[HTTP API](/ja/iot/api/) にすべての body があります)、そして**必須の** `reason` を受け取ります。理由は、ルート自身の行の隣に、変更の対象に紐づけてシステムログの `config` 行として記録されます。
 
@@ -302,7 +302,7 @@ save_tag done.
 
 `screen_export` は Glass画面を HotLoop の画面ファイル([画面ファイル](/ja/iot/screen-file/))として応答し、`screen_import` はこのインストールまたは別のインストールでそれを取り込みます。まず尋ねます。`dryRun` は false と言わない限り true で、ドライランは何も保存せず、すべての問題を列挙したレポートと `remap` のための参照で応答します。実際のインポートには `dryRun` false、理由、MCP の書き込みスイッチが必要で、すでに存在する id は `replace` が true でない限り拒否されます。画面は顧客のデータなので、ファイルがインストール間を移動する方法であり、コードになることはありません。
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/ja/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+`perspective_import` は、Ignition Perspective プロジェクト(ゲートウェイのバックアップまたはプロジェクトのエクスポート、`archiveBase64` として)を Glass パネルとして取り込みます。`providers` で各タグプロバイダーがどのデバイスかを指定します([Perspective インポート](/ja/iot/perspective-import/))。これも同じように先に確認します。`dryRun` は、false と言わない限り true で、レポートには、取り込めなかったすべてのビュー、要素、ハンドラーと、欠けているすべてのタグが並びます。実際のインポートには、`dryRun` を false にし、理由を添え、MCP 書き込みスイッチをオンにする必要があります。
 
 ### 読み取りとドライラン
 
@@ -349,7 +349,7 @@ Glass画面、ブローカー、設備ツリーのノードを変更できるエ
 
 ### 管理
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+ユーザーアカウント、設定、バックアップ、エスカレーションポリシー、ヒストリアンターゲット、ブローカーのログイン、Edge Relay のフリート、定期レポートは管理者のものであり、これらもツールになっています。43 個あり、ほかと同じパターンです。それぞれが 1 つの経路を、その経路が求める権限(`users.manage`、`settings.write`、`backup.run`、`fleet.restart`...)で、変更ごとの理由を添え、監査の行にエージェントを記録して実行します。拒否する経路は、エージェントに対しても同じ文言で拒否します。読み取り(`list_` と `get_` のツール)には理由も書き込みスイッチも要りませんが、それらが持つ権限は管理者のものなので、書き込みロールが設定されている場合は呼び出し元にそのロールが必要です。フリートとレポートのツールは、その機能がある製品にだけ存在します。
 
 2 つの点はルート固有のものなので、ツールに頼る前に知っておく価値があります。
 
@@ -514,5 +514,5 @@ HOTLOOP_MCP_SERVER_2_TOKEN=…
 サーバー自身の指示がこれをカバーしていますが、これを中心にプロンプトを書く人のために記します。
 
 - アラームの状態は ISA-18.2 に従います。`rtn-unack` は、誰も見る前に自然に復帰したアラームを意味し、それでも報告する価値があり、確認応答と正常復帰が独立していることを示す状態です。
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- `query_history` は、数分より長い範囲では、生データではなくバケットで使います。1 秒間隔のデータ 1 日分は、タグごとに 86,400 点です。バケットは「読み取り品質」に従い、不良および不確定な読み取りは `badReadings` に数えられ、平均には決して含まれません。良好なものが 1 つもないバケットの平均は null です。
 - `recent_events` は、インシデントを再構成する方法です。デバイスの接続、書き込み、アラームの遷移、オートメーションの実行、構成変更が順に、それぞれを引き起こしたアクターとともに並びます。

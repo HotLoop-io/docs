@@ -5,7 +5,7 @@ description: "UniFi コンソールのスイッチ、ポート、PoE、WAN フ�
 
 工場のネットワークも設備です。PLC が応答しなくなったとき、最初の疑問は「PLC の問題か、それとも接続先のスイッチポートの問題か」であり、これまでその答えは誰かのスマートフォンの UniFi アプリの中にありました。そこで HotLoop は UniFi コンソールそのものを読み取ります。すべてのスイッチ、すべてのポート、PoE の消費電力、WAN リンク、サイトの状態を通常のタグとして取り込みます。そのため、アラーム、トレンド、エンティティ、オートメーション、OPC UA、MCP は、UniFi の存在を知らなくてもそのタグ上で動作します。
 
-This is the driver, the OT watch on top of it, the screens, the events stream and the first commands (U1 to U5 on the [roadmap](/ja/roadmap/)). **It reads the network, and it changes it only when a person has armed a tag for it.** Every tag is made read-only. The few points that are commands (below, "Commands") go through Safe writes like any tag: nothing sends one until somebody marks that tag writable, and a console account that is View Only is refused by the console itself. For everything except the commands the account it uses can be View Only.
+これがドライバー、その上の OT 監視、画面、イベントストリーム、そして最初のコマンドです([ロードマップ](/ja/roadmap/)の U1 から U5)。**ネットワークを読み取り、人がタグを有効にしたときだけ変更します。** すべてのタグは読み取り専用で作られます。コマンドである少数のポイント(後述の「コマンド」)は、ほかのタグと同じく Safe writes を通ります。誰かがそのタグを書き込み可能にするまでは何も送られず、View Only のコンソールアカウントはコンソール自身に拒否されます。コマンド以外については、使用するアカウントは View Only で構いません。
 
 ## コンソールを追加する
 
@@ -59,12 +59,12 @@ UniFi デバイスは、HotLoop にパスワードを暗号化するキー(`HOTL
 | `d.<mac>.fw` | テキスト | ファームウェアのバージョン |
 | `d.<mac>.wan<N>.up` | bool, connectivity | ゲートウェイ自身のヘルスチェック(`last_wan_interfaces`、次に `last_wan_status`)で WAN N が**稼働している**こと。WAN ブロックの `up`(設定済みの意味)ではありません。どちらも提供しないコンソールは不良として読み取られ、up になることはありません |
 | `d.<mac>.wan<N>.latency_ms` | float, ms | 遅延。WAN が稼働している間のみ有効 |
-| `d.<mac>.wan<N>.rx_bps`, `.tx_bps` | float, bit/s | What the WAN is carrying now, download and upload, from the gateway's own `rx_bytes-r` and `tx_bytes-r` on the WAN block. Good only while the WAN is alive. The Overview draws a trace for each |
+| `d.<mac>.wan<N>.rx_bps`, `.tx_bps` | float, bit/s | WAN がいま運んでいる量(ダウンロードとアップロード)。WAN ブロックにあるゲートウェイ自身の `rx_bytes-r` と `tx_bytes-r` から取得します。WAN が稼働している間のみ有効です。概要画面にそれぞれのトレースが描かれます |
 | `d.<mac>.wan<N>.availability_pct` | float, % | ゲートウェイが報告する場合の、そのゲートウェイ自身のモニターによる可用性(期間は 1 日) |
 | `d.<mac>.wan.active` | テキスト | トラフィックを運んでいる WAN。アップリンクの WAN が稼働していればそれ、そうでなければ最初に稼働している WAN、なければ `none` |
 | `d.<mac>.wan.failover` | bool, problem | トラフィックが最初の WAN 以外を通っている状態。工場はバックアップ回線で動いています |
 | `p.<mac>.<nn>.up` | bool, connectivity | ポートのリンク |
-| `p.<mac>.<nn>.enabled` | bool | The port is turned on. Writable: `false` turns the port off (see Commands) |
+| `p.<mac>.<nn>.enabled` | bool | ポートがオンになっています。書き込み可能: `false` でポートをオフにします(コマンドを参照) |
 | `p.<mac>.<nn>.speed_mbps` | int, Mbit/s | リンク速度。リンクのないポートでは 0 で、これは正常な値です |
 | `p.<mac>.<nn>.rx_bps`, `.tx_bps` | float, bit/s | トラフィック |
 | `p.<mac>.<nn>.errors` | int | 受信エラーと送信エラーの合計 |
@@ -87,7 +87,7 @@ Edge Relay もコンソールをポーリングできます。デバイスファ
 
 ## コマンド
 
-Eight kinds of point are commands. Each is created read-only like every other tag, and does nothing until someone marks it writable. The account HotLoop logs in with has to be a local Administrator for these; as View Only the console answers HTTP 403 and HotLoop says so, and nothing changes.
+コマンドであるポイントは 8 種類あります。どれもほかのタグと同じく読み取り専用で作られ、誰かが書き込み可能にするまで何もしません。これらを使うには、HotLoop がログインするアカウントがローカル Administrator である必要があります。View Only の場合、コンソールは HTTP 403 を返し、HotLoop はそのことを伝え、何も変更しません。
 
 | タグ | 書き込み | コンソールの動作 |
 |---|---|---|
@@ -95,14 +95,14 @@ Eight kinds of point are commands. Each is created read-only like every other ta
 | `d.<mac>.restart` | `true` | デバイスが次に通信したときに再起動します。`false` は何もしません。読み取り値は 0 です。 |
 | `p.<mac>.<nn>.power_cycle` | `true` | ポートの PoE をオフにしてからオンにします。`false` は何もしません。読み取り値は 0 です。 |
 | `p.<mac>.<nn>.poe_mode` | `auto`、`off`、`pasv24`、`passthrough` | ポートのPoEモードを設定します。スイッチのほかのポート設定を先に読み、変更と一緒に送り返すので、失われる設定はありません。ネットワークを運んでいるポートでは、電源サイクルと同じく`off`は拒否されます。 |
-| `p.<mac>.<nn>.enabled` | `false` or `true` | Turns the port off, or back on. A port that carries the network (an uplink, or one another piece of equipment hangs off) is never turned off, as for a power cycle. Turning it back on removes what the console added, so a port that had no settings goes back to having none, and a name or any other setting somebody gave the port stays. |
-| `n.<network>.unknown_port_enabled` | `false` or `true` | `false` turns off the switch port of the newest unknown wired device on an OT network, so a stranger plugged into the SCADA switch is off it, not just named. It is refused when the stranger is not alone on the port, when it is on a port that carries the network, and when the device is not wired. `true` turns back on every port turned off this way. Reads 1 while none is off. |
+| `p.<mac>.<nn>.enabled` | `false` または `true` | ポートをオフにする、またはオンに戻します。ネットワークを運んでいるポート(アップリンク、または別の機器がぶら下がっているポート)は、電源の入れ直しと同じく、オフにされることはありません。オンに戻すと、コンソールが追加した設定が取り除かれるので、設定のなかったポートは設定なしに戻り、誰かが付けた名前やその他の設定はそのまま残ります。 |
+| `n.<network>.unknown_port_enabled` | `false` または `true` | `false` は、OT ネットワーク上で最も新しい未知の有線デバイスのスイッチポートをオフにします。SCADA スイッチに挿された見知らぬ機器は、名前が付くだけでなく、ネットワークから切り離されます。そのポートに見知らぬ機器だけがつながっていない場合、ネットワークを運んでいるポートの場合、デバイスが有線でない場合は拒否されます。`true` は、この方法でオフにしたすべてのポートをオンに戻します。オフのものがない間は 1 と読み取られます。 |
 | `w.<id>.enabled` | `true` または `false` | 無線ネットワークをオンまたはオフにします。送信されるのはそのフィールドだけなので、パスフレーズなどほかの設定はそのまま残ります。`<id>` はコンソールがそのネットワークに付けた ID で、名前を変えても変わりません。 |
 | `c.<mac>.blocked` | `true` または `false` | 監視対象のクライアントをネットワークからブロックするか、再び許可します。このポイントは、コンソールが確認したことのあるクライアントに対して存在します。 |
 
 ロケートもPoEモードもポートの無効化もなく、クライアントの操作はゲストの承認のみ（ブロックなし）で、Wifi Broadcastの更新はネットワーク全体を置き換えます。2つ目の認証情報であるAPIキーも必要です。そのためHotLoopは、Web UIと同じように、これらすべてをコンソール自身のコマンドで、1つのセッション、1回のログインで送ります。
 
-**How a port is turned off.** The console's own "Disabled" port state is a port override with `port_security_enabled` on and nothing on its list of allowed MAC addresses (`port_security_mac_address` empty): no device may pass. The console then writes `forward: "disabled"` and `tagged_vlan_mgmt: "block_all"` itself, and the port table reads `enabled` false. A port override of `forward: "disabled"` on its own is stored back as `all`, and the console has no built-in Disabled port profile (`rest/portconf` is empty) to point a port at, which is why 10.6 looked as if it could not do it. Taking the override back off turns the port on.
+**ポートをオフにする仕組み。** コンソール自身の「Disabled」ポート状態は、`port_security_enabled` をオンにし、許可する MAC アドレスの一覧(`port_security_mac_address`)を空にしたポートのオーバーライドです。どのデバイスも通れません。するとコンソールは `forward: "disabled"` と `tagged_vlan_mgmt: "block_all"` を自分で書き込み、ポートテーブルは `enabled` を false と読み取ります。`forward: "disabled"` だけのポートオーバーライドは `all` に戻されて保存され、ポートに割り当てられる Disabled のポートプロファイルはコンソールに組み込まれていません(`rest/portconf` は空です)。10.6 でできないように見えたのはこのためです。オーバーライドを外すと、ポートはオンになります。
 
 電源の入れ直しは工場に害を及ぼすことがあります(オートメーションが 2 分ごとに PLC を入れ直すと、その電源が焼けます)。そのため、誰が要求しても 2 つのルールが適用されます。ポートは 15 分に最大 1 回しか入れ直されません(最後の入れ直しの時刻はデータベースに保存されるので、再起動しても忘れられず、時刻を確認できない入れ直しは拒否されます)。そして、ネットワークを運んでいるポートは決して入れ直されません。これはアップリンク、およびコンソール自身のトポロジーで他の機器がぶら下がっているすべてのポートを指し、5G バックアップに給電するポートもその 1 つです。拒否された場合は、どのルールによるものかが示されます。コンソール自身が拒否したコマンドは、クールダウンを消費しません。
 
@@ -131,7 +131,7 @@ Eight kinds of point are commands. Each is created read-only like every other ta
 
 ネットワークを OT に設定し(`PUT /api/unifi/{id}/networks/{network}` に `{"ot": true}`)、そこにあるものを承認します。現在の状態のまま 1 回の呼び出し(`POST .../accept-all`)で承認するか、デバイスを 1 台ずつ承認します。設定すると、`n.<network>.unknown` に優先度 1 のアラーム **「Unknown device on SCADA」** が作られます。最新の未知の接続機器は、MAC、自称する名前、IP、接続してきたスイッチポートまたは SSID とともに `n.<network>.unknown_last` に示されます。
 
-A known device can be **watched** (`"watch": true`): it gets the same tags and the same off-the-network alarm as a linked one. A watched device that is on a cable belongs on the switch port it was plugged into when it was accepted, and a second alarm, **"PLC-07 on a different port"**, raises when it turns up anywhere else: another port, another switch, or the air. Somebody moved the cable, or somebody is on the rack. Moved on purpose? Accept it again as it is, with `{"watch": true, "rehome": true}`, and that port is its home. A device accepted in its first seconds on the network, before the console has placed it on a port, takes its home from the port the console first puts it on. A PLC is watched. A maintenance laptop that's allowed on but comes and goes is known and not watched, or it pages somebody every time it leaves.
+既知のデバイスは**監視対象**(`"watch": true`)にできます。リンクされたデバイスと同じタグと、ネットワークから外れたときの同じアラームが付きます。ケーブルにつながっている監視対象のデバイスは、受け入れたときに挿さっていたスイッチポートが居場所になります。それ以外の場所(別のポート、別のスイッチ、無線)に現れると、2 つ目のアラーム**「PLC-07 on a different port」**が上がります。誰かがケーブルを動かしたか、誰かがラックの中にいます。意図した移動ですか。`{"watch": true, "rehome": true}` でもう一度そのまま受け入れれば、そのポートが新しい居場所になります。ネットワークに現れて最初の数秒に受け入れた場合、コンソールがポートを割り当てる前なので、コンソールが最初に割り当てたポートが居場所になります。PLC は監視対象です。許可はされているが出入りする保守用ノート PC は、既知のままで監視対象にしません。そうしないと、離れるたびに誰かに通知が行きます。
 
 アラームは通常のアラーム定義です。保留、確認応答、Discord への送信、遅延の編集ができます。監視、リンク、OT の設定を外すと、HotLoop はそのために作ったアラームも取り除くため、誰も読まなくなったタグがアラームを開いたままにすることはありません。管理者が手で作成したものには決して触れません。
 
@@ -144,14 +144,14 @@ A known device can be **watched** (`"watch": true`): it gets the same tags and t
 | `n.<network>.clients` | int | 上記の判定でオンラインである、現在ネットワーク上にいるクライアント。すべての LAN ネットワークに 1 つ作られます |
 | `n.<network>.unknown` | int | OT ネットワーク上で、既知リストにないオンラインのクライアント |
 | `n.<network>.unknown_last` | テキスト | そのうち最新のものを文章で表示します。該当がなければ空です |
-| `n.<network>.unknown_port_enabled` | bool | On an OT network: 1 while no port has been turned off for an unknown device through it. Writable (see Commands) |
+| `n.<network>.unknown_port_enabled` | bool | OT ネットワーク上で、未知のデバイスのためにオフにされたポートがない間は 1。書き込み可能(コマンドを参照) |
 | `c.<mac>.online` | bool, connectivity | ネットワーク上の監視対象またはリンク済みのクライアント |
 | `c.<mac>.ip` | テキスト | コンソールが最後に確認した IP |
 | `c.<mac>.sw_mac`, `.sw_port` | テキスト, int | 有線クライアントが接続しているスイッチとポート。ケーブルを抜いた後も保持されます。重要なのは、どこに*あったか*です |
 | `c.<mac>.port_up` | bool, connectivity | そのポートのリンク。スイッチ自体がコンソールから外れているときは誰にもわからないので、不良になります |
 | `c.<mac>.last_seen_s` | int, s | コンソールが最後に確認してからの秒数 |
-| `c.<mac>.home` | text | The switch and port it belongs on: where it was when it was accepted as watched (or accepted again with `"rehome": true`) |
-| `c.<mac>.moved` | bool, problem | It is on the network from any port but its home, or from the air when it belongs on a cable. Off the network is not moved: that is the offline alarm's |
+| `c.<mac>.home` | text | 居場所となるスイッチとポート。監視対象として受け入れられたとき(または `"rehome": true` で受け入れ直したとき)にいた場所 |
+| `c.<mac>.moved` | bool, problem | 居場所以外のポートから、またはケーブル接続が居場所なのに無線で、ネットワークに存在しています。ネットワークから外れていることは移動ではありません。それはオフラインアラームの役目です |
 
 `<network>` はコンソール上のネットワーク ID なので、アプリで SCADA の名前を変えても何も壊れません。OT に設定したネットワークがその後コンソールで削除された場合は、その理由とともに不良として読み取られ、黙って 0 になることはありません。コンソールが一度も確認したことのないクライアントは `online` が 0 で、残りは不良として読み取られ、その旨が示されます。
 
@@ -165,7 +165,7 @@ A known device can be **watched** (`"watch": true`): it gets the same tags and t
 
 UniFi タブには 6 つのビューとコンソールの選択があります。表示される内容はすべてドライバーが直近にコンソールから読み取ったものなので、開いたままにしてもコンソールに負荷はかからず、429 の原因にもなりません。数秒ごとに HotLoop に問い合わせ直し、何かが変わったときにだけ再描画するので、誰かが隅までスクロールしたマップはそのままの位置に残ります。
 
-- **Overview.** One card per console. At the top of a gateway's is the WAN   strip: a segment per WAN, green when the gateway's own health check says   it's alive, red when it isn't, the one carrying traffic outlined. When the   site is running on a backup the whole strip goes amber and says which one   and since when. That "since" is when HotLoop first read it that way, not when   the gateway switched, and a HotLoop that started while the site was already   on the 5G says so from its own start. We won't print a time we don't have.   Below it: devices online, clients wired and wireless, clients per network,   the devices the console has lost, and the latest events. A WAN the console   says nothing about is gray and says "no liveness reported", never green.   Every WAN that reports a latency has a trace beside the number, the same   line the entity tiles draw, from HotLoop's own buffer of that tag. Every live WAN   also has a download and an upload, each with its own trace, from the gateway's   own counters, in Mbit/s or Gbit/s. An admin   gets **Create the usual alarms** at the bottom of the card, see   [the starter alarms](#基本アラーム).
+- **概要。** コンソールごとに 1 枚のカード。ゲートウェイのカードの上部には WAN ストリップがあります。WAN ごとに 1 つのセグメントで、ゲートウェイ自身のヘルスチェックが稼働中と言えば緑、そうでなければ赤、トラフィックを運んでいるものは枠で囲まれます。サイトがバックアップで動いているときは、ストリップ全体がアンバーになり、どれで、いつからかを表示します。この「いつから」は HotLoop が最初にその状態を読み取った時刻であり、ゲートウェイが切り替わった時刻ではありません。サイトがすでに 5G に切り替わっている状態で起動した HotLoop は、自分の起動時からだと表示します。持っていない時刻は表示しません。その下に、オンラインのデバイス、有線と無線のクライアント、ネットワークごとのクライアント、コンソールが見失ったデバイス、最新のイベントが並びます。コンソールが何も伝えない WAN は灰色で「稼働状況の報告なし」と表示され、緑になることはありません。遅延を報告するすべての WAN には数値の横にトレースがあり、エンティティのタイルが描くものと同じ線で、HotLoop 自身のそのタグのバッファから描かれます。稼働中のすべての WAN にはダウンロードとアップロードもあり、それぞれ専用のトレースを持ち、ゲートウェイ自身のカウンターから Mbit/s または Gbit/s で表示されます。管理者にはカードの下部に**よく使うアラームを作成**が表示されます。[スターターアラーム](#基本アラーム)を参照してください。
 - **マップ。** ゲートウェイから左から右へ配置されます。毎回同じ方法で配置され(整然としたツリー、物理シミュレーションなし、同じ入力から同じピクセルを出力)、壁掛けボードでも揺れません。ケーブルはコンソール自身の `downlink_table` です。スイッチが別のスイッチに接続されているのは、コンソールがそう伝えているからにほかなりません。何にも接続されていると記載されていないデバイスは単独で置かれ、「no uplink listed」と表示されます。推測でゲートウェイにぶら下げて、PLC のネットワークがどこへ向かうかを間違えることはしません。有線のクライアントはコンソールが学習したスイッチとポートに、無線のクライアントはその AP と SSID に置かれ、カード上のチップに数が表示されます。デバイスをクリックすると、それより下流にないものがすべて薄くなり、サイドパネルに下流にあるもの、そのクライアント、そのデバイスが給電する Plant ツリーの系統が一覧されます。下にあるクライアントにリンクされた HotLoop のデバイスと、それぞれが配置されている設備パスです。マップは拡大縮小と移動ができます。2 本の指でピンチ、1 本の指でドラッグ、ctrl とスクロールまたはトラックパッドのピンチでポインター周辺を操作、あるいはプラス、マイナス、Fit のボタンで、マップ全体から最大 8 倍まで拡大できます。純粋な SVG なので、どの倍率でも鮮明で、画面が更新されても置いた位置のままです。デバイスの上で終わったドラッグでは、そのデバイスは選択されません。**Plant overlay** は、クライアントにリンクされた HotLoop のデバイスを、Plant ツリーの系統ごとの破線のボックスに入れて、ネットワークの右側に系統のパスをラベルとして表示します。それぞれに接続先のスイッチポートへのケーブル、ネットワークが示す状態(up、down、未確認)、HotLoop が示す状態が付きます。リンク済みでもどの系統にもないデバイスは「Not on the Plant tree」というボックスに入ります。一度オンにするとオンのままです。2 つのコンソールは 1 枚の図になります。HotLoop が読み取っている別のコンソールの機器をこのコンソールが有線クライアントとして一覧している場合、その機器は独自のサブツリーとともに破線で描かれ、「separate console」と表示されます。マップは現場資料用に SVG として書き出せます。
 - **デバイス。** 表で、1 つをクリックするとそのフェースプレートが表示されます。ポートは前面パネルのように描かれ、小型スイッチは 1 行、24 ポートと 48 ポートは 2 行で、奇数ポートが偶数ポートの上に並びます。リンクありは緑、なしは灰色、**稼働していたのにダウンしたポートは赤**(HotLoop は監視を始めてから稼働していたことを覚えています)、無効なポートは破線、PoE の稲妻マーク(ワット数はポートのツールチップと詳細にあります)、アップリンクには矢印が付きます。ポートをクリックすると、そこにいるもの、接続されているもの、PoE モード、ワット数、トラフィックが、受信と送信の推移線とともに表示されます。コンソールが見失ったデバイスは、最後に報告した内容が最新ではないため、数値もポートのリンクも表示しません。
 - **クライアント。** 名前、MAC、IP で検索でき、場所、コンソールが最後に確認した時刻、OT ネットワークでの既知か未知か、リンクされた HotLoop のデバイスが表示されます。管理者は行から未知のクライアントを承認できます。
@@ -219,7 +219,7 @@ SmartPower PDUは、ほかのデバイスと同じようにNetwork Application�
 
 ## UniFi Access
 
-A separate device, protocol `unifi-access`, with its API token and port 12445. See [Native drivers](/ja/iot/protocols/#unifi-access). Unlocking is a write like any other: a person arms `door.<id>.unlock`, and Safe writes and the audit apply, from the screen, an automation or MCP alike.
+別のデバイスで、プロトコルは `unifi-access`、API トークンとポート 12445 を使います。[ネイティブドライバー](/ja/iot/protocols/#unifi-access)を参照してください。解錠はほかと同じ書き込みです。人が `door.<id>.unlock` を有効にし、画面からでも、オートメーションからでも、MCP からでも、Safe writes と監査が適用されます。
 
 ## 検証済みの内容
 

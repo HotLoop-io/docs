@@ -3,8 +3,8 @@ title: "API HTTP"
 description: "Mọi lệnh gọi mà HotLoop trả lời qua HTTP, nó cần gì, nhận gì và trả về gì. Giao diện web không dùng thứ gì khác."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/vi/releases/) say what moved.
+:::note[Có cả những thứ sắp tới]
+Trang này cũng nói về một vài thứ mới hơn HotLoop core 4.25.7, bản phát hành mới nhất. Có phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) nói cái gì đã thay đổi.
 :::
 
 Mọi lệnh gọi mà Gateway trả lời qua HTTP, mỗi lệnh cần gì, nhận gì và trả về gì. Giao diện web không dùng thứ gì khác: không có API riêng nào phía sau các màn hình, nên bất cứ việc gì giao diện làm được, một script cũng làm được bằng đúng những lệnh gọi và đúng những quyền đó.
@@ -68,10 +68,10 @@ Mọi lỗi do chính API tạo ra đều là JSON với một dạng duy nhất
 |---|---|
 | 400 | Yêu cầu sai: phần thân sai định dạng, một trường không qua kiểm tra, một trường không xác định, thiếu tham số, dịch vụ không xác định |
 | 401 | Không có phiên, phiên đã hết hạn, hoặc sai mật khẩu khi đăng nhập |
-| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | Người dùng thiếu quyền, hoặc Safe writes từ chối lệnh ghi theo chính sách: lệnh ghi bị tắt, tag chưa được kích hoạt, thực thể bị vô hiệu hóa |
 | 404 | Thứ được nêu trong đường dẫn hoặc phần thân không tồn tại |
 | 409 | Đã tồn tại, hoặc đang ở trạng thái không cho phép việc này: một báo động chưa bị hoãn, một nút vẫn còn nút con, một thực thể chưa biết trạng thái để chuyển đổi, một script đang chạy, một công thức đã bị từ chối hoặc đang được áp dụng |
-| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
+| 422 | Một giá trị mà Safe writes từ chối vì chính nội dung của nó: ngoài phạm vi của tag, lệch khỏi step của thực thể |
 | 502 | Thiết bị trả lời bằng một lỗi của riêng nó và phần thân là lời của thiết bị; hoặc một công thức đã bắt đầu nhưng không phải mọi đích đều tới nơi, và phần thân nói đích nào đã gửi, đích nào chưa |
 | 503 | Thiết bị chưa kết nối, hoặc bộ máy báo động không chạy |
 | 500 | Lỗi bên trong máy chủ. Phần thân là `internal error (ref …); the server log has the detail under that ref` và không gì hơn, còn nhật ký có toàn bộ lỗi dưới mã tham chiếu đó. Lỗi 500 duy nhất có thông báo thật là khi nhấn một nút mà tín hiệu nhả nút không gửi đi, vì thông báo đó nói chính xác cần kiểm tra gì |
@@ -182,9 +182,9 @@ Ai có quyền gì. Tài khoản có danh sách quyền tường minh chỉ có 
 | `dashboards.write` | không | không | có |
 | `energy.read` | có | có | có |
 | `energy.write` | không | không | có |
-| `protocols.read` | yes | yes | yes |
-| `protocols.write` | no | no | yes |
-| `protocols.console` | no | no | yes |
+| `protocols.read` | có | có | có |
+| `protocols.write` | không | không | có |
+| `protocols.console` | không | không | có |
 | `fleet.read` | có | có | có |
 | `fleet.write` | không | có | có |
 | `fleet.rebirth` | không | có | có |
@@ -195,7 +195,7 @@ Ai có quyền gì. Tài khoản có danh sách quyền tường minh chỉ có 
 | `notify.escalation` | không | không | có |
 | `backup.read` | không | không | có |
 | `backup.run` | không | không | có |
-| `backup.restore` | no | no | yes |
+| `backup.restore` | không | không | có |
 | `reports.read` | có | có | có |
 | `reports.run` | không | có | có |
 | `reports.write` | không | không | có |
@@ -592,7 +592,7 @@ Gỡ PIN hoặc thẻ và đăng xuất tài khoản khỏi mọi bảng điều
 
 ### `GET /api/opcua/certificates`
 
-Mọi chứng chỉ X.509 gắn với người dùng để đăng nhập vào máy chủ OPC UA (xem [Máy chủ OPC UA](/vi/edge/opc-ua-server/#x509-user-certificates)), mới nhất trước: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Mỗi chứng chỉ có `thumbprint` (SHA-256 của dạng DER, hex chữ thường), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` và `revokedBy` khi đã thu hồi, `lastUsed` khi đã dùng, và `state`: `active`, `revoked`, `expired` hoặc `not yet valid`. Chỉ chứng chỉ đang hoạt động mới đăng nhập được. `serverAcceptsCertificates` cho biết máy chủ OPC UA có đang bật và đã đặt `HOTLOOP_OPCUA_SERVER_ALLOW_X509` hay không; chứng chỉ được giữ trong cả hai trường hợp. Chỉ chứng chỉ công khai được lưu hoặc gửi.
+Mọi chứng chỉ X.509 gắn với người dùng để đăng nhập vào máy chủ OPC UA (xem [Máy chủ OPC UA](/vi/edge/opc-ua-server/#chứng-chỉ-người-dùng-x509)), mới nhất trước: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Mỗi chứng chỉ có `thumbprint` (SHA-256 của dạng DER, hex chữ thường), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` và `revokedBy` khi đã thu hồi, `lastUsed` khi đã dùng, và `state`: `active`, `revoked`, `expired` hoặc `not yet valid`. Chỉ chứng chỉ đang hoạt động mới đăng nhập được. `serverAcceptsCertificates` cho biết máy chủ OPC UA có đang bật và đã đặt `HOTLOOP_OPCUA_SERVER_ALLOW_X509` hay không; chứng chỉ được giữ trong cả hai trường hợp. Chỉ chứng chỉ công khai được lưu hoặc gửi.
 
 ### `GET /api/users/{username}/certificates`
 
@@ -646,53 +646,53 @@ Mọi giao thức mà Gateway biết, và bản dựng này có trình điều k
 
 ### `GET /api/protocols/defs`
 
-Every text and serial protocol definition: the ones that ship in the binary and the plant's own, newest version of each, with what it speaks, the actions it can send, the states it reads and which devices use it. See [Serial and text protocol devices](/vi/iot/serial-protocols/).
+Mọi định nghĩa giao thức văn bản và nối tiếp: những cái đi kèm trong binary và những cái của riêng nhà máy, phiên bản mới nhất của từng cái, kèm theo nó nói gì, các hành động nó gửi được, các trạng thái nó đọc và thiết bị nào dùng nó. Xem [Thiết bị giao thức nối tiếp và văn bản](/vi/iot/serial-protocols/).
 
 ```json
 [{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
 ```
 
-`origin` is `shipped`, `user` (written here), `signed` (installed with a signature from a signer this node trusts) or `community` (installed without one).
+`origin` là `shipped`, `user` (viết tại đây), `signed` (cài với chữ ký của một bên ký mà node này tin cậy) hoặc `community` (cài không có chữ ký).
 
 ### `POST /api/protocols/defs`
 
-Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. The definition is parsed, every problem it can have without a device is checked, and every one of its test vectors is run; one that has a problem or a failing vector is `400` and nothing is stored. A version that exists is `409` (a version is never replaced), and so is one older than the newest stored, and so is an id that ships with HotLoop. `201` with the stored version.
+Lưu một phiên bản mới của một định nghĩa. Chỉ quản trị viên. Nội dung: `{"source": "<the YAML>", "changelog": "what changed"}`. Định nghĩa được phân tích, mọi vấn đề nó có thể có khi chưa có thiết bị đều được kiểm tra, và mọi test vector của nó đều được chạy; định nghĩa có vấn đề hoặc có vector thất bại là `400` và không có gì được lưu. Một phiên bản đã tồn tại là `409` (một phiên bản không bao giờ bị thay thế), phiên bản cũ hơn bản mới nhất đã lưu cũng vậy, và id đi kèm HotLoop cũng vậy. `201` kèm phiên bản đã lưu.
 
 ### `POST /api/protocols/defs/check`
 
-The same checks on a draft, storing nothing: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. It runs the draft's script in the sandbox, which stops it at its CPU and memory limit, so a script that loops forever answers as a failed check.
+Cùng các kiểm tra đó trên một bản nháp, không lưu gì: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. Nó chạy script của bản nháp trong sandbox, nơi chặn nó ở giới hạn CPU và bộ nhớ, nên một script lặp vô hạn sẽ trả lời là một kiểm tra thất bại.
 
 ### `POST /api/protocols/defs/import`
 
-Installs a bundle (the body is the bundle file, see the bundle route). Admin-only. A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is stored as `signed`; one with no signature is stored as `community`, which runs in the sandbox with no credentials; one whose signature is there and wrong is `400`. The same vector checks as saving apply.
+Cài một bundle (nội dung là chính tệp bundle, xem route bundle). Chỉ quản trị viên. Một bundle có chữ ký khớp với một bên ký trong `HOTLOOP_PROTOCOL_SIGNERS` được lưu là `signed`; bundle không có chữ ký được lưu là `community`, chạy trong sandbox không có thông tin xác thực; bundle có chữ ký nhưng sai là `400`. Áp dụng cùng các kiểm tra vector như khi lưu.
 
 ### `GET /api/protocols/defs/{id}`
 
-One definition in full: its source, parsed form, every stored version, and its test vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+Một định nghĩa đầy đủ: nguồn của nó, dạng đã phân tích, mọi phiên bản đã lưu, và các test vector của nó chạy ngay bây giờ. `?version=1.0.0` cho phiên bản cũ hơn. `404` nếu không có.
 
 ### `DELETE /api/protocols/defs/{id}`
 
-Deletes the plant's definition, every version. Admin-only. `409` while a device uses it, and for one that ships with HotLoop. `204`.
+Xóa định nghĩa của nhà máy, mọi phiên bản. Chỉ quản trị viên. `409` khi có thiết bị đang dùng nó, và với định nghĩa đi kèm HotLoop. `204`.
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-The definition as a bundle file (`hotloop-protocol/1`), with the signature it was installed with, for another node or for the EmberNet App Store's review. `?version=` for an older version.
+Định nghĩa dưới dạng tệp bundle (`hotloop-protocol/1`), với chữ ký mà nó được cài đặt, dành cho node khác hoặc cho việc xét duyệt của EmberNet App Store. `?version=` cho phiên bản cũ hơn.
 
 ### `POST /api/protocols/console`
 
-Opens a console for the editor: this server connects to `address` speaking the draft in `source`, with an optional `transport` override (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201` with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for fifteen minutes closes. `503` when the address cannot be reached.
+Mở một console cho trình soạn thảo: máy chủ này kết nối tới `address` và nói theo bản nháp trong `source`, với tùy chọn ghi đè `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` và `setId`. Chỉ quản trị viên. `201` kèm `{"id": "lab:ab12cd34ef"}`. Nhiều nhất bốn console mở cùng lúc; cái nào không ai đụng tới trong mười lăm phút sẽ đóng. `503` khi không tới được địa chỉ.
 
 ### `GET /api/protocols/console/{id}/events`
 
-A server-sent event stream of everything the session does: `line` events (`tx` and `rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`) and `states` events with every state's latest value. `{id}` is a console from the route above, or a device's id to watch the session that device already has.
+Một luồng sự kiện do máy chủ gửi về mọi thứ mà phiên làm: các sự kiện `line` (`tx` và `rx` với các byte dưới dạng văn bản và hex, `state` với điều một khung cho biết, `error`, `note`) và các sự kiện `states` với giá trị mới nhất của mọi trạng thái. `{id}` là một console từ route ở trên, hoặc id của một thiết bị để xem phiên mà thiết bị đó đã có.
 
 ### `POST /api/protocols/console/{id}/send`
 
-Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+Gửi qua phiên đó. Chỉ quản trị viên. Nội dung: `{"text": "PW?"}` (ký tự kết thúc và checksum của định nghĩa được thêm vào; `\r \n \t \0 \\ \xHH` dùng được; `"raw": true` gửi đúng những gì đã gõ), `{"hex": "AA 11 FE 00 0F"}`, hoặc `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` chờ một khung khớp và trả nó dưới dạng `reply`.
 
 ### `DELETE /api/protocols/console/{id}`
 
-Closes a console opened with `POST /api/protocols/console`. `204`.
+Đóng một console đã mở bằng `POST /api/protocols/console`. `204`.
 
 ### `GET /api/diagnostics`
 
@@ -846,11 +846,11 @@ Chấp nhận mọi thứ đang trên mạng, nguyên trạng: một cú nhấp 
 
 ### `GET /api/unifi/{id}/known`
 
-Every known device on the site's networks: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
+Mọi thiết bị đã biết trên các mạng của site: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` và `homePort` là nơi một thiết bị được theo dõi thuộc về, và bị bỏ đi khi nó không có nơi nào.
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
-`{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes its name or watch. `watch` gives it tags and the offline alarm; a device that's allowed on but comes and goes (a maintenance laptop) is accepted without it. A watched device that is on a switch port belongs on that port from the first time it is accepted, and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on now its home (it was moved). `400` if the network was never marked OT.
+`{"name":"PLC-07","watch":true}` chấp nhận một thiết bị vào mạng, hoặc đổi tên hay watch của nó. `watch` cấp cho nó các tag và cảnh báo ngoại tuyến; một thiết bị được phép vào nhưng lúc có lúc không (một laptop bảo trì) được chấp nhận mà không có nó. Một thiết bị được theo dõi trên một cổng switch thuộc về cổng đó từ lần đầu được chấp nhận, và một cảnh báo thứ hai nổ ra khi nó xuất hiện ở bất kỳ nơi nào khác; `"rehome": true` biến cổng nó đang cắm bây giờ thành nhà của nó (nó đã được chuyển). `400` nếu mạng chưa bao giờ được đánh dấu là OT.
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -901,7 +901,7 @@ Tạo các báo động thường dùng cho site từ những gì bảng điều
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
-An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera sent it, `Cache-Control: no-store`), fetched from the camera when it is asked for, with the camera's own login. `{id}` is a device with the protocol `onvif` and `{profile}` the camera's token for the media profile (the `<token>` in its `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF device, and `502` with the camera's reason when it will not give one. See [ONVIF cameras](/vi/iot/onvif/).
+Hình ảnh hiện tại của một profile camera ONVIF, một JPEG (`Content-Type` như camera gửi, `Cache-Control: no-store`), được lấy từ camera khi được yêu cầu, bằng thông tin đăng nhập của chính camera. `{id}` là một thiết bị có giao thức `onvif` và `{profile}` là token của camera cho profile media (`<token>` trong tag `profile.<token>.snapshot_uri` của nó). `404` khi thiết bị không phải là một thiết bị ONVIF đang kết nối, và `502` kèm lý do của camera khi nó không đưa ra được. Xem [Camera ONVIF](/vi/iot/onvif/).
 
 ### `POST /api/onvif/discover`
 
@@ -1219,7 +1219,7 @@ Cùng dạng. `columns` ngoài 1 đến 4 thành 3; trùng lặp bị bỏ. `rev
 
 ### `POST /api/write`
 
-Writes one value to one tag, through Safe writes.
+Ghi một giá trị vào một tag, qua Safe writes.
 
 | Trường | Kiểu | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Giống chuỗi, với đồng hồ đo, kỳ có tên và bước đều nằm 
 
 ### `POST /api/services/{domain}/{service}`
 
-Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but tag writes through the same Safe writes as `POST /api/write`.
+Ra lệnh cho một thực thể: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. Một thực thể, một dịch vụ, một lệnh gọi. Bên dưới nó chẳng là gì khác ngoài các lệnh ghi tag qua cùng Safe writes như `POST /api/write`.
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1490,7 +1490,7 @@ Một lệnh gọi thất bại trả lời bằng trạng thái của lỗi và
 
 Một yêu cầu mà lệnh gọi thật sẽ từ chối trước mọi kiểm tra (không có thực thể như vậy, dịch vụ không xác định, dữ liệu mà dịch vụ không nhận, một chuyển đổi không có trạng thái đã biết) trả lời bằng trạng thái và lỗi của lệnh gọi thật; thiếu quyền cũng vậy. `dry_run` là `true` hoặc `false` và không gì khác: `yes` là 400, không phải một sự đoán, vì đoán sai biến một câu hỏi thành một mệnh lệnh. Xem [Thực thể](/vi/iot/entities/#hỏi-trước-chạy-thử).
 
-**Why the permission is checked in the handler.** It needs `values.write`, the same as writing the tag directly, because that is all it is; an `alarm` entity's services need `alarms.ack` instead, the same as the alarm screen, a helper's need `helpers.write`, which an operator holds, and a script's need `scripts.run`, the same as `POST /api/scripts/{id}/run`, and a scene's need `recipes.apply` and the recipe's own permission when it names one, the same as `POST /api/recipes/{id}/apply`. The check is made inside the handler rather than in front of it so that a refusal for want of it is sent to Safe writes and **audited against the entity** like every other refusal, with the value that was asked for. A user without the permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and nothing. A helper writes no tag, so a helper's refusal, this one included, is a warning in the system log (`GET /api/events`) against the helper instead, and so is a script's. A scene's refusal is a refused application in the recipe's history, with the user on it.
+**Vì sao quyền được kiểm tra trong handler.** Nó cần `values.write`, giống như ghi trực tiếp vào tag, vì đó chính là toàn bộ việc nó làm; các dịch vụ của thực thể `alarm` cần `alarms.ack`, giống như màn hình cảnh báo, của một helper cần `helpers.write`, thứ mà vận hành viên có, của một script cần `scripts.run`, giống như `POST /api/scripts/{id}/run`, và của một scene cần `recipes.apply` cùng quyền riêng của công thức khi nó nêu một quyền, giống như `POST /api/recipes/{id}/apply`. Việc kiểm tra được làm bên trong handler chứ không phải phía trước nó, để một sự từ chối do thiếu quyền được gửi tới Safe writes và **được kiểm toán theo thực thể** như mọi sự từ chối khác, kèm giá trị đã được yêu cầu. Một người dùng không có quyền nhận 403 và một dòng trong `GET /api/writes?entity=...`, không phải 403 và không có gì. Một helper không ghi tag nào, nên sự từ chối đối với helper, kể cả cái này, thay vào đó là một cảnh báo trong nhật ký hệ thống (`GET /api/events`) đối với helper đó, và của một script cũng vậy. Sự từ chối của một scene là một lần áp dụng bị từ chối trong lịch sử của công thức, kèm người dùng.
 
 ## Trợ thủ
 
@@ -1742,27 +1742,27 @@ Một chỉnh sửa thủ công kể từ khi quy tắc được tạo sẽ hi�
 
 Lần chạy thật nhận `{"version": 2}`, phiên bản mà lần chạy thử đã cho thấy, và `inputs` cho mọi thứ phiên bản mới cần. Một blueprint đã đi tiếp từ đó, hoặc một quy tắc mà ai đó đã nâng cấp trong lúc đó, trả về `409`: cái đã được xem xét là cái được áp dụng, hoặc không có gì được áp dụng. Thiếu đầu vào trả về `400`. `200` với cùng cấu trúc, trong đó `automation` là quy tắc như đã lưu. Nó được ghi nhật ký là `automation upgraded from blueprint pump_watch version 1 to 2`. Với cùng phiên bản và `inputs` mới, đây là cách đổi đầu vào của một quy tắc. `400` cho quy tắc viết tay; `404` nếu blueprint nó xuất phát không còn nữa.
 
-## Home Assistant import
+## Nhập Home Assistant
 
-Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in [Import a Home Assistant backup](/vi/iot/home-assistant-import/).
+Đưa một bản sao lưu Home Assistant sang. Các tự động hóa, script và scene của nó trở thành quy tắc và script của HotLoop. Mỗi thiết bị của nó được ghép với thực thể mà HotLoop đã có cho nó. Hai yêu cầu, vì tệp tải lên có thể lên tới hàng gigabyte. Yêu cầu đầu đọc bản sao lưu và trả lời một kế hoạch, và không tạo gì. Yêu cầu thứ hai xác nhận kế hoạch đó bằng token của nó. Mọi thứ nằm trong [Nhập một bản sao lưu Home Assistant](/vi/iot/home-assistant-import/).
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both `automations.write` and `scripts.write`, so an admin. Nothing is made. `200` with the token and the plan:
+Nội dung yêu cầu là bản sao lưu, tệp `.tar` mà Home Assistant tạo ra. Gửi nguyên như vậy (`Content-Type: application/x-tar`, tối đa 4 GiB). Cần cả `automations.write` và `scripts.write`, nên là quản trị viên. Không có gì được tạo. `200` kèm token và kế hoạch:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup, or a backup protected with a password.
+Mỗi mục có một trạng thái. `ready` là chính xác, và chỉ nêu các thực thể mà HotLoop có. `waiting` là chính xác, nhưng nêu một thực thể mà HotLoop chưa có: thêm thiết bị rồi nhập lại. `unsupported` nghĩa là một phần của nó không có tương đương chính xác trong HotLoop. Không phần nào được tạo, và `reasons` nói phần nào. `exists` nghĩa là HotLoop có một quy tắc hoặc script với id đó mà không phải do một lần nhập tạo ra. Một lần nhập không thay thế những gì một người đã viết. `400` cho một tệp không phải bản sao lưu Home Assistant, hoặc một bản sao lưu được bảo vệ bằng mật khẩu.
 
 ### `POST /api/import/home-assistant/{token}`
 
-Confirms the plan the token names, once, for the user who uploaded it, within 30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`. Makes every `ready` item that is not skipped: scripts and scenes first, then rules, and one reload. Each item answers for itself, so one that fails does not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for a token that was used, expired, or is another user's.
+Xác nhận kế hoạch mà token nêu tên, một lần, cho người dùng đã tải nó lên, trong vòng 30 phút. Nội dung có thể nêu các mục bỏ ra: `{"skip":["automation:night_motion"]}`. Tạo mọi mục `ready` không bị bỏ qua: script và scene trước, rồi đến quy tắc, và một lần nạp lại. Mỗi mục tự trả lời cho mình, nên một mục thất bại không làm dừng các mục khác. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` cho một token đã dùng, đã hết hạn, hoặc của người dùng khác.
 
 ## Script
 
-Named sequences of actions, run on demand: from here, from a rule's `call_script` step, from MCP's `run_script`, or through the script's entity (`script.turn_on`). The sequence is the automation language. Every write a step makes goes through Safe writes as `script:<id>`, with the source of whoever started it. Everything is in [Scripts](/vi/iot/scripts/).
+Các chuỗi hành động có tên, chạy theo yêu cầu: từ đây, từ một bước `call_script` của quy tắc, từ `run_script` của MCP, hoặc qua thực thể của script (`script.turn_on`). Chuỗi này là ngôn ngữ tự động hóa. Mọi lệnh ghi mà một bước thực hiện đều đi qua Safe writes dưới dạng `script:<id>`, với nguồn là người đã khởi động nó. Mọi thứ nằm trong [Scripts](/vi/iot/scripts/).
 
 ### `GET /api/scripts`
 
@@ -1888,7 +1888,7 @@ Một phiên bản. `404` nếu công thức không có phiên bản đó, `400`
 
 ### `POST /api/recipes/{id}/validate`
 
-Would it apply right now? Operators hold `recipes.apply`. The body is an apply's, and nothing is written, recorded or logged. Every check an application makes before it writes is made: the parameters, the recipe's own permission, the precondition, the data expressions, whether another application is writing to one of its entities, and every target put to the Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and every target's own: `would_write`, `refused` with the reason, or `not_sent`.
+Nếu áp dụng ngay bây giờ thì sao? Vận hành viên giữ `recipes.apply`. Nội dung giống của một lần áp dụng, và không có gì được ghi, lưu hay ghi log. Mọi kiểm tra mà một lần áp dụng thực hiện trước khi ghi đều được thực hiện: các tham số, quyền riêng của công thức, điều kiện tiên quyết, các biểu thức dữ liệu, một lần áp dụng khác có đang ghi vào một trong các thực thể của nó không, và mọi mục tiêu đều đi qua các kiểm tra của Safe writes. `200` kèm phán quyết, `would_apply` hoặc `refused`, và phán quyết của từng mục tiêu: `would_write`, `refused` kèm lý do, hoặc `not_sent`.
 
 ```json
 {"dry_run":true,"application":{"recipe_id":"grade_a","version":3,"params":{"speed":250},"status":"refused","targets":[{"index":1,"entity_id":"number.line_02_zone1_sp","service":"set_value","data":{"value":210},"status":"would_write"},{"index":2,"entity_id":"number.line_02_speed","service":"set_value","data":{"value":250},"status":"refused","error":"line-02/Speed: this tag is not marked writable"}],"started_at":"2026-09-28T11:04:00Z","error":"target 2 (set_value number.line_02_speed): line-02/Speed: this tag is not marked writable"}}
@@ -1931,7 +1931,7 @@ Các lần áp dụng của nó, mới nhất trước, kể cả các lần b�
 
 ## Blueprint
 
-An automation written once with typed blanks in it, filled in to make an ordinary rule. The rule keeps the version it was made from; editing the blueprint changes no rule, and moving one to a newer version is [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every write the rule makes goes through Safe writes as `automation:<id>`. Everything is in [Rule blueprints](/vi/iot/blueprints/).
+Một tự động hóa viết một lần với các chỗ trống có kiểu, được điền vào để tạo ra một quy tắc bình thường. Quy tắc giữ phiên bản mà nó được tạo từ đó; sửa blueprint không thay đổi quy tắc nào, và chuyển một quy tắc sang phiên bản mới hơn là [một lần nâng cấp](#post-apiautomationsidblueprint-upgrade) mà ai đó yêu cầu. Mọi lệnh ghi mà quy tắc thực hiện đều đi qua Safe writes dưới dạng `automation:<id>`. Mọi thứ nằm trong [Blueprint quy tắc](/vi/iot/blueprints/).
 
 ### `GET /api/blueprints`
 
@@ -2006,7 +2006,7 @@ Một bảng, như trong danh sách. `404` nếu không có, và cả khi ngư�
 
 ### `POST /api/home/dashboards`
 
-Builds the Glass screens a home starts with, from its entities and the rooms they are in: `home` (the status strip, a button for each `scene_` script, the open alarms) and one screen for each area (`home_kitchen`), with a card each for its lights, switches, doors and locks, climate, sensors and controls, and `home_other` for entities in no area. `?dry_run=true` answers what it would do and does nothing. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. A screen the pack built before is rebuilt, keeping its roles, home roles, screens and position; one made by hand under the same id is skipped, and the answer says why. See [the home pack](/vi/iot/home-pack/).
+Dựng các màn hình Glass mà một ngôi nhà khởi đầu với, từ các thực thể của nó và các phòng chứa chúng: `home` (dải trạng thái, một nút cho mỗi script `scene_`, các cảnh báo đang mở) và một màn hình cho mỗi khu vực (`home_kitchen`), với một thẻ cho đèn, công tắc, cửa và khóa, điều hòa, cảm biến và các điều khiển của nó, và `home_other` cho các thực thể không thuộc khu vực nào. `?dry_run=true` trả lời nó sẽ làm gì và không làm gì cả. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. Một màn hình mà gói đã dựng trước đó được dựng lại, giữ nguyên các vai trò, vai trò trang chủ, màn hình và vị trí của nó; một màn hình làm bằng tay dưới cùng id bị bỏ qua, và câu trả lời nói vì sao. Xem [gói nhà thông minh](/vi/iot/home-pack/).
 
 ### `PUT /api/dashboards/{id}`
 
@@ -2050,21 +2050,21 @@ Mọi tham chiếu thiếu đều được liệt kê, không chỉ cái đầu 
 
 ### `POST /api/dashboards/import/perspective`
 
-Reads an Ignition Perspective project and makes a Glass panel of every view, keeping each view's layout, components, bindings, handlers, popups and role checks ([Perspective import](/vi/iot/perspective-import/)). The body is the file itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB. Admin-only. The options are query parameters:
+Đọc một dự án Ignition Perspective và tạo một bảng điều khiển Glass cho mỗi view, giữ nguyên bố cục, thành phần, liên kết, handler, cửa sổ bật lên và kiểm tra vai trò của từng view ([Nhập Perspective](/vi/iot/perspective-import/)). Nội dung là chính tệp: một bản sao lưu gateway (`.gwbk`) hoặc một bản xuất dự án (`.zip`), tối đa 64 MB. Chỉ quản trị viên. Các tùy chọn là tham số truy vấn:
 
-| Option | <span class="sr-only">Details</span> |
+| Tùy chọn | <span class="sr-only">Chi tiết</span> |
 |---|---|
-| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
-| `project` | Which project of a backup that has several. |
-| `prefix` | Put this on every screen id. |
-| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
-| `dryRun` | Answer the report and save nothing. Always `200`. |
+| `provider` | Mỗi nhà cung cấp tag là thiết bị nào, `name:device`, như `provider=edge:plc-1`; lặp lại cho nhiều hơn. Một nhà cung cấp mà dự án nêu tên nhưng không có thiết bị là một vấn đề `device`. |
+| `project` | Dự án nào trong một bản sao lưu có nhiều dự án. |
+| `prefix` | Đặt thêm vào đầu mọi id màn hình. |
+| `replace` | Lưu đè lên một màn hình Glass có id đó. Nếu không có nó, một id đã dùng là `409`. |
+| `dryRun` | Trả lời báo cáo và không lưu gì. Luôn là `200`. |
 
-Every tag the screens read or write has to be here, as a tag on a device or a helper of the same name; the report lists what is not. A tag a handler writes that is not marked writable is marked writable by the import, because a screen that writes it could only be refused otherwise (it needs `tags.write` as well as `dashboards.write`), and `armed` lists each one. The report has `import` (what came across by type, and everything that did not with the view, the element and the reason, never dropped quietly), `tags` (read, write and how many times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves nothing. Success is `201`, and it is logged as a `config` event.
+Mọi tag mà các màn hình đọc hoặc ghi phải có ở đây, dưới dạng một tag trên một thiết bị hoặc một helper cùng tên; báo cáo liệt kê những gì không có. Một tag mà handler ghi nhưng chưa được đánh dấu là có thể ghi sẽ được lần nhập đánh dấu là có thể ghi, vì một màn hình ghi vào nó nếu không chỉ có thể bị từ chối (nó cần `tags.write` cũng như `dashboards.write`), và `armed` liệt kê từng cái. Báo cáo có `import` (những gì đã sang theo kiểu, và mọi thứ không sang được kèm view, phần tử và lý do, không bao giờ lặng lẽ bỏ đi), `tags` (đọc, ghi và số lần một faceplate được mở với tham số riêng), các `screens` đã tạo, và `problems` thông thường. Một lần nhập có bất kỳ vấn đề nào thì không lưu gì. Thành công là `201`, và được ghi lại dưới dạng sự kiện `config`.
 
 ### `GET /api/panels`
 
-The Glass panels the caller may open: one entry for each panel card on a screen the caller is offered, with where it is and what opens it. A popup and an embedded view name a panel by its `path`, and a button that navigates names it by its `route`; `hidden` says a person does not open it from the tab bar (a faceplate, a popup, the header).
+Các bảng điều khiển Glass mà người gọi được mở: một mục cho mỗi thẻ bảng điều khiển trên một màn hình được cung cấp cho người gọi, kèm nó ở đâu và cái gì mở nó. Một cửa sổ bật lên và một view nhúng gọi một bảng điều khiển bằng `path`, và một nút điều hướng gọi nó bằng `route`; `hidden` nói rằng người dùng không mở nó từ thanh tab (một faceplate, một cửa sổ bật lên, phần đầu trang).
 
 ```json
 [{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
@@ -2072,11 +2072,11 @@ The Glass panels the caller may open: one entry for each panel card on a screen 
 
 ### `GET /api/panels/compile`
 
-One panel with its expressions and handlers as the trees the server parsed, for the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer is `{"dashboard","card","panel"}`; each element has `bind` (a property and its expression tree), `on` (an event and its statement list) and `transform`. A float written in a handler is `{"float":1}` and a bare number is a whole number, because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches. A panel the caller is not offered answers `404`, as one that is not there.
+Một bảng điều khiển với các biểu thức và handler của nó dưới dạng các cây mà máy chủ đã phân tích, để trình duyệt chạy. Gọi nó bằng `path`, hoặc bằng `dashboard` và `card`. Câu trả lời là `{"dashboard","card","panel"}`; mỗi phần tử có `bind` (một thuộc tính và cây biểu thức của nó), `on` (một sự kiện và danh sách câu lệnh của nó) và `transform`. Một số thực viết trong handler là `{"float":1}` và một số trần là số nguyên, vì JSON không phân biệt được 1 với 1.0. Mang một `ETag`; `304` khi khớp. Một bảng điều khiển không được cung cấp cho người gọi được trả lời `404`, như thể nó không tồn tại.
 
 ### `GET /api/tags/kinds`
 
-The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. A handler keeps a whole number whole and a real one real, and a reading on the wire is only a number. No address is returned.
+Kiểu của mọi tag bằng một chữ cái, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. Một handler giữ số nguyên là nguyên và số thực là thực, còn một số đọc trên đường truyền chỉ là một con số. Không trả về địa chỉ nào.
 
 ## Webhook
 
@@ -2193,7 +2193,7 @@ Phản hồi mang `Access-Control-Allow-Origin: *` để ứng dụng web ntfy c
 
 ## Sao lưu
 
-Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Admin-only: a listing shows every table's row count, users and sessions included, and a restore replaces them. Restoring on a running gateway is a route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or with nothing running, it is also a flag on the binary. See [Backups and restore](/vi/iot/backup/#khôi-phục-một-bản-sao-lưu).
+Các ảnh chụp cơ sở dữ liệu theo logic, chỉ gồm dữ liệu bảng. Cần `HOTLOOP_BACKUP_ENABLED`. Chỉ quản trị viên: danh sách cho thấy số hàng của mọi bảng, kể cả người dùng và phiên, và khôi phục sẽ thay thế chúng. Khôi phục trên một gateway đang chạy là một route (`backup.restore`) và một tool MCP (`restore_backup`); trên một máy mới, hoặc khi không có gì đang chạy, nó cũng là một cờ trên binary. Xem [Sao lưu và khôi phục](/vi/iot/backup/#khôi-phục-một-bản-sao-lưu).
 
 ### `GET /api/backup`
 
@@ -2209,7 +2209,7 @@ Tạo một bản ngay bây giờ và chờ nó (tối đa 30 phút: một `tag_
 
 ### `POST /api/backup/{name}/restore`
 
-Replaces the database's data with the named backup from the volume, in one transaction: a backup the schema cannot hold, or a failure partway through, leaves the database as it was. The body is optional, `{"keepUnreadableCredentials": true}` restores a backup whose device credentials are sealed with a key this HotLoop does not have, and each such device asks for its credentials again. Afterwards the stored credentials are sealed with this HotLoop's key and the runtime reloads onto the restored plant. Needs `backup.restore` (admin). Answers `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an unknown name is a 404, and a restore the database refused is a 400 that says so.
+Thay dữ liệu của cơ sở dữ liệu bằng bản sao lưu được nêu tên trên volume, trong một giao dịch: một bản sao lưu mà schema không chứa được, hoặc một lỗi giữa chừng, để cơ sở dữ liệu nguyên như cũ. Nội dung là tùy chọn, `{"keepUnreadableCredentials": true}` khôi phục một bản sao lưu có thông tin xác thực thiết bị được niêm phong bằng khóa mà HotLoop này không có, và mỗi thiết bị như vậy sẽ hỏi lại thông tin xác thực của nó. Sau đó các thông tin xác thực đã lưu được niêm phong bằng khóa của HotLoop này và runtime nạp lại lên nhà máy đã khôi phục. Cần `backup.restore` (quản trị viên). Trả lời `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; một tên không biết là 404, và một lần khôi phục mà cơ sở dữ liệu từ chối là 400 nói rõ điều đó.
 
 ## Báo cáo theo lịch
 
@@ -2333,12 +2333,12 @@ Mọi cài đặt, giá trị đang có hiệu lực, giá trị đó đến t�
 | `ui.lockoutAttempts` | một số nguyên, 0 đến 100: số lần sai mật khẩu hoặc PIN liên tiếp làm khóa một tài khoản. Mặc định 10, và 0 là không khóa |
 | `ui.panelDelaySeconds` | một số nguyên giây, 0 đến 30: thời gian tối đa một bảng kiosk chờ trước khi kiểm tra PIN kế tiếp nhập không có tên người dùng, sau các lần sai. Mặc định 3, và 0 là không chờ |
 | `ui.lockoutSeconds` | một số nguyên giây, 10 đến 86400: một tài khoản bị khóa vẫn bị khóa bao lâu. Mặc định 300 |
-| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/vi/edge/opc-ua-server/). Edge and Gateway |
-| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/vi/edge/edge-publish/). Edge and Gateway |
-| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/vi/iot/broker/) |
-| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/vi/iot/backup/) |
+| `ui.opcuaServerEnabled` | bool: máy chủ OPC UA, trong nhóm Dịch vụ tích hợp sẵn. Có hiệu lực ngay; xem [Máy chủ OPC UA](/vi/edge/opc-ua-server/). Edge và Gateway |
+| `ui.edgePublishEnabled` | bool: lưu và chuyển tiếp, công tắc riêng của đích Edge publisher đã lưu. Có hiệu lực ngay; xem [Xuất bản Sparkplug và lưu và chuyển tiếp](/vi/edge/edge-publish/). Edge và Gateway |
+| `ui.brokerEnabled` | bool: broker MQTT nhúng. Có hiệu lực ngay; xem [broker MQTT nhúng](/vi/iot/broker/) |
+| `ui.backupEnabled` | bool: sao lưu cơ sở dữ liệu, lịch và các route. Có hiệu lực ngay; xem [Sao lưu và khôi phục](/vi/iot/backup/) |
 
-The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
+Bốn mục Dịch vụ tích hợp sẵn còn mang `state` (`running`, `off`, `idle`, hoặc `restart` khi thay đổi chờ lần khởi động kế tiếp), `running`, `applies` (`live` hoặc `restart`) và, với mục đang nhàn rỗi, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). Một dịch vụ được yêu cầu khởi động mà không khởi động được (một cổng bạn đã chọn đang bị chiếm) trả lời 400 kèm lý do, và không có gì được lưu. Lựa chọn được giữ trong cơ sở dữ liệu, thắng biến `HOTLOOP_*_ENABLED`, và giữ nguyên qua khởi động lại và nâng cấp.
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -2505,7 +2505,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-With no token configured, HotLoop makes one at its first start and keeps it in its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any other: it reads and writes, its writes go through the same Safe writes as everybody's, and they are audited as `mcp:<client name>`. The tools and resources are in [Agent access](/vi/iot/mcp/).
+Khi chưa cấu hình token, HotLoop tạo một cái ở lần khởi động đầu tiên và giữ trong cơ sở dữ liệu của nó (`hotloop mcp-token` in ra nó), nên endpoint không bao giờ để mở. Một agent là một người gọi như bao người gọi khác: nó đọc và ghi, các lệnh ghi của nó đi qua cùng Safe writes như của mọi người, và được kiểm toán dưới dạng `mcp:<client name>`. Các tool và tài nguyên nằm trong [Truy cập của agent](/vi/iot/mcp/).
 
 ```
 POST /mcp

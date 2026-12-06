@@ -3,8 +3,8 @@ title: "智能体访问"
 description: "让代理读取整个工厂，只触碰你已启用的内容，经由写入关口，并在每次写入旁记录所述原因。"
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/zh-hans/releases/) say what moved.
+:::note[也涵盖即将到来的内容]
+本页也涉及一些比最新发布版 HotLoop core 4.25.7 更新的内容。其中一部分可能不在你已安装的版本里。[发布说明](/zh-hans/releases/)会说明有什么变化。
 :::
 
 网关双向使用 MCP：代理可以读取并驱动工厂，自动化规则也可以调用别处的工具。
@@ -73,7 +73,7 @@ Vord 访问令牌会对照签发方的 JWKS 检查（通过它的发现文档找
 
 ## 工具
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#更改配置)), thirty-six reads and dry runs that go with them ([below](#读取与试运行)) and forty-three for administration ([below](#管理)).
+一共 178 个：27 个读取工厂并向它发出命令，72 个更改配置（[见下](#更改配置)），36 个与之配套的读取和试运行（[见下](#读取与试运行)），43 个用于管理（[见下](#管理)）。
 
 | 工具 | 作用 |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **应用一个配方**：整体检查，按顺序写入，读回 |
 | `list_blueprints` | 人们填写以创建规则的蓝图，它们的输入和版本 |
 | `preview_blueprint` | 给定输入时蓝图会创建的规则，以及它现在会做什么；不创建任何东西 |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | 一台设备在工厂网络上的位置：它的交换机端口、该端口是否有链路、UniFi 控制台最后一次看到它的时间，对于受监视的设备，还有它应当所在的位置以及是否已被移动 |
 | `get_network_topology` | UniFi 控制台绘制的工厂网络：什么接在什么上、每台设备的状态，以及一旦它宕机就会失去网络的 HotLoop 设备 |
 | `get_network_events` | UniFi 控制台报告的最新事件，以及它的事件 websocket 是否在线 |
 
@@ -121,7 +121,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#写入).
+它经过 `entity.Services`，也就是 `POST /api/services/...` 使用的同一个运行器，把调用变成经过 Safe writes 的写入。见[写入](#写入)。
 
 ### 网络
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### 日志簿
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/zh-hans/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook` 是 `GET /api/logbook` 提供的时间线（见[日志簿](/zh-hans/iot/logbook/)）：状态变化、写入、报警转换、自动化运行和配置更改，最新的在前。它可以按 `entity`、按 `equipment`（id、名称或路径，以及其下的一切；同时匹配两个节点的名称会报错并列出两者）、按 `actor`（可以只写一部分：`mcp:` 能找到任何智能体做过的一切）、按 `kinds`，以及回溯的 `minutes`（默认一天）来缩小范围。后面还有内容的一页，会在末尾说明下一页要把什么作为 `before` 传入。对于“出问题之前发生了什么”，它比 `recent_events` 更好：设备自身的状态变化都在其中，而 Safe writes 的行不会出现两次。
 
 ### 脚本
 
@@ -152,11 +152,11 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 蓝图是只写一次、带有类型化空白的规则：哪台电机、多长时间、什么限值。见[蓝图](/zh-hans/iot/blueprints/)。`list_blueprints` 说明每个蓝图接受什么。`preview_blueprint` 接受 `blueprintId`、`automationId` 和 `inputs`，回答它会创建的规则，以及该规则如果现在触发会做什么，每一次写入都要经过关口的检查。输入的检查与界面完全一致：超出范围会被拒绝，不会被调整。
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#更改配置).
+`instantiate_blueprint` 通过蓝图画面所用的同一条路径创建规则：同样的检查，规则会记入日志簿，创建者是该智能体。规则是一道常设命令，每当触发条件满足就向设备发出命令，所以智能体要先看一看：`preview_blueprint` 不保存任何东西，也不写入任何东西，无论写入是否开启都会应答。创建出的规则后续做的每一次写入，都和人创建的规则一样要经过 Safe writes。见[更改配置](#更改配置)。
 
 ## 更改配置
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+智能体能读的一切，它也能更改。上面读取工厂的工具，都有与之对应的更改工具，共七十个，没有一个是第二套实现：每一个都是 REST API 的一条路由，调用经由该路由自己的处理程序运行。校验、权限检查、运行时重新加载和审计行都是该路由的，操作者是智能体（`mcp:<client>`，使用 Vord 登录时为 `mcp:<email>`），所以没有驱动的设备、无法编译的规则、超出范围的蓝图输入，或发现的设备尚未被接受的变量，都会用画面显示的同样措辞被拒绝，并且不会有任何更改。
 
 每一个按名称接受路由的路径值（`id`、`device`、`name`...）、`body`（API 接受的同样的 JSON，[HTTP API](/zh-hans/iot/api/) 列出了每个 body）以及**必填的** `reason`。原因会作为一行 `config` 记录在系统日志中，紧挨着路由自己的那一行，针对被更改的对象。
 
@@ -302,7 +302,7 @@ save_tag done.
 
 `screen_export` 把 Glass 画面作为 HotLoop 画面文件回答（[画面文件](/zh-hans/iot/screen-file/)），`screen_import` 在本次安装或另一次安装上接收一个。它先询问：`dryRun` 为 true，除非你说 false，试运行不保存任何东西，并以列出每个问题的报告和用于 `remap` 的引用来回答。真正的导入需要 `dryRun` 为 false、一个原因和 MCP 写入开关，已存在的 id 会被拒绝，除非 `replace` 为 true。画面是客户的数据，所以文件就是它在各次安装之间迁移的方式，绝不是代码。
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/zh-hans/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+`perspective_import` 把一个 Ignition Perspective 项目（网关备份或项目导出，以 `archiveBase64` 提供）作为 Glass 面板导入，`providers` 指明每个变量提供方对应哪个设备（[Perspective 导入](/zh-hans/iot/perspective-import/)）。它同样先询问：`dryRun` 除非你说 false，否则为 true，报告会列出每一个没有成功导入的视图、元素和处理程序，以及每一个缺失的变量。真正的导入需要 `dryRun` 为 false、一个理由，以及 MCP 写入开关。
 
 ### 读取与试运行
 
@@ -349,7 +349,7 @@ save_tag done.
 
 ### 管理
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+用户账户、设置、备份、升级策略、历史库目标、代理登录账户、Edge Relay 机群和定时报告都归管理员，它们同样是工具：共四十三个，模式与其余相同。每一个都是一条路由，通过它自己的处理程序，使用该路由要求的权限（`users.manage`、`settings.write`、`backup.run`、`fleet.restart`...）运行，每次更改都要有理由，审计行里记录智能体。拒绝的路由对智能体也用同样的措辞拒绝。读取（`list_` 和 `get_` 工具）不需要理由，也不需要写入开关，但当设置了写入角色时仍然需要调用者具备它，因为它们所带的权限属于管理员。机群和报告工具只存在于具有该功能的产品中。
 
 有两件事是路由自己的，在依赖某个工具之前值得了解：
 
@@ -514,5 +514,5 @@ HOTLOOP_MCP_SERVER_2_TOKEN=…
 服务器自己的指令已经涵盖了这些，但对于围绕它编写提示的人：
 
 - 报警状态遵循 ISA-18.2。`rtn-unack` 表示报警在任何人看到之前自己恢复了，它仍然值得报告，而且这个状态证明了确认和恢复正常是相互独立的。
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- 对于超过几分钟的范围，`query_history` 用桶，而不是原始数据。一天的一秒数据，每个变量是 86,400 个点。桶遵循读取质量：坏的和不确定的读数记在 `badReadings` 中，绝不计入平均值，没有任何良好读数的桶平均值为 null。
 - `recent_events` 是还原一次事件的方式：设备连接、写入、报警转换、自动化运行和配置变更，按顺序排列，每一项都带有引起它的操作者。

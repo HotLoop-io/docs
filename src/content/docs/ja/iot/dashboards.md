@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Glass はプラントの画面が置かれる場所で、Glass画面は誰かが作ったカードのページです。ゲージ、トレンド、エンティティの一覧、ポンプを始動するボタン、各ゾーンの位置に温度を置いたフロアプランなどを載せられます。プラントに必要なだけ作り、必要とするロールか、そのGlass画面が置かれる画面ひとつに割り当ててください。従来のBoardは、そのうちのひとつにすぎません。
 
-It is in HotLoop IoT, Edge and Gateway. The Edge Relay has no UI and no Glass screens. Glass panel mode is built out of this page and nothing else, which is the reason the rest of it is the way it is.
+HotLoop IoT、Edge、Gateway に搭載されています。Edge Relay には UI も Glass 画面もありません。Glass のパネルモードはこのページだけで作られており、このページの残りがいまの形をしている理由もそこにあります。
 
 ## ISA-101 に合わせて作った高性能 HMI
 
@@ -27,11 +27,11 @@ ISA-101 HMI は、画面をすっきり保つ方法です。HotLoop Glass はそ
 
 ## この作りにした理由
 
-**A card commands nothing.** The first design question for any page of buttons is whether the page is a second way to run the plant. It isn't. A card names a tag, an entity, a script or a recipe, and the browser does what every other screen does with them. A write button posts to `POST /api/write`. An entity's controls call `POST /api/services`. A script button opens the Scripts screen's run prompt and a recipe card opens the Recipes screen's apply drawer. Every one of those has its own permission and meets Safe writes, so a Glass screen can't be a way round either. What `dashboards.write` guards is who decides what the buttons are, which is an engineer's call and is admin-only for the same reason writing a script is.
+**カードは何も命令しません。** ボタンを並べるページを作るとき、最初の設計上の問いは、そのページがプラントを動かす第二の方法になってしまわないか、です。なりません。カードが指すのはタグ、エンティティ、スクリプト、レシピのいずれかで、ブラウザーはそれらに対して、ほかのどの画面とも同じことをします。書き込みボタンは `POST /api/write` に送信します。エンティティの操作は `POST /api/services` を呼びます。スクリプトボタンはスクリプト画面の実行プロンプトを開き、レシピカードはレシピ画面の適用ドロワーを開きます。そのどれにも固有の権限があり、Safe writes を通るため、Glass 画面が抜け道になることもありません。`dashboards.write` が守るのは、ボタンが何であるかを決める人です。これはエンジニアが決めることであり、スクリプトを書くのと同じ理由で管理者専用です。
 
 その結果、管理者が保存したGlass画面は、オペレーターが何かを押すまで何もしません。押したときに起きることは、他の画面で押すのとまったく同じで、監査記録の行まで同じです。
 
-**A layout is a flow, not coordinates.** Cards go in reading order. Each says how wide it is out of twelve columns and how tall in rows, and knows nothing about where it lands. Twelve columns on a panel PC, six on a laptop with another window beside it, two on a tablet, one on a phone. A layout of pixel positions is right on exactly the screen it was drawn on, and Glass panel mode has to be right on whichever screen the machine has.
+**レイアウトは座標ではなく流れです。** カードは読む順に並びます。各カードは 12 列のうち何列分の幅か、何行分の高さかを示すだけで、自分がどこに置かれるかは知りません。パネルPCでは 12 列、別のウィンドウを横に並べたノートPCでは 6 列、タブレットでは 2 列、スマートフォンでは 1 列です。ピクセル位置で決めたレイアウトは、描いたその画面でしか正しくなりません。Glass のパネルモードは、そのマシンが持つどんな画面でも正しくなければなりません。
 
 その結果、スマートフォン版を作る人は誰もいません。そもそも存在しません。
 
@@ -116,7 +116,7 @@ ISA-101 HMI は、画面をすっきり保つ方法です。HotLoop Glass はそ
   ```
 - **`camera`** は、サーバーではなくブラウザでアドレスを読み込みます。カードのconfigは、Glass画面を開くすべてのロールが読めるので、ログインやトークンを含むアドレスは、Glass画面の保存時に拒否されます。認証が不要なプラントネットワーク上のアドレスか、ログインを付け足してくれるプロキシを使ってください。静止画は `refreshSec` 秒ごとに、`_hl` クエリパラメータをつけて取得し直すので、ブラウザが最初の1枚を出し続けることはありません。
 - **`map`** は、画像とマーカーです。画像は http(s) のアドレスか、カードにアップロードしたもの（png、jpeg、webp、gif、最大500 KB、カード内に保存）です。マーカーはタグで、画像の幅と高さに対するパーセントで置かれるので、どのサイズでも置いた場所に留まります。これはフロアプランで、地図ではありません。タイル地図にはインターネット上のタイルサーバーが必要で、プラントのパネルPCは通常そこに届きません。
-- **`setpoint`** is for a number somebody types: a temperature, a speed, a   level. The field knows the tag's unit (or the card's `unit`) and its limits:   `min` and `max` together, or the tag's own range when the card gives none. A   card can only narrow the tag's range, never widen it, because Safe writes   refuses a value outside the tag's range whatever a card says; a card that   offers more is refused when the Glass screen is saved, and so is a card on a tag   that holds text or a switch (use a `button` for those). Outside the limits, off   the `step`, or not a number, the entry says so under the field and **Set** stays   off. **Set** asks first, with the current value and a reason for the audit   trail, unless the card was built with `confirm` off and Settings does not   override it, then it goes through `POST /api/write`: the master write switch,   the tag's writable flag, the role's permission and the audit row are the same as   for every other write. The card then waits for the device's reading to show the   value and watches it for two seconds more, and says what the device holds:   "Read back 70 C from the device: it is the value sent"; or, if the PLC took the   write and brought it back to its own limit, "The device took 70 C and then   changed it to 60 C"; or, if the reading never showed it, "The device reports   60 C, not 70 C". The "in the device now" line is the live reading all the time,   so it also shows a PLC program overwriting the value later. While the device has no good reading (a PLC that is   off or unreachable) the field and Set are off and the card says the device is not   answering, because a write could only be refused.
+- **`setpoint`** は、人が入力する数値、たとえば温度、速度、レベルのためのものです。フィールドはタグの単位(またはカードの `unit`)とその上下限を知っています。上下限は `min` と `max` の組、カードが指定しないときはタグ自身の範囲です。カードはタグの範囲を狭めることだけができ、広げることはできません。タグの範囲外の値は、カードに何と書いてあっても Safe writes が拒否するからです。それ以上を許すカードは、Glass 画面を保存するときに拒否されます。文字やスイッチを保持するタグのカードも同様です(それらには `button` を使います)。範囲外、`step` から外れた値、数値でないものを入力すると、フィールドの下にそう表示され、**Set** はオフのままです。**Set** は、現在の値と監査記録用の理由を添えて、まず確認を求めます。ただしカードが `confirm` をオフにして作られていて、設定がそれを上書きしていない場合は確認しません。その後 `POST /api/write` を通ります。マスター書き込みスイッチ、タグの書き込み可能フラグ、ロールの権限、監査の行は、ほかのすべての書き込みと同じです。続いてカードは、デバイスの読み取り値に値が現れるのを待ち、さらに 2 秒間それを見守って、デバイスが保持している値を伝えます。「デバイスから 70 C を読み戻しました。送った値です」。PLC が書き込みを受け取ったあと自身の上限に戻した場合は「デバイスは 70 C を受け取り、その後 60 C に変更しました」。読み取りに一度も現れなかった場合は「デバイスは 70 C ではなく 60 C を報告しています」。「いまデバイスにある値」の行は常にライブの読み取り値なので、PLC プログラムがあとで値を上書きしたこともわかります。デバイスに良好な読み取り値がない間(PLC の電源が切れているか、到達できない場合)は、フィールドと Set がオフになり、カードはデバイスが応答していないと表示します。書き込みは拒否されるしかないからです。
 - **`symbols`**は機械の絵です。`width`と`height`はページ自体のサイズ（ピクセル、省略すると800 x 450）、`image`は任意の背景（http(s)アドレス、または`map`と同じくカードにアップロードした画像）、`symbols`は左上の角からピクセル単位で置く要素のリストです：`{"id": "p1", "type": "pump", "x": 120, "y": 300, "tag": "plc/bPumpRun"}`。ページは拡縮される1枚の絵として描画されるので、どのカードサイズでも、スマートフォンでも、各シンボルは位置を保ちます。タイプは`pump`、`motor`、`fan`（タグがオンの間回る）、`valve`（開または閉）、`tank`（`min`と`max`の間、またはタグの範囲、または0から100で満たす）、`heater`と`lamp`（オンの間点灯）、`pipe`（任意のタグがオンの間、中のものが動く）、`readout`（`unit`と`decimals`つきの数値）、`label`（固定テキスト）です。`invert`はタグを逆に読み、ランプの`tone`（`ok`、`warn`、`bad`、`info`）は点灯する色です。運転ランプは緑、故障ランプは赤で、タグは点灯するかどうかだけを示します。どのシンボルも、タグを読むルールを2つまで持てます。`show`は、ルールが成り立つ間だけシンボルを表示します（`"show": {"tag": "plc/bDoorOpen", "op": "off"}`）。成り立たない間はシンボルは描画されず、ビルダーでは選べるように薄く表示されます。`colors`は最大4つのルールで、それぞれ`tone`（`ok`、`warn`、`bad`、`info`）を持ちます。最初に成り立つルールが、シンボル自身のタグが何を示していてもそのトーンで塗り、どれも成り立たなければ元のとおり描画されます。ルールは`tag`、`op`、そして必要な比較では`value`でできています。指定できる値は`on`（タグが0でない、デフォルト）、`off`、`eq`、`ne`、`gt`、`ge`、`lt`、`le`です。タグに正常な読み取り値がないルールは成り立たず、何も隠さないので、接続が切れてもシンボルが消えることはありません。ルールは、代わりにルールを組み合わせることもできます。`{"all": [...]}`はすべてが成り立つ間、`{"any": [...]}`は1つが成り立つ間成り立ち（PLCのANDとOR）、深さは最大3段、部品は最大8つで、自身のタグは持ちません。タグを失うと`all`は成り立たず、`any`はほかのものを通じて成り立ちます。ランプは、比較や組み合わせで点灯する場合、タグの代わりに`lit`ルールを持つこともでき（`"lit": {"tag": "plc/Mode", "op": "eq", "value": 3}`）、その場合タグは不要です。ルールのタグは画面が名前を挙げるタグなので、画面ファイルがそれらを一覧にし、ほかのものと一緒に移します。シンボルは色だけでなく言葉でも状態を伝え（キャプションとタイトル）、タグがアラーム中、またはアラームから復帰した状態なら赤または暖色で描かれ、タグに正常な読み取り値がなければ「no reading」と表示されて薄くなります。動きの軽減をシステムに求めている人には、動きは止まります。シンボルはHotLoopのためにHotLoopが描いたもので、借りたものはありません。タグのあるシンボルは、クリックするとそのタグを開きます。フロアプランのピンと同じです。何も命令しないので、それが必要なら、横に`setpoint`か`button`のカードを置いてください。ビルダーでは、シンボルをポインターでつかんで動かすか、矢印キーで動かすか（Shiftで10ピクセル）、ピクセル値を数字で入力できます。
 
   **プロセスシンボルと配管。**symbolsカードはP&IDでもあります。上のタイプに加えて、`controlvalve`、`checkvalve`、`compressor`、`heatexchanger`、`filter`、`vessel`、`flowmeter`、`instrument`（ISAバブル：`label`が文字で、タグの数値を表示）、`junction`、`source`、`sink`を置けます。シンボルには、中心を軸に90度ずつ回す`rot`（`90`、`180`、`270`）があり、テキストは回りません。ほとんどのシンボルには接続点があります。ポンプの`in`と`out`、タンクの`top`、`bottom`、`left-1`から`left-3`、`right-1`から`right-3`、バルブの`w`と`e`などです。配管はそのうちの2つをつなぎます。
@@ -134,24 +134,24 @@ ISA-101 HMI は、画面をすっきり保つ方法です。HotLoop Glass はそ
 - **`markdown`** はHTMLではなくDOMノードとして組み立てられるので、入力した内容がマークアップやスクリプトになることはありません。
 - **`gauge`、`value`、`map`、`setpoint`** は、Glass画面を保存したあとでタグが削除されると、動かないダイヤルの代わりに「このゲートウェイにはもうありません」と表示します。
 
-## The panel card
+## パネルカード
 
-A `panel` card is a whole operator screen drawn the way an engineer laid it out: elements placed in a box (text, buttons, toggles, entries, bars, pictures, other boxes), each with the colors, text and visibility that follow the plant, and presses, releases and entries that do things. It is what a Perspective project comes across as ([Perspective import](/ja/iot/perspective-import/)), and it is still a card: a screen file carries it, the roles that may open the Glass screen see it, and a card commands nothing of its own. Every write a button makes is a `POST /api/write` as the person who pressed it, and meets the same gate.
+`panel` カードは、エンジニアがレイアウトしたとおりに描かれる、オペレーター画面まるごとです。ボックスの中に要素(テキスト、ボタン、トグル、入力欄、バー、画像、ほかのボックス)が配置され、それぞれにプラントの状態に従う色、テキスト、表示条件があり、押す、離す、入力するといった操作が動作を起こします。Perspective プロジェクトはこの形で取り込まれます([Perspective インポート](/ja/iot/perspective-import/))。それでもこれはカードであり、画面ファイルがそれを運び、その Glass 画面を開けるロールに表示され、カード自体は何も命令しません。ボタンが行うすべての書き込みは、押した人として行う `POST /api/write` であり、同じゲートを通ります。
 
-The config keeps the text people wrote, so a screen file reads like the screen it came from:
+設定には人が書いたテキストがそのまま残るため、画面ファイルは元になった画面のように読めます。
 
-* `width`, `height`: the box the elements are placed in, scaled to the screen.
-* `root`: a box. A box places its children by fraction (`mode` percent, `pos` x, y,   w, h from 0 to 1) or by pixel (`fixed`). Element types: `box`, `text`, `button`,   `toggle`, `input`, `number`, `image`, `bar`, `alarms`, `alarmlog`, `view`, `spark`,   `flow`, `alarmbanner`.
-* `props`: what the element shows (`text`, `enabled`, `style`, and so on). A style is   an allowlist of CSS properties with no address in it.
-* `bind`: a property and the expression that drives it, for example   `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`.   The language has `tag`, `if`, `isGood`, `getBit`, `numberFormat`, `toStr`,   `replace`, `now`, `dateExtract`, `dateFormat`, `upper`, `isAuthorized` and a few   more, the operators `+ - * / % = != < <= > >= && || !`, and `{view.params.x}`,   `{view.custom.x}`, `{page.props.path}` and `{session.props.auth.user.userName}`   references. A tag with no good reading is a bad value, and `isGood` tells it apart.
-* `on`: an event (`action`, `press`, `release`, `cancel`, `leave`, `startup`,   `shutdown`) and the handler, a small Python: assignment, `if`, `for`, `def`,   calls, lists, dicts, slices, the arithmetic and bit operators. It reads and writes   tags, opens and closes popups, navigates, checks the person's security levels and   queries alarms. A handler that calls anything else cannot be saved.
-* `params`, `custom`: the panel's parameters and its own values, each with an   expression that keeps it current. A faceplate takes its parameters from whatever   opened it.
-* `path`, `route`, `hidden`, `popup`, `docks`: how the others open it, the address it   is a page at, whether the switcher lists it, how a popup opens, and the panels   drawn along its top and bottom.
-* `spark`: a small trend of one tag from the history (`props.tag` or a binding on   `tag`, `minutes`, `step`, `min`, `max`, `threshold`, `color`, `unit`, `format`), ending   at the reading the page holds now. `flow`: a track that moves while its `active`   binding is true (`direction` 1 or -1, `thickness`, `color`), still when it is not,   and still for a person who asks their device for less motion. `alarmbanner`: the   worst alarm standing, its priority by number and shape as well as color, the count   at each priority, and Acknowledge for whoever holds `alarms.ack` (`readOnly: true`   leaves the button off, for a wall board).
-* `themes`: the CSS custom properties a panel's styles read as `var(--name)`, one set   for `light` and one for `dark`, applied as the person switches theme. A panel with   one set draws it in both. `phone`: the `path` of the panel a screen under 700   pixels wide draws in its place, laid out for a phone at its natural size.
-* `tags`: which device each tag provider is. `[edge]A/B` is the tag `A/B` on the   device `tags.edge` names, so moving a panel to another PLC is one entry   (`remap.devices`).
+* `width`、`height`: 要素を配置するボックスの大きさ。画面に合わせて拡縮されます。
+* `root`: ボックス。ボックスは、子要素を割合(`mode` が percent、`pos` が x, y, w, h で 0 から 1)またはピクセル(`fixed`)で配置します。要素の種類は `box`、`text`、`button`、`toggle`、`input`、`number`、`image`、`bar`、`alarms`、`alarmlog`、`view`、`spark`、`flow`、`alarmbanner` です。
+* `props`: 要素が表示するもの(`text`、`enabled`、`style` など)。style は、アドレスを含まない CSS プロパティの許可リストです。
+* `bind`: プロパティと、それを動かす式。たとえば `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`。この言語には `tag`、`if`、`isGood`、`getBit`、`numberFormat`、`toStr`、`replace`、`now`、`dateExtract`、`dateFormat`、`upper`、`isAuthorized` とそのほか少数の関数、演算子 `+ - * / % = != < <= > >= && || !`、そして `{view.params.x}`、`{view.custom.x}`、`{page.props.path}`、`{session.props.auth.user.userName}` の参照があります。良好な読み取り値のないタグは不良値になり、`isGood` で見分けられます。
+* `on`: イベント(`action`、`press`、`release`、`cancel`、`leave`、`startup`、`shutdown`)とそのハンドラー。ハンドラーは小さな Python で、代入、`if`、`for`、`def`、呼び出し、リスト、辞書、スライス、算術演算子とビット演算子が使えます。タグの読み書き、ポップアップの開閉、画面遷移、その人のセキュリティレベルの確認、アラームの照会ができます。それ以外を呼び出すハンドラーは保存できません。
+* `params`、`custom`: パネルのパラメーターとパネル自身の値。それぞれ、最新に保つ式を持ちます。フェースプレートは、自分を開いたものからパラメーターを受け取ります。
+* `path`、`route`、`hidden`、`popup`、`docks`: ほかの画面からの開き方、ページとしてのアドレス、切り替えに一覧表示するかどうか、ポップアップの開き方、上端と下端に描かれるパネル。
+* `spark`: 履歴からの 1 つのタグの小さなトレンド(`props.tag` または `tag` へのバインド、`minutes`、`step`、`min`、`max`、`threshold`、`color`、`unit`、`format`)で、ページがいま持っている読み取り値で終わります。`flow`: `active` のバインドが true の間は動き(`direction` は 1 または -1、`thickness`、`color`)、そうでないときは止まるライン。動きを減らすよう端末に求めている人には、常に止まっています。`alarmbanner`: 発生中で最も重大なアラーム、その優先度を色だけでなく番号と形でも示し、優先度ごとの件数、そして `alarms.ack` を持つ人向けの Acknowledge ボタンを表示します(`readOnly: true` でボタンを外せます。壁掛けボード向けです)。
+* `themes`: パネルのスタイルが `var(--name)` として読む CSS カスタムプロパティで、`light` 用と `dark` 用の 2 組があり、テーマを切り替えると適用されます。1 組だけのパネルは、両方のテーマでそれを使います。`phone`: 幅 700 ピクセル未満の画面が代わりに描くパネルの `path` で、スマートフォン向けに本来のサイズでレイアウトされます。
+* `tags`: 各タグプロバイダーがどのデバイスかを示します。`[edge]A/B` は、`tags.edge` が指すデバイス上のタグ `A/B` なので、パネルを別の PLC に移すのはエントリ 1 つで済みます(`remap.devices`)。
 
-Saving parses everything and names every problem by element. A panel screen can be 4 MiB with its pictures inside.
+保存すると、すべてを解析し、問題を要素ごとに名指しします。パネル画面は、画像を内蔵した状態で 4 MiB まで使えます。
 
 ## ウォールボード
 
@@ -165,11 +165,11 @@ Glass画面になることで得られるのは、切り替えバー（すべて
 
 **画面別。** 画面は物理的なディスプレイです。HotLoopを `/?screen=<name>` で開くと、`screens` にその名前を持つGlass画面が、ヘッダーもタブもなく、大きめのタッチ領域で表示されます。パネルPCの前を通りかかる人に、ページから出る手段は必要ないからです。どのGlass画面にもない名前は、別のものを表示する代わりに、そうだと伝えます。
 
-**A panel signs people in, not itself.** With nobody signed in it shows a single "PIN or badge" field. An operator types their PIN, or scans their badge (a keyboard-wedge reader types it into the field), and the panel opens the Glass screen. Their name and a **Sign out** button sit in the corner, since the header that would show them is gone. Every write a button on that Glass screen makes goes through Safe writes as that person, and the audit trail and the Logbook name them: "olga wrote 250 to line-02/Speed", not "panel-3". After fifteen minutes of nobody touching the screen (a setting) the panel signs them out and goes back to the field, and a write sent after that is refused. An admin gives each person a code under **Settings, Users**. The whole of it, what a badge is, how the code is stored and what it does not do, is in [Authentication and users](/ja/iot/authentication/#キオスクパネル-pin-またはバッジとアイドル時のサインアウト).
+**パネルは人をサインインさせますが、自分自身はサインインしません。** 誰もサインインしていないときは「PIN またはバッジ」のフィールドが 1 つ表示されます。オペレーターが PIN を入力するか、バッジをスキャンすると(キーボードウェッジ式のリーダーがフィールドに入力します)、パネルが Glass 画面を開きます。氏名と **Sign out** ボタンは、それを表示するヘッダーがないため、隅に置かれます。その Glass 画面のボタンが行うすべての書き込みは、その人として Safe writes を通り、監査記録とログブックにはその人の名前が残ります。「panel-3」ではなく、「olga wrote 250 to line-02/Speed」のようにです。15 分間(設定で変更可能)誰も画面に触れないと、パネルはその人をサインアウトしてフィールドに戻り、その後に送られた書き込みは拒否されます。管理者は **Settings, Users** で各人にコードを割り当てます。バッジとは何か、コードがどう保存されるか、何をしないかの全体は、[認証とユーザー](/ja/iot/authentication/#キオスクパネル-pin-またはバッジとアイドル時のサインアウト)にあります。
 
 自分のコンピューターでは、これらはどれも当てはまりません。パスワードでサインインしているので、ボタンの書き込みはそのままゲートを通って自分として記録され、アイドルでのサインアウトもありません。PIN以前のパネルの運用方法だった、固定のオペレーターアカウントでサインインしたパネルも、いまも動き、そのアカウントとして書き込みます。共有のパネルには、そのようなログインを与えないでください。
 
-This is what Glass panel mode is: a Glass screen with `screens` set, on a machine that opens that address, with the people at it signing in by PIN or badge.
+これが Glass のパネルモードです。`screens` を設定した Glass 画面を、そのアドレスを開くマシンで表示し、その前にいる人が PIN またはバッジでサインインします。
 
 ## 作成
 

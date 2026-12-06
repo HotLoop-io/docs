@@ -3,8 +3,8 @@ title: "Truy cập cho tác tử"
 description: "Cho phép một tác tử đọc toàn bộ nhà máy và chỉ chạm vào những gì bạn đã kích hoạt, qua cổng ghi, với lý do nêu rõ được ghi lại bên cạnh mỗi lần ghi."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/vi/releases/) say what moved.
+:::note[Có cả những thứ sắp tới]
+Trang này cũng nói về một vài thứ mới hơn HotLoop core 4.25.7, bản phát hành mới nhất. Có phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) nói cái gì đã thay đổi.
 :::
 
 Gateway nói MCP theo cả hai chiều: tác tử có thể đọc và điều khiển nhà máy, và một quy tắc tự động hóa có thể gọi một công cụ ở nơi khác.
@@ -73,7 +73,7 @@ Cùng tệp nhị phân phục vụ MCP trên stdin và stdout với `--mcp-stdi
 
 ## Công cụ
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#thay-đổi-cấu-hình)), thirty-six reads and dry runs that go with them ([below](#đọc-và-chạy-thử)) and forty-three for administration ([below](#quản-trị)).
+Tổng cộng một trăm bảy mươi tám tool: hai mươi bảy tool đọc nhà máy và ra lệnh cho nó, bảy mươi hai tool thay đổi cấu hình ([bên dưới](#thay-đổi-cấu-hình)), ba mươi sáu tool đọc và chạy thử đi kèm ([bên dưới](#đọc-và-chạy-thử)) và bốn mươi ba tool quản trị ([bên dưới](#quản-trị)).
 
 | Công cụ | Làm gì |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **áp dụng một công thức**: kiểm tra toàn bộ, ghi theo thứ tự, đọc lại |
 | `list_blueprints` | các blueprint mà mọi người điền để tạo quy tắc, đầu vào và phiên bản của chúng |
 | `preview_blueprint` | quy tắc mà một blueprint sẽ tạo với các đầu vào đã cho, và nó sẽ làm gì ngay bây giờ; không tạo gì cả |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | một thiết bị đang ở đâu trên mạng nhà máy: cổng switch của nó, cổng đó có liên kết không, lần cuối bảng điều khiển UniFi thấy nó, và với thiết bị được theo dõi thì nó thuộc về đâu và đã bị di chuyển chưa |
 | `get_network_topology` | mạng nhà máy như bảng điều khiển UniFi vẽ: cái gì cắm vào cái gì, trạng thái của từng thiết bị, và các thiết bị HotLoop mất mạng nếu nó sập |
 | `get_network_events` | các sự kiện mới nhất mà một bảng điều khiển UniFi đã báo cáo, và websocket sự kiện của nó có đang sống không |
 
@@ -121,7 +121,7 @@ Thực thể là thứ mà mọi người gọi một vật trong nhà máy, `se
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#ghi).
+Nó đi qua `entity.Services`, cùng bộ chạy mà `POST /api/services/...` dùng, biến lệnh gọi thành các lệnh ghi qua Safe writes. Xem [Ghi](#ghi).
 
 ### Mạng
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### Sổ nhật ký
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/vi/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook` là dòng thời gian mà `GET /api/logbook` cung cấp (xem [Logbook](/vi/iot/logbook/)): thay đổi trạng thái, lệnh ghi, chuyển trạng thái cảnh báo, lần chạy tự động hóa và thay đổi cấu hình, mới nhất trước. Nó thu hẹp theo `entity`, theo `equipment` (id, tên hoặc đường dẫn, và mọi thứ bên dưới; một tên khớp với hai node là lỗi liệt kê cả hai), theo `actor` (một phần của nó: `mcp:` tìm mọi thứ mà bất kỳ agent nào đã làm), theo `kinds`, và theo `minutes` lùi lại (mặc định một ngày). Một trang còn tiếp phía sau sẽ kết thúc bằng cách nói cần truyền gì làm `before` cho trang kế. Với câu hỏi "điều gì đã xảy ra trước khi chuyện này hỏng" thì nó tốt hơn `recent_events`: các thay đổi trạng thái của chính thiết bị nằm trong đó, và các dòng của Safe writes không xuất hiện hai lần.
 
 ### Script
 
@@ -152,11 +152,11 @@ Trước hết nó được kiểm tra toàn bộ và bị từ chối toàn b�
 
 Blueprint là một quy tắc viết một lần với các chỗ trống có kiểu: động cơ nào, bao lâu, giới hạn gì. Xem [Blueprint](/vi/iot/blueprints/). `list_blueprints` cho biết mỗi cái nhận gì. `preview_blueprint` nhận `blueprintId`, `automationId` và `inputs`, và trả lời bằng quy tắc nó sẽ tạo và điều quy tắc đó sẽ làm nếu kích hoạt ngay bây giờ, với mọi lần ghi đưa qua các kiểm tra của cổng. Các đầu vào được kiểm tra đúng như màn hình kiểm tra: ngoài phạm vi bị từ chối, không được điều chỉnh.
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#thay-đổi-cấu-hình).
+`instantiate_blueprint` tạo quy tắc qua đúng đường mà màn hình Blueprints dùng: cùng các kiểm tra đó, và quy tắc được ghi vào logbook với agent là người tạo ra. Một quy tắc là một mệnh lệnh thường trực ra lệnh cho thiết bị mỗi khi trigger của nó kích hoạt, nên agent xem trước: `preview_blueprint` không lưu gì và không ghi gì, và được trả lời dù lệnh ghi đang bật hay tắt. Mọi lệnh ghi mà quy tắc đã tạo thực hiện về sau đều gặp Safe writes, như với một quy tắc do người tạo. Xem [Thay đổi cấu hình](#thay-đổi-cấu-hình).
 
 ## Thay đổi cấu hình
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+Mọi thứ một agent đọc được thì nó cũng thay đổi được. Các tool ở trên đọc nhà máy có các tool đối ứng thay đổi nó, bảy mươi cái, và không cái nào là một bản triển khai thứ hai: mỗi cái là một route của REST API, và lệnh gọi được chạy qua chính handler của route đó. Việc kiểm tra hợp lệ, kiểm tra quyền, nạp lại runtime và dòng kiểm toán là của route, với agent là tác nhân (`mcp:<client>`, hoặc `mcp:<email>` với đăng nhập Vord), nên một thiết bị không có driver, một quy tắc không biên dịch được, một đầu vào blueprint ngoài phạm vi hay một tag mà thiết bị được phát hiện chưa được chấp nhận đều bị từ chối bằng đúng lời mà màn hình hiển thị, và không có gì bị thay đổi.
 
 Mỗi cái nhận các giá trị đường dẫn của route theo tên (`id`, `device`, `name`...), `body`, cùng JSON mà API nhận ([HTTP API](/vi/iot/api/) có mọi body), và một `reason` **bắt buộc**. Lý do được ghi thành một dòng `config` trong nhật ký hệ thống bên cạnh dòng của chính route, gắn với đối tượng bị thay đổi.
 
@@ -302,7 +302,7 @@ Các công cụ cũng tồn tại trong `--mcp-stdio`: tiến trình dựng cùn
 
 `screen_export` trả lời một màn hình Glass dưới dạng tệp màn hình HotLoop ([Tệp màn hình](/vi/iot/screen-file/)), và `screen_import` nhận một tệp, trên bản cài đặt này hoặc bản khác. Nó hỏi trước: `dryRun` là true trừ khi bạn nói false, và chạy thử không lưu gì và trả lời bằng báo cáo với mọi vấn đề được liệt kê và các tham chiếu cho `remap`. Một lần nhập thật cần `dryRun` false, một lý do và công tắc ghi MCP, và một id đã tồn tại bị từ chối trừ khi `replace` là true. Màn hình là dữ liệu của khách hàng, nên tệp là cách nó di chuyển giữa các bản cài đặt, không bao giờ là mã.
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/vi/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+`perspective_import` đưa một dự án Ignition Perspective (bản sao lưu gateway hoặc một bản xuất dự án, dưới dạng `archiveBase64`) vào thành các bảng điều khiển Glass, với `providers` nêu mỗi nhà cung cấp tag là thiết bị nào ([Nhập Perspective](/vi/iot/perspective-import/)). Nó cũng hỏi trước theo cách tương tự: `dryRun` là true trừ khi bạn nói false, và báo cáo liệt kê mọi view, phần tử và handler không chuyển sang được, cùng mọi tag còn thiếu. Một lần nhập thật cần `dryRun` là false, một lý do và công tắc ghi MCP.
 
 ### Đọc và chạy thử
 
@@ -349,7 +349,7 @@ Một tác tử có thể thay đổi một màn hình Glass, một broker hay m
 
 ### Quản trị
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+Tài khoản người dùng, cài đặt, bản sao lưu, chính sách leo thang, các đích historian, tài khoản đăng nhập broker, đội Edge Relay và báo cáo theo lịch là của quản trị viên, và chúng cũng là tool: bốn mươi ba cái, cùng mẫu với phần còn lại. Mỗi cái là một route chạy qua handler của chính nó với quyền mà route đó yêu cầu (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), một lý do cho mỗi thay đổi và agent trong dòng kiểm toán. Một route từ chối thì từ chối agent bằng đúng lời đó. Các lệnh đọc (tool `list_` và `get_`) không cần lý do hay công tắc ghi, nhưng vẫn cần vai trò ghi của người gọi khi có đặt vai trò, vì quyền mà chúng mang là của quản trị viên. Các tool về đội thiết bị và báo cáo chỉ có trong sản phẩm có tính năng đó.
 
 Hai điều là của riêng các route và đáng biết trước khi tin cậy một công cụ:
 
@@ -514,5 +514,5 @@ Mỗi địa điểm có thời hạn ngắn riêng, nên một nhà máy trên 
 Hướng dẫn riêng của máy chủ bao quát điều này, nhưng dành cho ai viết một prompt xung quanh nó:
 
 - Trạng thái báo động theo ISA-18.2. `rtn-unack` nghĩa là một báo động tự trở lại bình thường trước khi ai thấy, nó vẫn đáng được báo cáo, và là trạng thái chứng minh rằng việc xác nhận và việc trở lại bình thường là độc lập.
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- `query_history` với các bucket, không phải dữ liệu thô, cho bất cứ gì dài hơn vài phút. Một ngày dữ liệu một giây là 86.400 điểm cho mỗi tag. Các bucket theo Chất lượng đọc: các lần đọc xấu và không chắc chắn được đếm trong `badReadings`, không bao giờ được lấy trung bình, và một bucket không có gì tốt thì trung bình là null.
 - `recent_events` là cách dựng lại một sự cố: kết nối thiết bị, lần ghi, chuyển trạng thái báo động, lần chạy tự động hóa và thay đổi cấu hình, theo thứ tự, mỗi cái kèm tác nhân đã gây ra nó.
