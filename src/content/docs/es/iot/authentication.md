@@ -69,7 +69,7 @@ En su propio ordenador ya ha iniciado sesión: escribió su contraseña una vez,
 
 ### Lo que ve el operador
 
-Un panel es una pantalla física: HotLoop abierto en `/?screen=<name>` (véase [HotLoop Glass](/es/iot/dashboards/#roles-and-screens)). Sin nadie con la sesión iniciada, muestra un solo campo, "PIN o credencial", y nada de la planta. Escriba el PIN y pulse Intro, o pase la credencial. El panel abre su pantalla Glass, con quién ha iniciado sesión y un botón **Cerrar sesión** en la esquina, porque la cabecera que normalmente lo indicaría no existe en un panel. Al pulsar un botón de escritura se pide la confirmación y el motivo como en cualquier otro sitio, y la escritura queda registrada a nombre de esa persona.
+Un panel es una pantalla física: HotLoop abierto en `/?screen=<name>` (véase [HotLoop Glass](/es/iot/dashboards/#roles-y-pantallas)). Sin nadie con la sesión iniciada, muestra un solo campo, "PIN o credencial", y nada de la planta. Escriba el PIN y pulse Intro, o pase la credencial. El panel abre su pantalla Glass, con quién ha iniciado sesión y un botón **Cerrar sesión** en la esquina, porque la cabecera que normalmente lo indicaría no existe en un panel. Al pulsar un botón de escritura se pide la confirmación y el motivo como en cualquier otro sitio, y la escritura queda registrada a nombre de esa persona.
 
 Pasado el límite de inactividad sin que nadie toque la pantalla, el panel cierra la sesión de la persona y vuelve al campo del PIN. Lo aplica el servidor además de la página: una sesión de quiosco que lleva inactiva todo ese tiempo se elimina, y una escritura enviada después con su cookie se rechaza con un `401`, de modo que cerrar la página, o una página bloqueada, no deja a nadie con la sesión abierta. Si hay que usar el panel con una contraseña, "Usar una contraseña" bajo el campo es el inicio de sesión normal, con las 12 horas habituales y sin límite de inactividad, porque es el inicio de sesión propio de alguien.
 
@@ -121,7 +121,7 @@ Una contraseña o un PIN incorrectos se cuentan contra la **cuenta** en la que s
 
 Solo admin. En la interfaz es **Ajustes, Usuarios**: cada cuenta con su rol, si está activa y cuándo inició sesión por última vez, con Añadir un usuario, Editar (rol, y desactivarla), Nueva contraseña y Eliminar. No se dibuja nada para quien no tenga `users.manage`, ni cuando la autenticación está desactivada. Una cuenta cuyos permisos se enumeraron uno a uno aparece como `custom` con cuántos, y Editar conserva la lista a menos que elija un rol, que la sustituye. Lo mismo mediante la API REST:
 
-Una contraseña tiene de 8 a 72 bytes: 72 es el límite propio de bcrypt, y una más larga se rechaza indicándolo. Funciona igual por OPC UA (véase [Servidor OPC UA](/es/edge/opc-ua-server/#who-may-log-in)); en versiones anteriores una contraseña de más de 64 bytes podía iniciar sesión aquí y no allí.
+Una contraseña tiene de 8 a 72 bytes: 72 es el límite propio de bcrypt, y una más larga se rechaza indicándolo. Funciona igual por OPC UA (véase [Servidor OPC UA](/es/edge/opc-ua-server/#quién-puede-iniciar-sesión)); en versiones anteriores una contraseña de más de 64 bytes podía iniciar sesión aquí y no allí.
 
 ```sh
 # List

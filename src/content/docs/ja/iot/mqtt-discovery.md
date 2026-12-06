@@ -337,7 +337,7 @@ Edge Relay も同じコードでディスカバリーを行いますが、判断
 
 ## API
 
-`/api/discovery` の下にあります。[HTTP API](/ja/iot/api/#mqtt-discovery)を参照してください。
+`/api/discovery` の下にあります。[HTTP API](/ja/iot/api/#mqtt-ディスカバリー)を参照してください。
 
 ## ネットワークで検出されたもの
 

@@ -83,7 +83,7 @@ Mỗi đầu vào được kiểm tra trước và **không bao giờ bị chỉ
 
 Tạo một quy tắc **không bao giờ thay thế một quy tắc khác**. Một id đã bị dùng, bởi quy tắc viết tay hoặc quy tắc tạo từ blueprint, sẽ bị từ chối.
 
-Qua API, đó là `POST /api/blueprints/{id}/instantiate`, với `?dry_run=true` để kiểm tra. Xem [API HTTP](/vi/iot/api/#blueprints).
+Qua API, đó là `POST /api/blueprints/{id}/instantiate`, với `?dry_run=true` để kiểm tra. Xem [API HTTP](/vi/iot/api/#blueprint).
 
 ## Các blueprint tích hợp sẵn
 
@@ -118,7 +118,7 @@ Việc xóa một blueprint mà bất kỳ quy tắc nào đã được tạo t�
 
 ## Tác nhân
 
-Một tác tử có `list_blueprints`, `preview_blueprint` và `instantiate_blueprint` (và `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` và `delete_blueprint`): nó tìm blueprint phù hợp, xác định các đầu vào, cho xem quy tắc sẽ làm gì và tạo nó, qua cùng tuyến mà màn hình dùng, với cùng các kiểm tra đầu vào và tên của tác tử trong sổ nhật ký. Một quy tắc là mệnh lệnh thường trực ra lệnh cho thiết bị mỗi khi trigger của nó kích hoạt, nên xem trước đi trước, và mọi lần ghi mà quy tắc thực hiện sau đó đều gặp Safe writes. Xem [Truy cập cho tác tử](/vi/iot/mcp/#blueprints).
+Một tác tử có `list_blueprints`, `preview_blueprint` và `instantiate_blueprint` (và `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` và `delete_blueprint`): nó tìm blueprint phù hợp, xác định các đầu vào, cho xem quy tắc sẽ làm gì và tạo nó, qua cùng tuyến mà màn hình dùng, với cùng các kiểm tra đầu vào và tên của tác tử trong sổ nhật ký. Một quy tắc là mệnh lệnh thường trực ra lệnh cho thiết bị mỗi khi trigger của nó kích hoạt, nên xem trước đi trước, và mọi lần ghi mà quy tắc thực hiện sau đó đều gặp Safe writes. Xem [Truy cập cho tác tử](/vi/iot/mcp/#blueprint).
 
 ## Mọi thứ nằm ở đâu
 

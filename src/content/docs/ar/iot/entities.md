@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-يحصل الوكلاء على `list_entities` و`get_states` و`call_service`. يعمل `call_service` عبر مشغّل الخدمات نفسه الذي يعمل به `POST /api/services/...`، فيُضبط استدعاء الوكيل بمفتاح MCP مثل `write_tag` ويُدقَّق مقابل الكيان بالمصدر `mcp`. انظر [وصول الوكلاء](/ar/iot/mcp/#entities).
+يحصل الوكلاء على `list_entities` و`get_states` و`call_service`. يعمل `call_service` عبر مشغّل الخدمات نفسه الذي يعمل به `POST /api/services/...`، فيُضبط استدعاء الوكيل بمفتاح MCP مثل `write_tag` ويُدقَّق مقابل الكيان بالمصدر `mcp`. انظر [وصول الوكلاء](/ar/iot/mcp/#الكيانات).
 
 ### الأتمتة
 

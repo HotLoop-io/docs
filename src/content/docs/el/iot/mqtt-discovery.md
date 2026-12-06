@@ -337,7 +337,7 @@ description: "Στρέψτε ESPHome, Zigbee2MQTT, Tasmota ή Shelly στον br
 
 ## Το API
 
-Κάτω από το `/api/discovery`. Βλ. [το HTTP API](/el/iot/api/#mqtt-discovery).
+Κάτω από το `/api/discovery`. Βλ. [το HTTP API](/el/iot/api/#ανακάλυψη-mqtt).
 
 ## Βρέθηκε στο δίκτυο
 

@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Los agentes disponen de `list_entities`, `get_states` y `call_service`. `call_service` pasa por el mismo ejecutor de servicios que `POST /api/services/...`, así que la llamada de un agente queda controlada por el interruptor MCP como `write_tag` y auditada contra la entidad con el origen `mcp`. Consulte [Acceso para agentes](/es/iot/mcp/#entities).
+Los agentes disponen de `list_entities`, `get_states` y `call_service`. `call_service` pasa por el mismo ejecutor de servicios que `POST /api/services/...`, así que la llamada de un agente queda controlada por el interruptor MCP como `write_tag` y auditada contra la entidad con el origen `mcp`. Consulte [Acceso para agentes](/es/iot/mcp/#entidades).
 
 ### Automatizaciones
 

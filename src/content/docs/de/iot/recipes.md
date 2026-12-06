@@ -168,7 +168,7 @@ Eine Regel oder ein Skript wendet eines mit einem `apply_recipe`-Schritt an (sie
 
 Es wendet es als die Regel, `automation:<id>`, oder das Skript, `script:<id>`, an, mit der Quelle dieses Laufs bei jedem Schreibzugriff, und das Elternteil der Anwendung ist der Lauf. Der Schritt schlägt fehl, sofern nicht jedes Ziel geschrieben wurde; ein unbestätigter Wert lässt ihn nicht fehlschlagen, und das Ablaufprotokoll sagt `NOT confirmed by read-back`. Der Probelauf eines Skripts prüft das Rezept ebenfalls.
 
-Über MCP zeigt `list_recipes` jedes Rezept mit seinen Zielen und Parametern, `validate_recipe` fragt, ob eines jetzt angewendet würde, und `apply_recipe` wendet es an, mit einem **erforderlichen** Grund. Die Schreibzugriffe eines Agenten tragen die Quelle `mcp`, sodass das Gate für jeden davon gilt, und bei ausgeschalteten Schreibzugriffen (`HOTLOOP_ALLOW_WRITES`) wird `apply_recipe` abgelehnt, bevor irgendetwas geprüft wird. Siehe [Agentenzugriff](/de/iot/mcp/#recipes).
+Über MCP zeigt `list_recipes` jedes Rezept mit seinen Zielen und Parametern, `validate_recipe` fragt, ob eines jetzt angewendet würde, und `apply_recipe` wendet es an, mit einem **erforderlichen** Grund. Die Schreibzugriffe eines Agenten tragen die Quelle `mcp`, sodass das Gate für jeden davon gilt, und bei ausgeschalteten Schreibzugriffen (`HOTLOOP_ALLOW_WRITES`) wird `apply_recipe` abgelehnt, bevor irgendetwas geprüft wird. Siehe [Agentenzugriff](/de/iot/mcp/#rezepte).
 
 ## Seine Entität
 
@@ -192,7 +192,7 @@ Rezepte, jede Version und jede Anwendung sind in den Backups und kommen genau so
 
 ## Die API
 
-[Die HTTP-API](/de/iot/api/#recipes) hat jede Route. Kurz:
+[Die HTTP-API](/de/iot/api/#rezepte) hat jede Route. Kurz:
 
 | <span class="sr-only">Details</span> | <span class="sr-only">Details</span> |
 |---|---|

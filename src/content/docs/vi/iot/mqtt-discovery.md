@@ -337,7 +337,7 @@ Một broker phát lại hàng trăm cấu hình retained cùng lúc là một l
 
 ## API
 
-Dưới `/api/discovery`. Xem [API HTTP](/vi/iot/api/#mqtt-discovery).
+Dưới `/api/discovery`. Xem [API HTTP](/vi/iot/api/#khám-phá-mqtt).
 
 ## Tìm thấy trên mạng
 

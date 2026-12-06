@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-에이전트는 `list_entities`, `get_states`, `call_service`를 얻습니다. `call_service`는 `POST /api/services/...`와 같은 서비스 러너를 거치므로, 에이전트의 호출은 `write_tag`처럼 MCP 스위치로 제어되고 출처 `mcp`로 엔티티에 대해 감사됩니다. [에이전트 액세스](/ko/iot/mcp/#entities)를 참고하십시오.
+에이전트는 `list_entities`, `get_states`, `call_service`를 얻습니다. `call_service`는 `POST /api/services/...`와 같은 서비스 러너를 거치므로, 에이전트의 호출은 `write_tag`처럼 MCP 스위치로 제어되고 출처 `mcp`로 엔티티에 대해 감사됩니다. [에이전트 액세스](/ko/iot/mcp/#엔티티)를 참고하십시오.
 
 ### 자동화
 

@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Агентите получават `list_entities`, `get_states` и `call_service`. `call_service` минава през същия изпълнител на услуги като `POST /api/services/...`, така че извикването на агент се ограничава от MCP ключа като `write_tag` и се одитира спрямо същността с източник `mcp`. Вижте [Достъп за агенти](/bg/iot/mcp/#entities).
+Агентите получават `list_entities`, `get_states` и `call_service`. `call_service` минава през същия изпълнител на услуги като `POST /api/services/...`, така че извикването на агент се ограничава от MCP ключа като `write_tag` и се одитира спрямо същността с източник `mcp`. Вижте [Достъп за агенти](/bg/iot/mcp/#обекти).
 
 ### Автоматизации
 

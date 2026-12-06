@@ -337,7 +337,7 @@ Un broker qui rejoue des centaines de configurations retenues d'un coup est un s
 
 ## L'API
 
-Sous `/api/discovery`. Voir [l'API HTTP](/fr/iot/api/#mqtt-discovery).
+Sous `/api/discovery`. Voir [l'API HTTP](/fr/iot/api/#découverte-mqtt).
 
 ## Trouvé sur le réseau
 

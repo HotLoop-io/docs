@@ -83,7 +83,7 @@ Blueprint को संग्रहीत करने से पहले ज�
 
 नियम बनाना **कभी किसी को बदलता नहीं**। जो id ले लिया गया है, हाथ से लिखे नियम से या Blueprint से बने नियम से, वह अस्वीकार होता है।
 
-API से यह `POST /api/blueprints/{id}/instantiate` है, जाँच के लिए `?dry_run=true` के साथ। [HTTP API](/hi/iot/api/#blueprints) देखें।
+API से यह `POST /api/blueprints/{id}/instantiate` है, जाँच के लिए `?dry_run=true` के साथ। [HTTP API](/hi/iot/api/#ब्लूप्रिंट) देखें।
 
 ## अंतर्निहित Blueprints
 
@@ -118,7 +118,7 @@ API से यह `POST /api/blueprints/{id}/instantiate` है, जाँच �
 
 ## एजेंट
 
-एजेंट को `list_blueprints`, `preview_blueprint` और `instantiate_blueprint` (और `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` और `delete_blueprint`) मिलते हैं: वह सही ब्लूप्रिंट ढूँढता है, इनपुट तय करता है, दिखाता है कि नियम क्या करेगा, और उसे बनाता है, उसी रास्ते से जिससे स्क्रीन बनाती है, उन्हीं इनपुट जाँचों के साथ और लॉगबुक में एजेंट के नाम के साथ। नियम एक स्थायी आदेश है कि ट्रिगर चलने पर हर बार उपकरण को कमांड दिया जाए, इसलिए पूर्वावलोकन पहले आता है, और नियम आगे जो भी लिखाई करता है वह Safe writes से मिलती है। देखें [एजेंट एक्सेस](/hi/iot/mcp/#blueprints)।
+एजेंट को `list_blueprints`, `preview_blueprint` और `instantiate_blueprint` (और `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` और `delete_blueprint`) मिलते हैं: वह सही ब्लूप्रिंट ढूँढता है, इनपुट तय करता है, दिखाता है कि नियम क्या करेगा, और उसे बनाता है, उसी रास्ते से जिससे स्क्रीन बनाती है, उन्हीं इनपुट जाँचों के साथ और लॉगबुक में एजेंट के नाम के साथ। नियम एक स्थायी आदेश है कि ट्रिगर चलने पर हर बार उपकरण को कमांड दिया जाए, इसलिए पूर्वावलोकन पहले आता है, और नियम आगे जो भी लिखाई करता है वह Safe writes से मिलती है। देखें [एजेंट एक्सेस](/hi/iot/mcp/#ब्लूप्रिंट)।
 
 ## सब कुछ कहाँ जाता है
 

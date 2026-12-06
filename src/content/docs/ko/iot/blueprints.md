@@ -83,7 +83,7 @@ description: "규칙을 빈칸과 함께 한 번만 작성하고 펌프마다 �
 
 규칙을 만드는 일은 **기존 규칙을 바꾸지 않습니다**. 직접 작성한 규칙이든 블루프린트로 만든 규칙이든, 이미 쓰고 있는 id는 거부됩니다.
 
-API로는 `POST /api/blueprints/{id}/instantiate`이며, 확인에는 `?dry_run=true`를 붙입니다. [HTTP API](/ko/iot/api/#blueprints)를 참고하세요.
+API로는 `POST /api/blueprints/{id}/instantiate`이며, 확인에는 `?dry_run=true`를 붙입니다. [HTTP API](/ko/iot/api/#블루프린트)를 참고하세요.
 
 ## 기본 제공 블루프린트
 
@@ -118,7 +118,7 @@ API로는 `POST /api/blueprints/{id}/instantiate`이며, 확인에는 `?dry_run=
 
 ## 에이전트
 
-에이전트는 `list_blueprints`, `preview_blueprint`, `instantiate_blueprint`(그리고 `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint`, `delete_blueprint`)를 받아 알맞은 블루프린트를 찾고, 입력을 정하고, 규칙이 무엇을 할지 보여 주고, 화면이 쓰는 같은 경로로, 같은 입력 검사를 거쳐 만들며 로그북에는 에이전트의 이름이 남습니다. 규칙은 트리거가 발동할 때마다 설비에 명령하라는 상시 지시이므로 미리 보기가 먼저이고, 규칙이 이후에 하는 모든 쓰기는 Safe writes를 만납니다. [에이전트 접근](/ko/iot/mcp/#blueprints)을 보십시오.
+에이전트는 `list_blueprints`, `preview_blueprint`, `instantiate_blueprint`(그리고 `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint`, `delete_blueprint`)를 받아 알맞은 블루프린트를 찾고, 입력을 정하고, 규칙이 무엇을 할지 보여 주고, 화면이 쓰는 같은 경로로, 같은 입력 검사를 거쳐 만들며 로그북에는 에이전트의 이름이 남습니다. 규칙은 트리거가 발동할 때마다 설비에 명령하라는 상시 지시이므로 미리 보기가 먼저이고, 규칙이 이후에 하는 모든 쓰기는 Safe writes를 만납니다. [에이전트 접근](/ko/iot/mcp/#블루프린트)을 보십시오.
 
 ## 모든 것이 저장되는 곳
 

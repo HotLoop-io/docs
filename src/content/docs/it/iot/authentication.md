@@ -69,7 +69,7 @@ Sul tuo computer sei già connesso: hai digitato la password una volta, e una sc
 
 ### Cosa vede l'operatore
 
-Un pannello è uno schermo fisico: HotLoop aperto su `/?screen=<name>` (vedi [HotLoop Glass](/it/iot/dashboards/#roles-and-screens)). Senza nessuno connesso, mostra un solo campo, "PIN o badge", e nulla dell'impianto. Digitate il PIN e premete Invio, oppure passate il badge. Il pannello apre la sua schermata Glass, con chi è connesso e un pulsante **Esci** nell'angolo, perché l'intestazione che normalmente lo direbbe su un pannello non c'è. Premere un pulsante di scrittura chiede la conferma e il motivo come altrove, e la scrittura è registrata a nome di quella persona.
+Un pannello è uno schermo fisico: HotLoop aperto su `/?screen=<name>` (vedi [HotLoop Glass](/it/iot/dashboards/#ruoli-e-schermi)). Senza nessuno connesso, mostra un solo campo, "PIN o badge", e nulla dell'impianto. Digitate il PIN e premete Invio, oppure passate il badge. Il pannello apre la sua schermata Glass, con chi è connesso e un pulsante **Esci** nell'angolo, perché l'intestazione che normalmente lo direbbe su un pannello non c'è. Premere un pulsante di scrittura chiede la conferma e il motivo come altrove, e la scrittura è registrata a nome di quella persona.
 
 Dopo il limite di inattività senza che nessuno tocchi lo schermo, il pannello disconnette la persona e torna al campo del PIN. Lo applica anche il server, non solo la pagina: una sessione kiosk rimasta inattiva così a lungo viene eliminata, e una scrittura inviata dopo con il suo cookie viene rifiutata con un `401`, così chiudere la pagina, o una pagina bloccata, non lascia nessuno connesso. Se il pannello deve essere usato con una password, "Usa una password" sotto il campo è l'accesso ordinario, con le solite 12 ore e senza limite di inattività, perché è l'accesso personale di qualcuno.
 
@@ -121,7 +121,7 @@ Una password o un PIN errati vengono contati sull'**account** su cui sono stati 
 
 Solo admin. Nell'interfaccia è **Impostazioni, Utenti**: ogni account con il suo ruolo, se è attivo e quando ha fatto l'ultimo accesso, con Aggiungi un utente, Modifica (ruolo, e disattivazione), Nuova password ed Elimina. Non viene disegnato nulla per chi non ha `users.manage`, né quando l'autenticazione è disattivata. Un account le cui autorizzazioni sono state elencate una per una appare come `custom` con quante sono, e Modifica mantiene l'elenco a meno che non scegliate un ruolo, che lo sostituisce. Le stesse operazioni tramite l'API REST:
 
-Una password è di 8-72 byte: 72 è il limite proprio di bcrypt, e una più lunga viene rifiutata dicendolo. Funziona allo stesso modo via OPC UA (vedi [Server OPC UA](/it/edge/opc-ua-server/#who-may-log-in)); nelle versioni precedenti una password di oltre 64 byte poteva accedere qui e non là.
+Una password è di 8-72 byte: 72 è il limite proprio di bcrypt, e una più lunga viene rifiutata dicendolo. Funziona allo stesso modo via OPC UA (vedi [Server OPC UA](/it/edge/opc-ua-server/#chi-può-accedere)); nelle versioni precedenti una password di oltre 64 byte poteva accedere qui e non là.
 
 ```sh
 # List

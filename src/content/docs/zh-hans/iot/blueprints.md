@@ -83,7 +83,7 @@ Blueprint 在存储之前就会被检查，而不是等有人试用时：
 
 创建规则**绝不会替换已有的规则**。已被手写规则或 Blueprint 创建的规则占用的 id 会被拒绝。
 
-通过 API 是 `POST /api/blueprints/{id}/instantiate`，检查时加 `?dry_run=true`。参见 [HTTP API](/zh-hans/iot/api/#blueprints)。
+通过 API 是 `POST /api/blueprints/{id}/instantiate`，检查时加 `?dry_run=true`。参见 [HTTP API](/zh-hans/iot/api/#蓝图)。
 
 ## 内置的 Blueprint
 
@@ -118,7 +118,7 @@ Blueprint 在存储之前就会被检查，而不是等有人试用时：
 
 ## 代理
 
-智能体会得到 `list_blueprints`、`preview_blueprint` 和 `instantiate_blueprint`（以及 `upgrade_blueprint_automation`、`create_blueprint`、`update_blueprint` 和 `delete_blueprint`）：它找到合适的蓝图，推算输入，展示规则会做什么，并通过界面所用的同一路径创建，输入检查相同，日志簿中记有该智能体的名称。规则是每次触发器触发都要指挥设备的常设命令，所以预览在先，规则之后做的每一次写入都要经过 Safe writes。参见[智能体访问](/zh-hans/iot/mcp/#blueprints)。
+智能体会得到 `list_blueprints`、`preview_blueprint` 和 `instantiate_blueprint`（以及 `upgrade_blueprint_automation`、`create_blueprint`、`update_blueprint` 和 `delete_blueprint`）：它找到合适的蓝图，推算输入，展示规则会做什么，并通过界面所用的同一路径创建，输入检查相同，日志簿中记有该智能体的名称。规则是每次触发器触发都要指挥设备的常设命令，所以预览在先，规则之后做的每一次写入都要经过 Safe writes。参见[智能体访问](/zh-hans/iot/mcp/#蓝图)。
 
 ## 一切存放在哪里
 

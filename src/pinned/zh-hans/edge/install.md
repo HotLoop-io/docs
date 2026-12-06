@@ -42,7 +42,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 **OPC UA 服务器**是开启的（`opcuaServer.enabled`），端口 4840，开启认证，并带有自动生成的 `opcua-reader` 登录账户，管理员可在设置中看到。请把 `opcuaServer.endpointHost` 设为客户端访问该设备所用的名称，使证书与之匹配。[OPC UA 服务器](/zh-hans/edge/opc-ua-server/)介绍了安全模型，并且它是只读的。
 
-**盒子健康状态与主机挂载。** 图表的 OPC UA 服务器还会为 EmberNet 仪表板提供这个盒子自身的健康状态（CPU、内存、磁盘，以及代理写入文件时的实时抖动），并为仪表板创建一个只能读取变量和值的登录。它默认是开启的：图表把主机的根目录挂载到 `/host`，把它的 `/proc` 挂载到 `/host/proc`，两者都是只读，也不增加任何权限。执行受限 Pod Security 配置的集群会拒绝 hostPath，在那里你可以设置 `opcuaServer.dashboard.boxHealth.enabled: false`，不要设备也不要挂载，或设置 `opcuaServer.dashboard.boxHealth.hostMount: false`，保留设备，但磁盘和 CPU 读数会标为异常并说明需要挂载什么。其余内容见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/#box-health-for-the-embernet-dashboard)。
+**盒子健康状态与主机挂载。** 图表的 OPC UA 服务器还会为 EmberNet 仪表板提供这个盒子自身的健康状态（CPU、内存、磁盘，以及代理写入文件时的实时抖动），并为仪表板创建一个只能读取变量和值的登录。它默认是开启的：图表把主机的根目录挂载到 `/host`，把它的 `/proc` 挂载到 `/host/proc`，两者都是只读，也不增加任何权限。执行受限 Pod Security 配置的集群会拒绝 hostPath，在那里你可以设置 `opcuaServer.dashboard.boxHealth.enabled: false`，不要设备也不要挂载，或设置 `opcuaServer.dashboard.boxHealth.hostMount: false`，保留设备，但磁盘和 CPU 读数会标为异常并说明需要挂载什么。其余内容见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/#设备健康面向-embernet-仪表板)。
 
 **Sparkplug 发布**是开启的（`edgePublish.enabled`），并等待一个目的地。设置 `edgePublish.broker` 和 `edgePublish.group`，或者让管理员在设置的“报警和读数发往何处”中填写（那里保存的内容优先于这些值，边缘发布器在下次重启时采用）。也请设置 `edgePublish.node`，否则节点 id 就是发布名称。转发队列位于一个 1 Gi 的卷上，`edgePublish.queueMaxBytes` 默认为 64 MiB（约 248,000 条读数：以每秒 2,000 条读数、每条约 240 字节计，约两分钟），超过后最旧的读数会被丢弃并计数。`0` 表示不限，足够长的中断随后会把卷占满。边缘发布要求 `replicaCount` 为 1，否则 chart 会拒绝渲染。[边缘发布与 store-and-forward](/zh-hans/edge/edge-publish/) 介绍了上行链路中断时它的行为。
 

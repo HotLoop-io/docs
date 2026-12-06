@@ -337,7 +337,7 @@ Ein Broker, der Hunderte retained Konfigurationen auf einmal wiederholt, ist ein
 
 ## Die API
 
-Unter `/api/discovery`. Siehe [die HTTP-API](/de/iot/api/#mqtt-discovery).
+Unter `/api/discovery`. Siehe [die HTTP-API](/de/iot/api/#mqtt-erkennung).
 
 ## Im Netzwerk gefunden
 

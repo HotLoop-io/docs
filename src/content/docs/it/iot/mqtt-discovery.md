@@ -337,7 +337,7 @@ Un broker che riproduce centinaia di configurazioni retained in una volta è un 
 
 ## L'API
 
-Sotto `/api/discovery`. Vedi [l'API HTTP](/it/iot/api/#mqtt-discovery).
+Sotto `/api/discovery`. Vedi [l'API HTTP](/it/iot/api/#rilevamento-mqtt).
 
 ## Trovato sulla rete
 

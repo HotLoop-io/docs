@@ -83,7 +83,7 @@ Ogni ingresso viene controllato per primo e **mai adattato a forza**. 150 per un
 
 Creare una regola **non ne sostituisce mai una**. Un id già occupato, da una regola scritta a mano o creata da un blueprint, viene rifiutato.
 
-Tramite l'API è `POST /api/blueprints/{id}/instantiate`, con `?dry_run=true` per il controllo. Vedi [l'API HTTP](/it/iot/api/#blueprints).
+Tramite l'API è `POST /api/blueprints/{id}/instantiate`, con `?dry_run=true` per il controllo. Vedi [l'API HTTP](/it/iot/api/#blueprint).
 
 ## Quelli integrati
 
@@ -118,7 +118,7 @@ L'eliminazione di un blueprint da cui è stata creata una regola viene rifiutata
 
 ## Agenti
 
-Un agente ha `list_blueprints`, `preview_blueprint` e `instantiate_blueprint` (e `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` e `delete_blueprint`): trova il blueprint giusto, ricava gli input, mostra cosa farebbe la regola e la crea, per la stessa via che usa la schermata, con gli stessi controlli sugli input e il nome dell'agente nel registro. Una regola è un ordine permanente di comandare un'apparecchiatura a ogni scatto del suo trigger, quindi l'anteprima viene prima, e ogni scrittura che la regola fa poi passa da Safe writes. Vedi [Accesso degli agenti](/it/iot/mcp/#blueprints).
+Un agente ha `list_blueprints`, `preview_blueprint` e `instantiate_blueprint` (e `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` e `delete_blueprint`): trova il blueprint giusto, ricava gli input, mostra cosa farebbe la regola e la crea, per la stessa via che usa la schermata, con gli stessi controlli sugli input e il nome dell'agente nel registro. Una regola è un ordine permanente di comandare un'apparecchiatura a ogni scatto del suo trigger, quindi l'anteprima viene prima, e ogni scrittura che la regola fa poi passa da Safe writes. Vedi [Accesso degli agenti](/it/iot/mcp/#blueprint).
 
 ## Dove finisce tutto
 
