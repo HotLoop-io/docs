@@ -337,7 +337,7 @@ Edge Relay भी उसी कोड से खोजता है, लेक�
 
 ## API
 
-`/api/discovery` के तहत। देखें [HTTP API](/hi/iot/api/#mqtt-discovery)।
+`/api/discovery` के तहत। देखें [HTTP API](/hi/iot/api/#mqtt-डिस्कवरी)।
 
 ## नेटवर्क पर मिला
 

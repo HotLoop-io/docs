@@ -43,7 +43,7 @@ export const CODESYS = {
 const ws = (s) => new RegExp(s.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'g');
 
 // The two pages that say "Home Assistant" plainly, because importing a Home Assistant backup is what they are about. Everywhere else it is never named.
-export const NAMES_HOME_ASSISTANT = new Set(['iot/home-assistant-import', 'iot/home-pack']);
+export const NAMES_HOME_ASSISTANT = new Set(['iot/home-assistant-import', 'iot/home-pack', 'iot/api']);
 
 // Wording the site never carries. Home Assistant is never named where a reader sees
 // it, and nothing says Apache-2.0 or "free for everything" any more.

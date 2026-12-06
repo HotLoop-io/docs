@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Agenter får `list_entities`, `get_states` og `call_service`. `call_service` går gjennom samme tjenestekjører som `POST /api/services/...`, så en agents kall styres av MCP-bryteren som `write_tag` og revideres mot entiteten med kilde `mcp`. Se [Agenttilgang](/nb/iot/mcp/#entities).
+Agenter får `list_entities`, `get_states` og `call_service`. `call_service` går gjennom samme tjenestekjører som `POST /api/services/...`, så en agents kall styres av MCP-bryteren som `write_tag` og revideres mot entiteten med kilde `mcp`. Se [Agenttilgang](/nb/iot/mcp/#entiteter).
 
 ### Automatiseringer
 

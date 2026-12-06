@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-エージェントは、`list_entities`、`get_states`、`call_service`を得ます。`call_service`は、`POST /api/services/...`と同じサービスランナーを通るので、エージェントの呼び出しは、`write_tag`と同様にMCPスイッチで制御され、ソース`mcp`としてエンティティに対して監査されます。[エージェントアクセス](/ja/iot/mcp/#entities)を参照してください。
+エージェントは、`list_entities`、`get_states`、`call_service`を得ます。`call_service`は、`POST /api/services/...`と同じサービスランナーを通るので、エージェントの呼び出しは、`write_tag`と同様にMCPスイッチで制御され、ソース`mcp`としてエンティティに対して監査されます。[エージェントアクセス](/ja/iot/mcp/#エンティティ)を参照してください。
 
 ### オートメーション
 

@@ -10,7 +10,7 @@ CODESYS 画面现在会作为 HotLoop 画面导入,设备盒向 EmberNet 仪表�
 ## 变更内容
 
 - **CODESYS 可视化可以导入为画面。** 从 IDE 导出(Project、Export,原生的 `.export` 文件,而不是 PLCopenXML),Dashboards 画面的 Import 会把它读成基于 PLC 变量的 HotLoop 画面。画面读取而这个安装里没有的每个 tag 都会被列出,并带有设备映射,HotLoop 无法放置的每个元素会在保存任何东西之前连同原因一起列出。在不可写的 tag 上的按钮或设定值会被拒绝,与构建时一样。参见 [CODESYS 画面导入](/zh-hans/iot/codesys-screen-import/)。
-- **面向 EmberNet 仪表板的设备盒健康状况。** 以 Kubernetes 节点命名的设备会发布设备盒的 CPU、内存、磁盘和数据卷使用情况,以及在有代理为它写入文件时三个核心的实时抖动。无法读取的值是带原因的坏质量,绝不是零。OPC UA 服务器提供它们的历史。参见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/#box-health-for-the-embernet-dashboard)和[原生驱动](/zh-hans/iot/protocols/#box-health)。
+- **面向 EmberNet 仪表板的设备盒健康状况。** 以 Kubernetes 节点命名的设备会发布设备盒的 CPU、内存、磁盘和数据卷使用情况,以及在有代理为它写入文件时三个核心的实时抖动。无法读取的值是带原因的坏质量,绝不是零。OPC UA 服务器提供它们的历史。参见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/#设备健康面向-embernet-仪表板)和[原生驱动](/zh-hans/iot/protocols/#设备健康)。
 - **一个只能读取、别无其他权限的登录。** 部署可以创建一个恰好只有 `tags.read` 和 `values.read` 的账户(`HOTLOOP_READER_USER` 和 `HOTLOOP_READER_PASSWORD_HASH`)。chart 在第一次安装时创建 `embernet-dashboard-read`,把它的密码保存在 Secret `<release>-opcua-dashboard` 中,升级时从不轮换它。
 - **仪表板的证书从 Secret 中获得信任。** chart 挂载 `<release>-opcua-trust`(可选),OPC UA 服务器让它的信任文件夹与之保持同步:新证书在 30 秒内加入,离开 Secret 的证书被移除,运维人员手动放置的文件绝不会被动。服务器仍然只接受 Basic256Sha256 SignAndEncrypt,没有匿名会话,也没有信任所有。服务器开启时,该版本的 Service 现在会列出端口 4840。
 - **能耗:需量电费和班次。** 以 Wh、kWh 或 MWh 计的电表接受 `demand_price`,即它在一个窗口内最高的一刻钟的每千瓦费用,汇总会显示峰值、它何时开始,以及那一刻钟中有多少被读取。班次是一个窗口,最近开始的一班是 `shift:06:00-14:00`,再之前的一班是 `last_shift:06:00-14:00`。Energy 画面有 Shift 框和需量价格,支持全部十三种语言。

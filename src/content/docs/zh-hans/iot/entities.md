@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-智能体可以使用 `list_entities`、`get_states` 和 `call_service`。`call_service` 与 `POST /api/services/...` 走同一个服务运行器，所以智能体的调用像 `write_tag` 一样受 MCP 开关控制，并以来源 `mcp` 针对实体进行审计。参见 [代理访问](/zh-hans/iot/mcp/#entities)。
+智能体可以使用 `list_entities`、`get_states` 和 `call_service`。`call_service` 与 `POST /api/services/...` 走同一个服务运行器，所以智能体的调用像 `write_tag` 一样受 MCP 开关控制，并以来源 `mcp` 针对实体进行审计。参见 [代理访问](/zh-hans/iot/mcp/#实体)。
 
 ### 自动化
 

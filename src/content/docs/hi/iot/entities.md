@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-एजेंट को `list_entities`, `get_states` और `call_service` मिलते हैं। `call_service` उसी सर्विस रनर से चलता है जिससे `POST /api/services/...`, इसलिए एजेंट की कॉल `write_tag` की तरह MCP स्विच से गेट होती है और स्रोत `mcp` के साथ एंटिटी के विरुद्ध ऑडिट होती है। देखें [एजेंट एक्सेस](/hi/iot/mcp/#entities)।
+एजेंट को `list_entities`, `get_states` और `call_service` मिलते हैं। `call_service` उसी सर्विस रनर से चलता है जिससे `POST /api/services/...`, इसलिए एजेंट की कॉल `write_tag` की तरह MCP स्विच से गेट होती है और स्रोत `mcp` के साथ एंटिटी के विरुद्ध ऑडिट होती है। देखें [एजेंट एक्सेस](/hi/iot/mcp/#एंटिटी)।
 
 ### ऑटोमेशन
 

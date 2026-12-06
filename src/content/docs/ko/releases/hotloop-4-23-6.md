@@ -11,7 +11,7 @@ sidebar:
 
 - **UniFi Protect, 장치로.** 프로토콜 `unifi-protect`이며, 콘솔의 Integrations 페이지에서 받은 API 키를 콘솔 비밀번호처럼 봉인하고 인증서를 고정합니다. 카메라, 센서, 조명, 사이렌은 스스로 추가되는 tag입니다. 카메라의 움직임과 스마트 감지(사람, 차량, 택배, 번호판, 얼굴, 동물)는 이벤트 websocket에서 오며, 끊겨 있는 동안은 「움직임 없음」이 아니라 불량으로 읽힙니다. 사이렌은 울리도록 활성화할 수 있고, `alarm.<trigger>.fire`는 알람 관리자의 webhook을 보내 HotLoop 알람이 카메라를 녹화하게 합니다. 카메라의 스냅숏은 라우트 하나입니다. 모든 이벤트가 logbook에 있습니다. [UniFi Network](/ko/iot/unifi/#unifi-protect)를 보세요.
 - **UniFi Access, 장치로.** 프로토콜 `unifi-access`이며 API 토큰을 씁니다. 각 문의 위치와 잠금은 tag이며 알림 websocket이 최신 상태로 유지하고, 모든 변경이 logbook에 있습니다. 잠금 해제는 사람이 활성화하는 쓰기이며 쓰기 게이트를 거쳐 감사됩니다. [UniFi Network](/ko/iot/unifi/#unifi-access)를 보세요.
-- **SmartPower PDU 아웃렛.** 아웃렛의 릴레이, 전력, 전류, 전압, 역률은 UniFi Network 장치의 tag이고, PDU의 총 소비량도 하나입니다. 아웃렛의 `on`에 쓰면 그것을 켜고 다른 모든 아웃렛의 이름을 유지합니다. `cycle`은 끄고, 기다리고, 다시 켜며, 15분에 최대 한 번이고 항상 켜진 상태로 끝납니다. [UniFi Network](/ko/iot/unifi/#smartpower-pdu-outlets)를 보세요.
+- **SmartPower PDU 아웃렛.** 아웃렛의 릴레이, 전력, 전류, 전압, 역률은 UniFi Network 장치의 tag이고, PDU의 총 소비량도 하나입니다. 아웃렛의 `on`에 쓰면 그것을 켜고 다른 모든 아웃렛의 이름을 유지합니다. `cycle`은 끄고, 기다리고, 다시 켜며, 15분에 최대 한 번이고 항상 켜진 상태로 끝납니다. [UniFi Network](/ko/iot/unifi/#smartpower-pdu-콘센트)를 보세요.
 - **Shelly 장치.** 프로토콜 `shelly`: 장치 자체의 digest 로그인을 쓰는 Gen2 이상의 RPC, 보고하는 모든 구성 요소의 tag, 스위치, 조명, 커버, 온도조절기에 대한 쓰기입니다. Gen1은 MQTT로 안내하는 메시지와 함께 거부됩니다.
 - DataSetMetaData와 디스커버리 응답은 클 때 청크로 나뉘며, Siemens 발행자가 캡처한 메시지에서 읽었습니다. 발행자는 기본적으로 열 번의 간격마다 메타데이터를 알립니다(`HOTLOOP_UADP_PUBLISH_METADATA_EVERY`, 0이면 끔). [네이티브 드라이버](/ko/iot/protocols/)를 보세요.
 - **포워드 큐의 배출기가 다시 확인하고, 실패하면 알립니다.** 읽기값이 기다리는데 아무것도 보내지 않은 패스는 조용한 폴링이 절대 보내지 않는 신호를 기다렸고, 실패한 패스는 로그에 한 줄도 없이 30초간 물러났습니다.

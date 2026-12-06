@@ -83,7 +83,7 @@ description: "ルールを空欄つきで一度だけ書き、ポンプごとに
 
 ルールを作成しても、**既存のルールが置き換えられることはありません**。手書きのルールでもブループリントから作ったルールでも、使用中の id は拒否されます。
 
-API では `POST /api/blueprints/{id}/instantiate` で、確認には `?dry_run=true` を付けます。[HTTP API](/ja/iot/api/#blueprints) を参照してください。
+API では `POST /api/blueprints/{id}/instantiate` で、確認には `?dry_run=true` を付けます。[HTTP API](/ja/iot/api/#ブループリント) を参照してください。
 
 ## 組み込みのブループリント
 
@@ -118,7 +118,7 @@ API では `POST /api/blueprints/{id}/instantiate` で、確認には `?dry_run=
 
 ## エージェント
 
-エージェントは `list_blueprints`、`preview_blueprint`、`instantiate_blueprint`（および `upgrade_blueprint_automation`、`create_blueprint`、`update_blueprint`、`delete_blueprint`）を使い、適切なブループリントを見つけ、入力を決め、ルールが何をするかを見せ、画面が使うのと同じ経路で、同じ入力チェックを通して作ります。ログブックにはエージェントの名前が残ります。ルールはトリガーが発動するたびに設備へ指令を出す常設の命令なので、プレビューが先で、ルールがその後に行う書き込みはすべてSafe writesに出会います。[エージェントアクセス](/ja/iot/mcp/#blueprints)を参照してください。
+エージェントは `list_blueprints`、`preview_blueprint`、`instantiate_blueprint`（および `upgrade_blueprint_automation`、`create_blueprint`、`update_blueprint`、`delete_blueprint`）を使い、適切なブループリントを見つけ、入力を決め、ルールが何をするかを見せ、画面が使うのと同じ経路で、同じ入力チェックを通して作ります。ログブックにはエージェントの名前が残ります。ルールはトリガーが発動するたびに設備へ指令を出す常設の命令なので、プレビューが先で、ルールがその後に行う書き込みはすべてSafe writesに出会います。[エージェントアクセス](/ja/iot/mcp/#ブループリント)を参照してください。
 
 ## すべての保存先
 

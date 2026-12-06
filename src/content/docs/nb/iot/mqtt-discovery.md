@@ -337,7 +337,7 @@ En megler som spiller av hundrevis av retained konfigurasjoner på én gang er �
 
 ## API-et
 
-Under `/api/discovery`. Se [HTTP-API-et](/nb/iot/api/#mqtt-discovery).
+Under `/api/discovery`. Se [HTTP-API-et](/nb/iot/api/#mqtt-oppdagelse).
 
 ## Funnet på nettverket
 

@@ -69,7 +69,7 @@ På din egen datamaskin er du allerede pålogget: du skrev passordet ditt én ga
 
 ### Hva operatøren ser
 
-Et panel er en fysisk skjerm: HotLoop åpnet på `/?screen=<name>` (se [HotLoop Glass](/nb/iot/dashboards/#roles-and-screens)). Når ingen er innlogget, viser det ett felt, «PIN eller adgangskort», og ingenting fra anlegget. Skriv PIN-koden og trykk Enter, eller skann adgangskortet. Panelet åpner Glass-skjermbildet sitt, med hvem som er innlogget og en **Logg ut**-knapp i hjørnet, fordi toppfeltet som vanligvis ville vist det, ikke finnes på et panel. Et trykk på en skriveknapp ber om bekreftelse og begrunnelse som ellers, og skrivingen registreres på den personen.
+Et panel er en fysisk skjerm: HotLoop åpnet på `/?screen=<name>` (se [HotLoop Glass](/nb/iot/dashboards/#roller-og-skjermer)). Når ingen er innlogget, viser det ett felt, «PIN eller adgangskort», og ingenting fra anlegget. Skriv PIN-koden og trykk Enter, eller skann adgangskortet. Panelet åpner Glass-skjermbildet sitt, med hvem som er innlogget og en **Logg ut**-knapp i hjørnet, fordi toppfeltet som vanligvis ville vist det, ikke finnes på et panel. Et trykk på en skriveknapp ber om bekreftelse og begrunnelse som ellers, og skrivingen registreres på den personen.
 
 Etter inaktivitetsgrensen, uten at noen rører skjermen, logger panelet personen ut og går tilbake til PIN-feltet. Serveren håndhever det i tillegg til siden: en kioskøkt som har vært inaktiv så lenge slettes, og en skriving som sendes etterpå med cookien blir avvist med `401`, så å lukke siden, eller en side som har hengt seg, lar ingen stå innlogget. Hvis panelet må brukes med passord, er «Bruk passord» under feltet den vanlige innloggingen, med de vanlige 12 timene og uten inaktivitetsgrense, fordi den er en persons egen innlogging.
 
@@ -121,7 +121,7 @@ Et feil passord eller en feil PIN telles mot **kontoen** det ble prøvd på. Ti 
 
 Bare admin. I grensesnittet er det **Innstillinger, Brukere**: hver konto med rolle, om den er på, og når den sist logget inn, med Legg til en bruker, Rediger (rolle, og å slå den av), Nytt passord og Slett. Ingenting tegnes for noen uten `users.manage`, eller når autentisering er av. En konto hvis tillatelser ble listet én og én vises som `custom` med hvor mange, og Rediger beholder listen med mindre du velger en rolle, som erstatter den. De samme tingene via REST-API-et:
 
-Et passord er 8 til 72 byte: 72 er bcrypts egen grense, og et lengre avvises med det oppgitt. Det fungerer likt over OPC UA (se [OPC UA-server](/nb/edge/opc-ua-server/#who-may-log-in)); i tidligere versjoner kunne et passord over 64 byte logge inn her og ikke der.
+Et passord er 8 til 72 byte: 72 er bcrypts egen grense, og et lengre avvises med det oppgitt. Det fungerer likt over OPC UA (se [OPC UA-server](/nb/edge/opc-ua-server/#hvem-som-kan-logge-inn)); i tidligere versjoner kunne et passord over 64 byte logge inn her og ikke der.
 
 ```sh
 # List

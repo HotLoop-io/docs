@@ -69,7 +69,7 @@ Auf Ihrem eigenen Rechner sind Sie bereits angemeldet: Sie haben Ihr Passwort ei
 
 ### Was der Operator sieht
 
-Ein Bedienfeld ist ein physischer Bildschirm: HotLoop, geöffnet unter `/?screen=<name>` (siehe [HotLoop Glass](/de/iot/dashboards/#roles-and-screens)). Solange niemand angemeldet ist, zeigt es ein einziges Feld, „PIN oder Ausweis“, und nichts von der Anlage. PIN eintippen und Enter drücken, oder den Ausweis scannen. Das Bedienfeld öffnet seine Glass-Bildschirmseite, mit dem Namen der angemeldeten Person und einer Schaltfläche **Abmelden** in der Ecke, weil die Kopfzeile, die das sonst anzeigen würde, auf einem Bedienfeld fehlt. Ein Druck auf eine Schreib-Schaltfläche fragt wie überall nach Bestätigung und Grund, und der Schreibzugriff wird dieser Person zugeordnet.
+Ein Bedienfeld ist ein physischer Bildschirm: HotLoop, geöffnet unter `/?screen=<name>` (siehe [HotLoop Glass](/de/iot/dashboards/#rollen-und-bildschirme)). Solange niemand angemeldet ist, zeigt es ein einziges Feld, „PIN oder Ausweis“, und nichts von der Anlage. PIN eintippen und Enter drücken, oder den Ausweis scannen. Das Bedienfeld öffnet seine Glass-Bildschirmseite, mit dem Namen der angemeldeten Person und einer Schaltfläche **Abmelden** in der Ecke, weil die Kopfzeile, die das sonst anzeigen würde, auf einem Bedienfeld fehlt. Ein Druck auf eine Schreib-Schaltfläche fragt wie überall nach Bestätigung und Grund, und der Schreibzugriff wird dieser Person zugeordnet.
 
 Nach Ablauf der Inaktivitätsgrenze, ohne dass jemand den Bildschirm berührt, meldet das Bedienfeld die Person ab und kehrt zum PIN-Feld zurück. Der Server erzwingt das zusätzlich zur Seite: Eine Kiosk-Sitzung, die so lange inaktiv war, wird gelöscht, und ein danach mit ihrem Cookie gesendeter Schreibzugriff wird mit `401` abgelehnt, sodass das Schließen der Seite oder eine hängende Seite niemanden angemeldet zurücklässt. Muss das Bedienfeld mit einem Passwort bedient werden, ist „Passwort verwenden“ unter dem Feld die gewöhnliche Anmeldung, mit den üblichen 12 Stunden und ohne Inaktivitätsgrenze, weil es die eigene Anmeldung einer Person ist.
 
@@ -121,7 +121,7 @@ Ein falsches Passwort oder eine falsche PIN wird gegen das **Konto** gezählt, a
 
 Nur admin. In der Oberfläche unter **Einstellungen, Benutzer**: jedes Konto mit Rolle, ob es aktiv ist, und wann es sich zuletzt angemeldet hat, mit Benutzer hinzufügen, Bearbeiten (Rolle und Abschalten), Neues Passwort und Löschen. Für jemanden ohne `users.manage` wird nichts gezeichnet, auch nicht, wenn die Authentifizierung aus ist. Ein Konto, dessen Berechtigungen einzeln aufgelistet wurden, erscheint als `custom` mit der Anzahl, und Bearbeiten behält die Liste, außer Sie wählen eine Rolle, die sie ersetzt. Dasselbe über die REST-API:
 
-Ein Passwort hat 8 bis 72 Bytes: 72 ist bcrypts eigene Grenze, und ein längeres wird mit entsprechendem Hinweis abgelehnt. Es funktioniert genauso über OPC UA (siehe [OPC-UA-Server](/de/edge/opc-ua-server/#who-may-log-in)); in früheren Versionen konnte sich ein Passwort über 64 Bytes hier anmelden und dort nicht.
+Ein Passwort hat 8 bis 72 Bytes: 72 ist bcrypts eigene Grenze, und ein längeres wird mit entsprechendem Hinweis abgelehnt. Es funktioniert genauso über OPC UA (siehe [OPC-UA-Server](/de/edge/opc-ua-server/#wer-sich-anmelden-darf)); in früheren Versionen konnte sich ein Passwort über 64 Bytes hier anmelden und dort nicht.
 
 ```sh
 # List

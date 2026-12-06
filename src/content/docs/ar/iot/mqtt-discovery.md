@@ -337,7 +337,7 @@ description: "وجّه ESPHome أو Zigbee2MQTT أو Tasmota أو Shelly إلى 
 
 ## واجهة API
 
-تحت `/api/discovery`. انظر [واجهة HTTP API](/ar/iot/api/#mqtt-discovery).
+تحت `/api/discovery`. انظر [واجهة HTTP API](/ar/iot/api/#اكتشاف-mqtt).
 
 ## ما وُجد على الشبكة
 

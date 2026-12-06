@@ -337,7 +337,7 @@ Un broker que repite cientos de configuraciones retenidas de golpe es un solo lo
 
 ## La API
 
-Bajo `/api/discovery`. Véase [la API HTTP](/es/iot/api/#mqtt-discovery).
+Bajo `/api/discovery`. Véase [la API HTTP](/es/iot/api/#descubrimiento-mqtt).
 
 ## Encontrado en la red
 

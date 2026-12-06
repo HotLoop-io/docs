@@ -337,7 +337,7 @@ Edge Relay 也用同样的代码进行发现，但它没有用来保存决定的
 
 ## API
 
-位于 `/api/discovery` 之下。见 [HTTP API](/zh-hans/iot/api/#mqtt-discovery)。
+位于 `/api/discovery` 之下。见 [HTTP API](/zh-hans/iot/api/#mqtt-发现)。
 
 ## 在网络上发现
 

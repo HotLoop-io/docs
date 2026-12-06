@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Các tác tử có `list_entities`, `get_states` và `call_service`. `call_service` chạy qua cùng bộ chạy dịch vụ như `POST /api/services/...`, nên lệnh gọi của một tác tử bị công tắc MCP chặn như `write_tag` và được kiểm toán lên thực thể với nguồn `mcp`. Xem [Truy cập cho tác tử](/vi/iot/mcp/#entities).
+Các tác tử có `list_entities`, `get_states` và `call_service`. `call_service` chạy qua cùng bộ chạy dịch vụ như `POST /api/services/...`, nên lệnh gọi của một tác tử bị công tắc MCP chặn như `write_tag` và được kiểm toán lên thực thể với nguồn `mcp`. Xem [Truy cập cho tác tử](/vi/iot/mcp/#thực-thể).
 
 ### Tự động hóa
 

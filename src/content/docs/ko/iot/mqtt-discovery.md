@@ -337,7 +337,7 @@ Edge Relay도 같은 코드로 디스커버리를 하지만, 결정을 보관할
 
 ## API
 
-`/api/discovery` 아래에 있습니다. [HTTP API](/ko/iot/api/#mqtt-discovery)를 참고하세요.
+`/api/discovery` 아래에 있습니다. [HTTP API](/ko/iot/api/#mqtt-디스커버리)를 참고하세요.
 
 ## 네트워크에서 발견됨
 

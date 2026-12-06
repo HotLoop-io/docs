@@ -337,7 +337,7 @@ Edge Relay също открива, със същия код, но няма ба
 
 ## API
 
-Под `/api/discovery`. Вижте [HTTP API](/bg/iot/api/#mqtt-discovery).
+Под `/api/discovery`. Вижте [HTTP API](/bg/iot/api/#mqtt-откриване).
 
 ## Намерено в мрежата
 

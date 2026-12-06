@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Agenten bekommen `list_entities`, `get_states` und `call_service`. `call_service` läuft über denselben Dienst-Runner wie `POST /api/services/...`, sodass der Aufruf eines Agenten vom MCP-Schalter wie `write_tag` begrenzt und gegen die Entität mit der Quelle `mcp` protokolliert wird. Siehe [Agentenzugriff](/de/iot/mcp/#entities).
+Agenten bekommen `list_entities`, `get_states` und `call_service`. `call_service` läuft über denselben Dienst-Runner wie `POST /api/services/...`, sodass der Aufruf eines Agenten vom MCP-Schalter wie `write_tag` begrenzt und gegen die Entität mit der Quelle `mcp` protokolliert wird. Siehe [Agentenzugriff](/de/iot/mcp/#entitäten).
 
 ### Automatisierungen
 

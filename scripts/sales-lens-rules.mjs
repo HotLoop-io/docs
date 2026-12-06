@@ -273,8 +273,11 @@ export const PAGE = {
   'iot/api': [
     { sub: [/"library":"github\.com\/gopcua\/opcua"/, '"library":"..."'] },
     { sub: [/restarts under an open dashboard\./, 'restarts under an open Glass screen.'] },
-    // Another product is never named where a reader sees it (Patrick, the no-comparison rule), and the import route's own heading and path name it, so the section stays in the source and out of the page.
-    { section: 'Home Assistant import' },
+    // The import section stays, in sentences a reader finishes (the voice gate's twenty word ratchet).
+    { sub: [ws('Bring a Home Assistant backup across: its automations, scripts and scenes become HotLoop rules and scripts, and each of its devices is matched to the entity HotLoop already has for it.'), 'Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it.'] },
+    { sub: [ws('Two requests, because the upload can be gigabytes: the first reads the backup and answers a plan, and makes nothing; the second confirms that plan by its token.'), 'Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token.'] },
+    { sub: [ws('The request body is the backup, the `.tar` file Home Assistant makes, sent as it is (`Content-Type: application/x-tar`, up to 4 GiB).'), 'The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB).'] },
+    { sub: [ws('Every item is `ready` (exact, and it names only entities HotLoop has), `waiting` (exact, but it names an entity HotLoop does not have yet: add the device and import again), `unsupported` (part of it has no exact HotLoop equivalent, so none of it is made; `reasons` says which part) or `exists` (HotLoop has a rule or script by that id that an import did not make, and an import does not replace what a person wrote).'), 'Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote.'] },
   ],
   'iot/screen-file': [
     { sub: [/Flow's dashboard is part of its flows,/, "Flow's Glass screens are part of its flows,"] },

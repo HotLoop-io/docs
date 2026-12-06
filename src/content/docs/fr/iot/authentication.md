@@ -69,7 +69,7 @@ Sur votre propre ordinateur, vous êtes déjà connecté : vous avez tapé votre
 
 ### Ce que voit l'opérateur
 
-Un panneau est un écran physique : HotLoop ouvert sur `/?screen=<name>` (voir [HotLoop Glass](/fr/iot/dashboards/#roles-and-screens)). Sans personne de connecté, il n'affiche qu'un champ, « PIN ou badge », et rien de l'usine. Saisissez le PIN et appuyez sur Entrée, ou passez le badge. Le panneau ouvre son écran Glass, avec la personne connectée et un bouton **Se déconnecter** dans le coin, car l'en-tête qui l'indiquerait normalement n'existe pas sur un panneau. Un appui sur un bouton d'écriture demande la confirmation et le motif comme ailleurs, et l'écriture est enregistrée au nom de cette personne.
+Un panneau est un écran physique : HotLoop ouvert sur `/?screen=<name>` (voir [HotLoop Glass](/fr/iot/dashboards/#rôles-et-écrans)). Sans personne de connecté, il n'affiche qu'un champ, « PIN ou badge », et rien de l'usine. Saisissez le PIN et appuyez sur Entrée, ou passez le badge. Le panneau ouvre son écran Glass, avec la personne connectée et un bouton **Se déconnecter** dans le coin, car l'en-tête qui l'indiquerait normalement n'existe pas sur un panneau. Un appui sur un bouton d'écriture demande la confirmation et le motif comme ailleurs, et l'écriture est enregistrée au nom de cette personne.
 
 Une fois la limite d'inactivité atteinte sans que personne ne touche l'écran, le panneau déconnecte la personne et revient au champ du PIN. Le serveur l'applique en plus de la page : une session kiosque restée inactive aussi longtemps est supprimée, et une écriture envoyée ensuite avec son cookie est refusée avec un `401`, si bien que fermer la page, ou une page figée, ne laisse personne connecté. S'il faut utiliser le panneau avec un mot de passe, « Utiliser un mot de passe » sous le champ est la connexion ordinaire, avec les 12 heures habituelles et sans limite d'inactivité, parce que c'est la connexion personnelle de quelqu'un.
 
@@ -121,7 +121,7 @@ Un mot de passe ou un PIN erroné est compté sur le **compte** sur lequel il a 
 
 Réservé aux admins. Dans l'interface, c'est **Paramètres, Utilisateurs** : chaque compte avec son rôle, s'il est actif et sa dernière connexion, avec Ajouter un utilisateur, Modifier (le rôle, et le désactiver), Nouveau mot de passe et Supprimer. Rien n'est affiché pour qui n'a pas `users.manage`, ni quand l'authentification est désactivée. Un compte dont les permissions ont été énumérées une à une apparaît comme `custom` avec leur nombre, et Modifier conserve la liste sauf si vous choisissez un rôle, qui la remplace. Les mêmes opérations par l'API REST :
 
-Un mot de passe fait de 8 à 72 octets : 72 est la limite propre à bcrypt, et un mot de passe plus long est refusé en le disant. Cela fonctionne de la même façon via OPC UA (voir [Serveur OPC UA](/fr/edge/opc-ua-server/#who-may-log-in)) ; dans les versions antérieures, un mot de passe de plus de 64 octets pouvait ouvrir une session ici et pas là.
+Un mot de passe fait de 8 à 72 octets : 72 est la limite propre à bcrypt, et un mot de passe plus long est refusé en le disant. Cela fonctionne de la même façon via OPC UA (voir [Serveur OPC UA](/fr/edge/opc-ua-server/#qui-peut-se-connecter)) ; dans les versions antérieures, un mot de passe de plus de 64 octets pouvait ouvrir une session ici et pas là.
 
 ```sh
 # List

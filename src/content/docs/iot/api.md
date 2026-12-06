@@ -2469,6 +2469,33 @@ same shape, `automation` being the rule as stored. It is logged as
 version and new `inputs`, it is how a rule's inputs are changed. `400` for a
 rule written by hand; `404` if the blueprint it came from is gone.
 
+## Home Assistant import
+
+Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in
+[Import a Home Assistant backup](/iot/home-assistant-import/).
+
+### `POST /api/import/home-assistant`
+
+The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both
+`automations.write` and `scripts.write`, so an admin. Nothing is made. `200`
+with the token and the plan:
+
+```json
+{"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
+```
+
+Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a
+Home Assistant backup, or a backup protected with a password.
+
+### `POST /api/import/home-assistant/{token}`
+
+Confirms the plan the token names, once, for the user who uploaded it, within
+30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`.
+Makes every `ready` item that is not skipped: scripts and scenes first, then
+rules, and one reload. Each item answers for itself, so one that fails does
+not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`.
+`404` for a token that was used, expired, or is another user's.
+
 ## Scripts
 
 Named sequences of actions, run on demand: from here, from a rule's

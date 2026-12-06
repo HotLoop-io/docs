@@ -69,7 +69,7 @@ Trên máy tính của chính bạn, bạn đã đăng nhập: bạn gõ mật k
 
 ### Người vận hành thấy gì
 
-Một bảng là một màn hình vật lý: HotLoop được mở tại `/?screen=<name>` (xem [HotLoop Glass](/vi/iot/dashboards/#roles-and-screens)). Khi chưa ai đăng nhập, bảng chỉ hiện một ô, "PIN hoặc thẻ", và không có gì của nhà máy. Nhập PIN rồi nhấn Enter, hoặc quét thẻ. Bảng mở màn hình Glass của nó, kèm người đang đăng nhập và nút **Đăng xuất** ở góc, vì phần đầu trang thường nói điều đó không có trên bảng. Khi nhấn một nút ghi, bảng hỏi xác nhận và lý do như mọi nơi khác, và lần ghi được ghi nhận cho người đó.
+Một bảng là một màn hình vật lý: HotLoop được mở tại `/?screen=<name>` (xem [HotLoop Glass](/vi/iot/dashboards/#vai-trò-và-màn-hình)). Khi chưa ai đăng nhập, bảng chỉ hiện một ô, "PIN hoặc thẻ", và không có gì của nhà máy. Nhập PIN rồi nhấn Enter, hoặc quét thẻ. Bảng mở màn hình Glass của nó, kèm người đang đăng nhập và nút **Đăng xuất** ở góc, vì phần đầu trang thường nói điều đó không có trên bảng. Khi nhấn một nút ghi, bảng hỏi xác nhận và lý do như mọi nơi khác, và lần ghi được ghi nhận cho người đó.
 
 Sau thời hạn nhàn rỗi mà không ai chạm vào màn hình, bảng đăng xuất người đó và quay lại ô nhập PIN. Máy chủ cũng thực thi điều này chứ không chỉ trang: một phiên kiosk đã nhàn rỗi chừng đó thời gian sẽ bị xóa, và một lần ghi gửi kèm cookie của nó sau đó bị từ chối với `401`, nên đóng trang, hoặc một trang bị treo, không để ai đó vẫn đăng nhập. Nếu bảng phải dùng mật khẩu, "Dùng mật khẩu" bên dưới ô là cách đăng nhập thông thường, với 12 giờ thông thường và không có giới hạn nhàn rỗi, vì đó là đăng nhập riêng của người đó.
 
@@ -121,7 +121,7 @@ Một mật khẩu hoặc PIN sai được tính cho **tài khoản** bị thử
 
 Chỉ admin. Trong giao diện là **Cài đặt, Người dùng**: mọi tài khoản cùng vai trò, đang bật hay không, và lần đăng nhập gần nhất, với Thêm người dùng, Sửa (vai trò, và tắt tài khoản), Mật khẩu mới và Xóa. Không có gì được vẽ ra cho người không có `users.manage`, hoặc khi xác thực đang tắt. Một tài khoản có quyền được liệt kê từng cái hiện là `custom` kèm số lượng, và Sửa giữ danh sách trừ khi bạn chọn một vai trò, vai trò đó sẽ thay thế danh sách. Cũng những việc ấy qua REST API:
 
-Mật khẩu dài từ 8 đến 72 byte: 72 là giới hạn của chính bcrypt, và mật khẩu dài hơn bị từ chối kèm lý do đó. Nó hoạt động như vậy cả qua OPC UA (xem [Máy chủ OPC UA](/vi/edge/opc-ua-server/#who-may-log-in)); ở các bản phát hành trước, một mật khẩu trên 64 byte có thể đăng nhập ở đây mà không đăng nhập được ở đó.
+Mật khẩu dài từ 8 đến 72 byte: 72 là giới hạn của chính bcrypt, và mật khẩu dài hơn bị từ chối kèm lý do đó. Nó hoạt động như vậy cả qua OPC UA (xem [Máy chủ OPC UA](/vi/edge/opc-ua-server/#ai-được-đăng-nhập)); ở các bản phát hành trước, một mật khẩu trên 64 byte có thể đăng nhập ở đây mà không đăng nhập được ở đó.
 
 ```sh
 # List
