@@ -70,13 +70,13 @@ Før én eneste verdi går noe sted:
 - Forutsetningen evalueres mot anlegget slik det er nå.
 - Hvert datauttrykk evalueres. Ett som feiler, avviser oppskriften; et mål sendes aldri uten verdien det skulle ha.
 - Ingenting annet i denne prosessen kan skrive til en av entitetene (nedenfor).
-- **Hvert mål legges fram for skriveportens egne kontroller**, de samme som skrivingen vil møte: skriving på, taggen skrivbar, verdien innenfor taggens område, entiteten aktivert og fornøyd med verdien (steget, alternativene, en sløyfe i manuell for utgangen), enheten tilkoblet. `Services.Check`, som for en tag er `runtime.Manager.CheckWrite`. Ingenting skrives eller revideres.
+- **Hvert mål legges fram for Safe writes sine egne kontroller**, de samme som skrivingen vil møte: skriving på, taggen skrivbar, verdien innenfor taggens område, enheten aktivert og fornøyd med verdien (steget, valgene, en sløyfe i manuell for utgangen), enheten tilkoblet. `Services.Check`, som for en tag er `runtime.Manager.CheckWrite`. Ingenting skrives eller revideres.
 
 **Hvis noe som helst feiler, avvises hele oppskriften og ingenting skrives.** Ikke de ti første målene og så et avslag. Ingenting. Og du får alle årsakene, ikke bare den første: en operatør som får vite om ett problem, retter det og får så vite om det neste, og en oppskrift med førti mål bør rettes i ett grep. Hvert mål sier hva det var: `would_write`, `refused` med portens egne ord, eller `not_sent`.
 
 ### 2. Skrevet i rekkefølge, én kall-id, aldri rullet tilbake
 
-Så går målene ut i rekkefølge, hvert gjennom `Services.Call` og dermed gjennom `runtime.Manager.Write`, den ene skriveporten. Det finnes ingen bakdør. Hver skriving bærer anvendelsens **kall-id**, så hele anvendelsen er `GET /api/writes?call=<id>`, i revisjonssporet, ved siden av alle andre skrivinger anlegget noen gang har tatt imot.
+Så går målene ut i rekkefølge, hvert gjennom `Services.Call` og dermed gjennom `runtime.Manager.Write`, altså gjennom Safe writes. Det finnes ingen sidedør. Hver skriving bærer anvendelsens **call id**, så hele anvendelsen er `GET /api/writes?call=<id>`, i revisjonssporet, ved siden av hver annen skriving anlegget noen gang har tatt.
 
 En kontroll kan bestå og skrivingen likevel feile et øyeblikk senere. En PLS svarer på en skriving med et unntak. Noen sparker ut en kabel. Noen avarmerer en tag mellom kontrollen og skrivingen. **Det første målet som ikke går gjennom, stopper anvendelsen.** De etter det sendes ikke, og står som `skipped`.
 
@@ -168,7 +168,7 @@ En regel eller et skript bruker én med et `apply_recipe`-trinn (se [Automasjone
 
 Den brukes som regelen, `automation:<id>`, eller skriptet, `script:<id>`, med kjøringens kilde på hver skriving, og anvendelsens overordnede er kjøringen. Trinnet feiler med mindre hvert mål ble skrevet; en ubekreftet verdi får det ikke til å feile, og sporet sier `NOT confirmed by read-back`. Et skripts prøvekjøring kontrollerer også oppskriften.
 
-Over MCP viser `list_recipes` hver oppskrift med målene og parameterne, `validate_recipe` spør om en ville blitt brukt akkurat nå, og `apply_recipe` bruker den, med en **påkrevd** begrunnelse. En agents skrivinger bærer kilden `mcp`, så porten gjelder for hver av dem, og med skriving slått av (`HOTLOOP_ALLOW_WRITES`) avvises `apply_recipe` før noe er kontrollert. Se [Agenttilgang](/nb/iot/mcp/#oppskrifter).
+Over MCP viser `list_recipes` hver oppskrift med målene og parameterne, `validate_recipe` spør om en ville blitt brukt akkurat nå, og `apply_recipe` bruker den, med en **påkrevd** begrunnelse. En agents skrivinger bærer kilden `mcp`, så porten gjelder for hver av dem, og med skriving slått av (`HOTLOOP_ALLOW_WRITES`) avvises `apply_recipe` før noe er kontrollert. Se [Agenttilgang](/nb/iot/mcp/#recipes).
 
 ## Entiteten
 
@@ -192,7 +192,7 @@ Oppskrifter, hver versjon og hver anvendelse er med i sikkerhetskopier, og komme
 
 ## API-et
 
-[HTTP-API-et](/nb/iot/api/#oppskrifter) har hver rute. Kort fortalt:
+[HTTP-API-et](/nb/iot/api/#recipes) har hver rute. Kort fortalt:
 
 | <span class="sr-only">Detaljer</span> | <span class="sr-only">Detaljer</span> |
 |---|---|

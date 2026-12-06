@@ -5,7 +5,7 @@ description: "Viết một chu trình một lần, đặt tên và chạy từ q
 
 Script là một chuỗi các bước có tên. Chu trình CIP. Việc xả sạch dây chuyền. Việc chuyển sang sản phẩm B. Nhà máy nào cũng có một số quy trình mà lần nào cũng chạy y hệt nhau, và ngày có người chép một quy trình vào tự động hóa thứ tư rồi chỉ sửa một bước ở ba trong số đó là ngày bạn gặp rắc rối. Vì vậy bạn viết nó một lần, đặt tên, và mọi thứ cần đến nó đều gọi nó bằng tên đó: vận hành viên từ màn hình Scripts, một quy tắc có bước `call_script`, một tác nhân dùng `run_script`, bất cứ thứ gì qua `POST /api/services/script/turn_on`.
 
-Script nói ngôn ngữ tự động hóa, chạy trên cùng bộ chạy chuỗi bước với các hành động của quy tắc, và mọi lệnh ghi của nó đều đi qua một cổng kiểm soát ghi duy nhất. Không có cửa hậu. Nó chưa từng có.
+Một thủ tục nói ngôn ngữ tự động hóa, chạy trên cùng bộ chạy chuỗi với hành động của một quy tắc, và mọi lần ghi nó thực hiện đều đi qua Safe writes. Không có cửa hông. Nó chưa bao giờ có.
 
 ## Một script trông thế nào
 
@@ -66,7 +66,7 @@ Lần chạy ghi lại ai đã yêu cầu (`actor`), bằng cách nào (`source`
 
 `POST /api/scripts/{id}/run?dry_run=true`, **Kiểm tra trước** trong ngăn chạy, hoặc `run_script` với `dryRun`. Các trường được kiểm tra theo cùng cách, sau đó mọi bước được đi qua đối chiếu với nhà máy đúng như hiện tại:
 
-- mọi `write_tag` và `call_service` được đưa qua chính các bước kiểm tra của cổng kiểm soát ghi (`CheckWrite`, `Services.Check`), cùng đoạn mã mà lệnh ghi thật chạy, nên một lần chạy thử không thể nói đồng ý với điều mà lệnh ghi thật sẽ từ chối vì một lý do mà lần chạy thử chưa kiểm tra. Không có gì được ghi, không có gì được kiểm toán;
+- mỗi `write_tag` và `call_service` đều được đưa qua các kiểm tra riêng của Safe writes (`CheckWrite`, `Services.Check`), cùng đoạn mã mà lần ghi thật chạy, nên một lần chạy thử không thể nói đồng ý với điều mà lần ghi thật sẽ từ chối vì một lý do chạy thử chưa kiểm tra. Không ghi gì, không kiểm toán gì;
 - một `condition` được đánh giá ngay bây giờ, và một điều kiện sai kết thúc lượt đi qua ở đúng chỗ nó sẽ kết thúc lần chạy;
 - một `set_variable` được gán, nên các bước sau nó thấy đúng những gì chúng sẽ thấy;
 - một `call_script` đi qua script mà nó gọi, các bước của script đó được đánh số bên dưới lệnh gọi (`3.1`, `3.2`);
@@ -126,7 +126,7 @@ Chế độ chạy được giữ theo từng tiến trình. Hai tiến trình c
 
 ## API
 
-Mọi tuyến, quyền của nó và các câu trả lời của nó nằm trong [API HTTP](/vi/iot/api/#script).
+Mọi tuyến, quyền của nó và các câu trả lời của nó nằm trong [API HTTP](/vi/iot/api/#scripts).
 
 | Quyền | người xem | vận hành viên | quản trị viên |
 |---|---|---|---|

@@ -55,13 +55,21 @@ Một người dùng có thể được cấp danh sách `permissions` tường 
 
 Chuỗi quyền có dạng `resource.action`, như `tags.write`, `alarms.ack`, hoặc ký tự đại diện cho tài nguyên, `tags.*`, hoặc ký tự đại diện toàn cục `*`.
 
+## Mức bảo mật
+
+Vai trò cho biết một người được làm gì trong HotLoop. **Mức bảo mật** cho biết người đó được thực hiện những lần ghi thiết bị nào, giống như Ignition. Mức được đặt tên bằng một đường dẫn, `Authenticated/Roles/Maintenance`, và một người giữ một danh sách các mức bên cạnh vai trò: trong **Cài đặt, Người dùng** (Sửa, Mức bảo mật), hoặc `securityLevels` trên `POST /api/users` và `PUT /api/users/{username}`. Một `PUT` bỏ trường này sẽ giữ nguyên các mức của người đó; một danh sách rỗng sẽ gỡ chúng.
+
+Một tag có thể yêu cầu các mức (`writeLevels` trên tag). Máy chủ từ chối một lần ghi vào nó, dù từ màn hình, client hay token nào, khi người đó không giữ mức nào trong số đó: `403`, nói rõ cần mức nào. Một mức đang giữ đáp ứng một mức yêu cầu khi nó chính là mức đó hoặc nằm dưới nó trên đường dẫn, nên người giữ `Authenticated/Roles/Engineer` đáp ứng phép kiểm tra `Authenticated/Roles`. Một tài khoản có quyền `*` (vai trò quản trị) đáp ứng mọi mức, nên không quản trị viên nào mất gì. Một kỹ thuật viên Bảo trì nhận đúng các lần ghi Bảo trì.
+
+Một tag được lưu mà không có `writeLevels` giữ nguyên những mức nó có; một danh sách rỗng xóa chúng. Việc nhập Perspective đặt chúng từ các điều kiện bảo vệ mà màn hình cũ có ([Perspective import](/vi/iot/perspective-import/#mức-bảo-mật)). Các mức nằm trong phản hồi đăng nhập và `GET /api/auth/session`, nên một màn hình có thể hiện hoặc ẩn một điều khiển; máy chủ mới là bên từ chối.
+
 ## Bảng kiosk: mã PIN hoặc thẻ, và tự đăng xuất khi nhàn rỗi
 
-Trên máy tính của chính bạn, bạn đã đăng nhập sẵn: bạn nhập mật khẩu một lần, và một lần ghi đi thẳng qua cổng ghi và được ghi tên bạn, như trước nay. Điều đó không thay đổi. Một bảng treo trên tường không phải máy tính của ai. Nếu nó đăng nhập là `panel-3`, nhật ký kiểm toán sẽ ghi "panel-3 đã mở van", và đó không phải là nhật ký kiểm toán. Vì vậy bảng cho một người đăng nhập bằng mã PIN hoặc thẻ, mọi lần ghi là của người đó, và bảng tự đăng xuất họ khi không ai chạm vào.
+Trên máy tính của chính bạn, bạn đã đăng nhập: bạn gõ mật khẩu một lần, và một lần ghi đi thẳng qua Safe writes và ghi tên bạn, như vẫn luôn vậy. Điều đó không đổi. Một bảng điều khiển trên tường không phải máy của ai. Nếu nó đăng nhập là `panel-3`, dấu vết kiểm toán sẽ nói "panel-3 đã mở van", và đó không phải dấu vết kiểm toán. Vì vậy bảng điều khiển đăng nhập một người bằng mã PIN hoặc thẻ, mọi lần ghi là của người đó, và bảng đăng xuất họ khi không ai chạm vào.
 
 ### Người vận hành thấy gì
 
-Một bảng là một màn hình vật lý: HotLoop được mở tại `/?screen=<name>` (xem [HotLoop Glass](/vi/iot/dashboards/#vai-trò-và-màn-hình)). Khi chưa ai đăng nhập, bảng chỉ hiện một ô, "PIN hoặc thẻ", và không có gì của nhà máy. Nhập PIN rồi nhấn Enter, hoặc quét thẻ. Bảng mở màn hình Glass của nó, kèm người đang đăng nhập và nút **Đăng xuất** ở góc, vì phần đầu trang thường nói điều đó không có trên bảng. Khi nhấn một nút ghi, bảng hỏi xác nhận và lý do như mọi nơi khác, và lần ghi được ghi nhận cho người đó.
+Một bảng là một màn hình vật lý: HotLoop được mở tại `/?screen=<name>` (xem [HotLoop Glass](/vi/iot/dashboards/#roles-and-screens)). Khi chưa ai đăng nhập, bảng chỉ hiện một ô, "PIN hoặc thẻ", và không có gì của nhà máy. Nhập PIN rồi nhấn Enter, hoặc quét thẻ. Bảng mở màn hình Glass của nó, kèm người đang đăng nhập và nút **Đăng xuất** ở góc, vì phần đầu trang thường nói điều đó không có trên bảng. Khi nhấn một nút ghi, bảng hỏi xác nhận và lý do như mọi nơi khác, và lần ghi được ghi nhận cho người đó.
 
 Sau thời hạn nhàn rỗi mà không ai chạm vào màn hình, bảng đăng xuất người đó và quay lại ô nhập PIN. Máy chủ cũng thực thi điều này chứ không chỉ trang: một phiên kiosk đã nhàn rỗi chừng đó thời gian sẽ bị xóa, và một lần ghi gửi kèm cookie của nó sau đó bị từ chối với `401`, nên đóng trang, hoặc một trang bị treo, không để ai đó vẫn đăng nhập. Nếu bảng phải dùng mật khẩu, "Dùng mật khẩu" bên dưới ô là cách đăng nhập thông thường, với 12 giờ thông thường và không có giới hạn nhàn rỗi, vì đó là đăng nhập riêng của người đó.
 
@@ -113,7 +121,7 @@ Một mật khẩu hoặc PIN sai được tính cho **tài khoản** bị thử
 
 Chỉ admin. Trong giao diện là **Cài đặt, Người dùng**: mọi tài khoản cùng vai trò, đang bật hay không, và lần đăng nhập gần nhất, với Thêm người dùng, Sửa (vai trò, và tắt tài khoản), Mật khẩu mới và Xóa. Không có gì được vẽ ra cho người không có `users.manage`, hoặc khi xác thực đang tắt. Một tài khoản có quyền được liệt kê từng cái hiện là `custom` kèm số lượng, và Sửa giữ danh sách trừ khi bạn chọn một vai trò, vai trò đó sẽ thay thế danh sách. Cũng những việc ấy qua REST API:
 
-Mật khẩu dài từ 8 đến 72 byte: 72 là giới hạn của chính bcrypt, và mật khẩu dài hơn bị từ chối kèm lý do đó. Nó hoạt động như vậy cả qua OPC UA (xem [Máy chủ OPC UA](/vi/edge/opc-ua-server/#ai-được-đăng-nhập)); ở các bản phát hành trước, một mật khẩu trên 64 byte có thể đăng nhập ở đây mà không đăng nhập được ở đó.
+Mật khẩu dài từ 8 đến 72 byte: 72 là giới hạn của chính bcrypt, và mật khẩu dài hơn bị từ chối kèm lý do đó. Nó hoạt động như vậy cả qua OPC UA (xem [Máy chủ OPC UA](/vi/edge/opc-ua-server/#who-may-log-in)); ở các bản phát hành trước, một mật khẩu trên 64 byte có thể đăng nhập ở đây mà không đăng nhập được ở đó.
 
 ```sh
 # List
@@ -219,7 +227,7 @@ Trước 4.15.1, bất kỳ người dùng nào đã đăng nhập đều đọc
 
 ## Nhật ký kiểm toán ghi lại những gì
 
-Mọi lần ghi đã đi qua `write_audit` với một cột `actor`, xem cổng ghi trong README chính. Cột đó giờ lấy từ phiên, không phải từ một header, và tại một bảng kiosk thì phiên là người đã đăng nhập bằng PIN hoặc thẻ:
+Mọi lần ghi vốn đã đi qua `write_audit` với cột `actor`, xem Safe writes trong README chính. Cột đó giờ lấy từ phiên, không phải từ header, và trên bảng điều khiển kiosk, phiên là người đã đăng nhập bằng mã PIN hoặc thẻ của họ:
 
 ```
 > write_tag tag=press-01/Zone1_Temp value=99 reason="testing"
@@ -251,4 +259,3 @@ Nó tắt trừ khi có cấu hình khóa công khai, và khi đó mọi thứ k
 Một khẳng định hợp lệ làm gì: người đó có một người dùng ở đây lần đầu bảng điều khiển bảo lãnh cho họ (được đặt tên theo địa chỉ của họ, không có mật khẩu, nên không có gì để đoán mò), vai trò của người dùng theo đúng những gì bảng điều khiển gửi trong mỗi yêu cầu, và nhật ký kiểm toán ghi tên họ. Một khẳng định không hợp lệ làm gì: 401, và nó không được lặng lẽ gạt sang một cookie phiên tình cờ đang có. Bị từ chối là: chữ ký sai, bất kỳ thuật toán nào ngoài ES256, token hết hạn hoặc chưa có hiệu lực, token sống lâu hơn mười phút, nhà phát hành sai, đối tượng của ứng dụng hay khách hàng khác, một claim khách hàng không khớp với đối tượng, một vai trò không phải của chúng tôi, và một tên không có địa chỉ.
 
 Một admin cục bộ giữ tiếng nói cuối cùng với người mà bảng điều khiển đã cho vào: vô hiệu hóa người dùng thì họ không vào được, và cấp cho họ danh sách quyền tường minh thì họ giữ danh sách đó. Việc ghi vẫn cần các công tắc ghi riêng của pod; một khẳng định không bao giờ mở rộng chúng. Đăng xuất khỏi một phiên mà bảng điều khiển tạo ra không kết thúc nó: quyền truy cập kết thúc ở yêu cầu kế tiếp mà bảng điều khiển ngừng ký.
-

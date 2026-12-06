@@ -11,14 +11,14 @@ HotLoop са осем продукта за производствения це�
 
 | Продукт | Линия на версиите | Документация | Инсталиране | Бележки към версиите | Пътна карта |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/bg/iot/overview/">Документация</a> | <a href="/bg/iot/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-core">Бележки</a> | <a href="/bg/roadmap/">Пътна карта</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/bg/edge/overview/">Документация</a> | <a href="/bg/edge/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-core">Бележки</a> | <a href="/bg/roadmap/">Пътна карта</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/bg/gateway/overview/">Документация</a> | <a href="/bg/gateway/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-core">Бележки</a> | <a href="/bg/roadmap/">Пътна карта</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/bg/edge-relay/overview/">Документация</a> | <a href="/bg/edge-relay/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-core">Бележки</a> | <a href="/bg/roadmap/">Пътна карта</a> |
-| **HotLoop Flow** | Flow | <a href="/bg/flow/overview/">Документация</a> | <a href="/bg/flow/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-flow">Бележки</a> | <a href="/bg/flow/roadmap/">Пътна карта</a> |
-| **HotLoop Cascade** | Cascade | <a href="/bg/cascade/overview/">Документация</a> | <a href="/bg/cascade/running/">Инсталиране</a> | <a href="/bg/releases/#hotloop-cascade">Бележки</a> | <a href="/bg/cascade/roadmap/">Пътна карта</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/bg/codesys/overview/">Документация</a> | <a href="/bg/codesys/install/">Инсталиране</a> | <a href="/bg/releases/codesys-0-3-10/">Бележки</a> | <a href="/bg/codesys/roadmap/">Пътна карта</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/bg/transmitter/overview/">Документация</a> | <a href="/bg/transmitter/install/">Инсталиране</a> | <a href="/bg/releases/transmitter-1-3-0/">Бележки</a> | <a href="/bg/transmitter/roadmap/">Пътна карта</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Документация</a> | <a href="/iot/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Документация</a> | <a href="/edge/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Документация</a> | <a href="/gateway/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
+| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">Документация</a> | <a href="/edge-relay/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
+| **HotLoop Flow** | Flow | <a href="/flow/overview/">Документация</a> | <a href="/flow/install/">Инсталиране</a> | <a href="/releases/#hotloop-flow">Бележки</a> | <a href="/flow/roadmap/">Пътна карта</a> |
+| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Документация</a> | <a href="/cascade/running/">Инсталиране</a> | <a href="/releases/#hotloop-cascade">Бележки</a> | <a href="/cascade/roadmap/">Пътна карта</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Документация</a> | <a href="/codesys/install/">Инсталиране</a> | <a href="/releases/codesys-0-3-10/">Бележки</a> | <a href="/codesys/roadmap/">Пътна карта</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Документация</a> | <a href="/transmitter/install/">Инсталиране</a> | <a href="/releases/transmitter-1-3-0/">Бележки</a> | <a href="/transmitter/roadmap/">Пътна карта</a> |
 
 Следващата таблица сравнява четирите продукта на core.
 
@@ -97,7 +97,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Нужен е Podman 5.0 или по-нов. Raspberry Pi OS Bookworm идва с 4.3, който изобщо няма Quadlet, така че Pi иска Raspberry Pi OS Trixie или по-нов. Приложението следва `:stable` и автоматичното обновяване на Podman го мести, а базата данни е закована: [README-то на Quadlet](/bg/install/auto-update/) обяснява как и защо. Както и да е инсталирано, сложете базата данни на USB SSD, а не на SD картата. Историята пише през целия ден, всеки ден, и SD картите умират точно от това.
 
-## Преминаване на обект към по-голям продукт
+## Преминаване към по-голям продукт без нова инсталация
 
 От IoT към Edge и към Gateway се запазват всяко устройство, таг, обект, автоматизация, аларма, потребител и час история. Всеки продукт изпълнява всяка миграция, така че базата данни има една и съща форма и в трите, а по-големият продукт стартира с празни допълнителни функции.
 

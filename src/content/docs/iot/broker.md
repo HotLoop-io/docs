@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 HotLoop can run its own MQTT broker in-process, since 4.11.0, so a small, single-box HotLoop install has nothing extra to
-deploy. On by default (`HOTLOOP_BROKER_ENABLED`), in the binary and in the Helm chart. It listens on :1883; if that port is taken by another broker on the box, the embedded broker idles and says so in the log, and HotLoop starts (set `HOTLOOP_BROKER_LISTEN_ADDR` to a free address, or turn it off). A port you chose that cannot be bound is still an error: a deployment that already
+deploy. On by default (`HOTLOOP_BROKER_ENABLED`), in the binary and in the Helm chart. It listens on :1883 (in the Helm charts the Service always publishes 1883 and, with TLS on, 8883 as `broker.service.port` and `broker.tls.service.port`, pointing at the container's named ports, so a pod on the node's network that has to listen elsewhere with `broker.port` because the node already runs a broker on 1883 is still reached at `<release>-broker:1883`); if that port is taken by another broker on the box, the embedded broker idles and says so in the log, and HotLoop starts (set `HOTLOOP_BROKER_LISTEN_ADDR` to a free address, or turn it off). A port you chose that cannot be bound is still an error: a deployment that already
 runs Mosquitto or EMQX has nothing to point this at, and starting a second
 broker beside one that already exists is not a safe default to guess into
 existence.
@@ -147,11 +147,15 @@ otherwise, nothing downstream would end up trusting one it invented, so a
 real certificate (from an internal CA, `cert-manager`, or any other source)
 is always the operator's to provide.
 
+## Switching it off and on
+
+An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.brokerEnabled`, true or false). Off closes the MQTT port and disconnects every client, and the devices that came through the broker read bad saying their broker is not running here; on opens it again with a new internal login, discovery listens to it again and those devices reconnect, with no restart. The logins made in HotLoop are kept. The choice is kept in the database, wins over `HOTLOOP_BROKER_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (its port is taken by another broker on the box). Every change is on the record in the system log with who made it.
+
 ## Configuration
 
 | Variable | Default | <span class="sr-only">Details</span> |
 |---|---|---|
-| `HOTLOOP_BROKER_ENABLED` | `false` | The feature is off until this is set |
+| `HOTLOOP_BROKER_ENABLED` | `true` | On in the binary and the chart; `false` turns the broker off. A choice made in Settings wins |
 | `HOTLOOP_BROKER_LISTEN_ADDR` | `:1883` | The plaintext TCP listener |
 | `HOTLOOP_BROKER_TLS_ENABLED` | `false` | Adds a second, independent TLS listener |
 | `HOTLOOP_BROKER_TLS_LISTEN_ADDR` | `:8883` | Only used when TLS is enabled |

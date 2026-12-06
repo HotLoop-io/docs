@@ -146,7 +146,7 @@ pinned: [the Quadlet README](/install/auto-update/) has how and why.
 Whichever way it's installed, put the database on a USB SSD and not the SD
 card. History writes all day, every day, and SD cards die of exactly that.
 
-## Moving a site up a product
+## Move up in place
 
 IoT to Edge to the Gateway keeps every device, tag, entity, automation, alarm,
 user and hour of history. Every product runs every migration, so the database

@@ -1,12 +1,12 @@
 ---
-reviewed: hotloop=4.24.4
+reviewed: hotloop=4.25.7
 title: "Upgrading HotLoop Gateway to {{hotloop}}"
-description: "Upgrade HotLoop Gateway from any release. Six paths cover a plain helm upgrade, three added migrations, and the move to PostgreSQL 17."
+description: "Upgrade HotLoop Gateway from any release. Seven paths cover a plain helm upgrade, five added migrations, and the move to PostgreSQL 17."
 sidebar:
   label: "Upgrading"
 ---
 
-Six ways onto {{hotloop}}, and they are nothing alike. From 4.22.1 it is a plain `helm upgrade` that adds three tables and columns and mounts the host read-only for box health, so check your Pod Security profile. From 4.18.11 it is a plain `helm upgrade`, but two things change what a running plant does, so read them first. From 4.18.10 the database engine changes under you, and you want to know that before it happens. From 4.17.0 it's a plain `helm upgrade`, with a couple of defaults that moved. From 4.16.0 you go through 4.17.0 first, and afterwards a new Secret is as much a part of your plant's data as the database is. From 4.3.1 it's a renamed chart that a plain `helm upgrade` can't touch, and you go through 4.16.0 and 4.17.0 on the way. The release notes cover one hop at a time, and none of them covers jumping over a release, so this page doesn't promise that one works. Find the one that's yours and read all of it before you touch a running plant.
+Seven ways onto {{hotloop}}, and they are nothing alike. From 4.24.7 it is a plain `helm upgrade` that adds two migrations and turns on X.509 sign-in for the OPC UA server. From 4.22.1 it is a plain `helm upgrade` that adds five tables and columns and mounts the host read-only for box health, so check your Pod Security profile. From 4.18.11 it is a plain `helm upgrade`, but two things change what a running plant does, so read them first. From 4.18.10 the database engine changes under you, and you want to know that before it happens. From 4.17.0 it's a plain `helm upgrade`, with a couple of defaults that moved. From 4.16.0 you go through 4.17.0 first, and afterwards a new Secret is as much a part of your plant's data as the database is. From 4.3.1 it's a renamed chart that a plain `helm upgrade` can't touch, and you go through 4.16.0 and 4.17.0 on the way. The release notes cover one hop at a time, and none of them covers jumping over a release, so this page doesn't promise that one works. Find the one that's yours and read all of it before you touch a running plant.
 
 :::caution[Coming from 4.20.2 or earlier: an OPC UA client on Basic256 stops connecting]
 4.21.0 turned `Basic128Rsa15` and `Basic256` off by default, on upgrades as well as new installs. The server no longer lists them and refuses a client that asks for one by name. Check whether any OPC UA client of yours (Ignition's connection shows it) speaks nothing newer than `Basic256`, and move it to `Basic256Sha256`. If it can't move, `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES=true` (chart `opcuaServer.allowDeprecatedPolicies: true`) brings the two back, and the server says so at start. 4.21.0 also adds migration 0027, a new table, so the upgrade is otherwise a plain `helm upgrade`. The release check started 4.20.2 on the migrated schema and it ran, so the table is not a reason a rollback is unsafe.
@@ -16,9 +16,16 @@ Six ways onto {{hotloop}}, and they are nothing alike. From 4.22.1 it is a plain
 The chart repository's index keeps the Gateway's charts back to 4.16.0, so `hotloop/hotloop --version 4.17.0` resolves, and the tarballs are served by URL too. The commands below for 4.16.0 and 4.17.0 name the chart by its URL, like `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`, and that works either way. IoT and Edge start at 4.18.10.
 :::
 
+## Upgrading from 4.24.7
+
+A plain `helm upgrade`, and nothing already on the box changes. Two migrations run at the first start and each only adds: `0031_unifi_known_home` and `0032_security_levels`. A rollback to 4.24.7 runs on the new schema, and it was tested that way.
+
+- **X.509 sign-in on the OPC UA server is on.** `opcuaServer.allowX509` is `true` in the charts, and a certificate only signs in as the user an admin attached it to.
+- **The broker Service publishes 1883 and 8883 by name.** Whatever port the pod listens on, every in-cluster client keeps dialing `<release>-broker:1883`, so a pod on the node's network beside a node's own broker works without a change on your side.
+
 ## Upgrading from 4.22.1
 
-A plain `helm upgrade`, and nothing already on the box changes. Three migrations run at the first start and each only adds: `0028_unifi_port_cycles`, `0029_energy` and `0030_energy_demand`. A backup taken on 4.22.1 restores here, and one taken here does not restore onto an older release, so take a backup first if you may go back.
+A plain `helm upgrade`, and nothing already on the box changes. Five migrations run at the first start and each only adds: `0028_unifi_port_cycles`, `0029_energy`, `0030_energy_demand`, `0031_unifi_known_home` and `0032_security_levels`. The two defaults in [Upgrading from 4.24.7](#upgrading-from-4247) apply here too. A backup taken on 4.22.1 restores here, and one taken here does not restore onto an older release, so take a backup first if you may go back.
 
 - **The chart now mounts the host read-only for box health.** The Gateway and Edge charts mount the host's root and `/proc` so the EmberNet dashboard can read the box's disk, CPU and memory. No privilege is added. A cluster on the restricted Pod Security profile refuses a hostPath, so set `opcuaServer.dashboard.boxHealth.enabled: false` there before you upgrade. [Install the Gateway](/gateway/install/#box-health-and-the-host-mount) has the values.
 - **Finished features now ship on.** Wherever a chart has the feature, `broker.enabled`, `opcuaServer.enabled`, `reports.enabled`, `backup.enabled` (daily, `backup.interval: 24h`), `notify.enabled` with every alarm channel, `edgePublish.enabled`, `monitoring.serviceMonitor.enabled` (rendered only where the Prometheus operator's CRDs are installed) and `ingress.enabled` are true. The Ingress has no hostname, so it answers any host your ingress class serves: set `ingress.hosts[0].host` to pin it to one name. An alarm channel or the edge publisher with nowhere to send waits and says so, and an admin gives it a destination under Settings, "Where alarms and readings go". A value your own file sets still wins, and each one set to `false` renders no listener, Service, volume or Ingress.

@@ -9,7 +9,7 @@ Es ist eine einzige statische Go-Binärdatei. SQLite auf einem Raspberry Pi oder
 
 ## Was es nicht tut
 
-**Es schreibt nicht auf Ihre Anlagen.** Cascade liest und abonniert. Alles, was ein Ventil bewegt oder einen Sollwert ändert, läuft durch das Write Gate von HotLoop, sodass das Audit des Gates jeden Schreibvorgang sieht, egal welcher Workflow ihn gestartet hat. Eine Workflow-Engine mit einer Hintertür zur SPS ist der Weg, auf dem ein Audit-Trail unehrlich wird.
+**Es schreibt nicht auf Ihre Anlagen.** Cascade liest und abonniert. Alles, was ein Ventil bewegt oder einen Sollwert ändert, läuft über Safe writes von HotLoop, sodass dessen Audit jeden Schreibvorgang sieht, egal welcher Workflow ihn gestartet hat. Eine Workflow-Engine mit einer Hintertür zur SPS ist der Weg, auf dem ein Audit-Trail aufhört, ehrlich zu sein.
 
 **Es führt kein JavaScript in Ihren Feldern aus.** Feldausdrücke nutzen expr, dieselbe kleine Sprache wie die Automatisierungen von HotLoop. Sie können weder das Betriebssystem noch das Netzwerk noch das Dateisystem berühren und enden immer. JavaScript lebt an genau einer Stelle, dem Code-Schritt, und der läuft in einem eigenen, abgeschotteten Prozess ohne Geheimnisse, ohne Netzwerk und ohne Dateisystem. Es aus allen anderen Feldern herauszuhalten, hält dort auch die Remotecodeausführung heraus.
 

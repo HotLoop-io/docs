@@ -3,7 +3,7 @@ title: "内置 MQTT broker"
 description: "与主程序在同一进程中的 broker，一台小设备就能是完整安装，包括监听器、账户和启用它的设置。"
 ---
 
-HotLoop 自 4.11.0 起可以在进程内运行自己的 MQTT broker，所以单机的小型 HotLoop 安装无需再部署任何额外的东西。默认开启（`HOTLOOP_BROKER_ENABLED`），二进制和 Helm chart 都是如此。它监听 :1883；如果该端口被机器上的另一个 broker 占用，内嵌 broker 会保持空闲并在日志中说明，HotLoop 照常启动（把 `HOTLOOP_BROKER_LISTEN_ADDR` 设为空闲地址，或将其关闭）。您自己选择的端口如果无法绑定，仍然是错误：已经运行 Mosquitto 或 EMQX 的部署没有可以把它指向的地方，而在已有 broker 旁再启动第二个 broker 并不是可以靠猜来定的安全默认值。
+自 4.11.0 起，HotLoop 可以在同一进程里运行自己的 MQTT 代理，所以单机的小型 HotLoop 安装没有任何额外的东西要部署。它在二进制和 Helm 图表中默认开启（`HOTLOOP_BROKER_ENABLED`）。它监听 :1883（在 Helm 图表中，Service 始终发布 1883，开启 TLS 时还发布 8883，分别为 `broker.service.port` 和 `broker.tls.service.port`，指向容器的命名端口，因此使用节点网络、因节点已在 1883 上运行代理而必须用 `broker.port` 监听别处的 Pod，仍可通过 `<release>-broker:1883` 访问）；如果机器上的另一个代理占用了该端口，内置代理会闲置并在日志里说明，HotLoop 照常启动（把 `HOTLOOP_BROKER_LISTEN_ADDR` 设为空闲地址，或将其关闭）。您自己选的端口无法绑定时仍是错误：已在运行 Mosquitto 或 EMQX 的部署没有地方可以指向它，在已有代理旁边再启动一个，也不是可以靠猜来定的默认值。
 
 ## 为什么有它
 
@@ -60,11 +60,15 @@ broker 启用后，明文 TCP 监听器（`HOTLOOP_BROKER_LISTEN_ADDR`，默认 
 
 这个软件包不会生成自己的证书，无论是自签名的还是其他，因为下游没有哪个组件会信任它自己编造的证书，所以真实的证书（来自内部 CA、`cert-manager` 或其他来源）始终由运维人员提供。
 
+## 关闭与开启
+
+管理员可在设置的“内置服务”中，或用 MCP 的 `save_settings`（`ui.brokerEnabled`，true 或 false）关闭或重新开启它。关闭会关掉 MQTT 端口并断开所有客户端，经由该代理接入的设备会读成坏值，并提示它们的代理没有在这里运行；开启则用新的内部登录重新打开，发现功能再次监听它，这些设备无需重启就会重新连接。在 HotLoop 里创建的登录会保留。该选择保存在数据库中，优先于 `HOTLOOP_BROKER_ENABLED`，重启和升级后仍然有效；该变量只是从未做过选择的安装的默认值。条目会显示它是否在运行，开启却没有运行时还会显示原因（它的端口被机器上的另一个代理占用）。每次更改都连同操作者记录在系统日志中。
+
 ## 配置
 
 | 变量 | 默认值 | <span class="sr-only">详情</span> |
 |---|---|---|
-| `HOTLOOP_BROKER_ENABLED` | `false` | 在设置它之前，该功能处于关闭状态 |
+| `HOTLOOP_BROKER_ENABLED` | `true` | 在二进制和图表中开启；`false` 关闭代理。在设置中做出的选择优先 |
 | `HOTLOOP_BROKER_LISTEN_ADDR` | `:1883` | 明文 TCP 监听器 |
 | `HOTLOOP_BROKER_TLS_ENABLED` | `false` | 增加第二个独立的 TLS 监听器 |
 | `HOTLOOP_BROKER_TLS_LISTEN_ADDR` | `:8883` | 仅在启用 TLS 时使用 |

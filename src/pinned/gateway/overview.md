@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.24.4
+reviewed: hotloop=4.25.7
 title: "PLC Gateway, PLC Historian and MQTT Historian"
 description: "PLC historian and MQTT historian in one box, with ISA-18.2 alarm management and a PLC gateway. Eighteen native drivers. Free to use."
 sidebar:
@@ -79,6 +79,8 @@ Running it at a plant? [Using HotLoop in a business](/business/) covers licensin
 
 Each release has its own notes, and the notes are where the detail lives, so it is in one place and not two.
 
+- [4.25.0](/releases/hotloop-4-25-0/): an Ignition Perspective project comes across as Glass that runs the line, security levels decide who may make which equipment write, the OPC UA server takes writes through Safe writes, a backup restores on a running Gateway, and OPC UA PubSub keys rotate on their own. This build is amd64 only, and 4.25.1 is the one small bump that builds the arm images.
+- [4.24.6](/releases/hotloop-4-24-6/): every feature has one name in the menu, the screens and the help text, in all fourteen languages. This build is amd64 only, and 4.24.7 is the one small bump that builds the arm images.
 - [4.24.0](/releases/hotloop-4-24-0/): screens are P&IDs, with tanks, pumps and valves joined by pipes that route themselves in right angles, carry a medium and re-route when a symbol moves, a CODESYS PLC's own alarms show in the alarm list and an acknowledge goes back to the PLC, a script run always ends, and a box's data volume always reads. This build is amd64 only, and the next version is the one small bump that builds the arm images.
 - [4.23.6](/releases/hotloop-4-23-6/): UniFi Protect, Access and PDU outlets, a Shelly device, OPC UA PubSub security and metadata, a silent Modbus device that reads bad on every point, and the finished features on from the first start, with the alarm channels and the edge publisher waiting for a destination under Settings. It carries 4.23.4's and 4.23.5's changes too, because neither was published. This build is amd64 only, and the next version is the one small bump that builds the arm images.
 - [4.23.3](/releases/hotloop-4-23-3/): any symbol on any screen can be shown and painted by a rule on a tag, and a WebVisu screen keeps its hiding and its alarm colors when it comes over. This build is amd64 only.

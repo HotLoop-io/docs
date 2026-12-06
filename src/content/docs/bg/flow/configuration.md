@@ -3,6 +3,10 @@ title: "Конфигурация"
 description: "Всяка настройка, която Flow чете, стойността ѝ по подразбиране, променливата на средата и какво прави грешна стойност при стартиране."
 ---
 
+:::note[Обхваща и това, което предстои]
+Тази страница обхваща и някои неща, по-нови от HotLoop Flow 2.18.5, последната версия. Част от тях може да не са в това, което сте инсталирали. [Бележките по версиите](/bg/releases/) казват какво се е променило.
+:::
+
 Декларативен YAML с презаписване чрез променливи на средата. Можете да го валидирате, сравнявате, генерирате от ConfigMap и да разсъждавате за него, без да го изпълнявате, а това е всичко, което един конфигурационен файл трябва да позволява, и нищо повече. Всяко поле по-долу е по избор и е показано със стойността си по подразбиране.
 
 ```yaml
@@ -67,12 +71,12 @@ store:
     ackFlush: 100ms         # how long a delivered message waits to be marked done; 0s marks each one first
 
 discovery:
-  enabled: false
-  allowedCIDRs: []          # enabled with this empty is a startup error
+  enabled: true
+  allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: false
-  allowedCommands: []       # enabled with this empty is a startup error
+  enabled: true
+  allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
   allowedPaths: []          # extra trees on top of data.dir, which is always allowed
@@ -139,10 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_CONTEXT_PERSIST`, `HOTLOOP_FLOW_CONTEXT_FLUSH_INTERVAL` | Постоянен контекст. `false` го изключва; интервалът е продължителност като `30s`. |
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Заглавки за колектора, двойки `Name=value`, разделени със запетаи, добавени към тези във файла. За API ключ, който няма място в ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | Дисковата квота за трайните връзки и колко дълго доставено съобщение чака да бъде отбелязано като готово. |
-| `HOTLOOP_FLOW_TESTS_GATE` | `true` включва [портата за внедряване](/bg/flow/tests/#бариерата-на-внедряването). |
+| `HOTLOOP_FLOW_TESTS_GATE` | [Бариерата при внедряване](/bg/flow/tests/#бариерата-на-внедряването), включена по подразбиране; `false` я изключва. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Журналиране. |
-| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Възли за откриване. CIDR, разделени със запетаи. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Възелът exec. Команди, разделени със запетаи. |
+| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Възли за откриване, включени по подразбиране; `false` ги изключва. CIDR, разделени със запетаи, заменят частните диапазони по подразбиране. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Възелът exec, включен по подразбиране; `false` го изключва. Команди, разделени със запетаи, заменят инструментите за терена по подразбиране. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Къде са плъгините и ключовете на издателите, на които се вярва. Ключове, разделени със запетаи. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Какво могат да ползват плъгините: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | Горните граници на паметта и времето за съобщение на възел на плъгин. |

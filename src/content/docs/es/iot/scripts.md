@@ -5,7 +5,7 @@ description: "Escriba un ciclo una vez, nómbrelo y ejecútelo desde una regla, 
 
 Un script es una secuencia de pasos con un nombre. El ciclo CIP. La purga de la línea. El cambio al producto B. Toda planta tiene un puñado de procedimientos que ejecuta exactamente igual cada vez, y el día que alguien copia uno en una cuarta automatización y corrige un paso en solo tres de ellas es el día en que le muerde. Así que se escribe una vez, se le da un nombre, y todo lo que lo necesita lo llama por ese nombre: un operador desde la pantalla Scripts, una regla con un paso `call_script`, un agente con `run_script`, cualquier cosa mediante `POST /api/services/script/turn_on`.
 
-Un script habla el lenguaje de automatización, se ejecuta en el mismo ejecutor de secuencias que las acciones de una regla, y cada escritura que hace pasa por la única puerta de escritura. Sin puerta lateral. Nunca tuvo ninguna.
+Un procedimiento habla el lenguaje de automatización, se ejecuta en el mismo ejecutor de secuencias que las acciones de una regla, y cada escritura que hace pasa por Safe writes. Sin puerta lateral. Nunca la tuvo.
 
 ## Cómo es uno
 
@@ -66,7 +66,7 @@ La ejecución registra quién la pidió (`actor`), cómo (`source`) y qué la ll
 
 `POST /api/scripts/{id}/run?dry_run=true`, **Comprobar primero** en el panel de ejecución, o `run_script` con `dryRun`. Los campos se comprueban igual, y después cada paso se recorre contra la planta tal como está ahora mismo:
 
-- cada `write_tag` y `call_service` se somete a las propias comprobaciones de la puerta de escritura (`CheckWrite`, `Services.Check`), el mismo código que ejecuta la escritura real, de modo que una prueba no puede decir que sí a algo que la escritura real rechazaría por un motivo que la prueba no comprobó. No se escribe nada, no se audita nada;
+- cada `write_tag` y `call_service` se somete a las comprobaciones propias de Safe writes (`CheckWrite`, `Services.Check`), el mismo código que ejecuta la escritura real, de modo que una prueba en seco no puede decir que sí a algo que la escritura real rechazaría por un motivo que la prueba no comprobó. No se escribe nada, no se audita nada;
 - una `condition` se evalúa ahora, y una falsa termina el recorrido donde terminaría la ejecución;
 - un `set_variable` se enlaza, de modo que los pasos posteriores ven lo que verían;
 - un `call_script` recorre el script al que llama, con sus pasos numerados bajo la llamada (`3.1`, `3.2`);

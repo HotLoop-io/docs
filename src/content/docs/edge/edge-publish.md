@@ -5,12 +5,12 @@ description: "Publish everything a box reads to a central Gateway as a Sparkplug
 editUrl: false
 ---
 
-Edge publish, since 4.5.0, turns HotLoop into a Sparkplug B **edge node**, publishing
+Sparkplug publishing, since 4.5.0, turns HotLoop into a Sparkplug B **edge node**, publishing
 everything it reads to a central Gateway over MQTT, the opposite direction
 from the existing MQTT driver, which consumes Sparkplug as a primary host.
 This is what it means to run it.
 
-Edge publish is on by default in the Gateway and Edge and idle until it has a
+Sparkplug publishing is on by default in the Gateway and Edge and idle until it has a
 broker and a Sparkplug group, from the chart or the environment, or entered by an
 admin under Settings, "Where alarms and readings go" (see
 [Alarm notifications](/iot/notifications/#where-alarms-go-settings)). What is saved there wins, and it
@@ -292,11 +292,15 @@ handed out exactly: 1,296,275 and 916,350.
 
 HotLoop has been run against real equipment and real servers, and on bare metal on 2026-11-17.
 
+## Switching it off and on
+
+An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.edgePublishEnabled`, true or false). It is the same switch as the saved Edge publisher destination's, so Settings, Destinations and this card always agree. Off stops publishing and keeps everything already buffered on disk; on starts it again from the destination as saved now, and what was buffered goes out first, in order, once the uplink answers. Nothing is collected for the uplink while it is off. The choice is kept in the database, wins over `HOTLOOP_EDGE_PUBLISH_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (no broker or group is entered yet). Every change is on the record in the system log with who made it.
+
 ## Configuration
 
 | Variable | Default | <span class="sr-only">Details</span> |
 |---|---|---|
-| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `false` | The feature is off until this is set |
+| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `true` | On in the binary and the chart; it publishes once a broker and group are entered. A choice made in Settings wins |
 | `HOTLOOP_EDGE_PUBLISH_BROKER` | n/a | Bare host, `host:port`, or a full URL |
 | `HOTLOOP_EDGE_PUBLISH_GROUP` | n/a | Sparkplug group id |
 | `HOTLOOP_EDGE_PUBLISH_NODE` | pod hostname | Sparkplug node id |

@@ -5,9 +5,29 @@ description: "생산 현장을 위한 시각적 플로 엔진을 Go 바이너리
 editUrl: false
 ---
 
+:::note[곧 나올 내용도 다룹니다]
+이 페이지는 최신 릴리스인 HotLoop Flow 2.18.5보다 새로운 내용도 일부 다룹니다. 그중 일부는 설치하신 버전에 없을 수 있습니다. [릴리스 노트](/ko/releases/)에서 무엇이 바뀌었는지 확인할 수 있습니다.
+:::
+
 **현장을 배선하세요. 코드처럼 검토하세요.**
 
 HotLoop Flow는 Go로 작성된 생산 현장용 시각적 플로 엔진입니다. 캔버스에서 센서, 브로커, PLC, 데이터베이스를 연결하면, Pi에도 들어갈 만큼 작은 정적 바이너리 하나가 그 연결을 실행합니다. 센서가 읽는 쪽보다 빠르게 데이터를 쏟아내도 스케줄러가 무너지지 않습니다.
+
+## Node-RED 대안과 LabVIEW 대안
+
+### 현장에 투입할 수 있는 Node-RED 대안
+
+Node-RED가 마구 늘어나는 것이 비용이 되고 있습니다. HotLoop은 같은 연결을 여러분이 소유하는 시스템으로 옮기며, 네이티브 드라이버 18개와 화면용 HotLoop Glass를 갖추고 있습니다. [HotLoop 무료로 사용해 보기](https://docs.hotloop.io/flow/install/).
+
+### 현장에 투입할 수 있는 Node-RED HMI
+
+플로는 만들었습니다. 이제 운영 환경에서 버티는 Node-RED HMI가 필요합니다. HotLoop Glass가 그 HMI입니다. [HotLoop 무료로 사용해 보기](https://docs.hotloop.io/flow/install/).
+
+### 같은 일을, 여러분이 소유한 플랜트에서
+
+공장에서 LabVIEW가 하던 일을 원하십니다. HotLoop은 LabVIEW와 호환되며 같은 일을 합니다. 설비를 연결하고, 이력을 보관하고, 브라우저에 화면을 띄웁니다. [HotLoop 무료로 사용해 보기](https://docs.hotloop.io/flow/install/).
+
+[Node-RED 대안](https://hotloop.io/node-red-alternative/)은 `flows.json`을 그대로 쓰고, [LabVIEW 대안](https://hotloop.io/labview-alternative/)은 FlowLab에서 VI로 시작합니다. 둘 다 이미 운영 중인 플랜트를 읽습니다.
 
 최악의 밤에 이것이 의미하는 바는 다음과 같습니다.
 
@@ -19,7 +39,7 @@ HotLoop Flow는 Go로 작성된 생산 현장용 시각적 플로 엔진입니�
 
 기존 플로도 그대로 실행합니다. 이것은 핵심이 아니라 기능이므로 [아래](/ko/flow/migrating-from-node-red/)에서 다룹니다.
 
-현재 릴리스는 `2.18.0`입니다. 이미지는 amd64용 `ghcr.io/hotloop-io/hotloop-flow:2.18.0`(arm64는 2.18.1에서 제공)이고, Helm 저장소는 `https://hotloop.io/hotloop-flow/`이며, [Flow 배포](/ko/flow/deploying/)에 Kubernetes, Podman, Quadlet이 있습니다. 메시지용 노드 유형이 117개, FlowLab 다이어그램용이 39개 있습니다. 가정에서의 사용은 무료이고, 학교, 비영리 단체, 정부 기관의 사용도 무료이며, 파트너 플랫폼인 EmberNet을 통한 사용은 업무용 사용을 포함해 제한이 없고, HotLoop Source License Agreement를 따릅니다.
+현재 릴리스는 `2.18.5`입니다. 이미지는 amd64와 arm64용 `ghcr.io/hotloop-io/hotloop-flow:2.18.5`이고, Helm 저장소는 `https://hotloop.io/hotloop-flow/`이며, [Flow 배포](/ko/flow/deploying/)에 Kubernetes, Podman, Quadlet이 있습니다. 메시지용 노드 타입 117개와 FlowLab 다이어그램용 39개를 갖추고 있습니다. 가정에서의 사용은 무료이고, 학교, 비영리 단체, 정부의 사용도 무료이며, 파트너 플랫폼인 EmberNet을 통한 사용은 기업 사용을 포함해 제한이 없습니다. HotLoop Source License Agreement에 따릅니다.
 
 ## 수치
 

@@ -5,7 +5,7 @@ description: "ntfy, Gotify, Discord, webhooks and email. Press Acknowledge on yo
 editUrl: false
 ---
 
-Alarm notifications, since 4.10.0, page a phone when an alarm is raised at
+Alarm paging, since 4.10.0, page a phone when an alarm is raised at
 03:00. When an alarm is **raised**, HotLoop sends a notification
 through every configured, enabled channel whose priority floor the alarm
 meets. On in the Helm chart since 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), sending nothing until a channel is enabled with its target: a deployment with nobody to

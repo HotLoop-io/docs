@@ -18,7 +18,7 @@ Hver skriving til utstyr stiller det samme spørsmålet rett før den sendes: ha
 - En innehaver som fryses og tines, eller kuttes av og kobles til igjen, finner leaset sitt borte, avviser skrivingene sine og ber om leaset som alle andre.
 - Databasens klokke avgjør når leaset slutter, så to maskiner med klokker som ikke stemmer, er likevel enige om hvem som har det.
 
-Skrivingene som spør, er de som kan kommandere utstyr: `modbus write`, `s7 write`, `opcua write` og `ethernetip write`, enten direkte eller gjennom HotLoops skriveport, nodene `hotloop script` og `hotloop recipe`, og i et FlowLab-diagram den serielle skrivingen, en instrumentkommando som skriver (sammen med instrumentets egen skrivebryter) og HotLoop-skrivingen. Å sende en melding til en MQTT-megler, en database eller et varsel er ikke sperret: det er ikke en kommando til utstyr, og en gjentakelse er ufarlig der et gjentatt settpunkt kanskje ikke er det. En flytest står i for omverdenen og holdes aldri tilbake.
+Skrivingene som spør er de som kan kommandere utstyr: `modbus write`, `s7 write`, `opcua write` og `ethernetip write`, enten direkte eller gjennom HotLoops Safe writes, nodene `hotloop script` og `hotloop recipe`, og i et FlowLab-diagram den serielle skrivingen, en instrumentkommando som skriver (sammen med instrumentets egen skrivebryter) og HotLoop-skrivingen. Å sende en melding til en MQTT-broker, en database eller et varsel er ikke begrenset: det er ikke en kommando til utstyr, og en gjentakelse er ufarlig der et gjentatt settpunkt kanskje ikke er det. En flyttest står inne for omverdenen og holdes aldri tilbake.
 
 ## Hva det koster og hva det ikke gir deg
 
@@ -61,3 +61,4 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 ## Det det har kjørt mot
 
 Bevist på to ekte Flow-prosesser mot en ekte PostgreSQL og en Modbus TCP-server som logger hver skriving, der hver installasjon skrev en merket verdi hvert 200 ms: med skriveren drept midt i strømmen overtok standby etter ett lease, og ingen skriving fra standby kom før skriverens siste skriving eller etter den (0 og 0); med skriveren frosset lenger enn leaset og tint skrev den ikke igjen; med skriveren stoppet rent overtok standby på 0,35 sekunder. En test for hver skrivevei ovenfor viser at skrivingen fra en standby eller en utdatert innehaver avvises før noe sendes, og viser at den samme skrivingen sendes når porten er åpen.
+

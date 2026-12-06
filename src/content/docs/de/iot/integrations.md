@@ -13,7 +13,7 @@ Es gibt drei Wege, wie ein Gerät in HotLoop gelangt, und sie sind dafür gedach
 | [Netzwerk-Erkennung](/de/iot/network-discovery/) | Das Netzwerk, indem es abgehört wird | Nichts vom Gerät; sie sagt Ihnen, was sie gehört hat und wie HotLoop mit ihm sprechen könnte |
 | **Integrationen** (diese Seite) | Sie, mit einer Adresse | Ein Gerät, das sein eigenes Protokoll beantwortet |
 
-Eine Integration schreibt nie auf das Gerät, und nichts, was sie anlegt, ist scharf. Ein gefundener Punkt ist ein Punkt, bei dem noch niemand entschieden hat, dass er angesteuert werden darf, daher ist jeder Tag, den eine Einrichtung anlegt, schreibgeschützt, bis jemand ihn scharfschaltet, einzeln, im Tag-Editor, genau wie bei einem Tag aus jeder anderen Quelle.
+Eine Integration schreibt beim Einrichten nie auf das Gerät, und nichts, was sie anlegt, ist scharfgeschaltet. Ein gefundener Punkt ist ein Punkt, über den noch niemand entschieden hat, dass er angesteuert werden darf, also ist jedes Tag, das eine Einrichtung anlegt, schreibgeschützt, bis jemand es scharfschaltet, eines nach dem anderen, im Tag-Editor, wie ein Tag aus jeder anderen Quelle. Hat eine Person eines scharfgeschaltet, wird es wie jedes Tag über Safe writes beschrieben.
 
 ## Was es gibt
 
@@ -38,7 +38,7 @@ Die Sonde durchläuft die system-Gruppe, die Schnittstellentabellen, die Host-Re
 
 Alles andere, was der Agent hat, ist weiterhin lesbar: Richten Sie es von Hand als Tag ein, dessen Adresse die OID ist. Siehe [den SNMP-Treiber](/de/iot/protocols/#snmp), was ein Tag wird, was ein fehlendes Objekt bewirkt und warum eine falsche v2c-Community wie ein totes Gerät aussieht.
 
-SNMP ist hier immer schreibgeschützt. HotLoop sendet kein SET.
+Das Einrichten liest nur. Ein Tag, das Sie scharfschalten, wird mit einem SNMP SET über Safe writes beschrieben: siehe [den SNMP-Treiber](/de/iot/protocols/#snmp).
 
 ## BACnet/IP
 
@@ -48,7 +48,7 @@ Die Sonde fragt das Gerät, wer es ist, liest seine Objektliste und liest jedes 
 
 In ihren Hinweisen steht, wie viele Objekte einen Fehler melden (sie lesen schlecht, bis das Gerät ihn löscht) und wie viele außer Betrieb sind (sie lesen unsicher, weil der Wert der ist, der ihnen geschrieben wurde). Die Beschreibung eines Multi-State-Objekts listet seine Zustände auf, und sein Beispiel zeigt den Zustand zusätzlich zur Zahl.
 
-BACnet ist hier immer schreibgeschützt. HotLoop schreibt keine Eigenschaft und erreicht kein Gerät hinter einem BACnet-Router: Siehe [den BACnet/IP-Treiber](/de/iot/protocols/#bacnetip), was abgedeckt ist und was nicht.
+Das Einrichten liest nur. Ein Tag, das Sie scharfschalten, wird mit WriteProperty über Safe writes beschrieben, mit der Priorität, die seine Adresse nennt. HotLoop erreicht kein Gerät hinter einem BACnet-Router: siehe [den BACnet/IP-Treiber](/de/iot/protocols/#bacnetip) dazu, was abgedeckt ist und was nicht.
 
 ## CODESYS
 
@@ -92,7 +92,7 @@ Zugangsdaten werden so gehalten wie die eines Geräts: im Ruhezustand versiegelt
 
 ## Wo es im Produkt sitzt
 
-Sonde und Einrichtung greifen von der HotLoop-Box aus über das Netzwerk, daher brauchen beide `devices.write`, genau wie das Speichern eines Geräts. Das Auflisten braucht `devices.read`. Jedes Produkt bringt sie mit. Die Routen stehen in [der HTTP-API](/de/iot/api/#integrationen).
+Sonde und Einrichtung greifen von der HotLoop-Box aus über das Netzwerk, daher brauchen beide `devices.write`, genau wie das Speichern eines Geräts. Das Auflisten braucht `devices.read`. Jedes Produkt bringt sie mit. Die Routen stehen in [der HTTP-API](/de/iot/api/#integrations).
 
 ## Eine hinzufügen
 

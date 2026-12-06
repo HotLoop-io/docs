@@ -171,7 +171,7 @@ When HotLoop is on the network, the equipment is its to guard. Every equipment
 write node (`modbus write`, `opcua write`, `s7 write` and `ethernetip write`)
 has **Write through HotLoop**, empty by default, and **HotLoop tag**, the tag in
 HotLoop this write is for, written `device/tag`. With a HotLoop picked, the
-value goes to `POST /api/write` and not to the PLC. HotLoop's write gate decides,
+value goes to `POST /api/write` and not to the PLC. HotLoop's Safe writes decide,
 in its order: that writes are switched on, that the tag is armed, that the value
 is in the tag's range. HotLoop's own address, data type and scale for that tag
 apply, so the address and data type on the Flow node are not used. The node's

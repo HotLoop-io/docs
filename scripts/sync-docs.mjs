@@ -226,8 +226,12 @@ function rawPages(ref, which) {
       const parts = [];
       if (e.intro) parts.push(trimEdges(sp.intro).replace(/^# .*\n+/, ''));
       let missing = false;
-      for (const name of e.sections || []) {
+      for (const entry of e.sections || []) {
+        // A name that starts with ? is a section a release may not have yet: it is left out where it is absent, and the page still builds.
+        const optional = entry.startsWith('?');
+        const name = optional ? entry.slice(1) : entry;
         const s = sp.sections.find((x) => x.heading === name);
+        if (!s && optional) continue;
         if (!s) { if (which === 'main') fail(`${e.slug}: section "${name}" is gone from ${e.file} in ${e.repo}. Update the manifest.`); missing = true; break; }
         parts.push((e.intro ? `## ${s.heading}\n\n` : '') + trimEdges(s.lines));
       }
@@ -279,7 +283,7 @@ for (const [slug, p] of mainPages) {
   if (!(e.sections || e.intro || e.stopAt) || e.stopAt) fileToSlug.set(k, slug);
   else {
     for (const a of slugs) anchorToSlug.set(`${k}#${a}`, slug);
-    for (const s of e.sections || []) anchorToSlug.set(`${k}#${new GithubSlugger().slug(s)}`, slug);
+    for (const s of e.sections || []) anchorToSlug.set(`${k}#${new GithubSlugger().slug(s.replace(/^\?/, ""))}`, slug);
     if (e.intro) anchorToSlug.set(`${k}#`, slug);
     if (!fileToSlug.has(k)) fileToSlug.set(k, slug);
   }
@@ -296,7 +300,7 @@ for (const [repo, files] of Object.entries(SKIPPED_SECTIONS)) {
   for (const [file, skipped] of Object.entries(files)) {
     const text = show(repo, refs[repo], file);
     if (!text) continue;
-    const claimed = new Set(PAGES.filter((e) => e.repo === repo && e.file === file).flatMap((e) => e.sections || []));
+    const claimed = new Set(PAGES.filter((e) => e.repo === repo && e.file === file).flatMap((e) => (e.sections || []).map((x) => x.replace(/^\?/, ""))));
     for (const s of splitSections(text).sections) {
       if (!claimed.has(s.heading) && !skipped.includes(s.heading)) fail(`${repo}:${file} has a section "${s.heading}" that no page and no skip entry claims. Map it in scripts/sync-manifest.mjs.`);
     }

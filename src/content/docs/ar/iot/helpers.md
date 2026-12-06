@@ -33,7 +33,7 @@ POST /api/helpers
  "options": {"min": 0, "max": 5000, "step": 50, "initial": 1000}}
 ```
 
-يُنشأ `entity_id` من الاسم (`input_number.batch_target`) ما لم تحدد واحدا بنفسك. يغيّر `PUT /api/helpers/{entity_id}` اسمه أو أيقونته أو وحدته أو خياراته؛ ويحذفه `DELETE /api/helpers/{entity_id}` مع قيمته. وواجهة API كاملة في [واجهة HTTP API](/ar/iot/api/#المساعدات).
+يُنشأ `entity_id` من الاسم (`input_number.batch_target`) ما لم تحدد واحدا بنفسك. يغيّر `PUT /api/helpers/{entity_id}` اسمه أو أيقونته أو وحدته أو خياراته؛ ويحذفه `DELETE /api/helpers/{entity_id}` مع قيمته. وواجهة API كاملة في [واجهة HTTP API](/ar/iot/api/#helpers).
 
 يُرفض تغيير الخيارات الذي يترك القيمة الحالية للمساعد خارجها: تضييق نطاق دون القيمة، أو إزالة الخيار المحدد. اضبط القيمة أولا، أو اختر خيارات تتضمنها. ولا تُنقل القيمة أبدا لتناسب.
 
@@ -129,4 +129,4 @@ system timer finished: active -> idle, due at 2026-09-27T21:10:00Z
    "service": "number.set_value", "data": {"value": 0}}}]}
 ```
 
-تمر كتابة القاعدة إلى الوسم عبر بوابة الكتابة مثل أي كتابة أخرى، والقاعدة هي الفاعل. ويعمل `states['input_select.shift'] == 'B'` في شرط، ويمكن لقاعدة أن تضبط مساعدا بـ `call_service` بالطريقة نفسها التي تقلب بها مفتاحا.
+تمر كتابة القاعدة إلى الوسم عبر Safe writes مثل أي كتابة أخرى، والقاعدة هي الفاعل. ويعمل `states['input_select.shift'] == 'B'` في شرط، ويمكن لقاعدة أن تضبط مساعدًا بـ `call_service` بالطريقة نفسها التي تقلب بها مفتاحًا.

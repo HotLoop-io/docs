@@ -3,7 +3,7 @@ title: "릴리스 노트"
 description: "HotLoop core, Flow, Cascade, HotLoop for CODESYS, Transmitter의 모든 릴리스에 담긴 내용과 다음 릴리스에 올 내용을 최신순으로 보여 줍니다."
 ---
 
-릴리스마다 나온 날 쓴 자기 페이지가 있습니다. "다음 릴리스에서 제공"이라고 표시된 노트는 아직 나오지 않은 릴리스를 설명하므로, 그 안의 내용은 설치되어 있는 것에 들어 있지 않습니다. 최신 HotLoop core 릴리스는 4.25.7, 최신 Flow 릴리스는 2.18.0, 최신 Cascade 릴리스는 1.6.1입니다.
+릴리스마다 나온 날 쓴 자기 페이지가 있습니다. "다음 릴리스에서 제공"이라고 표시된 노트는 아직 나오지 않은 릴리스를 설명하므로, 그 안의 내용은 설치되어 있는 것에 들어 있지 않습니다. 최신 HotLoop core 릴리스는 4.25.7, 최신 Flow 릴리스는 2.18.5, 최신 Cascade 릴리스는 1.6.3입니다.
 
 ## HotLoop core
 
@@ -49,6 +49,11 @@ IoT, Edge, Gateway, Edge Relay는 하나의 태그에서 함께 나오므로 [�
 
 ## HotLoop Flow
 
+- [Flow 2.18.5 릴리스 노트](/ko/releases/flow-2-18-5/)
+- [Flow 2.18.4 릴리스 노트](/ko/releases/flow-2-18-4/)
+- [Flow 2.18.3 릴리스 노트](/ko/releases/flow-2-18-3/)
+- [Flow 2.18.2 릴리스 노트](/ko/releases/flow-2-18-2/)
+- [Flow 2.18.1 릴리스 노트](/ko/releases/flow-2-18-1/)
 - [Flow 2.18.0 릴리스 노트](/ko/releases/flow-2-18-0/)
 - [Flow 2.17.2 릴리스 노트](/ko/releases/flow-2-17-2/)
 - [Flow 2.17.1 릴리스 노트](/ko/releases/flow-2-17-1/)
@@ -89,6 +94,8 @@ IoT, Edge, Gateway, Edge Relay는 하나의 태그에서 함께 나오므로 [�
 
 ## HotLoop Cascade
 
+- [릴리스 노트: Cascade 1.6.3](/ko/releases/cascade-1-6-3/)
+- [릴리스 노트: Cascade 1.6.2](/ko/releases/cascade-1-6-2/)
 - [릴리스 노트: Cascade 1.6.1](/ko/releases/cascade-1-6-1/)
 - [릴리스 노트: Cascade 1.6.0](/ko/releases/cascade-1-6-0/)
 - [릴리스 노트: Cascade 1.5.1](/ko/releases/cascade-1-5-1/)

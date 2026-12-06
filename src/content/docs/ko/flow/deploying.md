@@ -5,6 +5,10 @@ description: "Helm으로 Kubernetes에, Podman과 Quadlet이 있는 기기에, �
 editUrl: false
 ---
 
+:::note[곧 나올 내용도 다룹니다]
+이 페이지는 최신 릴리스인 HotLoop Flow 2.18.5보다 새로운 내용도 일부 다룹니다. 그중 일부는 설치하신 버전에 없을 수 있습니다. [릴리스 노트](/ko/releases/)에서 무엇이 바뀌었는지 확인할 수 있습니다.
+:::
+
 세 가지 방법이 있으며, 모두 amd64와 arm64용으로 빌드된 같은 이미지 `ghcr.io/hotloop-io/hotloop-flow`를 씁니다.
 
 | 보유 환경 | 사용할 것 |
@@ -46,7 +50,7 @@ kubectl get secret line3-flows-auth -o jsonpath='{.data.admin-password}' | base6
 
 ```bash
 helm install line3-flows hotloop-flow/hotloop-flow \
-  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   --set hotloopFlow.credentialSecret="$(openssl rand -hex 32)"
 ```
 
@@ -121,12 +125,12 @@ capability를 추가하는 값이 하나 있으며, 설정할 때만 적용됩�
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | 비어 있음, 비어 있음, 비어 있음, `token`, 비어 있음, `token` | 플로 파일 하나를 테넌트가 EmberNet에서 실행하는 모든 Flow 설치본에 푸시하고, 매번 확인합니다([테넌트 스테이션으로 푸시](/ko/flow/stations/)). 대시보드, 테넌트, 두 Secret 이름의 네 값을 모두 설정하거나 하나도 설정하지 않으며, 일부만 설정한 렌더링은 거부됩니다. 각 Secret에는 토큰 하나가 있고 파일로 마운트되며 ConfigMap에는 절대 넣지 않습니다. 배포 토큰은 스테이션이 받아들이는 것으로 `flows.read`, `flows.write`, `status.read`가 필요합니다. |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | 비어 있음, `url`, `flow`, `15s`, ttl의 3분의 1, `5s` | 페일오버 쌍입니다. 설치본 두 개가 PostgreSQL의 리스를 공유하며, 하나는 장비에 쓰고 다른 하나는 이어받을 때까지 쓰기를 보류합니다([리스를 쓰는 웜 스탠바이](/ko/flow/failover/)). Secret의 이름을 지정할 때까지 꺼져 있습니다. Secret의 키에 PostgreSQL URL이 들어 있고 파일로 마운트되며 ConfigMap에는 절대 넣지 않습니다. |
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | `/data/audit.log`가 순환하는 시점과, 그 옆에 남는 순환된 파일의 수. |
-| `tests.gate`, `tests.timeout` | 꺼짐, `2m` | `true`는 플로가 `/data/flows.test.yaml`에 실패하는 배포를 거부합니다. 기본값은 꺼짐이며, 아무도 요청하지 않은 게이트는 새벽 3시에 근무자 누구도 들어 본 적 없는 이유로 배포를 실패시키기 때문입니다. |
-| `discovery.enabled`, `discovery.allowedCIDRs` | 꺼짐, 비어 있음 | 스캔 노드. 목록이 비어 있는 채로 켜면 시작을 거부합니다. |
-| `exec.enabled`, `exec.allowedCommands` | 꺼짐, 비어 있음 | exec 노드. 같은 규칙. |
+| `tests.gate`, `tests.timeout` | 켜짐, `2m` | `true`는 플로가 `/data/flows.test.yaml`을 통과하지 못하는 배포를 거부합니다. 스위트가 없으면 실패할 것이 없어 배포가 진행됩니다. `false`는 확인 없이 배포합니다. |
+| `discovery.enabled`, `discovery.allowedCIDRs` | 켜짐, 사설 대역 | 스캔 노드이며 목록으로 범위가 정해집니다. 자기 네트워크를 지정하면 목록을 대체합니다. 빈 목록으로 켜면 시작을 거부합니다. |
+| `exec.enabled`, `exec.allowedCommands` | 켜짐, 짧은 현장 도구 목록 | exec 노드입니다. 자기 명령을 지정하면 목록을 대체합니다. 같은 규칙입니다. |
 | `files.allowedPaths` | 비어 있음 | `/data` 밖에서 파일 노드가 접근할 수 있는 추가 트리. |
 | `secrets.mounts` | 비어 있음 | 읽기 전용으로 마운트할 Secret으로 각각 `{secretName, mountPath}`이며, tls-config의 파일과 `ew_credentialFiles`용입니다. 각 경로는 시크릿 범위에 들어가며 파일 노드의 범위에는 절대 들어가지 않습니다. |
-| `plugins.enabled` | 꺼짐 | [플러그인](/ko/flow/plugins/). 꺼짐이면 아무것도 렌더링하지 않습니다. 켜짐이고 `plugins.trustedKeys`가 비어 있으면 모든 플러그인이 거부됩니다. |
+| `plugins.enabled` | 켜짐 | [플러그인](/ko/flow/plugins/)입니다. 켜져 있고 `plugins.trustedKeys`가 비어 있으면 모든 플러그인이 거부됩니다. |
 | `plugins.trustedKeys`, `plugins.grants` | 비어 있음 | 신뢰할 게시자 키와, 각 플러그인이 이름으로 쓸 수 있는 것(`clock`, `random`, `context.flow`, `context.global`). 더 많은 것을 요청하는 플러그인을 쓰는 플로는 배포에 실패합니다. |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | 플러그인 노드 하나에 줄 수 있는 최대 메모리와 최장 시간. |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | 비어 있음, `/etc/hotloop-flow/plugins`, 비어 있음 | 플러그인 파일이 도착하는 방식. 볼륨이 없으면 데이터 볼륨의 `plugins/`에 복사하십시오. 볼륨은 Kubernetes의 모든 볼륨 소스(기존 클레임, ConfigMap, Secret)이며 `mountPath`에 읽기 전용으로 마운트되고 `dir`이 그 뒤를 따릅니다. |
@@ -148,7 +152,7 @@ Quadlet이 포함된 Podman이 필요합니다(`/usr/libexec/podman/quadlet`이 
 **1. 두 시크릿을 유닛 파일 밖에 두십시오.** Podman 시크릿은 유닛 파일 밖에 있으므로, 중요한 것을 담지 않은 채 유닛을 복사하고, 커밋하고, 검토할 수 있습니다.
 
 ```bash
-printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 \
+printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 \
   hash-password -password 'something-long')" | podman secret create hotloop-flow-admin-hash -
 printf '%s' "$(openssl rand -hex 32)" | podman secret create hotloop-flow-credential-secret -
 ```
@@ -165,7 +169,7 @@ After=network-online.target
 
 [Container]
 ContainerName=hotloop-flow
-Image=ghcr.io/hotloop-io/hotloop-flow:2.18.0
+Image=ghcr.io/hotloop-io/hotloop-flow:2.18.5
 PublishPort=1880:1880
 Volume=hotloop-flow-data:/data
 Environment=HOTLOOP_FLOW_ADMIN_USER=admin
@@ -232,9 +236,9 @@ OT 세그먼트에서의 디스커버리에는 `Network=host`가 컨테이너에
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
-  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.18.0
+  ghcr.io/hotloop-io/hotloop-flow:2.18.5
 ```
 
 그런 다음 <http://localhost:1880>을 여십시오. 이 자격 증명 시크릿은 명령을 실행할 때마다 새로 만들어지므로, 한 번의 실행에서 저장한 자격 증명은 다음 실행에서 읽을 수 없습니다. 둘러보기에는 충분합니다. Quadlet 설치가 이를 Podman 시크릿에 보관하는 이유가 바로 이것입니다.

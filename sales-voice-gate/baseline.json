@@ -20,8 +20,7 @@
     "SentenceLength": 17
   },
   "cascade/file-steps": {
-    "Grade": 1,
-    "SentenceLength": 1
+    "SentenceLength": 2
   },
   "cascade/git": {
     "Grade": 1,
@@ -58,7 +57,7 @@
     "SentenceLength": 4
   },
   "cascade/status": {
-    "SentenceLength": 9
+    "SentenceLength": 10
   },
   "codesys/install": {
     "SentenceLength": 14
@@ -89,14 +88,14 @@
   },
   "edge/edge-publish": {
     "Grade": 1,
-    "SentenceLength": 79
+    "SentenceLength": 83
   },
   "edge/install": {
     "SentenceLength": 24
   },
   "edge/opc-ua-server": {
     "Grade": 1,
-    "SentenceLength": 131
+    "SentenceLength": 141
   },
   "edge/overview": {
     "SentenceLength": 11
@@ -159,7 +158,7 @@
     "SentenceLength": 31
   },
   "flow/overview": {
-    "SentenceLength": 10
+    "SentenceLength": 11
   },
   "flow/palette": {
     "Grade": 1,
@@ -184,7 +183,7 @@
   },
   "flow/security": {
     "Grade": 1,
-    "SentenceLength": 35
+    "SentenceLength": 36
   },
   "flow/stations": {
     "SentenceLength": 20
@@ -256,7 +255,7 @@
     "Grade": 1
   },
   "gateway/upgrading": {
-    "SentenceLength": 106,
+    "SentenceLength": 109,
     "Lawyering": 1
   },
   "gateway/write-gate": {
@@ -303,18 +302,18 @@
     "SentenceLength": 27
   },
   "iot/api": {
-    "SentenceLength": 309
+    "SentenceLength": 340
   },
   "iot/authentication": {
     "Grade": 1,
-    "SentenceLength": 88
+    "SentenceLength": 92
   },
   "iot/automations": {
     "SentenceLength": 78
   },
   "iot/backup": {
     "Grade": 1,
-    "SentenceLength": 73,
+    "SentenceLength": 80,
     "Hedges": 1
   },
   "iot/blueprints": {
@@ -322,7 +321,7 @@
   },
   "iot/broker": {
     "Grade": 1,
-    "SentenceLength": 31
+    "SentenceLength": 36
   },
   "iot/codesys-alarms": {
     "Grade": 1,
@@ -333,7 +332,7 @@
     "SentenceLength": 27
   },
   "iot/dashboards": {
-    "SentenceLength": 159
+    "SentenceLength": 173
   },
   "iot/energy": {
     "SentenceLength": 31
@@ -350,7 +349,7 @@
     "SentenceLength": 7
   },
   "iot/helpers": {
-    "SentenceLength": 34
+    "SentenceLength": 33
   },
   "iot/historian-targets": {
     "SentenceLength": 52
@@ -376,7 +375,7 @@
     "SentenceLength": 31
   },
   "iot/mcp": {
-    "SentenceLength": 84
+    "SentenceLength": 86
   },
   "iot/migrations": {
     "SentenceLength": 11
@@ -405,13 +404,13 @@
   },
   "iot/protocols": {
     "Grade": 1,
-    "SentenceLength": 254
+    "SentenceLength": 280
   },
   "iot/recipes": {
-    "SentenceLength": 41
+    "SentenceLength": 40
   },
   "iot/screen-file": {
-    "SentenceLength": 20
+    "SentenceLength": 21
   },
   "iot/scripts": {
     "SentenceLength": 36
@@ -428,7 +427,7 @@
     "Lawyering": 1
   },
   "iot/unifi": {
-    "SentenceLength": 85
+    "SentenceLength": 88
   },
   "iot/weather": {
     "SentenceLength": 16
@@ -452,7 +451,6 @@
     "SentenceLength": 1
   },
   "releases/cascade-1-0-0": {
-    "Grade": 1,
     "SentenceLength": 20
   },
   "releases/cascade-1-0-1": {
@@ -502,6 +500,12 @@
   },
   "releases/cascade-1-6-1": {
     "SentenceLength": 1
+  },
+  "releases/cascade-1-6-2": {
+    "SentenceLength": 2
+  },
+  "releases/cascade-1-6-3": {
+    "SentenceLength": 2
   },
   "releases/codesys-0-3-0": {
     "SentenceLength": 6
@@ -614,6 +618,21 @@
   "releases/flow-2-18-0": {
     "SentenceLength": 6
   },
+  "releases/flow-2-18-1": {
+    "SentenceLength": 3
+  },
+  "releases/flow-2-18-2": {
+    "SentenceLength": 4
+  },
+  "releases/flow-2-18-3": {
+    "SentenceLength": 3
+  },
+  "releases/flow-2-18-4": {
+    "SentenceLength": 5
+  },
+  "releases/flow-2-18-5": {
+    "SentenceLength": 3
+  },
   "releases/flow-2-2-0": {
     "SentenceLength": 18
   },
@@ -724,10 +743,10 @@
     "SentenceLength": 25
   },
   "releases/hotloop-4-24-0": {
-    "SentenceLength": 6
+    "SentenceLength": 5
   },
   "releases/hotloop-4-24-2": {
-    "SentenceLength": 9
+    "SentenceLength": 7
   },
   "releases/hotloop-4-24-3": {
     "Grade": 1,

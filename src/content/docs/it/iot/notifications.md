@@ -3,7 +3,7 @@ title: "Notifiche degli allarmi"
 description: "ntfy, Gotify, Discord, webhook ed e-mail. Premi Riconosci sul telefono e l'allarme risulta riconosciuto, firmato e valido una sola volta."
 ---
 
-Le notifiche di allarme, da 4.10.0, avvisano un telefono quando un allarme scatta alle 3 di notte. Quando un allarme **scatta**, HotLoop invia una notifica attraverso ogni canale configurato e attivo la cui soglia di priorità l'allarme raggiunge. Attive nel chart Helm da 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), non inviano nulla finché un canale non è attivato con la sua destinazione: un deployment senza nessuno da avvisare non ha nulla da configurare qui.
+La chiamata d'allarme, dalla 4.10.0, avvisa un telefono quando un allarme scatta alle 03:00. Quando un allarme **scatta**, HotLoop invia una notifica attraverso ogni canale configurato e abilitato la cui soglia di priorità l'allarme raggiunge. È attivo nel chart Helm dalla 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`) e non invia nulla finché un canale non è abilitato con il suo destinatario: un'installazione senza nessuno da avvisare non ha nulla da configurare qui.
 
 ## Perché solo "attivato"
 

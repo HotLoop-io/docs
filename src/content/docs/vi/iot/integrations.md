@@ -13,7 +13,7 @@ Có ba cách để một thiết bị vào HotLoop, và chúng được thiết 
 | [Phát hiện mạng](/vi/iot/network-discovery/) | Mạng, bằng cách được lắng nghe | Không cần gì từ thiết bị; nó cho bạn biết đã nghe thấy gì và HotLoop có thể giao tiếp với thiết bị như thế nào |
 | **Tích hợp** (trang này) | Bạn, với một địa chỉ | Một thiết bị trả lời theo giao thức của chính nó |
 
-Một tích hợp không bao giờ ghi vào thiết bị, và không có gì nó tạo ra được kích hoạt. Một điểm tìm thấy là một điểm mà chưa ai quyết định cho phép ra lệnh, nên mọi tag mà một lần thiết lập tạo ra đều chỉ đọc cho đến khi có người kích hoạt, từng cái một, trong trình soạn tag, giống như tag từ bất kỳ nguồn nào khác.
+Một tích hợp không bao giờ ghi vào thiết bị trong lúc thiết lập, và không có gì nó tạo ra được kích hoạt. Một điểm được tìm thấy là điểm chưa ai quyết định có thể ra lệnh, nên mọi tag mà một lần thiết lập tạo ra đều chỉ đọc cho đến khi ai đó kích hoạt nó, từng cái một, trong trình chỉnh sửa tag, giống như tag từ bất kỳ nguồn nào khác. Khi một người đã kích hoạt một tag, nó được ghi qua Safe writes như mọi tag.
 
 ## Có những gì
 
@@ -38,7 +38,7 @@ Bộ thăm dò duyệt nhóm system, các bảng giao diện, tài nguyên máy 
 
 Mọi thứ khác mà agent có vẫn đọc được: hãy thiết lập thủ công thành một tag có địa chỉ là OID. Xem [trình điều khiển SNMP](/vi/iot/protocols/#snmp) để biết một tag trở thành gì, một đối tượng bị thiếu sẽ ra sao và vì sao community v2c sai trông giống thiết bị đã chết.
 
-SNMP ở đây luôn chỉ đọc. HotLoop không gửi SET.
+Thiết lập chỉ đọc. Một tag bạn kích hoạt được ghi bằng SNMP SET, qua Safe writes: xem [driver SNMP](/vi/iot/protocols/#snmp).
 
 ## BACnet/IP
 
@@ -48,7 +48,7 @@ Bộ thăm dò hỏi thiết bị nó là gì, đọc danh sách đối tượng
 
 Trong phần ghi chú, nó cho biết có bao nhiêu đối tượng báo lỗi (chúng đọc ở trạng thái xấu cho đến khi thiết bị xóa lỗi) và bao nhiêu đối tượng đang ngừng hoạt động (chúng đọc ở trạng thái không chắc chắn, vì giá trị là giá trị đã được ghi vào). Mô tả của đối tượng multi-state liệt kê các trạng thái của nó, và mẫu của nó hiển thị trạng thái cùng với con số.
 
-BACnet ở đây luôn chỉ đọc. HotLoop không ghi thuộc tính và không tiếp cận thiết bị phía sau một router BACnet: xem [trình điều khiển BACnet/IP](/vi/iot/protocols/#bacnetip) để biết cái gì được hỗ trợ và cái gì không.
+Thiết lập chỉ đọc. Một tag bạn kích hoạt được ghi bằng WriteProperty, qua Safe writes, với mức ưu tiên mà địa chỉ của nó nêu. HotLoop không với tới thiết bị sau một router BACnet: xem [driver BACnet/IP](/vi/iot/protocols/#bacnetip) để biết điều gì được hỗ trợ và điều gì không.
 
 ## CODESYS
 
@@ -92,7 +92,7 @@ Thông tin xác thực được giữ như của một thiết bị: được ni
 
 ## Vị trí trong sản phẩm
 
-Bộ thăm dò và bước thiết lập vươn ra mạng từ máy HotLoop, nên cả hai đều cần `devices.write`, giống như lưu một thiết bị. Việc liệt kê cần `devices.read`. Mọi sản phẩm đều có chúng. Các route nằm trong [HTTP API](/vi/iot/api/#tích-hợp).
+Bộ thăm dò và bước thiết lập vươn ra mạng từ máy HotLoop, nên cả hai đều cần `devices.write`, giống như lưu một thiết bị. Việc liệt kê cần `devices.read`. Mọi sản phẩm đều có chúng. Các route nằm trong [HTTP API](/vi/iot/api/#integrations).
 
 ## Thêm một tích hợp
 

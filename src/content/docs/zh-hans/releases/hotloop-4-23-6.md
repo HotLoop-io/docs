@@ -11,7 +11,7 @@ sidebar:
 
 - **UniFi Protect,作为设备。** 协议 `unifi-protect`,使用控制台 Integrations 页面里的 API 密钥,像控制台密码一样被密封,证书被固定。摄像头、传感器、灯和警报器是会自动加入的 tag。摄像头的移动和智能检测(人、车辆、包裹、车牌、人脸、动物)来自事件 websocket,它断开时会读为坏,绝不是“没有移动”。警报器可以被启用来响,`alarm.<trigger>.fire` 会发送警报管理器的 webhook,让 HotLoop 报警使摄像头录像。摄像头的快照是一个路由。每个事件都在 logbook 里。参见 [UniFi Network](/zh-hans/iot/unifi/#unifi-protect)。
 - **UniFi Access,作为设备。** 协议 `unifi-access`,使用 API token。每扇门的位置和锁是 tag,由通知 websocket 保持最新,每次变化都在 logbook 里。开锁是需要人启用的写入,通过写入关口,会被审计。参见 [UniFi Network](/zh-hans/iot/unifi/#unifi-access)。
-- **SmartPower PDU 插口。** 插口的继电器、功率、电流、电压和功率因数是 UniFi Network 设备的 tag,PDU 的总功耗也是一个。向插口写入 `on` 会切换它并保留每个其他插口的名称;`cycle` 会关闭它、等待、再打开,15 分钟内最多一次,并且总是以开启结束。参见 [UniFi Network](/zh-hans/iot/unifi/#smartpower-pdu-插座)。
+- **SmartPower PDU 插口。** 插口的继电器、功率、电流、电压和功率因数是 UniFi Network 设备的 tag,PDU 的总功耗也是一个。向插口写入 `on` 会切换它并保留每个其他插口的名称;`cycle` 会关闭它、等待、再打开,15 分钟内最多一次,并且总是以开启结束。参见 [UniFi Network](/zh-hans/iot/unifi/#smartpower-pdu-outlets)。
 - **Shelly 设备。** 协议 `shelly`:Gen2 及以后的 RPC,使用设备自己的 digest 登录,为它报告的每个组件提供 tag,为开关、灯、卷帘和温控器提供写入。Gen1 会被拒绝,并给出一条把它指向 MQTT 的消息。
 - DataSetMetaData 和发现响应,较大时分块,从西门子发布者捕获的消息中读取。发布者默认每十个间隔宣布一次它的元数据(`HOTLOOP_UADP_PUBLISH_METADATA_EVERY`,0 表示关闭)。参见[原生驱动](/zh-hans/iot/protocols/)。
 - **转发队列的排空器会再看一次,并在失败时说明。** 一次在读数等待时什么也没发送的遍历,过去会等一个安静的轮询永远不会发出的推动,而失败的遍历会退避半分钟,日志里没有任何一行。

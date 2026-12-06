@@ -74,7 +74,9 @@ Entrambi sono solo per amministratori per omissione dal ruolo operatore, la stes
 
 ## Ripristinare un backup
 
-**Il ripristino non è volutamente un endpoint dell'API.** Automatizzare "ripristina ora" come azione in tempo reale, attivabile dalla rete, contro un database che può servire traffico di produzione è un pericolo reale: un clic sbagliato, o una sessione di amministratore compromessa, sovrascrive dati in produzione, e questo progetto non lo costruisce se non gli viene chiesto esplicitamente. Il ripristino è un'opzione del binario stesso, eseguita una volta, a mano, da chi gestisce l'impianto e ha già deciso che il database di destinazione deve riceverlo:
+**Su un Gateway in funzione, un amministratore ripristina tramite l'API o MCP.** `POST /api/backup/{name}/restore` (`backup.restore`, solo amministratori) e lo strumento MCP `restore_backup` prendono un nome dall'elenco dei backup. Ogni tabella che il backup contiene viene svuotata e caricata da esso in un'unica transazione, quindi un backup che lo schema non può contenere, o un guasto a metà, lascia il database esattamente com'era. Al commit, le credenziali dei dispositivi memorizzate vengono sigillate con la chiave di questo HotLoop e il runtime si ricarica sull'impianto ripristinato. Un corpo facoltativo, `{"keepUnreadableCredentials": true}`, ripristina un backup le cui credenziali sono sigillate con una chiave che questo HotLoop non ha; ciascuno di quei dispositivi chiede allora di nuovo le sue credenziali. La tabella delle sessioni fa parte del backup, quindi le persone collegate tornano com'erano al momento in cui è stato fatto.
+
+Su una macchina nuova, o con nulla in esecuzione, lo stesso ripristino è un flag del binario, eseguito una volta su un database vuoto appena migrato:
 
 ```sh
 hotloop --restore-from=/data/backups/20260918T220000Z
@@ -84,7 +86,7 @@ Che cosa fa, in ordine:
 
 1. Carica la configurazione e si connette al database esattamente come un avvio normale: `store.Open` esegue le stesse migrazioni, costruendo lo schema in cui il ripristino sta per caricare i dati.
 2. **Rifiuta un backup che non può caricare senza perdere qualcosa**: uno fatto con uno schema più recente di quello di questo database, o uno con una tabella o una colonna che questa versione non ha più. Entrambe le cose vengono controllate prima di caricare una sola riga. Vedere "Ripristinare su una versione diversa" più sotto.
-3. **Rifiuta se una tabella di destinazione contiene già dati** oltre a quanto `Migrate` stesso ha appena inserito (l'unica riga `history_mode` in `settings`): il ripristino gira solo contro un database ancora vuoto. È il controllo di sicurezza: una tabella con anche una sola riga esistente ferma l'intero ripristino prima che venga eseguito un qualsiasi `COPY FROM STDIN`.
+3. **Il flag rifiuta se una tabella di destinazione contiene già dati** oltre a quanto `Migrate` ha appena inserito (l'unica riga `history_mode` in `settings`), quindi una tabella anche con una sola riga esistente ferma l'intero ripristino prima che giri qualsiasi `COPY FROM STDIN`. La via dell'API è il modo per ripristinare su un database che contiene dati.
 4. Carica ogni tabella, nell'ordine di dipendenza, in una singola transazione, nelle colonne indicate dal manifest.
 5. Reimposta la sequenza sottostante di ogni tabella con chiave primaria `bigserial` (`tags`, `alarm_events`, `automation_runs`, `events`, `write_audit`, `sessions`) a uno oltre l'id ripristinato più alto: `COPY FROM STDIN` carica valori di id espliciti senza toccare la sequenza, quindi saltare questo passaggio farebbe collidere il prossimo inserimento normale con una riga ripristinata.
 6. Riconta ogni tabella e confronta con i conteggi di righe del manifest, nella stessa transazione ancora aperta.
@@ -150,11 +152,15 @@ Un backup è la stessa cosa qualunque database lo abbia fatto: file COPY binari 
 
 Ciò che viene controllato in ingresso è ciò che viene controllato per qualsiasi ripristino: ogni colonna per nome e tipo rispetto alla destinazione, con le colonne di SQLite lette come i loro tipi Postgres, così un backup dell'uno si ripristina nell'altro o viene rifiutato per lo stesso motivo che avrebbe ovunque. `history_mode` non viene mai copiato: la destinazione mantiene ciò che hanno deciso le sue migrazioni. Le sequenze risultano corrette in entrambi: su Postgres le sposta `fixSequences`, e l'AUTOINCREMENT di SQLite avanza da solo oltre qualsiasi id ripristinato al suo interno.
 
+## Disattivarlo e riattivarlo
+
+Un amministratore lo disattiva o lo riattiva da Impostazioni, Servizi integrati, o con `save_settings` di MCP (`ui.backupEnabled`, true o false). Disattivato ferma la pianificazione e il pulsante Esegui backup (le route dei backup rispondono che i backup sono disattivati); attivato avvia una nuova pianificazione da quel momento. I backup già fatti restano sul volume in entrambi i casi. La scelta è salvata nel database, prevale su `HOTLOOP_BACKUP_ENABLED` e resta dopo un riavvio e un aggiornamento; la variabile è solo il valore predefinito per un'installazione che non ha mai scelto. La voce mostra se è in esecuzione e, quando è attivo e non in esecuzione, perché (un backup non è riuscito ad avviarsi). Ogni cambiamento è nel log di sistema con chi l'ha fatto.
+
 ## Configurazione
 
 | Variabile | Valore predefinito | <span class="sr-only">Dettagli</span> |
 |---|---|---|
-| `HOTLOOP_BACKUP_ENABLED` | `false` | La funzione è disattivata, comprese le route dell'API, finché questo non è impostato |
+| `HOTLOOP_BACKUP_ENABLED` | `true` | Attivo nel binario e nel chart; `false` disattiva la pianificazione e le route dell'API. Una scelta fatta in Impostazioni prevale |
 | `HOTLOOP_BACKUP_DIR` | `/data/backups` | Dove vengono scritti i backup; pensata per essere un PVC (`backup.persistence` nel chart) |
 | `HOTLOOP_BACKUP_RETAIN` | `7` | Vengono mantenuti gli N backup più recenti; `0` o meno mantiene tutto |
 | `HOTLOOP_BACKUP_INTERVAL` | non impostato | ad es. `24h`; non impostato significa solo su richiesta |

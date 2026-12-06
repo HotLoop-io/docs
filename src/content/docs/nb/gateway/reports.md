@@ -78,11 +78,11 @@ Et vindu er relativt til når kjøringen skjer.
 
 Hver tag har en rad for hver bøtte, også bøtter uten innhold. Rapporten utelater aldri timen en sensor var stille, for en rapport som i stillhet lot raden falle, ville sett lik ut som en for en sensor som ikke hadde noe å si. Hver rad oppgir nøyaktig spennet den dekker (`period_start` og `period_end`, med UTC-forskyvninger), slik at en dag på 23 timer vises som det.
 
-## Aggregeringer og kvalitetsregelen
+## Aggregeringer og lesekvalitet
 
 Aggregeringene er `min`, `max`, `avg`, `first` (den tidligste målingen i perioden etter tidsstempel), `last` (den seneste) og `count`.
 
-Rapporter følger kvalitetsregelen, den samme som trenddiagrammet følger, slik at en rapport og en trend over samme time stemmer overens. En måling uten tallverdi (en tekstmåling) utelates også. Det finnes ingen bryter for det: et gjennomsnitt som i stillhet blander inn målinger historianen selv har markert som upålitelige, er verre enn en rapport som sier hvor mange den ikke brukte.
+Rapporter følger lesekvaliteten, den samme som trenddiagrammet følger, så en rapport og en trend over samme time stemmer overens. En avlesning uten tallverdi (en tekstavlesning) utelates også. Det finnes ingen bryter for dette: et gjennomsnitt som stille blander inn avlesninger som Historian selv har merket som upålitelige, er verre enn en rapport som sier hvor mange den ikke brukte.
 
 Hver rad har derfor en `excluded`-kolonne: hvor mange målinger i den perioden som ble utelatt. `count` er hvor mange som ble brukt. Kjørepostene og e-posten har totalene.
 

@@ -140,6 +140,12 @@ file does not carry them). Import. If the tag names differ, map them in the
 dialog, or map the device if only that differs. The screen opens on the second
 install the way it was on the first.
 
+## A Perspective project
+
+A whole Ignition Perspective project comes in as panels, many screens at once,
+through [its own import](/iot/perspective-import/) rather than a screen file. A panel
+exports and imports as a screen file like any other card.
+
 ## A CODESYS visualization
 
 The same import reads a CODESYS visualization (the IDE's native export) and

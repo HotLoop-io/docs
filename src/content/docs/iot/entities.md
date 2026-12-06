@@ -44,7 +44,7 @@ The first time a tag is made writable it also gets a **control entity**:
 | int and float families | `number` |
 | `string`, `text`, `char` | `text` |
 
-A control entity is never removed because its tag was disarmed. The write gate
+A control entity is never removed because its tag was disarmed. Safe writes
 refuses writes to a disarmed tag the way it always has, and the entity's
 `armed` attribute goes `false` so a screen can gray the control out. Keeping the
 entity is the point: an automation or a Glass screen that names
@@ -62,7 +62,7 @@ Every alarm definition gets an **alarm entity** too, the same way: see
 
 Commanding a control entity (turning a switch on, setting a number) is a
 service call, and a service call is tag writes through `runtime.Manager.Write`
-and the write gate like every other write. There is no other door. See
+and Safe writes like every other write. There is no other door. See
 [Services](#services).
 
 Equipment that is more than one tag (a pump with a run command, a running
@@ -360,7 +360,7 @@ the bindings):
 ```
 
 `options` takes `min`, `max` and `step` on a `number` (they narrow what a
-screen offers; the write gate still checks the tag's own range regardless) and
+screen offers; Safe writes still checks the tag's own range regardless) and
 `max_length` and `pattern` on a `text`. A composite's options are its own (see
 each domain below), and a `PUT` that changes them is checked against its tags
 exactly as the create was. `sensor`, `binary_sensor`, `switch` and `alarm`
@@ -440,7 +440,7 @@ you meant is worse than one that says no.
 A number that is a whole number reaches an integer tag as an integer: `42.0`
 is `42`.
 
-### Every call goes through the write gate
+### Every call goes through Safe writes
 
 A service call becomes an ordered list of writes, and every one goes through
 `runtime.Manager.Write`. So everything the gate enforces on a write to a tag,
@@ -959,7 +959,7 @@ Attributes: `definition_id`, `source`, `condition`, `limit`, `priority` (1 to
 `shelved_until`, `shelved_by`, the last ones present when they apply.
 
 Its services, `acknowledge`, `shelve` and `unshelve`, write no tag, so they do
-not go through the write gate. They call the alarm engine's own `Ack`, `Shelve`
+not go through Safe writes. They call the alarm engine's own `Ack`, `Shelve`
 and `Unshelve`, the same ones the alarm screen and `POST /api/alarms/{id}/ack`
 call, so they land in the alarm trail (`alarm_events`) and the system log
 exactly as those do. They need **`alarms.ack`**, not `values.write`: an
@@ -1150,7 +1150,7 @@ is still refused. See [Backups and restore](/iot/backup/).
 
 ## What is here
 
-The core, the equipment tree, commanding entities through the write gate,
+The core, the equipment tree, commanding entities through Safe writes,
 composite equipment, alarm entities, entities in MCP, automations and the
 live feed, and the screens are all here. See [HotLoop roadmap](/roadmap/). A state
 trigger's `forSec` ("on for five minutes") is in

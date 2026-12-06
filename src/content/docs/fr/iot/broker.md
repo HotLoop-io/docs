@@ -3,7 +3,7 @@ title: "Le broker MQTT intégré"
 description: "Un broker dans le même processus, pour qu'une petite machine suffise à toute l'installation, avec listeners, comptes et les réglages qui l'activent."
 ---
 
-HotLoop peut exécuter son propre broker MQTT dans le processus, depuis 4.11.0, si bien qu'une petite installation HotLoop sur une seule machine n'a rien de plus à déployer. Activé par défaut (`HOTLOOP_BROKER_ENABLED`), dans le binaire et dans le chart Helm. Il écoute sur :1883 ; si ce port est pris par un autre broker sur la machine, le broker intégré reste inactif et le dit dans le log, et HotLoop démarre (fixez `HOTLOOP_BROKER_LISTEN_ADDR` à une adresse libre, ou désactivez-le). Un port que vous avez choisi et qui ne peut pas être ouvert reste une erreur : un déploiement qui exécute déjà Mosquitto ou EMQX n'a rien vers quoi pointer ceci, et démarrer un second broker à côté d'un broker existant n'est pas une valeur par défaut sûre à deviner.
+HotLoop peut exécuter son propre broker MQTT dans le même processus, depuis la 4.11.0, si bien qu'une petite installation HotLoop sur une seule machine n'a rien d'autre à déployer. Il est activé par défaut (`HOTLOOP_BROKER_ENABLED`), dans le binaire et dans le chart Helm. Il écoute sur :1883 (dans les charts Helm, le Service publie toujours 1883 et, avec TLS, 8883 comme `broker.service.port` et `broker.tls.service.port`, en visant les ports nommés du conteneur, si bien qu'un pod sur le réseau du nœud qui doit écouter ailleurs avec `broker.port` parce que le nœud exécute déjà un broker sur 1883 reste joignable sur `<release>-broker:1883`) ; si un autre broker de la machine occupe ce port, le broker intégré reste inactif et le dit dans le journal, et HotLoop démarre (mettez `HOTLOOP_BROKER_LISTEN_ADDR` sur une adresse libre, ou désactivez-le). Un port que vous avez choisi et qui ne peut pas être ouvert reste une erreur : un déploiement qui exécute déjà Mosquitto ou EMQX n'a rien à pointer ici, et démarrer un second broker à côté d'un broker existant n'est pas une valeur par défaut qu'on peut supposer.
 
 ## Pourquoi il existe
 
@@ -60,11 +60,15 @@ Contrairement à la montée en STARTTLS au sein d'une même connexion du canal S
 
 Ce paquet ne génère pas de certificat de lui-même, auto-signé ou autre, car rien en aval ne finirait par faire confiance à un certificat qu'il aurait inventé : un vrai certificat (d'une CA interne, de `cert-manager` ou de toute autre source) est donc toujours à fournir par l'opérateur.
 
+## Le désactiver et le réactiver
+
+Un administrateur le désactive ou le réactive depuis Réglages, Services intégrés, ou avec `save_settings` de MCP (`ui.brokerEnabled`, true ou false). Désactivé, il ferme le port MQTT et déconnecte tous les clients, et les appareils qui passaient par le broker lisent mal en disant que leur broker ne tourne pas ici ; activé, il le rouvre avec un nouveau compte interne, la découverte l'écoute de nouveau et ces appareils se reconnectent, sans redémarrage. Les comptes créés dans HotLoop sont conservés. Le choix est gardé dans la base de données, l'emporte sur `HOTLOOP_BROKER_ENABLED` et reste après un redémarrage et une mise à niveau ; la variable n'est que la valeur par défaut d'une installation qui n'a jamais choisi. L'entrée indique s'il tourne et, quand il est activé sans tourner, pourquoi (son port est pris par un autre broker de la machine). Chaque changement figure dans le journal système avec son auteur.
+
 ## Configuration
 
 | Variable | Par défaut | <span class="sr-only">Détails</span> |
 |---|---|---|
-| `HOTLOOP_BROKER_ENABLED` | `false` | La fonctionnalité est désactivée tant que ce n'est pas défini |
+| `HOTLOOP_BROKER_ENABLED` | `true` | Activé dans le binaire et le chart ; `false` désactive le broker. Un choix fait dans Réglages l'emporte |
 | `HOTLOOP_BROKER_LISTEN_ADDR` | `:1883` | Le listener TCP en clair |
 | `HOTLOOP_BROKER_TLS_ENABLED` | `false` | Ajoute un second listener TLS indépendant |
 | `HOTLOOP_BROKER_TLS_LISTEN_ADDR` | `:8883` | Utilisé seulement quand TLS est activé |

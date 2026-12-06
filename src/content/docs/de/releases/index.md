@@ -3,7 +3,7 @@ title: "Versionshinweise"
 description: "Was jede Version von HotLoop core, Flow, Cascade, HotLoop for CODESYS und Transmitter gebracht hat und was in der nächsten kommt, die neueste zuerst."
 ---
 
-Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hinweis, der als „kommt in der nächsten Version" markiert ist, beschreibt eine Version, die noch nicht erschienen ist, also ist nichts davon in dem, was Sie installiert haben. Die neueste Version von HotLoop core ist 4.25.7, die neueste von Flow ist 2.18.0 und die neueste von Cascade ist 1.6.1.
+Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hinweis, der als „kommt in der nächsten Version" markiert ist, beschreibt eine Version, die noch nicht erschienen ist, also ist nichts davon in dem, was Sie installiert haben. Die neueste Version von HotLoop core ist 4.25.7, die neueste von Flow ist 2.18.5 und die neueste von Cascade ist 1.6.3.
 
 ## HotLoop core
 
@@ -49,6 +49,11 @@ IoT, Edge, Gateway und Edge Relay erscheinen zusammen aus einem Tag, also teilen
 
 ## HotLoop Flow
 
+- [Versionshinweise: HotLoop Flow 2.18.5](/de/releases/flow-2-18-5/)
+- [Versionshinweise: HotLoop Flow 2.18.4](/de/releases/flow-2-18-4/)
+- [Versionshinweise: HotLoop Flow 2.18.3](/de/releases/flow-2-18-3/)
+- [Versionshinweise: HotLoop Flow 2.18.2](/de/releases/flow-2-18-2/)
+- [Versionshinweise: HotLoop Flow 2.18.1](/de/releases/flow-2-18-1/)
 - [Versionshinweise: HotLoop Flow 2.18.0](/de/releases/flow-2-18-0/)
 - [Versionshinweise: HotLoop Flow 2.17.2](/de/releases/flow-2-17-2/)
 - [Versionshinweise: HotLoop Flow 2.17.1](/de/releases/flow-2-17-1/)
@@ -89,6 +94,8 @@ IoT, Edge, Gateway und Edge Relay erscheinen zusammen aus einem Tag, also teilen
 
 ## HotLoop Cascade
 
+- [Versionshinweise: HotLoop Cascade 1.6.3](/de/releases/cascade-1-6-3/)
+- [Versionshinweise: HotLoop Cascade 1.6.2](/de/releases/cascade-1-6-2/)
 - [Versionshinweise: HotLoop Cascade 1.6.1](/de/releases/cascade-1-6-1/)
 - [Versionshinweise: HotLoop Cascade 1.6.0](/de/releases/cascade-1-6-0/)
 - [Versionshinweise: HotLoop Cascade 1.5.1](/de/releases/cascade-1-5-1/)

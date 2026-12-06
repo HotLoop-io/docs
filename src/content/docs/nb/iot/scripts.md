@@ -5,7 +5,7 @@ description: "Skriv en syklus én gang, gi den navn og kjør den fra en regel, s
 
 Et skript er en sekvens av trinn med et navn. CIP-syklusen. Spylingen av linja. Omstillingen til produkt B. Hvert anlegg har en håndfull prosedyrer det kjører nøyaktig likt hver gang, og dagen noen kopierer én inn i en fjerde automasjon og retter ett trinn i bare tre av dem, er dagen det biter deg. Så du skriver den én gang, gir den et navn, og alt som trenger den, kaller den ved det navnet: en operatør fra Skript-skjermen, en regel med et `call_script`-trinn, en agent med `run_script`, hva som helst gjennom `POST /api/services/script/turn_on`.
 
-Et skript snakker automasjonsspråket, kjører på den samme sekvenskjøreren som en regels handlinger, og hver skriving det gjør, går gjennom den ene skriveporten. Ingen bakdør. Det har aldri hatt noen.
+Et skript snakker automasjonsspråket, kjører på samme sekvenskjører som en regels handlinger, og hver skriving det gjør, går gjennom Safe writes. Ingen sidedør. Det har aldri hatt en.
 
 ## Slik ser ett ut
 
@@ -66,7 +66,7 @@ Kjøringen registrerer hvem som ba om den (`actor`), hvordan (`source`) og hva s
 
 `POST /api/scripts/{id}/run?dry_run=true`, **Sjekk først** i kjøreskuffen, eller `run_script` med `dryRun`. Feltene kontrolleres på samme måte, så gås hvert trinn gjennom mot anlegget slik det er akkurat nå:
 
-- hver `write_tag` og `call_service` legges fram for skriveportens egne kontroller (`CheckWrite`, `Services.Check`), den samme koden som den virkelige skrivingen kjører, så en prøvekjøring kan ikke si ja til noe den virkelige skrivingen ville avvist av en grunn prøvekjøringen ikke kontrollerte. Ingenting skrives, ingenting revideres;
+- hver `write_tag` og `call_service` legges fram for Safe writes sine egne kontroller (`CheckWrite`, `Services.Check`), den samme koden som den ekte skrivingen kjører, så en tørrkjøring ikke kan svare ja på noe den ekte skrivingen ville avvist av en grunn tørrkjøringen ikke sjekket. Ingenting skrives, ingenting revideres;
 - en `condition` evalueres nå, og en usann avslutter gjennomgangen der den ville avsluttet kjøringen;
 - en `set_variable` bindes, så trinnene etter den ser det de ville sett;
 - en `call_script` går gjennom skriptet den kaller, med trinnene nummerert under kallet (`3.1`, `3.2`);
@@ -126,7 +126,7 @@ Kjøremodusen holdes per prosess. To prosesser kan hver starte én kjøring av e
 
 ## API-et
 
-Hver rute, dens rettighet og svarene dens står i [HTTP-API-et](/nb/iot/api/#skript).
+Hver rute, dens rettighet og svarene dens står i [HTTP-API-et](/nb/iot/api/#scripts).
 
 | Rettighet | leser | operatør | administrator |
 |---|---|---|---|

@@ -9,7 +9,7 @@ Cascade fa dialogare l'impianto con tutto il resto. Un allarme, un webhook, una 
 
 ## Che cosa non fa
 
-**Non scrive sulle apparecchiature.** Cascade legge e si sottoscrive. Qualsiasi cosa muova una valvola o cambi un setpoint passa dal gate di scrittura di HotLoop, così il controllo del gate vede ogni scrittura, qualunque sia il flusso di lavoro che l'ha avviata. Un motore di flussi con una porta sul retro verso il PLC è il modo in cui un registro di controllo smette di essere onesto.
+**Non scrive sulle tue apparecchiature.** Cascade legge e si sottoscrive. Tutto ciò che muove una valvola o cambia un setpoint passa da Safe writes di HotLoop, quindi il suo audit vede ogni scrittura, qualunque sia il flusso di lavoro che l'ha avviata. Un motore di flussi con una porta sul retro verso il PLC è il modo in cui un registro di audit smette di essere onesto.
 
 **Non esegue JavaScript nei campi.** Le espressioni dei campi usano expr, lo stesso piccolo linguaggio delle automazioni di HotLoop. Non possono toccare il sistema operativo, la rete o il filesystem e terminano sempre. JavaScript vive in un solo posto, il passaggio Code, che gira in un processo separato e isolato, senza segreti, senza rete e senza filesystem. Tenerlo fuori da ogni altro campo tiene fuori anche l'esecuzione di codice remoto.
 

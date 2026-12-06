@@ -54,7 +54,7 @@ Une requête sans clé, avec une mauvaise clé, une clé révoquée ou expirée,
 
 `PATCH /settings` ne connaît ni l'un ni l'autre, donc un agent qui peut modifier les paramètres ne peut toujours pas réactiver les écritures.
 
-**Il n'écrit jamais sur les équipements.** `run_workflow` lance une vraie exécution, et ce que ses étapes font aux systèmes qu'elles appellent dépend des étapes. Tout ce qui déplace une vanne ou change une consigne passe par la porte d'écriture de HotLoop, si bien que l'audit de cette porte le voit, quelle que soit la personne qui a lancé le flux de travail.
+**Il n'écrit jamais sur les équipements.** `run_workflow` lance une vraie exécution, et ce que ses étapes font aux systèmes qu'elles appellent dépend des étapes. Tout ce qui déplace une vanne ou change une consigne passe par Safe writes de HotLoop, donc son audit le voit, quelle que soit la personne qui a lancé le flux de travail.
 
 ## Ce que dit le journal d'audit
 

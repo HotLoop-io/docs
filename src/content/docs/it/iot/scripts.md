@@ -5,7 +5,7 @@ description: "Scrivi un ciclo una volta, dagli un nome e avvialo da regola, sche
 
 Uno script è una sequenza di passi con un nome. Il ciclo CIP. Lo spurgo della linea. Il cambio verso il prodotto B. Ogni stabilimento ha una manciata di procedure che esegue ogni volta esattamente allo stesso modo, e il giorno in cui qualcuno ne copia una in una quarta automazione e corregge un passo solo in tre di esse è il giorno in cui ti morde. Quindi la scrivi una volta, le dai un nome, e tutto ciò che ne ha bisogno la chiama con quel nome: un operatore dalla schermata Script, una regola con un passo `call_script`, un agente con `run_script`, qualunque cosa tramite `POST /api/services/script/turn_on`.
 
-Uno script parla il linguaggio delle automazioni, gira sullo stesso esecutore di sequenze delle azioni di una regola, e ogni scrittura che fa passa dall'unico cancello di scrittura. Nessuna porta di servizio. Non ne ha mai avuta una.
+Uno script parla il linguaggio di automazione, gira sullo stesso esecutore di sequenze delle azioni di una regola, e ogni scrittura che fa passa da Safe writes. Nessuna porta laterale. Non ne ha mai avuta una.
 
 ## Com'è fatto
 
@@ -66,7 +66,7 @@ L'esecuzione registra chi l'ha chiesta (`actor`), come (`source`) e che cosa l'h
 
 `POST /api/scripts/{id}/run?dry_run=true`, **Controlla prima** nel pannello di esecuzione, oppure `run_script` con `dryRun`. I campi vengono controllati allo stesso modo, poi ogni passo viene percorso rispetto allo stabilimento com'è in questo momento:
 
-- ogni `write_tag` e `call_service` viene sottoposto ai controlli propri del cancello di scrittura (`CheckWrite`, `Services.Check`), lo stesso codice che esegue la scrittura vera, così una prova a vuoto non può dire sì a qualcosa che la scrittura vera rifiuterebbe per un motivo che la prova non ha controllato. Non viene scritto nulla, non viene registrato nulla;
+- ogni `write_tag` e `call_service` è sottoposto ai controlli propri di Safe writes (`CheckWrite`, `Services.Check`), lo stesso codice che esegue la scrittura vera, così una prova a secco non può dire sì a qualcosa che la scrittura vera rifiuterebbe per un motivo che la prova non ha controllato. Non si scrive nulla, non si registra nulla in audit;
 - una `condition` viene valutata adesso, e una falsa termina il percorso dove terminerebbe l'esecuzione;
 - un `set_variable` viene associato, così i passi successivi vedono ciò che vedrebbero;
 - un `call_script` percorre lo script che chiama, con i suoi passi numerati sotto la chiamata (`3.1`, `3.2`);
@@ -126,7 +126,7 @@ La modalità di esecuzione è mantenuta per processo. Due processi possono avvia
 
 ## L'API
 
-Ogni route, il suo permesso e le sue risposte sono in [l'API HTTP](/it/iot/api/#script).
+Ogni route, il suo permesso e le sue risposte sono in [l'API HTTP](/it/iot/api/#scripts).
 
 | Permesso | visualizzatore | operatore | amministratore |
 |---|---|---|---|

@@ -45,7 +45,7 @@ JSON en UTF-8, jusqu'à 4 MiB.
 
 **`exported`.** Quel produit et quelle version l'ont écrit, et quand. Pour la personne qui lit le fichier. Rien n'en est décidé : ce sont les types de cartes qui décident si un HotLoop peut afficher l'écran, et un type de carte inconnu est refusé par son nom.
 
-**`screen`.** L'écran Glass tel que l'API des écrans Glass le tient, sans la comptabilité propre à l'installation (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` est omise quand elle est vide. Les cartes sont dans l'ordre de lecture, chacune avec sa taille (`w` sur 12 colonnes, `h` en lignes) et son `config`, exactement comme [HotLoop Glass](/fr/iot/dashboards/#les-cartes) décrit chaque type. La mise en page est cela : un flux de cartes, jamais des coordonnées en pixels. Une carte symbols place ses symboles au pixel sur sa propre page, dans son config, et ses tuyaux (ce qui relie quel point de connexion de quel symbole, dans quel fluide, et le tag avec lequel il circule) sont dans le config à côté. Un trajet n'est jamais dans le fichier : la page le recalcule partout où l'écran s'ouvre, si bien qu'un P&ID revient dessiné comme il est parti.
+**`screen`.** L'écran Glass tel que l'API des écrans Glass le tient, sans la comptabilité propre à l'installation (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` est omise quand elle est vide. Les cartes sont dans l'ordre de lecture, chacune avec sa taille (`w` sur 12 colonnes, `h` en lignes) et son `config`, exactement comme [HotLoop Glass](/fr/iot/dashboards/#the-cards) décrit chaque type. La mise en page est cela : un flux de cartes, jamais des coordonnées en pixels. Une carte symbols place ses symboles au pixel sur sa propre page, dans son config, et ses tuyaux (ce qui relie quel point de connexion de quel symbole, dans quel fluide, et le tag avec lequel il circule) sont dans le config à côté. Un trajet n'est jamais dans le fichier : la page le recalcule partout où l'écran s'ouvre, si bien qu'un P&ID revient dessiné comme il est parti.
 
 **Les ressources sont à l'intérieur.** Un plan sur une carte de plan et l'arrière-plan d'une carte de symboles sont des URL de données PNG en base64 dans le `config` de la carte, donc un seul fichier est l'écran entier, et l'envoyer, c'est aussi envoyer l'image. Les limites sont celles de l'écran Glass : 700 Ko par image et 2 MiB par écran.
 
@@ -70,6 +70,10 @@ Un essai à blanc fait tout cela et n'enregistre rien. L'import est journalisé 
 ## Déplacer un écran
 
 Exportez sur la première installation. Sur la seconde, assurez-vous que les appareils et les tags que l'écran lit existent (ils portent des adresses qui appartiennent à l'usine, donc un fichier d'écran ne les emporte pas). Importez. Si les noms de tags diffèrent, associez-les dans la boîte de dialogue, ou associez l'appareil si seul cela diffère. L'écran s'ouvre sur la seconde installation tel qu'il était sur la première.
+
+## Un projet Perspective
+
+Un projet Ignition Perspective complet arrive sous forme de panneaux, beaucoup d'écrans à la fois, par [son propre import](/fr/iot/perspective-import/) et non par un fichier d'écran. Un panneau s'exporte et s'importe comme fichier d'écran, comme n'importe quelle autre carte.
 
 ## Une visualisation CODESYS
 

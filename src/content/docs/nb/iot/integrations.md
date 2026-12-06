@@ -13,7 +13,7 @@ Det finnes tre måter en enhet kommer inn i HotLoop på, og de er laget for å f
 | [Nettverksoppdagelse](/nb/iot/network-discovery/) | Nettverket, ved å bli lyttet til | Ingenting fra enheten; den forteller deg hva den hørte og hvordan HotLoop kunne snakke med den |
 | **Integrasjoner** (denne siden) | Du, med en adresse | En enhet som svarer på sin egen protokoll |
 
-En integrasjon skriver aldri til enheten, og ingenting den lager er armert. Et punkt som er funnet, er et punkt ingen ennå har bestemt skal kunne styres, så hver tag et oppsett lager, er skrivebeskyttet til noen armerer den, én om gangen, i tag-editoren, akkurat som en tag fra en hvilken som helst annen kilde.
+En integrasjon skriver aldri til enheten mens den settes opp, og ingenting den lager er armert. Et punkt som ble funnet, er et punkt ingen ennå har bestemt kan styres, så hver tag et oppsett lager er skrivebeskyttet til noen armerer den, én om gangen, i tag-editoren, akkurat som en tag fra enhver annen kilde. Når en person har armert en, skrives den gjennom Safe writes som alle tagger.
 
 ## Hva som finnes
 
@@ -38,7 +38,7 @@ Proben går gjennom system-gruppen, grensesnitttabellene, vertsressursene, lastt
 
 Alt annet agenten har, er fortsatt lesbart: sett det opp for hånd som en tag med OID-en som adresse. Se [SNMP-driveren](/nb/iot/protocols/#snmp) for hva en tag blir, hva et manglende objekt gjør, og hvorfor en feil v2c-community ser ut som en død enhet.
 
-SNMP er alltid skrivebeskyttet her. HotLoop sender ikke SET.
+Oppsettet leser bare. En tag du armerer, skrives med et SNMP SET, gjennom Safe writes: se [SNMP-driveren](/nb/iot/protocols/#snmp).
 
 ## BACnet/IP
 
@@ -48,7 +48,7 @@ Proben spør enheten hvem den er, leser objektlisten og leser hvert analoge, bin
 
 I notatene sier den hvor mange objekter som rapporterer en feil (de leser dårlig til enheten fjerner den) og hvor mange som er ute av drift (de leser usikkert, fordi verdien er den som ble skrevet til dem). Beskrivelsen til et multi-state-objekt lister tilstandene, og eksempelet viser tilstanden i tillegg til tallet.
 
-BACnet er alltid skrivebeskyttet her. HotLoop skriver ingen egenskap og når ingen enhet bak en BACnet-ruter: se [BACnet/IP-driveren](/nb/iot/protocols/#bacnetip) for hva som er dekket og ikke.
+Oppsettet leser bare. En tag du armerer, skrives med WriteProperty, gjennom Safe writes, med prioriteten adressen oppgir. HotLoop når ikke en enhet bak en BACnet-ruter: se [BACnet/IP-driveren](/nb/iot/protocols/#bacnetip) for hva som er dekket og ikke.
 
 ## CODESYS
 
@@ -92,7 +92,7 @@ Legitimasjon oppbevares som en enhets: forseglet i hvile når HotLoop har en for
 
 ## Hvor den sitter i produktet
 
-Probe og oppsett når over nettverket fra HotLoop-boksen, så begge trenger `devices.write`, det samme som å lagre en enhet. Å liste trenger `devices.read`. Alle produkter har dem. Rutene står i [HTTP-API-et](/nb/iot/api/#integrasjoner).
+Probe og oppsett når over nettverket fra HotLoop-boksen, så begge trenger `devices.write`, det samme som å lagre en enhet. Å liste trenger `devices.read`. Alle produkter har dem. Rutene står i [HTTP-API-et](/nb/iot/api/#integrations).
 
 ## Legge til en
 

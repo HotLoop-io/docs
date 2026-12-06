@@ -55,13 +55,21 @@ En bruker kan få en eksplisitt `permissions`-liste i stedet for en rolle, som *
 
 Tillatelser skrives som `resource.action`, `tags.write`, `alarms.ack`, eller et ressurs-jokertegn, `tags.*`, eller det globale jokertegnet `*`.
 
+## Sikkerhetsnivåer
+
+En rolle sier hva en person kan gjøre i HotLoop. Et **sikkerhetsnivå** sier hvilke skrivinger til utstyr en person kan gjøre, slik som i Ignition. Nivåer navngis med en sti, `Authenticated/Roles/Maintenance`, og en person har en liste av dem ved siden av rollen: i **Innstillinger, Brukere** (Rediger, Sikkerhetsnivåer), eller `securityLevels` på `POST /api/users` og `PUT /api/users/{username}`. En `PUT` som utelater feltet, beholder nivåene personen har; en tom liste tar dem bort.
+
+En tag kan kreve nivåer (`writeLevels` på taggen). Serveren avviser en skriving til den, uansett hvilken skjerm, klient eller token som gjør den, når personen ikke har noen av dem: `403`, med hvilke nivåer som trengs. Et nivå man har, oppfyller et påkrevd når det er det nivået eller ligger under det på stien, så en som har `Authenticated/Roles/Engineer` oppfyller en sjekk på `Authenticated/Roles`. En konto med tillatelsen `*` (administratorrollen) oppfyller alle nivåer, så ingen administrator mister noe. En vedlikeholdstekniker får akkurat vedlikeholdsskrivingene.
+
+En tag som lagres uten `writeLevels`, beholder de den har; en tom liste fjerner dem. Perspective-importen setter dem fra vaktene de gamle skjermene hadde ([Perspective import](/nb/iot/perspective-import/#sikkerhetsnivåer)). Nivåene står i påloggingssvaret og i `GET /api/auth/session`, så en skjerm kan vise eller skjule en kontroll; det er serveren som avviser.
+
 ## Kioskpaneler: PIN eller adgangskort, og utlogging ved inaktivitet
 
-På din egen datamaskin er du allerede innlogget: du skrev passordet én gang, og en skriving går rett gjennom skriveporten og logges på deg, som den alltid har gjort. Ingenting av det er endret. Et panel på veggen er ingens datamaskin. Hvis det er innlogget som `panel-3`, sier revisjonssporet «panel-3 åpnet ventilen», og det er ikke et revisjonsspor. Derfor logger et panel inn en person med PIN eller adgangskort, hver skriving er den personens, og panelet logger vedkommende ut når ingen rører det.
+På din egen datamaskin er du allerede pålogget: du skrev passordet ditt én gang, og en skriving går rett gjennom Safe writes og logger deg, som den alltid har gjort. Ingenting av det er endret. Et panel på veggen er ingens datamaskin. Hvis det er pålogget som `panel-3`, sier revisjonssporet «panel-3 åpnet ventilen», og det er ikke et revisjonsspor. Så et panel logger inn en person med en PIN eller et adgangskort, hver skriving er den personens, og panelet logger dem ut når ingen rører det.
 
 ### Hva operatøren ser
 
-Et panel er en fysisk skjerm: HotLoop åpnet på `/?screen=<name>` (se [HotLoop Glass](/nb/iot/dashboards/#roller-og-skjermer)). Når ingen er innlogget, viser det ett felt, «PIN eller adgangskort», og ingenting fra anlegget. Skriv PIN-koden og trykk Enter, eller skann adgangskortet. Panelet åpner Glass-skjermbildet sitt, med hvem som er innlogget og en **Logg ut**-knapp i hjørnet, fordi toppfeltet som vanligvis ville vist det, ikke finnes på et panel. Et trykk på en skriveknapp ber om bekreftelse og begrunnelse som ellers, og skrivingen registreres på den personen.
+Et panel er en fysisk skjerm: HotLoop åpnet på `/?screen=<name>` (se [HotLoop Glass](/nb/iot/dashboards/#roles-and-screens)). Når ingen er innlogget, viser det ett felt, «PIN eller adgangskort», og ingenting fra anlegget. Skriv PIN-koden og trykk Enter, eller skann adgangskortet. Panelet åpner Glass-skjermbildet sitt, med hvem som er innlogget og en **Logg ut**-knapp i hjørnet, fordi toppfeltet som vanligvis ville vist det, ikke finnes på et panel. Et trykk på en skriveknapp ber om bekreftelse og begrunnelse som ellers, og skrivingen registreres på den personen.
 
 Etter inaktivitetsgrensen, uten at noen rører skjermen, logger panelet personen ut og går tilbake til PIN-feltet. Serveren håndhever det i tillegg til siden: en kioskøkt som har vært inaktiv så lenge slettes, og en skriving som sendes etterpå med cookien blir avvist med `401`, så å lukke siden, eller en side som har hengt seg, lar ingen stå innlogget. Hvis panelet må brukes med passord, er «Bruk passord» under feltet den vanlige innloggingen, med de vanlige 12 timene og uten inaktivitetsgrense, fordi den er en persons egen innlogging.
 
@@ -113,7 +121,7 @@ Et feil passord eller en feil PIN telles mot **kontoen** det ble prøvd på. Ti 
 
 Bare admin. I grensesnittet er det **Innstillinger, Brukere**: hver konto med rolle, om den er på, og når den sist logget inn, med Legg til en bruker, Rediger (rolle, og å slå den av), Nytt passord og Slett. Ingenting tegnes for noen uten `users.manage`, eller når autentisering er av. En konto hvis tillatelser ble listet én og én vises som `custom` med hvor mange, og Rediger beholder listen med mindre du velger en rolle, som erstatter den. De samme tingene via REST-API-et:
 
-Et passord er 8 til 72 byte: 72 er bcrypts egen grense, og et lengre avvises med det oppgitt. Det fungerer likt over OPC UA (se [OPC UA-server](/nb/edge/opc-ua-server/#hvem-som-kan-logge-inn)); i tidligere versjoner kunne et passord over 64 byte logge inn her og ikke der.
+Et passord er 8 til 72 byte: 72 er bcrypts egen grense, og et lengre avvises med det oppgitt. Det fungerer likt over OPC UA (se [OPC UA-server](/nb/edge/opc-ua-server/#who-may-log-in)); i tidligere versjoner kunne et passord over 64 byte logge inn her og ikke der.
 
 ```sh
 # List
@@ -219,7 +227,7 @@ Før 4.15.1 kunne enhver innlogget bruker lese lagret enhetslegitimasjon via API
 
 ## Hva revisjonssporet registrerer
 
-Hver skriving gikk allerede gjennom `write_audit` med en `actor`-kolonne, se skriveporten i hoved-README. Den kolonnen kommer nå fra økten, ikke fra en topptekst, og ved et kioskpanel er økten personen som logget inn med PIN eller adgangskort:
+Hver skriving gikk allerede gjennom `write_audit` med en kolonne `actor`, se Safe writes i hoved-README-en. Den kolonnen kommer nå fra sesjonen, ikke fra en header, og på et kiosk-panel er sesjonen personen som logget inn med PIN eller adgangskort:
 
 ```
 > write_tag tag=press-01/Zone1_Temp value=99 reason="testing"
@@ -251,4 +259,3 @@ Det er av med mindre en offentlig nøkkel er konfigurert, og da fungerer alt ann
 Hva en god påstand gjør: personen får en bruker her første gang dashbordet går god for dem (navngitt etter adressen deres, uten passord, så det er ingenting å gjette), brukerens rolle følger det dashbordet sendte ved hver forespørsel, og revisjonssporet nevner dem. Hva en dårlig gjør: 401, og den legges ikke i det stille til side til fordel for en øktcookie som tilfeldigvis er der. Avvist blir en dårlig signatur, enhver annen algoritme enn ES256, et utløpt eller ennå ikke gyldig token, ett som lever lenger enn ti minutter, en feil utsteder, en annen apps eller tenants audience, et tenant-krav som er uenig med audience, en rolle som ikke er en av våre og et navn uten adresse.
 
 En lokal admin har det siste ordet om noen dashbordet slapp inn: deaktiver brukeren og de blir ute, og gi dem en eksplisitt tillatelsesliste og de beholder den. Skrivinger trenger fortsatt podens egne skrivebrytere; en påstand utvider dem aldri. Å logge ut av en økt dashbordet laget avslutter den ikke: tilgangen slutter ved neste forespørsel dashbordet slutter å signere.
-

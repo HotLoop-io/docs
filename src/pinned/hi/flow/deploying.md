@@ -3,6 +3,10 @@ title: "Flow को डिप्लॉय करना"
 description: "Helm से Kubernetes पर, Podman और Quadlet वाली मशीन पर, या सादे podman run से Flow, साथ में बैकअप और वह एक सीक्रेट जिसे आप कभी न खोएँ।"
 ---
 
+:::note[आने वाली बातें भी शामिल हैं]
+यह पेज HotLoop Flow {{flow}}, यानी सबसे नए रिलीज़, से भी नई कुछ बातें बताता है। इनमें से कुछ आपके इंस्टॉल किए हुए संस्करण में न हों। [रिलीज़ नोट्स](/hi/releases/) बताते हैं कि क्या बदला।
+:::
+
 अंदर आने के तीन रास्ते, सब एक ही इमेज से, `ghcr.io/hotloop-io/hotloop-flow`, जो amd64 और arm64 के लिए बनी है:
 
 | आपके पास है | इस्तेमाल करें |
@@ -119,12 +123,12 @@ uid 65532 के रूप में distroless nonroot, केवल-पढ़�
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | ख़ाली, ख़ाली, ख़ाली, `token`, ख़ाली, `token` | एक फ़्लो फ़ाइल को हर उस Flow इंस्टॉलेशन पर पुश करता है जो टेनेंट EmberNet में चलाता है, हर एक के बाद जाँच के साथ ([टेनेंट के स्टेशनों पर पुश करना](/hi/flow/stations/))। डैशबोर्ड, टेनेंट और दो Secret नामों, चारों मान सेट हों या कोई नहीं; कुछ के साथ रेंडर अस्वीकार हो जाता है। हर Secret में एक टोकन होता है और वह फ़ाइल के रूप में माउंट होता है, ConfigMap में कभी नहीं रखा जाता। डिप्लॉय टोकन वह है जो स्टेशन स्वीकार करते हैं और उसे `flows.read`, `flows.write` और `status.read` चाहिए। |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | ख़ाली, `url`, `flow`, `15s`, ttl का एक तिहाई, `5s` | फ़ेलओवर जोड़ी: दो इंस्टॉलेशन PostgreSQL में एक लीज़ साझा करते हैं, एक उपकरण पर लिखता है और दूसरा कार्यभार लेने तक अपने राइट रोके रखता है ([लीज़ वाला वार्म स्टैंडबाय](/hi/flow/failover/))। जब तक Secret का नाम न दिया जाए, बंद। Secret की कुंजी में PostgreSQL URL होता है और वह फ़ाइल के रूप में माउंट होता है, ConfigMap में कभी नहीं रखा जाता। |
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | `/data/audit.log` कब घूमता है, और घुमाई गई कितनी फ़ाइलें उसके पास रहती हैं। |
-| `tests.gate`, `tests.timeout` | बंद, `2m` | `true` ऐसे डिप्लॉय को अस्वीकार करता है जिसके फ़्लो `/data/flows.test.yaml` में फ़ेल होते हैं। डिफ़ॉल्ट रूप से बंद, क्योंकि जो गेट किसी ने माँगा नहीं वह रात 3 बजे उस कारण से डिप्लॉय फ़ेल कर देता है जिसके बारे में शिफ़्ट पर किसी ने सुना नहीं। |
-| `discovery.enabled`, `discovery.allowedCIDRs` | बंद, ख़ाली | स्कैन नोड। ख़ाली सूची के साथ चालू करने पर वह शुरू होने से इनकार करता है। |
-| `exec.enabled`, `exec.allowedCommands` | बंद, ख़ाली | exec नोड। वही नियम। |
+| `tests.gate`, `tests.timeout` | चालू, `2m` | `true` ऐसे डिप्लॉय को ठुकरा देता है जिसके फ़्लो `/data/flows.test.yaml` में फ़ेल हों। सूट न हो तो असफल होने को कुछ नहीं और डिप्लॉय आगे बढ़ता है। `false` बिना जाँच के डिप्लॉय करता है। |
+| `discovery.enabled`, `discovery.allowedCIDRs` | चालू, निजी रेंज | स्कैन नोड, सूची से बंधे हुए। उसे बदलने के लिए अपने नेटवर्क बताएँ। खाली सूची के साथ चालू करने पर यह शुरू होने से मना कर देता है। |
+| `exec.enabled`, `exec.allowedCommands` | चालू, फ़ील्ड टूल की छोटी सूची | exec नोड। सूची बदलने के लिए अपने कमांड बताएँ। वही नियम। |
 | `files.allowedPaths` | ख़ाली | `/data` के आगे अतिरिक्त ट्री जहाँ तक फ़ाइल नोड पहुँच सकते हैं। |
 | `secrets.mounts` | ख़ाली | केवल-पढ़ने के लिए माउंट होने वाले Secret, हर एक `{secretName, mountPath}`, tls-config की फ़ाइलों और `ew_credentialFiles` के लिए। हर पथ सीक्रेट के दायरे में जुड़ता है, फ़ाइल नोड के दायरे में कभी नहीं। |
-| `plugins.enabled` | बंद | [प्लगइन](/hi/flow/plugins/)। बंद होने पर कुछ रेंडर नहीं होता। चालू होने पर, `plugins.trustedKeys` ख़ाली हो तो हर प्लगइन अस्वीकार होता है। |
+| `plugins.enabled` | चालू | [प्लगइन](/hi/flow/plugins/)। चालू हो और `plugins.trustedKeys` खाली हो तो हर प्लगइन ठुकरा दिया जाता है। |
 | `plugins.trustedKeys`, `plugins.grants` | ख़ाली | वे पब्लिशर कुंजियाँ जिन पर भरोसा करना है, और हर प्लगइन नाम से क्या इस्तेमाल कर सकता है (`clock`, `random`, `context.flow`, `context.global`)। जो फ़्लो ऐसा प्लगइन इस्तेमाल करता है जो ज़्यादा माँगता है, वह डिप्लॉय फ़ेल कर देता है। |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | किसी एक प्लगइन नोड को दी जा सकने वाली सबसे ज़्यादा मेमोरी और सबसे लंबा समय। |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | ख़ाली, `/etc/hotloop-flow/plugins`, ख़ाली | प्लगइन फ़ाइलें कैसे पहुँचती हैं। वॉल्यूम नहीं: उन्हें डेटा वॉल्यूम पर `plugins/` में कॉपी करें। वॉल्यूम कोई भी Kubernetes वॉल्यूम स्रोत है (मौजूदा क्लेम, ConfigMap, Secret), `mountPath` पर केवल-पढ़ने के लिए माउंट, और `dir` उसके पीछे चलता है। |

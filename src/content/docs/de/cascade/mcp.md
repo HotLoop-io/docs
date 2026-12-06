@@ -54,7 +54,7 @@ Eine Anfrage ohne Schlüssel, mit einem falschen, widerrufenen oder abgelaufenen
 
 `PATCH /settings` kennt keinen der beiden, also kann ein Agent, der die Einstellungen bearbeiten darf, das Schreiben trotzdem nicht wieder einschalten.
 
-**Es schreibt nie auf Anlagen.** `run_workflow` startet eine echte Ausführung, und was ihre Schritte den Systemen antun, die sie aufrufen, liegt bei den Schritten. Alles, was ein Ventil bewegt oder einen Sollwert ändert, läuft über das Schreib-Gate von HotLoop, sodass dessen Audit es sieht, wer auch immer den Workflow gestartet hat.
+**Es schreibt nie auf Anlagen.** `run_workflow` startet eine echte Ausführung, und was die Schritte den Systemen antun, die sie aufrufen, liegt bei den Schritten. Alles, was ein Ventil bewegt oder einen Sollwert ändert, läuft über Safe writes von HotLoop, sodass dessen Audit es sieht, wer auch immer den Workflow gestartet hat.
 
 ## Was das Audit-Log sagt
 

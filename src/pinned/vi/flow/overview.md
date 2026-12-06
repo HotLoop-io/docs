@@ -3,9 +3,29 @@ title: "HotLoop Flow, công cụ luồng trực quan"
 description: "Công cụ luồng trực quan cho nhà máy trong một tệp nhị phân Go, mỗi hàng đợi có trần, bản triển khai xem xét được, luồng Node-RED hiện có nạp nguyên vẹn."
 ---
 
+:::note[Bao gồm cả những gì sắp có]
+Trang này cũng nói về một vài điểm mới hơn HotLoop Flow {{flow}}, bản phát hành mới nhất. Một phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết có gì thay đổi.
+:::
+
 **Đấu dây cho nhà máy. Xem xét nó như xem xét mã.**
 
 HotLoop Flow là công cụ luồng trực quan cho nhà máy, viết bằng Go. Bạn đấu nối cảm biến, broker, PLC và cơ sở dữ liệu trên một canvas, và nó chạy các đường nối đó trong một tệp nhị phân tĩnh đủ nhỏ cho một chiếc Pi, với bộ lập lịch không đổ khi một cảm biến bắt đầu gửi nhanh hơn thứ đọc nó.
+
+## Giải pháp thay thế Node-RED và giải pháp thay thế LabVIEW
+
+### Một giải pháp thay thế Node-RED bạn có thể đưa vào vận hành
+
+Node-RED mọc lan tràn đang tốn kém của bạn. HotLoop đưa chính các kết nối đó vào một hệ thống bạn sở hữu, với 18 driver gốc và HotLoop Glass cho các màn hình. [Dùng thử HotLoop miễn phí](https://docs.hotloop.io/flow/install/).
+
+### HMI Node-RED bạn có thể đưa vào vận hành
+
+Bạn đã xây các luồng. Giờ bạn cần một HMI Node-RED chịu được môi trường sản xuất. HotLoop Glass chính là HMI đó. [Dùng thử HotLoop miễn phí](https://docs.hotloop.io/flow/install/).
+
+### Cùng một việc, trên nhà máy của chính bạn
+
+Bạn muốn công việc của LabVIEW trên sàn nhà máy. HotLoop tương thích với LabVIEW và làm đúng việc đó: kết nối máy, lưu lịch sử và đưa một màn hình lên trình duyệt. [Dùng thử HotLoop miễn phí](https://docs.hotloop.io/flow/install/).
+
+[Giải pháp thay thế Node-RED](https://hotloop.io/node-red-alternative/) giữ nguyên `flows.json` của bạn, còn [giải pháp thay thế LabVIEW](https://hotloop.io/labview-alternative/) bắt đầu từ các VI của bạn trong FlowLab. Cả hai đều đọc nhà máy bạn đang vận hành.
 
 Trong một đêm tồi tệ, điều đó có nghĩa là:
 
@@ -17,7 +37,7 @@ Trong một đêm tồi tệ, điều đó có nghĩa là:
 
 Nó cũng chạy nguyên vẹn các luồng hiện có của bạn. Phần đó ở [bên dưới](/vi/flow/migrating-from-node-red/), vì đó là một tính năng, không phải điểm chính.
 
-Bản phát hành hiện tại là `2.18.0`. Image là `ghcr.io/hotloop-io/hotloop-flow:2.18.0` cho amd64 (arm64 theo sau ở 2.18.1), kho Helm là `https://hotloop.io/hotloop-flow/`, và [Triển khai Flow](/vi/flow/deploying/) có Kubernetes, Podman và Quadlet. Nó có 117 loại nút cho thông điệp và 39 cho sơ đồ FlowLab. Dùng tại nhà là miễn phí, cũng như việc dùng bởi trường học, tổ chức phi lợi nhuận và cơ quan nhà nước, và việc dùng qua EmberNet, một nền tảng đối tác, kể cả dùng cho kinh doanh, là không hạn chế, theo HotLoop Source License Agreement.
+Bản phát hành hiện tại là `{{flow}}`. Image là `ghcr.io/hotloop-io/hotloop-flow:{{flow}}` cho amd64 và arm64, kho Helm là `https://hotloop.io/hotloop-flow/`, và [Triển khai Flow](/vi/flow/deploying/) có Kubernetes, Podman và Quadlet. Nó có 117 loại nút cho thông điệp và 39 cho sơ đồ FlowLab. Dùng tại nhà là miễn phí, trường học, tổ chức phi lợi nhuận và cơ quan nhà nước cũng vậy, và dùng qua EmberNet, một nền tảng đối tác, kể cả dùng cho doanh nghiệp, không bị hạn chế, theo HotLoop Source License Agreement.
 
 ## Các con số
 

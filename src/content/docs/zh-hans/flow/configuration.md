@@ -3,6 +3,10 @@ title: "Flow 配置"
 description: "Flow 读取的每项设置、默认值、环境变量覆盖方式，以及错误的值在启动时会造成什么后果。"
 ---
 
+:::note[也涵盖即将推出的内容]
+本页也涉及一些比最新版本 HotLoop Flow 2.18.5 更新的内容。其中一部分可能不在您已安装的版本里。[发行说明](/zh-hans/releases/)说明了有哪些变化。
+:::
+
 声明式 YAML，可用环境变量覆盖。您无需运行它，就可以验证、比较、用 ConfigMap 生成它并对其进行推演，这就是配置文件该做到的一切，别无其他。下面的每个字段都是可选的，并按默认值显示。
 
 ```yaml
@@ -67,12 +71,12 @@ store:
     ackFlush: 100ms         # how long a delivered message waits to be marked done; 0s marks each one first
 
 discovery:
-  enabled: false
-  allowedCIDRs: []          # enabled with this empty is a startup error
+  enabled: true
+  allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: false
-  allowedCommands: []       # enabled with this empty is a startup error
+  enabled: true
+  allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
   allowedPaths: []          # extra trees on top of data.dir, which is always allowed
@@ -139,10 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_CONTEXT_PERSIST`, `HOTLOOP_FLOW_CONTEXT_FLUSH_INTERVAL` | 持久上下文。`false` 将其关闭；间隔是类似 `30s` 的时长。 |
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | 收集器的请求头，以逗号分隔的 `Name=value` 对，追加到文件中已有的之上。适用于不该放进 ConfigMap 的 API 密钥。 |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | 持久连线的磁盘配额，以及已送达的消息等待被标记为完成的时间。 |
-| `HOTLOOP_FLOW_TESTS_GATE` | `true` 开启[部署门禁](/zh-hans/flow/tests/#部署关卡)。 |
+| `HOTLOOP_FLOW_TESTS_GATE` | [部署关卡](/zh-hans/flow/tests/#部署关卡)，默认开启；`false` 将其关闭。 |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | 日志。 |
-| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | 发现节点。以逗号分隔的 CIDR。 |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | exec 节点。以逗号分隔的命令。 |
+| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | 发现节点，默认开启；`false` 将其关闭。以逗号分隔的 CIDR 会替换默认的私有网段。 |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | exec 节点，默认开启；`false` 将其关闭。以逗号分隔的命令会替换默认的现场工具。 |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | 插件所在位置，以及受信任的发布者密钥。以逗号分隔的密钥。 |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | 插件可以使用的内容：`name=cap,cap;name=cap`。 |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | 插件节点的内存上限和每条消息的时间上限。 |

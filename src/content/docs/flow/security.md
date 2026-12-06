@@ -5,6 +5,10 @@ description: "No login is a startup error, exec ships off, file nodes are fenced
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop Flow 2.18.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
 The rule underneath all of this: anyone who can deploy a flow can make the box do
 things, because that's what flows are for. So "who can deploy a flow" gets
 answered by the operator, and never by a default.
@@ -126,8 +130,9 @@ temp, fsync, rename, fsync the directory, three backups deep, so a power cut
 mid-save leaves you the old file or the new one, never half of each. If it ever
 reads a corrupt one, it falls back to a backup and says so out loud.
 
-**The discovery nodes are off by default** and bounded by an operator-configured
-CIDR allowlist. A hostname that resolves to one in-scope address and one
+**The discovery nodes are on by default** and bounded by a CIDR allowlist that
+starts as the private ranges a plant floor lives on, and that an operator
+replaces with their own networks. A hostname that resolves to one in-scope address and one
 out-of-scope address is refused outright, because otherwise DNS is just the way
 around the allowlist.
 

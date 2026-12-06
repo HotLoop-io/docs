@@ -14,7 +14,7 @@ roles that need it or to the one screen it lives on, and the old Board is just
 one of them.
 
 It is in HotLoop IoT, Edge and Gateway. The Edge Relay has no UI and no
-Glass screens. The Edge HMI is built out of this page and nothing else, which is
+Glass screens. Glass panel mode is built out of this page and nothing else, which is
 the reason the rest of it is the way it is.
 
 ## High performance HMI, built for ISA-101
@@ -41,7 +41,7 @@ tag, an entity, a script or a recipe, and the browser does what every other
 screen does with them. A write button posts to `POST /api/write`. An entity's
 controls call `POST /api/services`. A script button opens the Scripts screen's
 run prompt and a recipe card opens the Recipes screen's apply drawer. Every one
-of those has its own permission and meets the write gate, so a Glass screen can't
+of those has its own permission and meets Safe writes, so a Glass screen can't
 be a way round either. What `dashboards.write` guards is who decides what the
 buttons are, which is an engineer's call and is admin-only for the same reason
 writing a script is.
@@ -54,7 +54,7 @@ other screen does, down to the audit row.
 how wide it is out of twelve columns and how tall in rows, and knows nothing
 about where it lands. Twelve columns on a panel PC, six on a laptop with another
 window beside it, two on a tablet, one on a phone. A layout of pixel positions
-is right on exactly the screen it was drawn on, and the Edge HMI has to be right
+is right on exactly the screen it was drawn on, and Glass panel mode has to be right
 on whichever screen the machine has.
 
 The consequence: nobody ever builds the phone version. There isn't one.
@@ -214,7 +214,7 @@ Things worth knowing about the ones that aren't obvious:
 - **`setpoint`** is for a number somebody types: a temperature, a speed, a
   level. The field knows the tag's unit (or the card's `unit`) and its limits:
   `min` and `max` together, or the tag's own range when the card gives none. A
-  card can only narrow the tag's range, never widen it, because the write gate
+  card can only narrow the tag's range, never widen it, because Safe writes
   refuses a value outside the tag's range whatever a card says; a card that
   offers more is refused when the Glass screen is saved, and so is a card on a tag
   that holds text or a switch (use a `button` for those). Outside the limits, off
@@ -322,6 +322,64 @@ Things worth knowing about the ones that aren't obvious:
 - **`gauge`, `value`, `map`, `setpoint`** show "not on this gateway any more" if their tag
   is deleted after the Glass screen was saved, instead of a dial that never moves.
 
+## The panel card
+
+A `panel` card is a whole operator screen drawn the way an engineer laid it out:
+elements placed in a box (text, buttons, toggles, entries, bars, pictures, other
+boxes), each with the colors, text and visibility that follow the plant, and
+presses, releases and entries that do things. It is what a Perspective project
+comes across as ([Perspective import](/iot/perspective-import/)), and it is still
+a card: a screen file carries it, the roles that may open the Glass screen see it,
+and a card commands nothing of its own. Every write a button makes is a
+`POST /api/write` as the person who pressed it, and meets the same gate.
+
+The config keeps the text people wrote, so a screen file reads like the screen it
+came from:
+
+* `width`, `height`: the box the elements are placed in, scaled to the screen.
+* `root`: a box. A box places its children by fraction (`mode` percent, `pos` x, y,
+  w, h from 0 to 1) or by pixel (`fixed`). Element types: `box`, `text`, `button`,
+  `toggle`, `input`, `number`, `image`, `bar`, `alarms`, `alarmlog`, `view`, `spark`,
+  `flow`, `alarmbanner`.
+* `props`: what the element shows (`text`, `enabled`, `style`, and so on). A style is
+  an allowlist of CSS properties with no address in it.
+* `bind`: a property and the expression that drives it, for example
+  `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`.
+  The language has `tag`, `if`, `isGood`, `getBit`, `numberFormat`, `toStr`,
+  `replace`, `now`, `dateExtract`, `dateFormat`, `upper`, `isAuthorized` and a few
+  more, the operators `+ - * / % = != < <= > >= && || !`, and `{view.params.x}`,
+  `{view.custom.x}`, `{page.props.path}` and `{session.props.auth.user.userName}`
+  references. A tag with no good reading is a bad value, and `isGood` tells it apart.
+* `on`: an event (`action`, `press`, `release`, `cancel`, `leave`, `startup`,
+  `shutdown`) and the handler, a small Python: assignment, `if`, `for`, `def`,
+  calls, lists, dicts, slices, the arithmetic and bit operators. It reads and writes
+  tags, opens and closes popups, navigates, checks the person's security levels and
+  queries alarms. A handler that calls anything else cannot be saved.
+* `params`, `custom`: the panel's parameters and its own values, each with an
+  expression that keeps it current. A faceplate takes its parameters from whatever
+  opened it.
+* `path`, `route`, `hidden`, `popup`, `docks`: how the others open it, the address it
+  is a page at, whether the switcher lists it, how a popup opens, and the panels
+  drawn along its top and bottom.
+* `spark`: a small trend of one tag from the history (`props.tag` or a binding on
+  `tag`, `minutes`, `step`, `min`, `max`, `threshold`, `color`, `unit`, `format`), ending
+  at the reading the page holds now. `flow`: a track that moves while its `active`
+  binding is true (`direction` 1 or -1, `thickness`, `color`), still when it is not,
+  and still for a person who asks their device for less motion. `alarmbanner`: the
+  worst alarm standing, its priority by number and shape as well as color, the count
+  at each priority, and Acknowledge for whoever holds `alarms.ack` (`readOnly: true`
+  leaves the button off, for a wall board).
+* `themes`: the CSS custom properties a panel's styles read as `var(--name)`, one set
+  for `light` and one for `dark`, applied as the person switches theme. A panel with
+  one set draws it in both. `phone`: the `path` of the panel a screen under 700
+  pixels wide draws in its place, laid out for a phone at its natural size.
+* `tags`: which device each tag provider is. `[edge]A/B` is the tag `A/B` on the
+  device `tags.edge` names, so moving a panel to another PLC is one entry
+  (`remap.devices`).
+
+Saving parses everything and names every problem by element. A panel screen can be
+4 MiB with its pictures inside.
+
 ## The wall board
 
 The wall board is the Glass screen `wall`, kind `wall`. It is always there, it can't be
@@ -352,7 +410,7 @@ instead of showing something else.
 keyboard-wedge reader types it into the field), and the panel opens the
 Glass screen. Their name and a **Sign out** button sit in the corner, since the
 header that would show them is gone. Every write a button on that Glass screen makes
-goes through the write gate as that person, and the audit trail and the Logbook
+goes through Safe writes as that person, and the audit trail and the Logbook
 name them: "olga wrote 250 to line-02/Speed", not "panel-3". After fifteen minutes
 of nobody touching the screen (a setting) the panel signs them out and goes back
 to the field, and a write sent after that is refused. An admin gives each person
@@ -366,7 +424,7 @@ idle sign-out. A panel that was signed in with a standing operator account, the
 way a panel had to be run before PINs, still works and still writes as that
 account. Give a shared panel no such login.
 
-This is what the Edge HMI is: a Glass screen with `screens` set, on a machine that
+This is what Glass panel mode is: a Glass screen with `screens` set, on a machine that
 opens that address, with the people at it signing in by PIN or badge.
 
 ## Building

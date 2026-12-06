@@ -222,7 +222,7 @@ A helper is what rules act on and set:
    "service": "number.set_value", "data": {"value": 0}}}]}
 ```
 
-The rule's write to the tag goes through the write gate like any other, with
+The rule's write to the tag goes through Safe writes like any other, with
 the rule as the actor. `states['input_select.shift'] == 'B'` works in a
 condition, and a rule can set a helper with `call_service` the same way it sets
 a switch.

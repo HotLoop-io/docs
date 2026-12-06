@@ -3,6 +3,10 @@ title: "Configuration de Flow"
 description: "Chaque réglage que lit Flow, sa valeur par défaut, sa variable d'environnement et ce que fait une mauvaise valeur au démarrage."
 ---
 
+:::note[Couvre ce qui arrive]
+Cette page couvre aussi quelques nouveautés plus récentes que HotLoop Flow 2.18.5, la dernière version. Une partie peut ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+:::
+
 Du YAML déclaratif avec des surcharges par variables d'environnement. Vous pouvez le valider, le comparer, le générer à partir d'un ConfigMap et raisonner dessus sans l'exécuter, ce qui est tout ce qu'un fichier de configuration doit permettre, et rien de plus. Chaque champ ci-dessous est facultatif et indiqué avec sa valeur par défaut.
 
 ```yaml
@@ -67,12 +71,12 @@ store:
     ackFlush: 100ms         # how long a delivered message waits to be marked done; 0s marks each one first
 
 discovery:
-  enabled: false
-  allowedCIDRs: []          # enabled with this empty is a startup error
+  enabled: true
+  allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: false
-  allowedCommands: []       # enabled with this empty is a startup error
+  enabled: true
+  allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
   allowedPaths: []          # extra trees on top of data.dir, which is always allowed
@@ -139,10 +143,10 @@ L'environnement l'emporte sur le fichier, ce qui est le seul partage viable sur 
 | `HOTLOOP_FLOW_CONTEXT_PERSIST`, `HOTLOOP_FLOW_CONTEXT_FLUSH_INTERVAL` | Contexte persistant. `false` le désactive ; l'intervalle est une durée comme `30s`. |
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | En-têtes pour le collecteur, des paires `Name=value` séparées par des virgules, ajoutées à celles du fichier. Pour une clé d'API qui n'a rien à faire dans un ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | Le quota disque des fils durables et la durée pendant laquelle un message livré attend d'être marqué comme terminé. |
-| `HOTLOOP_FLOW_TESTS_GATE` | `true` active la [barrière de déploiement](/fr/flow/tests/#la-barrière-de-déploiement). |
+| `HOTLOOP_FLOW_TESTS_GATE` | La [barrière de déploiement](/fr/flow/tests/#la-barrière-de-déploiement), activée par défaut ; `false` la désactive. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Journalisation. |
-| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Nœuds de découverte. CIDR séparés par des virgules. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Le nœud exec. Commandes séparées par des virgules. |
+| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Nœuds de découverte, activés par défaut ; `false` les désactive. Les CIDR séparés par des virgules remplacent les plages privées par défaut. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Le nœud exec, activé par défaut ; `false` le désactive. Les commandes séparées par des virgules remplacent les outils de terrain par défaut. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | L'emplacement des plugins et les clés d'éditeur à approuver. Clés séparées par des virgules. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Ce que les plugins peuvent utiliser : `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | Les plafonds de mémoire et de temps par message d'un nœud de plugin. |

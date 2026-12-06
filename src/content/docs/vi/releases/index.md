@@ -3,7 +3,7 @@ title: "Ghi chú phát hành"
 description: "Mỗi bản phát hành của HotLoop core, Flow, Cascade, HotLoop for CODESYS và Transmitter đã mang gì, và bản kế tiếp sẽ mang gì, bản mới nhất đứng đầu."
 ---
 
-Mỗi bản phát hành có trang riêng, viết vào ngày nó ra. Một ghi chú đánh dấu "sẽ có trong bản phát hành tiếp theo" mô tả một bản chưa ra, nên không có gì trong đó nằm trong những gì bạn đã cài. Bản phát hành HotLoop core mới nhất là 4.25.7, bản Flow mới nhất là 2.18.0 và bản Cascade mới nhất là 1.6.1.
+Mỗi bản phát hành có trang riêng, viết vào ngày nó ra. Một ghi chú đánh dấu "sẽ có trong bản phát hành tiếp theo" mô tả một bản chưa ra, nên không có gì trong đó nằm trong những gì bạn đã cài. Bản phát hành HotLoop core mới nhất là 4.25.7, bản Flow mới nhất là 2.18.5 và bản Cascade mới nhất là 1.6.3.
 
 ## HotLoop core
 
@@ -49,6 +49,11 @@ IoT, Edge, Gateway và Edge Relay phát hành cùng nhau từ một tag, nên d�
 
 ## HotLoop Flow
 
+- [Ghi chú phát hành: HotLoop Flow 2.18.5](/vi/releases/flow-2-18-5/)
+- [Ghi chú phát hành: HotLoop Flow 2.18.4](/vi/releases/flow-2-18-4/)
+- [Ghi chú phát hành: HotLoop Flow 2.18.3](/vi/releases/flow-2-18-3/)
+- [Ghi chú phát hành: HotLoop Flow 2.18.2](/vi/releases/flow-2-18-2/)
+- [Ghi chú phát hành: HotLoop Flow 2.18.1](/vi/releases/flow-2-18-1/)
 - [Ghi chú phát hành: HotLoop Flow 2.18.0](/vi/releases/flow-2-18-0/)
 - [Ghi chú phát hành: HotLoop Flow 2.17.2](/vi/releases/flow-2-17-2/)
 - [Ghi chú phát hành: HotLoop Flow 2.17.1](/vi/releases/flow-2-17-1/)
@@ -89,6 +94,8 @@ IoT, Edge, Gateway và Edge Relay phát hành cùng nhau từ một tag, nên d�
 
 ## HotLoop Cascade
 
+- [Ghi chú phát hành: HotLoop Cascade 1.6.3](/vi/releases/cascade-1-6-3/)
+- [Ghi chú phát hành: HotLoop Cascade 1.6.2](/vi/releases/cascade-1-6-2/)
 - [Ghi chú phát hành: HotLoop Cascade 1.6.1](/vi/releases/cascade-1-6-1/)
 - [Ghi chú phát hành: HotLoop Cascade 1.6.0](/vi/releases/cascade-1-6-0/)
 - [Ghi chú phát hành: HotLoop Cascade 1.5.1](/vi/releases/cascade-1-5-1/)

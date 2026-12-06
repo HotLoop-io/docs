@@ -7,8 +7,8 @@ sidebar:
 editUrl: false
 ---
 
-:::note[4.24.4 er ute]
-Fire produkter fra én tag: [IoT](/nb/iot/overview/), [Edge](/nb/edge/overview/), Gateway og [Edge Relay](/nb/edge-relay/overview/), hvert med eget image og eget chart. Alle fire bygges for amd64 og arm64 i 4.24.4, og de tre små også for arm/v7. Gateway beholder `ghcr.io/hotloop-io/hotloop:4.24.4` og chartet `hotloop` fra `https://hotloop.io/hotloop`, og begge kan hentes uten innlogging. [Installer det](/nb/gateway/install/). Er du på 4.18.11? Det er en `helm upgrade`, og agenter kan skrive etterpå, så les de to endringene. Er du på 4.17.0? Det er en vanlig `helm upgrade`, men ikke med `--reuse-values`, og et par standardverdier har flyttet seg. Er du på 4.16.0 eller 4.3.1? Da går du via 4.17.0 først. Uansett: [les oppgraderingen først](/nb/gateway/upgrading/). Det er bedre å finne ut av dette her enn av en rollout som står fast.
+:::note[4.25.7 er ute]
+Fire produkter fra én tag: [IoT](/nb/iot/overview/), [Edge](/nb/edge/overview/), Gateway og [Edge Relay](/nb/edge-relay/overview/), hvert med eget image og eget chart. Alle fire bygges for amd64 og arm64 i 4.25.7, og de tre små også for arm/v7. Gateway beholder `ghcr.io/hotloop-io/hotloop:4.25.7` og chartet `hotloop` fra `https://hotloop.io/hotloop`, og begge kan hentes uten innlogging. [Installer det](/nb/gateway/install/). Er du på 4.18.11? Det er en `helm upgrade`, og agenter kan skrive etterpå, så les de to endringene. Er du på 4.17.0? Det er en vanlig `helm upgrade`, men ikke med `--reuse-values`, og et par standardverdier har flyttet seg. Er du på 4.16.0 eller 4.3.1? Da går du via 4.17.0 først. Uansett: [les oppgraderingen først](/nb/gateway/upgrading/). Det er bedre å finne ut av dette her enn av en rollout som står fast.
 :::
 
 HotLoop Gateway leser anlegget ditt. Den henter data fra PLS-er og servere i deres eget protokollspråk, lagrer hver måling og kvaliteten i en historian, utløser ISA-18.2-alarmer som kan varsle en telefon, kjører automasjoner mot alt sammen og gir hele anlegget til agenter via MCP. Én lokasjon kjører ett chart, Gateway og databasen, i stedet for en historian, en alarmserver, en regelmotor og en haug med lim, som hver svikter på sin egen tid.
@@ -27,7 +27,7 @@ MQTT-historianen lagrer hvert topic. ISA-18.2 alarmstyring tar vare på hver hen
 
 ## Hvor du begynner
 
-Grunnmuren, i 4.24.4 og i alle utgivelser tilbake til 4.16.0:
+Grunnmuren, i 4.25.7 og i alle utgivelser tilbake til 4.16.0:
 
 - [Installasjon](/nb/gateway/install/) er Helm fra det publiserte chartet eller Podman Quadlet på en boks, nøkkelen du må sikkerhetskopiere og de få verdiene du setter før et ekte anlegg ser det.
 - [Oppgradering](/nb/gateway/upgrading/) er framgangsmåten som beholder dataene dine, fra 4.17.0, 4.16.0 eller 4.3.1, og hver API-endring et skript kommer til å snuble i.
@@ -72,7 +72,7 @@ Nytt i 4.17.0, og ikke i 4.16.0:
 
 HotLoop er én kodebase levert som fire produkter, alle utgitt sammen fra én tag: IoT, Edge, Gateway og Edge Relay. Gateway er toppen: alt i IoT og Edge, pluss flåtestyring, oppsummeringer på tvers av lokasjoner og planlagte rapporter. Funksjoner skiller produktene. Protokoller gjør aldri det: alle produkter snakker alle protokollene vi har, så ingen må kjøpe seg opp et nivå for å lese PLS-en på benken sin. [Produktlinjen](/nb/products/) viser hva hvert produkt har.
 
-Alle fire kan installeres i dag, alle i 4.24.4. Relayet har eget image og eget chart, omtrent 15 MB mot Gateways 37, uten database og uten grensesnitt. Flåtestyringen i Gateway sporer og styrer hvert registrerte relay fra Flåte-skjermbildet, og alle kontrollene finnes også i API-et (`/api/fleet`).
+Alle fire kan installeres i dag, alle i 4.25.7. Relayet har eget image og eget chart, omtrent 15 MB mot Gateways 37, uten database og uten grensesnitt. Flåtestyringen i Gateway sporer og styrer hvert registrerte relay fra Flåte-skjermbildet, og alle kontrollene finnes også i API-et (`/api/fleet`).
 
 Bruker du det på et anlegg? [Bruke HotLoop i en bedrift](/nb/business/) forklarer lisensiering og hvordan du når oss.
 
@@ -80,6 +80,8 @@ Bruker du det på et anlegg? [Bruke HotLoop i en bedrift](/nb/business/) forklar
 
 Hver utgivelse har egne notater, og detaljene står i notatene, så de er på ett sted og ikke to.
 
+- [4.25.0](/nb/releases/hotloop-4-25-0/): et Ignition Perspective-prosjekt kommer inn som Glass som kjører linjen, sikkerhetsnivåer avgjør hvem som kan gjøre hvilken skriving til utstyr, OPC UA-serveren tar imot skrivinger gjennom Safe writes, en sikkerhetskopi kan gjenopprettes på en Gateway i drift, og OPC UA PubSub-nøklene roterer av seg selv. Denne utgaven er bare for amd64, og 4.25.1 er det ene lille steget som bygger arm-avbildningene.
+- [4.24.6](/nb/releases/hotloop-4-24-6/): hver funksjon har ett navn i menyen, skjermene og hjelpeteksten, på alle fjorten språk. Denne utgaven er bare for amd64, og 4.24.7 er det ene lille steget som bygger arm-avbildningene.
 - [4.24.0](/nb/releases/hotloop-4-24-0/): skjermer er P&ID-er, med tanker, pumper og ventiler forbundet med rør som legger ruten sin selv i rette vinkler, fører et medium og legger seg om når et symbol flyttes; en CODESYS-PLS-s egne alarmer vises i alarmlisten og en kvittering går tilbake til PLS-en; en skriptkjøring tar alltid slutt, og datavolumet til en maskin kan alltid leses. Denne builden er bare amd64, og neste versjon er det ene lille hoppet som bygger arm-avbildningene.
 - [4.23.6](/nb/releases/hotloop-4-23-6/): UniFi Protect, Access og PDU-uttak, en Shelly-enhet, sikkerhet og metadata for OPC UA PubSub, en taus Modbus-enhet som leser dårlig på hvert punkt, og de ferdige funksjonene på fra første oppstart, med alarmkanalene og edge-publisereren som venter på et mål under Innstillinger. Den har også endringene fra 4.23.4 og 4.23.5, fordi ingen av dem ble publisert. Denne builden er bare amd64, og neste versjon er det ene lille hoppet som bygger arm-avbildningene.
 - [4.23.3](/nb/releases/hotloop-4-23-3/): hvilket som helst symbol på hvilken som helst skjerm kan vises og males av en regel på en tag, og en WebVisu-skjerm beholder skjulingen og alarmfargene sine når den kommer over. Denne builden er bare amd64.

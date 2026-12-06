@@ -3,9 +3,9 @@ title: "Xuất bản Sparkplug và lưu rồi chuyển tiếp"
 description: "Xuất bản mọi thứ một máy đọc được lên Gateway trung tâm dưới dạng nút biên Sparkplug B, đệm xuống đĩa khi đường truyền đứt và phát lại theo đúng thứ tự."
 ---
 
-Edge Publish, từ 4.5.0, biến HotLoop thành một **nút biên** Sparkplug B, xuất bản mọi thứ nó đọc được lên một Gateway trung tâm qua MQTT, theo chiều ngược lại với trình điều khiển MQTT hiện có, vốn tiếp nhận Sparkplug với vai trò máy chủ chính. Đây là ý nghĩa của việc chạy nó.
+Xuất bản Sparkplug, từ 4.5.0, biến HotLoop thành một **nút biên** Sparkplug B, xuất bản mọi thứ nó đọc lên một Gateway trung tâm qua MQTT, theo chiều ngược với driver MQTT hiện có vốn tiêu thụ Sparkplug như một host chính. Đây là ý nghĩa của việc vận hành nó.
 
-Edge publish mặc định bật trong Gateway và Edge và nghỉ cho đến khi có broker và một nhóm Sparkplug, từ chart hoặc biến môi trường, hoặc do quản trị viên nhập trong Cài đặt, "Nơi báo động và số đọc được gửi tới" (xem [Thông báo báo động](/vi/iot/notifications/#báo-động-đi-đâu-cài-đặt)). Những gì lưu ở đó được ưu tiên, và được đọc khi HotLoop khởi động, vì publisher sở hữu tệp hàng đợi và nút. Nếu chưa có gì được đặt, nó không phát hành gì và không ngăn HotLoop khởi động.
+Xuất bản Sparkplug được bật theo mặc định trong Gateway và Edge và nằm im cho đến khi có broker và nhóm Sparkplug, từ chart hoặc môi trường, hoặc do quản trị viên nhập ở Cài đặt, "Báo động và số đọc đi đâu" (xem [Thông báo báo động](/vi/iot/notifications/#báo-động-đi-đâu-cài-đặt)). Những gì lưu ở đó được ưu tiên và được đọc khi HotLoop khởi động, vì bên xuất bản sở hữu tệp hàng đợi và nút. Không có gì được nhập thì nó không xuất bản gì và không ngăn HotLoop khởi động.
 
 Khi bật tính năng này, nó chạy ngay trong cùng tiến trình Gateway, vẫn kết nối với TimescaleDB, hữu ích khi một địa điểm muốn có cả giao diện và lịch sử của Gateway đầy đủ ngay tại chỗ lẫn đường lên một Gateway trung tâm. Việc quản lý đội thiết bị cho nhiều Edge Relay có từ 4.7.0 (theo dõi, dựa trên Birth và Death của chúng) và 4.8.0 (đẩy cấu hình); xem trang quản lý đội thiết bị.
 
@@ -91,11 +91,15 @@ Bộ phân xử từng báo 4.000 đến 6.000 bản trùng trong một lần ch
 
 HotLoop đã được chạy với thiết bị thật và máy chủ thật, và trên phần cứng thật vào 2026-11-17.
 
+## Tắt và bật
+
+Quản trị viên tắt hoặc bật lại nó từ Cài đặt, Dịch vụ tích hợp, hoặc bằng `save_settings` của MCP (`ui.edgePublishEnabled`, true hoặc false). Đó là cùng một công tắc với đích đã lưu của bên xuất bản Edge, nên Cài đặt, Đích và thẻ này luôn khớp nhau. Tắt thì ngừng xuất bản và giữ mọi thứ đã đệm trên đĩa; bật thì bắt đầu lại từ đích như đang lưu, và những gì đã đệm đi ra trước, theo thứ tự, khi đường lên trả lời. Khi đang tắt, không có gì được thu cho đường lên. Lựa chọn được lưu trong cơ sở dữ liệu, ưu tiên hơn `HOTLOOP_EDGE_PUBLISH_ENABLED`, và giữ qua khởi động lại và nâng cấp; biến chỉ là mặc định cho một bản cài chưa từng chọn. Mục này cho biết nó có đang chạy không, và khi bật mà không chạy thì vì sao (chưa nhập broker hoặc nhóm). Mỗi thay đổi được ghi vào nhật ký hệ thống cùng người thực hiện.
+
 ## Cấu hình
 
 | Biến | Mặc định | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
-| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `false` | Tính năng tắt cho đến khi biến này được đặt |
+| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `true` | Bật trong binary và chart; nó xuất bản khi đã nhập broker và nhóm. Lựa chọn trong Cài đặt được ưu tiên |
 | `HOTLOOP_EDGE_PUBLISH_BROKER` | không có | Chỉ tên máy, `host:port`, hoặc một URL đầy đủ |
 | `HOTLOOP_EDGE_PUBLISH_GROUP` | không có | Id nhóm Sparkplug |
 | `HOTLOOP_EDGE_PUBLISH_NODE` | tên máy của Pod | Id nút Sparkplug |

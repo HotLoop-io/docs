@@ -5,6 +5,10 @@ description: "Flow su Kubernetes con Helm, su una macchina con Podman e Quadlet,
 editUrl: false
 ---
 
+:::note[Include ciò che sta per arrivare]
+Questa pagina descrive anche alcune novità più recenti di HotLoop Flow 2.18.5, l'ultima versione. Una parte potrebbe non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+:::
+
 Tre modi per entrare, tutti con la stessa immagine, `ghcr.io/hotloop-io/hotloop-flow`, compilata per amd64 e arm64:
 
 | Avete | Usate |
@@ -46,7 +50,7 @@ Per sceglierle voi:
 
 ```bash
 helm install line3-flows hotloop-flow/hotloop-flow \
-  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   --set hotloopFlow.credentialSecret="$(openssl rand -hex 32)"
 ```
 
@@ -121,12 +125,12 @@ Su un pod che eseguite voi stessi, montate il PEM e impostate `HOTLOOP_FLOW_ASSE
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | vuoto, vuoto, vuoto, `token`, vuoto, `token` | Invia un file di flussi a ogni installazione Flow che il tenant esegue in EmberNet, con una verifica dopo ciascuna ([Invio alle stazioni di un tenant](/it/flow/stations/)). Tutti e quattro i valori della dashboard, del tenant e dei due nomi di Secret sono impostati o nessuno; un render con solo alcuni viene rifiutato. Ogni Secret contiene un token ed è montato come file, mai messo nel ConfigMap. Il token di deploy è quello che le stazioni accettano e richiede `flows.read`, `flows.write` e `status.read`. |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | vuoto, `url`, `flow`, `15s`, un terzo del ttl, `5s` | Una coppia di failover: due installazioni condividono un lease in un PostgreSQL, una scrive sulle apparecchiature e l'altra trattiene le proprie scritture finché non subentra ([Standby caldo con un lease](/it/flow/failover/)). Disattivato finché il Secret non è nominato. La chiave del Secret contiene l'URL PostgreSQL ed è montata come file, mai messa nel ConfigMap. |
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | Quando `/data/audit.log` ruota, e quanti file ruotati restano accanto. |
-| `tests.gate`, `tests.timeout` | disattivato, `2m` | `true` rifiuta un deploy i cui flussi falliscono `/data/flows.test.yaml`. Disattivato per impostazione predefinita, perché un gate che nessuno ha chiesto fa fallire un deploy alle 3 di notte per un motivo di cui nessuno del turno ha mai sentito parlare. |
-| `discovery.enabled`, `discovery.allowedCIDRs` | disattivato, vuoto | I nodi scan. Attivati con una lista vuota, rifiuta di avviarsi. |
-| `exec.enabled`, `exec.allowedCommands` | disattivato, vuoto | Il nodo exec. Stessa regola. |
+| `tests.gate`, `tests.timeout` | attivo, `2m` | `true` rifiuta un rilascio i cui flussi falliscono `/data/flows.test.yaml`. Senza suite non c'è nulla che fallisca e il rilascio procede. `false` rilascia senza verificare. |
+| `discovery.enabled`, `discovery.allowedCIDRs` | attivo, gli intervalli privati | I nodi di scansione, limitati dalla lista. Indica le tue reti per sostituirla. Attivo con una lista vuota si rifiuta di avviarsi. |
+| `exec.enabled`, `exec.allowedCommands` | attivo, una breve lista di strumenti da campo | Il nodo exec. Indica i tuoi comandi per sostituire la lista. Stessa regola. |
 | `files.allowedPaths` | vuoto | Alberi aggiuntivi che i nodi file possono raggiungere oltre `/data`. |
 | `secrets.mounts` | vuoto | Secret da montare in sola lettura, ciascuno `{secretName, mountPath}`, per i file di un tls-config e `ew_credentialFiles`. Ogni percorso entra nell'ambito dei segreti e mai in quello dei nodi file. |
-| `plugins.enabled` | disattivato | [Plugin](/it/flow/plugins/). Disattivato non produce nulla. Attivato, con `plugins.trustedKeys` vuoto, ogni plugin viene rifiutato. |
+| `plugins.enabled` | attivo | [Plugin](/it/flow/plugins/). Attivo, con `plugins.trustedKeys` vuoto, ogni plugin viene rifiutato. |
 | `plugins.trustedKeys`, `plugins.grants` | vuoto | Le chiavi dei publisher a cui credere, e ciò che ogni plugin può usare per nome (`clock`, `random`, `context.flow`, `context.global`). Un flusso che usa un plugin che chiede di più fa fallire il deploy. |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | La massima memoria e il massimo tempo che si possono dare a un singolo nodo plugin. |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | vuoto, `/etc/hotloop-flow/plugins`, vuoto | Come arrivano i file dei plugin. Nessun volume: copiateli in `plugins/` sul volume dei dati. Un volume è qualsiasi origine di volume Kubernetes (un claim esistente, un ConfigMap, un Secret), montata in sola lettura in `mountPath`, e `dir` la segue. |
@@ -148,7 +152,7 @@ Serve un Podman che includa Quadlet (esiste `/usr/libexec/podman/quadlet`). I pa
 **1. Tenete i due segreti fuori dal file di unità.** I segreti Podman vivono fuori da esso, così l'unità può essere copiata, committata e revisionata senza portare con sé nulla di importante.
 
 ```bash
-printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 \
+printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 \
   hash-password -password 'something-long')" | podman secret create hotloop-flow-admin-hash -
 printf '%s' "$(openssl rand -hex 32)" | podman secret create hotloop-flow-credential-secret -
 ```
@@ -165,7 +169,7 @@ After=network-online.target
 
 [Container]
 ContainerName=hotloop-flow
-Image=ghcr.io/hotloop-io/hotloop-flow:2.18.0
+Image=ghcr.io/hotloop-io/hotloop-flow:2.18.5
 PublishPort=1880:1880
 Volume=hotloop-flow-data:/data
 Environment=HOTLOOP_FLOW_ADMIN_USER=admin
@@ -232,9 +236,9 @@ Per provare, non per far girare una linea:
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
-  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.18.0
+  ghcr.io/hotloop-io/hotloop-flow:2.18.5
 ```
 
 Poi aprite <http://localhost:1880>. Quel segreto delle credenziali è nuovo a ogni esecuzione del comando, quindi una credenziale salvata in un'esecuzione non può essere letta nella successiva. Va bene per dare un'occhiata. È esattamente per questo che l'installazione Quadlet lo tiene in un segreto Podman.

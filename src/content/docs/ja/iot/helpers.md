@@ -33,7 +33,7 @@ POST /api/helpers
  "options": {"min": 0, "max": 5000, "step": 50, "initial": 1000}}
 ```
 
-`entity_id` は、指定しなければ名前から作られます(`input_number.batch_target`)。`PUT /api/helpers/{entity_id}` で名前、アイコン、単位、オプションを変更し、`DELETE /api/helpers/{entity_id}` で値ごと削除します。API 全体は [HTTP API](/ja/iot/api/#ヘルパー)にあります。
+`entity_id` は、指定しなければ名前から作られます(`input_number.batch_target`)。`PUT /api/helpers/{entity_id}` で名前、アイコン、単位、オプションを変更し、`DELETE /api/helpers/{entity_id}` で値ごと削除します。API 全体は [HTTP API](/ja/iot/api/#helpers)にあります。
 
 ヘルパーの現在の値がオプションの範囲外になる変更は拒否されます。範囲を値より狭くする、選択中の項目を削除する、といった場合です。先に値を設定するか、その値を含むオプションを選んでください。値が、合わせるために動かされることはありません。
 
@@ -129,4 +129,4 @@ system timer finished: active -> idle, due at 2026-09-27T21:10:00Z
    "service": "number.set_value", "data": {"value": 0}}}]}
 ```
 
-ルールによるタグへの書き込みは、他の書き込みと同じように、ルールを実行者として書き込みゲートを通ります。条件では `states['input_select.shift'] == 'B'` が使え、ルールはスイッチを操作するのと同じように、`call_service` でヘルパーを設定できます。
+ルールによるタグへの書き込みも、ほかの書き込みと同じようにSafe writesを通り、実行者はそのルールになります。条件では `states['input_select.shift'] == 'B'` が使え、ルールはスイッチを操作するのと同じ方法で `call_service` を使ってヘルパーを設定できます。

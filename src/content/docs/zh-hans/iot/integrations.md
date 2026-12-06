@@ -13,7 +13,7 @@ description: "把 HotLoop 指向您知道地址的设备，查看实际内容，
 | [网络发现](/zh-hans/iot/network-discovery/) | 网络，通过被监听 | 不需要设备做任何事；它会告诉您它听到了什么，以及 HotLoop 如何与它通信 |
 | **集成**（本页） | 您，提供一个地址 | 一台能用自身协议应答的设备 |
 
-集成从不向设备写入，它创建的任何东西都没有启用写入。找到的点是还没有人决定可以对其下达命令的点，所以设置创建的每个变量都是只读的，直到有人在变量编辑器里逐个启用它，与来自任何其他来源的变量一样。
+集成在设置期间绝不会向设备写入，它创建的任何东西都没有启用。找到的点是还没有人决定可以对其下达命令的点，所以设置创建的每个标签，都和其他来源的标签一样，在有人于标签编辑器中逐个启用之前是只读的。一旦有人启用了某个标签，它就和任何标签一样通过 Safe writes 写入。
 
 ## 目前有哪些
 
@@ -38,7 +38,7 @@ description: "把 HotLoop 指向您知道地址的设备，查看实际内容，
 
 代理拥有的其他一切仍然可读：请手工设置为一个地址是 OID 的变量。关于变量会变成什么、缺失的对象会怎样，以及错误的 v2c community 为什么看起来像设备已死，请参见 [SNMP 驱动](/zh-hans/iot/protocols/#snmp)。
 
-这里的 SNMP 始终是只读的。HotLoop 不发送 SET。
+设置只读取。您启用的标签通过 Safe writes 用 SNMP SET 写入：参见 [SNMP 驱动](/zh-hans/iot/protocols/#snmp)。
 
 ## BACnet/IP
 
@@ -48,7 +48,7 @@ description: "把 HotLoop 指向您知道地址的设备，查看实际内容，
 
 它会在备注中说明有多少对象报告故障（在设备清除之前读为坏值），以及有多少处于停用状态（读为不确定，因为其值是写入它们的值）。多状态对象的描述会列出它的各个状态，它的采样除了数字还会显示状态。
 
-这里的 BACnet 始终是只读的。HotLoop 不写入属性，也不会到达 BACnet 路由器后面的设备：哪些被覆盖、哪些没有，请参见 [BACnet/IP 驱动](/zh-hans/iot/protocols/#bacnetip)。
+设置只读取。您启用的标签通过 Safe writes，以其地址所指定的优先级用 WriteProperty 写入。HotLoop 无法到达 BACnet 路由器后面的设备：哪些支持、哪些不支持，参见 [BACnet/IP 驱动](/zh-hans/iot/protocols/#bacnetip)。
 
 ## CODESYS
 
@@ -92,7 +92,7 @@ CODESYS 设备每秒读取一次，也就是驱动请求运行时的 OPC UA 服�
 
 ## 它在产品中的位置
 
-探测和设置从 HotLoop 主机跨网络访问，所以两者都需要 `devices.write`，与保存设备相同。列出需要 `devices.read`。每个产品都带有它们。路由见 [HTTP API](/zh-hans/iot/api/#集成)。
+探测和设置从 HotLoop 主机跨网络访问，所以两者都需要 `devices.write`，与保存设备相同。列出需要 `devices.read`。每个产品都带有它们。路由见 [HTTP API](/zh-hans/iot/api/#integrations)。
 
 ## 添加一个
 

@@ -36,7 +36,7 @@ trail it came from, and each trail keeps its own retention (below).
 
 From the system log, the logbook takes the `config` category and the `write`
 category's own lines: the summary of a service call, an alarm service call,
-the reason given for a write. The write gate's own "wrote ..." and "write of
+the reason given for a write. Safe writes' own "wrote ..." and "write of
 ... refused" lines are left out, because they say exactly what the write
 audit already holds and every write would otherwise show twice.
 

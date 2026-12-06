@@ -5,7 +5,7 @@ description: "Écrivez un cycle une fois, nommez-le, lancez-le d'une règle, d'u
 
 Un script est une suite d'étapes qui porte un nom. Le cycle CIP. La purge de la ligne. Le changement de série vers le produit B. Toute usine a une poignée de procédures qu'elle exécute exactement de la même façon à chaque fois, et le jour où quelqu'un en copie une dans une quatrième automatisation et corrige une étape dans trois seulement, c'est ce jour-là que ça vous mord. Alors on l'écrit une fois, on lui donne un nom, et tout ce qui en a besoin l'appelle par ce nom : un opérateur depuis l'écran Scripts, une règle avec une étape `call_script`, un agent avec `run_script`, n'importe quoi via `POST /api/services/script/turn_on`.
 
-Un script parle le langage d'automatisation, s'exécute sur le même exécuteur de séquences que les actions d'une règle, et chaque écriture qu'il fait passe par l'unique barrière d'écriture. Pas de porte dérobée. Il n'en a jamais eu.
+Un script parle le langage d'automatisation, tourne sur le même exécuteur de séquences que les actions d'une règle, et chaque écriture qu'il fait passe par Safe writes. Pas de porte dérobée. Il n'en a jamais eu.
 
 ## À quoi ça ressemble
 
@@ -66,7 +66,7 @@ L'exécution enregistre qui l'a demandée (`actor`), comment (`source`) et ce qu
 
 `POST /api/scripts/{id}/run?dry_run=true`, **Vérifier d'abord** dans le tiroir d'exécution, ou `run_script` avec `dryRun`. Les champs sont vérifiés de la même façon, puis chaque étape est parcourue par rapport à l'usine telle qu'elle est en ce moment :
 
-- chaque `write_tag` et `call_service` est soumis aux propres contrôles de la barrière d'écriture (`CheckWrite`, `Services.Check`), le même code que celui de l'écriture réelle, de sorte qu'un essai à blanc ne peut pas dire oui à quelque chose que l'écriture réelle refuserait pour une raison qu'il n'a pas vérifiée. Rien n'est écrit, rien n'est audité ;
+- chaque `write_tag` et `call_service` est soumis aux vérifications propres de Safe writes (`CheckWrite`, `Services.Check`), le même code que l'écriture réelle exécute, si bien qu'un essai à blanc ne peut pas dire oui à ce que l'écriture réelle refuserait pour une raison que l'essai n'a pas vérifiée. Rien n'est écrit, rien n'est audité ;
 - une `condition` est évaluée maintenant, et une condition fausse met fin au parcours là où elle mettrait fin à l'exécution ;
 - un `set_variable` est lié, si bien que les étapes suivantes voient ce qu'elles verraient ;
 - un `call_script` parcourt le script qu'il appelle, ses étapes numérotées sous l'appel (`3.1`, `3.2`) ;

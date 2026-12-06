@@ -5,6 +5,10 @@ description: "Flow على Kubernetes مع Helm، أو على جهاز فيه Pod
 editUrl: false
 ---
 
+:::note[يتناول أيضًا ما هو قادم]
+تتناول هذه الصفحة أيضًا بعض الأمور الأحدث من HotLoop Flow 2.18.5، وهو أحدث إصدار. قد لا يكون بعضها موجودًا فيما ثبّتّه. [ملاحظات الإصدار](/ar/releases/) توضح ما الذي تغيّر.
+:::
+
 ثلاث طرق للدخول، كلها من الصورة نفسها، `ghcr.io/hotloop-io/hotloop-flow`، المبنية لمعماريتَي amd64 وarm64:
 
 | لديك | استخدم |
@@ -46,7 +50,7 @@ kubectl get secret line3-flows-auth -o jsonpath='{.data.admin-password}' | base6
 
 ```bash
 helm install line3-flows hotloop-flow/hotloop-flow \
-  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   --set hotloopFlow.credentialSecret="$(openssl rand -hex 32)"
 ```
 
@@ -121,12 +125,12 @@ Distroless بلا root بمعرّف uid 65532، ونظام ملفات جذر ل�
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | فارغ، فارغ، فارغ، `token`، فارغ، `token` | يدفع ملف تدفقات واحدًا إلى كل تثبيت Flow يشغّله المستأجر في EmberNet، مع فحص بعد كل واحد ([الدفع إلى محطات مستأجر](/ar/flow/stations/)). القيم الأربع كلها، لوحة المعلومات والمستأجر واسما Secret، إما تُضبط أو لا تُضبط أي منها؛ ويُرفض عرض فيه بعضها. يحوي كل Secret رمزًا واحدًا ويُركَّب كملف ولا يوضع في ConfigMap أبدًا. رمز النشر هو الذي تقبله المحطات ويحتاج إلى `flows.read` و`flows.write` و`status.read`. |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | فارغ، `url`، `flow`، `15s`، ثلث ttl، `5s` | زوج للتحويل عند الفشل: تثبيتان يتشاركان عقد إيجار في PostgreSQL، أحدهما يكتب إلى المعدات والآخر يحجز كتاباته حتى يتولى ([احتياطي ساخن بعقد إيجار](/ar/flow/failover/)). معطّل حتى يُسمّى Secret. يحوي مفتاح Secret عنوان URL لـ PostgreSQL ويُركَّب كملف ولا يوضع في ConfigMap أبدًا. |
 | `audit.maxBytes`, `audit.keep` | 16 MiB، `4` | متى يدور `/data/audit.log`، وكم ملفًا مدوّرًا يبقى بجانبه. |
-| `tests.gate`, `tests.timeout` | معطّل، `2m` | `true` يرفض نشرًا تفشل تدفقاته في `/data/flows.test.yaml`. معطّل افتراضيًا، لأن بوابة لم يطلبها أحد تُفشل نشرًا في الثالثة فجرًا لسبب لم يسمع به أحد في المناوبة. |
-| `discovery.enabled`, `discovery.allowedCIDRs` | معطّل، فارغ | عقد scan. إذا فُعّلت بقائمة فارغة رفض البدء. |
-| `exec.enabled`, `exec.allowedCommands` | معطّل، فارغ | عقدة exec. القاعدة نفسها. |
+| `tests.gate`, `tests.timeout` | مفعّل، `2m` | `true` يرفض نشرًا تفشل تدفقاته في `/data/flows.test.yaml`. وبلا مجموعة اختبارات لا يوجد ما يفشل فيمضي النشر. و`false` ينشر دون فحص. |
+| `discovery.enabled`, `discovery.allowedCIDRs` | مفعّل، النطاقات الخاصة | عقد المسح، يحدّها القائمة. سمِّ شبكاتك لتستبدلها. وعند التفعيل مع قائمة فارغة يرفض البدء. |
+| `exec.enabled`, `exec.allowedCommands` | مفعّل، قائمة قصيرة من أدوات الميدان | عقدة exec. سمِّ أوامرك لتستبدل القائمة. القاعدة نفسها. |
 | `files.allowedPaths` | فارغ | أشجار إضافية يمكن لعقد الملفات الوصول إليها خارج `/data`. |
 | `secrets.mounts` | فارغ | أسرار تُركَّب للقراءة فقط، كل منها `{secretName, mountPath}`، لملفات tls-config و`ew_credentialFiles`. ينضم كل مسار إلى نطاق الأسرار ولا ينضم أبدًا إلى نطاق عقد الملفات. |
-| `plugins.enabled` | معطّل | [الإضافات](/ar/flow/plugins/). المعطّل لا يعرض شيئًا. والمفعّل مع `plugins.trustedKeys` فارغ يرفض كل إضافة. |
+| `plugins.enabled` | مفعّل | [الإضافات](/ar/flow/plugins/). عند التفعيل مع `plugins.trustedKeys` فارغ تُرفض كل إضافة. |
 | `plugins.trustedKeys`, `plugins.grants` | فارغ | مفاتيح الناشرين الموثوقة، وما يمكن لكل إضافة استخدامه بالاسم (`clock` و`random` و`context.flow` و`context.global`). والتدفق الذي يستخدم إضافة تطلب أكثر يُفشل النشر. |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | أكبر ذاكرة وأطول وقت يمكن منحهما لأي عقدة إضافة. |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | فارغ، `/etc/hotloop-flow/plugins`، فارغ | كيف تصل ملفات الإضافات. بلا وحدة تخزين: انسخها إلى `plugins/` على وحدة البيانات. ووحدة التخزين هي أي مصدر وحدة تخزين في Kubernetes (مطالبة موجودة أو ConfigMap أو Secret)، تُركَّب للقراءة فقط عند `mountPath`، ويتبعها `dir`. |
@@ -148,7 +152,7 @@ Distroless بلا root بمعرّف uid 65532، ونظام ملفات جذر ل�
 **1. أبقِ السرّين خارج ملف الوحدة.** تعيش أسرار Podman خارجه، فيمكن نسخ الوحدة ورفعها ومراجعتها دون أن تحمل شيئًا مهمًا.
 
 ```bash
-printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 \
+printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 \
   hash-password -password 'something-long')" | podman secret create hotloop-flow-admin-hash -
 printf '%s' "$(openssl rand -hex 32)" | podman secret create hotloop-flow-credential-secret -
 ```
@@ -165,7 +169,7 @@ After=network-online.target
 
 [Container]
 ContainerName=hotloop-flow
-Image=ghcr.io/hotloop-io/hotloop-flow:2.18.0
+Image=ghcr.io/hotloop-io/hotloop-flow:2.18.5
 PublishPort=1880:1880
 Volume=hotloop-flow-data:/data
 Environment=HOTLOOP_FLOW_ADMIN_USER=admin
@@ -232,9 +236,9 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
-  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.18.0
+  ghcr.io/hotloop-io/hotloop-flow:2.18.5
 ```
 
 ثم افتح <http://localhost:1880>. سر بيانات الاعتماد هذا جديد في كل مرة تشغّل فيها الأمر، فلا يمكن قراءة بيانات اعتماد حُفظت في تشغيل في التشغيل التالي. هذا مناسب لإلقاء نظرة. وهذا بالضبط هو السبب في أن تثبيت Quadlet يحفظه في سر Podman.

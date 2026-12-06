@@ -9,9 +9,9 @@ HotLoop liest und steuert Shelly-Geräte jeder Generation direkt, findet ONVIF-K
 
 ## Was sich geändert hat
 
-- **Shelly, jede Generation.** Gen2 und neuer über RPC mit einem Live-Websocket, sodass eine Änderung und ein Tastendruck in dem Moment ankommen, in dem sie passieren, und Gen1 über die eigene HTTP-Schnittstelle. Ein Tastendruck wird im Logbuch unter dem Gerät abgelegt. Siehe SHELLY.md.
-- **ONVIF-Kameras.** Kameras im Netz finden (WS-Discovery), die Geräteinformationen jeder Kamera lesen, die Stream- und Schnappschuss-Adresse jedes Medienprofils (Media und Media2), Schwenken, Neigen und Zoom sowie die eigenen Ereignisse der Kamera als Tags und Logbuchzeilen. Das aktuelle Bild eines Profils ist eine Route entfernt. Siehe ONVIF.md.
-- **Arduinos über Firmata.** USB-seriell oder TCP, mit digitalen und analogen Pins, PWM, Servos und I2C-Geräten als Tags. Siehe FIRMATA.md.
+- **Shelly, jede Generation.** Gen2 und neuer über RPC mit einem Live-Websocket, sodass eine Änderung und ein Tastendruck in dem Moment ankommen, in dem sie passieren, und Gen1 über die eigene HTTP-Schnittstelle. Ein Tastendruck wird im Logbuch unter dem Gerät abgelegt. Siehe [Shelly devices](/de/iot/shelly/).
+- **ONVIF-Kameras.** Kameras im Netz finden (WS-Discovery), die Geräteinformationen jeder Kamera lesen, die Stream- und Schnappschuss-Adresse jedes Medienprofils (Media und Media2), Schwenken, Neigen und Zoom sowie die eigenen Ereignisse der Kamera als Tags und Logbuchzeilen. Das aktuelle Bild eines Profils ist eine Route entfernt. Siehe [ONVIF cameras](/de/iot/onvif/).
+- **Arduinos über Firmata.** USB-seriell oder TCP, mit digitalen und analogen Pins, PWM, Servos und I2C-Geräten als Tags. Siehe [Arduino I/O](/de/iot/firmata/).
 - **OPC-UA-Passwörter beliebiger Länge.** Passwörter über 64 Byte gehen jetzt so über OPC UA, wie es die Spezifikation verlangt (RsaEncryptedSecret, Teil 4, 7.40.4), vom Client und zum Server, und ältere Server melden weiterhin an. Gegen den eigenen Stack der OPC Foundation bewiesen. Siehe [OPC-UA-Server](/de/edge/opc-ua-server/).
 - **Eine langsame Verbindung nagelt den Knoten nicht mehr an seine Platte.** Der Durchlauf, der das Letzte von der Platte nimmt, sendet jetzt aus dem Speicher, was dahinter hereinkommt, sodass sich eine Weiterleitungswarteschlange hinter einer langsamen Verbindung leert und der Knoten die Platte verlässt, statt bei jeder Abfrage ein fsync zu machen.
 - **`--version` nennt den Commit.** Jedes Image nennt neben seiner Version den Commit, aus dem es gebaut wurde.

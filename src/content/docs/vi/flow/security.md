@@ -3,6 +3,10 @@ title: "Tư thế bảo mật"
 description: "Không đăng nhập là lỗi khởi động, exec xuất xưởng ở trạng thái tắt, nút tệp bị giới hạn, thông tin xác thực được mã hóa. Flow từ chối gì và cách tắt."
 ---
 
+:::note[Bao gồm cả những gì sắp có]
+Trang này cũng nói về một vài điểm mới hơn HotLoop Flow 2.18.5, bản phát hành mới nhất. Một phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết có gì thay đổi.
+:::
+
 Quy tắc nằm bên dưới tất cả những điều này: bất kỳ ai có thể triển khai một luồng đều có thể khiến máy làm mọi việc, vì luồng sinh ra là để làm vậy. Nên câu hỏi "ai được triển khai một luồng" do người vận hành trả lời, và không bao giờ do một giá trị mặc định.
 
 **Nó không khởi động nếu không có xác thực.** Không phải một cảnh báo trong nhật ký không ai đọc, không phải một mặc định mà bạn được tin sẽ đổi: đó là lỗi khởi động với cách sửa được in ngay bên cạnh. Tắt nó cần `HOTLOOP_FLOW_INSECURE=true` trong môi trường, vì một tệp cấu hình không thể tự làm việc này: tệp là nơi những thứ sao chép và dán rơi vào. Làm vậy thì nhật ký cảnh báo ở mỗi lần khởi động và trình soạn thảo mang một huy hiệu **no login**, để người kế tiếp biết cửa đang mở.
@@ -34,6 +38,6 @@ Tệp được đọc qua cùng phạm vi bí mật khi nút khởi động. M�
 
 **Thông tin xác thực dùng AES-256-GCM, khóa được dẫn xuất bằng Argon2id.** GCM từ chối thẳng một tệp bị can thiệp thay vì giải mã nó thành thứ kẻ tấn công chọn, và Argon2id khiến mỗi lần đoán một bí mật yếu tốn 64 MiB bộ nhớ. Tệp luồng được ghi vào tệp tạm, fsync, đổi tên, fsync thư mục, giữ ba bản sao lưu, nên mất điện giữa lúc lưu để lại cho bạn tệp cũ hoặc tệp mới, không bao giờ là một nửa mỗi bên. Nếu có lần nào nó đọc phải tệp hỏng, nó quay về một bản sao lưu và nói rõ điều đó.
 
-**Các nút khám phá tắt theo mặc định** và bị giới hạn bởi danh sách cho phép CIDR do người vận hành cấu hình. Một tên máy phân giải ra một địa chỉ trong phạm vi và một địa chỉ ngoài phạm vi bị từ chối thẳng, vì nếu không DNS chỉ là đường vòng qua danh sách cho phép.
+**Các nút khám phá được bật theo mặc định** và bị giới hạn bởi một danh sách CIDR cho phép, ban đầu là các dải riêng mà một nhà máy dùng, và người vận hành thay bằng các mạng của chính mình. Một tên máy chủ phân giải ra một địa chỉ trong phạm vi và một địa chỉ ngoài phạm vi bị từ chối ngay, vì nếu không DNS sẽ chỉ là đường vòng qua danh sách.
 
 **Nút Function không có gì để với tới.** Nó chạy trên một trình thông dịch JavaScript bằng Go thuần, không có liên kết với máy chủ trừ khi ai đó thêm, và không ai đã thêm. Không có `require`, không có `process`, không có `Buffer`, không có hệ thống tệp, không có mạng, và một bài kiểm thử chạy cách thoát kinh điển qua chuỗi constructor để chứng minh nó không với tới gì.

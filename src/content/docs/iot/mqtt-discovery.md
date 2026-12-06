@@ -46,7 +46,7 @@ was removed from every build. What it publishes, retained, is its own:
 Both are written by `TasDiscovery` in Tasmota's `xdrv_12_discovery.ino` (read at
 arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop turns the two into
 the same components every other publisher makes, so everything after (the
-Discovered screen, accepting, arming, the write gate, the reading) is one code
+Discovered screen, accepting, arming, Safe writes, the reading) is one code
 path. The MAC is the device's identity; a device that is also announcing in the
 `homeassistant/` format (an old firmware with SetOption19) is the same device.
 
@@ -128,7 +128,7 @@ What was learned is kept, per prefix, and only ever grows. A component that
 goes quiet hasn't been removed, and a status with less in it than the last one
 takes nothing away, so a restart doesn't make a device lose parts. Everything
 after that is the same path as every other publisher: the Discovered screen,
-accepting, arming each point, the write gate, the reading.
+accepting, arming each point, Safe writes, the reading.
 
 | Shelly says | HotLoop makes |
 |---|---|
@@ -324,13 +324,13 @@ state from a command.
 Nothing is commanded until three things are true, in this order:
 
 1. **A person accepted the device.** Until then the tag editor won't arm a
-   point on it ("accept the device first"), and the write gate refuses its
+   point on it ("accept the device first"), and Safe writes refuses its
    commands on its own, so a hand-edited row or an old backup with the point
    armed gets nowhere either.
 2. **A person armed the point**, in the tag editor, one at a time. Before the
    checkbox, the editor says where the commands go and what they send:
    "Commands go to `plug/relay/set`, sending ON or OFF."
-3. **The write gate lets the command through**, like every other write: writes
+3. **Safe writes lets the command through**, like every other write: writes
    switched on, the MCP switch for an agent, the tag's range, the entity's own
    checks, a live session. Audited with its call id, refused or not. The dry
    run asks exactly the same questions.
@@ -619,7 +619,7 @@ Three things are different from HotLoop's own broker:
 **Listen-only** is for a broker HotLoop must not speak on: the production UNS,
 somebody else's plant. HotLoop never publishes anything there. No birth, no
 command. That's the session's rule, not the screen's: its publish refuses, and
-the write gate refuses every command to its devices with "the broker
+Safe writes refuses every command to its devices with "the broker
 plant-uns is listen-only", dry run included, even on a device somebody accepted and a point
 somebody armed. Its login needs nothing but `topic read` lines.
 

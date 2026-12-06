@@ -55,13 +55,21 @@ A un utente si può dare un elenco esplicito di `permissions` al posto di un ruo
 
 Le stringhe di autorizzazione hanno la forma `resource.action`, `tags.write`, `alarms.ack`, oppure un carattere jolly di risorsa, `tags.*`, o il jolly globale `*`.
 
+## Livelli di sicurezza
+
+Un ruolo dice cosa può fare una persona in HotLoop. Un **livello di sicurezza** dice quali scritture su apparecchiature può fare una persona, come in Ignition. I livelli si chiamano con un percorso, `Authenticated/Roles/Maintenance`, e una persona ne ha un elenco accanto al ruolo: in **Impostazioni, Utenti** (Modifica, Livelli di sicurezza), oppure `securityLevels` su `POST /api/users` e `PUT /api/users/{username}`. Un `PUT` che omette il campo mantiene i livelli che la persona ha; un elenco vuoto glieli toglie.
+
+Un tag può richiedere dei livelli (`writeLevels` sul tag). Il server rifiuta una scrittura su di esso, qualunque schermata, client o token la faccia, quando la persona non ne possiede nessuno: `403`, dicendo quali livelli servono. Un livello posseduto soddisfa uno richiesto quando è quel livello o sta sotto di esso nel suo percorso, quindi chi possiede `Authenticated/Roles/Engineer` soddisfa un controllo su `Authenticated/Roles`. Un account con il permesso `*` (il ruolo amministratore) soddisfa ogni livello, quindi nessun amministratore perde nulla. Un tecnico della Manutenzione ottiene esattamente le scritture della Manutenzione.
+
+Un tag salvato senza `writeLevels` mantiene quelli che ha; un elenco vuoto li cancella. L'importazione Perspective li imposta dalle protezioni che avevano le vecchie schermate ([Perspective import](/it/iot/perspective-import/#livelli-di-sicurezza)). I livelli sono nella risposta di accesso e in `GET /api/auth/session`, così una schermata può mostrare o nascondere un comando; è il server che rifiuta.
+
 ## Pannelli kiosk: PIN o badge, e disconnessione per inattività
 
-Sul vostro computer siete già connessi: avete digitato la password una volta, e una scrittura passa dritta dal write gate e vi viene attribuita, come sempre. Questo non è cambiato. Un pannello a parete non è il computer di nessuno. Se è connesso come `panel-3`, la traccia di controllo dice "panel-3 ha aperto la valvola", e questa non è una traccia di controllo. Quindi un pannello fa accedere una persona con un PIN o un badge, ogni scrittura è di quella persona, e il pannello la disconnette quando nessuno lo tocca.
+Sul tuo computer sei già connesso: hai digitato la password una volta, e una scrittura passa direttamente da Safe writes e registra te, come sempre. Nulla di questo è cambiato. Un pannello alla parete non è il computer di nessuno. Se è connesso come `panel-3`, la traccia di audit dice "panel-3 ha aperto la valvola", il che non è una traccia di audit. Quindi un pannello fa accedere una persona con un PIN o un badge, ogni scrittura è di quella persona, e il pannello la disconnette quando nessuno lo tocca.
 
 ### Cosa vede l'operatore
 
-Un pannello è uno schermo fisico: HotLoop aperto su `/?screen=<name>` (vedi [HotLoop Glass](/it/iot/dashboards/#ruoli-e-schermi)). Senza nessuno connesso, mostra un solo campo, "PIN o badge", e nulla dell'impianto. Digitate il PIN e premete Invio, oppure passate il badge. Il pannello apre la sua schermata Glass, con chi è connesso e un pulsante **Esci** nell'angolo, perché l'intestazione che normalmente lo direbbe su un pannello non c'è. Premere un pulsante di scrittura chiede la conferma e il motivo come altrove, e la scrittura è registrata a nome di quella persona.
+Un pannello è uno schermo fisico: HotLoop aperto su `/?screen=<name>` (vedi [HotLoop Glass](/it/iot/dashboards/#roles-and-screens)). Senza nessuno connesso, mostra un solo campo, "PIN o badge", e nulla dell'impianto. Digitate il PIN e premete Invio, oppure passate il badge. Il pannello apre la sua schermata Glass, con chi è connesso e un pulsante **Esci** nell'angolo, perché l'intestazione che normalmente lo direbbe su un pannello non c'è. Premere un pulsante di scrittura chiede la conferma e il motivo come altrove, e la scrittura è registrata a nome di quella persona.
 
 Dopo il limite di inattività senza che nessuno tocchi lo schermo, il pannello disconnette la persona e torna al campo del PIN. Lo applica anche il server, non solo la pagina: una sessione kiosk rimasta inattiva così a lungo viene eliminata, e una scrittura inviata dopo con il suo cookie viene rifiutata con un `401`, così chiudere la pagina, o una pagina bloccata, non lascia nessuno connesso. Se il pannello deve essere usato con una password, "Usa una password" sotto il campo è l'accesso ordinario, con le solite 12 ore e senza limite di inattività, perché è l'accesso personale di qualcuno.
 
@@ -113,7 +121,7 @@ Una password o un PIN errati vengono contati sull'**account** su cui sono stati 
 
 Solo admin. Nell'interfaccia è **Impostazioni, Utenti**: ogni account con il suo ruolo, se è attivo e quando ha fatto l'ultimo accesso, con Aggiungi un utente, Modifica (ruolo, e disattivazione), Nuova password ed Elimina. Non viene disegnato nulla per chi non ha `users.manage`, né quando l'autenticazione è disattivata. Un account le cui autorizzazioni sono state elencate una per una appare come `custom` con quante sono, e Modifica mantiene l'elenco a meno che non scegliate un ruolo, che lo sostituisce. Le stesse operazioni tramite l'API REST:
 
-Una password è di 8-72 byte: 72 è il limite proprio di bcrypt, e una più lunga viene rifiutata dicendolo. Funziona allo stesso modo via OPC UA (vedi [Server OPC UA](/it/edge/opc-ua-server/#chi-può-accedere)); nelle versioni precedenti una password di oltre 64 byte poteva accedere qui e non là.
+Una password è di 8-72 byte: 72 è il limite proprio di bcrypt, e una più lunga viene rifiutata dicendolo. Funziona allo stesso modo via OPC UA (vedi [Server OPC UA](/it/edge/opc-ua-server/#who-may-log-in)); nelle versioni precedenti una password di oltre 64 byte poteva accedere qui e non là.
 
 ```sh
 # List
@@ -219,7 +227,7 @@ Prima della 4.15.1, qualsiasi utente connesso poteva leggere le credenziali dei 
 
 ## Cosa registra la traccia di controllo
 
-Ogni scrittura passava già da `write_audit` con una colonna `actor`, vedi il write gate nel README principale. Quella colonna ora viene dalla sessione, non da un'intestazione, e a un pannello kiosk la sessione è la persona che ha effettuato l'accesso con il suo PIN o badge:
+Ogni scrittura passava già da `write_audit` con una colonna `actor`, vedi Safe writes nel README principale. Quella colonna ora viene dalla sessione, non da un'intestazione, e su un pannello kiosk la sessione è la persona che ha effettuato l'accesso con il suo PIN o badge:
 
 ```
 > write_tag tag=press-01/Zone1_Temp value=99 reason="testing"
@@ -251,4 +259,3 @@ Un tenant che installa HotLoop dall'App Store EmberNet va da LAUNCH nell'app gi�
 Cosa fa un'asserzione valida: la persona ottiene un utente qui la prima volta che la dashboard garantisce per lei (con nome tratto dal suo indirizzo, senza password, quindi niente da indovinare), il ruolo dell'utente segue ciò che la dashboard ha inviato a ogni richiesta, e la traccia di controllo la nomina. Cosa fa una non valida: 401, e non viene messa da parte in silenzio a favore di un cookie di sessione che si trova lì per caso. Vengono rifiutati una firma errata, qualsiasi algoritmo diverso da ES256, un token scaduto o non ancora valido, uno che dura più di dieci minuti, un emittente errato, il pubblico di un'altra app o di un altro tenant, una dichiarazione di tenant in disaccordo con il pubblico, un ruolo che non è uno dei nostri e un nome senza indirizzo.
 
 Un admin locale ha l'ultima parola su qualcuno che la dashboard ha lasciato entrare: disabilitate l'utente e resta fuori, dategli un elenco di autorizzazioni esplicito e lo mantiene. Le scritture hanno ancora bisogno degli interruttori di scrittura del pod; un'asserzione non li amplia mai. Uscire da una sessione creata dalla dashboard non la termina: l'accesso finisce alla prima richiesta che la dashboard smette di firmare.
-

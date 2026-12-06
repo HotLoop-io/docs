@@ -45,7 +45,7 @@ JSON UTF-8, tối đa 4 MiB.
 
 **`exported`.** Sản phẩm và phiên bản nào đã ghi nó, và khi nào. Dành cho người đọc tệp. Không có gì được quyết định từ đó: các loại thẻ quyết định liệu một HotLoop có hiển thị được màn hình hay không, và một loại thẻ không biết bị từ chối kèm tên.
 
-**`screen`.** Màn hình Glass như API màn hình Glass lưu giữ, không có sổ sách riêng của bản cài (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` được bỏ khi trống. Các thẻ xếp theo thứ tự đọc, mỗi thẻ có kích thước của nó (`w` trên 12 cột, `h` theo hàng) và `config` của nó, đúng như [HotLoop Glass](/vi/iot/dashboards/#các-thẻ) mô tả từng loại. Bố cục chính là vậy: một dòng các thẻ, không bao giờ là tọa độ điểm ảnh. Một thẻ symbols đặt các ký hiệu của nó theo điểm ảnh trên trang riêng của nó, bên trong config, và các đường ống của nó (cái gì nối điểm kết nối nào của ký hiệu nào, trong môi chất nào, và tag mà nó chảy theo) nằm trong config bên cạnh. Một tuyến đường không bao giờ nằm trong tệp: trang tính lại nó ở bất cứ nơi nào màn hình được mở, nên một P&ID quay về được vẽ đúng như lúc nó đi.
+**`screen`.** Màn hình Glass như API màn hình Glass lưu giữ, không có sổ sách riêng của bản cài (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` được bỏ khi trống. Các thẻ xếp theo thứ tự đọc, mỗi thẻ có kích thước của nó (`w` trên 12 cột, `h` theo hàng) và `config` của nó, đúng như [HotLoop Glass](/vi/iot/dashboards/#the-cards) mô tả từng loại. Bố cục chính là vậy: một dòng các thẻ, không bao giờ là tọa độ điểm ảnh. Một thẻ symbols đặt các ký hiệu của nó theo điểm ảnh trên trang riêng của nó, bên trong config, và các đường ống của nó (cái gì nối điểm kết nối nào của ký hiệu nào, trong môi chất nào, và tag mà nó chảy theo) nằm trong config bên cạnh. Một tuyến đường không bao giờ nằm trong tệp: trang tính lại nó ở bất cứ nơi nào màn hình được mở, nên một P&ID quay về được vẽ đúng như lúc nó đi.
 
 **Tài nguyên nằm bên trong.** Một mặt bằng trên thẻ bản đồ và nền của thẻ biểu tượng là các data URL PNG base64 trong `config` của thẻ, nên một tệp là toàn bộ màn hình, và gửi nó cũng là gửi cả hình ảnh. Giới hạn là của màn hình Glass: 700 KB mỗi hình và 2 MiB mỗi màn hình.
 
@@ -70,6 +70,10 @@ Chạy thử thực hiện tất cả những điều này và không lưu gì. 
 ## Chuyển một màn hình
 
 Xuất trên bản cài đặt thứ nhất. Trên bản thứ hai, hãy bảo đảm các thiết bị và tag mà màn hình đọc đã tồn tại (chúng mang các địa chỉ thuộc về nhà máy, nên tệp màn hình không mang theo). Nhập. Nếu tên tag khác nhau, hãy ánh xạ chúng trong hộp thoại, hoặc ánh xạ thiết bị nếu chỉ có thiết bị khác. Màn hình mở ra trên bản cài đặt thứ hai đúng như nó đã ở trên bản thứ nhất.
+
+## Một dự án Perspective
+
+Cả một dự án Ignition Perspective được đưa vào dưới dạng các panel, nhiều màn hình cùng lúc, bằng [cách nhập riêng của nó](/vi/iot/perspective-import/) chứ không qua tệp màn hình. Một panel được xuất và nhập dưới dạng tệp màn hình như mọi thẻ khác.
 
 ## Một trực quan hóa CODESYS
 

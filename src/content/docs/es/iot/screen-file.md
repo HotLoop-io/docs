@@ -45,7 +45,7 @@ JSON en UTF-8, de hasta 4 MiB.
 
 **`exported`.** Qué producto y versión lo escribió, y cuándo. Para la persona que lee el archivo. No se decide nada a partir de él: los tipos de tarjeta deciden si un HotLoop puede mostrar la pantalla, y un tipo de tarjeta desconocido se rechaza por su nombre.
 
-**`screen`.** La pantalla Glass tal como la guarda la API de pantallas Glass, sin la contabilidad propia de la instalación (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` se omite cuando está vacía. Las tarjetas van en orden de lectura, cada una con su tamaño (`w` de 12 columnas, `h` en filas) y su `config`, exactamente como [HotLoop Glass](/es/iot/dashboards/#las-tarjetas) describe cada tipo. La disposición es eso: un flujo de tarjetas, nunca coordenadas en píxeles. Una tarjeta symbols coloca sus símbolos por píxel en su propia página, dentro de su config, y sus tuberías (qué une qué punto de conexión de qué símbolo, en qué medio, y el tag con el que fluye) van en el config a su lado. Una ruta nunca está en el archivo: la página la calcula de nuevo dondequiera que se abre la pantalla, así que un P&ID vuelve dibujado como se fue.
+**`screen`.** La pantalla Glass tal como la guarda la API de pantallas Glass, sin la contabilidad propia de la instalación (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` se omite cuando está vacía. Las tarjetas van en orden de lectura, cada una con su tamaño (`w` de 12 columnas, `h` en filas) y su `config`, exactamente como [HotLoop Glass](/es/iot/dashboards/#the-cards) describe cada tipo. La disposición es eso: un flujo de tarjetas, nunca coordenadas en píxeles. Una tarjeta symbols coloca sus símbolos por píxel en su propia página, dentro de su config, y sus tuberías (qué une qué punto de conexión de qué símbolo, en qué medio, y el tag con el que fluye) van en el config a su lado. Una ruta nunca está en el archivo: la página la calcula de nuevo dondequiera que se abre la pantalla, así que un P&ID vuelve dibujado como se fue.
 
 **Los recursos van dentro.** Un plano en una tarjeta de mapa y el fondo de una tarjeta de símbolos son URL de datos PNG en base64 dentro del `config` de la tarjeta, así que un solo archivo es la pantalla entera, y enviarlo es enviar también la imagen. Los límites son los de la pantalla Glass: 700 KB por imagen y 2 MiB por pantalla.
 
@@ -70,6 +70,10 @@ Una prueba en seco hace todo esto y no guarda nada. La importación se registra 
 ## Mover una pantalla
 
 Exporte en la primera instalación. En la segunda, asegúrese de que existen los dispositivos y tags que lee la pantalla (llevan direcciones que pertenecen a la planta, así que un archivo de pantalla no los lleva). Importe. Si los nombres de los tags difieren, asígnelos en el cuadro de diálogo, o asigne el dispositivo si solo difiere eso. La pantalla se abre en la segunda instalación tal como estaba en la primera.
+
+## Un proyecto de Perspective
+
+Un proyecto completo de Ignition Perspective entra como paneles, muchas pantallas a la vez, mediante [su propia importación](/es/iot/perspective-import/) y no mediante un archivo de pantalla. Un panel se exporta e importa como archivo de pantalla igual que cualquier otra tarjeta.
 
 ## Una visualización de CODESYS
 

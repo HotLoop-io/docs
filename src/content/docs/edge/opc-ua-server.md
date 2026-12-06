@@ -11,9 +11,10 @@ SCADA package, an HMI, a historian, a test tool such as UaExpert, can read the
 Gateway's live tags without anyone writing a HotLoop driver for the other side.
 
 On by default (`HOTLOOP_OPCUA_SERVER_ENABLED`), in the binary and in the Helm chart. It comes up with HotLoop authentication on and a login of its own, `opcua-reader`, which HotLoop makes with a generated password that Settings shows an admin (`GET /api/opcua/server`); it can read tags and values and nothing else. With HotLoop authentication off there are no users to log in as, so the server idles and says so (it does not refuse to start). If 4840 is taken by another OPC UA server on the box it idles and says so; a port you chose that cannot be bound is an error: opening a listener on a plant
-network is something a deployment does. Default port 4840.
+network is something a deployment does. Default port 4840. In the Helm charts the Services always publish 4840 (`opcuaServer.service.port`) and point at the container's named port, so a pod on the node's network that has to listen elsewhere (`opcuaServer.port`, because a CODESYS runtime holds the node's 4840) is still dialed on 4840 through its Service.
 
-**It is read-only.** See [Why it is read-only](#why-it-is-read-only). It
+**It reads and writes.** A client whose user holds `values.write` writes a tag
+marked writable, through Safe writes: see [Writing a tag](#writing-a-tag). It
 serves the history of every tag as well: see [History](#history).
 
 ## What is exposed
@@ -162,23 +163,58 @@ did not exist. We used to delete nodes outright, and a client browsing a device
 while a tag was removed, or reading a tag while its device was edited, could
 get told a perfectly real node did not exist.
 
-## Why it is read-only
+## Writing a tag
 
-This increment does not implement writes, and says so in three places at once
-so no single change can quietly add them:
+A client writes a tag's value the way it writes any OPC UA variable. The write
+goes through the same Safe writes gate every other door uses (the web UI, the
+API, an automation, MCP), so there is one set of rules and one audit trail. (The one other method the server answers is GetSecurityKeys, for the account that holds `pubsub.keys`: see
+[Security Key Service](#security-key-service). It returns keys and writes nothing.)
 
-- every published node has `AccessLevel = CurrentRead | HistoryRead` and no
-  write handler is installed, so a write is refused `BadNotWritable` and a
-  client can see before it tries that the node is not writable;
-- the tests write to a tag as a viewer, an operator and an admin, and assert the
-  answer is `BadNotWritable` **and that the register on the device behind the
-  tag did not change**.
+- the session's user must hold `values.write`, as `POST /api/write` needs. Such
+  a user is given the Operator role as well as Observer, and the node's
+  `UserAccessLevel` for that session then includes `CurrentWrite`. A viewer's
+  write is refused `BadUserAccessDenied`, and so is an anonymous session's;
+- the tag must be marked `writable`. A writable tag's node says so in its
+  `AccessLevel` (`CurrentWrite`) before a client tries, and any other tag
+  answers `BadNotWritable`;
+- `safety.allowWrites` decides whether anything can write at all (refused
+  `BadUserAccessDenied` when it is off), and the tag's range applies
+  (`BadOutOfRange`, never clamped);
+- a device that is not connected answers `BadNoCommunication`, and one that
+  takes the write and fails it answers `BadCommunicationError`;
+- every attempt, refused or not, is a row in the write audit with the user as
+  the actor and `opcua` as the source, and a certificate session writes as the
+  user its certificate is attached to.
 
-An
-OPC UA write path would have to go through that gate, carry its principal into
-the audit trail, and respect the master switch. That is a change with its own
-review, not something to arrive as a by-product of publishing tags, and there
-is deliberately no setting in this version that enables it.
+Values are in engineering units, as they are read: a tag scaled by 0.1 takes
+`80.5` and the device gets register 805. The property nodes (engineering units
+and range) and the history cannot be written.
+
+## Security Key Service
+
+The server is also a Security Key Service for OPC UA PubSub (OPC 10000-14, section 8). A
+publisher or a subscriber, HotLoop's or anyone's, calls `GetSecurityKeys` on the
+PublishSubscribe object (`ns=0;i=14443`, method `ns=0;i=15215`) with a SecurityGroupId, a
+StartingTokenId (0 for the current key) and how many future keys it wants, and gets the
+policy, the first SecurityTokenId, the keys and the time to the next one. The keys rotate
+on their lifetime; see [Native drivers](/iot/protocols/#opc-ua-pubsub-uadp) for the groups
+(`HOTLOOP_UADP_SKS_ENABLED`, on, and `HOTLOOP_UADP_SKS_GROUPS`) and for how a HotLoop
+publisher and subscriber fetch them.
+
+Who may call it:
+
+- a session on a **Sign and Encrypt** channel, as the specification asks; any other channel
+  gets `BadSecurityModeInsufficient`;
+- a HotLoop user who can sign in over OPC UA (tags.read and values.read) **and** holds
+  `pubsub.keys`. The admin role holds every permission; any other user is given
+  `pubsub.keys` in an explicit permission list (`users.manage`). The user's session has
+  the SecurityKeyServerAccess role, which holds Call and nothing else; the account is an
+  Observer besides, so it browses and reads what an Observer does;
+- for the groups the group's `users` list names, or any group when it names none. A group
+  that does not exist is answered `BadUserAccessDenied`, the same as one the user may not
+  have.
+
+This is the one method the server answers. Every call that returns keys is in the system log with the user and the group.
 
 ## History
 
@@ -202,7 +238,7 @@ value read is, for the session's user, not once at sign-in.
   nothing here is ever modified or deleted.
 - **Processed** (`ReadProcessedDetails`): Average, Minimum, Maximum, Count,
   Start, End and Total, over intervals of `ProcessingInterval` from the start
-  time, by the quality rule (README, "The quality rule"): only good readings
+  time, by Reading quality (README, "Reading quality"): only good readings
   with a finite number count. An interval with none is `Good_NoData` (Count
   says 0), and one with readings left out reads `Uncertain_DataSubNormal`, so
   the number is never better than what was in it. Another aggregate is refused
@@ -380,8 +416,8 @@ client next reconnects. A lookup that fails counts as "no".
 
 **Anonymous sessions are off** (`HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS`) and no
 anonymous token is offered unless opted into, with a startup warning. X.509 user
-identity tokens are off too, and are offered when
-`HOTLOOP_OPCUA_SERVER_ALLOW_X509` is set (see
+identity tokens are on, and are offered unless
+`HOTLOOP_OPCUA_SERVER_ALLOW_X509` is set to `false` (see
 [X.509 user certificates](#x509-user-certificates)). If HotLoop's own
 authentication is off (`HOTLOOP_AUTH_INSECURE`) there are no users to log in as,
 and the server refuses to start unless anonymous access is opted into.
@@ -428,10 +464,10 @@ whose password is 10, 64, 65, 72, 100 and 200 bytes.
 
 ### X.509 user certificates
 
-A client can sign in with a certificate instead of a password. Off by default:
-set `HOTLOOP_OPCUA_SERVER_ALLOW_X509=true` (chart `opcuaServer.allowX509`), and
-the server offers the Certificate user token on its secured endpoints and says
-so at start. Without it no endpoint offers one and a certificate login is refused.
+A client can sign in with a certificate instead of a password. On by default
+(`HOTLOOP_OPCUA_SERVER_ALLOW_X509`, chart `opcuaServer.allowX509`): the server
+offers the Certificate user token on its secured endpoints and says so at start.
+Set it to `false` and no endpoint offers one and a certificate login is refused.
 
 **How a certificate maps to a user.** An admin attaches the certificate to a
 HotLoop user: Settings, OPC UA certificates, Attach a certificate (or the API,
@@ -455,8 +491,8 @@ make; a certificate presented with a signature from another key is refused.
 be enabled and to hold `tags.read` and `values.read`, the same pair as a
 password login, and the session is checked every 10 seconds like one: a user who
 is disabled or loses the permission loses a live certificate session within that
-interval. It is read-only like every session here; a certificate session cannot
-write whatever the user's role.
+interval. It writes like a password session does: as the user, and only where that
+user holds `values.write` (see [Writing a tag](#writing-a-tag)).
 
 **Refused, with a reason in the log.** A certificate that is not registered, is
 revoked, has expired, is not valid yet, or whose user is gone, disabled or
@@ -573,8 +609,8 @@ On the HotLoop side, before Ignition:
    advertises and in its certificate.
 2. Create a HotLoop user for Ignition with the **viewer** role (an admin does it
    with `POST /api/users`; see [Authentication and users](/iot/authentication/)). Any role with `tags.read` and
-   `values.read` signs in; nothing more is offered, since the server is
-   read-only.
+   `values.read` signs in. Give it `values.write` as well (the operator role has
+   it) and Ignition can write the tags marked writable.
 
 In the Ignition Gateway (the web UI on port 8088):
 
@@ -680,6 +716,10 @@ channel that asks for one is refused:
 `None` is not offered unless `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE` is set, and
 was not tried.
 
+## Switching it off and on
+
+An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.opcuaServerEnabled`, true or false). Off closes the port at once and disconnects every client, and a client that tries is refused; on opens it again and it serves the live tags, with no restart. The choice is kept in the database, wins over `HOTLOOP_OPCUA_SERVER_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (its port is taken, or HotLoop sign-in is off and there are no users to log in as). Every change is on the record in the system log with who made it.
+
 ## Configuration
 
 | Variable | Default | <span class="sr-only">Details</span> |
@@ -694,7 +734,7 @@ was not tried.
 | `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE` | `false` | Offer SecurityPolicy None. Warned about at startup |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS` | `false` | Accept sessions with no identity. Warned about at startup |
 | `HOTLOOP_OPCUA_SERVER_TRUST_ALL_CLIENT_CERTS` | `false` | Skip client-certificate approval. Warned about at startup |
-| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `false` | Offer the Certificate user token: a client signs in with a certificate attached to a user ([X.509 user certificates](#x509-user-certificates)). Noted at startup |
+| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `true` | Offer the Certificate user token: a client signs in with a certificate attached to a user ([X.509 user certificates](#x509-user-certificates)). Noted at startup |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` | `false` | Offer the deprecated `Basic128Rsa15` and `Basic256` policies for a legacy client ([Transport](#transport)). Warned about at startup |
 | `HOTLOOP_OPCUA_SERVER_MAX_SESSIONS` | `20` | 0 = unlimited |
 | `HOTLOOP_OPCUA_SERVER_MAX_SUBSCRIPTIONS` | `200` | 0 = unlimited |

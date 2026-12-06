@@ -15,7 +15,7 @@ it by that name: an operator from the Scripts screen, a rule with a
 `POST /api/services/script/turn_on`.
 
 A script speaks the automation language, runs on the same sequence runner a rule's actions do,
-and every write it makes goes through the one write gate. No side door. It
+and every write it makes goes through Safe writes. No side door. It
 never had one to begin with.
 
 ## What one looks like
@@ -118,7 +118,7 @@ back to the rule, the script and the person or agent behind it.
 or `run_script` with `dryRun`. The fields are checked the same way, then every
 step is walked against the plant as it is right now:
 
-- every `write_tag` and `call_service` is put to the write gate's own checks
+- every `write_tag` and `call_service` is put to Safe writes' own checks
   (`CheckWrite`, `Services.Check`), the same code the real write runs, so a
   dry run cannot say yes to something the real write would refuse for a reason
   the dry run did not check. Nothing is written, nothing is audited;

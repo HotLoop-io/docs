@@ -3,6 +3,10 @@ title: "Postura di sicurezza"
 description: "Senza accesso non si avvia, exec è disattivato, i nodi file sono delimitati e le credenziali sono cifrate. Cosa rifiuta Flow e come disattivarlo."
 ---
 
+:::note[Include ciò che sta per arrivare]
+Questa pagina descrive anche alcune novità più recenti di HotLoop Flow 2.18.5, l'ultima versione. Una parte potrebbe non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+:::
+
 La regola di fondo: chiunque possa distribuire un flusso può far fare cose alla macchina, perché a questo servono i flussi. Quindi "chi può distribuire un flusso" lo decide l'operatore, e mai un valore predefinito.
 
 **Non si avvia senza autenticazione.** Non un avviso in un registro che nessuno legge, non un valore predefinito che si spera voi cambiate: un errore di avvio con la correzione stampata accanto. Disattivarla richiede `HOTLOOP_FLOW_INSECURE=true` nell'ambiente, perché un file di configurazione non può farlo da solo: il file è dove finisce un copia e incolla. Se lo fate, il registro avvisa a ogni avvio e l'editor porta un badge **no login**, così la persona successiva sa che la porta è aperta.
@@ -34,6 +38,6 @@ Il file viene letto attraverso lo stesso ambito dei segreti quando il nodo parte
 
 **Le credenziali sono AES-256-GCM, con chiave derivata con Argon2id.** GCM rifiuta senza mezzi termini un file manomesso invece di decifrarlo in qualcosa scelto da un attaccante, e Argon2id fa costare 64 MiB di memoria a ogni tentativo contro un segreto debole. Il file di flussi viene scritto temporaneo, fsync, rinomina, fsync della directory, con tre backup di profondità, quindi un'interruzione di corrente durante il salvataggio vi lascia il file vecchio o il nuovo, mai metà di ciascuno. Se mai ne legge uno corrotto, ripiega su un backup e lo dice a chiare lettere.
 
-**I nodi di discovery sono disattivati per impostazione predefinita** e delimitati da una lista di consentiti di CIDR configurata dall'operatore. Un nome host che si risolve in un indirizzo nell'ambito e uno fuori ambito viene rifiutato senza mezzi termini, perché altrimenti il DNS è solo il modo per aggirare la lista.
+**I nodi di individuazione sono attivi per impostazione predefinita** e limitati da una lista di CIDR consentiti che parte dagli intervalli privati in cui vive un impianto e che un operatore sostituisce con le proprie reti. Un nome host che si risolve in un indirizzo nell'ambito e in uno fuori ambito viene rifiutato senza appello, perché altrimenti il DNS sarebbe solo il modo di aggirare la lista.
 
 **Il nodo Function non ha nulla da raggiungere.** Gira su un interprete JavaScript in puro Go senza binding con l'host a meno che qualcuno non li aggiunga, e nessuno lo ha fatto. Niente `require`, niente `process`, niente `Buffer`, niente file system, niente rete, e un test esegue la classica fuga tramite la catena dei costruttori per dimostrare che non raggiunge nulla.

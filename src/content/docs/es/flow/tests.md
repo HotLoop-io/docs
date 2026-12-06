@@ -3,6 +3,10 @@ title: "Pruebas junto a los flujos"
 description: "Escriba un archivo de pruebas junto a un flujo, ejecútelo con un reloj simulado, condicione el despliegue a que pase y nada sale de la prueba."
 ---
 
+:::note[Incluye lo que viene]
+Esta página también cubre algunas cosas más nuevas que HotLoop Flow 2.18.5, la última versión. Es posible que parte de ello no esté en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
+:::
+
 "¿Mi cambio rompió la línea?" debe responderse antes del despliegue, por quien hace el cambio, y no a las 3 de la madrugada por quien está de guardia. Por eso un flujo puede tener pruebas, que son YAML y viven junto al archivo del flujo y pasan por la misma revisión:
 
 ```yaml
@@ -128,7 +132,7 @@ Es una ejecución real: el binario con la compuerta activada, el conjunto del pr
 
 **Los flujos que ya están en marcha no se enteran.** La compuerta se ejecuta antes de escribir un solo byte: ni archivo de flujos, ni credenciales, ni registro de despliegue, ni reinicio. El rechazo queda en el registro de auditoría como un `deploy.refused` que indica que fallaron las pruebas. Y las pruebas no se ejecutan en absoluto en el proceso del servidor. Se ejecutan en un proceso hijo, este mismo binario como `hotloop-flow test -stdin`, al que se entregan por stdin los flujos candidatos y el conjunto, porque una prueba arranca todos los nodos del flujo y algunos se registran donde todo el proceso los comparte: un Link In por su id, una ruta HTTP por su ruta. Ejecutado aquí dentro, el Link In del candidato respondería por el del flujo en marcha en cuanto arrancara. En un proceso hijo no puede tocar nada de lo que usa la línea, un nodo que entra en pánico en una goroutine propia derriba la prueba y no la planta, y la memoria se devuelve al terminar. La prueba lo demuestra por las malas: el candidato rechazado tiene el mismo Link In, y tras el rechazo un mensaje por el enlace del flujo en marcha sigue llegando.
 
-Tres decisiones que conviene conocer. **Viene desactivada por defecto**, porque una compuerta que el operador no pidió es un despliegue que falla a las 3 de la madrugada por un motivo que nadie del turno conoce. **Las pruebas que no pueden ejecutarse no pasan**: un hijo que no arranca o una ejecución más larga que `tests.timeout` rechaza el despliegue y dice cuál de los dos. Y **los rollbacks no pasan por la compuerta.** Un rollback es la forma de salir de un mal estado hacia uno que ya funcionó, y retenerlo por las pruebas de hoy es la manera de alargar una caída. Con la compuerta activada y sin conjunto de pruebas no hay nada que pueda fallar, así que el despliegue sigue y el registro dice por qué no se comprobó.
+Tres decisiones que conviene conocer. **Está activada por defecto.** Si no hay ninguna suite junto al archivo de flujo, no hay nada que pueda fallar y el despliegue sigue adelante, diciendo que no se comprobó; el día que alguien escriba una suite, cada despliegue la ejecuta. Ponga `tests.gate: false` para desplegar sin comprobar. **Las pruebas que no pueden ejecutarse no pasan**: un proceso hijo que no arranca o una ejecución más larga que `tests.timeout` rechaza el despliegue e indica cuál. Y **los retrocesos no pasan por la puerta.** Un retroceso es la manera de salir de un mal estado hacia uno que ya funcionó, y retenerlo por las pruebas de hoy es como se alarga una caída. Con la puerta activada y sin suite no hay nada que falle, así que el despliegue sigue y el registro dice por qué no se comprobó.
 
 ## Contexto y credenciales
 

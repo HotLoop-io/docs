@@ -78,11 +78,11 @@ Una finestra è relativa al momento in cui avviene l'esecuzione.
 
 Ogni tag ha una riga per ogni intervallo, compresi quelli senza nulla dentro. Il report non omette mai l'ora in cui un sensore è rimasto in silenzio, perché un report che tralasciasse la riga sembrerebbe identico a quello di un sensore che non aveva niente da dire. Ogni riga indica l'intervallo esatto che copre (`period_start` e `period_end`, con i loro scarti UTC), così un giorno di 23 ore si vede come tale.
 
-## Aggregazioni e regola di qualità
+## Aggregazioni e qualità della lettura
 
 Le aggregazioni sono `min`, `max`, `avg`, `first` (la lettura più antica del periodo per marca temporale), `last` (la più recente) e `count`.
 
-I report seguono la regola di qualità, la stessa del grafico di trend, così un report e un trend sulla stessa ora concordano. Anche una lettura senza valore numerico (una lettura di tipo stringa) viene lasciata fuori. Non c'è un interruttore per questo: una media che mescola in silenzio letture che lo storico stesso ha segnato come inaffidabili è peggio di un report che dice quante non ne ha usate.
+I report seguono la qualità della lettura, la stessa che segue il grafico di tendenza, così un report e una tendenza sulla stessa ora concordano. Viene scartata anche una lettura senza valore numerico (una lettura di testo). Non c'è un interruttore per questo: una media che mescola in silenzio letture che lo stesso Historian ha segnato come inaffidabili è peggio di un report che dice quante non ne ha usate.
 
 Ogni riga porta quindi una colonna `excluded`: quante letture di quel periodo sono state escluse. `count` è quante sono state usate. Il record dell'esecuzione e l'e-mail riportano i totali.
 

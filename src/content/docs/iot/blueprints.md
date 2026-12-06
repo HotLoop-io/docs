@@ -17,7 +17,7 @@ bug. Copies drift. A blueprint and forty sets of inputs don't.
 
 What comes out is a normal rule. It sits on the Automations screen next to
 the ones written by hand, it is armed by the same engine, and every write it
-makes goes through the write gate as `automation:<id>`, audited, refusals
+makes goes through Safe writes as `automation:<id>`, audited, refusals
 included. There is no blueprint runtime and no side door. There's a form, and
 there's a rule.
 
@@ -132,7 +132,7 @@ entity picker. Then:
 
 - **Check first** answers the rule it would make and what that rule would do
   if it fired right now: the condition evaluated, every write and service call
-  put to the write gate's own checks as `automation:<id>`, the first refusal in
+  put to Safe writes' own checks as `automation:<id>`, the first refusal in
   the gate's words. Nothing is stored, written or audited.
 - **Make the rule** makes it, armed unless you untick that, and it shows up on
   the Automations screen saying where it came from.
@@ -160,7 +160,7 @@ under a new id, starting at version 1, to change as you like.
 | `motor_running_too_long` | a motor, how long it may run (default an hour), whether to stop it | When the motor has been `running` that long in one go, logs a warning. If asked, stops it with `motor.stop`. |
 | `tank_high_level_stop_pump` | a level sensor, the limit, the pump (a motor) | When the level is at or over the limit, and the reading's quality is good, and the pump is not already stopped, stops the pump and logs it. |
 | `alarm_to_notify` | an alarm, the state to act on (default `unack-active`), a webhook URL | When the alarm goes to that state, POSTs `{"text": "Alarm temp-hi is unack-active"}` to the URL. |
-| `device_silent_cycle_its_port` | a device's online sensor, how long it may be silent (default 5 minutes), the UniFi device and port power cycle tag, how long to wait after (default 3 minutes), an alarm, the least gap between runs (default an hour) | When the device has been off that long, cycles its switch port's power once through the write gate, waits for it to come back, and if it has not, raises the alarm. The driver refuses a second cycle of one port inside 15 minutes and never cycles a port that carries the network. |
+| `device_silent_cycle_its_port` | a device's online sensor, how long it may be silent (default 5 minutes), the UniFi device and port power cycle tag, how long to wait after (default 3 minutes), an alarm, the least gap between runs (default an hour) | When the device has been off that long, cycles its switch port's power once through Safe writes, waits for it to come back, and if it has not, raises the alarm. The driver refuses a second cycle of one port inside 15 minutes and never cycles a port that carries the network. Proven on a real access point on a real switch, see [UniFi Network](/iot/unifi/). |
 | `shift_schedule_counter_reset` | a schedule helper, a counter (PLC or helper) | When the schedule turns on, resets the counter and logs it. |
 
 Some honest notes on them:
@@ -205,7 +205,7 @@ An agent gets `list_blueprints`, `preview_blueprint` and `instantiate_blueprint`
 what the rule would do, and makes it, through the route the screen uses, with the
 same input checks and the agent's name against it in the logbook. A rule is a
 standing order to command equipment every time its trigger fires, so the preview
-comes first, and every write the rule goes on to make meets the write gate.
+comes first, and every write the rule goes on to make meets Safe writes.
 See [Agent access](/iot/mcp/#blueprints).
 
 ## Where it all goes

@@ -74,7 +74,9 @@ Les deux sont réservées aux administrateurs par omission du rôle opérateur, 
 
 ## Restaurer une sauvegarde
 
-**La restauration n'est volontairement pas un point d'accès de l'API.** Automatiser « restaurer maintenant » comme une action en direct, déclenchable par le réseau, contre une base de données qui peut servir du trafic de production est un vrai danger : un mauvais clic, ou une session d'administrateur compromise, écrase des données en production, et ce projet ne le construit pas sans qu'on le lui demande expressément. La restauration est une option du binaire lui-même, lancée une fois, à la main, par un exploitant qui a déjà décidé que la base de données cible doit la recevoir :
+**Sur un Gateway en marche, un administrateur restaure par l'API ou MCP.** `POST /api/backup/{name}/restore` (`backup.restore`, réservé aux administrateurs) et l'outil MCP `restore_backup` prennent un nom de la liste des sauvegardes. Chaque table que porte la sauvegarde est vidée puis chargée depuis elle en une seule transaction, si bien qu'une sauvegarde que le schéma ne peut pas contenir, ou un échec en cours de route, laisse la base exactement comme elle était. Au commit, les identifiants d'appareils stockés sont scellés avec la clé de ce HotLoop et le runtime se recharge sur l'usine restaurée. Un corps facultatif, `{"keepUnreadableCredentials": true}`, restaure une sauvegarde dont les identifiants sont scellés avec une clé que ce HotLoop n'a pas ; chacun de ces appareils redemande alors ses identifiants. La table des sessions fait partie de la sauvegarde, donc les personnes connectées reviennent comme elles l'étaient à sa prise.
+
+Sur une machine neuve, ou sans rien qui tourne, la même restauration est une option du binaire, lancée une fois sur une base vide fraîchement migrée :
 
 ```sh
 hotloop --restore-from=/data/backups/20260918T220000Z
@@ -84,7 +86,7 @@ Ce que cela fait, dans l'ordre :
 
 1. Charge la configuration et se connecte à la base de données exactement comme un démarrage ordinaire : `store.Open` exécute les mêmes migrations et construit le schéma dans lequel la restauration va charger les données.
 2. **Refuse une sauvegarde qu'elle ne peut pas charger sans rien perdre** : une réalisée avec un schéma plus récent que celui de cette base de données, ou une avec une table ou une colonne que cette version n'a plus. Les deux sont vérifiés avant de charger une seule ligne. Voir « Restaurer vers une version différente » ci-dessous.
-3. **Refuse si une table cible contient déjà des données** au-delà de ce que `Migrate` vient lui-même d'amorcer (l'unique ligne `history_mode` de `settings`) : la restauration ne s'exécute que contre une base de données encore vide. C'est le contrôle de sécurité : une table avec ne serait-ce qu'une ligne existante arrête toute la restauration avant qu'aucun `COPY FROM STDIN` ne s'exécute.
+3. **L'option refuse si une table cible contient déjà des données** au-delà de ce que `Migrate` vient de semer (l'unique ligne `history_mode` de `settings`), si bien qu'une table avec ne serait-ce qu'une ligne existante arrête toute la restauration avant tout `COPY FROM STDIN`. La route de l'API est le moyen de restaurer sur une base qui contient des données.
 4. Charge chaque table, dans l'ordre de dépendance, dans une seule transaction, dans les colonnes que nomme le manifeste.
 5. Réinitialise la séquence sous-jacente de chaque table dont la clé primaire est `bigserial` (`tags`, `alarm_events`, `automation_runs`, `events`, `write_audit`, `sessions`) à un de plus que le plus haut identifiant restauré : `COPY FROM STDIN` charge des valeurs d'identifiant explicites sans toucher à la séquence, donc l'omettre ferait entrer en collision la toute prochaine insertion ordinaire avec une ligne restaurée.
 6. Recompte chaque table et compare au nombre de lignes du manifeste, dans la même transaction toujours ouverte.
@@ -150,11 +152,15 @@ Une sauvegarde est la même chose quelle que soit la base de données qui l'a fa
 
 Ce qui est vérifié à l'entrée est ce qui est vérifié pour toute restauration : chaque colonne par nom et par type face à la cible, avec les colonnes de SQLite lues comme leurs types Postgres, si bien qu'une sauvegarde de l'un se restaure dans l'autre ou est refusée pour la même raison qu'ailleurs. `history_mode` n'est jamais copié : la cible garde ce que ses propres migrations ont décidé. Les séquences sont correctes des deux côtés : sur Postgres, `fixSequences` les déplace, et l'AUTOINCREMENT de SQLite avance tout seul au-delà de tout identifiant qui y est restauré.
 
+## Le désactiver et le réactiver
+
+Un administrateur le désactive ou le réactive depuis Réglages, Services intégrés, ou avec `save_settings` de MCP (`ui.backupEnabled`, true ou false). Désactivé, il arrête la planification et le bouton Lancer une sauvegarde (les routes de sauvegarde répondent que les sauvegardes sont désactivées) ; activé, il démarre une nouvelle planification à partir de ce moment. Les sauvegardes déjà faites restent sur le volume dans les deux cas. Le choix est gardé dans la base de données, l'emporte sur `HOTLOOP_BACKUP_ENABLED` et reste après un redémarrage et une mise à niveau ; la variable n'est que la valeur par défaut d'une installation qui n'a jamais choisi. L'entrée indique s'il tourne et, quand il est activé sans tourner, pourquoi (une sauvegarde n'a pas pu démarrer). Chaque changement figure dans le journal système avec son auteur.
+
 ## Configuration
 
 | Variable | Valeur par défaut | <span class="sr-only">Détails</span> |
 |---|---|---|
-| `HOTLOOP_BACKUP_ENABLED` | `false` | La fonction est désactivée, routes de l'API comprises, tant que ceci n'est pas défini |
+| `HOTLOOP_BACKUP_ENABLED` | `true` | Activé dans le binaire et le chart ; `false` désactive la planification et les routes de l'API. Un choix fait dans Réglages l'emporte |
 | `HOTLOOP_BACKUP_DIR` | `/data/backups` | Où les sauvegardes sont écrites ; prévu pour être un PVC (`backup.persistence` dans le chart) |
 | `HOTLOOP_BACKUP_RETAIN` | `7` | Les N sauvegardes les plus récentes sont conservées ; `0` ou moins conserve tout |
 | `HOTLOOP_BACKUP_INTERVAL` | non défini | p. ex. `24h` ; non défini signifie à la demande seulement |

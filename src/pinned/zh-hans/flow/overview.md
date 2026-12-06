@@ -3,9 +3,29 @@ title: "HotLoop Flow 可视化流程引擎"
 description: "面向工厂现场的可视化流程引擎，一个 Go 二进制文件即可运行，每个队列都有上限，部署可审阅，您现有的 Node-RED 流程原样加载。"
 ---
 
+:::note[也涵盖即将推出的内容]
+本页也涉及一些比最新版本 HotLoop Flow {{flow}} 更新的内容。其中一部分可能不在您已安装的版本里。[发行说明](/zh-hans/releases/)说明了有哪些变化。
+:::
+
 **为工厂接线，像审阅代码一样审阅它。**
 
 HotLoop Flow 是面向工厂现场的可视化流程引擎，用 Go 编写。您在画布上把传感器、代理、PLC 和数据库连接起来，它在一个小到能放进 Pi 的静态二进制文件里运行这些连线，调度器不会因为传感器说话比读取它的一方更快而垮掉。
+
+## Node-RED 替代方案与 LabVIEW 替代方案
+
+### 一个可以直接上线的 Node-RED 替代方案
+
+Node-RED 无序蔓延正在让您付出代价。HotLoop 把同样的连接带进一个属于您自己的系统，自带 18 个原生驱动，屏幕用 HotLoop Glass。[免费试用 HotLoop](https://docs.hotloop.io/flow/install/)。
+
+### 可以直接上线的 Node-RED HMI
+
+流程您已经建好了。现在您需要一个能在生产环境里扛得住的 Node-RED HMI。HotLoop Glass 就是这个 HMI。[免费试用 HotLoop](https://docs.hotloop.io/flow/install/)。
+
+### 同样的活，在您自己的工厂里干
+
+您想在车间里做 LabVIEW 的活。HotLoop 与 LabVIEW 兼容，做同样的事：连接机器、保存历史，并在浏览器里放一块屏幕。[免费试用 HotLoop](https://docs.hotloop.io/flow/install/)。
+
+[Node-RED 替代方案](https://hotloop.io/node-red-alternative/)保留您的 `flows.json`，[LabVIEW 替代方案](https://hotloop.io/labview-alternative/)从您在 FlowLab 中的 VI 开始。两者读取的都是您已在运行的工厂。
 
 在糟糕的夜晚，这意味着：
 
@@ -17,7 +37,7 @@ HotLoop Flow 是面向工厂现场的可视化流程引擎，用 Go 编写。您
 
 它也能原样运行您现有的流程。这部分在[后面](/zh-hans/flow/migrating-from-node-red/)，因为它是一项功能，不是重点。
 
-当前版本是 `2.18.0`。镜像是用于 amd64 的 `ghcr.io/hotloop-io/hotloop-flow:2.18.0`（arm64 随 2.18.1 提供），Helm 仓库是 `https://hotloop.io/hotloop-flow/`，[部署 Flow](/zh-hans/flow/deploying/)介绍了 Kubernetes、Podman 和 Quadlet。它有 117 种用于消息的节点类型，以及 39 种用于 FlowLab 图表的节点类型。家庭使用免费，学校、非营利组织和政府机构使用也免费，通过合作伙伴平台 EmberNet 的使用（包括商业使用）不受限制，依据 HotLoop Source License Agreement。
+当前版本是 `{{flow}}`。镜像是适用于 amd64 和 arm64 的 `ghcr.io/hotloop-io/hotloop-flow:{{flow}}`，Helm 仓库是 `https://hotloop.io/hotloop-flow/`，[部署 Flow](/zh-hans/flow/deploying/) 介绍了 Kubernetes、Podman 和 Quadlet。它有 117 种消息节点类型和 39 种 FlowLab 图节点类型。家庭使用免费，学校、非营利组织和政府的使用也免费，通过合作伙伴平台 EmberNet 的使用（包括商业使用）不受限制，依据 HotLoop Source License Agreement。
 
 ## 数据
 

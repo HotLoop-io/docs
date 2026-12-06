@@ -3,9 +3,9 @@ title: "Publication Sparkplug et store-and-forward"
 description: "Publiez tout ce qu'un équipement lit vers un Gateway central en nœud Sparkplug B, tamponnez sur disque si la liaison tombe, puis rejouez dans l'ordre."
 ---
 
-Edge Publish, depuis la 4.5.0, fait de HotLoop un **nœud de périphérie** Sparkplug B qui publie tout ce qu'il lit vers un Gateway central par MQTT, dans le sens inverse du pilote MQTT existant, qui consomme Sparkplug comme hôte principal. Voilà ce que veut dire l'exécuter.
+La publication Sparkplug, depuis la 4.5.0, fait de HotLoop un **nœud de périphérie** Sparkplug B, qui publie tout ce qu'il lit vers un Gateway central en MQTT, dans le sens inverse du pilote MQTT existant, qui consomme Sparkplug comme hôte primaire. Voici ce que signifie la mettre en service.
 
-La publication edge est activée par défaut dans le Gateway et dans Edge, et reste inactive tant qu'elle n'a pas de broker et de groupe Sparkplug, par le chart ou l'environnement, ou saisis par un administrateur sous Paramètres, "Où vont les alarmes et les mesures" (voir [Notifications d'alarme](/fr/iot/notifications/#où-vont-les-alarmes--paramètres)). Ce qui y est enregistré l'emporte, et c'est lu au démarrage de HotLoop, parce que le publieur possède le fichier de la file et le nœud. Sans rien de renseigné, il ne publie rien et n'empêche pas HotLoop de démarrer.
+La publication Sparkplug est activée par défaut dans le Gateway et dans Edge et reste inactive tant qu'elle n'a pas un broker et un groupe Sparkplug, venus du chart ou de l'environnement, ou saisis par un administrateur dans Réglages, « Où vont les alarmes et les lectures » (voir [Notifications d'alarme](/fr/iot/notifications/#où-vont-les-alarmes--paramètres)). Ce qui y est enregistré l'emporte et est lu au démarrage de HotLoop, car le publieur possède le fichier de file d'attente et le nœud. Sans rien de renseigné, il ne publie rien et n'empêche pas HotLoop de démarrer.
 
 Une fois activé, il tourne dans le même processus Gateway, toujours connecté à TimescaleDB, ce qui est utile quand un site veut l'interface et l'historique du Gateway complet en local, en plus d'une liaison montante vers un Gateway central. La gestion de parc pour de nombreux Edge Relay est arrivée en 4.7.0 (suivi, à partir de leurs births et deaths) et en 4.8.0 (envoi de configuration) ; voir la page de gestion de parc.
 
@@ -91,11 +91,15 @@ Le juge signalait de 4 000 à 6 000 doublons dans une exécution sans panne. Nou
 
 HotLoop a été exécuté sur du vrai matériel et de vrais serveurs, et sur du matériel réel le 2026-11-17.
 
+## La désactiver et la réactiver
+
+Un administrateur la désactive ou la réactive depuis Réglages, Services intégrés, ou avec `save_settings` de MCP (`ui.edgePublishEnabled`, true ou false). C'est le même interrupteur que celui de la destination enregistrée du publieur Edge, si bien que Réglages, Destinations et cette carte concordent toujours. Désactivée, elle cesse de publier et garde tout ce qui est déjà en tampon sur disque ; activée, elle repart de la destination telle qu'enregistrée maintenant, et ce qui était en tampon part d'abord, dans l'ordre, dès que la liaison répond. Rien n'est collecté pour la liaison pendant qu'elle est désactivée. Le choix est gardé dans la base de données, l'emporte sur `HOTLOOP_EDGE_PUBLISH_ENABLED` et reste après un redémarrage et une mise à niveau ; la variable n'est que la valeur par défaut d'une installation qui n'a jamais choisi. L'entrée indique si elle tourne et, quand elle est activée sans tourner, pourquoi (aucun broker ni groupe n'est encore saisi). Chaque changement figure dans le journal système avec son auteur.
+
 ## Configuration
 
 | Variable | Par défaut | <span class="sr-only">Détails</span> |
 |---|---|---|
-| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `false` | La fonction est désactivée tant que ceci n'est pas défini |
+| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `true` | Activée dans le binaire et le chart ; elle publie dès qu'un broker et un groupe sont saisis. Un choix fait dans Réglages l'emporte |
 | `HOTLOOP_EDGE_PUBLISH_BROKER` | s. o. | Hôte seul, `host:port`, ou une URL complète |
 | `HOTLOOP_EDGE_PUBLISH_GROUP` | s. o. | Id de groupe Sparkplug |
 | `HOTLOOP_EDGE_PUBLISH_NODE` | nom d'hôte du pod | Id de nœud Sparkplug |

@@ -11,14 +11,14 @@ Chúng được phát hành trên năm dòng phiên bản. **HotLoop core** gồ
 
 | Sản phẩm | Dòng phát hành | Tài liệu | Cài đặt | Ghi chú phát hành | Lộ trình |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/vi/iot/overview/">Tài liệu</a> | <a href="/vi/iot/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-core">Ghi chú</a> | <a href="/vi/roadmap/">Lộ trình</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/vi/edge/overview/">Tài liệu</a> | <a href="/vi/edge/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-core">Ghi chú</a> | <a href="/vi/roadmap/">Lộ trình</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/vi/gateway/overview/">Tài liệu</a> | <a href="/vi/gateway/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-core">Ghi chú</a> | <a href="/vi/roadmap/">Lộ trình</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/vi/edge-relay/overview/">Tài liệu</a> | <a href="/vi/edge-relay/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-core">Ghi chú</a> | <a href="/vi/roadmap/">Lộ trình</a> |
-| **HotLoop Flow** | Flow | <a href="/vi/flow/overview/">Tài liệu</a> | <a href="/vi/flow/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-flow">Ghi chú</a> | <a href="/vi/flow/roadmap/">Lộ trình</a> |
-| **HotLoop Cascade** | Cascade | <a href="/vi/cascade/overview/">Tài liệu</a> | <a href="/vi/cascade/running/">Cài đặt</a> | <a href="/vi/releases/#hotloop-cascade">Ghi chú</a> | <a href="/vi/cascade/roadmap/">Lộ trình</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/vi/codesys/overview/">Tài liệu</a> | <a href="/vi/codesys/install/">Cài đặt</a> | <a href="/vi/releases/codesys-0-3-10/">Ghi chú</a> | <a href="/vi/codesys/roadmap/">Lộ trình</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/vi/transmitter/overview/">Tài liệu</a> | <a href="/vi/transmitter/install/">Cài đặt</a> | <a href="/vi/releases/transmitter-1-3-0/">Ghi chú</a> | <a href="/vi/transmitter/roadmap/">Lộ trình</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Tài liệu</a> | <a href="/iot/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Tài liệu</a> | <a href="/edge/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Tài liệu</a> | <a href="/gateway/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
+| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">Tài liệu</a> | <a href="/edge-relay/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
+| **HotLoop Flow** | Flow | <a href="/flow/overview/">Tài liệu</a> | <a href="/flow/install/">Cài đặt</a> | <a href="/releases/#hotloop-flow">Ghi chú</a> | <a href="/flow/roadmap/">Lộ trình</a> |
+| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Tài liệu</a> | <a href="/cascade/running/">Cài đặt</a> | <a href="/releases/#hotloop-cascade">Ghi chú</a> | <a href="/cascade/roadmap/">Lộ trình</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Tài liệu</a> | <a href="/codesys/install/">Cài đặt</a> | <a href="/releases/codesys-0-3-10/">Ghi chú</a> | <a href="/codesys/roadmap/">Lộ trình</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Tài liệu</a> | <a href="/transmitter/install/">Cài đặt</a> | <a href="/releases/transmitter-1-3-0/">Ghi chú</a> | <a href="/transmitter/roadmap/">Lộ trình</a> |
 
 Bảng sau so sánh bốn sản phẩm của core.
 
@@ -97,7 +97,7 @@ Dành cho một thiết bị không nằm trong cụm. Mỗi thư mục sản ph
 
 Cần Podman 5.0 trở lên. Raspberry Pi OS Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một Pi cần Raspberry Pi OS Trixie trở lên. Ứng dụng theo `:stable` và tính năng tự cập nhật của Podman di chuyển nó, còn cơ sở dữ liệu được ghim cố định: [README của Quadlet](/vi/install/auto-update/) giải thích cách làm và lý do. Cài theo cách nào cũng vậy, hãy đặt cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD. Lịch sử ghi suốt cả ngày, ngày nào cũng vậy, và thẻ SD hỏng chính vì điều đó.
 
-## Nâng một địa điểm lên sản phẩm lớn hơn
+## Nâng lên sản phẩm lớn hơn tại chỗ
 
 Từ IoT lên Edge rồi lên Gateway vẫn giữ nguyên mọi thiết bị, tag, thực thể, tự động hóa, báo động, người dùng và từng giờ lịch sử. Mọi sản phẩm đều chạy mọi bản di chuyển dữ liệu, nên cơ sở dữ liệu có cùng cấu trúc ở cả ba, và sản phẩm lớn hơn khởi động với các chức năng bổ sung còn trống.
 

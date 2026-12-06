@@ -3,9 +3,29 @@ title: "HotLoop Flow, den visuelle flytmotoren"
 description: "En visuell flytmotor for fabrikkgulvet i én Go-binær, med tak på hver kø, gjennomgåbare utrullinger og dine Node-RED-flyter lastet uendret."
 ---
 
+:::note[Dekker det som kommer]
+Denne siden dekker også noen ting som er nyere enn HotLoop Flow {{flow}}, den siste utgaven. Deler av det er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
+:::
+
 **Koble anlegget. Se det over som kode.**
 
 HotLoop Flow er en visuell flytmotor for fabrikkgulvet, skrevet i Go. Du kobler sensorer, brokere, PLS-er og databaser sammen på et lerret, og den kjører koblingene i én statisk binær som er liten nok for en Pi, med en planlegger som ikke faller sammen når en sensor begynner å snakke raskere enn det som leser den.
+
+## Node-RED-alternativer og LabVIEW-alternativer
+
+### Et Node-RED-alternativ du kan sette i produksjon
+
+Node-RED-villveksten koster deg. HotLoop tar de samme forbindelsene inn i et system du eier, med 18 innebygde drivere og HotLoop Glass til skjermene. [Prøv HotLoop gratis](https://docs.hotloop.io/flow/install/).
+
+### Node-RED-HMI du kan sette i produksjon
+
+Du har bygget flytene. Nå trenger du en Node-RED-HMI som holder i produksjon. HotLoop Glass er den HMI-en. [Prøv HotLoop gratis](https://docs.hotloop.io/flow/install/).
+
+### Samme jobb, på et anlegg du eier
+
+Du vil ha LabVIEWs jobb på produksjonsgulvet. HotLoop er kompatibel med LabVIEW og gjør den samme jobben: kobler til maskinen, beholder historikken og legger en skjerm i nettleseren. [Prøv HotLoop gratis](https://docs.hotloop.io/flow/install/).
+
+[Node-RED-alternativer](https://hotloop.io/node-red-alternative/) beholder din `flows.json`, og [LabVIEW-alternativer](https://hotloop.io/labview-alternative/) starter fra dine VI-er i FlowLab. Begge leser anlegget du allerede driver.
 
 Hva det betyr en dårlig natt:
 
@@ -17,7 +37,7 @@ Hva det betyr en dårlig natt:
 
 Den kjører også de eksisterende flytene dine uendret. Det står [lenger ned](/nb/flow/migrating-from-node-red/), fordi det er en funksjon, ikke poenget.
 
-Gjeldende utgivelse er `2.18.0`. Avbildningen er `ghcr.io/hotloop-io/hotloop-flow:2.18.0` for amd64 (arm64 følger i 2.18.1), Helm-repoet er `https://hotloop.io/hotloop-flow/`, og [Deploye Flow](/nb/flow/deploying/) har Kubernetes, Podman og Quadlet. Den har 117 nodetyper for meldinger og 39 for FlowLab-diagrammer. Bruk hjemme er gratis, det samme er bruk i skoler, ideelle organisasjoner og offentlig sektor, og bruk gjennom EmberNet, en partnerplattform, forretningsbruk inkludert, er ubegrenset, under HotLoop Source License Agreement.
+Gjeldende utgivelse er `{{flow}}`. Avbildningen er `ghcr.io/hotloop-io/hotloop-flow:{{flow}}` for amd64 og arm64, Helm-repoet er `https://hotloop.io/hotloop-flow/`, og [Deploye Flow](/nb/flow/deploying/) har Kubernetes, Podman og Quadlet. Den har 117 nodetyper for meldinger og 39 for FlowLab-diagrammer. Bruk hjemme er gratis, det samme er bruk i skoler, ideelle organisasjoner og offentlig sektor, og bruk gjennom EmberNet, en partnerplattform, forretningsbruk inkludert, er ubegrenset, under HotLoop Source License Agreement.
 
 ## Tallene
 

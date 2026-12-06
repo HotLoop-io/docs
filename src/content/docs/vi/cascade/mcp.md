@@ -54,7 +54,7 @@ Một yêu cầu không có khóa, có khóa sai, khóa đã thu hồi hoặc h�
 
 `PATCH /settings` không biết đến công tắc nào trong hai cái, nên một tác tử được phép sửa cài đặt vẫn không thể bật lại việc ghi.
 
-**Nó không bao giờ ghi vào thiết bị.** `run_workflow` bắt đầu một lần chạy thật, và các bước của nó làm gì với hệ thống mà chúng gọi là tùy ở các bước. Mọi thứ làm van chuyển động hay đổi giá trị đặt đều đi qua cổng ghi của HotLoop, nên kiểm toán của cổng đó nhìn thấy nó, bất kể ai đã khởi động quy trình.
+**Nó không bao giờ ghi vào thiết bị.** `run_workflow` bắt đầu một lần chạy thật, và các bước của nó làm gì với hệ thống mà chúng gọi là tùy ở các bước. Mọi thứ làm van chuyển động hay đổi giá trị đặt đều đi qua Safe writes của HotLoop, nên kiểm toán của Safe writes nhìn thấy nó, bất kể ai đã khởi động quy trình.
 
 ## Nhật ký kiểm toán ghi gì
 

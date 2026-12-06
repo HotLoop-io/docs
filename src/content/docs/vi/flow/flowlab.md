@@ -263,9 +263,9 @@ Canvas thu phóng từ 5 phần trăm đến 400 phần trăm quanh con trỏ, v
 
 Mỗi loại nút FlowLab được vẽ bằng một biểu tượng riêng của chúng tôi ở giữa thân của nó (dấu cộng cho toán học, sigma cho thống kê, hình sin cho dạng sóng, phích cắm cho cổng nối tiếp), bên cạnh nhãn văn bản. Đó là các nét đơn giản được vẽ trong `web/src/lib/symbols.ts`, không phải phông biểu tượng hay tác phẩm của ai, và một bài kiểm thử thất bại khi một loại nút sơ đồ nêu một biểu tượng chưa được vẽ.
 
-## Ghi vào thiết bị: cổng ghi
+## Ghi vào thiết bị: Safe writes
 
-Một sơ đồ ra lệnh cho thiết bị theo một cách duy nhất: `dia-hotloop-write`. Nó gửi giá trị của mình tới một tag trong HotLoop (`device/tag`, đặt trên nút hoặc nối vào) qua cổng ghi của HotLoop, cổng này quyết định, theo thứ tự của nó, rằng việc ghi đã bật, tag đã được vũ trang và giá trị nằm trong dải. Flow không bao giờ tự ghi vào máy. HotLoop ghi lại mọi lần thử, bị từ chối hay không, với lý do `flow:<diagram>/<node id>`, nên dấu vết kiểm toán của nó nêu tên sơ đồ và nút. Một lần từ chối là một lỗi trên dây lỗi của nút kèm lý do của chính cổng (mã 5006), và một HotLoop không liên lạc được cũng vậy; trong cả hai trường hợp việc ghi không xảy ra, và nút từ chối triển khai khi chưa chọn HotLoop. Các nút nối tiếp thô và nút thiết bị đo nói chuyện với thiết bị đo để bàn (đồng hồ vạn năng, nguồn, tải), vốn không có tag trong HotLoop, nên chúng có công tắc riêng (bên dưới).
+Một sơ đồ ra lệnh cho thiết bị theo một cách duy nhất: `dia-hotloop-write`. Nó gửi giá trị của mình tới một tag trong HotLoop (`device/tag`, đặt trên nút hoặc nối vào) qua Safe writes của HotLoop, cổng này quyết định, theo thứ tự của nó, rằng việc ghi đã bật, tag đã được vũ trang và giá trị nằm trong dải. Flow không bao giờ tự ghi vào máy. HotLoop ghi lại mọi lần thử, bị từ chối hay không, với lý do `flow:<diagram>/<node id>`, nên dấu vết kiểm toán của nó nêu tên sơ đồ và nút. Một lần từ chối là một lỗi trên dây lỗi của nút kèm lý do của chính cổng (mã 5006), và một HotLoop không liên lạc được cũng vậy; trong cả hai trường hợp việc ghi không xảy ra, và nút từ chối triển khai khi chưa chọn HotLoop. Các nút nối tiếp thô và nút thiết bị đo nói chuyện với thiết bị đo để bàn (đồng hồ vạn năng, nguồn, tải), vốn không có tag trong HotLoop, nên chúng có công tắc riêng (bên dưới).
 
 ## Công tắc ghi của thiết bị đo
 

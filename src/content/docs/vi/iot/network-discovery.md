@@ -43,7 +43,7 @@ Trên một mạng đã liệt kê, một lần thăm dò gửi câu hỏi mDNS 
 
 Một thẻ cho biết khi nào hai phát hiện là cùng một hộp: MAC mDNS của một nút ESPHome và thông báo MQTT của nó, một yêu cầu DHCP và một host mDNS ở cùng địa chỉ.
 
-Chấp nhận không kích hoạt gì. Thiết bị tạo ra khi chấp nhận không có tag cho đến khi ai đó chọn chúng, và mọi điểm trên đó đều chỉ đọc cho đến khi ai đó kích hoạt trong trình soạn tag, qua cùng cổng ghi như mọi thứ khác. Địa chỉ trong đề xuất đến từ chính thông báo của thiết bị, và hộp thoại chấp nhận hiển thị nó để bạn kiểm tra đó có đúng là hộp bạn nghĩ không.
+Chấp nhận không kích hoạt gì cả. Một thiết bị tạo ra khi chấp nhận chưa có tag nào cho đến khi ai đó chọn, và mọi điểm trên đó chỉ đọc cho đến khi ai đó kích hoạt trong trình chỉnh sửa tag, qua cùng Safe writes như mọi thứ khác. Địa chỉ trong đề xuất lấy từ chính thông báo của thiết bị, và hộp thoại chấp nhận hiển thị nó để bạn kiểm tra đúng là thiết bị bạn nghĩ.
 
 **Ignore** ẩn một phát hiện và giữ nó ẩn khi nó được nghe lại. **Un-ignore** đưa nó trở lại.
 

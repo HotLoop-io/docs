@@ -2,38 +2,38 @@
   "repos": {
     "hotloop": {
       "slug": "HotLoop-io/hotloop",
-      "ref": "v4.24.4",
-      "sha": "885b3ffc834d7bde5b728fe955aa589c5d848064",
+      "ref": "a1732847",
+      "sha": "a1732847cbad1468a44fedeb027e06bf25bc04c3",
       "release": {
-        "tag": "v4.24.4",
-        "version": "4.24.4",
+        "tag": "v4.25.7",
+        "version": "4.25.7",
         "prerelease": false,
-        "publishedAt": null,
-        "sha": "885b3ffc834d7bde5b728fe955aa589c5d848064"
+        "publishedAt": "2026-12-05T20:17:37Z",
+        "sha": "3ff7bae473898f8649f687c64f15079838620617"
       }
     },
     "flow": {
       "slug": "HotLoop-io/hotloop-flow",
-      "ref": "v2.18.0",
-      "sha": "31987a7ca800454673b4b5252a997a2b41b94aa9",
+      "ref": "353f38f",
+      "sha": "353f38fa9e104827fc2173916a9f2b04bade4a29",
       "release": {
-        "tag": "v2.18.0",
-        "version": "2.18.0",
+        "tag": "v2.18.5",
+        "version": "2.18.5",
         "prerelease": false,
-        "publishedAt": null,
-        "sha": "725b4c44895f4af4ef205223ccf493b5ddbc8dfa"
+        "publishedAt": "2026-11-29T01:09:50Z",
+        "sha": "36ee38f176feb504f3c40882f535cc48030f17f7"
       }
     },
     "cascade": {
       "slug": "HotLoop-io/hotloop-cascade",
-      "ref": "2daf8fe",
-      "sha": "2daf8fea806f7fbd8517e04d8c37c28b70a44981",
+      "ref": "60d57f1",
+      "sha": "60d57f1f7ebd8e4f8fcc33bf9c286ec031c564d1",
       "release": {
-        "tag": "v1.6.1",
-        "version": "1.6.1",
+        "tag": "v1.6.3",
+        "version": "1.6.3",
         "prerelease": false,
-        "publishedAt": null,
-        "sha": "45b72bf982a5f99160582cfa44e78c032f9a27d1"
+        "publishedAt": "2026-11-29T01:59:50Z",
+        "sha": "d45946496e8ecfb75c682010b02194efcfc11edb"
       }
     }
   },
@@ -308,7 +308,7 @@
       "group": "Screens and alerts",
       "title": "Agent access",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "hotloop",
       "source": "docs/MCP.md",
       "release": false
@@ -319,7 +319,7 @@
       "group": "Devices and data",
       "title": "Native Drivers for a PLC Gateway",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "hotloop",
       "source": "docs/PROTOCOLS.md",
       "release": false
@@ -484,7 +484,7 @@
       "group": "Operate",
       "title": "The HTTP API",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "hotloop",
       "source": "docs/API.md",
       "release": false
@@ -605,7 +605,7 @@
       "group": "Start here",
       "title": "HotLoop Flow",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -704,7 +704,7 @@
       "group": "Review and test",
       "title": "Tests next to the flows",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -814,7 +814,7 @@
       "group": "Run it",
       "title": "Security posture",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -825,7 +825,7 @@
       "group": "Run it",
       "title": "Configuration",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -880,7 +880,7 @@
       "group": "Run it",
       "title": "Deploying Flow",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "flow",
       "source": "docs/deploying.md",
       "release": false
@@ -1067,7 +1067,7 @@
       "group": "Use it",
       "title": "The file steps",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "cascade",
       "source": "README.md",
       "release": false
@@ -1480,6 +1480,61 @@
       "release": true
     },
     {
+      "slug": "releases/hotloop-4-25-3",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.3 release notes",
+      "label": "4.25.3",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.3.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-4",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.4 release notes",
+      "label": "4.25.4",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.4.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-5",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.5 release notes",
+      "label": "4.25.5",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.5.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-6",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.6 release notes",
+      "label": "4.25.6",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.6.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-7",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.7 release notes",
+      "label": "4.25.7",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.7.md",
+      "release": true
+    },
+    {
       "slug": "releases/flow-2-1-0",
       "product": "releases",
       "group": "HotLoop Flow",
@@ -1763,6 +1818,61 @@
       "status": "released",
       "repo": "flow",
       "source": "docs/releases/2.18.0.md",
+      "release": true
+    },
+    {
+      "slug": "releases/flow-2-18-1",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.18.1 release notes",
+      "label": "2.18.1",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.18.1.md",
+      "release": true
+    },
+    {
+      "slug": "releases/flow-2-18-2",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.18.2 release notes",
+      "label": "2.18.2",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.18.2.md",
+      "release": true
+    },
+    {
+      "slug": "releases/flow-2-18-3",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.18.3 release notes",
+      "label": "2.18.3",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.18.3.md",
+      "release": true
+    },
+    {
+      "slug": "releases/flow-2-18-4",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.18.4 release notes",
+      "label": "2.18.4",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.18.4.md",
+      "release": true
+    },
+    {
+      "slug": "releases/flow-2-18-5",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.18.5 release notes",
+      "label": "2.18.5",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.18.5.md",
       "release": true
     },
     {
@@ -2096,58 +2206,25 @@
       "release": true
     },
     {
-      "slug": "releases/hotloop-4-25-3",
+      "slug": "releases/cascade-1-6-2",
       "product": "releases",
-      "group": "HotLoop core",
-      "title": "HotLoop core 4.25.3 release notes",
-      "label": "4.25.3",
+      "group": "HotLoop Cascade",
+      "title": "HotLoop Cascade 1.6.2 release notes",
+      "label": "1.6.2",
       "status": "released",
-      "repo": "hotloop",
-      "source": "docs/releases/4.25.3.md",
+      "repo": "cascade",
+      "source": "docs/release-notes/1.6.2.md",
       "release": true
     },
     {
-      "slug": "releases/hotloop-4-25-4",
+      "slug": "releases/cascade-1-6-3",
       "product": "releases",
-      "group": "HotLoop core",
-      "title": "HotLoop core 4.25.4 release notes",
-      "label": "4.25.4",
+      "group": "HotLoop Cascade",
+      "title": "HotLoop Cascade 1.6.3 release notes",
+      "label": "1.6.3",
       "status": "released",
-      "repo": "hotloop",
-      "source": "docs/releases/4.25.4.md",
-      "release": true
-    },
-    {
-      "slug": "releases/hotloop-4-25-5",
-      "product": "releases",
-      "group": "HotLoop core",
-      "title": "HotLoop core 4.25.5 release notes",
-      "label": "4.25.5",
-      "status": "released",
-      "repo": "hotloop",
-      "source": "docs/releases/4.25.5.md",
-      "release": true
-    },
-    {
-      "slug": "releases/hotloop-4-25-6",
-      "product": "releases",
-      "group": "HotLoop core",
-      "title": "HotLoop core 4.25.6 release notes",
-      "label": "4.25.6",
-      "status": "released",
-      "repo": "hotloop",
-      "source": "docs/releases/4.25.6.md",
-      "release": true
-    },
-    {
-      "slug": "releases/hotloop-4-25-7",
-      "product": "releases",
-      "group": "HotLoop core",
-      "title": "HotLoop core 4.25.7 release notes",
-      "label": "4.25.7",
-      "status": "released",
-      "repo": "hotloop",
-      "source": "docs/releases/4.25.7.md",
+      "repo": "cascade",
+      "source": "docs/release-notes/1.6.3.md",
       "release": true
     }
   ],

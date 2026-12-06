@@ -3,6 +3,10 @@ title: "Postura de seguridad"
 description: "Sin inicio de sesión no arranca, exec viene desactivado, los archivos están acotados y las credenciales se cifran. Qué rechaza Flow y cómo desactivarlo."
 ---
 
+:::note[Incluye lo que viene]
+Esta página también cubre algunas cosas más nuevas que HotLoop Flow 2.18.5, la última versión. Es posible que parte de ello no esté en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
+:::
+
 La regla de fondo: cualquiera que pueda desplegar un flujo puede hacer que la máquina haga cosas, porque para eso sirven los flujos. Por eso "quién puede desplegar un flujo" lo responde el operador, y nunca un valor por defecto.
 
 **No arranca sin autenticación.** No es una advertencia en un registro que nadie lee, ni un valor por defecto que se espera que usted cambie: es un error de arranque con la solución escrita al lado. Desactivarla requiere `HOTLOOP_FLOW_INSECURE=true` en el entorno, porque un archivo de configuración no puede hacerlo por sí solo: el archivo es donde acaba lo que se copia y se pega. Si lo hace, el registro avisa en cada arranque y el editor lleva una insignia de **no login**, para que la siguiente persona sepa que la puerta está abierta.
@@ -34,6 +38,6 @@ El archivo se lee por el mismo ámbito de secretos cuando arranca el nodo. Se qu
 
 **Las credenciales usan AES-256-GCM, con clave derivada con Argon2id.** GCM rechaza de plano un archivo manipulado en lugar de descifrarlo hasta convertirlo en algo que el atacante eligió, y Argon2id hace que cada intento contra un secreto débil cueste 64 MiB de memoria. El archivo de flujos se escribe en temporal, fsync, renombrado, fsync del directorio, con tres copias de seguridad de profundidad, de modo que un corte de corriente durante el guardado deja el archivo antiguo o el nuevo, nunca la mitad de cada uno. Si alguna vez lee uno corrupto, recurre a una copia de seguridad y lo dice en voz alta.
 
-**Los nodos de descubrimiento vienen desactivados** y acotados por una lista de CIDR permitidos configurada por el operador. Un nombre de host que se resuelve en una dirección dentro del ámbito y otra fuera de él se rechaza de plano, porque de otro modo el DNS sería simplemente la forma de saltarse la lista de permitidos.
+**Los nodos de descubrimiento están activados por defecto** y limitados por una lista de CIDR permitidos que empieza siendo los rangos privados en los que vive una planta, y que un operador sustituye por sus propias redes. Un nombre de host que resuelve a una dirección dentro del alcance y a otra fuera de él se rechaza de plano, porque si no el DNS sería simplemente el modo de saltarse la lista.
 
 **El nodo Function no tiene nada a lo que llegar.** Se ejecuta en un intérprete de JavaScript en Go puro sin enlaces con el host salvo que alguien los añada, y nadie lo hizo. Sin `require`, sin `process`, sin `Buffer`, sin sistema de archivos, sin red, y una prueba ejecuta el clásico escape por la cadena de constructores para demostrar que no llega a nada.

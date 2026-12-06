@@ -20,10 +20,11 @@ by side:
 | [Network discovery](/iot/network-discovery/) | The network, by being listened to | Nothing from the device; it tells you what it heard and how HotLoop could talk to it |
 | **Integrations** (this page) | You, with an address | A device that answers its own protocol |
 
-An integration never writes to the device, and nothing it makes is armed. A
-point that was found is a point nobody has yet decided may be commanded, so
-every tag a setup creates is read-only until someone arms it, one at a time, in
-the tag editor, the same as a tag from any other source.
+An integration never writes to the device while it sets up, and nothing it makes
+is armed. A point that was found is a point nobody has yet decided may be
+commanded, so every tag a setup creates is read-only until someone arms it, one
+at a time, in the tag editor, the same as a tag from any other source. Once a
+person has armed one, it is written through Safe writes like any tag.
 
 ## What is here
 
@@ -67,7 +68,8 @@ address is the OID. See [the SNMP driver](/iot/protocols/#snmp) for what a tag
 becomes, what a missing object does, and why a wrong v2c community looks like a
 dead device.
 
-SNMP is read-only here, always. HotLoop does not send SET.
+Setting up reads only. A tag you arm is written with an SNMP SET, through Safe
+writes: see [the SNMP driver](/iot/protocols/#snmp).
 
 ## BACnet/IP
 
@@ -88,9 +90,10 @@ device clears it) and how many are out of service (they read uncertain, because
 the value is what was written to them). A multi-state object's description lists
 its states, and its sample shows the state as well as the number.
 
-BACnet is read-only here, always. HotLoop does not write a property, and does
-not reach a device behind a BACnet router: see
-[the BACnet/IP driver](/iot/protocols/#bacnetip) for what is and isn't covered.
+Setting up reads only. A tag you arm is written with WriteProperty, through Safe
+writes, at the priority its address names. HotLoop does not reach a device behind
+a BACnet router: see [the BACnet/IP driver](/iot/protocols/#bacnetip) for what is
+and isn't covered.
 
 ## CODESYS
 

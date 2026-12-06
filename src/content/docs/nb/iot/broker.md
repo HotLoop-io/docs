@@ -3,7 +3,7 @@ title: "Den innebygde MQTT-brokeren"
 description: "En broker i samme prosess, slik at én liten boks kan være hele installasjonen, med lyttere, kontoer og innstillingene som slår den på."
 ---
 
-HotLoop kan kjøre sin egen MQTT-broker i prosessen, siden 4.11.0, så en liten HotLoop-installasjon på én maskin har ingenting ekstra å deploye. På som standard (`HOTLOOP_BROKER_ENABLED`), i binærfilen og i Helm-chartet. Den lytter på :1883; hvis den porten er tatt av en annen broker på maskinen, hviler den innebygde brokeren og sier det i loggen, og HotLoop starter (sett `HOTLOOP_BROKER_LISTEN_ADDR` til en ledig adresse, eller slå den av). En port du har valgt som ikke kan bindes er fortsatt en feil: en utrulling som allerede kjører Mosquitto eller EMQX har ingenting å peke dette på, og å starte en ny broker ved siden av en som allerede finnes er ikke en trygg standard å gjette seg til.
+HotLoop kan kjøre sin egen MQTT-broker i samme prosess, siden 4.11.0, så en liten HotLoop-installasjon på én maskin har ingenting ekstra å rulle ut. Den er på som standard (`HOTLOOP_BROKER_ENABLED`), i binæren og i Helm-chartet. Den lytter på :1883 (i Helm-chartene publiserer Servicen alltid 1883 og, med TLS, 8883 som `broker.service.port` og `broker.tls.service.port`, rettet mot containerens navngitte porter, så en pod på nodens nettverk som må lytte et annet sted med `broker.port` fordi noden allerede kjører en broker på 1883, fortsatt nås på `<release>-broker:1883`); hvis en annen broker på maskinen har den porten, hviler den innebygde brokeren og sier det i loggen, og HotLoop starter (sett `HOTLOOP_BROKER_LISTEN_ADDR` til en ledig adresse, eller slå den av). En port du har valgt som ikke kan bindes, er fortsatt en feil: en installasjon som allerede kjører Mosquitto eller EMQX har ingenting å peke dette mot, og å starte en ny broker ved siden av en som finnes, er ikke en standard man kan gjette seg til.
 
 ## Hvorfor den finnes
 
@@ -60,11 +60,15 @@ I motsetning til SMTP-kanalens STARTTLS-oppgradering i selve forbindelsen er bro
 
 Denne pakken genererer ikke et eget sertifikat, selvsignert eller på annen måte, for ingenting videre nedstrøms ville ende opp med å stole på et den fant på, så et ekte sertifikat (fra en intern CA, `cert-manager` eller en hvilken som helst annen kilde) er alltid operatørens å skaffe.
 
+## Slå den av og på
+
+En administrator slår den av eller på igjen fra Innstillinger, Innebygde tjenester, eller med MCPs `save_settings` (`ui.brokerEnabled`, true eller false). Av lukker MQTT-porten og kobler fra alle klienter, og enhetene som kom gjennom brokeren leser dårlig og sier at brokeren deres ikke kjører her; på åpner den igjen med en ny intern pålogging, oppdagelsen lytter til den igjen og enhetene kobler til på nytt, uten omstart. Påloggingene som er laget i HotLoop beholdes. Valget lagres i databasen, går foran `HOTLOOP_BROKER_ENABLED` og består gjennom omstart og oppgradering; variabelen er bare standarden for en installasjon som aldri har valgt. Oppføringen viser om den kjører, og når den er på og ikke kjører, hvorfor (porten er tatt av en annen broker på maskinen). Hver endring står i systemloggen med hvem som gjorde den.
+
 ## Konfigurasjon
 
 | Variabel | Standard | <span class="sr-only">Detaljer</span> |
 |---|---|---|
-| `HOTLOOP_BROKER_ENABLED` | `false` | Funksjonen er av til dette settes |
+| `HOTLOOP_BROKER_ENABLED` | `true` | På i binæren og chartet; `false` slår brokeren av. Et valg gjort i Innstillinger går foran |
 | `HOTLOOP_BROKER_LISTEN_ADDR` | `:1883` | Den ukrypterte TCP-lytteren |
 | `HOTLOOP_BROKER_TLS_ENABLED` | `false` | Legger til en andre, uavhengig TLS-lytter |
 | `HOTLOOP_BROKER_TLS_LISTEN_ADDR` | `:8883` | Brukes bare når TLS er aktivert |

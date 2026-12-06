@@ -18,7 +18,7 @@ babysit on a plant cluster.
 ## What it won't do
 
 **It won't write to your equipment.** Cascade reads and subscribes. Anything
-that moves a valve or changes a setpoint goes through HotLoop's write gate, so
+that moves a valve or changes a setpoint goes through HotLoop's Safe writes, so
 the gate's audit sees every write no matter which workflow started it. A
 workflow engine with a side door onto the PLC is how an audit trail stops being
 honest.

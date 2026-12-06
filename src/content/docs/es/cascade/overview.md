@@ -9,7 +9,7 @@ Es un único binario Go estático. SQLite en una Raspberry Pi, o Postgres con to
 
 ## Lo que no hace
 
-**No escribe en sus equipos.** Cascade lee y se suscribe. Todo lo que mueve una válvula o cambia una consigna pasa por la compuerta de escritura de HotLoop, de modo que la auditoría de la compuerta ve cada escritura, sea cual sea el flujo de trabajo que la inició. Un motor de flujos de trabajo con una puerta trasera al PLC es la forma en que un registro de auditoría deja de ser honesto.
+**No escribe en sus equipos.** Cascade lee y se suscribe. Todo lo que mueve una válvula o cambia una consigna pasa por Safe writes de HotLoop, así que su auditoría ve cada escritura, sea cual sea el flujo de trabajo que la inició. Un motor de flujos con una puerta trasera al PLC es la forma en que un registro de auditoría deja de ser honesto.
 
 **No ejecuta JavaScript en sus campos.** Las expresiones de campo usan expr, el mismo lenguaje pequeño que usan las automatizaciones de HotLoop. No pueden tocar el sistema operativo, la red ni el sistema de archivos, y siempre terminan. JavaScript vive en un solo lugar, el paso Code, que se ejecuta en un proceso aparte y aislado, sin secretos, sin red y sin sistema de archivos. Mantenerlo fuera de todos los demás campos mantiene también fuera de ellos la ejecución remota de código.
 

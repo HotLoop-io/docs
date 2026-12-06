@@ -5,9 +5,29 @@ description: "現場向けのビジュアルなフローエンジンを Go の�
 editUrl: false
 ---
 
+:::note[今後の内容も扱っています]
+このページは、最新リリースの HotLoop Flow 2.18.5 より新しい内容も一部扱っています。その一部は、お使いのバージョンに入っていないことがあります。[リリースノート](/ja/releases/)で何が変わったかを確認できます。
+:::
+
 **現場を配線する。コードのようにレビューする。**
 
 HotLoop Flow は、Go で書かれた現場向けのビジュアルなフローエンジンです。センサー、ブローカー、PLC、データベースをキャンバス上で配線すると、Pi に収まるほど小さい静的バイナリ1つがその配線を実行します。センサーが読み取り側より速く話し始めても、スケジューラは崩れません。
+
+## Node-RED の代替と LabVIEW の代替
+
+### 現場に出せる Node-RED の代替
+
+Node-RED が増え続けることがコストになっています。HotLoop は同じ接続を自分たちのものになるシステムに移し、18 個のネイティブドライバーと、画面用の HotLoop Glass を備えています。[HotLoop を無料で試す](https://docs.hotloop.io/flow/install/)。
+
+### 現場に出せる Node-RED HMI
+
+フローはできました。次は、本番で耐える Node-RED HMI が必要です。HotLoop Glass がその HMI です。[HotLoop を無料で試す](https://docs.hotloop.io/flow/install/)。
+
+### 同じ仕事を、自分のプラントで
+
+LabVIEW の仕事を現場でやりたい。HotLoop は LabVIEW と互換で、同じ仕事をします。機械をつなぎ、履歴を残し、ブラウザに画面を出します。[HotLoop を無料で試す](https://docs.hotloop.io/flow/install/)。
+
+[Node-RED の代替](https://hotloop.io/node-red-alternative/)は `flows.json` をそのまま使い、[LabVIEW の代替](https://hotloop.io/labview-alternative/)は FlowLab で VI から始まります。どちらも、すでに動いているプラントを読みます。
 
 最悪の夜に、これが何を意味するかを挙げます。
 
@@ -19,7 +39,7 @@ HotLoop Flow は、Go で書かれた現場向けのビジュアルなフロー�
 
 既存のフローもそのまま実行できます。これは要点ではなく機能のひとつなので、[後ほど](/ja/flow/migrating-from-node-red/)説明します。
 
-現在のリリースは`2.18.0`です。イメージはamd64向けの`ghcr.io/hotloop-io/hotloop-flow:2.18.0`（arm64は2.18.1で提供）、Helmリポジトリは`https://hotloop.io/hotloop-flow/`で、[Flowのデプロイ](/ja/flow/deploying/)にKubernetes、Podman、Quadletがあります。メッセージ用のノードタイプが117、FlowLabの図用が39あります。家庭と研究室での利用は無料で、学校、非営利団体、官公庁の利用も無料です。パートナープラットフォームであるEmberNet経由の利用は、業務利用を含めて制限がなく、HotLoop Source License Agreementに基づきます。
+現在のリリースは `2.18.5` です。イメージは amd64 と arm64 向けの `ghcr.io/hotloop-io/hotloop-flow:2.18.5`、Helm リポジトリは `https://hotloop.io/hotloop-flow/` で、[Flow のデプロイ](/ja/flow/deploying/)に Kubernetes、Podman、Quadlet があります。メッセージ用のノードタイプが 117、FlowLab ダイアグラム用が 39 あります。家庭での利用は無料で、学校、非営利団体、政府の利用も無料です。パートナープラットフォームである EmberNet 経由の利用は、事業利用を含めて制限がなく、HotLoop Source License Agreement に従います。
 
 ## 数値
 

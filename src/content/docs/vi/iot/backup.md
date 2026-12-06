@@ -74,7 +74,9 @@ Cả hai chỉ dành cho quản trị viên do bị bỏ khỏi vai trò vận h
 
 ## Khôi phục một bản sao lưu
 
-**Khôi phục cố ý không phải là một endpoint API.** Tự động hóa "khôi phục ngay" thành một hành động trực tiếp, kích hoạt được qua mạng, trên cơ sở dữ liệu có thể đang phục vụ lưu lượng sản xuất là một nguy cơ thật: một cú nhấp sai, hoặc một phiên quản trị bị xâm phạm, sẽ ghi đè dữ liệu đang chạy, và dự án này không xây điều đó trừ khi được yêu cầu rõ ràng. Khôi phục là một cờ của chính tệp nhị phân, chạy một lần, thủ công, bởi một người vận hành đã quyết định rằng cơ sở dữ liệu đích được dành để nhận nó:
+**Trên một Gateway đang chạy, quản trị viên khôi phục qua API hoặc MCP.** `POST /api/backup/{name}/restore` (`backup.restore`, chỉ quản trị viên) và công cụ MCP `restore_backup` nhận một tên từ danh sách bản sao lưu. Mọi bảng mà bản sao lưu mang theo đều được làm rỗng và nạp lại từ nó trong một giao dịch, nên một bản sao lưu mà lược đồ không chứa được, hoặc một lỗi giữa chừng, để cơ sở dữ liệu đúng như cũ. Khi commit, thông tin đăng nhập thiết bị đã lưu được niêm phong bằng khóa của HotLoop này và runtime nạp lại lên nhà máy đã khôi phục. Một body tùy chọn, `{"keepUnreadableCredentials": true}`, khôi phục một bản sao lưu có thông tin đăng nhập niêm phong bằng khóa mà HotLoop này không có; mỗi thiết bị như vậy sẽ hỏi lại thông tin đăng nhập của nó. Bảng phiên là một phần của bản sao lưu, nên những người đang đăng nhập trở lại như lúc nó được tạo.
+
+Trên một máy mới, hoặc khi chưa chạy gì, việc khôi phục tương tự là một cờ trên binary, chạy một lần trên cơ sở dữ liệu rỗng vừa được migrate:
 
 ```sh
 hotloop --restore-from=/data/backups/20260918T220000Z
@@ -84,7 +86,7 @@ hotloop --restore-from=/data/backups/20260918T220000Z
 
 1. Nạp cấu hình và kết nối tới cơ sở dữ liệu đúng như một lần khởi động thông thường: `store.Open` chạy cùng các migration, dựng schema mà bản khôi phục sắp nạp dữ liệu vào.
 2. **Từ chối bản sao lưu mà nó không thể nạp mà không mất gì**: bản được tạo ở schema mới hơn schema của cơ sở dữ liệu này, hoặc bản có bảng hay cột mà phiên bản này không còn. Cả hai đều được kiểm tra trước khi nạp một hàng nào. Xem "Khôi phục lên phiên bản khác" bên dưới.
-3. **Từ chối nếu bất kỳ bảng đích nào đã có dữ liệu** ngoài những gì chính `Migrate` vừa gieo (một hàng `history_mode` trong `settings`): khôi phục chỉ chạy trên cơ sở dữ liệu chưa có gì. Đây là bước kiểm tra an toàn: một bảng dù chỉ có một hàng sẵn có cũng dừng toàn bộ việc khôi phục trước khi bất kỳ `COPY FROM STDIN` nào chạy.
+3. **Cờ từ chối nếu bất kỳ bảng đích nào đã có dữ liệu** ngoài những gì chính `Migrate` vừa gieo (một hàng `history_mode` trong `settings`), nên một bảng dù chỉ có một hàng đã tồn tại cũng dừng toàn bộ việc khôi phục trước khi bất kỳ `COPY FROM STDIN` nào chạy. Tuyến API là cách khôi phục lên một cơ sở dữ liệu đang có dữ liệu.
 4. Nạp từng bảng, theo thứ tự phụ thuộc, trong một giao dịch duy nhất, vào các cột mà manifest nêu tên.
 5. Đặt lại sequence của mọi bảng có khóa chính `bigserial` (`tags`, `alarm_events`, `automation_runs`, `events`, `write_audit`, `sessions`) thành một giá trị lớn hơn id cao nhất đã khôi phục: `COPY FROM STDIN` nạp giá trị id tường minh mà không chạm vào sequence, nên bỏ qua bước này sẽ khiến lần chèn thông thường kế tiếp đụng một hàng đã khôi phục.
 6. Đếm lại từng bảng và so với số hàng trong manifest, trong cùng giao dịch vẫn đang mở.
@@ -150,11 +152,15 @@ Bản sao lưu là một thứ giống nhau dù cơ sở dữ liệu nào tạo 
 
 Những gì được kiểm tra khi nạp vào là những gì được kiểm tra với mọi lần khôi phục: từng cột theo tên và kiểu so với đích, với các cột của SQLite được đọc như kiểu Postgres của chúng, nên bản sao lưu từ bên này được khôi phục vào bên kia hoặc bị từ chối vì cùng lý do như ở bất cứ đâu. `history_mode` không bao giờ được sao chép: đích giữ những gì các migration của chính nó đã quyết định. Các sequence ra đúng ở cả hai: trên Postgres `fixSequences` dời chúng, còn AUTOINCREMENT của SQLite tự dời qua mọi id được khôi phục vào nó.
 
+## Tắt và bật
+
+Quản trị viên tắt hoặc bật lại nó từ Cài đặt, Dịch vụ tích hợp, hoặc bằng `save_settings` của MCP (`ui.backupEnabled`, true hoặc false). Tắt thì dừng lịch và nút Chạy sao lưu (các tuyến sao lưu trả lời rằng sao lưu đang tắt); bật thì bắt đầu một lịch mới từ thời điểm đó. Các bản sao lưu đã làm vẫn ở trên volume trong cả hai trường hợp. Lựa chọn được lưu trong cơ sở dữ liệu, ưu tiên hơn `HOTLOOP_BACKUP_ENABLED`, và giữ qua khởi động lại và nâng cấp; biến chỉ là mặc định cho một bản cài chưa từng chọn. Mục này cho biết nó có đang chạy không, và khi bật mà không chạy thì vì sao (một bản sao lưu không thể bắt đầu). Mỗi thay đổi được ghi vào nhật ký hệ thống cùng người thực hiện.
+
 ## Cấu hình
 
 | Biến | Mặc định | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
-| `HOTLOOP_BACKUP_ENABLED` | `false` | Tính năng tắt, kể cả các route API, cho đến khi đặt biến này |
+| `HOTLOOP_BACKUP_ENABLED` | `true` | Bật trong binary và chart; `false` tắt lịch và các tuyến API. Lựa chọn trong Cài đặt được ưu tiên |
 | `HOTLOOP_BACKUP_DIR` | `/data/backups` | Nơi ghi các bản sao lưu; dự kiến là một PVC (`backup.persistence` trong chart) |
 | `HOTLOOP_BACKUP_RETAIN` | `7` | Giữ N bản sao lưu mới nhất; `0` hoặc nhỏ hơn thì giữ tất cả |
 | `HOTLOOP_BACKUP_INTERVAL` | chưa đặt | ví dụ `24h`; chưa đặt nghĩa là chỉ theo yêu cầu |

@@ -3,6 +3,10 @@ title: "Test accanto ai flussi"
 description: "Scrivete un file di test accanto a un flusso, eseguitelo su un orologio simulato, subordinate il deploy al suo esito: nulla esce dal test."
 ---
 
+:::note[Include ciò che sta per arrivare]
+Questa pagina descrive anche alcune novità più recenti di HotLoop Flow 2.18.5, l'ultima versione. Una parte potrebbe non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+:::
+
 "La mia modifica ha rotto la linea?" deve trovare risposta prima del deploy, da chi fa la modifica, non alle 3 di notte da chi è di reperibilità. Per questo un flusso può avere dei test: sono in YAML, stanno accanto al file del flusso e passano dalla stessa revisione:
 
 ```yaml
@@ -128,7 +132,7 @@ FAIL	flows.test.yaml	1 passed, 1 failed, 0 errors (0.00s)
 
 **I flussi già in funzione non se ne accorgono.** Il gate gira prima che venga scritto un solo byte: nessun file di flusso, nessuna credenziale, nessun record di deploy, nessun riavvio. Il rifiuto finisce nella traccia di audit come un `deploy.refused` che dice che i test sono falliti. E i test non girano affatto nel processo del server. Girano in un processo figlio, questo stesso binario come `hotloop-flow test -stdin`, a cui si passano su stdin i flussi candidati e la suite, perché un test avvia ogni nodo del flusso e alcuni si registrano dove tutto il processo li condivide: un Link In per il suo id, una route HTTP per il suo percorso. Eseguito qui dentro, il Link In del candidato risponderebbe al posto di quello del flusso in funzione appena partito. In un figlio non può toccare nulla di ciò che usa la linea, un nodo che va in panic in una goroutine propria abbatte il test e non l'impianto, e la memoria viene restituita all'uscita. Il test lo dimostra nel modo difficile: il candidato rifiutato ha lo stesso Link In, e dopo il rifiuto un messaggio sul link del flusso in funzione arriva ancora.
 
-Tre decisioni da conoscere. **È disattivato per impostazione predefinita**, perché un gate che l'operatore non ha chiesto è un deploy che fallisce alle 3 di notte per un motivo che nessuno del turno conosce. **I test che non possono girare non passano**: un figlio che non parte o un'esecuzione più lunga di `tests.timeout` rifiuta il deploy e dice quale dei due. E **i rollback non passano dal gate.** Un rollback è il modo di uscire da uno stato cattivo verso uno che aveva già funzionato, e trattenerlo per i test di oggi è il modo di allungare un'interruzione. Con il gate attivo e nessuna suite non c'è nulla che possa fallire, quindi il deploy procede e il log dice perché non è stato verificato.
+Tre decisioni da conoscere. **È attivo per impostazione predefinita.** Senza una suite accanto al file di flusso non c'è nulla che possa fallire e il rilascio procede, dicendo che non è stato verificato; il giorno in cui qualcuno scrive una suite, ogni rilascio la esegue. Imposta `tests.gate: false` per rilasciare senza verificare. **I test che non possono girare non passano**: un processo figlio che non parte o un'esecuzione più lunga di `tests.timeout` rifiuta il rilascio e dice quale. E **i rollback non passano dal gate.** Un rollback è il modo di uscire da uno stato cattivo verso uno che aveva già girato, e trattenerlo per i test di oggi è come si allunga un'interruzione. Con il gate attivo e senza suite non c'è nulla che fallisca, quindi il rilascio procede e il log dice perché non è stato verificato.
 
 ## Contesto e credenziali
 

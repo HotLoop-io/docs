@@ -30,13 +30,13 @@ description: "모든 자동화, 헬퍼, 스크립트, 화면의 바탕이 되는
 | int와 float 계열 | `number` |
 | `string`, `text`, `char` | `text` |
 
-제어 엔티티는 태그가 활성화 해제되어도 삭제되지 않습니다. 쓰기 게이트는 지금까지처럼 활성화 해제된 태그에 대한 쓰기를 거부하고, 엔티티의 `armed` 속성이 `false`가 되어 화면이 제어 항목을 회색으로 표시할 수 있습니다. 엔티티를 남겨 두는 것이 핵심입니다. `switch.press_01_pump`를 이름으로 쓰는 자동화나 Glass 화면이 근무 교대 동안 누군가 펌프를 활성화 해제했다고 멈추면 안 됩니다.
+제어 엔터티는 태그가 무장 해제되었다고 해서 제거되지 않습니다. Safe writes는 지금까지처럼 무장 해제된 태그에 대한 쓰기를 거부하고, 엔터티의 `armed` 속성은 `false`가 되어 화면이 컨트롤을 회색으로 표시할 수 있습니다. 엔터티를 남겨 두는 것이 핵심입니다. `switch.press_01_pump`를 가리키는 자동화나 Glass 화면이, 누군가 한 교대 동안 펌프를 무장 해제했다고 해서 깨지면 안 됩니다.
 
 기존 태그의 엔티티는 업그레이드 안에서 바로 만들어집니다. 마이그레이션 `0005_entities.sql`이 테이블을 만드는 같은 트랜잭션 안에서 모든 태그의 읽기 엔티티와, 이미 쓰기 가능한 모든 태그의 제어 엔티티를 채워 넣습니다. 새 버전이 첫 요청을 처리할 때 모든 태그에 엔티티가 있거나, 아니면 아무것도 바뀌지 않거나 둘 중 하나입니다.
 
 모든 알람 정의도 같은 방식으로 **알람 엔티티**를 얻습니다. [알람 엔티티](#알람-엔티티)를 참고하십시오.
 
-제어 엔티티에 명령을 내리는 일(스위치 켜기, 숫자 설정)은 서비스 호출이며, 서비스 호출은 다른 모든 쓰기와 마찬가지로 `runtime.Manager.Write`와 쓰기 게이트를 거치는 태그 쓰기입니다. 다른 문은 없습니다. [서비스](#서비스)를 참고하십시오.
+제어 엔터티에 명령하는 것(스위치 켜기, 숫자 설정)은 서비스 호출이며, 서비스 호출은 다른 모든 쓰기와 마찬가지로 `runtime.Manager.Write`와 Safe writes를 거치는 태그 쓰기입니다. 다른 문은 없습니다. [서비스](#서비스)를 보십시오.
 
 태그 하나로 끝나지 않는 설비(기동 명령, 운전 접점, 고장이 있는 펌프, 리미트 스위치가 있는 밸브, PID 루프)는 구성하는 태그로 직접 만드는 **복합 엔티티**입니다. [복합 설비](#복합-설비)를 참고하십시오.
 
@@ -216,7 +216,7 @@ description: "모든 자동화, 헬퍼, 스크립트, 화면의 바탕이 되는
 }
 ```
 
-`options`는 `number`에서 `min`, `max`, `step`(화면이 제공하는 범위를 좁힙니다. 쓰기 게이트는 어느 경우에나 태그 자체의 범위를 확인합니다)을, `text`에서 `max_length`와 `pattern`을 받습니다. 복합 엔티티의 옵션은 도메인별로 다르며(아래 각 도메인 참고), 옵션을 바꾸는 `PUT`은 생성할 때와 똑같이 태그에 대해 검사됩니다. `sensor`, `binary_sensor`, `switch`, `alarm`은 옵션을 받지 않습니다.
+`options`는 `number`에서 `min`, `max`, `step`을(화면이 제공하는 범위를 좁히며, Safe writes는 어떤 경우에도 태그 자체의 범위를 검사합니다), `text`에서 `max_length`와 `pattern`을 받습니다. 복합 엔터티의 옵션은 고유합니다(아래 각 도메인 참고). 이를 바꾸는 `PUT`은 생성과 똑같이 그 태그에 대해 검사됩니다. `sensor`, `binary_sensor`, `switch`, `alarm`은 아무것도 받지 않습니다.
 
 엔티티에는 설비 트리의 위치와 레이블 집합도 있습니다. `equipment_id`(null이면 장치를 따름), 클라이언트가 그룹화에 쓰는 읽기 전용 `area_id`, `labels`입니다. `PUT`은 `equipment_id`와 `labels`를 다른 필드처럼 받습니다. [플랜트 트리](/ko/iot/equipment/)을 참고하십시오.
 
@@ -280,7 +280,7 @@ POST /api/services/number/set_value
 
 정수인 숫자는 정수 태그에 정수로 전달됩니다. `42.0`은 `42`입니다.
 
-### 모든 호출은 쓰기 게이트를 거칩니다
+### 모든 호출은 Safe writes를 거칩니다
 
 서비스 호출은 순서가 있는 쓰기 목록이 되고, 모든 쓰기는 `runtime.Manager.Write`를 거칩니다. 그래서 게이트가 태그 쓰기에 적용하는 모든 것을 서비스 호출에도 같은 순서로 적용합니다.
 
@@ -590,7 +590,7 @@ POST /api/services/number/set_value
 
 속성: `definition_id`, `source`, `condition`, `limit`, `priority`(1에서 4), `priority_label`, `enabled`, `message`, `count`, `active`, `needs_ack`, `trip_value`, `raised_at`, `cleared_at`, `acked_at`, `acked_by`, `shelved_until`, `shelved_by`. 마지막 것들은 해당할 때만 있습니다.
 
-서비스 `acknowledge`, `shelve`, `unshelve`는 태그를 쓰지 않으므로 쓰기 게이트를 거치지 않습니다. 알람 화면과 `POST /api/alarms/{id}/ack`가 호출하는 것과 같은 알람 엔진의 `Ack`, `Shelve`, `Unshelve`를 호출하므로, 그것들과 똑같이 알람 기록(`alarm_events`)과 시스템 로그에 남습니다. `values.write`가 아니라 **`alarms.ack`**가 필요합니다. 알람을 확인하는 것은 운전원이고 조회자가 아닙니다. 거부된 호출은 403으로 응답하고 시도한 사람과 함께 엔티티 아래에 기록됩니다. 호출은 이유와 함께 엔티티 아래 시스템 로그에도 한 줄로 남습니다.
+이 서비스 `acknowledge`, `shelve`, `unshelve`는 태그를 쓰지 않으므로 Safe writes를 거치지 않습니다. 알람 화면과 `POST /api/alarms/{id}/ack`가 호출하는 것과 같은, 알람 엔진 자체의 `Ack`, `Shelve`, `Unshelve`를 호출하므로, 그것들과 똑같이 알람 기록(`alarm_events`)과 시스템 로그에 남습니다. `values.write`가 아니라 **`alarms.ack`**가 필요합니다. 운영자는 알람을 확인하지만 보기 전용 사용자는 하지 못합니다. 거부된 호출은 403으로 응답하고 시도한 사람과 함께 엔터티 아래에 기록됩니다. 호출은 사유와 함께 엔터티 아래 시스템 로그의 한 줄이기도 합니다.
 
 `unshelve`는 보류되지 않은 알람에 대해서는 거부(409)됩니다. 알람 엔진도 거부하며, 보류된 알람을 무작정 normal로 돌리지 않고 조건이 실제로 있는 상태로 되돌립니다. 알람이 받지 않는 서비스(`turn_on`)는 엔진에 닿기 전에 알 수 없는 서비스(400)로 거부됩니다.
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-에이전트는 `list_entities`, `get_states`, `call_service`를 얻습니다. `call_service`는 `POST /api/services/...`와 같은 서비스 러너를 거치므로, 에이전트의 호출은 `write_tag`처럼 MCP 스위치로 제어되고 출처 `mcp`로 엔티티에 대해 감사됩니다. [에이전트 액세스](/ko/iot/mcp/#엔티티)를 참고하십시오.
+에이전트는 `list_entities`, `get_states`, `call_service`를 얻습니다. `call_service`는 `POST /api/services/...`와 같은 서비스 러너를 거치므로, 에이전트의 호출은 `write_tag`처럼 MCP 스위치로 제어되고 출처 `mcp`로 엔티티에 대해 감사됩니다. [에이전트 액세스](/ko/iot/mcp/#entities)를 참고하십시오.
 
 ### 자동화
 
@@ -670,4 +670,4 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ## 이미 있는 것
 
-핵심, 설비 트리, 쓰기 게이트를 거친 엔티티 명령, 복합 설비, 알람 엔티티, MCP의 엔티티, 자동화, 라이브 피드, 화면이 모두 갖춰져 있습니다. [HotLoop 로드맵](/ko/roadmap/)을 참고하십시오. 상태 트리거의 `forSec`("5분 동안 켜짐")은 [자동화](/ko/iot/automations/#상태-유지-forsec)에 있습니다.
+코어, 장비 트리, Safe writes를 거치는 엔터티 명령, 복합 장비, 알람 엔터티, MCP의 엔터티, 자동화와 실시간 피드, 화면이 모두 여기에 있습니다. [HotLoop 로드맵](/ko/roadmap/)을 보십시오. 상태 트리거의 `forSec`("5분 동안 켜짐")는 [자동화](/ko/iot/automations/#상태-유지-forsec)에 있습니다.

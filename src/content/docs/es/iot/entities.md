@@ -30,13 +30,13 @@ La primera vez que un tag se hace escribible, recibe también una **entidad de c
 | familias int y float | `number` |
 | `string`, `text`, `char` | `text` |
 
-Una entidad de control nunca se elimina porque su tag se haya desarmado. La puerta de escritura rechaza las escrituras a un tag desarmado como siempre lo ha hecho, y el atributo `armed` de la entidad pasa a `false` para que una pantalla pueda atenuar el control. Conservar la entidad es el objetivo: una automatización o una pantalla Glass que nombra `switch.press_01_pump` no debe romperse porque alguien haya desarmado la bomba durante un turno.
+Una entidad de control nunca se elimina porque su tag se haya desarmado. Safe writes rechaza las escrituras en un tag desarmado como siempre ha hecho, y el atributo `armed` de la entidad pasa a `false` para que una pantalla pueda atenuar el control. Conservar la entidad es la clave: una automatización o una pantalla Glass que nombra `switch.press_01_pump` no debe romperse porque alguien desarmó la bomba durante un turno.
 
 Los tags existentes reciben sus entidades en la propia actualización: la migración `0005_entities.sql` crea una entidad de lectura para cada tag y una entidad de control para cada tag que ya es escribible, en la misma transacción que crea las tablas. O bien cada tag tiene su entidad cuando la nueva versión atiende su primera petición, o bien no ha cambiado nada.
 
 Cada definición de alarma recibe también una **entidad de alarma**, del mismo modo: consulte [Entidades de alarma](#entidades-de-alarma).
 
-Dar una orden a una entidad de control (encender un interruptor, fijar un número) es una llamada a un servicio, y una llamada a un servicio son escrituras de tags a través de `runtime.Manager.Write` y la puerta de escritura, como cualquier otra escritura. No hay otra puerta. Consulte [Servicios](#servicios).
+Dar órdenes a una entidad de control (encender un interruptor, fijar un número) es una llamada a servicio, y una llamada a servicio son escrituras de tags a través de `runtime.Manager.Write` y de Safe writes, como cualquier otra escritura. No hay otra puerta. Vea [Servicios](#servicios).
 
 Un equipo que es más de un tag (una bomba con una orden de marcha, un contacto de marcha y un fallo; una válvula con finales de carrera; un lazo PID) es un **compuesto** que usted construye con los tags de los que está hecho. Consulte [Equipos compuestos](#equipos-compuestos).
 
@@ -216,7 +216,7 @@ Un cuerpo `PUT` cambia solo los campos que nombra. Los campos desconocidos se re
 }
 ```
 
-`options` admite `min`, `max` y `step` en un `number` (acotan lo que ofrece una pantalla; la puerta de escritura sigue comprobando el rango propio del tag) y `max_length` y `pattern` en un `text`. Las opciones de un compuesto son suyas (consulte cada dominio más abajo), y un `PUT` que las cambia se comprueba contra sus tags exactamente igual que la creación. `sensor`, `binary_sensor`, `switch` y `alarm` no admiten ninguna.
+`options` admite `min`, `max` y `step` en un `number` (limitan lo que ofrece una pantalla; Safe writes sigue comprobando el rango propio del tag en cualquier caso) y `max_length` y `pattern` en un `text`. Las opciones de un compuesto son suyas (vea cada dominio más abajo), y un `PUT` que las cambia se comprueba contra sus tags exactamente como la creación. `sensor`, `binary_sensor`, `switch` y `alarm` no admiten ninguna.
 
 Una entidad también tiene un lugar en el árbol de equipos y un conjunto de etiquetas: `equipment_id` (null para seguir a su dispositivo), el `area_id` de solo lectura con el que agrupan los clientes, y `labels`. `PUT` admite `equipment_id` y `labels` como cualquier otro campo. Consulte [Árbol de planta](/es/iot/equipment/).
 
@@ -280,7 +280,7 @@ Un servicio compuesto cuyo rol no está vinculado (`set_speed` en un motor sin `
 
 Un número que es entero llega a un tag entero como entero: `42.0` es `42`.
 
-### Cada llamada pasa por la puerta de escritura
+### Cada llamada pasa por Safe writes
 
 Una llamada a un servicio se convierte en una lista ordenada de escrituras, y cada una pasa por `runtime.Manager.Write`. Así, todo lo que la puerta exige a una escritura en un tag, lo exige a una llamada a un servicio, en el mismo orden:
 
@@ -590,7 +590,7 @@ La calidad es `good`: el estado del motor no es una lectura. La entidad está `u
 
 Atributos: `definition_id`, `source`, `condition`, `limit`, `priority` (de 1 a 4), `priority_label`, `enabled`, `message`, `count`, `active`, `needs_ack`, `trip_value`, `raised_at`, `cleared_at`, `acked_at`, `acked_by`, `shelved_until`, `shelved_by`, los últimos presentes cuando corresponden.
 
-Sus servicios, `acknowledge`, `shelve` y `unshelve`, no escriben ningún tag, así que no pasan por la puerta de escritura. Llaman a los `Ack`, `Shelve` y `Unshelve` del propio motor de alarmas, los mismos que llaman la pantalla de alarmas y `POST /api/alarms/{id}/ack`, de modo que quedan en el historial de alarmas (`alarm_events`) y en el registro del sistema exactamente igual que ellos. Necesitan **`alarms.ack`**, no `values.write`: un operador reconoce alarmas, un visor no. Una llamada rechazada responde 403 y se registra bajo la entidad con quién lo intentó. La llamada es también una línea en el registro del sistema bajo la entidad, con el motivo.
+Sus servicios, `acknowledge`, `shelve` y `unshelve`, no escriben ningún tag, así que no pasan por Safe writes. Llaman a `Ack`, `Shelve` y `Unshelve` del propio motor de alarmas, los mismos que usan la pantalla de alarmas y `POST /api/alarms/{id}/ack`, así que quedan en el rastro de alarmas (`alarm_events`) y en el registro del sistema exactamente como aquellas. Necesitan **`alarms.ack`**, no `values.write`: un operador reconoce alarmas, un observador no. Una llamada rechazada responde 403 y queda registrada bajo la entidad con quién lo intentó. La llamada también es una línea en el registro del sistema bajo la entidad, con el motivo.
 
 `unshelve` se rechaza (409) en una alarma que no está pospuesta. El motor de alarmas también la rechaza, y devuelve una alarma pospuesta al estado en que realmente está su condición, no a normal a ciegas. Un servicio que las alarmas no admiten (`turn_on`) se rechaza como servicio desconocido (400) antes de acercarse siquiera al motor.
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Los agentes disponen de `list_entities`, `get_states` y `call_service`. `call_service` pasa por el mismo ejecutor de servicios que `POST /api/services/...`, así que la llamada de un agente queda controlada por el interruptor MCP como `write_tag` y auditada contra la entidad con el origen `mcp`. Consulte [Acceso para agentes](/es/iot/mcp/#entidades).
+Los agentes disponen de `list_entities`, `get_states` y `call_service`. `call_service` pasa por el mismo ejecutor de servicios que `POST /api/services/...`, así que la llamada de un agente queda controlada por el interruptor MCP como `write_tag` y auditada contra la entidad con el origen `mcp`. Consulte [Acceso para agentes](/es/iot/mcp/#entities).
 
 ### Automatizaciones
 
@@ -670,4 +670,4 @@ La migración 0007 añade tres columnas a `write_audit`. Una copia de seguridad 
 
 ## Lo que ya está aquí
 
-El núcleo, el árbol de equipos, las órdenes a entidades a través de la puerta de escritura, los equipos compuestos, las entidades de alarma, las entidades en MCP, las automatizaciones y el flujo en vivo, y las pantallas ya están aquí. Consulte la [hoja de ruta de HotLoop](/es/roadmap/). El `forSec` de un disparador de estado ("activo durante cinco minutos") está en [Automatizaciones](/es/iot/automations/#mantener-un-estado-forsec).
+El núcleo, el árbol de equipos, dar órdenes a entidades a través de Safe writes, los equipos compuestos, las entidades de alarma, las entidades en MCP, las automatizaciones y la señal en vivo, y las pantallas están todos aquí. Vea [la hoja de ruta de HotLoop](/es/roadmap/). El `forSec` de un disparador de estado ("encendido durante cinco minutos") está en [Automatizaciones](/es/iot/automations/#mantener-un-estado-forsec).

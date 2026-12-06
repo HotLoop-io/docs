@@ -18,7 +18,7 @@ Mọi lần ghi vào thiết bị đều hỏi cùng một câu ngay trước kh
 - Một bên giữ bị đóng băng rồi rã đông, hoặc bị cắt rồi kết nối lại, thấy lease của mình đã mất, từ chối các lần ghi của mình và xin lease như bất kỳ ai khác.
 - Đồng hồ của cơ sở dữ liệu quyết định khi nào lease kết thúc, nên hai máy có đồng hồ lệch nhau vẫn thống nhất ai là bên giữ.
 
-Các lần ghi có hỏi là những lần có thể ra lệnh cho thiết bị: `modbus write`, `s7 write`, `opcua write` và `ethernetip write`, dù trực tiếp hay qua cổng ghi của HotLoop, các nút `hotloop script` và `hotloop recipe`, và trong một sơ đồ FlowLab là ghi nối tiếp, một lệnh thiết bị đo có ghi (cùng với công tắc ghi riêng của thiết bị đó) và lần ghi HotLoop. Gửi thông điệp tới một MQTT broker, một cơ sở dữ liệu hay một thông báo không bị rào chắn: đó không phải lệnh cho thiết bị, và lặp lại nó là vô hại ở chỗ một giá trị đặt bị lặp lại có thể không vô hại. Một bài kiểm thử luồng thay cho thế giới bên ngoài và không bao giờ bị giữ lại.
+Những lần ghi có hỏi lại là những lần có thể ra lệnh cho thiết bị: `modbus write`, `s7 write`, `opcua write` và `ethernetip write`, dù trực tiếp hay qua Safe writes của HotLoop, các nút `hotloop script` và `hotloop recipe`, và trong sơ đồ FlowLab là ghi nối tiếp, một lệnh dụng cụ có ghi (cùng với công tắc ghi riêng của dụng cụ đó) và ghi HotLoop. Gửi tin nhắn tới broker MQTT, cơ sở dữ liệu hay một thông báo thì không bị chặn: đó không phải lệnh cho thiết bị, và lặp lại nó vô hại nơi lặp lại một giá trị đặt có thể không vậy. Một bài kiểm thử luồng đóng vai thế giới bên ngoài và không bao giờ bị giữ lại.
 
 ## Cái giá và những gì nó không mang lại
 
@@ -61,3 +61,4 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 ## Đã chạy với những gì
 
 Đã chứng minh trên hai tiến trình Flow thật với một PostgreSQL thật và một máy chủ Modbus TCP ghi lại mọi lần ghi, mỗi bản cài ghi một giá trị có gắn nhãn mỗi 200 ms: khi bên ghi bị tắt giữa chừng, bên dự phòng tiếp quản sau một lease, và không có lần ghi nào của bên dự phòng đến trước lần ghi cuối của bên ghi hay sau nó (0 và 0); khi bên ghi bị đóng băng lâu hơn lease rồi rã đông, nó không ghi lại; khi bên ghi dừng sạch sẽ, bên dự phòng tiếp quản sau 0,35 giây. Một bài kiểm thử cho từng đường ghi ở trên cho thấy lần ghi của một bên dự phòng hay một bên giữ đã hết hạn bị từ chối trước khi có gì được gửi, và cho thấy cùng lần ghi đó được gửi khi cổng mở.
+

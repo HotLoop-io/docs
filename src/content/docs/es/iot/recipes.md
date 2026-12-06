@@ -70,13 +70,13 @@ Antes de que un solo valor vaya a ninguna parte:
 - La precondición se evalúa contra la planta tal como está ahora.
 - Se evalúa cada expresión de datos. Una que falla rechaza la receta; un destino nunca se envía sin el valor que debía tener.
 - Nada más en este proceso puede estar escribiendo en una de sus entidades (más abajo).
-- **Cada destino se somete a las propias comprobaciones de la puerta de escritura**, las mismas que encontrará su escritura: escrituras activadas, el tag escribible, el valor dentro del rango del tag, la entidad habilitada y conforme con el valor (su paso, sus opciones, un lazo en manual para su salida), el dispositivo conectado. `Services.Check`, que para un tag es `runtime.Manager.CheckWrite`. No se escribe ni se audita nada.
+- **Cada destino se somete a las comprobaciones propias de Safe writes**, las mismas que encontrará su escritura: escrituras activadas, el tag escribible, el valor dentro del rango del tag, la entidad habilitada y conforme con el valor (su paso, sus opciones, un lazo en manual para su salida), el dispositivo conectado. `Services.Check`, que para un tag es `runtime.Manager.CheckWrite`. No se escribe ni se audita nada.
 
 **Si algo falla, se rechaza la receta entera y no se escribe nada.** No los diez primeros destinos y luego un rechazo. Nada. Y recibe todos los motivos, no solo el primero: a un operador al que se le dice un problema, lo corrige y se le dice el siguiente, y una receta de cuarenta destinos debe corregirse de una vez. Cada destino indica cuál fue: `would_write`, `refused` con las palabras de la puerta, o `not_sent`.
 
 ### 2. Escrita en orden, un id de llamada, nunca revertida
 
-Después los destinos salen en orden, cada uno por `Services.Call` y por tanto por `runtime.Manager.Write`, la única puerta de escritura. No hay puerta lateral. Cada escritura lleva el **id de llamada** de la aplicación, así que toda la aplicación es `GET /api/writes?call=<id>`, en el registro de auditoría, junto a cualquier otra escritura que la planta haya aceptado.
+Después los destinos salen en orden, cada uno por `Services.Call` y por tanto por `runtime.Manager.Write`, es decir, por Safe writes. No hay puerta lateral. Cada escritura lleva el **call id** de la aplicación, de modo que la aplicación entera es `GET /api/writes?call=<id>`, en el rastro de auditoría, junto a cada otra escritura que la planta haya hecho.
 
 Una comprobación puede pasar y la escritura fallar un momento después. Un PLC responde a una escritura con una excepción. Alguien patea un cable. Alguien desarma un tag entre la comprobación y la escritura. **El primer destino que no pasa detiene la aplicación.** Los siguientes no se envían y figuran como `skipped`.
 
@@ -168,7 +168,7 @@ Una regla o un script aplica una con un paso `apply_recipe` (consulte [Automatiz
 
 La aplica como la regla, `automation:<id>`, o el script, `script:<id>`, con el origen de esa ejecución en cada escritura, y el padre de la aplicación es la ejecución. El paso falla a menos que se haya escrito cada destino; un valor sin confirmar no lo hace fallar, y la traza dice `NOT confirmed by read-back`. La prueba de un script también comprueba la receta.
 
-Por MCP, `list_recipes` muestra cada receta con sus destinos y parámetros, `validate_recipe` pregunta si una se aplicaría ahora mismo y `apply_recipe` la aplica, con un motivo **obligatorio**. Las escrituras de un agente llevan el origen `mcp`, así que la puerta se aplica a cada una de ellas, y con las escrituras desactivadas (`HOTLOOP_ALLOW_WRITES`) `apply_recipe` se rechaza antes de comprobar nada. Consulte [Acceso para agentes](/es/iot/mcp/#recetas).
+Por MCP, `list_recipes` muestra cada receta con sus destinos y parámetros, `validate_recipe` pregunta si una se aplicaría ahora mismo y `apply_recipe` la aplica, con un motivo **obligatorio**. Las escrituras de un agente llevan el origen `mcp`, así que la puerta se aplica a cada una de ellas, y con las escrituras desactivadas (`HOTLOOP_ALLOW_WRITES`) `apply_recipe` se rechaza antes de comprobar nada. Consulte [Acceso para agentes](/es/iot/mcp/#recipes).
 
 ## Su entidad
 
@@ -192,7 +192,7 @@ Las recetas, cada versión y cada aplicación están en las copias de seguridad 
 
 ## La API
 
-[La API HTTP](/es/iot/api/#recetas) tiene cada ruta. En resumen:
+[La API HTTP](/es/iot/api/#recipes) tiene cada ruta. En resumen:
 
 | <span class="sr-only">Detalles</span> | <span class="sr-only">Detalles</span> |
 |---|---|

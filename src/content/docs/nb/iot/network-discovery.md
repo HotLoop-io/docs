@@ -43,7 +43,7 @@ På et oppført nettverk sender en sondering et mDNS-spørsmål for hver tjenest
 
 Et kort sier når to funn er samme boks: en ESPHome-nodes mDNS-MAC og MQTT-kunngjøringen dens, en DHCP-forespørsel og en mDNS-vert på samme adresse.
 
-Å godta armerer ingenting. En enhet som lages ved godkjenning har ingen tags før noen velger dem, og hvert punkt på den er skrivebeskyttet til noen armerer det i tag-editoren, gjennom samme skrive-port som alt annet. Adressen i forslaget kom fra enhetens egen kunngjøring, og godkjenningsdialogen viser den så du kan sjekke at det er boksen du tror det er.
+Å godta armerer ingenting. En enhet som lages ved godkjenning har ingen tags før noen velger dem, og hvert punkt på den er skrivebeskyttet til noen armerer det i tag-editoren, gjennom de samme Safe writes som alt annet. Adressen i forslaget kom fra enhetens egen kunngjøring, og godkjenningsdialogen viser den så du kan sjekke at det er boksen du tror det er.
 
 **Ignore** skjuler et funn og holder det skjult når det høres igjen. **Un-ignore** henter det tilbake.
 

@@ -3,6 +3,10 @@ title: "Flow のデプロイ"
 description: "Helm で Kubernetes に、Podman と Quadlet のあるマシンに、または単純な podman run で Flow をデプロイする方法と、バックアップ、失ってはならない 1 つのシークレット。"
 ---
 
+:::note[今後の内容も扱っています]
+このページは、最新リリースの HotLoop Flow {{flow}} より新しい内容も一部扱っています。その一部は、お使いのバージョンに入っていないことがあります。[リリースノート](/ja/releases/)で何が変わったかを確認できます。
+:::
+
 入り口は 3 つあり、どれも amd64 と arm64 向けにビルドされた同じイメージ `ghcr.io/hotloop-io/hotloop-flow` を使います。
 
 | お使いの環境 | 使うもの |
@@ -119,12 +123,12 @@ capability を追加する値が 1 つあり、設定したときだけ有効で
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | 空、空、空、`token`、空、`token` | 1 つのフローファイルを、テナントが EmberNet で動かしているすべての Flow に、毎回確認しながらプッシュします([テナントのステーションへプッシュ](/ja/flow/stations/))。ダッシュボード、テナント、2 つの Secret 名の 4 つの値はすべて設定するか、すべて設定しないかで、一部だけ設定したレンダリングは拒否されます。各 Secret にはトークンが 1 つ入り、ファイルとしてマウントされ、ConfigMap には決して入れません。デプロイトークンはステーションが受け付けるもので、`flows.read`、`flows.write`、`status.read` が必要です。 |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | 空、`url`、`flow`、`15s`、ttl の 3 分の 1、`5s` | フェイルオーバーのペアです。2 つのインストールが PostgreSQL のリースを共有し、1 つは設備に書き込み、もう 1 つは引き継ぐまで書き込みを保留します([リースによるウォームスタンバイ](/ja/flow/failover/))。Secret に名前を付けるまではオフです。Secret のキーに PostgreSQL URL が入り、ファイルとしてマウントされ、ConfigMap には決して入れません。 |
 | `audit.maxBytes`, `audit.keep` | 16 MiB、`4` | `/data/audit.log` がローテーションする条件と、その横に残るローテーション済みファイルの数。 |
-| `tests.gate`, `tests.timeout` | オフ、`2m` | `true` にすると、フローが `/data/flows.test.yaml` に失敗するデプロイを拒否します。既定はオフです。誰も求めていないゲートは、午前 3 時に、当直の誰も聞いたことのない理由でデプロイを失敗させるからです。 |
-| `discovery.enabled`, `discovery.allowedCIDRs` | オフ、空 | scan ノード。空のリストのまま有効にすると、起動を拒否します。 |
-| `exec.enabled`, `exec.allowedCommands` | オフ、空 | exec ノード。同じ規則です。 |
+| `tests.gate`, `tests.timeout` | オン、`2m` | `true`は、フローが`/data/flows.test.yaml`に合格しないデプロイを拒否します。スイートがなければ失敗するものがなくデプロイは進みます。`false`は確認せずにデプロイします。 |
+| `discovery.enabled`, `discovery.allowedCIDRs` | オン、プライベート範囲 | スキャンノード。リストで範囲が決まります。自分のネットワークを指定すると置き換わります。空のリストでオンにすると起動を拒否します。 |
+| `exec.enabled`, `exec.allowedCommands` | オン、短い現場ツールのリスト | execノード。自分のコマンドを指定するとリストが置き換わります。同じルールです。 |
 | `files.allowedPaths` | 空 | ファイルノードが `/data` を超えて到達できる追加のツリー。 |
 | `secrets.mounts` | 空 | 読み取り専用でマウントする Secret で、それぞれ `{secretName, mountPath}`、tls-config のファイルと `ew_credentialFiles` 用です。各パスはシークレットの範囲に入り、ファイルノードの範囲には決して入りません。 |
-| `plugins.enabled` | オフ | [プラグイン](/ja/flow/plugins/)。オフなら何もレンダリングしません。オンで `plugins.trustedKeys` が空なら、すべてのプラグインが拒否されます。 |
+| `plugins.enabled` | オン | [プラグイン](/ja/flow/plugins/)。オンで`plugins.trustedKeys`が空なら、すべてのプラグインが拒否されます。 |
 | `plugins.trustedKeys`, `plugins.grants` | 空 | 信頼する発行者キーと、各プラグインが名前で使えるもの(`clock`、`random`、`context.flow`、`context.global`)。より多くを求めるプラグインを使うフローは、デプロイに失敗します。 |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | 1 つのプラグインノードに与えられる最大のメモリと最長の時間。 |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | 空、`/etc/hotloop-flow/plugins`、空 | プラグインファイルの届け方。ボリュームなし: データボリューム上の `plugins/` にコピーします。ボリュームは Kubernetes の任意のボリュームソース(既存のクレーム、ConfigMap、Secret)で、`mountPath` に読み取り専用でマウントされ、`dir` がそれに続きます。 |

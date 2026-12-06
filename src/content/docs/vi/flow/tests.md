@@ -3,6 +3,10 @@ title: "Kiểm thử cạnh các luồng"
 description: "Viết tệp kiểm thử cạnh luồng, chạy trên đồng hồ giả lập, buộc việc triển khai vào kết quả đó, và không có gì thoát ra khỏi bài kiểm thử."
 ---
 
+:::note[Bao gồm cả những gì sắp có]
+Trang này cũng nói về một vài điểm mới hơn HotLoop Flow 2.18.5, bản phát hành mới nhất. Một phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết có gì thay đổi.
+:::
+
 "Thay đổi của tôi có làm hỏng dây chuyền không?" cần được trả lời trước khi triển khai, bởi người thực hiện thay đổi, chứ không phải lúc 3 giờ sáng bởi người trực. Vì vậy một luồng có thể có các bài kiểm thử, là YAML nằm cạnh tệp luồng và đi qua cùng một quy trình xem xét:
 
 ```yaml
@@ -128,7 +132,7 @@ FAIL	flows.test.yaml	1 passed, 1 failed, 0 errors (0.00s)
 
 **Các luồng đang chạy không hề hay biết.** Cổng chặn chạy trước khi một byte nào được ghi: không có tệp luồng, không có thông tin xác thực, không có bản ghi triển khai, không khởi động lại. Việc từ chối đi vào nhật ký kiểm toán dưới dạng `deploy.refused` cho biết các bài kiểm thử đã thất bại. Và các bài kiểm thử hoàn toàn không chạy trong tiến trình máy chủ. Chúng chạy trong một tiến trình con, chính tệp nhị phân này dưới dạng `hotloop-flow test -stdin`, được đưa các luồng ứng viên và bộ kiểm thử qua stdin, vì một bài kiểm thử khởi động mọi nút trong luồng và một số đăng ký ở nơi cả tiến trình dùng chung: Link In theo id của nó, một tuyến HTTP theo đường dẫn của nó. Chạy ngay trong đó, Link In của ứng viên sẽ trả lời thay cho Link In của luồng đang chạy ngay khi nó khởi động. Trong tiến trình con, nó không thể chạm vào bất cứ thứ gì dây chuyền đang dùng, một nút bị panic trong goroutine riêng chỉ làm sập bài kiểm thử chứ không phải nhà máy, và bộ nhớ được trả lại khi nó thoát. Bài kiểm thử chứng minh điều đó theo cách khó: ứng viên bị từ chối có cùng Link In, và sau khi bị từ chối, một thông điệp đi qua liên kết của luồng đang chạy vẫn tới nơi.
 
-Ba quyết định đáng biết. **Mặc định tắt**, vì một cổng chặn mà người vận hành không yêu cầu là một lần triển khai thất bại lúc 3 giờ sáng vì lý do mà không ai trong ca từng nghe. **Bài kiểm thử không chạy được thì không đạt**: tiến trình con không khởi động hoặc một lần chạy lâu hơn `tests.timeout` sẽ từ chối triển khai và nói rõ là trường hợp nào. Và **khôi phục phiên bản trước không bị chặn.** Khôi phục là cách thoát khỏi trạng thái xấu để về trạng thái đã từng chạy, và giữ nó lại vì các bài kiểm thử hôm nay là cách làm sự cố kéo dài hơn. Khi cổng chặn bật mà không có bộ kiểm thử thì không có gì để thất bại, nên việc triển khai đi tiếp và nhật ký cho biết vì sao nó không được kiểm tra.
+Ba quyết định đáng biết. **Nó được bật theo mặc định.** Nếu không có bộ kiểm thử nào cạnh tệp luồng thì không có gì để thất bại, và lần triển khai đi qua, nói rằng nó chưa được kiểm tra; ngày ai đó viết một bộ kiểm thử, mọi lần triển khai đều chạy nó. Đặt `tests.gate: false` để triển khai mà không kiểm tra. **Kiểm thử không chạy được thì không đạt**: một tiến trình con không khởi động hoặc một lần chạy dài hơn `tests.timeout` sẽ từ chối triển khai và nói rõ cái nào. Và **việc quay lui không bị chặn.** Quay lui là cách thoát khỏi trạng thái xấu về một trạng thái đã từng chạy, và giữ nó lại vì các kiểm thử hôm nay là cách làm sự cố kéo dài hơn. Khi cổng bật mà không có bộ kiểm thử thì không có gì để thất bại, nên lần triển khai đi tiếp và nhật ký nói vì sao nó không được kiểm tra.
 
 ## Ngữ cảnh và thông tin xác thực
 

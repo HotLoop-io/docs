@@ -70,13 +70,13 @@ Prima che un solo valore vada da qualche parte:
 - La precondizione viene valutata rispetto allo stabilimento com'è adesso.
 - Ogni espressione di dati viene valutata. Una che fallisce rifiuta la ricetta; una destinazione non viene mai inviata senza il valore che avrebbe dovuto avere.
 - Nient'altro in questo processo può stare scrivendo su una delle sue entità (più sotto).
-- **Ogni destinazione viene sottoposta ai controlli propri del cancello di scrittura**, gli stessi che incontrerà la sua scrittura: scritture attive, tag scrivibile, valore nell'intervallo del tag, entità abilitata e d'accordo con il valore (il suo passo, le sue opzioni, un anello in manuale per la sua uscita), dispositivo connesso. `Services.Check`, che per un tag è `runtime.Manager.CheckWrite`. Non viene scritto né registrato nulla.
+- **Ogni destinazione è sottoposta ai controlli propri di Safe writes**, gli stessi che incontrerà la sua scrittura: scritture attive, tag scrivibile, valore nell'intervallo del tag, entità abilitata e d'accordo con il valore (il suo passo, le sue opzioni, un anello in manuale per la sua uscita), dispositivo connesso. `Services.Check`, che per un tag è `runtime.Manager.CheckWrite`. Non si scrive né si registra nulla in audit.
 
 **Se qualcosa fallisce, l'intera ricetta viene rifiutata e non viene scritto nulla.** Non le prime dieci destinazioni e poi un rifiuto. Nulla. E ricevi tutti i motivi, non solo il primo: a un operatore a cui si dice un problema, lo risolve e gli si dice il successivo, e una ricetta di quaranta destinazioni va sistemata in un colpo solo. Ogni destinazione dice quale era: `would_write`, `refused` con le parole del cancello, oppure `not_sent`.
 
 ### 2. Scritta in ordine, un id di chiamata, mai annullata
 
-Poi le destinazioni partono in ordine, ognuna tramite `Services.Call` e quindi tramite `runtime.Manager.Write`, l'unico cancello di scrittura. Non c'è nessuna porta di servizio. Ogni scrittura porta l'**id di chiamata** dell'applicazione, quindi l'intera applicazione è `GET /api/writes?call=<id>`, nella traccia di audit, accanto a ogni altra scrittura che lo stabilimento abbia mai accettato.
+Poi le destinazioni partono in ordine, ciascuna tramite `Services.Call` e quindi tramite `runtime.Manager.Write`, cioè tramite Safe writes. Non c'è una porta laterale. Ogni scrittura porta il **call id** dell'applicazione, così l'intera applicazione è `GET /api/writes?call=<id>`, nella traccia di audit, accanto a ogni altra scrittura che l'impianto abbia mai fatto.
 
 Un controllo può passare e la scrittura fallire un attimo dopo. Un PLC risponde a una scrittura con un'eccezione. Qualcuno calcia un cavo. Qualcuno disarma un tag tra il controllo e la scrittura. **La prima destinazione che non passa ferma l'applicazione.** Quelle dopo non vengono inviate e riportano `skipped`.
 
@@ -168,7 +168,7 @@ Una regola o uno script ne applica una con un passo `apply_recipe` (vedi [Automa
 
 La applica come la regola, `automation:<id>`, o lo script, `script:<id>`, con la sorgente di quell'esecuzione su ogni scrittura, e il genitore dell'applicazione è l'esecuzione. Il passo fallisce a meno che ogni destinazione sia stata scritta; un valore non confermato non lo fa fallire, e la traccia dice `NOT confirmed by read-back`. Anche la prova a vuoto di uno script controlla la ricetta.
 
-Tramite MCP, `list_recipes` mostra ogni ricetta con le sue destinazioni e i suoi parametri, `validate_recipe` chiede se una verrebbe applicata adesso e `apply_recipe` la applica, con un motivo **obbligatorio**. Le scritture di un agente portano la sorgente `mcp`, quindi il cancello si applica a ognuna di esse, e con le scritture disattivate (`HOTLOOP_ALLOW_WRITES`) `apply_recipe` viene rifiutato prima di controllare qualsiasi cosa. Vedi [Accesso per gli agenti](/it/iot/mcp/#ricette).
+Tramite MCP, `list_recipes` mostra ogni ricetta con le sue destinazioni e i suoi parametri, `validate_recipe` chiede se una verrebbe applicata adesso e `apply_recipe` la applica, con un motivo **obbligatorio**. Le scritture di un agente portano la sorgente `mcp`, quindi il cancello si applica a ognuna di esse, e con le scritture disattivate (`HOTLOOP_ALLOW_WRITES`) `apply_recipe` viene rifiutato prima di controllare qualsiasi cosa. Vedi [Accesso per gli agenti](/it/iot/mcp/#recipes).
 
 ## La sua entità
 
@@ -192,7 +192,7 @@ Le ricette, ogni versione e ogni applicazione sono nei backup e tornano esattame
 
 ## L'API
 
-[L'API HTTP](/it/iot/api/#ricette) ha ogni route. In breve:
+[L'API HTTP](/it/iot/api/#recipes) ha ogni route. In breve:
 
 | <span class="sr-only">Dettagli</span> | <span class="sr-only">Dettagli</span> |
 |---|---|

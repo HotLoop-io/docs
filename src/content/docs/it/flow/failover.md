@@ -18,7 +18,7 @@ Ogni scrittura verso le apparecchiature pone la stessa domanda subito prima di i
 - Un titolare che viene congelato e poi scongelato, o isolato e poi riconnesso, trova il proprio lease perso, rifiuta le proprie scritture e chiede il lease come chiunque altro.
 - L'orologio del database decide quando finisce il lease, quindi due macchine con orologi discordanti concordano comunque su chi lo detiene.
 
-Le scritture che pongono la domanda sono quelle che possono comandare un'apparecchiatura: `modbus write`, `s7 write`, `opcua write` e `ethernetip write`, direttamente o tramite il write gate di HotLoop, i nodi `hotloop script` e `hotloop recipe`, e in un diagramma FlowLab la scrittura seriale, un comando di strumento che scrive (insieme all'interruttore di scrittura dello strumento stesso) e la scrittura HotLoop. Inviare un messaggio a un broker MQTT, a un database o una notifica non ha barriera: non è un comando a un'apparecchiatura, e ripeterlo è innocuo dove un setpoint ripetuto potrebbe non esserlo. Un test di flusso sostituisce il mondo esterno e non viene mai trattenuto.
+Le scritture che chiedono sono quelle che possono comandare le apparecchiature: `modbus write`, `s7 write`, `opcua write` e `ethernetip write`, direttamente o tramite Safe writes di HotLoop, i nodi `hotloop script` e `hotloop recipe`, e in un diagramma FlowLab la scrittura seriale, un comando di strumento che scrive (insieme all'interruttore di scrittura dello strumento stesso) e la scrittura HotLoop. Inviare un messaggio a un broker MQTT, a un database o una notifica non è bloccato: non è un comando a un'apparecchiatura, e ripeterlo è innocuo dove ripetere un setpoint potrebbe non esserlo. Un test di flusso fa le veci del mondo esterno e non viene mai trattenuto.
 
 ## Cosa costa e cosa non vi dà
 
@@ -61,3 +61,4 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 ## Contro che cosa è stato eseguito
 
 Dimostrato su due veri processi Flow contro un vero PostgreSQL e un server Modbus TCP che registra ogni scrittura, con ciascuna installazione che scrive un valore etichettato ogni 200 ms: con chi scriveva interrotto bruscamente a flusso in corso, lo standby è subentrato dopo un lease, e nessuna scrittura dello standby è arrivata prima dell'ultima di chi scriveva né dopo di essa (0 e 0); con chi scriveva congelato più a lungo del lease e poi scongelato, non ha più scritto; con chi scriveva fermato in modo pulito, lo standby è subentrato in 0,35 secondi. Un test per ciascun percorso di scrittura sopra mostra che la scrittura di uno standby o di un titolare scaduto viene rifiutata prima che venga inviato qualcosa, e mostra che la stessa scrittura viene inviata quando il gate è aperto.
+

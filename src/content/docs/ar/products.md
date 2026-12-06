@@ -11,14 +11,14 @@ HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو م�
 
 | المنتج | مسار الإصدار | التوثيق | التثبيت | ملاحظات الإصدار | خارطة الطريق |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/ar/iot/overview/">التوثيق</a> | <a href="/ar/iot/install/">التثبيت</a> | <a href="/ar/releases/#hotloop-core">الملاحظات</a> | <a href="/ar/roadmap/">خارطة الطريق</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/ar/edge/overview/">التوثيق</a> | <a href="/ar/edge/install/">التثبيت</a> | <a href="/ar/releases/#hotloop-core">الملاحظات</a> | <a href="/ar/roadmap/">خارطة الطريق</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/ar/gateway/overview/">التوثيق</a> | <a href="/ar/gateway/install/">التثبيت</a> | <a href="/ar/releases/#hotloop-core">الملاحظات</a> | <a href="/ar/roadmap/">خارطة الطريق</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/ar/edge-relay/overview/">التوثيق</a> | <a href="/ar/edge-relay/install/">التثبيت</a> | <a href="/ar/releases/#hotloop-core">الملاحظات</a> | <a href="/ar/roadmap/">خارطة الطريق</a> |
-| **HotLoop Flow** | Flow | <a href="/ar/flow/overview/">التوثيق</a> | <a href="/ar/flow/install/">التثبيت</a> | <a href="/ar/releases/#hotloop-flow">الملاحظات</a> | <a href="/ar/flow/roadmap/">خارطة الطريق</a> |
-| **HotLoop Cascade** | Cascade | <a href="/ar/cascade/overview/">التوثيق</a> | <a href="/ar/cascade/running/">التثبيت</a> | <a href="/ar/releases/#hotloop-cascade">الملاحظات</a> | <a href="/ar/cascade/roadmap/">خارطة الطريق</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/ar/codesys/overview/">التوثيق</a> | <a href="/ar/codesys/install/">التثبيت</a> | <a href="/ar/releases/codesys-0-3-10/">الملاحظات</a> | <a href="/ar/codesys/roadmap/">خارطة الطريق</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/ar/transmitter/overview/">التوثيق</a> | <a href="/ar/transmitter/install/">التثبيت</a> | <a href="/ar/releases/transmitter-1-3-0/">الملاحظات</a> | <a href="/ar/transmitter/roadmap/">خارطة الطريق</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">التوثيق</a> | <a href="/iot/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">التوثيق</a> | <a href="/edge/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">التوثيق</a> | <a href="/gateway/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
+| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">التوثيق</a> | <a href="/edge-relay/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
+| **HotLoop Flow** | Flow | <a href="/flow/overview/">التوثيق</a> | <a href="/flow/install/">التثبيت</a> | <a href="/releases/#hotloop-flow">الملاحظات</a> | <a href="/flow/roadmap/">خارطة الطريق</a> |
+| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">التوثيق</a> | <a href="/cascade/running/">التثبيت</a> | <a href="/releases/#hotloop-cascade">الملاحظات</a> | <a href="/cascade/roadmap/">خارطة الطريق</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">التوثيق</a> | <a href="/codesys/install/">التثبيت</a> | <a href="/releases/codesys-0-3-10/">الملاحظات</a> | <a href="/codesys/roadmap/">خارطة الطريق</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">التوثيق</a> | <a href="/transmitter/install/">التثبيت</a> | <a href="/releases/transmitter-1-3-0/">الملاحظات</a> | <a href="/transmitter/roadmap/">خارطة الطريق</a> |
 
 يقارن الجدول التالي بين منتجات الـ core الأربعة.
 
@@ -97,7 +97,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 تحتاج إلى Podman 5.0 أو أحدث. يأتي Raspberry Pi OS Bookworm بالإصدار 4.3 الذي لا يدعم Quadlet إطلاقًا، لذا يحتاج Pi إلى Raspberry Pi OS Trixie أو أحدث. يتبع التطبيق `:stable` ويحرّكه التحديث التلقائي في Podman، بينما تبقى قاعدة البيانات مثبّتة: يشرح [README الخاص بـ Quadlet](/ar/install/auto-update/) الكيفية والسبب. وأيًّا كانت طريقة التثبيت، ضع قاعدة البيانات على قرص SSD عبر USB لا على بطاقة SD. فالسجل يكتب طوال اليوم كل يوم، وبطاقات SD تموت من ذلك بالتحديد.
 
-## نقل موقع إلى منتج أكبر
+## الترقية إلى منتج أكبر في مكانه
 
 الانتقال من IoT إلى Edge إلى Gateway يُبقي كل جهاز ووسم وكيان وأتمتة وإنذار ومستخدم وكل ساعة من السجل. يشغّل كل منتج كل عمليات الترحيل، فتكون قاعدة البيانات بالشكل نفسه في الثلاثة، ويبدأ المنتج الأكبر وميزاته الإضافية فارغة.
 

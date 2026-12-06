@@ -3,9 +3,9 @@ title: "Sparkplug-publisering og lagre og videresende"
 description: "Publiser alt en enhet leser til en sentral Gateway som en Sparkplug B-kantnode, bufre på disk når forbindelsen faller og spill av i riktig rekkefølge."
 ---
 
-Edge Publish gjør HotLoop til en Sparkplug B-**kantnode** fra 4.5.0, som publiserer alt den leser til en sentral Gateway over MQTT, i motsatt retning av den eksisterende MQTT-driveren, som bruker Sparkplug som primærvert. Dette er hva det betyr å kjøre den.
+Sparkplug-publisering, siden 4.5.0, gjør HotLoop til en Sparkplug B **kantnode**, som publiserer alt den leser til en sentral Gateway over MQTT, i motsatt retning av den eksisterende MQTT-driveren, som bruker Sparkplug som primærvert. Dette er hva det betyr å kjøre den.
 
-Edge-publisering er på som standard i Gateway og Edge og hviler til den har en broker og en Sparkplug-gruppe, fra chartet eller miljøet, eller lagt inn av en administrator under Innstillinger, "Hvor alarmer og målinger går" (se [Alarmvarsler](/nb/iot/notifications/#hvor-alarmer-går-innstillinger)). Det som er lagret der gjelder, og det leses når HotLoop starter, fordi publisereren eier køfilen og noden. Uten noe oppgitt publiserer den ingenting og hindrer ikke HotLoop i å starte.
+Sparkplug-publisering er på som standard i Gateway og Edge og hviler til den har en broker og en Sparkplug-gruppe, fra chartet eller miljøet, eller lagt inn av en administrator under Innstillinger, «Hvor alarmer og avlesninger går» (se [Alarmvarsler](/nb/iot/notifications/#hvor-alarmer-går-innstillinger)). Det som er lagret der, gjelder, og leses når HotLoop starter, fordi publisereren eier køfilen og noden. Uten noe oppgitt publiserer den ingenting og hindrer ikke HotLoop i å starte.
 
 Slått på kjører den i samme Gateway-prosess, fortsatt koblet til TimescaleDB, noe som er nyttig når et anlegg vil ha hele Gateways grensesnitt og historikk lokalt og i tillegg en opplenke til en sentral. Flåtestyring for mange Edge Relay kom i 4.7.0 (sporing, fra deres births og deaths) og 4.8.0 (konfigurasjonspush); se siden om flåtestyring.
 
@@ -91,11 +91,15 @@ Dommeren pleide å rapportere 4 000 til 6 000 duplikater i en kjøring uten avbr
 
 HotLoop er kjørt mot ekte utstyr og ekte servere, og på ekte maskinvare 2026-11-17.
 
+## Slå den av og på
+
+En administrator slår den av eller på igjen fra Innstillinger, Innebygde tjenester, eller med MCPs `save_settings` (`ui.edgePublishEnabled`, true eller false). Det er den samme bryteren som den lagrede destinasjonen til Edge-publisereren, så Innstillinger, Destinasjoner og dette kortet er alltid enige. Av slutter den å publisere og beholder alt som allerede er bufret på disk; på starter den igjen fra destinasjonen slik den er lagret nå, og det bufrede går ut først, i rekkefølge, når oppkoblingen svarer. Mens den er av, samles det ikke noe inn til oppkoblingen. Valget lagres i databasen, går foran `HOTLOOP_EDGE_PUBLISH_ENABLED` og består gjennom omstart og oppgradering; variabelen er bare standarden for en installasjon som aldri har valgt. Oppføringen viser om den kjører, og når den er på og ikke kjører, hvorfor (ingen broker eller gruppe er lagt inn ennå). Hver endring står i systemloggen med hvem som gjorde den.
+
 ## Konfigurasjon
 
 | Variabel | Standard | <span class="sr-only">Detaljer</span> |
 |---|---|---|
-| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `false` | Funksjonen er av til dette settes |
+| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `true` | På i binæren og chartet; den publiserer så snart en broker og en gruppe er lagt inn. Et valg gjort i Innstillinger går foran |
 | `HOTLOOP_EDGE_PUBLISH_BROKER` | ikke aktuelt | Bare vert, `host:port`, eller en full URL |
 | `HOTLOOP_EDGE_PUBLISH_GROUP` | ikke aktuelt | Sparkplug-gruppe-ID |
 | `HOTLOOP_EDGE_PUBLISH_NODE` | Pod-vertsnavn | Sparkplug-node-ID |

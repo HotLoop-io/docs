@@ -3,9 +3,29 @@ title: "HotLoop Flow, die visuelle Flow-Engine"
 description: "Eine visuelle Flow-Engine für die Fertigung in einem Go-Binary, mit Obergrenze je Warteschlange, prüfbaren Deployments und Ihren Node-RED-Flows 1:1."
 ---
 
+:::note[Behandelt auch, was kommt]
+Diese Seite behandelt auch einiges, das neuer ist als HotLoop Flow {{flow}}, die aktuelle Version. Manches davon ist in Ihrer Installation vielleicht noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
+:::
+
 **Verdrahten Sie die Anlage. Prüfen Sie sie wie Code.**
 
 HotLoop Flow ist eine visuelle Flow-Engine für die Fertigung, geschrieben in Go. Sie verdrahten Sensoren, Broker, SPS und Datenbanken auf einer Zeichenfläche, und die Engine führt diese Verbindungen in einem einzigen statischen Binary aus, klein genug für einen Pi, mit einem Scheduler, der nicht umfällt, wenn ein Sensor schneller redet, als das Gegenstück ihn lesen kann.
+
+## Node-RED-Alternativen und LabVIEW-Alternativen
+
+### Eine Node-RED-Alternative, die Sie in Produktion bringen können
+
+Der Wildwuchs bei Node-RED kostet Sie Geld. HotLoop holt dieselben Verbindungen in ein System, das Ihnen gehört, mit 18 nativen Treibern und HotLoop Glass für die Bildschirme. [HotLoop kostenlos testen](https://docs.hotloop.io/flow/install/).
+
+### Node-RED-HMI, das Sie in Produktion bringen können
+
+Sie haben die Flows gebaut. Jetzt brauchen Sie ein Node-RED-HMI, das in der Produktion hält. HotLoop Glass ist dieses HMI. [HotLoop kostenlos testen](https://docs.hotloop.io/flow/install/).
+
+### Dieselbe Aufgabe, in einer Anlage, die Ihnen gehört
+
+Sie wollen die Aufgabe von LabVIEW in der Fertigung. HotLoop ist mit LabVIEW kompatibel und erledigt dieselbe Aufgabe: die Maschine anbinden, den Verlauf speichern und einen Bildschirm in den Browser bringen. [HotLoop kostenlos testen](https://docs.hotloop.io/flow/install/).
+
+Die [Node-RED-Alternativen](https://hotloop.io/node-red-alternative/) behalten Ihre `flows.json`, und die [LabVIEW-Alternativen](https://hotloop.io/labview-alternative/) starten mit Ihren VIs in FlowLab. Beide lesen die Anlage, die Sie schon betreiben.
 
 Was das in einer schlechten Nacht bedeutet:
 
@@ -17,7 +37,7 @@ Was das in einer schlechten Nacht bedeutet:
 
 Er führt auch Ihre bestehenden Flows unverändert aus. Das steht [weiter unten](/de/flow/migrating-from-node-red/), weil es eine Funktion ist, nicht der Kern.
 
-Die aktuelle Version ist `2.18.0`. Das Image ist `ghcr.io/hotloop-io/hotloop-flow:2.18.0` für amd64 (arm64 folgt in 2.18.1), das Helm-Repository ist `https://hotloop.io/hotloop-flow/`, und [Flow bereitstellen](/de/flow/deploying/) behandelt Kubernetes, Podman und Quadlet. Es hat 117 Knotentypen für Nachrichten und 39 für FlowLab-Diagramme. Die Nutzung zu Hause ist kostenlos, ebenso die durch Schulen, gemeinnützige Organisationen und Behörden, und die Nutzung über EmberNet, eine Partnerplattform, einschließlich geschäftlicher Nutzung, ist unbeschränkt, unter dem HotLoop Source License Agreement.
+Die aktuelle Version ist `{{flow}}`. Das Image ist `ghcr.io/hotloop-io/hotloop-flow:{{flow}}` für amd64 und arm64, das Helm-Repository ist `https://hotloop.io/hotloop-flow/`, und [Flow bereitstellen](/de/flow/deploying/) behandelt Kubernetes, Podman und Quadlet. Es hat 117 Knotentypen für Nachrichten und 39 für FlowLab-Diagramme. Die Nutzung zu Hause ist kostenlos, ebenso die durch Schulen, gemeinnützige Organisationen und Behörden, und die Nutzung über EmberNet, eine Partnerplattform, gewerbliche Nutzung eingeschlossen, ist uneingeschränkt, unter dem HotLoop Source License Agreement.
 
 ## Die Zahlen
 

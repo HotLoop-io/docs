@@ -20,7 +20,7 @@ Every write to equipment asks the same question just before it sends: do I hold 
 - A holder that is frozen and thawed, or cut off and reconnected, finds its lease gone, refuses its writes, and asks for the lease like anyone else.
 - The database's clock decides when the lease ends, so two boxes whose clocks disagree still agree on who holds it.
 
-The writes that ask are the ones that can command equipment: `modbus write`, `s7 write`, `opcua write` and `ethernetip write`, whether direct or through HotLoop's write gate, the `hotloop script` and `hotloop recipe` nodes, and in a FlowLab diagram the serial write, an instrument command that writes (alongside that instrument's own write switch) and the HotLoop write. Sending a message to an MQTT broker, a database or a notification is not fenced: it is not a command to equipment, and a repeat of it is harmless where a repeated setpoint may not be. A flow test stands in for the outside world and is never held.
+The writes that ask are the ones that can command equipment: `modbus write`, `s7 write`, `opcua write` and `ethernetip write`, whether direct or through HotLoop's Safe writes, the `hotloop script` and `hotloop recipe` nodes, and in a FlowLab diagram the serial write, an instrument command that writes (alongside that instrument's own write switch) and the HotLoop write. Sending a message to an MQTT broker, a database or a notification is not fenced: it is not a command to equipment, and a repeat of it is harmless where a repeated setpoint may not be. A flow test stands in for the outside world and is never held.
 
 ## What it costs and what it does not give you
 

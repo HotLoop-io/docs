@@ -9,9 +9,9 @@ HotLoop leser og styrer Shelly-enheter av alle generasjoner direkte, finner ONVI
 
 ## Hva som er endret
 
-- **Shelly, alle generasjoner.** Gen2 og nyere over RPC med en live websocket, slik at en endring og et knappetrykk kommer i det øyeblikket de skjer, og Gen1 over sitt eget HTTP-grensesnitt. Et knappetrykk føres i loggboken under enheten. Se SHELLY.md.
-- **ONVIF-kameraer.** Finn kameraer på nettverket (WS-Discovery), les hver enhets informasjon, strøm- og stillbildeadressen til hver medieprofil (Media og Media2), panorering, tilting og zoom, og kameraets egne hendelser som tagger og loggbokslinjer. Gjeldende bilde fra en profil er én rute unna. Se ONVIF.md.
-- **Arduino over Firmata.** USB seriell eller TCP, med digitale og analoge pinner, PWM, servoer og I2C-enheter som tagger. Se FIRMATA.md.
+- **Shelly, alle generasjoner.** Gen2 og nyere over RPC med en live websocket, slik at en endring og et knappetrykk kommer i det øyeblikket de skjer, og Gen1 over sitt eget HTTP-grensesnitt. Et knappetrykk føres i loggboken under enheten. Se [Shelly devices](/nb/iot/shelly/).
+- **ONVIF-kameraer.** Finn kameraer på nettverket (WS-Discovery), les hver enhets informasjon, strøm- og stillbildeadressen til hver medieprofil (Media og Media2), panorering, tilting og zoom, og kameraets egne hendelser som tagger og loggbokslinjer. Gjeldende bilde fra en profil er én rute unna. Se [ONVIF cameras](/nb/iot/onvif/).
+- **Arduino over Firmata.** USB seriell eller TCP, med digitale og analoge pinner, PWM, servoer og I2C-enheter som tagger. Se [Arduino I/O](/nb/iot/firmata/).
 - **OPC UA-passord av hvilken som helst lengde.** Passord over 64 byte går nå over OPC UA slik spesifikasjonen ber om (RsaEncryptedSecret, del 4, 7.40.4), fra klienten og til serveren, og eldre servere godtar fortsatt pålogging. Bevist mot OPC Foundations egen stakk. Se [OPC UA-server](/nb/edge/opc-ua-server/).
 - **En treg lenke fester ikke lenger noden til disken.** Runden som tar det siste fra disken sender nå det som kommer inn bak den fra minnet, slik at en videresendingskø bak en treg lenke tømmes og noden forlater disken i stedet for å gjøre fsync ved hver polling.
 - **`--version` oppgir commit.** Hvert image oppgir commiten det er bygget fra, i tillegg til versjonen.

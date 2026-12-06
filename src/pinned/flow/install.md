@@ -1,5 +1,5 @@
 ---
-reviewed: flow=2.18.0
+reviewed: flow=2.18.5
 title: "Install HotLoop Flow with Podman or Helm"
 description: "Run HotLoop Flow with Podman or Quadlet, on Kubernetes with Helm, or from source. It starts locked, so set an admin password first."
 sidebar:

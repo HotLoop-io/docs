@@ -3,7 +3,7 @@ title: "Notas de versión"
 description: "Qué trajo cada versión de HotLoop core, Flow, Cascade, HotLoop for CODESYS y Transmitter, y qué llega en la siguiente, la más reciente primero."
 ---
 
-Cada versión tiene su propia página, escrita el día en que salió. Una nota marcada como "llega en la próxima versión" describe una versión que aún no ha salido, así que nada de ella está en lo que usted tiene instalado. La última versión de HotLoop core es la 4.25.7, la última de Flow es la 2.18.0 y la última de Cascade es la 1.6.1.
+Cada versión tiene su propia página, escrita el día en que salió. Una nota marcada como "llega en la próxima versión" describe una versión que aún no ha salido, así que nada de ella está en lo que usted tiene instalado. La última versión de HotLoop core es la 4.25.7, la última de Flow es la 2.18.5 y la última de Cascade es la 1.6.3.
 
 ## HotLoop core
 
@@ -49,6 +49,11 @@ IoT, Edge, Gateway y Edge Relay salen juntos de una sola etiqueta, así que comp
 
 ## HotLoop Flow
 
+- [Notas de versión: HotLoop Flow 2.18.5](/es/releases/flow-2-18-5/)
+- [Notas de versión: HotLoop Flow 2.18.4](/es/releases/flow-2-18-4/)
+- [Notas de versión: HotLoop Flow 2.18.3](/es/releases/flow-2-18-3/)
+- [Notas de versión: HotLoop Flow 2.18.2](/es/releases/flow-2-18-2/)
+- [Notas de versión: HotLoop Flow 2.18.1](/es/releases/flow-2-18-1/)
 - [Notas de versión: HotLoop Flow 2.18.0](/es/releases/flow-2-18-0/)
 - [Notas de versión: HotLoop Flow 2.17.2](/es/releases/flow-2-17-2/)
 - [Notas de versión: HotLoop Flow 2.17.1](/es/releases/flow-2-17-1/)
@@ -89,6 +94,8 @@ IoT, Edge, Gateway y Edge Relay salen juntos de una sola etiqueta, así que comp
 
 ## HotLoop Cascade
 
+- [Notas de versión: HotLoop Cascade 1.6.3](/es/releases/cascade-1-6-3/)
+- [Notas de versión: HotLoop Cascade 1.6.2](/es/releases/cascade-1-6-2/)
 - [Notas de versión: HotLoop Cascade 1.6.1](/es/releases/cascade-1-6-1/)
 - [Notas de versión: HotLoop Cascade 1.6.0](/es/releases/cascade-1-6-0/)
 - [Notas de versión: HotLoop Cascade 1.5.1](/es/releases/cascade-1-5-1/)

@@ -109,7 +109,7 @@ Before a single value goes anywhere:
 - Every data expression is evaluated. One that fails refuses the recipe; a
   target is never sent without the value it was meant to have.
 - Nothing else in this process may be writing to one of its entities (below).
-- **Every target is put to the write gate's own checks**, the same ones its
+- **Every target is put to Safe writes' own checks**, the same ones its
   write will meet: writes on, the tag writable, the value in the tag's range,
   the entity enabled and happy with the value (its step, its options, a loop
   in manual for its output), the device connected. `Services.Check`, which for
@@ -125,7 +125,7 @@ says which it was: `would_write`, `refused` with the gate's words, or
 ### 2. Written in order, one call id, never rolled back
 
 Then the targets go out in order, each through `Services.Call` and so through
-`runtime.Manager.Write`, the one write gate. There is no side door. Every
+`runtime.Manager.Write`, Safe writes. There is no side door. Every
 write carries the application's **call id**, so the whole application is
 `GET /api/writes?call=<id>`, in the audit trail, next to every other write
 the plant ever took.

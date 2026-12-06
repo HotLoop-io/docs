@@ -9,7 +9,7 @@ C'est un seul binaire Go statique. SQLite sur un Raspberry Pi, ou Postgres avec 
 
 ## Ce qu'il ne fait pas
 
-**Il n'écrit pas sur vos équipements.** Cascade lit et s'abonne. Tout ce qui actionne une vanne ou change une consigne passe par la porte d'écriture de HotLoop, si bien que l'audit de cette porte voit chaque écriture, quel que soit le flux de travail qui l'a lancée. Un moteur de flux de travail avec une porte dérobée vers l'automate, c'est ainsi qu'une piste d'audit cesse d'être honnête.
+**Il n'écrit pas sur vos équipements.** Cascade lit et s'abonne. Tout ce qui actionne une vanne ou change une consigne passe par Safe writes de HotLoop, donc son audit voit chaque écriture, quel que soit le flux de travail qui l'a lancée. Un moteur de flux avec une porte dérobée vers l'automate, c'est ainsi qu'une piste d'audit cesse d'être honnête.
 
 **Il n'exécute pas de JavaScript dans vos champs.** Les expressions de champ utilisent expr, le même petit langage que les automatisations de HotLoop. Elles ne peuvent toucher ni au système d'exploitation, ni au réseau, ni au système de fichiers, et elles se terminent toujours. JavaScript vit à un seul endroit, l'étape Code, qui s'exécute dans un processus séparé et cloisonné, sans secrets, sans réseau et sans système de fichiers. Le tenir hors de tous les autres champs garde aussi l'exécution de code à distance hors de ces champs.
 

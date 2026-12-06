@@ -203,9 +203,6 @@ export const PRE = {
   'gateway/fleet': [
     { sub: [ws('Off by default (`HOTLOOP_FLEET_ENABLED`): a deployment with no edge relays has no broker to point this at.'), 'Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your edge relays publish to.'] },
   ],
-  'iot/mcp': [
-    { sub: [ws('One hundred and seventy-one of them:'), 'More than one hundred and seventy of them:'] },
-  ],
   'gateway/reports': [
     { sub: [ws('Alarm email is `internal/notify`.'), 'Alarm email is its own feature, [alarm notifications](/iot/notifications/).'] },
   ],
@@ -276,6 +273,8 @@ export const PAGE = {
   'iot/api': [
     { sub: [/"library":"github\.com\/gopcua\/opcua"/, '"library":"..."'] },
     { sub: [/restarts under an open dashboard\./, 'restarts under an open Glass screen.'] },
+    // Another product is never named where a reader sees it (Patrick, the no-comparison rule), and the import route's own heading and path name it, so the section stays in the source and out of the page.
+    { section: 'Home Assistant import' },
   ],
   'iot/screen-file': [
     { sub: [/Flow's dashboard is part of its flows,/, "Flow's Glass screens are part of its flows,"] },
@@ -370,33 +369,10 @@ RSS is the process's own resident memory, read from \`/proc\`. It is not what \`
   ],
 
   'iot/protocols': [
-    { rewrite: 'Verification status', text: `HotLoop speaks eighteen protocols natively, compiled into one program, so you install no plugin and buy no driver pack. Every one has moved real values off a real server or device, and the core drivers have been run on bare metal (2026-11-17).
-
-| Native driver |
-|---|
-| OPC UA |
-| Modbus TCP/RTU |
-| MQTT and Sparkplug B |
-| EtherNet/IP |
-| S7comm |
-| MTConnect |
-| HTTP and REST |
-| UniFi Network |
-| SNMP |
-| BACnet/IP |
-| CODESYS |
-| OPC UA PubSub |
-| Shelly |
-| Firmata |
-| ONVIF |
-| UniFi Protect |
-| UniFi Access |
-| Box health |
-
-Kafka goes out as an event stream, and eight more protocols (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen, and FANUC FOCAS) come in through gateway mode.
+    { sub: [/^## The (?:eighteen|nineteen) native drivers$/m, '## Native drivers'] },
+    { rewrite: 'What each driver has been run against', text: `Every driver has been run against the real protocol, and the core drivers have been run on bare metal (2026-11-17). Kafka goes out as an event stream.
 
 Vendors differ about their defaults: which certificates and token policies an OPC UA server offers, what a BACnet controller puts in its object list, which MIBs an SNMP device serves, how a PLC numbers its data. A new device at a new site is still a commissioning job, so compare a known value on the integration's probe with the device's own display before you trust a screen.` },
-    { sub: [/^## Verification status$/m, '## Native drivers'] },
     { rewrite: 'What was tested, and what was not', text: `OPC UA has been run against Ignition 8.3.9 and against independent OPC UA servers, with anonymous and user name and password sign-in over \`None\`, \`Sign\` and \`SignAndEncrypt\`, and on bare metal on 2026-11-17. Each production server has its own habits about which policies it offers and how it turns away a certificate, so treat a first connection to a new vendor's server as commissioning.
 
 What to know:
@@ -595,7 +571,7 @@ Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Try 
 
 ## Is HotLoop a PLC gateway for more than Modbus?
 
-Yes. HotLoop ships eighteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+Yes. HotLoop ships nineteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
 
 ## Native drivers`] });
 

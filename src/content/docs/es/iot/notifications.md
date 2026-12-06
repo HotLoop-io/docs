@@ -3,7 +3,7 @@ title: "Notificaciones de alarmas"
 description: "ntfy, Gotify, Discord, webhooks y correo. Pulse Reconocer en su teléfono y la alarma queda reconocida, firmada y de un solo uso."
 ---
 
-Las notificaciones de alarmas, desde la versión 4.10.0, avisan a un teléfono cuando se activa una alarma a las 03:00. Cuando una alarma se **activa**, HotLoop envía una notificación por cada canal configurado y habilitado cuyo umbral de prioridad cumpla la alarma. Activadas en el chart de Helm desde la 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), no envían nada hasta que se habilita un canal con su destino: una instalación sin nadie a quien avisar no tiene nada que configurar aquí.
+El aviso de alarmas, desde la versión 4.10.0, avisa a un teléfono cuando se activa una alarma a las 03:00. Cuando una alarma se **activa**, HotLoop envía una notificación por cada canal configurado y habilitado cuyo umbral de prioridad cumpla la alarma. Está activado en el chart de Helm desde la 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`) y no envía nada hasta que se habilita un canal con su destino: una instalación sin nadie a quien avisar no tiene nada que configurar aquí.
 
 ## Por qué solo "activada"
 
@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
- Un botón que pueda pulsar cualquiera del servidor no es un valor por defecto que se deba enviar: los servidores acumulan gente.
+Un botón que pueda pulsar cualquiera del servidor no es un valor por defecto que se deba enviar: los servidores acumulan gente.
 
 **Quién lo pulsó.** Un reconocimiento desde Discord se registra bajo `discord:<username>#<user id>` (el id, porque un nombre de usuario de Discord puede cambiar y el id no), con la nota "acknowledged from Discord by alice (1010...)". Para registrarlo bajo el usuario de HotLoop, asígnelos: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. La asignación solo nombra al autor. No comprueba los permisos del usuario de HotLoop: el rol de Discord es lo que decide quién puede pulsar.
 

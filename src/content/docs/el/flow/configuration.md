@@ -3,6 +3,10 @@ title: "Διαμόρφωση"
 description: "Κάθε ρύθμιση που διαβάζει το Flow, η προεπιλογή της, η μεταβλητή περιβάλλοντος που την αντικαθιστά και τι κάνει μια λάθος τιμή στην εκκίνηση."
 ---
 
+:::note[Καλύπτει και όσα έρχονται]
+Αυτή η σελίδα καλύπτει και μερικά πράγματα πιο νέα από το HotLoop Flow 2.18.5, την τελευταία έκδοση. Μέρος τους μπορεί να μην υπάρχει σε αυτό που έχετε εγκαταστήσει. Οι [σημειώσεις έκδοσης](/el/releases/) λένε τι άλλαξε.
+:::
+
 Δηλωτικό YAML με αντικατάσταση από μεταβλητές περιβάλλοντος. Μπορείτε να το επικυρώσετε, να το συγκρίνετε, να το παράγετε από ένα ConfigMap και να το αναλύσετε χωρίς να το εκτελέσετε, και αυτό είναι όλα όσα πρέπει να επιτρέπει ένα αρχείο διαμόρφωσης, και τίποτα παραπάνω. Κάθε πεδίο παρακάτω είναι προαιρετικό και εμφανίζεται με την προεπιλογή του.
 
 ```yaml
@@ -67,12 +71,12 @@ store:
     ackFlush: 100ms         # how long a delivered message waits to be marked done; 0s marks each one first
 
 discovery:
-  enabled: false
-  allowedCIDRs: []          # enabled with this empty is a startup error
+  enabled: true
+  allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: false
-  allowedCommands: []       # enabled with this empty is a startup error
+  enabled: true
+  allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
   allowedPaths: []          # extra trees on top of data.dir, which is always allowed
@@ -139,10 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_CONTEXT_PERSIST`, `HOTLOOP_FLOW_CONTEXT_FLUSH_INTERVAL` | Μόνιμο πλαίσιο. Το `false` το απενεργοποιεί· το διάστημα είναι μια διάρκεια όπως `30s`. |
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Κεφαλίδες για τον συλλέκτη, ζεύγη `Name=value` χωρισμένα με κόμματα, που προστίθενται σε όσες υπάρχουν στο αρχείο. Για ένα κλειδί API που δεν έχει θέση σε ένα ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | Η ποσόστωση δίσκου για τα ανθεκτικά καλώδια και πόσο περιμένει ένα παραδομένο μήνυμα για να σημανθεί ως ολοκληρωμένο. |
-| `HOTLOOP_FLOW_TESTS_GATE` | Το `true` ενεργοποιεί την [πύλη ανάπτυξης](/el/flow/tests/#η-πύλη-ανάπτυξης). |
+| `HOTLOOP_FLOW_TESTS_GATE` | Η [πύλη ανάπτυξης](/el/flow/tests/#η-πύλη-ανάπτυξης), ενεργή από προεπιλογή· το `false` την απενεργοποιεί. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Καταγραφή. |
-| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Κόμβοι ανακάλυψης. CIDR χωρισμένα με κόμματα. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Ο κόμβος exec. Εντολές χωρισμένες με κόμματα. |
+| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Κόμβοι ανακάλυψης, ενεργοί από προεπιλογή· το `false` τους απενεργοποιεί. Τα CIDR χωρισμένα με κόμμα αντικαθιστούν τα προεπιλεγμένα ιδιωτικά εύρη. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Ο κόμβος exec, ενεργός από προεπιλογή· το `false` τον απενεργοποιεί. Οι εντολές χωρισμένες με κόμμα αντικαθιστούν τα προεπιλεγμένα εργαλεία πεδίου. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Πού βρίσκονται τα plugins και ποια κλειδιά εκδοτών είναι έμπιστα. Κλειδιά χωρισμένα με κόμματα. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Τι μπορούν να χρησιμοποιούν τα plugins: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | Τα όρια μνήμης και χρόνου ανά μήνυμα ενός κόμβου plugin. |

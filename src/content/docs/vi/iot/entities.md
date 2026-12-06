@@ -30,13 +30,13 @@ Lần đầu một Tag được cho phép ghi, nó cũng có thêm một **thự
 | nhóm int và float | `number` |
 | `string`, `text`, `char` | `text` |
 
-Thực thể điều khiển không bao giờ bị xóa vì Tag của nó đã được hủy kích hoạt. Cổng ghi vẫn từ chối ghi vào Tag đã hủy kích hoạt như vẫn luôn làm, và thuộc tính `armed` của thực thể chuyển thành `false` để màn hình có thể làm xám phần điều khiển. Giữ lại thực thể chính là mục đích: một tự động hóa hay một màn hình Glass gọi `switch.press_01_pump` không nên hỏng chỉ vì ai đó đã hủy kích hoạt máy bơm trong một ca.
+Một thực thể điều khiển không bao giờ bị gỡ vì tag của nó đã bị tháo kích hoạt. Safe writes từ chối các lần ghi vào một tag đã tháo kích hoạt như vẫn luôn làm, và thuộc tính `armed` của thực thể chuyển thành `false` để màn hình có thể làm mờ điều khiển. Giữ lại thực thể là điều quan trọng: một tự động hóa hay màn hình Glass nêu `switch.press_01_pump` không được hỏng chỉ vì ai đó đã tháo kích hoạt máy bơm cho một ca.
 
 Các Tag có sẵn có thực thể ngay trong lúc nâng cấp: migration `0005_entities.sql` điền một thực thể đọc cho mọi Tag và một thực thể điều khiển cho mọi Tag đã cho phép ghi, trong cùng giao dịch tạo các bảng. Hoặc là mọi Tag đều có thực thể khi phiên bản mới phục vụ yêu cầu đầu tiên, hoặc là không có gì thay đổi.
 
 Mọi định nghĩa báo động cũng có một **thực thể báo động** theo cách tương tự: xem [Thực thể báo động](#thực-thể-báo-động).
 
-Ra lệnh cho một thực thể điều khiển (bật một công tắc, đặt một số) là một lệnh gọi dịch vụ, và lệnh gọi dịch vụ là các lần ghi Tag qua `runtime.Manager.Write` và cổng ghi như mọi lần ghi khác. Không có cửa nào khác. Xem [Dịch vụ](#dịch-vụ).
+Ra lệnh cho một thực thể điều khiển (bật một công tắc, đặt một số) là một lệnh gọi dịch vụ, và một lệnh gọi dịch vụ là các lần ghi tag qua `runtime.Manager.Write` và Safe writes như mọi lần ghi khác. Không có cánh cửa nào khác. Xem [Dịch vụ](#dịch-vụ).
 
 Thiết bị gồm nhiều Tag (một máy bơm có lệnh chạy, tiếp điểm đang chạy và lỗi; một van có công tắc hành trình; một vòng PID) là một **thực thể ghép** do bạn chủ động tạo từ các Tag của nó. Xem [Thiết bị ghép](#thiết-bị-ghép).
 
@@ -216,7 +216,7 @@ Một `PUT` chỉ đổi những trường mà nó nêu tên. Trường không x
 }
 ```
 
-`options` nhận `min`, `max` và `step` trên một `number` (chúng thu hẹp những gì màn hình đưa ra; cổng ghi vẫn kiểm tra dải riêng của Tag bất kể thế nào) và `max_length` cùng `pattern` trên một `text`. Các tùy chọn của thực thể ghép là của riêng nó (xem từng miền bên dưới), và một `PUT` làm đổi chúng được kiểm tra với các Tag của nó y như lúc tạo. `sensor`, `binary_sensor`, `switch` và `alarm` không nhận tùy chọn nào.
+`options` nhận `min`, `max` và `step` trên một `number` (chúng thu hẹp những gì màn hình đưa ra; Safe writes vẫn kiểm tra dải riêng của tag trong mọi trường hợp) và `max_length` và `pattern` trên một `text`. Tùy chọn của một thực thể ghép là của riêng nó (xem từng miền bên dưới), và một `PUT` thay đổi chúng được kiểm tra theo các tag của nó đúng như lúc tạo. `sensor`, `binary_sensor`, `switch` và `alarm` không nhận tùy chọn nào.
 
 Một thực thể cũng có một vị trí trên cây thiết bị và một tập nhãn: `equipment_id` (null để theo thiết bị của nó), `area_id` chỉ đọc mà client dùng để nhóm, và `labels`. `PUT` nhận `equipment_id` và `labels` như mọi trường khác. Xem [Cây nhà máy](/vi/iot/equipment/).
 
@@ -280,7 +280,7 @@ Một dịch vụ ghép có vai trò chưa được liên kết (`set_speed` tr�
 
 Một số là số nguyên sẽ đến Tag số nguyên dưới dạng số nguyên: `42.0` là `42`.
 
-### Mọi lệnh gọi đều đi qua cổng ghi
+### Mọi lệnh gọi đều đi qua Safe writes
 
 Một lệnh gọi dịch vụ trở thành một danh sách có thứ tự các lần ghi, và mỗi lần ghi đều đi qua `runtime.Manager.Write`. Vì vậy mọi thứ cổng áp dụng cho một lần ghi vào Tag, nó cũng áp dụng cho một lệnh gọi dịch vụ, theo cùng thứ tự:
 
@@ -590,7 +590,7 @@ Chất lượng là `good`: trạng thái của công cụ không phải một s
 
 Thuộc tính: `definition_id`, `source`, `condition`, `limit`, `priority` (1 đến 4), `priority_label`, `enabled`, `message`, `count`, `active`, `needs_ack`, `trip_value`, `raised_at`, `cleared_at`, `acked_at`, `acked_by`, `shelved_until`, `shelved_by`, những cái cuối có khi áp dụng được.
 
-Các dịch vụ của nó, `acknowledge`, `shelve` và `unshelve`, không ghi Tag nào, nên không đi qua cổng ghi. Chúng gọi `Ack`, `Shelve` và `Unshelve` riêng của công cụ báo động, đúng những hàm mà màn hình báo động và `POST /api/alarms/{id}/ack` gọi, nên chúng vào dấu vết báo động (`alarm_events`) và nhật ký hệ thống y như các hàm đó. Chúng cần **`alarms.ack`**, không phải `values.write`: người vận hành xác nhận báo động, người xem thì không. Một lệnh gọi bị từ chối trả lời 403 và được ghi dưới thực thể kèm người đã thử. Lệnh gọi cũng là một dòng trong nhật ký hệ thống dưới thực thể, kèm lý do.
+Các dịch vụ của nó, `acknowledge`, `shelve` và `unshelve`, không ghi tag nào, nên không đi qua Safe writes. Chúng gọi `Ack`, `Shelve` và `Unshelve` của chính bộ máy báo động, cũng chính là những hàm mà màn hình báo động và `POST /api/alarms/{id}/ack` gọi, nên chúng vào dấu vết báo động (`alarm_events`) và nhật ký hệ thống y như những nơi đó. Chúng cần **`alarms.ack`**, không phải `values.write`: người vận hành xác nhận báo động, người chỉ xem thì không. Một lệnh gọi bị từ chối trả lời 403 và được ghi dưới thực thể cùng người đã thử. Lệnh gọi cũng là một dòng trong nhật ký hệ thống dưới thực thể, kèm lý do.
 
 `unshelve` bị từ chối (409) trên một báo động không đang hoãn. Công cụ báo động cũng từ chối nó, và đưa một báo động đang hoãn về trạng thái mà điều kiện của nó thực sự đang ở, chứ không mù quáng về normal. Một dịch vụ mà báo động không nhận (`turn_on`) bị từ chối như một dịch vụ không xác định (400) trước khi nó đến gần công cụ.
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Các tác tử có `list_entities`, `get_states` và `call_service`. `call_service` chạy qua cùng bộ chạy dịch vụ như `POST /api/services/...`, nên lệnh gọi của một tác tử bị công tắc MCP chặn như `write_tag` và được kiểm toán lên thực thể với nguồn `mcp`. Xem [Truy cập cho tác tử](/vi/iot/mcp/#thực-thể).
+Các tác tử có `list_entities`, `get_states` và `call_service`. `call_service` chạy qua cùng bộ chạy dịch vụ như `POST /api/services/...`, nên lệnh gọi của một tác tử bị công tắc MCP chặn như `write_tag` và được kiểm toán lên thực thể với nguồn `mcp`. Xem [Truy cập cho tác tử](/vi/iot/mcp/#entities).
 
 ### Tự động hóa
 
@@ -670,4 +670,4 @@ Migration 0007 thêm ba cột vào `write_audit`. Bản sao lưu được tạo 
 
 ## Những gì đã có
 
-Lõi, cây thiết bị, ra lệnh cho thực thể qua cổng ghi, thiết bị ghép, thực thể báo động, thực thể trong MCP, tự động hóa và luồng trực tiếp, cùng các màn hình, đều đã có ở đây. Xem [Lộ trình HotLoop](/vi/roadmap/). `forSec` của một trigger state ("bật trong năm phút") nằm trong [Tự động hóa](/vi/iot/automations/#giữ-một-trạng-thái-forsec).
+Phần lõi, cây thiết bị, việc ra lệnh cho thực thể qua Safe writes, thiết bị ghép, thực thể báo động, thực thể trong MCP, tự động hóa và luồng trực tiếp, cùng các màn hình đều có ở đây. Xem [lộ trình HotLoop](/vi/roadmap/). `forSec` của trigger trạng thái ("bật trong năm phút") nằm trong [Tự động hóa](/vi/iot/automations/#giữ-một-trạng-thái-forsec).

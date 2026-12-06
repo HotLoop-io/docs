@@ -74,7 +74,9 @@ Beide sind nur für Administratoren, weil sie in der Rolle Bediener fehlen, dies
 
 ## Eine Sicherung wiederherstellen
 
-**Die Wiederherstellung ist bewusst kein API-Endpunkt.** „Jetzt wiederherstellen“ als Live-Aktion, die sich über das Netzwerk auslösen lässt, gegen eine Datenbank zu automatisieren, die Produktionsverkehr bedienen kann, ist eine echte Gefahr: Ein falscher Klick oder eine kompromittierte Administratorsitzung überschreibt Produktionsdaten, und dieses Projekt baut das nicht, ohne ausdrücklich darum gebeten zu werden. Die Wiederherstellung ist eine Option der Binärdatei selbst, die einmal, von Hand, von einem Betreiber ausgeführt wird, der bereits entschieden hat, dass die Zieldatenbank sie erhalten soll:
+**Auf einem laufenden Gateway stellt ein Administrator über die API oder MCP wieder her.** `POST /api/backup/{name}/restore` (`backup.restore`, nur Administratoren) und das MCP-Werkzeug `restore_backup` nehmen einen Namen aus der Sicherungsliste. Jede Tabelle, die die Sicherung enthält, wird geleert und in einer einzigen Transaktion daraus geladen, sodass eine Sicherung, die das Schema nicht aufnehmen kann, oder ein Fehler mittendrin die Datenbank genau so lässt, wie sie war. Beim Commit werden gespeicherte Geräte-Zugangsdaten mit dem Schlüssel dieses HotLoop versiegelt, und die Laufzeit lädt sich auf die wiederhergestellte Anlage neu. Ein optionaler Body, `{"keepUnreadableCredentials": true}`, stellt eine Sicherung wieder her, deren Zugangsdaten mit einem Schlüssel versiegelt sind, den dieses HotLoop nicht hat; jedes solche Gerät fragt dann erneut nach seinen Zugangsdaten. Die Sitzungstabelle gehört zur Sicherung, die angemeldeten Personen kommen also so zurück, wie sie waren, als sie erstellt wurde.
+
+Auf einer neuen Maschine oder wenn nichts läuft, ist dieselbe Wiederherstellung ein Flag am Binary, einmal ausgeführt gegen eine frisch migrierte, leere Datenbank:
 
 ```sh
 hotloop --restore-from=/data/backups/20260918T220000Z
@@ -84,7 +86,7 @@ Was dabei in welcher Reihenfolge geschieht:
 
 1. Lädt die Konfiguration und verbindet sich genau wie bei einem gewöhnlichen Start mit der Datenbank: `store.Open` führt dieselben Migrationen aus und baut das Schema auf, in das die Wiederherstellung gleich Daten lädt.
 2. **Lehnt eine Sicherung ab, die sie nicht laden kann, ohne etwas zu verlieren**: eine mit einem neueren Schema als dem dieser Datenbank oder eine mit einer Tabelle oder Spalte, die diese Version nicht mehr hat. Beides wird geprüft, bevor eine einzige Zeile geladen wird. Siehe „Auf eine andere Version wiederherstellen“ weiter unten.
-3. **Lehnt ab, wenn eine Zieltabelle bereits Daten enthält**, über das hinaus, was `Migrate` selbst gerade angelegt hat (die eine Zeile `history_mode` in `settings`): Die Wiederherstellung läuft nur gegen eine Datenbank, in der noch nichts ist. Das ist die Sicherheitsprüfung: Eine Tabelle mit auch nur einer vorhandenen Zeile stoppt die gesamte Wiederherstellung, bevor ein `COPY FROM STDIN` läuft.
+3. **Das Flag verweigert sich, wenn eine Zieltabelle schon Daten hat**, über das hinaus, was `Migrate` gerade selbst angelegt hat (die eine Zeile `history_mode` in `settings`), sodass eine Tabelle mit auch nur einer vorhandenen Zeile die ganze Wiederherstellung stoppt, bevor irgendein `COPY FROM STDIN` läuft. Die API-Route ist der Weg, über eine Datenbank wiederherzustellen, die Daten enthält.
 4. Lädt jede Tabelle in Abhängigkeitsreihenfolge in einer einzigen Transaktion in die Spalten, die das Manifest nennt.
 5. Setzt die zugrunde liegende Sequenz jeder Tabelle mit `bigserial`-Primärschlüssel (`tags`, `alarm_events`, `automation_runs`, `events`, `write_audit`, `sessions`) auf einen Wert über der höchsten wiederhergestellten ID zurück: `COPY FROM STDIN` lädt explizite ID-Werte, ohne die Sequenz anzufassen, sodass ein Auslassen dazu führen würde, dass das allernächste gewöhnliche Einfügen mit einer wiederhergestellten Zeile kollidiert.
 6. Zählt jede Tabelle neu und vergleicht mit den Zeilenzahlen des Manifests, innerhalb derselben noch offenen Transaktion.
@@ -150,11 +152,15 @@ Eine Sicherung ist dasselbe, egal welche Datenbank sie erstellt hat: binäre COP
 
 Was beim Einspielen geprüft wird, ist das, was bei jeder Wiederherstellung geprüft wird: jede Spalte nach Namen und Typ gegen das Ziel, wobei die Spalten von SQLite als ihre Postgres-Typen gelesen werden, sodass eine Sicherung des einen in das andere wiederhergestellt wird oder aus demselben Grund abgelehnt wird wie überall. `history_mode` wird nie kopiert: Das Ziel behält, was seine eigenen Migrationen entschieden haben. Die Sequenzen stimmen auf beiden: Bei Postgres verschiebt sie `fixSequences`, und das AUTOINCREMENT von SQLite rückt von selbst über jede darin wiederhergestellte ID hinaus.
 
+## Aus- und einschalten
+
+Ein Administrator schaltet sie unter Einstellungen, Integrierte Dienste, oder mit MCPs `save_settings` (`ui.backupEnabled`, true oder false) aus oder wieder ein. Aus hält den Zeitplan und die Schaltfläche Sicherung ausführen an (die Sicherungsrouten antworten, dass Sicherungen ausgeschaltet sind); an startet ab diesem Moment einen neuen Zeitplan. Die schon erstellten Sicherungen bleiben in beiden Fällen auf dem Volume. Die Wahl wird in der Datenbank gespeichert, hat Vorrang vor `HOTLOOP_BACKUP_ENABLED` und übersteht einen Neustart und ein Upgrade; die Variable ist nur der Standard für eine Installation, die nie gewählt hat. Der Eintrag zeigt, ob sie läuft, und wenn sie an ist und nicht läuft, warum (eine Sicherung konnte nicht starten). Jede Änderung steht mit dem Urheber im Systemprotokoll.
+
 ## Konfiguration
 
 | Variable | Standard | <span class="sr-only">Details</span> |
 |---|---|---|
-| `HOTLOOP_BACKUP_ENABLED` | `false` | Die Funktion ist aus, einschließlich der API-Routen, bis dies gesetzt ist |
+| `HOTLOOP_BACKUP_ENABLED` | `true` | Im Binary und im Chart an; `false` schaltet den Zeitplan und die API-Routen aus. Eine in den Einstellungen getroffene Wahl hat Vorrang |
 | `HOTLOOP_BACKUP_DIR` | `/data/backups` | Wohin Sicherungen geschrieben werden; gedacht als PVC (`backup.persistence` im Chart) |
 | `HOTLOOP_BACKUP_RETAIN` | `7` | Die neuesten N Sicherungen werden behalten; `0` oder weniger behält alles |
 | `HOTLOOP_BACKUP_INTERVAL` | nicht gesetzt | z. B. `24h`; nicht gesetzt bedeutet nur auf Abruf |

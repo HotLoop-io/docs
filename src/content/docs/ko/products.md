@@ -11,14 +11,14 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
 
 | 제품 | 릴리스 라인 | 문서 | 설치 | 릴리스 노트 | 로드맵 |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/ko/iot/overview/">문서</a> | <a href="/ko/iot/install/">설치</a> | <a href="/ko/releases/#hotloop-core">노트</a> | <a href="/ko/roadmap/">로드맵</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/ko/edge/overview/">문서</a> | <a href="/ko/edge/install/">설치</a> | <a href="/ko/releases/#hotloop-core">노트</a> | <a href="/ko/roadmap/">로드맵</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/ko/gateway/overview/">문서</a> | <a href="/ko/gateway/install/">설치</a> | <a href="/ko/releases/#hotloop-core">노트</a> | <a href="/ko/roadmap/">로드맵</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/ko/edge-relay/overview/">문서</a> | <a href="/ko/edge-relay/install/">설치</a> | <a href="/ko/releases/#hotloop-core">노트</a> | <a href="/ko/roadmap/">로드맵</a> |
-| **HotLoop Flow** | Flow | <a href="/ko/flow/overview/">문서</a> | <a href="/ko/flow/install/">설치</a> | <a href="/ko/releases/#hotloop-flow">노트</a> | <a href="/ko/flow/roadmap/">로드맵</a> |
-| **HotLoop Cascade** | Cascade | <a href="/ko/cascade/overview/">문서</a> | <a href="/ko/cascade/running/">설치</a> | <a href="/ko/releases/#hotloop-cascade">노트</a> | <a href="/ko/cascade/roadmap/">로드맵</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/ko/codesys/overview/">문서</a> | <a href="/ko/codesys/install/">설치</a> | <a href="/ko/releases/codesys-0-3-10/">노트</a> | <a href="/ko/codesys/roadmap/">로드맵</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/ko/transmitter/overview/">문서</a> | <a href="/ko/transmitter/install/">설치</a> | <a href="/ko/releases/transmitter-1-3-0/">노트</a> | <a href="/ko/transmitter/roadmap/">로드맵</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">문서</a> | <a href="/iot/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">문서</a> | <a href="/edge/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">문서</a> | <a href="/gateway/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
+| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">문서</a> | <a href="/edge-relay/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
+| **HotLoop Flow** | Flow | <a href="/flow/overview/">문서</a> | <a href="/flow/install/">설치</a> | <a href="/releases/#hotloop-flow">노트</a> | <a href="/flow/roadmap/">로드맵</a> |
+| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">문서</a> | <a href="/cascade/running/">설치</a> | <a href="/releases/#hotloop-cascade">노트</a> | <a href="/cascade/roadmap/">로드맵</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">문서</a> | <a href="/codesys/install/">설치</a> | <a href="/releases/codesys-0-3-10/">노트</a> | <a href="/codesys/roadmap/">로드맵</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">문서</a> | <a href="/transmitter/install/">설치</a> | <a href="/releases/transmitter-1-3-0/">노트</a> | <a href="/transmitter/roadmap/">로드맵</a> |
 
 다음 표는 코어 네 제품을 비교합니다.
 
@@ -97,7 +97,7 @@ EmberNet에서는 제품마다 App Store에 별도의 카드가 있습니다. "H
 
 Podman 5.0 이상이 필요합니다. Raspberry Pi OS Bookworm에는 Quadlet이 아예 없는 4.3이 들어 있으므로, Pi에는 Raspberry Pi OS Trixie 이상이 필요합니다. 앱은 `:stable`을 따르고 Podman의 자동 업데이트가 앱을 옮기며 데이터베이스는 고정됩니다. 방법과 이유는 [Quadlet README](/ko/install/auto-update/)에 있습니다. 어떤 방식으로 설치하든 데이터베이스는 SD 카드가 아니라 USB SSD에 두세요. 이력은 매일 온종일 기록되며, SD 카드는 바로 그 때문에 죽습니다.
 
-## 사이트를 상위 제품으로 올리기
+## 다시 설치하지 않고 더 큰 제품으로 올리기
 
 IoT에서 Edge, Gateway로 올려도 모든 장치, 태그, 엔티티, 자동화, 알람, 사용자, 이력이 그대로 남습니다. 모든 제품이 모든 마이그레이션을 실행하므로 세 제품의 데이터베이스 구조가 같고, 상위 제품은 추가 기능이 빈 상태로 시작합니다.
 

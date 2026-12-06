@@ -3,7 +3,7 @@ title: "Notifications d'alarme"
 description: "ntfy, Gotify, Discord, webhooks et e-mail. Appuyez sur Acquitter sur votre téléphone et l'alarme est acquittée, signée et à usage unique."
 ---
 
-Les notifications d'alarme, depuis 4.10.0, préviennent un téléphone quand une alarme est déclenchée à 3 h du matin. Quand une alarme est **déclenchée**, HotLoop envoie une notification par chaque canal configuré et activé dont le seuil de priorité est atteint par l'alarme. Activées dans le chart Helm depuis 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), elles n'envoient rien tant qu'un canal n'est pas activé avec sa destination : un déploiement sans personne à prévenir n'a rien à configurer ici.
+L'appel d'alarme, depuis la 4.10.0, prévient un téléphone quand une alarme se déclenche à 03:00. Quand une alarme se **déclenche**, HotLoop envoie une notification par chaque canal configuré et activé dont le seuil de priorité est atteint par l'alarme. Activé dans le chart Helm depuis la 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), il n'envoie rien tant qu'un canal n'est pas activé avec sa cible : un déploiement sans personne à prévenir n'a rien à configurer ici.
 
 ## Pourquoi seulement « déclenchée »
 
