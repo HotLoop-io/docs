@@ -3,8 +3,8 @@ title: "وصول الوكلاء"
 description: "دع وكيلاً يقرأ المصنع كله ولا يلمس إلا ما فعّلته، عبر بوابة الكتابة، مع تسجيل السبب المذكور بجانب كل عملية كتابة."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/ar/releases/) say what moved.
+:::note[ما هو قادم]
+تغطي هذه الصفحة أيضًا بعض الأمور الأحدث من HotLoop core 4.25.7، وهو آخر إصدار. قد لا يكون جزء منها موجودًا فيما ثبّتّه. تذكر [ملاحظات الإصدار](/ar/releases/) ما الذي تغيّر.
 :::
 
 تتحدث البوابة بـ MCP في الاتجاهين: يستطيع الوكلاء قراءة المصنع وتشغيله، وتستطيع قاعدة أتمتة استدعاء أداة في مكان آخر.
@@ -73,7 +73,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 ## الأدوات
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#تغيير-الإعداد)), thirty-six reads and dry runs that go with them ([below](#القراءات-والتشغيلات-التجريبية)) and forty-three for administration ([below](#الإدارة)).
+مئة وثمانٍ وسبعون منها: سبع وعشرون تقرأ المصنع وتأمره، واثنتان وسبعون تغيّر إعداده ([أدناه](#تغيير-الإعداد))، وست وثلاثون قراءة وتشغيل تجريبي ترافقها ([أدناه](#القراءات-والتشغيلات-التجريبية))، وثلاث وأربعون للإدارة ([أدناه](#الإدارة)).
 
 | الأداة | ما تفعله |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **يطبّق وصفة**: تُفحص كاملة، وتُكتب بالترتيب، وتُقرأ مجدداً |
 | `list_blueprints` | المخططات الجاهزة التي يملؤها الناس لإنشاء القواعد، ومدخلاتها وإصداراتها |
 | `preview_blueprint` | القاعدة التي سينشئها مخطط جاهز بمدخلات معطاة، وما ستفعله الآن؛ لا ينشئ شيئاً |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | أين الجهاز في شبكة المصنع: منفذ المبدّل الخاص به، وهل للمنفذ وصلة، ومتى رأته وحدة تحكم UniFi آخر مرة، وللجهاز المراقَب أين ينتمي وهل انتقل |
 | `get_network_topology` | شبكة المصنع كما ترسمها وحدة تحكم UniFi: ما المتصل بماذا، وحالة كل جهاز، وأجهزة HotLoop التي تفقد شبكتها إن سقط |
 | `get_network_events` | أحدث الأحداث التي أبلغت عنها وحدة تحكم UniFi، وهل websocket الأحداث الخاص بها حي |
 
@@ -121,7 +121,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#الكتابة).
+يمر عبر `entity.Services`، المنفّذ نفسه الذي يستخدمه `POST /api/services/...`، الذي يحوّل الاستدعاء إلى كتابات عبر Safe writes. انظر [الكتابة](#الكتابة).
 
 ### الشبكة
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### دفتر السجل
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/ar/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook` هو الخط الزمني الذي يخدمه `GET /api/logbook` (انظر [سجل الأحداث](/ar/iot/logbook/)): تغيّرات الحالة والكتابات وانتقالات الإنذارات وتشغيلات الأتمتة وتغيّرات الإعداد، الأحدث أولًا. يضيَّق بـ `entity` وبـ `equipment` (المعرّف أو الاسم أو المسار، وكل ما تحته؛ والاسم الذي يطابق عقدتين خطأ يسردهما معًا) وبـ `actor` (جزء منه: `mcp:` يجد كل ما فعله أي وكيل) وبـ `kinds` وبـ `minutes` إلى الخلف (افتراضيًا يوم). الصفحة التي بعدها المزيد تنتهي بقول ما يُمرَّر بوصفه `before` للتالية. ولسؤال "ماذا حدث قبل أن يسوء هذا" هو `recent_events` الأفضل: تغيّرات حالة المعدّة نفسها فيه، وأسطر Safe writes ليست فيه مرتين.
 
 ### السكربتات
 
@@ -152,11 +152,11 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 المخطط الجاهز قاعدة كُتبت مرة واحدة بفراغات مضبوطة النوع: أي محرك، ولكم من الوقت، وأي حد. انظر [المخططات الجاهزة](/ar/iot/blueprints/). يقول `list_blueprints` ما يقبله كل منها. ويأخذ `preview_blueprint` القيم `blueprintId` و`automationId` و`inputs` ويجيب بالقاعدة التي سينشئها وما ستفعله تلك القاعدة لو أُطلقت الآن، مع عرض كل كتابة على فحوص البوابة. وتُفحص المدخلات تماماً كما تفحصها الشاشة: خارج النطاق يُرفض ولا يُعدَّل.
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#تغيير-الإعداد).
+ينشئ `instantiate_blueprint` القاعدة، عبر المسار الذي تستخدمه شاشة Blueprints: الفحوص نفسها، وتدخل القاعدة في سجل الأحداث والوكيل هو من أنشأها. القاعدة أمر دائم بتشغيل المعدّات كلما انطلق مشغّلها، لذلك ينظر الوكيل أولًا: `preview_blueprint` لا يخزّن شيئًا ولا يكتب شيئًا، ويُجاب سواء كانت الكتابة مفعّلة أم لا. وكل كتابة تجريها القاعدة المنشأة بعد ذلك تلاقي Safe writes، كما مع قاعدة أنشأها إنسان. انظر [تغيير الإعداد](#تغيير-الإعداد).
 
 ## تغيير الإعداد
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+كل ما يستطيع الوكيل قراءته يستطيع تغييره. الأدوات أعلاه التي تقرأ المصنع لها نظائر تغيّره، سبعون منها، ولا واحدة منها تنفيذ ثانٍ: كل منها مسار واحد من REST API، ويُنفَّذ الاستدعاء عبر معالج ذلك المسار نفسه. التحقق وفحص الصلاحية وإعادة تحميل وقت التشغيل وسطر التدقيق هي للمسار، والوكيل هو الفاعل (`mcp:<client>`، أو `mcp:<email>` مع تسجيل دخول Vord)، فالجهاز بلا برنامج تشغيل، والقاعدة التي لا تُترجم، ومُدخل blueprint خارج النطاق، والوسم الذي لم يُقبل له الجهاز المكتشَف تُرفض بالكلمات التي تعرضها الشاشة، ولا يتغيّر شيء.
 
 يأخذ كل منها قيم مسار المسار بالاسم (`id` و`device` و`name`...)، و`body`، وهو JSON نفسه الذي يأخذه API ([واجهة HTTP API](/ar/iot/api/) فيها كل body)، و`reason` **المطلوب**. يُسجَّل السبب سطر `config` في سجل النظام بجانب سطر المسار نفسه، مقابل الشيء الذي تغيّر.
 
@@ -302,7 +302,7 @@ save_tag done.
 
 يجيب `screen_export` بشاشة Glass على أنها ملف شاشة HotLoop ([ملفات الشاشة](/ar/iot/screen-file/))، ويقبل `screen_import` واحداً، على هذا التثبيت أو على آخر. ويسأل أولاً: `dryRun` يكون true ما لم تقل false، والتشغيل التجريبي لا يحفظ شيئاً ويجيب بالتقرير مع سرد كل مشكلة والمراجع لـ `remap`. والاستيراد الحقيقي يحتاج `dryRun` false وسبباً ومفتاح كتابة MCP، والمعرّف الموجود يُرفض ما لم يكن `replace` هو true. الشاشة بيانات العميل، فالملف هو الطريقة التي تنتقل بها بين التثبيتات، وليس شيفرة أبداً.
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/ar/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+يأخذ `perspective_import` مشروع Ignition Perspective (نسخة gateway الاحتياطية أو تصدير مشروع، بصيغة `archiveBase64`) ويحوّله إلى لوحات Glass، و`providers` تسمّي أي جهاز هو كل موفّر وسوم ([استيراد Perspective](/ar/iot/perspective-import/)). يسأل أولًا بالطريقة نفسها: `dryRun` هو true ما لم تقل false، ويسرد التقرير كل عرض وعنصر ومعالج لم ينتقل، وكل وسم ناقص. الاستيراد الحقيقي يحتاج `dryRun` false وسببًا ومفتاح كتابة MCP.
 
 ### القراءات والتشغيلات التجريبية
 
@@ -349,7 +349,7 @@ save_tag done.
 
 ### الإدارة
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+حسابات المستخدمين والإعدادات والنسخ الاحتياطية وسياسة التصعيد ووجهات المؤرّخ وتسجيلات دخول الوسيط وأسطول edge relays والتقارير المجدولة هي للمسؤول، وهي أدوات أيضًا: ثلاث وأربعون، بالنمط نفسه كالباقي. كل منها مسار واحد يُنفَّذ بمعالجه الخاص بالصلاحية التي يطلبها ذلك المسار (`users.manage` و`settings.write` و`backup.run` و`fleet.restart`...)، وسبب لكل تغيير والوكيل في سطر التدقيق. المسار الذي يرفض يرفض الوكيل بالكلمات نفسها. القراءات (أدوات `list_` و`get_`) لا تحتاج سببًا ولا مفتاح كتابة، ومع ذلك تحتاج دور الكتابة لدى المتّصل عند ضبط واحد، لأن الصلاحية التي تحملها هي صلاحية مسؤول. وأدوات الأسطول والتقارير موجودة فقط في منتج فيه الميزة.
 
 أمران خاصان بالمسارات نفسها ويستحقان المعرفة قبل الاعتماد على أداة:
 
@@ -514,5 +514,5 @@ HOTLOOP_MCP_SERVER_2_TOKEN=…
 تغطي تعليمات الخادم نفسها هذا، لكن لمن يكتب موجِّهاً حوله:
 
 - تتبع حالات الإنذارات ISA-18.2. تعني `rtn-unack` إنذاراً عاد إلى الوضع الطبيعي من تلقاء نفسه قبل أن يراه أحد، ولا يزال يستحق الإبلاغ، وهي الحالة التي تثبت أن الإقرار والعودة إلى الطبيعي مستقلان.
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- `query_history` بفترات مجمَّعة لا خامًا، لأي مدة أطول من بضع دقائق. يوم من بيانات الثانية الواحدة هو 86,400 نقطة لكل وسم. تتبع الفترات جودة القراءة: القراءات السيئة وغير المؤكدة تُعدّ في `badReadings`، ولا تدخل المتوسط أبدًا، والفترة التي لا شيء جيد فيها متوسطها null.
 - `recent_events` هو الطريقة لإعادة بناء حادثة: اتصالات الأجهزة، والكتابات، وانتقالات الإنذارات، وتشغيلات الأتمتة، وتغييرات الإعداد، بالترتيب، كل منها مع الفاعل الذي سببه.

@@ -3,8 +3,8 @@ title: "Достъп за агенти"
 description: "Позволете на агент да чете целия завод и да докосва само това, което сте активирали, през портата за запис, със записана причина до всеки запис."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/bg/releases/) say what moved.
+:::note[Какво предстои]
+Тази страница обхваща и няколко неща, които са по-нови от HotLoop core 4.25.7, последното издание. Част от тях може да я няма в това, което сте инсталирали. [Бележките към изданията](/bg/releases/) казват какво е променено.
 :::
 
 Gateway говори MCP в двете посоки: агентите могат да четат и управляват завода, а автоматизационно правило може да извика инструмент другаде.
@@ -73,7 +73,7 @@ Vord токен за достъп се проверява спрямо JWKS на
 
 ## Инструменти
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#промяна-на-конфигурацията)), thirty-six reads and dry runs that go with them ([below](#четения-и-пробни-изпълнения)) and forty-three for administration ([below](#администрация)).
+Сто седемдесет и осем от тях: двайсет и седем, които четат завода и го командват, седемдесет и два, които променят конфигурацията му ([по-долу](#промяна-на-конфигурацията)), трийсет и шест четения и пробни изпълнения към тях ([по-долу](#четения-и-пробни-изпълнения)) и четирийсет и три за администрация ([по-долу](#администрация)).
 
 | Инструмент | Какво прави |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **прилага рецепта**: проверена изцяло, записана по ред, прочетена обратно |
 | `list_blueprints` | blueprint-овете, които хората попълват, за да правят правила, техните входове и версии |
 | `preview_blueprint` | правилото, което blueprint би направил със зададени входове, и какво би направило сега; не създава нищо |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | къде е устройство в мрежата на завода: неговият порт на суич, дали портът има връзка, кога конзолата UniFi го е видяла за последно и, за наблюдавано, къде принадлежи и дали е преместено |
 | `get_network_topology` | заводската мрежа, както я рисува UniFi конзолата: какво към какво е включено, състоянието на всяко устройство и HotLoop устройствата, които губят мрежата си, ако той падне |
 | `get_network_events` | най-новите събития, докладвани от UniFi конзола, и дали websocket за събития е жив |
 
@@ -121,7 +121,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#запис).
+Минава през `entity.Services`, същия изпълнител, който ползва `POST /api/services/...`, който превръща извикването в записи през Safe writes. Вижте [Запис](#запис).
 
 ### Мрежата
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### Дневникът
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/bg/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook` е времевата линия, която обслужва `GET /api/logbook` (вижте [Дневник на събитията](/bg/iot/logbook/)): промени на състояние, записи, преходи на аларми, изпълнения на автоматизации и промени на конфигурацията, най-новото първо. Стеснява се по `entity`, по `equipment` (id, име или път, и всичко под него; име, което съвпада с два възела, е грешка, която изброява и двата), по `actor` (част от него: `mcp:` намира всичко, което е направил който и да е агент), по `kinds` и по `minutes` назад (по подразбиране един ден). Страница с още след нея свършва, като казва какво да се подаде като `before` за следващата. За "какво се случи, преди това да се развали" е по-добрият `recent_events`: собствените промени на състоянието на оборудването са в него, а редовете на Safe writes не са в него два пъти.
 
 ### Скриптове
 
@@ -152,11 +152,11 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 Blueprint е правило, написано веднъж с типизирани празнини: кой мотор, колко дълго, какъв лимит. Вижте [Blueprints](/bg/iot/blueprints/). `list_blueprints` казва какво приема всеки. `preview_blueprint` приема `blueprintId`, `automationId` и `inputs` и отговаря с правилото, което би направил, и какво би направило това правило, ако се задейства сега, като всеки запис е подложен на проверките на портата. Входовете се проверяват точно както ги проверява екранът: извън обхвата се отказва, не се коригира.
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#промяна-на-конфигурацията).
+`instantiate_blueprint` създава правилото, през маршрута, който ползва екранът Blueprint: същите проверки, а правилото попада в дневника на събитията с агента като този, който го е създал. Правилото е постоянна заповед да се командва оборудването всеки път, когато се задейства спусъкът му, така че агентът първо поглежда: `preview_blueprint` не съхранява и не записва нищо и му се отговаря независимо дали записите са включени. Всеки запис, който създаденото правило после прави, среща Safe writes, както при правило, направено от човек. Вижте [Промяна на конфигурацията](#промяна-на-конфигурацията).
 
 ## Промяна на конфигурацията
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+Всичко, което агентът може да чете, може и да променя. Инструментите по-горе, които четат завода, имат двойници, които го променят, седемдесет, и никой не е втора реализация: всеки е един маршрут на REST API, а извикването минава през обработчика на този маршрут. Валидирането, проверката на разрешенията, презареждането на средата и редът в одита са тези на маршрута, с агента като действащо лице (`mcp:<client>`, или `mcp:<email>` с вход през Vord), така че устройство без драйвер, правило, което не се компилира, вход на blueprint извън обхвата или таг, за който откритото устройство не е прието, се отказват с думите, които показва екранът, и нищо не е променено.
 
 Всеки приема стойностите на пътя на маршрута по име (`id`, `device`, `name`...), `body`, същия JSON, който приема API ([HTTP API](/bg/iot/api/) има всеки body), и **задължително** `reason`. Причината се записва като ред `config` в системния дневник до този на самия маршрут, срещу променения обект.
 
@@ -302,7 +302,7 @@ save_tag done.
 
 `screen_export` отговаря с екран Glass като файл на екран на HotLoop ([Файлове на екран](/bg/iot/screen-file/)), а `screen_import` приема такъв, на тази инсталация или на друга. Пита първо: `dryRun` е true, освен ако не кажете false, а пробното изпълнение не записва нищо и отговаря с доклада с всеки изброен проблем и препратките за `remap`. Истински импорт изисква `dryRun` false, причина и MCP превключвателя за запис, а id, което съществува, се отказва, освен ако `replace` е true. Екранът са данни на клиента, така че файлът е начинът, по който се премества между инсталации, никога код.
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/bg/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+`perspective_import` взема проект на Ignition Perspective (резервно копие на gateway или експорт на проект, като `archiveBase64`) и го прави на панели Glass, като `providers` назовава кое устройство е всеки доставчик на тагове ([Импорт от Perspective](/bg/iot/perspective-import/)). Пита първо по същия начин: `dryRun` е true, освен ако не кажете false, а докладът изброява всеки изглед, елемент и обработчик, които не са преминали, и всеки таг, който липсва. Истински импорт иска `dryRun` false, причина и превключвателя за запис на MCP.
 
 ### Четения и пробни изпълнения
 
@@ -349,7 +349,7 @@ save_tag done.
 
 ### Администрация
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+Потребителските профили, настройките, резервните копия, политиката за ескалация, целите на историка, входовете на брокера, флотата от edge relay и планираните отчети са на администратора и те също са инструменти: четирийсет и три, по същия образец като останалите. Всеки е един маршрут, изпълняван от собствения си обработчик с разрешението, което този маршрут иска (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), причина за всяка промяна и агента в реда на одита. Маршрут, който отказва, отказва агент със същите думи. Четенията (инструментите `list_` и `get_`) не се нуждаят от причина и от превключвател за запис и въпреки това се нуждаят от ролята за запис на извикващия, когато има зададена, защото разрешението, което носят, е на администратор. Инструментите за флота и отчети съществуват само в продукт, който има функцията.
 
 Две неща са собствени на маршрутите и си струва да се знаят, преди да се разчита на инструмент:
 
@@ -514,5 +514,5 @@ HOTLOOP_MCP_SERVER_2_TOKEN=…
 Собствените инструкции на сървъра покриват това, но за всеки, който пише prompt около него:
 
 - Състоянията на аларми следват ISA-18.2. `rtn-unack` означава аларма, която се е върнала в нормално състояние сама, преди някой да я види, все още си струва да се докладва и е състоянието, което доказва, че потвърждаването и връщането към нормално са независими.
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- `query_history` с интервали, не суров, за всичко по-дълго от няколко минути. Един ден данни през секунда са 86 400 точки на таг. Интервалите следват Качеството на показанията: лошите и несигурните показания се броят в `badReadings`, никога не се усредняват, а интервал без нищо добро има нулева средна стойност.
 - `recent_events` е начинът да се възстанови инцидент: връзки на устройства, записи, преходи на аларми, изпълнения на автоматизации и промени в конфигурацията, по ред, всяко с актьора, който го е причинил.

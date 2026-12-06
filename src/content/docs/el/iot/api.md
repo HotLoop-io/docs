@@ -3,8 +3,8 @@ title: "Το HTTP API"
 description: "Κάθε κλήση που απαντά το HotLoop μέσω HTTP, τι χρειάζεται, τι δέχεται και τι επιστρέφει. Το web περιβάλλον δεν χρησιμοποιεί τίποτα άλλο."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/el/releases/) say what moved.
+:::note[Όσα έρχονται]
+Αυτή η σελίδα καλύπτει και μερικά πράγματα νεότερα από το HotLoop core 4.25.7, την τελευταία έκδοση. Μέρος τους μπορεί να μην υπάρχει σε αυτό που έχετε εγκαταστήσει. Οι [σημειώσεις έκδοσης](/el/releases/) λένε τι άλλαξε.
 :::
 
 Κάθε κλήση που απαντά το Gateway μέσω HTTP, τι χρειάζεται, τι δέχεται και τι επιστρέφει. Το web UI δεν χρησιμοποιεί τίποτα άλλο: πίσω από τις οθόνες δεν υπάρχει ιδιωτικό API, οπότε ό,τι μπορεί να κάνει το UI μπορεί να το κάνει ένα script με τις ίδιες κλήσεις και τα ίδια δικαιώματα.
@@ -68,10 +68,10 @@ HTTP/1.1 403 Forbidden
 |---|---|
 | 400 | Το αίτημα είναι λάθος: σώμα με κακή μορφή, πεδίο που αποτυγχάνει στον έλεγχο, άγνωστο πεδίο, παράμετρος που λείπει, άγνωστη υπηρεσία |
 | 401 | Δεν υπάρχει συνεδρία, έχει λήξει, ή λάθος κωδικός κατά τη σύνδεση |
-| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | Ο χρήστης δεν έχει το δικαίωμα, ή το Safe writes απέρριψε την εγγραφή βάσει πολιτικής: εγγραφές απενεργοποιημένες, tag μη οπλισμένο, οντότητα απενεργοποιημένη |
 | 404 | Αυτό που κατονομάζεται στη διαδρομή ή στο σώμα δεν υπάρχει |
 | 409 | Υπάρχει ήδη, ή βρίσκεται σε κατάσταση που δεν το επιτρέπει: συναγερμός που δεν έχει αναβληθεί, κόμβος που έχει ακόμη παιδιά, οντότητα χωρίς γνωστή κατάσταση για εναλλαγή, script που ήδη τρέχει, συνταγή που απορρίφθηκε ή εφαρμόζεται ήδη |
-| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
+| 422 | Μια τιμή που το Safe writes απέρριψε επί της ουσίας: εκτός του εύρους του tag, εκτός του βήματος μιας οντότητας |
 | 502 | Η συσκευή απάντησε με δικό της σφάλμα και το σώμα είναι τα λόγια της· ή μια συνταγή ξεκίνησε και δεν έφτασαν όλοι οι στόχοι, και το σώμα λέει ποιοι στάλθηκαν και ποιοι όχι |
 | 503 | Η συσκευή δεν είναι συνδεδεμένη, ή η μηχανή συναγερμών δεν τρέχει |
 | 500 | Σφάλμα μέσα στον server. Το σώμα είναι `internal error (ref …); the server log has the detail under that ref` και τίποτα άλλο, και το log έχει ολόκληρο το σφάλμα κάτω από αυτή την αναφορά. Το μοναδικό 500 με πραγματικό μήνυμα είναι το πάτημα ενός κουμπιού του οποίου η αποδέσμευση δεν στάλθηκε, επειδή αυτό το μήνυμα λέει ακριβώς τι να ελέγξετε |
@@ -182,9 +182,9 @@ HTTP/1.1 403 Forbidden
 | `dashboards.write` | όχι | όχι | ναι |
 | `energy.read` | ναι | ναι | ναι |
 | `energy.write` | όχι | όχι | ναι |
-| `protocols.read` | yes | yes | yes |
-| `protocols.write` | no | no | yes |
-| `protocols.console` | no | no | yes |
+| `protocols.read` | ναι | yes | ναι |
+| `protocols.write` | όχι | no | ναι |
+| `protocols.console` | όχι | no | ναι |
 | `fleet.read` | ναι | ναι | ναι |
 | `fleet.write` | όχι | ναι | ναι |
 | `fleet.rebirth` | όχι | ναι | ναι |
@@ -195,7 +195,7 @@ HTTP/1.1 403 Forbidden
 | `notify.escalation` | όχι | όχι | ναι |
 | `backup.read` | όχι | όχι | ναι |
 | `backup.run` | όχι | όχι | ναι |
-| `backup.restore` | no | no | yes |
+| `backup.restore` | όχι | no | ναι |
 | `reports.read` | ναι | ναι | ναι |
 | `reports.run` | όχι | ναι | ναι |
 | `reports.write` | όχι | όχι | ναι |
@@ -592,7 +592,7 @@ Readiness. Κάνει ping στη βάση δεδομένων με περιθώ�
 
 ### `GET /api/opcua/certificates`
 
-Κάθε πιστοποιητικό X.509 που έχει συνδεθεί με χρήστη για σύνδεση στον διακομιστή OPC UA (δείτε [Διακομιστής OPC UA](/el/edge/opc-ua-server/#x509-user-certificates)), το νεότερο πρώτο: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Κάθε ένα έχει `thumbprint` (SHA-256 της μορφής DER, δεκαεξαδικό με πεζά), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` και `revokedBy` μόλις ανακληθεί, `lastUsed` μόλις χρησιμοποιηθεί, και `state`: `active`, `revoked`, `expired` ή `not yet valid`. Μόνο ένα ενεργό πιστοποιητικό συνδέει κάποιον. Το `serverAcceptsCertificates` λέει αν ο διακομιστής OPC UA είναι ενεργός και έχει οριστεί το `HOTLOOP_OPCUA_SERVER_ALLOW_X509`· τα πιστοποιητικά διατηρούνται και στις δύο περιπτώσεις. Αποθηκεύεται ή στέλνεται μόνο το δημόσιο πιστοποιητικό.
+Κάθε πιστοποιητικό X.509 που έχει συνδεθεί με χρήστη για σύνδεση στον διακομιστή OPC UA (δείτε [Διακομιστής OPC UA](/el/edge/opc-ua-server/#πιστοποιητικά-χρήστη-x509)), το νεότερο πρώτο: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Κάθε ένα έχει `thumbprint` (SHA-256 της μορφής DER, δεκαεξαδικό με πεζά), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` και `revokedBy` μόλις ανακληθεί, `lastUsed` μόλις χρησιμοποιηθεί, και `state`: `active`, `revoked`, `expired` ή `not yet valid`. Μόνο ένα ενεργό πιστοποιητικό συνδέει κάποιον. Το `serverAcceptsCertificates` λέει αν ο διακομιστής OPC UA είναι ενεργός και έχει οριστεί το `HOTLOOP_OPCUA_SERVER_ALLOW_X509`· τα πιστοποιητικά διατηρούνται και στις δύο περιπτώσεις. Αποθηκεύεται ή στέλνεται μόνο το δημόσιο πιστοποιητικό.
 
 ### `GET /api/users/{username}/certificates`
 
@@ -646,53 +646,53 @@ Readiness. Κάνει ping στη βάση δεδομένων με περιθώ�
 
 ### `GET /api/protocols/defs`
 
-Every text and serial protocol definition: the ones that ship in the binary and the plant's own, newest version of each, with what it speaks, the actions it can send, the states it reads and which devices use it. See [Serial and text protocol devices](/el/iot/serial-protocols/).
+Κάθε ορισμός πρωτοκόλλου κειμένου και σειριακού: αυτοί που έρχονται μέσα στο εκτελέσιμο και αυτοί του εργοστασίου, η νεότερη έκδοση του καθενός, με αυτό που μιλά, τις ενέργειες που μπορεί να στείλει, τις καταστάσεις που διαβάζει και τις συσκευές που τον χρησιμοποιούν. Δείτε [Σειριακές συσκευές και συσκευές κειμένου](/el/iot/serial-protocols/).
 
 ```json
 [{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
 ```
 
-`origin` is `shipped`, `user` (written here), `signed` (installed with a signature from a signer this node trusts) or `community` (installed without one).
+Το `origin` είναι `shipped`, `user` (γραμμένος εδώ), `signed` (εγκατεστημένος με υπογραφή υπογράφοντος που ο κόμβος αυτός εμπιστεύεται) ή `community` (εγκατεστημένος χωρίς υπογραφή).
 
 ### `POST /api/protocols/defs`
 
-Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. The definition is parsed, every problem it can have without a device is checked, and every one of its test vectors is run; one that has a problem or a failing vector is `400` and nothing is stored. A version that exists is `409` (a version is never replaced), and so is one older than the newest stored, and so is an id that ships with HotLoop. `201` with the stored version.
+Αποθηκεύει μια νέα έκδοση ενός ορισμού. Μόνο για διαχειριστές. Σώμα: `{"source": "<the YAML>", "changelog": "what changed"}`. Ο ορισμός αναλύεται, ελέγχεται κάθε πρόβλημα που μπορεί να έχει χωρίς συσκευή και εκτελείται κάθε διάνυσμα δοκιμής του· ένας με πρόβλημα ή με διάνυσμα που αποτυγχάνει παίρνει `400` και δεν αποθηκεύεται τίποτα. Μια έκδοση που υπάρχει παίρνει `409` (μια έκδοση δεν αντικαθίσταται ποτέ), όπως και μια παλαιότερη από τη νεότερη αποθηκευμένη και ένα id που έρχεται με το HotLoop. `201` με την αποθηκευμένη έκδοση.
 
 ### `POST /api/protocols/defs/check`
 
-The same checks on a draft, storing nothing: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. It runs the draft's script in the sandbox, which stops it at its CPU and memory limit, so a script that loops forever answers as a failed check.
+Οι ίδιοι έλεγχοι σε ένα προσχέδιο, χωρίς να αποθηκευτεί τίποτα: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. Εκτελεί το σενάριο του προσχεδίου στο sandbox, που το σταματά στο όριο CPU και μνήμης του, οπότε ένα σενάριο που κάνει επ' άπειρον βρόχο απαντά ως αποτυχημένος έλεγχος.
 
 ### `POST /api/protocols/defs/import`
 
-Installs a bundle (the body is the bundle file, see the bundle route). Admin-only. A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is stored as `signed`; one with no signature is stored as `community`, which runs in the sandbox with no credentials; one whose signature is there and wrong is `400`. The same vector checks as saving apply.
+Εγκαθιστά ένα πακέτο (το σώμα είναι το αρχείο του πακέτου, δείτε τη διαδρομή του πακέτου). Μόνο για διαχειριστές. Ένα πακέτο του οποίου η υπογραφή επαληθεύεται με υπογράφοντα στο `HOTLOOP_PROTOCOL_SIGNERS` αποθηκεύεται ως `signed`· ένα χωρίς υπογραφή αποθηκεύεται ως `community`, που τρέχει στο sandbox χωρίς διαπιστευτήρια· ένα του οποίου η υπογραφή υπάρχει και είναι λάθος παίρνει `400`. Ισχύουν οι ίδιοι έλεγχοι διανυσμάτων όπως στην αποθήκευση.
 
 ### `GET /api/protocols/defs/{id}`
 
-One definition in full: its source, parsed form, every stored version, and its test vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+Ένας ορισμός ολόκληρος: η πηγή του, η αναλυμένη μορφή του, κάθε αποθηκευμένη έκδοση και τα διανύσματα δοκιμής του, εκτελεσμένα τώρα. `?version=1.0.0` για παλαιότερη έκδοση. `404` αν δεν υπάρχει.
 
 ### `DELETE /api/protocols/defs/{id}`
 
-Deletes the plant's definition, every version. Admin-only. `409` while a device uses it, and for one that ships with HotLoop. `204`.
+Διαγράφει τον ορισμό του εργοστασίου, κάθε έκδοση. Μόνο για διαχειριστές. `409` όσο τον χρησιμοποιεί μια συσκευή, και για έναν που έρχεται με το HotLoop. `204`.
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-The definition as a bundle file (`hotloop-protocol/1`), with the signature it was installed with, for another node or for the EmberNet App Store's review. `?version=` for an older version.
+Ο ορισμός ως αρχείο πακέτου (`hotloop-protocol/1`), με την υπογραφή με την οποία εγκαταστάθηκε, για άλλον κόμβο ή για την αξιολόγηση του App Store της EmberNet. `?version=` για παλαιότερη έκδοση.
 
 ### `POST /api/protocols/console`
 
-Opens a console for the editor: this server connects to `address` speaking the draft in `source`, with an optional `transport` override (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201` with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for fifteen minutes closes. `503` when the address cannot be reached.
+Ανοίγει μια κονσόλα για τον επεξεργαστή: ο διακομιστής αυτός συνδέεται στο `address` μιλώντας το προσχέδιο του `source`, με προαιρετικό `transport` που αντικαθιστά αυτό του ορισμού (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` και `setId`. Μόνο για διαχειριστές. `201` με `{"id": "lab:ab12cd34ef"}`. Το πολύ τέσσερις είναι ανοιχτές ταυτόχρονα· μια που κανείς δεν αγγίζει για δεκαπέντε λεπτά κλείνει. `503` όταν η διεύθυνση δεν μπορεί να προσεγγιστεί.
 
 ### `GET /api/protocols/console/{id}/events`
 
-A server-sent event stream of everything the session does: `line` events (`tx` and `rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`) and `states` events with every state's latest value. `{id}` is a console from the route above, or a device's id to watch the session that device already has.
+Μια ροή server-sent events με ό,τι κάνει η συνεδρία: συμβάντα `line` (`tx` και `rx` με τα byte ως κείμενο και σε δεκαεξαδικό, `state` με ό,τι έδωσε ένα πλαίσιο, `error`, `note`) και συμβάντα `states` με την τελευταία τιμή κάθε κατάστασης. Το `{id}` είναι μια κονσόλα από την παραπάνω διαδρομή, ή το id μιας συσκευής για να παρακολουθήσετε τη συνεδρία που έχει ήδη η συσκευή.
 
 ### `POST /api/protocols/console/{id}/send`
 
-Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+Στέλνει μέσω αυτής της συνεδρίας. Μόνο για διαχειριστές. Σώμα: `{"text": "PW?"}` (προστίθενται ο τερματιστής και το άθροισμα ελέγχου του ορισμού· δουλεύουν τα `\r \n \t \0 \\ \xHH`· το `"raw": true` στέλνει ακριβώς ό,τι πληκτρολογήθηκε), `{"hex": "AA 11 FE 00 0F"}` ή `{"action": "power_on", "params": {}}`. Το `"expect": "regular expression"` περιμένει ένα πλαίσιο που ταιριάζει και το επιστρέφει ως `reply`.
 
 ### `DELETE /api/protocols/console/{id}`
 
-Closes a console opened with `POST /api/protocols/console`. `204`.
+Κλείνει μια κονσόλα που άνοιξε με `POST /api/protocols/console`. `204`.
 
 ### `GET /api/diagnostics`
 
@@ -846,11 +846,11 @@ Closes a console opened with `POST /api/protocols/console`. `204`.
 
 ### `GET /api/unifi/{id}/known`
 
-Every known device on the site's networks: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
+Κάθε γνωστή συσκευή στα δίκτυα της εγκατάστασης: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. Τα `homeSwitch` και `homePort` είναι εκεί όπου ανήκει μια παρακολουθούμενη συσκευή, και παραλείπονται όταν δεν έχει θέση.
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
-`{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes its name or watch. `watch` gives it tags and the offline alarm; a device that's allowed on but comes and goes (a maintenance laptop) is accepted without it. A watched device that is on a switch port belongs on that port from the first time it is accepted, and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on now its home (it was moved). `400` if the network was never marked OT.
+Το `{"name":"PLC-07","watch":true}` αποδέχεται μια συσκευή στο δίκτυο, ή αλλάζει το όνομα ή την παρακολούθησή της. Το `watch` της δίνει tags και τον συναγερμό αποσύνδεσης· μια συσκευή που επιτρέπεται αλλά έρχεται και φεύγει (ένα φορητό συντήρησης) γίνεται δεκτή χωρίς αυτήν. Μια παρακολουθούμενη συσκευή που είναι σε θύρα switch ανήκει σε αυτή τη θύρα από την πρώτη φορά που γίνεται δεκτή, και ένας δεύτερος συναγερμός ανεβαίνει όταν τη δουν οπουδήποτε αλλού· το `"rehome": true` κάνει τη θύρα όπου βρίσκεται τώρα τη θέση της (μετακινήθηκε). `400` αν το δίκτυο δεν σημάνθηκε ποτέ ως OT.
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -901,7 +901,7 @@ Every known device on the site's networks: `[{"deviceId":"plant-net","networkId"
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
-An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera sent it, `Cache-Control: no-store`), fetched from the camera when it is asked for, with the camera's own login. `{id}` is a device with the protocol `onvif` and `{profile}` the camera's token for the media profile (the `<token>` in its `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF device, and `502` with the camera's reason when it will not give one. See [ONVIF cameras](/el/iot/onvif/).
+Η τρέχουσα εικόνα ενός προφίλ κάμερας ONVIF, ένα JPEG (`Content-Type` όπως το έστειλε η κάμερα, `Cache-Control: no-store`), που λαμβάνεται από την κάμερα όταν ζητηθεί, με τη δική της σύνδεση. Το `{id}` είναι μια συσκευή με πρωτόκολλο `onvif` και το `{profile}` το token της κάμερας για το προφίλ πολυμέσων (το `<token>` στο tag `profile.<token>.snapshot_uri`). `404` όταν η συσκευή δεν είναι συνδεδεμένη συσκευή ONVIF, και `502` με τον λόγο της κάμερας όταν δεν δίνει εικόνα. Δείτε [Κάμερες ONVIF](/el/iot/onvif/).
 
 ### `POST /api/onvif/discover`
 
@@ -1219,7 +1219,7 @@ Brokers εκτός από τον δικό του του HotLoop στους οπ�
 
 ### `POST /api/write`
 
-Writes one value to one tag, through Safe writes.
+Γράφει μία τιμή σε ένα tag, μέσω του Safe writes.
 
 | Πεδίο | Τύπος | <span class="sr-only">Λεπτομέρειες</span> |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Writes one value to one tag, through Safe writes.
 
 ### `POST /api/services/{domain}/{service}`
 
-Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but tag writes through the same Safe writes as `POST /api/write`.
+Δίνει εντολή σε μια οντότητα: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. Μία οντότητα, μία υπηρεσία, μία κλήση. Από κάτω δεν είναι τίποτα παρά εγγραφές tag μέσω των ίδιων Safe writes με το `POST /api/write`.
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1490,7 +1490,7 @@ Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm
 
 Ένα αίτημα που η πραγματική κλήση θα απέρριπτε πριν από οποιονδήποτε έλεγχο (δεν υπάρχει τέτοια οντότητα, άγνωστη υπηρεσία, δεδομένα που η υπηρεσία δεν δέχεται, εναλλαγή χωρίς γνωστή κατάσταση) απαντά με την κατάσταση και το σφάλμα της πραγματικής κλήσης· το ίδιο και η έλλειψη δικαιώματος. Το `dry_run` είναι `true` ή `false` και τίποτα άλλο: το `yes` είναι 400, όχι εικασία, επειδή η λάθος εικασία μετατρέπει μια ερώτηση σε εντολή. Δείτε [Οντότητες](/el/iot/entities/#ρωτήστε-πρώτα-η-δοκιμαστική-εκτέλεση).
 
-**Why the permission is checked in the handler.** It needs `values.write`, the same as writing the tag directly, because that is all it is; an `alarm` entity's services need `alarms.ack` instead, the same as the alarm screen, a helper's need `helpers.write`, which an operator holds, and a script's need `scripts.run`, the same as `POST /api/scripts/{id}/run`, and a scene's need `recipes.apply` and the recipe's own permission when it names one, the same as `POST /api/recipes/{id}/apply`. The check is made inside the handler rather than in front of it so that a refusal for want of it is sent to Safe writes and **audited against the entity** like every other refusal, with the value that was asked for. A user without the permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and nothing. A helper writes no tag, so a helper's refusal, this one included, is a warning in the system log (`GET /api/events`) against the helper instead, and so is a script's. A scene's refusal is a refused application in the recipe's history, with the user on it.
+**Γιατί το δικαίωμα ελέγχεται στον χειριστή.** Χρειάζεται `values.write`, όπως για την απευθείας εγγραφή του tag, επειδή αυτό είναι όλο· οι υπηρεσίες μιας οντότητας `alarm` χρειάζονται αντί γι' αυτό `alarms.ack`, όπως η οθόνη συναγερμών, αυτές ενός βοηθού χρειάζονται `helpers.write`, που το έχει ένας χειριστής, αυτές ενός σεναρίου χρειάζονται `scripts.run`, όπως το `POST /api/scripts/{id}/run`, και αυτές μιας σκηνής χρειάζονται `recipes.apply` και το δικό της δικαίωμα της συνταγής όταν αυτή ορίζει ένα, όπως το `POST /api/recipes/{id}/apply`. Ο έλεγχος γίνεται μέσα στον χειριστή και όχι μπροστά του, ώστε μια άρνηση λόγω έλλειψης του δικαιώματος να σταλεί στο Safe writes και να **καταγραφεί στον έλεγχο ενάντια στην οντότητα** όπως κάθε άλλη άρνηση, με την τιμή που ζητήθηκε. Ένας χρήστης χωρίς το δικαίωμα παίρνει 403 και μια γραμμή στο `GET /api/writes?entity=...`, όχι 403 και τίποτα. Ένας βοηθός δεν γράφει κανένα tag, οπότε η άρνηση για βοηθό, και αυτή, είναι αντί γι' αυτό προειδοποίηση στο αρχείο καταγραφής συστήματος (`GET /api/events`) ενάντια στον βοηθό, και το ίδιο για ένα σενάριο. Η άρνηση για μια σκηνή είναι μια απορριφθείσα εφαρμογή στο ιστορικό της συνταγής, με τον χρήστη πάνω της.
 
 ## Βοηθοί
 
@@ -1742,27 +1742,27 @@ ISA-18.2: η ενεργοποίηση, η αναγνώριση και η επι�
 
 Η πραγματική δέχεται `{"version": 2}`, την έκδοση που έδειξε η δοκιμαστική, και `inputs` για ό,τι χρειάζεται η νέα έκδοση. Ένα blueprint που έχει προχωρήσει στο μεταξύ, ή ένας κανόνας που κάποιος αναβάθμισε εν τω μεταξύ, δίνει `409`: μπαίνει ό,τι εξετάστηκε, αλλιώς δεν μπαίνει τίποτα. Μια είσοδος που λείπει δίνει `400`. `200` με το ίδιο σχήμα, όπου το `automation` είναι ο κανόνας όπως αποθηκεύτηκε. Καταγράφεται ως `automation upgraded from blueprint pump_watch version 1 to 2`. Με την ίδια έκδοση και νέα `inputs`, έτσι αλλάζουν οι είσοδοι ενός κανόνα. `400` για κανόνα γραμμένο με το χέρι· `404` αν το blueprint από το οποίο προήλθε δεν υπάρχει πια.
 
-## Home Assistant import
+## Εισαγωγή από Home Assistant
 
-Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in [Import a Home Assistant backup](/el/iot/home-assistant-import/).
+Φέρτε ένα αντίγραφο ασφαλείας του Home Assistant. Οι αυτοματισμοί, τα σενάρια και οι σκηνές του γίνονται κανόνες και σενάρια του HotLoop. Κάθε συσκευή του αντιστοιχίζεται στην οντότητα που το HotLoop έχει ήδη γι' αυτήν. Δύο αιτήματα, επειδή η μεταφόρτωση μπορεί να είναι gigabyte. Το πρώτο διαβάζει το αντίγραφο, απαντά με ένα σχέδιο και δεν φτιάχνει τίποτα. Το δεύτερο επιβεβαιώνει αυτό το σχέδιο με το token του. Όλα είναι στο [Εισαγωγή αντιγράφου ασφαλείας Home Assistant](/el/iot/home-assistant-import/).
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both `automations.write` and `scripts.write`, so an admin. Nothing is made. `200` with the token and the plan:
+Το σώμα του αιτήματος είναι το αντίγραφο, το αρχείο `.tar` που φτιάχνει το Home Assistant. Στείλτε το όπως είναι (`Content-Type: application/x-tar`, έως 4 GiB). Χρειάζονται και τα δύο `automations.write` και `scripts.write`, άρα διαχειριστής. Δεν φτιάχνεται τίποτα. `200` με το token και το σχέδιο:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup, or a backup protected with a password.
+Κάθε στοιχείο έχει κατάσταση. Το `ready` είναι ακριβές και ονομάζει μόνο οντότητες που έχει το HotLoop. Το `waiting` είναι ακριβές, αλλά ονομάζει μια οντότητα που το HotLoop δεν έχει ακόμη: προσθέστε τη συσκευή και εισαγάγετε ξανά. Το `unsupported` σημαίνει ότι ένα μέρος δεν έχει ακριβές ισοδύναμο στο HotLoop. Τίποτα από αυτό δεν φτιάχνεται, και το `reasons` λέει ποιο μέρος. Το `exists` σημαίνει ότι το HotLoop έχει κανόνα ή σενάριο με αυτό το id που δεν το έφτιαξε εισαγωγή. Μια εισαγωγή δεν αντικαθιστά ό,τι έγραψε άνθρωπος. `400` για αρχείο που δεν είναι αντίγραφο του Home Assistant, ή αντίγραφο προστατευμένο με κωδικό.
 
 ### `POST /api/import/home-assistant/{token}`
 
-Confirms the plan the token names, once, for the user who uploaded it, within 30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`. Makes every `ready` item that is not skipped: scripts and scenes first, then rules, and one reload. Each item answers for itself, so one that fails does not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for a token that was used, expired, or is another user's.
+Επιβεβαιώνει το σχέδιο που ονομάζει το token, μία φορά, για τον χρήστη που το ανέβασε, εντός 30 λεπτών. Το σώμα μπορεί να ονομάζει στοιχεία που θα παραλειφθούν: `{"skip":["automation:night_motion"]}`. Φτιάχνει κάθε στοιχείο `ready` που δεν παραλείπεται: πρώτα τα σενάρια και οι σκηνές, μετά οι κανόνες, και μία επαναφόρτωση. Κάθε στοιχείο απαντά για λογαριασμό του, οπότε ένα που αποτυγχάνει δεν σταματά τα υπόλοιπα. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` για token που έχει χρησιμοποιηθεί, έχει λήξει ή είναι άλλου χρήστη.
 
 ## Scripts
 
-Named sequences of actions, run on demand: from here, from a rule's `call_script` step, from MCP's `run_script`, or through the script's entity (`script.turn_on`). The sequence is the automation language. Every write a step makes goes through Safe writes as `script:<id>`, with the source of whoever started it. Everything is in [Scripts](/el/iot/scripts/).
+Ονομασμένες ακολουθίες ενεργειών, που τρέχουν κατ' απαίτηση: από εδώ, από το βήμα `call_script` ενός κανόνα, από το `run_script` του MCP ή μέσω της οντότητας του σεναρίου (`script.turn_on`). Η ακολουθία είναι η γλώσσα αυτοματισμού. Κάθε εγγραφή που κάνει ένα βήμα περνά από το Safe writes ως `script:<id>`, με την πηγή αυτού που το ξεκίνησε. Όλα είναι στα [Scripts διαδικασιών](/el/iot/scripts/).
 
 ### `GET /api/scripts`
 
@@ -1888,7 +1888,7 @@ Named sequences of actions, run on demand: from here, from a rule's `call_script
 
 ### `POST /api/recipes/{id}/validate`
 
-Would it apply right now? Operators hold `recipes.apply`. The body is an apply's, and nothing is written, recorded or logged. Every check an application makes before it writes is made: the parameters, the recipe's own permission, the precondition, the data expressions, whether another application is writing to one of its entities, and every target put to the Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and every target's own: `would_write`, `refused` with the reason, or `not_sent`.
+Θα εφαρμοζόταν αυτή τη στιγμή; Οι χειριστές έχουν `recipes.apply`. Το σώμα είναι αυτό μιας εφαρμογής, και δεν γράφεται, δεν καταγράφεται και δεν σημειώνεται τίποτα. Γίνεται κάθε έλεγχος που κάνει μια εφαρμογή πριν γράψει: οι παράμετροι, το δικό της δικαίωμα της συνταγής, η προϋπόθεση, οι εκφράσεις δεδομένων, αν άλλη εφαρμογή γράφει σε μία από τις οντότητές της και κάθε στόχος υποβαλλόμενος στους ελέγχους του Safe writes. `200` με την ετυμηγορία, `would_apply` ή `refused`, και αυτή κάθε στόχου: `would_write`, `refused` με τον λόγο, ή `not_sent`.
 
 ```json
 {"dry_run":true,"application":{"recipe_id":"grade_a","version":3,"params":{"speed":250},"status":"refused","targets":[{"index":1,"entity_id":"number.line_02_zone1_sp","service":"set_value","data":{"value":210},"status":"would_write"},{"index":2,"entity_id":"number.line_02_speed","service":"set_value","data":{"value":250},"status":"refused","error":"line-02/Speed: this tag is not marked writable"}],"started_at":"2026-09-28T11:04:00Z","error":"target 2 (set_value number.line_02_speed): line-02/Speed: this tag is not marked writable"}}
@@ -1931,7 +1931,7 @@ Would it apply right now? Operators hold `recipes.apply`. The body is an apply's
 
 ## Blueprints
 
-An automation written once with typed blanks in it, filled in to make an ordinary rule. The rule keeps the version it was made from; editing the blueprint changes no rule, and moving one to a newer version is [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every write the rule makes goes through Safe writes as `automation:<id>`. Everything is in [Rule blueprints](/el/iot/blueprints/).
+Ένας αυτοματισμός γραμμένος μία φορά με τυποποιημένα κενά, που συμπληρώνονται για να γίνει ένας συνηθισμένος κανόνας. Ο κανόνας κρατά την έκδοση από την οποία φτιάχτηκε· η επεξεργασία του blueprint δεν αλλάζει κανέναν κανόνα, και η μετακίνηση ενός σε νεότερη έκδοση είναι [μια αναβάθμιση](#post-apiautomationsidblueprint-upgrade) που κάποιος ζητά. Κάθε εγγραφή που κάνει ο κανόνας περνά από το Safe writes ως `automation:<id>`. Όλα είναι στα [Blueprints κανόνων](/el/iot/blueprints/).
 
 ### `GET /api/blueprints`
 
@@ -2006,7 +2006,7 @@ An automation written once with typed blanks in it, filled in to make an ordinar
 
 ### `POST /api/home/dashboards`
 
-Builds the Glass screens a home starts with, from its entities and the rooms they are in: `home` (the status strip, a button for each `scene_` script, the open alarms) and one screen for each area (`home_kitchen`), with a card each for its lights, switches, doors and locks, climate, sensors and controls, and `home_other` for entities in no area. `?dry_run=true` answers what it would do and does nothing. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. A screen the pack built before is rebuilt, keeping its roles, home roles, screens and position; one made by hand under the same id is skipped, and the answer says why. See [the home pack](/el/iot/home-pack/).
+Φτιάχνει τις οθόνες Glass με τις οποίες ξεκινά ένα σπίτι, από τις οντότητές του και τα δωμάτια όπου βρίσκονται: `home` (η λωρίδα κατάστασης, ένα κουμπί για κάθε σενάριο `scene_`, οι ανοιχτοί συναγερμοί) και μία οθόνη για κάθε περιοχή (`home_kitchen`), με μία κάρτα το καθένα για τα φώτα, τους διακόπτες, τις πόρτες και τις κλειδαριές, το κλίμα, τους αισθητήρες και τα χειριστήρια, και το `home_other` για οντότητες χωρίς περιοχή. Το `?dry_run=true` απαντά τι θα έκανε και δεν κάνει τίποτα. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. Μια οθόνη που το πακέτο έχει φτιάξει πριν ξαναφτιάχνεται, κρατώντας τους ρόλους, τους ρόλους σπιτιού, τις οθόνες και τη θέση της· μια φτιαγμένη με το χέρι με το ίδιο id παραλείπεται, και η απάντηση λέει γιατί. Δείτε [το πακέτο σπιτιού](/el/iot/home-pack/).
 
 ### `PUT /api/dashboards/{id}`
 
@@ -2050,21 +2050,21 @@ Builds the Glass screens a home starts with, from its entities and the rooms the
 
 ### `POST /api/dashboards/import/perspective`
 
-Reads an Ignition Perspective project and makes a Glass panel of every view, keeping each view's layout, components, bindings, handlers, popups and role checks ([Perspective import](/el/iot/perspective-import/)). The body is the file itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB. Admin-only. The options are query parameters:
+Διαβάζει ένα έργο Ignition Perspective και φτιάχνει ένα πάνελ Glass από κάθε προβολή, κρατώντας τη διάταξη, τα στοιχεία, τις συνδέσεις, τους χειριστές, τα αναδυόμενα και τους ελέγχους ρόλων κάθε προβολής ([Εισαγωγή Perspective](/el/iot/perspective-import/)). Το σώμα είναι το ίδιο το αρχείο: ένα αντίγραφο ασφαλείας gateway (`.gwbk`) ή μια εξαγωγή έργου (`.zip`), έως 64 MB. Μόνο για διαχειριστές. Οι επιλογές είναι παράμετροι ερωτήματος:
 
-| Option | <span class="sr-only">Details</span> |
+| Επιλογή | <span class="sr-only">Λεπτομέρειες</span> |
 |---|---|
-| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
-| `project` | Which project of a backup that has several. |
-| `prefix` | Put this on every screen id. |
-| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
-| `dryRun` | Answer the report and save nothing. Always `200`. |
+| `provider` | Ποια συσκευή είναι κάθε πάροχος tags, `name:device`, όπως `provider=edge:plc-1`· επαναλάβετέ το για περισσότερους. Ένας πάροχος που το έργο ονομάζει χωρίς συσκευή είναι πρόβλημα `device`. |
+| `project` | Ποιο έργο από ένα αντίγραφο που έχει πολλά. |
+| `prefix` | Μπαίνει μπροστά από το id κάθε οθόνης. |
+| `replace` | Αποθηκεύει πάνω από μια οθόνη Glass που έχει το id. Χωρίς αυτό ένα id που έχει παρθεί δίνει `409`. |
+| `dryRun` | Απαντά με την αναφορά και δεν αποθηκεύει τίποτα. Πάντα `200`. |
 
-Every tag the screens read or write has to be here, as a tag on a device or a helper of the same name; the report lists what is not. A tag a handler writes that is not marked writable is marked writable by the import, because a screen that writes it could only be refused otherwise (it needs `tags.write` as well as `dashboards.write`), and `armed` lists each one. The report has `import` (what came across by type, and everything that did not with the view, the element and the reason, never dropped quietly), `tags` (read, write and how many times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves nothing. Success is `201`, and it is logged as a `config` event.
+Κάθε tag που οι οθόνες διαβάζουν ή γράφουν πρέπει να είναι εδώ, ως tag σε συσκευή ή ως βοηθός με το ίδιο όνομα· η αναφορά απαριθμεί ό,τι δεν είναι. Ένα tag που γράφει ένας χειριστής και δεν είναι σημασμένο ως εγγράψιμο το σημαίνει ως εγγράψιμο η εισαγωγή, επειδή μια οθόνη που το γράφει θα μπορούσε αλλιώς μόνο να απορριφθεί (χρειάζεται `tags.write` εκτός από `dashboards.write`), και το `armed` απαριθμεί το καθένα. Η αναφορά έχει `import` (τι πέρασε ανά τύπο, και ό,τι δεν πέρασε με την προβολή, το στοιχείο και τον λόγο, ποτέ δεν παραλείπεται σιωπηλά), `tags` (ανάγνωση, εγγραφή και πόσες φορές άνοιξε ένα faceplate με δικές του παραμέτρους), τα `screens` που έφτιαξε και τα συνήθη `problems`. Μια εισαγωγή με οποιοδήποτε πρόβλημα δεν αποθηκεύει τίποτα. Η επιτυχία είναι `201`, και καταγράφεται ως συμβάν `config`.
 
 ### `GET /api/panels`
 
-The Glass panels the caller may open: one entry for each panel card on a screen the caller is offered, with where it is and what opens it. A popup and an embedded view name a panel by its `path`, and a button that navigates names it by its `route`; `hidden` says a person does not open it from the tab bar (a faceplate, a popup, the header).
+Τα πάνελ Glass που μπορεί να ανοίξει ο καλών: μία εγγραφή για κάθε κάρτα πάνελ σε μια οθόνη που προσφέρεται στον καλούντα, με το πού είναι και τι την ανοίγει. Ένα αναδυόμενο και μια ενσωματωμένη προβολή ονομάζουν ένα πάνελ με το `path` του, και ένα κουμπί που πλοηγεί το ονομάζει με το `route` του· το `hidden` λέει ότι ένας άνθρωπος δεν το ανοίγει από τη γραμμή καρτελών (ένα faceplate, ένα αναδυόμενο, η κεφαλίδα).
 
 ```json
 [{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
@@ -2072,11 +2072,11 @@ The Glass panels the caller may open: one entry for each panel card on a screen 
 
 ### `GET /api/panels/compile`
 
-One panel with its expressions and handlers as the trees the server parsed, for the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer is `{"dashboard","card","panel"}`; each element has `bind` (a property and its expression tree), `on` (an event and its statement list) and `transform`. A float written in a handler is `{"float":1}` and a bare number is a whole number, because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches. A panel the caller is not offered answers `404`, as one that is not there.
+Ένα πάνελ με τις εκφράσεις και τους χειριστές του ως τα δέντρα που ανέλυσε ο διακομιστής, για να τα τρέξει ο browser. Ονομάστε το με `path`, ή με `dashboard` και `card`. Η απάντηση είναι `{"dashboard","card","panel"}`· κάθε στοιχείο έχει `bind` (μια ιδιότητα και το δέντρο έκφρασής της), `on` (ένα συμβάν και η λίστα εντολών του) και `transform`. Ένας float γραμμένος σε χειριστή είναι `{"float":1}` και ένας γυμνός αριθμός είναι ακέραιος, επειδή το JSON δεν ξεχωρίζει το 1 από το 1.0. Φέρει `ETag`· `304` όταν ταιριάζει. Ένα πάνελ που δεν προσφέρεται στον καλούντα απαντά `404`, σαν να μην υπάρχει.
 
 ### `GET /api/tags/kinds`
 
-The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. A handler keeps a whole number whole and a real one real, and a reading on the wire is only a number. No address is returned.
+Το είδος κάθε tag ως ένα γράμμα, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. Ένας χειριστής κρατά έναν ακέραιο ακέραιο και έναν πραγματικό πραγματικό, και μια ανάγνωση στο καλώδιο είναι απλώς ένας αριθμός. Δεν επιστρέφεται καμία διεύθυνση.
 
 ## Webhooks
 
@@ -2193,7 +2193,7 @@ The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i
 
 ## Αντίγραφα ασφαλείας
 
-Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Admin-only: a listing shows every table's row count, users and sessions included, and a restore replaces them. Restoring on a running gateway is a route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or with nothing running, it is also a flag on the binary. See [Backups and restore](/el/iot/backup/#επαναφορά-ενός-αντιγράφου).
+Λογικά στιγμιότυπα της βάσης δεδομένων, μόνο των δεδομένων των πινάκων. Χρειάζεται `HOTLOOP_BACKUP_ENABLED`. Μόνο για διαχειριστές: μια λίστα δείχνει το πλήθος γραμμών κάθε πίνακα, χρήστες και συνεδρίες συμπεριλαμβανομένων, και μια επαναφορά τα αντικαθιστά. Η επαναφορά σε Gateway που τρέχει είναι μια διαδρομή (`backup.restore`) και ένα εργαλείο MCP (`restore_backup`)· σε νέο μηχάνημα, ή χωρίς τίποτα σε λειτουργία, είναι επίσης σημαία του εκτελέσιμου. Δείτε [Αντίγραφα ασφαλείας και επαναφορά](/el/iot/backup/#επαναφορά-ενός-αντιγράφου).
 
 ### `GET /api/backup`
 
@@ -2209,7 +2209,7 @@ Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Adm
 
 ### `POST /api/backup/{name}/restore`
 
-Replaces the database's data with the named backup from the volume, in one transaction: a backup the schema cannot hold, or a failure partway through, leaves the database as it was. The body is optional, `{"keepUnreadableCredentials": true}` restores a backup whose device credentials are sealed with a key this HotLoop does not have, and each such device asks for its credentials again. Afterwards the stored credentials are sealed with this HotLoop's key and the runtime reloads onto the restored plant. Needs `backup.restore` (admin). Answers `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an unknown name is a 404, and a restore the database refused is a 400 that says so.
+Αντικαθιστά τα δεδομένα της βάσης με αυτά του ονομασμένου αντιγράφου από τον τόμο, σε μία συναλλαγή: ένα αντίγραφο που το σχήμα δεν μπορεί να χωρέσει, ή μια αποτυχία στη μέση, αφήνει τη βάση όπως ήταν. Το σώμα είναι προαιρετικό· το `{"keepUnreadableCredentials": true}` επαναφέρει ένα αντίγραφο του οποίου τα διαπιστευτήρια συσκευών είναι σφραγισμένα με κλειδί που αυτό το HotLoop δεν έχει, και κάθε τέτοια συσκευή ζητά ξανά τα διαπιστευτήριά της. Μετά, τα αποθηκευμένα διαπιστευτήρια σφραγίζονται με το κλειδί αυτού του HotLoop και το runtime φορτώνει ξανά πάνω στο επαναφερμένο εργοστάσιο. Χρειάζεται `backup.restore` (διαχειριστής). Απαντά `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`· ένα άγνωστο όνομα είναι 404, και μια επαναφορά που η βάση αρνήθηκε είναι 400 που το λέει.
 
 ## Προγραμματισμένες αναφορές
 
@@ -2333,12 +2333,12 @@ extruder-1,Temperature,C,2026-09-27T19:29:54+00:00,2026-09-27T20:29:54+00:00,19.
 | `ui.lockoutAttempts` | ένας ακέραιος, 0 έως 100: λάθος κωδικοί ή PIN στη σειρά που κλειδώνουν έναν λογαριασμό. Προεπιλογή 10, και το 0 σημαίνει καθόλου κλείδωμα |
 | `ui.panelDelaySeconds` | ένας ακέραιος αριθμός δευτερολέπτων, 0 έως 30: το μέγιστο που περιμένει ένα πάνελ kiosk πριν ελέγξει το επόμενο PIN που πληκτρολογήθηκε χωρίς όνομα χρήστη, μετά από λάθος. Προεπιλογή 3, και το 0 σημαίνει καθόλου αναμονή |
 | `ui.lockoutSeconds` | ένας ακέραιος αριθμός δευτερολέπτων, 10 έως 86400: πόσο μένει κλειδωμένος ένας κλειδωμένος λογαριασμός. Προεπιλογή 300 |
-| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/el/edge/opc-ua-server/). Edge and Gateway |
-| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/el/edge/edge-publish/). Edge and Gateway |
-| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/el/iot/broker/) |
-| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/el/iot/backup/) |
+| `ui.opcuaServerEnabled` | bool: ο διακομιστής OPC UA, στην ομάδα Ενσωματωμένες υπηρεσίες. Ισχύει αμέσως· δείτε [Διακομιστής OPC UA](/el/edge/opc-ua-server/). Edge και Gateway |
+| `ui.edgePublishEnabled` | bool: store-and-forward, ο δικός του διακόπτης του αποθηκευμένου προορισμού του εκδότη Edge. Ισχύει αμέσως· δείτε [Δημοσίευση Sparkplug και store-and-forward](/el/edge/edge-publish/). Edge και Gateway |
+| `ui.brokerEnabled` | bool: ο ενσωματωμένος broker MQTT. Ισχύει αμέσως· δείτε [Ο ενσωματωμένος broker MQTT](/el/iot/broker/) |
+| `ui.backupEnabled` | bool: τα αντίγραφα ασφαλείας της βάσης, το πρόγραμμα και οι διαδρομές. Ισχύει αμέσως· δείτε [Αντίγραφα ασφαλείας και επαναφορά](/el/iot/backup/) |
 
-The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
+Οι τέσσερις εγγραφές των Ενσωματωμένων υπηρεσιών φέρουν επίσης `state` (`running`, `off`, `idle`, ή `restart` όταν η αλλαγή περιμένει την επόμενη εκκίνηση), `running`, `applies` (`live` ή `restart`) και, για μια αδρανή, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). Μια υπηρεσία που της ζητούν να ξεκινήσει και δεν μπορεί (μια θύρα που διαλέξατε είναι πιασμένη) απαντά 400 με το γιατί, και δεν αποθηκεύεται τίποτα. Η επιλογή κρατιέται στη βάση δεδομένων, υπερισχύει της μεταβλητής `HOTLOOP_*_ENABLED` και μένει μετά από επανεκκίνηση και αναβάθμιση.
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -2505,7 +2505,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-With no token configured, HotLoop makes one at its first start and keeps it in its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any other: it reads and writes, its writes go through the same Safe writes as everybody's, and they are audited as `mcp:<client name>`. The tools and resources are in [Agent access](/el/iot/mcp/).
+Χωρίς ρυθμισμένο token, το HotLoop φτιάχνει ένα στην πρώτη του εκκίνηση και το κρατά στη βάση του (το `hotloop mcp-token` το εκτυπώνει), οπότε το endpoint δεν είναι ποτέ ανοιχτό. Ένας πράκτορας είναι καλών όπως κάθε άλλος: διαβάζει και γράφει, οι εγγραφές του περνούν από τα ίδια Safe writes με όλων και καταγράφονται στον έλεγχο ως `mcp:<client name>`. Τα εργαλεία και οι πόροι είναι στην [Πρόσβαση για πράκτορες](/el/iot/mcp/).
 
 ```
 POST /mcp

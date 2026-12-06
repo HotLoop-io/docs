@@ -3,8 +3,8 @@ title: "Agentenzugriff"
 description: "Ein Agent liest die Anlage und fasst nur an, was Sie scharf geschaltet haben, über das Schreib-Gate, mit Begründung zu jedem Schreibvorgang im Log."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/de/releases/) say what moved.
+:::note[Was noch kommt]
+Diese Seite behandelt auch einige Dinge, die neuer sind als HotLoop core 4.25.7, das aktuelle Release. Ein Teil davon ist in Ihrer Installation womöglich noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
 :::
 
 Das Gateway spricht MCP in beide Richtungen: Agenten können die Anlage lesen und steuern, und eine Automatisierungsregel kann ein Tool an anderer Stelle aufrufen.
@@ -73,7 +73,7 @@ Im stdio-Modus geht die gesamte Protokollierung nach stderr. Alles, was auf stdo
 
 ## Tools
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#konfiguration-ändern)), thirty-six reads and dry runs that go with them ([below](#lesevorgänge-und-probeläufe)) and forty-three for administration ([below](#administration)).
+Einhundertachtundsiebzig davon: siebenundzwanzig, die die Anlage lesen und steuern, zweiundsiebzig, die ihre Konfiguration ändern ([unten](#konfiguration-ändern)), sechsunddreißig Lese- und Probelauf-Tools dazu ([unten](#lesevorgänge-und-probeläufe)) und dreiundvierzig für die Administration ([unten](#administration)).
 
 | Werkzeug | Tut |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **wendet ein Rezept an**: ganz geprüft, der Reihe nach geschrieben, zurückgelesen |
 | `list_blueprints` | die Blueprints, die Leute ausfüllen, um Regeln zu erzeugen, ihre Eingaben und Versionen |
 | `preview_blueprint` | die Regel, die ein Blueprint mit gegebenen Eingaben erzeugen würde, und was sie jetzt tun würde; erzeugt nichts |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | wo ein Gerät im Anlagennetz ist: sein Switch-Port, ob der Port einen Link hat, wann die UniFi-Konsole es zuletzt gesehen hat und, bei einem überwachten, wohin es gehört und ob es umgezogen ist |
 | `get_network_topology` | das Anlagennetz, wie die UniFi-Konsole es zeichnet: was woran hängt, der Zustand jedes Geräts, und die HotLoop-Geräte, die ihr Netz verlieren, wenn es ausfällt |
 | `get_network_events` | die neuesten Ereignisse, die eine UniFi-Konsole gemeldet hat, und ob ihr Ereignis-Websocket aktiv ist |
 
@@ -121,7 +121,7 @@ Eine Entität ist das, was Leute ein Ding in der Anlage nennen, `sensor.zone_1_t
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#schreiben).
+Es geht über `entity.Services`, denselben Runner, den `POST /api/services/...` benutzt, der den Aufruf über Safe writes in Schreibzugriffe verwandelt. Siehe [Schreiben](#schreiben).
 
 ### Das Netzwerk
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### Das Logbuch
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/de/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook` ist die Zeitleiste, die `GET /api/logbook` liefert (siehe [Logbuch](/de/iot/logbook/)): Zustandsänderungen, Schreibzugriffe, Alarmübergänge, Automatisierungsläufe und Konfigurationsänderungen, neueste zuerst. Es lässt sich eingrenzen nach `entity`, nach `equipment` (id, Name oder Pfad, und alles darunter; ein Name, der auf zwei Knoten passt, ist ein Fehler, der beide auflistet), nach `actor` (ein Teil davon: `mcp:` findet alles, was irgendein Agent getan hat), nach `kinds` und nach `minutes` zurück (standardmäßig ein Tag). Eine Seite mit mehr danach endet damit, zu sagen, was als `before` für die nächste zu übergeben ist. Für "was passierte, bevor das schiefging" ist es das bessere `recent_events`: Die eigenen Zustandsänderungen der Ausrüstung sind darin, und die Zeilen von Safe writes sind nicht doppelt darin.
 
 ### Skripte
 
@@ -152,11 +152,11 @@ Es wird zuerst ganz geprüft und ganz abgelehnt, ohne etwas zu schreiben, wenn i
 
 Ein Blueprint ist eine einmal geschriebene Regel mit typisierten Lücken: welcher Motor, wie lange, welche Grenze. Siehe [Blueprints](/de/iot/blueprints/). `list_blueprints` sagt, was jeder nimmt. `preview_blueprint` nimmt `blueprintId`, `automationId` und `inputs` und antwortet mit der Regel, die es erzeugen würde, und was diese Regel täte, wenn sie jetzt ausgelöst würde, jeder Schreibvorgang den Prüfungen des Gates unterworfen. Die Eingaben werden genau so geprüft, wie der Bildschirm sie prüft: außerhalb des Bereichs wird abgelehnt, nicht angepasst.
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#konfiguration-ändern).
+`instantiate_blueprint` legt die Regel an, über die Route, die die Blueprints-Seite benutzt: dieselben Prüfungen, und die Regel landet im Logbuch mit dem Agenten als dem, der sie angelegt hat. Eine Regel ist ein Dauerauftrag, die Anlage jedes Mal zu steuern, wenn ihr Auslöser feuert, deshalb schaut ein Agent zuerst: `preview_blueprint` speichert nichts und schreibt nichts und wird beantwortet, ob das Schreiben an ist oder nicht. Jeder Schreibzugriff, den die angelegte Regel danach macht, trifft auf Safe writes, wie bei einer Regel, die ein Mensch angelegt hat. Siehe [Konfiguration ändern](#konfiguration-ändern).
 
 ## Konfiguration ändern
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+Alles, was ein Agent lesen kann, kann er ändern. Die Tools oben, die die Anlage lesen, haben Gegenstücke, die sie ändern, siebzig an der Zahl, und keines ist eine zweite Implementierung: Jedes ist eine Route der REST-API, und ein Aufruf läuft durch den eigenen Handler dieser Route. Validierung, Berechtigungsprüfung, Neuladen der Laufzeit und Audit-Zeile sind die der Route, mit dem Agenten als Akteur (`mcp:<client>` oder `mcp:<email>` mit einem Vord-Login), sodass ein Gerät ohne Treiber, eine Regel, die nicht kompiliert, eine Blueprint-Eingabe außerhalb des Bereichs oder ein Tag, für das das entdeckte Gerät nicht aufgenommen wurde, in den Worten abgelehnt werden, die die Seite zeigt, und nichts geändert wurde.
 
 Jedes nimmt die Pfadwerte der Route nach Namen (`id`, `device`, `name`...), `body`, dasselbe JSON, das die API nimmt ([Die HTTP-API](/de/iot/api/) hat jeden Body), und ein **erforderliches** `reason`. Die Begründung wird als `config`-Zeile im Systemprotokoll neben der der Route festgehalten, gegen das, was geändert wurde.
 
@@ -302,7 +302,7 @@ Die Tools gibt es auch in `--mcp-stdio`: der Prozess baut denselben API-Server u
 
 `screen_export` antwortet eine Glass-Bildschirmseite als HotLoop-Bildschirmdatei ([Bildschirmdateien](/de/iot/screen-file/)), und `screen_import` nimmt eine entgegen, auf dieser Installation oder einer anderen. Es fragt zuerst: `dryRun` ist true, außer Sie sagen false, und ein Probelauf speichert nichts und antwortet mit dem Bericht mit jedem aufgeführten Problem und den Verweisen für `remap`. Ein echter Import braucht `dryRun` false, eine Begründung und den MCP-Schreibschalter, und eine ID, die existiert, wird abgelehnt, außer `replace` ist true. Der Bildschirm sind Daten des Kunden, die Datei ist also der Weg, wie er zwischen Installationen wandert, nie Code.
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/de/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+`perspective_import` nimmt ein Ignition-Perspective-Projekt (eine Gateway-Sicherung oder einen Projektexport, als `archiveBase64`) herein und macht daraus Glass-Panels, wobei `providers` benennt, welches Gerät jeder Tag-Provider ist ([Perspective-Import](/de/iot/perspective-import/)). Es fragt zuerst auf dieselbe Weise: `dryRun` ist true, außer Sie sagen false, und der Bericht listet jede View, jedes Element und jeden Handler auf, die nicht herübergekommen sind, und jedes Tag, das fehlt. Ein echter Import braucht `dryRun` false, einen Grund und den MCP-Schreibschalter.
 
 ### Lesevorgänge und Probeläufe
 
@@ -349,7 +349,7 @@ Ein Agent, der eine Glass-Bildschirmseite, einen Broker oder einen Knoten des Au
 
 ### Administration
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+Benutzerkonten, Einstellungen, Sicherungen, die Eskalationsrichtlinie, die Historian-Ziele, die Broker-Logins, die Flotte der Edge Relays und geplante Berichte gehören dem Administrator, und auch sie sind Tools: dreiundvierzig, nach demselben Muster wie der Rest. Jedes ist eine Route, die von ihrem eigenen Handler mit der Berechtigung ausgeführt wird, die diese Route verlangt (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), mit einem Grund für jede Änderung und dem Agenten in der Audit-Zeile. Eine Route, die ablehnt, lehnt einen Agenten mit denselben Worten ab. Die Lese-Tools (die `list_`- und `get_`-Tools) brauchen weder Grund noch Schreibschalter und brauchen trotzdem die Schreibrolle des Aufrufers, wenn eine gesetzt ist, weil die Berechtigung, die sie tragen, die eines Administrators ist. Die Flotten- und Berichts-Tools gibt es nur in einem Produkt, das die Funktion hat.
 
 Zwei Dinge gehören den Routen und sind gut zu wissen, bevor man sich auf ein Tool verlässt:
 
@@ -514,5 +514,5 @@ Jeder Standort bekommt seine eigene kurze Frist, sodass eine Anlage an einer tot
 Die eigenen Anweisungen des Servers decken das ab, aber für jeden, der einen Prompt darum herum schreibt:
 
 - Alarmzustände folgen ISA-18.2. `rtn-unack` bedeutet einen Alarm, der von selbst zurückgegangen ist, bevor ihn jemand sah, er ist weiterhin meldenswert, und es ist der Zustand, der beweist, dass Quittierung und Rückkehr in den Normalzustand unabhängig sind.
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- `query_history` mit Buckets, nicht roh, für alles, was länger als ein paar Minuten ist. Ein Tag mit Sekundendaten sind 86.400 Punkte je Tag. Buckets folgen der Lesequalität: Schlechte und unsichere Messwerte werden in `badReadings` gezählt, nie eingemittelt, und ein Bucket ohne etwas Gutes hat einen Null-Mittelwert.
 - `recent_events` ist der Weg, einen Vorfall zu rekonstruieren: Geräteverbindungen, Schreibvorgänge, Alarmübergänge, Automatisierungsläufe und Konfigurationsänderungen, der Reihe nach, jeweils mit dem Akteur, der sie verursacht hat.

@@ -3,8 +3,8 @@ title: "एजेंट एक्सेस"
 description: "एजेंट को पूरा प्लांट पढ़ने दें और केवल वही छूने दें जो आपने सक्रिय किया है, राइट गेट से, हर राइट के साथ दर्ज बताए गए कारण के साथ।"
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/hi/releases/) say what moved.
+:::note[जो आने वाला है]
+यह पृष्ठ कुछ ऐसी चीज़ों को भी कवर करता है जो HotLoop core 4.25.7 से नई हैं, जो अभी की सबसे नई रिलीज़ है। इनमें से कुछ आपके इंस्टॉल किए हुए संस्करण में न हों। [रिलीज़ नोट्स](/hi/releases/) बताते हैं कि क्या बदला।
 :::
 
 गेटवे दोनों दिशाओं में MCP बोलता है: एजेंट प्लांट को पढ़ और चला सकते हैं, और ऑटोमेशन नियम कहीं और का टूल कॉल कर सकता है।
@@ -73,7 +73,7 @@ stdio मोड में सारी लॉगिंग stderr पर जा�
 
 ## टूल
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#कॉन्फ़िगरेशन-बदलना)), thirty-six reads and dry runs that go with them ([below](#रीड-और-ड्राई-रन)) and forty-three for administration ([below](#प्रशासन)).
+एक सौ अठहत्तर: सत्ताईस जो प्लांट को पढ़ते और कमांड देते हैं, बहत्तर जो उसकी कॉन्फ़िगरेशन बदलते हैं ([नीचे](#कॉन्फ़िगरेशन-बदलना)), छत्तीस रीड और ड्राई रन जो उनके साथ चलते हैं ([नीचे](#रीड-और-ड्राई-रन)) और तैंतालीस प्रशासन के लिए ([नीचे](#प्रशासन))।
 
 | टूल | क्या करता है |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **एक रेसिपी लागू करता है**: पूरी जांची गई, क्रम में लिखी गई, वापस पढ़ी गई |
 | `list_blueprints` | वे ब्लूप्रिंट जो लोग नियम बनाने के लिए भरते हैं, उनके इनपुट और संस्करण |
 | `preview_blueprint` | दिए गए इनपुट के साथ ब्लूप्रिंट जो नियम बनाएगा, और वह अभी क्या करेगा; कुछ नहीं बनाता |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | प्लांट नेटवर्क पर डिवाइस कहाँ है: उसका स्विच पोर्ट, पोर्ट पर लिंक है या नहीं, UniFi कंसोल ने उसे आखिरी बार कब देखा, और निगरानी वाले के लिए वह कहाँ का है और क्या वह हटा है |
 | `get_network_topology` | प्लांट नेटवर्क जैसा UniFi कंसोल उसे बनाता है: क्या किससे जुड़ा है, हर डिवाइस की स्थिति, और वे HotLoop डिवाइस जो उसके गिरने पर अपना नेटवर्क खो देते हैं |
 | `get_network_events` | UniFi कंसोल की बताई सबसे नई घटनाएं, और उसका इवेंट वेबसॉकेट जीवित है या नहीं |
 
@@ -121,7 +121,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#राइट).
+यह `entity.Services` से गुज़रता है, वही रनर जो `POST /api/services/...` इस्तेमाल करता है, जो कॉल को Safe writes से लिखाई में बदल देता है। देखें [लिखाई](#राइट)।
 
 ### नेटवर्क
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### लॉगबुक
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/hi/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook` वह टाइमलाइन है जो `GET /api/logbook` देता है (देखें [लॉगबुक](/hi/iot/logbook/)): स्थिति बदलाव, लिखाई, अलार्म बदलाव, ऑटोमेशन रन और कॉन्फ़िगरेशन बदलाव, सबसे नया पहले। इसे `entity` से, `equipment` से (id, नाम या पाथ, और उसके नीचे सब कुछ; जो नाम दो नोड से मेल खाए वह त्रुटि है जो दोनों बताती है), `actor` से (उसका एक हिस्सा: `mcp:` हर एजेंट का किया सब ढूँढता है), `kinds` से और पीछे `minutes` से (डिफ़ॉल्ट एक दिन) सीमित किया जाता है। जिस पृष्ठ के बाद और हो वह यह बताकर खत्म होता है कि अगले के लिए `before` में क्या दें। "यह बिगड़ने से पहले क्या हुआ" के लिए यह बेहतर `recent_events` है: उपकरण के अपने स्थिति बदलाव उसमें हैं, और Safe writes की पंक्तियाँ उसमें दो बार नहीं हैं।
 
 ### स्क्रिप्ट
 
@@ -152,11 +152,11 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ब्लूप्रिंट एक बार लिखा गया नियम है जिसमें टाइप किए खाली स्थान हैं: कौन-सी मोटर, कितनी देर, कौन-सी सीमा। देखें [ब्लूप्रिंट](/hi/iot/blueprints/)। `list_blueprints` बताता है कि हर एक क्या लेता है। `preview_blueprint` `blueprintId`, `automationId` और `inputs` लेता है, और जवाब देता है कि वह कौन-सा नियम बनाएगा और वह नियम अभी चले तो क्या करेगा, हर राइट गेट की जांचों के सामने रखी जाती है। इनपुट ठीक वैसे जांचे जाते हैं जैसे स्क्रीन जांचती है: सीमा से बाहर अस्वीकार होता है, समायोजित नहीं।
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#कॉन्फ़िगरेशन-बदलना).
+`instantiate_blueprint` नियम बनाता है, उस रूट से जो Blueprints स्क्रीन इस्तेमाल करती है: वही जाँचें, और नियम लॉगबुक में एजेंट को बनाने वाले के रूप में दर्ज होता है। नियम उपकरण को हर बार कमांड देने का स्थायी आदेश है जब उसका ट्रिगर चले, इसलिए एजेंट पहले देखता है: `preview_blueprint` कुछ स्टोर नहीं करता और कुछ नहीं लिखता, और लिखाई चालू हो या न हो, जवाब देता है। बनाए गए नियम की हर लिखाई जो वह आगे करता है Safe writes से मिलती है, जैसे किसी व्यक्ति के बनाए नियम के लिए। देखें [कॉन्फ़िगरेशन बदलना](#कॉन्फ़िगरेशन-बदलना)।
 
 ## कॉन्फ़िगरेशन बदलना
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+जो कुछ एजेंट पढ़ सकता है, वह बदल भी सकता है। ऊपर के जो टूल प्लांट को पढ़ते हैं उनके जोड़ीदार हैं जो उसे बदलते हैं, सत्तर, और उनमें से कोई दूसरा कार्यान्वयन नहीं है: हर एक REST API का एक रूट है, और कॉल उस रूट के अपने हैंडलर से चलाया जाता है। सत्यापन, अनुमति जाँच, रनटाइम रीलोड और ऑडिट पंक्ति रूट की हैं, एजेंट के कर्ता होने के साथ (`mcp:<client>`, या Vord लॉगिन के साथ `mcp:<email>`), इसलिए बिना ड्राइवर का डिवाइस, जो नियम कंपाइल न हो, सीमा से बाहर का blueprint इनपुट या ऐसा टैग जिसके लिए खोजा गया डिवाइस स्वीकार नहीं किया गया, उन शब्दों में ठुकराए जाते हैं जो स्क्रीन दिखाती है, और कुछ नहीं बदला।
 
 हर एक रूट के पथ मान नाम से लेता है (`id`, `device`, `name`...), `body`, वही JSON जो API लेता है ([HTTP API](/hi/iot/api/) में हर body है), और एक **आवश्यक** `reason`। कारण सिस्टम लॉग में `config` पंक्ति के रूप में रूट की अपनी पंक्ति के बगल में दर्ज होता है, बदली गई चीज़ के विरुद्ध।
 
@@ -302,7 +302,7 @@ save_tag done.
 
 `screen_export` Glass स्क्रीन को HotLoop स्क्रीन फ़ाइल ([स्क्रीन फ़ाइलें](/hi/iot/screen-file/)) के रूप में जवाब देता है, और `screen_import` एक लेता है, इसी इंस्टॉल पर या किसी दूसरे पर। वह पहले पूछता है: `dryRun` true है जब तक आप false न कहें, और ड्राई रन कुछ नहीं सहेजता और हर समस्या की सूची और `remap` के संदर्भों वाली रिपोर्ट से जवाब देता है। असली इम्पोर्ट को `dryRun` false, कारण और MCP राइट स्विच चाहिए, और जो id मौजूद है वह अस्वीकार होता है जब तक `replace` true न हो। स्क्रीन ग्राहक का डेटा है, इसलिए फ़ाइल वह तरीका है जिससे वह इंस्टॉल के बीच चलती है, कभी कोड नहीं।
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/hi/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+`perspective_import` Ignition Perspective प्रोजेक्ट लेता है (गेटवे बैकअप या प्रोजेक्ट एक्सपोर्ट, `archiveBase64` के रूप में) और उसे Glass पैनल बनाकर लाता है, `providers` बताता है कि हर टैग प्रोवाइडर कौन-सा डिवाइस है ([Perspective इंपोर्ट](/hi/iot/perspective-import/))। वह पहले उसी तरह पूछता है: `dryRun` true है जब तक आप false न कहें, और रिपोर्ट हर वह व्यू, एलिमेंट और हैंडलर गिनाती है जो नहीं आया, और हर टैग जो गुम है। असली इंपोर्ट को `dryRun` false, एक वजह और MCP राइट स्विच चाहिए।
 
 ### रीड और ड्राई रन
 
@@ -349,7 +349,7 @@ save_tag done.
 
 ### प्रशासन
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+उपयोगकर्ता खाते, सेटिंग, बैकअप, एस्केलेशन नीति, हिस्टोरियन गंतव्य, ब्रोकर लॉगिन, edge relay का बेड़ा और शेड्यूल्ड रिपोर्ट एडमिन के हैं, और वे भी टूल हैं: तैंतालीस, बाकी जैसे ही पैटर्न के। हर एक अपने हैंडलर से चलाया गया रूट है, उस अनुमति के साथ जो वह रूट माँगता है (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), हर बदलाव की एक वजह और ऑडिट पंक्ति में एजेंट। जो रूट इनकार करता है वह एजेंट को उन्हीं शब्दों में इनकार करता है। रीड (`list_` और `get_` टूल) को वजह या राइट स्विच नहीं चाहिए, और फिर भी कॉल करने वाले की राइट भूमिका चाहिए जब कोई सेट हो, क्योंकि जो अनुमति वे रखते हैं वह एडमिन की है। बेड़े और रिपोर्ट के टूल केवल उसी उत्पाद में हैं जिसमें वह फ़ीचर है।
 
 दो चीज़ें रूट की अपनी हैं और किसी टूल पर भरोसा करने से पहले जानने लायक हैं:
 
@@ -514,5 +514,5 @@ HOTLOOP_MCP_SERVER_2_TOKEN=…
 सर्वर के अपने निर्देश इसे कवर करते हैं, लेकिन उसके आसपास प्रॉम्प्ट लिखने वाले किसी के लिए:
 
 - अलार्म स्थितियां ISA-18.2 का पालन करती हैं। `rtn-unack` का मतलब ऐसा अलार्म जो किसी के देखने से पहले अपने आप सामान्य हो गया, वह अब भी रिपोर्ट करने लायक है, और वही स्थिति है जो साबित करती है कि स्वीकार करना और सामान्य पर लौटना स्वतंत्र हैं।
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- `query_history` बकेट के साथ, कच्चा नहीं, कुछ मिनट से लंबी किसी भी चीज़ के लिए। एक सेकंड के डेटा का एक दिन हर टैग पर 86,400 पॉइंट है। बकेट रीडिंग गुणवत्ता का पालन करते हैं: खराब और अनिश्चित रीडिंग `badReadings` में गिनी जाती हैं, कभी औसत में नहीं आतीं, और जिस बकेट में कुछ अच्छा न हो उसका औसत null होता है।
 - `recent_events` किसी घटना को फिर से बनाने का तरीका है: डिवाइस कनेक्शन, राइट, अलार्म संक्रमण, ऑटोमेशन रन और कॉन्फ़िगरेशन बदलाव, क्रम में, हर एक उस एक्टर के साथ जिसने उसे किया।

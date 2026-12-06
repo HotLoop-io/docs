@@ -3,8 +3,8 @@ title: "HTTP API"
 description: "HotLoop जिन कॉल का HTTP पर उत्तर देता है, उनके लिए क्या चाहिए, क्या लेता है और क्या लौटाता है। वेब UI इसके अलावा कुछ और इस्तेमाल नहीं करता।"
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/hi/releases/) say what moved.
+:::note[जो आने वाला है]
+यह पृष्ठ कुछ ऐसी चीज़ों को भी कवर करता है जो HotLoop core 4.25.7 से नई हैं, जो अभी की सबसे नई रिलीज़ है। इनमें से कुछ आपके इंस्टॉल किए हुए संस्करण में न हों। [रिलीज़ नोट्स](/hi/releases/) बताते हैं कि क्या बदला।
 :::
 
 Gateway HTTP पर जो भी कॉल लेता है, हर कॉल को क्या चाहिए, वह क्या लेती है और क्या लौटाती है। वेब UI इसके अलावा कुछ और इस्तेमाल नहीं करता: स्क्रीन के पीछे कोई निजी API नहीं है, इसलिए UI जो कुछ कर सकता है, स्क्रिप्ट वही सब उन्हीं कॉल और उन्हीं अनुमतियों से कर सकती है।
@@ -68,10 +68,10 @@ API खुद जो भी विफलता पैदा करती है,
 |---|---|
 | 400 | अनुरोध गलत है: ग़लत बनावट की बॉडी, वैलिडेशन में विफल फ़ील्ड, अज्ञात फ़ील्ड, गायब पैरामीटर, अज्ञात सर्विस |
 | 401 | सेशन नहीं है, समाप्त हो चुका है, या लॉग इन पर गलत पासवर्ड है |
-| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | उपयोगकर्ता के पास अनुमति नहीं है, या Safe writes ने नीति के आधार पर लिखाई ठुकरा दी: लिखाई बंद है, टैग आर्म नहीं है, एंटिटी अक्षम है |
 | 404 | पाथ या बॉडी में जिसका नाम है वह मौजूद नहीं है |
 | 409 | वह पहले से मौजूद है, या इसके लिए गलत स्थिति में है: ऐसा अलार्म जो टाला नहीं गया, ऐसा नोड जिसके अभी चाइल्ड हैं, ऐसी एंटिटी जिसकी टॉगल करने लायक स्थिति ज्ञात नहीं, ऐसी स्क्रिप्ट जो पहले से चल रही है, ऐसी रेसिपी जो ठुकराई गई या पहले से लागू हो रही है |
-| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
+| 422 | ऐसा मान जिसे Safe writes ने मूल कारण पर ठुकरा दिया: टैग की सीमा से बाहर, या एंटिटी के स्टेप से बाहर |
 | 502 | डिवाइस ने अपनी ही त्रुटि के साथ जवाब दिया और बॉडी उसके शब्द हैं; या कोई रेसिपी शुरू हुई और सभी लक्ष्यों तक नहीं पहुँची, और बॉडी बताती है कि कौन-से गए और कौन-से नहीं |
 | 503 | डिवाइस जुड़ा नहीं है, या अलार्म इंजन नहीं चल रहा |
 | 500 | सर्वर के अंदर की खराबी। बॉडी `internal error (ref …); the server log has the detail under that ref` है और कुछ नहीं, और पूरा त्रुटि-विवरण उसी संदर्भ के तहत लॉग में है। असली संदेश वाला एकमात्र 500 वह बटन दबाना है जिसका छोड़ना बाहर नहीं गया, क्योंकि वह संदेश ठीक-ठीक बताता है कि क्या जाँचना है |
@@ -182,9 +182,9 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Edge R
 | `dashboards.write` | नहीं | नहीं | हाँ |
 | `energy.read` | हाँ | हाँ | हाँ |
 | `energy.write` | नहीं | नहीं | हाँ |
-| `protocols.read` | yes | yes | yes |
-| `protocols.write` | no | no | yes |
-| `protocols.console` | no | no | yes |
+| `protocols.read` | हाँ | yes | हाँ |
+| `protocols.write` | नहीं | no | हाँ |
+| `protocols.console` | नहीं | no | हाँ |
 | `fleet.read` | हाँ | हाँ | हाँ |
 | `fleet.write` | नहीं | हाँ | हाँ |
 | `fleet.rebirth` | नहीं | हाँ | हाँ |
@@ -195,7 +195,7 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Edge R
 | `notify.escalation` | नहीं | नहीं | हाँ |
 | `backup.read` | नहीं | नहीं | हाँ |
 | `backup.run` | नहीं | नहीं | हाँ |
-| `backup.restore` | no | no | yes |
+| `backup.restore` | नहीं | no | हाँ |
 | `reports.read` | हाँ | हाँ | हाँ |
 | `reports.run` | नहीं | हाँ | हाँ |
 | `reports.write` | नहीं | नहीं | हाँ |
@@ -592,7 +592,7 @@ PIN या बैज हटाता है और खाते को हर �
 
 ### `GET /api/opcua/certificates`
 
-OPC UA सर्वर में साइन इन के लिए उपयोगकर्ताओं से जुड़े हर X.509 प्रमाणपत्र, नए से पुराने की ओर ([OPC UA सर्वर](/hi/edge/opc-ua-server/#x509-user-certificates) देखें): `{"serverAcceptsCertificates":false,"certificates":[...]}`। हर एक में `thumbprint` (DER रूप का SHA-256, छोटे अक्षरों का हेक्स), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, रद्द होने पर `revokedAt` और `revokedBy`, इस्तेमाल होने पर `lastUsed`, और `state` होता है: `active`, `revoked`, `expired` या `not yet valid`। केवल सक्रिय प्रमाणपत्र ही किसी को साइन इन कराता है। `serverAcceptsCertificates` बताता है कि OPC UA सर्वर चालू है और उसमें `HOTLOOP_OPCUA_SERVER_ALLOW_X509` सेट है या नहीं; प्रमाणपत्र दोनों हालत में रखे जाते हैं। केवल सार्वजनिक प्रमाणपत्र ही सहेजा या भेजा जाता है।
+OPC UA सर्वर में साइन इन के लिए उपयोगकर्ताओं से जुड़े हर X.509 प्रमाणपत्र, नए से पुराने की ओर ([OPC UA सर्वर](/hi/edge/opc-ua-server/#x509-उपयोगकर्ता-सर्टिफ़िकेट) देखें): `{"serverAcceptsCertificates":false,"certificates":[...]}`। हर एक में `thumbprint` (DER रूप का SHA-256, छोटे अक्षरों का हेक्स), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, रद्द होने पर `revokedAt` और `revokedBy`, इस्तेमाल होने पर `lastUsed`, और `state` होता है: `active`, `revoked`, `expired` या `not yet valid`। केवल सक्रिय प्रमाणपत्र ही किसी को साइन इन कराता है। `serverAcceptsCertificates` बताता है कि OPC UA सर्वर चालू है और उसमें `HOTLOOP_OPCUA_SERVER_ALLOW_X509` सेट है या नहीं; प्रमाणपत्र दोनों हालत में रखे जाते हैं। केवल सार्वजनिक प्रमाणपत्र ही सहेजा या भेजा जाता है।
 
 ### `GET /api/users/{username}/certificates`
 
@@ -646,53 +646,53 @@ Gateway जो हर प्रोटोकॉल जानता है, और
 
 ### `GET /api/protocols/defs`
 
-Every text and serial protocol definition: the ones that ship in the binary and the plant's own, newest version of each, with what it speaks, the actions it can send, the states it reads and which devices use it. See [Serial and text protocol devices](/hi/iot/serial-protocols/).
+हर टेक्स्ट और सीरियल प्रोटोकॉल परिभाषा: बाइनरी में आने वाली और प्लांट की अपनी, हर एक का सबसे नया संस्करण, साथ में यह कि वह क्या बोलती है, कौन-सी क्रियाएँ भेज सकती है, कौन-सी स्थितियाँ पढ़ती है और कौन-से डिवाइस उसे इस्तेमाल करते हैं। देखें [सीरियल और टेक्स्ट प्रोटोकॉल डिवाइस](/hi/iot/serial-protocols/)।
 
 ```json
 [{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
 ```
 
-`origin` is `shipped`, `user` (written here), `signed` (installed with a signature from a signer this node trusts) or `community` (installed without one).
+`origin` का मान `shipped`, `user` (यहीं लिखी गई), `signed` (ऐसे हस्ताक्षरकर्ता के हस्ताक्षर के साथ इंस्टॉल की गई जिस पर यह नोड भरोसा करता है) या `community` (बिना हस्ताक्षर इंस्टॉल की गई) होता है।
 
 ### `POST /api/protocols/defs`
 
-Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. The definition is parsed, every problem it can have without a device is checked, and every one of its test vectors is run; one that has a problem or a failing vector is `400` and nothing is stored. A version that exists is `409` (a version is never replaced), and so is one older than the newest stored, and so is an id that ships with HotLoop. `201` with the stored version.
+किसी परिभाषा का नया संस्करण सहेजता है। केवल एडमिन के लिए। बॉडी: `{"source": "<the YAML>", "changelog": "what changed"}`। परिभाषा पार्स की जाती है, बिना डिवाइस के जो भी समस्या हो सकती है उसकी जाँच होती है, और उसके हर टेस्ट वेक्टर को चलाया जाता है; जिसमें समस्या हो या कोई वेक्टर फ़ेल हो उसे `400` मिलता है और कुछ नहीं सहेजा जाता। जो संस्करण पहले से है उसे `409` मिलता है (संस्करण कभी बदला नहीं जाता), वही उस संस्करण को भी जो सहेजे गए सबसे नए से पुराना हो, और उस id को भी जो HotLoop के साथ आती है। सहेजे गए संस्करण के साथ `201`।
 
 ### `POST /api/protocols/defs/check`
 
-The same checks on a draft, storing nothing: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. It runs the draft's script in the sandbox, which stops it at its CPU and memory limit, so a script that loops forever answers as a failed check.
+ड्राफ़्ट पर वही जाँचें, कुछ सहेजे बिना: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`। यह ड्राफ़्ट की स्क्रिप्ट को सैंडबॉक्स में चलाता है, जो उसे उसकी CPU और मेमोरी की सीमा पर रोक देता है, इसलिए हमेशा लूप में चलने वाली स्क्रिप्ट असफल जाँच के रूप में जवाब देती है।
 
 ### `POST /api/protocols/defs/import`
 
-Installs a bundle (the body is the bundle file, see the bundle route). Admin-only. A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is stored as `signed`; one with no signature is stored as `community`, which runs in the sandbox with no credentials; one whose signature is there and wrong is `400`. The same vector checks as saving apply.
+एक बंडल इंस्टॉल करता है (बॉडी बंडल फ़ाइल है, बंडल का रूट देखें)। केवल एडमिन के लिए। जिस बंडल का हस्ताक्षर `HOTLOOP_PROTOCOL_SIGNERS` के किसी हस्ताक्षरकर्ता से मेल खाए वह `signed` के रूप में सहेजा जाता है; बिना हस्ताक्षर वाला `community` के रूप में सहेजा जाता है, जो बिना क्रेडेंशियल के सैंडबॉक्स में चलता है; जिसका हस्ताक्षर मौजूद है पर गलत है उसे `400` मिलता है। सहेजने जैसी ही वेक्टर जाँचें लागू होती हैं।
 
 ### `GET /api/protocols/defs/{id}`
 
-One definition in full: its source, parsed form, every stored version, and its test vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+एक परिभाषा पूरी: उसका स्रोत, उसका पार्स किया रूप, हर सहेजा गया संस्करण और उसके टेस्ट वेक्टर, अभी चलाए हुए। पुराने संस्करण के लिए `?version=1.0.0`। न मिलने पर `404`।
 
 ### `DELETE /api/protocols/defs/{id}`
 
-Deletes the plant's definition, every version. Admin-only. `409` while a device uses it, and for one that ships with HotLoop. `204`.
+प्लांट की परिभाषा, हर संस्करण, हटा देता है। केवल एडमिन के लिए। जब तक कोई डिवाइस उसे इस्तेमाल करता है तब तक `409`, और उसके लिए भी जो HotLoop के साथ आती है। `204`।
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-The definition as a bundle file (`hotloop-protocol/1`), with the signature it was installed with, for another node or for the EmberNet App Store's review. `?version=` for an older version.
+परिभाषा बंडल फ़ाइल (`hotloop-protocol/1`) के रूप में, उस हस्ताक्षर के साथ जिससे वह इंस्टॉल हुई थी, किसी दूसरे नोड के लिए या EmberNet App Store की समीक्षा के लिए। पुराने संस्करण के लिए `?version=`।
 
 ### `POST /api/protocols/console`
 
-Opens a console for the editor: this server connects to `address` speaking the draft in `source`, with an optional `transport` override (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201` with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for fifteen minutes closes. `503` when the address cannot be reached.
+एडिटर के लिए एक कंसोल खोलता है: यह सर्वर `address` से जुड़ता है और `source` का ड्राफ़्ट बोलता है, वैकल्पिक `transport` के साथ जो परिभाषा वाले को बदल देता है (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` और `setId`। केवल एडमिन के लिए। `{"id": "lab:ab12cd34ef"}` के साथ `201`। एक साथ ज़्यादा से ज़्यादा चार खुले रह सकते हैं; जिसे पंद्रह मिनट तक कोई न छुए वह बंद हो जाता है। पता न पहुँचने पर `503`।
 
 ### `GET /api/protocols/console/{id}/events`
 
-A server-sent event stream of everything the session does: `line` events (`tx` and `rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`) and `states` events with every state's latest value. `{id}` is a console from the route above, or a device's id to watch the session that device already has.
+सत्र जो कुछ करता है उसकी सर्वर-सेंट इवेंट स्ट्रीम: `line` इवेंट (`tx` और `rx` बाइट को टेक्स्ट और हेक्स में लेकर, `state` जो एक फ़्रेम ने दिया उसके साथ, `error`, `note`) और `states` इवेंट जिनमें हर स्थिति का ताज़ा मान होता है। `{id}` ऊपर के रूट से मिला कंसोल है, या किसी डिवाइस की id, ताकि उस डिवाइस का पहले से चल रहा सत्र देखा जा सके।
 
 ### `POST /api/protocols/console/{id}/send`
 
-Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+उस सत्र के ज़रिए भेजता है। केवल एडमिन के लिए। बॉडी: `{"text": "PW?"}` (परिभाषा का टर्मिनेटर और चेकसम जुड़ जाते हैं; `\r \n \t \0 \\ \xHH` काम करते हैं; `"raw": true` ठीक वही भेजता है जो टाइप किया गया), `{"hex": "AA 11 FE 00 0F"}`, या `{"action": "power_on", "params": {}}`। `"expect": "regular expression"` मेल खाते फ़्रेम का इंतज़ार करता है और उसे `reply` के रूप में लौटाता है।
 
 ### `DELETE /api/protocols/console/{id}`
 
-Closes a console opened with `POST /api/protocols/console`. `204`.
+`POST /api/protocols/console` से खोले गए कंसोल को बंद करता है। `204`।
 
 ### `GET /api/diagnostics`
 
@@ -846,11 +846,11 @@ HotLoop का डिवाइस (PLC, मीटर) नेटवर्क प�
 
 ### `GET /api/unifi/{id}/known`
 
-Every known device on the site's networks: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
+साइट के नेटवर्क पर हर जाना-पहचाना डिवाइस: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`। `homeSwitch` और `homePort` वह जगह हैं जहाँ निगरानी वाला डिवाइस होना चाहिए, और जब उसकी कोई जगह नहीं होती तब छोड़ दिए जाते हैं।
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
-`{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes its name or watch. `watch` gives it tags and the offline alarm; a device that's allowed on but comes and goes (a maintenance laptop) is accepted without it. A watched device that is on a switch port belongs on that port from the first time it is accepted, and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on now its home (it was moved). `400` if the network was never marked OT.
+`{"name":"PLC-07","watch":true}` किसी डिवाइस को नेटवर्क पर स्वीकार करता है, या उसका नाम या निगरानी बदलता है। `watch` उसे टैग और ऑफ़लाइन अलार्म देता है; जो डिवाइस अनुमत है पर आता-जाता रहता है (मेंटेनेंस लैपटॉप) उसे इसके बिना स्वीकार किया जाता है। निगरानी वाला डिवाइस जो किसी स्विच पोर्ट पर है, पहली बार स्वीकार होने से उसी पोर्ट का हो जाता है, और उसे कहीं और देखे जाने पर दूसरा अलार्म उठता है; `"rehome": true` उसके अभी वाले पोर्ट को उसकी जगह बना देता है (उसे हटाया गया था)। नेटवर्क कभी OT नहीं चिह्नित हुआ तो `400`।
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -901,7 +901,7 @@ Protect कैमरे की मौजूदा तस्वीर, एक JPE
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
-An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera sent it, `Cache-Control: no-store`), fetched from the camera when it is asked for, with the camera's own login. `{id}` is a device with the protocol `onvif` and `{profile}` the camera's token for the media profile (the `<token>` in its `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF device, and `502` with the camera's reason when it will not give one. See [ONVIF cameras](/hi/iot/onvif/).
+ONVIF कैमरा प्रोफ़ाइल की मौजूदा तस्वीर, एक JPEG (`Content-Type` जैसा कैमरे ने भेजा, `Cache-Control: no-store`), जो माँगे जाने पर कैमरे से लाई जाती है, कैमरे के अपने लॉगिन से। `{id}` प्रोटोकॉल `onvif` वाला डिवाइस है और `{profile}` मीडिया प्रोफ़ाइल के लिए कैमरे का टोकन (उसके `profile.<token>.snapshot_uri` टैग में `<token>`)। जब डिवाइस जुड़ा हुआ ONVIF डिवाइस नहीं है तब `404`, और जब कैमरा तस्वीर नहीं देता तब कैमरे की वजह के साथ `502`। देखें [ONVIF कैमरा](/hi/iot/onvif/)।
 
 ### `POST /api/onvif/discover`
 
@@ -1219,7 +1219,7 @@ HotLoop के अपने ब्रोकर के अलावा वे ब
 
 ### `POST /api/write`
 
-Writes one value to one tag, through Safe writes.
+Safe writes के ज़रिए एक टैग में एक मान लिखता है।
 
 | फ़ील्ड | प्रकार | <span class="sr-only">विवरण</span> |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Writes one value to one tag, through Safe writes.
 
 ### `POST /api/services/{domain}/{service}`
 
-Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but tag writes through the same Safe writes as `POST /api/write`.
+एक एंटिटी को कमांड देता है: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`। एक एंटिटी, एक सर्विस, एक कॉल। इसके नीचे टैग लिखाई के सिवा कुछ नहीं है, उसी Safe writes से जिससे `POST /api/write` गुज़रता है।
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1490,7 +1490,7 @@ Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm
 
 जिस अनुरोध को असली कॉल किसी भी जाँच से पहले लौटा देती (ऐसी कोई एंटिटी नहीं, अज्ञात सर्विस, ऐसा डेटा जो सर्विस नहीं लेती, बिना ज्ञात स्टेट वाला टॉगल) वह असली कॉल के स्टेटस और त्रुटि के साथ जवाब देता है; अनुमति न होने पर भी यही। `dry_run` `true` या `false` है और कुछ नहीं: `yes` 400 है, अंदाज़ा नहीं, क्योंकि गलत अंदाज़ा सवाल को कमांड बना देता है। देखें [एंटिटी](/hi/iot/entities/#पहले-पूछना-ड्राई-रन)।
 
-**Why the permission is checked in the handler.** It needs `values.write`, the same as writing the tag directly, because that is all it is; an `alarm` entity's services need `alarms.ack` instead, the same as the alarm screen, a helper's need `helpers.write`, which an operator holds, and a script's need `scripts.run`, the same as `POST /api/scripts/{id}/run`, and a scene's need `recipes.apply` and the recipe's own permission when it names one, the same as `POST /api/recipes/{id}/apply`. The check is made inside the handler rather than in front of it so that a refusal for want of it is sent to Safe writes and **audited against the entity** like every other refusal, with the value that was asked for. A user without the permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and nothing. A helper writes no tag, so a helper's refusal, this one included, is a warning in the system log (`GET /api/events`) against the helper instead, and so is a script's. A scene's refusal is a refused application in the recipe's history, with the user on it.
+**अनुमति हैंडलर में क्यों जाँची जाती है।** इसे `values.write` चाहिए, वैसे ही जैसे टैग सीधे लिखने के लिए, क्योंकि यह बस वही है; `alarm` एंटिटी की सर्विस को इसके बजाय `alarms.ack` चाहिए, जैसे अलार्म स्क्रीन को, हेल्पर की सर्विस को `helpers.write` चाहिए, जो ऑपरेटर के पास होता है, स्क्रिप्ट की सर्विस को `scripts.run`, जैसे `POST /api/scripts/{id}/run` को, और सीन की सर्विस को `recipes.apply` और रेसिपी की अपनी अनुमति, जब वह कोई नाम देती है, जैसे `POST /api/recipes/{id}/apply` को। जाँच हैंडलर के सामने नहीं, उसके अंदर होती है, ताकि अनुमति न होने पर इनकार Safe writes तक पहुँचे और बाकी हर इनकार की तरह **एंटिटी के खिलाफ ऑडिट** हो, माँगे गए मान के साथ। बिना अनुमति वाले उपयोगकर्ता को 403 और `GET /api/writes?entity=...` में एक पंक्ति मिलती है, सिर्फ़ 403 नहीं। हेल्पर कोई टैग नहीं लिखता, इसलिए हेल्पर का इनकार, यह वाला भी, इसके बजाय हेल्पर के खिलाफ़ सिस्टम लॉग (`GET /api/events`) में चेतावनी होता है, और स्क्रिप्ट का भी वैसा ही। सीन का इनकार रेसिपी के इतिहास में अस्वीकृत लागू करना होता है, उपयोगकर्ता के नाम के साथ।
 
 ## हेल्पर
 
@@ -1742,27 +1742,27 @@ CODESYS IDE का Export Alarms जो फ़ाइल लिखता है (
 
 असली रन `{"version": 2}` लेता है, वह संस्करण जो ड्राई रन ने दिखाया, और नए संस्करण को जो चाहिए उसके लिए `inputs`। जो ब्लूप्रिंट तब से आगे बढ़ गया, या जो नियम इस बीच किसी ने अपग्रेड कर दिया, वह `409` देता है: जो जाँचा गया वही लागू होता है, या कुछ नहीं। कोई इनपुट छूटे तो `400`। उसी रूप के साथ `200`, जहाँ `automation` सहेजा हुआ नियम है। यह `automation upgraded from blueprint pump_watch version 1 to 2` के रूप में लॉग होता है। उसी संस्करण और नए `inputs` के साथ, नियम के इनपुट इसी तरह बदले जाते हैं। हाथ से लिखे नियम के लिए `400`; अगर जिस ब्लूप्रिंट से वह आया वह अब नहीं है तो `404`।
 
-## Home Assistant import
+## Home Assistant इंपोर्ट
 
-Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in [Import a Home Assistant backup](/hi/iot/home-assistant-import/).
+Home Assistant का बैकअप लेकर आएँ। उसके ऑटोमेशन, स्क्रिप्ट और सीन HotLoop के नियम और स्क्रिप्ट बन जाते हैं। उसके हर डिवाइस को उस एंटिटी से मिलाया जाता है जो HotLoop में उसके लिए पहले से है। दो अनुरोध, क्योंकि अपलोड गीगाबाइट में हो सकता है। पहला बैकअप पढ़ता है, एक योजना के साथ जवाब देता है और कुछ नहीं बनाता। दूसरा उस योजना को उसके टोकन से पक्का करता है। सब कुछ [Home Assistant बैकअप इंपोर्ट](/hi/iot/home-assistant-import/) में है।
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both `automations.write` and `scripts.write`, so an admin. Nothing is made. `200` with the token and the plan:
+अनुरोध की बॉडी बैकअप है, वह `.tar` फ़ाइल जो Home Assistant बनाता है। इसे जैसी है वैसी भेजें (`Content-Type: application/x-tar`, 4 GiB तक)। इसके लिए `automations.write` और `scripts.write` दोनों चाहिए, यानी एडमिन। कुछ नहीं बनता। टोकन और योजना के साथ `200`:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup, or a backup protected with a password.
+हर आइटम की एक स्थिति होती है। `ready` सटीक है और केवल वही एंटिटी बताता है जो HotLoop में हैं। `waiting` सटीक है, पर ऐसी एंटिटी बताता है जो HotLoop में अभी नहीं है: डिवाइस जोड़ें और फिर से इंपोर्ट करें। `unsupported` का मतलब है कि उसके एक हिस्से का HotLoop में कोई सटीक समकक्ष नहीं है। उसमें से कुछ नहीं बनता, और `reasons` बताता है कौन-सा हिस्सा। `exists` का मतलब है कि HotLoop में उस id का ऐसा नियम या स्क्रिप्ट है जिसे इंपोर्ट ने नहीं बनाया। इंपोर्ट वह नहीं बदलता जो किसी व्यक्ति ने लिखा। ऐसी फ़ाइल के लिए `400` जो Home Assistant बैकअप नहीं है, या पासवर्ड से सुरक्षित बैकअप के लिए।
 
 ### `POST /api/import/home-assistant/{token}`
 
-Confirms the plan the token names, once, for the user who uploaded it, within 30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`. Makes every `ready` item that is not skipped: scripts and scenes first, then rules, and one reload. Each item answers for itself, so one that fails does not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for a token that was used, expired, or is another user's.
+टोकन जिस योजना का नाम लेता है उसे पक्का करता है, एक बार, उस उपयोगकर्ता के लिए जिसने उसे अपलोड किया, 30 मिनट के अंदर। बॉडी छोड़े जाने वाले आइटम बता सकती है: `{"skip":["automation:night_motion"]}`। हर `ready` आइटम बनाता है जो छोड़ा नहीं गया: पहले स्क्रिप्ट और सीन, फिर नियम, और एक रीलोड। हर आइटम अपना जवाब खुद देता है, इसलिए जो फ़ेल हो वह बाकियों को नहीं रोकता। `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`। ऐसे टोकन के लिए `404` जो इस्तेमाल हो चुका है, एक्सपायर हो गया है या किसी और उपयोगकर्ता का है।
 
 ## स्क्रिप्ट
 
-Named sequences of actions, run on demand: from here, from a rule's `call_script` step, from MCP's `run_script`, or through the script's entity (`script.turn_on`). The sequence is the automation language. Every write a step makes goes through Safe writes as `script:<id>`, with the source of whoever started it. Everything is in [Scripts](/hi/iot/scripts/).
+क्रियाओं के नाम वाले क्रम, माँग पर चलने वाले: यहाँ से, किसी नियम के `call_script` चरण से, MCP के `run_script` से, या स्क्रिप्ट की एंटिटी (`script.turn_on`) के ज़रिए। क्रम ऑटोमेशन की भाषा है। चरण की हर लिखाई `script:<id>` के रूप में Safe writes से गुज़रती है, उसे शुरू करने वाले के स्रोत के साथ। सब कुछ [स्क्रिप्ट](/hi/iot/scripts/) में है।
 
 ### `GET /api/scripts`
 
@@ -1888,7 +1888,7 @@ Named sequences of actions, run on demand: from here, from a rule's `call_script
 
 ### `POST /api/recipes/{id}/validate`
 
-Would it apply right now? Operators hold `recipes.apply`. The body is an apply's, and nothing is written, recorded or logged. Every check an application makes before it writes is made: the parameters, the recipe's own permission, the precondition, the data expressions, whether another application is writing to one of its entities, and every target put to the Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and every target's own: `would_write`, `refused` with the reason, or `not_sent`.
+क्या यह अभी लागू होता? ऑपरेटरों के पास `recipes.apply` होता है। बॉडी लागू करने वाली की है, और कुछ लिखा, दर्ज या लॉग नहीं किया जाता। लिखने से पहले लागू करना जो हर जाँच करता है वह की जाती है: पैरामीटर, रेसिपी की अपनी अनुमति, पूर्वशर्त, डेटा एक्सप्रेशन, क्या कोई दूसरा लागू करना इसकी किसी एंटिटी में लिख रहा है, और हर लक्ष्य जिसे Safe writes की जाँचों से गुज़ारा जाता है। फ़ैसले के साथ `200`, `would_apply` या `refused`, और हर लक्ष्य का अपना: `would_write`, वजह के साथ `refused`, या `not_sent`।
 
 ```json
 {"dry_run":true,"application":{"recipe_id":"grade_a","version":3,"params":{"speed":250},"status":"refused","targets":[{"index":1,"entity_id":"number.line_02_zone1_sp","service":"set_value","data":{"value":210},"status":"would_write"},{"index":2,"entity_id":"number.line_02_speed","service":"set_value","data":{"value":250},"status":"refused","error":"line-02/Speed: this tag is not marked writable"}],"started_at":"2026-09-28T11:04:00Z","error":"target 2 (set_value number.line_02_speed): line-02/Speed: this tag is not marked writable"}}
@@ -1931,7 +1931,7 @@ Would it apply right now? Operators hold `recipes.apply`. The body is an apply's
 
 ## ब्लूप्रिंट
 
-An automation written once with typed blanks in it, filled in to make an ordinary rule. The rule keeps the version it was made from; editing the blueprint changes no rule, and moving one to a newer version is [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every write the rule makes goes through Safe writes as `automation:<id>`. Everything is in [Rule blueprints](/hi/iot/blueprints/).
+टाइप किए खाली स्थानों के साथ एक बार लिखा गया ऑटोमेशन, जिसे भरकर साधारण नियम बनाया जाता है। नियम उस संस्करण को रखता है जिससे वह बना; blueprint संपादित करने से कोई नियम नहीं बदलता, और किसी नियम को नए संस्करण पर ले जाना [एक अपग्रेड](#post-apiautomationsidblueprint-upgrade) है जो कोई माँगता है। नियम की हर लिखाई `automation:<id>` के रूप में Safe writes से गुज़रती है। सब कुछ [नियमों के Blueprints](/hi/iot/blueprints/) में है।
 
 ### `GET /api/blueprints`
 
@@ -2006,7 +2006,7 @@ An automation written once with typed blanks in it, filled in to make an ordinar
 
 ### `POST /api/home/dashboards`
 
-Builds the Glass screens a home starts with, from its entities and the rooms they are in: `home` (the status strip, a button for each `scene_` script, the open alarms) and one screen for each area (`home_kitchen`), with a card each for its lights, switches, doors and locks, climate, sensors and controls, and `home_other` for entities in no area. `?dry_run=true` answers what it would do and does nothing. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. A screen the pack built before is rebuilt, keeping its roles, home roles, screens and position; one made by hand under the same id is skipped, and the answer says why. See [the home pack](/hi/iot/home-pack/).
+वे Glass स्क्रीन बनाता है जिनके साथ घर शुरू होता है, उसकी एंटिटी और जिन कमरों में वे हैं उनसे: `home` (स्थिति पट्टी, हर `scene_` स्क्रिप्ट के लिए एक बटन, खुले अलार्म) और हर क्षेत्र के लिए एक स्क्रीन (`home_kitchen`), जिनमें लाइट, स्विच, दरवाज़े और ताले, क्लाइमेट, सेंसर और कंट्रोल के लिए एक-एक कार्ड होता है, और बिना क्षेत्र वाली एंटिटी के लिए `home_other`। `?dry_run=true` बताता है कि वह क्या करता और कुछ नहीं करता। `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`। जो स्क्रीन पैक ने पहले बनाई थी वह फिर से बनती है, अपनी भूमिकाएँ, होम भूमिकाएँ, स्क्रीन और स्थिति रखकर; उसी id की हाथ से बनी स्क्रीन छोड़ दी जाती है, और जवाब बताता है क्यों। देखें [होम पैक](/hi/iot/home-pack/)।
 
 ### `PUT /api/dashboards/{id}`
 
@@ -2050,21 +2050,21 @@ Glass स्क्रीन, स्क्रीन फ़ाइल के रू
 
 ### `POST /api/dashboards/import/perspective`
 
-Reads an Ignition Perspective project and makes a Glass panel of every view, keeping each view's layout, components, bindings, handlers, popups and role checks ([Perspective import](/hi/iot/perspective-import/)). The body is the file itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB. Admin-only. The options are query parameters:
+Ignition Perspective प्रोजेक्ट पढ़ता है और हर व्यू से एक Glass पैनल बनाता है, हर व्यू का लेआउट, कंपोनेंट, बाइंडिंग, हैंडलर, पॉपअप और भूमिका जाँचें रखकर ([Perspective इंपोर्ट](/hi/iot/perspective-import/))। बॉडी फ़ाइल खुद है: गेटवे बैकअप (`.gwbk`) या प्रोजेक्ट एक्सपोर्ट (`.zip`), 64 MB तक। केवल एडमिन के लिए। विकल्प क्वेरी पैरामीटर हैं:
 
-| Option | <span class="sr-only">Details</span> |
+| विकल्प | <span class="sr-only">विवरण</span> |
 |---|---|
-| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
-| `project` | Which project of a backup that has several. |
-| `prefix` | Put this on every screen id. |
-| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
-| `dryRun` | Answer the report and save nothing. Always `200`. |
+| `provider` | हर टैग प्रोवाइडर कौन-सा डिवाइस है, `name:device`, जैसे `provider=edge:plc-1`; ज़्यादा के लिए दोहराएँ। जिस प्रोवाइडर का नाम प्रोजेक्ट बिना डिवाइस के लेता है वह `device` समस्या है। |
+| `project` | कई प्रोजेक्ट वाले बैकअप में से कौन-सा प्रोजेक्ट। |
+| `prefix` | हर स्क्रीन id के आगे लगाएँ। |
+| `replace` | उस id वाली Glass स्क्रीन के ऊपर सहेजता है। इसके बिना ली जा चुकी id पर `409` मिलता है। |
+| `dryRun` | रिपोर्ट के साथ जवाब देता है और कुछ नहीं सहेजता। हमेशा `200`। |
 
-Every tag the screens read or write has to be here, as a tag on a device or a helper of the same name; the report lists what is not. A tag a handler writes that is not marked writable is marked writable by the import, because a screen that writes it could only be refused otherwise (it needs `tags.write` as well as `dashboards.write`), and `armed` lists each one. The report has `import` (what came across by type, and everything that did not with the view, the element and the reason, never dropped quietly), `tags` (read, write and how many times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves nothing. Success is `201`, and it is logged as a `config` event.
+स्क्रीन जो हर टैग पढ़ती या लिखती हैं वह यहाँ होना चाहिए, किसी डिवाइस के टैग के रूप में या उसी नाम के हेल्पर के रूप में; रिपोर्ट बताती है कि क्या नहीं है। जो टैग कोई हैंडलर लिखता है और जो लिखने योग्य चिह्नित नहीं है, उसे इंपोर्ट लिखने योग्य चिह्नित कर देता है, क्योंकि उसे लिखने वाली स्क्रीन वरना सिर्फ़ ठुकराई जा सकती (उसे `dashboards.write` के साथ `tags.write` भी चाहिए), और `armed` हर एक की सूची देता है। रिपोर्ट में `import` (क्या टाइप के हिसाब से आया, और जो नहीं आया वह व्यू, एलिमेंट और वजह के साथ, कभी चुपचाप छोड़ा नहीं जाता), `tags` (पढ़ना, लिखना और faceplate कितनी बार अपने पैरामीटर के साथ खुला), बनाई गई `screens` और सामान्य `problems` होते हैं। किसी भी समस्या वाला इंपोर्ट कुछ नहीं सहेजता। सफलता `201` है, और वह `config` इवेंट के रूप में लॉग होती है।
 
 ### `GET /api/panels`
 
-The Glass panels the caller may open: one entry for each panel card on a screen the caller is offered, with where it is and what opens it. A popup and an embedded view name a panel by its `path`, and a button that navigates names it by its `route`; `hidden` says a person does not open it from the tab bar (a faceplate, a popup, the header).
+वे Glass पैनल जो कॉल करने वाला खोल सकता है: कॉल करने वाले को दिखाई गई स्क्रीन पर हर पैनल कार्ड की एक प्रविष्टि, यह बताती हुई कि वह कहाँ है और उसे क्या खोलता है। पॉपअप और एम्बेडेड व्यू पैनल को उसके `path` से बताते हैं, और जो बटन नेविगेट करता है वह उसे उसके `route` से; `hidden` कहता है कि व्यक्ति उसे टैब बार से नहीं खोलता (faceplate, पॉपअप, हेडर)।
 
 ```json
 [{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
@@ -2072,11 +2072,11 @@ The Glass panels the caller may open: one entry for each panel card on a screen 
 
 ### `GET /api/panels/compile`
 
-One panel with its expressions and handlers as the trees the server parsed, for the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer is `{"dashboard","card","panel"}`; each element has `bind` (a property and its expression tree), `on` (an event and its statement list) and `transform`. A float written in a handler is `{"float":1}` and a bare number is a whole number, because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches. A panel the caller is not offered answers `404`, as one that is not there.
+एक पैनल अपने एक्सप्रेशन और हैंडलर के साथ, उन ट्री के रूप में जो सर्वर ने पार्स किए, ताकि ब्राउज़र उन्हें चलाए। उसे `path` से, या `dashboard` और `card` से बताएँ। जवाब `{"dashboard","card","panel"}` है; हर एलिमेंट में `bind` (एक प्रॉपर्टी और उसका एक्सप्रेशन ट्री), `on` (एक इवेंट और उसके स्टेटमेंट की सूची) और `transform` होते हैं। हैंडलर में लिखा float `{"float":1}` है और सादा संख्या पूर्णांक है, क्योंकि JSON 1 और 1.0 में फ़र्क नहीं कर सकता। `ETag` साथ आता है; मेल खाने पर `304`। जो पैनल कॉल करने वाले को दिखाया नहीं गया वह `404` देता है, मानो वह है ही नहीं।
 
 ### `GET /api/tags/kinds`
 
-The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. A handler keeps a whole number whole and a real one real, and a reading on the wire is only a number. No address is returned.
+हर टैग का प्रकार एक अक्षर में, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string। हैंडलर पूर्णांक को पूर्णांक और वास्तविक संख्या को वास्तविक रखता है, और तार पर पढ़ा गया मान सिर्फ़ एक संख्या है। कोई पता नहीं लौटाया जाता।
 
 ## वेबहुक
 
@@ -2193,7 +2193,7 @@ ntfy सूचना का **स्वीकार करें** बटन। 
 
 ## बैकअप
 
-Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Admin-only: a listing shows every table's row count, users and sessions included, and a restore replaces them. Restoring on a running gateway is a route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or with nothing running, it is also a flag on the binary. See [Backups and restore](/hi/iot/backup/#बैकअप-रिस्टोर-करना).
+लॉजिकल, सिर्फ़ टेबल-डेटा वाले डेटाबेस स्नैपशॉट। `HOTLOOP_BACKUP_ENABLED` चाहिए। केवल एडमिन के लिए: सूची हर टेबल की पंक्तियों की गिनती दिखाती है, उपयोगकर्ता और सत्र समेत, और रिस्टोर उन्हें बदल देता है। चलते गेटवे पर रिस्टोर एक रूट (`backup.restore`) और एक MCP टूल (`restore_backup`) है; नई मशीन पर, या कुछ न चल रहा हो तब, यह बाइनरी का फ़्लैग भी है। देखें [बैकअप और रिस्टोर](/hi/iot/backup/#बैकअप-रिस्टोर-करना)।
 
 ### `GET /api/backup`
 
@@ -2209,7 +2209,7 @@ Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Adm
 
 ### `POST /api/backup/{name}/restore`
 
-Replaces the database's data with the named backup from the volume, in one transaction: a backup the schema cannot hold, or a failure partway through, leaves the database as it was. The body is optional, `{"keepUnreadableCredentials": true}` restores a backup whose device credentials are sealed with a key this HotLoop does not have, and each such device asks for its credentials again. Afterwards the stored credentials are sealed with this HotLoop's key and the runtime reloads onto the restored plant. Needs `backup.restore` (admin). Answers `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an unknown name is a 404, and a restore the database refused is a 400 that says so.
+डेटाबेस का डेटा वॉल्यूम से नाम वाले बैकअप के डेटा से बदलता है, एक ट्रांज़ैक्शन में: जिस बैकअप को स्कीमा रख न सके, या बीच में विफलता, डेटाबेस को वैसा ही छोड़ देती है जैसा था। बॉडी वैकल्पिक है; `{"keepUnreadableCredentials": true}` ऐसा बैकअप रिस्टोर करता है जिसके डिवाइस क्रेडेंशियल ऐसी कुंजी से सील हैं जो इस HotLoop के पास नहीं है, और ऐसा हर डिवाइस अपने क्रेडेंशियल फिर से माँगता है। उसके बाद सहेजे क्रेडेंशियल इस HotLoop की कुंजी से सील हो जाते हैं और रनटाइम रिस्टोर किए गए प्लांट पर फिर से लोड होता है। `backup.restore` (एडमिन) चाहिए। `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}` के साथ जवाब देता है; अनजाना नाम 404 है, और जिस रिस्टोर को डेटाबेस ने ठुकराया वह 400 है जो यह बताता है।
 
 ## निर्धारित रिपोर्ट
 
@@ -2333,12 +2333,12 @@ OPC UA सर्वर क्या कर रहा है और कोई क
 | `ui.lockoutAttempts` | पूर्ण संख्या, 0 से 100: लगातार ग़लत पासवर्ड या PIN जो एक खाते को लॉक कर देते हैं। डिफ़ॉल्ट 10, और 0 का मतलब कोई लॉकआउट नहीं |
 | `ui.panelDelaySeconds` | सेकंड की पूर्ण संख्या, 0 से 30: ग़लत के बाद, बिना उपयोगकर्ता नाम के डाले गए अगले PIN को जाँचने से पहले कियोस्क पैनल अधिकतम कितना इंतज़ार करता है। डिफ़ॉल्ट 3, और 0 का मतलब कोई इंतज़ार नहीं |
 | `ui.lockoutSeconds` | सेकंड की पूर्ण संख्या, 10 से 86400: लॉक हुआ खाता कितनी देर लॉक रहता है। डिफ़ॉल्ट 300 |
-| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/hi/edge/opc-ua-server/). Edge and Gateway |
-| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/hi/edge/edge-publish/). Edge and Gateway |
-| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/hi/iot/broker/) |
-| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/hi/iot/backup/) |
+| `ui.opcuaServerEnabled` | bool: OPC UA सर्वर, बिल्ट-इन सर्विसेज़ समूह में। तुरंत लागू होता है; देखें [OPC UA सर्वर](/hi/edge/opc-ua-server/)। Edge और Gateway |
+| `ui.edgePublishEnabled` | bool: स्टोर-एंड-फ़ॉरवर्ड, Edge पब्लिशर के सहेजे गंतव्य का अपना स्विच। तुरंत लागू होता है; देखें [Sparkplug प्रकाशन और स्टोर-एंड-फ़ॉरवर्ड](/hi/edge/edge-publish/)। Edge और Gateway |
+| `ui.brokerEnabled` | bool: एम्बेडेड MQTT ब्रोकर। तुरंत लागू होता है; देखें [इन-बिल्ट MQTT ब्रोकर](/hi/iot/broker/) |
+| `ui.backupEnabled` | bool: डेटाबेस बैकअप, शेड्यूल और रूट। तुरंत लागू होता है; देखें [बैकअप और रिस्टोर](/hi/iot/backup/) |
 
-The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
+चार बिल्ट-इन सर्विसेज़ प्रविष्टियों में `state` (`running`, `off`, `idle`, या `restart` जब बदलाव अगली शुरुआत का इंतज़ार करे), `running`, `applies` (`live` या `restart`) और, निष्क्रिय के लिए, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`) भी होते हैं। जिस सर्विस से शुरू होने को कहा जाए और वह न हो सके (आपका चुना पोर्ट लिया हुआ है) वह वजह के साथ 400 देती है, और कुछ नहीं सहेजा जाता। चुनाव डेटाबेस में रहता है, `HOTLOOP_*_ENABLED` वेरिएबल पर भारी पड़ता है, और रीस्टार्ट और अपग्रेड के बाद भी रहता है।
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -2505,7 +2505,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-With no token configured, HotLoop makes one at its first start and keeps it in its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any other: it reads and writes, its writes go through the same Safe writes as everybody's, and they are audited as `mcp:<client name>`. The tools and resources are in [Agent access](/hi/iot/mcp/).
+कोई टोकन कॉन्फ़िगर न हो तो HotLoop पहली शुरुआत पर एक बना लेता है और उसे अपने डेटाबेस में रखता है (`hotloop mcp-token` उसे छापता है), इसलिए एंडपॉइंट कभी खुला नहीं होता। एजेंट किसी भी और कॉलर की तरह एक कॉलर है: वह पढ़ता और लिखता है, उसकी लिखाई सबकी उसी Safe writes से गुज़रती है, और वह `mcp:<client name>` के रूप में ऑडिट होती है। टूल और संसाधन [एजेंट एक्सेस](/hi/iot/mcp/) में हैं।
 
 ```
 POST /mcp

@@ -5,9 +5,9 @@ description: "انشر الأجهزة والوسوم المهيأة كمساحة
 
 يقوم خادم OPC UA في HotLoop، منذ الإصدار 4.13.0، بنشر الأجهزة والوسوم المهيأة في Gateway كمساحة عناوين OPC UA. وهكذا يستطيع عميل OPC UA من طرف ثالث، أو حزمة SCADA، أو HMI، أو أرشيف بيانات تاريخية، أو أداة اختبار مثل UaExpert أن يقرأ الوسوم الحية في Gateway دون أن يكتب أحد برنامج تشغيل لـ HotLoop للطرف الآخر.
 
-On by default (`HOTLOOP_OPCUA_SERVER_ENABLED`), in the binary and in the Helm chart. It comes up with HotLoop authentication on and a login of its own, `opcua-reader`, which HotLoop makes with a generated password that Settings shows an admin (`GET /api/opcua/server`); it can read tags and values and nothing else. With HotLoop authentication off there are no users to log in as, so the server idles and says so (it does not refuse to start). If 4840 is taken by another OPC UA server on the box it idles and says so; a port you chose that cannot be bound is an error: opening a listener on a plant network is something a deployment does. Default port 4840. In the Helm charts the Services always publish 4840 (`opcuaServer.service.port`) and point at the container's named port, so a pod on the node's network that has to listen elsewhere (`opcuaServer.port`, because a CODESYS runtime holds the node's 4840) is still dialed on 4840 through its Service.
+مفعّل افتراضيًا (`HOTLOOP_OPCUA_SERVER_ENABLED`)، في الملف التنفيذي وفي مخطط Helm. يبدأ والمصادقة في HotLoop مفعّلة وبتسجيل دخول خاص به، `opcua-reader`، ينشئه HotLoop بكلمة مرور مولَّدة تعرضها الإعدادات للمسؤول (`GET /api/opcua/server`)؛ ويستطيع قراءة الوسوم والقيم ولا شيء غير ذلك. وعندما تكون المصادقة في HotLoop معطّلة لا يوجد مستخدمون يُسجَّل الدخول بهم، فيبقى الخادم خاملًا ويقول ذلك (ولا يمتنع عن البدء). وإن كان 4840 مأخوذًا من خادم OPC UA آخر على الجهاز يبقى خاملًا ويقول ذلك؛ والمنفذ الذي اخترته ولا يمكن ربطه خطأ: فتح مستمع على شبكة مصنع شيء يقرره النشر. المنفذ الافتراضي 4840. في مخططات Helm تنشر Services دائمًا 4840 (`opcuaServer.service.port`) وتشير إلى المنفذ المسمّى في الحاوية، فيُبلَغ pod على شبكة العقدة يجب أن يستمع في مكان آخر (`opcuaServer.port`، لأن بيئة تشغيل CODESYS تحتفظ بـ 4840 للعقدة) على 4840 عبر Service الخاص به.
 
-**It reads and writes.** A client whose user holds `values.write` writes a tag marked writable, through Safe writes: see [Writing a tag](#writing-a-tag). It serves the history of every tag as well: see [History](#السجل).
+**يقرأ ويكتب.** العميل الذي يملك مستخدمه `values.write` يكتب وسمًا موسومًا بأنه قابل للكتابة، عبر Safe writes: انظر [كتابة وسم](#كتابة-وسم). ويخدم كذلك السجل التاريخي لكل وسم: انظر [السجل التاريخي](#السجل).
 
 ## ما الذي يُعرض
 
@@ -99,36 +99,36 @@ On by default (`HOTLOOP_OPCUA_SERVER_ENABLED`), in the binary and in the Helm ch
 
 التأخير قبل الحذف ليس زينة. فـ Browse في المكتبة يقرأ قائمة مراجع العقدة ثم يبحث عن كل هدف دون إمساك قفل بين الخطوتين، وإذا اختفى هدف في الأثناء يفشل تصفح *الأب* بـ `BadNodeIdUnknown`، وكأن الجهاز أو مجلد Objects غير موجود. كنا نحذف العقد فورًا في السابق، وكان العميل الذي يتصفح جهازًا أثناء إزالة وسم، أو يقرأ وسمًا أثناء تعديل جهازه، قد يُقال له إن عقدة حقيقية تمامًا غير موجودة.
 
-## Writing a tag
+## كتابة وسم
 
-A client writes a tag's value the way it writes any OPC UA variable. The write goes through the same Safe writes gate every other door uses (the web UI, the API, an automation, MCP), so there is one set of rules and one audit trail. (The one other method the server answers is GetSecurityKeys, for the account that holds `pubsub.keys`: see [Security Key Service](#security-key-service). It returns keys and writes nothing.)
+يكتب العميل قيمة الوسم كما يكتب أي متغير OPC UA. تمر الكتابة عبر بوابة Safe writes نفسها التي يمر بها كل باب آخر (واجهة الويب وAPI والأتمتة وMCP)، فثمة مجموعة قواعد واحدة وسجل تدقيق واحد. (الدالة الأخرى الوحيدة التي يجيب عنها الخادم هي GetSecurityKeys، للحساب الذي يملك `pubsub.keys`: انظر [Security Key Service](#security-key-service). تُرجع مفاتيح ولا تكتب شيئًا.)
 
-- the session's user must hold `values.write`, as `POST /api/write` needs. Such   a user is given the Operator role as well as Observer, and the node's   `UserAccessLevel` for that session then includes `CurrentWrite`. A viewer's   write is refused `BadUserAccessDenied`, and so is an anonymous session's;
-- the tag must be marked `writable`. A writable tag's node says so in its   `AccessLevel` (`CurrentWrite`) before a client tries, and any other tag   answers `BadNotWritable`;
-- `safety.allowWrites` decides whether anything can write at all (refused   `BadUserAccessDenied` when it is off), and the tag's range applies   (`BadOutOfRange`, never clamped);
-- a device that is not connected answers `BadNoCommunication`, and one that   takes the write and fails it answers `BadCommunicationError`;
-- every attempt, refused or not, is a row in the write audit with the user as   the actor and `opcua` as the source, and a certificate session writes as the   user its certificate is attached to.
+- يجب أن يملك مستخدم الجلسة `values.write`، كما يحتاج `POST /api/write`. يُعطى هذا المستخدم دور Operator إضافةً إلى Observer، ويشمل `UserAccessLevel` للعقدة في تلك الجلسة عندئذ `CurrentWrite`. تُرفض كتابة المشاهد بـ `BadUserAccessDenied`، وكذلك كتابة الجلسة المجهولة؛
+- يجب أن يكون الوسم موسومًا بـ `writable`. تقول عقدة الوسم القابل للكتابة ذلك في `AccessLevel` الخاص بها (`CurrentWrite`) قبل أن يحاول العميل، وكل وسم آخر يجيب `BadNotWritable`؛
+- يقرر `safety.allowWrites` هل يمكن كتابة أي شيء أصلًا (ترفض بـ `BadUserAccessDenied` عندما يكون معطّلًا)، ويسري نطاق الوسم (`BadOutOfRange`، ولا يُقصَّ أبدًا)؛
+- الجهاز غير المتصل يجيب `BadNoCommunication`، والذي يأخذ الكتابة ويُفشلها يجيب `BadCommunicationError`؛
+- كل محاولة، مرفوضة أو لا، صف في تدقيق الكتابة مع المستخدم فاعلًا و`opcua` مصدرًا، وجلسة الشهادة تكتب بوصفها المستخدم المرتبطة به شهادتها.
 
-Values are in engineering units, as they are read: a tag scaled by 0.1 takes `80.5` and the device gets register 805. The property nodes (engineering units and range) and the history cannot be written.
+القيم بوحدات هندسية، كما تُقرأ: الوسم المقيَّس بـ 0.1 يأخذ `80.5` ويحصل الجهاز على السجل 805. عقد الخصائص (الوحدات الهندسية والنطاق) والسجل التاريخي لا يمكن كتابتها.
 
 ## Security Key Service
 
-The server is also a Security Key Service for OPC UA PubSub (OPC 10000-14, section 8). A publisher or a subscriber, HotLoop's or anyone's, calls `GetSecurityKeys` on the PublishSubscribe object (`ns=0;i=14443`, method `ns=0;i=15215`) with a SecurityGroupId, a StartingTokenId (0 for the current key) and how many future keys it wants, and gets the policy, the first SecurityTokenId, the keys and the time to the next one. The keys rotate on their lifetime; see [Native drivers](/ar/iot/protocols/#opc-ua-pubsub-uadp) for the groups (`HOTLOOP_UADP_SKS_ENABLED`, on, and `HOTLOOP_UADP_SKS_GROUPS`) and for how a HotLoop publisher and subscriber fetch them.
+الخادم أيضًا Security Key Service لـ OPC UA PubSub (OPC 10000-14، القسم 8). يستدعي ناشر أو مشترك، من HotLoop أو من غيره، `GetSecurityKeys` على كائن PublishSubscribe (`ns=0;i=14443`، والدالة `ns=0;i=15215`) مع SecurityGroupId وStartingTokenId (0 للمفتاح الحالي) وعدد المفاتيح المستقبلية التي يريدها، ويحصل على السياسة وأول SecurityTokenId والمفاتيح والزمن حتى المفتاح التالي. تتناوب المفاتيح بحسب عمرها؛ انظر [برامج التشغيل الأصيلة](/ar/iot/protocols/#opc-ua-pubsub-uadp) للمجموعات (`HOTLOOP_UADP_SKS_ENABLED`، مفعّل، و`HOTLOOP_UADP_SKS_GROUPS`) ولكيفية جلب ناشر HotLoop ومشتركه لها.
 
-Who may call it:
+من يستطيع استدعاءها:
 
-- a session on a **Sign and Encrypt** channel, as the specification asks; any other channel   gets `BadSecurityModeInsufficient`;
-- a HotLoop user who can sign in over OPC UA (tags.read and values.read) **and** holds   `pubsub.keys`. The admin role holds every permission; any other user is given   `pubsub.keys` in an explicit permission list (`users.manage`). The user's session has   the SecurityKeyServerAccess role, which holds Call and nothing else; the account is an   Observer besides, so it browses and reads what an Observer does;
-- for the groups the group's `users` list names, or any group when it names none. A group   that does not exist is answered `BadUserAccessDenied`, the same as one the user may not   have.
+- جلسة على قناة **Sign and Encrypt**، كما تطلب المواصفة؛ وأي قناة أخرى تحصل على `BadSecurityModeInsufficient`؛
+- مستخدم HotLoop يستطيع تسجيل الدخول عبر OPC UA (tags.read وvalues.read) **و**يملك `pubsub.keys`. دور admin يملك كل صلاحية؛ وأي مستخدم آخر يُعطى `pubsub.keys` في قائمة صلاحيات صريحة (`users.manage`). جلسة المستخدم لها الدور SecurityKeyServerAccess الذي يملك Call ولا شيء غيره؛ والحساب Observer أيضًا، فيتصفح ويقرأ ما يقرؤه Observer؛
+- للمجموعات التي تسمّيها قائمة `users` للمجموعة، أو لأي مجموعة عندما لا تسمّي شيئًا. المجموعة التي لا وجود لها تُجاب بـ `BadUserAccessDenied`، مثل مجموعة لا يحق للمستخدم أن تكون له.
 
-This is the one method the server answers. Every call that returns keys is in the system log with the user and the group.
+هذه هي الدالة الوحيدة التي يجيب عنها الخادم. كل استدعاء يُرجع مفاتيح يُسجَّل في سجل النظام مع المستخدم والمجموعة.
 
 ## السجل
 
 كل عقدة وسم تُؤرشَف تاريخيًا وتحمل مستوى الوصول HistoryRead. ويجيب الخادم عن خدمة HistoryRead في OPC UA من سجل HotLoop نفسه، وهي القراءات نفسها التي يخدمها `/api/history`، فيقرأ العميل على الطرف الآخر من اتصال OPC UA ما احتفظ به Gateway دون قاعدة بيانات ثانية. يحتاج المستخدم إلى ما تحتاجه قراءة القيمة (`tags.read` و`values.read`)، ويُتحقق منه كما يُتحقق في قراءة القيمة، لمستخدم الجلسة، وليس مرة واحدة عند تسجيل الدخول.
 
 - **Raw** (`ReadRawModifiedDetails`): القراءات في نافذة، لكل منها جودتها الخاصة كحالة وطابعها الزمني الخاص. البداية قبل النهاية تقرأ للأمام، والبداية بعد النهاية تقرأ للخلف، الأحدث أولًا. تُدرج البداية وتُستثنى النهاية (OPC UA 10000-11، القسم 4.6)، إلا إذا طلب العميل الحدود، فتُضاف القراءة عند البداية أو قبلها وأول قراءة خارج النافذة عند النهاية. `NumValuesPerNode` هو عدد ما يعيده استدعاء واحد لعقدة؛ وما زاد على ذلك، أو على 10,000، يأتي في صفحات، لكل صفحة نقطة متابعة صالحة خمس دقائق ولاستخدام واحد (يُحتفظ بحد أقصى 1,000 في وقت واحد). والنافذة التي لا شيء فيها هي `Good_NoData`. ويُرفض السجل المعدَّل (`BadHistoryOperationUnsupported`): لا يُعدَّل هنا شيء ولا يُحذف أبدًا.
-- **Processed** (`ReadProcessedDetails`): Average, Minimum, Maximum, Count,   Start, End and Total, over intervals of `ProcessingInterval` from the start   time, by Reading quality (README, "Reading quality"): only good readings   with a finite number count. An interval with none is `Good_NoData` (Count   says 0), and one with readings left out reads `Uncertain_DataSubNormal`, so   the number is never better than what was in it. Another aggregate is refused   for that node (`BadAggregateNotSupported`), a string tag has none, and a   window of more than 10,000 intervals or 500,000 readings is refused   (`BadTooManyOperations`) rather than cut short. Only a forward window with   both ends is answered.
+- **Processed** (`ReadProcessedDetails`): Average وMinimum وMaximum وCount وStart وEnd وTotal، على فترات من `ProcessingInterval` من وقت البداية، بحسب جودة القراءة (README، "جودة القراءة"): لا تُحتسب إلا القراءات الجيدة ذات الرقم المنتهي. الفترة التي ليس فيها شيء هي `Good_NoData` (يقول Count إنها 0)، والتي تُركت منها قراءات تُقرأ `Uncertain_DataSubNormal`، فلا يكون الرقم أفضل من ما كان فيها أبدًا. المجمّع الآخر يُرفض لتلك العقدة (`BadAggregateNotSupported`)، والوسم النصي لا مجمّع له، والنافذة التي فيها أكثر من 10,000 فترة أو 500,000 قراءة تُرفض (`BadTooManyOperations`) بدل أن تُقطع. لا تُجاب إلا نافذة أمامية لها الطرفان.
 - **At time** (`ReadAtTimeDetails`): ما كان يحمله الوسم في كل وقت، أي آخر قراءة له عند ذلك الوقت أو قبله، مختومة بالوقت المطلوب. لا يستكمل أبدًا، لأن القراءة قيمة أخذها شخص ما؛ والوقت الذي يسبق أول قراءة للوسم هو `Bad_NoData`.
 - **الأحداث** لا تُخدَّم: `BadHistoryOperationUnsupported`. وليس للجهاز أو أي كائن آخر سجل كذلك، وعقدة الخاصية (`EngineeringUnits`، `EURange`) لا تحمل HistoryRead.
 
@@ -187,7 +187,7 @@ This is the one method the server answers. Every call that returns keys is in th
 
 **تُفحص الصلاحيات عند الاستخدام، وليس عند تسجيل الدخول فقط.** تطلب المكتبة أدوار الجلسة عند كل تصفح وقراءة وعينة اشتراك؛ وتُجاب من ذاكرة مؤقتة قصيرة العمر (10 ث) لقاعدة بيانات المستخدمين. المستخدم الذي يُعطَّل أو يُحذف أو تُسحب صلاحياته يفقد الوصول على جلسة قائمة خلال ذلك الفاصل، وتتحول عناصره المراقَبة إلى Bad، بدل أن يكون ذلك عند إعادة اتصال عميله في المرة التالية. والبحث الذي يفشل يُحتسب "لا".
 
-**Anonymous sessions are off** (`HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS`) and no anonymous token is offered unless opted into, with a startup warning. X.509 user identity tokens are on, and are offered unless `HOTLOOP_OPCUA_SERVER_ALLOW_X509` is set to `false` (see [X.509 user certificates](#x509-user-certificates)). If HotLoop's own authentication is off (`HOTLOOP_AUTH_INSECURE`) there are no users to log in as, and the server refuses to start unless anonymous access is opted into.
+**الجلسات المجهولة معطّلة** (`HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS`) ولا يُعرض رمز مجهول ما لم يُفعَّل، مع تحذير عند البدء. رموز هوية المستخدم X.509 مفعّلة وتُعرض ما لم يُضبط `HOTLOOP_OPCUA_SERVER_ALLOW_X509` على `false` (انظر [شهادات المستخدم X.509](#شهادات-المستخدم-x509)). إذا كانت مصادقة HotLoop نفسها معطّلة (`HOTLOOP_AUTH_INSECURE`) فلا يوجد مستخدمون يُسجَّل الدخول بهم، ويمتنع الخادم عن البدء ما لم يُفعَّل الوصول المجهول.
 
 يُسجَّل تسجيل الدخول الناجح في سجل النظام كما يُسجَّل تسجيل دخول HTTP. وتُسجَّل محاولات الدخول الفاشلة في سجل العملية فقط، مع السبب، حتى لا يستطيع متصل غير موثَّق أن يملأ مسار التدقيق. تعمل أربعة فحوص لكلمات المرور كحد أقصى في وقت واحد، لأن كل فحص مقارنة bcrypt بطيئة عمدًا ولا يوجد في OPC UA ما يعادل محدِّد المعدل الموضوع أمام HTTP؛ وفيما عدا ذلك لا يوجد قفل ولا تحديد معدل، كما في تسجيل دخول HTTP.
 
@@ -195,29 +195,29 @@ This is the one method the server answers. Every call that returns keys is in th
 
 **تنجح كلمات المرور بأي طول يقبله HotLoop، حتى 72 بايت (حد bcrypt).** في الإصدارات السابقة كانت كلمة مرور من 65 إلى 72 بايت تسجّل الدخول إلى واجهة الويب ولا تسجّله هنا (`BadIdentityTokenRejected`). كان الطول يحسب كلمة المرور زائد nonce الخادم البالغ 32 بايت، فكانت كلمة المرور تتوقف عند 64 بايت. لا شيء في RSA ولا في المواصفة يطلب ذلك: يُشفَّر الرمز في ما يلزم من كتل ويقرؤها المفكّك كلها أصلًا. والفحص الآن أن يكون الطول 32 على الأقل وألا يزيد على البايتات التي فُكّ تشفيرها فعلًا، وهذا ما كان الفحص موجودًا لضمانه، لأنه يحدد حجم المخزن المؤقت الذي يُنشأ بعده. والطول الذي يدّعي أكثر مما وصل يظل مرفوضًا، فلا يستطيع عميل أن يجعل الخادم يخصص ما لم يرسله. وفرع `main` الأصلي (فُحص في 2026-11-16) لا يزال فيه الحد؛ والتغيير مقترح عليه كطلب سحب من HotLoop-io/opcua.
 
-**RsaEncryptedSecret, the format OPC UA asks for over 64 bytes.** OPC 10000-4 7.40.4 says a client encrypts a password longer than 64 bytes on an RSA security policy as an RsaEncryptedSecret (7.40.2.4), not in the legacy format. The OPC Foundation's own client does exactly that, and so does HotLoop's OPC UA client now. The server reads both. It looks at the start of the token first: an RsaEncryptedSecret is checked for its security policy, its certificate, its signing time, its signature, its padding and the session's nonce, and gives up the password only when all of them hold; anything else goes to the legacy decoder, so a client that sends the legacy format over 64 bytes still signs in. Every RSA policy is covered, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` and `Aes256_Sha256_RsaPss`, and `Basic128Rsa15` and `Basic256` when they are switched on. It is proved against the OPC Foundation's Reference Server and ConsoleReferenceClient (UA-.NETStandard 2.0.2) in both directions, with a user whose password is 10, 64, 65, 72, 100 and 200 bytes.
+**RsaEncryptedSecret، الصيغة التي يطلبها OPC UA لما يزيد على 64 بايت.** يقول OPC 10000-4 7.40.4 إن العميل يشفّر كلمة مرور أطول من 64 بايت على سياسة أمان RSA بوصفها RsaEncryptedSecret (7.40.2.4)، لا بالصيغة القديمة. عميل OPC Foundation نفسه يفعل ذلك بالضبط، وكذلك عميل OPC UA في HotLoop الآن. يقرأ الخادم الاثنتين. ينظر أولًا إلى بداية الرمز: يُفحص RsaEncryptedSecret لسياسة أمانه وشهادته ووقت توقيعه وتوقيعه وحشوه وnonce الجلسة، ولا يسلّم كلمة المرور إلا إذا صحّ كل ذلك؛ وأي شيء آخر يذهب إلى مفكّك الترميز القديم، فالعميل الذي يرسل الصيغة القديمة فوق 64 بايت يسجّل الدخول مع ذلك. كل سياسة RSA مشمولة، `Basic256Sha256` و`Aes128_Sha256_RsaOaep` و`Aes256_Sha256_RsaPss`، وكذلك `Basic128Rsa15` و`Basic256` عندما تكون مفعّلة. وهو مُثبَت مقابل Reference Server وConsoleReferenceClient من OPC Foundation (UA-.NETStandard 2.0.2) في الاتجاهين، مع مستخدم كلمة مروره 10 و64 و65 و72 و100 و200 بايت.
 
-### X.509 user certificates
+### شهادات المستخدم X.509
 
-A client can sign in with a certificate instead of a password. On by default (`HOTLOOP_OPCUA_SERVER_ALLOW_X509`, chart `opcuaServer.allowX509`): the server offers the Certificate user token on its secured endpoints and says so at start. Set it to `false` and no endpoint offers one and a certificate login is refused.
+يستطيع العميل تسجيل الدخول بشهادة بدل كلمة مرور. مفعّل افتراضيًا (`HOTLOOP_OPCUA_SERVER_ALLOW_X509`، مخطط `opcuaServer.allowX509`): يعرض الخادم رمز المستخدم Certificate على نقاط اتصاله المؤمَّنة ويقول ذلك عند البدء. اضبطه على `false` فلا تعرض أي نقطة اتصال واحدًا ويُرفض تسجيل الدخول بالشهادة.
 
-**How a certificate maps to a user.** An admin attaches the certificate to a HotLoop user: Settings, OPC UA certificates, Attach a certificate (or the API, `POST /api/users/{username}/certificates`, or the `add_user_certificate` MCP tool). The registry keeps the public certificate, its SHA-256 thumbprint, who attached it and when, whether it is revoked, and when it last signed in. A client that presents it and proves it holds the private key signs in **as that user**. Nothing else is configured and nothing about the certificate itself is trusted: the common name is not looked at, there is no CA to operate, and a certificate nobody attached does nothing.
+**كيف تُربط الشهادة بمستخدم.** يربط المسؤول الشهادة بمستخدم HotLoop: الإعدادات، شهادات OPC UA، ربط شهادة (أو API، `POST /api/users/{username}/certificates`، أو أداة MCP `add_user_certificate`). يحتفظ السجل بالشهادة العامة وبصمتها SHA-256 ومن ربطها ومتى وهل هي ملغاة ومتى سجّلت الدخول آخر مرة. العميل الذي يقدّمها ويثبت أنه يملك المفتاح الخاص يسجّل الدخول **بوصفه ذلك المستخدم**. لا يُضبط شيء آخر ولا يُوثق بشيء في الشهادة نفسها: الاسم الشائع لا يُنظر فيه، ولا توجد CA لتشغيلها، والشهادة التي لم يربطها أحد لا تفعل شيئًا.
 
-**إثبات المفتاح.** تتحقق المكتبة من توقيع الرمز على شهادة الخادم وnonce الجلسة، وهو ما لا يستطيع صنعه إلا حائز المفتاح الخاص؛ والشهادة المقدَّمة بتوقيع من مفتاح آخر تُرفض.
+**ما يحمله الرمز.** قد يرسل العميل شهادته متبوعة بالشهادات التي أصدرتها؛ والأولى هي الشهادة التي رُبطت، وما عداها يُتجاهل.
 
-**Proof of the key.** The library checks the token's signature over the server certificate and the session nonce, which only the holder of the private key can make; a certificate presented with a signature from another key is refused.
+**إثبات المفتاح.** تفحص المكتبة توقيع الرمز على شهادة الخادم وnonce الجلسة، وهو ما لا يستطيع صنعه إلا حامل المفتاح الخاص؛ والشهادة المقدَّمة بتوقيع من مفتاح آخر تُرفض.
 
-**What it may do.** Exactly what the user may do. The sign-in needs the user to be enabled and to hold `tags.read` and `values.read`, the same pair as a password login, and the session is checked every 10 seconds like one: a user who is disabled or loses the permission loses a live certificate session within that interval. It writes like a password session does: as the user, and only where that user holds `values.write` (see [Writing a tag](#writing-a-tag)).
+**ما يستطيع فعله.** بالضبط ما يستطيعه المستخدم. يتطلب تسجيل الدخول أن يكون المستخدم مفعّلًا وأن يملك `tags.read` و`values.read`، الزوج نفسه كتسجيل الدخول بكلمة مرور، وتُفحص الجلسة كل 10 ثوانٍ مثلها: المستخدم الذي يُعطَّل أو يفقد الصلاحية يفقد جلسة شهادة حية خلال تلك الفترة. يكتب كما تكتب جلسة كلمة المرور: بوصفه المستخدم، وفقط حيث يملك ذلك المستخدم `values.write` (انظر [كتابة وسم](#كتابة-وسم)).
 
-**Refused, with a reason in the log.** A certificate that is not registered, is revoked, has expired, is not valid yet, or whose user is gone, disabled or without the permission gets `BadUserAccessDenied`, the same answer for all of them, so a client learns nothing about which. The reason goes to the process log and the audit trail.
+**مرفوضة، مع سبب في السجل.** الشهادة غير المسجَّلة، أو الملغاة، أو المنتهية، أو التي لم تصبح صالحة بعد، أو التي مستخدمها غير موجود أو معطّل أو بلا الصلاحية، تحصل على `BadUserAccessDenied`، الجواب نفسه للجميع، فلا يتعلم العميل شيئًا عن أيها كان. يذهب السبب إلى سجل العملية وإلى سجل التدقيق.
 
-**Revoking.** Revoke it on the same screen (or `POST .../{thumbprint}/revoke`). It stops signing in at once and a session open with it ends within 10 seconds. A revoked certificate stays listed, with who revoked it and when, so a refused login reads "revoked" and not "unknown"; delete it to forget it. Backups carry the registry, revocations included.
+**الإلغاء.** ألغِها في الشاشة نفسها (أو بـ `POST .../{thumbprint}/revoke`). تتوقف عن تسجيل الدخول فورًا وتنتهي جلسة مفتوحة بها خلال 10 ثوانٍ. تبقى الشهادة الملغاة في القائمة، مع من ألغاها ومتى، فيُقرأ تسجيل الدخول المرفوض "ملغاة" لا "غير معروفة"؛ احذفها لتنسَها. تحمل النسخ الاحتياطية السجل، بما فيه الإلغاءات.
 
-**Audit.** Every certificate sign-in is a logbook entry (category auth) naming the user, the certificate's thumbprint and subject, and the client application. Every refusal is one too, with the reason. A client retrying the same refusal writes one entry a minute for that certificate and reason, not one a try; every refusal is still in the process log. Attaching, revoking and deleting a certificate are entries with who did it. The private key is never in any of them, and HotLoop never has one: only public certificates are sent or stored.
+**التدقيق.** كل تسجيل دخول بشهادة هو مدخل في سجل الأحداث (الفئة auth) يسمّي المستخدم وبصمة الشهادة وموضوعها وتطبيق العميل. وكل رفض كذلك، مع السبب. العميل الذي يعيد الرفض نفسه يكتب مدخلًا واحدًا في الدقيقة لتلك الشهادة وذلك السبب، لا مدخلًا لكل محاولة؛ وكل رفض يبقى في سجل العملية. ربط الشهادة وإلغاؤها وحذفها مدخلات مع من فعل ذلك. المفتاح الخاص ليس في أي منها، ولا يملك HotLoop أي مفتاح منها: لا تُرسل ولا تُخزَّن إلا الشهادات العامة.
 
-**Not the application trust list.** A client application certificate in `<PKI_DIR>/trusted/` lets the client open a secure channel; it is not a login. A user certificate is a different object: a person's, attached to a user. One certificate can serve as both on the client side, but the server treats them as two acts.
+**ليست قائمة الثقة بالتطبيقات.** شهادة تطبيق العميل في `<PKI_DIR>/trusted/` تتيح للعميل فتح قناة آمنة؛ وهي ليست تسجيل دخول. شهادة المستخدم كائن آخر: شهادة شخص، مربوطة بمستخدم. قد تؤدي شهادة واحدة الغرضين في جهة العميل، لكن الخادم يعاملهما بوصفهما فعلين.
 
-**HotLoop's own client** signs in this way too: see `userCertificate` and `userPrivateKey` in [Native drivers](/ar/iot/protocols/#opc-ua).
+**عميل HotLoop نفسه** يسجّل الدخول بهذه الطريقة أيضًا: انظر `userCertificate` و`userPrivateKey` في [برامج التشغيل الأصيلة](/ar/iot/protocols/#opc-ua).
 
 ### تشخيصات الخادم أُزيلت
 
@@ -261,7 +261,7 @@ A client can sign in with a certificate instead of a password. On by default (`H
 في جانب HotLoop، قبل Ignition:
 
 1. فعّل الخادم واضبط `HOTLOOP_OPCUA_SERVER_ENDPOINT_HOST` على الاسم الذي يصل به Ignition إلى Gateway. يظهر هذا الاسم في كل عنوان URL لنقطة نهاية يعلنه الخادم وفي شهادته.
-2. Create a HotLoop user for Ignition with the **viewer** role (an admin does it    with `POST /api/users`; see [Authentication and users](/ar/iot/authentication/)). Any role with `tags.read` and    `values.read` signs in. Give it `values.write` as well (the operator role has    it) and Ignition can write the tags marked writable.
+2. أنشئ مستخدم HotLoop لـ Ignition بدور **viewer** (يفعل المسؤول ذلك بـ `POST /api/users`؛ انظر [المصادقة والمستخدمون](/ar/iot/authentication/)). أي دور فيه `tags.read` و`values.read` يسجّل الدخول. أعطه `values.write` أيضًا (دور operator يملكه) فيستطيع Ignition كتابة الوسوم الموسومة بأنها قابلة للكتابة.
 
 في Ignition Gateway (واجهة الويب على المنفذ 8088):
 
@@ -306,9 +306,9 @@ A client can sign in with a certificate instead of a password. On by default (`H
 
 لا تُقدَّم `None` ما لم يُضبط `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE`، ولم تُجرَّب.
 
-## Switching it off and on
+## إيقافه وتشغيله
 
-An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.opcuaServerEnabled`, true or false). Off closes the port at once and disconnects every client, and a client that tries is refused; on opens it again and it serves the live tags, with no restart. The choice is kept in the database, wins over `HOTLOOP_OPCUA_SERVER_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (its port is taken, or HotLoop sign-in is off and there are no users to log in as). Every change is on the record in the system log with who made it.
+يوقفه المسؤول أو يعيد تشغيله من الإعدادات، الخدمات المدمجة، أو بـ `save_settings` في MCP (`ui.opcuaServerEnabled`، true أو false). الإيقاف يغلق المنفذ فورًا ويقطع كل عميل، والعميل الذي يحاول يُرفض؛ والتشغيل يفتحه من جديد ويخدم الوسوم الحية، دون إعادة تشغيل. يُحفظ الاختيار في قاعدة البيانات ويتقدم على `HOTLOOP_OPCUA_SERVER_ENABLED` ويبقى عبر إعادة التشغيل والترقية؛ والمتغير ليس إلا الافتراضي لتثبيت لم يختر قط. يعرض المدخل هل هو يعمل، وعندما يكون مفعّلًا ولا يعمل، لماذا (منفذه مأخوذ، أو تسجيل الدخول في HotLoop معطّل ولا يوجد مستخدمون يُسجَّل الدخول بهم). كل تغيير مسجَّل في سجل النظام مع من أجراه.
 
 ## الإعداد
 
@@ -324,7 +324,7 @@ An admin turns it off or back on from Settings, Built-in services, or with MCP's
 | `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE` | `false` | يقدّم سياسة الأمان None. يُحذَّر منه عند البدء |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS` | `false` | يقبل جلسات بلا هوية. يُحذَّر منه عند البدء |
 | `HOTLOOP_OPCUA_SERVER_TRUST_ALL_CLIENT_CERTS` | `false` | يتخطى الموافقة على شهادات العملاء. يُحذَّر منه عند البدء |
-| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `true` | Offer the Certificate user token: a client signs in with a certificate attached to a user ([X.509 user certificates](#x509-user-certificates)). Noted at startup |
+| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `true` | يعرض رمز المستخدم Certificate: يسجّل العميل الدخول بشهادة مربوطة بمستخدم ([شهادات المستخدم X.509](#شهادات-المستخدم-x509)). يُسجَّل عند البدء |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` | `false` | يقدّم السياستين المهملتين `Basic128Rsa15` و`Basic256` لعميل قديم ([النقل](#النقل)). يُحذَّر منه عند البدء |
 | `HOTLOOP_OPCUA_SERVER_MAX_SESSIONS` | `20` | 0 = بلا حد |
 | `HOTLOOP_OPCUA_SERVER_MAX_SUBSCRIPTIONS` | `200` | 0 = بلا حد |
