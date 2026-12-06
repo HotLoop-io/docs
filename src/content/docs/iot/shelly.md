@@ -5,14 +5,9 @@ description: "Add a Shelly of any generation by address. Every switch, light, sh
 editUrl: false
 ---
 
-Plug a Shelly in, give HotLoop its address, and every switch, light, shutter,
-input, power meter and sensor it has shows up as a tag, with no broker and no
-cloud in between. Flip a relay at the wall and HotLoop knows in the same moment.
+Plug a Shelly in and give HotLoop its address. Every switch, light, shutter, input, power meter and sensor it has shows up as a tag. There is no broker and no cloud in between. Flip a relay at the wall and HotLoop knows in the same moment.
 
-Every generation works: Gen2, Gen3 and Gen4 devices speak HotLoop's native
-connection (an HTTP call and a live websocket), and the original Gen1 devices
-(the Shelly 1, 1PM, 2.5, Plug S, Dimmer and the rest of the first range) are read
-over their own HTTP interface.
+Every generation works. Gen2, Gen3 and Gen4 devices speak HotLoop's native connection (an HTTP call and a live websocket). The original Gen1 devices are read over their own HTTP interface. That covers the Shelly 1, 1PM, 2.5, Plug S, Dimmer and the rest of the first range.
 
 ## Add one
 
@@ -36,23 +31,15 @@ over their own HTTP interface.
 | Sensors | `temperature`, `humidity`, `illuminance`, `smoke`, `flood`, battery level |
 | The device | `sys.uptime`, `wifi.rssi` |
 
-A field a device does not send is not made a tag, so a Shelly with no power meter
-has no power tags.
+A field a device does not send is not made a tag. So a Shelly with no power meter has no power tags.
 
 Energy counters from a Gen1 device (which count Watt-minutes) are given in Wh like
 every other.
 
 ## Control
 
-Arm a tag for writing and HotLoop sends the command through Safe writes like any
-other write: a switch or relay's `output`, a light's `output` and `brightness`, a
-cover's `current_pos`, a thermostat's target. Writing a value the device would refuse
-(a brightness of 140) is refused before it leaves.
+Arm a tag for writing and HotLoop sends the command through Safe writes like any other write. That covers a switch or relay's `output` and a light's `output` and `brightness`. It covers a cover's `current_pos` and a thermostat's target. Writing a value the device would refuse (a brightness of 140) is refused before it leaves.
 
 ## The moment it happens
 
-A Gen2 or later Shelly keeps a websocket open to HotLoop. A change in any component
-reaches the tag at once, a button press ("input:0 double push") is in the logbook
-under the device, and while the websocket is up the regular poll costs the Shelly
-nothing. If the websocket drops, HotLoop reads the device over HTTP until it is back,
-so a tag never goes stale for a reason nobody saw.
+A Gen2 or later Shelly keeps a websocket open to HotLoop. A change in any component reaches the tag at once. A button press ("input:0 double push") is in the logbook under the device. While the websocket is up, the regular poll costs the Shelly nothing. If the websocket drops, HotLoop reads the device over HTTP until it is back. So a tag never goes stale for a reason nobody saw.

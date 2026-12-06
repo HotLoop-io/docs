@@ -13,47 +13,26 @@ sidebar:
 HotLoop core 4.25.7 is the latest release, and it does not have what this page describes yet. An install from 4.25.7 will not match this page.
 :::
 
-Plenty of equipment speaks lines of text or simple frames over a socket or a serial
-port: AV receivers, projectors, displays, matrix switchers, lighting processors, pool
-and alarm controllers. HotLoop has one driver for all of them, `serialdef`, and the
-protocol is not in the driver. It is a **definition** written inside HotLoop: a small
-YAML file for the framing, an optional sandboxed Lua script for what a template cannot
-say, and test vectors that must pass before it is saved. About twenty-five families
-ship. Anybody can write one, add it, and share it.
+Plenty of equipment speaks lines of text or simple frames over a socket or a serial port. That includes AV receivers, projectors, displays, matrix switchers, lighting processors, and pool and alarm controllers. HotLoop has one driver for all of them, `serialdef`, and the protocol is not in the driver. It is a **definition** written inside HotLoop. It has a small YAML file for the framing. It has an optional sandboxed Lua script for what a template cannot say. It has test vectors that must pass before it is saved. About twenty-five families ship. Anybody can write one, add it, and share it.
 
 ## Add a device
 
 1. Add a device with the protocol `serialdef`.
-2. The address says where and how:
+2. The address says where and how, as this table shows:
 
-   | Address | What it does |
-   |---|---|
-   | `192.168.1.40` or `192.168.1.40:23` | a text protocol on a socket, on the definition's port when none is given |
-   | `tcp://host:4999` | the same, said out loud; also a serial adapter in its plain socket mode |
-   | `rfc2217://host:4001` | a serial port on a network adapter that speaks RFC 2217. The baud rate, data bits, parity and stop bits are sent to the adapter, so the definition's settings reach the line |
-   | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | a serial port of this box, such as a USB adapter |
+| Address | What it does |
+|---|---|
+| `192.168.1.40` or `192.168.1.40:23` | a text protocol on a socket, on the definition's port when none is given |
+| `tcp://host:4999` | the same, said out loud; also a serial adapter in its plain socket mode |
+| `rfc2217://host:4001` | a serial port on a network adapter that speaks RFC 2217. The baud rate, data bits, parity and stop bits are sent to the adapter, so the definition's settings reach the line |
+| `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | a serial port of this box, such as a USB adapter |
 
-3. The options: `{"definition":"denon-avr-telnet"}`. All of them:
-   `definition` (the id), `version` (pin a version; empty is the newest),
-   `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`, to override the
-   definition's own line settings), `username`, `password` and `setId` (handed to the
-   definition's script as `opts.username`, `opts.password` and `opts.id`), and
-   `staleSeconds` (a state older than that reads bad).
-4. Tags. The address of a tag is a **state** the definition reads (`power`, `volume`),
-   or an **action** it can send (`action:power_on`, or `action:output_set?id=3` with fixed
-   parameters). A state is read-only unless an action in the definition says it `sets`
-   it, and then writing the tag sends that action with the value written. Browse lists
-   every state and action of the definition.
+3. The options: `{"definition":"denon-avr-telnet"}`. All of them follow. `definition` is the id. `version` pins a version, and empty is the newest. `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) overrides the definition's own line settings. `username`, `password` and `setId` go to the definition's script. It reads them as `opts.username`, `opts.password` and `opts.id`. `staleSeconds` makes a state older than that read bad.
+4. Tags. The address of a tag is a **state** the definition reads (`power`, `volume`). Or it is an **action** the definition can send. Examples are `action:power_on` and `action:output_set?id=3` with fixed parameters. A state is read-only unless an action in the definition says it `sets` it. Then writing the tag sends that action with the value written. Browse lists every state and action of the definition.
 
-The same definition runs unchanged over a socket, a network serial adapter and a USB
-serial port: only the address (and the line settings) change. A line that is up with a
-device that has gone silent is called down once it has said nothing for three times its
-slowest poll, and the runtime reconnects, as it does for every driver.
+The same definition runs unchanged over a socket, a network serial adapter and a USB serial port. Only the address (and the line settings) change. A line that is up with a device that has gone silent is called down. That happens once the device has said nothing for three times its slowest poll. The runtime then reconnects, as it does for every driver.
 
-Modbus is not a text protocol, and HotLoop's Modbus driver already speaks Modbus TCP,
-RTU and RTU tunnelled over TCP, so an adapter in its Modbus mode (a USR-W610, a Waveshare
-gateway, an Elfin EW11) is a Modbus device. The text driver is for the adapter's raw and
-RFC 2217 modes.
+Modbus is not a text protocol. HotLoop's Modbus driver already speaks Modbus TCP, RTU and RTU tunnelled over TCP. So an adapter in its Modbus mode (a USR-W610, a Waveshare gateway, an Elfin EW11) is a Modbus device. The text driver is for the adapter's raw and RFC 2217 modes.
 
 ## A definition
 
@@ -89,10 +68,7 @@ Everything a definition can say:
 
 * **transport**: `type`, `port`, `baud`, `data_bits`, `parity` (`none`, `even`, `odd`),
   `stop_bits`.
-* **framing**: `encoding`, `terminator`, `send_terminator`, `fixed_length`,
-  `idle_timeout_ms`, `max_frame` (default 4096; a line that never ends is cut here),
-  `gap_ms`, `reply_timeout_ms` (default 2000). A script `frame()` can frame what these
-  cannot.
+* **framing**: `encoding`, `terminator`, `send_terminator`, `fixed_length`, `idle_timeout_ms`, `max_frame`, `gap_ms` and `reply_timeout_ms`. `max_frame` defaults to 4096, and a line that never ends is cut there. `reply_timeout_ms` defaults to 2000. A script `frame()` can frame what these cannot.
 * **checksum**: a name, or `{type, encode: raw|hex, lower}`. It is appended to what is
   sent (before the terminator), and on what is received it is checked and removed. A frame
   with a wrong check is dropped and counted, and its states are not read. `verify: false`
@@ -100,34 +76,23 @@ Everything a definition can say:
 * **connect**: commands sent every time the session opens. **chat**: `{match, send}` pairs
   that answer a prompt the device leaves without ending the line (`login:`), once per session.
   **keepalive**: a poll sent only on a quiet line.
-* **polling**: `command` (literal text, with the checksum and terminator added) or `action`
-  (an action of the map), `every_s`, and `reply`, an expression the answer must match.
+* **polling**: `command` (literal text, checksum and terminator added) or `action` (an action of the map), `every_s`, and `reply`. `reply` is an expression the answer must match.
 * **map**: `action` rules (`format`, `param`, `sets`, `reply`) and `state` rules (`match`,
   `value`, `lookup`). A state name may carry what the match found: `state: "zone${1}_volume"`.
   Every state rule that matches a frame sets its state, so one frame can set several.
 * **discovery**: what is known about finding the device (`method`, `name`); it describes, and
   the address connects.
-* **tests**: test vectors. `{in, state}` feeds bytes (`in_hex` for binary) and checks the
-  states they give; `{in, ignored: true}` says they give none; `{in, dropped: true}` says the
-  frame is refused (a bad checksum); `{action, params, out}` checks the bytes an action sends.
+* **tests**: test vectors. The `{in, state}` vector feeds bytes (`in_hex` for binary) and checks the states they give. The `{in, ignored: true}` vector says they give none. The `{in, dropped: true}` vector says the frame is refused (a bad checksum). The `{action, params, out}` vector checks the bytes an action sends.
 * **script**: Lua, below.
 
-A key a definition uses that HotLoop does not know is an error, and so is every regular
-expression that does not compile, a format with a field it cannot fill, a checksum it does not
-have, and a definition with no test vectors. Every problem is reported, not the first.
+A key a definition uses that HotLoop does not know is an error. So is every regular expression that does not compile. So is a format with a field it cannot fill. So is a checksum it does not have. So is a definition with no test vectors. Every problem is reported, not the first.
 
 ## The Lua half
 
 For what YAML cannot say: a length-prefixed header, a checksum over part of a frame, a binary
-reply, JSON. The script is Lua 5.3, run by a Lua written in Go, with no cgo and no C library. Lua 5.3 has what a protocol needs: 64-bit integers, bit operators, `string.pack` and `string.unpack`. Every call into a script gets a budget of CPU ticks, memory and wall-clock time. The VM stops it the moment any is spent, wherever it is: a `while true do end`, a pattern match that never ends, a string doubled until the box runs out. The error says which. The frame is lost, and the driver and every other connection stay up.
+reply, JSON. The script is Lua 5.3, run by a Lua written in Go, with no cgo and no C library. Lua 5.3 has what a protocol needs: 64-bit integers and bit operators. It has `string.pack` and `string.unpack` too. Every call into a script gets a budget of CPU ticks, memory and wall-clock time. The VM stops it the moment any is spent, wherever it is. That covers a `while true do end` and a pattern match that never ends. It covers a string doubled until the box runs out. The error says which. The frame is lost, and the driver and every other connection stay up.
 
-A script sees `base`, `string`, `table`, `math` and `utf8`, and nothing else: no `io`, `os`,
-`package`, `debug`, `coroutine`, no `load`, `dofile`, `loadfile`, `require` or `print`. There is
-no file, no process, no network and no way to load more code. Its only way out is `hl`:
-`hl.sum8`, `hl.neg8`, `hl.xor8`, `hl.crc16_modbus`, `hl.crc16_xmodem`, `hl.crc32` (each returns
-the raw check bytes), `hl.md5`, `hl.sha256`, `hl.hex`, `hl.unhex`, `hl.json_decode`,
-`hl.json_encode` and `hl.log`. It is told about the device as `opts` (`opts.username`,
-`opts.password`, `opts.id`).
+A script sees `base`, `string`, `table`, `math` and `utf8`, and nothing else. It has no `io`, `os`, `package`, `debug` or `coroutine`. It has no `load`, `dofile`, `loadfile`, `require` or `print`. There is no file, no process, no network and no way to load more code. Its only way out is `hl`. It offers `hl.sum8`, `hl.neg8` and `hl.xor8`. It offers `hl.crc16_modbus`, `hl.crc16_xmodem` and `hl.crc32`. Each one returns the raw check bytes. It also offers `hl.md5`, `hl.sha256`, `hl.hex`, `hl.unhex`, `hl.json_decode`, `hl.json_encode` and `hl.log`. It is told about the device as `opts` (`opts.username`, `opts.password`, `opts.id`).
 
 The hooks, all optional, all global functions:
 
@@ -143,29 +108,15 @@ Limits per call: 5,000,000 ticks, 16 MiB and 250 ms.
 
 ## The editor and the live console
 
-**Build, Serial protocols** is the library: what ships, what this plant wrote or installed, with
-what each speaks, and who uses it. Open one to edit it. The definition is checked as it is typed:
-every problem, and every test vector run, as it would run in the driver. **A definition cannot be
-saved until its test vectors pass**, and saving always makes a new version (the version in the
-file must be higher than the newest). The ones that ship are read-only; copy one to change it.
+**Build, Serial protocols** is the library. It shows what ships, what this plant wrote or installed, what each speaks, and who uses it. Open one to edit it. The definition is checked as it is typed. Every problem shows, and every test vector runs as it would run in the driver. **A definition cannot be saved until its test vectors pass**. Saving always makes a new version, and the version in the file must be higher than the newest. The ones that ship are read-only; copy one to change it.
 
-The console is on the right of the editor. Give it an address and it connects with the draft, shows
-every byte sent and received (text and hex), every state the frames gave and every error, and sends
-text (the terminator and checksum are added; "exactly as typed" and hex are there too), an action
-with its parameters, and waits for a reply that matches an expression you give. Or attach to a
-device that already runs the definition, to watch and send through its own session (a serial port,
-or a device that allows one client, cannot be opened twice). The console sends bytes to equipment,
-so it is `protocols.console`, admin.
+The console is on the right of the editor. Give it an address and it connects with the draft. It shows every byte sent and received (text and hex), every state the frames gave and every error. It sends text (the terminator and checksum are added; "exactly as typed" and hex are there too). It sends an action with its parameters. It waits for a reply that matches an expression you give. Or attach to a device that already runs the definition, to watch and send through its own session. A serial port, or a device that allows one client, cannot be opened twice. The console sends bytes to equipment, so it is `protocols.console`, admin.
 
 ## Sharing
 
-A definition travels as a **bundle**: `GET /api/protocols/defs/{id}/bundle` makes the file,
-`POST /api/protocols/defs/import` installs one. A bundle carries a signature from a signer. The signers
-a node trusts are in the file `HOTLOOP_PROTOCOL_SIGNERS` names (one `name base64-ed25519-public-key` per
-line). A bundle whose signature checks is installed as **signed** and runs with the trust of the ones
-that ship. One with no signature is installed as **community**: it still runs, but in the sandbox with
-half the budget and with no credentials (`opts` holds only `id`), and wears the badge until a reviewer
-signs it. A signature that is there and wrong is refused. A user can always keep a definition private:
+A definition travels as a **bundle**. `GET /api/protocols/defs/{id}/bundle` makes the file. `POST /api/protocols/defs/import` installs one. A bundle carries a signature from a signer. The signers
+a node trusts are in the file `HOTLOOP_PROTOCOL_SIGNERS` names. It holds one `name base64-ed25519-public-key` per line. A bundle whose signature checks is installed as **signed** and runs with the trust of the ones
+that ship. One with no signature is installed as **community**. It still runs, but in the sandbox with half the budget and with no credentials (`opts` holds only `id`). It wears the badge until a reviewer signs it. A signature that is there and wrong is refused. A user can always keep a definition private:
 a definition saved here is the plant's own.
 
 ## What ships

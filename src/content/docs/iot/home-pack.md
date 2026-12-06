@@ -13,8 +13,7 @@ sidebar:
 HotLoop core 4.25.7 is the latest release, and it does not have what this page describes yet. An install from 4.25.7 will not match this page.
 :::
 
-A home starts with screens already built. One call reads the entities you have
-and the rooms they are in, and builds a Home screen and a screen for each room.
+A home starts with screens already built. One call reads the entities you have and the rooms they are in. It builds a Home screen and a screen for each room.
 
 ```
 POST /api/home/dashboards?dry_run=true     what it would build, nothing changes
@@ -25,14 +24,9 @@ It needs `dashboards.write`, so an admin ([The HTTP API](/iot/api/)).
 
 ## What you get
 
-**Home** (`home`): the status strip, a button for each script whose id starts
-with `scene_` (up to twelve, by name), and the alarms still open. Scenes come
-from a Home Assistant import ([Import a Home Assistant backup](/iot/home-assistant-import/)) or from a script you
-name that way, and the button is the script's own: it asks what the script asks
-and goes through the write gate like any run.
+**Home** (`home`) holds the status strip and the alarms still open. It has a button for each script whose id starts with `scene_`, up to twelve, by name. Scenes come from a Home Assistant import ([Import a Home Assistant backup](/iot/home-assistant-import/)). They also come from a script you name that way. The button is the script's own. It asks what the script asks and goes through the write gate like any run.
 
-**One screen for each room** (`home_kitchen`): the room is an area on the
-equipment tree, and an entity is in the nearest area at or above it. Its cards:
+**One screen for each room** (`home_kitchen`): the room is an area on the equipment tree. An entity is in the nearest area at or above it. Its cards:
 
 | Card | Holds |
 |---|---|
@@ -44,21 +38,14 @@ equipment tree, and an entity is in the nearest area at or above it. Its cards:
 | Controls | buttons, selects, numbers |
 | More | anything else a room screen can show |
 
-A card holds twelve entities, and a room with more gets another card, "Lights
-(13 to 24)". Entities that are hidden, disabled or orphaned are left off, and
-so are scripts, rules, scenes, updates and events: those are not things in a
-room.
+A card holds twelve entities, and a room with more gets another card, "Lights (13 to 24)". Hidden, disabled and orphaned entities are left off. So are scripts, rules, scenes, updates and events, which are not things in a room.
 
 **Other** (`home_other`): entities in no area. Put a device in a room and run
 the pack again.
 
 ## Running it again
 
-Every screen the pack builds has a description that starts "Home pack". A
-second run rebuilds those, so a new light shows up, and it keeps the roles, the
-home roles, the screen names and the position somebody gave the screen. A
-Glass screen with the same id that somebody made by hand is left as it is, and
-the answer says `skip` and why.
+Every screen the pack builds has a description that starts "Home pack". A second run rebuilds those, so a new light shows up. It keeps the roles, the home roles, the screen names and the position somebody gave the screen. A Glass screen with the same id that somebody made by hand is left as it is. The answer says `skip` and why.
 
 A room with nothing left in it is not removed. Delete its screen on the Glass
 screens page if you want it gone.

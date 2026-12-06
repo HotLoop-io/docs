@@ -11,26 +11,26 @@ sidebar:
 HotLoop core 4.25.7 es la última versión y todavía no incluye lo que describe esta página. Una instalación de 4.25.7 no coincidirá con esta página.
 :::
 
-Muchos equipos hablan líneas de texto o tramas simples por un socket o un puerto serie: receptores AV, proyectores, pantallas, matrices de conmutación, procesadores de iluminación, controladores de piscina y de alarma. HotLoop tiene un solo controlador para todos ellos, `serialdef`, y el protocolo no está en el controlador. Es una **definición** escrita dentro de HotLoop: un pequeño archivo YAML para el entramado, un script Lua opcional en entorno aislado para lo que una plantilla no puede decir, y vectores de prueba que deben pasar antes de guardarla. Se incluyen unas veinticinco familias. Cualquiera puede escribir una, añadirla y compartirla.
+Muchos equipos hablan líneas de texto o tramas simples por un socket o un puerto serie. Eso incluye receptores AV, proyectores, pantallas, matrices de conmutación, procesadores de iluminación y controladores de piscina y de alarma. HotLoop tiene un solo controlador para todos ellos, `serialdef`, y el protocolo no está en el controlador. Es una **definición** escrita dentro de HotLoop. Tiene un pequeño archivo YAML para el entramado. Tiene un script Lua opcional en entorno aislado para lo que una plantilla no puede decir. Tiene vectores de prueba que deben pasar antes de guardarla. Se incluyen unas veinticinco familias. Cualquiera puede escribir una, añadirla y compartirla.
 
 ## Cómo añadir un dispositivo
 
 1. Añada un dispositivo con el protocolo `serialdef`.
-2. La dirección dice dónde y cómo:
+2. La dirección dice dónde y cómo, como muestra esta tabla:
 
-   | Dirección | Qué hace |
-   |---|---|
-   | `192.168.1.40` o `192.168.1.40:23` | un protocolo de texto en un socket, en el puerto de la definición cuando no se da ninguno |
-   | `tcp://host:4999` | lo mismo, dicho en voz alta; también un adaptador serie en su modo de socket simple |
-   | `rfc2217://host:4001` | un puerto serie en un adaptador de red que habla RFC 2217. La velocidad, los bits de datos, la paridad y los bits de parada se envían al adaptador, así que los ajustes de la definición llegan a la línea |
-   | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | un puerto serie de este equipo, como un adaptador USB |
+| Dirección | Qué hace |
+|---|---|
+| `192.168.1.40` o `192.168.1.40:23` | un protocolo de texto en un socket, en el puerto de la definición cuando no se da ninguno |
+| `tcp://host:4999` | lo mismo, dicho en voz alta; también un adaptador serie en su modo de socket simple |
+| `rfc2217://host:4001` | un puerto serie en un adaptador de red que habla RFC 2217. La velocidad, los bits de datos, la paridad y los bits de parada se envían al adaptador, así que los ajustes de la definición llegan a la línea |
+| `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | un puerto serie de este equipo, como un adaptador USB |
 
-3. Las opciones: `{"definition":"denon-avr-telnet"}`. Todas: `definition` (el id), `version` (fija una versión; vacío es la más nueva), `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`, para sustituir los ajustes de línea de la propia definición), `username`, `password` y `setId` (entregados al script de la definición como `opts.username`, `opts.password` y `opts.id`), y `staleSeconds` (un estado más antiguo que eso se lee como malo).
-4. Tags. La dirección de un tag es un **estado** que lee la definición (`power`, `volume`), o una **acción** que puede enviar (`action:power_on`, o `action:output_set?id=3` con parámetros fijos). Un estado es de solo lectura salvo que una acción de la definición diga que lo `sets`, y entonces escribir el tag envía esa acción con el valor escrito. Browse lista cada estado y acción de la definición.
+3. Las opciones: `{"definition":"denon-avr-telnet"}`. Todas siguen a continuación. `definition` es el id. `version` fija una versión, y vacío es la más nueva. `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) sustituye los ajustes de línea de la propia definición. `username`, `password` y `setId` van al script de la definición. Este los lee como `opts.username`, `opts.password` y `opts.id`. `staleSeconds` hace que un estado más antiguo que eso se lea como malo.
+4. Tags. La dirección de un tag es un **estado** que lee la definición (`power`, `volume`). O es una **acción** que la definición puede enviar. Ejemplos son `action:power_on` y `action:output_set?id=3` con parámetros fijos. Un estado es de solo lectura salvo que una acción de la definición diga que lo `sets`. Entonces escribir el tag envía esa acción con el valor escrito. Browse lista cada estado y acción de la definición.
 
-La misma definición funciona sin cambios sobre un socket, un adaptador serie de red y un puerto serie USB: solo cambia la dirección (y los ajustes de línea). Una línea que está activa con un dispositivo que se ha quedado en silencio se da por caída cuando no ha dicho nada durante tres veces su sondeo más lento, y el runtime se reconecta, como hace con todo controlador.
+La misma definición funciona sin cambios sobre un socket, un adaptador serie de red y un puerto serie USB. Solo cambia la dirección (y los ajustes de línea). Una línea que está activa con un dispositivo que se ha quedado en silencio se da por caída. Eso ocurre cuando el dispositivo no ha dicho nada durante tres veces su sondeo más lento. Entonces el runtime se reconecta, como hace con todo controlador.
 
-Modbus no es un protocolo de texto, y el controlador Modbus de HotLoop ya habla Modbus TCP, RTU y RTU encapsulado en TCP, así que un adaptador en su modo Modbus (un USR-W610, una pasarela Waveshare, un Elfin EW11) es un dispositivo Modbus. El controlador de texto es para los modos en bruto y RFC 2217 del adaptador.
+Modbus no es un protocolo de texto. El controlador Modbus de HotLoop ya habla Modbus TCP, RTU y RTU encapsulado en TCP. Así que un adaptador en su modo Modbus (un USR-W610, una pasarela Waveshare, un Elfin EW11) es un dispositivo Modbus. El controlador de texto es para los modos en bruto y RFC 2217 del adaptador.
 
 ## Una definición
 
@@ -65,22 +65,22 @@ tests:
 Todo lo que puede decir una definición:
 
 * **transport**: `type`, `port`, `baud`, `data_bits`, `parity` (`none`, `even`, `odd`), `stop_bits`.
-* **framing**: `encoding`, `terminator`, `send_terminator`, `fixed_length`, `idle_timeout_ms`, `max_frame` (por defecto 4096; una línea que nunca termina se corta aquí), `gap_ms`, `reply_timeout_ms` (por defecto 2000). Un script `frame()` puede enmarcar lo que estos no pueden.
+* **framing**: `encoding`, `terminator`, `send_terminator`, `fixed_length`, `idle_timeout_ms`, `max_frame`, `gap_ms` y `reply_timeout_ms`. `max_frame` vale 4096 por defecto, y una línea que nunca termina se corta ahí. `reply_timeout_ms` vale 2000 por defecto. Un script `frame()` puede enmarcar lo que estos no pueden.
 * **checksum**: un nombre, o `{type, encode: raw|hex, lower}`. Se añade a lo que se envía (antes del terminador), y en lo que se recibe se comprueba y se quita. Una trama con una comprobación errónea se descarta y se cuenta, y sus estados no se leen. `verify: false` mantiene la eliminación y suprime la comprobación.
 * **connect**: comandos que se envían cada vez que se abre la sesión. **chat**: pares `{match, send}` que responden a un aviso que el dispositivo deja sin terminar la línea (`login:`), una vez por sesión. **keepalive**: un sondeo enviado solo en una línea en silencio.
-* **polling**: `command` (texto literal, con la comprobación y el terminador añadidos) o `action` (una acción del mapa), `every_s`, y `reply`, una expresión que debe coincidir con la respuesta.
+* **polling**: `command` (texto literal, con la comprobación y el terminador añadidos) o `action` (una acción del mapa), `every_s` y `reply`. `reply` es una expresión que debe coincidir con la respuesta.
 * **map**: reglas `action` (`format`, `param`, `sets`, `reply`) y reglas `state` (`match`, `value`, `lookup`). Un nombre de estado puede llevar lo que encontró la coincidencia: `state: "zone${1}_volume"`. Toda regla de estado que coincide con una trama fija su estado, así que una trama puede fijar varios.
 * **discovery**: lo que se sabe para encontrar el dispositivo (`method`, `name`); describe, y la dirección conecta.
-* **tests**: vectores de prueba. `{in, state}` introduce bytes (`in_hex` para binario) y comprueba los estados que dan; `{in, ignored: true}` dice que no dan ninguno; `{in, dropped: true}` dice que la trama se rechaza (una comprobación errónea); `{action, params, out}` comprueba los bytes que envía una acción.
+* **tests**: vectores de prueba. El vector `{in, state}` introduce bytes (`in_hex` para binario) y comprueba los estados que dan. El vector `{in, ignored: true}` dice que no dan ninguno. El vector `{in, dropped: true}` dice que la trama se rechaza (una comprobación errónea). El vector `{action, params, out}` comprueba los bytes que envía una acción.
 * **script**: Lua, abajo.
 
-Una clave que una definición usa y que HotLoop no conoce es un error, y también lo es toda expresión regular que no compila, un formato con un campo que no puede rellenar, una comprobación que no tiene y una definición sin vectores de prueba. Se informa de todos los problemas, no solo del primero.
+Una clave que una definición usa y que HotLoop no conoce es un error. También lo es toda expresión regular que no compila. También lo es un formato con un campo que no puede rellenar. También lo es una comprobación que no tiene. También lo es una definición sin vectores de prueba. Se informa de todos los problemas, no solo del primero.
 
 ## La mitad Lua
 
-Para lo que YAML no puede decir: una cabecera con prefijo de longitud, una comprobación sobre parte de una trama, una respuesta binaria, JSON. El script es Lua 5.3, ejecutado por un Lua escrito en Go, sin cgo y sin biblioteca C. Lua 5.3 tiene lo que necesita un protocolo: enteros de 64 bits, operadores de bits, `string.pack` y `string.unpack`. Cada llamada a un script recibe un presupuesto de ciclos de CPU, memoria y tiempo real. La máquina virtual la detiene en el momento en que se agota alguno, esté donde esté: un `while true do end`, una búsqueda de patrón que nunca termina, una cadena que se duplica hasta que el equipo se queda sin memoria. El error dice cuál. Se pierde la trama, y el controlador y todas las demás conexiones siguen activos.
+Para lo que YAML no puede decir: una cabecera con prefijo de longitud, una comprobación sobre parte de una trama, una respuesta binaria, JSON. El script es Lua 5.3, ejecutado por un Lua escrito en Go, sin cgo y sin biblioteca C. Lua 5.3 tiene lo que necesita un protocolo: enteros de 64 bits y operadores de bits. Tiene `string.pack` y `string.unpack`. Cada llamada a un script recibe un presupuesto de ciclos de CPU, memoria y tiempo real. La máquina virtual la detiene en el momento en que se agota alguno, esté donde esté. Eso incluye un `while true do end` y una búsqueda de patrón que nunca termina. Incluye una cadena que se duplica hasta que el equipo se queda sin memoria. El error dice cuál. Se pierde la trama, y el controlador y todas las demás conexiones siguen activos.
 
-Un script ve `base`, `string`, `table`, `math` y `utf8`, y nada más: ni `io`, `os`, `package`, `debug`, `coroutine`, ni `load`, `dofile`, `loadfile`, `require` o `print`. No hay archivo, proceso, red ni forma de cargar más código. Su única salida es `hl`: `hl.sum8`, `hl.neg8`, `hl.xor8`, `hl.crc16_modbus`, `hl.crc16_xmodem`, `hl.crc32` (cada una devuelve los bytes de comprobación en bruto), `hl.md5`, `hl.sha256`, `hl.hex`, `hl.unhex`, `hl.json_decode`, `hl.json_encode` y `hl.log`. Se le informa del dispositivo como `opts` (`opts.username`, `opts.password`, `opts.id`).
+Un script ve `base`, `string`, `table`, `math` y `utf8`, y nada más. No tiene `io`, `os`, `package`, `debug` ni `coroutine`. No tiene `load`, `dofile`, `loadfile`, `require` ni `print`. No hay archivo, proceso, red ni forma de cargar más código. Su única salida es `hl`. Ofrece `hl.sum8`, `hl.neg8` y `hl.xor8`. Ofrece `hl.crc16_modbus`, `hl.crc16_xmodem` y `hl.crc32`. Cada una devuelve los bytes de comprobación en bruto. También ofrece `hl.md5`, `hl.sha256`, `hl.hex`, `hl.unhex`, `hl.json_decode`, `hl.json_encode` y `hl.log`. Se le informa del dispositivo como `opts` (`opts.username`, `opts.password`, `opts.id`).
 
 Los ganchos, todos opcionales, todos funciones globales:
 
@@ -96,13 +96,13 @@ Límites por llamada: 5.000.000 ciclos, 16 MiB y 250 ms.
 
 ## El editor y la consola en vivo
 
-**Build, Serial protocols** es la biblioteca: lo que se incluye, lo que esta planta escribió o instaló, con lo que habla cada una y quién la usa. Abra una para editarla. La definición se comprueba mientras se escribe: cada problema, y cada vector de prueba ejecutado, como se ejecutaría en el controlador. **Una definición no se puede guardar hasta que pasan sus vectores de prueba**, y guardar siempre crea una versión nueva (la versión del archivo debe ser mayor que la más nueva). Las que se incluyen son de solo lectura; copie una para cambiarla.
+**Build, Serial protocols** es la biblioteca. Muestra lo que se incluye, lo que esta planta escribió o instaló, con lo que habla cada una y quién la usa. Abra una para editarla. La definición se comprueba mientras se escribe. Se muestra cada problema, y cada vector de prueba se ejecuta como se ejecutaría en el controlador. **Una definición no se puede guardar hasta que pasan sus vectores de prueba**. Guardar siempre crea una versión nueva, y la versión del archivo debe ser mayor que la más nueva. Las que se incluyen son de solo lectura; copie una para cambiarla.
 
-La consola está a la derecha del editor. Dele una dirección y conecta con el borrador, muestra cada byte enviado y recibido (texto y hex), cada estado que dieron las tramas y cada error, y envía texto (se añaden el terminador y la comprobación; también hay "exactamente como se escribe" y hex), una acción con sus parámetros, y espera una respuesta que coincida con una expresión que usted da. O conéctese a un dispositivo que ya ejecuta la definición, para observar y enviar a través de su propia sesión (un puerto serie, o un dispositivo que admite un solo cliente, no se puede abrir dos veces). La consola envía bytes a los equipos, así que es `protocols.console`, de administrador.
+La consola está a la derecha del editor. Dele una dirección y conecta con el borrador. Muestra cada byte enviado y recibido (texto y hex), cada estado que dieron las tramas y cada error. Envía texto (se añaden el terminador y la comprobación; también hay "exactamente como se escribe" y hex). Envía una acción con sus parámetros. Espera una respuesta que coincida con una expresión que usted da. O conéctese a un dispositivo que ya ejecuta la definición, para observar y enviar a través de su propia sesión. Un puerto serie, o un dispositivo que admite un solo cliente, no se puede abrir dos veces. La consola envía bytes a los equipos, así que es `protocols.console`, de administrador.
 
 ## Cómo compartir
 
-Una definición viaja como un **paquete**: `GET /api/protocols/defs/{id}/bundle` crea el archivo, `POST /api/protocols/defs/import` instala uno. Un paquete lleva una firma de un firmante. Los firmantes en los que confía un nodo están en el archivo que nombra `HOTLOOP_PROTOCOL_SIGNERS` (un `name base64-ed25519-public-key` por línea). Un paquete cuya firma se verifica se instala como **signed** y se ejecuta con la confianza de los que se incluyen. Uno sin firma se instala como **community**: se ejecuta igualmente, pero en el entorno aislado con la mitad del presupuesto y sin credenciales (`opts` solo contiene `id`), y lleva la insignia hasta que un revisor lo firma. Una firma que está y es incorrecta se rechaza. Un usuario siempre puede mantener privada una definición: una definición guardada aquí es de la propia planta.
+Una definición viaja como un **paquete**. `GET /api/protocols/defs/{id}/bundle` crea el archivo. `POST /api/protocols/defs/import` instala uno. Un paquete lleva una firma de un firmante. Los firmantes en los que confía un nodo están en el archivo que nombra `HOTLOOP_PROTOCOL_SIGNERS`. Contiene un `name base64-ed25519-public-key` por línea. Un paquete cuya firma se verifica se instala como **signed** y se ejecuta con la confianza de los que se incluyen. Uno sin firma se instala como **community**. Se ejecuta igualmente, pero en el entorno aislado con la mitad del presupuesto y sin credenciales (`opts` solo contiene `id`). Lleva la insignia hasta que un revisor lo firma. Una firma que está y es incorrecta se rechaza. Un usuario siempre puede mantener privada una definición: una definición guardada aquí es de la propia planta.
 
 ## Qué se incluye
 

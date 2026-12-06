@@ -3,19 +3,19 @@ title: "ONVIF-Kameras"
 description: "Fügen Sie jede ONVIF-Kamera, jeden Encoder oder NVR mit Adresse und Login hinzu. Streams, Schnappschüsse, Schwenken, Neigen, Zoom und Bewegung als Tags."
 ---
 
-Jede IP-Kamera, jeder Encoder und jeder NVR, der ONVIF spricht, kommt mit Adresse und Login in HotLoop. Sie erhalten Hersteller und Firmware, eine Live-Stream-Adresse und einen Schnappschuss für jedes Profil, Schwenken, Neigen und Zoom sowie die eigenen Ereignisse der Kamera (Bewegung, Sabotage, ein digitaler Eingang) als Tags und im Logbuch in der Sekunde, in der sie eintreten. Eine Person kann eine Kamera zum Bewegen, zum Anfahren einer Voreinstellung oder zum Stoppen freigeben, und ein Alarm in HotLoop kann dasselbe tun.
+Jede IP-Kamera, jeder Encoder und jeder NVR, der ONVIF spricht, kommt mit Adresse und Login in HotLoop. Sie erhalten Hersteller und Firmware. Sie erhalten eine Live-Stream-Adresse und einen Schnappschuss für jedes Profil sowie Schwenken, Neigen und Zoom. Die eigenen Ereignisse der Kamera (Bewegung, Sabotage, ein digitaler Eingang) kommen als Tags. Sie erreichen das Logbuch in der Sekunde, in der sie eintreten. Eine Person kann eine Kamera zum Bewegen, zum Anfahren einer Voreinstellung oder zum Stoppen freigeben. Ein Alarm in HotLoop kann dasselbe tun.
 
 ## Kameras finden
 
-`POST /api/onvif/discover` sendet die ONVIF-Standardsonde von jeder Netzwerkschnittstelle und listet jede Kamera auf, die antwortet: Adresse, Name, Hardware und die unterstützten Profile (S, T, G). Es fügt nichts hinzu. Fügen Sie die gewünschte Kamera als Gerät mit dem Protokoll `onvif` hinzu.
+`POST /api/onvif/discover` sendet die ONVIF-Standardsonde von jeder Netzwerkschnittstelle. Es listet jede Kamera auf, die antwortet: Adresse, Name, Hardware und die unterstützten Profile (S, T, G). Es fügt nichts hinzu. Fügen Sie die gewünschte Kamera als Gerät mit dem Protokoll `onvif` hinzu.
 
 ## Eine Kamera hinzufügen
 
-1. Fügen Sie ein Gerät mit dem Protokoll `onvif` und der Adresse der Kamera hinzu (`192.168.1.50`, `192.168.1.50:8080` oder die vollständige URL des Gerätedienstes).
+1. Fügen Sie ein Gerät mit dem Protokoll `onvif` und der Adresse der Kamera hinzu. Nutzen Sie `192.168.1.50`, `192.168.1.50:8080` oder die vollständige URL des Gerätedienstes.
 2. Tragen Sie den Login in die Geräteoptionen ein: `{"username":"...","password":"..."}`. Das Passwort wird wie jedes Gerätepasswort verschlüsselt gespeichert.
 3. Die Tags legen sich selbst an. Nichts ist zum Schreiben freigegeben, bis eine Person es freigibt.
 
-HotLoop erreicht jeden Dienst einer Kamera unter der Adresse, die Sie angegeben haben, denn eine Kamera hinter NAT oder in einem Container meldet oft eine Adresse, die sonst niemand erreicht. Hat eine Kamera ihre Dienste wirklich auf verschiedenen Hosts, fügen Sie `"keepXAddrHosts":true` hinzu.
+HotLoop erreicht jeden Dienst einer Kamera unter der Adresse, die Sie angegeben haben. Eine Kamera hinter NAT oder in einem Container meldet oft eine Adresse, die sonst niemand erreicht. Hat eine Kamera ihre Dienste wirklich auf verschiedenen Hosts, fügen Sie `"keepXAddrHosts":true` hinzu.
 
 ## Was Sie bekommen
 
@@ -43,4 +43,4 @@ Kameras mit Media2 (Profil T) werden darüber gelesen, alle anderen über Media.
 
 ## Ereignisse
 
-HotLoop abonniert den Ereignisdienst der Kamera und hält das Abonnement am Leben, mit einem neuen, wenn die Kamera es beendet. Eine Kamera, die einen Zustand hält (Bewegung jetzt, der Pegel eines Eingangs), meldet HotLoop den Zustand beim Start des Abonnements, sodass ein Tag von der ersten Sekunde an stimmt, und jede weitere Änderung steht im Logbuch unter der Kamera: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
+HotLoop abonniert den Ereignisdienst der Kamera und hält das Abonnement am Leben. Es legt ein neues an, wenn die Kamera es beendet. Eine Kamera, die einen Zustand hält (Bewegung jetzt, der Pegel eines Eingangs), meldet HotLoop den Zustand beim Start des Abonnements. So stimmt ein Tag von der ersten Sekunde an. Jede weitere Änderung steht im Logbuch unter der Kamera: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
