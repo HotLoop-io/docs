@@ -3,12 +3,17 @@ title: "ملاحظات الإصدار"
 description: "ما الذي قدّمه كل إصدار من HotLoop core وFlow وCascade وHotLoop for CODESYS وTransmitter، وما الذي يأتي في الإصدار التالي، والأحدث أولًا."
 ---
 
-لكل إصدار صفحته الخاصة، كُتبت يوم صدوره. الملاحظة المعلَّمة بعبارة "قادم في الإصدار التالي" تصف إصدارًا لم يصدر بعد، فلا شيء فيها موجود في ما ثبّتَّه. أحدث إصدار من HotLoop core هو 4.25.2، وأحدث إصدار من Flow هو 2.18.0، وأحدث إصدار من Cascade هو 1.6.1.
+لكل إصدار صفحته الخاصة، كُتبت يوم صدوره. الملاحظة المعلَّمة بعبارة "قادم في الإصدار التالي" تصف إصدارًا لم يصدر بعد، فلا شيء فيها موجود في ما ثبّتَّه. أحدث إصدار من HotLoop core هو 4.25.7، وأحدث إصدار من Flow هو 2.18.0، وأحدث إصدار من Cascade هو 1.6.1.
 
 ## HotLoop core
 
 يصدر IoT وEdge وGateway وEdge Relay معًا من وسم واحد، لذا يتشاركون [مجموعة واحدة من ملاحظات الإصدار](/ar/releases/core/).
 
+- [ملاحظات الإصدار: HotLoop core 4.25.7](/ar/releases/hotloop-4-25-7/)
+- [ملاحظات الإصدار: HotLoop core 4.25.6](/ar/releases/hotloop-4-25-6/)
+- [ملاحظات الإصدار: HotLoop core 4.25.5](/ar/releases/hotloop-4-25-5/)
+- [ملاحظات الإصدار: HotLoop core 4.25.4](/ar/releases/hotloop-4-25-4/)
+- [ملاحظات الإصدار: HotLoop core 4.25.3](/ar/releases/hotloop-4-25-3/)
 - [ملاحظات الإصدار: HotLoop core 4.25.2](/ar/releases/hotloop-4-25-2/)
 - [ملاحظات الإصدار: HotLoop core 4.25.1](/ar/releases/hotloop-4-25-1/)
 - [ملاحظات الإصدار: HotLoop core 4.25.0](/ar/releases/hotloop-4-25-0/)

@@ -2006,6 +2006,61 @@
       "repo": "cascade",
       "source": "docs/release-notes/1.6.1.md",
       "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-3",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.3 release notes",
+      "label": "4.25.3",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.3.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-4",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.4 release notes",
+      "label": "4.25.4",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.4.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-5",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.5 release notes",
+      "label": "4.25.5",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.5.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-6",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.6 release notes",
+      "label": "4.25.6",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.6.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-25-7",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.25.7 release notes",
+      "label": "4.25.7",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.25.7.md",
+      "release": true
     }
   ],
   "pinned": [
