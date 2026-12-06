@@ -3,9 +3,9 @@ title: "Dispositivi Shelly"
 description: "Aggiungi uno Shelly di qualsiasi generazione dal suo indirizzo. Ogni interruttore, luce, tapparella, ingresso, contatore e sensore diventa un tag, senza cloud."
 ---
 
-Collega uno Shelly, dai a HotLoop il suo indirizzo e ogni interruttore, luce, tapparella, ingresso, contatore di energia e sensore che ha compare come tag, senza broker e senza cloud di mezzo. Azioni un relè a muro e HotLoop lo sa nello stesso istante.
+Collega uno Shelly e dai a HotLoop il suo indirizzo. Ogni interruttore, luce, tapparella, ingresso, contatore di energia e sensore che ha compare come tag. Non ci sono broker né cloud di mezzo. Azioni un relè a muro e HotLoop lo sa nello stesso istante.
 
-Funzionano tutte le generazioni: i dispositivi Gen2, Gen3 e Gen4 parlano la connessione nativa di HotLoop (una chiamata HTTP e un websocket in tempo reale), e i Gen1 originali (lo Shelly 1, 1PM, 2.5, Plug S, Dimmer e il resto della prima gamma) si leggono dalla loro interfaccia HTTP.
+Funzionano tutte le generazioni. I dispositivi Gen2, Gen3 e Gen4 parlano la connessione nativa di HotLoop (una chiamata HTTP e un websocket in tempo reale). I Gen1 originali si leggono dalla loro interfaccia HTTP. Questo include lo Shelly 1, 1PM, 2.5, Plug S, Dimmer e il resto della prima gamma.
 
 ## Aggiungerne uno
 
@@ -26,14 +26,14 @@ Funzionano tutte le generazioni: i dispositivi Gen2, Gen3 e Gen4 parlano la conn
 | Sensori | `temperature`, `humidity`, `illuminance`, `smoke`, `flood`, livello della batteria |
 | Il dispositivo | `sys.uptime`, `wifi.rssi` |
 
-Un campo che il dispositivo non invia non diventa un tag, quindi uno Shelly senza contatore di energia non ha tag di potenza.
+Un campo che il dispositivo non invia non diventa un tag. Così uno Shelly senza contatore di energia non ha tag di potenza.
 
 I contatori di energia di un dispositivo Gen1 (che contano in watt-minuto) sono dati in Wh come tutti gli altri.
 
 ## Controllo
 
-Abilita un tag alla scrittura e HotLoop invia il comando tramite Safe writes come ogni altra scrittura: l'`output` di un interruttore o relè, l'`output` e il `brightness` di una luce, il `current_pos` di una tapparella, il setpoint di un termostato. Un valore che il dispositivo rifiuterebbe (una luminosità di 140) viene rifiutato prima di partire.
+Abilita un tag alla scrittura e HotLoop invia il comando tramite Safe writes come ogni altra scrittura. Questo include l'`output` di un interruttore o relè e l'`output` e il `brightness` di una luce. Include anche il `current_pos` di una tapparella e il setpoint di un termostato. Un valore che il dispositivo rifiuterebbe (una luminosità di 140) viene rifiutato prima di partire.
 
 ## Nell'istante in cui accade
 
-Uno Shelly Gen2 o successivo tiene aperto un websocket verso HotLoop. Un cambiamento in qualsiasi componente arriva subito al tag, la pressione di un pulsante ("input:0 double push") finisce nel registro delle attività sotto il dispositivo e, finché il websocket è attivo, l'interrogazione regolare non costa nulla allo Shelly. Se il websocket cade, HotLoop legge il dispositivo via HTTP finché non torna, così un tag non resta mai obsoleto per un motivo che nessuno ha visto.
+Uno Shelly Gen2 o successivo tiene aperto un websocket verso HotLoop. Un cambiamento in qualsiasi componente arriva subito al tag. La pressione di un pulsante ("input:0 double push") finisce nel registro delle attività sotto il dispositivo. Finché il websocket è attivo, l'interrogazione regolare non costa nulla allo Shelly. Se il websocket cade, HotLoop legge il dispositivo via HTTP finché non torna. Così un tag non resta mai obsoleto per un motivo che nessuno ha visto.

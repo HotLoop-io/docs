@@ -3,9 +3,9 @@ title: "Shelly-enheter"
 description: "Legg til en Shelly av hvilken som helst generasjon med adressen. Hver bryter, lys, persienne, inngang, måler og sensor blir en tagg, uten sky imellom."
 ---
 
-Koble til en Shelly, gi HotLoop adressen, så dukker hver bryter, lys, persienne, inngang, strømmåler og sensor den har opp som en tagg, uten broker og uten sky imellom. Slå av et relé på veggen, og HotLoop vet det i samme øyeblikk.
+Koble til en Shelly og gi HotLoop adressen. Hver bryter, lys, persienne, inngang, strømmåler og sensor den har dukker opp som en tagg. Det er ingen broker og ingen sky imellom. Slå av et relé på veggen, og HotLoop vet det i samme øyeblikk.
 
-Alle generasjoner fungerer: enheter av Gen2, Gen3 og Gen4 snakker HotLoops egen tilkobling (et HTTP-kall og en live websocket), og de første Gen1-enhetene (Shelly 1, 1PM, 2.5, Plug S, Dimmer og resten av den første serien) leses over sitt eget HTTP-grensesnitt.
+Alle generasjoner fungerer. Enheter av Gen2, Gen3 og Gen4 snakker HotLoops egen tilkobling (et HTTP-kall og en live websocket). De første Gen1-enhetene leses over sitt eget HTTP-grensesnitt. Det gjelder Shelly 1, 1PM, 2.5, Plug S, Dimmer og resten av den første serien.
 
 ## Legg til en
 
@@ -26,14 +26,14 @@ Alle generasjoner fungerer: enheter av Gen2, Gen3 og Gen4 snakker HotLoops egen 
 | Sensorer | `temperature`, `humidity`, `illuminance`, `smoke`, `flood`, batterinivå |
 | Enheten | `sys.uptime`, `wifi.rssi` |
 
-Et felt en enhet ikke sender blir ikke en tagg, så en Shelly uten strømmåler har ingen effekttagger.
+Et felt en enhet ikke sender blir ikke en tagg. Så en Shelly uten strømmåler har ingen effekttagger.
 
 Energitellere fra en Gen1-enhet (som teller wattminutter) oppgis i Wh som alle de andre.
 
 ## Styring
 
-Gi en tagg skrivetilgang, så sender HotLoop kommandoen gjennom Safe writes som enhver annen skriving: `output` på en bryter eller et relé, `output` og `brightness` på et lys, `current_pos` på et dekke, settpunktet på en termostat. En verdi enheten ville avvist (en lysstyrke på 140) avvises før den forlater HotLoop.
+Gi en tagg skrivetilgang, så sender HotLoop kommandoen gjennom Safe writes som enhver annen skriving. Det gjelder `output` på en bryter eller et relé og `output` og `brightness` på et lys. Det gjelder også `current_pos` på et dekke og settpunktet på en termostat. En verdi enheten ville avvist (en lysstyrke på 140) avvises før den forlater HotLoop.
 
 ## I samme øyeblikk det skjer
 
-En Gen2-Shelly eller nyere holder en websocket åpen mot HotLoop. En endring i en hvilken som helst komponent når taggen med en gang, et knappetrykk ("input:0 double push") står i loggboken under enheten, og så lenge websocketen er oppe koster den vanlige pollingen Shellyen ingenting. Faller websocketen, leser HotLoop enheten over HTTP til den er tilbake, så en tagg aldri blir utdatert av en grunn ingen så.
+En Gen2-Shelly eller nyere holder en websocket åpen mot HotLoop. En endring i en hvilken som helst komponent når taggen med en gang. Et knappetrykk ("input:0 double push") står i loggboken under enheten. Så lenge websocketen er oppe, koster den vanlige pollingen Shellyen ingenting. Faller websocketen, leser HotLoop enheten over HTTP til den er tilbake. Så en tagg blir aldri utdatert av en grunn ingen så.

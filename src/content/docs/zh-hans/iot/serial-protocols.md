@@ -11,26 +11,26 @@ sidebar:
 HotLoop core 4.25.7 是最新版本，还没有本页所描述的内容。安装 4.25.7 的结果将与本页不一致。
 :::
 
-很多设备通过套接字或串口，用文本行或简单帧通信：AV 接收机、投影机、显示器、矩阵切换器、灯光处理器、泳池和报警控制器。HotLoop 为它们提供同一个驱动 `serialdef`，协议不在驱动里。协议是在 HotLoop 内部编写的一份**定义**：一个管帧格式的小 YAML 文件，一个可选的沙箱 Lua 脚本，用来表达模板说不了的内容，以及保存前必须通过的测试向量。内置约二十五个系列。任何人都可以编写一个、添加并分享。
+很多设备通过套接字或串口，用文本行或简单帧通信。这包括 AV 接收机、投影机、显示器、矩阵切换器、灯光处理器，以及泳池和报警控制器。HotLoop 为它们提供同一个驱动 `serialdef`，协议不在驱动里。协议是在 HotLoop 内部编写的一份**定义**。它有一个管帧格式的小 YAML 文件。它有一个可选的沙箱 Lua 脚本，用来表达模板说不了的内容。它有保存前必须通过的测试向量。内置约二十五个系列。任何人都可以编写一个、添加并分享。
 
 ## 添加设备
 
 1. 添加一个协议为 `serialdef` 的设备。
-2. 地址说明去哪里、怎么连：
+2. 地址说明去哪里、怎么连，如下表所示：
 
-   | 地址 | 作用 |
-   |---|---|
-   | `192.168.1.40` 或 `192.168.1.40:23` | 套接字上的文本协议，未给端口时使用定义里的端口 |
-   | `tcp://host:4999` | 同样的意思，写得明确；也适用于处于普通套接字模式的串口适配器 |
-   | `rfc2217://host:4001` | 说 RFC 2217 的网络适配器上的串口。波特率、数据位、校验和停止位会发给适配器，所以定义里的设置能传到线路上 |
-   | `serial:/dev/ttyUSB0`、`/dev/ttyUSB0`、`COM3` | 本机的串口，例如 USB 适配器 |
+| 地址 | 作用 |
+|---|---|
+| `192.168.1.40` 或 `192.168.1.40:23` | 套接字上的文本协议，未给端口时使用定义里的端口 |
+| `tcp://host:4999` | 同样的意思，写得明确；也适用于处于普通套接字模式的串口适配器 |
+| `rfc2217://host:4001` | 说 RFC 2217 的网络适配器上的串口。波特率、数据位、校验和停止位会发给适配器，所以定义里的设置能传到线路上 |
+| `serial:/dev/ttyUSB0`、`/dev/ttyUSB0`、`COM3` | 本机的串口，例如 USB 适配器 |
 
-3. 选项：`{"definition":"denon-avr-telnet"}`。全部：`definition`（id）、`version`（固定版本；留空为最新）、`transport`（`type`、`port`、`baud`、`dataBits`、`parity`、`stopBits`，用来覆盖定义自己的线路设置）、`username`、`password` 和 `setId`（作为 `opts.username`、`opts.password` 和 `opts.id` 交给定义的脚本），以及 `staleSeconds`（比它更旧的状态读为坏）。
-4. 变量。变量的地址是定义读取的一个**状态**（`power`、`volume`），或定义能发送的一个**动作**（`action:power_on`，或带固定参数的 `action:output_set?id=3`）。除非定义里某个动作声明它 `sets` 该状态，否则状态是只读的，此时写变量会连同所写的值发送那个动作。Browse 列出定义的每个状态和动作。
+3. 选项：`{"definition":"denon-avr-telnet"}`。全部选项如下。`definition` 是 id。`version` 固定版本，留空为最新。`transport`（`type`、`port`、`baud`、`dataBits`、`parity`、`stopBits`）覆盖定义自己的线路设置。`username`、`password` 和 `setId` 交给定义的脚本。脚本把它们读作 `opts.username`、`opts.password` 和 `opts.id`。`staleSeconds` 让比它更旧的状态读为坏。
+4. 变量。变量的地址是定义读取的一个**状态**（`power`、`volume`）。或者是定义能发送的一个**动作**。例如 `action:power_on`，以及带固定参数的 `action:output_set?id=3`。除非定义里某个动作声明它 `sets` 该状态，否则状态是只读的。此时写变量会连同所写的值发送那个动作。Browse 列出定义的每个状态和动作。
 
-同一份定义可以不加修改地运行在套接字、网络串口适配器和 USB 串口上：只有地址（和线路设置）变化。线路是通的但设备沉默了，若它在其最慢轮询的三倍时间里没有任何消息，就判定为断开，运行时会重新连接，对每个驱动都是如此。
+同一份定义可以不加修改地运行在套接字、网络串口适配器和 USB 串口上。只有地址（和线路设置）变化。线路是通的但设备沉默了，会被判定为断开。当设备在其最慢轮询的三倍时间里没有任何消息，就会这样判定。运行时随后重新连接，对每个驱动都是如此。
 
-Modbus 不是文本协议，HotLoop 的 Modbus 驱动已经支持 Modbus TCP、RTU 和通过 TCP 隧道的 RTU，所以处于 Modbus 模式的适配器（USR-W610、Waveshare 网关、Elfin EW11）就是一台 Modbus 设备。文本驱动用于适配器的原始模式和 RFC 2217 模式。
+Modbus 不是文本协议。HotLoop 的 Modbus 驱动已经支持 Modbus TCP、RTU 和通过 TCP 隧道的 RTU。所以处于 Modbus 模式的适配器（USR-W610、Waveshare 网关、Elfin EW11）就是一台 Modbus 设备。文本驱动用于适配器的原始模式和 RFC 2217 模式。
 
 ## 一份定义
 
@@ -65,22 +65,22 @@ tests:
 一份定义能表达的全部内容：
 
 * **transport**：`type`、`port`、`baud`、`data_bits`、`parity`（`none`、`even`、`odd`）、`stop_bits`。
-* **framing**：`encoding`、`terminator`、`send_terminator`、`fixed_length`、`idle_timeout_ms`、`max_frame`（默认 4096；永不结束的行在这里被截断）、`gap_ms`、`reply_timeout_ms`（默认 2000）。脚本里的 `frame()` 可以处理这些无法处理的帧。
+* **framing**：`encoding`、`terminator`、`send_terminator`、`fixed_length`、`idle_timeout_ms`、`max_frame`、`gap_ms` 和 `reply_timeout_ms`。`max_frame` 默认 4096，永不结束的行在这里被截断。`reply_timeout_ms` 默认 2000。脚本里的 `frame()` 可以处理这些无法处理的帧。
 * **checksum**：一个名称，或 `{type, encode: raw|hex, lower}`。发送时附在内容后面（终止符之前），接收时先校验再去掉。校验错误的帧会被丢弃并计数，其状态不会被读取。`verify: false` 保留去除，丢掉校验。
 * **connect**：每次会话打开时发送的命令。**chat**：`{match, send}` 对，用来应答设备不换行就留下的提示（`login:`），每个会话一次。**keepalive**：只在线路安静时发送的轮询。
-* **polling**：`command`（原样文本，会加上校验和终止符）或 `action`（映射中的一个动作）、`every_s`，以及 `reply`，应答必须匹配的表达式。
+* **polling**：`command`（原样文本，会加上校验和终止符）或 `action`（映射中的一个动作）、`every_s`，以及 `reply`。`reply` 是应答必须匹配的表达式。
 * **map**：`action` 规则（`format`、`param`、`sets`、`reply`）和 `state` 规则（`match`、`value`、`lookup`）。状态名可以带上匹配找到的内容：`state: "zone${1}_volume"`。每条匹配帧的状态规则都会设置它的状态，所以一帧可以设置多个状态。
 * **discovery**：关于如何找到设备的已知信息（`method`、`name`）；它只描述，连接靠地址。
-* **tests**：测试向量。`{in, state}` 输入字节（二进制用 `in_hex`）并检查它们给出的状态；`{in, ignored: true}` 说明它们不给出任何状态；`{in, dropped: true}` 说明该帧被拒绝（校验错误）；`{action, params, out}` 检查某个动作发送的字节。
+* **tests**：测试向量。`{in, state}` 向量输入字节（二进制用 `in_hex`）并检查它们给出的状态。`{in, ignored: true}` 向量说明它们不给出任何状态。`{in, dropped: true}` 向量说明该帧被拒绝（校验错误）。`{action, params, out}` 向量检查某个动作发送的字节。
 * **script**：Lua，见下。
 
-定义用到而 HotLoop 不认识的键是错误，无法编译的正则表达式、含有无法填充字段的格式、它没有的校验，以及没有测试向量的定义也是错误。每个问题都会报告，而不只是第一个。
+定义用到而 HotLoop 不认识的键是错误。无法编译的正则表达式也是错误。含有无法填充字段的格式也是错误。它没有的校验也是错误。没有测试向量的定义也是错误。每个问题都会报告，而不只是第一个。
 
 ## Lua 部分
 
-用于 YAML 说不了的内容：带长度前缀的头部、对帧的一部分做校验、二进制应答、JSON。脚本是 Lua 5.3，由一个用 Go 写的 Lua 运行，不用 cgo，也没有 C 库。Lua 5.3 具备协议需要的东西：64 位整数、位运算符、`string.pack` 和 `string.unpack`。每次调用脚本都会得到一份 CPU 时钟、内存和真实时间的预算。只要任何一项耗尽，VM 立刻停止它，不管它在哪里：一个 `while true do end`、一个永远不结束的模式匹配、一个翻倍到机器内存耗尽的字符串。错误会说明是哪一项。这一帧会丢失，驱动和其他所有连接保持运行。
+用于 YAML 说不了的内容：带长度前缀的头部、对帧的一部分做校验、二进制应答、JSON。脚本是 Lua 5.3，由一个用 Go 写的 Lua 运行，不用 cgo，也没有 C 库。Lua 5.3 具备协议需要的 64 位整数和位运算符。它还有 `string.pack` 和 `string.unpack`。每次调用脚本都会得到一份 CPU 时钟、内存和真实时间的预算。只要任何一项耗尽，VM 立刻停止它，不管它在哪里。这包括一个 `while true do end` 和一个永远不结束的模式匹配。也包括一个翻倍到机器内存耗尽的字符串。错误会说明是哪一项。这一帧会丢失，驱动和其他所有连接保持运行。
 
-脚本只能看到 `base`、`string`、`table`、`math` 和 `utf8`，别的什么都没有：没有 `io`、`os`、`package`、`debug`、`coroutine`，也没有 `load`、`dofile`、`loadfile`、`require` 或 `print`。没有文件、进程、网络，也没有办法加载更多代码。它唯一的出口是 `hl`：`hl.sum8`、`hl.neg8`、`hl.xor8`、`hl.crc16_modbus`、`hl.crc16_xmodem`、`hl.crc32`（各自返回原始校验字节）、`hl.md5`、`hl.sha256`、`hl.hex`、`hl.unhex`、`hl.json_decode`、`hl.json_encode` 和 `hl.log`。设备信息以 `opts` 的形式告诉它（`opts.username`、`opts.password`、`opts.id`）。
+脚本只能看到 `base`、`string`、`table`、`math` 和 `utf8`，别的什么都没有。它没有 `io`、`os`、`package`、`debug` 或 `coroutine`。它没有 `load`、`dofile`、`loadfile`、`require` 或 `print`。没有文件、进程、网络，也没有办法加载更多代码。它唯一的出口是 `hl`。它提供 `hl.sum8`、`hl.neg8` 和 `hl.xor8`。它提供 `hl.crc16_modbus`、`hl.crc16_xmodem` 和 `hl.crc32`。每个都返回原始校验字节。它还提供 `hl.md5`、`hl.sha256`、`hl.hex`、`hl.unhex`、`hl.json_decode`、`hl.json_encode` 和 `hl.log`。设备信息以 `opts` 的形式告诉它（`opts.username`、`opts.password`、`opts.id`）。
 
 钩子都是可选的，都是全局函数：
 
@@ -96,13 +96,13 @@ tests:
 
 ## 编辑器和实时控制台
 
-**Build, Serial protocols** 是库：内置的有哪些、这座工厂编写或安装的有哪些、每个与什么通信，以及谁在用。打开一个就可以编辑。定义在输入时就会被检查：每个问题，以及每个测试向量都按在驱动里运行的方式执行。**定义必须在测试向量通过后才能保存**，保存总是生成新版本（文件里的版本必须高于最新版本）。内置的是只读的；复制一个才能修改。
+**Build, Serial protocols** 是库。它显示内置的有哪些、这座工厂编写或安装的有哪些、每个与什么通信，以及谁在用。打开一个就可以编辑。定义在输入时就会被检查。每个问题都会显示，每个测试向量都按在驱动里运行的方式执行。**定义必须在测试向量通过后才能保存**。保存总是生成新版本，文件里的版本必须高于最新版本。内置的是只读的；复制一个才能修改。
 
-控制台在编辑器右侧。给它一个地址，它就用草稿连接，显示每个发送和接收的字节（文本和十六进制）、帧给出的每个状态和每个错误，并发送文本（会加上终止符和校验；也可以选"按输入原样"和十六进制）、带参数的动作，并等待与你给的表达式匹配的应答。也可以连接到已经运行该定义的设备，通过它自己的会话观察和发送（串口，或只允许一个客户端的设备，不能打开两次）。控制台会向设备发送字节，所以它是 `protocols.console`，限管理员。
+控制台在编辑器右侧。给它一个地址，它就用草稿连接。它显示每个发送和接收的字节（文本和十六进制）、帧给出的每个状态和每个错误。它发送文本（会加上终止符和校验；也可以选"按输入原样"和十六进制）。它发送带参数的动作。它等待与你给的表达式匹配的应答。也可以连接到已经运行该定义的设备，通过它自己的会话观察和发送。串口，或只允许一个客户端的设备，不能打开两次。控制台会向设备发送字节，所以它是 `protocols.console`，限管理员。
 
 ## 分享
 
-定义以**包**的形式流转：`GET /api/protocols/defs/{id}/bundle` 生成文件，`POST /api/protocols/defs/import` 安装一个。包带有签名者的签名。节点信任的签名者列在 `HOTLOOP_PROTOCOL_SIGNERS` 指向的文件中（每行一个 `name base64-ed25519-public-key`）。签名校验通过的包以 **signed** 安装，并以与内置定义相同的信任运行。没有签名的包以 **community** 安装：它仍然运行，但在预算减半的沙箱里、没有凭据（`opts` 里只有 `id`），并带着徽章，直到审阅者为它签名。有签名但不正确的会被拒绝。用户始终可以让一份定义保持私有：保存在这里的定义属于工厂自己。
+定义以**包**的形式流转。`GET /api/protocols/defs/{id}/bundle` 生成文件。`POST /api/protocols/defs/import` 安装一个。包带有签名者的签名。节点信任的签名者列在 `HOTLOOP_PROTOCOL_SIGNERS` 指向的文件中。该文件每行一个 `name base64-ed25519-public-key`。签名校验通过的包以 **signed** 安装，并以与内置定义相同的信任运行。没有签名的包以 **community** 安装。它仍然运行，但在预算减半的沙箱里、没有凭据（`opts` 里只有 `id`）。它带着徽章，直到审阅者为它签名。有签名但不正确的会被拒绝。用户始终可以让一份定义保持私有：保存在这里的定义属于工厂自己。
 
 ## 内置内容
 

@@ -13,22 +13,15 @@ sidebar:
 HotLoop core 4.25.7 is the latest release, and it does not have what this page describes yet. An install from 4.25.7 will not match this page.
 :::
 
-Bring the home you built across. Upload the backup Home Assistant made, read
-what HotLoop will do with it, and confirm. Your automations, scripts and
-scenes arrive as HotLoop rules and scripts, and every device Home Assistant
-knew is matched to the entity HotLoop already has for it.
+Bring the home you built across. Upload the backup Home Assistant made, read what HotLoop will do with it, and confirm. Your automations, scripts and scenes arrive as HotLoop rules and scripts. Every device Home Assistant knew is matched to the entity HotLoop already has for it.
 
-It is a reading of a file. Nothing in the backup runs, and HotLoop keeps only
-the few configuration files it needs; the recorder database and the media in
-the backup are skipped as the file streams past.
+It is a reading of a file. Nothing in the backup runs. HotLoop keeps only the few configuration files it needs. The recorder database and the media in the backup are skipped as the file streams past.
 
 ## How it goes
 
 1. In Home Assistant, take a backup with no password (Settings, System,
    Backups) and download the `.tar`.
-2. Point your devices at HotLoop first, so there is something to match: MQTT
-   devices at HotLoop's broker ([MQTT discovery](/iot/mqtt-discovery/)), Shellys and
-   cameras added by address ([Shelly devices](/iot/shelly/), [ONVIF cameras](/iot/onvif/)).
+2. Point your devices at HotLoop first, so there is something to match. Send MQTT devices to HotLoop's broker ([MQTT discovery](/iot/mqtt-discovery/)). Add Shellys and cameras by address ([Shelly devices](/iot/shelly/), [ONVIF cameras](/iot/onvif/)).
 3. `POST /api/import/home-assistant` with the `.tar` as the request body
    ([The HTTP API](/iot/api/)). Nothing is made. You get a plan
    and a token.
@@ -41,16 +34,9 @@ the first one made and leaves alone everything somebody wrote by hand.
 
 ## How a device is matched
 
-Home Assistant's registry gives every entity a `unique_id`. A device that
-announces itself to HotLoop's broker carries the same one, so HotLoop matches
-on that first, and on the same `entity_id` second. A rule that watched
-`light.kitchen` in Home Assistant watches whatever HotLoop calls that light
-now.
+Home Assistant's registry gives every entity a `unique_id`. A device that announces itself to HotLoop's broker carries the same one. So HotLoop matches on that first, and on the same `entity_id` second. A rule that watched `light.kitchen` in Home Assistant watches whatever HotLoop calls that light now.
 
-An entity with no match is listed with what to do about it: bring the device
-in over MQTT, add the Shelly or the camera by address, or, for a Zigbee,
-Z-Wave, Matter or Thread device, join it through its MQTT bridge (Zigbee2MQTT,
-Z-Wave JS UI, a Matter bridge).
+An entity with no match is listed with what to do about it. Bring the device in over MQTT, or add the Shelly or the camera by address. For a Zigbee, Z-Wave, Matter or Thread device, use its MQTT bridge. That means Zigbee2MQTT, Z-Wave JS UI or a Matter bridge.
 
 ## What comes across
 
@@ -61,32 +47,18 @@ Z-Wave JS UI, a Matter bridge).
 | `scenes.yaml` | A script, `scene_<name>`, that sets each entity to what the scene recorded. A rule that turns the scene on calls it |
 | Entity, device and area registries | The matching, and the area a "turn off the kitchen lights" action expands to |
 
-Triggers: state (with `from`, `to` and `for`), numeric state (one limit, as a
-crossing), clock time, time pattern (hours and minutes), sun with an offset,
-Home Assistant starting, MQTT topic, webhook.
+Triggers: state (with `from`, `to` and `for`), numeric state (one limit, as a crossing), clock time. Also time pattern (hours and minutes), sun with an offset, Home Assistant starting, MQTT topic and webhook.
 
 Conditions: state, numeric state, time of day and weekday, and `and`, `or`
 and `not` of those.
 
-Actions: a service call on entities, on an area's entities of that domain, or
-through `homeassistant.turn_on`, `turn_off` and `toggle`; `script.turn_on` and
-calling a script by its name; `scene.turn_on`; delay; a condition in the
-middle of a sequence. The call needs a service that HotLoop's entity of that
-domain has.
+Actions: a service call on entities, or on an area's entities of that domain. The `homeassistant.turn_on`, `turn_off` and `toggle` calls work too. Calling a script by its name works too. Both `script.turn_on` and `scene.turn_on` work as well. Delay and a condition in the middle of a sequence work as well. The call needs a service that HotLoop's entity of that domain has.
 
 ## What it will not guess
 
-One thing HotLoop cannot say exactly refuses the whole item, and the plan
-names it. A rule that commands equipment and arrives with half its steps, or
-with a trigger that fires on something other than what it fired on, would run
-and do the wrong thing, which is worse than not arriving.
+One thing HotLoop cannot say exactly refuses the whole item, and the plan names it. A rule that commands equipment could arrive with half its steps. It could arrive with a trigger that fires on something other than what it fired on. It would run and do the wrong thing, which is worse than not arriving.
 
-So these are `unsupported`, with the reason in the plan: Jinja templates
-anywhere (in a condition, a value, a delay), `choose`, `if`, `repeat`,
-`parallel`, `wait_template` and `wait_for_trigger`, attribute triggers,
-device, zone, event, calendar and template triggers, device and label
-targets, and any key on a trigger or condition that the importer does not
-read, because a key like `weekday` changes what a trigger means.
+So these are `unsupported`, with the reason in the plan. Jinja templates anywhere (in a condition, a value, a delay) are unsupported. So are `choose`, `if`, `repeat`, `parallel`, `wait_template` and `wait_for_trigger`. Attribute triggers are out, and so are device, zone, event, calendar and template triggers. Device and label targets are out too. Any key on a trigger or condition that the importer does not read is out. A key like `weekday` changes what a trigger means.
 
 Three more statuses:
 
@@ -96,10 +68,7 @@ Three more statuses:
   make. It is yours and stays as it is.
 - **ready**: exact, every entity found. Confirming makes it.
 
-A rule arrives armed unless Home Assistant had it off. A few things differ
-without stopping the import, and the plan says so in `notes`: HotLoop's state
-trigger follows the state, not its attributes; a schedule runs on the minute;
-a webhook lives at HotLoop's `/api/webhook/<id>`.
+A rule arrives armed unless Home Assistant had it off. A few things differ without stopping the import, and the plan says so in `notes`. HotLoop's state trigger follows the state, not its attributes. A schedule runs on the minute. A webhook lives at HotLoop's `/api/webhook/<id>`.
 
 ## Protected backups
 
@@ -107,10 +76,7 @@ A backup taken with a password is encrypted. Take one without a password in Home
 
 ## Permissions
 
-Making a rule is `automations.write` and making a script is `scripts.write`;
-the import needs both, so it is an admin's. Every rule and script goes in
-through the same checks as one a person saves: the rule is compiled first, and
-what it writes goes through the write gate like any other rule's.
+Making a rule is `automations.write` and making a script is `scripts.write`. The import needs both, so it is an admin's. Every rule and script goes in through the same checks as one a person saves. The rule is compiled first. What it writes goes through the write gate like any other rule's.
 
 The plan is held for 30 minutes, for the person who uploaded it, and used
 once.

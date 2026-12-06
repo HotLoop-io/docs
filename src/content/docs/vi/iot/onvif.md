@@ -3,19 +3,19 @@ title: "Camera ONVIF"
 description: "Thêm bất kỳ camera, bộ mã hóa hay NVR ONVIF nào bằng địa chỉ và đăng nhập. Nhận luồng, ảnh chụp, pan tilt zoom và sự kiện chuyển động thành tag."
 ---
 
-Mọi camera IP, bộ mã hóa hay NVR nói ONVIF đều vào HotLoop bằng địa chỉ và thông tin đăng nhập. Bạn nhận được hãng và firmware, địa chỉ luồng trực tiếp và ảnh chụp cho từng profile, pan, tilt và zoom, cùng các sự kiện của chính camera (chuyển động, phá hoại, một đầu vào số) dưới dạng tag và trong nhật ký ngay giây chúng xảy ra. Một người có thể cho phép camera di chuyển, đến một vị trí cài sẵn hoặc dừng, và một cảnh báo trong HotLoop cũng làm được như vậy.
+Mọi camera IP, bộ mã hóa hay NVR nói ONVIF đều vào HotLoop bằng địa chỉ và thông tin đăng nhập. Bạn nhận được hãng và firmware. Bạn nhận được địa chỉ luồng trực tiếp và ảnh chụp cho từng profile, cùng pan, tilt và zoom. Các sự kiện của chính camera (chuyển động, phá hoại, một đầu vào số) đến dưới dạng tag. Chúng vào nhật ký ngay giây chúng xảy ra. Một người có thể cho phép camera di chuyển, đến một vị trí cài sẵn hoặc dừng. Một cảnh báo trong HotLoop cũng làm được như vậy.
 
 ## Tìm camera
 
-`POST /api/onvif/discover` gửi probe ONVIF chuẩn từ mọi giao diện mạng và liệt kê từng camera trả lời: địa chỉ, tên, phần cứng và các profile (S, T, G) nó hỗ trợ. Lệnh này không thêm gì. Hãy thêm camera bạn muốn làm một thiết bị với giao thức `onvif`.
+`POST /api/onvif/discover` gửi probe ONVIF chuẩn từ mọi giao diện mạng. Nó liệt kê từng camera trả lời: địa chỉ, tên, phần cứng và các profile (S, T, G) nó hỗ trợ. Lệnh này không thêm gì. Hãy thêm camera bạn muốn làm một thiết bị với giao thức `onvif`.
 
 ## Thêm một camera
 
-1. Thêm một thiết bị với giao thức `onvif` và địa chỉ của camera (`192.168.1.50`, `192.168.1.50:8080`, hoặc URL đầy đủ của dịch vụ thiết bị).
+1. Thêm một thiết bị với giao thức `onvif` và địa chỉ của camera. Dùng `192.168.1.50`, `192.168.1.50:8080`, hoặc URL đầy đủ của dịch vụ thiết bị.
 2. Đặt thông tin đăng nhập vào tùy chọn của thiết bị: `{"username":"...","password":"..."}`. Mật khẩu được lưu mã hóa như mọi mật khẩu thiết bị.
 3. Các tag tự được thêm. Không có gì được phép ghi cho đến khi một người cho phép.
 
-HotLoop truy cập mọi dịch vụ của camera tại địa chỉ bạn đã cho, vì camera sau NAT hoặc trong container thường báo một địa chỉ mà không ai khác tới được. Nếu camera thực sự đặt các dịch vụ trên những host khác nhau, hãy thêm `"keepXAddrHosts":true`.
+HotLoop truy cập mọi dịch vụ của camera tại địa chỉ bạn đã cho. Camera sau NAT hoặc trong container thường báo một địa chỉ mà không ai khác tới được. Nếu camera thực sự đặt các dịch vụ trên những host khác nhau, hãy thêm `"keepXAddrHosts":true`.
 
 ## Những gì bạn nhận được
 
@@ -43,4 +43,4 @@ Camera có Media2 (profile T) được đọc qua Media2, các camera còn lại
 
 ## Sự kiện
 
-HotLoop đăng ký dịch vụ sự kiện của camera và giữ đăng ký luôn sống, tạo cái mới nếu camera bỏ nó. Camera giữ trạng thái (đang chuyển động, mức của một đầu vào) báo trạng thái cho HotLoop khi đăng ký bắt đầu, nên tag đúng ngay từ giây đầu tiên, và mọi thay đổi sau đó nằm trong nhật ký dưới camera: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
+HotLoop đăng ký dịch vụ sự kiện của camera và giữ đăng ký luôn sống. Nó tạo cái mới nếu camera bỏ nó. Camera giữ trạng thái (đang chuyển động, mức của một đầu vào) báo trạng thái cho HotLoop khi đăng ký bắt đầu. Nhờ đó tag đúng ngay từ giây đầu tiên. Mọi thay đổi sau đó nằm trong nhật ký dưới camera: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".

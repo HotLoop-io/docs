@@ -5,26 +5,17 @@ description: "Plug in an Arduino and its pins become tags. Read a switch, drive 
 editUrl: false
 ---
 
-An Arduino on a USB cable becomes part of the plant. Load the StandardFirmata
-sketch that comes with the Arduino IDE, add the board to HotLoop, and its pins are
-tags: read a switch, drive a relay, dim an LED, turn a servo, read a sensor on the
-I2C bus. Nothing runs on the host but HotLoop.
+An Arduino on a USB cable becomes part of the plant. Load the StandardFirmata sketch that comes with the Arduino IDE. Add the board to HotLoop, and its pins are tags. Read a switch, drive a relay, dim an LED, turn a servo, or read a sensor on the I2C bus. Nothing runs on the host but HotLoop.
 
-It works with the Arduino Uno and every other board running a Firmata firmware, over
-USB serial or over a TCP socket for boards on a network.
+It works with the Arduino Uno and every other board running a Firmata firmware. Connect over USB serial, or over a TCP socket for boards on a network.
 
 ## Add one
 
 1. Put StandardFirmata on the board (File, Examples, Firmata, StandardFirmata).
-2. Add a device with the protocol `firmata`. The address is the serial port
-   (`/dev/ttyACM0`, or `serial:/dev/ttyUSB0`) or `host:port` for a board on the network.
-3. The options, all optional: `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`.
-   57600 is StandardFirmata's speed; newer sketches use 115200. `bootWaitMs` is how
-   long to wait for a board that restarts when its port is opened.
+2. Add a device with the protocol `firmata`. The address is the serial port, such as `/dev/ttyACM0` or `serial:/dev/ttyUSB0`. For a board on the network, use `host:port`.
+3. The options, all optional: `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. 57600 is StandardFirmata's speed. Newer sketches use 115200. `bootWaitMs` is how long to wait for a board that restarts when its port is opened.
 
-HotLoop asks the board what it has, and makes a read-only tag for every digital pin
-(`D2`, `D3`, ... as the board numbers them) and every analog input (`A0` to `A5` on an
-Uno). Pins 0 and 1 are the serial line and are left alone.
+HotLoop asks the board what it has. It makes a read-only tag for every digital pin (`D2`, `D3`, ... as the board numbers them). It makes one for every analog input too (`A0` to `A5` on an Uno). Pins 0 and 1 are the serial line and are left alone.
 
 ## Pins
 
@@ -38,18 +29,11 @@ Uno). Pins 0 and 1 are the serial line and are left alone.
 | `A0` | an analog input, the raw reading (0 to 1023 on an Uno); the tag's scale turns it into volts or degrees |
 | `I2C:0x48:0x00:2` | 2 bytes from register 0 of the I2C device at 0x48, as one number |
 
-I2C writes send the register and the value as that many bytes: arm
-`I2C:0x40:0x01:1` and write 126 to set register 1 to 0x7E. Leave the register out
-(`I2C:0x48::2`) for a device that has none. A device that does not answer reads bad
-quality with the address in the reason, never a stale number.
+I2C writes send the register and the value as that many bytes. Arm `I2C:0x40:0x01:1` and write 126 to set register 1 to 0x7E. Leave the register out (`I2C:0x48::2`) for a device that has none. A device that does not answer reads bad quality with the address in the reason, never a stale number.
 
 ## Always honest
 
-A digital input only reports when it changes, so a quiet pin and a dead board look
-alike. HotLoop asks the board for its protocol version every poll, which it always
-answers, so a board that has gone away shows as gone within one poll. A board that
-restarts by itself is noticed (it reports its firmware unasked) and HotLoop sets every
-pin up again.
+A digital input only reports when it changes, so a quiet pin and a dead board look alike. HotLoop asks the board for its protocol version every poll. The board always answers, so a board that has gone away shows as gone within one poll. A board that restarts by itself is noticed (it reports its firmware unasked) and HotLoop sets every pin up again.
 
 Every write goes through Safe writes like any other, and a pin you did not arm is
 never driven.

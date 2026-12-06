@@ -5,30 +5,20 @@ description: "Add any ONVIF camera, encoder or NVR with its address and login. G
 editUrl: false
 ---
 
-Any IP camera, encoder or NVR that speaks ONVIF joins HotLoop with its address and
-login. You get its make and firmware, a live stream address and snapshot for every
-profile, pan, tilt and zoom, and the camera's own events (motion, tamper, a digital
-input) as tags and in the logbook the second they happen. A person can arm a camera to
-move, go to a preset or stop, and an alarm in HotLoop can do the same.
+Any IP camera, encoder or NVR that speaks ONVIF joins HotLoop with its address and login. You get its make and firmware. You get a live stream address and snapshot for every profile, and pan, tilt and zoom. The camera's own events (motion, tamper, a digital input) arrive as tags. They reach the logbook the second they happen. A person can arm a camera to move, go to a preset or stop. An alarm in HotLoop can do the same.
 
 ## Find them
 
-`POST /api/onvif/discover` sends the standard ONVIF probe from every network interface
-and lists each camera that answers: its address, name, hardware and the profiles
-(S, T, G) it supports. It adds nothing. Add the one you want as a device with the
-protocol `onvif`.
+`POST /api/onvif/discover` sends the standard ONVIF probe from every network interface. It lists each camera that answers: its address, name, hardware and the profiles (S, T, G) it supports. It adds nothing. Add the one you want as a device with the protocol `onvif`.
 
 ## Add one
 
-1. Add a device with the protocol `onvif` and the camera's address (`192.168.1.50`,
-   `192.168.1.50:8080`, or the full device service URL).
+1. Add a device with the protocol `onvif` and the camera's address. Use `192.168.1.50`, `192.168.1.50:8080`, or the full device service URL.
 2. Put its login in the device options: `{"username":"...","password":"..."}`. The
    password is stored encrypted like every device password.
 3. The tags add themselves. Nothing is armed for writing until a person arms it.
 
-HotLoop reaches every service of a camera at the address you gave, because a camera
-behind NAT or in a container often reports an address nobody else can reach. If a
-camera really does have its services on different hosts, add `"keepXAddrHosts":true`.
+HotLoop reaches every service of a camera at the address you gave. A camera behind NAT or in a container often reports an address nobody else can reach. If a camera really does have its services on different hosts, add `"keepXAddrHosts":true`.
 
 ## What you get
 
@@ -59,8 +49,4 @@ automation can attach it to a notification.
 
 ## Events
 
-HotLoop subscribes to the camera's event service and keeps the subscription alive,
-making a new one if the camera drops it. A camera that holds state (motion now, an
-input's level) tells HotLoop the state when the subscription starts, so a tag is right
-from the first second, and every change after is in the logbook under the camera:
-"Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
+HotLoop subscribes to the camera's event service and keeps the subscription alive. It makes a new one if the camera drops it. A camera that holds state (motion now, an input's level) tells HotLoop the state when the subscription starts. So a tag is right from the first second. Every change after is in the logbook under the camera: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
