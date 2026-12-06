@@ -3,8 +3,8 @@ title: "HTTP API 接口"
 description: "HotLoop 通过 HTTP 响应的每个调用,它需要什么、接受什么、返回什么。Web 界面只使用这些调用,不使用其他任何接口。"
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/zh-hans/releases/) say what moved.
+:::note[也涵盖即将到来的内容]
+本页也涉及一些比最新发布版 HotLoop core 4.25.7 更新的内容。其中一部分可能不在你已安装的版本里。[发布说明](/zh-hans/releases/)会说明有什么变化。
 :::
 
 Gateway 通过 HTTP 响应的每一个调用，以及每个调用需要什么、接收什么、返回什么。Web 界面只用这些调用：界面背后没有私有 API，所以界面能做的事，脚本用同样的调用和同样的权限都能做。
@@ -68,10 +68,10 @@ API 自身产生的每一个失败都是同一种形状的 JSON：
 |---|---|
 | 400 | 请求有误：格式错误的请求体、未通过校验的字段、未知字段、缺少的参数、未知的服务 |
 | 401 | 没有会话、会话已过期，或登录时密码错误 |
-| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | 用户缺少权限，或 Safe writes 按策略拒绝了写入：写入已关闭、变量未启用、实体已停用 |
 | 404 | 路径或请求体中指明的对象不存在 |
 | 409 | 已经存在，或所处状态不允许此操作：未被搁置的报警、仍有子节点的节点、没有已知状态可切换的实体、已在运行的脚本、已被拒绝或正在应用的配方 |
-| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
+| 422 | Safe writes 因值本身而拒绝的值：超出变量的范围、不符合实体的 step |
 | 502 | 设备以自己的错误作出了响应，请求体就是它的原话；或者配方已开始但并非所有目标都送达，请求体会说明哪些已发出、哪些没有 |
 | 503 | 设备未连接，或报警引擎没有运行 |
 | 500 | 服务器内部故障。请求体是 `internal error (ref …); the server log has the detail under that ref`，不再有别的内容，完整的错误在日志中该编号之下。唯一带有真实消息的 500 是按钮按下后释放信号没有发出，因为这条消息会准确说明该检查什么 |
@@ -182,9 +182,9 @@ HotLoop 以 IoT、Edge、Gateway 和 Edge Relay 的形式由同一套代码发�
 | `dashboards.write` | 否 | 否 | 是 |
 | `energy.read` | 是 | 是 | 是 |
 | `energy.write` | 否 | 否 | 是 |
-| `protocols.read` | yes | yes | yes |
-| `protocols.write` | no | no | yes |
-| `protocols.console` | no | no | yes |
+| `protocols.read` | 是 | 是 | 是 |
+| `protocols.write` | 否 | 否 | 是 |
+| `protocols.console` | 否 | 否 | 是 |
 | `fleet.read` | 是 | 是 | 是 |
 | `fleet.write` | 否 | 是 | 是 |
 | `fleet.rebirth` | 否 | 是 | 是 |
@@ -195,7 +195,7 @@ HotLoop 以 IoT、Edge、Gateway 和 Edge Relay 的形式由同一套代码发�
 | `notify.escalation` | 否 | 否 | 是 |
 | `backup.read` | 否 | 否 | 是 |
 | `backup.run` | 否 | 否 | 是 |
-| `backup.restore` | no | no | yes |
+| `backup.restore` | 否 | 否 | 是 |
 | `reports.read` | 是 | 是 | 是 |
 | `reports.run` | 否 | 是 | 是 |
 | `reports.write` | 否 | 否 | 是 |
@@ -592,7 +592,7 @@ Readiness。用 5 秒的时间预算对数据库做 ping。
 
 ### `GET /api/opcua/certificates`
 
-为登录 OPC UA 服务器而附加到用户的每一张 X.509 证书，最新的在前（参见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/#x509-user-certificates)）：`{"serverAcceptsCertificates":false,"certificates":[...]}`。每张证书包含 `thumbprint`（DER 形式的 SHA-256，小写十六进制）、`username`、`label`、`subject`、`notBefore`、`notAfter`、`addedBy`、`addedAt`，吊销后有 `revokedAt` 和 `revokedBy`，使用后有 `lastUsed`，以及 `state`：`active`、`revoked`、`expired` 或 `not yet valid`。只有有效的证书才能让人登录。`serverAcceptsCertificates` 表示 OPC UA 服务器是否已开启并设置了 `HOTLOOP_OPCUA_SERVER_ALLOW_X509`；无论哪种情况，证书都会保留。只存储和发送公开证书。
+为登录 OPC UA 服务器而附加到用户的每一张 X.509 证书，最新的在前（参见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/#x509-用户证书)）：`{"serverAcceptsCertificates":false,"certificates":[...]}`。每张证书包含 `thumbprint`（DER 形式的 SHA-256，小写十六进制）、`username`、`label`、`subject`、`notBefore`、`notAfter`、`addedBy`、`addedAt`，吊销后有 `revokedAt` 和 `revokedBy`，使用后有 `lastUsed`，以及 `state`：`active`、`revoked`、`expired` 或 `not yet valid`。只有有效的证书才能让人登录。`serverAcceptsCertificates` 表示 OPC UA 服务器是否已开启并设置了 `HOTLOOP_OPCUA_SERVER_ALLOW_X509`；无论哪种情况，证书都会保留。只存储和发送公开证书。
 
 ### `GET /api/users/{username}/certificates`
 
@@ -646,53 +646,53 @@ Gateway 知道的每一种协议，以及本构建是否带有它的驱动。
 
 ### `GET /api/protocols/defs`
 
-Every text and serial protocol definition: the ones that ship in the binary and the plant's own, newest version of each, with what it speaks, the actions it can send, the states it reads and which devices use it. See [Serial and text protocol devices](/zh-hans/iot/serial-protocols/).
+所有文本和串口协议定义：二进制中自带的和工厂自己的，每个取最新版本，附带它说什么、能发送的动作、读取的状态以及哪些设备在使用它。见[串口和文本协议设备](/zh-hans/iot/serial-protocols/)。
 
 ```json
 [{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
 ```
 
-`origin` is `shipped`, `user` (written here), `signed` (installed with a signature from a signer this node trusts) or `community` (installed without one).
+`origin` 是 `shipped`、`user`（在此编写）、`signed`（使用本节点信任的签名者的签名安装）或 `community`（未签名安装）。
 
 ### `POST /api/protocols/defs`
 
-Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. The definition is parsed, every problem it can have without a device is checked, and every one of its test vectors is run; one that has a problem or a failing vector is `400` and nothing is stored. A version that exists is `409` (a version is never replaced), and so is one older than the newest stored, and so is an id that ships with HotLoop. `201` with the stored version.
+保存定义的新版本。仅限管理员。请求体：`{"source": "<the YAML>", "changelog": "what changed"}`。定义会被解析，没有设备时可能出现的每个问题都会被检查，它的每个测试向量都会被运行；有问题或有向量失败的定义返回 `400`，不会保存任何内容。已存在的版本返回 `409`（版本绝不会被替换），比已保存的最新版本更旧的版本同样如此，随 HotLoop 自带的 id 也是如此。返回 `201` 和已保存的版本。
 
 ### `POST /api/protocols/defs/check`
 
-The same checks on a draft, storing nothing: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. It runs the draft's script in the sandbox, which stops it at its CPU and memory limit, so a script that loops forever answers as a failed check.
+对草稿做同样的检查，不保存任何内容：`{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`。它在沙箱里运行草稿的脚本，沙箱会在 CPU 和内存上限处停止它，所以一个无限循环的脚本会作为一次失败的检查来应答。
 
 ### `POST /api/protocols/defs/import`
 
-Installs a bundle (the body is the bundle file, see the bundle route). Admin-only. A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is stored as `signed`; one with no signature is stored as `community`, which runs in the sandbox with no credentials; one whose signature is there and wrong is `400`. The same vector checks as saving apply.
+安装一个捆绑包（请求体就是捆绑包文件，见捆绑包路由）。仅限管理员。签名能对上 `HOTLOOP_PROTOCOL_SIGNERS` 中某个签名者的捆绑包保存为 `signed`；没有签名的保存为 `community`，在没有凭据的沙箱中运行；有签名但签名错误的返回 `400`。适用与保存时相同的向量检查。
 
 ### `GET /api/protocols/defs/{id}`
 
-One definition in full: its source, parsed form, every stored version, and its test vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+一个定义的完整内容：它的源码、解析后的形式、所有已保存的版本，以及此刻运行的测试向量。旧版本用 `?version=1.0.0`。没有则返回 `404`。
 
 ### `DELETE /api/protocols/defs/{id}`
 
-Deletes the plant's definition, every version. Admin-only. `409` while a device uses it, and for one that ships with HotLoop. `204`.
+删除工厂的定义，所有版本。仅限管理员。有设备在使用时返回 `409`，随 HotLoop 自带的定义同样如此。`204`。
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-The definition as a bundle file (`hotloop-protocol/1`), with the signature it was installed with, for another node or for the EmberNet App Store's review. `?version=` for an older version.
+把定义作为捆绑包文件（`hotloop-protocol/1`）导出，附带安装时的签名，供另一个节点使用或供 EmberNet App Store 审核。旧版本用 `?version=`。
 
 ### `POST /api/protocols/console`
 
-Opens a console for the editor: this server connects to `address` speaking the draft in `source`, with an optional `transport` override (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201` with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for fifteen minutes closes. `503` when the address cannot be reached.
+为编辑器打开一个控制台：本服务器连接到 `address`，使用 `source` 中的草稿与之通信，可选地覆盖 `transport`（`type`、`port`、`baud`、`dataBits`、`parity`、`stopBits`），以及 `username`、`password` 和 `setId`。仅限管理员。返回 `201` 和 `{"id": "lab:ab12cd34ef"}`。同时最多打开四个；十五分钟没人动的会被关闭。地址无法到达时返回 `503`。
 
 ### `GET /api/protocols/console/{id}/events`
 
-A server-sent event stream of everything the session does: `line` events (`tx` and `rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`) and `states` events with every state's latest value. `{id}` is a console from the route above, or a device's id to watch the session that device already has.
+会话所做一切的服务器发送事件流：`line` 事件（`tx` 和 `rx`，字节以文本和十六进制显示；`state` 为一帧给出的内容；`error`、`note`）以及带有每个状态最新值的 `states` 事件。`{id}` 是上面路由得到的控制台，或是某个设备的 id，用于查看该设备已有的会话。
 
 ### `POST /api/protocols/console/{id}/send`
 
-Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+通过该会话发送。仅限管理员。请求体：`{"text": "PW?"}`（会加上定义的终止符和校验和；`\r \n \t \0 \\ \xHH` 可用；`"raw": true` 按输入的原样发送）、`{"hex": "AA 11 FE 00 0F"}`，或 `{"action": "power_on", "params": {}}`。`"expect": "regular expression"` 会等待匹配的帧，并把它作为 `reply` 返回。
 
 ### `DELETE /api/protocols/console/{id}`
 
-Closes a console opened with `POST /api/protocols/console`. `204`.
+关闭用 `POST /api/protocols/console` 打开的控制台。`204`。
 
 ### `GET /api/diagnostics`
 
@@ -846,11 +846,11 @@ HotLoop 设备（PLC、电表）在网络中的位置。已关联时：
 
 ### `GET /api/unifi/{id}/known`
 
-Every known device on the site's networks: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
+现场网络上每个已知的设备：`[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`。`homeSwitch` 和 `homePort` 是受监视设备的归属位置，没有归属位置时会省略。
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
-`{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes its name or watch. `watch` gives it tags and the offline alarm; a device that's allowed on but comes and goes (a maintenance laptop) is accepted without it. A watched device that is on a switch port belongs on that port from the first time it is accepted, and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on now its home (it was moved). `400` if the network was never marked OT.
+`{"name":"PLC-07","watch":true}` 把一个设备接受进网络，或更改它的名称或 watch。`watch` 为它提供变量和离线报警；允许接入但时来时走的设备（维护笔记本）不带它接受。接在交换机端口上的受监视设备，从第一次被接受时起就属于该端口，在其他任何地方被看到时会触发第二个报警；`"rehome": true` 把它当前所在的端口设为它的归属（它被移动过）。如果该网络从未被标记为 OT，则返回 `400`。
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -901,7 +901,7 @@ Protect 摄像头的当前画面，一张 JPEG（`Content-Type: image/jpeg`，`C
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
-An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera sent it, `Cache-Control: no-store`), fetched from the camera when it is asked for, with the camera's own login. `{id}` is a device with the protocol `onvif` and `{profile}` the camera's token for the media profile (the `<token>` in its `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF device, and `502` with the camera's reason when it will not give one. See [ONVIF cameras](/zh-hans/iot/onvif/).
+ONVIF 摄像机某个配置文件的当前画面，一张 JPEG（`Content-Type` 与摄像机发送的一致，`Cache-Control: no-store`），在被请求时用摄像机自己的登录从摄像机取得。`{id}` 是协议为 `onvif` 的设备，`{profile}` 是摄像机给媒体配置文件的令牌（其 `profile.<token>.snapshot_uri` 变量中的 `<token>`）。设备不是已连接的 ONVIF 设备时返回 `404`，摄像机不给出画面时返回 `502` 并附上摄像机的原因。见 [ONVIF 摄像机](/zh-hans/iot/onvif/)。
 
 ### `POST /api/onvif/discover`
 
@@ -1219,7 +1219,7 @@ An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera 
 
 ### `POST /api/write`
 
-Writes one value to one tag, through Safe writes.
+通过 Safe writes 向一个变量写入一个值。
 
 | 字段 | 类型 | <span class="sr-only">详情</span> |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Writes one value to one tag, through Safe writes.
 
 ### `POST /api/services/{domain}/{service}`
 
-Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but tag writes through the same Safe writes as `POST /api/write`.
+向一个实体发出命令：`switch/turn_on`、`number/set_value`、`motor/start`、`alarm/acknowledge`。一个实体，一个服务，一次调用。它的底层不过是与 `POST /api/write` 经过同一个 Safe writes 的变量写入。
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1490,7 +1490,7 @@ Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm
 
 真实调用会在任何检查之前就拒绝的请求（没有这个实体、服务未知、服务不接受的数据、没有已知状态的切换），会以真实调用的状态和错误作答；缺少权限时同样如此。`dry_run` 只能是 `true` 或 `false`，别无其他：`yes` 是 400，而不是猜测，因为猜错会把一个问题变成一条命令。参见[实体](/zh-hans/iot/entities/#先问一下试运行)。
 
-**Why the permission is checked in the handler.** It needs `values.write`, the same as writing the tag directly, because that is all it is; an `alarm` entity's services need `alarms.ack` instead, the same as the alarm screen, a helper's need `helpers.write`, which an operator holds, and a script's need `scripts.run`, the same as `POST /api/scripts/{id}/run`, and a scene's need `recipes.apply` and the recipe's own permission when it names one, the same as `POST /api/recipes/{id}/apply`. The check is made inside the handler rather than in front of it so that a refusal for want of it is sent to Safe writes and **audited against the entity** like every other refusal, with the value that was asked for. A user without the permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and nothing. A helper writes no tag, so a helper's refusal, this one included, is a warning in the system log (`GET /api/events`) against the helper instead, and so is a script's. A scene's refusal is a refused application in the recipe's history, with the user on it.
+**为什么在处理程序里检查权限。** 它需要 `values.write`，与直接写变量相同，因为它做的就是这件事；`alarm` 实体的服务改为需要 `alarms.ack`，与报警画面相同；辅助量的服务需要 `helpers.write`，操作员拥有它；脚本的服务需要 `scripts.run`，与 `POST /api/scripts/{id}/run` 相同；场景的服务需要 `recipes.apply`，以及配方指定时配方自己的权限，与 `POST /api/recipes/{id}/apply` 相同。检查是在处理程序内部而不是在它前面进行的，这样因缺少权限而产生的拒绝会被送到 Safe writes，并像其他每一次拒绝一样，连同被请求的值一起**按实体审计**。没有权限的用户会得到 403 以及 `GET /api/writes?entity=...` 中的一行，而不是只有 403 而没有记录。辅助量不写任何变量，所以辅助量的拒绝，包括这一种，改为系统日志（`GET /api/events`）中针对该辅助量的一条警告，脚本的也一样。场景的拒绝是配方历史中一次被拒绝的应用，并带有用户。
 
 ## 辅助项
 
@@ -1742,27 +1742,27 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 真正的升级接受 `{"version": 2}`(试运行所显示的版本),以及新版本所需的 `inputs`。蓝图在此期间已更新,或有人在此期间升级了这条规则,会返回 `409`:审查过的才会进入,否则什么都不会进入。缺少输入返回 `400`。返回 `200`,结构相同,其中 `automation` 是保存后的规则。它被记录为 `automation upgraded from blueprint pump_watch version 1 to 2`。用相同版本加新的 `inputs`,就是修改规则输入的方法。手写的规则返回 `400`;规则所来自的蓝图已不存在则返回 `404`。
 
-## Home Assistant import
+## Home Assistant 导入
 
-Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in [Import a Home Assistant backup](/zh-hans/iot/home-assistant-import/).
+把 Home Assistant 备份导入进来。它的自动化、脚本和场景变成 HotLoop 的规则和脚本。它的每个设备会与 HotLoop 已有的对应实体匹配。分两次请求，因为上传可能有几个 GB。第一次读取备份并返回一个计划，不创建任何东西。第二次用计划的令牌确认该计划。完整内容见[导入 Home Assistant 备份](/zh-hans/iot/home-assistant-import/)。
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both `automations.write` and `scripts.write`, so an admin. Nothing is made. `200` with the token and the plan:
+请求体是备份，即 Home Assistant 生成的 `.tar` 文件。原样发送（`Content-Type: application/x-tar`，最大 4 GiB）。需要同时具备 `automations.write` 和 `scripts.write`，所以是管理员。不会创建任何东西。返回 `200`，附带令牌和计划：
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup, or a backup protected with a password.
+每个条目都有一个状态。`ready` 是精确的，并且只指向 HotLoop 已有的实体。`waiting` 是精确的，但指向 HotLoop 还没有的实体：添加该设备后再导入一次。`unsupported` 表示其中一部分在 HotLoop 中没有精确的对应物。其中的任何内容都不会被创建，`reasons` 会说明是哪一部分。`exists` 表示 HotLoop 里已经有一条该 id 的规则或脚本，并且不是导入创建的。导入不会替换人写的内容。如果文件不是 Home Assistant 备份，或备份受密码保护，返回 `400`。
 
 ### `POST /api/import/home-assistant/{token}`
 
-Confirms the plan the token names, once, for the user who uploaded it, within 30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`. Makes every `ready` item that is not skipped: scripts and scenes first, then rules, and one reload. Each item answers for itself, so one that fails does not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for a token that was used, expired, or is another user's.
+确认令牌所指的计划，只能一次，只对上传它的用户，并在 30 分钟内。请求体可以指定要排除的条目：`{"skip":["automation:night_motion"]}`。创建每一个未被跳过的 `ready` 条目：先是脚本和场景，然后是规则，最后重新加载一次。每个条目各自应答，所以一个失败不会让其他的停下来。`200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`。令牌已使用、已过期或属于其他用户时返回 `404`。
 
 ## 脚本
 
-Named sequences of actions, run on demand: from here, from a rule's `call_script` step, from MCP's `run_script`, or through the script's entity (`script.turn_on`). The sequence is the automation language. Every write a step makes goes through Safe writes as `script:<id>`, with the source of whoever started it. Everything is in [Scripts](/zh-hans/iot/scripts/).
+有名字的动作序列，按需运行：从这里、从规则的 `call_script` 步骤、从 MCP 的 `run_script`，或通过脚本的实体（`script.turn_on`）。这个序列就是自动化语言。步骤所做的每一次写入，都以 `script:<id>` 的身份经过 Safe writes，来源是启动它的人。完整内容见[脚本](/zh-hans/iot/scripts/)。
 
 ### `GET /api/scripts`
 
@@ -1888,7 +1888,7 @@ Named sequences of actions, run on demand: from here, from a rule's `call_script
 
 ### `POST /api/recipes/{id}/validate`
 
-Would it apply right now? Operators hold `recipes.apply`. The body is an apply's, and nothing is written, recorded or logged. Every check an application makes before it writes is made: the parameters, the recipe's own permission, the precondition, the data expressions, whether another application is writing to one of its entities, and every target put to the Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and every target's own: `would_write`, `refused` with the reason, or `not_sent`.
+现在应用会怎样？操作员拥有 `recipes.apply`。请求体与一次应用的相同，不会写入、记录或记日志任何东西。应用在写入之前做的每一项检查都会做：参数、配方自己的权限、前置条件、数据表达式、是否有另一次应用正在写它的某个实体，以及每个目标都要经过 Safe writes 的检查。返回 `200` 和结论 `would_apply` 或 `refused`，以及每个目标自己的结论：`would_write`、附原因的 `refused`，或 `not_sent`。
 
 ```json
 {"dry_run":true,"application":{"recipe_id":"grade_a","version":3,"params":{"speed":250},"status":"refused","targets":[{"index":1,"entity_id":"number.line_02_zone1_sp","service":"set_value","data":{"value":210},"status":"would_write"},{"index":2,"entity_id":"number.line_02_speed","service":"set_value","data":{"value":250},"status":"refused","error":"line-02/Speed: this tag is not marked writable"}],"started_at":"2026-09-28T11:04:00Z","error":"target 2 (set_value number.line_02_speed): line-02/Speed: this tag is not marked writable"}}
@@ -1931,7 +1931,7 @@ Would it apply right now? Operators hold `recipes.apply`. The body is an apply's
 
 ## 蓝图
 
-An automation written once with typed blanks in it, filled in to make an ordinary rule. The rule keeps the version it was made from; editing the blueprint changes no rule, and moving one to a newer version is [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every write the rule makes goes through Safe writes as `automation:<id>`. Everything is in [Rule blueprints](/zh-hans/iot/blueprints/).
+一个只写一次、里面带有类型化空白的自动化，填好后生成一条普通规则。规则保留它创建时所用的版本；编辑蓝图不会改变任何规则，把规则移到较新的版本是有人提出的[升级](#post-apiautomationsidblueprint-upgrade)。规则所做的每一次写入，都以 `automation:<id>` 的身份经过 Safe writes。完整内容见[规则蓝图](/zh-hans/iot/blueprints/)。
 
 ### `GET /api/blueprints`
 
@@ -2006,7 +2006,7 @@ An automation written once with typed blanks in it, filled in to make an ordinar
 
 ### `POST /api/home/dashboards`
 
-Builds the Glass screens a home starts with, from its entities and the rooms they are in: `home` (the status strip, a button for each `scene_` script, the open alarms) and one screen for each area (`home_kitchen`), with a card each for its lights, switches, doors and locks, climate, sensors and controls, and `home_other` for entities in no area. `?dry_run=true` answers what it would do and does nothing. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. A screen the pack built before is rebuilt, keeping its roles, home roles, screens and position; one made by hand under the same id is skipped, and the answer says why. See [the home pack](/zh-hans/iot/home-pack/).
+根据家中的实体和它们所在的房间，生成家一开始就拥有的 Glass 画面：`home`（状态条、每个 `scene_` 脚本的按钮、未解除的报警）以及每个区域一张画面（`home_kitchen`），其中为灯、开关、门和锁、气候、传感器和控件各有一张卡片，另有 `home_other` 用于不属于任何区域的实体。`?dry_run=true` 只回答它会做什么，不做任何事。`200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`。该包之前生成的画面会被重建，并保留它的角色、主页角色、屏幕和位置；用同一个 id 手工做的画面会被跳过，应答会说明原因。见[家庭包](/zh-hans/iot/home-pack/)。
 
 ### `PUT /api/dashboards/{id}`
 
@@ -2050,21 +2050,21 @@ Builds the Glass screens a home starts with, from its entities and the rooms the
 
 ### `POST /api/dashboards/import/perspective`
 
-Reads an Ignition Perspective project and makes a Glass panel of every view, keeping each view's layout, components, bindings, handlers, popups and role checks ([Perspective import](/zh-hans/iot/perspective-import/)). The body is the file itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB. Admin-only. The options are query parameters:
+读取一个 Ignition Perspective 项目，为每个视图生成一个 Glass 面板，保留每个视图的布局、组件、绑定、处理程序、弹窗和角色检查（[Perspective 导入](/zh-hans/iot/perspective-import/)）。请求体就是文件本身：网关备份（`.gwbk`）或项目导出（`.zip`），最大 64 MB。仅限管理员。选项是查询参数：
 
-| Option | <span class="sr-only">Details</span> |
+| 选项 | <span class="sr-only">详情</span> |
 |---|---|
-| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
-| `project` | Which project of a backup that has several. |
-| `prefix` | Put this on every screen id. |
-| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
-| `dryRun` | Answer the report and save nothing. Always `200`. |
+| `provider` | 每个变量提供方对应哪个设备，写成 `name:device`，如 `provider=edge:plc-1`；有多个就重复。项目点名了但没有设备的提供方是一个 `device` 问题。 |
+| `project` | 有多个项目的备份中，用哪一个项目。 |
+| `prefix` | 加在每个画面 id 的前面。 |
+| `replace` | 覆盖保存到已有该 id 的 Glass 画面。没有它时，已被占用的 id 返回 `409`。 |
+| `dryRun` | 返回报告，不保存任何内容。始终是 `200`。 |
 
-Every tag the screens read or write has to be here, as a tag on a device or a helper of the same name; the report lists what is not. A tag a handler writes that is not marked writable is marked writable by the import, because a screen that writes it could only be refused otherwise (it needs `tags.write` as well as `dashboards.write`), and `armed` lists each one. The report has `import` (what came across by type, and everything that did not with the view, the element and the reason, never dropped quietly), `tags` (read, write and how many times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves nothing. Success is `201`, and it is logged as a `config` event.
+这些画面读取或写入的每个变量，都必须在这里存在，作为设备上的变量或同名的辅助量；报告会列出缺失的。处理程序写入但没有被标记为可写的变量，会被导入标记为可写，因为否则写入它的画面只会被拒绝（它除了 `dashboards.write` 还需要 `tags.write`），`armed` 会逐一列出。报告包含 `import`（按类型列出已导入的内容，以及所有没能导入的内容，附带视图、元素和原因，绝不会悄悄丢弃）、`tags`（读取、写入，以及面板图符用自己的参数被打开的次数）、它生成的 `screens`，以及通常的 `problems`。只要有任何问题，导入就不会保存任何内容。成功时返回 `201`，并记为一条 `config` 事件。
 
 ### `GET /api/panels`
 
-The Glass panels the caller may open: one entry for each panel card on a screen the caller is offered, with where it is and what opens it. A popup and an embedded view name a panel by its `path`, and a button that navigates names it by its `route`; `hidden` says a person does not open it from the tab bar (a faceplate, a popup, the header).
+调用者可以打开的 Glass 面板：对调用者可见的画面上每张面板卡片对应一项，说明它在哪里、什么打开它。弹窗和嵌入视图用 `path` 指定面板，进行跳转的按钮用 `route` 指定；`hidden` 表示人不会从标签栏打开它（面板图符、弹窗、页头）。
 
 ```json
 [{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
@@ -2072,11 +2072,11 @@ The Glass panels the caller may open: one entry for each panel card on a screen 
 
 ### `GET /api/panels/compile`
 
-One panel with its expressions and handlers as the trees the server parsed, for the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer is `{"dashboard","card","panel"}`; each element has `bind` (a property and its expression tree), `on` (an event and its statement list) and `transform`. A float written in a handler is `{"float":1}` and a bare number is a whole number, because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches. A panel the caller is not offered answers `404`, as one that is not there.
+一个面板，其表达式和处理程序以服务器解析出的树的形式给出，供浏览器运行。用 `path`，或用 `dashboard` 和 `card` 指定。应答是 `{"dashboard","card","panel"}`；每个元素有 `bind`（一个属性及其表达式树）、`on`（一个事件及其语句列表）和 `transform`。处理程序里写的浮点数是 `{"float":1}`，裸数字是整数，因为 JSON 分不清 1 和 1.0。带有 `ETag`；匹配时返回 `304`。调用者看不到的面板，按不存在处理，返回 `404`。
 
 ### `GET /api/tags/kinds`
 
-The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. A handler keeps a whole number whole and a real one real, and a reading on the wire is only a number. No address is returned.
+每个变量的类型，用一个字母表示，`{"press-01/Zone1_Temp":"f"}`：`b` bool、`i` int、`f` float、`s` string。处理程序会让整数保持为整数、实数保持为实数，而传输中的读数只是一个数字。不返回任何地址。
 
 ## Webhook
 
@@ -2193,7 +2193,7 @@ ntfy 通知上的**确认**按钮。按下它的手机没有会话可发送,所�
 
 ## 备份
 
-Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Admin-only: a listing shows every table's row count, users and sessions included, and a restore replaces them. Restoring on a running gateway is a route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or with nothing running, it is also a flag on the binary. See [Backups and restore](/zh-hans/iot/backup/#恢复备份).
+逻辑的、仅含表数据的数据库快照。需要 `HOTLOOP_BACKUP_ENABLED`。仅限管理员：列表会显示每张表的行数，包括用户和会话，而恢复会替换它们。在运行中的网关上恢复是一个路由（`backup.restore`）和一个 MCP 工具（`restore_backup`）；在新设备上，或没有任何东西在运行时，它也是二进制文件上的一个标志。见[备份与恢复](/zh-hans/iot/backup/#恢复备份)。
 
 ### `GET /api/backup`
 
@@ -2209,7 +2209,7 @@ Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Adm
 
 ### `POST /api/backup/{name}/restore`
 
-Replaces the database's data with the named backup from the volume, in one transaction: a backup the schema cannot hold, or a failure partway through, leaves the database as it was. The body is optional, `{"keepUnreadableCredentials": true}` restores a backup whose device credentials are sealed with a key this HotLoop does not have, and each such device asks for its credentials again. Afterwards the stored credentials are sealed with this HotLoop's key and the runtime reloads onto the restored plant. Needs `backup.restore` (admin). Answers `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an unknown name is a 404, and a restore the database refused is a 400 that says so.
+在一个事务中，用卷上指定名称的备份替换数据库的数据：架构容纳不了的备份，或中途的失败，都会让数据库保持原样。请求体是可选的，`{"keepUnreadableCredentials": true}` 会恢复这样一个备份：其设备凭据是用本 HotLoop 没有的密钥封装的，每个这样的设备会再次请求它的凭据。之后保存的凭据会用本 HotLoop 的密钥封装，运行时会重新加载到恢复后的工厂上。需要 `backup.restore`（管理员）。应答 `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`；名称未知返回 404，数据库拒绝的恢复返回 400 并说明原因。
 
 ## 定时报表
 
@@ -2333,12 +2333,12 @@ OPC UA 服务器正在做什么，以及客户端如何登录。`state` 是 `act
 | `ui.lockoutAttempts` | 整数,0 到 100:连续输错密码或 PIN 多少次会锁定一个账户。默认 10,0 表示不锁定 |
 | `ui.panelDelaySeconds` | 整数秒,0 到 30:输错之后,看板面板在检查下一个不带用户名输入的 PIN 之前最多等待多久。默认 3,0 表示不等待 |
 | `ui.lockoutSeconds` | 整数秒,10 到 86400:被锁定的账户保持锁定多久。默认 300 |
-| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/zh-hans/edge/opc-ua-server/). Edge and Gateway |
-| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/zh-hans/edge/edge-publish/). Edge and Gateway |
-| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/zh-hans/iot/broker/) |
-| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/zh-hans/iot/backup/) |
+| `ui.opcuaServerEnabled` | bool：OPC UA 服务器，在内置服务组中。立即生效；见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/)。Edge 和 Gateway |
+| `ui.edgePublishEnabled` | bool：存储转发，已保存的 Edge 发布者目标自己的开关。立即生效；见 [Sparkplug 发布和存储转发](/zh-hans/edge/edge-publish/)。Edge 和 Gateway |
+| `ui.brokerEnabled` | bool：内嵌的 MQTT 代理。立即生效；见[内嵌 MQTT 代理](/zh-hans/iot/broker/) |
+| `ui.backupEnabled` | bool：数据库备份、计划和路由。立即生效；见[备份与恢复](/zh-hans/iot/backup/) |
 
-The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
+这四个内置服务条目还带有 `state`（`running`、`off`、`idle`，或在更改要等下次启动时为 `restart`）、`running`、`applies`（`live` 或 `restart`），对于空转的服务，还有 `reason`（`port-taken`、`no-auth`、`no-destination`、`failed`）。被要求启动却无法启动的服务（你选的端口被占用）会返回 400 并附原因，不会保存任何内容。这个选择保存在数据库中，优先于 `HOTLOOP_*_ENABLED` 变量，重启和升级后依然保留。
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -2505,7 +2505,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-With no token configured, HotLoop makes one at its first start and keeps it in its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any other: it reads and writes, its writes go through the same Safe writes as everybody's, and they are audited as `mcp:<client name>`. The tools and resources are in [Agent access](/zh-hans/iot/mcp/).
+没有配置令牌时，HotLoop 会在首次启动时生成一个并保存在它的数据库中（`hotloop mcp-token` 会打印它），所以这个端点从不是开放的。智能体和其他调用者一样：它读也写，它的写入经过与所有人相同的 Safe writes，并以 `mcp:<client name>` 的身份被审计。工具和资源见[智能体访问](/zh-hans/iot/mcp/)。
 
 ```
 POST /mcp

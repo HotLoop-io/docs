@@ -3,8 +3,8 @@ title: "HTTP API 안내"
 description: "HotLoop이 HTTP로 응답하는 모든 호출과 필요한 것, 받는 것, 돌려주는 것을 담았습니다. 웹 UI는 이것 외에는 아무것도 쓰지 않습니다."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/ko/releases/) say what moved.
+:::note[앞으로 나올 내용도 다룹니다]
+이 페이지는 최신 릴리스인 HotLoop core 4.25.7보다 새로운 몇 가지도 다룹니다. 설치한 버전에는 들어 있지 않은 부분이 있을 수 있습니다. 무엇이 바뀌었는지는 [릴리스 노트](/ko/releases/)에 나와 있습니다.
 :::
 
 Gateway가 HTTP로 응답하는 모든 호출과 각 호출에 필요한 것, 받는 것, 돌려주는 것을 정리한 문서입니다. 웹 UI는 이것만 사용합니다. 화면 뒤에 숨은 비공개 API는 없으므로, UI에서 할 수 있는 일은 스크립트가 같은 호출과 같은 권한으로 모두 할 수 있습니다.
@@ -68,10 +68,10 @@ API 자체가 만드는 모든 실패는 한 가지 형태의 JSON입니다.
 |---|---|
 | 400 | 요청이 잘못되었습니다. 형식이 잘못된 본문, 검증에 실패한 필드, 알 수 없는 필드, 누락된 매개변수, 알 수 없는 서비스 |
 | 401 | 세션이 없거나 만료되었거나, 로그인 시 비밀번호가 틀렸습니다 |
-| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | 사용자에게 권한이 없거나, Safe writes가 정책에 따라 쓰기를 거부함: 쓰기가 꺼져 있음, 태그가 활성화되지 않음, 엔터티가 비활성임 |
 | 404 | 경로나 본문에서 지정한 대상이 존재하지 않습니다 |
 | 409 | 이미 존재하거나, 이 작업을 할 수 없는 상태입니다. 보류 상태가 아닌 알람, 하위 노드가 남아 있는 노드, 전환할 상태를 알 수 없는 엔티티, 이미 실행 중인 스크립트, 거부되었거나 이미 적용 중인 레시피 |
-| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
+| 422 | Safe writes가 값 자체를 이유로 거부한 값: 태그의 범위를 벗어남, 엔터티의 step에서 벗어남 |
 | 502 | 장치가 자체 오류로 응답했으며 본문이 그 내용입니다. 또는 레시피가 시작되었으나 모든 대상에 도달하지 못했고, 본문에 전송된 대상과 그렇지 못한 대상이 나옵니다 |
 | 503 | 장치가 연결되어 있지 않거나, 알람 엔진이 실행 중이 아닙니다 |
 | 500 | 서버 내부 오류입니다. 본문은 `internal error (ref …); the server log has the detail under that ref`뿐이며, 전체 오류는 해당 참조 번호로 로그에 있습니다. 실제 메시지가 있는 유일한 500은 버튼을 뗀 신호가 전송되지 않은 경우이며, 그 메시지가 무엇을 확인할지 정확히 알려 주기 때문입니다 |
@@ -182,9 +182,9 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Edge Relay로 제
 | `dashboards.write` | 아니요 | 아니요 | 예 |
 | `energy.read` | 예 | 예 | 예 |
 | `energy.write` | 아니요 | 아니요 | 예 |
-| `protocols.read` | yes | yes | yes |
-| `protocols.write` | no | no | yes |
-| `protocols.console` | no | no | yes |
+| `protocols.read` | 예 | 예 | 예 |
+| `protocols.write` | 아니요 | 아니요 | 예 |
+| `protocols.console` | 아니요 | 아니요 | 예 |
 | `fleet.read` | 예 | 예 | 예 |
 | `fleet.write` | 아니요 | 예 | 예 |
 | `fleet.rebirth` | 아니요 | 예 | 예 |
@@ -195,7 +195,7 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Edge Relay로 제
 | `notify.escalation` | 아니요 | 아니요 | 예 |
 | `backup.read` | 아니요 | 아니요 | 예 |
 | `backup.run` | 아니요 | 아니요 | 예 |
-| `backup.restore` | no | no | yes |
+| `backup.restore` | 아니요 | 아니요 | 예 |
 | `reports.read` | 예 | 예 | 예 |
 | `reports.run` | 아니요 | 예 | 예 |
 | `reports.write` | 아니요 | 아니요 | 예 |
@@ -592,7 +592,7 @@ PIN이나 배지를 없애고, 그 계정이 로그인해 있는 모든 키오�
 
 ### `GET /api/opcua/certificates`
 
-OPC UA 서버 로그인을 위해 사용자에 연결된 모든 X.509 인증서를 최신순으로 보여 줍니다([OPC UA 서버](/ko/edge/opc-ua-server/#x509-user-certificates) 참고). `{"serverAcceptsCertificates":false,"certificates":[...]}`. 각 항목에는 `thumbprint`(DER 형식의 SHA-256, 소문자 16진수), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, 폐기되면 `revokedAt`과 `revokedBy`, 사용되면 `lastUsed`, 그리고 `state`(`active`, `revoked`, `expired`, `not yet valid`)가 있습니다. 활성 인증서만 로그인할 수 있습니다. `serverAcceptsCertificates`는 OPC UA 서버가 켜져 있고 `HOTLOOP_OPCUA_SERVER_ALLOW_X509`가 설정되어 있는지를 나타내며, 인증서는 어느 쪽이든 보관됩니다. 공개 인증서만 저장하거나 전송합니다.
+OPC UA 서버 로그인을 위해 사용자에 연결된 모든 X.509 인증서를 최신순으로 보여 줍니다([OPC UA 서버](/ko/edge/opc-ua-server/#x509-사용자-인증서) 참고). `{"serverAcceptsCertificates":false,"certificates":[...]}`. 각 항목에는 `thumbprint`(DER 형식의 SHA-256, 소문자 16진수), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, 폐기되면 `revokedAt`과 `revokedBy`, 사용되면 `lastUsed`, 그리고 `state`(`active`, `revoked`, `expired`, `not yet valid`)가 있습니다. 활성 인증서만 로그인할 수 있습니다. `serverAcceptsCertificates`는 OPC UA 서버가 켜져 있고 `HOTLOOP_OPCUA_SERVER_ALLOW_X509`가 설정되어 있는지를 나타내며, 인증서는 어느 쪽이든 보관됩니다. 공개 인증서만 저장하거나 전송합니다.
 
 ### `GET /api/users/{username}/certificates`
 
@@ -646,53 +646,53 @@ Gateway가 아는 모든 프로토콜과, 이 빌드에 그 드라이버가 있�
 
 ### `GET /api/protocols/defs`
 
-Every text and serial protocol definition: the ones that ship in the binary and the plant's own, newest version of each, with what it speaks, the actions it can send, the states it reads and which devices use it. See [Serial and text protocol devices](/ko/iot/serial-protocols/).
+모든 텍스트 및 시리얼 프로토콜 정의: 바이너리에 포함된 것과 설비 자체의 것, 각각 최신 버전이며, 무엇을 사용하는지, 보낼 수 있는 액션, 읽는 상태, 어떤 장치가 사용하는지를 담고 있습니다. [시리얼 및 텍스트 프로토콜 장치](/ko/iot/serial-protocols/)를 참조하십시오.
 
 ```json
 [{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
 ```
 
-`origin` is `shipped`, `user` (written here), `signed` (installed with a signature from a signer this node trusts) or `community` (installed without one).
+`origin`은 `shipped`, `user`(여기서 작성됨), `signed`(이 노드가 신뢰하는 서명자의 서명과 함께 설치됨), `community`(서명 없이 설치됨) 중 하나입니다.
 
 ### `POST /api/protocols/defs`
 
-Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. The definition is parsed, every problem it can have without a device is checked, and every one of its test vectors is run; one that has a problem or a failing vector is `400` and nothing is stored. A version that exists is `409` (a version is never replaced), and so is one older than the newest stored, and so is an id that ships with HotLoop. `201` with the stored version.
+정의의 새 버전을 저장합니다. 관리자 전용. 본문은 `{"source": "<the YAML>", "changelog": "what changed"}`입니다. 정의는 구문 분석되고, 장치 없이 생길 수 있는 모든 문제가 검사되며, 테스트 벡터가 모두 실행됩니다. 문제가 있거나 실패하는 벡터가 있으면 `400`이고 아무것도 저장되지 않습니다. 이미 있는 버전은 `409`(버전은 절대 대체되지 않습니다)이며, 저장된 최신보다 오래된 버전도, HotLoop에 포함된 id도 마찬가지입니다. 저장된 버전과 함께 `201`.
 
 ### `POST /api/protocols/defs/check`
 
-The same checks on a draft, storing nothing: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. It runs the draft's script in the sandbox, which stops it at its CPU and memory limit, so a script that loops forever answers as a failed check.
+초안에 대해 같은 검사를 하며 아무것도 저장하지 않습니다. `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. 초안의 스크립트는 샌드박스에서 실행되며 CPU와 메모리 한도에서 멈추므로, 영원히 도는 스크립트는 실패한 검사로 응답합니다.
 
 ### `POST /api/protocols/defs/import`
 
-Installs a bundle (the body is the bundle file, see the bundle route). Admin-only. A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is stored as `signed`; one with no signature is stored as `community`, which runs in the sandbox with no credentials; one whose signature is there and wrong is `400`. The same vector checks as saving apply.
+번들을 설치합니다(본문은 번들 파일이며, 번들 경로를 참조하십시오). 관리자 전용. 서명이 `HOTLOOP_PROTOCOL_SIGNERS`의 서명자에 대해 확인되는 번들은 `signed`로 저장되고, 서명이 없는 것은 `community`로 저장되어 자격 증명 없이 샌드박스에서 실행됩니다. 서명이 있는데 틀린 것은 `400`입니다. 저장할 때와 같은 벡터 검사가 적용됩니다.
 
 ### `GET /api/protocols/defs/{id}`
 
-One definition in full: its source, parsed form, every stored version, and its test vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+정의 하나 전체: 소스, 구문 분석된 형태, 저장된 모든 버전, 그리고 지금 실행한 테스트 벡터. 이전 버전은 `?version=1.0.0`. 없으면 `404`.
 
 ### `DELETE /api/protocols/defs/{id}`
 
-Deletes the plant's definition, every version. Admin-only. `409` while a device uses it, and for one that ships with HotLoop. `204`.
+설비의 정의를 모든 버전과 함께 삭제합니다. 관리자 전용. 장치가 사용하는 동안과 HotLoop에 포함된 것은 `409`. `204`.
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-The definition as a bundle file (`hotloop-protocol/1`), with the signature it was installed with, for another node or for the EmberNet App Store's review. `?version=` for an older version.
+정의를 번들 파일(`hotloop-protocol/1`)로, 설치 때의 서명과 함께 내보냅니다. 다른 노드나 EmberNet App Store 검토용입니다. 이전 버전은 `?version=`.
 
 ### `POST /api/protocols/console`
 
-Opens a console for the editor: this server connects to `address` speaking the draft in `source`, with an optional `transport` override (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201` with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for fifteen minutes closes. `503` when the address cannot be reached.
+편집기용 콘솔을 엽니다. 이 서버가 `address`에 연결하여 `source`의 초안으로 통신하며, 선택적으로 `transport` 덮어쓰기(`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password`, `setId`를 지정할 수 있습니다. 관리자 전용. `{"id": "lab:ab12cd34ef"}`와 함께 `201`. 한 번에 최대 네 개까지 열 수 있고, 15분 동안 아무도 건드리지 않으면 닫힙니다. 주소에 닿지 못하면 `503`.
 
 ### `GET /api/protocols/console/{id}/events`
 
-A server-sent event stream of everything the session does: `line` events (`tx` and `rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`) and `states` events with every state's latest value. `{id}` is a console from the route above, or a device's id to watch the session that device already has.
+세션이 하는 모든 일의 서버 전송 이벤트 스트림입니다. `line` 이벤트(`tx`와 `rx`, 바이트를 텍스트와 16진수로 표시. `state`는 프레임이 준 것, `error`, `note`)와 모든 상태의 최신 값을 담은 `states` 이벤트가 있습니다. `{id}`는 위 경로의 콘솔이거나, 장치가 이미 가진 세션을 보려는 장치의 id입니다.
 
 ### `POST /api/protocols/console/{id}/send`
 
-Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+그 세션을 통해 보냅니다. 관리자 전용. 본문은 `{"text": "PW?"}`(정의의 종결 문자와 체크섬이 붙습니다. `\r \n \t \0 \\ \xHH`를 쓸 수 있고, `"raw": true`는 입력한 그대로 보냅니다), `{"hex": "AA 11 FE 00 0F"}`, 또는 `{"action": "power_on", "params": {}}`입니다. `"expect": "regular expression"`은 일치하는 프레임을 기다렸다가 `reply`로 돌려줍니다.
 
 ### `DELETE /api/protocols/console/{id}`
 
-Closes a console opened with `POST /api/protocols/console`. `204`.
+`POST /api/protocols/console`로 연 콘솔을 닫습니다. `204`.
 
 ### `GET /api/diagnostics`
 
@@ -846,11 +846,11 @@ HotLoop 장치(PLC, 계량기)가 네트워크의 어디에 있는지 알려 줍
 
 ### `GET /api/unifi/{id}/known`
 
-Every known device on the site's networks: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
+사이트 네트워크의 알려진 모든 장치: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch`와 `homePort`는 감시 대상 장치가 속하는 곳이며, 자리가 없으면 생략됩니다.
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
-`{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes its name or watch. `watch` gives it tags and the offline alarm; a device that's allowed on but comes and goes (a maintenance laptop) is accepted without it. A watched device that is on a switch port belongs on that port from the first time it is accepted, and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on now its home (it was moved). `400` if the network was never marked OT.
+`{"name":"PLC-07","watch":true}`는 장치를 네트워크에 승인하거나 이름 또는 watch를 바꿉니다. `watch`는 태그와 오프라인 알람을 줍니다. 허용되었지만 오가는 장치(정비용 노트북)는 watch 없이 승인합니다. 스위치 포트에 연결된 감시 대상 장치는 처음 승인된 때부터 그 포트가 자리이며, 다른 곳에서 보이면 두 번째 알람이 발생합니다. `"rehome": true`는 지금 연결된 포트를 자리로 삼습니다(옮겨진 경우). 네트워크가 OT로 표시된 적이 없으면 `400`.
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -901,7 +901,7 @@ Protect 카메라의 현재 이미지이며 JPEG입니다(`Content-Type: image/j
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
-An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera sent it, `Cache-Control: no-store`), fetched from the camera when it is asked for, with the camera's own login. `{id}` is a device with the protocol `onvif` and `{profile}` the camera's token for the media profile (the `<token>` in its `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF device, and `502` with the camera's reason when it will not give one. See [ONVIF cameras](/ko/iot/onvif/).
+ONVIF 카메라 프로파일의 현재 영상으로, JPEG입니다(`Content-Type`은 카메라가 보낸 그대로, `Cache-Control: no-store`). 요청받을 때 카메라의 로그인으로 카메라에서 가져옵니다. `{id}`는 프로토콜이 `onvif`인 장치이고 `{profile}`은 미디어 프로파일의 카메라 토큰입니다(`profile.<token>.snapshot_uri` 태그의 `<token>`). 장치가 연결된 ONVIF 장치가 아니면 `404`, 카메라가 주지 않으면 카메라의 사유와 함께 `502`. [ONVIF 카메라](/ko/iot/onvif/)를 참조하십시오.
 
 ### `POST /api/onvif/discover`
 
@@ -1219,7 +1219,7 @@ HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입
 
 ### `POST /api/write`
 
-Writes one value to one tag, through Safe writes.
+태그 하나에 값 하나를 Safe writes를 거쳐 씁니다.
 
 | 필드 | 유형 | <span class="sr-only">세부 정보</span> |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Writes one value to one tag, through Safe writes.
 
 ### `POST /api/services/{domain}/{service}`
 
-Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but tag writes through the same Safe writes as `POST /api/write`.
+엔터티 하나에 명령합니다. `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. 엔터티 하나, 서비스 하나, 호출 한 번입니다. 그 밑에 있는 것은 `POST /api/write`와 같은 Safe writes를 거치는 태그 쓰기뿐입니다.
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1490,7 +1490,7 @@ Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm
 
 실제 호출이 어떤 검사보다 먼저 돌려보낼 요청(없는 엔티티, 알 수 없는 서비스, 서비스가 받지 않는 데이터, 알려진 상태가 없는 토글)은 실제 호출의 상태와 오류로 응답하며, 권한이 없을 때도 같습니다. `dry_run`은 `true` 또는 `false`만 가능하며 `yes`는 추측하지 않고 400입니다. 잘못 추측하면 질문이 명령이 되기 때문입니다. [엔티티](/ko/iot/entities/#먼저-묻기-드라이런)를 참고하십시오.
 
-**Why the permission is checked in the handler.** It needs `values.write`, the same as writing the tag directly, because that is all it is; an `alarm` entity's services need `alarms.ack` instead, the same as the alarm screen, a helper's need `helpers.write`, which an operator holds, and a script's need `scripts.run`, the same as `POST /api/scripts/{id}/run`, and a scene's need `recipes.apply` and the recipe's own permission when it names one, the same as `POST /api/recipes/{id}/apply`. The check is made inside the handler rather than in front of it so that a refusal for want of it is sent to Safe writes and **audited against the entity** like every other refusal, with the value that was asked for. A user without the permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and nothing. A helper writes no tag, so a helper's refusal, this one included, is a warning in the system log (`GET /api/events`) against the helper instead, and so is a script's. A scene's refusal is a refused application in the recipe's history, with the user on it.
+**권한을 핸들러에서 확인하는 이유.** 이것은 `values.write`가 필요하며, 태그에 직접 쓰는 것과 같습니다. 이 호출이 바로 그것이기 때문입니다. `alarm` 엔터티의 서비스는 대신 `alarms.ack`가 필요하며 알람 화면과 같습니다. 헬퍼는 운전원이 가진 `helpers.write`가 필요하고, 스크립트는 `scripts.run`이 필요하며 `POST /api/scripts/{id}/run`과 같습니다. 씬은 `recipes.apply`와, 레시피가 지정한 경우 그 레시피 자체의 권한이 필요하며 `POST /api/recipes/{id}/apply`와 같습니다. 확인은 핸들러 앞이 아니라 핸들러 안에서 이루어집니다. 권한이 없어서 생긴 거부가 Safe writes로 보내져, 다른 모든 거부와 마찬가지로 요청된 값과 함께 **엔터티에 대해 감사되도록** 하기 위해서입니다. 권한이 없는 사용자는 403과 `GET /api/writes?entity=...`의 한 줄을 받습니다. 403만 있고 기록이 없는 일은 없습니다. 헬퍼는 태그를 쓰지 않으므로, 이 경우를 포함한 헬퍼의 거부는 대신 그 헬퍼에 대한 시스템 로그(`GET /api/events`)의 경고가 되며, 스크립트도 마찬가지입니다. 씬의 거부는 레시피 이력에 사용자와 함께 남는, 거부된 적용입니다.
 
 ## 헬퍼
 
@@ -1742,27 +1742,27 @@ CODESYS IDE의 Export Alarms가 쓰는 파일(알람 그룹 내보내기, `.csv`
 
 실제 실행은 드라이 런이 보여 준 버전인 `{"version": 2}`와 새 버전에 필요한 `inputs`를 받습니다. 그 사이 블루프린트가 새 버전으로 넘어갔거나 다른 사람이 규칙을 업그레이드했다면 `409`입니다. 검토한 것이 그대로 들어가거나, 아무것도 들어가지 않습니다. 입력이 없으면 `400`. 같은 형태로 `200`이며, `automation`은 저장된 규칙입니다. `automation upgraded from blueprint pump_watch version 1 to 2`로 기록됩니다. 같은 버전에 새 `inputs`를 주면 규칙의 입력을 바꾸는 방법이 됩니다. 직접 작성한 규칙은 `400`, 규칙의 원본 블루프린트가 없어졌다면 `404`.
 
-## Home Assistant import
+## Home Assistant 가져오기
 
-Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in [Import a Home Assistant backup](/ko/iot/home-assistant-import/).
+Home Assistant 백업을 가져옵니다. 그 자동화, 스크립트, 씬은 HotLoop의 규칙과 스크립트가 됩니다. 각 장치는 HotLoop이 이미 가지고 있는 해당 엔터티와 짝지어집니다. 요청은 두 번입니다. 업로드가 수 기가바이트가 될 수 있기 때문입니다. 첫 번째는 백업을 읽고 계획을 답하며, 아무것도 만들지 않습니다. 두 번째는 그 계획을 토큰으로 확정합니다. 모든 내용은 [Home Assistant 백업 가져오기](/ko/iot/home-assistant-import/)에 있습니다.
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both `automations.write` and `scripts.write`, so an admin. Nothing is made. `200` with the token and the plan:
+요청 본문은 백업, 즉 Home Assistant가 만드는 `.tar` 파일입니다. 그대로 보내십시오(`Content-Type: application/x-tar`, 최대 4 GiB). `automations.write`와 `scripts.write`가 모두 필요하므로 관리자입니다. 아무것도 만들어지지 않습니다. 토큰과 계획과 함께 `200`:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup, or a backup protected with a password.
+모든 항목에는 상태가 있습니다. `ready`는 정확하며 HotLoop이 가진 엔터티만 가리킵니다. `waiting`은 정확하지만 HotLoop이 아직 가지지 않은 엔터티를 가리킵니다. 장치를 추가하고 다시 가져오십시오. `unsupported`는 일부에 정확히 대응하는 HotLoop의 것이 없다는 뜻입니다. 어느 것도 만들어지지 않으며, `reasons`가 어느 부분인지 알려 줍니다. `exists`는 그 id의 규칙이나 스크립트가 HotLoop에 이미 있고 가져오기로 만든 것이 아님을 뜻합니다. 가져오기는 사람이 쓴 것을 대체하지 않습니다. Home Assistant 백업이 아닌 파일이나 비밀번호로 보호된 백업은 `400`입니다.
 
 ### `POST /api/import/home-assistant/{token}`
 
-Confirms the plan the token names, once, for the user who uploaded it, within 30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`. Makes every `ready` item that is not skipped: scripts and scenes first, then rules, and one reload. Each item answers for itself, so one that fails does not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for a token that was used, expired, or is another user's.
+토큰이 가리키는 계획을, 한 번만, 그것을 업로드한 사용자에 대해, 30분 안에 확정합니다. 본문에는 제외할 항목을 지정할 수 있습니다. `{"skip":["automation:night_motion"]}`. 건너뛰지 않은 모든 `ready` 항목을 만듭니다. 스크립트와 씬이 먼저, 그다음 규칙, 그리고 다시 불러오기 한 번입니다. 각 항목은 스스로 결과를 답하므로 하나가 실패해도 다른 것은 멈추지 않습니다. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. 이미 쓴 토큰, 만료된 토큰, 다른 사용자의 토큰은 `404`.
 
 ## 스크립트
 
-Named sequences of actions, run on demand: from here, from a rule's `call_script` step, from MCP's `run_script`, or through the script's entity (`script.turn_on`). The sequence is the automation language. Every write a step makes goes through Safe writes as `script:<id>`, with the source of whoever started it. Everything is in [Scripts](/ko/iot/scripts/).
+이름이 붙은 액션의 순서로, 필요할 때 실행됩니다. 여기서, 규칙의 `call_script` 단계에서, MCP의 `run_script`에서, 또는 스크립트의 엔터티(`script.turn_on`)를 통해 실행할 수 있습니다. 이 순서는 자동화 언어입니다. 단계가 하는 모든 쓰기는 시작한 사람을 소스로 하여 `script:<id>`로 Safe writes를 거칩니다. 모든 내용은 [스크립트](/ko/iot/scripts/)에 있습니다.
 
 ### `GET /api/scripts`
 
@@ -1888,7 +1888,7 @@ Named sequences of actions, run on demand: from here, from a rule's `call_script
 
 ### `POST /api/recipes/{id}/validate`
 
-Would it apply right now? Operators hold `recipes.apply`. The body is an apply's, and nothing is written, recorded or logged. Every check an application makes before it writes is made: the parameters, the recipe's own permission, the precondition, the data expressions, whether another application is writing to one of its entities, and every target put to the Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and every target's own: `would_write`, `refused` with the reason, or `not_sent`.
+지금 적용하면 어떻게 되는가. 운전원은 `recipes.apply` 권한이 있습니다. 본문은 적용의 것과 같고, 아무것도 쓰이거나 기록되거나 로그에 남지 않습니다. 적용이 쓰기 전에 하는 모든 검사가 수행됩니다. 매개변수, 레시피 자체의 권한, 사전 조건, 데이터 식, 다른 적용이 그 엔터티 중 하나에 쓰고 있는지, 그리고 모든 대상이 Safe writes의 검사를 거칩니다. 판정 `would_apply` 또는 `refused`와, 각 대상의 판정 `would_write`, 사유가 붙은 `refused`, 또는 `not_sent`와 함께 `200`.
 
 ```json
 {"dry_run":true,"application":{"recipe_id":"grade_a","version":3,"params":{"speed":250},"status":"refused","targets":[{"index":1,"entity_id":"number.line_02_zone1_sp","service":"set_value","data":{"value":210},"status":"would_write"},{"index":2,"entity_id":"number.line_02_speed","service":"set_value","data":{"value":250},"status":"refused","error":"line-02/Speed: this tag is not marked writable"}],"started_at":"2026-09-28T11:04:00Z","error":"target 2 (set_value number.line_02_speed): line-02/Speed: this tag is not marked writable"}}
@@ -1931,7 +1931,7 @@ Would it apply right now? Operators hold `recipes.apply`. The body is an apply's
 
 ## 블루프린트
 
-An automation written once with typed blanks in it, filled in to make an ordinary rule. The rule keeps the version it was made from; editing the blueprint changes no rule, and moving one to a newer version is [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every write the rule makes goes through Safe writes as `automation:<id>`. Everything is in [Rule blueprints](/ko/iot/blueprints/).
+타입이 있는 빈칸이 들어 있는 자동화를 한 번 작성해 두고, 그것을 채워 일반 규칙을 만듭니다. 규칙은 만들어진 버전을 유지합니다. 블루프린트를 편집해도 규칙은 바뀌지 않으며, 규칙을 새 버전으로 옮기는 것은 누군가 요청하는 [업그레이드](#post-apiautomationsidblueprint-upgrade)입니다. 규칙이 하는 모든 쓰기는 `automation:<id>`로 Safe writes를 거칩니다. 모든 내용은 [규칙 블루프린트](/ko/iot/blueprints/)에 있습니다.
 
 ### `GET /api/blueprints`
 
@@ -2006,7 +2006,7 @@ An automation written once with typed blanks in it, filled in to make an ordinar
 
 ### `POST /api/home/dashboards`
 
-Builds the Glass screens a home starts with, from its entities and the rooms they are in: `home` (the status strip, a button for each `scene_` script, the open alarms) and one screen for each area (`home_kitchen`), with a card each for its lights, switches, doors and locks, climate, sensors and controls, and `home_other` for entities in no area. `?dry_run=true` answers what it would do and does nothing. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. A screen the pack built before is rebuilt, keeping its roles, home roles, screens and position; one made by hand under the same id is skipped, and the answer says why. See [the home pack](/ko/iot/home-pack/).
+집이 처음에 갖는 Glass 화면을 그 엔터티와 그것들이 있는 방으로 만듭니다. `home`(상태 스트립, 각 `scene_` 스크립트의 버튼, 열려 있는 알람)과 구역마다 화면 하나(`home_kitchen`)이며, 조명, 스위치, 문과 잠금장치, 기후, 센서, 컨트롤에 각각 카드가 있고, 어느 구역에도 속하지 않는 엔터티에는 `home_other`가 있습니다. `?dry_run=true`는 무엇을 할지 답하기만 하고 아무것도 하지 않습니다. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. 팩이 전에 만든 화면은 역할, 홈 역할, 화면, 위치를 유지한 채 다시 만들어지고, 같은 id로 직접 만든 것은 건너뛰며 응답이 그 이유를 말합니다. [홈 팩](/ko/iot/home-pack/)을 참조하십시오.
 
 ### `PUT /api/dashboards/{id}`
 
@@ -2050,21 +2050,21 @@ Builds the Glass screens a home starts with, from its entities and the rooms the
 
 ### `POST /api/dashboards/import/perspective`
 
-Reads an Ignition Perspective project and makes a Glass panel of every view, keeping each view's layout, components, bindings, handlers, popups and role checks ([Perspective import](/ko/iot/perspective-import/)). The body is the file itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB. Admin-only. The options are query parameters:
+Ignition Perspective 프로젝트를 읽고 모든 뷰로 Glass 패널을 만듭니다. 각 뷰의 레이아웃, 컴포넌트, 바인딩, 핸들러, 팝업, 역할 확인이 유지됩니다([Perspective 가져오기](/ko/iot/perspective-import/)). 본문은 파일 자체입니다. 게이트웨이 백업(`.gwbk`) 또는 프로젝트 내보내기(`.zip`)이며 최대 64 MB입니다. 관리자 전용. 옵션은 쿼리 매개변수입니다.
 
-| Option | <span class="sr-only">Details</span> |
+| 옵션 | <span class="sr-only">상세</span> |
 |---|---|
-| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
-| `project` | Which project of a backup that has several. |
-| `prefix` | Put this on every screen id. |
-| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
-| `dryRun` | Answer the report and save nothing. Always `200`. |
+| `provider` | 각 태그 공급자가 어떤 장치인지. `provider=edge:plc-1`처럼 `name:device`로 쓰며, 더 있으면 반복합니다. 프로젝트가 이름을 든 공급자에 장치가 없으면 `device` 문제입니다. |
+| `project` | 프로젝트가 여러 개인 백업에서 어느 것을 쓸지. |
+| `prefix` | 모든 화면 id 앞에 붙입니다. |
+| `replace` | 그 id를 가진 Glass 화면 위에 저장합니다. 없으면 이미 쓰는 id는 `409`입니다. |
+| `dryRun` | 보고서를 답하고 아무것도 저장하지 않습니다. 항상 `200`. |
 
-Every tag the screens read or write has to be here, as a tag on a device or a helper of the same name; the report lists what is not. A tag a handler writes that is not marked writable is marked writable by the import, because a screen that writes it could only be refused otherwise (it needs `tags.write` as well as `dashboards.write`), and `armed` lists each one. The report has `import` (what came across by type, and everything that did not with the view, the element and the reason, never dropped quietly), `tags` (read, write and how many times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves nothing. Success is `201`, and it is logged as a `config` event.
+화면이 읽거나 쓰는 모든 태그는 장치의 태그나 같은 이름의 헬퍼로 여기에 있어야 하며, 없는 것은 보고서에 나열됩니다. 핸들러가 쓰는 태그가 쓰기 가능으로 표시되어 있지 않으면 가져오기가 쓰기 가능으로 표시합니다. 그렇지 않으면 그 태그에 쓰는 화면은 거부될 수밖에 없기 때문입니다(`dashboards.write`와 함께 `tags.write`가 필요합니다). `armed`에 그 하나하나가 나열됩니다. 보고서에는 `import`(유형별로 넘어온 것과, 넘어오지 못한 모든 것을 뷰, 요소, 사유와 함께. 조용히 버려지는 것은 없습니다), `tags`(읽기, 쓰기, 페이스플레이트가 자체 매개변수로 열린 횟수), 만들어진 `screens`, 그리고 일반적인 `problems`가 들어 있습니다. 문제가 하나라도 있는 가져오기는 아무것도 저장하지 않습니다. 성공은 `201`이며 `config` 이벤트로 기록됩니다.
 
 ### `GET /api/panels`
 
-The Glass panels the caller may open: one entry for each panel card on a screen the caller is offered, with where it is and what opens it. A popup and an embedded view name a panel by its `path`, and a button that navigates names it by its `route`; `hidden` says a person does not open it from the tab bar (a faceplate, a popup, the header).
+호출자가 열 수 있는 Glass 패널: 호출자에게 제공되는 화면의 패널 카드마다 항목 하나이며, 어디에 있고 무엇이 여는지를 알려 줍니다. 팝업과 내장 뷰는 패널을 `path`로, 이동하는 버튼은 `route`로 지칭합니다. `hidden`은 사람이 탭 바에서 여는 것이 아님을 뜻합니다(페이스플레이트, 팝업, 헤더).
 
 ```json
 [{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
@@ -2072,11 +2072,11 @@ The Glass panels the caller may open: one entry for each panel card on a screen 
 
 ### `GET /api/panels/compile`
 
-One panel with its expressions and handlers as the trees the server parsed, for the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer is `{"dashboard","card","panel"}`; each element has `bind` (a property and its expression tree), `on` (an event and its statement list) and `transform`. A float written in a handler is `{"float":1}` and a bare number is a whole number, because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches. A panel the caller is not offered answers `404`, as one that is not there.
+패널 하나를, 서버가 구문 분석한 트리 형태의 식과 핸들러로 돌려주며, 브라우저가 이를 실행합니다. `path`, 또는 `dashboard`와 `card`로 지정합니다. 응답은 `{"dashboard","card","panel"}`입니다. 각 요소에는 `bind`(속성과 그 식의 트리), `on`(이벤트와 문의 목록), `transform`이 있습니다. 핸들러에 쓴 부동소수점은 `{"float":1}`이고 맨 숫자는 정수입니다. JSON은 1과 1.0을 구별하지 못하기 때문입니다. `ETag`를 싣고, 일치하면 `304`입니다. 호출자에게 제공되지 않는 패널은 없는 것처럼 `404`로 응답합니다.
 
 ### `GET /api/tags/kinds`
 
-The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. A handler keeps a whole number whole and a real one real, and a reading on the wire is only a number. No address is returned.
+모든 태그의 종류를 한 글자로 돌려줍니다. `{"press-01/Zone1_Temp":"f"}`: `b`는 bool, `i`는 int, `f`는 float, `s`는 string입니다. 핸들러는 정수는 정수대로, 실수는 실수대로 유지하는데, 통신선 위의 읽기 값은 그저 숫자이기 때문입니다. 주소는 반환되지 않습니다.
 
 ## 웹훅
 
@@ -2193,7 +2193,7 @@ ntfy 알림의 **확인** 버튼입니다. 이를 누르는 휴대폰에는 보�
 
 ## 백업
 
-Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Admin-only: a listing shows every table's row count, users and sessions included, and a restore replaces them. Restoring on a running gateway is a route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or with nothing running, it is also a flag on the binary. See [Backups and restore](/ko/iot/backup/#백업-복원).
+논리적이며 테이블 데이터만 담은 데이터베이스 스냅샷. `HOTLOOP_BACKUP_ENABLED`가 필요합니다. 관리자 전용: 목록은 사용자와 세션을 포함해 모든 테이블의 행 수를 보여 주고, 복원은 그것들을 대체합니다. 실행 중인 게이트웨이에서의 복원은 경로(`backup.restore`)와 MCP 도구(`restore_backup`)이며, 새 장비이거나 아무것도 실행 중이지 않을 때는 바이너리의 플래그로도 가능합니다. [백업과 복원](/ko/iot/backup/#백업-복원)을 참조하십시오.
 
 ### `GET /api/backup`
 
@@ -2209,7 +2209,7 @@ Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Adm
 
 ### `POST /api/backup/{name}/restore`
 
-Replaces the database's data with the named backup from the volume, in one transaction: a backup the schema cannot hold, or a failure partway through, leaves the database as it was. The body is optional, `{"keepUnreadableCredentials": true}` restores a backup whose device credentials are sealed with a key this HotLoop does not have, and each such device asks for its credentials again. Afterwards the stored credentials are sealed with this HotLoop's key and the runtime reloads onto the restored plant. Needs `backup.restore` (admin). Answers `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an unknown name is a 404, and a restore the database refused is a 400 that says so.
+데이터베이스의 데이터를 볼륨에 있는 지정한 백업으로 한 트랜잭션에서 대체합니다. 스키마가 담을 수 없는 백업이나 중간의 실패는 데이터베이스를 원래대로 둡니다. 본문은 선택 사항이며, `{"keepUnreadableCredentials": true}`는 이 HotLoop이 가지지 않은 키로 봉인된 장치 자격 증명이 든 백업도 복원하고, 그런 장치는 각각 자격 증명을 다시 요청합니다. 이후 저장된 자격 증명은 이 HotLoop의 키로 봉인되고, 런타임은 복원된 설비로 다시 불러옵니다. `backup.restore`(관리자)가 필요합니다. `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`를 답합니다. 알 수 없는 이름은 404이고, 데이터베이스가 거부한 복원은 그렇다고 알려 주는 400입니다.
 
 ## 예약 보고서
 
@@ -2333,12 +2333,12 @@ OPC UA 서버가 무엇을 하고 있으며 클라이언트가 어떻게 로그�
 | `ui.lockoutAttempts` | 정수, 0에서 100: 한 계정을 잠그는 연속된 잘못된 비밀번호 또는 PIN 횟수. 기본 10이며 0은 잠금 없음 |
 | `ui.panelDelaySeconds` | 초 단위 정수, 0에서 30: 잘못된 입력 뒤에 사용자 이름 없이 입력한 다음 PIN을 확인하기 전에 키오스크 패널이 기다리는 최대 시간. 기본 3이며 0은 대기 없음 |
 | `ui.lockoutSeconds` | 초 단위 정수, 10에서 86400: 잠긴 계정이 잠긴 채로 유지되는 시간. 기본 300 |
-| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/ko/edge/opc-ua-server/). Edge and Gateway |
-| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/ko/edge/edge-publish/). Edge and Gateway |
-| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/ko/iot/broker/) |
-| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/ko/iot/backup/) |
+| `ui.opcuaServerEnabled` | bool: OPC UA 서버. 기본 제공 서비스 그룹에 있습니다. 즉시 적용됩니다. [OPC UA 서버](/ko/edge/opc-ua-server/) 참조. Edge와 Gateway |
+| `ui.edgePublishEnabled` | bool: 저장 후 전달. 저장된 Edge 퍼블리셔 대상 자체의 스위치. 즉시 적용됩니다. [Sparkplug 게시와 저장 후 전달](/ko/edge/edge-publish/) 참조. Edge와 Gateway |
+| `ui.brokerEnabled` | bool: 내장 MQTT 브로커. 즉시 적용됩니다. [내장 MQTT 브로커](/ko/iot/broker/) 참조 |
+| `ui.backupEnabled` | bool: 데이터베이스 백업, 일정, 경로. 즉시 적용됩니다. [백업과 복원](/ko/iot/backup/) 참조 |
 
-The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
+기본 제공 서비스의 네 항목에는 `state`(`running`, `off`, `idle`, 또는 변경이 다음 시작을 기다리는 경우 `restart`), `running`, `applies`(`live` 또는 `restart`), 그리고 대기 중인 것에는 `reason`(`port-taken`, `no-auth`, `no-destination`, `failed`)도 있습니다. 시작하라는 요청을 받고도 시작하지 못하는 서비스(선택한 포트가 사용 중)는 이유와 함께 400으로 답하며 아무것도 저장되지 않습니다. 이 선택은 데이터베이스에 저장되고, `HOTLOOP_*_ENABLED` 변수보다 우선하며, 재시작과 업그레이드 후에도 유지됩니다.
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -2505,7 +2505,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-With no token configured, HotLoop makes one at its first start and keeps it in its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any other: it reads and writes, its writes go through the same Safe writes as everybody's, and they are audited as `mcp:<client name>`. The tools and resources are in [Agent access](/ko/iot/mcp/).
+토큰이 설정되어 있지 않으면 HotLoop이 처음 시작할 때 하나를 만들어 데이터베이스에 보관하므로(`hotloop mcp-token`으로 출력됩니다), 엔드포인트가 열려 있는 일은 없습니다. 에이전트는 다른 호출자와 똑같은 호출자입니다. 읽기도 쓰기도 하며, 쓰기는 모두와 같은 Safe writes를 거치고 `mcp:<client name>`으로 감사됩니다. 도구와 리소스는 [에이전트 액세스](/ko/iot/mcp/)에 있습니다.
 
 ```
 POST /mcp

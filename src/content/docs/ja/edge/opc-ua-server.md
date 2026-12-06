@@ -5,9 +5,9 @@ description: "設定済みのデバイスとタグを読み取り専用の OPC U
 
 HotLoop の OPC UA サーバーは 4.13.0 から、Gateway に設定されたデバイスとタグを OPC UA のアドレス空間として公開します。サードパーティの OPC UA クライアント、SCADA パッケージ、HMI、ヒストリアン、UaExpert のようなテストツールが、相手側のために HotLoop ドライバーを書かなくても、Gateway のライブのタグを読み取れます。
 
-On by default (`HOTLOOP_OPCUA_SERVER_ENABLED`), in the binary and in the Helm chart. It comes up with HotLoop authentication on and a login of its own, `opcua-reader`, which HotLoop makes with a generated password that Settings shows an admin (`GET /api/opcua/server`); it can read tags and values and nothing else. With HotLoop authentication off there are no users to log in as, so the server idles and says so (it does not refuse to start). If 4840 is taken by another OPC UA server on the box it idles and says so; a port you chose that cannot be bound is an error: opening a listener on a plant network is something a deployment does. Default port 4840. In the Helm charts the Services always publish 4840 (`opcuaServer.service.port`) and point at the container's named port, so a pod on the node's network that has to listen elsewhere (`opcuaServer.port`, because a CODESYS runtime holds the node's 4840) is still dialed on 4840 through its Service.
+既定でオンです(`HOTLOOP_OPCUA_SERVER_ENABLED`)。バイナリにも Helm チャートにも入っています。HotLoop 認証がオンの状態で、専用のログイン `opcua-reader` とともに起動します。このパスワードは HotLoop が生成し、管理者は設定画面で確認できます(`GET /api/opcua/server`)。このユーザーはタグと値の読み取りだけができ、それ以外はできません。HotLoop 認証がオフの場合はログインするユーザーがいないため、サーバーは待機し、その旨を表示します(起動を拒否はしません)。4840 が同じマシン上の別の OPC UA サーバーに使われている場合も待機してその旨を表示します。ただし、自分で選んだポートをバインドできない場合はエラーです。生産ネットワークでリスナーを開くのは、デプロイが行うことだからです。既定のポートは 4840 です。Helm チャートでは、Service は常に 4840(`opcuaServer.service.port`)を公開し、コンテナの名前付きポートに向けます。そのため、ノードのネットワーク上の Pod が別のポートで待ち受ける必要がある場合(CODESYS ランタイムがノードの 4840 を使っているときの `opcuaServer.port`)でも、Service 経由で 4840 に接続できます。
 
-**It reads and writes.** A client whose user holds `values.write` writes a tag marked writable, through Safe writes: see [Writing a tag](#writing-a-tag). It serves the history of every tag as well: see [History](#履歴).
+**読み取りも書き込みもできます。** `values.write` を持つユーザーのクライアントは、書き込み可能とマークされたタグに Safe writes を通して書き込めます。[タグへの書き込み](#タグへの書き込み)を参照してください。すべてのタグの履歴も提供します。[履歴](#履歴)を参照してください。
 
 ## 公開される内容
 
@@ -99,36 +99,36 @@ Good を報告するのは、接続済みのデバイスで、現在のセッシ
 
 削除前の遅延は飾りではありません。ライブラリの Browse は、ノードの参照リストを読んでから、その間にロックを持たずに各参照先を調べます。その間に参照先が 1 つ消えると、*親*のブラウズが `BadNodeIdUnknown` で失敗し、デバイスや Objects フォルダーが存在しないかのようになります。以前はノードをすぐ削除していたため、タグの削除中にデバイスをブラウズしているクライアントや、デバイスの編集中にタグを読んでいるクライアントが、実在するノードを存在しないと告げられることがありました。
 
-## Writing a tag
+## タグへの書き込み
 
-A client writes a tag's value the way it writes any OPC UA variable. The write goes through the same Safe writes gate every other door uses (the web UI, the API, an automation, MCP), so there is one set of rules and one audit trail. (The one other method the server answers is GetSecurityKeys, for the account that holds `pubsub.keys`: see [Security Key Service](#security-key-service). It returns keys and writes nothing.)
+クライアントは、ほかの OPC UA 変数に書き込むのと同じ方法でタグの値を書き込みます。この書き込みは、ほかのすべての入口(Web UI、API、オートメーション、MCP)と同じ Safe writes のゲートを通るため、ルールも監査記録も 1 つです。(サーバーが応答するもう 1 つのメソッドは GetSecurityKeys で、`pubsub.keys` を持つアカウント向けです。[Security Key Service](#security-key-service)を参照してください。これはキーを返すだけで、何も書き込みません。)
 
-- the session's user must hold `values.write`, as `POST /api/write` needs. Such   a user is given the Operator role as well as Observer, and the node's   `UserAccessLevel` for that session then includes `CurrentWrite`. A viewer's   write is refused `BadUserAccessDenied`, and so is an anonymous session's;
-- the tag must be marked `writable`. A writable tag's node says so in its   `AccessLevel` (`CurrentWrite`) before a client tries, and any other tag   answers `BadNotWritable`;
-- `safety.allowWrites` decides whether anything can write at all (refused   `BadUserAccessDenied` when it is off), and the tag's range applies   (`BadOutOfRange`, never clamped);
-- a device that is not connected answers `BadNoCommunication`, and one that   takes the write and fails it answers `BadCommunicationError`;
-- every attempt, refused or not, is a row in the write audit with the user as   the actor and `opcua` as the source, and a certificate session writes as the   user its certificate is attached to.
+- セッションのユーザーは、`POST /api/write` が求めるのと同じく `values.write` を持っている必要があります。そのようなユーザーには Observer ロールに加えて Operator ロールも付与され、そのセッションでのノードの `UserAccessLevel` に `CurrentWrite` が含まれます。閲覧者の書き込みは `BadUserAccessDenied` で拒否され、匿名セッションも同じです。
+- タグは `writable` とマークされている必要があります。書き込み可能なタグのノードは、クライアントが試す前から `AccessLevel`(`CurrentWrite`)でそれを示します。それ以外のタグは `BadNotWritable` を返します。
+- `safety.allowWrites` が、そもそも書き込みを許すかどうかを決めます(オフのときは `BadUserAccessDenied` で拒否されます)。タグの範囲も適用されます(`BadOutOfRange`。丸め込みはしません)。
+- 接続されていないデバイスは `BadNoCommunication` を返し、書き込みを受け取ったものの失敗したデバイスは `BadCommunicationError` を返します。
+- 拒否されたかどうかにかかわらず、すべての試行が書き込み監査の 1 行になり、実行者はそのユーザー、ソースは `opcua` です。証明書セッションは、その証明書が紐づくユーザーとして書き込みます。
 
-Values are in engineering units, as they are read: a tag scaled by 0.1 takes `80.5` and the device gets register 805. The property nodes (engineering units and range) and the history cannot be written.
+値は、読み取りと同じく工学単位です。0.1 でスケーリングされたタグは `80.5` を受け取り、デバイスにはレジスタ 805 が書き込まれます。プロパティノード(工学単位と範囲)と履歴には書き込めません。
 
 ## Security Key Service
 
-The server is also a Security Key Service for OPC UA PubSub (OPC 10000-14, section 8). A publisher or a subscriber, HotLoop's or anyone's, calls `GetSecurityKeys` on the PublishSubscribe object (`ns=0;i=14443`, method `ns=0;i=15215`) with a SecurityGroupId, a StartingTokenId (0 for the current key) and how many future keys it wants, and gets the policy, the first SecurityTokenId, the keys and the time to the next one. The keys rotate on their lifetime; see [Native drivers](/ja/iot/protocols/#opc-ua-pubsub-uadp) for the groups (`HOTLOOP_UADP_SKS_ENABLED`, on, and `HOTLOOP_UADP_SKS_GROUPS`) and for how a HotLoop publisher and subscriber fetch them.
+サーバーは OPC UA PubSub 用の Security Key Service でもあります(OPC 10000-14、セクション 8)。パブリッシャーまたはサブスクライバー(HotLoop のものでも他社のものでも)が、PublishSubscribe オブジェクト(`ns=0;i=14443`、メソッド `ns=0;i=15215`)の `GetSecurityKeys` を、SecurityGroupId、StartingTokenId(現在のキーは 0)、欲しい将来のキーの数とともに呼び出すと、ポリシー、最初の SecurityTokenId、キー、次のキーまでの時間が返ります。キーは有効期間ごとにローテーションします。グループ(`HOTLOOP_UADP_SKS_ENABLED`(オン)と `HOTLOOP_UADP_SKS_GROUPS`)と、HotLoop のパブリッシャーとサブスクライバーがキーを取得する方法は、[ネイティブドライバー](/ja/iot/protocols/#opc-ua-pubsub-uadp)を参照してください。
 
-Who may call it:
+呼び出せるのは次のとおりです。
 
-- a session on a **Sign and Encrypt** channel, as the specification asks; any other channel   gets `BadSecurityModeInsufficient`;
-- a HotLoop user who can sign in over OPC UA (tags.read and values.read) **and** holds   `pubsub.keys`. The admin role holds every permission; any other user is given   `pubsub.keys` in an explicit permission list (`users.manage`). The user's session has   the SecurityKeyServerAccess role, which holds Call and nothing else; the account is an   Observer besides, so it browses and reads what an Observer does;
-- for the groups the group's `users` list names, or any group when it names none. A group   that does not exist is answered `BadUserAccessDenied`, the same as one the user may not   have.
+- 仕様のとおり、**Sign and Encrypt** チャネル上のセッション。ほかのチャネルは `BadSecurityModeInsufficient` になります。
+- OPC UA でサインインでき(tags.read と values.read)、**かつ** `pubsub.keys` を持つ HotLoop ユーザー。admin ロールはすべての権限を持ちます。それ以外のユーザーには、明示的な権限リストで `pubsub.keys` を付与します(`users.manage`)。そのユーザーのセッションには SecurityKeyServerAccess ロールが付き、これは Call だけを持ちます。アカウントは Observer でもあるため、Observer と同じものを参照し、読み取れます。
+- グループの `users` リストに名前があるグループ、または名前の指定がなければ任意のグループ。存在しないグループには `BadUserAccessDenied` が返り、ユーザーに許されていないグループと同じ応答になります。
 
-This is the one method the server answers. Every call that returns keys is in the system log with the user and the group.
+これがサーバーが応答する唯一のメソッドです。キーを返すすべての呼び出しは、ユーザーとグループとともにシステムログに残ります。
 
 ## 履歴
 
 すべてのタグノードは履歴化されており、HistoryRead のアクセスレベルを持ちます。サーバーは OPC UA の HistoryRead サービスに、HotLoop 自身の履歴、つまり `/api/history` が返すのと同じ読み取り値で応答します。そのため OPC UA 接続の向こう側のクライアントは、2 つ目のデータベースなしで Gateway が保存した内容を読めます。ユーザーには値の読み取りと同じ権限(`tags.read` と `values.read`)が必要で、値の読み取りと同じ方法で、サインイン時の 1 回だけでなくセッションのユーザーに対して確認されます。
 
 - **Raw**(`ReadRawModifiedDetails`): ウィンドウ内の読み取り値で、それぞれ固有の品質をステータスとして、固有のタイムスタンプを持ちます。開始が終了より前なら順方向、後なら新しいものから逆方向に読みます。開始は含み、終了は含みません(OPC UA 10000-11、4.6 節)。クライアントが境界を求めた場合は、開始時点またはその直前の読み取り値と、終了側でウィンドウの外にある最初の読み取り値が加わります。`NumValuesPerNode` は 1 回の呼び出しがノードごとに返す件数で、それを超える場合や 10,000 件を超える場合はページに分けて返され、各ページには 5 分間、1 回だけ使える継続ポイントが付きます(同時に保持されるのは最大 1,000 件)。何もないウィンドウは `Good_NoData` です。変更された履歴は拒否されます(`BadHistoryOperationUnsupported`)。ここでは何も変更も削除もされません。
-- **Processed** (`ReadProcessedDetails`): Average, Minimum, Maximum, Count,   Start, End and Total, over intervals of `ProcessingInterval` from the start   time, by Reading quality (README, "Reading quality"): only good readings   with a finite number count. An interval with none is `Good_NoData` (Count   says 0), and one with readings left out reads `Uncertain_DataSubNormal`, so   the number is never better than what was in it. Another aggregate is refused   for that node (`BadAggregateNotSupported`), a string tag has none, and a   window of more than 10,000 intervals or 500,000 readings is refused   (`BadTooManyOperations`) rather than cut short. Only a forward window with   both ends is answered.
+- **処理済み**(`ReadProcessedDetails`): Average、Minimum、Maximum、Count、Start、End、Total を、開始時刻から `ProcessingInterval` ごとの区間で計算します。品質の扱いは Reading quality(README の「Reading quality」)に従い、有限の数値を持つ良好な読み取りだけを数えます。良好な読み取りのない区間は `Good_NoData` です(Count は 0)。読み取りが除かれた区間は `Uncertain_DataSubNormal` と読み取れるため、数値が中身より良く見えることはありません。ほかの集計はそのノードに対して拒否され(`BadAggregateNotSupported`)、文字列タグには集計がありません。1 万区間または 50 万件の読み取りを超える範囲は、途中で切らずに拒否されます(`BadTooManyOperations`)。両端のある順方向の範囲だけに応答します。
 - **At time**(`ReadAtTimeDetails`): 各時刻にタグが持っていた値、つまりその時刻またはそれ以前の最後の読み取り値を、要求された時刻のタイムスタンプで返します。読み取り値は誰かが実際に取った値なので、補間はしません。タグの最初の読み取り値より前の時刻は `Bad_NoData` です。
 - **イベント**は提供しません(`BadHistoryOperationUnsupported`)。デバイスやその他のオブジェクトにも履歴はなく、プロパティノード(`EngineeringUnits`、`EURange`)には HistoryRead がありません。
 
@@ -187,7 +187,7 @@ OPC UA はユーザーだけでなくアプリケーションも認証します�
 
 **権限は、ログイン時だけでなく使用時にも確認されます。** ライブラリは、ブラウズ、読み取り、サブスクリプションのサンプルのたびにセッションのロールを求め、それはユーザーデータベースの短命なキャッシュ(10 秒)から答えられます。無効化、削除された、または権限を失ったユーザーは、クライアントが次に再接続したときではなく、その間隔のうちに、稼働中のセッションでアクセスを失い、モニター対象アイテムは Bad になります。照会に失敗した場合は「不可」として扱います。
 
-**Anonymous sessions are off** (`HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS`) and no anonymous token is offered unless opted into, with a startup warning. X.509 user identity tokens are on, and are offered unless `HOTLOOP_OPCUA_SERVER_ALLOW_X509` is set to `false` (see [X.509 user certificates](#x509-user-certificates)). If HotLoop's own authentication is off (`HOTLOOP_AUTH_INSECURE`) there are no users to log in as, and the server refuses to start unless anonymous access is opted into.
+**匿名セッションはオフです**(`HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS`)。明示的に有効にしない限り匿名トークンは提示されず、有効にすると起動時に警告が出ます。X.509 ユーザー ID トークンはオンで、`HOTLOOP_OPCUA_SERVER_ALLOW_X509` を `false` にしない限り提示されます([X.509 ユーザー証明書](#x509-ユーザー証明書)を参照)。HotLoop 自身の認証がオフ(`HOTLOOP_AUTH_INSECURE`)の場合はログインするユーザーがいないため、匿名アクセスを明示的に有効にしない限り、サーバーは起動を拒否します。
 
 ログインに成功すると、HTTP ログインと同じようにシステムログに記録されます。失敗したログインは、認証されていない呼び出し元が監査証跡を埋め尽くせないよう、理由とともにプロセスログにだけ記録されます。パスワードの確認は同時に最大 4 件までです。それぞれがわざと遅く作られた bcrypt の比較であり、OPC UA には HTTP の前段にあるようなレートリミッターがないためです。それ以上のロックアウトやレート制限は、HTTP ログインと同様にありません。
 
@@ -195,29 +195,29 @@ OPC UA はユーザーだけでなくアプリケーションも認証します�
 
 **HotLoop が受け付けるどの長さのパスワードでも、最大 72 バイト(bcrypt の上限)までログインできます。** 以前のリリースでは、65 から 72 バイトのパスワードは Web UI にはサインインできても、ここではできませんでした(`BadIdentityTokenRejected`)。長さにはパスワードに 32 バイトのサーバー nonce を足した値が使われていたため、パスワードは 64 バイトまででした。RSA にも仕様にも、そのような要求はありません。トークンは必要な数のブロックに暗号化され、デコーダーはすでにそのすべてを読んでいます。現在の確認は、長さが 32 以上で、実際に復号されたバイト数以下であることで、これは確認が本来保証すべきことです。次に確保されるバッファーの大きさを決めるためです。届いた分より多いと主張する長さは、これまでどおり拒否されるので、クライアントが送っていない分をサーバーに確保させることはできません。アップストリームの `main`(2026-11-16 に確認)にはまだこの上限があり、この変更は HotLoop-io/opcua からのプルリクエストとしてアップストリームに提案されています。
 
-**RsaEncryptedSecret, the format OPC UA asks for over 64 bytes.** OPC 10000-4 7.40.4 says a client encrypts a password longer than 64 bytes on an RSA security policy as an RsaEncryptedSecret (7.40.2.4), not in the legacy format. The OPC Foundation's own client does exactly that, and so does HotLoop's OPC UA client now. The server reads both. It looks at the start of the token first: an RsaEncryptedSecret is checked for its security policy, its certificate, its signing time, its signature, its padding and the session's nonce, and gives up the password only when all of them hold; anything else goes to the legacy decoder, so a client that sends the legacy format over 64 bytes still signs in. Every RSA policy is covered, `Basic256Sha256`, `Aes128_Sha256_RsaOaep` and `Aes256_Sha256_RsaPss`, and `Basic128Rsa15` and `Basic256` when they are switched on. It is proved against the OPC Foundation's Reference Server and ConsoleReferenceClient (UA-.NETStandard 2.0.2) in both directions, with a user whose password is 10, 64, 65, 72, 100 and 200 bytes.
+**RsaEncryptedSecret、OPC UA が 64 バイトを超えるときに求める形式。** OPC 10000-4 7.40.4 は、RSA セキュリティポリシーで 64 バイトを超えるパスワードを送るとき、クライアントは従来の形式ではなく RsaEncryptedSecret(7.40.2.4)で暗号化すると定めています。OPC Foundation 自身のクライアントがまさにそうしており、HotLoop の OPC UA クライアントも今はそうします。サーバーは両方を読めます。まずトークンの先頭を見ます。RsaEncryptedSecret は、セキュリティポリシー、証明書、署名時刻、署名、パディング、セッションの nonce が確認され、すべてが成り立ったときだけパスワードを取り出します。それ以外は従来のデコーダーに渡されるため、64 バイトを超える従来形式を送るクライアントも引き続きサインインできます。すべての RSA ポリシーに対応しており、`Basic256Sha256`、`Aes128_Sha256_RsaOaep`、`Aes256_Sha256_RsaPss`、そして有効にした場合の `Basic128Rsa15` と `Basic256` が含まれます。OPC Foundation の Reference Server と ConsoleReferenceClient(UA-.NETStandard 2.0.2)を相手に、パスワードが 10、64、65、72、100、200 バイトのユーザーで、双方向とも検証済みです。
 
-### X.509 user certificates
+### X.509 ユーザー証明書
 
-A client can sign in with a certificate instead of a password. On by default (`HOTLOOP_OPCUA_SERVER_ALLOW_X509`, chart `opcuaServer.allowX509`): the server offers the Certificate user token on its secured endpoints and says so at start. Set it to `false` and no endpoint offers one and a certificate login is refused.
+クライアントはパスワードの代わりに証明書でサインインできます。既定でオンです(`HOTLOOP_OPCUA_SERVER_ALLOW_X509`、チャートでは `opcuaServer.allowX509`)。サーバーはセキュアなエンドポイントで Certificate ユーザートークンを提示し、起動時にそう表示します。`false` にすると、どのエンドポイントも提示せず、証明書でのログインは拒否されます。
 
-**How a certificate maps to a user.** An admin attaches the certificate to a HotLoop user: Settings, OPC UA certificates, Attach a certificate (or the API, `POST /api/users/{username}/certificates`, or the `add_user_certificate` MCP tool). The registry keeps the public certificate, its SHA-256 thumbprint, who attached it and when, whether it is revoked, and when it last signed in. A client that presents it and proves it holds the private key signs in **as that user**. Nothing else is configured and nothing about the certificate itself is trusted: the common name is not looked at, there is no CA to operate, and a certificate nobody attached does nothing.
+**証明書がユーザーに対応づけられる仕組み。** 管理者が証明書を HotLoop のユーザーにアタッチします。設定、OPC UA 証明書、証明書を関連付ける、の順に操作します(または API の `POST /api/users/{username}/certificates`、MCP ツールの `add_user_certificate`)。レジストリは、公開証明書、その SHA-256 サムプリント、アタッチした人と時刻、失効しているかどうか、最後にサインインした時刻を保持します。その証明書を提示し、秘密鍵を持っていることを証明したクライアントは、**そのユーザーとして**サインインします。ほかに設定は必要なく、証明書自体の内容は何も信頼されません。共通名は見ず、運用する CA もなく、誰もアタッチしていない証明書は何もしません。
+
+**トークンが運ぶもの。** クライアントは自分の証明書に続けて、それを発行した証明書を送れます。最初のものがアタッチされた証明書で、残りは無視されます。
 
 **鍵の証明。** ライブラリは、サーバー証明書とセッションの nonce に対するトークンの署名を確認します。これは秘密鍵の持ち主にしか作れません。別の鍵の署名で提示された証明書は拒否されます。
 
-**Proof of the key.** The library checks the token's signature over the server certificate and the session nonce, which only the holder of the private key can make; a certificate presented with a signature from another key is refused.
+**できること。** ユーザーができることとまったく同じです。サインインには、ユーザーが有効であり、パスワードログインと同じ組の `tags.read` と `values.read` を持っていることが必要で、セッションはパスワードセッションと同じく 10 秒ごとに確認されます。無効になったユーザーや権限を失ったユーザーは、その間隔のうちに稼働中の証明書セッションを失います。書き込みもパスワードセッションと同じです。そのユーザーとして、そのユーザーが `values.write` を持つ場合に限り書き込めます([タグへの書き込み](#タグへの書き込み)を参照)。
 
-**What it may do.** Exactly what the user may do. The sign-in needs the user to be enabled and to hold `tags.read` and `values.read`, the same pair as a password login, and the session is checked every 10 seconds like one: a user who is disabled or loses the permission loses a live certificate session within that interval. It writes like a password session does: as the user, and only where that user holds `values.write` (see [Writing a tag](#writing-a-tag)).
+**拒否され、理由がログに残ります。** 登録されていない、失効している、期限切れ、まだ有効でない、またはユーザーがいない、無効、権限がない証明書は、すべて同じ応答 `BadUserAccessDenied` を受け取るため、クライアントはどのケースなのかを知ることができません。理由はプロセスログと監査証跡に残ります。
 
-**Refused, with a reason in the log.** A certificate that is not registered, is revoked, has expired, is not valid yet, or whose user is gone, disabled or without the permission gets `BadUserAccessDenied`, the same answer for all of them, so a client learns nothing about which. The reason goes to the process log and the audit trail.
+**失効。** 同じ画面で失効させます(または `POST .../{thumbprint}/revoke`)。すぐにサインインできなくなり、その証明書で開いていたセッションは 10 秒以内に終了します。失効した証明書は、失効させた人と時刻とともに一覧に残るので、拒否されたログインは「不明」ではなく「失効」と読み取られます。忘れさせるには削除します。バックアップには、失効を含むレジストリが含まれます。
 
-**Revoking.** Revoke it on the same screen (or `POST .../{thumbprint}/revoke`). It stops signing in at once and a session open with it ends within 10 seconds. A revoked certificate stays listed, with who revoked it and when, so a refused login reads "revoked" and not "unknown"; delete it to forget it. Backups carry the registry, revocations included.
+**監査。** 証明書によるサインインは、すべてログブックのエントリ(カテゴリ auth)になり、ユーザー、証明書のサムプリントとサブジェクト、クライアントアプリケーションが記録されます。拒否もすべて理由付きのエントリです。同じ拒否を繰り返すクライアントは、試行ごとではなく、その証明書と理由につき 1 分に 1 件のエントリを書きます。それでも、すべての拒否はプロセスログに残ります。証明書のアタッチ、失効、削除も、行った人とともにエントリになります。秘密鍵はどのエントリにも含まれず、HotLoop が秘密鍵を持つこともありません。送受信や保存の対象は公開証明書だけです。
 
-**Audit.** Every certificate sign-in is a logbook entry (category auth) naming the user, the certificate's thumbprint and subject, and the client application. Every refusal is one too, with the reason. A client retrying the same refusal writes one entry a minute for that certificate and reason, not one a try; every refusal is still in the process log. Attaching, revoking and deleting a certificate are entries with who did it. The private key is never in any of them, and HotLoop never has one: only public certificates are sent or stored.
+**アプリケーションの信頼リストとは別物です。** `<PKI_DIR>/trusted/` にあるクライアントアプリケーションの証明書は、クライアントがセキュアチャネルを開けるようにするもので、ログインではありません。ユーザー証明書は別のオブジェクトで、人のものであり、ユーザーにアタッチされます。クライアント側では 1 つの証明書が両方に使えますが、サーバーは 2 つの別の行為として扱います。
 
-**Not the application trust list.** A client application certificate in `<PKI_DIR>/trusted/` lets the client open a secure channel; it is not a login. A user certificate is a different object: a person's, attached to a user. One certificate can serve as both on the client side, but the server treats them as two acts.
-
-**HotLoop's own client** signs in this way too: see `userCertificate` and `userPrivateKey` in [Native drivers](/ja/iot/protocols/#opc-ua).
+**HotLoop 自身のクライアント**も、この方法でサインインします。[ネイティブドライバー](/ja/iot/protocols/#opc-ua)の `userCertificate` と `userPrivateKey` を参照してください。
 
 ### サーバー診断は削除されています
 
@@ -261,7 +261,7 @@ UaExpert など任意のクライアントでは、次のようにします。
 Ignition より先に、HotLoop 側で行うことです。
 
 1. サーバーをオンにし、`HOTLOOP_OPCUA_SERVER_ENDPOINT_HOST` を Ignition が Gateway に到達する名前に設定します。その名前は、サーバーが通知するすべてのエンドポイント URL と、その証明書に入ります。
-2. Create a HotLoop user for Ignition with the **viewer** role (an admin does it    with `POST /api/users`; see [Authentication and users](/ja/iot/authentication/)). Any role with `tags.read` and    `values.read` signs in. Give it `values.write` as well (the operator role has    it) and Ignition can write the tags marked writable.
+2. Ignition 用の HotLoop ユーザーを **viewer** ロールで作成します(管理者が `POST /api/users` で行います。[認証とユーザー](/ja/iot/authentication/)を参照)。`tags.read` と `values.read` を持つロールならサインインできます。`values.write` も付与すると(operator ロールにはあります)、Ignition は書き込み可能とマークされたタグに書き込めます。
 
 Ignition Gateway(ポート 8088 の Web UI)では、次のようにします。
 
@@ -306,9 +306,9 @@ Ignition Gateway(ポート 8088 の Web UI)では、次のようにします。
 
 `None` は `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE` を設定しない限り提供されず、試していません。
 
-## Switching it off and on
+## オンとオフの切り替え
 
-An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.opcuaServerEnabled`, true or false). Off closes the port at once and disconnects every client, and a client that tries is refused; on opens it again and it serves the live tags, with no restart. The choice is kept in the database, wins over `HOTLOOP_OPCUA_SERVER_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (its port is taken, or HotLoop sign-in is off and there are no users to log in as). Every change is on the record in the system log with who made it.
+管理者は、設定の組み込みサービスから、または MCP の `save_settings`(`ui.opcuaServerEnabled`、true または false)で、オフにしたりオンに戻したりできます。オフにするとポートがすぐに閉じ、すべてのクライアントが切断され、接続を試みるクライアントは拒否されます。オンにすると再びポートが開き、再起動なしでライブのタグを提供します。この選択はデータベースに保存され、`HOTLOOP_OPCUA_SERVER_ENABLED` より優先され、再起動やアップグレードをまたいで保たれます。この変数は、一度も選択されていないインストールの既定値にすぎません。エントリには実行中かどうかが表示され、オンなのに実行されていない場合はその理由(ポートが使用中、または HotLoop のサインインがオフでログインするユーザーがいない)が表示されます。すべての変更は、誰が行ったかとともにシステムログに記録されます。
 
 ## 設定
 
@@ -324,7 +324,7 @@ An admin turns it off or back on from Settings, Built-in services, or with MCP's
 | `HOTLOOP_OPCUA_SERVER_ALLOW_INSECURE` | `false` | SecurityPolicy None を提供します。起動時に警告が出ます |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_ANONYMOUS` | `false` | ID のないセッションを受け付けます。起動時に警告が出ます |
 | `HOTLOOP_OPCUA_SERVER_TRUST_ALL_CLIENT_CERTS` | `false` | クライアント証明書の承認を省略します。起動時に警告が出ます |
-| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `true` | Offer the Certificate user token: a client signs in with a certificate attached to a user ([X.509 user certificates](#x509-user-certificates)). Noted at startup |
+| `HOTLOOP_OPCUA_SERVER_ALLOW_X509` | `true` | Certificate ユーザートークンを提示します。クライアントは、ユーザーに紐づけた証明書でサインインします([X.509 ユーザー証明書](#x509-ユーザー証明書))。起動時に表示されます |
 | `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` | `false` | 古いクライアントのために、非推奨の `Basic128Rsa15` と `Basic256` のポリシーを提供します([トランスポート](#トランスポート))。起動時に警告が出ます |
 | `HOTLOOP_OPCUA_SERVER_MAX_SESSIONS` | `20` | 0 = 無制限 |
 | `HOTLOOP_OPCUA_SERVER_MAX_SUBSCRIPTIONS` | `200` | 0 = 無制限 |

@@ -3,8 +3,8 @@ title: "Agenttilgang"
 description: "La en agent lese hele anlegget og bare røre det du har armert, gjennom skrive-porten, med oppgitt begrunnelse logget ved siden av hver skriving."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/nb/releases/) say what moved.
+:::note[Dekker også det som kommer]
+Denne siden dekker også noen få ting som er nyere enn HotLoop core 4.25.7, den siste utgivelsen. Deler av den er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
 :::
 
 Gatewayen snakker MCP i begge retninger: agenter kan lese og styre anlegget, og en automasjonsregel kan kalle et verktøy et annet sted.
@@ -73,7 +73,7 @@ I stdio-modus går all logging til stderr. Alt som skrives til stdout ville øde
 
 ## Verktøy
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#endre-konfigurasjon)), thirty-six reads and dry runs that go with them ([below](#lesinger-og-prøvekjøringer)) and forty-three for administration ([below](#administrasjon)).
+Det er hundre og syttiåtte: tjuesju som leser anlegget og kommanderer det, syttito som endrer konfigurasjonen ([nedenfor](#endre-konfigurasjon)), trettiseks lesinger og prøvekjøringer som hører til ([nedenfor](#lesinger-og-prøvekjøringer)) og førtitre for administrasjon ([nedenfor](#administrasjon)).
 
 | Verktøy | Gjør |
 |---|---|
@@ -101,7 +101,7 @@ One hundred and seventy-eight of them: twenty-seven that read the plant and comm
 | `apply_recipe` | **anvender en oppskrift**: sjekket i sin helhet, skrevet i rekkefølge, lest tilbake |
 | `list_blueprints` | blueprintene folk fyller ut for å lage regler, inndataene og versjonene deres |
 | `preview_blueprint` | regelen et blueprint ville laget med gitte inndata, og hva den ville gjort nå; lager ingenting |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
+| `find_network_client` | hvor en enhet er på anleggsnettverket: switchporten den sitter i, om porten har en lenke, når UniFi-konsollen sist så den, og for en som overvåkes, hvor den hører hjemme og om den er flyttet |
 | `get_network_topology` | anleggsnettverket slik UniFi-konsollen tegner det: hva som er koblet til hva, tilstanden til hver enhet, og HotLoop-enhetene som mister nettverket hvis det faller |
 | `get_network_events` | de nyeste hendelsene en UniFi-konsoll har rapportert, og om hendelses-websocketen er live |
 
@@ -121,7 +121,7 @@ En entitet er det folk kaller en ting på anlegget, `sensor.zone_1_temperature` 
 Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-01/Setpoint: written
 ```
 
-It goes through `entity.Services`, the same runner `POST /api/services/...` uses, which turns the call into writes through Safe writes. See [Writing](#skriving).
+Det går gjennom `entity.Services`, den samme kjøreren som `POST /api/services/...` bruker, som gjør kallet om til skrivinger gjennom Safe writes. Se [Skriving](#skriving).
 
 ### Nettverket
 
@@ -131,7 +131,7 @@ It goes through `entity.Services`, the same runner `POST /api/services/...` uses
 
 ### Loggboken
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/nb/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment` (id, name or path, and everything under it; a name that matches two nodes is an error listing both), by `actor` (part of it: `mcp:` finds everything any agent did), by `kinds`, and by `minutes` back (default a day). A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook` er tidslinjen `GET /api/logbook` serverer (se [Logbook](/nb/iot/logbook/)): tilstandsendringer, skrivinger, alarmoverganger, automasjonskjøringer og konfigurasjonsendringer, nyeste først. Den snevres inn med `entity`, med `equipment` (id, navn eller sti, og alt under; et navn som treffer to noder, er en feil som lister begge), med `actor` (en del av den: `mcp:` finner alt noen agent gjorde), med `kinds` og med `minutes` tilbake (standard et døgn). En side med mer etter seg ender med å si hva som skal sendes som `before` for neste. For «hva skjedde før dette gikk galt» er den bedre enn `recent_events`: utstyrets egne tilstandsendringer er med, og linjene fra Safe writes er ikke med to ganger.
 
 ### Skript
 
@@ -152,11 +152,11 @@ Den sjekkes først i sin helhet og avvises i sin helhet, uten at noe skrives, hv
 
 Et blueprint er en regel skrevet én gang med typede tomrom: hvilken motor, hvor lenge, hvilken grense. Se [Blueprints](/nb/iot/blueprints/). `list_blueprints` sier hva hvert tar. `preview_blueprint` tar `blueprintId`, `automationId` og `inputs`, og svarer med regelen det ville laget og hva regelen ville gjort om den utløstes nå, hver skriving lagt under portens sjekker. Inndataene sjekkes nøyaktig slik skjermen sjekker dem: utenfor området avvises, ikke justeres.
 
-`instantiate_blueprint` makes the rule, through the route the Blueprints screen uses: the same checks, and the rule lands in the logbook with the agent as who made it. A rule is a standing order to command equipment every time its trigger fires, so an agent looks first: `preview_blueprint` stores nothing and writes nothing, and is answered whether or not writes are on. Every write the made rule goes on to make meets Safe writes, as for a rule a person made. See [Changing configuration](#endre-konfigurasjon).
+`instantiate_blueprint` lager regelen gjennom samme vei som Blueprints-skjermen bruker: de samme kontrollene, og regelen havner i logbook med agenten som den som lagde den. En regel er en stående ordre om å kommandere utstyr hver gang utløseren fyrer, så en agent ser først: `preview_blueprint` lagrer ingenting og skriver ingenting, og besvares uansett om skriving er på. Hver skriving den lagde regelen gjør videre, møter Safe writes, som for en regel en person lagde. Se [Endre konfigurasjon](#endre-konfigurasjon).
 
 ## Endre konfigurasjon
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them, and none of them is a second implementation: each is one route of the REST API, and a call is run through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver, a rule that does not compile, a blueprint input out of range or a tag the discovered device has not been accepted for are refused in the words the screen shows, and nothing was changed.
+Alt en agent kan lese, kan den endre. Verktøyene over som leser anlegget, har motstykker som endrer det, sytti av dem, og ingen av dem er en andre implementasjon: hvert er én rute i REST-API-et, og et kall kjøres gjennom den rutens egen behandler. Valideringen, tillatelsessjekken, omlastingen av kjøretiden og revisjonslinjen er rutens, med agenten som aktør (`mcp:<client>`, eller `mcp:<email>` med en Vord-innlogging), så en enhet uten driver, en regel som ikke kompilerer, en blueprint-inndata utenfor området eller en tag den oppdagede enheten ikke er godkjent for, nektes med de ordene skjermen viser, og ingenting ble endret.
 
 Hvert tar rutens stiverdier etter navn (`id`, `device`, `name`...), `body`, den samme JSON-en API-et tar ([HTTP-API-et](/nb/iot/api/) har hver body), og en **påkrevd** `reason`. Begrunnelsen registreres som en `config`-linje i systemloggen ved siden av rutens egen, mot tingen som ble endret.
 
@@ -302,7 +302,7 @@ Verktøyene finnes også i `--mcp-stdio`: prosessen bygger den samme API-servere
 
 `screen_export` svarer et Glass-skjermbilde som en HotLoop-skjermfil ([Skjermfiler](/nb/iot/screen-file/)), og `screen_import` tar imot en, på denne installasjonen eller en annen. Den spør først: `dryRun` er true med mindre du sier false, og en prøvekjøring lagrer ingenting og svarer med rapporten med hvert problem listet og referansene til `remap`. En ekte import trenger `dryRun` false, en begrunnelse og MCP-skrivebryteren, og en id som finnes avvises med mindre `replace` er true. Skjermen er kundens data, så filen er måten den flyttes mellom installasjoner, aldri kode.
 
-`perspective_import` takes an Ignition Perspective project (a gateway backup or a project export, as `archiveBase64`) in as Glass panels, with `providers` naming the device each tag provider is ([Perspective import](/nb/iot/perspective-import/)). It asks first the same way: `dryRun` is true unless you say false, and the report lists every view, element and handler that did not come across, and every tag that is missing. A real import needs `dryRun` false, a reason and the MCP write switch.
+`perspective_import` tar inn et Ignition Perspective-prosjekt (en gateway-sikkerhetskopi eller en prosjekteksport, som `archiveBase64`) som Glass-paneler, med `providers` som navngir enheten hver tagleverandør er ([Perspective-import](/nb/iot/perspective-import/)). Den spør først på samme måte: `dryRun` er true med mindre du sier false, og rapporten lister hver visning, hvert element og hver behandler som ikke kom over, og hver tag som mangler. En ekte import krever `dryRun` false, en begrunnelse og MCP-skrivebryteren.
 
 ### Lesinger og prøvekjøringer
 
@@ -349,7 +349,7 @@ En agent som kan endre et Glass-skjermbilde, en megler eller en node i utstyrstr
 
 ### Administrasjon
 
-User accounts, settings, backups, the escalation policy, the historian targets, the broker logins, the fleet of edge relays and scheduled reports are the administrator's, and they are tools as well: forty-three of them, the same pattern as the rest. Each is one route run through its own handler with the permission that route asks for (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), a reason for every change and the agent in the audit line. A route that refuses refuses an agent in the same words. The reads (the `list_` and `get_` tools) need no reason and no write switch, and still need the caller's write role when one is set, because the permission they carry is an administrator's. The fleet and report tools exist only in a product that has the feature.
+Brukerkontoer, innstillinger, sikkerhetskopier, eskaleringspolicyen, historian-målene, broker-innloggingene, flåten av Edge Relay og planlagte rapporter er administratorens, og de er verktøy også: førtitre av dem, samme mønster som resten. Hvert er én rute kjørt gjennom sin egen behandler med tillatelsen den ruten ber om (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), en begrunnelse for hver endring og agenten i revisjonslinjen. En rute som nekter, nekter en agent med de samme ordene. Lesingene (verktøyene `list_` og `get_`) trenger ingen begrunnelse og ingen skrivebryter, og trenger fortsatt innringerens skriverolle når en er satt, fordi tillatelsen de bærer, er en administrators. Flåte- og rapportverktøyene finnes bare i et produkt som har funksjonen.
 
 To ting er rutenes egne og verdt å vite før du stoler på et verktøy:
 
@@ -514,5 +514,5 @@ Hvert anlegg får sin egen korte frist, så ett anlegg på en død lenke ikke ka
 Serverens egne instruksjoner dekker dette, men for alle som skriver en prompt rundt det:
 
 - Alarmtilstander følger ISA-18.2. `rtn-unack` betyr en alarm som gikk tilbake av seg selv før noen så den, den er fortsatt verdt å rapportere, og det er tilstanden som beviser at kvittering og retur til normal er uavhengige.
-- `query_history` with buckets, not raw, for anything longer than a few minutes.   A day of one-second data is 86,400 points per tag. Buckets follow   Reading quality: bad and uncertain readings   are counted in `badReadings`, never averaged in, and a bucket with nothing   good has a null average.
+- `query_history` med bøtter, ikke rådata, for alt som er lengre enn noen få minutter. Et døgn med sekundsdata er 86 400 punkter per tag. Bøttene følger Lesekvalitet: dårlige og usikre avlesninger telles i `badReadings`, aldri middelverdi, og en bøtte uten noe godt har null som gjennomsnitt.
 - `recent_events` er måten å rekonstruere en hendelse på: enhetstilkoblinger, skrivinger, alarmoverganger, automasjonskjøringer og konfigurasjonsendringer, i rekkefølge, hver med aktøren som forårsaket den.

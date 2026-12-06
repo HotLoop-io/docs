@@ -3,8 +3,8 @@ title: "HTTP-APIet"
 description: "Hvert kall HotLoop svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Nettgrensesnittet bruker ingenting annet."
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/nb/releases/) say what moved.
+:::note[Dekker også det som kommer]
+Denne siden dekker også noen få ting som er nyere enn HotLoop core 4.25.7, den siste utgivelsen. Deler av den er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
 :::
 
 Hvert kall Gateway svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Nettgrensesnittet bruker ikke noe annet: det finnes ikke noe privat API bak skjermbildene, så alt grensesnittet kan gjøre, kan et skript gjøre med de samme kallene og de samme tillatelsene.
@@ -68,10 +68,10 @@ Hver feil API-et selv lager, er JSON i én form:
 |---|---|
 | 400 | Forespørselen er feil: en ugyldig body, et felt som ikke består valideringen, et ukjent felt, en parameter som mangler, en ukjent tjeneste |
 | 401 | Ingen økt, en utløpt økt, eller feil passord ved innlogging |
-| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | Brukeren mangler tillatelsen, eller Safe writes nektet skrivingen etter policy: skriving er slått av, taggen er ikke armert, entiteten er deaktivert |
 | 404 | Det som er nevnt i stien eller bodyen finnes ikke |
 | 409 | Det finnes allerede, eller det er i feil tilstand for dette: en alarm som ikke er utsatt, en node som fortsatt har barn, en entitet uten kjent tilstand å bytte, et skript som allerede kjører, en oppskrift som ble avvist eller allerede brukes |
-| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
+| 422 | En verdi Safe writes nektet på sakens egne meritter: utenfor taggens område, utenfor en entitets step |
 | 502 | Enheten svarte med en egen feil, og bodyen er ordene dens; eller en oppskrift startet og ikke alle målene ble nådd, og bodyen sier hvilke som gikk ut og hvilke som ikke gjorde det |
 | 503 | Enheten er ikke tilkoblet, eller alarmmotoren kjører ikke |
 | 500 | En feil inne i serveren. Bodyen er `internal error (ref …); the server log has the detail under that ref` og ingenting mer, og loggen har hele feilen under den referansen. Den eneste 500-en med en ekte melding er et knappetrykk der slippet ikke gikk ut, fordi den meldingen sier nøyaktig hva som skal sjekkes |
@@ -182,9 +182,9 @@ Hvem som har hva. En konto med en uttrykkelig tillatelsesliste har akkurat det l
 | `dashboards.write` | nei | nei | ja |
 | `energy.read` | ja | ja | ja |
 | `energy.write` | nei | nei | ja |
-| `protocols.read` | yes | yes | yes |
-| `protocols.write` | no | no | yes |
-| `protocols.console` | no | no | yes |
+| `protocols.read` | ja | ja | ja |
+| `protocols.write` | nei | nei | ja |
+| `protocols.console` | nei | nei | ja |
 | `fleet.read` | ja | ja | ja |
 | `fleet.write` | nei | ja | ja |
 | `fleet.rebirth` | nei | ja | ja |
@@ -195,7 +195,7 @@ Hvem som har hva. En konto med en uttrykkelig tillatelsesliste har akkurat det l
 | `notify.escalation` | nei | nei | ja |
 | `backup.read` | nei | nei | ja |
 | `backup.run` | nei | nei | ja |
-| `backup.restore` | no | no | yes |
+| `backup.restore` | nei | nei | ja |
 | `reports.read` | ja | ja | ja |
 | `reports.run` | nei | ja | ja |
 | `reports.write` | nei | nei | ja |
@@ -592,7 +592,7 @@ Tar bort PIN-en eller adgangskortet og logger kontoen ut av hvert kioskpanel den
 
 ### `GET /api/opcua/certificates`
 
-Hvert X.509-sertifikat knyttet til en bruker for innlogging på OPC UA-serveren (se [OPC UA-server](/nb/edge/opc-ua-server/#x509-user-certificates)), det nyeste først: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Hvert har `thumbprint` (SHA-256 av DER-formen, heksadesimalt med små bokstaver), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` og `revokedBy` etter tilbakekalling, `lastUsed` etter bruk, og `state`: `active`, `revoked`, `expired` eller `not yet valid`. Bare et aktivt sertifikat logger noen inn. `serverAcceptsCertificates` sier om OPC UA-serveren er på og har `HOTLOOP_OPCUA_SERVER_ALLOW_X509` satt; sertifikatene beholdes uansett. Bare det offentlige sertifikatet lagres eller sendes.
+Hvert X.509-sertifikat knyttet til en bruker for innlogging på OPC UA-serveren (se [OPC UA-server](/nb/edge/opc-ua-server/#x509-brukersertifikater)), det nyeste først: `{"serverAcceptsCertificates":false,"certificates":[...]}`. Hvert har `thumbprint` (SHA-256 av DER-formen, heksadesimalt med små bokstaver), `username`, `label`, `subject`, `notBefore`, `notAfter`, `addedBy`, `addedAt`, `revokedAt` og `revokedBy` etter tilbakekalling, `lastUsed` etter bruk, og `state`: `active`, `revoked`, `expired` eller `not yet valid`. Bare et aktivt sertifikat logger noen inn. `serverAcceptsCertificates` sier om OPC UA-serveren er på og har `HOTLOOP_OPCUA_SERVER_ALLOW_X509` satt; sertifikatene beholdes uansett. Bare det offentlige sertifikatet lagres eller sendes.
 
 ### `GET /api/users/{username}/certificates`
 
@@ -646,53 +646,53 @@ Hver protokoll Gateway kjenner, og om dette bygget har driveren for den.
 
 ### `GET /api/protocols/defs`
 
-Every text and serial protocol definition: the ones that ship in the binary and the plant's own, newest version of each, with what it speaks, the actions it can send, the states it reads and which devices use it. See [Serial and text protocol devices](/nb/iot/serial-protocols/).
+Hver tekst- og serieprotokolldefinisjon: de som følger med i binæren og anleggets egne, nyeste versjon av hver, med hva den snakker, handlingene den kan sende, tilstandene den leser og hvilke enheter som bruker den. Se [Enheter med serie- og tekstprotokoller](/nb/iot/serial-protocols/).
 
 ```json
 [{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
 ```
 
-`origin` is `shipped`, `user` (written here), `signed` (installed with a signature from a signer this node trusts) or `community` (installed without one).
+`origin` er `shipped`, `user` (skrevet her), `signed` (installert med en signatur fra en signerer denne noden stoler på) eller `community` (installert uten).
 
 ### `POST /api/protocols/defs`
 
-Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. The definition is parsed, every problem it can have without a device is checked, and every one of its test vectors is run; one that has a problem or a failing vector is `400` and nothing is stored. A version that exists is `409` (a version is never replaced), and so is one older than the newest stored, and so is an id that ships with HotLoop. `201` with the stored version.
+Lagrer en ny versjon av en definisjon. Bare administrator. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. Definisjonen tolkes, hvert problem den kan ha uten en enhet kontrolleres, og hver av testvektorene kjøres; en som har et problem eller en vektor som feiler, er `400` og ingenting lagres. En versjon som finnes, er `409` (en versjon erstattes aldri), og det samme er en som er eldre enn den nyeste lagrede, og en id som følger med HotLoop. `201` med den lagrede versjonen.
 
 ### `POST /api/protocols/defs/check`
 
-The same checks on a draft, storing nothing: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. It runs the draft's script in the sandbox, which stops it at its CPU and memory limit, so a script that loops forever answers as a failed check.
+De samme kontrollene på et utkast, uten å lagre noe: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. Den kjører utkastets skript i sandkassen, som stopper det ved CPU- og minnegrensen, så et skript som går i løkke for alltid, svarer som en mislykket kontroll.
 
 ### `POST /api/protocols/defs/import`
 
-Installs a bundle (the body is the bundle file, see the bundle route). Admin-only. A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is stored as `signed`; one with no signature is stored as `community`, which runs in the sandbox with no credentials; one whose signature is there and wrong is `400`. The same vector checks as saving apply.
+Installerer en bundle (body er bundle-filen, se bundle-ruten). Bare administrator. En bundle der signaturen stemmer mot en signerer i `HOTLOOP_PROTOCOL_SIGNERS`, lagres som `signed`; en uten signatur lagres som `community`, som kjører i sandkassen uten legitimasjon; en der signaturen er der og er feil, er `400`. De samme vektorkontrollene som ved lagring gjelder.
 
 ### `GET /api/protocols/defs/{id}`
 
-One definition in full: its source, parsed form, every stored version, and its test vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+Én definisjon i sin helhet: kilden, den tolkede formen, hver lagrede versjon og testvektorene kjørt nå. `?version=1.0.0` for en eldre versjon. `404` hvis det ikke finnes noen.
 
 ### `DELETE /api/protocols/defs/{id}`
 
-Deletes the plant's definition, every version. Admin-only. `409` while a device uses it, and for one that ships with HotLoop. `204`.
+Sletter anleggets definisjon, hver versjon. Bare administrator. `409` mens en enhet bruker den, og for en som følger med HotLoop. `204`.
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-The definition as a bundle file (`hotloop-protocol/1`), with the signature it was installed with, for another node or for the EmberNet App Store's review. `?version=` for an older version.
+Definisjonen som en bundle-fil (`hotloop-protocol/1`), med signaturen den ble installert med, for en annen node eller for EmberNet App Stores gjennomgang. `?version=` for en eldre versjon.
 
 ### `POST /api/protocols/console`
 
-Opens a console for the editor: this server connects to `address` speaking the draft in `source`, with an optional `transport` override (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201` with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for fifteen minutes closes. `503` when the address cannot be reached.
+Åpner en konsoll for redigeringsprogrammet: denne serveren kobler til `address` og snakker utkastet i `source`, med et valgfritt `transport`-overstyring (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` og `setId`. Bare administrator. `201` med `{"id": "lab:ab12cd34ef"}`. Høyst fire er åpne om gangen; en som ingen rører på femten minutter, lukkes. `503` når adressen ikke kan nås.
 
 ### `GET /api/protocols/console/{id}/events`
 
-A server-sent event stream of everything the session does: `line` events (`tx` and `rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`) and `states` events with every state's latest value. `{id}` is a console from the route above, or a device's id to watch the session that device already has.
+En server-sent event-strøm av alt sesjonen gjør: `line`-hendelser (`tx` og `rx` med bytene som tekst og hex, `state` med det en ramme ga, `error`, `note`) og `states`-hendelser med den siste verdien til hver tilstand. `{id}` er en konsoll fra ruten over, eller en enhets id for å følge sesjonen den enheten allerede har.
 
 ### `POST /api/protocols/console/{id}/send`
 
-Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+Sender gjennom den sesjonen. Bare administrator. Body: `{"text": "PW?"}` (definisjonens terminator og sjekksum legges til; `\r \n \t \0 \\ \xHH` fungerer; `"raw": true` sender akkurat det som ble skrevet), `{"hex": "AA 11 FE 00 0F"}`, eller `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` venter på en ramme som passer og returnerer den som `reply`.
 
 ### `DELETE /api/protocols/console/{id}`
 
-Closes a console opened with `POST /api/protocols/console`. `204`.
+Lukker en konsoll åpnet med `POST /api/protocols/console`. `204`.
 
 ### `GET /api/diagnostics`
 
@@ -846,11 +846,11 @@ Godtar alt som er på nettverket nå, slik det er: det ene klikket etter at du h
 
 ### `GET /api/unifi/{id}/known`
 
-Every known device on the site's networks: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
+Hver kjente enhet på stedets nettverk: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` og `homePort` er der en overvåket enhet hører hjemme, og utelates når den ikke har noe hjem.
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
-`{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes its name or watch. `watch` gives it tags and the offline alarm; a device that's allowed on but comes and goes (a maintenance laptop) is accepted without it. A watched device that is on a switch port belongs on that port from the first time it is accepted, and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on now its home (it was moved). `400` if the network was never marked OT.
+`{"name":"PLC-07","watch":true}` godkjenner en enhet på nettverket, eller endrer navnet eller watch. `watch` gir den tagger og alarmen for frakoblet; en enhet som er tillatt, men kommer og går (en vedlikeholdslaptop), godkjennes uten. En overvåket enhet på en switchport hører hjemme på den porten fra første gang den godkjennes, og en andre alarm utløses når den sees et annet sted; `"rehome": true` gjør porten den sitter på nå, til hjemmet (den ble flyttet). `400` hvis nettverket aldri er markert som OT.
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -901,7 +901,7 @@ Det aktuelle bildet fra et Protect-kamera, en JPEG (`Content-Type: image/jpeg`, 
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
-An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera sent it, `Cache-Control: no-store`), fetched from the camera when it is asked for, with the camera's own login. `{id}` is a device with the protocol `onvif` and `{profile}` the camera's token for the media profile (the `<token>` in its `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF device, and `502` with the camera's reason when it will not give one. See [ONVIF cameras](/nb/iot/onvif/).
+Et ONVIF-kameraprofils nåværende bilde, en JPEG (`Content-Type` som kameraet sendte den, `Cache-Control: no-store`), hentet fra kameraet når det spørres om, med kameraets egen innlogging. `{id}` er en enhet med protokollen `onvif` og `{profile}` kameraets token for medieprofilen (`<token>` i taggen `profile.<token>.snapshot_uri`). `404` når enheten ikke er en tilkoblet ONVIF-enhet, og `502` med kameraets årsak når det ikke vil gi noe. Se [ONVIF-kameraer](/nb/iot/onvif/).
 
 ### `POST /api/onvif/discover`
 
@@ -1219,7 +1219,7 @@ Samme form. `columns` utenfor 1 til 4 blir 3; duplikater droppes. `rev` er valgf
 
 ### `POST /api/write`
 
-Writes one value to one tag, through Safe writes.
+Skriver én verdi til én tag, gjennom Safe writes.
 
 | Felt | Type | <span class="sr-only">Detaljer</span> |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Det samme som serien, med måleren, den navngitte perioden og steget i stien, fo
 
 ### `POST /api/services/{domain}/{service}`
 
-Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but tag writes through the same Safe writes as `POST /api/write`.
+Kommanderer én entitet: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. Én entitet, én tjeneste, ett kall. Under er det ingenting annet enn tag-skrivinger gjennom de samme Safe writes som `POST /api/write`.
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1490,7 +1490,7 @@ Et mislykket kall svarer med feilens status og samme body pluss `error`, så du 
 
 En forespørsel det ekte kallet ville avvist før noen sjekk (ingen slik entitet, en ukjent tjeneste, data tjenesten ikke tar, et bytte uten kjent tilstand) svarer med det ekte kallets status og feil; det samme gjelder en manglende tillatelse. `dry_run` er `true` eller `false` og ingenting annet: `yes` er en 400, ikke en gjetning, fordi å gjette feil gjør et spørsmål til en kommando. Se [Entiteter](/nb/iot/entities/#spørre-først-prøvekjøringen).
 
-**Why the permission is checked in the handler.** It needs `values.write`, the same as writing the tag directly, because that is all it is; an `alarm` entity's services need `alarms.ack` instead, the same as the alarm screen, a helper's need `helpers.write`, which an operator holds, and a script's need `scripts.run`, the same as `POST /api/scripts/{id}/run`, and a scene's need `recipes.apply` and the recipe's own permission when it names one, the same as `POST /api/recipes/{id}/apply`. The check is made inside the handler rather than in front of it so that a refusal for want of it is sent to Safe writes and **audited against the entity** like every other refusal, with the value that was asked for. A user without the permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and nothing. A helper writes no tag, so a helper's refusal, this one included, is a warning in the system log (`GET /api/events`) against the helper instead, and so is a script's. A scene's refusal is a refused application in the recipe's history, with the user on it.
+**Hvorfor tillatelsen sjekkes i behandleren.** Den trenger `values.write`, det samme som å skrive taggen direkte, fordi det er alt den er; en `alarm`-entitets tjenester trenger i stedet `alarms.ack`, det samme som alarmskjermen, en hjelpers trenger `helpers.write`, som en operatør har, et skripts trenger `scripts.run`, det samme som `POST /api/scripts/{id}/run`, og en scenes trenger `recipes.apply` og oppskriftens egen tillatelse når den navngir en, det samme som `POST /api/recipes/{id}/apply`. Sjekken gjøres inne i behandleren i stedet for foran den, slik at en nekting for mangel på den sendes til Safe writes og **revideres mot entiteten** som enhver annen nekting, med verdien som ble bedt om. En bruker uten tillatelsen får en 403 og en linje i `GET /api/writes?entity=...`, ikke en 403 og ingenting. En hjelper skriver ingen tag, så en hjelpers nekting, denne inkludert, er i stedet en advarsel i systemloggen (`GET /api/events`) mot hjelperen, og det samme gjelder et skripts. En scenes nekting er en avvist bruk i oppskriftens historikk, med brukeren på.
 
 ## Hjelpere
 
@@ -1742,27 +1742,27 @@ En redigering gjort for hånd siden regelen ble laget vises i `changes` som erst
 
 Den ekte tar `{"version": 2}`, versjonen prøvekjøringen viste, og `inputs` for alt den nye versjonen trenger. En blueprint som har gått videre siden, eller en regel noen oppgraderte i mellomtiden, gir en `409`: det som ble gjennomgått er det som går inn, eller ingenting gjør det. En manglende inndata gir en `400`. `200` med samme form, der `automation` er regelen slik den er lagret. Den logges som `automation upgraded from blueprint pump_watch version 1 to 2`. Med samme versjon og nye `inputs` er det slik en regels inndata endres. `400` for en regel skrevet for hånd; `404` hvis blueprinten den kom fra er borte.
 
-## Home Assistant import
+## Home Assistant-import
 
-Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in [Import a Home Assistant backup](/nb/iot/home-assistant-import/).
+Ta en Home Assistant-sikkerhetskopi over. Automasjonene, skriptene og scenene dens blir HotLoop-regler og -skript. Hver av enhetene matches mot entiteten HotLoop allerede har for den. To forespørsler, fordi opplastingen kan være gigabyte. Den første leser sikkerhetskopien og svarer med en plan, og lager ingenting. Den andre bekrefter planen med tokenet. Alt står i [Importere en Home Assistant-sikkerhetskopi](/nb/iot/home-assistant-import/).
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both `automations.write` and `scripts.write`, so an admin. Nothing is made. `200` with the token and the plan:
+Forespørselens body er sikkerhetskopien, `.tar`-filen Home Assistant lager. Send den som den er (`Content-Type: application/x-tar`, opptil 4 GiB). Trenger både `automations.write` og `scripts.write`, så en administrator. Ingenting lages. `200` med tokenet og planen:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup, or a backup protected with a password.
+Hvert element har en status. `ready` er nøyaktig, og navngir bare entiteter HotLoop har. `waiting` er nøyaktig, men navngir en entitet HotLoop ikke har ennå: legg til enheten og importer på nytt. `unsupported` betyr at en del av det ikke har noe nøyaktig HotLoop-motstykke. Ingenting av det lages, og `reasons` sier hvilken del. `exists` betyr at HotLoop har en regel eller et skript med den iden som en import ikke har laget. En import erstatter ikke det en person har skrevet. `400` for en fil som ikke er en Home Assistant-sikkerhetskopi, eller en sikkerhetskopi beskyttet med passord.
 
 ### `POST /api/import/home-assistant/{token}`
 
-Confirms the plan the token names, once, for the user who uploaded it, within 30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`. Makes every `ready` item that is not skipped: scripts and scenes first, then rules, and one reload. Each item answers for itself, so one that fails does not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for a token that was used, expired, or is another user's.
+Bekrefter planen tokenet navngir, én gang, for brukeren som lastet den opp, innen 30 minutter. Body kan navngi elementer som skal utelates: `{"skip":["automation:night_motion"]}`. Lager hvert `ready`-element som ikke er hoppet over: skript og scener først, så regler, og én omlasting. Hvert element svarer for seg selv, så ett som feiler, stopper ikke de andre. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for et token som er brukt, utløpt eller en annen brukers.
 
 ## Skript
 
-Named sequences of actions, run on demand: from here, from a rule's `call_script` step, from MCP's `run_script`, or through the script's entity (`script.turn_on`). The sequence is the automation language. Every write a step makes goes through Safe writes as `script:<id>`, with the source of whoever started it. Everything is in [Scripts](/nb/iot/scripts/).
+Navngitte sekvenser av handlinger, kjørt på forespørsel: herfra, fra en regels `call_script`-trinn, fra MCPs `run_script`, eller gjennom skriptets entitet (`script.turn_on`). Sekvensen er automasjonsspråket. Hver skriving et trinn gjør, går gjennom Safe writes som `script:<id>`, med kilden til den som startet det. Alt står i [Skript](/nb/iot/scripts/).
 
 ### `GET /api/scripts`
 
@@ -1888,7 +1888,7 @@ Hver versjon, nyeste først, hver nøyaktig slik den ble lagret, med hvem som la
 
 ### `POST /api/recipes/{id}/validate`
 
-Would it apply right now? Operators hold `recipes.apply`. The body is an apply's, and nothing is written, recorded or logged. Every check an application makes before it writes is made: the parameters, the recipe's own permission, the precondition, the data expressions, whether another application is writing to one of its entities, and every target put to the Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and every target's own: `would_write`, `refused` with the reason, or `not_sent`.
+Ville den gjelde akkurat nå? Operatører har `recipes.apply`. Body er en bruks, og ingenting skrives, registreres eller logges. Hver kontroll en bruk gjør før den skriver, gjøres: parametrene, oppskriftens egen tillatelse, forutsetningen, datauttrykkene, om en annen bruk skriver til en av entitetene, og hvert mål satt gjennom Safe writes' kontroller. `200` med dommen, `would_apply` eller `refused`, og hvert måls egen: `would_write`, `refused` med årsaken, eller `not_sent`.
 
 ```json
 {"dry_run":true,"application":{"recipe_id":"grade_a","version":3,"params":{"speed":250},"status":"refused","targets":[{"index":1,"entity_id":"number.line_02_zone1_sp","service":"set_value","data":{"value":210},"status":"would_write"},{"index":2,"entity_id":"number.line_02_speed","service":"set_value","data":{"value":250},"status":"refused","error":"line-02/Speed: this tag is not marked writable"}],"started_at":"2026-09-28T11:04:00Z","error":"target 2 (set_value number.line_02_speed): line-02/Speed: this tag is not marked writable"}}
@@ -1931,7 +1931,7 @@ Bruken av den, nyeste først, avviste inkludert. `?limit=` (standard 50, høyst 
 
 ## Blueprints
 
-An automation written once with typed blanks in it, filled in to make an ordinary rule. The rule keeps the version it was made from; editing the blueprint changes no rule, and moving one to a newer version is [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every write the rule makes goes through Safe writes as `automation:<id>`. Everything is in [Rule blueprints](/nb/iot/blueprints/).
+En automasjon skrevet én gang med typede tomrom i, utfylt for å lage en vanlig regel. Regelen beholder versjonen den ble laget av; å redigere blueprinten endrer ingen regel, og å flytte en til en nyere versjon er [en oppgradering](#post-apiautomationsidblueprint-upgrade) noen ber om. Hver skriving regelen gjør, går gjennom Safe writes som `automation:<id>`. Alt står i [Regel-blueprints](/nb/iot/blueprints/).
 
 ### `GET /api/blueprints`
 
@@ -2006,7 +2006,7 @@ Ett, som i listen. `404` hvis det ikke finnes noe, og også hvis den som kaller 
 
 ### `POST /api/home/dashboards`
 
-Builds the Glass screens a home starts with, from its entities and the rooms they are in: `home` (the status strip, a button for each `scene_` script, the open alarms) and one screen for each area (`home_kitchen`), with a card each for its lights, switches, doors and locks, climate, sensors and controls, and `home_other` for entities in no area. `?dry_run=true` answers what it would do and does nothing. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. A screen the pack built before is rebuilt, keeping its roles, home roles, screens and position; one made by hand under the same id is skipped, and the answer says why. See [the home pack](/nb/iot/home-pack/).
+Bygger Glass-skjermbildene et hjem starter med, fra entitetene og rommene de er i: `home` (statusstripen, en knapp for hvert `scene_`-skript, de åpne alarmene) og ett skjermbilde for hvert område (`home_kitchen`), med et kort hver for lys, brytere, dører og låser, klima, sensorer og kontroller, og `home_other` for entiteter i ingen område. `?dry_run=true` svarer hva den ville gjort og gjør ingenting. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. Et skjermbilde pakken har bygd før, bygges på nytt og beholder rollene, hjemrollene, skjermene og plasseringen; et laget for hånd under samme id hoppes over, og svaret sier hvorfor. Se [hjempakken](/nb/iot/home-pack/).
 
 ### `PUT /api/dashboards/{id}`
 
@@ -2050,21 +2050,21 @@ Hver manglende referanse listes, ikke bare den første. En `kind` er `file` (ikk
 
 ### `POST /api/dashboards/import/perspective`
 
-Reads an Ignition Perspective project and makes a Glass panel of every view, keeping each view's layout, components, bindings, handlers, popups and role checks ([Perspective import](/nb/iot/perspective-import/)). The body is the file itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB. Admin-only. The options are query parameters:
+Leser et Ignition Perspective-prosjekt og lager et Glass-panel av hver visning, og beholder hver visnings oppsett, komponenter, bindinger, behandlere, popup-vinduer og rollekontroller ([Perspective-import](/nb/iot/perspective-import/)). Body er selve filen: en gateway-sikkerhetskopi (`.gwbk`) eller en prosjekteksport (`.zip`), opptil 64 MB. Bare administrator. Alternativene er spørringsparametere:
 
-| Option | <span class="sr-only">Details</span> |
+| Alternativ | <span class="sr-only">Detaljer</span> |
 |---|---|
-| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
-| `project` | Which project of a backup that has several. |
-| `prefix` | Put this on every screen id. |
-| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
-| `dryRun` | Answer the report and save nothing. Always `200`. |
+| `provider` | Hvilken enhet hver tagleverandør er, `name:device`, som `provider=edge:plc-1`; gjenta det for flere. En leverandør prosjektet navngir uten enhet, er et `device`-problem. |
+| `project` | Hvilket prosjekt i en sikkerhetskopi som har flere. |
+| `prefix` | Setter dette foran hver skjerm-id. |
+| `replace` | Lagrer over et Glass-skjermbilde som har iden. Uten det er en id som er tatt, en `409`. |
+| `dryRun` | Svarer med rapporten og lagrer ingenting. Alltid `200`. |
 
-Every tag the screens read or write has to be here, as a tag on a device or a helper of the same name; the report lists what is not. A tag a handler writes that is not marked writable is marked writable by the import, because a screen that writes it could only be refused otherwise (it needs `tags.write` as well as `dashboards.write`), and `armed` lists each one. The report has `import` (what came across by type, and everything that did not with the view, the element and the reason, never dropped quietly), `tags` (read, write and how many times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves nothing. Success is `201`, and it is logged as a `config` event.
+Hver tag skjermbildene leser eller skriver, må være her, som en tag på en enhet eller en hjelper med samme navn; rapporten lister det som mangler. En tag en behandler skriver, som ikke er markert skrivbar, markeres skrivbar av importen, fordi et skjermbilde som skriver den, ellers bare kunne bli nektet (det trenger `tags.write` i tillegg til `dashboards.write`), og `armed` lister hver enkelt. Rapporten har `import` (det som kom over etter type, og alt som ikke gjorde det med visningen, elementet og årsaken, aldri stille droppet), `tags` (lest, skrevet og hvor mange ganger en faceplate ble åpnet med egne parametere), `screens` den lagde, og de vanlige `problems`. En import med et hvilket som helst problem lagrer ingenting. Suksess er `201`, og den logges som en `config`-hendelse.
 
 ### `GET /api/panels`
 
-The Glass panels the caller may open: one entry for each panel card on a screen the caller is offered, with where it is and what opens it. A popup and an embedded view name a panel by its `path`, and a button that navigates names it by its `route`; `hidden` says a person does not open it from the tab bar (a faceplate, a popup, the header).
+Glass-panelene den som kaller kan åpne: én oppføring for hvert panelkort på et skjermbilde den som kaller tilbys, med hvor det er og hva som åpner det. Et popup-vindu og en innebygd visning navngir et panel med `path`, og en knapp som navigerer, navngir det med `route`; `hidden` sier at en person ikke åpner det fra fanelinjen (en faceplate, et popup-vindu, toppteksten).
 
 ```json
 [{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
@@ -2072,11 +2072,11 @@ The Glass panels the caller may open: one entry for each panel card on a screen 
 
 ### `GET /api/panels/compile`
 
-One panel with its expressions and handlers as the trees the server parsed, for the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer is `{"dashboard","card","panel"}`; each element has `bind` (a property and its expression tree), `on` (an event and its statement list) and `transform`. A float written in a handler is `{"float":1}` and a bare number is a whole number, because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches. A panel the caller is not offered answers `404`, as one that is not there.
+Ett panel med uttrykkene og behandlerne sine som trærne serveren tolket, for nettleseren å kjøre. Navngi det med `path`, eller med `dashboard` og `card`. Svaret er `{"dashboard","card","panel"}`; hvert element har `bind` (en egenskap og uttrykkstreet dens), `on` (en hendelse og setningslisten dens) og `transform`. Et flyttall skrevet i en behandler er `{"float":1}` og et naket tall er et heltall, fordi JSON ikke kan skille 1 fra 1.0. Bærer en `ETag`; `304` når den stemmer. Et panel den som kaller ikke tilbys, svarer `404`, som et som ikke finnes.
 
 ### `GET /api/tags/kinds`
 
-The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. A handler keeps a whole number whole and a real one real, and a reading on the wire is only a number. No address is returned.
+Typen til hver tag som én bokstav, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. En behandler holder et heltall helt og et reelt tall reelt, og en avlesning på tråden er bare et tall. Ingen adresse returneres.
 
 ## Webhooks
 
@@ -2193,7 +2193,7 @@ Svaret bærer `Access-Control-Allow-Origin: *` slik at ntfy-webappen kan trykke 
 
 ## Sikkerhetskopier
 
-Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Admin-only: a listing shows every table's row count, users and sessions included, and a restore replaces them. Restoring on a running gateway is a route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or with nothing running, it is also a flag on the binary. See [Backups and restore](/nb/iot/backup/#gjenopprette-en-sikkerhetskopi).
+Logiske databaseøyeblikksbilder, bare tabelldata. Trenger `HOTLOOP_BACKUP_ENABLED`. Bare administrator: en liste viser radantallet i hver tabell, brukere og sesjoner inkludert, og en gjenoppretting erstatter dem. Gjenoppretting på en gateway som kjører, er en rute (`backup.restore`) og et MCP-verktøy (`restore_backup`); på en ny maskin, eller når ingenting kjører, er det også et flagg på binæren. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#gjenopprette-en-sikkerhetskopi).
 
 ### `GET /api/backup`
 
@@ -2209,7 +2209,7 @@ Tar en nå og venter på den (opptil 30 minutter: en stor `tag_history` tar en s
 
 ### `POST /api/backup/{name}/restore`
 
-Replaces the database's data with the named backup from the volume, in one transaction: a backup the schema cannot hold, or a failure partway through, leaves the database as it was. The body is optional, `{"keepUnreadableCredentials": true}` restores a backup whose device credentials are sealed with a key this HotLoop does not have, and each such device asks for its credentials again. Afterwards the stored credentials are sealed with this HotLoop's key and the runtime reloads onto the restored plant. Needs `backup.restore` (admin). Answers `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an unknown name is a 404, and a restore the database refused is a 400 that says so.
+Erstatter databasens data med den navngitte sikkerhetskopien fra volumet, i én transaksjon: en sikkerhetskopi skjemaet ikke kan romme, eller en feil underveis, lar databasen stå som den var. Body er valgfri, `{"keepUnreadableCredentials": true}` gjenoppretter en sikkerhetskopi der enhetenes legitimasjon er forseglet med en nøkkel denne HotLoop ikke har, og hver slik enhet ber om legitimasjonen sin på nytt. Etterpå er den lagrede legitimasjonen forseglet med denne HotLoops nøkkel og kjøretiden lastes om på det gjenopprettede anlegget. Trenger `backup.restore` (administrator). Svarer `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; et ukjent navn er en 404, og en gjenoppretting databasen avviste, er en 400 som sier det.
 
 ## Planlagte rapporter
 
@@ -2333,12 +2333,12 @@ Endrer innstillingene for anleggets identitet, og bare dem:
 | `ui.lockoutAttempts` | et helt tall, 0 til 100: feil passord eller PIN-koder på rad som låser en konto. Standard 10, og 0 er ingen utestengelse |
 | `ui.panelDelaySeconds` | et helt antall sekunder, 0 til 30: det meste et kioskpanel venter før det sjekker neste PIN skrevet uten brukernavn, etter feil. Standard 3, og 0 er ingen venting |
 | `ui.lockoutSeconds` | et helt antall sekunder, 10 til 86400: hvor lenge en låst konto forblir låst. Standard 300 |
-| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/nb/edge/opc-ua-server/). Edge and Gateway |
-| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/nb/edge/edge-publish/). Edge and Gateway |
-| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/nb/iot/broker/) |
-| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/nb/iot/backup/) |
+| `ui.opcuaServerEnabled` | bool: OPC UA-serveren, i gruppen Innebygde tjenester. Trer i kraft med én gang; se [OPC UA-server](/nb/edge/opc-ua-server/). Edge og Gateway |
+| `ui.edgePublishEnabled` | bool: store and forward, den lagrede Edge-publisher-destinasjonens egen bryter. Trer i kraft med én gang; se [Sparkplug-publisering og store-and-forward](/nb/edge/edge-publish/). Edge og Gateway |
+| `ui.brokerEnabled` | bool: den innebygde MQTT-megleren. Trer i kraft med én gang; se [den innebygde MQTT-megleren](/nb/iot/broker/) |
+| `ui.backupEnabled` | bool: databasesikkerhetskopier, tidsplanen og rutene. Trer i kraft med én gang; se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/) |
 
-The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
+De fire oppføringene i Innebygde tjenester har også `state` (`running`, `off`, `idle`, eller `restart` når endringen venter på neste start), `running`, `applies` (`live` eller `restart`) og, for en som går på tomgang, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). En tjeneste som bes starte og ikke kan (en port du valgte, er tatt), svarer 400 med hvorfor, og ingenting lagres. Valget lagres i databasen, går foran `HOTLOOP_*_ENABLED`-variabelen og står seg gjennom omstart og oppgradering.
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -2505,7 +2505,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-With no token configured, HotLoop makes one at its first start and keeps it in its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any other: it reads and writes, its writes go through the same Safe writes as everybody's, and they are audited as `mcp:<client name>`. The tools and resources are in [Agent access](/nb/iot/mcp/).
+Uten konfigurert token lager HotLoop ett ved første oppstart og beholder det i databasen sin (`hotloop mcp-token` skriver det ut), så endepunktet er aldri åpent. En agent er en kaller som alle andre: den leser og skriver, skrivingene går gjennom de samme Safe writes som alles, og de revideres som `mcp:<client name>`. Verktøyene og ressursene står i [Agenttilgang](/nb/iot/mcp/).
 
 ```
 POST /mcp

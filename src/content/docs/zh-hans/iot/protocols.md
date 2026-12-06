@@ -3,8 +3,8 @@ title: "PLC 网关的原生驱动"
 description: "带十八个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/zh-hans/releases/) say what moved.
+:::note[也涵盖即将到来的内容]
+本页也涉及一些比最新发布版 HotLoop core 4.25.7 更新的内容。其中一部分可能不在你已安装的版本里。[发布说明](/zh-hans/releases/)会说明有什么变化。
 :::
 
 本文准确说明网关支持哪些协议、每个驱动已验证到什么程度，以及其余协议该怎么处理。请先读这一篇，与它不一致时，以它为准。
@@ -17,15 +17,15 @@ This page also covers a few things that are newer than HotLoop core 4.25.7, the 
 
 ## HotLoop 是不止 Modbus 的 PLC 网关吗？
 
-Yes. HotLoop ships nineteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+是的。HotLoop 自带十九个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都会列出它是针对什么测试的。作为 PLC 网关，它在一个程序里同时是 Modbus TCP 网关、OPC UA 网关、MQTT Sparkplug B 网关和西门子 S7 网关。
 
 ## 原生驱动
 
-HotLoop speaks nineteen protocols natively, all compiled into the one binary: OPC UA, Modbus TCP/RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP and REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health and the text and serial protocols (one driver for every protocol a definition describes, see [Serial and text protocol devices](/zh-hans/iot/serial-protocols/)). No plugin to install and no driver pack to buy. Eight more protocols (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen and FANUC FOCAS) come in through [gateway mode](#其他一切网关模式).
+HotLoop 原生支持十九种协议，全部编译在同一个二进制文件里：OPC UA、Modbus TCP/RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP 和 REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access、Box health，以及文本和串口协议（一个驱动对应定义所描述的每一种协议，见[串口和文本协议设备](/zh-hans/iot/serial-protocols/)）。无需安装插件，也无需购买驱动包。另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过[网关模式](#其他一切网关模式)接入。
 
-## What each driver has been run against
+## 每个驱动都对照什么运行过
 
-Every driver has been run against the real protocol, and the core drivers have been run on bare metal (2026-11-17). Kafka goes out as an event stream.
+每个驱动都对照真实的协议运行过，核心驱动还在真实硬件上运行过（2026-11-17）。Kafka 以事件流的方式输出。
 
 各厂商的默认值不同：OPC UA 服务器提供哪些证书和令牌策略，BACnet 控制器在对象列表里放什么，SNMP 设备提供哪些 MIB,PLC 如何给数据编号。新现场的新设备仍然是调试工作，所以在信任某个界面之前，请把集成探针上的一个已知值与设备自己的显示对比。
 
@@ -69,7 +69,7 @@ ns=3;s=Zone1_Temperature                            works until it doesn't
 | `securityMode` | `None` | `None`、`Sign` 或 `SignAndEncrypt`。省略且 `securityPolicy` 不是 `None` 时，取 `SignAndEncrypt`。 |
 | `securityPolicy` | 服务器为该模式提供的最佳策略 | `None`、`Basic256Sha256`、`Aes128_Sha256_RsaOaep` 或 `Aes256_Sha256_RsaPss`。`Basic128Rsa15` 和 `Basic256` 会被拒绝。 |
 | `username`, `password` | 匿名 | 用户名认证。 |
-| `userCertificate`, `userPrivateKey` | 无 | X.509 用户认证：会话以服务器将此证书映射到的用户身份登录，无需密码。两者均为 PEM，需一起设置。密钥是 RSA(OPC UA 库只用 RSA 签名；EC 密钥会被拒绝并说明原因)，并且与密码一样是机密：静态加密保存、在每个 API 响应中隐去、从不写入日志。证书属于用户，而不是 `certFile` 中的客户端应用证书。同时设置了 `username` 时，使用证书。对于 HotLoop 自己的服务器，证书必须先关联到一个用户([OPC UA 服务器](/zh-hans/edge/opc-ua-server/#x509-user-certificates))。 |
+| `userCertificate`, `userPrivateKey` | 无 | X.509 用户认证：会话以服务器将此证书映射到的用户身份登录，无需密码。两者均为 PEM，需一起设置。密钥是 RSA(OPC UA 库只用 RSA 签名；EC 密钥会被拒绝并说明原因)，并且与密码一样是机密：静态加密保存、在每个 API 响应中隐去、从不写入日志。证书属于用户，而不是 `certFile` 中的客户端应用证书。同时设置了 `username` 时，使用证书。对于 HotLoop 自己的服务器，证书必须先关联到一个用户([OPC UA 服务器](/zh-hans/edge/opc-ua-server/#x509-用户证书))。 |
 | `allowInsecureCredentials` | `false` | 允许在不加密的通道(`securityMode` 为 `None`)上，或没有任何东西加密时发送密码。 |
 | `certFile`, `keyFile` | 自动生成 | 此客户端的应用证书及其 RSA 密钥，用于加密模式。两者都设置或都不设置。 |
 | `pkiDir` | `HOTLOOP_OPCUA_CLIENT_PKI_DIR` (`/data/opcua-client-pki`) | 生成的证书以及 `trusted/` 和 `rejected/` 存储所在的位置。 |
@@ -235,7 +235,7 @@ OPC UA 已针对 Ignition 8.3.9 和独立的 OPC UA 服务器运行，使用匿�
 - writer 沉默超过 `timeoutMs`(未设置时为 30 秒)就读为 **bad** 并说明原因，而在超时时间内没有收到其发布者任何消息的设备则为离线。发布者标记为 Bad 的字段是 bad，标记为 Uncertain 的是 uncertain;原因是状态码。
 - 读数的时间是发布者的，取自字段、DataSetMessage 或 NetworkMessage，前提是它已设置且不比本机时钟超前一分钟以上，否则取其到达的时间。
 - 数组在 Variant 和 DataValue 消息中读取(一个 Int32 计数和若干值，OPC 10000-6 5.2.2.16;多维数组按行展平送来)，在 RawData 中则需要布局。数据报装不下的计数会在为它创建任何内容之前被拒绝。
-- A subscriber reads data. What a publisher can be asked, and how a device   asks, is under Metadata and discovery below; a datagram that is not one the   device reads is refused, counted by reason, and never guessed at.
+- 订阅者读取数据。可以向发布者询问什么，以及设备如何询问，见下文的元数据和发现；设备不读取的那种数据报会被拒绝，按原因计数，绝不会靠猜测处理。
 
 **发布。**在 `HOTLOOP_UADP_PUBLISH_ENABLED` 被设置之前是关闭的，适用于 Edge 和 Gateway(带有 OPC UA 服务器的产品)。它发送布局所指定的变量：
 
@@ -258,7 +258,7 @@ OPC UA 已针对 Ignition 8.3.9 和独立的 OPC UA 服务器运行，使用匿�
 | `HOTLOOP_UADP_PUBLISH_METADATA_EVERY` | `10` | 每个 DataSet 的字段名和类型每隔这么多个间隔通告一次；`0` 表示不发送 |
 | `HOTLOOP_UADP_PUBLISH_INTERFACE`, `_TTL` | 系统默认，`1` | 组播发出所用的网卡，及其跳数限制 |
 
-A DataSet field is a tag, an array made of several tags, or a structure whose members are tags. A tag is one number or one text, so an array and a structure are built from tags in the layout:
+DataSet 字段可以是一个变量、由多个变量组成的数组，或成员为变量的结构。变量是一个数字或一段文本，所以数组和结构是在布局中由变量构建的：
 
 ```json
 {"dataSets":[{"writerId":9,"name":"motor","configMajor":1,"fields":[
@@ -270,7 +270,7 @@ A DataSet field is a tag, an array made of several tags, or a structure whose me
     {"name":"Label","device":"mtr","tag":"L","type":"String"}]}]}]}
 ```
 
-`Zones` goes out as an array Variant of three Floats and its metadata says ValueRank 1 and a dimension of 3; `Phase` goes out as an ExtensionObject in the binary encoding and its metadata carries a StructureDescription (namespace `urn:hotloop:uadp:types`), so a subscriber that has never seen it can lay it out. The status of an array or a structure is the worst of its tags: one that is bad, or has not been read yet, makes the whole field Bad and it goes out as its status and no value; one that is uncertain makes it Uncertain; its time is the newest of its tags. HotLoop's own subscriber addresses the members as `9/1[0]` and `9/2.Volts`.
+`Zones` 以三个 Float 组成的数组 Variant 发出，其元数据说明 ValueRank 为 1、维度为 3；`Phase` 以二进制编码的 ExtensionObject 发出，其元数据带有一个 StructureDescription（命名空间 `urn:hotloop:uadp:types`），所以从没见过它的订阅者也能排出它的布局。数组或结构的状态取其变量中最差的：只要有一个是坏的，或还没有被读取，整个字段就是 Bad，发出时只有状态而没有值；有一个是不确定的，它就是 Uncertain；它的时间取其变量中最新的。HotLoop 自己的订阅者用 `9/1[0]` 和 `9/2.Volts` 来寻址这些成员。
 
 每个 DataSet 通过自己的 DataSetWriter 发出，每个一条 NetworkMessage。值发生变化的 DataSet 作为 key frame（每个字段）发出，没有变化的作为 keep alive 发出，并且至少每 `KEY_FRAME_EVERY` 个间隔发一次 key frame，使晚加入的订阅方能够趋于一致。key frame 是完整的，所以丢失一个数据报只损失一个间隔，而不会出现错误的值。设置 `HOTLOOP_UADP_PUBLISH_DELTA_FRAMES=true` 后，发生变化的 DataSet 改为作为 delta frame 发出，只携带自上一条消息以来变化的字段及其位置，key frame 仍至少每 `KEY_FRAME_EVERY` 个间隔出现一次；此时丢失一个 delta 最多会让某个字段过时这么多个间隔，这就是在慢速链路上换取更小消息的代价。HotLoop 自己的订阅方可以读取 delta frame。value。状态不好的变量会以其状态发布，绝不以其最后一个值发布；尚未读到任何内容的变量发布为 `BadWaitingForInitialData`。值会被限制在其发布的类型内，不会回绕。不支持消息安全，所以这应放在工厂信任的网络上。同一布局的变量可以由另一台设备上 HotLoop 自己的订阅方读取。
 
@@ -281,19 +281,19 @@ A DataSet field is a tag, an array made of several tags, or a structure whose me
  "keys":[{"keyId":1,"signingKey":"<64 hex digits>","encryptingKey":"<32 hex digits>","keyNonce":"<8 hex digits>"}]}}
 ```
 
-Keys set by hand are static: set on both sides under a SecurityTokenId (`keyId`), in hex or base64. They are secrets, shown as `[redacted]` and kept on a save. A device that holds two keys takes a publisher that moves from one to the other. With `security` set, a message that is not signed (or not encrypted, under `signAndEncrypt`), that is signed under another key, or that was changed on the way is refused and counted (`unsecured`, `signature`, `security_key`) before anything in it is read. The publisher signs with `HOTLOOP_UADP_PUBLISH_SECURITY_MODE` (`sign` or `signAndEncrypt`), `_POLICY`, `_KEY_ID`, `_SIGNING_KEY`, `_ENCRYPTING_KEY` and `_KEY_NONCE`.
+手动设置的密钥是静态的：在 SecurityTokenId（`keyId`）下两端都要设置，用十六进制或 base64。它们是机密，显示为 `[redacted]`，保存时会保留。持有两把密钥的设备，可以接受从一把换到另一把的发布者。设置了 `security` 之后，没有签名的消息（在 `signAndEncrypt` 下还包括没有加密的）、用另一把密钥签名的消息，或在途中被改动的消息，都会在读取其中任何内容之前被拒绝并计数（`unsecured`、`signature`、`security_key`）。发布者用 `HOTLOOP_UADP_PUBLISH_SECURITY_MODE`（`sign` 或 `signAndEncrypt`）、`_POLICY`、`_KEY_ID`、`_SIGNING_KEY`、`_ENCRYPTING_KEY` 和 `_KEY_NONCE` 进行签名。
 
-**Security Key Service.** Keys that rotate come from a Security Key Service (OPC 10000-14, section 8), the pull model: a publisher or a subscriber calls `GetSecurityKeys` (the method on the PublishSubscribe object, `i=15215`) over a signed and encrypted OPC UA session with a user name, and gets the keys of a SecurityGroup: the policy, the first SecurityTokenId, a ByteString for each key (the signing key, the encrypting key and the key nonce one after the other), the time to the next key and the key lifetime. A Gateway or an Edge is one: it keeps the groups in `HOTLOOP_UADP_SKS_GROUPS` (a JSON list, one group called `default` if unset; `HOTLOOP_UADP_SKS_ENABLED=false` turns it off):
+**Security Key Service。** 轮换的密钥来自 Security Key Service（OPC 10000-14，第 8 节），采用拉取模型：发布者或订阅者通过带用户名的、经过签名和加密的 OPC UA 会话调用 `GetSecurityKeys`（PublishSubscribe 对象上的方法，`i=15215`），得到一个 SecurityGroup 的密钥：策略、第一个 SecurityTokenId、每把密钥一个 ByteString（签名密钥、加密密钥和密钥 nonce 依次排列）、到下一把密钥的时间以及密钥的生命周期。Gateway 或 Edge 就是这样一个服务：它在 `HOTLOOP_UADP_SKS_GROUPS`（一个 JSON 列表，未设置时有一个名为 `default` 的组；`HOTLOOP_UADP_SKS_ENABLED=false` 将其关闭）中保存这些组：
 
 ```json
 [{"id":"press","policy":"PubSub-Aes256-CTR","keyLifetime":"30m","maxFutureKeys":2,"maxPastKeys":1,"users":["plc-gw"]}]
 ```
 
-The service makes a new current key when the lifetime of the old one is over and already holds the future ones, so a client that fetched them keeps going across the change; TokenIds go up by one and start again at 1 after 4294967295. The method is answered only on a Sign and Encrypt channel (`BadSecurityModeInsufficient` otherwise), never to an anonymous session, and only to a HotLoop user who may read tags and holds the permission `pubsub.keys` (the admin role holds every permission; any other user gets it in an explicit permission list), for the groups in the group's `users` or any group when it lists none. Each call is in the system log. The user's session is the SecurityKeyServerAccess role, which holds Call and nothing else; the account is an Observer besides, so it reads what an Observer reads. A group that does not exist is answered as one the user may not have.
+旧密钥的生命周期结束时，服务会生成新的当前密钥，并且已经持有未来的密钥，所以取走它们的客户端在更替时不会中断；TokenId 逐一递增，在 4294967295 之后从 1 重新开始。该方法只在 Sign and Encrypt 通道上应答（否则返回 `BadSecurityModeInsufficient`），绝不应答匿名会话，只应答可以读取变量并拥有 `pubsub.keys` 权限的 HotLoop 用户（admin 角色拥有所有权限；其他用户通过明确的权限列表获得它），范围是组的 `users` 中列出的组，或在它没有列出任何组时的任意组。每次调用都记入系统日志。该用户的会话是 SecurityKeyServerAccess 角色，它只有 Call 权限；该账户同时是 Observer，所以能读取 Observer 能读取的内容。不存在的组，与用户无权使用的组一样应答。
 
-A publisher takes its keys from a service with `HOTLOOP_UADP_PUBLISH_SKS_GROUP` and `HOTLOOP_UADP_PUBLISH_SECURITY_MODE`: with `_SKS_ENDPOINT` empty it is this process's own service, otherwise another server's (`_SKS_USER`, `_SKS_PASSWORD`, `_SKS_PKI_DIR`, `_SKS_POLICY_URI`, `_SKS_FUTURE_KEYS`, and `_SKS_INSECURE_SKIP_VERIFY` for a lab). A subscriber device takes them with `"security":{"mode":"signAndEncrypt","sks":{"endpoint":"opc.tcp://gw:4840","username":"plc-gw","password":"...","group":"press"}}`. The client's certificate is the OPC UA driver's (`pkiDir`, made on first use) and has to be trusted by the service; the service's goes in `trusted/` of that directory, or is written to `rejected/` to be approved by moving it. The policy is the group's. A publisher with no key yet sends nothing, and never sends unsecured what it was told to secure. The key client is the OPC UA driver's own (the same endpoint choice and certificate trust list), so no second OPC UA stack is linked into IoT or the relay. The keys are fetched again after each rotation; a failed fetch is tried again with a longer wait up to five minutes, and the keys held go on being used until they run out. The password is a secret, shown as `[redacted]`.
+发布者通过 `HOTLOOP_UADP_PUBLISH_SKS_GROUP` 和 `HOTLOOP_UADP_PUBLISH_SECURITY_MODE` 从服务获取密钥：`_SKS_ENDPOINT` 为空时是本进程自己的服务，否则是另一台服务器的（`_SKS_USER`、`_SKS_PASSWORD`、`_SKS_PKI_DIR`、`_SKS_POLICY_URI`、`_SKS_FUTURE_KEYS`，以及用于实验室的 `_SKS_INSECURE_SKIP_VERIFY`）。订阅者设备用 `"security":{"mode":"signAndEncrypt","sks":{"endpoint":"opc.tcp://gw:4840","username":"plc-gw","password":"...","group":"press"}}` 获取。客户端的证书是 OPC UA 驱动的（`pkiDir`，首次使用时生成），必须被服务信任；服务的证书放入该目录的 `trusted/`，或者被写入 `rejected/`，移动它即视为批准。策略属于该组。还没有密钥的发布者什么都不发送，也绝不会把被告知要保护的内容以未保护的方式发出。密钥客户端是 OPC UA 驱动自己的（同样的端点选择和证书信任列表），所以 IoT 或中继里不会再链接第二套 OPC UA 协议栈。每次轮换之后都会重新获取密钥；获取失败会以逐渐变长的等待时间重试，最长五分钟，手上持有的密钥会继续使用直到过期。密码是机密，显示为 `[redacted]`。
 
-**Metadata and discovery.** A publisher announces what its DataSets are called and made of as a discovery response carrying a DataSetMetaData, in chunks when it is large (7.2.4.4.4, 7.2.4.6). A subscriber device reads them: the fields are named in Browse (`writer1001_<field name>`), a RawData DataSet needs no `dataSets` types in the configuration because the metadata lays it out, and a DataSet that changes its configuration version starts over from its next key frame. The configuration's `dataSets` still win when both are there. **Discovery requests.** A subscriber device asks its publisher, in a discovery request (7.2.4.6), for what it lacks and nothing else: the DataSetMetaData of a DataSetWriter it hears and has no metadata for (or of every writer, before it has heard one), the publisher's OPC UA endpoints, and the configuration of the DataSetWriters it has heard (the WriterGroup, the writers' names, key frame counts and field content). A multicast device asks on its group; a unicast one asks the address its datagrams come from, on port 4840 (`discoveryPort`). Each kind is asked at most every ten seconds, and a publisher that does not answer is asked less often, up to every five minutes. `"discovery":false` in the device's options turns it off. What comes back is in the device's stats (`Endpoints`, `WriterConfigs`). A publisher answers (`HOTLOOP_UADP_PUBLISH_DISCOVERY`, on; `_DISCOVERY_LISTEN` for the unicast address it hears on, `udp://:4840` by default): the metadata of the DataSets asked for, a response that says `BadNotFound` for a DataSetWriterId it has not got, its endpoints (every endpoint of this process's OPC UA server, with its certificate) and a WriterGroupDataType with its DataSetWriters. The answer goes to the address the publisher publishes to, never to whoever asked, so a request cannot point it at someone else, and a request answered a moment ago is not answered again. A secured publisher hears only requests secured the same way. A subscriber seals every request with one sealer, so the message nonce's counter rises from request to request (the OPC Foundation's library drops a counter it has seen). A response is read whether its structures are bare, as a Siemens publisher writes them, or each carries a UInt32 length in front, as the OPC Foundation's library writes them (its framing is not in OPC 10000-14 1.05: 7.2.4.1, 7.2.4.6.4 Table 170 and 7.2.4.6.6 Table 172 give the bare Part 6 encoding); HotLoop writes them bare.
+**元数据和发现。** 发布者把它的 DataSet 叫什么、由什么组成，用携带 DataSetMetaData 的发现响应公布，内容较大时分块发送（7.2.4.4.4、7.2.4.6）。订阅者设备读取它们：字段在 Browse 中有名字（`writer1001_<field name>`），RawData 的 DataSet 不需要在配置里写 `dataSets` 类型，因为元数据已经给出了布局，而更改了配置版本的 DataSet 会从下一个关键帧重新开始。两者都有时，以配置中的 `dataSets` 为准。**发现请求。** 订阅者设备通过发现请求（7.2.4.6）向它的发布者询问缺少的东西，且只问这些：听到了但没有元数据的 DataSetWriter 的 DataSetMetaData（还没听到任何一个时则是所有 writer 的）、发布者的 OPC UA 端点，以及已听到的 DataSetWriter 的配置（WriterGroup、writer 的名称、关键帧数量和字段内容）。组播设备在其组上询问；单播设备向其数据报来源的地址询问，端口为 4840（`discoveryPort`）。每一种最多每十秒问一次，不应答的发布者问得更少，最长每五分钟一次。设备选项中的 `"discovery":false` 会把它关闭。返回的内容在设备的统计中（`Endpoints`、`WriterConfigs`）。发布者会应答（`HOTLOOP_UADP_PUBLISH_DISCOVERY`，开启；`_DISCOVERY_LISTEN` 是它监听的单播地址，默认 `udp://:4840`）：被询问的 DataSet 的元数据，对它没有的 DataSetWriterId 返回 `BadNotFound` 的响应，它的端点（本进程 OPC UA 服务器的每个端点，连同其证书），以及带有其 DataSetWriter 的 WriterGroupDataType。应答发往发布者发布所用的地址，绝不发给提问的人，所以请求无法把它指向别人，刚刚应答过的请求也不会再次应答。受保护的发布者只听以同样方式保护的请求。订阅者用同一个 sealer 封装每个请求，所以消息 nonce 的计数器随请求递增（OPC Foundation 的库会丢弃已见过的计数器）。响应无论其结构是裸的（Siemens 发布者就是这样写的），还是每个前面带一个 UInt32 长度（OPC Foundation 的库就是这样写的；它的这种封装不在 OPC 10000-14 1.05 中：7.2.4.1、7.2.4.6.4 的 Table 170 和 7.2.4.6.6 的 Table 172 给出的是 Part 6 的裸编码），都能读取；HotLoop 写的是裸编码。
 
 **结构体字段、事件。**元数据说明是结构体的字段会被读作其成员，变量把它们寻址为 `1001/0.Value`（结构体数组的元素则是 `1001/7[2].Angle`）；在 Variant 中发送的结构体在元数据对其有描述时会被读取。带可选字段的结构体和联合体按名称报告，而不是猜测。Event DataSetMessage 与其所携带的字段一样被应用，并且不动其余内容（设备统计中的 `Events`）；其布局是 key frame 的布局（7.2.4.5.7），是从规范中读出的，没有对照另一个协议栈检查过。有些发布方会在 RawData key frame 之前写一个 FieldCount，而规范并没有这样做；可用 `"rawFieldCount":true` 告知设备。
 
@@ -301,7 +301,7 @@ A publisher takes its keys from a service with `HOTLOOP_UADP_PUBLISH_SKS_GROUP` 
 
 运行 CODESYS Control 运行时(Linux SL、ARM64、Raspberry Pi、Windows、虚拟 PLC)的 PLC，按程序员给变量起的名字读写：`Application.GVL_Line.rTemp`，而不是节点 id。它是在 OPC UA 驱动之上加了 CODESYS PLC 所需内容的驱动，所以 [OPC UA:安全与凭据](#opc-ua安全与凭据)下的一切都适用于它，它的选项就是那些选项。
 
-**The PLC's own alarms.** A project with an Alarm Configuration keeps its alarms in the PLC's alarm manager. With the HotLoop Alarms library's block in the project (see [CODESYS alarms](/zh-hans/iot/codesys-alarms/)) HotLoop shows those alarms in its alarm list, from the moment the device is connected, and an acknowledge made in HotLoop goes back to the alarm manager. Verified live against a real CODESYS Control for Linux SL 4.22.0.0 runtime: trip, acknowledge, reset and confirm.
+**PLC 自己的报警。** 带有 Alarm Configuration 的项目，把报警保存在 PLC 的报警管理器里。项目中有 HotLoop Alarms 库的功能块时（见 [CODESYS 报警](/zh-hans/iot/codesys-alarms/)），HotLoop 从设备连接的那一刻起，就在自己的报警列表里显示这些报警，在 HotLoop 里做的确认会回到报警管理器。已对照真实的 CODESYS Control for Linux SL 4.22.0.0 运行时做过实时验证：触发、确认、复位和确认完成。
 
 **为什么用 OPC UA 服务器，这对 PLC 意味着什么。**CODESYS 为第三方读取控制器变量只记载了一种方式，就是运行时自己的 OPC UA 服务器：应用的 Symbol Configuration(或从 CODESYS 3.5 SP18 起，Communication Manager 下的 IEC Symbol Set)指明哪些变量被发布以及访问权限，服务器负责提供它们。CODESYS Gateway 的通道协议没有面向第三方记载，这个驱动也不使用它。所以 PLC 必须发布你想看到的内容：
 
@@ -338,9 +338,9 @@ nsu=CODESYSSPV3/3S/IecVarAccess;s=|var|CODESYS Control for Linux SL.Application.
 
 **没有许可证的运行时会自己停止。**没有许可证的 CODESYS Control 运行时以演示模式运行，约两小时后关闭(运行时日志在每次启动时都写 `no runtime license - running in demo mode(~2 hours)`)。从 HotLoop 一侧看，这与任何其他运行时重启一样：设备以"PLC 的运行时没有应答"变为断开，并在有东西再次启动运行时后(容器的重启策略、systemd 单元)自行恢复。HotLoop 里没有任何东西去计这两小时，也不会区别对待这次停止，更不会替你重启运行时；不再被启动的运行时会一直处于断开状态。针对没有许可证的容器中的 4.22.0.0 运行时运行的结果：它在启动 2 小时 5 分钟后自己停止，退出码为 0;容器的重启策略在 31 秒后重新启动了它，其应用在此之后 82 秒运行，设备在应用启动后 35 秒再次读到良好的值(从停止算起 2 分 28 秒)，全程没有手动步骤。
 
-**Writes.** A tag is read-only until someone marks it writable, as for every device, and nothing a setup creates is. Then Safe writes is as for OPC UA, with the PLC's half in front of it: a write to a symbol exported read-only, or one the user may not write, is refused in the PLC's words and never sent.
+**写入。** 变量在有人把它标记为可写之前是只读的，和每种设备一样，设置过程不会创建任何可写的变量。之后 Safe writes 与 OPC UA 相同，前面还有 PLC 这一半：向以只读方式导出的符号、或用户无权写入的符号写入，会以 PLC 的措辞被拒绝，并且不会发送。
 
-**Set up from guided integrations** (`codesys`): the runtime's address, the OPC UA security questions, and optionally a first Glass screen of the points kept (the screen WebVisu would have been; see [Guided integrations](/zh-hans/iot/integrations/#codesys)). Verified against a 4.22.0.0 runtime in a container; see the status table for what that is not.
+**通过引导式集成设置**（`codesys`）：运行时的地址、OPC UA 安全问题，以及可选的、为保留的点生成的第一个 Glass 画面（也就是 WebVisu 原本会成为的那个画面；见[引导式集成](/zh-hans/iot/integrations/#codesys)）。已对照容器中的 4.22.0.0 运行时验证；尚未验证的内容见状态表。
 
 ### Modbus TCP/RTU
 
@@ -454,23 +454,23 @@ HotLoop 运行所在的机器，作为只读设备：`cpu_util_pct`（自上次�
 
 ### Shelly
 
-A Shelly of any generation spoken to directly, with no broker between. See [Shelly devices](/zh-hans/iot/shelly/). Add a device with the protocol `shelly` and the device's address; if it has a login set, `{"password":"..."}` (the user is `admin`; a Gen2 or later device is answered with its SHA-256 digest challenge and a Gen1 device with Basic). `/shelly` says which generation it is. A Gen2, Gen3 or Gen4 device is read with `Shelly.GetStatus` (`POST /rpc`) and every component it reports becomes tags that add themselves, read-only until a person arms them: `switch:0.output`, `switch:0.apower`, `switch:0.aenergy.total`, `switch:0.temperature.tC`, `input:0.state`, `cover:0.current_pos`, `pm1:0.apower`, `em:0.total_act_power`, `temperature:100.tC`, `humidity:100.rh`, and the device's `sys.uptime` and `wifi.rssi`. A field the device did not send is not made a tag. A switch's output (`Switch.Set`), a light's output and brightness, a cover's position (`Cover.GoToPosition`) and a thermostat's target can be armed for writing.
+任何世代的 Shelly 都直接对话，中间没有代理。见 [Shelly 设备](/zh-hans/iot/shelly/)。用协议 `shelly` 和设备的地址添加设备；如果设置了登录，再加 `{"password":"..."}`（用户是 `admin`；Gen2 及更新的设备用 SHA-256 摘要质询应答，Gen1 设备用 Basic）。`/shelly` 会说明它是哪一代。Gen2、Gen3 或 Gen4 设备用 `Shelly.GetStatus`（`POST /rpc`）读取，它报告的每个组件都会成为自动添加的变量，在有人启用之前是只读的：`switch:0.output`、`switch:0.apower`、`switch:0.aenergy.total`、`switch:0.temperature.tC`、`input:0.state`、`cover:0.current_pos`、`pm1:0.apower`、`em:0.total_act_power`、`temperature:100.tC`、`humidity:100.rh`，以及设备的 `sys.uptime` 和 `wifi.rssi`。设备没有发送的字段不会成为变量。开关的输出（`Switch.Set`）、灯的输出和亮度、卷帘的位置（`Cover.GoToPosition`）以及温控器的目标值，都可以启用为可写。
 
 Gen2 及更高版本的设备还会得到一个 websocket（`ws://<device>/rpc`）：驱动按 Shelly 的 RPC 通道页面在设备发出通知之前所要求的，发送一个带 `src` 的请求帧，用文档说明的 `auth` 对象（对 `dummy_method:dummy_uri` 的 SHA-256）应答 401 帧，并把 `NotifyStatus` 和 `NotifyFullStatus` 合并进它自己的状态副本，因此变化会立即到达变量，而其间的轮询读取的是副本而不是设备。`NotifyEvent`（按键、配置更改）会记入该设备名下的日志。当 websocket 断开，或最近没有确认状态（45 秒没有帧或 pong，2 分钟没有完整读取）时，轮询会通过 HTTP 读取设备。
 
 Gen1 设备（`/status` 和简单的 GET 控制路径，Basic 登录）用它自己的词汇得到同样形态的变量：`relay:0.output`、`meter:0.power`、`meter:0.total`（瓦分钟换算为 Wh）、`light:0.output` 和 `.brightness`、`roller:0.current_pos`、`input:0.state`、`temperature:0.tC`，对于电能表和传感器还有 `emeter:0.power`、`humidity:0.rh`、`flood:0.alarm`。继电器用 `/relay/<id>?turn=on|off` 写入，灯用 `/light/<id>?turn=&brightness=`，卷帘用 `/roller/<id>?go=to_pos&roller_pos=`。根据 Shelly 已发布的 Gen1 和 Gen2 文档构建，并针对真实设备（一个 Plus 1、一个 Plug S 和一个 Vintage 灯泡）的录制数据测试过；尚未针对测试台上的设备测试。Gen1 的电能表、湿度、电池和漏水字段来自文档，没有录制数据作为依据。
 
-### Text and serial protocols
+### 文本和串口协议
 
-Any device that speaks lines of text or simple frames over a socket, an RFC 2217 serial server or a serial port, from a definition written inside HotLoop (YAML, an optional sandboxed Lua script, test vectors). See [Serial and text protocol devices](/zh-hans/iot/serial-protocols/). Add a device with the protocol `serialdef`, an address (`host:port`, `tcp://host:port`, `rfc2217://host:port` or `serial:/dev/ttyUSB0`), and the options `{"definition":"pjlink"}`; `transport` overrides the definition's line settings, `username`, `password` and `setId` reach its script. A tag's address is a state the definition reads or `action:<name>`. About twenty-five families ship; each carries its own test vectors, and `docs/SERIAL-PROTOCOLS.md` says for each what it was built from. Run against ser2net (an RFC 2217 server) in front of a pseudo-terminal line: the baud rate and stop bits the driver sent were read back from the kernel's termios on the line (a pseudo-terminal holds the data bits and parity at 8N whatever it is told, so those cannot be read back there), and a poll, a write and a reconnect worked end to end over RFC 2217, a plain socket and a serial device. Not run against any real device or a physical USB serial adapter.
+任何通过套接字、RFC 2217 串口服务器或串口，说文本行或简单帧的设备，都可以用 HotLoop 内部编写的定义（YAML、可选的沙箱 Lua 脚本、测试向量）来接入。见[串口和文本协议设备](/zh-hans/iot/serial-protocols/)。用协议 `serialdef`、一个地址（`host:port`、`tcp://host:port`、`rfc2217://host:port` 或 `serial:/dev/ttyUSB0`）以及选项 `{"definition":"pjlink"}` 添加设备；`transport` 会覆盖定义的线路设置，`username`、`password` 和 `setId` 会传给它的脚本。变量的地址是定义所读取的某个状态，或 `action:<name>`。大约附带二十五个系列；每个系列都带有自己的测试向量，`docs/SERIAL-PROTOCOLS.md` 逐个说明了每个系列是依据什么构建的。已对照放在伪终端线路前面的 ser2net（一个 RFC 2217 服务器）运行：驱动发出的波特率和停止位，是从线路上内核的 termios 读回来的（无论怎么设置，伪终端的数据位和校验都保持为 8N，所以那两项在那里读不回来），而且一次轮询、一次写入和一次重连，在 RFC 2217、普通套接字和串口设备上都完整跑通。没有对照任何真实设备或物理 USB 串口适配器运行过。
 
 ### Firmata
 
-An Arduino, or any board running a Firmata firmware, over USB serial or TCP, with no host program between. See [Arduino I/O](/zh-hans/iot/firmata/). Add a device with the protocol `firmata` and the serial port (`/dev/ttyACM0`, `serial:/dev/ttyUSB0`) or `host:port`; options `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. The driver waits for the board's protocol version (asking every 300 ms), asks its firmware, capabilities and analog map, and makes a read-only tag for every digital pin and analog input the board has. A tag's address says what to do with a pin: `D13`, `D2:in`, `D2:pullup`, `D13:out`, `D9:pwm`, `D10:servo`, `A0`, `I2C:0x48:0x00:2`. Digital input is the port report the board sends on a change, analog is the report every sampling interval, and every poll asks for the protocol version so a gone board is seen within one poll; a firmware report that arrives unasked is a board that restarted. A pin the tags do not mention is not touched, and a plain `D<n>` tag sets its pin to input when the driver connects, and to output on its first write. Built from protocol 2.8.0 (protocol.md and i2c.md in github.com/firmata/protocol) and run against StandardFirmata 2.5.9 on a simulated ATmega328P: its digital pins, pull-ups, analog inputs at 0, 2.5 and 5 V, PWM compare registers, a servo's pin and an I2C device's registers were each read back from the chip, not from the driver. Not run on a physical board.
+Arduino，或任何运行 Firmata 固件的开发板，通过 USB 串口或 TCP 接入，中间没有主机程序。见 [Arduino I/O](/zh-hans/iot/firmata/)。用协议 `firmata` 和串口（`/dev/ttyACM0`、`serial:/dev/ttyUSB0`）或 `host:port` 添加设备；选项为 `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`。驱动等待开发板的协议版本（每 300 ms 询问一次），询问它的固件、能力和模拟映射，并为开发板上的每个数字引脚和模拟输入创建一个只读变量。变量的地址说明如何处理一个引脚：`D13`、`D2:in`、`D2:pullup`、`D13:out`、`D9:pwm`、`D10:servo`、`A0`、`I2C:0x48:0x00:2`。数字输入是开发板在变化时发送的端口报告，模拟是每个采样间隔的报告，而且每次轮询都会询问协议版本，所以消失的开发板在一次轮询内就能发现；一份没有被请求就到达的固件报告，说明开发板重启过。变量没有提到的引脚不会被触碰，普通的 `D<n>` 变量会在驱动连接时把它的引脚设为输入，并在第一次写入时设为输出。依据协议 2.8.0（github.com/firmata/protocol 中的 protocol.md 和 i2c.md）构建，并对照模拟的 ATmega328P 上的 StandardFirmata 2.5.9 运行：它的数字引脚、上拉、0、2.5 和 5 V 的模拟输入、PWM 比较寄存器、舵机的引脚和一个 I2C 设备的寄存器，都是从芯片读回的，而不是从驱动读回的。没有在物理开发板上运行过。
 
 ### ONVIF
 
-An IP camera, encoder or NVR. See [ONVIF cameras](/zh-hans/iot/onvif/). Add a device with the protocol `onvif`, the camera's address and `{"username":"...","password":"..."}`. The driver reads GetSystemDateAndTime first and stamps its WS-Security UsernameToken with the camera's own clock (Core Specification 5.12: the digest is `base64(SHA-1(nonce + created + password))`), reads GetDeviceInformation and GetServices (GetCapabilities for an older camera), uses Media2 when the camera lists it and Media when it does not, and reads every profile's encoder, resolution, stream address and snapshot address. A camera that wants HTTP Digest or Basic on the SOAP post is answered with that. Service addresses are reached at the host the device was added with unless `"keepXAddrHosts":true`. A PTZ profile adds `ptz.<token>.pan`, `.tilt`, `.zoom` and `.moving` from GetStatus, and the armable commands `.move` (ContinuousMove, with an optional timeout), `.absolute` (AbsoluteMove), `.goto_preset` (GotoPreset, by token or name), `.stop` and `.home`. Events come from a pull point (CreatePullPointSubscription, PullMessages, Renew, Unsubscribe) and become tags `event.<topic>|<source>|<item>` that add themselves, with every change in the logbook. A snapshot is `GET /api/onvif/<device>/profiles/<token>/snapshot` and discovery is `POST /api/onvif/discover` (WS-Discovery, a multicast Probe for `NetworkVideoTransmitter`).
+IP 摄像机、编码器或 NVR。见 [ONVIF 摄像机](/zh-hans/iot/onvif/)。用协议 `onvif`、摄像机的地址和 `{"username":"...","password":"..."}` 添加设备。驱动先读取 GetSystemDateAndTime，用摄像机自己的时钟给 WS-Security UsernameToken 盖时间戳（Core Specification 5.12：摘要是 `base64(SHA-1(nonce + created + password))`），读取 GetDeviceInformation 和 GetServices（旧摄像机用 GetCapabilities），摄像机列出 Media2 时使用 Media2，没有时使用 Media，并读取每个配置文件的编码器、分辨率、流地址和快照地址。需要在 SOAP 请求上使用 HTTP Digest 或 Basic 的摄像机，就用那种方式应答。除非设置了 `"keepXAddrHosts":true`，服务地址都使用添加设备时的主机访问。PTZ 配置文件会从 GetStatus 添加 `ptz.<token>.pan`、`.tilt`、`.zoom` 和 `.moving`，以及可启用的命令 `.move`（ContinuousMove，可带超时）、`.absolute`（AbsoluteMove）、`.goto_preset`（GotoPreset，按令牌或名称）、`.stop` 和 `.home`。事件来自拉取点（CreatePullPointSubscription、PullMessages、Renew、Unsubscribe），成为自动添加的变量 `event.<topic>|<source>|<item>`，每一次变化都记入日志簿。快照是 `GET /api/onvif/<device>/profiles/<token>/snapshot`，发现是 `POST /api/onvif/discover`（WS-Discovery，针对 `NetworkVideoTransmitter` 的组播 Probe）。
 
 根据 ONVIF 的 Core、Media、Media2、PTZ 和 Event 规范（onvif.org/specs）构建。它发送的每个请求都符合 ONVIF 的 WSDL 和 XSD 文件（xmllint，放宽了 libxml2 因唯一粒子归属而拒绝的 33 个类型和一个元素，请求用到的没有一个在其中），并针对 onvif_srvd 运行，这是一个独立的 ONVIF 协议栈，它解析 WS-Security 标头但不检查它，所以登录的摘要改为对照 zeep 4.3.3 的摘要校验。事件服务和 WS-Discovery 只有根据规范编写的脚本可供运行。没有在实体摄像头上运行过。
 
@@ -484,11 +484,11 @@ Protect NVR 的摄像头、传感器、灯和警报器，通过 Protect Integrat
 
 ### UniFi Access
 
-An Access console's doors, through the Access developer API on port 12445 with an API token from its Advanced settings (`{"token":"..."}`, sealed). Add a device with the protocol `unifi-access` and the console's address. Per door, `door.<id>.open` (the position sensor; a door with none reads bad, never closed), `door.<id>.unlocked` (the lock relay), and `door.<id>.unlock`, which a person arms and which unlocks the door when written `true`, through Safe writes and audited like any write; the console locks it again by its own rule. The notifications websocket keeps the position and lock current between polls, and every change ("1F - Front: opened", "unlocked") is in the logbook under the device. Built from the API as the maintained open client (py-unifi-access, MIT) speaks it; not yet run against a console. See [UniFi Network](/zh-hans/iot/unifi/#unifi-access).
+Access 控制台的门，通过端口 12445 上的 Access 开发者 API，使用来自其高级设置的 API 令牌（`{"token":"..."}`，已密封）。用协议 `unifi-access` 和控制台的地址添加设备。每扇门有 `door.<id>.open`（位置传感器；没有传感器的门读为坏值，绝不会读为关闭）、`door.<id>.unlocked`（锁继电器）和 `door.<id>.unlock`，后者由人启用，写入 `true` 时开锁，经过 Safe writes，并像任何写入一样被审计；控制台按自己的规则再次上锁。通知 websocket 在两次轮询之间保持位置和锁状态为最新，每一次变化（“1F - Front: opened”“unlocked”）都记在该设备下的日志簿中。依据维护中的开源客户端（py-unifi-access，MIT）所使用的 API 构建；尚未对照控制台运行。见 [UniFi 网络](/zh-hans/iot/unifi/#unifi-access)。
 
 ### SNMP
 
-Anything with an SNMP agent: switches, UPSs, PDUs, power meters, and every Linux box running an SNMP agent. It reads, and it writes: a tag you arm is written with an SNMP SET, through Safe writes, as the type the agent holds at that OID (an Integer32 takes a whole number, a Gauge32 a non-negative one, an OCTET STRING text). A value outside the type is refused before it is sent, and the agent's own access control still decides: a read-only community or v3 user is answered `noAccess` or `authorizationError`, and that is what the operator reads.
+任何带有 SNMP 代理的设备：交换机、UPS、PDU、电力表，以及每一台运行 SNMP 代理的 Linux 机器。它既读也写：你启用的变量会通过 Safe writes，以代理在该 OID 上持有的类型（Integer32 接受整数，Gauge32 接受非负数，OCTET STRING 为文本）用 SNMP SET 写入。超出类型的值在发送前就会被拒绝，最终仍由代理自己的访问控制决定：只读的 community 或 v3 用户会得到 `noAccess` 或 `authorizationError`，这就是操作员读到的内容。
 
 ```
 1.3.6.1.2.1.1.5.0             sysName
@@ -537,7 +537,7 @@ Anything with an SNMP agent: switches, UPSs, PDUs, power meters, and every Linux
 
 ### BACnet/IP
 
-A building automation controller, a meter, a thermostat: anything on the IP network that speaks BACnet. It reads, and it writes: a tag you arm is written with WriteProperty, through Safe writes. A write lands on a commandable output through its priority array, at the priority the tag's address names (`ao:1@8`, and 16 when it names none). Write the text `relinquish` to the tag and HotLoop sends a Null at that priority, which releases it: the output falls back to the next priority down or its relinquish default, so nothing is left holding the equipment after whoever set it has gone home. The value goes as the type the property holds now (Real, Enumerated, Unsigned, Signed, Boolean, character string), read from the device first.
+楼宇自动化控制器、电表、温控器：IP 网络上任何说 BACnet 的设备。它既读也写：你启用的变量会通过 Safe writes，用 WriteProperty 写入。写入通过优先级数组落在可命令的输出上，优先级由变量的地址指定（`ao:1@8`，未指定则为 16）。向变量写入文本 `relinquish`，HotLoop 就在该优先级发送一个 Null 将其释放：输出回落到下一级优先级或其 relinquish 默认值，所以设置它的人下班之后，不会有任何东西继续占着设备。值按该属性当前持有的类型（Real、Enumerated、Unsigned、Signed、Boolean、字符串）发出，并先从设备读取。
 
 它与从真实设备录制的帧相符，由始终运行的测试解码，并在测试中与该设备相符。
 
@@ -553,7 +553,7 @@ multi-state-value:2           present value of a multi-state value
 
 变量变成什么取决于它的 `dataType`:设备发送的数字(real、double、unsigned、signed、enumerated、boolean)就是那个数字，二进制对象的 `active` 是 1,`inactive` 是 0;字符串是文本，如果变量是数字且文本是数字，则为数字；`null` 的当前值是说明设备没有可报告内容的 bad 读数。包含多个值的属性(对象列表)不能作为变量。
 
-**Status flags are part of the reading.** Every poll asks for an object's status flags in the same request as its present value, and an object whose **fault** flag is set reads **bad**, with the reason. One that is **out of service** or **overridden** reads **uncertain**: its present value is something a person or a program put there, not a measurement, and the trend charts and reports leave uncertain readings out like bad ones (Reading quality). **In alarm** alone is a good reading of a point that is in alarm.
+**状态标志是读数的一部分。** 每次轮询都在与当前值相同的请求里询问对象的状态标志，设置了 **fault** 标志的对象读为**坏值**，并附原因。**out of service** 或 **overridden** 的对象读为**不确定**：它的当前值是人或程序放进去的，不是测量值，趋势图和报告会像排除坏值一样排除不确定的读数（读取质量）。仅有 **in alarm** 时，是一个处于报警中的点的良好读数。
 
 **设备没有的内容是带原因的 bad 读数，其余仍会被读取。**ReadPropertyMultiple 对每个属性分别应答，所以一个不存在的对象(`unknown-object`)或它没有的属性(`unknown-property`)只会让那个变量失败，不影响其他变量。拒绝 ReadPropertyMultiple 的设备此后改为一次读取一个属性。
 

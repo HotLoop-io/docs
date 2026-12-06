@@ -3,8 +3,8 @@ title: "HTTP API リファレンス"
 description: "HotLoop が HTTP で応答するすべての呼び出しと、必要なもの、受け取るもの、返すものをまとめています。Web UI はこれ以外を使いません。"
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/ja/releases/) say what moved.
+:::note[これから登場するものも扱っています]
+このページには、最新リリースである HotLoop core 4.25.7 より新しい内容も少し含まれています。インストール済みのものには入っていない部分があるかもしれません。何が変わったかは[リリースノート](/ja/releases/)で確認できます。
 :::
 
 Gateway が HTTP で応答するすべての呼び出しについて、必要なもの、受け取るもの、返すものをまとめています。Web UI はこれ以外を使いません。画面の裏に非公開の API はないので、UI でできることは、同じ呼び出しと同じ権限でスクリプトからもできます。
@@ -68,10 +68,10 @@ API 自身が出す失敗は、すべて同じ形の JSON です。
 |---|---|
 | 400 | リクエストが間違っています。不正な形式の本文、検証に失敗したフィールド、未知のフィールド、不足しているパラメーター、未知のサービス |
 | 401 | セッションがない、期限切れ、またはログイン時のパスワードが違う |
-| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | ユーザーに権限がない、または Safe writes がポリシーに基づいて書き込みを拒否した: 書き込みがオフ、タグが有効になっていない、エンティティが無効 |
 | 404 | パスまたは本文で指定したものが存在しない |
 | 409 | すでに存在する、またはこの操作ができない状態にある。保留されていないアラーム、子ノードが残っているノード、切り替える状態が不明なエンティティ、すでに実行中のスクリプト、拒否された、またはすでに適用中のレシピ |
-| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
+| 422 | Safe writes が内容そのものを理由に拒否した値: タグの範囲外、エンティティの step から外れた値 |
 | 502 | デバイスが独自のエラーで応答し、本文はその内容。または、レシピが開始されたがすべての対象には届かず、本文にどれが送信されどれが送信されなかったかが書かれている |
 | 503 | デバイスが接続されていない、またはアラームエンジンが動作していない |
 | 500 | サーバー内部の障害。本文は `internal error (ref …); the server log has the detail under that ref` だけで、エラーの全体はその参照番号でログに残ります。実際のメッセージが付く唯一の 500 は、ボタンを離した信号が送られなかった場合で、そのメッセージが確認すべき点を正確に伝えるためです |
@@ -182,9 +182,9 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Edge Relay �
 | `dashboards.write` | いいえ | いいえ | はい |
 | `energy.read` | はい | はい | はい |
 | `energy.write` | いいえ | いいえ | はい |
-| `protocols.read` | yes | yes | yes |
-| `protocols.write` | no | no | yes |
-| `protocols.console` | no | no | yes |
+| `protocols.read` | はい | はい | はい |
+| `protocols.write` | いいえ | いいえ | はい |
+| `protocols.console` | いいえ | いいえ | はい |
 | `fleet.read` | はい | はい | はい |
 | `fleet.write` | いいえ | はい | はい |
 | `fleet.rebirth` | いいえ | はい | はい |
@@ -195,7 +195,7 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Edge Relay �
 | `notify.escalation` | いいえ | いいえ | はい |
 | `backup.read` | いいえ | いいえ | はい |
 | `backup.run` | いいえ | いいえ | はい |
-| `backup.restore` | no | no | yes |
+| `backup.restore` | いいえ | いいえ | はい |
 | `reports.read` | はい | はい | はい |
 | `reports.run` | いいえ | はい | はい |
 | `reports.write` | いいえ | いいえ | はい |
@@ -592,7 +592,7 @@ PIN またはバッジを取り上げ、そのアカウントがサインイン�
 
 ### `GET /api/opcua/certificates`
 
-OPC UA サーバーへのサインイン用にユーザーに紐づけられたすべての X.509 証明書を、新しい順に返します([OPC UA サーバー](/ja/edge/opc-ua-server/#x509-user-certificates)を参照)。`{"serverAcceptsCertificates":false,"certificates":[...]}`。各証明書には、`thumbprint`(DER 形式の SHA-256、小文字の 16 進)、`username`、`label`、`subject`、`notBefore`、`notAfter`、`addedBy`、`addedAt`、失効後は `revokedAt` と `revokedBy`、使用後は `lastUsed`、そして `state`(`active`、`revoked`、`expired`、`not yet valid`)があります。サインインできるのは有効な証明書だけです。`serverAcceptsCertificates` は、OPC UA サーバーがオンで `HOTLOOP_OPCUA_SERVER_ALLOW_X509` が設定されているかを示し、証明書はどちらの場合も保持されます。保存も送信もされるのは公開証明書だけです。
+OPC UA サーバーへのサインイン用にユーザーに紐づけられたすべての X.509 証明書を、新しい順に返します([OPC UA サーバー](/ja/edge/opc-ua-server/#x509-ユーザー証明書)を参照)。`{"serverAcceptsCertificates":false,"certificates":[...]}`。各証明書には、`thumbprint`(DER 形式の SHA-256、小文字の 16 進)、`username`、`label`、`subject`、`notBefore`、`notAfter`、`addedBy`、`addedAt`、失効後は `revokedAt` と `revokedBy`、使用後は `lastUsed`、そして `state`(`active`、`revoked`、`expired`、`not yet valid`)があります。サインインできるのは有効な証明書だけです。`serverAcceptsCertificates` は、OPC UA サーバーがオンで `HOTLOOP_OPCUA_SERVER_ALLOW_X509` が設定されているかを示し、証明書はどちらの場合も保持されます。保存も送信もされるのは公開証明書だけです。
 
 ### `GET /api/users/{username}/certificates`
 
@@ -646,53 +646,53 @@ Gateway が知っているすべてのプロトコルと、このビルドにそ
 
 ### `GET /api/protocols/defs`
 
-Every text and serial protocol definition: the ones that ship in the binary and the plant's own, newest version of each, with what it speaks, the actions it can send, the states it reads and which devices use it. See [Serial and text protocol devices](/ja/iot/serial-protocols/).
+テキストとシリアルのプロトコル定義のすべて。バイナリに同梱されているものとプラント独自のもので、それぞれ最新バージョン、何を話すか、送れるアクション、読み取る状態、使っているデバイスが含まれます。[シリアルとテキストのプロトコルデバイス](/ja/iot/serial-protocols/)を参照してください。
 
 ```json
 [{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
 ```
 
-`origin` is `shipped`, `user` (written here), `signed` (installed with a signature from a signer this node trusts) or `community` (installed without one).
+`origin` は `shipped`、`user`(ここで書かれたもの)、`signed`(このノードが信頼する署名者の署名付きでインストールされたもの)、`community`(署名なしでインストールされたもの)のいずれかです。
 
 ### `POST /api/protocols/defs`
 
-Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>", "changelog": "what changed"}`. The definition is parsed, every problem it can have without a device is checked, and every one of its test vectors is run; one that has a problem or a failing vector is `400` and nothing is stored. A version that exists is `409` (a version is never replaced), and so is one older than the newest stored, and so is an id that ships with HotLoop. `201` with the stored version.
+定義の新しいバージョンを保存します。管理者のみ。本文は `{"source": "<the YAML>", "changelog": "what changed"}` です。定義は解析され、デバイスなしで起こりうるすべての問題がチェックされ、そのテストベクターがすべて実行されます。問題があるもの、または失敗するベクターがあるものは `400` で、何も保存されません。すでに存在するバージョンは `409`(バージョンは決して置き換えられません)で、保存済みの最新より古いものも、HotLoop に同梱されている id も同じです。保存されたバージョンとともに `201` を返します。
 
 ### `POST /api/protocols/defs/check`
 
-The same checks on a draft, storing nothing: `{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`. It runs the draft's script in the sandbox, which stops it at its CPU and memory limit, so a script that loops forever answers as a failed check.
+下書きに対して同じチェックを行い、何も保存しません。`{"ok": true, "problems": [], "vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`。下書きのスクリプトはサンドボックスで実行され、CPU とメモリの上限で止められるため、永久にループするスクリプトは失敗したチェックとして応答します。
 
 ### `POST /api/protocols/defs/import`
 
-Installs a bundle (the body is the bundle file, see the bundle route). Admin-only. A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is stored as `signed`; one with no signature is stored as `community`, which runs in the sandbox with no credentials; one whose signature is there and wrong is `400`. The same vector checks as saving apply.
+バンドルをインストールします(本文はバンドルファイルそのもの。バンドルのルートを参照)。管理者のみ。署名が `HOTLOOP_PROTOCOL_SIGNERS` にある署名者に対して検証できるバンドルは `signed` として保存され、署名のないものは `community` として保存されて、認証情報のないサンドボックスで動きます。署名があるのに誤っているものは `400` です。保存と同じベクターチェックが適用されます。
 
 ### `GET /api/protocols/defs/{id}`
 
-One definition in full: its source, parsed form, every stored version, and its test vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+1 つの定義をすべて返します。ソース、解析された形、保存されているすべてのバージョン、そしてそのテストベクターをいま実行した結果です。古いバージョンには `?version=1.0.0` を付けます。ない場合は `404`。
 
 ### `DELETE /api/protocols/defs/{id}`
 
-Deletes the plant's definition, every version. Admin-only. `409` while a device uses it, and for one that ships with HotLoop. `204`.
+プラントの定義を、すべてのバージョンごと削除します。管理者のみ。デバイスが使っている間と、HotLoop に同梱されているものは `409`。`204`。
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-The definition as a bundle file (`hotloop-protocol/1`), with the signature it was installed with, for another node or for the EmberNet App Store's review. `?version=` for an older version.
+定義をバンドルファイル(`hotloop-protocol/1`)として、インストール時の署名とともに返します。別のノード向け、または EmberNet App Store のレビュー向けです。古いバージョンには `?version=` を付けます。
 
 ### `POST /api/protocols/console`
 
-Opens a console for the editor: this server connects to `address` speaking the draft in `source`, with an optional `transport` override (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201` with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for fifteen minutes closes. `503` when the address cannot be reached.
+エディター用にコンソールを開きます。このサーバーが `address` に接続し、`source` の下書きで話します。任意の `transport` の上書き(`type`、`port`、`baud`、`dataBits`、`parity`、`stopBits`)、`username`、`password`、`setId` も指定できます。管理者のみ。`{"id": "lab:ab12cd34ef"}` とともに `201`。同時に開けるのは最大 4 つで、15 分間誰も触れなければ閉じます。アドレスに到達できなければ `503`。
 
 ### `GET /api/protocols/console/{id}/events`
 
-A server-sent event stream of everything the session does: `line` events (`tx` and `rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`) and `states` events with every state's latest value. `{id}` is a console from the route above, or a device's id to watch the session that device already has.
+セッションが行うすべてのサーバー送信イベントのストリームです。`line` イベント(`tx` と `rx`。バイト列をテキストと 16 進で表示。`state` はフレームが与えた内容、`error`、`note`)と、すべての状態の最新値を持つ `states` イベントがあります。`{id}` は上のルートのコンソール、またはデバイスがすでに持っているセッションを見るためのデバイスの id です。
 
 ### `POST /api/protocols/console/{id}/send`
 
-Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`. `"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+そのセッションを通じて送信します。管理者のみ。本文は `{"text": "PW?"}`(定義の終端文字とチェックサムが付加されます。`\r \n \t \0 \\ \xHH` が使えます。`"raw": true` は入力したとおりに送ります)、`{"hex": "AA 11 FE 00 0F"}`、または `{"action": "power_on", "params": {}}` です。`"expect": "regular expression"` は、一致するフレームを待ち、`reply` として返します。
 
 ### `DELETE /api/protocols/console/{id}`
 
-Closes a console opened with `POST /api/protocols/console`. `204`.
+`POST /api/protocols/console` で開いたコンソールを閉じます。`204`。
 
 ### `GET /api/diagnostics`
 
@@ -846,11 +846,11 @@ HotLoop のデバイス(PLC、メーター)がネットワークのどこにあ�
 
 ### `GET /api/unifi/{id}/known`
 
-Every known device on the site's networks: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`. `homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
+サイトのネットワーク上のすべての既知のデバイス: `[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`。`homeSwitch` と `homePort` は、監視対象のデバイスが属する場所で、居場所がない場合は省かれます。
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
-`{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes its name or watch. `watch` gives it tags and the offline alarm; a device that's allowed on but comes and goes (a maintenance laptop) is accepted without it. A watched device that is on a switch port belongs on that port from the first time it is accepted, and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on now its home (it was moved). `400` if the network was never marked OT.
+`{"name":"PLC-07","watch":true}` は、デバイスをネットワークに受け入れる、またはその名前や watch を変更します。`watch` はタグとオフラインアラームを与えます。許可はされているが出入りするデバイス(保守用ノート PC)は、watch なしで受け入れます。スイッチポートにつながっている監視対象のデバイスは、最初に受け入れられたときからそのポートが居場所になり、ほかの場所で見つかると 2 つ目のアラームが上がります。`"rehome": true` は、いま接続しているポートを居場所にします(移動された場合)。ネットワークが OT として印を付けられていなければ `400`。
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -901,7 +901,7 @@ Protectカメラの現在の画像で、JPEGです（`Content-Type: image/jpeg`�
 
 ### `GET /api/onvif/{id}/profiles/{profile}/snapshot`
 
-An ONVIF camera profile's current picture, a JPEG (`Content-Type` as the camera sent it, `Cache-Control: no-store`), fetched from the camera when it is asked for, with the camera's own login. `{id}` is a device with the protocol `onvif` and `{profile}` the camera's token for the media profile (the `<token>` in its `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF device, and `502` with the camera's reason when it will not give one. See [ONVIF cameras](/ja/iot/onvif/).
+ONVIF カメラのプロファイルの現在の画像で、JPEG です(`Content-Type` はカメラが送ったとおり、`Cache-Control: no-store`)。要求されたときにカメラのログインでカメラから取得します。`{id}` はプロトコル `onvif` のデバイス、`{profile}` はメディアプロファイルのカメラ側トークンです(`profile.<token>.snapshot_uri` タグの `<token>`)。デバイスが接続された ONVIF デバイスでなければ `404`、カメラが画像を返さないときはカメラの理由とともに `502`。[ONVIF カメラ](/ja/iot/onvif/)を参照してください。
 
 ### `POST /api/onvif/discover`
 
@@ -1219,7 +1219,7 @@ HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブロ
 
 ### `POST /api/write`
 
-Writes one value to one tag, through Safe writes.
+1 つのタグに 1 つの値を、Safe writes を通して書き込みます。
 
 | フィールド | 型 | <span class="sr-only">詳細</span> |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Writes one value to one tag, through Safe writes.
 
 ### `POST /api/services/{domain}/{service}`
 
-Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but tag writes through the same Safe writes as `POST /api/write`.
+1 つのエンティティに命令します。`switch/turn_on`、`number/set_value`、`motor/start`、`alarm/acknowledge`。1 つのエンティティ、1 つのサービス、1 回の呼び出しです。その下にあるのは、`POST /api/write` と同じ Safe writes を通るタグへの書き込みだけです。
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1490,7 +1490,7 @@ Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`, `alarm
 
 本物の呼び出しなら何らかのチェックの前に突き返すリクエスト(存在しないエンティティ、未知のサービス、サービスが受け付けないデータ、既知のステートがないトグル)は、本物の呼び出しのステータスとエラーで応答します。権限がない場合も同じです。`dry_run` は `true` か `false` だけで、`yes` は推測せずに 400 です。推測を誤ると質問がコマンドになってしまうからです。[エンティティ](/ja/iot/entities/#先に尋ねる-ドライラン)を参照してください。
 
-**Why the permission is checked in the handler.** It needs `values.write`, the same as writing the tag directly, because that is all it is; an `alarm` entity's services need `alarms.ack` instead, the same as the alarm screen, a helper's need `helpers.write`, which an operator holds, and a script's need `scripts.run`, the same as `POST /api/scripts/{id}/run`, and a scene's need `recipes.apply` and the recipe's own permission when it names one, the same as `POST /api/recipes/{id}/apply`. The check is made inside the handler rather than in front of it so that a refusal for want of it is sent to Safe writes and **audited against the entity** like every other refusal, with the value that was asked for. A user without the permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and nothing. A helper writes no tag, so a helper's refusal, this one included, is a warning in the system log (`GET /api/events`) against the helper instead, and so is a script's. A scene's refusal is a refused application in the recipe's history, with the user on it.
+**権限をハンドラー内で確認する理由。** これには `values.write` が必要で、タグに直接書き込むのと同じです。それがこの呼び出しのすべてだからです。`alarm` エンティティのサービスには代わりに `alarms.ack` が必要で、これはアラーム画面と同じです。ヘルパーには `helpers.write` が必要で、これはオペレーターが持っています。スクリプトには `scripts.run` が必要で、これは `POST /api/scripts/{id}/run` と同じです。シーンには `recipes.apply` と、レシピが指定している場合はそのレシピ自身の権限が必要で、これは `POST /api/recipes/{id}/apply` と同じです。確認はハンドラーの手前ではなくハンドラーの中で行われます。権限不足による拒否が Safe writes に送られ、ほかの拒否と同じく、要求された値とともに**エンティティに対して監査される**ようにするためです。権限のないユーザーは、403 と `GET /api/writes?entity=...` の 1 行を受け取ります。403 だけで何も残らない、ということはありません。ヘルパーはタグに何も書かないので、この拒否を含むヘルパーの拒否は、代わりにそのヘルパーに対するシステムログ(`GET /api/events`)の警告になり、スクリプトの拒否も同じです。シーンの拒否は、レシピの履歴に、ユーザー付きの拒否された適用として残ります。
 
 ## ヘルパー
 
@@ -1742,27 +1742,27 @@ CODESYS IDE の Export Alarms が書き出すファイル(アラームグルー�
 
 本番の実行は、ドライランで示したバージョンの `{"version": 2}` と、新しいバージョンに必要な `inputs` を受け取ります。その後ブループリントが先に進んだ場合や、その間に誰かがルールをアップグレードした場合は `409` です。確認したものがそのまま入るか、何も入りません。入力が足りなければ `400`。同じ形で `200` を返し、`automation` は保存されたルールです。`automation upgraded from blueprint pump_watch version 1 to 2` として記録されます。同じバージョンで新しい `inputs` を渡すと、ルールの入力を変更できます。手で書いたルールは `400`、元のブループリントがなくなっていれば `404`。
 
-## Home Assistant import
+## Home Assistant インポート
 
-Bring a Home Assistant backup across. Its automations, scripts and scenes become HotLoop rules and scripts. Each of its devices is matched to the entity HotLoop already has for it. Two requests, because the upload can be gigabytes. The first reads the backup and answers a plan, and makes nothing. The second confirms that plan by its token. Everything is in [Import a Home Assistant backup](/ja/iot/home-assistant-import/).
+Home Assistant のバックアップを取り込みます。そのオートメーション、スクリプト、シーンは、HotLoop のルールとスクリプトになります。各デバイスは、HotLoop がすでに持っている対応するエンティティと照合されます。リクエストは 2 回です。アップロードが数ギガバイトになりうるためです。1 回目はバックアップを読み、プランを返し、何も作りません。2 回目は、そのプランをトークンで確定します。詳細はすべて [Home Assistant バックアップのインポート](/ja/iot/home-assistant-import/)にあります。
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both `automations.write` and `scripts.write`, so an admin. Nothing is made. `200` with the token and the plan:
+リクエスト本文はバックアップ、つまり Home Assistant が作る `.tar` ファイルです。そのまま送ってください(`Content-Type: application/x-tar`、最大 4 GiB)。`automations.write` と `scripts.write` の両方が必要なので、管理者です。何も作られません。トークンとプランとともに `200` を返します。
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup, or a backup protected with a password.
+各項目にはステータスがあります。`ready` は正確で、HotLoop が持っているエンティティだけを指します。`waiting` は正確ですが、HotLoop がまだ持っていないエンティティを指しています。デバイスを追加して、もう一度インポートしてください。`unsupported` は、一部に HotLoop の正確な対応物がないことを意味します。どれも作られず、`reasons` がどの部分かを示します。`exists` は、その id のルールまたはスクリプトが HotLoop にすでにあり、それがインポートで作られたものではないことを意味します。インポートは、人が書いたものを置き換えません。Home Assistant のバックアップではないファイル、またはパスワードで保護されたバックアップは `400` です。
 
 ### `POST /api/import/home-assistant/{token}`
 
-Confirms the plan the token names, once, for the user who uploaded it, within 30 minutes. The body may name items to leave out: `{"skip":["automation:night_motion"]}`. Makes every `ready` item that is not skipped: scripts and scenes first, then rules, and one reload. Each item answers for itself, so one that fails does not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for a token that was used, expired, or is another user's.
+トークンが指すプランを、1 回だけ、それをアップロードしたユーザーに対し、30 分以内に確定します。本文には、除外する項目を指定できます。`{"skip":["automation:night_motion"]}`。スキップされていないすべての `ready` 項目を作ります。先にスクリプトとシーン、次にルール、そして 1 回の再読み込みです。各項目は個別に結果を返すので、1 つが失敗してもほかは止まりません。`200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`。使用済み、期限切れ、または別のユーザーのトークンは `404`。
 
 ## スクリプト
 
-Named sequences of actions, run on demand: from here, from a rule's `call_script` step, from MCP's `run_script`, or through the script's entity (`script.turn_on`). The sequence is the automation language. Every write a step makes goes through Safe writes as `script:<id>`, with the source of whoever started it. Everything is in [Scripts](/ja/iot/scripts/).
+名前付きのアクションの列で、必要に応じて実行されます。ここから、ルールの `call_script` ステップから、MCP の `run_script` から、またはスクリプトのエンティティ(`script.turn_on`)を通じて実行できます。この列はオートメーション言語です。ステップが行うすべての書き込みは、起動した人をソースとして、`script:<id>` として Safe writes を通ります。詳細はすべて[スクリプト](/ja/iot/scripts/)にあります。
 
 ### `GET /api/scripts`
 
@@ -1888,7 +1888,7 @@ Named sequences of actions, run on demand: from here, from a rule's `call_script
 
 ### `POST /api/recipes/{id}/validate`
 
-Would it apply right now? Operators hold `recipes.apply`. The body is an apply's, and nothing is written, recorded or logged. Every check an application makes before it writes is made: the parameters, the recipe's own permission, the precondition, the data expressions, whether another application is writing to one of its entities, and every target put to the Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and every target's own: `would_write`, `refused` with the reason, or `not_sent`.
+いま適用したらどうなるか。オペレーターは `recipes.apply` を持っています。本文は適用のものと同じで、何も書き込まれず、記録もログもされません。適用が書き込む前に行うすべてのチェックが行われます。パラメーター、レシピ自身の権限、前提条件、データ式、別の適用がそのエンティティの 1 つに書き込み中でないか、そしてすべての対象が Safe writes のチェックにかけられます。判定 `would_apply` または `refused` と、各対象の判定 `would_write`、理由付きの `refused`、または `not_sent` とともに `200` を返します。
 
 ```json
 {"dry_run":true,"application":{"recipe_id":"grade_a","version":3,"params":{"speed":250},"status":"refused","targets":[{"index":1,"entity_id":"number.line_02_zone1_sp","service":"set_value","data":{"value":210},"status":"would_write"},{"index":2,"entity_id":"number.line_02_speed","service":"set_value","data":{"value":250},"status":"refused","error":"line-02/Speed: this tag is not marked writable"}],"started_at":"2026-09-28T11:04:00Z","error":"target 2 (set_value number.line_02_speed): line-02/Speed: this tag is not marked writable"}}
@@ -1931,7 +1931,7 @@ Would it apply right now? Operators hold `recipes.apply`. The body is an apply's
 
 ## ブループリント
 
-An automation written once with typed blanks in it, filled in to make an ordinary rule. The rule keeps the version it was made from; editing the blueprint changes no rule, and moving one to a newer version is [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every write the rule makes goes through Safe writes as `automation:<id>`. Everything is in [Rule blueprints](/ja/iot/blueprints/).
+型付きの空欄を持つオートメーションを一度書いておき、それを埋めて普通のルールを作ります。ルールは作られたときのバージョンを保持します。ブループリントを編集してもルールは変わらず、新しいバージョンへの移行は、誰かが求める[アップグレード](#post-apiautomationsidblueprint-upgrade)です。ルールが行うすべての書き込みは、`automation:<id>` として Safe writes を通ります。詳細はすべて[ルールのブループリント](/ja/iot/blueprints/)にあります。
 
 ### `GET /api/blueprints`
 
@@ -2006,7 +2006,7 @@ An automation written once with typed blanks in it, filled in to make an ordinar
 
 ### `POST /api/home/dashboards`
 
-Builds the Glass screens a home starts with, from its entities and the rooms they are in: `home` (the status strip, a button for each `scene_` script, the open alarms) and one screen for each area (`home_kitchen`), with a card each for its lights, switches, doors and locks, climate, sensors and controls, and `home_other` for entities in no area. `?dry_run=true` answers what it would do and does nothing. `200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`. A screen the pack built before is rebuilt, keeping its roles, home roles, screens and position; one made by hand under the same id is skipped, and the answer says why. See [the home pack](/ja/iot/home-pack/).
+家が最初に持つ Glass 画面を、そのエンティティと、それがある部屋から作ります。`home`(ステータスストリップ、各 `scene_` スクリプトのボタン、未解決のアラーム)と、各エリアに 1 つの画面(`home_kitchen`)で、照明、スイッチ、ドアと鍵、空調、センサー、コントロールにそれぞれカードがあり、どのエリアにも属さないエンティティには `home_other` があります。`?dry_run=true` は、何をするかを答えるだけで何もしません。`200` `{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`。パックが以前に作った画面は、ロール、ホームのロール、画面、位置を保ったまま作り直されます。同じ id で手作業で作られたものはスキップされ、応答にその理由が書かれます。[ホームパック](/ja/iot/home-pack/)を参照してください。
 
 ### `PUT /api/dashboards/{id}`
 
@@ -2050,21 +2050,21 @@ Builds the Glass screens a home starts with, from its entities and the rooms the
 
 ### `POST /api/dashboards/import/perspective`
 
-Reads an Ignition Perspective project and makes a Glass panel of every view, keeping each view's layout, components, bindings, handlers, popups and role checks ([Perspective import](/ja/iot/perspective-import/)). The body is the file itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB. Admin-only. The options are query parameters:
+Ignition Perspective プロジェクトを読み、すべてのビューから Glass パネルを作ります。各ビューのレイアウト、コンポーネント、バインディング、ハンドラー、ポップアップ、ロールチェックが保たれます([Perspective インポート](/ja/iot/perspective-import/))。本文はファイルそのものです。ゲートウェイのバックアップ(`.gwbk`)またはプロジェクトのエクスポート(`.zip`)で、最大 64 MB。管理者のみ。オプションはクエリパラメーターです。
 
-| Option | <span class="sr-only">Details</span> |
+| オプション | <span class="sr-only">詳細</span> |
 |---|---|
-| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
-| `project` | Which project of a backup that has several. |
-| `prefix` | Put this on every screen id. |
-| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
-| `dryRun` | Answer the report and save nothing. Always `200`. |
+| `provider` | 各タグプロバイダーがどのデバイスか。`provider=edge:plc-1` のように `name:device` で指定し、複数なら繰り返します。デバイスのないままプロジェクトが名前を挙げたプロバイダーは `device` の問題になります。 |
+| `project` | 複数のプロジェクトを含むバックアップのうち、どれを使うか。 |
+| `prefix` | すべての画面 id の先頭に付けます。 |
+| `replace` | その id を持つ Glass 画面に上書き保存します。指定がなければ、使用中の id は `409` です。 |
+| `dryRun` | レポートを返し、何も保存しません。常に `200`。 |
 
-Every tag the screens read or write has to be here, as a tag on a device or a helper of the same name; the report lists what is not. A tag a handler writes that is not marked writable is marked writable by the import, because a screen that writes it could only be refused otherwise (it needs `tags.write` as well as `dashboards.write`), and `armed` lists each one. The report has `import` (what came across by type, and everything that did not with the view, the element and the reason, never dropped quietly), `tags` (read, write and how many times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves nothing. Success is `201`, and it is logged as a `config` event.
+画面が読み書きするすべてのタグは、デバイス上のタグ、または同名のヘルパーとしてここになければならず、ないものはレポートに一覧されます。ハンドラーが書き込むのに書き込み可能とマークされていないタグは、インポートが書き込み可能にします。そうしないと、それに書き込む画面は拒否されるだけだからです(`dashboards.write` に加えて `tags.write` が必要です)。`armed` にその 1 つ 1 つが並びます。レポートには、`import`(型ごとに取り込めたもの、そして取り込めなかったすべてを、ビュー、要素、理由とともに。黙って捨てることはありません)、`tags`(読み取り、書き込み、フェースプレートが独自のパラメーターで開かれた回数)、作られた `screens`、そして通常の `problems` が入ります。問題が 1 つでもあるインポートは何も保存しません。成功は `201` で、`config` イベントとして記録されます。
 
 ### `GET /api/panels`
 
-The Glass panels the caller may open: one entry for each panel card on a screen the caller is offered, with where it is and what opens it. A popup and an embedded view name a panel by its `path`, and a button that navigates names it by its `route`; `hidden` says a person does not open it from the tab bar (a faceplate, a popup, the header).
+呼び出し元が開ける Glass パネル。呼び出し元に提供される画面にあるパネルカード 1 枚につき 1 項目で、どこにあるか、何が開くかを示します。ポップアップと埋め込みビューはパネルを `path` で、ナビゲートするボタンは `route` で指定します。`hidden` は、人がタブバーからは開かないこと(フェースプレート、ポップアップ、ヘッダー)を示します。
 
 ```json
 [{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
@@ -2072,11 +2072,11 @@ The Glass panels the caller may open: one entry for each panel card on a screen 
 
 ### `GET /api/panels/compile`
 
-One panel with its expressions and handlers as the trees the server parsed, for the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer is `{"dashboard","card","panel"}`; each element has `bind` (a property and its expression tree), `on` (an event and its statement list) and `transform`. A float written in a handler is `{"float":1}` and a bare number is a whole number, because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches. A panel the caller is not offered answers `404`, as one that is not there.
+1 つのパネルを、その式とハンドラーをサーバーが解析した木として返し、ブラウザーが実行します。`path`、または `dashboard` と `card` で指定します。応答は `{"dashboard","card","panel"}` です。各要素には `bind`(プロパティとその式の木)、`on`(イベントとその文のリスト)、`transform` があります。ハンドラーに書かれた浮動小数は `{"float":1}`、素の数値は整数です。JSON は 1 と 1.0 を区別できないからです。`ETag` を伴い、一致する場合は `304`。呼び出し元に提供されていないパネルは、存在しないものとして `404` で応答します。
 
 ### `GET /api/tags/kinds`
 
-The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool, `i` int, `f` float, `s` string. A handler keeps a whole number whole and a real one real, and a reading on the wire is only a number. No address is returned.
+すべてのタグの種類を 1 文字で返します。`{"press-01/Zone1_Temp":"f"}`。`b` は bool、`i` は int、`f` は float、`s` は string です。ハンドラーは整数を整数のまま、実数を実数のまま保ちますが、通信上の読み取り値はただの数値だからです。アドレスは返されません。
 
 ## Webhook
 
@@ -2193,7 +2193,7 @@ ntfy 通知の**確認**ボタンです。これを押す携帯電話には送�
 
 ## バックアップ
 
-Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Admin-only: a listing shows every table's row count, users and sessions included, and a restore replaces them. Restoring on a running gateway is a route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or with nothing running, it is also a flag on the binary. See [Backups and restore](/ja/iot/backup/#バックアップの復元).
+論理的な、テーブルデータのみのデータベーススナップショット。`HOTLOOP_BACKUP_ENABLED` が必要です。管理者のみ。一覧はすべてのテーブルの行数を、ユーザーとセッションも含めて示し、復元はそれらを置き換えます。稼働中のゲートウェイでの復元は、ルート(`backup.restore`)と MCP ツール(`restore_backup`)です。新しいボックス、または何も動いていない場合は、バイナリのフラグでも行えます。[バックアップと復元](/ja/iot/backup/#バックアップの復元)を参照してください。
 
 ### `GET /api/backup`
 
@@ -2209,7 +2209,7 @@ Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`. Adm
 
 ### `POST /api/backup/{name}/restore`
 
-Replaces the database's data with the named backup from the volume, in one transaction: a backup the schema cannot hold, or a failure partway through, leaves the database as it was. The body is optional, `{"keepUnreadableCredentials": true}` restores a backup whose device credentials are sealed with a key this HotLoop does not have, and each such device asks for its credentials again. Afterwards the stored credentials are sealed with this HotLoop's key and the runtime reloads onto the restored plant. Needs `backup.restore` (admin). Answers `{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an unknown name is a 404, and a restore the database refused is a 400 that says so.
+データベースのデータを、ボリューム上の指定したバックアップに、1 つのトランザクションで置き換えます。スキーマが保持できないバックアップや途中の失敗では、データベースは元のままです。本文は任意で、`{"keepUnreadableCredentials": true}` は、この HotLoop が持たないキーで封印されたデバイス認証情報を含むバックアップも復元し、そのようなデバイスはそれぞれ認証情報をもう一度求めます。その後、保存された認証情報はこの HotLoop のキーで封印され、ランタイムは復元されたプラントに再読み込みされます。`backup.restore`(管理者)が必要です。`{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}` を返します。不明な名前は 404、データベースが拒否した復元は、そのことを示す 400 です。
 
 ## スケジュール済みレポート
 
@@ -2333,12 +2333,12 @@ OPC UAサーバーが何をしているか、クライアントがどうログ�
 | `ui.lockoutAttempts` | 整数、0 から 100: 1つのアカウントをロックする、連続した誤ったパスワードまたは PIN の回数。既定 10、0 はロックアウトなし |
 | `ui.panelDelaySeconds` | 秒の整数、0 から 30: 誤りの後、ユーザー名なしで入力された次の PIN を確認するまでにキオスクパネルが待つ最大時間。既定 3、0 は待機なし |
 | `ui.lockoutSeconds` | 秒の整数、10 から 86400: ロックされたアカウントがロックされたままになる時間。既定 300 |
-| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/ja/edge/opc-ua-server/). Edge and Gateway |
-| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/ja/edge/edge-publish/). Edge and Gateway |
-| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/ja/iot/broker/) |
-| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/ja/iot/backup/) |
+| `ui.opcuaServerEnabled` | bool: OPC UA サーバー。組み込みサービスのグループ内。すぐに有効になります。[OPC UA サーバー](/ja/edge/opc-ua-server/)を参照。Edge と Gateway |
+| `ui.edgePublishEnabled` | bool: ストアアンドフォワード。保存された Edge パブリッシャー送信先自身のスイッチ。すぐに有効になります。[Sparkplug パブリッシングとストアアンドフォワード](/ja/edge/edge-publish/)を参照。Edge と Gateway |
+| `ui.brokerEnabled` | bool: 組み込みの MQTT ブローカー。すぐに有効になります。[組み込み MQTT ブローカー](/ja/iot/broker/)を参照 |
+| `ui.backupEnabled` | bool: データベースのバックアップ、そのスケジュール、ルート。すぐに有効になります。[バックアップと復元](/ja/iot/backup/)を参照 |
 
-The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
+組み込みサービスの 4 つのエントリには、`state`(`running`、`off`、`idle`、または変更が次回の起動を待つ場合は `restart`)、`running`、`applies`(`live` または `restart`)、そして待機中のものには `reason`(`port-taken`、`no-auth`、`no-destination`、`failed`)も付きます。起動を求められても起動できないサービス(選んだポートが使用中)は、理由とともに 400 を返し、何も保存されません。この選択はデータベースに保存され、`HOTLOOP_*_ENABLED` 変数より優先され、再起動やアップグレードをまたいで保たれます。
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -2505,7 +2505,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 unauthorized
 ```
 
-With no token configured, HotLoop makes one at its first start and keeps it in its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any other: it reads and writes, its writes go through the same Safe writes as everybody's, and they are audited as `mcp:<client name>`. The tools and resources are in [Agent access](/ja/iot/mcp/).
+トークンが設定されていない場合、HotLoop は初回起動時に 1 つ作ってデータベースに保存するので(`hotloop mcp-token` で表示されます)、エンドポイントが開いたままになることはありません。エージェントはほかと同じ呼び出し元です。読み取りも書き込みもでき、その書き込みはみんなと同じ Safe writes を通り、`mcp:<client name>` として監査されます。ツールとリソースは[エージェントアクセス](/ja/iot/mcp/)にあります。
 
 ```
 POST /mcp

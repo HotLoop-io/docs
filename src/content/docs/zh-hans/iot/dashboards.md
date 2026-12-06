@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Glass 是工厂画面所在之处，Glass 画面是某个人搭建的一页卡片。可以放仪表盘、趋势、实体列表、启动水泵的按钮，还有把各区温度摆在对应位置的平面图。工厂需要多少就建多少，把每一个交给需要它的角色，或交给它所在的那块屏幕，原来的 Board 只是其中之一。
 
-It is in HotLoop IoT, Edge and Gateway. The Edge Relay has no UI and no Glass screens. Glass panel mode is built out of this page and nothing else, which is the reason the rest of it is the way it is.
+HotLoop IoT、Edge 和 Gateway 中都有。Edge Relay 没有界面，也没有 Glass 画面。Glass 面板模式完全由这一页构建，不依赖其他任何东西，这也是这一页其余部分之所以是现在这个样子的原因。
 
 ## 为 ISA-101 而建的高性能 HMI
 
@@ -27,11 +27,11 @@ ISA-101 HMI 是保持画面干净的方法。HotLoop Glass 遵循这套做法，
 
 ## 为什么这样设计
 
-**A card commands nothing.** The first design question for any page of buttons is whether the page is a second way to run the plant. It isn't. A card names a tag, an entity, a script or a recipe, and the browser does what every other screen does with them. A write button posts to `POST /api/write`. An entity's controls call `POST /api/services`. A script button opens the Scripts screen's run prompt and a recipe card opens the Recipes screen's apply drawer. Every one of those has its own permission and meets Safe writes, so a Glass screen can't be a way round either. What `dashboards.write` guards is who decides what the buttons are, which is an engineer's call and is admin-only for the same reason writing a script is.
+**卡片不发出任何命令。** 对任何一个按钮页面来说，第一个设计问题是：这个页面是不是运行工厂的第二种方式。不是。卡片指向一个变量、一个实体、一个脚本或一个配方，浏览器对它们的处理与其他所有画面一样。写入按钮向 `POST /api/write` 提交。实体的控件调用 `POST /api/services`。脚本按钮打开脚本画面的运行提示，配方卡片打开配方画面的应用抽屉。这些每一项都有自己的权限，并经过 Safe writes，所以 Glass 画面也不可能成为绕过的途径。`dashboards.write` 保护的是由谁来决定按钮是什么，这是工程师的决定，并且与编写脚本同理，仅限管理员。
 
 结果是：管理员保存的 Glass 画面在操作员按下东西之前什么都不会做，而按下之后发生的事，与在其他任何屏幕上按下完全一样，连审计记录的那一行也一样。
 
-**A layout is a flow, not coordinates.** Cards go in reading order. Each says how wide it is out of twelve columns and how tall in rows, and knows nothing about where it lands. Twelve columns on a panel PC, six on a laptop with another window beside it, two on a tablet, one on a phone. A layout of pixel positions is right on exactly the screen it was drawn on, and Glass panel mode has to be right on whichever screen the machine has.
+**布局是流，不是坐标。** 卡片按阅读顺序排列。每张卡片只说明自己在十二列中占多宽、占多少行高，并不知道自己会落在哪里。面板电脑上是十二列，旁边还开着另一个窗口的笔记本上是六列，平板上是两列，手机上是一列。按像素位置排的布局，只在绘制它的那块屏幕上才正确，而 Glass 面板模式必须在机器所拥有的任何屏幕上都正确。
 
 结果是：没有人需要搭建手机版。根本没有手机版。
 
@@ -116,7 +116,7 @@ ISA-101 HMI 是保持画面干净的方法。HotLoop Glass 遵循这套做法，
   ```
 - **`camera`** 在浏览器里而不是在服务器上加载该地址。卡片的 config 对每个打开 Glass 画面的角色都是可读的，所以带有登录信息或令牌的地址在保存 Glass 画面时会被拒绝。请使用工厂网络中不需要登录的地址，或者使用代为添加登录的代理。静态画面每隔 `refreshSec` 秒用一个 `_hl` 查询参数重新获取，这样浏览器就不会一直显示第一张。
 - **`map`** 是一张图片加上标记。图片是 http(s) 地址，或上传到卡片里的文件（png、jpeg、webp 或 gif，最大 500 KB，存在卡片里）。标记是变量，按图片宽度和高度的百分比放置，所以在任何大小下都停在放置的位置。这是平面图，不是街道地图：瓦片地图需要互联网上的瓦片服务器，而工厂的面板电脑通常连不上。
-- **`setpoint`** is for a number somebody types: a temperature, a speed, a   level. The field knows the tag's unit (or the card's `unit`) and its limits:   `min` and `max` together, or the tag's own range when the card gives none. A   card can only narrow the tag's range, never widen it, because Safe writes   refuses a value outside the tag's range whatever a card says; a card that   offers more is refused when the Glass screen is saved, and so is a card on a tag   that holds text or a switch (use a `button` for those). Outside the limits, off   the `step`, or not a number, the entry says so under the field and **Set** stays   off. **Set** asks first, with the current value and a reason for the audit   trail, unless the card was built with `confirm` off and Settings does not   override it, then it goes through `POST /api/write`: the master write switch,   the tag's writable flag, the role's permission and the audit row are the same as   for every other write. The card then waits for the device's reading to show the   value and watches it for two seconds more, and says what the device holds:   "Read back 70 C from the device: it is the value sent"; or, if the PLC took the   write and brought it back to its own limit, "The device took 70 C and then   changed it to 60 C"; or, if the reading never showed it, "The device reports   60 C, not 70 C". The "in the device now" line is the live reading all the time,   so it also shows a PLC program overwriting the value later. While the device has no good reading (a PLC that is   off or unreachable) the field and Set are off and the card says the device is not   answering, because a write could only be refused.
+- **`setpoint`** 用于有人键入的数字：温度、速度、液位。输入框知道变量的单位（或卡片的 `unit`）及其限值：`min` 和 `max` 一起给出，卡片没有给出时则取变量自己的范围。卡片只能收窄变量的范围，不能放宽，因为无论卡片怎么写，Safe writes 都会拒绝变量范围之外的值；提供更多的卡片会在保存 Glass 画面时被拒绝，针对保存文本或开关的变量的卡片也一样（这些请用 `button`）。超出限值、不在 `step` 上或不是数字时，输入框下方会这样提示，**Set** 保持关闭。**Set** 会先询问，附带当前值和写入审计记录用的理由，除非卡片创建时把 `confirm` 关掉了，并且设置没有覆盖它；然后经过 `POST /api/write`：总写入开关、变量的可写标志、角色的权限和审计行，都与其他所有写入相同。随后卡片等待设备的读数显示出这个值，再多观察两秒，并说明设备现在持有什么：“从设备读回 70 C：就是发送的值”；或者，如果 PLC 接受了写入又把它改回自己的限值，“设备接受了 70 C，随后改成了 60 C”；或者，如果读数始终没有显示该值，“设备报告 60 C，不是 70 C”。“设备现在的值”这一行始终是实时读数，所以它也会显示 PLC 程序稍后覆盖该值的情况。当设备没有良好读数时（PLC 已关机或无法连接），输入框和 Set 保持关闭，卡片会说明设备没有应答，因为写入只可能被拒绝。
 - **`symbols`** 是一台机器的图。`width` 和 `height` 是页面自己的尺寸，以像素计（省略时为 800 x 450），`image` 是可选的背景（http(s) 地址，或像 `map` 一样上传到卡片中的图片），`symbols` 是从左上角起按像素放置的内容列表：`{"id": "p1", "type": "pump", "x": 120, "y": 300, "tag": "plc/bPumpRun"}`。页面作为一幅缩放的图像绘制，所以每个符号在任何卡片尺寸下以及手机上都保持其位置。类型有 `pump`、`motor` 和 `fan`（变量开启时转动）、`valve`（打开或关闭）、`tank`（在 `min` 和 `max` 之间填充，或变量的范围，或 0 到 100）、`heater` 和 `lamp`（开启时点亮）、`pipe`（其可选变量开启时，里面的东西会流动）、`readout`（数字，带 `unit` 和 `decimals`）以及 `label`（固定文本）。`invert` 将变量反过来读，指示灯的 `tone`（`ok`、`warn`、`bad` 或 `info`）是点亮时的颜色：运行灯是绿色，故障灯是红色，变量只决定它是否点亮。任何符号都可以带两条读取变量的规则。`show` 让它只在规则成立时出现（`"show": {"tag": "plc/bDoorOpen", "op": "off"}`）：规则不成立时符号不会绘制，构建器会将其显示为淡色，以便仍可选中。`colors` 最多四条规则，每条带一个 `tone`（`ok`、`warn`、`bad` 或 `info`）：第一条成立的规则用该色调给符号着色，无论其自身变量怎么说，而当没有一条成立时，则照原样绘制。规则由 `tag`、一个 `op` 以及（对需要的比较而言）一个 `value` 组成：`on`（变量不为 0，默认）、`off`、`eq`、`ne`、`gt`、`ge`、`lt` 和 `le`。变量没有有效读数的规则不成立，也不会隐藏任何东西，所以连接丢失绝不会让符号消失。规则也可以改为组合规则：`{"all": [...]}` 在其中每一条都成立时成立，`{"any": [...]}` 在其中一条成立时成立（PLC 的 AND 和 OR），最多三层深、八个部分，并且没有自己的变量。丢失变量会让 `all` 不成立，而 `any` 凭其他规则仍然成立。指示灯也可以用 `lit` 规则代替它的变量，用于由比较或组合点亮的指示灯（`"lit": {"tag": "plc/Mode", "op": "eq", "value": 3}`）；这时它不需要变量。规则中的变量是界面所指明的变量，所以界面文件会列出它们并和其他内容一起移动。符号除了颜色，还用文字说明状态（说明文字和标题），变量处于报警或刚从报警恢复时画成红色或暖色，变量没有有效读数时变淡并显示“no reading”。当人们要求系统减少动态效果时，动画会停止。这些符号是 HotLoop 为 HotLoop 画的，没有借用任何别人的。带变量的符号被点击时会打开该变量，就像平面图上的图钉。它不下任何命令：要下命令，请在旁边放一张 `setpoint` 或 `button` 卡片。在构建器里，可以用指针拿起并移动符号，或用方向键（Shift 一次移动十个像素），也可以直接输入像素数值。
 
   **工艺符号和管道。**symbols 卡片同时也是 P&ID。除上述类型外，它还可放置 `controlvalve`、`checkvalve`、`compressor`、`heatexchanger`、`filter`、`vessel`、`flowmeter`、`instrument`（ISA 气泡：其 `label` 是字母，并显示其变量的数值）、`junction`、`source` 和 `sink`。符号有 `rot`（`90`、`180` 或 `270`），可绕其中心每次转四分之一圈；文字不会转动。大多数符号有连接点：泵的 `in` 和 `out`，罐的 `top`、`bottom`、`left-1` 到 `left-3` 以及 `right-1` 到 `right-3`，阀门的 `w` 和 `e`，等等。管道连接其中两个：
@@ -134,24 +134,24 @@ ISA-101 HMI 是保持画面干净的方法。HotLoop Glass 遵循这套做法，
 - **`markdown`** 构建为 DOM 节点，从不构建为 HTML，所以输入的任何内容都不可能变成标记或脚本。
 - **`gauge`、`value`、`map`、`setpoint`** 在 Glass 画面保存之后其变量被删除时，会显示“此网关上已不存在”，而不是一个永远不动的表盘。
 
-## The panel card
+## 面板卡片
 
-A `panel` card is a whole operator screen drawn the way an engineer laid it out: elements placed in a box (text, buttons, toggles, entries, bars, pictures, other boxes), each with the colors, text and visibility that follow the plant, and presses, releases and entries that do things. It is what a Perspective project comes across as ([Perspective import](/zh-hans/iot/perspective-import/)), and it is still a card: a screen file carries it, the roles that may open the Glass screen see it, and a card commands nothing of its own. Every write a button makes is a `POST /api/write` as the person who pressed it, and meets the same gate.
+`panel` 卡片是一整张操作员画面，按工程师排版的样子绘制：元素放在一个框里（文本、按钮、开关、输入框、条形、图片、其他框），每个元素的颜色、文本和可见性都跟随工厂状态变化，按下、释放和输入都会触发动作。Perspective 项目导入后就是这种形式（[Perspective 导入](/zh-hans/iot/perspective-import/)），它仍然是一张卡片：由画面文件携带，能打开该 Glass 画面的角色都能看到它，卡片自身不发出任何命令。按钮所做的每一次写入，都是以按下它的那个人的身份发出的 `POST /api/write`，经过同一道关口。
 
-The config keeps the text people wrote, so a screen file reads like the screen it came from:
+配置会保留人写下的文本，所以画面文件读起来就像它来源的那张画面：
 
-* `width`, `height`: the box the elements are placed in, scaled to the screen.
-* `root`: a box. A box places its children by fraction (`mode` percent, `pos` x, y,   w, h from 0 to 1) or by pixel (`fixed`). Element types: `box`, `text`, `button`,   `toggle`, `input`, `number`, `image`, `bar`, `alarms`, `alarmlog`, `view`, `spark`,   `flow`, `alarmbanner`.
-* `props`: what the element shows (`text`, `enabled`, `style`, and so on). A style is   an allowlist of CSS properties with no address in it.
-* `bind`: a property and the expression that drives it, for example   `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`.   The language has `tag`, `if`, `isGood`, `getBit`, `numberFormat`, `toStr`,   `replace`, `now`, `dateExtract`, `dateFormat`, `upper`, `isAuthorized` and a few   more, the operators `+ - * / % = != < <= > >= && || !`, and `{view.params.x}`,   `{view.custom.x}`, `{page.props.path}` and `{session.props.auth.user.userName}`   references. A tag with no good reading is a bad value, and `isGood` tells it apart.
-* `on`: an event (`action`, `press`, `release`, `cancel`, `leave`, `startup`,   `shutdown`) and the handler, a small Python: assignment, `if`, `for`, `def`,   calls, lists, dicts, slices, the arithmetic and bit operators. It reads and writes   tags, opens and closes popups, navigates, checks the person's security levels and   queries alarms. A handler that calls anything else cannot be saved.
-* `params`, `custom`: the panel's parameters and its own values, each with an   expression that keeps it current. A faceplate takes its parameters from whatever   opened it.
-* `path`, `route`, `hidden`, `popup`, `docks`: how the others open it, the address it   is a page at, whether the switcher lists it, how a popup opens, and the panels   drawn along its top and bottom.
-* `spark`: a small trend of one tag from the history (`props.tag` or a binding on   `tag`, `minutes`, `step`, `min`, `max`, `threshold`, `color`, `unit`, `format`), ending   at the reading the page holds now. `flow`: a track that moves while its `active`   binding is true (`direction` 1 or -1, `thickness`, `color`), still when it is not,   and still for a person who asks their device for less motion. `alarmbanner`: the   worst alarm standing, its priority by number and shape as well as color, the count   at each priority, and Acknowledge for whoever holds `alarms.ack` (`readOnly: true`   leaves the button off, for a wall board).
-* `themes`: the CSS custom properties a panel's styles read as `var(--name)`, one set   for `light` and one for `dark`, applied as the person switches theme. A panel with   one set draws it in both. `phone`: the `path` of the panel a screen under 700   pixels wide draws in its place, laid out for a phone at its natural size.
-* `tags`: which device each tag provider is. `[edge]A/B` is the tag `A/B` on the   device `tags.edge` names, so moving a panel to another PLC is one entry   (`remap.devices`).
+* `width`、`height`：放置元素的框的尺寸，随屏幕缩放。
+* `root`：一个框。框按比例（`mode` 为 percent，`pos` 为 x、y、w、h，取值 0 到 1）或按像素（`fixed`）放置子元素。元素类型有 `box`、`text`、`button`、`toggle`、`input`、`number`、`image`、`bar`、`alarms`、`alarmlog`、`view`、`spark`、`flow`、`alarmbanner`。
+* `props`：元素显示的内容（`text`、`enabled`、`style` 等）。style 是 CSS 属性的允许列表，其中不含任何地址。
+* `bind`：一个属性，以及驱动它的表达式，例如 `"style.backgroundColor": "if(tag(\"[edge]M1/Sts_Run\"), \"#D7E5DC\", \"#E1E5E7\")"`。这门语言有 `tag`、`if`、`isGood`、`getBit`、`numberFormat`、`toStr`、`replace`、`now`、`dateExtract`、`dateFormat`、`upper`、`isAuthorized` 以及其他几个函数，运算符 `+ - * / % = != < <= > >= && || !`，以及 `{view.params.x}`、`{view.custom.x}`、`{page.props.path}` 和 `{session.props.auth.user.userName}` 引用。没有良好读数的变量是坏值，`isGood` 可以把它区分出来。
+* `on`：一个事件（`action`、`press`、`release`、`cancel`、`leave`、`startup`、`shutdown`）和它的处理程序，一小段 Python：赋值、`if`、`for`、`def`、调用、列表、字典、切片、算术运算符和位运算符。它可以读写变量、打开和关闭弹窗、跳转、检查人员的安全级别以及查询报警。调用其他任何东西的处理程序无法保存。
+* `params`、`custom`：面板的参数和它自己的值，每一项都有一个保持其最新的表达式。面板图符从打开它的东西那里获得参数。
+* `path`、`route`、`hidden`、`popup`、`docks`：其他画面如何打开它、它作为页面的地址、切换器是否列出它、弹窗如何打开，以及沿其顶部和底部绘制的面板。
+* `spark`：取自历史的一个变量的小型趋势（`props.tag` 或 `tag` 上的绑定、`minutes`、`step`、`min`、`max`、`threshold`、`color`、`unit`、`format`），终点是页面此刻持有的读数。`flow`：当其 `active` 绑定为 true 时移动的轨道（`direction` 为 1 或 -1、`thickness`、`color`），否则静止，对要求设备减少动态效果的人也始终静止。`alarmbanner`：当前最严重的报警，其优先级不仅用颜色，也用数字和形状表示，每个优先级的数量，以及供持有 `alarms.ack` 的人使用的 Acknowledge（`readOnly: true` 会去掉这个按钮，用于墙面看板）。
+* `themes`：面板样式以 `var(--name)` 读取的 CSS 自定义属性，`light` 一组、`dark` 一组，随人切换主题而应用。只有一组的面板在两种主题下都使用它。`phone`：宽度小于 700 像素的屏幕改为绘制的那个面板的 `path`，按手机的自然尺寸排版。
+* `tags`：每个变量提供方对应哪个设备。`[edge]A/B` 是 `tags.edge` 所指设备上的变量 `A/B`，所以把面板换到另一台 PLC 只需改一个条目（`remap.devices`）。
 
-Saving parses everything and names every problem by element. A panel screen can be 4 MiB with its pictures inside.
+保存时会解析全部内容，并按元素指出每一个问题。一个面板画面连同其中的图片可以达到 4 MiB。
 
 ## 墙面看板
 
@@ -165,11 +165,11 @@ Saving parses everything and names every problem by element. A panel screen can 
 
 **按屏幕。** 屏幕是一台物理显示器。用 `/?screen=<name>` 打开 HotLoop，就会显示 `screens` 中带有该名称的 Glass 画面，没有页眉，没有标签页，触控目标更大，因为走过面板电脑的人用不着一个退出页面的入口。没有任何 Glass 画面使用的名称，会明确说明这一点，而不是显示别的东西。
 
-**A panel signs people in, not itself.** With nobody signed in it shows a single "PIN or badge" field. An operator types their PIN, or scans their badge (a keyboard-wedge reader types it into the field), and the panel opens the Glass screen. Their name and a **Sign out** button sit in the corner, since the header that would show them is gone. Every write a button on that Glass screen makes goes through Safe writes as that person, and the audit trail and the Logbook name them: "olga wrote 250 to line-02/Speed", not "panel-3". After fifteen minutes of nobody touching the screen (a setting) the panel signs them out and goes back to the field, and a write sent after that is refused. An admin gives each person a code under **Settings, Users**. The whole of it, what a badge is, how the code is stored and what it does not do, is in [Authentication and users](/zh-hans/iot/authentication/#自助终端面板pin-或工牌以及空闲退出).
+**面板让人登录，而不是让它自己登录。** 没有人登录时，它只显示一个“PIN 或工牌”输入框。操作员输入 PIN，或刷工牌（键盘仿真式读卡器会把它键入输入框），面板就打开该 Glass 画面。他们的姓名和一个 **Sign out** 按钮放在角落，因为原本显示它们的页头已经没有了。该 Glass 画面上的按钮所做的每一次写入，都以这个人的身份经过 Safe writes，审计记录和日志簿都写明他们的名字：“olga wrote 250 to line-02/Speed”，而不是“panel-3”。在十五分钟没有人触碰屏幕之后（可设置），面板会让他们退出登录并回到输入框，此后发出的写入会被拒绝。管理员在 **Settings, Users** 下给每个人一个代码。完整的说明，包括工牌是什么、代码如何存储以及它不做什么，都在[认证与用户](/zh-hans/iot/authentication/#自助终端面板pin-或工牌以及空闲退出)中。
 
 在您自己的电脑上，这些都不适用：您用密码登录，按钮的写入直接通过闸门并记在您名下，也没有空闲退出。以前在有 PIN 之前不得不采用的做法，即用一个固定的操作员账号登录的面板，仍然可用，并且仍以该账号写入。不要给共享面板这样的登录。
 
-This is what Glass panel mode is: a Glass screen with `screens` set, on a machine that opens that address, with the people at it signing in by PIN or badge.
+这就是 Glass 面板模式：一张设置了 `screens` 的 Glass 画面，显示在打开该地址的机器上，面前的人用 PIN 或工牌登录。
 
 ## 搭建
 
@@ -255,7 +255,7 @@ service worker 不会应答、保存或排队任何写入，其中也没有后�
 
 ## 这里没有的
 
-- **Pixel-exact layouts.** See above. If a machine's HMI really needs a   control at a fixed spot, that is a screen built for that machine, and it is not   what this is.
+- **精确到像素的布局。** 见上文。如果某台机器的 HMI 确实需要把控件固定在某个位置，那就是专门为那台机器做的画面，不是这里要做的。
 - **按卡片设置可见性。** Glass 画面提供给角色，卡片不是。两类读者要看不同的卡片，就是两个 Glass 画面。
 - **瓦片地图。** 见 `map` 卡片。
 - **Edge Relay 中的 Glass 画面。** 它没有界面。
