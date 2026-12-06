@@ -11,7 +11,7 @@ HotLoop Flow 2.2.0 es la versión en la que Flow habla con los PLC, recuerda lo 
 
 La 2.2.0 y todas las versiones posteriores están bajo la Business Source License 1.1 de HotLoop, la misma licencia que el resto de HotLoop. No es una licencia de código abierto y no voy a fingir que lo es. El código de Flow sigue siendo público, así que puede leer cada línea que ejecuta.
 
-- El uso doméstico y de laboratorio es gratuito.
+- El uso doméstico es gratuito.
 - Las escuelas e instituciones educativas acreditadas, las organizaciones sin ánimo de lucro y los organismos públicos lo usan gratis para sus propias operaciones y su misión.
 - El uso empresarial es gratuito cuando pasa por [EmberNet](https://embernet.ai). Es la única vía empresarial.
 - No se concede alojar Flow como servicio, revenderlo ni integrarlo en un producto que usted venda.

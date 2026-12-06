@@ -114,4 +114,4 @@ Die Quadlet-Units von IoT für SQLite und für PostgreSQL wurden unter systemd r
 
 ## Lizenz
 
-HotLoop IoT steht unter dem HotLoop Source License Agreement 1.0. Es ist kostenlos und quelloffen einsehbar, aber keine Open Source im Sinne der OSI. Die Nutzung zu Hause und im Labor ist kostenlos, ebenso die Nutzung durch Schulen, gemeinnützige Organisationen und Behörden für ihren eigenen Betrieb. Siehe [die Lizenzseite](/de/license/) und [HotLoop im Unternehmen nutzen](/de/business/).
+HotLoop IoT steht unter dem HotLoop Source License Agreement 1.0. Es ist kostenlos und quelloffen einsehbar, aber keine Open Source im Sinne der OSI. Die Nutzung zu Hause ist kostenlos, ebenso die Nutzung durch Schulen, gemeinnützige Organisationen und Behörden für ihren eigenen Betrieb. Siehe [die Lizenzseite](/de/license/) und [HotLoop im Unternehmen nutzen](/de/business/).

@@ -37,7 +37,7 @@ Nếu mất khóa dùng để niêm phong thông tin đăng nhập đã lưu, m�
 
 ## Giấy phép
 
-Cascade dùng Business Source License 1.1 (`BUSL-1.1`) của HotLoop, giống phần còn lại của dòng sản phẩm HotLoop. Nó không phải mã nguồn mở và tôi sẽ không giả vờ như vậy. Mỗi phiên bản trở thành GPL-3.0 trở lên bốn năm sau lần đầu được công bố. Dùng tại nhà và trong phòng thí nghiệm là miễn phí, dùng trong sản xuất của trường học, tổ chức phi lợi nhuận và cơ quan nhà nước cũng vậy. Dùng cho doanh nghiệp đi qua EmberNet, nơi đăng ký miễn phí và dùng cho doanh nghiệp cũng miễn phí. Việc lưu trữ như một dịch vụ cho người khác, bán lại và nhúng vào sản phẩm bạn bán không được cấp phép. Tệp `LICENSE` là văn bản pháp lý và thắng mọi tranh cãi với đoạn này.
+Cascade dùng Business Source License 1.1 (`BUSL-1.1`) của HotLoop, giống phần còn lại của dòng sản phẩm HotLoop. Nó không phải mã nguồn mở và tôi sẽ không giả vờ như vậy. Mỗi phiên bản trở thành GPL-3.0 trở lên bốn năm sau lần đầu được công bố. Dùng tại nhà là miễn phí, dùng trong sản xuất của trường học, tổ chức phi lợi nhuận và cơ quan nhà nước cũng vậy. Dùng cho doanh nghiệp đi qua EmberNet, nơi đăng ký miễn phí và dùng cho doanh nghiệp cũng miễn phí. Việc lưu trữ như một dịch vụ cho người khác, bán lại và nhúng vào sản phẩm bạn bán không được cấp phép. Tệp `LICENSE` là văn bản pháp lý và thắng mọi tranh cãi với đoạn này.
 
 ## Những gì chưa có
 

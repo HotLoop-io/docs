@@ -106,4 +106,4 @@ Edge sine Quadlet-enheter er kjørt under systemd, uten root, inkludert en oppda
 
 ## Lisens
 
-HotLoop Edge er under HotLoop Source License Agreement 1.0. Det er gratis og har åpen kildekode å se på, men er ikke åpen kildekode i OSI sin forstand. Bruk hjemme og i laboratorium er gratis, og det samme gjelder skoler, ideelle organisasjoner og offentlige organer for deres egen drift. Se [lisenssiden](/nb/license/) og [Bruke HotLoop i en bedrift](/nb/business/).
+HotLoop Edge er under HotLoop Source License Agreement 1.0. Det er gratis og har åpen kildekode å se på, men er ikke åpen kildekode i OSI sin forstand. Bruk hjemme er gratis, og det samme gjelder skoler, ideelle organisasjoner og offentlige organer for deres egen drift. Se [lisenssiden](/nb/license/) og [Bruke HotLoop i en bedrift](/nb/business/).

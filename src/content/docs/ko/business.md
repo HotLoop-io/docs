@@ -9,7 +9,7 @@ editUrl: false
 
 업무에 HotLoop을 쓰시나요? 라이선스가 이를 어떻게 다루는지, 준비는 어떻게 하는지 안내합니다.
 
-모든 HotLoop 제품은 HotLoop Source License Agreement 1.0을 따릅니다. IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS, HotLoop Transmitter가 해당합니다. HotLoop은 소스가 공개되어 있지만 OSI 기준의 오픈 소스는 아니며, Flow의 소스는 공개되어 있습니다. 가정과 실험실 사용은 무료이고, 학교, 비영리 단체, 정부 기관이 자체 운영에 쓰는 경우도 무료입니다. [라이선스 페이지](/ko/license/)에 자세한 내용이 있으며, 전체 계약이 여기 적힌 내용보다 우선합니다.
+모든 HotLoop 제품은 HotLoop Source License Agreement 1.0을 따릅니다. IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS, HotLoop Transmitter가 해당합니다. HotLoop은 소스가 공개되어 있지만 OSI 기준의 오픈 소스는 아니며, Flow의 소스는 공개되어 있습니다. 가정 사용은 무료이고, 학교, 비영리 단체, 정부 기관이 자체 운영에 쓰는 경우도 무료입니다. [라이선스 페이지](/ko/license/)에 자세한 내용이 있으며, 전체 계약이 여기 적힌 내용보다 우선합니다.
 
 ## 업무용 사용에 해당하는 경우
 

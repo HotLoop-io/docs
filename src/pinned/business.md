@@ -7,7 +7,7 @@ sidebar:
 
 Running HotLoop at work? Here is how the license treats it and how to get set up.
 
-Every HotLoop product is under the HotLoop Source License Agreement 1.0: IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS, and HotLoop Transmitter. HotLoop is source-available, not OSI open source, and Flow's source is public. Home and lab use is free, and so is use by schools, nonprofits and government bodies for their own operations. [The License page](/license/) has the details, and the full agreement wins over anything written here.
+Every HotLoop product is under the HotLoop Source License Agreement 1.0: IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS, and HotLoop Transmitter. HotLoop is source-available, not OSI open source, and Flow's source is public. Home use is free, and so is use by schools, nonprofits and government bodies for their own operations. [The License page](/license/) has the details, and the full agreement wins over anything written here.
 
 ## What counts as business use
 

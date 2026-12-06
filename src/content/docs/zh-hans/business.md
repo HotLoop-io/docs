@@ -9,7 +9,7 @@ editUrl: false
 
 要在工作中运行 HotLoop？这里说明许可证如何处理，以及如何准备。
 
-每款 HotLoop 产品都适用 HotLoop Source License Agreement 1.0：IoT、Edge、Gateway、Edge Relay、Flow、Cascade、HotLoop for CODESYS 和 HotLoop Transmitter。HotLoop 的源代码可供查看，但不是 OSI 意义上的开源，Flow 的源代码是公开的。家庭和实验室使用免费，学校、非营利组织和政府机构为自身运营而使用同样免费。详情见[许可证页面](/zh-hans/license/)，完整协议优先于这里所写的内容。
+每款 HotLoop 产品都适用 HotLoop Source License Agreement 1.0：IoT、Edge、Gateway、Edge Relay、Flow、Cascade、HotLoop for CODESYS 和 HotLoop Transmitter。HotLoop 的源代码可供查看，但不是 OSI 意义上的开源，Flow 的源代码是公开的。家庭使用免费，学校、非营利组织和政府机构为自身运营而使用同样免费。详情见[许可证页面](/zh-hans/license/)，完整协议优先于这里所写的内容。
 
 ## 哪些算商业使用
 

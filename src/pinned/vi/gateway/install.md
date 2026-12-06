@@ -114,4 +114,4 @@ Thêm một thiết bị, khám phá các tag của nó và xem chúng đổ v�
 
 ## Giấy phép
 
-HotLoop Gateway thuộc HotLoop Source License Agreement 1.0. Nó dùng miễn phí và mở mã nguồn để xem, không phải mã nguồn mở theo OSI. Dùng tại nhà và trong phòng thí nghiệm là miễn phí, cũng như việc trường học, tổ chức phi lợi nhuận và cơ quan nhà nước dùng cho hoạt động của chính họ. Xem [trang Giấy phép](/vi/license/) và [Dùng HotLoop trong doanh nghiệp](/vi/business/).
+HotLoop Gateway thuộc HotLoop Source License Agreement 1.0. Nó dùng miễn phí và mở mã nguồn để xem, không phải mã nguồn mở theo OSI. Dùng tại nhà là miễn phí, cũng như việc trường học, tổ chức phi lợi nhuận và cơ quan nhà nước dùng cho hoạt động của chính họ. Xem [trang Giấy phép](/vi/license/) và [Dùng HotLoop trong doanh nghiệp](/vi/business/).

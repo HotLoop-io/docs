@@ -114,4 +114,4 @@ Legg til en enhet, oppdag taggene dens og se dem komme inn. [Protokoller](/nb/io
 
 ## Lisens
 
-HotLoop Gateway er under HotLoop Source License Agreement 1.0. Det er gratis å bruke og har tilgjengelig kildekode, men er ikke åpen kildekode etter OSI. Hjemme- og laboratoriebruk er gratis, og det samme gjelder skoler, ideelle organisasjoner og offentlige organer for egen drift. Se [lisenssiden](/nb/license/) og [Bruke HotLoop i en bedrift](/nb/business/).
+HotLoop Gateway er under HotLoop Source License Agreement 1.0. Det er gratis å bruke og har tilgjengelig kildekode, men er ikke åpen kildekode etter OSI. Hjemmebruk er gratis, og det samme gjelder skoler, ideelle organisasjoner og offentlige organer for egen drift. Se [lisenssiden](/nb/license/) og [Bruke HotLoop i en bedrift](/nb/business/).

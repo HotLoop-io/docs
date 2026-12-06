@@ -31,5 +31,5 @@ Ghi chú đầy đủ nằm trong README: Những gì thay đổi trong 4.16.0, 
 
 - Image `ghcr.io/hotloop-io/hotloop` (trước là `ghcr.io/embernet-ai/industrial-iot`), kho chart `https://hotloop.io/hotloop`, chart `hotloop` (trước là `industrial-iot`), và mọi biến `IIOT_` đổi thành `HOTLOOP_`.
 - Tên chart nằm trong các selector của workload, thứ mà Kubernetes không đổi tại chỗ. Giữ nguyên tên release và namespace, rồi làm như sau: `pg_dump` cơ sở dữ liệu; xóa Deployment cũ (`<release>`) và StatefulSet (`<release>-postgresql`), việc này để nguyên volume cơ sở dữ liệu; chạy `helm upgrade <release> hotloop/hotloop -f your-4.3.1-values.yaml`. Không dùng `--reuse-values`. Đổi tên mọi `IIOT_` trong `extraEnv` và bỏ phần ghi đè `image.repository`. Pod cơ sở dữ liệu mới gắn volume cũ và Gateway chuyển đổi nó lên bản mới khi khởi động.
-- Giấy phép: điều khoản riêng của HotLoop, không phải điều khoản đi kèm 4.3.1. Miễn phí cho gia đình và phòng thí nghiệm; doanh nghiệp đăng ký miễn phí qua EmberNet. Điều khoản hiện hành nằm trong LICENSE.
+- Giấy phép: điều khoản riêng của HotLoop, không phải điều khoản đi kèm 4.3.1. Miễn phí cho gia đình; doanh nghiệp đăng ký miễn phí qua EmberNet. Điều khoản hiện hành nằm trong LICENSE.
 - Có đăng nhập, quyền ghi mặc định tắt, và múi giờ không tải được sẽ dừng quá trình khởi động thay vì chạy tiếp bằng UTC.

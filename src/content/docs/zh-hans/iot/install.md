@@ -116,4 +116,4 @@ IoT 的 SQLite 和 PostgreSQL Quadlet 单元已用提交的文件在 systemd 下
 
 ## 许可
 
-HotLoop IoT 使用 HotLoop Source License Agreement 1.0。它免费使用，源代码可查看，但不是 OSI 定义的开源。家庭和实验室使用免费，学校、非营利组织和政府机构为自身运营使用也免费。参见[许可页面](/zh-hans/license/)和[在企业中使用 HotLoop](/zh-hans/business/)。
+HotLoop IoT 使用 HotLoop Source License Agreement 1.0。它免费使用，源代码可查看，但不是 OSI 定义的开源。家庭使用免费，学校、非营利组织和政府机构为自身运营使用也免费。参见[许可页面](/zh-hans/license/)和[在企业中使用 HotLoop](/zh-hans/business/)。

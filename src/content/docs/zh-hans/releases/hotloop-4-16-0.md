@@ -31,5 +31,5 @@ sidebar:
 
 - 镜像 `ghcr.io/hotloop-io/hotloop`(原为 `ghcr.io/embernet-ai/industrial-iot`),chart 仓库 `https://hotloop.io/hotloop`,chart `hotloop`(原为 `industrial-iot`),每个 `IIOT_` 变量都改为 `HOTLOOP_`。
 - chart 名称写在工作负载的 selector 里,Kubernetes 不能原地修改。保留 release 名称和 namespace,然后:对数据库执行 `pg_dump`;删除旧的 Deployment(`<release>`)和 StatefulSet(`<release>-postgresql`),数据库卷会原样保留;执行 `helm upgrade <release> hotloop/hotloop -f your-4.3.1-values.yaml`。不要用 `--reuse-values`。把 `extraEnv` 里的每个 `IIOT_` 改名,并去掉对 `image.repository` 的覆盖。新的数据库 pod 会挂载旧卷,Gateway 在启动时把它迁移到新版本。
-- 许可证:HotLoop 自己的许可条款,不是 4.3.1 附带的那一份。家庭和实验室使用免费;企业通过 EmberNet 免费注册。当前条款见 LICENSE。
+- 许可证:HotLoop 自己的许可条款,不是 4.3.1 附带的那一份。家庭使用免费;企业通过 EmberNet 免费注册。当前条款见 LICENSE。
 - 现在有了登录,写入默认关闭,时区加载失败时会停止启动,而不是继续按 UTC 运行。

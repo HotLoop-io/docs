@@ -45,7 +45,7 @@
   "f.helm": "k3s 和 Helm",
   "f.quadlet": "Podman Quadlet",
   "f.auto": ":stable 自动更新",
-  "f.line": "每款 HotLoop 产品都适用 HotLoop Source License Agreement 1.0。家庭和实验室使用免费。<a href=\"/business/\">在工厂使用 HotLoop</a>。",
+  "f.line": "每款 HotLoop 产品都适用 HotLoop Source License Agreement 1.0。家庭使用免费。<a href=\"/business/\">在工厂使用 HotLoop</a>。",
   "pk.line": "{line} 产品线",
   "pk.ver": "版本 {v}",
   "pk.chart": "Chart {v}",

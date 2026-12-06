@@ -31,7 +31,7 @@ What changed in 4.18.10.
   what hasn't changed, and a counter two processes hammer no longer refuses the
   one that keeps losing.
 - **The license changed.** All four products are under HotLoop's Business
-  Source License 1.1 now. Home and lab use is free, so is use by schools,
+  Source License 1.1 now. Home use is free, so is use by schools,
   nonprofits and government, and business use goes through EmberNet. Each
   version turns into GPL-3.0 or later four years after it first goes out.
   It is not open source until then, and I'm not going to pretend it is.

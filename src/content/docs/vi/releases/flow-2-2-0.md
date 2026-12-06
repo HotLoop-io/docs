@@ -11,7 +11,7 @@ HotLoop Flow 2.2.0 là bản phát hành mà Flow nói chuyện với các PLC, 
 
 2.2.0 và mọi bản phát hành sau nó theo Business Source License 1.1 của HotLoop, cùng giấy phép với phần còn lại của HotLoop. Đó không phải là giấy phép nguồn mở và tôi sẽ không giả vờ là vậy. Mã nguồn của Flow vẫn công khai, nên bạn đọc được từng dòng mà bạn chạy.
 
-- Dùng tại nhà và trong phòng thí nghiệm là miễn phí.
+- Dùng tại nhà là miễn phí.
 - Trường học và cơ sở giáo dục được công nhận, tổ chức phi lợi nhuận và cơ quan nhà nước dùng miễn phí cho hoạt động và sứ mệnh của chính họ.
 - Dùng cho kinh doanh là miễn phí khi chạy qua [EmberNet](https://embernet.ai). Đó là con đường kinh doanh duy nhất.
 - Việc lưu trữ Flow như một dịch vụ, bán lại và nhúng vào sản phẩm bạn bán không được cấp phép.
