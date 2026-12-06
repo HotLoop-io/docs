@@ -108,4 +108,4 @@ The Edge Quadlet units have been run under systemd, rootless, including an updat
 
 ## License
 
-HotLoop Edge is under the HotLoop Source License Agreement 1.0. It is free to use and source-available, not OSI open source. Home and lab use is free, and so is use by schools, nonprofits and government bodies for their own operations. See [the License page](/license/) and [Using HotLoop in a business](/business/).
+HotLoop Edge is under the HotLoop Source License Agreement 1.0. It is free to use and source-available, not OSI open source. Home use is free, and so is use by schools, nonprofits and government bodies for their own operations. See [the License page](/license/) and [Using HotLoop in a business](/business/).

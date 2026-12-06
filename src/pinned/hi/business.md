@@ -7,7 +7,7 @@ sidebar:
 
 काम पर HotLoop चला रहे हैं? लाइसेंस इसे कैसे देखता है और तैयारी कैसे करें, यहां है।
 
-हर HotLoop उत्पाद HotLoop Source License Agreement 1.0 के अंतर्गत है: IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS और HotLoop Transmitter। HotLoop का स्रोत उपलब्ध है, पर वह OSI के अर्थ में ओपन सोर्स नहीं है, और Flow का स्रोत सार्वजनिक है। घर और लैब में उपयोग मुफ़्त है, और स्कूलों, गैर-लाभकारी संस्थाओं और सरकारी निकायों द्वारा अपने संचालन के लिए उपयोग भी मुफ़्त है। [लाइसेंस पृष्ठ](/hi/license/) में विवरण हैं, और पूरा समझौता यहां लिखे से ऊपर है।
+हर HotLoop उत्पाद HotLoop Source License Agreement 1.0 के अंतर्गत है: IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS और HotLoop Transmitter। HotLoop का स्रोत उपलब्ध है, पर वह OSI के अर्थ में ओपन सोर्स नहीं है, और Flow का स्रोत सार्वजनिक है। घर में उपयोग मुफ़्त है, और स्कूलों, गैर-लाभकारी संस्थाओं और सरकारी निकायों द्वारा अपने संचालन के लिए उपयोग भी मुफ़्त है। [लाइसेंस पृष्ठ](/hi/license/) में विवरण हैं, और पूरा समझौता यहां लिखे से ऊपर है।
 
 ## क्या व्यावसायिक उपयोग माना जाता है
 

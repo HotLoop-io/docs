@@ -116,4 +116,4 @@ sudo systemctl enable --now podman-auto-update.timer
 
 ## 라이선스
 
-HotLoop Gateway는 HotLoop Source License Agreement 1.0을 따릅니다. 무료로 사용할 수 있고 소스가 공개되어 있지만 OSI 오픈 소스는 아닙니다. 가정과 실험실에서의 사용은 무료이며, 학교, 비영리 단체, 정부 기관이 자체 운영에 쓰는 것도 무료입니다. [라이선스 페이지](/ko/license/)와 [기업에서 HotLoop 사용하기](/ko/business/)를 보세요.
+HotLoop Gateway는 HotLoop Source License Agreement 1.0을 따릅니다. 무료로 사용할 수 있고 소스가 공개되어 있지만 OSI 오픈 소스는 아닙니다. 가정에서의 사용은 무료이며, 학교, 비영리 단체, 정부 기관이 자체 운영에 쓰는 것도 무료입니다. [라이선스 페이지](/ko/license/)와 [기업에서 HotLoop 사용하기](/ko/business/)를 보세요.

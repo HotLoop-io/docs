@@ -108,4 +108,4 @@ Edge 的 Quadlet 单元已在 systemd 下以非 root 方式运行过，包括一
 
 ## 许可
 
-HotLoop Edge 使用 HotLoop Source License Agreement 1.0。它免费使用，源代码可查看，但不是 OSI 定义的开源。家庭和实验室使用免费，学校、非营利组织和政府机构为自身运营使用也免费。参见[许可页面](/zh-hans/license/)和[在企业中使用 HotLoop](/zh-hans/business/)。
+HotLoop Edge 使用 HotLoop Source License Agreement 1.0。它免费使用，源代码可查看，但不是 OSI 定义的开源。家庭使用免费，学校、非营利组织和政府机构为自身运营使用也免费。参见[许可页面](/zh-hans/license/)和[在企业中使用 HotLoop](/zh-hans/business/)。

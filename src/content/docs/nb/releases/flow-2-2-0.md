@@ -11,7 +11,7 @@ HotLoop Flow 2.2.0 er utgivelsen der Flow snakker med PLS-ene, husker hva den vi
 
 2.2.0 og hver utgivelse etter den er under HotLoops Business Source License 1.1, samme lisens som resten av HotLoop. Det er ikke en åpen kildekode-lisens, og jeg skal ikke late som det. Kildekoden til Flow er fortsatt offentlig, så du kan lese hver linje du kjører.
 
-- Bruk hjemme og i laboratorium er gratis.
+- Bruk hjemme er gratis.
 - Akkrediterte skoler og utdanningsinstitusjoner, ideelle organisasjoner og offentlige organer bruker den gratis til sin egen drift og sitt oppdrag.
 - Forretningsbruk er gratis når den går gjennom [EmberNet](https://embernet.ai). Det er den eneste forretningsveien.
 - Å drifte Flow som en tjeneste, videreselge den og bygge den inn i et produkt du selger er ikke tillatt.

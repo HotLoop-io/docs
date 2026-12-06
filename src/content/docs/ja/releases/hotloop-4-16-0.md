@@ -31,5 +31,5 @@ sidebar:
 
 - イメージは `ghcr.io/hotloop-io/hotloop`(以前は `ghcr.io/embernet-ai/industrial-iot`)、チャートリポジトリは `https://hotloop.io/hotloop`、チャートは `hotloop`(以前は `industrial-iot`)で、すべての `IIOT_` 変数が `HOTLOOP_` になります。
 - チャート名はワークロードの selector に含まれており、Kubernetes はその場では変更できません。リリース名と namespace は変えずに、次の手順で進めます。データベースを `pg_dump` する。古い Deployment(`<release>`)と StatefulSet(`<release>-postgresql`)を削除する(データベースのボリュームはそのまま残ります)。`helm upgrade <release> hotloop/hotloop -f your-4.3.1-values.yaml` を実行する。`--reuse-values` は使いません。`extraEnv` の `IIOT_` はすべて名前を変え、`image.repository` の上書きは削除します。新しいデータベース pod が古いボリュームをマウントし、Gateway が起動時にそれを新しい形へ移行します。
-- ライセンス:4.3.1 に付属していた条件ではなく、HotLoop 独自のライセンス条件です。家庭とラボでの利用は無料で、企業は EmberNet から無料で登録できます。現在の条件は LICENSE にあります。
+- ライセンス:4.3.1 に付属していた条件ではなく、HotLoop 独自のライセンス条件です。家庭での利用は無料で、企業は EmberNet から無料で登録できます。現在の条件は LICENSE にあります。
 - ログインが加わり、書き込みは既定でオフ、タイムゾーンを読み込めない場合は UTC で動かし続けずに起動を止めます。

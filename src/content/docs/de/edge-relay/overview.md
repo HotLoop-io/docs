@@ -47,4 +47,4 @@ Setzen Sie es in einem Werk ein? [HotLoop im Unternehmen nutzen](/de/business/) 
 
 ## Lizenz
 
-Das Edge Relay steht unter dem HotLoop Source License Agreement 1.0, wie jedes HotLoop-Produkt. Es ist kostenlos und quelloffen einsehbar, aber keine Open Source im Sinne der OSI, und jede Version wird vier Jahre nach ihrem Release zu AGPL-3.0 oder später. Die Nutzung zu Hause und im Labor ist kostenlos, ebenso die Nutzung durch Schulen, gemeinnützige Organisationen und Behörden für ihren eigenen Betrieb. [Die Lizenzseite](/de/license/) hat den Text.
+Das Edge Relay steht unter dem HotLoop Source License Agreement 1.0, wie jedes HotLoop-Produkt. Es ist kostenlos und quelloffen einsehbar, aber keine Open Source im Sinne der OSI, und jede Version wird vier Jahre nach ihrem Release zu AGPL-3.0 oder später. Die Nutzung zu Hause ist kostenlos, ebenso die Nutzung durch Schulen, gemeinnützige Organisationen und Behörden für ihren eigenen Betrieb. [Die Lizenzseite](/de/license/) hat den Text.

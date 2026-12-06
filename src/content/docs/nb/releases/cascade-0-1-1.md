@@ -37,7 +37,7 @@ Mister du nøkkelen som forsegler lagret legitimasjon, blir all lagret legitimas
 
 ## Lisens
 
-Cascade er under HotLoops Business Source License 1.1 (`BUSL-1.1`), som resten av HotLoop-familien. Det er ikke åpen kildekode, og jeg skal ikke late som det er det. Hver versjon blir til GPL-3.0 eller nyere fire år etter at den først ble gjort offentlig. Bruk hjemme og i laboratorium er gratis, og det samme gjelder produksjonsbruk i skoler, ideelle organisasjoner og offentlig sektor. Næringsbruk går via EmberNet, hvor registrering er gratis og næringsbruk også er det. Å drifte det som tjeneste for andre, selge det videre og bygge det inn i noe du selger er ikke tillatt. Filen `LICENSE` er den juridiske teksten og vinner enhver uenighet med dette avsnittet.
+Cascade er under HotLoops Business Source License 1.1 (`BUSL-1.1`), som resten av HotLoop-familien. Det er ikke åpen kildekode, og jeg skal ikke late som det er det. Hver versjon blir til GPL-3.0 eller nyere fire år etter at den først ble gjort offentlig. Bruk hjemme er gratis, og det samme gjelder produksjonsbruk i skoler, ideelle organisasjoner og offentlig sektor. Næringsbruk går via EmberNet, hvor registrering er gratis og næringsbruk også er det. Å drifte det som tjeneste for andre, selge det videre og bygge det inn i noe du selger er ikke tillatt. Filen `LICENSE` er den juridiske teksten og vinner enhver uenighet med dette avsnittet.
 
 ## Det som ikke er her ennå
 

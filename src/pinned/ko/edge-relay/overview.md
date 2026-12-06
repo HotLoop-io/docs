@@ -45,4 +45,4 @@ Edge Relay는 실제 Mosquitto 브로커를 상대로 끝까지 실행해 보았
 
 ## 라이선스
 
-Edge Relay는 모든 HotLoop 제품처럼 HotLoop Source License Agreement 1.0을 따릅니다. 무료로 쓸 수 있고 소스를 볼 수 있지만 OSI 오픈 소스는 아니며, 각 버전은 릴리스 4년 뒤 AGPL-3.0 이상으로 전환됩니다. 가정과 실험실 사용은 무료이고, 학교, 비영리 단체, 정부 기관이 자체 운영에 쓰는 것도 무료입니다. 본문은 [라이선스 페이지](/ko/license/)에 있습니다.
+Edge Relay는 모든 HotLoop 제품처럼 HotLoop Source License Agreement 1.0을 따릅니다. 무료로 쓸 수 있고 소스를 볼 수 있지만 OSI 오픈 소스는 아니며, 각 버전은 릴리스 4년 뒤 AGPL-3.0 이상으로 전환됩니다. 가정 사용은 무료이고, 학교, 비영리 단체, 정부 기관이 자체 운영에 쓰는 것도 무료입니다. 본문은 [라이선스 페이지](/ko/license/)에 있습니다.

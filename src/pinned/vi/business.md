@@ -7,7 +7,7 @@ sidebar:
 
 Bạn chạy HotLoop ở nơi làm việc? Đây là cách giấy phép xử lý và cách chuẩn bị.
 
-Mọi sản phẩm HotLoop đều theo HotLoop Source License Agreement 1.0: IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS và HotLoop Transmitter. HotLoop có mã nguồn mở để xem nhưng không phải mã nguồn mở theo OSI, và mã nguồn của Flow là công khai. Dùng tại nhà và trong phòng thí nghiệm là miễn phí, trường học, tổ chức phi lợi nhuận và cơ quan nhà nước dùng cho hoạt động của chính họ cũng vậy. [Trang Giấy phép](/vi/license/) có chi tiết, và toàn văn thỏa thuận được ưu tiên hơn những gì viết ở đây.
+Mọi sản phẩm HotLoop đều theo HotLoop Source License Agreement 1.0: IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS và HotLoop Transmitter. HotLoop có mã nguồn mở để xem nhưng không phải mã nguồn mở theo OSI, và mã nguồn của Flow là công khai. Dùng tại nhà là miễn phí, trường học, tổ chức phi lợi nhuận và cơ quan nhà nước dùng cho hoạt động của chính họ cũng vậy. [Trang Giấy phép](/vi/license/) có chi tiết, và toàn văn thỏa thuận được ưu tiên hơn những gì viết ở đây.
 
 ## Những gì được tính là dùng cho doanh nghiệp
 

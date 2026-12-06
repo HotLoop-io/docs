@@ -37,7 +37,7 @@ Si vous perdez la clé qui scelle les identifiants stockés, tous deviennent ill
 
 ## Licence
 
-Cascade est sous la Business Source License 1.1 (`BUSL-1.1`) de HotLoop, comme le reste de la gamme HotLoop. Ce n'est pas de l'open source et je ne vais pas faire semblant. Chaque version devient GPL-3.0 ou ultérieure quatre ans après sa première publication. L'usage domestique et en laboratoire est gratuit, tout comme l'usage en production par les écoles, les associations à but non lucratif et les administrations. L'usage professionnel passe par EmberNet, où l'inscription est gratuite, tout comme l'usage professionnel. L'hébergement en tant que service pour des tiers, la revente et l'intégration dans un produit que vous vendez ne sont pas accordés. Le fichier `LICENSE` est le texte juridique et il l'emporte sur ce paragraphe.
+Cascade est sous la Business Source License 1.1 (`BUSL-1.1`) de HotLoop, comme le reste de la gamme HotLoop. Ce n'est pas de l'open source et je ne vais pas faire semblant. Chaque version devient GPL-3.0 ou ultérieure quatre ans après sa première publication. L'usage domestique est gratuit, tout comme l'usage en production par les écoles, les associations à but non lucratif et les administrations. L'usage professionnel passe par EmberNet, où l'inscription est gratuite, tout comme l'usage professionnel. L'hébergement en tant que service pour des tiers, la revente et l'intégration dans un produit que vous vendez ne sont pas accordés. Le fichier `LICENSE` est le texte juridique et il l'emporte sur ce paragraphe.
 
 ## Ce qui n'est pas encore là
 

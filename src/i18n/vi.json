@@ -45,7 +45,7 @@
   "f.helm": "k3s và Helm",
   "f.quadlet": "Podman Quadlet",
   "f.auto": "Tự động cập nhật của :stable",
-  "f.line": "Mọi sản phẩm HotLoop đều theo HotLoop Source License Agreement 1.0. Miễn phí cho gia đình và phòng thí nghiệm. <a href=\"/business/\">Dùng HotLoop tại nhà máy</a>.",
+  "f.line": "Mọi sản phẩm HotLoop đều theo HotLoop Source License Agreement 1.0. Miễn phí cho gia đình. <a href=\"/business/\">Dùng HotLoop tại nhà máy</a>.",
   "pk.line": "Dòng {line}",
   "pk.ver": "Phiên bản {v}",
   "pk.chart": "Chart {v}",

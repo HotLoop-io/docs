@@ -45,7 +45,7 @@
   "f.helm": "k3s et Helm",
   "f.quadlet": "Podman Quadlet",
   "f.auto": "La mise à jour automatique de :stable",
-  "f.line": "Chaque produit HotLoop est sous le HotLoop Source License Agreement 1.0. Gratuit pour la maison et le laboratoire. <a href=\"/business/\">Utiliser HotLoop dans une usine</a>.",
+  "f.line": "Chaque produit HotLoop est sous le HotLoop Source License Agreement 1.0. Gratuit pour la maison. <a href=\"/business/\">Utiliser HotLoop dans une usine</a>.",
   "pk.line": "Ligne {line}",
   "pk.ver": "Version {v}",
   "pk.chart": "Chart {v}",

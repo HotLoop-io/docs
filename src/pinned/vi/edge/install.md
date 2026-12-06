@@ -106,4 +106,4 @@ Các unit Quadlet của Edge đã chạy dưới systemd, không root, gồm c�
 
 ## Giấy phép
 
-HotLoop Edge theo HotLoop Source License Agreement 1.0. Nó miễn phí và có mã nguồn để xem, không phải mã nguồn mở theo OSI. Dùng tại nhà và trong phòng thí nghiệm là miễn phí, cũng như việc trường học, tổ chức phi lợi nhuận và cơ quan nhà nước dùng cho hoạt động của chính họ. Xem [trang giấy phép](/vi/license/) và [Dùng HotLoop trong doanh nghiệp](/vi/business/).
+HotLoop Edge theo HotLoop Source License Agreement 1.0. Nó miễn phí và có mã nguồn để xem, không phải mã nguồn mở theo OSI. Dùng tại nhà là miễn phí, cũng như việc trường học, tổ chức phi lợi nhuận và cơ quan nhà nước dùng cho hoạt động của chính họ. Xem [trang giấy phép](/vi/license/) và [Dùng HotLoop trong doanh nghiệp](/vi/business/).

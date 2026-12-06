@@ -60,4 +60,4 @@ Yes. Choose the .vi in the Flow editor Import dialog. FlowLab reads the front pa
 
 ### Is there a free LabVIEW alternative for Linux?
 
-Yes. FlowLab runs on Linux and opens in a browser. Home and lab use of HotLoop is free, and so is use by schools, nonprofits and government bodies. Business use goes through EmberNet, where it is free as well.
+Yes. FlowLab runs on Linux and opens in a browser. Home use of HotLoop is free, and so is use by schools, nonprofits and government bodies. Business use goes through EmberNet, where it is free as well.

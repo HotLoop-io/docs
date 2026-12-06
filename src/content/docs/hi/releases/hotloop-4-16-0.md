@@ -31,5 +31,5 @@ sidebar:
 
 - इमेज `ghcr.io/hotloop-io/hotloop` (पहले `ghcr.io/embernet-ai/industrial-iot`), चार्ट रिपॉज़िटरी `https://hotloop.io/hotloop`, चार्ट `hotloop` (पहले `industrial-iot`), और हर `IIOT_` वेरिएबल `HOTLOOP_` हो जाता है।
 - चार्ट का नाम वर्कलोड selectors में है, जिसे Kubernetes यथास्थान नहीं बदलता। release का नाम और namespace वही रखें, फिर: डेटाबेस का `pg_dump` लें; पुराने Deployment (`<release>`) और StatefulSet (`<release>-postgresql`) को हटाएँ, जिससे डेटाबेस वॉल्यूम जहाँ है वहीं रहता है; `helm upgrade <release> hotloop/hotloop -f your-4.3.1-values.yaml` चलाएँ। `--reuse-values` के साथ नहीं। `extraEnv` में हर `IIOT_` का नाम बदलें और `image.repository` का ओवरराइड हटा दें। नया डेटाबेस pod पुराना वॉल्यूम माउंट करता है और Gateway शुरू होते समय उसे आगे माइग्रेट कर देता है।
-- लाइसेंस: HotLoop की अपनी लाइसेंस शर्तें, वे नहीं जो 4.3.1 के साथ आई थीं। घर और लैब के उपयोग के लिए मुफ़्त; कंपनियाँ EmberNet के ज़रिए मुफ़्त साइन अप करती हैं। मौजूदा शर्तें LICENSE में हैं।
+- लाइसेंस: HotLoop की अपनी लाइसेंस शर्तें, वे नहीं जो 4.3.1 के साथ आई थीं। घर के उपयोग के लिए मुफ़्त; कंपनियाँ EmberNet के ज़रिए मुफ़्त साइन अप करती हैं। मौजूदा शर्तें LICENSE में हैं।
 - अब लॉगिन है, राइट डिफ़ॉल्ट रूप से बंद हैं, और जो टाइमज़ोन लोड नहीं होता वह UTC पर चलते रहने की जगह स्टार्टअप रोक देता है।

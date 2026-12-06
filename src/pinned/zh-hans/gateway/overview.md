@@ -101,4 +101,4 @@ HotLoop 是一套代码，作为四个产品发布，全部从同一个标签一
 
 ## 许可
 
-HotLoop Gateway 采用 HotLoop Source License Agreement 1.0，与所有 HotLoop 产品一样。它可免费使用且源码可见，不是 OSI 定义的开源，每个版本在发布四年后转为 AGPL-3.0 或更高版本。家庭和实验室使用免费，学校、非营利组织和政府机构用于自身运营也免费。没有许可证密钥，运行时也不会解锁任何东西。[许可证页面](/zh-hans/license/)有全文，[在企业中使用 HotLoop](/zh-hans/business/)讲了在工作中运行它的两种方式。
+HotLoop Gateway 采用 HotLoop Source License Agreement 1.0，与所有 HotLoop 产品一样。它可免费使用且源码可见，不是 OSI 定义的开源，每个版本在发布四年后转为 AGPL-3.0 或更高版本。家庭使用免费，学校、非营利组织和政府机构用于自身运营也免费。没有许可证密钥，运行时也不会解锁任何东西。[许可证页面](/zh-hans/license/)有全文，[在企业中使用 HotLoop](/zh-hans/business/)讲了在工作中运行它的两种方式。

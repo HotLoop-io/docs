@@ -106,4 +106,4 @@ Edge Quadlet 유닛은 루트 없이 systemd에서 실행해 보았으며, 마�
 
 ## 라이선스
 
-HotLoop Edge는 HotLoop Source License Agreement 1.0을 따릅니다. 무료로 쓸 수 있고 소스를 볼 수 있지만 OSI 오픈 소스는 아닙니다. 가정과 실험실 사용은 무료이고, 학교, 비영리 단체, 정부 기관이 자체 운영에 쓰는 것도 무료입니다. [라이선스 페이지](/ko/license/)와 [기업에서 HotLoop 사용하기](/ko/business/)를 보세요.
+HotLoop Edge는 HotLoop Source License Agreement 1.0을 따릅니다. 무료로 쓸 수 있고 소스를 볼 수 있지만 OSI 오픈 소스는 아닙니다. 가정 사용은 무료이고, 학교, 비영리 단체, 정부 기관이 자체 운영에 쓰는 것도 무료입니다. [라이선스 페이지](/ko/license/)와 [기업에서 HotLoop 사용하기](/ko/business/)를 보세요.

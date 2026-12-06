@@ -116,4 +116,4 @@ IoTs Quadlet-enheter for SQLite og PostgreSQL er kjørt under systemd, uten root
 
 ## Lisens
 
-HotLoop IoT er under HotLoop Source License Agreement 1.0. Det er gratis og har åpen kildekode å se på, men er ikke åpen kildekode i OSI sin forstand. Bruk hjemme og i laboratorium er gratis, og det samme gjelder skoler, ideelle organisasjoner og offentlige organer for deres egen drift. Se [lisenssiden](/nb/license/) og [Bruke HotLoop i en bedrift](/nb/business/).
+HotLoop IoT er under HotLoop Source License Agreement 1.0. Det er gratis og har åpen kildekode å se på, men er ikke åpen kildekode i OSI sin forstand. Bruk hjemme er gratis, og det samme gjelder skoler, ideelle organisasjoner og offentlige organer for deres egen drift. Se [lisenssiden](/nb/license/) og [Bruke HotLoop i en bedrift](/nb/business/).
