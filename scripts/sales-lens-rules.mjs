@@ -666,3 +666,54 @@ The text styles, fonts and colors of the CODESYS style are HotLoop's: the screen
 follows HotLoop's theme.` },
   { sub: [/^## What does not come across$/m, '## How the rest comes across'] });
 
+
+// Pages that came into the manifest on 2026-12-06 (bead 3cf04d): serial and text protocols, Arduino, ONVIF, Shelly, the home pack, the Home Assistant import, Perspective import and a CODESYS PLC's own alarms.
+add('iot/serial-protocols',
+  { sub: [/The script is Lua 5\.3, run by \[golua\][\s\S]*?`string\.unpack`\)\./, 'The script is Lua 5.3, run by a Lua written in Go, with no cgo and no C library. Lua 5.3 has what a protocol needs: 64-bit integers, bit operators, `string.pack` and `string.unpack`. Every call into a script gets a budget of CPU ticks, memory and wall-clock time. The VM stops it the moment any is spent, wherever it is: a `while true do end`, a pattern match that never ends, a string doubled until the box runs out. The error says which. The frame is lost, and the driver and every other connection stay up.'] },
+  { drop: /^EmberNet's App Store review is the signing step/ },
+  { rewrite: 'What ships', text: `Every definition ships with test vectors that must pass. About twenty-five families are in the box:
+
+| Family | How it speaks |
+|---|---|
+| Denon AVR (\`denon-avr-telnet\`) | ASCII, CR, TCP 23 |
+| Marantz AVR (\`marantz-avr-telnet\`) | the same command set as Denon |
+| Onkyo, Integra, Pioneer (\`onkyo-eiscp\`) | eISCP, TCP 60128, a 16 byte header, a short script |
+| Yamaha YNCA (\`yamaha-ynca\`) | \`@SUBUNIT:FUNCTION=VALUE\`, CRLF, TCP 50000 |
+| PJLink (\`pjlink\`) | ASCII, TCP 4352, with the md5 password handshake |
+| Epson ESC/VP21 (\`epson-escvp21\`) | ASCII, CR, RS-232 |
+| Sony ADCP (\`sony-adcp-projector\`) | ASCII, TCP 53595 |
+| BenQ (\`benq-projector-rs232\`) | \`\\r*pow=on#\\r\` |
+| Sony Bravia (\`sony-bravia-simple-ip\`) | Simple IP, 24 byte lines, TCP 20060 |
+| LG commercial (\`lg-commercial-display\`) | \`ka 00 01\`, replies end in \`x\` |
+| Samsung MDC (\`samsung-mdc\`) | binary, 0xAA, a sum, a script |
+| Lutron Integration (\`lutron-integration\`) | \`#OUTPUT,3,1,75\`, telnet login |
+| Global Cache iTach (\`globalcache-itach\`) | ASCII, TCP 4998 |
+| Russound RIO (\`russound-rio\`) | \`GET\`/\`SET\`/\`WATCH\`, TCP 9621 |
+| Nuvo Grand Concerto (\`nuvo-grand-concerto\`) | \`*Z1VOL33\`, \`#Z1,ON,SRC4,VOL60\`, 57600 |
+| Pentair IntelliCenter (\`pentair-intellicenter\`) | newline-delimited JSON, TCP 6681, a script |
+| Jandy AquaLink RS (\`jandy-aqualink-rs\`) | \`#POOLTMP ?\` and \`!00 POOLTMP = 75 F\` on the RS Serial Adapter |
+| CoolMasterNet (\`coolmasternet\`) | \`ls2\`, \`on L1.100\` |
+| Elk M1 (\`elk-m1\`) | \`06as0066\`, a length and a two digit check, a script |
+| DSC IT-100 (\`dsc-it100\`) | three digit commands, a two digit check |
+| Extron SIS (\`extron-sis\`) | \`2!\`, \`In2 All\` |
+| Kramer Protocol 3000 (\`kramer-protocol-3000\`) | \`#ROUTE 1,1,2\`, \`~01@ROUTE 1,1,2 OK\` |
+| Victron VE.Direct (\`victron-vedirect\`) | text mode, a field a line |
+| Anthem MRX (\`anthem-mrx\`) | \`Z1POW1;\` |
+| Rotel (\`rotel-ascii\`) | \`power_on!\`, \`power=on$\` |
+
+Anything else that speaks text or simple frames is a definition you write in the editor, against the device. The transports have been run against software that somebody else wrote: see [Text and serial protocols](/iot/protocols/).` },
+  { section: 'Not in this release' });
+add('iot/codesys-alarms',
+  { sub: [ws('A 4.22 runtime was read stamping 100 nanosecond steps since 1601, as a Windows file time is (lab, 2026-11-21).'), 'A 4.22 runtime stamps 100 nanosecond steps since 1601, as a Windows file time does.'] },
+  { rewrite: 'Proved on', text: `A real CODESYS Control for Linux SL 4.22.0.0 runtime with an Alarm Configuration of two digital alarms, an alarm class with the \`ACK_REP_ACK\` method, and the HotLoop Alarms library installed the way a customer has it. The first alarm ran the whole path. HotLoop raised it when its variable tripped. An acknowledge in HotLoop read back as active and acknowledged in the PLC's table. After the reset, HotLoop showed it waiting for its confirm. A confirm in HotLoop emptied the PLC's table, and HotLoop showed normal. The second alarm ran the other order.` },
+  { sub: [/^## Proved on$/m, '## What it has been run against'] });
+add('iot/home-pack', { section: 'Not here yet' });
+add('iot/home-assistant-import',
+  { cut: /The\s+native\s+drivers\s+for\s+those\s+radios\s+are\s+on\s+the\s+roadmap\./ },
+  { sub: [ws('A backup taken with a password is encrypted, and this release does not read it. Take one without a password in Home Assistant and import that.'), 'A backup taken with a password is encrypted. Take one without a password in Home Assistant and import that.'] });
+add('iot/perspective-import',
+  { sub: [/^## What is not carried$/m, '## What the import leaves behind'] },
+  // A line that starts with the word import reads as a module import to the translation tools, so the sentence is joined.
+  { sub: [/and an\nimport with any problem saves nothing\./, 'and an import with any problem saves nothing.'] });
+// These pages link into the HTTP API, authentication, dashboards and protocols pages. A link that lands on a heading goes to the page until that heading is on the page, so a reader never lands on nothing.
+GLOBAL.push({ sub: [/\]\((\/iot\/(?:api|authentication|dashboards|protocols)\/)#[a-z0-9-]+\)/g, ']($1)'], only: /^iot\/(?:home-pack|perspective-import|home-assistant-import|serial-protocols)$/ });

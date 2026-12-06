@@ -324,6 +324,10 @@
     "Grade": 1,
     "SentenceLength": 31
   },
+  "iot/codesys-alarms": {
+    "Grade": 1,
+    "SentenceLength": 15
+  },
   "iot/codesys-screen-import": {
     "Grade": 1,
     "SentenceLength": 27
@@ -342,11 +346,20 @@
     "Grade": 1,
     "SentenceLength": 39
   },
+  "iot/firmata": {
+    "SentenceLength": 7
+  },
   "iot/helpers": {
     "SentenceLength": 34
   },
   "iot/historian-targets": {
     "SentenceLength": 52
+  },
+  "iot/home-assistant-import": {
+    "SentenceLength": 11
+  },
+  "iot/home-pack": {
+    "SentenceLength": 7
   },
   "iot/install": {
     "SentenceLength": 19
@@ -380,8 +393,15 @@
     "SentenceLength": 138,
     "Lawyering": 2
   },
+  "iot/onvif": {
+    "Grade": 1,
+    "SentenceLength": 7
+  },
   "iot/overview": {
     "SentenceLength": 8
+  },
+  "iot/perspective-import": {
+    "SentenceLength": 15
   },
   "iot/protocols": {
     "Grade": 1,
@@ -395,6 +415,13 @@
   },
   "iot/scripts": {
     "SentenceLength": 36
+  },
+  "iot/serial-protocols": {
+    "Grade": 1,
+    "SentenceLength": 29
+  },
+  "iot/shelly": {
+    "SentenceLength": 6
   },
   "iot/sun": {
     "SentenceLength": 18,

@@ -1,0 +1,139 @@
+---
+title: "シリアル・テキスト機器"
+description: "AVレシーバー、プロジェクター、ディスプレイ、マトリクス、照明、プール機器を1つのドライバーでつなぎます。定義は自分で書き、テストし、共有できます。"
+sidebar:
+  badge:
+    text: Next release
+    variant: caution
+---
+
+:::caution[次のリリースで提供]
+HotLoop core 4.25.7が最新のリリースで、このページが説明する内容はまだ含まれていません。4.25.7をインストールしても、このページとは一致しません。
+:::
+
+多くの機器は、ソケットやシリアルポートでテキストの行や単純なフレームを使って通信します。AVレシーバー、プロジェクター、ディスプレイ、マトリクススイッチャー、照明プロセッサー、プールや警報のコントローラーなどです。HotLoopにはそのすべてに共通のドライバー `serialdef` が1つあり、プロトコルはドライバーの中にはありません。プロトコルはHotLoopの中で書く**定義**です。フレーミング用の小さなYAMLファイル、テンプレートでは言えないことのための任意のサンドボックス化されたLuaスクリプト、保存前に合格しなければならないテストベクターでできています。約25のファミリーが同梱されています。誰でも1つ書いて、追加し、共有できます。
+
+## デバイスを追加する
+
+1. プロトコル `serialdef` でデバイスを追加します。
+2. アドレスが、どこへどうつなぐかを示します。
+
+   | アドレス | 動作 |
+   |---|---|
+   | `192.168.1.40` または `192.168.1.40:23` | ソケット上のテキストプロトコル。ポートの指定がなければ定義のポートを使用 |
+   | `tcp://host:4999` | 同じものを明示した書き方。シリアルアダプターの通常のソケットモードも同様 |
+   | `rfc2217://host:4001` | RFC 2217を話すネットワークアダプター上のシリアルポート。ボーレート、データビット、パリティ、ストップビットがアダプターに送られるので、定義の設定が回線に届く |
+   | `serial:/dev/ttyUSB0`、`/dev/ttyUSB0`、`COM3` | USBアダプターなど、このマシンのシリアルポート |
+
+3. オプション：`{"definition":"denon-avr-telnet"}`。すべて：`definition`（id）、`version`（バージョンを固定。空なら最新）、`transport`（`type`、`port`、`baud`、`dataBits`、`parity`、`stopBits`。定義自身の回線設定を上書き）、`username`、`password`、`setId`（定義のスクリプトに `opts.username`、`opts.password`、`opts.id` として渡される）、`staleSeconds`（これより古い状態は不良として読まれる）。
+4. タグ。タグのアドレスは、定義が読む**状態**（`power`、`volume`）か、定義が送れる**アクション**（`action:power_on`、または固定パラメーター付きの `action:output_set?id=3`）です。状態は、定義内のアクションがそれを `sets` すると言わない限り読み取り専用で、その場合はタグに書くと、書いた値でそのアクションが送られます。Browseは定義のすべての状態とアクションを一覧にします。
+
+同じ定義が、ソケット、ネットワークシリアルアダプター、USBシリアルポートのどれでも変更なしで動きます。変わるのはアドレス（と回線設定）だけです。回線は上がっているのに機器が黙った場合は、最も遅いポーリングの3倍の間何も言わなければ切断と判断され、ランタイムはすべてのドライバーと同じように再接続します。
+
+Modbusはテキストプロトコルではなく、HotLoopのModbusドライバーはすでにModbus TCP、RTU、TCPでトンネルしたRTUを話すので、Modbusモードのアダプター（USR-W610、Waveshareゲートウェイ、Elfin EW11）はModbusデバイスです。テキストドライバーは、アダプターのrawモードとRFC 2217モード用です。
+
+## 定義
+
+```yaml
+id: denon-avr-telnet            # lower case; the name a device's options use
+version: 1.0.0                  # semver; every save is a new version, never a replacement
+label: Denon AVR (telnet or RS-232)
+transport: { type: tcp, port: 23, baud: 9600 }     # tcp, rfc2217 or serial; the device can override
+framing:
+  encoding: ascii               # ascii, utf8 or binary
+  terminator: "\r"              # ends a frame, both ways; send_terminator to differ
+  idle_timeout_ms: 200          # or end a frame after this much silence
+  gap_ms: 50                    # least time between two commands sent
+checksum: none                  # none, sum8, neg8, xor8, crc16-modbus, crc16-xmodem, crc32
+polling:
+  - { command: "PW?", every_s: 30 }
+map:
+  - action: power_on
+    format: "PWON"
+  - action: volume_set
+    format: "MV{volume:02d}"    # {name:03d}, {name:02x}, {name:.1f}, {name:s}; {{ and }} are braces
+    param: volume               # what the one value written to a tag is called in the format
+    sets: volume                # writing the tag called volume sends this
+  - state: power
+    match: "^PW(ON|STANDBY)$"   # a regular expression (Go's syntax)
+    value: "$1"                 # default: group 1, or the whole match
+tests:
+  - { in: "PWON\r", state: { power: "ON" } }
+  - { action: power_on, out: "PWON\r" }
+```
+
+定義が言えることのすべて：
+
+* **transport**：`type`、`port`、`baud`、`data_bits`、`parity`（`none`、`even`、`odd`）、`stop_bits`。
+* **framing**：`encoding`、`terminator`、`send_terminator`、`fixed_length`、`idle_timeout_ms`、`max_frame`（既定4096。終わらない行はここで切られる）、`gap_ms`、`reply_timeout_ms`（既定2000）。スクリプトの `frame()` は、これらでは扱えないものをフレーミングできます。
+* **checksum**：名前、または `{type, encode: raw|hex, lower}`。送るものには（ターミネーターの前に）付加し、受け取るものでは検査して取り除きます。チェックが誤ったフレームは捨てられて数えられ、その状態は読まれません。`verify: false` は、取り除きは残して検査をやめます。
+* **connect**：セッションが開くたびに送るコマンド。**chat**：行を終えずに機器が残すプロンプト（`login:`）に、セッションごとに1回答える `{match, send}` の組。**keepalive**：回線が静かなときだけ送るポーリング。
+* **polling**：`command`（チェックサムとターミネーターが付く文字列そのまま）または `action`（マップのアクション）、`every_s`、そして応答が一致しなければならない式 `reply`。
+* **map**：`action` ルール（`format`、`param`、`sets`、`reply`）と `state` ルール（`match`、`value`、`lookup`）。状態名には、一致で見つかったものを含められます：`state: "zone${1}_volume"`。フレームに一致するすべての状態ルールがその状態を設定するので、1つのフレームで複数を設定できます。
+* **discovery**：機器の見つけ方について分かっていること（`method`、`name`）。説明であり、接続するのはアドレスです。
+* **tests**：テストベクター。`{in, state}` はバイトを入力し（バイナリは `in_hex`）、得られる状態を検査します。`{in, ignored: true}` は状態が得られないこと、`{in, dropped: true}` はフレームが拒否されること（誤ったチェックサム）を示し、`{action, params, out}` はアクションが送るバイトを検査します。
+* **script**：Lua、下記。
+
+定義が使うキーをHotLoopが知らなければエラーで、コンパイルできない正規表現、埋められないフィールドを持つフォーマット、持っていないチェックサム、テストベクターのない定義もエラーです。最初の1つだけでなく、すべての問題が報告されます。
+
+## Lua側
+
+YAMLでは言えないことのための部分です。長さ接頭辞のヘッダー、フレームの一部に対するチェックサム、バイナリの応答、JSONなどです。スクリプトはGoで書かれたLuaが実行するLua 5.3で、cgoもCライブラリも使いません。Lua 5.3にはプロトコルに必要なもの（64ビット整数、ビット演算子、`string.pack` と `string.unpack`）があります。スクリプトへの呼び出しごとに、CPUティック、メモリ、実時間の予算が与えられます。VMは、どれか1つでも使い切った瞬間に、どこにいても止めます。`while true do end`、終わらないパターンマッチ、マシンのメモリが尽きるまで倍々になる文字列がその例です。エラーはどれかを示します。フレームは失われますが、ドライバーとほかのすべての接続は動き続けます。
+
+スクリプトから見えるのは `base`、`string`、`table`、`math`、`utf8` だけで、ほかには何もありません。`io`、`os`、`package`、`debug`、`coroutine` も、`load`、`dofile`、`loadfile`、`require`、`print` もありません。ファイルもプロセスもネットワークもなく、コードを追加で読み込む方法もありません。外へ出る唯一の道は `hl` です：`hl.sum8`、`hl.neg8`、`hl.xor8`、`hl.crc16_modbus`、`hl.crc16_xmodem`、`hl.crc32`（それぞれ生のチェックバイトを返す）、`hl.md5`、`hl.sha256`、`hl.hex`、`hl.unhex`、`hl.json_decode`、`hl.json_encode`、`hl.log`。機器の情報は `opts`（`opts.username`、`opts.password`、`opts.id`）として渡されます。
+
+フックはすべて任意で、すべてグローバル関数です。
+
+| フック | 呼ばれるとき | 戻り値 |
+|---|---|---|
+| `frame(buf)` | ここまでに受信したバイトとともに | `buf` の何バイトが完全な1フレームか。`0` はさらに必要、負の数はその分を捨てる |
+| `parse(frame)` | 各フレームとともに（チェックサムは検査・除去済み） | `state = value` のテーブル、または何もなし |
+| `format(action, params)` | マップの項目に `format` がないアクションに対して | 送るバイト、そのとおりに（フレーミングはスクリプトが担当） |
+| `on_connect()` | セッションが開いたとき | 送るバイト列のリスト |
+| `prepare(text)` | 送り出すテキストに対して、チェックサムとターミネーターの前に | 送るテキスト：長さ接頭辞、ログイントークン |
+
+呼び出しごとの上限：5,000,000ティック、16 MiB、250 ms。
+
+## エディターとライブコンソール
+
+**Build, Serial protocols** がライブラリです。同梱されているもの、このプラントが書いたりインストールしたりしたもの、それぞれが何と通信するか、誰が使っているかが表示されます。1つを開いて編集します。定義は入力しながら検査されます。すべての問題と、すべてのテストベクターが、ドライバーで動くのと同じように実行されます。**テストベクターが合格するまで定義は保存できず**、保存すると常に新しいバージョンが作られます（ファイル内のバージョンは最新より高くなければなりません）。同梱のものは読み取り専用なので、変更するにはコピーしてください。
+
+コンソールはエディターの右側にあります。アドレスを渡すと、ドラフトで接続し、送受信したすべてのバイト（テキストと16進）、フレームが示したすべての状態、すべてのエラーを表示し、テキスト（ターミネーターとチェックサムが付く。「入力どおり」と16進もある）、パラメーター付きのアクションを送り、指定した式に一致する応答を待ちます。あるいは、すでに定義を実行しているデバイスにアタッチして、そのセッションを通して観察・送信できます（シリアルポートや、クライアントを1つしか許さないデバイスは、2回開けません）。コンソールは機器にバイトを送るので、`protocols.console`、管理者用です。
+
+## 共有
+
+定義は**バンドル**として持ち運ばれます。`GET /api/protocols/defs/{id}/bundle` がファイルを作り、`POST /api/protocols/defs/import` が1つをインストールします。バンドルには署名者の署名が入っています。ノードが信頼する署名者は、`HOTLOOP_PROTOCOL_SIGNERS` が指すファイルにあります（1行に `name base64-ed25519-public-key` を1つ）。署名が確認できるバンドルは**signed**としてインストールされ、同梱のものと同じ信頼で動きます。署名のないバンドルは**community**としてインストールされます。それでも動きますが、予算が半分のサンドボックスの中で、認証情報なし（`opts` には `id` だけ）で動き、レビュアーが署名するまでバッジが付きます。署名があって誤っている場合は拒否されます。定義はいつでも非公開にできます。ここに保存した定義はプラント自身のものです。
+
+## 同梱されているもの
+
+すべての定義は、合格しなければならないテストベクターとともに同梱されています。約25のファミリーが入っています。
+
+| ファミリー | 通信方式 |
+|---|---|
+| Denon AVR (`denon-avr-telnet`) | ASCII, CR, TCP 23 |
+| Marantz AVR (`marantz-avr-telnet`) | Denonと同じコマンドセット |
+| Onkyo, Integra, Pioneer (`onkyo-eiscp`) | eISCP、TCP 60128、16バイトのヘッダー、短いスクリプト |
+| Yamaha YNCA (`yamaha-ynca`) | `@SUBUNIT:FUNCTION=VALUE`, CRLF, TCP 50000 |
+| PJLink (`pjlink`) | ASCII、TCP 4352、md5パスワードハンドシェイク付き |
+| Epson ESC/VP21 (`epson-escvp21`) | ASCII, CR, RS-232 |
+| Sony ADCP (`sony-adcp-projector`) | ASCII, TCP 53595 |
+| BenQ (`benq-projector-rs232`) | `\r*pow=on#\r` |
+| Sony Bravia (`sony-bravia-simple-ip`) | Simple IP、24バイトの行、TCP 20060 |
+| LG業務用 (`lg-commercial-display`) | `ka 00 01`、応答は `x` で終わる |
+| Samsung MDC (`samsung-mdc`) | バイナリ、0xAA、合計値、スクリプト |
+| Lutron Integration (`lutron-integration`) | `#OUTPUT,3,1,75`、telnetログイン |
+| Global Cache iTach (`globalcache-itach`) | ASCII, TCP 4998 |
+| Russound RIO (`russound-rio`) | `GET`/`SET`/`WATCH`, TCP 9621 |
+| Nuvo Grand Concerto (`nuvo-grand-concerto`) | `*Z1VOL33`, `#Z1,ON,SRC4,VOL60`, 57600 |
+| Pentair IntelliCenter (`pentair-intellicenter`) | 改行区切りのJSON、TCP 6681、スクリプト |
+| Jandy AquaLink RS (`jandy-aqualink-rs`) | RS Serial Adapter上の `#POOLTMP ?` と `!00 POOLTMP = 75 F` |
+| CoolMasterNet (`coolmasternet`) | `ls2`, `on L1.100` |
+| Elk M1 (`elk-m1`) | `06as0066`、長さと2桁のチェック、スクリプト |
+| DSC IT-100 (`dsc-it100`) | 3桁のコマンド、2桁のチェック |
+| Extron SIS (`extron-sis`) | `2!`, `In2 All` |
+| Kramer Protocol 3000 (`kramer-protocol-3000`) | `#ROUTE 1,1,2`, `~01@ROUTE 1,1,2 OK` |
+| Victron VE.Direct (`victron-vedirect`) | テキストモード、1行に1フィールド |
+| Anthem MRX (`anthem-mrx`) | `Z1POW1;` |
+| Rotel (`rotel-ascii`) | `power_on!`, `power=on$` |
+
+テキストや単純なフレームで通信するそのほかの機器は、エディターで機器に向き合って自分で書く定義になります。トランスポートは、他の人が書いたソフトウェアを相手に動かしてあります。[テキストとシリアルのプロトコル](/ja/iot/protocols/)をご覧ください。
