@@ -3,7 +3,7 @@ title: "Broker MQTT tích hợp sẵn"
 description: "Một broker chạy trong cùng tiến trình, để một thiết bị nhỏ có thể là toàn bộ bản cài đặt, với các listener, tài khoản và các cài đặt bật nó lên."
 ---
 
-HotLoop có thể chạy broker MQTT của riêng nó ngay trong tiến trình, từ 4.11.0, nên một bản cài HotLoop nhỏ trên một máy không có gì thêm để triển khai. Mặc định bật (`HOTLOOP_BROKER_ENABLED`), trong tệp nhị phân và trong Helm chart. Nó lắng nghe ở :1883; nếu cổng đó đang bị một broker khác trên máy dùng, broker nhúng sẽ nghỉ và ghi điều đó vào log, và HotLoop vẫn khởi động (hãy đặt `HOTLOOP_BROKER_LISTEN_ADDR` thành một địa chỉ còn trống, hoặc tắt nó). Một cổng bạn đã chọn mà không bind được vẫn là lỗi: một lần triển khai đang chạy Mosquitto hoặc EMQX không có gì để trỏ cái này tới, và khởi động broker thứ hai cạnh một broker đã có không phải là mặc định an toàn để đoán mò.
+HotLoop có thể chạy broker MQTT riêng ngay trong cùng tiến trình, từ 4.11.0, nên một bản cài HotLoop nhỏ trên một máy không có gì thêm để triển khai. Nó bật theo mặc định (`HOTLOOP_BROKER_ENABLED`), trong binary và trong chart Helm. Nó lắng nghe trên :1883 (trong các chart Helm, Service luôn công bố 1883 và, khi bật TLS, 8883 dưới dạng `broker.service.port` và `broker.tls.service.port`, trỏ vào các cổng có tên của container, nên một pod trên mạng của nút phải lắng nghe chỗ khác bằng `broker.port` vì nút đã chạy một broker trên 1883 vẫn truy cập được tại `<release>-broker:1883`); nếu một broker khác trên máy chiếm cổng đó, broker nhúng nằm nghỉ và ghi điều đó vào nhật ký, còn HotLoop vẫn khởi động (đặt `HOTLOOP_BROKER_LISTEN_ADDR` sang một địa chỉ trống, hoặc tắt nó). Một cổng bạn đã chọn mà không gắn được vẫn là lỗi: một triển khai đã chạy Mosquitto hoặc EMQX không có gì để trỏ thứ này tới, và khởi động broker thứ hai cạnh một broker đã có không phải mặc định có thể tự đoán ra.
 
 ## Vì sao nó có mặt
 
@@ -60,11 +60,15 @@ Khác với việc nâng cấp STARTTLS ngay trong một kết nối của kênh
 
 Gói này không tạo chứng chỉ riêng, tự ký hay loại nào khác, vì không thành phần phía sau nào sẽ tin một chứng chỉ do nó tự bịa ra, nên chứng chỉ thật (từ CA nội bộ, `cert-manager` hoặc nguồn khác) luôn do người vận hành cung cấp.
 
+## Tắt và bật
+
+Quản trị viên tắt hoặc bật lại nó từ Cài đặt, Dịch vụ tích hợp, hoặc bằng `save_settings` của MCP (`ui.brokerEnabled`, true hoặc false). Tắt thì đóng cổng MQTT và ngắt mọi client, và các thiết bị đến qua broker đọc lỗi, báo rằng broker của chúng không chạy ở đây; bật thì mở lại với một đăng nhập nội bộ mới, tính năng khám phá lắng nghe lại và các thiết bị đó kết nối lại, không cần khởi động lại. Các đăng nhập tạo trong HotLoop được giữ nguyên. Lựa chọn được lưu trong cơ sở dữ liệu, ưu tiên hơn `HOTLOOP_BROKER_ENABLED`, và giữ qua khởi động lại và nâng cấp; biến chỉ là mặc định cho một bản cài chưa từng chọn. Mục này cho biết nó có đang chạy không, và khi bật mà không chạy thì vì sao (cổng của nó bị một broker khác trên máy chiếm). Mỗi thay đổi được ghi vào nhật ký hệ thống cùng người thực hiện.
+
 ## Cấu hình
 
 | Biến | Mặc định | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
-| `HOTLOOP_BROKER_ENABLED` | `false` | Tính năng tắt cho đến khi đặt biến này |
+| `HOTLOOP_BROKER_ENABLED` | `true` | Bật trong binary và chart; `false` tắt broker. Lựa chọn trong Cài đặt được ưu tiên |
 | `HOTLOOP_BROKER_LISTEN_ADDR` | `:1883` | Listener TCP không mã hóa |
 | `HOTLOOP_BROKER_TLS_ENABLED` | `false` | Thêm listener TLS thứ hai, độc lập |
 | `HOTLOOP_BROKER_TLS_LISTEN_ADDR` | `:8883` | Chỉ dùng khi bật TLS |

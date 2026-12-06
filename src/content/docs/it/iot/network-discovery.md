@@ -43,7 +43,7 @@ Su una rete indicata, un sondaggio invia una domanda mDNS per ogni tipo di servi
 
 Una scheda dice quando due ritrovamenti sono la stessa scatola: il MAC mDNS di un nodo ESPHome e il suo annuncio MQTT, una richiesta DHCP e un host mDNS sullo stesso indirizzo.
 
-Accettare non arma nulla. Un dispositivo creato dall'accettazione non ha tag finché qualcuno non li sceglie, e ogni punto su di esso è in sola lettura finché qualcuno non lo arma nell'editor dei tag, attraverso lo stesso gate di scrittura di tutto il resto. L'indirizzo nella proposta viene dall'annuncio del dispositivo stesso, e la finestra di accettazione lo mostra così potete verificare che sia la scatola che pensate.
+Accettare non arma nulla. Un dispositivo creato con l'accettazione non ha tag finché qualcuno non li sceglie, e ogni punto è di sola lettura finché qualcuno non lo arma nell'editor dei tag, attraverso gli stessi Safe writes di tutto il resto. L'indirizzo nella proposta viene dall'annuncio del dispositivo stesso, e la finestra di accettazione lo mostra così puoi controllare che sia la scatola che pensi.
 
 **Ignore** nasconde un ritrovamento e lo tiene nascosto quando viene risentito. **Un-ignore** lo riporta.
 

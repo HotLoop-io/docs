@@ -45,7 +45,7 @@ UTF-8-JSON, bis zu 4 MiB.
 
 **`exported`.** Welches Produkt und welche Version die Datei geschrieben hat, und wann. Für die Person, die die Datei liest. Daraus wird nichts entschieden: Die Kartentypen entscheiden, ob ein HotLoop den Bildschirm anzeigen kann, und ein unbekannter Kartentyp wird mit Namen abgelehnt.
 
-**`screen`.** Die Glass-Bildschirmseite, wie sie die Glass-Bildschirmseiten-API hält, ohne die eigene Buchführung der Installation (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` entfällt, wenn sie leer ist. Karten stehen in Lesereihenfolge, jede mit ihrer Größe (`w` von 12 Spalten, `h` in Zeilen) und ihrer `config`, genau wie [HotLoop Glass](/de/iot/dashboards/#die-karten) jeden Typ beschreibt. Das Layout ist das: ein Fluss von Karten, nie Pixelkoordinaten. Eine Symbols-Karte platziert ihre Symbole pixelgenau auf ihrer eigenen Seite, innerhalb ihrer config, und ihre Rohrleitungen (was welchen Anschlusspunkt welches Symbols verbindet, in welchem Medium, und das Tag, mit dem es fließt) stehen in der config daneben. Ein Verlauf steht nie in der Datei: Die Seite berechnet ihn überall neu, wo der Bildschirm geöffnet wird, sodass ein P&ID so gezeichnet zurückkommt, wie es hinausging.
+**`screen`.** Die Glass-Bildschirmseite, wie sie die Glass-Bildschirmseiten-API hält, ohne die eigene Buchführung der Installation (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` entfällt, wenn sie leer ist. Karten stehen in Lesereihenfolge, jede mit ihrer Größe (`w` von 12 Spalten, `h` in Zeilen) und ihrer `config`, genau wie [HotLoop Glass](/de/iot/dashboards/#the-cards) jeden Typ beschreibt. Das Layout ist das: ein Fluss von Karten, nie Pixelkoordinaten. Eine Symbols-Karte platziert ihre Symbole pixelgenau auf ihrer eigenen Seite, innerhalb ihrer config, und ihre Rohrleitungen (was welchen Anschlusspunkt welches Symbols verbindet, in welchem Medium, und das Tag, mit dem es fließt) stehen in der config daneben. Ein Verlauf steht nie in der Datei: Die Seite berechnet ihn überall neu, wo der Bildschirm geöffnet wird, sodass ein P&ID so gezeichnet zurückkommt, wie es hinausging.
 
 **Die Ressourcen sind enthalten.** Ein Grundriss auf einer Kartenkarte und der Hintergrund einer Symbolkarte sind Base64-PNG-Daten-URLs im `config` der Karte, eine Datei ist also der ganze Bildschirm, und sie zu senden heißt, auch das Bild zu senden. Die Grenzen sind die der Glass-Bildschirmseite: 700 KB pro Bild und 2 MiB pro Bildschirm.
 
@@ -70,6 +70,10 @@ Ein Probelauf macht all das und speichert nichts. Der Import wird als `config`-E
 ## Einen Bildschirm umziehen
 
 Exportieren Sie auf der ersten Installation. Stellen Sie auf der zweiten sicher, dass die Geräte und Tags existieren, die der Bildschirm liest (sie tragen Adressen, die zur Anlage gehören, eine Bildschirmdatei trägt sie also nicht). Importieren Sie. Weichen die Tag-Namen ab, ordnen Sie sie im Dialog zu, oder ordnen Sie das Gerät zu, wenn nur das abweicht. Der Bildschirm öffnet sich auf der zweiten Installation so, wie er auf der ersten war.
+
+## Ein Perspective-Projekt
+
+Ein ganzes Ignition-Perspective-Projekt kommt als Panels herein, viele Bildschirme auf einmal, über [seinen eigenen Import](/de/iot/perspective-import/) und nicht über eine Bildschirmdatei. Ein Panel wird wie jede andere Karte als Bildschirmdatei exportiert und importiert.
 
 ## Eine CODESYS-Visualisierung
 

@@ -74,7 +74,9 @@ report_runs → entity_state_log → tag_history
 
 ## 恢复备份
 
-**恢复刻意不是 API 端点。** 把“立即恢复”自动化成一个可经网络触发的实时操作，并且针对可能正在提供生产流量的数据库，是真实的危险：一次误点，或一个被攻破的管理员会话，就会覆盖线上数据，而本项目在没有被明确要求的情况下不会去构建它。恢复是二进制文件本身的一个标志，由已经决定目标数据库应当接收它的运维人员手动运行一次：
+**在运行中的 Gateway 上，管理员通过 API 或 MCP 恢复。** `POST /api/backup/{name}/restore`（`backup.restore`，仅管理员）和 MCP 工具 `restore_backup` 接收备份列表中的名称。备份包含的每张表都会被清空，并在一个事务内从备份加载，所以数据库结构容纳不了的备份，或中途的失败，都会让数据库保持原样。提交后，已存储的设备凭据会用此 HotLoop 的密钥封存，运行时在恢复后的工厂上重新加载。可选的请求体 `{"keepUnreadableCredentials": true}` 用于恢复凭据以此 HotLoop 没有的密钥封存的备份；这样的每台设备随后会重新索要凭据。会话表属于备份的一部分，所以已登录的人会回到备份时的状态。
+
+在新机器上，或没有任何东西在运行时，同样的恢复是二进制上的一个标志，对刚迁移好的空数据库运行一次：
 
 ```sh
 hotloop --restore-from=/data/backups/20260918T220000Z
@@ -84,7 +86,7 @@ hotloop --restore-from=/data/backups/20260918T220000Z
 
 1. 加载配置，并像一次普通启动那样连接数据库：`store.Open` 运行相同的迁移，构建恢复即将向其加载数据的架构。
 2. **拒绝无法在不丢失任何东西的情况下加载的备份**：在比这个数据库更新的架构上做的备份，或者含有此版本已不再有的表或列的备份。两者都在加载任何一行之前检查。参见下面的“恢复到不同版本”。
-3. **如果任何目标表已有数据则拒绝**，超出 `Migrate` 自己刚刚写入的部分（`settings` 中唯一的 `history_mode` 行）：恢复只会针对尚无任何内容的数据库运行。这就是安全检查：哪怕只有一行已有数据的表，也会在任何 `COPY FROM STDIN` 运行之前停止整个恢复。
+3. **只要有目标表已有数据，该标志就会拒绝**，数据指超出 `Migrate` 刚刚自己写入的内容（`settings` 中唯一的 `history_mode` 一行），所以哪怕只有一行已有数据的表，也会在任何 `COPY FROM STDIN` 运行之前停止整个恢复。要在已有数据的数据库上恢复，用 API 路由。
 4. 按依赖顺序，在单个事务内，把每张表加载到清单所列的列中。
 5. 把每张带 `bigserial` 主键的表（`tags`、`alarm_events`、`automation_runs`、`events`、`write_audit`、`sessions`）的后备序列重置为比已恢复的最大 id 大一：`COPY FROM STDIN` 加载显式的 id 值而不触动序列，所以跳过这一步会让下一次普通插入与已恢复的行冲突。
 6. 在同一个仍然打开的事务内，重新统计每张表并与清单的行数比较。
@@ -150,11 +152,15 @@ Restore it with HotLoop <its version> or a later release
 
 导入时检查的内容与任何恢复检查的内容相同：每一列按名称和类型与目标核对，SQLite 的列按其对应的 Postgres 类型读取，所以一方的备份可以恢复到另一方，或者因与任何地方相同的原因被拒绝。`history_mode` 从不复制：目标保留它自己的迁移所做的决定。序列在两边都会正确：在 Postgres 上由 `fixSequences` 移动，而 SQLite 的 AUTOINCREMENT 会自己越过任何恢复到其中的 id。
 
+## 关闭与开启
+
+管理员可在设置的“内置服务”中，或用 MCP 的 `save_settings`（`ui.backupEnabled`，true 或 false）关闭或重新开启它。关闭会停止计划和“运行备份”按钮（备份路由会回答备份已关闭）；开启会从那一刻起开始新的计划。已经做好的备份在两种情况下都留在卷上。该选择保存在数据库中，优先于 `HOTLOOP_BACKUP_ENABLED`，重启和升级后仍然有效；该变量只是从未做过选择的安装的默认值。条目会显示它是否在运行，开启却没有运行时还会显示原因（备份无法启动）。每次更改都连同操作者记录在系统日志中。
+
 ## 配置
 
 | 变量 | 默认值 | <span class="sr-only">详情</span> |
 |---|---|---|
-| `HOTLOOP_BACKUP_ENABLED` | `false` | 在设置它之前，该功能（包括 API 路由）处于关闭状态 |
+| `HOTLOOP_BACKUP_ENABLED` | `true` | 在二进制和图表中开启；`false` 关闭计划和 API 路由。在设置中做出的选择优先 |
 | `HOTLOOP_BACKUP_DIR` | `/data/backups` | 备份写入的位置；设计上应为 PVC（chart 中的 `backup.persistence`） |
 | `HOTLOOP_BACKUP_RETAIN` | `7` | 保留最新的 N 份备份；`0` 或更小表示全部保留 |
 | `HOTLOOP_BACKUP_INTERVAL` | 未设置 | 例如 `24h`；未设置表示仅按需 |

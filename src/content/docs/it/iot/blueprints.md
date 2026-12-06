@@ -7,7 +7,7 @@ Un blueprint è una regola scritta una volta sola, con degli spazi vuoti. «Quan
 
 L'alternativa è quella che ogni stabilimento ha già: la stessa regola copiata su quaranta pompe, poi corretta su trentasette il giorno in cui qualcuno trova l'errore. Le copie divergono. Un blueprint e quaranta serie di ingressi no.
 
-Ciò che ne esce è una regola normale. Compare nella schermata Automazioni accanto a quelle scritte a mano, viene armata dallo stesso motore e ogni scrittura che fa passa dal cancello di scrittura come `automation:<id>`, sottoposta ad audit, rifiuti compresi. Non esiste un runtime dei blueprint né una porta di servizio. C'è un modulo, e c'è una regola.
+Ciò che ne esce è una regola normale. Compare nella schermata Automazioni accanto a quelle scritte a mano, è armata dallo stesso motore, e ogni scrittura che fa passa da Safe writes come `automation:<id>`, con audit, rifiuti compresi. Non c'è un runtime dei blueprint né una porta laterale. C'è un modulo, e c'è una regola.
 
 ## L'unica regola sui blueprint
 
@@ -76,14 +76,14 @@ Un blueprint viene controllato prima di essere memorizzato, non quando qualcuno 
 
 Nella schermata **Blueprints**, **Usa** apre il modulo: l'id e il nome della regola, e ogni ingresso come il controllo giusto, un numero con il suo intervallo, un elenco, un selettore di entità. Poi:
 
-- **Controlla prima** risponde con la regola che verrebbe creata e con ciò che farebbe se scattasse adesso: la condizione valutata, ogni scrittura e chiamata di servizio sottoposta ai controlli propri del cancello di scrittura come `automation:<id>`, e il primo rifiuto con le parole del cancello. Non viene memorizzato, scritto né sottoposto ad audit nulla.
+- **Controlla prima** risponde quale regola creerebbe e cosa farebbe se scattasse adesso: la condizione valutata, ogni scrittura e chiamata di servizio sottoposta ai controlli propri di Safe writes come `automation:<id>`, il primo rifiuto con le parole del gate. Non viene salvato, scritto né registrato in audit nulla.
 - **Crea la regola** la crea, armata a meno che tu non tolga la spunta, e compare nella schermata Automazioni indicando da dove viene.
 
 Ogni ingresso viene controllato per primo e **mai adattato a forza**. 150 per un ingresso con massimo 100 viene rifiutato, non portato in silenzio a 100. `"12"` per un numero viene rifiutato, non interpretato. Tutti gli ingressi errati vengono segnalati insieme, quindi il modulo torna con l'elenco completo. Un valore che la regola stessa rifiuta (una durata di due giorni per un'attesa che può essere di un giorno al massimo) viene rifiutato con le parole della regola. Non si crea nulla finché tutto non è giusto.
 
 Creare una regola **non ne sostituisce mai una**. Un id già occupato, da una regola scritta a mano o creata da un blueprint, viene rifiutato.
 
-Tramite l'API è `POST /api/blueprints/{id}/instantiate`, con `?dry_run=true` per il controllo. Vedi [l'API HTTP](/it/iot/api/#blueprint).
+Tramite l'API è `POST /api/blueprints/{id}/instantiate`, con `?dry_run=true` per il controllo. Vedi [l'API HTTP](/it/iot/api/#blueprints).
 
 ## Quelli integrati
 
@@ -94,7 +94,7 @@ Sono inclusi nel binario. Sono di sola lettura; **Copia** ne crea uno tuo con un
 | `motor_running_too_long` | un motore, per quanto può restare in funzione (di default un'ora), se fermarlo | Quando il motore è rimasto `running` per quel tempo di fila, registra un avviso. Se richiesto, lo ferma con `motor.stop`. |
 | `tank_high_level_stop_pump` | un sensore di livello, il limite, la pompa (un motore) | Quando il livello è al limite o sopra, la qualità della lettura è buona e la pompa non è già ferma, ferma la pompa e lo registra. |
 | `alarm_to_notify` | un allarme, lo stato su cui agire (di default `unack-active`), un URL webhook | Quando l'allarme passa a quello stato, invia in POST `{"text": "Alarm temp-hi is unack-active"}` all'URL. |
-| `device_silent_cycle_its_port` | il sensore di connessione di un dispositivo, per quanto può restare in silenzio (di default 5 minuti), il tag di spegnimento e riaccensione del dispositivo UniFi e della sua porta, quanto attendere dopo (di default 3 minuti), un allarme, l'intervallo minimo tra le esecuzioni (di default un'ora) | Quando il dispositivo è spento da quel tempo, spegne e riaccende una volta l'alimentazione della porta del suo switch tramite il cancello di scrittura, attende che torni e, se non è tornato, fa scattare l'allarme. Il driver rifiuta un secondo ciclo della stessa porta entro 15 minuti e non cicla mai una porta che porta la rete. |
+| `device_silent_cycle_its_port` | il sensore di connessione di un dispositivo, quanto può tacere (predefinito 5 minuti), il tag di ciclo di alimentazione del dispositivo e della porta UniFi, quanto attendere dopo (predefinito 3 minuti), un allarme, l'intervallo minimo tra le esecuzioni (predefinito un'ora) | Quando il dispositivo è spento da quel tempo, cicla una volta l'alimentazione della porta dello switch tramite Safe writes, attende che torni, e se non torna, attiva l'allarme. Il driver rifiuta un secondo ciclo della stessa porta entro 15 minuti e non cicla mai una porta che porta la rete. Provato su un vero access point su un vero switch, vedi [UniFi Network](/it/iot/unifi/). |
 | `shift_schedule_counter_reset` | un ausiliario di pianificazione, un contatore (di un PLC o ausiliario) | Quando la pianificazione si attiva, azzera il contatore e lo registra. |
 
 Qualche nota sincera su di essi:
@@ -118,7 +118,7 @@ L'eliminazione di un blueprint da cui è stata creata una regola viene rifiutata
 
 ## Agenti
 
-Un agente ottiene `list_blueprints`, `preview_blueprint` e `instantiate_blueprint` (e `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` e `delete_blueprint`): trova il blueprint giusto, ricava gli ingressi, mostra che cosa farebbe la regola e la crea, per la stessa via che usa la schermata, con gli stessi controlli sugli ingressi e il nome dell'agente accanto nel registro di bordo. Una regola è un ordine permanente di comandare le apparecchiature ogni volta che scatta il suo trigger, quindi l'anteprima viene prima, e ogni scrittura che la regola fa in seguito incontra il cancello di scrittura. Vedi [Accesso per gli agenti](/it/iot/mcp/#blueprint).
+Un agente ha `list_blueprints`, `preview_blueprint` e `instantiate_blueprint` (e `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` e `delete_blueprint`): trova il blueprint giusto, ricava gli input, mostra cosa farebbe la regola e la crea, per la stessa via che usa la schermata, con gli stessi controlli sugli input e il nome dell'agente nel registro. Una regola è un ordine permanente di comandare un'apparecchiatura a ogni scatto del suo trigger, quindi l'anteprima viene prima, e ogni scrittura che la regola fa poi passa da Safe writes. Vedi [Accesso degli agenti](/it/iot/mcp/#blueprints).
 
 ## Dove finisce tutto
 

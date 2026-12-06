@@ -3,6 +3,10 @@ title: "Konfiguration"
 description: "Jede Einstellung, die Flow liest, ihr Standardwert, ihre Umgebungsvariable und was ein falscher Wert beim Start bewirkt."
 ---
 
+:::note[Behandelt auch, was kommt]
+Diese Seite behandelt auch einiges, das neuer ist als HotLoop Flow 2.18.5, die aktuelle Version. Manches davon ist in Ihrer Installation vielleicht noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
+:::
+
 Deklaratives YAML mit Überschreibung per Umgebungsvariablen. Sie können es validieren, vergleichen, aus einer ConfigMap erzeugen und darüber nachdenken, ohne es auszuführen, und das ist alles, was eine Konfigurationsdatei erlauben sollte, und nicht mehr. Jedes Feld unten ist optional und mit seinem Standardwert dargestellt.
 
 ```yaml
@@ -67,12 +71,12 @@ store:
     ackFlush: 100ms         # how long a delivered message waits to be marked done; 0s marks each one first
 
 discovery:
-  enabled: false
-  allowedCIDRs: []          # enabled with this empty is a startup error
+  enabled: true
+  allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: false
-  allowedCommands: []       # enabled with this empty is a startup error
+  enabled: true
+  allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
   allowedPaths: []          # extra trees on top of data.dir, which is always allowed
@@ -139,10 +143,10 @@ Die Umgebung hat Vorrang vor der Datei, und das ist die einzige praktikable Auft
 | `HOTLOOP_FLOW_CONTEXT_PERSIST`, `HOTLOOP_FLOW_CONTEXT_FLUSH_INTERVAL` | Persistenter Kontext. `false` schaltet ihn aus; das Intervall ist eine Dauer wie `30s`. |
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Header für den Collector, `Name=value`-Paare, durch Kommas getrennt, zusätzlich zu denen in der Datei. Für einen API-Schlüssel, der nichts in einer ConfigMap zu suchen hat. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | Das Plattenkontingent für dauerhafte Leitungen und wie lange eine zugestellte Nachricht darauf wartet, als erledigt markiert zu werden. |
-| `HOTLOOP_FLOW_TESTS_GATE` | `true` schaltet das [Deploy-Gate](/de/flow/tests/#das-deploy-gate) ein. |
+| `HOTLOOP_FLOW_TESTS_GATE` | Das [Deploy-Gate](/de/flow/tests/#das-deploy-gate), standardmäßig eingeschaltet; `false` schaltet es aus. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Protokollierung. |
-| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Discovery-Knoten. CIDRs, durch Kommas getrennt. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Der exec-Knoten. Befehle, durch Kommas getrennt. |
+| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Discovery-Knoten, standardmäßig eingeschaltet; `false` schaltet sie aus. Durch Kommas getrennte CIDRs ersetzen die privaten Standardbereiche. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Der Exec-Knoten, standardmäßig eingeschaltet; `false` schaltet ihn aus. Durch Kommas getrennte Befehle ersetzen die Standard-Feldwerkzeuge. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Wo die Plugins liegen und welchen Herausgeberschlüsseln vertraut wird. Schlüssel, durch Kommas getrennt. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Was Plugins nutzen dürfen: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | Die Obergrenzen für Speicher und Zeit pro Nachricht eines Plugin-Knotens. |

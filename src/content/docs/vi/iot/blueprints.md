@@ -7,7 +7,7 @@ Blueprint là một quy tắc được viết một lần, có chừa chỗ tr�
 
 Cách thay thế là điều mà nhà máy nào cũng đã có: cùng một quy tắc được sao chép sang bốn mươi máy bơm, rồi chỉ sửa được ba mươi bảy cái vào ngày có người tìm ra lỗi. Các bản sao dần lệch nhau. Một blueprint với bốn mươi bộ đầu vào thì không.
 
-Thứ được tạo ra là một quy tắc bình thường. Nó nằm trên màn hình Tự động hóa cạnh các quy tắc viết tay, được cùng một bộ máy kích hoạt, và mọi lệnh ghi của nó đều đi qua cổng kiểm soát ghi dưới tên `automation:<id>`, có kiểm toán, kể cả các lần bị từ chối. Không có môi trường chạy riêng cho blueprint và không có cửa hậu. Chỉ có một biểu mẫu và một quy tắc.
+Thứ được tạo ra là một quy tắc bình thường. Nó nằm trên màn hình Tự động hóa cạnh các quy tắc viết tay, được cùng một bộ máy kích hoạt, và mọi lần ghi nó thực hiện đều đi qua Safe writes dưới dạng `automation:<id>`, có kiểm toán, kể cả các lần bị từ chối. Không có runtime blueprint và không có cửa hông. Có một biểu mẫu, và có một quy tắc.
 
 ## Một quy tắc duy nhất về blueprint
 
@@ -76,14 +76,14 @@ Một blueprint được kiểm tra trước khi lưu, chứ không phải khi c
 
 Trên màn hình **Blueprints**, **Dùng** mở biểu mẫu: id và tên của quy tắc, và mỗi đầu vào là một điều khiển phù hợp, một số có khoảng giá trị, một danh sách, một bộ chọn thực thể. Sau đó:
 
-- **Kiểm tra trước** cho biết quy tắc sẽ được tạo ra là gì và quy tắc đó sẽ làm gì nếu kích hoạt ngay bây giờ: điều kiện đã được đánh giá, mỗi lệnh ghi và lệnh gọi dịch vụ được đưa qua chính các bước kiểm tra của cổng kiểm soát ghi dưới tên `automation:<id>`, và lần từ chối đầu tiên bằng chính lời của cổng. Không có gì được lưu, ghi hay kiểm toán.
+- **Kiểm tra trước** trả lời quy tắc nào sẽ được tạo và quy tắc đó sẽ làm gì nếu nó kích hoạt ngay bây giờ: điều kiện đã được đánh giá, mọi lần ghi và lệnh gọi dịch vụ được đưa qua các kiểm tra riêng của Safe writes dưới dạng `automation:<id>`, lần từ chối đầu tiên bằng chính lời của cổng. Không có gì được lưu, ghi hay kiểm toán.
 - **Tạo quy tắc** tạo ra nó, ở trạng thái đã kích hoạt trừ khi bạn bỏ chọn, và nó hiện trên màn hình Tự động hóa kèm nguồn gốc của nó.
 
 Mỗi đầu vào được kiểm tra trước và **không bao giờ bị chỉnh cho vừa**. 150 cho một đầu vào có giá trị tối đa 100 bị từ chối, chứ không lặng lẽ thành 100. `"12"` cho một số bị từ chối, không được tự phân tích. Mọi đầu vào sai được báo cùng một lúc, nên biểu mẫu quay lại với toàn bộ danh sách. Một giá trị mà chính quy tắc từ chối (khoảng thời gian hai ngày cho thời gian giữ tối đa một ngày) bị từ chối bằng lời của chính quy tắc. Không có gì được tạo cho đến khi mọi thứ đều đúng.
 
 Tạo một quy tắc **không bao giờ thay thế một quy tắc khác**. Một id đã bị dùng, bởi quy tắc viết tay hoặc quy tắc tạo từ blueprint, sẽ bị từ chối.
 
-Qua API, đó là `POST /api/blueprints/{id}/instantiate`, với `?dry_run=true` để kiểm tra. Xem [API HTTP](/vi/iot/api/#blueprint).
+Qua API, đó là `POST /api/blueprints/{id}/instantiate`, với `?dry_run=true` để kiểm tra. Xem [API HTTP](/vi/iot/api/#blueprints).
 
 ## Các blueprint tích hợp sẵn
 
@@ -94,7 +94,7 @@ Chúng đi kèm trong tệp nhị phân. Chúng chỉ đọc; **Sao chép** tạ
 | `motor_running_too_long` | một động cơ, được chạy bao lâu (mặc định một giờ), có dừng nó hay không | Khi động cơ ở trạng thái `running` liên tục trong khoảng thời gian đó, ghi một cảnh báo. Nếu được yêu cầu, dừng nó bằng `motor.stop`. |
 | `tank_high_level_stop_pump` | một cảm biến mức, giới hạn, máy bơm (một động cơ) | Khi mức bằng hoặc vượt giới hạn, chất lượng số đọc tốt và máy bơm chưa dừng, dừng máy bơm và ghi lại. |
 | `alarm_to_notify` | một báo động, trạng thái cần xử lý (mặc định `unack-active`), một URL webhook | Khi báo động chuyển sang trạng thái đó, gửi POST `{"text": "Alarm temp-hi is unack-active"}` đến URL. |
-| `device_silent_cycle_its_port` | cảm biến trực tuyến của một thiết bị, được im lặng bao lâu (mặc định 5 phút), tag tắt bật nguồn của thiết bị UniFi và cổng, chờ bao lâu sau đó (mặc định 3 phút), một báo động, khoảng cách tối thiểu giữa các lần chạy (mặc định một giờ) | Khi thiết bị tắt trong khoảng thời gian đó, tắt rồi bật nguồn cổng switch của nó một lần qua cổng kiểm soát ghi, chờ nó trở lại, và nếu nó chưa trở lại thì nâng báo động. Driver từ chối chu kỳ thứ hai của cùng một cổng trong vòng 15 phút và không bao giờ tắt bật cổng đang mang mạng. |
+| `device_silent_cycle_its_port` | cảm biến trực tuyến của một thiết bị, nó được im lặng bao lâu (mặc định 5 phút), thiết bị UniFi và tag chu kỳ nguồn của cổng, chờ bao lâu sau đó (mặc định 3 phút), một báo động, khoảng cách tối thiểu giữa các lần chạy (mặc định một giờ) | Khi thiết bị đã tắt đủ lâu, nó tắt rồi bật nguồn cổng switch của thiết bị một lần qua Safe writes, chờ thiết bị trở lại, và nếu không thì phát báo động. Driver từ chối chu kỳ thứ hai của cùng một cổng trong vòng 15 phút và không bao giờ chu kỳ nguồn cổng đang mang mạng. Đã kiểm chứng trên một access point thật gắn vào một switch thật, xem [UniFi Network](/vi/iot/unifi/). |
 | `shift_schedule_counter_reset` | một trình trợ giúp lịch, một bộ đếm (của PLC hoặc phụ trợ) | Khi lịch bật, đặt lại bộ đếm và ghi lại. |
 
 Vài ghi chú thẳng thắn về chúng:
@@ -118,7 +118,7 @@ Việc xóa một blueprint mà bất kỳ quy tắc nào đã được tạo t�
 
 ## Tác nhân
 
-Một tác nhân được cấp `list_blueprints`, `preview_blueprint` và `instantiate_blueprint` (cùng `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` và `delete_blueprint`): nó tìm blueprint phù hợp, tính ra các đầu vào, cho xem quy tắc sẽ làm gì, và tạo nó, qua cùng đường mà màn hình dùng, với cùng các bước kiểm tra đầu vào và tên tác nhân được ghi trong nhật ký sự kiện. Một quy tắc là mệnh lệnh thường trực điều khiển thiết bị mỗi khi điều kiện kích hoạt của nó xảy ra, nên bản xem trước đi trước, và mỗi lệnh ghi mà quy tắc thực hiện sau đó đều gặp cổng kiểm soát ghi. Xem [Truy cập cho tác tử](/vi/iot/mcp/#blueprint).
+Một tác tử có `list_blueprints`, `preview_blueprint` và `instantiate_blueprint` (và `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` và `delete_blueprint`): nó tìm blueprint phù hợp, xác định các đầu vào, cho xem quy tắc sẽ làm gì và tạo nó, qua cùng tuyến mà màn hình dùng, với cùng các kiểm tra đầu vào và tên của tác tử trong sổ nhật ký. Một quy tắc là mệnh lệnh thường trực ra lệnh cho thiết bị mỗi khi trigger của nó kích hoạt, nên xem trước đi trước, và mọi lần ghi mà quy tắc thực hiện sau đó đều gặp Safe writes. Xem [Truy cập cho tác tử](/vi/iot/mcp/#blueprints).
 
 ## Mọi thứ nằm ở đâu
 

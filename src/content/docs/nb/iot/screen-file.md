@@ -45,7 +45,7 @@ UTF-8 JSON, opptil 4 MiB.
 
 **`exported`.** Hvilket produkt og hvilken versjon som skrev den, og når. For den som leser filen. Ingenting avgjøres ut fra den: korttypene avgjør om en HotLoop kan vise skjermen, og en ukjent korttype avvises med navn.
 
-**`screen`.** Glass-skjermbildet slik Glass-skjermbilde-API-et holder det, uten installasjonens egen regnskapsføring (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` utelates når den er tom. Kortene står i leserekkefølge, hvert med sin størrelse (`w` av 12 kolonner, `h` i rader) og sin `config`, nøyaktig slik [HotLoop Glass](/nb/iot/dashboards/#kortene) beskriver hver type. Oppsettet er det: en flyt av kort, aldri pikselkoordinater. Et symbols-kort plasserer symbolene sine per piksel på sin egen side, inne i config, og rørene (hva som forbinder hvilket koblingspunkt på hvilket symbol, i hvilket medium, og taggen det flyter med) ligger i config ved siden av. En rute er aldri i filen: siden regner den ut på nytt overalt der skjermen åpnes, så et P&ID kommer tilbake tegnet slik det gikk ut.
+**`screen`.** Glass-skjermbildet slik Glass-skjermbilde-API-et holder det, uten installasjonens egen regnskapsføring (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` utelates når den er tom. Kortene står i leserekkefølge, hvert med sin størrelse (`w` av 12 kolonner, `h` i rader) og sin `config`, nøyaktig slik [HotLoop Glass](/nb/iot/dashboards/#the-cards) beskriver hver type. Oppsettet er det: en flyt av kort, aldri pikselkoordinater. Et symbols-kort plasserer symbolene sine per piksel på sin egen side, inne i config, og rørene (hva som forbinder hvilket koblingspunkt på hvilket symbol, i hvilket medium, og taggen det flyter med) ligger i config ved siden av. En rute er aldri i filen: siden regner den ut på nytt overalt der skjermen åpnes, så et P&ID kommer tilbake tegnet slik det gikk ut.
 
 **Ressursene ligger inni.** En planløsning på et kartkort og bakgrunnen til et symbolkort er base64 PNG-data-URL-er i kortets `config`, så én fil er hele skjermen, og å sende den er å sende bildet også. Grensene er Glass-skjermbildets: 700 KB per bilde og 2 MiB per skjerm.
 
@@ -70,6 +70,10 @@ En tørrkjøring gjør alt dette og lagrer ingenting. Importen logges som en `co
 ## Flytte en skjerm
 
 Eksporter på den første installasjonen. På den andre må du sørge for at enhetene og taggene skjermen leser finnes (de bærer adresser som hører til anlegget, så en skjermfil bærer dem ikke). Importer. Er tagnavnene ulike, kobler du dem i dialogen, eller kobler enheten hvis det bare er den som er ulik. Skjermen åpnes på den andre installasjonen slik den var på den første.
+
+## Et Perspective-prosjekt
+
+Et helt Ignition Perspective-prosjekt kommer inn som paneler, mange skjermer på én gang, gjennom [sin egen import](/nb/iot/perspective-import/) og ikke gjennom en skjermfil. Et panel eksporteres og importeres som en skjermfil, som alle andre kort.
 
 ## En CODESYS-visualisering
 

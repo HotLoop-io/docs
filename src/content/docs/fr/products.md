@@ -11,14 +11,14 @@ Ils sortent sur cinq lignes de versions. **HotLoop core** regroupe IoT, Edge, Ga
 
 | Produit | Ligne de versions | Documentation | Installation | Notes de version | Feuille de route |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/fr/iot/overview/">Documentation</a> | <a href="/fr/iot/install/">Installation</a> | <a href="/fr/releases/#hotloop-core">Notes</a> | <a href="/fr/roadmap/">Feuille de route</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/fr/edge/overview/">Documentation</a> | <a href="/fr/edge/install/">Installation</a> | <a href="/fr/releases/#hotloop-core">Notes</a> | <a href="/fr/roadmap/">Feuille de route</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/fr/gateway/overview/">Documentation</a> | <a href="/fr/gateway/install/">Installation</a> | <a href="/fr/releases/#hotloop-core">Notes</a> | <a href="/fr/roadmap/">Feuille de route</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/fr/edge-relay/overview/">Documentation</a> | <a href="/fr/edge-relay/install/">Installation</a> | <a href="/fr/releases/#hotloop-core">Notes</a> | <a href="/fr/roadmap/">Feuille de route</a> |
-| **HotLoop Flow** | Flow | <a href="/fr/flow/overview/">Documentation</a> | <a href="/fr/flow/install/">Installation</a> | <a href="/fr/releases/#hotloop-flow">Notes</a> | <a href="/fr/flow/roadmap/">Feuille de route</a> |
-| **HotLoop Cascade** | Cascade | <a href="/fr/cascade/overview/">Documentation</a> | <a href="/fr/cascade/running/">Installation</a> | <a href="/fr/releases/#hotloop-cascade">Notes</a> | <a href="/fr/cascade/roadmap/">Feuille de route</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/fr/codesys/overview/">Documentation</a> | <a href="/fr/codesys/install/">Installation</a> | <a href="/fr/releases/codesys-0-3-10/">Notes</a> | <a href="/fr/codesys/roadmap/">Feuille de route</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/fr/transmitter/overview/">Documentation</a> | <a href="/fr/transmitter/install/">Installation</a> | <a href="/fr/releases/transmitter-1-3-0/">Notes</a> | <a href="/fr/transmitter/roadmap/">Feuille de route</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Documentation</a> | <a href="/iot/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Documentation</a> | <a href="/edge/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Documentation</a> | <a href="/gateway/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
+| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">Documentation</a> | <a href="/edge-relay/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
+| **HotLoop Flow** | Flow | <a href="/flow/overview/">Documentation</a> | <a href="/flow/install/">Installation</a> | <a href="/releases/#hotloop-flow">Notes</a> | <a href="/flow/roadmap/">Feuille de route</a> |
+| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Documentation</a> | <a href="/cascade/running/">Installation</a> | <a href="/releases/#hotloop-cascade">Notes</a> | <a href="/cascade/roadmap/">Feuille de route</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Documentation</a> | <a href="/codesys/install/">Installation</a> | <a href="/releases/codesys-0-3-10/">Notes</a> | <a href="/codesys/roadmap/">Feuille de route</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Documentation</a> | <a href="/transmitter/install/">Installation</a> | <a href="/releases/transmitter-1-3-0/">Notes</a> | <a href="/transmitter/roadmap/">Feuille de route</a> |
 
 Le tableau suivant compare les quatre produits du core.
 
@@ -97,7 +97,7 @@ Pour une machine qui n'est pas dans un cluster. Chaque répertoire de produit so
 
 Il faut Podman 5.0 ou plus récent. Raspberry Pi OS Bookworm fournit la 4.3, qui n'a aucun Quadlet, donc un Pi demande Raspberry Pi OS Trixie ou plus récent. L'application suit `:stable` et la mise à jour automatique de Podman la déplace, la base de données restant épinglée : [le README de Quadlet](/fr/install/auto-update/) explique comment et pourquoi. Quelle que soit la méthode, placez la base de données sur un SSD USB et non sur la carte SD. L'historique écrit toute la journée, tous les jours, et les cartes SD meurent justement de cela.
 
-## Passer un site à un produit supérieur
+## Monter en gamme sans réinstaller
 
 D'IoT à Edge puis au Gateway, on garde tous les appareils, tags, entités, automatisations, alarmes, utilisateurs et heures d'historique. Chaque produit exécute toutes les migrations, donc la base de données a la même forme dans les trois, et le produit supérieur démarre avec ses fonctions supplémentaires vides.
 

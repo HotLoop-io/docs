@@ -3,6 +3,10 @@ title: "Sicherheitshaltung"
 description: "Ohne Anmeldung kein Start, exec ist aus, Datei-Knoten sind eingegrenzt, Zugangsdaten verschlüsselt. Was Flow ablehnt und wie man es abschaltet."
 ---
 
+:::note[Behandelt auch, was kommt]
+Diese Seite behandelt auch einiges, das neuer ist als HotLoop Flow 2.18.5, die aktuelle Version. Manches davon ist in Ihrer Installation vielleicht noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
+:::
+
 Die Regel darunter: Wer einen Flow deployen kann, kann die Maschine Dinge tun lassen, denn dafür sind Flows da. Also wird „wer einen Flow deployen darf“ vom Betreiber beantwortet, und nie von einem Standardwert.
 
 **Er startet nicht ohne Authentifizierung.** Keine Warnung in einem Log, das niemand liest, kein Standardwert, den man hoffentlich ändert: ein Startfehler mit der Lösung direkt daneben. Das Abschalten erfordert `HOTLOOP_FLOW_INSECURE=true` in der Umgebung, weil eine Konfigurationsdatei das nicht allein kann: Die Datei ist der Ort, an dem ein Copy-and-paste landet. Wer es tut, bekommt bei jedem Start eine Warnung im Log, und der Editor trägt ein **no login**-Abzeichen, damit der Nächste weiß, dass die Tür offen ist.
@@ -34,6 +38,6 @@ Die Datei wird beim Start des Knotens über denselben Geheimnis-Geltungsbereich 
 
 **Zugangsdaten sind AES-256-GCM, mit Argon2id abgeleitet.** GCM lehnt eine manipulierte Datei rundweg ab, statt sie zu etwas zu entschlüsseln, das ein Angreifer ausgewählt hat, und Argon2id lässt jeden Versuch gegen ein schwaches Geheimnis 64 MiB Speicher kosten. Die Flow-Datei wird temporär geschrieben, fsync, umbenannt, fsync des Verzeichnisses, drei Sicherungen tief, sodass ein Stromausfall mitten im Speichern die alte oder die neue Datei hinterlässt, nie die Hälfte von jeder. Liest er je eine beschädigte, weicht er auf eine Sicherung aus und sagt es laut.
 
-**Die Discovery-Knoten sind standardmäßig aus** und durch eine vom Betreiber konfigurierte CIDR-Allowlist begrenzt. Ein Hostname, der zu einer Adresse im Geltungsbereich und einer außerhalb aufgelöst wird, wird rundweg abgelehnt, weil DNS sonst nur der Weg um die Allowlist herum ist.
+**Die Discovery-Knoten sind standardmäßig eingeschaltet** und durch eine CIDR-Erlaubnisliste begrenzt, die mit den privaten Bereichen beginnt, in denen eine Anlage lebt, und die ein Betreiber durch seine eigenen Netze ersetzt. Ein Hostname, der zu einer Adresse im Bereich und einer außerhalb auflöst, wird rundweg abgelehnt, weil DNS sonst nur der Weg um die Erlaubnisliste herum wäre.
 
 **Der Function-Knoten hat nichts, wohin er greifen könnte.** Er läuft auf einem JavaScript-Interpreter in reinem Go ohne Host-Anbindungen, es sei denn, jemand fügt sie hinzu, und das hat niemand getan. Kein `require`, kein `process`, kein `Buffer`, kein Dateisystem, kein Netzwerk, und ein Test führt den klassischen Ausbruch über die Konstruktorkette aus, um zu beweisen, dass er nichts erreicht.

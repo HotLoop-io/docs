@@ -3,6 +3,10 @@ title: "Flow bereitstellen"
 description: "Flow auf Kubernetes mit Helm, auf einer Maschine mit Podman und Quadlet oder podman run, dazu Backups und das Geheimnis, das nie verloren gehen darf."
 ---
 
+:::note[Behandelt auch, was kommt]
+Diese Seite behandelt auch einiges, das neuer ist als HotLoop Flow {{flow}}, die aktuelle Version. Manches davon ist in Ihrer Installation vielleicht noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
+:::
+
 Drei Wege hinein, alle mit demselben Image, `ghcr.io/hotloop-io/hotloop-flow`, gebaut für amd64 und arm64:
 
 | Sie haben | Nutzen Sie |
@@ -119,12 +123,12 @@ Binden Sie auf einem Pod, den Sie selbst betreiben, die PEM-Datei ein und setzen
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | leer, leer, leer, `token`, leer, `token` | Sendet eine Flow-Datei an jede Flow-Installation, die der Tenant in EmberNet betreibt, mit einer Prüfung nach jeder ([Senden an die Stationen eines Tenants](/de/flow/stations/)). Alle vier Werte, Dashboard, Tenant und die beiden Secret-Namen, sind gesetzt oder keiner; ein Rendering mit einigen davon wird abgelehnt. Jedes Secret enthält ein Token und wird als Datei eingehängt, nie in die ConfigMap gelegt. Das Deploy-Token ist das, das die Stationen akzeptieren, und braucht `flows.read`, `flows.write` und `status.read`. |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | leer, `url`, `flow`, `15s`, ein Drittel der ttl, `5s` | Ein Failover-Paar: Zwei Installationen teilen ein Lease in einem PostgreSQL, eine schreibt auf Anlagen, die andere hält ihre Schreibvorgänge zurück, bis sie übernimmt ([Warmer Standby mit Lease](/de/flow/failover/)). Aus, bis das Secret benannt ist. Der Schlüssel des Secrets enthält die PostgreSQL-URL und wird als Datei eingehängt, nie in die ConfigMap gelegt. |
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | Wann `/data/audit.log` rotiert, und wie viele rotierte Dateien daneben bleiben. |
-| `tests.gate`, `tests.timeout` | aus, `2m` | `true` lehnt ein Deployment ab, dessen Flows `/data/flows.test.yaml` nicht bestehen. Standardmäßig aus, denn ein Gate, das niemand verlangt hat, lässt um 3 Uhr nachts ein Deployment aus einem Grund scheitern, von dem niemand in der Schicht je gehört hat. |
-| `discovery.enabled`, `discovery.allowedCIDRs` | aus, leer | Die scan-Knoten. Aktiviert mit leerer Liste verweigert der Start. |
-| `exec.enabled`, `exec.allowedCommands` | aus, leer | Der exec-Knoten. Dieselbe Regel. |
+| `tests.gate`, `tests.timeout` | an, `2m` | `true` lehnt ein Deployment ab, dessen Flows `/data/flows.test.yaml` nicht bestehen. Ohne Suite gibt es nichts, was fehlschlägt, und das Deployment läuft durch. `false` deployt ohne Prüfung. |
+| `discovery.enabled`, `discovery.allowedCIDRs` | an, die privaten Bereiche | Die Scan-Knoten, durch die Liste begrenzt. Nennen Sie Ihre eigenen Netze, um sie zu ersetzen. Aktiviert mit leerer Liste verweigert den Start. |
+| `exec.enabled`, `exec.allowedCommands` | an, eine kurze Liste von Feldwerkzeugen | Der Exec-Knoten. Nennen Sie Ihre eigenen Befehle, um die Liste zu ersetzen. Dieselbe Regel. |
 | `files.allowedPaths` | leer | Zusätzliche Verzeichnisbäume, die die Datei-Knoten über `/data` hinaus erreichen dürfen. |
 | `secrets.mounts` | leer | Secrets, die schreibgeschützt eingehängt werden, jeweils `{secretName, mountPath}`, für die Dateien einer tls-config und `ew_credentialFiles`. Jeder Pfad tritt dem Geheimnis-Geltungsbereich bei und nie dem der Datei-Knoten. |
-| `plugins.enabled` | aus | [Plugins](/de/flow/plugins/). Aus rendert nichts. An, mit leerem `plugins.trustedKeys`, wird jedes Plugin abgelehnt. |
+| `plugins.enabled` | an | [Plugins](/de/flow/plugins/). Aktiviert, mit leerem `plugins.trustedKeys`, wird jedes Plugin abgelehnt. |
 | `plugins.trustedKeys`, `plugins.grants` | leer | Die Herausgeberschlüssel, denen geglaubt wird, und was jedes Plugin namentlich nutzen darf (`clock`, `random`, `context.flow`, `context.global`). Ein Flow mit einem Plugin, das mehr verlangt, lässt das Deployment scheitern. |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | Der meiste Speicher und die längste Zeit, die ein einzelner Plugin-Knoten bekommen kann. |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | leer, `/etc/hotloop-flow/plugins`, leer | Wie die Plugin-Dateien ankommen. Kein Volume: Kopieren Sie sie nach `plugins/` auf dem Datenvolume. Ein Volume ist jede Kubernetes-Volume-Quelle (ein bestehender Claim, eine ConfigMap, ein Secret), schreibgeschützt bei `mountPath` eingehängt, und `dir` folgt ihr. |

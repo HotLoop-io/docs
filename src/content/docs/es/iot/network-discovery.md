@@ -43,7 +43,7 @@ En una red indicada, un sondeo envía una pregunta mDNS por cada tipo de servici
 
 Una tarjeta indica cuándo dos hallazgos son la misma caja: el MAC mDNS de un nodo ESPHome y su anuncio MQTT, una petición DHCP y un host mDNS en la misma dirección.
 
-Aceptar no arma nada. Un dispositivo que se crea al aceptar no tiene tags hasta que alguien los elige, y cada punto de él es de solo lectura hasta que alguien lo arma en el editor de tags, por la misma puerta de escritura que todo lo demás. La dirección de la propuesta procede del propio anuncio del dispositivo, y el diálogo de aceptación la muestra para que compruebe que es la caja que cree.
+Aceptar no arma nada. Un dispositivo que se crea al aceptar no tiene tags hasta que alguien los elige, y cada punto de él es de solo lectura hasta que alguien lo arma en el editor de tags, a través de los mismos Safe writes que todo lo demás. La dirección de la propuesta procede del propio anuncio del dispositivo, y el diálogo de aceptación la muestra para que compruebe que es el equipo que cree.
 
 **Ignore** oculta un hallazgo y lo mantiene oculto cuando se vuelve a oír. **Un-ignore** lo recupera.
 

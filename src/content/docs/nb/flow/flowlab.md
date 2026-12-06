@@ -263,9 +263,9 @@ Lerretet zoomer fra 5 prosent til 400 prosent rundt pekeren, og leser zoomen som
 
 Hver FlowLab-nodetype tegnes med et eget symbol midt i kroppen (et pluss for matte, en sigma for statistikk, en sinus for en bølgeform, en plugg for en serieport), ved siden av tekstetiketten. De er enkle streker tegnet i `web/src/lib/symbols.ts`, ikke en ikonfont eller noens kunstverk, og en test feiler når en diagramnodetype navngir et ikon som ikke er tegnet.
 
-## Skrive til utstyr: skriveporten
+## Skrive til utstyr: Safe writes
 
-Et diagram styrer utstyr på én måte: `dia-hotloop-write`. Den sender verdien sin til en tag i HotLoop (`device/tag`, satt på noden eller koblet inn) gjennom HotLoops skriveport, som i sin egen rekkefølge avgjør at skriving er slått på, at taggen er armert og at verdien er i området. Flow skriver aldri til en maskin selv. HotLoop registrerer hvert forsøk, avvist eller ikke, med årsaken `flow:<diagram>/<node id>`, så revisjonssporet navngir diagrammet og noden. Et avslag er en feil på nodens feilledning med portens egen årsak (kode 5006), og det samme er en HotLoop som ikke kan nås; i begge tilfeller skjer ikke skrivingen, og noden nekter å distribueres uten at en HotLoop er valgt. De rå seriell- og instrumentnodene snakker med benkinstrumenter (multimetre, strømforsyninger, laster), som ikke har noen tag i HotLoop, så de har en egen bryter (under).
+Et diagram styrer utstyr på én måte: `dia-hotloop-write`. Den sender verdien sin til en tag i HotLoop (`device/tag`, satt på noden eller koblet inn) gjennom HotLoops Safe writes, som i sin egen rekkefølge avgjør at skriving er slått på, at taggen er armert og at verdien er i området. Flow skriver aldri til en maskin selv. HotLoop registrerer hvert forsøk, avvist eller ikke, med årsaken `flow:<diagram>/<node id>`, så revisjonssporet navngir diagrammet og noden. Et avslag er en feil på nodens feilledning med portens egen årsak (kode 5006), og det samme er en HotLoop som ikke kan nås; i begge tilfeller skjer ikke skrivingen, og noden nekter å distribueres uten at en HotLoop er valgt. De rå seriell- og instrumentnodene snakker med benkinstrumenter (multimetre, strømforsyninger, laster), som ikke har noen tag i HotLoop, så de har en egen bryter (under).
 
 ## Instrumentenes skrivebryter
 

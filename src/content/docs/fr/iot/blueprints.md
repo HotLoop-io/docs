@@ -7,7 +7,7 @@ Un blueprint est une règle écrite une seule fois, avec des blancs. « Quand *c
 
 L'alternative, c'est ce que toute usine connaît déjà : la même règle copiée sur quarante pompes, puis corrigée sur trente-sept le jour où quelqu'un trouve l'erreur. Les copies divergent. Un blueprint et quarante jeux d'entrées, non.
 
-Ce qui en sort est une règle normale. Elle apparaît sur l'écran Automatisations à côté de celles écrites à la main, elle est armée par le même moteur, et chaque écriture qu'elle fait passe par la barrière d'écriture sous le nom `automation:<id>`, auditée, refus compris. Il n'y a ni moteur d'exécution de blueprints ni porte dérobée. Il y a un formulaire, et il y a une règle.
+Ce qui sort est une règle normale. Elle figure sur l'écran Automatisations à côté de celles écrites à la main, elle est armée par le même moteur, et chaque écriture qu'elle fait passe par Safe writes sous `automation:<id>`, auditée, refus compris. Il n'y a ni exécution de blueprint ni porte dérobée. Il y a un formulaire, et il y a une règle.
 
 ## La seule règle à retenir sur les blueprints
 
@@ -76,7 +76,7 @@ Un blueprint est vérifié avant d'être stocké, et non quand quelqu'un l'essai
 
 Sur l'écran **Blueprints**, **Utiliser** ouvre le formulaire : l'id et le nom de la règle, et chaque entrée sous la forme du bon contrôle, un nombre avec sa plage, une liste, un sélecteur d'entité. Ensuite :
 
-- **Vérifier d'abord** indique la règle qui serait créée et ce qu'elle ferait si elle se déclenchait maintenant : la condition évaluée, chaque écriture et appel de service soumis aux propres contrôles de la barrière d'écriture sous le nom `automation:<id>`, et le premier refus dans les mots de la barrière. Rien n'est stocké, écrit ni audité.
+- **Vérifier d'abord** répond quelle règle il créerait et ce que cette règle ferait si elle se déclenchait tout de suite : la condition évaluée, chaque écriture et appel de service soumis aux vérifications propres de Safe writes sous `automation:<id>`, le premier refus dans les mots de la barrière. Rien n'est enregistré, écrit ni audité.
 - **Créer la règle** la crée, armée sauf si vous décochez cette option, et elle apparaît sur l'écran Automatisations avec son origine.
 
 Chaque entrée est vérifiée d'abord et **jamais ajustée pour convenir**. 150 pour une entrée dont le maximum est 100 est refusé, pas ramené discrètement à 100. `"12"` pour un nombre est refusé, pas interprété. Toutes les entrées erronées sont signalées d'un coup, de sorte que le formulaire revient avec la liste complète. Une valeur que la règle elle-même refuse (une durée de deux jours pour une temporisation d'un jour au plus) est refusée dans les mots de la règle. Rien n'est créé tant que tout n'est pas correct.
@@ -94,7 +94,7 @@ Ils sont livrés dans le binaire. Ils sont en lecture seule ; **Copier** en cré
 | `motor_running_too_long` | un moteur, la durée de marche permise (une heure par défaut), s'il faut l'arrêter | Quand le moteur est resté `running` aussi longtemps d'une traite, journalise un avertissement. Si on le demande, l'arrête avec `motor.stop`. |
 | `tank_high_level_stop_pump` | un capteur de niveau, la limite, la pompe (un moteur) | Quand le niveau est à la limite ou au-dessus, que la qualité de la mesure est bonne et que la pompe n'est pas déjà arrêtée, arrête la pompe et le journalise. |
 | `alarm_to_notify` | une alarme, l'état sur lequel agir (`unack-active` par défaut), une URL de webhook | Quand l'alarme passe à cet état, envoie en POST `{"text": "Alarm temp-hi is unack-active"}` à l'URL. |
-| `device_silent_cycle_its_port` | le capteur de présence d'un appareil, la durée de silence permise (5 minutes par défaut), le tag de cycle d'alimentation de l'appareil UniFi et de son port, le délai d'attente ensuite (3 minutes par défaut), une alarme, l'écart minimal entre deux exécutions (une heure par défaut) | Quand l'appareil est éteint depuis cette durée, coupe et rétablit une fois l'alimentation du port de son commutateur par la barrière d'écriture, attend son retour et, s'il n'est pas revenu, lève l'alarme. Le pilote refuse un second cycle du même port dans les 15 minutes et ne cycle jamais un port qui porte le réseau. |
+| `device_silent_cycle_its_port` | le capteur de connexion d'un appareil, combien de temps il peut rester silencieux (5 minutes par défaut), le tag de cycle d'alimentation de l'appareil et du port UniFi, combien de temps attendre après (3 minutes par défaut), une alarme, l'écart minimal entre deux exécutions (une heure par défaut) | Quand l'appareil est éteint depuis ce temps, cycle une fois l'alimentation du port de son switch par Safe writes, attend son retour, et s'il ne revient pas, déclenche l'alarme. Le pilote refuse un second cycle du même port dans les 15 minutes et ne cycle jamais un port qui porte le réseau. Éprouvé sur un vrai point d'accès sur un vrai switch, voir [UniFi Network](/fr/iot/unifi/). |
 | `shift_schedule_counter_reset` | un auxiliaire de planification, un compteur (d'automate ou auxiliaire) | Quand la planification passe à actif, remet le compteur à zéro et le journalise. |
 
 Quelques remarques franches à leur sujet :
@@ -118,7 +118,7 @@ Supprimer un blueprint dont une règle est issue est refusé, avec le nom des r�
 
 ## Agents
 
-Un agent reçoit `list_blueprints`, `preview_blueprint` et `instantiate_blueprint` (ainsi que `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` et `delete_blueprint`) : il trouve le bon blueprint, détermine les entrées, montre ce que ferait la règle et la crée, par la route que l'écran utilise, avec les mêmes contrôles d'entrées et le nom de l'agent inscrit dans le journal de bord. Une règle est un ordre permanent de commander des équipements chaque fois que son déclencheur se produit, donc l'aperçu vient d'abord, et chaque écriture que la règle fait ensuite rencontre la barrière d'écriture. Voir [Accès pour les agents](/fr/iot/mcp/#blueprints).
+Un agent dispose de `list_blueprints`, `preview_blueprint` et `instantiate_blueprint` (et de `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` et `delete_blueprint`) : il trouve le bon blueprint, détermine les entrées, montre ce que ferait la règle et la crée, par la route qu'utilise l'écran, avec les mêmes vérifications d'entrée et le nom de l'agent dans le journal de bord. Une règle est un ordre permanent de commander un équipement à chaque déclenchement, donc l'aperçu vient d'abord, et chaque écriture que la règle fait ensuite passe par Safe writes. Voir [Accès des agents](/fr/iot/mcp/#blueprints).
 
 ## Où tout cela est conservé
 

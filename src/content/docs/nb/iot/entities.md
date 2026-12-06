@@ -30,13 +30,13 @@ Første gang en tag gjøres skrivbar, får den også en **styre-entitet**:
 | int- og float-familiene | `number` |
 | `string`, `text`, `char` | `text` |
 
-En styre-entitet fjernes aldri fordi taggen ble avarmert. Skriveporten avviser skriving til en avarmert tag slik den alltid har gjort, og attributtet `armed` på entiteten blir `false`, så et skjermbilde kan gråe ut kontrollen. Å beholde entiteten er hele poenget: en automatisering eller et Glass-skjermbilde som nevner `switch.press_01_pump` skal ikke gå i stykker fordi noen avarmerte pumpen for et skift.
+En kontrollentitet fjernes aldri fordi taggen er avarmert. Safe writes avviser skrivinger til en avarmert tag slik den alltid har gjort, og entitetens `armed`-attributt blir `false` så en skjerm kan gråne ut kontrollen. Å beholde entiteten er poenget: en automasjon eller en Glass-skjerm som nevner `switch.press_01_pump` skal ikke gå i stykker fordi noen avarmerte pumpen for et skift.
 
 Eksisterende tags får entitetene sine i selve oppgraderingen: migreringen `0005_entities.sql` fyller inn en lese-entitet for hver tag og en styre-entitet for hver tag som allerede er skrivbar, i den samme transaksjonen som oppretter tabellene. Enten har hver tag entiteten sin når den nye versjonen betjener sin første forespørsel, eller så er ingenting endret.
 
 Hver alarmdefinisjon får også en **alarm-entitet**, på samme måte: se [Alarm-entiteter](#alarm-entiteter).
 
-Å styre en styre-entitet (slå på en bryter, sette et tall) er et tjenestekall, og et tjenestekall er tag-skriving gjennom `runtime.Manager.Write` og skriveporten, som all annen skriving. Det finnes ingen annen dør. Se [Tjenester](#tjenester).
+Å kommandere en kontrollentitet (slå på en bryter, sette et tall) er et tjenestekall, og et tjenestekall er tag-skrivinger gjennom `runtime.Manager.Write` og Safe writes som alle andre skrivinger. Det finnes ingen annen dør. Se [Tjenester](#tjenester).
 
 Utstyr som er mer enn én tag (en pumpe med startkommando, en gå-kontakt og en feil; en ventil med endebrytere; en PID-sløyfe) er et **sammensatt utstyr** som du bygger av taggene det består av. Se [Sammensatt utstyr](#sammensatt-utstyr).
 
@@ -216,7 +216,7 @@ En `PUT`-body endrer bare feltene den nevner. Ukjente felt avvises, og det samme
 }
 ```
 
-`options` tar `min`, `max` og `step` på en `number` (de snevrer inn det et skjermbilde tilbyr; skriveporten sjekker likevel taggens eget område) og `max_length` og `pattern` på en `text`. Alternativene til et sammensatt utstyr er dets egne (se hvert domene nedenfor), og en `PUT` som endrer dem sjekkes mot taggene nøyaktig som opprettingen. `sensor`, `binary_sensor`, `switch` og `alarm` tar ingen.
+`options` tar `min`, `max` og `step` på et `number` (de snevrer inn hva en skjerm tilbyr; Safe writes sjekker likevel taggens eget område) og `max_length` og `pattern` på en `text`. En sammensatt entitets valg er dens egne (se hvert domene nedenfor), og en `PUT` som endrer dem, sjekkes mot taggene nøyaktig som opprettingen. `sensor`, `binary_sensor`, `switch` og `alarm` tar ingen.
 
 En entitet har også en plass i utstyrstreet og et sett etiketter: `equipment_id` (null for å følge enheten sin), den skrivebeskyttede `area_id` som klienter grupperer etter, og `labels`. `PUT` tar `equipment_id` og `labels` som alle andre felt. Se [Anleggstre](/nb/iot/equipment/).
 
@@ -280,7 +280,7 @@ En sammensatt tjeneste der rollen ikke er bundet (`set_speed` på en motor uten 
 
 Et tall som er et heltall kommer til en heltalls-tag som heltall: `42.0` er `42`.
 
-### Hvert kall går gjennom skriveporten
+### Hvert kall går gjennom Safe writes
 
 Et tjenestekall blir en ordnet liste av skrivinger, og hver av dem går gjennom `runtime.Manager.Write`. Så alt porten krever av en skriving til en tag, krever den av et tjenestekall, i samme rekkefølge:
 
@@ -590,7 +590,7 @@ Kvaliteten er `good`: motorens tilstand er ikke en avlesning. Entiteten er `unav
 
 Attributter: `definition_id`, `source`, `condition`, `limit`, `priority` (1 til 4), `priority_label`, `enabled`, `message`, `count`, `active`, `needs_ack`, `trip_value`, `raised_at`, `cleared_at`, `acked_at`, `acked_by`, `shelved_until`, `shelved_by`, de siste til stede når de gjelder.
 
-Tjenestene `acknowledge`, `shelve` og `unshelve` skriver ingen tag, så de går ikke gjennom skriveporten. De kaller alarmmotorens egne `Ack`, `Shelve` og `Unshelve`, de samme som alarmskjermbildet og `POST /api/alarms/{id}/ack` kaller, så de havner i alarmsporet (`alarm_events`) og systemloggen nøyaktig som de gjør. De trenger **`alarms.ack`**, ikke `values.write`: en operatør kvitterer alarmer, en leser gjør det ikke. Et avvist kall svarer 403 og loggføres under entiteten med hvem som prøvde. Kallet er også én linje i systemloggen under entiteten, med årsaken.
+Tjenestene, `acknowledge`, `shelve` og `unshelve`, skriver ingen tag, så de går ikke gjennom Safe writes. De kaller alarmmotorens egne `Ack`, `Shelve` og `Unshelve`, de samme som alarmskjermen og `POST /api/alarms/{id}/ack` kaller, så de havner i alarmsporet (`alarm_events`) og systemloggen akkurat som disse. De trenger **`alarms.ack`**, ikke `values.write`: en operatør kvitterer alarmer, en seer gjør det ikke. Et avvist kall svarer 403 og logges under entiteten med hvem som prøvde. Kallet er også én linje i systemloggen under entiteten, med årsaken.
 
 `unshelve` avvises (409) på en alarm som ikke er utsatt. Alarmmotoren avviser det også, og bringer en utsatt alarm tilbake i den tilstanden vilkåret faktisk er i, ikke blindt til normal. En tjeneste alarmer ikke tar (`turn_on`) avvises som ukjent tjeneste (400) før den kommer i nærheten av motoren.
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Agenter får `list_entities`, `get_states` og `call_service`. `call_service` går gjennom samme tjenestekjører som `POST /api/services/...`, så en agents kall styres av MCP-bryteren som `write_tag` og revideres mot entiteten med kilde `mcp`. Se [Agenttilgang](/nb/iot/mcp/#entiteter).
+Agenter får `list_entities`, `get_states` og `call_service`. `call_service` går gjennom samme tjenestekjører som `POST /api/services/...`, så en agents kall styres av MCP-bryteren som `write_tag` og revideres mot entiteten med kilde `mcp`. Se [Agenttilgang](/nb/iot/mcp/#entities).
 
 ### Automatiseringer
 
@@ -670,4 +670,4 @@ Migrering 0007 legger til tre kolonner i `write_audit`. En sikkerhetskopi tatt f
 
 ## Det som er her
 
-Kjernen, utstyrstreet, styring av entiteter gjennom skriveporten, sammensatt utstyr, alarm-entiteter, entiteter i MCP, automatiseringer og direktestrømmen, og skjermbildene er alle her. Se [HotLoop-veikart](/nb/roadmap/). En tilstandstriggers `forSec` ("på i fem minutter") står i [Automatiseringer](/nb/iot/automations/#å-holde-en-tilstand-forsec).
+Kjernen, utstyrstreet, kommandering av entiteter gjennom Safe writes, sammensatt utstyr, alarmentiteter, entiteter i MCP, automasjoner og live-strømmen, og skjermene er alle her. Se [HotLoop-veikartet](/nb/roadmap/). En tilstandsutløsers `forSec` («på i fem minutter») står i [Automasjoner](/nb/iot/automations/#å-holde-en-tilstand-forsec).

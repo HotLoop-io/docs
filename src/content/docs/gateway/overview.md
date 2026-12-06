@@ -7,8 +7,8 @@ sidebar:
 editUrl: false
 ---
 
-:::note[4.24.4 is out]
-Four products from one tag: [IoT](/iot/overview/), [Edge](/edge/overview/), the Gateway and the [Edge Relay](/edge-relay/overview/), each with its own image and chart. All four are built for amd64 and arm64 in 4.24.4, and for arm/v7 too in the three small ones. The Gateway keeps `ghcr.io/hotloop-io/hotloop:4.24.4` and the chart `hotloop` from `https://hotloop.io/hotloop`, and both pull with no login. [Install it](/gateway/install/). On 4.18.11? It's a `helm upgrade`, and agents can write after it, so read the two things that change. On 4.17.0? It's a plain `helm upgrade`, but not with `--reuse-values`, and a couple of defaults moved. On 4.16.0 or 4.3.1? You go through 4.17.0 first. Either way, [read the upgrade first](/gateway/upgrading/). You want to find this out here, not from a stuck rollout.
+:::note[4.25.7 is out]
+Four products from one tag: [IoT](/iot/overview/), [Edge](/edge/overview/), the Gateway and the [Edge Relay](/edge-relay/overview/), each with its own image and chart. All four are built for amd64 and arm64 in 4.25.7, and for arm/v7 too in the three small ones. The Gateway keeps `ghcr.io/hotloop-io/hotloop:4.25.7` and the chart `hotloop` from `https://hotloop.io/hotloop`, and both pull with no login. [Install it](/gateway/install/). On 4.18.11? It's a `helm upgrade`, and agents can write after it, so read the two things that change. On 4.17.0? It's a plain `helm upgrade`, but not with `--reuse-values`, and a couple of defaults moved. On 4.16.0 or 4.3.1? You go through 4.17.0 first. Either way, [read the upgrade first](/gateway/upgrading/). You want to find this out here, not from a stuck rollout.
 :::
 
 HotLoop Gateway reads your plant. It polls PLCs and servers in their own protocols, keeps every reading and its quality in a historian, raises ISA-18.2 alarms that can page a phone, runs automations against all of it, and hands the whole plant to agents over MCP. A site runs one chart, the Gateway and its database, instead of a historian, an alarm server, a rules engine, and a pile of glue, each one failing on its own schedule.
@@ -27,7 +27,7 @@ The MQTT historian stores every topic. ISA-18.2 alarm management keeps every eve
 
 ## Where to start
 
-The ground floor, in 4.24.4 and in every release back to 4.16.0:
+The ground floor, in 4.25.7 and in every release back to 4.16.0:
 
 - [Install](/gateway/install/) is Helm from the published chart or Podman Quadlet on a box, the key to back up, and the handful of values to set before a real plant sees it.
 - [Upgrading](/gateway/upgrading/) is the procedure that keeps your data, from 4.17.0, 4.16.0, or 4.3.1, and every API change a script will trip over.
@@ -72,7 +72,7 @@ New in 4.17.0, and not in 4.16.0:
 
 HotLoop is one codebase shipped as four products, all released together from one tag: IoT, Edge, the Gateway, and the Edge Relay. The Gateway is the top of it: everything in IoT and Edge, plus fleet management, multi-site roll-ups, and scheduled reports. Features split the products. Protocols never will: every product speaks every protocol we have, so nobody has to buy up a tier to read the PLC on their bench. [The lineup](/products/) has what each one carries.
 
-All four are installable today, all 4.24.4. The relay is its own image and chart, about 15 MB against the Gateway's 37, with no database and no UI. The Gateway's Fleet management tracks and commands every registered relay from the Fleet screen, and every control is on the API too (`/api/fleet`).
+All four are installable today, all 4.25.7. The relay is its own image and chart, about 15 MB against the Gateway's 37, with no database and no UI. The Gateway's Fleet management tracks and commands every registered relay from the Fleet screen, and every control is on the API too (`/api/fleet`).
 
 Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
 
@@ -80,6 +80,8 @@ Running it at a plant? [Using HotLoop in a business](/business/) covers licensin
 
 Each release has its own notes, and the notes are where the detail lives, so it is in one place and not two.
 
+- [4.25.0](/releases/hotloop-4-25-0/): an Ignition Perspective project comes across as Glass that runs the line, security levels decide who may make which equipment write, the OPC UA server takes writes through Safe writes, a backup restores on a running Gateway, and OPC UA PubSub keys rotate on their own. This build is amd64 only, and 4.25.1 is the one small bump that builds the arm images.
+- [4.24.6](/releases/hotloop-4-24-6/): every feature has one name in the menu, the screens and the help text, in all fourteen languages. This build is amd64 only, and 4.24.7 is the one small bump that builds the arm images.
 - [4.24.0](/releases/hotloop-4-24-0/): screens are P&IDs, with tanks, pumps and valves joined by pipes that route themselves in right angles, carry a medium and re-route when a symbol moves, a CODESYS PLC's own alarms show in the alarm list and an acknowledge goes back to the PLC, a script run always ends, and a box's data volume always reads. This build is amd64 only, and the next version is the one small bump that builds the arm images.
 - [4.23.6](/releases/hotloop-4-23-6/): UniFi Protect, Access and PDU outlets, a Shelly device, OPC UA PubSub security and metadata, a silent Modbus device that reads bad on every point, and the finished features on from the first start, with the alarm channels and the edge publisher waiting for a destination under Settings. It carries 4.23.4's and 4.23.5's changes too, because neither was published. This build is amd64 only, and the next version is the one small bump that builds the arm images.
 - [4.23.3](/releases/hotloop-4-23-3/): any symbol on any screen can be shown and painted by a rule on a tag, and a WebVisu screen keeps its hiding and its alarm colors when it comes over. This build is amd64 only.

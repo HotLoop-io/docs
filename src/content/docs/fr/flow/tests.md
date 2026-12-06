@@ -3,6 +3,10 @@ title: "Des tests à côté des flux"
 description: "Écrivez un fichier de tests à côté d'un flux, lancez-le sur une horloge simulée, conditionnez le déploiement à sa réussite : rien ne sort du test."
 ---
 
+:::note[Couvre ce qui arrive]
+Cette page couvre aussi quelques nouveautés plus récentes que HotLoop Flow 2.18.5, la dernière version. Une partie peut ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+:::
+
 « Ma modification a-t-elle cassé la ligne ? » doit trouver sa réponse avant le déploiement, auprès de la personne qui modifie, et non à 3 h du matin auprès de la personne d'astreinte. Un flux peut donc avoir des tests, en YAML, qui vivent à côté du fichier du flux et passent par la même relecture :
 
 ```yaml
@@ -128,7 +132,7 @@ C'est une vraie exécution : le binaire avec la barrière activée, la suite du 
 
 **Les flux déjà en marche ne le remarquent pas.** La barrière s'exécute avant qu'un seul octet soit écrit : pas de fichier de flux, pas d'identifiants, pas d'enregistrement de déploiement, pas de redémarrage. Le refus entre dans la piste d'audit sous la forme d'un `deploy.refused` qui indique l'échec des tests. Et les tests ne s'exécutent pas du tout dans le processus du serveur. Ils tournent dans un processus enfant, ce même binaire sous la forme `hotloop-flow test -stdin`, à qui l'on remet sur stdin les flux candidats et la suite, car un test démarre chaque nœud du flux et certains s'enregistrent là où tout le processus les partage : un Link In par son id, une route HTTP par son chemin. Exécuté ici, le Link In du candidat répondrait pour celui du flux en marche dès son démarrage. Dans un enfant, il ne peut toucher à rien de ce que la ligne utilise, un nœud qui plante dans sa propre goroutine fait tomber le test et non l'usine, et la mémoire est rendue à sa sortie. Le test le prouve à la dure : le candidat refusé a le même Link In, et après le refus un message envoyé par le lien du flux en marche arrive toujours.
 
-Trois décisions à connaître. **Elle est désactivée par défaut**, car une barrière que l'exploitant n'a pas demandée est un déploiement qui échoue à 3 h du matin pour une raison que personne dans l'équipe de quart ne connaît. **Les tests qui ne peuvent pas s'exécuter ne passent pas** : un enfant qui ne démarre pas ou une exécution plus longue que `tests.timeout` refuse le déploiement et dit lequel. Et **les rollbacks ne passent pas par la barrière.** Un rollback est la façon de sortir d'un mauvais état vers un état qui a déjà tourné, et le retenir à cause des tests d'aujourd'hui est la meilleure façon de prolonger une panne. Avec la barrière activée et sans suite, il n'y a rien qui puisse échouer : le déploiement passe et le journal dit pourquoi il n'a pas été vérifié.
+Trois décisions à connaître. **Elle est activée par défaut.** Sans suite à côté du fichier de flux, il n'y a rien qui puisse échouer et le déploiement passe en disant qu'il n'a pas été vérifié ; le jour où quelqu'un écrit une suite, chaque déploiement l'exécute. Mettez `tests.gate: false` pour déployer sans vérifier. **Les tests qui ne peuvent pas s'exécuter ne passent pas** : un processus enfant qui ne démarre pas ou une exécution plus longue que `tests.timeout` refuse le déploiement et dit lequel. Et **les retours en arrière ne sont pas soumis à la barrière.** Un retour en arrière est la façon de sortir d'un mauvais état vers un état qui a déjà tourné, et le retenir à cause des tests d'aujourd'hui, c'est ainsi qu'une panne s'allonge. Avec la barrière activée et sans suite, il n'y a rien qui échoue, donc le déploiement passe et le journal dit pourquoi il n'a pas été vérifié.
 
 ## Contexte et identifiants
 

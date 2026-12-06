@@ -18,7 +18,7 @@ Toda escritura a equipos hace la misma pregunta justo antes de enviar: ¿tengo l
 - Un titular que se congela y se descongela, o que se queda aislado y se reconecta, encuentra su concesión perdida, rechaza sus escrituras y pide la concesión como cualquier otro.
 - El reloj de la base de datos decide cuándo termina la concesión, de modo que dos equipos cuyos relojes no coinciden siguen de acuerdo en quién la tiene.
 
-Las escrituras que preguntan son las que pueden dar órdenes a equipos: `modbus write`, `s7 write`, `opcua write` y `ethernetip write`, ya sea directamente o a través de la puerta de escritura de HotLoop, los nodos `hotloop script` y `hotloop recipe`, y en un diagrama de FlowLab la escritura serie, un comando de instrumento que escribe (junto con el propio interruptor de escritura de ese instrumento) y la escritura de HotLoop. Enviar un mensaje a un broker MQTT, a una base de datos o una notificación no tiene barrera: no es una orden a un equipo, y repetirlo es inofensivo donde un setpoint repetido podría no serlo. Una prueba de flujo sustituye al mundo exterior y nunca se retiene.
+Las escrituras que preguntan son las que pueden dar órdenes a equipos: `modbus write`, `s7 write`, `opcua write` y `ethernetip write`, ya sea directamente o a través de Safe writes de HotLoop, los nodos `hotloop script` y `hotloop recipe`, y en un diagrama de FlowLab la escritura serie, un comando de instrumento que escribe (junto con el interruptor de escritura propio de ese instrumento) y la escritura de HotLoop. Enviar un mensaje a un broker MQTT, a una base de datos o una notificación no está limitado: no es una orden a un equipo, y repetirlo es inofensivo donde repetir una consigna puede no serlo. Una prueba de flujo hace de mundo exterior y nunca se retiene.
 
 ## Lo que cuesta y lo que no le da
 
@@ -61,3 +61,4 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 ## Contra qué se ha ejecutado
 
 Demostrado con dos procesos reales de Flow contra un PostgreSQL real y un servidor Modbus TCP que registra cada escritura, cada instalación escribiendo un valor etiquetado cada 200 ms: con el escritor muerto en pleno flujo, la reserva tomó el relevo tras una concesión, y ninguna escritura de la reserva llegó antes de la última del escritor ni después de ella (0 y 0); con el escritor congelado más tiempo que la concesión y descongelado, no volvió a escribir; con el escritor detenido limpiamente, la reserva tomó el relevo en 0,35 segundos. Una prueba para cada vía de escritura anterior muestra que la escritura de una reserva o de un titular caducado se rechaza antes de enviar nada, y que la misma escritura se envía cuando la puerta está abierta.
+

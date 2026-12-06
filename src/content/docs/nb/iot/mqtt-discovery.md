@@ -30,7 +30,7 @@ Dagens Tasmota publiserer ikke `homeassistant/`-formatet. Dokumentasjonen sier a
 - `tasmota/discovery/<MAC>/config`: enheten (topicet, mønsteret for full topic, reléene og lysene, ordene for på og av, ordene for last will);
 - `tasmota/discovery/<MAC>/sensors`: hva sensorene leser akkurat da.
 
-Begge skrives av `TasDiscovery` i Tasmotas `xdrv_12_discovery.ino` (lest på arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop gjør de to om til de samme komponentene som alle andre publishere lager, så alt etterpå (Oppdaget-skjermen, godkjenning, armering, skrive-porten, lesingen) er én kodevei. MAC-adressen er enhetens identitet; en enhet som i tillegg kunngjør seg i `homeassistant/`-formatet (en gammel firmware med SetOption19) er den samme enheten.
+Begge skrives av `TasDiscovery` i Tasmotas `xdrv_12_discovery.ino` (lest på arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop gjør de to om til de samme komponentene som enhver annen utgiver lager, så alt etter (skjermen for oppdagede, godkjenning, armering, Safe writes, avlesningen) er én kodevei. MAC-adressen er enhetens identitet; en enhet som også annonserer i `homeassistant/`-formatet (en gammel firmware med SetOption19) er den samme enheten.
 
 | Tasmota sier | HotLoop lager |
 |---|---|
@@ -71,7 +71,7 @@ Dette er opptak, ikke en enhet på benken. Det opptakene ikke har, er lysstyrken
 
 En Shelly Gen2, Gen3 eller Gen4 kunngjør ingenting. Det finnes ikke noe konfigurasjons-topic å vente på. Det den gjør, når MQTT er på og statusvarslene er på, er å publisere hele statusen til hver komponent på `<prefix>/status/<component>` (`switch:0`, `cover:0`, `light:0`, `input:0`, en virtuell `boolean:200`) hver gang den endres, og last will på `<prefix>/online`. Så HotLoop lærer enheten av det den sier: komponentene den har publisert, feltene hver av dem har båret, og MAC-adressen fra `sys`-statusen. Prefikset er som standard enhetens id (`shellyplus2pm-485519968144`), som er modellen og MAC-adressen, så en enhet på standardprefikset venter ikke engang på `sys`. En på et prefiks noen har skrevet inn (`ShellyLichtGarten`) må publisere `sys` før den kan skilles fra en annen, og til den gjør det nevnes den i kildens problemer og lages ikke.
 
-Det som er lært beholdes, per prefiks, og vokser bare. En komponent som blir stille er ikke fjernet, og en status med mindre i seg enn den forrige tar ikke bort noe, så en omstart gjør ikke at en enhet mister deler. Alt etterpå er samme vei som for alle andre publishere: Oppdaget-skjermen, godkjenning, armering av hvert punkt, skrive-porten, lesingen.
+Det som er lært, beholdes, per prefiks, og vokser bare. En komponent som blir stille, er ikke fjernet, og en status med mindre i seg enn den forrige tar ingenting bort, så en omstart gjør ikke at en enhet mister deler. Alt etter det er den samme veien som hos enhver annen utgiver: skjermen for oppdagede, godkjenning, armering av hvert punkt, Safe writes, avlesningen.
 
 | Shelly sier | HotLoop lager |
 |---|---|
@@ -169,9 +169,9 @@ En komponent uten tilstands-topic leser dårlig for alltid. HotLoop antar aldri 
 
 Ingenting kommanderes før tre ting er sanne, i denne rekkefølgen:
 
-1. **Et menneske godtok enheten.** Til da vil tag-editoren ikke armere et punkt på den ("accept the device first"), og skrive-porten avviser kommandoene på egen hånd, så en håndredigert rad eller en gammel sikkerhetskopi med punktet armert kommer heller ingen vei.
+1. **En person godkjente enheten.** Frem til da armerer ikke tag-editoren noe punkt på den («godkjenn enheten først»), og Safe writes avviser kommandoene til den av seg selv, så en håndredigert rad eller en gammel sikkerhetskopi med punktet armert kommer heller ingen vei.
 2. **Et menneske armerte punktet**, i tag-editoren, ett om gangen. Før avkryssingsboksen sier editoren hvor kommandoene går og hva de sender: "Commands go to `plug/relay/set`, sending ON or OFF."
-3. **Skrive-porten slipper kommandoen gjennom**, som hver annen skriving: skriving slått på, MCP-bryteren for en agent, taggens område, entitetens egne kontroller, en levende sesjon. Revidert med sin anrops-id, avvist eller ikke. Prøvekjøringen stiller nøyaktig de samme spørsmålene.
+3. **Safe writes slipper kommandoen gjennom**, som enhver annen skriving: skriving på, MCP-bryteren for en agent, taggens område, entitetens egne kontroller, en levende sesjon. Revidert med sin call id, avvist eller ikke. Tørrkjøringen stiller nøyaktig de samme spørsmålene.
 
 Det som sendes er det konfigurasjonen sier: `payload_on` og `payload_off` for en bryter, `payload_press` for en knapp, alternativet for et select, verdien for et tall eller en tekst (et heltall som heltall, `5` og ikke `5.0`), gjennom konfigurasjonens kommandomal hvis den har en. En knapp trykkes én gang. "Slippet" ville vært en ny kommando enheten aldri ba om, så en oppdaget knapp er engangs.
 
@@ -313,7 +313,7 @@ Tre ting er annerledes enn HotLoops egen megler:
   topic write zigbee2mqtt/+/set
   ```
 
-**Bare lytting** er for en megler HotLoop ikke skal snakke på: produksjons-UNS-en, en annens anlegg. HotLoop publiserer aldri noe der. Ingen fødsel, ingen kommando. Det er sesjonens regel, ikke skjermens: publiseringen avvises, og skrive-porten avviser hver kommando til enhetene med "the broker plant-uns is listen-only", prøvekjøring inkludert, selv på en enhet noen godtok og et punkt noen armerte. Påloggingen trenger ikke noe annet enn `topic read`-linjer.
+**Bare lytting** er for en broker HotLoop ikke skal snakke på: produksjons-UNS-en, en annens anlegg. HotLoop publiserer aldri noe der. Ingen fødsel, ingen kommando. Det er sesjonens regel, ikke skjermens: publiseringen avvises, og Safe writes avviser hver kommando til enhetene med «brokeren plant-uns er bare lytting», tørrkjøring inkludert, selv på en enhet noen har godkjent og et punkt noen har armert. Påloggingen trenger ikke annet enn `topic read`-linjer.
 
 Passordet forsegles med enhetspåloggingsnøkkelen (`HOTLOOP_SECRET_KEY_FILE`), som en UniFi-konsolls, og kommer aldri ut igjen av API-et. Uten nøkkel avvises en megler med passord, ikke lagret i klartekst. En sikkerhetskopi bærer det forseglet og gjenopprettes etter samme regel som en enhets påloggingsdata ([Sikkerhetskopiering og gjenoppretting](/nb/iot/backup/)). En megler der passordet ikke kan åpnes listes, ikke tilkoblet, og sier hvorfor.
 
@@ -337,7 +337,7 @@ En megler som spiller av hundrevis av retained konfigurasjoner på én gang er �
 
 ## API-et
 
-Under `/api/discovery`. Se [HTTP-API-et](/nb/iot/api/#mqtt-oppdagelse).
+Under `/api/discovery`. Se [HTTP-API-et](/nb/iot/api/#mqtt-discovery).
 
 ## Funnet på nettverket
 

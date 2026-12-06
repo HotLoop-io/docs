@@ -3,6 +3,10 @@ title: "Tester ved siden av flytene"
 description: "Skriv en testfil ved siden av en flyt, kjør den på en simulert klokke, la utrullingen avhenge av den, så forlater ingenting testen."
 ---
 
+:::note[Dekker det som kommer]
+Denne siden dekker også noen ting som er nyere enn HotLoop Flow 2.18.5, den siste utgaven. Deler av det er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
+:::
+
 «Ødela endringen min linjen?» skal få svar før utrullingen, av den som gjør endringen, ikke klokken 03 om natten av den som har vakt. Derfor kan en flyt ha tester, og de er YAML som ligger ved siden av flytfilen og går gjennom samme gjennomgang:
 
 ```yaml
@@ -128,7 +132,7 @@ Det er en ekte kjøring: binærfilen med porten på, suiten fra toppen av denne 
 
 **Flytene som allerede kjører, merker ingenting.** Porten kjører før en eneste byte er skrevet: ingen flytfil, ingen legitimasjon, ingen utrullingspost, ingen omstart. Avslaget havner i revisjonssporet som en `deploy.refused` som sier at testene feilet. Og testene kjører ikke i serverprosessen i det hele tatt. De kjører i en barneprosess, denne samme binærfilen som `hotloop-flow test -stdin`, som får kandidatflytene og suiten på stdin, fordi en test starter hver node i flyten, og noen av dem registrerer seg der hele prosessen deler dem: en Link In med id-en sin, en HTTP-rute med stien sin. Kjørt her inne ville kandidatens Link In svart for den kjørende flytens så snart den startet. I et barn kan den ikke røre noe linjen bruker, en node som går i panikk i sin egen goroutine, tar ned testen og ikke anlegget, og minnet frigis når den avslutter. Testen beviser det på den harde måten: den avviste kandidaten har samme Link In, og etter avslaget kommer en melding gjennom den kjørende flytens lenke fortsatt fram.
 
-Tre avgjørelser det er greit å kjenne til. **Den er av som standard**, fordi en port operatøren ikke ba om, er en utrulling som feiler klokken 03 av en grunn ingen på vakt har hørt om. **Tester som ikke kan kjøres, består ikke**: et barn som ikke starter, eller en kjøring som varer lenger enn `tests.timeout`, nekter utrullingen og sier hvilket av dem. Og **tilbakerullinger går ikke gjennom porten.** En tilbakerulling er veien ut av en dårlig tilstand til en som allerede har kjørt, og å holde den igjen på grunn av dagens tester er måten å gjøre et avbrudd lengre på. Med porten på og ingen suite er det ingenting som kan feile, så utrullingen går gjennom og loggen sier hvorfor den ikke ble kontrollert.
+Tre avgjørelser som er verdt å kjenne. **Den er på som standard.** Uten noen suite ved siden av flytfilen er det ingenting som kan feile, og utrullingen går gjennom og sier at den ikke ble sjekket; dagen noen skriver en suite, kjører hver utrulling den. Sett `tests.gate: false` for å rulle ut uten kontroll. **Tester som ikke kan kjøre, består ikke**: en barneprosess som ikke starter eller en kjøring lengre enn `tests.timeout` avviser utrullingen og sier hvilken. Og **tilbakerullinger går ikke gjennom porten.** En tilbakerulling er veien ut av en dårlig tilstand til en som allerede har kjørt, og å holde den igjen for dagens tester er slik et avbrudd blir lengre. Med porten på og ingen suite er det ingenting som feiler, så utrullingen går, og loggen sier hvorfor den ikke ble sjekket.
 
 ## Kontekst og legitimasjon
 

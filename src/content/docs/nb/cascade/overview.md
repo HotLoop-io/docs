@@ -9,7 +9,7 @@ Det er én statisk Go-binærfil. SQLite på en Raspberry Pi, eller Postgres med 
 
 ## Hva den ikke gjør
 
-**Den skriver ikke til utstyret ditt.** Cascade leser og abonnerer. Alt som beveger en ventil eller endrer et settpunkt går gjennom HotLoops write gate, slik at gatens revisjon ser hver skriving, uansett hvilken arbeidsflyt som startet den. En arbeidsflytmotor med en bakdør inn til PLS-en er slik et revisjonsspor slutter å være ærlig.
+**Den skriver ikke til utstyret ditt.** Cascade leser og abonnerer. Alt som beveger en ventil eller endrer et settpunkt går gjennom HotLoops Safe writes, slik at revisjonen der ser hver skriving, uansett hvilken arbeidsflyt som startet den. En arbeidsflytmotor med en bakdør inn til PLS-en er slik et revisjonsspor slutter å være ærlig.
 
 **Den kjører ikke JavaScript i feltene dine.** Feltuttrykk bruker expr, det samme lille språket som HotLoops automatiseringer bruker. De kan ikke røre operativsystemet, nettverket eller filsystemet, og de avsluttes alltid. JavaScript finnes på nøyaktig ett sted, Code-trinnet, og det kjører i en egen, avskjermet prosess uten hemmeligheter, uten nettverk og uten filsystem. Å holde det ute av alle andre felt holder ekstern kodekjøring ute av dem.
 

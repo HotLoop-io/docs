@@ -16,7 +16,7 @@ This is the driver, the OT watch on top of it, the screens, the events stream
 and the first commands (U1 to U5 on the [roadmap](/roadmap/)). **It reads the
 network, and it changes it only when a person has armed a tag for it.** Every tag
 is made read-only. The few points that are commands (below, "Commands") go through
-the write gate like any tag: nothing sends one until somebody marks that tag
+Safe writes like any tag: nothing sends one until somebody marks that tag
 writable, and a console account that is View Only is refused by the console itself.
 For everything except the commands the account it uses can be View Only.
 
@@ -109,10 +109,12 @@ the port number in two digits.
 | `d.<mac>.fw` | text | Firmware version |
 | `d.<mac>.wan<N>.up` | bool, connectivity | WAN N is **alive** by the gateway's own health checks (`last_wan_interfaces`, then `last_wan_status`). Not the WAN block's `up`, which means configured. A console that gives neither reads bad, never up |
 | `d.<mac>.wan<N>.latency_ms` | float, ms | Its latency, good only while the WAN is alive |
+| `d.<mac>.wan<N>.rx_bps`, `.tx_bps` | float, bit/s | What the WAN is carrying now, download and upload, from the gateway's own `rx_bytes-r` and `tx_bytes-r` on the WAN block. Good only while the WAN is alive. The Overview draws a trace for each |
 | `d.<mac>.wan<N>.availability_pct` | float, % | Availability by the gateway's own monitors over its window (a day), when it reports one |
 | `d.<mac>.wan.active` | text | Which WAN carries traffic: the uplink's WAN if it's alive, otherwise the first live one, `none` if none is |
 | `d.<mac>.wan.failover` | bool, problem | Traffic is on anything but the first WAN: the plant is on the backup |
 | `p.<mac>.<nn>.up` | bool, connectivity | Port link |
+| `p.<mac>.<nn>.enabled` | bool | The port is turned on. Writable: `false` turns the port off (see Commands) |
 | `p.<mac>.<nn>.speed_mbps` | int, Mbit/s | Link speed; 0, good, on a port with no link |
 | `p.<mac>.<nn>.rx_bps`, `.tx_bps` | float, bit/s | Traffic |
 | `p.<mac>.<nn>.errors` | int | Receive plus transmit errors |
@@ -145,7 +147,7 @@ declares and doesn't add any, because it has nowhere to keep them.
 
 ## Commands
 
-Six kinds of point are commands. Each is created read-only like every other tag, and
+Eight kinds of point are commands. Each is created read-only like every other tag, and
 does nothing until someone marks it writable. The account HotLoop logs in with has
 to be a local Administrator for these; as View Only the console answers HTTP 403 and
 HotLoop says so, and nothing changes.
@@ -156,6 +158,8 @@ HotLoop says so, and nothing changes.
 | `d.<mac>.restart` | `true` | Restarts the device when it next informs. `false` does nothing. Reads 0. |
 | `p.<mac>.<nn>.power_cycle` | `true` | Turns the port's PoE off and on. `false` does nothing. Reads 0. |
 | `p.<mac>.<nn>.poe_mode` | `auto`, `off`, `pasv24` or `passthrough` | Sets the port's PoE mode. The switch's other port settings are read first and sent back with the change, so none is lost. `off` is refused on a port that carries the network, as a power cycle is. |
+| `p.<mac>.<nn>.enabled` | `false` or `true` | Turns the port off, or back on. A port that carries the network (an uplink, or one another piece of equipment hangs off) is never turned off, as for a power cycle. Turning it back on removes what the console added, so a port that had no settings goes back to having none, and a name or any other setting somebody gave the port stays. |
+| `n.<network>.unknown_port_enabled` | `false` or `true` | `false` turns off the switch port of the newest unknown wired device on an OT network, so a stranger plugged into the SCADA switch is off it, not just named. It is refused when the stranger is not alone on the port, when it is on a port that carries the network, and when the device is not wired. `true` turns back on every port turned off this way. Reads 1 while none is off. |
 | `w.<id>.enabled` | `true` or `false` | Switches a wireless network on or off. Only that one field is sent, so the passphrase and every other setting stay. `<id>` is the console's id for the network, which a rename does not change. |
 | `c.<mac>.blocked` | `true` or `false` | Blocks a watched client from the network, or lets it back in. The point exists for a client the console has seen. |
 
@@ -165,10 +169,13 @@ no locate, no PoE mode and no port disable, its client actions are guest authori
 key, a second credential. So HotLoop sends all of these through the console's own
 commands, one session and one login for everything, as the web UI does.
 
-The published API has no
-port configuration to write. So there is no way HotLoop could turn a port off on 10.6 that
-has been seen to hold, and it does not send one. It needs the web UI's own request for
-"Disabled" captured from a real console.
+**How a port is turned off.** The console's own "Disabled" port state is a port override with
+`port_security_enabled` on and nothing on its list of allowed MAC addresses (`port_security_mac_address`
+empty): no device may pass. The console then writes `forward: "disabled"` and
+`tagged_vlan_mgmt: "block_all"` itself, and the port table reads `enabled` false. A port override of
+`forward: "disabled"` on its own is stored back as `all`, and the console has no built-in Disabled
+port profile (`rest/portconf` is empty) to point a port at, which is why 10.6 looked as if it could not
+do it. Taking the override back off turns the port on.
 
 A power cycle can hurt a plant (an automation cycling a PLC every two minutes cooks
 its power supply), so two rules hold whoever asks: a port is cycled at most once in
@@ -224,7 +231,14 @@ newest stranger is named in `n.<network>.unknown_last`, with its MAC, what it
 calls itself, its IP and the switch port or SSID it came in on.
 
 A known device can be **watched** (`"watch": true`): it gets the same tags and
-the same off-the-network alarm as a linked one. A PLC is watched. A
+the same off-the-network alarm as a linked one. A watched device that is on a
+cable belongs on the switch port it was plugged into when it was accepted, and a
+second alarm, **"PLC-07 on a different port"**, raises when it turns up anywhere
+else: another port, another switch, or the air. Somebody moved the cable, or
+somebody is on the rack. Moved on purpose? Accept it again as it is, with
+`{"watch": true, "rehome": true}`, and that port is its home. A device accepted in its
+first seconds on the network, before the console has placed it on a port, takes its home from
+the port the console first puts it on. A PLC is watched. A
 maintenance laptop that's allowed on but comes and goes is known and not
 watched, or it pages somebody every time it leaves.
 
@@ -246,11 +260,14 @@ once-a-minute login budget would then keep it out for a minute.
 | `n.<network>.clients` | int | Clients on the network now, online by the test above. Every LAN network gets one |
 | `n.<network>.unknown` | int | On an OT network: online clients that aren't on its known list |
 | `n.<network>.unknown_last` | text | The newest of them, in words. Empty when there are none |
+| `n.<network>.unknown_port_enabled` | bool | On an OT network: 1 while no port has been turned off for an unknown device through it. Writable (see Commands) |
 | `c.<mac>.online` | bool, connectivity | Watched or linked client on the network |
 | `c.<mac>.ip` | text | Its IP, as the console last saw it |
 | `c.<mac>.sw_mac`, `.sw_port` | text, int | The switch and port a wired client is on. Kept after the cable comes out: where it *was* is the point |
 | `c.<mac>.port_up` | bool, connectivity | That port's link. Bad when the switch itself has dropped off the console, because then nobody knows |
 | `c.<mac>.last_seen_s` | int, s | Seconds since the console last saw it |
+| `c.<mac>.home` | text | The switch and port it belongs on: where it was when it was accepted as watched (or accepted again with `"rehome": true`) |
+| `c.<mac>.moved` | bool, problem | It is on the network from any port but its home, or from the air when it belongs on a cable. Off the network is not moved: that is the offline alarm's |
 
 `<network>` is the console's ID for the network, so renaming SCADA in the app
 breaks nothing. A network marked OT that the console has since deleted reads
@@ -288,7 +305,9 @@ stays where they put it.
   the devices the console has lost, and the latest events. A WAN the console
   says nothing about is gray and says "no liveness reported", never green.
   Every WAN that reports a latency has a trace beside the number, the same
-  line the entity tiles draw, from HotLoop's own buffer of that tag. An admin
+  line the entity tiles draw, from HotLoop's own buffer of that tag. Every live WAN
+  also has a download and an upload, each with its own trace, from the gateway's
+  own counters, in Mbit/s or Gbit/s. An admin
   gets **Create the usual alarms** at the bottom of the card, see
   [the starter alarms](#the-starter-alarms).
 - **Map.** Left to right from the gateway. It is laid out the same way every
@@ -439,7 +458,7 @@ record and stays good.
 
 A separate device, protocol `unifi-access`, with its API token and port 12445. See
 [Native drivers](/iot/protocols/#unifi-access). Unlocking is a write like any other: a
-person arms `door.<id>.unlock`, and the write gate and the audit apply, from the screen,
+person arms `door.<id>.unlock`, and Safe writes and the audit apply, from the screen,
 an automation or MCP alike.
 
 ## What is verified

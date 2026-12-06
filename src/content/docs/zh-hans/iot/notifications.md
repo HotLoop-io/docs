@@ -3,7 +3,7 @@ title: "报警通知与升级"
 description: "支持 ntfy、Gotify、Discord、Webhook 和电子邮件。在手机上点按确认，报警即被确认，签名且仅限使用一次。"
 ---
 
-报警通知自 4.10.0 起，会在凌晨 03:00 触发报警时给手机发出提醒。当报警被**触发**时，HotLoop 会通过每个已配置且已开启、且报警达到其优先级下限的渠道发送通知。自 4.23.6 起在 Helm chart 中默认开启（`HOTLOOP_NOTIFY_ENABLED`），在某个渠道连同其目的地一起被启用之前不会发送任何东西：没有人可通知的部署，在这里没有什么需要配置的。
+告警寻呼自 4.10.0 起，在凌晨 03:00 告警发生时呼叫手机。告警**发生**时，HotLoop 会通过每个已配置且已启用、且告警达到其优先级门槛的渠道发送通知。它在 Helm 图表中自 4.23.6 起默认开启（`HOTLOOP_NOTIFY_ENABLED`），在某个渠道连同目标一起启用之前不会发送任何内容：没有人可呼叫的部署，在这里没有什么可配置的。
 
 ## 为什么只在“触发”时通知
 
@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
- 服务器里任何人都能按的按钮，不是应该作为默认值交付的东西：服务器总是会不断积累人。
+服务器里任何人都能按的按钮，不是应该作为默认值交付的东西：服务器总是会不断积累人。
 
 **是谁按的。** 来自 Discord 的确认会记录在 `discord:<username>#<user id>` 之下（用 id 是因为 Discord 用户名可以更改而 id 不能），备注为“acknowledged from Discord by alice (1010...)”。要记录在 HotLoop 用户名下，请建立映射：`HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`。映射只是指明操作者是谁。它不会检查该 HotLoop 用户的权限：谁能按由 Discord 角色决定。
 

@@ -70,13 +70,13 @@ Avant qu'une seule valeur parte où que ce soit :
 - La précondition est évaluée par rapport à l'usine telle qu'elle est maintenant.
 - Chaque expression de données est évaluée. Une seule qui échoue refuse la recette ; une cible n'est jamais envoyée sans la valeur qu'elle devait avoir.
 - Rien d'autre dans ce processus ne doit être en train d'écrire sur l'une de ses entités (plus bas).
-- **Chaque cible est soumise aux propres contrôles de la barrière d'écriture**, ceux que rencontrera son écriture : écritures activées, tag inscriptible, valeur dans la plage du tag, entité activée et d'accord avec la valeur (son pas, ses options, une boucle en manuel pour sa sortie), appareil connecté. `Services.Check`, qui pour un tag est `runtime.Manager.CheckWrite`. Rien n'est écrit ni audité.
+- **Chaque cible est soumise aux vérifications propres de Safe writes**, celles que son écriture rencontrera : écritures activées, tag inscriptible, valeur dans la plage du tag, entité activée et satisfaite de la valeur (son pas, ses options, une boucle en manuel pour sa sortie), appareil connecté. `Services.Check`, qui pour un tag est `runtime.Manager.CheckWrite`. Rien n'est écrit ni audité.
 
 **Si quoi que ce soit échoue, toute la recette est refusée et rien n'est écrit.** Pas les dix premières cibles puis un refus. Rien. Et vous recevez toutes les raisons, pas seulement la première : un opérateur à qui on dit un problème le corrige puis on lui dit le suivant, et une recette de quarante cibles doit se corriger d'un coup. Chaque cible dit laquelle elle était : `would_write`, `refused` avec les mots de la barrière, ou `not_sent`.
 
 ### 2. Écrite dans l'ordre, un id d'appel, jamais annulée
 
-Ensuite les cibles partent dans l'ordre, chacune par `Services.Call` et donc par `runtime.Manager.Write`, l'unique barrière d'écriture. Il n'y a pas de porte dérobée. Chaque écriture porte l'**id d'appel** de l'application, si bien que toute l'application est `GET /api/writes?call=<id>`, dans la piste d'audit, à côté de toutes les autres écritures que l'usine ait jamais acceptées.
+Ensuite les cibles partent dans l'ordre, chacune par `Services.Call` et donc par `runtime.Manager.Write`, c'est-à-dire par Safe writes. Pas de porte dérobée. Chaque écriture porte le **call id** de l'application, si bien que toute l'application se lit avec `GET /api/writes?call=<id>`, dans la piste d'audit, à côté de toutes les autres écritures que l'usine ait jamais faites.
 
 Un contrôle peut passer et l'écriture échouer un instant plus tard. Un automate répond à une écriture par une exception. Quelqu'un arrache un câble. Quelqu'un désarme un tag entre le contrôle et l'écriture. **La première cible qui ne passe pas arrête l'application.** Les suivantes ne sont pas envoyées et indiquent `skipped`.
 
@@ -168,7 +168,7 @@ Une règle ou un script en applique une avec une étape `apply_recipe` (voir [Au
 
 Elle l'applique sous le nom de la règle, `automation:<id>`, ou du script, `script:<id>`, avec la source de cette exécution sur chaque écriture, et le parent de l'application est l'exécution. L'étape échoue sauf si chaque cible a été écrite ; une valeur non confirmée ne la fait pas échouer, et la trace dit `NOT confirmed by read-back`. L'essai à blanc d'un script vérifie aussi la recette.
 
-Par MCP, `list_recipes` montre chaque recette avec ses cibles et ses paramètres, `validate_recipe` demande si elle s'appliquerait maintenant, et `apply_recipe` l'applique, avec une raison **obligatoire**. Les écritures d'un agent portent la source `mcp`, donc la barrière s'applique à chacune d'elles, et avec les écritures désactivées (`HOTLOOP_ALLOW_WRITES`) `apply_recipe` est refusé avant que quoi que ce soit ne soit vérifié. Voir [Accès pour les agents](/fr/iot/mcp/#recettes).
+Par MCP, `list_recipes` montre chaque recette avec ses cibles et ses paramètres, `validate_recipe` demande si elle s'appliquerait maintenant, et `apply_recipe` l'applique, avec une raison **obligatoire**. Les écritures d'un agent portent la source `mcp`, donc la barrière s'applique à chacune d'elles, et avec les écritures désactivées (`HOTLOOP_ALLOW_WRITES`) `apply_recipe` est refusé avant que quoi que ce soit ne soit vérifié. Voir [Accès pour les agents](/fr/iot/mcp/#recipes).
 
 ## Son entité
 
@@ -192,7 +192,7 @@ Les recettes, chaque version et chaque application figurent dans les sauvegardes
 
 ## L'API
 
-[L'API HTTP](/fr/iot/api/#recettes) a chaque route. En bref :
+[L'API HTTP](/fr/iot/api/#recipes) a chaque route. En bref :
 
 | <span class="sr-only">Détails</span> | <span class="sr-only">Détails</span> |
 |---|---|

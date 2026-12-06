@@ -5,6 +5,10 @@ description: "A PLC gateway with eighteen native drivers: OPC UA gateway, Modbus
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
 This document says exactly what the gateway speaks, exactly how far each driver
 has been verified, and what to do about everything else. It is the first thing
 to read and the one to trust when something disagrees with it.
@@ -20,34 +24,23 @@ Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Try 
 
 ## Is HotLoop a PLC gateway for more than Modbus?
 
-Yes. HotLoop ships eighteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+Yes. HotLoop ships nineteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
 
 ## Native drivers
 
-HotLoop speaks eighteen protocols natively, compiled into one program, so you install no plugin and buy no driver pack. Every one has moved real values off a real server or device, and the core drivers have been run on bare metal (2026-11-17).
+HotLoop speaks nineteen protocols natively, all compiled into the one binary:
+OPC UA, Modbus TCP/RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect,
+HTTP and REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly,
+Firmata, ONVIF, UniFi Protect, UniFi Access, Box health and the text and serial
+protocols (one driver for every protocol a definition describes, see
+[Serial and text protocol devices](/iot/serial-protocols/)). No plugin to
+install and no driver pack to buy. Eight more protocols (PROFINET, EtherCAT,
+HART, DNP3, FINS, MELSEC/SLMP, CANopen and FANUC FOCAS) come in through
+[gateway mode](#everything-else-gateway-mode).
 
-| Native driver |
-|---|
-| OPC UA |
-| Modbus TCP/RTU |
-| MQTT and Sparkplug B |
-| EtherNet/IP |
-| S7comm |
-| MTConnect |
-| HTTP and REST |
-| UniFi Network |
-| SNMP |
-| BACnet/IP |
-| CODESYS |
-| OPC UA PubSub |
-| Shelly |
-| Firmata |
-| ONVIF |
-| UniFi Protect |
-| UniFi Access |
-| Box health |
+## What each driver has been run against
 
-Kafka goes out as an event stream, and eight more protocols (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen, and FANUC FOCAS) come in through gateway mode.
+Every driver has been run against the real protocol, and the core drivers have been run on bare metal (2026-11-17). Kafka goes out as an event stream.
 
 Vendors differ about their defaults: which certificates and token policies an OPC UA server offers, what a BACnet controller puts in its object list, which MIBs an SNMP device serves, how a PLC numbers its data. A new device at a new site is still a commissioning job, so compare a known value on the integration's probe with the device's own display before you trust a screen.
 
@@ -551,10 +544,9 @@ types, and an array as its elements (the first 1000 of them).
   values, OPC 10000-6 5.2.2.16; a multi-dimensional one comes flat, row by
   row) and, with a layout, in RawData. A count the datagram cannot hold is
   refused before anything is made for it.
-- Read-only. Message security (signed or encrypted NetworkMessages), chunked
-  messages, discovery messages, events, and structure fields are not
-  supported; a datagram with any of them is refused, counted by reason, and
-  never guessed at.
+- A subscriber reads data. What a publisher can be asked, and how a device
+  asks, is under Metadata and discovery below; a datagram that is not one the
+  device reads is refused, counted by reason, and never guessed at.
 
 **Publish.** Off until `HOTLOOP_UADP_PUBLISH_ENABLED` is set, in Edge and
 Gateway (the products that have the OPC UA server). It sends the tags a layout
@@ -578,6 +570,28 @@ names:
 | `HOTLOOP_UADP_PUBLISH_DELTA_FRAMES` | `false` | a DataSet that changed goes out as a delta frame (only the changed fields) between key frames |
 | `HOTLOOP_UADP_PUBLISH_METADATA_EVERY` | `10` | each DataSet's field names and types announced every this many intervals; `0` sends none |
 | `HOTLOOP_UADP_PUBLISH_INTERFACE`, `_TTL` | system's, `1` | the card multicast leaves by, and its hop limit |
+
+A DataSet field is a tag, an array made of several tags, or a structure whose
+members are tags. A tag is one number or one text, so an array and a structure are
+built from tags in the layout:
+
+```json
+{"dataSets":[{"writerId":9,"name":"motor","configMajor":1,"fields":[
+  {"device":"mtr","tag":"Speed","type":"Float"},
+  {"name":"Zones","type":"Float","elements":[{"device":"mtr","tag":"Z1"},{"device":"mtr","tag":"Z2"},{"device":"mtr","tag":"Z3"}]},
+  {"name":"Phase","members":[
+    {"name":"Volts","device":"mtr","tag":"V","type":"Float"},
+    {"name":"Amps","device":"mtr","tag":"A","type":"UInt16"},
+    {"name":"Label","device":"mtr","tag":"L","type":"String"}]}]}]}
+```
+
+`Zones` goes out as an array Variant of three Floats and its metadata says ValueRank 1 and a
+dimension of 3; `Phase` goes out as an ExtensionObject in the binary encoding and its
+metadata carries a StructureDescription (namespace `urn:hotloop:uadp:types`), so a subscriber
+that has never seen it can lay it out. The status of an array or a structure is the worst
+of its tags: one that is bad, or has not been read yet, makes the whole field Bad and it goes
+out as its status and no value; one that is uncertain makes it Uncertain; its time is the
+newest of its tags. HotLoop's own subscriber addresses the members as `9/1[0]` and `9/2.Volts`.
 
 Each DataSet goes out on its own DataSetWriter, one NetworkMessage each. A
 DataSet whose values changed goes out as a key frame (every field), one that
@@ -604,9 +618,19 @@ on another box.
  "keys":[{"keyId":1,"signingKey":"<64 hex digits>","encryptingKey":"<32 hex digits>","keyNonce":"<8 hex digits>"}]}}
 ```
 
-The keys are static: set on both sides under a SecurityTokenId (`keyId`), in hex or base64. They are secrets, shown as `[redacted]` and kept on a save. A device that holds two keys takes a publisher that moves from one to the other. With `security` set, a message that is not signed (or not encrypted, under `signAndEncrypt`), that is signed under another key, or that was changed on the way is refused and counted (`unsecured`, `signature`, `security_key`) before anything in it is read. A Security Key Service (GetSecurityKeys, rotating keys) is not implemented. The publisher signs with `HOTLOOP_UADP_PUBLISH_SECURITY_MODE` (`sign` or `signAndEncrypt`), `_POLICY`, `_KEY_ID`, `_SIGNING_KEY`, `_ENCRYPTING_KEY` and `_KEY_NONCE`.
+Keys set by hand are static: set on both sides under a SecurityTokenId (`keyId`), in hex or base64. They are secrets, shown as `[redacted]` and kept on a save. A device that holds two keys takes a publisher that moves from one to the other. With `security` set, a message that is not signed (or not encrypted, under `signAndEncrypt`), that is signed under another key, or that was changed on the way is refused and counted (`unsecured`, `signature`, `security_key`) before anything in it is read. The publisher signs with `HOTLOOP_UADP_PUBLISH_SECURITY_MODE` (`sign` or `signAndEncrypt`), `_POLICY`, `_KEY_ID`, `_SIGNING_KEY`, `_ENCRYPTING_KEY` and `_KEY_NONCE`.
 
-**Metadata and discovery.** A publisher announces what its DataSets are called and made of as a discovery response carrying a DataSetMetaData, in chunks when it is large (7.2.4.4.4, 7.2.4.6). A subscriber device reads them: the fields are named in Browse (`writer1001_<field name>`), a RawData DataSet needs no `dataSets` types in the configuration because the metadata lays it out, and a DataSet that changes its configuration version starts over from its next key frame. The configuration's `dataSets` still win when both are there. A subscriber's discovery request is not sent, and a publisher does not answer one.
+**Security Key Service.** Keys that rotate come from a Security Key Service (OPC 10000-14, section 8), the pull model: a publisher or a subscriber calls `GetSecurityKeys` (the method on the PublishSubscribe object, `i=15215`) over a signed and encrypted OPC UA session with a user name, and gets the keys of a SecurityGroup: the policy, the first SecurityTokenId, a ByteString for each key (the signing key, the encrypting key and the key nonce one after the other), the time to the next key and the key lifetime. A Gateway or an Edge is one: it keeps the groups in `HOTLOOP_UADP_SKS_GROUPS` (a JSON list, one group called `default` if unset; `HOTLOOP_UADP_SKS_ENABLED=false` turns it off):
+
+```json
+[{"id":"press","policy":"PubSub-Aes256-CTR","keyLifetime":"30m","maxFutureKeys":2,"maxPastKeys":1,"users":["plc-gw"]}]
+```
+
+The service makes a new current key when the lifetime of the old one is over and already holds the future ones, so a client that fetched them keeps going across the change; TokenIds go up by one and start again at 1 after 4294967295. The method is answered only on a Sign and Encrypt channel (`BadSecurityModeInsufficient` otherwise), never to an anonymous session, and only to a HotLoop user who may read tags and holds the permission `pubsub.keys` (the admin role holds every permission; any other user gets it in an explicit permission list), for the groups in the group's `users` or any group when it lists none. Each call is in the system log. The user's session is the SecurityKeyServerAccess role, which holds Call and nothing else; the account is an Observer besides, so it reads what an Observer reads. A group that does not exist is answered as one the user may not have.
+
+A publisher takes its keys from a service with `HOTLOOP_UADP_PUBLISH_SKS_GROUP` and `HOTLOOP_UADP_PUBLISH_SECURITY_MODE`: with `_SKS_ENDPOINT` empty it is this process's own service, otherwise another server's (`_SKS_USER`, `_SKS_PASSWORD`, `_SKS_PKI_DIR`, `_SKS_POLICY_URI`, `_SKS_FUTURE_KEYS`, and `_SKS_INSECURE_SKIP_VERIFY` for a lab). A subscriber device takes them with `"security":{"mode":"signAndEncrypt","sks":{"endpoint":"opc.tcp://gw:4840","username":"plc-gw","password":"...","group":"press"}}`. The client's certificate is the OPC UA driver's (`pkiDir`, made on first use) and has to be trusted by the service; the service's goes in `trusted/` of that directory, or is written to `rejected/` to be approved by moving it. The policy is the group's. A publisher with no key yet sends nothing, and never sends unsecured what it was told to secure. The key client is the OPC UA driver's own (the same endpoint choice and certificate trust list), so no second OPC UA stack is linked into IoT or the relay. The keys are fetched again after each rotation; a failed fetch is tried again with a longer wait up to five minutes, and the keys held go on being used until they run out. The password is a secret, shown as `[redacted]`.
+
+**Metadata and discovery.** A publisher announces what its DataSets are called and made of as a discovery response carrying a DataSetMetaData, in chunks when it is large (7.2.4.4.4, 7.2.4.6). A subscriber device reads them: the fields are named in Browse (`writer1001_<field name>`), a RawData DataSet needs no `dataSets` types in the configuration because the metadata lays it out, and a DataSet that changes its configuration version starts over from its next key frame. The configuration's `dataSets` still win when both are there. **Discovery requests.** A subscriber device asks its publisher, in a discovery request (7.2.4.6), for what it lacks and nothing else: the DataSetMetaData of a DataSetWriter it hears and has no metadata for (or of every writer, before it has heard one), the publisher's OPC UA endpoints, and the configuration of the DataSetWriters it has heard (the WriterGroup, the writers' names, key frame counts and field content). A multicast device asks on its group; a unicast one asks the address its datagrams come from, on port 4840 (`discoveryPort`). Each kind is asked at most every ten seconds, and a publisher that does not answer is asked less often, up to every five minutes. `"discovery":false` in the device's options turns it off. What comes back is in the device's stats (`Endpoints`, `WriterConfigs`). A publisher answers (`HOTLOOP_UADP_PUBLISH_DISCOVERY`, on; `_DISCOVERY_LISTEN` for the unicast address it hears on, `udp://:4840` by default): the metadata of the DataSets asked for, a response that says `BadNotFound` for a DataSetWriterId it has not got, its endpoints (every endpoint of this process's OPC UA server, with its certificate) and a WriterGroupDataType with its DataSetWriters. The answer goes to the address the publisher publishes to, never to whoever asked, so a request cannot point it at someone else, and a request answered a moment ago is not answered again. A secured publisher hears only requests secured the same way. A subscriber seals every request with one sealer, so the message nonce's counter rises from request to request (the OPC Foundation's library drops a counter it has seen). A response is read whether its structures are bare, as a Siemens publisher writes them, or each carries a UInt32 length in front, as the OPC Foundation's library writes them (its framing is not in OPC 10000-14 1.05: 7.2.4.1, 7.2.4.6.4 Table 170 and 7.2.4.6.6 Table 172 give the bare Part 6 encoding); HotLoop writes them bare.
 
 **Structure fields, events.** A field the metadata says is a structure is read as its members, which a tag addresses as `1001/0.Value` (and `1001/7[2].Angle` for an element of an array of structures); a structure sent in a Variant is read when the metadata describes it. Structures with optional fields and unions are reported by name, not guessed. An Event DataSetMessage is applied like the fields it carries and leaves the rest alone (`Events` in the device's stats); its layout is that of a key frame (7.2.4.5.7), read from the specification and not checked against another stack. Some publishers write a FieldCount ahead of a RawData key frame, which the specification does not; the device is told with `"rawFieldCount":true`.
 
@@ -620,7 +644,7 @@ with the things a CODESYS PLC needs on top, so everything under
 and its options are those options.
 
 **The PLC's own alarms.** A project with an Alarm Configuration keeps its alarms in the PLC's alarm manager. With the
-HotLoop Alarms library's block in the project (see CODESYS alarms) HotLoop shows those alarms in its
+HotLoop Alarms library's block in the project (see [CODESYS alarms](/iot/codesys-alarms/)) HotLoop shows those alarms in its
 alarm list, from the moment the device is connected, and an acknowledge made in HotLoop goes back to the alarm manager.
 Verified live against a real CODESYS Control for Linux SL 4.22.0.0 runtime: trip, acknowledge, reset and confirm.
 
@@ -742,11 +766,11 @@ read good again 35 seconds after the application started (2 minutes 28 seconds
 from the stop), with no hand step.
 
 **Writes.** A tag is read-only until someone marks it writable, as for every
-device, and nothing a setup creates is. Then the write gate is as for OPC UA, with
+device, and nothing a setup creates is. Then Safe writes is as for OPC UA, with
 the PLC's half in front of it: a write to a symbol exported read-only, or one the user may not write, is
 refused in the PLC's words and never sent.
 
-**Set up from the integrations flow** (`codesys`): the runtime's address, the
+**Set up from guided integrations** (`codesys`): the runtime's address, the
 OPC UA security questions, and optionally a first Glass screen of the points kept
 (the screen WebVisu would have been; see
 [Guided integrations](/iot/integrations/#codesys)). Verified against a 4.22.0.0 runtime
@@ -913,19 +937,23 @@ is bad quality with the reason, never zero. The device is made by
 
 ### Shelly
 
-A Shelly of any generation spoken to directly, with no broker between. See SHELLY.md. Add a device with the protocol `shelly` and the device's address; if it has a login set, `{"password":"..."}` (the user is `admin`; a Gen2 or later device is answered with its SHA-256 digest challenge and a Gen1 device with Basic). `/shelly` says which generation it is. A Gen2, Gen3 or Gen4 device is read with `Shelly.GetStatus` (`POST /rpc`) and every component it reports becomes tags that add themselves, read-only until a person arms them: `switch:0.output`, `switch:0.apower`, `switch:0.aenergy.total`, `switch:0.temperature.tC`, `input:0.state`, `cover:0.current_pos`, `pm1:0.apower`, `em:0.total_act_power`, `temperature:100.tC`, `humidity:100.rh`, and the device's `sys.uptime` and `wifi.rssi`. A field the device did not send is not made a tag. A switch's output (`Switch.Set`), a light's output and brightness, a cover's position (`Cover.GoToPosition`) and a thermostat's target can be armed for writing.
+A Shelly of any generation spoken to directly, with no broker between. See [Shelly devices](/iot/shelly/). Add a device with the protocol `shelly` and the device's address; if it has a login set, `{"password":"..."}` (the user is `admin`; a Gen2 or later device is answered with its SHA-256 digest challenge and a Gen1 device with Basic). `/shelly` says which generation it is. A Gen2, Gen3 or Gen4 device is read with `Shelly.GetStatus` (`POST /rpc`) and every component it reports becomes tags that add themselves, read-only until a person arms them: `switch:0.output`, `switch:0.apower`, `switch:0.aenergy.total`, `switch:0.temperature.tC`, `input:0.state`, `cover:0.current_pos`, `pm1:0.apower`, `em:0.total_act_power`, `temperature:100.tC`, `humidity:100.rh`, and the device's `sys.uptime` and `wifi.rssi`. A field the device did not send is not made a tag. A switch's output (`Switch.Set`), a light's output and brightness, a cover's position (`Cover.GoToPosition`) and a thermostat's target can be armed for writing.
 
 A Gen2 or later device also gets a websocket (`ws://<device>/rpc`): the driver sends one request frame with a `src`, as Shelly's RPC channel page requires before a device notifies, answers a 401 frame with the documented `auth` object (SHA-256 over `dummy_method:dummy_uri`), and folds `NotifyStatus` and `NotifyFullStatus` into its copy of the status, so a change reaches the tag at once and the poll between reads the copy instead of the device. `NotifyEvent` (a button press, a config change) is filed in the logbook under the device. When the websocket is down, or has not confirmed the status lately (45 seconds without a frame or pong, 2 minutes without a full read), the poll reads the device over HTTP.
 
 A Gen1 device (`/status` and plain GET control paths, Basic login) gets the same shape of tags from its own words: `relay:0.output`, `meter:0.power`, `meter:0.total` (Watt-minutes converted to Wh), `light:0.output` and `.brightness`, `roller:0.current_pos`, `input:0.state`, `temperature:0.tC`, and for energy meters and sensors `emeter:0.power`, `humidity:0.rh`, `flood:0.alarm`. A relay is written with `/relay/<id>?turn=on|off`, a light with `/light/<id>?turn=&brightness=`, a roller with `/roller/<id>?go=to_pos&roller_pos=`. Built from Shelly's published Gen1 and Gen2 documentation and tested against recordings of real devices (a Plus 1, a Plug S and a Vintage bulb); not yet against a device on a bench. The Gen1 energy meter, humidity, battery and flood fields are from the documentation and have no recording behind them.
 
+### Text and serial protocols
+
+Any device that speaks lines of text or simple frames over a socket, an RFC 2217 serial server or a serial port, from a definition written inside HotLoop (YAML, an optional sandboxed Lua script, test vectors). See [Serial and text protocol devices](/iot/serial-protocols/). Add a device with the protocol `serialdef`, an address (`host:port`, `tcp://host:port`, `rfc2217://host:port` or `serial:/dev/ttyUSB0`), and the options `{"definition":"pjlink"}`; `transport` overrides the definition's line settings, `username`, `password` and `setId` reach its script. A tag's address is a state the definition reads or `action:<name>`. About twenty-five families ship; each carries its own test vectors, and `docs/SERIAL-PROTOCOLS.md` says for each what it was built from. Run against ser2net (an RFC 2217 server) in front of a pseudo-terminal line: the baud rate and stop bits the driver sent were read back from the kernel's termios on the line (a pseudo-terminal holds the data bits and parity at 8N whatever it is told, so those cannot be read back there), and a poll, a write and a reconnect worked end to end over RFC 2217, a plain socket and a serial device. Not run against any real device or a physical USB serial adapter.
+
 ### Firmata
 
-An Arduino, or any board running a Firmata firmware, over USB serial or TCP, with no host program between. See FIRMATA.md. Add a device with the protocol `firmata` and the serial port (`/dev/ttyACM0`, `serial:/dev/ttyUSB0`) or `host:port`; options `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. The driver waits for the board's protocol version (asking every 300 ms), asks its firmware, capabilities and analog map, and makes a read-only tag for every digital pin and analog input the board has. A tag's address says what to do with a pin: `D13`, `D2:in`, `D2:pullup`, `D13:out`, `D9:pwm`, `D10:servo`, `A0`, `I2C:0x48:0x00:2`. Digital input is the port report the board sends on a change, analog is the report every sampling interval, and every poll asks for the protocol version so a gone board is seen within one poll; a firmware report that arrives unasked is a board that restarted. A pin the tags do not mention is not touched, and a plain `D<n>` tag sets its pin to input when the driver connects, and to output on its first write. Built from protocol 2.8.0 (protocol.md and i2c.md in github.com/firmata/protocol) and run against StandardFirmata 2.5.9 on a simulated ATmega328P: its digital pins, pull-ups, analog inputs at 0, 2.5 and 5 V, PWM compare registers, a servo's pin and an I2C device's registers were each read back from the chip, not from the driver. Not run on a physical board.
+An Arduino, or any board running a Firmata firmware, over USB serial or TCP, with no host program between. See [Arduino I/O](/iot/firmata/). Add a device with the protocol `firmata` and the serial port (`/dev/ttyACM0`, `serial:/dev/ttyUSB0`) or `host:port`; options `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. The driver waits for the board's protocol version (asking every 300 ms), asks its firmware, capabilities and analog map, and makes a read-only tag for every digital pin and analog input the board has. A tag's address says what to do with a pin: `D13`, `D2:in`, `D2:pullup`, `D13:out`, `D9:pwm`, `D10:servo`, `A0`, `I2C:0x48:0x00:2`. Digital input is the port report the board sends on a change, analog is the report every sampling interval, and every poll asks for the protocol version so a gone board is seen within one poll; a firmware report that arrives unasked is a board that restarted. A pin the tags do not mention is not touched, and a plain `D<n>` tag sets its pin to input when the driver connects, and to output on its first write. Built from protocol 2.8.0 (protocol.md and i2c.md in github.com/firmata/protocol) and run against StandardFirmata 2.5.9 on a simulated ATmega328P: its digital pins, pull-ups, analog inputs at 0, 2.5 and 5 V, PWM compare registers, a servo's pin and an I2C device's registers were each read back from the chip, not from the driver. Not run on a physical board.
 
 ### ONVIF
 
-An IP camera, encoder or NVR. See ONVIF.md. Add a device with the protocol `onvif`, the camera's address and `{"username":"...","password":"..."}`. The driver reads GetSystemDateAndTime first and stamps its WS-Security UsernameToken with the camera's own clock (Core Specification 5.12: the digest is `base64(SHA-1(nonce + created + password))`), reads GetDeviceInformation and GetServices (GetCapabilities for an older camera), uses Media2 when the camera lists it and Media when it does not, and reads every profile's encoder, resolution, stream address and snapshot address. A camera that wants HTTP Digest or Basic on the SOAP post is answered with that. Service addresses are reached at the host the device was added with unless `"keepXAddrHosts":true`. A PTZ profile adds `ptz.<token>.pan`, `.tilt`, `.zoom` and `.moving` from GetStatus, and the armable commands `.move` (ContinuousMove, with an optional timeout), `.absolute` (AbsoluteMove), `.goto_preset` (GotoPreset, by token or name), `.stop` and `.home`. Events come from a pull point (CreatePullPointSubscription, PullMessages, Renew, Unsubscribe) and become tags `event.<topic>|<source>|<item>` that add themselves, with every change in the logbook. A snapshot is `GET /api/onvif/<device>/profiles/<token>/snapshot` and discovery is `POST /api/onvif/discover` (WS-Discovery, a multicast Probe for `NetworkVideoTransmitter`).
+An IP camera, encoder or NVR. See [ONVIF cameras](/iot/onvif/). Add a device with the protocol `onvif`, the camera's address and `{"username":"...","password":"..."}`. The driver reads GetSystemDateAndTime first and stamps its WS-Security UsernameToken with the camera's own clock (Core Specification 5.12: the digest is `base64(SHA-1(nonce + created + password))`), reads GetDeviceInformation and GetServices (GetCapabilities for an older camera), uses Media2 when the camera lists it and Media when it does not, and reads every profile's encoder, resolution, stream address and snapshot address. A camera that wants HTTP Digest or Basic on the SOAP post is answered with that. Service addresses are reached at the host the device was added with unless `"keepXAddrHosts":true`. A PTZ profile adds `ptz.<token>.pan`, `.tilt`, `.zoom` and `.moving` from GetStatus, and the armable commands `.move` (ContinuousMove, with an optional timeout), `.absolute` (AbsoluteMove), `.goto_preset` (GotoPreset, by token or name), `.stop` and `.home`. Events come from a pull point (CreatePullPointSubscription, PullMessages, Renew, Unsubscribe) and become tags `event.<topic>|<source>|<item>` that add themselves, with every change in the logbook. A snapshot is `GET /api/onvif/<device>/profiles/<token>/snapshot` and discovery is `POST /api/onvif/discover` (WS-Discovery, a multicast Probe for `NetworkVideoTransmitter`).
 
 Built from the ONVIF Core, Media, Media2, PTZ and Event specifications (onvif.org/specs). Every request it sends is valid against ONVIF's WSDL and XSD files (xmllint, with the 33 types and one element libxml2 refuses for unique particle attribution relaxed, none of them one a request uses), and it is run against onvif_srvd, an independent ONVIF stack that parses the WS-Security header but does not check it, so the login's digest is held to zeep 4.3.3's instead. The events service and WS-Discovery have only scripts written from the specification to run against. Not run on a physical camera.
 
@@ -948,13 +976,16 @@ A Protect NVR's cameras, sensors, lights and sirens, through the Protect Integra
 
 ### UniFi Access
 
-An Access console's doors, through the Access developer API on port 12445 with an API token from its Advanced settings (`{"token":"..."}`, sealed). Add a device with the protocol `unifi-access` and the console's address. Per door, `door.<id>.open` (the position sensor; a door with none reads bad, never closed), `door.<id>.unlocked` (the lock relay), and `door.<id>.unlock`, which a person arms and which unlocks the door when written `true`, through the write gate and audited like any write; the console locks it again by its own rule. The notifications websocket keeps the position and lock current between polls, and every change ("1F - Front: opened", "unlocked") is in the logbook under the device. Built from the API as the maintained open client (py-unifi-access, MIT) speaks it; not yet run against a console. See [UniFi Network](/iot/unifi/#unifi-access).
+An Access console's doors, through the Access developer API on port 12445 with an API token from its Advanced settings (`{"token":"..."}`, sealed). Add a device with the protocol `unifi-access` and the console's address. Per door, `door.<id>.open` (the position sensor; a door with none reads bad, never closed), `door.<id>.unlocked` (the lock relay), and `door.<id>.unlock`, which a person arms and which unlocks the door when written `true`, through Safe writes and audited like any write; the console locks it again by its own rule. The notifications websocket keeps the position and lock current between polls, and every change ("1F - Front: opened", "unlocked") is in the logbook under the device. Built from the API as the maintained open client (py-unifi-access, MIT) speaks it; not yet run against a console. See [UniFi Network](/iot/unifi/#unifi-access).
 
 ### SNMP
 
-Anything with an SNMP agent: switches, UPSs, PDUs, power meters, and every Linux box running an SNMP agent. Read-only. HotLoop never sends an SNMP SET, because a SET
-can change a switch's configuration and the point of this driver is to see the
-plant network, not to run it.
+Anything with an SNMP agent: switches, UPSs, PDUs, power meters, and every Linux box running an SNMP agent. It reads, and it writes: a tag you arm is written with an
+SNMP SET, through Safe writes, as the type the agent holds at that OID (an
+Integer32 takes a whole number, a Gauge32 a non-negative one, an OCTET STRING
+text). A value outside the type is refused before it is sent, and the agent's
+own access control still decides: a read-only community or v3 user is answered
+`noAccess` or `authorizationError`, and that is what the operator reads.
 
 ```
 1.3.6.1.2.1.1.5.0             sysName
@@ -1031,11 +1062,15 @@ for you.
 ### BACnet/IP
 
 A building automation controller, a meter, a thermostat: anything on the IP
-network that speaks BACnet. Read-only. HotLoop never writes a BACnet property,
-because a write lands on a commandable output through a priority array, and a
-priority that is left set holds the equipment where it was put after whoever set
-it has gone home. That is a feature to design, not one to leave
-lying around.
+network that speaks BACnet. It reads, and it writes: a tag you arm is written
+with WriteProperty, through Safe writes. A write lands on a commandable output
+through its priority array, at the priority the tag's address names (`ao:1@8`,
+and 16 when it names none). Write the text `relinquish` to the tag and HotLoop
+sends a Null at that priority, which releases it: the output falls back to the
+next priority down or its relinquish default, so nothing is left holding the
+equipment after whoever set it has gone home. The value goes as the type the
+property holds now (Real, Enumerated, Unsigned, Signed, Boolean, character
+string), read from the device first.
 
 It is held to
 frames recorded off a real device, decoded by tests that always run, and to that
@@ -1074,7 +1109,7 @@ flags in the same request as its present value, and an object whose **fault** fl
 is set reads **bad**, with the reason. One that is **out of service** or
 **overridden** reads **uncertain**: its present value is something a person or a
 program put there, not a measurement, and the trend charts and reports leave
-uncertain readings out like bad ones (the quality rule).
+uncertain readings out like bad ones (Reading quality).
 **In alarm** alone is a good reading of a point that is in alarm.
 
 **What the device doesn't have is a bad reading with the reason, and the rest

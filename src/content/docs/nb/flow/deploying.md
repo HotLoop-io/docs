@@ -5,6 +5,10 @@ description: "Flow på Kubernetes med Helm, på en maskin med Podman og Quadlet,
 editUrl: false
 ---
 
+:::note[Dekker det som kommer]
+Denne siden dekker også noen ting som er nyere enn HotLoop Flow 2.18.5, den siste utgaven. Deler av det er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
+:::
+
 Tre veier inn, alle med samme image, `ghcr.io/hotloop-io/hotloop-flow`, bygget for amd64 og arm64:
 
 | Du har | Bruk |
@@ -46,7 +50,7 @@ For å velge dine egne i stedet:
 
 ```bash
 helm install line3-flows hotloop-flow/hotloop-flow \
-  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   --set hotloopFlow.credentialSecret="$(openssl rand -hex 32)"
 ```
 
@@ -121,12 +125,12 @@ På en pod du kjører selv, monter PEM-filen og sett `HOTLOOP_FLOW_ASSERTION_PUB
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | tom, tom, tom, `token`, tom, `token` | Sender én flytfil til hver Flow-installasjon tenanten kjører i EmberNet, med en sjekk etter hver ([Sending til en tenants stasjoner](/nb/flow/stations/)). Alle fire verdiene, dashbordet, tenanten og de to Secret-navnene, er satt eller ingen; en rendering med noen av dem avvises. Hver Secret inneholder ett token og monteres som en fil, aldri lagt i ConfigMap. Utrullingstokenet er det stasjonene godtar, og trenger `flows.read`, `flows.write` og `status.read`. |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | tom, `url`, `flow`, `15s`, en tredjedel av ttl, `5s` | Et failover-par: to installasjoner deler et lease i en PostgreSQL, én skriver til utstyr og den andre holder tilbake skrivingene sine til den overtar ([Varm standby med lease](/nb/flow/failover/)). Av til Secret-en er navngitt. Secret-ens nøkkel inneholder PostgreSQL-URL-en og monteres som en fil, aldri lagt i ConfigMap. |
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | Når `/data/audit.log` roterer, og hvor mange roterte filer som blir liggende ved siden av. |
-| `tests.gate`, `tests.timeout` | av, `2m` | `true` avviser en utrulling hvis flyter feiler `/data/flows.test.yaml`. Av som standard, fordi en port ingen ba om, får en utrulling til å feile klokka 03 av en grunn ingen på vakt har hørt om. |
-| `discovery.enabled`, `discovery.allowedCIDRs` | av, tom | Scan-nodene. Aktivert med tom liste nekter den å starte. |
-| `exec.enabled`, `exec.allowedCommands` | av, tom | Exec-noden. Samme regel. |
+| `tests.gate`, `tests.timeout` | på, `2m` | `true` avviser en utrulling hvis flyter feiler `/data/flows.test.yaml`. Uten suite er det ingenting som feiler, og utrullingen går gjennom. `false` ruller ut uten kontroll. |
+| `discovery.enabled`, `discovery.allowedCIDRs` | på, de private områdene | Skannenodene, avgrenset av listen. Navngi dine egne nettverk for å erstatte den. Aktivert med tom liste nekter å starte. |
+| `exec.enabled`, `exec.allowedCommands` | på, en kort liste med feltverktøy | Exec-noden. Navngi dine egne kommandoer for å erstatte listen. Samme regel. |
 | `files.allowedPaths` | tom | Ekstra trær filnodene kan nå utover `/data`. |
 | `secrets.mounts` | tom | Secrets som skal monteres skrivebeskyttet, hver `{secretName, mountPath}`, for filene til en tls-config og `ew_credentialFiles`. Hver sti blir med i hemmelighetsomfanget og aldri filnodenes. |
-| `plugins.enabled` | av | [Plugins](/nb/flow/plugins/). Av rendrer ingenting. På, med tom `plugins.trustedKeys`, avvises hver plugin. |
+| `plugins.enabled` | på | [Plugins](/nb/flow/plugins/). På, med `plugins.trustedKeys` tom, avvises hver plugin. |
 | `plugins.trustedKeys`, `plugins.grants` | tom | Utgivernøklene som skal stoles på, og hva hver plugin kan bruke etter navn (`clock`, `random`, `context.flow`, `context.global`). En flyt som bruker en plugin som ber om mer, får utrullingen til å feile. |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | Mest minne og lengst tid en enkelt plugin-node kan få. |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | tom, `/etc/hotloop-flow/plugins`, tom | Hvordan plugin-filene kommer frem. Ingen volum: kopier dem til `plugins/` på datavolumet. Et volum er enhver Kubernetes-volumkilde (en eksisterende claim, en ConfigMap, en Secret), montert skrivebeskyttet ved `mountPath`, og `dir` følger den. |
@@ -148,7 +152,7 @@ Du trenger en Podman som leveres med Quadlet (`/usr/libexec/podman/quadlet` finn
 **1. Hold de to hemmelighetene utenfor enhetsfilen.** Podman-hemmeligheter ligger utenfor den, så enheten kan kopieres rundt, sjekkes inn og gjennomgås uten å bære noe som betyr noe.
 
 ```bash
-printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 \
+printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 \
   hash-password -password 'something-long')" | podman secret create hotloop-flow-admin-hash -
 printf '%s' "$(openssl rand -hex 32)" | podman secret create hotloop-flow-credential-secret -
 ```
@@ -165,7 +169,7 @@ After=network-online.target
 
 [Container]
 ContainerName=hotloop-flow
-Image=ghcr.io/hotloop-io/hotloop-flow:2.18.0
+Image=ghcr.io/hotloop-io/hotloop-flow:2.18.5
 PublishPort=1880:1880
 Volume=hotloop-flow-data:/data
 Environment=HOTLOOP_FLOW_ADMIN_USER=admin
@@ -232,9 +236,9 @@ For å prøve, ikke for å drive en linje på:
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
-  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.18.0
+  ghcr.io/hotloop-io/hotloop-flow:2.18.5
 ```
 
 Åpne så <http://localhost:1880>. Den legitimasjonshemmeligheten er ny hver gang du kjører kommandoen, så en legitimasjon lagret i én kjøring kan ikke leses i den neste. Greit for å ta en titt. Det er nettopp derfor Quadlet-installasjonen holder den i en Podman-hemmelighet.

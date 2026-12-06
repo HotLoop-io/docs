@@ -3,7 +3,7 @@ title: "Thông báo báo động"
 description: "ntfy, Gotify, Discord, webhook và email. Nhấn Xác nhận trên điện thoại là báo động được xác nhận, có chữ ký và chỉ dùng một lần."
 ---
 
-Thông báo báo động, từ 4.10.0, gọi điện thoại khi một báo động được kích hoạt lúc 03:00. Khi một báo động được **kích hoạt**, HotLoop gửi thông báo qua mọi kênh đã cấu hình và đã bật mà ngưỡng ưu tiên của nó báo động đạt tới. Bật trong Helm chart từ 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), không gửi gì cho đến khi một kênh được bật cùng đích của nó: một lần triển khai không có ai để báo thì không có gì để cấu hình ở đây.
+Gọi báo động, từ 4.10.0, gọi điện thoại khi một báo động phát sinh lúc 03:00. Khi một báo động **phát sinh**, HotLoop gửi thông báo qua mọi kênh đã cấu hình và đã bật mà báo động đạt ngưỡng ưu tiên của kênh. Được bật trong chart Helm từ 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), và không gửi gì cho đến khi một kênh được bật cùng đích của nó: một bản triển khai không có ai để gọi thì không có gì phải cấu hình ở đây.
 
 ## Vì sao chỉ "phát sinh"
 
@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
- Một nút mà ai trong máy chủ cũng nhấn được không phải là mặc định nên giao ra: máy chủ thì lúc nào cũng tích tụ thêm người.
+Một nút mà ai trong máy chủ cũng nhấn được không phải là mặc định nên giao ra: máy chủ thì lúc nào cũng tích tụ thêm người.
 
 **Ai đã nhấn.** Một lần xác nhận từ Discord được ghi dưới `discord:<username>#<user id>` (dùng id vì tên người dùng Discord có thể đổi còn id thì không), kèm ghi chú "acknowledged from Discord by alice (1010...)". Để ghi dưới người dùng HotLoop, hãy ánh xạ họ: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. Việc ánh xạ chỉ đặt tên cho người thực hiện. Nó không kiểm tra quyền của người dùng HotLoop: vai trò Discord quyết định ai được nhấn.
 

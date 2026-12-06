@@ -5,6 +5,10 @@ description: "Write a test file beside a flow, run it on a fake clock, gate the 
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop Flow 2.18.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
 "Did my change break the line?" should get answered before the deploy, by the
 person making the change, not at 3 AM by the person on call. So a flow can have
 tests, and they're YAML that lives next to the flow file and goes through the
@@ -214,9 +218,10 @@ plant, and the memory goes back when it exits. The test proves it the hard way:
 the refused candidate has the same Link In, and after the refusal a message
 through the running flow's link still arrives.
 
-Three decisions worth knowing. **It's off by default**, because a gate an
-operator didn't ask for is a deploy that fails at 3 AM for a reason nobody on
-shift has heard of. **Tests that can't run don't pass**: a child that won't
+Three decisions worth knowing. **It's on by default.** With no suite beside the
+flow file there is nothing to fail and the deploy goes through, saying it wasn't
+checked; the day somebody writes a suite, every deploy runs it. Set
+`tests.gate: false` to deploy without checking. **Tests that can't run don't pass**: a child that won't
 start or a run longer than `tests.timeout` refuses the deploy and says which.
 And **rollbacks aren't gated.** A rollback is how somebody gets out of a bad
 state, to one that already ran, and holding it up on today's tests is how an

@@ -21,12 +21,12 @@ editUrl: false
 
 | Продукт | Последна версия | Helm | Quadlet | Започнете оттук |
 |---|---|---|---|---|
-| [HotLoop IoT](/bg/iot/overview/) | 4.24.4 | Да | Да | [Инсталиране на IoT](/bg/iot/install/) |
-| [HotLoop Edge](/bg/edge/overview/) | 4.24.4 | Да | Да | [Инсталиране на Edge](/bg/edge/install/) |
-| [HotLoop Gateway](/bg/gateway/overview/) | 4.24.4 | Да | Да | [Инсталиране на Gateway](/bg/gateway/install/) |
-| [HotLoop Edge Relay](/bg/edge-relay/overview/) | 4.24.4 | Да | Да | [Инсталиране на Edge Relay](/bg/edge-relay/install/) |
-| [HotLoop Flow](/bg/flow/overview/) | 2.18.0 | Да | Да | [Инсталиране на Flow](/bg/flow/install/) |
-| [HotLoop Cascade](/bg/cascade/overview/) | 1.6.1 | Да, без вход | Да, без вход, вижте [Cascade с Podman Quadlet](/bg/cascade/quadlet/) | [Пускане на Cascade](/bg/cascade/running/) |
+| [HotLoop IoT](/bg/iot/overview/) | 4.25.7 | Да | Да | [Инсталиране на IoT](/bg/iot/install/) |
+| [HotLoop Edge](/bg/edge/overview/) | 4.25.7 | Да | Да | [Инсталиране на Edge](/bg/edge/install/) |
+| [HotLoop Gateway](/bg/gateway/overview/) | 4.25.7 | Да | Да | [Инсталиране на Gateway](/bg/gateway/install/) |
+| [HotLoop Edge Relay](/bg/edge-relay/overview/) | 4.25.7 | Да | Да | [Инсталиране на Edge Relay](/bg/edge-relay/install/) |
+| [HotLoop Flow](/bg/flow/overview/) | 2.18.5 | Да | Да | [Инсталиране на Flow](/bg/flow/install/) |
+| [HotLoop Cascade](/bg/cascade/overview/) | 1.6.3 | Да, без вход | Да, без вход, вижте [Cascade с Podman Quadlet](/bg/cascade/quadlet/) | [Пускане на Cascade](/bg/cascade/running/) |
 | [HotLoop for CODESYS](/bg/codesys/overview/) | 0.3.10 | Да, или App Store на EmberCORE | Не | [Инсталиране на HotLoop for CODESYS](/bg/codesys/install/) |
 | [HotLoop Transmitter](/bg/transmitter/overview/) | 1.3.0 | Не, това е библиотека за CODESYS | Не, това е библиотека за CODESYS | [Инсталиране на Transmitter](/bg/transmitter/install/) |
 

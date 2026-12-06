@@ -1,0 +1,34 @@
+{
+  "page": "releases/flow-2-18-2",
+  "english": "src/content/docs/releases/flow-2-18-2.md",
+  "langs": {
+    "es": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "fr": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "it": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "de": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "nb": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "bg": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "el": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "ko": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "ja": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "vi": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "hi": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "zh-hans": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"],
+    "ar": ["9256e15025e3","c9cbf83e3eb8","91126d0f9424","5c532fc14269","00afaed120cf","9f5c4265bcf0","51a85eb3bc2d","903ea500e7cc","fa5bd88d028c","e2c640af60fc","6e6bfad2d1c0"]
+  },
+  "versions": {
+    "es": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "fr": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "it": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "de": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "nb": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "bg": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "el": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "ko": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "ja": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "vi": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "hi": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "zh-hans": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"},
+    "ar": {"hotloop":"4.25.7","flow":"2.18.5","cascade":"1.6.3"}
+  }
+}

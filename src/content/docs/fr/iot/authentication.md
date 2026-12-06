@@ -55,13 +55,21 @@ On peut donner à un utilisateur une liste `permissions` explicite à la place d
 
 Les chaînes de permission ont la forme `resource.action`, `tags.write`, `alarms.ack`, ou un joker de ressource, `tags.*`, ou le joker global `*`.
 
+## Niveaux de sécurité
+
+Un rôle dit ce qu'une personne peut faire dans HotLoop. Un **niveau de sécurité** dit quelles écritures sur des équipements une personne peut faire, comme dans Ignition. Les niveaux se nomment par un chemin, `Authenticated/Roles/Maintenance`, et une personne en détient une liste à côté de son rôle : dans **Réglages, Utilisateurs** (Modifier, Niveaux de sécurité), ou `securityLevels` sur `POST /api/users` et `PUT /api/users/{username}`. Un `PUT` qui omet le champ garde les niveaux de la personne ; une liste vide les retire.
+
+Un tag peut exiger des niveaux (`writeLevels` sur le tag). Le serveur refuse une écriture sur lui, quel que soit l'écran, le client ou le jeton qui la fait, quand la personne n'en détient aucun : `403`, en disant quels niveaux il faut. Un niveau détenu satisfait un niveau exigé quand c'est ce niveau ou qu'il se trouve en dessous sur son chemin, si bien qu'une personne qui détient `Authenticated/Roles/Engineer` satisfait une exigence `Authenticated/Roles`. Un compte avec la permission `*` (le rôle administrateur) satisfait tous les niveaux, donc aucun administrateur ne perd rien. Un technicien de Maintenance obtient exactement les écritures de Maintenance.
+
+Un tag enregistré sans `writeLevels` garde ceux qu'il a ; une liste vide les efface. L'import Perspective les fixe à partir des protections qu'avaient les anciens écrans ([Perspective import](/fr/iot/perspective-import/#niveaux-de-sécurité)). Les niveaux figurent dans la réponse de connexion et dans `GET /api/auth/session`, si bien qu'un écran peut afficher ou masquer une commande ; c'est le serveur qui refuse.
+
 ## Panneaux kiosque : PIN ou badge, et déconnexion à l'inactivité
 
-Sur votre propre ordinateur, vous êtes déjà connecté : vous avez saisi votre mot de passe une fois, et une écriture passe directement par la porte d'écriture et vous est attribuée, comme toujours. Rien n'a changé à ce sujet. Un panneau au mur n'est l'ordinateur de personne. S'il est connecté en tant que `panel-3`, la piste d'audit indique « panel-3 a ouvert la vanne », ce qui n'est pas une piste d'audit. Un panneau ouvre donc la session d'une personne avec un PIN ou un badge, chaque écriture est celle de cette personne, et le panneau la déconnecte quand personne ne le touche.
+Sur votre propre ordinateur, vous êtes déjà connecté : vous avez tapé votre mot de passe une fois, et une écriture passe directement par Safe writes et vous journalise, comme toujours. Rien de cela n'a changé. Un panneau au mur n'est l'ordinateur de personne. S'il est connecté comme `panel-3`, la piste d'audit dit « panel-3 a ouvert la vanne », ce qui n'est pas une piste d'audit. Donc un panneau connecte une personne avec un code PIN ou un badge, chaque écriture est celle de cette personne, et le panneau la déconnecte quand personne ne le touche.
 
 ### Ce que voit l'opérateur
 
-Un panneau est un écran physique : HotLoop ouvert sur `/?screen=<name>` (voir [HotLoop Glass](/fr/iot/dashboards/#rôles-et-écrans)). Sans personne de connecté, il n'affiche qu'un champ, « PIN ou badge », et rien de l'usine. Saisissez le PIN et appuyez sur Entrée, ou passez le badge. Le panneau ouvre son écran Glass, avec la personne connectée et un bouton **Se déconnecter** dans le coin, car l'en-tête qui l'indiquerait normalement n'existe pas sur un panneau. Un appui sur un bouton d'écriture demande la confirmation et le motif comme ailleurs, et l'écriture est enregistrée au nom de cette personne.
+Un panneau est un écran physique : HotLoop ouvert sur `/?screen=<name>` (voir [HotLoop Glass](/fr/iot/dashboards/#roles-and-screens)). Sans personne de connecté, il n'affiche qu'un champ, « PIN ou badge », et rien de l'usine. Saisissez le PIN et appuyez sur Entrée, ou passez le badge. Le panneau ouvre son écran Glass, avec la personne connectée et un bouton **Se déconnecter** dans le coin, car l'en-tête qui l'indiquerait normalement n'existe pas sur un panneau. Un appui sur un bouton d'écriture demande la confirmation et le motif comme ailleurs, et l'écriture est enregistrée au nom de cette personne.
 
 Une fois la limite d'inactivité atteinte sans que personne ne touche l'écran, le panneau déconnecte la personne et revient au champ du PIN. Le serveur l'applique en plus de la page : une session kiosque restée inactive aussi longtemps est supprimée, et une écriture envoyée ensuite avec son cookie est refusée avec un `401`, si bien que fermer la page, ou une page figée, ne laisse personne connecté. S'il faut utiliser le panneau avec un mot de passe, « Utiliser un mot de passe » sous le champ est la connexion ordinaire, avec les 12 heures habituelles et sans limite d'inactivité, parce que c'est la connexion personnelle de quelqu'un.
 
@@ -113,7 +121,7 @@ Un mot de passe ou un PIN erroné est compté sur le **compte** sur lequel il a 
 
 Réservé aux admins. Dans l'interface, c'est **Paramètres, Utilisateurs** : chaque compte avec son rôle, s'il est actif et sa dernière connexion, avec Ajouter un utilisateur, Modifier (le rôle, et le désactiver), Nouveau mot de passe et Supprimer. Rien n'est affiché pour qui n'a pas `users.manage`, ni quand l'authentification est désactivée. Un compte dont les permissions ont été énumérées une à une apparaît comme `custom` avec leur nombre, et Modifier conserve la liste sauf si vous choisissez un rôle, qui la remplace. Les mêmes opérations par l'API REST :
 
-Un mot de passe fait de 8 à 72 octets : 72 est la limite propre à bcrypt, et un mot de passe plus long est refusé en le disant. Cela fonctionne de la même façon via OPC UA (voir [Serveur OPC UA](/fr/edge/opc-ua-server/#qui-peut-se-connecter)) ; dans les versions antérieures, un mot de passe de plus de 64 octets pouvait ouvrir une session ici et pas là.
+Un mot de passe fait de 8 à 72 octets : 72 est la limite propre à bcrypt, et un mot de passe plus long est refusé en le disant. Cela fonctionne de la même façon via OPC UA (voir [Serveur OPC UA](/fr/edge/opc-ua-server/#who-may-log-in)) ; dans les versions antérieures, un mot de passe de plus de 64 octets pouvait ouvrir une session ici et pas là.
 
 ```sh
 # List
@@ -219,7 +227,7 @@ Avant la 4.15.1, n'importe quel utilisateur connecté pouvait lire par l'API les
 
 ## Ce que consigne la piste d'audit
 
-Chaque écriture passait déjà par `write_audit` avec une colonne `actor`, voir la porte d'écriture dans le README principal. Cette colonne vient désormais de la session, pas d'un en-tête, et sur un panneau kiosque la session est la personne qui s'est connectée avec son PIN ou son badge :
+Chaque écriture passait déjà par `write_audit` avec une colonne `actor`, voir Safe writes dans le README principal. Cette colonne vient maintenant de la session, pas d'un en-tête, et sur un panneau kiosque la session est la personne qui s'est connectée avec son code PIN ou son badge :
 
 ```
 > write_tag tag=press-01/Zone1_Temp value=99 reason="testing"
@@ -251,4 +259,3 @@ Il est désactivé tant qu'aucune clé publique n'est configurée, et alors tout
 Ce que fait une bonne assertion : la personne obtient un utilisateur ici la première fois que le dashboard se porte garant d'elle (nommé d'après son adresse, sans mot de passe, donc rien à deviner), le rôle de l'utilisateur suit ce que le dashboard a envoyé à chaque requête, et l'audit la nomme. Ce que fait une mauvaise : 401, et elle n'est pas écartée discrètement au profit d'un cookie de session qui se trouverait là. Sont refusés une mauvaise signature, tout algorithme autre qu'ES256, un jeton expiré ou pas encore valide, un jeton qui vit plus de dix minutes, un mauvais émetteur, l'audience d'une autre application ou d'un autre tenant, une déclaration de tenant en désaccord avec l'audience, un rôle qui n'est pas l'un des nôtres et un nom sans adresse.
 
 Un admin local garde le dernier mot sur quelqu'un que le dashboard a laissé entrer : désactivez l'utilisateur et il reste dehors, donnez-lui une liste de permissions explicite et il la garde. Les écritures ont toujours besoin des propres interrupteurs d'écriture du pod ; une assertion ne les élargit jamais. Se déconnecter d'une session créée par le dashboard n'y met pas fin : l'accès cesse à la prochaine requête que le dashboard cesse de signer.
-

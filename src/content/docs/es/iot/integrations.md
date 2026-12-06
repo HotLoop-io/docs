@@ -13,7 +13,7 @@ Hay tres formas de que un dispositivo entre en HotLoop, y están pensadas para c
 | [Descubrimiento de red](/es/iot/network-discovery/) | La red, por estar a la escucha | Nada del dispositivo; le dice lo que oyó y cómo podría hablar con él HotLoop |
 | **Integraciones** (esta página) | Usted, con una dirección | Un dispositivo que responda a su propio protocolo |
 
-Una integración nunca escribe en el dispositivo, y nada de lo que crea está armado. Un punto encontrado es un punto sobre el que nadie ha decidido todavía que se pueda mandar, así que todos los tags que crea una configuración son de solo lectura hasta que alguien los arma, uno por uno, en el editor de tags, igual que un tag de cualquier otro origen.
+Una integración nunca escribe en el dispositivo mientras se configura, y nada de lo que crea está armado. Un punto encontrado es un punto sobre el que nadie ha decidido todavía que pueda recibir órdenes, así que cada tag que crea una configuración es de solo lectura hasta que alguien lo arma, uno a uno, en el editor de tags, igual que un tag de cualquier otro origen. Cuando una persona ha armado uno, se escribe a través de Safe writes como cualquier tag.
 
 ## Qué hay aquí
 
@@ -38,7 +38,7 @@ La sonda recorre el grupo system, las tablas de interfaces, los recursos del hos
 
 Todo lo demás que tenga el agente sigue siendo legible: configúrelo a mano como un tag cuya dirección es el OID. Vea [el driver SNMP](/es/iot/protocols/#snmp) para saber en qué se convierte un tag, qué hace un objeto que falta y por qué una comunidad v2c equivocada parece un dispositivo muerto.
 
-Aquí SNMP es siempre de solo lectura. HotLoop no envía SET.
+Configurar solo lee. Un tag que usted arma se escribe con un SNMP SET, a través de Safe writes: vea [el driver SNMP](/es/iot/protocols/#snmp).
 
 ## BACnet/IP
 
@@ -48,7 +48,7 @@ La sonda pregunta al dispositivo quién es, lee su lista de objetos y lee todos 
 
 En sus notas dice cuántos objetos informan de un fallo (leen mal hasta que el dispositivo lo borra) y cuántos están fuera de servicio (leen incierto, porque el valor es el que se les escribió). La descripción de un objeto multiestado enumera sus estados, y su muestra enseña el estado además del número.
 
-Aquí BACnet es siempre de solo lectura. HotLoop no escribe una propiedad ni llega a un dispositivo detrás de un router BACnet: vea [el driver BACnet/IP](/es/iot/protocols/#bacnetip) para saber qué se cubre y qué no.
+Configurar solo lee. Un tag que usted arma se escribe con WriteProperty, a través de Safe writes, con la prioridad que indica su dirección. HotLoop no llega a un dispositivo detrás de un router BACnet: vea [el driver BACnet/IP](/es/iot/protocols/#bacnetip) para lo que cubre y lo que no.
 
 ## CODESYS
 
@@ -92,7 +92,7 @@ Las credenciales se guardan como las de un dispositivo: selladas en reposo cuand
 
 ## Dónde encaja en el producto
 
-La sonda y la configuración alcanzan la red desde la caja de HotLoop, así que las dos necesitan `devices.write`, igual que guardar un dispositivo. Listar necesita `devices.read`. Todos los productos las incluyen. Las rutas están en [la API HTTP](/es/iot/api/#integraciones).
+La sonda y la configuración alcanzan la red desde la caja de HotLoop, así que las dos necesitan `devices.write`, igual que guardar un dispositivo. Listar necesita `devices.read`. Todos los productos las incluyen. Las rutas están en [la API HTTP](/es/iot/api/#integrations).
 
 ## Añadir una
 

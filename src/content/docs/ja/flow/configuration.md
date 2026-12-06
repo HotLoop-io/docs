@@ -3,6 +3,10 @@ title: "Flow の設定"
 description: "Flow が読み込むすべての設定、既定値、環境変数による上書き、不正な値が起動時に何を起こすかを示します。"
 ---
 
+:::note[今後の内容も扱っています]
+このページは、最新リリースの HotLoop Flow 2.18.5 より新しい内容も一部扱っています。その一部は、お使いのバージョンに入っていないことがあります。[リリースノート](/ja/releases/)で何が変わったかを確認できます。
+:::
+
 環境変数で上書きできる宣言型の YAML です。実行しなくても検証し、差分を取り、ConfigMap から生成し、内容を検討できます。設定ファイルに求められるのはそれがすべてで、それ以上は不要です。以下のフィールドはすべて任意で、既定値で示しています。
 
 ```yaml
@@ -67,12 +71,12 @@ store:
     ackFlush: 100ms         # how long a delivered message waits to be marked done; 0s marks each one first
 
 discovery:
-  enabled: false
-  allowedCIDRs: []          # enabled with this empty is a startup error
+  enabled: true
+  allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: false
-  allowedCommands: []       # enabled with this empty is a startup error
+  enabled: true
+  allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
   allowedPaths: []          # extra trees on top of data.dir, which is always allowed
@@ -139,10 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_CONTEXT_PERSIST`, `HOTLOOP_FLOW_CONTEXT_FLUSH_INTERVAL` | 永続コンテキスト。`false` でオフになります。間隔は `30s` のような期間です。 |
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | コレクター用のヘッダー。カンマ区切りの `Name=value` の組で、ファイルにあるものに追加されます。ConfigMap に置くべきではない API キー向けです。 |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | 耐久ワイヤーのディスククォータと、配信済みメッセージが完了としてマークされるまで待つ時間。 |
-| `HOTLOOP_FLOW_TESTS_GATE` | `true` で[デプロイゲート](/ja/flow/tests/#デプロイゲート)をオンにします。 |
+| `HOTLOOP_FLOW_TESTS_GATE` | [デプロイゲート](/ja/flow/tests/#デプロイゲート)。既定でオンで、`false`でオフになります。 |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | ログ出力。 |
-| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | ディスカバリーノード。カンマ区切りの CIDR。 |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | exec ノード。カンマ区切りのコマンド。 |
+| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | ディスカバリーノード。既定でオンで、`false`でオフになります。カンマ区切りのCIDRが既定のプライベート範囲を置き換えます。 |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | execノード。既定でオンで、`false`でオフになります。カンマ区切りのコマンドが既定の現場ツールを置き換えます。 |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | プラグインの置き場所と、信頼する発行者キー。カンマ区切りのキー。 |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | プラグインが使えるもの: `name=cap,cap;name=cap`。 |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | プラグインノードのメモリとメッセージあたりの時間の上限。 |

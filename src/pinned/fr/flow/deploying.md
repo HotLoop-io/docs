@@ -3,6 +3,10 @@ title: "Déploiement de Flow"
 description: "Flow sur Kubernetes avec Helm, sur une machine avec Podman et Quadlet, ou avec un simple podman run, plus les sauvegardes et le secret à ne jamais perdre."
 ---
 
+:::note[Couvre ce qui arrive]
+Cette page couvre aussi quelques nouveautés plus récentes que HotLoop Flow {{flow}}, la dernière version. Une partie peut ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+:::
+
 Trois voies d'entrée, toutes avec la même image, `ghcr.io/hotloop-io/hotloop-flow`, construite pour amd64 et arm64 :
 
 | Vous avez | Utilisez |
@@ -119,12 +123,12 @@ Sur un pod que vous exécutez vous-même, montez le PEM et définissez `HOTLOOP_
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | vide, vide, vide, `token`, vide, `token` | Envoie un fichier de flux à chaque installation Flow que le tenant exécute dans EmberNet, avec une vérification après chacune ([Envoi vers les stations d'un tenant](/fr/flow/stations/)). Les quatre valeurs du tableau de bord, du tenant et des deux noms de Secret sont définies, ou aucune ; un rendu avec seulement certaines est refusé. Chaque Secret contient un jeton et est monté comme fichier, jamais placé dans le ConfigMap. Le jeton de déploiement est celui que les stations acceptent et exige `flows.read`, `flows.write` et `status.read`. |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | vide, `url`, `flow`, `15s`, un tiers du ttl, `5s` | Une paire de failover : deux installations partagent un bail dans un PostgreSQL, l'une écrit vers les équipements et l'autre retient ses écritures jusqu'à ce qu'elle prenne le relais ([Veille chaude avec un bail](/fr/flow/failover/)). Désactivé tant que le Secret n'est pas nommé. La clé du Secret contient l'URL PostgreSQL et est montée comme fichier, jamais placée dans le ConfigMap. |
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | Quand `/data/audit.log` effectue sa rotation, et combien de fichiers archivés restent à côté. |
-| `tests.gate`, `tests.timeout` | désactivé, `2m` | `true` refuse un déploiement dont les flux échouent à `/data/flows.test.yaml`. Désactivé par défaut, car une barrière que personne n'a demandée fait échouer un déploiement à 3 h du matin pour une raison dont personne de l'équipe n'a entendu parler. |
-| `discovery.enabled`, `discovery.allowedCIDRs` | désactivé, vide | Les nœuds scan. Activés avec une liste vide, il refuse de démarrer. |
-| `exec.enabled`, `exec.allowedCommands` | désactivé, vide | Le nœud exec. Même règle. |
+| `tests.gate`, `tests.timeout` | activée, `2m` | `true` refuse un déploiement dont les flux échouent à `/data/flows.test.yaml`. Sans suite, rien n'échoue et le déploiement passe. `false` déploie sans vérifier. |
+| `discovery.enabled`, `discovery.allowedCIDRs` | activé, les plages privées | Les nœuds de scan, bornés par la liste. Nommez vos propres réseaux pour la remplacer. Activé avec une liste vide, il refuse de démarrer. |
+| `exec.enabled`, `exec.allowedCommands` | activé, une courte liste d'outils de terrain | Le nœud exec. Nommez vos propres commandes pour remplacer la liste. Même règle. |
 | `files.allowedPaths` | vide | Arborescences supplémentaires que les nœuds de fichiers peuvent atteindre au-delà de `/data`. |
 | `secrets.mounts` | vide | Secrets à monter en lecture seule, chacun `{secretName, mountPath}`, pour les fichiers d'un tls-config et `ew_credentialFiles`. Chaque chemin rejoint le périmètre des secrets et jamais celui des nœuds de fichiers. |
-| `plugins.enabled` | désactivé | [Plugins](/fr/flow/plugins/). Désactivé ne rend rien. Activé, avec `plugins.trustedKeys` vide, tout plugin est refusé. |
+| `plugins.enabled` | activé | [Plugins](/fr/flow/plugins/). Activé, avec `plugins.trustedKeys` vide, tout plugin est refusé. |
 | `plugins.trustedKeys`, `plugins.grants` | vide | Les clés d'éditeur à croire, et ce que chaque plugin peut utiliser par nom (`clock`, `random`, `context.flow`, `context.global`). Un flux qui utilise un plugin demandant davantage fait échouer le déploiement. |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | La mémoire maximale et la durée maximale qu'on peut donner à un nœud de plugin. |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | vide, `/etc/hotloop-flow/plugins`, vide | Comment les fichiers de plugins arrivent. Sans volume : copiez-les dans `plugins/` sur le volume de données. Un volume est n'importe quelle source de volume Kubernetes (un claim existant, un ConfigMap, un Secret), montée en lecture seule à `mountPath`, et `dir` la suit. |

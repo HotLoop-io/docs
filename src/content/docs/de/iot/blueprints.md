@@ -7,7 +7,7 @@ Ein Blueprint ist eine Regel, die einmal mit Lücken geschrieben wird. „Wenn *
 
 Die Alternative kennt jedes Werk schon: dieselbe Regel auf vierzig Pumpen kopiert, dann an siebenunddreißig davon korrigiert, sobald jemand den Fehler findet. Kopien laufen auseinander. Ein Blueprint mit vierzig Eingabesätzen nicht.
 
-Was dabei herauskommt, ist eine normale Regel. Sie steht auf dem Bildschirm Automatisierungen neben den von Hand geschriebenen, wird von derselben Engine scharf geschaltet, und jeder Schreibzugriff, den sie macht, läuft als `automation:<id>` durch das Schreib-Gate, protokolliert, Ablehnungen eingeschlossen. Es gibt keine Blueprint-Laufzeit und keine Seitentür. Es gibt ein Formular, und es gibt eine Regel.
+Was herauskommt, ist eine normale Regel. Sie steht auf dem Automatisierungsbildschirm neben den von Hand geschriebenen, wird von derselben Engine scharfgeschaltet, und jeder Schreibzugriff, den sie macht, geht als `automation:<id>` über Safe writes, protokolliert, Ablehnungen eingeschlossen. Es gibt keine Blueprint-Laufzeit und keine Seitentür. Es gibt ein Formular, und es gibt eine Regel.
 
 ## Die eine Regel zu Blueprints
 
@@ -76,7 +76,7 @@ Ein Blueprint wird geprüft, bevor er gespeichert wird, nicht erst, wenn jemand 
 
 Auf dem Bildschirm **Blueprints** öffnet **Verwenden** das Formular: die ID und den Namen der Regel und jede Eingabe als das passende Bedienelement, eine Zahl mit ihrem Bereich, eine Liste, eine Entitätenauswahl. Dann:
 
-- **Zuerst prüfen** antwortet mit der Regel, die entstehen würde, und damit, was diese Regel tun würde, wenn sie jetzt auslöste: die ausgewertete Bedingung, jeder Schreibzugriff und Dienstaufruf, vorgelegt den eigenen Prüfungen des Schreib-Gates als `automation:<id>`, und die erste Ablehnung in den Worten des Gates. Nichts wird gespeichert, geschrieben oder protokolliert.
+- **Erst prüfen** beantwortet, welche Regel es anlegen würde und was diese Regel täte, wenn sie jetzt auslöste: die ausgewertete Bedingung, jeder Schreibzugriff und Dienstaufruf, der den eigenen Prüfungen von Safe writes als `automation:<id>` unterzogen wird, die erste Ablehnung in den Worten des Gates. Es wird nichts gespeichert, geschrieben oder protokolliert.
 - **Regel erstellen** erstellt sie, scharf geschaltet, es sei denn, Sie entfernen das Häkchen, und sie erscheint auf dem Bildschirm Automatisierungen mit dem Hinweis, woher sie kommt.
 
 Jede Eingabe wird zuerst geprüft und **nie zurechtgebogen**. 150 für eine Eingabe mit dem Maximum 100 wird abgelehnt, nicht stillschweigend auf 100 gesetzt. `"12"` für eine Zahl wird abgelehnt, nicht umgedeutet. Alle falschen Eingaben werden auf einmal gemeldet, sodass das Formular mit der ganzen Liste zurückkommt. Ein Wert, den die Regel selbst ablehnt (eine Dauer von zwei Tagen für eine Haltezeit, die höchstens einen Tag betragen darf), wird in den Worten der Regel abgelehnt. Es wird nichts erstellt, bevor alles stimmt.
@@ -94,7 +94,7 @@ Sie sind in der Binärdatei enthalten. Sie sind schreibgeschützt; **Kopieren** 
 | `motor_running_too_long` | ein Motor, wie lange er laufen darf (standardmäßig eine Stunde), ob er angehalten werden soll | Wenn der Motor so lange am Stück `running` war, wird eine Warnung protokolliert. Auf Wunsch wird er mit `motor.stop` angehalten. |
 | `tank_high_level_stop_pump` | ein Füllstandssensor, der Grenzwert, die Pumpe (ein Motor) | Wenn der Füllstand am Grenzwert oder darüber liegt, die Qualität des Messwerts gut ist und die Pumpe nicht schon steht, wird die Pumpe angehalten und das protokolliert. |
 | `alarm_to_notify` | ein Alarm, der Zustand, auf den reagiert wird (standardmäßig `unack-active`), eine Webhook-URL | Wenn der Alarm in diesen Zustand geht, wird `{"text": "Alarm temp-hi is unack-active"}` per POST an die URL gesendet. |
-| `device_silent_cycle_its_port` | der Online-Sensor eines Geräts, wie lange es stumm sein darf (standardmäßig 5 Minuten), das Tag für das Aus- und Einschalten des UniFi-Geräts und seines Ports, wie lange danach gewartet wird (standardmäßig 3 Minuten), ein Alarm, der kürzeste Abstand zwischen Läufen (standardmäßig eine Stunde) | Wenn das Gerät so lange aus ist, schaltet es die Stromversorgung des Switch-Ports einmal über das Schreib-Gate aus und wieder ein, wartet, bis es zurückkommt, und löst den Alarm aus, wenn es das nicht tut. Der Treiber lehnt einen zweiten Zyklus desselben Ports innerhalb von 15 Minuten ab und schaltet nie einen Port, der das Netzwerk trägt. |
+| `device_silent_cycle_its_port` | der Online-Sensor eines Geräts, wie lange es still sein darf (Standard 5 Minuten), das UniFi-Gerät und das Tag für den Port-Spannungszyklus, wie lange danach zu warten ist (Standard 3 Minuten), ein Alarm, der kleinste Abstand zwischen Läufen (Standard eine Stunde) | Ist das Gerät so lange aus, schaltet es die Spannung des Switch-Ports einmal über Safe writes aus und wieder ein, wartet, bis es zurückkommt, und löst den Alarm aus, wenn es das nicht tut. Der Treiber lehnt einen zweiten Zyklus desselben Ports innerhalb von 15 Minuten ab und schaltet nie einen Port, der das Netz trägt. Bewährt an einem echten Access Point an einem echten Switch, siehe [UniFi Network](/de/iot/unifi/). |
 | `shift_schedule_counter_reset` | ein Zeitplan-Helfer, ein Zähler (SPS oder Helfer) | Wenn der Zeitplan einschaltet, wird der Zähler zurückgesetzt und das protokolliert. |
 
 Ein paar ehrliche Anmerkungen dazu:
@@ -118,7 +118,7 @@ Das Löschen eines Blueprints, aus dem eine Regel erstellt wurde, wird abgelehnt
 
 ## Agenten
 
-Ein Agent erhält `list_blueprints`, `preview_blueprint` und `instantiate_blueprint` (und `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` und `delete_blueprint`): Er findet den richtigen Blueprint, ermittelt die Eingaben, zeigt, was die Regel tun würde, und erstellt sie, über denselben Weg wie der Bildschirm, mit denselben Eingabeprüfungen und dem Namen des Agenten im Logbuch. Eine Regel ist ein Dauerauftrag, Anlagen jedes Mal anzusteuern, wenn ihr Auslöser feuert, deshalb kommt die Vorschau zuerst, und jeder Schreibzugriff, den die Regel danach macht, trifft auf das Schreib-Gate. Siehe [Agentenzugriff](/de/iot/mcp/#blueprints).
+Ein Agent bekommt `list_blueprints`, `preview_blueprint` und `instantiate_blueprint` (und `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` und `delete_blueprint`): Er findet den passenden Blueprint, ermittelt die Eingaben, zeigt, was die Regel täte, und legt sie an, über den Weg, den der Bildschirm nutzt, mit denselben Eingabeprüfungen und dem Namen des Agenten im Logbuch. Eine Regel ist ein Dauerauftrag, jedes Mal Anlagen anzusteuern, wenn ihr Trigger auslöst, also kommt die Vorschau zuerst, und jeder Schreibzugriff, den die Regel danach macht, trifft auf Safe writes. Siehe [Agentenzugriff](/de/iot/mcp/#blueprints).
 
 ## Wo alles landet
 

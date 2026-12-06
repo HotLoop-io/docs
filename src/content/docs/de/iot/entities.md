@@ -30,13 +30,13 @@ Sobald ein Tag zum ersten Mal beschreibbar gemacht wird, erhält er außerdem ei
 | int- und float-Familien | `number` |
 | `string`, `text`, `char` | `text` |
 
-Eine Steuer-Entität wird nie entfernt, weil ihr Tag entschärft wurde. Das Schreibtor lehnt Schreibzugriffe auf einen entschärften Tag ab wie bisher, und das Attribut `armed` der Entität wird `false`, damit ein Bildschirm die Steuerung ausgrauen kann. Die Entität zu behalten ist der Sinn der Sache: Eine Automatisierung oder eine Glass-Bildschirmseite, die `switch.press_01_pump` nennen, sollen nicht brechen, nur weil jemand die Pumpe für eine Schicht entschärft hat.
+Eine Steuerungs-Entität wird nie entfernt, weil ihr Tag entschärft wurde. Safe writes lehnt Schreibzugriffe auf ein entschärftes Tag ab wie immer, und das Attribut `armed` der Entität wird `false`, damit ein Bildschirm das Bedienelement ausgrauen kann. Die Entität zu behalten ist der Sinn: Eine Automatisierung oder ein Glass-Bildschirm, der `switch.press_01_pump` nennt, soll nicht kaputtgehen, nur weil jemand die Pumpe für eine Schicht entschärft hat.
 
 Bestehende Tags bekommen ihre Entitäten im Upgrade selbst: Die Migration `0005_entities.sql` legt für jeden Tag eine Lese-Entität und für jeden bereits beschreibbaren Tag eine Steuer-Entität an, in derselben Transaktion, die die Tabellen erstellt. Entweder hat jeder Tag seine Entität, wenn die neue Version ihre erste Anfrage bedient, oder es hat sich nichts geändert.
 
 Jede Alarmdefinition bekommt ebenfalls eine **Alarm-Entität**, auf dieselbe Weise: siehe [Alarm-Entitäten](#alarm-entitäten).
 
-Eine Steuer-Entität zu bedienen (einen Schalter einschalten, eine Zahl setzen) ist ein Dienstaufruf, und ein Dienstaufruf besteht aus Tag-Schreibzugriffen über `runtime.Manager.Write` und das Schreibtor, wie jeder andere Schreibzugriff. Es gibt keine andere Tür. Siehe [Dienste](#dienste).
+Eine Steuerungs-Entität zu bedienen (einen Schalter einschalten, eine Zahl setzen) ist ein Dienstaufruf, und ein Dienstaufruf sind Tag-Schreibzugriffe über `runtime.Manager.Write` und Safe writes wie jeder andere Schreibzugriff. Es gibt keine andere Tür. Siehe [Dienste](#dienste).
 
 Ein Betriebsmittel, das aus mehr als einem Tag besteht (eine Pumpe mit Einschaltbefehl, Rückmeldekontakt und Störung; ein Ventil mit Endschaltern; ein PID-Regelkreis), ist ein **Komposit**, das Sie gezielt aus den Tags aufbauen, aus denen es besteht. Siehe [Zusammengesetzte Anlagen](#zusammengesetzte-anlagen).
 
@@ -216,7 +216,7 @@ Ein `PUT`-Body ändert nur die Felder, die er nennt. Unbekannte Felder werden ab
 }
 ```
 
-`options` nimmt `min`, `max` und `step` bei einer `number` (sie engen ein, was ein Bildschirm anbietet; das Schreibtor prüft trotzdem den eigenen Bereich des Tags) und `max_length` und `pattern` bei einem `text`. Die Optionen eines Komposits gehören ihm selbst (siehe jede Domäne weiter unten), und ein `PUT`, das sie ändert, wird gegen seine Tags geprüft, genau wie die Erstellung. `sensor`, `binary_sensor`, `switch` und `alarm` nehmen keine.
+`options` nimmt bei einem `number` `min`, `max` und `step` (sie engen ein, was ein Bildschirm anbietet; Safe writes prüft trotzdem den eigenen Bereich des Tags) und bei einem `text` `max_length` und `pattern`. Die Optionen eines Verbunds sind seine eigenen (siehe jede Domäne weiter unten), und ein `PUT`, das sie ändert, wird gegen seine Tags genau wie das Anlegen geprüft. `sensor`, `binary_sensor`, `switch` und `alarm` nehmen keine.
 
 Eine Entität hat außerdem einen Platz im Anlagenbaum und eine Reihe von Bezeichnungen: `equipment_id` (null, um ihrem Gerät zu folgen), die schreibgeschützte `area_id`, nach der Clients gruppieren, und `labels`. `PUT` nimmt `equipment_id` und `labels` wie jedes andere Feld. Siehe [Anlagenbaum](/de/iot/equipment/).
 
@@ -280,7 +280,7 @@ Ein Komposit-Dienst, dessen Rolle nicht gebunden ist (`set_speed` an einem Motor
 
 Eine Zahl, die ganzzahlig ist, kommt bei einem Ganzzahl-Tag als Ganzzahl an: `42.0` ist `42`.
 
-### Jeder Aufruf geht durch das Schreibtor
+### Jeder Aufruf geht durch Safe writes
 
 Ein Dienstaufruf wird zu einer geordneten Liste von Schreibzugriffen, und jeder geht durch `runtime.Manager.Write`. Alles, was das Tor bei einem Schreibzugriff auf einen Tag durchsetzt, setzt es also bei einem Dienstaufruf durch, in derselben Reihenfolge:
 
@@ -590,7 +590,7 @@ Die Qualität ist `good`: Der Zustand der Engine ist kein Messwert. Die Entität
 
 Attribute: `definition_id`, `source`, `condition`, `limit`, `priority` (1 bis 4), `priority_label`, `enabled`, `message`, `count`, `active`, `needs_ack`, `trip_value`, `raised_at`, `cleared_at`, `acked_at`, `acked_by`, `shelved_until`, `shelved_by`, die letzten vorhanden, wenn sie zutreffen.
 
-Ihre Dienste `acknowledge`, `shelve` und `unshelve` schreiben keinen Tag und gehen deshalb nicht durch das Schreibtor. Sie rufen `Ack`, `Shelve` und `Unshelve` der Alarm-Engine selbst auf, dieselben, die der Alarmbildschirm und `POST /api/alarms/{id}/ack` aufrufen, sodass sie im Alarmprotokoll (`alarm_events`) und im Systemprotokoll genau wie diese landen. Sie brauchen **`alarms.ack`**, nicht `values.write`: Ein Bediener quittiert Alarme, ein Betrachter nicht. Ein abgelehnter Aufruf antwortet 403 und wird unter der Entität mit dem Namen dessen, der es versucht hat, protokolliert. Der Aufruf ist außerdem eine Zeile im Systemprotokoll unter der Entität, mit dem Grund.
+Seine Dienste `acknowledge`, `shelve` und `unshelve` schreiben kein Tag, gehen also nicht durch Safe writes. Sie rufen `Ack`, `Shelve` und `Unshelve` der Alarm-Engine selbst auf, dieselben, die der Alarmbildschirm und `POST /api/alarms/{id}/ack` aufrufen, sodass sie im Alarmverlauf (`alarm_events`) und im Systemprotokoll genau wie diese landen. Sie brauchen **`alarms.ack`**, nicht `values.write`: Ein Bediener quittiert Alarme, ein Betrachter nicht. Ein abgelehnter Aufruf antwortet 403 und wird unter der Entität mit dem Namen dessen protokolliert, der es versucht hat. Der Aufruf ist außerdem eine Zeile im Systemprotokoll unter der Entität, mit dem Grund.
 
 `unshelve` wird (409) bei einem Alarm abgelehnt, der nicht ausgeblendet ist. Auch die Alarm-Engine lehnt es ab und bringt einen ausgeblendeten Alarm in den Zustand zurück, in dem seine Bedingung tatsächlich ist, nicht blind auf normal. Ein Dienst, den Alarme nicht annehmen (`turn_on`), wird als unbekannter Dienst (400) abgelehnt, bevor er in die Nähe der Engine kommt.
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Agenten bekommen `list_entities`, `get_states` und `call_service`. `call_service` läuft über denselben Dienst-Runner wie `POST /api/services/...`, sodass der Aufruf eines Agenten vom MCP-Schalter wie `write_tag` begrenzt und gegen die Entität mit der Quelle `mcp` protokolliert wird. Siehe [Agentenzugriff](/de/iot/mcp/#entitäten).
+Agenten bekommen `list_entities`, `get_states` und `call_service`. `call_service` läuft über denselben Dienst-Runner wie `POST /api/services/...`, sodass der Aufruf eines Agenten vom MCP-Schalter wie `write_tag` begrenzt und gegen die Entität mit der Quelle `mcp` protokolliert wird. Siehe [Agentenzugriff](/de/iot/mcp/#entities).
 
 ### Automatisierungen
 
@@ -670,4 +670,4 @@ Die Migration 0007 fügt `write_audit` drei Spalten hinzu. Eine Sicherung, die d
 
 ## Was schon da ist
 
-Der Kern, der Anlagenbaum, das Bedienen von Entitäten durch das Schreibtor, zusammengesetzte Anlagen, Alarm-Entitäten, Entitäten in MCP, Automatisierungen und der Live-Feed sowie die Bildschirme sind alle da. Siehe die [HotLoop-Roadmap](/de/roadmap/). Das `forSec` eines Zustands-Triggers ("fünf Minuten lang an") steht in [Automatisierungen](/de/iot/automations/#einen-zustand-halten-forsec).
+Der Kern, der Anlagenbaum, das Ansteuern von Entitäten über Safe writes, zusammengesetzte Anlagen, Alarm-Entitäten, Entitäten in MCP, Automatisierungen und der Live-Feed sowie die Bildschirme sind alle da. Siehe [HotLoop-Roadmap](/de/roadmap/). Das `forSec` eines Zustandstriggers („fünf Minuten an“) steht unter [Automatisierungen](/de/iot/automations/#einen-zustand-halten-forsec).

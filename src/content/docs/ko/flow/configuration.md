@@ -3,6 +3,10 @@ title: "Flow 설정"
 description: "Flow가 읽는 모든 설정과 기본값, 환경 변수 재정의, 잘못된 값이 시작 시 일으키는 동작을 정리했습니다."
 ---
 
+:::note[곧 나올 내용도 다룹니다]
+이 페이지는 최신 릴리스인 HotLoop Flow 2.18.5보다 새로운 내용도 일부 다룹니다. 그중 일부는 설치하신 버전에 없을 수 있습니다. [릴리스 노트](/ko/releases/)에서 무엇이 바뀌었는지 확인할 수 있습니다.
+:::
+
 환경 변수로 재정의할 수 있는 선언형 YAML입니다. 실행하지 않고도 검증하고, 비교하고, ConfigMap으로 만들어 내고, 내용을 따져 볼 수 있으며, 설정 파일이 해야 할 일은 이것이 전부입니다. 아래의 모든 필드는 선택 사항이며 기본값으로 표시했습니다.
 
 ```yaml
@@ -67,12 +71,12 @@ store:
     ackFlush: 100ms         # how long a delivered message waits to be marked done; 0s marks each one first
 
 discovery:
-  enabled: false
-  allowedCIDRs: []          # enabled with this empty is a startup error
+  enabled: true
+  allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: false
-  allowedCommands: []       # enabled with this empty is a startup error
+  enabled: true
+  allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
   allowedPaths: []          # extra trees on top of data.dir, which is always allowed
@@ -139,10 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_CONTEXT_PERSIST`, `HOTLOOP_FLOW_CONTEXT_FLUSH_INTERVAL` | 영속 컨텍스트. `false`는 이를 끕니다. 간격은 `30s` 같은 기간입니다. |
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | 수집기용 헤더로, 쉼표로 구분한 `Name=value` 쌍이며 파일에 있는 것에 추가됩니다. ConfigMap에 둘 이유가 없는 API 키를 위한 것입니다. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | 내구성 와이어의 디스크 할당량과, 전달된 메시지가 완료로 표시되기를 기다리는 시간. |
-| `HOTLOOP_FLOW_TESTS_GATE` | `true`는 [배포 게이트](/ko/flow/tests/#배포-게이트)를 켭니다. |
+| `HOTLOOP_FLOW_TESTS_GATE` | [배포 게이트](/ko/flow/tests/#배포-게이트)이며 기본으로 켜져 있습니다. `false`로 끕니다. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | 로깅. |
-| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | 디스커버리 노드. 쉼표로 구분한 CIDR. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | exec 노드. 쉼표로 구분한 명령. |
+| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | 탐색 노드이며 기본으로 켜져 있습니다. `false`로 끕니다. 쉼표로 구분한 CIDR은 기본 사설 대역을 대체합니다. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | exec 노드이며 기본으로 켜져 있습니다. `false`로 끕니다. 쉼표로 구분한 명령은 기본 현장 도구를 대체합니다. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | 플러그인이 있는 위치와 신뢰할 게시자 키. 쉼표로 구분한 키. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | 플러그인이 쓸 수 있는 것: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | 플러그인 노드의 메모리와 메시지당 시간의 상한. |

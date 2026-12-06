@@ -74,7 +74,9 @@ Begge er bare for administrator ved at de er utelatt fra operatørrollen, den sa
 
 ## Gjenopprette en sikkerhetskopi
 
-**Gjenoppretting er med vilje ikke et API-endepunkt.** Å automatisere «gjenopprett nå» som en levende, nettverksutløst handling mot en database som kan betjene produksjonstrafikk, er en reell fare: ett feil klikk, eller én kompromittert administratorøkt, overskriver levende data, og dette prosjektet bygger ikke det uten å bli bedt om det uttrykkelig. Gjenoppretting er et flagg på selve binærfilen, kjørt én gang, for hånd, av driftspersonell som allerede har bestemt at måldatabasen skal motta den:
+**På en Gateway i drift gjenoppretter en administrator gjennom API-et eller MCP.** `POST /api/backup/{name}/restore` (`backup.restore`, bare for administratorer) og MCP-verktøyet `restore_backup` tar et navn fra sikkerhetskopilisten. Hver tabell sikkerhetskopien har, tømmes og lastes fra den i én transaksjon, så en sikkerhetskopi skjemaet ikke kan romme, eller en feil underveis, lar databasen stå akkurat som den var. Ved commit forsegles lagrede enhetspåloggingar med denne HotLoops nøkkel, og kjøretiden laster seg på nytt på det gjenopprettede anlegget. En valgfri body, `{"keepUnreadableCredentials": true}`, gjenoppretter en sikkerhetskopi med påloggingsdata forseglet med en nøkkel denne HotLoop ikke har; hver slik enhet ber da om påloggingen sin på nytt. Sesjonstabellen er en del av sikkerhetskopien, så de som var pålogget kommer tilbake slik de var da den ble tatt.
+
+På en ny boks, eller med ingenting i gang, er den samme gjenopprettingen et flagg på binæren, kjørt én gang mot en nymigrert, tom database:
 
 ```sh
 hotloop --restore-from=/data/backups/20260918T220000Z
@@ -84,7 +86,7 @@ Hva dette gjør, i rekkefølge:
 
 1. Laster konfigurasjonen og kobler til databasen akkurat som en vanlig oppstart: `store.Open` kjører de samme migreringene og bygger skjemaet gjenopprettingen straks laster data inn i.
 2. **Avviser en sikkerhetskopi den ikke kan laste uten å miste noe**: en tatt med et nyere skjema enn denne databasens, eller en med en tabell eller kolonne denne versjonen ikke lenger har. Begge kontrolleres før en eneste rad lastes. Se «Gjenopprette til en annen versjon» nedenfor.
-3. **Avviser hvis en måltabell allerede har data** utover det `Migrate` selv nettopp la inn (den ene `history_mode`-raden i `settings`): gjenoppretting kjører bare mot en database uten noe i seg ennå. Dette er sikkerhetskontrollen: en tabell med så mye som én eksisterende rad stanser hele gjenopprettingen før noen `COPY FROM STDIN` kjører.
+3. **Flagget nekter hvis en måltabell allerede har data** utover det `Migrate` selv nettopp la inn (den ene `history_mode`-raden i `settings`), så en tabell med selv én eksisterende rad stopper hele gjenopprettingen før noen `COPY FROM STDIN` kjører. API-ruten er måten å gjenopprette over en database som har data.
 4. Laster hver tabell, i avhengighetsrekkefølge, i én enkelt transaksjon, inn i kolonnene manifestet oppgir.
 5. Nullstiller den underliggende sekvensen for hver tabell med `bigserial`-primærnøkkel (`tags`, `alarm_events`, `automation_runs`, `events`, `write_audit`, `sessions`) til én over den høyeste gjenopprettede iden: `COPY FROM STDIN` laster eksplisitte id-verdier uten å røre sekvensen, så å hoppe over dette ville latt den aller neste vanlige innsettingen kollidere med en gjenopprettet rad.
 6. Teller hver tabell på nytt og sammenligner med manifestets radantall, i den samme fortsatt åpne transaksjonen.
@@ -150,11 +152,15 @@ En sikkerhetskopi er det samme uansett hvilken database som tok den: PostgreSQLs
 
 Det som kontrolleres på vei inn, er det som kontrolleres for enhver gjenoppretting: hver kolonne etter navn og type mot målet, med SQLites kolonner lest som sine Postgres-typer, slik at en sikkerhetskopi fra den ene gjenopprettes inn i den andre eller avvises av samme grunn som ellers. `history_mode` kopieres aldri: målet beholder det sine egne migreringer bestemte. Sekvensene blir riktige på begge: på Postgres flytter `fixSequences` dem, og SQLites AUTOINCREMENT flytter seg selv forbi enhver id gjenopprettet inn i den.
 
+## Slå den av og på
+
+En administrator slår den av eller på igjen fra Innstillinger, Innebygde tjenester, eller med MCPs `save_settings` (`ui.backupEnabled`, true eller false). Av stopper timeplanen og knappen Kjør sikkerhetskopi (rutene for sikkerhetskopi svarer at sikkerhetskopiering er slått av); på starter en ny timeplan fra det øyeblikket. Sikkerhetskopiene som allerede er tatt, blir på volumet uansett. Valget lagres i databasen, går foran `HOTLOOP_BACKUP_ENABLED` og består gjennom omstart og oppgradering; variabelen er bare standarden for en installasjon som aldri har valgt. Oppføringen viser om den kjører, og når den er på og ikke kjører, hvorfor (en sikkerhetskopi kunne ikke starte). Hver endring står i systemloggen med hvem som gjorde den.
+
 ## Konfigurasjon
 
 | Variabel | Standard | <span class="sr-only">Detaljer</span> |
 |---|---|---|
-| `HOTLOOP_BACKUP_ENABLED` | `false` | Funksjonen er av, API-rutene inkludert, til dette er satt |
+| `HOTLOOP_BACKUP_ENABLED` | `true` | På i binæren og chartet; `false` slår av timeplanen og API-rutene. Et valg gjort i Innstillinger går foran |
 | `HOTLOOP_BACKUP_DIR` | `/data/backups` | Hvor sikkerhetskopier skrives; ment å være en PVC (`backup.persistence` i chartet) |
 | `HOTLOOP_BACKUP_RETAIN` | `7` | De nyeste N sikkerhetskopiene beholdes; `0` eller lavere beholder alt |
 | `HOTLOOP_BACKUP_INTERVAL` | ikke satt | f.eks. `24h`; ikke satt betyr bare på forespørsel |

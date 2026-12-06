@@ -70,13 +70,13 @@ Trước khi một giá trị nào được đi đến đâu:
 - Điều kiện tiên quyết được đánh giá đối chiếu với nhà máy như hiện tại.
 - Mọi biểu thức dữ liệu đều được đánh giá. Một biểu thức thất bại sẽ làm công thức bị từ chối; một đích không bao giờ được gửi mà thiếu giá trị mà nó đáng ra phải có.
 - Không có gì khác trong tiến trình này được phép đang ghi vào một trong các thực thể của nó (bên dưới).
-- **Mọi đích đều được đưa qua chính các bước kiểm tra của cổng kiểm soát ghi**, đúng những bước mà lệnh ghi của nó sẽ gặp: ghi đang bật, tag có thể ghi, giá trị nằm trong phạm vi của tag, thực thể được bật và chấp nhận giá trị (bước nhảy, các lựa chọn, một vòng điều khiển ở chế độ thủ công cho đầu ra của nó), thiết bị đã kết nối. `Services.Check`, mà với một tag là `runtime.Manager.CheckWrite`. Không có gì được ghi hay kiểm toán.
+- **Mỗi đích được đưa qua các kiểm tra riêng của Safe writes**, chính những kiểm tra mà lần ghi của nó sẽ gặp: ghi đang bật, tag ghi được, giá trị nằm trong dải của tag, thực thể được bật và chấp nhận giá trị (bước, các tùy chọn, một vòng điều khiển ở chế độ thủ công cho đầu ra), thiết bị đã kết nối. `Services.Check`, với tag là `runtime.Manager.CheckWrite`. Không ghi gì và không kiểm toán gì.
 
 **Nếu có bất cứ điều gì thất bại, cả công thức bị từ chối và không có gì được ghi.** Không phải mười đích đầu rồi mới bị từ chối. Không có gì cả. Và bạn nhận được mọi lý do, không chỉ lý do đầu tiên: một vận hành viên được báo từng vấn đề sẽ sửa nó rồi lại được báo vấn đề tiếp theo, mà một công thức có bốn mươi đích cần được sửa trong một lượt. Mỗi đích cho biết nó thuộc loại nào: `would_write`, `refused` kèm lời của cổng, hoặc `not_sent`.
 
 ### 2. Ghi theo thứ tự, một id lệnh gọi, không bao giờ hoàn tác
 
-Sau đó các đích được gửi theo thứ tự, mỗi đích qua `Services.Call` và do đó qua `runtime.Manager.Write`, cổng kiểm soát ghi duy nhất. Không có cửa hậu. Mỗi lệnh ghi mang **id lệnh gọi** của lần áp dụng, nên toàn bộ lần áp dụng là `GET /api/writes?call=<id>`, trong nhật ký kiểm toán, bên cạnh mọi lệnh ghi khác mà nhà máy từng nhận.
+Sau đó các đích đi ra theo thứ tự, mỗi đích qua `Services.Call` và do đó qua `runtime.Manager.Write`, tức là qua Safe writes. Không có cửa hông. Mỗi lần ghi mang **call id** của lần áp dụng, nên toàn bộ lần áp dụng là `GET /api/writes?call=<id>`, trong dấu vết kiểm toán, bên cạnh mọi lần ghi khác mà nhà máy từng thực hiện.
 
 Một lần kiểm tra có thể qua mà lệnh ghi vẫn thất bại ngay sau đó. PLC trả lời một lệnh ghi bằng một ngoại lệ. Có người đá bung một sợi cáp. Có người tắt kích hoạt một tag giữa lần kiểm tra và lệnh ghi. **Đích đầu tiên không qua được sẽ dừng lần áp dụng.** Các đích sau nó không được gửi và ghi `skipped`.
 
@@ -168,7 +168,7 @@ Một quy tắc hoặc một script áp dụng một công thức bằng bước
 
 Nó áp dụng với tư cách quy tắc, `automation:<id>`, hoặc script, `script:<id>`, kèm nguồn của lần chạy đó trên mọi lệnh ghi, và cha của lần áp dụng là lần chạy. Bước này thất bại trừ khi mọi đích đã được ghi; một giá trị chưa xác nhận không làm nó thất bại, và dấu vết ghi `NOT confirmed by read-back`. Lần chạy thử của một script cũng kiểm tra công thức.
 
-Qua MCP, `list_recipes` hiển thị mọi công thức cùng các đích và tham số của chúng, `validate_recipe` hỏi liệu một công thức có áp dụng được ngay bây giờ không, và `apply_recipe` áp dụng nó, với một lý do **bắt buộc**. Các lệnh ghi của một tác nhân mang nguồn `mcp`, nên cổng áp dụng cho từng lệnh, và khi ghi bị tắt (`HOTLOOP_ALLOW_WRITES`) thì `apply_recipe` bị từ chối trước khi kiểm tra bất cứ điều gì. Xem [Truy cập cho tác tử](/vi/iot/mcp/#công-thức).
+Qua MCP, `list_recipes` hiển thị mọi công thức cùng các đích và tham số của chúng, `validate_recipe` hỏi liệu một công thức có áp dụng được ngay bây giờ không, và `apply_recipe` áp dụng nó, với một lý do **bắt buộc**. Các lệnh ghi của một tác nhân mang nguồn `mcp`, nên cổng áp dụng cho từng lệnh, và khi ghi bị tắt (`HOTLOOP_ALLOW_WRITES`) thì `apply_recipe` bị từ chối trước khi kiểm tra bất cứ điều gì. Xem [Truy cập cho tác tử](/vi/iot/mcp/#recipes).
 
 ## Thực thể của công thức
 
@@ -192,7 +192,7 @@ Các công thức, mọi phiên bản và mọi lần áp dụng đều nằm tr
 
 ## API
 
-[API HTTP](/vi/iot/api/#công-thức) có mọi tuyến. Tóm tắt:
+[API HTTP](/vi/iot/api/#recipes) có mọi tuyến. Tóm tắt:
 
 | <span class="sr-only">Chi tiết</span> | <span class="sr-only">Chi tiết</span> |
 |---|---|

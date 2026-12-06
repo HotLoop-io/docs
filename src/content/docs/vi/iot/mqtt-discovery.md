@@ -30,7 +30,7 @@ Tasmota hiện tại không xuất bản định dạng `homeassistant/`. Tài l
 - `tasmota/discovery/<MAC>/config`: thiết bị (topic của nó, mẫu full topic, các rơ-le và đèn, các từ bật và tắt, các từ last will);
 - `tasmota/discovery/<MAC>/sensors`: những gì cảm biến của nó đang đọc ngay lúc đó.
 
-Cả hai đều do `TasDiscovery` trong `xdrv_12_discovery.ino` của Tasmota viết ra (đọc tại arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop biến cả hai thành các thành phần giống hệt mọi nhà xuất bản khác tạo ra, nên mọi thứ sau đó (màn hình Đã phát hiện, chấp nhận, kích hoạt, cổng ghi, việc đọc) là một đường mã duy nhất. MAC là danh tính của thiết bị; một thiết bị cũng thông báo theo định dạng `homeassistant/` (firmware cũ có SetOption19) là cùng một thiết bị.
+Cả hai đều do `TasDiscovery` trong `xdrv_12_discovery.ino` của Tasmota ghi (đọc ở arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop biến hai thứ đó thành chính những thành phần mà mọi bên xuất bản khác tạo ra, nên mọi thứ sau đó (màn hình đã khám phá, chấp nhận, kích hoạt, Safe writes, số đọc) là một đường mã duy nhất. MAC là danh tính của thiết bị; một thiết bị cũng thông báo theo định dạng `homeassistant/` (firmware cũ với SetOption19) vẫn là cùng một thiết bị.
 
 | Tasmota nói | HotLoop tạo ra |
 |---|---|
@@ -71,7 +71,7 @@ Một cấu hình không đáng tin, như mọi cấu hình khác. Một cái xu
 
 Một Shelly Gen2, Gen3 hoặc Gen4 không thông báo gì. Không có topic cấu hình nào để chờ. Những gì nó làm, khi MQTT đã bật và thông báo trạng thái đã bật, là xuất bản toàn bộ trạng thái của mỗi thành phần lên `<prefix>/status/<component>` (`switch:0`, `cover:0`, `light:0`, `input:0`, một `boolean:200` ảo) mỗi khi nó thay đổi, và last will của nó lên `<prefix>/online`. Vì vậy HotLoop học thiết bị từ những gì nó nói: các thành phần nó đã xuất bản, các trường mà mỗi thành phần đã mang, và MAC từ trạng thái `sys` của nó. Tiền tố mặc định là id của thiết bị (`shellyplus2pm-485519968144`), tức là model và MAC của nó, nên một thiết bị trên tiền tố mặc định thậm chí không chờ `sys`. Một cái trên tiền tố do ai đó gõ (`ShellyLichtGarten`) phải xuất bản `sys` trước khi có thể phân biệt với cái khác, và cho đến lúc đó nó được nêu trong các vấn đề của nguồn và không được tạo.
 
-Những gì đã học được giữ lại, theo tiền tố, và chỉ tăng thêm. Một thành phần im lặng không bị gỡ bỏ, và một trạng thái có ít nội dung hơn trạng thái trước không lấy đi gì, nên khởi động lại không làm thiết bị mất bộ phận. Mọi thứ sau đó là cùng một đường đi như mọi nhà xuất bản khác: màn hình Đã phát hiện, chấp nhận, kích hoạt từng điểm, cổng ghi, việc đọc.
+Những gì đã học được giữ theo từng tiền tố và chỉ tăng thêm. Một thành phần im lặng không có nghĩa là đã bị gỡ, và một trạng thái có ít nội dung hơn lần trước không lấy đi gì, nên khởi động lại không làm thiết bị mất các bộ phận. Mọi thứ sau đó là cùng một đường như mọi bên xuất bản khác: màn hình đã khám phá, chấp nhận, kích hoạt từng điểm, Safe writes, số đọc.
 
 | Shelly nói | HotLoop tạo ra |
 |---|---|
@@ -169,9 +169,9 @@ Một thành phần không có topic trạng thái đọc xấu mãi mãi. HotLo
 
 Không có gì được ra lệnh cho đến khi ba điều là đúng, theo thứ tự này:
 
-1. **Một người đã chấp nhận thiết bị.** Cho đến lúc đó trình chỉnh sửa tag sẽ không kích hoạt điểm nào trên nó ("accept the device first"), và cổng ghi tự từ chối các lệnh của nó, nên một hàng chỉnh tay hay một bản sao lưu cũ có điểm đã kích hoạt cũng không đi đến đâu.
+1. **Một người đã chấp nhận thiết bị.** Cho đến lúc đó, trình chỉnh sửa tag sẽ không kích hoạt điểm nào trên nó ("hãy chấp nhận thiết bị trước"), và Safe writes tự từ chối các lệnh của nó, nên một dòng sửa tay hoặc một bản sao lưu cũ có điểm đã kích hoạt cũng chẳng đi đến đâu.
 2. **Một người đã kích hoạt điểm**, trong trình chỉnh sửa tag, từng điểm một. Trước ô đánh dấu, trình chỉnh sửa cho biết các lệnh đi đâu và gửi gì: "Commands go to `plug/relay/set`, sending ON or OFF."
-3. **Cổng ghi cho lệnh đi qua**, như mọi lần ghi khác: ghi được bật, công tắc MCP cho một tác tử, phạm vi của tag, các kiểm tra riêng của thực thể, một phiên đang hoạt động. Được kiểm toán với id cuộc gọi của nó, bị từ chối hay không. Chạy thử đặt ra đúng những câu hỏi như vậy.
+3. **Safe writes cho lệnh đi qua**, như mọi lần ghi khác: ghi đang bật, công tắc MCP cho tác tử, dải của tag, các kiểm tra riêng của thực thể, một phiên đang sống. Được kiểm toán cùng call id của nó, dù bị từ chối hay không. Lần chạy thử hỏi đúng những câu hỏi đó.
 
 Những gì đi ra là những gì cấu hình nói: `payload_on` và `payload_off` cho công tắc, `payload_press` cho nút bấm, tùy chọn cho select, giá trị cho số hoặc văn bản (số nguyên giữ là số nguyên, `5` chứ không phải `5.0`), qua mẫu lệnh của cấu hình nếu có. Một nút bấm được nhấn một lần. "Thả" của nó sẽ là một lệnh thứ hai mà thiết bị chưa bao giờ yêu cầu, nên một nút bấm đã phát hiện là bắn một lần.
 
@@ -313,7 +313,7 @@ Ba điều khác với broker riêng của HotLoop:
   topic write zigbee2mqtt/+/set
   ```
 
-**Chỉ lắng nghe** dành cho một broker mà HotLoop không được nói trên đó: UNS sản xuất, nhà máy của người khác. HotLoop không bao giờ xuất bản gì ở đó. Không birth, không lệnh. Đó là quy tắc của phiên, không phải của màn hình: việc xuất bản của nó bị từ chối, và cổng ghi từ chối mọi lệnh tới các thiết bị của nó với "the broker plant-uns is listen-only", kể cả chạy thử, ngay cả trên thiết bị ai đó đã chấp nhận và điểm ai đó đã kích hoạt. Thông tin đăng nhập của nó không cần gì ngoài các dòng `topic read`.
+**Chỉ lắng nghe** dành cho một broker mà HotLoop không được lên tiếng: UNS sản xuất, nhà máy của người khác. HotLoop không bao giờ xuất bản gì ở đó. Không birth, không lệnh. Đó là quy tắc của phiên, không phải của màn hình: việc xuất bản của nó bị từ chối, và Safe writes từ chối mọi lệnh tới thiết bị của nó với "broker plant-uns chỉ lắng nghe", kể cả chạy thử, ngay cả trên một thiết bị ai đó đã chấp nhận và một điểm ai đó đã kích hoạt. Đăng nhập của nó không cần gì ngoài các dòng `topic read`.
 
 Mật khẩu được niêm phong bằng khóa thông tin xác thực thiết bị (`HOTLOOP_SECRET_KEY_FILE`), giống mật khẩu của một bảng điều khiển UniFi, và không bao giờ ra khỏi API trở lại. Không có khóa, một broker có mật khẩu bị từ chối, không được lưu ở dạng rõ. Bản sao lưu mang nó ở dạng niêm phong và khôi phục theo cùng quy tắc như thông tin xác thực của thiết bị ([Sao lưu và khôi phục](/vi/iot/backup/)). Một broker có mật khẩu không mở được sẽ được liệt kê, không kết nối, và nói tại sao.
 
@@ -337,7 +337,7 @@ Một broker phát lại hàng trăm cấu hình retained cùng lúc là một l
 
 ## API
 
-Dưới `/api/discovery`. Xem [API HTTP](/vi/iot/api/#khám-phá-mqtt).
+Dưới `/api/discovery`. Xem [API HTTP](/vi/iot/api/#mqtt-discovery).
 
 ## Tìm thấy trên mạng
 

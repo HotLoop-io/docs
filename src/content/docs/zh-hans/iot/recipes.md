@@ -70,13 +70,13 @@ description: "一次应用某个产品等级的全部设定值：整体检查、
 - 前置条件会对照工厂当前的状态求值。
 - 每个数据表达式都会求值。一个失败就会使配方被拒绝；目标绝不会在缺少它本该有的值的情况下被发送。
 - 此进程中不能有其他任何东西正在写入它的某个实体（见下文）。
-- **每个目标都要交给写入闸门自身的检查**，也就是它的写入将会遇到的同样检查：写入已开启、变量可写、值在该变量的范围内、实体已启用且接受该值（它的步长、它的选项、用于其输出的处于手动的回路）、设备已连接。`Services.Check`，对于变量来说就是 `runtime.Manager.CheckWrite`。不会写入或审计任何内容。
+- **每个目标都要经过 Safe writes 自己的检查**，也就是它的写入会遇到的那些：写入已开启、标签可写、值在标签范围内、实体已启用并接受该值（其步长、选项、其输出所需的手动回路）、设备已连接。`Services.Check`，对标签来说就是 `runtime.Manager.CheckWrite`。不写入任何内容，也不做任何审计。
 
 **只要有任何一项失败，整个配方就会被拒绝，并且什么都不会写入。** 不是前十个目标写入之后才拒绝。是什么都不写。而且您会得到每一个原因，而不只是第一个：被告知一个问题的操作员修好它，然后再被告知下一个，而有四十个目标的配方应当一次修好。每个目标会说明它是哪一种：`would_write`、带有闸门原话的 `refused`，或 `not_sent`。
 
 ### 2. 按顺序写入，一个调用 id，绝不回滚
 
-然后各目标按顺序发出，每个都通过 `Services.Call`，也就是通过 `runtime.Manager.Write`，唯一的写入闸门。没有旁门。每次写入都带有这次应用的**调用 id**，所以整个应用就是 `GET /api/writes?call=<id>`，在审计记录中，与工厂接受过的其他所有写入并列。
+然后各个目标按顺序发出，每个都经过 `Services.Call`，也就是经过 `runtime.Manager.Write`，即 Safe writes。没有旁门。每次写入都带有这次应用的 **call id**，因此整次应用就是 `GET /api/writes?call=<id>`，在审计记录中，与工厂做过的其他每一次写入并列。
 
 检查可能通过，而写入在片刻之后仍然失败。PLC 以异常回应一次写入。有人踢掉了电缆。有人在检查与写入之间解除了某个变量的启用。**第一个没有通过的目标会停止应用。** 在它之后的目标不会被发送，显示 `skipped`。
 
@@ -168,7 +168,7 @@ PARTIAL v3: 2 of 5 written before one failed, nothing undone
 
 它以规则 `automation:<id>` 或脚本 `script:<id>` 的身份应用，每次写入都带有该次运行的来源，应用的父级就是那次运行。除非每个目标都已写入，否则该步骤会失败；未确认的值不会使它失败，跟踪中会写明 `NOT confirmed by read-back`。脚本的试运行也会检查该配方。
 
-通过 MCP，`list_recipes` 显示每个配方及其目标和参数，`validate_recipe` 询问某个配方现在能否应用，`apply_recipe` 应用它，并带有一个**必填**的原因。代理的写入带有来源 `mcp`，所以闸门对其中的每一次都适用，并且在写入关闭（`HOTLOOP_ALLOW_WRITES`）时，`apply_recipe` 会在检查任何内容之前就被拒绝。参见 [代理访问](/zh-hans/iot/mcp/#配方)。
+通过 MCP，`list_recipes` 显示每个配方及其目标和参数，`validate_recipe` 询问某个配方现在能否应用，`apply_recipe` 应用它，并带有一个**必填**的原因。代理的写入带有来源 `mcp`，所以闸门对其中的每一次都适用，并且在写入关闭（`HOTLOOP_ALLOW_WRITES`）时，`apply_recipe` 会在检查任何内容之前就被拒绝。参见 [代理访问](/zh-hans/iot/mcp/#recipes)。
 
 ## 它的实体
 
@@ -192,7 +192,7 @@ PARTIAL v3: 2 of 5 written before one failed, nothing undone
 
 ## API
 
-[HTTP API](/zh-hans/iot/api/#配方) 列有每个路由。简述如下：
+[HTTP API](/zh-hans/iot/api/#recipes) 列有每个路由。简述如下：
 
 | <span class="sr-only">详情</span> | <span class="sr-only">详情</span> |
 |---|---|

@@ -5,6 +5,10 @@ description: "Let an agent read the whole plant and touch only what you armed, t
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
 The gateway speaks MCP in both directions: agents can read and drive the plant,
 and an automation rule can call a tool somewhere else.
 
@@ -111,7 +115,7 @@ corrupt the protocol stream.
 
 ## Tools
 
-More than one hundred and seventy of them: twenty-seven that read the plant and command it, sixty-nine that change its configuration ([below](#changing-configuration)), thirty-three reads and dry runs that go with them ([below](#reads-and-dry-runs)) and forty-two for administration ([below](#administration)).
+One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#changing-configuration)), thirty-six reads and dry runs that go with them ([below](#reads-and-dry-runs)) and forty-three for administration ([below](#administration)).
 
 | Tool | Does |
 |---|---|
@@ -139,7 +143,7 @@ More than one hundred and seventy of them: twenty-seven that read the plant and 
 | `apply_recipe` | **apply a recipe**: checked whole, written in order, read back |
 | `list_blueprints` | the blueprints people fill in to make rules, their inputs and versions |
 | `preview_blueprint` | the rule a blueprint would make with given inputs, and what it would do now; makes nothing |
-| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it |
+| `find_network_client` | where a device is on the plant network: its switch port, whether the port has a link, when the UniFi console last saw it, and for a watched one where it belongs and whether it has moved |
 | `get_network_topology` | the plant network as the UniFi console draws it: what is plugged into what, each device's state, and the HotLoop devices that lose their network if it goes down |
 | `get_network_events` | the newest events a UniFi console has reported, and whether its events websocket is live |
 
@@ -175,7 +179,7 @@ Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-
 ```
 
 It goes through `entity.Services`, the same runner `POST /api/services/...`
-uses, which turns the call into writes through the write gate. See
+uses, which turns the call into writes through Safe writes. See
 [Writing](#writing).
 
 ### The network
@@ -215,7 +219,7 @@ that matches two nodes is an error listing both), by `actor` (part of it:
 (default a day). A page with more after it ends by saying what to pass as
 `before` for the next. For "what happened before this went wrong" it is the
 better `recent_events`: the equipment's own state changes are in it, and the
-write gate's lines are not in it twice.
+Safe writes' lines are not in it twice.
 
 ### Scripts
 
@@ -272,13 +276,13 @@ uses: the same checks, and the rule lands in the logbook with the agent as who
 made it. A rule is a standing order to command equipment every time its trigger
 fires, so an agent looks first: `preview_blueprint` stores nothing and writes
 nothing, and is answered whether or not writes are on. Every write the made rule
-goes on to make meets the write gate, as for a rule a person made. See
+goes on to make meets Safe writes, as for a rule a person made. See
 [Changing configuration](#changing-configuration).
 
 ## Changing configuration
 
 Everything an agent can read, it can change. The tools above that read the plant
-have counterparts that change it, sixty-nine of them, and none of them is a
+have counterparts that change it, seventy of them, and none of them is a
 second implementation: each is one route of the REST API, and a call is run
 through that route's own handler. The validation, the permission check, the
 runtime reload and the audit line are the route's, with the agent as the actor
@@ -408,6 +412,8 @@ and never opens its port.
 | `create_blueprint` | `POST /api/blueprints` | `blueprints.write` |
 | `update_blueprint` | `PUT /api/blueprints/{id}` | `blueprints.write` |
 | `delete_blueprint` | `DELETE /api/blueprints/{id}` | `blueprints.write` |
+| `save_protocol_definition` | `POST /api/protocols/defs` | `protocols.write` |
+| `delete_protocol_definition` | `DELETE /api/protocols/defs/{id}` | `protocols.write` |
 
 **Scripts and recipes**
 
@@ -437,6 +443,7 @@ and never opens its port.
 |---|---|---|
 | `import_codesys_alarms` | `POST /api/alarms/import/codesys` | `alarms.write` |
 | `screen_import` | `POST /api/dashboards/import` | `dashboards.write` |
+| `perspective_import` | `POST /api/dashboards/import/perspective` | `dashboards.write` |
 
 `import_codesys_alarms` takes the file the CODESYS IDE's Export Alarms wrote, as
 `contentBase64` (the bytes as they are on disk, which the IDE writes as UTF-16) or
@@ -453,6 +460,13 @@ report with every problem listed and the references to `remap`. A real import
 needs `dryRun` false, a reason and the MCP write switch, and an id that exists is
 refused unless `replace` is true. The screen is the customer's data, so the file
 is the way it moves between installs, never code.
+
+`perspective_import` takes an Ignition Perspective project (a gateway backup or a
+project export, as `archiveBase64`) in as Glass panels, with `providers` naming the
+device each tag provider is ([Perspective import](/iot/perspective-import/)). It asks
+first the same way: `dryRun` is true unless you say false, and the report lists every
+view, element and handler that did not come across, and every tag that is missing.
+A real import needs `dryRun` false, a reason and the MCP write switch.
 
 ### Reads and dry runs
 
@@ -471,6 +485,9 @@ permission their route asks for, so they stay behind the write role.
 | `list_alarm_definitions` | `GET /api/alarms` | `alarms.read` |
 | `list_composite_entities` | `GET /api/entities/composites` | `entities.read` |
 | `list_energy_meters` | `GET /api/energy/meters` | `energy.read` |
+| `list_protocol_definitions` | `GET /api/protocols/defs` | `protocols.read` |
+| `get_protocol_definition` | `GET /api/protocols/defs/{id}` | `protocols.read` |
+| `check_protocol_definition` | `POST /api/protocols/defs/check` | `protocols.read` |
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
@@ -506,7 +523,7 @@ permission their route asks for, so they stay behind the write role.
 
 User accounts, settings, backups, the escalation policy, the historian targets,
 the broker logins, the fleet of edge relays and scheduled reports are the
-administrator's, and they are tools as well: forty-two of them, the same
+administrator's, and they are tools as well: forty-three of them, the same
 pattern as the rest. Each is one route run through its own handler with the
 permission that route asks for (`users.manage`, `settings.write`, `backup.run`,
 `fleet.restart`...), a reason for every change and the agent in the audit line.
@@ -554,6 +571,7 @@ Two things are the routes' own and worth knowing before relying on a tool:
 | `save_settings` | `PUT /api/settings` | `settings.write` |
 | `list_backups` | `GET /api/backup` | `backup.read` |
 | `run_backup` | `POST /api/backup` | `backup.run` |
+| `restore_backup` | `POST /api/backup/{name}/restore` | `backup.restore` |
 | `get_escalation` | `GET /api/notify/escalation` | `notify.escalation` |
 | `save_escalation` | `PUT /api/notify/escalation` | `notify.escalation` |
 | `send_test_notification` | `POST /api/notify/test` | `notify.test` |
@@ -730,7 +748,7 @@ it:
   proves acknowledgement and return-to-normal are independent.
 - `query_history` with buckets, not raw, for anything longer than a few minutes.
   A day of one-second data is 86,400 points per tag. Buckets follow
-  the quality rule: bad and uncertain readings
+  Reading quality: bad and uncertain readings
   are counted in `badReadings`, never averaged in, and a bucket with nothing
   good has a null average.
 - `recent_events` is the way to reconstruct an incident: device connections,

@@ -3,6 +3,10 @@ title: "Posture de sécurité"
 description: "Sans connexion, pas de démarrage, exec est désactivé, les nœuds de fichiers bornés, les identifiants chiffrés. Ce que Flow refuse et comment l'ouvrir."
 ---
 
+:::note[Couvre ce qui arrive]
+Cette page couvre aussi quelques nouveautés plus récentes que HotLoop Flow 2.18.5, la dernière version. Une partie peut ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+:::
+
 La règle de fond: quiconque peut déployer un flux peut faire faire des choses à la machine, car c'est à cela que servent les flux. Donc « qui peut déployer un flux » est décidé par l'opérateur, et jamais par une valeur par défaut.
 
 **Il ne démarre pas sans authentification.** Pas un avertissement dans un journal que personne ne lit, pas une valeur par défaut que l'on vous charge de modifier: une erreur de démarrage avec la correction imprimée à côté. La désactiver demande `HOTLOOP_FLOW_INSECURE=true` dans l'environnement, car un fichier de configuration ne peut pas le faire seul: le fichier est l'endroit où atterrit un copier-coller. Si vous le faites, le journal avertit à chaque démarrage et l'éditeur affiche un badge **no login**, pour que la personne suivante sache que la porte est ouverte.
@@ -34,6 +38,6 @@ Le fichier est lu par le même périmètre de secrets au démarrage du nœud. Un
 
 **Les identifiants sont en AES-256-GCM, avec une clé dérivée par Argon2id.** GCM refuse net un fichier altéré au lieu de le déchiffrer en quelque chose que l'attaquant a choisi, et Argon2id fait coûter 64 MiB de mémoire à chaque tentative contre un secret faible. Le fichier de flux est écrit en temporaire, fsync, renommage, fsync du répertoire, avec trois sauvegardes de profondeur, si bien qu'une coupure de courant en pleine sauvegarde vous laisse l'ancien fichier ou le nouveau, jamais la moitié de chacun. S'il lit un jour un fichier corrompu, il se rabat sur une sauvegarde et le dit clairement.
 
-**Les nœuds de découverte sont désactivés par défaut** et bornés par une liste d'autorisations de CIDR configurée par l'opérateur. Un nom d'hôte qui se résout en une adresse dans le périmètre et une adresse hors périmètre est refusé net, car sinon le DNS est simplement le moyen de contourner la liste.
+**Les nœuds de découverte sont activés par défaut** et bornés par une liste de CIDR autorisés qui commence par les plages privées où vit un atelier, et qu'un opérateur remplace par ses propres réseaux. Un nom d'hôte qui se résout en une adresse dans le périmètre et une autre hors périmètre est refusé d'emblée, car sinon le DNS serait simplement le moyen de contourner la liste.
 
 **Le nœud Function n'a rien à atteindre.** Il s'exécute sur un interpréteur JavaScript en Go pur sans liaison avec l'hôte, sauf si quelqu'un en ajoute, et personne ne l'a fait. Pas de `require`, pas de `process`, pas de `Buffer`, pas de système de fichiers, pas de réseau, et un test exécute l'échappement classique par la chaîne de constructeurs pour prouver qu'il n'atteint rien.

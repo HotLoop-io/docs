@@ -30,13 +30,13 @@ La prima volta che un tag diventa scrivibile riceve anche un' **entità di coman
 | famiglie int e float | `number` |
 | `string`, `text`, `char` | `text` |
 
-Un'entità di comando non viene mai rimossa perché il suo tag è stato disarmato. Il write gate rifiuta le scritture su un tag disarmato come ha sempre fatto, e l'attributo `armed` dell'entità passa a `false` così che una schermata possa schiarire il comando. Mantenere l'entità è proprio lo scopo: un'automazione o una schermata Glass che nomina `switch.press_01_pump` non deve rompersi perché qualcuno ha disarmato la pompa per un turno.
+Un'entità di controllo non viene mai rimossa perché il suo tag è stato disarmato. Safe writes rifiuta le scritture su un tag disarmato come ha sempre fatto, e l'attributo `armed` dell'entità diventa `false` così una schermata può attenuare il controllo. Mantenere l'entità è il punto: un'automazione o una schermata Glass che nomina `switch.press_01_pump` non deve rompersi perché qualcuno ha disarmato la pompa per un turno.
 
 I tag esistenti ricevono le loro entità nell'aggiornamento stesso: la migrazione `0005_entities.sql` crea un'entità di lettura per ogni tag e un'entità di comando per ogni tag già scrivibile, nella stessa transazione che crea le tabelle. O ogni tag ha la sua entità quando la nuova versione serve la prima richiesta, o non è cambiato nulla.
 
 Anche ogni definizione di allarme riceve un' **entità di allarme**, allo stesso modo: vedi [Entità di allarme](#entità-di-allarme).
 
-Comandare un'entità di comando (accendere un interruttore, impostare un numero) è una chiamata di servizio, e una chiamata di servizio è una serie di scritture di tag tramite `runtime.Manager.Write` e il write gate, come ogni altra scrittura. Non esiste un'altra porta. Vedi [Servizi](#servizi).
+Comandare un'entità di controllo (accendere un interruttore, impostare un numero) è una chiamata di servizio, e una chiamata di servizio è fatta di scritture di tag tramite `runtime.Manager.Write` e Safe writes come ogni altra scrittura. Non c'è un'altra porta. Vedi [Servizi](#servizi).
 
 Un'apparecchiatura che è più di un tag (una pompa con un comando di marcia, un contatto di marcia e un guasto; una valvola con i finecorsa; un anello PID) è un **composito** che si costruisce con i tag di cui è fatta. Vedi [Apparecchiature composite](#apparecchiature-composite).
 
@@ -216,7 +216,7 @@ Un corpo `PUT` cambia solo i campi che nomina. I campi sconosciuti sono rifiutat
 }
 ```
 
-`options` accetta `min`, `max` e `step` su un `number` (restringono ciò che offre una schermata; il write gate controlla comunque l'intervallo proprio del tag) e `max_length` e `pattern` su un `text`. Le opzioni di un composito sono sue (vedi ogni dominio più avanti), e un `PUT` che le cambia viene controllato contro i suoi tag esattamente come la creazione. `sensor`, `binary_sensor`, `switch` e `alarm` non ne accettano.
+`options` accetta `min`, `max` e `step` su un `number` (restringono ciò che offre una schermata; Safe writes controlla comunque l'intervallo proprio del tag) e `max_length` e `pattern` su un `text`. Le opzioni di un composito sono sue (vedi ogni dominio più sotto), e un `PUT` che le cambia viene controllato sui suoi tag esattamente come la creazione. `sensor`, `binary_sensor`, `switch` e `alarm` non ne accettano.
 
 Un'entità ha anche un posto nell'albero delle apparecchiature e un insieme di etichette: `equipment_id` (null per seguire il suo dispositivo), l'`area_id` di sola lettura con cui i client raggruppano, e `labels`. `PUT` accetta `equipment_id` e `labels` come ogni altro campo. Vedi [Albero dell'impianto](/it/iot/equipment/).
 
@@ -280,7 +280,7 @@ Un servizio composito il cui ruolo non è associato (`set_speed` su un motore se
 
 Un numero intero arriva a un tag intero come intero: `42.0` è `42`.
 
-### Ogni chiamata passa dal write gate
+### Ogni chiamata passa da Safe writes
 
 Una chiamata di servizio diventa un elenco ordinato di scritture, e ognuna passa da `runtime.Manager.Write`. Quindi tutto ciò che il gate impone a una scrittura su un tag, lo impone a una chiamata di servizio, nello stesso ordine:
 
@@ -590,7 +590,7 @@ La qualità è `good`: lo stato del motore non è una lettura. L'entità è `una
 
 Attributi: `definition_id`, `source`, `condition`, `limit`, `priority` (da 1 a 4), `priority_label`, `enabled`, `message`, `count`, `active`, `needs_ack`, `trip_value`, `raised_at`, `cleared_at`, `acked_at`, `acked_by`, `shelved_until`, `shelved_by`, gli ultimi presenti quando si applicano.
 
-I suoi servizi, `acknowledge`, `shelve` e `unshelve`, non scrivono alcun tag, quindi non passano dal write gate. Chiamano i `Ack`, `Shelve` e `Unshelve` del motore degli allarmi stesso, gli stessi che chiamano la schermata degli allarmi e `POST /api/alarms/{id}/ack`, così finiscono nel registro degli allarmi (`alarm_events`) e nel log di sistema esattamente come loro. Richiedono **`alarms.ack`**, non `values.write`: un operatore riconosce gli allarmi, un visualizzatore no. Una chiamata rifiutata risponde 403 e viene registrata sotto l'entità con chi ha provato. La chiamata è anche una riga nel log di sistema sotto l'entità, con il motivo.
+I suoi servizi, `acknowledge`, `shelve` e `unshelve`, non scrivono alcun tag, quindi non passano da Safe writes. Chiamano `Ack`, `Shelve` e `Unshelve` del motore degli allarmi stesso, gli stessi che usano la schermata degli allarmi e `POST /api/alarms/{id}/ack`, così finiscono nella traccia degli allarmi (`alarm_events`) e nel log di sistema esattamente come quelli. Richiedono **`alarms.ack`**, non `values.write`: un operatore riconosce gli allarmi, uno spettatore no. Una chiamata rifiutata risponde 403 e viene registrata sotto l'entità con chi ha provato. La chiamata è anche una riga nel log di sistema sotto l'entità, con il motivo.
 
 `unshelve` viene rifiutato (409) su un allarme che non è sospeso. Lo rifiuta anche il motore degli allarmi, e riporta un allarme sospeso nello stato in cui la sua condizione è davvero, non ciecamente a normal. Un servizio che gli allarmi non accettano (`turn_on`) viene rifiutato come servizio sconosciuto (400) prima di avvicinarsi al motore.
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-Gli agenti dispongono di `list_entities`, `get_states` e `call_service`. `call_service` passa dallo stesso esecutore di servizi di `POST /api/services/...`, quindi la chiamata di un agente è controllata dall'interruttore MCP come `write_tag` e sottoposta ad audit contro l'entità con origine `mcp`. Vedi [Accesso per gli agenti](/it/iot/mcp/#entità).
+Gli agenti dispongono di `list_entities`, `get_states` e `call_service`. `call_service` passa dallo stesso esecutore di servizi di `POST /api/services/...`, quindi la chiamata di un agente è controllata dall'interruttore MCP come `write_tag` e sottoposta ad audit contro l'entità con origine `mcp`. Vedi [Accesso per gli agenti](/it/iot/mcp/#entities).
 
 ### Automazioni
 
@@ -670,4 +670,4 @@ La migrazione 0007 aggiunge tre colonne a `write_audit`. Un backup fatto prima d
 
 ## Cosa c'è già
 
-Il nucleo, l'albero delle apparecchiature, il comando delle entità attraverso il write gate, le apparecchiature composite, le entità di allarme, le entità in MCP, le automazioni e il flusso in tempo reale, e le schermate ci sono tutti. Vedi la [roadmap di HotLoop](/it/roadmap/). Il `forSec` di un trigger di stato ("acceso per cinque minuti") è in [Automazioni](/it/iot/automations/#mantenere-uno-stato-forsec).
+Il nucleo, l'albero delle apparecchiature, il comando delle entità tramite Safe writes, le apparecchiature composite, le entità di allarme, le entità in MCP, le automazioni e il flusso in tempo reale, e le schermate sono tutti qui. Vedi [la roadmap di HotLoop](/it/roadmap/). Il `forSec` di un trigger di stato ("attivo da cinque minuti") è in [Automazioni](/it/iot/automations/#mantenere-uno-stato-forsec).

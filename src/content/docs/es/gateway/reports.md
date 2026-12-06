@@ -78,11 +78,11 @@ Una ventana es relativa al momento en que se ejecuta.
 
 Cada tag tiene una fila por cada intervalo, incluidos los intervalos sin nada dentro. El informe nunca omite la hora en que un sensor estuvo en silencio, porque un informe que callara esa fila se vería igual que uno de un sensor que no tuvo nada que decir. Cada fila indica el tramo exacto que cubre (`period_start` y `period_end`, con sus desfases UTC), de modo que un día de 23 horas se ve como tal.
 
-## Agregaciones y la regla de calidad
+## Agregaciones y calidad de lectura
 
 Las agregaciones son `min`, `max`, `avg`, `first` (la lectura más antigua del periodo según su marca de tiempo), `last` (la más reciente) y `count`.
 
-Los informes siguen la regla de calidad, la misma que sigue el gráfico de tendencias, de modo que un informe y una tendencia de la misma hora coinciden. También se descarta una lectura sin valor numérico (una lectura de texto). No hay interruptor para esto: un promedio que mezcla en silencio lecturas que el propio historian marcó como no fiables es peor que un informe que dice cuántas no utilizó.
+Los informes siguen la calidad de lectura, la misma que sigue el gráfico de tendencias, de modo que un informe y una tendencia de la misma hora coinciden. También se descarta una lectura sin valor numérico (una lectura de texto). No hay interruptor para ello: un promedio que mezcla en silencio lecturas que el propio historiador marcó como no fiables es peor que un informe que dice cuántas no usó.
 
 Por eso cada fila lleva una columna `excluded`: cuántas lecturas de ese periodo se dejaron fuera. `count` es cuántas se usaron. El registro de ejecución y el correo llevan los totales.
 

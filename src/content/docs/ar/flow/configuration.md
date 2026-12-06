@@ -3,6 +3,10 @@ title: "الإعدادات"
 description: "كل إعداد تقرؤه Flow وقيمته الافتراضية ومتغير البيئة الذي يتجاوزه وما تفعله قيمة خاطئة عند بدء التشغيل."
 ---
 
+:::note[يتناول أيضًا ما هو قادم]
+تتناول هذه الصفحة أيضًا بعض الأمور الأحدث من HotLoop Flow 2.18.5، وهو أحدث إصدار. قد لا يكون بعضها موجودًا فيما ثبّتّه. [ملاحظات الإصدار](/ar/releases/) توضح ما الذي تغيّر.
+:::
+
 ملف YAML تصريحي مع تجاوز عبر متغيرات البيئة. يمكنك التحقق منه ومقارنته وتوليده من ConfigMap والتفكير فيه دون تشغيله، وهذا كل ما ينبغي أن يتيحه ملف الإعدادات ولا شيء أكثر. كل حقل أدناه اختياري ومعروض بقيمته الافتراضية.
 
 ```yaml
@@ -67,12 +71,12 @@ store:
     ackFlush: 100ms         # how long a delivered message waits to be marked done; 0s marks each one first
 
 discovery:
-  enabled: false
-  allowedCIDRs: []          # enabled with this empty is a startup error
+  enabled: true
+  allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: false
-  allowedCommands: []       # enabled with this empty is a startup error
+  enabled: true
+  allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
   allowedPaths: []          # extra trees on top of data.dir, which is always allowed
@@ -139,10 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_CONTEXT_PERSIST`, `HOTLOOP_FLOW_CONTEXT_FLUSH_INTERVAL` | السياق الدائم. `false` يوقفه؛ والفاصل مدة مثل `30s`. |
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | ترويسات الجامع، أزواج `Name=value` مفصولة بفواصل، تُضاف إلى ما في الملف. لمفتاح API لا مكان له في ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | حصة القرص للأسلاك الدائمة، ومدة انتظار الرسالة المسلَّمة قبل أن تُعلَّم منتهية. |
-| `HOTLOOP_FLOW_TESTS_GATE` | `true` يشغّل [بوابة النشر](/ar/flow/tests/#بوابة-النشر). |
+| `HOTLOOP_FLOW_TESTS_GATE` | [بوابة النشر](/ar/flow/tests/#بوابة-النشر)، مفعّلة افتراضيًا؛ و`false` يعطّلها. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | التسجيل. |
-| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | عقد الاكتشاف. نطاقات CIDR مفصولة بفواصل. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | عقدة exec. أوامر مفصولة بفواصل. |
+| `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | عقد الاكتشاف، مفعّلة افتراضيًا؛ و`false` يعطّلها. وتحلّ نطاقات CIDR المفصولة بفواصل محل النطاقات الخاصة الافتراضية. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | عقدة exec، مفعّلة افتراضيًا؛ و`false` يعطّلها. وتحلّ الأوامر المفصولة بفواصل محل أدوات الميدان الافتراضية. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | أين توجد الإضافات، ومفاتيح الناشرين الموثوقة. مفاتيح مفصولة بفواصل. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | ما يمكن للإضافات استخدامه: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | الحدود القصوى لذاكرة عقدة الإضافة ولوقتها لكل رسالة. |

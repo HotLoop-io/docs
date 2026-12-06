@@ -3,9 +3,29 @@ title: "HotLoop Flow, el motor de flujos visual"
 description: "Un motor de flujos visual para la planta en un binario Go, con un tope en cada cola, despliegues revisables y sus flujos de Node-RED cargados sin cambios."
 ---
 
+:::note[Incluye lo que viene]
+Esta página también cubre algunas cosas más nuevas que HotLoop Flow {{flow}}, la última versión. Es posible que parte de ello no esté en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
+:::
+
 **Cablee la planta. Revísela como código.**
 
 HotLoop Flow es un motor de flujos visual para la planta, escrito en Go. Usted conecta sensores, brokers, PLC y bases de datos en un lienzo, y los ejecuta en un único binario estático lo bastante pequeño para una Pi, con un planificador que no se cae cuando un sensor empieza a hablar más rápido que lo que lo lee.
+
+## Alternativas a Node-RED y alternativas a LabVIEW
+
+### Una alternativa a Node-RED que puede poner en producción
+
+La proliferación de Node-RED le está costando. HotLoop lleva las mismas conexiones a un sistema que es suyo, con 18 drivers nativos y HotLoop Glass para las pantallas. [Pruebe HotLoop gratis](https://docs.hotloop.io/flow/install/).
+
+### HMI de Node-RED que puede poner en producción
+
+Ya construyó los flujos. Ahora necesita un HMI de Node-RED que aguante en producción. HotLoop Glass es ese HMI. [Pruebe HotLoop gratis](https://docs.hotloop.io/flow/install/).
+
+### El mismo trabajo, en una planta que es suya
+
+Quiere el trabajo de LabVIEW en la planta. HotLoop es compatible con LabVIEW y hace el mismo trabajo: conecta la máquina, guarda el historial y pone una pantalla en el navegador. [Pruebe HotLoop gratis](https://docs.hotloop.io/flow/install/).
+
+Las [alternativas a Node-RED](https://hotloop.io/node-red-alternative/) conservan su `flows.json`, y las [alternativas a LabVIEW](https://hotloop.io/labview-alternative/) parten de sus VIs en FlowLab. Las dos leen la planta que ya tiene en marcha.
 
 Lo que eso significa en una mala noche:
 
@@ -17,7 +37,7 @@ Lo que eso significa en una mala noche:
 
 También ejecuta sus flujos existentes sin cambios. Eso está [más abajo](/es/flow/migrating-from-node-red/), porque es una función, no el objetivo.
 
-La versión actual es `2.18.0`. La imagen es `ghcr.io/hotloop-io/hotloop-flow:2.18.0` para amd64 (arm64 llega en 2.18.1), el repositorio de Helm es `https://hotloop.io/hotloop-flow/`, y [Desplegar Flow](/es/flow/deploying/) explica Kubernetes, Podman y Quadlet. Tiene 117 tipos de nodo para mensajes y 39 para diagramas de FlowLab. El uso doméstico es gratuito, igual que el de escuelas, organizaciones sin ánimo de lucro y gobiernos, y el uso a través de EmberNet, una plataforma asociada, incluido el uso empresarial, es ilimitado, bajo el HotLoop Source License Agreement.
+La versión actual es `{{flow}}`. La imagen es `ghcr.io/hotloop-io/hotloop-flow:{{flow}}` para amd64 y arm64, el repositorio de Helm es `https://hotloop.io/hotloop-flow/`, y [Desplegar Flow](/es/flow/deploying/) trata de Kubernetes, Podman y Quadlet. Tiene 117 tipos de nodo para mensajes y 39 para diagramas de FlowLab. El uso doméstico es gratuito, igual que el de escuelas, organizaciones sin ánimo de lucro y administraciones, y el uso a través de EmberNet, una plataforma asociada, uso empresarial incluido, es ilimitado, bajo el HotLoop Source License Agreement.
 
 ## Las cifras
 

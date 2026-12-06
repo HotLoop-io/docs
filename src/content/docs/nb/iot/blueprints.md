@@ -7,7 +7,7 @@ Et blueprint er en regel som skrives én gang, med blanke felt i seg. «Når *de
 
 Alternativet er det alle anlegg allerede har: den samme regelen kopiert til førti pumper, og så rettet på trettisyv av dem den dagen noen finner feilen. Kopier glir fra hverandre. Et blueprint og førti sett med inndata gjør ikke det.
 
-Det som kommer ut, er en vanlig regel. Den ligger på Automasjoner-skjermen ved siden av dem som er skrevet for hånd, den armeres av samme motor, og hver skriving den gjør, går gjennom skriveporten som `automation:<id>`, revidert, avslag medregnet. Det finnes ingen blueprint-kjøretid og ingen bakdør. Det er et skjema, og det er en regel.
+Det som kommer ut, er en vanlig regel. Den ligger på Automasjonsskjermen ved siden av de håndskrevne, armeres av samme motor, og hver skriving den gjør, går gjennom Safe writes som `automation:<id>`, revidert, avvisninger inkludert. Det finnes ingen blueprint-kjøretid og ingen sidedør. Det er et skjema, og det er en regel.
 
 ## Den ene regelen om blueprints
 
@@ -76,7 +76,7 @@ Et blueprint kontrolleres før det lagres, ikke når noen prøver det:
 
 På **Blueprints**-skjermen åpner **Bruk** skjemaet: regelens id og navn, og hver inndata som riktig kontroll, et tall med sitt område, en liste, en entitetsvelger. Så:
 
-- **Sjekk først** svarer med regelen den ville laget og hva den regelen ville gjort hvis den utløstes akkurat nå: betingelsen evaluert, hver skriving og tjenestekall lagt fram for skriveportens egne kontroller som `automation:<id>`, og det første avslaget med portens egne ord. Ingenting lagres, skrives eller revideres.
+- **Sjekk først** svarer hvilken regel det ville laget og hva regelen ville gjort om den utløstes nå: betingelsen evaluert, hver skriving og tjenestekall lagt fram for Safe writes sine egne kontroller som `automation:<id>`, det første avslaget med portens egne ord. Ingenting lagres, skrives eller revideres.
 - **Lag regelen** lager den, armert med mindre du fjerner haken, og den dukker opp på Automasjoner-skjermen med opplysning om hvor den kom fra.
 
 Hver inndata kontrolleres først og **flyttes aldri for å passe**. 150 for en inndata med maksimum 100 avvises, den blir ikke stille satt til 100. `"12"` for et tall avvises, det tolkes ikke. Alle inndata som er feil, rapporteres samtidig, så skjemaet kommer tilbake med hele listen. En verdi regelen selv avviser (en varighet på to dager for en holdetid som høyst kan være én dag) avvises med regelens egne ord. Ingenting lages før alt er riktig.
@@ -94,7 +94,7 @@ De følger med i binærfilen. De er skrivebeskyttet; **Kopier** lager en egen un
 | `motor_running_too_long` | en motor, hvor lenge den får gå (standard én time), om den skal stoppes | Når motoren har vært `running` så lenge i ett strekk, logger den en advarsel. Hvis det er bedt om, stopper den motoren med `motor.stop`. |
 | `tank_high_level_stop_pump` | en nivåsensor, grensen, pumpen (en motor) | Når nivået er ved eller over grensen, målingens kvalitet er god og pumpen ikke allerede er stoppet, stopper den pumpen og logger det. |
 | `alarm_to_notify` | en alarm, tilstanden det skal handles på (standard `unack-active`), en webhook-URL | Når alarmen går til den tilstanden, sender den en POST med `{"text": "Alarm temp-hi is unack-active"}` til URL-en. |
-| `device_silent_cycle_its_port` | en enhets nettsensor, hvor lenge den får være stille (standard 5 minutter), UniFi-enheten og tagen for å slå strømmen av og på på porten, hvor lenge det skal ventes etterpå (standard 3 minutter), en alarm, minste mellomrom mellom kjøringer (standard én time) | Når enheten har vært av så lenge, slår den én gang strømmen på bryterens port av og på gjennom skriveporten, venter på at den kommer tilbake, og hvis den ikke har gjort det, utløser den alarmen. Driveren avviser en ny syklus på samme port innen 15 minutter og slår aldri av en port som bærer nettverket. |
+| `device_silent_cycle_its_port` | en enhets online-sensor, hvor lenge den kan være stille (standard 5 minutter), UniFi-enheten og tagen for strømsyklus på porten, hvor lenge det ventes etterpå (standard 3 minutter), en alarm, minste mellomrom mellom kjøringer (standard en time) | Når enheten har vært av så lenge, strømsykler den bryterens port én gang gjennom Safe writes, venter på at den kommer tilbake, og hvis den ikke gjør det, utløser alarmen. Driveren avviser en ny syklus av samme port innen 15 minutter og strømsykler aldri en port som bærer nettverket. Bevist på et ekte tilgangspunkt på en ekte bryter, se [UniFi Network](/nb/iot/unifi/). |
 | `shift_schedule_counter_reset` | en tidsplanhjelper, en teller (PLS eller hjelper) | Når tidsplanen slår seg på, nullstiller den telleren og logger det. |
 
 Noen ærlige merknader om dem:
@@ -118,7 +118,7 @@ Hvorfor operatører kan lage regler: blueprintet er stedet der en ingeniør best
 
 ## Agenter
 
-En agent får `list_blueprints`, `preview_blueprint` og `instantiate_blueprint` (og `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` og `delete_blueprint`): den finner riktig blueprint, finner ut inndataene, viser hva regelen ville gjort og lager den, gjennom samme rute som skjermen bruker, med de samme inndatakontrollene og agentens navn på det i loggboken. En regel er en stående ordre om å styre utstyr hver gang utløseren trigger, så forhåndsvisningen kommer først, og hver skriving regelen gjør etterpå, møter skriveporten. Se [Agenttilgang](/nb/iot/mcp/#blueprints).
+En agent får `list_blueprints`, `preview_blueprint` og `instantiate_blueprint` (og `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` og `delete_blueprint`): den finner riktig blueprint, finner ut inndataene, viser hva regelen ville gjort og lager den, gjennom samme rute som skjermen bruker, med de samme inndatakontrollene og agentens navn i loggboken. En regel er en stående ordre om å kommandere utstyr hver gang utløseren trigges, så forhåndsvisningen kommer først, og hver skriving regelen deretter gjør, møter Safe writes. Se [Agenttilgang](/nb/iot/mcp/#blueprints).
 
 ## Hvor alt havner
 

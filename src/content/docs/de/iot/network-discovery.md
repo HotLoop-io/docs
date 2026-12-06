@@ -43,7 +43,7 @@ In einem aufgeführten Netz sendet eine Sondierung eine mDNS-Frage für jeden Di
 
 Eine Karte sagt, wann zwei Funde dieselbe Box sind: die mDNS-MAC eines ESPHome-Knotens und seine MQTT-Ankündigung, eine DHCP-Anfrage und ein mDNS-Host auf derselben Adresse.
 
-Akzeptieren schaltet nichts scharf. Ein Gerät, das durch das Akzeptieren entsteht, hat keine Tags, bis jemand sie auswählt, und jeder Punkt darauf ist schreibgeschützt, bis jemand ihn im Tag-Editor scharfschaltet, über dasselbe Schreib-Gate wie alles andere. Die Adresse im Vorschlag stammt aus der eigenen Ankündigung des Geräts, und der Akzeptieren-Dialog zeigt sie, damit Sie prüfen können, ob es die Box ist, die Sie meinen.
+Akzeptieren schaltet nichts scharf. Ein Gerät, das durch das Akzeptieren entsteht, hat keine Tags, bis jemand sie auswählt, und jeder Punkt darauf ist schreibgeschützt, bis jemand ihn im Tag-Editor scharfschaltet, über dieselben Safe writes wie alles andere. Die Adresse im Vorschlag stammt aus der eigenen Ankündigung des Geräts, und der Dialog zeigt sie an, damit Sie prüfen können, ob es die Box ist, für die Sie sie halten.
 
 **Ignore** blendet einen Fund aus und hält ihn ausgeblendet, wenn er wieder gehört wird. **Un-ignore** holt ihn zurück.
 

@@ -83,7 +83,7 @@ settings still can't switch writes back on.
 
 **It never writes to equipment.** `run_workflow` starts a real run, and what its
 steps do to the systems they call is up to the steps. Anything that moves a valve
-or changes a setpoint goes through HotLoop's write gate, so that gate's audit sees
+or changes a setpoint goes through HotLoop's Safe writes, so that gate's audit sees
 it whoever started the workflow.
 
 ## What the audit log says

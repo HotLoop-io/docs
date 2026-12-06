@@ -13,7 +13,7 @@ Il y a trois façons pour un appareil d'entrer dans HotLoop, et elles sont faite
 | [Découverte réseau](/fr/iot/network-discovery/) | Le réseau, en étant écouté | Rien de la part de l'appareil ; elle vous dit ce qu'elle a entendu et comment HotLoop pourrait lui parler |
 | **Intégrations** (cette page) | Vous, avec une adresse | Un appareil qui répond à son propre protocole |
 
-Une intégration n'écrit jamais dans l'appareil, et rien de ce qu'elle crée n'est armé. Un point trouvé est un point dont personne n'a encore décidé qu'il pouvait être commandé : chaque tag créé par une configuration est donc en lecture seule jusqu'à ce que quelqu'un l'arme, un par un, dans l'éditeur de tags, comme pour un tag de toute autre source.
+Une intégration n'écrit jamais sur l'appareil pendant sa configuration, et rien de ce qu'elle crée n'est armé. Un point trouvé est un point dont personne n'a encore décidé qu'il peut être commandé, donc chaque tag qu'une configuration crée est en lecture seule jusqu'à ce que quelqu'un l'arme, un par un, dans l'éditeur de tags, comme un tag de toute autre source. Une fois qu'une personne en a armé un, il s'écrit par Safe writes comme n'importe quel tag.
 
 ## Ce qui est disponible
 
@@ -38,7 +38,7 @@ La sonde parcourt le groupe system, les tables d'interfaces, les ressources de l
 
 Tout le reste que l'agent possède reste lisible : configurez-le à la main comme un tag dont l'adresse est l'OID. Voir [le pilote SNMP](/fr/iot/protocols/#snmp) pour savoir ce que devient un tag, ce que fait un objet manquant et pourquoi une mauvaise communauté v2c ressemble à un appareil mort.
 
-Ici, SNMP est toujours en lecture seule. HotLoop n'envoie pas de SET.
+La configuration ne fait que lire. Un tag que vous armez s'écrit avec un SNMP SET, par Safe writes : voir [le pilote SNMP](/fr/iot/protocols/#snmp).
 
 ## BACnet/IP
 
@@ -48,7 +48,7 @@ La sonde demande à l'appareil qui il est, lit sa liste d'objets et lit tous les
 
 Elle indique dans ses notes combien d'objets signalent un défaut (ils lisent mauvais tant que l'appareil ne l'a pas effacé) et combien sont hors service (ils lisent incertain, car la valeur est celle qu'on leur a écrite). La description d'un objet multi-états énumère ses états, et son échantillon montre l'état en plus du nombre.
 
-Ici, BACnet est toujours en lecture seule. HotLoop n'écrit aucune propriété et n'atteint pas un appareil derrière un routeur BACnet : voir [le pilote BACnet/IP](/fr/iot/protocols/#bacnetip) pour ce qui est couvert ou non.
+La configuration ne fait que lire. Un tag que vous armez s'écrit avec WriteProperty, par Safe writes, à la priorité que nomme son adresse. HotLoop n'atteint pas un appareil derrière un routeur BACnet : voir [le pilote BACnet/IP](/fr/iot/protocols/#bacnetip) pour ce qui est couvert ou non.
 
 ## CODESYS
 
@@ -92,7 +92,7 @@ Les identifiants sont conservés comme ceux d'un appareil : scellés au repos qu
 
 ## Sa place dans le produit
 
-La sonde et la configuration traversent le réseau depuis la machine HotLoop, donc les deux demandent `devices.write`, comme pour enregistrer un appareil. Lister demande `devices.read`. Chaque produit les possède. Les routes sont dans [l'API HTTP](/fr/iot/api/#intégrations).
+La sonde et la configuration traversent le réseau depuis la machine HotLoop, donc les deux demandent `devices.write`, comme pour enregistrer un appareil. Lister demande `devices.read`. Chaque produit les possède. Les routes sont dans [l'API HTTP](/fr/iot/api/#integrations).
 
 ## En ajouter une
 

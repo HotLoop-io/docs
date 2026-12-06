@@ -33,7 +33,7 @@ POST /api/helpers
  "options": {"min": 0, "max": 5000, "step": 50, "initial": 1000}}
 ```
 
-El `entity_id` se forma a partir del nombre (`input_number.batch_target`) a menos que usted indique uno. `PUT /api/helpers/{entity_id}` cambia su nombre, icono, unidad u opciones; `DELETE /api/helpers/{entity_id}` lo borra junto con su valor. Toda la API está en [la API HTTP](/es/iot/api/#ayudantes).
+El `entity_id` se forma a partir del nombre (`input_number.batch_target`) a menos que usted indique uno. `PUT /api/helpers/{entity_id}` cambia su nombre, icono, unidad u opciones; `DELETE /api/helpers/{entity_id}` lo borra junto con su valor. Toda la API está en [la API HTTP](/es/iot/api/#helpers).
 
 Se rechaza un cambio de opciones que dejaría el valor actual del ayudante fuera de ellas: estrechar un rango por debajo del valor, o quitar la opción que está seleccionada. Fije primero el valor, o elija opciones que lo incluyan. Un valor nunca se mueve para ajustarlo.
 
@@ -129,4 +129,4 @@ Un ayudante es aquello sobre lo que actúan las reglas y que las reglas fijan:
    "service": "number.set_value", "data": {"value": 0}}}]}
 ```
 
-La escritura de la regla en el tag pasa por la puerta de escritura como cualquier otra, con la regla como actor. `states['input_select.shift'] == 'B'` funciona en una condición, y una regla puede fijar un ayudante con `call_service` del mismo modo que acciona un interruptor.
+La escritura de la regla en el tag pasa por Safe writes como cualquier otra, con la regla como actor. `states['input_select.shift'] == 'B'` funciona en una condición, y una regla puede fijar un helper con `call_service` igual que acciona un interruptor.

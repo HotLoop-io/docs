@@ -30,13 +30,13 @@ description: "实体注册表是每个自动化、辅助变量、脚本和画面
 | int 和 float 系列 | `number` |
 | `string`, `text`, `char` | `text` |
 
-即使变量被撤防，控制实体也绝不会被删除。写入闸门仍像从前一样拒绝对已撤防变量的写入，实体的 `armed` 属性变为 `false`，画面就可以把控件置灰。保留实体正是目的所在：引用 `switch.press_01_pump` 的自动化或 Glass 画面，不应因为某人在一个班次里撤防了水泵而失效。
+控制实体绝不会因为它的标签被撤防而被移除。Safe writes 会像一贯那样拒绝对已撤防标签的写入，实体的 `armed` 属性变为 `false`，这样界面可以把控件置灰。保留实体才是关键：一个提到 `switch.press_01_pump` 的自动化或 Glass 界面，不应该因为有人为一个班次撤防了水泵就坏掉。
 
 现有变量的实体在升级过程中就会生成：迁移 `0005_entities.sql` 在创建数据表的同一个事务中，为每个变量补上读取实体，并为每个已经可写的变量补上控制实体。新版本处理第一个请求时，要么每个变量都有了它的实体，要么什么都没有改变。
 
 每个报警定义也会以同样的方式得到一个**报警实体**：参见[报警实体](#报警实体)。
 
-向控制实体下达指令（打开开关、设置数值）是一次服务调用，而服务调用就是经由 `runtime.Manager.Write` 和写入闸门的变量写入，与其他所有写入一样。没有别的入口。参见[服务](#服务)。
+向控制实体下达命令（打开开关、设置数值）是一次服务调用，而服务调用就是经过 `runtime.Manager.Write` 和 Safe writes 的标签写入，与其他每次写入一样。没有别的门。参见[服务](#服务)。
 
 由多个变量组成的设备（带运行指令、运行触点和故障的水泵；带限位开关的阀门；一个 PID 回路）是一个**复合实体**，由您用它所含的变量构建。参见[复合设备](#复合设备)。
 
@@ -216,7 +216,7 @@ description: "实体注册表是每个自动化、辅助变量、脚本和画面
 }
 ```
 
-`options` 在 `number` 上接受 `min`、`max` 和 `step`（它们收窄画面提供的范围；无论如何，写入闸门仍会检查变量自己的量程），在 `text` 上接受 `max_length` 和 `pattern`。复合实体的选项是它自己的（见下面的各个域），修改它们的 `PUT` 会像创建时一样，按它的变量进行检查。`sensor`、`binary_sensor`、`switch` 和 `alarm` 不接受任何选项。
+`options` 在 `number` 上接受 `min`、`max` 和 `step`（它们缩小界面提供的范围；无论如何 Safe writes 仍会检查标签自身的范围），在 `text` 上接受 `max_length` 和 `pattern`。复合实体的选项是它自己的（见下面各个域），修改它们的 `PUT` 会像创建时一样对照其标签检查。`sensor`、`binary_sensor`、`switch` 和 `alarm` 不接受任何选项。
 
 实体在设备树上也有一个位置和一组标签：`equipment_id`（null 表示跟随其设备）、客户端用来分组的只读 `area_id`，以及 `labels`。`PUT` 像对待其他字段一样接受 `equipment_id` 和 `labels`。参见[工厂树](/zh-hans/iot/equipment/)。
 
@@ -280,7 +280,7 @@ POST /api/services/number/set_value
 
 是整数的数字会以整数形式到达整数变量：`42.0` 就是 `42`。
 
-### 每次调用都经过写入闸门
+### 每次调用都经过 Safe writes
 
 一次服务调用会变成一个有序的写入列表，每次写入都经由 `runtime.Manager.Write`。因此，闸门对变量写入所强制的一切，对服务调用也以同样的顺序强制：
 
@@ -590,7 +590,7 @@ POST /api/services/number/set_value
 
 属性：`definition_id`、`source`、`condition`、`limit`、`priority`（1 到 4）、`priority_label`、`enabled`、`message`、`count`、`active`、`needs_ack`、`trip_value`、`raised_at`、`cleared_at`、`acked_at`、`acked_by`、`shelved_until`、`shelved_by`，最后几个在适用时才存在。
 
-它的服务 `acknowledge`、`shelve` 和 `unshelve` 不写入任何变量，所以不经过写入闸门。它们调用报警引擎自己的 `Ack`、`Shelve` 和 `Unshelve`，与报警画面和 `POST /api/alarms/{id}/ack` 所调用的相同，所以它们会和那些调用一样记入报警记录（`alarm_events`）和系统日志。它们需要的是 **`alarms.ack`**，而不是 `values.write`：确认报警的是操作员，不是查看者。被拒绝的调用以 403 应答，并连同尝试者记录在该实体之下。该调用在系统日志中该实体之下也是一行，带有原因。
+它的服务 `acknowledge`、`shelve` 和 `unshelve` 不写入任何标签，所以不经过 Safe writes。它们调用告警引擎自己的 `Ack`、`Shelve` 和 `Unshelve`，与告警界面和 `POST /api/alarms/{id}/ack` 调用的相同，所以它们会和那些一样进入告警记录（`alarm_events`）和系统日志。它们需要的是 **`alarms.ack`**，不是 `values.write`：操作员可以确认告警，查看者不能。被拒绝的调用返回 403，并连同尝试者记录在实体名下。该调用同时也是系统日志中实体名下的一行，带有原因。
 
 对没有被搁置的报警调用 `unshelve` 会被拒绝（409）。报警引擎同样拒绝它，并且会让已搁置的报警回到其条件实际所处的状态，而不是盲目地回到 normal。报警不接受的服务（`turn_on`）会在靠近引擎之前，被当作未知服务（400）拒绝。
 
@@ -621,7 +621,7 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ### MCP
 
-智能体可以使用 `list_entities`、`get_states` 和 `call_service`。`call_service` 与 `POST /api/services/...` 走同一个服务运行器，所以智能体的调用像 `write_tag` 一样受 MCP 开关控制，并以来源 `mcp` 针对实体进行审计。参见 [代理访问](/zh-hans/iot/mcp/#实体)。
+智能体可以使用 `list_entities`、`get_states` 和 `call_service`。`call_service` 与 `POST /api/services/...` 走同一个服务运行器，所以智能体的调用像 `write_tag` 一样受 MCP 开关控制，并以来源 `mcp` 针对实体进行审计。参见 [代理访问](/zh-hans/iot/mcp/#entities)。
 
 ### 自动化
 
@@ -670,4 +670,4 @@ data: {"changed":[{"entity_id":"sensor.press_01_zone1_temp","state":"212.5",...}
 
 ## 已有的内容
 
-核心、设备树、通过写入闸门向实体下达指令、复合设备、报警实体、MCP 中的实体、自动化和实时数据流，以及各个画面，现已全部具备。参见 [HotLoop 路线图](/zh-hans/roadmap/)。state 触发器的 `forSec`（“开启五分钟”）在[自动化](/zh-hans/iot/automations/#保持一个状态forsec)中。
+内核、设备树、通过 Safe writes 向实体下达命令、复合设备、告警实体、MCP 中的实体、自动化和实时数据流，以及界面都在这里。参见 [HotLoop 路线图](/zh-hans/roadmap/)。状态触发器的 `forSec`（“持续开启五分钟”）见[自动化](/zh-hans/iot/automations/#保持一个状态forsec)。

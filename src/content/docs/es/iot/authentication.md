@@ -55,13 +55,21 @@ A un usuario se le puede dar una lista explícita de `permissions` en lugar de u
 
 Los permisos se escriben como `resource.action`, `tags.write`, `alarms.ack`, o un comodín de recurso, `tags.*`, o el comodín global `*`.
 
+## Niveles de seguridad
+
+Un rol dice lo que una persona puede hacer en HotLoop. Un **nivel de seguridad** dice qué escrituras en equipos puede hacer una persona, como en Ignition. Los niveles se nombran con una ruta, `Authenticated/Roles/Maintenance`, y una persona tiene una lista de ellos junto a su rol: en **Ajustes, Usuarios** (Editar, Niveles de seguridad), o con `securityLevels` en `POST /api/users` y `PUT /api/users/{username}`. Un `PUT` que omite el campo conserva los niveles que la persona tiene; una lista vacía se los quita.
+
+Un tag puede exigir niveles (`writeLevels` en el tag). El servidor rechaza una escritura en él, sea cual sea la pantalla, el cliente o el token que la haga, cuando la persona no tiene ninguno: `403`, indicando qué niveles necesita. Un nivel que se tiene cumple uno exigido cuando es ese nivel o está por debajo en su ruta, así que quien tiene `Authenticated/Roles/Engineer` cumple una comprobación de `Authenticated/Roles`. Una cuenta con el permiso `*` (el rol de administrador) cumple todos los niveles, así que ningún administrador pierde nada. Un técnico de Mantenimiento recibe exactamente las escrituras de Mantenimiento.
+
+Un tag guardado sin `writeLevels` conserva los que tiene; una lista vacía los borra. La importación de Perspective los fija a partir de las protecciones que tenían las pantallas antiguas ([Perspective import](/es/iot/perspective-import/#niveles-de-seguridad)). Los niveles van en la respuesta de inicio de sesión y en `GET /api/auth/session`, así que una pantalla puede mostrar u ocultar un control; quien rechaza es el servidor.
+
 ## Paneles de quiosco: PIN o credencial, y cierre de sesión por inactividad
 
-En su propio ordenador usted ya ha iniciado sesión: escribió la contraseña una vez, y una escritura pasa directamente por la puerta de escritura y queda registrada a su nombre, como siempre. Eso no ha cambiado. Un panel en la pared no es el ordenador de nadie. Si ha iniciado sesión como `panel-3`, el registro de auditoría dice "panel-3 abrió la válvula", y eso no es un registro de auditoría. Por eso un panel inicia sesión con un PIN o una credencial, cada escritura es de esa persona, y el panel cierra su sesión cuando nadie lo toca.
+En su propio ordenador ya ha iniciado sesión: escribió su contraseña una vez, y una escritura pasa directamente por Safe writes y le registra a usted, como siempre. Nada de eso cambió. Un panel en la pared no es el ordenador de nadie. Si tiene la sesión iniciada como `panel-3`, el rastro de auditoría dice "panel-3 abrió la válvula", y eso no es un rastro de auditoría. Por eso un panel inicia sesión con una persona mediante un PIN o una credencial, cada escritura es de esa persona, y el panel la desconecta cuando nadie lo toca.
 
 ### Lo que ve el operador
 
-Un panel es una pantalla física: HotLoop abierto en `/?screen=<name>` (véase [HotLoop Glass](/es/iot/dashboards/#roles-y-pantallas)). Sin nadie con la sesión iniciada, muestra un solo campo, "PIN o credencial", y nada de la planta. Escriba el PIN y pulse Intro, o pase la credencial. El panel abre su pantalla Glass, con quién ha iniciado sesión y un botón **Cerrar sesión** en la esquina, porque la cabecera que normalmente lo indicaría no existe en un panel. Al pulsar un botón de escritura se pide la confirmación y el motivo como en cualquier otro sitio, y la escritura queda registrada a nombre de esa persona.
+Un panel es una pantalla física: HotLoop abierto en `/?screen=<name>` (véase [HotLoop Glass](/es/iot/dashboards/#roles-and-screens)). Sin nadie con la sesión iniciada, muestra un solo campo, "PIN o credencial", y nada de la planta. Escriba el PIN y pulse Intro, o pase la credencial. El panel abre su pantalla Glass, con quién ha iniciado sesión y un botón **Cerrar sesión** en la esquina, porque la cabecera que normalmente lo indicaría no existe en un panel. Al pulsar un botón de escritura se pide la confirmación y el motivo como en cualquier otro sitio, y la escritura queda registrada a nombre de esa persona.
 
 Pasado el límite de inactividad sin que nadie toque la pantalla, el panel cierra la sesión de la persona y vuelve al campo del PIN. Lo aplica el servidor además de la página: una sesión de quiosco que lleva inactiva todo ese tiempo se elimina, y una escritura enviada después con su cookie se rechaza con un `401`, de modo que cerrar la página, o una página bloqueada, no deja a nadie con la sesión abierta. Si hay que usar el panel con una contraseña, "Usar una contraseña" bajo el campo es el inicio de sesión normal, con las 12 horas habituales y sin límite de inactividad, porque es el inicio de sesión propio de alguien.
 
@@ -113,7 +121,7 @@ Una contraseña o un PIN incorrectos se cuentan contra la **cuenta** en la que s
 
 Solo admin. En la interfaz es **Ajustes, Usuarios**: cada cuenta con su rol, si está activa y cuándo inició sesión por última vez, con Añadir un usuario, Editar (rol, y desactivarla), Nueva contraseña y Eliminar. No se dibuja nada para quien no tenga `users.manage`, ni cuando la autenticación está desactivada. Una cuenta cuyos permisos se enumeraron uno a uno aparece como `custom` con cuántos, y Editar conserva la lista a menos que elija un rol, que la sustituye. Lo mismo mediante la API REST:
 
-Una contraseña tiene de 8 a 72 bytes: 72 es el límite propio de bcrypt, y una más larga se rechaza indicándolo. Funciona igual por OPC UA (véase [Servidor OPC UA](/es/edge/opc-ua-server/#quién-puede-iniciar-sesión)); en versiones anteriores una contraseña de más de 64 bytes podía iniciar sesión aquí y no allí.
+Una contraseña tiene de 8 a 72 bytes: 72 es el límite propio de bcrypt, y una más larga se rechaza indicándolo. Funciona igual por OPC UA (véase [Servidor OPC UA](/es/edge/opc-ua-server/#who-may-log-in)); en versiones anteriores una contraseña de más de 64 bytes podía iniciar sesión aquí y no allí.
 
 ```sh
 # List
@@ -219,7 +227,7 @@ Antes de la 4.15.1, cualquier usuario con sesión podía leer por la API las cre
 
 ## Qué registra la auditoría
 
-Toda escritura ya pasaba por `write_audit` con una columna `actor`, véase la puerta de escritura en el README principal. Esa columna ahora sale de la sesión, no de una cabecera, y en un panel de quiosco la sesión es la persona que inició sesión con su PIN o credencial:
+Cada escritura ya pasaba por `write_audit` con una columna `actor`, vea Safe writes en el README principal. Esa columna ahora sale de la sesión, no de una cabecera, y en un panel de quiosco la sesión es la persona que inició sesión con su PIN o credencial:
 
 ```
 > write_tag tag=press-01/Zone1_Temp value=99 reason="testing"
@@ -251,4 +259,3 @@ Está desactivado salvo que se configure una clave pública, y entonces todo lo 
 Lo que hace una aserción válida: la persona obtiene un usuario aquí la primera vez que el dashboard responde por ella (con nombre según su dirección, sin contraseña, de modo que no hay nada que adivinar), el rol del usuario sigue lo que envió el dashboard en cada petición, y la auditoría la nombra. Lo que hace una no válida: 401, y no se deja de lado en silencio a favor de una cookie de sesión que casualmente esté ahí. Se rechazan una firma incorrecta, cualquier algoritmo que no sea ES256, un token caducado o aún no válido, uno que dure más de diez minutos, un emisor incorrecto, la audiencia de otra aplicación o tenant, una declaración de tenant que no coincide con la audiencia, un rol que no es de los nuestros y un nombre sin dirección.
 
 Un admin local tiene la última palabra sobre alguien a quien el dashboard dejó entrar: desactive al usuario y se queda fuera, y désele una lista de permisos explícita y la conserva. Las escrituras siguen necesitando los propios interruptores de escritura del pod; una aserción nunca los amplía. Cerrar sesión en una sesión que creó el dashboard no la termina: el acceso termina en la siguiente petición que el dashboard deja de firmar.
-

@@ -11,14 +11,14 @@ HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT
 
 | 产品 | 发布线 | 文档 | 安装 | 发布说明 | 路线图 |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/zh-hans/iot/overview/">文档</a> | <a href="/zh-hans/iot/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-core">说明</a> | <a href="/zh-hans/roadmap/">路线图</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/zh-hans/edge/overview/">文档</a> | <a href="/zh-hans/edge/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-core">说明</a> | <a href="/zh-hans/roadmap/">路线图</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/zh-hans/gateway/overview/">文档</a> | <a href="/zh-hans/gateway/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-core">说明</a> | <a href="/zh-hans/roadmap/">路线图</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/zh-hans/edge-relay/overview/">文档</a> | <a href="/zh-hans/edge-relay/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-core">说明</a> | <a href="/zh-hans/roadmap/">路线图</a> |
-| **HotLoop Flow** | Flow | <a href="/zh-hans/flow/overview/">文档</a> | <a href="/zh-hans/flow/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-flow">说明</a> | <a href="/zh-hans/flow/roadmap/">路线图</a> |
-| **HotLoop Cascade** | Cascade | <a href="/zh-hans/cascade/overview/">文档</a> | <a href="/zh-hans/cascade/running/">安装</a> | <a href="/zh-hans/releases/#hotloop-cascade">说明</a> | <a href="/zh-hans/cascade/roadmap/">路线图</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/zh-hans/codesys/overview/">文档</a> | <a href="/zh-hans/codesys/install/">安装</a> | <a href="/zh-hans/releases/codesys-0-3-10/">说明</a> | <a href="/zh-hans/codesys/roadmap/">路线图</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/zh-hans/transmitter/overview/">文档</a> | <a href="/zh-hans/transmitter/install/">安装</a> | <a href="/zh-hans/releases/transmitter-1-3-0/">说明</a> | <a href="/zh-hans/transmitter/roadmap/">路线图</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">文档</a> | <a href="/iot/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">文档</a> | <a href="/edge/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">文档</a> | <a href="/gateway/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
+| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">文档</a> | <a href="/edge-relay/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
+| **HotLoop Flow** | Flow | <a href="/flow/overview/">文档</a> | <a href="/flow/install/">安装</a> | <a href="/releases/#hotloop-flow">说明</a> | <a href="/flow/roadmap/">路线图</a> |
+| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">文档</a> | <a href="/cascade/running/">安装</a> | <a href="/releases/#hotloop-cascade">说明</a> | <a href="/cascade/roadmap/">路线图</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">文档</a> | <a href="/codesys/install/">安装</a> | <a href="/releases/codesys-0-3-10/">说明</a> | <a href="/codesys/roadmap/">路线图</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">文档</a> | <a href="/transmitter/install/">安装</a> | <a href="/releases/transmitter-1-3-0/">说明</a> | <a href="/transmitter/roadmap/">路线图</a> |
 
 下表对比核心的四款产品。
 
@@ -97,7 +97,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 需要 Podman 5.0 或更高版本。Raspberry Pi OS Bookworm 自带 4.3，完全没有 Quadlet，所以 Pi 需要 Raspberry Pi OS Trixie 或更新的系统。应用跟随 `:stable`，由 Podman 的自动更新推动，数据库则保持固定：[Quadlet 的 README](/zh-hans/install/auto-update/) 说明了方法和原因。无论怎样安装，都请把数据库放在 USB SSD 上，而不是 SD 卡上。历史每天整天都在写入，SD 卡正是因此损坏的。
 
-## 把站点升级到更高一级的产品
+## 原地升级到更大的产品
 
 从 IoT 到 Edge 再到 Gateway，每台设备、变量、实体、自动化、报警、用户和每一小时的历史都会保留。每款产品都会运行所有迁移，所以三者的数据库结构相同，更高一级的产品启动时其额外功能是空的。
 

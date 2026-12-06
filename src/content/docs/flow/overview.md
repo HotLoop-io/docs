@@ -5,12 +5,32 @@ description: "Run a visual flow engine for the plant floor in one Go binary. Eve
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop Flow 2.18.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
 **Wire the plant. Review it like code.**
 
 HotLoop Flow is a visual flow engine for the plant floor, written in Go. You wire
 sensors, brokers, PLCs and databases together on a canvas, and it runs those
 wires in one static binary small enough for a Pi, with a scheduler that doesn't
 fall over when a sensor starts talking faster than the thing reading it.
+
+## Node-RED alternatives and LabVIEW alternatives
+
+### A Node-RED alternative you can ship
+
+Node-RED sprawl is costing you. HotLoop takes the same connections into a system you own, with 18 native drivers and HotLoop Glass for the screens. [Try HotLoop free](https://docs.hotloop.io/flow/install/).
+
+### Node-RED HMI you can ship
+
+You built the flows. Now you need a Node-RED HMI that holds up in production. HotLoop Glass is that HMI. [Try HotLoop free](https://docs.hotloop.io/flow/install/).
+
+### The same job, on a plant you own
+
+You want LabVIEW's job on the plant floor. HotLoop is compatible with LabVIEW and does the same job: connect the machine, keep the history, and put a screen in the browser. [Try HotLoop free](https://docs.hotloop.io/flow/install/).
+
+[Node-RED alternatives](https://hotloop.io/node-red-alternative/) keep your `flows.json`, and [LabVIEW alternatives](https://hotloop.io/labview-alternative/) start from your VIs in FlowLab. Both read the plant you already run.
 
 What that means on a bad night:
 
@@ -40,8 +60,8 @@ What that means on a bad night:
 It runs your existing flows unchanged, too. That's [further down](/flow/migrating-from-node-red/),
 because it's a feature, not the point.
 
-Current release is `2.18.0`. The image is `ghcr.io/hotloop-io/hotloop-flow:2.18.0`
-for amd64 (arm64 follows in 2.18.1), the Helm repo is `https://hotloop.io/hotloop-flow/`, and
+Current release is `2.18.5`. The image is `ghcr.io/hotloop-io/hotloop-flow:2.18.5`
+for amd64 and arm64, the Helm repo is `https://hotloop.io/hotloop-flow/`, and
 [Deploying Flow](/flow/deploying/) has Kubernetes, Podman and Quadlet. It has 117 node types for messages and 39 for FlowLab diagrams. Home use is free, so is use by schools, nonprofits and government, and
 use through EmberNet, a partner platform, business use included, is unrestricted, under the HotLoop Source License Agreement.
 

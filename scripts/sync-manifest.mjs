@@ -68,6 +68,9 @@ export const GLOBAL_RULES = [
   [ws("- [ ] A CODESYS publisher against it: HotLoop Transmitter, the CODESYS UADP publisher library, is TX's, and waits on this subscriber"),
     '- [ ] Against a CODESYS publisher'],
   [/\bEmberOPS\b/g, 'EmberOps'],
+  // The free tier is home use only (Patrick 2026-12-06). A release tagged before the source fixed it still says home and lab, so the rule keeps a released page and main reading the same, and no page is marked as covering what is coming for a wording change.
+  [/\bHome and lab use\b/g, 'Home use'],
+  [/\bhome and lab use\b/g, 'home use'],
 ];
 
 // Each entry: id (also the slug under the product), file or sections, title, description.
@@ -134,7 +137,7 @@ export const PAGES = [
   { product: 'shared', group: 'Lineup', slug: 'roadmap', repo: 'hotloop', file: 'docs/ROADMAP.md', title: 'HotLoop roadmap', description: "What HotLoop core ships today and what it does next: drivers, Glass screens, Edge, Fleet management, and OPC UA PubSub." },
 
   // ---- HotLoop Flow ----
-  { product: 'flow', group: 'Start here', slug: 'flow/overview', repo: 'flow', file: 'README.md', intro: true, sections: ['The numbers'], title: 'HotLoop Flow', description: 'Run a visual flow engine for the plant floor in one Go binary. Every queue has a ceiling, deploys are reviewable, and Node-RED flows load unchanged.' },
+  { product: 'flow', group: 'Start here', slug: 'flow/overview', repo: 'flow', file: 'README.md', intro: true, sections: ['?Node-RED alternatives and LabVIEW alternatives', 'The numbers'], title: 'HotLoop Flow', description: 'Run a visual flow engine for the plant floor in one Go binary. Every queue has a ceiling, deploys are reviewable, and Node-RED flows load unchanged.' },
   { product: 'flow', group: 'Start here', slug: 'flow/editor', repo: 'flow', file: 'README.md', sections: ['What it looks like'], title: 'The Flow editor', description: 'The Flow editor in light and dark: the canvas with the debug dock and runtime table, the review before a deploy, a traced message, and the sign-in screens.' },
   { product: 'flow', group: 'Start here', slug: 'flow/quick-start', repo: 'flow', file: 'README.md', sections: ['Quick start'], title: 'Quick start', description: 'Build or run HotLoop Flow, set the admin account and credential secret it insists on, and start it, from source or from the image.' },
   { product: 'flow', group: 'Start here', slug: 'flow/migrating-from-node-red', repo: 'flow', file: 'README.md', sections: ['Flow import'], title: 'Flow import', description: 'Import a Node-RED flows.json unchanged, see what it maps to node by node, and what Flow refuses to run and why.' },
@@ -201,7 +204,6 @@ export const SKIPPED_SECTIONS = {
   flow: {
     'README.md': [
       'Deploying', // a pointer, and the real thing is docs/deploying.md
-      'Node-RED alternatives and LabVIEW alternatives', // the README's opening pitch, which hotloop.io carries
       'Layout', 'Adding a node', // contributor notes
       'The rest of HotLoop', // the lineup lives here already, and the license wording lives on the License page
       'Licence', // the License page renders the canonical text

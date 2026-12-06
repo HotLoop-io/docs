@@ -3,9 +3,9 @@ title: "Sparkplug 发布与存储转发"
 description: "把一台设备读到的一切，以 Sparkplug B 边缘节点的身份发布到中央 Gateway，链路中断时缓冲到磁盘，恢复后按顺序回放。"
 ---
 
-Edge Publish 自 4.5.0 起，把 HotLoop 变成一个 Sparkplug B **边缘节点**，通过 MQTT 把它读到的一切发布到中央 Gateway，方向与现有的 MQTT 驱动相反，后者是作为主机来消费 Sparkplug。运行它就是这个意思。
+Sparkplug 发布自 4.5.0 起，把 HotLoop 变成一个 Sparkplug B **边缘节点**，通过 MQTT 把它读到的一切发布到中央 Gateway，方向与现有的 MQTT 驱动相反，后者是把 Sparkplug 当作主机来消费。运行它就是这个意思。
 
-边缘发布在 Gateway 和 Edge 中默认开启，在有了 broker 和 Sparkplug 组之前保持空闲，这些可以来自 chart 或环境变量，也可以由管理员在设置的“报警和读数发往何处”中填写（见[报警通知](/zh-hans/iot/notifications/#报警发往何处设置)）。那里保存的内容优先，并在 HotLoop 启动时读取，因为发布器拥有队列文件和节点。如果没有给出任何内容，它不发布任何东西，也不会阻止 HotLoop 启动。
+Sparkplug 发布在 Gateway 和 Edge 中默认开启，在拥有代理和 Sparkplug 组之前保持空闲；代理和组可来自图表或环境，也可由管理员在设置的“告警和读数去向”中填写（参见[告警通知](/zh-hans/iot/notifications/#报警发往何处设置)）。那里保存的内容优先，并在 HotLoop 启动时读取，因为发布者拥有队列文件和节点。什么都没给时，它不发布任何内容，也不阻止 HotLoop 启动。
 
 打开它之后，它运行在同一个 Gateway 进程内，仍然连接着 TimescaleDB，适用于现场既想在本地使用完整 Gateway 的界面和历史数据，又想向中央 Gateway 上行的情况。针对多个 Edge Relay 的设备群管理，在 4.7.0（根据它们的 Birth 和 Death 进行跟踪）和 4.8.0（配置推送）中加入；见设备群管理页面。
 
@@ -91,11 +91,15 @@ export HOTLOOP_EDGE_PUBLISH_QUEUE_PATH=/data/forward.db
 
 HotLoop 已经在真实设备和真实服务器上运行过，并于 2026-11-17 在真实硬件上运行过。
 
+## 关闭与开启
+
+管理员可在设置的“内置服务”中，或用 MCP 的 `save_settings`（`ui.edgePublishEnabled`，true 或 false）关闭或重新开启它。它与已保存的 Edge 发布者目的地使用同一个开关，所以设置、目的地和这张卡片始终一致。关闭会停止发布，并保留已缓冲在磁盘上的所有内容；开启会从现在保存的目的地重新开始，之前缓冲的内容在上行链路应答后最先按顺序发出。关闭期间不会为上行链路收集任何东西。该选择保存在数据库中，优先于 `HOTLOOP_EDGE_PUBLISH_ENABLED`，重启和升级后仍然有效；该变量只是从未做过选择的安装的默认值。条目会显示它是否在运行，开启却没有运行时还会显示原因（还没有填写代理或组）。每次更改都连同操作者记录在系统日志中。
+
 ## 配置
 
 | 变量 | 默认值 | <span class="sr-only">详情</span> |
 |---|---|---|
-| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `false` | 在设置它之前，该功能是关闭的 |
+| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `true` | 在二进制和图表中开启；填好代理和组后即开始发布。在设置中做出的选择优先 |
 | `HOTLOOP_EDGE_PUBLISH_BROKER` | 无 | 仅主机名、`host:port`，或完整的 URL |
 | `HOTLOOP_EDGE_PUBLISH_GROUP` | 无 | Sparkplug 组 id |
 | `HOTLOOP_EDGE_PUBLISH_NODE` | Pod 主机名 | Sparkplug 节点 id |

@@ -54,7 +54,7 @@ Una richiesta senza chiave, con una chiave sbagliata, revocata o scaduta, o la c
 
 `PATCH /settings` non conosce nessuno dei due, quindi un agente che può modificare le impostazioni non può comunque riattivare le scritture.
 
-**Non scrive mai sulle apparecchiature.** `run_workflow` avvia un'esecuzione vera, e ciò che i suoi passaggi fanno ai sistemi che chiamano dipende dai passaggi. Tutto ciò che muove una valvola o cambia un setpoint passa dal gate di scrittura di HotLoop, così l'audit di quel gate lo vede chiunque abbia avviato il flusso di lavoro.
+**Non scrive mai sulle apparecchiature.** `run_workflow` avvia un'esecuzione vera, e ciò che i suoi passaggi fanno ai sistemi che chiamano dipende dai passaggi. Tutto ciò che muove una valvola o cambia un setpoint passa da Safe writes di HotLoop, quindi il suo audit lo vede, chiunque abbia avviato il flusso di lavoro.
 
 ## Che cosa dice il registro di audit
 

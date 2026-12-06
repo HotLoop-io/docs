@@ -3,7 +3,7 @@ title: "Alarmbenachrichtigungen"
 description: "ntfy, Gotify, Discord, Webhooks und E-Mail. Tippen Sie auf dem Handy auf Quittieren, und der Alarm ist quittiert, signiert und nur einmal gültig."
 ---
 
-Alarmbenachrichtigungen, seit 4.10.0, wecken ein Telefon, wenn um 03:00 Uhr ein Alarm ausgelöst wird. Wenn ein Alarm **ausgelöst** wird, sendet HotLoop eine Benachrichtigung über jeden konfigurierten, aktivierten Kanal, dessen Prioritätsschwelle der Alarm erreicht. Seit 4.23.6 im Helm-Chart an (`HOTLOOP_NOTIFY_ENABLED`), senden sie nichts, bis ein Kanal mit seinem Ziel aktiviert wird: Eine Bereitstellung ohne jemanden, den man alarmieren kann, hat hier nichts zu konfigurieren.
+Das Alarm-Paging, seit 4.10.0, ruft ein Telefon an, wenn um 03:00 ein Alarm kommt. Wenn ein Alarm **kommt**, sendet HotLoop eine Benachrichtigung über jeden konfigurierten, aktivierten Kanal, dessen Prioritätsschwelle der Alarm erreicht. Im Helm-Chart seit 4.23.6 eingeschaltet (`HOTLOOP_NOTIFY_ENABLED`), sendet es nichts, bis ein Kanal mit seinem Ziel aktiviert ist: Eine Installation ohne jemanden, der gerufen werden kann, hat hier nichts zu konfigurieren.
 
 ## Warum nur "kommt"
 

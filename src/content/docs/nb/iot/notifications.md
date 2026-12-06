@@ -3,7 +3,7 @@ title: "Alarmvarsler"
 description: "ntfy, Gotify, Discord, webhooks og e-post. Trykk Kvitter på telefonen, så er alarmen kvittert, signert og kan bare brukes én gang."
 ---
 
-Alarmvarsler, siden 4.10.0, ringer en telefon når en alarm utløses klokken 03:00. Når en alarm **utløses**, sender HotLoop et varsel gjennom hver konfigurert, aktivert kanal hvis prioritetsgrense alarmen når. På i Helm-chartet siden 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), og sender ingenting før en kanal er slått på med målet sitt: en utrulling uten noen å varsle har ingenting å konfigurere her.
+Alarmvarsling, siden 4.10.0, varsler en telefon når en alarm utløses klokken 03:00. Når en alarm **utløses**, sender HotLoop et varsel gjennom hver konfigurert og aktivert kanal hvis prioritetsgrense alarmen når. På i Helm-chartet siden 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), og sender ingenting før en kanal er aktivert med målet sitt: en installasjon uten noen å varsle har ingenting å konfigurere her.
 
 ## Hvorfor bare "utløst"
 
@@ -204,7 +204,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
- En knapp som hvem som helst på serveren kan trykke på, er ikke en standard å levere: Servere samler folk.
+En knapp som hvem som helst på serveren kan trykke på, er ikke en standard å levere: Servere samler folk.
 
 **Hvem som trykket.** En kvittering fra Discord registreres under `discord:<username>#<user id>` (id-en, fordi et Discord-brukernavn kan endres og id-en ikke), med notatet "acknowledged from Discord by alice (1010...)". For å registrere den under HotLoop-brukeren i stedet, tilordne dem: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. Tilordningen navngir bare aktøren. Den sjekker ikke HotLoop-brukerens tillatelser: Discord-rollen avgjør hvem som kan trykke.
 

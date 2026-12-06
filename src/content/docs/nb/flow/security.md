@@ -3,6 +3,10 @@ title: "Sikkerhetsholdning"
 description: "Uten pålogging starter den ikke, exec er avslått, filnoder er avgrenset og legitimasjon er kryptert. Hva Flow avviser, og hvordan du slår det av."
 ---
 
+:::note[Dekker det som kommer]
+Denne siden dekker også noen ting som er nyere enn HotLoop Flow 2.18.5, den siste utgaven. Deler av det er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
+:::
+
 Regelen under det hele: alle som kan rulle ut en flyt, kan få maskinen til å gjøre ting, for det er det flyter er til for. Derfor besvares «hvem som kan rulle ut en flyt» av operatøren, og aldri av en standardverdi.
 
 **Den starter ikke uten autentisering.** Ikke en advarsel i en logg ingen leser, ikke en standardverdi du forventes å endre: en oppstartsfeil med rettelsen skrevet ved siden av. Å slå den av krever `HOTLOOP_FLOW_INSECURE=true` i miljøet, fordi en konfigurasjonsfil ikke kan gjøre det alene: filen er der en kopier og lim inn havner. Gjør du det, advarer loggen ved hver oppstart, og editoren bærer et **no login**-merke, slik at neste person vet at døren står åpen.
@@ -34,6 +38,6 @@ Filen leses gjennom samme hemmelighetsomfang når noden starter. Ett avsluttende
 
 **Legitimasjon er AES-256-GCM, med nøkkel utledet av Argon2id.** GCM avviser en tuklet fil blankt i stedet for å dekryptere den til noe en angriper har valgt, og Argon2id gjør at hvert forsøk mot en svak hemmelighet koster 64 MiB minne. Flytfilen skrives midlertidig, fsync, gis nytt navn, fsync av mappen, tre sikkerhetskopier dypt, så et strømbrudd midt i lagringen etterlater deg den gamle filen eller den nye, aldri halvparten av hver. Hvis den noen gang leser en ødelagt fil, faller den tilbake på en sikkerhetskopi og sier det høyt.
 
-**Oppdagelsesnodene er avslått som standard** og avgrenset av en CIDR-tillatelsesliste konfigurert av operatøren. Et vertsnavn som løses til én adresse innenfor omfanget og én utenfor, avvises blankt, fordi DNS ellers bare er veien utenom tillatelseslisten.
+**Oppdagelsesnodene er på som standard** og avgrenset av en CIDR-tillatelsesliste som starter som de private områdene et anlegg lever i, og som en operatør erstatter med sine egne nettverk. Et vertsnavn som løses til én adresse innenfor og én utenfor, avvises blankt, fordi DNS ellers bare ville vært veien utenom tillatelseslisten.
 
 **Function-noden har ingenting å nå.** Den kjører på en JavaScript-tolker i ren Go uten verts-bindinger med mindre noen legger dem til, og det har ingen gjort. Ingen `require`, ingen `process`, ingen `Buffer`, intet filsystem, intet nettverk, og en test kjører den klassiske konstruktørkjede-flukten for å bevise at den ikke når noe.

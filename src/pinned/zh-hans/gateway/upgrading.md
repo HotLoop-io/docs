@@ -1,11 +1,11 @@
 ---
 title: "将 Gateway 升级到 {{hotloop}}"
-description: "从任意版本升级 HotLoop Gateway。六条路径涵盖普通的 helm upgrade、新增的三项迁移，以及迁移到 PostgreSQL 17。"
+description: "从任意版本升级 HotLoop Gateway。七条路径涵盖普通的 helm upgrade、新增的五项迁移，以及迁移到 PostgreSQL 17。"
 sidebar:
   label: "升级"
 ---
 
-升级到 {{hotloop}} 有六条路径，彼此毫不相同。从 4.22.1 升级是一次普通的 `helm upgrade`，它会新增三张表和若干列，并以只读方式挂载主机用于设备健康状态，所以请检查您的 Pod Security 配置。从 4.18.11 升级也是普通的 `helm upgrade`，但有两项变化会影响正在运行的工厂，请先阅读。从 4.18.10 升级时，数据库引擎会在您脚下更换，您需要在它发生之前就了解这一点。从 4.17.0 升级是普通的 `helm upgrade`，只是有几个默认值变了。从 4.16.0 升级要先经过 4.17.0，之后一个新的 Secret 会和数据库一样成为工厂数据的一部分。从 4.3.1 升级时，chart 已经改名，普通的 `helm upgrade` 无法处理，途中要经过 4.16.0 和 4.17.0。发布说明一次只讲一步，没有任何一份讲到跳过某个版本，所以本页不承诺那样能行。请找到属于您的那条路径，并在动正在运行的工厂之前通读一遍。
+升级到 {{hotloop}} 有七条路径，彼此毫不相同。从 4.24.7 升级是一次普通的 `helm upgrade`，它会新增两项迁移，并为 OPC UA 服务器开启 X.509 登录。从 4.22.1 升级是一次普通的 `helm upgrade`，它会新增五张表和若干列，并以只读方式挂载主机用于设备健康状态，所以请检查您的 Pod Security 配置。从 4.18.11 升级也是普通的 `helm upgrade`，但有两项变化会影响正在运行的工厂，请先阅读。从 4.18.10 升级时，数据库引擎会在您脚下更换，您需要在它发生之前就了解这一点。从 4.17.0 升级是普通的 `helm upgrade`，只是有几个默认值变了。从 4.16.0 升级要先经过 4.17.0，之后一个新的 Secret 会和数据库一样成为工厂数据的一部分。从 4.3.1 升级时，chart 已经改名，普通的 `helm upgrade` 无法处理，途中要经过 4.16.0 和 4.17.0。发布说明一次只讲一步，没有任何一份讲到跳过某个版本，所以本页不承诺那样能行。请找到属于您的那条路径，并在动正在运行的工厂之前通读一遍。
 
 :::caution[如果您从 4.20.2 或更早版本升级：使用 Basic256 的 OPC UA 客户端将无法连接]
 4.21.0 默认关闭了 `Basic128Rsa15` 和 `Basic256`，升级和全新安装都是如此。服务器不再列出它们，并会拒绝按名称请求它们的客户端。请检查您的 OPC UA 客户端（Ignition 的连接会显示）是否只支持不高于 `Basic256` 的策略，并把该客户端改用 `Basic256Sha256`。如果无法更改，`HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES=true`（chart 中为 `opcuaServer.allowDeprecatedPolicies: true`）可以恢复这两项策略，服务器会在启动时说明。4.21.0 还新增了迁移 0027，即一张新表，所以除此之外升级就是一次普通的 `helm upgrade`。发布检查曾在已迁移的数据库结构上启动 4.20.2，并且运行正常，所以这张表不会使回滚变得不安全。
@@ -15,9 +15,16 @@ sidebar:
 chart 仓库的索引保留了 Gateway 直到 4.16.0 的 chart，因此 `hotloop/hotloop --version 4.17.0` 可以解析，安装包也可以通过 URL 获取。下面 4.16.0 和 4.17.0 的命令用 URL 指定 chart，例如 `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`，两种方式都可以。IoT 和 Edge 从 4.18.10 开始。
 :::
 
+## 从 4.24.7 升级
+
+一次普通的 `helm upgrade`，设备上已有的任何东西都不会变。首次启动时运行两项迁移，每项都只做新增：`0031_unifi_known_home` 和 `0032_security_levels`。回退到 4.24.7 会在新的数据库结构上运行，并且是这样测试过的。
+
+- **OPC UA 服务器上的 X.509 登录已开启。** 图表中 `opcuaServer.allowX509` 为 `true`，证书只会以管理员绑定的那个用户的身份登录。
+- **代理的 Service 按名称发布 1883 和 8883。** 无论 Pod 监听哪个端口，集群里的每个客户端仍然调用 `<release>-broker:1883`，所以使用节点网络、与节点自己的代理并存的 Pod，无需您做任何更改就能工作。
+
 ## 从 4.22.1 升级
 
-一次普通的 `helm upgrade`，设备上已有的内容都不会改变。首次启动时会运行三个迁移，每个都只做新增：`0028_unifi_port_cycles`、`0029_energy` 和 `0030_energy_demand`。在 4.22.1 上做的备份可以在这里恢复，在这里做的备份不能恢复到更早的版本，所以如果可能回退，请先做一次备份。
+一次普通的 `helm upgrade`，设备上已有的任何东西都不会变。首次启动时运行五项迁移，每项都只做新增：`0028_unifi_port_cycles`、`0029_energy`、`0030_energy_demand`、`0031_unifi_known_home` 和 `0032_security_levels`。[从 4.24.7 升级](#从-4247-升级)中的两个默认值在这里同样适用。在 4.22.1 上做的备份可以在这里恢复，而在这里做的备份不能恢复到更旧的版本，所以如果可能要回退，请先做备份。
 
 - **chart 现在以只读方式挂载主机，用于设备健康状态。** Gateway 和 Edge 的 chart 会挂载主机的根目录和 `/proc`，让 EmberNet 仪表板可以读取设备的磁盘、CPU 和内存。不会增加任何权限。使用 restricted Pod Security 配置的集群会拒绝 hostPath，所以在那里请在升级前设置 `opcuaServer.dashboard.boxHealth.enabled: false`。具体取值见[安装 Gateway](/zh-hans/gateway/install/#机器健康状况和宿主机挂载)。
 - **已完成的功能现在默认开启。** 凡是 chart 里有该功能的地方，`broker.enabled`、`opcuaServer.enabled`、`reports.enabled`、`backup.enabled`（每天，`backup.interval: 24h`）、包含所有报警通道的 `notify.enabled`、`edgePublish.enabled`、`monitoring.serviceMonitor.enabled`（仅在安装了 Prometheus operator 的 CRD 时才生成）和 `ingress.enabled` 都为 true。Ingress 没有主机名，所以它会响应您的 ingress 类所服务的任何主机：设置 `ingress.hosts[0].host` 可把它固定到一个名称。没有发送目标的报警通道或 edge 发布器会等待并给出说明，管理员在设置的“报警和读数发往何处”中为它指定目标。您自己文件里设置的值仍然优先，每个设为 `false` 的项都不会生成监听器、Service、卷或 Ingress。

@@ -3,7 +3,7 @@ title: "HotLoop 发布说明"
 description: "HotLoop core、Flow、Cascade、HotLoop for CODESYS 和 Transmitter 每个版本都发布了什么，以及下一个版本将带来什么，最新的在最前。"
 ---
 
-每个版本都有自己的页面，在发布当天写成。标有“将在下一个版本推出”的说明描述的是尚未发布的版本，所以其中的内容都不在你已安装的版本里。最新的 HotLoop core 版本是 4.25.7，最新的 Flow 版本是 2.18.0，最新的 Cascade 版本是 1.6.1。
+每个版本都有自己的页面，在发布当天写成。标有“将在下一个版本推出”的说明描述的是尚未发布的版本，所以其中的内容都不在你已安装的版本里。最新的 HotLoop core 版本是 4.25.7，最新的 Flow 版本是 2.18.5，最新的 Cascade 版本是 1.6.3。
 
 ## HotLoop core
 
@@ -49,6 +49,11 @@ IoT、Edge、Gateway 和 Edge Relay 从同一个标签一起发布，所以共�
 
 ## HotLoop Flow
 
+- [Flow 2.18.5 发布说明](/zh-hans/releases/flow-2-18-5/)
+- [Flow 2.18.4 发布说明](/zh-hans/releases/flow-2-18-4/)
+- [Flow 2.18.3 发布说明](/zh-hans/releases/flow-2-18-3/)
+- [Flow 2.18.2 发布说明](/zh-hans/releases/flow-2-18-2/)
+- [Flow 2.18.1 发布说明](/zh-hans/releases/flow-2-18-1/)
 - [Flow 2.18.0 发布说明](/zh-hans/releases/flow-2-18-0/)
 - [Flow 2.17.2 发布说明](/zh-hans/releases/flow-2-17-2/)
 - [Flow 2.17.1 发布说明](/zh-hans/releases/flow-2-17-1/)
@@ -89,6 +94,8 @@ IoT、Edge、Gateway 和 Edge Relay 从同一个标签一起发布，所以共�
 
 ## HotLoop Cascade
 
+- [发布说明: Cascade 1.6.3](/zh-hans/releases/cascade-1-6-3/)
+- [发布说明: Cascade 1.6.2](/zh-hans/releases/cascade-1-6-2/)
 - [发布说明: Cascade 1.6.1](/zh-hans/releases/cascade-1-6-1/)
 - [发布说明: Cascade 1.6.0](/zh-hans/releases/cascade-1-6-0/)
 - [发布说明: Cascade 1.5.1](/zh-hans/releases/cascade-1-5-1/)

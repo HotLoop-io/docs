@@ -11,14 +11,14 @@ De utgis på fem utgivelseslinjer. **HotLoop core** er IoT, Edge, Gateway og Edg
 
 | Produkt | Utgivelseslinje | Dokumentasjon | Installasjon | Utgivelsesnotater | Veikart |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/nb/iot/overview/">Dokumentasjon</a> | <a href="/nb/iot/install/">Installasjon</a> | <a href="/nb/releases/#hotloop-core">Notater</a> | <a href="/nb/roadmap/">Veikart</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/nb/edge/overview/">Dokumentasjon</a> | <a href="/nb/edge/install/">Installasjon</a> | <a href="/nb/releases/#hotloop-core">Notater</a> | <a href="/nb/roadmap/">Veikart</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/nb/gateway/overview/">Dokumentasjon</a> | <a href="/nb/gateway/install/">Installasjon</a> | <a href="/nb/releases/#hotloop-core">Notater</a> | <a href="/nb/roadmap/">Veikart</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/nb/edge-relay/overview/">Dokumentasjon</a> | <a href="/nb/edge-relay/install/">Installasjon</a> | <a href="/nb/releases/#hotloop-core">Notater</a> | <a href="/nb/roadmap/">Veikart</a> |
-| **HotLoop Flow** | Flow | <a href="/nb/flow/overview/">Dokumentasjon</a> | <a href="/nb/flow/install/">Installasjon</a> | <a href="/nb/releases/#hotloop-flow">Notater</a> | <a href="/nb/flow/roadmap/">Veikart</a> |
-| **HotLoop Cascade** | Cascade | <a href="/nb/cascade/overview/">Dokumentasjon</a> | <a href="/nb/cascade/running/">Installasjon</a> | <a href="/nb/releases/#hotloop-cascade">Notater</a> | <a href="/nb/cascade/roadmap/">Veikart</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/nb/codesys/overview/">Dokumentasjon</a> | <a href="/nb/codesys/install/">Installasjon</a> | <a href="/nb/releases/codesys-0-3-10/">Notater</a> | <a href="/nb/codesys/roadmap/">Veikart</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/nb/transmitter/overview/">Dokumentasjon</a> | <a href="/nb/transmitter/install/">Installasjon</a> | <a href="/nb/releases/transmitter-1-3-0/">Notater</a> | <a href="/nb/transmitter/roadmap/">Veikart</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Dokumentasjon</a> | <a href="/iot/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Dokumentasjon</a> | <a href="/edge/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Dokumentasjon</a> | <a href="/gateway/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
+| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">Dokumentasjon</a> | <a href="/edge-relay/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
+| **HotLoop Flow** | Flow | <a href="/flow/overview/">Dokumentasjon</a> | <a href="/flow/install/">Installasjon</a> | <a href="/releases/#hotloop-flow">Notater</a> | <a href="/flow/roadmap/">Veikart</a> |
+| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Dokumentasjon</a> | <a href="/cascade/running/">Installasjon</a> | <a href="/releases/#hotloop-cascade">Notater</a> | <a href="/cascade/roadmap/">Veikart</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Dokumentasjon</a> | <a href="/codesys/install/">Installasjon</a> | <a href="/releases/codesys-0-3-10/">Notater</a> | <a href="/codesys/roadmap/">Veikart</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Dokumentasjon</a> | <a href="/transmitter/install/">Installasjon</a> | <a href="/releases/transmitter-1-3-0/">Notater</a> | <a href="/transmitter/roadmap/">Veikart</a> |
 
 Tabellen under sammenligner de fire kjerneproduktene.
 
@@ -97,7 +97,7 @@ For en boks som ikke står i en klynge. Hver produktkatalog under `deploy/quadle
 
 De trenger Podman 5.0 eller nyere. Raspberry Pi OS Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en Pi trenger Raspberry Pi OS Trixie eller nyere. Appen følger `:stable`, og Podmans automatiske oppdatering flytter den, mens databasen er festet: [Quadlet-README-en](/nb/install/auto-update/) forklarer hvordan og hvorfor. Uansett hvordan den installeres: legg databasen på en USB-SSD og ikke på SD-kortet. Historikken skriver hele dagen, hver dag, og SD-kort dør nettopp av det.
 
-## Å gå opp et produkt
+## Gå opp til et større produkt uten å installere på nytt
 
 Fra IoT til Edge til Gateway beholdes alle enheter, tagger, entiteter, automasjoner, alarmer, brukere og timer med historikk. Hvert produkt kjører alle migreringer, så databasen har samme form i alle tre, og det største produktet starter med tomme tilleggsfunksjoner.
 

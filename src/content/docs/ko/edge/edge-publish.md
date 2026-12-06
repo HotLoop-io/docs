@@ -3,9 +3,9 @@ title: "Sparkplug 게시와 저장 후 전달"
 description: "장비가 읽은 모든 값을 Sparkplug B 엣지 노드로서 중앙 Gateway에 게시하고, 링크가 끊기면 디스크에 버퍼링한 뒤 순서대로 재전송합니다."
 ---
 
-Edge Publish는 4.5.0부터 HotLoop을 Sparkplug B **엣지 노드**로 바꿔, 읽은 모든 값을 MQTT를 통해 중앙 Gateway에 게시합니다. Sparkplug를 기본 호스트로서 소비하는 기존 MQTT 드라이버와는 반대 방향입니다. 이것을 실행한다는 것은 이런 뜻입니다.
+Sparkplug 게시는 4.5.0부터 HotLoop을 Sparkplug B **에지 노드**로 만들어, 읽은 모든 것을 MQTT로 중앙 Gateway에 게시합니다. Sparkplug를 주 호스트로 소비하는 기존 MQTT 드라이버와는 반대 방향입니다. 이것을 운영한다는 것은 이런 뜻입니다.
 
-엣지 퍼블리시는 Gateway와 Edge에서 기본으로 켜져 있으며, 차트나 환경 변수로, 또는 관리자가 설정의 "알람과 측정값이 가는 곳"에 입력해 브로커와 Sparkplug 그룹이 생길 때까지 대기합니다([알람 알림](/ko/iot/notifications/#알람이-가는-곳-설정) 참조). 거기에 저장한 값이 우선하며, HotLoop이 시작할 때 읽습니다. 퍼블리셔가 큐 파일과 노드를 소유하기 때문입니다. 아무것도 지정하지 않으면 아무것도 퍼블리시하지 않으며 HotLoop의 시작을 막지도 않습니다.
+Sparkplug 게시는 Gateway와 Edge에서 기본으로 켜져 있으며, 차트나 환경에서, 또는 관리자가 설정의 "알람과 읽기값이 가는 곳"에 입력한 브로커와 Sparkplug 그룹이 생길 때까지 대기합니다([알람 알림](/ko/iot/notifications/#알람이-가는-곳-설정) 참고). 거기에 저장된 값이 우선하며, 게시자가 큐 파일과 노드를 소유하므로 HotLoop이 시작할 때 읽힙니다. 아무것도 지정하지 않으면 아무것도 게시하지 않으며 HotLoop의 시작을 막지 않습니다.
 
 이 기능을 켜면 같은 Gateway 프로세스 안에서 실행되며 여전히 TimescaleDB에 연결되어 있으므로, 현장에서 전체 Gateway의 UI와 이력을 로컬에서도 쓰면서 중앙 Gateway로의 업링크도 원할 때 유용합니다. 여러 Edge Relay의 플릿 관리는 4.7.0(Birth와 Death로 추적)과 4.8.0(구성 푸시)에서 추가되었습니다. 플릿 관리 페이지를 참조하십시오.
 
@@ -91,11 +91,15 @@ export HOTLOOP_EDGE_PUBLISH_QUEUE_PATH=/data/forward.db
 
 HotLoop는 실제 장비와 실제 서버를 대상으로 실행했으며, 2026-11-17에는 실제 장비에서도 실행했습니다.
 
+## 끄기와 켜기
+
+관리자는 설정, 내장 서비스에서, 또는 MCP의 `save_settings`(`ui.edgePublishEnabled`, true 또는 false)로 이것을 끄거나 다시 켭니다. 저장된 Edge 게시자 대상의 스위치와 같은 스위치이므로 설정, 대상, 이 카드는 항상 일치합니다. 끄면 게시를 멈추고 이미 디스크에 쌓인 것은 모두 보관하며, 켜면 지금 저장된 대상에서 다시 시작하고 쌓여 있던 것이 업링크가 응답하는 대로 가장 먼저 순서대로 나갑니다. 꺼져 있는 동안에는 업링크로 보낼 것을 모으지 않습니다. 선택은 데이터베이스에 저장되고, `HOTLOOP_EDGE_PUBLISH_ENABLED`보다 우선하며, 재시작과 업그레이드 후에도 유지됩니다. 변수는 한 번도 선택하지 않은 설치의 기본값일 뿐입니다. 항목에는 실행 중인지가 표시되고, 켜져 있는데 실행 중이 아니면 그 이유(아직 브로커나 그룹이 입력되지 않음)가 표시됩니다. 모든 변경은 누가 했는지와 함께 시스템 로그에 남습니다.
+
 ## 구성
 
 | 변수 | 기본값 | <span class="sr-only">세부 정보</span> |
 |---|---|---|
-| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `false` | 이것이 설정될 때까지 기능은 꺼져 있습니다 |
+| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `true` | 바이너리와 차트에서 켜져 있으며, 브로커와 그룹이 입력되면 게시합니다. 설정에서 한 선택이 우선합니다 |
 | `HOTLOOP_EDGE_PUBLISH_BROKER` | 해당 없음 | 호스트만, `host:port`, 또는 전체 URL |
 | `HOTLOOP_EDGE_PUBLISH_GROUP` | 해당 없음 | Sparkplug 그룹 id |
 | `HOTLOOP_EDGE_PUBLISH_NODE` | Pod 호스트 이름 | Sparkplug 노드 id |

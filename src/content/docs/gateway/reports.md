@@ -113,12 +113,12 @@ quietly left the row out would look the same as one for a sensor that had
 nothing to say. Each row states the exact span it covers (`period_start` and
 `period_end`, with their UTC offsets), so a 23-hour day shows as one.
 
-## Aggregations and the quality rule
+## Aggregations and reading quality
 
 The aggregations are `min`, `max`, `avg`, `first` (the earliest reading in the
 period by timestamp), `last` (the latest), and `count`.
 
-Reports follow the quality rule, the same one
+Reports follow Reading quality, the same one
 the trend chart follows, so a report and a trend over the same hour agree. A
 reading with no numeric value (a string reading) is left out too. There is no
 switch for it: an average that quietly mixes in readings the historian itself

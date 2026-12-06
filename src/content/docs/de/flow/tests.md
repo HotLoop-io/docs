@@ -3,6 +3,10 @@ title: "Tests neben den Flows"
 description: "Testdatei neben dem Flow, Lauf auf simulierter Uhr, Deploy nur bei Erfolg. Nichts verlässt den Test."
 ---
 
+:::note[Behandelt auch, was kommt]
+Diese Seite behandelt auch einiges, das neuer ist als HotLoop Flow 2.18.5, die aktuelle Version. Manches davon ist in Ihrer Installation vielleicht noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
+:::
+
 „Hat meine Änderung die Linie kaputtgemacht?“ soll vor dem Deploy beantwortet werden, von dem, der die Änderung macht, und nicht um 3 Uhr nachts von dem, der Bereitschaft hat. Ein Flow kann deshalb Tests haben, und die sind YAML, liegen neben der Flow-Datei und gehen durch dieselbe Prüfung:
 
 ```yaml
@@ -128,7 +132,7 @@ Das ist ein echter Lauf: die Binärdatei mit eingeschaltetem Gate, die Suite vom
 
 **Die bereits laufenden Flows merken nichts.** Das Gate läuft, bevor ein Byte geschrieben wird: keine Flow-Datei, keine Zugangsdaten, kein Deploy-Eintrag, kein Neustart. Die Abweisung landet im Audit-Trail als ein `deploy.refused`, das besagt, dass die Tests fehlgeschlagen sind. Und die Tests laufen gar nicht im Serverprozess. Sie laufen in einem Kindprozess, genau dieser Binärdatei als `hotloop-flow test -stdin`, dem die Kandidaten-Flows und die Suite über stdin übergeben werden, denn ein Test startet jeden Knoten im Flow, und manche registrieren sich dort, wo der ganze Prozess sie teilt: ein Link In über seine ID, eine HTTP-Route über ihren Pfad. Hier drinnen ausgeführt, würde der Link In des Kandidaten für den des laufenden Flows antworten, sobald er gestartet ist. In einem Kind kann er nichts berühren, was die Linie benutzt, ein Knoten, der in einer eigenen Goroutine in Panik gerät, reißt den Test mit und nicht die Anlage, und der Speicher geht beim Beenden zurück. Der Test beweist es auf die harte Tour: Der abgewiesene Kandidat hat denselben Link In, und nach der Abweisung kommt eine Nachricht über den Link des laufenden Flows weiterhin an.
 
-Drei Entscheidungen, die man kennen sollte. **Es ist standardmäßig aus**, denn ein Gate, das ein Bediener nicht verlangt hat, ist ein Deploy, der um 3 Uhr nachts aus einem Grund scheitert, von dem niemand in der Schicht gehört hat. **Tests, die nicht laufen können, bestehen nicht**: Ein Kind, das nicht startet, oder ein Lauf, der länger dauert als `tests.timeout`, weist den Deploy ab und sagt, welches von beidem. Und **Rollbacks werden nicht geprüft.** Ein Rollback ist der Weg aus einem schlechten Zustand in einen, der schon lief, und ihn wegen der Tests von heute aufzuhalten, ist der Weg, einen Ausfall zu verlängern. Bei eingeschaltetem Gate und ohne Suite gibt es nichts, was scheitern könnte, also geht der Deploy durch, und das Log sagt, warum nicht geprüft wurde.
+Drei Entscheidungen, die man kennen sollte. **Es ist standardmäßig eingeschaltet.** Liegt keine Suite neben der Flow-Datei, gibt es nichts, was fehlschlagen kann, und das Deployment läuft durch und sagt, dass nicht geprüft wurde; an dem Tag, an dem jemand eine Suite schreibt, führt jedes Deployment sie aus. Setzen Sie `tests.gate: false`, um ohne Prüfung zu deployen. **Tests, die nicht laufen können, bestehen nicht**: Ein Kindprozess, der nicht startet, oder ein Lauf, der länger als `tests.timeout` dauert, lehnt das Deployment ab und sagt, welcher. Und **Rollbacks werden nicht geprüft.** Ein Rollback ist der Weg aus einem schlechten Zustand in einen, der schon lief, und ihn wegen der heutigen Tests aufzuhalten, verlängert einen Ausfall. Ist das Gate an und gibt es keine Suite, gibt es nichts, was fehlschlägt, also läuft das Deployment, und das Log sagt, warum nicht geprüft wurde.
 
 ## Kontext und Zugangsdaten
 

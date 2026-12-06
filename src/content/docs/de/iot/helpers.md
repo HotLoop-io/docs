@@ -33,7 +33,7 @@ POST /api/helpers
  "options": {"min": 0, "max": 5000, "step": 50, "initial": 1000}}
 ```
 
-Die `entity_id` wird aus dem Namen gebildet (`input_number.batch_target`), sofern Sie keine angeben. `PUT /api/helpers/{entity_id}` ändert Namen, Symbol, Einheit oder Optionen; `DELETE /api/helpers/{entity_id}` löscht ihn samt seinem Wert. Die ganze API steht in [der HTTP-API](/de/iot/api/#helfer).
+Die `entity_id` wird aus dem Namen gebildet (`input_number.batch_target`), sofern Sie keine angeben. `PUT /api/helpers/{entity_id}` ändert Namen, Symbol, Einheit oder Optionen; `DELETE /api/helpers/{entity_id}` löscht ihn samt seinem Wert. Die ganze API steht in [der HTTP-API](/de/iot/api/#helpers).
 
 Eine Änderung der Optionen, die den aktuellen Wert des Helfers außerhalb von ihnen ließe, wird abgelehnt: einen Bereich unter den Wert einzuengen oder die ausgewählte Auswahl zu entfernen. Setzen Sie zuerst den Wert oder wählen Sie Optionen, die ihn einschließen. Ein Wert wird nie verschoben, damit er passt.
 
@@ -129,4 +129,4 @@ Ein Helfer ist das, worauf Regeln reagieren und was sie setzen:
    "service": "number.set_value", "data": {"value": 0}}}]}
 ```
 
-Der Schreibzugriff der Regel auf das Tag geht wie jeder andere durch das Schreibtor, mit der Regel als Akteur. `states['input_select.shift'] == 'B'` funktioniert in einer Bedingung, und eine Regel kann einen Helfer mit `call_service` genauso setzen, wie sie einen Schalter betätigt.
+Der Schreibzugriff der Regel auf das Tag läuft wie jeder andere über Safe writes, mit der Regel als Akteur. `states['input_select.shift'] == 'B'` funktioniert in einer Bedingung, und eine Regel kann einen Helfer mit `call_service` genauso setzen, wie sie einen Schalter betätigt.

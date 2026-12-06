@@ -5,6 +5,10 @@ description: "Flow σε Kubernetes με Helm, σε μηχάνημα με Podman 
 editUrl: false
 ---
 
+:::note[Καλύπτει και όσα έρχονται]
+Αυτή η σελίδα καλύπτει και μερικά πράγματα πιο νέα από το HotLoop Flow 2.18.5, την τελευταία έκδοση. Μέρος τους μπορεί να μην υπάρχει σε αυτό που έχετε εγκαταστήσει. Οι [σημειώσεις έκδοσης](/el/releases/) λένε τι άλλαξε.
+:::
+
 Τρεις τρόποι να μπείτε, όλοι από την ίδια εικόνα, `ghcr.io/hotloop-io/hotloop-flow`, φτιαγμένη για amd64 και arm64:
 
 | Έχετε | Χρησιμοποιήστε |
@@ -46,7 +50,7 @@ kubectl get secret line3-flows-auth -o jsonpath='{.data.admin-password}' | base6
 
 ```bash
 helm install line3-flows hotloop-flow/hotloop-flow \
-  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   --set hotloopFlow.credentialSecret="$(openssl rand -hex 32)"
 ```
 
@@ -121,12 +125,12 @@ Distroless nonroot ως uid 65532, σύστημα αρχείων root μόνο �
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | κενό, κενό, κενό, `token`, κενό, `token` | Στέλνει ένα αρχείο ροών σε κάθε εγκατάσταση Flow που τρέχει το tenant στο EmberNet, με έλεγχο μετά από κάθε μία ([Αποστολή στους σταθμούς ενός tenant](/el/flow/stations/)). Και οι τέσσερις τιμές, ο πίνακας ελέγχου, το tenant και τα δύο ονόματα Secret, ορίζονται ή καμία· μια απόδοση με κάποιες από αυτές απορρίπτεται. Κάθε Secret περιέχει ένα token και προσαρτάται ως αρχείο, ποτέ μέσα στο ConfigMap. Το token ανάπτυξης είναι αυτό που δέχονται οι σταθμοί και χρειάζεται `flows.read`, `flows.write` και `status.read`. |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | κενό, `url`, `flow`, `15s`, το ένα τρίτο του ttl, `5s` | Ένα ζεύγος failover: δύο εγκαταστάσεις μοιράζονται ένα lease σε ένα PostgreSQL, η μία γράφει σε εξοπλισμό και η άλλη κρατά πίσω τις εγγραφές της μέχρι να αναλάβει ([Θερμή εφεδρεία με lease](/el/flow/failover/)). Απενεργοποιημένο μέχρι να κατονομαστεί το Secret. Το κλειδί του Secret περιέχει το URL PostgreSQL και προσαρτάται ως αρχείο, ποτέ μέσα στο ConfigMap. |
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | Πότε περιστρέφεται το `/data/audit.log`, και πόσα περιστραμμένα αρχεία μένουν δίπλα του. |
-| `tests.gate`, `tests.timeout` | απενεργοποιημένο, `2m` | Το `true` απορρίπτει μια ανάπτυξη της οποίας οι ροές αποτυγχάνουν στο `/data/flows.test.yaml`. Απενεργοποιημένο από προεπιλογή, επειδή μια πύλη που κανείς δεν ζήτησε αποτυγχάνει μια ανάπτυξη στις 3 τα ξημερώματα για λόγο που κανείς στη βάρδια δεν έχει ακούσει. |
-| `discovery.enabled`, `discovery.allowedCIDRs` | απενεργοποιημένο, κενό | Οι κόμβοι scan. Ενεργοποιημένοι με κενή λίστα, αρνείται να ξεκινήσει. |
-| `exec.enabled`, `exec.allowedCommands` | απενεργοποιημένο, κενό | Ο κόμβος exec. Ίδιος κανόνας. |
+| `tests.gate`, `tests.timeout` | ενεργό, `2m` | `true` απορρίπτει μια ανάπτυξη της οποίας οι ροές αποτυγχάνουν στο `/data/flows.test.yaml`. Χωρίς σουίτα δεν υπάρχει τίποτα που να αποτύχει και η ανάπτυξη προχωρά. `false` αναπτύσσει χωρίς έλεγχο. |
+| `discovery.enabled`, `discovery.allowedCIDRs` | ενεργό, τα ιδιωτικά εύρη | Οι κόμβοι σάρωσης, οριοθετημένοι από τη λίστα. Ορίστε τα δικά σας δίκτυα για να την αντικαταστήσετε. Ενεργό με κενή λίστα αρνείται να ξεκινήσει. |
+| `exec.enabled`, `exec.allowedCommands` | ενεργό, μια σύντομη λίστα εργαλείων πεδίου | Ο κόμβος exec. Ορίστε τις δικές σας εντολές για να αντικαταστήσετε τη λίστα. Ίδιος κανόνας. |
 | `files.allowedPaths` | κενό | Πρόσθετα δέντρα που μπορούν να φτάσουν οι κόμβοι αρχείων πέρα από το `/data`. |
 | `secrets.mounts` | κενό | Secrets που προσαρτώνται μόνο για ανάγνωση, καθένα `{secretName, mountPath}`, για τα αρχεία ενός tls-config και τα `ew_credentialFiles`. Κάθε διαδρομή μπαίνει στο πεδίο των μυστικών και ποτέ σε αυτό των κόμβων αρχείων. |
-| `plugins.enabled` | απενεργοποιημένο | [Plugins](/el/flow/plugins/). Απενεργοποιημένο δεν αποδίδει τίποτα. Ενεργοποιημένο, με κενό `plugins.trustedKeys`, κάθε plugin απορρίπτεται. |
+| `plugins.enabled` | ενεργό | [Πρόσθετα](/el/flow/plugins/). Ενεργό, με κενό `plugins.trustedKeys`, κάθε πρόσθετο απορρίπτεται. |
 | `plugins.trustedKeys`, `plugins.grants` | κενό | Τα κλειδιά εκδοτών που εμπιστεύεστε, και τι μπορεί να χρησιμοποιεί κάθε plugin με το όνομά του (`clock`, `random`, `context.flow`, `context.global`). Μια ροή που χρησιμοποιεί plugin που ζητά περισσότερα αποτυγχάνει στην ανάπτυξη. |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | Η περισσότερη μνήμη και ο μακρύτερος χρόνος που μπορεί να δοθεί σε έναν κόμβο plugin. |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | κενό, `/etc/hotloop-flow/plugins`, κενό | Πώς φτάνουν τα αρχεία των plugins. Χωρίς τόμο: αντιγράψτε τα στο `plugins/` στον τόμο δεδομένων. Ένας τόμος είναι οποιαδήποτε πηγή τόμου Kubernetes (ένα υπάρχον claim, ένα ConfigMap, ένα Secret), προσαρτημένη μόνο για ανάγνωση στο `mountPath`, και το `dir` την ακολουθεί. |
@@ -148,7 +152,7 @@ Distroless nonroot ως uid 65532, σύστημα αρχείων root μόνο �
 **1. Κρατήστε τα δύο μυστικά έξω από το αρχείο unit.** Τα μυστικά του Podman ζουν έξω από αυτό, ώστε το unit να αντιγράφεται, να γίνεται commit και να ελέγχεται χωρίς να μεταφέρει τίποτα σημαντικό.
 
 ```bash
-printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 \
+printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 \
   hash-password -password 'something-long')" | podman secret create hotloop-flow-admin-hash -
 printf '%s' "$(openssl rand -hex 32)" | podman secret create hotloop-flow-credential-secret -
 ```
@@ -165,7 +169,7 @@ After=network-online.target
 
 [Container]
 ContainerName=hotloop-flow
-Image=ghcr.io/hotloop-io/hotloop-flow:2.18.0
+Image=ghcr.io/hotloop-io/hotloop-flow:2.18.5
 PublishPort=1880:1880
 Volume=hotloop-flow-data:/data
 Environment=HOTLOOP_FLOW_ADMIN_USER=admin
@@ -232,9 +236,9 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
-  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.18.0
+  ghcr.io/hotloop-io/hotloop-flow:2.18.5
 ```
 
 Μετά ανοίξτε το <http://localhost:1880>. Αυτό το μυστικό διαπιστευτηρίων είναι καινούριο κάθε φορά που τρέχετε την εντολή, οπότε ένα διαπιστευτήριο που αποθηκεύτηκε σε μια εκτέλεση δεν μπορεί να διαβαστεί στην επόμενη. Εντάξει για μια ματιά. Γι' αυτό ακριβώς η εγκατάσταση Quadlet το κρατά σε μυστικό Podman.

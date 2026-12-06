@@ -74,7 +74,9 @@ Ambas son solo para administradores por omisión del rol de operador, el mismo r
 
 ## Restaurar una copia
 
-**Restaurar no es a propósito un endpoint de la API.** Automatizar "restaurar ahora" como una acción en vivo, disparable por red, contra una base de datos que puede estar sirviendo tráfico de producción es un riesgo real: un clic equivocado, o una sesión de administrador comprometida, sobrescribe datos en producción, y este proyecto no lo construye sin que se lo pidan expresamente. La restauración es una opción del propio binario, que se ejecuta una vez, a mano, por quien opera y ya ha decidido que la base de datos de destino debe recibirla:
+**En un Gateway en marcha, un administrador restaura mediante la API o MCP.** `POST /api/backup/{name}/restore` (`backup.restore`, solo administradores) y la herramienta MCP `restore_backup` toman un nombre del listado de copias. Cada tabla que lleva la copia se vacía y se carga desde ella en una sola transacción, así que una copia que el esquema no puede contener, o un fallo a mitad, deja la base de datos exactamente como estaba. Al confirmarse, las credenciales de dispositivo guardadas se sellan con la clave de este HotLoop y el runtime se recarga sobre la planta restaurada. Un cuerpo opcional, `{"keepUnreadableCredentials": true}`, restaura una copia cuyas credenciales están selladas con una clave que este HotLoop no tiene; cada uno de esos dispositivos vuelve a pedir sus credenciales. La tabla de sesiones forma parte de la copia, así que las personas con sesión iniciada vuelven como estaban cuando se hizo.
+
+En una máquina nueva, o sin nada en marcha, la misma restauración es una opción del binario, que se ejecuta una vez contra una base de datos vacía recién migrada:
 
 ```sh
 hotloop --restore-from=/data/backups/20260918T220000Z
@@ -84,7 +86,7 @@ Lo que hace, por orden:
 
 1. Carga la configuración y se conecta a la base de datos exactamente como un arranque normal: `store.Open` ejecuta las mismas migraciones y construye el esquema en el que la restauración va a cargar los datos.
 2. **Rechaza una copia que no puede cargar sin perder algo**: una hecha con un esquema más nuevo que el de esta base de datos, o una con una tabla o columna que esta versión ya no tiene. Ambas cosas se comprueban antes de cargar una sola fila. Consulte "Restaurar en una versión distinta" más abajo.
-3. **Rechaza si alguna tabla de destino ya tiene datos** más allá de lo que el propio `Migrate` acaba de sembrar (la única fila `history_mode` de `settings`): la restauración solo se ejecuta contra una base de datos que todavía no tiene nada. Esta es la comprobación de seguridad: una tabla con una sola fila existente detiene toda la restauración antes de que se ejecute ningún `COPY FROM STDIN`.
+3. **La opción se niega si alguna tabla de destino ya tiene datos** más allá de lo que `Migrate` acaba de sembrar (la única fila `history_mode` de `settings`), así que una tabla con aunque sea una fila existente detiene toda la restauración antes de que se ejecute ningún `COPY FROM STDIN`. La ruta de la API es la manera de restaurar sobre una base de datos que ya tiene datos.
 4. Carga cada tabla, en orden de dependencia, dentro de una única transacción, en las columnas que nombra el manifiesto.
 5. Reinicia la secuencia de respaldo de cada tabla con clave primaria `bigserial` (`tags`, `alarm_events`, `automation_runs`, `events`, `write_audit`, `sessions`) a uno más que el id restaurado más alto: `COPY FROM STDIN` carga valores de id explícitos sin tocar la secuencia, así que omitir esto dejaría que la siguiente inserción normal chocase con una fila restaurada.
 6. Vuelve a contar cada tabla y compara con el número de filas del manifiesto, dentro de la misma transacción todavía abierta.
@@ -150,11 +152,15 @@ Una copia es lo mismo con independencia de la base de datos que la hizo: archivo
 
 Lo que se comprueba al entrar es lo que se comprueba en cualquier restauración: cada columna por nombre y tipo frente al destino, leyendo las columnas de SQLite como sus tipos de Postgres, de modo que una copia de uno se restaura en el otro o se rechaza por la misma razón que en cualquier otro sitio. `history_mode` nunca se copia: el destino conserva lo que decidieron sus propias migraciones. Las secuencias quedan bien en ambos: en Postgres las mueve `fixSequences`, y el AUTOINCREMENT de SQLite avanza solo más allá de cualquier id restaurado en él.
 
+## Desactivarlo y activarlo
+
+Un administrador lo desactiva o lo vuelve a activar desde Ajustes, Servicios integrados, o con `save_settings` de MCP (`ui.backupEnabled`, true o false). Desactivado detiene la programación y el botón Ejecutar copia (las rutas de copias responden que las copias están desactivadas); activado inicia una programación nueva desde ese momento. Las copias ya hechas siguen en el volumen en ambos casos. La elección se guarda en la base de datos, prevalece sobre `HOTLOOP_BACKUP_ENABLED` y se mantiene tras un reinicio y una actualización; la variable es solo el valor por defecto de una instalación que nunca ha elegido. La entrada muestra si está en marcha y, cuando está activado y no en marcha, por qué (una copia no pudo empezar). Cada cambio queda en el registro del sistema con quién lo hizo.
+
 ## Configuración
 
 | Variable | Valor por defecto | <span class="sr-only">Detalles</span> |
 |---|---|---|
-| `HOTLOOP_BACKUP_ENABLED` | `false` | La función está desactivada, incluidas las rutas de la API, hasta que se define esto |
+| `HOTLOOP_BACKUP_ENABLED` | `true` | Activado en el binario y en el chart; `false` desactiva la programación y las rutas de la API. Una elección hecha en Ajustes prevalece |
 | `HOTLOOP_BACKUP_DIR` | `/data/backups` | Dónde se escriben las copias; pensado para ser un PVC (`backup.persistence` en el chart) |
 | `HOTLOOP_BACKUP_RETAIN` | `7` | Se conservan las N copias más recientes; `0` o menos conserva todo |
 | `HOTLOOP_BACKUP_INTERVAL` | sin definir | p. ej. `24h`; sin definir significa solo bajo demanda |

@@ -54,7 +54,7 @@ En forespørsel uten nøkkel, med feil nøkkel, med en tilbakekalt eller utløpt
 
 `PATCH /settings` kjenner ingen av dem, så en agent som kan redigere innstillingene, kan likevel ikke slå skriving på igjen.
 
-**Den skriver aldri til utstyr.** `run_workflow` starter en ekte kjøring, og hva trinnene gjør med systemene de kaller, er opp til trinnene. Alt som flytter en ventil eller endrer et settpunkt, går gjennom HotLoops skrivegate, så gatens revisjon ser det uansett hvem som startet arbeidsflyten.
+**Den skriver aldri til utstyr.** `run_workflow` starter en ekte kjøring, og hva trinnene gjør med systemene de kaller, er opp til trinnene. Alt som flytter en ventil eller endrer et settpunkt, går gjennom HotLoops Safe writes, så revisjonen der ser det uansett hvem som startet arbeidsflyten.
 
 ## Hva revisjonsloggen sier
 

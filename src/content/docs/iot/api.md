@@ -5,6 +5,10 @@ description: "Every call HotLoop answers over HTTP, what it needs, what it takes
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
 Every call the Gateway answers over HTTP, what it needs, what it takes and what
 it gives back. The web UI uses nothing else: there is no private API behind the
 screens, so anything the UI can do, a script can do with the same calls and the
@@ -97,10 +101,10 @@ where there is one, what to do instead. Show it as it is.
 |---|---|
 | 400 | The request is wrong: a malformed body, a field that fails validation, an unknown field, a missing parameter, an unknown service |
 | 401 | No session, an expired one, or a wrong password on login |
-| 403 | The user lacks the permission, or the write gate refused the write on policy: writes switched off, the tag not armed, the entity disabled |
+| 403 | The user lacks the permission, or Safe writes refused the write on policy: writes switched off, the tag not armed, the entity disabled |
 | 404 | The thing named in the path or body does not exist |
 | 409 | It already exists, or it is in the wrong state for this: an alarm that is not shelved, a node that still has children, an entity with no known state to toggle, a script that is already running, a recipe that was refused or is already being applied |
-| 422 | A value the write gate refused on its merits: out of the tag's range, off an entity's step |
+| 422 | A value Safe writes refused on its merits: out of the tag's range, off an entity's step |
 | 502 | The device answered, with an error of its own, and the body is its words; or a recipe started and not every target landed, and the body says which went out and which did not |
 | 503 | The device is not connected, or the alarm engine is not running |
 | 500 | A fault inside the server. The body is `internal error (ref …); the server log has the detail under that ref` and nothing more, and the log has the whole error under that ref. The one 500 with a real message is a button press whose release did not go out, because that message says exactly what to check |
@@ -203,7 +207,7 @@ can say "not enabled" instead of "nothing here". Every other route of that
 feature answers 400 with an error naming the variable:
 
 ```json
-{"error":"backups are not enabled (HOTLOOP_BACKUP_ENABLED)"}
+{"error":"backups are switched off (Settings, Services, or HOTLOOP_BACKUP_ENABLED)"}
 ```
 
 `GET /api/sites` does the same when no outbound MCP servers are configured.
@@ -269,6 +273,9 @@ grants everything under a resource (`reports.*`). The admin role is `*`.
 | `dashboards.write` | no | no | yes |
 | `energy.read` | yes | yes | yes |
 | `energy.write` | no | no | yes |
+| `protocols.read` | yes | yes | yes |
+| `protocols.write` | no | no | yes |
+| `protocols.console` | no | no | yes |
 | `fleet.read` | yes | yes | yes |
 | `fleet.write` | no | yes | yes |
 | `fleet.rebirth` | no | yes | yes |
@@ -279,6 +286,7 @@ grants everything under a resource (`reports.*`). The admin role is `*`.
 | `notify.escalation` | no | no | yes |
 | `backup.read` | no | no | yes |
 | `backup.run` | no | no | yes |
+| `backup.restore` | no | no | yes |
 | `reports.read` | yes | yes | yes |
 | `reports.run` | no | yes | yes |
 | `reports.write` | no | no | yes |
@@ -334,6 +342,17 @@ see [Not in this product](#not-in-this-product).
 | `GET` | `/api/status` | `status.read` | all |
 | `GET` | `/api/protocols` | `status.read` | all |
 | `GET` | `/api/diagnostics` | `status.read` | all |
+| `GET` | `/api/protocols/defs` | `protocols.read` | all |
+| `POST` | `/api/protocols/defs` | `protocols.write` | all |
+| `POST` | `/api/protocols/defs/check` | `protocols.read` | all |
+| `POST` | `/api/protocols/defs/import` | `protocols.write` | all |
+| `GET` | `/api/protocols/defs/{id}` | `protocols.read` | all |
+| `DELETE` | `/api/protocols/defs/{id}` | `protocols.write` | all |
+| `GET` | `/api/protocols/defs/{id}/bundle` | `protocols.read` | all |
+| `POST` | `/api/protocols/console` | `protocols.console` | all |
+| `GET` | `/api/protocols/console/{id}/events` | `protocols.console` | all |
+| `POST` | `/api/protocols/console/{id}/send` | `protocols.console` | all |
+| `DELETE` | `/api/protocols/console/{id}` | `protocols.console` | all |
 | `GET` | `/api/devices` | `devices.read` | all |
 | `POST` | `/api/devices` | `devices.write` | all |
 | `GET` | `/api/devices/{id}` | `devices.read` | all |
@@ -386,6 +405,7 @@ see [Not in this product](#not-in-this-product).
 | `PUT` | `/api/mqtt/brokers/{id}` | `devices.write` | all |
 | `DELETE` | `/api/mqtt/brokers/{id}` | `devices.write` | all |
 | `GET` | `/api/tags` | `tags.read` | all |
+| `GET` | `/api/tags/kinds` | `tags.read` | all |
 | `POST` | `/api/tags` | `tags.write` | all |
 | `DELETE` | `/api/tags/{device}/{name}` | `tags.write` | all |
 | `GET` | `/api/values` | `values.read` | all |
@@ -454,12 +474,18 @@ see [Not in this product](#not-in-this-product).
 | `POST` | `/api/blueprints/{id}/instantiate` | `blueprints.apply` | all |
 | `GET` | `/api/dashboards` | `dashboards.read` | all |
 | `POST` | `/api/dashboards` | `dashboards.write` | all |
+| `POST` | `/api/home/dashboards` | `dashboards.write` | all |
 | `GET` | `/api/dashboards/{id}` | `dashboards.read` | all |
 | `PUT` | `/api/dashboards/{id}` | `dashboards.write` | all |
 | `DELETE` | `/api/dashboards/{id}` | `dashboards.write` | all |
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
+| `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/panels` | `dashboards.read` | all |
+| `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
+| `POST` | `/api/import/home-assistant` | `automations.write` | all |
+| `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
 | `GET` | `/api/scripts/{id}` | `scripts.read` | all |
@@ -494,6 +520,7 @@ see [Not in this product](#not-in-this-product).
 | `POST` | `/api/notify/ack/{token}` | none | all |
 | `GET` | `/api/backup` | `backup.read` | all |
 | `POST` | `/api/backup` | `backup.run` | all |
+| `POST` | `/api/backup/{name}/restore` | `backup.restore` | all |
 | `GET` | `/api/reports` | `reports.read` | gateway |
 | `POST` | `/api/reports` | `reports.write` | gateway |
 | `GET` | `/api/reports/{id}` | `reports.read` | gateway |
@@ -793,7 +820,7 @@ binary and a Helm install can't) and is left out otherwise.
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.24.4"
+  "version": "4.25.7"
 }
 ```
 
@@ -804,6 +831,86 @@ Every protocol the Gateway knows, and whether this build has its driver.
 ```json
 [{"id":"opcua","name":"OPC UA","description":"The universal one. ...","transport":"opc.tcp binary","defaultPort":4840,"writable":true,"browsable":true,"deviceTypes":["plc","cnc","robot","ipc","hmi","historian","gateway"],"library":"...","available":true}]
 ```
+
+### `GET /api/protocols/defs`
+
+Every text and serial protocol definition: the ones that ship in the binary and
+the plant's own, newest version of each, with what it speaks, the actions it can
+send, the states it reads and which devices use it. See
+[Serial and text protocol devices](/iot/serial-protocols/).
+
+```json
+[{"id":"pjlink","label":"PJLink projector or display (Class 1 and 2)","version":"1.0.0","versions":["1.0.0"],"origin":"shipped","transport":"tcp","port":4352,"actions":["power_on","power_off"],"states":["power","input"],"script":true,"vectors":18,"devices":["lobby-projector"]}]
+```
+
+`origin` is `shipped`, `user` (written here), `signed` (installed with a signature
+from a signer this node trusts) or `community` (installed without one).
+
+### `POST /api/protocols/defs`
+
+Saves a new version of a definition. Admin-only. Body: `{"source": "<the YAML>",
+"changelog": "what changed"}`. The definition is parsed, every problem it can have
+without a device is checked, and every one of its test vectors is run; one that has
+a problem or a failing vector is `400` and nothing is stored. A version that exists
+is `409` (a version is never replaced), and so is one older than the newest stored,
+and so is an id that ships with HotLoop. `201` with the stored version.
+
+### `POST /api/protocols/defs/check`
+
+The same checks on a draft, storing nothing: `{"ok": true, "problems": [],
+"vectorResults": [{"name": "power on event", "pass": true}], "failed": 0, "summary": {...}}`.
+It runs the draft's script in the sandbox, which stops it at its CPU and memory
+limit, so a script that loops forever answers as a failed check.
+
+### `POST /api/protocols/defs/import`
+
+Installs a bundle (the body is the bundle file, see the bundle route). Admin-only.
+A bundle whose signature checks against a signer in `HOTLOOP_PROTOCOL_SIGNERS` is
+stored as `signed`; one with no signature is stored as `community`, which runs in
+the sandbox with no credentials; one whose signature is there and wrong is `400`.
+The same vector checks as saving apply.
+
+### `GET /api/protocols/defs/{id}`
+
+One definition in full: its source, parsed form, every stored version, and its test
+vectors run now. `?version=1.0.0` for an older version. `404` if there is none.
+
+### `DELETE /api/protocols/defs/{id}`
+
+Deletes the plant's definition, every version. Admin-only. `409` while a device uses it,
+and for one that ships with HotLoop. `204`.
+
+### `GET /api/protocols/defs/{id}/bundle`
+
+The definition as a bundle file (`hotloop-protocol/1`), with the signature it was
+installed with, for another node or for the EmberNet App Store's review.
+`?version=` for an older version.
+
+### `POST /api/protocols/console`
+
+Opens a console for the editor: this server connects to `address` speaking the draft
+in `source`, with an optional `transport` override (`type`, `port`, `baud`,
+`dataBits`, `parity`, `stopBits`), `username`, `password` and `setId`. Admin-only. `201`
+with `{"id": "lab:ab12cd34ef"}`. At most four are open at once; one nobody touches for
+fifteen minutes closes. `503` when the address cannot be reached.
+
+### `GET /api/protocols/console/{id}/events`
+
+A server-sent event stream of everything the session does: `line` events (`tx` and
+`rx` with the bytes as text and hex, `state` with what a frame gave, `error`, `note`)
+and `states` events with every state's latest value. `{id}` is a console from the route
+above, or a device's id to watch the session that device already has.
+
+### `POST /api/protocols/console/{id}/send`
+
+Sends through that session. Admin-only. Body: `{"text": "PW?"}` (the definition's
+terminator and checksum are added; `\r \n \t \0 \\ \xHH` work; `"raw": true` sends exactly
+what was typed), `{"hex": "AA 11 FE 00 0F"}`, or `{"action": "power_on", "params": {}}`.
+`"expect": "regular expression"` waits for a matching frame and returns it as `reply`.
+
+### `DELETE /api/protocols/console/{id}`
+
+Closes a console opened with `POST /api/protocols/console`. `204`.
 
 ### `GET /api/diagnostics`
 
@@ -1008,14 +1115,17 @@ it. Devices already on the list keep their name and watch. No body. Answers
 ### `GET /api/unifi/{id}/known`
 
 Every known device on the site's networks:
-`[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"acceptedBy":"hana","acceptedAt":"..."}]`.
+`[{"deviceId":"plant-net","networkId":"...","mac":"...","name":"PLC-07","watch":true,"homeSwitch":"74:fa:29:2c:78:03","homePort":5,"acceptedBy":"hana","acceptedAt":"..."}]`.
+`homeSwitch` and `homePort` are where a watched device belongs, and are left out when it has no home.
 
 ### `PUT /api/unifi/{id}/networks/{network}/known/{mac}`
 
 `{"name":"PLC-07","watch":true}` accepts a device onto the network, or changes
 its name or watch. `watch` gives it tags and the offline alarm; a device that's
 allowed on but comes and goes (a maintenance laptop) is accepted without it.
-`400` if the network was never marked OT.
+A watched device that is on a switch port belongs on that port from the first time it is accepted,
+and a second alarm raises when it is seen anywhere else; `"rehome": true` makes the port it is on
+now its home (it was moved). `400` if the network was never marked OT.
 
 ### `DELETE /api/unifi/{id}/networks/{network}/known/{mac}`
 
@@ -1124,7 +1234,7 @@ with the camera's own login. `{id}` is a device with the protocol `onvif` and
 `{profile}` the camera's token for the media profile (the `<token>` in its
 `profile.<token>.snapshot_uri` tag). `404` when the device is not a connected ONVIF
 device, and `502` with the camera's reason when it will not give one. See
-ONVIF.md.
+[ONVIF cameras](/iot/onvif/).
 
 ### `POST /api/onvif/discover`
 
@@ -1588,7 +1698,7 @@ gauge that never moves. Answers the board as stored. Operators hold
 
 ### `POST /api/write`
 
-Writes one value to one tag, through the write gate.
+Writes one value to one tag, through Safe writes.
 
 | Field | Type | <span class="sr-only">Details</span> |
 |---|---|---|
@@ -1904,7 +2014,7 @@ path, for a caller that has only a path to give.
 
 Commands one entity: `switch/turn_on`, `number/set_value`, `motor/start`,
 `alarm/acknowledge`. One entity, one service, one call. Underneath it is nothing but
-tag writes through the same write gate as `POST /api/write`.
+tag writes through the same Safe writes as `POST /api/write`.
 
 ```json
 {"entity_id":"switch.tank_farm_pump","reason":"start of shift"}
@@ -1984,7 +2094,7 @@ helper's need `helpers.write`, which an operator holds, and a script's need
 `recipes.apply` and the recipe's own permission when it names one, the same as
 `POST /api/recipes/{id}/apply`. The
 check is made inside the handler rather than in front of it so that a refusal
-for want of it is sent to the write gate and **audited against the entity**
+for want of it is sent to Safe writes and **audited against the entity**
 like every other refusal, with the value that was asked for. A user without the
 permission gets a 403 and a line in `GET /api/writes?entity=...`, not a 403 and
 nothing. A helper writes no tag, so a helper's refusal, this one included, is a
@@ -2364,7 +2474,7 @@ rule written by hand; `404` if the blueprint it came from is gone.
 Named sequences of actions, run on demand: from here, from a rule's
 `call_script` step, from MCP's `run_script`, or through the script's entity
 (`script.turn_on`). The sequence is the automation language. Every write a
-step makes goes through the write gate as `script:<id>`, with the source of
+step makes goes through Safe writes as `script:<id>`, with the source of
 whoever started it. Everything is in [Scripts](/iot/scripts/).
 
 ### `GET /api/scripts`
@@ -2561,7 +2671,7 @@ apply's, and nothing is written, recorded or logged. Every check an
 application makes before it writes is made: the parameters, the recipe's own
 permission, the precondition, the data expressions, whether another
 application is writing to one of its entities, and every target put to the
-write gate's checks. `200` with the verdict, `would_apply` or `refused`, and
+Safe writes' checks. `200` with the verdict, `would_apply` or `refused`, and
 every target's own: `would_write`, `refused` with the reason, or `not_sent`.
 
 ```json
@@ -2628,7 +2738,7 @@ An automation written once with typed blanks in it, filled in to make an
 ordinary rule. The rule keeps the version it was made from; editing the
 blueprint changes no rule, and moving one to a newer version is
 [an upgrade](#post-apiautomationsidblueprint-upgrade) somebody asks for. Every
-write the rule makes goes through the write gate as `automation:<id>`.
+write the rule makes goes through Safe writes as `automation:<id>`.
 Everything is in [Rule blueprints](/iot/blueprints/).
 
 ### `GET /api/blueprints`
@@ -2746,6 +2856,19 @@ A card is `id`, `type`, `title`, `w` (1 to 12 columns), `h` (1 to 8 rows) and a
 One, as in the list. `404` if there is none, and also if the caller is not
 offered it.
 
+### `POST /api/home/dashboards`
+
+Builds the Glass screens a home starts with, from its entities and the rooms
+they are in: `home` (the status strip, a button for each `scene_` script, the
+open alarms) and one screen for each area (`home_kitchen`), with a card each
+for its lights, switches, doors and locks, climate, sensors and controls, and
+`home_other` for entities in no area. `?dry_run=true` answers what it would do
+and does nothing. `200`
+`{"dry_run":false,"screens":[{"id":"home_kitchen","name":"Kitchen","cards":3,"action":"create"}]}`.
+A screen the pack built before is rebuilt, keeping its roles, home roles,
+screens and position; one made by hand under the same id is skipped, and the
+answer says why. See [the home pack](/iot/home-pack/).
+
 ### `PUT /api/dashboards/{id}`
 
 Replaces it. Admin-only. The body is the Glass screen as `GET` answered it, with
@@ -2814,6 +2937,60 @@ saves nothing: `400`, or `409` when the only trouble is `exists` or
 `assignment`, with the same report. Success is `201`, or `200` when it replaced
 one, with the report and the saved `dashboard`. It is logged as a `config`
 event on subject `dashboard:<id>`.
+
+### `POST /api/dashboards/import/perspective`
+
+Reads an Ignition Perspective project and makes a Glass panel of every view,
+keeping each view's layout, components, bindings, handlers, popups and role
+checks ([Perspective import](/iot/perspective-import/)). The body is the file
+itself: a gateway backup (`.gwbk`) or a project export (`.zip`), up to 64 MB.
+Admin-only. The options are query parameters:
+
+| Option | <span class="sr-only">Details</span> |
+|---|---|
+| `provider` | Which device each tag provider is, `name:device`, as `provider=edge:plc-1`; repeat it for more. A provider the project names with no device is a `device` problem. |
+| `project` | Which project of a backup that has several. |
+| `prefix` | Put this on every screen id. |
+| `replace` | Save over a Glass screen that has the id. Without it a taken id is a `409`. |
+| `dryRun` | Answer the report and save nothing. Always `200`. |
+
+Every tag the screens read or write has to be here, as a tag on a device or a
+helper of the same name; the report lists what is not. A tag a handler writes
+that is not marked writable is marked writable by the import, because a screen
+that writes it could only be refused otherwise (it needs `tags.write` as well
+as `dashboards.write`), and `armed` lists each one. The report has `import`
+(what came across by type, and everything that did not with the view, the
+element and the reason, never dropped quietly), `tags` (read, write and how many
+times a faceplate was opened with its own parameters), the `screens` it made, and the usual `problems`. An import with any problem saves
+nothing. Success is `201`, and it is logged as a `config` event.
+
+### `GET /api/panels`
+
+The Glass panels the caller may open: one entry for each panel card on a screen
+the caller is offered, with where it is and what opens it. A popup and an
+embedded view name a panel by its `path`, and a button that navigates names it
+by its `route`; `hidden` says a person does not open it from the tab bar (a
+faceplate, a popup, the header).
+
+```json
+[{"dashboard":"pages-hmi-100","card":"panel","name":"HMI-100","path":"Pages/HMI-100","route":"/entry"}]
+```
+
+### `GET /api/panels/compile`
+
+One panel with its expressions and handlers as the trees the server parsed, for
+the browser to run. Name it by `path`, or by `dashboard` and `card`. The answer
+is `{"dashboard","card","panel"}`; each element has `bind` (a property and its
+expression tree), `on` (an event and its statement list) and `transform`. A
+float written in a handler is `{"float":1}` and a bare number is a whole number,
+because JSON cannot tell 1 from 1.0. Carries an `ETag`; `304` when it matches.
+A panel the caller is not offered answers `404`, as one that is not there.
+
+### `GET /api/tags/kinds`
+
+The kind of every tag as one letter, `{"press-01/Zone1_Temp":"f"}`: `b` bool,
+`i` int, `f` float, `s` string. A handler keeps a whole number whole and a real
+one real, and a reading on the wire is only a number. No address is returned.
 
 ## Webhooks
 
@@ -3008,10 +3185,10 @@ is never logged or returned anywhere. See
 ## Backups
 
 Logical, table-data-only database snapshots. Needs `HOTLOOP_BACKUP_ENABLED`.
-Both admin-only: a listing shows every table's row count, users and sessions
-included. **There is no restore endpoint**: restoring is a flag on
-the binary, run once by somebody who knows the database is meant to receive it,
-never a network call against a live one. See
+Admin-only: a listing shows every table's row count, users and sessions
+included, and a restore replaces them. Restoring on a running gateway is a
+route (`backup.restore`) and an MCP tool (`restore_backup`); on a new box, or
+with nothing running, it is also a flag on the binary. See
 [Backups and restore](/iot/backup/#restoring-a-backup).
 
 ### `GET /api/backup`
@@ -3027,6 +3204,20 @@ The backups on the volume, each with its manifest.
 Takes one now and waits for it (up to 30 minutes: a big `tag_history` takes
 a while). No body. Answers the manifest: version, migrations, and every
 table's rows and columns.
+
+### `POST /api/backup/{name}/restore`
+
+Replaces the database's data with the named backup from the volume, in one
+transaction: a backup the schema cannot hold, or a failure partway through,
+leaves the database as it was. The body is optional,
+`{"keepUnreadableCredentials": true}` restores a backup whose device
+credentials are sealed with a key this HotLoop does not have, and each such
+device asks for its credentials again. Afterwards the stored credentials are
+sealed with this HotLoop's key and the runtime reloads onto the restored
+plant. Needs `backup.restore` (admin). Answers
+`{"restored":"20261129T120000Z","manifest":{...},"sealedCredentials":0}`; an
+unknown name is a 404, and a restore the database refused is a 400 that says
+so.
 
 ## Scheduled reports
 
@@ -3210,6 +3401,12 @@ Changes the plant-identity settings, and only those:
 | `ui.lockoutAttempts` | a whole number, 0 to 100: wrong passwords or PINs in a row that lock one account. Default 10, and 0 is no lockout |
 | `ui.panelDelaySeconds` | a whole number of seconds, 0 to 30: the most a kiosk panel waits before checking the next PIN typed without a user name, after wrong ones. Default 3, and 0 is no wait |
 | `ui.lockoutSeconds` | a whole number of seconds, 10 to 86400: how long a locked account stays locked. Default 300 |
+| `ui.opcuaServerEnabled` | bool: the OPC UA server, in the Built-in services group. Takes hold at once; see [OPC UA server](/edge/opc-ua-server/). Edge and Gateway |
+| `ui.edgePublishEnabled` | bool: store and forward, the saved Edge publisher destination's own switch. Takes hold at once; see [Sparkplug publishing and store-and-forward](/edge/edge-publish/). Edge and Gateway |
+| `ui.brokerEnabled` | bool: the embedded MQTT broker. Takes hold at once; see [the embedded MQTT broker](/iot/broker/) |
+| `ui.backupEnabled` | bool: database backups, the schedule and the routes. Takes hold at once; see [Backups and restore](/iot/backup/) |
+
+The four Built-in services entries also carry `state` (`running`, `off`, `idle`, or `restart` when the change waits for the next start), `running`, `applies` (`live` or `restart`) and, for an idle one, `reason` (`port-taken`, `no-auth`, `no-destination`, `failed`). A service that is asked to start and cannot (a port you chose is taken) answers 400 with why, and nothing is saved. The choice is kept in the database, wins over the `HOTLOOP_*_ENABLED` variable, and stays through a restart and an upgrade.
 
 ```json
 {"ui.plantName":"Demo Plant East","ui.timezone":"America/Chicago"}
@@ -3446,7 +3643,7 @@ unauthorized
 
 With no token configured, HotLoop makes one at its first start and keeps it in
 its database (`hotloop mcp-token` prints it), so the endpoint is never open. An agent is a caller like any
-other: it reads and writes, its writes go through the same write gate
+other: it reads and writes, its writes go through the same Safe writes
 as everybody's, and they are audited as `mcp:<client name>`. The tools
 and resources are in [Agent access](/iot/mcp/).
 

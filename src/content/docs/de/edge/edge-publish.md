@@ -3,9 +3,9 @@ title: "Sparkplug-Publishing und Store-and-Forward"
 description: "Alles, was ein Gerät liest, als Sparkplug-B-Edge-Knoten an ein zentrales Gateway veröffentlichen, bei Abbruch puffern und der Reihe nach nachliefern."
 ---
 
-Edge Publish macht HotLoop seit 4.5.0 zu einem Sparkplug-B-**Edge-Knoten**, der alles, was er liest, per MQTT an ein zentrales Gateway veröffentlicht, in die entgegengesetzte Richtung wie der bestehende MQTT-Treiber, der Sparkplug als primärer Host verbraucht. Das bedeutet es, ihn zu betreiben.
+Sparkplug-Publishing macht HotLoop seit 4.5.0 zu einem Sparkplug-B-**Edge-Node**, der alles, was er liest, über MQTT an ein zentrales Gateway veröffentlicht, in der Gegenrichtung zum bestehenden MQTT-Treiber, der Sparkplug als Primary Host konsumiert. Das bedeutet es, es zu betreiben.
 
-Edge Publish ist im Gateway und in Edge standardmäßig an und bleibt untätig, bis es einen Broker und eine Sparkplug-Gruppe hat, aus dem Chart oder der Umgebung oder von einem Administrator unter Einstellungen, "Wohin Alarme und Messwerte gehen" eingetragen (siehe [Alarmbenachrichtigungen](/de/iot/notifications/#wohin-alarme-gehen-einstellungen)). Was dort gespeichert ist, gilt, und es wird beim Start von HotLoop gelesen, weil der Publisher die Warteschlangendatei und den Knoten besitzt. Ohne Angaben veröffentlicht er nichts und hindert HotLoop nicht am Start.
+Sparkplug-Publishing ist im Gateway und in Edge standardmäßig eingeschaltet und bleibt untätig, bis es einen Broker und eine Sparkplug-Gruppe hat, aus dem Chart oder der Umgebung oder von einem Administrator unter Einstellungen, „Wohin Alarme und Messwerte gehen“, eingetragen (siehe [Alarmbenachrichtigungen](/de/iot/notifications/#wohin-alarme-gehen-einstellungen)). Was dort gespeichert ist, gilt und wird beim Start von HotLoop gelesen, weil der Publisher die Warteschlangendatei und den Node besitzt. Ohne Angaben veröffentlicht es nichts und hindert HotLoop nicht am Start.
 
 Eingeschaltet läuft er im selben Gateway-Prozess und bleibt mit TimescaleDB verbunden. Das ist nützlich, wenn ein Standort die Oberfläche und die Historie des vollständigen Gateways lokal haben will und zusätzlich eine Uplink-Verbindung zu einem zentralen. Die Flottenverwaltung für viele Edge Relays kam mit 4.7.0 (Verfolgung anhand ihrer Births und Deaths) und 4.8.0 (Konfigurations-Push); siehe die Seite zur Flottenverwaltung.
 
@@ -91,11 +91,15 @@ Der Prüfer meldete in einem Lauf ohne Ausfall 4.000 bis 6.000 Duplikate. Wir ha
 
 HotLoop wurde mit echten Geräten und echten Servern betrieben, und am 2026-11-17 auf echter Hardware.
 
+## Aus- und einschalten
+
+Ein Administrator schaltet es unter Einstellungen, Integrierte Dienste, oder mit MCPs `save_settings` (`ui.edgePublishEnabled`, true oder false) aus oder wieder ein. Es ist derselbe Schalter wie der des gespeicherten Ziels des Edge-Publishers, sodass Einstellungen, Ziele und diese Karte immer übereinstimmen. Aus hört es auf zu veröffentlichen und behält alles, was schon auf der Platte gepuffert ist; an startet es wieder vom jetzt gespeicherten Ziel, und das Gepufferte geht zuerst hinaus, der Reihe nach, sobald die Verbindung antwortet. Solange es aus ist, wird für die Verbindung nichts gesammelt. Die Wahl wird in der Datenbank gespeichert, hat Vorrang vor `HOTLOOP_EDGE_PUBLISH_ENABLED` und übersteht einen Neustart und ein Upgrade; die Variable ist nur der Standard für eine Installation, die nie gewählt hat. Der Eintrag zeigt, ob es läuft, und wenn es an ist und nicht läuft, warum (noch kein Broker oder keine Gruppe eingetragen). Jede Änderung steht mit dem Urheber im Systemprotokoll.
+
 ## Konfiguration
 
 | Variable | Standard | <span class="sr-only">Details</span> |
 |---|---|---|
-| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `false` | Die Funktion ist aus, bis dies gesetzt wird |
+| `HOTLOOP_EDGE_PUBLISH_ENABLED` | `true` | Im Binary und im Chart an; es veröffentlicht, sobald ein Broker und eine Gruppe eingetragen sind. Eine in den Einstellungen getroffene Wahl hat Vorrang |
 | `HOTLOOP_EDGE_PUBLISH_BROKER` | k. A. | Nur Host, `host:port` oder eine vollständige URL |
 | `HOTLOOP_EDGE_PUBLISH_GROUP` | k. A. | Sparkplug-Gruppen-ID |
 | `HOTLOOP_EDGE_PUBLISH_NODE` | Pod-Hostname | Sparkplug-Knoten-ID |

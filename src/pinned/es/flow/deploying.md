@@ -3,6 +3,10 @@ title: "Despliegue de Flow"
 description: "Flow en Kubernetes con Helm, en una máquina con Podman y Quadlet, o con un simple podman run, más copias de seguridad y el secreto que nunca debe perder."
 ---
 
+:::note[Incluye lo que viene]
+Esta página también cubre algunas cosas más nuevas que HotLoop Flow {{flow}}, la última versión. Es posible que parte de ello no esté en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
+:::
+
 Tres vías de entrada, todas con la misma imagen, `ghcr.io/hotloop-io/hotloop-flow`, compilada para amd64 y arm64:
 
 | Usted tiene | Use |
@@ -119,12 +123,12 @@ En un pod que ejecute usted mismo, monte el PEM y defina `HOTLOOP_FLOW_ASSERTION
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | vacío, vacío, vacío, `token`, vacío, `token` | Envía un archivo de flujos a cada instalación de Flow que el tenant ejecuta en EmberNet, con una comprobación después de cada una ([Envío a las estaciones de un tenant](/es/flow/stations/)). Se definen los cuatro valores del panel, el tenant y los dos nombres de Secret, o ninguno; un render con algunos de ellos se rechaza. Cada Secret contiene un token y se monta como archivo, nunca se pone en el ConfigMap. El token de despliegue es el que aceptan las estaciones y necesita `flows.read`, `flows.write` y `status.read`. |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | vacío, `url`, `flow`, `15s`, un tercio del ttl, `5s` | Un par de failover: dos instalaciones comparten una concesión en un PostgreSQL, una escribe en los equipos y la otra retiene sus escrituras hasta que toma el relevo ([Reserva en caliente con concesión](/es/flow/failover/)). Desactivado hasta que se nombra el Secret. La clave del Secret contiene la URL de PostgreSQL y se monta como archivo, nunca se pone en el ConfigMap. |
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | Cuándo rota `/data/audit.log` y cuántos archivos rotados se quedan junto a él. |
-| `tests.gate`, `tests.timeout` | desactivado, `2m` | `true` rechaza un despliegue cuyos flujos fallan `/data/flows.test.yaml`. Desactivado por defecto, porque una barrera que nadie pidió hace fallar un despliegue a las 3 de la madrugada por un motivo que nadie del turno ha oído. |
-| `discovery.enabled`, `discovery.allowedCIDRs` | desactivado, vacío | Los nodos scan. Activados con una lista vacía, se niega a arrancar. |
-| `exec.enabled`, `exec.allowedCommands` | desactivado, vacío | El nodo exec. La misma regla. |
+| `tests.gate`, `tests.timeout` | activada, `2m` | `true` rechaza un despliegue cuyos flujos fallan `/data/flows.test.yaml`. Sin suite no hay nada que falle y el despliegue sigue. `false` despliega sin comprobar. |
+| `discovery.enabled`, `discovery.allowedCIDRs` | activado, los rangos privados | Los nodos de escaneo, limitados por la lista. Indique sus propias redes para sustituirla. Activado con una lista vacía se niega a arrancar. |
+| `exec.enabled`, `exec.allowedCommands` | activado, una lista corta de herramientas de campo | El nodo exec. Indique sus propios comandos para sustituir la lista. Misma regla. |
 | `files.allowedPaths` | vacío | Árboles adicionales a los que pueden llegar los nodos de archivos más allá de `/data`. |
 | `secrets.mounts` | vacío | Secrets que montar en solo lectura, cada uno `{secretName, mountPath}`, para los archivos de un tls-config y `ew_credentialFiles`. Cada ruta se une al ámbito de secretos y nunca al de los nodos de archivos. |
-| `plugins.enabled` | desactivado | [Plugins](/es/flow/plugins/). Desactivado no renderiza nada. Activado, con `plugins.trustedKeys` vacío, se rechaza todo plugin. |
+| `plugins.enabled` | activado | [Plugins](/es/flow/plugins/). Activado, con `plugins.trustedKeys` vacío, se rechaza todo plugin. |
 | `plugins.trustedKeys`, `plugins.grants` | vacío | Las claves de editor en las que creer, y lo que puede usar cada plugin por nombre (`clock`, `random`, `context.flow`, `context.global`). Un flujo que use un plugin que pida más hace fallar el despliegue. |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | La mayor memoria y el mayor tiempo que se puede dar a un nodo de plugin. |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | vacío, `/etc/hotloop-flow/plugins`, vacío | Cómo llegan los archivos de plugins. Sin volumen: cópielos en `plugins/` en el volumen de datos. Un volumen es cualquier origen de volumen de Kubernetes (un claim existente, un ConfigMap, un Secret), montado en solo lectura en `mountPath`, y `dir` lo sigue. |

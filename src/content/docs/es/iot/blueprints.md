@@ -7,7 +7,7 @@ Un blueprint es una regla escrita una sola vez con huecos. «Cuando *este motor*
 
 La alternativa es lo que ya tiene toda planta: la misma regla copiada en cuarenta bombas y corregida en treinta y siete el día que alguien encuentra el error. Las copias se desvían. Un blueprint y cuarenta juegos de entradas, no.
 
-Lo que sale es una regla normal. Aparece en la pantalla de Automatizaciones junto a las escritas a mano, la arma el mismo motor y cada escritura que hace pasa por la puerta de escritura como `automation:<id>`, auditada, con las denegaciones incluidas. No hay un entorno de ejecución de blueprints ni una puerta lateral. Hay un formulario y hay una regla.
+Lo que sale es una regla normal. Aparece en la pantalla de Automatizaciones junto a las escritas a mano, la arma el mismo motor, y cada escritura que hace pasa por Safe writes como `automation:<id>`, auditada, incluidos los rechazos. No hay un runtime de blueprints ni puerta lateral. Hay un formulario, y hay una regla.
 
 ## La única regla sobre los blueprints
 
@@ -76,7 +76,7 @@ Un blueprint se comprueba antes de almacenarse, no cuando alguien lo prueba:
 
 En la pantalla **Blueprints**, **Usar** abre el formulario: el id y el nombre de la regla, y cada entrada como el control adecuado, un número con su rango, una lista, un selector de entidad. Después:
 
-- **Comprobar primero** responde qué regla se haría y qué haría esa regla si se disparara ahora mismo: la condición evaluada, cada escritura y llamada a servicio sometida a las propias comprobaciones de la puerta de escritura como `automation:<id>`, y la primera denegación con las palabras de la puerta. No se almacena, escribe ni audita nada.
+- **Comprobar primero** responde qué regla crearía y qué haría si se disparara ahora mismo: la condición evaluada, cada escritura y llamada a servicio sometida a las comprobaciones propias de Safe writes como `automation:<id>`, el primer rechazo con las palabras de la puerta. No se guarda, escribe ni audita nada.
 - **Crear la regla** la crea, armada salvo que desmarque esa opción, y aparece en la pantalla de Automatizaciones indicando de dónde viene.
 
 Cada entrada se comprueba primero y **nunca se ajusta a la fuerza**. 150 para una entrada cuyo máximo es 100 se rechaza, no se convierte en silencio en 100. `"12"` para un número se rechaza, no se interpreta. Todas las entradas incorrectas se comunican a la vez, de modo que el formulario vuelve con la lista completa. Un valor que la propia regla rechaza (una duración de dos días para una espera que puede ser de un día como máximo) se rechaza con las palabras de la propia regla. No se crea nada hasta que todo es correcto.
@@ -94,7 +94,7 @@ Vienen en el binario. Son de solo lectura; **Copiar** crea uno propio con un id 
 | `motor_running_too_long` | un motor, cuánto tiempo puede funcionar (por defecto una hora), si debe pararlo | Cuando el motor lleva en `running` ese tiempo de una vez, registra una advertencia. Si se pide, lo para con `motor.stop`. |
 | `tank_high_level_stop_pump` | un sensor de nivel, el límite, la bomba (un motor) | Cuando el nivel está en el límite o por encima, la calidad de la lectura es buena y la bomba no está ya parada, para la bomba y lo registra. |
 | `alarm_to_notify` | una alarma, el estado en el que actuar (por defecto `unack-active`), una URL de webhook | Cuando la alarma pasa a ese estado, envía por POST `{"text": "Alarm temp-hi is unack-active"}` a la URL. |
-| `device_silent_cycle_its_port` | el sensor de conexión de un dispositivo, cuánto tiempo puede estar en silencio (por defecto 5 minutos), el tag de ciclo de alimentación del dispositivo UniFi y su puerto, cuánto esperar después (por defecto 3 minutos), una alarma, el intervalo mínimo entre ejecuciones (por defecto una hora) | Cuando el dispositivo lleva apagado ese tiempo, reinicia una vez la alimentación del puerto de su conmutador a través de la puerta de escritura, espera a que vuelva y, si no lo ha hecho, activa la alarma. El driver rechaza un segundo ciclo del mismo puerto en menos de 15 minutos y nunca reinicia un puerto que lleva la red. |
+| `device_silent_cycle_its_port` | el sensor de conexión de un dispositivo, cuánto tiempo puede callar (por defecto 5 minutos), el tag de ciclo de alimentación del dispositivo y puerto UniFi, cuánto esperar después (por defecto 3 minutos), una alarma, el intervalo mínimo entre ejecuciones (por defecto una hora) | Cuando el dispositivo lleva apagado ese tiempo, cicla una vez la alimentación de su puerto de switch a través de Safe writes, espera a que vuelva, y si no vuelve, activa la alarma. El driver rechaza un segundo ciclo del mismo puerto dentro de 15 minutos y nunca cicla un puerto que lleva la red. Probado con un punto de acceso real en un switch real, vea [UniFi Network](/es/iot/unifi/). |
 | `shift_schedule_counter_reset` | un auxiliar de programación, un contador (de PLC o auxiliar) | Cuando la programación se activa, pone a cero el contador y lo registra. |
 
 Algunas notas sinceras sobre ellos:
@@ -118,7 +118,7 @@ Se rechaza eliminar un blueprint con el que se haya hecho alguna regla, y se nom
 
 ## Agentes
 
-Un agente recibe `list_blueprints`, `preview_blueprint` e `instantiate_blueprint` (y `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` y `delete_blueprint`): encuentra el blueprint adecuado, deduce las entradas, muestra lo que haría la regla y la crea, por la misma ruta que usa la pantalla, con las mismas comprobaciones de entradas y el nombre del agente anotado en el libro de registro. Una regla es una orden permanente de dar órdenes a los equipos cada vez que se dispara su disparador, así que la vista previa va primero, y cada escritura que la regla haga después se encuentra con la puerta de escritura. Consulte [Acceso para agentes](/es/iot/mcp/#blueprints).
+Un agente dispone de `list_blueprints`, `preview_blueprint` e `instantiate_blueprint` (y de `upgrade_blueprint_automation`, `create_blueprint`, `update_blueprint` y `delete_blueprint`): encuentra el blueprint adecuado, deduce las entradas, muestra lo que haría la regla y la crea, por la misma ruta que usa la pantalla, con las mismas comprobaciones de entrada y el nombre del agente en el libro de registro. Una regla es una orden permanente de mandar sobre un equipo cada vez que se dispara su disparador, así que la vista previa va primero, y cada escritura que la regla haga después pasa por Safe writes. Vea [Acceso de agentes](/es/iot/mcp/#blueprints).
 
 ## Dónde queda todo
 

@@ -3,7 +3,7 @@ title: "Der eingebettete MQTT-Broker"
 description: "Ein Broker im selben Prozess, sodass eine kleine Box die ganze Installation sein kann, mit Listenern, Konten und den Einstellungen, die ihn einschalten."
 ---
 
-HotLoop kann seit 4.11.0 seinen eigenen MQTT-Broker im Prozess betreiben, sodass eine kleine HotLoop-Installation auf einer einzigen Maschine nichts Zusätzliches bereitstellen muss. Standardmäßig an (`HOTLOOP_BROKER_ENABLED`), in der Binärdatei und im Helm-Chart. Er lauscht auf :1883; wenn dieser Port von einem anderen Broker auf der Maschine belegt ist, bleibt der eingebettete Broker untätig und sagt das im Log, und HotLoop startet (setzen Sie `HOTLOOP_BROKER_LISTEN_ADDR` auf eine freie Adresse oder schalten Sie ihn aus). Ein von Ihnen gewählter Port, der nicht gebunden werden kann, bleibt ein Fehler: Eine Bereitstellung, die schon Mosquitto oder EMQX betreibt, hat nichts, worauf sie das richten könnte, und einen zweiten Broker neben einem bereits vorhandenen zu starten ist kein sicherer Standard, den man erraten sollte.
+HotLoop kann seit 4.11.0 einen eigenen MQTT-Broker im selben Prozess betreiben, sodass eine kleine HotLoop-Installation auf einer einzigen Maschine nichts Zusätzliches bereitstellen muss. Er ist standardmäßig eingeschaltet (`HOTLOOP_BROKER_ENABLED`), im Binary und im Helm-Chart. Er lauscht auf :1883 (in den Helm-Charts veröffentlicht der Service immer 1883 und, mit TLS, 8883 als `broker.service.port` und `broker.tls.service.port` und zeigt auf die benannten Ports des Containers, sodass ein Pod im Netz des Knotens, der mit `broker.port` woanders lauschen muss, weil der Knoten schon einen Broker auf 1883 betreibt, weiterhin unter `<release>-broker:1883` erreichbar ist); belegt ein anderer Broker auf der Maschine diesen Port, bleibt der eingebettete Broker untätig und sagt das im Log, und HotLoop startet (setzen Sie `HOTLOOP_BROKER_LISTEN_ADDR` auf eine freie Adresse oder schalten Sie ihn aus). Ein von Ihnen gewählter Port, der sich nicht binden lässt, bleibt ein Fehler: Eine Installation, die schon Mosquitto oder EMQX betreibt, hat hier nichts, worauf sie das zeigen könnte, und einen zweiten Broker neben einem vorhandenen zu starten ist kein Standardwert, den man einfach annehmen darf.
 
 ## Warum es ihn gibt
 
@@ -60,11 +60,15 @@ Anders als das STARTTLS-Upgrade einer einzelnen Verbindung beim SMTP-Kanal ist d
 
 Dieses Paket erzeugt kein eigenes Zertifikat, weder selbstsigniert noch anderweitig, weil nachgelagert niemand einem selbst erfundenen vertrauen würde, daher stellt der Betreiber immer ein echtes Zertifikat bereit (aus einer internen CA, `cert-manager` oder jeder anderen Quelle).
 
+## Aus- und einschalten
+
+Ein Administrator schaltet ihn unter Einstellungen, Integrierte Dienste, oder mit MCPs `save_settings` (`ui.brokerEnabled`, true oder false) aus oder wieder ein. Aus schließt den MQTT-Port und trennt jeden Client, und die Geräte, die über den Broker kamen, lesen schlecht und melden, dass ihr Broker hier nicht läuft; ein öffnet ihn wieder mit einer neuen internen Anmeldung, die Erkennung hört wieder zu, und diese Geräte verbinden sich ohne Neustart neu. Die in HotLoop angelegten Anmeldungen bleiben erhalten. Die Wahl wird in der Datenbank gespeichert, hat Vorrang vor `HOTLOOP_BROKER_ENABLED` und übersteht einen Neustart und ein Upgrade; die Variable ist nur der Standard für eine Installation, die nie gewählt hat. Der Eintrag zeigt, ob er läuft, und wenn er an ist und nicht läuft, warum (sein Port ist von einem anderen Broker auf der Maschine belegt). Jede Änderung steht mit dem Urheber im Systemprotokoll.
+
 ## Konfiguration
 
 | Variable | Standard | <span class="sr-only">Details</span> |
 |---|---|---|
-| `HOTLOOP_BROKER_ENABLED` | `false` | Die Funktion ist aus, bis dies gesetzt wird |
+| `HOTLOOP_BROKER_ENABLED` | `true` | Im Binary und im Chart an; `false` schaltet den Broker aus. Eine in den Einstellungen getroffene Wahl hat Vorrang |
 | `HOTLOOP_BROKER_LISTEN_ADDR` | `:1883` | Der TCP-Listener im Klartext |
 | `HOTLOOP_BROKER_TLS_ENABLED` | `false` | Fügt einen zweiten, unabhängigen TLS-Listener hinzu |
 | `HOTLOOP_BROKER_TLS_LISTEN_ADDR` | `:8883` | Wird nur verwendet, wenn TLS aktiviert ist |

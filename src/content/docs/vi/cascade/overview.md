@@ -9,7 +9,7 @@ Cascade giúp nhà máy trò chuyện với mọi hệ thống khác. Một báo
 
 ## Những gì nó không làm
 
-**Nó không ghi vào thiết bị của bạn.** Cascade chỉ đọc và đăng ký theo dõi. Mọi thứ làm van chuyển động hay đổi giá trị đặt đều đi qua cổng ghi của HotLoop, nên kiểm toán của cổng thấy mọi lần ghi, bất kể quy trình nào khởi động nó. Một công cụ quy trình có cửa sau vào PLC là cách khiến nhật ký kiểm toán không còn trung thực.
+**Nó không ghi vào thiết bị của bạn.** Cascade chỉ đọc và đăng ký theo dõi. Mọi thứ làm van chuyển động hay đổi giá trị đặt đều đi qua Safe writes của HotLoop, nên kiểm toán của Safe writes thấy mọi lần ghi, bất kể quy trình nào khởi động nó. Một công cụ quy trình có cửa sau vào PLC là cách khiến nhật ký kiểm toán không còn trung thực.
 
 **Nó không chạy JavaScript trong các trường của bạn.** Biểu thức trường dùng expr, cùng ngôn ngữ nhỏ mà các tự động hóa của HotLoop dùng. Chúng không thể chạm vào hệ điều hành, mạng hay hệ thống tệp, và luôn kết thúc. JavaScript chỉ có ở đúng một nơi, bước Code, và nó chạy trong một tiến trình riêng bị nhốt, không có bí mật, không có mạng, không có hệ thống tệp. Giữ nó ngoài mọi trường khác cũng là giữ việc thực thi mã từ xa ngoài các trường đó.
 

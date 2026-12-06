@@ -9,9 +9,9 @@ HotLoop 直接读取并控制各代 Shelly 设备，发现 ONVIF 摄像头并提
 
 ## 变更内容
 
-- **各代 Shelly。** Gen2 及以后通过 RPC 加实时 websocket，变化和按键在发生的那一刻就到达，Gen1 则通过它自己的 HTTP 接口。按键记录在设备名下的日志簿中。参见 SHELLY.md。
-- **ONVIF 摄像头。** 在网络上发现摄像头（WS-Discovery），读取每台设备的信息、每个媒体配置文件的视频流和快照地址（Media 和 Media2）、平移、俯仰和变焦，以及摄像头自身的事件，作为标签和日志簿行。配置文件的当前画面只需一个路由即可获取。参见 ONVIF.md。
-- **通过 Firmata 连接的 Arduino。** USB 串口或 TCP，数字和模拟引脚、PWM、舵机和 I2C 设备都作为标签。参见 FIRMATA.md。
+- **各代 Shelly。** Gen2 及以后通过 RPC 加实时 websocket，变化和按键在发生的那一刻就到达，Gen1 则通过它自己的 HTTP 接口。按键记录在设备名下的日志簿中。参见 [Shelly devices](/zh-hans/iot/shelly/)。
+- **ONVIF 摄像头。** 在网络上发现摄像头（WS-Discovery），读取每台设备的信息、每个媒体配置文件的视频流和快照地址（Media 和 Media2）、平移、俯仰和变焦，以及摄像头自身的事件，作为标签和日志簿行。配置文件的当前画面只需一个路由即可获取。参见 [ONVIF cameras](/zh-hans/iot/onvif/)。
+- **通过 Firmata 连接的 Arduino。** USB 串口或 TCP，数字和模拟引脚、PWM、舵机和 I2C 设备都作为标签。参见 [Arduino I/O](/zh-hans/iot/firmata/)。
 - **任意长度的 OPC UA 密码。** 超过 64 字节的密码现在按规范的要求（RsaEncryptedSecret，第 4 部分，7.40.4）通过 OPC UA 从客户端发送到服务器，较旧的服务器仍然可以登录。已对照 OPC Foundation 自己的协议栈验证。参见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/)。
 - **慢速链路不再把节点钉在磁盘上。** 取走磁盘最后一部分的那一轮，现在会把随后进来的数据从内存发送，因此慢速链路后面的转发队列会清空，节点离开磁盘，而不是每次轮询都执行 fsync。
 - **`--version` 会说明提交。** 每个镜像除版本外，还会说明它是从哪个提交构建的。

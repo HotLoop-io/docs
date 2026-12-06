@@ -190,13 +190,20 @@ volume.
 
 ## Restoring a backup
 
-**Restore is deliberately not an API endpoint.** Automating "restore now" as
-a live, network-triggerable action against a database that may be serving
-production traffic is a real hazard, one wrong click, or one compromised
-admin session, overwrites live data, that this project is not building
-without being explicitly asked to. Restore is a flag on the binary itself,
-run once, by hand, by an operator who has already decided the target
-database is meant to receive it:
+**On a running Gateway, an administrator restores through the API or MCP.**
+`POST /api/backup/{name}/restore` (`backup.restore`, admin-only) and the
+`restore_backup` MCP tool take a name from the backup listing. Every table the
+backup carries is emptied and loaded from it in one transaction, so a backup the
+schema cannot hold, or a failure partway through, leaves the database exactly as
+it was. When it commits, stored device credentials are sealed with this
+HotLoop's key and the runtime reloads onto the restored plant. An optional body,
+`{"keepUnreadableCredentials": true}`, restores a backup whose credentials are
+sealed with a key this HotLoop does not have; each such device then asks for its
+credentials again. The sessions table is part of the backup, so the people signed
+in come back as they were when it was taken.
+
+On a new box, or with nothing running, the same restore is a flag on the binary,
+run once, against a freshly migrated, empty database:
 
 ```sh
 hotloop --restore-from=/data/backups/20260918T220000Z
@@ -211,10 +218,11 @@ What this does, in order:
    a newer schema than this database's, or one with a table or column this
    version no longer has. Both are checked before a single row is loaded. See
    "Restoring onto a different version" below.
-3. **Refuses if any target table already has data** beyond what `Migrate`
-   itself just seeded (the one `history_mode` row in `settings`), restore only ever runs against a database with nothing in it yet. This is
-   the safety check: a table with even one existing row stops the whole
-   restore before any `COPY FROM STDIN` runs.
+3. **The flag refuses if any target table already has data** beyond what
+   `Migrate` itself just seeded (the one `history_mode` row in `settings`), so a
+   table with even one existing row stops the whole restore before any
+   `COPY FROM STDIN` runs. The API route is the way to restore over a database
+   that holds data.
 4. Loads every table, in dependency order, inside a single transaction, into
    the columns the manifest names.
 5. Resets the backing sequence for every table with a `bigserial` primary
@@ -364,11 +372,15 @@ keeps what its own migrations decided. Sequences come out right on both: on
 Postgres `fixSequences` moves them, and SQLite's AUTOINCREMENT moves itself
 past any id restored into it.
 
+## Switching it off and on
+
+An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.backupEnabled`, true or false). Off stops the schedule and the Run backup button (the backup routes answer that backups are switched off); on starts a new schedule from that moment. The backups already taken stay on the volume either way. The choice is kept in the database, wins over `HOTLOOP_BACKUP_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (a backup could not start). Every change is on the record in the system log with who made it.
+
 ## Configuration
 
 | Variable | Default | <span class="sr-only">Details</span> |
 |---|---|---|
-| `HOTLOOP_BACKUP_ENABLED` | `false` | The feature is off, including the API routes, until this is set |
+| `HOTLOOP_BACKUP_ENABLED` | `true` | On in the binary and the chart; `false` turns the schedule and the API routes off. A choice made in Settings wins |
 | `HOTLOOP_BACKUP_DIR` | `/data/backups` | Where backups are written; meant to be a PVC (`backup.persistence` in the chart) |
 | `HOTLOOP_BACKUP_RETAIN` | `7` | Newest N backups kept; `0` or less keeps everything |
 | `HOTLOOP_BACKUP_INTERVAL` | unset | e.g. `24h`; unset means on-demand only |

@@ -43,7 +43,7 @@ Sur un réseau listé, un sondage envoie une question mDNS pour chaque type de s
 
 Une carte indique quand deux trouvailles sont le même boîtier : la MAC mDNS d'un nœud ESPHome et son annonce MQTT, une demande DHCP et un hôte mDNS à la même adresse.
 
-Accepter n'arme rien. Un appareil créé par l'acceptation n'a aucun tag tant que quelqu'un ne les choisit pas, et chaque point qui s'y trouve est en lecture seule tant que quelqu'un ne l'arme pas dans l'éditeur de tags, par la même porte d'écriture que tout le reste. L'adresse de la proposition vient de l'annonce de l'appareil lui-même, et la boîte de dialogue d'acceptation l'affiche pour que vous vérifiiez que c'est bien le boîtier que vous croyez.
+Accepter n'arme rien. Un appareil créé par l'acceptation n'a aucun tag tant que quelqu'un ne les choisit pas, et chaque point qui s'y trouve est en lecture seule tant que quelqu'un ne l'arme pas dans l'éditeur de tags, par les mêmes Safe writes que tout le reste. L'adresse de la proposition vient de l'annonce de l'appareil lui-même, et la boîte de dialogue d'acceptation l'affiche pour que vous vérifiiez que c'est bien le boîtier que vous croyez.
 
 **Ignore** masque une trouvaille et la garde masquée quand elle est entendue de nouveau. **Un-ignore** la ramène.
 

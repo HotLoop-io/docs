@@ -81,10 +81,33 @@ place to look to know what somebody can do.
 Permission strings are `resource.action`, `tags.write`, `alarms.ack`, or a
 resource wildcard, `tags.*`, or the global wildcard `*`.
 
+## Security levels
+
+A role says what a person may do in HotLoop. A **security level** says which
+equipment writes a person may make, the way Ignition does. Levels are named by a
+path, `Authenticated/Roles/Maintenance`, and a person holds a list of them beside
+the role: in **Settings, Users** (Edit, Security levels), or `securityLevels` on
+`POST /api/users` and `PUT /api/users/{username}`. A `PUT` that leaves the field out
+keeps the levels the person has; an empty list takes them away.
+
+A tag can require levels (`writeLevels` on the tag). The server refuses a write to
+it, whatever screen, client or token made it, when the person holds none of
+them: `403`, saying which levels it needs. A held level meets a needed one when it
+is that level or lies below it on its path, so a person who holds
+`Authenticated/Roles/Engineer` meets a check for `Authenticated/Roles`. An account
+with the `*` permission (the admin role) meets every level, so no admin loses
+anything. A Maintenance technician gets exactly the Maintenance writes.
+
+A tag saved without `writeLevels` keeps the ones it has; an empty list clears them.
+The Perspective import sets them from the guards the old screens had
+([Perspective import](/iot/perspective-import/#security-levels)). The levels are in
+the sign-in answer and `GET /api/auth/session`, so a screen can show or hide a
+control; the server is what refuses.
+
 ## Kiosk panels: PIN or badge, and an idle sign-out
 
 On your own computer you are already signed in: you typed your
-password once, and a write goes straight through the write gate and logs you, as
+password once, and a write goes straight through Safe writes and logs you, as
 it always did. Nothing about that changed. A panel on the wall is nobody's
 computer. If it is signed in as `panel-3`, the audit trail says "panel-3 opened
 the valve", which is not an audit trail. So a panel signs a person in with a PIN
@@ -444,7 +467,7 @@ deployments of unreleased builds.
 ## What the audit trail records
 
 Every write already went through `write_audit` with an `actor` column, see
-the write gate in the main README. That column now comes from the session,
+Safe writes in the main README. That column now comes from the session,
 not a header, and at a kiosk panel the session is the person who signed in with
 their PIN or badge:
 

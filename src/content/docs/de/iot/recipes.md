@@ -70,13 +70,13 @@ Bevor auch nur ein Wert irgendwohin geht:
 - Die Vorbedingung wird gegen das Werk ausgewertet, wie es jetzt ist.
 - Jeder Datenausdruck wird ausgewertet. Einer, der fehlschlägt, lehnt das Rezept ab; ein Ziel wird nie ohne den Wert gesendet, den es haben sollte.
 - Nichts anderes in diesem Prozess darf auf eine seiner Entitäten schreiben (unten).
-- **Jedes Ziel wird den eigenen Prüfungen des Schreib-Gates vorgelegt**, denselben, auf die sein Schreibzugriff treffen wird: Schreiben an, das Tag beschreibbar, der Wert im Bereich des Tags, die Entität aktiviert und mit dem Wert einverstanden (ihre Schrittweite, ihre Optionen, ein Regelkreis in Handbetrieb für seinen Ausgang), das Gerät verbunden. `Services.Check`, was für ein Tag `runtime.Manager.CheckWrite` ist. Es wird nichts geschrieben oder protokolliert.
+- **Jedes Ziel wird den eigenen Prüfungen von Safe writes unterzogen**, denselben, auf die sein Schreibzugriff treffen wird: Schreiben an, das Tag beschreibbar, der Wert im Bereich des Tags, die Entität aktiviert und mit dem Wert einverstanden (ihre Schrittweite, ihre Optionen, ein Regelkreis im Handbetrieb für ihren Ausgang), das Gerät verbunden. `Services.Check`, was für ein Tag `runtime.Manager.CheckWrite` ist. Es wird nichts geschrieben oder protokolliert.
 
 **Schlägt irgendetwas fehl, wird das ganze Rezept abgelehnt und nichts geschrieben.** Nicht die ersten zehn Ziele und dann eine Ablehnung. Nichts. Und Sie bekommen jeden Grund, nicht nur den ersten: Ein Bediener, dem ein Problem genannt wird, behebt es und bekommt das nächste genannt, und ein Rezept mit vierzig Zielen sollte in einem Zug repariert werden. Jedes Ziel sagt, was es war: `would_write`, `refused` mit den Worten des Gates oder `not_sent`.
 
 ### 2. In Reihenfolge geschrieben, eine Aufruf-ID, nie zurückgerollt
 
-Dann gehen die Ziele der Reihe nach hinaus, jedes über `Services.Call` und damit über `runtime.Manager.Write`, das eine Schreib-Gate. Es gibt keine Seitentür. Jeder Schreibzugriff trägt die **Aufruf-ID** der Anwendung, sodass die ganze Anwendung `GET /api/writes?call=<id>` ist, im Prüfpfad, neben jedem anderen Schreibzugriff, den das Werk je angenommen hat.
+Dann gehen die Ziele der Reihe nach hinaus, jedes über `Services.Call` und damit über `runtime.Manager.Write`, also über Safe writes. Es gibt keine Seitentür. Jeder Schreibzugriff trägt die **Aufruf-ID** der Anwendung, sodass die ganze Anwendung `GET /api/writes?call=<id>` ist, im Prüfpfad, neben jedem anderen Schreibzugriff, den die Anlage je gemacht hat.
 
 Eine Prüfung kann bestehen, und der Schreibzugriff schlägt einen Moment später trotzdem fehl. Eine SPS beantwortet einen Schreibzugriff mit einer Ausnahme. Ein Kabel wird herausgetreten. Jemand entschärft ein Tag zwischen Prüfung und Schreibzugriff. **Das erste Ziel, das nicht durchgeht, stoppt die Anwendung.** Die danach werden nicht gesendet und tragen `skipped`.
 
@@ -168,7 +168,7 @@ Eine Regel oder ein Skript wendet eines mit einem `apply_recipe`-Schritt an (sie
 
 Es wendet es als die Regel, `automation:<id>`, oder das Skript, `script:<id>`, an, mit der Quelle dieses Laufs bei jedem Schreibzugriff, und das Elternteil der Anwendung ist der Lauf. Der Schritt schlägt fehl, sofern nicht jedes Ziel geschrieben wurde; ein unbestätigter Wert lässt ihn nicht fehlschlagen, und das Ablaufprotokoll sagt `NOT confirmed by read-back`. Der Probelauf eines Skripts prüft das Rezept ebenfalls.
 
-Über MCP zeigt `list_recipes` jedes Rezept mit seinen Zielen und Parametern, `validate_recipe` fragt, ob eines jetzt angewendet würde, und `apply_recipe` wendet es an, mit einem **erforderlichen** Grund. Die Schreibzugriffe eines Agenten tragen die Quelle `mcp`, sodass das Gate für jeden davon gilt, und bei ausgeschalteten Schreibzugriffen (`HOTLOOP_ALLOW_WRITES`) wird `apply_recipe` abgelehnt, bevor irgendetwas geprüft wird. Siehe [Agentenzugriff](/de/iot/mcp/#rezepte).
+Über MCP zeigt `list_recipes` jedes Rezept mit seinen Zielen und Parametern, `validate_recipe` fragt, ob eines jetzt angewendet würde, und `apply_recipe` wendet es an, mit einem **erforderlichen** Grund. Die Schreibzugriffe eines Agenten tragen die Quelle `mcp`, sodass das Gate für jeden davon gilt, und bei ausgeschalteten Schreibzugriffen (`HOTLOOP_ALLOW_WRITES`) wird `apply_recipe` abgelehnt, bevor irgendetwas geprüft wird. Siehe [Agentenzugriff](/de/iot/mcp/#recipes).
 
 ## Seine Entität
 
@@ -192,7 +192,7 @@ Rezepte, jede Version und jede Anwendung sind in den Backups und kommen genau so
 
 ## Die API
 
-[Die HTTP-API](/de/iot/api/#rezepte) hat jede Route. Kurz:
+[Die HTTP-API](/de/iot/api/#recipes) hat jede Route. Kurz:
 
 | <span class="sr-only">Details</span> | <span class="sr-only">Details</span> |
 |---|---|

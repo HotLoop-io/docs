@@ -9,9 +9,9 @@ HotLoop đọc và điều khiển trực tiếp thiết bị Shelly ở mọi t
 
 ## Có gì thay đổi
 
-- **Shelly, mọi thế hệ.** Gen2 trở lên qua RPC với websocket trực tiếp, nên một thay đổi và một lần nhấn nút đến ngay khoảnh khắc chúng xảy ra, còn Gen1 qua giao diện HTTP riêng của nó. Một lần nhấn nút được ghi vào nhật ký dưới thiết bị. Xem SHELLY.md.
-- **Camera ONVIF.** Tìm camera trên mạng (WS-Discovery), đọc thông tin của từng thiết bị, địa chỉ luồng và ảnh chụp của mọi hồ sơ media (Media và Media2), xoay, nghiêng và thu phóng, cùng các sự kiện riêng của camera dưới dạng tag và dòng nhật ký. Hình ảnh hiện tại của một hồ sơ chỉ cách một route. Xem ONVIF.md.
-- **Arduino qua Firmata.** USB nối tiếp hoặc TCP, với chân số và chân tương tự, PWM, servo và thiết bị I2C dưới dạng tag. Xem FIRMATA.md.
+- **Shelly, mọi thế hệ.** Gen2 trở lên qua RPC với websocket trực tiếp, nên một thay đổi và một lần nhấn nút đến ngay khoảnh khắc chúng xảy ra, còn Gen1 qua giao diện HTTP riêng của nó. Một lần nhấn nút được ghi vào nhật ký dưới thiết bị. Xem [Shelly devices](/vi/iot/shelly/).
+- **Camera ONVIF.** Tìm camera trên mạng (WS-Discovery), đọc thông tin của từng thiết bị, địa chỉ luồng và ảnh chụp của mọi hồ sơ media (Media và Media2), xoay, nghiêng và thu phóng, cùng các sự kiện riêng của camera dưới dạng tag và dòng nhật ký. Hình ảnh hiện tại của một hồ sơ chỉ cách một route. Xem [ONVIF cameras](/vi/iot/onvif/).
+- **Arduino qua Firmata.** USB nối tiếp hoặc TCP, với chân số và chân tương tự, PWM, servo và thiết bị I2C dưới dạng tag. Xem [Arduino I/O](/vi/iot/firmata/).
 - **Mật khẩu OPC UA có độ dài bất kỳ.** Mật khẩu trên 64 byte nay đi qua OPC UA đúng như đặc tả yêu cầu (RsaEncryptedSecret, phần 4, 7.40.4), từ client đến server, và các server cũ hơn vẫn đăng nhập được. Đã được kiểm chứng với chính stack của OPC Foundation. Xem [Máy chủ OPC UA](/vi/edge/opc-ua-server/).
 - **Đường truyền chậm không còn ghim nút vào đĩa của nó.** Lượt lấy phần cuối của đĩa nay gửi từ bộ nhớ những gì đến sau nó, nên hàng đợi chuyển tiếp sau một đường truyền chậm được làm rỗng và nút rời khỏi đĩa thay vì fsync ở mỗi lần thăm dò.
 - **`--version` nêu commit.** Mỗi image nêu commit mà nó được dựng từ đó, bên cạnh phiên bản của nó.

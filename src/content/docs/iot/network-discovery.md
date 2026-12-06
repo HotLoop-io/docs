@@ -70,7 +70,7 @@ its MQTT announcement, a DHCP request and an mDNS host on the same address.
 
 Accepting arms nothing. A device accepting makes has no tags until somebody
 picks them, and every point on it is read-only until somebody arms it in the
-tag editor, through the same write gate as everything else. The address in the
+tag editor, through the same Safe writes as everything else. The address in the
 proposal came from the device's own announcement, and the accept dialog shows
 it so you can check it's the box you think it is.
 

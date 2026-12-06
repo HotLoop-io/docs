@@ -55,13 +55,21 @@ Ein Benutzer kann statt einer Rolle eine ausdrückliche `permissions`-Liste beko
 
 Berechtigungen haben die Form `resource.action`, `tags.write`, `alarms.ack`, oder einen Ressourcen-Platzhalter, `tags.*`, oder den globalen Platzhalter `*`.
 
+## Sicherheitsstufen
+
+Eine Rolle sagt, was eine Person in HotLoop tun darf. Eine **Sicherheitsstufe** sagt, welche Anlagenschreibzugriffe eine Person machen darf, wie bei Ignition. Stufen werden durch einen Pfad benannt, `Authenticated/Roles/Maintenance`, und eine Person hat neben der Rolle eine Liste davon: unter **Einstellungen, Benutzer** (Bearbeiten, Sicherheitsstufen) oder `securityLevels` bei `POST /api/users` und `PUT /api/users/{username}`. Ein `PUT`, das das Feld weglässt, behält die Stufen der Person; eine leere Liste nimmt sie weg.
+
+Ein Tag kann Stufen verlangen (`writeLevels` am Tag). Der Server lehnt einen Schreibzugriff darauf ab, egal welcher Bildschirm, Client oder Token ihn macht, wenn die Person keine davon hat: `403`, mit der Angabe, welche Stufen nötig sind. Eine gehaltene Stufe erfüllt eine verlangte, wenn sie diese Stufe ist oder auf ihrem Pfad darunter liegt, sodass jemand, der `Authenticated/Roles/Engineer` hält, eine Prüfung auf `Authenticated/Roles` erfüllt. Ein Konto mit der Berechtigung `*` (die Administratorrolle) erfüllt jede Stufe, also verliert kein Administrator etwas. Ein Wartungstechniker bekommt genau die Wartungs-Schreibzugriffe.
+
+Ein Tag, das ohne `writeLevels` gespeichert wird, behält die, die es hat; eine leere Liste löscht sie. Der Perspective-Import setzt sie aus den Schutzbedingungen der alten Bildschirme ([Perspective import](/de/iot/perspective-import/#sicherheitsstufen)). Die Stufen stehen in der Anmeldeantwort und in `GET /api/auth/session`, sodass ein Bildschirm ein Bedienelement zeigen oder verbergen kann; der Server ist es, der ablehnt.
+
 ## Kiosk-Bedienfelder: PIN oder Ausweis und automatische Abmeldung
 
-Auf Ihrem eigenen Rechner sind Sie bereits angemeldet: Sie haben Ihr Passwort einmal eingegeben, und ein Schreibzugriff geht direkt durch das Schreibtor und wird Ihnen zugeordnet, wie immer. Daran hat sich nichts geändert. Ein Bedienfeld an der Wand ist niemandes Rechner. Wäre es als `panel-3` angemeldet, stünde im Audit-Trail „panel-3 hat das Ventil geöffnet“, und das ist kein Audit-Trail. Deshalb meldet ein Bedienfeld eine Person mit PIN oder Ausweis an, jeder Schreibzugriff gehört dieser Person, und das Bedienfeld meldet sie ab, wenn es niemand berührt.
+Auf Ihrem eigenen Rechner sind Sie bereits angemeldet: Sie haben Ihr Passwort einmal getippt, und ein Schreibzugriff geht direkt durch Safe writes und protokolliert Sie, wie immer. Daran hat sich nichts geändert. Ein Panel an der Wand ist niemandes Rechner. Ist es als `panel-3` angemeldet, sagt der Audit-Trail „panel-3 hat das Ventil geöffnet“, und das ist kein Audit-Trail. Deshalb meldet ein Panel eine Person per PIN oder Ausweis an, jeder Schreibzugriff gehört dieser Person, und das Panel meldet sie ab, wenn es niemand berührt.
 
 ### Was der Operator sieht
 
-Ein Bedienfeld ist ein physischer Bildschirm: HotLoop, geöffnet unter `/?screen=<name>` (siehe [HotLoop Glass](/de/iot/dashboards/#rollen-und-bildschirme)). Solange niemand angemeldet ist, zeigt es ein einziges Feld, „PIN oder Ausweis“, und nichts von der Anlage. PIN eintippen und Enter drücken, oder den Ausweis scannen. Das Bedienfeld öffnet seine Glass-Bildschirmseite, mit dem Namen der angemeldeten Person und einer Schaltfläche **Abmelden** in der Ecke, weil die Kopfzeile, die das sonst anzeigen würde, auf einem Bedienfeld fehlt. Ein Druck auf eine Schreib-Schaltfläche fragt wie überall nach Bestätigung und Grund, und der Schreibzugriff wird dieser Person zugeordnet.
+Ein Bedienfeld ist ein physischer Bildschirm: HotLoop, geöffnet unter `/?screen=<name>` (siehe [HotLoop Glass](/de/iot/dashboards/#roles-and-screens)). Solange niemand angemeldet ist, zeigt es ein einziges Feld, „PIN oder Ausweis“, und nichts von der Anlage. PIN eintippen und Enter drücken, oder den Ausweis scannen. Das Bedienfeld öffnet seine Glass-Bildschirmseite, mit dem Namen der angemeldeten Person und einer Schaltfläche **Abmelden** in der Ecke, weil die Kopfzeile, die das sonst anzeigen würde, auf einem Bedienfeld fehlt. Ein Druck auf eine Schreib-Schaltfläche fragt wie überall nach Bestätigung und Grund, und der Schreibzugriff wird dieser Person zugeordnet.
 
 Nach Ablauf der Inaktivitätsgrenze, ohne dass jemand den Bildschirm berührt, meldet das Bedienfeld die Person ab und kehrt zum PIN-Feld zurück. Der Server erzwingt das zusätzlich zur Seite: Eine Kiosk-Sitzung, die so lange inaktiv war, wird gelöscht, und ein danach mit ihrem Cookie gesendeter Schreibzugriff wird mit `401` abgelehnt, sodass das Schließen der Seite oder eine hängende Seite niemanden angemeldet zurücklässt. Muss das Bedienfeld mit einem Passwort bedient werden, ist „Passwort verwenden“ unter dem Feld die gewöhnliche Anmeldung, mit den üblichen 12 Stunden und ohne Inaktivitätsgrenze, weil es die eigene Anmeldung einer Person ist.
 
@@ -113,7 +121,7 @@ Ein falsches Passwort oder eine falsche PIN wird gegen das **Konto** gezählt, a
 
 Nur admin. In der Oberfläche unter **Einstellungen, Benutzer**: jedes Konto mit Rolle, ob es aktiv ist, und wann es sich zuletzt angemeldet hat, mit Benutzer hinzufügen, Bearbeiten (Rolle und Abschalten), Neues Passwort und Löschen. Für jemanden ohne `users.manage` wird nichts gezeichnet, auch nicht, wenn die Authentifizierung aus ist. Ein Konto, dessen Berechtigungen einzeln aufgelistet wurden, erscheint als `custom` mit der Anzahl, und Bearbeiten behält die Liste, außer Sie wählen eine Rolle, die sie ersetzt. Dasselbe über die REST-API:
 
-Ein Passwort hat 8 bis 72 Bytes: 72 ist bcrypts eigene Grenze, und ein längeres wird mit entsprechendem Hinweis abgelehnt. Es funktioniert genauso über OPC UA (siehe [OPC-UA-Server](/de/edge/opc-ua-server/#wer-sich-anmelden-darf)); in früheren Versionen konnte sich ein Passwort über 64 Bytes hier anmelden und dort nicht.
+Ein Passwort hat 8 bis 72 Bytes: 72 ist bcrypts eigene Grenze, und ein längeres wird mit entsprechendem Hinweis abgelehnt. Es funktioniert genauso über OPC UA (siehe [OPC-UA-Server](/de/edge/opc-ua-server/#who-may-log-in)); in früheren Versionen konnte sich ein Passwort über 64 Bytes hier anmelden und dort nicht.
 
 ```sh
 # List
@@ -219,7 +227,7 @@ Vor 4.15.1 konnte jeder angemeldete Benutzer gespeicherte Gerätezugangsdaten ü
 
 ## Was der Audit-Trail festhält
 
-Jeder Schreibzugriff ging schon durch `write_audit` mit einer Spalte `actor`, siehe das Schreibtor im Haupt-README. Diese Spalte stammt jetzt aus der Sitzung, nicht aus einem Header, und an einem Kiosk-Bedienfeld ist die Sitzung die Person, die sich mit PIN oder Ausweis angemeldet hat:
+Jeder Schreibzugriff ging schon durch `write_audit` mit einer Spalte `actor`, siehe Safe writes im Haupt-README. Diese Spalte kommt jetzt aus der Sitzung, nicht aus einem Header, und an einem Kiosk-Panel ist die Sitzung die Person, die sich mit ihrer PIN oder ihrem Ausweis angemeldet hat:
 
 ```
 > write_tag tag=press-01/Zone1_Temp value=99 reason="testing"
@@ -251,4 +259,3 @@ Es ist aus, solange kein öffentlicher Schlüssel konfiguriert ist, und dann fun
 Was eine gute Assertion bewirkt: Die Person bekommt hier einen Benutzer, sobald das Dashboard das erste Mal für sie bürgt (benannt nach ihrer Adresse, ohne Passwort, sodass nichts zu erraten ist), die Rolle des Benutzers folgt bei jeder Anfrage dem, was das Dashboard gesendet hat, und der Audit-Trail nennt sie. Was eine schlechte bewirkt: 401, und sie wird nicht stillschweigend zugunsten eines zufällig vorhandenen Sitzungs-Cookies beiseitegelegt. Abgelehnt werden eine falsche Signatur, jeder Algorithmus außer ES256, ein abgelaufenes oder noch nicht gültiges Token, eines, das länger als zehn Minuten lebt, ein falscher Aussteller, die Audience einer anderen App oder eines anderen Tenants, ein Tenant-Claim, der der Audience widerspricht, eine Rolle, die keine der unseren ist, und ein Name ohne Adresse.
 
 Ein lokaler admin behält das letzte Wort über jemanden, den das Dashboard hereingelassen hat: Deaktivieren Sie den Benutzer, und er bleibt draußen, und geben Sie ihm eine ausdrückliche Berechtigungsliste, und er behält sie. Schreibzugriffe brauchen weiterhin die eigenen Schreibschalter des Pods; eine Assertion erweitert sie nie. Das Abmelden von einer vom Dashboard erzeugten Sitzung beendet sie nicht: Der Zugriff endet bei der nächsten Anfrage, die das Dashboard nicht mehr signiert.
-

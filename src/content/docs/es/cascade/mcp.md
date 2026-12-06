@@ -54,7 +54,7 @@ Una petición sin clave, con una incorrecta, con una revocada o caducada, o cuya
 
 `PATCH /settings` no conoce ninguno de los dos, así que un agente que puede editar los ajustes sigue sin poder volver a activar las escrituras.
 
-**Nunca escribe en los equipos.** `run_workflow` inicia una ejecución real, y lo que sus pasos hagan a los sistemas a los que llaman depende de los pasos. Todo lo que mueve una válvula o cambia una consigna pasa por la puerta de escritura de HotLoop, de modo que la auditoría de esa puerta lo ve, quien sea que iniciara el flujo de trabajo.
+**Nunca escribe en los equipos.** `run_workflow` inicia una ejecución real, y lo que sus pasos hagan a los sistemas a los que llaman depende de los pasos. Todo lo que mueve una válvula o cambia una consigna pasa por Safe writes de HotLoop, así que su auditoría lo ve, quien sea que haya iniciado el flujo de trabajo.
 
 ## Qué dice el registro de auditoría
 

@@ -78,11 +78,11 @@ Cửa sổ thời gian tính tương đối so với lúc lần chạy diễn ra
 
 Mỗi tag có một dòng cho mọi bucket, kể cả bucket không có gì bên trong. Báo cáo không bao giờ bỏ qua giờ mà cảm biến im lặng, vì một báo cáo lặng lẽ bỏ dòng đó sẽ trông giống báo cáo của một cảm biến không có gì để nói. Mỗi dòng nêu đúng khoảng mà nó bao phủ (`period_start` và `period_end`, kèm độ lệch UTC), nên một ngày 23 giờ hiện ra đúng là 23 giờ.
 
-## Phép tổng hợp và quy tắc chất lượng
+## Tổng hợp và chất lượng đọc
 
 Các phép tổng hợp là `min`, `max`, `avg`, `first` (số đọc sớm nhất trong kỳ theo dấu thời gian), `last` (số đọc muộn nhất) và `count`.
 
-Báo cáo tuân theo quy tắc chất lượng, cùng quy tắc mà biểu đồ xu hướng tuân theo, nên báo cáo và xu hướng trong cùng một giờ khớp nhau. Một số đọc không có giá trị số (số đọc kiểu chuỗi) cũng bị loại. Không có công tắc cho việc này: một giá trị trung bình lặng lẽ trộn vào các số đọc mà chính historian đã đánh dấu là không đáng tin còn tệ hơn một báo cáo nói rõ nó đã không dùng bao nhiêu số đọc.
+Báo cáo theo chất lượng đọc, cùng loại mà biểu đồ xu hướng theo, nên báo cáo và xu hướng của cùng một giờ khớp nhau. Một lần đọc không có giá trị số (lần đọc dạng chuỗi) cũng bị loại. Không có công tắc cho việc này: một giá trị trung bình lặng lẽ trộn vào những lần đọc mà chính historian đã đánh dấu là không đáng tin còn tệ hơn một báo cáo nói rõ nó đã bỏ qua bao nhiêu lần đọc.
 
 Vì vậy mỗi dòng có một cột `excluded`: số số đọc trong kỳ đó bị loại. `count` là số đã dùng. Bản ghi lần chạy và email mang các tổng số.
 

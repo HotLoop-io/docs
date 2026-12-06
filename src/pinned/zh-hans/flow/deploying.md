@@ -3,6 +3,10 @@ title: "部署 Flow"
 description: "用 Helm 在 Kubernetes 上部署 Flow，在装有 Podman 和 Quadlet 的机器上部署，或直接 podman run，另附备份和您绝不能丢失的那一个密钥。"
 ---
 
+:::note[也涵盖即将推出的内容]
+本页也涉及一些比最新版本 HotLoop Flow {{flow}} 更新的内容。其中一部分可能不在您已安装的版本里。[发行说明](/zh-hans/releases/)说明了有哪些变化。
+:::
+
 三种入口，都用同一个镜像 `ghcr.io/hotloop-io/hotloop-flow`，为 amd64 和 arm64 构建：
 
 | 您拥有 | 使用 |
@@ -119,12 +123,12 @@ Flow 在启动时读取容器的内存限制，并要求 Go 运行时把堆保�
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | 空，空，空，`token`，空，`token` | 把一个流程文件推送到租户在 EmberNet 中运行的每个 Flow 安装，并在每一个之后做检查（[推送到租户的工作站](/zh-hans/flow/stations/)）。仪表板、租户和两个 Secret 名称这四个值要么全部设置，要么都不设置；只设置其中一部分的渲染会被拒绝。每个 Secret 保存一个令牌并作为文件挂载，绝不放进 ConfigMap。部署令牌是工作站接受的那个，需要 `flows.read`、`flows.write` 和 `status.read`。 |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | 空，`url`，`flow`，`15s`，ttl 的三分之一，`5s` | 一个故障转移对：两个安装共享 PostgreSQL 中的一份租约，一个写入设备，另一个在接管之前扣留它的写入（[基于租约的热备](/zh-hans/flow/failover/)）。在指定 Secret 名称之前关闭。该 Secret 的键中保存 PostgreSQL URL，并作为文件挂载，绝不放进 ConfigMap。 |
 | `audit.maxBytes`, `audit.keep` | 16 MiB，`4` | `/data/audit.log` 何时轮转，以及在它旁边保留多少个已轮转的文件。 |
-| `tests.gate`, `tests.timeout` | 关闭，`2m` | `true` 会拒绝流程未通过 `/data/flows.test.yaml` 的部署。默认关闭，因为没人要求的门禁会在凌晨 3 点以一个值班人员从没听说过的理由让部署失败。 |
-| `discovery.enabled`, `discovery.allowedCIDRs` | 关闭，空 | scan 节点。在列表为空的情况下启用，会拒绝启动。 |
-| `exec.enabled`, `exec.allowedCommands` | 关闭，空 | exec 节点。规则相同。 |
+| `tests.gate`, `tests.timeout` | 开启，`2m` | `true` 会拒绝流程未通过 `/data/flows.test.yaml` 的部署。没有套件时没有可失败的东西，部署照常进行。`false` 不检查直接部署。 |
+| `discovery.enabled`, `discovery.allowedCIDRs` | 开启，私有网段 | 扫描节点，由列表限定范围。指定您自己的网络即可替换它。开启但列表为空时拒绝启动。 |
+| `exec.enabled`, `exec.allowedCommands` | 开启，一份简短的现场工具列表 | exec 节点。指定您自己的命令即可替换该列表。规则相同。 |
 | `files.allowedPaths` | 空 | 文件节点在 `/data` 之外可以访问的额外目录树。 |
 | `secrets.mounts` | 空 | 以只读方式挂载的 Secret，每个为 `{secretName, mountPath}`，用于 tls-config 的文件和 `ew_credentialFiles`。每个路径加入密钥范围，绝不加入文件节点的范围。 |
-| `plugins.enabled` | 关闭 | [插件](/zh-hans/flow/plugins/)。关闭时不渲染任何内容。开启且 `plugins.trustedKeys` 为空时，每个插件都会被拒绝。 |
+| `plugins.enabled` | 开启 | [插件](/zh-hans/flow/plugins/)。开启且 `plugins.trustedKeys` 为空时，每个插件都会被拒绝。 |
 | `plugins.trustedKeys`, `plugins.grants` | 空 | 要信任的发布者密钥，以及每个插件可以按名称使用的内容（`clock`、`random`、`context.flow`、`context.global`）。使用了要求更多权限的插件的流程会使部署失败。 |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | 可以给予任何一个插件节点的最大内存和最长时间。 |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | 空，`/etc/hotloop-flow/plugins`，空 | 插件文件如何到达。没有卷：把它们复制到数据卷上的 `plugins/` 中。卷可以是任何 Kubernetes 卷来源（现有的 claim、ConfigMap、Secret），以只读方式挂载在 `mountPath`，`dir` 跟随其后。 |

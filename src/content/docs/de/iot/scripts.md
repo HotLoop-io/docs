@@ -5,7 +5,7 @@ description: "Einen Ablauf einmal schreiben, benennen und aus Regel, Bildschirm 
 
 Ein Skript ist eine Folge von Schritten mit einem Namen. Der CIP-Zyklus. Das Spülen der Linie. Der Wechsel auf Produkt B. Jedes Werk hat eine Handvoll Abläufe, die es jedes Mal genau gleich fährt, und der Tag, an dem jemand einen in eine vierte Automatisierung kopiert und einen Schritt nur in dreien davon korrigiert, ist der Tag, an dem es Sie erwischt. Also schreiben Sie ihn einmal, geben ihm einen Namen, und alles, was ihn braucht, ruft ihn unter diesem Namen auf: ein Bediener vom Bildschirm Skripte aus, eine Regel mit einem `call_script`-Schritt, ein Agent mit `run_script`, alles Mögliche über `POST /api/services/script/turn_on`.
 
-Ein Skript spricht die Sprache der Automatisierung, läuft auf demselben Ablaufwerk wie die Aktionen einer Regel, und jeder Schreibzugriff, den es macht, geht durch das eine Schreib-Gate. Keine Seitentür. Es hatte nie eine.
+Ein Skript spricht die Automatisierungssprache, läuft auf demselben Ablaufwerk wie die Aktionen einer Regel, und jeder Schreibzugriff, den es macht, geht über Safe writes. Keine Seitentür. Es hatte nie eine.
 
 ## Wie eines aussieht
 
@@ -66,7 +66,7 @@ Der Lauf hält fest, wer ihn angefordert hat (`actor`), wie (`source`) und was i
 
 `POST /api/scripts/{id}/run?dry_run=true`, **Zuerst prüfen** in der Lauf-Schublade oder `run_script` mit `dryRun`. Die Felder werden genauso geprüft, dann wird jeder Schritt gegen das Werk durchlaufen, wie es gerade jetzt ist:
 
-- jedes `write_tag` und `call_service` wird den eigenen Prüfungen des Schreib-Gates vorgelegt (`CheckWrite`, `Services.Check`), demselben Code, den der echte Schreibzugriff ausführt, sodass ein Probelauf nicht Ja zu etwas sagen kann, das der echte Schreibzugriff aus einem Grund ablehnen würde, den der Probelauf nicht geprüft hat. Es wird nichts geschrieben, nichts protokolliert;
+- jedes `write_tag` und `call_service` wird den eigenen Prüfungen von Safe writes unterzogen (`CheckWrite`, `Services.Check`), demselben Code, den der echte Schreibzugriff ausführt, sodass ein Probelauf nicht Ja zu etwas sagen kann, das der echte Schreibzugriff aus einem Grund ablehnen würde, den der Probelauf nicht geprüft hat. Es wird nichts geschrieben, nichts protokolliert;
 - eine `condition` wird jetzt ausgewertet, und eine falsche beendet den Durchlauf dort, wo sie den Lauf beenden würde;
 - ein `set_variable` wird gebunden, sodass die Schritte danach sehen, was sie sehen würden;
 - ein `call_script` durchläuft das Skript, das es aufruft, seine Schritte unter dem Aufruf nummeriert (`3.1`, `3.2`);
@@ -126,7 +126,7 @@ Die Betriebsart eines Laufs wird je Prozess geführt. Zwei Prozesse können im s
 
 ## Die API
 
-Jede Route, ihr Recht und ihre Antworten stehen in [der HTTP-API](/de/iot/api/#skripte).
+Jede Route, ihr Recht und ihre Antworten stehen in [der HTTP-API](/de/iot/api/#scripts).
 
 | Recht | Betrachter | Bediener | Administrator |
 |---|---|---|---|

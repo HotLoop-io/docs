@@ -11,9 +11,9 @@ HotLoop reads and controls Shelly devices of every generation directly, finds ON
 
 ## What changed
 
-- **Shelly, any generation.** Gen2 and later over RPC with a live websocket, so a change and a button press arrive the moment they happen, and Gen1 over its own HTTP interface. A button press is filed in the logbook under the device. See SHELLY.md.
-- **ONVIF cameras.** Find cameras on the network (WS-Discovery), read each one's device information, every media profile's stream and snapshot address (Media and Media2), pan, tilt and zoom, and the camera's own events as tags and logbook lines. A profile's current picture is one route away. See ONVIF.md.
-- **Arduinos over Firmata.** USB serial or TCP, with digital and analog pins, PWM, servos and I2C devices as tags. See FIRMATA.md.
+- **Shelly, any generation.** Gen2 and later over RPC with a live websocket, so a change and a button press arrive the moment they happen, and Gen1 over its own HTTP interface. A button press is filed in the logbook under the device. See [Shelly devices](/iot/shelly/).
+- **ONVIF cameras.** Find cameras on the network (WS-Discovery), read each one's device information, every media profile's stream and snapshot address (Media and Media2), pan, tilt and zoom, and the camera's own events as tags and logbook lines. A profile's current picture is one route away. See [ONVIF cameras](/iot/onvif/).
+- **Arduinos over Firmata.** USB serial or TCP, with digital and analog pins, PWM, servos and I2C devices as tags. See [Arduino I/O](/iot/firmata/).
 - **OPC UA passwords of any length.** Passwords over 64 bytes now go over OPC UA the way the specification asks (RsaEncryptedSecret, part 4, 7.40.4), from the client and to the server, and older servers still sign in. Proven against the OPC Foundation's own stack. See [OPC UA server](/edge/opc-ua-server/).
 - **A slow link no longer pins the node to its disk.** The pass that takes the last of the disk now sends what comes in behind it from memory, so a forward queue behind a slow link empties and the node leaves the disk instead of fsyncing on every poll.
 - **`--version` names the commit.** Every image says the commit it was built from as well as its version.

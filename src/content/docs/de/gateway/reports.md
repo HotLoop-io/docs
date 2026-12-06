@@ -78,11 +78,11 @@ Ein Fenster ist relativ zum Zeitpunkt des Laufs.
 
 Jedes Tag hat eine Zeile für jeden Bucket, auch für Buckets ohne Inhalt. Der Bericht lässt nie die Stunde aus, in der ein Sensor stumm war, denn ein Bericht, der die Zeile stillschweigend wegließe, sähe aus wie der eines Sensors, der nichts zu sagen hatte. Jede Zeile nennt genau den Zeitraum, den sie abdeckt (`period_start` und `period_end`, mit ihren UTC-Versätzen), sodass ein 23-Stunden-Tag auch als solcher erscheint.
 
-## Aggregationen und die Qualitätsregel
+## Aggregationen und Lesequalität
 
 Die Aggregationen sind `min`, `max`, `avg`, `first` (der früheste Messwert des Zeitraums nach Zeitstempel), `last` (der späteste) und `count`.
 
-Berichte folgen der Qualitätsregel, derselben wie das Trenddiagramm, sodass ein Bericht und ein Trend über dieselbe Stunde übereinstimmen. Auch ein Messwert ohne numerischen Wert (ein String-Messwert) bleibt außen vor. Dafür gibt es keinen Schalter: Ein Durchschnitt, der stillschweigend Messwerte einmischt, die der Historian selbst als nicht vertrauenswürdig markiert hat, ist schlimmer als ein Bericht, der sagt, wie viele er nicht verwendet hat.
+Berichte folgen der Lesequalität, derselben, der auch das Trenddiagramm folgt, sodass ein Bericht und ein Trend über dieselbe Stunde übereinstimmen. Ein Messwert ohne Zahlenwert (ein Textwert) wird ebenfalls weggelassen. Dafür gibt es keinen Schalter: Ein Mittelwert, der stillschweigend Werte einmischt, die der Historian selbst als unzuverlässig markiert hat, ist schlimmer als ein Bericht, der sagt, wie viele er nicht verwendet hat.
 
 Jede Zeile trägt deshalb eine Spalte `excluded`: wie viele Messwerte dieses Zeitraums weggelassen wurden. `count` ist, wie viele verwendet wurden. Der Laufeintrag und die E-Mail tragen die Summen.
 

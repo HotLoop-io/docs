@@ -5,6 +5,10 @@ description: "Flow trên Kubernetes với Helm, trên một máy có Podman và 
 editUrl: false
 ---
 
+:::note[Bao gồm cả những gì sắp có]
+Trang này cũng nói về một vài điểm mới hơn HotLoop Flow 2.18.5, bản phát hành mới nhất. Một phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết có gì thay đổi.
+:::
+
 Ba cách vào, đều dùng cùng một image, `ghcr.io/hotloop-io/hotloop-flow`, được xây dựng cho amd64 và arm64:
 
 | Bạn có | Dùng |
@@ -46,7 +50,7 @@ kubectl get secret line3-flows-auth -o jsonpath='{.data.admin-password}' | base6
 
 ```bash
 helm install line3-flows hotloop-flow/hotloop-flow \
-  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   --set hotloopFlow.credentialSecret="$(openssl rand -hex 32)"
 ```
 
@@ -121,12 +125,12 @@ Trên một pod bạn tự chạy, gắn PEM và đặt `HOTLOOP_FLOW_ASSERTION_
 | `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | trống, trống, trống, `token`, trống, `token` | Đẩy một tệp luồng tới mọi bản cài Flow mà tenant chạy trong EmberNet, có kiểm tra sau mỗi bản ([Đẩy tới các trạm của một tenant](/vi/flow/stations/)). Cả bốn giá trị, bảng điều khiển, tenant và hai tên Secret, được đặt hoặc không giá trị nào; một lần render với một số trong đó bị từ chối. Mỗi Secret chứa một token và được gắn như tệp, không bao giờ đặt vào ConfigMap. Token triển khai là cái các trạm chấp nhận và cần `flows.read`, `flows.write` và `status.read`. |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | trống, `url`, `flow`, `15s`, một phần ba ttl, `5s` | Một cặp failover: hai bản cài chia sẻ một lease trong PostgreSQL, một bản ghi vào thiết bị và bản kia giữ các lần ghi của mình cho đến khi tiếp quản ([Dự phòng nóng với lease](/vi/flow/failover/)). Tắt cho đến khi Secret được nêu tên. Khóa của Secret chứa URL PostgreSQL và được gắn như tệp, không bao giờ đặt vào ConfigMap. |
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | Khi nào `/data/audit.log` xoay vòng, và bao nhiêu tệp đã xoay vòng ở lại bên cạnh. |
-| `tests.gate`, `tests.timeout` | tắt, `2m` | `true` từ chối một lần triển khai mà các luồng không qua `/data/flows.test.yaml`. Tắt theo mặc định, vì một cổng không ai yêu cầu làm hỏng một lần triển khai lúc 3 giờ sáng vì lý do mà không ai trong ca từng nghe. |
-| `discovery.enabled`, `discovery.allowedCIDRs` | tắt, trống | Các nút scan. Bật với danh sách trống thì từ chối khởi động. |
-| `exec.enabled`, `exec.allowedCommands` | tắt, trống | Nút exec. Cùng quy tắc. |
+| `tests.gate`, `tests.timeout` | bật, `2m` | `true` từ chối một lần triển khai mà các luồng không qua `/data/flows.test.yaml`. Không có bộ kiểm thử thì không có gì thất bại và lần triển khai đi tiếp. `false` triển khai mà không kiểm tra. |
+| `discovery.enabled`, `discovery.allowedCIDRs` | bật, các dải riêng | Các nút quét, bị giới hạn bởi danh sách. Nêu các mạng của riêng bạn để thay thế nó. Bật với danh sách rỗng thì từ chối khởi động. |
+| `exec.enabled`, `exec.allowedCommands` | bật, một danh sách ngắn các công cụ hiện trường | Nút exec. Nêu các lệnh của riêng bạn để thay thế danh sách. Cùng quy tắc. |
 | `files.allowedPaths` | trống | Các cây thư mục bổ sung mà nút tệp có thể tới ngoài `/data`. |
 | `secrets.mounts` | trống | Các Secret để gắn chỉ đọc, mỗi cái `{secretName, mountPath}`, cho các tệp của tls-config và `ew_credentialFiles`. Mỗi đường dẫn vào phạm vi bí mật và không bao giờ vào phạm vi của nút tệp. |
-| `plugins.enabled` | tắt | [Plugin](/vi/flow/plugins/). Tắt thì không render gì. Bật mà `plugins.trustedKeys` trống thì mọi plugin đều bị từ chối. |
+| `plugins.enabled` | bật | [Plugin](/vi/flow/plugins/). Bật mà `plugins.trustedKeys` rỗng thì mọi plugin đều bị từ chối. |
 | `plugins.trustedKeys`, `plugins.grants` | trống | Các khóa nhà phát hành được tin, và mỗi plugin được dùng gì theo tên (`clock`, `random`, `context.flow`, `context.global`). Một luồng dùng plugin đòi hỏi nhiều hơn sẽ làm việc triển khai thất bại. |
 | `plugins.maxMemoryMiB`, `plugins.maxTimeout` | `64`, `5s` | Bộ nhớ nhiều nhất và thời gian lâu nhất có thể cấp cho một nút plugin. |
 | `plugins.volume`, `plugins.mountPath`, `plugins.dir` | trống, `/etc/hotloop-flow/plugins`, trống | Cách các tệp plugin đến nơi. Không volume: sao chép chúng vào `plugins/` trên volume dữ liệu. Volume là bất kỳ nguồn volume Kubernetes nào (một claim có sẵn, một ConfigMap, một Secret), gắn chỉ đọc tại `mountPath`, và `dir` đi theo nó. |
@@ -148,7 +152,7 @@ Bạn cần một Podman có kèm Quadlet (`/usr/libexec/podman/quadlet` tồn t
 **1. Giữ hai bí mật ngoài tệp unit.** Bí mật Podman nằm bên ngoài nó, nên unit có thể được sao chép, commit và xem xét mà không mang theo thứ gì quan trọng.
 
 ```bash
-printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 \
+printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 \
   hash-password -password 'something-long')" | podman secret create hotloop-flow-admin-hash -
 printf '%s' "$(openssl rand -hex 32)" | podman secret create hotloop-flow-credential-secret -
 ```
@@ -165,7 +169,7 @@ After=network-online.target
 
 [Container]
 ContainerName=hotloop-flow
-Image=ghcr.io/hotloop-io/hotloop-flow:2.18.0
+Image=ghcr.io/hotloop-io/hotloop-flow:2.18.5
 PublishPort=1880:1880
 Volume=hotloop-flow-data:/data
 Environment=HOTLOOP_FLOW_ADMIN_USER=admin
@@ -232,9 +236,9 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
-  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.0 hash-password -password 'something-long')" \
+  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.18.0
+  ghcr.io/hotloop-io/hotloop-flow:2.18.5
 ```
 
 Rồi mở <http://localhost:1880>. Bí mật thông tin xác thực đó mới mỗi lần bạn chạy lệnh, nên thông tin xác thực lưu trong một lần chạy không đọc được trong lần sau. Ổn để xem qua. Đó chính là lý do bản cài Quadlet giữ nó trong một bí mật Podman.

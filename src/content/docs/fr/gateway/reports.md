@@ -78,11 +78,11 @@ Une fenêtre est relative au moment où l'exécution a lieu.
 
 Chaque tag a une ligne pour chaque tranche, y compris les tranches vides. Le rapport n'omet jamais l'heure où un capteur est resté silencieux, car un rapport qui passerait cette ligne sous silence ressemblerait à celui d'un capteur qui n'avait rien à dire. Chaque ligne indique la période exacte qu'elle couvre (`period_start` et `period_end`, avec leurs décalages UTC), de sorte qu'une journée de 23 heures apparaît comme telle.
 
-## Agrégations et règle de qualité
+## Agrégations et qualité de lecture
 
 Les agrégations sont `min`, `max`, `avg`, `first` (la plus ancienne lecture de la période d'après son horodatage), `last` (la plus récente) et `count`.
 
-Les rapports suivent la règle de qualité, la même que celle du graphique de tendance, de sorte qu'un rapport et une tendance sur la même heure concordent. Une lecture sans valeur numérique (une lecture de type texte) est aussi écartée. Il n'y a pas d'interrupteur pour cela : une moyenne qui mélange en silence des lectures que l'historian lui-même a marquées comme non fiables est pire qu'un rapport qui dit combien il n'en a pas utilisé.
+Les rapports suivent la qualité de lecture, la même que suit le graphique de tendance, si bien qu'un rapport et une tendance sur la même heure concordent. Une lecture sans valeur numérique (une lecture de texte) est aussi écartée. Il n'y a pas d'interrupteur pour cela : une moyenne qui mélange en silence des lectures que l'historien lui-même a marquées comme non fiables est pire qu'un rapport qui dit combien il n'en a pas utilisé.
 
 Chaque ligne porte donc une colonne `excluded` : combien de lectures de cette période ont été écartées. `count` est le nombre de lectures utilisées. L'enregistrement d'exécution et l'e-mail portent les totaux.
 

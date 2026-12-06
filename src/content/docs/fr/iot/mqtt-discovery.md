@@ -30,7 +30,7 @@ Le Tasmota actuel ne publie pas le format `homeassistant/`. Sa documentation dit
 - `tasmota/discovery/<MAC>/config` : l'appareil (son topic, son modèle de full topic, ses relais et lumières, ses mots d'allumage et d'extinction, ses mots de dernière volonté) ;
 - `tasmota/discovery/<MAC>/sensors` : ce que ses capteurs lisent à cet instant.
 
-Les deux sont écrits par `TasDiscovery` dans `xdrv_12_discovery.ino` de Tasmota (lu sur arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop transforme les deux en les mêmes composants que tout autre éditeur, donc tout ce qui suit (l'écran Découverts, l'acceptation, l'armement, la porte d'écriture, la lecture) suit un seul chemin de code. La MAC est l'identité de l'appareil ; un appareil qui s'annonce aussi au format `homeassistant/` (un vieux firmware avec SetOption19) est le même appareil.
+Les deux sont écrits par `TasDiscovery` dans `xdrv_12_discovery.ino` de Tasmota (lu sur arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop transforme les deux en les mêmes composants que tout autre publieur, si bien que tout ce qui suit (l'écran des découverts, l'acceptation, l'armement, Safe writes, la lecture) est un seul chemin de code. L'adresse MAC est l'identité de l'appareil ; un appareil qui annonce aussi au format `homeassistant/` (un ancien firmware avec SetOption19) est le même appareil.
 
 | Tasmota dit | HotLoop crée |
 |---|---|
@@ -71,7 +71,7 @@ Ce sont des enregistrements, pas un appareil sur le banc. Ce que les enregistrem
 
 Un Shelly Gen2, Gen3 ou Gen4 n'annonce rien. Il n'y a pas de topic de configuration à attendre. Ce qu'il fait, une fois MQTT activé et ses notifications d'état activées, c'est publier l'état complet de chaque composant sur `<prefix>/status/<component>` (`switch:0`, `cover:0`, `light:0`, `input:0`, un `boolean:200` virtuel) à chaque changement, et sa dernière volonté sur `<prefix>/online`. HotLoop apprend donc l'appareil à partir de ce qu'il dit : les composants qu'il a publiés, les champs que chacun a portés, et la MAC tirée de son état `sys`. Le préfixe est par défaut l'identifiant de l'appareil (`shellyplus2pm-485519968144`), qui est son modèle et sa MAC, donc un appareil sur son préfixe par défaut n'attend même pas `sys`. Un appareil sur un préfixe saisi à la main (`ShellyLichtGarten`) doit publier `sys` avant de pouvoir être distingué d'un autre, et tant qu'il ne l'a pas fait, il est nommé dans les problèmes de la source et n'est pas créé.
 
-Ce qui a été appris est conservé, par préfixe, et ne fait que grandir. Un composant qui se tait n'a pas été retiré, et un état contenant moins que le précédent n'enlève rien, donc un redémarrage ne fait pas perdre de pièces à un appareil. Tout ce qui suit est le même chemin que pour tout autre éditeur : l'écran Découverts, l'acceptation, l'armement de chaque point, la porte d'écriture, la lecture.
+Ce qui a été appris est gardé, par préfixe, et ne fait que grandir. Un composant qui se tait n'a pas été retiré, et un état avec moins de contenu que le précédent n'enlève rien, si bien qu'un redémarrage ne fait pas perdre de pièces à un appareil. Tout le reste est le même chemin que tout autre publieur : l'écran des découverts, l'acceptation, l'armement de chaque point, Safe writes, la lecture.
 
 | Shelly dit | HotLoop crée |
 |---|---|
@@ -169,9 +169,9 @@ Un composant sans topic d'état lit mauvais pour toujours. HotLoop ne suppose ja
 
 Rien n'est commandé tant que trois conditions ne sont pas réunies, dans cet ordre :
 
-1. **Une personne a accepté l'appareil.** Jusque-là l'éditeur de tags n'arme aucun point dessus (« accept the device first »), et la porte d'écriture refuse d'elle-même ses commandes, donc une ligne modifiée à la main ou une vieille sauvegarde avec le point armé n'aboutit à rien non plus.
+1. **Une personne a accepté l'appareil.** Jusque-là l'éditeur de tags n'armera aucun point dessus (« acceptez d'abord l'appareil »), et Safe writes refuse de lui-même ses commandes, si bien qu'une ligne modifiée à la main ou une vieille sauvegarde avec le point armé n'aboutit à rien non plus.
 2. **Une personne a armé le point**, dans l'éditeur de tags, un à la fois. Avant la case, l'éditeur dit où vont les commandes et ce qu'elles envoient : « Commands go to `plug/relay/set`, sending ON or OFF. »
-3. **La porte d'écriture laisse passer la commande**, comme toute autre écriture : écritures activées, l'interrupteur MCP pour un agent, la plage du tag, les contrôles propres à l'entité, une session active. Auditée avec son id d'appel, refusée ou non. La simulation pose exactement les mêmes questions.
+3. **Safe writes laisse passer la commande**, comme toute autre écriture : écritures activées, l'interrupteur MCP pour un agent, la plage du tag, les vérifications propres de l'entité, une session active. Auditée avec son call id, refusée ou non. L'essai à blanc pose exactement les mêmes questions.
 
 Ce qui part est ce que dit la configuration : `payload_on` et `payload_off` pour un interrupteur, `payload_press` pour un bouton, l'option pour un select, la valeur pour un nombre ou un texte (un entier comme un entier, `5` et non `5.0`), à travers le modèle de commande de la configuration s'il y en a un. Un bouton s'appuie une fois. Son « relâchement » serait une seconde commande que l'appareil n'a jamais demandée, donc un bouton découvert est à tir unique.
 
@@ -313,7 +313,7 @@ Trois choses diffèrent du broker propre à HotLoop:
   topic write zigbee2mqtt/+/set
   ```
 
-**L'écoute seule** est pour un broker sur lequel HotLoop ne doit pas parler : l'UNS de production, l'usine de quelqu'un d'autre. HotLoop n'y publie jamais rien. Pas de naissance, pas de commande. C'est la règle de la session, pas celle de l'écran : sa publication refuse, et la porte d'écriture refuse chaque commande vers ses appareils avec « the broker plant-uns is listen-only », simulation comprise, même sur un appareil que quelqu'un a accepté et un point que quelqu'un a armé. Son identifiant n'a besoin que de lignes `topic read`.
+**Écoute seule** est pour un broker sur lequel HotLoop ne doit pas parler : l'UNS de production, l'usine de quelqu'un d'autre. HotLoop n'y publie jamais rien. Ni naissance ni commande. C'est la règle de la session, pas celle de l'écran : sa publication refuse, et Safe writes refuse toute commande vers ses appareils avec « le broker plant-uns est en écoute seule », essai à blanc compris, même sur un appareil que quelqu'un a accepté et un point que quelqu'un a armé. Son compte n'a besoin que de lignes `topic read`.
 
 Le mot de passe est scellé avec la clé des identifiants d'appareil (`HOTLOOP_SECRET_KEY_FILE`), comme celui d'une console UniFi, et ne ressort jamais de l'API. Sans clé, un broker avec mot de passe est refusé, pas stocké en clair. Une sauvegarde le contient scellé et se restaure selon la même règle que les identifiants d'un appareil ([Sauvegardes et restauration](/fr/iot/backup/)). Un broker dont le mot de passe ne peut pas être ouvert est listé, pas connecté, et dit pourquoi.
 
@@ -337,7 +337,7 @@ Un broker qui rejoue des centaines de configurations retenues d'un coup est un s
 
 ## L'API
 
-Sous `/api/discovery`. Voir [l'API HTTP](/fr/iot/api/#découverte-mqtt).
+Sous `/api/discovery`. Voir [l'API HTTP](/fr/iot/api/#mqtt-discovery).
 
 ## Trouvé sur le réseau
 
