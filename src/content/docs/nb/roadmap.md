@@ -9,7 +9,7 @@ De andre linjene har egne veikart: <a href="/nb/flow/roadmap/">Flow</a>, <a href
 
 ## Klart i dag
 
-- **Atten innebygde drivere i ett program.** OPC UA, Modbus TCP/RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP og REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access og Box health. Ingen plugin å installere og ingen driverpakke å kjøpe.
+- **Nitten innebygde drivere i ett program.** OPC UA, Modbus TCP/RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP og REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, tekst- og serielle protokoller og Box health. Ingen plugin å installere og ingen driverpakke å kjøpe.
 - **Et anleggstre med en entitet for hver tag.** Ett ISA-95-tre, id-er som aldri endres, og motorer, ventiler og PID-sløyfer bygd av tagene de virkelig er, så regler, skjermbilder og agenter leses som anlegget.
 - **Hjelpere, skript, settpunktoppskrifter, regel-blueprints og loggboken.** Regler som kompileres når du lagrer, navngitte sekvenser, et produktskifte brukt som ett kontrollert steg og lest tilbake, én tidslinje over alt som har skjedd og solen regnet ut på boksen.
 - **Glass-skjermbilder for panel, vegg og telefon.** Skjermbilder per rolle, prosesssymboler forbundet med rør, høyytelsesvisningen, innlogging med PIN eller adgangskort på delte paneler, CODESYS-skjermer importert som Glass-skjermbilder og skjermfiler som flytter mellom installasjoner.

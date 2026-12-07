@@ -1,6 +1,6 @@
 ---
 title: "Pilotes natifs d'une passerelle PLC"
-description: "Passerelle PLC avec dix-huit pilotes natifs : passerelle OPC UA, passerelle Modbus TCP, MQTT Sparkplug B, passerelle EtherNet/IP, S7comm, MTConnect, HTTP."
+description: "Passerelle PLC avec dix-neuf pilotes natifs : passerelle OPC UA, passerelle Modbus TCP, MQTT Sparkplug B, passerelle EtherNet/IP, S7comm, MTConnect, HTTP."
 ---
 
 :::note[Ce qui arrive]

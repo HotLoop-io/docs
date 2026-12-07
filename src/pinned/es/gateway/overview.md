@@ -1,6 +1,6 @@
 ---
 title: "PLC Gateway, historiador de PLC y de MQTT"
-description: "Historiador de PLC y de MQTT en una sola caja, con gestión de alarmas ISA-18.2 y un gateway de PLC. Dieciocho drivers nativos. De uso gratuito."
+description: "Historiador de PLC y de MQTT en una sola caja, con gestión de alarmas ISA-18.2 y un gateway de PLC. Diecinueve drivers nativos. De uso gratuito."
 sidebar:
   label: "Resumen"
 ---
@@ -30,7 +30,7 @@ Lo básico, en {{hotloop}} y en todas las versiones hasta la 4.16.0:
 - [Instalación](/es/gateway/install/) es Helm desde el chart publicado o Podman Quadlet en un equipo, la clave que debe respaldar y los pocos valores que conviene fijar antes de que una planta real lo vea.
 - [Actualización](/es/gateway/upgrading/) es el procedimiento que conserva sus datos, desde 4.17.0, 4.16.0 o 4.3.1, y cada cambio de la API con el que tropezará un script.
 - [La puerta de escritura](/es/gateway/write-gate/) recoge todas las comprobaciones entre una petición y una máquina, en el orden en que el código las ejecuta, y lo que responde cada rechazo.
-- [Controladores nativos](/es/iot/protocols/) enumera los dieciocho, y los ocho protocolos más que entran por el modo gateway.
+- [Controladores nativos](/es/iot/protocols/) enumera los diecinueve, y los ocho protocolos más que entran por el modo gateway.
 - [Automatizaciones](/es/iot/automations/) explica los disparadores, las condiciones y las acciones, y por qué una regla se compila al guardarla y no cuando se dispara a las 3 de la madrugada.
 - [Acceso para agentes](/es/iot/mcp/) es el Gateway como servidor y cliente MCP, y cómo un solo Gateway lee todos los sitios.
 

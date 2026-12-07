@@ -1,6 +1,6 @@
 ---
 title: "مشغّلات أصيلة لبوابة PLC"
-description: "بوابة PLC بثمانية عشر مشغّلًا أصيلًا: بوابة OPC UA، وبوابة Modbus TCP، وMQTT Sparkplug B، وبوابة EtherNet/IP، وS7comm، وMTConnect، وHTTP."
+description: "بوابة PLC بتسعة عشر مشغّلًا أصيلًا: بوابة OPC UA، وبوابة Modbus TCP، وMQTT Sparkplug B، وبوابة EtherNet/IP، وS7comm، وMTConnect، وHTTP."
 ---
 
 :::note[ما هو قادم]

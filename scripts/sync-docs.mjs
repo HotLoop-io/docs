@@ -101,7 +101,10 @@ for (const r of Object.keys(REPOS)) {
     tag = rel.tagName;
     releases[r] = { tag, version: tag.replace(/^v/, ''), prerelease: rel.isPrerelease, publishedAt: rel.publishedAt, sha: git(r, 'rev-list', '-n', '1', tag).trim() };
   } else {
-    releases[r] = { tag, version: tag.replace(/^v/, ''), prerelease: /-/.test(tag), publishedAt: null, sha: git(r, 'rev-list', '-n', '1', tag).trim() };
+    // a pinned tag the committed sync.json already holds keeps its published date, so a --release run reproduces it
+    let prev = null;
+    try { prev = JSON.parse(readFileSync(join(ROOT, 'src/data/sync.json'), 'utf8')).repos?.[r]?.release; } catch {}
+    releases[r] = { tag, version: tag.replace(/^v/, ''), prerelease: /-/.test(tag), publishedAt: prev && prev.tag === tag ? prev.publishedAt : null, sha: git(r, 'rev-list', '-n', '1', tag).trim() };
   }
   log(`${r}: syncing ${refs[r]} (${shas[r].slice(0, 7)}), latest release ${tag}${releases[r].prerelease ? ' (pre-release)' : ''} at ${releases[r].sha.slice(0, 7)}`);
 }

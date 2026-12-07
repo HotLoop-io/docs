@@ -1,6 +1,6 @@
 ---
 title: "PLC 게이트웨이용 네이티브 드라이버"
-description: "네이티브 드라이버 18종의 PLC 게이트웨이: OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP."
+description: "네이티브 드라이버 19종의 PLC 게이트웨이: OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP."
 ---
 
 :::note[앞으로 나올 내용도 다룹니다]

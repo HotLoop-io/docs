@@ -1,6 +1,6 @@
 ---
 title: "Εγγενείς drivers για πύλη PLC"
-description: "Μια πύλη PLC με δεκαοχτώ εγγενείς drivers: πύλη OPC UA, πύλη Modbus TCP, MQTT Sparkplug B, πύλη EtherNet/IP, S7comm, MTConnect και HTTP."
+description: "Μια πύλη PLC με δεκαεννέα εγγενείς drivers: πύλη OPC UA, πύλη Modbus TCP, MQTT Sparkplug B, πύλη EtherNet/IP, S7comm, MTConnect και HTTP."
 ---
 
 :::note[Όσα έρχονται]

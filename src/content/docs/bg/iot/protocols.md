@@ -1,6 +1,6 @@
 ---
 title: "Вградени драйвери за PLC шлюз"
-description: "PLC шлюз с осемнайсет вградени драйвера: OPC UA шлюз, Modbus TCP шлюз, MQTT Sparkplug B, EtherNet/IP шлюз, S7comm, MTConnect и HTTP."
+description: "PLC шлюз с деветнайсет вградени драйвера: OPC UA шлюз, Modbus TCP шлюз, MQTT Sparkplug B, EtherNet/IP шлюз, S7comm, MTConnect и HTTP."
 ---
 
 :::note[Какво предстои]

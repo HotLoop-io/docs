@@ -9,7 +9,7 @@ Die anderen Linien haben eigene Roadmaps: <a href="/de/flow/roadmap/">Flow</a>, 
 
 ## Heute enthalten
 
-- **Achtzehn native Treiber in einem Programm.** OPC UA, Modbus TCP/RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP und REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access und Box health. Kein Plugin zu installieren und kein Treiberpaket zu kaufen.
+- **Neunzehn native Treiber in einem Programm.** OPC UA, Modbus TCP/RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP und REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Text- und serielle Protokolle und Box health. Kein Plugin zu installieren und kein Treiberpaket zu kaufen.
 - **Ein Anlagenbaum mit einer Entität für jedes Tag.** Ein ISA-95-Baum, IDs, die sich nie ändern, und Motoren, Ventile und PID-Regler, gebaut aus den Tags, die sie wirklich sind, sodass sich Regeln, Bildschirme und Agenten wie die Anlage lesen.
 - **Helfer, Skripte, Sollwert-Rezepte, Regel-Blueprints und das Logbuch.** Regeln, die beim Speichern kompiliert werden, benannte Abläufe, ein Produktwechsel als ein geprüfter und zurückgelesener Schritt, eine Zeitleiste von allem, was passiert ist, und die Sonne, auf der Box berechnet.
 - **Glass-Bildschirme für Panel, Wand und Telefon.** Bildschirme pro Rolle, Prozesssymbole mit Rohren verbunden, die Hochleistungsansicht, Anmeldung per PIN oder Badge an gemeinsam genutzten Panels, CODESYS-Bildschirme als Glass-Bildschirme importiert und Bildschirmdateien, die zwischen Installationen wandern.

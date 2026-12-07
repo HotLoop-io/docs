@@ -9,7 +9,7 @@ HotLoop core는 IoT, Edge, Gateway, Edge Relay입니다. 코드베이스 하나,
 
 ## 지금 제공되는 것
 
-- **하나의 프로그램에 담긴 네이티브 드라이버 열여덟 개.** OPC UA, Modbus TCP/RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP와 REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health. 설치할 플러그인도, 구매할 드라이버 팩도 없습니다.
+- **하나의 프로그램에 담긴 네이티브 드라이버 열아홉 개.** OPC UA, Modbus TCP/RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP와 REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, 텍스트 및 시리얼 프로토콜, Box health. 설치할 플러그인도, 구매할 드라이버 팩도 없습니다.
 - **태그마다 엔티티가 있는 플랜트 트리.** ISA-95 트리 하나, 절대 바뀌지 않는 ID, 그리고 실제로 그것을 이루는 태그로 만든 모터, 밸브, PID 루프가 있어 규칙, 화면, 에이전트가 플랜트처럼 읽힙니다.
 - **헬퍼, 스크립트, 설정값 레시피, 규칙 블루프린트, 로그북.** 저장할 때 컴파일되는 규칙, 이름 붙은 시퀀스, 검사하고 다시 읽어 확인하는 한 단계로 적용되는 제품 전환, 일어난 모든 일의 타임라인 하나, 박스에서 계산하는 태양 위치.
 - **패널, 벽면, 휴대폰을 위한 Glass 화면.** 역할별 화면, 배관으로 연결된 공정 기호, 고성능 보기, 공유 패널의 PIN 또는 배지 로그인, Glass 화면으로 가져온 CODESYS 화면, 설치 사이를 오가는 화면 파일.

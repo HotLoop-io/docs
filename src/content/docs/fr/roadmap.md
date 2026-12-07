@@ -9,7 +9,7 @@ Les autres gammes ont leur propre feuille de route : <a href="/fr/flow/roadmap/"
 
 ## Disponible aujourd'hui
 
-- **Dix-huit pilotes natifs dans un seul programme.** OPC UA, Modbus TCP/RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP et REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access et Box health. Aucun plugin à installer, aucun pack de pilotes à acheter.
+- **Dix-neuf pilotes natifs dans un seul programme.** OPC UA, Modbus TCP/RTU, MQTT et Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP et REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, les protocoles texte et série et Box health. Aucun plugin à installer, aucun pack de pilotes à acheter.
 - **Un arbre de l'usine avec une entité pour chaque tag.** Un seul arbre ISA-95, des identifiants qui ne changent jamais, et des moteurs, vannes et boucles PID construits à partir des tags qu'ils sont vraiment, si bien que règles, écrans et agents se lisent comme l'usine.
 - **Assistants, scripts, recettes de consignes, modèles de règles et journal d'activité.** Des règles compilées à l'enregistrement, des séquences nommées, un changement de produit appliqué en une seule étape vérifiée et relue, une chronologie de tout ce qui s'est passé et le soleil calculé sur la boîte.
 - **Des écrans Glass pour le panneau, le mur et le téléphone.** Des écrans par rôle, des symboles de procédé reliés par des tuyaux, la vue haute performance, la connexion par PIN ou badge sur les panneaux partagés, des écrans CODESYS importés comme écrans Glass et des fichiers d'écran qui passent d'une installation à l'autre.

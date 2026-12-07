@@ -9,7 +9,7 @@ HotLoop core هو IoT وEdge وGateway وEdge Relay: قاعدة شيفرة وا�
 
 ## متاح اليوم
 
-- **ثمانية عشر برنامج تشغيل أصيلًا في برنامج واحد.** OPC UA وModbus TCP/RTU وMQTT وSparkplug B وEtherNet/IP وS7comm وMTConnect وHTTP وREST وUniFi Network وSNMP وBACnet/IP وCODESYS وOPC UA PubSub وShelly وFirmata وONVIF وUniFi Protect وUniFi Access وBox health. لا إضافات للتثبيت ولا حزمة برامج تشغيل للشراء.
+- **تسعة عشر برنامج تشغيل أصيلًا في برنامج واحد.** OPC UA وModbus TCP/RTU وMQTT وSparkplug B وEtherNet/IP وS7comm وMTConnect وHTTP وREST وUniFi Network وSNMP وBACnet/IP وCODESYS وOPC UA PubSub وShelly وFirmata وONVIF وUniFi Protect وUniFi Access وبروتوكولات النص والبروتوكولات التسلسلية وBox health. لا إضافات للتثبيت ولا حزمة برامج تشغيل للشراء.
 - **شجرة مصنع بكيان لكل وسم.** شجرة ISA-95 واحدة، ومعرّفات لا تتغير أبدًا، ومحركات وصمامات وحلقات PID مبنية من الوسوم التي هي عليها فعلًا، فتُقرأ القواعد والشاشات والوكلاء كما يُقرأ المصنع.
 - **المساعدات والنصوص البرمجية ووصفات نقاط الضبط وقوالب القواعد وسجل الأحداث.** قواعد تُصرَّف عند الحفظ، وتسلسلات مسمّاة، وتغيير منتج يُطبَّق كخطوة واحدة مفحوصة ومقروءة مجددًا، وخط زمني واحد لكل ما حدث، والشمس محسوبة على الصندوق.
 - **شاشات Glass للوحة والحائط والهاتف.** شاشات لكل دور، ورموز عمليات موصولة بأنابيب، والعرض عالي الأداء، وتسجيل دخول برقم PIN أو بطاقة على اللوحات المشتركة، وشاشات CODESYS مستوردة كشاشات Glass، وملفات شاشات تنتقل بين التثبيتات.

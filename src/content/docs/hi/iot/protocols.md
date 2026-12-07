@@ -1,6 +1,6 @@
 ---
 title: "PLC गेटवे के लिए नेटिव ड्राइवर"
-description: "अठारह नेटिव ड्राइवर वाला PLC गेटवे: OPC UA गेटवे, Modbus TCP गेटवे, MQTT Sparkplug B, EtherNet/IP गेटवे, S7comm, MTConnect और HTTP।"
+description: "उन्नीस नेटिव ड्राइवर वाला PLC गेटवे: OPC UA गेटवे, Modbus TCP गेटवे, MQTT Sparkplug B, EtherNet/IP गेटवे, S7comm, MTConnect और HTTP।"
 ---
 
 :::note[जो आने वाला है]

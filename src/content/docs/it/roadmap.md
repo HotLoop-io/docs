@@ -9,7 +9,7 @@ Le altre linee hanno le proprie roadmap: <a href="/it/flow/roadmap/">Flow</a>, <
 
 ## Già disponibile
 
-- **Diciotto driver nativi in un solo programma.** OPC UA, Modbus TCP/RTU, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP e REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access e Box health. Nessun plugin da installare e nessun pacchetto di driver da comprare.
+- **Diciannove driver nativi in un solo programma.** OPC UA, Modbus TCP/RTU, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP e REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, i protocolli di testo e seriali e Box health. Nessun plugin da installare e nessun pacchetto di driver da comprare.
 - **Un albero dell'impianto con un'entità per ogni tag.** Un unico albero ISA-95, id che non cambiano mai, e motori, valvole e anelli PID costruiti dai tag che sono davvero, così regole, schermate e agenti si leggono come l'impianto.
 - **Helper, script, ricette di setpoint, blueprint di regole e registro delle attività.** Regole compilate al salvataggio, sequenze con nome, un cambio di prodotto applicato come un unico passo controllato e riletto, una cronologia di tutto ciò che è successo e il sole calcolato sulla scatola.
 - **Schermate Glass per pannello, parete e telefono.** Schermate per ruolo, simboli di processo uniti da tubazioni, la vista ad alte prestazioni, accesso con PIN o badge sui pannelli condivisi, schermate CODESYS importate come schermate Glass e file di schermata che passano da un'installazione all'altra.

@@ -11,7 +11,7 @@ The other lines keep their own roadmaps: <a href="/flow/roadmap/">Flow</a>, <a h
 
 ## Shipped
 
-- **Eighteen native drivers in one program.** OPC UA, Modbus TCP/RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP and REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, and Box health. No plugin to install and no driver pack to buy.
+- **Nineteen native drivers in one program.** OPC UA, Modbus TCP/RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP and REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, text and serial protocols, and Box health. No plugin to install and no driver pack to buy.
 - **A plant tree with an entity for every tag.** One ISA-95 tree, ids that never change, and motors, valves, and PID loops built from the tags they really are, so rules, screens, and agents read like the plant.
 - **Helpers, scripts, setpoint recipes, rule blueprints, and the logbook.** Rules compiled when you save, named sequences, a grade change applied as one checked step and read back, one timeline of everything that happened, and the sun worked out on the box.
 - **Glass screens for panel, wall, and phone.** Screens per role, process symbols joined by pipes, the high performance view, PIN or badge sign-in on shared panels, CODESYS screens imported as Glass screens, and screen files that move between installs.
