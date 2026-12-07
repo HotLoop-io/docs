@@ -9,7 +9,7 @@ HotLoop core यानी IoT, Edge, Gateway और Edge Relay: एक कोड
 
 ## आज उपलब्ध
 
-- **एक प्रोग्राम में अठारह नेटिव ड्राइवर।** OPC UA, Modbus TCP/RTU, MQTT और Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP और REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access और Box health। न कोई प्लगइन इंस्टॉल करना, न कोई ड्राइवर पैक खरीदना।
+- **एक प्रोग्राम में उन्नीस नेटिव ड्राइवर।** OPC UA, Modbus TCP/RTU, MQTT और Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP और REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, टेक्स्ट और सीरियल प्रोटोकॉल और Box health। न कोई प्लगइन इंस्टॉल करना, न कोई ड्राइवर पैक खरीदना।
 - **हर टैग के लिए एक एंटिटी वाला प्लांट ट्री।** एक ISA-95 ट्री, कभी न बदलने वाली आईडी, और उन टैग से बने मोटर, वाल्व और PID लूप जो वे वास्तव में हैं, ताकि नियम, स्क्रीन और एजेंट प्लांट की तरह पढ़ें।
 - **हेल्पर, स्क्रिप्ट, सेटपॉइंट रेसिपी, नियम ब्लूप्रिंट और लॉगबुक।** सहेजते समय कंपाइल होने वाले नियम, नाम वाले अनुक्रम, उत्पाद बदलाव जो एक जाँचे हुए और वापस पढ़े गए चरण के रूप में लागू होता है, जो कुछ हुआ उसकी एक टाइमलाइन और बॉक्स पर निकाला गया सूरज।
 - **पैनल, दीवार और फ़ोन के लिए Glass स्क्रीन।** भूमिका के अनुसार स्क्रीन, पाइपों से जुड़े प्रोसेस सिंबल, हाई परफॉर्मेंस व्यू, साझा पैनलों पर PIN या बैज से साइन-इन, Glass स्क्रीन के रूप में इंपोर्ट की गई CODESYS स्क्रीन और इंस्टॉलेशन के बीच जाने वाली स्क्रीन फ़ाइलें।

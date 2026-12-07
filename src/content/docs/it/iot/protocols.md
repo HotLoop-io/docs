@@ -1,6 +1,6 @@
 ---
 title: "Driver nativi per un gateway PLC"
-description: "Un gateway PLC con diciotto driver nativi: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect e HTTP."
+description: "Un gateway PLC con diciannove driver nativi: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect e HTTP."
 ---
 
 :::note[Copre anche ciò che sta arrivando]

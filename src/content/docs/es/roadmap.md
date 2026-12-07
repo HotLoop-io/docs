@@ -9,7 +9,7 @@ Las demás líneas tienen sus propias hojas de ruta: <a href="/es/flow/roadmap/"
 
 ## Disponible hoy
 
-- **Dieciocho controladores nativos en un solo programa.** OPC UA, Modbus TCP/RTU, MQTT y Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP y REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access y Box health. Sin plugins que instalar ni paquetes de controladores que comprar.
+- **Diecinueve controladores nativos en un solo programa.** OPC UA, Modbus TCP/RTU, MQTT y Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP y REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, los protocolos de texto y serie y Box health. Sin plugins que instalar ni paquetes de controladores que comprar.
 - **Un árbol de planta con una entidad por cada tag.** Un único árbol ISA-95, ids que nunca cambian, y motores, válvulas y lazos PID construidos con los tags que realmente son, de modo que reglas, pantallas y agentes leen como la planta.
 - **Ayudantes, scripts, recetas de consignas, blueprints de reglas y el registro de actividad.** Reglas compiladas al guardar, secuencias con nombre, un cambio de producto aplicado como un solo paso comprobado y releído, una cronología de todo lo ocurrido y el sol calculado en la propia caja.
 - **Pantallas Glass para panel, pared y teléfono.** Pantallas por rol, símbolos de proceso unidos por tuberías, la vista de alto rendimiento, inicio de sesión con PIN o tarjeta en paneles compartidos, pantallas de CODESYS importadas como pantallas Glass y archivos de pantalla que viajan entre instalaciones.

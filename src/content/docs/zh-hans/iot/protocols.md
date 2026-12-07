@@ -1,6 +1,6 @@
 ---
 title: "PLC 网关的原生驱动"
-description: "带十八个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
+description: "带十九个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
 ---
 
 :::note[也涵盖即将到来的内容]

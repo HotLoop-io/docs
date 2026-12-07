@@ -1,6 +1,6 @@
 ---
 title: "SPS-Gateway, SPS-Historian und MQTT-Historian"
-description: "SPS-Historian und MQTT-Historian in einer Box, mit ISA-18.2-Alarmmanagement und einem SPS-Gateway. Achtzehn native Treiber. Kostenlos nutzbar."
+description: "SPS-Historian und MQTT-Historian in einer Box, mit ISA-18.2-Alarmmanagement und einem SPS-Gateway. Neunzehn native Treiber. Kostenlos nutzbar."
 sidebar:
   label: "Übersicht"
 ---
@@ -30,7 +30,7 @@ Das Fundament, in {{hotloop}} und in jedem Release bis zurück zu 4.16.0:
 - [Installation](/de/gateway/install/) ist Helm aus dem veröffentlichten Chart oder Podman Quadlet auf einer Box, der zu sichernde Schlüssel und die wenigen Werte, die Sie setzen, bevor ein echtes Werk es sieht.
 - [Upgrade](/de/gateway/upgrading/) ist das Verfahren, das Ihre Daten behält, ab 4.17.0, 4.16.0 oder 4.3.1, und jede API-Änderung, über die ein Skript stolpern wird.
 - [Das Schreib-Gate](/de/gateway/write-gate/) ist jede Prüfung zwischen einer Anfrage und einer Maschine, in der Reihenfolge, in der der Code sie ausführt, und was jede Ablehnung antwortet.
-- [Native Treiber](/de/iot/protocols/) listet alle achtzehn auf, dazu die acht weiteren Protokolle, die über den Gateway-Modus hereinkommen.
+- [Native Treiber](/de/iot/protocols/) listet alle neunzehn auf, dazu die acht weiteren Protokolle, die über den Gateway-Modus hereinkommen.
 - [Automatisierungen](/de/iot/automations/) behandelt Auslöser, Bedingungen und Aktionen und warum eine Regel beim Speichern kompiliert wird und nicht erst, wenn sie um 3 Uhr nachts auslöst.
 - [Agentenzugriff](/de/iot/mcp/) ist das Gateway als MCP-Server und -Client, und wie ein Gateway alle Standorte liest.
 

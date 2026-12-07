@@ -1,6 +1,6 @@
 ---
 title: "PLC ゲートウェイのネイティブドライバー"
-description: "ネイティブドライバー 18 種の PLC ゲートウェイ。OPC UA、Modbus TCP、MQTT Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP に対応。"
+description: "ネイティブドライバー 19 種の PLC ゲートウェイ。OPC UA、Modbus TCP、MQTT Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP に対応。"
 ---
 
 :::note[これから登場するものも扱っています]

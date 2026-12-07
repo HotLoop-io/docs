@@ -1,6 +1,6 @@
 ---
 title: "Driver gốc cho gateway PLC"
-description: "Gateway PLC với mười tám driver gốc: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect và HTTP."
+description: "Gateway PLC với mười chín driver gốc: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect và HTTP."
 ---
 
 :::note[Có cả những thứ sắp tới]

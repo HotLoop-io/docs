@@ -9,7 +9,7 @@ HotLoop core 包括 IoT、Edge、Gateway 和 Edge Relay：一套代码、一个�
 
 ## 现已提供
 
-- **一个程序里的十八个原生驱动。** OPC UA、Modbus TCP/RTU、MQTT 与 Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP 与 REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access 和 Box health。无需安装插件，也无需购买驱动包。
+- **一个程序里的十九个原生驱动。** OPC UA、Modbus TCP/RTU、MQTT 与 Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP 与 REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access、文本与串行协议和 Box health。无需安装插件，也无需购买驱动包。
 - **每个变量都有实体的工厂树。** 一棵 ISA-95 树，永不改变的 ID，以及由它们真正对应的变量构成的电机、阀门和 PID 回路，让规则、画面和智能体读起来像工厂。
 - **辅助量、脚本、设定值配方、规则蓝图和日志簿。** 保存时编译的规则、命名的序列、作为一个经过检查并读回的步骤应用的换产、一条记录所有发生之事的时间线，以及在盒子上算出的太阳。
 - **面向面板、墙面和手机的 Glass 画面。** 按角色划分的画面、由管道连接的工艺符号、高性能视图、共享面板上的 PIN 或工牌登录、作为 Glass 画面导入的 CODESYS 画面，以及在安装之间迁移的画面文件。

@@ -1,6 +1,6 @@
 ---
 title: "Native drivere for en PLS-gateway"
-description: "En PLS-gateway med atten native drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
+description: "En PLS-gateway med nitten native drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
 ---
 
 :::note[Dekker også det som kommer]

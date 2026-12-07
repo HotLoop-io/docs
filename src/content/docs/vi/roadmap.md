@@ -9,7 +9,7 @@ Các dòng khác có lộ trình riêng: <a href="/vi/flow/roadmap/">Flow</a>, <
 
 ## Có sẵn hôm nay
 
-- **Mười tám trình điều khiển gốc trong một chương trình.** OPC UA, Modbus TCP/RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP và REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access và Box health. Không cần cài plugin và không phải mua gói trình điều khiển.
+- **Mười chín trình điều khiển gốc trong một chương trình.** OPC UA, Modbus TCP/RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP và REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, giao thức văn bản và nối tiếp và Box health. Không cần cài plugin và không phải mua gói trình điều khiển.
 - **Cây nhà máy với một thực thể cho mỗi tag.** Một cây ISA-95, id không bao giờ đổi, và động cơ, van, vòng PID dựng từ chính các tag cấu thành chúng, để quy tắc, màn hình và tác tử đọc như nhà máy.
 - **Bộ trợ giúp, script, công thức điểm đặt, bản mẫu quy tắc và nhật ký.** Quy tắc biên dịch khi lưu, chuỗi có tên, một lần đổi sản phẩm áp dụng thành một bước đã kiểm tra và đọc lại, một dòng thời gian cho mọi việc đã xảy ra và mặt trời tính ngay trên hộp.
 - **Màn hình Glass cho bảng điều khiển, tường và điện thoại.** Màn hình theo vai trò, ký hiệu quy trình nối bằng đường ống, chế độ xem hiệu năng cao, đăng nhập bằng PIN hoặc thẻ trên bảng dùng chung, màn hình CODESYS nhập thành màn hình Glass và tệp màn hình chuyển giữa các bản cài.

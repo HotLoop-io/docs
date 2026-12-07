@@ -7,7 +7,7 @@ sidebar:
 
 A machine offers an OPC UA server. The rest of the plant wants the values on MQTT. HotLoop reads the server by subscription and republishes it as Sparkplug B, and it can serve the same values back out as OPC UA for a SCADA.
 
-Eighteen native drivers, OPC UA, Modbus and Sparkplug B in one namespace. Free to use, no license keys. [Try HotLoop free on your OPC UA server](/iot/install/).
+Nineteen native drivers, OPC UA, Modbus and Sparkplug B in one namespace. Free to use, no license keys. [Try HotLoop free on your OPC UA server](/iot/install/).
 
 ## OPC UA PubSub, next to your OPC UA gateway
 

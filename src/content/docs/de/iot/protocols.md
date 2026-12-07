@@ -1,6 +1,6 @@
 ---
 title: "Native Treiber für ein SPS-Gateway"
-description: "Ein SPS-Gateway mit achtzehn nativen Treibern: OPC-UA-Gateway, Modbus-TCP-Gateway, MQTT Sparkplug B, EtherNet/IP-Gateway, S7comm, MTConnect und HTTP."
+description: "Ein SPS-Gateway mit neunzehn nativen Treibern: OPC-UA-Gateway, Modbus-TCP-Gateway, MQTT Sparkplug B, EtherNet/IP-Gateway, S7comm, MTConnect und HTTP."
 ---
 
 :::note[Was noch kommt]

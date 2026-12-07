@@ -1,6 +1,6 @@
 ---
 title: "Passerelle PLC, historiens PLC et MQTT"
-description: "Historien PLC et historien MQTT dans un seul boîtier, avec gestion des alarmes ISA-18.2 et passerelle PLC. Dix-huit pilotes natifs. Utilisation gratuite."
+description: "Historien PLC et historien MQTT dans un seul boîtier, avec gestion des alarmes ISA-18.2 et passerelle PLC. Dix-neuf pilotes natifs. Utilisation gratuite."
 sidebar:
   label: "Vue d'ensemble"
 ---
@@ -30,7 +30,7 @@ Le socle, dans {{hotloop}} et dans toutes les versions jusqu'à la 4.16.0 :
 - [Installation](/fr/gateway/install/) : Helm depuis le chart publié ou Podman Quadlet sur un boîtier, la clé à sauvegarder et les quelques valeurs à régler avant qu'une vraie usine ne la voie.
 - [Mise à niveau](/fr/gateway/upgrading/) : la procédure qui conserve vos données, depuis 4.17.0, 4.16.0 ou 4.3.1, et chaque changement d'API qui fera trébucher un script.
 - [La porte d'écriture](/fr/gateway/write-gate/) : tous les contrôles entre une requête et une machine, dans l'ordre où le code les exécute, et ce que répond chaque refus.
-- [Pilotes natifs](/fr/iot/protocols/) liste les dix-huit, et les huit autres protocoles qui entrent par le mode passerelle.
+- [Pilotes natifs](/fr/iot/protocols/) liste les dix-neuf, et les huit autres protocoles qui entrent par le mode passerelle.
 - [Automatisations](/fr/iot/automations/) couvre les déclencheurs, les conditions et les actions, et pourquoi une règle est compilée à l'enregistrement plutôt qu'au moment où elle se déclenche à 3 h du matin.
 - [Accès pour les agents](/fr/iot/mcp/) : la Gateway comme serveur et client MCP, et comment une seule Gateway lit tous les sites.
 
