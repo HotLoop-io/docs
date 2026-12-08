@@ -38,6 +38,7 @@ Trên một mạng đã liệt kê, một lần thăm dò gửi câu hỏi mDNS 
 | mDNS `_http._tcp`, mọi thứ khác | một trang web, hoặc một dịch vụ mà HotLoop không có từ để gọi | ghi nhận |
 | SSDP | một thiết bị UPnP, theo uuid của nó: các loại thiết bị, `SERVER` và, khi bật thăm dò, mô tả của nó | ghi nhận |
 | DHCP | một thiết bị xin địa chỉ: MAC, tên máy, lớp nhà cung cấp | ghi nhận |
+| tìm kiếm UDP trên cổng 48899 (khi bật thăm dò) | một máy chủ nối tiếp: USR IoT USR-W610 (từ khóa `www.usr.cn`, trả lời bằng IP, MAC, MID và phiên bản, theo Search in LAN trong sổ tay USR-W610) hoặc một mô-đun Hi-Flying như Elfin EW11 (`HF-A11ASSISTHREAD`, trả lời `ip,mac,model`, như cách tính năng khám phá của các dự án khác dùng) | ghi nhận nó và không tạo thiết bị: HotLoop không thể biết đường nối tiếp của bộ chuyển đổi đang nối với gì. Thẻ cho biết cách thêm thiết bị (giao thức `serialdef`, địa chỉ `tcp://` hoặc `rfc2217://` và định nghĩa của thiết bị, xem [Thiết bị nối tiếp và văn bản](/vi/iot/serial-protocols/)) |
 
 "Ghi nhận" vẫn đáng một cú nhấp. Trên mạng nhà máy, mọi hộp đều nên là thứ ai đó biết, và một phát hiện được chấp nhận là một quyết định có tên và thời điểm. Thứ lạ tiếp theo sẽ nổi bật.
 
@@ -83,7 +84,7 @@ Chỉ replica giữ khóa phát hiện mạng mới lắng nghe và thăm dò; c
 
 ## Sao lưu
 
-`net_finds` nằm trong mọi bản sao lưu: những gì đã nghe được, và ai đã chấp nhận hay bỏ qua cái gì. Các quyết định là phần mà mạng không bao giờ nói lại.
+`net_finds` và `net_finds_adapters` (các máy chủ nối tiếp, trong một bảng riêng) có trong mọi bản sao lưu: những gì đã nghe thấy, và ai đã chấp nhận hay bỏ qua điều gì. Các quyết định là phần mà mạng không bao giờ nói lại.
 
 ## Cách kiểm thử
 

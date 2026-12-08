@@ -106,8 +106,28 @@ HotLoop 已经在真实设备和真实服务器上运行过，并于 2026-11-17 
 | `HOTLOOP_EDGE_PUBLISH_USER` / `_PASSWORD` | 无 | 代理凭据 |
 | `HOTLOOP_EDGE_PUBLISH_TLS` | `false` | |
 | `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` | `false` | 按部署自行选择开启；绝不要默认设置它 |
+| `HOTLOOP_EDGE_PUBLISH_CLIENT_CERT_FILE` / `_CLIENT_KEY_FILE` | 无 | 双向 TLS：该节点用于登录的证书及其私钥的 PEM 文件。两者必须成对出现，并且需要 TLS |
+| `HOTLOOP_EDGE_PUBLISH_CA_FILE` | 无 | 签署代理证书的 CA 的 PEM，在它不是公共 CA 时使用 |
 | `HOTLOOP_EDGE_PUBLISH_QUEUE_PATH` | `/data/forward.db` | 转发队列的文件 |
 | `HOTLOOP_EDGE_PUBLISH_QUEUE_MAX_BYTES` | `67108864` (64 MiB) | 队列文件绝不会超过这个大小；最老的读数被逐出并计数，以保持在其之下。`0` 表示不受限制，并给出警告。小于 1 MiB 的其他任何值都按 1 MiB 运行，并给出警告 |
+
+## AWS IoT Core 以及任何要求客户端证书的代理
+
+AWS IoT Core 通过证书接纳设备：8883 端口上的 TLS 之上的 MQTT，证书即登录凭据，不用密码，并且证书上有一条 IoT 策略规定它可以使用哪些主题。边缘发布器支持这种方式。在 Settings、Destinations、Edge publisher 中（或用 `PUT /api/destinations/edge_publish`）：
+
+| 字段 | 值 |
+|---|---|
+| 代理 | `xxxxxxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883`（账号的 Device data 端点） |
+| TLS | 开启 |
+| 客户端证书、客户端私钥 | 创建 thing 证书时 Amazon 给出的 PEM |
+| 代理 CA 证书 | 留空：Amazon 的是公共 CA |
+| Sparkplug 组 id | 任意，它只是主题的一个层级 |
+
+密钥以密封方式存储，不会再次显示。策略必须允许客户端 id `iiot-edge-<group>-<node>` 连接、向 `spBv1.0/<group>/*` 发布、订阅 `spBv1.0/<group>/NCMD/<node>`，以及同一节点的配置主题。代理拒绝握手，就意味着上行链路中断，这时读数会在磁盘上等待，修复后再发出。
+
+在 Chart（Gateway、Edge 和 Edge Relay）中，`edgePublish.clientCertSecret` 指向一个 Secret，其中包含 `tls.crt`、`tls.key`，仅在使用私有 CA 时还有 `ca.crt`；Chart 会挂载它并设置三个 `_FILE` 变量，同时设置 `edgePublish.tls: true`。
+
+**已验证：** 登录、没有证书的节点和持有其他 CA 证书的节点被拒绝，以及持有正确证书的节点发布 NBIRTH 和 NDATA，均对照启用了 `require_certificate` 的真实 Mosquitto 2.1.2。**接下来：** 对 AWS IoT Core 本身运行同样的测试。
 
 ## 在 Helm 图表中
 

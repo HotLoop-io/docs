@@ -3,10 +3,6 @@ title: "PLC 网关的原生驱动"
 description: "带十九个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
 ---
 
-:::note[也涵盖即将到来的内容]
-本页也涉及一些比最新发布版 HotLoop core 4.25.7 更新的内容。其中一部分可能不在你已安装的版本里。[发布说明](/zh-hans/releases/)会说明有什么变化。
-:::
-
 本文准确说明网关支持哪些协议、每个驱动已验证到什么程度，以及其余协议该怎么处理。请先读这一篇，与它不一致时，以它为准。
 
 原生协议列表来自编译进二进制文件的驱动。`/api/protocols`、协议界面和 MCP 的 `describe_protocol` 工具读取的是同一个注册表，因此目录不会宣称二进制文件中没有的协议。
@@ -295,7 +291,7 @@ DataSet 字段可以是一个变量、由多个变量组成的数组，或成员
 
 **元数据和发现。** 发布者把它的 DataSet 叫什么、由什么组成，用携带 DataSetMetaData 的发现响应公布，内容较大时分块发送（7.2.4.4.4、7.2.4.6）。订阅者设备读取它们：字段在 Browse 中有名字（`writer1001_<field name>`），RawData 的 DataSet 不需要在配置里写 `dataSets` 类型，因为元数据已经给出了布局，而更改了配置版本的 DataSet 会从下一个关键帧重新开始。两者都有时，以配置中的 `dataSets` 为准。**发现请求。** 订阅者设备通过发现请求（7.2.4.6）向它的发布者询问缺少的东西，且只问这些：听到了但没有元数据的 DataSetWriter 的 DataSetMetaData（还没听到任何一个时则是所有 writer 的）、发布者的 OPC UA 端点，以及已听到的 DataSetWriter 的配置（WriterGroup、writer 的名称、关键帧数量和字段内容）。组播设备在其组上询问；单播设备向其数据报来源的地址询问，端口为 4840（`discoveryPort`）。每一种最多每十秒问一次，不应答的发布者问得更少，最长每五分钟一次。设备选项中的 `"discovery":false` 会把它关闭。返回的内容在设备的统计中（`Endpoints`、`WriterConfigs`）。发布者会应答（`HOTLOOP_UADP_PUBLISH_DISCOVERY`，开启；`_DISCOVERY_LISTEN` 是它监听的单播地址，默认 `udp://:4840`）：被询问的 DataSet 的元数据，对它没有的 DataSetWriterId 返回 `BadNotFound` 的响应，它的端点（本进程 OPC UA 服务器的每个端点，连同其证书），以及带有其 DataSetWriter 的 WriterGroupDataType。应答发往发布者发布所用的地址，绝不发给提问的人，所以请求无法把它指向别人，刚刚应答过的请求也不会再次应答。受保护的发布者只听以同样方式保护的请求。订阅者用同一个 sealer 封装每个请求，所以消息 nonce 的计数器随请求递增（OPC Foundation 的库会丢弃已见过的计数器）。响应无论其结构是裸的（Siemens 发布者就是这样写的），还是每个前面带一个 UInt32 长度（OPC Foundation 的库就是这样写的；它的这种封装不在 OPC 10000-14 1.05 中：7.2.4.1、7.2.4.6.4 的 Table 170 和 7.2.4.6.6 的 Table 172 给出的是 Part 6 的裸编码），都能读取；HotLoop 写的是裸编码。
 
-**结构体字段、事件。**元数据说明是结构体的字段会被读作其成员，变量把它们寻址为 `1001/0.Value`（结构体数组的元素则是 `1001/7[2].Angle`）；在 Variant 中发送的结构体在元数据对其有描述时会被读取。带可选字段的结构体和联合体按名称报告，而不是猜测。Event DataSetMessage 与其所携带的字段一样被应用，并且不动其余内容（设备统计中的 `Events`）；其布局是 key frame 的布局（7.2.4.5.7），是从规范中读出的，没有对照另一个协议栈检查过。有些发布方会在 RawData key frame 之前写一个 FieldCount，而规范并没有这样做；可用 `"rawFieldCount":true` 告知设备。
+**结构体字段、事件。**元数据说明是结构体的字段会被读作其成员，变量把它们寻址为 `1001/0.Value`（结构体数组的元素则是 `1001/7[2].Angle`）；在 Variant 中发送的结构体在元数据对其有描述时会被读取。带可选字段的结构体和联合体按名称报告，而不是猜测。Event DataSetMessage 与其所携带的字段一样被应用，并且不动其余内容（设备统计中的 `Events`）；其布局是 key frame 的布局（7.2.4.5.7），是从规范中读出的。有些发布方会在 RawData key frame 之前写一个 FieldCount，而规范并没有这样做；可用 `"rawFieldCount":true` 告知设备。
 
 ### CODESYS
 
@@ -462,17 +458,17 @@ Gen1 设备（`/status` 和简单的 GET 控制路径，Basic 登录）用它自
 
 ### 文本和串口协议
 
-任何通过套接字、RFC 2217 串口服务器或串口，说文本行或简单帧的设备，都可以用 HotLoop 内部编写的定义（YAML、可选的沙箱 Lua 脚本、测试向量）来接入。见[串口和文本协议设备](/zh-hans/iot/serial-protocols/)。用协议 `serialdef`、一个地址（`host:port`、`tcp://host:port`、`rfc2217://host:port` 或 `serial:/dev/ttyUSB0`）以及选项 `{"definition":"pjlink"}` 添加设备；`transport` 会覆盖定义的线路设置，`username`、`password` 和 `setId` 会传给它的脚本。变量的地址是定义所读取的某个状态，或 `action:<name>`。大约附带二十五个系列；每个系列都带有自己的测试向量，`docs/SERIAL-PROTOCOLS.md` 逐个说明了每个系列是依据什么构建的。已对照放在伪终端线路前面的 ser2net（一个 RFC 2217 服务器）运行：驱动发出的波特率和停止位，是从线路上内核的 termios 读回来的（无论怎么设置，伪终端的数据位和校验都保持为 8N，所以那两项在那里读不回来），而且一次轮询、一次写入和一次重连，在 RFC 2217、普通套接字和串口设备上都完整跑通。没有对照任何真实设备或物理 USB 串口适配器运行过。
+任何通过套接字、RFC 2217 串口服务器或串口，说文本行或简单帧的设备，都可以用 HotLoop 内部编写的定义（YAML、可选的沙箱 Lua 脚本、测试向量）来接入。见[串口和文本协议设备](/zh-hans/iot/serial-protocols/)。用协议 `serialdef`、一个地址（`host:port`、`tcp://host:port`、`rfc2217://host:port` 或 `serial:/dev/ttyUSB0`）以及选项 `{"definition":"pjlink"}` 添加设备；`transport` 会覆盖定义的线路设置，`username`、`password` 和 `setId` 会传给它的脚本。变量的地址是定义所读取的某个状态，或 `action:<name>`。大约附带二十五个系列；每个系列都带有自己的测试向量，`docs/SERIAL-PROTOCOLS.md` 逐个说明了每个系列是依据什么构建的。已对照放在伪终端线路前面的 ser2net（一个 RFC 2217 服务器）运行：驱动发出的波特率和停止位，是从线路上内核的 termios 读回来的（无论怎么设置，伪终端的数据位和校验都保持为 8N，所以那两项在那里读不回来），而且一次轮询、一次写入和一次重连，在 RFC 2217、普通套接字和串口设备上都完整跑通。接下来：一台真实设备和一个物理 USB 串口适配器。
 
 ### Firmata
 
-Arduino，或任何运行 Firmata 固件的开发板，通过 USB 串口或 TCP 接入，中间没有主机程序。见 [Arduino I/O](/zh-hans/iot/firmata/)。用协议 `firmata` 和串口（`/dev/ttyACM0`、`serial:/dev/ttyUSB0`）或 `host:port` 添加设备；选项为 `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`。驱动等待开发板的协议版本（每 300 ms 询问一次），询问它的固件、能力和模拟映射，并为开发板上的每个数字引脚和模拟输入创建一个只读变量。变量的地址说明如何处理一个引脚：`D13`、`D2:in`、`D2:pullup`、`D13:out`、`D9:pwm`、`D10:servo`、`A0`、`I2C:0x48:0x00:2`。数字输入是开发板在变化时发送的端口报告，模拟是每个采样间隔的报告，而且每次轮询都会询问协议版本，所以消失的开发板在一次轮询内就能发现；一份没有被请求就到达的固件报告，说明开发板重启过。变量没有提到的引脚不会被触碰，普通的 `D<n>` 变量会在驱动连接时把它的引脚设为输入，并在第一次写入时设为输出。依据协议 2.8.0（github.com/firmata/protocol 中的 protocol.md 和 i2c.md）构建，并对照模拟的 ATmega328P 上的 StandardFirmata 2.5.9 运行：它的数字引脚、上拉、0、2.5 和 5 V 的模拟输入、PWM 比较寄存器、舵机的引脚和一个 I2C 设备的寄存器，都是从芯片读回的，而不是从驱动读回的。没有在物理开发板上运行过。
+Arduino，或任何运行 Firmata 固件的开发板，通过 USB 串口或 TCP 接入，中间没有主机程序。见 [Arduino I/O](/zh-hans/iot/firmata/)。用协议 `firmata` 和串口（`/dev/ttyACM0`、`serial:/dev/ttyUSB0`）或 `host:port` 添加设备；选项为 `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`。驱动等待开发板的协议版本（每 300 ms 询问一次），询问它的固件、能力和模拟映射，并为开发板上的每个数字引脚和模拟输入创建一个只读变量。变量的地址说明如何处理一个引脚：`D13`、`D2:in`、`D2:pullup`、`D13:out`、`D9:pwm`、`D10:servo`、`A0`、`I2C:0x48:0x00:2`。数字输入是开发板在变化时发送的端口报告，模拟是每个采样间隔的报告，而且每次轮询都会询问协议版本，所以消失的开发板在一次轮询内就能发现；一份没有被请求就到达的固件报告，说明开发板重启过。变量没有提到的引脚不会被触碰，普通的 `D<n>` 变量会在驱动连接时把它的引脚设为输入，并在第一次写入时设为输出。依据协议 2.8.0（github.com/firmata/protocol 中的 protocol.md 和 i2c.md）构建，并对照模拟的 ATmega328P 上的 StandardFirmata 2.5.9 运行：它的数字引脚、上拉、0、2.5 和 5 V 的模拟输入、PWM 比较寄存器、舵机的引脚和一个 I2C 设备的寄存器，都是从芯片读回的，而不是从驱动读回的。接下来：一块物理开发板。
 
 ### ONVIF
 
 IP 摄像机、编码器或 NVR。见 [ONVIF 摄像机](/zh-hans/iot/onvif/)。用协议 `onvif`、摄像机的地址和 `{"username":"...","password":"..."}` 添加设备。驱动先读取 GetSystemDateAndTime，用摄像机自己的时钟给 WS-Security UsernameToken 盖时间戳（Core Specification 5.12：摘要是 `base64(SHA-1(nonce + created + password))`），读取 GetDeviceInformation 和 GetServices（旧摄像机用 GetCapabilities），摄像机列出 Media2 时使用 Media2，没有时使用 Media，并读取每个配置文件的编码器、分辨率、流地址和快照地址。需要在 SOAP 请求上使用 HTTP Digest 或 Basic 的摄像机，就用那种方式应答。除非设置了 `"keepXAddrHosts":true`，服务地址都使用添加设备时的主机访问。PTZ 配置文件会从 GetStatus 添加 `ptz.<token>.pan`、`.tilt`、`.zoom` 和 `.moving`，以及可启用的命令 `.move`（ContinuousMove，可带超时）、`.absolute`（AbsoluteMove）、`.goto_preset`（GotoPreset，按令牌或名称）、`.stop` 和 `.home`。事件来自拉取点（CreatePullPointSubscription、PullMessages、Renew、Unsubscribe），成为自动添加的变量 `event.<topic>|<source>|<item>`，每一次变化都记入日志簿。快照是 `GET /api/onvif/<device>/profiles/<token>/snapshot`，发现是 `POST /api/onvif/discover`（WS-Discovery，针对 `NetworkVideoTransmitter` 的组播 Probe）。
 
-根据 ONVIF 的 Core、Media、Media2、PTZ 和 Event 规范（onvif.org/specs）构建。它发送的每个请求都符合 ONVIF 的 WSDL 和 XSD 文件（xmllint，放宽了 libxml2 因唯一粒子归属而拒绝的 33 个类型和一个元素，请求用到的没有一个在其中），并针对 onvif_srvd 运行，这是一个独立的 ONVIF 协议栈，它解析 WS-Security 标头但不检查它，所以登录的摘要改为对照 zeep 4.3.3 的摘要校验。事件服务和 WS-Discovery 只有根据规范编写的脚本可供运行。没有在实体摄像头上运行过。
+根据 ONVIF 的 Core、Media、Media2、PTZ 和 Event 规范（onvif.org/specs）构建。它发送的每个请求都符合 ONVIF 的 WSDL 和 XSD 文件（xmllint，放宽了 libxml2 因唯一粒子归属而拒绝的 33 个类型和一个元素，请求用到的没有一个在其中），并针对 onvif_srvd 运行，这是一个独立的 ONVIF 协议栈，它解析 WS-Security 标头但不检查它，所以登录的摘要改为对照 zeep 4.3.3 的摘要校验。事件服务和 WS-Discovery 只有根据规范编写的脚本可供运行。接下来：一台实体摄像头。
 
 ### UniFi Network
 

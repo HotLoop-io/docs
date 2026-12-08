@@ -1,15 +1,7 @@
 ---
 title: "Serielle og tekstbaserte enheter"
 description: "Få AV-mottakere, prosjektorer, skjermer, matriser, belysning og bassengutstyr på nett med én driver. Skriv, test og del definisjonene selv."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Kommer i neste versjon]
-HotLoop core 4.25.7 er siste versjon og har ikke det denne siden beskriver ennå. En installasjon av 4.25.7 stemmer ikke med denne siden.
-:::
 
 Mye utstyr snakker tekstlinjer eller enkle rammer over en socket eller en serieport. Det gjelder AV-mottakere, prosjektorer, skjermer, matrisebrytere, lysprosessorer, og basseng- og alarmstyringer. HotLoop har én driver for alle, `serialdef`, og protokollen ligger ikke i driveren. Det er en **definisjon** skrevet inne i HotLoop. Den har en liten YAML-fil for rammingen. Den har et valgfritt Lua-skript i sandkasse for det en mal ikke kan si. Den har testvektorer som må bestå før den lagres. Omtrent tjuefem familier følger med. Hvem som helst kan skrive en, legge den til og dele den.
 
@@ -70,6 +62,7 @@ Alt en definisjon kan si:
 * **connect**: kommandoer som sendes hver gang økten åpnes. **chat**: `{match, send}`-par som svarer på en melding enheten legger igjen uten å avslutte linjen (`login:`), én gang per økt. **keepalive**: en polling som bare sendes på en stille linje.
 * **polling**: `command` (ren tekst, med sjekk og terminator lagt til) eller `action` (en handling i kartet), `every_s` og `reply`. `reply` er et uttrykk svaret må treffe.
 * **map**: `action`-regler (`format`, `param`, `sets`, `reply`) og `state`-regler (`match`, `value`, `lookup`). Et tilstandsnavn kan bære det treffet fant: `state: "zone${1}_volume"`. Hver tilstandsregel som treffer en ramme setter sin tilstand, så én ramme kan sette flere.
+* **ref** (på en pollingoppføring eller en kartregel): der produsentens dokument viser kommandoen, som `p.<page>: <text>`. Det er dokumentasjon, og KI-byggeren fyller det ut.
 * **discovery**: det som er kjent for å finne enheten (`method`, `name`); den beskriver, og adressen kobler til.
 * **tests**: testvektorer. Vektoren `{in, state}` mater inn byte (`in_hex` for binært) og sjekker tilstandene de gir. Vektoren `{in, ignored: true}` sier at de ikke gir noen. Vektoren `{in, dropped: true}` sier at rammen avvises (feil sjekk). Vektoren `{action, params, out}` sjekker byte en handling sender.
 * **script**: Lua, nedenfor.
@@ -104,6 +97,18 @@ Konsollen er til høyre for redigeringsprogrammet. Gi den en adresse, så kobler
 
 En definisjon reiser som en **bundle**. `GET /api/protocols/defs/{id}/bundle` lager filen. `POST /api/protocols/defs/import` installerer en. En bundle bærer en signatur fra en signerer. Signererne en node stoler på står i filen `HOTLOOP_PROTOCOL_SIGNERS` peker på. Den har én `name base64-ed25519-public-key` per linje. En bundle med gyldig signatur installeres som **signed** og kjører med tilliten til dem som følger med. En uten signatur installeres som **community**. Den kjører likevel, men i sandkassen med halve budsjettet og uten legitimasjon (`opts` har bare `id`). Den bærer merket til en gjennomgåer signerer den. En signatur som finnes og er feil avvises. En bruker kan alltid holde en definisjon privat: en definisjon lagret her er anleggets egen.
 
+### App Store-biblioteket
+
+EmberNet App Store publiserer en **katalog** med definisjoner: `https://hotloop.io/protocols/index.json` og én pakke per definisjon under `bundles/`, hver signert med **ML-DSA-87** (FIPS 204) av butikken. Butikkens offentlige nøkkel er innebygd i hver HotLoop, så det den har signert, er stolt på uten oppsett (en klassisk Ed25519-signerer i `HOTLOOP_PROTOCOL_SIGNERS` fungerer fortsatt som reserve; en signaturs type avgjøres av lengden). **Build, Serial protocols, App Store library** lister den og sier for hver oppføring om den er med i denne HotLoop, installert, har en oppdatering eller er tilgjengelig; en administrator installerer en med ett klikk. Noden sjekker pakkens sjekksum mot indeksen og signaturen før noe lagres, og de samme testvektorene som ved lagring. `HOTLOOP_PROTOCOL_CATALOGUE` peker en node til et speil.
+
+Katalogen har hver definisjon som følger med (så en node som ligger etter, kan se hva butikken har) og de som bare finnes i katalogen (`protocols/` i repoet, som `atlona-matrix`). En medfølgende id er skrivebeskyttet, så en oppdatering kommer med neste utgave; en definisjon som bare er i katalogen, oppdaterer seg selv. `protopublish publish` skriver katalogen: den kjører hver testvektor i hver definisjon, avviser en som feiler, signerer, sjekker signaturen den nettopp lagde og skriver filene, som publiseres med butikkens nettsted.
+
+Deling den andre veien: **Bundle** på en hvilken som helst definisjon skriver filen; butikkens gjennomgang er signeringen, og en gjennomgått definisjon havner i katalogen som de andre.
+
+### KI-definisjonsbyggeren
+
+**Build, Serial protocols, Draft with AI**: velg produsentens protokolldokument (en PDF- eller tekstfil) og si hva det er for. Noden leser sidene som ligner mest på en kommandoreferanse, ber en modell om en definisjon og testvektorer, og kjører utkastet gjennom de samme kontrollene som en persons utkast: det parses, det henger sammen, hver vektor består. Dokumentet vinner: hver kommando, spørring og pollingoppføring i utkastet siterer siden i dokumentet den kommer fra, som `ref: "p.8: MV80"` (en nøkkel enhver definisjon kan bære, og som ikke endrer noe driveren gjør), og et utkast kontrolleres mot teksten modellen fikk. En kommando uten sitat, en side modellen ikke ble vist, sitert tekst som ikke står på den siden, en kommando hvis egen tekst ikke står på siden, eller en terminator dokumentet motsier (kommandoer som slutter med CR, ingen linjeskift noe sted, og en CR LF-terminator) går tilbake til modellen med kommandoen navngitt. Et utkast som feiler en kontroll, går tilbake til modellen med det som feilet, opptil tre ganger. Det som åpnes i editoren, er det siste utkastet, med problemene sine hvis det fortsatt har noen: et utgangspunkt personen eier, som skal prøves mot enheten i live-konsollen før det lagres. Modellen er `HOTLOOP_AI_KEY` (eller `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (et hvilket som helst OpenAI-kompatibelt API, DeepInfras som standard) og `HOTLOOP_AI_MODEL`. Dokumentet sendes til den tjenesten, og bare når noen ber om et utkast.
+
 ## Hva som følger med
 
 Hver definisjon følger med testvektorer som må bestå. Omtrent tjuefem familier er i esken:
@@ -137,3 +142,9 @@ Hver definisjon følger med testvektorer som må bestå. Omtrent tjuefem familie
 | Rotel (`rotel-ascii`) | `power_on!`, `power=on$` |
 
 Alt annet som snakker tekst eller enkle rammer er en definisjon du skriver i redigeringsprogrammet, mot enheten. Transportene er kjørt mot programvare noen andre skrev: se [Tekst- og serieprotokoller](/nb/iot/protocols/).
+
+## Finne en adapter og dele linjen
+
+**Å finne den.** Med aktiv probing på et nettverk (`HOTLOOP_NETDISC_PROBE_NETWORKS`, se [Nettverksoppdagelse](/nb/iot/network-discovery/)) sender HotLoop de serielle serverne sitt eget UDP-søk til det nettverkets kringkastingsadresse på port 48899, og det som svarer, er et funn på Discovered-skjermen: en USR IoT USR-W610 (nøkkelord `www.usr.cn`, fra manualen) og Hi-Flying-modulene Elfin-linjen er laget av (`HF-A11ASSISTHREAD`). HotLoop skanner aldri, og spør aldri et nettverk det ikke har fått beskjed om. Et funn er et forslag: HotLoop kan ikke vite hva som er på adapterets serielle linje, så å godta det lager ingen enhet, og kortet sier at du skal legge til en med protokollen `serialdef`, adapterets adresse og definisjonen av utstyret. Ingenting åpner en port på en ruter: noden ringer opp adapteren fra innsiden av LAN-et, og adapterens trafikk blir der.
+
+**Å dele linjen.** TCP-porten til en seriell server og en serieport tar ett program om gangen, og HotLoop er det programmet. Sett `"virtualTty": "/run/hotloop/tty/avr"` i enhetens alternativer, så lager HotLoop en serieenhet på den stien (en lenke til en pseudo-terminal, bare Linux) som andre programmer på noden åpner som `/dev/ttyUSB0`. Det enheten sier på linjen, når dem i tillegg til HotLoop, og det de skriver, går ut på samme linje. Linjen er delt og ikke eid: et program som skriver til den, snakker med enheten midt i HotLoops polling, og hører også HotLoops svar. Enheten lages på nytt, på samme sti, hver gang HotLoop kobler til igjen, og fjernes når enheten lukkes. En sti som ikke er en lenke av denne typen, erstattes aldri. Under en container gir du det andre programmet den samme mappen.

@@ -3,15 +3,7 @@
 title: "Serial and text protocol devices"
 description: "Bring AV receivers, projectors, displays, matrix switchers, lighting and pool gear online with one driver. Write, test and share definitions yourself."
 editUrl: false
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Coming in the next release]
-HotLoop core 4.25.7 is the latest release, and it does not have what this page describes yet. An install from 4.25.7 will not match this page.
-:::
 
 Plenty of equipment speaks lines of text or simple frames over a socket or a serial port. That includes AV receivers, projectors, displays, matrix switchers, lighting processors, and pool and alarm controllers. HotLoop has one driver for all of them, `serialdef`, and the protocol is not in the driver. It is a **definition** written inside HotLoop. It has a small YAML file for the framing. It has an optional sandboxed Lua script for what a template cannot say. It has test vectors that must pass before it is saved. About twenty-five families ship. Anybody can write one, add it, and share it.
 
@@ -80,6 +72,7 @@ Everything a definition can say:
 * **map**: `action` rules (`format`, `param`, `sets`, `reply`) and `state` rules (`match`,
   `value`, `lookup`). A state name may carry what the match found: `state: "zone${1}_volume"`.
   Every state rule that matches a frame sets its state, so one frame can set several.
+* **ref** (on a polling entry or a map rule): where the vendor's document shows the command, as `p.<page>: <text>`. It is documentation, and the AI builder fills it in.
 * **discovery**: what is known about finding the device (`method`, `name`); it describes, and
   the address connects.
 * **tests**: test vectors. The `{in, state}` vector feeds bytes (`in_hex` for binary) and checks the states they give. The `{in, ignored: true}` vector says they give none. The `{in, dropped: true}` vector says the frame is refused (a bad checksum). The `{action, params, out}` vector checks the bytes an action sends.
@@ -119,6 +112,45 @@ a node trusts are in the file `HOTLOOP_PROTOCOL_SIGNERS` names. It holds one `na
 that ship. One with no signature is installed as **community**. It still runs, but in the sandbox with half the budget and with no credentials (`opts` holds only `id`). It wears the badge until a reviewer signs it. A signature that is there and wrong is refused. A user can always keep a definition private:
 a definition saved here is the plant's own.
 
+### The App Store library
+
+The EmberNet App Store publishes a **catalog** of definitions: `https://hotloop.io/protocols/index.json`
+and one bundle per definition under `bundles/`, each signed with **ML-DSA-87** (FIPS 204) by the store.
+The store's public key is built into every HotLoop, so what it signed is trusted with no setup (a
+classical Ed25519 signer in `HOTLOOP_PROTOCOL_SIGNERS` still works as a fallback; a signature's kind
+is told by its length). **Build, Serial protocols, App Store library** lists it and says for each
+entry whether it is included in this HotLoop, installed, has an update, or is available; an admin
+installs one with a click. The node checks the bundle's checksum against the index and its signature
+before anything is stored, and the same test vectors as saving. `HOTLOOP_PROTOCOL_CATALOGUE` points a
+node at a mirror.
+
+The catalog carries every definition that ships (so a node that is behind can see what the store
+has) and the ones that live only in the catalog (`protocols/` in the repository, such as
+`atlona-matrix`). A shipped id is read-only, so an update to one arrives with the next release; a
+catalog-only definition updates by itself. `protopublish publish` writes the catalog: it runs every
+test vector of every definition, refuses one that fails, signs, checks the signature it just made,
+and writes the files, which are published with the store's site.
+
+Sharing the other way: **Bundle** on any definition writes the file; the store's review is the signing
+step, and a reviewed definition arrives in the catalog like the rest.
+
+### The AI definition builder
+
+**Build, Serial protocols, Draft with AI**: choose the manufacturer's protocol document (a PDF or a text
+file) and say what it is for. The node reads the pages that read most like a command reference,
+asks a model for a definition and test vectors, and runs the draft through the same checks a person's
+gets: it parses, it holds together, every vector passes. The document wins: every command, query and polling entry of the draft cites the page of the document it
+comes from, as `ref: "p.8: MV80"` (a key any definition may carry, which changes nothing the driver does),
+and a draft is checked against the text the model was given. A command with no citation, a page the model
+was not shown, quoted text that is not on that page, a command whose own text is not on the page, or
+a terminator the document contradicts (commands ending in CR, no line feed anywhere, and a CR LF terminator)
+goes back to the model with the command named. A draft that fails any check goes back to the model with
+what failed, up to three times. What opens in the editor is the last draft, with its problems if it
+still has any: a starting point the person owns, to be tried against the device in the live console
+before it is saved. The model is `HOTLOOP_AI_KEY` (or `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (any
+OpenAI-compatible API, DeepInfra's by default) and `HOTLOOP_AI_MODEL`. The document is sent to that
+service, and only when somebody asks for a draft.
+
 ## What ships
 
 Every definition ships with test vectors that must pass. About twenty-five families are in the box:
@@ -152,3 +184,25 @@ Every definition ships with test vectors that must pass. About twenty-five famil
 | Rotel (`rotel-ascii`) | `power_on!`, `power=on$` |
 
 Anything else that speaks text or simple frames is a definition you write in the editor, against the device. The transports have been run against software that somebody else wrote: see [Text and serial protocols](/iot/protocols/).
+
+## Finding an adapter, and sharing its line
+
+**Finding it.** With active probing on for a network (`HOTLOOP_NETDISC_PROBE_NETWORKS`, see
+[Network discovery](/iot/network-discovery/)), HotLoop sends the serial servers' own UDP search to
+that network's broadcast address on port 48899, and what answers is a find on the Discovered screen:
+a USR IoT USR-W610 (keyword `www.usr.cn`, from its manual) and the Hi-Flying modules the Elfin
+line is made from (`HF-A11ASSISTHREAD`). HotLoop never scans, and never asks a network it was not
+told to. A find is a proposal: HotLoop cannot know what is on the adapter's serial line, so accepting
+it makes no device, and the card says to add one with the protocol `serialdef`, the adapter's address
+and the definition of the equipment. Nothing opens a port on a router: the node dials the adapter
+from inside the LAN, and the adapter's traffic stays there.
+
+**Sharing the line.** A serial server's TCP port and a serial port take one program at a time, and
+HotLoop is that program. Set `"virtualTty": "/run/hotloop/tty/avr"` in the device options and HotLoop
+makes a serial device at that path (a link to a pseudo-terminal, Linux only) that other programs on
+the node open like `/dev/ttyUSB0`. What the device says on the line reaches them as well as HotLoop,
+and what they write goes out the same line. The line is shared and not owned: a program that writes
+to it speaks to the device in the middle of HotLoop's polling, and hears HotLoop's replies too. The
+device is made again, at the same path, each time HotLoop reconnects, and removed when the device is
+closed. A path that is not a link of this kind is never replaced. Under a container, give the other
+program the same directory.

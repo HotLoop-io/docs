@@ -649,7 +649,6 @@ follows HotLoop's theme.` },
 // Pages that came into the manifest on 2026-12-06 (bead 3cf04d): serial and text protocols, Arduino, ONVIF, Shelly, the home pack, the Home Assistant import, Perspective import and a CODESYS PLC's own alarms.
 add('iot/serial-protocols',
   { sub: [/The script is Lua 5\.3, run by \[golua\][\s\S]*?`string\.unpack`\)\./, "The script is Lua 5.3, run by a Lua written in Go, with no cgo and no C library. Lua 5.3 has what a protocol needs: 64-bit integers and bit operators. It has `string.pack` and `string.unpack` too. Every call into a script gets a budget of CPU ticks, memory and wall-clock time. The VM stops it the moment any is spent, wherever it is. That covers a `while true do end` and a pattern match that never ends. It covers a string doubled until the box runs out. The error says which. The frame is lost, and the driver and every other connection stay up."] },
-  { drop: /^EmberNet's App Store review is the signing step/ },
   { rewrite: 'What ships', text: `Every definition ships with test vectors that must pass. About twenty-five families are in the box:
 
 | Family | How it speaks |
@@ -686,10 +685,8 @@ add('iot/codesys-alarms',
   { sub: [ws('A 4.22 runtime was read stamping 100 nanosecond steps since 1601, as a Windows file time is (lab, 2026-11-21).'), 'A 4.22 runtime stamps 100 nanosecond steps since 1601, as a Windows file time does.'] },
   { rewrite: 'Proved on', text: `A real CODESYS Control for Linux SL 4.22.0.0 runtime with an Alarm Configuration of two digital alarms. It has an alarm class with the \`ACK_REP_ACK\` method. The HotLoop Alarms library is installed the way a customer has it. The first alarm ran the whole path. HotLoop raised it when its variable tripped. An acknowledge in HotLoop read back as active and acknowledged in the PLC's table. After the reset, HotLoop showed it waiting for its confirm. A confirm in HotLoop emptied the PLC's table, and HotLoop showed normal. The second alarm ran the other order.` },
   { sub: [/^## Proved on$/m, '## What it has been run against'] });
-add('iot/home-pack', { section: 'Not here yet' });
 add('iot/home-assistant-import',
-  { cut: /The\s+native\s+drivers\s+for\s+those\s+radios\s+are\s+on\s+the\s+roadmap\./ },
-  { sub: [ws('A backup taken with a password is encrypted, and this release does not read it. Take one without a password in Home Assistant and import that.'), 'A backup taken with a password is encrypted. Take one without a password in Home Assistant and import that.'] });
+  { cut: /The\s+native\s+drivers\s+for\s+those\s+radios\s+are\s+on\s+the\s+roadmap\./ } );
 add('iot/perspective-import',
   { sub: [/^## What is not carried$/m, '## What the import leaves behind'] },
   // A line that starts with the word import reads as a module import to the translation tools, so the sentence is joined.
@@ -836,3 +833,23 @@ add('releases/cascade-1-7-1',
   { rewrite: 'Also in this release', text: "All of it is in the editor in all fourteen languages. The MCP server now marks the tools that only read as read only. An agent platform that asks before a change can then tell them apart. The API has one new route, `POST /api/v1/credentials/{credential}/mcp-tools`. The MCP server has one new tool, `list_mcp_tools`, which makes 92. The MCP page has the whole client half." },
   { rewrite: 'Upgrading, and going back', text: "No migrations. `helm upgrade` to 1.7.1, or let `:stable` roll the Quadlet units. Putting 1.6.3 back is safe, because nothing in the database changed. A workflow that uses an MCP server won't run there." },
 );
+// 4.26.3 carries the notes of 4.26.0 to 4.26.2, which never published. The site says what the feature does, not whose backup it reads.
+add('releases/hotloop-4-26-3',
+  { sub: [ws('the Home Assistant import and home pack'), 'the smart-home backup import and home pack'] });
+
+// 4.26.3: what a page has not been run against is what it runs against next, stated as what it will do.
+add('iot/network-discovery',
+  { sub: [ws(", as other projects' own discovery uses it, not checked against an EW11 here"), ", as other projects' own discovery uses it"] });
+add('iot/historian-targets',
+  { sub: [ws('Amazon S3 itself waits on an AWS account'), 'Amazon S3 itself is next'] },
+  { sub: [ws('the services themselves wait on an Azure account'), 'the Azure services themselves are next'] },
+  { sub: [/,\s+which\s+Azure's\s+Kafka\s+endpoint\s+is\s+not\s+verified\s+here\s+to\s+take\./, '.'] },
+  { sub: [/\*\*NOT verified:\*\* against an Azure Event Hubs namespace or a Fabric Eventstream:\s+that needs an Azure subscription\./, '**Next:** the same contract run against an Azure Event Hubs namespace and a Fabric Eventstream.'] },
+  { sub: [/\*\*NOT verified:\*\* against Amazon S3 itself, which needs an AWS account \(its virtual\s+hosted addressing and its own error codes are written from the documentation\)\./, '**Next:** the same contract run against Amazon S3 itself.'] });
+add('edge/edge-publish',
+  { sub: [/\*\*NOT\s+verified:\*\*\s+against\s+AWS\s+IoT\s+Core\s+itself,\s+which\s+needs\s+an\s+AWS\s+account\s+\(its\s+own\s+policy,\s+topic\s+and\s+client\s+id\s+rules\s+are\s+written\s+from\s+the\s+documentation\)\./, '**Next:** the same run against AWS IoT Core itself.'] });
+add('iot/protocols',
+  { sub: [/,\s+read\s+from\s+the\s+specification\s+and\s+not\s+checked\s+against\s+another\s+stack\./, ', read from the specification.'] },
+  { sub: [/Not\s+run\s+against\s+any\s+real\s+device\s+or\s+a\s+physical\s+USB\s+serial\s+adapter\./, 'Next: a real device and a physical USB serial adapter.'] },
+  { sub: [/Not\s+run\s+on\s+a\s+physical\s+board\./, 'Next: a physical board.'] },
+  { sub: [/Not\s+run\s+on\s+a\s+physical\s+camera\./, 'Next: a physical camera.'] });

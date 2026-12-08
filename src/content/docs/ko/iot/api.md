@@ -3,10 +3,6 @@ title: "HTTP API 안내"
 description: "HotLoop이 HTTP로 응답하는 모든 호출과 필요한 것, 받는 것, 돌려주는 것을 담았습니다. 웹 UI는 이것 외에는 아무것도 쓰지 않습니다."
 ---
 
-:::note[앞으로 나올 내용도 다룹니다]
-이 페이지는 최신 릴리스인 HotLoop core 4.25.7보다 새로운 몇 가지도 다룹니다. 설치한 버전에는 들어 있지 않은 부분이 있을 수 있습니다. 무엇이 바뀌었는지는 [릴리스 노트](/ko/releases/)에 나와 있습니다.
-:::
-
 Gateway가 HTTP로 응답하는 모든 호출과 각 호출에 필요한 것, 받는 것, 돌려주는 것을 정리한 문서입니다. 웹 UI는 이것만 사용합니다. 화면 뒤에 숨은 비공개 API는 없으므로, UI에서 할 수 있는 일은 스크립트가 같은 호출과 같은 권한으로 모두 할 수 있습니다.
 
 이 페이지는 코드와 대조해 검사합니다. 따라서 경로 목록과 호출 가능한 사용자는 예전 API를 설명한 것이 아닙니다. 아래의 요청과 응답 형식은 실행 중인 Gateway에서 가져온 것이며 테스트는 이를 검사하지 않으므로, 핸들러를 바꾸면 이 페이지의 해당 섹션도 함께 바꾸십시오.
@@ -244,6 +240,9 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Edge Relay로 제
 | `POST` | `/api/protocols/defs` | `protocols.write` | all |
 | `POST` | `/api/protocols/defs/check` | `protocols.read` | all |
 | `POST` | `/api/protocols/defs/import` | `protocols.write` | all |
+| `GET` | `/api/protocols/catalogue` | `protocols.read` | all |
+| `POST` | `/api/protocols/catalogue/install` | `protocols.write` | all |
+| `POST` | `/api/protocols/ai/draft` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}` | `protocols.read` | all |
 | `DELETE` | `/api/protocols/defs/{id}` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}/bundle` | `protocols.read` | all |
@@ -278,6 +277,21 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Edge Relay로 제
 | `GET` | `/api/unifi-protect/{id}/cameras/{camera}/snapshot` | `devices.read` | all |
 | `GET` | `/api/onvif/{id}/profiles/{profile}/snapshot` | `devices.read` | all |
 | `POST` | `/api/onvif/discover` | `devices.write` | all |
+| `GET` | `/api/cameras` | `devices.read` | all |
+| `GET` | `/api/cameras/{id}/recording` | `devices.read` | all |
+| `PUT` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `DELETE` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `POST` | `/api/cameras/{id}/record` | `devices.write` | all |
+| `GET` | `/api/cameras/{id}/clips` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
+| `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/radios` | `devices.read` | all |
+| `POST` | `/api/radios/pair` | `devices.write` | all |
+| `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
+| `DELETE` | `/api/radios/pair/{id}` | `devices.write` | all |
+| `GET` | `/api/radios/stacks/{protocol}/quadlet` | `devices.read` | all |
+| `GET` | `/api/radios/stacks/{protocol}/kubernetes` | `devices.read` | all |
 | `GET` | `/api/discovery` | `devices.read` | all |
 | `GET` | `/api/discovery/{source}/{key}` | `devices.read` | all |
 | `POST` | `/api/discovery/{source}/{key}/accept` | `devices.write` | all |
@@ -329,6 +343,8 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Edge Relay로 제
 | `DELETE` | `/api/energy/meters/{id}` | `energy.write` | all |
 | `GET` | `/api/energy/summary` | `energy.read` | all |
 | `GET` | `/api/energy/summary/{period}` | `energy.read` | all |
+| `GET` | `/api/energy/home` | `energy.read` | all |
+| `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
@@ -384,6 +400,7 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Edge Relay로 제
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
 | `GET` | `/api/scripts/{id}` | `scripts.read` | all |
@@ -632,7 +649,7 @@ OPC UA 서버 로그인을 위해 사용자에 연결된 모든 X.509 인증서�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.25.7"
+  "version": "4.26.3"
 }
 ```
 
@@ -677,6 +694,18 @@ Gateway가 아는 모든 프로토콜과, 이 빌드에 그 드라이버가 있�
 ### `GET /api/protocols/defs/{id}/bundle`
 
 정의를 번들 파일(`hotloop-protocol/1`)로, 설치 때의 서명과 함께 내보냅니다. 다른 노드나 EmberNet App Store 검토용입니다. 이전 버전은 `?version=`.
+
+### `GET /api/protocols/catalogue`
+
+EmberNet App Store의 프로토콜 라이브러리입니다: `{"url", "signer", "generated", "entries": [...]}`. 각 항목에는 `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, `state`가 있으며 그 값은 `included`(이 HotLoop에 포함됨), `installed`, `update`(스토어에 이 노드보다 새 버전이 있음), `available` 중 하나입니다. `have`와 `haveOrigin`은 이 노드가 가진 것을 알려 줍니다. 노드는 `https://hotloop.io/protocols/index.json` 또는 `HOTLOOP_PROTOCOL_CATALOGUE`의 주소를 읽습니다. 연결할 수 없으면 `503`.
+
+### `POST /api/protocols/catalogue/install`
+
+`{"id": "...", "version": "..."}`(버전은 선택이며 기본값은 최신입니다). 관리자 전용입니다. 항목의 번들을 가져와 체크섬을 인덱스와, ML-DSA-87 서명을 신뢰하는 서명자(스토어의 키는 내장되어 있음)와 대조하고, 저장할 때와 같은 벡터 검사를 거쳐 `signed`로 보관합니다. 서명이 없거나 틀린 번들은 `400`, 이 HotLoop에 포함된 정의나 이미 저장된 버전은 `409`, 카탈로그에 없는 항목은 `404`, 카탈로그에 연결할 수 없으면 `503`.
+
+### `POST /api/protocols/ai/draft`
+
+AI 정의 작성기입니다. `document`(PDF 또는 텍스트 파일) 또는 `text`, 그리고 선택 사항인 `hint`(장치가 무엇인지)를 담은 멀티파트 폼입니다. 관리자 전용입니다. 노드는 문서를 읽고, `HOTLOOP_AI_KEY`(또는 `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL`(OpenAI 호환 API, 기본값은 DeepInfra), `HOTLOOP_AI_MODEL`이 가리키는 모델에 정의를 요청하고, 정의에 담긴 모든 검사와 테스트 벡터를 실행한 뒤 실패한 내용을 최대 세 번까지 모델에 돌려줍니다. `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`를 반환합니다. 통과 여부와 관계없이 마지막 초안입니다. 아무것도 저장되지 않습니다. 키가 설정되지 않았으면 `503`.
 
 ### `POST /api/protocols/console`
 
@@ -906,6 +935,89 @@ ONVIF 카메라 프로파일의 현재 영상으로, JPEG입니다(`Content-Type
 ### `POST /api/onvif/discover`
 
 네트워크에서 ONVIF 카메라를 탐색하고(WS-Discovery, 모든 인터페이스에서 멀티캐스트 탐색) 응답한 카메라마다 `endpoint`, `xaddrs`, 추가할 때 쓸 `address`, 카메라의 scopes가 알려 주는 `name`, `hardware`, `location`, `profiles`를 담아 `{"cameras":[...]}`로 응답합니다. `?wait=`는 대기할 초이며 1에서 15, 기본값은 3입니다. 아무것도 추가하지 않으며, 사람이 프로토콜 `onvif` 장치로 카메라를 추가합니다.
+
+## 카메라 녹화
+
+ONVIF 카메라의 영상을 노드 자체 디스크에 클립으로 보관하며, 보존 기간과 클립을 시작하는 모션·사람 이벤트를 갖춥니다. 읽기는 `devices.read`이고, 카메라를 녹화하도록 설정하고 클립을 요청하고 삭제하는 것은 `devices.write`입니다. 동작 방식은 [ONVIF 카메라](/ko/iot/onvif/#노드에-녹화하기)에 있습니다.
+
+### `GET /api/cameras`
+
+녹화하도록 설정된 모든 카메라와, 각 카메라의 설정 및 녹화기가 하는 일.
+
+```json
+[{"device_id":"porch-cam","enabled":true,"mode":"events","pre_seconds":5,"post_seconds":10,"segment_seconds":60,"retention_days":14,"max_gb":20,
+  "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
+```
+
+`status.state`는 `recording`, `connecting`, `waiting`(카메라가 아직 연결된 장치가 아님), `error`(`error`에 이유가 담김), `disabled` 중 하나입니다. `status.active`는 카메라가 지금 알리고 있는 이벤트를 알려 줍니다.
+
+### `GET /api/cameras/{id}/recording`
+
+카메라 하나의 설정과 상태입니다. 녹화하도록 설정되지 않은 카메라는 `404`.
+
+### `PUT /api/cameras/{id}/recording`
+
+카메라를 녹화하거나 녹화 방식을 바꿉니다. 장치는 ONVIF 장치여야 합니다(아니면 `400`, 없는 장치는 `404`). 카메라 외에는 모두 선택입니다. `profile`(ONVIF 프로필 토큰, 생략하면 가장 큰 H.264 또는 H.265 영상), `enabled`(true), `mode`(`events` 또는 `continuous`), `pre_seconds`(5, 최대 30), `post_seconds`(10, 최대 600), `segment_seconds`(60, 연속 녹화용), `retention_days`(14), `max_gb`(20, 이 카메라의 클립이 디스크에서 차지하는 최대 용량이며 가장 오래된 것부터 지워집니다). 카메라의 모션 및 사람 센서가 즉시 나타납니다.
+
+### `DELETE /api/cameras/{id}/recording`
+
+카메라 녹화를 멈춥니다. 클립은 보존 기간이 끝날 때까지 남습니다.
+
+### `POST /api/cameras/{id}/record`
+
+지금 클립을 요청합니다. 길이는 `?seconds=` 또는 `{"seconds":n}`(1~600, 기본 30)입니다. `202`. 카메라가 녹화하도록 설정되지 않았으면 `400`.
+
+### `GET /api/cameras/{id}/clips`
+
+카메라의 클립을 최신순으로 돌려줍니다. `?from=`과 `?to=`는 RFC 3339 형식(기본은 최근 8일)이고 `?limit=`는 1~1000(100)입니다.
+
+```json
+[{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
+  "started_at":"2026-12-06T19:40:56Z","ended_at":"2026-12-06T19:41:31Z","bytes":18874368,"complete":true,"seconds":35,
+  "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
+```
+
+`kind`는 `person`, `motion`, `manual`(요청한 것), `continuous` 중 하나입니다. `complete`는 기록 중인 클립과, 충돌이나 디스크 가득 참으로 중간에 끊긴 클립에서 false이며, 멈춘 지점까지 재생됩니다.
+
+### `GET /api/camera-clips/{clip}`
+
+목록에 보이는 그대로의 클립 하나입니다. 알 수 없는 클립은 `404`.
+
+### `GET /api/camera-clips/{clip}/video`
+
+클립을 `video/mp4`로 돌려주며, 브라우저 플레이어가 탐색할 수 있도록 `Range`를 지원합니다. 파일이 더 이상 노드에 없으면 `404`.
+
+### `DELETE /api/camera-clips/{clip}`
+
+클립과 그 파일을 삭제합니다. 아직 기록 중인 클립은 `400`.
+
+## 무선 모듈
+
+Matter, Thread, Zigbee, Z-Wave용 장치 추가 마법사입니다. RADIOS.md를 참고하세요. 읽기에는 `devices.read`가, 페어링 창을 열거나 닫는 데는 `devices.write`가 필요합니다. 새 장치가 설비의 네트워크에 들어올 수 있게 하기 때문입니다.
+
+### `GET /api/radios`
+
+연결된 무선 모듈, 각 프로토콜이 지금 페어링할 수 있는지(안 되면 이유), 페어링 세션, 그리고 Matter 브리지입니다. `--mcp-stdio` 도우미에서는 `{"running":false}`로 답합니다.
+
+### `POST /api/radios/pair`
+
+페어링 창을 엽니다: `{"protocol":"matter","code":"..."}` 또는 `{"protocol":"zigbee","seconds":120}`. 세션과 함께 `202`로 답하고, 해당 컨트롤러가 여기서 실행 중이 아니면 `503`, 코드나 프로토콜이 잘못되면 `400`입니다.
+
+### `GET /api/radios/pair/{id}`
+
+세션 하나입니다. `waiting`, `joined`, `failed`, `closed` 중 하나이며 메시지와 참여한 항목이 함께 옵니다. HotLoop이 모르는 세션은 `404`.
+
+### `DELETE /api/radios/pair/{id}`
+
+창을 일찍 닫고(무선 모듈에서도), 세션을 담아 답합니다.
+
+### `GET /api/radios/stacks/{protocol}/quadlet`
+
+해당 프로토콜 컨트롤러의 Podman Quadlet 유닛을 일반 텍스트로 돌려줍니다. 무선 모듈이 필요한 컨트롤러는 `radio=/dev/ttyACM0`로 시리얼 장치를 지정합니다.
+
+### `GET /api/radios/stacks/{protocol}/kubernetes`
+
+같은 컨트롤러를 k3s 매니페스트로 돌려줍니다. `namespace=`의 기본값은 `hotloop`입니다.
 
 ## MQTT 디스커버리
 
@@ -1397,6 +1509,8 @@ HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입
 
 계량기를 만듭니다. `id`는 소문자, 숫자, `-`, `_`입니다. `kind`는 `electricity`, `gas`, `water`, `air`, `heat`, `production` 중 하나입니다. `mode`는 `counter`(누적 태그로, 사용량은 움직인 만큼에 `factor`를 곱한 값) 또는 `power`(비율로, 사용량은 그 비율이 유지된 시간 동안의 양이며 `power_unit`은 `W`, `kW`, `MW`, `unit`은 `Wh`, `kWh`, `MWh`)입니다. `source`는 태그입니다. `tariff`는 단위당 고정 `price`와 선택 사항인 `currency`, 시간대별 요금을 위한 선택 사항인 `bands`(15분 단위의 `from`과 `to`, `days`, `price`)로 이루어지며, 생산 계량기에는 없습니다. `Wh`, `kWh`, `MWh` 단위의 전기 계량기는 요금제에 `demand_price`도 둘 수 있습니다. 기간 중 가장 높은 15분의 1킬로와트당 비용입니다. `enabled`를 생략하면 `true`입니다. `{"meter": {...}, "warnings": []}`와 함께 `201`을 응답합니다. 태그가 없거나 숫자가 아니거나, 밴드가 15분 단위가 아니거나, 전력 계량기에 factor가 있으면 무엇이 잘못되었는지 알려 주며 `400`입니다. 이미 쓰는 id는 `409`입니다.
 
+전력 계량기에는 `role`도 줄 수 있습니다(`grid`(기본값), `solar`, `battery_charge`, `battery_discharge`, `device`). 요율은 `grid`에만 있으며, 다른 역할에 요율을 주면 거부됩니다(`400`).
+
 ### `GET /api/energy/meters/{id}`
 
 목록에 보이는 대로 계량기 하나를 반환합니다. 알 수 없는 것은 `404`입니다.
@@ -1423,6 +1537,21 @@ HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입
 `coverage`는 지금까지의 기간 중 읽기값이 뒷받침하는 비율입니다. 서로 다른 두 통화의 비용은 절대 더하지 않으므로 각 통화마다 `per_unit` 행이 있습니다. `cost_per_unit`은 아무것도 생산하지 않았을 때(`reason`은 `nothing_made`), 또는 생산은 했지만 가격이 있는 계량기가 아직 사용량을 세지 않았을 때(`nothing_counted`) `null`입니다. 이는 답이 없다는 뜻이며 0이 아닙니다.
 
 `demand_price`가 있는 계량기는 행에 `demand`를 가집니다. `peak_kw`(기간 중 가장 높은 15분의 평균 킬로와트), `peak_at`(시작 시각), `peak_covered_seconds`(그 15분 중 읽은 양이며 900 미만이면 피크가 낮게 나옴), `cost`(피크에 가격을 곱한 값)입니다. 행의 `cost`는 에너지 비용 그대로이고, `costs`와 `per_unit`에는 수요 요금이 포함됩니다.
+
+### `GET /api/energy/home`
+
+한 가정의 에너지를 지정한 기간에 대해 킬로와트시로 돌려줍니다. 전력망에서 들어온 양과 그 비용, 태양광 패널이 만든 양, 배터리가 받아들이고 내놓은 양, 기기별 사용량입니다. 기간은 요약과 같이 `?period=` 또는 `?from=&to=`입니다. 해당 역할의 계량기가 없으면 `solar_kwh`와 `battery`는 빠집니다.
+
+```json
+{"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
+ "grid_costs":[{"currency":"USD","cost":1.68}],"solar_kwh":11.2,
+ "battery":{"charged_kwh":3,"discharged_kwh":1,"net_kwh":2},
+ "devices":[{"meter":"dryer","name":"Dryer","kwh":2.5,"estimated":false}],"devices_kwh":2.5,"estimated":false}
+```
+
+### `GET /api/energy/home/{period}`
+
+같은 내용이며, 기간이 경로에 들어갑니다.
 
 ### `GET /api/energy/summary/{period}`
 
@@ -1748,13 +1877,13 @@ Home Assistant 백업을 가져옵니다. 그 자동화, 스크립트, 씬은 Ho
 
 ### `POST /api/import/home-assistant`
 
-요청 본문은 백업, 즉 Home Assistant가 만드는 `.tar` 파일입니다. 그대로 보내십시오(`Content-Type: application/x-tar`, 최대 4 GiB). `automations.write`와 `scripts.write`가 모두 필요하므로 관리자입니다. 아무것도 만들어지지 않습니다. 토큰과 계획과 함께 `200`:
+요청 본문은 Home Assistant가 만드는 `.tar` 백업 파일입니다. 그대로 보내세요(`Content-Type: application/x-tar`, 최대 4 GiB). Home Assistant가 비밀번호로 보호한 백업은 `X-Backup-Password` 헤더에 담은 그 비밀번호로 열며, 이 비밀번호는 파일을 읽는 데만 쓰이고 어디에도 저장되지 않습니다. `automations.write`와 `scripts.write`가 모두 필요하므로 관리자입니다. 아무것도 만들어지지 않습니다. 토큰과 계획을 담아 `200`으로 답합니다.
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-모든 항목에는 상태가 있습니다. `ready`는 정확하며 HotLoop이 가진 엔터티만 가리킵니다. `waiting`은 정확하지만 HotLoop이 아직 가지지 않은 엔터티를 가리킵니다. 장치를 추가하고 다시 가져오십시오. `unsupported`는 일부에 정확히 대응하는 HotLoop의 것이 없다는 뜻입니다. 어느 것도 만들어지지 않으며, `reasons`가 어느 부분인지 알려 줍니다. `exists`는 그 id의 규칙이나 스크립트가 HotLoop에 이미 있고 가져오기로 만든 것이 아님을 뜻합니다. 가져오기는 사람이 쓴 것을 대체하지 않습니다. Home Assistant 백업이 아닌 파일이나 비밀번호로 보호된 백업은 `400`입니다.
+모든 항목에는 상태가 있습니다. `ready`는 정확하며 HotLoop에 있는 엔티티만 가리킵니다. `waiting`은 정확하지만 HotLoop에 아직 없는 엔티티를 가리킵니다. 장치를 추가한 뒤 다시 가져오세요. `unsupported`는 일부에 HotLoop의 정확한 대응물이 없다는 뜻입니다. 그 항목은 만들어지지 않으며 `reasons`가 어느 부분인지 알려 줍니다. `exists`는 가져오기가 만들지 않은 같은 id의 규칙이나 스크립트가 HotLoop에 있다는 뜻입니다. 가져오기는 사람이 쓴 것을 덮어쓰지 않습니다. Home Assistant 백업이 아닌 파일, 비밀번호 없이 보낸 보호된 백업, 열리지 않는 비밀번호는 `400`.
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1771,6 +1900,16 @@ Home Assistant 백업을 가져옵니다. 그 자동화, 스크립트, 씬은 Ho
 ```json
 [{"id":"cip_cycle","name":"CIP cycle","fields":[{"name":"minutes","type":"number","required":true,"min":1,"max":60,"unit":"min"}],"sequence":[{"type":"call_service","params":{"entityId":"switch.cip_pump","service":"switch.turn_on"}}],"mode":"skip","createdAt":"2026-09-28T10:00:00Z","updatedAt":"2026-09-28T10:00:00Z","lastRun":"2026-09-28T10:05:00Z","lastStatus":"succeeded","runCount":3,"running":0}]
 ```
+
+### `POST /api/scenes/capture`
+
+지금 집의 상태를 장면으로 보관합니다. 지정한 각 엔티티를 지금 이 순간의 상태로 되돌리는 스크립트 `scene_<name>`입니다. 다른 스크립트처럼 관리자 전용입니다.
+
+```json
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+조명(밝기와 함께 켜짐 또는 꺼짐), 스위치, 팬(속도와 함께 켜짐 또는 꺼짐), 잠금장치, 커버, 밸브(열림, 닫힘 또는 위치)를 되돌립니다. `?dry_run=true`는 `{"dry_run":true,"replaces":false,"script":{...}}`로 답하고 아무것도 만들지 않습니다. 스크립트와 함께 `201`, 이전 캡처가 만든 장면을 대체했을 때는 `200`입니다. 정확히 되돌릴 수 없는 것(알 수 없거나 사용할 수 없는 상태, 잘못된 판독값, 센서)이 있으면 장면 전체가 `400`으로 거부되므로, 장면은 무언가가 조용히 빠진 채 실행되지 않습니다. 같은 id의 스크립트를 사람이 직접 썼다면 `409`. 스크립트의 버튼은 다음에 홈 팩이 실행될 때 Home 화면에 들어가며([홈 팩](/ko/iot/home-pack/)), 이름이 곧 실행할 때 부르는 말입니다.
 
 ### `POST /api/scripts`
 

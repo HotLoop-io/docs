@@ -1,15 +1,7 @@
 ---
 title: "Il pacchetto casa"
 description: "Una chiamata crea una schermata Home e una per ogni stanza da entità e aree. Eseguila di nuovo e le tue modifiche restano."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Nella prossima versione]
-HotLoop core 4.25.7 è l'ultima versione e non ha ancora ciò che questa pagina descrive. Un'installazione di 4.25.7 non corrisponderà a questa pagina.
-:::
 
 Una casa parte con le schermate già pronte. Una chiamata legge le entità che hai e le stanze in cui si trovano. Crea una schermata Home e una per ogni stanza.
 
@@ -38,7 +30,34 @@ Richiede `dashboards.write`, quindi è cosa da amministratore ([L'API HTTP](/it/
 
 Una scheda contiene dodici entità, e una stanza con più entità ottiene un'altra scheda, "Luci (da 13 a 24)". Le entità nascoste, disabilitate e orfane restano fuori. Così anche gli script, le regole, le scene, gli aggiornamenti e gli eventi, che non sono cose di una stanza.
 
+**Home energy** (`home_energy`), quando la casa ha contatori di energia ([Energia](/it/iot/energy/#una-casa-fotovoltaico-una-batteria-e-ogni-dispositivo)). Una scheda per ogni cosa che la casa ha, e nessuna per ciò che non ha:
+
+| Scheda | Contiene |
+|---|---|
+| Dalla rete oggi | ciò che i contatori di rete hanno usato e quanto è costato |
+| Solare oggi | ciò che hanno prodotto i pannelli |
+| Batteria oggi | ciò che è entrato nella batteria e ciò che è uscito |
+| Gas, acqua e calore oggi | gli altri contatori, con quanto costano |
+| Quanto ha usato oggi ogni dispositivo | una riga per ogni contatore di dispositivo |
+
+I sensori di energia che non sono in nessuna stanza stanno in questa schermata, non in Other.
+
+**Cameras** (`home_cameras`), quando una telecamera è impostata a registrare ([Telecamere ONVIF](/it/iot/onvif/#registrare-sul-nodo)): un'immagine di ogni telecamera connessa, presa dalla route di snapshot del nodo stesso e aggiornata ogni cinque secondi, poi una scheda Motion e una scheda People con il sensore di ogni telecamera, così la schermata mostra chi si vede adesso e una regola può partire da lì. Una telecamera che è in una stanza ha i suoi sensori anche sulla schermata di quella stanza.
+
 **Altre** (`home_other`): entità in nessuna area. Metti un dispositivo in una stanza ed esegui di nuovo il pacchetto.
+
+## Scene
+
+Una scena è come appare la casa in un momento, conservata per poterla ripristinare: Buonanotte, Film, Sono a casa.
+
+```
+POST /api/scenes/capture
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+Questo crea lo script `scene_good_night`, che riporta ciascuno di quelli a com'è adesso: luci accese alla loro luminosità o spente, interruttori, ventilatori alla loro velocità, serrature, coperture e valvole aperte, chiuse o in una posizione ([L'API HTTP](/it/iot/api/)). La prossima esecuzione del pacchetto mette il suo pulsante sulla schermata Home, e dire il suo nome lo esegue. È uno script come un altro, quindi ogni scrittura che fa passa dal gate di scrittura come `script:scene_good_night`.
+
+Una scena viene salvata intera o per niente. Uno stato sconosciuto, una lettura cattiva, un sensore: la cattura viene rifiutata e dice quale, invece di creare una scena che gira con qualcosa omesso. Catturare di nuovo lo stesso nome sostituisce la scena con com'è la casa adesso. Uno script con quell'id scritto a mano da qualcuno non viene mai sostituito.
 
 ## Eseguirlo di nuovo
 

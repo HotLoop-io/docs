@@ -3,10 +3,6 @@ title: "智能体访问"
 description: "让代理读取整个工厂，只触碰你已启用的内容，经由写入关口，并在每次写入旁记录所述原因。"
 ---
 
-:::note[也涵盖即将到来的内容]
-本页也涉及一些比最新发布版 HotLoop core 4.25.7 更新的内容。其中一部分可能不在你已安装的版本里。[发布说明](/zh-hans/releases/)会说明有什么变化。
-:::
-
 网关双向使用 MCP：代理可以读取并驱动工厂，自动化规则也可以调用别处的工具。
 
 设计规则是：**代理和其他任何调用方一样，只是一个调用方**。工具通过界面读取所用的同一份缓存来读，通过界面写入所用的同一个关口来写。没有特权路径，没有绕过，也没有单独的策略。操作员会被拒绝的写入会被拒绝；成功的写入会落入同一张审计表，操作者前面带 `mcp:`。
@@ -73,7 +69,7 @@ Vord 访问令牌会对照签发方的 JWKS 检查（通过它的发现文档找
 
 ## 工具
 
-一共 178 个：27 个读取工厂并向它发出命令，72 个更改配置（[见下](#更改配置)），36 个与之配套的读取和试运行（[见下](#读取与试运行)），43 个用于管理（[见下](#管理)）。
+一共 184 个：27 个读取工厂并向它发出命令，75 个更改配置（[见下](#更改配置)），39 个与之配套的读取和试运行（[见下](#读取与试运行)），43 个用于管理（[见下](#管理)）。
 
 | 工具 | 作用 |
 |---|---|
@@ -234,6 +230,9 @@ save_tag done.
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -319,6 +318,9 @@ save_tag done.
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |

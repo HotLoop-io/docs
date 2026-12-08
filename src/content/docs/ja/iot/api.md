@@ -3,10 +3,6 @@ title: "HTTP API リファレンス"
 description: "HotLoop が HTTP で応答するすべての呼び出しと、必要なもの、受け取るもの、返すものをまとめています。Web UI はこれ以外を使いません。"
 ---
 
-:::note[これから登場するものも扱っています]
-このページには、最新リリースである HotLoop core 4.25.7 より新しい内容も少し含まれています。インストール済みのものには入っていない部分があるかもしれません。何が変わったかは[リリースノート](/ja/releases/)で確認できます。
-:::
-
 Gateway が HTTP で応答するすべての呼び出しについて、必要なもの、受け取るもの、返すものをまとめています。Web UI はこれ以外を使いません。画面の裏に非公開の API はないので、UI でできることは、同じ呼び出しと同じ権限でスクリプトからもできます。
 
 このページはコードと照合して検査されます。そのため、ルートの一覧と呼び出せる人は、かつての API の説明ではありません。以下のリクエストとレスポンスの形は、稼働中の Gateway から取得したものです。テストはこれを検査しないので、ハンドラーを変更したら、このページの該当セクションも変更してください。
@@ -244,6 +240,9 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Edge Relay �
 | `POST` | `/api/protocols/defs` | `protocols.write` | all |
 | `POST` | `/api/protocols/defs/check` | `protocols.read` | all |
 | `POST` | `/api/protocols/defs/import` | `protocols.write` | all |
+| `GET` | `/api/protocols/catalogue` | `protocols.read` | all |
+| `POST` | `/api/protocols/catalogue/install` | `protocols.write` | all |
+| `POST` | `/api/protocols/ai/draft` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}` | `protocols.read` | all |
 | `DELETE` | `/api/protocols/defs/{id}` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}/bundle` | `protocols.read` | all |
@@ -278,6 +277,21 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Edge Relay �
 | `GET` | `/api/unifi-protect/{id}/cameras/{camera}/snapshot` | `devices.read` | all |
 | `GET` | `/api/onvif/{id}/profiles/{profile}/snapshot` | `devices.read` | all |
 | `POST` | `/api/onvif/discover` | `devices.write` | all |
+| `GET` | `/api/cameras` | `devices.read` | all |
+| `GET` | `/api/cameras/{id}/recording` | `devices.read` | all |
+| `PUT` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `DELETE` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `POST` | `/api/cameras/{id}/record` | `devices.write` | all |
+| `GET` | `/api/cameras/{id}/clips` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
+| `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/radios` | `devices.read` | all |
+| `POST` | `/api/radios/pair` | `devices.write` | all |
+| `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
+| `DELETE` | `/api/radios/pair/{id}` | `devices.write` | all |
+| `GET` | `/api/radios/stacks/{protocol}/quadlet` | `devices.read` | all |
+| `GET` | `/api/radios/stacks/{protocol}/kubernetes` | `devices.read` | all |
 | `GET` | `/api/discovery` | `devices.read` | all |
 | `GET` | `/api/discovery/{source}/{key}` | `devices.read` | all |
 | `POST` | `/api/discovery/{source}/{key}/accept` | `devices.write` | all |
@@ -329,6 +343,8 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Edge Relay �
 | `DELETE` | `/api/energy/meters/{id}` | `energy.write` | all |
 | `GET` | `/api/energy/summary` | `energy.read` | all |
 | `GET` | `/api/energy/summary/{period}` | `energy.read` | all |
+| `GET` | `/api/energy/home` | `energy.read` | all |
+| `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
@@ -384,6 +400,7 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Edge Relay �
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
 | `GET` | `/api/scripts/{id}` | `scripts.read` | all |
@@ -632,7 +649,7 @@ OPC UA サーバーへのサインイン用にユーザーに紐づけられた�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.25.7"
+  "version": "4.26.3"
 }
 ```
 
@@ -677,6 +694,18 @@ Gateway が知っているすべてのプロトコルと、このビルドにそ
 ### `GET /api/protocols/defs/{id}/bundle`
 
 定義をバンドルファイル(`hotloop-protocol/1`)として、インストール時の署名とともに返します。別のノード向け、または EmberNet App Store のレビュー向けです。古いバージョンには `?version=` を付けます。
+
+### `GET /api/protocols/catalogue`
+
+EmberNet App Store のプロトコルライブラリです: `{"url", "signer", "generated", "entries": [...]}`。各エントリには `id`、`version`、`label`、`description`、`transport`、`port`、`vectors`、`script`、`docs`、`state` があり、その値は `included`(この HotLoop に同梱)、`installed`、`update`(ストアにこのノードより新しいバージョンがある)、`available` のいずれかです。`have` と `haveOrigin` はこのノードが持っているものを示します。ノードは `https://hotloop.io/protocols/index.json`、または `HOTLOOP_PROTOCOL_CATALOGUE` のアドレスを読みます。到達できない場合は `503`。
+
+### `POST /api/protocols/catalogue/install`
+
+`{"id": "...", "version": "..."}`(バージョンは省略可で、既定は最新)。管理者専用です。エントリのバンドルを取得し、チェックサムをインデックスと、ML-DSA-87 署名を信頼された署名者(ストアの鍵は組み込み済み)と照合し、保存時と同じベクターの検査を行って `signed` として保管します。署名がない、または誤っているバンドルは `400`、この HotLoop に同梱の定義や保存済みのバージョンは `409`、カタログにないものは `404`、カタログに到達できないときは `503`。
+
+### `POST /api/protocols/ai/draft`
+
+AI による定義ビルダーです。`document`(PDF またはテキストファイル)または `text`、および任意の `hint`(デバイスが何か)を持つマルチパートフォームです。管理者専用です。ノードは文書を読み、`HOTLOOP_AI_KEY`(または `HOTLOOP_AI_KEY_FILE`)、`HOTLOOP_AI_BASE_URL`(OpenAI 互換 API、既定は DeepInfra のもの)、`HOTLOOP_AI_MODEL` が指すモデルに定義を求め、定義に含まれるすべての検査とテストベクターを実行し、失敗した内容を最大 3 回までモデルに返します。`{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}` を返します。合格かどうかにかかわらず最後の草案です。何も保存されません。キーが設定されていなければ `503`。
 
 ### `POST /api/protocols/console`
 
@@ -906,6 +935,89 @@ ONVIF カメラのプロファイルの現在の画像で、JPEG です(`Content
 ### `POST /api/onvif/discover`
 
 ネットワークにONVIFカメラがないか探索し（WS-Discovery、すべてのインターフェースからのマルチキャスト探索）、応答したカメラごとに、`endpoint`、`xaddrs`、追加に使う`address`、そのscopesが示す`name`、`hardware`、`location`、`profiles`を含めて`{"cameras":[...]}`で応答します。`?wait=`は待ち受ける秒数で、1から15、デフォルトは3です。何も追加しません。人がプロトコル`onvif`のデバイスとしてカメラを追加します。
+
+## カメラの録画
+
+ONVIF カメラの映像を、ノード自身のディスクにクリップとして保管します。保持期間と、クリップを開始するモーションおよび人物イベントを備えます。読み取りは `devices.read`、カメラを録画に設定する、クリップを要求する、クリップを削除するのは `devices.write` です。仕組みは [ONVIF カメラ](/ja/iot/onvif/#ノードへの録画)にあります。
+
+### `GET /api/cameras`
+
+録画に設定されているすべてのカメラと、それぞれの設定およびレコーダーの動作状況。
+
+```json
+[{"device_id":"porch-cam","enabled":true,"mode":"events","pre_seconds":5,"post_seconds":10,"segment_seconds":60,"retention_days":14,"max_gb":20,
+  "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
+```
+
+`status.state` は `recording`、`connecting`、`waiting`(カメラがまだ接続済みデバイスではない)、`error`(理由は `error` に入る)、`disabled` のいずれかです。`status.active` は、カメラがいま通知しているイベントを示します。
+
+### `GET /api/cameras/{id}/recording`
+
+カメラ 1 台の設定と状態です。録画に設定されていないカメラは `404`。
+
+### `PUT /api/cameras/{id}/recording`
+
+カメラを録画に設定する、または録画のしかたを変えます。デバイスは ONVIF デバイスである必要があります(そうでなければ `400`、存在しなければ `404`)。カメラ以外はすべて任意です: `profile`(ONVIF プロファイルトークン。省略すると最も大きい H.264 または H.265 の映像)、`enabled`(true)、`mode`(`events` または `continuous`)、`pre_seconds`(5、最大 30)、`post_seconds`(10、最大 600)、`segment_seconds`(60、連続録画用)、`retention_days`(14)、`max_gb`(20、このカメラのクリップがディスクで使う上限で、古いものから消えます)。カメラのモーションセンサーと人物センサーはすぐに現れます。
+
+### `DELETE /api/cameras/{id}/recording`
+
+カメラの録画を止めます。クリップは保持期間が終わるまで残ります。
+
+### `POST /api/cameras/{id}/record`
+
+いまクリップを要求します。長さは `?seconds=` または `{"seconds":n}`(1 から 600、既定は 30)。`202`。カメラが録画に設定されていなければ `400`。
+
+### `GET /api/cameras/{id}/clips`
+
+カメラのクリップを新しい順に返します。`?from=` と `?to=` は RFC 3339 形式(既定は直近 8 日)、`?limit=` は 1 から 1000(100)です。
+
+```json
+[{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
+  "started_at":"2026-12-06T19:40:56Z","ended_at":"2026-12-06T19:41:31Z","bytes":18874368,"complete":true,"seconds":35,
+  "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
+```
+
+`kind` は `person`、`motion`、`manual`(要求されたもの)、`continuous` のいずれかです。`complete` は、書き込み中のクリップと、クラッシュやディスクの空き不足で途中で切れたクリップで false になり、止まった位置まで再生できます。
+
+### `GET /api/camera-clips/{clip}`
+
+一覧に表示されるとおりのクリップ 1 件です。不明なクリップは `404`。
+
+### `GET /api/camera-clips/{clip}/video`
+
+クリップを `video/mp4` で返します。ブラウザのプレーヤーがシークできるよう `Range` に対応しています。ファイルがノードにもうなければ `404`。
+
+### `DELETE /api/camera-clips/{clip}`
+
+クリップとそのファイルを削除します。まだ書き込み中のものは `400`。
+
+## 無線モジュール
+
+Matter、Thread、Zigbee、Z-Wave 用のデバイス追加ウィザードです。RADIOS.md を参照してください。読み取りには `devices.read` が、ペアリングウィンドウの開閉には `devices.write` が必要です。新しいデバイスがプラントのネットワークに加わるためです。
+
+### `GET /api/radios`
+
+接続されている無線モジュール、各プロトコルがいまペアリングできるか(できない場合はその理由)、ペアリングセッション、Matter ブリッジです。`--mcp-stdio` ヘルパーでは `{"running":false}` を返します。
+
+### `POST /api/radios/pair`
+
+ペアリングウィンドウを開きます: `{"protocol":"matter","code":"..."}` または `{"protocol":"zigbee","seconds":120}`。セッションとともに `202` を返し、そのコントローラーがここで動いていなければ `503`、コードやプロトコルが不正なら `400` を返します。
+
+### `GET /api/radios/pair/{id}`
+
+セッション 1 件です。`waiting`、`joined`、`failed`、`closed` のいずれかで、メッセージと参加したものが付きます。HotLoop が知らないものは `404`。
+
+### `DELETE /api/radios/pair/{id}`
+
+ウィンドウを早めに閉じ(無線モジュール側も)、セッションを返します。
+
+### `GET /api/radios/stacks/{protocol}/quadlet`
+
+そのプロトコルのコントローラー用の Podman Quadlet ユニットを、プレーンテキストで返します。無線モジュールが必要なものには `radio=/dev/ttyACM0` でシリアルデバイスを指定します。
+
+### `GET /api/radios/stacks/{protocol}/kubernetes`
+
+同じコントローラーを k3s マニフェストとして返します。`namespace=` の既定は `hotloop` です。
 
 ## MQTT ディスカバリー
 
@@ -1397,6 +1509,8 @@ HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブロ
 
 メーターを作成します。`id` は小文字、数字、`-`、`_` です。`kind` は `electricity`、`gas`、`water`、`air`、`heat`、`production` のいずれかです。`mode` は `counter`(積算タグで、使用量は動いた量に `factor` を掛けたもの)または `power`(レートで、使用量はそのレートが続いた時間にわたる量。`power_unit` は `W`、`kW`、`MW`、`unit` は `Wh`、`kWh`、`MWh`)です。`source` はタグです。`tariff` は単位あたりの固定の `price` と任意の `currency`、時間帯別料金用の任意の `bands`(15 分単位の `from` と `to`、`days`、`price`)で構成され、生産メーターにはありません。`Wh`、`kWh`、`MWh` の電力メーターは、料金表に `demand_price` を持つこともできます。期間内で最も高い 15 分の 1 キロワットあたりの料金です。`enabled` を省略すると `true` です。`{"meter": {...}, "warnings": []}` とともに `201` を返します。タグがない、または数値でない、バンドが 15 分単位でない、電力メーターに係数がある場合は、何が悪いかを示して `400` です。使用済みの id は `409` です。
 
+電力メーターには `role` も指定できます(`grid`(既定)、`solar`、`battery_charge`、`battery_discharge`、`device`)。料金表を持てるのは `grid` だけで、ほかの役割に料金表を指定すると拒否されます(`400`)。
+
 ### `GET /api/energy/meters/{id}`
 
 一覧に表示される形でメーター 1 つを返します。未知のものは `404` です。
@@ -1423,6 +1537,21 @@ HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブロ
 `coverage` は、これまでの期間のうち読み取り値が裏付ける割合です。2 つの通貨のコストは決して足し合わされないので、通貨ごとに `per_unit` の行があります。`cost_per_unit` は、何も製造されなかったとき(`reason` は `nothing_made`)、または製造されたが価格付きのメーターがまだ使用量を数えていないとき(`nothing_counted`)に `null` です。これは答えがないという意味で、0 ではありません。
 
 `demand_price` を持つメーターは、行に `demand` を持ちます。`peak_kw`(期間内で最も高い 15 分の平均キロワット)、`peak_at`(その開始時刻)、`peak_covered_seconds`(その 15 分のうち読み取れた長さで、900 未満ならピークは過小評価)、`cost`(ピークに価格を掛けたもの)です。行の `cost` はエネルギーのコストのままで、`costs` と `per_unit` にはデマンド料金が含まれます。
+
+### `GET /api/energy/home`
+
+家庭のエネルギーを、指定した期間についてキロワット時で返します。系統から来た量とその費用、太陽光パネルが発電した量、バッテリーが受け取って戻した量、機器ごとの使用量です。期間は、サマリーと同じ `?period=` または `?from=&to=` です。その役割のメーターがなければ `solar_kwh` と `battery` は含まれません。
+
+```json
+{"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
+ "grid_costs":[{"currency":"USD","cost":1.68}],"solar_kwh":11.2,
+ "battery":{"charged_kwh":3,"discharged_kwh":1,"net_kwh":2},
+ "devices":[{"meter":"dryer","name":"Dryer","kwh":2.5,"estimated":false}],"devices_kwh":2.5,"estimated":false}
+```
+
+### `GET /api/energy/home/{period}`
+
+同じものを、期間をパスに入れて返します。
 
 ### `GET /api/energy/summary/{period}`
 
@@ -1748,13 +1877,13 @@ Home Assistant のバックアップを取り込みます。そのオートメ�
 
 ### `POST /api/import/home-assistant`
 
-リクエスト本文はバックアップ、つまり Home Assistant が作る `.tar` ファイルです。そのまま送ってください(`Content-Type: application/x-tar`、最大 4 GiB)。`automations.write` と `scripts.write` の両方が必要なので、管理者です。何も作られません。トークンとプランとともに `200` を返します。
+リクエストボディは、Home Assistant が作る `.tar` ファイルのバックアップです。そのまま送ってください(`Content-Type: application/x-tar`、最大 4 GiB)。Home Assistant がパスワードで保護したバックアップは、`X-Backup-Password` ヘッダーのそのパスワードで開きます。パスワードはファイルの読み取りにだけ使われ、どこにも保存されません。`automations.write` と `scripts.write` の両方が必要なので、管理者です。何も作られません。トークンとプランを付けて `200` を返します。
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-各項目にはステータスがあります。`ready` は正確で、HotLoop が持っているエンティティだけを指します。`waiting` は正確ですが、HotLoop がまだ持っていないエンティティを指しています。デバイスを追加して、もう一度インポートしてください。`unsupported` は、一部に HotLoop の正確な対応物がないことを意味します。どれも作られず、`reasons` がどの部分かを示します。`exists` は、その id のルールまたはスクリプトが HotLoop にすでにあり、それがインポートで作られたものではないことを意味します。インポートは、人が書いたものを置き換えません。Home Assistant のバックアップではないファイル、またはパスワードで保護されたバックアップは `400` です。
+各項目にはステータスがあります。`ready` は正確で、HotLoop が持つエンティティだけを指します。`waiting` は正確ですが、HotLoop にまだないエンティティを指します。デバイスを追加してから、もう一度インポートしてください。`unsupported` は、一部に HotLoop での正確な対応物がないことを意味します。その部分は作られず、`reasons` がどの部分かを示します。`exists` は、インポートが作ったものではない同じ id のルールまたはスクリプトが HotLoop にあることを意味します。インポートは、人が書いたものを置き換えません。Home Assistant のバックアップではないファイル、パスワードなしで送られた保護済みバックアップ、開けないパスワードは `400`。
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1771,6 +1900,16 @@ Home Assistant のバックアップを取り込みます。そのオートメ�
 ```json
 [{"id":"cip_cycle","name":"CIP cycle","fields":[{"name":"minutes","type":"number","required":true,"min":1,"max":60,"unit":"min"}],"sequence":[{"type":"call_service","params":{"entityId":"switch.cip_pump","service":"switch.turn_on"}}],"mode":"skip","createdAt":"2026-09-28T10:00:00Z","updatedAt":"2026-09-28T10:00:00Z","lastRun":"2026-09-28T10:05:00Z","lastStatus":"succeeded","runCount":3,"running":0}]
 ```
+
+### `POST /api/scenes/capture`
+
+いまの家の状態をシーンとして保存します。名前を指定した各エンティティを、この瞬間の状態に戻すスクリプト `scene_<name>` です。ほかのスクリプトと同じく管理者専用です。
+
+```json
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+照明(明るさ付きのオン、またはオフ)、スイッチ、ファン(速度付きのオン、またはオフ)、ロック、カバー、バルブ(開、閉、または位置)を元に戻します。`?dry_run=true` は `{"dry_run":true,"replaces":false,"script":{...}}` を返し、何も作りません。スクリプトとともに `201`、以前のキャプチャが作ったシーンを置き換えたときは `200` です。正確に戻せないもの(不明または利用できない状態、不良な読み取り、センサー)があると、シーン全体が `400` で拒否されるため、何かが黙って抜けたままシーンが実行されることはありません。その id のスクリプトが手書きなら `409`。スクリプトのボタンは、次にホームパックが実行されたときに Home 画面に入り([ホームパック](/ja/iot/home-pack/))、名前は実行するときに呼びかける言葉です。
 
 ### `POST /api/scripts`
 

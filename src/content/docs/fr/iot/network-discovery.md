@@ -38,6 +38,7 @@ Sur un réseau listé, un sondage envoie une question mDNS pour chaque type de s
 | mDNS `_http._tcp`, tout le reste | une page web, ou un service dont HotLoop ne connaît pas le nom | l'enregistre |
 | SSDP | un appareil UPnP, par son uuid : types d'appareil, `SERVER` et, avec le sondage activé, sa description | l'enregistre |
 | DHCP | un appareil qui demande une adresse : MAC, nom d'hôte, classe de fournisseur | l'enregistre |
+| une recherche UDP sur le 48899 (sondage activé) | un serveur série : un USR IoT USR-W610 (mot-clé `www.usr.cn`, qui répond avec IP, MAC, MID et version, d'après Search in LAN du manuel du USR-W610) ou un module Hi-Flying comme l'Elfin EW11 (`HF-A11ASSISTHREAD`, qui répond `ip,mac,model`, comme le fait la découverte d'autres projets) | l'enregistre et ne crée aucun appareil : HotLoop ne peut pas savoir ce qui est raccordé à la ligne série de l'adaptateur. La carte dit comment ajouter l'appareil (protocole `serialdef`, adresse `tcp://` ou `rfc2217://`, et définition de l'équipement, voir [Appareils série et protocoles texte](/fr/iot/serial-protocols/)) |
 
 « L'enregistre » mérite quand même un clic. Sur un réseau d'usine, chaque boîtier devrait être connu de quelqu'un, et une trouvaille acceptée est une décision avec un nom et une heure. Le prochain inconnu se remarque.
 
@@ -83,7 +84,7 @@ Seul le réplica qui détient le verrou de la découverte réseau écoute et son
 
 ## Sauvegardes
 
-`net_finds` figure dans chaque sauvegarde : ce qui a été entendu, et qui a accepté ou ignoré quoi. Les décisions sont la partie que le réseau ne redit jamais.
+`net_finds` et `net_finds_adapters` (les serveurs série, dans une table à part) figurent dans toutes les sauvegardes : ce qui a été entendu, et qui a accepté ou ignoré quoi. Les décisions sont ce que le réseau ne redit jamais.
 
 ## Comment c'est testé
 

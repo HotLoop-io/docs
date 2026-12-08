@@ -3,10 +3,6 @@ title: "Достъп за агенти"
 description: "Позволете на агент да чете целия завод и да докосва само това, което сте активирали, през портата за запис, със записана причина до всеки запис."
 ---
 
-:::note[Какво предстои]
-Тази страница обхваща и няколко неща, които са по-нови от HotLoop core 4.25.7, последното издание. Част от тях може да я няма в това, което сте инсталирали. [Бележките към изданията](/bg/releases/) казват какво е променено.
-:::
-
 Gateway говори MCP в двете посоки: агентите могат да четат и управляват завода, а автоматизационно правило може да извика инструмент другаде.
 
 Правилото в дизайна е, че **агентът е извикващ като всеки друг**. Инструментите четат през същия кеш, през който чете интерфейсът, и пишат през същата порта, през която пише интерфейсът. Няма привилегирован път, няма заобикаляне и няма отделна политика. Запис, който би бил отказан на оператор, се отказва; запис, който успее, попада в същата одитна таблица с `mcp:` пред актьора.
@@ -73,7 +69,7 @@ Vord токен за достъп се проверява спрямо JWKS на
 
 ## Инструменти
 
-Сто седемдесет и осем от тях: двайсет и седем, които четат завода и го командват, седемдесет и два, които променят конфигурацията му ([по-долу](#промяна-на-конфигурацията)), трийсет и шест четения и пробни изпълнения към тях ([по-долу](#четения-и-пробни-изпълнения)) и четирийсет и три за администрация ([по-долу](#администрация)).
+Сто осемдесет и четири от тях: двайсет и седем, които четат завода и го командват, седемдесет и пет, които променят конфигурацията му ([по-долу](#промяна-на-конфигурацията)), трийсет и девет четения и пробни изпълнения към тях ([по-долу](#четения-и-пробни-изпълнения)) и четирийсет и три за администрация ([по-долу](#администрация)).
 
 | Инструмент | Какво прави |
 |---|---|
@@ -234,6 +230,9 @@ save_tag done.
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -319,6 +318,9 @@ save_tag done.
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |

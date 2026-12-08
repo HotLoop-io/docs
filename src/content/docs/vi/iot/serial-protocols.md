@@ -1,15 +1,7 @@
 ---
 title: "Thiết bị nối tiếp và văn bản"
 description: "Đưa đầu thu AV, máy chiếu, màn hình, ma trận, chiếu sáng và thiết bị hồ bơi lên mạng với một trình điều khiển. Tự viết, kiểm thử và chia sẻ định nghĩa."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Có trong bản phát hành tiếp theo]
-HotLoop core 4.25.7 là bản phát hành mới nhất và chưa có những gì trang này mô tả. Một bản cài 4.25.7 sẽ không khớp với trang này.
-:::
 
 Nhiều thiết bị nói chuyện bằng các dòng văn bản hoặc khung đơn giản qua socket hoặc cổng nối tiếp. Đó là đầu thu AV, máy chiếu, màn hình, bộ chuyển ma trận, bộ xử lý chiếu sáng, và bộ điều khiển hồ bơi và báo động. HotLoop có một trình điều khiển cho tất cả, `serialdef`, và giao thức không nằm trong trình điều khiển. Nó là một **định nghĩa** viết bên trong HotLoop. Nó có một tệp YAML nhỏ cho việc đóng khung. Nó có một script Lua tùy chọn chạy trong sandbox cho những gì mẫu không nói được. Nó có các vector kiểm thử phải đạt trước khi lưu. Có sẵn khoảng hai mươi lăm họ. Ai cũng có thể viết một cái, thêm vào và chia sẻ.
 
@@ -70,6 +62,7 @@ Mọi thứ một định nghĩa có thể nói:
 * **connect**: lệnh gửi mỗi lần phiên mở. **chat**: các cặp `{match, send}` trả lời một lời nhắc mà thiết bị để lại mà không kết thúc dòng (`login:`), một lần mỗi phiên. **keepalive**: một lần thăm dò chỉ gửi trên đường truyền yên tĩnh.
 * **polling**: `command` (văn bản nguyên văn, thêm kiểm tra và dấu kết thúc) hoặc `action` (một hành động của bản đồ), `every_s`, và `reply`. `reply` là một biểu thức mà câu trả lời phải khớp.
 * **map**: quy tắc `action` (`format`, `param`, `sets`, `reply`) và quy tắc `state` (`match`, `value`, `lookup`). Tên trạng thái có thể mang những gì phép khớp tìm được: `state: "zone${1}_volume"`. Mọi quy tắc trạng thái khớp một khung đều đặt trạng thái của nó, nên một khung có thể đặt nhiều trạng thái.
+* **ref** (trong một mục thăm dò hoặc quy tắc ánh xạ): nơi tài liệu của nhà sản xuất cho thấy lệnh, dưới dạng `p.<page>: <text>`. Đó là tài liệu, và trình dựng bằng AI sẽ điền nó.
 * **discovery**: những gì đã biết về việc tìm thiết bị (`method`, `name`); nó mô tả, còn địa chỉ thì kết nối.
 * **tests**: các vector kiểm thử. Vector `{in, state}` đưa byte vào (`in_hex` cho nhị phân) và kiểm tra các trạng thái chúng cho ra. Vector `{in, ignored: true}` nói chúng không cho trạng thái nào. Vector `{in, dropped: true}` nói khung bị từ chối (kiểm tra sai). Vector `{action, params, out}` kiểm tra các byte mà một hành động gửi.
 * **script**: Lua, ở dưới.
@@ -104,6 +97,18 @@ Bảng điều khiển nằm bên phải trình soạn thảo. Cho nó một đ�
 
 Một định nghĩa di chuyển dưới dạng **gói**. `GET /api/protocols/defs/{id}/bundle` tạo tệp. `POST /api/protocols/defs/import` cài một gói. Gói mang chữ ký của một người ký. Những người ký mà một nút tin cậy nằm trong tệp mà `HOTLOOP_PROTOCOL_SIGNERS` chỉ tới. Mỗi dòng có một `name base64-ed25519-public-key`. Gói có chữ ký hợp lệ được cài là **signed** và chạy với độ tin cậy của những gói có sẵn. Gói không có chữ ký được cài là **community**. Nó vẫn chạy, nhưng trong sandbox với nửa ngân sách và không có thông tin xác thực (`opts` chỉ có `id`). Nó mang huy hiệu cho tới khi người duyệt ký. Chữ ký có mà sai thì bị từ chối. Người dùng luôn có thể giữ một định nghĩa ở chế độ riêng: định nghĩa lưu ở đây là của chính nhà máy.
 
+### Thư viện App Store
+
+App Store của EmberNet công bố một **danh mục** các định nghĩa: `https://hotloop.io/protocols/index.json` và một gói cho mỗi định nghĩa dưới `bundles/`, mỗi gói được cửa hàng ký bằng **ML-DSA-87** (FIPS 204). Khóa công khai của cửa hàng được tích hợp trong mọi HotLoop, nên những gì nó đã ký được tin cậy mà không cần thiết lập (một bên ký Ed25519 cổ điển trong `HOTLOOP_PROTOCOL_SIGNERS` vẫn hoạt động như phương án dự phòng; loại chữ ký được nhận ra bằng độ dài). **Build, Serial protocols, App Store library** liệt kê nó và cho biết với từng mục là nó đã có sẵn trong HotLoop này, đã cài, có bản cập nhật hay còn khả dụng; quản trị viên cài một mục chỉ với một cú nhấp. Nút đối chiếu checksum của gói với chỉ mục và chữ ký của nó trước khi lưu bất cứ thứ gì, cùng các vector thử nghiệm như khi lưu. `HOTLOOP_PROTOCOL_CATALOGUE` trỏ một nút tới một bản sao gương.
+
+Danh mục mang mọi định nghĩa đi kèm (để một nút bị tụt lại có thể thấy cửa hàng có gì) và những định nghĩa chỉ có trong danh mục (`protocols/` trong kho mã, như `atlona-matrix`). Một id đi kèm là chỉ đọc, nên bản cập nhật cho nó đến cùng bản phát hành tiếp theo; một định nghĩa chỉ có trong danh mục tự cập nhật. `protopublish publish` ghi danh mục: nó chạy mọi vector thử nghiệm của mọi định nghĩa, từ chối định nghĩa nào thất bại, ký, kiểm tra chữ ký vừa tạo và ghi các tệp, được công bố cùng trang của cửa hàng.
+
+Chia sẻ theo chiều ngược lại: **Bundle** trên bất kỳ định nghĩa nào sẽ ghi ra tệp; việc xét duyệt của cửa hàng chính là bước ký, và một định nghĩa đã được xét duyệt sẽ vào danh mục như các định nghĩa khác.
+
+### Trình dựng định nghĩa bằng AI
+
+**Build, Serial protocols, Draft with AI**: chọn tài liệu giao thức của nhà sản xuất (một tệp PDF hoặc văn bản) và nói nó dùng cho việc gì. Nút đọc những trang giống tài liệu tham chiếu lệnh nhất, nhờ một mô hình soạn một định nghĩa và các vector thử nghiệm, rồi cho bản nháp qua đúng các kiểm tra như bản nháp của một người: nó phân tích được, nó nhất quán, mọi vector đều đạt. Tài liệu được ưu tiên: mọi lệnh, truy vấn và mục thăm dò trong bản nháp đều trích dẫn trang của tài liệu mà nó xuất phát, như `ref: "p.8: MV80"` (một khóa mà định nghĩa nào cũng có thể mang và không thay đổi điều gì driver làm), và bản nháp được đối chiếu với văn bản đã đưa cho mô hình. Một lệnh không có trích dẫn, một trang không được cho mô hình xem, văn bản trích dẫn không có trên trang đó, một lệnh mà văn bản của chính nó không có trên trang, hoặc một ký tự kết thúc mà tài liệu mâu thuẫn (các lệnh kết thúc bằng CR, không có ký tự xuống dòng ở đâu, và một ký tự kết thúc CR LF) sẽ quay lại mô hình kèm tên lệnh. Một bản nháp trượt bất kỳ kiểm tra nào quay lại mô hình kèm những gì thất bại, tối đa ba lần. Thứ mở ra trong trình soạn thảo là bản nháp cuối cùng, kèm các vấn đề của nó nếu còn: một điểm xuất phát thuộc về con người, để thử trên thiết bị trong bảng điều khiển trực tiếp trước khi lưu. Mô hình do `HOTLOOP_AI_KEY` (hoặc `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (bất kỳ API tương thích OpenAI nào, mặc định là của DeepInfra) và `HOTLOOP_AI_MODEL` chỉ định. Tài liệu được gửi tới dịch vụ đó, và chỉ khi có người yêu cầu một bản nháp.
+
 ## Những gì có sẵn
 
 Mỗi định nghĩa đi kèm các vector kiểm thử phải đạt. Có khoảng hai mươi lăm họ trong hộp:
@@ -137,3 +142,9 @@ Mỗi định nghĩa đi kèm các vector kiểm thử phải đạt. Có khoả
 | Rotel (`rotel-ascii`) | `power_on!`, `power=on$` |
 
 Bất cứ thứ gì khác nói văn bản hoặc khung đơn giản là một định nghĩa bạn viết trong trình soạn thảo, đối chiếu với thiết bị. Các lớp truyền tải đã được chạy với phần mềm do người khác viết: xem [Giao thức văn bản và nối tiếp](/vi/iot/protocols/).
+
+## Tìm một bộ chuyển đổi và chia sẻ đường nối tiếp của nó
+
+**Tìm thấy nó.** Khi bật thăm dò chủ động cho một mạng (`HOTLOOP_NETDISC_PROBE_NETWORKS`, xem [Khám phá mạng](/vi/iot/network-discovery/)), HotLoop gửi lệnh tìm kiếm UDP riêng của các máy chủ nối tiếp tới địa chỉ quảng bá của mạng đó trên cổng 48899, và những gì trả lời là một phát hiện trên màn hình Discovered: một USR IoT USR-W610 (từ khóa `www.usr.cn`, từ sổ tay của nó) và các mô-đun Hi-Flying mà dòng Elfin được làm từ đó (`HF-A11ASSISTHREAD`). HotLoop không bao giờ quét, và không bao giờ hỏi một mạng mà nó không được chỉ định. Một phát hiện là một đề xuất: HotLoop không thể biết đường nối tiếp của bộ chuyển đổi đang nối với gì, nên chấp nhận nó không tạo thiết bị, và thẻ cho biết hãy thêm một thiết bị với giao thức `serialdef`, địa chỉ của bộ chuyển đổi và định nghĩa của thiết bị. Không có gì mở cổng trên router: nút gọi bộ chuyển đổi từ bên trong LAN, và lưu lượng của bộ chuyển đổi ở lại đó.
+
+**Chia sẻ đường nối tiếp.** Cổng TCP của một máy chủ nối tiếp và một cổng nối tiếp mỗi lần chỉ nhận một chương trình, và HotLoop là chương trình đó. Đặt `"virtualTty": "/run/hotloop/tty/avr"` trong tùy chọn của thiết bị và HotLoop tạo một thiết bị nối tiếp tại đường dẫn đó (một liên kết tới pseudo-terminal, chỉ Linux) mà các chương trình khác trên nút mở như `/dev/ttyUSB0`. Những gì thiết bị nói trên đường dây đến được với chúng cũng như với HotLoop, và những gì chúng ghi đi ra cùng đường dây. Đường dây được chia sẻ chứ không thuộc về ai: một chương trình ghi vào nó nói chuyện với thiết bị giữa lúc HotLoop thăm dò, và cũng nghe thấy các phản hồi của HotLoop. Thiết bị được tạo lại, tại cùng đường dẫn, mỗi khi HotLoop kết nối lại, và bị gỡ khi thiết bị được đóng. Một đường dẫn không phải liên kết loại này sẽ không bao giờ bị thay. Trong container, hãy cho chương trình kia cùng thư mục.

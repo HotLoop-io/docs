@@ -1,15 +1,7 @@
 ---
 title: "Nhập bản sao lưu Home Assistant"
 description: "Tải bản sao lưu lên, đọc kế hoạch, xác nhận. Tự động hóa, script và cảnh thành quy tắc và script của HotLoop, và mỗi thiết bị khớp với một thực thể."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Có trong bản phát hành tiếp theo]
-HotLoop core 4.25.7 là bản phát hành mới nhất và chưa có những gì trang này mô tả. Một bản cài 4.25.7 sẽ không khớp với trang này.
-:::
 
 Mang ngôi nhà bạn đã xây sang. Tải lên bản sao lưu mà Home Assistant đã tạo, đọc xem HotLoop sẽ làm gì với nó, và xác nhận. Các quy tắc tự động hóa, script và cảnh của bạn sang thành quy tắc và script của HotLoop. Mọi thiết bị mà Home Assistant biết được khớp với thực thể mà HotLoop đã có cho nó.
 
@@ -17,11 +9,11 @@ Mang ngôi nhà bạn đã xây sang. Tải lên bản sao lưu mà Home Assista
 
 ## Cách thực hiện
 
-1. Trong Home Assistant, tạo một bản sao lưu không có mật khẩu (Settings, System, Backups) và tải về tệp `.tar`.
+1. Trong Home Assistant, tạo một bản sao lưu (Cài đặt, Hệ thống, Sao lưu) và tải tệp `.tar` về. Bản sao lưu có mật khẩu vẫn được: hãy giữ mật khẩu sẵn bên mình.
 2. Trước hết hãy trỏ các thiết bị của bạn về HotLoop, để có thứ để khớp. Gửi thiết bị MQTT tới broker của HotLoop ([Khám phá MQTT](/vi/iot/mqtt-discovery/)). Thêm Shelly và camera bằng địa chỉ ([Thiết bị Shelly](/vi/iot/shelly/), [Camera ONVIF](/vi/iot/onvif/)).
-3. `POST /api/import/home-assistant` với tệp `.tar` làm nội dung yêu cầu ([API HTTP](/vi/iot/api/)). Không có gì được tạo. Bạn nhận một kế hoạch và một token.
-4. Đọc kế hoạch. Mỗi quy tắc, script và cảnh cho biết điều gì sẽ xảy ra với nó.
-5. `POST /api/import/home-assistant/{token}` để tạo, với `skip` cho bất cứ gì bạn muốn bỏ qua.
+3. Trong HotLoop, mở Automation rules hoặc Procedures và chọn Import from Home Assistant, chọn tệp `.tar` và nhập mật khẩu của nó nếu có. Qua API, đó là `POST /api/import/home-assistant` với `.tar` làm phần thân yêu cầu ([API HTTP](/vi/iot/api/)). Không có gì được tạo. Bạn nhận được một kế hoạch và một token.
+4. Đọc kế hoạch. Mỗi quy tắc, script và cảnh cho biết điều gì sẽ xảy ra với nó, và mỗi mục có thể được tạo đều có một ô, đã được đánh dấu.
+5. Bỏ chọn bất cứ thứ gì bạn muốn để ngoài rồi xác nhận. Qua API, đó là `POST /api/import/home-assistant/{token}`, với `skip` cho cùng mục đích.
 
 Bạn có thể nhập lại mỗi khi thêm một thiết bị. Lần nhập thứ hai thay thế những gì lần đầu đã tạo và để yên mọi thứ ai đó đã viết tay.
 
@@ -38,13 +30,45 @@ Một thực thể không khớp được liệt kê kèm việc cần làm. Đ�
 | `automations.yaml` | Một quy tắc, id `ha_<id>`, mô tả bắt đầu bằng "Imported from Home Assistant" |
 | `scripts.yaml` | Một script cùng id |
 | `scenes.yaml` | Một script, `scene_<name>`, đặt mỗi thực thể về giá trị cảnh đã ghi. Quy tắc bật cảnh sẽ gọi nó |
-| Sổ đăng ký thực thể, thiết bị và khu vực | Việc khớp, và khu vực mà hành động "tắt đèn nhà bếp" mở rộng ra |
+| Registry khu vực | Một khu vực trên cây thiết bị, và các thiết bị Home Assistant đã đặt trong đó được đặt vào đó |
+| Registry thực thể và thiết bị | Việc ghép khớp, và khu vực mà một hành động "tắt đèn bếp" mở rộng ra |
 
 Trigger: trạng thái (với `from`, `to` và `for`), trạng thái số (một ngưỡng, như một lần vượt qua), giờ đồng hồ. Cũng có mẫu thời gian (giờ và phút), mặt trời có độ lệch, Home Assistant khởi động, chủ đề MQTT và webhook.
 
-Điều kiện: trạng thái, trạng thái số, giờ trong ngày và thứ trong tuần, cùng `and`, `or` và `not` của chúng.
+Điều kiện: trạng thái, trạng thái số, giờ trong ngày và ngày trong tuần, mẫu, và `and`, `or` và `not` của chúng.
 
 Hành động: một lệnh gọi dịch vụ trên các thực thể, hoặc trên các thực thể của một khu vực thuộc miền đó. Các lệnh gọi `homeassistant.turn_on`, `turn_off` và `toggle` cũng dùng được. Gọi một script theo tên cũng dùng được. `script.turn_on` và `scene.turn_on` cũng vậy. Độ trễ và một điều kiện ở giữa chuỗi cũng dùng được. Lệnh gọi cần một dịch vụ mà thực thể HotLoop thuộc miền đó có.
+
+## Tên và dữ liệu là của HotLoop
+
+Home Assistant và HotLoop viết một số dịch vụ và dữ liệu của chúng khác nhau, nên mỗi lệnh gọi được dịch trước khi thực hiện, chính xác: `cover.open_cover` là `cover.open`, `cover.set_cover_position` là `cover.set_position`, các dịch vụ van cũng vậy, và độ sáng của đèn là thang 0 đến 100 của HotLoop, từ `brightness_pct` nguyên trạng và từ `brightness` (0 đến 255) được quy đổi và làm tròn. Dữ liệu mà dịch vụ của HotLoop không có trường (một màu, một nhiệt độ màu, một chuyển tiếp) khiến quy tắc bị từ chối, vì chúng thay đổi điều đèn làm. Cảnh là nơi duy nhất chúng được bỏ ra thay vào đó: cảnh vẫn đặt độ sáng và bật hoặc tắt, và `notes` của kế hoạch cho biết những màu nào nó không đặt.
+
+## Khu vực
+
+Mỗi khu vực trong bản sao lưu trở thành một khu vực trên cây thiết bị của HotLoop, và các thiết bị Home Assistant đã đặt trong đó, khi đã vào HotLoop, được đặt vào đó. Gói nhà ([Gói nhà](/vi/iot/home-pack/)) dựng một bảng điều khiển cho từng khu vực. Khu vực HotLoop đã có với tên đó được gộp vào, không nhân đôi. Thiết bị đã có người đặt, hoặc đi theo thiết bị có người đặt, ở nguyên chỗ cũ. Khu vực chưa có gì vẫn được tạo, và kế hoạch cho biết điều đó;
+import again once the devices are in.
+
+## Mẫu
+
+Một điều kiện hoặc giá trị được viết thành một `{{ expression }}` duy nhất được tính khi quy tắc chạy, bằng ngôn ngữ biểu thức của HotLoop. Trình nhập đọc những gì:
+
+- `states('light.kitchen')`, `is_state('light.kitchen', 'on')`, kèm danh sách trạng thái, `has_value(...)`, `state_attr(...)`, `is_state_attr(...)` và `states.light.kitchen.state`
+- `now()` với `.hour`, `.minute`, `.day`, `.month`, `.year`, `.weekday()` và `.isoweekday()`
+- `trigger.entity_id`, `trigger.to_state.state` và `trigger.from_state.state`
+- `and`, `or`, `not`, phép so sánh, `in`, `not in`, `is none`, số học, `~` và `x if y else z`
+- các bộ lọc `float` (với giá trị mặc định), `int`, `round`, `abs`, `lower`, `upper`, `string` và `length`
+
+Mọi thực thể trong một mẫu đều được nêu tên rõ ràng, nên kế hoạch có thể cho biết mỗi thực thể đã thành thực thể HotLoop nào. Một giá trị trong lệnh gọi dịch vụ là cả một mẫu (`brightness: "{{ states('sensor.lux') | int }}"`) được tính khi bước chạy.
+
+## Choose, if và repeat
+
+Chuỗi của HotLoop chạy từ trên xuống dưới, nên một nhánh được dựng từ những gì nó có. Các điều kiện được tính một lần, tại bước, theo thứ tự Home Assistant tính chúng. Mỗi nhánh trở thành một script nhỏ riêng, `<rule>_b1`, `<rule>_b2`, và bước gọi từng cái, chờ nó, chỉ nhánh được chọn được bảo chạy. Một nhánh thay đổi điều mà một điều kiện sau đọc không thể chọn nhánh thứ hai. Các script được tạo cùng quy tắc, mang dấu của lần nhập và được lần nhập kế tiếp thay thế cùng mọi thứ khác.
+
+Một `repeat` có số lần được viết ra bấy nhiêu lần, tối đa 20.
+
+## Vùng
+
+Đến một vùng là trạng thái của người đó trở thành vùng ấy, và rời đi là nó đổi khỏi vùng ấy (PRESENCE.md). Người trong HotLoop ở trong vùng nhỏ nhất chứa chiếc điện thoại, nên một người bước vào vùng nằm trong một vùng khác đã rời vùng lớn hơn theo cách đọc đó, và kế hoạch cho biết điều này. Một vùng HotLoop chưa có khiến quy tắc phải chờ.
 
 ## Những gì nó không đoán
 
@@ -62,7 +86,7 @@ Một quy tắc đến ở trạng thái bật, trừ khi Home Assistant đã t�
 
 ## Bản sao lưu có bảo vệ
 
-Bản sao lưu tạo với mật khẩu thì được mã hóa. Hãy tạo một bản không mật khẩu trong Home Assistant rồi nhập bản đó.
+Bản sao lưu tạo bằng mật khẩu được mã hóa, và HotLoop đọc nó bằng mật khẩu đó: SecureTar phiên bản 1, 2 và 3, tức mọi bản sao lưu Home Assistant từng ghi. Gửi mật khẩu cùng tệp (hộp thoại có một ô cho nó; qua API là header `X-Backup-Password`). Nó mở tệp và không được lưu ở đâu cả. Mật khẩu sai bị từ chối đích danh, trước khi đọc bất cứ thứ gì.
 
 ## Quyền
 

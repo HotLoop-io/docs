@@ -1,15 +1,7 @@
 ---
 title: "Appareils série et protocoles texte"
 description: "Mettez en ligne récepteurs AV, projecteurs, écrans, matrices, éclairage et piscines avec un seul pilote. Écrivez, testez et partagez vos définitions."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Dans la prochaine version]
-HotLoop core 4.25.7 est la dernière version et ne contient pas encore ce que décrit cette page. Une installation de 4.25.7 ne correspondra pas à cette page.
-:::
 
 Beaucoup d'équipements parlent par lignes de texte ou par trames simples sur un socket ou un port série. Cela inclut les récepteurs AV, projecteurs, écrans, matrices de commutation, processeurs d'éclairage et contrôleurs de piscine et d'alarme. HotLoop a un seul pilote pour tous, `serialdef`, et le protocole n'est pas dans le pilote. C'est une **définition** écrite dans HotLoop. Elle comprend un petit fichier YAML pour le cadrage. Elle comprend un script Lua facultatif en bac à sable pour ce qu'un modèle ne peut pas dire. Elle comprend des vecteurs de test qui doivent passer avant l'enregistrement. Environ vingt-cinq familles sont fournies. N'importe qui peut en écrire une, l'ajouter et la partager.
 
@@ -70,6 +62,7 @@ Tout ce qu'une définition peut dire :
 * **connect** : commandes envoyées chaque fois que la session s'ouvre. **chat** : paires `{match, send}` qui répondent à une invite que l'appareil laisse sans terminer la ligne (`login:`), une fois par session. **keepalive** : une interrogation envoyée seulement sur une ligne silencieuse.
 * **polling** : `command` (texte littéral, avec le contrôle et le terminateur ajoutés) ou `action` (une action de la table), `every_s` et `reply`. `reply` est une expression que la réponse doit satisfaire.
 * **map** : règles `action` (`format`, `param`, `sets`, `reply`) et règles `state` (`match`, `value`, `lookup`). Un nom d'état peut porter ce que la correspondance a trouvé : `state: "zone${1}_volume"`. Chaque règle d'état qui correspond à une trame fixe son état, donc une trame peut en fixer plusieurs.
+* **ref** (dans une entrée d'interrogation ou une règle de mappage) : l'endroit où le document du fabricant montre la commande, sous la forme `p.<page>: <text>`. C'est de la documentation, et le constructeur par IA la remplit.
 * **discovery** : ce que l'on sait pour trouver l'appareil (`method`, `name`) ; elle décrit, et l'adresse connecte.
 * **tests** : vecteurs de test. Le vecteur `{in, state}` injecte des octets (`in_hex` pour le binaire) et vérifie les états qu'ils donnent. Le vecteur `{in, ignored: true}` dit qu'ils n'en donnent aucun. Le vecteur `{in, dropped: true}` dit que la trame est refusée (un mauvais contrôle). Le vecteur `{action, params, out}` vérifie les octets qu'envoie une action.
 * **script** : Lua, ci-dessous.
@@ -104,6 +97,18 @@ La console est à droite de l'éditeur. Donnez-lui une adresse et elle se connec
 
 Une définition voyage comme un **bundle**. `GET /api/protocols/defs/{id}/bundle` fabrique le fichier. `POST /api/protocols/defs/import` en installe un. Un bundle porte la signature d'un signataire. Les signataires auxquels un nœud fait confiance sont dans le fichier que nomme `HOTLOOP_PROTOCOL_SIGNERS`. Il contient un `name base64-ed25519-public-key` par ligne. Un bundle dont la signature se vérifie est installé comme **signed** et s'exécute avec la confiance de ceux qui sont fournis. Un bundle sans signature est installé comme **community**. Il s'exécute quand même, mais dans le bac à sable avec la moitié du budget et sans identifiants (`opts` ne contient que `id`). Il porte le badge jusqu'à ce qu'un relecteur le signe. Une signature présente et fausse est refusée. Un utilisateur peut toujours garder une définition privée : une définition enregistrée ici est celle de l'usine.
 
+### La bibliothèque de l'App Store
+
+L'App Store EmberNet publie un **catalogue** de définitions : `https://hotloop.io/protocols/index.json` et un paquet par définition sous `bundles/`, chacun signé en **ML-DSA-87** (FIPS 204) par la boutique. La clé publique de la boutique est intégrée à chaque HotLoop, donc ce qu'elle a signé est de confiance sans rien configurer (un signataire Ed25519 classique dans `HOTLOOP_PROTOCOL_SIGNERS` fonctionne encore en repli ; le type d'une signature se reconnaît à sa longueur). **Build, Serial protocols, App Store library** la liste et dit pour chaque entrée si elle est incluse dans ce HotLoop, installée, a une mise à jour ou est disponible ; un administrateur en installe une d'un clic. Le nœud vérifie la somme de contrôle du paquet par rapport à l'index et sa signature avant de rien stocker, ainsi que les mêmes vecteurs de test qu'à l'enregistrement. `HOTLOOP_PROTOCOL_CATALOGUE` oriente un nœud vers un miroir.
+
+Le catalogue porte toutes les définitions livrées (pour qu'un nœud en retard voie ce que la boutique a) et celles qui ne vivent que dans le catalogue (`protocols/` dans le dépôt, comme `atlona-matrix`). Un id livré est en lecture seule, donc une mise à jour arrive avec la version suivante ; une définition propre au catalogue se met à jour toute seule. `protopublish publish` écrit le catalogue : il exécute chaque vecteur de test de chaque définition, refuse celle qui échoue, signe, vérifie la signature qu'il vient de faire et écrit les fichiers, qui sont publiés avec le site de la boutique.
+
+Partager dans l'autre sens : **Bundle** sur n'importe quelle définition écrit le fichier ; la revue de la boutique est la signature, et une définition revue arrive dans le catalogue comme les autres.
+
+### Le constructeur de définitions par IA
+
+**Build, Serial protocols, Draft with AI** : choisissez le document de protocole du fabricant (un PDF ou un fichier texte) et dites à quoi il sert. Le nœud lit les pages qui ressemblent le plus à une référence de commandes, demande à un modèle une définition et des vecteurs de test, et soumet le brouillon aux mêmes contrôles que celui d'une personne : il s'analyse, il tient ensemble, chaque vecteur passe. Le document l'emporte : chaque commande, requête et entrée d'interrogation du brouillon cite la page du document d'où elle vient, comme `ref: "p.8: MV80"` (une clé que toute définition peut porter et qui ne change rien à ce que fait le driver), et un brouillon est vérifié contre le texte donné au modèle. Une commande sans citation, une page non montrée au modèle, un texte cité qui n'est pas sur cette page, une commande dont le texte propre n'est pas sur la page, ou un terminateur que le document contredit (commandes se terminant par CR, aucun saut de ligne nulle part, et un terminateur CR LF) retourne au modèle avec la commande nommée. Un brouillon qui échoue à un contrôle retourne au modèle avec ce qui a échoué, jusqu'à trois fois. Ce qui s'ouvre dans l'éditeur est le dernier brouillon, avec ses problèmes s'il en a encore : un point de départ qui appartient à la personne, à essayer sur l'appareil dans la console en direct avant d'être enregistré. Le modèle est `HOTLOOP_AI_KEY` (ou `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (toute API compatible OpenAI, celle de DeepInfra par défaut) et `HOTLOOP_AI_MODEL`. Le document est envoyé à ce service, et seulement quand quelqu'un demande un brouillon.
+
 ## Ce qui est fourni
 
 Chaque définition est fournie avec des vecteurs de test qui doivent passer. Environ vingt-cinq familles sont dans la boîte :
@@ -137,3 +142,9 @@ Chaque définition est fournie avec des vecteurs de test qui doivent passer. Env
 | Rotel (`rotel-ascii`) | `power_on!`, `power=on$` |
 
 Tout ce qui parle texte ou trames simples est une définition que vous écrivez dans l'éditeur, face à l'appareil. Les transports ont été exécutés face à un logiciel écrit par quelqu'un d'autre : voir [Protocoles texte et série](/fr/iot/protocols/).
+
+## Trouver un adaptateur et partager sa ligne
+
+**Le trouver.** Avec le sondage actif sur un réseau (`HOTLOOP_NETDISC_PROBE_NETWORKS`, voir [Découverte réseau](/fr/iot/network-discovery/)), HotLoop envoie la recherche UDP propre aux serveurs série à l'adresse de diffusion de ce réseau sur le port 48899, et ce qui répond est une trouvaille sur l'écran Discovered : un USR IoT USR-W610 (mot-clé `www.usr.cn`, tiré de son manuel) et les modules Hi-Flying dont la gamme Elfin est faite (`HF-A11ASSISTHREAD`). HotLoop ne scanne jamais, et n'interroge jamais un réseau qu'on ne lui a pas indiqué. Une trouvaille est une proposition : HotLoop ne peut pas savoir ce qui est sur la ligne série de l'adaptateur, donc l'accepter ne crée aucun appareil, et la carte dit d'en ajouter un avec le protocole `serialdef`, l'adresse de l'adaptateur et la définition de l'équipement. Rien n'ouvre un port sur un routeur : le nœud appelle l'adaptateur depuis l'intérieur du LAN, et le trafic de l'adaptateur y reste.
+
+**Partager la ligne.** Le port TCP d'un serveur série et un port série n'acceptent qu'un programme à la fois, et HotLoop est ce programme. Réglez `"virtualTty": "/run/hotloop/tty/avr"` dans les options de l'appareil et HotLoop crée un périphérique série à ce chemin (un lien vers un pseudo-terminal, Linux seulement) que les autres programmes du nœud ouvrent comme `/dev/ttyUSB0`. Ce que l'appareil dit sur la ligne leur parvient comme à HotLoop, et ce qu'ils écrivent sort par la même ligne. La ligne est partagée et non possédée : un programme qui y écrit parle à l'appareil au milieu de l'interrogation de HotLoop, et entend aussi les réponses de HotLoop. Le périphérique est recréé, au même chemin, à chaque reconnexion de HotLoop, et supprimé quand l'appareil est fermé. Un chemin qui n'est pas un lien de ce type n'est jamais remplacé. Sous un conteneur, donnez à l'autre programme le même répertoire.

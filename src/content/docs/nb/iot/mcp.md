@@ -3,10 +3,6 @@ title: "Agenttilgang"
 description: "La en agent lese hele anlegget og bare røre det du har armert, gjennom skrive-porten, med oppgitt begrunnelse logget ved siden av hver skriving."
 ---
 
-:::note[Dekker også det som kommer]
-Denne siden dekker også noen få ting som er nyere enn HotLoop core 4.25.7, den siste utgivelsen. Deler av den er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
-:::
-
 Gatewayen snakker MCP i begge retninger: agenter kan lese og styre anlegget, og en automasjonsregel kan kalle et verktøy et annet sted.
 
 Designregelen er at **en agent er en kaller som alle andre**. Verktøyene leser gjennom den samme cachen som UI-et leser og skriver gjennom den samme porten som UI-et skriver gjennom. Det finnes ingen privilegert vei, ingen omgåelse og ingen egen policy. En skriving en operatør ville fått avvist, avvises; en skriving som lykkes havner i samme revisjonstabell med `mcp:` foran aktøren.
@@ -73,7 +69,7 @@ I stdio-modus går all logging til stderr. Alt som skrives til stdout ville øde
 
 ## Verktøy
 
-Det er hundre og syttiåtte: tjuesju som leser anlegget og kommanderer det, syttito som endrer konfigurasjonen ([nedenfor](#endre-konfigurasjon)), trettiseks lesinger og prøvekjøringer som hører til ([nedenfor](#lesinger-og-prøvekjøringer)) og førtitre for administrasjon ([nedenfor](#administrasjon)).
+Det er hundre og åttifire: tjuesju som leser anlegget og kommanderer det, syttifem som endrer konfigurasjonen ([nedenfor](#endre-konfigurasjon)), trettini lesinger og prøvekjøringer som hører til ([nedenfor](#lesinger-og-prøvekjøringer)) og førtitre for administrasjon ([nedenfor](#administrasjon)).
 
 | Verktøy | Gjør |
 |---|---|
@@ -234,6 +230,9 @@ Verktøyene finnes også i `--mcp-stdio`: prosessen bygger den samme API-servere
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -319,6 +318,9 @@ En agent som kan endre et Glass-skjermbilde, en megler eller en node i utstyrstr
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |

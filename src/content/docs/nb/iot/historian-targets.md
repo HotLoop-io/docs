@@ -18,6 +18,8 @@ Databaser HotLoop skriver til:
 | InfluxDB 2 og 3 | InfluxDB 2.9.1 og InfluxDB 3 Core 3.12.0 | [nedenfor](#influxdb-2-og-3) |
 | MySQL og MariaDB | MySQL 26.7.0 og MariaDB 13.0.2 | [nedenfor](#mysql-og-mariadb) |
 | Kafka-API (hendelsesstrøm) | Apache Kafka 4.4.0 og Redpanda 26.2.6 | [nedenfor](#kafka-api-hendelsesstrøm) |
+| Amazon S3 og S3-kompatible lagre | Garage 2.4.1 (signert i en egen region); Amazon S3 selv er neste | [nedenfor](#amazon-s3-og-s3-kompatible-lagre) |
+| Azure Event Hubs og Microsoft Fabric Eventstream | Apache Kafka 4.4.0 med tjenestenes innlogging; selve Azure-tjenestene er neste | [nedenfor](#azure-event-hubs-og-microsoft-fabric) |
 
 ## Legge til et mål
 
@@ -229,6 +231,45 @@ Et tall er `value`; tekst er `text` med `value` null; JSON kan ikke bære NaN el
 - Hendelser er livestrømmen. Det finnes ingen historikk å ta dem igjen fra, så en hendelse som produseres mens brokeren er borte, eller forbi en full buffer, går tapt, og målets status teller den (`eventsLost`) og innstillingskortet sier det.
 - En broker som forsvinner midt i en skriving, gjør målet **nede** innen 25 sekunder, og målingene i den skrivingen er skyldt. (franz-go ville ellers ventet for alltid på en skriving det ikke kan bevise at ikke kom frem; HotLoop lar det gi opp, og det er derfor en duplikat er mulig.)
 - En måling brokeren aldri vil ta imot (større enn en melding kan være) avvises for seg, telles og nevnes i systemloggen, og resten av gruppen går likevel.
+
+## Azure Event Hubs og Microsoft Fabric
+
+Avlesninger til Azure Event Hubs, og til en Microsoft Fabric Eventstream gjennom det egendefinerte endepunktet, over Kafka-API-et som begge svarer på port 9093. De er to typer, `eventhubs` og `fabric`, og alt ovenfor gjelder for dem: den samme JSON-en på topicen, den samme køen, den samme innhentingen, det samme minst-én-gang. Det de ordner for deg, er innloggingen.
+
+```json
+{"id":"cloud","name":"Plant to Azure","kind":"eventhubs",
+ "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
+```
+
+- Passordet er **tilkoblingsstrengen** Azure gir ut for event hubben (Settings, Shared access policies; for Fabric, Eventstreamens egendefinerte endepunkt, Kafka-fanen). HotLoop leser namespace fra `Endpoint=` og hubben fra `EntityPath=`, så strengen alene er et helt mål. Oppgi også `address` (`name.servicebus.windows.net`) og `table` (hubben) når strengen er namespacets og ikke har `EntityPath`.
+- TLS er på, innloggingen er SASL PLAIN med brukeren `$ConnectionString`, og porten er 9093. Ingenting av dette kan endres på disse typene, og `insecureSkipVerify` ignoreres.
+- **Event hubben må finnes.** Azure oppretter ingen når en Kafka-klient ber om det, så HotLoop prøver ikke. En hub som ikke finnes, er målet nede, med «there is no event hub named ...», og det kobler seg til av seg selv så snart hubben er laget.
+- Systemloggstrømmen (`eventsTopic`) er av med mindre du setter den over API-et til en andre hub du har laget.
+- Produsenten ber hver replika om å bekrefte og ber ikke om idempotent skriving. Et nytt forsøk kan komme to ganger, noe strømmen allerede sier: `deviceId`, `tag` og `ts` navngir det.
+- En delt tilgangspolicy med **Send** er nok. Et namespace på Basic-nivå har ikke noe Kafka-endepunkt i det hele tatt (Azures grense): bruk Standard eller høyere.
+
+**Verifisert:** innloggingen, tilkoblingsstrengen, den manglende hubben og hele målets kontrakt (avbrudd, omstart, hengende broker, oppbevaring) mot en ekte Apache Kafka 4.4.0 med TLS, `$ConnectionString`-innlogging og automatisk topic-opprettelse slått av. **Neste:** den samme kontrakten kjørt mot et Azure Event Hubs-namespace og en Fabric Eventstream.
+
+## Amazon S3 og S3-kompatible lagre
+
+Avlesninger skrevet som objekter til Amazon S3, eller til alt som snakker API-et: Garage (lageret EmberNet driver selv), MinIO, Ceph, Wasabi, Cloudflare R2. Ett objekt for hver batch, linjeskilt JSON, én avlesning per linje: den samme JSON-en som Kafka-typen legger på en topic (se ovenfor), så det som leser det ene, leser det andre. Athena, Fabric, Spark og DuckDB leser det slik det ligger.
+
+```json
+{"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
+ "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
+```
+
+- `address` er endepunktet. Tomt betyr Amazon S3 i `options.region` (`s3.us-east-2.amazonaws.com`, over TLS). Et eget lager er `host:port`, med `useTls` på eller av slik det er satt opp. Amazons egne endepunkter adresseres med bucketen i vertsnavnet; alle andre endepunkter med den i stien, som er det Garage og MinIO vil ha.
+- `database` er bucketen og `table` er mappen i den (`hotloop` med mindre du sier noe annet). Bucketen må finnes: HotLoop lager ingen.
+- `username` er tilgangsnøkkel-id-en og `password` den hemmelige tilgangsnøkkelen. Nøkkelen trenger `s3:PutObject` og `s3:ListBucket` (HotLoop ser på bucketen når den kobler til, og skriver).
+- `options.region` er regionen forespørselen signeres for, `us-east-1` med mindre du sier noe annet. Garage svarer bare på den det ble satt opp med, og sier det.
+- CA-en til et lager med et eget sertifikat settes i `options.caCert`, som for Kafka.
+
+**Hvordan nøklene ser ut:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`, der mappen og timen er den første avlesningen i batchen (UTC), og halen er åtte heksadesimale sifre av batchens egen hash. Den samme batchen sendt to ganger (innhentingen etter et avbrudd overlapper det som gikk ut live) er den samme nøkkelen og erstatter seg selv. En batch som bare overlapper, er et annet objekt, så strømmen er minst-én-gang, som Kafka-typens: `deviceId`, `tag` og `ts` navngir en duplikat. Mappene `dt=` og `hh=` er det Athena og Spark leser som partisjoner.
+
+En feil nøkkel, en feil hemmelighet, en feil region og en bucket som ikke finnes er hver for seg målet nede, med det S3 sa, i statusen. Det er ingen Amazon-SDK i HotLoop: forespørslene signeres med Signature Version 4 av HotLoop selv, og signereren holdes opp mot Amazons egne gjennomregnede eksempler i testen sin.
+
+**Verifisert:** hele målets kontrakt (avbrudd, omstart, hengende lager, oppbevaring), avvisningene av innlogging og region, og hvert objekt lest tilbake, mot Garage 2.4.1. Signereren mot to eksempler fra Amazons dokumentasjon. **Neste:** den samme kontrakten kjørt mot selve Amazon S3.
 
 HotLoop snakker Kafka-API-et gjennom [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), oppgitt i `NOTICE`. Det la omtrent 5 MiB til binærfilen.
 

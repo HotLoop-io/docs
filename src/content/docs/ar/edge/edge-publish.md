@@ -106,8 +106,28 @@ export HOTLOOP_EDGE_PUBLISH_QUEUE_PATH=/data/forward.db
 | `HOTLOOP_EDGE_PUBLISH_USER` / `_PASSWORD` | غير متاح | بيانات اعتماد الوسيط |
 | `HOTLOOP_EDGE_PUBLISH_TLS` | `false` | |
 | `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` | `false` | اختيار لكل نشر؛ لا تضبطه افتراضيًا أبدًا |
+| `HOTLOOP_EDGE_PUBLISH_CLIENT_CERT_FILE` / `_CLIENT_KEY_FILE` | غير متاح | TLS المتبادل: ملفا PEM للشهادة التي تسجّل بها هذه العقدة الدخول ومفتاحها الخاص. يعملان معًا ويحتاجان إلى TLS |
+| `HOTLOOP_EDGE_PUBLISH_CA_FILE` | غير متاح | ملف PEM للـ CA التي وقّعت شهادة الوسيط، حين لا تكون عامة |
 | `HOTLOOP_EDGE_PUBLISH_QUEUE_PATH` | `/data/forward.db` | ملف طابور الإرسال |
 | `HOTLOOP_EDGE_PUBLISH_QUEUE_MAX_BYTES` | `67108864` (64 MiB) | لا ينمو ملف الطابور فوق هذا؛ تُطرد القراءات الأقدم وتُعدّ للبقاء تحته. `0` بلا حد، مع تحذير. وأي قيمة أخرى دون 1 MiB تعمل عند 1 MiB، مع تحذير |
+
+## AWS IoT Core وأي وسيط يطلب شهادة عميل
+
+يقبل AWS IoT Core الجهاز بشهادته: MQTT عبر TLS على المنفذ 8883، والشهادة هي تسجيل الدخول، بلا كلمة مرور، مع سياسة IoT على الشهادة تحدد المواضيع التي يجوز لها استخدامها. وناشر الحافة يتحدث ذلك. في Settings وDestinations وEdge publisher (أو `PUT /api/destinations/edge_publish`):
+
+| الحقل | القيمة |
+|---|---|
+| الوسيط | `xxxxxxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883` (نقطة Device data الطرفية للحساب) |
+| TLS | مفعّل |
+| شهادة العميل، المفتاح الخاص للعميل | ملف PEM الذي أعطته Amazon عند إنشاء شهادة الـ thing |
+| شهادة CA للوسيط | فارغة: CA الخاصة بـ Amazon عامة |
+| معرّف مجموعة Sparkplug | أي قيمة، فهو مستوى في الموضوع |
+
+يُخزَّن المفتاح مختومًا ولا يُعرض مرة أخرى. يجب أن تسمح السياسة لمعرّف العميل `iiot-edge-<group>-<node>` بالاتصال والنشر إلى `spBv1.0/<group>/*` والاشتراك في `spBv1.0/<group>/NCMD/<node>` وموضوع الإعداد للعقدة نفسها. الوسيط الذي يرفض المصافحة يعني أن الوصلة الصاعدة متوقفة، فتنتظر القراءات على القرص وتخرج حين يُصلَح ذلك.
+
+في الـ chart (Gateway وEdge وEdge Relay)، يسمّي `edgePublish.clientCertSecret` كائن Secret يحتوي على `tls.crt` و`tls.key`، وعلى `ca.crt` فقط لـ CA خاصة؛ ويركّبه الـ chart ويضبط متغيرات `_FILE` الثلاثة، مع `edgePublish.tls: true`.
+
+**تم التحقق:** من تسجيل الدخول ورفض عقدة بلا شهادة وعقدة بشهادة من CA أخرى، ونشر عقدة بالشهادة الصحيحة لـ NBIRTH وNDATA، على Mosquitto 2.1.2 حقيقي مع `require_certificate`. **التالي:** التشغيل نفسه على AWS IoT Core نفسه.
 
 ## في مخطط Helm
 

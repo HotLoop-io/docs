@@ -38,6 +38,7 @@ In einem aufgeführten Netz sendet eine Sondierung eine mDNS-Frage für jeden Di
 | mDNS `_http._tcp`, alles andere | eine Webseite oder ein Dienst, für den HotLoop kein Wort hat | vermerkt ihn |
 | SSDP | ein UPnP-Gerät, nach seiner uuid: Gerätetypen, `SERVER` und, bei eingeschaltetem Sondieren, seine Beschreibung | vermerkt es |
 | DHCP | ein Gerät, das eine Adresse anfragt: MAC, Hostname, Vendor Class | vermerkt es |
+| eine UDP-Suche auf 48899 (Probing an) | ein serieller Server: ein USR IoT USR-W610 (Schlüsselwort `www.usr.cn`, antwortet mit IP, MAC, MID und Version, nach Search in LAN im Handbuch des USR-W610) oder ein Hi-Flying-Modul wie das Elfin EW11 (`HF-A11ASSISTHREAD`, antwortet `ip,mac,model`, so wie es die Erkennung anderer Projekte nutzt) | erfasst ihn und legt kein Gerät an: HotLoop kann nicht wissen, was an der seriellen Leitung des Adapters hängt. Die Karte sagt, wie Sie das Gerät hinzufügen (Protokoll `serialdef`, Adresse `tcp://` oder `rfc2217://` und die Definition der Ausrüstung, siehe [Serielle und Textprotokoll-Geräte](/de/iot/serial-protocols/)) |
 
 »Vermerkt es« ist trotzdem einen Klick wert. In einem Werksnetz sollte jede Box eine sein, von der jemand weiß, und ein akzeptierter Fund ist eine Entscheidung mit Namen und Uhrzeit. Das nächste unbekannte Ding fällt auf.
 
@@ -83,7 +84,7 @@ Nur das Replikat, das die Sperre der Netzwerk-Erkennung hält, lauscht und sondi
 
 ## Backups
 
-`net_finds` ist in jedem Backup: was gehört wurde und wer was akzeptiert oder ignoriert hat. Die Entscheidungen sind der Teil, den das Netz nie wieder sagt.
+`net_finds` und `net_finds_adapters` (die seriellen Server, in einer eigenen Tabelle) sind in jedem Backup: was gehört wurde und wer was angenommen oder ignoriert hat. Die Entscheidungen sind der Teil, den das Netz nie wieder sagt.
 
 ## Wie es getestet wird
 

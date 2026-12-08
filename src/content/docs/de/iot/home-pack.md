@@ -1,15 +1,7 @@
 ---
 title: "Das Home-Paket"
 description: "Ein Aufruf baut aus Ihren Entitäten und Bereichen eine Home-Seite und eine Seite je Raum. Führen Sie ihn erneut aus, und Ihre Änderungen bleiben."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Kommt mit der nächsten Version]
-HotLoop core 4.25.7 ist die neueste Version und enthält noch nicht, was diese Seite beschreibt. Eine Installation von 4.25.7 stimmt nicht mit dieser Seite überein.
-:::
 
 Ein Zuhause beginnt mit fertig gebauten Bildschirmseiten. Ein Aufruf liest die vorhandenen Entitäten und die Räume, in denen sie stehen. Er baut eine Home-Seite und eine Seite für jeden Raum.
 
@@ -38,7 +30,34 @@ Er braucht `dashboards.write`, ist also Sache eines Administrators ([Die HTTP-AP
 
 Eine Karte fasst zwölf Entitäten, und ein Raum mit mehr bekommt eine weitere Karte, "Lichter (13 bis 24)". Versteckte, deaktivierte und verwaiste Entitäten bleiben außen vor. Ebenso Skripte, Regeln, Szenen, Updates und Ereignisse, die keine Dinge in einem Raum sind.
 
+**Home energy** (`home_energy`), wenn das Zuhause Energiezähler hat ([Energie](/de/iot/energy/#ein-zuhause-solar-ein-akku-und-jedes-gerät)). Eine Karte für jedes, was das Zuhause hat, und keine für das, was es nicht hat:
+
+| Karte | Enthält |
+|---|---|
+| Aus dem Netz heute | was die Netzzähler verbraucht haben und was es gekostet hat |
+| Solar heute | was die Module erzeugt haben |
+| Akku heute | was in den Akku geflossen und was herausgekommen ist |
+| Gas, Wasser und Wärme heute | die übrigen Zähler, mit dem, was sie kosten |
+| Was jedes Gerät heute verbraucht hat | eine Zeile für jeden Gerätezähler |
+
+Energiesensoren, die in keinem Raum sind, stehen auf diesem Bildschirm, nicht unter Other.
+
+**Cameras** (`home_cameras`), wenn eine Kamera zur Aufzeichnung eingestellt ist ([ONVIF-Kameras](/de/iot/onvif/#auf-dem-knoten-aufzeichnen)): ein Bild jeder verbundenen Kamera, von der Snapshot-Route des Knotens selbst geholt und alle fünf Sekunden aktualisiert, dann eine Motion-Karte und eine People-Karte mit dem Sensor jeder Kamera, sodass der Bildschirm zeigt, wer gerade gesehen wird, und eine Regel darauf starten kann. Eine Kamera, die in einem Raum ist, hat ihre Sensoren auch auf dem Bildschirm dieses Raums.
+
 **Andere** (`home_other`): Entitäten ohne Bereich. Ordnen Sie ein Gerät einem Raum zu und führen Sie das Paket erneut aus.
+
+## Szenen
+
+Eine Szene ist, wie das Zuhause in einem Moment aussieht, festgehalten, damit sie wiederhergestellt werden kann: Gute Nacht, Film, Ich bin zu Hause.
+
+```
+POST /api/scenes/capture
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+Daraus entsteht das Skript `scene_good_night`, das jedes davon auf den Stand von jetzt zurücksetzt: Lichter an mit ihrer Helligkeit oder aus, Schalter, Ventilatoren mit ihrer Drehzahl, Schlösser, Abdeckungen und Ventile offen, geschlossen oder auf einer Position ([Die HTTP-API](/de/iot/api/)). Der nächste Lauf des Pakets legt seine Schaltfläche auf den Home-Bildschirm, und seinen Namen zu sagen führt es aus. Es ist ein Skript wie jedes andere, sodass jeder Schreibvorgang, den es macht, als `script:scene_good_night` durch das Schreib-Gate geht.
+
+Eine Szene wird ganz oder gar nicht gespeichert. Ein unbekannter Zustand, eine schlechte Messung, ein Sensor: Die Aufnahme wird abgelehnt und sagt, welcher, statt eine Szene zu machen, die mit etwas Ausgelassenem läuft. Dasselbe noch einmal aufzunehmen ersetzt die Szene durch den jetzigen Stand des Zuhauses. Ein Skript mit dieser ID, das jemand von Hand geschrieben hat, wird nie ersetzt.
 
 ## Erneut ausführen
 

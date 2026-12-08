@@ -3,10 +3,6 @@ title: "API HTTP"
 description: "Mọi lệnh gọi mà HotLoop trả lời qua HTTP, nó cần gì, nhận gì và trả về gì. Giao diện web không dùng thứ gì khác."
 ---
 
-:::note[Có cả những thứ sắp tới]
-Trang này cũng nói về một vài thứ mới hơn HotLoop core 4.25.7, bản phát hành mới nhất. Có phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) nói cái gì đã thay đổi.
-:::
-
 Mọi lệnh gọi mà Gateway trả lời qua HTTP, mỗi lệnh cần gì, nhận gì và trả về gì. Giao diện web không dùng thứ gì khác: không có API riêng nào phía sau các màn hình, nên bất cứ việc gì giao diện làm được, một script cũng làm được bằng đúng những lệnh gọi và đúng những quyền đó.
 
 Trang này được kiểm tra đối chiếu với mã nguồn. Vì vậy danh sách các route và người được gọi chúng không phải là mô tả một API như nó từng là. Hình dạng của các yêu cầu và phản hồi bên dưới được lấy từ một Gateway đang chạy; các bài kiểm thử không kiểm tra chúng, nên nếu bạn đổi một handler, hãy đổi cả mục của nó ở đây.
@@ -244,6 +240,9 @@ Cột sản phẩm cho biết HotLoop nhỏ nhất có route đó: `all` là IoT
 | `POST` | `/api/protocols/defs` | `protocols.write` | all |
 | `POST` | `/api/protocols/defs/check` | `protocols.read` | all |
 | `POST` | `/api/protocols/defs/import` | `protocols.write` | all |
+| `GET` | `/api/protocols/catalogue` | `protocols.read` | all |
+| `POST` | `/api/protocols/catalogue/install` | `protocols.write` | all |
+| `POST` | `/api/protocols/ai/draft` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}` | `protocols.read` | all |
 | `DELETE` | `/api/protocols/defs/{id}` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}/bundle` | `protocols.read` | all |
@@ -278,6 +277,21 @@ Cột sản phẩm cho biết HotLoop nhỏ nhất có route đó: `all` là IoT
 | `GET` | `/api/unifi-protect/{id}/cameras/{camera}/snapshot` | `devices.read` | all |
 | `GET` | `/api/onvif/{id}/profiles/{profile}/snapshot` | `devices.read` | all |
 | `POST` | `/api/onvif/discover` | `devices.write` | all |
+| `GET` | `/api/cameras` | `devices.read` | all |
+| `GET` | `/api/cameras/{id}/recording` | `devices.read` | all |
+| `PUT` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `DELETE` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `POST` | `/api/cameras/{id}/record` | `devices.write` | all |
+| `GET` | `/api/cameras/{id}/clips` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
+| `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/radios` | `devices.read` | all |
+| `POST` | `/api/radios/pair` | `devices.write` | all |
+| `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
+| `DELETE` | `/api/radios/pair/{id}` | `devices.write` | all |
+| `GET` | `/api/radios/stacks/{protocol}/quadlet` | `devices.read` | all |
+| `GET` | `/api/radios/stacks/{protocol}/kubernetes` | `devices.read` | all |
 | `GET` | `/api/discovery` | `devices.read` | all |
 | `GET` | `/api/discovery/{source}/{key}` | `devices.read` | all |
 | `POST` | `/api/discovery/{source}/{key}/accept` | `devices.write` | all |
@@ -329,6 +343,8 @@ Cột sản phẩm cho biết HotLoop nhỏ nhất có route đó: `all` là IoT
 | `DELETE` | `/api/energy/meters/{id}` | `energy.write` | all |
 | `GET` | `/api/energy/summary` | `energy.read` | all |
 | `GET` | `/api/energy/summary/{period}` | `energy.read` | all |
+| `GET` | `/api/energy/home` | `energy.read` | all |
+| `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
@@ -384,6 +400,7 @@ Cột sản phẩm cho biết HotLoop nhỏ nhất có route đó: `all` là IoT
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
 | `GET` | `/api/scripts/{id}` | `scripts.read` | all |
@@ -632,7 +649,7 @@ Thanh tiêu đề: bộ đếm runtime, tóm tắt báo động, tên nhà máy 
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.25.7"
+  "version": "4.26.3"
 }
 ```
 
@@ -677,6 +694,18 @@ Xóa định nghĩa của nhà máy, mọi phiên bản. Chỉ quản trị viê
 ### `GET /api/protocols/defs/{id}/bundle`
 
 Định nghĩa dưới dạng tệp bundle (`hotloop-protocol/1`), với chữ ký mà nó được cài đặt, dành cho node khác hoặc cho việc xét duyệt của EmberNet App Store. `?version=` cho phiên bản cũ hơn.
+
+### `GET /api/protocols/catalogue`
+
+Thư viện giao thức của EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. Mỗi mục có `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` và `state`: `included` (đi kèm HotLoop này), `installed`, `update` (cửa hàng có phiên bản mới hơn nút này) hoặc `available`; `have` và `haveOrigin` cho biết nút này có gì. Nút đọc `https://hotloop.io/protocols/index.json`, hoặc địa chỉ trong `HOTLOOP_PROTOCOL_CATALOGUE`. `503` khi không thể truy cập.
+
+### `POST /api/protocols/catalogue/install`
+
+`{"id": "...", "version": "..."}` (phiên bản là tùy chọn; mặc định là mới nhất). Chỉ dành cho quản trị viên. Tải gói của mục, đối chiếu checksum với chỉ mục và chữ ký ML-DSA-87 với các bên ký tin cậy (khóa của cửa hàng được tích hợp sẵn), rồi lưu dưới dạng `signed`, với cùng các kiểm tra vector như khi lưu. `400` cho gói không có chữ ký hoặc sai chữ ký, `409` cho định nghĩa đi kèm HotLoop này hoặc phiên bản đã lưu, `404` cho mục mà danh mục không có, `503` khi không truy cập được danh mục.
+
+### `POST /api/protocols/ai/draft`
+
+Trình dựng định nghĩa bằng AI. Một biểu mẫu multipart với `document` (tệp PDF hoặc văn bản) hoặc `text`, và `hint` tùy chọn (thiết bị là gì). Chỉ dành cho quản trị viên. Nút đọc tài liệu, nhờ mô hình do `HOTLOOP_AI_KEY` (hoặc `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (một API tương thích OpenAI; mặc định là của DeepInfra) và `HOTLOOP_AI_MODEL` chỉ định soạn một định nghĩa, chạy mọi kiểm tra và mọi vector thử nghiệm mà nó mang theo, rồi đưa lại cho mô hình những gì thất bại, tối đa ba lần. Trả về `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: bản nháp cuối cùng, đạt hay không. Không có gì được lưu. `503` khi chưa đặt khóa.
 
 ### `POST /api/protocols/console`
 
@@ -906,6 +935,89 @@ Hình ảnh hiện tại của một profile camera ONVIF, một JPEG (`Content-
 ### `POST /api/onvif/discover`
 
 Dò mạng tìm camera ONVIF (WS-Discovery, một lần dò multicast từ mọi giao diện) và trả lời `{"cameras":[...]}` với từng camera đã đáp lại: `endpoint`, `xaddrs`, `address` để thêm nó vào, cùng `name`, `hardware`, `location` và `profiles` mà các scope của nó cho biết. `?wait=` là số giây để lắng nghe, từ 1 đến 15, mặc định 3. Nó không thêm gì; một người thêm camera thành thiết bị có giao thức `onvif`.
+
+## Ghi hình camera
+
+Hình ảnh của một camera ONVIF được lưu trên chính ổ đĩa của nút, dưới dạng các clip, có thời hạn lưu giữ, cùng các sự kiện chuyển động và người khởi động chúng. Đọc là `devices.read`; đặt một camera ghi hình, yêu cầu một clip và xóa một clip là `devices.write`. Cách hoạt động nằm trong [Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút).
+
+### `GET /api/cameras`
+
+Mọi camera được đặt để ghi hình, kèm cài đặt của từng camera và việc bộ ghi của nó đang làm.
+
+```json
+[{"device_id":"porch-cam","enabled":true,"mode":"events","pre_seconds":5,"post_seconds":10,"segment_seconds":60,"retention_days":14,"max_gb":20,
+  "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
+```
+
+`status.state` là `recording`, `connecting`, `waiting` (camera chưa là thiết bị đã kết nối), `error` (với `error` nói rõ lý do) hoặc `disabled`. `status.active` cho biết camera đang báo những sự kiện nào.
+
+### `GET /api/cameras/{id}/recording`
+
+Cài đặt và trạng thái của một camera. `404` cho camera chưa được đặt để ghi hình.
+
+### `PUT /api/cameras/{id}/recording`
+
+Ghi hình một camera, hoặc đổi cách ghi. Thiết bị phải là thiết bị ONVIF (`400` nếu không, `404` nếu không tồn tại). Mọi thứ trừ camera đều tùy chọn: `profile` (token hồ sơ ONVIF; bỏ trống thì là hình H.264 hoặc H.265 lớn nhất), `enabled` (true), `mode` (`events` hoặc `continuous`), `pre_seconds` (5, tối đa 30), `post_seconds` (10, tối đa 600), `segment_seconds` (60, cho chế độ liên tục), `retention_days` (14) và `max_gb` (20, mức tối đa các clip của camera này chiếm trên đĩa; clip cũ nhất đi trước). Các cảm biến chuyển động và người của camera xuất hiện ngay.
+
+### `DELETE /api/cameras/{id}/recording`
+
+Dừng ghi hình camera. Các clip của nó ở lại đến khi hết thời hạn lưu giữ.
+
+### `POST /api/cameras/{id}/record`
+
+Yêu cầu một clip ngay bây giờ, dài `?seconds=` hoặc `{"seconds":n}` (1 đến 600, mặc định 30). `202`. `400` khi camera chưa được đặt để ghi hình.
+
+### `GET /api/cameras/{id}/clips`
+
+Các clip của camera, mới nhất trước. `?from=` và `?to=` theo RFC 3339 (mặc định là tám ngày gần nhất) và `?limit=` từ 1 đến 1000 (100).
+
+```json
+[{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
+  "started_at":"2026-12-06T19:40:56Z","ended_at":"2026-12-06T19:41:31Z","bytes":18874368,"complete":true,"seconds":35,
+  "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
+```
+
+`kind` là `person`, `motion`, `manual` (được yêu cầu) hoặc `continuous`. `complete` là false với clip đang được ghi và với clip bị cắt do sự cố hoặc đầy đĩa; nó phát đến chỗ nó dừng.
+
+### `GET /api/camera-clips/{clip}`
+
+Một clip, như danh sách hiển thị. `404` cho clip không xác định.
+
+### `GET /api/camera-clips/{clip}/video`
+
+Clip dưới dạng `video/mp4`, có `Range` để trình phát của trình duyệt có thể tua. `404` khi tệp không còn trên nút.
+
+### `DELETE /api/camera-clips/{clip}`
+
+Xóa một clip và tệp của nó. `400` với clip vẫn đang được ghi.
+
+## Radio
+
+Trình hướng dẫn thêm thiết bị cho Matter, Thread, Zigbee và Z-Wave. Xem RADIOS.md. Đọc cần `devices.read`; mở hoặc đóng cửa sổ ghép đôi cần `devices.write`, vì nó cho phép một thiết bị mới vào các mạng của nhà máy.
+
+### `GET /api/radios`
+
+Các radio đang gắn, giao thức nào có thể ghép đôi ngay lúc này (và vì sao không), các phiên ghép đôi và cầu Matter. Trong trình trợ giúp `--mcp-stdio`, nó trả lời `{"running":false}`.
+
+### `POST /api/radios/pair`
+
+Mở một cửa sổ ghép đôi: `{"protocol":"matter","code":"..."}` hoặc `{"protocol":"zigbee","seconds":120}`. Trả lời `202` cùng một phiên, `503` khi bộ điều khiển đó không chạy ở đây, và `400` cho mã hoặc giao thức sai.
+
+### `GET /api/radios/pair/{id}`
+
+Một phiên: `waiting`, `joined`, `failed` hoặc `closed`, kèm thông điệp của nó và những gì đã tham gia. `404` cho phiên mà HotLoop không biết.
+
+### `DELETE /api/radios/pair/{id}`
+
+Đóng cửa sổ sớm, cả trên radio, và trả lời bằng phiên.
+
+### `GET /api/radios/stacks/{protocol}/quadlet`
+
+Đơn vị Podman Quadlet của bộ điều khiển giao thức đó, dưới dạng văn bản thuần. `radio=/dev/ttyACM0` nêu thiết bị nối tiếp cho bộ điều khiển cần radio.
+
+### `GET /api/radios/stacks/{protocol}/kubernetes`
+
+Cùng bộ điều khiển đó dưới dạng manifest k3s. `namespace=` mặc định là `hotloop`.
 
 ## Khám phá MQTT
 
@@ -1397,6 +1509,8 @@ Mọi đồng hồ đo, theo loại rồi theo tên, mỗi cái kèm cách nó �
 
 Tạo một đồng hồ đo. `id` là chữ thường, chữ số, `-` và `_`. `kind` là `electricity`, `gas`, `water`, `air`, `heat` hoặc `production`. `mode` là `counter` (tag tích lũy: lượng đã dùng là nó đã nhích bao nhiêu, nhân `factor`) hoặc `power` (một tốc độ: lượng đã dùng là tốc độ nhân với thời gian nó duy trì, với `power_unit` `W`, `kW` hoặc `MW`, và `unit` `Wh`, `kWh` hoặc `MWh`). `source` là tag. `tariff` là một `price` cố định cho mỗi đơn vị với `currency` tùy chọn, và `bands` tùy chọn (`from` và `to` theo mỗi mười lăm phút, `days`, `price`) cho biểu giá theo giờ; đồng hồ sản xuất không có. Đồng hồ điện tính bằng `Wh`, `kWh` hoặc `MWh` cũng có thể có `demand_price` trong biểu giá: chi phí của một kilowatt trong mười lăm phút cao nhất của nó trong một cửa sổ. Bỏ `enabled` là `true`. `201` kèm `{"meter": {...}, "warnings": []}`. `400` nói điều gì sai: tag không có hoặc không phải số, một dải không nằm trên mười lăm phút, một đồng hồ công suất có hệ số. `409` cho id đã có người dùng.
 
+Một đồng hồ điện cũng có thể có `role` (`grid`, mặc định, `solar`, `battery_charge`, `battery_discharge` hoặc `device`). Chỉ `grid` có biểu giá; biểu giá trên vai trò khác bị từ chối (`400`).
+
 ### `GET /api/energy/meters/{id}`
 
 Một đồng hồ đo, như danh sách hiển thị. `404` cho cái không xác định.
@@ -1423,6 +1537,21 @@ Mức dùng và chi phí của từng đồng hồ đo trong một cửa sổ, v
 `coverage` là phần của cửa sổ cho đến nay mà các lần đọc bao phủ. Chi phí ở hai loại tiền không bao giờ được cộng, nên mỗi loại có một dòng `per_unit`. `cost_per_unit` là `null` khi chưa làm ra gì (`reason` là `nothing_made`) hoặc khi đã làm ra nhưng chưa đồng hồ có giá nào đếm được mức dùng (`nothing_counted`): đó không phải câu trả lời, không phải bằng không.
 
 Đồng hồ có `demand_price` có `demand` trong dòng của nó: `peak_kw` (mười lăm phút cao nhất của cửa sổ, bằng số kilowatt trung bình của nó), `peak_at` (khi nó bắt đầu), `peak_covered_seconds` (bao nhiêu của mười lăm phút đó đã được đọc; dưới 900 thì đỉnh bị đánh giá thấp) và `cost` (đỉnh nhân giá). `cost` của dòng vẫn là chi phí năng lượng; `costs` và `per_unit` bao gồm phí nhu cầu.
+
+### `GET /api/energy/home`
+
+Năng lượng của một ngôi nhà trong một khoảng thời gian, tính bằng kilowatt giờ: lượng đến từ lưới điện và chi phí của nó, lượng các tấm pin mặt trời tạo ra, lượng pin nạp vào và trả lại, và lượng mỗi thiết bị đã dùng. Khoảng thời gian là `?period=` hoặc `?from=&to=` như ở phần tóm tắt. `solar_kwh` và `battery` bị bỏ khi không có đồng hồ nào có vai trò đó.
+
+```json
+{"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
+ "grid_costs":[{"currency":"USD","cost":1.68}],"solar_kwh":11.2,
+ "battery":{"charged_kwh":3,"discharged_kwh":1,"net_kwh":2},
+ "devices":[{"meter":"dryer","name":"Dryer","kwh":2.5,"estimated":false}],"devices_kwh":2.5,"estimated":false}
+```
+
+### `GET /api/energy/home/{period}`
+
+Tương tự, với khoảng thời gian nằm trong đường dẫn.
 
 ### `GET /api/energy/summary/{period}`
 
@@ -1748,13 +1877,13 @@ Lần chạy thật nhận `{"version": 2}`, phiên bản mà lần chạy thử
 
 ### `POST /api/import/home-assistant`
 
-Nội dung yêu cầu là bản sao lưu, tệp `.tar` mà Home Assistant tạo ra. Gửi nguyên như vậy (`Content-Type: application/x-tar`, tối đa 4 GiB). Cần cả `automations.write` và `scripts.write`, nên là quản trị viên. Không có gì được tạo. `200` kèm token và kế hoạch:
+Phần thân yêu cầu là bản sao lưu, tệp `.tar` mà Home Assistant tạo ra. Gửi nguyên trạng (`Content-Type: application/x-tar`, tối đa 4 GiB). Bản sao lưu mà Home Assistant bảo vệ bằng mật khẩu được mở bằng mật khẩu đó trong header `X-Backup-Password`, dùng để đọc tệp và không được lưu ở đâu cả. Cần cả `automations.write` và `scripts.write`, nên là quản trị viên. Không có gì được tạo. `200` kèm token và kế hoạch:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Mỗi mục có một trạng thái. `ready` là chính xác, và chỉ nêu các thực thể mà HotLoop có. `waiting` là chính xác, nhưng nêu một thực thể mà HotLoop chưa có: thêm thiết bị rồi nhập lại. `unsupported` nghĩa là một phần của nó không có tương đương chính xác trong HotLoop. Không phần nào được tạo, và `reasons` nói phần nào. `exists` nghĩa là HotLoop có một quy tắc hoặc script với id đó mà không phải do một lần nhập tạo ra. Một lần nhập không thay thế những gì một người đã viết. `400` cho một tệp không phải bản sao lưu Home Assistant, hoặc một bản sao lưu được bảo vệ bằng mật khẩu.
+Mỗi mục có một trạng thái. `ready` là chính xác và chỉ nêu các thực thể HotLoop có. `waiting` là chính xác, nhưng nêu một thực thể HotLoop chưa có: hãy thêm thiết bị rồi nhập lại. `unsupported` nghĩa là một phần không có tương đương chính xác trong HotLoop. Không phần nào trong số đó được tạo, và `reasons` cho biết phần nào. `exists` nghĩa là HotLoop có một quy tắc hoặc script mang id đó mà lần nhập không tạo ra. Lần nhập không thay thế những gì một người đã viết. `400` cho tệp không phải bản sao lưu Home Assistant, bản sao lưu được bảo vệ gửi mà không có mật khẩu, hoặc mật khẩu không mở được nó.
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1771,6 +1900,16 @@ Mọi script, kèm bộ đếm lần chạy và số lần chạy của nó đan
 ```json
 [{"id":"cip_cycle","name":"CIP cycle","fields":[{"name":"minutes","type":"number","required":true,"min":1,"max":60,"unit":"min"}],"sequence":[{"type":"call_service","params":{"entityId":"switch.cip_pump","service":"switch.turn_on"}}],"mode":"skip","createdAt":"2026-09-28T10:00:00Z","updatedAt":"2026-09-28T10:00:00Z","lastRun":"2026-09-28T10:05:00Z","lastStatus":"succeeded","runCount":3,"running":0}]
 ```
+
+### `POST /api/scenes/capture`
+
+Giữ trạng thái hiện tại của ngôi nhà thành một cảnh: một script, `scene_<name>`, đặt từng thực thể được nêu tên về đúng trạng thái ở thời điểm này. Chỉ dành cho quản trị viên, như mọi script.
+
+```json
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+Đặt lại đèn (bật với độ sáng của chúng, hoặc tắt), công tắc, quạt (bật với tốc độ của chúng, hoặc tắt), khóa, mái che và van (mở, đóng, hoặc ở một vị trí). `?dry_run=true` trả lời `{"dry_run":true,"replaces":false,"script":{...}}` và không tạo gì. `201` kèm script; `200` khi nó thay một cảnh mà một lần chụp trước đã tạo. Một thứ không thể đặt lại chính xác (trạng thái không rõ hoặc không khả dụng, một lần đọc xấu, một cảm biến) khiến cả cảnh bị từ chối với `400`, nên một cảnh không bao giờ chạy mà lặng lẽ thiếu thứ gì. `409` khi script có id đó do người viết tay. Nút của script lên màn hình Home vào lần kế tiếp gói nhà chạy ([Gói nhà](/vi/iot/home-pack/)), và tên của nó là điều người ta nói để chạy nó.
 
 ### `POST /api/scripts`
 

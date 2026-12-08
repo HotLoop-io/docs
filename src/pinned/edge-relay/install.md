@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.25.7
+reviewed: hotloop=4.26.3
 title: "Install the Edge Relay with Helm or Quadlet"
 description: "Run HotLoop Edge Relay on a cluster with Helm. Or run it on a low-cost box or industrial PC with Podman Quadlet. Unit files are here."
 sidebar:

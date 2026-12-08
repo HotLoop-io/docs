@@ -38,6 +38,7 @@ En una red indicada, un sondeo envía una pregunta mDNS por cada tipo de servici
 | mDNS `_http._tcp`, cualquier otro | una página web, o un servicio para el que HotLoop no tiene palabra | lo registra |
 | SSDP | un dispositivo UPnP, por su uuid: tipos de dispositivo, `SERVER` y, con el sondeo activado, su descripción | lo registra |
 | DHCP | un dispositivo que pide una dirección: MAC, nombre de host, clase de proveedor | lo registra |
+| una búsqueda UDP en el 48899 (con el sondeo activado) | un servidor serie: un USR IoT USR-W610 (palabra clave `www.usr.cn`, que responde con IP, MAC, MID y versión, según Search in LAN del manual del USR-W610) o un módulo Hi-Flying como el Elfin EW11 (`HF-A11ASSISTHREAD`, que responde `ip,mac,model`, como lo usa el descubrimiento de otros proyectos) | lo registra y no crea ningún dispositivo: HotLoop no puede saber qué hay conectado a la línea serie del adaptador. La tarjeta dice cómo añadir el dispositivo (protocolo `serialdef`, dirección `tcp://` o `rfc2217://` y la definición del equipo, véase [Dispositivos serie y de texto](/es/iot/serial-protocols/)) |
 
 «Lo registra» sigue mereciendo un clic. En una red de planta, cada caja debería ser una que alguien conoce, y un hallazgo aceptado es una decisión con nombre y hora. Lo siguiente desconocido destaca.
 
@@ -83,7 +84,7 @@ Solo la réplica que tiene el bloqueo del descubrimiento de red escucha y sondea
 
 ## Copias de seguridad
 
-`net_finds` está en todas las copias de seguridad: lo que se oyó y quién aceptó o ignoró qué. Las decisiones son lo que la red no vuelve a decir.
+`net_finds` y `net_finds_adapters` (los servidores serie, en una tabla propia) están en todas las copias de seguridad: lo que se oyó y quién aceptó o ignoró qué. Las decisiones son lo que la red no vuelve a decir.
 
 ## Cómo se prueba
 

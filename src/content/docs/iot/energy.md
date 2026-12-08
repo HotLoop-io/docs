@@ -43,6 +43,33 @@ Make one on the Energy screen (New meter) or with `POST /api/energy/meters`
 number. If the tag is deleted later the meter says it is waiting, and picks the
 tag up again when it is made again.
 
+## A home: solar, a battery, and each device
+
+An electricity meter has a `role`. Left out it is the grid: what the home draws
+and pays for, with a tariff. The other four read beside it, count the same way
+and carry no tariff, so nothing is counted twice.
+
+| `role` | The meter reads | Home wording |
+|---|---|---|
+| `grid` (the default) | what the house draws from the grid | From the grid |
+| `solar` | what the panels made | Solar made |
+| `battery_charge` | what went into the battery | Into the battery |
+| `battery_discharge` | what came out of the battery | Out of the battery |
+| `device` | what one appliance used (name the meter after it) | What each device used |
+
+A role other than `grid` is only for `electricity`, and takes no tariff, so the
+bill, the cost per unit made and the demand charge stay the grid's. The meters'
+sensors carry the role's icon, and `sensor.<meter>_today` is what the home
+screens show.
+
+`GET /api/energy/home/{period}` (or `?period=`, or `?from=&to=`) answers in a
+home's words, all in kilowatt hours whatever unit each meter keeps: `grid_kwh`
+and `grid_costs`, `solar_kwh` and `battery` (`charged_kwh`, `discharged_kwh`,
+`net_kwh`) only when the home has a meter for them, and `devices` with the one
+that used most first. The MCP tool is `get_home_energy`. The Energy screen shows
+the same tiles, a solar, battery or device meter's card says what it is, and the
+[home pack](/iot/home-pack/) builds a Home energy screen from the meters.
+
 ## How it counts
 
 Every ten seconds the engine reads each meter's tag from the same cache every

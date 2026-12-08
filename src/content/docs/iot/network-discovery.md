@@ -60,6 +60,7 @@ to.
 | mDNS `_http._tcp`, anything else | a web page, or a service HotLoop has no word for | records it |
 | SSDP | a UPnP device, by its uuid: device types, `SERVER`, and with probing on, its description | records it |
 | DHCP | a device asking for an address: MAC, host name, vendor class | records it |
+| a UDP search on 48899 (probing on) | a serial server: a USR IoT USR-W610 (keyword `www.usr.cn`, answered with IP, MAC, MID and version, from the USR-W610 manual's Search in LAN) or a Hi-Flying module such as the Elfin EW11 (`HF-A11ASSISTHREAD`, answered `ip,mac,model`, as other projects' own discovery uses it) | records it and makes no device: HotLoop cannot tell what is wired to the adapter's serial line. The card says how to add the device (protocol `serialdef`, `tcp://` or `rfc2217://` address, and the definition of the equipment, see [Serial and text protocol devices](/iot/serial-protocols/)) |
 
 "Records it" is still worth a click. On a plant network every box should be
 one somebody knows about, and an accepted find is a decision with a name and
@@ -144,7 +145,7 @@ probing would ask every device twice.
 
 ## Backups
 
-`net_finds` is in every backup: what was heard, and who accepted or ignored
+`net_finds` and `net_finds_adapters` (the serial servers, a table of their own) are in every backup: what was heard, and who accepted or ignored
 what. The decisions are the part the network never says again.
 
 ## How it's tested

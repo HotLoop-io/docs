@@ -30,7 +30,7 @@ Any one trigger firing runs the rule.
 |---|---|---|
 | `tag_change` | a tag's value changes | `deviceId`, `tagName` |
 | `threshold` | a value **crosses** a limit | `deviceId`, `tagName`, `threshold`, `direction`, `hysteresis` |
-| `state` | an entity's state changes, or has held a state for a time | `entityId`, `from`, `to`, `forSec` |
+| `state` | an entity's state changes, or has held a state for a time, or one of its attributes changes | `entityId`, `from`, `to`, `forSec`, `attribute` |
 | `schedule` | a cron expression comes due | `cron` |
 | `interval` | every N seconds | `intervalSec` |
 | `alarm` | an alarm enters a state | `alarmId`, `alarmState` |
@@ -97,6 +97,11 @@ sees every one of them. So:
   two polls never changed as far as the plant is concerned. A state trigger is
   as good as the scan behind it and no better. If you need every edge of a fast
   signal, latch it in the PLC.
+- **An MQTT device is not scanned.** What a device publishes (a discovered
+  motion sensor, a Sparkplug node, a topic tag) is read the moment its message
+  arrives, not at the next poll, so a sensor that is on for one second fires a
+  rule every time. Two messages inside the floor, `HOTLOOP_MIN_POLL_INTERVAL`
+  (100 ms), read as the newest of them.
 - **Startup is a baseline.** Every entity appearing when the Gateway starts, or
   when one is enabled, is not a change and does not fire.
 
@@ -130,7 +135,8 @@ when the state it changed to has held for that many seconds.
   change of state too, so a device that goes quiet mid-hold calls it off.
 - **Only the state counts.** An attribute changing, or the quality going bad
   while the state holds, does not call it off, the same as it does not fire
-  a plain state trigger. If a hold should not survive a bad reading, guard
+  a plain state trigger (a trigger with an `attribute`, below, is the one that
+  follows attributes). If a hold should not survive a bad reading, guard
   the rule's condition on `qualities`.
 - **It fires once per hold.** Holding for an hour fires a five-minute rule
   once, at five minutes, not every five minutes.
@@ -161,6 +167,28 @@ when the state it changed to has held for that many seconds.
 
 `forSec` is at most a day (86400), and only a `state` trigger takes it. It is
 checked at save like everything else.
+
+### Following an attribute
+
+"The thermostat's target changed" and "the light went to a new color" are
+state triggers with `attribute`. The trigger follows that attribute's value
+instead of the entity's state: it fires when the value changes, and a change of
+state alone does not fire it. `from` and `to` name the value it changed out of
+or into, written as a string the way a state is (`"21.5"`, `"true"`, `"hs"`).
+
+```json
+{
+  "type": "state",
+  "entityId": "climate.hall",
+  "attribute": "temperature",
+  "to": "21"
+}
+```
+
+An attribute the entity does not have reads as `""`, so a trigger on an attribute
+that appears fires when it first has a value. An attribute does not take
+`forSec`. The trace says it: `climate.hall attribute temperature changed from 20
+to 21`, and `entity` is the entity as with any state trigger.
 
 ### Sun triggers
 

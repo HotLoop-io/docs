@@ -19,7 +19,7 @@ Chỉ cần một trình kích hoạt bất kỳ kích hoạt là quy tắc ch�
 |---|---|---|
 | `tag_change` | giá trị của một tag thay đổi | `deviceId`, `tagName` |
 | `threshold` | một giá trị **vượt qua** một ngưỡng | `deviceId`, `tagName`, `threshold`, `direction`, `hysteresis` |
-| `state` | trạng thái của một thực thể thay đổi, hoặc giữ một trạng thái trong một khoảng thời gian | `entityId`, `from`, `to`, `forSec` |
+| `state` | trạng thái của một thực thể thay đổi, hoặc giữ một trạng thái trong một khoảng thời gian, hoặc một thuộc tính của nó thay đổi | `entityId`, `from`, `to`, `forSec`, `attribute` |
 | `schedule` | một biểu thức cron đến hạn | `cron` |
 | `interval` | cứ N giây | `intervalSec` |
 | `alarm` | một báo động chuyển sang một trạng thái | `alarmId`, `alarmState` |
@@ -64,6 +64,7 @@ Nó kích hoạt theo trạng thái và không gì khác. Một thuộc tính th
 - **Nó kích hoạt một lần cho mỗi thay đổi.** Lần tính lại mỗi giây chỉ báo những gì đã dịch chuyển kể từ lần engine nhìn trước, nên nó không thể báo một thay đổi hai lần, và việc nạp lại quy tắc không đặt lại thứ gì mà trình kích hoạt trạng thái phụ thuộc.
 - **Nó không bỏ sót thay đổi mà engine đã thấy.** Bus chậm tốn một giây độ trễ, chứ không mất thay đổi.
 - **Nó không thể thấy thay đổi mà không ai thấy.** Một cuộn coil chuyển off, on, off giữa hai lần thăm dò thì với nhà máy là chưa từng thay đổi. Trình kích hoạt trạng thái chỉ tốt bằng vòng quét phía sau nó và không hơn. Nếu bạn cần mọi sườn của một tín hiệu nhanh, hãy chốt nó trong PLC.
+- **Thiết bị MQTT không bị quét.** Những gì thiết bị phát hành (một cảm biến chuyển động được phát hiện, một nút Sparkplug, một tag topic) được đọc ngay khi tin nhắn đến, không phải ở lần thăm dò kế tiếp, nên một cảm biến chỉ bật một giây vẫn kích hoạt quy tắc mỗi lần. Hai tin nhắn nằm trong ngưỡng tối thiểu, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), được đọc như tin mới hơn trong hai tin.
 - **Khởi động là mốc chuẩn.** Mọi thực thể xuất hiện khi Gateway khởi động, hoặc khi một thực thể được bật, không phải là thay đổi và không kích hoạt.
 
 Nếu các quy tắc từng chậm 10.000 thay đổi (cơ sở dữ liệu quá chậm để ghi các lần chạy mà chúng khởi tạo), những cái cũ nhất bị bỏ, được đếm và ghi nhật ký, và `GET /api/diagnostics` hiển thị `stateChangesPending` và `stateChangesDropped` dưới `automations`.
@@ -84,7 +85,7 @@ Nếu các quy tắc từng chậm 10.000 thay đổi (cơ sở dữ liệu quá
 ```
 
 - **Mọi thay đổi trạng thái đều hủy nó.** On sang off rồi lại on trong vòng năm phút là hai thay đổi: cái đầu kết thúc lần giữ, cái sau bắt đầu lần mới từ không. Nó không cộng dồn thời gian. Rớt xuống `unavailable` cũng là một thay đổi trạng thái, nên thiết bị im bặt giữa chừng sẽ hủy lần giữ.
-- **Chỉ trạng thái được tính.** Thuộc tính thay đổi, hoặc chất lượng xấu đi trong khi trạng thái vẫn giữ, không hủy nó, cũng như không kích hoạt một trình kích hoạt trạng thái thông thường. Nếu một lần giữ không được sống sót qua một lần đọc xấu, hãy bảo vệ điều kiện của quy tắc bằng `qualities`.
+- **Chỉ trạng thái được tính.** Một thuộc tính thay đổi, hoặc chất lượng xấu đi trong khi trạng thái vẫn giữ, không hủy nó, cũng như không kích hoạt một trigger trạng thái thông thường (trigger có `attribute`, bên dưới, mới là trigger theo dõi thuộc tính). Nếu một khoảng giữ không nên sống sót qua một lần đọc xấu, hãy bảo vệ điều kiện của quy tắc bằng `qualities`.
 - **Nó kích hoạt một lần cho mỗi lần giữ.** Giữ một giờ chỉ kích hoạt quy tắc năm phút một lần, ở phút thứ năm, không phải mỗi năm phút.
 - **Mỗi quy tắc có bộ hẹn giờ riêng**, mỗi trình kích hoạt một cái. Hai quy tắc trên cùng một thực thể với `forSec` khác nhau kích hoạt mỗi cái vào giờ của nó.
 - **Dấu vết nói rõ.** Một lần chạy do lần giữ kích hoạt hiển thị `binary_sensor.press_01_run changed from off to on and held for 300s`, và `fromState`, `toState` cùng `entity` là của thay đổi đã bắt đầu lần giữ.
@@ -92,6 +93,21 @@ Nếu các quy tắc từng chậm 10.000 thay đổi (cơ sở dữ liệu quá
 - **Một thực thể biến mất giữa lần giữ** (bị tắt, hoặc bị xóa cùng thiết bị của nó) không bao giờ kích hoạt nó.
 
 `forSec` tối đa một ngày (86400), và chỉ trình kích hoạt `state` nhận nó. Nó được kiểm tra khi lưu như mọi thứ khác.
+
+### Theo dõi một thuộc tính
+
+“Mục tiêu của bộ điều nhiệt đã đổi” và “đèn chuyển sang màu mới” là các trigger trạng thái có `attribute`. Trigger theo dõi giá trị của thuộc tính đó thay cho trạng thái của thực thể: nó kích hoạt khi giá trị thay đổi, còn chỉ riêng trạng thái đổi thì không kích hoạt. `from` và `to` nêu giá trị nó rời khỏi hoặc chuyển sang, viết thành chuỗi như một trạng thái (`"21.5"`, `"true"`, `"hs"`).
+
+```json
+{
+  "type": "state",
+  "entityId": "climate.hall",
+  "attribute": "temperature",
+  "to": "21"
+}
+```
+
+Thuộc tính mà thực thể không có được đọc là `""`, nên trigger trên một thuộc tính xuất hiện sẽ kích hoạt khi nó có giá trị lần đầu. Thuộc tính không nhận `forSec`. Vết theo dõi ghi rõ: `climate.hall attribute temperature changed from 20 to 21`, và `entity` là thực thể như ở mọi trigger trạng thái.
 
 ### Trình kích hoạt theo mặt trời
 

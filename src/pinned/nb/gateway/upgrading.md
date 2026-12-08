@@ -1,11 +1,11 @@
 ---
 title: "Oppgrader HotLoop Gateway til {{hotloop}}"
-description: "Oppgrader HotLoop Gateway fra en hvilken som helst versjon. Sju veier dekker en enkel helm upgrade, fem nye migreringer og flyttingen til PostgreSQL 17."
+description: "Oppgrader HotLoop Gateway fra en hvilken som helst versjon. Åtte veier dekker en enkel helm upgrade, nye migreringer og flyttingen til PostgreSQL 17."
 sidebar:
   label: "Oppgradering"
 ---
 
-Sju veier til {{hotloop}}, og de har ingenting til felles. Fra 4.24.7 er det en vanlig `helm upgrade` som legger til to migreringer og slår på X.509-pålogging for OPC UA-serveren. Fra 4.22.1 er det en vanlig `helm upgrade` som legger til fem tabeller og kolonner og monterer verten skrivebeskyttet for helsetilstanden til boksen, så sjekk Pod Security-profilen din. Fra 4.18.11 er det en vanlig `helm upgrade`, men to ting endrer hva et anlegg i drift gjør, så les dem først. Fra 4.18.10 endres databasemotoren under deg, og det vil du vite før det skjer. Fra 4.17.0 er det en vanlig `helm upgrade`, med et par standardverdier som har flyttet seg. Fra 4.16.0 går du først via 4.17.0, og etterpå er en ny Secret like mye en del av anleggets data som databasen. Fra 4.3.1 er det et omdøpt chart som en vanlig `helm upgrade` ikke kan røre, og du går via 4.16.0 og 4.17.0 på veien. Utgivelsesnotatene dekker ett hopp om gangen, og ingen av dem dekker å hoppe over en utgivelse, så denne siden lover ikke at det fungerer. Finn veien som er din, og les hele den før du rører et anlegg i drift.
+Åtte veier til {{hotloop}}, og de har ingenting til felles. Fra 4.25.7 er det en vanlig `helm upgrade` som legger til fire migreringer og et opptaksvolum som ikke gjør noe før et kamera er satt til å ta opp. Fra 4.24.7 er det en vanlig `helm upgrade` som legger til to migreringer og slår på X.509-pålogging for OPC UA-serveren. Fra 4.22.1 er det en vanlig `helm upgrade` som legger til fem tabeller og kolonner og monterer verten skrivebeskyttet for helsetilstanden til boksen, så sjekk Pod Security-profilen din. Fra 4.18.11 er det en vanlig `helm upgrade`, men to ting endrer hva et anlegg i drift gjør, så les dem først. Fra 4.18.10 endres databasemotoren under deg, og det vil du vite før det skjer. Fra 4.17.0 er det en vanlig `helm upgrade`, med et par standardverdier som har flyttet seg. Fra 4.16.0 går du først via 4.17.0, og etterpå er en ny Secret like mye en del av anleggets data som databasen. Fra 4.3.1 er det et omdøpt chart som en vanlig `helm upgrade` ikke kan røre, og du går via 4.16.0 og 4.17.0 på veien. Utgivelsesnotatene dekker ett hopp om gangen, og ingen av dem dekker å hoppe over en utgivelse, så denne siden lover ikke at det fungerer. Finn veien som er din, og les hele den før du rører et anlegg i drift.
 
 :::caution[Fra 4.20.2 eller eldre: en OPC UA-klient på Basic256 slutter å koble til]
 4.21.0 slo av `Basic128Rsa15` og `Basic256` som standard, både ved oppgraderinger og nye installasjoner. Serveren lister dem ikke lenger og avviser en klient som ber om en ved navn. Sjekk om noen av OPC UA-klientene dine (tilkoblingen i Ignition viser det) ikke snakker noe nyere enn `Basic256`, og flytt den til `Basic256Sha256`. Hvis den ikke kan flyttes, setter `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES=true` (chart `opcuaServer.allowDeprecatedPolicies: true`) de to tilbake, og serveren sier fra om det ved oppstart. 4.21.0 legger også til migrering 0027, en ny tabell, så oppgraderingen er ellers en vanlig `helm upgrade`. Utgivelsessjekken startet 4.20.2 på det migrerte skjemaet og det kjørte, så tabellen er ikke en grunn til at en tilbakerulling er utrygg.
@@ -14,6 +14,12 @@ Sju veier til {{hotloop}}, og de har ingenting til felles. Fra 4.24.7 er det en 
 :::note[Eldre charts hentes med URL]
 Indeksen i chart-lageret beholder Gatewayens charts tilbake til 4.16.0, så `hotloop/hotloop --version 4.17.0` løses, og arkivene serveres også med URL. Kommandoene under for 4.16.0 og 4.17.0 navngir charten med URL-en, som `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`, og det virker begge veier. IoT og Edge begynner på 4.18.10.
 :::
+
+## Oppgradere fra 4.25.7
+
+En vanlig `helm upgrade`, og ingenting som allerede er på boksen, endres. Fire migreringer kjører ved første oppstart, og hver av dem legger bare til: `0033_protocol_definitions`, `0034_energy_role`, `0035_camera_recording` og `0036_net_finds_adapters`. Ingen ny Secret og ingen endret standardverdi.
+
+- **Chartene legger til et opptaksvolum.** `recordings.persistence` er 50Gi som standard, og gjør ingenting før et kamera er satt til å ta opp.
 
 ## Oppgradere fra 4.24.7
 

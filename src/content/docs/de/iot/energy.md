@@ -29,6 +29,22 @@ Ein `production`-Zähler zählt, was die Linie gefertigt hat. Er hat keinen Tari
 
 Legen Sie einen auf dem Bildschirm Energie an (Neuer Zähler) oder mit `POST /api/energy/meters` (siehe [die HTTP-API](/de/iot/api/#energie)). Nur ein Administrator legt einen Zähler an, ändert oder entfernt ihn (`energy.write`); alle lesen (`energy.read`). Das Tag muss existieren und eine Zahl sein. Wird das Tag später gelöscht, sagt der Zähler, dass er wartet, und nimmt das Tag wieder auf, wenn es neu angelegt wird.
 
+## Ein Zuhause: Solar, ein Akku und jedes Gerät
+
+Ein Stromzähler hat eine `role`. Fehlt sie, ist es das Netz: was das Haus bezieht und bezahlt, mit einem Tarif. Die anderen vier werden daneben gelesen, zählen genauso und tragen keinen Tarif, sodass nichts doppelt gezählt wird.
+
+| `role` | Der Zähler liest | Bezeichnung in Home |
+|---|---|---|
+| `grid` (der Standard) | was das Haus aus dem Netz bezieht | Aus dem Netz |
+| `solar` | was die Module erzeugt haben | Solar erzeugt |
+| `battery_charge` | was in den Akku geflossen ist | In den Akku |
+| `battery_discharge` | was aus dem Akku gekommen ist | Aus dem Akku |
+| `device` | was ein Gerät verbraucht hat (den Zähler nach ihm benennen) | Was jedes Gerät verbraucht hat |
+
+Eine andere role als `grid` gibt es nur für `electricity`, und sie trägt keinen Tarif, sodass die Rechnung, die Kosten je erzeugter Einheit und der Leistungspreis die des Netzes bleiben. Die Sensoren der Zähler tragen das Symbol der Rolle, und `sensor.<meter>_today` ist das, was die Home-Bildschirme zeigen.
+
+`GET /api/energy/home/{period}` (oder `?period=`, oder `?from=&to=`) antwortet in den Worten eines Zuhauses, alles in Kilowattstunden, welche Einheit jeder Zähler auch führt: `grid_kwh` und `grid_costs`, `solar_kwh` und `battery` (`charged_kwh`, `discharged_kwh`, `net_kwh`) nur, wenn das Haus einen Zähler dafür hat, und `devices` mit dem größten Verbraucher zuerst. Das MCP-Tool ist `get_home_energy`. Der Energy-Bildschirm zeigt dieselben Kacheln, die Karte eines Solar-, Akku- oder Gerätezählers sagt, was er ist, und das [Home-Paket](/de/iot/home-pack/) baut aus den Zählern einen Home-Energy-Bildschirm.
+
 ## Wie er zählt
 
 Alle zehn Sekunden liest die Engine das Tag jedes Zählers aus demselben Cache, den jeder Bildschirm liest, und berechnet, was jeder neue Messwert hinzufügt. Was er hinzufügt, geht in Abschnitte von 15 Minuten, in der Datenbank, in derselben Transaktion wie der letzte Messwert des Zählers. Ein Neustart verliert also nichts und zählt nichts doppelt.

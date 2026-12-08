@@ -1,15 +1,7 @@
 ---
 title: "Gói nhà"
 description: "Một lệnh gọi tạo màn hình Home và một màn hình cho mỗi phòng từ các thực thể và khu vực của bạn. Chạy lại và các chỉnh sửa của bạn vẫn còn."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Có trong bản phát hành tiếp theo]
-HotLoop core 4.25.7 là bản phát hành mới nhất và chưa có những gì trang này mô tả. Một bản cài 4.25.7 sẽ không khớp với trang này.
-:::
 
 Một ngôi nhà bắt đầu với các màn hình đã dựng sẵn. Một lệnh gọi đọc các thực thể bạn có và các phòng chúng ở. Nó dựng một màn hình Home và một màn hình cho mỗi phòng.
 
@@ -38,7 +30,34 @@ Nó cần `dashboards.write`, nên là việc của quản trị viên ([API HTT
 
 Một thẻ chứa mười hai thực thể, và phòng có nhiều hơn sẽ có thêm một thẻ, "Đèn (13 đến 24)". Thực thể bị ẩn, bị tắt và mồ côi được bỏ ra ngoài. Script, quy tắc, cảnh, bản cập nhật và sự kiện cũng vậy, vì đó không phải những thứ trong một phòng.
 
+**Home energy** (`home_energy`), khi ngôi nhà có đồng hồ năng lượng ([Năng lượng](/vi/iot/energy/#một-ngôi-nhà-điện-mặt-trời-một-pin-và-từng-thiết-bị)). Một thẻ cho mỗi thứ ngôi nhà có, và không có thẻ cho thứ nó không có:
+
+| Thẻ | Nội dung |
+|---|---|
+| Từ lưới điện hôm nay | lượng các đồng hồ lưới đã dùng và chi phí |
+| Mặt trời hôm nay | lượng các tấm pin đã tạo ra |
+| Pin hôm nay | lượng nạp vào pin và lượng xả ra |
+| Gas, nước và nhiệt hôm nay | các đồng hồ còn lại, kèm chi phí |
+| Mỗi thiết bị hôm nay đã dùng gì | một dòng cho mỗi đồng hồ thiết bị |
+
+Các cảm biến năng lượng không thuộc phòng nào nằm trên màn hình này, không phải ở Other.
+
+**Cameras** (`home_cameras`), khi một camera được đặt để ghi hình ([Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút)): một hình ảnh của mỗi camera đang kết nối, lấy từ route ảnh chụp của chính nút này và làm mới mỗi năm giây, rồi một thẻ Motion và một thẻ People với cảm biến của từng camera, nên màn hình cho thấy ai đang được nhìn thấy lúc này và một quy tắc có thể chạy theo đó. Camera nằm trong một phòng cũng có cảm biến trên màn hình của phòng đó.
+
 **Khác** (`home_other`): thực thể không thuộc khu vực nào. Đặt một thiết bị vào phòng rồi chạy lại gói.
+
+## Cảnh
+
+Một cảnh là diện mạo của ngôi nhà ở một thời điểm, được lưu để có thể đặt lại: Chúc ngủ ngon, Xem phim, Tôi về nhà.
+
+```
+POST /api/scenes/capture
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+Việc đó tạo script `scene_good_night`, đặt từng thứ trong số đó về đúng trạng thái hiện giờ: đèn bật với độ sáng của chúng hoặc tắt, công tắc, quạt ở tốc độ của chúng, khóa, mái che và van mở, đóng hoặc ở một vị trí ([API HTTP](/vi/iot/api/)). Lần chạy tiếp theo của gói đặt nút của nó lên màn hình Home, và nói tên nó sẽ chạy nó. Nó là một script như mọi script khác, nên mỗi lần ghi nó thực hiện đều đi qua cổng ghi dưới tên `script:scene_good_night`.
+
+Một cảnh được lưu trọn vẹn hoặc không lưu. Một trạng thái không rõ, một lần đọc xấu, một cảm biến: việc chụp bị từ chối và nói rõ là cái nào, thay vì tạo ra một cảnh chạy mà thiếu thứ gì. Chụp lại cùng tên sẽ thay cảnh bằng trạng thái hiện tại của ngôi nhà. Script mang id đó do người viết tay thì không bao giờ bị thay.
 
 ## Chạy lại
 

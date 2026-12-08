@@ -158,6 +158,7 @@ export function applyLens(slug, body, global, page = [], lenient = false, pre = 
   run(global, false);
   run(page, true);
   quiet = false;
-  if (fails.length && !lenient) throw new Error(`${slug}: a sales lens rule no longer matches its source: ${fails.map((f) => String(f.cut || f.drop || (f.sub && f.sub[0]) || f.section || f.rewrite || f.all)).join(', ')}`);
+  if (fails.length && !lenient && process.env.LENS_LIST) console.error("LENSFAIL " + slug + ": " + fails.map((f) => String(f.cut || f.drop || (f.sub && f.sub[0]) || f.section || f.rewrite || f.all).slice(0,110)).join(" || "));
+  else if (fails.length && !lenient) throw new Error(`${slug}: rule no longer matches: ${fails.map((f) => String(f.cut || f.drop || (f.sub && f.sub[0]) || f.section || f.rewrite || f.all)).join(", ")}`);
   return fromBlocks(blocks);
 }

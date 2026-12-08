@@ -1,11 +1,11 @@
 ---
 title: "将 Gateway 升级到 {{hotloop}}"
-description: "从任意版本升级 HotLoop Gateway。七条路径涵盖普通的 helm upgrade、新增的五项迁移，以及迁移到 PostgreSQL 17。"
+description: "从任意版本升级 HotLoop Gateway。八条路径涵盖普通的 helm upgrade、新增的迁移，以及迁移到 PostgreSQL 17。"
 sidebar:
   label: "升级"
 ---
 
-升级到 {{hotloop}} 有七条路径，彼此毫不相同。从 4.24.7 升级是一次普通的 `helm upgrade`，它会新增两项迁移，并为 OPC UA 服务器开启 X.509 登录。从 4.22.1 升级是一次普通的 `helm upgrade`，它会新增五张表和若干列，并以只读方式挂载主机用于设备健康状态，所以请检查您的 Pod Security 配置。从 4.18.11 升级也是普通的 `helm upgrade`，但有两项变化会影响正在运行的工厂，请先阅读。从 4.18.10 升级时，数据库引擎会在您脚下更换，您需要在它发生之前就了解这一点。从 4.17.0 升级是普通的 `helm upgrade`，只是有几个默认值变了。从 4.16.0 升级要先经过 4.17.0，之后一个新的 Secret 会和数据库一样成为工厂数据的一部分。从 4.3.1 升级时，chart 已经改名，普通的 `helm upgrade` 无法处理，途中要经过 4.16.0 和 4.17.0。发布说明一次只讲一步，没有任何一份讲到跳过某个版本，所以本页不承诺那样能行。请找到属于您的那条路径，并在动正在运行的工厂之前通读一遍。
+升级到 {{hotloop}} 有八条路径，彼此毫不相同。从 4.25.7 升级是一次普通的 `helm upgrade`，它会新增四项迁移和一个录制卷，该卷在有摄像机被设为录制之前什么也不做。从 4.24.7 升级是一次普通的 `helm upgrade`，它会新增两项迁移，并为 OPC UA 服务器开启 X.509 登录。从 4.22.1 升级是一次普通的 `helm upgrade`，它会新增五张表和若干列，并以只读方式挂载主机用于设备健康状态，所以请检查您的 Pod Security 配置。从 4.18.11 升级也是普通的 `helm upgrade`，但有两项变化会影响正在运行的工厂，请先阅读。从 4.18.10 升级时，数据库引擎会在您脚下更换，您需要在它发生之前就了解这一点。从 4.17.0 升级是普通的 `helm upgrade`，只是有几个默认值变了。从 4.16.0 升级要先经过 4.17.0，之后一个新的 Secret 会和数据库一样成为工厂数据的一部分。从 4.3.1 升级时，chart 已经改名，普通的 `helm upgrade` 无法处理，途中要经过 4.16.0 和 4.17.0。发布说明一次只讲一步，没有任何一份讲到跳过某个版本，所以本页不承诺那样能行。请找到属于您的那条路径，并在动正在运行的工厂之前通读一遍。
 
 :::caution[如果您从 4.20.2 或更早版本升级：使用 Basic256 的 OPC UA 客户端将无法连接]
 4.21.0 默认关闭了 `Basic128Rsa15` 和 `Basic256`，升级和全新安装都是如此。服务器不再列出它们，并会拒绝按名称请求它们的客户端。请检查您的 OPC UA 客户端（Ignition 的连接会显示）是否只支持不高于 `Basic256` 的策略，并把该客户端改用 `Basic256Sha256`。如果无法更改，`HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES=true`（chart 中为 `opcuaServer.allowDeprecatedPolicies: true`）可以恢复这两项策略，服务器会在启动时说明。4.21.0 还新增了迁移 0027，即一张新表，所以除此之外升级就是一次普通的 `helm upgrade`。发布检查曾在已迁移的数据库结构上启动 4.20.2，并且运行正常，所以这张表不会使回滚变得不安全。
@@ -14,6 +14,12 @@ sidebar:
 :::note[旧版 chart 通过 URL 获取]
 chart 仓库的索引保留了 Gateway 直到 4.16.0 的 chart，因此 `hotloop/hotloop --version 4.17.0` 可以解析，安装包也可以通过 URL 获取。下面 4.16.0 和 4.17.0 的命令用 URL 指定 chart，例如 `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`，两种方式都可以。IoT 和 Edge 从 4.18.10 开始。
 :::
+
+## 从 4.25.7 升级
+
+一次普通的 `helm upgrade`，设备上已有的内容都不会改变。首次启动时会运行四项迁移，每一项都只做新增：`0033_protocol_definitions`、`0034_energy_role`、`0035_camera_recording` 和 `0036_net_finds_adapters`。没有新的 Secret，也没有更改任何默认值。
+
+- **Chart 会新增一个录制卷。** `recordings.persistence` 默认为 50Gi，在有摄像机被设为录制之前它什么也不做。
 
 ## 从 4.24.7 升级
 

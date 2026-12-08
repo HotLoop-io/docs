@@ -1,15 +1,7 @@
 ---
 title: "Home-Assistant-Sicherung importieren"
 description: "Sicherung hochladen, Plan lesen, bestätigen. Automatisierungen, Skripte und Szenen kommen als HotLoop-Regeln und -Skripte, jedes Gerät findet seine Entität."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Kommt mit der nächsten Version]
-HotLoop core 4.25.7 ist die neueste Version und enthält noch nicht, was diese Seite beschreibt. Eine Installation von 4.25.7 stimmt nicht mit dieser Seite überein.
-:::
 
 Nehmen Sie das Zuhause mit, das Sie gebaut haben. Laden Sie die Sicherung hoch, die Home Assistant gemacht hat, lesen Sie, was HotLoop damit tut, und bestätigen Sie. Ihre Automatisierungen, Skripte und Szenen kommen als HotLoop-Regeln und -Skripte. Jedes Gerät, das Home Assistant kannte, wird der Entität zugeordnet, die HotLoop schon dafür hat.
 
@@ -17,11 +9,11 @@ Es ist das Lesen einer Datei. Nichts aus der Sicherung läuft. HotLoop behält n
 
 ## So läuft es ab
 
-1. Machen Sie in Home Assistant eine Sicherung ohne Passwort (Einstellungen, System, Sicherungen) und laden Sie die `.tar` herunter.
+1. Erstellen Sie in Home Assistant ein Backup (Einstellungen, System, Backups) und laden Sie die `.tar` herunter. Ein Backup mit Passwort ist in Ordnung: Halten Sie das Passwort bereit.
 2. Richten Sie Ihre Geräte zuerst auf HotLoop aus, damit es etwas zuzuordnen gibt. Schicken Sie MQTT-Geräte an den Broker von HotLoop ([MQTT-Erkennung](/de/iot/mqtt-discovery/)). Fügen Sie Shellys und Kameras per Adresse hinzu ([Shelly-Geräte](/de/iot/shelly/), [ONVIF-Kameras](/de/iot/onvif/)).
-3. `POST /api/import/home-assistant` mit der `.tar` als Anfragekörper ([Die HTTP-API](/de/iot/api/)). Es wird nichts angelegt. Sie erhalten einen Plan und ein Token.
-4. Lesen Sie den Plan. Jede Regel, jedes Skript und jede Szene sagt, was mit ihr geschieht.
-5. `POST /api/import/home-assistant/{token}`, um es anzulegen, mit `skip` für alles, was Sie lieber weglassen.
+3. Öffnen Sie in HotLoop Automation rules oder Procedures und wählen Sie Import from Home Assistant, wählen Sie die `.tar` und geben Sie ihr Passwort ein, falls sie eines hat. Über die API ist es `POST /api/import/home-assistant` mit der `.tar` als Anfragekörper ([Die HTTP-API](/de/iot/api/)). Es wird nichts angelegt. Sie erhalten einen Plan und ein Token.
+4. Lesen Sie den Plan. Jede Regel, jedes Skript und jede Szene sagt, was damit geschieht, und jede, die angelegt werden kann, hat ein Kästchen, angekreuzt.
+5. Entfernen Sie das Häkchen bei allem, was Sie lieber weglassen, und bestätigen Sie. Über die API ist es `POST /api/import/home-assistant/{token}`, mit `skip` für dasselbe.
 
 Sie können erneut importieren, sooft Sie ein Gerät hinzufügen. Ein zweiter Import ersetzt, was der erste angelegt hat, und lässt alles in Ruhe, was jemand von Hand geschrieben hat.
 
@@ -38,13 +30,45 @@ Eine Entität ohne Treffer wird mit dem aufgelistet, was zu tun ist. Binden Sie 
 | `automations.yaml` | Eine Regel, Id `ha_<id>`, Beschreibung beginnt mit "Imported from Home Assistant" |
 | `scripts.yaml` | Ein Skript mit derselben Id |
 | `scenes.yaml` | Ein Skript, `scene_<name>`, das jede Entität auf das setzt, was die Szene aufgezeichnet hat. Eine Regel, die die Szene einschaltet, ruft es auf |
-| Registries für Entitäten, Geräte und Bereiche | Die Zuordnung, und der Bereich, zu dem sich eine Aktion "Küchenlichter ausschalten" ausdehnt |
+| Bereichsregister | Ein Bereich im Anlagenbaum, und die Geräte, die Home Assistant darin hatte, dort platziert |
+| Entitäts- und Geräteregister | Die Zuordnung, und der Bereich, in den sich eine Aktion „Küchenlicht ausschalten“ auflöst |
 
 Auslöser: Zustand (mit `from`, `to` und `for`), numerischer Zustand (eine Grenze, als Durchgang), Uhrzeit. Außerdem Zeitmuster (Stunden und Minuten), Sonne mit Versatz, Start von Home Assistant, MQTT-Topic und Webhook.
 
-Bedingungen: Zustand, numerischer Zustand, Tageszeit und Wochentag sowie `and`, `or` und `not` davon.
+Bedingungen: Zustand, numerischer Zustand, Tageszeit und Wochentag, Vorlage sowie `and`, `or` und `not` davon.
 
 Aktionen: ein Dienstaufruf auf Entitäten oder auf die Entitäten eines Bereichs dieser Domain. Auch die Aufrufe `homeassistant.turn_on`, `turn_off` und `toggle` funktionieren. Auch das Aufrufen eines Skripts über seinen Namen funktioniert. Ebenso `script.turn_on` und `scene.turn_on`. Verzögerung und eine Bedingung mitten in einer Sequenz funktionieren ebenfalls. Der Aufruf braucht einen Dienst, den die HotLoop-Entität dieser Domain hat.
+
+## Namen und Daten sind die von HotLoop
+
+Home Assistant und HotLoop schreiben manche Dienste und deren Daten unterschiedlich, deshalb wird jeder Aufruf vor dem Ausführen exakt übersetzt: `cover.open_cover` ist `cover.open`, `cover.set_cover_position` ist `cover.set_position`, die Ventildienste entsprechend, und die Helligkeit eines Lichts ist die 0 bis 100 von HotLoop, aus `brightness_pct` unverändert und aus `brightness` (0 bis 255) skaliert und gerundet. Daten, für die der Dienst von HotLoop kein Feld hat (eine Farbe, eine Farbtemperatur, ein Übergang), lassen die Regel ablehnen, weil sie ändern, was das Licht tut. Eine Szene ist der einzige Ort, an dem sie stattdessen weggelassen werden: Die Szene setzt weiterhin Helligkeit und An oder Aus, und die `notes` des Plans sagen, welche Farben sie nicht setzt.
+
+## Bereiche
+
+Jeder Bereich im Backup wird zu einem Bereich im Anlagenbaum von HotLoop, und die Geräte, die Home Assistant darin hatte, werden dort platziert, sobald sie in HotLoop sind. Das Home-Paket ([Das Home-Paket](/de/iot/home-pack/)) baut für jeden ein Dashboard. Ein Bereich, den HotLoop unter diesem Namen schon hat, wird verbunden, nicht dupliziert. Ein Gerät, das jemand schon platziert hat oder das einem von jemandem platzierten folgt, bleibt, wo es ist. Ein Bereich, in dem noch nichts ist, wird trotzdem angelegt, und der Plan sagt es;
+import again once the devices are in.
+
+## Vorlagen
+
+Eine Bedingung oder ein Wert, der als ein einziges `{{ expression }}` geschrieben ist, wird beim Ausführen der Regel in der Ausdruckssprache von HotLoop ausgewertet. Was der Import liest:
+
+- `states('light.kitchen')`, `is_state('light.kitchen', 'on')`, mit einer Liste von Zuständen, `has_value(...)`, `state_attr(...)`, `is_state_attr(...)` und `states.light.kitchen.state`
+- `now()` mit `.hour`, `.minute`, `.day`, `.month`, `.year`, `.weekday()` und `.isoweekday()`
+- `trigger.entity_id`, `trigger.to_state.state` und `trigger.from_state.state`
+- `and`, `or`, `not`, Vergleiche, `in`, `not in`, `is none`, Arithmetik, `~` und `x if y else z`
+- die Filter `float` (mit einem Standardwert), `int`, `round`, `abs`, `lower`, `upper`, `string` und `length`
+
+Jede Entität in einer Vorlage wird offen benannt, sodass der Plan sagen kann, welche HotLoop-Entität aus jeder geworden ist. Ein Wert in einem Dienstaufruf, der eine ganze Vorlage ist (`brightness: "{{ states('sensor.lux') | int }}"`), wird beim Ausführen des Schritts ausgewertet.
+
+## Choose, if und repeat
+
+Die Sequenz von HotLoop läuft von oben nach unten, also wird ein Zweig aus dem gebaut, was sie hat. Die Bedingungen werden einmal ausgewertet, am Schritt, in der Reihenfolge, in der Home Assistant sie auswertet. Jeder Zweig wird zu einem kleinen eigenen Skript, `<rule>_b1`, `<rule>_b2`, und der Schritt ruft jedes auf und wartet darauf, wobei nur dem gewählten Zweig gesagt wird, loszulaufen. Ein Zweig, der ändert, was eine spätere Bedingung liest, kann keinen zweiten Zweig wählen. Die Skripte werden mit der Regel angelegt, tragen die Markierung des Imports und werden vom nächsten Import mit allem anderen ersetzt.
+
+Ein `repeat` mit einer Anzahl wird so oft ausgeschrieben, bis zu 20 Mal.
+
+## Zonen
+
+In eine Zone zu kommen heißt, dass der Zustand der Person zur Zone wird, und sie zu verlassen heißt, dass er sich davon ändert (PRESENCE.md). Die Person in HotLoop befindet sich in der kleinsten Zone, die das Telefon enthält, sodass eine Person, die eine Zone innerhalb einer anderen betritt, nach dieser Lesart die größere verlassen hat, und der Plan sagt es. Eine Zone, die HotLoop noch nicht hat, lässt die Regel warten.
 
 ## Was nicht geraten wird
 
@@ -62,7 +86,7 @@ Eine Regel kommt scharf geschaltet an, es sei denn, Home Assistant hatte sie aus
 
 ## Geschützte Sicherungen
 
-Eine mit Passwort erstellte Sicherung ist verschlüsselt. Machen Sie in Home Assistant eine ohne Passwort und importieren Sie diese.
+Ein mit einem Passwort erstelltes Backup ist verschlüsselt, und HotLoop liest es mit diesem Passwort: SecureTar in den Versionen 1, 2 und 3, also jedes Backup, das Home Assistant je geschrieben hat. Senden Sie das Passwort mit der Datei (der Dialog hat ein Feld dafür; über die API ist es der Header `X-Backup-Password`). Es öffnet die Datei und wird nirgends gespeichert. Ein falsches Passwort wird ausdrücklich abgelehnt, bevor irgendetwas gelesen wird.
 
 ## Rechte
 

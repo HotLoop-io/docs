@@ -3,10 +3,6 @@ title: "HTTP-APIet"
 description: "Hvert kall HotLoop svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Nettgrensesnittet bruker ingenting annet."
 ---
 
-:::note[Dekker også det som kommer]
-Denne siden dekker også noen få ting som er nyere enn HotLoop core 4.25.7, den siste utgivelsen. Deler av den er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
-:::
-
 Hvert kall Gateway svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Nettgrensesnittet bruker ikke noe annet: det finnes ikke noe privat API bak skjermbildene, så alt grensesnittet kan gjøre, kan et skript gjøre med de samme kallene og de samme tillatelsene.
 
 Denne siden kontrolleres mot koden. Listen over ruter og hvem som kan kalle dem er derfor ikke en beskrivelse av API-et slik det en gang var. Formene på forespørslene og svarene nedenfor er hentet fra en Gateway som kjørte; testene sjekker dem ikke, så hvis du endrer en handler, endre seksjonen dens her også.
@@ -244,6 +240,9 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `POST` | `/api/protocols/defs` | `protocols.write` | all |
 | `POST` | `/api/protocols/defs/check` | `protocols.read` | all |
 | `POST` | `/api/protocols/defs/import` | `protocols.write` | all |
+| `GET` | `/api/protocols/catalogue` | `protocols.read` | all |
+| `POST` | `/api/protocols/catalogue/install` | `protocols.write` | all |
+| `POST` | `/api/protocols/ai/draft` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}` | `protocols.read` | all |
 | `DELETE` | `/api/protocols/defs/{id}` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}/bundle` | `protocols.read` | all |
@@ -278,6 +277,21 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `GET` | `/api/unifi-protect/{id}/cameras/{camera}/snapshot` | `devices.read` | all |
 | `GET` | `/api/onvif/{id}/profiles/{profile}/snapshot` | `devices.read` | all |
 | `POST` | `/api/onvif/discover` | `devices.write` | all |
+| `GET` | `/api/cameras` | `devices.read` | all |
+| `GET` | `/api/cameras/{id}/recording` | `devices.read` | all |
+| `PUT` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `DELETE` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `POST` | `/api/cameras/{id}/record` | `devices.write` | all |
+| `GET` | `/api/cameras/{id}/clips` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
+| `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/radios` | `devices.read` | all |
+| `POST` | `/api/radios/pair` | `devices.write` | all |
+| `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
+| `DELETE` | `/api/radios/pair/{id}` | `devices.write` | all |
+| `GET` | `/api/radios/stacks/{protocol}/quadlet` | `devices.read` | all |
+| `GET` | `/api/radios/stacks/{protocol}/kubernetes` | `devices.read` | all |
 | `GET` | `/api/discovery` | `devices.read` | all |
 | `GET` | `/api/discovery/{source}/{key}` | `devices.read` | all |
 | `POST` | `/api/discovery/{source}/{key}/accept` | `devices.write` | all |
@@ -329,6 +343,8 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `DELETE` | `/api/energy/meters/{id}` | `energy.write` | all |
 | `GET` | `/api/energy/summary` | `energy.read` | all |
 | `GET` | `/api/energy/summary/{period}` | `energy.read` | all |
+| `GET` | `/api/energy/home` | `energy.read` | all |
+| `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
@@ -384,6 +400,7 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
 | `GET` | `/api/scripts/{id}` | `scripts.read` | all |
@@ -632,7 +649,7 @@ Toppraden: kjøretidstellere, alarmoppsummeringen, anleggets navn og hvilket pro
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.25.7"
+  "version": "4.26.3"
 }
 ```
 
@@ -677,6 +694,18 @@ Sletter anleggets definisjon, hver versjon. Bare administrator. `409` mens en en
 ### `GET /api/protocols/defs/{id}/bundle`
 
 Definisjonen som en bundle-fil (`hotloop-protocol/1`), med signaturen den ble installert med, for en annen node eller for EmberNet App Stores gjennomgang. `?version=` for en eldre versjon.
+
+### `GET /api/protocols/catalogue`
+
+Protokollbiblioteket i EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. Hver oppføring har `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` og `state`: `included` (følger med denne HotLoop), `installed`, `update` (butikken har en nyere versjon enn denne noden) eller `available`; `have` og `haveOrigin` sier hva denne noden har. Noden leser `https://hotloop.io/protocols/index.json`, eller adressen i `HOTLOOP_PROTOCOL_CATALOGUE`. `503` når den ikke kan nås.
+
+### `POST /api/protocols/catalogue/install`
+
+`{"id": "...", "version": "..."}` (versjonen er valgfri; den nyeste er standard). Bare for administratorer. Henter oppføringens pakke, sjekker sjekksummen mot indeksen og ML-DSA-87-signaturen mot de pålitelige signererne (butikkens nøkkel er innebygd), og lagrer den som `signed`, med de samme vektorkontrollene som ved lagring. `400` for en pakke uten signatur eller med feil signatur, `409` for en definisjon som følger med denne HotLoop eller en versjon som allerede er lagret, `404` for en som katalogen ikke har, `503` når katalogen ikke kan nås.
+
+### `POST /api/protocols/ai/draft`
+
+KI-definisjonsbyggeren. Et multipart-skjema med `document` (en PDF- eller tekstfil) eller `text`, og en valgfri `hint` (hva enheten er). Bare for administratorer. Noden leser dokumentet, ber modellen som `HOTLOOP_AI_KEY` (eller `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (et OpenAI-kompatibelt API; DeepInfras som standard) og `HOTLOOP_AI_MODEL` peker ut om en definisjon, kjører hver kontroll og hver testvektor den bærer, og gir modellen det som feilet, opptil tre ganger. Returnerer `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: det siste utkastet, enten det består eller ikke. Ingenting lagres. `503` når ingen nøkkel er satt.
 
 ### `POST /api/protocols/console`
 
@@ -906,6 +935,89 @@ Et ONVIF-kameraprofils nåværende bilde, en JPEG (`Content-Type` som kameraet s
 ### `POST /api/onvif/discover`
 
 Sonderer nettverket etter ONVIF-kameraer (WS-Discovery, en multicast-sondering fra hvert grensesnitt) og svarer med `{"cameras":[...]}` med hvert som svarte: `endpoint`, `xaddrs`, `address` det legges til med, og `name`, `hardware`, `location` og `profiles` scopene dets sier. `?wait=` er hvor mange sekunder det lyttes, 1 til 15, standard 3. Den legger ikke til noe; en person legger til kameraet som en enhet med protokollen `onvif`.
+
+## Kameraopptak
+
+Bildet fra et ONVIF-kamera, lagret som klipp på nodens egen disk, med oppbevaring, og bevegelses- og personhendelsene som starter dem. Lesing er `devices.read`; å sette et kamera til å ta opp, be om et klipp og fjerne et er `devices.write`. Hvordan det fungerer står i [ONVIF-kameraer](/nb/iot/onvif/#ta-opp-på-noden).
+
+### `GET /api/cameras`
+
+Hvert kamera som er satt til å ta opp, hver med sine innstillinger og det opptakeren gjør.
+
+```json
+[{"device_id":"porch-cam","enabled":true,"mode":"events","pre_seconds":5,"post_seconds":10,"segment_seconds":60,"retention_days":14,"max_gb":20,
+  "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
+```
+
+`status.state` er `recording`, `connecting`, `waiting` (kameraet er ikke en tilkoblet enhet ennå), `error` (med `error` som sier hvorfor) eller `disabled`. `status.active` sier hvilke hendelser kameraet melder nå.
+
+### `GET /api/cameras/{id}/recording`
+
+Innstillingene og statusen til ett kamera. `404` for et kamera som ikke er satt til å ta opp.
+
+### `PUT /api/cameras/{id}/recording`
+
+Tar opp et kamera, eller endrer hvordan. Enheten må være en ONVIF-enhet (`400` ellers, `404` for en som ikke finnes). Alt unntatt kameraet er valgfritt: `profile` (ONVIF-profiltokenet; utelatt er det det største H.264- eller H.265-bildet), `enabled` (true), `mode` (`events` eller `continuous`), `pre_seconds` (5, opptil 30), `post_seconds` (10, opptil 600), `segment_seconds` (60, for kontinuerlig), `retention_days` (14) og `max_gb` (20, det meste dette kameraets klipp tar på disken; de eldste går først). Kameraets bevegelses- og personsensorer dukker opp med en gang.
+
+### `DELETE /api/cameras/{id}/recording`
+
+Slutter å ta opp kameraet. Klippene blir liggende til oppbevaringen utløper.
+
+### `POST /api/cameras/{id}/record`
+
+Ber om et klipp nå, `?seconds=` eller `{"seconds":n}` langt (1 til 600, standard 30). `202`. `400` når kameraet ikke er satt til å ta opp.
+
+### `GET /api/cameras/{id}/clips`
+
+Kameraets klipp, de nyeste først. `?from=` og `?to=` er RFC 3339 (de siste åtte dagene som standard), og `?limit=` er 1 til 1000 (100).
+
+```json
+[{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
+  "started_at":"2026-12-06T19:40:56Z","ended_at":"2026-12-06T19:41:31Z","bytes":18874368,"complete":true,"seconds":35,
+  "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
+```
+
+`kind` er `person`, `motion`, `manual` (bedt om) eller `continuous`. `complete` er false for et klipp som skrives, og for ett som et krasj eller en full disk avbrøt; det spilles til der det stoppet.
+
+### `GET /api/camera-clips/{clip}`
+
+Ett klipp, slik listen viser det. `404` for et ukjent.
+
+### `GET /api/camera-clips/{clip}/video`
+
+Klippet som `video/mp4`, med `Range` slik at nettleserens spiller kan spole. `404` når filen ikke lenger finnes på noden.
+
+### `DELETE /api/camera-clips/{clip}`
+
+Fjerner et klipp og filen. `400` for et som fortsatt skrives.
+
+## Radioer
+
+Veiviseren for å legge til enheter for Matter, Thread, Zigbee og Z-Wave. Se RADIOS.md. Lesing krever `devices.read`; å åpne eller lukke et paringsvindu krever `devices.write`, fordi det slipper en ny enhet inn på anleggets nettverk.
+
+### `GET /api/radios`
+
+Radioene som er koblet til, om hver protokoll kan pare akkurat nå (og hvorfor ikke), paringsøktene og Matter-broen. I en `--mcp-stdio`-hjelper svarer den `{"running":false}`.
+
+### `POST /api/radios/pair`
+
+Åpner et paringsvindu: `{"protocol":"matter","code":"..."}` eller `{"protocol":"zigbee","seconds":120}`. Svarer `202` med en økt, `503` når den kontrolleren ikke kjører her, og `400` for en feil kode eller protokoll.
+
+### `GET /api/radios/pair/{id}`
+
+Én økt: `waiting`, `joined`, `failed` eller `closed`, med meldingen og det som ble med. `404` for en HotLoop ikke kjenner.
+
+### `DELETE /api/radios/pair/{id}`
+
+Lukker vinduet tidlig, også på radioen, og svarer med økten.
+
+### `GET /api/radios/stacks/{protocol}/quadlet`
+
+Podman Quadlet-enheten for den protokollens kontroller, som ren tekst. `radio=/dev/ttyACM0` navngir den serielle enheten for en som trenger en radio.
+
+### `GET /api/radios/stacks/{protocol}/kubernetes`
+
+Den samme kontrolleren som et k3s-manifest. `namespace=` er `hotloop` som standard.
 
 ## MQTT-oppdagelse
 
@@ -1397,6 +1509,8 @@ Hver måler, etter type og deretter navn, hver med hvordan den leses og hva den 
 
 Lager en måler. `id` er små bokstaver, sifre, `-` og `_`. `kind` er `electricity`, `gas`, `water`, `air`, `heat` eller `production`. `mode` er `counter` (en kumulativ tag: det som ble brukt er hvor langt den flyttet seg, ganger `factor`) eller `power` (en rate: det som ble brukt er raten over tiden den holdt, med `power_unit` `W`, `kW` eller `MW`, og `unit` `Wh`, `kWh` eller `MWh`). `source` er taggen. `tariff` er en fast `price` per enhet med valgfri `currency`, og valgfrie `bands` (`from` og `to` på et kvarter, `days`, `price`) for en tidsdifferensiert tariff; en produksjonsmåler har ingen. En elektrisitetsmåler i `Wh`, `kWh` eller `MWh` kan også ha en `demand_price` i tariffen: hva en kilowatt av det høyeste kvarteret i et vindu koster. Utelatt `enabled` er `true`. `201` med `{"meter": {...}, "warnings": []}`. `400` som sier hva som er galt: taggen finnes ikke eller er ikke et tall, et bånd er ikke på et kvarter, en effektmåler med en faktor. `409` for en id som er tatt.
 
+En strømmåler kan også ha en `role` (`grid`, standard, `solar`, `battery_charge`, `battery_discharge` eller `device`). Bare `grid` har tariff; en tariff på en annen rolle avvises (`400`).
+
 ### `GET /api/energy/meters/{id}`
 
 Én måler, slik listen viser den. `404` for en ukjent.
@@ -1423,6 +1537,21 @@ Hver måleres forbruk og kostnad over et vindu, og kostnaden for en produsert en
 `coverage` er andelen av vinduet så langt som avlesninger dekker. Kostnader i to valutaer legges aldri sammen, så det er en `per_unit`-rad for hver. `cost_per_unit` er `null` når ingenting ble laget (`reason` er `nothing_made`) eller når noe ble laget og ingen måler med pris har talt noe forbruk ennå (`nothing_counted`): det er ikke et svar, ikke null.
 
 En måler med `demand_price` har en `demand` i raden sin: `peak_kw` (det høyeste kvarteret i vinduet, som kilowattene det hadde i snitt), `peak_at` (når det startet), `peak_covered_seconds` (hvor mye av det kvarteret som ble lest; under 900 er toppen undervurdert) og `cost` (toppen ganger prisen). Radens `cost` forblir det energien kostet; `costs` og `per_unit` inkluderer effektleddet.
+
+### `GET /api/energy/home`
+
+Et hjems energi over et vindu, i kilowattimer: det som kom fra nettet og hva det kostet, det solcellepanelene produserte, det batteriet tok inn og ga tilbake, og det hver enhet brukte. Vinduet er `?period=` eller `?from=&to=` som for oppsummeringen. `solar_kwh` og `battery` utelates når ingen måler har den rollen.
+
+```json
+{"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
+ "grid_costs":[{"currency":"USD","cost":1.68}],"solar_kwh":11.2,
+ "battery":{"charged_kwh":3,"discharged_kwh":1,"net_kwh":2},
+ "devices":[{"meter":"dryer","name":"Dryer","kwh":2.5,"estimated":false}],"devices_kwh":2.5,"estimated":false}
+```
+
+### `GET /api/energy/home/{period}`
+
+Det samme, med perioden i stien.
 
 ### `GET /api/energy/summary/{period}`
 
@@ -1748,13 +1877,13 @@ Ta en Home Assistant-sikkerhetskopi over. Automasjonene, skriptene og scenene de
 
 ### `POST /api/import/home-assistant`
 
-Forespørselens body er sikkerhetskopien, `.tar`-filen Home Assistant lager. Send den som den er (`Content-Type: application/x-tar`, opptil 4 GiB). Trenger både `automations.write` og `scripts.write`, så en administrator. Ingenting lages. `200` med tokenet og planen:
+Forespørselens innhold er sikkerhetskopien, `.tar`-filen Home Assistant lager. Send den som den er (`Content-Type: application/x-tar`, opptil 4 GiB). En sikkerhetskopi Home Assistant har beskyttet med passord åpnes med det passordet i en `X-Backup-Password`-header, som brukes til å lese filen og ikke lagres noe sted. Krever både `automations.write` og `scripts.write`, altså en administrator. Ingenting opprettes. `200` med token og plan:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Hvert element har en status. `ready` er nøyaktig, og navngir bare entiteter HotLoop har. `waiting` er nøyaktig, men navngir en entitet HotLoop ikke har ennå: legg til enheten og importer på nytt. `unsupported` betyr at en del av det ikke har noe nøyaktig HotLoop-motstykke. Ingenting av det lages, og `reasons` sier hvilken del. `exists` betyr at HotLoop har en regel eller et skript med den iden som en import ikke har laget. En import erstatter ikke det en person har skrevet. `400` for en fil som ikke er en Home Assistant-sikkerhetskopi, eller en sikkerhetskopi beskyttet med passord.
+Hvert element har en status. `ready` er nøyaktig og navngir bare entiteter HotLoop har. `waiting` er nøyaktig, men navngir en entitet HotLoop ikke har ennå: legg til enheten og importer på nytt. `unsupported` betyr at en del ikke har noen nøyaktig HotLoop-motpart. Ingenting av det opprettes, og `reasons` sier hvilken del. `exists` betyr at HotLoop har en regel eller et skript med den id-en som en import ikke laget. En import erstatter ikke det en person har skrevet. `400` for en fil som ikke er en Home Assistant-sikkerhetskopi, en beskyttet sikkerhetskopi sendt uten passord eller et passord som ikke åpner den.
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1771,6 +1900,16 @@ Hvert skript, med kjøretellerne sine og hvor mange kjøringer av det som pågå
 ```json
 [{"id":"cip_cycle","name":"CIP cycle","fields":[{"name":"minutes","type":"number","required":true,"min":1,"max":60,"unit":"min"}],"sequence":[{"type":"call_service","params":{"entityId":"switch.cip_pump","service":"switch.turn_on"}}],"mode":"skip","createdAt":"2026-09-28T10:00:00Z","updatedAt":"2026-09-28T10:00:00Z","lastRun":"2026-09-28T10:05:00Z","lastStatus":"succeeded","runCount":3,"running":0}]
 ```
+
+### `POST /api/scenes/capture`
+
+Lagrer hvordan hjemmet er akkurat nå som en scene: et skript, `scene_<name>`, som setter hver navngitt entitet tilbake til det den er i dette øyeblikket. Bare for administratorer, som ethvert skript.
+
+```json
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+Den setter tilbake lys (på med lysstyrke, eller av), brytere, vifter (på med hastighet, eller av), låser, dekker og ventiler (åpne, lukkede eller i en posisjon). `?dry_run=true` svarer `{"dry_run":true,"replaces":false,"script":{...}}` og lager ingenting. `201` med skriptet; `200` når den erstattet en scene et tidligere opptak laget. Noe som ikke kan settes helt tilbake (en ukjent eller utilgjengelig tilstand, en dårlig lesing, en sensor) gjør at hele scenen avvises med `400`, så en scene kjører aldri med noe stille utelatt. `409` når et skript med den id-en er skrevet for hånd. Skriptets knapp havner på Home-skjermen neste gang hjempakken kjører ([Hjempakken](/nb/iot/home-pack/)), og navnet er det noen sier for å kjøre den.
 
 ### `POST /api/scripts`
 

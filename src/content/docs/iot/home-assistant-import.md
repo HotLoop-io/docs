@@ -3,15 +3,7 @@
 title: "Import a Home Assistant backup"
 description: "Upload the backup, read the plan, confirm. Automations, scripts and scenes arrive as HotLoop rules and scripts, and every device matches an entity."
 editUrl: false
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Coming in the next release]
-HotLoop core 4.25.7 is the latest release, and it does not have what this page describes yet. An install from 4.25.7 will not match this page.
-:::
 
 Bring the home you built across. Upload the backup Home Assistant made, read what HotLoop will do with it, and confirm. Your automations, scripts and scenes arrive as HotLoop rules and scripts. Every device Home Assistant knew is matched to the entity HotLoop already has for it.
 
@@ -19,15 +11,18 @@ It is a reading of a file. Nothing in the backup runs. HotLoop keeps only the fe
 
 ## How it goes
 
-1. In Home Assistant, take a backup with no password (Settings, System,
-   Backups) and download the `.tar`.
+1. In Home Assistant, take a backup (Settings, System, Backups) and download
+   the `.tar`. A backup with a password is fine: keep the password to hand.
 2. Point your devices at HotLoop first, so there is something to match. Send MQTT devices to HotLoop's broker ([MQTT discovery](/iot/mqtt-discovery/)). Add Shellys and cameras by address ([Shelly devices](/iot/shelly/), [ONVIF cameras](/iot/onvif/)).
-3. `POST /api/import/home-assistant` with the `.tar` as the request body
-   ([The HTTP API](/iot/api/)). Nothing is made. You get a plan
-   and a token.
-4. Read the plan. Each rule, script and scene says what will happen to it.
-5. `POST /api/import/home-assistant/{token}` to make it, with `skip` for
-   anything you would rather leave out.
+3. In HotLoop, open Automation rules or Procedures and choose Import from Home
+   Assistant, pick the `.tar`, and enter its password if it has one. Over the
+   API it is `POST /api/import/home-assistant` with the `.tar` as the request
+   body ([The HTTP API](/iot/api/)). Nothing is made. You get a
+   plan and a token.
+4. Read the plan. Each rule, script and scene says what will happen to it, and
+   every one that can be made has a box, ticked.
+5. Untick anything you would rather leave out and confirm. Over the API it is
+   `POST /api/import/home-assistant/{token}`, with `skip` for the same.
 
 You can import again whenever you add a device. A second import replaces what
 the first one made and leaves alone everything somebody wrote by hand.
@@ -45,14 +40,79 @@ An entity with no match is listed with what to do about it. Bring the device in 
 | `automations.yaml` | A rule, id `ha_<id>`, description starting "Imported from Home Assistant" |
 | `scripts.yaml` | A script with the same id |
 | `scenes.yaml` | A script, `scene_<name>`, that sets each entity to what the scene recorded. A rule that turns the scene on calls it |
-| Entity, device and area registries | The matching, and the area a "turn off the kitchen lights" action expands to |
+| Area registry | An area on the equipment tree, and the devices Home Assistant had in it placed there |
+| Entity and device registries | The matching, and the area a "turn off the kitchen lights" action expands to |
 
 Triggers: state (with `from`, `to` and `for`), numeric state (one limit, as a crossing), clock time. Also time pattern (hours and minutes), sun with an offset, Home Assistant starting, MQTT topic and webhook.
 
-Conditions: state, numeric state, time of day and weekday, and `and`, `or`
-and `not` of those.
+Conditions: state, numeric state, time of day and weekday, template, and `and`,
+`or` and `not` of those.
 
 Actions: a service call on entities, or on an area's entities of that domain. The `homeassistant.turn_on`, `turn_off` and `toggle` calls work too. Calling a script by its name works too. Both `script.turn_on` and `scene.turn_on` work as well. Delay and a condition in the middle of a sequence work as well. The call needs a service that HotLoop's entity of that domain has.
+
+## Names and data are HotLoop's
+
+Home Assistant and HotLoop spell some services and their data differently, so
+every call is translated before it is made, exactly: `cover.open_cover` is
+`cover.open`, `cover.set_cover_position` is `cover.set_position`, the valve
+services likewise, and a light's brightness is HotLoop's 0 to 100, from
+`brightness_pct` as it is and from `brightness` (0 to 255) scaled and
+rounded. Data HotLoop's service has no field for (a color, a color
+temperature, a transition) refuses the rule, because it changes what the
+light does. A scene is the one place it is left out instead: the scene still
+sets the brightness and the on or off, and the plan's `notes` say which colors
+it does not set.
+
+## Areas
+
+Every area in the backup becomes an area on HotLoop's equipment tree, and the
+devices Home Assistant had in it, once they are in HotLoop, are placed there.
+The Home pack ([The home pack](/iot/home-pack/)) builds a dashboard for each. An
+area HotLoop already has by that name is joined, not duplicated. A device
+somebody already placed, or that follows a device somebody placed, stays where
+it is. An area with nothing in it yet is still made, and the plan says so;
+import again once the devices are in.
+
+## Templates
+
+A condition or a value written as one `{{ expression }}` is worked out when the
+rule runs, in HotLoop's expression language. What the importer reads:
+
+- `states('light.kitchen')`, `is_state('light.kitchen', 'on')`, with a list of
+  states, `has_value(...)`, `state_attr(...)`, `is_state_attr(...)`, and
+  `states.light.kitchen.state`
+- `now()` with `.hour`, `.minute`, `.day`, `.month`, `.year`, `.weekday()` and
+  `.isoweekday()`
+- `trigger.entity_id`, `trigger.to_state.state` and `trigger.from_state.state`
+- `and`, `or`, `not`, comparisons, `in`, `not in`, `is none`, arithmetic, `~`
+  and `x if y else z`
+- the filters `float` (with a default), `int`, `round`, `abs`, `lower`, `upper`,
+  `string` and `length`
+
+Every entity in a template is named in the plain, so the plan can say which
+HotLoop entity each one became. A value in a service call that is a whole
+template (`brightness: "{{ states('sensor.lux') | int }}"`) is worked out when
+the step runs.
+
+## Choose, if, and repeat
+
+HotLoop's sequence runs top to bottom, so a branch is made from what it has.
+The conditions are worked out once, at the step, in the order Home Assistant
+works them out. Each branch becomes a small script of its own, `<rule>_b1`,
+`<rule>_b2`, and the step calls each one, waiting for it, with only the chosen
+branch told to go. A branch that changes what a later condition reads cannot
+choose a second branch. The scripts are made with the rule, carry the import's
+marker, and are replaced by the next import with everything else.
+
+A `repeat` with a count is written out that many times, up to 20.
+
+## Zones
+
+Arriving at a zone is the person's state becoming the zone, and leaving is it
+changing from it (PRESENCE.md). HotLoop's person is in the
+smallest zone that holds the phone, so a person who steps into a zone inside
+another has left the bigger one by that reading, and the plan says so. A zone
+HotLoop does not have yet makes the rule wait.
 
 ## What it will not guess
 
@@ -72,7 +132,11 @@ A rule arrives armed unless Home Assistant had it off. A few things differ witho
 
 ## Protected backups
 
-A backup taken with a password is encrypted. Take one without a password in Home Assistant and import that.
+A backup taken with a password is encrypted, and HotLoop reads it with that
+password: SecureTar versions 1, 2 and 3, which is every backup Home Assistant
+has written. Send the password with the file (the dialog has a field for it;
+over the API it is the `X-Backup-Password` header). It opens the file and is
+kept nowhere. A wrong password is refused by name, before anything is read.
 
 ## Permissions
 
