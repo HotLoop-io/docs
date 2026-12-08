@@ -3,10 +3,6 @@ title: "MCP-serveren"
 description: "Cascade har en MCP-server som leser og skriver: 91 verktøy, hvert en API-rute med sin egen behandler, sin tillatelse, en begrunnelse og en revisjonsrad."
 ---
 
-:::note[Dekker det som kommer]
-Denne siden dekker også noen ting som er nyere enn HotLoop Cascade 1.6.3, den siste utgaven. Deler av det er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
-:::
-
 MCP går begge veier i Cascade. Denne siden har de to halvdelene. [Serveren](#serveren) er der en agent kobler seg til Cascade. [Klienten](#cascade-som-mcp-klient) er der et agentsteg i en arbeidsflyt kaller verktøy på MCP-servere som noen andre driver.
 
 ## Serveren

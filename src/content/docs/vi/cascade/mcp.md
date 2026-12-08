@@ -3,10 +3,6 @@ title: "Máy chủ MCP"
 description: "Cascade có máy chủ MCP vừa đọc vừa ghi: 91 công cụ, mỗi công cụ là một tuyến API chạy qua trình xử lý riêng, có quyền, lý do và một dòng kiểm toán."
 ---
 
-:::note[Bao gồm cả những gì sắp có]
-Trang này cũng nói về một vài điểm mới hơn HotLoop Cascade 1.6.3, bản phát hành mới nhất. Một phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết có gì thay đổi.
-:::
-
 MCP chạy theo cả hai chiều trong Cascade. Trang này có hai nửa. [Máy chủ](#máy-chủ) là nơi một tác tử kết nối vào Cascade. [Máy khách](#cascade-làm-máy-khách-mcp) là nơi một bước tác tử trong quy trình gọi các công cụ trên máy chủ MCP do người khác vận hành.
 
 ## Máy chủ

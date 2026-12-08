@@ -5,10 +5,6 @@ description: "Cascade has an MCP server that reads and writes: 91 tools, each an
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Cascade 1.6.3, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 MCP runs in both directions in Cascade. This page has the two halves. The [server](#the-server) is where an agent connects to Cascade. The [client](#cascade-as-an-mcp-client) is where an agent step inside a workflow calls tools on MCP servers somebody else runs.
 
 ## The server

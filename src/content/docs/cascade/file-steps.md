@@ -5,13 +5,5 @@ description: "The steps that read, write, list and move files, build CSV or Exce
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Cascade 1.6.3, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
-The file steps (read, write, list, move, delete, build a CSV or Excel file,
-read Excel or a PDF's text, and the trigger for a file that shows up) work in
-one directory, `HOTLOOP_CASCADE_FILES_DIR`, and can't reach anything outside
-it. They are on: with none named they work in `files/` inside the data directory,
-and the chart gives them a volume of their own mounted at `/files`. Set the
+The file steps work in one directory, `HOTLOOP_CASCADE_FILES_DIR`, and can't reach anything outside it. They read, write, list, move and delete files. They build a CSV or Excel file, and read Excel or a PDF's text. A trigger fires when a file shows up. They are on. With none named they work in `files/` inside the data directory. The chart gives them a volume of their own mounted at `/files`. Set the
 variable to `off` to turn them off.

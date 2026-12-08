@@ -26,14 +26,14 @@
     },
     "cascade": {
       "slug": "HotLoop-io/hotloop-cascade",
-      "ref": "ae13a99",
-      "sha": "ae13a99a43bf533de4e31f79df397bec90003976",
+      "ref": "v1.7.1",
+      "sha": "a784957fee6fabf7f23a209a05def348925422ea",
       "release": {
-        "tag": "v1.6.3",
-        "version": "1.6.3",
+        "tag": "v1.7.1",
+        "version": "1.7.1",
         "prerelease": false,
-        "publishedAt": "2026-11-29T01:59:50Z",
-        "sha": "d45946496e8ecfb75c682010b02194efcfc11edb"
+        "publishedAt": null,
+        "sha": "54b64019146c5bba0f5e6413200e07f13fbc70a7"
       }
     }
   },
@@ -1001,7 +1001,7 @@
       "group": "Use it",
       "title": "AI steps",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "cascade",
       "source": "docs/AI.md",
       "release": false
@@ -1056,7 +1056,7 @@
       "group": "Use it",
       "title": "The MCP server",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "cascade",
       "source": "docs/MCP.md",
       "release": false
@@ -1067,7 +1067,7 @@
       "group": "Use it",
       "title": "The file steps",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "cascade",
       "source": "README.md",
       "release": false
@@ -2225,6 +2225,17 @@
       "status": "released",
       "repo": "cascade",
       "source": "docs/release-notes/1.6.3.md",
+      "release": true
+    },
+    {
+      "slug": "releases/cascade-1-7-1",
+      "product": "releases",
+      "group": "HotLoop Cascade",
+      "title": "HotLoop Cascade 1.7.1 release notes",
+      "label": "1.7.1",
+      "status": "released",
+      "repo": "cascade",
+      "source": "docs/release-notes/1.7.1.md",
       "release": true
     }
   ],
