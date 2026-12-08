@@ -26,8 +26,8 @@
     },
     "cascade": {
       "slug": "HotLoop-io/hotloop-cascade",
-      "ref": "60d57f1",
-      "sha": "60d57f1f7ebd8e4f8fcc33bf9c286ec031c564d1",
+      "ref": "ae13a99",
+      "sha": "ae13a99a43bf533de4e31f79df397bec90003976",
       "release": {
         "tag": "v1.6.3",
         "version": "1.6.3",
@@ -1001,7 +1001,7 @@
       "group": "Use it",
       "title": "AI steps",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "cascade",
       "source": "docs/AI.md",
       "release": false
@@ -1056,7 +1056,7 @@
       "group": "Use it",
       "title": "The MCP server",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "cascade",
       "source": "docs/MCP.md",
       "release": false

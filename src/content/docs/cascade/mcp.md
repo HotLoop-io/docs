@@ -5,13 +5,21 @@ description: "Cascade has an MCP server that reads and writes: 91 tools, each an
 editUrl: false
 ---
 
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop Cascade 1.6.3, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
+MCP runs in both directions in Cascade. This page has the two halves. The [server](#the-server) is where an agent connects to Cascade. The [client](#cascade-as-an-mcp-client) is where an agent step inside a workflow calls tools on MCP servers somebody else runs.
+
+## The server
+
 Cascade has an MCP server, and it reads and writes. It ships on, at `/mcp` on the
 same address as the API and the editor, and an agent that connects to it can do
 what the person behind its key can do and nothing past that. There is no read
 only mode to find your way round, because a server an agent can look at and not
 touch is a status page, and you already have one of those.
 
-91 tools, and every one of them is a route of the REST API. A call doesn't go
+92 tools, and every one of them is a route of the REST API. A call doesn't go
 beside the route, it goes through it: the route's own handler checks the
 permission, validates the body, makes the change and writes the audit row. Nothing
 was copied into the MCP server to drift, and nothing was left out of it to skip.
@@ -20,7 +28,7 @@ So what it means for you: if a workflow, a credential, a project or a person is
 something you can change from the editor, an agent holding your key can change it
 too, with your role's limits, and the audit log says it was an agent and which one.
 
-## Connecting
+### Connecting
 
 Make a key. In the editor it is under your account, or with the API:
 
@@ -54,7 +62,7 @@ A request with no key, a wrong one, a revoked or expired one, or one whose perso
 has been switched off gets a 401 before it reaches a tool, and a key that is
 revoked in the middle of a session stops working at its next call.
 
-## The rules
+### The rules
 
 **Permissions are the route's.** `whoami` says which projects the key can see and
 its role in each. A tool the key may not use is refused with the route's own
@@ -86,7 +94,7 @@ steps do to the systems they call is up to the steps. Anything that moves a valv
 or changes a setpoint goes through HotLoop's Safe writes, so that gate's audit sees
 it whoever started the workflow.
 
-## What the audit log says
+### What the audit log says
 
 Two rows for a write. The route's own row has the agent as its actor, with type
 `mcp`, the key, whose it is and the client:
@@ -106,7 +114,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 `list_audit` with `action=mcp.write` is every change an agent made and why.
 
-## The tools
+### The tools
 
 Every row is a real route and the permission that route asks for, and a test holds
 the table to both. A permission is a project permission (it is checked in the
@@ -180,6 +188,7 @@ gives any tool's schema, so the first call is right.
 | `list_credentials` | `GET /api/v1/credentials` | `credential.list` | read |
 | `get_credential` | `GET /api/v1/credentials/{credential}` | `credential.read` | read |
 | `start_oauth` | `POST /api/v1/credentials/{credential}/oauth/start` | `credential.update` | write |
+| `list_mcp_tools` | `POST /api/v1/credentials/{credential}/mcp-tools` | `credential.use` | write |
 | `create_credential` | `POST /api/v1/credentials` | `credential.create` | write |
 | `update_credential` | `PATCH /api/v1/credentials/{credential}` | `credential.update` | write |
 | `delete_credential` | `DELETE /api/v1/credentials/{credential}` | `credential.delete` | write |
@@ -210,7 +219,7 @@ gives any tool's schema, so the first call is right.
 | `change_settings` | `PATCH /api/v1/settings` | `instance.settings` | write |
 | `describe_tool_body` | not a route: the JSON Schema a tool's body takes | any signed in key | read |
 
-## Routes that need a signed-in person
+### Routes that need a signed-in person
 
 Ten routes turn a key away themselves, because they want a person signed in, and
 the MCP server doesn't pretend otherwise: making an API key, making a service
@@ -226,3 +235,117 @@ hands back the address a person then opens. A key can revoke itself, which is
 what a leaked key's holder should be able to do first.
 
 `/api/v1/openapi.json` is not a tool: `describe_tool_body` gives the bodies.
+
+## Cascade as an MCP client
+
+An agent step can call tools on outside MCP servers. Those are a historian's, a CMMS's, a vendor's, or one your own team runs. It ships on, with nothing to switch. The step is `ai.agent`, "AI: run an agent". Its tools are now two kinds side by side. One is other workflows in the same project, as before. The other is the tools of the MCP servers you add to it.
+
+It speaks streamable HTTP, and the older HTTP+SSE for servers that haven't moved over. It uses the protocol versions Cascade's own server speaks. The client offers the newest, 2026-07-28. It settles on the newest the server also has, down to 2024-11-05. The handshake and every call run over TLS. The client prefers the strongest post-quantum key exchange the other end offers. That is ML-KEM-1024 with P-384, then ML-KEM-768 with X25519. It falls back to classical only for a server that has neither.
+
+### A server is a credential
+
+Make a credential of the type **MCP server** (`mcpServer`), in the editor under
+Credentials or through the API. It is a credential like any other. It is sealed in the vault and kept in a project. It can be shared into other projects to be used and never read there. It is readable and writable from the editor, the REST API and Cascade's own MCP server. It is scrubbed from everything a run saves or logs.
+
+| Field | What it is |
+|---|---|
+| `url` | The server's address, like `https://mcp.plant.example/mcp`. Required. |
+| `transport` | `streamable` (the default) or `sse`. |
+| `token` | The token. Sealed. It goes in `Authorization` as a bearer token, unless it already starts with its own scheme (`Basic ...`). |
+| `header` | A different header for the token, like `X-Api-Key`. |
+| `headers` | More headers, one `Name: value` per line. Sealed, because a server's second header is usually a key too. |
+| `caCert` | A CA certificate in PEM, for a server whose certificate comes from your own authority. Without it the server has to be one the system already trusts. |
+
+The address has to be `https`. Plain `http` is accepted only to this machine or a private network address. A token in the clear across a plant network is the thing the TLS is there to prevent. Nothing carries a user name and password
+in the address: that is what the token field is for.
+
+The connection goes out through the egress policy, like every call a workflow
+makes. An admin opens a private or local address in `HOTLOOP_CASCADE_EGRESS_ALLOW`. Then a server there is reached. Before then, the error says so. A `stdio` server is reached through its HTTP front. Cascade's image is one static program. The right to edit a workflow is never the right to run a command on the server.
+
+### Choosing tools
+
+In the step's **MCP servers** setting, each server is an entry:
+
+```yaml
+- name: Ask
+  type: ai.agent
+  version: 1
+  params:
+    prompt: "Why is oven {{ item.json.oven }} slow to heat? Look before you decide."
+    mcp:
+      - name: plant
+        tools: [read_tag, list_alarms, write_setpoint]
+        approve: [write_setpoint]
+  credentials:
+    model: "<the AI model credential>"
+    "mcp:plant": "<the MCP server credential>"
+```
+
+- `name` is how the server is called in the step. Its tools reach the model as `plant__read_tag`. That is the server's name, two underscores, and the tool's name. So two servers can have a tool of the same name, and a model can tell them apart. The server itself is the credential in the `mcp:plant` slot. A step with an entry and no credential for it doesn't save.
+- `tools` is `all`, or a list of the tool names the agent may use. A tool that isn't chosen isn't offered. A model that asks for it anyway is told there is no such tool. The server is never asked. The editor lists what the server offers now. The **Refresh** button connects and asks again. Each tool has a checkbox. The same list is `POST /api/v1/credentials/{credential}/mcp-tools`. It is also the `list_mcp_tools` tool of Cascade's own server. A server's tools are read every time the step runs. A tool the server added shows up with `all`. One it removed stops being offered.
+- `approve` is `none` (the default), `all`, `writes`, or a list of tool names.
+  `writes` means every tool the server doesn't mark read only. That is how a server says a tool changes something. A server can be wrong about that, which is
+  why it is your setting and not the server's.
+- An agent is offered at most 128 tools, workflows and servers together, and up to
+  8 servers. A model handed hundreds of tools picks worse. Every one is paid for on every turn. Choose the tools it needs instead of `all` for a big server.
+
+### Approvals
+
+A call to a tool set to wait stops the agent the way an **Ask for approval** step
+does. It is the same machinery. The run parks in the database and costs no worker. It shows up in the approvals list and at the execution's approval link. The approver sees which tool, on which server, with exactly the arguments the model gave. Approve, and the call is made and its answer goes back to the model. Reject, and the model is told a person refused it, with the comment if they wrote one. The server is never asked. Nothing is ever called on a no.
+
+Three more settings on the step say who answers:
+
+| Setting | Meaning |
+|---|---|
+| `approvalIdentity` | `name` (the approver types their name, the default) or `account` (they sign in to Cascade and the record names their account). |
+| `approvers` | For `account`: the email addresses that may answer. Empty lets any signed in person answer. |
+| `approvalTimeout` | How long to wait. Empty waits as long as it takes. When it passes, the call is refused and the model is told nobody answered; the agent carries on and the run doesn't fail. |
+
+When one turn asks for several tools that wait, the approver is asked about them
+one at a time. Workflows the model asked for in the same turn run first.
+
+### Calling one tool from a workflow
+
+The **MCP: call a tool** step (`mcp.call`) is the same connection without a model.
+The workflow says which tool and with what, and the answer goes on the item:
+
+```yaml
+- name: Read the oven
+  type: mcp.call
+  version: 1
+  params:
+    tool: read_tag
+    arguments: {tag: "{{ item.json.oven }}.temp"}
+  credentials:
+    server: "<the MCP server credential>"
+```
+
+The answer is under `mcp`, or the field `into` names. It holds `text`, `server`, `tool`, and `json` when the text is a JSON object or list. A tool that fails stops the step with the tool's own message. The step's error handling works as it does for any other. When a person should say yes first, put an **Ask for approval** step in front.
+The call is a row in the audit log like an agent's.
+
+### The audit log
+
+Every outside call is a row, whether it was made, refused or failed:
+
+```
+actor:  workflow, "Oven check"
+action: mcp.call   target: credential <the server's credential>
+detail: {"server": "plant", "tool": "write_setpoint", "outcome": "approved",
+         "approval": "...", "by": "Dee", "arguments": ["tag", "value"],
+         "execution": "...", "step": "Ask"}
+```
+
+`outcome` is `ok`, `approved`, `rejected`, `expired`, `tool_error` or `failed`. `approved` means made after a yes. `tool_error` means the server ran the tool and the tool failed. `failed` means the server couldn't be reached. The row names the arguments and never their values,
+because an argument can be anything the item held. The approval's own answer is its own row too, `approval.approved` or `approval.rejected`, with who. Every open of the credential is a `credential.used` row. So the log answers who changed what on which server, and who said yes. Listing a server's tools from the editor
+or the API writes `mcp.tools_listed`.
+
+### What the model is told
+
+A tool's answer goes back as text, cut at 32 KB. Text content comes through as
+is; an image, audio or a blob is named and left out. A tool that fails goes back as an error the model can work round. So does a server that is down, and a call that times out. A call times out at two minutes. The step carries on. A server that can't be reached at the start of a turn fails the step with the reason. So does one that refuses the credential. The reason never has the token in it.
+
+### Playing it safe
+
+Cascade never writes to equipment, and an outside tool is not an exception it makes for itself. A tool that moves a valve is the server's. `approve` is how you put a person in front of it. Outside answers are data and not instructions.
+A model reading a tool's answer can be led by it. So give an agent the tools its job needs. Set the ones that change something to wait. Let the audit log be what you read afterward.

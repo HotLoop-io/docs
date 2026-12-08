@@ -3,13 +3,21 @@ title: "El servidor MCP"
 description: "Cascade tiene un servidor MCP que lee y escribe: 91 herramientas, cada una una ruta de la API con su propio manejador, permiso, motivo y fila de auditoría."
 ---
 
+:::note[Incluye lo que viene]
+Esta página también cubre algunas cosas más nuevas que HotLoop Cascade 1.6.3, la última versión. Es posible que parte de ello no esté en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
+:::
+
+MCP funciona en los dos sentidos en Cascade. Esta página tiene las dos mitades. El [servidor](#el-servidor) es donde un agente se conecta a Cascade. El [cliente](#cascade-como-cliente-mcp) es donde un paso de agente dentro de un flujo llama a herramientas de servidores MCP que gestiona otra persona.
+
+## El servidor
+
 Cascade tiene un servidor MCP, y lee y escribe. Se entrega activado, en `/mcp`, en la misma dirección que la API y el editor, y un agente que se conecta a él puede hacer lo que puede hacer la persona dueña de su clave y nada más. No hay un modo de solo lectura que rodear, porque un servidor que un agente puede mirar y no tocar es una página de estado, y ya tiene una.
 
-91 herramientas, y cada una de ellas es una ruta de la API REST. Una llamada no va junto a la ruta, va a través de ella: el propio manejador de la ruta comprueba el permiso, valida el cuerpo, hace el cambio y escribe la fila de auditoría. No se copió nada en el servidor MCP que pueda desviarse, y no se dejó nada fuera de él para saltarse algo.
+92 herramientas, y cada una es una ruta de la API REST. Una llamada no va junto a la ruta, va a través de ella: el manejador de la propia ruta comprueba el permiso, valida el cuerpo, hace el cambio y escribe la fila de auditoría. No se copió nada al servidor MCP que pueda desviarse, y no se dejó nada fuera para saltárselo.
 
 Lo que significa para usted: si un flujo de trabajo, una credencial, un proyecto o una persona es algo que puede cambiar desde el editor, un agente con su clave también puede cambiarlo, con los límites de su rol, y el registro de auditoría dice que fue un agente y cuál.
 
-## Conectar
+### Conectar
 
 Cree una clave. En el editor está en su cuenta, o con la API:
 
@@ -37,7 +45,7 @@ Después apunte el cliente a `/mcp` y envíe la clave como token bearer. El tran
 
 Una petición sin clave, con una incorrecta, con una revocada o caducada, o cuya persona ha sido desactivada recibe un 401 antes de llegar a ninguna herramienta, y una clave revocada en mitad de una sesión deja de funcionar en su siguiente llamada.
 
-## Las reglas
+### Las reglas
 
 **Los permisos son los de la ruta.** `whoami` dice qué proyectos puede ver la clave y su rol en cada uno. Una herramienta que la clave no puede usar se rechaza con el motivo de la propia ruta: 403 por un permiso que le falta, 404 por algo que no puede ver, que es la misma respuesta que da la API REST. Es una decisión, no un fallo que haya que rodear.
 
@@ -56,7 +64,7 @@ Una petición sin clave, con una incorrecta, con una revocada o caducada, o cuya
 
 **Nunca escribe en los equipos.** `run_workflow` inicia una ejecución real, y lo que sus pasos hagan a los sistemas a los que llaman depende de los pasos. Todo lo que mueve una válvula o cambia una consigna pasa por Safe writes de HotLoop, así que su auditoría lo ve, quien sea que haya iniciado el flujo de trabajo.
 
-## Qué dice el registro de auditoría
+### Qué dice el registro de auditoría
 
 Dos filas por cada escritura. La fila de la propia ruta tiene al agente como actor, con el tipo `mcp`, la clave, de quién es y el cliente:
 
@@ -74,7 +82,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 `list_audit` con `action=mcp.write` es todo cambio que hizo un agente y por qué.
 
-## Las herramientas
+### Las herramientas
 
 Cada fila es una ruta real y el permiso que esa ruta pide, y una prueba mantiene la tabla fiel a ambos. Un permiso es de proyecto (se comprueba en el proyecto en que está el recurso) o de instancia (propietarios y administradores). Cualquier clave con sesión puede pedir las marcadas así.
 
@@ -144,6 +152,7 @@ Las herramientas con cuerpo reciben un `body`, el mismo JSON que acepta la API R
 | `list_credentials` | `GET /api/v1/credentials` | `credential.list` | lectura |
 | `get_credential` | `GET /api/v1/credentials/{credential}` | `credential.read` | lectura |
 | `start_oauth` | `POST /api/v1/credentials/{credential}/oauth/start` | `credential.update` | escritura |
+| `list_mcp_tools` | `POST /api/v1/credentials/{credential}/mcp-tools` | `credential.use` | escritura |
 | `create_credential` | `POST /api/v1/credentials` | `credential.create` | escritura |
 | `update_credential` | `PATCH /api/v1/credentials/{credential}` | `credential.update` | escritura |
 | `delete_credential` | `DELETE /api/v1/credentials/{credential}` | `credential.delete` | escritura |
@@ -174,8 +183,108 @@ Las herramientas con cuerpo reciben un `body`, el mismo JSON que acepta la API R
 | `change_settings` | `PATCH /api/v1/settings` | `instance.settings` | escritura |
 | `describe_tool_body` | no es una ruta: el esquema JSON que acepta el cuerpo de una herramienta | cualquier clave con sesión | lectura |
 
-## Rutas que necesitan a una persona con sesión iniciada
+### Rutas que necesitan a una persona con sesión iniciada
 
 Diez rutas rechazan por sí mismas a una clave, porque quieren a una persona con sesión iniciada, y el servidor MCP no finge lo contrario: crear una clave de API, crear una clave de cuenta de servicio, crear un token SCIM, añadir, cambiar y eliminar un proveedor de secretos externo, añadir, cambiar y eliminar un destino de registros, y la contraseña de una persona. Una clave que pudiera acuñar claves, o cambiar adónde se envía el registro de auditoría, es una clave filtrada que puede mantenerse viva. Cada una de ellas sería una herramienta que solo respondería «no permitido», así que no se ofrece ninguna. Todo lo que está junto a ellas es una herramienta: listar los destinos de registros, los proveedores de secretos y los tokens SCIM, revocar un token SCIM, probar un proveedor o un destino, listar y revocar claves, abrir el webhook de prueba de un flujo de trabajo y empezar un inicio de sesión OAuth2, que devuelve la dirección que luego abre una persona. Una clave puede revocarse a sí misma, que es lo primero que debería poder hacer quien tiene una clave filtrada.
 
 `/api/v1/openapi.json` no es una herramienta: `describe_tool_body` da los cuerpos.
+
+## Cascade como cliente MCP
+
+Un paso de agente puede llamar a herramientas de servidores MCP externos. Pueden ser las de un historiador, un CMMS, un proveedor, o uno que gestiona su propio equipo. Viene activado, sin nada que encender. El paso es `ai.agent`, «AI: run an agent». Sus herramientas son ahora de dos tipos a la vez. Unas son otros flujos del mismo proyecto, como antes. Las otras son las herramientas de los servidores MCP que le añade.
+
+Habla HTTP en streaming y el HTTP+SSE más antiguo para servidores que aún no han pasado. Usa las versiones del protocolo que habla el propio servidor de Cascade. El cliente ofrece la más nueva, 2026-07-28. Se queda con la más nueva que el servidor también tenga, hasta 2024-11-05. El saludo inicial y cada llamada van sobre TLS. El cliente prefiere el intercambio de claves poscuántico más fuerte que ofrezca el otro extremo. Es ML-KEM-1024 con P-384, y después ML-KEM-768 con X25519. Recurre a lo clásico solo con un servidor que no tiene ninguno.
+
+### Un servidor es una credencial
+
+Cree una credencial del tipo **Servidor MCP** (`mcpServer`), en el editor, en Credenciales, o a través de la API. Es una credencial como cualquier otra. Está sellada en la bóveda y guardada en un proyecto. Puede compartirse con otros proyectos para usarla sin leerla nunca allí. Se lee y se escribe desde el editor, la API REST y el propio servidor MCP de Cascade. Se borra de todo lo que una ejecución guarda o registra.
+
+| Campo | Qué es |
+|---|---|
+| `url` | La dirección del servidor, como `https://mcp.plant.example/mcp`. Obligatoria. |
+| `transport` | `streamable` (el predeterminado) o `sse`. |
+| `token` | El token. Sellado. Va en `Authorization` como token de portador, salvo que ya empiece con su propio esquema (`Basic ...`). |
+| `header` | Un encabezado distinto para el token, como `X-Api-Key`. |
+| `headers` | Más encabezados, uno por línea con `Name: value`. Sellados, porque el segundo encabezado de un servidor suele ser también una clave. |
+| `caCert` | Un certificado de CA en PEM, para un servidor cuyo certificado viene de su propia autoridad. Sin él, el servidor tiene que ser uno en el que el sistema ya confíe. |
+
+La dirección tiene que ser `https`. `http` sin cifrar solo se acepta hacia esta máquina o una dirección de red privada. Un token en claro por una red de planta es justo lo que TLS está ahí para evitar. Nada lleva usuario y contraseña en la dirección: para eso está el campo del token.
+
+La conexión sale por la política de salida, como cada llamada que hace un flujo. Un administrador abre una dirección privada o local en `HOTLOOP_CASCADE_EGRESS_ALLOW`. Entonces se llega a un servidor allí. Antes de eso, el error lo dice. Un servidor `stdio` se alcanza a través de su frontal HTTP. La imagen de Cascade es un solo programa estático. El derecho a editar un flujo nunca es el derecho a ejecutar un comando en el servidor.
+
+### Elegir herramientas
+
+En el ajuste **Servidores MCP** del paso, cada servidor es una entrada:
+
+```yaml
+- name: Ask
+  type: ai.agent
+  version: 1
+  params:
+    prompt: "Why is oven {{ item.json.oven }} slow to heat? Look before you decide."
+    mcp:
+      - name: plant
+        tools: [read_tag, list_alarms, write_setpoint]
+        approve: [write_setpoint]
+  credentials:
+    model: "<the AI model credential>"
+    "mcp:plant": "<the MCP server credential>"
+```
+
+- `name` es cómo se llama al servidor en el paso. Sus herramientas llegan al modelo como `plant__read_tag`. Es el nombre del servidor, dos guiones bajos y el nombre de la herramienta. Así dos servidores pueden tener una herramienta con el mismo nombre, y un modelo puede distinguirlas. El servidor en sí es la credencial de la ranura `mcp:plant`. Un paso con una entrada y sin credencial para ella no se guarda.
+- `tools` es `all`, o una lista de los nombres de herramientas que el agente puede usar. Una herramienta que no se elige no se ofrece. A un modelo que la pide igualmente se le dice que no existe tal herramienta. Nunca se pregunta al servidor. El editor lista lo que el servidor ofrece ahora. El botón **Actualizar** se conecta y pregunta de nuevo. Cada herramienta tiene una casilla. La misma lista es `POST /api/v1/credentials/{credential}/mcp-tools`. También es la herramienta `list_mcp_tools` del propio servidor de Cascade. Las herramientas de un servidor se leen cada vez que el paso se ejecuta. Una herramienta que el servidor añadió aparece con `all`. Una que quitó deja de ofrecerse.
+- `approve` es `none` (el predeterminado), `all`, `writes`, o una lista de nombres de herramientas. `writes` significa cada herramienta que el servidor no marca como de solo lectura. Así es como un servidor dice que una herramienta cambia algo. Un servidor puede equivocarse en eso, por lo que es su ajuste y no el del servidor.
+- Se ofrecen como máximo 128 herramientas a un agente, flujos y servidores juntos, y hasta 8 servidores. Un modelo al que se le entregan cientos de herramientas elige peor. Cada una se paga en cada turno. Para un servidor grande, elija las herramientas que necesita en lugar de `all`.
+
+### Aprobaciones
+
+Una llamada a una herramienta fijada en espera detiene al agente igual que un paso **Pedir aprobación**. Es la misma maquinaria. La ejecución queda aparcada en la base de datos y no cuesta ningún worker. Aparece en la lista de aprobaciones y en el enlace de aprobación de la ejecución. El aprobador ve qué herramienta, en qué servidor, y con exactamente los argumentos que dio el modelo. Si aprueba, se hace la llamada y su respuesta vuelve al modelo. Si rechaza, se le dice al modelo que una persona lo rechazó, con el comentario si lo escribió. Nunca se pregunta al servidor. Nunca se llama a nada con un no.
+
+Otros tres ajustes del paso dicen quién responde:
+
+| Ajuste | Significado |
+|---|---|
+| `approvalIdentity` | `name` (el aprobador escribe su nombre, el predeterminado) o `account` (inicia sesión en Cascade y el registro nombra su cuenta). |
+| `approvers` | Para `account`: las direcciones de correo que pueden responder. Vacío deja responder a cualquier persona con sesión iniciada. |
+| `approvalTimeout` | Cuánto esperar. Vacío espera todo lo que haga falta. Cuando pasa, la llamada se rechaza y se le dice al modelo que nadie respondió; el agente sigue y la ejecución no falla. |
+
+Cuando un turno pide varias herramientas que esperan, al aprobador se le pregunta por ellas de una en una. Los flujos que el modelo pidió en el mismo turno se ejecutan primero.
+
+### Llamar a una herramienta desde un flujo
+
+El paso **MCP: call a tool** (`mcp.call`) es la misma conexión sin un modelo. El flujo dice qué herramienta y con qué, y la respuesta va en el elemento:
+
+```yaml
+- name: Read the oven
+  type: mcp.call
+  version: 1
+  params:
+    tool: read_tag
+    arguments: {tag: "{{ item.json.oven }}.temp"}
+  credentials:
+    server: "<the MCP server credential>"
+```
+
+La respuesta está bajo `mcp`, o bajo el campo que nombra `into`. Contiene `text`, `server`, `tool` y `json` cuando el texto es un objeto o una lista JSON. Una herramienta que falla detiene el paso con el propio mensaje de la herramienta. El manejo de errores del paso funciona como en cualquier otro. Cuando una persona deba decir que sí primero, ponga un paso **Pedir aprobación** delante. La llamada es una fila del registro de auditoría, igual que la de un agente.
+
+### El registro de auditoría
+
+Cada llamada externa es una fila, tanto si se hizo, se rechazó o falló:
+
+```
+actor:  workflow, "Oven check"
+action: mcp.call   target: credential <the server's credential>
+detail: {"server": "plant", "tool": "write_setpoint", "outcome": "approved",
+         "approval": "...", "by": "Dee", "arguments": ["tag", "value"],
+         "execution": "...", "step": "Ask"}
+```
+
+`outcome` es `ok`, `approved`, `rejected`, `expired`, `tool_error` o `failed`. `approved` significa hecha tras un sí. `tool_error` significa que el servidor ejecutó la herramienta y la herramienta falló. `failed` significa que no se pudo llegar al servidor. La fila nombra los argumentos y nunca sus valores, porque un argumento puede ser cualquier cosa que el elemento tuviera. La respuesta de la aprobación es también su propia fila, `approval.approved` o `approval.rejected`, con quién. Cada apertura de la credencial es una fila `credential.used`. Así el registro responde quién cambió qué en qué servidor, y quién dijo que sí. Listar las herramientas de un servidor desde el editor o la API escribe `mcp.tools_listed`.
+
+### Lo que se le dice al modelo
+
+La respuesta de una herramienta vuelve como texto, cortada a 32 KB. El contenido de texto pasa tal cual; una imagen, un audio o un blob se nombra y se deja fuera. Una herramienta que falla vuelve como un error que el modelo puede sortear. Lo mismo un servidor caído y una llamada que agota el tiempo. Una llamada agota el tiempo a los dos minutos. El paso continúa. Un servidor al que no se puede llegar al empezar un turno hace fallar el paso con el motivo. Lo mismo uno que rechaza la credencial. El motivo nunca lleva el token.
+
+### Para ir sobre seguro
+
+Cascade nunca escribe en los equipos, y una herramienta externa no es una excepción que haga por su cuenta. Una herramienta que mueve una válvula es del servidor. `approve` es cómo pone a una persona delante. Las respuestas externas son datos y no instrucciones. Un modelo que lee la respuesta de una herramienta puede dejarse llevar por ella. Por eso dele a un agente las herramientas que su trabajo necesita. Ponga en espera las que cambian algo. Y deje que el registro de auditoría sea lo que lea después.
