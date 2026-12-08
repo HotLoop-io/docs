@@ -5,9 +5,11 @@ description: "Ask a model you run or have a key for, or let an agent use your ot
 editUrl: false
 ---
 
-Two steps ask a language model: **AI: ask a model** (`ai.chat`) for one answer,
-and **AI: run an agent** (`ai.agent`) for a model that works toward a goal using
-your other workflows as its tools.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop Cascade 1.6.3, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
+Two steps ask a language model. **AI: ask a model** (`ai.chat`) is for one answer. **AI: run an agent** (`ai.agent`) is for a model that works toward a goal. It uses your other workflows, and the tools of outside MCP servers, as its tools.
 
 The model is yours. A credential of type **AI model** says where it runs and
 which one to use, and nothing in Cascade sends a prompt anywhere else. There is
@@ -84,3 +86,21 @@ item is its own conversation, and the result is on the item under `ai`: `text`,
 Because a tool is a workflow, it has the permissions of its own project and
 its own credentials, and shows up in the executions list like any other run.
 Give an agent only the tools you would give a person on that shift.
+
+### Tools on an MCP server
+
+The agent's `mcp` setting adds the tools of MCP servers somebody else runs, next
+to the workflow tools:
+
+```yaml
+    mcp:
+      - name: plant
+        tools: [read_tag, write_setpoint]
+        approve: [write_setpoint]
+  credentials:
+    model: my-model
+    "mcp:plant": my-plant-server
+```
+
+A server is a credential of the type **MCP server**. Its address and token are sealed in the credential vault. You choose which of its tools the agent may use. You choose which of them wait for a person's approval before they are called. Those approvals are the same ones an **Ask for approval** step makes, with the same page and record. Every call is a row in the audit log. The MCP page has all of it
+under "Cascade as an MCP client".
