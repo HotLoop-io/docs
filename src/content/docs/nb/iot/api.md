@@ -938,7 +938,7 @@ Sonderer nettverket etter ONVIF-kameraer (WS-Discovery, en multicast-sondering f
 
 ## Kameraopptak
 
-Bildet fra et ONVIF-kamera, lagret som klipp på nodens egen disk, med oppbevaring. Bevegelses- og personhendelsene starter klippene. Lesing er `devices.read`. Å sette et kamera til å ta opp, be om et klipp og fjerne et er `devices.write`. Hvordan det fungerer står i [ONVIF-kameraer](/nb/iot/onvif/#ta-opp-på-noden).
+Bildet fra et ONVIF-kamera, lagret som klipp på nodens egen disk, med oppbevaring. Bevegelses- og personhendelsene starter klippene. Lesing er `devices.read`. Å sette et kamera til å ta opp er `devices.write`. Det samme gjelder å be om et klipp og fjerne et. Hvordan det fungerer står i [ONVIF-kameraer](/nb/iot/onvif/#ta-opp-på-noden).
 
 ### `GET /api/cameras`
 
@@ -957,7 +957,7 @@ Innstillingene og statusen til ett kamera. `404` for et kamera som ikke er satt 
 
 ### `PUT /api/cameras/{id}/recording`
 
-Tar opp et kamera, eller endrer hvordan. Enheten må være en ONVIF-enhet. Det er `400` ellers, og `404` for en som ikke finnes. Alt unntatt kameraet er valgfritt. `profile` er ONVIF-profiltokenet, og utelatt er det det største H.264- eller H.265-bildet. `enabled` er true. `mode` er `events` eller `continuous`. `pre_seconds` er 5, opptil 30. `post_seconds` er 10, opptil 600. `segment_seconds` er 60, for kontinuerlig. `retention_days` er 14. `max_gb` er 20, det meste dette kameraets klipp tar på disken, og de eldste går først. Kameraets bevegelses- og personsensorer dukker opp med en gang.
+Tar opp et kamera, eller endrer hvordan. Enheten må være en ONVIF-enhet. Det er `400` ellers, og `404` for en som ikke finnes. Alt unntatt kameraet er valgfritt. `profile` er ONVIF-profiltokenet, og utelatt er det det største H.264- eller H.265-bildet. `enabled` er true. `mode` er `events` eller `continuous`. `pre_seconds` er 5, opptil 30. `post_seconds` er 10, opptil 600. `segment_seconds` er 60, for kontinuerlig. `retention_days` er 14. `max_gb` er 20. Det er det meste dette kameraets klipp tar på disken, og de eldste går først. Kameraets bevegelses- og personsensorer dukker opp med en gang.
 
 ### `DELETE /api/cameras/{id}/recording`
 

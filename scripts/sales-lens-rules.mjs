@@ -958,3 +958,6 @@ add('iot/api',
   { sub: [ws("The device has to be an ONVIF device (`400` otherwise, `404` for one that is not there)."), "The device has to be an ONVIF device. It is `400` otherwise, and `404` for one that is not there."] },
   { sub: [ws("The `state` is `included` (it ships in this HotLoop), `installed`, `update` (the store has a newer version than this node) or `available`."), "The `state` is `included`, `installed`, `update` or `available`. `included` means it ships in this HotLoop. `update` means the store has a newer version than this node."] },
   { sub: [ws("The model comes from `HOTLOOP_AI_KEY` (or `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (an OpenAI-compatible API; DeepInfra's by default) and `HOTLOOP_AI_MODEL`."), "The model comes from three settings. They are `HOTLOOP_AI_KEY` (or `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` and `HOTLOOP_AI_MODEL`. The base URL is an OpenAI-compatible API, DeepInfra's by default."] });
+add('iot/api',
+  { sub: [ws("Setting a camera to record, asking for a clip and removing one is `devices.write`."), "Setting a camera to record is `devices.write`. So is asking for a clip, and removing one."] },
+  { sub: [ws("`max_gb` is 20, the most this camera's clips take on the disk, and the oldest go first."), "`max_gb` is 20. It is the most this camera's clips take on the disk, and the oldest go first."] });

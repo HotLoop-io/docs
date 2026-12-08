@@ -938,7 +938,7 @@ Durchsucht das Netzwerk nach ONVIF-Kameras (WS-Discovery, eine Multicast-Suche v
 
 ## Kameraaufzeichnung
 
-Das Bild einer ONVIF-Kamera, als Clips auf der eigenen Platte des Knotens gespeichert, mit Aufbewahrung. Die Bewegungs- und Personenereignisse starten die Clips. Lesen ist `devices.read`. Eine Kamera zur Aufzeichnung einstellen, einen Clip anfordern und einen entfernen ist `devices.write`. Wie es funktioniert, steht in [ONVIF-Kameras](/de/iot/onvif/#auf-dem-knoten-aufzeichnen).
+Das Bild einer ONVIF-Kamera, als Clips auf der eigenen Platte des Knotens gespeichert, mit Aufbewahrung. Die Bewegungs- und Personenereignisse starten die Clips. Lesen ist `devices.read`. Eine Kamera zur Aufzeichnung einstellen ist `devices.write`. Das gilt auch für einen Clip anfordern und einen entfernen. Wie es funktioniert, steht in [ONVIF-Kameras](/de/iot/onvif/#auf-dem-knoten-aufzeichnen).
 
 ### `GET /api/cameras`
 
@@ -957,7 +957,7 @@ Einstellungen und Status einer Kamera. `404` für eine Kamera, die nicht zur Auf
 
 ### `PUT /api/cameras/{id}/recording`
 
-Nimmt eine Kamera auf oder ändert, wie. Das Gerät muss ein ONVIF-Gerät sein. Sonst ist es `400`, und `404` für eines, das es nicht gibt. Alles außer der Kamera ist optional. `profile` ist das ONVIF-Profil-Token, und weggelassen ist es das größte H.264- oder H.265-Bild. `enabled` ist true. `mode` ist `events` oder `continuous`. `pre_seconds` ist 5, bis 30. `post_seconds` ist 10, bis 600. `segment_seconds` ist 60, für kontinuierlich. `retention_days` ist 14. `max_gb` ist 20, das Meiste, was die Clips dieser Kamera auf der Platte belegen, und die ältesten gehen zuerst. Die Bewegungs- und Personensensoren der Kamera erscheinen sofort.
+Nimmt eine Kamera auf oder ändert, wie. Das Gerät muss ein ONVIF-Gerät sein. Sonst ist es `400`, und `404` für eines, das es nicht gibt. Alles außer der Kamera ist optional. `profile` ist das ONVIF-Profil-Token, und weggelassen ist es das größte H.264- oder H.265-Bild. `enabled` ist true. `mode` ist `events` oder `continuous`. `pre_seconds` ist 5, bis 30. `post_seconds` ist 10, bis 600. `segment_seconds` ist 60, für kontinuierlich. `retention_days` ist 14. `max_gb` ist 20. Das ist das Meiste, was die Clips dieser Kamera auf der Platte belegen, und die ältesten gehen zuerst. Die Bewegungs- und Personensensoren der Kamera erscheinen sofort.
 
 ### `DELETE /api/cameras/{id}/recording`
 

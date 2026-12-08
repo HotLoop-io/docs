@@ -1281,7 +1281,7 @@ protocol `onvif`.
 
 ## Camera recording
 
-An ONVIF camera's picture kept on the node's own disk, as clips, with retention. The motion and person events begin the clips. Reading is `devices.read`. Setting a camera to record, asking for a clip and removing one is `devices.write`.
+An ONVIF camera's picture kept on the node's own disk, as clips, with retention. The motion and person events begin the clips. Reading is `devices.read`. Setting a camera to record is `devices.write`. So is asking for a clip, and removing one.
 How it works is in [ONVIF cameras](/iot/onvif/#recording-to-the-node).
 
 ### `GET /api/cameras`
@@ -1303,7 +1303,7 @@ One camera's settings and status. `404` for a camera that is not set to be recor
 
 ### `PUT /api/cameras/{id}/recording`
 
-Records a camera, or changes how. The device has to be an ONVIF device. It is `400` otherwise, and `404` for one that is not there. Everything but the camera is optional. `profile` is the ONVIF profile token, and left out it is the largest H.264 or H.265 picture. `enabled` is true. `mode` is `events`, or `continuous`. `pre_seconds` is 5, up to 30. `post_seconds` is 10, up to 600. `segment_seconds` is 60, for continuous. `retention_days` is 14. `max_gb` is 20, the most this camera's clips take on the disk, and the oldest go first. The camera's motion and
+Records a camera, or changes how. The device has to be an ONVIF device. It is `400` otherwise, and `404` for one that is not there. Everything but the camera is optional. `profile` is the ONVIF profile token, and left out it is the largest H.264 or H.265 picture. `enabled` is true. `mode` is `events`, or `continuous`. `pre_seconds` is 5, up to 30. `post_seconds` is 10, up to 600. `segment_seconds` is 60, for continuous. `retention_days` is 14. `max_gb` is 20. It is the most this camera's clips take on the disk, and the oldest go first. The camera's motion and
 person sensors appear at once.
 
 ### `DELETE /api/cameras/{id}/recording`

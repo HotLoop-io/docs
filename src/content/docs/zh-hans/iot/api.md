@@ -938,7 +938,7 @@ ONVIF 摄像机某个配置文件的当前画面，一张 JPEG（`Content-Type` 
 
 ## 摄像机录制
 
-ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带保留期限。移动和人员事件会触发这些片段。读取需要 `devices.read`。设置摄像机录制、请求一个片段和删除一个片段需要 `devices.write`。工作原理见 [ONVIF 摄像机](/zh-hans/iot/onvif/#录制到节点)。
+ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带保留期限。移动和人员事件会触发这些片段。读取需要 `devices.read`。设置摄像机录制需要 `devices.write`。请求一个片段和删除一个片段也一样。工作原理见 [ONVIF 摄像机](/zh-hans/iot/onvif/#录制到节点)。
 
 ### `GET /api/cameras`
 
@@ -957,7 +957,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 ### `PUT /api/cameras/{id}/recording`
 
-让某台摄像机录制，或更改录制方式。设备必须是 ONVIF 设备。否则返回 `400`，设备不存在返回 `404`。除摄像机外都是可选的。`profile` 是 ONVIF 配置文件令牌，省略时取最大的 H.264 或 H.265 画面。`enabled` 为 true。`mode` 为 `events` 或 `continuous`。`pre_seconds` 为 5，最多 30。`post_seconds` 为 10，最多 600。`segment_seconds` 为 60，用于连续录制。`retention_days` 为 14。`max_gb` 为 20，是这台摄像机的片段在磁盘上最多占用的空间，最旧的先删。摄像机的移动和人员传感器会立即出现。
+让某台摄像机录制，或更改录制方式。设备必须是 ONVIF 设备。否则返回 `400`，设备不存在返回 `404`。除摄像机外都是可选的。`profile` 是 ONVIF 配置文件令牌，省略时取最大的 H.264 或 H.265 画面。`enabled` 为 true。`mode` 为 `events` 或 `continuous`。`pre_seconds` 为 5，最多 30。`post_seconds` 为 10，最多 600。`segment_seconds` 为 60，用于连续录制。`retention_days` 为 14。`max_gb` 为 20。它是这台摄像机的片段在磁盘上最多占用的空间，最旧的先删。摄像机的移动和人员传感器会立即出现。
 
 ### `DELETE /api/cameras/{id}/recording`
 

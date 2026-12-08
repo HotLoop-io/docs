@@ -938,7 +938,7 @@ Sonde le réseau à la recherche de caméras ONVIF (WS-Discovery, un sondage mul
 
 ## Enregistrement des caméras
 
-L'image d'une caméra ONVIF conservée sur le disque du nœud lui-même, sous forme de clips, avec rétention. Les événements de mouvement et de personne déclenchent les clips. Lire relève de `devices.read`. Configurer une caméra pour enregistrer, demander un clip et en supprimer un relèvent de `devices.write`. Le fonctionnement est décrit dans [Caméras ONVIF](/fr/iot/onvif/#enregistrer-sur-le-nœud).
+L'image d'une caméra ONVIF conservée sur le disque du nœud lui-même, sous forme de clips, avec rétention. Les événements de mouvement et de personne déclenchent les clips. Lire relève de `devices.read`. Configurer une caméra pour enregistrer relève de `devices.write`. Demander un clip et en supprimer un aussi. Le fonctionnement est décrit dans [Caméras ONVIF](/fr/iot/onvif/#enregistrer-sur-le-nœud).
 
 ### `GET /api/cameras`
 
@@ -957,7 +957,7 @@ Les réglages et l'état d'une caméra. `404` pour une caméra qui n'est pas con
 
 ### `PUT /api/cameras/{id}/recording`
 
-Enregistre une caméra, ou change la façon de le faire. L'appareil doit être un appareil ONVIF. C'est `400` sinon, et `404` s'il n'existe pas. Tout sauf la caméra est facultatif. `profile` est le jeton de profil ONVIF, et omis, c'est l'image H.264 ou H.265 la plus grande. `enabled` vaut true. `mode` vaut `events` ou `continuous`. `pre_seconds` vaut 5, jusqu'à 30. `post_seconds` vaut 10, jusqu'à 600. `segment_seconds` vaut 60, pour le continu. `retention_days` vaut 14. `max_gb` vaut 20, le maximum que les clips de cette caméra occupent sur le disque, et les plus anciens partent en premier. Les capteurs de mouvement et de personne de la caméra apparaissent aussitôt.
+Enregistre une caméra, ou change la façon de le faire. L'appareil doit être un appareil ONVIF. C'est `400` sinon, et `404` s'il n'existe pas. Tout sauf la caméra est facultatif. `profile` est le jeton de profil ONVIF, et omis, c'est l'image H.264 ou H.265 la plus grande. `enabled` vaut true. `mode` vaut `events` ou `continuous`. `pre_seconds` vaut 5, jusqu'à 30. `post_seconds` vaut 10, jusqu'à 600. `segment_seconds` vaut 60, pour le continu. `retention_days` vaut 14. `max_gb` vaut 20. C'est le maximum que les clips de cette caméra occupent sur le disque, et les plus anciens partent en premier. Les capteurs de mouvement et de personne de la caméra apparaissent aussitôt.
 
 ### `DELETE /api/cameras/{id}/recording`
 

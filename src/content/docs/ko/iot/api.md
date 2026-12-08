@@ -938,7 +938,7 @@ ONVIF 카메라 프로파일의 현재 영상으로, JPEG입니다(`Content-Type
 
 ## 카메라 녹화
 
-ONVIF 카메라의 영상을 노드 자체 디스크에 클립으로 보관하며, 보존 기간이 있습니다. 모션과 사람 이벤트가 클립을 시작합니다. 읽기는 `devices.read`입니다. 카메라를 녹화하도록 설정하고 클립을 요청하고 삭제하는 것은 `devices.write`입니다. 동작 방식은 [ONVIF 카메라](/ko/iot/onvif/#노드에-녹화하기)에 있습니다.
+ONVIF 카메라의 영상을 노드 자체 디스크에 클립으로 보관하며, 보존 기간이 있습니다. 모션과 사람 이벤트가 클립을 시작합니다. 읽기는 `devices.read`입니다. 카메라를 녹화하도록 설정하는 것은 `devices.write`입니다. 클립을 요청하고 삭제하는 것도 마찬가지입니다. 동작 방식은 [ONVIF 카메라](/ko/iot/onvif/#노드에-녹화하기)에 있습니다.
 
 ### `GET /api/cameras`
 
@@ -957,7 +957,7 @@ ONVIF 카메라의 영상을 노드 자체 디스크에 클립으로 보관하�
 
 ### `PUT /api/cameras/{id}/recording`
 
-카메라를 녹화하거나 녹화 방식을 바꿉니다. 장치는 ONVIF 장치여야 합니다. 아니면 `400`, 없는 장치는 `404`입니다. 카메라 외에는 모두 선택입니다. `profile`은 ONVIF 프로필 토큰이며, 생략하면 가장 큰 H.264 또는 H.265 영상입니다. `enabled`는 true입니다. `mode`는 `events` 또는 `continuous`입니다. `pre_seconds`는 5, 최대 30입니다. `post_seconds`는 10, 최대 600입니다. `segment_seconds`는 60이며 연속 녹화용입니다. `retention_days`는 14입니다. `max_gb`는 20으로, 이 카메라의 클립이 디스크에서 차지하는 최대 용량이며 가장 오래된 것부터 지워집니다. 카메라의 모션 및 사람 센서가 즉시 나타납니다.
+카메라를 녹화하거나 녹화 방식을 바꿉니다. 장치는 ONVIF 장치여야 합니다. 아니면 `400`, 없는 장치는 `404`입니다. 카메라 외에는 모두 선택입니다. `profile`은 ONVIF 프로필 토큰이며, 생략하면 가장 큰 H.264 또는 H.265 영상입니다. `enabled`는 true입니다. `mode`는 `events` 또는 `continuous`입니다. `pre_seconds`는 5, 최대 30입니다. `post_seconds`는 10, 최대 600입니다. `segment_seconds`는 60이며 연속 녹화용입니다. `retention_days`는 14입니다. `max_gb`는 20입니다. 이 카메라의 클립이 디스크에서 차지하는 최대 용량이며 가장 오래된 것부터 지워집니다. 카메라의 모션 및 사람 센서가 즉시 나타납니다.
 
 ### `DELETE /api/cameras/{id}/recording`
 

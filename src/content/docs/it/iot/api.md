@@ -938,7 +938,7 @@ Sonda la rete in cerca di telecamere ONVIF (WS-Discovery, una sonda multicast da
 
 ## Registrazione delle telecamere
 
-L'immagine di una telecamera ONVIF conservata sul disco del nodo stesso, come clip, con retention. Gli eventi di movimento e di persona avviano i clip. Leggere è `devices.read`. Impostare una telecamera a registrare, chiedere un clip e rimuoverne uno è `devices.write`. Come funziona è in [Telecamere ONVIF](/it/iot/onvif/#registrare-sul-nodo).
+L'immagine di una telecamera ONVIF conservata sul disco del nodo stesso, come clip, con retention. Gli eventi di movimento e di persona avviano i clip. Leggere è `devices.read`. Impostare una telecamera a registrare è `devices.write`. Lo sono anche chiedere un clip e rimuoverne uno. Come funziona è in [Telecamere ONVIF](/it/iot/onvif/#registrare-sul-nodo).
 
 ### `GET /api/cameras`
 
@@ -957,7 +957,7 @@ Le impostazioni e lo stato di una telecamera. `404` per una telecamera che non �
 
 ### `PUT /api/cameras/{id}/recording`
 
-Registra una telecamera, o cambia il modo. Il dispositivo deve essere un dispositivo ONVIF. È `400` altrimenti, e `404` se non esiste. Tutto tranne la telecamera è facoltativo. `profile` è il token del profilo ONVIF, e se omesso è l'immagine H.264 o H.265 più grande. `enabled` è true. `mode` è `events` o `continuous`. `pre_seconds` è 5, fino a 30. `post_seconds` è 10, fino a 600. `segment_seconds` è 60, per il continuo. `retention_days` è 14. `max_gb` è 20, il massimo che i clip di questa telecamera occupano sul disco, e i più vecchi se ne vanno per primi. I sensori di movimento e di persona della telecamera compaiono subito.
+Registra una telecamera, o cambia il modo. Il dispositivo deve essere un dispositivo ONVIF. È `400` altrimenti, e `404` se non esiste. Tutto tranne la telecamera è facoltativo. `profile` è il token del profilo ONVIF, e se omesso è l'immagine H.264 o H.265 più grande. `enabled` è true. `mode` è `events` o `continuous`. `pre_seconds` è 5, fino a 30. `post_seconds` è 10, fino a 600. `segment_seconds` è 60, per il continuo. `retention_days` è 14. `max_gb` è 20. È il massimo che i clip di questa telecamera occupano sul disco, e i più vecchi se ne vanno per primi. I sensori di movimento e di persona della telecamera compaiono subito.
 
 ### `DELETE /api/cameras/{id}/recording`
 

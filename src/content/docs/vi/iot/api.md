@@ -938,7 +938,7 @@ Dò mạng tìm camera ONVIF (WS-Discovery, một lần dò multicast từ mọi
 
 ## Ghi hình camera
 
-Hình ảnh của một camera ONVIF được lưu trên chính ổ đĩa của nút, dưới dạng các clip, có thời hạn lưu giữ. Các sự kiện chuyển động và người khởi động các clip. Đọc là `devices.read`. Đặt một camera ghi hình, yêu cầu một clip và xóa một clip là `devices.write`. Cách hoạt động nằm trong [Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút).
+Hình ảnh của một camera ONVIF được lưu trên chính ổ đĩa của nút, dưới dạng các clip, có thời hạn lưu giữ. Các sự kiện chuyển động và người khởi động các clip. Đọc là `devices.read`. Đặt một camera ghi hình là `devices.write`. Yêu cầu một clip và xóa một clip cũng vậy. Cách hoạt động nằm trong [Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút).
 
 ### `GET /api/cameras`
 
@@ -957,7 +957,7 @@ Cài đặt và trạng thái của một camera. `404` cho camera chưa đượ
 
 ### `PUT /api/cameras/{id}/recording`
 
-Ghi hình một camera, hoặc đổi cách ghi. Thiết bị phải là thiết bị ONVIF. Nếu không thì là `400`, và `404` nếu không tồn tại. Mọi thứ trừ camera đều tùy chọn. `profile` là token hồ sơ ONVIF, và bỏ trống thì là hình H.264 hoặc H.265 lớn nhất. `enabled` là true. `mode` là `events` hoặc `continuous`. `pre_seconds` là 5, tối đa 30. `post_seconds` là 10, tối đa 600. `segment_seconds` là 60, cho chế độ liên tục. `retention_days` là 14. `max_gb` là 20, mức tối đa các clip của camera này chiếm trên đĩa, và clip cũ nhất đi trước. Các cảm biến chuyển động và người của camera xuất hiện ngay.
+Ghi hình một camera, hoặc đổi cách ghi. Thiết bị phải là thiết bị ONVIF. Nếu không thì là `400`, và `404` nếu không tồn tại. Mọi thứ trừ camera đều tùy chọn. `profile` là token hồ sơ ONVIF, và bỏ trống thì là hình H.264 hoặc H.265 lớn nhất. `enabled` là true. `mode` là `events` hoặc `continuous`. `pre_seconds` là 5, tối đa 30. `post_seconds` là 10, tối đa 600. `segment_seconds` là 60, cho chế độ liên tục. `retention_days` là 14. `max_gb` là 20. Đó là mức tối đa các clip của camera này chiếm trên đĩa, và clip cũ nhất đi trước. Các cảm biến chuyển động và người của camera xuất hiện ngay.
 
 ### `DELETE /api/cameras/{id}/recording`
 

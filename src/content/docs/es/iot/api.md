@@ -938,7 +938,7 @@ Sondea la red en busca de cámaras ONVIF (WS-Discovery, un sondeo multicast desd
 
 ## Grabación de cámaras
 
-La imagen de una cámara ONVIF guardada en el disco del propio nodo, como clips, con retención. Los eventos de movimiento y de persona inician los clips. Leer es `devices.read`. Configurar una cámara para grabar, pedir un clip y borrar uno es `devices.write`. Cómo funciona está en [Cámaras ONVIF](/es/iot/onvif/#grabar-en-el-nodo).
+La imagen de una cámara ONVIF guardada en el disco del propio nodo, como clips, con retención. Los eventos de movimiento y de persona inician los clips. Leer es `devices.read`. Configurar una cámara para grabar es `devices.write`. También lo es pedir un clip y borrar uno. Cómo funciona está en [Cámaras ONVIF](/es/iot/onvif/#grabar-en-el-nodo).
 
 ### `GET /api/cameras`
 
@@ -957,7 +957,7 @@ Los ajustes y el estado de una cámara. `404` para una cámara que no está conf
 
 ### `PUT /api/cameras/{id}/recording`
 
-Graba una cámara, o cambia cómo. El dispositivo tiene que ser un dispositivo ONVIF. Es `400` si no, y `404` si no existe. Todo menos la cámara es opcional. `profile` es el token de perfil ONVIF, y si se omite es la imagen H.264 o H.265 más grande. `enabled` es true. `mode` es `events` o `continuous`. `pre_seconds` es 5, hasta 30. `post_seconds` es 10, hasta 600. `segment_seconds` es 60, para continuo. `retention_days` es 14. `max_gb` es 20, lo máximo que ocupan en disco los clips de esta cámara, y los más antiguos se van primero. Los sensores de movimiento y de persona de la cámara aparecen al instante.
+Graba una cámara, o cambia cómo. El dispositivo tiene que ser un dispositivo ONVIF. Es `400` si no, y `404` si no existe. Todo menos la cámara es opcional. `profile` es el token de perfil ONVIF, y si se omite es la imagen H.264 o H.265 más grande. `enabled` es true. `mode` es `events` o `continuous`. `pre_seconds` es 5, hasta 30. `post_seconds` es 10, hasta 600. `segment_seconds` es 60, para continuo. `retention_days` es 14. `max_gb` es 20. Es lo máximo que ocupan en disco los clips de esta cámara, y los más antiguos se van primero. Los sensores de movimiento y de persona de la cámara aparecen al instante.
 
 ### `DELETE /api/cameras/{id}/recording`
 
