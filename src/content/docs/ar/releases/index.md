@@ -3,7 +3,7 @@ title: "ملاحظات الإصدار"
 description: "ما الذي قدّمه كل إصدار من HotLoop core وFlow وCascade وHotLoop for CODESYS وTransmitter، وما الذي يأتي في الإصدار التالي، والأحدث أولًا."
 ---
 
-لكل إصدار صفحته الخاصة، كُتبت يوم صدوره. الملاحظة المعلَّمة بعبارة "قادم في الإصدار التالي" تصف إصدارًا لم يصدر بعد، فلا شيء فيها موجود في ما ثبّتَّه. أحدث إصدار من HotLoop core هو 4.25.7، وأحدث إصدار من Flow هو 2.18.5، وأحدث إصدار من Cascade هو 1.6.3.
+لكل إصدار صفحته الخاصة، كُتبت يوم صدوره. الملاحظة المعلَّمة بعبارة "قادم في الإصدار التالي" تصف إصدارًا لم يصدر بعد، فلا شيء فيها موجود في ما ثبّتَّه. أحدث إصدار من HotLoop core هو 4.25.7، وأحدث إصدار من Flow هو 2.18.5، وأحدث إصدار من Cascade هو 1.7.1.
 
 ## HotLoop core
 
@@ -94,6 +94,7 @@ description: "ما الذي قدّمه كل إصدار من HotLoop core وFlow 
 
 ## HotLoop Cascade
 
+- [ملاحظات الإصدار: HotLoop Cascade 1.7.1](/ar/releases/cascade-1-7-1/)
 - [ملاحظات الإصدار: HotLoop Cascade 1.6.3](/ar/releases/cascade-1-6-3/)
 - [ملاحظات الإصدار: HotLoop Cascade 1.6.2](/ar/releases/cascade-1-6-2/)
 - [ملاحظات الإصدار: HotLoop Cascade 1.6.1](/ar/releases/cascade-1-6-1/)

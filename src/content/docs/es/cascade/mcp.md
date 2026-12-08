@@ -3,10 +3,6 @@ title: "El servidor MCP"
 description: "Cascade tiene un servidor MCP que lee y escribe: 91 herramientas, cada una una ruta de la API con su propio manejador, permiso, motivo y fila de auditoría."
 ---
 
-:::note[Incluye lo que viene]
-Esta página también cubre algunas cosas más nuevas que HotLoop Cascade 1.6.3, la última versión. Es posible que parte de ello no esté en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
-:::
-
 MCP funciona en los dos sentidos en Cascade. Esta página tiene las dos mitades. El [servidor](#el-servidor) es donde un agente se conecta a Cascade. El [cliente](#cascade-como-cliente-mcp) es donde un paso de agente dentro de un flujo llama a herramientas de servidores MCP que gestiona otra persona.
 
 ## El servidor

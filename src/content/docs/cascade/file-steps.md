@@ -5,10 +5,6 @@ description: "The steps that read, write, list and move files, build CSV or Exce
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Cascade 1.6.3, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 The file steps (read, write, list, move, delete, build a CSV or Excel file,
 read Excel or a PDF's text, and the trigger for a file that shows up) work in
 one directory, `HOTLOOP_CASCADE_FILES_DIR`, and can't reach anything outside
