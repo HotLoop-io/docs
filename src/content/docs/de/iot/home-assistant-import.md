@@ -11,8 +11,8 @@ Es ist das Lesen einer Datei. Nichts aus der Sicherung läuft. HotLoop behält n
 
 1. Erstellen Sie in Home Assistant ein Backup (Einstellungen, System, Backups) und laden Sie die `.tar` herunter. Ein Backup mit Passwort ist in Ordnung: Halten Sie das Passwort bereit.
 2. Richten Sie Ihre Geräte zuerst auf HotLoop aus, damit es etwas zuzuordnen gibt. Schicken Sie MQTT-Geräte an den Broker von HotLoop ([MQTT-Erkennung](/de/iot/mqtt-discovery/)). Fügen Sie Shellys und Kameras per Adresse hinzu ([Shelly-Geräte](/de/iot/shelly/), [ONVIF-Kameras](/de/iot/onvif/)).
-3. Öffnen Sie in HotLoop Automation rules oder Procedures und wählen Sie Import from Home Assistant, wählen Sie die `.tar` und geben Sie ihr Passwort ein, falls sie eines hat. Über die API ist es `POST /api/import/home-assistant` mit der `.tar` als Anfragekörper ([Die HTTP-API](/de/iot/api/)). Es wird nichts angelegt. Sie erhalten einen Plan und ein Token.
-4. Lesen Sie den Plan. Jede Regel, jedes Skript und jede Szene sagt, was damit geschieht, und jede, die angelegt werden kann, hat ein Kästchen, angekreuzt.
+3. Öffnen Sie in HotLoop Automation rules oder Procedures und wählen Sie Import from Home Assistant. Wählen Sie die `.tar` und geben Sie ihr Passwort ein, falls sie eines hat. Über die API ist es `POST /api/import/home-assistant` mit der `.tar` als Anfragekörper ([Die HTTP-API](/de/iot/api/)). Es wird nichts angelegt. Sie erhalten einen Plan und ein Token.
+4. Lesen Sie den Plan. Jede Regel, jedes Skript und jede Szene sagt, was damit geschieht. Jede, die angelegt werden kann, hat ein Kästchen, angekreuzt.
 5. Entfernen Sie das Häkchen bei allem, was Sie lieber weglassen, und bestätigen Sie. Über die API ist es `POST /api/import/home-assistant/{token}`, mit `skip` für dasselbe.
 
 Sie können erneut importieren, sooft Sie ein Gerät hinzufügen. Ein zweiter Import ersetzt, was der erste angelegt hat, und lässt alles in Ruhe, was jemand von Hand geschrieben hat.
@@ -41,34 +41,33 @@ Aktionen: ein Dienstaufruf auf Entitäten oder auf die Entitäten eines Bereichs
 
 ## Namen und Daten sind die von HotLoop
 
-Home Assistant und HotLoop schreiben manche Dienste und deren Daten unterschiedlich, deshalb wird jeder Aufruf vor dem Ausführen exakt übersetzt: `cover.open_cover` ist `cover.open`, `cover.set_cover_position` ist `cover.set_position`, die Ventildienste entsprechend, und die Helligkeit eines Lichts ist die 0 bis 100 von HotLoop, aus `brightness_pct` unverändert und aus `brightness` (0 bis 255) skaliert und gerundet. Daten, für die der Dienst von HotLoop kein Feld hat (eine Farbe, eine Farbtemperatur, ein Übergang), lassen die Regel ablehnen, weil sie ändern, was das Licht tut. Eine Szene ist der einzige Ort, an dem sie stattdessen weggelassen werden: Die Szene setzt weiterhin Helligkeit und An oder Aus, und die `notes` des Plans sagen, welche Farben sie nicht setzt.
+Home Assistant und HotLoop schreiben manche Dienste und deren Daten unterschiedlich. Jeder Aufruf wird vor dem Ausführen exakt übersetzt. `cover.open_cover` ist `cover.open`. `cover.set_cover_position` ist `cover.set_position`. Die Ventildienste entsprechend. Die Helligkeit eines Lichts ist die 0 bis 100 von HotLoop. Sie kommt aus `brightness_pct` unverändert und aus `brightness` (0 bis 255) skaliert und gerundet. Daten, für die der Dienst von HotLoop kein Feld hat (eine Farbe, eine Farbtemperatur, ein Übergang), lassen die Regel ablehnen. Sie ändern, was das Licht tut. Eine Szene ist der einzige Ort, an dem sie stattdessen weggelassen werden. Die Szene setzt weiterhin Helligkeit und An oder Aus. Die `notes` des Plans sagen, welche Farben sie nicht setzt.
 
 ## Bereiche
 
-Jeder Bereich im Backup wird zu einem Bereich im Anlagenbaum von HotLoop, und die Geräte, die Home Assistant darin hatte, werden dort platziert, sobald sie in HotLoop sind. Das Home-Paket ([Das Home-Paket](/de/iot/home-pack/)) baut für jeden ein Dashboard. Ein Bereich, den HotLoop unter diesem Namen schon hat, wird verbunden, nicht dupliziert. Ein Gerät, das jemand schon platziert hat oder das einem von jemandem platzierten folgt, bleibt, wo es ist. Ein Bereich, in dem noch nichts ist, wird trotzdem angelegt, und der Plan sagt es;
-import again once the devices are in.
+Jeder Bereich im Backup wird zu einem Bereich im Anlagenbaum von HotLoop. Die Geräte, die Home Assistant darin hatte, werden dort platziert, sobald sie in HotLoop sind. Das Home-Paket ([Das Home-Paket](/de/iot/home-pack/)) baut für jeden ein Dashboard. Ein Bereich, den HotLoop unter diesem Namen schon hat, wird verbunden, nicht dupliziert. Ein Gerät, das jemand schon platziert hat oder das einem von jemandem platzierten folgt, bleibt, wo es ist. Ein Bereich, in dem noch nichts ist, wird trotzdem angelegt, und der Plan sagt es. Importieren Sie erneut, sobald die Geräte da sind.
 
 ## Vorlagen
 
-Eine Bedingung oder ein Wert, der als ein einziges `{{ expression }}` geschrieben ist, wird beim Ausführen der Regel in der Ausdruckssprache von HotLoop ausgewertet. Was der Import liest:
+Eine Bedingung oder ein Wert, der als ein einziges `{{ expression }}` geschrieben ist, wird beim Ausführen der Regel ausgewertet. Sie nutzt die Ausdruckssprache von HotLoop. Was der Import liest:
 
-- `states('light.kitchen')`, `is_state('light.kitchen', 'on')`, mit einer Liste von Zuständen, `has_value(...)`, `state_attr(...)`, `is_state_attr(...)` und `states.light.kitchen.state`
+- `states('light.kitchen')` und `is_state('light.kitchen', 'on')`, mit einer Liste von Zuständen. Außerdem `has_value(...)`, `state_attr(...)`, `is_state_attr(...)` und `states.light.kitchen.state`
 - `now()` mit `.hour`, `.minute`, `.day`, `.month`, `.year`, `.weekday()` und `.isoweekday()`
 - `trigger.entity_id`, `trigger.to_state.state` und `trigger.from_state.state`
 - `and`, `or`, `not`, Vergleiche, `in`, `not in`, `is none`, Arithmetik, `~` und `x if y else z`
 - die Filter `float` (mit einem Standardwert), `int`, `round`, `abs`, `lower`, `upper`, `string` und `length`
 
-Jede Entität in einer Vorlage wird offen benannt, sodass der Plan sagen kann, welche HotLoop-Entität aus jeder geworden ist. Ein Wert in einem Dienstaufruf, der eine ganze Vorlage ist (`brightness: "{{ states('sensor.lux') | int }}"`), wird beim Ausführen des Schritts ausgewertet.
+Jede Entität in einer Vorlage wird offen benannt. Der Plan kann sagen, welche HotLoop-Entität aus jeder geworden ist. Ein Wert in einem Dienstaufruf kann eine ganze Vorlage sein (`brightness: "{{ states('sensor.lux') | int }}"`). Er wird beim Ausführen des Schritts ausgewertet.
 
 ## Choose, if und repeat
 
-Die Sequenz von HotLoop läuft von oben nach unten, also wird ein Zweig aus dem gebaut, was sie hat. Die Bedingungen werden einmal ausgewertet, am Schritt, in der Reihenfolge, in der Home Assistant sie auswertet. Jeder Zweig wird zu einem kleinen eigenen Skript, `<rule>_b1`, `<rule>_b2`, und der Schritt ruft jedes auf und wartet darauf, wobei nur dem gewählten Zweig gesagt wird, loszulaufen. Ein Zweig, der ändert, was eine spätere Bedingung liest, kann keinen zweiten Zweig wählen. Die Skripte werden mit der Regel angelegt, tragen die Markierung des Imports und werden vom nächsten Import mit allem anderen ersetzt.
+Die Sequenz von HotLoop läuft von oben nach unten, also wird ein Zweig aus dem gebaut, was sie hat. Die Bedingungen werden einmal ausgewertet, am Schritt, in der Reihenfolge, in der Home Assistant sie auswertet. Jeder Zweig wird zu einem kleinen eigenen Skript, `<rule>_b1`, `<rule>_b2`. Der Schritt ruft jedes auf und wartet darauf. Nur dem gewählten Zweig wird gesagt, loszulaufen. Ein Zweig, der ändert, was eine spätere Bedingung liest, kann keinen zweiten Zweig wählen. Die Skripte werden mit der Regel angelegt und tragen die Markierung des Imports. Der nächste Import ersetzt sie mit allem anderen.
 
 Ein `repeat` mit einer Anzahl wird so oft ausgeschrieben, bis zu 20 Mal.
 
 ## Zonen
 
-In eine Zone zu kommen heißt, dass der Zustand der Person zur Zone wird, und sie zu verlassen heißt, dass er sich davon ändert (PRESENCE.md). Die Person in HotLoop befindet sich in der kleinsten Zone, die das Telefon enthält, sodass eine Person, die eine Zone innerhalb einer anderen betritt, nach dieser Lesart die größere verlassen hat, und der Plan sagt es. Eine Zone, die HotLoop noch nicht hat, lässt die Regel warten.
+In eine Zone zu kommen heißt, dass der Zustand der Person zur Zone wird, und sie zu verlassen heißt, dass er sich davon ändert (PRESENCE.md). Die Person in HotLoop befindet sich in der kleinsten Zone, die das Telefon enthält. Eine Person, die eine Zone innerhalb einer anderen betritt, hat nach dieser Lesart die größere verlassen. Der Plan sagt es. Eine Zone, die HotLoop noch nicht hat, lässt die Regel warten.
 
 ## Was nicht geraten wird
 
@@ -86,7 +85,7 @@ Eine Regel kommt scharf geschaltet an, es sei denn, Home Assistant hatte sie aus
 
 ## Geschützte Sicherungen
 
-Ein mit einem Passwort erstelltes Backup ist verschlüsselt, und HotLoop liest es mit diesem Passwort: SecureTar in den Versionen 1, 2 und 3, also jedes Backup, das Home Assistant je geschrieben hat. Senden Sie das Passwort mit der Datei (der Dialog hat ein Feld dafür; über die API ist es der Header `X-Backup-Password`). Es öffnet die Datei und wird nirgends gespeichert. Ein falsches Passwort wird ausdrücklich abgelehnt, bevor irgendetwas gelesen wird.
+Ein mit einem Passwort erstelltes Backup ist verschlüsselt. HotLoop liest es mit diesem Passwort. Es liest SecureTar in den Versionen 1, 2 und 3, also jedes Backup, das Home Assistant je geschrieben hat. Senden Sie das Passwort mit der Datei. Der Dialog hat ein Feld dafür. Über die API ist es der Header `X-Backup-Password`. Das Passwort öffnet die Datei und wird nirgends gespeichert. Ein falsches Passwort wird ausdrücklich abgelehnt, bevor irgendetwas gelesen wird.
 
 ## Rechte
 

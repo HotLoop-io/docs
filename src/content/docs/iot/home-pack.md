@@ -47,35 +47,23 @@ thing the home has, and none for what it does not:
 Energy sensors that are in no room are on this screen, not on Other.
 
 **Cameras** (`home_cameras`), when a camera is set to be recorded
-([ONVIF cameras](/iot/onvif/#recording-to-the-node)): a picture of each camera that is connected,
-fetched from this node's own snapshot route and refreshed every five seconds, then a
-Motion card and a People card with the sensor of each camera, so the screen shows who is being seen now and a rule can start
-on it. A camera that is in a room has its sensors on that room's screen too.
+([ONVIF cameras](/iot/onvif/#recording-to-the-node)). It holds a picture of each connected camera, fetched from this node's own snapshot route and refreshed every five seconds. It also holds a Motion card and a People card with the sensor of each camera. The screen shows who is being seen now, and a rule can start on it. A camera that is in a room has its sensors on that room's screen too.
 
 **Other** (`home_other`): entities in no area. Put a device in a room and run
 the pack again.
 
 ## Scenes
 
-A scene is how the home looks at one moment, kept so it can be put back: Good
-night, Movie, I'm home.
+A scene is how the home looks at one moment, kept so it can be put back. Examples: Good night, Movie, I'm home.
 
 ```
 POST /api/scenes/capture
 {"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
 ```
 
-That makes the script `scene_good_night`, which sets each of those back to
-what it is now: lights on at their brightness or off, switches, fans at their
-speed, locks, covers and valves open, closed or at a position
-([The HTTP API](/iot/api/)). The next run of the pack puts its
-button on the Home screen, and saying its name runs it. It is a script like
-any other, so each write it makes goes through the write gate as
-`script:scene_good_night`.
+That makes the script `scene_good_night`, which sets each of those back to what it is now. Lights come back on at their brightness, or off. Switches, fans at their speed and locks come back too. Covers and valves return open, closed or at a position ([The HTTP API](/iot/api/)). The next run of the pack puts its button on the Home screen. Saying its name runs it. It is a script like any other. Each write it makes goes through the write gate as `script:scene_good_night`.
 
-A scene is kept whole or not at all. A state that is unknown, a bad reading, a
-sensor: the capture is refused and says which, rather than making a scene that
-runs with something left out. Capturing the same name again replaces the scene
+A scene is kept whole or not at all. A state that is unknown, a bad reading, a sensor: the capture is refused and says which. It never makes a scene that runs with something left out. Capturing the same name again replaces the scene
 with how the home is now. A script of that id that somebody wrote by hand is
 never replaced.
 

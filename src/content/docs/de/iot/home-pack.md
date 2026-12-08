@@ -42,22 +42,22 @@ Eine Karte fasst zwölf Entitäten, und ein Raum mit mehr bekommt eine weitere K
 
 Energiesensoren, die in keinem Raum sind, stehen auf diesem Bildschirm, nicht unter Other.
 
-**Cameras** (`home_cameras`), wenn eine Kamera zur Aufzeichnung eingestellt ist ([ONVIF-Kameras](/de/iot/onvif/#auf-dem-knoten-aufzeichnen)): ein Bild jeder verbundenen Kamera, von der Snapshot-Route des Knotens selbst geholt und alle fünf Sekunden aktualisiert, dann eine Motion-Karte und eine People-Karte mit dem Sensor jeder Kamera, sodass der Bildschirm zeigt, wer gerade gesehen wird, und eine Regel darauf starten kann. Eine Kamera, die in einem Raum ist, hat ihre Sensoren auch auf dem Bildschirm dieses Raums.
+**Cameras** (`home_cameras`), wenn eine Kamera zur Aufzeichnung eingestellt ist ([ONVIF-Kameras](/de/iot/onvif/#auf-dem-knoten-aufzeichnen)). Er enthält ein Bild jeder verbundenen Kamera, von der Snapshot-Route des Knotens selbst geholt und alle fünf Sekunden aktualisiert. Er enthält außerdem eine Motion-Karte und eine People-Karte mit dem Sensor jeder Kamera. Der Bildschirm zeigt, wer gerade gesehen wird, und eine Regel kann darauf starten. Eine Kamera, die in einem Raum ist, hat ihre Sensoren auch auf dem Bildschirm dieses Raums.
 
 **Andere** (`home_other`): Entitäten ohne Bereich. Ordnen Sie ein Gerät einem Raum zu und führen Sie das Paket erneut aus.
 
 ## Szenen
 
-Eine Szene ist, wie das Zuhause in einem Moment aussieht, festgehalten, damit sie wiederhergestellt werden kann: Gute Nacht, Film, Ich bin zu Hause.
+Eine Szene ist, wie das Zuhause in einem Moment aussieht, festgehalten, damit sie wiederhergestellt werden kann. Beispiele: Gute Nacht, Film, Ich bin zu Hause.
 
 ```
 POST /api/scenes/capture
 {"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
 ```
 
-Daraus entsteht das Skript `scene_good_night`, das jedes davon auf den Stand von jetzt zurücksetzt: Lichter an mit ihrer Helligkeit oder aus, Schalter, Ventilatoren mit ihrer Drehzahl, Schlösser, Abdeckungen und Ventile offen, geschlossen oder auf einer Position ([Die HTTP-API](/de/iot/api/)). Der nächste Lauf des Pakets legt seine Schaltfläche auf den Home-Bildschirm, und seinen Namen zu sagen führt es aus. Es ist ein Skript wie jedes andere, sodass jeder Schreibvorgang, den es macht, als `script:scene_good_night` durch das Schreib-Gate geht.
+Daraus entsteht das Skript `scene_good_night`, das jedes davon auf den Stand von jetzt zurücksetzt. Lichter kommen mit ihrer Helligkeit wieder an, oder aus. Schalter, Ventilatoren mit ihrer Drehzahl und Schlösser kommen ebenfalls zurück. Abdeckungen und Ventile kehren offen, geschlossen oder auf einer Position zurück ([Die HTTP-API](/de/iot/api/)). Der nächste Lauf des Pakets legt seine Schaltfläche auf den Home-Bildschirm. Seinen Namen zu sagen führt es aus. Es ist ein Skript wie jedes andere. Jeder Schreibvorgang, den es macht, geht als `script:scene_good_night` durch das Schreib-Gate.
 
-Eine Szene wird ganz oder gar nicht gespeichert. Ein unbekannter Zustand, eine schlechte Messung, ein Sensor: Die Aufnahme wird abgelehnt und sagt, welcher, statt eine Szene zu machen, die mit etwas Ausgelassenem läuft. Dasselbe noch einmal aufzunehmen ersetzt die Szene durch den jetzigen Stand des Zuhauses. Ein Skript mit dieser ID, das jemand von Hand geschrieben hat, wird nie ersetzt.
+Eine Szene wird ganz oder gar nicht gespeichert. Ein unbekannter Zustand, eine schlechte Messung, ein Sensor: Die Aufnahme wird abgelehnt und sagt, welcher. Sie macht nie eine Szene, die mit etwas Ausgelassenem läuft. Dasselbe noch einmal aufzunehmen ersetzt die Szene durch den jetzigen Stand des Zuhauses. Ein Skript mit dieser ID, das jemand von Hand geschrieben hat, wird nie ersetzt.
 
 ## Erneut ausführen
 

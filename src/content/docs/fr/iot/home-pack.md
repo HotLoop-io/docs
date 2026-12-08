@@ -42,22 +42,22 @@ Une carte contient douze entités, et une pièce qui en a plus reçoit une autre
 
 Les capteurs d'énergie qui ne sont dans aucune pièce se trouvent sur cet écran, et non dans Other.
 
-**Cameras** (`home_cameras`), quand une caméra est configurée pour enregistrer ([Caméras ONVIF](/fr/iot/onvif/#enregistrer-sur-le-nœud)) : une image de chaque caméra connectée, tirée de la route d'instantané du nœud lui-même et actualisée toutes les cinq secondes, puis une carte Motion et une carte People avec le capteur de chaque caméra, si bien que l'écran montre qui est vu maintenant et qu'une règle peut démarrer dessus. Une caméra située dans une pièce a aussi ses capteurs sur l'écran de cette pièce.
+**Cameras** (`home_cameras`), quand une caméra est configurée pour enregistrer ([Caméras ONVIF](/fr/iot/onvif/#enregistrer-sur-le-nœud)). Il contient une image de chaque caméra connectée, tirée de la route d'instantané du nœud lui-même et actualisée toutes les cinq secondes. Il contient aussi une carte Motion et une carte People avec le capteur de chaque caméra. L'écran montre qui est vu maintenant, et une règle peut démarrer dessus. Une caméra située dans une pièce a aussi ses capteurs sur l'écran de cette pièce.
 
 **Autres** (`home_other`) : les entités sans zone. Mettez un appareil dans une pièce et relancez le pack.
 
 ## Scènes
 
-Une scène est l'état de la maison à un instant donné, conservé pour pouvoir le rétablir : Bonne nuit, Film, Je suis rentré.
+Une scène est l'état de la maison à un instant donné, conservé pour pouvoir le rétablir. Exemples : Bonne nuit, Film, Je suis rentré.
 
 ```
 POST /api/scenes/capture
 {"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
 ```
 
-Cela crée le script `scene_good_night`, qui remet chacun de ceux-là dans l'état où il est maintenant : lumières allumées à leur luminosité ou éteintes, interrupteurs, ventilateurs à leur vitesse, serrures, ouvrants et vannes ouverts, fermés ou à une position ([L'API HTTP](/fr/iot/api/)). La prochaine exécution du pack met son bouton sur l'écran Home, et dire son nom l'exécute. C'est un script comme un autre, donc chaque écriture qu'il fait passe par la porte d'écriture sous le nom `script:scene_good_night`.
+Cela crée le script `scene_good_night`, qui remet chacun de ceux-là dans l'état où il est maintenant. Les lumières reviennent allumées à leur luminosité, ou éteintes. Les interrupteurs, les ventilateurs à leur vitesse et les serrures reviennent aussi. Les ouvrants et les vannes reviennent ouverts, fermés ou à une position ([L'API HTTP](/fr/iot/api/)). La prochaine exécution du pack met son bouton sur l'écran Home. Dire son nom l'exécute. C'est un script comme un autre. Chaque écriture qu'il fait passe par la porte d'écriture sous le nom `script:scene_good_night`.
 
-Une scène est conservée entière ou pas du tout. Un état inconnu, une mauvaise lecture, un capteur : la capture est refusée et dit lequel, plutôt que de faire une scène qui s'exécute avec quelque chose d'omis. Capturer de nouveau le même nom remplace la scène par l'état actuel de la maison. Un script de cet id qu'une personne a écrit à la main n'est jamais remplacé.
+Une scène est conservée entière ou pas du tout. Un état inconnu, une mauvaise lecture, un capteur : la capture est refusée et dit lequel. Elle ne fait jamais une scène qui s'exécute avec quelque chose d'omis. Capturer de nouveau le même nom remplace la scène par l'état actuel de la maison. Un script de cet id qu'une personne a écrit à la main n'est jamais remplacé.
 
 ## Le relancer
 

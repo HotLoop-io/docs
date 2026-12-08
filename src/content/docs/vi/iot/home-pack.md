@@ -42,22 +42,22 @@ Một thẻ chứa mười hai thực thể, và phòng có nhiều hơn sẽ c�
 
 Các cảm biến năng lượng không thuộc phòng nào nằm trên màn hình này, không phải ở Other.
 
-**Cameras** (`home_cameras`), khi một camera được đặt để ghi hình ([Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút)): một hình ảnh của mỗi camera đang kết nối, lấy từ route ảnh chụp của chính nút này và làm mới mỗi năm giây, rồi một thẻ Motion và một thẻ People với cảm biến của từng camera, nên màn hình cho thấy ai đang được nhìn thấy lúc này và một quy tắc có thể chạy theo đó. Camera nằm trong một phòng cũng có cảm biến trên màn hình của phòng đó.
+**Cameras** (`home_cameras`), khi một camera được đặt để ghi hình ([Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút)). Nó chứa một hình ảnh của mỗi camera đang kết nối, lấy từ route ảnh chụp của chính nút này và làm mới mỗi năm giây. Nó cũng chứa một thẻ Motion và một thẻ People với cảm biến của từng camera. Màn hình cho thấy ai đang được nhìn thấy lúc này và một quy tắc có thể chạy theo đó. Camera nằm trong một phòng cũng có cảm biến trên màn hình của phòng đó.
 
 **Khác** (`home_other`): thực thể không thuộc khu vực nào. Đặt một thiết bị vào phòng rồi chạy lại gói.
 
 ## Cảnh
 
-Một cảnh là diện mạo của ngôi nhà ở một thời điểm, được lưu để có thể đặt lại: Chúc ngủ ngon, Xem phim, Tôi về nhà.
+Một cảnh là diện mạo của ngôi nhà ở một thời điểm, được lưu để có thể đặt lại. Ví dụ: Chúc ngủ ngon, Xem phim, Tôi về nhà.
 
 ```
 POST /api/scenes/capture
 {"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
 ```
 
-Việc đó tạo script `scene_good_night`, đặt từng thứ trong số đó về đúng trạng thái hiện giờ: đèn bật với độ sáng của chúng hoặc tắt, công tắc, quạt ở tốc độ của chúng, khóa, mái che và van mở, đóng hoặc ở một vị trí ([API HTTP](/vi/iot/api/)). Lần chạy tiếp theo của gói đặt nút của nó lên màn hình Home, và nói tên nó sẽ chạy nó. Nó là một script như mọi script khác, nên mỗi lần ghi nó thực hiện đều đi qua cổng ghi dưới tên `script:scene_good_night`.
+Việc đó tạo script `scene_good_night`, đặt từng thứ trong số đó về đúng trạng thái hiện giờ. Đèn trở lại bật với độ sáng của chúng, hoặc tắt. Công tắc, quạt ở tốc độ của chúng và khóa cũng trở lại. Mái che và van trở lại mở, đóng hoặc ở một vị trí ([API HTTP](/vi/iot/api/)). Lần chạy tiếp theo của gói đặt nút của nó lên màn hình Home. Nói tên nó sẽ chạy nó. Nó là một script như mọi script khác. Mỗi lần ghi nó thực hiện đều đi qua cổng ghi dưới tên `script:scene_good_night`.
 
-Một cảnh được lưu trọn vẹn hoặc không lưu. Một trạng thái không rõ, một lần đọc xấu, một cảm biến: việc chụp bị từ chối và nói rõ là cái nào, thay vì tạo ra một cảnh chạy mà thiếu thứ gì. Chụp lại cùng tên sẽ thay cảnh bằng trạng thái hiện tại của ngôi nhà. Script mang id đó do người viết tay thì không bao giờ bị thay.
+Một cảnh được lưu trọn vẹn hoặc không lưu. Một trạng thái không rõ, một lần đọc xấu, một cảm biến: việc chụp bị từ chối và nói rõ là cái nào. Nó không bao giờ tạo ra một cảnh chạy mà lặng lẽ thiếu thứ gì. Chụp lại cùng tên sẽ thay cảnh bằng trạng thái hiện tại của ngôi nhà. Script mang id đó do người viết tay thì không bao giờ bị thay.
 
 ## Chạy lại
 

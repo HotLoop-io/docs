@@ -224,7 +224,7 @@ Lo comprobamos generando los dos charts lado a lado. El paso 1 es su camino de v
 - **Los tags OPC UA que importó conservan el tipo con el que se importaron.** Discover tags llamaba float a todos los nodos. Ahora lee el tipo real de cada nodo, pero los tags importados antes conservan `float`, y el propio servidor OPC UA de HotLoop publica un tag con su tipo declarado, así que un tag de texto llega a Ignition como `Bad_TypeMismatch`. Declare sus tags de texto como `string`.
 - **Edge publish tiene ahora un bloque de valores.** Si lo puso por `extraEnv`, páselo a `edgePublish:` y quite las variables, o quedan puestos dos veces.
 - **El servidor OPC UA dice `HotLoop`** como fabricante, donde versiones anteriores usaban otro nombre de fabricante. Si un cliente o un script de inventario compara con esa cadena, cámbielo antes de que deje de coincidir.
-- **La licencia.** Las condiciones cambiaron después de 4.3.1. Las actuales están en [la página de Licencia]({{LICENSE_URL}}).
+- **La licencia.** Las condiciones cambiaron después de 4.3.1. Las actuales están en [la página de Licencia](/license/).
 
 ### Cambios de la API desde 4.3.1
 

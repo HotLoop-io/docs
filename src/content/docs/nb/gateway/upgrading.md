@@ -224,7 +224,7 @@ Vi sjekket det ved å gjengi begge chartene side om side. Steg 1 er veien din ti
 - **OPC UA-tagger du importerte, beholder typen de ble importert med.** Discover tags kalte hver node en float. Den leser nå hver nodes virkelige type, men tagger importert før beholder `float`, og HotLoops egen OPC UA-server publiserer en tagg med den deklarerte typen, så en teksttagg kommer til Ignition som `Bad_TypeMismatch`. Deklarer teksttaggene dine som `string`.
 - **Edge publish har nå en verdiblokk.** Hvis du satte den gjennom `extraEnv`, flytt den til `edgePublish:` og fjern variablene, ellers er de satt to ganger.
 - **OPC UA-serveren oppgir `HotLoop`** som produsent, der tidligere versjoner brukte et annet produsentnavn. Hvis en klient eller et inventarskript matcher på den strengen, endre det før det slutter å matche.
-- **Lisensen.** Vilkårene endret seg etter 4.3.1. De gjeldende står på [lisenssiden]({{LICENSE_URL}}).
+- **Lisensen.** Vilkårene endret seg etter 4.3.1. De gjeldende står på [lisenssiden](/license/).
 
 ### API-endringer fra 4.3.1
 

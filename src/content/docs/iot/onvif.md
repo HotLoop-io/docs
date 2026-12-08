@@ -53,10 +53,7 @@ HotLoop subscribes to the camera's event service and keeps the subscription aliv
 
 ## Recording to the node
 
-A camera can be recorded to the node's own disk, with nothing sent anywhere. Set
-one to record and the node opens the camera's stream (RTSP, over TCP, H.264 or
-H.265) and writes MP4 files as it came: no ffmpeg, no transcoding, so a camera
-costs the node the network it uses and the disk it fills.
+A camera can be recorded to the node's own disk, with nothing sent anywhere. Set one to record and the node opens the camera's stream (RTSP, over TCP, H.264 or H.265). It writes MP4 files as the stream arrives. There is no ffmpeg and no transcoding. A camera costs the node the network it uses and the disk it fills.
 
 ```
 PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
@@ -64,21 +61,13 @@ PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post
 
 | Setting | Means |
 |---|---|
-| `mode` `events` | a clip for each motion or person event, with `pre_seconds` from before it began and `post_seconds` after it ended |
+| `mode` `events` | a clip for each motion or person event, with `pre_seconds` before and `post_seconds` after |
 | `mode` `continuous` | everything, in files of `segment_seconds` |
 | `retention_days` | how long clips are kept |
 | `max_gb` | the most this camera's clips take on the disk; the oldest go first |
 | `profile` | which of the camera's profiles; left out, its largest H.264 or H.265 picture |
 
-A clip is a fragmented MP4: it plays in a browser's player, VLC and any phone, and a
-clip that is cut short by a crash or a full disk plays up to where it stopped. A
-clip begins on a key frame, so the seconds before an event start at the key frame
-before them. A person who walks in during motion makes the clip a person's, and a
-camera that sees motion all night makes a clip every ten minutes, not one file.
-Clips are under `HOTLOOP_RECORDINGS_DIR` (`/data/recordings`, its own volume in the
-charts), a folder for each camera and then the date. List them with
-`GET /api/cameras/{id}/clips`, play one at `/api/camera-clips/{clip}/video`, ask for
-one now with `POST /api/cameras/{id}/record`.
+A clip is a fragmented MP4. It plays in a browser's player, VLC and any phone. A clip cut short by a crash or a full disk plays to where it stopped. A clip begins on a key frame. The seconds before an event start at the key frame before them. A person who walks in during motion makes the clip a person's. A camera that sees motion all night makes a clip every ten minutes, not one file. Clips are under `HOTLOOP_RECORDINGS_DIR`, which is `/data/recordings` in its own volume in the charts. Each camera has a folder, and then the date. List them with `GET /api/cameras/{id}/clips`. Play one at `/api/camera-clips/{clip}/video`. Ask for one now with `POST /api/cameras/{id}/record`.
 
 ### Events start flows
 
@@ -94,16 +83,10 @@ starts the moment the camera says it:
 ```
 
 The sensor's `clip` attribute is the clip being written, so a flow can carry it in a
-message. The camera's own names for these events are matched on what they say:
-`CellMotionDetector/Motion` and `MotionAlarm` are motion, and topics with `Person`,
-`People` or `Human` in them are a person. A tamper, a vehicle, a face or an animal is
+message. The camera's own names for these events are matched on what they say. `CellMotionDetector/Motion` and `MotionAlarm` are motion. Topics with `Person`, `People` or `Human` in them are a person. A tamper, a vehicle, a face or an animal is
 not either.
 
-The Cameras screen (Plant group) lists the recorded cameras with what each is seeing
-now, asks for a clip, changes or stops a camera's recording, lists its clips and plays
-one in the page. Its words are in all 14 languages. The agent tool `record_camera_now`
-asks for a clip, and `set_camera_recording`, `delete_camera_recording`, `list_cameras`
-and `list_camera_clips` do the rest. The [home pack](/iot/home-pack/) puts a picture and
+The Cameras screen (Plant group) lists the recorded cameras with what each is seeing now. It asks for a clip, changes or stops a camera's recording, and lists its clips. It plays one in the page. Its words are in all 14 languages. The agent tool `record_camera_now` asks for a clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` and `list_camera_clips` do the rest. The [home pack](/iot/home-pack/) puts a picture and
 the sensors of each camera on a Cameras screen of its own.
 
 ### Where it keeps them
@@ -114,7 +97,4 @@ the sensors of each camera on a Cameras screen of its own.
 | `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | where the clips are. In the Helm charts it is its own volume (`recordings.persistence`, 50Gi) |
 
 Recording is written the way the stream arrives. A camera that sends B-frames is
-timed from its own stamps, so the clip plays in order. The node reads the camera's
-stream over TCP, so it goes through NAT and Flux like any other connection to the
-camera. A camera that drops its stream is opened again, 2 seconds later and then
-longer, up to a minute.
+timed from its own stamps, so the clip plays in order. The node reads the camera's stream over TCP. It goes through NAT and Flux like any other connection to the camera. A camera that drops its stream is opened again after 2 seconds, then after longer, up to a minute.

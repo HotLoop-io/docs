@@ -47,7 +47,7 @@ HotLoop đăng ký dịch vụ sự kiện của camera và giữ đăng ký lu�
 
 ## Ghi hình vào nút
 
-Một camera có thể được ghi vào chính ổ đĩa của nút, mà không gửi gì đi đâu. Đặt một camera để ghi hình và nút mở luồng của camera (RTSP, qua TCP, H.264 hoặc H.265) rồi ghi các tệp MP4 đúng như nó đến: không ffmpeg, không chuyển mã, nên một camera chỉ tốn của nút phần mạng nó dùng và phần đĩa nó lấp đầy.
+Một camera có thể được ghi vào chính ổ đĩa của nút, mà không gửi gì đi đâu. Đặt một camera để ghi hình và nút mở luồng của camera (RTSP, qua TCP, H.264 hoặc H.265). Nó ghi các tệp MP4 đúng như luồng đến. Không có ffmpeg và không chuyển mã. Một camera chỉ tốn của nút phần mạng nó dùng và phần đĩa nó lấp đầy.
 
 ```
 PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
@@ -55,13 +55,13 @@ PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post
 
 | Cài đặt | Ý nghĩa |
 |---|---|
-| `mode` `events` | một clip cho mỗi sự kiện chuyển động hoặc người, với `pre_seconds` từ trước khi nó bắt đầu và `post_seconds` sau khi nó kết thúc |
+| `mode` `events` | một clip cho mỗi sự kiện chuyển động hoặc người, với `pre_seconds` trước và `post_seconds` sau |
 | `mode` `continuous` | mọi thứ, trong các tệp dài `segment_seconds` |
 | `retention_days` | thời gian lưu giữ các clip |
 | `max_gb` | mức tối đa các clip của camera này chiếm trên đĩa; clip cũ nhất đi trước |
 | `profile` | dùng hồ sơ nào của camera; bỏ trống thì là hình H.264 hoặc H.265 lớn nhất của nó |
 
-Một clip là MP4 phân mảnh: nó phát được trong trình phát của trình duyệt, trong VLC và trên mọi điện thoại, và một clip bị cắt do sự cố hoặc đầy đĩa phát đến chỗ nó dừng. Một clip bắt đầu ở một key frame, nên những giây trước một sự kiện bắt đầu từ key frame đứng trước chúng. Một người bước vào trong lúc có chuyển động biến clip thành clip người, và một camera thấy chuyển động suốt đêm tạo một clip mỗi mười phút, không phải một tệp. Các clip nằm dưới `HOTLOOP_RECORDINGS_DIR` (`/data/recordings`, một volume riêng trong các chart), mỗi camera một thư mục rồi đến ngày. Liệt kê chúng bằng `GET /api/cameras/{id}/clips`, phát một clip tại `/api/camera-clips/{clip}/video`, yêu cầu một clip ngay bằng `POST /api/cameras/{id}/record`.
+Một clip là MP4 phân mảnh. Nó phát được trong trình phát của trình duyệt, trong VLC và trên mọi điện thoại. Một clip bị cắt do sự cố hoặc đầy đĩa phát đến chỗ nó dừng. Một clip bắt đầu ở một key frame. Những giây trước một sự kiện bắt đầu từ key frame đứng trước chúng. Một người bước vào trong lúc có chuyển động biến clip thành clip người. Một camera thấy chuyển động suốt đêm tạo một clip mỗi mười phút, không phải một tệp. Các clip nằm dưới `HOTLOOP_RECORDINGS_DIR`, tức là `/data/recordings` trong một volume riêng trong các chart. Mỗi camera có một thư mục, rồi đến ngày. Liệt kê chúng bằng `GET /api/cameras/{id}/clips`. Phát một clip tại `/api/camera-clips/{clip}/video`. Yêu cầu một clip ngay bằng `POST /api/cameras/{id}/record`.
 
 ### Sự kiện khởi động luồng
 
@@ -73,9 +73,9 @@ Mỗi camera được ghi có hai cảm biến, `binary_sensor.<camera>_motion` 
  "actions":[{"type":"log_event","params":{"message":"someone is at the porch"}}]}
 ```
 
-Thuộc tính `clip` của cảm biến là clip đang được ghi, nên một luồng có thể mang nó trong một thông điệp. Tên riêng của camera cho các sự kiện này được nhận diện theo nội dung của chúng: `CellMotionDetector/Motion` và `MotionAlarm` là chuyển động, còn các topic có `Person`, `People` hoặc `Human` là người. Phá hoại, phương tiện, khuôn mặt hay động vật đều không phải cái nào trong hai.
+Thuộc tính `clip` của cảm biến là clip đang được ghi, nên một luồng có thể mang nó trong một thông điệp. Tên riêng của camera cho các sự kiện này được nhận diện theo nội dung của chúng. `CellMotionDetector/Motion` và `MotionAlarm` là chuyển động. Các topic có `Person`, `People` hoặc `Human` là người. Phá hoại, phương tiện, khuôn mặt hay động vật đều không phải cái nào trong hai.
 
-Màn hình Cameras (nhóm Plant) liệt kê các camera được ghi cùng điều mỗi camera đang thấy, yêu cầu một clip, đổi hoặc dừng việc ghi của một camera, liệt kê các clip của nó và phát một clip ngay trong trang. Các dòng chữ của nó có đủ 14 ngôn ngữ. Công cụ tác tử `record_camera_now` yêu cầu một clip, còn `set_camera_recording`, `delete_camera_recording`, `list_cameras` và `list_camera_clips` lo phần còn lại. [Gói nhà](/vi/iot/home-pack/) đặt một hình ảnh và các cảm biến của mỗi camera lên một màn hình Cameras riêng.
+Màn hình Cameras (nhóm Plant) liệt kê các camera được ghi cùng điều mỗi camera đang thấy. Nó yêu cầu một clip, đổi hoặc dừng việc ghi của một camera, và liệt kê các clip của nó. Nó phát một clip ngay trong trang. Các dòng chữ của nó có đủ 14 ngôn ngữ. Công cụ tác tử `record_camera_now` yêu cầu một clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` và `list_camera_clips` lo phần còn lại. [Gói nhà](/vi/iot/home-pack/) đặt một hình ảnh và các cảm biến của mỗi camera lên một màn hình Cameras riêng.
 
 ### Nơi lưu giữ
 
@@ -84,4 +84,4 @@ Màn hình Cameras (nhóm Plant) liệt kê các camera được ghi cùng đi�
 | `HOTLOOP_RECORDINGS_ENABLED` | `true` | bộ ghi; nó không làm gì cho đến khi một camera được đặt để ghi hình |
 | `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | nơi chứa các clip. Trong các chart Helm, đó là một volume riêng (`recordings.persistence`, 50Gi) |
 
-Bản ghi được viết đúng như luồng đến. Camera gửi B-frame được định thời theo các dấu thời gian của chính nó, nên clip phát đúng thứ tự. Nút đọc luồng của camera qua TCP, nên nó đi qua NAT và Flux như mọi kết nối khác tới camera. Camera mất luồng được mở lại sau 2 giây rồi lâu dần, tối đa một phút.
+Bản ghi được viết đúng như luồng đến. Camera gửi B-frame được định thời theo các dấu thời gian của chính nó, nên clip phát đúng thứ tự. Nút đọc luồng của camera qua TCP. Nó đi qua NAT và Flux như mọi kết nối khác tới camera. Camera mất luồng được mở lại sau 2 giây rồi sau lâu hơn, tối đa một phút.

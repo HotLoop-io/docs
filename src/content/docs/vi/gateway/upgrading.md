@@ -224,7 +224,7 @@ Chúng tôi đã kiểm tra điều đó bằng cách render hai chart cạnh nh
 - **Tag OPC UA bạn đã nhập giữ kiểu lúc nhập.** Khám phá tag từng coi mọi nút là float. Giờ nó đọc kiểu thật của từng nút, nhưng tag nhập trước đó vẫn giữ `float`, và máy chủ OPC UA của chính HotLoop phát hành một tag theo kiểu đã khai báo, nên một tag văn bản tới Ignition dưới dạng `Bad_TypeMismatch`. Hãy khai báo các tag văn bản là `string`.
 - **Edge publish giờ có khối giá trị.** Nếu bạn đặt nó qua `extraEnv`, hãy chuyển sang `edgePublish:` và bỏ các biến, nếu không chúng bị đặt hai lần.
 - **Máy chủ OPC UA nói `HotLoop`** là nhà sản xuất, trong khi các bản trước dùng một tên nhà sản xuất khác. Nếu một client hay script kiểm kê so khớp chuỗi đó, hãy đổi trước khi nó thôi khớp.
-- **Giấy phép.** Điều khoản đã thay đổi sau 4.3.1. Điều khoản hiện hành nằm ở [trang Giấy phép]({{LICENSE_URL}}).
+- **Giấy phép.** Điều khoản đã thay đổi sau 4.3.1. Điều khoản hiện hành nằm ở [trang Giấy phép](/license/).
 
 ### Thay đổi API từ 4.3.1
 

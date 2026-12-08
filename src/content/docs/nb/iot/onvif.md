@@ -47,7 +47,7 @@ HotLoop abonnerer på kameraets hendelsestjeneste og holder abonnementet i live.
 
 ## Ta opp på noden
 
-Et kamera kan tas opp til nodens egen disk, uten at noe sendes noe sted. Sett ett til å ta opp, så åpner noden kameraets strøm (RTSP, over TCP, H.264 eller H.265) og skriver MP4-filer slik den kommer: ingen ffmpeg, ingen transkoding, så et kamera koster noden nettverket det bruker og disken det fyller.
+Et kamera kan tas opp til nodens egen disk, uten at noe sendes noe sted. Sett ett til å ta opp, så åpner noden kameraets strøm (RTSP, over TCP, H.264 eller H.265). Den skriver MP4-filer slik strømmen kommer. Det er ingen ffmpeg og ingen transkoding. Et kamera koster noden nettverket det bruker og disken det fyller.
 
 ```
 PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
@@ -55,13 +55,13 @@ PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post
 
 | Innstilling | Betyr |
 |---|---|
-| `mode` `events` | ett klipp for hver bevegelses- eller personhendelse, med `pre_seconds` fra før den begynte og `post_seconds` etter at den sluttet |
+| `mode` `events` | ett klipp for hver bevegelses- eller personhendelse, med `pre_seconds` før og `post_seconds` etter |
 | `mode` `continuous` | alt, i filer på `segment_seconds` |
 | `retention_days` | hvor lenge klippene oppbevares |
 | `max_gb` | det meste klippene fra dette kameraet tar på disken; de eldste går først |
 | `profile` | hvilken av kameraets profiler; utelatt er det det største H.264- eller H.265-bildet |
 
-Et klipp er en fragmentert MP4: det spilles i nettleserens spiller, i VLC og på enhver telefon, og et klipp som et krasj eller en full disk avbrøt, spilles til der det stoppet. Et klipp begynner på en key frame, så sekundene før en hendelse starter på key framen før dem. En person som kommer inn under bevegelsen gjør klippet til et personklipp, og et kamera som ser bevegelse hele natten lager et klipp hvert tiende minutt, ikke én fil. Klippene ligger under `HOTLOOP_RECORDINGS_DIR` (`/data/recordings`, et eget volum i chartene), en mappe for hvert kamera og så datoen. List dem med `GET /api/cameras/{id}/clips`, spill ett på `/api/camera-clips/{clip}/video`, be om ett nå med `POST /api/cameras/{id}/record`.
+Et klipp er en fragmentert MP4. Det spilles i nettleserens spiller, i VLC og på enhver telefon. Et klipp som et krasj eller en full disk avbrøt, spilles til der det stoppet. Et klipp begynner på en key frame. Sekundene før en hendelse starter på key framen før dem. En person som kommer inn under bevegelsen gjør klippet til et personklipp. Et kamera som ser bevegelse hele natten lager et klipp hvert tiende minutt, ikke én fil. Klippene ligger under `HOTLOOP_RECORDINGS_DIR`, som er `/data/recordings` i et eget volum i chartene. Hvert kamera har en mappe, og så datoen. List dem med `GET /api/cameras/{id}/clips`. Spill ett på `/api/camera-clips/{clip}/video`. Be om ett nå med `POST /api/cameras/{id}/record`.
 
 ### Hendelser starter flyter
 
@@ -73,9 +73,9 @@ Hvert opptakskamera har to sensorer, `binary_sensor.<camera>_motion` og `binary_
  "actions":[{"type":"log_event","params":{"message":"someone is at the porch"}}]}
 ```
 
-Sensorens `clip`-attributt er klippet som skrives, så en flyt kan bære det i en melding. Kameraets egne navn på disse hendelsene gjenkjennes etter det de sier: `CellMotionDetector/Motion` og `MotionAlarm` er bevegelse, og topics med `Person`, `People` eller `Human` i seg er en person. Sabotasje, et kjøretøy, et ansikt eller et dyr er ingen av delene.
+Sensorens `clip`-attributt er klippet som skrives, så en flyt kan bære det i en melding. Kameraets egne navn på disse hendelsene gjenkjennes etter det de sier. `CellMotionDetector/Motion` og `MotionAlarm` er bevegelse. Topics med `Person`, `People` eller `Human` i seg er en person. Sabotasje, et kjøretøy, et ansikt eller et dyr er ingen av delene.
 
-Cameras-skjermen (Plant-gruppen) lister kameraene som tas opp med det hver ser nå, ber om et klipp, endrer eller stopper et kameras opptak, lister klippene og spiller ett av dem i siden. Ordene finnes på alle 14 språk. Agentverktøyet `record_camera_now` ber om et klipp, og `set_camera_recording`, `delete_camera_recording`, `list_cameras` og `list_camera_clips` gjør resten. [Hjempakken](/nb/iot/home-pack/) legger et bilde og sensorene til hvert kamera på en egen Cameras-skjerm.
+Cameras-skjermen (Plant-gruppen) lister kameraene som tas opp med det hver ser nå. Den ber om et klipp, endrer eller stopper et kameras opptak og lister klippene. Den spiller ett av dem i siden. Ordene finnes på alle 14 språk. Agentverktøyet `record_camera_now` ber om et klipp. `set_camera_recording`, `delete_camera_recording`, `list_cameras` og `list_camera_clips` gjør resten. [Hjempakken](/nb/iot/home-pack/) legger et bilde og sensorene til hvert kamera på en egen Cameras-skjerm.
 
 ### Hvor den lagrer dem
 
@@ -84,4 +84,4 @@ Cameras-skjermen (Plant-gruppen) lister kameraene som tas opp med det hver ser n
 | `HOTLOOP_RECORDINGS_ENABLED` | `true` | opptakeren; den gjør ingenting før et kamera er satt til å ta opp |
 | `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | hvor klippene ligger. I Helm-chartene er det et eget volum (`recordings.persistence`, 50Gi) |
 
-Opptaket skrives slik strømmen kommer. Et kamera som sender B-frames tidsstemples etter sine egne tidsstempler, så klippet spilles i riktig rekkefølge. Noden leser kameraets strøm over TCP, så den går gjennom NAT og Flux som enhver annen tilkobling til kameraet. Et kamera som mister strømmen åpnes igjen 2 sekunder senere og så lenger, opptil ett minutt.
+Opptaket skrives slik strømmen kommer. Et kamera som sender B-frames tidsstemples etter sine egne tidsstempler, så klippet spilles i riktig rekkefølge. Noden leser kameraets strøm over TCP. Den går gjennom NAT og Flux som enhver annen tilkobling til kameraet. Et kamera som mister strømmen åpnes igjen etter 2 sekunder og så etter lengre tid, opptil ett minutt.

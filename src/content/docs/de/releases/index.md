@@ -3,12 +3,13 @@ title: "Versionshinweise"
 description: "Was jede Version von HotLoop core, Flow, Cascade, HotLoop for CODESYS und Transmitter gebracht hat und was in der nächsten kommt, die neueste zuerst."
 ---
 
-Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hinweis, der als „kommt in der nächsten Version" markiert ist, beschreibt eine Version, die noch nicht erschienen ist, also ist nichts davon in dem, was Sie installiert haben. Die neueste Version von HotLoop core ist 4.25.7, die neueste von Flow ist 2.18.5 und die neueste von Cascade ist 1.7.1.
+Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hinweis, der als „kommt in der nächsten Version" markiert ist, beschreibt eine Version, die noch nicht erschienen ist, also ist nichts davon in dem, was Sie installiert haben. Die neueste Version von HotLoop core ist 4.26.3, die neueste von Flow ist 2.18.5 und die neueste von Cascade ist 1.6.3.
 
 ## HotLoop core
 
 IoT, Edge, Gateway und Edge Relay erscheinen zusammen aus einem Tag, also teilen sie sich [einen Satz Versionshinweise](/de/releases/core/).
 
+- [Versionshinweise: HotLoop core 4.26.3](/de/releases/hotloop-4-26-3/)
 - [Versionshinweise: HotLoop core 4.25.7](/de/releases/hotloop-4-25-7/)
 - [Versionshinweise: HotLoop core 4.25.6](/de/releases/hotloop-4-25-6/)
 - [Versionshinweise: HotLoop core 4.25.5](/de/releases/hotloop-4-25-5/)
@@ -94,7 +95,6 @@ IoT, Edge, Gateway und Edge Relay erscheinen zusammen aus einem Tag, also teilen
 
 ## HotLoop Cascade
 
-- [Versionshinweise: HotLoop Cascade 1.7.1](/de/releases/cascade-1-7-1/)
 - [Versionshinweise: HotLoop Cascade 1.6.3](/de/releases/cascade-1-6-3/)
 - [Versionshinweise: HotLoop Cascade 1.6.2](/de/releases/cascade-1-6-2/)
 - [Versionshinweise: HotLoop Cascade 1.6.1](/de/releases/cascade-1-6-1/)

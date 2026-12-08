@@ -47,7 +47,7 @@ HotLoop은 카메라의 이벤트 서비스를 구독하고 구독을 유지합�
 
 ## 노드에 녹화하기
 
-카메라는 어디로도 보내지 않고 노드 자체 디스크에 녹화할 수 있습니다. 카메라를 녹화하도록 설정하면 노드가 카메라의 스트림(RTSP, TCP, H.264 또는 H.265)을 열어 들어오는 그대로 MP4 파일로 씁니다. ffmpeg도, 트랜스코딩도 없으므로 카메라 한 대가 노드에 부담하는 것은 쓰는 네트워크와 채우는 디스크뿐입니다.
+카메라는 어디로도 보내지 않고 노드 자체 디스크에 녹화할 수 있습니다. 카메라를 녹화하도록 설정하면 노드가 카메라의 스트림(RTSP, TCP, H.264 또는 H.265)을 엽니다. 스트림이 들어오는 그대로 MP4 파일로 씁니다. ffmpeg도, 트랜스코딩도 없습니다. 카메라 한 대가 노드에 부담하는 것은 쓰는 네트워크와 채우는 디스크뿐입니다.
 
 ```
 PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
@@ -55,13 +55,13 @@ PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post
 
 | 설정 | 의미 |
 |---|---|
-| `mode` `events` | 모션 또는 사람 이벤트마다 클립 하나. 이벤트가 시작되기 `pre_seconds` 전부터 끝난 `post_seconds` 후까지 |
+| `mode` `events` | 모션 또는 사람 이벤트마다 클립 하나. 앞에 `pre_seconds`, 뒤에 `post_seconds`를 붙입니다 |
 | `mode` `continuous` | 전부, `segment_seconds` 길이의 파일로 |
 | `retention_days` | 클립을 보관하는 기간 |
 | `max_gb` | 이 카메라의 클립이 디스크에서 차지하는 최대 용량. 가장 오래된 것부터 지워집니다 |
 | `profile` | 카메라의 어느 프로필인지. 생략하면 가장 큰 H.264 또는 H.265 영상 |
 
-클립은 조각난(fragmented) MP4입니다. 브라우저의 플레이어, VLC, 모든 휴대폰에서 재생되며, 충돌이나 디스크 가득 참으로 중간에 끊긴 클립도 멈춘 지점까지 재생됩니다. 클립은 키 프레임에서 시작하므로 이벤트 이전 몇 초는 그 앞의 키 프레임에서 시작합니다. 모션 중에 사람이 들어오면 그 클립은 사람 클립이 되고, 밤새 모션을 보는 카메라는 파일 하나가 아니라 10분마다 클립 하나를 만듭니다. 클립은 `HOTLOOP_RECORDINGS_DIR`(`/data/recordings`, 차트에서는 전용 볼륨) 아래에 카메라별 폴더, 그다음 날짜 순으로 저장됩니다. `GET /api/cameras/{id}/clips`로 목록을 보고, `/api/camera-clips/{clip}/video`에서 재생하고, `POST /api/cameras/{id}/record`로 지금 클립을 요청하세요.
+클립은 조각난(fragmented) MP4입니다. 브라우저의 플레이어, VLC, 모든 휴대폰에서 재생됩니다. 충돌이나 디스크 가득 참으로 중간에 끊긴 클립은 멈춘 지점까지 재생됩니다. 클립은 키 프레임에서 시작합니다. 이벤트 이전 몇 초는 그 앞의 키 프레임에서 시작합니다. 모션 중에 사람이 들어오면 그 클립은 사람 클립이 됩니다. 밤새 모션을 보는 카메라는 파일 하나가 아니라 10분마다 클립 하나를 만듭니다. 클립은 `HOTLOOP_RECORDINGS_DIR` 아래에 있으며, 이는 차트에서 전용 볼륨인 `/data/recordings`입니다. 카메라마다 폴더가 있고, 그다음이 날짜입니다. `GET /api/cameras/{id}/clips`로 목록을 봅니다. `/api/camera-clips/{clip}/video`에서 재생합니다. `POST /api/cameras/{id}/record`로 지금 클립을 요청합니다.
 
 ### 이벤트가 플로를 시작합니다
 
@@ -73,9 +73,9 @@ PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post
  "actions":[{"type":"log_event","params":{"message":"someone is at the porch"}}]}
 ```
 
-센서의 `clip` 속성은 기록 중인 클립이므로, 플로가 이를 메시지에 담아 보낼 수 있습니다. 카메라가 이 이벤트에 붙이는 자체 이름은 그 내용으로 판별합니다. `CellMotionDetector/Motion`과 `MotionAlarm`은 모션이고, 이름에 `Person`, `People`, `Human`이 들어간 토픽은 사람입니다. 훼손 감지, 차량, 얼굴, 동물은 둘 중 어느 쪽도 아닙니다.
+센서의 `clip` 속성은 기록 중인 클립이므로, 플로가 이를 메시지에 담아 보낼 수 있습니다. 카메라가 이 이벤트에 붙이는 자체 이름은 그 내용으로 판별합니다. `CellMotionDetector/Motion`과 `MotionAlarm`은 모션입니다. 이름에 `Person`, `People`, `Human`이 들어간 토픽은 사람입니다. 훼손 감지, 차량, 얼굴, 동물은 둘 중 어느 쪽도 아닙니다.
 
-Cameras 화면(Plant 그룹)은 녹화 중인 카메라와 각 카메라가 지금 보고 있는 것을 나열하고, 클립을 요청하고, 카메라의 녹화를 변경하거나 중지하고, 클립을 나열하고, 페이지에서 클립을 재생합니다. 문구는 14개 언어로 제공됩니다. 에이전트 도구 `record_camera_now`는 클립을 요청하고, 나머지는 `set_camera_recording`, `delete_camera_recording`, `list_cameras`, `list_camera_clips`가 맡습니다. [홈 팩](/ko/iot/home-pack/)은 카메라별 영상과 센서를 전용 Cameras 화면에 놓습니다.
+Cameras 화면(Plant 그룹)은 녹화 중인 카메라와 각 카메라가 지금 보고 있는 것을 나열합니다. 클립을 요청하고, 카메라의 녹화를 변경하거나 중지하고, 클립을 나열합니다. 페이지에서 클립을 재생합니다. 문구는 14개 언어로 제공됩니다. 에이전트 도구 `record_camera_now`는 클립을 요청합니다. 나머지는 `set_camera_recording`, `delete_camera_recording`, `list_cameras`, `list_camera_clips`가 맡습니다. [홈 팩](/ko/iot/home-pack/)은 카메라별 영상과 센서를 전용 Cameras 화면에 놓습니다.
 
 ### 보관 위치
 
@@ -84,4 +84,4 @@ Cameras 화면(Plant 그룹)은 녹화 중인 카메라와 각 카메라가 지�
 | `HOTLOOP_RECORDINGS_ENABLED` | `true` | 녹화기. 카메라가 녹화하도록 설정되기 전에는 아무것도 하지 않습니다 |
 | `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | 클립이 있는 위치. Helm 차트에서는 전용 볼륨입니다(`recordings.persistence`, 50Gi) |
 
-녹화는 스트림이 도착하는 그대로 기록됩니다. B-프레임을 보내는 카메라는 자체 타임스탬프로 타이밍을 잡으므로 클립은 순서대로 재생됩니다. 노드는 카메라의 스트림을 TCP로 읽으므로 카메라에 대한 다른 연결처럼 NAT와 Flux를 통과합니다. 스트림이 끊긴 카메라는 2초 뒤에 다시 열리고, 이후 점점 늘어나 최대 1분까지 간격을 둡니다.
+녹화는 스트림이 도착하는 그대로 기록됩니다. B-프레임을 보내는 카메라는 자체 타임스탬프로 타이밍을 잡으므로 클립은 순서대로 재생됩니다. 노드는 카메라의 스트림을 TCP로 읽습니다. 카메라에 대한 다른 연결처럼 NAT와 Flux를 통과합니다. 스트림이 끊긴 카메라는 2초 뒤에 다시 열리고, 이후 점점 늘어나 최대 1분까지 간격을 둡니다.

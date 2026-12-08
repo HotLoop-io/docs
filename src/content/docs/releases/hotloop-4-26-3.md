@@ -7,11 +7,11 @@ sidebar:
   label: "4.26.3"
 ---
 
-4.26.3 carries 4.26.2, 4.26.1 and 4.26.0 and everything in them, because none of the three reached `:stable`, and fixes the test setup that stopped 4.26.2 before it published.
+4.26.3 carries 4.26.2, 4.26.1 and 4.26.0 and everything in them. None of the three reached `:stable`. It also fixes the test setup that stopped 4.26.2 before it published.
 
 ## What changed
 
-- **The energy, camera, radio, protocol and historian features** from 4.26.0, 4.26.1 and 4.26.2 ship here: the smart-home backup import and home pack, energy meters, camera recording, the Matter, Thread, Zigbee and Z-Wave wizard, the signed protocol library with Draft with AI, serial adapter discovery, AWS IoT Core over mutual TLS, and the Event Hubs, Fabric and S3 historians.
+- **The energy, camera, radio, protocol and historian features** from 4.26.0 to 4.26.2 ship here. You get the smart-home backup import and home pack, energy meters, and camera recording. You get the Matter, Thread, Zigbee and Z-Wave wizard. You get the signed protocol library with Draft with AI, and serial adapter discovery. You get AWS IoT Core over mutual TLS, and the Event Hubs, Fabric and S3 historians.
 
 ## Upgrading from 4.25.7
 

@@ -11,8 +11,8 @@ Det er en lesing av en fil. Ingenting i sikkerhetskopien kjøres. HotLoop behold
 
 1. Ta en sikkerhetskopi i Home Assistant (Innstillinger, System, Sikkerhetskopier) og last ned `.tar`-filen. En sikkerhetskopi med passord går fint: ha passordet for hånden.
 2. Pek enhetene dine mot HotLoop først, så det er noe å koble til. Send MQTT-enheter til HotLoops broker ([MQTT-oppdaging](/nb/iot/mqtt-discovery/)). Legg til Shelly-enheter og kameraer med adresse ([Shelly-enheter](/nb/iot/shelly/), [ONVIF-kameraer](/nb/iot/onvif/)).
-3. Åpne Automation rules eller Procedures i HotLoop og velg Import from Home Assistant, velg `.tar`-filen og skriv inn passordet hvis den har ett. Over API-et er det `POST /api/import/home-assistant` med `.tar`-filen som forespørselens innhold ([HTTP-API-et](/nb/iot/api/)). Ingenting opprettes. Du får en plan og et token.
-4. Les planen. Hver regel, hvert skript og hver scene sier hva som skjer med den, og hver som kan opprettes har en avmerkingsboks, huket av.
+3. Åpne Automation rules eller Procedures i HotLoop og velg Import from Home Assistant. Velg `.tar`-filen og skriv inn passordet hvis den har ett. Over API-et er det `POST /api/import/home-assistant` med `.tar`-filen som forespørselens innhold ([HTTP-API-et](/nb/iot/api/)). Ingenting opprettes. Du får en plan og et token.
+4. Les planen. Hver regel, hvert skript og hver scene sier hva som skjer med den. Hver som kan opprettes har en avmerkingsboks, huket av.
 5. Fjern avmerkingen for alt du heller vil utelate, og bekreft. Over API-et er det `POST /api/import/home-assistant/{token}`, med `skip` for det samme.
 
 Du kan importere på nytt hver gang du legger til en enhet. En andre import erstatter det den første lagde og lar alt noen har skrevet for hånd være i fred.
@@ -41,34 +41,33 @@ Handlinger: et tjenestekall på entiteter, eller på entitetene i et område av 
 
 ## Navn og data er HotLoops
 
-Home Assistant og HotLoop staver noen tjenester og dataene deres forskjellig, så hvert kall oversettes før det gjøres, nøyaktig: `cover.open_cover` er `cover.open`, `cover.set_cover_position` er `cover.set_position`, ventiltjenestene likedan, og lysstyrken til et lys er HotLoops 0 til 100, fra `brightness_pct` som den er og fra `brightness` (0 til 255) skalert og avrundet. Data som HotLoops tjeneste ikke har noe felt for (en farge, en fargetemperatur, en overgang) får regelen avvist, fordi det endrer hva lyset gjør. En scene er det eneste stedet de utelates i stedet: scenen setter fortsatt lysstyrken og på eller av, og planens `notes` sier hvilke farger den ikke setter.
+Home Assistant og HotLoop staver noen tjenester og dataene deres forskjellig. Hvert kall oversettes før det gjøres, nøyaktig. `cover.open_cover` er `cover.open`. `cover.set_cover_position` er `cover.set_position`. Ventiltjenestene likedan. Lysstyrken til et lys er HotLoops 0 til 100. Den kommer fra `brightness_pct` som den er, og fra `brightness` (0 til 255) skalert og avrundet. Data som HotLoops tjeneste ikke har noe felt for (en farge, en fargetemperatur, en overgang) får regelen avvist. De endrer hva lyset gjør. En scene er det eneste stedet de utelates i stedet. Scenen setter fortsatt lysstyrken og på eller av. Planens `notes` sier hvilke farger den ikke setter.
 
 ## Områder
 
-Hvert område i sikkerhetskopien blir et område i HotLoops utstyrstre, og enhetene Home Assistant hadde i det, plasseres der når de er i HotLoop. Hjempakken ([Hjempakken](/nb/iot/home-pack/)) bygger et dashbord for hvert. Et område HotLoop allerede har med det navnet, slås sammen, ikke duplisert. En enhet noen allerede har plassert, eller som følger en noen har plassert, blir der den er. Et område uten noe i seg ennå opprettes likevel, og planen sier det;
-import again once the devices are in.
+Hvert område i sikkerhetskopien blir et område i HotLoops utstyrstre. Enhetene Home Assistant hadde i det, plasseres der når de er i HotLoop. Hjempakken ([Hjempakken](/nb/iot/home-pack/)) bygger et dashbord for hvert. Et område HotLoop allerede har med det navnet, slås sammen, ikke duplisert. En enhet noen allerede har plassert, eller som følger en noen har plassert, blir der den er. Et område uten noe i seg ennå opprettes likevel, og planen sier det. Importer på nytt når enhetene er på plass.
 
 ## Maler
 
-En betingelse eller en verdi skrevet som ett enkelt `{{ expression }}` beregnes når regelen kjører, i HotLoops uttrykksspråk. Det importøren leser:
+En betingelse eller en verdi skrevet som ett enkelt `{{ expression }}` beregnes når regelen kjører. Den bruker HotLoops uttrykksspråk. Det importøren leser:
 
-- `states('light.kitchen')`, `is_state('light.kitchen', 'on')`, med en liste over tilstander, `has_value(...)`, `state_attr(...)`, `is_state_attr(...)` og `states.light.kitchen.state`
+- `states('light.kitchen')` og `is_state('light.kitchen', 'on')`, med en liste over tilstander. Også `has_value(...)`, `state_attr(...)`, `is_state_attr(...)` og `states.light.kitchen.state`
 - `now()` med `.hour`, `.minute`, `.day`, `.month`, `.year`, `.weekday()` og `.isoweekday()`
 - `trigger.entity_id`, `trigger.to_state.state` og `trigger.from_state.state`
 - `and`, `or`, `not`, sammenligninger, `in`, `not in`, `is none`, aritmetikk, `~` og `x if y else z`
 - filtrene `float` (med en standardverdi), `int`, `round`, `abs`, `lower`, `upper`, `string` og `length`
 
-Hver entitet i en mal navngis åpent, så planen kan si hvilken HotLoop-entitet hver av dem ble. En verdi i et tjenestekall som er en hel mal (`brightness: "{{ states('sensor.lux') | int }}"`) beregnes når trinnet kjører.
+Hver entitet i en mal navngis åpent. Planen kan si hvilken HotLoop-entitet hver av dem ble. En verdi i et tjenestekall kan være en hel mal (`brightness: "{{ states('sensor.lux') | int }}"`). Den beregnes når trinnet kjører.
 
 ## Choose, if og repeat
 
-HotLoops sekvens kjører fra topp til bunn, så en gren bygges av det den har. Betingelsene beregnes én gang, ved trinnet, i den rekkefølgen Home Assistant beregner dem. Hver gren blir et lite skript for seg, `<rule>_b1`, `<rule>_b2`, og trinnet kaller hvert av dem og venter på det, med bare den valgte grenen beordret til å gå. En gren som endrer det en senere betingelse leser, kan ikke velge en andre gren. Skriptene opprettes med regelen, bærer importens merke og erstattes av neste import sammen med alt annet.
+HotLoops sekvens kjører fra topp til bunn, så en gren bygges av det den har. Betingelsene beregnes én gang, ved trinnet, i den rekkefølgen Home Assistant beregner dem. Hver gren blir et lite skript for seg, `<rule>_b1`, `<rule>_b2`. Trinnet kaller hvert av dem og venter på det. Bare den valgte grenen får beskjed om å gå. En gren som endrer det en senere betingelse leser, kan ikke velge en andre gren. Skriptene opprettes med regelen og bærer importens merke. Neste import erstatter dem sammen med alt annet.
 
 En `repeat` med et antall skrives ut så mange ganger, opptil 20.
 
 ## Soner
 
-Å komme til en sone er at personens tilstand blir sonen, og å forlate den er at den endres fra den (PRESENCE.md). HotLoops person er i den minste sonen som rommer telefonen, så en person som går inn i en sone inne i en annen, har forlatt den større etter den lesingen, og planen sier det. En sone HotLoop ikke har ennå, får regelen til å vente.
+Å komme til en sone er at personens tilstand blir sonen, og å forlate den er at den endres fra den (PRESENCE.md). HotLoops person er i den minste sonen som rommer telefonen. En person som går inn i en sone inne i en annen, har forlatt den større etter den lesingen. Planen sier det. En sone HotLoop ikke har ennå, får regelen til å vente.
 
 ## Det den ikke gjetter
 
@@ -86,7 +85,7 @@ En regel kommer inn aktivert med mindre Home Assistant hadde den av. Noen ting e
 
 ## Beskyttede sikkerhetskopier
 
-En sikkerhetskopi laget med passord er kryptert, og HotLoop leser den med det passordet: SecureTar versjon 1, 2 og 3, som er hver sikkerhetskopi Home Assistant har skrevet. Send passordet sammen med filen (dialogen har et felt for det; over API-et er det `X-Backup-Password`-headeren). Det åpner filen og lagres ingen steder. Feil passord avvises ved navn, før noe leses.
+En sikkerhetskopi laget med passord er kryptert. HotLoop leser den med det passordet. Den leser SecureTar versjon 1, 2 og 3, som er hver sikkerhetskopi Home Assistant har skrevet. Send passordet sammen med filen. Dialogen har et felt for det. Over API-et er det `X-Backup-Password`-headeren. Passordet åpner filen og lagres ingen steder. Feil passord avvises ved navn, før noe leses.
 
 ## Rettigheter
 
