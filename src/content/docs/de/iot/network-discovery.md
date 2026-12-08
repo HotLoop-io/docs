@@ -84,7 +84,7 @@ Nur das Replikat, das die Sperre der Netzwerk-Erkennung hält, lauscht und sondi
 
 ## Backups
 
-`net_finds` und `net_finds_adapters` (die seriellen Server, in einer eigenen Tabelle) sind in jedem Backup: was gehört wurde und wer was angenommen oder ignoriert hat. Die Entscheidungen sind der Teil, den das Netz nie wieder sagt.
+`net_finds` und `net_finds_adapters` sind in jedem Backup. Die seriellen Server haben eine eigene Tabelle. Sie halten fest, was gehört wurde und wer was angenommen oder ignoriert hat. Die Entscheidungen sind der Teil, den das Netz nie wieder sagt.
 
 ## Wie es getestet wird
 

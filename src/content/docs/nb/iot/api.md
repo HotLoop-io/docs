@@ -697,15 +697,15 @@ Definisjonen som en bundle-fil (`hotloop-protocol/1`), med signaturen den ble in
 
 ### `GET /api/protocols/catalogue`
 
-Protokollbiblioteket i EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. Hver oppføring har `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` og `state`: `included` (følger med denne HotLoop), `installed`, `update` (butikken har en nyere versjon enn denne noden) eller `available`; `have` og `haveOrigin` sier hva denne noden har. Noden leser `https://hotloop.io/protocols/index.json`, eller adressen i `HOTLOOP_PROTOCOL_CATALOGUE`. `503` når den ikke kan nås.
+Protokollbiblioteket i EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. Hver oppføring har `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` og `state`. `state` er `included`, `installed`, `update` eller `available`. `included` betyr at den følger med denne HotLoop. `update` betyr at butikken har en nyere versjon enn denne noden. Feltene `have` og `haveOrigin` sier hva denne noden har. Noden leser `https://hotloop.io/protocols/index.json`, eller adressen i `HOTLOOP_PROTOCOL_CATALOGUE`. `503` når den ikke kan nås.
 
 ### `POST /api/protocols/catalogue/install`
 
-`{"id": "...", "version": "..."}` (versjonen er valgfri; den nyeste er standard). Bare for administratorer. Henter oppføringens pakke, sjekker sjekksummen mot indeksen og ML-DSA-87-signaturen mot de pålitelige signererne (butikkens nøkkel er innebygd), og lagrer den som `signed`, med de samme vektorkontrollene som ved lagring. `400` for en pakke uten signatur eller med feil signatur, `409` for en definisjon som følger med denne HotLoop eller en versjon som allerede er lagret, `404` for en som katalogen ikke har, `503` når katalogen ikke kan nås.
+`{"id": "...", "version": "..."}` (versjonen er valgfri; den nyeste er standard). Bare for administratorer. Henter oppføringens pakke. Sjekker pakkens sjekksum mot indeksen. Sjekker ML-DSA-87-signaturen mot de pålitelige signererne (butikkens nøkkel er innebygd). Lagrer pakken som `signed`, med de samme vektorkontrollene som ved lagring. `400` for en pakke uten signatur eller med feil signatur. `409` for en definisjon som følger med denne HotLoop eller en versjon som allerede er lagret. `404` for en som katalogen ikke har. `503` når katalogen ikke kan nås.
 
 ### `POST /api/protocols/ai/draft`
 
-KI-definisjonsbyggeren. Et multipart-skjema med `document` (en PDF- eller tekstfil) eller `text`, og en valgfri `hint` (hva enheten er). Bare for administratorer. Noden leser dokumentet, ber modellen som `HOTLOOP_AI_KEY` (eller `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (et OpenAI-kompatibelt API; DeepInfras som standard) og `HOTLOOP_AI_MODEL` peker ut om en definisjon, kjører hver kontroll og hver testvektor den bærer, og gir modellen det som feilet, opptil tre ganger. Returnerer `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: det siste utkastet, enten det består eller ikke. Ingenting lagres. `503` når ingen nøkkel er satt.
+KI-definisjonsbyggeren. Et multipart-skjema med `document` (en PDF- eller tekstfil) eller `text`. Det har en valgfri `hint` (hva enheten er). Bare for administratorer. Noden leser dokumentet. Den ber modellen om en definisjon. Modellen kommer fra tre innstillinger. De er `HOTLOOP_AI_KEY` (eller `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` og `HOTLOOP_AI_MODEL`. Base-URL-en er et OpenAI-kompatibelt API, DeepInfras som standard. Den kjører hver kontroll og hver testvektor utkastet bærer. Den gir modellen det som feilet, opptil tre ganger. Returnerer `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: det siste utkastet, enten det består eller ikke. Ingenting lagres. `503` når ingen nøkkel er satt.
 
 ### `POST /api/protocols/console`
 
@@ -938,7 +938,7 @@ Sonderer nettverket etter ONVIF-kameraer (WS-Discovery, en multicast-sondering f
 
 ## Kameraopptak
 
-Bildet fra et ONVIF-kamera, lagret som klipp på nodens egen disk, med oppbevaring, og bevegelses- og personhendelsene som starter dem. Lesing er `devices.read`; å sette et kamera til å ta opp, be om et klipp og fjerne et er `devices.write`. Hvordan det fungerer står i [ONVIF-kameraer](/nb/iot/onvif/#ta-opp-på-noden).
+Bildet fra et ONVIF-kamera, lagret som klipp på nodens egen disk, med oppbevaring. Bevegelses- og personhendelsene starter klippene. Lesing er `devices.read`. Å sette et kamera til å ta opp, be om et klipp og fjerne et er `devices.write`. Hvordan det fungerer står i [ONVIF-kameraer](/nb/iot/onvif/#ta-opp-på-noden).
 
 ### `GET /api/cameras`
 
@@ -949,7 +949,7 @@ Hvert kamera som er satt til å ta opp, hver med sine innstillinger og det oppta
   "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
 ```
 
-`status.state` er `recording`, `connecting`, `waiting` (kameraet er ikke en tilkoblet enhet ennå), `error` (med `error` som sier hvorfor) eller `disabled`. `status.active` sier hvilke hendelser kameraet melder nå.
+`status.state` er `recording`, `connecting`, `waiting`, `error` eller `disabled`. `waiting` betyr at kameraet ikke er en tilkoblet enhet ennå. `error` kommer med `error` som sier hvorfor. `status.active` sier hvilke hendelser kameraet melder nå.
 
 ### `GET /api/cameras/{id}/recording`
 
@@ -957,7 +957,7 @@ Innstillingene og statusen til ett kamera. `404` for et kamera som ikke er satt 
 
 ### `PUT /api/cameras/{id}/recording`
 
-Tar opp et kamera, eller endrer hvordan. Enheten må være en ONVIF-enhet (`400` ellers, `404` for en som ikke finnes). Alt unntatt kameraet er valgfritt: `profile` (ONVIF-profiltokenet; utelatt er det det største H.264- eller H.265-bildet), `enabled` (true), `mode` (`events` eller `continuous`), `pre_seconds` (5, opptil 30), `post_seconds` (10, opptil 600), `segment_seconds` (60, for kontinuerlig), `retention_days` (14) og `max_gb` (20, det meste dette kameraets klipp tar på disken; de eldste går først). Kameraets bevegelses- og personsensorer dukker opp med en gang.
+Tar opp et kamera, eller endrer hvordan. Enheten må være en ONVIF-enhet. Det er `400` ellers, og `404` for en som ikke finnes. Alt unntatt kameraet er valgfritt. `profile` er ONVIF-profiltokenet, og utelatt er det det største H.264- eller H.265-bildet. `enabled` er true. `mode` er `events` eller `continuous`. `pre_seconds` er 5, opptil 30. `post_seconds` er 10, opptil 600. `segment_seconds` er 60, for kontinuerlig. `retention_days` er 14. `max_gb` er 20, det meste dette kameraets klipp tar på disken, og de eldste går først. Kameraets bevegelses- og personsensorer dukker opp med en gang.
 
 ### `DELETE /api/cameras/{id}/recording`
 
@@ -965,11 +965,11 @@ Slutter å ta opp kameraet. Klippene blir liggende til oppbevaringen utløper.
 
 ### `POST /api/cameras/{id}/record`
 
-Ber om et klipp nå, `?seconds=` eller `{"seconds":n}` langt (1 til 600, standard 30). `202`. `400` når kameraet ikke er satt til å ta opp.
+Ber om et klipp nå. Det er `?seconds=` eller `{"seconds":n}` langt, 1 til 600, standard 30. `202`. `400` når kameraet ikke er satt til å ta opp.
 
 ### `GET /api/cameras/{id}/clips`
 
-Kameraets klipp, de nyeste først. `?from=` og `?to=` er RFC 3339 (de siste åtte dagene som standard), og `?limit=` er 1 til 1000 (100).
+Kameraets klipp, de nyeste først. `?from=` og `?to=` er RFC 3339, de siste åtte dagene som standard. `?limit=` er 1 til 1000 (100).
 
 ```json
 [{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
@@ -977,7 +977,7 @@ Kameraets klipp, de nyeste først. `?from=` og `?to=` er RFC 3339 (de siste ått
   "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
 ```
 
-`kind` er `person`, `motion`, `manual` (bedt om) eller `continuous`. `complete` er false for et klipp som skrives, og for ett som et krasj eller en full disk avbrøt; det spilles til der det stoppet.
+`kind` er `person`, `motion`, `manual` (bedt om) eller `continuous`. `complete` er false for et klipp som skrives. Det er false for ett som et krasj eller en full disk avbrøt. Det spilles til der det stoppet.
 
 ### `GET /api/camera-clips/{clip}`
 
@@ -985,7 +985,7 @@ Ett klipp, slik listen viser det. `404` for et ukjent.
 
 ### `GET /api/camera-clips/{clip}/video`
 
-Klippet som `video/mp4`, med `Range` slik at nettleserens spiller kan spole. `404` når filen ikke lenger finnes på noden.
+Klippet som `video/mp4`. Det støtter `Range` slik at nettleserens spiller kan spole. `404` når filen ikke lenger finnes på noden.
 
 ### `DELETE /api/camera-clips/{clip}`
 
@@ -993,15 +993,15 @@ Fjerner et klipp og filen. `400` for et som fortsatt skrives.
 
 ## Radioer
 
-Veiviseren for å legge til enheter for Matter, Thread, Zigbee og Z-Wave. Se RADIOS.md. Lesing krever `devices.read`; å åpne eller lukke et paringsvindu krever `devices.write`, fordi det slipper en ny enhet inn på anleggets nettverk.
+Veiviseren for å legge til enheter for Matter, Thread, Zigbee og Z-Wave. Se RADIOS.md. Lesing krever `devices.read`. Å åpne eller lukke et paringsvindu krever `devices.write`. Det slipper en ny enhet inn på anleggets nettverk.
 
 ### `GET /api/radios`
 
-Radioene som er koblet til, om hver protokoll kan pare akkurat nå (og hvorfor ikke), paringsøktene og Matter-broen. I en `--mcp-stdio`-hjelper svarer den `{"running":false}`.
+Radioene som er koblet til. Den sier om hver protokoll kan pare akkurat nå, og hvorfor ikke. Den lister paringsøktene og Matter-broen. I en `--mcp-stdio`-hjelper svarer den `{"running":false}`.
 
 ### `POST /api/radios/pair`
 
-Åpner et paringsvindu: `{"protocol":"matter","code":"..."}` eller `{"protocol":"zigbee","seconds":120}`. Svarer `202` med en økt, `503` når den kontrolleren ikke kjører her, og `400` for en feil kode eller protokoll.
+Åpner et paringsvindu: `{"protocol":"matter","code":"..."}` eller `{"protocol":"zigbee","seconds":120}`. Svarer `202` med en økt. `503` når den kontrolleren ikke kjører her. `400` for en feil kode eller protokoll.
 
 ### `GET /api/radios/pair/{id}`
 
@@ -1013,7 +1013,7 @@ Lukker vinduet tidlig, også på radioen, og svarer med økten.
 
 ### `GET /api/radios/stacks/{protocol}/quadlet`
 
-Podman Quadlet-enheten for den protokollens kontroller, som ren tekst. `radio=/dev/ttyACM0` navngir den serielle enheten for en som trenger en radio.
+Podman Quadlet-enheten for den protokollens kontroller, som ren tekst. For en som trenger en radio, navngir `radio=/dev/ttyACM0` den serielle enheten.
 
 ### `GET /api/radios/stacks/{protocol}/kubernetes`
 
@@ -1540,7 +1540,7 @@ En måler med `demand_price` har en `demand` i raden sin: `peak_kw` (det høyest
 
 ### `GET /api/energy/home`
 
-Et hjems energi over et vindu, i kilowattimer: det som kom fra nettet og hva det kostet, det solcellepanelene produserte, det batteriet tok inn og ga tilbake, og det hver enhet brukte. Vinduet er `?period=` eller `?from=&to=` som for oppsummeringen. `solar_kwh` og `battery` utelates når ingen måler har den rollen.
+Et hjems energi over et vindu, i kilowattimer. Den sier hva som kom fra nettet og hva det kostet. Den sier hva solcellepanelene produserte, og hva batteriet tok inn og ga tilbake. Den sier hva hver enhet brukte. Vinduet er `?period=` eller `?from=&to=` som for oppsummeringen. `solar_kwh` og `battery` utelates når ingen måler har den rollen.
 
 ```json
 {"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
@@ -1877,13 +1877,13 @@ Ta en Home Assistant-sikkerhetskopi over. Automasjonene, skriptene og scenene de
 
 ### `POST /api/import/home-assistant`
 
-Forespørselens innhold er sikkerhetskopien, `.tar`-filen Home Assistant lager. Send den som den er (`Content-Type: application/x-tar`, opptil 4 GiB). En sikkerhetskopi Home Assistant har beskyttet med passord åpnes med det passordet i en `X-Backup-Password`-header, som brukes til å lese filen og ikke lagres noe sted. Krever både `automations.write` og `scripts.write`, altså en administrator. Ingenting opprettes. `200` med token og plan:
+Forespørselens innhold er sikkerhetskopien, `.tar`-filen Home Assistant lager. Send den som den er (`Content-Type: application/x-tar`, opptil 4 GiB). En sikkerhetskopi Home Assistant har beskyttet med passord åpnes med det passordet i en `X-Backup-Password`-header. Passordet brukes til å lese filen og lagres ikke noe sted. Krever både `automations.write` og `scripts.write`, altså en administrator. Ingenting opprettes. `200` med token og plan:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Hvert element har en status. `ready` er nøyaktig og navngir bare entiteter HotLoop har. `waiting` er nøyaktig, men navngir en entitet HotLoop ikke har ennå: legg til enheten og importer på nytt. `unsupported` betyr at en del ikke har noen nøyaktig HotLoop-motpart. Ingenting av det opprettes, og `reasons` sier hvilken del. `exists` betyr at HotLoop har en regel eller et skript med den id-en som en import ikke laget. En import erstatter ikke det en person har skrevet. `400` for en fil som ikke er en Home Assistant-sikkerhetskopi, en beskyttet sikkerhetskopi sendt uten passord eller et passord som ikke åpner den.
+Hvert element har en status. `ready` er nøyaktig og navngir bare entiteter HotLoop har. `waiting` er nøyaktig, men navngir en entitet HotLoop ikke har ennå: legg til enheten og importer på nytt. `unsupported` betyr at en del ikke har noen nøyaktig HotLoop-motpart. Ingenting av det opprettes, og `reasons` sier hvilken del. `exists` betyr at HotLoop har en regel eller et skript med den id-en som en import ikke laget. En import erstatter ikke det en person har skrevet. `400` for en fil som ikke er en Home Assistant-sikkerhetskopi. `400` for en beskyttet sikkerhetskopi sendt uten passord, og for et passord som ikke åpner den.
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1903,13 +1903,13 @@ Hvert skript, med kjøretellerne sine og hvor mange kjøringer av det som pågå
 
 ### `POST /api/scenes/capture`
 
-Lagrer hvordan hjemmet er akkurat nå som en scene: et skript, `scene_<name>`, som setter hver navngitt entitet tilbake til det den er i dette øyeblikket. Bare for administratorer, som ethvert skript.
+Lagrer hvordan hjemmet er akkurat nå som en scene. Scenen er et skript, `scene_<name>`. Det setter hver navngitt entitet tilbake til det den er i dette øyeblikket. Bare for administratorer, som ethvert skript.
 
 ```json
 {"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
 ```
 
-Den setter tilbake lys (på med lysstyrke, eller av), brytere, vifter (på med hastighet, eller av), låser, dekker og ventiler (åpne, lukkede eller i en posisjon). `?dry_run=true` svarer `{"dry_run":true,"replaces":false,"script":{...}}` og lager ingenting. `201` med skriptet; `200` når den erstattet en scene et tidligere opptak laget. Noe som ikke kan settes helt tilbake (en ukjent eller utilgjengelig tilstand, en dårlig lesing, en sensor) gjør at hele scenen avvises med `400`, så en scene kjører aldri med noe stille utelatt. `409` når et skript med den id-en er skrevet for hånd. Skriptets knapp havner på Home-skjermen neste gang hjempakken kjører ([Hjempakken](/nb/iot/home-pack/)), og navnet er det noen sier for å kjøre den.
+Den setter tilbake lys, brytere, vifter, låser, dekker og ventiler. Lys og vifter går tilbake på på sitt nivå, eller av. Dekker og ventiler går tilbake åpne, lukkede eller i en posisjon. `?dry_run=true` svarer `{"dry_run":true,"replaces":false,"script":{...}}` og lager ingenting. `201` med skriptet. `200` når den erstattet en scene et tidligere opptak laget. Noe som ikke kan settes helt tilbake, gjør at hele scenen avvises med `400`. Det er en ukjent eller utilgjengelig tilstand, en dårlig lesing eller en sensor. En scene kjører aldri med noe stille utelatt. `409` når et skript med den id-en er skrevet for hånd. Skriptets knapp havner på Home-skjermen neste gang hjempakken kjører ([Hjempakken](/nb/iot/home-pack/)). Navnet er det noen sier for å kjøre den.
 
 ### `POST /api/scripts`
 

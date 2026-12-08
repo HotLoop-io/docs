@@ -47,7 +47,7 @@ thing the home has, and none for what it does not:
 Energy sensors that are in no room are on this screen, not on Other.
 
 **Cameras** (`home_cameras`), when a camera is set to be recorded
-([ONVIF cameras](/iot/onvif/#recording-to-the-node)). It holds a picture of each connected camera, fetched from this node's own snapshot route and refreshed every five seconds. It also holds a Motion card and a People card with the sensor of each camera. The screen shows who is being seen now, and a rule can start on it. A camera that is in a room has its sensors on that room's screen too.
+([ONVIF cameras](/iot/onvif/#recording-to-the-node)). It holds a picture of each connected camera. The picture comes from this node's own snapshot route and refreshes every five seconds. It also holds a Motion card and a People card with the sensor of each camera. The screen shows who is being seen now, and a rule can start on it. A camera that is in a room has its sensors on that room's screen too.
 
 **Other** (`home_other`): entities in no area. Put a device in a room and run
 the pack again.

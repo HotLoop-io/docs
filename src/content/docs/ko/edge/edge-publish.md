@@ -113,7 +113,7 @@ HotLoop는 실제 장비와 실제 서버를 대상으로 실행했으며, 2026-
 
 ## AWS IoT Core와 클라이언트 인증서를 요구하는 모든 브로커
 
-AWS IoT Core는 인증서로 장치를 받아들입니다. 8883 포트의 TLS 위 MQTT, 로그인으로서의 인증서, 비밀번호 없음, 그리고 인증서에 붙은 사용 가능한 토픽을 정하는 IoT 정책입니다. 엣지 퍼블리셔가 이 방식을 씁니다. Settings, Destinations, Edge publisher(또는 `PUT /api/destinations/edge_publish`)에서 설정합니다.
+AWS IoT Core는 인증서로 장치를 받아들입니다. 8883 포트의 TLS 위 MQTT입니다. 인증서가 로그인이며 비밀번호는 없습니다. 인증서에 붙은 IoT 정책이 사용 가능한 토픽을 정합니다. 엣지 퍼블리셔가 이 방식을 씁니다. Settings, Destinations, Edge publisher(또는 `PUT /api/destinations/edge_publish`)에서 설정합니다.
 
 | 필드 | 값 |
 |---|---|
@@ -123,11 +123,11 @@ AWS IoT Core는 인증서로 장치를 받아들입니다. 8883 포트의 TLS �
 | 브로커 CA 인증서 | 비움. Amazon의 CA는 공개 CA입니다 |
 | Sparkplug 그룹 id | 아무거나, 토픽의 한 단계입니다 |
 
-키는 봉인된 상태로 저장되며 다시 표시되지 않습니다. 정책은 클라이언트 id `iiot-edge-<group>-<node>`가 연결하고, `spBv1.0/<group>/*`에 게시하고, `spBv1.0/<group>/NCMD/<node>`와 같은 노드의 구성 토픽을 구독하도록 허용해야 합니다. 브로커가 핸드셰이크를 거부하면 업링크가 끊긴 것이므로, 판독값은 디스크에서 기다렸다가 해결되면 전송됩니다.
+키는 봉인된 상태로 저장되며 다시 표시되지 않습니다. 정책은 클라이언트 id `iiot-edge-<group>-<node>`가 연결하고, `spBv1.0/<group>/*`에 게시하고, `spBv1.0/<group>/NCMD/<node>`를 구독하도록 허용해야 합니다. 같은 노드의 구성 토픽을 구독하는 것도 허용해야 합니다. 브로커가 핸드셰이크를 거부하면 업링크가 끊긴 것입니다. 판독값은 디스크에서 기다렸다가 해결되면 전송됩니다.
 
-차트(Gateway, Edge, Edge Relay)에서 `edgePublish.clientCertSecret`은 `tls.crt`, `tls.key`, 그리고 사설 CA인 경우에만 `ca.crt`를 담은 Secret을 가리킵니다. 차트가 이를 마운트하고 `edgePublish.tls: true`와 함께 세 개의 `_FILE` 변수를 설정합니다.
+차트(Gateway, Edge, Edge Relay)에서 `edgePublish.clientCertSecret`은 Secret을 가리킵니다. 이 Secret에는 `tls.crt`와 `tls.key`가 있고, 사설 CA인 경우에만 `ca.crt`가 있습니다. 차트가 이를 마운트하고 `edgePublish.tls: true`와 함께 세 개의 `_FILE` 변수를 설정합니다.
 
-**검증된 것:** 로그인, 인증서가 없는 노드와 다른 CA의 인증서를 가진 노드가 거부되는 것, 올바른 인증서를 가진 노드가 NBIRTH와 NDATA를 게시하는 것을 `require_certificate`가 켜진 실제 Mosquitto 2.1.2로 확인했습니다. **다음:** 같은 실행을 AWS IoT Core 자체에서 하는 것.
+**검증된 것:** 로그인, 인증서가 없는 노드와 다른 CA의 인증서를 가진 노드가 거부되는 것. 또한 올바른 인증서를 가진 노드가 NBIRTH와 NDATA를 게시하는 것. 근거는 `require_certificate`가 켜진 실제 Mosquitto 2.1.2입니다. **다음:** 같은 실행을 AWS IoT Core 자체에서 하는 것.
 
 ## Helm 차트에서
 

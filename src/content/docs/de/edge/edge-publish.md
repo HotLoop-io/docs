@@ -113,7 +113,7 @@ Ein Administrator schaltet es unter Einstellungen, Integrierte Dienste, oder mit
 
 ## AWS IoT Core und jeder Broker, der ein Client-Zertifikat verlangt
 
-AWS IoT Core nimmt ein Gerät über sein Zertifikat auf: MQTT über TLS auf Port 8883, das Zertifikat als Anmeldung, kein Passwort und eine IoT-Richtlinie am Zertifikat, die sagt, welche Topics es nutzen darf. Der Edge-Publisher spricht das. Unter Settings, Destinations, Edge publisher (oder `PUT /api/destinations/edge_publish`):
+AWS IoT Core nimmt ein Gerät über sein Zertifikat auf. Es ist MQTT über TLS auf Port 8883. Das Zertifikat ist die Anmeldung, ohne Passwort. Eine IoT-Richtlinie am Zertifikat sagt, welche Topics es nutzen darf. Der Edge-Publisher spricht das. Unter Settings, Destinations, Edge publisher (oder `PUT /api/destinations/edge_publish`):
 
 | Feld | Wert |
 |---|---|
@@ -123,11 +123,11 @@ AWS IoT Core nimmt ein Gerät über sein Zertifikat auf: MQTT über TLS auf Port
 | CA-Zertifikat des Brokers | leer: Amazons ist eine öffentliche CA |
 | Sparkplug-Gruppen-ID | beliebig, es ist eine Topic-Ebene |
 
-Der Schlüssel wird versiegelt gespeichert und nicht wieder angezeigt. Die Richtlinie muss der Client-ID `iiot-edge-<group>-<node>` erlauben, sich zu verbinden, an `spBv1.0/<group>/*` zu veröffentlichen und `spBv1.0/<group>/NCMD/<node>` zu abonnieren, dazu das Konfigurations-Topic desselben Knotens. Ein Broker, der den Handshake abweist, ist der Uplink als nicht erreichbar, die Messwerte warten also auf der Platte und gehen hinaus, sobald es behoben ist.
+Der Schlüssel wird versiegelt gespeichert und nicht wieder angezeigt. Die Richtlinie muss der Client-ID `iiot-edge-<group>-<node>` erlauben, sich zu verbinden, an `spBv1.0/<group>/*` zu veröffentlichen und `spBv1.0/<group>/NCMD/<node>` zu abonnieren. Sie muss ihr auch erlauben, das Konfigurations-Topic desselben Knotens zu abonnieren. Ein Broker, der den Handshake abweist, ist der Uplink als nicht erreichbar. Die Messwerte warten auf der Platte und gehen hinaus, sobald es behoben ist.
 
-Im Chart (Gateway, Edge und Edge Relay) benennt `edgePublish.clientCertSecret` ein Secret mit `tls.crt`, `tls.key` und, nur für eine private CA, `ca.crt`; das Chart bindet es ein und setzt die drei `_FILE`-Variablen, mit `edgePublish.tls: true`.
+Im Chart (Gateway, Edge und Edge Relay) benennt `edgePublish.clientCertSecret` ein Secret. Es enthält `tls.crt` und `tls.key` und `ca.crt` nur für eine private CA. Das Chart bindet es ein und setzt die drei `_FILE`-Variablen, mit `edgePublish.tls: true`.
 
-**Verifiziert:** die Anmeldung, ein Knoten ohne Zertifikat und ein Knoten mit einem Zertifikat einer anderen CA werden abgewiesen, und ein Knoten mit dem richtigen veröffentlicht NBIRTH und NDATA, gegen einen echten Mosquitto 2.1.2 mit `require_certificate`. **Als Nächstes:** derselbe Lauf gegen AWS IoT Core selbst.
+**Verifiziert:** die Anmeldung, ein Knoten ohne Zertifikat und ein Knoten mit einem Zertifikat einer anderen CA werden abgewiesen. Außerdem ein Knoten mit dem richtigen, der NBIRTH und NDATA veröffentlicht. Der Beleg ist ein echter Mosquitto 2.1.2 mit `require_certificate`. **Als Nächstes:** derselbe Lauf gegen AWS IoT Core selbst.
 
 ## Im Helm-Chart
 

@@ -41,9 +41,9 @@ Un compteur d'électricité a un `role`. Omis, c'est le réseau : ce que la mais
 | `battery_discharge` | ce qui est sorti de la batterie | Depuis la batterie |
 | `device` | ce qu'un appareil a consommé (donnez au compteur son nom) | Ce que chaque appareil a consommé |
 
-Un role autre que `grid` ne vaut que pour `electricity` et n'a pas de tarif : la facture, le coût par unité produite et la prime de puissance restent ceux du réseau. Les capteurs des compteurs portent l'icône du rôle, et `sensor.<meter>_today` est ce que montrent les écrans Home.
+Un rôle autre que `grid` ne vaut que pour `electricity` et n'a pas de tarif. La facture, le coût par unité produite et la prime de puissance restent donc ceux du réseau. Les capteurs des compteurs portent l'icône du rôle. `sensor.<meter>_today` est ce que montrent les écrans Home.
 
-`GET /api/energy/home/{period}` (ou `?period=`, ou `?from=&to=`) répond avec les mots d'une maison, le tout en kilowattheures quelle que soit l'unité de chaque compteur : `grid_kwh` et `grid_costs`, `solar_kwh` et `battery` (`charged_kwh`, `discharged_kwh`, `net_kwh`) seulement quand la maison a un compteur pour eux, et `devices` avec celui qui a le plus consommé en premier. L'outil MCP est `get_home_energy`. L'écran Energy montre les mêmes tuiles, la carte d'un compteur solaire, de batterie ou d'appareil dit ce qu'il est, et le [pack maison](/fr/iot/home-pack/) construit un écran Home energy à partir des compteurs.
+`GET /api/energy/home/{period}` (ou `?period=`, ou `?from=&to=`) répond avec les mots d'une maison. Le tout est en kilowattheures quelle que soit l'unité de chaque compteur. Il contient `grid_kwh` et `grid_costs`. Il contient `solar_kwh` et `battery` seulement quand la maison a un compteur pour eux. La batterie a `charged_kwh`, `discharged_kwh` et `net_kwh`. Il contient `devices` avec celui qui a le plus consommé en premier. L'outil MCP est `get_home_energy`. L'écran Energy montre les mêmes tuiles. La carte d'un compteur solaire, de batterie ou d'appareil dit ce qu'il est. Le [pack maison](/fr/iot/home-pack/) construit un écran Home energy à partir des compteurs.
 
 ## Comment il compte
 

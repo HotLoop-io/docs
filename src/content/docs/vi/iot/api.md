@@ -697,15 +697,15 @@ Xóa định nghĩa của nhà máy, mọi phiên bản. Chỉ quản trị viê
 
 ### `GET /api/protocols/catalogue`
 
-Thư viện giao thức của EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. Mỗi mục có `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` và `state`: `included` (đi kèm HotLoop này), `installed`, `update` (cửa hàng có phiên bản mới hơn nút này) hoặc `available`; `have` và `haveOrigin` cho biết nút này có gì. Nút đọc `https://hotloop.io/protocols/index.json`, hoặc địa chỉ trong `HOTLOOP_PROTOCOL_CATALOGUE`. `503` khi không thể truy cập.
+Thư viện giao thức của EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. Mỗi mục có `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` và `state`. `state` là `included`, `installed`, `update` hoặc `available`. `included` nghĩa là đi kèm HotLoop này. `update` nghĩa là cửa hàng có phiên bản mới hơn nút này. Các trường `have` và `haveOrigin` cho biết nút này có gì. Nút đọc `https://hotloop.io/protocols/index.json`, hoặc địa chỉ trong `HOTLOOP_PROTOCOL_CATALOGUE`. `503` khi không thể truy cập.
 
 ### `POST /api/protocols/catalogue/install`
 
-`{"id": "...", "version": "..."}` (phiên bản là tùy chọn; mặc định là mới nhất). Chỉ dành cho quản trị viên. Tải gói của mục, đối chiếu checksum với chỉ mục và chữ ký ML-DSA-87 với các bên ký tin cậy (khóa của cửa hàng được tích hợp sẵn), rồi lưu dưới dạng `signed`, với cùng các kiểm tra vector như khi lưu. `400` cho gói không có chữ ký hoặc sai chữ ký, `409` cho định nghĩa đi kèm HotLoop này hoặc phiên bản đã lưu, `404` cho mục mà danh mục không có, `503` khi không truy cập được danh mục.
+`{"id": "...", "version": "..."}` (phiên bản là tùy chọn; mặc định là mới nhất). Chỉ dành cho quản trị viên. Tải gói của mục. Đối chiếu checksum của gói với chỉ mục. Đối chiếu chữ ký ML-DSA-87 của nó với các bên ký tin cậy (khóa của cửa hàng được tích hợp sẵn). Lưu gói dưới dạng `signed`, với cùng các kiểm tra vector như khi lưu. `400` cho gói không có chữ ký hoặc sai chữ ký. `409` cho định nghĩa đi kèm HotLoop này hoặc phiên bản đã lưu. `404` cho mục mà danh mục không có. `503` khi không truy cập được danh mục.
 
 ### `POST /api/protocols/ai/draft`
 
-Trình dựng định nghĩa bằng AI. Một biểu mẫu multipart với `document` (tệp PDF hoặc văn bản) hoặc `text`, và `hint` tùy chọn (thiết bị là gì). Chỉ dành cho quản trị viên. Nút đọc tài liệu, nhờ mô hình do `HOTLOOP_AI_KEY` (hoặc `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (một API tương thích OpenAI; mặc định là của DeepInfra) và `HOTLOOP_AI_MODEL` chỉ định soạn một định nghĩa, chạy mọi kiểm tra và mọi vector thử nghiệm mà nó mang theo, rồi đưa lại cho mô hình những gì thất bại, tối đa ba lần. Trả về `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: bản nháp cuối cùng, đạt hay không. Không có gì được lưu. `503` khi chưa đặt khóa.
+Trình dựng định nghĩa bằng AI. Một biểu mẫu multipart với `document` (tệp PDF hoặc văn bản) hoặc `text`. Nó có `hint` tùy chọn (thiết bị là gì). Chỉ dành cho quản trị viên. Nút đọc tài liệu. Nó nhờ mô hình soạn một định nghĩa. Mô hình đến từ ba cài đặt. Đó là `HOTLOOP_AI_KEY` (hoặc `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` và `HOTLOOP_AI_MODEL`. URL cơ sở là một API tương thích OpenAI, mặc định là của DeepInfra. Nó chạy mọi kiểm tra và mọi vector thử nghiệm mà bản nháp mang theo. Nó đưa lại cho mô hình những gì thất bại, tối đa ba lần. Trả về `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: bản nháp cuối cùng, đạt hay không. Không có gì được lưu. `503` khi chưa đặt khóa.
 
 ### `POST /api/protocols/console`
 
@@ -938,7 +938,7 @@ Dò mạng tìm camera ONVIF (WS-Discovery, một lần dò multicast từ mọi
 
 ## Ghi hình camera
 
-Hình ảnh của một camera ONVIF được lưu trên chính ổ đĩa của nút, dưới dạng các clip, có thời hạn lưu giữ, cùng các sự kiện chuyển động và người khởi động chúng. Đọc là `devices.read`; đặt một camera ghi hình, yêu cầu một clip và xóa một clip là `devices.write`. Cách hoạt động nằm trong [Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút).
+Hình ảnh của một camera ONVIF được lưu trên chính ổ đĩa của nút, dưới dạng các clip, có thời hạn lưu giữ. Các sự kiện chuyển động và người khởi động các clip. Đọc là `devices.read`. Đặt một camera ghi hình, yêu cầu một clip và xóa một clip là `devices.write`. Cách hoạt động nằm trong [Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút).
 
 ### `GET /api/cameras`
 
@@ -949,7 +949,7 @@ Mọi camera được đặt để ghi hình, kèm cài đặt của từng came
   "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
 ```
 
-`status.state` là `recording`, `connecting`, `waiting` (camera chưa là thiết bị đã kết nối), `error` (với `error` nói rõ lý do) hoặc `disabled`. `status.active` cho biết camera đang báo những sự kiện nào.
+`status.state` là `recording`, `connecting`, `waiting`, `error` hoặc `disabled`. `waiting` nghĩa là camera chưa là thiết bị đã kết nối. `error` đi kèm `error` nói rõ lý do. `status.active` cho biết camera đang báo những sự kiện nào.
 
 ### `GET /api/cameras/{id}/recording`
 
@@ -957,7 +957,7 @@ Cài đặt và trạng thái của một camera. `404` cho camera chưa đượ
 
 ### `PUT /api/cameras/{id}/recording`
 
-Ghi hình một camera, hoặc đổi cách ghi. Thiết bị phải là thiết bị ONVIF (`400` nếu không, `404` nếu không tồn tại). Mọi thứ trừ camera đều tùy chọn: `profile` (token hồ sơ ONVIF; bỏ trống thì là hình H.264 hoặc H.265 lớn nhất), `enabled` (true), `mode` (`events` hoặc `continuous`), `pre_seconds` (5, tối đa 30), `post_seconds` (10, tối đa 600), `segment_seconds` (60, cho chế độ liên tục), `retention_days` (14) và `max_gb` (20, mức tối đa các clip của camera này chiếm trên đĩa; clip cũ nhất đi trước). Các cảm biến chuyển động và người của camera xuất hiện ngay.
+Ghi hình một camera, hoặc đổi cách ghi. Thiết bị phải là thiết bị ONVIF. Nếu không thì là `400`, và `404` nếu không tồn tại. Mọi thứ trừ camera đều tùy chọn. `profile` là token hồ sơ ONVIF, và bỏ trống thì là hình H.264 hoặc H.265 lớn nhất. `enabled` là true. `mode` là `events` hoặc `continuous`. `pre_seconds` là 5, tối đa 30. `post_seconds` là 10, tối đa 600. `segment_seconds` là 60, cho chế độ liên tục. `retention_days` là 14. `max_gb` là 20, mức tối đa các clip của camera này chiếm trên đĩa, và clip cũ nhất đi trước. Các cảm biến chuyển động và người của camera xuất hiện ngay.
 
 ### `DELETE /api/cameras/{id}/recording`
 
@@ -965,11 +965,11 @@ Dừng ghi hình camera. Các clip của nó ở lại đến khi hết thời h
 
 ### `POST /api/cameras/{id}/record`
 
-Yêu cầu một clip ngay bây giờ, dài `?seconds=` hoặc `{"seconds":n}` (1 đến 600, mặc định 30). `202`. `400` khi camera chưa được đặt để ghi hình.
+Yêu cầu một clip ngay bây giờ. Độ dài là `?seconds=` hoặc `{"seconds":n}`, từ 1 đến 600, mặc định 30. `202`. `400` khi camera chưa được đặt để ghi hình.
 
 ### `GET /api/cameras/{id}/clips`
 
-Các clip của camera, mới nhất trước. `?from=` và `?to=` theo RFC 3339 (mặc định là tám ngày gần nhất) và `?limit=` từ 1 đến 1000 (100).
+Các clip của camera, mới nhất trước. `?from=` và `?to=` theo RFC 3339, mặc định là tám ngày gần nhất. `?limit=` từ 1 đến 1000 (100).
 
 ```json
 [{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
@@ -977,7 +977,7 @@ Các clip của camera, mới nhất trước. `?from=` và `?to=` theo RFC 3339
   "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
 ```
 
-`kind` là `person`, `motion`, `manual` (được yêu cầu) hoặc `continuous`. `complete` là false với clip đang được ghi và với clip bị cắt do sự cố hoặc đầy đĩa; nó phát đến chỗ nó dừng.
+`kind` là `person`, `motion`, `manual` (được yêu cầu) hoặc `continuous`. `complete` là false với clip đang được ghi. Nó là false với clip bị cắt do sự cố hoặc đầy đĩa. Clip đó phát đến chỗ nó dừng.
 
 ### `GET /api/camera-clips/{clip}`
 
@@ -985,7 +985,7 @@ Một clip, như danh sách hiển thị. `404` cho clip không xác định.
 
 ### `GET /api/camera-clips/{clip}/video`
 
-Clip dưới dạng `video/mp4`, có `Range` để trình phát của trình duyệt có thể tua. `404` khi tệp không còn trên nút.
+Clip dưới dạng `video/mp4`. Nó hỗ trợ `Range` để trình phát của trình duyệt có thể tua. `404` khi tệp không còn trên nút.
 
 ### `DELETE /api/camera-clips/{clip}`
 
@@ -993,15 +993,15 @@ Xóa một clip và tệp của nó. `400` với clip vẫn đang được ghi.
 
 ## Radio
 
-Trình hướng dẫn thêm thiết bị cho Matter, Thread, Zigbee và Z-Wave. Xem RADIOS.md. Đọc cần `devices.read`; mở hoặc đóng cửa sổ ghép đôi cần `devices.write`, vì nó cho phép một thiết bị mới vào các mạng của nhà máy.
+Trình hướng dẫn thêm thiết bị cho Matter, Thread, Zigbee và Z-Wave. Xem RADIOS.md. Đọc cần `devices.read`. Mở hoặc đóng cửa sổ ghép đôi cần `devices.write`. Nó cho phép một thiết bị mới vào các mạng của nhà máy.
 
 ### `GET /api/radios`
 
-Các radio đang gắn, giao thức nào có thể ghép đôi ngay lúc này (và vì sao không), các phiên ghép đôi và cầu Matter. Trong trình trợ giúp `--mcp-stdio`, nó trả lời `{"running":false}`.
+Các radio đang gắn. Nó cho biết giao thức nào có thể ghép đôi ngay lúc này, và vì sao không. Nó liệt kê các phiên ghép đôi và cầu Matter. Trong trình trợ giúp `--mcp-stdio`, nó trả lời `{"running":false}`.
 
 ### `POST /api/radios/pair`
 
-Mở một cửa sổ ghép đôi: `{"protocol":"matter","code":"..."}` hoặc `{"protocol":"zigbee","seconds":120}`. Trả lời `202` cùng một phiên, `503` khi bộ điều khiển đó không chạy ở đây, và `400` cho mã hoặc giao thức sai.
+Mở một cửa sổ ghép đôi: `{"protocol":"matter","code":"..."}` hoặc `{"protocol":"zigbee","seconds":120}`. Trả lời `202` cùng một phiên. `503` khi bộ điều khiển đó không chạy ở đây. `400` cho mã hoặc giao thức sai.
 
 ### `GET /api/radios/pair/{id}`
 
@@ -1013,7 +1013,7 @@ Một phiên: `waiting`, `joined`, `failed` hoặc `closed`, kèm thông điệp
 
 ### `GET /api/radios/stacks/{protocol}/quadlet`
 
-Đơn vị Podman Quadlet của bộ điều khiển giao thức đó, dưới dạng văn bản thuần. `radio=/dev/ttyACM0` nêu thiết bị nối tiếp cho bộ điều khiển cần radio.
+Đơn vị Podman Quadlet của bộ điều khiển giao thức đó, dưới dạng văn bản thuần. Với bộ điều khiển cần radio, `radio=/dev/ttyACM0` nêu thiết bị nối tiếp.
 
 ### `GET /api/radios/stacks/{protocol}/kubernetes`
 
@@ -1540,7 +1540,7 @@ Mức dùng và chi phí của từng đồng hồ đo trong một cửa sổ, v
 
 ### `GET /api/energy/home`
 
-Năng lượng của một ngôi nhà trong một khoảng thời gian, tính bằng kilowatt giờ: lượng đến từ lưới điện và chi phí của nó, lượng các tấm pin mặt trời tạo ra, lượng pin nạp vào và trả lại, và lượng mỗi thiết bị đã dùng. Khoảng thời gian là `?period=` hoặc `?from=&to=` như ở phần tóm tắt. `solar_kwh` và `battery` bị bỏ khi không có đồng hồ nào có vai trò đó.
+Năng lượng của một ngôi nhà trong một khoảng thời gian, tính bằng kilowatt giờ. Nó cho biết lượng đến từ lưới điện và chi phí của nó. Nó cho biết lượng các tấm pin mặt trời tạo ra, và lượng pin nạp vào và trả lại. Nó cho biết lượng mỗi thiết bị đã dùng. Khoảng thời gian là `?period=` hoặc `?from=&to=` như ở phần tóm tắt. `solar_kwh` và `battery` bị bỏ khi không có đồng hồ nào có vai trò đó.
 
 ```json
 {"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
@@ -1877,13 +1877,13 @@ Lần chạy thật nhận `{"version": 2}`, phiên bản mà lần chạy thử
 
 ### `POST /api/import/home-assistant`
 
-Phần thân yêu cầu là bản sao lưu, tệp `.tar` mà Home Assistant tạo ra. Gửi nguyên trạng (`Content-Type: application/x-tar`, tối đa 4 GiB). Bản sao lưu mà Home Assistant bảo vệ bằng mật khẩu được mở bằng mật khẩu đó trong header `X-Backup-Password`, dùng để đọc tệp và không được lưu ở đâu cả. Cần cả `automations.write` và `scripts.write`, nên là quản trị viên. Không có gì được tạo. `200` kèm token và kế hoạch:
+Phần thân yêu cầu là bản sao lưu, tệp `.tar` mà Home Assistant tạo ra. Gửi nguyên trạng (`Content-Type: application/x-tar`, tối đa 4 GiB). Bản sao lưu mà Home Assistant bảo vệ bằng mật khẩu được mở bằng mật khẩu đó trong header `X-Backup-Password`. Mật khẩu dùng để đọc tệp và không được lưu ở đâu cả. Cần cả `automations.write` và `scripts.write`, nên là quản trị viên. Không có gì được tạo. `200` kèm token và kế hoạch:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Mỗi mục có một trạng thái. `ready` là chính xác và chỉ nêu các thực thể HotLoop có. `waiting` là chính xác, nhưng nêu một thực thể HotLoop chưa có: hãy thêm thiết bị rồi nhập lại. `unsupported` nghĩa là một phần không có tương đương chính xác trong HotLoop. Không phần nào trong số đó được tạo, và `reasons` cho biết phần nào. `exists` nghĩa là HotLoop có một quy tắc hoặc script mang id đó mà lần nhập không tạo ra. Lần nhập không thay thế những gì một người đã viết. `400` cho tệp không phải bản sao lưu Home Assistant, bản sao lưu được bảo vệ gửi mà không có mật khẩu, hoặc mật khẩu không mở được nó.
+Mỗi mục có một trạng thái. `ready` là chính xác và chỉ nêu các thực thể HotLoop có. `waiting` là chính xác, nhưng nêu một thực thể HotLoop chưa có: hãy thêm thiết bị rồi nhập lại. `unsupported` nghĩa là một phần không có tương đương chính xác trong HotLoop. Không phần nào trong số đó được tạo, và `reasons` cho biết phần nào. `exists` nghĩa là HotLoop có một quy tắc hoặc script mang id đó mà lần nhập không tạo ra. Lần nhập không thay thế những gì một người đã viết. `400` cho tệp không phải bản sao lưu Home Assistant. `400` cho bản sao lưu được bảo vệ gửi mà không có mật khẩu, và cho mật khẩu không mở được nó.
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1903,13 +1903,13 @@ Mọi script, kèm bộ đếm lần chạy và số lần chạy của nó đan
 
 ### `POST /api/scenes/capture`
 
-Giữ trạng thái hiện tại của ngôi nhà thành một cảnh: một script, `scene_<name>`, đặt từng thực thể được nêu tên về đúng trạng thái ở thời điểm này. Chỉ dành cho quản trị viên, như mọi script.
+Giữ trạng thái hiện tại của ngôi nhà thành một cảnh. Cảnh là một script, `scene_<name>`. Nó đặt từng thực thể được nêu tên về đúng trạng thái ở thời điểm này. Chỉ dành cho quản trị viên, như mọi script.
 
 ```json
 {"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
 ```
 
-Đặt lại đèn (bật với độ sáng của chúng, hoặc tắt), công tắc, quạt (bật với tốc độ của chúng, hoặc tắt), khóa, mái che và van (mở, đóng, hoặc ở một vị trí). `?dry_run=true` trả lời `{"dry_run":true,"replaces":false,"script":{...}}` và không tạo gì. `201` kèm script; `200` khi nó thay một cảnh mà một lần chụp trước đã tạo. Một thứ không thể đặt lại chính xác (trạng thái không rõ hoặc không khả dụng, một lần đọc xấu, một cảm biến) khiến cả cảnh bị từ chối với `400`, nên một cảnh không bao giờ chạy mà lặng lẽ thiếu thứ gì. `409` khi script có id đó do người viết tay. Nút của script lên màn hình Home vào lần kế tiếp gói nhà chạy ([Gói nhà](/vi/iot/home-pack/)), và tên của nó là điều người ta nói để chạy nó.
+Đặt lại đèn, công tắc, quạt, khóa, mái che và van. Đèn và quạt trở lại bật ở mức của chúng, hoặc tắt. Mái che và van trở lại mở, đóng hoặc ở một vị trí. `?dry_run=true` trả lời `{"dry_run":true,"replaces":false,"script":{...}}` và không tạo gì. `201` kèm script. `200` khi nó thay một cảnh mà một lần chụp trước đã tạo. Một thứ không thể đặt lại chính xác khiến cả cảnh bị từ chối với `400`. Đó là trạng thái không rõ hoặc không khả dụng, một lần đọc xấu, hoặc một cảm biến. Một cảnh không bao giờ chạy mà lặng lẽ thiếu thứ gì. `409` khi script có id đó do người viết tay. Nút của script lên màn hình Home vào lần kế tiếp gói nhà chạy ([Gói nhà](/vi/iot/home-pack/)). Tên của nó là điều người ta nói để chạy nó.
 
 ### `POST /api/scripts`
 

@@ -41,9 +41,9 @@ Một đồng hồ điện có `role`. Bỏ trống thì đó là lưới điệ
 | `battery_discharge` | lượng xả ra từ pin | Ra khỏi pin |
 | `device` | lượng một thiết bị đã dùng (đặt tên đồng hồ theo thiết bị đó) | Mỗi thiết bị đã dùng bao nhiêu |
 
-Một role khác `grid` chỉ dành cho `electricity` và không có biểu giá, nên hóa đơn, chi phí trên mỗi đơn vị tạo ra và phí nhu cầu vẫn là của lưới điện. Cảm biến của đồng hồ mang biểu tượng của vai trò, và `sensor.<meter>_today` là thứ các màn hình Home hiển thị.
+Một vai trò khác `grid` chỉ dành cho `electricity` và không có biểu giá. Vì vậy hóa đơn, chi phí trên mỗi đơn vị tạo ra và phí nhu cầu vẫn là của lưới điện. Cảm biến của đồng hồ mang biểu tượng của vai trò. `sensor.<meter>_today` là thứ các màn hình Home hiển thị.
 
-`GET /api/energy/home/{period}` (hoặc `?period=`, hoặc `?from=&to=`) trả lời bằng ngôn ngữ của một ngôi nhà, tất cả tính bằng kilowatt giờ bất kể mỗi đồng hồ giữ đơn vị nào: `grid_kwh` và `grid_costs`, `solar_kwh` và `battery` (`charged_kwh`, `discharged_kwh`, `net_kwh`) chỉ khi nhà có đồng hồ cho chúng, và `devices` với thiết bị dùng nhiều nhất đứng đầu. Công cụ MCP là `get_home_energy`. Màn hình Energy hiển thị cùng các ô, thẻ của đồng hồ mặt trời, pin hay thiết bị cho biết nó là gì, và [gói nhà](/vi/iot/home-pack/) dựng một màn hình Home energy từ các đồng hồ.
+`GET /api/energy/home/{period}` (hoặc `?period=`, hoặc `?from=&to=`) trả lời bằng ngôn ngữ của một ngôi nhà. Tất cả tính bằng kilowatt giờ bất kể mỗi đồng hồ giữ đơn vị nào. Nó có `grid_kwh` và `grid_costs`. Nó có `solar_kwh` và `battery` chỉ khi nhà có đồng hồ cho chúng. Pin có `charged_kwh`, `discharged_kwh` và `net_kwh`. Nó có `devices` với thiết bị dùng nhiều nhất đứng đầu. Công cụ MCP là `get_home_energy`. Màn hình Energy hiển thị cùng các ô. Thẻ của đồng hồ mặt trời, pin hay thiết bị cho biết nó là gì. [Gói nhà](/vi/iot/home-pack/) dựng một màn hình Home energy từ các đồng hồ.
 
 ## Cách đếm
 

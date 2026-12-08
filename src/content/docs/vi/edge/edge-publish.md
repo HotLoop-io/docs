@@ -113,7 +113,7 @@ Quản trị viên tắt hoặc bật lại nó từ Cài đặt, Dịch vụ t�
 
 ## AWS IoT Core và mọi broker cần chứng chỉ máy khách
 
-AWS IoT Core nhận một thiết bị qua chứng chỉ của nó: MQTT qua TLS trên cổng 8883, chứng chỉ làm thông tin đăng nhập, không mật khẩu, và một chính sách IoT trên chứng chỉ cho biết nó được dùng những topic nào. Edge publisher nói được giao thức đó. Trong Settings, Destinations, Edge publisher (hoặc `PUT /api/destinations/edge_publish`):
+AWS IoT Core nhận một thiết bị qua chứng chỉ của nó. Đó là MQTT qua TLS trên cổng 8883. Chứng chỉ là thông tin đăng nhập, không mật khẩu. Một chính sách IoT trên chứng chỉ cho biết nó được dùng những topic nào. Edge publisher nói được giao thức đó. Trong Settings, Destinations, Edge publisher (hoặc `PUT /api/destinations/edge_publish`):
 
 | Trường | Giá trị |
 |---|---|
@@ -123,11 +123,11 @@ AWS IoT Core nhận một thiết bị qua chứng chỉ của nó: MQTT qua TLS
 | Chứng chỉ CA của broker | để trống: CA của Amazon là CA công khai |
 | Id nhóm Sparkplug | tùy ý, đó là một cấp của topic |
 
-Khóa được lưu ở dạng niêm phong và không hiển thị lại. Chính sách phải cho phép client id `iiot-edge-<group>-<node>` kết nối, phát hành tới `spBv1.0/<group>/*` và đăng ký `spBv1.0/<group>/NCMD/<node>`, cùng topic cấu hình của cùng nút đó. Một broker từ chối bắt tay là đường lên bị ngừng, nên các số đọc chờ trên đĩa và đi khi sự cố được khắc phục.
+Khóa được lưu ở dạng niêm phong và không hiển thị lại. Chính sách phải cho phép client id `iiot-edge-<group>-<node>` kết nối, phát hành tới `spBv1.0/<group>/*` và đăng ký `spBv1.0/<group>/NCMD/<node>`. Nó cũng phải cho phép đăng ký topic cấu hình của cùng nút đó. Một broker từ chối bắt tay là đường lên bị ngừng. Các số đọc chờ trên đĩa và đi khi sự cố được khắc phục.
 
-Trong chart (Gateway, Edge và Edge Relay), `edgePublish.clientCertSecret` nêu tên một Secret chứa `tls.crt`, `tls.key` và, chỉ với CA riêng, `ca.crt`; chart gắn nó và đặt ba biến `_FILE`, cùng `edgePublish.tls: true`.
+Trong chart (Gateway, Edge và Edge Relay), `edgePublish.clientCertSecret` nêu tên một Secret. Nó chứa `tls.crt` và `tls.key`, và `ca.crt` chỉ với CA riêng. Chart gắn nó và đặt ba biến `_FILE`, cùng `edgePublish.tls: true`.
 
-**Đã xác minh:** đăng nhập, một nút không có chứng chỉ và một nút có chứng chỉ của CA khác bị từ chối, và một nút có chứng chỉ đúng phát hành NBIRTH và NDATA, trên một Mosquitto 2.1.2 thật với `require_certificate`. **Tiếp theo:** cùng lần chạy đó trên chính AWS IoT Core.
+**Đã xác minh:** đăng nhập, một nút không có chứng chỉ và một nút có chứng chỉ của CA khác bị từ chối. Cũng như một nút có chứng chỉ đúng phát hành NBIRTH và NDATA. Bằng chứng là một Mosquitto 2.1.2 thật với `require_certificate`. **Tiếp theo:** cùng lần chạy đó trên chính AWS IoT Core.
 
 ## Trong biểu đồ Helm
 

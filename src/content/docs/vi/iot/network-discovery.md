@@ -84,7 +84,7 @@ Chỉ replica giữ khóa phát hiện mạng mới lắng nghe và thăm dò; c
 
 ## Sao lưu
 
-`net_finds` và `net_finds_adapters` (các máy chủ nối tiếp, trong một bảng riêng) có trong mọi bản sao lưu: những gì đã nghe thấy, và ai đã chấp nhận hay bỏ qua điều gì. Các quyết định là phần mà mạng không bao giờ nói lại.
+`net_finds` và `net_finds_adapters` có trong mọi bản sao lưu. Các máy chủ nối tiếp có một bảng riêng. Chúng giữ những gì đã nghe thấy, và ai đã chấp nhận hay bỏ qua điều gì. Các quyết định là phần mà mạng không bao giờ nói lại.
 
 ## Cách kiểm thử
 

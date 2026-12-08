@@ -42,7 +42,7 @@ Et kort rommer tolv entiteter, og et rom med flere får et nytt kort, "Lys (13 t
 
 Energisensorer som ikke er i noe rom, ligger på denne skjermen, ikke under Other.
 
-**Cameras** (`home_cameras`), når et kamera er satt til å ta opp ([ONVIF-kameraer](/nb/iot/onvif/#ta-opp-på-noden)). Den har et bilde av hvert tilkoblede kamera, hentet fra nodens egen snapshot-rute og oppdatert hvert femte sekund. Den har også et Motion-kort og et People-kort med sensoren til hvert kamera. Skjermen viser hvem som sees nå, og en regel kan starte på det. Et kamera som er i et rom, har sensorene sine på det rommets skjerm også.
+**Cameras** (`home_cameras`), når et kamera er satt til å ta opp ([ONVIF-kameraer](/nb/iot/onvif/#ta-opp-på-noden)). Den har et bilde av hvert tilkoblede kamera. Bildet hentes fra nodens egen snapshot-rute og oppdateres hvert femte sekund. Den har også et Motion-kort og et People-kort med sensoren til hvert kamera. Skjermen viser hvem som sees nå, og en regel kan starte på det. Et kamera som er i et rom, har sensorene sine på det rommets skjerm også.
 
 **Andre** (`home_other`): entiteter uten område. Sett en enhet i et rom og kjør pakken på nytt.
 

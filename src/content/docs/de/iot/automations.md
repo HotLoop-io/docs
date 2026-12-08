@@ -64,7 +64,7 @@ Hier steht genau, wann es auslöst, denn eine Regel, die Anlagen steuert, hat ei
 - **Er löst einmal pro Änderung aus.** Die Neuberechnung im Sekundentakt meldet nur, was sich seit dem letzten Blick der Engine bewegt hat, kann also keine Änderung doppelt melden, und ein Neuladen der Regeln setzt nichts zurück, wovon ein Zustandsauslöser abhängt.
 - **Er verpasst keine Änderung, die die Engine gesehen hat.** Ein langsamer Bus kostet eine Sekunde Latenz, nicht die Änderung.
 - **Er kann keine Änderung sehen, die niemand gesehen hat.** Eine Spule, die zwischen zwei Abfragen auf off, on, off geht, hat sich für die Anlage nie geändert. Ein Zustandsauslöser ist so gut wie der Scan dahinter und nicht besser. Wenn Sie jede Flanke eines schnellen Signals brauchen, speichern Sie sie in der SPS.
-- **Ein MQTT-Gerät wird nicht abgefragt.** Was ein Gerät veröffentlicht (ein erkannter Bewegungsmelder, ein Sparkplug-Knoten, ein Topic-Tag), wird in dem Moment gelesen, in dem seine Nachricht eintrifft, nicht bei der nächsten Abfrage, sodass ein Sensor, der eine Sekunde lang aktiv ist, jedes Mal eine Regel auslöst. Zwei Nachrichten innerhalb der Untergrenze, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), werden als die neuere von beiden gelesen.
+- **Ein MQTT-Gerät wird nicht abgefragt.** Was ein Gerät veröffentlicht, wird in dem Moment gelesen, in dem seine Nachricht eintrifft, nicht bei der nächsten Abfrage. Das gilt für einen erkannten Bewegungsmelder, einen Sparkplug-Knoten und ein Topic-Tag. Ein Sensor, der eine Sekunde lang aktiv ist, löst jedes Mal eine Regel aus. Zwei Nachrichten innerhalb der Untergrenze, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), werden als die neuere von beiden gelesen.
 - **Der Start ist eine Ausgangsbasis.** Jede Entität, die erscheint, wenn das Gateway startet oder eine aktiviert wird, ist keine Änderung und löst nicht aus.
 
 Falls Regeln je 10.000 Änderungen zurückliegen (die Datenbank ist zu langsam, die Läufe zu erfassen, die sie starten), werden die ältesten verworfen, gezählt und protokolliert, und `GET /api/diagnostics` zeigt `stateChangesPending` und `stateChangesDropped` unter `automations`.
@@ -85,7 +85,7 @@ Benennen Sie eine Entität um, und jede Regel, die ihre alte `entity_id` nennt, 
 ```
 
 - **Jede Zustandsänderung bricht es ab.** On zu off und zurück zu on innerhalb der fünf Minuten sind zwei Änderungen: Die erste beendet das Halten, die zweite startet ein neues bei null. Es addiert keine Zeit. Ein Wechsel zu `unavailable` ist ebenfalls eine Zustandsänderung, ein Gerät, das mitten im Halten verstummt, bricht es also ab.
-- **Nur der Zustand zählt.** Ein Attribut, das sich ändert, oder eine Qualität, die schlecht wird, während der Zustand bleibt, bricht sie nicht ab, genauso wie sie einen einfachen Zustands-Trigger nicht auslöst (ein Trigger mit `attribute`, weiter unten, ist der, der Attributen folgt). Soll eine Haltezeit eine schlechte Messung nicht überstehen, sichern Sie die Bedingung der Regel mit `qualities` ab.
+- **Nur der Zustand zählt.** Ein Attribut, das sich ändert, bricht sie nicht ab. Eine Qualität, die schlecht wird, während der Zustand bleibt, ebenfalls nicht. Auch einen einfachen Zustands-Trigger lösen sie nicht aus. Ein Trigger mit `attribute`, weiter unten, ist der, der Attributen folgt. Soll eine Haltezeit eine schlechte Messung nicht überstehen, sichern Sie die Bedingung der Regel mit `qualities` ab.
 - **Es löst einmal pro Halten aus.** Eine Stunde zu halten löst eine Fünf-Minuten-Regel einmal aus, nach fünf Minuten, nicht alle fünf Minuten.
 - **Jede Regel hat ihren eigenen Timer**, einen pro Auslöser. Zwei Regeln auf derselben Entität mit unterschiedlichem `forSec` lösen jeweils zu ihrer eigenen Zeit aus.
 - **Die Ablaufverfolgung sagt es.** Ein Lauf, den ein Halten ausgelöst hat, lautet `binary_sensor.press_01_run changed from off to on and held for 300s`, und `fromState`, `toState` und `entity` sind die der Änderung, die das Halten gestartet hat.
@@ -96,7 +96,7 @@ Benennen Sie eine Entität um, und jede Regel, die ihre alte `entity_id` nennt, 
 
 ### Einem Attribut folgen
 
-„Der Zielwert des Thermostats hat sich geändert“ und „das Licht hat eine neue Farbe“ sind Zustands-Trigger mit `attribute`. Der Trigger folgt dem Wert dieses Attributs statt dem Zustand der Entität: Er löst aus, wenn sich der Wert ändert, und ein Zustandswechsel allein löst ihn nicht aus. `from` und `to` benennen den Wert, den er verlassen hat oder zu dem er gewechselt ist, als Zeichenkette geschrieben wie ein Zustand (`"21.5"`, `"true"`, `"hs"`).
+„Der Zielwert des Thermostats hat sich geändert“ und „das Licht hat eine neue Farbe“ sind Zustands-Trigger mit `attribute`. Der Trigger folgt dem Wert dieses Attributs statt dem Zustand der Entität. Er löst aus, wenn sich der Wert ändert. Ein Zustandswechsel allein löst ihn nicht aus. `from` und `to` benennen den Wert, den er verlassen hat oder zu dem er gewechselt ist. Sie werden als Zeichenkette geschrieben wie ein Zustand (`"21.5"`, `"true"`, `"hs"`).
 
 ```json
 {
@@ -107,7 +107,7 @@ Benennen Sie eine Entität um, und jede Regel, die ihre alte `entity_id` nennt, 
 }
 ```
 
-Ein Attribut, das die Entität nicht hat, wird als `""` gelesen, sodass ein Trigger auf ein Attribut, das erscheint, auslöst, wenn es zum ersten Mal einen Wert hat. Ein Attribut nimmt kein `forSec`. Die Ablaufverfolgung sagt es: `climate.hall attribute temperature changed from 20 to 21`, und `entity` ist die Entität wie bei jedem Zustands-Trigger.
+Ein Attribut, das die Entität nicht hat, wird als `""` gelesen. Ein Trigger auf ein Attribut, das erscheint, löst aus, wenn es zum ersten Mal einen Wert hat. Ein Attribut nimmt kein `forSec`. Die Ablaufverfolgung sagt es: `climate.hall attribute temperature changed from 20 to 21`. `entity` ist die Entität wie bei jedem Zustands-Trigger.
 
 ### Sonnenauslöser
 

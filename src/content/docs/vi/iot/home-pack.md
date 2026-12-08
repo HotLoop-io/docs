@@ -42,7 +42,7 @@ Một thẻ chứa mười hai thực thể, và phòng có nhiều hơn sẽ c�
 
 Các cảm biến năng lượng không thuộc phòng nào nằm trên màn hình này, không phải ở Other.
 
-**Cameras** (`home_cameras`), khi một camera được đặt để ghi hình ([Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút)). Nó chứa một hình ảnh của mỗi camera đang kết nối, lấy từ route ảnh chụp của chính nút này và làm mới mỗi năm giây. Nó cũng chứa một thẻ Motion và một thẻ People với cảm biến của từng camera. Màn hình cho thấy ai đang được nhìn thấy lúc này và một quy tắc có thể chạy theo đó. Camera nằm trong một phòng cũng có cảm biến trên màn hình của phòng đó.
+**Cameras** (`home_cameras`), khi một camera được đặt để ghi hình ([Camera ONVIF](/vi/iot/onvif/#ghi-hình-vào-nút)). Nó chứa một hình ảnh của mỗi camera đang kết nối. Hình ảnh lấy từ route ảnh chụp của chính nút này và làm mới mỗi năm giây. Nó cũng chứa một thẻ Motion và một thẻ People với cảm biến của từng camera. Màn hình cho thấy ai đang được nhìn thấy lúc này và một quy tắc có thể chạy theo đó. Camera nằm trong một phòng cũng có cảm biến trên màn hình của phòng đó.
 
 **Khác** (`home_other`): thực thể không thuộc khu vực nào. Đặt một thiết bị vào phòng rồi chạy lại gói.
 

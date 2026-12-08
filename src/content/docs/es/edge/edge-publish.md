@@ -113,7 +113,7 @@ Un administrador la desactiva o la vuelve a activar desde Ajustes, Servicios int
 
 ## AWS IoT Core y cualquier broker que quiera un certificado de cliente
 
-AWS IoT Core admite un dispositivo por su certificado: MQTT sobre TLS en el puerto 8883, el certificado como inicio de sesión, sin contraseña, y una política de IoT en el certificado que dice qué tópicos puede usar. El publicador de edge habla eso. En Settings, Destinations, Edge publisher (o `PUT /api/destinations/edge_publish`):
+AWS IoT Core admite un dispositivo por su certificado. Es MQTT sobre TLS en el puerto 8883. El certificado es el inicio de sesión, sin contraseña. Una política de IoT en el certificado dice qué tópicos puede usar. El publicador de edge habla eso. En Settings, Destinations, Edge publisher (o `PUT /api/destinations/edge_publish`):
 
 | Campo | Valor |
 |---|---|
@@ -123,11 +123,11 @@ AWS IoT Core admite un dispositivo por su certificado: MQTT sobre TLS en el puer
 | Certificado de CA del broker | vacío: la de Amazon es una CA pública |
 | Id de grupo Sparkplug | cualquiera, es un nivel del tópico |
 
-La clave se guarda sellada y no se vuelve a mostrar. La política tiene que permitir que el id de cliente `iiot-edge-<group>-<node>` se conecte, publique en `spBv1.0/<group>/*` y se suscriba a `spBv1.0/<group>/NCMD/<node>`, y al tópico de configuración del mismo nodo. Un broker que rechaza el handshake es el enlace ascendente caído, así que las lecturas esperan en disco y salen cuando se arregla.
+La clave se guarda sellada y no se vuelve a mostrar. La política tiene que permitir que el id de cliente `iiot-edge-<group>-<node>` se conecte, publique en `spBv1.0/<group>/*` y se suscriba a `spBv1.0/<group>/NCMD/<node>`. También tiene que permitirle suscribirse al tópico de configuración del mismo nodo. Un broker que rechaza el handshake es el enlace ascendente caído. Las lecturas esperan en disco y salen cuando se arregla.
 
-En el chart (Gateway, Edge y Edge Relay), `edgePublish.clientCertSecret` nombra un Secret que contiene `tls.crt`, `tls.key` y, solo para una CA privada, `ca.crt`; el chart lo monta y establece las tres variables `_FILE`, con `edgePublish.tls: true`.
+En el chart (Gateway, Edge y Edge Relay), `edgePublish.clientCertSecret` nombra un Secret. Contiene `tls.crt` y `tls.key`, y `ca.crt` solo para una CA privada. El chart lo monta y establece las tres variables `_FILE`, con `edgePublish.tls: true`.
 
-**Verificado:** el inicio de sesión, un nodo sin certificado y un nodo con uno de otra CA rechazados, y un nodo con el correcto publicando NBIRTH y NDATA, contra un Mosquitto 2.1.2 real con `require_certificate`. **Lo siguiente:** la misma ejecución contra el propio AWS IoT Core.
+**Verificado:** el inicio de sesión, un nodo sin certificado y un nodo con uno de otra CA rechazados. También un nodo con el correcto publicando NBIRTH y NDATA. La prueba es un Mosquitto 2.1.2 real con `require_certificate`. **Lo siguiente:** la misma ejecución contra el propio AWS IoT Core.
 
 ## En el chart de Helm
 

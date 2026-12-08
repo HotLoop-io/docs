@@ -41,9 +41,9 @@ En strømmåler har en `role`. Utelatt er den nettet: det huset trekker og betal
 | `battery_discharge` | det som kom ut av batteriet | Ut av batteriet |
 | `device` | det én enhet brukte (gi måleren navn etter den) | Hva hver enhet brukte |
 
-En annen role enn `grid` er bare for `electricity` og har ingen tariff, så regningen, kostnaden per produsert enhet og effektleddet forblir nettets. Målernes sensorer bærer rollens ikon, og `sensor.<meter>_today` er det Home-skjermene viser.
+En annen rolle enn `grid` er bare for `electricity` og har ingen tariff. Så regningen, kostnaden per produsert enhet og effektleddet forblir nettets. Målernes sensorer bærer rollens ikon. `sensor.<meter>_today` er det Home-skjermene viser.
 
-`GET /api/energy/home/{period}` (eller `?period=`, eller `?from=&to=`) svarer med et hjems ord, alt i kilowattimer uansett hvilken enhet hver måler har: `grid_kwh` og `grid_costs`, `solar_kwh` og `battery` (`charged_kwh`, `discharged_kwh`, `net_kwh`) bare når hjemmet har en måler for dem, og `devices` med den som brukte mest først. MCP-verktøyet er `get_home_energy`. Energy-skjermen viser de samme flisene, kortet til en sol-, batteri- eller enhetsmåler sier hva den er, og [hjempakken](/nb/iot/home-pack/) bygger en Home energy-skjerm av målerne.
+`GET /api/energy/home/{period}` (eller `?period=`, eller `?from=&to=`) svarer med et hjems ord. Alt i kilowattimer uansett hvilken enhet hver måler har. Den har `grid_kwh` og `grid_costs`. Den har `solar_kwh` og `battery` bare når hjemmet har en måler for dem. Batteriet har `charged_kwh`, `discharged_kwh` og `net_kwh`. Den har `devices` med den som brukte mest først. MCP-verktøyet er `get_home_energy`. Energy-skjermen viser de samme flisene. Kortet til en sol-, batteri- eller enhetsmåler sier hva den er. [Hjempakken](/nb/iot/home-pack/) bygger en Home energy-skjerm av målerne.
 
 ## Hvordan den teller
 

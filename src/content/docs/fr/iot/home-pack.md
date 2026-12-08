@@ -42,7 +42,7 @@ Une carte contient douze entités, et une pièce qui en a plus reçoit une autre
 
 Les capteurs d'énergie qui ne sont dans aucune pièce se trouvent sur cet écran, et non dans Other.
 
-**Cameras** (`home_cameras`), quand une caméra est configurée pour enregistrer ([Caméras ONVIF](/fr/iot/onvif/#enregistrer-sur-le-nœud)). Il contient une image de chaque caméra connectée, tirée de la route d'instantané du nœud lui-même et actualisée toutes les cinq secondes. Il contient aussi une carte Motion et une carte People avec le capteur de chaque caméra. L'écran montre qui est vu maintenant, et une règle peut démarrer dessus. Une caméra située dans une pièce a aussi ses capteurs sur l'écran de cette pièce.
+**Cameras** (`home_cameras`), quand une caméra est configurée pour enregistrer ([Caméras ONVIF](/fr/iot/onvif/#enregistrer-sur-le-nœud)). Il contient une image de chaque caméra connectée. L'image vient de la route d'instantané du nœud lui-même et s'actualise toutes les cinq secondes. Il contient aussi une carte Motion et une carte People avec le capteur de chaque caméra. L'écran montre qui est vu maintenant, et une règle peut démarrer dessus. Une caméra située dans une pièce a aussi ses capteurs sur l'écran de cette pièce.
 
 **Autres** (`home_other`) : les entités sans zone. Mettez un appareil dans une pièce et relancez le pack.
 

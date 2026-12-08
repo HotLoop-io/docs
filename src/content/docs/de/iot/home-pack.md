@@ -42,7 +42,7 @@ Eine Karte fasst zwölf Entitäten, und ein Raum mit mehr bekommt eine weitere K
 
 Energiesensoren, die in keinem Raum sind, stehen auf diesem Bildschirm, nicht unter Other.
 
-**Cameras** (`home_cameras`), wenn eine Kamera zur Aufzeichnung eingestellt ist ([ONVIF-Kameras](/de/iot/onvif/#auf-dem-knoten-aufzeichnen)). Er enthält ein Bild jeder verbundenen Kamera, von der Snapshot-Route des Knotens selbst geholt und alle fünf Sekunden aktualisiert. Er enthält außerdem eine Motion-Karte und eine People-Karte mit dem Sensor jeder Kamera. Der Bildschirm zeigt, wer gerade gesehen wird, und eine Regel kann darauf starten. Eine Kamera, die in einem Raum ist, hat ihre Sensoren auch auf dem Bildschirm dieses Raums.
+**Cameras** (`home_cameras`), wenn eine Kamera zur Aufzeichnung eingestellt ist ([ONVIF-Kameras](/de/iot/onvif/#auf-dem-knoten-aufzeichnen)). Er enthält ein Bild jeder verbundenen Kamera. Das Bild kommt von der Snapshot-Route des Knotens selbst und wird alle fünf Sekunden aktualisiert. Er enthält außerdem eine Motion-Karte und eine People-Karte mit dem Sensor jeder Kamera. Der Bildschirm zeigt, wer gerade gesehen wird, und eine Regel kann darauf starten. Eine Kamera, die in einem Raum ist, hat ihre Sensoren auch auf dem Bildschirm dieses Raums.
 
 **Andere** (`home_other`): Entitäten ohne Bereich. Ordnen Sie ein Gerät einem Raum zu und führen Sie das Paket erneut aus.
 

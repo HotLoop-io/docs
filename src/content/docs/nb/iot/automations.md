@@ -64,7 +64,7 @@ Her er nøyaktig når den utløses, fordi en regel som styrer utstyr fortjener �
 - **Den utløses én gang per endring.** Omberegningen hvert sekund rapporterer bare det som har flyttet seg siden motoren sist så, så den kan ikke rapportere en endring to ganger, og en omlasting av regler nullstiller ingenting en tilstandsutløser er avhengig av.
 - **Den går ikke glipp av en endring motoren så.** En treg buss koster ett sekund i ventetid, ikke endringen.
 - **Den kan ikke se en endring ingen så.** En spole som går av, på, av mellom to avlesninger endret seg aldri så langt anlegget angår. En tilstandsutløser er så god som skanningen bak den og ikke bedre. Trenger du hver flanke av et raskt signal, lås den i PLS-en.
-- **En MQTT-enhet blir ikke skannet.** Det en enhet publiserer (en oppdaget bevegelsessensor, en Sparkplug-node, et topic-tag) leses i det øyeblikket meldingen kommer, ikke ved neste poll, så en sensor som er på i ett sekund utløser en regel hver gang. To meldinger innenfor gulvet, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), leses som den nyeste av dem.
+- **En MQTT-enhet blir ikke skannet.** Det en enhet publiserer leses i det øyeblikket meldingen kommer, ikke ved neste poll. Det gjelder en oppdaget bevegelsessensor, en Sparkplug-node og et topic-tag. En sensor som er på i ett sekund utløser en regel hver gang. To meldinger innenfor gulvet, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), leses som den nyeste av dem.
 - **Oppstart er en referanse.** Hver entitet som dukker opp når Gateway starter, eller når en aktiveres, er ikke en endring og utløser ikke.
 
 Hvis regler noen gang kommer 10 000 endringer på etterskudd (databasen er for treg til å registrere kjøringene de starter), forkastes de eldste, telles og logges, og `GET /api/diagnostics` viser `stateChangesPending` og `stateChangesDropped` under `automations`.
@@ -85,7 +85,7 @@ Gi en entitet nytt navn, og hver regel som nevner dens gamle `entity_id` slutter
 ```
 
 - **Enhver tilstandsendring avbryter den.** Fra på til av og tilbake til på innen de fem minuttene er to endringer: Den første avslutter holdet, den andre starter et nytt fra null. Den legger ikke sammen tid. Et fall til `unavailable` er også en tilstandsendring, så en enhet som blir stille midt i holdet avbryter det.
-- **Bare tilstanden teller.** At et attributt endres, eller at kvaliteten blir dårlig mens tilstanden holder, avbryter den ikke, på samme måte som det ikke utløser en vanlig tilstandstrigger (en trigger med `attribute`, nedenfor, er den som følger attributter). Skal en holdetid ikke overleve en dårlig lesing, vakt regelens betingelse med `qualities`.
+- **Bare tilstanden teller.** At et attributt endres, avbryter den ikke. Det gjør heller ikke at kvaliteten blir dårlig mens tilstanden holder. De utløser heller ikke en vanlig tilstandstrigger. En trigger med `attribute`, nedenfor, er den som følger attributter. Skal en holdetid ikke overleve en dårlig lesing, vakt regelens betingelse med `qualities`.
 - **Den utløses én gang per hold.** Å holde i én time utløser en fem-minutters regel én gang, etter fem minutter, ikke hvert femte minutt.
 - **Hver regel har sin egen tidtaker**, én per utløser. To regler på samme entitet med ulik `forSec` utløses hver til sin tid.
 - **Sporet sier det.** En kjøring et hold utløste, lyder `binary_sensor.press_01_run changed from off to on and held for 300s`, og `fromState`, `toState` og `entity` er de fra endringen som startet holdet.
@@ -96,7 +96,7 @@ Gi en entitet nytt navn, og hver regel som nevner dens gamle `entity_id` slutter
 
 ### Følge et attributt
 
-«Termostatens målverdi endret seg» og «lyset gikk til en ny farge» er tilstandstriggere med `attribute`. Triggeren følger verdien til det attributtet i stedet for entitetens tilstand: den utløses når verdien endres, og en tilstandsendring alene utløser den ikke. `from` og `to` navngir verdien den gikk ut av eller over til, skrevet som en streng slik en tilstand er (`"21.5"`, `"true"`, `"hs"`).
+«Termostatens målverdi endret seg» og «lyset gikk til en ny farge» er tilstandstriggere med `attribute`. Triggeren følger verdien til det attributtet i stedet for entitetens tilstand. Den utløses når verdien endres. En tilstandsendring alene utløser den ikke. `from` og `to` navngir verdien den gikk ut av eller over til. De skrives som en streng slik en tilstand er (`"21.5"`, `"true"`, `"hs"`).
 
 ```json
 {
@@ -107,7 +107,7 @@ Gi en entitet nytt navn, og hver regel som nevner dens gamle `entity_id` slutter
 }
 ```
 
-Et attributt entiteten ikke har, leses som `""`, så en trigger på et attributt som dukker opp utløses første gang det har en verdi. Et attributt tar ikke `forSec`. Sporingen sier det: `climate.hall attribute temperature changed from 20 to 21`, og `entity` er entiteten som i enhver tilstandstrigger.
+Et attributt entiteten ikke har, leses som `""`. En trigger på et attributt som dukker opp utløses første gang det har en verdi. Et attributt tar ikke `forSec`. Sporingen sier det: `climate.hall attribute temperature changed from 20 to 21`. `entity` er entiteten som i enhver tilstandstrigger.
 
 ### Solutløsere
 

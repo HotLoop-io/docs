@@ -84,7 +84,7 @@ Solo la replica che detiene il lock del rilevamento di rete ascolta e sonda; le 
 
 ## Backup
 
-`net_finds` e `net_finds_adapters` (i server seriali, in una tabella a parte) sono in ogni backup: ciò che è stato sentito e chi ha accettato o ignorato che cosa. Le decisioni sono la parte che la rete non ripete.
+`net_finds` e `net_finds_adapters` sono in ogni backup. I server seriali hanno una tabella a parte. Conservano ciò che è stato sentito e chi ha accettato o ignorato che cosa. Le decisioni sono la parte che la rete non ripete.
 
 ## Come viene testato
 

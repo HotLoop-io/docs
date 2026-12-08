@@ -145,8 +145,7 @@ probing would ask every device twice.
 
 ## Backups
 
-`net_finds` and `net_finds_adapters` (the serial servers, a table of their own) are in every backup: what was heard, and who accepted or ignored
-what. The decisions are the part the network never says again.
+`net_finds` and `net_finds_adapters` are in every backup. The serial servers have a table of their own. They hold what was heard, and who accepted or ignored what. The decisions are the part the network never says again.
 
 ## How it's tested
 

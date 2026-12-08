@@ -314,9 +314,7 @@ An admin turns it off or back on from Settings, Built-in services, or with MCP's
 
 ## AWS IoT Core, and any broker that wants a client certificate
 
-AWS IoT Core takes a device by its certificate: MQTT over TLS on port 8883, the
-certificate as the login, no password, and an IoT policy on the certificate that
-says which topics it may use. The edge publisher speaks that. In Settings,
+AWS IoT Core takes a device by its certificate. It is MQTT over TLS on port 8883. The certificate is the login, with no password. An IoT policy on the certificate says which topics it may use. The edge publisher speaks that. In Settings,
 Destinations, Edge publisher (or `PUT /api/destinations/edge_publish`):
 
 | Field | Value |
@@ -327,19 +325,11 @@ Destinations, Edge publisher (or `PUT /api/destinations/edge_publish`):
 | Broker CA certificate | empty: Amazon's is a public CA |
 | Sparkplug group id | any, it is a topic level |
 
-The key is stored sealed and is not shown again. The policy has to let the
-client id `iiot-edge-<group>-<node>` connect, publish to `spBv1.0/<group>/*` and
-subscribe to `spBv1.0/<group>/NCMD/<node>`, and the same node's config topic. A
-broker that turns the handshake away is the uplink being down, so readings wait
-on disk and go when it is fixed.
+The key is stored sealed and is not shown again. The policy has to let the client id `iiot-edge-<group>-<node>` connect, publish to `spBv1.0/<group>/*` and subscribe to `spBv1.0/<group>/NCMD/<node>`. It also has to let it subscribe to the same node's config topic. A broker that turns the handshake away is the uplink being down. Readings wait on disk and go when it is fixed.
 
-In the chart (Gateway, Edge and Edge Relay), `edgePublish.clientCertSecret` names a
-Secret holding `tls.crt`, `tls.key` and, only for a private CA, `ca.crt`; the chart
-mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`.
+In the chart (Gateway, Edge and Edge Relay), `edgePublish.clientCertSecret` names a Secret. It holds `tls.crt` and `tls.key`, and `ca.crt` only for a private CA. The chart mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`.
 
-**Verified:** the login, a node without a certificate and a node with one from
-another CA being turned away, and a node with the right one publishing NBIRTH
-and NDATA, against a real Mosquitto 2.1.2 with `require_certificate`. **Next:** the same run against AWS IoT Core itself.
+**Verified:** the login, a node without a certificate and a node with one from another CA being turned away. Also a node with the right one publishing NBIRTH and NDATA. The proof is a real Mosquitto 2.1.2 with `require_certificate`. **Next:** the same run against AWS IoT Core itself.
 
 ## In the Helm chart
 

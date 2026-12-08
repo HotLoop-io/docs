@@ -57,18 +57,9 @@ and carry no tariff, so nothing is counted twice.
 | `battery_discharge` | what came out of the battery | Out of the battery |
 | `device` | what one appliance used (name the meter after it) | What each device used |
 
-A role other than `grid` is only for `electricity`, and takes no tariff, so the
-bill, the cost per unit made and the demand charge stay the grid's. The meters'
-sensors carry the role's icon, and `sensor.<meter>_today` is what the home
-screens show.
+A role other than `grid` is only for `electricity`, and takes no tariff. So the bill, the cost per unit made and the demand charge stay the grid's. The meters' sensors carry the role's icon. `sensor.<meter>_today` is what the home screens show.
 
-`GET /api/energy/home/{period}` (or `?period=`, or `?from=&to=`) answers in a
-home's words, all in kilowatt hours whatever unit each meter keeps: `grid_kwh`
-and `grid_costs`, `solar_kwh` and `battery` (`charged_kwh`, `discharged_kwh`,
-`net_kwh`) only when the home has a meter for them, and `devices` with the one
-that used most first. The MCP tool is `get_home_energy`. The Energy screen shows
-the same tiles, a solar, battery or device meter's card says what it is, and the
-[home pack](/iot/home-pack/) builds a Home energy screen from the meters.
+`GET /api/energy/home/{period}` (or `?period=`, or `?from=&to=`) answers in a home's words. It is all in kilowatt hours whatever unit each meter keeps. It has `grid_kwh` and `grid_costs`. It has `solar_kwh` and `battery` only when the home has a meter for them. The battery has `charged_kwh`, `discharged_kwh` and `net_kwh`. It has `devices` with the one that used most first. The MCP tool is `get_home_energy`. The Energy screen shows the same tiles. A solar, battery or device meter's card says what it is. The [home pack](/iot/home-pack/) builds a Home energy screen from the meters.
 
 ## How it counts
 

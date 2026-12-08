@@ -113,7 +113,7 @@ HotLoop は実際の機器と実際のサーバーに対して実行しており
 
 ## AWS IoT Core と、クライアント証明書を求めるすべてのブローカー
 
-AWS IoT Core は、証明書でデバイスを受け付けます。ポート 8883 の TLS 上の MQTT、ログインとしての証明書、パスワードなし、そして証明書に付ける、使えるトピックを定める IoT ポリシーです。エッジパブリッシャーはこれに対応しています。Settings、Destinations、Edge publisher(または `PUT /api/destinations/edge_publish`)で次のように設定します。
+AWS IoT Core は、証明書でデバイスを受け付けます。ポート 8883 の TLS 上の MQTT です。証明書がログインで、パスワードはありません。証明書に付ける IoT ポリシーが、使えるトピックを定めます。エッジパブリッシャーはこれに対応しています。Settings、Destinations、Edge publisher(または `PUT /api/destinations/edge_publish`)で次のように設定します。
 
 | フィールド | 値 |
 |---|---|
@@ -123,11 +123,11 @@ AWS IoT Core は、証明書でデバイスを受け付けます。ポート 888
 | ブローカー CA 証明書 | 空。Amazon の CA は公開 CA です |
 | Sparkplug グループ id | 任意。トピックの階層の 1 つです |
 
-キーは封印された状態で保存され、再表示されません。ポリシーは、クライアント id `iiot-edge-<group>-<node>` が接続し、`spBv1.0/<group>/*` に発行し、`spBv1.0/<group>/NCMD/<node>` と同じノードの設定トピックを購読することを許可する必要があります。ブローカーがハンドシェイクを断る場合はアップリンクが止まった状態なので、読み取り値はディスク上で待機し、復旧すると送られます。
+キーは封印された状態で保存され、再表示されません。ポリシーは、クライアント id `iiot-edge-<group>-<node>` が接続し、`spBv1.0/<group>/*` に発行し、`spBv1.0/<group>/NCMD/<node>` を購読することを許可する必要があります。同じノードの設定トピックを購読することも許可する必要があります。ブローカーがハンドシェイクを断る場合はアップリンクが止まった状態です。読み取り値はディスク上で待機し、復旧すると送られます。
 
-チャート(Gateway、Edge、Edge Relay)では、`edgePublish.clientCertSecret` が `tls.crt`、`tls.key`、プライベート CA の場合のみ `ca.crt` を含む Secret を指します。チャートはそれをマウントし、`edgePublish.tls: true` とともに 3 つの `_FILE` 変数を設定します。
+チャート(Gateway、Edge、Edge Relay)では、`edgePublish.clientCertSecret` が Secret を指します。この Secret には `tls.crt` と `tls.key` があり、プライベート CA の場合のみ `ca.crt` もあります。チャートはそれをマウントし、`edgePublish.tls: true` とともに 3 つの `_FILE` 変数を設定します。
 
-**検証済み:** ログイン、証明書のないノードと別の CA の証明書を持つノードが拒否されること、正しい証明書を持つノードが NBIRTH と NDATA を発行することを、`require_certificate` を有効にした実際の Mosquitto 2.1.2 で確認しました。**次に:** 同じ実行を AWS IoT Core そのもので行います。
+**検証済み:** ログイン、証明書のないノードと別の CA の証明書を持つノードが拒否されること。また、正しい証明書を持つノードが NBIRTH と NDATA を発行すること。根拠は `require_certificate` を有効にした実際の Mosquitto 2.1.2 です。**次に:** 同じ実行を AWS IoT Core そのもので行います。
 
 ## Helm チャートでは
 

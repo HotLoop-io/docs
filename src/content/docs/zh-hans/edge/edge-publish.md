@@ -113,7 +113,7 @@ HotLoop 已经在真实设备和真实服务器上运行过，并于 2026-11-17 
 
 ## AWS IoT Core 以及任何要求客户端证书的代理
 
-AWS IoT Core 通过证书接纳设备：8883 端口上的 TLS 之上的 MQTT，证书即登录凭据，不用密码，并且证书上有一条 IoT 策略规定它可以使用哪些主题。边缘发布器支持这种方式。在 Settings、Destinations、Edge publisher 中（或用 `PUT /api/destinations/edge_publish`）：
+AWS IoT Core 通过证书接纳设备。它是 8883 端口上的 TLS 之上的 MQTT。证书即登录凭据，不用密码。证书上有一条 IoT 策略规定它可以使用哪些主题。边缘发布器支持这种方式。在 Settings、Destinations、Edge publisher 中（或用 `PUT /api/destinations/edge_publish`）：
 
 | 字段 | 值 |
 |---|---|
@@ -123,11 +123,11 @@ AWS IoT Core 通过证书接纳设备：8883 端口上的 TLS 之上的 MQTT，�
 | 代理 CA 证书 | 留空：Amazon 的是公共 CA |
 | Sparkplug 组 id | 任意，它只是主题的一个层级 |
 
-密钥以密封方式存储，不会再次显示。策略必须允许客户端 id `iiot-edge-<group>-<node>` 连接、向 `spBv1.0/<group>/*` 发布、订阅 `spBv1.0/<group>/NCMD/<node>`，以及同一节点的配置主题。代理拒绝握手，就意味着上行链路中断，这时读数会在磁盘上等待，修复后再发出。
+密钥以密封方式存储，不会再次显示。策略必须允许客户端 id `iiot-edge-<group>-<node>` 连接、向 `spBv1.0/<group>/*` 发布并订阅 `spBv1.0/<group>/NCMD/<node>`。它还必须允许其订阅同一节点的配置主题。代理拒绝握手，就意味着上行链路中断。这时读数会在磁盘上等待，修复后再发出。
 
-在 Chart（Gateway、Edge 和 Edge Relay）中，`edgePublish.clientCertSecret` 指向一个 Secret，其中包含 `tls.crt`、`tls.key`，仅在使用私有 CA 时还有 `ca.crt`；Chart 会挂载它并设置三个 `_FILE` 变量，同时设置 `edgePublish.tls: true`。
+在 Chart（Gateway、Edge 和 Edge Relay）中，`edgePublish.clientCertSecret` 指向一个 Secret。它包含 `tls.crt` 和 `tls.key`，仅在使用私有 CA 时还有 `ca.crt`。Chart 会挂载它并设置三个 `_FILE` 变量，同时设置 `edgePublish.tls: true`。
 
-**已验证：** 登录、没有证书的节点和持有其他 CA 证书的节点被拒绝，以及持有正确证书的节点发布 NBIRTH 和 NDATA，均对照启用了 `require_certificate` 的真实 Mosquitto 2.1.2。**接下来：** 对 AWS IoT Core 本身运行同样的测试。
+**已验证：** 登录，没有证书的节点和持有其他 CA 证书的节点被拒绝。还有持有正确证书的节点发布 NBIRTH 和 NDATA。依据是启用了 `require_certificate` 的真实 Mosquitto 2.1.2。**接下来：** 对 AWS IoT Core 本身运行同样的测试。
 
 ## 在 Helm 图表中
 

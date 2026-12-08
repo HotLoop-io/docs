@@ -41,9 +41,9 @@ description: "15분 단위로 쌓는 계량기, 구간이 만들어질 때 가�
 | `battery_discharge` | 배터리에서 나온 양 | 배터리 방전 |
 | `device` | 가전 하나가 쓴 양(계량기에 그 이름을 붙이세요) | 기기별 사용량 |
 
-`grid`가 아닌 role은 `electricity`에만 쓸 수 있고 요율이 없으므로, 청구서와 생산 단위당 비용, 수요 요금은 전력망의 것 그대로입니다. 계량기의 센서에는 역할의 아이콘이 붙고, Home 화면이 보여 주는 값은 `sensor.<meter>_today`입니다.
+`grid`가 아닌 역할은 `electricity`에만 쓸 수 있고 요율이 없습니다. 그래서 청구서와 생산 단위당 비용, 수요 요금은 전력망의 것 그대로입니다. 계량기의 센서에는 역할의 아이콘이 붙습니다. Home 화면이 보여 주는 값은 `sensor.<meter>_today`입니다.
 
-`GET /api/energy/home/{period}`(또는 `?period=`, 또는 `?from=&to=`)는 가정의 말로 답하며, 계량기가 어떤 단위를 쓰든 모두 킬로와트시입니다. `grid_kwh`와 `grid_costs`, 가정에 계량기가 있을 때만 `solar_kwh`와 `battery`(`charged_kwh`, `discharged_kwh`, `net_kwh`), 그리고 가장 많이 쓴 기기가 앞에 오는 `devices`입니다. MCP 도구는 `get_home_energy`입니다. Energy 화면은 같은 타일을 보여 주고, 태양광·배터리·기기 계량기의 카드는 그것이 무엇인지 알려 주며, [홈 팩](/ko/iot/home-pack/)은 계량기로 Home energy 화면을 만듭니다.
+`GET /api/energy/home/{period}`(또는 `?period=`, 또는 `?from=&to=`)는 가정의 말로 답합니다. 계량기가 어떤 단위를 쓰든 모두 킬로와트시입니다. `grid_kwh`와 `grid_costs`가 있습니다. 가정에 계량기가 있을 때만 `solar_kwh`와 `battery`가 있습니다. 배터리에는 `charged_kwh`, `discharged_kwh`, `net_kwh`가 있습니다. 가장 많이 쓴 기기가 앞에 오는 `devices`가 있습니다. MCP 도구는 `get_home_energy`입니다. Energy 화면은 같은 타일을 보여 줍니다. 태양광·배터리·기기 계량기의 카드는 그것이 무엇인지 알려 줍니다. [홈 팩](/ko/iot/home-pack/)은 계량기로 Home energy 화면을 만듭니다.
 
 ## 계산 방식
 

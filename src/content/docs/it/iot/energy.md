@@ -41,9 +41,9 @@ Un contatore di elettricità ha un `role`. Se omesso, è la rete: ciò che la ca
 | `battery_discharge` | ciò che è uscito dalla batteria | Dalla batteria |
 | `device` | ciò che ha usato un elettrodomestico (dai al contatore il suo nome) | Quanto ha usato ogni dispositivo |
 
-Un role diverso da `grid` è solo per `electricity` e non ha tariffa, quindi la bolletta, il costo per unità prodotta e la tariffa di potenza restano quelli della rete. I sensori dei contatori portano l'icona del ruolo, e `sensor.<meter>_today` è ciò che mostrano le schermate Home.
+Un ruolo diverso da `grid` è solo per `electricity` e non ha tariffa. Quindi la bolletta, il costo per unità prodotta e la tariffa di potenza restano quelli della rete. I sensori dei contatori portano l'icona del ruolo. `sensor.<meter>_today` è ciò che mostrano le schermate Home.
 
-`GET /api/energy/home/{period}` (oppure `?period=`, oppure `?from=&to=`) risponde con le parole di una casa, tutto in kilowattora qualunque sia l'unità di ogni contatore: `grid_kwh` e `grid_costs`, `solar_kwh` e `battery` (`charged_kwh`, `discharged_kwh`, `net_kwh`) solo quando la casa ha un contatore per loro, e `devices` con quello che ha usato di più per primo. Lo strumento MCP è `get_home_energy`. La schermata Energy mostra gli stessi riquadri, la scheda di un contatore solare, di batteria o di dispositivo dice che cos'è, e il [pacchetto casa](/it/iot/home-pack/) costruisce una schermata Home energy dai contatori.
+`GET /api/energy/home/{period}` (oppure `?period=`, oppure `?from=&to=`) risponde con le parole di una casa. Tutto in kilowattora qualunque sia l'unità di ogni contatore. Contiene `grid_kwh` e `grid_costs`. Contiene `solar_kwh` e `battery` solo quando la casa ha un contatore per loro. La batteria ha `charged_kwh`, `discharged_kwh` e `net_kwh`. Contiene `devices` con quello che ha usato di più per primo. Lo strumento MCP è `get_home_energy`. La schermata Energy mostra gli stessi riquadri. La scheda di un contatore solare, di batteria o di dispositivo dice che cos'è. Il [pacchetto casa](/it/iot/home-pack/) costruisce una schermata Home energy dai contatori.
 
 ## Come conta
 

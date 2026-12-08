@@ -234,42 +234,42 @@ CREATE TABLE hotloop_history (
 
 ## Azure Event Hubs 和 Microsoft Fabric
 
-把读数发送到 Azure Event Hubs，并通过其自定义端点发送到 Microsoft Fabric Eventstream，走的是两者都在 9093 端口应答的 Kafka API。它们是两种类型，`eventhubs` 和 `fabric`，上面所说的一切对它们都成立：主题上同样的 JSON、同样的队列、同样的追补、同样的至少一次。它们替你固定下来的是登录方式。
+把读数发送到 Azure Event Hubs，并通过其自定义端点发送到 Microsoft Fabric Eventstream。两者都在 9093 端口的 Kafka API 上应答。它们是两种类型，`eventhubs` 和 `fabric`。上面所说的一切对它们都成立。主题上同样的 JSON、同样的队列、同样的追补、同样的至少一次。它们替你固定下来的是登录方式。
 
 ```json
 {"id":"cloud","name":"Plant to Azure","kind":"eventhubs",
  "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
 ```
 
-- 密码是 Azure 为事件中心发放的**连接字符串**（Settings、Shared access policies；对于 Fabric，是 Eventstream 的自定义端点，Kafka 选项卡）。HotLoop 从 `Endpoint=` 读取命名空间，从 `EntityPath=` 读取中心，所以仅凭这个字符串就是一个完整的目标。当字符串是命名空间级别、没有 `EntityPath` 时，还要给出 `address`（`name.servicebus.windows.net`）和 `table`（中心）。
+- 密码是 Azure 为事件中心发放的**连接字符串**。它在 Settings、Shared access policies 下。对于 Fabric，是 Eventstream 的自定义端点，Kafka 选项卡。HotLoop 从 `Endpoint=` 读取命名空间，从 `EntityPath=` 读取中心，所以仅凭这个字符串就是一个完整的目标。当字符串是命名空间级别时，还要给出 `address`（`name.servicebus.windows.net`）和 `table`（中心）。它没有 `EntityPath`。
 - TLS 已开启，登录是用户名为 `$ConnectionString` 的 SASL PLAIN，端口是 9093。这些类型上这些都不能更改，`insecureSkipVerify` 会被忽略。
-- **事件中心必须已经存在。** Kafka 客户端请求时 Azure 不会创建中心，所以 HotLoop 也不会尝试。中心不存在，目标就处于不可用状态，并提示“there is no event hub named ...”，中心创建后它会自动连上。
+- **事件中心必须已经存在。** Kafka 客户端请求时 Azure 不会创建中心，所以 HotLoop 也不会尝试。中心不存在，目标就处于不可用状态，并提示“there is no event hub named ...”。中心创建后它会自动连上。
 - 系统日志推送（`eventsTopic`）默认关闭，除非你通过 API 把它设为你另外创建的第二个中心。
 - 生产者要求每个副本确认，并且不要求幂等写入。重试可能会到达两次，流本身已经说明了这一点：`deviceId`、`tag` 和 `ts` 标明了它。
 - 带 **Send** 权限的共享访问策略就够了。Basic 层级的命名空间根本没有 Kafka 端点（Azure 的限制）：请使用 Standard 或更高层级。
 
-**已验证：** 登录、连接字符串、缺失的中心，以及目标的全部约定（中断、重启、挂起的 broker、保留），均对照启用了 TLS、`$ConnectionString` 登录并关闭了主题自动创建的真实 Apache Kafka 4.4.0。**接下来：** 对 Azure Event Hubs 命名空间和 Fabric Eventstream 运行同样的约定。
+**已验证：** 登录、连接字符串、缺失的中心，以及目标的全部约定（中断、重启、挂起的 broker、保留）。依据是启用了 TLS、`$ConnectionString` 登录并关闭了主题自动创建的真实 Apache Kafka 4.4.0。**接下来：** 对 Azure Event Hubs 命名空间和 Fabric Eventstream 运行同样的约定。
 
 ## Amazon S3 和兼容 S3 的存储
 
-读数以对象形式写入 Amazon S3，或任何兼容其 API 的存储：Garage（EmberNet 自己运行的存储）、MinIO、Ceph、Wasabi、Cloudflare R2。每个批次一个对象，按换行分隔的 JSON，每行一条读数：与 Kafka 类型放到主题上的 JSON 相同（见上文），所以能读其中一个的工具也能读另一个。Athena、Fabric、Spark 和 DuckDB 都能原样读取。
+读数以对象形式写入 Amazon S3，或任何兼容其 API 的存储。这包括 Garage（EmberNet 自己运行的存储）、MinIO、Ceph、Wasabi 和 Cloudflare R2。每个批次一个对象，按换行分隔的 JSON，每行一条读数。它与 Kafka 类型放到主题上的 JSON 相同（见上文）。所以能读其中一个的工具也能读另一个。Athena、Fabric、Spark 和 DuckDB 都能原样读取。
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
  "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
 ```
 
-- `address` 是端点。留空表示 `options.region` 中的 Amazon S3（`s3.us-east-2.amazonaws.com`，走 TLS）。你自己的存储是 `host:port`，`useTls` 按其设置开启或关闭。Amazon 自己的端点把存储桶放在主机名里寻址；其他所有端点则把它放在路径里，Garage 和 MinIO 要的就是这种。
+- `address` 是端点。留空表示 `options.region` 中的 Amazon S3（`s3.us-east-2.amazonaws.com`，走 TLS）。你自己的存储是 `host:port`，`useTls` 按其设置开启或关闭。Amazon 自己的端点把存储桶放在主机名里寻址。其他所有端点把它放在路径里，Garage 和 MinIO 要的就是这种。
 - `database` 是存储桶，`table` 是其中的文件夹（除非另行指定，否则为 `hotloop`）。存储桶必须已经存在：HotLoop 不会创建。
 - `username` 是访问密钥 id，`password` 是秘密访问密钥。密钥需要 `s3:PutObject` 和 `s3:ListBucket`（HotLoop 在连接时查看存储桶，并写入）。
 - `options.region` 是请求签名所用的区域，除非另行指定，否则为 `us-east-1`。Garage 只响应它被设置时用的区域，并会说明这一点。
 - 带自有证书的存储，其 CA 放在 `options.caCert` 中，与 Kafka 相同。
 
-**键的样子：**`hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`，文件夹和小时取自该批次的第一条读数（UTC），结尾是该批次自身哈希的八位十六进制数字。同一批次发送两次（中断后的追补与实时发出的部分重叠）得到同一个键，会自行替换。仅仅重叠的批次是另一个对象，所以与 Kafka 类型一样，流是至少一次：`deviceId`、`tag` 和 `ts` 标明重复项。`dt=` 和 `hh=` 文件夹就是 Athena 和 Spark 读作分区的东西。
+**键的样子：**`hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`。文件夹和小时取自该批次的第一条读数（UTC）。结尾是该批次自身哈希的八位十六进制数字。同一批次发送两次得到同一个键，会自行替换。中断后的追补与实时发出的部分重叠。仅仅重叠的批次是另一个对象。所以与 Kafka 类型一样，流是至少一次。`deviceId`、`tag` 和 `ts` 标明重复项。`dt=` 和 `hh=` 文件夹就是 Athena 和 Spark 读作分区的东西。
 
-错误的密钥、错误的秘密、错误的区域和不存在的存储桶，各自都会让目标处于不可用状态，并在状态中显示 S3 的回应。HotLoop 中没有 Amazon SDK：请求由 HotLoop 自己用 Signature Version 4 签名，签名器在测试中对照 Amazon 自己的算例核对。
+错误的密钥会让目标处于不可用状态。错误的秘密、错误的区域和不存在的存储桶也一样。状态中会显示 S3 的回应。HotLoop 中没有 Amazon SDK。请求由 HotLoop 自己用 Signature Version 4 签名。测试会对照 Amazon 自己的算例核对签名器。
 
-**已验证：** 目标的全部约定（中断、重启、挂起的存储、保留）、登录和区域拒绝，以及读回的每个对象，均对照 Garage 2.4.1。签名器对照 Amazon 文档中的两个示例。**接下来：** 对 Amazon S3 本身运行同样的约定。
+**已验证：** 目标的全部约定（中断、重启、挂起的存储、保留）、登录和区域拒绝，以及读回的每个对象。依据是 Garage 2.4.1。签名器对照 Amazon 文档中的两个示例检查。**接下来：** 对 Amazon S3 本身运行同样的约定。
 
 HotLoop 通过 [franz-go](https://github.com/twmb/franz-go)(BSD-3-Clause)使用 Kafka API，已在 `NOTICE` 中注明。它使二进制文件增加了约 5 MiB。
 

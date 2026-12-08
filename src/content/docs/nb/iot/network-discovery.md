@@ -84,7 +84,7 @@ Bare replikaen som holder låsen for nettverksoppdagelsen lytter og sonderer; de
 
 ## Sikkerhetskopier
 
-`net_finds` og `net_finds_adapters` (de serielle serverne, i en egen tabell) er med i hver sikkerhetskopi: hva som ble hørt, og hvem som godtok eller ignorerte hva. Avgjørelsene er den delen nettverket aldri sier igjen.
+`net_finds` og `net_finds_adapters` er med i hver sikkerhetskopi. De serielle serverne har en egen tabell. De holder på hva som ble hørt, og hvem som godtok eller ignorerte hva. Avgjørelsene er den delen nettverket aldri sier igjen.
 
 ## Hvordan det testes
 

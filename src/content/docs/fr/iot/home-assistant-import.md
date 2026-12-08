@@ -67,7 +67,7 @@ Un `repeat` avec un compteur est écrit autant de fois, jusqu'à 20.
 
 ## Zones
 
-Arriver dans une zone, c'est l'état de la personne qui devient la zone, et en partir, c'est qu'il en change (PRESENCE.md). La personne de HotLoop est dans la plus petite zone qui contient le téléphone. Une personne qui entre dans une zone située dans une autre a quitté la plus grande selon cette lecture. Le plan le dit. Une zone que HotLoop n'a pas encore fait attendre la règle.
+Arriver dans une zone, c'est l'état de la personne qui devient la zone. En partir, c'est qu'il en change (PRESENCE.md). La personne de HotLoop est dans la plus petite zone qui contient le téléphone. Une personne qui entre dans une zone située dans une autre a quitté la plus grande selon cette lecture. Le plan le dit. Une zone que HotLoop n'a pas encore fait attendre la règle.
 
 ## Ce qu'il ne devine pas
 

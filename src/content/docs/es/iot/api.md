@@ -697,15 +697,15 @@ La definición como archivo de paquete (`hotloop-protocol/1`), con la firma con 
 
 ### `GET /api/protocols/catalogue`
 
-La biblioteca de protocolos del App Store de EmberNet: `{"url", "signer", "generated", "entries": [...]}`. Cada entrada tiene `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` y `state`: `included` (viene con este HotLoop), `installed`, `update` (la tienda tiene una versión más nueva que este nodo) o `available`; `have` y `haveOrigin` dicen lo que tiene este nodo. El nodo lee `https://hotloop.io/protocols/index.json`, o la dirección de `HOTLOOP_PROTOCOL_CATALOGUE`. `503` cuando no se puede alcanzar.
+La biblioteca de protocolos del App Store de EmberNet: `{"url", "signer", "generated", "entries": [...]}`. Cada entrada tiene `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` y `state`. El `state` es `included`, `installed`, `update` o `available`. `included` significa que viene con este HotLoop. `update` significa que la tienda tiene una versión más nueva que este nodo. Los campos `have` y `haveOrigin` dicen lo que tiene este nodo. El nodo lee `https://hotloop.io/protocols/index.json`, o la dirección de `HOTLOOP_PROTOCOL_CATALOGUE`. `503` cuando no se puede alcanzar.
 
 ### `POST /api/protocols/catalogue/install`
 
-`{"id": "...", "version": "..."}` (la versión es opcional; por defecto, la más nueva). Solo administradores. Descarga el paquete de la entrada, comprueba su suma de verificación contra el índice y su firma ML-DSA-87 contra los firmantes de confianza (la clave de la tienda viene integrada) y lo guarda como `signed`, con las mismas comprobaciones de vectores que al guardar. `400` para un paquete sin firma o con una incorrecta, `409` para una definición que viene con este HotLoop o una versión ya guardada, `404` para una que el catálogo no tiene, `503` cuando no se puede alcanzar el catálogo.
+`{"id": "...", "version": "..."}` (la versión es opcional; por defecto, la más nueva). Solo administradores. Descarga el paquete de la entrada. Comprueba la suma de verificación del paquete contra el índice. Comprueba su firma ML-DSA-87 contra los firmantes de confianza (la clave de la tienda viene integrada). Guarda el paquete como `signed`, con las mismas comprobaciones de vectores que al guardar. `400` para un paquete sin firma o con una incorrecta. `409` para una definición que viene con este HotLoop o una versión ya guardada. `404` para una que el catálogo no tiene. `503` cuando no se puede alcanzar el catálogo.
 
 ### `POST /api/protocols/ai/draft`
 
-El constructor de definiciones con IA. Un formulario multipart con `document` (un PDF o un archivo de texto) o `text`, y un `hint` opcional (qué es el dispositivo). Solo administradores. El nodo lee el documento, pide una definición al modelo que nombran `HOTLOOP_AI_KEY` (o `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` (una API compatible con OpenAI; la de DeepInfra por defecto) y `HOTLOOP_AI_MODEL`, ejecuta todas las comprobaciones y todos los vectores de prueba que lleva, y le devuelve al modelo lo que falló, hasta tres veces. Devuelve `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: el último borrador, pase o no. No se guarda nada. `503` cuando no hay clave configurada.
+El constructor de definiciones con IA. Un formulario multipart con `document` (un PDF o un archivo de texto) o `text`. Tiene un `hint` opcional (qué es el dispositivo). Solo administradores. El nodo lee el documento. Pide una definición al modelo. El modelo sale de tres ajustes. Son `HOTLOOP_AI_KEY` (o `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` y `HOTLOOP_AI_MODEL`. La URL base es una API compatible con OpenAI, la de DeepInfra por defecto. Ejecuta todas las comprobaciones y todos los vectores de prueba que lleva el borrador. Le devuelve al modelo lo que falló, hasta tres veces. Devuelve `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: el último borrador, pase o no. No se guarda nada. `503` cuando no hay clave configurada.
 
 ### `POST /api/protocols/console`
 
@@ -938,7 +938,7 @@ Sondea la red en busca de cámaras ONVIF (WS-Discovery, un sondeo multicast desd
 
 ## Grabación de cámaras
 
-La imagen de una cámara ONVIF guardada en el disco del propio nodo, como clips, con retención, y los eventos de movimiento y de persona que los inician. Leer es `devices.read`; configurar una cámara para grabar, pedir un clip y borrar uno es `devices.write`. Cómo funciona está en [Cámaras ONVIF](/es/iot/onvif/#grabar-en-el-nodo).
+La imagen de una cámara ONVIF guardada en el disco del propio nodo, como clips, con retención. Los eventos de movimiento y de persona inician los clips. Leer es `devices.read`. Configurar una cámara para grabar, pedir un clip y borrar uno es `devices.write`. Cómo funciona está en [Cámaras ONVIF](/es/iot/onvif/#grabar-en-el-nodo).
 
 ### `GET /api/cameras`
 
@@ -949,7 +949,7 @@ Todas las cámaras configuradas para grabar, cada una con sus ajustes y lo que e
   "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
 ```
 
-`status.state` es `recording`, `connecting`, `waiting` (la cámara aún no es un dispositivo conectado), `error` (con `error` indicando por qué) o `disabled`. `status.active` dice qué eventos está señalando la cámara ahora.
+`status.state` es `recording`, `connecting`, `waiting`, `error` o `disabled`. `waiting` significa que la cámara aún no es un dispositivo conectado. `error` viene con `error` indicando por qué. `status.active` dice qué eventos está señalando la cámara ahora.
 
 ### `GET /api/cameras/{id}/recording`
 
@@ -957,7 +957,7 @@ Los ajustes y el estado de una cámara. `404` para una cámara que no está conf
 
 ### `PUT /api/cameras/{id}/recording`
 
-Graba una cámara, o cambia cómo. El dispositivo tiene que ser un dispositivo ONVIF (`400` si no, `404` si no existe). Todo menos la cámara es opcional: `profile` (el token de perfil ONVIF; si se omite, es la imagen H.264 o H.265 más grande), `enabled` (true), `mode` (`events` o `continuous`), `pre_seconds` (5, hasta 30), `post_seconds` (10, hasta 600), `segment_seconds` (60, para continuo), `retention_days` (14) y `max_gb` (20, lo máximo que ocupan en disco los clips de esta cámara; los más antiguos se van primero). Los sensores de movimiento y de persona de la cámara aparecen al instante.
+Graba una cámara, o cambia cómo. El dispositivo tiene que ser un dispositivo ONVIF. Es `400` si no, y `404` si no existe. Todo menos la cámara es opcional. `profile` es el token de perfil ONVIF, y si se omite es la imagen H.264 o H.265 más grande. `enabled` es true. `mode` es `events` o `continuous`. `pre_seconds` es 5, hasta 30. `post_seconds` es 10, hasta 600. `segment_seconds` es 60, para continuo. `retention_days` es 14. `max_gb` es 20, lo máximo que ocupan en disco los clips de esta cámara, y los más antiguos se van primero. Los sensores de movimiento y de persona de la cámara aparecen al instante.
 
 ### `DELETE /api/cameras/{id}/recording`
 
@@ -965,11 +965,11 @@ Deja de grabar la cámara. Sus clips se quedan hasta que vence su retención.
 
 ### `POST /api/cameras/{id}/record`
 
-Pide un clip ahora, de `?seconds=` o `{"seconds":n}` de duración (1 a 600, por defecto 30). `202`. `400` cuando la cámara no está configurada para grabar.
+Pide un clip ahora. Es de `?seconds=` o `{"seconds":n}` de duración, de 1 a 600, por defecto 30. `202`. `400` cuando la cámara no está configurada para grabar.
 
 ### `GET /api/cameras/{id}/clips`
 
-Los clips de la cámara, los más nuevos primero. `?from=` y `?to=` son RFC 3339 (los últimos ocho días por defecto) y `?limit=` va de 1 a 1000 (100).
+Los clips de la cámara, los más nuevos primero. `?from=` y `?to=` son RFC 3339, los últimos ocho días por defecto. `?limit=` va de 1 a 1000 (100).
 
 ```json
 [{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
@@ -977,7 +977,7 @@ Los clips de la cámara, los más nuevos primero. `?from=` y `?to=` son RFC 3339
   "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
 ```
 
-`kind` es `person`, `motion`, `manual` (pedido) o `continuous`. `complete` es false para un clip que se está escribiendo, y para uno que un fallo o un disco lleno cortó; se reproduce hasta donde se detuvo.
+`kind` es `person`, `motion`, `manual` (pedido) o `continuous`. `complete` es false para un clip que se está escribiendo. Es false para uno que un fallo o un disco lleno cortó. Ese se reproduce hasta donde se detuvo.
 
 ### `GET /api/camera-clips/{clip}`
 
@@ -985,7 +985,7 @@ Un clip, tal como lo muestra la lista. `404` para uno desconocido.
 
 ### `GET /api/camera-clips/{clip}/video`
 
-El clip como `video/mp4`, con `Range` para que el reproductor de un navegador pueda buscar. `404` cuando el archivo ya no está en el nodo.
+El clip como `video/mp4`. Admite `Range` para que el reproductor de un navegador pueda buscar. `404` cuando el archivo ya no está en el nodo.
 
 ### `DELETE /api/camera-clips/{clip}`
 
@@ -993,15 +993,15 @@ Elimina un clip y su archivo. `400` para uno que aún se está escribiendo.
 
 ## Radios
 
-El asistente para añadir dispositivos de Matter, Thread, Zigbee y Z-Wave. Véase RADIOS.md. Leer necesita `devices.read`; abrir o cerrar una ventana de emparejamiento necesita `devices.write`, porque deja entrar un dispositivo nuevo en las redes de la planta.
+El asistente para añadir dispositivos de Matter, Thread, Zigbee y Z-Wave. Véase RADIOS.md. Leer necesita `devices.read`. Abrir o cerrar una ventana de emparejamiento necesita `devices.write`. Deja entrar un dispositivo nuevo en las redes de la planta.
 
 ### `GET /api/radios`
 
-Las radios conectadas, si cada protocolo puede emparejar ahora mismo (y por qué no), las sesiones de emparejamiento y el puente Matter. En un ayudante `--mcp-stdio` responde `{"running":false}`.
+Las radios conectadas. Dice si cada protocolo puede emparejar ahora mismo, y por qué no. Lista las sesiones de emparejamiento y el puente Matter. En un ayudante `--mcp-stdio` responde `{"running":false}`.
 
 ### `POST /api/radios/pair`
 
-Abre una ventana de emparejamiento: `{"protocol":"matter","code":"..."}` o `{"protocol":"zigbee","seconds":120}`. Responde `202` con una sesión, `503` cuando ese controlador no se está ejecutando aquí y `400` para un código o protocolo incorrecto.
+Abre una ventana de emparejamiento: `{"protocol":"matter","code":"..."}` o `{"protocol":"zigbee","seconds":120}`. Responde `202` con una sesión. `503` cuando ese controlador no se está ejecutando aquí. `400` para un código o protocolo incorrecto.
 
 ### `GET /api/radios/pair/{id}`
 
@@ -1013,7 +1013,7 @@ Cierra la ventana antes de tiempo, también en la radio, y responde con la sesi�
 
 ### `GET /api/radios/stacks/{protocol}/quadlet`
 
-La unidad de Podman Quadlet del controlador de ese protocolo, como texto plano. `radio=/dev/ttyACM0` nombra el dispositivo serie de uno que necesita una radio.
+La unidad de Podman Quadlet del controlador de ese protocolo, como texto plano. Para uno que necesita una radio, `radio=/dev/ttyACM0` nombra el dispositivo serie.
 
 ### `GET /api/radios/stacks/{protocol}/kubernetes`
 
@@ -1540,7 +1540,7 @@ Un contador con `demand_price` tiene un `demand` en su fila: `peak_kw` (el cuart
 
 ### `GET /api/energy/home`
 
-La energía de un hogar durante una ventana, en kilovatios hora: lo que vino de la red y cuánto costó, lo que produjeron los paneles solares, lo que la batería recibió y devolvió, y lo que usó cada dispositivo. La ventana es `?period=` o `?from=&to=` como en el resumen. `solar_kwh` y `battery` se omiten cuando ningún medidor tiene ese rol.
+La energía de un hogar durante una ventana, en kilovatios hora. Dice lo que vino de la red y cuánto costó. Dice lo que produjeron los paneles solares, y lo que la batería recibió y devolvió. Dice lo que usó cada dispositivo. La ventana es `?period=` o `?from=&to=` como en el resumen. `solar_kwh` y `battery` se omiten cuando ningún medidor tiene ese rol.
 
 ```json
 {"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
@@ -1877,13 +1877,13 @@ Traiga una copia de seguridad de Home Assistant. Sus automatizaciones, scripts y
 
 ### `POST /api/import/home-assistant`
 
-El cuerpo de la petición es la copia de seguridad, el archivo `.tar` que genera Home Assistant. Envíelo tal cual (`Content-Type: application/x-tar`, hasta 4 GiB). Una copia que Home Assistant protegió con contraseña se abre con esa contraseña en una cabecera `X-Backup-Password`, que se usa para leer el archivo y no se guarda en ningún sitio. Necesita `automations.write` y `scripts.write`, así que un administrador. No se crea nada. `200` con el token y el plan:
+El cuerpo de la petición es la copia de seguridad, el archivo `.tar` que genera Home Assistant. Envíelo tal cual (`Content-Type: application/x-tar`, hasta 4 GiB). Una copia que Home Assistant protegió con contraseña se abre con esa contraseña en una cabecera `X-Backup-Password`. La contraseña se usa para leer el archivo y no se guarda en ningún sitio. Necesita `automations.write` y `scripts.write`, así que un administrador. No se crea nada. `200` con el token y el plan:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Cada elemento tiene un estado. `ready` es exacto y nombra solo entidades que HotLoop tiene. `waiting` es exacto, pero nombra una entidad que HotLoop aún no tiene: añada el dispositivo e importe de nuevo. `unsupported` significa que una parte no tiene un equivalente exacto en HotLoop. No se crea nada de eso, y `reasons` dice qué parte. `exists` significa que HotLoop tiene una regla o un script con ese id que no creó una importación. Una importación no reemplaza lo que escribió una persona. `400` para un archivo que no es una copia de Home Assistant, una copia protegida enviada sin contraseña o una contraseña que no la abre.
+Cada elemento tiene un estado. `ready` es exacto y nombra solo entidades que HotLoop tiene. `waiting` es exacto, pero nombra una entidad que HotLoop aún no tiene: añada el dispositivo e importe de nuevo. `unsupported` significa que una parte no tiene un equivalente exacto en HotLoop. No se crea nada de eso, y `reasons` dice qué parte. `exists` significa que HotLoop tiene una regla o un script con ese id que no creó una importación. Una importación no reemplaza lo que escribió una persona. `400` para un archivo que no es una copia de Home Assistant. `400` para una copia protegida enviada sin contraseña, y para una contraseña que no la abre.
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1903,13 +1903,13 @@ Todos los scripts, con sus contadores de ejecución y cuántas ejecuciones suyas
 
 ### `POST /api/scenes/capture`
 
-Guarda cómo está el hogar ahora mismo como una escena: un script, `scene_<name>`, que devuelve cada entidad nombrada a lo que es en este momento. Solo administradores, como cualquier script.
+Guarda cómo está el hogar ahora mismo como una escena. La escena es un script, `scene_<name>`. Devuelve cada entidad nombrada a lo que es en este momento. Solo administradores, como cualquier script.
 
 ```json
 {"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
 ```
 
-Restablece luces (encendidas con su brillo, o apagadas), interruptores, ventiladores (encendidos con su velocidad, o apagados), cerraduras, cubiertas y válvulas (abiertas, cerradas o en una posición). `?dry_run=true` responde `{"dry_run":true,"replaces":false,"script":{...}}` y no crea nada. `201` con el script; `200` cuando reemplazó una escena que una captura hizo antes. Algo que no se puede devolver exactamente (un estado desconocido o no disponible, una lectura mala, un sensor) rechaza toda la escena con `400`, así que una escena nunca se ejecuta con algo omitido en silencio. `409` cuando un script con ese id lo escribió una persona. El botón del script va a la pantalla Home la próxima vez que se ejecute el paquete del hogar ([El paquete del hogar](/es/iot/home-pack/)), y su nombre es lo que alguien dice para ejecutarla.
+Restablece luces, interruptores, ventiladores, cerraduras, cubiertas y válvulas. Las luces y los ventiladores vuelven encendidos a su nivel, o apagados. Las cubiertas y las válvulas vuelven abiertas, cerradas o en una posición. `?dry_run=true` responde `{"dry_run":true,"replaces":false,"script":{...}}` y no crea nada. `201` con el script. `200` cuando reemplazó una escena que una captura hizo antes. Algo que no se puede devolver exactamente hace que se rechace toda la escena con `400`. Eso es un estado desconocido o no disponible, una lectura mala o un sensor. Una escena nunca se ejecuta con algo omitido en silencio. `409` cuando un script con ese id lo escribió una persona. El botón del script va a la pantalla Home la próxima vez que se ejecute el paquete del hogar ([El paquete del hogar](/es/iot/home-pack/)). Su nombre es lo que alguien dice para ejecutarla.
 
 ### `POST /api/scripts`
 

@@ -113,7 +113,7 @@ export HOTLOOP_EDGE_PUBLISH_QUEUE_PATH=/data/forward.db
 
 ## AWS IoT Core وأي وسيط يطلب شهادة عميل
 
-يقبل AWS IoT Core الجهاز بشهادته: MQTT عبر TLS على المنفذ 8883، والشهادة هي تسجيل الدخول، بلا كلمة مرور، مع سياسة IoT على الشهادة تحدد المواضيع التي يجوز لها استخدامها. وناشر الحافة يتحدث ذلك. في Settings وDestinations وEdge publisher (أو `PUT /api/destinations/edge_publish`):
+يقبل AWS IoT Core الجهاز بشهادته. وهو MQTT عبر TLS على المنفذ 8883. الشهادة هي تسجيل الدخول، بلا كلمة مرور. وسياسة IoT على الشهادة تحدد المواضيع التي يجوز لها استخدامها. وناشر الحافة يتحدث ذلك. في Settings وDestinations وEdge publisher (أو `PUT /api/destinations/edge_publish`):
 
 | الحقل | القيمة |
 |---|---|
@@ -123,11 +123,11 @@ export HOTLOOP_EDGE_PUBLISH_QUEUE_PATH=/data/forward.db
 | شهادة CA للوسيط | فارغة: CA الخاصة بـ Amazon عامة |
 | معرّف مجموعة Sparkplug | أي قيمة، فهو مستوى في الموضوع |
 
-يُخزَّن المفتاح مختومًا ولا يُعرض مرة أخرى. يجب أن تسمح السياسة لمعرّف العميل `iiot-edge-<group>-<node>` بالاتصال والنشر إلى `spBv1.0/<group>/*` والاشتراك في `spBv1.0/<group>/NCMD/<node>` وموضوع الإعداد للعقدة نفسها. الوسيط الذي يرفض المصافحة يعني أن الوصلة الصاعدة متوقفة، فتنتظر القراءات على القرص وتخرج حين يُصلَح ذلك.
+يُخزَّن المفتاح مختومًا ولا يُعرض مرة أخرى. يجب أن تسمح السياسة لمعرّف العميل `iiot-edge-<group>-<node>` بالاتصال والنشر إلى `spBv1.0/<group>/*` والاشتراك في `spBv1.0/<group>/NCMD/<node>`. ويجب أن تسمح له أيضًا بالاشتراك في موضوع الإعداد للعقدة نفسها. الوسيط الذي يرفض المصافحة يعني أن الوصلة الصاعدة متوقفة. فتنتظر القراءات على القرص وتخرج حين يُصلَح ذلك.
 
-في الـ chart (Gateway وEdge وEdge Relay)، يسمّي `edgePublish.clientCertSecret` كائن Secret يحتوي على `tls.crt` و`tls.key`، وعلى `ca.crt` فقط لـ CA خاصة؛ ويركّبه الـ chart ويضبط متغيرات `_FILE` الثلاثة، مع `edgePublish.tls: true`.
+في الـ chart (Gateway وEdge وEdge Relay)، يسمّي `edgePublish.clientCertSecret` كائن Secret. يحتوي على `tls.crt` و`tls.key`، وعلى `ca.crt` فقط لـ CA خاصة. ويركّبه الـ chart ويضبط متغيرات `_FILE` الثلاثة، مع `edgePublish.tls: true`.
 
-**تم التحقق:** من تسجيل الدخول ورفض عقدة بلا شهادة وعقدة بشهادة من CA أخرى، ونشر عقدة بالشهادة الصحيحة لـ NBIRTH وNDATA، على Mosquitto 2.1.2 حقيقي مع `require_certificate`. **التالي:** التشغيل نفسه على AWS IoT Core نفسه.
+**تم التحقق:** من تسجيل الدخول ورفض عقدة بلا شهادة وعقدة بشهادة من CA أخرى. وكذلك نشر عقدة بالشهادة الصحيحة لـ NBIRTH وNDATA. والدليل هو Mosquitto 2.1.2 حقيقي مع `require_certificate`. **التالي:** التشغيل نفسه على AWS IoT Core نفسه.
 
 ## في مخطط Helm
 

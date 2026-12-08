@@ -41,9 +41,9 @@ description: "按 15 分钟分段记录的计量表、在分段生成时给它�
 | `battery_discharge` | 电池放出的电量 | 电池放电 |
 | `device` | 单台电器的用电量（用它的名字给电表命名） | 每台设备的用电 |
 
-除 `grid` 之外的 role 只用于 `electricity`，且不带电价，因此账单、每发一度电的成本和需量电费仍是电网的。电表的传感器带有该角色的图标，家庭屏幕显示的是 `sensor.<meter>_today`。
+除 `grid` 之外的角色只用于 `electricity`，且不带电价。因此账单、每发一度电的成本和需量电费仍是电网的。电表的传感器带有该角色的图标。家庭屏幕显示的是 `sensor.<meter>_today`。
 
-`GET /api/energy/home/{period}`（或 `?period=`，或 `?from=&to=`）用家庭的说法作答，无论每块电表用什么单位，一律为千瓦时：`grid_kwh` 和 `grid_costs`，仅当家里有对应电表时才有 `solar_kwh` 和 `battery`（`charged_kwh`、`discharged_kwh`、`net_kwh`），以及用电最多的设备排在最前的 `devices`。MCP 工具是 `get_home_energy`。Energy 屏幕显示同样的卡片，光伏、电池或设备电表的卡片会说明它是什么，[家庭包](/zh-hans/iot/home-pack/)则用这些电表生成 Home energy 屏幕。
+`GET /api/energy/home/{period}`（或 `?period=`，或 `?from=&to=`）用家庭的说法作答。无论每块电表用什么单位，一律为千瓦时。它有 `grid_kwh` 和 `grid_costs`。仅当家里有对应电表时才有 `solar_kwh` 和 `battery`。电池有 `charged_kwh`、`discharged_kwh` 和 `net_kwh`。它还有用电最多的设备排在最前的 `devices`。MCP 工具是 `get_home_energy`。Energy 屏幕显示同样的卡片。光伏、电池或设备电表的卡片会说明它是什么。[家庭包](/zh-hans/iot/home-pack/)则用这些电表生成 Home energy 屏幕。
 
 ## 如何计数
 

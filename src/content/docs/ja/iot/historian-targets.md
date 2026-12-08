@@ -234,42 +234,42 @@ CREATE TABLE hotloop_history (
 
 ## Azure Event Hubs と Microsoft Fabric
 
-Azure Event Hubs へ、またカスタムエンドポイント経由で Microsoft Fabric Eventstream へ、どちらもポート 9093 で応答する Kafka API を通して読み取り値を送ります。種類は `eventhubs` と `fabric` の 2 つで、上記のすべてがそのまま当てはまります。トピック上の同じ JSON、同じキュー、同じキャッチアップ、同じ at-least-once です。これらが代わりに決めてくれるのはログインです。
+Azure Event Hubs へ、またカスタムエンドポイント経由で Microsoft Fabric Eventstream へ読み取り値を送ります。どちらもポート 9093 の Kafka API で応答します。種類は `eventhubs` と `fabric` の 2 つです。上記のすべてがそのまま当てはまります。トピック上の同じ JSON、同じキュー、同じキャッチアップ、同じ at-least-once です。これらが代わりに決めてくれるのはログインです。
 
 ```json
 {"id":"cloud","name":"Plant to Azure","kind":"eventhubs",
  "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
 ```
 
-- パスワードは、Azure がイベントハブ用に発行する**接続文字列**です(Settings、Shared access policies。Fabric の場合は Eventstream のカスタムエンドポイント、Kafka タブ)。HotLoop は `Endpoint=` から名前空間を、`EntityPath=` からハブを読むため、文字列だけでターゲットが完成します。文字列が名前空間のもので `EntityPath` がない場合は、`address`(`name.servicebus.windows.net`)と `table`(ハブ)も指定してください。
+- パスワードは、Azure がイベントハブ用に発行する**接続文字列**です。Settings、Shared access policies にあります。Fabric の場合は Eventstream のカスタムエンドポイント、Kafka タブです。HotLoop は `Endpoint=` から名前空間を、`EntityPath=` からハブを読むため、文字列だけでターゲットが完成します。文字列が名前空間のものであるときは、`address`(`name.servicebus.windows.net`)と `table`(ハブ)も指定してください。その文字列には `EntityPath` がありません。
 - TLS はオン、ログインはユーザー `$ConnectionString` での SASL PLAIN、ポートは 9093 です。これらの種類ではどれも変更できず、`insecureSkipVerify` は無視されます。
-- **イベントハブが存在している必要があります。** Kafka クライアントが要求しても Azure はハブを作らないため、HotLoop も作ろうとしません。ハブがなければターゲットは「there is no event hub named ...」を示してダウンし、ハブを作れば自動的につながります。
+- **イベントハブが存在している必要があります。** Kafka クライアントが要求しても Azure はハブを作らないため、HotLoop も作ろうとしません。ハブがなければターゲットは「there is no event hub named ...」を示してダウンします。ハブを作れば自動的につながります。
 - システムログのフィード(`eventsTopic`)は、API で自分で作った 2 つ目のハブを指定しない限りオフです。
 - プロデューサーはすべてのレプリカに確認を求め、冪等な書き込みは求めません。再試行は 2 回届くことがあり、ストリームがすでにそう示しています。`deviceId`、`tag`、`ts` がそれを特定します。
 - **Send** を持つ共有アクセスポリシーがあれば十分です。Basic 層の名前空間には Kafka エンドポイントがそもそもありません(Azure の制限)。Standard 以上を使ってください。
 
-**検証済み:** ログイン、接続文字列、存在しないハブ、そしてターゲット契約の全体(停止、再起動、ハングしたブローカー、保持)を、TLS、`$ConnectionString` ログイン、トピック自動作成オフの実際の Apache Kafka 4.4.0 で確認しました。**次に:** 同じ契約を Azure Event Hubs の名前空間と Fabric Eventstream で実行します。
+**検証済み:** ログイン、接続文字列、存在しないハブ、そしてターゲット契約の全体(停止、再起動、ハングしたブローカー、保持)。根拠は、TLS、`$ConnectionString` ログイン、トピック自動作成オフの実際の Apache Kafka 4.4.0 です。**次に:** 同じ契約を Azure Event Hubs の名前空間と Fabric Eventstream で実行します。
 
 ## Amazon S3 と S3 互換ストア
 
-読み取り値を、Amazon S3 またはその API を話すものにオブジェクトとして書き込みます。EmberNet が自前で運用するストアの Garage、MinIO、Ceph、Wasabi、Cloudflare R2 が対象です。バッチごとに 1 オブジェクト、改行区切りの JSON で、1 行に 1 件の読み取り値です。Kafka の種類がトピックに載せるものと同じ JSON なので(上を参照)、一方を読めるものは他方も読めます。Athena、Fabric、Spark、DuckDB は、そのまま読み取れます。
+読み取り値を、Amazon S3 またはその API を話すものにオブジェクトとして書き込みます。EmberNet が自前で運用するストアの Garage、MinIO、Ceph、Wasabi、Cloudflare R2 が対象です。バッチごとに 1 オブジェクト、改行区切りの JSON で、1 行に 1 件の読み取り値です。Kafka の種類がトピックに載せるものと同じ JSON です(上を参照)。そのため、一方を読めるものは他方も読めます。Athena、Fabric、Spark、DuckDB は、そのまま読み取れます。
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
  "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
 ```
 
-- `address` はエンドポイントです。空にすると `options.region` の Amazon S3(`s3.us-east-2.amazonaws.com`、TLS)になります。自前のストアは `host:port` で、構成に合わせて `useTls` をオンまたはオフにします。Amazon のエンドポイントはバケットをホスト名に入れて指定し、それ以外のエンドポイントはパスに入れます。Garage と MinIO が求めるのはこの形です。
+- `address` はエンドポイントです。空にすると `options.region` の Amazon S3(`s3.us-east-2.amazonaws.com`、TLS)になります。自前のストアは `host:port` で、構成に合わせて `useTls` をオンまたはオフにします。Amazon のエンドポイントはバケットをホスト名に入れて指定します。それ以外のエンドポイントはパスに入れ、Garage と MinIO が求めるのはこの形です。
 - `database` はバケット、`table` はその中のフォルダーです(指定しなければ `hotloop`)。バケットは存在している必要があります。HotLoop はバケットを作りません。
 - `username` はアクセスキー id、`password` はシークレットアクセスキーです。キーには `s3:PutObject` と `s3:ListBucket` が必要です(HotLoop は接続時にバケットを確認し、書き込みます)。
 - `options.region` はリクエストに署名するリージョンで、指定しなければ `us-east-1` です。Garage は設定されたリージョンにしか応答せず、そのことを伝えます。
 - 独自の証明書を持つストアの CA は、Kafka と同じく `options.caCert` に入れます。
 
-**キーの形:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`。フォルダーと時間はバッチの最初の読み取り値のもの(UTC)で、末尾はバッチ自身のハッシュの 16 進 8 桁です。同じバッチを 2 回送る(停止後のキャッチアップが、ライブで送られた分と重なる)と、同じキーになり、自分自身を置き換えます。重なるだけのバッチは別のオブジェクトになるため、Kafka の種類と同じく、ストリームは at-least-once です。重複は `deviceId`、`tag`、`ts` で特定できます。`dt=` と `hh=` のフォルダーは、Athena と Spark がパーティションとして読むものです。
+**キーの形:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`。フォルダーと時間はバッチの最初の読み取り値のものです(UTC)。末尾はバッチ自身のハッシュの 16 進 8 桁です。同じバッチを 2 回送ると、同じキーになり、自分自身を置き換えます。停止後のキャッチアップは、ライブで送られた分と重なります。重なるだけのバッチは別のオブジェクトになります。そのため、Kafka の種類と同じく、ストリームは at-least-once です。重複は `deviceId`、`tag`、`ts` で特定できます。`dt=` と `hh=` のフォルダーは、Athena と Spark がパーティションとして読むものです。
 
-誤ったキー、誤ったシークレット、誤ったリージョン、存在しないバケットは、それぞれターゲットがダウンした状態になり、S3 が返した内容がステータスに表示されます。HotLoop に Amazon SDK は入っていません。リクエストは HotLoop 自身が Signature Version 4 で署名し、署名処理はテストで Amazon 自身の計算例と照合されます。
+誤ったキーは、ターゲットがダウンした状態です。誤ったシークレット、誤ったリージョン、存在しないバケットも同じです。ステータスに S3 が返した内容が表示されます。HotLoop に Amazon SDK は入っていません。リクエストは HotLoop 自身が Signature Version 4 で署名します。テストで、署名処理を Amazon 自身の計算例と照合します。
 
-**検証済み:** ターゲット契約の全体(停止、再起動、ハングしたストア、保持)、ログインとリージョンの拒否、読み戻した全オブジェクトを、Garage 2.4.1 で確認しました。署名処理は Amazon のドキュメントにある 2 つの例で確認しました。**次に:** 同じ契約を Amazon S3 そのもので実行します。
+**検証済み:** ターゲット契約の全体(停止、再起動、ハングしたストア、保持)、ログインとリージョンの拒否、読み戻した全オブジェクトです。根拠は Garage 2.4.1 です。署名処理は Amazon のドキュメントにある 2 つの例で確認しました。**次に:** 同じ契約を Amazon S3 そのもので実行します。
 
 HotLoopは[franz-go](https://github.com/twmb/franz-go)(BSD-3-Clause)を通してKafka APIを話し、`NOTICE`に明記されています。バイナリは約5 MiB増えました。
 

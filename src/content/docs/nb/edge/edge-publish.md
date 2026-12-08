@@ -113,7 +113,7 @@ En administrator slår den av eller på igjen fra Innstillinger, Innebygde tjene
 
 ## AWS IoT Core og enhver megler som vil ha et klientsertifikat
 
-AWS IoT Core tar imot en enhet via sertifikatet: MQTT over TLS på port 8883, sertifikatet som innlogging, ingen passord og en IoT-policy på sertifikatet som sier hvilke topics det kan bruke. Edge-publisheren snakker det. Under Settings, Destinations, Edge publisher (eller `PUT /api/destinations/edge_publish`):
+AWS IoT Core tar imot en enhet via sertifikatet. Det er MQTT over TLS på port 8883. Sertifikatet er innloggingen, uten passord. En IoT-policy på sertifikatet sier hvilke topics det kan bruke. Edge-publisheren snakker det. Under Settings, Destinations, Edge publisher (eller `PUT /api/destinations/edge_publish`):
 
 | Felt | Verdi |
 |---|---|
@@ -123,11 +123,11 @@ AWS IoT Core tar imot en enhet via sertifikatet: MQTT over TLS på port 8883, se
 | CA-sertifikat for megleren | tomt: Amazons er en offentlig CA |
 | Sparkplug-gruppe-id | hvilken som helst, det er et topic-nivå |
 
-Nøkkelen lagres forseglet og vises ikke igjen. Policyen må la klient-id-en `iiot-edge-<group>-<node>` koble til, publisere til `spBv1.0/<group>/*` og abonnere på `spBv1.0/<group>/NCMD/<node>`, og samme nodes konfigurasjons-topic. En megler som avviser handshaken, er opplinken nede, så avlesningene venter på disk og går når det er fikset.
+Nøkkelen lagres forseglet og vises ikke igjen. Policyen må la klient-id-en `iiot-edge-<group>-<node>` koble til, publisere til `spBv1.0/<group>/*` og abonnere på `spBv1.0/<group>/NCMD/<node>`. Den må også la den abonnere på samme nodes konfigurasjons-topic. En megler som avviser handshaken, er opplinken nede. Avlesningene venter på disk og går når det er fikset.
 
-I chartet (Gateway, Edge og Edge Relay) navngir `edgePublish.clientCertSecret` en Secret med `tls.crt`, `tls.key` og, bare for en privat CA, `ca.crt`; chartet monterer den og setter de tre `_FILE`-variablene, med `edgePublish.tls: true`.
+I chartet (Gateway, Edge og Edge Relay) navngir `edgePublish.clientCertSecret` en Secret. Den har `tls.crt` og `tls.key`, og `ca.crt` bare for en privat CA. Chartet monterer den og setter de tre `_FILE`-variablene, med `edgePublish.tls: true`.
 
-**Verifisert:** innloggingen, en node uten sertifikat og en node med ett fra en annen CA som avvises, og en node med det riktige som publiserer NBIRTH og NDATA, mot en ekte Mosquitto 2.1.2 med `require_certificate`. **Neste:** den samme kjøringen mot selve AWS IoT Core.
+**Verifisert:** innloggingen, en node uten sertifikat og en node med ett fra en annen CA som avvises. Også en node med det riktige som publiserer NBIRTH og NDATA. Beviset er en ekte Mosquitto 2.1.2 med `require_certificate`. **Neste:** den samme kjøringen mot selve AWS IoT Core.
 
 ## I Helm-chartet
 

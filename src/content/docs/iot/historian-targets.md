@@ -383,10 +383,7 @@ down would report itself down to itself.
 
 ## Azure Event Hubs and Microsoft Fabric
 
-Readings to Azure Event Hubs, and to a Microsoft Fabric Eventstream through its
-custom endpoint, over the Kafka API both of them answer on port 9093. They are
-two kinds, `eventhubs` and `fabric`, and everything above holds for them: the
-same JSON on the topic, the same queue, the same catch-up, the same at-least-once.
+Readings to Azure Event Hubs, and to a Microsoft Fabric Eventstream through its custom endpoint. Both answer on the Kafka API at port 9093. They are two kinds, `eventhubs` and `fabric`. Everything above holds for them. It is the same JSON on the topic, the same queue, the same catch-up, the same at-least-once.
 What they fix for you is the login.
 
 ```json
@@ -394,18 +391,13 @@ What they fix for you is the login.
  "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
 ```
 
-- The password is the **connection string** Azure gives out for the event hub
-  (Settings, Shared access policies; for Fabric, the Eventstream's custom
-  endpoint, Kafka tab). HotLoop reads the namespace from `Endpoint=` and the hub
-  from `EntityPath=`, so the string alone is a whole target. Give `address`
-  (`name.servicebus.windows.net`) and `table` (the hub) too when the string is
-  the namespace's and has no `EntityPath`.
+- The password is the **connection string** Azure gives out for the event hub. It is under Settings, Shared access policies. For Fabric, it is the Eventstream's custom endpoint, Kafka tab. HotLoop reads the namespace from `Endpoint=` and the hub
+  from `EntityPath=`, so the string alone is a whole target. Give `address` (`name.servicebus.windows.net`) and `table` (the hub) too when the string is the namespace's. It has no `EntityPath`.
 - TLS is on, the login is SASL PLAIN with the user `$ConnectionString`, and the
   port is 9093. None of that can be changed on these kinds, and `insecureSkipVerify`
   is ignored.
 - **The event hub has to exist.** Azure does not make one when a Kafka client
-  asks, so HotLoop doesn't try. A hub that isn't there is the target down, with
-  "there is no event hub named ..." and it connects by itself once the hub is made.
+  asks, so HotLoop doesn't try. A hub that isn't there is the target down, with "there is no event hub named ...". It connects by itself once the hub is made.
 - The system log feed (`eventsTopic`) is off unless you set it through the API
   to a second hub you made.
 - The producer asks every replica to confirm, and does not ask for an idempotent
@@ -414,18 +406,12 @@ What they fix for you is the login.
 - A shared access policy with **Send** is enough. A namespace on the Basic tier
   has no Kafka endpoint at all (Azure's limit): use Standard or above.
 
-**Verified:** the login, the connection string, the missing hub and the whole
-target contract (outage, restart, hung broker, retention) against a real Apache
-Kafka 4.4.0 with TLS, the `$ConnectionString` login and topic auto-creation off.
+**Verified:** the login, the connection string, the missing hub and the whole target contract (outage, restart, hung broker, retention). The proof is a real Apache Kafka 4.4.0 with TLS, the `$ConnectionString` login and topic auto-creation off.
 **Next:** the same contract run against an Azure Event Hubs namespace and a Fabric Eventstream.
 
 ## Amazon S3 and S3-compatible stores
 
-Readings written as objects to Amazon S3, or to anything that speaks its API:
-Garage (the store EmberNet runs itself), MinIO, Ceph, Wasabi, Cloudflare R2.
-One object for each batch, newline-delimited JSON, one reading to a line: the
-same JSON the Kafka kind puts on a topic (see above), so what reads one reads the
-other. Athena, Fabric, Spark and DuckDB all read it as it lies.
+Readings written as objects to Amazon S3, or to anything that speaks its API. That is Garage (the store EmberNet runs itself), MinIO, Ceph, Wasabi and Cloudflare R2. One object for each batch, newline-delimited JSON, one reading to a line. It is the same JSON the Kafka kind puts on a topic (see above). So what reads one reads the other. Athena, Fabric, Spark and DuckDB all read it as it lies.
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
@@ -434,9 +420,7 @@ other. Athena, Fabric, Spark and DuckDB all read it as it lies.
 
 - `address` is the endpoint. Empty means Amazon S3 in `options.region`
   (`s3.us-east-2.amazonaws.com`, over TLS). A store of your own is
-  `host:port`, with `useTls` on or off as it is set up. Amazon's own endpoints are
-  addressed with the bucket in the host name; every other endpoint with it in the
-  path, which is what Garage and MinIO want.
+  `host:port`, with `useTls` on or off as it is set up. Amazon's own endpoints are addressed with the bucket in the host name. Every other endpoint has it in the path, which is what Garage and MinIO want.
 - `database` is the bucket and `table` is the folder in it (`hotloop` unless you
   say otherwise). The bucket has to exist: HotLoop makes none.
 - `username` is the access key id and `password` the secret access key. The key
@@ -446,23 +430,12 @@ other. Athena, Fabric, Spark and DuckDB all read it as it lies.
   say otherwise. Garage answers only to the one it was set up with, and says so.
 - The CA of a store with a certificate of its own goes in `options.caCert`, as for Kafka.
 
-**What the keys look like:**
-`hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`, the folder
-and hour being those of the first reading in the batch (UTC), and the tail being
-eight hex digits of the batch's own hash. The same batch sent twice (the catch-up
-after an outage overlaps what went out live,) is the same key and
-replaces itself. A batch that only overlaps is another object, so the stream is
-at least once, as the Kafka kind's is: `deviceId`, `tag` and `ts` name a
-duplicate. The `dt=` and `hh=` folders are what Athena and Spark read as partitions.
+**What the keys look like:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. The folder and hour are those of the first reading in the batch (UTC). The tail is eight hex digits of the batch's own hash. The same batch sent twice is the same key and replaces itself. The catch-up after an outage overlaps what went out live. A batch that only overlaps is another object. So the stream is at least once, as the Kafka kind's is. `deviceId`, `tag` and `ts` name a duplicate. The `dt=` and `hh=` folders are what Athena and Spark read as partitions.
 
-A wrong key, a wrong secret, a wrong region and a bucket that is not there are each
-the target down, with what S3 said, in the status. No Amazon SDK is in HotLoop: the
-requests are signed with Signature Version 4 by HotLoop itself, and the signer is
-held to Amazon's own worked examples in its test.
+A wrong key is the target down. So is a wrong secret, a wrong region and a bucket that is not there. The status shows what S3 said. No Amazon SDK is in HotLoop. HotLoop signs the requests itself with Signature Version 4. The test holds the signer to Amazon's own worked examples.
 
 **Verified:** the whole target contract (outage, restart, hung store, retention),
-the login and region refusals, and every object read back, against Garage 2.4.1.
-The signer against two examples out of Amazon's documentation.
+the login and region refusals, and every object read back. The proof is Garage 2.4.1. The signer is checked against two examples out of Amazon's documentation.
 **Next:** the same contract run against Amazon S3 itself.
 
 HotLoop speaks the Kafka API through

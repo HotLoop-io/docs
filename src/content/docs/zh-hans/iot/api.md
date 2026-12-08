@@ -697,15 +697,15 @@ Gateway 知道的每一种协议，以及本构建是否带有它的驱动。
 
 ### `GET /api/protocols/catalogue`
 
-EmberNet App Store 的协议库：`{"url", "signer", "generated", "entries": [...]}`。每个条目有 `id`、`version`、`label`、`description`、`transport`、`port`、`vectors`、`script`、`docs` 和 `state`：`included`（随本 HotLoop 提供）、`installed`、`update`（商店里有比本节点更新的版本）或 `available`；`have` 和 `haveOrigin` 说明本节点已有什么。节点读取 `https://hotloop.io/protocols/index.json`，或 `HOTLOOP_PROTOCOL_CATALOGUE` 中的地址。无法访问时返回 `503`。
+EmberNet App Store 的协议库：`{"url", "signer", "generated", "entries": [...]}`。每个条目有 `id`、`version`、`label`、`description`、`transport`、`port`、`vectors`、`script`、`docs` 和 `state`。`state` 为 `included`、`installed`、`update` 或 `available`。`included` 表示随本 HotLoop 提供。`update` 表示商店里有比本节点更新的版本。`have` 和 `haveOrigin` 字段说明本节点已有什么。节点读取 `https://hotloop.io/protocols/index.json`，或 `HOTLOOP_PROTOCOL_CATALOGUE` 中的地址。无法访问时返回 `503`。
 
 ### `POST /api/protocols/catalogue/install`
 
-`{"id": "...", "version": "..."}`（版本可省略，默认取最新）。仅限管理员。取回该条目的包，用索引核对其校验和，并用受信任的签名方核对其 ML-DSA-87 签名（商店的密钥已内置），然后按保存时相同的向量检查将其存为 `signed`。没有签名或签名错误的包返回 `400`，随本 HotLoop 提供的定义或已存在的版本返回 `409`，目录中没有的返回 `404`，目录无法访问时返回 `503`。
+`{"id": "...", "version": "..."}`（版本可省略，默认取最新）。仅限管理员。取回该条目的包。用索引核对包的校验和。用受信任的签名方核对其 ML-DSA-87 签名（商店的密钥已内置）。按保存时相同的向量检查将包存为 `signed`。没有签名或签名错误的包返回 `400`。随本 HotLoop 提供的定义或已存在的版本返回 `409`。目录中没有的返回 `404`。目录无法访问时返回 `503`。
 
 ### `POST /api/protocols/ai/draft`
 
-AI 定义构建器。一个多部分表单，带有 `document`（PDF 或文本文件）或 `text`，以及可选的 `hint`（设备是什么）。仅限管理员。节点读取文档，向由 `HOTLOOP_AI_KEY`（或 `HOTLOOP_AI_KEY_FILE`）、`HOTLOOP_AI_BASE_URL`（兼容 OpenAI 的 API，默认为 DeepInfra 的）和 `HOTLOOP_AI_MODEL` 指定的模型索要定义，运行它携带的每项检查和每个测试向量，并把失败的内容最多三次交还给模型。返回 `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`：最后一份草稿，无论是否通过。不会保存任何内容。未设置密钥时返回 `503`。
+AI 定义构建器。一个多部分表单，带有 `document`（PDF 或文本文件）或 `text`。它有可选的 `hint`（设备是什么）。仅限管理员。节点读取文档。它向模型索要定义。模型来自三项设置。它们是 `HOTLOOP_AI_KEY`（或 `HOTLOOP_AI_KEY_FILE`）、`HOTLOOP_AI_BASE_URL` 和 `HOTLOOP_AI_MODEL`。基础 URL 可以是任何兼容 OpenAI 的 API，默认为 DeepInfra 的。它运行草稿携带的每项检查和每个测试向量。它把失败的内容最多三次交还给模型。返回 `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`：最后一份草稿，无论是否通过。不会保存任何内容。未设置密钥时返回 `503`。
 
 ### `POST /api/protocols/console`
 
@@ -938,7 +938,7 @@ ONVIF 摄像机某个配置文件的当前画面，一张 JPEG（`Content-Type` 
 
 ## 摄像机录制
 
-ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带保留期限，并由触发片段的移动和人员事件驱动。读取需要 `devices.read`；设置摄像机录制、请求一个片段和删除一个片段需要 `devices.write`。工作原理见 [ONVIF 摄像机](/zh-hans/iot/onvif/#录制到节点)。
+ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带保留期限。移动和人员事件会触发这些片段。读取需要 `devices.read`。设置摄像机录制、请求一个片段和删除一个片段需要 `devices.write`。工作原理见 [ONVIF 摄像机](/zh-hans/iot/onvif/#录制到节点)。
 
 ### `GET /api/cameras`
 
@@ -949,7 +949,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
   "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
 ```
 
-`status.state` 为 `recording`、`connecting`、`waiting`（摄像机还不是已连接的设备）、`error`（由 `error` 说明原因）或 `disabled`。`status.active` 说明摄像机此刻正在报告哪些事件。
+`status.state` 为 `recording`、`connecting`、`waiting`、`error` 或 `disabled`。`waiting` 表示摄像机还不是已连接的设备。`error` 会附带说明原因的 `error`。`status.active` 说明摄像机此刻正在报告哪些事件。
 
 ### `GET /api/cameras/{id}/recording`
 
@@ -957,7 +957,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 ### `PUT /api/cameras/{id}/recording`
 
-让某台摄像机录制，或更改录制方式。设备必须是 ONVIF 设备（否则返回 `400`，设备不存在返回 `404`）。除摄像机外都是可选的：`profile`（ONVIF 配置文件令牌；省略时取最大的 H.264 或 H.265 画面）、`enabled`（true）、`mode`（`events` 或 `continuous`）、`pre_seconds`（5，最多 30）、`post_seconds`（10，最多 600）、`segment_seconds`（60，用于连续录制）、`retention_days`（14）和 `max_gb`（20，这台摄像机的片段在磁盘上最多占用的空间，最旧的先删）。摄像机的移动和人员传感器会立即出现。
+让某台摄像机录制，或更改录制方式。设备必须是 ONVIF 设备。否则返回 `400`，设备不存在返回 `404`。除摄像机外都是可选的。`profile` 是 ONVIF 配置文件令牌，省略时取最大的 H.264 或 H.265 画面。`enabled` 为 true。`mode` 为 `events` 或 `continuous`。`pre_seconds` 为 5，最多 30。`post_seconds` 为 10，最多 600。`segment_seconds` 为 60，用于连续录制。`retention_days` 为 14。`max_gb` 为 20，是这台摄像机的片段在磁盘上最多占用的空间，最旧的先删。摄像机的移动和人员传感器会立即出现。
 
 ### `DELETE /api/cameras/{id}/recording`
 
@@ -965,11 +965,11 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 ### `POST /api/cameras/{id}/record`
 
-立即请求一个片段，时长为 `?seconds=` 或 `{"seconds":n}`（1 到 600，默认 30）。返回 `202`。摄像机未设置录制时返回 `400`。
+立即请求一个片段。时长为 `?seconds=` 或 `{"seconds":n}`，1 到 600，默认 30。返回 `202`。摄像机未设置录制时返回 `400`。
 
 ### `GET /api/cameras/{id}/clips`
 
-该摄像机的片段，最新的在前。`?from=` 和 `?to=` 为 RFC 3339 格式（默认最近八天），`?limit=` 为 1 到 1000（默认 100）。
+该摄像机的片段，最新的在前。`?from=` 和 `?to=` 为 RFC 3339 格式，默认最近八天。`?limit=` 为 1 到 1000（默认 100）。
 
 ```json
 [{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
@@ -977,7 +977,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
   "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
 ```
 
-`kind` 为 `person`、`motion`、`manual`（手动请求）或 `continuous`。正在写入的片段，以及被崩溃或磁盘写满截断的片段，其 `complete` 为 false；它可播放到中断处。
+`kind` 为 `person`、`motion`、`manual`（手动请求）或 `continuous`。正在写入的片段，其 `complete` 为 false。被崩溃或磁盘写满截断的片段也是如此。该片段可播放到中断处。
 
 ### `GET /api/camera-clips/{clip}`
 
@@ -985,7 +985,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 ### `GET /api/camera-clips/{clip}/video`
 
-以 `video/mp4` 返回该片段，支持 `Range`，浏览器的播放器可以拖动进度。文件已不在节点上时返回 `404`。
+以 `video/mp4` 返回该片段。它支持 `Range`，浏览器的播放器可以拖动进度。文件已不在节点上时返回 `404`。
 
 ### `DELETE /api/camera-clips/{clip}`
 
@@ -993,15 +993,15 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 ## 无线电
 
-适用于 Matter、Thread、Zigbee 和 Z-Wave 的添加设备向导。参见 RADIOS.md。读取需要 `devices.read`；打开或关闭配对窗口需要 `devices.write`，因为这会让新设备进入工厂的网络。
+适用于 Matter、Thread、Zigbee 和 Z-Wave 的添加设备向导。参见 RADIOS.md。读取需要 `devices.read`。打开或关闭配对窗口需要 `devices.write`。这会让新设备进入工厂的网络。
 
 ### `GET /api/radios`
 
-已连接的无线电、每种协议此刻能否配对（不能时说明原因）、配对会话以及 Matter 桥。在 `--mcp-stdio` 辅助进程中返回 `{"running":false}`。
+已连接的无线电。它说明每种协议此刻能否配对，不能时说明原因。它列出配对会话和 Matter 桥。在 `--mcp-stdio` 辅助进程中返回 `{"running":false}`。
 
 ### `POST /api/radios/pair`
 
-打开配对窗口：`{"protocol":"matter","code":"..."}` 或 `{"protocol":"zigbee","seconds":120}`。成功时返回 `202` 和一个会话，该控制器未在此运行时返回 `503`，代码或协议错误时返回 `400`。
+打开配对窗口：`{"protocol":"matter","code":"..."}` 或 `{"protocol":"zigbee","seconds":120}`。成功时返回 `202` 和一个会话。该控制器未在此运行时返回 `503`。代码或协议错误时返回 `400`。
 
 ### `GET /api/radios/pair/{id}`
 
@@ -1540,7 +1540,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 ### `GET /api/energy/home`
 
-某个家庭在一个时间窗口内的能量，单位为千瓦时：从电网取了多少、花了多少钱，光伏板发了多少，电池充入和放出多少，以及每台设备用了多少。窗口与汇总一样用 `?period=` 或 `?from=&to=`。没有电表具有该角色时，省略 `solar_kwh` 和 `battery`。
+某个家庭在一个时间窗口内的能量，单位为千瓦时。它说明从电网取了多少、花了多少钱。它说明光伏板发了多少，以及电池充入和放出多少。它说明每台设备用了多少。窗口与汇总一样用 `?period=` 或 `?from=&to=`。没有电表具有该角色时，省略 `solar_kwh` 和 `battery`。
 
 ```json
 {"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
@@ -1883,7 +1883,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-每个条目都有一个状态。`ready` 是精确的，只提到 HotLoop 已有的实体。`waiting` 也是精确的，但提到的实体 HotLoop 还没有：添加该设备后再导入一次。`unsupported` 表示其中一部分在 HotLoop 里没有精确对应。这些都不会创建，`reasons` 会说明是哪一部分。`exists` 表示 HotLoop 里已有一条该 id 的规则或脚本，并非导入所创建。导入不会替换人工编写的内容。不是 Home Assistant 备份的文件、未提供密码的受保护备份，或打不开备份的密码，都返回 `400`。
+每个条目都有一个状态。`ready` 是精确的，只提到 HotLoop 已有的实体。`waiting` 也是精确的，但提到的实体 HotLoop 还没有：添加该设备后再导入一次。`unsupported` 表示其中一部分在 HotLoop 里没有精确对应。这些都不会创建，`reasons` 会说明是哪一部分。`exists` 表示 HotLoop 里已有一条该 id 的规则或脚本，并非导入所创建。导入不会替换人工编写的内容。不是 Home Assistant 备份的文件返回 `400`。未提供密码的受保护备份，以及打不开备份的密码，也返回 `400`。
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1903,13 +1903,13 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 ### `POST /api/scenes/capture`
 
-把家里此刻的状态保存为一个场景：一个脚本 `scene_<name>`，把每个指定的实体恢复成此刻的样子。和任何脚本一样，仅限管理员。
+把家里此刻的状态保存为一个场景。场景是一个脚本 `scene_<name>`。它把每个指定的实体恢复成此刻的样子。和任何脚本一样，仅限管理员。
 
 ```json
 {"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
 ```
 
-它会恢复灯（带亮度的开，或关）、开关、风扇（带速度的开，或关）、锁、遮盖和阀门（开、关或处于某个位置）。`?dry_run=true` 返回 `{"dry_run":true,"replaces":false,"script":{...}}`，不创建任何内容。返回 `201` 和脚本；替换了先前捕获所生成的场景时返回 `200`。有无法精确恢复的内容（未知或不可用的状态、错误读数、传感器）时，整个场景会以 `400` 被拒绝，因此场景绝不会在悄悄漏掉某些内容的情况下运行。该 id 的脚本是手写的则返回 `409`。脚本的按钮会在下次运行家庭包时（[家庭包](/zh-hans/iot/home-pack/)）出现在 Home 屏幕上，它的名字就是别人用来运行它的说法。
+它会恢复灯、开关、风扇、锁、遮盖和阀门。灯和风扇恢复成按原有级别的开，或关。遮盖和阀门恢复为开、关或处于某个位置。`?dry_run=true` 返回 `{"dry_run":true,"replaces":false,"script":{...}}`，不创建任何内容。返回 `201` 和脚本。替换了先前捕获所生成的场景时返回 `200`。有无法精确恢复的内容时，整个场景会以 `400` 被拒绝。这指的是未知或不可用的状态、错误读数或传感器。场景绝不会在悄悄漏掉某些内容的情况下运行。该 id 的脚本是手写的则返回 `409`。脚本的按钮会在下次运行家庭包时（[家庭包](/zh-hans/iot/home-pack/)）出现在 Home 屏幕上。它的名字就是别人用来运行它的说法。
 
 ### `POST /api/scripts`
 

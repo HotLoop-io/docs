@@ -41,9 +41,9 @@ description: "15 分単位で貯める計量器、区間を作る時点で価格
 | `battery_discharge` | バッテリーから出た量 | バッテリーから |
 | `device` | 機器 1 台が使った量(メーターにその名前を付けます) | 機器ごとの使用量 |
 
-`grid` 以外の role は `electricity` 専用で、料金表を持たないため、請求額、発電量あたりのコスト、デマンド料金は系統のままです。メーターのセンサーには役割のアイコンが付き、Home 画面に表示されるのは `sensor.<meter>_today` です。
+`grid` 以外の役割は `electricity` 専用で、料金表を持ちません。そのため、請求額、発電量あたりのコスト、デマンド料金は系統のままです。メーターのセンサーには役割のアイコンが付きます。Home 画面に表示されるのは `sensor.<meter>_today` です。
 
-`GET /api/energy/home/{period}`(または `?period=`、`?from=&to=`)は、各メーターが保持する単位にかかわらず、すべてキロワット時で家庭の言葉で答えます。`grid_kwh` と `grid_costs`、家庭にメーターがあるときだけ `solar_kwh` と `battery`(`charged_kwh`、`discharged_kwh`、`net_kwh`)、そして最も使った機器が先頭の `devices` です。MCP ツールは `get_home_energy` です。Energy 画面は同じタイルを表示し、太陽光・バッテリー・機器のメーターのカードはそれが何かを示し、[ホームパック](/ja/iot/home-pack/)はメーターから Home energy 画面を作ります。
+`GET /api/energy/home/{period}`(または `?period=`、`?from=&to=`)は、家庭の言葉で答えます。各メーターが保持する単位にかかわらず、すべてキロワット時です。`grid_kwh` と `grid_costs` があります。家庭にメーターがあるときだけ `solar_kwh` と `battery` があります。バッテリーには `charged_kwh`、`discharged_kwh`、`net_kwh` があります。最も使った機器が先頭の `devices` があります。MCP ツールは `get_home_energy` です。Energy 画面は同じタイルを表示します。太陽光・バッテリー・機器のメーターのカードはそれが何かを示します。[ホームパック](/ja/iot/home-pack/)はメーターから Home energy 画面を作ります。
 
 ## カウントの方法
 

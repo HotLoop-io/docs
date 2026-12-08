@@ -86,8 +86,7 @@ A `repeat` with a count is written out that many times, up to 20.
 
 ## Zones
 
-Arriving at a zone is the person's state becoming the zone, and leaving is it
-changing from it (PRESENCE.md). HotLoop's person is in the smallest zone that holds the phone. A person who steps into a zone inside another has left the bigger one by that reading. The plan says so. A zone
+Arriving at a zone is the person's state becoming the zone. Leaving is it changing from it (PRESENCE.md). HotLoop's person is in the smallest zone that holds the phone. A person who steps into a zone inside another has left the bigger one by that reading. The plan says so. A zone
 HotLoop does not have yet makes the rule wait.
 
 ## What it will not guess

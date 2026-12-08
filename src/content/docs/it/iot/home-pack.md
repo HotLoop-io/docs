@@ -42,7 +42,7 @@ Una scheda contiene dodici entità, e una stanza con più entità ottiene un'alt
 
 I sensori di energia che non sono in nessuna stanza stanno in questa schermata, non in Other.
 
-**Cameras** (`home_cameras`), quando una telecamera è impostata a registrare ([Telecamere ONVIF](/it/iot/onvif/#registrare-sul-nodo)). Contiene un'immagine di ogni telecamera connessa, presa dalla route di snapshot del nodo stesso e aggiornata ogni cinque secondi. Contiene anche una scheda Motion e una scheda People con il sensore di ogni telecamera. La schermata mostra chi si vede adesso, e una regola può partire da lì. Una telecamera che è in una stanza ha i suoi sensori anche sulla schermata di quella stanza.
+**Cameras** (`home_cameras`), quando una telecamera è impostata a registrare ([Telecamere ONVIF](/it/iot/onvif/#registrare-sul-nodo)). Contiene un'immagine di ogni telecamera connessa. L'immagine arriva dalla route di snapshot del nodo stesso e si aggiorna ogni cinque secondi. Contiene anche una scheda Motion e una scheda People con il sensore di ogni telecamera. La schermata mostra chi si vede adesso, e una regola può partire da lì. Una telecamera che è in una stanza ha i suoi sensori anche sulla schermata di quella stanza.
 
 **Altre** (`home_other`): entità in nessuna area. Metti un dispositivo in una stanza ed esegui di nuovo il pacchetto.
 

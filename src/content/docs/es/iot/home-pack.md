@@ -42,7 +42,7 @@ Una tarjeta contiene doce entidades, y una habitación con más recibe otra tarj
 
 Los sensores de energía que no están en ninguna habitación aparecen en esta pantalla, no en Other.
 
-**Cameras** (`home_cameras`), cuando una cámara está configurada para grabar ([Cámaras ONVIF](/es/iot/onvif/#grabar-en-el-nodo)). Contiene una imagen de cada cámara conectada, tomada de la ruta de instantáneas del propio nodo y actualizada cada cinco segundos. También contiene una tarjeta Motion y una tarjeta People con el sensor de cada cámara. La pantalla muestra quién se está viendo ahora y una regla puede arrancar con ello. Una cámara que está en una habitación tiene también sus sensores en la pantalla de esa habitación.
+**Cameras** (`home_cameras`), cuando una cámara está configurada para grabar ([Cámaras ONVIF](/es/iot/onvif/#grabar-en-el-nodo)). Contiene una imagen de cada cámara conectada. La imagen sale de la ruta de instantáneas del propio nodo y se actualiza cada cinco segundos. También contiene una tarjeta Motion y una tarjeta People con el sensor de cada cámara. La pantalla muestra quién se está viendo ahora y una regla puede arrancar con ello. Una cámara que está en una habitación tiene también sus sensores en la pantalla de esa habitación.
 
 **Otros** (`home_other`): entidades sin área. Ponga un dispositivo en una habitación y ejecute el paquete otra vez.
 

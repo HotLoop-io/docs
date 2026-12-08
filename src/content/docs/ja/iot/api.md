@@ -697,15 +697,15 @@ Gateway が知っているすべてのプロトコルと、このビルドにそ
 
 ### `GET /api/protocols/catalogue`
 
-EmberNet App Store のプロトコルライブラリです: `{"url", "signer", "generated", "entries": [...]}`。各エントリには `id`、`version`、`label`、`description`、`transport`、`port`、`vectors`、`script`、`docs`、`state` があり、その値は `included`(この HotLoop に同梱)、`installed`、`update`(ストアにこのノードより新しいバージョンがある)、`available` のいずれかです。`have` と `haveOrigin` はこのノードが持っているものを示します。ノードは `https://hotloop.io/protocols/index.json`、または `HOTLOOP_PROTOCOL_CATALOGUE` のアドレスを読みます。到達できない場合は `503`。
+EmberNet App Store のプロトコルライブラリです: `{"url", "signer", "generated", "entries": [...]}`。各エントリには `id`、`version`、`label`、`description`、`transport`、`port`、`vectors`、`script`、`docs`、`state` があります。`state` は `included`、`installed`、`update`、`available` のいずれかです。`included` はこの HotLoop に同梱という意味です。`update` はストアにこのノードより新しいバージョンがあるという意味です。`have` と `haveOrigin` はこのノードが持っているものを示します。ノードは `https://hotloop.io/protocols/index.json`、または `HOTLOOP_PROTOCOL_CATALOGUE` のアドレスを読みます。到達できない場合は `503`。
 
 ### `POST /api/protocols/catalogue/install`
 
-`{"id": "...", "version": "..."}`(バージョンは省略可で、既定は最新)。管理者専用です。エントリのバンドルを取得し、チェックサムをインデックスと、ML-DSA-87 署名を信頼された署名者(ストアの鍵は組み込み済み)と照合し、保存時と同じベクターの検査を行って `signed` として保管します。署名がない、または誤っているバンドルは `400`、この HotLoop に同梱の定義や保存済みのバージョンは `409`、カタログにないものは `404`、カタログに到達できないときは `503`。
+`{"id": "...", "version": "..."}`(バージョンは省略可で、既定は最新)。管理者専用です。エントリのバンドルを取得します。バンドルのチェックサムをインデックスと照合します。ML-DSA-87 署名を信頼された署名者(ストアの鍵は組み込み済み)と照合します。保存時と同じベクターの検査を行って、バンドルを `signed` として保管します。署名がない、または誤っているバンドルは `400`。この HotLoop に同梱の定義や保存済みのバージョンは `409`。カタログにないものは `404`。カタログに到達できないときは `503`。
 
 ### `POST /api/protocols/ai/draft`
 
-AI による定義ビルダーです。`document`(PDF またはテキストファイル)または `text`、および任意の `hint`(デバイスが何か)を持つマルチパートフォームです。管理者専用です。ノードは文書を読み、`HOTLOOP_AI_KEY`(または `HOTLOOP_AI_KEY_FILE`)、`HOTLOOP_AI_BASE_URL`(OpenAI 互換 API、既定は DeepInfra のもの)、`HOTLOOP_AI_MODEL` が指すモデルに定義を求め、定義に含まれるすべての検査とテストベクターを実行し、失敗した内容を最大 3 回までモデルに返します。`{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}` を返します。合格かどうかにかかわらず最後の草案です。何も保存されません。キーが設定されていなければ `503`。
+AI による定義ビルダーです。`document`(PDF またはテキストファイル)または `text` を持つマルチパートフォームです。任意の `hint`(デバイスが何か)があります。管理者専用です。ノードは文書を読みます。モデルに定義を求めます。モデルは 3 つの設定で決まります。`HOTLOOP_AI_KEY`(または `HOTLOOP_AI_KEY_FILE`)、`HOTLOOP_AI_BASE_URL`、`HOTLOOP_AI_MODEL` です。ベース URL は OpenAI 互換の API で、既定は DeepInfra のものです。草案に含まれるすべての検査とテストベクターを実行します。失敗した内容を最大 3 回までモデルに返します。`{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}` を返します。合格かどうかにかかわらず最後の草案です。何も保存されません。キーが設定されていなければ `503`。
 
 ### `POST /api/protocols/console`
 
@@ -938,7 +938,7 @@ ONVIF カメラのプロファイルの現在の画像で、JPEG です(`Content
 
 ## カメラの録画
 
-ONVIF カメラの映像を、ノード自身のディスクにクリップとして保管します。保持期間と、クリップを開始するモーションおよび人物イベントを備えます。読み取りは `devices.read`、カメラを録画に設定する、クリップを要求する、クリップを削除するのは `devices.write` です。仕組みは [ONVIF カメラ](/ja/iot/onvif/#ノードへの録画)にあります。
+ONVIF カメラの映像を、ノード自身のディスクにクリップとして保管します。保持期間があります。モーションと人物のイベントがクリップを開始します。読み取りは `devices.read` です。カメラを録画に設定する、クリップを要求する、クリップを削除するのは `devices.write` です。仕組みは [ONVIF カメラ](/ja/iot/onvif/#ノードへの録画)にあります。
 
 ### `GET /api/cameras`
 
@@ -949,7 +949,7 @@ ONVIF カメラの映像を、ノード自身のディスクにクリップと�
   "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
 ```
 
-`status.state` は `recording`、`connecting`、`waiting`(カメラがまだ接続済みデバイスではない)、`error`(理由は `error` に入る)、`disabled` のいずれかです。`status.active` は、カメラがいま通知しているイベントを示します。
+`status.state` は `recording`、`connecting`、`waiting`、`error`、`disabled` のいずれかです。`waiting` は、カメラがまだ接続済みデバイスではないという意味です。`error` には理由を示す `error` が付きます。`status.active` は、カメラがいま通知しているイベントを示します。
 
 ### `GET /api/cameras/{id}/recording`
 
@@ -957,7 +957,7 @@ ONVIF カメラの映像を、ノード自身のディスクにクリップと�
 
 ### `PUT /api/cameras/{id}/recording`
 
-カメラを録画に設定する、または録画のしかたを変えます。デバイスは ONVIF デバイスである必要があります(そうでなければ `400`、存在しなければ `404`)。カメラ以外はすべて任意です: `profile`(ONVIF プロファイルトークン。省略すると最も大きい H.264 または H.265 の映像)、`enabled`(true)、`mode`(`events` または `continuous`)、`pre_seconds`(5、最大 30)、`post_seconds`(10、最大 600)、`segment_seconds`(60、連続録画用)、`retention_days`(14)、`max_gb`(20、このカメラのクリップがディスクで使う上限で、古いものから消えます)。カメラのモーションセンサーと人物センサーはすぐに現れます。
+カメラを録画に設定する、または録画のしかたを変えます。デバイスは ONVIF デバイスである必要があります。そうでなければ `400`、存在しなければ `404` です。カメラ以外はすべて任意です。`profile` は ONVIF プロファイルトークンで、省略すると最も大きい H.264 または H.265 の映像です。`enabled` は true です。`mode` は `events` または `continuous` です。`pre_seconds` は 5 で、最大 30 です。`post_seconds` は 10 で、最大 600 です。`segment_seconds` は 60 で、連続録画用です。`retention_days` は 14 です。`max_gb` は 20 で、このカメラのクリップがディスクで使う上限であり、古いものから消えます。カメラのモーションセンサーと人物センサーはすぐに現れます。
 
 ### `DELETE /api/cameras/{id}/recording`
 
@@ -965,11 +965,11 @@ ONVIF カメラの映像を、ノード自身のディスクにクリップと�
 
 ### `POST /api/cameras/{id}/record`
 
-いまクリップを要求します。長さは `?seconds=` または `{"seconds":n}`(1 から 600、既定は 30)。`202`。カメラが録画に設定されていなければ `400`。
+いまクリップを要求します。長さは `?seconds=` または `{"seconds":n}` で、1 から 600、既定は 30 です。`202`。カメラが録画に設定されていなければ `400`。
 
 ### `GET /api/cameras/{id}/clips`
 
-カメラのクリップを新しい順に返します。`?from=` と `?to=` は RFC 3339 形式(既定は直近 8 日)、`?limit=` は 1 から 1000(100)です。
+カメラのクリップを新しい順に返します。`?from=` と `?to=` は RFC 3339 形式で、既定は直近 8 日です。`?limit=` は 1 から 1000(100)です。
 
 ```json
 [{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
@@ -977,7 +977,7 @@ ONVIF カメラの映像を、ノード自身のディスクにクリップと�
   "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
 ```
 
-`kind` は `person`、`motion`、`manual`(要求されたもの)、`continuous` のいずれかです。`complete` は、書き込み中のクリップと、クラッシュやディスクの空き不足で途中で切れたクリップで false になり、止まった位置まで再生できます。
+`kind` は `person`、`motion`、`manual`(要求されたもの)、`continuous` のいずれかです。`complete` は、書き込み中のクリップで false になります。クラッシュやディスクの空き不足で途中で切れたクリップでも false になります。そのクリップは止まった位置まで再生できます。
 
 ### `GET /api/camera-clips/{clip}`
 
@@ -993,15 +993,15 @@ ONVIF カメラの映像を、ノード自身のディスクにクリップと�
 
 ## 無線モジュール
 
-Matter、Thread、Zigbee、Z-Wave 用のデバイス追加ウィザードです。RADIOS.md を参照してください。読み取りには `devices.read` が、ペアリングウィンドウの開閉には `devices.write` が必要です。新しいデバイスがプラントのネットワークに加わるためです。
+Matter、Thread、Zigbee、Z-Wave 用のデバイス追加ウィザードです。RADIOS.md を参照してください。読み取りには `devices.read` が必要です。ペアリングウィンドウの開閉には `devices.write` が必要です。新しいデバイスがプラントのネットワークに加わるためです。
 
 ### `GET /api/radios`
 
-接続されている無線モジュール、各プロトコルがいまペアリングできるか(できない場合はその理由)、ペアリングセッション、Matter ブリッジです。`--mcp-stdio` ヘルパーでは `{"running":false}` を返します。
+接続されている無線モジュールです。各プロトコルがいまペアリングできるか、できない場合はその理由を示します。ペアリングセッションと Matter ブリッジを一覧します。`--mcp-stdio` ヘルパーでは `{"running":false}` を返します。
 
 ### `POST /api/radios/pair`
 
-ペアリングウィンドウを開きます: `{"protocol":"matter","code":"..."}` または `{"protocol":"zigbee","seconds":120}`。セッションとともに `202` を返し、そのコントローラーがここで動いていなければ `503`、コードやプロトコルが不正なら `400` を返します。
+ペアリングウィンドウを開きます: `{"protocol":"matter","code":"..."}` または `{"protocol":"zigbee","seconds":120}`。セッションとともに `202` を返します。そのコントローラーがここで動いていなければ `503`。コードやプロトコルが不正なら `400`。
 
 ### `GET /api/radios/pair/{id}`
 
@@ -1540,7 +1540,7 @@ HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブロ
 
 ### `GET /api/energy/home`
 
-家庭のエネルギーを、指定した期間についてキロワット時で返します。系統から来た量とその費用、太陽光パネルが発電した量、バッテリーが受け取って戻した量、機器ごとの使用量です。期間は、サマリーと同じ `?period=` または `?from=&to=` です。その役割のメーターがなければ `solar_kwh` と `battery` は含まれません。
+家庭のエネルギーを、指定した期間についてキロワット時で返します。系統から来た量とその費用を示します。太陽光パネルが発電した量と、バッテリーが受け取って戻した量を示します。機器ごとの使用量を示します。期間は、サマリーと同じ `?period=` または `?from=&to=` です。その役割のメーターがなければ `solar_kwh` と `battery` は含まれません。
 
 ```json
 {"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
@@ -1883,7 +1883,7 @@ Home Assistant のバックアップを取り込みます。そのオートメ�
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-各項目にはステータスがあります。`ready` は正確で、HotLoop が持つエンティティだけを指します。`waiting` は正確ですが、HotLoop にまだないエンティティを指します。デバイスを追加してから、もう一度インポートしてください。`unsupported` は、一部に HotLoop での正確な対応物がないことを意味します。その部分は作られず、`reasons` がどの部分かを示します。`exists` は、インポートが作ったものではない同じ id のルールまたはスクリプトが HotLoop にあることを意味します。インポートは、人が書いたものを置き換えません。Home Assistant のバックアップではないファイル、パスワードなしで送られた保護済みバックアップ、開けないパスワードは `400`。
+各項目にはステータスがあります。`ready` は正確で、HotLoop が持つエンティティだけを指します。`waiting` は正確ですが、HotLoop にまだないエンティティを指します。デバイスを追加してから、もう一度インポートしてください。`unsupported` は、一部に HotLoop での正確な対応物がないことを意味します。その部分は作られず、`reasons` がどの部分かを示します。`exists` は、インポートが作ったものではない同じ id のルールまたはスクリプトが HotLoop にあることを意味します。インポートは、人が書いたものを置き換えません。Home Assistant のバックアップではないファイルは `400`。パスワードなしで送られた保護済みバックアップと、開けないパスワードも `400`。
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1903,13 +1903,13 @@ Home Assistant のバックアップを取り込みます。そのオートメ�
 
 ### `POST /api/scenes/capture`
 
-いまの家の状態をシーンとして保存します。名前を指定した各エンティティを、この瞬間の状態に戻すスクリプト `scene_<name>` です。ほかのスクリプトと同じく管理者専用です。
+いまの家の状態をシーンとして保存します。シーンはスクリプト `scene_<name>` です。名前を指定した各エンティティを、この瞬間の状態に戻します。ほかのスクリプトと同じく管理者専用です。
 
 ```json
 {"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
 ```
 
-照明(明るさ付きのオン、またはオフ)、スイッチ、ファン(速度付きのオン、またはオフ)、ロック、カバー、バルブ(開、閉、または位置)を元に戻します。`?dry_run=true` は `{"dry_run":true,"replaces":false,"script":{...}}` を返し、何も作りません。スクリプトとともに `201`、以前のキャプチャが作ったシーンを置き換えたときは `200` です。正確に戻せないもの(不明または利用できない状態、不良な読み取り、センサー)があると、シーン全体が `400` で拒否されるため、何かが黙って抜けたままシーンが実行されることはありません。その id のスクリプトが手書きなら `409`。スクリプトのボタンは、次にホームパックが実行されたときに Home 画面に入り([ホームパック](/ja/iot/home-pack/))、名前は実行するときに呼びかける言葉です。
+照明、スイッチ、ファン、ロック、カバー、バルブを元に戻します。照明とファンは、そのレベルでオンに、またはオフに戻ります。カバーとバルブは、開、閉、または位置に合わせた状態に戻ります。`?dry_run=true` は `{"dry_run":true,"replaces":false,"script":{...}}` を返し、何も作りません。スクリプトとともに `201`。以前のキャプチャが作ったシーンを置き換えたときは `200`。正確に戻せないものがあると、シーン全体が `400` で拒否されます。それは、不明または利用できない状態、不良な読み取り、センサーです。何かが黙って抜けたままシーンが実行されることはありません。その id のスクリプトが手書きなら `409`。スクリプトのボタンは、次にホームパックが実行されたときに Home 画面に入ります([ホームパック](/ja/iot/home-pack/))。名前は実行するときに呼びかける言葉です。
 
 ### `POST /api/scripts`
 

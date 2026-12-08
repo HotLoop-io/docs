@@ -41,9 +41,9 @@ Un medidor de electricidad tiene un `role`. Si se omite, es la red: lo que la ca
 | `battery_discharge` | lo que salió de la batería | De la batería |
 | `device` | lo que consumió un electrodoméstico (ponga al medidor su nombre) | Lo que usó cada dispositivo |
 
-Un role distinto de `grid` es solo para `electricity` y no lleva tarifa, así que la factura, el coste por unidad producida y el cargo por demanda siguen siendo los de la red. Los sensores de los medidores llevan el icono del rol, y `sensor.<meter>_today` es lo que muestran las pantallas de Home.
+Un rol distinto de `grid` es solo para `electricity` y no lleva tarifa. Así que la factura, el coste por unidad producida y el cargo por demanda siguen siendo los de la red. Los sensores de los medidores llevan el icono del rol. `sensor.<meter>_today` es lo que muestran las pantallas de Home.
 
-`GET /api/energy/home/{period}` (o `?period=`, o `?from=&to=`) responde con las palabras de un hogar, todo en kilovatios hora sea cual sea la unidad de cada medidor: `grid_kwh` y `grid_costs`, `solar_kwh` y `battery` (`charged_kwh`, `discharged_kwh`, `net_kwh`) solo cuando la casa tiene un medidor para ellos, y `devices` con el que más usó primero. La herramienta MCP es `get_home_energy`. La pantalla Energy muestra los mismos mosaicos, la tarjeta de un medidor solar, de batería o de dispositivo dice qué es, y el [paquete del hogar](/es/iot/home-pack/) construye una pantalla Home energy a partir de los medidores.
+`GET /api/energy/home/{period}` (o `?period=`, o `?from=&to=`) responde con las palabras de un hogar. Todo va en kilovatios hora sea cual sea la unidad de cada medidor. Trae `grid_kwh` y `grid_costs`. Trae `solar_kwh` y `battery` solo cuando la casa tiene un medidor para ellos. La batería tiene `charged_kwh`, `discharged_kwh` y `net_kwh`. Trae `devices` con el que más usó primero. La herramienta MCP es `get_home_energy`. La pantalla Energy muestra los mismos mosaicos. La tarjeta de un medidor solar, de batería o de dispositivo dice qué es. El [paquete del hogar](/es/iot/home-pack/) construye una pantalla Home energy a partir de los medidores.
 
 ## Cómo cuenta
 

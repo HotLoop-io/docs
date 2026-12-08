@@ -84,7 +84,7 @@ Seul le réplica qui détient le verrou de la découverte réseau écoute et son
 
 ## Sauvegardes
 
-`net_finds` et `net_finds_adapters` (les serveurs série, dans une table à part) figurent dans toutes les sauvegardes : ce qui a été entendu, et qui a accepté ou ignoré quoi. Les décisions sont ce que le réseau ne redit jamais.
+`net_finds` et `net_finds_adapters` figurent dans toutes les sauvegardes. Les serveurs série ont une table à part. Ils conservent ce qui a été entendu, et qui a accepté ou ignoré quoi. Les décisions sont ce que le réseau ne redit jamais.
 
 ## Comment c'est testé
 

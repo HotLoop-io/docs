@@ -84,7 +84,7 @@ Solo la réplica que tiene el bloqueo del descubrimiento de red escucha y sondea
 
 ## Copias de seguridad
 
-`net_finds` y `net_finds_adapters` (los servidores serie, en una tabla propia) están en todas las copias de seguridad: lo que se oyó y quién aceptó o ignoró qué. Las decisiones son lo que la red no vuelve a decir.
+`net_finds` y `net_finds_adapters` están en todas las copias de seguridad. Los servidores serie tienen una tabla propia. Guardan lo que se oyó y quién aceptó o ignoró qué. Las decisiones son lo que la red no vuelve a decir.
 
 ## Cómo se prueba
 
