@@ -17,7 +17,7 @@ Plus que les gens ne l'imaginent, pour que la ligne soit claire pour tout le mon
 
 ## Se mettre en place
 
-EmberNet, Gold Licensee de HotLoop, empaquette HotLoop et prépare votre licence. Écrivez à [info@hotloop.ai](mailto:info@hotloop.ai). Dites-nous ce que vous voulez exécuter, sur combien de machines et où, et nous vous mettrons en règle avec la licence qui convient.
+EmberNet, la plateforme de déploiement de référence de HotLoop, empaquette HotLoop et prépare votre licence. Écrivez à [info@hotloop.ai](mailto:info@hotloop.ai). Dites-nous ce que vous voulez exécuter, sur combien de machines et où, et nous vous mettrons en règle avec la licence qui convient.
 
 ## Plateformes partenaires
 

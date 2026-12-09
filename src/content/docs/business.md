@@ -17,7 +17,7 @@ More than people expect, so the line is clear for everyone. If a business or any
 
 ## Getting set up
 
-EmberNet, HotLoop's Gold Licensee, packages HotLoop and sets up your license. Email [info@hotloop.ai](mailto:info@hotloop.ai). Tell us what you want to run, on how many machines, and where, and we'll set you up with the right license for it.
+EmberNet, HotLoop's premier deployment platform, packages HotLoop and sets up your license. Email [info@hotloop.ai](mailto:info@hotloop.ai). Tell us what you want to run, on how many machines, and where, and we'll set you up with the right license for it.
 
 ## Partner platforms
 

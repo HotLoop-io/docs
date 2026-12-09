@@ -17,7 +17,7 @@ Rộng hơn người ta nghĩ, để ranh giới rõ ràng với mọi người.
 
 ## Chuẩn bị
 
-EmberNet, Gold Licensee của HotLoop, đóng gói HotLoop và thiết lập giấy phép cho bạn. Hãy gửi email tới [info@hotloop.ai](mailto:info@hotloop.ai). Cho chúng tôi biết bạn muốn chạy gì, trên bao nhiêu máy và ở đâu, chúng tôi sẽ chuẩn bị giấy phép phù hợp.
+EmberNet, nền tảng triển khai hàng đầu của HotLoop, đóng gói HotLoop và thiết lập giấy phép cho bạn. Hãy gửi email tới [info@hotloop.ai](mailto:info@hotloop.ai). Cho chúng tôi biết bạn muốn chạy gì, trên bao nhiêu máy và ở đâu, chúng tôi sẽ chuẩn bị giấy phép phù hợp.
 
 ## Nền tảng đối tác
 
