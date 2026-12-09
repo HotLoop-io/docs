@@ -2,14 +2,14 @@
   "repos": {
     "hotloop": {
       "slug": "HotLoop-io/hotloop",
-      "ref": "v4.26.3",
-      "sha": "fb8c93bf4cd38ae1b4833f6a4766bcba5dd4a80d",
+      "ref": "v4.26.5",
+      "sha": "70695498df125345b0319f5c5ee58d6716b1bca6",
       "release": {
-        "tag": "v4.26.3",
-        "version": "4.26.3",
+        "tag": "v4.26.5",
+        "version": "4.26.5",
         "prerelease": false,
         "publishedAt": null,
-        "sha": "f5fcd0e37342651e53a455168af3ce5625a0748d"
+        "sha": "11b37788b1bcf521ad4d5173ee0026baceb0639a"
       }
     },
     "flow": {
@@ -1543,6 +1543,17 @@
       "status": "released",
       "repo": "hotloop",
       "source": "docs/releases/4.26.3.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-26-5",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.26.5 release notes",
+      "label": "4.26.5",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.26.5.md",
       "release": true
     },
     {

@@ -5,10 +5,11 @@ sidebar:
   label: "Alle Core-Versionen"
 ---
 
-HotLoop IoT, Edge, Gateway und Edge Relay sind eine Codebasis und erscheinen zusammen aus einem Tag, also gibt es einen Satz Versionshinweise für alle vier, und das ist dieser. Die neueste ist 4.26.3. Dieselben Hinweise stehen auf [hotloop.io](https://hotloop.io/releases/core/), mit dem Datum, an dem jede erschien. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigenen, im [Index der Versionshinweise](/de/releases/).
+HotLoop IoT, Edge, Gateway und Edge Relay sind eine Codebasis und erscheinen zusammen aus einem Tag, also gibt es einen Satz Versionshinweise für alle vier, und das ist dieser. Die neueste ist 4.26.5. Dieselben Hinweise stehen auf [hotloop.io](https://hotloop.io/releases/core/), mit dem Datum, an dem jede erschien. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigenen, im [Index der Versionshinweise](/de/releases/).
 
 Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hinweis, der als „kommt in der nächsten Version" markiert ist, beschreibt eine Version, die noch nicht erschienen ist, also ist nichts davon in dem, was Sie installiert haben.
 
+- [Versionshinweise: HotLoop core 4.26.5](/de/releases/hotloop-4-26-5/)
 - [Versionshinweise: HotLoop core 4.26.3](/de/releases/hotloop-4-26-3/)
 - [Versionshinweise: HotLoop core 4.25.7](/de/releases/hotloop-4-25-7/)
 - [Versionshinweise: HotLoop core 4.25.6](/de/releases/hotloop-4-25-6/)
