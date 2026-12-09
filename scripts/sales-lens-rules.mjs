@@ -962,6 +962,7 @@ add('iot/api',
   { sub: [ws("Setting a camera to record, asking for a clip and removing one is `devices.write`."), "Setting a camera to record is `devices.write`. So is asking for a clip, and removing one."] },
   { sub: [ws("`max_gb` is 20, the most this camera's clips take on the disk, and the oldest go first."), "`max_gb` is 20. It is the most this camera's clips take on the disk, and the oldest go first."] });
 add('releases/hotloop-4-26-5',
+  { sub: [ws("4.26.5 is the multi-arch build of 4.26.3: the same code, built for"), "4.26.5 is the multi-arch build of 4.26.3. It is the same code, built for"] },
   { sub: [ws("4.26.4, the first try, never published: its test job ran the browser tests four minutes past their limit on a slower runner. They now have a limit of their own. Read"), "Read"] },
   { sub: [/\[4\.26\.3\]\(https:\/\/github\.com\/HotLoop-io\/hotloop\/releases\/tag\/v4\.26\.3\)/g, '[4.26.3](/releases/hotloop-4-26-3/)'] },
 );
