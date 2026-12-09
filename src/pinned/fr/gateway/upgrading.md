@@ -1,11 +1,11 @@
 ---
 title: "Mettre à niveau HotLoop Gateway vers {{hotloop}}"
-description: "Mettez à niveau HotLoop Gateway depuis toute version. Sept parcours : helm upgrade simple, cinq migrations ajoutées, passage à PostgreSQL 17."
+description: "Mettez à niveau HotLoop Gateway depuis toute version. Huit parcours : helm upgrade simple, migrations ajoutées, passage à PostgreSQL 17."
 sidebar:
   label: "Mise à niveau"
 ---
 
-Sept chemins vers {{hotloop}}, et ils n'ont rien en commun. Depuis 4.24.7, c'est un simple `helm upgrade` qui ajoute deux migrations et active la connexion X.509 du serveur OPC UA. Depuis 4.22.1, c'est un simple `helm upgrade` qui ajoute cinq tables et colonnes et monte l'hôte en lecture seule pour la santé de la machine, donc vérifiez votre profil Pod Security. Depuis 4.18.11, c'est un simple `helm upgrade`, mais deux choses changent ce que fait une usine en marche, alors lisez-les d'abord. Depuis 4.18.10, le moteur de base de données change sous vos pieds, et mieux vaut le savoir avant que cela arrive. Depuis 4.17.0, c'est un simple `helm upgrade`, avec quelques valeurs par défaut qui ont bougé. Depuis 4.16.0, on passe d'abord par 4.17.0, et ensuite un nouveau Secret fait autant partie des données de votre usine que la base de données. Depuis 4.3.1, c'est un chart renommé qu'un simple `helm upgrade` ne peut pas toucher, et on passe par 4.16.0 et 4.17.0 en chemin. Les notes de version couvrent un saut à la fois, et aucune ne couvre le saut par-dessus une version, donc cette page ne promet pas que cela fonctionne. Trouvez le chemin qui est le vôtre et lisez-le en entier avant de toucher une usine en marche.
+Huit chemins vers {{hotloop}}, et ils n'ont rien en commun. Depuis 4.25.7, c'est un simple `helm upgrade`. Il ajoute quatre migrations et un volume d'enregistrements. Le volume ne fait rien tant qu'une caméra n'est pas configurée pour enregistrer. Depuis 4.24.7, c'est un simple `helm upgrade` qui ajoute deux migrations et active la connexion X.509 du serveur OPC UA. Depuis 4.22.1, c'est un simple `helm upgrade` qui ajoute cinq tables et colonnes et monte l'hôte en lecture seule pour la santé de la machine, donc vérifiez votre profil Pod Security. Depuis 4.18.11, c'est un simple `helm upgrade`, mais deux choses changent ce que fait une usine en marche, alors lisez-les d'abord. Depuis 4.18.10, le moteur de base de données change sous vos pieds, et mieux vaut le savoir avant que cela arrive. Depuis 4.17.0, c'est un simple `helm upgrade`, avec quelques valeurs par défaut qui ont bougé. Depuis 4.16.0, on passe d'abord par 4.17.0, et ensuite un nouveau Secret fait autant partie des données de votre usine que la base de données. Depuis 4.3.1, c'est un chart renommé qu'un simple `helm upgrade` ne peut pas toucher, et on passe par 4.16.0 et 4.17.0 en chemin. Les notes de version couvrent un saut à la fois, et aucune ne couvre le saut par-dessus une version, donc cette page ne promet pas que cela fonctionne. Trouvez le chemin qui est le vôtre et lisez-le en entier avant de toucher une usine en marche.
 
 :::caution[Depuis 4.20.2 ou plus ancien : un client OPC UA en Basic256 n'arrive plus à se connecter]
 4.21.0 a désactivé `Basic128Rsa15` et `Basic256` par défaut, aussi bien sur les mises à niveau que sur les nouvelles installations. Le serveur ne les liste plus et refuse un client qui en demande un par son nom. Vérifiez si l'un de vos clients OPC UA (la connexion d'Ignition l'indique) ne parle rien de plus récent que `Basic256`, et faites-le passer à `Basic256Sha256`. S'il ne peut pas, `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES=true` (chart `opcuaServer.allowDeprecatedPolicies: true`) rétablit les deux, et le serveur l'indique au démarrage. 4.21.0 ajoute aussi la migration 0027, une nouvelle table, donc la mise à niveau est par ailleurs un simple `helm upgrade`. Le contrôle de la version a démarré 4.20.2 sur le schéma migré et cela a fonctionné, donc la table n'est pas une raison pour qu'un retour arrière soit risqué.
@@ -14,6 +14,12 @@ Sept chemins vers {{hotloop}}, et ils n'ont rien en commun. Depuis 4.24.7, c'est
 :::note[Les anciens charts se récupèrent par URL]
 L'index du dépôt de charts garde les charts du Gateway jusqu'à 4.16.0, donc `hotloop/hotloop --version 4.17.0` se résout, et les archives sont aussi servies par URL. Les commandes ci-dessous pour 4.16.0 et 4.17.0 désignent le chart par son URL, comme `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`, et cela marche dans les deux cas. IoT et Edge commencent à 4.18.10.
 :::
+
+## Mise à niveau depuis 4.25.7
+
+Un simple `helm upgrade`, et rien de ce qui est déjà sur la machine ne change. Quatre migrations s'exécutent au premier démarrage, et chacune ne fait qu'ajouter. Ce sont `0033_protocol_definitions` et `0034_energy_role`. Ce sont aussi `0035_camera_recording` et `0036_net_finds_adapters`. Aucun nouveau Secret et aucune valeur par défaut modifiée.
+
+- **Les charts ajoutent un volume d'enregistrements.** `recordings.persistence` vaut 50Gi par défaut. Il ne fait rien tant qu'une caméra n'est pas configurée pour enregistrer.
 
 ## Mettre à niveau depuis 4.24.7
 

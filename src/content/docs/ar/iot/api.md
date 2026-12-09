@@ -3,10 +3,6 @@ title: "واجهة HTTP البرمجية"
 description: "كل استدعاء يردّ عليه HotLoop عبر HTTP، وما يحتاجه وما يقبله وما يعيده. واجهة الويب لا تستخدم شيئاً غيره."
 ---
 
-:::note[ما هو قادم]
-تغطي هذه الصفحة أيضًا بعض الأمور الأحدث من HotLoop core 4.25.7، وهو آخر إصدار. قد لا يكون جزء منها موجودًا فيما ثبّتّه. تذكر [ملاحظات الإصدار](/ar/releases/) ما الذي تغيّر.
-:::
-
 كل استدعاء يجيب عنه Gateway عبر HTTP، وما يحتاجه، وما يقبله، وما يعيده. واجهة الويب لا تستخدم شيئًا غير ذلك: لا توجد واجهة برمجية خاصة خلف الشاشات، فكل ما تستطيع الواجهة فعله يستطيع سكربت فعله بالاستدعاءات نفسها والصلاحيات نفسها.
 
 تُفحص هذه الصفحة مقابل الشيفرة. لذلك فإن قائمة المسارات ومن يحق له استدعاؤها ليست وصفًا لواجهة برمجية كما كانت يومًا. أُخذت أشكال الطلبات والاستجابات أدناه من Gateway قيد التشغيل؛ والاختبارات لا تفحصها، فإذا غيّرت معالجًا فغيّر قسمه هنا أيضًا.
@@ -244,6 +240,9 @@ HTTP/1.1 403 Forbidden
 | `POST` | `/api/protocols/defs` | `protocols.write` | all |
 | `POST` | `/api/protocols/defs/check` | `protocols.read` | all |
 | `POST` | `/api/protocols/defs/import` | `protocols.write` | all |
+| `GET` | `/api/protocols/catalogue` | `protocols.read` | all |
+| `POST` | `/api/protocols/catalogue/install` | `protocols.write` | all |
+| `POST` | `/api/protocols/ai/draft` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}` | `protocols.read` | all |
 | `DELETE` | `/api/protocols/defs/{id}` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}/bundle` | `protocols.read` | all |
@@ -278,6 +277,21 @@ HTTP/1.1 403 Forbidden
 | `GET` | `/api/unifi-protect/{id}/cameras/{camera}/snapshot` | `devices.read` | all |
 | `GET` | `/api/onvif/{id}/profiles/{profile}/snapshot` | `devices.read` | all |
 | `POST` | `/api/onvif/discover` | `devices.write` | all |
+| `GET` | `/api/cameras` | `devices.read` | all |
+| `GET` | `/api/cameras/{id}/recording` | `devices.read` | all |
+| `PUT` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `DELETE` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `POST` | `/api/cameras/{id}/record` | `devices.write` | all |
+| `GET` | `/api/cameras/{id}/clips` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
+| `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/radios` | `devices.read` | all |
+| `POST` | `/api/radios/pair` | `devices.write` | all |
+| `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
+| `DELETE` | `/api/radios/pair/{id}` | `devices.write` | all |
+| `GET` | `/api/radios/stacks/{protocol}/quadlet` | `devices.read` | all |
+| `GET` | `/api/radios/stacks/{protocol}/kubernetes` | `devices.read` | all |
 | `GET` | `/api/discovery` | `devices.read` | all |
 | `GET` | `/api/discovery/{source}/{key}` | `devices.read` | all |
 | `POST` | `/api/discovery/{source}/{key}/accept` | `devices.write` | all |
@@ -329,6 +343,8 @@ HTTP/1.1 403 Forbidden
 | `DELETE` | `/api/energy/meters/{id}` | `energy.write` | all |
 | `GET` | `/api/energy/summary` | `energy.read` | all |
 | `GET` | `/api/energy/summary/{period}` | `energy.read` | all |
+| `GET` | `/api/energy/home` | `energy.read` | all |
+| `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
@@ -384,6 +400,7 @@ HTTP/1.1 403 Forbidden
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
 | `GET` | `/api/scripts/{id}` | `scripts.read` | all |
@@ -632,7 +649,7 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.25.7"
+  "version": "4.26.3"
 }
 ```
 
@@ -677,6 +694,18 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 ### `GET /api/protocols/defs/{id}/bundle`
 
 التعريف في ملف حزمة (`hotloop-protocol/1`)، مع التوقيع الذي ثُبّت به، لعقدة أخرى أو لمراجعة App Store في EmberNet. `?version=` لنسخة أقدم.
+
+### `GET /api/protocols/catalogue`
+
+مكتبة البروتوكولات في EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. لكل إدخال `id` و`version` و`label` و`description` و`transport` و`port` و`vectors` و`script` و`docs` و`state`. و`state` هي `included` أو `installed` أو `update` أو `available`. وتعني `included` أنه يأتي مع HotLoop هذا. وتعني `update` أن في المتجر إصدارًا أحدث من هذه العقدة. ويبيّن الحقلان `have` و`haveOrigin` ما لدى هذه العقدة. تقرأ العقدة `https://hotloop.io/protocols/index.json` أو العنوان في `HOTLOOP_PROTOCOL_CATALOGUE`. `503` عند تعذّر الوصول.
+
+### `POST /api/protocols/catalogue/install`
+
+`{"id": "...", "version": "..."}` (الإصدار اختياري؛ والافتراضي هو الأحدث). للمسؤولين فقط. تجلب حزمة الإدخال. وتتحقق من مجموعها الاختباري مقابل الفهرس. وتتحقق من توقيعها ML-DSA-87 مقابل الموقِّعين الموثوق بهم (مفتاح المتجر مدمج). وتخزّن الحزمة بوصفها `signed` مع فحوص المتجهات نفسها التي تجري عند الحفظ. `400` لحزمة بلا توقيع أو بتوقيع خاطئ. و`409` لتعريف يأتي مع HotLoop هذا أو لإصدار مخزَّن أصلًا. و`404` لإدخال لا يملكه الكتالوج. و`503` عند تعذّر الوصول إلى الكتالوج.
+
+### `POST /api/protocols/ai/draft`
+
+منشئ التعريفات بالذكاء الاصطناعي. نموذج multipart يحمل `document` (ملف PDF أو نصي) أو `text`. وفيه `hint` اختياري (ما هو الجهاز). للمسؤولين فقط. تقرأ العقدة المستند. وتطلب تعريفًا من النموذج. ويأتي النموذج من ثلاثة إعدادات. هي `HOTLOOP_AI_KEY` (أو `HOTLOOP_AI_KEY_FILE`) و`HOTLOOP_AI_BASE_URL` و`HOTLOOP_AI_MODEL`. والعنوان الأساسي هو أي واجهة API متوافقة مع OpenAI، وافتراضيها واجهة DeepInfra. وتشغّل كل فحص وكل متجه اختبار تحمله المسودة. وتعيد إلى النموذج ما أخفق حتى ثلاث مرات. تعيد `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: آخر مسودة، سواء نجحت أم لا. لا يُحفظ شيء. `503` حين لا يكون هناك مفتاح مضبوط.
 
 ### `POST /api/protocols/console`
 
@@ -906,6 +935,89 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 ### `POST /api/onvif/discover`
 
 يستكشف الشبكة بحثًا عن كاميرات ONVIF (WS-Discovery، استكشاف بالبث المتعدد من كل واجهة) ويردّ بـ `{"cameras":[...]}` تضم كل كاميرا ردّت: `endpoint` الخاص بها و`xaddrs` و`address` الذي تُضاف به، و`name` و`hardware` و`location` و`profiles` التي تذكرها scopes الخاصة بها. و`?wait=` هو عدد الثواني التي يُنصَت فيها، من 1 إلى 15، والافتراضي 3. لا يضيف شيئًا؛ إذ يضيف شخص الكاميرا كجهاز بالبروتوكول `onvif`.
+
+## تسجيل الكاميرات
+
+صورة كاميرا ONVIF محفوظة على قرص العقدة نفسها على هيئة مقاطع، مع مدة احتفاظ. وأحداث الحركة والأشخاص تبدأ المقاطع. القراءة هي `devices.read`. أما ضبط كاميرا على التسجيل فهو `devices.write`. وكذلك طلب مقطع وإزالة مقطع. تجد طريقة العمل في [كاميرات ONVIF](/ar/iot/onvif/#التسجيل-على-العقدة).
+
+### `GET /api/cameras`
+
+كل كاميرا مضبوطة على التسجيل، مع إعداداتها وما يفعله مسجّلها.
+
+```json
+[{"device_id":"porch-cam","enabled":true,"mode":"events","pre_seconds":5,"post_seconds":10,"segment_seconds":60,"retention_days":14,"max_gb":20,
+  "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
+```
+
+تكون `status.state` إحدى `recording` أو `connecting` أو `waiting` أو `error` أو `disabled`. وتعني `waiting` أن الكاميرا ليست جهازًا متصلًا بعد. ويأتي `error` مع `error` تبيّن السبب. ويبيّن `status.active` الأحداث التي تعلنها الكاميرا الآن.
+
+### `GET /api/cameras/{id}/recording`
+
+إعدادات كاميرا واحدة وحالتها. `404` لكاميرا غير مضبوطة على التسجيل.
+
+### `PUT /api/cameras/{id}/recording`
+
+تسجّل كاميرا، أو تغيّر طريقة التسجيل. يجب أن يكون الجهاز جهاز ONVIF. وإلا `400`، و`404` لجهاز غير موجود. كل شيء عدا الكاميرا اختياري. `profile` هو رمز ملف ONVIF، وإن حُذف فهو أكبر صورة H.264 أو H.265. و`enabled` هي true. و`mode` هو `events` أو `continuous`. و`pre_seconds` هي 5، حتى 30. و`post_seconds` هي 10، حتى 600. و`segment_seconds` هي 60، للتسجيل المستمر. و`retention_days` هي 14. و`max_gb` هي 20. هي أكبر ما تشغله مقاطع هذه الكاميرا على القرص، وتذهب الأقدم أولًا. تظهر حسّاسات الحركة والأشخاص للكاميرا فورًا.
+
+### `DELETE /api/cameras/{id}/recording`
+
+يوقف تسجيل الكاميرا. تبقى مقاطعها حتى تنتهي مدة احتفاظها.
+
+### `POST /api/cameras/{id}/record`
+
+يطلب مقطعًا الآن. طوله `?seconds=` أو `{"seconds":n}`، من 1 إلى 600، والافتراضي 30. `202`. `400` حين لا تكون الكاميرا مضبوطة على التسجيل.
+
+### `GET /api/cameras/{id}/clips`
+
+مقاطع الكاميرا، الأحدث أولًا. `?from=` و`?to=` بصيغة RFC 3339، وآخر ثمانية أيام افتراضيًا. و`?limit=` من 1 إلى 1000 (100).
+
+```json
+[{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
+  "started_at":"2026-12-06T19:40:56Z","ended_at":"2026-12-06T19:41:31Z","bytes":18874368,"complete":true,"seconds":35,
+  "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
+```
+
+قيمة `kind` هي `person` أو `motion` أو `manual` (بطلب) أو `continuous`. وتكون `complete` false للمقطع الذي يُكتب حاليًا. وتكون false أيضًا للمقطع الذي قطعه انهيار أو امتلاء القرص. ويُشغَّل ذلك المقطع حتى الموضع الذي توقف عنده.
+
+### `GET /api/camera-clips/{clip}`
+
+مقطع واحد كما تعرضه القائمة. `404` لمقطع مجهول.
+
+### `GET /api/camera-clips/{clip}/video`
+
+المقطع بصيغة `video/mp4`. ويدعم `Range` ليتمكن مشغّل المتصفح من التنقّل. `404` حين لا يكون الملف على العقدة بعد الآن.
+
+### `DELETE /api/camera-clips/{clip}`
+
+يزيل مقطعًا وملفه. `400` لمقطع لا يزال قيد الكتابة.
+
+## أجهزة الراديو
+
+معالج إضافة الأجهزة لـ Matter وThread وZigbee وZ-Wave. انظر RADIOS.md. تحتاج القراءة إلى `devices.read`. أما فتح نافذة الاقتران أو إغلاقها فيحتاج إلى `devices.write`. فهي تُدخل جهازًا جديدًا إلى شبكات المصنع.
+
+### `GET /api/radios`
+
+أجهزة الراديو الموصولة. تقول هل يستطيع كل بروتوكول الاقتران الآن، ولماذا لا. وتعرض جلسات الاقتران وجسر Matter. وفي مساعد `--mcp-stdio` تجيب `{"running":false}`.
+
+### `POST /api/radios/pair`
+
+يفتح نافذة اقتران: `{"protocol":"matter","code":"..."}` أو `{"protocol":"zigbee","seconds":120}`. يجيب `202` مع جلسة. و`503` حين لا يعمل ذلك المتحكّم هنا. و`400` لرمز أو بروتوكول خاطئ.
+
+### `GET /api/radios/pair/{id}`
+
+جلسة واحدة: `waiting` أو `joined` أو `failed` أو `closed`، مع رسالتها وما انضمّ. `404` لجلسة لا يعرفها HotLoop.
+
+### `DELETE /api/radios/pair/{id}`
+
+يغلق النافذة مبكرًا، على الراديو أيضًا، ويجيب بالجلسة.
+
+### `GET /api/radios/stacks/{protocol}/quadlet`
+
+وحدة Podman Quadlet لمتحكّم ذلك البروتوكول، كنص عادي. ولمتحكّم يحتاج إلى راديو، يسمّي `radio=/dev/ttyACM0` الجهاز التسلسلي.
+
+### `GET /api/radios/stacks/{protocol}/kubernetes`
+
+المتحكّم نفسه كملف manifest لـ k3s. القيمة الافتراضية لـ `namespace=` هي `hotloop`.
 
 ## اكتشاف MQTT
 
@@ -1397,6 +1509,8 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 
 ينشئ عدّادًا. `id` أحرف صغيرة وأرقام و`-` و`_`. `kind` هو `electricity` أو `gas` أو `water` أو `air` أو `heat` أو `production`. `mode` هو `counter` (وسم تراكمي: ما استُهلك هو مقدار ما تحرّك، مضروبًا في `factor`) أو `power` (معدّل: ما استُهلك هو المعدّل في المدة التي استمر فيها، مع `power_unit` وهي `W` أو `kW` أو `MW`، و`unit` وهي `Wh` أو `kWh` أو `MWh`). `source` هو الوسم. `tariff` هو `price` ثابت لكل وحدة مع `currency` اختيارية، و`bands` اختيارية (`from` و`to` على ربع ساعة، و`days`، و`price`) لتعرفة بحسب أوقات الاستخدام؛ وعدّاد الإنتاج ليس له شيء منها. وعدّاد الكهرباء بوحدة `Wh` أو `kWh` أو `MWh` يمكن أن يكون له أيضًا `demand_price` في التعرفة: ما يكلّفه كيلوواط واحد من أعلى ربع ساعة له في نافذة. وإن حُذف `enabled` فهو `true`. `201` مع `{"meter": {...}, "warnings": []}`. `400` يقول ما الخطأ: الوسم غير موجود أو ليس رقمًا، أو نطاق ليس على ربع ساعة، أو عدّاد قدرة له معامل. `409` لمعرّف مأخوذ.
 
+يمكن أيضًا أن يحمل عدّاد الكهرباء `role` (`grid` وهو الافتراضي، أو `solar` أو `battery_charge` أو `battery_discharge` أو `device`). `grid` وحده له تعرفة؛ وتُرفض التعرفة على أي دور آخر (`400`).
+
 ### `GET /api/energy/meters/{id}`
 
 عدّاد واحد، كما تعرضه القائمة. `404` لعدّاد غير معروف.
@@ -1423,6 +1537,21 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 `coverage` هي حصة النافذة حتى الآن التي تدعمها القراءات. لا تُجمع التكاليف بعملتين أبدًا، ولذلك يوجد صف `per_unit` لكل عملة. و`cost_per_unit` هي `null` حين لم يُصنع شيء (`reason` هي `nothing_made`) أو حين صُنعت أشياء ولم يعدّ أي عدّاد له سعر استهلاكًا بعد (`nothing_counted`): هذا ليس جوابًا، وليس صفرًا.
 
 العدّاد الذي له `demand_price` فيه `demand` في صفه: `peak_kw` (أعلى ربع ساعة في النافذة، بعدد الكيلوواط الذي بلغه في المتوسط)، و`peak_at` (متى بدأ)، و`peak_covered_seconds` (كم من ذلك الربع ساعة قُرئ؛ وما دون 900 تكون الذروة مقدَّرة بأقل من حقيقتها)، و`cost` (الذروة مضروبة في السعر). ويبقى `cost` الخاص بالصف ما كلّفته الطاقة؛ أما `costs` و`per_unit` فتشمل رسم الطلب.
+
+### `GET /api/energy/home`
+
+طاقة منزل خلال نافذة زمنية بالكيلوواط ساعة. تقول ما جاء من الشبكة وكلفته. وتقول ما أنتجته الألواح الشمسية، وما أخذته البطارية وأعادته. وتقول ما استهلكه كل جهاز. النافذة هي `?period=` أو `?from=&to=` كما في الملخص. تُحذف `solar_kwh` و`battery` حين لا يكون لأي عدّاد ذلك الدور.
+
+```json
+{"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
+ "grid_costs":[{"currency":"USD","cost":1.68}],"solar_kwh":11.2,
+ "battery":{"charged_kwh":3,"discharged_kwh":1,"net_kwh":2},
+ "devices":[{"meter":"dryer","name":"Dryer","kwh":2.5,"estimated":false}],"devices_kwh":2.5,"estimated":false}
+```
+
+### `GET /api/energy/home/{period}`
+
+الشيء نفسه، مع وضع الفترة في المسار.
 
 ### `GET /api/energy/summary/{period}`
 
@@ -1748,13 +1877,13 @@ ISA-18.2: التفعيل والإقرار والعودة إلى الوضع ال�
 
 ### `POST /api/import/home-assistant`
 
-جسم الطلب هو النسخة الاحتياطية، ملف `.tar` الذي ينتجه Home Assistant. أرسله كما هو (`Content-Type: application/x-tar`، حتى 4 GiB). يحتاج إلى `automations.write` و`scripts.write` معًا، أي مسؤولًا. لا يُنشأ شيء. `200` مع الرمز والخطة:
+جسم الطلب هو النسخة الاحتياطية، ملف `.tar` الذي ينشئه Home Assistant. أرسله كما هو (`Content-Type: application/x-tar`، حتى 4 GiB). تُفتح النسخة التي حماها Home Assistant بكلمة مرور بتلك الكلمة في ترويسة `X-Backup-Password`. وتُستخدم كلمة المرور لقراءة الملف ولا تُحفظ في أي مكان. تحتاج إلى `automations.write` و`scripts.write` معًا، أي مسؤولًا. لا يُنشأ شيء. `200` مع الرمز والخطة:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-لكل عنصر حالة. `ready` دقيق ولا يسمّي إلا كيانات لدى HotLoop. `waiting` دقيق، لكنه يسمّي كيانًا ليس لدى HotLoop بعد: أضف الجهاز واستورد من جديد. `unsupported` يعني أن جزءًا منه لا نظير دقيقًا له في HotLoop. لا يُنشأ منه شيء، و`reasons` تقول أي جزء. `exists` يعني أن لدى HotLoop قاعدة أو سكربتًا بهذا المعرّف لم ينشئه استيراد. الاستيراد لا يستبدل ما كتبه إنسان. `400` لملف ليس نسخة احتياطية من Home Assistant، أو نسخة محمية بكلمة مرور.
+لكل عنصر حالة. `ready` دقيقة ولا تسمّي إلا كيانات يملكها HotLoop. `waiting` دقيقة، لكنها تسمّي كيانًا لا يملكه HotLoop بعد: أضف الجهاز واستورد مرة أخرى. `unsupported` تعني أن جزءًا منه لا نظير دقيقًا له في HotLoop. لا يُنشأ شيء من ذلك، و`reasons` تبيّن أي جزء. `exists` تعني أن لدى HotLoop قاعدة أو سكربتًا بهذا المعرّف لم ينشئه استيراد. الاستيراد لا يستبدل ما كتبه شخص. `400` لملف ليس نسخة Home Assistant. و`400` لنسخة محمية أُرسلت بلا كلمة مرور، ولكلمة مرور لا تفتحها.
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1771,6 +1900,16 @@ ISA-18.2: التفعيل والإقرار والعودة إلى الوضع ال�
 ```json
 [{"id":"cip_cycle","name":"CIP cycle","fields":[{"name":"minutes","type":"number","required":true,"min":1,"max":60,"unit":"min"}],"sequence":[{"type":"call_service","params":{"entityId":"switch.cip_pump","service":"switch.turn_on"}}],"mode":"skip","createdAt":"2026-09-28T10:00:00Z","updatedAt":"2026-09-28T10:00:00Z","lastRun":"2026-09-28T10:05:00Z","lastStatus":"succeeded","runCount":3,"running":0}]
 ```
+
+### `POST /api/scenes/capture`
+
+يحفظ حال المنزل الآن كمشهد. المشهد سكربت `scene_<name>`. يعيد كل كيان مسمّى إلى ما هو عليه في هذه اللحظة. للمسؤولين فقط، كأي سكربت.
+
+```json
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+يعيد الأضواء والمفاتيح والمراوح والأقفال والأغطية والصمامات. تعود الأضواء والمراوح مضاءة بمستواها أو مطفأة. وتعود الأغطية والصمامات مفتوحة أو مغلقة أو عند موضع. يجيب `?dry_run=true` بـ `{"dry_run":true,"replaces":false,"script":{...}}` ولا ينشئ شيئًا. `201` مع السكربت. و`200` حين استبدل مشهدًا أنشأته لقطة سابقة. أي شيء لا يمكن إعادته بدقة يجعل المشهد كله يُرفض بـ `400`. ذلك هو حالة مجهولة أو غير متاحة، أو قراءة سيئة، أو حسّاس. ولا يعمل مشهد أبدًا وقد سقط منه شيء بصمت. `409` حين كُتب سكربت بذلك المعرّف يدويًا. يذهب زر السكربت إلى شاشة Home في المرة التالية التي تعمل فيها حزمة المنزل ([حزمة المنزل](/ar/iot/home-pack/)). واسمه هو ما يقوله أحدهم لتشغيله.
 
 ### `POST /api/scripts`
 

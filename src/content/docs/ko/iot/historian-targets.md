@@ -18,6 +18,8 @@ HotLoop이 기록하는 데이터베이스:
 | InfluxDB 2 및 3 | InfluxDB 2.9.1과 InfluxDB 3 Core 3.12.0 | [아래](#influxdb-2-및-3) |
 | MySQL 및 MariaDB | MySQL 26.7.0과 MariaDB 13.0.2 | [아래](#mysql-및-mariadb) |
 | Kafka API (이벤트 스트림) | Apache Kafka 4.4.0과 Redpanda 26.2.6 | [아래](#kafka-api-이벤트-스트림) |
+| Amazon S3 및 S3 호환 저장소 | Garage 2.4.1(자체 리전으로 서명). Amazon S3 자체는 다음 차례 | [아래](#amazon-s3-및-s3-호환-저장소) |
+| Azure Event Hubs 및 Microsoft Fabric Eventstream | Apache Kafka 4.4.0과 해당 서비스의 로그인. Azure 서비스 자체는 다음 차례 | [아래](#azure-event-hubs-및-microsoft-fabric) |
 
 ## 대상 추가
 
@@ -229,6 +231,45 @@ CREATE TABLE hotloop_history (
 - 이벤트는 실시간 피드입니다. 따라잡을 이력이 없으므로 브로커가 없는 동안이나 버퍼가 가득 찬 뒤에 생성된 이벤트는 손실되며, 대상의 상태가 이를 집계하고(`eventsLost`) 설정 카드에 표시됩니다.
 - 쓰기 도중 브로커가 사라지면 25초 안에 대상이 **중단** 상태가 되고, 그 쓰기에 들어 있던 측정값은 보내야 할 것으로 남습니다. (franz-go는 도착하지 않았음을 증명할 수 없는 쓰기를 영원히 기다리게 되므로 HotLoop은 포기하게 두며, 그래서 중복이 생길 수 있습니다.)
 - 브로커가 절대 받지 않을 측정값(메시지 크기 한도 초과)은 단독으로 거부되고 집계되며 시스템 로그에 이름이 남고, 같은 배치의 나머지는 그대로 나갑니다.
+
+## Azure Event Hubs 및 Microsoft Fabric
+
+Azure Event Hubs로, 그리고 사용자 지정 엔드포인트를 통해 Microsoft Fabric Eventstream으로 판독값을 보냅니다. 둘 다 포트 9093의 Kafka API로 응답합니다. 종류는 `eventhubs`와 `fabric` 둘입니다. 위의 모든 내용이 그대로 적용됩니다. 토픽의 같은 JSON, 같은 큐, 같은 따라잡기, 같은 최소 한 번 전달입니다. 이 종류가 대신 처리해 주는 것은 로그인입니다.
+
+```json
+{"id":"cloud","name":"Plant to Azure","kind":"eventhubs",
+ "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
+```
+
+- 비밀번호는 Azure가 event hub에 발급하는 **연결 문자열**입니다. Settings, Shared access policies에 있습니다. Fabric의 경우 Eventstream의 사용자 지정 엔드포인트, Kafka 탭입니다. HotLoop은 `Endpoint=`에서 네임스페이스를, `EntityPath=`에서 hub를 읽으므로 문자열 하나로 대상이 완성됩니다. 문자열이 네임스페이스 것일 때는 `address`(`name.servicebus.windows.net`)와 `table`(hub)도 지정하세요. 이 문자열에는 `EntityPath`가 없습니다.
+- TLS는 켜져 있고, 로그인은 사용자 `$ConnectionString`으로 하는 SASL PLAIN이며, 포트는 9093입니다. 이 종류에서는 이 중 어느 것도 바꿀 수 없고 `insecureSkipVerify`는 무시됩니다.
+- **event hub가 있어야 합니다.** Kafka 클라이언트가 요청해도 Azure는 hub를 만들어 주지 않으므로 HotLoop도 만들려 하지 않습니다. hub가 없으면 대상은 "there is no event hub named ..."와 함께 중단 상태가 됩니다. hub를 만들면 저절로 연결됩니다.
+- 시스템 로그 피드(`eventsTopic`)는 API로 직접 만든 두 번째 hub를 지정하지 않으면 꺼져 있습니다.
+- 프로듀서는 모든 복제본에 확인을 요청하고 멱등 쓰기는 요청하지 않습니다. 재시도는 두 번 도착할 수 있으며, 스트림이 이미 그렇게 알려 줍니다. `deviceId`, `tag`, `ts`가 그것을 식별합니다.
+- **Send**가 있는 공유 액세스 정책이면 충분합니다. Basic 계층의 네임스페이스에는 Kafka 엔드포인트가 아예 없습니다(Azure의 제한). Standard 이상을 사용하세요.
+
+**검증된 것:** 로그인, 연결 문자열, 없는 hub, 그리고 대상 계약 전체(중단, 재시작, 멈춘 브로커, 보존). 근거는 TLS, `$ConnectionString` 로그인, 토픽 자동 생성 끔 상태의 실제 Apache Kafka 4.4.0입니다. **다음:** 같은 계약을 Azure Event Hubs 네임스페이스와 Fabric Eventstream에서 실행하는 것.
+
+## Amazon S3 및 S3 호환 저장소
+
+판독값을 Amazon S3, 또는 그 API를 쓰는 어떤 저장소에든 객체로 씁니다. EmberNet이 직접 운영하는 저장소인 Garage, MinIO, Ceph, Wasabi, Cloudflare R2가 해당됩니다. 배치마다 객체 하나, 줄바꿈으로 구분한 JSON이며, 한 줄에 판독값 하나입니다. Kafka 종류가 토픽에 올리는 것과 같은 JSON입니다(위 참조). 그래서 하나를 읽는 것은 다른 하나도 읽습니다. Athena, Fabric, Spark, DuckDB가 그대로 읽습니다.
+
+```json
+{"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
+ "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
+```
+
+- `address`는 엔드포인트입니다. 비워 두면 `options.region`의 Amazon S3(`s3.us-east-2.amazonaws.com`, TLS)입니다. 직접 운영하는 저장소는 `host:port`이며, 구성에 맞게 `useTls`를 켜거나 끕니다. Amazon의 엔드포인트는 버킷을 호스트 이름에 넣어 주소를 지정합니다. 그 밖의 엔드포인트는 경로에 넣으며, Garage와 MinIO는 이 방식을 요구합니다.
+- `database`는 버킷이고 `table`은 그 안의 폴더입니다(달리 지정하지 않으면 `hotloop`). 버킷은 이미 있어야 합니다. HotLoop은 버킷을 만들지 않습니다.
+- `username`은 액세스 키 id이고 `password`는 비밀 액세스 키입니다. 키에는 `s3:PutObject`와 `s3:ListBucket`이 필요합니다(HotLoop은 연결할 때 버킷을 확인하고 씁니다).
+- `options.region`은 요청에 서명하는 리전으로, 달리 지정하지 않으면 `us-east-1`입니다. Garage는 구성된 리전에만 응답하며 그렇게 알려 줍니다.
+- 자체 인증서를 쓰는 저장소의 CA는 Kafka와 마찬가지로 `options.caCert`에 넣습니다.
+
+**키의 모양:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. 폴더와 시각은 배치의 첫 판독값의 것(UTC)입니다. 끝은 배치 자체 해시의 16진수 여덟 자리입니다. 같은 배치를 두 번 보내면 같은 키가 되어 스스로를 대체합니다. 정전 뒤 따라잡기는 실시간으로 나간 것과 겹칩니다. 겹치기만 하는 배치는 다른 객체입니다. 그래서 Kafka 종류와 마찬가지로 스트림은 최소 한 번 전달입니다. 중복은 `deviceId`, `tag`, `ts`로 식별합니다. `dt=`와 `hh=` 폴더는 Athena와 Spark가 파티션으로 읽는 것입니다.
+
+잘못된 키는 대상이 중단된 상태입니다. 잘못된 비밀, 잘못된 리전, 없는 버킷도 마찬가지입니다. 상태에 S3가 한 말이 표시됩니다. HotLoop에는 Amazon SDK가 없습니다. 요청은 HotLoop이 직접 Signature Version 4로 서명합니다. 테스트에서 서명기를 Amazon의 풀이된 예제와 대조합니다.
+
+**검증된 것:** 대상 계약 전체(중단, 재시작, 멈춘 저장소, 보존), 로그인과 리전 거부, 다시 읽어 확인한 모든 객체입니다. 근거는 Garage 2.4.1입니다. 서명기는 Amazon 문서의 예제 두 개로 확인했습니다. **다음:** 같은 계약을 Amazon S3 자체에서 실행하는 것.
 
 HotLoop은 [franz-go](https://github.com/twmb/franz-go)(BSD-3-Clause)를 통해 Kafka API를 사용하며 `NOTICE`에 명시되어 있습니다. 바이너리 크기가 약 5 MiB 늘었습니다.
 

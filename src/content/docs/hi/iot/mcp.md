@@ -3,10 +3,6 @@ title: "एजेंट एक्सेस"
 description: "एजेंट को पूरा प्लांट पढ़ने दें और केवल वही छूने दें जो आपने सक्रिय किया है, राइट गेट से, हर राइट के साथ दर्ज बताए गए कारण के साथ।"
 ---
 
-:::note[जो आने वाला है]
-यह पृष्ठ कुछ ऐसी चीज़ों को भी कवर करता है जो HotLoop core 4.25.7 से नई हैं, जो अभी की सबसे नई रिलीज़ है। इनमें से कुछ आपके इंस्टॉल किए हुए संस्करण में न हों। [रिलीज़ नोट्स](/hi/releases/) बताते हैं कि क्या बदला।
-:::
-
 गेटवे दोनों दिशाओं में MCP बोलता है: एजेंट प्लांट को पढ़ और चला सकते हैं, और ऑटोमेशन नियम कहीं और का टूल कॉल कर सकता है।
 
 डिज़ाइन नियम यह है कि **एजेंट किसी भी दूसरे कॉलर जैसा एक कॉलर है**। टूल उसी कैश से पढ़ते हैं जिससे UI पढ़ता है और उसी गेट से लिखते हैं जिससे UI लिखता है। कोई विशेषाधिकार वाला रास्ता नहीं, कोई बायपास नहीं, कोई अलग नीति नहीं। जो राइट किसी ऑपरेटर को अस्वीकार होता वह अस्वीकार होता है; जो राइट सफल होता है वह उसी ऑडिट टेबल में एक्टर के आगे `mcp:` के साथ दर्ज होता है।
@@ -73,7 +69,7 @@ stdio मोड में सारी लॉगिंग stderr पर जा�
 
 ## टूल
 
-एक सौ अठहत्तर: सत्ताईस जो प्लांट को पढ़ते और कमांड देते हैं, बहत्तर जो उसकी कॉन्फ़िगरेशन बदलते हैं ([नीचे](#कॉन्फ़िगरेशन-बदलना)), छत्तीस रीड और ड्राई रन जो उनके साथ चलते हैं ([नीचे](#रीड-और-ड्राई-रन)) और तैंतालीस प्रशासन के लिए ([नीचे](#प्रशासन))।
+एक सौ चौरासी: सत्ताईस जो प्लांट को पढ़ते और कमांड देते हैं, पचहत्तर जो उसकी कॉन्फ़िगरेशन बदलते हैं ([नीचे](#कॉन्फ़िगरेशन-बदलना)), उनतालीस रीड और ड्राई रन जो उनके साथ चलते हैं ([नीचे](#रीड-और-ड्राई-रन)) और तैंतालीस प्रशासन के लिए ([नीचे](#प्रशासन))।
 
 | टूल | क्या करता है |
 |---|---|
@@ -234,6 +230,9 @@ save_tag done.
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -319,6 +318,9 @@ save_tag done.
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |

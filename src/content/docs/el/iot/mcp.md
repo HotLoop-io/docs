@@ -3,10 +3,6 @@ title: "Πρόσβαση για πράκτορες"
 description: "Αφήστε έναν πράκτορα να διαβάζει όλο το εργοστάσιο και να αγγίζει μόνο όσα έχετε οπλίσει, μέσω της πύλης εγγραφής, με λόγο σε κάθε εγγραφή."
 ---
 
-:::note[Όσα έρχονται]
-Αυτή η σελίδα καλύπτει και μερικά πράγματα νεότερα από το HotLoop core 4.25.7, την τελευταία έκδοση. Μέρος τους μπορεί να μην υπάρχει σε αυτό που έχετε εγκαταστήσει. Οι [σημειώσεις έκδοσης](/el/releases/) λένε τι άλλαξε.
-:::
-
 Το gateway μιλά MCP προς τις δύο κατευθύνσεις: οι πράκτορες μπορούν να διαβάσουν και να οδηγήσουν το εργοστάσιο, και ένας κανόνας αυτοματοποίησης μπορεί να καλέσει ένα εργαλείο αλλού.
 
 Ο κανόνας σχεδιασμού είναι ότι **ένας πράκτορας είναι καλών όπως κάθε άλλος**. Τα εργαλεία διαβάζουν μέσω της ίδιας προσωρινής μνήμης που διαβάζει το UI και γράφουν μέσω της ίδιας πύλης από την οποία γράφει το UI. Δεν υπάρχει προνομιούχα διαδρομή, παράκαμψη ή ξεχωριστή πολιτική. Μια εγγραφή που θα απορριπτόταν σε έναν χειριστή απορρίπτεται· μια εγγραφή που πετυχαίνει καταλήγει στον ίδιο πίνακα ελέγχου με το `mcp:` μπροστά από τον ενεργούντα.
@@ -73,7 +69,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 ## Εργαλεία
 
-Εκατόν εβδομήντα οκτώ από αυτά: είκοσι επτά που διαβάζουν το εργοστάσιο και του δίνουν εντολές, εβδομήντα δύο που αλλάζουν τη ρύθμισή του ([παρακάτω](#αλλαγή-διαμόρφωσης)), τριάντα έξι αναγνώσεις και δοκιμαστικές εκτελέσεις που τα συνοδεύουν ([παρακάτω](#αναγνώσεις-και-δοκιμαστικές-εκτελέσεις)) και σαράντα τρία για τη διαχείριση ([παρακάτω](#διαχείριση)).
+Εκατόν ογδόντα τέσσερα από αυτά: είκοσι επτά που διαβάζουν το εργοστάσιο και του δίνουν εντολές, εβδομήντα πέντε που αλλάζουν τη ρύθμισή του ([παρακάτω](#αλλαγή-διαμόρφωσης)), τριάντα εννέα αναγνώσεις και δοκιμαστικές εκτελέσεις που τα συνοδεύουν ([παρακάτω](#αναγνώσεις-και-δοκιμαστικές-εκτελέσεις)) και σαράντα τρία για τη διαχείριση ([παρακάτω](#διαχείριση)).
 
 | Εργαλείο | Τι κάνει |
 |---|---|
@@ -234,6 +230,9 @@ save_tag done.
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -319,6 +318,9 @@ save_tag done.
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |

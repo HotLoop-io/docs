@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.25.7
+reviewed: hotloop=4.26.5
 title: "HotLoop Edge Relay overview"
 description: "A headless Sparkplug B edge node. It polls with the Gateway's drivers, forwards upstream, and buffers to disk when the link drops. No database, no UI."
 sidebar:

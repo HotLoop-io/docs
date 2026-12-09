@@ -1,15 +1,7 @@
 ---
 title: "Hjempakken"
 description: "Ett kall bygger et Home-skjermbilde og ett for hvert rom fra enhetene og områdene dine. Kjør det igjen, så beholdes endringene dine."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Kommer i neste versjon]
-HotLoop core 4.25.7 er siste versjon og har ikke det denne siden beskriver ennå. En installasjon av 4.25.7 stemmer ikke med denne siden.
-:::
 
 Et hjem starter med ferdig bygde skjermbilder. Ett kall leser entitetene du har og rommene de står i. Det bygger et Home-skjermbilde og ett for hvert rom.
 
@@ -38,7 +30,34 @@ Det krever `dashboards.write`, så det er en administrators jobb ([HTTP-API-et](
 
 Et kort rommer tolv entiteter, og et rom med flere får et nytt kort, "Lys (13 til 24)". Skjulte, deaktiverte og foreldreløse entiteter utelates. Det samme gjelder skript, regler, scener, oppdateringer og hendelser, som ikke er ting i et rom.
 
+**Home energy** (`home_energy`), når hjemmet har energimålere ([Energi](/nb/iot/energy/#et-hjem-sol-et-batteri-og-hver-enhet)). Ett kort for hver ting hjemmet har, og ingen for det det ikke har:
+
+| Kort | Inneholder |
+|---|---|
+| Fra nettet i dag | det nettmålerne brukte og hva det kostet |
+| Sol i dag | det panelene produserte |
+| Batteri i dag | det som gikk inn i batteriet og det som kom ut |
+| Gass, vann og varme i dag | de andre målerne, med hva de koster |
+| Hva hver enhet brukte i dag | én linje for hver enhetsmåler |
+
+Energisensorer som ikke er i noe rom, ligger på denne skjermen, ikke under Other.
+
+**Cameras** (`home_cameras`), når et kamera er satt til å ta opp ([ONVIF-kameraer](/nb/iot/onvif/#ta-opp-på-noden)). Den har et bilde av hvert tilkoblede kamera. Bildet hentes fra nodens egen snapshot-rute og oppdateres hvert femte sekund. Den har også et Motion-kort og et People-kort med sensoren til hvert kamera. Skjermen viser hvem som sees nå, og en regel kan starte på det. Et kamera som er i et rom, har sensorene sine på det rommets skjerm også.
+
 **Andre** (`home_other`): entiteter uten område. Sett en enhet i et rom og kjør pakken på nytt.
+
+## Scener
+
+En scene er hvordan hjemmet ser ut i ett øyeblikk, lagret så den kan settes tilbake. Eksempler: God natt, Film, Jeg er hjemme.
+
+```
+POST /api/scenes/capture
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+Det lager skriptet `scene_good_night`, som setter hver av disse tilbake til det de er nå. Lys kommer tilbake på med lysstyrke, eller av. Brytere, vifter med hastighet og låser kommer også tilbake. Dekker og ventiler går tilbake åpne, lukkede eller i en posisjon ([HTTP-API-et](/nb/iot/api/)). Neste kjøring av pakken legger knappen på Home-skjermen. Å si navnet kjører den. Det er et skript som alle andre. Hver skriving det gjør går gjennom skriveporten som `script:scene_good_night`.
+
+En scene lagres hel eller ikke i det hele tatt. En ukjent tilstand, en dårlig lesing, en sensor: opptaket avvises og sier hvilken. Det lager aldri en scene som kjører med noe utelatt. Å ta opp samme navn igjen erstatter scenen med slik hjemmet er nå. Et skript med den id-en som noen har skrevet for hånd, erstattes aldri.
 
 ## Kjøre den igjen
 

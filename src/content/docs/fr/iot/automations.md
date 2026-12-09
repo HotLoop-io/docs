@@ -19,7 +19,7 @@ Il suffit qu'un seul déclencheur se produise pour que la règle s'exécute.
 |---|---|---|
 | `tag_change` | la valeur d'un tag change | `deviceId`, `tagName` |
 | `threshold` | une valeur **franchit** une limite | `deviceId`, `tagName`, `threshold`, `direction`, `hysteresis` |
-| `state` | l'état d'une entité change, ou reste le même pendant un certain temps | `entityId`, `from`, `to`, `forSec` |
+| `state` | l'état d'une entité change, ou reste le même pendant un certain temps, ou l'un de ses attributs change | `entityId`, `from`, `to`, `forSec`, `attribute` |
 | `schedule` | une expression cron arrive à échéance | `cron` |
 | `interval` | toutes les N secondes | `intervalSec` |
 | `alarm` | une alarme entre dans un état | `alarmId`, `alarmState` |
@@ -64,6 +64,7 @@ Voici exactement quand il se déclenche, parce qu'une règle qui commande des é
 - **Il se déclenche une fois par changement.** Le recalcul à la seconde ne signale que ce qui a bougé depuis le dernier passage du moteur, il ne peut donc pas signaler un changement deux fois, et le rechargement d'une règle ne réinitialise rien dont dépend un déclencheur d'état.
 - **Il ne rate pas un changement que le moteur a vu.** Un bus lent coûte une seconde de latence, pas le changement.
 - **Il ne peut pas voir un changement que personne n'a vu.** Une bobine qui passe à off, on, off entre deux interrogations n'a jamais changé pour l'usine. Un déclencheur d'état vaut le balayage qui est derrière lui, pas plus. Si vous avez besoin de chaque front d'un signal rapide, verrouillez-le dans l'automate.
+- **Un appareil MQTT n'est pas interrogé.** Ce qu'un appareil publie est lu à l'instant où son message arrive, et non à la prochaine interrogation. Cela vaut pour un capteur de mouvement découvert, un nœud Sparkplug et un tag de topic. Un capteur actif pendant une seconde déclenche une règle à chaque fois. Deux messages dans le plancher, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), se lisent comme le plus récent des deux.
 - **Le démarrage est une référence.** Toute entité qui apparaît au démarrage de la Gateway, ou quand on en active une, n'est pas un changement et ne déclenche pas.
 
 Si les règles accusent un jour 10 000 changements de retard (la base de données trop lente pour enregistrer les exécutions qu'ils lancent), les plus anciens sont abandonnés, comptés et journalisés, et `GET /api/diagnostics` montre `stateChangesPending` et `stateChangesDropped` sous `automations`.
@@ -84,7 +85,7 @@ Renommez une entité et toute règle qui nomme son ancien `entity_id` cesse de s
 ```
 
 - **Tout changement d'état l'annule.** De on à off puis de nouveau à on dans les cinq minutes, ce sont deux changements : le premier met fin à l'attente, le second en démarre une nouvelle à zéro. Le temps ne s'additionne pas. Un passage à `unavailable` est aussi un changement d'état, donc un appareil qui se tait en pleine attente l'annule.
-- **Seul l'état compte.** Un attribut qui change, ou une qualité qui devient mauvaise alors que l'état tient, ne l'annule pas, comme il ne déclenche pas un simple déclencheur d'état. Si une attente ne doit pas survivre à une mauvaise lecture, protégez la condition de la règle avec `qualities`.
+- **Seul l'état compte.** Un attribut qui change ne l'annule pas. Une qualité qui devient mauvaise alors que l'état tient non plus. Ils ne déclenchent pas non plus un simple déclencheur d'état. Un déclencheur avec `attribute`, plus bas, est celui qui suit les attributs. Si une attente ne doit pas survivre à une mauvaise lecture, protégez la condition de la règle avec `qualities`.
 - **Il se déclenche une fois par attente.** Tenir une heure déclenche une règle de cinq minutes une seule fois, à cinq minutes, pas toutes les cinq minutes.
 - **Chaque règle a son propre minuteur**, un par déclencheur. Deux règles sur la même entité avec des `forSec` différents se déclenchent chacune à son heure.
 - **La trace le dit.** Une exécution déclenchée par une attente indique `binary_sensor.press_01_run changed from off to on and held for 300s`, et `fromState`, `toState` et `entity` sont ceux du changement qui a lancé l'attente.
@@ -92,6 +93,21 @@ Renommez une entité et toute règle qui nomme son ancien `entity_id` cesse de s
 - **Une entité qui disparaît pendant l'attente** (désactivée, ou supprimée avec son appareil) ne la déclenche jamais.
 
 `forSec` vaut au plus un jour (86400), et seul un déclencheur `state` l'accepte. Il est vérifié à l'enregistrement comme tout le reste.
+
+### Suivre un attribut
+
+« La consigne du thermostat a changé » et « la lumière est passée à une nouvelle couleur » sont des déclencheurs d'état avec `attribute`. Le déclencheur suit la valeur de cet attribut au lieu de l'état de l'entité. Il se déclenche quand la valeur change. Un changement d'état seul ne le déclenche pas. `from` et `to` nomment la valeur dont elle est sortie ou à laquelle elle est arrivée. Elles s'écrivent comme une chaîne, à la manière d'un état (`"21.5"`, `"true"`, `"hs"`).
+
+```json
+{
+  "type": "state",
+  "entityId": "climate.hall",
+  "attribute": "temperature",
+  "to": "21"
+}
+```
+
+Un attribut que l'entité n'a pas se lit `""`. Un déclencheur sur un attribut qui apparaît se déclenche dès qu'il a une valeur pour la première fois. Un attribut n'accepte pas `forSec`. La trace le dit : `climate.hall attribute temperature changed from 20 to 21`. `entity` est l'entité comme dans tout déclencheur d'état.
 
 ### Déclencheurs solaires
 

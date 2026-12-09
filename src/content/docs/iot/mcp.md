@@ -5,10 +5,6 @@ description: "Let an agent read the whole plant and touch only what you armed, t
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 The gateway speaks MCP in both directions: agents can read and drive the plant,
 and an automation rule can call a tool somewhere else.
 
@@ -115,7 +111,7 @@ corrupt the protocol stream.
 
 ## Tools
 
-One hundred and seventy-eight of them: twenty-seven that read the plant and command it, seventy-two that change its configuration ([below](#changing-configuration)), thirty-six reads and dry runs that go with them ([below](#reads-and-dry-runs)) and forty-three for administration ([below](#administration)).
+One hundred and eighty-four of them: twenty-seven that read the plant and command it, seventy-five that change its configuration ([below](#changing-configuration)), thirty-nine reads and dry runs that go with them ([below](#reads-and-dry-runs)) and forty-three for administration ([below](#administration)).
 
 | Tool | Does |
 |---|---|
@@ -381,6 +377,9 @@ and never opens its port.
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -491,6 +490,9 @@ permission their route asks for, so they stay behind the write role.
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |

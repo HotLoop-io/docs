@@ -29,6 +29,22 @@ En `production`-måler teller det linja har produsert. Den har ingen tariff, og 
 
 Lag en på skjermen Energi (Ny måler) eller med `POST /api/energy/meters` (se [HTTP-API-et](/nb/iot/api/#energi)). Bare en administrator lager, endrer eller fjerner en måler (`energy.write`); alle leser (`energy.read`). Taggen må finnes og være et tall. Hvis taggen slettes senere, sier måleren at den venter, og tar opp taggen igjen når den lages på nytt.
 
+## Et hjem: sol, et batteri og hver enhet
+
+En strømmåler har en `role`. Utelatt er den nettet: det huset trekker og betaler for, med en tariff. De fire andre leses ved siden av, teller på samme måte og har ingen tariff, så ingenting telles to ganger.
+
+| `role` | Måleren leser | Ordlyd i Home |
+|---|---|---|
+| `grid` (standard) | det huset trekker fra nettet | Fra nettet |
+| `solar` | det panelene produserte | Sol produsert |
+| `battery_charge` | det som gikk inn i batteriet | Inn i batteriet |
+| `battery_discharge` | det som kom ut av batteriet | Ut av batteriet |
+| `device` | det én enhet brukte (gi måleren navn etter den) | Hva hver enhet brukte |
+
+En annen rolle enn `grid` er bare for `electricity` og har ingen tariff. Så regningen, kostnaden per produsert enhet og effektleddet forblir nettets. Målernes sensorer bærer rollens ikon. `sensor.<meter>_today` er det Home-skjermene viser.
+
+`GET /api/energy/home/{period}` (eller `?period=`, eller `?from=&to=`) svarer med et hjems ord. Alt i kilowattimer uansett hvilken enhet hver måler har. Den har `grid_kwh` og `grid_costs`. Den har `solar_kwh` og `battery` bare når hjemmet har en måler for dem. Batteriet har `charged_kwh`, `discharged_kwh` og `net_kwh`. Den har `devices` med den som brukte mest først. MCP-verktøyet er `get_home_energy`. Energy-skjermen viser de samme flisene. Kortet til en sol-, batteri- eller enhetsmåler sier hva den er. [Hjempakken](/nb/iot/home-pack/) bygger en Home energy-skjerm av målerne.
+
 ## Hvordan den teller
 
 Hvert tiende sekund leser motoren taggen til hver måler fra den samme hurtigbufferen som hver skjerm leser, og regner ut hva hver ny avlesning legger til. Det den legger til, går i bolker på 15 minutter, i databasen, i samme transaksjon som målerens siste avlesning. Så en omstart mister ingenting og teller ingenting to ganger.

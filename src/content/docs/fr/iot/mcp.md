@@ -3,10 +3,6 @@ title: "Accès pour les agents"
 description: "Laissez un agent lire toute l'usine et ne toucher que ce que vous avez armé, par la porte d'écriture, avec le motif de chaque écriture consigné."
 ---
 
-:::note[Ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.25.7, la dernière version. Une partie peut ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
-:::
-
 Le gateway parle MCP dans les deux sens : les agents peuvent lire et piloter l'usine, et une règle d'automatisation peut appeler un outil ailleurs.
 
 La règle de conception est qu'**un agent est un appelant comme un autre**. Les outils lisent par le même cache que l'interface et écrivent par la même porte que l'interface. Il n'y a pas de chemin privilégié, pas de contournement, pas de politique séparée. Une écriture qu'on refuserait à un opérateur est refusée ; une écriture qui aboutit arrive dans la même table d'audit avec `mcp:` devant l'acteur.
@@ -73,7 +69,7 @@ En mode stdio, toute la journalisation va sur stderr. Tout ce qui serait écrit 
 
 ## Outils
 
-Cent soixante-dix-huit : vingt-sept qui lisent l'usine et la commandent, soixante-douze qui changent sa configuration ([plus bas](#modifier-la-configuration)), trente-six lectures et simulations qui les accompagnent ([plus bas](#lectures-et-simulations)) et quarante-trois pour l'administration ([plus bas](#administration)).
+Cent quatre-vingt-quatre : vingt-sept qui lisent l'usine et la commandent, soixante-quinze qui changent sa configuration ([plus bas](#modifier-la-configuration)), trente-neuf lectures et simulations qui les accompagnent ([plus bas](#lectures-et-simulations)) et quarante-trois pour l'administration ([plus bas](#administration)).
 
 | Outil | Fait |
 |---|---|
@@ -234,6 +230,9 @@ Les outils existent aussi dans `--mcp-stdio` : le processus construit le même s
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -319,6 +318,9 @@ Un agent qui peut modifier un écran Glass, un broker ou un nœud de l'arbre des
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |

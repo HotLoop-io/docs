@@ -3,15 +3,7 @@
 title: "The home pack"
 description: "One call builds a Home screen and a screen for each room from your entities and areas. Run it again and your edits stay."
 editUrl: false
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Coming in the next release]
-HotLoop core 4.25.7 is the latest release, and it does not have what this page describes yet. An install from 4.25.7 will not match this page.
-:::
 
 A home starts with screens already built. One call reads the entities you have and the rooms they are in. It builds a Home screen and a screen for each room.
 
@@ -40,8 +32,40 @@ It needs `dashboards.write`, so an admin ([The HTTP API](/iot/api/)).
 
 A card holds twelve entities, and a room with more gets another card, "Lights (13 to 24)". Hidden, disabled and orphaned entities are left off. So are scripts, rules, scenes, updates and events, which are not things in a room.
 
+**Home energy** (`home_energy`), when the home has energy meters
+([Energy](/iot/energy/#a-home-solar-a-battery-and-each-device)). A card for each
+thing the home has, and none for what it does not:
+
+| Card | Holds |
+|---|---|
+| From the grid today | what the grid meters used and cost |
+| Solar today | what the panels made |
+| Battery today | what went into the battery and what came out |
+| Gas, water and heat today | the other meters, with what they cost |
+| What each device used today | one line for each device meter |
+
+Energy sensors that are in no room are on this screen, not on Other.
+
+**Cameras** (`home_cameras`), when a camera is set to be recorded
+([ONVIF cameras](/iot/onvif/#recording-to-the-node)). It holds a picture of each connected camera. The picture comes from this node's own snapshot route and refreshes every five seconds. It also holds a Motion card and a People card with the sensor of each camera. The screen shows who is being seen now, and a rule can start on it. A camera that is in a room has its sensors on that room's screen too.
+
 **Other** (`home_other`): entities in no area. Put a device in a room and run
 the pack again.
+
+## Scenes
+
+A scene is how the home looks at one moment, kept so it can be put back. Examples: Good night, Movie, I'm home.
+
+```
+POST /api/scenes/capture
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+That makes the script `scene_good_night`, which sets each of those back to what it is now. Lights come back on at their brightness, or off. Switches, fans at their speed and locks come back too. Covers and valves return open, closed or at a position ([The HTTP API](/iot/api/)). The next run of the pack puts its button on the Home screen. Saying its name runs it. It is a script like any other. Each write it makes goes through the write gate as `script:scene_good_night`.
+
+A scene is kept whole or not at all. A state that is unknown, a bad reading, a sensor: the capture is refused and says which. It never makes a scene that runs with something left out. Capturing the same name again replaces the scene
+with how the home is now. A script of that id that somebody wrote by hand is
+never replaced.
 
 ## Running it again
 

@@ -1,12 +1,12 @@
 ---
-reviewed: hotloop=4.25.7
+reviewed: hotloop=4.26.5
 title: "Upgrading HotLoop Gateway to {{hotloop}}"
-description: "Upgrade HotLoop Gateway from any release. Seven paths cover a plain helm upgrade, five added migrations, and the move to PostgreSQL 17."
+description: "Upgrade HotLoop Gateway from any release. Eight paths cover a plain helm upgrade, added migrations, and the move to PostgreSQL 17."
 sidebar:
   label: "Upgrading"
 ---
 
-Seven ways onto {{hotloop}}, and they are nothing alike. From 4.24.7 it is a plain `helm upgrade` that adds two migrations and turns on X.509 sign-in for the OPC UA server. From 4.22.1 it is a plain `helm upgrade` that adds five tables and columns and mounts the host read-only for box health, so check your Pod Security profile. From 4.18.11 it is a plain `helm upgrade`, but two things change what a running plant does, so read them first. From 4.18.10 the database engine changes under you, and you want to know that before it happens. From 4.17.0 it's a plain `helm upgrade`, with a couple of defaults that moved. From 4.16.0 you go through 4.17.0 first, and afterwards a new Secret is as much a part of your plant's data as the database is. From 4.3.1 it's a renamed chart that a plain `helm upgrade` can't touch, and you go through 4.16.0 and 4.17.0 on the way. The release notes cover one hop at a time, and none of them covers jumping over a release, so this page doesn't promise that one works. Find the one that's yours and read all of it before you touch a running plant.
+Eight ways onto {{hotloop}}, and they are nothing alike. From 4.25.7 it is a plain `helm upgrade`. It adds four migrations and a recordings volume. The volume does nothing until a camera is set to record. From 4.24.7 it is a plain `helm upgrade` that adds two migrations and turns on X.509 sign-in for the OPC UA server. From 4.22.1 it is a plain `helm upgrade` that adds five tables and columns and mounts the host read-only for box health, so check your Pod Security profile. From 4.18.11 it is a plain `helm upgrade`, but two things change what a running plant does, so read them first. From 4.18.10 the database engine changes under you, and you want to know that before it happens. From 4.17.0 it's a plain `helm upgrade`, with a couple of defaults that moved. From 4.16.0 you go through 4.17.0 first, and afterwards a new Secret is as much a part of your plant's data as the database is. From 4.3.1 it's a renamed chart that a plain `helm upgrade` can't touch, and you go through 4.16.0 and 4.17.0 on the way. The release notes cover one hop at a time, and none of them covers jumping over a release, so this page doesn't promise that one works. Find the one that's yours and read all of it before you touch a running plant.
 
 :::caution[Coming from 4.20.2 or earlier: an OPC UA client on Basic256 stops connecting]
 4.21.0 turned `Basic128Rsa15` and `Basic256` off by default, on upgrades as well as new installs. The server no longer lists them and refuses a client that asks for one by name. Check whether any OPC UA client of yours (Ignition's connection shows it) speaks nothing newer than `Basic256`, and move it to `Basic256Sha256`. If it can't move, `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES=true` (chart `opcuaServer.allowDeprecatedPolicies: true`) brings the two back, and the server says so at start. 4.21.0 also adds migration 0027, a new table, so the upgrade is otherwise a plain `helm upgrade`. The release check started 4.20.2 on the migrated schema and it ran, so the table is not a reason a rollback is unsafe.
@@ -15,6 +15,12 @@ Seven ways onto {{hotloop}}, and they are nothing alike. From 4.24.7 it is a pla
 :::note[Older charts are fetched by URL]
 The chart repository's index keeps the Gateway's charts back to 4.16.0, so `hotloop/hotloop --version 4.17.0` resolves, and the tarballs are served by URL too. The commands below for 4.16.0 and 4.17.0 name the chart by its URL, like `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`, and that works either way. IoT and Edge start at 4.18.10.
 :::
+
+## Upgrading from 4.25.7
+
+A plain `helm upgrade`, and nothing already on the box changes. Four migrations run at the first start, and each only adds. They are `0033_protocol_definitions` and `0034_energy_role`. They are also `0035_camera_recording` and `0036_net_finds_adapters`. No new Secret and no changed default.
+
+- **The charts add a recordings volume.** `recordings.persistence` is 50Gi by default. It does nothing until a camera is set to record.
 
 ## Upgrading from 4.24.7
 

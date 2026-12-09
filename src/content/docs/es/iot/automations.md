@@ -19,7 +19,7 @@ Basta con que se dispare uno para que la regla se ejecute.
 |---|---|---|
 | `tag_change` | cambia el valor de un tag | `deviceId`, `tagName` |
 | `threshold` | un valor **cruza** un límite | `deviceId`, `tagName`, `threshold`, `direction`, `hysteresis` |
-| `state` | cambia el estado de una entidad, o mantiene un estado durante un tiempo | `entityId`, `from`, `to`, `forSec` |
+| `state` | cambia el estado de una entidad, o mantiene un estado durante un tiempo, o cambia uno de sus atributos | `entityId`, `from`, `to`, `forSec`, `attribute` |
 | `schedule` | llega la hora de una expresión cron | `cron` |
 | `interval` | cada N segundos | `intervalSec` |
 | `alarm` | una alarma entra en un estado | `alarmId`, `alarmState` |
@@ -64,6 +64,7 @@ Esto es exactamente cuándo se dispara, porque una regla que manda sobre equipos
 - **Se dispara una vez por cambio.** El recálculo de cada segundo solo notifica lo que se movió desde la última vez que el motor miró, así que no puede notificar un cambio dos veces, y recargar una regla no reinicia nada de lo que depende un disparador de estado.
 - **No se pierde un cambio que el motor vio.** Un bus lento cuesta un segundo de latencia, no el cambio.
 - **No puede ver un cambio que nadie vio.** Una bobina que pasa a off, on, off entre dos sondeos nunca cambió en lo que respecta a la planta. Un disparador de estado es tan bueno como el ciclo de lectura que tiene detrás y no más. Si necesitas cada flanco de una señal rápida, engánchala en el PLC.
+- **Un dispositivo MQTT no se sondea.** Lo que publica un dispositivo se lee en el instante en que llega su mensaje, no en la siguiente consulta. Eso incluye un sensor de movimiento descubierto, un nodo Sparkplug y un tag de tópico. Un sensor que está activo un segundo dispara una regla cada vez. Dos mensajes dentro del mínimo, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), se leen como el más reciente de ellos.
 - **El arranque es una referencia.** Toda entidad que aparece cuando arranca el Gateway, o cuando se habilita una, no es un cambio y no dispara.
 
 Si las reglas llegan a quedar 10.000 cambios atrasadas (la base de datos demasiado lenta para registrar las ejecuciones que inician), se descartan las más antiguas, se cuentan y se registran, y `GET /api/diagnostics` muestra `stateChangesPending` y `stateChangesDropped` bajo `automations`.
@@ -84,7 +85,7 @@ Si cambias el nombre de una entidad, toda regla que nombre su `entity_id` anteri
 ```
 
 - **Cualquier cambio de estado lo cancela.** De on a off y de nuevo a on dentro de los cinco minutos son dos cambios: el primero termina la espera, el segundo inicia una nueva desde cero. No suma tiempo. Pasar a `unavailable` también es un cambio de estado, así que un dispositivo que se queda mudo a mitad de la espera la cancela.
-- **Solo cuenta el estado.** Que cambie un atributo, o que la calidad se vuelva mala mientras el estado se mantiene, no la cancela, igual que no dispara un disparador de estado simple. Si una espera no debe sobrevivir a una lectura mala, protege la condición de la regla con `qualities`.
+- **Solo cuenta el estado.** Que cambie un atributo no la cancela. Que la calidad se vuelva mala mientras el estado se mantiene tampoco. Tampoco disparan un disparador de estado simple. El disparador con `attribute`, más abajo, es el que sigue los atributos. Si una espera no debe sobrevivir a una lectura mala, protege la condición de la regla con `qualities`.
 - **Se dispara una vez por espera.** Mantener el estado una hora dispara una vez una regla de cinco minutos, a los cinco minutos, no cada cinco minutos.
 - **Cada regla tiene su propio temporizador**, uno por disparador. Dos reglas sobre la misma entidad con distinto `forSec` se disparan cada una a su hora.
 - **La traza lo dice.** Una ejecución disparada por una espera dice `binary_sensor.press_01_run changed from off to on and held for 300s`, y `fromState`, `toState` y `entity` son los del cambio que inició la espera.
@@ -92,6 +93,21 @@ Si cambias el nombre de una entidad, toda regla que nombre su `entity_id` anteri
 - **Una entidad que desaparece a mitad de la espera** (deshabilitada, o borrada con su dispositivo) nunca la dispara.
 
 `forSec` es como máximo un día (86400), y solo lo admite un disparador `state`. Se comprueba al guardar como todo lo demás.
+
+### Seguir un atributo
+
+«El objetivo del termostato cambió» y «la luz pasó a un color nuevo» son disparadores de estado con `attribute`. El disparador sigue el valor de ese atributo en lugar del estado de la entidad. Se dispara cuando el valor cambia. Un cambio de estado por sí solo no lo dispara. `from` y `to` nombran el valor del que cambió o al que pasó. Se escriben como cadena igual que un estado (`"21.5"`, `"true"`, `"hs"`).
+
+```json
+{
+  "type": "state",
+  "entityId": "climate.hall",
+  "attribute": "temperature",
+  "to": "21"
+}
+```
+
+Un atributo que la entidad no tiene se lee como `""`. Un disparador sobre un atributo que aparece se dispara cuando por primera vez tiene un valor. Un atributo no admite `forSec`. El rastro lo dice: `climate.hall attribute temperature changed from 20 to 21`. `entity` es la entidad igual que en cualquier disparador de estado.
 
 ### Disparadores solares
 

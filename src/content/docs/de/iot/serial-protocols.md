@@ -1,15 +1,7 @@
 ---
 title: "Serielle und Textprotokoll-Geräte"
 description: "Bringen Sie AV-Receiver, Projektoren, Displays, Matrizen, Beleuchtung und Poolgeräte mit einem Treiber online. Definitionen schreiben, testen, teilen."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Kommt mit der nächsten Version]
-HotLoop core 4.25.7 ist die neueste Version und enthält noch nicht, was diese Seite beschreibt. Eine Installation von 4.25.7 stimmt nicht mit dieser Seite überein.
-:::
 
 Viele Geräte sprechen Textzeilen oder einfache Frames über einen Socket oder eine serielle Schnittstelle. Dazu zählen AV-Receiver, Projektoren, Displays, Matrixschalter, Lichtprozessoren sowie Pool- und Alarmsteuerungen. HotLoop hat einen Treiber für alle, `serialdef`, und das Protokoll steckt nicht im Treiber. Es ist eine **Definition**, die innerhalb von HotLoop geschrieben wird. Sie hat eine kleine YAML-Datei für die Rahmung. Sie hat ein optionales Lua-Skript in der Sandbox für das, was eine Vorlage nicht sagen kann. Sie hat Testvektoren, die vor dem Speichern bestehen müssen. Etwa fünfundzwanzig Familien sind enthalten. Jeder kann eine schreiben, hinzufügen und teilen.
 
@@ -70,6 +62,7 @@ Alles, was eine Definition sagen kann:
 * **connect**: Befehle, die bei jedem Öffnen der Sitzung gesendet werden. **chat**: `{match, send}`-Paare, die auf eine Eingabeaufforderung antworten, die das Gerät ohne Zeilenende lässt (`login:`), einmal pro Sitzung. **keepalive**: eine Abfrage, die nur auf einer ruhigen Leitung gesendet wird.
 * **polling**: `command` (Klartext, mit angehängter Prüfsumme und Terminator) oder `action` (eine Aktion der Map), `every_s` und `reply`. `reply` ist ein Ausdruck, auf den die Antwort passen muss.
 * **map**: `action`-Regeln (`format`, `param`, `sets`, `reply`) und `state`-Regeln (`match`, `value`, `lookup`). Ein Zustandsname kann tragen, was der Treffer fand: `state: "zone${1}_volume"`. Jede Zustandsregel, die auf einen Frame passt, setzt ihren Zustand, ein Frame kann also mehrere setzen.
+* **ref** (in einem Abfrageeintrag oder einer Abbildungsregel): die Stelle, an der das Dokument des Herstellers den Befehl zeigt, als `p.<page>: <text>`. Es ist Dokumentation, und der KI-Bauer füllt es aus.
 * **discovery**: was zum Finden des Geräts bekannt ist (`method`, `name`); sie beschreibt, und die Adresse verbindet.
 * **tests**: Testvektoren. Der Vektor `{in, state}` speist Bytes ein (`in_hex` für Binär) und prüft die Zustände, die sie ergeben. Der Vektor `{in, ignored: true}` sagt, dass sie keine ergeben. Der Vektor `{in, dropped: true}` sagt, dass der Frame abgelehnt wird (eine falsche Prüfsumme). Der Vektor `{action, params, out}` prüft die Bytes, die eine Aktion sendet.
 * **script**: Lua, unten.
@@ -104,6 +97,18 @@ Die Konsole liegt rechts vom Editor. Geben Sie ihr eine Adresse, und sie verbind
 
 Eine Definition reist als **Bundle**. `GET /api/protocols/defs/{id}/bundle` erzeugt die Datei. `POST /api/protocols/defs/import` installiert eines. Ein Bundle trägt eine Signatur eines Signierers. Die Signierer, denen ein Knoten vertraut, stehen in der Datei, die `HOTLOOP_PROTOCOL_SIGNERS` nennt. Sie enthält ein `name base64-ed25519-public-key` pro Zeile. Ein Bundle mit geprüfter Signatur wird als **signed** installiert und läuft mit dem Vertrauen der mitgelieferten. Eines ohne Signatur wird als **community** installiert. Es läuft trotzdem, aber in der Sandbox mit halbem Budget und ohne Zugangsdaten (`opts` enthält nur `id`). Es trägt das Abzeichen, bis ein Prüfer es signiert. Eine vorhandene, aber falsche Signatur wird abgelehnt. Ein Benutzer kann eine Definition immer privat halten: Eine hier gespeicherte Definition gehört der Anlage selbst.
 
+### Die App-Store-Bibliothek
+
+Der EmberNet App Store veröffentlicht einen **Katalog** von Definitionen. Das sind `https://hotloop.io/protocols/index.json` und ein Bundle je Definition unter `bundles/`. Der Store signiert jedes mit **ML-DSA-87** (FIPS 204). Der öffentliche Schlüssel des Stores ist in jedes HotLoop eingebaut, sodass dem, was er signiert hat, ohne Einrichtung vertraut wird. Ein klassischer Ed25519-Signierer in `HOTLOOP_PROTOCOL_SIGNERS` funktioniert weiterhin als Rückfall. Die Art einer Signatur erkennt man an ihrer Länge. **Build, Serial protocols, App Store library** listet ihn auf. Sie sagt zu jedem Eintrag, ob er enthalten, installiert, aktualisierbar oder verfügbar ist. Ein Administrator installiert einen mit einem Klick. Der Knoten prüft die Prüfsumme des Bundles gegen den Index und seine Signatur, bevor etwas gespeichert wird. Er führt dieselben Testvektoren aus wie beim Speichern. `HOTLOOP_PROTOCOL_CATALOGUE` zeigt einem Knoten einen Mirror.
+
+Der Katalog enthält jede Definition, die mitgeliefert wird, damit ein Knoten, der zurückliegt, sehen kann, was der Store hat. Er enthält auch die, die nur im Katalog leben (`protocols/` im Repository, etwa `atlona-matrix`). Eine mitgelieferte ID ist schreibgeschützt, ein Update dafür kommt also mit dem nächsten Release. Eine reine Katalogdefinition aktualisiert sich selbst. `protopublish publish` schreibt den Katalog. Es führt jeden Testvektor jeder Definition aus und lehnt eine ab, die fehlschlägt. Es signiert und prüft die Signatur, die es gerade erzeugt hat. Es schreibt die Dateien, die mit der Seite des Stores veröffentlicht werden.
+
+Der andere Weg des Teilens: **Bundle** an einer beliebigen Definition schreibt die Datei. Die Prüfung durch den Store ist die Signatur. Eine geprüfte Definition kommt wie die übrigen in den Katalog.
+
+### Der KI-Definitionsbauer
+
+**Build, Serial protocols, Draft with AI**: Wählen Sie das Protokolldokument des Herstellers und sagen Sie, wofür es ist. Es kann eine PDF- oder Textdatei sein. Der Knoten liest die Seiten, die am meisten nach einer Befehlsreferenz aussehen. Er bittet ein Modell um eine Definition und Testvektoren. Er schickt den Entwurf durch dieselben Prüfungen wie den eines Menschen. Der Entwurf lässt sich parsen, er hält zusammen, und jeder Vektor besteht. Das Dokument gewinnt. Jeder Befehl, jede Abfrage und jeder Abfrageeintrag des Entwurfs nennt die Seite, aus der er stammt, als `ref: "p.8: MV80"`. Jede Definition darf diesen Schlüssel tragen, und er ändert nichts, was der Treiber tut. Ein Entwurf wird gegen den Text geprüft, den das Modell bekommen hat. Ein Befehl ohne Quellenangabe geht mit dem genannten Befehl an das Modell zurück. Ebenso ein Befehl, der eine Seite nennt, die dem Modell nicht gezeigt wurde. Ebenso zitierter Text, der nicht auf dieser Seite steht. Ebenso ein Befehl, dessen eigener Text nicht auf der Seite steht. Ein Terminator, dem das Dokument widerspricht, geht ebenfalls zurück. Ein Beispiel sind Befehle, die mit CR enden, nirgends ein Zeilenvorschub und ein CR-LF-Terminator. Ein Entwurf, der eine Prüfung nicht besteht, geht mit dem Fehlgeschlagenen bis zu dreimal an das Modell zurück. Was sich im Editor öffnet, ist der letzte Entwurf, mit seinen Problemen, falls er noch welche hat. Er ist ein Ausgangspunkt, den der Mensch besitzt. Erproben Sie ihn vor dem Speichern in der Live-Konsole am Gerät. Das Modell stammt aus drei Einstellungen. Das sind `HOTLOOP_AI_KEY` (oder `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` und `HOTLOOP_AI_MODEL`. Die Basis-URL ist jede OpenAI-kompatible API, standardmäßig die von DeepInfra. Das Dokument wird an diesen Dienst gesendet, und nur dann, wenn jemand einen Entwurf anfordert.
+
 ## Was mitgeliefert wird
 
 Jede Definition wird mit Testvektoren geliefert, die bestehen müssen. Etwa fünfundzwanzig Familien sind in der Box:
@@ -137,3 +142,9 @@ Jede Definition wird mit Testvektoren geliefert, die bestehen müssen. Etwa fün
 | Rotel (`rotel-ascii`) | `power_on!`, `power=on$` |
 
 Alles andere, was Text oder einfache Frames spricht, ist eine Definition, die Sie im Editor schreiben, gegen das Gerät. Die Transporte wurden gegen Software ausgeführt, die jemand anderes geschrieben hat: siehe [Text- und serielle Protokolle](/de/iot/protocols/).
+
+## Einen Adapter finden und seine Leitung teilen
+
+**Ihn finden.** Bei aktivem Probing für ein Netz (siehe [Netzwerkerkennung](/de/iot/network-discovery/)) sendet HotLoop die eigene Suche der seriellen Server. Die Einstellung ist `HOTLOOP_NETDISC_PROBE_NETWORKS`. Die Suche geht per UDP an die Broadcast-Adresse dieses Netzes auf Port 48899. Was antwortet, ist ein Fund auf dem Bildschirm Discovered. Einer ist ein USR IoT USR-W610 (Schlüsselwort `www.usr.cn`, aus seinem Handbuch). Ein anderer ist ein Hi-Flying-Modul, aus denen die Elfin-Reihe gemacht ist (`HF-A11ASSISTHREAD`). HotLoop scannt nie und fragt nie ein Netz, das ihm nicht genannt wurde. Ein Fund ist ein Vorschlag. HotLoop kann nicht wissen, was an der seriellen Leitung des Adapters hängt, also legt das Annehmen kein Gerät an. Die Karte sagt, dass man eines mit dem Protokoll `serialdef`, der Adresse des Adapters und der Definition der Ausrüstung hinzufügt. Nichts öffnet einen Port an einem Router. Der Knoten wählt den Adapter aus dem LAN heraus an, und der Verkehr des Adapters bleibt dort.
+
+**Die Leitung teilen.** Der TCP-Port eines seriellen Servers und ein serieller Port nehmen jeweils nur ein Programm auf. HotLoop ist dieses Programm. Setzen Sie `"virtualTty": "/run/hotloop/tty/avr"` in den Geräteoptionen. HotLoop legt unter diesem Pfad ein serielles Gerät an. Es ist ein Link auf ein Pseudoterminal, nur Linux. Andere Programme auf dem Knoten öffnen es wie `/dev/ttyUSB0`. Was das Gerät auf der Leitung sagt, erreicht sie ebenso wie HotLoop. Was sie schreiben, geht über dieselbe Leitung hinaus. Die Leitung ist geteilt und nicht besessen. Ein Programm, das darauf schreibt, spricht mitten im Polling von HotLoop mit dem Gerät. Es hört auch die Antworten von HotLoop. Das Gerät wird bei jeder Wiederverbindung von HotLoop unter demselben Pfad neu angelegt und entfernt, wenn das Gerät geschlossen wird. Ein Pfad, der kein Link dieser Art ist, wird nie ersetzt. Geben Sie unter einem Container dem anderen Programm dasselbe Verzeichnis.

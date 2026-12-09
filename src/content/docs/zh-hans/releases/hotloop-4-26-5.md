@@ -1,0 +1,8 @@
+---
+title: "core 4.26.5 发布说明"
+description: "HotLoop core 4.26.5 包含什么、升级时有哪些变化,以及动手处理一个正在运行的工厂之前应该先读什么。"
+sidebar:
+  label: "4.26.5"
+---
+
+4.26.5 是 4.26.3 的多架构构建：同样的代码，除 amd64 外，还为 arm64（Edge、IoT 和 Edge Relay 另有 arm/v7）构建。产品有哪些变化，请阅读 [4.26.3](/zh-hans/releases/hotloop-4-26-3/)。

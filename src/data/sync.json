@@ -2,14 +2,14 @@
   "repos": {
     "hotloop": {
       "slug": "HotLoop-io/hotloop",
-      "ref": "a1732847",
-      "sha": "a1732847cbad1468a44fedeb027e06bf25bc04c3",
+      "ref": "v4.26.5",
+      "sha": "70695498df125345b0319f5c5ee58d6716b1bca6",
       "release": {
-        "tag": "v4.25.7",
-        "version": "4.25.7",
+        "tag": "v4.26.5",
+        "version": "4.26.5",
         "prerelease": false,
-        "publishedAt": "2026-12-05T20:17:37Z",
-        "sha": "3ff7bae473898f8649f687c64f15079838620617"
+        "publishedAt": null,
+        "sha": "11b37788b1bcf521ad4d5173ee0026baceb0639a"
       }
     },
     "flow": {
@@ -264,7 +264,7 @@
       "group": "Screens and alerts",
       "title": "The home pack",
       "label": null,
-      "status": "next",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/HOME-PACK.md",
       "release": false
@@ -308,7 +308,7 @@
       "group": "Screens and alerts",
       "title": "Agent access",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/MCP.md",
       "release": false
@@ -319,7 +319,7 @@
       "group": "Devices and data",
       "title": "Native Drivers for a PLC Gateway",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/PROTOCOLS.md",
       "release": false
@@ -330,7 +330,7 @@
       "group": "Devices and data",
       "title": "Serial and text protocol devices",
       "label": null,
-      "status": "next",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/SERIAL-PROTOCOLS.md",
       "release": false
@@ -429,7 +429,7 @@
       "group": "Devices and data",
       "title": "Import a Home Assistant backup",
       "label": null,
-      "status": "next",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/HA-IMPORT.md",
       "release": false
@@ -484,7 +484,7 @@
       "group": "Operate",
       "title": "The HTTP API",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "hotloop",
       "source": "docs/API.md",
       "release": false
@@ -1532,6 +1532,28 @@
       "status": "released",
       "repo": "hotloop",
       "source": "docs/releases/4.25.7.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-26-3",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.26.3 release notes",
+      "label": "4.26.3",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.26.3.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-26-5",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.26.5 release notes",
+      "label": "4.26.5",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.26.5.md",
       "release": true
     },
     {

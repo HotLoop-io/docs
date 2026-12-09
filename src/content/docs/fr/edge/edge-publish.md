@@ -106,8 +106,28 @@ Un administrateur la désactive ou la réactive depuis Réglages, Services inté
 | `HOTLOOP_EDGE_PUBLISH_USER` / `_PASSWORD` | s. o. | Identifiants du broker |
 | `HOTLOOP_EDGE_PUBLISH_TLS` | `false` | |
 | `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` | `false` | À activer par déploiement ; ne le définissez jamais par défaut |
+| `HOTLOOP_EDGE_PUBLISH_CLIENT_CERT_FILE` / `_CLIENT_KEY_FILE` | s. o. | TLS mutuel : les fichiers PEM du certificat avec lequel ce nœud se connecte et sa clé privée. Ils vont ensemble et demandent TLS |
+| `HOTLOOP_EDGE_PUBLISH_CA_FILE` | s. o. | Le PEM de la CA qui a signé le certificat du broker, quand ce n'est pas une CA publique |
 | `HOTLOOP_EDGE_PUBLISH_QUEUE_PATH` | `/data/forward.db` | Le fichier de la file de retransmission |
 | `HOTLOOP_EDGE_PUBLISH_QUEUE_MAX_BYTES` | `67108864` (64 MiB) | Le fichier de la file ne dépasse jamais cette taille ; les lectures les plus anciennes sont évincées, et comptées, pour rester en dessous. `0` signifie sans limite, avec un avertissement. Toute autre valeur inférieure à 1 MiB fonctionne comme 1 MiB, avec un avertissement |
+
+## AWS IoT Core et tout broker qui veut un certificat client
+
+AWS IoT Core accepte un appareil par son certificat. C'est du MQTT sur TLS au port 8883. Le certificat est la connexion, sans mot de passe. Une stratégie IoT sur le certificat dit quels topics il peut utiliser. Le publisher d'edge parle cela. Dans Settings, Destinations, Edge publisher (ou `PUT /api/destinations/edge_publish`) :
+
+| Champ | Valeur |
+|---|---|
+| Broker | `xxxxxxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883` (le point de terminaison Device data du compte) |
+| TLS | activé |
+| Certificat client, Clé privée client | le PEM qu'Amazon a remis à la création du certificat de l'objet |
+| Certificat CA du broker | vide : celle d'Amazon est une CA publique |
+| Id de groupe Sparkplug | n'importe lequel, c'est un niveau du topic |
+
+La clé est stockée scellée et n'est plus affichée. La stratégie doit permettre à l'id client `iiot-edge-<group>-<node>` de se connecter, de publier sur `spBv1.0/<group>/*` et de s'abonner à `spBv1.0/<group>/NCMD/<node>`. Elle doit aussi lui permettre de s'abonner au topic de configuration du même nœud. Un broker qui refuse la négociation, c'est la liaison montante qui est coupée. Les lectures attendent sur disque et partent quand le problème est réglé.
+
+Dans le chart (Gateway, Edge et Edge Relay), `edgePublish.clientCertSecret` nomme un Secret. Il contient `tls.crt` et `tls.key`, et `ca.crt` seulement pour une CA privée. Le chart le monte et définit les trois variables `_FILE`, avec `edgePublish.tls: true`.
+
+**Vérifié :** la connexion, un nœud sans certificat et un nœud avec un certificat d'une autre CA refusés. Aussi un nœud avec le bon publiant NBIRTH et NDATA. La preuve est un vrai Mosquitto 2.1.2 avec `require_certificate`. **Ensuite :** la même exécution contre AWS IoT Core lui-même.
 
 ## Dans le chart Helm
 

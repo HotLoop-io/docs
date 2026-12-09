@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.25.7
+reviewed: hotloop=4.26.5
 title: "HotLoop IoT overview"
 description: "HotLoop IoT is the automation base. It has entities, automations, Glass screens, alarms, MQTT discovery, and native drivers. It runs on SQLite or Postgres."
 sidebar:

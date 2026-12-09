@@ -50,3 +50,51 @@ automation can attach it to a notification.
 ## Events
 
 HotLoop subscribes to the camera's event service and keeps the subscription alive. It makes a new one if the camera drops it. A camera that holds state (motion now, an input's level) tells HotLoop the state when the subscription starts. So a tag is right from the first second. Every change after is in the logbook under the camera: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
+
+## Recording to the node
+
+A camera can be recorded to the node's own disk, with nothing sent anywhere. Set one to record and the node opens the camera's stream (RTSP, over TCP, H.264 or H.265). It writes MP4 files as the stream arrives. There is no ffmpeg and no transcoding. A camera costs the node the network it uses and the disk it fills.
+
+```
+PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
+```
+
+| Setting | Means |
+|---|---|
+| `mode` `events` | a clip for each motion or person event, with `pre_seconds` before and `post_seconds` after |
+| `mode` `continuous` | everything, in files of `segment_seconds` |
+| `retention_days` | how long clips are kept |
+| `max_gb` | the most this camera's clips take on the disk; the oldest go first |
+| `profile` | which of the camera's profiles; left out, its largest H.264 or H.265 picture |
+
+A clip is a fragmented MP4. It plays in a browser's player, VLC and any phone. A clip cut short by a crash or a full disk plays to where it stopped. A clip begins on a key frame. The seconds before an event start at the key frame before them. A person who walks in during motion makes the clip a person's. A camera that sees motion all night makes a clip every ten minutes, not one file. Clips are under `HOTLOOP_RECORDINGS_DIR`, which is `/data/recordings` in its own volume in the charts. Each camera has a folder, and then the date. List them with `GET /api/cameras/{id}/clips`. Play one at `/api/camera-clips/{clip}/video`. Ask for one now with `POST /api/cameras/{id}/record`.
+
+### Events start flows
+
+Each recorded camera has two sensors, `binary_sensor.<camera>_motion` and
+`binary_sensor.<camera>_person`, on while the camera says so and unknown until it has
+said anything (not every camera detects people). A rule with a state trigger on one
+starts the moment the camera says it:
+
+```json
+{"id":"porch-person","name":"Person at the porch","enabled":true,
+ "triggers":[{"type":"state","entityId":"binary_sensor.porch_cam_person","to":"on"}],
+ "actions":[{"type":"log_event","params":{"message":"someone is at the porch"}}]}
+```
+
+The sensor's `clip` attribute is the clip being written, so a flow can carry it in a
+message. The camera's own names for these events are matched on what they say. `CellMotionDetector/Motion` and `MotionAlarm` are motion. Topics with `Person`, `People` or `Human` in them are a person. A tamper, a vehicle, a face or an animal is
+not either.
+
+The Cameras screen (Plant group) lists the recorded cameras with what each is seeing now. It asks for a clip, changes or stops a camera's recording, and lists its clips. It plays one in the page. Its words are in all 14 languages. The agent tool `record_camera_now` asks for a clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` and `list_camera_clips` do the rest. The [home pack](/iot/home-pack/) puts a picture and
+the sensors of each camera on a Cameras screen of its own.
+
+### Where it keeps them
+
+| Setting | Default | Means |
+|---|---|---|
+| `HOTLOOP_RECORDINGS_ENABLED` | `true` | the recorder; it does nothing until a camera is set to record |
+| `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | where the clips are. In the Helm charts it is its own volume (`recordings.persistence`, 50Gi) |
+
+Recording is written the way the stream arrives. A camera that sends B-frames is
+timed from its own stamps, so the clip plays in order. The node reads the camera's stream over TCP. It goes through NAT and Flux like any other connection to the camera. A camera that drops its stream is opened again after 2 seconds, then after longer, up to a minute.

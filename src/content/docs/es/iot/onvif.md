@@ -44,3 +44,44 @@ Las cámaras con Media2 (perfil T) se leen a través de él, y las demás a trav
 ## Eventos
 
 HotLoop se suscribe al servicio de eventos de la cámara y mantiene viva la suscripción. Crea otra si la cámara la corta. Una cámara que guarda estado (movimiento ahora, el nivel de una entrada) informa a HotLoop del estado cuando empieza la suscripción. Así un tag es correcto desde el primer segundo. Cada cambio posterior queda en el registro de actividad bajo la cámara: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
+
+## Grabar en el nodo
+
+Una cámara puede grabarse en el disco del propio nodo, sin enviar nada a ningún sitio. Configure una para grabar y el nodo abre el flujo de la cámara (RTSP, por TCP, H.264 o H.265). Escribe archivos MP4 tal como llega el flujo. No hay ffmpeg ni transcodificación. Una cámara le cuesta al nodo la red que usa y el disco que llena.
+
+```
+PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
+```
+
+| Ajuste | Significa |
+|---|---|
+| `mode` `events` | un clip por cada evento de movimiento o de persona, con `pre_seconds` antes y `post_seconds` después |
+| `mode` `continuous` | todo, en archivos de `segment_seconds` |
+| `retention_days` | cuánto tiempo se guardan los clips |
+| `max_gb` | lo máximo que ocupan en disco los clips de esta cámara; los más antiguos se van primero |
+| `profile` | cuál de los perfiles de la cámara; si se omite, su imagen H.264 o H.265 más grande |
+
+Un clip es un MP4 fragmentado. Se reproduce en el reproductor de un navegador, en VLC y en cualquier teléfono. Un clip que un fallo o un disco lleno cortó se reproduce hasta donde se detuvo. Un clip empieza en un key frame. Los segundos anteriores a un evento empiezan en el key frame previo. Una persona que entra durante el movimiento hace que el clip sea de persona. Una cámara que ve movimiento toda la noche hace un clip cada diez minutos, no un solo archivo. Los clips están bajo `HOTLOOP_RECORDINGS_DIR`, que es `/data/recordings` en un volumen propio en los charts. Cada cámara tiene una carpeta, y luego la fecha. Lístelos con `GET /api/cameras/{id}/clips`. Reproduzca uno en `/api/camera-clips/{clip}/video`. Pida uno ahora con `POST /api/cameras/{id}/record`.
+
+### Los eventos inician flujos
+
+Cada cámara grabada tiene dos sensores, `binary_sensor.<camera>_motion` y `binary_sensor.<camera>_person`, activos mientras la cámara lo indica y desconocidos hasta que ha dicho algo (no todas las cámaras detectan personas). Una regla con un disparador de estado sobre uno de ellos arranca en el instante en que la cámara lo dice:
+
+```json
+{"id":"porch-person","name":"Person at the porch","enabled":true,
+ "triggers":[{"type":"state","entityId":"binary_sensor.porch_cam_person","to":"on"}],
+ "actions":[{"type":"log_event","params":{"message":"someone is at the porch"}}]}
+```
+
+El atributo `clip` del sensor es el clip que se está escribiendo, así que un flujo puede llevarlo en un mensaje. Los nombres propios de la cámara para estos eventos se comparan con lo que dicen. `CellMotionDetector/Motion` y `MotionAlarm` son movimiento. Los tópicos con `Person`, `People` o `Human` son una persona. Un sabotaje, un vehículo, una cara o un animal no es ni lo uno ni lo otro.
+
+La pantalla Cameras (grupo Plant) lista las cámaras grabadas con lo que ve ahora cada una. Pide un clip, cambia o detiene la grabación de una cámara y lista sus clips. Reproduce uno en la página. Sus textos están en los 14 idiomas. La herramienta de agente `record_camera_now` pide un clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` y `list_camera_clips` hacen el resto. El [paquete del hogar](/es/iot/home-pack/) pone una imagen y los sensores de cada cámara en una pantalla Cameras propia.
+
+### Dónde los guarda
+
+| Ajuste | Por defecto | Significa |
+|---|---|---|
+| `HOTLOOP_RECORDINGS_ENABLED` | `true` | el grabador; no hace nada hasta que una cámara se configura para grabar |
+| `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | dónde están los clips. En los charts de Helm es su propio volumen (`recordings.persistence`, 50Gi) |
+
+La grabación se escribe tal como llega el flujo. Una cámara que envía B-frames se sincroniza con sus propias marcas, así que el clip se reproduce en orden. El nodo lee el flujo de la cámara por TCP. Pasa por NAT y Flux como cualquier otra conexión a la cámara. Una cámara que pierde su flujo se vuelve a abrir tras 2 segundos y luego tras más, hasta un minuto.

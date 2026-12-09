@@ -106,8 +106,28 @@ HotLoop は実際の機器と実際のサーバーに対して実行しており
 | `HOTLOOP_EDGE_PUBLISH_USER` / `_PASSWORD` | なし | ブローカーの認証情報 |
 | `HOTLOOP_EDGE_PUBLISH_TLS` | `false` | |
 | `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` | `false` | デプロイごとのオプトインです。既定では決して設定しないでください |
+| `HOTLOOP_EDGE_PUBLISH_CLIENT_CERT_FILE` / `_CLIENT_KEY_FILE` | なし | 相互 TLS: このノードがログインに使う証明書とその秘密鍵の PEM ファイル。両方そろえて使い、TLS が必要です |
+| `HOTLOOP_EDGE_PUBLISH_CA_FILE` | なし | ブローカーの証明書に署名した CA の PEM。公開 CA でない場合に使います |
 | `HOTLOOP_EDGE_PUBLISH_QUEUE_PATH` | `/data/forward.db` | 転送キューのファイル |
 | `HOTLOOP_EDGE_PUBLISH_QUEUE_MAX_BYTES` | `67108864` (64 MiB) | キューファイルはこれを超えて大きくならず、これを保つために古い読み取り値が取り除かれて数えられます。`0` は無制限で、警告が出ます。それ以外で 1 MiB 未満のものは 1 MiB として動き、警告が出ます |
+
+## AWS IoT Core と、クライアント証明書を求めるすべてのブローカー
+
+AWS IoT Core は、証明書でデバイスを受け付けます。ポート 8883 の TLS 上の MQTT です。証明書がログインで、パスワードはありません。証明書に付ける IoT ポリシーが、使えるトピックを定めます。エッジパブリッシャーはこれに対応しています。Settings、Destinations、Edge publisher(または `PUT /api/destinations/edge_publish`)で次のように設定します。
+
+| フィールド | 値 |
+|---|---|
+| ブローカー | `xxxxxxxxxxxx-ats.iot.us-east-2.amazonaws.com:8883`(アカウントの Device data エンドポイント) |
+| TLS | オン |
+| クライアント証明書、クライアント秘密鍵 | Thing の証明書を作成したときに Amazon が発行した PEM |
+| ブローカー CA 証明書 | 空。Amazon の CA は公開 CA です |
+| Sparkplug グループ id | 任意。トピックの階層の 1 つです |
+
+キーは封印された状態で保存され、再表示されません。ポリシーは、クライアント id `iiot-edge-<group>-<node>` が接続し、`spBv1.0/<group>/*` に発行し、`spBv1.0/<group>/NCMD/<node>` を購読することを許可する必要があります。同じノードの設定トピックを購読することも許可する必要があります。ブローカーがハンドシェイクを断る場合はアップリンクが止まった状態です。読み取り値はディスク上で待機し、復旧すると送られます。
+
+チャート(Gateway、Edge、Edge Relay)では、`edgePublish.clientCertSecret` が Secret を指します。この Secret には `tls.crt` と `tls.key` があり、プライベート CA の場合のみ `ca.crt` もあります。チャートはそれをマウントし、`edgePublish.tls: true` とともに 3 つの `_FILE` 変数を設定します。
+
+**検証済み:** ログイン、証明書のないノードと別の CA の証明書を持つノードが拒否されること。また、正しい証明書を持つノードが NBIRTH と NDATA を発行すること。根拠は `require_certificate` を有効にした実際の Mosquitto 2.1.2 です。**次に:** 同じ実行を AWS IoT Core そのもので行います。
 
 ## Helm チャートでは
 

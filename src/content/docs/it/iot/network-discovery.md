@@ -38,6 +38,7 @@ Su una rete indicata, un sondaggio invia una domanda mDNS per ogni tipo di servi
 | mDNS `_http._tcp`, qualsiasi altra cosa | una pagina web, o un servizio per cui HotLoop non ha parole | lo registra |
 | SSDP | un dispositivo UPnP, per il suo uuid: tipi di dispositivo, `SERVER` e, con il sondaggio attivo, la sua descrizione | lo registra |
 | DHCP | un dispositivo che chiede un indirizzo: MAC, nome host, classe del fornitore | lo registra |
+| una ricerca UDP sulla 48899 (sondaggio attivo) | un server seriale: un USR IoT USR-W610 (parola chiave `www.usr.cn`, che risponde con IP, MAC, MID e versione, dalla Search in LAN del manuale dell'USR-W610) o un modulo Hi-Flying come l'Elfin EW11 (`HF-A11ASSISTHREAD`, che risponde `ip,mac,model`, come lo usa la discovery di altri progetti) | lo registra e non crea alcun dispositivo: HotLoop non può sapere che cosa è collegato alla linea seriale dell'adattatore. La scheda dice come aggiungere il dispositivo (protocollo `serialdef`, indirizzo `tcp://` o `rfc2217://` e definizione dell'apparecchiatura, vedi [Dispositivi seriali e a testo](/it/iot/serial-protocols/)) |
 
 «Lo registra» merita comunque un clic. Su una rete di stabilimento ogni scatola dovrebbe essere una che qualcuno conosce, e un ritrovamento accettato è una decisione con un nome e un'ora. La prossima cosa sconosciuta si nota.
 
@@ -83,7 +84,7 @@ Solo la replica che detiene il lock del rilevamento di rete ascolta e sonda; le 
 
 ## Backup
 
-`net_finds` è in ogni backup: ciò che è stato sentito, e chi ha accettato o ignorato cosa. Le decisioni sono la parte che la rete non ripete mai.
+`net_finds` e `net_finds_adapters` sono in ogni backup. I server seriali hanno una tabella a parte. Conservano ciò che è stato sentito e chi ha accettato o ignorato che cosa. Le decisioni sono la parte che la rete non ripete.
 
 ## Come viene testato
 

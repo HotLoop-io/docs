@@ -5,10 +5,6 @@ description: "Every call HotLoop answers over HTTP, what it needs, what it takes
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.25.7, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 Every call the Gateway answers over HTTP, what it needs, what it takes and what
 it gives back. The web UI uses nothing else: there is no private API behind the
 screens, so anything the UI can do, a script can do with the same calls and the
@@ -346,6 +342,9 @@ see [Not in this product](#not-in-this-product).
 | `POST` | `/api/protocols/defs` | `protocols.write` | all |
 | `POST` | `/api/protocols/defs/check` | `protocols.read` | all |
 | `POST` | `/api/protocols/defs/import` | `protocols.write` | all |
+| `GET` | `/api/protocols/catalogue` | `protocols.read` | all |
+| `POST` | `/api/protocols/catalogue/install` | `protocols.write` | all |
+| `POST` | `/api/protocols/ai/draft` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}` | `protocols.read` | all |
 | `DELETE` | `/api/protocols/defs/{id}` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}/bundle` | `protocols.read` | all |
@@ -380,6 +379,21 @@ see [Not in this product](#not-in-this-product).
 | `GET` | `/api/unifi-protect/{id}/cameras/{camera}/snapshot` | `devices.read` | all |
 | `GET` | `/api/onvif/{id}/profiles/{profile}/snapshot` | `devices.read` | all |
 | `POST` | `/api/onvif/discover` | `devices.write` | all |
+| `GET` | `/api/cameras` | `devices.read` | all |
+| `GET` | `/api/cameras/{id}/recording` | `devices.read` | all |
+| `PUT` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `DELETE` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `POST` | `/api/cameras/{id}/record` | `devices.write` | all |
+| `GET` | `/api/cameras/{id}/clips` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
+| `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/radios` | `devices.read` | all |
+| `POST` | `/api/radios/pair` | `devices.write` | all |
+| `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
+| `DELETE` | `/api/radios/pair/{id}` | `devices.write` | all |
+| `GET` | `/api/radios/stacks/{protocol}/quadlet` | `devices.read` | all |
+| `GET` | `/api/radios/stacks/{protocol}/kubernetes` | `devices.read` | all |
 | `GET` | `/api/discovery` | `devices.read` | all |
 | `GET` | `/api/discovery/{source}/{key}` | `devices.read` | all |
 | `POST` | `/api/discovery/{source}/{key}/accept` | `devices.write` | all |
@@ -431,6 +445,8 @@ see [Not in this product](#not-in-this-product).
 | `DELETE` | `/api/energy/meters/{id}` | `energy.write` | all |
 | `GET` | `/api/energy/summary` | `energy.read` | all |
 | `GET` | `/api/energy/summary/{period}` | `energy.read` | all |
+| `GET` | `/api/energy/home` | `energy.read` | all |
+| `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
@@ -486,6 +502,7 @@ see [Not in this product](#not-in-this-product).
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
 | `GET` | `/api/scripts/{id}` | `scripts.read` | all |
@@ -820,7 +837,7 @@ binary and a Helm install can't) and is left out otherwise.
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.25.7"
+  "version": "4.26.5"
 }
 ```
 
@@ -885,6 +902,23 @@ and for one that ships with HotLoop. `204`.
 The definition as a bundle file (`hotloop-protocol/1`), with the signature it was
 installed with, for another node or for the EmberNet App Store's review.
 `?version=` for an older version.
+
+### `GET /api/protocols/catalogue`
+
+The EmberNet App Store's protocol library: `{"url", "signer", "generated", "entries": [...]}`. Each entry has `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, and `state`. The `state` is `included`, `installed`, `update` or `available`. `included` means it ships in this HotLoop. `update` means the store has a newer version than this node. The `have` and `haveOrigin` fields say what this node has. The node
+reads `https://hotloop.io/protocols/index.json`, or the address in `HOTLOOP_PROTOCOL_CATALOGUE`.
+`503` when it cannot be reached.
+
+### `POST /api/protocols/catalogue/install`
+
+`{"id": "...", "version": "..."}` (the version is optional; the newest is the default). Admin-only.
+Fetches the entry's bundle. It checks the bundle's checksum against the index. It checks its ML-DSA-87 signature against the trusted signers (the store's key is built in). It stores the bundle as `signed`, with the same vector checks as saving. `400` for a bundle with no signature or a wrong one. `409` for a definition that ships with this HotLoop or a version already stored. `404` for one the catalog lacks. `503` when the catalog cannot be reached.
+
+### `POST /api/protocols/ai/draft`
+
+The AI definition builder. A multipart form with `document` (a PDF or text file) or `text`. It has an optional `hint` (what the device is). Admin-only. The node reads the document. It asks the model for a definition. The model comes from three settings. They are `HOTLOOP_AI_KEY` (or `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` and `HOTLOOP_AI_MODEL`. The base URL is an OpenAI-compatible API, DeepInfra's by default. It runs every check and every test vector the draft carries. It hands the model what failed, up to three times. Returns `{"source",
+"problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: the last draft,
+whether or not it passes. Nothing is saved. `503` when no key is set.
 
 ### `POST /api/protocols/console`
 
@@ -1244,6 +1278,99 @@ interface) and answers `{"cameras":[...]}` with each one that replied: its
 `location` and `profiles` its scopes say. `?wait=` is how many seconds to listen,
 1 to 15, default 3. It adds nothing; a person adds the camera as a device with
 protocol `onvif`.
+
+## Camera recording
+
+An ONVIF camera's picture kept on the node's own disk, as clips, with retention. The motion and person events begin the clips. Reading is `devices.read`. Setting a camera to record is `devices.write`. So is asking for a clip, and removing one.
+How it works is in [ONVIF cameras](/iot/onvif/#recording-to-the-node).
+
+### `GET /api/cameras`
+
+Every camera that is set to be recorded, each with its settings and what its
+recorder is doing.
+
+```json
+[{"device_id":"porch-cam","enabled":true,"mode":"events","pre_seconds":5,"post_seconds":10,"segment_seconds":60,"retention_days":14,"max_gb":20,
+  "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
+```
+
+`status.state` is `recording`, `connecting`, `waiting`, `error` or `disabled`. `waiting` means the camera is not a connected device yet. `error` comes with `error` saying why.
+`status.active` says which events the camera is saying now.
+
+### `GET /api/cameras/{id}/recording`
+
+One camera's settings and status. `404` for a camera that is not set to be recorded.
+
+### `PUT /api/cameras/{id}/recording`
+
+Records a camera, or changes how. The device has to be an ONVIF device. It is `400` otherwise, and `404` for one that is not there. Everything but the camera is optional. `profile` is the ONVIF profile token, and left out it is the largest H.264 or H.265 picture. `enabled` is true. `mode` is `events`, or `continuous`. `pre_seconds` is 5, up to 30. `post_seconds` is 10, up to 600. `segment_seconds` is 60, for continuous. `retention_days` is 14. `max_gb` is 20. It is the most this camera's clips take on the disk, and the oldest go first. The camera's motion and
+person sensors appear at once.
+
+### `DELETE /api/cameras/{id}/recording`
+
+Stops recording the camera. Its clips stay until their retention.
+
+### `POST /api/cameras/{id}/record`
+
+Asks for a clip now. It is `?seconds=` or `{"seconds":n}` long, 1 to 600, default 30. `202`. `400` when
+the camera is not set to record.
+
+### `GET /api/cameras/{id}/clips`
+
+The camera's clips, newest first. `?from=` and `?to=` are RFC 3339, the last eight days by default. `?limit=` is 1 to 1000 (100).
+
+```json
+[{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
+  "started_at":"2026-12-06T19:40:56Z","ended_at":"2026-12-06T19:41:31Z","bytes":18874368,"complete":true,"seconds":35,
+  "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
+```
+
+`kind` is `person`, `motion`, `manual` (asked for) or `continuous`. `complete` is false for a clip that is being written. It is false for one a crash or a full disk cut short. That one plays up to where it stopped.
+
+### `GET /api/camera-clips/{clip}`
+
+One clip, as the list shows it. `404` for an unknown one.
+
+### `GET /api/camera-clips/{clip}/video`
+
+The clip as `video/mp4`. It has `Range` so a browser's player can seek. `404` when
+the file is no longer on the node.
+
+### `DELETE /api/camera-clips/{clip}`
+
+Removes a clip and its file. `400` for one that is still being written.
+
+## Radios
+
+The add-device wizard for Matter, Thread, Zigbee and Z-Wave. See
+RADIOS.md. Reading needs `devices.read`. Opening or closing a pairing window needs `devices.write`. It lets a new device onto the plant's networks.
+
+### `GET /api/radios`
+
+The radios attached. It says whether each protocol can pair right now, and why not. It lists the pairing sessions and the Matter bridge. In an `--mcp-stdio` helper it
+answers `{"running":false}`.
+
+### `POST /api/radios/pair`
+
+Opens a pairing window: `{"protocol":"matter","code":"..."}` or
+`{"protocol":"zigbee","seconds":120}`. Answers `202` with a session. `503` when that controller is not running here. `400` for a bad code or protocol.
+
+### `GET /api/radios/pair/{id}`
+
+One session: `waiting`, `joined`, `failed` or `closed`, with its message and
+what joined. `404` for one HotLoop doesn't know.
+
+### `DELETE /api/radios/pair/{id}`
+
+Closes the window early, on the radio too, and answers with the session.
+
+### `GET /api/radios/stacks/{protocol}/quadlet`
+
+The Podman Quadlet unit for that protocol's controller, as plain text. For one that needs a radio, `radio=/dev/ttyACM0` names the serial device.
+
+### `GET /api/radios/stacks/{protocol}/kubernetes`
+
+The same controller as a k3s manifest. `namespace=` defaults to `hotloop`.
 
 ## MQTT discovery
 
@@ -1944,6 +2071,10 @@ hour in a window costs. `enabled` left out is `true`. `201` with `{"meter": {...
 saying what is wrong: the tag is not there or is not a number, a band is not on a
 quarter hour, a power meter with a factor. `409` for an id that is taken.
 
+An electricity meter can also take a `role` (`grid`, the default, `solar`,
+`battery_charge`, `battery_discharge` or `device`). Only `grid` has a tariff; a
+tariff on any other role is refused (`400`).
+
 ### `GET /api/energy/meters/{id}`
 
 One meter, as the list shows it. `404` for an unknown one.
@@ -1987,6 +2118,22 @@ quarter hour of the window, as the kilowatts it averaged), `peak_at` (when it
 started), `peak_covered_seconds` (how much of that quarter hour was read; below 900
 the peak is understated) and `cost` (the peak times the price). The row's `cost`
 stays what the energy cost; `costs` and `per_unit` include the demand charge.
+
+### `GET /api/energy/home`
+
+A home's energy over a window, in kilowatt hours. It says what came from the grid and what it cost. It says what the solar panels made, and what the battery took in and gave back. It says what each device used. The window is `?period=` or `?from=&to=` as for
+the summary. `solar_kwh` and `battery` are left out when no meter has that role.
+
+```json
+{"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
+ "grid_costs":[{"currency":"USD","cost":1.68}],"solar_kwh":11.2,
+ "battery":{"charged_kwh":3,"discharged_kwh":1,"net_kwh":2},
+ "devices":[{"meter":"dryer","name":"Dryer","kwh":2.5,"estimated":false}],"devices_kwh":2.5,"estimated":false}
+```
+
+### `GET /api/energy/home/{period}`
+
+The same, with the period in the path.
 
 ### `GET /api/energy/summary/{period}`
 
@@ -2476,16 +2623,17 @@ Bring a Home Assistant backup across. Its automations, scripts and scenes become
 
 ### `POST /api/import/home-assistant`
 
-The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). Needs both
-`automations.write` and `scripts.write`, so an admin. Nothing is made. `200`
+The request body is the backup, the `.tar` file Home Assistant makes. Send it as it is (`Content-Type: application/x-tar`, up to 4 GiB). A backup Home Assistant
+protected with a password is opened with that password in an `X-Backup-Password` header. The password is used to read the file and is kept nowhere.
+Needs both `automations.write` and `scripts.write`, so an admin. Nothing is
+made. `200`
 with the token and the plan:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a
-Home Assistant backup, or a backup protected with a password.
+Every item has a status. `ready` is exact, and it names only entities HotLoop has. `waiting` is exact, but it names an entity HotLoop does not have yet: add the device and import again. `unsupported` means part of it has no exact HotLoop equivalent. None of it is made, and `reasons` says which part. `exists` means HotLoop has a rule or script by that id that an import did not make. An import does not replace what a person wrote. `400` for a file that is not a Home Assistant backup. `400` for a protected backup sent with no password, and for a password that does not open it.
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -2512,6 +2660,18 @@ in any process:
 ```json
 [{"id":"cip_cycle","name":"CIP cycle","fields":[{"name":"minutes","type":"number","required":true,"min":1,"max":60,"unit":"min"}],"sequence":[{"type":"call_service","params":{"entityId":"switch.cip_pump","service":"switch.turn_on"}}],"mode":"skip","createdAt":"2026-09-28T10:00:00Z","updatedAt":"2026-09-28T10:00:00Z","lastRun":"2026-09-28T10:05:00Z","lastStatus":"succeeded","runCount":3,"running":0}]
 ```
+
+### `POST /api/scenes/capture`
+
+Keeps how the home is right now as a scene. The scene is a script, `scene_<name>`. It sets each named entity back to what it is at this moment. Admin-only, like
+any script.
+
+```json
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+It puts back lights, switches, fans, locks, covers and valves. Lights and fans go back on at their level, or off. Covers and valves go back open, closed, or at a position. `?dry_run=true` answers `{"dry_run":true,"replaces":false,"script":{...}}`
+and makes nothing. `201` with the script. `200` when it replaced a scene a capture made before. One thing that cannot be put back exactly refuses the whole scene with `400`. That is a state that is unknown or unavailable, a bad reading, or a sensor. A scene never runs with something quietly left out. `409` when a script of that id was written by hand. The script's button goes on the Home screen the next time the home pack runs ([The home pack](/iot/home-pack/)). Its name is what somebody says to run it.
 
 ### `POST /api/scripts`
 

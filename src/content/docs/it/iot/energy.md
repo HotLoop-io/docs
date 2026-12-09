@@ -29,6 +29,22 @@ Un contatore `production` conta ciò che la linea ha prodotto. Non ha tariffa, e
 
 Createne uno nella schermata Energia (Nuovo contatore) o con `POST /api/energy/meters` (vedi [l'API HTTP](/it/iot/api/#energia)). Solo un amministratore crea, modifica o rimuove un contatore (`energy.write`); tutti leggono (`energy.read`). Il tag deve esistere ed essere un numero. Se il tag viene eliminato in seguito, il contatore dice che è in attesa, e riprende il tag quando viene ricreato.
 
+## Una casa: fotovoltaico, una batteria e ogni dispositivo
+
+Un contatore di elettricità ha un `role`. Se omesso, è la rete: ciò che la casa preleva e paga, con una tariffa. Gli altri quattro si leggono accanto, contano allo stesso modo e non hanno tariffa, così nulla è contato due volte.
+
+| `role` | Il contatore legge | Dicitura in Home |
+|---|---|---|
+| `grid` (il predefinito) | ciò che la casa preleva dalla rete | Dalla rete |
+| `solar` | ciò che hanno prodotto i pannelli | Prodotto dal solare |
+| `battery_charge` | ciò che è entrato nella batteria | Nella batteria |
+| `battery_discharge` | ciò che è uscito dalla batteria | Dalla batteria |
+| `device` | ciò che ha usato un elettrodomestico (dai al contatore il suo nome) | Quanto ha usato ogni dispositivo |
+
+Un ruolo diverso da `grid` è solo per `electricity` e non ha tariffa. Quindi la bolletta, il costo per unità prodotta e la tariffa di potenza restano quelli della rete. I sensori dei contatori portano l'icona del ruolo. `sensor.<meter>_today` è ciò che mostrano le schermate Home.
+
+`GET /api/energy/home/{period}` (oppure `?period=`, oppure `?from=&to=`) risponde con le parole di una casa. Tutto in kilowattora qualunque sia l'unità di ogni contatore. Contiene `grid_kwh` e `grid_costs`. Contiene `solar_kwh` e `battery` solo quando la casa ha un contatore per loro. La batteria ha `charged_kwh`, `discharged_kwh` e `net_kwh`. Contiene `devices` con quello che ha usato di più per primo. Lo strumento MCP è `get_home_energy`. La schermata Energy mostra gli stessi riquadri. La scheda di un contatore solare, di batteria o di dispositivo dice che cos'è. Il [pacchetto casa](/it/iot/home-pack/) costruisce una schermata Home energy dai contatori.
+
 ## Come conta
 
 Ogni dieci secondi il motore legge il tag di ogni contatore dalla stessa cache che legge ogni schermata, e calcola ciò che ogni nuova lettura aggiunge. Ciò che aggiunge va in intervalli da 15 minuti, nel database, nella stessa transazione dell'ultima lettura del contatore. Quindi un riavvio non perde nulla e non conta nulla due volte.

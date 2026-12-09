@@ -5,10 +5,12 @@ sidebar:
   label: "Tất cả bản phát hành core"
 ---
 
-HotLoop IoT, Edge, Gateway và Edge Relay là một mã nguồn và phát hành cùng nhau từ một tag, nên chỉ có một bộ ghi chú phát hành cho cả bốn, và đây là bộ đó. Bản mới nhất là 4.25.7. Cùng các ghi chú này có trên [hotloop.io](https://hotloop.io/releases/core/), kèm ngày phát hành của từng bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có ghi chú riêng, trong [chỉ mục ghi chú phát hành](/vi/releases/).
+HotLoop IoT, Edge, Gateway và Edge Relay là một mã nguồn và phát hành cùng nhau từ một tag, nên chỉ có một bộ ghi chú phát hành cho cả bốn, và đây là bộ đó. Bản mới nhất là 4.26.5. Cùng các ghi chú này có trên [hotloop.io](https://hotloop.io/releases/core/), kèm ngày phát hành của từng bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có ghi chú riêng, trong [chỉ mục ghi chú phát hành](/vi/releases/).
 
 Mỗi bản phát hành có trang riêng, viết vào ngày nó ra. Một ghi chú đánh dấu "sẽ có trong bản phát hành tiếp theo" mô tả một bản chưa ra, nên không có gì trong đó nằm trong những gì bạn đã cài.
 
+- [Ghi chú phát hành: HotLoop core 4.26.5](/vi/releases/hotloop-4-26-5/)
+- [Ghi chú phát hành: HotLoop core 4.26.3](/vi/releases/hotloop-4-26-3/)
 - [Ghi chú phát hành: HotLoop core 4.25.7](/vi/releases/hotloop-4-25-7/)
 - [Ghi chú phát hành: HotLoop core 4.25.6](/vi/releases/hotloop-4-25-6/)
 - [Ghi chú phát hành: HotLoop core 4.25.5](/vi/releases/hotloop-4-25-5/)

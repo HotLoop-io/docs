@@ -3,10 +3,6 @@ title: "HTTP API на HotLoop"
 description: "Всяко извикване, на което HotLoop отговаря през HTTP, какво изисква, какво приема и какво връща. Уеб интерфейсът не използва нищо друго."
 ---
 
-:::note[Какво предстои]
-Тази страница обхваща и няколко неща, които са по-нови от HotLoop core 4.25.7, последното издание. Част от тях може да я няма в това, което сте инсталирали. [Бележките към изданията](/bg/releases/) казват какво е променено.
-:::
-
 Всяко извикване, на което Gateway отговаря по HTTP, какво изисква, какво приема и какво връща. Уеб интерфейсът не използва нищо друго: зад екраните няма частен API, така че всичко, което интерфейсът може да прави, един скрипт може да го прави със същите извиквания и същите разрешения.
 
 Тази страница се проверява спрямо кода. Затова списъкът с маршрутите и кой може да ги извиква не е описание на API-то такова, каквото е било някога. Формите на заявките и отговорите по-долу са взети от работещ Gateway; тестовете не ги проверяват, така че ако промените обработчик, променете и неговия раздел тук.
@@ -244,6 +240,9 @@ HotLoop се доставя като IoT, Edge, Gateway и Edge Relay от ед�
 | `POST` | `/api/protocols/defs` | `protocols.write` | all |
 | `POST` | `/api/protocols/defs/check` | `protocols.read` | all |
 | `POST` | `/api/protocols/defs/import` | `protocols.write` | all |
+| `GET` | `/api/protocols/catalogue` | `protocols.read` | all |
+| `POST` | `/api/protocols/catalogue/install` | `protocols.write` | all |
+| `POST` | `/api/protocols/ai/draft` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}` | `protocols.read` | all |
 | `DELETE` | `/api/protocols/defs/{id}` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}/bundle` | `protocols.read` | all |
@@ -278,6 +277,21 @@ HotLoop се доставя като IoT, Edge, Gateway и Edge Relay от ед�
 | `GET` | `/api/unifi-protect/{id}/cameras/{camera}/snapshot` | `devices.read` | all |
 | `GET` | `/api/onvif/{id}/profiles/{profile}/snapshot` | `devices.read` | all |
 | `POST` | `/api/onvif/discover` | `devices.write` | all |
+| `GET` | `/api/cameras` | `devices.read` | all |
+| `GET` | `/api/cameras/{id}/recording` | `devices.read` | all |
+| `PUT` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `DELETE` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `POST` | `/api/cameras/{id}/record` | `devices.write` | all |
+| `GET` | `/api/cameras/{id}/clips` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
+| `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/radios` | `devices.read` | all |
+| `POST` | `/api/radios/pair` | `devices.write` | all |
+| `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
+| `DELETE` | `/api/radios/pair/{id}` | `devices.write` | all |
+| `GET` | `/api/radios/stacks/{protocol}/quadlet` | `devices.read` | all |
+| `GET` | `/api/radios/stacks/{protocol}/kubernetes` | `devices.read` | all |
 | `GET` | `/api/discovery` | `devices.read` | all |
 | `GET` | `/api/discovery/{source}/{key}` | `devices.read` | all |
 | `POST` | `/api/discovery/{source}/{key}/accept` | `devices.write` | all |
@@ -329,6 +343,8 @@ HotLoop се доставя като IoT, Edge, Gateway и Edge Relay от ед�
 | `DELETE` | `/api/energy/meters/{id}` | `energy.write` | all |
 | `GET` | `/api/energy/summary` | `energy.read` | all |
 | `GET` | `/api/energy/summary/{period}` | `energy.read` | all |
+| `GET` | `/api/energy/home` | `energy.read` | all |
+| `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
@@ -384,6 +400,7 @@ HotLoop се доставя като IoT, Edge, Gateway и Edge Relay от ед�
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
 | `GET` | `/api/scripts/{id}` | `scripts.read` | all |
@@ -632,7 +649,7 @@ Readiness. Пингва базата данни с бюджет от 5 секу�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.25.7"
+  "version": "4.26.3"
 }
 ```
 
@@ -677,6 +694,18 @@ Readiness. Пингва базата данни с бюджет от 5 секу�
 ### `GET /api/protocols/defs/{id}/bundle`
 
 Дефиницията като файл на пакет (`hotloop-protocol/1`), с подписа, с който е инсталирана, за друг възел или за прегледа на App Store на EmberNet. `?version=` за по-стара версия.
+
+### `GET /api/protocols/catalogue`
+
+Библиотеката с протоколи на EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. Всеки запис има `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` и `state`. `state` е `included`, `installed`, `update` или `available`. `included` означава, че идва с този HotLoop. `update` означава, че магазинът има по-нова версия от този възел. Полетата `have` и `haveOrigin` казват какво има този възел. Възелът чете `https://hotloop.io/protocols/index.json` или адреса в `HOTLOOP_PROTOCOL_CATALOGUE`. `503`, когато не може да бъде достигнат.
+
+### `POST /api/protocols/catalogue/install`
+
+`{"id": "...", "version": "..."}` (версията е по избор; по подразбиране най-новата). Само за администратори. Изтегля пакета на записа. Проверява контролната сума на пакета спрямо индекса. Проверява подписа му ML-DSA-87 спрямо доверените подписващи (ключът на магазина е вграден). Съхранява пакета като `signed`, със същите проверки на векторите като при запис. `400` за пакет без подпис или с грешен. `409` за дефиниция, която идва с този HotLoop, или за версия, която вече е съхранена. `404` за такава, каквато каталогът няма. `503`, когато каталогът не може да бъде достигнат.
+
+### `POST /api/protocols/ai/draft`
+
+Конструкторът на дефиниции с ИИ. Multipart форма с `document` (PDF или текстов файл) или `text`. Има по избор `hint` (какво е устройството). Само за администратори. Възелът чете документа. Иска дефиниция от модела. Моделът идва от три настройки. Те са `HOTLOOP_AI_KEY` (или `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` и `HOTLOOP_AI_MODEL`. Базовият URL е OpenAI-съвместимо API, по подразбиране това на DeepInfra. Изпълнява всяка проверка и всеки тестов вектор, които носи черновата. Връща на модела какво е пропаднало, до три пъти. Връща `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}`: последната чернова, минала или не. Нищо не се съхранява. `503`, когато не е зададен ключ.
 
 ### `POST /api/protocols/console`
 
@@ -906,6 +935,89 @@ SSID-тата на обекта с `enabled`, мрежата, в която са
 ### `POST /api/onvif/discover`
 
 Сондира мрежата за ONVIF камери (WS-Discovery, multicast сондиране от всеки интерфейс) и отговаря с `{"cameras":[...]}` с всяка, която е отговорила: нейния `endpoint`, `xaddrs`, `address`, с който да се добави, и `name`, `hardware`, `location` и `profiles`, които казват нейните scopes. `?wait=` е колко секунди да се слуша, от 1 до 15, по подразбиране 3. Не добавя нищо; човек добавя камерата като устройство с протокол `onvif`.
+
+## Запис от камери
+
+Картината на ONVIF камера, съхранена на собствения диск на възела като клипове, с период на съхранение. Събитията за движение и човек започват клиповете. Четенето е `devices.read`. Настройването на камера да записва е `devices.write`. Такива са и заявката за клип и премахването на един. Как работи, е описано в [ONVIF камери](/bg/iot/onvif/#запис-на-възела).
+
+### `GET /api/cameras`
+
+Всяка камера, настроена да записва, със своите настройки и с това, което прави записващото ѝ устройство.
+
+```json
+[{"device_id":"porch-cam","enabled":true,"mode":"events","pre_seconds":5,"post_seconds":10,"segment_seconds":60,"retention_days":14,"max_gb":20,
+  "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
+```
+
+`status.state` е `recording`, `connecting`, `waiting`, `error` или `disabled`. `waiting` означава, че камерата още не е свързано устройство. `error` идва с `error`, което казва защо. `status.active` казва кои събития камерата подава сега.
+
+### `GET /api/cameras/{id}/recording`
+
+Настройките и състоянието на една камера. `404` за камера, която не е настроена да записва.
+
+### `PUT /api/cameras/{id}/recording`
+
+Записва камера или променя как. Устройството трябва да е ONVIF устройство. Иначе е `400`, а `404` за такова, което го няма. Всичко освен камерата е по избор. `profile` е токенът на ONVIF профила, а пропуснат е най-голямата H.264 или H.265 картина. `enabled` е true. `mode` е `events` или `continuous`. `pre_seconds` е 5, до 30. `post_seconds` е 10, до 600. `segment_seconds` е 60, за непрекъснат запис. `retention_days` е 14. `max_gb` е 20. Това е най-много, което клиповете на тази камера заемат на диска, а най-старите си отиват първи. Сензорите за движение и човек на камерата се появяват веднага.
+
+### `DELETE /api/cameras/{id}/recording`
+
+Спира записа на камерата. Клиповете ѝ остават до изтичане на периода им на съхранение.
+
+### `POST /api/cameras/{id}/record`
+
+Заявява клип сега. Той е с дължина `?seconds=` или `{"seconds":n}`, от 1 до 600, по подразбиране 30. `202`. `400`, когато камерата не е настроена да записва.
+
+### `GET /api/cameras/{id}/clips`
+
+Клиповете на камерата, най-новите първи. `?from=` и `?to=` са RFC 3339, последните осем дни по подразбиране. `?limit=` е от 1 до 1000 (100).
+
+```json
+[{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
+  "started_at":"2026-12-06T19:40:56Z","ended_at":"2026-12-06T19:41:31Z","bytes":18874368,"complete":true,"seconds":35,
+  "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
+```
+
+`kind` е `person`, `motion`, `manual` (заявен) или `continuous`. `complete` е false за клип, който се записва. Той е false за такъв, прекъснат от срив или препълнен диск. Този се възпроизвежда до мястото, където е спрял.
+
+### `GET /api/camera-clips/{clip}`
+
+Един клип, както го показва списъкът. `404` за непознат.
+
+### `GET /api/camera-clips/{clip}/video`
+
+Клипът като `video/mp4`. Поддържа `Range`, за да може плеърът на браузъра да превърта. `404`, когато файлът вече не е на възела.
+
+### `DELETE /api/camera-clips/{clip}`
+
+Премахва клип и файла му. `400` за такъв, който още се записва.
+
+## Радиа
+
+Съветникът за добавяне на устройства за Matter, Thread, Zigbee и Z-Wave. Вижте RADIOS.md. Четенето изисква `devices.read`. Отварянето или затварянето на прозорец за сдвояване изисква `devices.write`. То пуска ново устройство в мрежите на завода.
+
+### `GET /api/radios`
+
+Свързаните радиомодули. Казва дали всеки протокол може да сдвоява в момента и защо не. Изброява сесиите за сдвояване и моста Matter. В помощник `--mcp-stdio` отговаря `{"running":false}`.
+
+### `POST /api/radios/pair`
+
+Отваря прозорец за сдвояване: `{"protocol":"matter","code":"..."}` или `{"protocol":"zigbee","seconds":120}`. Отговаря `202` със сесия. `503`, когато този контролер не работи тук. `400` за грешен код или протокол.
+
+### `GET /api/radios/pair/{id}`
+
+Една сесия: `waiting`, `joined`, `failed` или `closed`, със съобщението ѝ и това, което се е присъединило. `404` за такава, която HotLoop не познава.
+
+### `DELETE /api/radios/pair/{id}`
+
+Затваря прозореца по-рано, и на радиото, и отговаря със сесията.
+
+### `GET /api/radios/stacks/{protocol}/quadlet`
+
+Единицата Podman Quadlet на контролера на този протокол, като обикновен текст. За такъв, който се нуждае от радио, `radio=/dev/ttyACM0` назовава серийното устройство.
+
+### `GET /api/radios/stacks/{protocol}/kubernetes`
+
+Същият контролер като манифест за k3s. `namespace=` по подразбиране е `hotloop`.
 
 ## MQTT откриване
 
@@ -1397,6 +1509,8 @@ SSID-тата на обекта с `enabled`, мрежата, в която са
 
 Създава брояч. `id` са малки букви, цифри, `-` и `_`. `kind` е `electricity`, `gas`, `water`, `air`, `heat` или `production`. `mode` е `counter` (натрупващ таг: използваното е колко се е придвижил, по `factor`) или `power` (скорост: използваното е скоростта за времето, през което е била, с `power_unit` `W`, `kW` или `MW`, и `unit` `Wh`, `kWh` или `MWh`). `source` е тагът. `tariff` е фиксирана `price` на единица с незадължителна `currency` и незадължителни `bands` (`from` и `to` на четвърт час, `days`, `price`) за тарифа по часови пояси; брояч за производство няма такива. Електромер в `Wh`, `kWh` или `MWh` може да има и `demand_price` в тарифата: колко струва един киловат от най-високата му четвърт час в прозорец. Пропуснато `enabled` е `true`. `201` с `{"meter": {...}, "warnings": []}`. `400`, който казва какво не е наред: тагът го няма или не е число, лента не е на четвърт час, брояч за мощност с множител. `409` за заето id.
 
+Електромерът може да носи и `role` (`grid`, по подразбиране, `solar`, `battery_charge`, `battery_discharge` или `device`). Само `grid` има тарифа; тарифа за друга роля се отхвърля (`400`).
+
 ### `GET /api/energy/meters/{id}`
 
 Един брояч, както го показва списъкът. `404` за непознат.
@@ -1423,6 +1537,21 @@ SSID-тата на обекта с `enabled`, мрежата, в която са
 `coverage` е делът на досегашния прозорец, който отчитанията покриват. Цени в две валути никога не се събират, така че има ред `per_unit` за всяка. `cost_per_unit` е `null`, когато нищо не е произведено (`reason` е `nothing_made`) или когато е произведено и никой брояч с цена още не е отброил използване (`nothing_counted`): това не е отговор, не е нула.
 
 Брояч с `demand_price` има `demand` в реда си: `peak_kw` (най-високата четвърт час на прозореца, като киловатите, които е средно), `peak_at` (кога е започнала), `peak_covered_seconds` (колко от тази четвърт час е прочетено; под 900 пикът е занижен) и `cost` (пикът по цената). `cost` на реда остава това, което е струвала енергията; `costs` и `per_unit` включват таксата за мощност.
+
+### `GET /api/energy/home`
+
+Енергията на един дом за прозорец от време, в киловатчасове. Казва какво е дошло от мрежата и колко е струвало. Казва какво са произвели слънчевите панели и какво батерията е поела и върнала. Казва какво е използвало всяко устройство. Прозорецът е `?period=` или `?from=&to=` както при обобщението. `solar_kwh` и `battery` се пропускат, когато никой електромер няма тази роля.
+
+```json
+{"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
+ "grid_costs":[{"currency":"USD","cost":1.68}],"solar_kwh":11.2,
+ "battery":{"charged_kwh":3,"discharged_kwh":1,"net_kwh":2},
+ "devices":[{"meter":"dryer","name":"Dryer","kwh":2.5,"estimated":false}],"devices_kwh":2.5,"estimated":false}
+```
+
+### `GET /api/energy/home/{period}`
+
+Същото, с периода в пътя.
 
 ### `GET /api/energy/summary/{period}`
 
@@ -1748,13 +1877,13 @@ ISA-18.2: възникването, потвърждаването и връща
 
 ### `POST /api/import/home-assistant`
 
-Тялото на заявката е копието, файлът `.tar`, който прави Home Assistant. Изпратете го както е (`Content-Type: application/x-tar`, до 4 GiB). Нужни са и `automations.write`, и `scripts.write`, така че администратор. Нищо не се създава. `200` с токена и плана:
+Тялото на заявката е архивът, `.tar` файлът, който прави Home Assistant. Изпратете го както е (`Content-Type: application/x-tar`, до 4 GiB). Архив, който Home Assistant е защитил с парола, се отваря с тази парола в хедър `X-Backup-Password`. Паролата служи за четене на файла и не се съхранява никъде. Изисква и `automations.write`, и `scripts.write`, така че администратор. Нищо не се създава. `200` с токена и плана:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-Всеки елемент има статус. `ready` е точен и назовава само същности, които HotLoop има. `waiting` е точен, но назовава същност, която HotLoop още няма: добавете устройството и импортирайте отново. `unsupported` означава, че част от него няма точен еквивалент в HotLoop. Нищо от него не се създава, а `reasons` казва коя част. `exists` означава, че HotLoop има правило или скрипт с това id, което импорт не е създал. Импортът не заменя написаното от човек. `400` за файл, който не е резервно копие на Home Assistant, или копие, защитено с парола.
+Всеки елемент има статус. `ready` е точен и назовава само същности, които HotLoop има. `waiting` е точен, но назовава същност, която HotLoop още няма: добавете устройството и импортирайте отново. `unsupported` означава, че част няма точен еквивалент в HotLoop. Нищо от това не се създава, а `reasons` казва коя част. `exists` означава, че HotLoop има правило или скрипт с този id, който импортът не е създал. Импортът не замества това, което човек е написал. `400` за файл, който не е архив на Home Assistant. `400` за защитен архив, изпратен без парола, и за парола, която не го отваря.
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1771,6 +1900,16 @@ ISA-18.2: възникването, потвърждаването и връща
 ```json
 [{"id":"cip_cycle","name":"CIP cycle","fields":[{"name":"minutes","type":"number","required":true,"min":1,"max":60,"unit":"min"}],"sequence":[{"type":"call_service","params":{"entityId":"switch.cip_pump","service":"switch.turn_on"}}],"mode":"skip","createdAt":"2026-09-28T10:00:00Z","updatedAt":"2026-09-28T10:00:00Z","lastRun":"2026-09-28T10:05:00Z","lastStatus":"succeeded","runCount":3,"running":0}]
 ```
+
+### `POST /api/scenes/capture`
+
+Запазва как е домът в момента като сцена. Сцената е скрипт, `scene_<name>`. Той връща всяка назована същност към това, което е в този миг. Само за администратори, като всеки скрипт.
+
+```json
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+Връща светлини, ключове, вентилатори, ключалки, покривала и вентили. Светлините и вентилаторите се връщат включени на нивото си или изключени. Покривалата и вентилите се връщат отворени, затворени или на позиция. `?dry_run=true` отговаря `{"dry_run":true,"replaces":false,"script":{...}}` и не създава нищо. `201` със скрипта. `200`, когато е заместил сцена, създадена от по-ранно запомняне. Нещо, което не може да се върне точно, отказва цялата сцена с `400`. Това е неизвестно или недостъпно състояние, лошо отчитане или сензор. Сцена никога не се изпълнява с мълчаливо пропуснато нещо. `409`, когато скрипт с този id е написан на ръка. Бутонът на скрипта отива на екрана Home при следващото изпълнение на пакета за дома ([Пакетът за дома](/bg/iot/home-pack/)). Името му е това, което някой казва, за да го пусне.
 
 ### `POST /api/scripts`
 

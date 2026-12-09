@@ -44,3 +44,44 @@ Kameras mit Media2 (Profil T) werden darüber gelesen, alle anderen über Media.
 ## Ereignisse
 
 HotLoop abonniert den Ereignisdienst der Kamera und hält das Abonnement am Leben. Es legt ein neues an, wenn die Kamera es beendet. Eine Kamera, die einen Zustand hält (Bewegung jetzt, der Pegel eines Eingangs), meldet HotLoop den Zustand beim Start des Abonnements. So stimmt ein Tag von der ersten Sekunde an. Jede weitere Änderung steht im Logbuch unter der Kamera: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
+
+## Auf dem Knoten aufzeichnen
+
+Eine Kamera kann auf der eigenen Platte des Knotens aufgezeichnet werden, ohne dass etwas irgendwohin gesendet wird. Stellen Sie eine zur Aufzeichnung ein, und der Knoten öffnet den Stream der Kamera (RTSP, über TCP, H.264 oder H.265). Er schreibt MP4-Dateien, so wie der Stream ankommt. Es gibt kein ffmpeg und keine Transkodierung. Eine Kamera kostet den Knoten das Netz, das sie nutzt, und die Platte, die sie füllt.
+
+```
+PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
+```
+
+| Einstellung | Bedeutung |
+|---|---|
+| `mode` `events` | ein Clip für jedes Bewegungs- oder Personenereignis, mit `pre_seconds` davor und `post_seconds` danach |
+| `mode` `continuous` | alles, in Dateien von `segment_seconds` |
+| `retention_days` | wie lange Clips aufbewahrt werden |
+| `max_gb` | das Meiste, was die Clips dieser Kamera auf der Platte belegen; die ältesten gehen zuerst |
+| `profile` | welches der Profile der Kamera; weggelassen, ihr größtes H.264- oder H.265-Bild |
+
+Ein Clip ist ein fragmentiertes MP4. Er spielt im Player eines Browsers, in VLC und auf jedem Telefon. Ein Clip, den ein Absturz oder eine volle Platte abgeschnitten hat, spielt bis zu der Stelle, an der er aufhörte. Ein Clip beginnt an einem Key Frame. Die Sekunden vor einem Ereignis beginnen am Key Frame davor. Eine Person, die während der Bewegung hereinkommt, macht den Clip zu dem einer Person. Eine Kamera, die die ganze Nacht Bewegung sieht, macht alle zehn Minuten einen Clip, nicht eine Datei. Die Clips liegen unter `HOTLOOP_RECORDINGS_DIR`, das ist `/data/recordings` in einem eigenen Volume in den Charts. Jede Kamera hat einen Ordner, dann das Datum. Listen Sie sie mit `GET /api/cameras/{id}/clips`. Spielen Sie einen unter `/api/camera-clips/{clip}/video` ab. Fordern Sie jetzt einen an mit `POST /api/cameras/{id}/record`.
+
+### Ereignisse starten Abläufe
+
+Jede aufgezeichnete Kamera hat zwei Sensoren, `binary_sensor.<camera>_motion` und `binary_sensor.<camera>_person`, an, solange die Kamera es sagt, und unbekannt, bis sie etwas gesagt hat (nicht jede Kamera erkennt Personen). Eine Regel mit einem Zustands-Trigger auf einen von ihnen startet in dem Moment, in dem die Kamera es sagt:
+
+```json
+{"id":"porch-person","name":"Person at the porch","enabled":true,
+ "triggers":[{"type":"state","entityId":"binary_sensor.porch_cam_person","to":"on"}],
+ "actions":[{"type":"log_event","params":{"message":"someone is at the porch"}}]}
+```
+
+Das Attribut `clip` des Sensors ist der Clip, der gerade geschrieben wird, sodass ein Ablauf ihn in einer Nachricht mitführen kann. Die eigenen Bezeichnungen der Kamera für diese Ereignisse werden nach dem erkannt, was sie sagen. `CellMotionDetector/Motion` und `MotionAlarm` sind Bewegung. Topics mit `Person`, `People` oder `Human` darin sind eine Person. Eine Manipulation, ein Fahrzeug, ein Gesicht oder ein Tier ist weder das eine noch das andere.
+
+Der Bildschirm Cameras (Gruppe Plant) listet die aufgezeichneten Kameras mit dem, was jede gerade sieht. Er fordert einen Clip an, ändert oder stoppt die Aufzeichnung einer Kamera und listet ihre Clips. Er spielt einen in der Seite ab. Seine Texte gibt es in allen 14 Sprachen. Das Agenten-Tool `record_camera_now` fordert einen Clip an. `set_camera_recording`, `delete_camera_recording`, `list_cameras` und `list_camera_clips` erledigen den Rest. Das [Home-Paket](/de/iot/home-pack/) legt ein Bild und die Sensoren jeder Kamera auf einen eigenen Cameras-Bildschirm.
+
+### Wo sie abgelegt werden
+
+| Einstellung | Standard | Bedeutung |
+|---|---|---|
+| `HOTLOOP_RECORDINGS_ENABLED` | `true` | der Recorder; er tut nichts, bis eine Kamera zur Aufzeichnung eingestellt ist |
+| `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | wo die Clips liegen. In den Helm-Charts ist es ein eigenes Volume (`recordings.persistence`, 50Gi) |
+
+Die Aufzeichnung wird so geschrieben, wie der Stream ankommt. Eine Kamera, die B-Frames sendet, wird nach ihren eigenen Zeitstempeln getaktet, sodass der Clip in der richtigen Reihenfolge spielt. Der Knoten liest den Stream der Kamera über TCP. Er läuft durch NAT und Flux wie jede andere Verbindung zur Kamera. Eine Kamera, die ihren Stream verliert, wird nach 2 Sekunden wieder geöffnet und dann nach immer längerer Zeit, bis zu einer Minute.

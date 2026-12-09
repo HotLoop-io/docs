@@ -18,6 +18,8 @@ Các cơ sở dữ liệu HotLoop ghi vào:
 | InfluxDB 2 và 3 | InfluxDB 2.9.1 và InfluxDB 3 Core 3.12.0 | [bên dưới](#influxdb-2-và-3) |
 | MySQL và MariaDB | MySQL 26.7.0 và MariaDB 13.0.2 | [bên dưới](#mysql-và-mariadb) |
 | Kafka API (luồng sự kiện) | Apache Kafka 4.4.0 và Redpanda 26.2.6 | [bên dưới](#kafka-api-luồng-sự-kiện) |
+| Amazon S3 và các kho tương thích S3 | Garage 2.4.1 (ký trong một vùng riêng); bản thân Amazon S3 là bước tiếp theo | [bên dưới](#amazon-s3-và-các-kho-tương-thích-s3) |
+| Azure Event Hubs và Microsoft Fabric Eventstream | Apache Kafka 4.4.0 với cách đăng nhập của các dịch vụ; bản thân các dịch vụ Azure là bước tiếp theo | [bên dưới](#azure-event-hubs-và-microsoft-fabric) |
 
 ## Thêm một đích
 
@@ -229,6 +231,45 @@ Con số là `value`; văn bản là `text` còn `value` là null; JSON không m
 - Sự kiện là luồng trực tiếp. Không có lịch sử của chúng để bắt kịp, nên sự kiện sinh ra khi broker vắng mặt, hoặc vượt quá bộ đệm đầy, sẽ bị mất, và trạng thái của đích đếm số đó (`eventsLost`) và thẻ Cài đặt hiển thị.
 - Broker biến mất giữa chừng một lần ghi sẽ khiến đích **ngừng** trong vòng 25 giây, và các số đo trong lần ghi đó là phần còn nợ. (Nếu không, franz-go sẽ chờ mãi một lần ghi mà nó không thể chứng minh là chưa tới nơi; HotLoop để nó bỏ cuộc, và đó là lý do bản trùng có thể xảy ra.)
 - Số đo mà broker sẽ không bao giờ nhận (lớn hơn mức một thông điệp cho phép) bị từ chối riêng lẻ, được đếm và nêu tên trong nhật ký hệ thống, còn phần còn lại của lô vẫn đi tiếp.
+
+## Azure Event Hubs và Microsoft Fabric
+
+Gửi các số đọc tới Azure Event Hubs, và tới một Microsoft Fabric Eventstream qua endpoint tùy chỉnh của nó. Cả hai đều trả lời trên API Kafka ở cổng 9093. Có hai loại, `eventhubs` và `fabric`. Mọi điều ở trên đều đúng với chúng. Đó là cùng JSON trên topic, cùng hàng đợi, cùng cơ chế bắt kịp, cùng ít-nhất-một-lần. Điều chúng cố định giúp bạn là phần đăng nhập.
+
+```json
+{"id":"cloud","name":"Plant to Azure","kind":"eventhubs",
+ "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
+```
+
+- Mật khẩu là **chuỗi kết nối** mà Azure cấp cho event hub. Nó nằm trong Settings, Shared access policies. Với Fabric, đó là endpoint tùy chỉnh của Eventstream, tab Kafka. HotLoop đọc namespace từ `Endpoint=` và hub từ `EntityPath=`, nên riêng chuỗi này đã là một đích hoàn chỉnh. Hãy cho thêm `address` (`name.servicebus.windows.net`) và `table` (hub) khi chuỗi là của namespace. Nó không có `EntityPath`.
+- TLS được bật, đăng nhập là SASL PLAIN với người dùng `$ConnectionString`, và cổng là 9093. Không có điều nào trong số đó có thể đổi ở các loại này, và `insecureSkipVerify` bị bỏ qua.
+- **Event hub phải tồn tại.** Azure không tạo hub khi một client Kafka yêu cầu, nên HotLoop không cố làm vậy. Hub không có nghĩa là đích bị ngừng, kèm "there is no event hub named ...". Nó tự kết nối ngay khi hub được tạo.
+- Nguồn nhật ký hệ thống (`eventsTopic`) bị tắt trừ khi bạn đặt nó qua API tới một hub thứ hai do bạn tạo.
+- Producer yêu cầu mọi bản sao xác nhận và không yêu cầu ghi idempotent. Một lần thử lại có thể đến hai lần, điều mà luồng đã nói: `deviceId`, `tag` và `ts` nêu rõ nó.
+- Một chính sách truy cập chia sẻ có **Send** là đủ. Namespace bậc Basic hoàn toàn không có endpoint Kafka (giới hạn của Azure): hãy dùng Standard trở lên.
+
+**Đã xác minh:** đăng nhập, chuỗi kết nối, hub bị thiếu và toàn bộ hợp đồng của đích (mất kết nối, khởi động lại, broker treo, lưu giữ). Bằng chứng là một Apache Kafka 4.4.0 thật với TLS, đăng nhập `$ConnectionString` và tắt tự tạo topic. **Tiếp theo:** cùng hợp đồng đó chạy trên một namespace Azure Event Hubs và một Fabric Eventstream.
+
+## Amazon S3 và các kho tương thích S3
+
+Các số đọc được ghi dưới dạng đối tượng vào Amazon S3, hoặc vào bất kỳ thứ gì nói API của nó. Đó là Garage (kho mà EmberNet tự vận hành), MinIO, Ceph, Wasabi và Cloudflare R2. Mỗi lô một đối tượng, JSON phân tách bằng dòng mới, mỗi dòng một số đọc. Đó là cùng JSON mà loại Kafka đặt lên một topic (xem ở trên). Nên thứ đọc được loại này cũng đọc được loại kia. Athena, Fabric, Spark và DuckDB đều đọc nó nguyên trạng.
+
+```json
+{"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
+ "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
+```
+
+- `address` là endpoint. Để trống nghĩa là Amazon S3 trong `options.region` (`s3.us-east-2.amazonaws.com`, qua TLS). Kho của riêng bạn là `host:port`, với `useTls` bật hoặc tắt tùy cách thiết lập. Các endpoint của Amazon được định địa chỉ với bucket nằm trong tên máy chủ. Mọi endpoint khác để bucket trong đường dẫn, đó là điều Garage và MinIO cần.
+- `database` là bucket và `table` là thư mục trong đó (`hotloop` trừ khi bạn nói khác). Bucket phải tồn tại: HotLoop không tạo bucket nào.
+- `username` là id khóa truy cập và `password` là khóa truy cập bí mật. Khóa cần `s3:PutObject` và `s3:ListBucket` (HotLoop xem bucket khi kết nối, và ghi).
+- `options.region` là vùng mà yêu cầu được ký cho, `us-east-1` trừ khi bạn nói khác. Garage chỉ trả lời vùng nó được thiết lập, và nói rõ điều đó.
+- CA của một kho có chứng chỉ riêng được đặt trong `options.caCert`, như với Kafka.
+
+**Khóa trông thế nào:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. Thư mục và giờ là của số đọc đầu tiên trong lô (UTC). Phần đuôi là tám chữ số thập lục phân của băm của chính lô. Cùng một lô gửi hai lần là cùng một khóa và tự thay thế chính nó. Phần bắt kịp sau một lần mất kết nối chồng lên những gì đã đi trực tiếp. Một lô chỉ chồng lấn là một đối tượng khác. Vì vậy luồng là ít-nhất-một-lần, như của loại Kafka. `deviceId`, `tag` và `ts` nêu rõ một bản trùng. Các thư mục `dt=` và `hh=` là thứ Athena và Spark đọc như các phân vùng.
+
+Khóa sai khiến đích bị ngừng. Bí mật sai, vùng sai và bucket không tồn tại cũng vậy. Trạng thái hiển thị điều S3 đã nói. Không có Amazon SDK nào trong HotLoop. Chính HotLoop ký các yêu cầu bằng Signature Version 4. Bài kiểm tra đối chiếu bộ ký với các ví dụ có lời giải của chính Amazon.
+
+**Đã xác minh:** toàn bộ hợp đồng của đích (mất kết nối, khởi động lại, kho treo, lưu giữ), các từ chối đăng nhập và vùng, và mọi đối tượng được đọc lại. Bằng chứng là Garage 2.4.1. Bộ ký được kiểm tra trên hai ví dụ trong tài liệu của Amazon. **Tiếp theo:** cùng hợp đồng đó chạy trên chính Amazon S3.
 
 HotLoop nói Kafka API qua [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), được ghi nhận trong `NOTICE`. Nó làm tệp nhị phân nặng thêm khoảng 5 MiB.
 

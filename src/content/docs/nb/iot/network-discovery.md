@@ -38,6 +38,7 @@ På et oppført nettverk sender en sondering et mDNS-spørsmål for hver tjenest
 | mDNS `_http._tcp`, alt annet | en nettside, eller en tjeneste HotLoop ikke har ord for | registrerer den |
 | SSDP | en UPnP-enhet, etter uuid: enhetstyper, `SERVER` og, med sondering på, beskrivelsen | registrerer den |
 | DHCP | en enhet som ber om en adresse: MAC, vertsnavn, leverandørklasse | registrerer den |
+| et UDP-søk på 48899 (probing på) | en seriell server: en USR IoT USR-W610 (nøkkelord `www.usr.cn`, svarer med IP, MAC, MID og versjon, fra Search in LAN i USR-W610-manualen) eller en Hi-Flying-modul som Elfin EW11 (`HF-A11ASSISTHREAD`, svarer `ip,mac,model`, slik andre prosjekters oppdagelse bruker den) | registrerer den og lager ingen enhet: HotLoop kan ikke vite hva som er koblet til adapterets serielle linje. Kortet sier hvordan du legger til enheten (protokoll `serialdef`, adresse `tcp://` eller `rfc2217://` og definisjonen av utstyret, se [Serielle og tekstbaserte enheter](/nb/iot/serial-protocols/)) |
 
 «Registrerer den» er fortsatt verdt et klikk. På et anleggsnettverk bør hver boks være en noen kjenner til, og et godtatt funn er en beslutning med navn og tidspunkt på. Neste ukjente ting skiller seg ut.
 
@@ -83,7 +84,7 @@ Bare replikaen som holder låsen for nettverksoppdagelsen lytter og sonderer; de
 
 ## Sikkerhetskopier
 
-`net_finds` er i hver sikkerhetskopi: hva som ble hørt, og hvem som godtok eller ignorerte hva. Beslutningene er den delen nettverket aldri sier igjen.
+`net_finds` og `net_finds_adapters` er med i hver sikkerhetskopi. De serielle serverne har en egen tabell. De holder på hva som ble hørt, og hvem som godtok eller ignorerte hva. Avgjørelsene er den delen nettverket aldri sier igjen.
 
 ## Hvordan det testes
 

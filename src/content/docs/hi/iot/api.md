@@ -3,10 +3,6 @@ title: "HTTP API"
 description: "HotLoop जिन कॉल का HTTP पर उत्तर देता है, उनके लिए क्या चाहिए, क्या लेता है और क्या लौटाता है। वेब UI इसके अलावा कुछ और इस्तेमाल नहीं करता।"
 ---
 
-:::note[जो आने वाला है]
-यह पृष्ठ कुछ ऐसी चीज़ों को भी कवर करता है जो HotLoop core 4.25.7 से नई हैं, जो अभी की सबसे नई रिलीज़ है। इनमें से कुछ आपके इंस्टॉल किए हुए संस्करण में न हों। [रिलीज़ नोट्स](/hi/releases/) बताते हैं कि क्या बदला।
-:::
-
 Gateway HTTP पर जो भी कॉल लेता है, हर कॉल को क्या चाहिए, वह क्या लेती है और क्या लौटाती है। वेब UI इसके अलावा कुछ और इस्तेमाल नहीं करता: स्क्रीन के पीछे कोई निजी API नहीं है, इसलिए UI जो कुछ कर सकता है, स्क्रिप्ट वही सब उन्हीं कॉल और उन्हीं अनुमतियों से कर सकती है।
 
 यह पेज कोड के विरुद्ध जाँचा जाता है। इसलिए रूट की सूची और उन्हें कौन कॉल कर सकता है, यह किसी पुराने API का वर्णन नहीं है। नीचे के अनुरोध और प्रतिक्रिया के रूप चल रहे Gateway से लिए गए हैं; टेस्ट इन्हें नहीं जाँचते, इसलिए अगर आप कोई हैंडलर बदलें तो यहाँ उसका सेक्शन भी बदलें।
@@ -244,6 +240,9 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Edge R
 | `POST` | `/api/protocols/defs` | `protocols.write` | all |
 | `POST` | `/api/protocols/defs/check` | `protocols.read` | all |
 | `POST` | `/api/protocols/defs/import` | `protocols.write` | all |
+| `GET` | `/api/protocols/catalogue` | `protocols.read` | all |
+| `POST` | `/api/protocols/catalogue/install` | `protocols.write` | all |
+| `POST` | `/api/protocols/ai/draft` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}` | `protocols.read` | all |
 | `DELETE` | `/api/protocols/defs/{id}` | `protocols.write` | all |
 | `GET` | `/api/protocols/defs/{id}/bundle` | `protocols.read` | all |
@@ -278,6 +277,21 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Edge R
 | `GET` | `/api/unifi-protect/{id}/cameras/{camera}/snapshot` | `devices.read` | all |
 | `GET` | `/api/onvif/{id}/profiles/{profile}/snapshot` | `devices.read` | all |
 | `POST` | `/api/onvif/discover` | `devices.write` | all |
+| `GET` | `/api/cameras` | `devices.read` | all |
+| `GET` | `/api/cameras/{id}/recording` | `devices.read` | all |
+| `PUT` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `DELETE` | `/api/cameras/{id}/recording` | `devices.write` | all |
+| `POST` | `/api/cameras/{id}/record` | `devices.write` | all |
+| `GET` | `/api/cameras/{id}/clips` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
+| `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
+| `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/radios` | `devices.read` | all |
+| `POST` | `/api/radios/pair` | `devices.write` | all |
+| `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
+| `DELETE` | `/api/radios/pair/{id}` | `devices.write` | all |
+| `GET` | `/api/radios/stacks/{protocol}/quadlet` | `devices.read` | all |
+| `GET` | `/api/radios/stacks/{protocol}/kubernetes` | `devices.read` | all |
 | `GET` | `/api/discovery` | `devices.read` | all |
 | `GET` | `/api/discovery/{source}/{key}` | `devices.read` | all |
 | `POST` | `/api/discovery/{source}/{key}/accept` | `devices.write` | all |
@@ -329,6 +343,8 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Edge R
 | `DELETE` | `/api/energy/meters/{id}` | `energy.write` | all |
 | `GET` | `/api/energy/summary` | `energy.read` | all |
 | `GET` | `/api/energy/summary/{period}` | `energy.read` | all |
+| `GET` | `/api/energy/home` | `energy.read` | all |
+| `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
@@ -384,6 +400,7 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Edge R
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
 | `GET` | `/api/scripts/{id}` | `scripts.read` | all |
@@ -632,7 +649,7 @@ OPC UA सर्वर में साइन इन के लिए उपय�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.25.7"
+  "version": "4.26.3"
 }
 ```
 
@@ -677,6 +694,18 @@ Gateway जो हर प्रोटोकॉल जानता है, और
 ### `GET /api/protocols/defs/{id}/bundle`
 
 परिभाषा बंडल फ़ाइल (`hotloop-protocol/1`) के रूप में, उस हस्ताक्षर के साथ जिससे वह इंस्टॉल हुई थी, किसी दूसरे नोड के लिए या EmberNet App Store की समीक्षा के लिए। पुराने संस्करण के लिए `?version=`।
+
+### `GET /api/protocols/catalogue`
+
+EmberNet App Store की प्रोटोकॉल लाइब्रेरी: `{"url", "signer", "generated", "entries": [...]}`। हर एंट्री में `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` और `state` होते हैं। `state` है `included`, `installed`, `update` या `available`। `included` का मतलब है कि वह इस HotLoop के साथ आती है। `update` का मतलब है कि स्टोर में इस नोड से नया वर्शन है। `have` और `haveOrigin` फ़ील्ड बताते हैं कि इस नोड के पास क्या है। नोड `https://hotloop.io/protocols/index.json` या `HOTLOOP_PROTOCOL_CATALOGUE` का पता पढ़ता है। पहुँच न होने पर `503`।
+
+### `POST /api/protocols/catalogue/install`
+
+`{"id": "...", "version": "..."}` (वर्शन वैकल्पिक है; डिफ़ॉल्ट सबसे नया है)। केवल एडमिन। एंट्री का बंडल लाता है। बंडल का चेकसम इंडेक्स से मिलाता है। उसके ML-DSA-87 हस्ताक्षर को भरोसेमंद हस्ताक्षरकर्ताओं से मिलाता है (स्टोर की कुंजी अंतर्निहित है)। सेव करने जैसी ही वेक्टर जाँचों के साथ बंडल को `signed` के रूप में रखता है। बिना हस्ताक्षर या ग़लत हस्ताक्षर वाले बंडल के लिए `400`। इस HotLoop के साथ आने वाली परिभाषा या पहले से रखे वर्शन के लिए `409`। कैटलॉग में न होने वाली एंट्री के लिए `404`। कैटलॉग तक न पहुँच पाने पर `503`।
+
+### `POST /api/protocols/ai/draft`
+
+AI परिभाषा बिल्डर। `document` (PDF या टेक्स्ट फ़ाइल) या `text` वाला मल्टीपार्ट फ़ॉर्म। उसमें वैकल्पिक `hint` (डिवाइस क्या है) होता है। केवल एडमिन। नोड दस्तावेज़ पढ़ता है। वह मॉडल से परिभाषा माँगता है। मॉडल तीन सेटिंग से आता है। वे हैं `HOTLOOP_AI_KEY` (या `HOTLOOP_AI_KEY_FILE`), `HOTLOOP_AI_BASE_URL` और `HOTLOOP_AI_MODEL`। बेस URL कोई OpenAI-संगत API है, डिफ़ॉल्ट रूप से DeepInfra का। वह ड्राफ़्ट में मौजूद हर जाँच और हर टेस्ट वेक्टर चलाता है। जो विफल हुआ उसे तीन बार तक मॉडल को लौटाता है। `{"source", "problems", "vectorResults", "failed", "attempts", "model", "documentChars"}` लौटाता है: आख़िरी ड्राफ़्ट, चाहे वह पास हो या नहीं। कुछ सेव नहीं होता। कोई कुंजी सेट न होने पर `503`।
 
 ### `POST /api/protocols/console`
 
@@ -906,6 +935,89 @@ ONVIF कैमरा प्रोफ़ाइल की मौजूदा त�
 ### `POST /api/onvif/discover`
 
 नेटवर्क में ONVIF कैमरे खोजता है (WS-Discovery, हर इंटरफ़ेस से मल्टीकास्ट जांच) और हर जवाब देने वाले कैमरे के साथ `{"cameras":[...]}` लौटाता है: उसका `endpoint`, `xaddrs`, उसे जोड़ने के लिए `address`, और उसके scopes से मिले `name`, `hardware`, `location` और `profiles`। `?wait=` बताता है कि कितने सेकंड सुनना है, 1 से 15, डिफ़ॉल्ट 3। यह कुछ नहीं जोड़ता; कोई व्यक्ति कैमरे को प्रोटोकॉल `onvif` वाले डिवाइस के रूप में जोड़ता है।
+
+## कैमरा रिकॉर्डिंग
+
+किसी ONVIF कैमरे की तस्वीर, नोड की अपनी डिस्क पर क्लिप के रूप में रखी हुई, रिटेंशन के साथ। मोशन और व्यक्ति के इवेंट क्लिप शुरू करते हैं। पढ़ना `devices.read` है। किसी कैमरे को रिकॉर्ड पर लगाना `devices.write` है। क्लिप माँगना और किसी को हटाना भी। यह कैसे काम करता है, [ONVIF कैमरे](/hi/iot/onvif/#नोड-पर-रिकॉर्डिंग) में है।
+
+### `GET /api/cameras`
+
+रिकॉर्ड पर लगा हर कैमरा, अपनी सेटिंग और अपने रिकॉर्डर की गतिविधि के साथ।
+
+```json
+[{"device_id":"porch-cam","enabled":true,"mode":"events","pre_seconds":5,"post_seconds":10,"segment_seconds":60,"retention_days":14,"max_gb":20,
+  "status":{"device_id":"porch-cam","state":"recording","profile":"Profile_1","codec":"H264","last_frame":"2026-12-06T19:41:10Z","clip":"20261206T194101Z-3fa9c2","clip_open":true,"active":{"person":true}}}]
+```
+
+`status.state` `recording`, `connecting`, `waiting`, `error` या `disabled` होता है। `waiting` का मतलब है कि कैमरा अभी जुड़ा हुआ डिवाइस नहीं है। `error` के साथ कारण बताने वाला `error` आता है। `status.active` बताता है कि कैमरा अभी कौन-से इवेंट बता रहा है।
+
+### `GET /api/cameras/{id}/recording`
+
+एक कैमरे की सेटिंग और स्थिति। रिकॉर्ड पर न लगे कैमरे के लिए `404`।
+
+### `PUT /api/cameras/{id}/recording`
+
+किसी कैमरे को रिकॉर्ड करता है, या बदलता है कि कैसे। डिवाइस ONVIF डिवाइस होना चाहिए। वरना `400`, और जो मौजूद नहीं उसके लिए `404`। कैमरे को छोड़कर सब कुछ वैकल्पिक है। `profile` ONVIF प्रोफ़ाइल टोकन है, और छोड़ने पर सबसे बड़ी H.264 या H.265 तस्वीर। `enabled` true है। `mode` `events` या `continuous` है। `pre_seconds` 5 है, 30 तक। `post_seconds` 10 है, 600 तक। `segment_seconds` 60 है, लगातार रिकॉर्डिंग के लिए। `retention_days` 14 है। `max_gb` 20 है। यह इस कैमरे के क्लिप डिस्क पर अधिकतम जितनी जगह लेते हैं, और सबसे पुराने पहले जाते हैं। कैमरे के मोशन और व्यक्ति सेंसर तुरंत दिखने लगते हैं।
+
+### `DELETE /api/cameras/{id}/recording`
+
+कैमरे की रिकॉर्डिंग रोकता है। उसके क्लिप रिटेंशन पूरा होने तक रहते हैं।
+
+### `POST /api/cameras/{id}/record`
+
+अभी एक क्लिप माँगता है। वह `?seconds=` या `{"seconds":n}` लंबा होता है, 1 से 600, डिफ़ॉल्ट 30। `202`। कैमरा रिकॉर्ड पर न लगा हो तो `400`।
+
+### `GET /api/cameras/{id}/clips`
+
+कैमरे के क्लिप, सबसे नए पहले। `?from=` और `?to=` RFC 3339 में होते हैं, डिफ़ॉल्ट रूप से पिछले आठ दिन। `?limit=` 1 से 1000 (100) होता है।
+
+```json
+[{"id":"20261206T194101Z-3fa9c2","device_id":"porch-cam","profile":"Profile_1","kind":"person","trigger":"RuleEngine/MyRuleDetector/PeopleDetect",
+  "started_at":"2026-12-06T19:40:56Z","ended_at":"2026-12-06T19:41:31Z","bytes":18874368,"complete":true,"seconds":35,
+  "video":"/api/camera-clips/20261206T194101Z-3fa9c2/video"}]
+```
+
+`kind` `person`, `motion`, `manual` (माँगा गया) या `continuous` होता है। जो क्लिप लिखा जा रहा है उसके लिए `complete` false होता है। जिसे क्रैश या भरी डिस्क ने बीच में काट दिया उसके लिए भी वह false होता है। वह वहाँ तक चलता है जहाँ रुका था।
+
+### `GET /api/camera-clips/{clip}`
+
+एक क्लिप, जैसा सूची दिखाती है। अज्ञात क्लिप के लिए `404`।
+
+### `GET /api/camera-clips/{clip}/video`
+
+क्लिप `video/mp4` के रूप में। वह `Range` को सपोर्ट करता है ताकि ब्राउज़र का प्लेयर सीक कर सके। फ़ाइल अब नोड पर न हो तो `404`।
+
+### `DELETE /api/camera-clips/{clip}`
+
+एक क्लिप और उसकी फ़ाइल हटाता है। जो क्लिप अभी लिखा जा रहा है उसके लिए `400`।
+
+## रेडियो
+
+Matter, Thread, Zigbee और Z-Wave के लिए डिवाइस जोड़ने का विज़ार्ड। RADIOS.md देखें। पढ़ने के लिए `devices.read` चाहिए। पेयरिंग विंडो खोलने या बंद करने के लिए `devices.write` चाहिए। यह एक नए डिवाइस को प्लांट के नेटवर्कों पर आने देता है।
+
+### `GET /api/radios`
+
+जुड़े हुए रेडियो। यह बताता है कि हर प्रोटोकॉल अभी पेयर कर सकता है या नहीं, और अगर नहीं तो क्यों। यह पेयरिंग सेशन और Matter ब्रिज को सूचीबद्ध करता है। `--mcp-stdio` हेल्पर में यह `{"running":false}` लौटाता है।
+
+### `POST /api/radios/pair`
+
+पेयरिंग विंडो खोलता है: `{"protocol":"matter","code":"..."}` या `{"protocol":"zigbee","seconds":120}`। एक सेशन के साथ `202` देता है। वह कंट्रोलर यहाँ न चल रहा हो तो `503`। ग़लत कोड या प्रोटोकॉल पर `400`।
+
+### `GET /api/radios/pair/{id}`
+
+एक सेशन: `waiting`, `joined`, `failed` या `closed`, अपने संदेश और जो जुड़ा उसके साथ। जिसे HotLoop नहीं जानता उसके लिए `404`।
+
+### `DELETE /api/radios/pair/{id}`
+
+विंडो को समय से पहले बंद करता है, रेडियो पर भी, और सेशन के साथ जवाब देता है।
+
+### `GET /api/radios/stacks/{protocol}/quadlet`
+
+उस प्रोटोकॉल के कंट्रोलर की Podman Quadlet यूनिट, सादे टेक्स्ट में। जिसे रेडियो चाहिए उसके लिए `radio=/dev/ttyACM0` सीरियल डिवाइस का नाम देता है।
+
+### `GET /api/radios/stacks/{protocol}/kubernetes`
+
+वही कंट्रोलर k3s मैनिफ़ेस्ट के रूप में। `namespace=` का डिफ़ॉल्ट `hotloop` है।
 
 ## MQTT डिस्कवरी
 
@@ -1397,6 +1509,8 @@ Safe writes के ज़रिए एक टैग में एक मान �
 
 मीटर बनाता है। `id` छोटे अक्षर, अंक, `-` और `_` है। `kind` `electricity`, `gas`, `water`, `air`, `heat` या `production` है। `mode` `counter` (संचयी टैग: इस्तेमाल हुआ वह है जितना वह खिसका, गुणा `factor`) या `power` (दर: इस्तेमाल हुआ वह दर है जिस अवधि तक वह रही, `power_unit` `W`, `kW` या `MW` के साथ, और `unit` `Wh`, `kWh` या `MWh`) है। `source` टैग है। `tariff` प्रति इकाई एक स्थिर `price` है, वैकल्पिक `currency` के साथ, और समय-आधारित टैरिफ के लिए वैकल्पिक `bands` (पंद्रह मिनट पर `from` और `to`, `days`, `price`); उत्पादन मीटर में कोई नहीं होता। `Wh`, `kWh` या `MWh` वाले बिजली मीटर के टैरिफ में `demand_price` भी हो सकता है: किसी विंडो के उसके सबसे ऊँचे पंद्रह मिनट के एक किलोवाट की लागत। `enabled` छोड़ने पर `true` है। `{"meter": {...}, "warnings": []}` के साथ `201`। `400` बताता है कि क्या गलत है: टैग नहीं है या संख्या नहीं है, कोई बैंड पंद्रह मिनट पर नहीं है, फ़ैक्टर वाला पावर मीटर। लिए जा चुके id के लिए `409`।
 
+बिजली के मीटर का एक `role` भी हो सकता है (`grid`, डिफ़ॉल्ट, `solar`, `battery_charge`, `battery_discharge` या `device`)। टैरिफ़ केवल `grid` का होता है; किसी और भूमिका पर टैरिफ़ अस्वीकार हो जाता है (`400`)।
+
 ### `GET /api/energy/meters/{id}`
 
 एक मीटर, जैसा सूची दिखाती है। अज्ञात के लिए `404`।
@@ -1423,6 +1537,21 @@ Safe writes के ज़रिए एक टैग में एक मान �
 `coverage` अब तक की विंडो का वह हिस्सा है जिसे रीडिंग का समर्थन है। दो मुद्राओं की लागत कभी जोड़ी नहीं जाती, इसलिए हर एक के लिए `per_unit` पंक्ति है। `cost_per_unit` `null` है जब कुछ नहीं बना (`reason` `nothing_made` है) या जब कुछ बना और किसी कीमत वाले मीटर ने अभी तक कोई खपत नहीं गिनी (`nothing_counted`): यह जवाब नहीं है, शून्य नहीं है।
 
 `demand_price` वाले मीटर की पंक्ति में `demand` होता है: `peak_kw` (विंडो का सबसे ऊँचा पंद्रह मिनट, उसके औसत किलोवाट के रूप में), `peak_at` (वह कब शुरू हुआ), `peak_covered_seconds` (उस पंद्रह मिनट का कितना पढ़ा गया; 900 से कम होने पर पीक कम आँका गया है) और `cost` (पीक गुणा कीमत)। पंक्ति का `cost` वही रहता है जो ऊर्जा की लागत थी; `costs` और `per_unit` में डिमांड चार्ज शामिल है।
+
+### `GET /api/energy/home`
+
+किसी घर की ऊर्जा एक विंडो में, किलोवाट घंटे में। यह बताता है कि ग्रिड से क्या आया और उसकी लागत क्या रही। यह बताता है कि सोलर पैनलों ने क्या बनाया, और बैटरी ने क्या लिया और क्या लौटाया। यह बताता है कि हर डिवाइस ने क्या इस्तेमाल किया। विंडो `?period=` या `?from=&to=` है, जैसा सारांश में होता है। जब किसी मीटर की वह भूमिका न हो तो `solar_kwh` और `battery` छोड़ दिए जाते हैं।
+
+```json
+{"period":"today","from":"2026-12-06T05:00:00Z","to":"2026-12-07T05:00:00Z","grid_kwh":8.4,
+ "grid_costs":[{"currency":"USD","cost":1.68}],"solar_kwh":11.2,
+ "battery":{"charged_kwh":3,"discharged_kwh":1,"net_kwh":2},
+ "devices":[{"meter":"dryer","name":"Dryer","kwh":2.5,"estimated":false}],"devices_kwh":2.5,"estimated":false}
+```
+
+### `GET /api/energy/home/{period}`
+
+वही, पर अवधि पाथ में।
 
 ### `GET /api/energy/summary/{period}`
 
@@ -1748,13 +1877,13 @@ Home Assistant का बैकअप लेकर आएँ। उसके ऑ
 
 ### `POST /api/import/home-assistant`
 
-अनुरोध की बॉडी बैकअप है, वह `.tar` फ़ाइल जो Home Assistant बनाता है। इसे जैसी है वैसी भेजें (`Content-Type: application/x-tar`, 4 GiB तक)। इसके लिए `automations.write` और `scripts.write` दोनों चाहिए, यानी एडमिन। कुछ नहीं बनता। टोकन और योजना के साथ `200`:
+अनुरोध की बॉडी बैकअप है, वह `.tar` फ़ाइल जो Home Assistant बनाता है। इसे जैसी है वैसी भेजें (`Content-Type: application/x-tar`, 4 GiB तक)। जिस बैकअप को Home Assistant ने पासवर्ड से सुरक्षित किया था, वह `X-Backup-Password` हेडर में उसी पासवर्ड से खुलता है। वह पासवर्ड फ़ाइल पढ़ने के लिए इस्तेमाल होता है और कहीं सहेजा नहीं जाता। `automations.write` और `scripts.write` दोनों चाहिए, यानी एडमिन। कुछ बनाया नहीं जाता। टोकन और योजना के साथ `200`:
 
 ```json
 {"token":"3f1c0e9a5b7d4c2e8a6f1b0d9c8e7a65","plan":{"backup":{"name":"Automatic backup","protected":false,"homeassistant":{"version":"2026.9.4"}},"areas":["Kitchen"],"entities":[{"ha_entity_id":"light.kitchen","name":"Kitchen","platform":"mqtt","area":"Kitchen","status":"matched","entity_id":"light.kitchen_light"}],"items":[{"key":"automation:night_motion","kind":"automation","name":"Hall light on motion at night","id":"ha_night_motion","status":"ready"}],"counts":{"Entities":1,"Matched":1,"Ready":1}}}
 ```
 
-हर आइटम की एक स्थिति होती है। `ready` सटीक है और केवल वही एंटिटी बताता है जो HotLoop में हैं। `waiting` सटीक है, पर ऐसी एंटिटी बताता है जो HotLoop में अभी नहीं है: डिवाइस जोड़ें और फिर से इंपोर्ट करें। `unsupported` का मतलब है कि उसके एक हिस्से का HotLoop में कोई सटीक समकक्ष नहीं है। उसमें से कुछ नहीं बनता, और `reasons` बताता है कौन-सा हिस्सा। `exists` का मतलब है कि HotLoop में उस id का ऐसा नियम या स्क्रिप्ट है जिसे इंपोर्ट ने नहीं बनाया। इंपोर्ट वह नहीं बदलता जो किसी व्यक्ति ने लिखा। ऐसी फ़ाइल के लिए `400` जो Home Assistant बैकअप नहीं है, या पासवर्ड से सुरक्षित बैकअप के लिए।
+हर आइटम की एक स्थिति होती है। `ready` सटीक है और केवल वही एंटिटी बताता है जो HotLoop में हैं। `waiting` सटीक है, पर ऐसी एंटिटी बताता है जो HotLoop में अभी नहीं है: डिवाइस जोड़ें और दोबारा इम्पोर्ट करें। `unsupported` का मतलब है कि किसी हिस्से का HotLoop में सटीक समकक्ष नहीं है। उसमें से कुछ नहीं बनाया जाता, और `reasons` बताता है कि कौन-सा हिस्सा। `exists` का मतलब है कि HotLoop में उस id का ऐसा नियम या स्क्रिप्ट है जिसे इम्पोर्ट ने नहीं बनाया। इम्पोर्ट किसी व्यक्ति के लिखे को नहीं बदलता। जो फ़ाइल Home Assistant का बैकअप नहीं है, उसके लिए `400`। बिना पासवर्ड भेजे गए सुरक्षित बैकअप और ऐसे पासवर्ड के लिए भी `400` जो उसे नहीं खोलता।
 
 ### `POST /api/import/home-assistant/{token}`
 
@@ -1771,6 +1900,16 @@ Home Assistant का बैकअप लेकर आएँ। उसके ऑ
 ```json
 [{"id":"cip_cycle","name":"CIP cycle","fields":[{"name":"minutes","type":"number","required":true,"min":1,"max":60,"unit":"min"}],"sequence":[{"type":"call_service","params":{"entityId":"switch.cip_pump","service":"switch.turn_on"}}],"mode":"skip","createdAt":"2026-09-28T10:00:00Z","updatedAt":"2026-09-28T10:00:00Z","lastRun":"2026-09-28T10:05:00Z","lastStatus":"succeeded","runCount":3,"running":0}]
 ```
+
+### `POST /api/scenes/capture`
+
+घर अभी जैसा है उसे एक सीन के रूप में रखता है। सीन एक स्क्रिप्ट है, `scene_<name>`। वह हर नामित एंटिटी को इस पल की अवस्था में वापस कर देती है। किसी भी स्क्रिप्ट की तरह केवल एडमिन।
+
+```json
+{"name":"Good night","entities":["light.hall","light.porch","lock.front","cover.bedroom_blinds"]}
+```
+
+यह लाइटें, स्विच, पंखे, ताले, कवर और वाल्व वापस रख देता है। लाइटें और पंखे अपने स्तर पर चालू, या बंद लौटते हैं। कवर और वाल्व खुले, बंद या किसी स्थिति पर लौटते हैं। `?dry_run=true` `{"dry_run":true,"replaces":false,"script":{...}}` लौटाता है और कुछ नहीं बनाता। स्क्रिप्ट के साथ `201`। जब उसने किसी पिछले कैप्चर से बना सीन बदला हो तो `200`। कोई चीज़ जो ठीक-ठीक वापस नहीं रखी जा सकती, पूरे सीन को `400` से अस्वीकार करा देती है। यह कोई अज्ञात या अनुपलब्ध अवस्था, ख़राब रीडिंग या कोई सेंसर है। कोई सीन चुपचाप कुछ छोड़कर कभी नहीं चलता। उस id की स्क्रिप्ट हाथ से लिखी गई हो तो `409`। स्क्रिप्ट का बटन अगली बार होम पैक चलने पर Home स्क्रीन पर आता है ([होम पैक](/hi/iot/home-pack/))। उसका नाम वही है जो उसे चलाने के लिए बोला जाता है।
 
 ### `POST /api/scripts`
 

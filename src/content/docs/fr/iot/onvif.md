@@ -44,3 +44,44 @@ Les caméras qui ont Media2 (profil T) sont lues par lui, et les autres par Medi
 ## Événements
 
 HotLoop s'abonne au service d'événements de la caméra et maintient l'abonnement. Il en crée un nouveau si la caméra le coupe. Une caméra qui garde un état (mouvement en cours, niveau d'une entrée) communique l'état à HotLoop au début de l'abonnement. Ainsi un tag est juste dès la première seconde. Chaque changement ensuite est dans le journal d'activité sous la caméra : "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
+
+## Enregistrer sur le nœud
+
+Une caméra peut être enregistrée sur le disque du nœud lui-même, sans rien envoyer nulle part. Réglez-en une pour enregistrer et le nœud ouvre le flux de la caméra (RTSP, sur TCP, H.264 ou H.265). Il écrit des fichiers MP4 tels que le flux arrive. Il n'y a ni ffmpeg ni transcodage. Une caméra coûte au nœud le réseau qu'elle utilise et le disque qu'elle remplit.
+
+```
+PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
+```
+
+| Réglage | Signification |
+|---|---|
+| `mode` `events` | un clip pour chaque événement de mouvement ou de personne, avec `pre_seconds` avant et `post_seconds` après |
+| `mode` `continuous` | tout, en fichiers de `segment_seconds` |
+| `retention_days` | combien de temps les clips sont conservés |
+| `max_gb` | le maximum que les clips de cette caméra occupent sur le disque ; les plus anciens partent en premier |
+| `profile` | lequel des profils de la caméra ; omis, son image H.264 ou H.265 la plus grande |
+
+Un clip est un MP4 fragmenté. Il se lit dans le lecteur d'un navigateur, dans VLC et sur n'importe quel téléphone. Un clip interrompu par un plantage ou un disque plein se lit jusqu'à l'endroit où il s'est arrêté. Un clip commence sur une key frame. Les secondes d'avant un événement commencent à la key frame qui les précède. Une personne qui entre pendant un mouvement fait du clip un clip de personne. Une caméra qui voit du mouvement toute la nuit fait un clip toutes les dix minutes, et non un seul fichier. Les clips sont sous `HOTLOOP_RECORDINGS_DIR`, qui est `/data/recordings` dans un volume à part dans les charts. Chaque caméra a un dossier, puis la date. Listez-les avec `GET /api/cameras/{id}/clips`. Lisez-en un sur `/api/camera-clips/{clip}/video`. Demandez-en un maintenant avec `POST /api/cameras/{id}/record`.
+
+### Les événements lancent des flux
+
+Chaque caméra enregistrée a deux capteurs, `binary_sensor.<camera>_motion` et `binary_sensor.<camera>_person`, actifs tant que la caméra le dit et inconnus tant qu'elle n'a rien dit (toutes les caméras ne détectent pas les personnes). Une règle avec un déclencheur d'état sur l'un d'eux démarre à l'instant où la caméra le dit :
+
+```json
+{"id":"porch-person","name":"Person at the porch","enabled":true,
+ "triggers":[{"type":"state","entityId":"binary_sensor.porch_cam_person","to":"on"}],
+ "actions":[{"type":"log_event","params":{"message":"someone is at the porch"}}]}
+```
+
+L'attribut `clip` du capteur est le clip en cours d'écriture, si bien qu'un flux peut le transporter dans un message. Les noms que la caméra donne elle-même à ces événements sont reconnus d'après ce qu'ils disent. `CellMotionDetector/Motion` et `MotionAlarm` sont du mouvement. Les topics contenant `Person`, `People` ou `Human` sont une personne. Un sabotage, un véhicule, un visage ou un animal n'est ni l'un ni l'autre.
+
+L'écran Cameras (groupe Plant) liste les caméras enregistrées avec ce que chacune voit en ce moment. Il demande un clip, modifie ou arrête l'enregistrement d'une caméra, et liste ses clips. Il en lit un dans la page. Ses textes existent dans les 14 langues. L'outil d'agent `record_camera_now` demande un clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` et `list_camera_clips` font le reste. Le [pack maison](/fr/iot/home-pack/) met une image et les capteurs de chaque caméra sur un écran Cameras à part.
+
+### Où il les conserve
+
+| Réglage | Par défaut | Signification |
+|---|---|---|
+| `HOTLOOP_RECORDINGS_ENABLED` | `true` | l'enregistreur ; il ne fait rien tant qu'une caméra n'est pas configurée pour enregistrer |
+| `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | où sont les clips. Dans les charts Helm, c'est un volume à part (`recordings.persistence`, 50Gi) |
+
+L'enregistrement est écrit tel que le flux arrive. Une caméra qui envoie des B-frames est cadencée d'après ses propres horodatages, donc le clip se lit dans l'ordre. Le nœud lit le flux de la caméra sur TCP. Il traverse le NAT et Flux comme toute autre connexion vers la caméra. Une caméra qui perd son flux est rouverte après 2 secondes, puis après de plus en plus longtemps, jusqu'à une minute.

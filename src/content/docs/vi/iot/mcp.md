@@ -3,10 +3,6 @@ title: "Truy cập cho tác tử"
 description: "Cho phép một tác tử đọc toàn bộ nhà máy và chỉ chạm vào những gì bạn đã kích hoạt, qua cổng ghi, với lý do nêu rõ được ghi lại bên cạnh mỗi lần ghi."
 ---
 
-:::note[Có cả những thứ sắp tới]
-Trang này cũng nói về một vài thứ mới hơn HotLoop core 4.25.7, bản phát hành mới nhất. Có phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) nói cái gì đã thay đổi.
-:::
-
 Gateway nói MCP theo cả hai chiều: tác tử có thể đọc và điều khiển nhà máy, và một quy tắc tự động hóa có thể gọi một công cụ ở nơi khác.
 
 Quy tắc thiết kế là **một tác tử là một bên gọi như mọi bên gọi khác**. Các công cụ đọc qua cùng bộ nhớ đệm mà giao diện đọc và ghi qua cùng cổng mà giao diện ghi. Không có đường đặc quyền, không có lối vòng, không có chính sách riêng. Một lần ghi mà người vận hành sẽ bị từ chối thì bị từ chối; một lần ghi thành công rơi vào cùng bảng kiểm toán với `mcp:` đứng trước tác nhân.
@@ -73,7 +69,7 @@ Cùng tệp nhị phân phục vụ MCP trên stdin và stdout với `--mcp-stdi
 
 ## Công cụ
 
-Tổng cộng một trăm bảy mươi tám tool: hai mươi bảy tool đọc nhà máy và ra lệnh cho nó, bảy mươi hai tool thay đổi cấu hình ([bên dưới](#thay-đổi-cấu-hình)), ba mươi sáu tool đọc và chạy thử đi kèm ([bên dưới](#đọc-và-chạy-thử)) và bốn mươi ba tool quản trị ([bên dưới](#quản-trị)).
+Tổng cộng một trăm tám mươi tư tool: hai mươi bảy tool đọc nhà máy và ra lệnh cho nó, bảy mươi lăm tool thay đổi cấu hình ([bên dưới](#thay-đổi-cấu-hình)), ba mươi chín tool đọc và chạy thử đi kèm ([bên dưới](#đọc-và-chạy-thử)) và bốn mươi ba tool quản trị ([bên dưới](#quản-trị)).
 
 | Công cụ | Làm gì |
 |---|---|
@@ -234,6 +230,9 @@ Các công cụ cũng tồn tại trong `--mcp-stdio`: tiến trình dựng cùn
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -319,6 +318,9 @@ Một tác tử có thể thay đổi một màn hình Glass, một broker hay m
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |

@@ -29,6 +29,22 @@ Un compteur `production` compte ce que la ligne a produit. Il n'a pas de tarif, 
 
 Créez-en un sur l'écran Énergie (Nouveau compteur) ou avec `POST /api/energy/meters` (voir [l'API HTTP](/fr/iot/api/#énergie)). Seul un administrateur crée, modifie ou supprime un compteur (`energy.write`) ; tout le monde lit (`energy.read`). Le tag doit exister et être un nombre. Si le tag est supprimé plus tard, le compteur indique qu'il attend, et reprend le tag quand il est recréé.
 
+## Une maison : solaire, une batterie et chaque appareil
+
+Un compteur d'électricité a un `role`. Omis, c'est le réseau : ce que la maison tire et paie, avec un tarif. Les quatre autres se lisent à côté, comptent de la même façon et n'ont pas de tarif, donc rien n'est compté deux fois.
+
+| `role` | Le compteur lit | Libellé dans Home |
+|---|---|---|
+| `grid` (la valeur par défaut) | ce que la maison tire du réseau | Du réseau |
+| `solar` | ce que les panneaux ont produit | Production solaire |
+| `battery_charge` | ce qui est entré dans la batterie | Vers la batterie |
+| `battery_discharge` | ce qui est sorti de la batterie | Depuis la batterie |
+| `device` | ce qu'un appareil a consommé (donnez au compteur son nom) | Ce que chaque appareil a consommé |
+
+Un rôle autre que `grid` ne vaut que pour `electricity` et n'a pas de tarif. La facture, le coût par unité produite et la prime de puissance restent donc ceux du réseau. Les capteurs des compteurs portent l'icône du rôle. `sensor.<meter>_today` est ce que montrent les écrans Home.
+
+`GET /api/energy/home/{period}` (ou `?period=`, ou `?from=&to=`) répond avec les mots d'une maison. Le tout est en kilowattheures quelle que soit l'unité de chaque compteur. Il contient `grid_kwh` et `grid_costs`. Il contient `solar_kwh` et `battery` seulement quand la maison a un compteur pour eux. La batterie a `charged_kwh`, `discharged_kwh` et `net_kwh`. Il contient `devices` avec celui qui a le plus consommé en premier. L'outil MCP est `get_home_energy`. L'écran Energy montre les mêmes tuiles. La carte d'un compteur solaire, de batterie ou d'appareil dit ce qu'il est. Le [pack maison](/fr/iot/home-pack/) construit un écran Home energy à partir des compteurs.
+
 ## Comment il compte
 
 Toutes les dix secondes, le moteur lit le tag de chaque compteur depuis le même cache que celui de chaque écran, et calcule ce qu'ajoute chaque nouvelle mesure. Ce qu'elle ajoute va dans des tranches de 15 minutes, dans la base de données, dans la même transaction que la dernière mesure du compteur. Un redémarrage ne perd donc rien et ne compte rien deux fois.

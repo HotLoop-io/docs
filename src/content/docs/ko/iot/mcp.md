@@ -3,10 +3,6 @@ title: "에이전트 액세스"
 description: "에이전트가 공장 전체를 읽고, 활성화한 것만 쓰기 게이트를 거쳐 건드리게 하며, 모든 쓰기 옆에 명시한 사유를 기록합니다."
 ---
 
-:::note[앞으로 나올 내용도 다룹니다]
-이 페이지는 최신 릴리스인 HotLoop core 4.25.7보다 새로운 몇 가지도 다룹니다. 설치한 버전에는 들어 있지 않은 부분이 있을 수 있습니다. 무엇이 바뀌었는지는 [릴리스 노트](/ko/releases/)에 나와 있습니다.
-:::
-
 게이트웨이는 양방향으로 MCP를 사용합니다. 에이전트는 공장을 읽고 구동할 수 있고, 자동화 규칙은 다른 곳의 도구를 호출할 수 있습니다.
 
 설계 원칙은 **에이전트도 다른 호출자와 같은 호출자**라는 것입니다. 도구는 UI가 읽는 것과 같은 캐시로 읽고, UI가 쓰는 것과 같은 게이트로 씁니다. 특권 경로도, 우회도, 별도의 정책도 없습니다. 운전원에게 거부될 쓰기는 거부되고, 성공한 쓰기는 행위자 앞에 `mcp:`가 붙은 채 같은 감사 테이블에 기록됩니다.
@@ -73,7 +69,7 @@ stdio 모드에서는 모든 로그가 stderr로 갑니다. stdout에 쓰이는 
 
 ## 도구
 
-모두 178개입니다. 설비를 읽고 명령하는 것이 27개, 구성을 바꾸는 것이 72개([아래](#구성-변경)), 이에 딸린 읽기와 시험 실행이 36개([아래](#읽기와-드라이런)), 관리용이 43개([아래](#관리))입니다.
+모두 184개입니다. 설비를 읽고 명령하는 것이 27개, 구성을 바꾸는 것이 75개([아래](#구성-변경)), 이에 딸린 읽기와 시험 실행이 39개([아래](#읽기와-드라이런)), 관리용이 43개([아래](#관리))입니다.
 
 | 도구 | 하는 일 |
 |---|---|
@@ -234,6 +230,9 @@ save_tag done.
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -319,6 +318,9 @@ Glass 화면, 브로커, 설비 트리의 노드를 바꿀 수 있는 에이전�
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |

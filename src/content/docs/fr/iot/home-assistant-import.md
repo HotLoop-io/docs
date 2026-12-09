@@ -1,15 +1,7 @@
 ---
 title: "Importer une sauvegarde Home Assistant"
 description: "Envoyez la sauvegarde, lisez le plan, confirmez. Automatisations, scripts et scènes arrivent en règles et scripts HotLoop, et chaque appareil trouve son entité."
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[Dans la prochaine version]
-HotLoop core 4.25.7 est la dernière version et ne contient pas encore ce que décrit cette page. Une installation de 4.25.7 ne correspondra pas à cette page.
-:::
 
 Apportez la maison que vous avez construite. Envoyez la sauvegarde faite par Home Assistant, lisez ce que HotLoop va en faire, et confirmez. Vos automatisations, scripts et scènes arrivent en règles et scripts HotLoop. Chaque appareil que Home Assistant connaissait est associé à l'entité que HotLoop a déjà pour lui.
 
@@ -17,11 +9,11 @@ C'est la lecture d'un fichier. Rien de la sauvegarde ne s'exécute. HotLoop ne g
 
 ## Comment ça se passe
 
-1. Dans Home Assistant, faites une sauvegarde sans mot de passe (Paramètres, Système, Sauvegardes) et téléchargez le `.tar`.
+1. Dans Home Assistant, faites une sauvegarde (Paramètres, Système, Sauvegardes) et téléchargez le `.tar`. Une sauvegarde avec mot de passe convient : gardez le mot de passe sous la main.
 2. Pointez d'abord vos appareils vers HotLoop, pour qu'il y ait quelque chose à associer. Envoyez les appareils MQTT vers le broker de HotLoop ([Découverte MQTT](/fr/iot/mqtt-discovery/)). Ajoutez les Shelly et les caméras par adresse ([Appareils Shelly](/fr/iot/shelly/), [Caméras ONVIF](/fr/iot/onvif/)).
-3. `POST /api/import/home-assistant` avec le `.tar` comme corps de la requête ([L'API HTTP](/fr/iot/api/)). Rien n'est créé. Vous obtenez un plan et un token.
-4. Lisez le plan. Chaque règle, script et scène dit ce qui lui arrivera.
-5. `POST /api/import/home-assistant/{token}` pour le créer, avec `skip` pour ce que vous préférez laisser de côté.
+3. Dans HotLoop, ouvrez Automation rules ou Procedures et choisissez Import from Home Assistant. Sélectionnez le `.tar` et saisissez son mot de passe s'il en a un. Via l'API, c'est `POST /api/import/home-assistant` avec le `.tar` comme corps de la requête ([L'API HTTP](/fr/iot/api/)). Rien n'est créé. Vous obtenez un plan et un jeton.
+4. Lisez le plan. Chaque règle, script et scène dit ce qu'il adviendra d'elle. Chacune de celles qui peuvent être créées a une case, cochée.
+5. Décochez ce que vous préférez laisser de côté et confirmez. Via l'API, c'est `POST /api/import/home-assistant/{token}`, avec `skip` pour la même chose.
 
 Vous pouvez réimporter chaque fois que vous ajoutez un appareil. Une deuxième importation remplace ce que la première a créé et laisse tranquille tout ce que quelqu'un a écrit à la main.
 
@@ -38,13 +30,44 @@ Une entité sans correspondance est listée avec ce qu'il faut faire. Faites ent
 | `automations.yaml` | Une règle, id `ha_<id>`, description commençant par "Imported from Home Assistant" |
 | `scripts.yaml` | Un script de même id |
 | `scenes.yaml` | Un script, `scene_<name>`, qui règle chaque entité sur ce que la scène a enregistré. Une règle qui active la scène l'appelle |
-| Registres d'entités, d'appareils et de zones | L'association, et la zone en laquelle se développe une action "éteindre les lumières de la cuisine" |
+| Registre des zones | Une zone dans l'arbre des équipements, et les appareils que Home Assistant y avait, placés là |
+| Registres des entités et des appareils | La correspondance, et la zone en laquelle une action « éteindre les lumières de la cuisine » se déploie |
 
 Déclencheurs : état (avec `from`, `to` et `for`), état numérique (une limite, en franchissement), heure. Aussi motif horaire (heures et minutes), soleil avec décalage, démarrage de Home Assistant, sujet MQTT et webhook.
 
-Conditions : état, état numérique, heure du jour et jour de la semaine, et `and`, `or` et `not` de ceux-ci.
+Conditions : état, état numérique, heure du jour et jour de la semaine, modèle, et `and`, `or` et `not` de ceux-ci.
 
 Actions : un appel de service sur des entités, ou sur les entités d'une zone de ce domaine. Les appels `homeassistant.turn_on`, `turn_off` et `toggle` fonctionnent aussi. Appeler un script par son nom fonctionne aussi. De même `script.turn_on` et `scene.turn_on`. Le délai et une condition au milieu d'une séquence fonctionnent également. L'appel exige un service que possède l'entité HotLoop de ce domaine.
+
+## Les noms et les données sont ceux de HotLoop
+
+Home Assistant et HotLoop écrivent certains services et leurs données différemment. Chaque appel est traduit avant d'être fait, exactement. `cover.open_cover` devient `cover.open`. `cover.set_cover_position` devient `cover.set_position`. Les services de vannes de même. La luminosité d'une lumière est le 0 à 100 de HotLoop. Elle vient de `brightness_pct` tel quel, et de `brightness` (0 à 255) mis à l'échelle et arrondi. Les données pour lesquelles le service de HotLoop n'a pas de champ (une couleur, une température de couleur, une transition) font refuser la règle. Elles changent ce que fait la lumière. Une scène est le seul endroit où elles sont omises. La scène fixe toujours la luminosité et l'allumage ou l'extinction. Les `notes` du plan disent quelles couleurs elle ne fixe pas.
+
+## Zones
+
+Chaque zone de la sauvegarde devient une zone de l'arbre des équipements de HotLoop. Les appareils que Home Assistant y avait y sont placés une fois dans HotLoop. Le pack maison ([Le pack maison](/fr/iot/home-pack/)) construit un tableau de bord pour chacune. Une zone que HotLoop possède déjà sous ce nom est rejointe, pas dupliquée. Un appareil que quelqu'un a déjà placé, ou qui suit un appareil que quelqu'un a placé, reste où il est. Une zone encore vide est tout de même créée, et le plan le dit. Importez de nouveau une fois les appareils présents.
+
+## Modèles
+
+Une condition ou une valeur écrite comme un seul `{{ expression }}` est calculée à l'exécution de la règle. Elle utilise le langage d'expressions de HotLoop. Ce que lit l'importeur :
+
+- `states('light.kitchen')` et `is_state('light.kitchen', 'on')`, avec une liste d'états. Aussi `has_value(...)`, `state_attr(...)`, `is_state_attr(...)` et `states.light.kitchen.state`
+- `now()` avec `.hour`, `.minute`, `.day`, `.month`, `.year`, `.weekday()` et `.isoweekday()`
+- `trigger.entity_id`, `trigger.to_state.state` et `trigger.from_state.state`
+- `and`, `or`, `not`, comparaisons, `in`, `not in`, `is none`, arithmétique, `~` et `x if y else z`
+- les filtres `float` (avec une valeur par défaut), `int`, `round`, `abs`, `lower`, `upper`, `string` et `length`
+
+Chaque entité d'un modèle est nommée en clair. Le plan peut dire en quelle entité HotLoop chacune est devenue. Une valeur d'un appel de service peut être un modèle entier (`brightness: "{{ states('sensor.lux') | int }}"`). Elle est calculée à l'exécution de l'étape.
+
+## Choose, if et repeat
+
+La séquence de HotLoop s'exécute de haut en bas, donc une branche est construite avec ce qu'elle a. Les conditions sont évaluées une fois, à l'étape, dans l'ordre où Home Assistant les évalue. Chaque branche devient un petit script à elle, `<rule>_b1`, `<rule>_b2`. L'étape appelle chacun et l'attend. Seule la branche choisie reçoit l'ordre d'avancer. Une branche qui change ce que lit une condition ultérieure ne peut pas choisir une seconde branche. Les scripts sont créés avec la règle et portent la marque de l'importation. L'importation suivante les remplace avec tout le reste.
+
+Un `repeat` avec un compteur est écrit autant de fois, jusqu'à 20.
+
+## Zones
+
+Arriver dans une zone, c'est l'état de la personne qui devient la zone. En partir, c'est qu'il en change (PRESENCE.md). La personne de HotLoop est dans la plus petite zone qui contient le téléphone. Une personne qui entre dans une zone située dans une autre a quitté la plus grande selon cette lecture. Le plan le dit. Une zone que HotLoop n'a pas encore fait attendre la règle.
 
 ## Ce qu'il ne devine pas
 
@@ -62,7 +85,7 @@ Une règle arrive armée sauf si Home Assistant l'avait désactivée. Quelques d
 
 ## Sauvegardes protégées
 
-Une sauvegarde faite avec un mot de passe est chiffrée. Faites-en une sans mot de passe dans Home Assistant et importez-la.
+Une sauvegarde faite avec un mot de passe est chiffrée. HotLoop la lit avec ce mot de passe. Il lit SecureTar versions 1, 2 et 3, ce qui couvre toute sauvegarde que Home Assistant a écrite. Envoyez le mot de passe avec le fichier. La boîte de dialogue a un champ pour cela. Via l'API, c'est l'en-tête `X-Backup-Password`. Le mot de passe ouvre le fichier et n'est conservé nulle part. Un mauvais mot de passe est refusé par son nom, avant que quoi que ce soit soit lu.
 
 ## Droits
 

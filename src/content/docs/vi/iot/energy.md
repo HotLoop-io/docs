@@ -29,6 +29,22 @@ Một đồng hồ đo đọc một tag như một lượng đã dùng. Nó có 
 
 Tạo một cái trên màn hình Năng lượng (Đồng hồ đo mới) hoặc bằng `POST /api/energy/meters` (xem [API HTTP](/vi/iot/api/#năng-lượng)). Chỉ quản trị viên mới tạo, thay đổi hoặc gỡ một đồng hồ đo (`energy.write`); ai cũng đọc được (`energy.read`). Tag phải tồn tại và là một con số. Nếu tag bị xóa sau đó, đồng hồ đo cho biết nó đang chờ, và nhận lại tag khi nó được tạo lại.
 
+## Một ngôi nhà: điện mặt trời, một pin và từng thiết bị
+
+Một đồng hồ điện có `role`. Bỏ trống thì đó là lưới điện: lượng ngôi nhà lấy và trả tiền, kèm biểu giá. Bốn vai trò còn lại được đọc bên cạnh, tính theo cùng cách và không có biểu giá, nên không có gì bị tính hai lần.
+
+| `role` | Đồng hồ đọc | Cách ghi trong Home |
+|---|---|---|
+| `grid` (mặc định) | lượng ngôi nhà lấy từ lưới điện | Từ lưới điện |
+| `solar` | lượng các tấm pin đã tạo ra | Điện mặt trời tạo ra |
+| `battery_charge` | lượng nạp vào pin | Vào pin |
+| `battery_discharge` | lượng xả ra từ pin | Ra khỏi pin |
+| `device` | lượng một thiết bị đã dùng (đặt tên đồng hồ theo thiết bị đó) | Mỗi thiết bị đã dùng bao nhiêu |
+
+Một vai trò khác `grid` chỉ dành cho `electricity` và không có biểu giá. Vì vậy hóa đơn, chi phí trên mỗi đơn vị tạo ra và phí nhu cầu vẫn là của lưới điện. Cảm biến của đồng hồ mang biểu tượng của vai trò. `sensor.<meter>_today` là thứ các màn hình Home hiển thị.
+
+`GET /api/energy/home/{period}` (hoặc `?period=`, hoặc `?from=&to=`) trả lời bằng ngôn ngữ của một ngôi nhà. Tất cả tính bằng kilowatt giờ bất kể mỗi đồng hồ giữ đơn vị nào. Nó có `grid_kwh` và `grid_costs`. Nó có `solar_kwh` và `battery` chỉ khi nhà có đồng hồ cho chúng. Pin có `charged_kwh`, `discharged_kwh` và `net_kwh`. Nó có `devices` với thiết bị dùng nhiều nhất đứng đầu. Công cụ MCP là `get_home_energy`. Màn hình Energy hiển thị cùng các ô. Thẻ của đồng hồ mặt trời, pin hay thiết bị cho biết nó là gì. [Gói nhà](/vi/iot/home-pack/) dựng một màn hình Home energy từ các đồng hồ.
+
 ## Cách đếm
 
 Cứ mười giây, bộ máy đọc tag của mỗi đồng hồ đo từ cùng bộ nhớ đệm mà mọi màn hình đọc, và tính xem mỗi số đọc mới cộng thêm gì. Phần cộng thêm đi vào các khoảng 15 phút, trong cơ sở dữ liệu, trong cùng giao dịch với số đọc cuối của đồng hồ đo. Vì vậy khởi động lại không mất gì và không đếm gì hai lần.

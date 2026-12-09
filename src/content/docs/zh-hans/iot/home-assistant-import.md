@@ -1,15 +1,7 @@
 ---
 title: "导入 Home Assistant 备份"
 description: "上传备份，阅读计划，确认。自动化、脚本和场景变成 HotLoop 的规则和脚本，每台设备都匹配到一个实体。"
-sidebar:
-  badge:
-    text: Next release
-    variant: caution
 ---
-
-:::caution[将在下一个版本提供]
-HotLoop core 4.25.7 是最新版本，还没有本页所描述的内容。安装 4.25.7 的结果将与本页不一致。
-:::
 
 把你建好的家带过来。上传 Home Assistant 做的备份，读一读 HotLoop 会怎样处理它，然后确认。你的自动化、脚本和场景会成为 HotLoop 的规则和脚本。Home Assistant 认识的每台设备都会匹配到 HotLoop 已有的对应实体。
 
@@ -17,11 +9,11 @@ HotLoop core 4.25.7 是最新版本，还没有本页所描述的内容。安装
 
 ## 流程
 
-1. 在 Home Assistant 里做一个没有密码的备份（Settings、System、Backups），并下载 `.tar`。
+1. 在 Home Assistant 中创建备份（设置、系统、备份），并下载 `.tar`。带密码的备份也可以：请把密码准备好。
 2. 先把你的设备指向 HotLoop，这样才有东西可以匹配。把 MQTT 设备指向 HotLoop 的代理（[MQTT 发现](/zh-hans/iot/mqtt-discovery/)）。Shelly 和摄像机按地址添加（[Shelly 设备](/zh-hans/iot/shelly/)、[ONVIF 摄像机](/zh-hans/iot/onvif/)）。
-3. 以 `.tar` 作为请求正文调用 `POST /api/import/home-assistant`（[HTTP API](/zh-hans/iot/api/)）。不会创建任何东西。你会得到一份计划和一个令牌。
-4. 阅读计划。每条规则、脚本和场景都会说明它将怎样处理。
-5. 调用 `POST /api/import/home-assistant/{token}` 来创建，想排除的内容用 `skip`。
+3. 在 HotLoop 中打开 Automation rules 或 Procedures，选择 Import from Home Assistant。选取 `.tar`，如果有密码就输入。通过 API 则是 `POST /api/import/home-assistant`，把 `.tar` 作为请求体（[HTTP API](/zh-hans/iot/api/)）。不会创建任何内容。你会得到一份计划和一个令牌。
+4. 阅读计划。每条规则、脚本和场景都会说明将如何处理。每一个可以创建的项目都有一个已勾选的复选框。
+5. 取消勾选想排除的项目并确认。通过 API 则是 `POST /api/import/home-assistant/{token}`，用 `skip` 达到同样的效果。
 
 每次添加设备后都可以再导入一次。第二次导入会替换第一次创建的内容，不会动任何人手工写的东西。
 
@@ -38,13 +30,44 @@ Home Assistant 的注册表给每个实体一个 `unique_id`。向 HotLoop 代�
 | `automations.yaml` | 一条规则，id 为 `ha_<id>`，描述以 "Imported from Home Assistant" 开头 |
 | `scripts.yaml` | 一个同 id 的脚本 |
 | `scenes.yaml` | 一个脚本 `scene_<name>`，把每个实体设为场景所记录的值。打开该场景的规则会调用它 |
-| 实体、设备和区域的注册表 | 匹配，以及"关闭厨房的灯"这个动作展开到的区域 |
+| 区域注册表 | 设备树上的一个区域，以及 Home Assistant 放在其中的设备，被放到那里 |
+| 实体与设备注册表 | 匹配关系，以及“关闭厨房灯”这类动作展开到的区域 |
 
 触发器：状态（带 `from`、`to` 和 `for`）、数值状态（一个限值，作为越过）、时钟时间。还有时间模式（小时和分钟）、带偏移的日出日落、Home Assistant 启动、MQTT 主题和 Webhook。
 
-条件：状态、数值状态、一天中的时间和星期几，以及它们的 `and`、`or` 和 `not`。
+条件：状态、数值状态、一天中的时间和星期几、模板，以及它们的 `and`、`or` 和 `not`。
 
 动作：对实体的服务调用，或对该域某区域内实体的调用。`homeassistant.turn_on`、`turn_off` 和 `toggle` 调用也可以用。按名称调用脚本也可以。`script.turn_on` 和 `scene.turn_on` 同样可以。延时和序列中间的条件也可以。调用需要 HotLoop 中该域的实体具备的服务。
+
+## 名称和数据采用 HotLoop 的
+
+Home Assistant 和 HotLoop 对某些服务及其数据的写法不同。每次调用在执行前都会被精确地转换。`cover.open_cover` 是 `cover.open`。`cover.set_cover_position` 是 `cover.set_position`。阀门服务同理。灯的亮度采用 HotLoop 的 0 到 100。`brightness_pct` 原样使用，`brightness`（0 到 255）换算并四舍五入。HotLoop 的服务没有对应字段的数据（颜色、色温、渐变）会让规则被拒绝。它们会改变灯的行为。场景是唯一把它们省略的地方。场景仍会设置亮度和开关。计划的 `notes` 会说明它没有设置哪些颜色。
+
+## 区域
+
+备份中的每个区域都会成为 HotLoop 设备树上的一个区域。Home Assistant 放在其中的设备在进入 HotLoop 后会被放到那里。家庭包（[家庭包](/zh-hans/iot/home-pack/)）会为每个区域生成一个仪表板。HotLoop 里已有的同名区域会被并入，而不是重复创建。已经有人放置过的设备，或跟随有人放置过的设备的设备，保持原位。暂时没有任何内容的区域也会创建，计划里会说明。设备到位后请再导入一次。
+
+## 模板
+
+写成单个 `{{ expression }}` 的条件或值，会在规则运行时计算。它使用 HotLoop 的表达式语言。导入器会读取：
+
+- `states('light.kitchen')` 和 `is_state('light.kitchen', 'on')`（也可带状态列表）。另外还有 `has_value(...)`、`state_attr(...)`、`is_state_attr(...)` 和 `states.light.kitchen.state`
+- `now()` 及其 `.hour`、`.minute`、`.day`、`.month`、`.year`、`.weekday()` 和 `.isoweekday()`
+- `trigger.entity_id`、`trigger.to_state.state` 和 `trigger.from_state.state`
+- `and`、`or`、`not`、比较、`in`、`not in`、`is none`、算术、`~` 和 `x if y else z`
+- 过滤器 `float`（可带默认值）、`int`、`round`、`abs`、`lower`、`upper`、`string` 和 `length`
+
+模板里的每个实体都是明文写出的。计划能说明每一个变成了哪个 HotLoop 实体。服务调用中的值可以整体就是一个模板（`brightness: "{{ states('sensor.lux') | int }}"`）。它会在该步骤运行时计算。
+
+## Choose、if 和 repeat
+
+HotLoop 的序列从上到下运行，所以分支是用它已有的东西构建的。条件在该步骤中只计算一次，顺序与 Home Assistant 计算它们的顺序相同。每个分支变成一个各自的小脚本，`<rule>_b1`、`<rule>_b2`。该步骤依次调用每一个并等待它。只有被选中的分支会被告知运行。如果某个分支改变了之后某个条件所读取的内容，它就不能再选第二个分支。这些脚本随规则一起创建，带有导入的标记。下一次导入会把它们与其他所有内容一起替换。
+
+带次数的 `repeat` 会按次数展开，最多 20 次。
+
+## 地理围栏
+
+到达某个地理围栏，就是此人的状态变成该围栏。离开则是状态从该围栏变为别的（PRESENCE.md）。HotLoop 中的人处于包含其手机的最小围栏内。走进另一个围栏之内的围栏的人，按这种读法已经离开了较大的那个。计划里会说明。HotLoop 里还没有的围栏会让规则等待。
 
 ## 它不会猜的内容
 
@@ -62,7 +85,7 @@ Home Assistant 的注册表给每个实体一个 `unique_id`。向 HotLoop 代�
 
 ## 受保护的备份
 
-用密码做的备份是加密的。请在 Home Assistant 里做一个没有密码的备份再导入。
+用密码创建的备份是加密的。HotLoop 用该密码读取。它支持 SecureTar 版本 1、2 和 3，即 Home Assistant 写出过的所有备份。把密码和文件一起发送。对话框里有对应字段。通过 API 则是 `X-Backup-Password` 请求头。密码用来打开文件，不会保存到任何地方。错误的密码会在读取任何内容之前被明确拒绝。
 
 ## 权限
 

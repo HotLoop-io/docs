@@ -19,7 +19,7 @@ Basta che scatti un solo trigger per eseguire la regola.
 |---|---|---|
 | `tag_change` | il valore di un tag cambia | `deviceId`, `tagName` |
 | `threshold` | un valore **supera** un limite | `deviceId`, `tagName`, `threshold`, `direction`, `hysteresis` |
-| `state` | lo stato di un'entità cambia, o mantiene uno stato per un certo tempo | `entityId`, `from`, `to`, `forSec` |
+| `state` | lo stato di un'entità cambia, o mantiene uno stato per un certo tempo, o cambia uno dei suoi attributi | `entityId`, `from`, `to`, `forSec`, `attribute` |
 | `schedule` | scade un'espressione cron | `cron` |
 | `interval` | ogni N secondi | `intervalSec` |
 | `alarm` | un allarme entra in uno stato | `alarmId`, `alarmState` |
@@ -64,6 +64,7 @@ Ecco esattamente quando scatta, perché una regola che comanda apparecchiature m
 - **Scatta una volta per cambio.** Il ricalcolo al secondo segnala solo ciò che si è mosso dall'ultima volta che il motore ha guardato, quindi non può segnalare un cambio due volte, e il ricaricamento di una regola non azzera nulla da cui un trigger di stato dipende.
 - **Non perde un cambio che il motore ha visto.** Un bus lento costa un secondo di latenza, non il cambio.
 - **Non può vedere un cambio che nessuno ha visto.** Una bobina che va off, on, off tra due interrogazioni non è mai cambiata per quanto riguarda l'impianto. Un trigger di stato vale quanto la scansione che c'è dietro e non di più. Se ti serve ogni fronte di un segnale veloce, fallo agganciare nel PLC.
+- **Un dispositivo MQTT non viene interrogato.** Ciò che un dispositivo pubblica viene letto nell'istante in cui arriva il messaggio, non al polling successivo. Questo vale per un sensore di movimento scoperto, un nodo Sparkplug e un tag di topic. Un sensore attivo per un secondo fa scattare una regola ogni volta. Due messaggi entro il minimo, `HOTLOOP_MIN_POLL_INTERVAL` (100 ms), si leggono come il più recente dei due.
 - **L'avvio è un riferimento.** Ogni entità che compare quando il Gateway parte, o quando ne viene abilitata una, non è un cambio e non scatta.
 
 Se le regole restano indietro di 10.000 cambi (il database troppo lento per registrare le esecuzioni che avviano), i più vecchi vengono scartati, contati e registrati, e `GET /api/diagnostics` mostra `stateChangesPending` e `stateChangesDropped` sotto `automations`.
@@ -84,7 +85,7 @@ Rinomina un'entità e ogni regola che nomina il suo vecchio `entity_id` smette d
 ```
 
 - **Qualsiasi cambio di stato lo annulla.** Da on a off e di nuovo a on entro i cinque minuti sono due cambi: il primo chiude l'attesa, il secondo ne avvia una nuova da zero. Il tempo non si somma. Un passaggio a `unavailable` è anch'esso un cambio di stato, quindi un dispositivo che tace a metà attesa la annulla.
-- **Conta solo lo stato.** Un attributo che cambia, o la qualità che peggiora mentre lo stato tiene, non la annulla, come non fa scattare un semplice trigger di stato. Se un'attesa non deve sopravvivere a una lettura cattiva, proteggi la condizione della regola con `qualities`.
+- **Conta solo lo stato.** Un attributo che cambia non la annulla. Nemmeno la qualità che diventa cattiva mentre lo stato tiene. Non fanno nemmeno scattare un semplice trigger di stato. Un trigger con `attribute`, più sotto, è quello che segue gli attributi. Se un'attesa non deve sopravvivere a una lettura cattiva, proteggi la condizione della regola con `qualities`.
 - **Scatta una volta per attesa.** Tenere lo stato per un'ora fa scattare una regola da cinque minuti una sola volta, ai cinque minuti, non ogni cinque minuti.
 - **Ogni regola ha il suo timer**, uno per trigger. Due regole sulla stessa entità con `forSec` diversi scattano ciascuna al proprio momento.
 - **La traccia lo dice.** Un'esecuzione fatta scattare da un'attesa riporta `binary_sensor.press_01_run changed from off to on and held for 300s`, e `fromState`, `toState` e `entity` sono quelli del cambio che ha avviato l'attesa.
@@ -92,6 +93,21 @@ Rinomina un'entità e ogni regola che nomina il suo vecchio `entity_id` smette d
 - **Un'entità che sparisce a metà attesa** (disabilitata, o eliminata insieme al suo dispositivo) non la fa mai scattare.
 
 `forSec` è al massimo un giorno (86400), e solo un trigger `state` lo accetta. Viene controllato al salvataggio come tutto il resto.
+
+### Seguire un attributo
+
+«L'obiettivo del termostato è cambiato» e «la luce è passata a un nuovo colore» sono trigger di stato con `attribute`. Il trigger segue il valore di quell'attributo invece dello stato dell'entità. Scatta quando il valore cambia. Un cambio di stato da solo non lo fa scattare. `from` e `to` indicano il valore da cui è uscito o a cui è arrivato. Sono scritti come stringa come uno stato (`"21.5"`, `"true"`, `"hs"`).
+
+```json
+{
+  "type": "state",
+  "entityId": "climate.hall",
+  "attribute": "temperature",
+  "to": "21"
+}
+```
+
+Un attributo che l'entità non ha si legge come `""`. Un trigger su un attributo che compare scatta quando ha per la prima volta un valore. Un attributo non accetta `forSec`. La traccia lo dice: `climate.hall attribute temperature changed from 20 to 21`. `entity` è l'entità come in qualsiasi trigger di stato.
 
 ### Trigger solari
 

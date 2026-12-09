@@ -18,6 +18,8 @@ Bases de données dans lesquelles HotLoop écrit :
 | InfluxDB 2 et 3 | InfluxDB 2.9.1 et InfluxDB 3 Core 3.12.0 | [ci-dessous](#influxdb-2-et-3) |
 | MySQL et MariaDB | MySQL 26.7.0 et MariaDB 13.0.2 | [ci-dessous](#mysql-et-mariadb) |
 | API Kafka (flux d'événements) | Apache Kafka 4.4.0 et Redpanda 26.2.6 | [ci-dessous](#api-kafka-flux-dévénements) |
+| Amazon S3 et magasins compatibles S3 | Garage 2.4.1 (signé dans une région à lui) ; Amazon S3 lui-même vient ensuite | [ci-dessous](#amazon-s3-et-magasins-compatibles-s3) |
+| Azure Event Hubs et Microsoft Fabric Eventstream | Apache Kafka 4.4.0 avec la connexion des services ; les services Azure eux-mêmes viennent ensuite | [ci-dessous](#azure-event-hubs-et-microsoft-fabric) |
 
 ## En ajouter une
 
@@ -229,6 +231,45 @@ Un nombre est `value` ; le texte est `text` avec `value` nul ; JSON ne peut pas 
 - Les événements sont le flux en direct. Il n'existe pas d'historique à partir duquel les rattraper, donc un événement produit pendant l'absence du broker, ou au-delà d'un tampon plein, est perdu, et l'état de la cible le compte (`eventsLost`) et la carte Paramètres l'indique.
 - Un broker qui disparaît au milieu d'une écriture rend la cible **indisponible** en 25 secondes, et les mesures de cette écriture sont dues. (franz-go attendrait sinon indéfiniment une écriture dont il ne peut pas prouver qu'elle n'est pas arrivée ; HotLoop le laisse abandonner, ce qui explique qu'un doublon soit possible.)
 - Une mesure que le broker n'acceptera jamais (plus grosse que ce qu'un message peut être) est refusée isolément, comptée et nommée dans le journal système, et le reste de son lot part quand même.
+
+## Azure Event Hubs et Microsoft Fabric
+
+Des lectures vers Azure Event Hubs, et vers un Microsoft Fabric Eventstream par son point de terminaison personnalisé. Les deux répondent sur l'API Kafka au port 9093. Ce sont deux types, `eventhubs` et `fabric`. Tout ce qui précède vaut pour eux. C'est le même JSON sur le topic, la même file, le même rattrapage, le même au-moins-une-fois. Ce qu'ils règlent pour vous, c'est la connexion.
+
+```json
+{"id":"cloud","name":"Plant to Azure","kind":"eventhubs",
+ "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
+```
+
+- Le mot de passe est la **chaîne de connexion** qu'Azure remet pour l'event hub. Elle se trouve sous Settings, Shared access policies. Pour Fabric, c'est le point de terminaison personnalisé de l'Eventstream, onglet Kafka. HotLoop lit le namespace dans `Endpoint=` et le hub dans `EntityPath=`, si bien que la chaîne seule suffit à faire une cible complète. Donnez aussi `address` (`name.servicebus.windows.net`) et `table` (le hub) quand la chaîne est celle du namespace. Elle n'a pas d'`EntityPath`.
+- TLS est activé, la connexion est SASL PLAIN avec l'utilisateur `$ConnectionString`, et le port est le 9093. Rien de cela ne peut être changé sur ces types, et `insecureSkipVerify` est ignoré.
+- **L'event hub doit exister.** Azure n'en crée pas quand un client Kafka le demande, donc HotLoop ne tente pas de le faire. Un hub absent, c'est la cible hors service, avec « there is no event hub named ... ». Elle se reconnecte seule dès que le hub est créé.
+- Le flux du journal système (`eventsTopic`) est désactivé sauf si vous le réglez par l'API sur un second hub que vous avez créé.
+- Le producteur demande à chaque réplique de confirmer et ne demande pas d'écriture idempotente. Une nouvelle tentative peut arriver deux fois, ce que le flux dit déjà : `deviceId`, `tag` et `ts` la nomment.
+- Une stratégie d'accès partagé avec **Send** suffit. Un namespace de niveau Basic n'a aucun point de terminaison Kafka (limite d'Azure) : utilisez Standard ou supérieur.
+
+**Vérifié :** la connexion, la chaîne de connexion, le hub manquant et tout le contrat de la cible (coupure, redémarrage, broker bloqué, rétention). La preuve est un vrai Apache Kafka 4.4.0 avec TLS, la connexion `$ConnectionString` et la création automatique de topics désactivée. **Ensuite :** le même contrat exécuté contre un namespace Azure Event Hubs et un Fabric Eventstream.
+
+## Amazon S3 et magasins compatibles S3
+
+Des lectures écrites sous forme d'objets dans Amazon S3, ou dans tout ce qui parle son API. Ce sont Garage (le magasin qu'EmberNet exploite lui-même), MinIO, Ceph, Wasabi et Cloudflare R2. Un objet par lot, du JSON délimité par des sauts de ligne, une lecture par ligne. C'est le même JSON que le type Kafka place sur un topic (voir plus haut). Ainsi, ce qui lit l'un lit l'autre. Athena, Fabric, Spark et DuckDB le lisent tel quel.
+
+```json
+{"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
+ "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
+```
+
+- `address` est le point de terminaison. Vide, cela signifie Amazon S3 dans `options.region` (`s3.us-east-2.amazonaws.com`, sur TLS). Un magasin à vous est `host:port`, avec `useTls` activé ou non selon sa configuration. Les points de terminaison d'Amazon sont adressés avec le bucket dans le nom d'hôte. Tous les autres l'ont dans le chemin, ce que veulent Garage et MinIO.
+- `database` est le bucket et `table` est le dossier qu'il contient (`hotloop` sauf indication contraire). Le bucket doit exister : HotLoop n'en crée aucun.
+- `username` est l'identifiant de la clé d'accès et `password` la clé d'accès secrète. La clé doit avoir `s3:PutObject` et `s3:ListBucket` (HotLoop regarde le bucket à la connexion, puis écrit).
+- `options.region` est la région pour laquelle la requête est signée, `us-east-1` sauf indication contraire. Garage ne répond qu'à celle avec laquelle il a été configuré, et le dit.
+- La CA d'un magasin dont le certificat est le sien va dans `options.caCert`, comme pour Kafka.
+
+**À quoi ressemblent les clés :** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. Le dossier et l'heure sont ceux de la première lecture du lot (UTC). La fin est constituée de huit chiffres hexadécimaux du hachage du lot lui-même. Le même lot envoyé deux fois donne la même clé et se remplace lui-même. Le rattrapage après une coupure recouvre ce qui est parti en direct. Un lot qui ne fait que se recouvrir est un autre objet. Le flux est donc au-moins-une-fois, comme celui du type Kafka. `deviceId`, `tag` et `ts` nomment un doublon. Les dossiers `dt=` et `hh=` sont ce qu'Athena et Spark lisent comme partitions.
+
+Une mauvaise clé met la cible hors service. Il en va de même d'un mauvais secret, d'une mauvaise région et d'un bucket absent. Le statut montre ce que S3 a dit. Il n'y a aucun SDK Amazon dans HotLoop. HotLoop signe lui-même les requêtes avec Signature Version 4. Le test confronte le signataire aux exemples résolus d'Amazon.
+
+**Vérifié :** tout le contrat de la cible (coupure, redémarrage, magasin bloqué, rétention), les refus de connexion et de région, et chaque objet relu. La preuve est Garage 2.4.1. Le signataire est vérifié contre deux exemples tirés de la documentation d'Amazon. **Ensuite :** le même contrat exécuté contre Amazon S3 lui-même.
 
 HotLoop parle l'API Kafka via [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), crédité dans `NOTICE`. Cela a ajouté environ 5 MiB au binaire.
 

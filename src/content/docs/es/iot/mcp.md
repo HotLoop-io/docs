@@ -3,10 +3,6 @@ title: "Acceso para agentes"
 description: "Deje que un agente lea toda la planta y toque solo lo que usted armó, a través de la puerta de escritura, con el motivo de cada escritura registrado."
 ---
 
-:::note[Cubre lo que viene]
-Esta página también cubre algunas cosas más nuevas que HotLoop core 4.25.7, la última versión. Es posible que parte de ello no esté en lo que usted tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
-:::
-
 El gateway habla MCP en ambos sentidos: los agentes pueden leer y manejar la planta, y una regla de automatización puede llamar a una herramienta en otro lugar.
 
 La regla de diseño es que **un agente es un llamante como cualquier otro**. Las herramientas leen a través de la misma caché que lee la interfaz y escriben a través de la misma puerta por la que escribe la interfaz. No hay un camino privilegiado, ni un bypass, ni una política aparte. Una escritura que se le negaría a un operador se niega; una escritura que prospera cae en la misma tabla de auditoría con `mcp:` delante del actor.
@@ -73,7 +69,7 @@ En modo stdio todo el registro va a stderr. Cualquier cosa escrita en stdout cor
 
 ## Herramientas
 
-Ciento setenta y ocho: veintisiete que leen la planta y la ordenan, setenta y dos que cambian su configuración ([más abajo](#cambiar-la-configuración)), treinta y seis lecturas y simulaciones que las acompañan ([más abajo](#lecturas-y-simulaciones)) y cuarenta y tres de administración ([más abajo](#administración)).
+Ciento ochenta y cuatro: veintisiete que leen la planta y la ordenan, setenta y cinco que cambian su configuración ([más abajo](#cambiar-la-configuración)), treinta y nueve lecturas y simulaciones que las acompañan ([más abajo](#lecturas-y-simulaciones)) y cuarenta y tres de administración ([más abajo](#administración)).
 
 | Herramienta | Qué hace |
 |---|---|
@@ -234,6 +230,9 @@ Las herramientas existen también en `--mcp-stdio`: el proceso construye el mism
 | `create_energy_meter` | `POST /api/energy/meters` | `energy.write` |
 | `update_energy_meter` | `PUT /api/energy/meters/{id}` | `energy.write` |
 | `delete_energy_meter` | `DELETE /api/energy/meters/{id}` | `energy.write` |
+| `set_camera_recording` | `PUT /api/cameras/{id}/recording` | `devices.write` |
+| `record_camera_now` | `POST /api/cameras/{id}/record` | `devices.write` |
+| `delete_camera_recording` | `DELETE /api/cameras/{id}/recording` | `devices.write` |
 | `create_helper` | `POST /api/helpers` | `entities.write` |
 | `update_helper` | `PUT /api/helpers/{entity_id}` | `entities.write` |
 | `delete_helper` | `DELETE /api/helpers/{entity_id}` | `entities.write` |
@@ -319,6 +318,9 @@ Un agente que puede cambiar una pantalla Glass, un broker o un nodo del árbol d
 | `get_energy_meter` | `GET /api/energy/meters/{id}` | `energy.read` |
 | `get_energy_summary` | `GET /api/energy/summary/{period}` | `energy.read` |
 | `get_energy_series` | `GET /api/energy/series/{meter}/{period}/{step}` | `energy.read` |
+| `get_home_energy` | `GET /api/energy/home/{period}` | `energy.read` |
+| `list_cameras` | `GET /api/cameras` | `devices.read` |
+| `list_camera_clips` | `GET /api/cameras/{id}/clips` | `devices.read` |
 | `list_alarm_events` | `GET /api/alarms/events` | `alarms.read` |
 | `screen_export` | `GET /api/dashboards/{id}/export` | `dashboards.read` |
 | `list_dashboards` | `GET /api/dashboards` | `dashboards.read` |
