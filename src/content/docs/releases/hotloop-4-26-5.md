@@ -7,4 +7,4 @@ sidebar:
   label: "4.26.5"
 ---
 
-4.26.5 is the multi-arch build of 4.26.3. It is the same code, built for arm64 (and arm/v7 for Edge, IoT and the Edge Relay) as well as amd64. Read [4.26.3](/releases/hotloop-4-26-3/) for what changed in the product.
+4.26.5 is the multi-arch build of 4.26.3. It is the same code. It is built for arm64 (and arm/v7 for Edge, IoT and the Edge Relay) as well as amd64. Read [4.26.3](/releases/hotloop-4-26-3/) for what changed in the product.
