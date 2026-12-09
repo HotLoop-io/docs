@@ -35,7 +35,7 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
 const NAMES = [
   'HotLoop for CODESYS', 'Edge Relay', 'HotLoop', 'EmberNet', 'Fireball Industries', 'Fireball', 'Node-RED', 'OPC UA',
   'Modbus', 'EtherNet/IP', 'Sparkplug B', 'MQTT', 'ISA-18.2', 'Raspberry Pi', 'Kubernetes', 'PostgreSQL', 'TimescaleDB',
-  'SQLite', 'CODESYS', 'UniFi', 'DayGlo', 'Shepherd Boy Farms', 'Trane Technologies', 'Gold Licensee', 'Pilot', 'Starter',
+  'SQLite', 'CODESYS', 'UniFi', 'DayGlo', 'Shepherd Boy Farms', 'Trane Technologies', 'Pilot', 'Starter',
   'Flow', 'Cascade', 'Transmitter', 'Gateway', 'IoT', 'Siemens S7', 'Go', 'MCP', 'Helm',
 ];
 const placeholders = (s) => [...s.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join(',');

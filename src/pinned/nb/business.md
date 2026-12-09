@@ -15,7 +15,7 @@ Mer enn folk venter, slik at grensen er tydelig for alle. Hvis en bedrift eller 
 
 ## Komme i gang
 
-EmberNet, HotLoops Gold Licensee, pakker HotLoop og setter opp lisensen din. Send e-post til [info@hotloop.ai](mailto:info@hotloop.ai). Fortell oss hva du vil kjøre, på hvor mange maskiner og hvor, så setter vi deg opp med riktig lisens.
+EmberNet, HotLoops ledende plattform for distribusjon, pakker HotLoop og setter opp lisensen din. Send e-post til [info@hotloop.ai](mailto:info@hotloop.ai). Fortell oss hva du vil kjøre, på hvor mange maskiner og hvor, så setter vi deg opp med riktig lisens.
 
 ## Partnerplattformer
 

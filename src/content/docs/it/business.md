@@ -17,7 +17,7 @@ Più di quanto la gente si aspetti, così il confine è chiaro per tutti. Se lo 
 
 ## Metterti in regola
 
-EmberNet, Gold Licensee di HotLoop, impacchetta HotLoop e prepara la tua licenza. Scrivi a [info@hotloop.ai](mailto:info@hotloop.ai). Dicci cosa vuoi eseguire, su quante macchine e dove, e ti metteremo in regola con la licenza giusta.
+EmberNet, la piattaforma di distribuzione principale di HotLoop, impacchetta HotLoop e prepara la tua licenza. Scrivi a [info@hotloop.ai](mailto:info@hotloop.ai). Dicci cosa vuoi eseguire, su quante macchine e dove, e ti metteremo in regola con la licenza giusta.
 
 ## Piattaforme partner
 

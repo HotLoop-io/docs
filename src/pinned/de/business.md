@@ -15,7 +15,7 @@ Mehr, als die Leute erwarten, damit die Grenze für alle klar ist. Wenn ein Unte
 
 ## Einrichtung
 
-EmberNet, der Gold Licensee von HotLoop, paketiert HotLoop und richtet Ihre Lizenz ein. Schreiben Sie an [info@hotloop.ai](mailto:info@hotloop.ai). Sagen Sie uns, was Sie betreiben wollen, auf wie vielen Maschinen und wo, und wir richten Sie mit der passenden Lizenz ein.
+EmberNet, die führende Bereitstellungsplattform von HotLoop, paketiert HotLoop und richtet Ihre Lizenz ein. Schreiben Sie an [info@hotloop.ai](mailto:info@hotloop.ai). Sagen Sie uns, was Sie betreiben wollen, auf wie vielen Maschinen und wo, und wir richten Sie mit der passenden Lizenz ein.
 
 ## Partnerplattformen
 

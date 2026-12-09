@@ -17,7 +17,7 @@ editUrl: false
 
 ## الاستعداد
 
-يتولى EmberNet، الـ Gold Licensee لدى HotLoop، تغليف HotLoop وإعداد ترخيصك. راسل [info@hotloop.ai](mailto:info@hotloop.ai). أخبرنا بما تريد تشغيله وعلى كم جهاز وأين، وسنجهّزك بالترخيص المناسب.
+يتولى EmberNet، منصة النشر الرائدة لدى HotLoop، تغليف HotLoop وإعداد ترخيصك. راسل [info@hotloop.ai](mailto:info@hotloop.ai). أخبرنا بما تريد تشغيله وعلى كم جهاز وأين، وسنجهّزك بالترخيص المناسب.
 
 ## منصات الشركاء
 
