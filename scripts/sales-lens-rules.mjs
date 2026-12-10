@@ -1020,3 +1020,6 @@ add('releases/hotloop-4-27-1',
 add('iot/api',
   { sub: [ws("a rule, a dashboard or the home assistant reads"), "a rule, a dashboard or the voice assistant reads"] },
 );
+add('iot/api',
+  { sub: [ws("The person is the one the caller's account is linked to; `person` names another and needs `presence.write`."), "The person is the one the caller's account is linked to. `person` names another, and that needs `presence.write` to be held."] },
+);

@@ -2200,8 +2200,7 @@ must exist. Admin only. Answers as the read does.
 
 ### `POST /api/presence/report`
 
-A phone says where its person is. It sends a position (`latitude`, `longitude`, `accuracyM`). Or it sends the zone its own geofence reports: `zone` is a zone id or `not_home`. It can add a `battery` and a `source`. The person is the one the caller's account is linked to;
-`person` names another and needs `presence.write`. A position is worked out on the box:
+A phone says where its person is. It sends a position (`latitude`, `longitude`, `accuracyM`). Or it sends the zone its own geofence reports: `zone` is a zone id or `not_home`. It can add a `battery` and a `source`. The person is the one the caller's account is linked to. `person` names another, and that needs `presence.write` to be held. A position is worked out on the box:
 the smallest zone that holds it, or `not_home`. A fix worse than 200 m could fall either side of a zone's edge. It answers `202` with `zoneChanged: false`. It leaves the zone where it was.
 
 ```json
