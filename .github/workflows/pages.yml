@@ -45,7 +45,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           HOST: docs.hotloop.io
-          KEY: 8aaa323e345bd01f44e6aed315a3cd04
+          KEY: e15b34670c58ec3bb0213604cd0b70a5
           ENTRY: sitemap-index.xml
         run: scripts/indexnow.sh snapshot
 
@@ -125,6 +125,6 @@ jobs:
       - name: Ping
         env:
           HOST: docs.hotloop.io
-          KEY: 8aaa323e345bd01f44e6aed315a3cd04
+          KEY: e15b34670c58ec3bb0213604cd0b70a5
           ENTRY: sitemap-index.xml
         run: scripts/indexnow.sh ping indexnow/after
