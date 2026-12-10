@@ -2,14 +2,14 @@
   "repos": {
     "hotloop": {
       "slug": "HotLoop-io/hotloop",
-      "ref": "v4.26.5",
-      "sha": "70695498df125345b0319f5c5ee58d6716b1bca6",
+      "ref": "v4.27.1",
+      "sha": "3232e95c18a12f6bad5daeb7b93a2b9eac6194e2",
       "release": {
-        "tag": "v4.26.5",
-        "version": "4.26.5",
+        "tag": "v4.27.1",
+        "version": "4.27.1",
         "prerelease": false,
         "publishedAt": null,
-        "sha": "11b37788b1bcf521ad4d5173ee0026baceb0639a"
+        "sha": "1abd7792d7231ef2fd2fe79d6332eaa2ac406aea"
       }
     },
     "flow": {
@@ -102,6 +102,17 @@
       "status": "released",
       "repo": "hotloop",
       "source": "docs/ENTITIES.md",
+      "release": false
+    },
+    {
+      "slug": "iot/presence",
+      "product": "iot",
+      "group": "The base",
+      "title": "Presence and the Household",
+      "label": null,
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/PRESENCE.md",
       "release": false
     },
     {
@@ -1554,6 +1565,28 @@
       "status": "released",
       "repo": "hotloop",
       "source": "docs/releases/4.26.5.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-27-0",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.27.0 release notes",
+      "label": "4.27.0",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.27.0.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-27-1",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.27.1 release notes",
+      "label": "4.27.1",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.27.1.md",
       "release": true
     },
     {

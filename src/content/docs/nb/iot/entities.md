@@ -606,6 +606,8 @@ Oppskrifter er den fjerde: hver oppskrift er en `scene`-entitet, `scene.<id>`, h
 
 Solen er den femte: `binary_sensor.sun_up`, `sensor.sun_elevation` og `sensor.sun_azimuth`, regnet ut hvert sekund fra stedets breddegrad og lengdegrad, på maskinen. De leses og tar ingen tjenester. Et sted uten posisjon har dem ikke, og de som er igjen fra da det hadde en, leses som utilgjengelige og sier hvilke variabler som skal settes. Se [solen](/nb/iot/sun/).
 
+Tilstedeværelse er den sjette: `person.<id>`, sonen et medlem av husholdningen er i, og `zone.<id>`, hvor mange som er i den, ut fra det telefonene deres melder. De leses og tar ingen tjenester. Se [Tilstedeværelse og husholdningen](/nb/iot/presence/).
+
 ## Entiteter overalt ellers
 
 ### Direktestrømmen

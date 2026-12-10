@@ -8,7 +8,7 @@ HotLoop har sin egen innlogging siden 4.4.0, og hvert produkt krever den som sta
 ## Kort fortalt
 
 - **Lokale brukere, bcrypt-passord, økter på serveren.** Ingen ekstern identitetsleverandør ennå; se [Agenttilgang](/nb/iot/mcp/) for den separate bearer-token-sikringen rundt agentgrensesnittet, som dette ikke erstatter.
-- **Tre roller: admin, operator, viewer.** Rollen admin kan gjøre alt, også administrere brukere. Rollen operator kan lese alt og skrive tags, kvittere alarmer og utløse automasjoner. Rollen viewer kan lese alt og ingenting annet. En bruker kan også få en eksplisitt liste med tillatelser i stedet for en rolle, for alt som skal være snevrere.
+- **Tre anleggsroller, admin, operator og viewer, og tre husholdningsroller, adult, kid og guest.** Admin kan alt, også administrere brukere. Operator kan lese alt og skrive tagger, kvittere alarmer og utløse automatiseringer. Viewer kan lese alt og ingenting annet. En bruker kan også få en eksplisitt tillatelsesliste i stedet for en rolle, for noe smalere. Husholdningsrollene står i [Husholdningsroller](#husholdningsroller).
 - **En økt er en cookie eller et bearer-token**, det som er enklest for klienten. Nettleserens grensesnitt bruker cookien; et skript eller en annen tjeneste bruker `Authorization: Bearer <token>`.
 - **Et delt panel logger folk inn med PIN eller adgangskort** og logger dem ut når ingen rører det, så hver skriving der har en persons navn. Se [Kioskpaneler](#kioskpaneler-pin-eller-adgangskort-og-utlogging-ved-inaktivitet).
 - **Økter utløper.** `HOTLOOP_AUTH_SESSION_TTL`, 12 timer som standard. Det finnes ingen «husk meg»: en økt som varer lenger enn et arbeidsskift er en økt ingen følger med på.
@@ -50,10 +50,38 @@ Admin-kontoen som opprettes slik er en **oppstartskonto**, ikke en tilbakestilli
 | **admin** | Alt: `*`. Også opprette, deaktivere og slette brukere. |
 | **operator** | Lese alle skjermer. Skrive tags (`POST /api/write`) og styre entiteter (`POST /api/services/...`), sette hjelpere (`helpers.write`, se [Hjelpere](/nb/iot/helpers/)), kjøre og stoppe skript (`scripts.run`, se [Skript](/nb/iot/scripts/)), bruke oppskrifter (`recipes.apply`, se [Settpunktoppskrifter](/nb/iot/recipes/)), lage en regel fra en blueprint og oppgradere den (`blueprints.apply`, se [Blueprints](/nb/iot/blueprints/)), se Glass-skjermbildene som tilbys rollen (`dashboards.read`, se [HotLoop Glass](/nb/iot/dashboards/)), lese energien som er brukt og hva den kostet (`energy.read`, se [Energi](/nb/iot/energy/); å lage en måler eller en tariff er `energy.write`, en admins oppgave), ordne om tavlen, kvittere, utsette og gjenoppta alarmer, utløse automasjoner. Kan ikke redigere *definisjonene* av enheter, tags, alarmer, automasjoner, skript, oppskrifter, blueprints eller Glass-skjermbilder, og kan ikke administrere brukere. |
 | **viewer** | Lese alle skjermer. Ingenting annet. |
+| **adult** | Det en operator gjør, og hvor husholdningen er (`presence.read`, `presence.report`, se [Tilstedeværelse og husholdningen](/nb/iot/presence/)). Kan ikke administrere brukere. |
+| **kid** | Leser rommene, entitetene og dashbordene. Styrer lys, vifter og brytere og ingenting annet: ingen lås, dekke, ventil, klima, tall, scene eller skript, ingen rå tag-skriving, ingen loggbok, ingen brukere. Rapporterer stedet til sin egen telefon. |
+| **guest** | Leser rommene og dashbordene, og styrer lys. Ingenting annet: ingen loggbok, ingen tilstedeværelse, ingen brukere. |
 
 En bruker kan få en eksplisitt `permissions`-liste i stedet for en rolle, som **erstatter** rollen helt i stedet for å legges til: en bruker er enten «rollen operator» eller «akkurat disse tillatelsene», aldri begge, så det finnes ett sted å se for å vite hva noen kan gjøre.
 
 Tillatelser skrives som `resource.action`, `tags.write`, `alarms.ack`, eller et ressurs-jokertegn, `tags.*`, eller det globale jokertegnet `*`.
+
+## Husholdningsroller
+
+En husholdning har tre slags mennesker, og anleggets operator og viewer er ingen av dem. Forskjellen er hvilke slags entiteter en person kan styre, og det er en avgrenset form for `values.write`:
+
+| Tillatelse | Hva den lar en person styre |
+|---|---|
+| `values.write` | Alle slags entiteter og rå tag-skriving. Hver konto som fantes før husholdningsrollene, har den. |
+| `values.write.<domain>` | Bare entiteter i det domenet: `values.write.light`, `values.write.fan`, `values.write.switch`. |
+| `values.write.*` | Alle domener, men ikke rå tag-skriving. |
+
+En kid har `light`, `fan` og `switch`; en guest har `light`. Et kall mot en lås, et dekke, en ventil eller et tall fra en av dem svarer `403` og navngir tillatelsen. Avslaget står i entitetens logg som alle andre.
+
+### Kall som personen som snakket
+
+Stemmeassistenten hører en person og handler for vedkommende. Den logger inn som en tjenestekonto. Tillatelseslisten er nøyaktig `users.actas`. Den sender personens kontonavn med hvert kall:
+
+```
+Authorization: Bearer <the assistant's token>
+X-HotLoop-Act-As: ben
+```
+
+Kallet er da Bens. Hans tillatelser avgjør det. Navnet hans er aktøren i skriverevisjonen og loggboken. Skrivingens kilde er `voice`. Tjenestekontoens eget navn er bare døren og blir logget. Ingenting ved kontoen utvider det Ben får lov til.
+
+`users.actas` er aldri en del av en rolle, og et jokertegn rommer det ikke. En admin-økt kan ikke gjøres om til noen andre med en header. Enhver annen konto som sender `X-HotLoop-Act-As`, avvises med `403`. Det samme gjelder et navn som ikke er en aktiv konto. Et kall gjøres aldri i det stille som feil person. Gi assistentens konto ingen andre tillatelser.
 
 ## Sikkerhetsnivåer
 

@@ -178,6 +178,9 @@ Hvem som har hva. En konto med en uttrykkelig tillatelsesliste har akkurat det l
 | `dashboards.write` | nei | nei | ja |
 | `energy.read` | ja | ja | ja |
 | `energy.write` | nei | nei | ja |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | ja | ja | ja |
 | `protocols.write` | nei | nei | ja |
 | `protocols.console` | nei | nei | ja |
@@ -347,6 +350,10 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ Toppraden: kjøretidstellere, alarmoppsummeringen, anleggets navn og hvilket pro
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ Det samme som sammendraget, over én navngitt periode (eller skift) gitt i stien
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 Det samme som serien, med måleren, den navngitte perioden og steget i stien, for en som bare har en sti å gi.
+
+## Tilstedeværelse
+
+Hvor menneskene i husholdningen er. En telefon sier hvor personen er, og entitetene `person.<id>` og `zone.<id>` følger den, slik at en regel, et dashbord eller stemmeassistenten leser «Kim er hjemme» som enhver annen tilstand. Modellen, sonene og det en telefon sender står i [Tilstedeværelse og husholdningen](/nb/iot/presence/). Koordinater finnes bare her: personentitetene sier sonen og ingenting mer detaljert.
+
+### `GET /api/presence`
+
+Hver person med stedet telefonen sist plasserte vedkommende, og hver sone. `presence.read`: voksne og administratorer, ikke barn eller gjester.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+Erstatter husholdningens egne soner. `home` lages fra stedets posisjon med en radius på 100 m til den tegnes om her. ID-er er små bokstaver, sifre og understreker; en radius er 10 m til 100 km. Bare administrator. Svarer som lesingen.
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+Erstatter husholdningen. En person kan knyttes til en HotLoop-konto, som er den eneste kontoen som kan rapportere for vedkommende. To personer kan ikke dele en konto, og kontoen må finnes. Bare administrator. Svarer som lesingen.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+En telefon sier hvor personen er. Den sender en posisjon (`latitude`, `longitude`, `accuracyM`). Eller den sender sonen telefonens egen geofence melder: `zone` er en sone-ID eller `not_home`. Den kan legge til `battery` og `source`. Personen er den som kontoen til den som kaller, er knyttet til; `person` navngir en annen og krever `presence.write`. Posisjonen regnes ut på boksen: den minste sonen som rommer den, eller `not_home`. En måling som er dårligere enn 200 m, kan havne på begge sider av kanten til en sone. Den svarer `202` med `zoneChanged: false`. Den lar sonen stå som den var.
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## Tjenester
 

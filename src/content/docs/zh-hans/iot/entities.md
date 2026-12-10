@@ -606,6 +606,8 @@ POST /api/services/number/set_value
 
 太阳是第五个：`binary_sensor.sun_up`、`sensor.sun_elevation` 和 `sensor.sun_azimuth`，根据站点的纬度和经度在设备本机上每秒计算。它们只读，不接受任何服务。没有位置的站点没有它们，而在它曾有位置时遗留下来的那些读数为 unavailable，并说明应设置哪些变量。参见[太阳](/zh-hans/iot/sun/)。
 
+在场信息是第六类：`person.<id>` 是家庭成员所在的区域，`zone.<id>` 是其中有多少人，均来自他们手机的上报。它们只能读取，不接受服务。见[在场信息与家庭](/zh-hans/iot/presence/)。
+
 ## 其他各处的实体
 
 ### 实时数据流

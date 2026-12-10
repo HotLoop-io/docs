@@ -190,6 +190,10 @@ La même cible parle à InfluxDB 2 comme à InfluxDB 3, en HTTP simple (`/api/v2
 - Un 401 ou un 403 (un jeton inconnu ou sans droit d'écriture) est la cible indisponible, pas un refus : rien n'est jeté, et les mesures passent dès que le jeton est bon.
 - `useTls` passe en `https` et vérifie le certificat ; `insecureSkipVerify` ne le vérifie pas.
 
+### Depuis le chart
+
+Un déploiement peut nommer son InfluxDB pour que personne ne l'ajoute dans Réglages. Dans le chart, c'est `historian.influx` : `address` (hôte:port), `database` (le bucket), `org` et `existingSecret`, qui contient le jeton d'API. Il est activé par défaut et attend une adresse, comme l'éditeur de bord attend un broker. Au démarrage, HotLoop crée une cible portant le nom de `historian.influx.id`. C'est `influxdb` sauf si vous le changez. Si la cible existe déjà, HotLoop la met à jour. Ce que le chart nomme, l'adresse, le bucket, l'organisation et le jeton, appartient au chart. Une cible désactivée dans Réglages reste désactivée. Le starter Unified namespace de l'App Store EmberNet les renseigne. Il utilise l'InfluxDB qu'il installe à côté de HotLoop et de Grafana. L'historique arrive ainsi là où Grafana le lit.
+
 ## API Kafka (flux d'événements)
 
 Pas une base de données : un flux. Chaque mesure que conserve l'historien va vers un topic Kafka et, si vous lui donnez un second topic, il en va de même pour chaque ligne que HotLoop écrit dans son propre journal système (alarmes, appareils qui se connectent ou tombent, changements de configuration). Il parle l'API Kafka, donc Apache Kafka, Redpanda et tout autre serveur qui répond à ce protocole l'acceptent. La même file, le même rattrapage depuis l'historique propre de HotLoop, le même « un broker indisponible ne ralentit rien » que pour toute autre cible.

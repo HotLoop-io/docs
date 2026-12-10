@@ -178,6 +178,9 @@ HotLoop 以 IoT、Edge、Gateway 和 Edge Relay 的形式由同一套代码发�
 | `dashboards.write` | 否 | 否 | 是 |
 | `energy.read` | 是 | 是 | 是 |
 | `energy.write` | 否 | 否 | 是 |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | 是 | 是 | 是 |
 | `protocols.write` | 否 | 否 | 是 |
 | `protocols.console` | 否 | 否 | 是 |
@@ -347,6 +350,10 @@ HotLoop 以 IoT、Edge、Gateway 和 Edge Relay 的形式由同一套代码发�
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ Readiness。用 5 秒的时间预算对数据库做 ping。
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 与序列相同，仪表、命名周期和步长都在路径里，供只能提供路径的调用方使用。
+
+## 在场信息
+
+家庭成员在哪里。手机报告它的主人在哪里，`person.<id>` 和 `zone.<id>` 实体随之更新，规则、仪表板或语音助手就能像读取其他状态一样读取“Kim 在家”。模型、区域以及手机发送的内容见[在场信息与家庭](/zh-hans/iot/presence/)。坐标只在这里：人员实体只说明所在区域，不会更精细。
+
+### `GET /api/presence`
+
+每个人以及其手机最后报告的位置，还有每个区域。`presence.read`：成人和管理员可用，儿童和访客不可。
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+替换家庭自己的区域。在这里重新绘制之前，`home` 由站点位置生成，半径为 100 m。id 为小写字母、数字和下划线；半径为 10 m 到 100 km。仅限管理员。响应与读取相同。
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+替换整个家庭。一个人可以关联到一个 HotLoop 账号，只有该账号可以为其上报。两个人不能共用一个账号，且账号必须存在。仅限管理员。响应与读取相同。
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+手机报告它的主人在哪里。它发送一个位置（`latitude`、`longitude`、`accuracyM`），或发送它自己的地理围栏所报告的区域：`zone` 是区域 id 或 `not_home`。它可以附带 `battery` 和 `source`。对象是调用者账号所关联的那个人；用 `person` 指定另一个人需要 `presence.write`。位置在盒子上计算：包含它的最小区域，或 `not_home`。误差大于 200 m 的定位可能落在区域边界的任意一侧。此时返回 `202` 和 `zoneChanged: false`，区域保持不变。
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## 服务
 

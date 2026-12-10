@@ -14,11 +14,13 @@ deployment that really is isolated behind the dashboard and wants to say so, see
 - **Local users, bcrypt passwords, server-side sessions.** No external
   identity provider yet, see [Agent access](/iot/mcp/) for the separate bearer-token
   perimeter that protects the agent interface, which this does not replace.
-- **Three roles: admin, operator, viewer.** Admin can do everything, including
+- **Three plant roles, admin, operator and viewer, and three household
+  roles, adult, kid and guest.** Admin can do everything, including
   manage users. Operator can read everything and write tags, acknowledge
   alarms and trigger automations. Viewer can read everything and nothing
   else. A user can also be given an explicit permission list instead of a
-  role, for anything narrower.
+  role, for anything narrower. The household roles are in
+  [Household roles](#household-roles).
 - **A session is a cookie or a bearer token**, whichever a client finds
   easier. The browser UI uses the cookie; a script or another service uses
   `Authorization: Bearer <token>`.
@@ -72,6 +74,9 @@ same `values.yaml` must not silently revert someone's password.
 | **admin** | Everything: `*`. Including creating, disabling and deleting users. |
 | **operator** | Read every screen. Write tags (`POST /api/write`) and command entities (`POST /api/services/...`), set helpers (`helpers.write`, see [Helpers](/iot/helpers/)), run and stop scripts (`scripts.run`, see [Scripts](/iot/scripts/)), apply recipes (`recipes.apply`, see [Setpoint recipes](/iot/recipes/)), make a rule from a blueprint and upgrade one (`blueprints.apply`, see [Rule blueprints](/iot/blueprints/)), see the Glass screens offered to the role (`dashboards.read`, see [HotLoop Glass](/iot/dashboards/)), read the energy used and what it cost (`energy.read`, see [Energy](/iot/energy/); making a meter or a tariff is `energy.write`, an admin's), rearrange the board, acknowledge/shelve/unshelve alarms, trigger automations. Cannot edit device, tag, alarm, automation, script, recipe, blueprint or Glass screen *definitions*, and cannot manage users. |
 | **viewer** | Read every screen. Nothing else. |
+| **adult** | What an operator does, and where the household is (`presence.read`, `presence.report`, see [Presence and the Household](/iot/presence/)). Cannot manage users. |
+| **kid** | Read the rooms, entities and dashboards. Command lights, fans and switches and nothing else: no lock, cover, valve, climate, number, scene or script, no raw tag write, no logbook, no users. Reports their own phone's place. |
+| **guest** | Read the rooms and dashboards, and command lights. Nothing else: no logbook, no presence, no users. |
 
 A user can be given an explicit `permissions` list instead of a role, which
 **replaces** the role entirely rather than adding to it, a user is either "the
@@ -80,6 +85,35 @@ place to look to know what somebody can do.
 
 Permission strings are `resource.action`, `tags.write`, `alarms.ack`, or a
 resource wildcard, `tags.*`, or the global wildcard `*`.
+
+## Household roles
+
+A home has three kinds of people, and the plant's operator and viewer are none
+of them. The difference is which kinds of entity a person may
+command, which is a scoped form of `values.write`:
+
+| Permission | What it lets a person command |
+|---|---|
+| `values.write` | Every kind of entity and a raw tag write. Every account that existed before the household roles holds it. |
+| `values.write.<domain>` | Entities of that domain only: `values.write.light`, `values.write.fan`, `values.write.switch`. |
+| `values.write.*` | Every domain, but not a raw tag write. |
+
+A kid holds `light`, `fan` and `switch`; a guest holds `light`. A call on a lock, a cover, a valve or a number from either answers `403` naming the permission. The refusal is on the entity's record like any other.
+
+### Calling as the person who spoke
+
+The voice assistant hears a person and acts for them. It signs in as a service account. Its permission list is exactly `users.actas`. It sends the person's account name on each call:
+
+```
+Authorization: Bearer <the assistant's token>
+X-HotLoop-Act-As: ben
+```
+
+The call is then Ben's. His permissions decide it. His name is the actor in the write audit and the logbook. The write's source is `voice`. The service
+account's own name is only the door and is logged. Nothing about the account
+widens what Ben may do.
+
+`users.actas` is never part of a role, and a wildcard does not hold it. An admin session cannot be turned into somebody else by a header. Any other account that sends `X-HotLoop-Act-As` is refused with `403`. So is a name that is not an active account. A call is never quietly made as the wrong person. Give the assistant's account no other permission.
 
 ## Security levels
 

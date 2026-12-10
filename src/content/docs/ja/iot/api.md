@@ -178,6 +178,9 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Edge Relay �
 | `dashboards.write` | いいえ | いいえ | はい |
 | `energy.read` | はい | はい | はい |
 | `energy.write` | いいえ | いいえ | はい |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | はい | はい | はい |
 | `protocols.write` | いいえ | いいえ | はい |
 | `protocols.console` | いいえ | いいえ | はい |
@@ -347,6 +350,10 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Edge Relay �
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ OPC UA サーバーへのサインイン用にユーザーに紐づけられた�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブロ
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 メーター、名前付きの期間、ステップをすべてパスに含めた同じシリーズで、パスしか渡せない呼び出し元向けです。
+
+## プレゼンス
+
+世帯の人たちがどこにいるかです。スマートフォンが持ち主の居場所を知らせると、`person.<id>` と `zone.<id>` エンティティがそれに追従し、ルール、ダッシュボード、音声アシスタントは「Kim は在宅」をほかの状態と同じように読み取れます。モデル、ゾーン、スマートフォンが送る内容は [プレゼンスと世帯](/ja/iot/presence/)にあります。座標があるのはここだけで、人物エンティティが示すのはゾーンまでで、それより細かい情報は示しません。
+
+### `GET /api/presence`
+
+すべての人と、その人のスマートフォンが最後に示した場所、そしてすべてのゾーンです。`presence.read`: 大人と管理者が対象で、子どもとゲストは対象外です。
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+世帯独自のゾーンを置き換えます。`home` は、ここで描き直すまで、サイトの位置から半径 100 m で作られます。id は英小文字、数字、アンダースコアで、半径は 10 m から 100 km です。管理者のみです。応答は取得の場合と同じです。
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+世帯を置き換えます。人は HotLoop アカウントに紐付けることができ、そのアカウントだけがその人の代わりに報告できます。2 人が 1 つのアカウントを共有することはできず、アカウントは存在している必要があります。管理者のみです。応答は取得の場合と同じです。
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+スマートフォンが持ち主の居場所を知らせます。位置(`latitude`、`longitude`、`accuracyM`)を送るか、自身のジオフェンスが報告するゾーンを送ります。`zone` はゾーン id または `not_home` です。`battery` と `source` を添えることもできます。対象は呼び出し元のアカウントが紐付けられている人で、`person` で別の人を指定するには `presence.write` が必要です。位置はボックス上で計算され、それを含む最も小さなゾーン、または `not_home` になります。200 m より悪い測位は、ゾーンの境界のどちら側にもなりえます。その場合は `zoneChanged: false` とともに `202` を返し、ゾーンはそのままにします。
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## サービス
 

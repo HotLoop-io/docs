@@ -303,6 +303,13 @@ there is no driver to pin and nothing to choose.
 - `useTls` switches to `https` and checks the certificate;
   `insecureSkipVerify` doesn't check it.
 
+### From the chart
+
+A deployment can name its InfluxDB so nobody adds it in Settings. In the chart that is `historian.influx`: `address`
+(host:port), `database` (the bucket), `org`, and `existingSecret` holding the API token. It is on by default and waits for
+an address, the way the edge publisher waits for a broker. On start HotLoop makes a target named by `historian.influx.id`. That is `influxdb` unless you change it. If the target is already there, HotLoop updates it. What the chart names, the address, bucket,
+organization and token, the chart owns. A target somebody switched off in Settings stays off. The EmberNet App Store's Unified namespace starter fills these in. It uses the InfluxDB it installs beside HotLoop and Grafana. So history lands where Grafana reads it.
+
 ## Kafka API (event stream)
 
 Not a database: a stream. Every reading the historian keeps goes to a Kafka

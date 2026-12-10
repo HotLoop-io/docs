@@ -67,7 +67,7 @@ Ein `repeat` mit einer Anzahl wird so oft ausgeschrieben, bis zu 20 Mal.
 
 ## Zonen
 
-In eine Zone zu kommen heißt, dass der Zustand der Person zur Zone wird. Sie zu verlassen heißt, dass er sich davon ändert (PRESENCE.md). Die Person in HotLoop befindet sich in der kleinsten Zone, die das Telefon enthält. Eine Person, die eine Zone innerhalb einer anderen betritt, hat nach dieser Lesart die größere verlassen. Der Plan sagt es. Eine Zone, die HotLoop noch nicht hat, lässt die Regel warten.
+In eine Zone zu kommen heißt, dass der Zustand der Person zur Zone wird. Sie zu verlassen heißt, dass er sich davon ändert ([Anwesenheit und Haushalt](/de/iot/presence/)). Die Person in HotLoop befindet sich in der kleinsten Zone, die das Telefon enthält. Eine Person, die eine Zone innerhalb einer anderen betritt, hat nach dieser Lesart die größere verlassen. Der Plan sagt es. Eine Zone, die HotLoop noch nicht hat, lässt die Regel warten.
 
 ## Was nicht geraten wird
 

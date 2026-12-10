@@ -67,7 +67,7 @@ Un `repeat` con un contador se escribe tantas veces como indica, hasta 20.
 
 ## Zonas
 
-Llegar a una zona es que el estado de la persona pase a ser la zona. Irse es que cambie desde ella (PRESENCE.md). La persona de HotLoop está en la zona más pequeña que contiene el teléfono. Una persona que entra en una zona dentro de otra ha salido de la mayor según esa lectura. El plan lo dice. Una zona que HotLoop aún no tiene hace que la regla espere.
+Llegar a una zona es que el estado de la persona pase a ser la zona. Irse es que cambie desde ella ([Presencia y el hogar](/es/iot/presence/)). La persona de HotLoop está en la zona más pequeña que contiene el teléfono. Una persona que entra en una zona dentro de otra ha salido de la mayor según esa lectura. El plan lo dice. Una zona que HotLoop aún no tiene hace que la regla espere.
 
 ## Lo que no adivina
 

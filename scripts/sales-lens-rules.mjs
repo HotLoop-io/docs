@@ -895,7 +895,7 @@ add('iot/serial-protocols',
   { sub: [ws("With active probing on for a network (`HOTLOOP_NETDISC_PROBE_NETWORKS`, see [Network discovery](/iot/network-discovery/)), HotLoop sends the serial servers' own UDP search to that network's broadcast address on port 48899, and what answers is a find on the Discovered screen: a USR IoT USR-W610 (keyword `www.usr.cn`, from its manual) and the Hi-Flying modules the Elfin line is made from (`HF-A11ASSISTHREAD`). HotLoop never scans, and never asks a network it was not told to. A find is a proposal: HotLoop cannot know what is on the adapter's serial line, so accepting it makes no device, and the card says to add one with the protocol `serialdef`, the adapter's address and the definition of the equipment. Nothing opens a port on a router: the node dials the adapter from inside the LAN, and the adapter's traffic stays there."), "With active probing on for a network (see [Network discovery](/iot/network-discovery/)), HotLoop sends the serial servers' own search. The setting is `HOTLOOP_NETDISC_PROBE_NETWORKS`. The search goes by UDP to that network's broadcast address on port 48899. What answers is a find on the Discovered screen. One is a USR IoT USR-W610 (keyword `www.usr.cn`, from its manual). Another is a Hi-Flying module, which the Elfin line is made from (`HF-A11ASSISTHREAD`). HotLoop never scans, and never asks a network it was not told to. A find is a proposal. HotLoop cannot know what is on the adapter's serial line, so accepting it makes no device. The card says to add one with the protocol `serialdef`, the adapter's address and the definition of the equipment. Nothing opens a port on a router. The node dials the adapter from inside the LAN, and the adapter's traffic stays there."] },
   { sub: [ws("A serial server's TCP port and a serial port take one program at a time, and HotLoop is that program. Set `\"virtualTty\": \"/run/hotloop/tty/avr\"` in the device options and HotLoop makes a serial device at that path (a link to a pseudo-terminal, Linux only) that other programs on the node open like `/dev/ttyUSB0`. What the device says on the line reaches them as well as HotLoop, and what they write goes out the same line. The line is shared and not owned: a program that writes to it speaks to the device in the middle of HotLoop's polling, and hears HotLoop's replies too."), "A serial server's TCP port and a serial port take one program at a time. HotLoop is that program. Set `\"virtualTty\": \"/run/hotloop/tty/avr\"` in the device options. HotLoop makes a serial device at that path. It is a link to a pseudo-terminal, Linux only. Other programs on the node open it like `/dev/ttyUSB0`. What the device says on the line reaches them as well as HotLoop. What they write goes out the same line. The line is shared and not owned. A program that writes to it speaks to the device in the middle of HotLoop's polling. It hears HotLoop's replies too."] });
 add('iot/home-assistant-import',
-  { sub: [ws("Arriving at a zone is the person's state becoming the zone, and leaving is it changing from it (PRESENCE.md)."), "Arriving at a zone is the person's state becoming the zone. Leaving is it changing from it (PRESENCE.md)."] });
+  { sub: [/Arriving\s+at\s+a\s+zone\s+is\s+the\s+person's\s+state\s+becoming\s+the\s+zone,\s+and\s+leaving\s+is\s+it\s+changing\s+from\s+it\s+(\((?:\[[^\]]*\]\([^)]*\)|PRESENCE\.md)\)\.)/g, "Arriving at a zone is the person's state becoming the zone. Leaving is it changing from it $1"] });
 
 // Pages with a baseline above zero also hold to it: the long sentences 4.26 brings come down here.
 add('iot/api',
@@ -965,4 +965,58 @@ add('releases/hotloop-4-26-5',
   { sub: [ws("4.26.5 is the multi-arch build of 4.26.3: the same code, built for"), "4.26.5 is the multi-arch build of 4.26.3. It is the same code. It is built for"] },
   { sub: [ws("4.26.4, the first try, never published: its test job ran the browser tests four minutes past their limit on a slower runner. They now have a limit of their own. Read"), "Read"] },
   { sub: [/\[4\.26\.3\]\(https:\/\/github\.com\/HotLoop-io\/hotloop\/releases\/tag\/v4\.26\.3\)/g, '[4.26.3](/releases/hotloop-4-26-3/)'] },
+);
+add('iot/authentication',
+  { sub: [ws("The home assistant (`Embernet-ai/homefire-assistant`) hears a person and acts for them."), "The voice assistant hears a person and acts for them."] },
+);
+add('releases/hotloop-4-27-0',
+  { sub: [ws("calls the home assistant makes as the person who spoke"), "calls the voice assistant makes as the person who spoke"] },
+  { sub: [ws("The home assistant acts for a person"), "The voice assistant acts for a person"] },
+);
+add('iot/presence',
+  { sub: [ws("A rule, a dashboard and the home assistant read them"), "A rule, a dashboard and the voice assistant read them"] },
+  { cut: ws("A home-assistant import maps its `zone` triggers to these.") },
+  { sub: [ws("and the home assistant reads it back as a spoken timeline."), "and the voice assistant reads it back as a spoken timeline."] },
+);
+add('iot/presence',
+  { sub: [ws('like any other state: "when Kim comes home", "is anybody in?", "who is at school?".'), 'like any other state. Try "when Kim comes home", "is anybody in?" and "who is at school?".'] },
+  { sub: [ws("Neither takes a service: nobody is moved by a call, and the phone's report is the only thing that moves a person."), "Neither takes a service. Nobody is moved by a call. The phone's report is the only thing that moves a person."] },
+  { sub: [ws("They are in `GET /api/presence`, which takes `presence.read`: an adult and an admin, not a kid or a guest."), "They are in `GET /api/presence`. That route takes `presence.read`. An adult and an admin hold it. A kid or a guest does not."] },
+  { sub: [ws("`home` exists as soon as the site has a location (`HOTLOOP_SITE_LATITUDE` and `HOTLOOP_SITE_LONGITUDE`), a 100 m circle on it."), "`home` exists as soon as the site has a location. Set it with `HOTLOOP_SITE_LATITUDE` and `HOTLOOP_SITE_LONGITUDE`. It is a 100 m circle on that spot."] },
+  { sub: [ws("Where zones overlap a position is in the smallest one that holds it, so a building inside a campus is the building."), "Where zones overlap, a position is in the smallest one that holds it. So a building inside a campus is the building."] },
+  { sub: [ws("`zone` is a zone id or `not_home`, for a phone whose own geofence has already decided (an iPhone Shortcut or an Android automation that runs on arriving and leaving)."), "`zone` is a zone id or `not_home`. This is for a phone whose own geofence has already decided. An iPhone Shortcut or an Android automation that runs on arriving and leaving does it."] },
+  { sub: [ws("A fix worse than 200 m that could land either side of a zone's edge is kept as the last fix and does not move anybody: it answers `202` with `zoneChanged: false`."), "A fix worse than 200 m could land either side of a zone's edge. It is kept as the last fix and does not move anybody. It answers `202` with `zoneChanged: false`."] },
+  { sub: [ws('`since` is when the person came into the zone they are in, so "home since 17:40" survives a phone that reports every few minutes.'), '`since` is when the person came into the zone they are in. So "home since 17:40" survives a phone that reports every few minutes.'] },
+  { sub: [ws("`PUT /api/presence/persons` makes the people, each optionally linked to the HotLoop account they sign in with (two people cannot share one)."), "`PUT /api/presence/persons` makes the people. Each can be linked to the HotLoop account they sign in with. Two people cannot share one."] },
+  { sub: [ws('Every change of a person\'s zone is a state change, so it is in the logbook ("person Kim changed to home (was not_home)") and in the historian, and the voice assistant reads it back as a spoken timeline.'), 'Every change of a person\'s zone is a state change. It is in the logbook ("person Kim changed to home (was not_home)") and in the historian. The voice assistant reads it back as a spoken timeline.'] },
+  { sub: [ws("Persons, zones and the last positions are kept in the database's settings, so the Gateway and an agent process beside it see the same household."), "Persons, zones and the last positions are kept in the database's settings. So the Gateway and an agent process beside it see the same household."] },
+  { sub: [ws("Remote use is over the EmberNet mesh only: a phone away from home reaches HotLoop through its own mesh identity, and no port is open on the home."), "Remote use is over the EmberNet mesh only. A phone away from home reaches HotLoop through its own mesh identity. No port is open on the home."] },
+);
+add('iot/api',
+  { sub: [ws("A phone says where its person is: a position (`latitude`, `longitude`, `accuracyM`) or the zone its own geofence reports (`zone`: a zone id or `not_home`), with an optional `battery` and `source`."), "A phone says where its person is. It sends a position (`latitude`, `longitude`, `accuracyM`). Or it sends the zone its own geofence reports: `zone` is a zone id or `not_home`. It can add a `battery` and a `source`."] },
+  { sub: [ws("A fix worse than 200 m that could fall either side of a zone's edge answers `202` with `zoneChanged: false` and leaves the zone where it was."), "A fix worse than 200 m could fall either side of a zone's edge. It answers `202` with `zoneChanged: false`. It leaves the zone where it was."] },
+);
+add('iot/authentication',
+  { sub: [ws("A call on a lock, a cover, a valve or a number from either answers `403` naming the permission, and the refusal is on the entity's record like any other."), "A call on a lock, a cover, a valve or a number from either answers `403` naming the permission. The refusal is on the entity's record like any other."] },
+  { sub: [ws("It signs in as a service account whose permission list is exactly `users.actas`, and sends the person's account name on each call:"), "It signs in as a service account. Its permission list is exactly `users.actas`. It sends the person's account name on each call:"] },
+  { sub: [ws("The call is then Ben's: his permissions decide it, his name is the actor in the write audit and the logbook, and the write's source is `voice`."), "The call is then Ben's. His permissions decide it. His name is the actor in the write audit and the logbook. The write's source is `voice`."] },
+  { sub: [ws("`users.actas` is never part of a role, and a wildcard does not hold it: an admin session cannot be turned into somebody else by a header."), "`users.actas` is never part of a role, and a wildcard does not hold it. An admin session cannot be turned into somebody else by a header."] },
+  { sub: [ws("Any other account that sends `X-HotLoop-Act-As` is refused with `403`, and so is a name that is not an active account, so a call is never quietly made as the wrong person."), "Any other account that sends `X-HotLoop-Act-As` is refused with `403`. So is a name that is not an active account. A call is never quietly made as the wrong person."] },
+);
+add('iot/historian-targets',
+  { sub: [ws("On start HotLoop makes a target named by `historian.influx.id` (`influxdb` unless you change it), or updates it when it is already there."), "On start HotLoop makes a target named by `historian.influx.id`. That is `influxdb` unless you change it. If the target is already there, HotLoop updates it."] },
+  { sub: [ws("The EmberNet App Store's Unified namespace starter fills these in from the InfluxDB it installs beside HotLoop and Grafana, so history lands where Grafana reads it."), "The EmberNet App Store's Unified namespace starter fills these in. It uses the InfluxDB it installs beside HotLoop and Grafana. So history lands where Grafana reads it."] },
+);
+add('releases/hotloop-4-27-0',
+  { sub: [ws("4.27.0 adds household roles (adult, kid and guest), calls the voice assistant makes as the person who spoke, and presence, so a phone says where its person is."), "4.27.0 adds household roles (adult, kid and guest). It adds calls the voice assistant makes as the person who spoke. It adds presence, so a phone says where its person is."] },
+  { sub: [ws("Glass cards pick their tag from a tag tree, the InfluxDB historian is set from the chart, and the chart takes sidecars."), "Glass cards pick their tag from a tag tree. The InfluxDB historian is set from the chart. The chart takes sidecars."] },
+  { sub: [ws("A kid commands lights, fans and switches and reads the rooms; a guest commands lights; an adult does what an operator does and sees where the household is."), "A kid commands lights, fans and switches and reads the rooms. A guest commands lights. An adult does what an operator does and sees where the household is."] },
+);
+add('releases/hotloop-4-27-1',
+  { sub: [/\[4\.27\.0\]\(https:\/\/github\.com\/HotLoop-io\/hotloop\/releases\/tag\/v4\.27\.0\)/g, '[4.27.0](/releases/hotloop-4-27-0/)'] },
+  { sub: [ws("4.27.1 is the multi-arch build of 4.27.0: the same code, built for"), "4.27.1 is the multi-arch build of 4.27.0. It is the same code. It is built for"] },
+  { sub: [ws("Everything in 4.27.0 is in it, so read"), "Everything in 4.27.0 is in it. Read"] },
+);
+add('iot/api',
+  { sub: [ws("a rule, a dashboard or the home assistant reads"), "a rule, a dashboard or the voice assistant reads"] },
 );

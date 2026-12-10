@@ -1007,6 +1007,10 @@ the site's latitude and longitude, on the box. They read and take no services.
 A site with no location has none, and ones left over from when it had one read
 unavailable and say which variables to set. See [the sun](/iot/sun/).
 
+Presence is the sixth: `person.<id>`, the zone a member of
+the household is in, and `zone.<id>`, how many are in it, from what their phones
+report. They read and take no services. See [Presence and the Household](/iot/presence/).
+
 ## Entities everywhere else
 
 ### The live feed

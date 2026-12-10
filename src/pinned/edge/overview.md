@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.26.5
+reviewed: hotloop=4.27.1
 title: "Edge HMI: HotLoop Edge Overview"
 description: "Edge HMI with HotLoop Glass at the machine: IoT plus an OPC UA server, Sparkplug B publishing, and store-and-forward that rides out the uplink."
 sidebar:

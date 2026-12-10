@@ -190,6 +190,10 @@ Cùng một đích nói chuyện được với cả InfluxDB 2 và InfluxDB 3, 
 - Lỗi 401 hoặc 403 (token mà nó không biết hoặc không ghi được) là đích ngừng, không phải từ chối: không có gì bị bỏ, và các số đo được ghi vào ngay khi token đúng.
 - `useTls` chuyển sang `https` và kiểm tra chứng chỉ; `insecureSkipVerify` không kiểm tra.
 
+### Từ chart
+
+Một lần triển khai có thể nêu tên InfluxDB của mình để không ai phải thêm nó trong Cài đặt. Trong chart đó là `historian.influx`: `address` (host:port), `database` (bucket), `org` và `existingSecret` chứa token API. Nó bật sẵn và chờ một địa chỉ, như bộ xuất bản ở biên chờ một broker. Khi khởi động, HotLoop tạo một đích với tên lấy từ `historian.influx.id`. Đó là `influxdb` trừ khi bạn đổi. Nếu đích đã có, HotLoop cập nhật nó. Những gì chart nêu, địa chỉ, bucket, tổ chức và token, thuộc về chart. Một đích mà ai đó đã tắt trong Cài đặt vẫn tắt. Trình khởi tạo Unified namespace trong EmberNet App Store điền các giá trị này. Nó dùng InfluxDB mà nó cài cạnh HotLoop và Grafana. Nhờ vậy lịch sử đến đúng nơi Grafana đọc.
+
 ## Kafka API (luồng sự kiện)
 
 Không phải cơ sở dữ liệu: là một luồng. Mọi số đo historian lưu giữ đi vào một topic Kafka, và nếu bạn cho một topic thứ hai thì mọi dòng HotLoop ghi vào nhật ký hệ thống của chính nó (cảnh báo, thiết bị lên và xuống, thay đổi cấu hình) cũng vậy. Nó nói Kafka API, nên Apache Kafka, Redpanda và mọi thứ khác đáp ứng giao thức đó đều nhận được. Cùng hàng đợi, cùng cách bắt kịp từ lịch sử riêng của HotLoop, cùng nguyên tắc "broker ngừng không làm chậm thứ gì" như mọi đích khác.

@@ -67,7 +67,7 @@ Một `repeat` có số lần được viết ra bấy nhiêu lần, tối đa 2
 
 ## Vùng
 
-Đến một vùng là trạng thái của người đó trở thành vùng ấy. Rời đi là nó đổi khỏi vùng ấy (PRESENCE.md). Người trong HotLoop ở trong vùng nhỏ nhất chứa chiếc điện thoại. Một người bước vào vùng nằm trong một vùng khác đã rời vùng lớn hơn theo cách đọc đó. Kế hoạch cho biết điều này. Một vùng HotLoop chưa có khiến quy tắc phải chờ.
+Đến một vùng là trạng thái của người đó trở thành vùng ấy. Rời đi là nó đổi khỏi vùng ấy ([Hiện diện và hộ gia đình](/vi/iot/presence/)). Người trong HotLoop ở trong vùng nhỏ nhất chứa chiếc điện thoại. Một người bước vào vùng nằm trong một vùng khác đã rời vùng lớn hơn theo cách đọc đó. Kế hoạch cho biết điều này. Một vùng HotLoop chưa có khiến quy tắc phải chờ.
 
 ## Những gì nó không đoán
 

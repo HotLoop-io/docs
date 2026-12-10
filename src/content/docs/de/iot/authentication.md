@@ -8,7 +8,7 @@ HotLoop hat seit 4.4.0 eine eigene Anmeldung, und jedes Produkt verlangt sie sta
 ## Das Wichtigste in Kürze
 
 - **Lokale Benutzer, bcrypt-Passwörter, serverseitige Sitzungen.** Noch kein externer Identitätsanbieter; siehe [Agentenzugriff](/de/iot/mcp/) für den getrennten Bearer-Token-Schutz der Agentenschnittstelle, den dies nicht ersetzt.
-- **Drei Rollen: admin, operator, viewer.** Die Rolle admin darf alles, auch Benutzer verwalten. Die Rolle operator darf alles lesen sowie Tags schreiben, Alarme quittieren und Automatisierungen auslösen. Die Rolle viewer darf alles lesen und sonst nichts. Ein Benutzer kann statt einer Rolle auch eine ausdrückliche Berechtigungsliste bekommen, für alles Engere.
+- **Drei Anlagenrollen, admin, operator und viewer, und drei Haushaltsrollen, adult, kid und guest.** Admin kann alles, auch Benutzer verwalten. Operator kann alles lesen und Tags schreiben, Alarme quittieren und Automatisierungen auslösen. Viewer kann alles lesen und sonst nichts. Ein Benutzer kann statt einer Rolle auch eine ausdrückliche Berechtigungsliste bekommen, für etwas Engeres. Die Haushaltsrollen stehen unter [Haushaltsrollen](#haushaltsrollen).
 - **Eine Sitzung ist ein Cookie oder ein Bearer-Token**, je nachdem, was dem Client leichter fällt. Die Browseroberfläche nutzt das Cookie; ein Skript oder ein anderer Dienst nutzt `Authorization: Bearer <token>`.
 - **Ein gemeinsam genutztes Bedienfeld meldet Personen mit PIN oder Ausweis an** und wieder ab, wenn es niemand berührt, sodass jeder Schreibzugriff dort den Namen einer Person trägt. Siehe [Kiosk-Bedienfelder](#kiosk-bedienfelder-pin-oder-ausweis-und-automatische-abmeldung).
 - **Sitzungen laufen ab.** `HOTLOOP_AUTH_SESSION_TTL`, standardmäßig 12 Stunden. Es gibt kein „Angemeldet bleiben“: Eine Sitzung, die eine Arbeitsschicht überdauert, ist eine Sitzung, die niemand beobachtet.
@@ -50,10 +50,38 @@ Das so angelegte Admin-Konto ist ein **Startkonto**, kein Rücksetzschalter. Sob
 | **admin** | Alles: `*`. Auch Benutzer anlegen, deaktivieren und löschen. |
 | **operator** | Alle Ansichten lesen. Tags schreiben (`POST /api/write`) und Entitäten ansteuern (`POST /api/services/...`), Helper setzen (`helpers.write`, siehe [Helper](/de/iot/helpers/)), Skripte starten und stoppen (`scripts.run`, siehe [Skripte](/de/iot/scripts/)), Rezepte anwenden (`recipes.apply`, siehe [Sollwert-Rezepte](/de/iot/recipes/)), aus einem Blueprint eine Regel erstellen und aktualisieren (`blueprints.apply`, siehe [Blueprints](/de/iot/blueprints/)), die der Rolle angebotenen Glass-Bildschirmseiten sehen (`dashboards.read`, siehe [HotLoop Glass](/de/iot/dashboards/)), den Energieverbrauch und seine Kosten lesen (`energy.read`, siehe [Energie](/de/iot/energy/); einen Zähler oder einen Tarif anzulegen ist `energy.write`, Sache eines admin), die Tafel umordnen, Alarme quittieren, zurückstellen und wieder aufnehmen, Automatisierungen auslösen. Darf die *Definitionen* von Geräten, Tags, Alarmen, Automatisierungen, Skripten, Rezepten, Blueprints oder Glass-Bildschirmseiten nicht bearbeiten und keine Benutzer verwalten. |
 | **viewer** | Alle Ansichten lesen. Sonst nichts. |
+| **adult** | Was ein Operator tut, und wo der Haushalt ist (`presence.read`, `presence.report`, siehe [Anwesenheit und Haushalt](/de/iot/presence/)). Kann keine Benutzer verwalten. |
+| **kid** | Liest die Räume, Entitäten und Dashboards. Steuert Lichter, Ventilatoren und Schalter und sonst nichts: kein Schloss, keine Abdeckung, kein Ventil, kein Klima, keine Zahl, keine Szene und kein Skript, kein direktes Tag-Schreiben, kein Logbuch, keine Benutzer. Meldet den Standort des eigenen Telefons. |
+| **guest** | Liest die Räume und Dashboards und steuert Lichter. Sonst nichts: kein Logbuch, keine Anwesenheit, keine Benutzer. |
 
 Ein Benutzer kann statt einer Rolle eine ausdrückliche `permissions`-Liste bekommen, die die Rolle **vollständig ersetzt**, statt sie zu ergänzen: Ein Benutzer ist entweder „die Rolle operator“ oder „genau diese Berechtigungen“, nie beides, sodass es genau eine Stelle gibt, an der man sieht, was jemand darf.
 
 Berechtigungen haben die Form `resource.action`, `tags.write`, `alarms.ack`, oder einen Ressourcen-Platzhalter, `tags.*`, oder den globalen Platzhalter `*`.
+
+## Haushaltsrollen
+
+Ein Haushalt hat drei Arten von Menschen, und Operator und Viewer der Anlage sind keine davon. Der Unterschied ist, welche Arten von Entitäten eine Person steuern darf, und das ist eine eingegrenzte Form von `values.write`:
+
+| Berechtigung | Was sie einer Person zu steuern erlaubt |
+|---|---|
+| `values.write` | Jede Art von Entität und ein direktes Tag-Schreiben. Jedes Konto, das vor den Haushaltsrollen existierte, hat sie. |
+| `values.write.<domain>` | Nur Entitäten dieser Domäne: `values.write.light`, `values.write.fan`, `values.write.switch`. |
+| `values.write.*` | Alle Domänen, aber kein direktes Tag-Schreiben. |
+
+Ein kid hat `light`, `fan` und `switch`; ein guest hat `light`. Ein Aufruf auf ein Schloss, eine Abdeckung, ein Ventil oder eine Zahl von einem der beiden antwortet mit `403` und nennt die Berechtigung. Die Ablehnung steht im Eintrag der Entität wie jede andere.
+
+### Aufrufe als die Person, die gesprochen hat
+
+Der Sprachassistent hört eine Person und handelt für sie. Er meldet sich als Dienstkonto an. Seine Berechtigungsliste ist genau `users.actas`. Er sendet bei jedem Aufruf den Kontonamen der Person:
+
+```
+Authorization: Bearer <the assistant's token>
+X-HotLoop-Act-As: ben
+```
+
+Der Aufruf ist dann Bens. Seine Berechtigungen entscheiden darüber. Sein Name ist der Akteur im Schreib-Audit und im Logbuch. Die Quelle des Schreibens ist `voice`. Der Name des Dienstkontos ist nur die Tür und wird protokolliert. Nichts am Konto erweitert, was Ben darf.
+
+`users.actas` ist nie Teil einer Rolle, und ein Platzhalter enthält es nicht. Eine Admin-Sitzung lässt sich nicht durch einen Header in jemand anderen verwandeln. Jedes andere Konto, das `X-HotLoop-Act-As` sendet, wird mit `403` abgelehnt. Ebenso ein Name, der kein aktives Konto ist. Ein Aufruf wird nie stillschweigend als die falsche Person gemacht. Geben Sie dem Konto des Assistenten keine weitere Berechtigung.
 
 ## Sicherheitsstufen
 

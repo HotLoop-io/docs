@@ -606,6 +606,8 @@ POST /api/services/number/set_value
 
 태양은 다섯 번째입니다. `binary_sensor.sun_up`, `sensor.sun_elevation`, `sensor.sun_azimuth`이며, 현장의 위도와 경도로 장비 안에서 매초 계산됩니다. 읽기만 하며 서비스는 받지 않습니다. 위치가 없는 현장에는 없고, 위치가 있던 때부터 남은 것은 unavailable로 읽히며 어떤 변수를 설정해야 하는지 알려 줍니다. [태양](/ko/iot/sun/)을 참고하십시오.
 
+재실 정보는 여섯 번째입니다. `person.<id>`는 가구 구성원이 있는 구역이고, `zone.<id>`는 그 구역에 몇 명이 있는지이며, 모두 각자의 전화기가 보고하는 내용에서 나옵니다. 읽을 수만 있고 서비스는 받지 않습니다. [재실 정보와 가구](/ko/iot/presence/)를 참고하세요.
+
 ## 다른 모든 곳의 엔티티
 
 ### 라이브 피드

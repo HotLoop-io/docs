@@ -5,10 +5,12 @@ sidebar:
   label: "Всички издания на core"
 ---
 
-HotLoop IoT, Edge, Gateway и Edge Relay са една кодова база и излизат заедно от един таг, затова има един набор бележки към изданията за четирите, и това е той. Последното е 4.26.5. Същите бележки са на [hotloop.io](https://hotloop.io/releases/core/), с датата, на която е излязло всяко. Flow, Cascade, HotLoop for CODESYS и Transmitter имат свои, в [индекса на бележките към изданията](/bg/releases/).
+HotLoop IoT, Edge, Gateway и Edge Relay са една кодова база и излизат заедно от един таг, затова има един набор бележки към изданията за четирите, и това е той. Последното е 4.27.1. Същите бележки са на [hotloop.io](https://hotloop.io/releases/core/), с датата, на която е излязло всяко. Flow, Cascade, HotLoop for CODESYS и Transmitter имат свои, в [индекса на бележките към изданията](/bg/releases/).
 
 Всяко издание има своя страница, написана в деня, в който е излязло. Бележка, маркирана като „идва в следващото издание", описва издание, което още не е излязло, така че нищо от нея не е в това, което сте инсталирали.
 
+- [Бележки към изданието: HotLoop core 4.27.1](/bg/releases/hotloop-4-27-1/)
+- [Бележки към изданието: HotLoop core 4.27.0](/bg/releases/hotloop-4-27-0/)
 - [Бележки към изданието: HotLoop core 4.26.5](/bg/releases/hotloop-4-26-5/)
 - [Бележки към изданието: HotLoop core 4.26.3](/bg/releases/hotloop-4-26-3/)
 - [Бележки към изданието: HotLoop core 4.25.7](/bg/releases/hotloop-4-25-7/)

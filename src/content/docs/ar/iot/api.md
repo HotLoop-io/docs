@@ -178,6 +178,9 @@ HTTP/1.1 403 Forbidden
 | `dashboards.write` | لا | لا | نعم |
 | `energy.read` | نعم | نعم | نعم |
 | `energy.write` | لا | لا | نعم |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | نعم | yes | نعم |
 | `protocols.write` | لا | no | نعم |
 | `protocols.console` | لا | no | نعم |
@@ -347,6 +350,10 @@ HTTP/1.1 403 Forbidden
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 مثل السلسلة، مع العدّاد والفترة المسمّاة والخطوة كلها في المسار، لمن لا يملك سوى مسار يعطيه.
+
+## الحضور
+
+أين يوجد أفراد الأسرة. يُبلغ الهاتف أين يوجد صاحبه، وتتبعه الكيانان `person.<id>` و`zone.<id>`، فتقرأ قاعدة أو لوحة معلومات أو المساعد الصوتي «كيم في المنزل» مثل أي حالة أخرى. النموذج والمناطق وما يرسله الهاتف موجودة في [الحضور والأسرة](/ar/iot/presence/). الإحداثيات هنا فقط: كيانات الأشخاص تذكر المنطقة ولا شيئًا أدق منها.
+
+### `GET /api/presence`
+
+كل شخص مع المكان الذي وضعه فيه هاتفه آخر مرة، وكل منطقة. `presence.read`: البالغون والمسؤولون، لا الأطفال ولا الضيوف.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+يستبدل مناطق الأسرة الخاصة. تُنشأ `home` من موقع الموقع بنصف قطر 100 م إلى أن يُعاد رسمها هنا. المعرّفات حروف صغيرة وأرقام وشرطات سفلية؛ ونصف القطر من 10 م إلى 100 كم. للمسؤول فقط. يرد كما تفعل القراءة.
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+يستبدل الأسرة. يمكن ربط شخص بحساب HotLoop، وهو الحساب الوحيد المسموح له بالإبلاغ عنه. لا يمكن لشخصين مشاركة حساب واحد ويجب أن يكون الحساب موجودًا. للمسؤول فقط. يرد كما تفعل القراءة.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+يُبلغ الهاتف أين يوجد صاحبه. يرسل موضعًا (`latitude` و`longitude` و`accuracyM`). أو يرسل المنطقة التي يبلّغ عنها سياجه الجغرافي الخاص: `zone` معرّف منطقة أو `not_home`. ويمكنه إضافة `battery` و`source`. الشخص هو من يرتبط به حساب المتصل؛ ويسمّي `person` شخصًا آخر ويحتاج إلى `presence.write`. يُحسب الموضع على الصندوق: أصغر منطقة تحتويه، أو `not_home`. وقد يقع قياس أسوأ من 200 م على أي من جانبي حافة المنطقة. يردّ بـ `202` مع `zoneChanged: false`. ويترك المنطقة كما كانت.
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## الخدمات
 

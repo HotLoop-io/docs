@@ -1,0 +1,34 @@
+{
+  "page": "releases/hotloop-4-27-0",
+  "english": "src/content/docs/releases/hotloop-4-27-0.md",
+  "langs": {
+    "es": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "fr": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "it": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "de": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "nb": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "bg": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "el": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "ko": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "ja": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "vi": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "hi": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "zh-hans": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"],
+    "ar": ["675d5dde78a0","5c47cbeecbd1","31df85235ad5","85c2f466e286","00afaed120cf","cd03b3b626bb","b4fa901f32f1","ebaa501496b9","4975cb0dfe10","0dc2bfae7b32","37af16b08ee7","21cbd16e00e3","d0b1e80fdb0d","423c0c168f9f","dadbcd1044c8"]
+  },
+  "versions": {
+    "es": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "fr": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "it": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "de": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "nb": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "bg": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "el": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "ko": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "ja": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "vi": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "hi": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "zh-hans": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "ar": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"}
+  }
+}

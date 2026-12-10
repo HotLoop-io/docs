@@ -178,6 +178,9 @@ HTTP/1.1 403 Forbidden
 | `dashboards.write` | όχι | όχι | ναι |
 | `energy.read` | ναι | ναι | ναι |
 | `energy.write` | όχι | όχι | ναι |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | ναι | yes | ναι |
 | `protocols.write` | όχι | no | ναι |
 | `protocols.console` | όχι | no | ναι |
@@ -347,6 +350,10 @@ HTTP/1.1 403 Forbidden
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ Readiness. Κάνει ping στη βάση δεδομένων με περιθώ�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ Brokers εκτός από τον δικό του του HotLoop στους οπ�
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 Το ίδιο με τη σειρά, με τον μετρητή, την επώνυμη περίοδο και το βήμα στη διαδρομή, για καλούντα που έχει μόνο μια διαδρομή να δώσει.
+
+## Παρουσία
+
+Πού βρίσκονται τα μέλη του νοικοκυριού. Ένα τηλέφωνο λέει πού είναι το άτομό του, και οι οντότητες `person.<id>` και `zone.<id>` το ακολουθούν, ώστε ένας κανόνας, ένας πίνακας ελέγχου ή ο φωνητικός βοηθός να διαβάζει «η Κιμ είναι σπίτι» όπως κάθε άλλη κατάσταση. Το μοντέλο, οι ζώνες και ό,τι στέλνει ένα τηλέφωνο βρίσκονται στο [Παρουσία και νοικοκυριό](/el/iot/presence/). Οι συντεταγμένες υπάρχουν μόνο εδώ: οι οντότητες προσώπων λένε τη ζώνη και τίποτα πιο λεπτομερές.
+
+### `GET /api/presence`
+
+Κάθε άτομο με το σημείο όπου το τοποθέτησε τελευταία το τηλέφωνό του, και κάθε ζώνη. `presence.read`: ενήλικες και διαχειριστές, όχι παιδιά ή επισκέπτες.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+Αντικαθιστά τις δικές του ζώνες του νοικοκυριού. Η `home` δημιουργείται από την τοποθεσία του χώρου με ακτίνα 100 m μέχρι να ξανασχεδιαστεί εδώ. Τα id είναι πεζά γράμματα, ψηφία και κάτω παύλες· η ακτίνα είναι από 10 m έως 100 km. Μόνο διαχειριστής. Απαντά όπως η ανάγνωση.
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+Αντικαθιστά το νοικοκυριό. Ένα άτομο μπορεί να συνδεθεί με έναν λογαριασμό HotLoop, που είναι ο μόνος λογαριασμός που επιτρέπεται να αναφέρει για αυτό. Δύο άτομα δεν μπορούν να μοιράζονται λογαριασμό και ο λογαριασμός πρέπει να υπάρχει. Μόνο διαχειριστής. Απαντά όπως η ανάγνωση.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+Ένα τηλέφωνο λέει πού είναι το άτομό του. Στέλνει μια θέση (`latitude`, `longitude`, `accuracyM`). Ή στέλνει τη ζώνη που αναφέρει το δικό του geofence: το `zone` είναι ένα id ζώνης ή `not_home`. Μπορεί να προσθέσει `battery` και `source`. Το άτομο είναι αυτό με το οποίο συνδέεται ο λογαριασμός του καλούντος· το `person` ονομάζει κάποιο άλλο και χρειάζεται `presence.write`. Η θέση υπολογίζεται στο κουτί: η μικρότερη ζώνη που την περιέχει, ή `not_home`. Μια μέτρηση χειρότερη από 200 m θα μπορούσε να πέσει εκατέρωθεν της άκρης μιας ζώνης. Απαντά `202` με `zoneChanged: false`. Αφήνει τη ζώνη εκεί που ήταν.
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## Υπηρεσίες
 

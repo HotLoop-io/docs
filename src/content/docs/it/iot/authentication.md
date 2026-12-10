@@ -8,7 +8,7 @@ HotLoop ha un proprio accesso dalla 4.4.0, e ogni prodotto lo richiede per impos
 ## In breve
 
 - **Utenti locali, password bcrypt, sessioni sul server.** Non c'è ancora un provider di identità esterno; vedi [Accesso per gli agenti](/it/iot/mcp/) per il perimetro separato a token bearer che protegge l'interfaccia degli agenti, e che questo non sostituisce.
-- **Tre ruoli: admin, operator, viewer.** L'admin può fare tutto, inclusa la gestione degli utenti. L'operator può leggere tutto e scrivere tag, riconoscere gli allarmi e avviare le automazioni. Il viewer può leggere tutto e nient'altro. A un utente si può anche dare un elenco esplicito di autorizzazioni al posto di un ruolo, per tutto ciò che è più ristretto.
+- **Tre ruoli di impianto, admin, operator e viewer, e tre ruoli domestici, adult, kid e guest.** Admin può fare tutto, compresa la gestione degli utenti. Operator può leggere tutto e scrivere tag, riconoscere allarmi e attivare automazioni. Viewer può leggere tutto e nient'altro. A un utente si può anche dare un elenco di permessi esplicito al posto di un ruolo, per qualcosa di più ristretto. I ruoli domestici sono in [Ruoli domestici](#ruoli-domestici).
 - **Una sessione è un cookie o un token bearer**, quello che al client riesce più comodo. L'interfaccia del browser usa il cookie; uno script o un altro servizio usa `Authorization: Bearer <token>`.
 - **Un pannello condiviso fa accedere le persone con un PIN o un badge** e le disconnette quando nessuno lo tocca, così ogni scrittura porta il nome di una persona. Vedi [Pannelli kiosk](#pannelli-kiosk-pin-o-badge-e-disconnessione-per-inattività).
 - **Le sessioni scadono.** `HOTLOOP_AUTH_SESSION_TTL`, 12 ore per impostazione predefinita. Non esiste "ricordami": una sessione che dura più di un turno di lavoro è una sessione che nessuno sorveglia.
@@ -50,10 +50,38 @@ L'account admin così creato è un **avvio iniziale**, non un interruttore di re
 | **admin** | Tutto: `*`. Compreso creare, disabilitare ed eliminare utenti. |
 | **operator** | Leggere ogni schermata. Scrivere tag (`POST /api/write`) e comandare entità (`POST /api/services/...`), impostare helper (`helpers.write`, vedi [Helper](/it/iot/helpers/)), avviare e fermare script (`scripts.run`, vedi [Script](/it/iot/scripts/)), applicare ricette (`recipes.apply`, vedi [Ricette di setpoint](/it/iot/recipes/)), creare una regola da un blueprint e aggiornarla (`blueprints.apply`, vedi [Blueprint](/it/iot/blueprints/)), vedere le schermate Glass offerte al ruolo (`dashboards.read`, vedi [HotLoop Glass](/it/iot/dashboards/)), leggere l'energia usata e quanto è costata (`energy.read`, vedi [Energia](/it/iot/energy/); creare un contatore o una tariffa è `energy.write`, compito di un admin), riorganizzare la bacheca, riconoscere, sospendere e riattivare gli allarmi, avviare le automazioni. Non può modificare le *definizioni* di dispositivi, tag, allarmi, automazioni, script, ricette, blueprint o schermate Glass, e non può gestire gli utenti. |
 | **viewer** | Leggere ogni schermata. Nient'altro. |
+| **adult** | Ciò che fa un operator, e dove si trova la casa (`presence.read`, `presence.report`, vedi [Presenza e famiglia](/it/iot/presence/)). Non può gestire gli utenti. |
+| **kid** | Legge le stanze, le entità e le dashboard. Comanda luci, ventilatori e interruttori e nient'altro: niente serrature, coperture, valvole, clima, numeri, scene o script, niente scrittura diretta di tag, niente registro, niente utenti. Riferisce il luogo del proprio telefono. |
+| **guest** | Legge le stanze e le dashboard, e comanda le luci. Nient'altro: niente registro, niente presenza, niente utenti. |
 
 A un utente si può dare un elenco esplicito di `permissions` al posto di un ruolo, che **sostituisce** del tutto il ruolo anziché aggiungersi: un utente è "il ruolo operator" oppure "esattamente queste autorizzazioni", mai entrambi, così c'è un solo posto dove guardare per sapere cosa può fare qualcuno.
 
 Le stringhe di autorizzazione hanno la forma `resource.action`, `tags.write`, `alarms.ack`, oppure un carattere jolly di risorsa, `tags.*`, o il jolly globale `*`.
+
+## Ruoli domestici
+
+Una casa ha tre tipi di persone, e l'operator e il viewer dell'impianto non sono nessuno dei tre. La differenza è quali tipi di entità una persona può comandare, che è una forma ristretta di `values.write`:
+
+| Permesso | Cosa permette di comandare a una persona |
+|---|---|
+| `values.write` | Ogni tipo di entità e una scrittura diretta di tag. Ogni account che esisteva prima dei ruoli domestici la possiede. |
+| `values.write.<domain>` | Solo le entità di quel dominio: `values.write.light`, `values.write.fan`, `values.write.switch`. |
+| `values.write.*` | Tutti i domini, ma non una scrittura diretta di tag. |
+
+Un kid ha `light`, `fan` e `switch`; un guest ha `light`. Una chiamata su una serratura, una copertura, una valvola o un numero da parte di uno dei due risponde `403` indicando il permesso. Il rifiuto compare nel registro dell'entità come ogni altro.
+
+### Chiamare come la persona che ha parlato
+
+L'assistente vocale sente una persona e agisce per lei. Accede con un account di servizio. La sua lista di permessi è esattamente `users.actas`. Invia il nome account della persona a ogni chiamata:
+
+```
+Authorization: Bearer <the assistant's token>
+X-HotLoop-Act-As: ben
+```
+
+La chiamata è allora di Ben. I suoi permessi la decidono. Il suo nome è l'attore nell'audit delle scritture e nel registro. La sorgente della scrittura è `voice`. Il nome dell'account di servizio è solo la porta e viene registrato. Niente nell'account amplia ciò che Ben può fare.
+
+`users.actas` non fa mai parte di un ruolo, e un carattere jolly non lo include. Una sessione admin non può essere trasformata in qualcun altro da un'intestazione. Qualsiasi altro account che invia `X-HotLoop-Act-As` viene rifiutato con `403`. Lo è anche un nome che non è un account attivo. Una chiamata non viene mai fatta in silenzio come la persona sbagliata. Non dare all'account dell'assistente nessun altro permesso.
 
 ## Livelli di sicurezza
 

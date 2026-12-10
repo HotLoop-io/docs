@@ -178,6 +178,9 @@ Ai có quyền gì. Tài khoản có danh sách quyền tường minh chỉ có 
 | `dashboards.write` | không | không | có |
 | `energy.read` | có | có | có |
 | `energy.write` | không | không | có |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | có | có | có |
 | `protocols.write` | không | không | có |
 | `protocols.console` | không | không | có |
@@ -347,6 +350,10 @@ Cột sản phẩm cho biết HotLoop nhỏ nhất có route đó: `all` là IoT
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ Thanh tiêu đề: bộ đếm runtime, tóm tắt báo động, tên nhà máy 
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ Mức dùng của một đồng hồ đo trong một cửa sổ, `?meter=<id>`, 
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 Giống chuỗi, với đồng hồ đo, kỳ có tên và bước đều nằm trong đường dẫn, cho bên gọi chỉ có một đường dẫn để đưa.
+
+## Hiện diện
+
+Những người trong hộ gia đình đang ở đâu. Điện thoại cho biết người của nó đang ở đâu, và các thực thể `person.<id>` và `zone.<id>` đi theo, để một quy tắc, một bảng điều khiển hay trợ lý giọng nói đọc "Kim đang ở nhà" như mọi trạng thái khác. Mô hình, các vùng và những gì điện thoại gửi nằm ở [Hiện diện và hộ gia đình](/vi/iot/presence/). Tọa độ chỉ có ở đây: các thực thể người chỉ nói vùng và không chi tiết hơn.
+
+### `GET /api/presence`
+
+Mỗi người cùng nơi điện thoại của họ đặt họ lần cuối, và mọi vùng. `presence.read`: người lớn và quản trị viên, không phải trẻ em hay khách.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+Thay thế các vùng riêng của hộ gia đình. `home` được tạo từ vị trí của địa điểm với bán kính 100 m cho đến khi được vẽ lại ở đây. Id là chữ thường, chữ số và dấu gạch dưới; bán kính từ 10 m đến 100 km. Chỉ quản trị viên. Phản hồi giống thao tác đọc.
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+Thay thế hộ gia đình. Một người có thể được liên kết với một tài khoản HotLoop, và đó là tài khoản duy nhất được báo cáo thay họ. Hai người không thể dùng chung một tài khoản và tài khoản phải tồn tại. Chỉ quản trị viên. Phản hồi giống thao tác đọc.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+Điện thoại cho biết người của nó đang ở đâu. Nó gửi một vị trí (`latitude`, `longitude`, `accuracyM`). Hoặc nó gửi vùng mà geofence của chính nó báo: `zone` là id của một vùng hoặc `not_home`. Nó có thể thêm `battery` và `source`. Người đó là người mà tài khoản của bên gọi được liên kết; `person` nêu tên người khác và cần `presence.write`. Vị trí được tính ngay trên hộp: vùng nhỏ nhất chứa nó, hoặc `not_home`. Một lần đo kém hơn 200 m có thể rơi về hai phía của ranh giới một vùng. Nó trả về `202` với `zoneChanged: false`. Nó giữ nguyên vùng như cũ.
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## Dịch vụ
 

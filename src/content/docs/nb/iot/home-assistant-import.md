@@ -67,7 +67,7 @@ En `repeat` med et antall skrives ut så mange ganger, opptil 20.
 
 ## Soner
 
-Å komme til en sone er at personens tilstand blir sonen. Å forlate den er at den endres fra den (PRESENCE.md). HotLoops person er i den minste sonen som rommer telefonen. En person som går inn i en sone inne i en annen, har forlatt den større etter den lesingen. Planen sier det. En sone HotLoop ikke har ennå, får regelen til å vente.
+Å komme til en sone er at personens tilstand blir sonen. Å forlate den er at den endres fra den ([Tilstedeværelse og husholdningen](/nb/iot/presence/)). HotLoops person er i den minste sonen som rommer telefonen. En person som går inn i en sone inne i en annen, har forlatt den større etter den lesingen. Planen sier det. En sone HotLoop ikke har ennå, får regelen til å vente.
 
 ## Det den ikke gjetter
 

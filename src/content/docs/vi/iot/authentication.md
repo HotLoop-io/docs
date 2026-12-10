@@ -8,7 +8,7 @@ HotLoop có đăng nhập riêng từ phiên bản 4.4.0, và mọi sản phẩm
 ## Tóm tắt
 
 - **Người dùng cục bộ, mật khẩu bcrypt, phiên phía máy chủ.** Chưa có nhà cung cấp danh tính bên ngoài, xem [Truy cập cho tác tử](/vi/iot/mcp/) về vành đai bearer token riêng bảo vệ giao diện tác tử, vành đai mà cơ chế này không thay thế.
-- **Ba vai trò: admin, operator, viewer.** Admin làm được mọi việc, kể cả quản lý người dùng. Operator đọc được mọi thứ, ghi tag, xác nhận báo động và kích hoạt tự động hóa. Viewer đọc được mọi thứ và không làm gì khác. Một người dùng cũng có thể được cấp danh sách quyền tường minh thay cho vai trò, cho những nhu cầu hẹp hơn.
+- **Ba vai trò nhà máy, admin, operator và viewer, và ba vai trò hộ gia đình, adult, kid và guest.** Admin làm được mọi thứ, kể cả quản lý người dùng. Operator đọc được mọi thứ và ghi tag, xác nhận cảnh báo, kích hoạt tự động hóa. Viewer đọc được mọi thứ và không làm gì khác. Một người dùng cũng có thể được cấp danh sách quyền tường minh thay cho vai trò, cho những việc hẹp hơn. Các vai trò hộ gia đình nằm ở [Vai trò hộ gia đình](#vai-trò-hộ-gia-đình).
 - **Một phiên là cookie hoặc bearer token**, tùy máy khách thấy tiện hơn. Giao diện trình duyệt dùng cookie; script hoặc dịch vụ khác dùng `Authorization: Bearer <token>`.
 - **Bảng điều khiển dùng chung đăng nhập bằng mã PIN hoặc thẻ** và tự đăng xuất khi không ai chạm vào, nên mọi lần ghi ở đó đều mang tên một con người. Xem [Bảng kiosk](#bảng-kiosk-mã-pin-hoặc-thẻ-và-tự-đăng-xuất-khi-nhàn-rỗi).
 - **Phiên hết hạn.** `HOTLOOP_AUTH_SESSION_TTL`, mặc định 12 giờ. Không có "ghi nhớ đăng nhập", vì một phiên kéo dài hơn ca làm việc là một phiên không ai trông chừng.
@@ -50,10 +50,38 @@ Tài khoản admin được tạo ra ở đây là **khởi tạo ban đầu**, 
 | **admin** | Mọi thứ: `*`. Kể cả tạo, vô hiệu hóa và xóa người dùng. |
 | **operator** | Đọc mọi màn hình. Ghi tag (`POST /api/write`) và ra lệnh cho thực thể (`POST /api/services/...`), đặt helper (`helpers.write`, xem [Helper](/vi/iot/helpers/)), chạy và dừng script (`scripts.run`, xem [Script](/vi/iot/scripts/)), áp dụng recipe (`recipes.apply`, xem [Công thức điểm đặt](/vi/iot/recipes/)), tạo quy tắc từ blueprint và nâng cấp quy tắc đó (`blueprints.apply`, xem [Blueprint](/vi/iot/blueprints/)), xem các màn hình Glass dành cho vai trò đó (`dashboards.read`, xem [HotLoop Glass](/vi/iot/dashboards/)), đọc năng lượng đã dùng và chi phí (`energy.read`, xem [Năng lượng](/vi/iot/energy/); tạo đồng hồ đo hay biểu giá là `energy.write`, của admin), sắp xếp lại bảng, xác nhận/hoãn/bỏ hoãn báo động, kích hoạt tự động hóa. Không sửa được *định nghĩa* thiết bị, tag, báo động, tự động hóa, script, recipe, blueprint hay màn hình Glass, và không quản lý được người dùng. |
 | **viewer** | Đọc mọi màn hình. Không làm gì khác. |
+| **adult** | Làm những gì operator làm, và biết hộ gia đình đang ở đâu (`presence.read`, `presence.report`, xem [Hiện diện và hộ gia đình](/vi/iot/presence/)). Không quản lý được người dùng. |
+| **kid** | Đọc các phòng, thực thể và bảng điều khiển. Điều khiển đèn, quạt và công tắc và không gì khác: không khóa, rèm, van, điều hòa, số, cảnh hay kịch bản, không ghi tag thô, không nhật ký, không người dùng. Báo cáo nơi của chính điện thoại mình. |
+| **guest** | Đọc các phòng và bảng điều khiển, và điều khiển đèn. Không gì khác: không nhật ký, không hiện diện, không người dùng. |
 
 Một người dùng có thể được cấp danh sách `permissions` tường minh thay cho vai trò, danh sách này **thay thế** hoàn toàn vai trò chứ không cộng thêm, một người dùng hoặc là "vai trò operator" hoặc là "đúng những quyền này", không bao giờ cả hai, nên chỉ có một nơi để xem ai đó làm được gì.
 
 Chuỗi quyền có dạng `resource.action`, như `tags.write`, `alarms.ack`, hoặc ký tự đại diện cho tài nguyên, `tags.*`, hoặc ký tự đại diện toàn cục `*`.
+
+## Vai trò hộ gia đình
+
+Một ngôi nhà có ba loại người, và operator cùng viewer của nhà máy không thuộc loại nào. Điểm khác biệt là loại thực thể mà một người được điều khiển, đó là dạng giới hạn của `values.write`:
+
+| Quyền | Cho phép một người điều khiển gì |
+|---|---|
+| `values.write` | Mọi loại thực thể và ghi tag thô. Mọi tài khoản có từ trước các vai trò hộ gia đình đều có quyền này. |
+| `values.write.<domain>` | Chỉ các thực thể của miền đó: `values.write.light`, `values.write.fan`, `values.write.switch`. |
+| `values.write.*` | Mọi miền, nhưng không gồm ghi tag thô. |
+
+Kid có `light`, `fan` và `switch`; guest có `light`. Một lệnh gọi lên khóa, rèm, van hay số từ một trong hai trả về `403` và nêu tên quyền. Việc từ chối nằm trong bản ghi của thực thể như mọi từ chối khác.
+
+### Gọi với tư cách người đã nói
+
+Trợ lý giọng nói nghe một người và hành động thay họ. Nó đăng nhập bằng tài khoản dịch vụ. Danh sách quyền của nó đúng bằng `users.actas`. Nó gửi tên tài khoản của người đó trong mỗi lệnh gọi:
+
+```
+Authorization: Bearer <the assistant's token>
+X-HotLoop-Act-As: ben
+```
+
+Khi đó lệnh gọi là của Ben. Quyền của anh ấy quyết định nó. Tên anh ấy là người thực hiện trong kiểm toán ghi và nhật ký. Nguồn của lần ghi là `voice`. Tên của chính tài khoản dịch vụ chỉ là cánh cửa và được ghi lại. Không có gì ở tài khoản làm rộng thêm những gì Ben được làm.
+
+`users.actas` không bao giờ là một phần của vai trò, và ký tự đại diện không chứa nó. Một phiên admin không thể bị biến thành người khác bằng một header. Mọi tài khoản khác gửi `X-HotLoop-Act-As` đều bị từ chối bằng `403`. Một tên không phải tài khoản đang hoạt động cũng vậy. Một lệnh gọi không bao giờ bị âm thầm thực hiện như người sai. Đừng cấp cho tài khoản của trợ lý bất kỳ quyền nào khác.
 
 ## Mức bảo mật
 

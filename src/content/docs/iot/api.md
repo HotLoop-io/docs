@@ -269,6 +269,9 @@ grants everything under a resource (`reports.*`). The admin role is `*`.
 | `dashboards.write` | no | no | yes |
 | `energy.read` | yes | yes | yes |
 | `energy.write` | no | no | yes |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | yes | yes | yes |
 | `protocols.write` | no | no | yes |
 | `protocols.console` | no | no | yes |
@@ -449,6 +452,10 @@ see [Not in this product](#not-in-this-product).
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -837,7 +844,7 @@ binary and a Helm install can't) and is left out otherwise.
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.5"
+  "version": "4.27.1"
 }
 ```
 
@@ -2154,6 +2161,52 @@ readings is not in the list.
 
 The same as the series, with the meter, the named period and the step all in the
 path, for a caller that has only a path to give.
+
+## Presence
+
+Where the people of the household are. A phone says where its person is, and
+`person.<id>` and `zone.<id>` entities follow it, so a rule, a dashboard or the voice assistant reads "Kim is home" like any other state. The model, the zones and
+what a phone sends are in [Presence and the Household](/iot/presence/). Coordinates are only here: the
+person entities say the zone and nothing finer.
+
+### `GET /api/presence`
+
+Every person with where their phone last put them, and every zone. `presence.read`:
+adults and admins, not kids or guests.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+Replaces the household's own zones. `home` is made from the site's location with a
+100 m radius until it is redrawn here. Ids are lowercase letters, digits and
+underscores; a radius is 10 m to 100 km. Admin only. Answers as the read does.
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+Replaces the household. A person may be linked to a HotLoop account, which is the one
+account allowed to report for them. Two people cannot share an account and the account
+must exist. Admin only. Answers as the read does.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+A phone says where its person is. It sends a position (`latitude`, `longitude`, `accuracyM`). Or it sends the zone its own geofence reports: `zone` is a zone id or `not_home`. It can add a `battery` and a `source`. The person is the one the caller's account is linked to;
+`person` names another and needs `presence.write`. A position is worked out on the box:
+the smallest zone that holds it, or `not_home`. A fix worse than 200 m could fall either side of a zone's edge. It answers `202` with `zoneChanged: false`. It leaves the zone where it was.
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## Services
 

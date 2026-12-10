@@ -190,6 +190,10 @@ CREATE TABLE hotloop_history (
 - 401 또는 403(모르는 토큰이나 쓸 수 없는 토큰)은 거부가 아니라 대상 중단입니다. 아무것도 버려지지 않고, 토큰이 올바르게 되는 순간 측정값이 들어갑니다.
 - `useTls`는 `https`로 전환하고 인증서를 확인합니다. `insecureSkipVerify`는 확인하지 않습니다.
 
+### 차트에서
+
+배포는 자신의 InfluxDB를 이름으로 지정해, 아무도 설정에서 추가하지 않아도 되게 할 수 있습니다. 차트에서는 `historian.influx`이며, `address`(host:port), `database`(버킷), `org`, API 토큰을 담은 `existingSecret`으로 이루어집니다. 기본으로 켜져 있고, 엣지 퍼블리셔가 브로커를 기다리듯 주소를 기다립니다. 시작할 때 HotLoop은 `historian.influx.id`의 이름으로 대상을 만듭니다. 바꾸지 않으면 `influxdb`입니다. 대상이 이미 있으면 HotLoop이 갱신합니다. 차트가 지정하는 주소, 버킷, 조직, 토큰은 차트가 소유합니다. 설정에서 누군가 꺼 둔 대상은 계속 꺼져 있습니다. EmberNet App Store의 Unified namespace 스타터가 이 값을 채웁니다. HotLoop과 Grafana 옆에 설치하는 InfluxDB를 사용합니다. 그래서 이력이 Grafana가 읽는 곳에 쌓입니다.
+
 ## Kafka API (이벤트 스트림)
 
 데이터베이스가 아니라 스트림입니다. 히스토리안이 보관하는 모든 측정값이 Kafka 토픽으로 가며, 두 번째 토픽을 지정하면 HotLoop이 자체 시스템 로그에 쓰는 모든 줄(알람, 장치의 연결과 끊김, 구성 변경)도 그곳으로 갑니다. Kafka API를 사용하므로 Apache Kafka, Redpanda, 그리고 이 프로토콜에 응답하는 다른 모든 서버가 받을 수 있습니다. 큐도, HotLoop 자체 이력에서의 따라잡기도, "중단된 브로커가 아무것도 늦추지 않는다"는 점도 다른 모든 대상과 같습니다.

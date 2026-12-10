@@ -8,7 +8,7 @@ HotLoop a sa propre connexion depuis la 4.4.0, et chaque produit l'exige par dé
 ## L'essentiel
 
 - **Utilisateurs locaux, mots de passe bcrypt, sessions côté serveur.** Pas encore de fournisseur d'identité externe ; voir [Accès pour les agents](/fr/iot/mcp/) pour le périmètre distinct à jeton bearer qui protège l'interface des agents, et que ceci ne remplace pas.
-- **Trois rôles : admin, operator, viewer.** Le rôle admin peut tout faire, y compris gérer les utilisateurs. Le rôle operator peut tout lire et écrire des tags, acquitter des alarmes et déclencher des automatisations. Le rôle viewer peut tout lire et rien d'autre. On peut aussi donner à un utilisateur une liste de permissions explicite à la place d'un rôle, pour tout besoin plus restreint.
+- **Trois rôles d'usine, admin, operator et viewer, et trois rôles de foyer, adult, kid et guest.** Admin peut tout faire, y compris gérer les utilisateurs. Operator peut tout lire et écrire des tags, acquitter des alarmes et déclencher des automatisations. Viewer peut tout lire et rien d'autre. On peut aussi donner à un utilisateur une liste de permissions explicite au lieu d'un rôle, pour quelque chose de plus étroit. Les rôles de foyer sont dans [Rôles du foyer](#rôles-du-foyer).
 - **Une session est un cookie ou un jeton bearer**, selon ce qui est le plus simple pour le client. L'interface du navigateur utilise le cookie ; un script ou un autre service utilise `Authorization: Bearer <token>`.
 - **Un panneau partagé ouvre la session avec un PIN ou un badge** et la ferme quand personne ne le touche, si bien que chaque écriture porte le nom d'une personne. Voir [Panneaux kiosque](#panneaux-kiosque--pin-ou-badge-et-déconnexion-à-linactivité).
 - **Les sessions expirent.** `HOTLOOP_AUTH_SESSION_TTL`, 12 heures par défaut. Il n'y a pas de « se souvenir de moi » : une session qui dépasse un poste de travail est une session que personne ne surveille.
@@ -50,10 +50,38 @@ Le compte admin ainsi créé est une **amorce**, pas un interrupteur de réiniti
 | **admin** | Tout : `*`. Y compris créer, désactiver et supprimer des utilisateurs. |
 | **operator** | Lire tous les écrans. Écrire des tags (`POST /api/write`) et commander des entités (`POST /api/services/...`), définir des helpers (`helpers.write`, voir [Helpers](/fr/iot/helpers/)), lancer et arrêter des scripts (`scripts.run`, voir [Scripts](/fr/iot/scripts/)), appliquer des recettes (`recipes.apply`, voir [Recettes de consignes](/fr/iot/recipes/)), créer une règle à partir d'un blueprint et la mettre à niveau (`blueprints.apply`, voir [Blueprints](/fr/iot/blueprints/)), voir les écrans Glass proposés au rôle (`dashboards.read`, voir [HotLoop Glass](/fr/iot/dashboards/)), lire l'énergie consommée et ce qu'elle a coûté (`energy.read`, voir [Énergie](/fr/iot/energy/) ; créer un compteur ou un tarif relève de `energy.write`, réservé à un admin), réorganiser le tableau, acquitter, mettre en attente et rétablir des alarmes, déclencher des automatisations. Ne peut pas modifier les *définitions* des appareils, tags, alarmes, automatisations, scripts, recettes, blueprints ou écrans Glass, et ne peut pas gérer les utilisateurs. |
 | **viewer** | Lire tous les écrans. Rien d'autre. |
+| **adult** | Ce que fait un operator, et où se trouve le foyer (`presence.read`, `presence.report`, voir [Présence et foyer](/fr/iot/presence/)). Ne peut pas gérer les utilisateurs. |
+| **kid** | Lit les pièces, les entités et les tableaux de bord. Commande lumières, ventilateurs et interrupteurs et rien d'autre : ni serrure, volet, vanne, climat, nombre, scène ou script, ni écriture directe de tag, ni journal, ni utilisateurs. Rapporte la position de son propre téléphone. |
+| **guest** | Lit les pièces et les tableaux de bord, et commande les lumières. Rien d'autre : ni journal, ni présence, ni utilisateurs. |
 
 On peut donner à un utilisateur une liste `permissions` explicite à la place d'un rôle, qui **remplace** entièrement le rôle au lieu de s'y ajouter : un utilisateur est soit « le rôle operator », soit « exactement ces permissions », jamais les deux, de sorte qu'il n'y a qu'un seul endroit où regarder pour savoir ce que quelqu'un peut faire.
 
 Les chaînes de permission ont la forme `resource.action`, `tags.write`, `alarms.ack`, ou un joker de ressource, `tags.*`, ou le joker global `*`.
+
+## Rôles du foyer
+
+Un foyer a trois sortes de personnes, et l'operator et le viewer de l'usine n'en sont aucune. La différence est la sorte d'entité qu'une personne peut commander, ce qui est une forme restreinte de `values.write` :
+
+| Permission | Ce qu'elle permet de commander à une personne |
+|---|---|
+| `values.write` | Toute sorte d'entité et une écriture directe de tag. Tout compte qui existait avant les rôles de foyer la détient. |
+| `values.write.<domain>` | Les entités de ce domaine seulement : `values.write.light`, `values.write.fan`, `values.write.switch`. |
+| `values.write.*` | Tous les domaines, mais pas une écriture directe de tag. |
+
+Un kid détient `light`, `fan` et `switch` ; un guest détient `light`. Un appel sur une serrure, un volet, une vanne ou un nombre de l'un ou de l'autre répond `403` en nommant la permission. Le refus figure dans l'enregistrement de l'entité comme tout autre.
+
+### Appeler comme la personne qui a parlé
+
+L'assistant vocal entend une personne et agit pour elle. Il se connecte avec un compte de service. Sa liste de permissions est exactement `users.actas`. Il envoie le nom de compte de la personne à chaque appel :
+
+```
+Authorization: Bearer <the assistant's token>
+X-HotLoop-Act-As: ben
+```
+
+L'appel est alors celui de Ben. Ses permissions le décident. Son nom est l'acteur dans l'audit des écritures et dans le journal. La source de l'écriture est `voice`. Le nom du compte de service n'est que la porte et il est consigné. Rien dans le compte n'élargit ce que Ben peut faire.
+
+`users.actas` ne fait jamais partie d'un rôle, et un joker ne le contient pas. Une session admin ne peut pas être transformée en quelqu'un d'autre par un en-tête. Tout autre compte qui envoie `X-HotLoop-Act-As` est refusé avec `403`. Un nom qui n'est pas un compte actif l'est aussi. Un appel n'est jamais fait en silence comme la mauvaise personne. Ne donnez au compte de l'assistant aucune autre permission.
 
 ## Niveaux de sécurité
 
