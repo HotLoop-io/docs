@@ -8,7 +8,7 @@ HotLoop 自 4.4.0 起有了自己的登录，每个产品默认都要求登录�
 ## 简要说明
 
 - **本地用户、bcrypt 密码、服务器端会话。** 目前没有外部身份提供方，保护代理接口的另一道 Bearer 令牌边界见 [代理访问](/zh-hans/iot/mcp/)，本机制不取代它。
-- **三种角色：admin、operator、viewer。** admin 可以做所有事，包括管理用户。operator 可以读取一切，写入变量、确认报警、触发自动化。viewer 可以读取一切，别的都不行。也可以给用户一份明确的权限列表来取代角色，用于更窄的需求。
+- **三种工厂角色 admin、operator 和 viewer，以及三种家庭角色 adult、kid 和 guest。** Admin 可以做所有事，包括管理用户。Operator 可以读取所有内容，并写入标签、确认报警和触发自动化。Viewer 可以读取所有内容，仅此而已。也可以给用户一份明确的权限列表来代替角色，用于更窄的需求。家庭角色见[家庭角色](#家庭角色)。
 - **会话是一个 Cookie 或一个 Bearer 令牌**，客户端觉得哪个方便就用哪个。浏览器界面使用 Cookie，脚本或其他服务使用 `Authorization: Bearer <token>`。
 - **共用面板用 PIN 或工牌登录**，没人操作时自动退出，所以那里的每一次写入都是某个人的名字。见[自助终端面板](#自助终端面板pin-或工牌以及空闲退出)。
 - **会话会过期。** `HOTLOOP_AUTH_SESSION_TTL`，默认 12 小时。没有“记住我”，因为一个比工作班次还长的会话，就是没人看管的会话。
@@ -50,10 +50,38 @@ hotloop hash-password -password 'something-long'
 | **admin** | 一切：`*`。包括创建、停用和删除用户。 |
 | **operator** | 读取每个画面。写入变量（`POST /api/write`）和向命令实体下达指令（`POST /api/services/...`），设置辅助项（`helpers.write`，见[辅助项](/zh-hans/iot/helpers/)），运行和停止脚本（`scripts.run`，见[脚本](/zh-hans/iot/scripts/)），应用配方（`recipes.apply`，见[设定值配方](/zh-hans/iot/recipes/)），从蓝图创建规则并升级规则（`blueprints.apply`，见[蓝图](/zh-hans/iot/blueprints/)），查看提供给该角色的 Glass 画面（`dashboards.read`，见[HotLoop Glass](/zh-hans/iot/dashboards/)），读取用电量及其成本（`energy.read`，见[能源](/zh-hans/iot/energy/)；创建电表或电价是 `energy.write`，属于 admin），重新排列看板，确认、搁置、取消搁置报警，触发自动化。不能编辑设备、变量、报警、自动化、脚本、配方、蓝图或 Glass 画面的*定义*，也不能管理用户。 |
 | **viewer** | 读取每个画面。别的都不行。 |
+| **adult** | 可以做 operator 能做的事，并能看到家庭成员在哪里（`presence.read`、`presence.report`，见[在场信息与家庭](/zh-hans/iot/presence/)）。不能管理用户。 |
+| **kid** | 可以读取房间、实体和仪表板。只能控制灯、风扇和开关，其他都不行：没有锁、遮挡、阀门、气候、数值、场景或脚本，不能直接写标签，没有日志簿，没有用户。上报自己手机的位置。 |
+| **guest** | 可以读取房间和仪表板，并控制灯。其他都不行：没有日志簿，没有在场信息，没有用户。 |
 
 可以给用户一份明确的 `permissions` 列表来取代角色，它**完全替换**角色而不是在角色之上追加，一个用户要么是“operator 角色”，要么是“恰好这些权限”，绝不是两者兼有，这样要知道某人能做什么，只需要看一个地方。
 
 权限字符串的形式是 `resource.action`，如 `tags.write`、`alarms.ack`，或资源通配符 `tags.*`，或全局通配符 `*`。
+
+## 家庭角色
+
+家庭里有三种人，而工厂的 operator 和 viewer 都不属于其中任何一种。区别在于一个人可以控制哪几类实体，这是 `values.write` 的限定形式：
+
+| 权限 | 允许一个人控制什么 |
+|---|---|
+| `values.write` | 所有类型的实体和直接写标签。家庭角色出现之前就存在的每个账号都拥有它。 |
+| `values.write.<domain>` | 仅限该域的实体：`values.write.light`、`values.write.fan`、`values.write.switch`。 |
+| `values.write.*` | 所有域，但不包括直接写标签。 |
+
+kid 拥有 `light`、`fan` 和 `switch`；guest 拥有 `light`。两者对锁、遮挡、阀门或数值发出的调用会返回 `403` 并写明所缺的权限。拒绝会像其他拒绝一样记在该实体的记录上。
+
+### 以说话人的身份调用
+
+语音助手听到一个人说话，并替他们行事。它以服务账号登录，权限列表恰好只有 `users.actas`。每次调用时，它会发送这个人的账号名：
+
+```
+Authorization: Bearer <the assistant's token>
+X-HotLoop-Act-As: ben
+```
+
+此时这次调用就是 Ben 的调用。由他的权限决定。他的名字是写入审计和日志簿中的操作者，写入的来源是 `voice`。服务账号自己的名字只是入口，也会被记录。账号本身不会扩大 Ben 能做的事。
+
+`users.actas` 从不属于任何角色，通配符也不包含它。admin 会话不能靠一个请求头变成别人。任何其他发送 `X-HotLoop-Act-As` 的账号都会被 `403` 拒绝，不是活跃账号的名字也一样。调用绝不会悄悄地以错误的人的身份发出。不要给助手的账号任何其他权限。
 
 ## 安全级别
 

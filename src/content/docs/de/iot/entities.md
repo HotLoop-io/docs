@@ -606,6 +606,8 @@ Rezepte sind die vierte: Jedes Rezept ist eine `scene`-Entität, `scene.<id>`, d
 
 Die Sonne ist die fünfte: `binary_sensor.sun_up`, `sensor.sun_elevation` und `sensor.sun_azimuth`, jede Sekunde aus Breiten- und Längengrad des Standorts berechnet, auf dem Gerät. Sie werden gelesen und nehmen keine Dienste an. Ein Standort ohne Ortsangabe hat keine, und solche, die noch aus der Zeit übrig sind, als er eine hatte, lesen sich als nicht verfügbar und sagen, welche Variablen zu setzen sind. Siehe [die Sonne](/de/iot/sun/).
 
+Die Anwesenheit ist die sechste: `person.<id>`, die Zone, in der sich ein Mitglied des Haushalts befindet, und `zone.<id>`, wie viele darin sind, aus dem, was ihre Telefone melden. Sie lassen sich lesen und nehmen keine Services an. Siehe [Anwesenheit und Haushalt](/de/iot/presence/).
+
 ## Entitäten überall sonst
 
 ### Der Live-Feed

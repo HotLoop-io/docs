@@ -606,6 +606,8 @@ Le ricette sono la quarta: ogni ricetta è un'entità `scene`, `scene.<id>`, il 
 
 Il sole è la quinta: `binary_sensor.sun_up`, `sensor.sun_elevation` e `sensor.sun_azimuth`, calcolati ogni secondo dalla latitudine e longitudine del sito, sulla macchina. Si leggono e non accettano servizi. Un sito senza posizione non li ha, e quelli rimasti da quando ce l'aveva risultano non disponibili e dicono quali variabili impostare. Vedi [il sole](/it/iot/sun/).
 
+La presenza è la sesta: `person.<id>`, la zona in cui si trova un membro della casa, e `zone.<id>`, quante persone ci sono, da ciò che riferiscono i loro telefoni. Si leggono e non accettano servizi. Vedi [Presenza e famiglia](/it/iot/presence/).
+
 ## Le entità ovunque
 
 ### Il flusso in tempo reale

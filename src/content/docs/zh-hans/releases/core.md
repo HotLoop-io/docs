@@ -5,10 +5,12 @@ sidebar:
   label: "全部 core 版本"
 ---
 
-HotLoop IoT、Edge、Gateway 和 Edge Relay 是同一套代码，从同一个标签一起发布，所以四个产品共用一套发布说明，就是这一套。最新的是 4.26.5。同样的说明也在 [hotloop.io](https://hotloop.io/releases/core/) 上，并标有各自发布的日期。Flow、Cascade、HotLoop for CODESYS 和 Transmitter 各有自己的说明，在[发布说明索引](/zh-hans/releases/)里。
+HotLoop IoT、Edge、Gateway 和 Edge Relay 是同一套代码，从同一个标签一起发布，所以四个产品共用一套发布说明，就是这一套。最新的是 4.27.1。同样的说明也在 [hotloop.io](https://hotloop.io/releases/core/) 上，并标有各自发布的日期。Flow、Cascade、HotLoop for CODESYS 和 Transmitter 各有自己的说明，在[发布说明索引](/zh-hans/releases/)里。
 
 每个版本都有自己的页面，在发布当天写成。标有“将在下一个版本推出”的说明描述的是尚未发布的版本，所以其中的内容都不在你已安装的版本里。
 
+- [core 4.27.1 发布说明](/zh-hans/releases/hotloop-4-27-1/)
+- [core 4.27.0 发布说明](/zh-hans/releases/hotloop-4-27-0/)
 - [core 4.26.5 发布说明](/zh-hans/releases/hotloop-4-26-5/)
 - [core 4.26.3 发布说明](/zh-hans/releases/hotloop-4-26-3/)
 - [core 4.25.7 发布说明](/zh-hans/releases/hotloop-4-25-7/)

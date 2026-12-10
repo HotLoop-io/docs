@@ -190,6 +190,10 @@ Det samme målet snakker med InfluxDB 2 og med InfluxDB 3, over vanlig HTTP (`/a
 - En 401 eller 403 (et token det ikke kjenner eller som ikke kan skrive) er målet nede, ikke en avvisning: ingenting kastes, og målingene går inn i det øyeblikket tokenet er riktig.
 - `useTls` bytter til `https` og kontrollerer sertifikatet; `insecureSkipVerify` kontrollerer det ikke.
 
+### Fra chartet
+
+En utrulling kan navngi sin InfluxDB slik at ingen legger den til i Innstillinger. I chartet er det `historian.influx`: `address` (vert:port), `database` (bøtta), `org` og `existingSecret`, som holder API-tokenet. Den er på som standard og venter på en adresse, slik kantpublisereren venter på en megler. Ved start oppretter HotLoop et mål med navnet fra `historian.influx.id`. Det er `influxdb` med mindre du endrer det. Finnes målet allerede, oppdaterer HotLoop det. Det chartet navngir, adresse, bøtte, organisasjon og token, eier chartet. Et mål noen har slått av i Innstillinger, forblir av. Unified namespace-starteren i EmberNet App Store fyller dette ut. Den bruker InfluxDB-en den installerer ved siden av HotLoop og Grafana. Slik havner historikken der Grafana leser den.
+
 ## Kafka-API (hendelsesstrøm)
 
 Ikke en database: en strøm. Hver måling historianen lagrer, går til et Kafka-topic, og hvis du gir det et andre topic, gjør også hver linje HotLoop skriver til sin egen systemlogg (alarmer, enheter som går opp og ned, konfigurasjonsendringer) det. Det snakker Kafka-API-et, så Apache Kafka, Redpanda og alt annet som svarer på den protokollen, tar imot. Samme kø, samme innhenting fra HotLoops egen historikk, samme «en broker som er nede, bremser ingenting» som alle andre mål.

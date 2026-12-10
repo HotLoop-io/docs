@@ -178,6 +178,9 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Edge R
 | `dashboards.write` | नहीं | नहीं | हाँ |
 | `energy.read` | हाँ | हाँ | हाँ |
 | `energy.write` | नहीं | नहीं | हाँ |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | हाँ | yes | हाँ |
 | `protocols.write` | नहीं | no | हाँ |
 | `protocols.console` | नहीं | no | हाँ |
@@ -347,6 +350,10 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Edge R
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ OPC UA सर्वर में साइन इन के लिए उपय�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ Safe writes के ज़रिए एक टैग में एक मान �
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 श्रृंखला जैसा ही, मीटर, नामित अवधि और चरण सब पाथ में, उस कॉलर के लिए जिसके पास देने को केवल पाथ है।
+
+## उपस्थिति
+
+घर के लोग कहाँ हैं। फ़ोन बताता है कि उसका व्यक्ति कहाँ है, और `person.<id>` तथा `zone.<id>` एंटिटी उसका अनुसरण करती हैं, ताकि कोई नियम, डैशबोर्ड या वॉइस असिस्टेंट "Kim घर पर है" को किसी भी और अवस्था की तरह पढ़ सके। मॉडल, ज़ोन और फ़ोन जो भेजता है, वह [उपस्थिति और परिवार](/hi/iot/presence/) में है। निर्देशांक केवल यहीं हैं: व्यक्ति एंटिटी ज़ोन बताती हैं, इससे बारीक कुछ नहीं।
+
+### `GET /api/presence`
+
+हर व्यक्ति और उसके फ़ोन ने उसे आख़िरी बार जहाँ रखा, और हर ज़ोन। `presence.read`: वयस्क और एडमिन, बच्चे या मेहमान नहीं।
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+घर के अपने ज़ोन बदलता है। `home` साइट की लोकेशन से 100 m त्रिज्या के साथ बनता है, जब तक उसे यहाँ फिर से न खींचा जाए। id छोटे अक्षर, अंक और अंडरस्कोर होते हैं; त्रिज्या 10 m से 100 km तक होती है। केवल एडमिन। जवाब पढ़ने की तरह ही आता है।
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+घर को बदलता है। किसी व्यक्ति को HotLoop खाते से जोड़ा जा सकता है, और वही एक खाता उसकी ओर से रिपोर्ट कर सकता है। दो लोग एक खाता साझा नहीं कर सकते और खाता मौजूद होना चाहिए। केवल एडमिन। जवाब पढ़ने की तरह ही आता है।
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+फ़ोन बताता है कि उसका व्यक्ति कहाँ है। वह एक स्थिति (`latitude`, `longitude`, `accuracyM`) भेजता है। या वह वह ज़ोन भेजता है जो उसका अपना जियोफ़ेंस बताता है: `zone` एक ज़ोन id या `not_home` है। वह `battery` और `source` जोड़ सकता है। व्यक्ति वही है जिससे कॉल करने वाले का खाता जुड़ा है; `person` किसी और का नाम देता है और उसके लिए `presence.write` चाहिए। स्थिति बॉक्स पर निकाली जाती है: उसे समाने वाला सबसे छोटा ज़ोन, या `not_home`। 200 m से खराब माप किसी ज़ोन के किनारे के किसी भी ओर गिर सकता है। वह `zoneChanged: false` के साथ `202` लौटाता है। वह ज़ोन को वैसा ही रहने देता है।
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## सर्विस
 

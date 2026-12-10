@@ -178,6 +178,9 @@ Quién tiene qué. Una cuenta con una lista de permisos explícita tiene exactam
 | `dashboards.write` | no | no | sí |
 | `energy.read` | sí | sí | sí |
 | `energy.write` | no | no | sí |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | sí | yes | sí |
 | `protocols.write` | no | no | sí |
 | `protocols.console` | no | no | sí |
@@ -347,6 +350,10 @@ La columna de producto indica el HotLoop más pequeño que tiene la ruta: `all` 
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ La barra de cabecera: contadores del runtime, el resumen de alarmas, el nombre d
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ El consumo de un contador en una ventana, `?meter=<id>`, la ventana como arriba,
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 Lo mismo que la serie, con el contador, el periodo con nombre y el paso en la ruta, para quien solo tiene una ruta que dar.
+
+## Presencia
+
+Dónde están las personas del hogar. Un teléfono dice dónde está su persona, y las entidades `person.<id>` y `zone.<id>` la siguen, de modo que una regla, un panel o el asistente de voz leen «Kim está en casa» como cualquier otro estado. El modelo, las zonas y lo que envía un teléfono están en [Presencia y el hogar](/es/iot/presence/). Las coordenadas solo están aquí: las entidades de persona dicen la zona y nada más fino.
+
+### `GET /api/presence`
+
+Cada persona con el lugar donde la puso su teléfono por última vez, y cada zona. `presence.read`: adultos y administradores, no niños ni invitados.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+Sustituye las zonas propias del hogar. `home` se crea a partir de la ubicación del sitio con un radio de 100 m hasta que se redibuja aquí. Los ids son letras minúsculas, dígitos y guiones bajos; un radio va de 10 m a 100 km. Solo administradores. Responde igual que la lectura.
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+Sustituye el hogar. Una persona puede vincularse a una cuenta de HotLoop, que es la única cuenta autorizada a informar por ella. Dos personas no pueden compartir una cuenta y la cuenta debe existir. Solo administradores. Responde igual que la lectura.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+Un teléfono dice dónde está su persona. Envía una posición (`latitude`, `longitude`, `accuracyM`). O envía la zona que informa su propia geovalla: `zone` es un id de zona o `not_home`. Puede añadir `battery` y `source`. La persona es aquella a la que está vinculada la cuenta del llamante; `person` nombra a otra y necesita `presence.write`. La posición se calcula en la caja: la zona más pequeña que la contiene, o `not_home`. Una medición peor de 200 m podría caer a uno u otro lado del borde de una zona. Responde `202` con `zoneChanged: false`. Deja la zona donde estaba.
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## Servicios
 

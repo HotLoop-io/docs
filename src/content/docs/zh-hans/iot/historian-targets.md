@@ -190,6 +190,10 @@ CREATE TABLE hotloop_history (
 - 401 或 403（它不认识的令牌，或没有写权限的令牌）属于目标停止，而不是拒绝：不会丢弃任何数据，令牌一旦正确，读数就会写入。
 - `useTls` 切换为 `https` 并校验证书；`insecureSkipVerify` 不校验。
 
+### 通过 chart
+
+部署可以指定自己的 InfluxDB，这样就不用有人去设置里添加。在 chart 中是 `historian.influx`：`address`（host:port）、`database`（bucket）、`org`，以及保存 API 令牌的 `existingSecret`。它默认开启，并像边缘发布器等待 broker 一样等待一个地址。启动时，HotLoop 会创建一个以 `historian.influx.id` 命名的目标。除非您修改，它就是 `influxdb`。如果目标已存在，HotLoop 会更新它。chart 所指定的地址、bucket、组织和令牌归 chart 所有。在设置中被人关闭的目标保持关闭。EmberNet App Store 的 Unified namespace 启动器会填入这些内容。它使用安装在 HotLoop 和 Grafana 旁边的 InfluxDB。这样历史数据就落在 Grafana 读取的地方。
+
 ## Kafka API（事件流）
 
 不是数据库，而是一条流。历史库保存的每一条读数都会进入一个 Kafka topic，如果您再给一个 topic，HotLoop 写入自己系统日志的每一行（报警、设备上线下线、配置更改）也会进入。它使用 Kafka API，所以 Apache Kafka、Redpanda 以及任何响应该协议的系统都能接收。同样的队列，同样从 HotLoop 自己的历史追平，同样是“停止运行的 broker 不会拖慢任何东西”，与其他所有目标一样。

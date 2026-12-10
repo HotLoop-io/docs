@@ -606,6 +606,8 @@ Las recetas son la cuarta: toda receta es una entidad `scene`, `scene.<id>`, cuy
 
 El sol es la quinta: `binary_sensor.sun_up`, `sensor.sun_elevation` y `sensor.sun_azimuth`, calculados cada segundo a partir de la latitud y la longitud del sitio, en el propio equipo. Se leen y no admiten servicios. Un sitio sin ubicación no los tiene, y los que quedan de cuando la tuvo aparecen como no disponibles e indican qué variables definir. Consulte [el sol](/es/iot/sun/).
 
+La presencia es la sexta: `person.<id>`, la zona en la que está un miembro del hogar, y `zone.<id>`, cuántos hay en ella, a partir de lo que informan sus teléfonos. Se leen y no admiten servicios. Véase [Presencia y el hogar](/es/iot/presence/).
+
 ## Entidades en todas partes
 
 ### El flujo en vivo

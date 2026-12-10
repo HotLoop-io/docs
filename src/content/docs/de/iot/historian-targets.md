@@ -190,6 +190,10 @@ Dasselbe Ziel spricht mit InfluxDB 2 und mit InfluxDB 3, über einfaches HTTP (`
 - Ein 401 oder 403 (ein Token, das es nicht kennt oder das nicht schreiben darf) ist das nicht erreichbare Ziel, keine Ablehnung: Nichts wird weggeworfen, und die Messungen gehen hinein, sobald das Token stimmt.
 - `useTls` schaltet auf `https` um und prüft das Zertifikat; `insecureSkipVerify` prüft es nicht.
 
+### Aus dem Chart
+
+Ein Deployment kann seine InfluxDB benennen, damit sie niemand in den Einstellungen hinzufügen muss. Im Chart ist das `historian.influx`: `address` (Host:Port), `database` (der Bucket), `org` und `existingSecret`, das den API-Token enthält. Es ist standardmäßig an und wartet auf eine Adresse, so wie der Edge-Publisher auf einen Broker wartet. Beim Start legt HotLoop ein Ziel mit dem Namen aus `historian.influx.id` an. Das ist `influxdb`, wenn Sie es nicht ändern. Existiert das Ziel schon, aktualisiert HotLoop es. Was das Chart benennt, Adresse, Bucket, Organisation und Token, gehört dem Chart. Ein Ziel, das jemand in den Einstellungen abgeschaltet hat, bleibt aus. Der Unified-namespace-Starter im EmberNet App Store füllt dies aus. Er nutzt die InfluxDB, die er neben HotLoop und Grafana installiert. So landet die Historie dort, wo Grafana sie liest.
+
 ## Kafka-API (Ereignisstrom)
 
 Keine Datenbank: ein Strom. Jede Messung, die der Historian speichert, geht in ein Kafka-Topic und, wenn Sie ein zweites Topic angeben, auch jede Zeile, die HotLoop in sein eigenes Systemprotokoll schreibt (Alarme, Geräte, die ausfallen oder wiederkommen, Konfigurationsänderungen). Es spricht die Kafka-API, also nehmen es Apache Kafka, Redpanda und alles andere, das dieses Protokoll beantwortet. Dieselbe Warteschlange, dasselbe Nachholen aus der eigenen Historie von HotLoop, dasselbe „ein nicht erreichbarer Broker bremst nichts aus“ wie bei jedem anderen Ziel.

@@ -190,6 +190,10 @@ La stessa destinazione parla con InfluxDB 2 e con InfluxDB 3, su semplice HTTP (
 - Un 401 o un 403 (un token che non conosce o che non può scrivere) è la destinazione non attiva, non un rifiuto: nulla viene buttato, e le letture entrano appena il token è giusto.
 - `useTls` passa a `https` e verifica il certificato; `insecureSkipVerify` non lo verifica.
 
+### Dal chart
+
+Un deployment può nominare il proprio InfluxDB perché nessuno lo aggiunga in Impostazioni. Nel chart è `historian.influx`: `address` (host:porta), `database` (il bucket), `org` ed `existingSecret`, che contiene il token API. È attivo di default e attende un indirizzo, come l'editore edge attende un broker. All'avvio HotLoop crea un target con il nome di `historian.influx.id`. È `influxdb` a meno che tu non lo cambi. Se il target esiste già, HotLoop lo aggiorna. Ciò che il chart nomina, indirizzo, bucket, organizzazione e token, è del chart. Un target disattivato in Impostazioni resta disattivato. Lo starter Unified namespace dell'App Store EmberNet li compila. Usa l'InfluxDB che installa accanto a HotLoop e Grafana. Così la storia arriva dove la legge Grafana.
+
 ## API Kafka (flusso di eventi)
 
 Non un database: un flusso. Ogni lettura che lo storico conserva va a un topic Kafka e, se gliene dà un secondo, anche ogni riga che HotLoop scrive nel proprio log di sistema (allarmi, dispositivi che si collegano e cadono, modifiche di configurazione). Parla l'API Kafka, quindi Apache Kafka, Redpanda e qualunque altro server che risponda a quel protocollo la accettano. Stessa coda, stesso allineamento dallo storico di HotLoop, stesso «un broker non attivo non rallenta nulla» di ogni altra destinazione.

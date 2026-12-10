@@ -178,6 +178,9 @@ Wer was hat. Ein Konto mit ausdrücklicher Berechtigungsliste hat genau das, was
 | `dashboards.write` | nein | nein | ja |
 | `energy.read` | ja | ja | ja |
 | `energy.write` | nein | nein | ja |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | ja | yes | ja |
 | `protocols.write` | nein | no | ja |
 | `protocols.console` | nein | no | ja |
@@ -347,6 +350,10 @@ Die Spalte Produkt nennt das kleinste HotLoop, das die Route hat: `all` ist IoT,
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ Die Kopfleiste: Laufzeitzähler, die Alarmübersicht, der Name der Anlage und we
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ Der Verbrauch eines Zählers über ein Fenster, `?meter=<id>`, das Fenster wie o
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 Dasselbe wie die Reihe, mit Zähler, benanntem Zeitraum und Schritt im Pfad, für einen Aufrufer, der nur einen Pfad angeben kann.
+
+## Anwesenheit
+
+Wo die Menschen des Haushalts sind. Ein Telefon meldet, wo seine Person ist, und die Entitäten `person.<id>` und `zone.<id>` folgen ihr, sodass eine Regel, ein Dashboard oder der Sprachassistent „Kim ist zu Hause“ wie jeden anderen Zustand liest. Das Modell, die Zonen und das, was ein Telefon sendet, stehen in [Anwesenheit und Haushalt](/de/iot/presence/). Koordinaten gibt es nur hier: Die Personen-Entitäten nennen die Zone und nichts Genaueres.
+
+### `GET /api/presence`
+
+Jede Person mit dem Ort, an den ihr Telefon sie zuletzt gestellt hat, und jede Zone. `presence.read`: Erwachsene und Administratoren, keine Kinder und keine Gäste.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+Ersetzt die eigenen Zonen des Haushalts. `home` wird aus dem Standort der Anlage mit einem Radius von 100 m erzeugt, bis sie hier neu gezeichnet wird. IDs bestehen aus Kleinbuchstaben, Ziffern und Unterstrichen; ein Radius reicht von 10 m bis 100 km. Nur Administratoren. Antwortet wie das Lesen.
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+Ersetzt den Haushalt. Eine Person kann mit einem HotLoop-Konto verknüpft werden, und nur dieses Konto darf für sie melden. Zwei Personen können kein Konto teilen, und das Konto muss existieren. Nur Administratoren. Antwortet wie das Lesen.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+Ein Telefon meldet, wo seine Person ist. Es sendet eine Position (`latitude`, `longitude`, `accuracyM`). Oder es sendet die Zone, die sein eigener Geofence meldet: `zone` ist eine Zonen-ID oder `not_home`. Es kann `battery` und `source` hinzufügen. Die Person ist die, mit der das Konto des Aufrufers verknüpft ist; `person` nennt eine andere und braucht `presence.write`. Eine Position wird auf der Box berechnet: die kleinste Zone, die sie enthält, oder `not_home`. Eine Messung, die schlechter als 200 m ist, könnte auf beiden Seiten der Zonengrenze liegen. Sie antwortet mit `202` und `zoneChanged: false`. Sie lässt die Zone, wie sie war.
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## Dienste
 

@@ -178,6 +178,9 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Edge Relay로 제
 | `dashboards.write` | 아니요 | 아니요 | 예 |
 | `energy.read` | 예 | 예 | 예 |
 | `energy.write` | 아니요 | 아니요 | 예 |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | 예 | 예 | 예 |
 | `protocols.write` | 아니요 | 아니요 | 예 |
 | `protocols.console` | 아니요 | 아니요 | 예 |
@@ -347,6 +350,10 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Edge Relay로 제
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ OPC UA 서버 로그인을 위해 사용자에 연결된 모든 X.509 인증서�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 계량기, 이름 있는 기간, 구간을 모두 경로에 담은 같은 시리즈로, 경로만 줄 수 있는 호출자를 위한 것입니다.
+
+## 재실 정보
+
+가구 구성원이 어디에 있는지입니다. 전화기가 자기 사람의 위치를 알리면 `person.<id>`와 `zone.<id>` 엔티티가 그것을 따르며, 규칙, 대시보드, 음성 어시스턴트가 "Kim은 집에 있음"을 다른 상태처럼 읽습니다. 모델, 구역, 전화기가 보내는 내용은 [재실 정보와 가구](/ko/iot/presence/)에 있습니다. 좌표는 여기에만 있습니다. 사람 엔티티는 구역만 알려 주고 그보다 세밀한 정보는 담지 않습니다.
+
+### `GET /api/presence`
+
+모든 사람과 전화기가 마지막으로 알려 준 위치, 그리고 모든 구역입니다. `presence.read`: 성인과 관리자만 가능하며 어린이와 손님은 불가합니다.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+가구 자체의 구역을 교체합니다. `home`은 여기서 다시 그리기 전까지 사이트 위치에서 반경 100 m로 만들어집니다. id는 소문자, 숫자, 밑줄이며, 반경은 10 m에서 100 km입니다. 관리자만 가능합니다. 응답은 조회와 같습니다.
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+가구를 교체합니다. 사람은 HotLoop 계정에 연결할 수 있으며, 그 계정만 그 사람을 대신해 보고할 수 있습니다. 두 사람이 계정을 공유할 수 없고 계정이 존재해야 합니다. 관리자만 가능합니다. 응답은 조회와 같습니다.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+전화기가 자기 사람의 위치를 알립니다. 위치(`latitude`, `longitude`, `accuracyM`)를 보내거나, 자체 지오펜스가 보고하는 구역을 보냅니다. `zone`은 구역 id 또는 `not_home`입니다. `battery`와 `source`를 덧붙일 수 있습니다. 대상은 호출자의 계정이 연결된 사람이며, `person`으로 다른 사람을 지정하려면 `presence.write`가 필요합니다. 위치는 박스에서 계산하며, 그것을 포함하는 가장 작은 구역 또는 `not_home`입니다. 200 m보다 나쁜 측위는 구역 경계의 어느 쪽에도 놓일 수 있습니다. 이 경우 `zoneChanged: false`와 함께 `202`로 응답하고, 구역은 그대로 둡니다.
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## 서비스
 

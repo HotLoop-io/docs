@@ -78,6 +78,7 @@ export const GLOBAL_RULES = [
 export const PAGES = [
   // ---- HotLoop IoT: the base every other HotLoop product carries ----
   { product: 'iot', group: 'The base', slug: 'iot/entities', repo: 'hotloop', file: 'docs/ENTITIES.md', title: 'Entities', description: 'The entity registry every automation, helper, script and screen is built on: ids that never change, domains, services and the API that reads them.' },
+  { product: 'iot', group: 'The base', slug: 'iot/presence', repo: 'hotloop', file: 'docs/PRESENCE.md', title: 'Presence and the Household', description: 'Person and zone entities that follow each phone, zones with a radius, household roles, and rules like when Kim comes home.' },
   { product: 'iot', group: 'The base', slug: 'iot/equipment', repo: 'hotloop', file: 'docs/EQUIPMENT.md', title: 'Plant tree', description: 'One ISA-95 tree of enterprise, site, area, line, cell, unit and equipment, plus labels, so rules and agents talk about the pump and not register 40001.' },
   { product: 'iot', group: 'The base', slug: 'iot/helpers', repo: 'hotloop', file: 'docs/HELPERS.md', title: 'Helpers', description: "The values a plant's people own, like a batch target or which shift is on: toggles, numbers, selects, text, counters, timers and schedules." },
   { product: 'iot', group: 'The base', slug: 'iot/logbook', repo: 'hotloop', file: 'docs/LOGBOOK.md', title: 'Logbook', description: 'State changes, writes, alarms, rule runs and config changes on one timeline for the plant, an area, or an entity. What happened right before is one list.' },

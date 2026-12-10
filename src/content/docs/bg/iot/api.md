@@ -178,6 +178,9 @@ HotLoop се доставя като IoT, Edge, Gateway и Edge Relay от ед�
 | `dashboards.write` | не | не | да |
 | `energy.read` | да | да | да |
 | `energy.write` | не | не | да |
+| `presence.read` | no | yes | yes |
+| `presence.report` | no | yes | yes |
+| `presence.write` | no | no | yes |
 | `protocols.read` | да | yes | да |
 | `protocols.write` | не | no | да |
 | `protocols.console` | не | no | да |
@@ -347,6 +350,10 @@ HotLoop се доставя като IoT, Edge, Gateway и Edge Relay от ед�
 | `GET` | `/api/energy/home/{period}` | `energy.read` | all |
 | `GET` | `/api/energy/series` | `energy.read` | all |
 | `GET` | `/api/energy/series/{meter}/{period}/{step}` | `energy.read` | all |
+| `GET` | `/api/presence` | `presence.read` | all |
+| `PUT` | `/api/presence/zones` | `presence.write` | all |
+| `PUT` | `/api/presence/persons` | `presence.write` | all |
+| `POST` | `/api/presence/report` | `presence.report` | all |
 | `POST` | `/api/services/{domain}/{service}` | `values.write`, `alarms.ack`, `helpers.write`, `scripts.run`, `recipes.apply` (in handler) | all |
 | `GET` | `/api/helpers` | `entities.read` | all |
 | `POST` | `/api/helpers` | `entities.write` | all |
@@ -649,7 +656,7 @@ Readiness. Пингва базата данни с бюджет от 5 секу�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.26.3"
+  "version": "4.27.1"
 }
 ```
 
@@ -1568,6 +1575,42 @@ SSID-тата на обекта с `enabled`, мрежата, в която са
 ### `GET /api/energy/series/{meter}/{period}/{step}`
 
 Същото като серията, с брояча, назования период и стъпката в пътя, за извикващ, който има само път за даване.
+
+## Присъствие
+
+Къде са хората от домакинството. Телефонът казва къде е неговият човек, а обектите `person.<id>` и `zone.<id>` го следват, така че правило, табло или гласовият асистент чете „Ким е вкъщи“ като всяко друго състояние. Моделът, зоните и това, което изпраща телефонът, са в [Присъствие и домакинство](/bg/iot/presence/). Координатите са само тук: обектите за хора казват зоната и нищо по-точно.
+
+### `GET /api/presence`
+
+Всеки човек с мястото, където телефонът му го е поставил последно, и всяка зона. `presence.read`: възрастни и администратори, не деца или гости.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim","position":{"zone":"home","latitude":41.4994,"longitude":-81.6945,"accuracyM":12,"battery":81,"source":"phone","at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}],"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120}]}
+```
+
+### `PUT /api/presence/zones`
+
+Замества собствените зони на домакинството. `home` се създава от местоположението на обекта с радиус 100 m, докато не бъде прерисувана тук. Идентификаторите са малки букви, цифри и долни черти; радиусът е от 10 m до 100 km. Само администратор. Отговаря като четенето.
+
+```json
+{"zones":[{"id":"home","name":"Home","latitude":41.4993,"longitude":-81.6944,"radiusM":120},{"id":"school","name":"School","latitude":41.51,"longitude":-81.70,"radiusM":150}]}
+```
+
+### `PUT /api/presence/persons`
+
+Замества домакинството. Човек може да бъде свързан с акаунт в HotLoop, който е единственият акаунт, който може да докладва за него. Двама души не могат да споделят акаунт и акаунтът трябва да съществува. Само администратор. Отговаря като четенето.
+
+```json
+{"persons":[{"id":"kim","name":"Kim","user":"kim"}]}
+```
+
+### `POST /api/presence/report`
+
+Телефонът казва къде е неговият човек. Изпраща позиция (`latitude`, `longitude`, `accuracyM`). Или изпраща зоната, която докладва собствената му геозона: `zone` е идентификатор на зона или `not_home`. Може да добави `battery` и `source`. Човекът е този, с когото е свързан акаунтът на извикващия; `person` назовава друг и изисква `presence.write`. Позицията се изчислява на устройството: най-малката зона, която я съдържа, или `not_home`. Измерване, по-лошо от 200 m, може да попадне от едната или от другата страна на ръба на зоната. Отговаря `202` със `zoneChanged: false`. Оставя зоната, каквато е била.
+
+```json
+{"person":"kim","position":{"zone":"home","accuracyM":12,"at":"2026-12-06T22:40:11Z","since":"2026-12-06T22:31:02Z"}}
+```
 
 ## Услуги
 

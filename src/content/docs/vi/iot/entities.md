@@ -606,6 +606,8 @@ Công thức là nền tảng thứ tư: mỗi công thức là một thực th�
 
 Mặt trời là nền tảng thứ năm: `binary_sensor.sun_up`, `sensor.sun_elevation` và `sensor.sun_azimuth`, được tính mỗi giây từ vĩ độ và kinh độ của địa điểm, ngay trên thiết bị. Chúng chỉ đọc và không nhận dịch vụ nào. Một địa điểm không có vị trí thì không có chúng, và những cái còn sót lại từ lúc nó có vị trí đọc là unavailable và cho biết phải đặt các biến nào. Xem [mặt trời](/vi/iot/sun/).
 
+Hiện diện là loại thứ sáu: `person.<id>`, vùng mà một thành viên hộ gia đình đang ở, và `zone.<id>`, có bao nhiêu người trong đó, từ những gì điện thoại của họ báo. Chúng chỉ đọc và không nhận dịch vụ nào. Xem [Hiện diện và hộ gia đình](/vi/iot/presence/).
+
 ## Thực thể ở mọi nơi khác
 
 ### Luồng trực tiếp
