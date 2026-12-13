@@ -1,77 +1,132 @@
 ---
-// Shown once, until the visitor picks, and again whenever they open Cookie settings from the footer. The
-// choice is stored where Analytics.astro reads it, and Analytics.astro is what acts on it. Every string comes
-// from the language catalogs, so the banner reads in the visitor's language.
+// The cookie bar (EU, UK, Switzerland and unknown countries only), the cookie icon (every page) and the Cookie settings panel, built to
+// Eric's plan "Cookie notice and country detection plan, Dec 13 2026". Every string comes from the language catalogs, so it reads in the
+// visitor's language. Analytics.astro drives all of it.
 import { forPage } from '../i18n/page';
 const { t } = forPage(Astro.url.pathname);
 ---
 
-<div class="cookie" data-cookie hidden role="region" aria-label={t('ck.settings')}
-     data-yes={t('ck.stateYes')} data-no={t('ck.stateNo')}>
-  <p>
-    {t('ck.text')} <span data-cookie-state></span>
-    <a href="https://hotloop.io/privacy/">{t('ck.policy')}</a>
-  </p>
-  <div class="actions">
-    <button type="button" class="btn" data-cookie-decline>{t('ck.decline')}</button>
-    <button type="button" class="btn primary" data-cookie-accept>{t('ck.accept')}</button>
+<div class="ck" data-ck data-on={t('ck.on')} data-off={t('ck.off')} data-live={t('ck.live')}>
+  <div class="ck-bar" data-ck-bar role="region" aria-label={t('ck.notice')} hidden>
+    <div class="ck-more" id="ck-more" data-ck-more hidden>
+      <p>{t('ck.moreA')} <a href="#" data-ck-open-settings>{t('ck.choose')}</a>. <Fragment set:html={t('ck.policyLine')} /></p>
+    </div>
+    <div class="ck-row">
+      <p class="ck-line">{t('ck.line')}</p>
+      <div class="ck-actions">
+        <div class="ck-pair">
+          <button type="button" class="ck-btn" data-ck-accept>{t('ck.accept')}</button>
+          <button type="button" class="ck-btn" data-ck-decline>{t('ck.decline')}</button>
+        </div>
+        <button type="button" class="ck-link" data-ck-more-btn aria-expanded="false" aria-controls="ck-more">{t('ck.more')}</button>
+      </div>
+    </div>
   </div>
+  <button type="button" class="ck-icon" data-ck-icon aria-label={t('ck.settings')} aria-haspopup="dialog" hidden>
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-4-4 4 4 0 0 1-4-4 2 2 0 0 0-2-2Zm-3 6.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm-2 6a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0Zm7 2a1.25 1.25 0 1 1 2.5 0 1.25 1.25 0 0 1-2.5 0Zm1.5-5a1 1 0 1 1 2 0 1 1 0 0 1-2 0Z"/></svg>
+    <span class="ck-pill" aria-hidden="true">{t('ck.settings')}</span>
+  </button>
+  <div class="ck-dialog" data-ck-dialog role="dialog" aria-modal="true" aria-labelledby="ck-title" hidden>
+    <h2 id="ck-title" tabindex="-1">{t('ck.settings')}</h2>
+    <p class="ck-pick">{t('ck.pick')}</p>
+    <div class="ck-item">
+      <div><strong>{t('ck.necessary')}</strong><span>{t('ck.necessaryNote')}</span></div>
+      <span class="ck-always">{t('ck.alwaysOn')}</span>
+    </div>
+    <div class="ck-item">
+      <div><strong id="ck-an">{t('ck.analytics')}</strong><span>{t('ck.analyticsNote')}</span></div>
+      <button type="button" class="ck-switch" role="switch" aria-checked="false" aria-labelledby="ck-an" data-ck-switch><span class="ck-knob"></span><span class="ck-switchtxt" data-ck-switchtxt>{t('ck.off')}</span></button>
+    </div>
+    <div class="ck-btns">
+      <button type="button" class="ck-btn" data-ck-accept-all>{t('ck.acceptAll')}</button>
+      <button type="button" class="ck-btn" data-ck-decline-all>{t('ck.declineAll')}</button>
+      <button type="button" class="ck-btn" data-ck-save>{t('ck.save')}</button>
+    </div>
+    <p class="ck-saved" data-ck-saved hidden>{t('ck.saved')}</p>
+    <button type="button" class="ck-close" data-ck-close>{t('ck.close')}</button>
+  </div>
+  <div class="ck-live" aria-live="polite" data-ck-live></div>
 </div>
 
-<style>
-  .cookie {
-    position: fixed; left: 50%; bottom: var(--hl-s4); transform: translateX(-50%); z-index: 60;
-    width: min(100% - 2 * var(--hl-s4), 720px);
-    display: grid; grid-template-columns: 1fr auto; gap: var(--hl-s4); align-items: center;
-    padding: var(--hl-s4) var(--hl-s5); border-radius: var(--hl-r-card);
-    background: var(--hl-card); border: 1px solid var(--hl-border); border-top: 4px solid var(--hl-orange); box-shadow: var(--hl-sh-2);
+<style is:global>
+  .ck { --ck-gap: 16px; }
+  .ck [hidden] { display: none !important; }
+  .ck button { font: inherit; }
+  /* The bar: fixed to the bottom, full width, never dims or locks the page. */
+  .ck-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    display: flex; flex-direction: column; max-height: 60vh;
+    background: var(--hl-card); color: var(--hl-ink); border-top: 1px solid rgba(128, 128, 128, 0.4); box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.12);
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateY(100%); transition: transform 200ms ease-out;
   }
-  .cookie[hidden] { display: none; }
-  .cookie p { font-size: var(--hl-fs-xs); color: var(--hl-ink-soft); margin: 0; }
-  .cookie [data-cookie-state] { color: var(--hl-ink); font-weight: 600; }
-  .cookie a { color: var(--hl-link); }
-  .actions { display: flex; gap: var(--hl-s2); }
-  .cookie .btn {
-    display: inline-flex; align-items: center; padding: 0.55em 1.2em; font-size: var(--hl-fs-xs); font-weight: 700; cursor: pointer;
-    border-radius: var(--hl-r-pill); border: 1px solid var(--hl-border); background: var(--hl-card); color: var(--hl-ink);
+  .ck-bar.ck-in { transform: translateY(0); }
+  .ck-more { overflow-y: auto; padding: 14px var(--ck-gap) 0; max-width: 1200px; margin: 0 auto; width: 100%; box-sizing: border-box; }
+  .ck-more p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--hl-ink); max-width: 80ch; }
+  .ck-more a { color: var(--hl-link); text-decoration: underline; }
+  .ck-row {
+    flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px 16px;
+    max-width: 1200px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 6px var(--ck-gap); min-height: 56px;
   }
-  .cookie .btn:hover { border-color: var(--hl-orange); }
-  .cookie .btn.primary { background: var(--hl-gradient); color: var(--hl-on-accent); border-color: transparent; }
-  @media (max-width: 640px) { .cookie { grid-template-columns: 1fr; } }
+  .ck-line { margin: 0; font-size: 16px; line-height: 1.4; color: var(--hl-ink); }
+  .ck-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+  .ck-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ck-btn {
+    min-height: 40px; padding: 0 20px; border-radius: 8px; border: 2px solid var(--hl-ink); background: var(--hl-ink); color: var(--hl-bg);
+    font-size: 15px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .ck-btn:hover { filter: brightness(1.12); }
+  .ck-link { min-height: 40px; padding: 0 8px; background: none; border: 0; color: var(--hl-link); text-decoration: underline; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .ck button:focus-visible, .ck a:focus-visible, .ck h2:focus-visible { outline: 2px solid var(--hl-link); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .ck-row { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px var(--ck-gap); }
+    .ck-line { font-size: 16px; }
+    .ck-actions { width: 100%; }
+    .ck-pair { flex: 2 1 0; }
+    .ck-actions .ck-btn, .ck-actions .ck-link { min-height: 44px; padding: 0 6px; }
+    .ck-actions .ck-link { flex: 1 1 0; }
+  }
+  /* The icon: every page, every country, bottom-left. */
+  .ck-icon {
+    position: fixed; left: 16px; bottom: 16px; z-index: 50; height: 48px; min-width: 48px; padding: 0 12px; box-sizing: border-box;
+    display: inline-flex; align-items: center; gap: 0; border-radius: 24px; cursor: pointer;
+    background: #1A1A1A; color: #fff; border: 1px solid rgba(255, 255, 255, 0.55); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+  .ck-icon svg { flex: 0 0 24px; }
+  .ck-pill { max-width: 0; overflow: hidden; white-space: nowrap; font-size: 14px; font-weight: 600; transition: max-width 200ms ease, margin 200ms ease; }
+  .ck-icon:hover .ck-pill, .ck-icon:focus-visible .ck-pill { max-width: 140px; margin-left: 8px; }
+  .ck-icon:focus-visible { outline: 2px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 4px #1A1A1A, 0 2px 10px rgba(0, 0, 0, 0.3); }
+  @media (max-width: 640px) { .ck-icon { left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); } }
+  /* The panel: a card above the icon, a bottom sheet on a phone. */
+  .ck-dialog {
+    position: fixed; left: 16px; bottom: 72px; z-index: 70; width: 360px; max-width: calc(100vw - 32px); max-height: 80vh; overflow-y: auto; box-sizing: border-box;
+    background: var(--hl-card); color: var(--hl-ink); border: 1px solid rgba(128, 128, 128, 0.4); border-radius: 14px; box-shadow: 0 10px 36px rgba(0, 0, 0, 0.3); padding: 18px;
+  }
+  .ck-dialog h2 { margin: 0 28px 6px 0; font-size: 20px; line-height: 1.25; color: var(--hl-ink); }
+  .ck-dialog h2:focus { outline: none; }
+  .ck-pick { margin: 0 0 12px; font-size: 15px; line-height: 1.45; color: var(--hl-ink); }
+  .ck-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-top: 1px solid rgba(128, 128, 128, 0.4); }
+  .ck-item div { display: grid; gap: 2px; font-size: 14px; line-height: 1.35; }
+  .ck-item span { color: var(--hl-ink-soft); }
+  .ck-always { font-size: 14px; font-weight: 700; color: var(--hl-ink) !important; white-space: nowrap; }
+  .ck-switch {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; background: none; border: 0; cursor: pointer; color: var(--hl-ink); font-size: 14px; font-weight: 700;
+  }
+  .ck-knob { position: relative; width: 44px; height: 26px; border-radius: 13px; background: #8A8880; transition: background 150ms; flex: 0 0 44px; }
+  .ck-knob::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform 150ms; }
+  .ck-switch[aria-checked="true"] .ck-knob { background: var(--hl-ink); }
+  .ck-switch[aria-checked="true"] .ck-knob::after { transform: translateX(18px); }
+  .ck-switchtxt { min-width: 24px; text-align: left; }
+  .ck-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+  .ck-btns .ck-btn { padding: 0 6px; min-height: 44px; font-size: 14px; white-space: normal; }
+  .ck-saved { margin: 10px 0 0; font-size: 14px; font-weight: 700; color: var(--hl-ink); }
+  .ck-close { position: absolute; top: 10px; right: 10px; min-height: 36px; padding: 0 8px; background: none; border: 0; color: var(--hl-link); text-decoration: underline; font-size: 14px; font-weight: 600; cursor: pointer; }
+  @media (max-width: 640px) {
+    .ck-dialog { left: 0; right: 0; bottom: 0; width: auto; max-width: none; max-height: 80vh; border-radius: 16px 16px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  }
+  .ck-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (prefers-reduced-motion: reduce) {
+    .ck-bar, .ck-pill, .ck-knob, .ck-knob::after { transition: none; }
+  }
 </style>
 
-<script>
-  const KEY = 'hl-cookie-consent';
-  const read = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
-
-  function show(el: HTMLElement) {
-    const seen = read();
-    const state = el.querySelector<HTMLElement>('[data-cookie-state]');
-    if (state) state.textContent = seen ? (seen === 'accepted' ? el.dataset.yes : el.dataset.no) ?? '' : '';
-    el.hidden = false;
-    el.querySelector<HTMLButtonElement>(seen === 'accepted' ? '[data-cookie-decline]' : '[data-cookie-accept]')?.focus();
-  }
-
-  function init() {
-    const el = document.querySelector<HTMLElement>('[data-cookie]');
-    if (!el) return;
-    if (!el.dataset.bound) {
-      el.dataset.bound = '1';
-      if (!read()) show(el);
-      const pick = (v: string) => {
-        try { localStorage.setItem(KEY, v); } catch { /* nothing to persist to */ }
-        el.hidden = true;
-        (window as unknown as { __hlConsent?: (v: string) => void }).__hlConsent?.(v);
-      };
-      el.querySelector('[data-cookie-accept]')?.addEventListener('click', () => pick('accepted'));
-      el.querySelector('[data-cookie-decline]')?.addEventListener('click', () => pick('declined'));
-    }
-    document.querySelectorAll<HTMLButtonElement>('[data-cookie-settings]').forEach((b) => {
-      if (b.dataset.bound) return;
-      b.dataset.bound = '1';
-      b.addEventListener('click', () => show(el));
-    });
-  }
-  init();
-  document.addEventListener('astro:page-load', init);
-</script>
