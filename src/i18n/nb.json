@@ -78,5 +78,10 @@
   "ck.policy": "Personvernerklæring",
   "ck.settings": "Innstillinger for informasjonskapsler",
   "ck.stateYes": "Ditt nåværende valg: godtatt.",
-  "ck.stateNo": "Ditt nåværende valg: avslått."
+  "ck.stateNo": "Ditt nåværende valg: avslått.",
+  "ck.line": "Vi bruker informasjonskapsler for å gjøre dette nettstedet bedre.",
+  "ck.more": "Mer informasjon",
+  "ck.less": "Mindre informasjon",
+  "ck.declines": "Hvis du avslår, lastes ingen av dem, og ingen analyse-informasjonskapsel settes.",
+  "ck.stateOut": "Der du er, kjører de til du trykker Avslå."
 }

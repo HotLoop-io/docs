@@ -78,5 +78,10 @@
   "ck.policy": "隐私政策",
   "ck.settings": "Cookie 设置",
   "ck.stateYes": "你当前的选择：已接受。",
-  "ck.stateNo": "你当前的选择：已拒绝。"
+  "ck.stateNo": "你当前的选择：已拒绝。",
+  "ck.line": "我们使用 Cookie 让本网站更好用。",
+  "ck.more": "更多信息",
+  "ck.less": "收起信息",
+  "ck.declines": "点击“拒绝”后，两者都不会加载，也不会设置分析 Cookie。",
+  "ck.stateOut": "在你所在的地区，两者会一直运行，直到你点击“拒绝”。"
 }

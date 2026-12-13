@@ -78,5 +78,10 @@
   "ck.policy": "Datenschutzerklärung",
   "ck.settings": "Cookie-Einstellungen",
   "ck.stateYes": "Ihre aktuelle Wahl: akzeptiert.",
-  "ck.stateNo": "Ihre aktuelle Wahl: abgelehnt."
+  "ck.stateNo": "Ihre aktuelle Wahl: abgelehnt.",
+  "ck.line": "Wir verwenden Cookies, um diese Website besser zu machen.",
+  "ck.more": "Weitere Informationen",
+  "ck.less": "Weniger Informationen",
+  "ck.declines": "Bei Ablehnen lädt keines der beiden, und es wird kein Analyse-Cookie gesetzt.",
+  "ck.stateOut": "Wo Sie sich befinden, laufen sie, bis Sie auf Ablehnen klicken."
 }

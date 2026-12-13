@@ -78,5 +78,10 @@
   "ck.policy": "Chính sách quyền riêng tư",
   "ck.settings": "Cài đặt cookie",
   "ck.stateYes": "Lựa chọn hiện tại của bạn: đã chấp nhận.",
-  "ck.stateNo": "Lựa chọn hiện tại của bạn: đã từ chối."
+  "ck.stateNo": "Lựa chọn hiện tại của bạn: đã từ chối.",
+  "ck.line": "Chúng tôi dùng cookie để làm cho trang này tốt hơn.",
+  "ck.more": "Thông tin thêm",
+  "ck.less": "Ít thông tin hơn",
+  "ck.declines": "Nếu bạn từ chối, cả hai đều không tải và không có cookie phân tích nào được đặt.",
+  "ck.stateOut": "Ở nơi bạn đang ở, chúng chạy cho đến khi bạn bấm Từ chối."
 }

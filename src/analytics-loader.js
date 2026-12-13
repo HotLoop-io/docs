@@ -12,7 +12,31 @@
   var GA_ID = 'G-SSMX2FKNJE';
   var CLARITY_ID = 'zjwibbr2ia';
   var KEY = 'hl-cookie-consent';
-  function choice() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  // Where the cookie bar shows: the EU, the UK, Switzerland and the rest of the EEA. Nothing in front of this site says
+  // where a visitor is (it is static files with no geo header), so the browser's own time zone decides. A time zone that
+  // is missing, blocked or plain UTC counts as inside, so a visitor we cannot place still gets the bar.
+  var IN = ('Europe/Vienna Europe/Brussels Europe/Sofia Europe/Zagreb Asia/Nicosia Europe/Nicosia Europe/Prague  ' +
+    'Europe/Copenhagen Europe/Tallinn Europe/Helsinki Europe/Mariehamn Europe/Paris Europe/Berlin Europe/Busingen  ' +
+    'Europe/Athens Europe/Budapest Europe/Dublin Europe/Rome Europe/Riga Europe/Vilnius Europe/Luxembourg  ' +
+    'Europe/Malta Europe/Amsterdam Europe/Warsaw Europe/Lisbon Atlantic/Madeira Atlantic/Azores Europe/Bucharest  ' +
+    'Europe/Bratislava Europe/Ljubljana Europe/Madrid Atlantic/Canary Africa/Ceuta Europe/Stockholm Atlantic/Reykjavik  ' +
+    'Europe/Oslo Arctic/Longyearbyen Europe/Vaduz Europe/London Europe/Belfast Europe/Jersey Europe/Guernsey  ' +
+    'Europe/Isle_of_Man Europe/Zurich GB Eire Portugal').split(/\s+/);
+  function inScope() {
+    var tz = '';
+    try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { tz = ''; }
+    if (!tz || tz === 'UTC' || tz === 'Etc/UTC' || tz === 'GMT' || tz === 'Etc/GMT') return true;
+    return IN.indexOf(tz) !== -1;
+  }
+  window.__hlCkIn = inScope;
+  // The visitor's answer, or, outside those countries and with no answer yet, an implied yes: there the bar never
+  // shows, so analytics runs until the visitor presses Decline in Cookie settings.
+  function choice() {
+    var v = null;
+    try { v = localStorage.getItem(KEY); } catch (e) { v = null; }
+    if (v) return v;
+    return inScope() ? null : 'accepted';
+  }
   function grant() { window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' }); }
   function load() {
     if (window.__hlAnalytics || choice() !== 'accepted') return;

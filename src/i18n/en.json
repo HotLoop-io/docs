@@ -78,5 +78,10 @@
   "ck.policy": "Privacy policy",
   "ck.settings": "Cookie settings",
   "ck.stateYes": "Your current choice: accepted.",
-  "ck.stateNo": "Your current choice: declined."
+  "ck.stateNo": "Your current choice: declined.",
+  "ck.line": "We use cookies to make this site better.",
+  "ck.more": "More information",
+  "ck.less": "Less information",
+  "ck.declines": "Decline and neither one loads, and no analytics cookie is set.",
+  "ck.stateOut": "Where you are, they run until you hit Decline."
 }

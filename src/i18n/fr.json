@@ -78,5 +78,10 @@
   "ck.policy": "Politique de confidentialité",
   "ck.settings": "Paramètres des cookies",
   "ck.stateYes": "Votre choix actuel : accepté.",
-  "ck.stateNo": "Votre choix actuel : refusé."
+  "ck.stateNo": "Votre choix actuel : refusé.",
+  "ck.line": "Nous utilisons des cookies pour améliorer ce site.",
+  "ck.more": "Plus d'informations",
+  "ck.less": "Moins d'informations",
+  "ck.declines": "Si vous refusez, aucun des deux ne se charge et aucun cookie d'analyse n'est déposé.",
+  "ck.stateOut": "Là où vous êtes, ils fonctionnent jusqu'à ce que vous cliquiez sur Refuser."
 }

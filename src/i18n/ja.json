@@ -78,5 +78,10 @@
   "ck.policy": "プライバシーポリシー",
   "ck.settings": "Cookie の設定",
   "ck.stateYes": "現在の選択: 同意済み。",
-  "ck.stateNo": "現在の選択: 拒否済み。"
+  "ck.stateNo": "現在の選択: 拒否済み。",
+  "ck.line": "このサイトをより良くするために Cookie を使っています。",
+  "ck.more": "詳しい情報",
+  "ck.less": "情報を閉じる",
+  "ck.declines": "拒否すると、どちらも読み込まれず、分析用の Cookie も設定されません。",
+  "ck.stateOut": "お住まいの地域では、拒否を押すまでどちらも動作します。"
 }
