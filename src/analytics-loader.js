@@ -127,6 +127,8 @@
     function reserve() {
       var h = barOn ? bar.offsetHeight : 0;
       document.body.style.paddingBottom = h ? h + 'px' : '';
+      // For a page whose layout wrapper holds the height (Docusaurus), the same room as a variable the site's CSS can use.
+      if (h) document.documentElement.style.setProperty('--ck-h', h + 'px'); else document.documentElement.style.removeProperty('--ck-h');
     }
     function showBar(on) {
       if (on === barOn) return;
@@ -209,11 +211,7 @@
       });
       bar.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !more.hidden) expand(false); });
     }
-    document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
-      if (b.dataset.ckBound) return;
-      b.dataset.ckBound = '1';
-      b.addEventListener('click', function () { openDialog(b); });
-    });
+    ui.open = openDialog;
     render();
   }
 
@@ -230,7 +228,15 @@
     if (ui) ui.refresh();
   }
   if (choice() && !held) { if (clarityOk()) clarityIdle(); } else lookup(afterLookup);
+  // The Cookie settings link in a footer, on any framework: one listener on the document, so a page that is swapped in still works.
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-cookie-settings]') : null;
+    if (!b || !ui || !ui.open) return;
+    e.preventDefault();
+    ui.open(b);
+  });
   function ready() { bind(); }
+  window.__ckBind = ready;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready); else ready();
   document.addEventListener('astro:page-load', ready);
 })();
