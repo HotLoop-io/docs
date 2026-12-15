@@ -18,7 +18,7 @@ What is new since 4.19.1: the charts have a `hostNetwork` setting.
 
 ## hostNetwork
 
-Every HotLoop chart with a pod (the Gateway, IoT and Edge charts and the Edge Relay's) takes `hostNetwork: true`. It is off by default, and with it off the chart renders exactly what 4.19.1's did.
+Every HotLoop chart with a pod (the Gateway, IoT and Edge charts and the Relay's) takes `hostNetwork: true`. It is off by default, and with it off the chart renders exactly what 4.19.1's did.
 
 - **What it is for.** A pod that has to hear what its node hears: UDP multicast on the node's loopback (a PLC runtime on the same box publishing OPC UA PubSub to a multicast group over loopback), or a second network card. A pod network never carries either.
 - **What it does.** The Deployment gets `hostNetwork: true` and `dnsPolicy: ClusterFirstWithHostNet`, so the cluster's DNS names keep resolving.
@@ -71,7 +71,7 @@ This touches a driver plants run, so plainly: the OPC UA driver asked for 200 no
 - **It is at least once.** A reading can arrive twice after an outage, because the catch-up overlaps what already went out on purpose. `deviceId`, `tag` and `ts` name a duplicate. Events are the live feed and have no history to catch up from, so one produced while the broker is away is lost, and the target's status counts it.
 - **A broker that vanishes mid write.** The target goes down within 25 seconds and the readings in that write are owed, instead of staying up with its queue overflowing.
 - **A topic made a moment ago.** The first look at a topic that was just made, by you or by the target's own last try, waits for it to exist and have a leader instead of reporting the target down.
-- **What it costs.** About 5 MiB on the binary of every product with a database. The Edge Relay has no historian targets and doesn't carry it. The client is franz-go, credited in `NOTICE`.
+- **What it costs.** About 5 MiB on the binary of every product with a database. The Relay has no historian targets and doesn't carry it. The client is franz-go, credited in `NOTICE`.
 - **Upgrading.** Migration 0026 adds an `options` column to the historian targets, empty for every target that exists. Nothing changes for them. [Historian targets](/iot/historian-targets/#kafka-api-event-stream) has the record formats and what is and isn't proven.
 
 ### OPC UA PubSub over UADP

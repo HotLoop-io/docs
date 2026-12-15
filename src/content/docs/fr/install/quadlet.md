@@ -12,7 +12,7 @@ Pas de Docker, et pas de `podman run` isolé depuis un shell qui meurt avec la s
 | `iot/` | HotLoop IoT, avec PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, avec TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, avec TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| ce répertoire | HotLoop Edge Relay, sans base de données | `ghcr.io/hotloop-io/hotloop-edge-relay` |
+| ce répertoire | HotLoop Relay, sans base de données | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [La page des produits](/fr/products/) indique celui qu'il vous faut.
 
@@ -30,7 +30,7 @@ Chaque répertoire contient les mêmes unités et un script :
 
 Trois secrets Podman contiennent ce qui n'a pas sa place dans un fichier : `hotloop-db-password`, `hotloop-secret-key` (chiffre les mots de passe des appareils dans la base ; gardez-en une copie hors de la machine) et `hotloop-admin-password-hash` (le hash bcrypt du mot de passe du premier administrateur, jamais le mot de passe).
 
-**Podman 5.0 ou plus récent.** Raspberry Pi OS Bookworm fournit Podman 4.3, qui n'a aucun Quadlet : utilisez Raspberry Pi OS Trixie (Podman 5.4) ou plus récent. Les mises à jour décrites ci-dessous ont été exécutées sur Podman 6.1.3 ; l'unité de l'Edge Relay, qui partage les mêmes clés, sur 4.9.3. Et placez le volume de la base sur un SSD USB, pas sur la carte SD. L'historique écrit toute la journée, et les cartes SD meurent exactement de cela.
+**Podman 5.0 ou plus récent.** Raspberry Pi OS Bookworm fournit Podman 4.3, qui n'a aucun Quadlet : utilisez Raspberry Pi OS Trixie (Podman 5.4) ou plus récent. Les mises à jour décrites ci-dessous ont été exécutées sur Podman 6.1.3 ; l'unité du Relay, qui partage les mêmes clés, sur 4.9.3. Et placez le volume de la base sur un SSD USB, pas sur la carte SD. L'historique écrit toute la journée, et les cartes SD meurent exactement de cela.
 
 ### Pourquoi tous les produits utilisent les mêmes noms
 
@@ -98,27 +98,27 @@ PostgreSQL simple sur Edge ou le Gateway, c'est l'unité TimescaleDB avec `Envir
 
 `iot/sqlite/hotloop.container` et son volume ont été exécutés sans privilèges sur Podman 4.9.3 sous systemd (`systemctl --user`) à partir des fichiers validés, modifiés seulement pour les noms, le port, l'image (construite depuis le même arbre) et le répertoire d'exécution dont un gestionnaire utilisateur a besoin. L'unité est montée saine, `/healthz` et `/readyz` ont répondu 200, l'administrateur s'est connecté à partir du secret de hash, `/api/status` a répondu, `hotloop.db`, `hotloop.db-wal` et `hotloop.db-shm` sont apparus sur le volume, et un redémarrage n'a appliqué aucune migration et a reconnecté l'administrateur. Les unités `sqlite/` d'Edge et du Gateway sont le même fichier à l'image et à la rétention par défaut près, et ont été exécutées sous systemd en root sur un vrai Pi, sur du matériel réel (2026-11-17).
 
-## Edge Relay
+## Relay
 
-- **`edge-relay-hold.conf`** : optionnel : suspend les mises à jour d'image jusqu'à ce qu'un opérateur les approuve. Un fichier complémentaire systemd, qui ne fait pas partie d'une installation par défaut.
-- **`edge-relay.container`**, le service lui-même. Les étapes d'installation complètes sont dans le commentaire de son propre en-tête ; lisez-le avant de copier quoi que ce soit.
-- **`edge-relay-data.volume`**, un volume Podman nommé pour la file de transfert, afin que les lectures en tampon survivent à un redémarrage du conteneur. Podman le crée automatiquement au premier démarrage du service.
-- **`devices.example.json`**, un point de départ pour le fichier des appareils. Copiez-le vers `/etc/edge-relay/devices.json` et modifiez-le pour les appareils réels de ce site ; voir [la référence du Edge Relay](/fr/edge-relay/reference/) pour le format complet.
+- **`relay-hold.conf`** : optionnel : suspend les mises à jour d'image jusqu'à ce qu'un opérateur les approuve. Un fichier complémentaire systemd, qui ne fait pas partie d'une installation par défaut.
+- **`relay.container`**, le service lui-même. Les étapes d'installation complètes sont dans le commentaire de son propre en-tête ; lisez-le avant de copier quoi que ce soit.
+- **`relay-data.volume`**, un volume Podman nommé pour la file de transfert, afin que les lectures en tampon survivent à un redémarrage du conteneur. Podman le crée automatiquement au premier démarrage du service.
+- **`devices.example.json`**, un point de départ pour le fichier des appareils. Copiez-le vers `/etc/relay/devices.json` et modifiez-le pour les appareils réels de ce site ; voir [la référence du Relay](/fr/relay/reference/) pour le format complet.
 
 ### Démarrage rapide
 
 ```sh
-sudo mkdir -p /etc/containers/systemd /etc/edge-relay
-sudo cp edge-relay.container edge-relay-data.volume /etc/containers/systemd/
-sudo cp devices.example.json /etc/edge-relay/devices.json   # then edit it
-sudo "$EDITOR" /etc/containers/systemd/edge-relay.container  # broker, group, node
+sudo mkdir -p /etc/containers/systemd /etc/relay
+sudo cp relay.container relay-data.volume /etc/containers/systemd/
+sudo cp devices.example.json /etc/relay/devices.json   # then edit it
+sudo "$EDITOR" /etc/containers/systemd/relay.container  # broker, group, node
 
 # Skip this if the broker takes anonymous connections.
-printf '%s' 'your-broker-password' | sudo podman secret create edge-relay-broker-password -
+printf '%s' 'your-broker-password' | sudo podman secret create relay-broker-password -
 
 sudo systemctl daemon-reload
-sudo systemctl start edge-relay.service
-sudo systemctl status edge-relay.service
+sudo systemctl start relay.service
+sudo systemctl status relay.service
 curl localhost:8081/status
 ```
 
@@ -128,10 +128,10 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Si une nouvelle image ne passe pas son contrôle de santé, Podman remet l'ancienne. La liste de flotte du Gateway affiche la version et le digest d'image de chaque relais et consigne chaque changement. Pour suspendre les mises à jour jusqu'à l'approbation d'un administrateur sur le Gateway, installez `edge-relay-hold.conf` comme l'indique le commentaire en tête de ce fichier, et désactivez le minuteur. Tout ce que cela fait, et ce qu'il ne peut pas faire, est dans [la référence du Edge Relay](/fr/edge-relay/reference/#mettre-à-jour-un-relay).
+Si une nouvelle image ne passe pas son contrôle de santé, Podman remet l'ancienne. La liste de flotte du Gateway affiche la version et le digest d'image de chaque relais et consigne chaque changement. Pour suspendre les mises à jour jusqu'à l'approbation d'un administrateur sur le Gateway, installez `relay-hold.conf` comme l'indique le commentaire en tête de ce fichier, et désactivez le minuteur. Tout ce que cela fait, et ce qu'il ne peut pas faire, est dans [la référence du Relay](/fr/relay/reference/#mettre-à-jour-un-relay).
 
-Pour prendre en compte une modification du fichier local : modifiez-le, puis `sudo systemctl restart edge-relay.service`. Le relais lit ce fichier au démarrage et ne le surveille pas.
+Pour prendre en compte une modification du fichier local : modifiez-le, puis `sudo systemctl restart relay.service`. Le relais lit ce fichier au démarrage et ne le surveille pas.
 
-Un fichier d'appareils poussé par le Gateway n'a besoin de rien de tout cela : il s'applique en direct, sans redémarrage. Il ne peut pas être écrit dans `/etc/edge-relay/devices.json` (monté `:ro` sur une racine en lecture seule), donc il va sur le volume de données sous `/data/pushed-devices.json`, et tant qu'il existe, c'est celui que le relais exécute et dont il démarre. Vos modifications du fichier local restent sans effet jusqu'à ce que vous effaciez ce qui a été poussé : `DELETE /api/fleet/{id}/config` sur le Gateway pendant que le relais tourne, et il revient aussitôt au fichier local. Le journal indique quel fichier est utilisé, vérifiez-le avant de douter de votre JSON.
+Un fichier d'appareils poussé par le Gateway n'a besoin de rien de tout cela : il s'applique en direct, sans redémarrage. Il ne peut pas être écrit dans `/etc/relay/devices.json` (monté `:ro` sur une racine en lecture seule), donc il va sur le volume de données sous `/data/pushed-devices.json`, et tant qu'il existe, c'est celui que le relais exécute et dont il démarre. Vos modifications du fichier local restent sans effet jusqu'à ce que vous effaciez ce qui a été poussé : `DELETE /api/fleet/{id}/config` sur le Gateway pendant que le relais tourne, et il revient aussitôt au fichier local. Le journal indique quel fichier est utilisé, vérifiez-le avant de douter de votre JSON.
 
 Vérifié avec le vrai binaire `quadlet` (`/usr/libexec/podman/quadlet -dryrun` de `podman-5.8.6`) : les deux unités s'analysent sans erreur et génèrent l'appel `podman run` attendu, avec la dépendance du volume et le secret branchés automatiquement.

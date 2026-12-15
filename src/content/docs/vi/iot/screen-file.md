@@ -5,7 +5,7 @@ description: "Xuất một màn hình Glass ra tệp và nhập vào bản cài 
 
 Một màn hình là của khách hàng, và nó di chuyển dưới dạng một tệp. Xuất một màn hình Glass từ một bản cài đặt, nhập vào bản khác, và không có gì của nó nằm trong mã của HotLoop: không phải bố cục, không phải tên tag, không phải văn bản. Cùng một tệp chạy được trong HotLoop IoT, Edge và Gateway, vì chúng chạy một bộ màn hình Glass chung ([HotLoop Glass](/vi/iot/dashboards/)).
 
-Edge Relay không có giao diện và không có màn hình. Các màn hình Glass của Flow là một phần của các flow của nó, vốn có phần Nhập và Xuất riêng. Với HotLoop for CODESYS, các màn hình là của Edge.
+Relay không có giao diện và không có màn hình. Các màn hình Glass của Flow là một phần của các flow của nó, vốn có phần Nhập và Xuất riêng. Với HotLoop for CODESYS, các màn hình là của Edge.
 
 ## Cách dùng
 

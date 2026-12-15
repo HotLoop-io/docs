@@ -1,6 +1,6 @@
 ---
 title: "HotLoop 문서"
-description: "모든 HotLoop 제품의 문서: IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS, Transmitter의 설치와 사용법."
+description: "모든 HotLoop 제품의 문서: IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS, Transmitter의 설치와 사용법."
 template: splash
 editUrl: false
 hero:
@@ -23,7 +23,7 @@ import LatestReleases from '../../../components/LatestReleases.astro';
 
 ## 제품군
 
-HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 성장하는 네 가지(IoT, Edge, Gateway, Edge Relay)에, 로직 연결을 맡는 Flow, 워크플로를 맡는 Cascade, PLC 자체 화면을 위한 HotLoop for CODESYS, PLC 값을 네트워크로 내보내는 Transmitter가 더해집니다. 다섯 개의 릴리스 라인으로 출시되므로 각 라인마다 고유한 버전이 있습니다. 사이드바의 각 섹션에는 그 제품이 제공하는 것만 표시되고, 상위 제품은 하위 제품에서 이어받는 페이지로 연결됩니다.
+HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 성장하는 네 가지(IoT, Edge, Gateway, Relay)에, 로직 연결을 맡는 Flow, 워크플로를 맡는 Cascade, PLC 자체 화면을 위한 HotLoop for CODESYS, PLC 값을 네트워크로 내보내는 Transmitter가 더해집니다. 다섯 개의 릴리스 라인으로 출시되므로 각 라인마다 고유한 버전이 있습니다. 사이드바의 각 섹션에는 그 제품이 제공하는 것만 표시되고, 상위 제품은 하위 제품에서 이어받는 페이지로 연결됩니다.
 
 <ProductPicker />
 
@@ -37,7 +37,7 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
   <LinkCard title="사이트 연결" description="장비군 관리, 다중 사이트 집계, 예약 보고서." href="/ko/gateway/overview/" />
   <LinkCard title="Flow에서 로직 구성" description="Go 런타임에서 Node-RED 플로를 실행합니다." href="/ko/flow/quick-start/" />
   <LinkCard title="Cascade로 업무 워크플로 자동화" description="알람과 일정이 체크포인트가 있는 워크플로가 됩니다." href="/ko/cascade/running/" />
-  <LinkCard title="소형 장비에서 전달" description="수집하고, Sparkplug B로 전달하고, 업링크가 끊기면 버퍼링합니다." href="/ko/edge-relay/overview/" />
+  <LinkCard title="소형 장비에서 전달" description="수집하고, Sparkplug B로 전달하고, 업링크가 끊기면 버퍼링합니다." href="/ko/relay/overview/" />
   <LinkCard title="CODESYS PLC에 화면 추가" description="CODESYS에 아무것도 설치하지 않고 런타임 곁에서 화면, 알람, 이력을 제공합니다." href="/ko/codesys/overview/" />
   <LinkCard title="PLC 내부에서 게시" description="프로젝트의 CODESYS 라이브러리에서 UDP로 보내는 OPC UA PubSub." href="/ko/transmitter/overview/" />
 </CardGrid>
@@ -57,5 +57,5 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
 - [HotLoop 설치](/ko/install/), 두 가지 시작 방법: k3s 위의 Helm 또는 장비의 Podman Quadlet.
 - [쓰기 관문](/ko/gateway/write-gate/), 실제 공장이 이 모든 것을 보기 전에 읽어야 할 한 페이지.
 - [:stable 자동 업데이트](/ko/install/auto-update/), 릴리스가 시작되지 않을 때 장비가 하는 일.
-- 각 제품의 방향: IoT, Edge, Gateway, Edge Relay의 [HotLoop 로드맵](/ko/roadmap/), [Flow 로드맵](/ko/flow/roadmap/), [Cascade 로드맵](/ko/cascade/roadmap/), [HotLoop for CODESYS 로드맵](/ko/codesys/roadmap/), [Transmitter 로드맵](/ko/transmitter/roadmap/).
+- 각 제품의 방향: IoT, Edge, Gateway, Relay의 [HotLoop 로드맵](/ko/roadmap/), [Flow 로드맵](/ko/flow/roadmap/), [Cascade 로드맵](/ko/cascade/roadmap/), [HotLoop for CODESYS 로드맵](/ko/codesys/roadmap/), [Transmitter 로드맵](/ko/transmitter/roadmap/).
 - [기업에서 HotLoop 사용하기](/ko/business/), 장비가 회사 소유인 경우.

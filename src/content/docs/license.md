@@ -22,7 +22,7 @@ Four years after a version of a HotLoop product is first released, that version 
 
 ## It covers the whole lineup
 
-One agreement covers HotLoop IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS and Transmitter, so there is one set of terms to read. A version released under an earlier license stays under that license.
+One agreement covers HotLoop IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS and Transmitter, so there is one set of terms to read. A version released under an earlier license stays under that license.
 
 ## The full agreement
 

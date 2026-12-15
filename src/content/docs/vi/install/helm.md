@@ -147,7 +147,7 @@ Hãy thu hẹp ingress vào namespace của bảng điều khiển khi đã bi�
 
 ### Phần cứng: radio USB, bộ chuyển đổi nối tiếp và Bluetooth
 
-Từ 4.19.7, mọi chart HotLoop (Gateway, IoT, Edge và Edge Relay) được giao với quyền truy cập mà phần cứng cần ở trạng thái bật, nên một bản cài trần từ App Store hoặc từ helm thấy được những gì cắm vào node mà không cần sửa tay, trên mạng pod. Đó là khối `hardware:` trong `values.yaml`: ba công tắc mặc định bật, và một tùy chọn mặc định tắt:
+Từ 4.19.7, mọi chart HotLoop (Gateway, IoT, Edge và Relay) được giao với quyền truy cập mà phần cứng cần ở trạng thái bật, nên một bản cài trần từ App Store hoặc từ helm thấy được những gì cắm vào node mà không cần sửa tay, trên mạng pod. Đó là khối `hardware:` trong `values.yaml`: ba công tắc mặc định bật, và một tùy chọn mặc định tắt:
 
 | Giá trị | Mặc định | Tác dụng |
 |---|---|---|

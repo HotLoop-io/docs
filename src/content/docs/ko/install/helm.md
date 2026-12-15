@@ -147,7 +147,7 @@ networkPolicy:
 
 ### 하드웨어: USB 무선 장치, 시리얼 어댑터, Bluetooth
 
-4.19.7부터 모든 HotLoop 차트(Gateway, IoT, Edge, Edge Relay)는 하드웨어에 필요한 접근을 켠 채로 제공되므로, App Store나 helm의 기본 설치가 직접 편집 없이 파드 네트워크에서 노드에 연결된 것을 봅니다. `values.yaml`의 `hardware:` 블록이며, 기본으로 켜진 스위치 세 개와 기본으로 꺼진 선택 항목 하나가 있습니다.
+4.19.7부터 모든 HotLoop 차트(Gateway, IoT, Edge, Relay)는 하드웨어에 필요한 접근을 켠 채로 제공되므로, App Store나 helm의 기본 설치가 직접 편집 없이 파드 네트워크에서 노드에 연결된 것을 봅니다. `values.yaml`의 `hardware:` 블록이며, 기본으로 켜진 스위치 세 개와 기본으로 꺼진 선택 항목 하나가 있습니다.
 
 | 값 | 기본값 | 하는 일 |
 |---|---|---|

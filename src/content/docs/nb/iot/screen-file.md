@@ -5,7 +5,7 @@ description: "Eksporter et Glass-skjermbilde til en fil og importer det i en ann
 
 En skjerm tilhører kunden, og den reiser som en fil. Eksporter et Glass-skjermbilde fra én installasjon, importer det i en annen, og ingenting av det bor i HotLoops kode: ikke oppsettet, ikke tagnavnene, ikke teksten. Den samme filen fungerer i HotLoop IoT, Edge og Gateway, fordi de kjører ett sett Glass-skjermbilder ([HotLoop Glass](/nb/iot/dashboards/)).
 
-Edge Relay har ikke noe grensesnitt og ingen skjermer. Flows Glass-skjermbilder er en del av flytene, som har sin egen Importer og Eksporter. For HotLoop for CODESYS er skjermene Edge sine.
+Relay har ikke noe grensesnitt og ingen skjermer. Flows Glass-skjermbilder er en del av flytene, som har sin egen Importer og Eksporter. For HotLoop for CODESYS er skjermene Edge sine.
 
 ## Slik bruker du det
 

@@ -482,7 +482,7 @@ places hold them as they are stored:
   the database does. See [Backups and restore](/iot/backup/#protect-the-backup-files).
 - **Edge relay device files.** The relay reads a JSON file that carries the
   credentials of its devices. See
-  [Edge Relay reference](/edge-relay/reference/#credentials-in-the-device-file-4150).
+  [Relay reference](/relay/reference/#credentials-in-the-device-file-4150).
 - **Fleet config push.** A device file pushed to a relay is published to an MQTT topic,
   retained, as it is. See [Fleet management](/gateway/fleet/).
 

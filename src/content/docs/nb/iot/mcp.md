@@ -351,7 +351,7 @@ En agent som kan endre et Glass-skjermbilde, en megler eller en node i utstyrstr
 
 ### Administrasjon
 
-Brukerkontoer, innstillinger, sikkerhetskopier, eskaleringspolicyen, historian-målene, broker-innloggingene, flåten av Edge Relay og planlagte rapporter er administratorens, og de er verktøy også: førtitre av dem, samme mønster som resten. Hvert er én rute kjørt gjennom sin egen behandler med tillatelsen den ruten ber om (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), en begrunnelse for hver endring og agenten i revisjonslinjen. En rute som nekter, nekter en agent med de samme ordene. Lesingene (verktøyene `list_` og `get_`) trenger ingen begrunnelse og ingen skrivebryter, og trenger fortsatt innringerens skriverolle når en er satt, fordi tillatelsen de bærer, er en administrators. Flåte- og rapportverktøyene finnes bare i et produkt som har funksjonen.
+Brukerkontoer, innstillinger, sikkerhetskopier, eskaleringspolicyen, historian-målene, broker-innloggingene, flåten av Relay og planlagte rapporter er administratorens, og de er verktøy også: førtitre av dem, samme mønster som resten. Hvert er én rute kjørt gjennom sin egen behandler med tillatelsen den ruten ber om (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), en begrunnelse for hver endring og agenten i revisjonslinjen. En rute som nekter, nekter en agent med de samme ordene. Lesingene (verktøyene `list_` og `get_`) trenger ingen begrunnelse og ingen skrivebryter, og trenger fortsatt innringerens skriverolle når en er satt, fordi tillatelsen de bærer, er en administrators. Flåte- og rapportverktøyene finnes bare i et produkt som har funksjonen.
 
 To ting er rutenes egne og verdt å vite før du stoler på et verktøy:
 

@@ -5,7 +5,7 @@ description: "Glass画面をファイルにエクスポートして別のイン�
 
 画面はお客様のものであり、ファイルとして持ち運ばれます。あるインストールからGlass画面をエクスポートして別のインストールにインポートすると、レイアウトもタグ名もテキストも、HotLoop のコードには何も残りません。同じファイルが HotLoop IoT、Edge、Gateway で動くのは、3 つが同じGlass画面のセットを実行するからです([HotLoop Glass](/ja/iot/dashboards/))。
 
-Edge Relay には UI も画面もありません。Flow の Glass画面はそのフローの一部で、フローには独自のインポートとエクスポートがあります。HotLoop for CODESYS の画面は Edge の画面です。
+Relay には UI も画面もありません。Flow の Glass画面はそのフローの一部で、フローには独自のインポートとエクスポートがあります。HotLoop for CODESYS の画面は Edge の画面です。
 
 ## 使い方
 

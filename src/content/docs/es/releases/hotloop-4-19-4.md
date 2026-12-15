@@ -16,7 +16,7 @@ Lo nuevo desde la 4.19.1: los charts tienen un ajuste `hostNetwork`.
 
 ## hostNetwork
 
-Todo chart de HotLoop con un pod (los del Gateway, IoT y Edge y el del Edge Relay) acepta `hostNetwork: true`. Está desactivado por defecto, y desactivado el chart genera exactamente lo mismo que el de la 4.19.1.
+Todo chart de HotLoop con un pod (los del Gateway, IoT y Edge y el del Relay) acepta `hostNetwork: true`. Está desactivado por defecto, y desactivado el chart genera exactamente lo mismo que el de la 4.19.1.
 
 - **Para qué sirve.** Para un pod que tiene que oír lo que oye su nodo: multicast UDP en el loopback del nodo (un runtime de PLC en el mismo equipo que publica OPC UA PubSub a un grupo multicast por el loopback), o una segunda tarjeta de red. Una red de pods no lleva ninguna de las dos.
 - **Qué hace.** El Deployment recibe `hostNetwork: true` y `dnsPolicy: ClusterFirstWithHostNet`, de modo que los nombres DNS del clúster siguen resolviéndose.
@@ -68,7 +68,7 @@ Esto toca un driver que las plantas ejecutan, así que con claridad: el driver O
 - **Es al menos una vez.** Una lectura puede llegar dos veces tras una caída, porque la puesta al día solapa a propósito lo que ya salió. `deviceId`, `tag` y `ts` identifican un duplicado. Los eventos son el feed en vivo y no tienen historial con el que ponerse al día, así que uno producido mientras el broker no está se pierde, y el estado del destino lo cuenta.
 - **Un broker que desaparece a mitad de una escritura.** El destino se marca caído en 25 segundos y las lecturas de esa escritura quedan pendientes, en lugar de seguir activo con su cola desbordándose.
 - **Un topic recién creado.** La primera consulta a un topic que se acaba de crear, por ti o por el último intento del propio destino, espera a que exista y tenga líder en lugar de informar que el destino está caído.
-- **Lo que cuesta.** Unos 5 MiB en el binario de cada producto con base de datos. El Edge Relay no tiene destinos de historian y no lo lleva. El cliente es franz-go, citado en `NOTICE`.
+- **Lo que cuesta.** Unos 5 MiB en el binario de cada producto con base de datos. El Relay no tiene destinos de historian y no lo lleva. El cliente es franz-go, citado en `NOTICE`.
 - **Actualizar.** La migración 0026 añade una columna `options` a los destinos de historian, vacía para cada destino existente. Nada cambia para ellos. [Destinos de historian](/es/iot/historian-targets/#api-de-kafka-flujo-de-eventos) tiene los formatos de registro y lo que está y no está probado.
 
 ### OPC UA PubSub sobre UADP

@@ -24,13 +24,13 @@ HotLoop उत्पाद को असल में चलाने के द
 | [HotLoop IoT](/hi/iot/overview/) | 4.27.1 | हां | हां | [IoT इंस्टॉल करें](/hi/iot/install/) |
 | [HotLoop Edge](/hi/edge/overview/) | 4.27.1 | हां | हां | [Edge इंस्टॉल करें](/hi/edge/install/) |
 | [HotLoop Gateway](/hi/gateway/overview/) | 4.27.1 | हां | हां | [Gateway इंस्टॉल करें](/hi/gateway/install/) |
-| [HotLoop Edge Relay](/hi/edge-relay/overview/) | 4.27.1 | हां | हां | [Edge Relay इंस्टॉल करें](/hi/edge-relay/install/) |
+| [HotLoop Relay](/hi/relay/overview/) | 4.27.1 | हां | हां | [Relay इंस्टॉल करें](/hi/relay/install/) |
 | [HotLoop Flow](/hi/flow/overview/) | 2.18.5 | हां | हां | [Flow इंस्टॉल करें](/hi/flow/install/) |
 | [HotLoop Cascade](/hi/cascade/overview/) | 1.7.1 | हां, लॉगिन की ज़रूरत नहीं | हां, लॉगिन की ज़रूरत नहीं, देखें [Podman Quadlet के साथ Cascade](/hi/cascade/quadlet/) | [Cascade चलाना](/hi/cascade/running/) |
 | [HotLoop for CODESYS](/hi/codesys/overview/) | 0.3.10 | हां, या EmberCORE App Store | नहीं | [HotLoop for CODESYS इंस्टॉल करें](/hi/codesys/install/) |
 | [HotLoop Transmitter](/hi/transmitter/overview/) | 1.3.0 | नहीं, यह एक CODESYS लाइब्रेरी है | नहीं, यह एक CODESYS लाइब्रेरी है | [Transmitter इंस्टॉल करें](/hi/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway और Edge Relay एक ही टैग से, एक साथ निकलते हैं, इसलिए इनका संस्करण संख्या एक है। Flow, Cascade, HotLoop for CODESYS और Transmitter की अपनी है। IoT, Edge और Gateway की Quadlet यूनिट को Podman 5.0 या नया चाहिए, और रिले की यूनिट Podman 4.9.3 पर चलाई गई थी। Raspberry Pi OS Bookworm के साथ 4.3 आता है, जिसमें Quadlet है ही नहीं, इसलिए Pi को Trixie या नया चाहिए।
+HotLoop IoT, Edge, Gateway और Relay एक ही टैग से, एक साथ निकलते हैं, इसलिए इनका संस्करण संख्या एक है। Flow, Cascade, HotLoop for CODESYS और Transmitter की अपनी है। IoT, Edge और Gateway की Quadlet यूनिट को Podman 5.0 या नया चाहिए, और रिले की यूनिट Podman 4.9.3 पर चलाई गई थी। Raspberry Pi OS Bookworm के साथ 4.3 आता है, जिसमें Quadlet है ही नहीं, इसलिए Pi को Trixie या नया चाहिए।
 
 ## EmberNet App Store से इंस्टॉल करें
 
@@ -51,7 +51,7 @@ EmberNet पर इंस्टॉल का मतलब है App Store। �
 
 2. **HotLoop** श्रेणी चुनें, फिर HotLoop Gateway पर **डिप्लॉय करें** दबाएँ। इस श्रेणी में हर HotLoop उत्पाद का अपना कार्ड है।
 
-   ![HotLoop श्रेणी से छाँटा गया App Store, जिसमें HotLoop Cascade, Edge, Edge Relay, Flow, Gateway और IoT के कार्ड दिखते हैं](/embernet-install/hotloop-install-02-hotloop-apps.webp)
+   ![HotLoop श्रेणी से छाँटा गया App Store, जिसमें HotLoop Cascade, Edge, Relay, Flow, Gateway और IoT के कार्ड दिखते हैं](/embernet-install/hotloop-install-02-hotloop-apps.webp)
 
 3. नोड चुनें, फिर दोबारा **डिप्लॉय करें** दबाएँ।
 

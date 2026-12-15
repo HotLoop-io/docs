@@ -9,6 +9,6 @@ sidebar:
 
 This is the multi-arch build of [4.21.0](/releases/hotloop-4-21-0/). The product code is the same as 4.21.0's: X.509 sign-in for the OPC UA server, 72 byte passwords, the deprecated security policies off by default, and the wider CODESYS alarm import. 4.21.0 was the amd64 build, and `stable` kept the arm images it already held.
 
-4.21.1 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Edge Relay for amd64, arm64 and arm/v7. Read [4.21.0's notes](/releases/hotloop-4-21-0/) for everything that changed since 4.20.2, including that `Basic128Rsa15` and `Basic256` are off on upgrades too.
+4.21.1 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Relay for amd64, arm64 and arm/v7. Read [4.21.0's notes](/releases/hotloop-4-21-0/) for everything that changed since 4.20.2, including that `Basic128Rsa15` and `Basic256` are off on upgrades too.
 
 - All four charts (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) are at 4.21.1, with every earlier version still in the index.

@@ -9,6 +9,6 @@ sidebar:
 
 This is the multi-arch build of [4.25.6](/releases/hotloop-4-25-6/). The product code is the same as 4.25.6's: a panel PC opens its Glass screen in seconds on a plant with ninety screens, a screen fits its display with its bottom bar whole, and a restart no longer waits on a stray MQTT client.
 
-4.25.7 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Edge Relay for amd64, arm64 and arm/v7. Read [4.25.6's notes](/releases/hotloop-4-25-6/) for everything that changed.
+4.25.7 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Relay for amd64, arm64 and arm/v7. Read [4.25.6's notes](/releases/hotloop-4-25-6/) for everything that changed.
 
 - All four charts (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) are at 4.25.7, with every earlier version still in the index.

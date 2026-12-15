@@ -83,7 +83,7 @@ Enhetsklassene går videre til entitetene, så en ports lenke kommer ut som en b
 
 Bare adopterte enheter får tags. En svitsj som noen har koblet til og ingen har adoptert, er ikke en del av anleggets nettverk ennå. Et punkt konsollen ikke rapporterer, leser dårlig, aldri en funnet opp null: en svitsj som ikke rapporterer PoE-forbruk, har `poe_w`-taggene sine dårlige.
 
-Edge Relay kan også polle en konsoll. Den leser taggene enhetsfilen deklarerer og legger ikke til noen, fordi den ikke har noe sted å lagre dem.
+Relay kan også polle en konsoll. Den leser taggene enhetsfilen deklarerer og legger ikke til noen, fordi den ikke har noe sted å lagre dem.
 
 ## Kommandoer
 

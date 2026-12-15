@@ -7,7 +7,7 @@ description: "HotLoop core、Flow、Cascade、HotLoop for CODESYS、Transmitter�
 
 ## HotLoop core
 
-IoT、Edge、Gateway、Edge Relayは1つのタグからまとめてリリースされるので、[1つのリリースノート](/ja/releases/core/)を共有します。
+IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされるので、[1つのリリースノート](/ja/releases/core/)を共有します。
 
 - [core 4.27.1 リリースノート](/ja/releases/hotloop-4-27-1/)
 - [core 4.27.0 リリースノート](/ja/releases/hotloop-4-27-0/)

@@ -49,7 +49,7 @@ helm upgrade hotloop hotloop/hotloop --version {{hotloop}} \
   --namespace hotloop --reset-then-reuse-values
 ```
 
-`hotloop-edge`、`hotloop-iot`、`hotloop-edge-relay` も同じです。データベースは 4.18.11 からすでに PostgreSQL 17 で、ここでは何も変わらないため、4.18.11 への `helm rollback` は問題ありません。
+`hotloop-edge`、`hotloop-iot`、`hotloop-relay` も同じです。データベースは 4.18.11 からすでに PostgreSQL 17 で、ここでは何も変わらないため、4.18.11 への `helm rollback` は問題ありません。
 
 - **エージェントが書き込めます。** `allowMcpWrites` はコードと3つのチャートのすべてで既定で有効です。`allowWrites` を有効にしていて `allowMcpWrites` を一度も設定していないデプロイでは、このアップグレードで画面と同じゲートを通してエージェントの書き込みが可能になります。`allowMcpWrites: false` を保存したデプロイは無効のままです。エージェントを読み取り専用にしたい場合は、アップグレード前に `false` に設定してください。
 - **MCP エンドポイントには必ずトークンがあります。** トークンを設定したことのない単体バイナリや Quadlet ユニットは、初回起動時に自分で作成してデータベースに保存します。`hotloop mcp-token` で表示でき、トークンなしで `/mcp` を指していたエージェントは、このトークンを渡すまで動作しなくなります。
@@ -90,9 +90,9 @@ helm upgrade <release> hotloop/hotloop --version {{hotloop}} --reset-then-reuse-
 - **すべてのインストールでロックアウトが有効になりました。** パスワードまたは PIN を10回連続で間違えると、そのアカウントが5分間ロックされ、管理者が解除できます。間違ったパスワードを10回を超えて再試行するスクリプトは `429` を受け取り始めます。`HOTLOOP_AUTH_LOCKOUT_ATTEMPTS=0` で無効にできます。
 - **アップグレードを無効にする場合。** `database.postgresql.upgrade.enabled: false` は init コンテナを外し、ボリュームがまだ 16 のままだとデータベースが起動しなくなります。有効のままにしてください。有効にしていても、init コンテナのイメージは実行前に取得されるため、新規インストールではノードごとに1回 PostgreSQL 16 のイメージを取得します。
 
-### Quadlet と Edge Relay
+### Quadlet と Relay
 
-製品の `deploy/quadlet/` ディレクトリから新しい `hotloop-db.container`、`hotloop-db-upgrade.container`、`hotloop-db-upgrade.sh` をユニットのディレクトリにコピーし、`systemctl daemon-reload` を実行して `hotloop-db.service` を再起動します。データベースユニットがアップグレードユニットを必要とするため、新しいデータベースユニットだけを取り込んだ機器は 16 のデータでは起動せず、その理由を表示します。Edge Relay にはデータベースがなく、やることはありません。すべての製品が同期して出荷されるため、{{hotloop}} で出荷されます。
+製品の `deploy/quadlet/` ディレクトリから新しい `hotloop-db.container`、`hotloop-db-upgrade.container`、`hotloop-db-upgrade.sh` をユニットのディレクトリにコピーし、`systemctl daemon-reload` を実行して `hotloop-db.service` を再起動します。データベースユニットがアップグレードユニットを必要とするため、新しいデータベースユニットだけを取り込んだ機器は 16 のデータでは起動せず、その理由を表示します。Relay にはデータベースがなく、やることはありません。すべての製品が同期して出荷されるため、{{hotloop}} で出荷されます。
 
 ### 4.18.10 からの API の変更
 
@@ -123,9 +123,9 @@ helm upgrade <release> hotloop/hotloop --version {{hotloop}} --reset-then-reuse-
 - **4.17.0 に戻すことは、`helm rollback` ではなくデータベースの入れ替えになりました。** スキーマは増えただけで 4.17.0 はその上で動作しますが、4.17.0 のデータベースは PostgreSQL 16 であり、アップグレードが残した 17 のディレクトリを開けません。戻すための入れ替えは 4.18.10 の節にあります。それでもアップグレード前にバックアップを取ってください。これ以降、アプリは自分よりデータベースがどれだけ先にあるかも数え、データベースが2リリース先に進むと両方のバージョンを示して起動を拒否します。
 - **別の製品にしたいですか?** IoT から Edge、Gateway へ移っても、すべてのデバイス、タグ、エンティティ、オートメーション、アラーム、ユーザー、履歴の1時間分までが保たれます。バックアップを取り、同じリリースで `helm upgrade hotloop hotloop/hotloop-edge` を実行します。方法は[製品ラインナップ](/ja/products/)にあります。製品を下位に戻すのは、大切な機器でやることではありません。
 
-### Edge Relay と Quadlet
+### Relay と Quadlet
 
-リレーのチャートも `--reset-then-reuse-values` でアップグレードしてください。Quadlet のユーザーは新しい `edge-relay.container` を取得します。4.17.0 に固定せず `:stable` に従い、不具合のある更新をロールバックさせる healthcheck と `--sdnotify=healthy` を備えています。この2つがないと、失敗した更新が成功として報告されます。Gateway から送った機器ファイルは再起動なしで即座に適用されるようになりました。4.17.0 では再起動まで待っていました。ユニットの全体は [Edge Relay のインストールページ](/ja/edge-relay/install/)にあります。
+リレーのチャートも `--reset-then-reuse-values` でアップグレードしてください。Quadlet のユーザーは新しい `relay.container` を取得します。4.17.0 に固定せず `:stable` に従い、不具合のある更新をロールバックさせる healthcheck と `--sdnotify=healthy` を備えています。この2つがないと、失敗した更新が成功として報告されます。Gateway から送った機器ファイルは再起動なしで即座に適用されるようになりました。4.17.0 では再起動まで待っていました。ユニットの全体は [Relay のインストールページ](/ja/relay/install/)にあります。
 
 Gateway には Quadlet ユニットが加わりました。4.17.0 にはありませんでした。[Podman Quadlet](/ja/install/quadlet/) の `gateway/` ディレクトリにあり、手順は [Gateway のインストールページ](/ja/gateway/install/#podman-quadlet)にあります。
 
@@ -139,7 +139,7 @@ Gateway には Quadlet ユニットが加わりました。4.17.0 にはあり�
 
 これは 4.17.0 への段階であり、4.17.0 からは[上の節](#4170-からのアップグレード)で {{hotloop}} へ進みます。以下はすべて 4.17.0 に対して検証されたものです。
 
-アップグレードする理由: 4.16.0 には稼働中のプラントが引っかかりうる不具合があり、4.17.0 がそれを修正します。コマンドプロンプトが Set を飲み込むことがあり、オペレーターはプロンプトが閉じるのを見て設定値が出たと思いますが、何も書き込まれていません。エディターでルールを保存すると、名前を変えるだけでも、実行の予算が静かに5分に戻ります。Edge Relay に送った機器ファイルは、Gateway が `config pushed` と言っても届きません。EmberNet App Store のデプロイはテナントを失います。修正に加えて、[レシピ](/ja/iot/recipes/)、[スクリプト](/ja/iot/scripts/)、[ブループリント](/ja/iot/blueprints/)、[ヘルパー](/ja/iot/helpers/)、[ログブック](/ja/iot/logbook/)、新しい[オートメーション](/ja/iot/automations/)のステップ、読み取り専用の [UniFi](/ja/iot/unifi/)、そしてツールが16個から25個になった [MCP](/ja/iot/mcp/) が加わります。
+アップグレードする理由: 4.16.0 には稼働中のプラントが引っかかりうる不具合があり、4.17.0 がそれを修正します。コマンドプロンプトが Set を飲み込むことがあり、オペレーターはプロンプトが閉じるのを見て設定値が出たと思いますが、何も書き込まれていません。エディターでルールを保存すると、名前を変えるだけでも、実行の予算が静かに5分に戻ります。Relay に送った機器ファイルは、Gateway が `config pushed` と言っても届きません。EmberNet App Store のデプロイはテナントを失います。修正に加えて、[レシピ](/ja/iot/recipes/)、[スクリプト](/ja/iot/scripts/)、[ブループリント](/ja/iot/blueprints/)、[ヘルパー](/ja/iot/helpers/)、[ログブック](/ja/iot/logbook/)、新しい[オートメーション](/ja/iot/automations/)のステップ、読み取り専用の [UniFi](/ja/iot/unifi/)、そしてツールが16個から25個になった [MCP](/ja/iot/mcp/) が加わります。
 
 通常の `helm upgrade` です。両方のバージョンで両方のチャートをレンダリングしたところ、すべてのセレクターとボリューム要求が同一で、新しいオブジェクトはキーの Secret だけでした。
 
@@ -161,13 +161,13 @@ helm upgrade <release> https://hotloop.io/hotloop/hotloop-4.17.0.tgz --reset-the
 
 したがって、このアップグレード後の新しい作業は、`<release>-secret-key` をクラスターの他の Secret と同じ方法でバックアップし、バックアップの隣ではない別の場所に保管することです。守る対象のバックアップの隣に置かれたキーは、何も守りません。キーが対象とするその他のことは[インストール](/ja/gateway/install/#必要になる前にキーをバックアップする)にあります。
 
-### Edge Relay
+### Relay
 
 リレーも同じタグからリリースされた 4.17.0 です。チャートを同じ種類の URL、`https://hotloop.io/hotloop/hotloop-edge-relay-4.17.0.tgz` で 4.17.0 にアップグレードし、フラグの規則も同じです。`--reset-then-reuse-values` か値ファイルです。リレーでの `--reuse-values` は失敗さえしません。チャートの新しい `pushedDevicesFile` の既定値を失い、変数が空でレンダリングされ、プッシュはまた読み取り専用マウントで失敗します。そこで、次の4点を知っておいてください。
 
 - **プッシュされた機器ファイルは `/data/pushed-devices.json` にあります**(`HOTLOOP_EDGE_RELAY_PUSHED_FILE`、チャートの `pushedDevicesFile`)。リレーのボリューム上にあります。存在する間は、再起動、Pod の再配置、`devices` を変える `helm upgrade` を経ても、チャートの `devices` より優先されます。リレーはどのファイルで起動したかをログに記録します。ローカルのファイルに戻すには、リレーが接続されている間に Gateway で `DELETE /api/fleet/{id}/config`(`fleet.config`)を実行してから、再起動します。この再起動は 4.17.0 の動作です。4.18.10 からは、接続中のリレーはその場で切り替わります。
 - **古いプッシュが戻ってくることがあります。** 4.16.0 のリレーに行ったプッシュは届きませんでしたが、ブローカーが retained のまま保持しており、4.17.0 のリレーは初回起動でそれを受け取って実行します。古いものであれば、アップグレード直後に同じ `DELETE` で消去してリレーを再起動してください。4.18.10 からは消去がその場で適用され、再起動は不要です。
-- **Quadlet: 新しい `edge-relay.container` を取得してください。** 4.17.0 のユニットは 4.17.0 に固定して `HOTLOOP_EDGE_RELAY_PUSHED_FILE` を設定しており、現在のユニットもこれを設定しますが `:stable` に従います。この行がないと、読み取り専用のルートでプッシュが失敗します。ユニットの全体は [Edge Relay のインストールページ](/ja/edge-relay/install/#quadlet)にあります。
+- **Quadlet: 新しい `relay.container` を取得してください。** 4.17.0 のユニットは 4.17.0 に固定して `HOTLOOP_EDGE_RELAY_PUSHED_FILE` を設定しており、現在のユニットもこれを設定しますが `:stable` に従います。この行がないと、読み取り専用のルートでプッシュが失敗します。ユニットの全体は [Relay のインストールページ](/ja/relay/install/#quadlet)にあります。
 - **`persistence.enabled=false` で起動するようになりました。** `persistence.size` で上限が決まる emptyDir 上で動きます。選ぶ前にその代償を知っておいてください。Pod が置き換わるたびに、転送キュー、プッシュされた機器ファイル、OPC UA クライアント証明書が失われます。大切なものは PVC を使ってください。これが既定です。
 
 ### API を使うスクリプトが気付く変更

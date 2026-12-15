@@ -128,7 +128,7 @@ Các endpoint về thực thể, trạng thái, dịch vụ, thiết bị trong 
 
 ### Không có trong sản phẩm này
 
-HotLoop được phát hành thành IoT, Edge, Gateway và Edge Relay từ một cơ sở mã, và một tính năng mà sản phẩm không có thì không bị tắt, mà không có trong tệp nhị phân. Trên IoT, Edge và Gateway, các route của nó vẫn trả lời, sau cùng một lần kiểm tra quyền, bằng một lỗi 404 nói rõ điều đó và nêu tên cả hai đầu, để script phân biệt được "sai thiết bị" với "sai URL":
+HotLoop được phát hành thành IoT, Edge, Gateway và Relay từ một cơ sở mã, và một tính năng mà sản phẩm không có thì không bị tắt, mà không có trong tệp nhị phân. Trên IoT, Edge và Gateway, các route của nó vẫn trả lời, sau cùng một lần kiểm tra quyền, bằng một lỗi 404 nói rõ điều đó và nêu tên cả hai đầu, để script phân biệt được "sai thiết bị" với "sai URL":
 
 ```json
 {"error":"scheduled reports are part of HotLoop Gateway; this is HotLoop IoT","product":"iot","feature":"reports"}
@@ -2298,7 +2298,7 @@ Phát hành `Node Control/Reboot`. `{"status":"restart requested"}`. Chỉ dành
 
 ### `POST /api/fleet/{id}/update`
 
-Duyệt bản cập nhật image mà một relay đang giữ. Phát hành `Node Control/Update`. `{"status":"update approved"}`. Chỉ dành cho quản trị viên: relay thoát và bộ giám sát của nó khởi chạy image mà nó theo, nên nó mất dữ liệu trong khoảng thời gian đó. Nó chỉ có tác dụng với relay đặt ở `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`; relay nào khác ghi nhật ký rằng đã bỏ qua. Yêu cầu không nêu image nào: không có chỗ để đặt một cái, và đó chính là mục đích. Xem [tài liệu tham chiếu Edge Relay](/vi/edge-relay/reference/#cập-nhật-một-relay).
+Duyệt bản cập nhật image mà một relay đang giữ. Phát hành `Node Control/Update`. `{"status":"update approved"}`. Chỉ dành cho quản trị viên: relay thoát và bộ giám sát của nó khởi chạy image mà nó theo, nên nó mất dữ liệu trong khoảng thời gian đó. Nó chỉ có tác dụng với relay đặt ở `HOTLOOP_RELAY_UPDATE_MODE=approve`; relay nào khác ghi nhật ký rằng đã bỏ qua. Yêu cầu không nêu image nào: không có chỗ để đặt một cái, và đó chính là mục đích. Xem [tài liệu tham chiếu Relay](/vi/relay/reference/#cập-nhật-một-relay).
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2306,7 +2306,7 @@ Duyệt bản cập nhật image mà một relay đang giữ. Phát hành `Node 
 
 ### `DELETE /api/fleet/{id}/config`
 
-Rút lại lần đẩy. Xóa cấu hình được giữ trên broker để không lần khởi động nào sau đó áp dụng nó, và một relay đang kết nối ngay lúc này bỏ tệp đã đẩy và quay lại trực tiếp với tệp thiết bị cục bộ của nó. Không có nội dung gửi kèm. `{"status":"config push cleared"}`, `404` cho thành viên không xác định, `503` khi Gateway không kết nối với broker. Chỉ dành cho quản trị viên, như việc đẩy. Nó không khởi động lại gì. Hãy gửi nó khi relay đang trực tuyến: relay ngoại tuyến không bao giờ nghe thấy. Xem [tài liệu tham chiếu Edge Relay](/vi/edge-relay/reference/#tệp-được-đẩy-nằm-ở-đâu-và-tệp-nào-thắng).
+Rút lại lần đẩy. Xóa cấu hình được giữ trên broker để không lần khởi động nào sau đó áp dụng nó, và một relay đang kết nối ngay lúc này bỏ tệp đã đẩy và quay lại trực tiếp với tệp thiết bị cục bộ của nó. Không có nội dung gửi kèm. `{"status":"config push cleared"}`, `404` cho thành viên không xác định, `503` khi Gateway không kết nối với broker. Chỉ dành cho quản trị viên, như việc đẩy. Nó không khởi động lại gì. Hãy gửi nó khi relay đang trực tuyến: relay ngoại tuyến không bao giờ nghe thấy. Xem [tài liệu tham chiếu Relay](/vi/relay/reference/#tệp-được-đẩy-nằm-ở-đâu-và-tệp-nào-thắng).
 
 ## Thông báo
 

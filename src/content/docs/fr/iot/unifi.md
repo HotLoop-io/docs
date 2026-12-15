@@ -83,7 +83,7 @@ Les classes d'appareil se retrouvent dans les entités : la liaison d'un port so
 
 Seuls les appareils adoptés reçoivent des tags. Un switch branché par quelqu'un et adopté par personne ne fait pas encore partie du réseau de l'usine. Un point que la console ne fournit pas lit mauvais, jamais un zéro inventé : un switch qui ne fournit aucune consommation PoE a ses tags `poe_w` en lecture mauvaise.
 
-Le Edge Relay peut lui aussi interroger une console. Il lit les tags que déclare son fichier d'appareil et n'en ajoute aucun, faute d'endroit où les conserver.
+Le Relay peut lui aussi interroger une console. Il lit les tags que déclare son fichier d'appareil et n'en ajoute aucun, faute d'endroit où les conserver.
 
 ## Commandes
 

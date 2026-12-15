@@ -20,7 +20,7 @@ Cette version porte tout ce que listent les notes de la 4.23.0. Météo et éner
 - **Une carte d'image sur une page de panneau s'ajuste à sa carte** et ne fixe plus la hauteur de la ligne.
 - **L'unité de mise à jour de la base de données d'une installation Quadlet se saute elle-même** quand le volume n'a rien à mettre à jour, parce que Podman 5.7 ne démarre pas un conteneur sans rien à exécuter, et le nom de la base de données fournie est ajusté aux 52 caractères qu'un StatefulSet peut avoir.
 - **Les charts conservent leur Secret d'identifiants à la désinstallation**, comme le volume de la base : une réinstallation du même nom générait un nouveau mot de passe que la base conservée refusait. Pour repartir de zéro, supprimez le Secret à la main avec le volume.
-- **La sortie Kafka attend** le broker pour un topic créé à l'instant aussi longtemps que sa connexion le permet, et les chiffres documentés de file de panne de l'Edge Relay sont ceux mesurés (environ deux minutes à 2,000 mesures par seconde).
+- **La sortie Kafka attend** le broker pour un topic créé à l'instant aussi longtemps que sa connexion le permet, et les chiffres documentés de file de panne du Relay sont ceux mesurés (environ deux minutes à 2,000 mesures par seconde).
 - Correctifs trouvés par la suite de tests : les utilisateurs de test OPC UA sont hachés au coût le plus bas de bcrypt, si bien qu'une connexion dans la suite ne dépasse plus ce que le client de test attend sur un runner lent (le serveur et sa connexion ne changent pas), le flux en direct oublie ce qu'il a envoyé dès que sa dernière page part, le serveur OPC UA dit quand son listener tient le port, et plusieurs tests ne dorment plus pour des choses qui arrivent à leur propre rythme.
 
 ## Migrations

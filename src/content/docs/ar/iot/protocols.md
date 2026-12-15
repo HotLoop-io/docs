@@ -209,7 +209,7 @@ user name and password for "svc-hotloop" (StatusBadUserAccessDenied). ...
 
 **والاتجاه الآخر موثَّق أيضاً: عميل OPC UA في Ignition 8.3.9 يقرأ خادم OPC UA الخاص بـ HotLoop**، مسجّلاً الدخول بصفة viewer في HotLoop، عبر كل سياسة ووضع أمان يقدّمه Ignition. والإعداد والثقة بالشهادات في الاتجاهين والملاحظات ومصفوفة السياسات في [خادم OPC UA](/ar/edge/opc-ua-server/#ignition-83-كعميل). وقد اكتشف خطأين في HotLoop، أُصلحا كلاهما: كان الخادم يصدر شهادة جديدة في كل مرة تُعاد فيها إنشاء حاويته، مما كسر ثقة Ignition بعد كل ترقية، وكان Discover tags يعلن كل وسم float، فوصل الوسم النصي إلى Ignition بصيغة `Bad_TypeMismatch` (أعلاه).
 
-التالي: ستعمل عقدة الحافة Sparkplug في HotLoop وEdge Relay مع MQTT Engine في Ignition.
+التالي: ستعمل عقدة الحافة Sparkplug في HotLoop وRelay مع MQTT Engine في Ignition.
 
 ### OPC UA PubSub (UADP)
 
@@ -674,7 +674,7 @@ multi-state-value:2           present value of a multi-state value
 
 ### أين يوجد
 
-على الوسم، محفوظاً معه. عبر API هو قائمة `noData` على `POST /api/tags` (انظر [HTTP API](/ar/iot/api/#post-apitags))، وفي المحرر هو المربع أعلاه، وفي Edge Relay هو JSON نفسه في وسم ملف الجهاز (انظر [مرجع Edge Relay](/ar/edge-relay/reference/)). وحفظ الوسم يعيد تحميل الجهاز العامل، فيسري التغيير عند الاستطلاع التالي ولا شيء يُعاد تشغيله يدوياً. وإعادة الاكتشاف تترك قائمة الوسم كما هي.
+على الوسم، محفوظاً معه. عبر API هو قائمة `noData` على `POST /api/tags` (انظر [HTTP API](/ar/iot/api/#post-apitags))، وفي المحرر هو المربع أعلاه، وفي Relay هو JSON نفسه في وسم ملف الجهاز (انظر [مرجع Relay](/ar/relay/reference/)). وحفظ الوسم يعيد تحميل الجهاز العامل، فيسري التغيير عند الاستطلاع التالي ولا شيء يُعاد تشغيله يدوياً. وإعادة الاكتشاف تترك قائمة الوسم كما هي.
 
 ## الجودة
 

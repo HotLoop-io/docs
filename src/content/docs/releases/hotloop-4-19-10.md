@@ -9,7 +9,7 @@ sidebar:
 
 This is the multi-arch build of [4.19.8](/releases/hotloop-4-19-8/). The product code is the same as 4.19.8's.
 
-4.19.10 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Edge Relay for amd64, arm64 and arm/v7. Read [4.19.8's notes](/releases/hotloop-4-19-8/) for everything that changed since the last multi-arch release.
+4.19.10 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Relay for amd64, arm64 and arm/v7. Read [4.19.8's notes](/releases/hotloop-4-19-8/) for everything that changed since the last multi-arch release.
 
 - All four charts (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) are at 4.19.10, with every earlier version still in the index.
 - The next release that carries changes sets it back to `linux/amd64`.

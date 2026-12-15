@@ -128,7 +128,7 @@ Flåte, varsler, sikkerhetskopier og planlagte rapporter er av med mindre variab
 
 ### Ikke i dette produktet
 
-HotLoop leveres som IoT, Edge, Gateway og Edge Relay fra én kodebase, og en funksjon et produkt ikke har, er ikke slått av, den er ikke i binærfilen. På IoT, Edge og Gateway svarer rutene likevel, etter samme tillatelsessjekk, med en 404 som sier det og nevner begge ender, slik at et skript kan skille «feil boks» fra «feil URL»:
+HotLoop leveres som IoT, Edge, Gateway og Relay fra én kodebase, og en funksjon et produkt ikke har, er ikke slått av, den er ikke i binærfilen. På IoT, Edge og Gateway svarer rutene likevel, etter samme tillatelsessjekk, med en 404 som sier det og nevner begge ender, slik at et skript kan skille «feil boks» fra «feil URL»:
 
 ```json
 {"error":"scheduled reports are part of HotLoop Gateway; this is HotLoop IoT","product":"iot","feature":"reports"}
@@ -2298,7 +2298,7 @@ Publiserer `Node Control/Reboot`. `{"status":"restart requested"}`. Bare for adm
 
 ### `POST /api/fleet/{id}/update`
 
-Godkjenner bildeoppdateringen et relé holder tilbake. Publiserer `Node Control/Update`. `{"status":"update approved"}`. Bare for administratorer: reléet avslutter og veilederen starter det bildet det følger, så det mister dataene sine så lenge det tar. Det gjør bare noe med et relé satt til `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`; ethvert annet relé logger at det ignorerte det. Forespørselen nevner ikke noe bilde: det finnes ikke noe sted å legge et, og det er poenget. Se [Edge Relay-referansen](/nb/edge-relay/reference/#oppdatere-en-relay).
+Godkjenner bildeoppdateringen et relé holder tilbake. Publiserer `Node Control/Update`. `{"status":"update approved"}`. Bare for administratorer: reléet avslutter og veilederen starter det bildet det følger, så det mister dataene sine så lenge det tar. Det gjør bare noe med et relé satt til `HOTLOOP_RELAY_UPDATE_MODE=approve`; ethvert annet relé logger at det ignorerte det. Forespørselen nevner ikke noe bilde: det finnes ikke noe sted å legge et, og det er poenget. Se [Relay-referansen](/nb/relay/reference/#oppdatere-en-relay).
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2306,7 +2306,7 @@ Skyver en ny enhetsfil til reléet, som tar den i bruk live: ingen omstart, megl
 
 ### `DELETE /api/fleet/{id}/config`
 
-Tar skyvingen tilbake. Tømmer den beholdte konfigurasjonen på megleren slik at ingen senere oppstart tar den i bruk, og et relé som er tilkoblet akkurat nå slipper den skjøvne filen og går live tilbake til sin lokale enhetsfil. Ingen body. `{"status":"config push cleared"}`, `404` for et ukjent medlem, `503` når Gatewayen ikke er koblet til megleren. Bare for administratorer, som skyvingen. Den starter ingenting på nytt. Send den mens reléet er online: et frakoblet relé hører den aldri. Se [Edge Relay-referansen](/nb/edge-relay/reference/#hvor-en-sendt-fil-ligger-og-hvilken-fil-som-vinner).
+Tar skyvingen tilbake. Tømmer den beholdte konfigurasjonen på megleren slik at ingen senere oppstart tar den i bruk, og et relé som er tilkoblet akkurat nå slipper den skjøvne filen og går live tilbake til sin lokale enhetsfil. Ingen body. `{"status":"config push cleared"}`, `404` for et ukjent medlem, `503` når Gatewayen ikke er koblet til megleren. Bare for administratorer, som skyvingen. Den starter ingenting på nytt. Send den mens reléet er online: et frakoblet relé hører den aldri. Se [Relay-referansen](/nb/relay/reference/#hvor-en-sendt-fil-ligger-og-hvilken-fil-som-vinner).
 
 ## Varslinger
 

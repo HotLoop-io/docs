@@ -11,7 +11,7 @@ not the layout, not the tag names, not the text. The same file works in HotLoop
 IoT, Edge and Gateway, because they run one set of Glass screens
 ([HotLoop Glass](/iot/dashboards/)).
 
-The Edge Relay has no UI and no screens. Flow's Glass screens are part of its flows,
+The Relay has no UI and no screens. Flow's Glass screens are part of its flows,
 which have their own Import and Export. For HotLoop for CODESYS the screens are
 the Edge's.
 

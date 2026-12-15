@@ -7,7 +7,7 @@ description: "HotLoop core、Flow、Cascade、HotLoop for CODESYS 和 Transmitte
 
 ## HotLoop core
 
-IoT、Edge、Gateway 和 Edge Relay 从同一个标签一起发布，所以共用[一套发布说明](/zh-hans/releases/core/)。
+IoT、Edge、Gateway 和 Relay 从同一个标签一起发布，所以共用[一套发布说明](/zh-hans/releases/core/)。
 
 - [core 4.27.1 发布说明](/zh-hans/releases/hotloop-4-27-1/)
 - [core 4.27.0 发布说明](/zh-hans/releases/hotloop-4-27-0/)

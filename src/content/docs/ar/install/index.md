@@ -24,13 +24,13 @@ editUrl: false
 | [HotLoop IoT](/ar/iot/overview/) | 4.27.1 | نعم | نعم | [تثبيت IoT](/ar/iot/install/) |
 | [HotLoop Edge](/ar/edge/overview/) | 4.27.1 | نعم | نعم | [تثبيت Edge](/ar/edge/install/) |
 | [HotLoop Gateway](/ar/gateway/overview/) | 4.27.1 | نعم | نعم | [تثبيت Gateway](/ar/gateway/install/) |
-| [HotLoop Edge Relay](/ar/edge-relay/overview/) | 4.27.1 | نعم | نعم | [تثبيت Edge Relay](/ar/edge-relay/install/) |
+| [HotLoop Relay](/ar/relay/overview/) | 4.27.1 | نعم | نعم | [تثبيت Relay](/ar/relay/install/) |
 | [HotLoop Flow](/ar/flow/overview/) | 2.18.5 | نعم | نعم | [تثبيت Flow](/ar/flow/install/) |
 | [HotLoop Cascade](/ar/cascade/overview/) | 1.7.1 | نعم، دون تسجيل دخول | نعم، دون تسجيل دخول, انظر [Cascade مع Podman Quadlet](/ar/cascade/quadlet/) | [تشغيل Cascade](/ar/cascade/running/) |
 | [HotLoop for CODESYS](/ar/codesys/overview/) | 0.3.10 | نعم، أو متجر تطبيقات EmberCORE | لا | [تثبيت HotLoop for CODESYS](/ar/codesys/install/) |
 | [HotLoop Transmitter](/ar/transmitter/overview/) | 1.3.0 | لا، فهو مكتبة CODESYS | لا، فهو مكتبة CODESYS | [تثبيت Transmitter](/ar/transmitter/install/) |
 
-تخرج HotLoop IoT وEdge وGateway وEdge Relay من وسم واحد، معًا، لذا تتشارك رقم إصدار واحدًا. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلكل منها رقمه. وحدات Quadlet الخاصة بـ IoT وEdge وGateway تحتاج إلى Podman 5.0 أو أحدث، وقد شُغّلت وحدة المُمرِّر على Podman 4.9.3. يأتي Raspberry Pi OS Bookworm بالإصدار 4.3 الذي لا يدعم Quadlet إطلاقًا، لذا يحتاج Pi إلى Trixie أو أحدث.
+تخرج HotLoop IoT وEdge وGateway وRelay من وسم واحد، معًا، لذا تتشارك رقم إصدار واحدًا. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلكل منها رقمه. وحدات Quadlet الخاصة بـ IoT وEdge وGateway تحتاج إلى Podman 5.0 أو أحدث، وقد شُغّلت وحدة المُمرِّر على Podman 4.9.3. يأتي Raspberry Pi OS Bookworm بالإصدار 4.3 الذي لا يدعم Quadlet إطلاقًا، لذا يحتاج Pi إلى Trixie أو أحدث.
 
 ## التثبيت من EmberNet App Store
 
@@ -51,7 +51,7 @@ editUrl: false
 
 2. اختر فئة **HotLoop**، ثم اضغط **نشر** على HotLoop Gateway. لكل منتج من HotLoop بطاقته الخاصة في هذه الفئة.
 
-   ![App Store مرشّح على فئة HotLoop، وتظهر فيه بطاقات HotLoop Cascade وEdge وEdge Relay وFlow وGateway وIoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
+   ![App Store مرشّح على فئة HotLoop، وتظهر فيه بطاقات HotLoop Cascade وEdge وRelay وFlow وGateway وIoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
 
 3. اختر العقدة، ثم اضغط **نشر** مرة أخرى.
 

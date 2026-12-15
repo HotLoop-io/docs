@@ -49,7 +49,7 @@ helm upgrade hotloop hotloop/hotloop --version {{hotloop}} \
   --namespace hotloop --reset-then-reuse-values
 ```
 
-`hotloop-edge`, `hotloop-iot`, `hotloop-edge-relay`도 같습니다. 데이터베이스는 4.18.11부터 이미 PostgreSQL 17이고 여기서 바뀌는 것은 없으므로, 4.18.11로의 `helm rollback`은 문제가 없습니다.
+`hotloop-edge`, `hotloop-iot`, `hotloop-relay`도 같습니다. 데이터베이스는 4.18.11부터 이미 PostgreSQL 17이고 여기서 바뀌는 것은 없으므로, 4.18.11로의 `helm rollback`은 문제가 없습니다.
 
 - **에이전트가 쓸 수 있습니다.** `allowMcpWrites`는 코드와 세 차트 모두에서 기본으로 켜져 있습니다. `allowWrites`가 켜져 있고 `allowMcpWrites`를 설정한 적이 없는 배포는 이번 업그레이드에서 화면과 같은 게이트를 거쳐 에이전트 쓰기를 받게 됩니다. `allowMcpWrites: false`를 저장해 둔 배포는 꺼진 채로 유지됩니다. 에이전트를 읽기 전용으로 두려면 업그레이드 전에 `false`로 설정하십시오.
 - **MCP 엔드포인트에는 항상 토큰이 있습니다.** 토큰을 설정한 적 없는 단독 바이너리나 Quadlet 유닛은 첫 시작에서 자체 토큰을 만들어 데이터베이스에 보관합니다. `hotloop mcp-token`으로 출력할 수 있으며, 토큰 없이 `/mcp`를 가리키던 에이전트는 이 토큰을 줄 때까지 동작하지 않습니다.
@@ -90,9 +90,9 @@ helm upgrade <release> hotloop/hotloop --version {{hotloop}} --reset-then-reuse-
 - **이제 모든 설치에 잠금이 켜져 있습니다.** 비밀번호나 PIN을 연속 10번 틀리면 해당 계정이 5분 동안 잠기며, 관리자가 해제할 수 있습니다. 틀린 비밀번호를 10번 넘게 재시도하는 스크립트는 `429`를 받기 시작합니다. `HOTLOOP_AUTH_LOCKOUT_ATTEMPTS=0`으로 끌 수 있습니다.
 - **업그레이드 끄기.** `database.postgresql.upgrade.enabled: false`는 init 컨테이너를 없애며, 그러면 아직 16인 볼륨이 데이터베이스 시작을 막습니다. 켜 두십시오. 켜 둔 상태에서도 init 컨테이너의 이미지는 실행 전에 가져오기 때문에, 새 설치는 노드마다 한 번 PostgreSQL 16 이미지를 가져옵니다.
 
-### Quadlet과 Edge Relay
+### Quadlet과 Relay
 
-제품의 `deploy/quadlet/` 디렉터리에서 새 `hotloop-db.container`, `hotloop-db-upgrade.container`, `hotloop-db-upgrade.sh`를 유닛 디렉터리로 복사하고 `systemctl daemon-reload`를 실행한 뒤 `hotloop-db.service`를 다시 시작하십시오. 데이터베이스 유닛이 업그레이드 유닛을 요구하므로, 새 데이터베이스 유닛만 받은 장비는 16 데이터에서 시작하지 않고 그 이유를 알려 줍니다. Edge Relay에는 데이터베이스가 없으므로 할 일이 없습니다. 모든 제품이 같은 버전으로 함께 나가므로 {{hotloop}}으로 배포됩니다.
+제품의 `deploy/quadlet/` 디렉터리에서 새 `hotloop-db.container`, `hotloop-db-upgrade.container`, `hotloop-db-upgrade.sh`를 유닛 디렉터리로 복사하고 `systemctl daemon-reload`를 실행한 뒤 `hotloop-db.service`를 다시 시작하십시오. 데이터베이스 유닛이 업그레이드 유닛을 요구하므로, 새 데이터베이스 유닛만 받은 장비는 16 데이터에서 시작하지 않고 그 이유를 알려 줍니다. Relay에는 데이터베이스가 없으므로 할 일이 없습니다. 모든 제품이 같은 버전으로 함께 나가므로 {{hotloop}}으로 배포됩니다.
 
 ### 4.18.10부터의 API 변경
 
@@ -123,9 +123,9 @@ helm upgrade <release> hotloop/hotloop --version {{hotloop}} --reset-then-reuse-
 - **4.17.0으로 되돌아가는 것은 이제 `helm rollback`이 아니라 데이터베이스 교체입니다.** 스키마는 늘어나기만 했고 4.17.0은 그 위에서 실행되지만, 4.17.0의 데이터베이스는 PostgreSQL 16이라 업그레이드가 남긴 17 디렉터리를 열지 못합니다. 되돌리는 교체는 4.18.10 절에 있습니다. 그래도 업그레이드 전에 백업을 만드십시오. 이제 앱은 데이터베이스가 자신보다 얼마나 앞서 있는지도 세며, 데이터베이스가 두 릴리스 앞서면 두 버전을 밝히고 시작을 거부합니다.
 - **다른 제품을 원하십니까?** IoT에서 Edge, Gateway로 옮겨도 모든 장치, 태그, 엔티티, 자동화, 알람, 사용자, 그리고 이력의 모든 시간이 유지됩니다. 백업한 뒤 같은 릴리스에서 `helm upgrade hotloop hotloop/hotloop-edge`를 실행하십시오. 방법은 [제품 라인업](/ko/products/)에 있습니다. 제품을 낮추는 일은 소중한 장비에서는 하지 마십시오.
 
-### Edge Relay와 Quadlet
+### Relay와 Quadlet
 
-릴레이의 차트도 `--reset-then-reuse-values`로 업그레이드하십시오. Quadlet 사용자는 새 `edge-relay.container`를 받으십시오. 4.17.0에 고정하는 대신 `:stable`을 따르며, 잘못된 업데이트를 롤백시키는 healthcheck와 `--sdnotify=healthy`를 갖추고 있습니다. 이 둘이 없으면 실패한 업데이트도 성공으로 보고됩니다. Gateway에서 푸시한 장치 파일은 이제 다시 시작 없이 바로 적용되며, 4.17.0에서는 다시 시작을 기다렸습니다. 유닛 전체는 [Edge Relay 설치 페이지](/ko/edge-relay/install/)에 있습니다.
+릴레이의 차트도 `--reset-then-reuse-values`로 업그레이드하십시오. Quadlet 사용자는 새 `relay.container`를 받으십시오. 4.17.0에 고정하는 대신 `:stable`을 따르며, 잘못된 업데이트를 롤백시키는 healthcheck와 `--sdnotify=healthy`를 갖추고 있습니다. 이 둘이 없으면 실패한 업데이트도 성공으로 보고됩니다. Gateway에서 푸시한 장치 파일은 이제 다시 시작 없이 바로 적용되며, 4.17.0에서는 다시 시작을 기다렸습니다. 유닛 전체는 [Relay 설치 페이지](/ko/relay/install/)에 있습니다.
 
 Gateway에는 이제 Quadlet 유닛이 있으며 4.17.0에는 없었습니다. [Podman Quadlet](/ko/install/quadlet/)의 `gateway/` 디렉터리에 있고, 절차는 [Gateway 설치 페이지](/ko/gateway/install/#podman-quadlet)에 있습니다.
 
@@ -139,7 +139,7 @@ Gateway에는 이제 Quadlet 유닛이 있으며 4.17.0에는 없었습니다. [
 
 4.17.0으로 가는 단계이며, 4.17.0에서는 [위의 절](#4170에서-업그레이드)로 {{hotloop}}까지 이어 갑니다. 아래 내용은 모두 4.17.0을 대상으로 검증되었습니다.
 
-업그레이드할 이유: 4.16.0에는 가동 중인 공장이 걸릴 수 있는 버그가 있고 4.17.0이 이를 고칩니다. 명령 프롬프트가 Set을 삼킬 수 있어서, 운전원은 프롬프트가 닫히는 것을 보고 설정값이 나갔다고 생각하지만 아무것도 쓰이지 않았습니다. 편집기에서 규칙을 저장하면, 이름만 바꾸더라도 실행 예산이 조용히 5분으로 초기화됩니다. Edge Relay로 푸시한 장치 파일은 Gateway가 `config pushed`라고 해도 끝내 도착하지 않습니다. EmberNet App Store 배포는 테넌트를 잃습니다. 수정 외에도 [레시피](/ko/iot/recipes/), [스크립트](/ko/iot/scripts/), [블루프린트](/ko/iot/blueprints/), [헬퍼](/ko/iot/helpers/), [로그북](/ko/iot/logbook/), 새 [자동화](/ko/iot/automations/) 단계, 읽기 전용 [UniFi](/ko/iot/unifi/), 그리고 도구가 16개에서 25개로 늘어난 [MCP](/ko/iot/mcp/)를 얻습니다.
+업그레이드할 이유: 4.16.0에는 가동 중인 공장이 걸릴 수 있는 버그가 있고 4.17.0이 이를 고칩니다. 명령 프롬프트가 Set을 삼킬 수 있어서, 운전원은 프롬프트가 닫히는 것을 보고 설정값이 나갔다고 생각하지만 아무것도 쓰이지 않았습니다. 편집기에서 규칙을 저장하면, 이름만 바꾸더라도 실행 예산이 조용히 5분으로 초기화됩니다. Relay로 푸시한 장치 파일은 Gateway가 `config pushed`라고 해도 끝내 도착하지 않습니다. EmberNet App Store 배포는 테넌트를 잃습니다. 수정 외에도 [레시피](/ko/iot/recipes/), [스크립트](/ko/iot/scripts/), [블루프린트](/ko/iot/blueprints/), [헬퍼](/ko/iot/helpers/), [로그북](/ko/iot/logbook/), 새 [자동화](/ko/iot/automations/) 단계, 읽기 전용 [UniFi](/ko/iot/unifi/), 그리고 도구가 16개에서 25개로 늘어난 [MCP](/ko/iot/mcp/)를 얻습니다.
 
 단순한 `helm upgrade`입니다. 두 버전의 두 차트를 모두 렌더링해 보았고, 모든 셀렉터와 볼륨 클레임이 같으며 새로 생기는 객체는 키의 Secret뿐입니다.
 
@@ -161,13 +161,13 @@ helm upgrade <release> https://hotloop.io/hotloop/hotloop-4.17.0.tgz --reset-the
 
 그래서 이번 업그레이드 뒤의 새 일은, `<release>-secret-key`를 클러스터의 다른 시크릿을 백업하는 방식으로 백업하되 백업 옆이 아닌 다른 곳에 보관하는 것입니다. 보호하는 백업 옆에 놓인 키는 아무것도 보호하지 못합니다. 키가 다루는 나머지는 [설치](/ko/gateway/install/#필요해지기-전에-키를-백업하세요)에 있습니다.
 
-### Edge Relay
+### Relay
 
 릴레이도 같은 태그에서 릴리스된 4.17.0입니다. 차트를 같은 종류의 URL인 `https://hotloop.io/hotloop/hotloop-edge-relay-4.17.0.tgz`로 4.17.0까지 업그레이드하고, 플래그 규칙도 같습니다. `--reset-then-reuse-values`이거나 값 파일입니다. 릴레이에서 `--reuse-values`는 실패조차 하지 않습니다. 차트의 새 `pushedDevicesFile` 기본값을 잃고 변수를 빈 값으로 렌더링하여, 푸시가 다시 읽기 전용 마운트에서 실패합니다. 그러면 네 가지를 알아 두십시오.
 
 - **푸시된 장치 파일은 `/data/pushed-devices.json`에 있습니다**(`HOTLOOP_EDGE_RELAY_PUSHED_FILE`, 차트의 `pushedDevicesFile`). 릴레이의 볼륨 위에 있습니다. 존재하는 동안에는 재시작, 파드 재배치, `devices`를 바꾸는 `helm upgrade`를 거쳐도 차트의 `devices`보다 우선합니다. 릴레이는 어느 파일로 시작했는지 로그에 남깁니다. 로컬 파일로 돌아가려면 릴레이가 연결된 동안 Gateway에서 `DELETE /api/fleet/{id}/config`(`fleet.config`)를 실행한 뒤 릴레이를 다시 시작하십시오. 이 재시작은 4.17.0의 동작입니다. 4.18.10부터는 연결된 릴레이가 즉시 되돌아갑니다.
 - **오래된 푸시가 돌아올 수 있습니다.** 4.16.0 릴레이에 한 푸시는 도착하지 않았지만 브로커가 retained 상태로 여전히 가지고 있으며, 4.17.0 릴레이는 첫 부팅에서 이를 받아 실행합니다. 오래된 것이라면 업그레이드 직후 같은 `DELETE`로 지우고 릴레이를 다시 시작하십시오. 4.18.10부터는 삭제가 즉시 적용되어 다시 시작이 필요 없습니다.
-- **Quadlet: 새 `edge-relay.container`를 받으십시오.** 4.17.0의 유닛은 4.17.0에 고정하고 `HOTLOOP_EDGE_RELAY_PUSHED_FILE`을 설정했으며, 현재 유닛도 이를 설정하지만 `:stable`을 따릅니다. 이 줄이 없으면 읽기 전용 루트에서 푸시가 여전히 실패합니다. 유닛 전체는 [Edge Relay 설치 페이지](/ko/edge-relay/install/#quadlet)에 있습니다.
+- **Quadlet: 새 `relay.container`를 받으십시오.** 4.17.0의 유닛은 4.17.0에 고정하고 `HOTLOOP_EDGE_RELAY_PUSHED_FILE`을 설정했으며, 현재 유닛도 이를 설정하지만 `:stable`을 따릅니다. 이 줄이 없으면 읽기 전용 루트에서 푸시가 여전히 실패합니다. 유닛 전체는 [Relay 설치 페이지](/ko/relay/install/#quadlet)에 있습니다.
 - **`persistence.enabled=false`가 이제 부팅됩니다.** `persistence.size`로 제한된 emptyDir 위에서 동작합니다. 선택하기 전에 대가를 알아 두십시오. 파드가 교체될 때마다 전달 큐, 푸시된 장치 파일, OPC UA 클라이언트 인증서를 잃습니다. 중요한 것은 PVC를 쓰며, 이것이 기본값입니다.
 
 ### API를 사용하는 스크립트가 알아챌 변화

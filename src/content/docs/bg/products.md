@@ -3,9 +3,9 @@ title: "Продукти HotLoop: осем в пет линии"
 description: "Осем продукта в пет линии на версиите: какво има във всеки основен продукт, коя база данни ползва, как се инсталират и как един обект минава на по-голям."
 ---
 
-HotLoop са осем продукта за производствения цех: четири, които растат заедно с обекта (IoT, Edge, Gateway и Edge Relay), плюс Flow за свързването на логиката, Cascade за работните процеси, HotLoop for CODESYS за собствения екран на PLC и Transmitter за изкарване на стойностите на PLC в мрежата.
+HotLoop са осем продукта за производствения цех: четири, които растат заедно с обекта (IoT, Edge, Gateway и Relay), плюс Flow за свързването на логиката, Cascade за работните процеси, HotLoop for CODESYS за собствения екран на PLC и Transmitter за изкарване на стойностите на PLC в мрежата.
 
-Излизат в пет линии на версиите. **HotLoop core** са IoT, Edge, Gateway и Edge Relay: четири продукта, един код, един етикет. Всяка версия на core пуска и четирите заедно, с един и същи номер на версията, всеки със свой образ, свой Helm чарт и свои Podman Quadlet единици. Изберете този, който отива на машината. Всеки продукт говори всички протоколи, които HotLoop има, така че никога не се налага да минавате на по-голям продукт само за да прочетете PLC-то на бюрото си. Функциите ги разделят. Протоколите не.
+Излизат в пет линии на версиите. **HotLoop core** са IoT, Edge, Gateway и Relay: четири продукта, един код, един етикет. Всяка версия на core пуска и четирите заедно, с един и същи номер на версията, всеки със свой образ, свой Helm чарт и свои Podman Quadlet единици. Изберете този, който отива на машината. Всеки продукт говори всички протоколи, които HotLoop има, така че никога не се налага да минавате на по-голям продукт само за да прочетете PLC-то на бюрото си. Функциите ги разделят. Протоколите не.
 
 **Flow**, **Cascade**, **HotLoop for CODESYS** и **Transmitter** са отделни линии със свои версии, така че версия на Flow никога не мести core, и обратно. Всичко под таблицата е за core. Ето откъде започва всеки от осемте:
 
@@ -14,7 +14,7 @@ HotLoop са осем продукта за производствения це�
 | **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Документация</a> | <a href="/iot/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
 | **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Документация</a> | <a href="/edge/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
 | **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Документация</a> | <a href="/gateway/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">Документация</a> | <a href="/edge-relay/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Документация</a> | <a href="/relay/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Документация</a> | <a href="/flow/install/">Инсталиране</a> | <a href="/releases/#hotloop-flow">Бележки</a> | <a href="/flow/roadmap/">Пътна карта</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Документация</a> | <a href="/cascade/running/">Инсталиране</a> | <a href="/releases/#hotloop-cascade">Бележки</a> | <a href="/cascade/roadmap/">Пътна карта</a> |
 | **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Документация</a> | <a href="/codesys/install/">Инсталиране</a> | <a href="/releases/codesys-0-3-10/">Бележки</a> | <a href="/codesys/roadmap/">Пътна карта</a> |
@@ -22,15 +22,15 @@ HotLoop са осем продукта за производствения це�
 
 Следващата таблица сравнява четирите продукта на core.
 
-| <span class="sr-only">Подробности</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
+| <span class="sr-only">Подробности</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
 | За какво служи | Основата на автоматизацията. Pi, NUC, кутия в шкаф | Кутия до машината, която продължава да работи, дори връзката нагоре да падне | Мозъкът на обекта | Опитва, препраща, оцелява. Без база данни и без интерфейс |
 | Обекти (entities), автоматизации, помощници, скриптове, рецепти, шаблони, екрани Glass, дневник, съобщения, MCP, MQTT с откриване, аларми по ISA-18.2, архиви и всеки драйвер | да | да | да | само драйвери |
 | OPC UA сървър, публикуване на Sparkplug от периферията със съхраняване и препращане | | да | да | само публикуване |
 | Парк от устройства, много обекти, планирани отчети | | | да | |
-| Образ | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |
-| Чарт | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-edge-relay` |
-| Quadlet единици | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/edge-relay.container` |
+| Образ | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-relay` |
+| Чарт | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-relay` |
+| Quadlet единици | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/relay.container` |
 | Quadlet единици върху SQLite | `deploy/quadlet/iot/sqlite/` | `deploy/quadlet/edge/sqlite/` | `deploy/quadlet/gateway/sqlite/` | няма |
 | `database.type` в чарта | `postgresql` (по подразбиране), `sqlite` | `timescaledb` (по подразбиране), `postgresql`, `sqlite` | `timescaledb` (по подразбиране), `postgresql`, `sqlite` | няма |
 | Архитектури | amd64, arm64, arm/v7 | amd64, arm64, arm/v7 | amd64, arm64 | amd64, arm64, arm/v7 |
@@ -58,7 +58,7 @@ Gateway запази имената, с които излезе, до 4.17.0 в�
 - **Pi, умни контакти, няколко датчика, MQTT брокер, пълен с Tasmota и Zigbee2MQTT, или едно PLC на бюрото:** IoT. Това е най-малкият образ (около 29 MB на arm), а образът на обикновения PostgreSQL е една шеста от този на TimescaleDB, което на SD карта е числото, което има значение.
 - **Кутия, закрепена до линия, която захранва SCADA през OPC UA или публикува нагоре през Sparkplug и преживява падането на връзката нагоре:** Edge.
 - **Обектът: всяка линия, отчети по имейл по график, edge relay-та, които докладват, повече от един обект на един екран:** Gateway.
-- **Кутия, която само да опитва и препраща, без база данни за поддържане:** Edge Relay. Вижте [справката за Edge Relay](/bg/edge-relay/reference/).
+- **Кутия, която само да опитва и препраща, без база данни за поддържане:** Relay. Вижте [справката за Relay](/bg/relay/reference/).
 
 ## Размери
 
@@ -69,7 +69,7 @@ Gateway запази имената, с които излезе, до 4.17.0 в�
 | IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
 | Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
 | Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | не се компилира |
-| Edge Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
 
 Това са размерите на диска. Без устройства HotLoop заема около 10 MB RSS, а PostgreSQL около 12 MB, и това е долната граница, не реалното число: колко ползва един продукт с опитвани устройства зависи от устройствата.
 
@@ -89,7 +89,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Наречете изданието `hotloop`, независимо от продукта. По името на изданието са наречени томът на базата данни, Secrets и Service, и запазването му е това, което позволява на един обект по-късно да мине на по-голям продукт (по-долу).
 
-В EmberNet всеки от тях е отделна карта в App Store: „HotLoop IoT“, „HotLoop Edge“, „HotLoop Gateway“ и „HotLoop Edge Relay“. Разгръщане от магазина вмъква етикетите на наемателя от таблото във всичко, което чартът генерира, а Running Apps ги показва като `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` и `HotLoop-Edge-Relay`.
+В EmberNet всеки от тях е отделна карта в App Store: „HotLoop IoT“, „HotLoop Edge“, „HotLoop Gateway“ и „HotLoop Relay“. Разгръщане от магазина вмъква етикетите на наемателя от таблото във всичко, което чартът генерира, а Running Apps ги показва като `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` и `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 
@@ -108,4 +108,4 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 ## Как излизат
 
-Един `v` таг пуска и четирите, така че IoT, Edge, Gateway и Edge Relay винаги споделят версия. Преди да се компилира каквото и да е, се проверява версията и образът на всеки чарт да съвпадат с тага, всяка Quadlet единица на приложение да следва `:stable` с проверка на състоянието, и всяка единица на база данни да съвпада с чарта си и никога да не се обновява автоматично. Чартовете на IoT и Edge се генерират от чарта на Gateway, така че поправка в единия стига до всичките три.
+Един `v` таг пуска и четирите, така че IoT, Edge, Gateway и Relay винаги споделят версия. Преди да се компилира каквото и да е, се проверява версията и образът на всеки чарт да съвпадат с тага, всяка Quadlet единица на приложение да следва `:stable` с проверка на състоянието, и всяка единица на база данни да съвпада с чарта си и никога да не се обновява автоматично. Чартовете на IoT и Edge се генерират от чарта на Gateway, така че поправка в единия стига до всичките три.

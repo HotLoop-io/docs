@@ -21,7 +21,7 @@ export const PRODUCTS = [
   { id: 'iot', name: 'HotLoop IoT', repo: 'hotloop', tagline: 'The automation base, built in Go for OT.' },
   { id: 'edge', name: 'HotLoop Edge', repo: 'hotloop', tagline: 'IoT plus the machine layer.' },
   { id: 'gateway', name: 'HotLoop Gateway', repo: 'hotloop', tagline: 'Everything, for the whole site.' },
-  { id: 'edge-relay', name: 'HotLoop Edge Relay', repo: 'hotloop', tagline: 'Poll, forward, survive.' },
+  { id: 'relay', name: 'HotLoop Relay', repo: 'hotloop', tagline: 'Poll, forward, survive.' },
   { id: 'flow', name: 'HotLoop Flow', repo: 'flow', tagline: 'Node-RED compatible flows on a Go runtime.' },
   { id: 'cascade', name: 'HotLoop Cascade', repo: 'cascade', tagline: 'The plant talking to everything else.' },
   // No repo here: HotLoop for CODESYS has no release of core to compare pages against, so its pages are all hand-written (src/pinned/codesys).
@@ -124,11 +124,11 @@ export const PAGES = [
   { product: 'edge', group: 'What Edge adds', slug: 'edge/opc-ua-server', repo: 'hotloop', file: 'docs/OPCUA-SERVER.md', title: 'OPC UA server', description: 'Publish configured devices and tags as a read-only OPC UA address space, so the SCADA you already own sees every tag without a new driver.' },
 
   // ---- HotLoop Gateway: what it adds on top of Edge ----
-  { product: 'gateway', group: 'What the Gateway adds', slug: 'gateway/fleet', repo: 'hotloop', file: 'docs/FLEET.md', title: 'Fleet management', description: 'Track every Edge Relay from its Sparkplug births and deaths, and send rebirth, restart or a new device file without driving out to the box.' },
+  { product: 'gateway', group: 'What the Gateway adds', slug: 'gateway/fleet', repo: 'hotloop', file: 'docs/FLEET.md', title: 'Fleet management', description: 'Track every Relay from its Sparkplug births and deaths, and send rebirth, restart or a new device file without driving out to the box.' },
   { product: 'gateway', group: 'What the Gateway adds', slug: 'gateway/reports', repo: 'hotloop', file: 'docs/REPORTS.md', title: 'Scheduled reports', description: 'Historian numbers on a schedule as CSV or HTML, stored and emailed, where only good readings count and every row says how many were thrown out.' },
 
-  // ---- HotLoop Edge Relay ----
-  { product: 'edge-relay', group: 'Reference', slug: 'edge-relay/reference', repo: 'hotloop', file: 'docs/EDGE-RELAY.md', title: 'Edge Relay reference', description: 'The headless poll-and-forward Sparkplug B node: what it does, every setting, the disk-backed queue, fleet config and how it is deployed.' },
+  // ---- HotLoop Relay ----
+  { product: 'relay', group: 'Reference', slug: 'relay/reference', repo: 'hotloop', file: 'docs/RELAY.md', title: 'Relay reference', description: 'The headless poll-and-forward Sparkplug B node: what it does, every setting, the disk-backed queue, fleet config and how it is deployed.' },
 
   // ---- shared pages: install, Podman Quadlet, k3s and Helm, auto-update, the lineup ----
   { product: 'shared', group: 'Install', slug: 'install/helm', repo: 'hotloop', file: 'docs/DEPLOYMENT.md', title: 'k3s and Helm', description: 'Deploy any HotLoop chart on k3s or any Kubernetes: the values worth setting, the database choice, upgrades, rollbacks and what a good install looks like.' },
@@ -281,14 +281,14 @@ Object.assign(SLUG_RULES, {
   ],
   'products': [
     [ws('HotLoop core is four products, one codebase, one tag. Every core release ships all four in lockstep,'),
-      'HotLoop is eight products for the plant floor: four that grow with a site (IoT, Edge, Gateway, and Edge Relay), plus Flow for wiring, Cascade for workflows, HotLoop for CODESYS for the PLC\'s own screen, and Transmitter for putting a PLC\'s values on the wire.\n\nThey ship on five release lines. **HotLoop core** is IoT, Edge, Gateway, and Edge Relay: four products, one codebase, one tag. Every core release ships all four in lockstep,'],
+      'HotLoop is eight products for the plant floor: four that grow with a site (IoT, Edge, Gateway, and Relay), plus Flow for wiring, Cascade for workflows, HotLoop for CODESYS for the PLC\'s own screen, and Transmitter for putting a PLC\'s values on the wire.\n\nThey ship on five release lines. **HotLoop core** is IoT, Edge, Gateway, and Relay: four products, one codebase, one tag. Every core release ships all four in lockstep,'],
     [ws("PLC on your bench. Features split them. Protocols don't."),
       "PLC on your bench. Features split them. Protocols don't.\n\n**Flow**, **Cascade**, **HotLoop for CODESYS**, and **Transmitter** are their own lines with their own versions, so a Flow release never moves the core, and the other way around. Everything below the table is about the core. Here is where each of the eight starts:\n\n"
       + '| Product | Release line | Docs | Install | Release notes | Roadmap |\n|---|---|---|---|---|---|\n'
       + [['IoT', 'HotLoop core', 'iot/overview', 'iot/install', 'releases/#hotloop-core', 'roadmap'],
          ['Edge', 'HotLoop core', 'edge/overview', 'edge/install', 'releases/#hotloop-core', 'roadmap'],
          ['Gateway', 'HotLoop core', 'gateway/overview', 'gateway/install', 'releases/#hotloop-core', 'roadmap'],
-         ['Edge Relay', 'HotLoop core', 'edge-relay/overview', 'edge-relay/install', 'releases/#hotloop-core', 'roadmap'],
+         ['Relay', 'HotLoop core', 'relay/overview', 'relay/install', 'releases/#hotloop-core', 'roadmap'],
          ['Flow', 'Flow', 'flow/overview', 'flow/install', 'releases/#hotloop-flow', 'flow/roadmap'],
          ['Cascade', 'Cascade', 'cascade/overview', 'cascade/running', 'releases/#hotloop-cascade', 'cascade/roadmap'],
          ['for CODESYS', 'HotLoop for CODESYS', 'codesys/overview', 'codesys/install', `releases/codesys-${CODESYS.version.replace(/\./g, '-')}`, 'codesys/roadmap'],

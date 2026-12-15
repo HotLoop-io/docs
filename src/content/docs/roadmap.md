@@ -5,7 +5,7 @@ description: "What HotLoop core ships today and what it does next: drivers, Glas
 editUrl: false
 ---
 
-HotLoop core is IoT, Edge, Gateway, and Edge Relay: one codebase, one version, one release for all four. Everything under Shipped is in the box today. Next is what each item will do when it lands.
+HotLoop core is IoT, Edge, Gateway, and Relay: one codebase, one version, one release for all four. Everything under Shipped is in the box today. Next is what each item will do when it lands.
 
 The other lines keep their own roadmaps: <a href="/flow/roadmap/">Flow</a>, <a href="/cascade/roadmap/">Cascade</a>, <a href="/codesys/roadmap/">HotLoop for CODESYS</a>, and <a href="/transmitter/roadmap/">Transmitter</a>. The <a href="/products/">lineup</a> has all eight side by side.
 
@@ -22,7 +22,7 @@ The other lines keep their own roadmaps: <a href="/flow/roadmap/">Flow</a>, <a h
 - **OPC UA PubSub.** Subscribe and publish over UADP, with signed and encrypted messages, and across a multicast router.
 - **Ignition interoperability.** OPC UA read in both directions with Ignition 8.3.9 over a secured channel.
 - **Edge.** An OPC UA server for the SCADA you already own, and Sparkplug publishing with store and forward that keeps the plant running with the uplink down.
-- **Edge Relay and Fleet management.** A small forwarder with no database and no screen, and a Gateway that tracks and commands every registered relay.
+- **Relay and Fleet management.** A small forwarder with no database and no screen, and a Gateway that tracks and commands every registered relay.
 - **Agent access.** More than 170 tools for an agent to read the plant and touch only what you armed, through Safe writes.
 - **Safe updates and Safe writes.** Boxes follow `:stable` and roll themselves back when an update cannot start, and every write passes one gate with an audit trail.
 

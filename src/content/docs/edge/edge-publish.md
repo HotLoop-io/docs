@@ -327,7 +327,7 @@ Destinations, Edge publisher (or `PUT /api/destinations/edge_publish`):
 
 The key is stored sealed and is not shown again. The policy has to let the client id `iiot-edge-<group>-<node>` connect, publish to `spBv1.0/<group>/*` and subscribe to `spBv1.0/<group>/NCMD/<node>`. It also has to let it subscribe to the same node's config topic. A broker that turns the handshake away is the uplink being down. Readings wait on disk and go when it is fixed.
 
-In the chart (Gateway, Edge and Edge Relay), `edgePublish.clientCertSecret` names a Secret. It holds `tls.crt` and `tls.key`, and `ca.crt` only for a private CA. The chart mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`.
+In the chart (Gateway, Edge and Relay), `edgePublish.clientCertSecret` names a Secret. It holds `tls.crt` and `tls.key`, and `ca.crt` only for a private CA. The chart mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`.
 
 **Verified:** the login, a node without a certificate and a node with one from another CA being turned away. Also a node with the right one publishing NBIRTH and NDATA. The proof is a real Mosquitto 2.1.2 with `require_certificate`. **Next:** the same run against AWS IoT Core itself.
 
@@ -368,5 +368,5 @@ A few things the chart decides for you:
   goes ready, and the rollout hangs. And two replicas would be two publishers
   on one node id.
 
-The Edge Relay chart (`charts/hotloop-edge-relay`) has its own `edgePublish:`
+The Relay chart (`charts/hotloop-relay`) has its own `edgePublish:`
 block along the same lines, minus `enabled`: the relay always publishes.

@@ -7,7 +7,7 @@ description: "Какво донесе всяко издание на HotLoop cor
 
 ## HotLoop core
 
-IoT, Edge, Gateway и Edge Relay излизат заедно от един таг, затова споделят [един набор бележки към изданията](/bg/releases/core/).
+IoT, Edge, Gateway и Relay излизат заедно от един таг, затова споделят [един набор бележки към изданията](/bg/releases/core/).
 
 - [Бележки към изданието: HotLoop core 4.27.1](/bg/releases/hotloop-4-27-1/)
 - [Бележки към изданието: HotLoop core 4.27.0](/bg/releases/hotloop-4-27-0/)

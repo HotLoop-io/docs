@@ -147,7 +147,7 @@ Restringi l'ingress al namespace della dashboard una volta noto. L'egress è vol
 
 ### Hardware: radio USB, adattatori seriali e Bluetooth
 
-Dalla 4.19.7 ogni chart HotLoop (Gateway, IoT, Edge ed Edge Relay) viene fornito con l'accesso di cui l'hardware ha bisogno, attivo, così un'installazione semplice dall'App Store o da helm vede ciò che è collegato al nodo senza alcuna modifica a mano, sulla rete dei pod. È il blocco `hardware:` di `values.yaml`: tre interruttori attivi per impostazione predefinita e uno facoltativo disattivato:
+Dalla 4.19.7 ogni chart HotLoop (Gateway, IoT, Edge e Relay) viene fornito con l'accesso di cui l'hardware ha bisogno, attivo, così un'installazione semplice dall'App Store o da helm vede ciò che è collegato al nodo senza alcuna modifica a mano, sulla rete dei pod. È il blocco `hardware:` di `values.yaml`: tre interruttori attivi per impostazione predefinita e uno facoltativo disattivato:
 
 | Valore | Predefinito | Cosa fa |
 |---|---|---|

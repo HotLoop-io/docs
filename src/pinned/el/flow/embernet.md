@@ -16,7 +16,7 @@ sidebar:
 - [Broker μηνυμάτων AnvilMQ](https://docs.embernet.ai/docs/services/anvilmq)
 - [Πρόσβαση στο EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
 - [Το HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [Το HotLoop Edge Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [Το HotLoop Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [Το HotLoop Cascade στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 
 Το [HotLoop σε επιχείρηση](/el/business/) καλύπτει την άδεια χρήσης και πώς θα επικοινωνήσετε μαζί μας.

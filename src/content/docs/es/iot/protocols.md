@@ -209,7 +209,7 @@ Solo se ejercitó en este sentido lo que el servidor de la 8.3 ofrece de fábric
 
 **El otro sentido también está verificado: el cliente OPC UA de Ignition 8.3.9 lee el servidor OPC UA de HotLoop**, con sesión iniciada como visor de HotLoop, con todas las políticas y modos de seguridad que ofrece Ignition. La configuración, la confianza de certificados en ambos sentidos, las trampas y la matriz de políticas están en [Servidor OPC UA](/es/edge/opc-ua-server/#ignition-83-como-cliente). Encontró dos errores de HotLoop, ambos corregidos: el servidor generaba un certificado nuevo cada vez que se recreaba su contenedor, lo que rompía la confianza de Ignition tras cada actualización, y Descubrir tags declaraba todos los tags como float, de modo que un tag de texto llegaba a Ignition como `Bad_TypeMismatch` (más arriba).
 
-Siguiente: el nodo de borde Sparkplug de HotLoop y el Edge Relay funcionarán contra el MQTT Engine de Ignition.
+Siguiente: el nodo de borde Sparkplug de HotLoop y el Relay funcionarán contra el MQTT Engine de Ignition.
 
 ### OPC UA PubSub (UADP)
 
@@ -674,7 +674,7 @@ Todo controlador que entrega un número ya decodificado comprueba la misma lista
 
 ### Dónde vive
 
-En el tag, guardado con él. Por la API es la lista `noData` en `POST /api/tags` (consulte [la API HTTP](/es/iot/api/#post-apitags)), en el editor es la casilla de arriba, y en un Edge Relay es el mismo JSON en el tag del archivo de dispositivo (consulte [Referencia de Edge Relay](/es/edge-relay/reference/)). Guardar el tag recarga el dispositivo en ejecución, así que un cambio surte efecto en el siguiente sondeo y nada se reinicia a mano. Un redescubrimiento deja intacta la lista de un tag.
+En el tag, guardado con él. Por la API es la lista `noData` en `POST /api/tags` (consulte [la API HTTP](/es/iot/api/#post-apitags)), en el editor es la casilla de arriba, y en un Relay es el mismo JSON en el tag del archivo de dispositivo (consulte [Referencia de Relay](/es/relay/reference/)). Guardar el tag recarga el dispositivo en ejecución, así que un cambio surte efecto en el siguiente sondeo y nada se reinicia a mano. Un redescubrimiento deja intacta la lista de un tag.
 
 ## Calidad
 

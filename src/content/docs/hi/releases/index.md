@@ -7,7 +7,7 @@ description: "HotLoop core, Flow, Cascade, HotLoop for CODESYS और Transmitte
 
 ## HotLoop core
 
-IoT, Edge, Gateway और Edge Relay एक ही टैग से साथ जारी होते हैं, इसलिए वे [रिलीज़ नोट्स का एक ही सेट](/hi/releases/core/) साझा करते हैं।
+IoT, Edge, Gateway और Relay एक ही टैग से साथ जारी होते हैं, इसलिए वे [रिलीज़ नोट्स का एक ही सेट](/hi/releases/core/) साझा करते हैं।
 
 - [रिलीज़ नोट्स: HotLoop core 4.27.1](/hi/releases/hotloop-4-27-1/)
 - [रिलीज़ नोट्स: HotLoop core 4.27.0](/hi/releases/hotloop-4-27-0/)

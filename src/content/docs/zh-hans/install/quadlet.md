@@ -12,7 +12,7 @@ description: "用 Podman Quadlet 在 Pi 或小型工业 PC 上把 HotLoop 作为
 | `iot/` | HotLoop IoT，含 PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge，含 TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway，含 TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| 本目录 | HotLoop Edge Relay，无数据库 | `ghcr.io/hotloop-io/hotloop-edge-relay` |
+| 本目录 | HotLoop Relay，无数据库 | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [产品页面](/zh-hans/products/)会告诉您需要哪一个。
 
@@ -30,7 +30,7 @@ description: "用 Podman Quadlet 在 Pi 或小型工业 PC 上把 HotLoop 作为
 
 三个 Podman 密钥保存不适合放进文件的内容：`hotloop-db-password`、`hotloop-secret-key`（加密数据库中的设备密码；请在设备之外保留一份副本）和 `hotloop-admin-password-hash`（首位管理员密码的 bcrypt 哈希，绝不是密码本身）。
 
-**Podman 5.0 或更高版本。** Raspberry Pi OS Bookworm 自带的是完全没有 Quadlet 的 Podman 4.3：请使用 Raspberry Pi OS Trixie(Podman 5.4)或更高版本。下面的更新是在 Podman 6.1.3 上运行的；共用相同键的 Edge Relay 单元则在 4.9.3 上运行。另外，请把数据库卷放在 USB SSD 上，而不是 SD 卡上。历史数据全天都在写入，SD 卡正是这样损坏的。
+**Podman 5.0 或更高版本。** Raspberry Pi OS Bookworm 自带的是完全没有 Quadlet 的 Podman 4.3：请使用 Raspberry Pi OS Trixie(Podman 5.4)或更高版本。下面的更新是在 Podman 6.1.3 上运行的；共用相同键的 Relay 单元则在 4.9.3 上运行。另外，请把数据库卷放在 USB SSD 上，而不是 SD 卡上。历史数据全天都在写入，SD 卡正是这样损坏的。
 
 ### 为什么所有产品使用相同的名称
 
@@ -98,27 +98,27 @@ curl -s localhost:8080/api/status
 
 `iot/sqlite/hotloop.container` 及其卷从已提交的文件在 Podman 4.9.3 上于 systemd(`systemctl --user`)下无 root 运行，只改了名称、端口、镜像（由同一代码树构建）以及用户管理器所需的运行时目录。单元健康启动，`/healthz` 和 `/readyz` 返回 200，管理员用哈希密钥登录，`/api/status` 有响应，`hotloop.db`、`hotloop.db-wal` 和 `hotloop.db-shm` 出现在卷上，重启没有应用任何迁移并让管理员再次登录。Edge 和 Gateway 的 `sqlite/` 单元除镜像和保留期默认值外是同一个文件，并已在真实的 Pi 上、在裸机上以 root 于 systemd 下运行过（2026-11-17）。
 
-## Edge Relay
+## Relay
 
-- **`edge-relay-hold.conf`**：可选：在操作员批准之前保留镜像更新。是 systemd 的 drop-in，不属于默认安装。
-- **`edge-relay.container`**，服务本身。完整安装步骤在它自己头部的注释里；复制任何内容之前请先阅读。
-- **`edge-relay-data.volume`**，用于转发队列的具名 Podman 卷，使缓冲的读数在容器重启后依然保留。服务首次启动时 Podman 会自动创建它。
-- **`devices.example.json`**，设备文件的起点。把它复制到 `/etc/edge-relay/devices.json`，并按本现场的实际设备编辑；完整格式见 [Edge Relay 参考](/zh-hans/edge-relay/reference/)。
+- **`relay-hold.conf`**：可选：在操作员批准之前保留镜像更新。是 systemd 的 drop-in，不属于默认安装。
+- **`relay.container`**，服务本身。完整安装步骤在它自己头部的注释里；复制任何内容之前请先阅读。
+- **`relay-data.volume`**，用于转发队列的具名 Podman 卷，使缓冲的读数在容器重启后依然保留。服务首次启动时 Podman 会自动创建它。
+- **`devices.example.json`**，设备文件的起点。把它复制到 `/etc/relay/devices.json`，并按本现场的实际设备编辑；完整格式见 [Relay 参考](/zh-hans/relay/reference/)。
 
 ### 快速开始
 
 ```sh
-sudo mkdir -p /etc/containers/systemd /etc/edge-relay
-sudo cp edge-relay.container edge-relay-data.volume /etc/containers/systemd/
-sudo cp devices.example.json /etc/edge-relay/devices.json   # then edit it
-sudo "$EDITOR" /etc/containers/systemd/edge-relay.container  # broker, group, node
+sudo mkdir -p /etc/containers/systemd /etc/relay
+sudo cp relay.container relay-data.volume /etc/containers/systemd/
+sudo cp devices.example.json /etc/relay/devices.json   # then edit it
+sudo "$EDITOR" /etc/containers/systemd/relay.container  # broker, group, node
 
 # Skip this if the broker takes anonymous connections.
-printf '%s' 'your-broker-password' | sudo podman secret create edge-relay-broker-password -
+printf '%s' 'your-broker-password' | sudo podman secret create relay-broker-password -
 
 sudo systemctl daemon-reload
-sudo systemctl start edge-relay.service
-sudo systemctl status edge-relay.service
+sudo systemctl start relay.service
+sudo systemctl status relay.service
 curl localhost:8081/status
 ```
 
@@ -128,10 +128,10 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-如果新镜像通不过健康检查，Podman 会把旧镜像放回去。Gateway 的设备群列表显示每个中继的版本和镜像摘要，并记录每一次变更。若要在管理员于 Gateway 上批准之前保留更新，请按该文件顶部注释所述安装 `edge-relay-hold.conf`，并关闭定时器。这样做能做到的一切，以及做不到的，都在 [Edge Relay 参考](/zh-hans/edge-relay/reference/#更新-relay)中。
+如果新镜像通不过健康检查，Podman 会把旧镜像放回去。Gateway 的设备群列表显示每个中继的版本和镜像摘要，并记录每一次变更。若要在管理员于 Gateway 上批准之前保留更新，请按该文件顶部注释所述安装 `relay-hold.conf`，并关闭定时器。这样做能做到的一切，以及做不到的，都在 [Relay 参考](/zh-hans/relay/reference/#更新-relay)中。
 
-要使本地文件的更改生效：编辑它，然后运行 `sudo systemctl restart edge-relay.service`。中继在启动时读取该文件，不会监视它。
+要使本地文件的更改生效：编辑它，然后运行 `sudo systemctl restart relay.service`。中继在启动时读取该文件，不会监视它。
 
-Gateway 推送的设备文件不需要这些：它即时生效，无需重启。它无法写入 `/etc/edge-relay/devices.json`（那是在只读根上以 `:ro` 挂载的），所以它放在数据卷上，名为 `/data/pushed-devices.json`，只要它存在，中继就运行并从它启动。在清除推送之前，您对本地文件的编辑都不会被使用：中继运行时在 Gateway 上执行 `DELETE /api/fleet/{id}/config`，它会立即切回本地文件。journal 会说明它在用哪个文件，所以在怀疑您的 JSON 之前先在那里查看。
+Gateway 推送的设备文件不需要这些：它即时生效，无需重启。它无法写入 `/etc/relay/devices.json`（那是在只读根上以 `:ro` 挂载的），所以它放在数据卷上，名为 `/data/pushed-devices.json`，只要它存在，中继就运行并从它启动。在清除推送之前，您对本地文件的编辑都不会被使用：中继运行时在 Gateway 上执行 `DELETE /api/fleet/{id}/config`，它会立即切回本地文件。journal 会说明它在用哪个文件，所以在怀疑您的 JSON 之前先在那里查看。
 
 已对照真正的 `quadlet` 二进制文件验证（`podman-5.8.6` 的 `/usr/libexec/podman/quadlet -dryrun`）：两个单元都能无错误解析，并生成预期的 `podman run` 调用，卷依赖和密钥自动接入。

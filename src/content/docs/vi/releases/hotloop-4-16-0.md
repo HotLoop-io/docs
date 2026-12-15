@@ -15,7 +15,7 @@ Ghi chú đầy đủ nằm trong README: Những gì thay đổi trong 4.16.0, 
 - **Thông báo đến tận điện thoại:** ntfy và bot Discord có nút Acknowledge, Gotify và webhook Discord, với giới hạn tần suất gom cả một loạt thông báo dồn dập thành một bản tóm tắt.
 - **Các bản sửa quan trọng với nhà máy đang chạy:** bỏ hoãn (unshelve) có thể xóa một cảnh báo chưa xác nhận; một subscription OPC UA có thể im lặng mãi mãi trong khi phiên vẫn báo đã kết nối; một thiết bị Modbus im lặng mất tới 15 phút mới bị coi là ngừng; webhook lỗi ghi URL của nó vào log, mà với Discord và ntfy URL đó chính là mật khẩu; khôi phục nạp cột theo vị trí; mỗi lần triển khai lại đều thay chứng chỉ của máy chủ OPC UA nên Ignition thôi tin nó; Discover tags nhập mọi nút OPC UA thành float; màn hình Settings nêu tên các biến thăm dò mà không có gì đọc.
 - **Ignition 8.3.9 đọc được máy chủ OPC UA của chúng tôi**, đã kiểm chứng từ đầu đến cuối, và máy chủ giờ báo `HotLoop` là nhà sản xuất.
-- **Edge Relay ra mắt** với image và chart riêng, đồng bộ với Gateway. TimescaleDB 2.30.1, và phần mở rộng giờ tự cập nhật.
+- **Relay ra mắt** với image và chart riêng, đồng bộ với Gateway. TimescaleDB 2.30.1, và phần mở rộng giờ tự cập nhật.
 
 ### Thay đổi API
 

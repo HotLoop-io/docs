@@ -16,7 +16,7 @@ HotLoop Flow محرك تدفقات مرئي للمصنع. تقوم EmberNet بت
 - [وسيط رسائل AnvilMQ](https://docs.embernet.ai/docs/services/anvilmq)
 - [الوصول إلى EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
 - [HotLoop Gateway على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge Relay على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [HotLoop Cascade على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 
 تغطي صفحة [استخدام HotLoop في الأعمال](/ar/business/) الترخيص وطريقة التواصل معنا.

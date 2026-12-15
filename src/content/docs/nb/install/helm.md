@@ -147,7 +147,7 @@ Begrens ingress til dashbordets namespace når det er kjent. Egress er med vilje
 
 ### Maskinvare: USB-radioer, serielle adaptere og Bluetooth
 
-Fra 4.19.7 leveres hvert HotLoop-chart (Gateway, IoT, Edge og Edge Relay) med tilgangen maskinvare trenger, på, så en vanlig installasjon fra App Store eller fra helm ser det som er koblet til noden uten manuell redigering, på pod-nettverket. Det er `hardware:`-blokken i `values.yaml`: tre brytere som er på som standard, og ett tilvalg som er av som standard:
+Fra 4.19.7 leveres hvert HotLoop-chart (Gateway, IoT, Edge og Relay) med tilgangen maskinvare trenger, på, så en vanlig installasjon fra App Store eller fra helm ser det som er koblet til noden uten manuell redigering, på pod-nettverket. Det er `hardware:`-blokken i `values.yaml`: tre brytere som er på som standard, og ett tilvalg som er av som standard:
 
 | Verdi | Standard | Hva den gjør |
 |---|---|---|

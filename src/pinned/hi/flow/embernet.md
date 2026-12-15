@@ -16,7 +16,7 @@ EmberNet दस्तावेज़ों में यह कहाँ है:
 - [AnvilMQ मैसेज ब्रोकर](https://docs.embernet.ai/docs/services/anvilmq)
 - [EmberCORE तक पहुँच](https://docs.embernet.ai/docs/dashboard/access)
 - [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet पर HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet पर HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।

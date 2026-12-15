@@ -7,6 +7,6 @@ sidebar:
 
 Dette er multi-arkitektur-bygget av [4.24.6](/nb/releases/hotloop-4-24-6/). Produktkoden er den samme som i 4.24.6: hver funksjon har sitt kanoniske navn i menyen, i skjermbildene og i hjelpeteksten, på alle fjorten språk.
 
-4.24.7 bygger hele settet: Gateway for amd64 og arm64, og Edge, IoT og Edge Relay for amd64, arm64 og arm/v7. Les [notatene for 4.24.6](/nb/releases/hotloop-4-24-6/) for alt som er endret.
+4.24.7 bygger hele settet: Gateway for amd64 og arm64, og Edge, IoT og Relay for amd64, arm64 og arm/v7. Les [notatene for 4.24.6](/nb/releases/hotloop-4-24-6/) for alt som er endret.
 
 - Alle fire chartene (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) står på 4.24.7, med alle tidligere versjoner fortsatt i indeksen.

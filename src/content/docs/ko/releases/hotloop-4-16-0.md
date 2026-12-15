@@ -15,7 +15,7 @@ sidebar:
 - **휴대폰에 도착하는 알림:** Acknowledge 버튼이 있는 ntfy와 Discord 봇, Gotify, Discord webhook을 지원하며, 알림이 몰릴 때는 속도 제한이 한 건의 요약으로 묶어 줍니다.
 - **가동 중인 플랜트에 중요한 수정:** 보류 해제(unshelve)가 미확인 알람을 지울 수 있었습니다. OPC UA 구독이 세션에는 연결됨으로 표시된 채 영영 조용해질 수 있었습니다. 응답 없는 Modbus 장치가 다운으로 판정되기까지 최대 15분이 걸렸습니다. 실패한 webhook이 URL을 로그에 남겼는데, Discord와 ntfy에서는 이 URL이 곧 비밀번호입니다. 복원이 컬럼을 위치 순서로 읽어 들였습니다. 재배포할 때마다 OPC UA 서버 인증서가 바뀌어 Ignition이 더 이상 신뢰하지 않았습니다. Discover tags가 모든 OPC UA 노드를 float로 가져왔습니다. Settings 화면이 아무도 읽지 않는 폴링 변수를 표시했습니다.
 - **Ignition 8.3.9가 우리 OPC UA 서버를 읽습니다.** 처음부터 끝까지 검증했으며, 서버는 이제 제조사를 `HotLoop`으로 보고합니다.
-- **Edge Relay가 출시됩니다.** 자체 이미지와 차트를 갖추고 Gateway와 보조를 맞춥니다. TimescaleDB 2.30.1이며 확장은 이제 스스로 업데이트됩니다.
+- **Relay가 출시됩니다.** 자체 이미지와 차트를 갖추고 Gateway와 보조를 맞춥니다. TimescaleDB 2.30.1이며 확장은 이제 스스로 업데이트됩니다.
 
 ### API 변경 사항
 

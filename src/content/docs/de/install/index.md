@@ -24,13 +24,13 @@ Ein HotLoop-Produkt läuft auf zwei Arten richtig: mit Helm auf k3s oder jedem K
 | [HotLoop IoT](/de/iot/overview/) | 4.27.1 | Ja | Ja | [IoT installieren](/de/iot/install/) |
 | [HotLoop Edge](/de/edge/overview/) | 4.27.1 | Ja | Ja | [Edge installieren](/de/edge/install/) |
 | [HotLoop Gateway](/de/gateway/overview/) | 4.27.1 | Ja | Ja | [Das Gateway installieren](/de/gateway/install/) |
-| [HotLoop Edge Relay](/de/edge-relay/overview/) | 4.27.1 | Ja | Ja | [Das Edge Relay installieren](/de/edge-relay/install/) |
+| [HotLoop Relay](/de/relay/overview/) | 4.27.1 | Ja | Ja | [Das Relay installieren](/de/relay/install/) |
 | [HotLoop Flow](/de/flow/overview/) | 2.18.5 | Ja | Ja | [Flow installieren](/de/flow/install/) |
 | [HotLoop Cascade](/de/cascade/overview/) | 1.7.1 | Ja, ohne Login | Ja, ohne Login, siehe [Cascade mit Podman Quadlet](/de/cascade/quadlet/) | [Cascade betreiben](/de/cascade/running/) |
 | [HotLoop for CODESYS](/de/codesys/overview/) | 0.3.10 | Ja, oder der EmberCORE App Store | Nein | [HotLoop for CODESYS installieren](/de/codesys/install/) |
 | [HotLoop Transmitter](/de/transmitter/overview/) | 1.3.0 | Nein, es ist eine CODESYS-Bibliothek | Nein, es ist eine CODESYS-Bibliothek | [Transmitter installieren](/de/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway und Edge Relay kommen aus einem Tag, im Gleichschritt, und teilen sich deshalb eine Versionsnummer. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigene. Die Quadlet-Units von IoT, Edge und Gateway brauchen Podman 5.0 oder neuer, und die des Relays lief auf Podman 4.9.3. Raspberry Pi OS Bookworm liefert 4.3 mit, das Quadlet gar nicht kennt, ein Pi braucht also Trixie oder neuer.
+HotLoop IoT, Edge, Gateway und Relay kommen aus einem Tag, im Gleichschritt, und teilen sich deshalb eine Versionsnummer. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigene. Die Quadlet-Units von IoT, Edge und Gateway brauchen Podman 5.0 oder neuer, und die des Relays lief auf Podman 4.9.3. Raspberry Pi OS Bookworm liefert 4.3 mit, das Quadlet gar nicht kennt, ein Pi braucht also Trixie oder neuer.
 
 ## Aus dem EmberNet App Store installieren
 
@@ -51,7 +51,7 @@ Ihr Browser kann dieses Video nicht abspielen. <a href="/embernet-install/instal
 
 2. Wählen Sie die Kategorie **HotLoop** und drücken Sie bei HotLoop Gateway auf **Bereitstellen**. Jedes HotLoop-Produkt hat in dieser Kategorie seine eigene Karte.
 
-   ![Der App Store, gefiltert auf die Kategorie HotLoop, mit den Karten HotLoop Cascade, Edge, Edge Relay, Flow, Gateway und IoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
+   ![Der App Store, gefiltert auf die Kategorie HotLoop, mit den Karten HotLoop Cascade, Edge, Relay, Flow, Gateway und IoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
 
 3. Wählen Sie den Knoten und drücken Sie erneut auf **Bereitstellen**.
 

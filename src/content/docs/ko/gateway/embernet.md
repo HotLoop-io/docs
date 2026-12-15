@@ -18,7 +18,7 @@ EmberNet 문서에서 볼 수 있는 곳입니다.
 - [EmberCORE 접근](https://docs.embernet.ai/docs/dashboard/access)
 - [EmberNet의 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
 - [EmberNet의 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet의 HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet의 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet의 HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
 - [EmberNet의 HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 - [EmberNet의 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)

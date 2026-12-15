@@ -200,7 +200,7 @@ poll looks like a broken driver rather than a firewall rule.
 
 ### Hardware: USB radios, serial adapters, and Bluetooth
 
-From 4.19.7 every HotLoop chart (Gateway, IoT, Edge and the Edge Relay) ships with the access hardware needs, on, so a plain install from the App Store or from helm sees what is plugged into the node with no hand edit, on the pod network. It is the `hardware:` block in `values.yaml`: three switches that default on, and one opt-in that defaults off:
+From 4.19.7 every HotLoop chart (Gateway, IoT, Edge and the Relay) ships with the access hardware needs, on, so a plain install from the App Store or from helm sees what is plugged into the node with no hand edit, on the pod network. It is the `hardware:` block in `values.yaml`: three switches that default on, and one opt-in that defaults off:
 
 | Value | Default | What it does |
 |---|---|---|

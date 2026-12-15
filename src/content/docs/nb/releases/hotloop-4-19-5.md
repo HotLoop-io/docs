@@ -7,7 +7,7 @@ sidebar:
 
 Dette er multi-arch-bygget av [4.19.4](/nb/releases/hotloop-4-19-4/) og ingenting annet. Koden er samme commits kode med versjonen økt: ingen retting, ingen funksjon, ingen endring i oppførsel.
 
-4.19.4 ble bygd bare for amd64, slik at den kunne nå produksjon og regnes som stable før arm-imagene var bygd. 4.19.5 bygger hele settet: Gateway for amd64 og arm64, og Edge, IoT og Edge Relay for amd64, arm64 og arm/v7. En arm-boks går fra imagene den kjørte til 4.19.4-koden ved å hente `stable`.
+4.19.4 ble bygd bare for amd64, slik at den kunne nå produksjon og regnes som stable før arm-imagene var bygd. 4.19.5 bygger hele settet: Gateway for amd64 og arm64, og Edge, IoT og Relay for amd64, arm64 og arm/v7. En arm-boks går fra imagene den kjørte til 4.19.4-koden ved å hente `stable`.
 
 Les [notatene for 4.19.4](/nb/releases/hotloop-4-19-4/) for alt som har endret seg siden den sist utgitte versjonen.
 

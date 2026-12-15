@@ -3,7 +3,7 @@ title: "HotLoop-Roadmap"
 description: "Was HotLoop core heute bietet und was als Nächstes kommt: Treiber, Glass-Bildschirme, Edge, Flottenverwaltung und OPC UA PubSub."
 ---
 
-HotLoop core ist IoT, Edge, Gateway und Edge Relay: ein Code, eine Version, ein Release für alle vier. Alles unter Heute enthalten ist heute im Paket. Als Nächstes sagt, was jeder Punkt tun wird, sobald er da ist.
+HotLoop core ist IoT, Edge, Gateway und Relay: ein Code, eine Version, ein Release für alle vier. Alles unter Heute enthalten ist heute im Paket. Als Nächstes sagt, was jeder Punkt tun wird, sobald er da ist.
 
 Die anderen Linien haben eigene Roadmaps: <a href="/de/flow/roadmap/">Flow</a>, <a href="/de/cascade/roadmap/">Cascade</a>, <a href="/de/codesys/roadmap/">HotLoop for CODESYS</a> und <a href="/de/transmitter/roadmap/">Transmitter</a>. Die <a href="/de/products/">Produktpalette</a> zeigt alle acht nebeneinander.
 
@@ -20,7 +20,7 @@ Die anderen Linien haben eigene Roadmaps: <a href="/de/flow/roadmap/">Flow</a>, 
 - **OPC UA PubSub.** Abonnieren und Veröffentlichen über UADP, mit signierten und verschlüsselten Nachrichten, auch über einen Multicast-Router.
 - **Interoperabilität mit Ignition.** OPC UA in beide Richtungen gelesen mit Ignition 8.3.9 über einen gesicherten Kanal.
 - **Edge.** Ein OPC-UA-Server für das SCADA, das Sie schon haben, und Sparkplug-Publishing mit Store-and-Forward, das die Anlage bei ausgefallener Verbindung weiterlaufen lässt.
-- **Edge Relay und Flottenverwaltung.** Ein kleiner Weiterleiter ohne Datenbank und ohne Bildschirm und ein Gateway, das jedes registrierte Relay verfolgt und steuert.
+- **Relay und Flottenverwaltung.** Ein kleiner Weiterleiter ohne Datenbank und ohne Bildschirm und ein Gateway, das jedes registrierte Relay verfolgt und steuert.
 - **Agentenzugriff.** Mehr als 170 Werkzeuge, mit denen ein Agent die Anlage liest und nur anfasst, was Sie scharf geschaltet haben, über Safe writes.
 - **Safe updates und Safe writes.** Boxen folgen `:stable` und rollen sich selbst zurück, wenn ein Update nicht startet, und jeder Schreibzugriff läuft durch ein Gate mit Prüfspur.
 

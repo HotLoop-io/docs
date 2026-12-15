@@ -7,7 +7,7 @@ HotLoop conserve son propre historique, et cela ne change pas. Mais une usine a 
 
 Chaque mesure que conserve l'historien intégré va vers chaque cible : les mêmes mesures, après la même bande morte, avec la même qualité. Ni plus, ni moins. Une tendance tracée depuis la cible et une tendance tracée dans HotLoop concordent, car ce sont les mêmes lignes.
 
-Les cibles existent dans HotLoop IoT, Edge et Gateway. Pas dans l'Edge Relay : il n'a pas d'historique propre pour remettre une cible à niveau, et le rôle d'un relais est d'amener les mesures jusqu'à un Gateway, qui peut les écrire n'importe où.
+Les cibles existent dans HotLoop IoT, Edge et Gateway. Pas dans le Relay : il n'a pas d'historique propre pour remettre une cible à niveau, et le rôle d'un relais est d'amener les mesures jusqu'à un Gateway, qui peut les écrire n'importe où.
 
 Bases de données dans lesquelles HotLoop écrit :
 

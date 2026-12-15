@@ -463,7 +463,7 @@ was recreated, which broke Ignition's trust after every upgrade, and Discover
 tags declared every tag a float, so a text tag reached Ignition as
 `Bad_TypeMismatch` (above).
 
-Next: HotLoop's Sparkplug edge node and Edge Relay will run against Ignition's MQTT Engine.
+Next: HotLoop's Sparkplug edge node and Relay will run against Ignition's MQTT Engine.
 
 ### OPC UA PubSub (UADP)
 
@@ -1348,8 +1348,8 @@ like these; most of what MTConnect and UniFi report never does.
 
 On the tag, saved with it. Through the API it is the `noData` list on
 `POST /api/tags` (see [the HTTP API](/iot/api/#post-apitags)), in the editor it is the
-box above, and in an Edge Relay it is the same JSON in the device file's tag
-(see [Edge Relay reference](/edge-relay/reference/)). Saving the tag reloads the running
+box above, and in a Relay it is the same JSON in the device file's tag
+(see [Relay reference](/relay/reference/)). Saving the tag reloads the running
 device, so a change takes effect on the next poll and nothing restarts by hand.
 A re-discovery leaves a tag's list alone.
 

@@ -9,6 +9,6 @@ sidebar:
 
 This is the multi-arch build of [4.24.6](/releases/hotloop-4-24-6/). The product code is the same as 4.24.6's: every feature carries its canonical name in the menu, the screens and the help text, in all fourteen languages.
 
-4.24.7 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Edge Relay for amd64, arm64 and arm/v7. Read [4.24.6's notes](/releases/hotloop-4-24-6/) for everything that changed.
+4.24.7 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Relay for amd64, arm64 and arm/v7. Read [4.24.6's notes](/releases/hotloop-4-24-6/) for everything that changed.
 
 - All four charts (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) are at 4.24.7, with every earlier version still in the index.

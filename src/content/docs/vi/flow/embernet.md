@@ -18,7 +18,7 @@ Vị trí của nó trong tài liệu EmberNet:
 - [Broker thông điệp AnvilMQ](https://docs.embernet.ai/docs/services/anvilmq)
 - [Truy cập EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
 - [HotLoop Gateway trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge Relay trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [HotLoop Cascade trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 
 [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.

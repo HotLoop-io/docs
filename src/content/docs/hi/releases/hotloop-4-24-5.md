@@ -7,6 +7,6 @@ sidebar:
 
 यह [4.24.4](/hi/releases/hotloop-4-24-4/) का मल्टी-आर्किटेक्चर बिल्ड है। प्रोडक्ट कोड 4.24.4 जैसा ही है: स्क्रीन फ़ीचर HotLoop Glass है, मेनू, लेबल और संदेशों में, चौदहों भाषाओं में।
 
-4.24.5 पूरा सेट बनाता है: Gateway amd64 और arm64 के लिए, और Edge, IoT और Edge Relay amd64, arm64 और arm/v7 के लिए। जो कुछ बदला, उसके लिए [4.24.4 के नोट्स](/hi/releases/hotloop-4-24-4/) पढ़ें।
+4.24.5 पूरा सेट बनाता है: Gateway amd64 और arm64 के लिए, और Edge, IoT और Relay amd64, arm64 और arm/v7 के लिए। जो कुछ बदला, उसके लिए [4.24.4 के नोट्स](/hi/releases/hotloop-4-24-4/) पढ़ें।
 
 - चारों चार्ट (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) 4.24.5 पर हैं, और हर पिछला संस्करण अब भी इंडेक्स में है।

@@ -13,7 +13,7 @@ Vị trí của nó trong tài liệu EmberNet:
 - [Tổng quan App Store](https://docs.embernet.ai/docs/app-store/overview)
 - [HotLoop Gateway trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
 - [HotLoop Edge trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop Edge Relay trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.
 

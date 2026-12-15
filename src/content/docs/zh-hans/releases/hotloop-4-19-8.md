@@ -17,7 +17,7 @@ sidebar:
 
 ## 4.19.7 中还有(沿用)
 
-- **每个 HotLoop chart 出厂时都开启了硬件访问。** 一个 `hardware:` 块,三个默认开启的开关:应用容器以 privileged 和 root 运行,节点的 `/dev` 挂载到 `/dev`(USB 无线电和串口适配器,包括之后插入的),节点的 `/run/dbus` 被挂载(通过节点的 BlueZ 使用蓝牙)。pod 仍留在 pod 网络上。普通安装,无论来自 App Store 还是 helm,无需手工修改就能看到插在节点上的东西。HotLoop 自己还没有蓝牙、Z-Wave 或 USB 串口的代码(Zigbee 通过 MQTT 上的 Zigbee2MQTT 到来);这是那些代码或 sidecar 将需要的访问权。它有代价:pod 在节点上是 root(NetworkPolicy 默认保持开启)。`hardware.bluetooth.hostNetwork` 是需要节点网络的场景(原始蓝牙套接字、节点自身网络上的发现)的 opt-in,默认关闭:开启后,页面在节点的每个地址上通过 `service.targetPort` 应答,每个节点每个端口一个 HotLoop,并且 NetworkPolicy 不适用于该 pod。可以用这三个开关关闭任何一部分;三个全关时,渲染结果逐行就是 4.19.6 渲染出的 pod。参见 [DEPLOYMENT.md 中的 Hardware](/zh-hans/install/helm/#硬件usb-无线电串口适配器和蓝牙)。Edge Relay 的 chart 有同样的块。
+- **每个 HotLoop chart 出厂时都开启了硬件访问。** 一个 `hardware:` 块,三个默认开启的开关:应用容器以 privileged 和 root 运行,节点的 `/dev` 挂载到 `/dev`(USB 无线电和串口适配器,包括之后插入的),节点的 `/run/dbus` 被挂载(通过节点的 BlueZ 使用蓝牙)。pod 仍留在 pod 网络上。普通安装,无论来自 App Store 还是 helm,无需手工修改就能看到插在节点上的东西。HotLoop 自己还没有蓝牙、Z-Wave 或 USB 串口的代码(Zigbee 通过 MQTT 上的 Zigbee2MQTT 到来);这是那些代码或 sidecar 将需要的访问权。它有代价:pod 在节点上是 root(NetworkPolicy 默认保持开启)。`hardware.bluetooth.hostNetwork` 是需要节点网络的场景(原始蓝牙套接字、节点自身网络上的发现)的 opt-in,默认关闭:开启后,页面在节点的每个地址上通过 `service.targetPort` 应答,每个节点每个端口一个 HotLoop,并且 NetworkPolicy 不适用于该 pod。可以用这三个开关关闭任何一部分;三个全关时,渲染结果逐行就是 4.19.6 渲染出的 pod。参见 [DEPLOYMENT.md 中的 Hardware](/zh-hans/install/helm/#硬件usb-无线电串口适配器和蓝牙)。Relay 的 chart 有同样的块。
 - **UniFi 地图和 Entities 条不再写出“null”这个词。** 一个把缺失值交给 `append` 或 `replaceChildren` 的脚本把它写成了文本:UniFi 地图上方有一个“null”,没有选中节点时 Entities 健康条里也有一个。已修复,并且现在浏览器测试会在每个画面上对任何只是 null、undefined、NaN 或 [object Object] 的文本节点报失败。
 
 ## 变更内容

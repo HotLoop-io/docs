@@ -108,5 +108,5 @@ Zusätzlich zum Gate sorgt `safety.confirmWrites` (standardmäßig an) dafür, d
 Die Anwendung kann nicht alles erzwingen, und es ist besser, das zu sagen, als Sie es annehmen zu lassen.
 
 - **Es ist keine Verriegelung.** Eine Abschaltung, die Menschen oder die Anlage schützt, gehört in die SPS, fest verdrahtet, wo sie hingehört, und nicht in etwas, das in einem Netzwerk läuft.
-- **Es überwacht Ihren Broker nicht.** Wenn Sie Knotenbefehle per MQTT an Edge Relays senden, muss die eigene Zugriffskontrolle des Brokers einschränken, wer sie veröffentlichen darf, nämlich auf die Zugangsdaten des Gateways.
+- **Es überwacht Ihren Broker nicht.** Wenn Sie Knotenbefehle per MQTT a Relays senden, muss die eigene Zugriffskontrolle des Brokers einschränken, wer sie veröffentlichen darf, nämlich auf die Zugangsdaten des Gateways.
 - **Der OPC-UA-Server kann gar nicht schreiben.** Er ist schreibgeschützt, ohne Schreib-Handler und ohne Einstellung, die einen hinzufügt, sodass das SCADA, das ihn liest, darüber nichts ansteuern kann.

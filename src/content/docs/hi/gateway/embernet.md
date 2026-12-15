@@ -18,7 +18,7 @@ EmberNet दस्तावेज़ों में यह कहाँ है:
 - [EmberCORE तक पहुँच](https://docs.embernet.ai/docs/dashboard/access)
 - [EmberNet पर HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
 - [EmberNet पर HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet पर HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet पर HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet पर HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
 - [EmberNet पर HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 - [EmberNet पर HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)

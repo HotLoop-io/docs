@@ -16,7 +16,7 @@ EmberNet ドキュメントでの掲載場所です。
 - [EmberCORE へのアクセス](https://docs.embernet.ai/docs/dashboard/access)
 - [EmberNet の HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
 - [EmberNet の HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet の HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet の HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet の HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
 - [EmberNet の HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 - [EmberNet の HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)

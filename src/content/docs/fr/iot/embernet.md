@@ -15,7 +15,7 @@ Où le trouver dans la documentation EmberNet :
 - [Vue d'ensemble de l'App Store](https://docs.embernet.ai/docs/app-store/overview)
 - [HotLoop Gateway sur EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
 - [HotLoop Edge sur EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop Edge Relay sur EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay sur EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [Utiliser HotLoop en entreprise](/fr/business/) couvre la licence et la façon de nous joindre.
 

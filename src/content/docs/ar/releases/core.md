@@ -1,11 +1,11 @@
 ---
 title: "ملاحظات إصدارات HotLoop core"
-description: "مجموعة واحدة من ملاحظات الإصدار لـ HotLoop IoT وEdge وGateway وEdge Relay، التي تصدر من وسم واحد وبإصدار واحد، والأحدث أولًا."
+description: "مجموعة واحدة من ملاحظات الإصدار لـ HotLoop IoT وEdge وGateway وRelay، التي تصدر من وسم واحد وبإصدار واحد، والأحدث أولًا."
 sidebar:
   label: "جميع إصدارات core"
 ---
 
-HotLoop IoT وEdge وGateway وEdge Relay قاعدة شيفرة واحدة وتصدر معًا من وسم واحد، لذا توجد مجموعة واحدة من ملاحظات الإصدار للأربعة، وهي هذه. الأحدث هو 4.27.1. الملاحظات نفسها على [hotloop.io](https://hotloop.io/releases/core/)، مع تاريخ صدور كل منها. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلها ملاحظاتها الخاصة في [فهرس ملاحظات الإصدار](/ar/releases/).
+HotLoop IoT وEdge وGateway وRelay قاعدة شيفرة واحدة وتصدر معًا من وسم واحد، لذا توجد مجموعة واحدة من ملاحظات الإصدار للأربعة، وهي هذه. الأحدث هو 4.27.1. الملاحظات نفسها على [hotloop.io](https://hotloop.io/releases/core/)، مع تاريخ صدور كل منها. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلها ملاحظاتها الخاصة في [فهرس ملاحظات الإصدار](/ar/releases/).
 
 لكل إصدار صفحته الخاصة، كُتبت يوم صدوره. الملاحظة المعلَّمة بعبارة "قادم في الإصدار التالي" تصف إصدارًا لم يصدر بعد، فلا شيء فيها موجود في ما ثبّتَّه.
 

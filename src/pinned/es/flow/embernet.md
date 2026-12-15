@@ -16,7 +16,7 @@ Dónde está en la documentación de EmberNet:
 - [Broker de mensajes AnvilMQ](https://docs.embernet.ai/docs/services/anvilmq)
 - [Acceso a EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
 - [HotLoop Gateway en EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge Relay en EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay en EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [HotLoop Cascade en EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 
 [Usar HotLoop en una empresa](/es/business/) explica la licencia y cómo contactarnos.

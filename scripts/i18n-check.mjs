@@ -33,7 +33,7 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
 
 // Names that stay exactly as written, wherever the English has them.
 const NAMES = [
-  'HotLoop for CODESYS', 'Edge Relay', 'HotLoop', 'EmberNet', 'Fireball Industries', 'Fireball', 'Node-RED', 'OPC UA',
+  'HotLoop for CODESYS', 'Relay', 'HotLoop', 'EmberNet', 'Fireball Industries', 'Fireball', 'Node-RED', 'OPC UA',
   'Modbus', 'EtherNet/IP', 'Sparkplug B', 'MQTT', 'ISA-18.2', 'Raspberry Pi', 'Kubernetes', 'PostgreSQL', 'TimescaleDB',
   'SQLite', 'CODESYS', 'UniFi', 'DayGlo', 'Shepherd Boy Farms', 'Trane Technologies', 'Pilot', 'Starter',
   'Flow', 'Cascade', 'Transmitter', 'Gateway', 'IoT', 'Siemens S7', 'Go', 'MCP', 'Helm',
@@ -58,7 +58,7 @@ for (const { code } of codes) {
     if (hrefs(e) !== hrefs(v)) err(code, k, `links differ: ${hrefs(e)} vs ${hrefs(v)}`);
     if (/[–—]/.test(v)) err(code, k, 'has an em or en dash');
     for (const n of NAMES) {
-      // "Gateway mode" is a mode name, not the product; "Edge" alone is covered by Edge Relay and the product line names.
+      // "Gateway mode" is a mode name, not the product; "Edge" alone is covered by Relay and the product line names.
       if (n === 'Gateway' && k.startsWith('t.gateway-mode')) continue;
       if (n === 'Flow' && /\bFlow\b/.test(e) === false) continue;
       if (new RegExp(`(^|[^A-Za-z])${norm(n).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}([^A-Za-z]|$)`).test(norm(e)) && !has(v, n)) err(code, k, `"${n}" is in the English and gone from the translation`);

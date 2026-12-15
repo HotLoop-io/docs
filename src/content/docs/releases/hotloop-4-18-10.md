@@ -8,7 +8,7 @@ sidebar:
 ---
 
 The release where HotLoop stops being one image. IoT, Edge, the Gateway and the
-Edge Relay all ship from this tag, in lockstep, each with its own image and its
+Relay all ship from this tag, in lockstep, each with its own image and its
 own chart. On top of that: devices that announce themselves over MQTT, history
 written out to the plant's own database, a database you pick (SQLite, Postgres
 or TimescaleDB), an Edge that keeps working with the WAN dead, and boxes that
@@ -16,7 +16,7 @@ follow `:stable` and roll a bad update back on their own. Coming from 4.17.0 the
 Gateway is a plain `helm upgrade`. Read "Upgrading from 4.17.0" below before you
 touch a running plant, because a couple of defaults moved.
 
-There is no 4.18.0, 4.18.1, 4.18.2, 4.18.3, 4.18.4, 4.18.5, 4.18.6, 4.18.7 or 4.18.9 to install, and 4.18.8 is not one to run. Nine of those tags published nothing. 4.18.8 left images on ghcr.io with no chart and no release, and moved `:stable` and `:latest` for the Gateway, Edge Relay and IoT, so a box that follows `:stable` may have run 4.18.8 until it updated. 4.18.10 replaces it and carries every fix from those tags. A discovered device's value could be stamped older than its own "nothing yet" reading, and the cache dropped it. The dashboard stops redrawing a gauge that hasn't changed. The broker built into HotLoop refused a listener's subscription when its packet id matched a message it was sending that same client, so the device behind that subscription was never discovered, and a client that published with the same packet id as a QoS 1 or 2 message the broker still owed made the broker drop its own message and never resend it after a reconnect. The broker keeps the two directions in separate tables now, and a broker that refuses a subscription says so in its log. A dashboard still loading no longer writes its address over the one the person had just moved to. If your phones log in to ntfy with a password from the same address HotLoop publishes from, give that user a tier too. 4.18.10 is everything 4.18.0 was going to be, plus what changed since 4.18.3 was tagged.
+There is no 4.18.0, 4.18.1, 4.18.2, 4.18.3, 4.18.4, 4.18.5, 4.18.6, 4.18.7 or 4.18.9 to install, and 4.18.8 is not one to run. Nine of those tags published nothing. 4.18.8 left images on ghcr.io with no chart and no release, and moved `:stable` and `:latest` for the Gateway, Relay and IoT, so a box that follows `:stable` may have run 4.18.8 until it updated. 4.18.10 replaces it and carries every fix from those tags. A discovered device's value could be stamped older than its own "nothing yet" reading, and the cache dropped it. The dashboard stops redrawing a gauge that hasn't changed. The broker built into HotLoop refused a listener's subscription when its packet id matched a message it was sending that same client, so the device behind that subscription was never discovered, and a client that published with the same packet id as a QoS 1 or 2 message the broker still owed made the broker drop its own message and never resend it after a reconnect. The broker keeps the two directions in separate tables now, and a broker that refuses a subscription says so in its log. A dashboard still loading no longer writes its address over the one the person had just moved to. If your phones log in to ntfy with a password from the same address HotLoop publishes from, give that user a tier too. 4.18.10 is everything 4.18.0 was going to be, plus what changed since 4.18.3 was tagged.
 
 The full notes are in the README:
 What changed in 4.18.10.
@@ -67,7 +67,7 @@ What changed in 4.18.10.
 - **Every box follows `:stable` and updates itself,** and a release that can't
   start is rolled back. Migrations only add, and an app refuses to start on a
   schema two releases ahead of it, so that rollback is always safe.
-- **The Edge Relay** takes a pushed config live, with no restart and no lost
+- **The Relay** takes a pushed config live, with no restart and no lost
   Sparkplug session, and discovers devices on a broker like the Gateway does.
 - **Every image carries every third-party license,** and a GPL module stops the
   build.
@@ -110,7 +110,7 @@ What changed in 4.18.10.
   HotLoop and the logins made in it get in.
 - From here on the app also counts how far ahead its database is
   and refuses by name at two releases, so a rollback is never a surprise.
-- **Edge Relay:** upgrade it with `--reset-then-reuse-values` too. Quadlet users
+- **Relay:** upgrade it with `--reset-then-reuse-values` too. Quadlet users
   take the new `edge-relay.container`, which follows `:stable` instead of
   pinning 4.17.0, and the healthcheck that makes a bad update roll back.
 - **Quadlet units for IoT, Edge and the Gateway are new.** 4.17.0 only had the

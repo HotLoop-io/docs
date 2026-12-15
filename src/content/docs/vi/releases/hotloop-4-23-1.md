@@ -20,7 +20,7 @@ Bản phát hành này mang mọi thứ mà ghi chú của 4.23.0 liệt kê. Th
 - **Một thẻ hình ảnh trên trang panel vừa với thẻ của nó** và không còn đặt chiều cao của hàng.
 - **Unit nâng cấp cơ sở dữ liệu của bản cài Quadlet tự bỏ qua** khi volume không có gì để nâng cấp, vì Podman 5.7 không khởi động một container không có gì để chạy, và tên của cơ sở dữ liệu đi kèm được vừa vào 52 ký tự mà một StatefulSet có thể có.
 - **Các chart giữ lại Secret thông tin xác thực khi gỡ cài đặt**, như volume của cơ sở dữ liệu: cài lại cùng tên từng tạo mật khẩu mới mà cơ sở dữ liệu được giữ lại từ chối. Để bắt đầu sạch, hãy xóa Secret bằng tay cùng với volume.
-- **Đầu ra Kafka chờ** broker cho một topic vừa tạo lâu bằng mức kết nối của nó cho phép, và các con số về hàng đợi khi mất kết nối của Edge Relay đã được ghi tài liệu là những số đã đo (khoảng hai phút ở 2,000 số đọc mỗi giây).
+- **Đầu ra Kafka chờ** broker cho một topic vừa tạo lâu bằng mức kết nối của nó cho phép, và các con số về hàng đợi khi mất kết nối của Relay đã được ghi tài liệu là những số đã đo (khoảng hai phút ở 2,000 số đọc mỗi giây).
 - Các bản sửa mà bộ kiểm thử tìm thấy: người dùng kiểm thử OPC UA được băm ở chi phí thấp nhất của bcrypt, nên một lần đăng nhập trong bộ kiểm thử không còn vượt quá thời gian mà client kiểm thử chờ trên một runner chậm (máy chủ và đăng nhập của nó không đổi), luồng trực tiếp quên những gì nó đã gửi vào lúc trang cuối của nó rời đi, máy chủ OPC UA nói khi listener của nó giữ cổng, và một số bài kiểm thử không còn sleep cho những việc xảy ra theo thời gian riêng của chúng.
 
 ## Migration

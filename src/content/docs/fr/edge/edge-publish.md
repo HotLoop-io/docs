@@ -7,7 +7,7 @@ La publication Sparkplug, depuis la 4.5.0, fait de HotLoop un **nœud de périph
 
 La publication Sparkplug est activée par défaut dans le Gateway et dans Edge et reste inactive tant qu'elle n'a pas un broker et un groupe Sparkplug, venus du chart ou de l'environnement, ou saisis par un administrateur dans Réglages, « Où vont les alarmes et les lectures » (voir [Notifications d'alarme](/fr/iot/notifications/#où-vont-les-alarmes--paramètres)). Ce qui y est enregistré l'emporte et est lu au démarrage de HotLoop, car le publieur possède le fichier de file d'attente et le nœud. Sans rien de renseigné, il ne publie rien et n'empêche pas HotLoop de démarrer.
 
-Une fois activé, il tourne dans le même processus Gateway, toujours connecté à TimescaleDB, ce qui est utile quand un site veut l'interface et l'historique du Gateway complet en local, en plus d'une liaison montante vers un Gateway central. La gestion de parc pour de nombreux Edge Relay est arrivée en 4.7.0 (suivi, à partir de leurs births et deaths) et en 4.8.0 (envoi de configuration) ; voir la page de gestion de parc.
+Une fois activé, il tourne dans le même processus Gateway, toujours connecté à TimescaleDB, ce qui est utile quand un site veut l'interface et l'historique du Gateway complet en local, en plus d'une liaison montante vers un Gateway central. La gestion de parc pour de nombreux Relay est arrivée en 4.7.0 (suivi, à partir de leurs births et deaths) et en 4.8.0 (envoi de configuration) ; voir la page de gestion de parc.
 
 ## L'activer
 
@@ -125,7 +125,7 @@ AWS IoT Core accepte un appareil par son certificat. C'est du MQTT sur TLS au po
 
 La clé est stockée scellée et n'est plus affichée. La stratégie doit permettre à l'id client `iiot-edge-<group>-<node>` de se connecter, de publier sur `spBv1.0/<group>/*` et de s'abonner à `spBv1.0/<group>/NCMD/<node>`. Elle doit aussi lui permettre de s'abonner au topic de configuration du même nœud. Un broker qui refuse la négociation, c'est la liaison montante qui est coupée. Les lectures attendent sur disque et partent quand le problème est réglé.
 
-Dans le chart (Gateway, Edge et Edge Relay), `edgePublish.clientCertSecret` nomme un Secret. Il contient `tls.crt` et `tls.key`, et `ca.crt` seulement pour une CA privée. Le chart le monte et définit les trois variables `_FILE`, avec `edgePublish.tls: true`.
+Dans le chart (Gateway, Edge et Relay), `edgePublish.clientCertSecret` nomme un Secret. Il contient `tls.crt` et `tls.key`, et `ca.crt` seulement pour une CA privée. Le chart le monte et définit les trois variables `_FILE`, avec `edgePublish.tls: true`.
 
 **Vérifié :** la connexion, un nœud sans certificat et un nœud avec un certificat d'une autre CA refusés. Aussi un nœud avec le bon publiant NBIRTH et NDATA. La preuve est un vrai Mosquitto 2.1.2 avec `require_certificate`. **Ensuite :** la même exécution contre AWS IoT Core lui-même.
 
@@ -156,4 +156,4 @@ Le chart décide de quelques points à votre place :
 - L'id de nœud est par défaut le nom de la release, et non le nom d'hôte du pod. Un pod de Deployment reçoit un nouveau nom d'hôte à chaque déploiement, et l'hôte verrait un nouveau nœud de périphérie à chaque fois, avec les lectures en tampon rejouées sous lui.
 - Le Deployment passe en `Recreate` et `replicaCount` doit valoir 1. Le fichier de la file prend un verrou : lors d'une mise à jour progressive, le nouveau pod ne peut pas l'ouvrir, ne devient jamais prêt, et le déploiement se bloque. Et deux réplicas feraient deux publieurs sur un même id de nœud.
 
-Le chart de l'Edge Relay (`charts/hotloop-edge-relay`) a son propre bloc `edgePublish:` du même genre, sans `enabled` : le relay publie toujours.
+Le chart du Relay (`charts/hotloop-relay`) a son propre bloc `edgePublish:` du même genre, sans `enabled` : le relay publie toujours.

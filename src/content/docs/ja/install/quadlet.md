@@ -12,7 +12,7 @@ Docker は使わず、セッションとともに終了するシェルからの�
 | `iot/` | HotLoop IoT、PostgreSQL 17 付き | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge、TimescaleDB 付き | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway、TimescaleDB 付き | `ghcr.io/hotloop-io/hotloop` |
-| このディレクトリ | HotLoop Edge Relay、データベースなし | `ghcr.io/hotloop-io/hotloop-edge-relay` |
+| このディレクトリ | HotLoop Relay、データベースなし | `ghcr.io/hotloop-io/hotloop-relay` |
 
 どれが必要かは[製品ページ](/ja/products/)でわかります。
 
@@ -30,7 +30,7 @@ Docker は使わず、セッションとともに終了するシェルからの�
 
 3 つの Podman シークレットが、ファイルに置くべきでないものを保持します。`hotloop-db-password`、`hotloop-secret-key`(データベース内のデバイスのパスワードを暗号化します。コピーを機器の外に保管してください)、`hotloop-admin-password-hash`(最初の管理者のパスワードの bcrypt ハッシュで、パスワードそのものではありません)です。
 
-**Podman 5.0 以降。** Raspberry Pi OS Bookworm には Quadlet がまったくない Podman 4.3 が入っています。Raspberry Pi OS Trixie(Podman 5.4)以降を使ってください。以下のアップデートは Podman 6.1.3 で実行しました。同じキーを使う Edge Relay のユニットは 4.9.3 で実行しています。また、データベースのボリュームは SD カードではなく USB SSD に置いてください。履歴は一日中書き込まれ、SD カードはまさにそれで壊れます。
+**Podman 5.0 以降。** Raspberry Pi OS Bookworm には Quadlet がまったくない Podman 4.3 が入っています。Raspberry Pi OS Trixie(Podman 5.4)以降を使ってください。以下のアップデートは Podman 6.1.3 で実行しました。同じキーを使う Relay のユニットは 4.9.3 で実行しています。また、データベースのボリュームは SD カードではなく USB SSD に置いてください。履歴は一日中書き込まれ、SD カードはまさにそれで壊れます。
 
 ### すべての製品が同じ名前を使う理由
 
@@ -98,27 +98,27 @@ Edge や Gateway で素の PostgreSQL にするには、TimescaleDB のユニッ
 
 `iot/sqlite/hotloop.container` とそのボリュームは、コミット済みのファイルから Podman 4.9.3 上で systemd(`systemctl --user`)の下、ルートなしで実行しました。変えたのは名前、ポート、イメージ(同じツリーからビルド)、ユーザーマネージャーに必要なランタイムディレクトリだけです。ユニットは正常に起動し、`/healthz` と `/readyz` は 200 を返し、管理者はハッシュのシークレットからログインでき、`/api/status` が応答し、`hotloop.db`、`hotloop.db-wal`、`hotloop.db-shm` がボリュームに現れ、再起動ではマイグレーションが適用されず管理者は再びログインできました。Edge と Gateway の `sqlite/` ユニットは、イメージと保持期間の既定値を除いて同じファイルで、実際の Pi のベアメタル上で root として systemd の下で実行されています(2026-11-17)。
 
-## Edge Relay
+## Relay
 
-- **`edge-relay-hold.conf`**: 任意です。オペレーターが承認するまでイメージの更新を保留します。systemd のドロップインで、標準のインストールには含まれません。
-- **`edge-relay.container`**: サービス本体です。完全なインストール手順は冒頭のコメントにあるので、何かをコピーする前に読んでください。
-- **`edge-relay-data.volume`**: 転送キュー用の名前付き Podman ボリュームで、バッファーされた読み取り値がコンテナーの再起動後も残ります。サービスが最初に起動するときに Podman が自動で作成します。
-- **`devices.example.json`**: デバイスファイルの出発点です。`/etc/edge-relay/devices.json` にコピーし、この現場の実際のデバイスに合わせて編集してください。完全な形式は [Edge Relay のリファレンス](/ja/edge-relay/reference/)にあります。
+- **`relay-hold.conf`**: 任意です。オペレーターが承認するまでイメージの更新を保留します。systemd のドロップインで、標準のインストールには含まれません。
+- **`relay.container`**: サービス本体です。完全なインストール手順は冒頭のコメントにあるので、何かをコピーする前に読んでください。
+- **`relay-data.volume`**: 転送キュー用の名前付き Podman ボリュームで、バッファーされた読み取り値がコンテナーの再起動後も残ります。サービスが最初に起動するときに Podman が自動で作成します。
+- **`devices.example.json`**: デバイスファイルの出発点です。`/etc/relay/devices.json` にコピーし、この現場の実際のデバイスに合わせて編集してください。完全な形式は [Relay のリファレンス](/ja/relay/reference/)にあります。
 
 ### クイックスタート
 
 ```sh
-sudo mkdir -p /etc/containers/systemd /etc/edge-relay
-sudo cp edge-relay.container edge-relay-data.volume /etc/containers/systemd/
-sudo cp devices.example.json /etc/edge-relay/devices.json   # then edit it
-sudo "$EDITOR" /etc/containers/systemd/edge-relay.container  # broker, group, node
+sudo mkdir -p /etc/containers/systemd /etc/relay
+sudo cp relay.container relay-data.volume /etc/containers/systemd/
+sudo cp devices.example.json /etc/relay/devices.json   # then edit it
+sudo "$EDITOR" /etc/containers/systemd/relay.container  # broker, group, node
 
 # Skip this if the broker takes anonymous connections.
-printf '%s' 'your-broker-password' | sudo podman secret create edge-relay-broker-password -
+printf '%s' 'your-broker-password' | sudo podman secret create relay-broker-password -
 
 sudo systemctl daemon-reload
-sudo systemctl start edge-relay.service
-sudo systemctl status edge-relay.service
+sudo systemctl start relay.service
+sudo systemctl status relay.service
 curl localhost:8081/status
 ```
 
@@ -128,10 +128,10 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-新しいイメージがヘルスチェックに通らなければ、Podman は古いイメージを戻します。Gateway のフリート一覧には各リレーのバージョンとイメージダイジェストが表示され、すべての変更が記録されます。管理者が Gateway で承認するまで更新を保留するには、そのファイルの冒頭のコメントのとおりに `edge-relay-hold.conf` をインストールし、タイマーをオフにします。これができることとできないことのすべては、[Edge Relay のリファレンス](/ja/edge-relay/reference/#relay-の更新)にあります。
+新しいイメージがヘルスチェックに通らなければ、Podman は古いイメージを戻します。Gateway のフリート一覧には各リレーのバージョンとイメージダイジェストが表示され、すべての変更が記録されます。管理者が Gateway で承認するまで更新を保留するには、そのファイルの冒頭のコメントのとおりに `relay-hold.conf` をインストールし、タイマーをオフにします。これができることとできないことのすべては、[Relay のリファレンス](/ja/relay/reference/#relay-の更新)にあります。
 
-ローカルファイルの変更を反映するには、編集してから `sudo systemctl restart edge-relay.service` を実行します。リレーはそのファイルを起動時に読み込み、監視はしません。
+ローカルファイルの変更を反映するには、編集してから `sudo systemctl restart relay.service` を実行します。リレーはそのファイルを起動時に読み込み、監視はしません。
 
-Gateway が送るデバイスファイルには、これは必要ありません。再起動なしでその場で適用されます。読み取り専用のルートに `:ro` でマウントされているため `/etc/edge-relay/devices.json` には書き込めず、データボリュームに `/data/pushed-devices.json` として置かれ、それが存在する間はリレーはそれで動き、そこから起動します。送信を消すまでは、ローカルファイルへの編集は使われません。リレーが動いている間に Gateway で `DELETE /api/fleet/{id}/config` を実行すると、即座にローカルファイルに戻ります。どちらのファイルを使っているかは journal に出るので、JSON を疑う前にそこを確認してください。
+Gateway が送るデバイスファイルには、これは必要ありません。再起動なしでその場で適用されます。読み取り専用のルートに `:ro` でマウントされているため `/etc/relay/devices.json` には書き込めず、データボリュームに `/data/pushed-devices.json` として置かれ、それが存在する間はリレーはそれで動き、そこから起動します。送信を消すまでは、ローカルファイルへの編集は使われません。リレーが動いている間に Gateway で `DELETE /api/fleet/{id}/config` を実行すると、即座にローカルファイルに戻ります。どちらのファイルを使っているかは journal に出るので、JSON を疑う前にそこを確認してください。
 
 実際の `quadlet` バイナリー(`podman-5.8.6` の `/usr/libexec/podman/quadlet -dryrun`)で検証しました。2 つのユニットはどちらもエラーなく解析され、期待どおりの `podman run` 呼び出しを生成し、ボリュームの依存関係とシークレットが自動で結び付けられます。

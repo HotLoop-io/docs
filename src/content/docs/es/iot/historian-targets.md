@@ -7,7 +7,7 @@ HotLoop guarda su propio historial y eso no cambia. Pero una planta ya tiene una
 
 Cada lectura que guarda el historiador integrado va a cada destino: las mismas lecturas, con la misma banda muerta y la misma calidad. Ni más ni menos. Una tendencia dibujada desde el destino y otra dibujada en HotLoop coinciden, porque son las mismas filas.
 
-Los destinos están en HotLoop IoT, Edge y Gateway. No en el Edge Relay: no tiene historial propio desde el que poner al día a un destino, y todo el trabajo de un relay es llevar las lecturas a un Gateway, que puede escribirlas donde sea.
+Los destinos están en HotLoop IoT, Edge y Gateway. No en el Relay: no tiene historial propio desde el que poner al día a un destino, y todo el trabajo de un relay es llevar las lecturas a un Gateway, que puede escribirlas donde sea.
 
 Bases de datos en las que escribe HotLoop:
 

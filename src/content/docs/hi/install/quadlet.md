@@ -12,7 +12,7 @@ description: "Docker, Compose और क्लस्टर के बिना, 
 | `iot/` | HotLoop IoT, PostgreSQL 17 के साथ | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, TimescaleDB के साथ | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, TimescaleDB के साथ | `ghcr.io/hotloop-io/hotloop` |
-| यह डायरेक्टरी | HotLoop Edge Relay, बिना डेटाबेस के | `ghcr.io/hotloop-io/hotloop-edge-relay` |
+| यह डायरेक्टरी | HotLoop Relay, बिना डेटाबेस के | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [उत्पाद पेज](/hi/products/) बताता है कि आपको कौन सा चाहिए।
 
@@ -30,7 +30,7 @@ description: "Docker, Compose और क्लस्टर के बिना, 
 
 तीन Podman सीक्रेट वह रखते हैं जो फ़ाइल में नहीं होना चाहिए: `hotloop-db-password`, `hotloop-secret-key` (डेटाबेस में डिवाइस के पासवर्ड एन्क्रिप्ट करता है; एक कॉपी मशीन के बाहर रखें) और `hotloop-admin-password-hash` (पहले एडमिन के पासवर्ड का bcrypt हैश, पासवर्ड कभी नहीं)।
 
-**Podman 5.0 या नया।** Raspberry Pi OS Bookworm के साथ Podman 4.3 आता है, जिसमें Quadlet बिल्कुल नहीं है: Raspberry Pi OS Trixie (Podman 5.4) या नया इस्तेमाल करें। नीचे के अपडेट Podman 6.1.3 पर चलाए गए; Edge Relay की यूनिट, जो वही कुंजियां इस्तेमाल करती है, 4.9.3 पर। और डेटाबेस वॉल्यूम को SD कार्ड पर नहीं, USB SSD पर रखें। इतिहास दिन भर लिखता है, और SD कार्ड ठीक इसी से मरते हैं।
+**Podman 5.0 या नया।** Raspberry Pi OS Bookworm के साथ Podman 4.3 आता है, जिसमें Quadlet बिल्कुल नहीं है: Raspberry Pi OS Trixie (Podman 5.4) या नया इस्तेमाल करें। नीचे के अपडेट Podman 6.1.3 पर चलाए गए; Relay की यूनिट, जो वही कुंजियां इस्तेमाल करती है, 4.9.3 पर। और डेटाबेस वॉल्यूम को SD कार्ड पर नहीं, USB SSD पर रखें। इतिहास दिन भर लिखता है, और SD कार्ड ठीक इसी से मरते हैं।
 
 ### सभी उत्पाद एक ही नाम क्यों इस्तेमाल करते हैं
 
@@ -98,27 +98,27 @@ Edge या Gateway पर सादा PostgreSQL वही TimescaleDB यू�
 
 `iot/sqlite/hotloop.container` और उसका वॉल्यूम, कमिट की गई फ़ाइलों से, Podman 4.9.3 पर systemd (`systemctl --user`) के तहत बिना root के चलाए गए, जिनमें केवल नाम, पोर्ट, इमेज (उसी ट्री से बनी) और यूज़र मैनेजर के लिए ज़रूरी रनटाइम डायरेक्टरी बदली गई। यूनिट स्वस्थ शुरू हुई, `/healthz` और `/readyz` ने 200 दिया, एडमिन ने हैश सीक्रेट से लॉग इन किया, `/api/status` ने जवाब दिया, `hotloop.db`, `hotloop.db-wal` और `hotloop.db-shm` वॉल्यूम पर दिखे, और रीस्टार्ट ने कोई माइग्रेशन लागू नहीं किया और एडमिन को फिर लॉग इन कराया। Edge और Gateway की `sqlite/` यूनिटें इमेज और रिटेंशन के डिफ़ॉल्ट को छोड़कर वही फ़ाइल हैं, और असली Pi पर, बेयर मेटल पर root के रूप में systemd के तहत चलाई जा चुकी हैं (2026-11-17)।
 
-## Edge Relay
+## Relay
 
-- **`edge-relay-hold.conf`**: वैकल्पिक: जब तक ऑपरेटर मंज़ूरी न दे, इमेज अपडेट रोके रखता है। systemd का drop-in, डिफ़ॉल्ट इंस्टॉल का हिस्सा नहीं।
-- **`edge-relay.container`**, सेवा खुद। इंस्टॉल के पूरे चरण उसके अपने हेडर की टिप्पणी में हैं; कुछ भी कॉपी करने से पहले उसे पढ़ें।
-- **`edge-relay-data.volume`**, फ़ॉरवर्ड कतार के लिए एक नामित Podman वॉल्यूम, ताकि बफ़र की गई रीडिंग कंटेनर रीस्टार्ट के बाद भी बची रहें। सेवा पहली बार शुरू होने पर Podman इसे अपने आप बना देता है।
-- **`devices.example.json`**, डिवाइस फ़ाइल के लिए शुरुआती बिंदु। इसे `/etc/edge-relay/devices.json` में कॉपी करें और इस साइट के असली डिवाइसों के लिए संपादित करें; पूरा फ़ॉर्मैट [Edge Relay संदर्भ](/hi/edge-relay/reference/) में है।
+- **`relay-hold.conf`**: वैकल्पिक: जब तक ऑपरेटर मंज़ूरी न दे, इमेज अपडेट रोके रखता है। systemd का drop-in, डिफ़ॉल्ट इंस्टॉल का हिस्सा नहीं।
+- **`relay.container`**, सेवा खुद। इंस्टॉल के पूरे चरण उसके अपने हेडर की टिप्पणी में हैं; कुछ भी कॉपी करने से पहले उसे पढ़ें।
+- **`relay-data.volume`**, फ़ॉरवर्ड कतार के लिए एक नामित Podman वॉल्यूम, ताकि बफ़र की गई रीडिंग कंटेनर रीस्टार्ट के बाद भी बची रहें। सेवा पहली बार शुरू होने पर Podman इसे अपने आप बना देता है।
+- **`devices.example.json`**, डिवाइस फ़ाइल के लिए शुरुआती बिंदु। इसे `/etc/relay/devices.json` में कॉपी करें और इस साइट के असली डिवाइसों के लिए संपादित करें; पूरा फ़ॉर्मैट [Relay संदर्भ](/hi/relay/reference/) में है।
 
 ### त्वरित शुरुआत
 
 ```sh
-sudo mkdir -p /etc/containers/systemd /etc/edge-relay
-sudo cp edge-relay.container edge-relay-data.volume /etc/containers/systemd/
-sudo cp devices.example.json /etc/edge-relay/devices.json   # then edit it
-sudo "$EDITOR" /etc/containers/systemd/edge-relay.container  # broker, group, node
+sudo mkdir -p /etc/containers/systemd /etc/relay
+sudo cp relay.container relay-data.volume /etc/containers/systemd/
+sudo cp devices.example.json /etc/relay/devices.json   # then edit it
+sudo "$EDITOR" /etc/containers/systemd/relay.container  # broker, group, node
 
 # Skip this if the broker takes anonymous connections.
-printf '%s' 'your-broker-password' | sudo podman secret create edge-relay-broker-password -
+printf '%s' 'your-broker-password' | sudo podman secret create relay-broker-password -
 
 sudo systemctl daemon-reload
-sudo systemctl start edge-relay.service
-sudo systemctl status edge-relay.service
+sudo systemctl start relay.service
+sudo systemctl status relay.service
 curl localhost:8081/status
 ```
 
@@ -128,10 +128,10 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-अगर कोई नई इमेज अपनी स्वास्थ्य जांच पास नहीं करती, तो Podman पुरानी वापस रख देता है। Gateway की फ़्लीट सूची हर रिले का संस्करण और इमेज डाइजेस्ट दिखाती है और हर बदलाव दर्ज करती है। अपडेट तब तक रोकने के लिए जब तक कोई एडमिन Gateway पर मंज़ूरी न दे, उस फ़ाइल की शुरुआत की टिप्पणी के अनुसार `edge-relay-hold.conf` इंस्टॉल करें और टाइमर बंद करें। यह सब जो करता है, और जो नहीं कर सकता, [Edge Relay संदर्भ](/hi/edge-relay/reference/#relay-अपडेट-करना) में है।
+अगर कोई नई इमेज अपनी स्वास्थ्य जांच पास नहीं करती, तो Podman पुरानी वापस रख देता है। Gateway की फ़्लीट सूची हर रिले का संस्करण और इमेज डाइजेस्ट दिखाती है और हर बदलाव दर्ज करती है। अपडेट तब तक रोकने के लिए जब तक कोई एडमिन Gateway पर मंज़ूरी न दे, उस फ़ाइल की शुरुआत की टिप्पणी के अनुसार `relay-hold.conf` इंस्टॉल करें और टाइमर बंद करें। यह सब जो करता है, और जो नहीं कर सकता, [Relay संदर्भ](/hi/relay/reference/#relay-अपडेट-करना) में है।
 
-लोकल फ़ाइल में बदलाव लागू करने के लिए: उसे संपादित करें, फिर `sudo systemctl restart edge-relay.service` चलाएं। रिले वह फ़ाइल बूट पर पढ़ता है और उसकी निगरानी नहीं करता।
+लोकल फ़ाइल में बदलाव लागू करने के लिए: उसे संपादित करें, फिर `sudo systemctl restart relay.service` चलाएं। रिले वह फ़ाइल बूट पर पढ़ता है और उसकी निगरानी नहीं करता।
 
-Gateway जो डिवाइस फ़ाइल भेजता है उसे इनमें से कुछ नहीं चाहिए: वह रीस्टार्ट के बिना, सीधे लागू होती है। उसे `/etc/edge-relay/devices.json` में नहीं लिखा जा सकता (वह केवल-पढ़ने वाले root पर `:ro` माउंट है), इसलिए वह डेटा वॉल्यूम पर `/data/pushed-devices.json` के रूप में जाती है, और जब तक वह मौजूद है, रिले वही चलाता है और उसी से बूट होता है। लोकल फ़ाइल में आपके बदलाव तब तक बिना इस्तेमाल पड़े रहते हैं जब तक आप भेजी गई फ़ाइल साफ़ न करें: रिले चलते समय Gateway पर `DELETE /api/fleet/{id}/config`, और वह तुरंत लोकल फ़ाइल पर लौट आता है। journal बताता है कि वह किस फ़ाइल पर है, इसलिए अपने JSON पर शक करने से पहले वहां देखें।
+Gateway जो डिवाइस फ़ाइल भेजता है उसे इनमें से कुछ नहीं चाहिए: वह रीस्टार्ट के बिना, सीधे लागू होती है। उसे `/etc/relay/devices.json` में नहीं लिखा जा सकता (वह केवल-पढ़ने वाले root पर `:ro` माउंट है), इसलिए वह डेटा वॉल्यूम पर `/data/pushed-devices.json` के रूप में जाती है, और जब तक वह मौजूद है, रिले वही चलाता है और उसी से बूट होता है। लोकल फ़ाइल में आपके बदलाव तब तक बिना इस्तेमाल पड़े रहते हैं जब तक आप भेजी गई फ़ाइल साफ़ न करें: रिले चलते समय Gateway पर `DELETE /api/fleet/{id}/config`, और वह तुरंत लोकल फ़ाइल पर लौट आता है। journal बताता है कि वह किस फ़ाइल पर है, इसलिए अपने JSON पर शक करने से पहले वहां देखें।
 
 असली `quadlet` बाइनरी (`podman-5.8.6` का `/usr/libexec/podman/quadlet -dryrun`) के विरुद्ध सत्यापित: दोनों यूनिटें बिना त्रुटि पार्स होती हैं और अपेक्षित `podman run` कॉल बनाती हैं, वॉल्यूम निर्भरता और सीक्रेट अपने आप जुड़े हुए।

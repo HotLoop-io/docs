@@ -13,7 +13,7 @@ sitting where the zones are. Build as many as the plant needs, give each to the
 roles that need it or to the one screen it lives on, and the old Board is just
 one of them.
 
-It is in HotLoop IoT, Edge and Gateway. The Edge Relay has no UI and no
+It is in HotLoop IoT, Edge and Gateway. The Relay has no UI and no
 Glass screens. Glass panel mode is built out of this page and nothing else, which is
 the reason the rest of it is the way it is.
 
@@ -576,4 +576,4 @@ database restored from a backup taken before Glass screens has it again.
 - **Per-card visibility.** A Glass screen is offered to roles; a card isn't. Two
   audiences with different cards are two Glass screens.
 - **A tile map.** See the `map` card.
-- **Glass screens in the Edge Relay.** It has no UI.
+- **Glass screens in the Relay.** It has no UI.

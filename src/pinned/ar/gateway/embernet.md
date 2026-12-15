@@ -16,7 +16,7 @@ HotLoop Gateway هو أرشيف البيانات التاريخية الكامل
 - [الوصول إلى EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
 - [HotLoop Edge على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
 - [HotLoop IoT على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Edge Relay على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [HotLoop Flow على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
 - [HotLoop Cascade على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 - [HotLoop for CODESYS على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)

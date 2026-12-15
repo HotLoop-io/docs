@@ -7,6 +7,6 @@ sidebar:
 
 Dette er multi-arkitektur-bygget av [4.24.4](/nb/releases/hotloop-4-24-4/). Produktkoden er den samme som i 4.24.4: funksjonen for skjermbilder heter HotLoop Glass, i menyen, i etikettene og i meldingene, på alle fjorten språk.
 
-4.24.5 bygger hele settet: Gateway for amd64 og arm64, og Edge, IoT og Edge Relay for amd64, arm64 og arm/v7. Les [notatene for 4.24.4](/nb/releases/hotloop-4-24-4/) for alt som er endret.
+4.24.5 bygger hele settet: Gateway for amd64 og arm64, og Edge, IoT og Relay for amd64, arm64 og arm/v7. Les [notatene for 4.24.4](/nb/releases/hotloop-4-24-4/) for alt som er endret.
 
 - Alle fire chartene (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) står på 4.24.5, med alle tidligere versjoner fortsatt i indeksen.
