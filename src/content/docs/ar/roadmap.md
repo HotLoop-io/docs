@@ -3,7 +3,7 @@ title: "خارطة طريق HotLoop"
 description: "ما يقدمه HotLoop core اليوم وما سيفعله لاحقًا: برامج التشغيل وشاشات Glass وEdge وإدارة الأسطول وOPC UA PubSub."
 ---
 
-HotLoop core هو IoT وEdge وGateway وEdge Relay: قاعدة شيفرة واحدة وإصدار واحد ونسخة واحدة للأربعة. كل ما هو تحت متاح اليوم موجود في العلبة اليوم. أما التالي فيبيّن ما سيفعله كل بند عند وصوله.
+HotLoop core هو IoT وEdge وGateway وRelay: قاعدة شيفرة واحدة وإصدار واحد ونسخة واحدة للأربعة. كل ما هو تحت متاح اليوم موجود في العلبة اليوم. أما التالي فيبيّن ما سيفعله كل بند عند وصوله.
 
 للخطوط الأخرى خرائط طريقها الخاصة: <a href="/ar/flow/roadmap/">Flow</a> و<a href="/ar/cascade/roadmap/">Cascade</a> و<a href="/ar/codesys/roadmap/">HotLoop for CODESYS</a> و<a href="/ar/transmitter/roadmap/">Transmitter</a>. وتعرض <a href="/ar/products/">التشكيلة</a> المنتجات الثمانية جنبًا إلى جنب.
 
@@ -20,7 +20,7 @@ HotLoop core هو IoT وEdge وGateway وEdge Relay: قاعدة شيفرة وا�
 - **OPC UA PubSub.** اشتراك ونشر عبر UADP، برسائل موقّعة ومشفّرة، وعبر موجّه multicast.
 - **التوافق مع Ignition.** قراءة OPC UA في الاتجاهين مع Ignition 8.3.9 عبر قناة مؤمَّنة.
 - **Edge.** خادم OPC UA لنظام SCADA الذي تملكه، ونشر Sparkplug مع التخزين ثم الإرسال يُبقي المصنع يعمل والوصلة الصاعدة منقطعة.
-- **Edge Relay وإدارة الأسطول.** مُمرِّر صغير بلا قاعدة بيانات وبلا شاشة، وGateway يتتبع كل relay مسجَّل ويصدر له الأوامر.
+- **Relay وإدارة الأسطول.** مُمرِّر صغير بلا قاعدة بيانات وبلا شاشة، وGateway يتتبع كل relay مسجَّل ويصدر له الأوامر.
 - **وصول الوكلاء.** أكثر من 170 أداة ليقرأ الوكيل المصنع ويلمس ما فعّلته فقط، عبر Safe writes.
 - **Safe updates وSafe writes.** تتبع الصناديق `:stable` وتتراجع من تلقاء نفسها حين لا يبدأ تحديث، وتمر كل كتابة عبر بوابة واحدة بسجل تدقيق.
 

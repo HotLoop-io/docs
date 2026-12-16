@@ -15,7 +15,7 @@ editUrl: false
 - [Επισκόπηση του App Store](https://docs.embernet.ai/docs/app-store/overview)
 - [Το HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
 - [Το HotLoop Edge στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [Το HotLoop Edge Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [Το HotLoop Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 
 Το [HotLoop σε επιχείρηση](/el/business/) καλύπτει την άδεια χρήσης και πώς θα επικοινωνήσετε μαζί μας.
 

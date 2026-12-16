@@ -51,7 +51,7 @@ helm upgrade hotloop hotloop/hotloop --version 4.27.1 \
   --namespace hotloop --reset-then-reuse-values
 ```
 
-Lo mismo para `hotloop-edge`, `hotloop-iot` y `hotloop-edge-relay`. La base de datos ya es PostgreSQL 17 desde 4.18.11, y nada de aquí la cambia, así que `helm rollback` a 4.18.11 no da problemas.
+Lo mismo para `hotloop-edge`, `hotloop-iot` y `hotloop-relay`. La base de datos ya es PostgreSQL 17 desde 4.18.11, y nada de aquí la cambia, así que `helm rollback` a 4.18.11 no da problemas.
 
 - **Los agentes pueden escribir.** `allowMcpWrites` viene activado por defecto en el código y en los tres charts. Un despliegue que tiene `allowWrites` activado y nunca puso `allowMcpWrites` recibe escrituras de agentes en esta actualización, por la misma compuerta que la pantalla. Un despliegue que guardó `allowMcpWrites: false` sigue desactivado. Si quiere a los agentes en solo lectura, póngalo en `false` antes de actualizar.
 - **El endpoint MCP siempre tiene token.** Un binario suelto o una unidad Quadlet que nunca puso uno genera el suyo en el primer arranque y lo guarda en su base de datos. `hotloop mcp-token` lo imprime, y un agente apuntado a `/mcp` sin token deja de funcionar hasta que le dé ese.
@@ -92,9 +92,9 @@ Lo mismo para `hotloop-edge` y `hotloop-iot`. Haga primero una copia de segurida
 - **Ahora hay un bloqueo, en toda instalación.** Diez contraseñas o PIN incorrectos seguidos bloquean esa cuenta durante 5 minutos, y un administrador puede desbloquearla. Un script que reintenta una contraseña incorrecta más de diez veces empieza a recibir `429`. `HOTLOOP_AUTH_LOCKOUT_ATTEMPTS=0` lo desactiva.
 - **Desactivar la actualización.** `database.postgresql.upgrade.enabled: false` quita los contenedores init, y un volumen que aún está en 16 impide entonces que la base de datos arranque. Déjelo activado. Con él activado, una instalación nueva sigue descargando la imagen de PostgreSQL 16 una vez por nodo, porque la imagen de un contenedor init se descarga antes de ejecutarse.
 
-### Quadlet y el Edge Relay
+### Quadlet y el Relay
 
-Copie los nuevos `hotloop-db.container`, `hotloop-db-upgrade.container` y `hotloop-db-upgrade.sh` del directorio de su producto en `deploy/quadlet/` al directorio de unidades, ejecute `systemctl daemon-reload` y reinicie `hotloop-db.service`. La unidad de la base de datos requiere la unidad de actualización, así que un equipo que solo recibió la unidad nueva de la base de datos no arranca sobre datos de 16, y dice por qué. El Edge Relay no tiene base de datos ni nada que hacer. Se publica en 4.27.1 porque todos los productos salen sincronizados.
+Copie los nuevos `hotloop-db.container`, `hotloop-db-upgrade.container` y `hotloop-db-upgrade.sh` del directorio de su producto en `deploy/quadlet/` al directorio de unidades, ejecute `systemctl daemon-reload` y reinicie `hotloop-db.service`. La unidad de la base de datos requiere la unidad de actualización, así que un equipo que solo recibió la unidad nueva de la base de datos no arranca sobre datos de 16, y dice por qué. El Relay no tiene base de datos ni nada que hacer. Se publica en 4.27.1 porque todos los productos salen sincronizados.
 
 ### Cambios de la API desde 4.18.10
 
@@ -125,9 +125,9 @@ helm upgrade <release> hotloop/hotloop --version 4.27.1 --reset-then-reuse-value
 - **Volver a 4.17.0 ahora es un intercambio de base de datos, no un `helm rollback`.** El esquema solo creció y 4.17.0 funciona con él, pero la base de datos de 4.17.0 es PostgreSQL 16 y no abre el directorio 17 que dejó la actualización; el intercambio de vuelta está en la sección de 4.18.10. Haga una copia de seguridad antes de actualizar de todos modos. A partir de aquí la aplicación también cuenta cuánto se adelanta su base de datos, y se niega a arrancar, nombrando las dos versiones, cuando la base de datos va dos versiones por delante.
 - **¿Quiere otro producto?** De IoT a Edge y al Gateway se conservan todos los dispositivos, tags, entidades, automatizaciones, alarmas, usuarios y horas de historial. Haga una copia de seguridad y luego `helm upgrade hotloop hotloop/hotloop-edge` sobre la misma release. [La gama](/es/products/) tiene el cómo. Bajar de producto no es un movimiento para hacer en un equipo que le importa.
 
-### El Edge Relay y Quadlet
+### El Relay y Quadlet
 
-Actualice también el chart del relé con `--reset-then-reuse-values`. Los usuarios de Quadlet toman el nuevo `edge-relay.container`: sigue `:stable` en lugar de fijar 4.17.0, y lleva el healthcheck y `--sdnotify=healthy` que hacen que una mala actualización se revierta. Sin esos dos, una actualización muerta se informa como un éxito. Un archivo de dispositivos enviado desde el Gateway se aplica en vivo ahora, sin reinicio, mientras que en 4.17.0 esperaba uno. [La página de instalación del Edge Relay](/es/edge-relay/install/) tiene la unidad completa.
+Actualice también el chart del relé con `--reset-then-reuse-values`. Los usuarios de Quadlet toman el nuevo `relay.container`: sigue `:stable` en lugar de fijar 4.17.0, y lleva el healthcheck y `--sdnotify=healthy` que hacen que una mala actualización se revierta. Sin esos dos, una actualización muerta se informa como un éxito. Un archivo de dispositivos enviado desde el Gateway se aplica en vivo ahora, sin reinicio, mientras que en 4.17.0 esperaba uno. [La página de instalación del Relay](/es/relay/install/) tiene la unidad completa.
 
 El Gateway tiene ahora unidades Quadlet, que 4.17.0 no tenía. Están en el directorio `gateway/` de [Podman Quadlet](/es/install/quadlet/), y [la página de instalación del Gateway](/es/gateway/install/#podman-quadlet) tiene los pasos.
 
@@ -141,7 +141,7 @@ El Gateway tiene ahora unidades Quadlet, que 4.17.0 no tenía. Están en el dire
 
 Este es el salto a 4.17.0, y desde 4.17.0 se sigue a 4.27.1 con [la sección de arriba](#actualizar-desde-4170). Todo lo de abajo se probó contra 4.17.0.
 
-Por qué hacerlo: 4.16.0 tiene errores con los que una planta en marcha puede tropezar, y 4.17.0 los corrige. La línea de comandos puede tragarse un Set, así que un operador ve cerrarse la línea, da por enviado el setpoint, y no se escribió nada. Guardar una regla en el editor, aunque solo sea para renombrarla, restablece sin avisar su presupuesto de ejecución a cinco minutos. Un archivo de dispositivos enviado a un Edge Relay nunca llega, mientras el Gateway dice `config pushed`. Y un despliegue desde la App Store de EmberNet pierde su tenant. Además de las correcciones obtiene [recetas](/es/iot/recipes/), [scripts](/es/iot/scripts/), [blueprints](/es/iot/blueprints/), [ayudantes](/es/iot/helpers/), el [libro de registro](/es/iot/logbook/), los nuevos pasos de [automatización](/es/iot/automations/), [UniFi](/es/iot/unifi/) en solo lectura, y [MCP](/es/iot/mcp/) pasando de 16 herramientas a 25.
+Por qué hacerlo: 4.16.0 tiene errores con los que una planta en marcha puede tropezar, y 4.17.0 los corrige. La línea de comandos puede tragarse un Set, así que un operador ve cerrarse la línea, da por enviado el setpoint, y no se escribió nada. Guardar una regla en el editor, aunque solo sea para renombrarla, restablece sin avisar su presupuesto de ejecución a cinco minutos. Un archivo de dispositivos enviado a un Relay nunca llega, mientras el Gateway dice `config pushed`. Y un despliegue desde la App Store de EmberNet pierde su tenant. Además de las correcciones obtiene [recetas](/es/iot/recipes/), [scripts](/es/iot/scripts/), [blueprints](/es/iot/blueprints/), [ayudantes](/es/iot/helpers/), el [libro de registro](/es/iot/logbook/), los nuevos pasos de [automatización](/es/iot/automations/), [UniFi](/es/iot/unifi/) en solo lectura, y [MCP](/es/iot/mcp/) pasando de 16 herramientas a 25.
 
 Es un simple `helm upgrade`. Generamos los dos charts en las dos versiones: todos los selectores y todos los volume claims son idénticos, y el único objeto nuevo es el Secret de la clave.
 
@@ -163,13 +163,13 @@ Lo comprobamos ejecutando la imagen publicada de 4.16.0 sobre una base de datos,
 
 Así que el trabajo nuevo tras esta actualización: respalde `<release>-secret-key` como respalda el resto de los secretos del clúster, y guárdela en un sitio distinto de al lado de sus copias de seguridad. Una clave junto a las copias que protege no protege nada. [Instalar](/es/gateway/install/#haga-copia-de-la-clave-antes-de-necesitarla) tiene el resto de lo que cubre la clave.
 
-### El Edge Relay
+### El Relay
 
 El relé también es 4.17.0, publicado desde la misma etiqueta. Actualice su chart a 4.17.0, por el mismo tipo de URL, `https://hotloop.io/hotloop/hotloop-edge-relay-4.17.0.tgz`, y con la misma regla de opción: `--reset-then-reuse-values` o su archivo de valores. `--reuse-values` en el relé ni siquiera falla. Descarta el nuevo valor por defecto `pushedDevicesFile` del chart, genera la variable vacía, y un envío vuelve a morir en el montaje de solo lectura. Luego sepa cuatro cosas.
 
 - **Un archivo de dispositivos enviado vive en `/data/pushed-devices.json`** (`HOTLOOP_EDGE_RELAY_PUSHED_FILE`, el `pushedDevicesFile` del chart), en el volumen del relé. Gana a los `devices` del chart mientras exista, a través de reinicios, reprogramaciones y un `helm upgrade` que cambie `devices`. El relé registra de qué archivo arrancó. Para volver al archivo local, `DELETE /api/fleet/{id}/config` en el Gateway (`fleet.config`) mientras el relé está conectado, y luego reinícielo. Ese reinicio es de 4.17.0. Desde 4.18.10 un relé conectado vuelve al instante.
 - **Un envío antiguo puede volver.** Un envío que hizo a un relé 4.16.0 nunca llegó, pero el broker aún lo guarda, retenido, y un relé 4.17.0 lo recoge en su primer arranque y lo ejecuta. Si está obsoleto, bórrelo con el mismo `DELETE` justo después de la actualización y reinicie el relé. Desde 4.18.10 el borrado se aplica en vivo y no hace falta el reinicio.
-- **Quadlet: tome el nuevo `edge-relay.container`.** La unidad de 4.17.0 fijaba 4.17.0 y ponía `HOTLOOP_EDGE_RELAY_PUSHED_FILE`, y la actual también lo pone, pero sigue `:stable` en su lugar. Sin esa línea un envío sigue fallando en la raíz de solo lectura. [La página de instalación del Edge Relay](/es/edge-relay/install/#quadlet) tiene la unidad completa.
+- **Quadlet: tome el nuevo `relay.container`.** La unidad de 4.17.0 fijaba 4.17.0 y ponía `HOTLOOP_EDGE_RELAY_PUSHED_FILE`, y la actual también lo pone, pero sigue `:stable` en su lugar. Sin esa línea un envío sigue fallando en la raíz de solo lectura. [La página de instalación del Relay](/es/relay/install/#quadlet) tiene la unidad completa.
 - **`persistence.enabled=false` arranca ahora,** sobre un emptyDir limitado a `persistence.size`. Sepa lo que cuesta antes de elegirlo: cada vez que se reemplaza el pod pierde la cola de reenvío, cualquier archivo de dispositivos enviado y el certificado de cliente OPC UA. Todo lo que le importe se queda en un PVC, que es lo habitual.
 
 ### Qué notará un script contra la API

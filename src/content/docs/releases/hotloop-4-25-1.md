@@ -9,6 +9,6 @@ sidebar:
 
 This is the multi-arch build of [4.25.0](/releases/hotloop-4-25-0/). The product code is the same as 4.25.0's: a Perspective project comes across as Glass, security levels guard every write, and Glass panels gain trends, flowing material, an alarm banner, themes and phone layouts.
 
-4.25.1 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Edge Relay for amd64, arm64 and arm/v7. Read [4.25.0's notes](/releases/hotloop-4-25-0/) for everything that changed.
+4.25.1 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Relay for amd64, arm64 and arm/v7. Read [4.25.0's notes](/releases/hotloop-4-25-0/) for everything that changed.
 
 - All four charts (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) are at 4.25.1, with every earlier version still in the index.

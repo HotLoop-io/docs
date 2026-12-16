@@ -7,7 +7,7 @@ HotLoop har sin egen historikk, og den forsvinner ikke. Men et anlegg har allere
 
 Hver måling den innebygde historianen lagrer, går til hvert mål: de samme målingene, etter det samme dødbåndet, med den samme kvaliteten. Ikke flere, ikke færre. En trend tegnet fra målet og en tegnet i HotLoop stemmer overens, fordi det er de samme radene.
 
-Mål finnes i HotLoop IoT, Edge og Gateway. Ikke i Edge Relay: Den har ingen egen historikk å ta igjen et mål fra, og hele jobben til et relé er å få målinger til en Gateway, som kan skrive dem hvor som helst.
+Mål finnes i HotLoop IoT, Edge og Gateway. Ikke i Relay: Den har ingen egen historikk å ta igjen et mål fra, og hele jobben til et relé er å få målinger til en Gateway, som kan skrive dem hvor som helst.
 
 Databaser HotLoop skriver til:
 

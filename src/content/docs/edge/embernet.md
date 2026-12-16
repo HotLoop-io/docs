@@ -15,7 +15,7 @@ Where it is on the EmberNet docs:
 - [App Store Overview](https://docs.embernet.ai/docs/app-store/overview)
 - [HotLoop Gateway on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
 - [HotLoop IoT on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Edge Relay on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [FUXA on EmberNet](https://docs.embernet.ai/docs/app-store/fuxa)
 - [HotLoop for CODESYS on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
 

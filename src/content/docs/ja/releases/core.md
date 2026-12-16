@@ -1,11 +1,11 @@
 ---
 title: "HotLoop core リリースノート"
-description: "HotLoop IoT、Edge、Gateway、Edge Relayは1つのタグ、1つのバージョンで出るので、リリースノートも1つです。新しいリリースから順に並べています。"
+description: "HotLoop IoT、Edge、Gateway、Relayは1つのタグ、1つのバージョンで出るので、リリースノートも1つです。新しいリリースから順に並べています。"
 sidebar:
   label: "すべての core リリース"
 ---
 
-HotLoop IoT、Edge、Gateway、Edge Relayは1つのコードベースで、1つのタグからまとめてリリースされるので、4製品のリリースノートは1つで、このページがそれです。最新は4.27.1です。同じノートは[hotloop.io](https://hotloop.io/releases/core/)にもあり、それぞれの公開日が付いています。Flow、Cascade、HotLoop for CODESYS、Transmitterには各自のノートがあり、[リリースノート一覧](/ja/releases/)にあります。
+HotLoop IoT、Edge、Gateway、Relayは1つのコードベースで、1つのタグからまとめてリリースされるので、4製品のリリースノートは1つで、このページがそれです。最新は4.27.1です。同じノートは[hotloop.io](https://hotloop.io/releases/core/)にもあり、それぞれの公開日が付いています。Flow、Cascade、HotLoop for CODESYS、Transmitterには各自のノートがあり、[リリースノート一覧](/ja/releases/)にあります。
 
 リリースごとに、公開した日に書いた専用のページがあります。「次のリリースで提供」と記されたノートはまだ出ていないリリースの説明なので、その内容はインストール済みのものには入っていません。
 

@@ -3,9 +3,9 @@ title: "HotLoop 製品:5 ラインの 8 製品"
 description: "5 つのリリースラインで提供する 8 製品について、コア製品ごとの機能、使うデータベース、インストール方法、サイトを上位製品へ移す手順を説明します。"
 ---
 
-HotLoop は現場のための 8 つの製品です。サイトとともに成長する 4 つ(IoT、Edge、Gateway、Edge Relay)に、ロジックをつなぐ Flow、ワークフローを担う Cascade、PLC 自身の画面のための HotLoop for CODESYS、PLC の値をネットワークへ送り出す Transmitter が加わります。
+HotLoop は現場のための 8 つの製品です。サイトとともに成長する 4 つ(IoT、Edge、Gateway、Relay)に、ロジックをつなぐ Flow、ワークフローを担う Cascade、PLC 自身の画面のための HotLoop for CODESYS、PLC の値をネットワークへ送り出す Transmitter が加わります。
 
-製品は 5 つのリリースラインで提供されます。**HotLoop core** は IoT、Edge、Gateway、Edge Relay の 4 製品で、コードもタグも 1 つです。コアのリリースでは 4 製品が同じバージョンで同時に出荷され、それぞれ専用のイメージ、Helm チャート、Podman Quadlet ユニットを持ちます。機器に合うものを選んでください。どの製品も HotLoop のすべてのプロトコルに対応しているため、手元の PLC を読むためだけに上位製品へ移る必要はありません。製品を分けるのは機能であり、プロトコルではありません。
+製品は 5 つのリリースラインで提供されます。**HotLoop core** は IoT、Edge、Gateway、Relay の 4 製品で、コードもタグも 1 つです。コアのリリースでは 4 製品が同じバージョンで同時に出荷され、それぞれ専用のイメージ、Helm チャート、Podman Quadlet ユニットを持ちます。機器に合うものを選んでください。どの製品も HotLoop のすべてのプロトコルに対応しているため、手元の PLC を読むためだけに上位製品へ移る必要はありません。製品を分けるのは機能であり、プロトコルではありません。
 
 **Flow**、**Cascade**、**HotLoop for CODESYS**、**Transmitter** はそれぞれ独自のラインとバージョンを持つため、Flow のリリースがコアを動かすことはなく、その逆もありません。表より下はすべてコアについての説明です。8 製品それぞれの入口は次のとおりです。
 
@@ -14,7 +14,7 @@ HotLoop は現場のための 8 つの製品です。サイトとともに成長
 | **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">ドキュメント</a> | <a href="/iot/install/">インストール</a> | <a href="/releases/#hotloop-core">ノート</a> | <a href="/roadmap/">ロードマップ</a> |
 | **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">ドキュメント</a> | <a href="/edge/install/">インストール</a> | <a href="/releases/#hotloop-core">ノート</a> | <a href="/roadmap/">ロードマップ</a> |
 | **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">ドキュメント</a> | <a href="/gateway/install/">インストール</a> | <a href="/releases/#hotloop-core">ノート</a> | <a href="/roadmap/">ロードマップ</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">ドキュメント</a> | <a href="/edge-relay/install/">インストール</a> | <a href="/releases/#hotloop-core">ノート</a> | <a href="/roadmap/">ロードマップ</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">ドキュメント</a> | <a href="/relay/install/">インストール</a> | <a href="/releases/#hotloop-core">ノート</a> | <a href="/roadmap/">ロードマップ</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">ドキュメント</a> | <a href="/flow/install/">インストール</a> | <a href="/releases/#hotloop-flow">ノート</a> | <a href="/flow/roadmap/">ロードマップ</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">ドキュメント</a> | <a href="/cascade/running/">インストール</a> | <a href="/releases/#hotloop-cascade">ノート</a> | <a href="/cascade/roadmap/">ロードマップ</a> |
 | **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">ドキュメント</a> | <a href="/codesys/install/">インストール</a> | <a href="/releases/codesys-0-3-10/">ノート</a> | <a href="/codesys/roadmap/">ロードマップ</a> |
@@ -22,15 +22,15 @@ HotLoop は現場のための 8 つの製品です。サイトとともに成長
 
 次の表は、コア 4 製品を比較したものです。
 
-| <span class="sr-only">詳細</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
+| <span class="sr-only">詳細</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
 | 用途 | オートメーションの土台。Pi、NUC、キャビネットの中の箱 | 機械のそばに置く箱。上位との接続が切れても動き続けます | サイトの頭脳 | ポーリングして、転送して、生き残る。データベースも UI もありません |
 | エンティティ、オートメーション、ヘルパー、スクリプト、レシピ、ブループリント、Glass画面、ログブック、お知らせ、MCP、ディスカバリー付き MQTT、ISA-18.2 アラーム、バックアップ、すべてのドライバー | はい | はい | はい | ドライバーのみ |
 | OPC UA サーバー、蓄積転送付きの Sparkplug エッジ配信 | | はい | はい | 配信のみ |
 | フリート、マルチサイト、定期レポート | | | はい | |
-| イメージ | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |
-| チャート | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-edge-relay` |
-| Quadlet ユニット | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/edge-relay.container` |
+| イメージ | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-relay` |
+| チャート | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-relay` |
+| Quadlet ユニット | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/relay.container` |
 | SQLite 用 Quadlet ユニット | `deploy/quadlet/iot/sqlite/` | `deploy/quadlet/edge/sqlite/` | `deploy/quadlet/gateway/sqlite/` | なし |
 | チャートの `database.type` | `postgresql`(既定)、`sqlite` | `timescaledb`(既定)、`postgresql`、`sqlite` | `timescaledb`(既定)、`postgresql`、`sqlite` | なし |
 | アーキテクチャ | amd64, arm64, arm/v7 | amd64, arm64, arm/v7 | amd64, arm64 | amd64, arm64, arm/v7 |
@@ -58,7 +58,7 @@ Gateway は 4.17.0 まで出荷されてきた名前をそのまま使います�
 - **Pi、スマートプラグ、いくつかのセンサー、Tasmota と Zigbee2MQTT でいっぱいの MQTT ブローカー、または机の上の PLC 1 台:** IoT。イメージは最小(arm で約 29 MB)で、素の PostgreSQL のイメージは TimescaleDB の 6 分の 1 です。SD カードでは、この数字が効いてきます。
 - **ラインのそばに固定した箱で、OPC UA で SCADA にデータを渡す、または Sparkplug で上位へ配信し、上位との接続が切れても耐える場合:** Edge。
 - **サイト全体:すべてのライン、スケジュールでメール送信するレポート、報告を上げてくるエッジリレー、1 つの画面で見る複数のサイト:** Gateway。
-- **ポーリングして転送するだけで、面倒を見るデータベースがいらない箱:** Edge Relay。[Edge Relay リファレンス](/ja/edge-relay/reference/)を参照してください。
+- **ポーリングして転送するだけで、面倒を見るデータベースがいらない箱:** Relay。[Relay リファレンス](/ja/relay/reference/)を参照してください。
 
 ## サイズ
 
@@ -69,7 +69,7 @@ Gateway は 4.17.0 まで出荷されてきた名前をそのまま使います�
 | IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
 | Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
 | Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | ビルドなし |
-| Edge Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
 
 これらはディスク上のサイズです。デバイスがない状態で、HotLoop は RSS 約 10 MB、PostgreSQL は約 12 MB で、これは下限であって実際の値ではありません。デバイスをポーリングしているときの使用量は、そのデバイスによって変わります。
 
@@ -89,7 +89,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 製品が何であっても、リリース名は `hotloop` にしてください。データベースのボリューム、Secret、Service の名前はリリース名から付くので、この名前を保っておくことで、後からサイトを上位製品へ移せます(後述)。
 
-EmberNet では、製品ごとに App Store の別々のカードになっています。「HotLoop IoT」「HotLoop Edge」「HotLoop Gateway」「HotLoop Edge Relay」です。ストアからのデプロイでは、ダッシュボードのテナントラベルがチャートの生成するすべてのリソースに付き、Running Apps には `HotLoop-IoT`、`HotLoop-Edge`、`HotLoop-Gateway`、`HotLoop-Edge-Relay` と表示されます。
+EmberNet では、製品ごとに App Store の別々のカードになっています。「HotLoop IoT」「HotLoop Edge」「HotLoop Gateway」「HotLoop Relay」です。ストアからのデプロイでは、ダッシュボードのテナントラベルがチャートの生成するすべてのリソースに付き、Running Apps には `HotLoop-IoT`、`HotLoop-Edge`、`HotLoop-Gateway`、`HotLoop-Edge-Relay` と表示されます。
 
 ### Podman Quadlet
 
@@ -108,4 +108,4 @@ IoT から Edge、Gateway へ移しても、すべてのデバイス、タグ、
 
 ## リリースの流れ
 
-`v` タグ 1 つで 4 製品がすべてリリースされるため、IoT、Edge、Gateway、Edge Relay は常に同じバージョンです。何かをビルドする前に、すべてのチャートのバージョンとイメージがタグと一致していること、すべての Quadlet アプリユニットがヘルスチェック付きで `:stable` を追っていること、すべてのデータベースユニットがチャートと一致し自動更新されないことを確認します。IoT と Edge のチャートは Gateway のチャートから生成されるので、1 つの修正が 3 つすべてに届きます。
+`v` タグ 1 つで 4 製品がすべてリリースされるため、IoT、Edge、Gateway、Relay は常に同じバージョンです。何かをビルドする前に、すべてのチャートのバージョンとイメージがタグと一致していること、すべての Quadlet アプリユニットがヘルスチェック付きで `:stable` を追っていること、すべてのデータベースユニットがチャートと一致し自動更新されないことを確認します。IoT と Edge のチャートは Gateway のチャートから生成されるので、1 つの修正が 3 つすべてに届きます。

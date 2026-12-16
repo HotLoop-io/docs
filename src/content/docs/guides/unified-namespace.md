@@ -1,6 +1,6 @@
 ---
 title: "Unified Namespace Software on Sparkplug B"
-description: "Unified namespace software with MQTT Sparkplug B: Edge Relays publish from the machines, an MQTT broker is the hub, and the Gateway is the primary host."
+description: "Unified namespace software with MQTT Sparkplug B: Relays publish from the machines, an MQTT broker is the hub, and the Gateway is the primary host."
 sidebar:
   label: "Unified namespace"
 ---
@@ -9,7 +9,7 @@ A unified namespace is one place, usually an MQTT broker, where every machine pu
 
 | Role | HotLoop part | What it does |
 |---|---|---|
-| Edge node | [Edge Relay](/edge-relay/overview/) | Polls the machines and publishes them as Sparkplug B, with a disk queue for outages. |
+| Edge node | [Relay](/relay/overview/) | Polls the machines and publishes them as Sparkplug B, with a disk queue for outages. |
 | Hub | [The embedded broker](/iot/broker/), or your own | Carries the namespace. |
 | Primary host | [Gateway](/gateway/overview/) | Tracks births and deaths, keeps the history, raises alarms, and writes readings to your database. |
 
@@ -25,7 +25,7 @@ HotLoop does the things the specification asks for and most integrations skip. I
 
 ## Unified namespace software from parts that ship today
 
-A unified namespace is one place where every machine's data lands with a name and a state. HotLoop gives you the pieces: Edge Relays that publish from the machine, an MQTT broker as the hub, and a Gateway that acts as the Sparkplug primary host with the history and the alarms. Run the embedded broker, or point everything at Mosquitto, EMQX or any other broker. Install with Helm or Podman Quadlet.
+A unified namespace is one place where every machine's data lands with a name and a state. HotLoop gives you the pieces: Relays that publish from the machine, an MQTT broker as the hub, and a Gateway that acts as the Sparkplug primary host with the history and the alarms. Run the embedded broker, or point everything at Mosquitto, EMQX or any other broker. Install with Helm or Podman Quadlet.
 
 [Build your unified namespace, step by step.](https://hotloop.io/unified-namespace/)
 
@@ -33,9 +33,9 @@ A unified namespace is one place where every machine's data lands with a name an
 
 For one plant and a handful of relays, the embedded broker is enough, on by default on port 1883. For several independent Sparkplug host applications, very high fan-out, bridging between sites, or clustering, run Mosquitto, EMQX, or another dedicated broker and point the Gateway and relays at it. [The broker page](/iot/broker/) draws the line.
 
-## Step 2: put an Edge Relay on each machine
+## Step 2: put a Relay on each machine
 
-[Install the relay](/edge-relay/install/), set `edgePublish.broker`, a `edgePublish.group` for the plant, and a stable `edgePublish.node` name per machine. The group and node names become the first part of every topic, so choose them the way you want the namespace to read.
+[Install the relay](/relay/install/), set `edgePublish.broker`, a `edgePublish.group` for the plant, and a stable `edgePublish.node` name per machine. The group and node names become the first part of every topic, so choose them the way you want the namespace to read.
 
 Each relay polls with the Gateway's own drivers, OPC UA, Modbus, EtherNet/IP, S7comm, MTConnect, and HTTP among them, and forwards as a Sparkplug B edge node. See [Modbus to MQTT](/guides/modbus-to-mqtt/) and [OPC UA to MQTT](/guides/opc-ua-to-mqtt/) for the device files.
 
@@ -70,4 +70,4 @@ Yes. HotLoop acts as a full primary host application. It publishes a retained ST
 
 ### Is HotLoop unified namespace software?
 
-HotLoop gives you the parts of a unified namespace: the Edge Relay as the Sparkplug B edge node, an MQTT broker as the hub, and the Gateway as the primary host that keeps the history and the alarms.
+HotLoop gives you the parts of a unified namespace: the Relay as the Sparkplug B edge node, an MQTT broker as the hub, and the Gateway as the primary host that keeps the history and the alarms.

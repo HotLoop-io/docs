@@ -16,7 +16,7 @@ sidebar:
 
 ## hostNetwork
 
-Mọi chart HotLoop có pod (chart của Gateway, IoT và Edge cùng chart của Edge Relay) nhận `hostNetwork: true`. Mặc định tắt, và khi tắt chart render đúng như chart của 4.19.1.
+Mọi chart HotLoop có pod (chart của Gateway, IoT và Edge cùng chart của Relay) nhận `hostNetwork: true`. Mặc định tắt, và khi tắt chart render đúng như chart của 4.19.1.
 
 - **Dùng để làm gì.** Cho một pod cần nghe những gì node của nó nghe: UDP multicast trên loopback của node (một runtime PLC trên cùng hộp publish OPC UA PubSub tới một nhóm multicast qua loopback), hoặc một card mạng thứ hai. Mạng pod không mang cái nào trong hai thứ đó.
 - **Nó làm gì.** Deployment nhận `hostNetwork: true` và `dnsPolicy: ClusterFirstWithHostNet`, nên các tên DNS của cluster vẫn phân giải được.
@@ -68,7 +68,7 @@ HotLoop đọc và ghi một PLC CODESYS qua chính máy chủ OPC UA của runt
 - **Ít nhất một lần.** Một số đọc có thể đến hai lần sau khi mất kết nối, vì việc bắt kịp cố ý chồng lên những gì đã gửi đi. `deviceId`, `tag` và `ts` xác định một bản trùng. Sự kiện là luồng trực tiếp và không có lịch sử để bắt kịp, nên một sự kiện được tạo ra khi broker vắng mặt sẽ bị mất, và trạng thái của đích đếm nó.
 - **Broker biến mất giữa lúc ghi.** Đích sẽ xuống trong vòng 25 giây và các số đọc trong lần ghi đó được ghi nhận là còn nợ, thay vì vẫn ở trạng thái lên trong khi hàng đợi của nó tràn.
 - **Một topic vừa mới tạo.** Lần xem đầu tiên vào một topic vừa được tạo, bởi bạn hoặc bởi lần thử gần nhất của chính đích, sẽ chờ cho nó tồn tại và có leader thay vì báo đích đã xuống.
-- **Chi phí.** Khoảng 5 MiB trên binary của mọi sản phẩm có cơ sở dữ liệu. Edge Relay không có đích historian nên không mang nó. Client là franz-go, được ghi công trong `NOTICE`.
+- **Chi phí.** Khoảng 5 MiB trên binary của mọi sản phẩm có cơ sở dữ liệu. Relay không có đích historian nên không mang nó. Client là franz-go, được ghi công trong `NOTICE`.
 - **Nâng cấp.** Migration 0026 thêm cột `options` vào các đích historian, trống với mọi đích hiện có. Không gì thay đổi với chúng. [Đích historian](/vi/iot/historian-targets/#kafka-api-luồng-sự-kiện) có định dạng bản ghi và những gì đã và chưa được kiểm chứng.
 
 ### OPC UA PubSub qua UADP

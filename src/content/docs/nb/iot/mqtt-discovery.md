@@ -319,9 +319,9 @@ Passordet forsegles med enhetspåloggingsnøkkelen (`HOTLOOP_SECRET_KEY_FILE`), 
 
 Endre en megler, og lytteren og hver enhet fra den kobler til på nytt med de nye innstillingene. Slå en av, og enhetene blir, leser dårlig og sier at megleren deres ikke kjører her. Å fjerne en tar innboksen med seg, og avvises, med navn på dem, så lenge enheter noen godtok fra den fortsatt finnes.
 
-## På et Edge Relay
+## På et Relay
 
-Et Edge Relay oppdager også, med samme kode, men har ingen database å holde en beslutning i og ingen skjerm å ta en på. Så det tar det det hører, leser det og videresender det over Sparkplug, og ingenting det finner kan armeres: taggene er skrivebeskyttede som alle oppdagede tagger, enhetene godtas aldri, og releet har ingen skrivevei i det hele tatt. Navngi meglerne i enhetsfilen; se [Edge Relay-referansen](/nb/edge-relay/reference/#discovery-41810). En enhet du kan kommandere kommer dit den andre veien: godtatt og armert på en Gateway, i en fil den pusher. Det glemmer det det hørte når det stopper, og hører det på nytt fra megleren.
+Et Relay oppdager også, med samme kode, men har ingen database å holde en beslutning i og ingen skjerm å ta en på. Så det tar det det hører, leser det og videresender det over Sparkplug, og ingenting det finner kan armeres: taggene er skrivebeskyttede som alle oppdagede tagger, enhetene godtas aldri, og releet har ingen skrivevei i det hele tatt. Navngi meglerne i enhetsfilen; se [Relay-referansen](/nb/relay/reference/#discovery-41810). En enhet du kan kommandere kommer dit den andre veien: godtatt og armert på en Gateway, i en fil den pusher. Det glemmer det det hørte når det stopper, og hører det på nytt fra megleren.
 
 ## Omstarter og avspillinger
 

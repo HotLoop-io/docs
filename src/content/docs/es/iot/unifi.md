@@ -83,7 +83,7 @@ Las clases de dispositivo pasan a las entidades, de modo que el enlace de un pue
 
 Solo los dispositivos adoptados reciben tags. Un switch que alguien conectó y nadie adoptó todavía no forma parte de la red de la planta. Un punto que la consola no informa lee malo, nunca un cero inventado: un switch que no informa consumo PoE tiene sus tags `poe_w` con lectura mala.
 
-El Edge Relay también puede sondear una consola. Lee los tags que declara su archivo de dispositivo y no agrega ninguno, porque no tiene dónde guardarlos.
+El Relay también puede sondear una consola. Lee los tags que declara su archivo de dispositivo y no agrega ninguno, porque no tiene dónde guardarlos.
 
 ## Comandos
 

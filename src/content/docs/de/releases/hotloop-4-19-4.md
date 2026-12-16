@@ -16,7 +16,7 @@ Neu seit 4.19.1: Die Charts haben eine Einstellung `hostNetwork`.
 
 ## hostNetwork
 
-Jedes HotLoop-Chart mit einem Pod (die Charts für Gateway, IoT und Edge sowie das des Edge Relay) kennt `hostNetwork: true`. Es ist standardmäßig aus, und ausgeschaltet rendert das Chart genau das, was das der 4.19.1 renderte.
+Jedes HotLoop-Chart mit einem Pod (die Charts für Gateway, IoT und Edge sowie das des Relay) kennt `hostNetwork: true`. Es ist standardmäßig aus, und ausgeschaltet rendert das Chart genau das, was das der 4.19.1 renderte.
 
 - **Wofür es da ist.** Für einen Pod, der hören muss, was sein Node hört: UDP-Multicast auf dem Loopback des Nodes (eine SPS-Runtime auf derselben Box, die OPC UA PubSub an eine Multicast-Gruppe über Loopback veröffentlicht) oder eine zweite Netzwerkkarte. Ein Pod-Netzwerk trägt keines von beiden.
 - **Was es tut.** Das Deployment bekommt `hostNetwork: true` und `dnsPolicy: ClusterFirstWithHostNet`, sodass die DNS-Namen des Clusters weiter aufgelöst werden.
@@ -68,7 +68,7 @@ Das berührt einen Treiber, den Anlagen betreiben, also klar gesagt: Der OPC-UA-
 - **Es ist mindestens einmal.** Ein Messwert kann nach einem Ausfall zweimal ankommen, weil das Nachholen absichtlich überlappt, was schon hinausgegangen ist. `deviceId`, `tag` und `ts` benennen ein Duplikat. Ereignisse sind der Live-Feed und haben keinen Verlauf zum Nachholen, ein Ereignis, das erzeugt wird, während der Broker fort ist, geht daher verloren, und der Status des Ziels zählt es.
 - **Ein Broker, der mitten im Schreiben verschwindet.** Das Ziel geht innerhalb von 25 Sekunden auf ausgefallen, und die Messwerte dieses Schreibvorgangs sind geschuldet, statt dass es oben bleibt und seine Warteschlange überläuft.
 - **Ein gerade erst angelegtes Topic.** Der erste Blick auf ein Topic, das eben angelegt wurde, von Ihnen oder vom letzten Versuch des Ziels selbst, wartet darauf, dass es existiert und einen Leader hat, statt das Ziel als ausgefallen zu melden.
-- **Was es kostet.** Etwa 5 MiB am Binary jedes Produkts mit einer Datenbank. Der Edge Relay hat keine Historian-Ziele und trägt es nicht. Der Client ist franz-go, genannt in `NOTICE`.
+- **Was es kostet.** Etwa 5 MiB am Binary jedes Produkts mit einer Datenbank. Der Relay hat keine Historian-Ziele und trägt es nicht. Der Client ist franz-go, genannt in `NOTICE`.
 - **Update.** Die Migration 0026 fügt den Historian-Zielen eine Spalte `options` hinzu, leer für jedes bestehende Ziel. Für sie ändert sich nichts. [Historian-Ziele](/de/iot/historian-targets/#kafka-api-ereignisstrom) hat die Satzformate und was bewiesen ist und was nicht.
 
 ### OPC UA PubSub über UADP

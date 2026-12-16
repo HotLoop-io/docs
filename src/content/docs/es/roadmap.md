@@ -3,7 +3,7 @@ title: "Hoja de ruta de HotLoop"
 description: "Lo que HotLoop core ofrece hoy y lo que hará después: controladores, pantallas Glass, Edge, gestión de flota y OPC UA PubSub."
 ---
 
-HotLoop core es IoT, Edge, Gateway y Edge Relay: un solo código, una sola versión, una sola publicación para los cuatro. Todo lo que figura en Disponible hoy está en la caja. Lo siguiente es lo que hará cada elemento cuando llegue.
+HotLoop core es IoT, Edge, Gateway y Relay: un solo código, una sola versión, una sola publicación para los cuatro. Todo lo que figura en Disponible hoy está en la caja. Lo siguiente es lo que hará cada elemento cuando llegue.
 
 Las demás líneas tienen sus propias hojas de ruta: <a href="/es/flow/roadmap/">Flow</a>, <a href="/es/cascade/roadmap/">Cascade</a>, <a href="/es/codesys/roadmap/">HotLoop for CODESYS</a> y <a href="/es/transmitter/roadmap/">Transmitter</a>. La <a href="/es/products/">gama</a> los muestra a los ocho lado a lado.
 
@@ -20,7 +20,7 @@ Las demás líneas tienen sus propias hojas de ruta: <a href="/es/flow/roadmap/"
 - **OPC UA PubSub.** Suscribirse y publicar por UADP, con mensajes firmados y cifrados, y a través de un router multicast.
 - **Interoperabilidad con Ignition.** OPC UA leído en ambos sentidos con Ignition 8.3.9 por un canal protegido.
 - **Edge.** Un servidor OPC UA para el SCADA que ya tiene y publicación Sparkplug con almacenar y reenviar que mantiene la planta en marcha con el enlace caído.
-- **Edge Relay y gestión de flota.** Un reenviador pequeño sin base de datos ni pantalla, y un Gateway que sigue y ordena a cada relay registrado.
+- **Relay y gestión de flota.** Un reenviador pequeño sin base de datos ni pantalla, y un Gateway que sigue y ordena a cada relay registrado.
 - **Acceso para agentes.** Más de 170 herramientas para que un agente lea la planta y toque solo lo que usted armó, a través de Safe writes.
 - **Safe updates y Safe writes.** Las cajas siguen `:stable` y vuelven atrás solas cuando una actualización no arranca, y cada escritura pasa por una sola puerta con rastro de auditoría.
 

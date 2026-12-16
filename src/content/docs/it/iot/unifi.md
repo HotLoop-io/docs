@@ -83,7 +83,7 @@ Le classi di dispositivo passano alle entità, quindi il collegamento di una por
 
 Solo i dispositivi adottati ricevono tag. Uno switch collegato da qualcuno e adottato da nessuno non fa ancora parte della rete dello stabilimento. Un punto che la console non riporta legge errato, mai uno zero inventato: uno switch che non riporta assorbimento PoE ha i suoi tag `poe_w` in lettura errata.
 
-Anche l'Edge Relay può fare polling di una console. Legge i tag che il suo file di dispositivo dichiara e non ne aggiunge, perché non ha dove tenerli.
+Anche il Relay può fare polling di una console. Legge i tag che il suo file di dispositivo dichiara e non ne aggiunge, perché non ha dove tenerli.
 
 ## Comandi
 

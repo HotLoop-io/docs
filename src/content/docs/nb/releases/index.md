@@ -7,7 +7,7 @@ Hver utgivelse har sin egen side, skrevet dagen den kom ut. Et notat merket «ko
 
 ## HotLoop core
 
-IoT, Edge, Gateway og Edge Relay kommer sammen fra én tagg, så de deler [ett sett utgivelsesnotater](/nb/releases/core/).
+IoT, Edge, Gateway og Relay kommer sammen fra én tagg, så de deler [ett sett utgivelsesnotater](/nb/releases/core/).
 
 - [Utgivelsesnotater: HotLoop core 4.27.1](/nb/releases/hotloop-4-27-1/)
 - [Utgivelsesnotater: HotLoop core 4.27.0](/nb/releases/hotloop-4-27-0/)

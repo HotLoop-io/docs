@@ -142,7 +142,7 @@ Only adopted devices get tags. A switch somebody plugged in and nobody adopted
 isn't part of the plant's network yet. A point the console doesn't report reads
 bad, never a made-up zero: a switch that reports no PoE draw has its `poe_w` tags read bad.
 
-The Edge Relay can poll a console too. It reads the tags its device file
+The Relay can poll a console too. It reads the tags its device file
 declares and doesn't add any, because it has nowhere to keep them.
 
 ## Commands

@@ -147,7 +147,7 @@ Restreignez l'ingress au namespace du tableau de bord dès qu'il est connu. L'eg
 
 ### Matériel : radios USB, adaptateurs série et Bluetooth
 
-Depuis la 4.19.7, chaque chart HotLoop (Gateway, IoT, Edge et Edge Relay) livre activé l'accès dont le matériel a besoin : une installation simple depuis l'App Store ou depuis helm voit ce qui est branché sur le nœud sans aucune modification manuelle, sur le réseau des pods. C'est le bloc `hardware:` de `values.yaml` : trois interrupteurs activés par défaut, et une option désactivée par défaut :
+Depuis la 4.19.7, chaque chart HotLoop (Gateway, IoT, Edge et Relay) livre activé l'accès dont le matériel a besoin : une installation simple depuis l'App Store ou depuis helm voit ce qui est branché sur le nœud sans aucune modification manuelle, sur le réseau des pods. C'est le bloc `hardware:` de `values.yaml` : trois interrupteurs activés par défaut, et une option désactivée par défaut :
 
 | Valeur | Par défaut | Ce que ça fait |
 |---|---|---|

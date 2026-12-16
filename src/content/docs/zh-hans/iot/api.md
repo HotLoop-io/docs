@@ -128,7 +128,7 @@ API 的大部分是 camelCase（`deviceId`、`pollIntervalMs`、`createdAt`）�
 
 ### 本产品中没有的功能
 
-HotLoop 以 IoT、Edge、Gateway 和 Edge Relay 的形式由同一套代码发布，产品没有的功能不是被关闭，而是不在二进制文件里。在 IoT、Edge 和 Gateway 上，它的路由经过同样的权限检查后仍会应答，返回一个说明情况并指明两端的 404，这样脚本能分清“设备不对”和“URL 不对”：
+HotLoop 以 IoT、Edge、Gateway 和 Relay 的形式由同一套代码发布，产品没有的功能不是被关闭，而是不在二进制文件里。在 IoT、Edge 和 Gateway 上，它的路由经过同样的权限检查后仍会应答，返回一个说明情况并指明两端的 404，这样脚本能分清“设备不对”和“URL 不对”：
 
 ```json
 {"error":"scheduled reports are part of HotLoop Gateway; this is HotLoop IoT","product":"iot","feature":"reports"}
@@ -2298,7 +2298,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 ### `POST /api/fleet/{id}/update`
 
-批准中继暂扣的镜像更新。发布 `Node Control/Update`。`{"status":"update approved"}`。仅限管理员:中继退出,其监督程序启动它所跟随的镜像,所以在这段时间内它会丢失数据。它只对设置为 `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve` 的中继起作用;其他任何中继会记录它已忽略。请求不指定任何镜像:没有地方可以放一个,这正是关键所在。参见 [Edge Relay 参考](/zh-hans/edge-relay/reference/#更新-relay)。
+批准中继暂扣的镜像更新。发布 `Node Control/Update`。`{"status":"update approved"}`。仅限管理员:中继退出,其监督程序启动它所跟随的镜像,所以在这段时间内它会丢失数据。它只对设置为 `HOTLOOP_RELAY_UPDATE_MODE=approve` 的中继起作用;其他任何中继会记录它已忽略。请求不指定任何镜像:没有地方可以放一个,这正是关键所在。参见 [Relay 参考](/zh-hans/relay/reference/#更新-relay)。
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2306,7 +2306,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 ### `DELETE /api/fleet/{id}/config`
 
-撤回推送。清除 broker 上保留的配置,使之后的任何启动都不会应用它,而此刻已连接的中继会放弃推送来的文件,实时回到本地的设备文件。无请求体。`{"status":"config push cleared"}`,未知成员返回 `404`,Gateway 未连接 broker 时返回 `503`。与推送一样仅限管理员。它不会重启任何东西。请在中继在线时发送:离线的中继永远收不到。参见 [Edge Relay 参考](/zh-hans/edge-relay/reference/#推送的文件放在哪里以及哪个文件优先)。
+撤回推送。清除 broker 上保留的配置,使之后的任何启动都不会应用它,而此刻已连接的中继会放弃推送来的文件,实时回到本地的设备文件。无请求体。`{"status":"config push cleared"}`,未知成员返回 `404`,Gateway 未连接 broker 时返回 `503`。与推送一样仅限管理员。它不会重启任何东西。请在中继在线时发送:离线的中继永远收不到。参见 [Relay 参考](/zh-hans/relay/reference/#推送的文件放在哪里以及哪个文件优先)。
 
 ## 通知
 

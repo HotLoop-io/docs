@@ -209,7 +209,7 @@ Chỉ những gì máy chủ của 8.3 cung cấp ngay khi cài mới được t
 
 **Chiều ngược lại cũng đã được kiểm chứng: client OPC UA của Ignition 8.3.9 đọc máy chủ OPC UA của HotLoop**, đăng nhập với tư cách viewer của HotLoop, qua mọi chính sách và chế độ bảo mật mà Ignition cung cấp. Phần thiết lập, sự tin cậy chứng chỉ theo cả hai chiều, các điểm cần lưu ý và ma trận chính sách nằm ở [Máy chủ OPC UA](/vi/edge/opc-ua-server/#ignition-83-làm-client). Nó đã tìm ra hai lỗi của HotLoop, cả hai đã được sửa: máy chủ tạo chứng chỉ mới mỗi lần container của nó được tạo lại, làm hỏng sự tin cậy của Ignition sau mỗi lần nâng cấp, và Discover tags khai báo mọi tag là float, nên một tag văn bản đến Ignition là `Bad_TypeMismatch` (ở trên).
 
-Tiếp theo: nút biên Sparkplug của HotLoop và Edge Relay sẽ chạy với MQTT Engine của Ignition.
+Tiếp theo: nút biên Sparkplug của HotLoop và Relay sẽ chạy với MQTT Engine của Ignition.
 
 ### OPC UA PubSub (UADP)
 
@@ -674,7 +674,7 @@ Mọi trình điều khiển đưa ra một số đã giải mã đều kiểm t
 
 ### Nó nằm ở đâu
 
-Trên tag, được lưu cùng nó. Qua API, đó là danh sách `noData` trên `POST /api/tags` (xem [API HTTP](/vi/iot/api/#post-apitags)), trong trình soạn thảo đó là ô ở trên, và trong một Edge Relay đó là cùng JSON trong tag của tệp thiết bị (xem [Tham chiếu Edge Relay](/vi/edge-relay/reference/)). Lưu tag sẽ nạp lại thiết bị đang chạy, nên một thay đổi có hiệu lực ở lần poll kế tiếp và không có gì phải khởi động lại bằng tay. Một lần phát hiện lại để yên danh sách của tag.
+Trên tag, được lưu cùng nó. Qua API, đó là danh sách `noData` trên `POST /api/tags` (xem [API HTTP](/vi/iot/api/#post-apitags)), trong trình soạn thảo đó là ô ở trên, và trong một Relay đó là cùng JSON trong tag của tệp thiết bị (xem [Tham chiếu Relay](/vi/relay/reference/)). Lưu tag sẽ nạp lại thiết bị đang chạy, nên một thay đổi có hiệu lực ở lần poll kế tiếp và không có gì phải khởi động lại bằng tay. Một lần phát hiện lại để yên danh sách của tag.
 
 ## Chất lượng
 

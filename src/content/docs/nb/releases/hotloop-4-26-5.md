@@ -5,4 +5,4 @@ sidebar:
   label: "4.26.5"
 ---
 
-4.26.5 er flerarkitekturbygget av 4.26.3: den samme koden, bygget for arm64 (og arm/v7 for Edge, IoT og Edge Relay) i tillegg til amd64. Les [4.26.3](/nb/releases/hotloop-4-26-3/) for å se hva som har endret seg i produktet.
+4.26.5 er flerarkitekturbygget av 4.26.3: den samme koden, bygget for arm64 (og arm/v7 for Edge, IoT og Relay) i tillegg til amd64. Les [4.26.3](/nb/releases/hotloop-4-26-3/) for å se hva som har endret seg i produktet.

@@ -12,7 +12,7 @@ description: "Пуснете HotLoop като истински systemd услу�
 | `iot/` | HotLoop IoT, с PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, с TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, с TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| тази директория | HotLoop Edge Relay, без база данни | `ghcr.io/hotloop-io/hotloop-edge-relay` |
+| тази директория | HotLoop Relay, без база данни | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [Страницата с продуктите](/bg/products/) показва кой ви трябва.
 
@@ -30,7 +30,7 @@ description: "Пуснете HotLoop като истински systemd услу�
 
 Три секрета на Podman държат онова, което не е за файл: `hotloop-db-password`, `hotloop-secret-key` (криптира паролите на устройствата в базата; пазете копие извън устройството) и `hotloop-admin-password-hash` (bcrypt хешът на паролата на първия администратор, никога самата парола).
 
-**Podman 5.0 или по-нов.** Raspberry Pi OS Bookworm идва с Podman 4.3, който изобщо няма Quadlet: използвайте Raspberry Pi OS Trixie (Podman 5.4) или по-нов. Обновяванията по-долу са изпълнени на Podman 6.1.3; единицата на Edge Relay, която споделя същите ключове, на 4.9.3. И сложете тома на базата на USB SSD, не на SD картата. Историята пише през целия ден и SD картите умират именно от това.
+**Podman 5.0 или по-нов.** Raspberry Pi OS Bookworm идва с Podman 4.3, който изобщо няма Quadlet: използвайте Raspberry Pi OS Trixie (Podman 5.4) или по-нов. Обновяванията по-долу са изпълнени на Podman 6.1.3; единицата на Relay, която споделя същите ключове, на 4.9.3. И сложете тома на базата на USB SSD, не на SD картата. Историята пише през целия ден и SD картите умират именно от това.
 
 ### Защо всички продукти ползват едни и същи имена
 
@@ -98,27 +98,27 @@ curl -s localhost:8080/api/status
 
 `iot/sqlite/hotloop.container` и неговият том бяха пуснати без root на Podman 4.9.3 под systemd (`systemctl --user`) от публикуваните файлове, променени само в имената, порта, образа (изграден от същото дърво) и работната директория, от която има нужда потребителският мениджър. Единицата стартира здрава, `/healthz` и `/readyz` отговориха с 200, администраторът влезе от секрета с хеша, `/api/status` отговори, `hotloop.db`, `hotloop.db-wal` и `hotloop.db-shm` се появиха на тома, а рестартът не приложи миграции и вписа администратора отново. Единиците `sqlite/` на Edge и Gateway са същият файл освен образа и стойността по подразбиране за съхранение и са пускани под systemd като root на истински Pi, на физически хардуер (2026-11-17).
 
-## Edge Relay
+## Relay
 
-- **`edge-relay-hold.conf`**: по избор: задържа обновяванията на образа, докато оператор не ги одобри. Допълнение на systemd, не част от стандартна инсталация.
-- **`edge-relay.container`**, самата услуга. Пълните стъпки за инсталиране са в коментара в заглавната ѝ част; прочетете го, преди да копирате каквото и да е.
-- **`edge-relay-data.volume`**, именуван том на Podman за опашката за препращане, така че буферираните показания да оцеляват при рестарт на контейнера. Podman го създава автоматично при първото стартиране на услугата.
-- **`devices.example.json`**, отправна точка за файла с устройства. Копирайте го в `/etc/edge-relay/devices.json` и го редактирайте за действителните устройства на този обект; пълният формат е в [справочника за Edge Relay](/bg/edge-relay/reference/).
+- **`relay-hold.conf`**: по избор: задържа обновяванията на образа, докато оператор не ги одобри. Допълнение на systemd, не част от стандартна инсталация.
+- **`relay.container`**, самата услуга. Пълните стъпки за инсталиране са в коментара в заглавната ѝ част; прочетете го, преди да копирате каквото и да е.
+- **`relay-data.volume`**, именуван том на Podman за опашката за препращане, така че буферираните показания да оцеляват при рестарт на контейнера. Podman го създава автоматично при първото стартиране на услугата.
+- **`devices.example.json`**, отправна точка за файла с устройства. Копирайте го в `/etc/relay/devices.json` и го редактирайте за действителните устройства на този обект; пълният формат е в [справочника за Relay](/bg/relay/reference/).
 
 ### Бърз старт
 
 ```sh
-sudo mkdir -p /etc/containers/systemd /etc/edge-relay
-sudo cp edge-relay.container edge-relay-data.volume /etc/containers/systemd/
-sudo cp devices.example.json /etc/edge-relay/devices.json   # then edit it
-sudo "$EDITOR" /etc/containers/systemd/edge-relay.container  # broker, group, node
+sudo mkdir -p /etc/containers/systemd /etc/relay
+sudo cp relay.container relay-data.volume /etc/containers/systemd/
+sudo cp devices.example.json /etc/relay/devices.json   # then edit it
+sudo "$EDITOR" /etc/containers/systemd/relay.container  # broker, group, node
 
 # Skip this if the broker takes anonymous connections.
-printf '%s' 'your-broker-password' | sudo podman secret create edge-relay-broker-password -
+printf '%s' 'your-broker-password' | sudo podman secret create relay-broker-password -
 
 sudo systemctl daemon-reload
-sudo systemctl start edge-relay.service
-sudo systemctl status edge-relay.service
+sudo systemctl start relay.service
+sudo systemctl status relay.service
 curl localhost:8081/status
 ```
 
@@ -128,10 +128,10 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Ако нов образ не мине проверката си за здраве, Podman връща стария. Списъкът на флотата в Gateway показва версията и дайджеста на образа на всеки релей и записва всяка промяна. За да задържите обновяванията, докато администратор ги одобри на Gateway, инсталирайте `edge-relay-hold.conf`, както казва коментарът в началото на този файл, и изключете таймера. Всичко, което това прави, и какво не може, е в [справочника за Edge Relay](/bg/edge-relay/reference/#обновяване-на-реле).
+Ако нов образ не мине проверката си за здраве, Podman връща стария. Списъкът на флотата в Gateway показва версията и дайджеста на образа на всеки релей и записва всяка промяна. За да задържите обновяванията, докато администратор ги одобри на Gateway, инсталирайте `relay-hold.conf`, както казва коментарът в началото на този файл, и изключете таймера. Всичко, което това прави, и какво не може, е в [справочника за Relay](/bg/relay/reference/#обновяване-на-реле).
 
-За да приложите промяна в локалния файл: редактирайте го, после изпълнете `sudo systemctl restart edge-relay.service`. Релето чете този файл при стартиране и не го наблюдава.
+За да приложите промяна в локалния файл: редактирайте го, после изпълнете `sudo systemctl restart relay.service`. Релето чете този файл при стартиране и не го наблюдава.
 
-Файл с устройства, изпратен от Gateway, не се нуждае от нищо от това: прилага се на живо, без рестарт. Не може да се запише в `/etc/edge-relay/devices.json` (монтиран е `:ro` върху коренова файлова система само за четене), затова отива на тома с данни като `/data/pushed-devices.json` и докато съществува, релето работи и стартира от него. Вашите редакции на локалния файл остават неизползвани, докато не изчистите изпратеното: `DELETE /api/fleet/{id}/config` на Gateway, докато релето работи, и то се връща на локалния файл веднага. Журналът казва кой файл е в ход, така че проверете там, преди да се усъмните в JSON-а си.
+Файл с устройства, изпратен от Gateway, не се нуждае от нищо от това: прилага се на живо, без рестарт. Не може да се запише в `/etc/relay/devices.json` (монтиран е `:ro` върху коренова файлова система само за четене), затова отива на тома с данни като `/data/pushed-devices.json` и докато съществува, релето работи и стартира от него. Вашите редакции на локалния файл остават неизползвани, докато не изчистите изпратеното: `DELETE /api/fleet/{id}/config` на Gateway, докато релето работи, и то се връща на локалния файл веднага. Журналът казва кой файл е в ход, така че проверете там, преди да се усъмните в JSON-а си.
 
 Проверено срещу истинския двоичен файл `quadlet` (`/usr/libexec/podman/quadlet -dryrun` от `podman-5.8.6`): и двете единици се разчитат чисто и генерират очакваното извикване `podman run`, със зависимостта от тома и секрета, свързани автоматично.

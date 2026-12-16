@@ -147,7 +147,7 @@ networkPolicy:
 
 ### 硬件：USB 无线电、串口适配器和蓝牙
 
-从 4.19.7 起，每个 HotLoop chart(Gateway、IoT、Edge 和 Edge Relay)交付时都开启了硬件所需的访问，所以通过 App Store 或 helm 的裸安装无需手动编辑，就能在 pod 网络上看到插在节点上的设备。它是 `values.yaml` 中的 `hardware:` 块：三个默认开启的开关，以及一个默认关闭的可选项：
+从 4.19.7 起，每个 HotLoop chart(Gateway、IoT、Edge 和 Relay)交付时都开启了硬件所需的访问，所以通过 App Store 或 helm 的裸安装无需手动编辑，就能在 pod 网络上看到插在节点上的设备。它是 `values.yaml` 中的 `hardware:` 块：三个默认开启的开关，以及一个默认关闭的可选项：
 
 | 值 | 默认 | 作用 |
 |---|---|---|

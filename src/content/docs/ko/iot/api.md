@@ -128,7 +128,7 @@ API 대부분은 camelCase(`deviceId`, `pollIntervalMs`, `createdAt`)이며, 첫
 
 ### 이 제품에 없는 기능
 
-HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Edge Relay로 제공되며, 제품에 없는 기능은 꺼진 것이 아니라 바이너리에 들어 있지 않은 것입니다. IoT, Edge, Gateway에서도 그 기능의 경로는 같은 권한 검사를 거친 뒤 404로 응답하며, 이 응답은 양쪽 끝을 모두 밝히므로 스크립트가 "잘못된 장비"와 "잘못된 URL"을 구분할 수 있습니다.
+HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Relay로 제공되며, 제품에 없는 기능은 꺼진 것이 아니라 바이너리에 들어 있지 않은 것입니다. IoT, Edge, Gateway에서도 그 기능의 경로는 같은 권한 검사를 거친 뒤 404로 응답하며, 이 응답은 양쪽 끝을 모두 밝히므로 스크립트가 "잘못된 장비"와 "잘못된 URL"을 구분할 수 있습니다.
 
 ```json
 {"error":"scheduled reports are part of HotLoop Gateway; this is HotLoop IoT","product":"iot","feature":"reports"}
@@ -2298,7 +2298,7 @@ Ignition Perspective 프로젝트를 읽고 모든 뷰로 Glass 패널을 만듭
 
 ### `POST /api/fleet/{id}/update`
 
-릴레이가 보류 중인 이미지 업데이트를 승인합니다. `Node Control/Update`를 게시합니다. `{"status":"update approved"}`. 관리자 전용입니다. 릴레이가 종료되고 감독자가 따르는 이미지를 시작하므로, 그동안 데이터가 끊깁니다. `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`로 설정된 릴레이에서만 작동하며, 다른 릴레이는 무시했다고 기록합니다. 요청은 이미지를 지정하지 않습니다. 이미지를 넣을 곳이 없으며, 그것이 요점입니다. [Edge Relay 참조](/ko/edge-relay/reference/#relay-업데이트)를 참고하세요.
+릴레이가 보류 중인 이미지 업데이트를 승인합니다. `Node Control/Update`를 게시합니다. `{"status":"update approved"}`. 관리자 전용입니다. 릴레이가 종료되고 감독자가 따르는 이미지를 시작하므로, 그동안 데이터가 끊깁니다. `HOTLOOP_RELAY_UPDATE_MODE=approve`로 설정된 릴레이에서만 작동하며, 다른 릴레이는 무시했다고 기록합니다. 요청은 이미지를 지정하지 않습니다. 이미지를 넣을 곳이 없으며, 그것이 요점입니다. [Relay 참조](/ko/relay/reference/#relay-업데이트)를 참고하세요.
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2306,7 +2306,7 @@ Ignition Perspective 프로젝트를 읽고 모든 뷰로 Glass 패널을 만듭
 
 ### `DELETE /api/fleet/{id}/config`
 
-푸시를 취소합니다. 브로커에 보관된 설정을 지워서 이후 어떤 부팅에서도 적용되지 않게 하며, 지금 연결된 릴레이는 푸시된 파일을 버리고 실시간으로 로컬 장치 파일로 돌아갑니다. 본문 없음. `{"status":"config push cleared"}`, 알 수 없는 멤버는 `404`, Gateway가 브로커에 연결되지 않았으면 `503`. 푸시와 같이 관리자 전용입니다. 아무것도 재시작하지 않습니다. 릴레이가 온라인인 동안 보내세요. 오프라인 릴레이는 이를 듣지 못합니다. [Edge Relay 참조](/ko/edge-relay/reference/#푸시된-파일의-위치와-우선하는-파일)를 참고하세요.
+푸시를 취소합니다. 브로커에 보관된 설정을 지워서 이후 어떤 부팅에서도 적용되지 않게 하며, 지금 연결된 릴레이는 푸시된 파일을 버리고 실시간으로 로컬 장치 파일로 돌아갑니다. 본문 없음. `{"status":"config push cleared"}`, 알 수 없는 멤버는 `404`, Gateway가 브로커에 연결되지 않았으면 `503`. 푸시와 같이 관리자 전용입니다. 아무것도 재시작하지 않습니다. 릴레이가 온라인인 동안 보내세요. 오프라인 릴레이는 이를 듣지 못합니다. [Relay 참조](/ko/relay/reference/#푸시된-파일의-위치와-우선하는-파일)를 참고하세요.
 
 ## 알림
 

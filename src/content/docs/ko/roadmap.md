@@ -3,7 +3,7 @@ title: "HotLoop 로드맵"
 description: "HotLoop core가 오늘 제공하는 것과 다음에 할 일: 드라이버, Glass 화면, Edge, 플릿 관리, OPC UA PubSub."
 ---
 
-HotLoop core는 IoT, Edge, Gateway, Edge Relay입니다. 코드베이스 하나, 버전 하나, 릴리스 하나로 네 제품이 함께 나옵니다. 지금 제공되는 것에 있는 모든 항목은 오늘 제품에 들어 있습니다. 다음은 각 항목이 도착하면 무엇을 하게 되는지를 말합니다.
+HotLoop core는 IoT, Edge, Gateway, Relay입니다. 코드베이스 하나, 버전 하나, 릴리스 하나로 네 제품이 함께 나옵니다. 지금 제공되는 것에 있는 모든 항목은 오늘 제품에 들어 있습니다. 다음은 각 항목이 도착하면 무엇을 하게 되는지를 말합니다.
 
 다른 제품군은 자체 로드맵이 있습니다. <a href="/ko/flow/roadmap/">Flow</a>, <a href="/ko/cascade/roadmap/">Cascade</a>, <a href="/ko/codesys/roadmap/">HotLoop for CODESYS</a>, <a href="/ko/transmitter/roadmap/">Transmitter</a>. <a href="/ko/products/">제품군</a> 페이지에서 여덟 가지를 나란히 볼 수 있습니다.
 
@@ -20,7 +20,7 @@ HotLoop core는 IoT, Edge, Gateway, Edge Relay입니다. 코드베이스 하나,
 - **OPC UA PubSub.** UADP로 구독하고 게시하며, 서명·암호화된 메시지와 멀티캐스트 라우터 경유를 지원합니다.
 - **Ignition 상호운용.** 보안 채널로 Ignition 8.3.9와 양방향으로 읽는 OPC UA.
 - **Edge.** 이미 쓰고 있는 SCADA를 위한 OPC UA 서버와, 업링크가 끊겨도 플랜트를 계속 돌리는 저장 후 전달 방식의 Sparkplug 게시.
-- **Edge Relay와 플릿 관리.** 데이터베이스도 화면도 없는 작은 전달기, 그리고 등록된 모든 릴레이를 추적하고 명령하는 Gateway.
+- **Relay와 플릿 관리.** 데이터베이스도 화면도 없는 작은 전달기, 그리고 등록된 모든 릴레이를 추적하고 명령하는 Gateway.
 - **에이전트 액세스.** 에이전트가 플랜트를 읽고 활성화한 것만 건드리도록 Safe writes를 거치는 170개가 넘는 도구.
 - **Safe updates와 Safe writes.** 박스는 `:stable`을 따르다가 업데이트가 시작되지 않으면 스스로 되돌리고, 모든 쓰기는 감사 기록이 남는 하나의 관문을 지납니다.
 

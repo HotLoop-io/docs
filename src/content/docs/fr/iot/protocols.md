@@ -209,7 +209,7 @@ Seul ce que le serveur de la 8.3 propose d'emblée a été exercé dans ce sens�
 
 **L'autre sens est vérifié aussi : le client OPC UA d'Ignition 8.3.9 lit le serveur OPC UA de HotLoop**, connecté comme lecteur HotLoop, sur chaque politique et mode de sécurité qu'Ignition propose. La mise en place, la confiance des certificats dans les deux sens, les pièges et la matrice des politiques sont dans [Serveur OPC UA](/fr/edge/opc-ua-server/#ignition-83-comme-client). Il a trouvé deux bugs de HotLoop, tous deux corrigés : le serveur créait un nouveau certificat chaque fois que son conteneur était recréé, ce qui cassait la confiance d'Ignition après chaque mise à jour, et Découvrir les tags déclarait chaque tag comme float, de sorte qu'un tag de texte arrivait chez Ignition en `Bad_TypeMismatch` (plus haut).
 
-Ensuite : le nœud de périphérie Sparkplug de HotLoop et l'Edge Relay tourneront face au MQTT Engine d'Ignition.
+Ensuite : le nœud de périphérie Sparkplug de HotLoop et le Relay tourneront face au MQTT Engine d'Ignition.
 
 ### OPC UA PubSub (UADP)
 
@@ -674,7 +674,7 @@ Chaque pilote qui remet un nombre déjà décodé vérifie la même liste : S7c
 
 ### Où cela se trouve
 
-Sur le tag, enregistré avec lui. Par l'API, c'est la liste `noData` sur `POST /api/tags` (voir [l'API HTTP](/fr/iot/api/#post-apitags)), dans l'éditeur c'est la case ci-dessus, et dans un Edge Relay c'est le même JSON dans le tag du fichier d'appareil (voir [Référence Edge Relay](/fr/edge-relay/reference/)). Enregistrer le tag recharge l'appareil en cours d'exécution : un changement prend donc effet à la prochaine interrogation et rien ne se redémarre à la main. Une nouvelle découverte laisse la liste d'un tag intacte.
+Sur le tag, enregistré avec lui. Par l'API, c'est la liste `noData` sur `POST /api/tags` (voir [l'API HTTP](/fr/iot/api/#post-apitags)), dans l'éditeur c'est la case ci-dessus, et dans un Relay c'est le même JSON dans le tag du fichier d'appareil (voir [Référence Relay](/fr/relay/reference/)). Enregistrer le tag recharge l'appareil en cours d'exécution : un changement prend donc effet à la prochaine interrogation et rien ne se redémarre à la main. Une nouvelle découverte laisse la liste d'un tag intacte.
 
 ## Qualité
 

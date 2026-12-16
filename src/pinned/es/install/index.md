@@ -22,13 +22,13 @@ Hay dos maneras de ejecutar un producto HotLoop de verdad: Helm sobre k3s o cual
 | [HotLoop IoT](/es/iot/overview/) | {{hotloop}} | Sí | Sí | [Instalar IoT](/es/iot/install/) |
 | [HotLoop Edge](/es/edge/overview/) | {{hotloop}} | Sí | Sí | [Instalar Edge](/es/edge/install/) |
 | [HotLoop Gateway](/es/gateway/overview/) | {{hotloop}} | Sí | Sí | [Instalar el Gateway](/es/gateway/install/) |
-| [HotLoop Edge Relay](/es/edge-relay/overview/) | {{hotloop}} | Sí | Sí | [Instalar el Edge Relay](/es/edge-relay/install/) |
+| [HotLoop Relay](/es/relay/overview/) | {{hotloop}} | Sí | Sí | [Instalar el Relay](/es/relay/install/) |
 | [HotLoop Flow](/es/flow/overview/) | {{flow}} | Sí | Sí | [Instalar Flow](/es/flow/install/) |
 | [HotLoop Cascade](/es/cascade/overview/) | {{cascade}} | Sí, sin inicio de sesión | Sí, sin inicio de sesión, vea [Cascade con Podman Quadlet](/es/cascade/quadlet/) | [Ejecutar Cascade](/es/cascade/running/) |
 | [HotLoop for CODESYS](/es/codesys/overview/) | {{codesys}} | Sí, o la App Store de EmberCORE | No | [Instalar HotLoop for CODESYS](/es/codesys/install/) |
 | [HotLoop Transmitter](/es/transmitter/overview/) | 1.3.0 | No, es una biblioteca CODESYS | No, es una biblioteca CODESYS | [Instalar Transmitter](/es/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway y Edge Relay salen de una misma etiqueta, en bloque, así que comparten número de versión. Flow, Cascade, HotLoop for CODESYS y Transmitter tienen el suyo. Las unidades Quadlet de IoT, Edge y Gateway necesitan Podman 5.0 o superior, y la del relay se ejecutó en Podman 4.9.3. Raspberry Pi OS Bookworm trae la 4.3, que no tiene Quadlet, así que una Pi necesita Trixie o posterior.
+HotLoop IoT, Edge, Gateway y Relay salen de una misma etiqueta, en bloque, así que comparten número de versión. Flow, Cascade, HotLoop for CODESYS y Transmitter tienen el suyo. Las unidades Quadlet de IoT, Edge y Gateway necesitan Podman 5.0 o superior, y la del relay se ejecutó en Podman 4.9.3. Raspberry Pi OS Bookworm trae la 4.3, que no tiene Quadlet, así que una Pi necesita Trixie o posterior.
 
 ## Instalar desde el App Store de EmberNet
 
@@ -49,7 +49,7 @@ Su navegador no puede reproducir este vídeo. <a href="/embernet-install/install
 
 2. Elija la categoría **HotLoop** y pulse **Desplegar** en HotLoop Gateway. Cada producto de HotLoop tiene su propia tarjeta en esta categoría.
 
-   ![El App Store filtrado por la categoría HotLoop, con las tarjetas de HotLoop Cascade, Edge, Edge Relay, Flow, Gateway e IoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
+   ![El App Store filtrado por la categoría HotLoop, con las tarjetas de HotLoop Cascade, Edge, Relay, Flow, Gateway e IoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
 
 3. Elija el nodo y pulse **Desplegar** otra vez.
 

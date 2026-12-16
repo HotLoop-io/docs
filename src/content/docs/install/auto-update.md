@@ -137,13 +137,13 @@ reachable.
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-The Edge Relay is different on one count: a Gateway can approve its update
+The Relay is different on one count: a Gateway can approve its update
 from the fleet screen, because a relay already listens for commands from the
 Gateway it forwards to. IoT, Edge, and Gateway have no such channel to reach them,
 and building one would put a "restart this box" button on a web UI for the sake
 of a feature that `sudo podman auto-update` already is. See
-[Edge Relay reference](/edge-relay/reference/#updating-a-relay) for the relay's
-hold, and `edge-relay-hold.conf`.
+[Relay reference](/relay/reference/#updating-a-relay) for the relay's
+hold, and `relay-hold.conf`.
 
 ## What the Gateway sees
 

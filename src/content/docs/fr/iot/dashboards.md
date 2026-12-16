@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Glass est l'endroit où vivent les écrans de l'usine, et un écran Glass est une page de cartes que quelqu'un a construite. Des jauges, des tendances, des listes d'entités, un bouton qui démarre la pompe, un plan d'usine avec les températures placées là où sont les zones. Construisez-en autant que l'usine en a besoin, donnez chacun aux rôles qui en ont besoin ou à l'unique écran sur lequel il vit, et l'ancien Board n'est que l'un d'eux.
 
-Il est dans HotLoop IoT, Edge et Gateway. L'Edge Relay n'a pas d'interface ni d'écrans Glass. Le mode panneau Glass est construit à partir de cette page et de rien d'autre, ce qui explique que le reste soit comme il est.
+Il est dans HotLoop IoT, Edge et Gateway. Le Relay n'a pas d'interface ni d'écrans Glass. Le mode panneau Glass est construit à partir de cette page et de rien d'autre, ce qui explique que le reste soit comme il est.
 
 ## IHM haute performance, conçue pour ISA-101
 
@@ -258,4 +258,4 @@ La table est `dashboards`, ajoutée dans la migration 0023 pour PostgreSQL, Time
 - **Des dispositions exactes au pixel.** Exprès, voir plus haut. Si l'IHM d'une machine a vraiment besoin d'une commande à un endroit fixe, c'est un écran construit pour cette machine, et ce n'est pas ce que ceci est.
 - **Une visibilité par carte.** Un écran Glass est proposé à des rôles ; une carte non. Deux publics avec des cartes différentes sont deux écrans Glass.
 - **Une carte à tuiles.** Voir la carte `map`.
-- **Des écrans Glass dans l'Edge Relay.** Il n'a pas d'interface.
+- **Des écrans Glass dans le Relay.** Il n'a pas d'interface.

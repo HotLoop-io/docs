@@ -16,7 +16,7 @@ Ce qui est nouveau depuis la 4.19.1 : les charts ont un réglage `hostNetwork`.
 
 ## hostNetwork
 
-Tout chart HotLoop qui a un pod (ceux du Gateway, d'IoT et d'Edge, et celui de l'Edge Relay) accepte `hostNetwork: true`. Il est désactivé par défaut, et désactivé le chart produit exactement ce que produisait celui de la 4.19.1.
+Tout chart HotLoop qui a un pod (ceux du Gateway, d'IoT et d'Edge, et celui du Relay) accepte `hostNetwork: true`. Il est désactivé par défaut, et désactivé le chart produit exactement ce que produisait celui de la 4.19.1.
 
 - **À quoi ça sert.** À un pod qui doit entendre ce que son nœud entend : du multicast UDP sur la boucle locale du nœud (un runtime d'automate sur le même boîtier qui publie OPC UA PubSub vers un groupe multicast sur la boucle locale), ou une seconde carte réseau. Un réseau de pods ne porte ni l'un ni l'autre.
 - **Ce que ça fait.** Le Deployment reçoit `hostNetwork: true` et `dnsPolicy: ClusterFirstWithHostNet`, si bien que les noms DNS du cluster continuent de se résoudre.
@@ -68,7 +68,7 @@ Cela touche un pilote que des usines font tourner, donc clairement : le pilote O
 - **C'est au moins une fois.** Une mesure peut arriver deux fois après une panne, parce que le rattrapage chevauche volontairement ce qui est déjà parti. `deviceId`, `tag` et `ts` désignent un doublon. Les événements sont le flux en direct et n'ont pas d'historique à rattraper : un événement produit pendant que le broker est absent est perdu, et l'état de la cible le compte.
 - **Un broker qui disparaît en pleine écriture.** La cible passe hors ligne en 25 secondes et les mesures de cette écriture sont dues, au lieu de rester active avec sa file qui déborde.
 - **Un topic créé à l'instant.** Le premier regard sur un topic qui vient d'être créé, par vous ou par le dernier essai de la cible elle-même, attend qu'il existe et ait un leader au lieu de déclarer la cible hors ligne.
-- **Ce que ça coûte.** Environ 5 MiB sur le binaire de chaque produit avec une base de données. L'Edge Relay n'a pas de cibles historian et ne l'embarque pas. Le client est franz-go, cité dans `NOTICE`.
+- **Ce que ça coûte.** Environ 5 MiB sur le binaire de chaque produit avec une base de données. Le Relay n'a pas de cibles historian et ne l'embarque pas. Le client est franz-go, cité dans `NOTICE`.
 - **Mise à jour.** La migration 0026 ajoute une colonne `options` aux cibles historian, vide pour chaque cible existante. Rien ne change pour elles. [Cibles historian](/fr/iot/historian-targets/#api-kafka-flux-dévénements) donne les formats d'enregistrement et ce qui est prouvé ou non.
 
 ### OPC UA PubSub sur UADP

@@ -635,14 +635,14 @@ the new settings. Switch one off and its devices stay, reading bad and saying
 their broker isn't running here. Removing one takes the inbox with it, and is
 refused, naming them, while devices somebody accepted from it still exist.
 
-## On an Edge Relay
+## On a Relay
 
-An Edge Relay discovers too, with the same code, but it has no database to keep
+A Relay discovers too, with the same code, but it has no database to keep
 a decision in and no screen to make one on. So it takes whatever it hears,
 reads it and forwards it over Sparkplug, and nothing it finds can be armed: its
 tags are read-only like every discovered tag, its devices are never accepted,
 and the relay has no write path at all. Name the brokers in its device file; see
-[Edge Relay reference](/edge-relay/reference/#discovery-41810). A device you can command gets
+[Relay reference](/relay/reference/#discovery-41810). A device you can command gets
 there the other way: accepted and armed on a Gateway, in a file it pushes. It
 forgets what it heard when it stops, and hears it again from the broker.
 

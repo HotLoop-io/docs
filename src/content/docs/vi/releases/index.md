@@ -7,7 +7,7 @@ Mỗi bản phát hành có trang riêng, viết vào ngày nó ra. Một ghi ch
 
 ## HotLoop core
 
-IoT, Edge, Gateway và Edge Relay phát hành cùng nhau từ một tag, nên dùng chung [một bộ ghi chú phát hành](/vi/releases/core/).
+IoT, Edge, Gateway và Relay phát hành cùng nhau từ một tag, nên dùng chung [một bộ ghi chú phát hành](/vi/releases/core/).
 
 - [Ghi chú phát hành: HotLoop core 4.27.1](/vi/releases/hotloop-4-27-1/)
 - [Ghi chú phát hành: HotLoop core 4.27.0](/vi/releases/hotloop-4-27-0/)

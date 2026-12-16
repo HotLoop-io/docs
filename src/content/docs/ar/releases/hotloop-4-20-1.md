@@ -7,6 +7,6 @@ sidebar:
 
 هذا هو بناء متعدد البُنى لـ [4.20.0](/ar/releases/hotloop-4-20-0/). كود المنتج هو نفسه كود 4.20.0: واجهة الويب الجديدة على `/` وأدوات MCP التي تغيّر الإعدادات. كانت 4.20.0 بناء amd64، واحتفظ `stable` بصور arm التي كانت لديه أصلًا.
 
-تبني 4.20.1 المجموعة الكاملة: Gateway لـ amd64 وarm64، وEdge وIoT وEdge Relay لـ amd64 وarm64 وarm/v7. اقرأ [ملاحظات 4.20.0](/ar/releases/hotloop-4-20-0/) لكل ما تغيّر منذ 4.19.11.
+تبني 4.20.1 المجموعة الكاملة: Gateway لـ amd64 وarm64، وEdge وIoT وRelay لـ amd64 وarm64 وarm/v7. اقرأ [ملاحظات 4.20.0](/ar/releases/hotloop-4-20-0/) لكل ما تغيّر منذ 4.19.11.
 
 - charts الأربعة كلها (`hotloop` و`hotloop-iot` و`hotloop-edge` و`hotloop-edge-relay`) على 4.20.1، وكل إصدار أقدم ما زال في الفهرس.

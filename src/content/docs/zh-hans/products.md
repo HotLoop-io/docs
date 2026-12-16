@@ -3,9 +3,9 @@ title: "HotLoop 产品：五条线八款产品"
 description: "五条发布线上的八款产品：核心各产品包含什么、使用哪种数据库、如何安装，以及如何把站点升级到更高一级的产品。"
 ---
 
-HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT、Edge、Gateway 和 Edge Relay），另有负责逻辑编排的 Flow、负责工作流的 Cascade、为 PLC 自带画面而做的 HotLoop for CODESYS，以及把 PLC 数值送上网络的 Transmitter。
+HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT、Edge、Gateway 和 Relay），另有负责逻辑编排的 Flow、负责工作流的 Cascade、为 PLC 自带画面而做的 HotLoop for CODESYS，以及把 PLC 数值送上网络的 Transmitter。
 
-它们按五条发布线发布。**HotLoop core** 是 IoT、Edge、Gateway 和 Edge Relay：四款产品，一套代码，一个标签。每次核心发布都会同时推出这四款，版本号相同，各自有独立的镜像、Helm 图表和 Podman Quadlet 单元。选适合设备的那一款即可。每款产品都支持 HotLoop 的全部协议，所以您不必为了读取工作台上的 PLC 而升级产品。区分它们的是功能，不是协议。
+它们按五条发布线发布。**HotLoop core** 是 IoT、Edge、Gateway 和 Relay：四款产品，一套代码，一个标签。每次核心发布都会同时推出这四款，版本号相同，各自有独立的镜像、Helm 图表和 Podman Quadlet 单元。选适合设备的那一款即可。每款产品都支持 HotLoop 的全部协议，所以您不必为了读取工作台上的 PLC 而升级产品。区分它们的是功能，不是协议。
 
 **Flow**、**Cascade**、**HotLoop for CODESYS** 和 **Transmitter** 各有独立的发布线和版本，因此 Flow 的发布不会带动核心，反过来也一样。表格下面的内容都是关于核心的。八款产品各自的入口如下：
 
@@ -14,7 +14,7 @@ HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT
 | **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">文档</a> | <a href="/iot/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
 | **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">文档</a> | <a href="/edge/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
 | **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">文档</a> | <a href="/gateway/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">文档</a> | <a href="/edge-relay/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">文档</a> | <a href="/relay/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">文档</a> | <a href="/flow/install/">安装</a> | <a href="/releases/#hotloop-flow">说明</a> | <a href="/flow/roadmap/">路线图</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">文档</a> | <a href="/cascade/running/">安装</a> | <a href="/releases/#hotloop-cascade">说明</a> | <a href="/cascade/roadmap/">路线图</a> |
 | **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">文档</a> | <a href="/codesys/install/">安装</a> | <a href="/releases/codesys-0-3-10/">说明</a> | <a href="/codesys/roadmap/">路线图</a> |
@@ -22,15 +22,15 @@ HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT
 
 下表对比核心的四款产品。
 
-| <span class="sr-only">详情</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
+| <span class="sr-only">详情</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
 | 适用场景 | 自动化的基础。一台 Pi、一台 NUC、柜子里的一个盒子 | 机器旁的盒子，上行链路断了也照常运行 | 站点的大脑 | 轮询、转发、扛住故障。没有数据库，没有界面 |
 | 实体、自动化、辅助项、脚本、配方、蓝图、Glass 画面、日志簿、通知、MCP、带发现功能的 MQTT、ISA-18.2 报警、备份和所有驱动 | 是 | 是 | 是 | 仅驱动 |
 | OPC UA 服务器、带存储转发的 Sparkplug 边缘发布 | | 是 | 是 | 仅发布 |
 | 设备群、多站点、定时报表 | | | 是 | |
-| 镜像 | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |
-| 图表 | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-edge-relay` |
-| Quadlet 单元 | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/edge-relay.container` |
+| 镜像 | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-relay` |
+| 图表 | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-relay` |
+| Quadlet 单元 | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/relay.container` |
 | SQLite 上的 Quadlet 单元 | `deploy/quadlet/iot/sqlite/` | `deploy/quadlet/edge/sqlite/` | `deploy/quadlet/gateway/sqlite/` | 无 |
 | 图表中的 `database.type` | `postgresql`（默认）、`sqlite` | `timescaledb`（默认）、`postgresql`、`sqlite` | `timescaledb`（默认）、`postgresql`、`sqlite` | 无 |
 | 架构 | amd64, arm64, arm/v7 | amd64, arm64, arm/v7 | amd64, arm64 | amd64, arm64, arm/v7 |
@@ -58,7 +58,7 @@ Gateway 在 4.17.0 之前一直沿用发布时的名称：镜像 `ghcr.io/hotloo
 - **一台 Pi、智能插座、几个传感器、装满 Tasmota 和 Zigbee2MQTT 的 MQTT 代理，或工作台上的一台 PLC：** IoT。它的镜像最小（arm 上约 29 MB），而普通 PostgreSQL 的镜像只有 TimescaleDB 的六分之一，这在 SD 卡上是关键的数字。
 - **固定在产线旁的盒子，通过 OPC UA 向 SCADA 供数，或通过 Sparkplug 向上发布，并能扛过上行链路中断：** Edge。
 - **整个站点：每条产线、按计划邮件发送的报表、上报数据的边缘中继、一块屏幕上看多个站点：** Gateway。
-- **只需轮询和转发、没有数据库要维护的盒子：** Edge Relay。参见 [Edge Relay 参考](/zh-hans/edge-relay/reference/)。
+- **只需轮询和转发、没有数据库要维护的盒子：** Relay。参见 [Relay 参考](/zh-hans/relay/reference/)。
 
 ## 大小
 
@@ -69,7 +69,7 @@ Gateway 在 4.17.0 之前一直沿用发布时的名称：镜像 `ghcr.io/hotloo
 | IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
 | Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
 | Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | 不构建 |
-| Edge Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
 
 这些是磁盘上的大小。没有设备时，HotLoop 的 RSS 约 10 MB，PostgreSQL 约 12 MB，这是下限，不是实际数值：产品在轮询设备时用多少，取决于设备。
 
@@ -89,7 +89,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 无论是哪款产品，都把发行版本命名为 `hotloop`。数据库的卷、Secret 和 Service 都以发行版本名命名，保持这个名字，站点日后才能升级到更高一级的产品（见下文）。
 
-在 EmberNet 上，每款产品都是 App Store 里单独的一张卡片：“HotLoop IoT”“HotLoop Edge”“HotLoop Gateway”和“HotLoop Edge Relay”。从商店部署时，仪表板的租户标签会写入图表生成的所有资源，Running Apps 将它们显示为 `HotLoop-IoT`、`HotLoop-Edge`、`HotLoop-Gateway` 和 `HotLoop-Edge-Relay`。
+在 EmberNet 上，每款产品都是 App Store 里单独的一张卡片：“HotLoop IoT”“HotLoop Edge”“HotLoop Gateway”和“HotLoop Relay”。从商店部署时，仪表板的租户标签会写入图表生成的所有资源，Running Apps 将它们显示为 `HotLoop-IoT`、`HotLoop-Edge`、`HotLoop-Gateway` 和 `HotLoop-Edge-Relay`。
 
 ### Podman Quadlet
 
@@ -108,4 +108,4 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 ## 如何发布
 
-一个 `v` 标签发布全部四款，所以 IoT、Edge、Gateway 和 Edge Relay 始终是同一个版本。在构建任何东西之前，会检查每个图表的版本和镜像与标签一致，每个 Quadlet 应用单元都跟随 `:stable` 并带健康检查，每个数据库单元都与其图表一致且绝不自动更新。IoT 和 Edge 的图表由 Gateway 的图表生成，所以对其中一个的修复会同步到三个。
+一个 `v` 标签发布全部四款，所以 IoT、Edge、Gateway 和 Relay 始终是同一个版本。在构建任何东西之前，会检查每个图表的版本和镜像与标签一致，每个 Quadlet 应用单元都跟随 `:stable` 并带健康检查，每个数据库单元都与其图表一致且绝不自动更新。IoT 和 Edge 的图表由 Gateway 的图表生成，所以对其中一个的修复会同步到三个。

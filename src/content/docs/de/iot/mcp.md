@@ -351,7 +351,7 @@ Ein Agent, der eine Glass-Bildschirmseite, einen Broker oder einen Knoten des Au
 
 ### Administration
 
-Benutzerkonten, Einstellungen, Sicherungen, die Eskalationsrichtlinie, die Historian-Ziele, die Broker-Logins, die Flotte der Edge Relays und geplante Berichte gehören dem Administrator, und auch sie sind Tools: dreiundvierzig, nach demselben Muster wie der Rest. Jedes ist eine Route, die von ihrem eigenen Handler mit der Berechtigung ausgeführt wird, die diese Route verlangt (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), mit einem Grund für jede Änderung und dem Agenten in der Audit-Zeile. Eine Route, die ablehnt, lehnt einen Agenten mit denselben Worten ab. Die Lese-Tools (die `list_`- und `get_`-Tools) brauchen weder Grund noch Schreibschalter und brauchen trotzdem die Schreibrolle des Aufrufers, wenn eine gesetzt ist, weil die Berechtigung, die sie tragen, die eines Administrators ist. Die Flotten- und Berichts-Tools gibt es nur in einem Produkt, das die Funktion hat.
+Benutzerkonten, Einstellungen, Sicherungen, die Eskalationsrichtlinie, die Historian-Ziele, die Broker-Logins, die Flotte der Relays und geplante Berichte gehören dem Administrator, und auch sie sind Tools: dreiundvierzig, nach demselben Muster wie der Rest. Jedes ist eine Route, die von ihrem eigenen Handler mit der Berechtigung ausgeführt wird, die diese Route verlangt (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), mit einem Grund für jede Änderung und dem Agenten in der Audit-Zeile. Eine Route, die ablehnt, lehnt einen Agenten mit denselben Worten ab. Die Lese-Tools (die `list_`- und `get_`-Tools) brauchen weder Grund noch Schreibschalter und brauchen trotzdem die Schreibrolle des Aufrufers, wenn eine gesetzt ist, weil die Berechtigung, die sie tragen, die eines Administrators ist. Die Flotten- und Berichts-Tools gibt es nur in einem Produkt, das die Funktion hat.
 
 Zwei Dinge gehören den Routen und sind gut zu wissen, bevor man sich auf ein Tool verlässt:
 
@@ -402,7 +402,7 @@ Zwei Dinge gehören den Routen und sind gut zu wissen, bevor man sich auf ein To
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**Die Flotte der Edge Relays (Gateway)**
+**Die Flotte der Relays (Gateway)**
 
 | Tool | Route | Berechtigung |
 |---|---|---|

@@ -1,11 +1,11 @@
 ---
 title: "Note di rilascio di HotLoop core"
-description: "Un unico insieme di note di rilascio per HotLoop IoT, Edge, Gateway ed Edge Relay, che escono da un solo tag e versione, la più recente per prima."
+description: "Un unico insieme di note di rilascio per HotLoop IoT, Edge, Gateway e Relay, che escono da un solo tag e versione, la più recente per prima."
 sidebar:
   label: "Tutte le versioni core"
 ---
 
-HotLoop IoT, Edge, Gateway ed Edge Relay sono un'unica base di codice e escono insieme da un solo tag, quindi c'è un unico insieme di note di rilascio per tutti e quattro, ed è questo. L'ultima è la 4.27.1. Le stesse note sono su [hotloop.io](https://hotloop.io/releases/core/), con la data di ciascuna. Flow, Cascade, HotLoop for CODESYS e Transmitter hanno le proprie, nell'[indice delle note di rilascio](/it/releases/).
+HotLoop IoT, Edge, Gateway e Relay sono un'unica base di codice e escono insieme da un solo tag, quindi c'è un unico insieme di note di rilascio per tutti e quattro, ed è questo. L'ultima è la 4.27.1. Le stesse note sono su [hotloop.io](https://hotloop.io/releases/core/), con la data di ciascuna. Flow, Cascade, HotLoop for CODESYS e Transmitter hanno le proprie, nell'[indice delle note di rilascio](/it/releases/).
 
 Ogni versione ha la sua pagina, scritta il giorno in cui è uscita. Una nota contrassegnata come "in arrivo nella prossima versione" descrive una versione non ancora uscita, quindi nulla di ciò che dice è in quello che hai installato.
 

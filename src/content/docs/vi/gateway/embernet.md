@@ -18,7 +18,7 @@ Vị trí của nó trong tài liệu EmberNet:
 - [Truy cập EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
 - [HotLoop Edge trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
 - [HotLoop IoT trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Edge Relay trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [HotLoop Flow trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
 - [HotLoop Cascade trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 - [HotLoop for CODESYS trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)

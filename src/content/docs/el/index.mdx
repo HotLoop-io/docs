@@ -1,6 +1,6 @@
 ---
 title: "Τεκμηρίωση HotLoop"
-description: "Τεκμηρίωση για κάθε προϊόν HotLoop: IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS και Transmitter. Εγκατάσταση, ρύθμιση, χρήση."
+description: "Τεκμηρίωση για κάθε προϊόν HotLoop: IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS και Transmitter. Εγκατάσταση, ρύθμιση, χρήση."
 template: splash
 editUrl: false
 hero:
@@ -23,7 +23,7 @@ import LatestReleases from '../../../components/LatestReleases.astro';
 
 ## Η οικογένεια
 
-Το HotLoop είναι οκτώ προϊόντα για το εργοστάσιο: τέσσερα που μεγαλώνουν μαζί με μια τοποθεσία (IoT, Edge, Gateway και Edge Relay), συν το Flow για τη σύνδεση της λογικής, το Cascade για τις ροές εργασίας, το HotLoop for CODESYS για τη δική του οθόνη του PLC και το Transmitter για να βγουν οι τιμές ενός PLC στο δίκτυο. Κυκλοφορούν σε πέντε γραμμές εκδόσεων, οπότε η καθεμία έχει τη δική της έκδοση. Κάθε ενότητα της πλαϊνής στήλης δείχνει μόνο ό,τι παραδίδει το προϊόν, και ένα μεγαλύτερο προϊόν παραπέμπει στις σελίδες που κληρονομεί από ένα μικρότερο.
+Το HotLoop είναι οκτώ προϊόντα για το εργοστάσιο: τέσσερα που μεγαλώνουν μαζί με μια τοποθεσία (IoT, Edge, Gateway και Relay), συν το Flow για τη σύνδεση της λογικής, το Cascade για τις ροές εργασίας, το HotLoop for CODESYS για τη δική του οθόνη του PLC και το Transmitter για να βγουν οι τιμές ενός PLC στο δίκτυο. Κυκλοφορούν σε πέντε γραμμές εκδόσεων, οπότε η καθεμία έχει τη δική της έκδοση. Κάθε ενότητα της πλαϊνής στήλης δείχνει μόνο ό,τι παραδίδει το προϊόν, και ένα μεγαλύτερο προϊόν παραπέμπει στις σελίδες που κληρονομεί από ένα μικρότερο.
 
 <ProductPicker />
 
@@ -37,7 +37,7 @@ import LatestReleases from '../../../components/LatestReleases.astro';
   <LinkCard title="Σύνδεση τοποθεσιών" description="Διαχείριση στόλου, συγκεντρωτικά πολλών τοποθεσιών και προγραμματισμένες αναφορές." href="/el/gateway/overview/" />
   <LinkCard title="Σύνδεση λογικής στο Flow" description="Τρέξτε τις ροές σας Node-RED σε runtime Go." href="/el/flow/quick-start/" />
   <LinkCard title="Αυτοματοποίηση επιχειρησιακών ροών στο Cascade" description="Οι συναγερμοί και τα χρονοδιαγράμματα γίνονται ροές εργασίας με σημεία ελέγχου." href="/el/cascade/running/" />
-  <LinkCard title="Προώθηση από ένα μικρό κουτί" description="Διαβάστε, προωθήστε μέσω Sparkplug B και κρατήστε προσωρινά όταν πέσει η σύνδεση." href="/el/edge-relay/overview/" />
+  <LinkCard title="Προώθηση από ένα μικρό κουτί" description="Διαβάστε, προωθήστε μέσω Sparkplug B και κρατήστε προσωρινά όταν πέσει η σύνδεση." href="/el/relay/overview/" />
   <LinkCard title="Οθόνες σε PLC CODESYS" description="Οθόνες, συναγερμοί και ιστορικό δίπλα στο runtime, χωρίς να εγκατασταθεί τίποτα στο CODESYS." href="/el/codesys/overview/" />
   <LinkCard title="Δημοσίευση από μέσα από το PLC" description="OPC UA PubSub μέσω UDP από βιβλιοθήκη CODESYS στο έργο σας." href="/el/transmitter/overview/" />
 </CardGrid>
@@ -57,5 +57,5 @@ import LatestReleases from '../../../components/LatestReleases.astro';
 - [Εγκατάσταση του HotLoop](/el/install/), οι δύο δρόμοι εισόδου: Helm στο k3s ή Podman Quadlet σε ένα κουτί.
 - [Η πύλη εγγραφής](/el/gateway/write-gate/), η σελίδα που πρέπει να διαβάσετε πριν δει ένα πραγματικό εργοστάσιο οτιδήποτε από αυτά.
 - [Η αυτόματη ενημέρωση του :stable](/el/install/auto-update/), τι κάνει ένα κουτί όταν μια έκδοση δεν ξεκινά.
-- Προς τα πού πηγαίνει κάθε προϊόν: ο [οδικός χάρτης του HotLoop](/el/roadmap/) για τα IoT, Edge, Gateway και Edge Relay, ο [οδικός χάρτης του Flow](/el/flow/roadmap/), ο [οδικός χάρτης του Cascade](/el/cascade/roadmap/), ο [οδικός χάρτης του HotLoop for CODESYS](/el/codesys/roadmap/) και ο [οδικός χάρτης του Transmitter](/el/transmitter/roadmap/).
+- Προς τα πού πηγαίνει κάθε προϊόν: ο [οδικός χάρτης του HotLoop](/el/roadmap/) για τα IoT, Edge, Gateway και Relay, ο [οδικός χάρτης του Flow](/el/flow/roadmap/), ο [οδικός χάρτης του Cascade](/el/cascade/roadmap/), ο [οδικός χάρτης του HotLoop for CODESYS](/el/codesys/roadmap/) και ο [οδικός χάρτης του Transmitter](/el/transmitter/roadmap/).
 - [Το HotLoop σε επιχείρηση](/el/business/), αν το κουτί ανήκει σε εταιρεία.

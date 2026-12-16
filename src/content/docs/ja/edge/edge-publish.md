@@ -7,7 +7,7 @@ Sparkplug パブリッシュは、4.5.0 から、HotLoop を Sparkplug B の**�
 
 Sparkplug パブリッシュは Gateway と Edge で既定でオンで、ブローカーと Sparkplug グループが、チャートや環境から、または管理者が設定の「アラームと読み取り値の送り先」に入力して揃うまで待機します（[アラーム通知](/ja/iot/notifications/#アラームの送り先設定)を参照）。そこに保存されたものが優先され、パブリッシャーがキューファイルとノードを所有するため、HotLoop の起動時に読み込まれます。何も指定しなければ何も公開せず、HotLoop の起動も妨げません。
 
-これをオンにすると、同じ Gateway プロセスの中で動き、TimescaleDB にも接続したままなので、現場で完全な Gateway の UI と履歴をローカルで使いつつ、中央の Gateway へのアップリンクも持ちたい場合に便利です。多数の Edge Relay のフリート管理は、4.7.0(Birth と Death からの追跡)と 4.8.0(設定プッシュ)で加わりました。フリート管理のページを参照してください。
+これをオンにすると、同じ Gateway プロセスの中で動き、TimescaleDB にも接続したままなので、現場で完全な Gateway の UI と履歴をローカルで使いつつ、中央の Gateway へのアップリンクも持ちたい場合に便利です。多数の Relay のフリート管理は、4.7.0(Birth と Death からの追跡)と 4.8.0(設定プッシュ)で加わりました。フリート管理のページを参照してください。
 
 ## オンにする
 
@@ -125,7 +125,7 @@ AWS IoT Core は、証明書でデバイスを受け付けます。ポート 888
 
 キーは封印された状態で保存され、再表示されません。ポリシーは、クライアント id `iiot-edge-<group>-<node>` が接続し、`spBv1.0/<group>/*` に発行し、`spBv1.0/<group>/NCMD/<node>` を購読することを許可する必要があります。同じノードの設定トピックを購読することも許可する必要があります。ブローカーがハンドシェイクを断る場合はアップリンクが止まった状態です。読み取り値はディスク上で待機し、復旧すると送られます。
 
-チャート(Gateway、Edge、Edge Relay)では、`edgePublish.clientCertSecret` が Secret を指します。この Secret には `tls.crt` と `tls.key` があり、プライベート CA の場合のみ `ca.crt` もあります。チャートはそれをマウントし、`edgePublish.tls: true` とともに 3 つの `_FILE` 変数を設定します。
+チャート(Gateway、Edge、Relay)では、`edgePublish.clientCertSecret` が Secret を指します。この Secret には `tls.crt` と `tls.key` があり、プライベート CA の場合のみ `ca.crt` もあります。チャートはそれをマウントし、`edgePublish.tls: true` とともに 3 つの `_FILE` 変数を設定します。
 
 **検証済み:** ログイン、証明書のないノードと別の CA の証明書を持つノードが拒否されること。また、正しい証明書を持つノードが NBIRTH と NDATA を発行すること。根拠は `require_certificate` を有効にした実際の Mosquitto 2.1.2 です。**次に:** 同じ実行を AWS IoT Core そのもので行います。
 
@@ -156,4 +156,4 @@ edgePublish:
 - ノード id の既定値は、Pod のホスト名ではなくリリース名です。Deployment の Pod はロールアウトのたびに新しいホスト名になり、ホストは毎回新しいエッジノードを見ることになり、バッファされた読み取り値がその下で再送されてしまいます。
 - Deployment は `Recreate` に切り替わり、`replicaCount` は 1 でなければなりません。キューファイルはロックを取るので、ローリングアップデートでは新しい Pod がそれを開けず、準備完了にならず、ロールアウトが止まります。また、レプリカが 2 つあれば、1 つのノード id に 2 つのパブリッシャーがいることになります。
 
-Edge Relay のチャート(`charts/hotloop-edge-relay`)には、`enabled` を除いて同様の、独自の `edgePublish:` ブロックがあります。Relay は常に発行します。
+Relay のチャート(`charts/hotloop-relay`)には、`enabled` を除いて同様の、独自の `edgePublish:` ブロックがあります。Relay は常に発行します。

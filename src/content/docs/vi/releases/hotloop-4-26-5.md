@@ -5,4 +5,4 @@ sidebar:
   label: "4.26.5"
 ---
 
-4.26.5 là bản dựng đa kiến trúc của 4.26.3: cùng một mã, được dựng cho arm64 (và arm/v7 với Edge, IoT và Edge Relay) ngoài amd64. Hãy đọc [4.26.3](/vi/releases/hotloop-4-26-3/) để biết sản phẩm đã thay đổi những gì.
+4.26.5 là bản dựng đa kiến trúc của 4.26.3: cùng một mã, được dựng cho arm64 (và arm/v7 với Edge, IoT và Relay) ngoài amd64. Hãy đọc [4.26.3](/vi/releases/hotloop-4-26-3/) để biết sản phẩm đã thay đổi những gì.

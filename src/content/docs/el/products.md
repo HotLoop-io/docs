@@ -3,9 +3,9 @@ title: "Προϊόντα HotLoop: οκτώ σε πέντε γραμμές"
 description: "Οκτώ προϊόντα σε πέντε γραμμές εκδόσεων: τι έχει κάθε προϊόν του πυρήνα, ποια βάση δεδομένων τρέχει, πώς εγκαθίστανται και πώς ανεβαίνει μια τοποθεσία."
 ---
 
-Το HotLoop είναι οκτώ προϊόντα για το εργοστάσιο: τέσσερα που μεγαλώνουν μαζί με μια τοποθεσία (IoT, Edge, Gateway και Edge Relay), συν το Flow για τη σύνδεση της λογικής, το Cascade για τις ροές εργασίας, το HotLoop for CODESYS για τη δική του οθόνη του PLC και το Transmitter για να βγουν οι τιμές ενός PLC στο δίκτυο.
+Το HotLoop είναι οκτώ προϊόντα για το εργοστάσιο: τέσσερα που μεγαλώνουν μαζί με μια τοποθεσία (IoT, Edge, Gateway και Relay), συν το Flow για τη σύνδεση της λογικής, το Cascade για τις ροές εργασίας, το HotLoop for CODESYS για τη δική του οθόνη του PLC και το Transmitter για να βγουν οι τιμές ενός PLC στο δίκτυο.
 
-Κυκλοφορούν σε πέντε γραμμές εκδόσεων. Το **HotLoop core** είναι τα IoT, Edge, Gateway και Edge Relay: τέσσερα προϊόντα, ένας κώδικας, μία ετικέτα. Κάθε έκδοση του core βγάζει και τα τέσσερα μαζί, με τον ίδιο αριθμό έκδοσης, το καθένα με δική του εικόνα, δικό του chart του Helm και δικές του μονάδες Podman Quadlet. Διαλέξτε αυτό που ταιριάζει στο μηχάνημα. Κάθε προϊόν μιλά όλα τα πρωτόκολλα που έχει το HotLoop, οπότε ποτέ δεν ανεβαίνετε προϊόν μόνο και μόνο για να διαβάσετε το PLC που έχετε στον πάγκο. Οι λειτουργίες τα ξεχωρίζουν. Τα πρωτόκολλα όχι.
+Κυκλοφορούν σε πέντε γραμμές εκδόσεων. Το **HotLoop core** είναι τα IoT, Edge, Gateway και Relay: τέσσερα προϊόντα, ένας κώδικας, μία ετικέτα. Κάθε έκδοση του core βγάζει και τα τέσσερα μαζί, με τον ίδιο αριθμό έκδοσης, το καθένα με δική του εικόνα, δικό του chart του Helm και δικές του μονάδες Podman Quadlet. Διαλέξτε αυτό που ταιριάζει στο μηχάνημα. Κάθε προϊόν μιλά όλα τα πρωτόκολλα που έχει το HotLoop, οπότε ποτέ δεν ανεβαίνετε προϊόν μόνο και μόνο για να διαβάσετε το PLC που έχετε στον πάγκο. Οι λειτουργίες τα ξεχωρίζουν. Τα πρωτόκολλα όχι.
 
 Τα **Flow**, **Cascade**, **HotLoop for CODESYS** και **Transmitter** είναι δικές τους γραμμές με δικές τους εκδόσεις, οπότε μια έκδοση του Flow δεν κινεί ποτέ το core, και αντίστροφα. Ό,τι υπάρχει κάτω από τον πίνακα αφορά το core. Να πού ξεκινά καθένα από τα οκτώ:
 
@@ -14,7 +14,7 @@ description: "Οκτώ προϊόντα σε πέντε γραμμές εκδό�
 | **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Τεκμηρίωση</a> | <a href="/iot/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
 | **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Τεκμηρίωση</a> | <a href="/edge/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
 | **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Τεκμηρίωση</a> | <a href="/gateway/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">Τεκμηρίωση</a> | <a href="/edge-relay/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Τεκμηρίωση</a> | <a href="/relay/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Τεκμηρίωση</a> | <a href="/flow/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-flow">Σημειώσεις</a> | <a href="/flow/roadmap/">Οδικός χάρτης</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Τεκμηρίωση</a> | <a href="/cascade/running/">Εγκατάσταση</a> | <a href="/releases/#hotloop-cascade">Σημειώσεις</a> | <a href="/cascade/roadmap/">Οδικός χάρτης</a> |
 | **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Τεκμηρίωση</a> | <a href="/codesys/install/">Εγκατάσταση</a> | <a href="/releases/codesys-0-3-10/">Σημειώσεις</a> | <a href="/codesys/roadmap/">Οδικός χάρτης</a> |
@@ -22,15 +22,15 @@ description: "Οκτώ προϊόντα σε πέντε γραμμές εκδό�
 
 Ο πίνακας που ακολουθεί συγκρίνει τα τέσσερα προϊόντα του core.
 
-| <span class="sr-only">Λεπτομέρειες</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
+| <span class="sr-only">Λεπτομέρειες</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
 | Σε τι χρησιμεύει | Η βάση της αυτοματοποίησης. Ένα Pi, ένα NUC, ένα κουτί σε ντουλάπι | Ένα κουτί δίπλα στο μηχάνημα, που συνεχίζει να δουλεύει ακόμη κι αν πέσει η σύνδεση προς τα πάνω | Ο εγκέφαλος της τοποθεσίας | Διαβάζει, προωθεί, επιβιώνει. Χωρίς βάση δεδομένων και χωρίς περιβάλλον χρήστη |
 | Οντότητες, αυτοματισμοί, βοηθοί, scripts, συνταγές, blueprints, οθόνες Glass, ημερολόγιο, ειδοποιήσεις, MCP, MQTT με ανακάλυψη, συναγερμοί ISA-18.2, αντίγραφα ασφαλείας και κάθε driver | ναι | ναι | ναι | μόνο drivers |
 | Διακομιστής OPC UA, δημοσίευση Sparkplug στην άκρη με αποθήκευση και προώθηση | | ναι | ναι | μόνο δημοσίευση |
 | Στόλος, πολλές τοποθεσίες, προγραμματισμένες αναφορές | | | ναι | |
-| Εικόνα | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |
-| Chart | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-edge-relay` |
-| Μονάδες Quadlet | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/edge-relay.container` |
+| Εικόνα | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-relay` |
+| Chart | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-relay` |
+| Μονάδες Quadlet | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/relay.container` |
 | Μονάδες Quadlet σε SQLite | `deploy/quadlet/iot/sqlite/` | `deploy/quadlet/edge/sqlite/` | `deploy/quadlet/gateway/sqlite/` | καμία |
 | `database.type` στο chart | `postgresql` (προεπιλογή), `sqlite` | `timescaledb` (προεπιλογή), `postgresql`, `sqlite` | `timescaledb` (προεπιλογή), `postgresql`, `sqlite` | κανένα |
 | Αρχιτεκτονικές | amd64, arm64, arm/v7 | amd64, arm64, arm/v7 | amd64, arm64 | amd64, arm64, arm/v7 |
@@ -58,7 +58,7 @@ description: "Οκτώ προϊόντα σε πέντε γραμμές εκδό�
 - **Ένα Pi, έξυπνες πρίζες, λίγοι αισθητήρες, ένας broker MQTT γεμάτος Tasmota και Zigbee2MQTT, ή ένα PLC σε πάγκο:** IoT. Είναι η μικρότερη εικόνα (περίπου 29 MB σε arm) και η εικόνα του απλού PostgreSQL είναι το ένα έκτο της TimescaleDB, που σε κάρτα SD είναι ο αριθμός που μετράει.
 - **Ένα κουτί βιδωμένο δίπλα σε μια γραμμή, που τροφοδοτεί ένα SCADA μέσω OPC UA ή δημοσιεύει προς τα πάνω μέσω Sparkplug και αντέχει να πέσει η σύνδεση προς τα πάνω:** Edge.
 - **Η τοποθεσία: κάθε γραμμή, αναφορές που στέλνονται με email με πρόγραμμα, edge relays που αναφέρονται, περισσότερες από μία τοποθεσίες σε μία οθόνη:** Gateway.
-- **Ένα κουτί που απλώς διαβάζει και προωθεί, χωρίς βάση δεδομένων να φροντίζετε:** Edge Relay. Δείτε την [αναφορά του Edge Relay](/el/edge-relay/reference/).
+- **Ένα κουτί που απλώς διαβάζει και προωθεί, χωρίς βάση δεδομένων να φροντίζετε:** Relay. Δείτε την [αναφορά του Relay](/el/relay/reference/).
 
 ## Μεγέθη
 
@@ -69,7 +69,7 @@ description: "Οκτώ προϊόντα σε πέντε γραμμές εκδό�
 | IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
 | Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
 | Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | δεν χτίζεται |
-| Edge Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
 
 Αυτά είναι τα μεγέθη στον δίσκο. Χωρίς συσκευές, το HotLoop κάθεται γύρω στα 10 MB RSS και η PostgreSQL γύρω στα 12 MB, και αυτό είναι το κατώτατο όριο, όχι ο πραγματικός αριθμός: όσα χρησιμοποιεί ένα προϊόν με συσκευές που ερωτώνται εξαρτώνται από τις συσκευές.
 
@@ -89,7 +89,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Ονομάστε την έκδοση `hotloop`, όποιο κι αν είναι το προϊόν. Από το όνομα της έκδοσης παίρνουν το όνομά τους ο τόμος της βάσης δεδομένων, τα Secrets και το Service, και η διατήρησή του είναι αυτό που επιτρέπει σε μια τοποθεσία να ανέβει αργότερα προϊόν (παρακάτω).
 
-Στο EmberNet, το καθένα είναι δική του κάρτα στο App Store: «HotLoop IoT», «HotLoop Edge», «HotLoop Gateway» και «HotLoop Edge Relay». Μια εγκατάσταση από το κατάστημα ενσωματώνει τις ετικέτες ενοικιαστή του πίνακα ελέγχου σε ό,τι παράγει το chart, και το Running Apps τα εμφανίζει ως `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` και `HotLoop-Edge-Relay`.
+Στο EmberNet, το καθένα είναι δική του κάρτα στο App Store: «HotLoop IoT», «HotLoop Edge», «HotLoop Gateway» και «HotLoop Relay». Μια εγκατάσταση από το κατάστημα ενσωματώνει τις ετικέτες ενοικιαστή του πίνακα ελέγχου σε ό,τι παράγει το chart, και το Running Apps τα εμφανίζει ως `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` και `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 
@@ -108,4 +108,4 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 ## Πώς κυκλοφορούν
 
-Μία ετικέτα `v` βγάζει και τα τέσσερα, οπότε τα IoT, Edge, Gateway και Edge Relay μοιράζονται πάντα την ίδια έκδοση. Πριν χτιστεί οτιδήποτε, ελέγχεται ότι η έκδοση και η εικόνα κάθε chart ταιριάζουν με την ετικέτα, ότι κάθε μονάδα εφαρμογής Quadlet ακολουθεί το `:stable` με έλεγχο υγείας, και ότι κάθε μονάδα βάσης δεδομένων ταιριάζει με το chart της και δεν ενημερώνεται ποτέ αυτόματα. Τα charts του IoT και του Edge παράγονται από το chart του Gateway, οπότε μια διόρθωση στο ένα φτάνει και στα τρία.
+Μία ετικέτα `v` βγάζει και τα τέσσερα, οπότε τα IoT, Edge, Gateway και Relay μοιράζονται πάντα την ίδια έκδοση. Πριν χτιστεί οτιδήποτε, ελέγχεται ότι η έκδοση και η εικόνα κάθε chart ταιριάζουν με την ετικέτα, ότι κάθε μονάδα εφαρμογής Quadlet ακολουθεί το `:stable` με έλεγχο υγείας, και ότι κάθε μονάδα βάσης δεδομένων ταιριάζει με το chart της και δεν ενημερώνεται ποτέ αυτόματα. Τα charts του IoT και του Edge παράγονται από το chart του Gateway, οπότε μια διόρθωση στο ένα φτάνει και στα τρία.

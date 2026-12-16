@@ -319,9 +319,9 @@ Le mot de passe est scellé avec la clé des identifiants d'appareil (`HOTLOOP_S
 
 Modifiez un broker et l'écouteur et chaque appareil qui en vient se reconnectent avec les nouveaux paramètres. Désactivez-en un et ses appareils restent, lisant mauvais et disant que leur broker ne tourne pas ici. En supprimer un emporte la boîte de réception, et c'est refusé, en les nommant, tant que des appareils que quelqu'un a acceptés depuis lui existent.
 
-## Sur un Edge Relay
+## Sur un Relay
 
-Un Edge Relay découvre aussi, avec le même code, mais il n'a pas de base de données où garder une décision ni d'écran où la prendre. Il prend donc ce qu'il entend, le lit et le transmet par Sparkplug, et rien de ce qu'il trouve ne peut être armé : ses tags sont en lecture seule comme chaque tag découvert, ses appareils ne sont jamais acceptés, et le relais n'a aucun chemin d'écriture. Nommez les brokers dans son fichier d'appareils ; voir la [référence de l'Edge Relay](/fr/edge-relay/reference/#discovery-41810). Un appareil que vous pouvez commander y arrive par l'autre côté : accepté et armé sur un Gateway, dans un fichier qu'il pousse. Il oublie ce qu'il a entendu quand il s'arrête, et l'entend de nouveau depuis le broker.
+Un Relay découvre aussi, avec le même code, mais il n'a pas de base de données où garder une décision ni d'écran où la prendre. Il prend donc ce qu'il entend, le lit et le transmet par Sparkplug, et rien de ce qu'il trouve ne peut être armé : ses tags sont en lecture seule comme chaque tag découvert, ses appareils ne sont jamais acceptés, et le relais n'a aucun chemin d'écriture. Nommez les brokers dans son fichier d'appareils ; voir la [référence du Relay](/fr/relay/reference/#discovery-41810). Un appareil que vous pouvez commander y arrive par l'autre côté : accepté et armé sur un Gateway, dans un fichier qu'il pousse. Il oublie ce qu'il a entendu quand il s'arrête, et l'entend de nouveau depuis le broker.
 
 ## Redémarrages et rejeux
 

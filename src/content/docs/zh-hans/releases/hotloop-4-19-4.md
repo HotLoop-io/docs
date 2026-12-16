@@ -16,7 +16,7 @@ sidebar:
 
 ## hostNetwork
 
-每个带 pod 的 HotLoop chart(Gateway、IoT、Edge 的 chart 以及 Edge Relay 的)都接受 `hostNetwork: true`。默认关闭,关闭时 chart 渲染的结果与 4.19.1 的完全一样。
+每个带 pod 的 HotLoop chart(Gateway、IoT、Edge 的 chart 以及 Relay 的)都接受 `hostNetwork: true`。默认关闭,关闭时 chart 渲染的结果与 4.19.1 的完全一样。
 
 - **它的用途。** 用于一个必须听到其节点所听到内容的 pod:节点 loopback 上的 UDP 组播(同一台设备上的 PLC 运行时通过 loopback 向组播组发布 OPC UA PubSub),或第二块网卡。pod 网络两者都不承载。
 - **它做什么。** Deployment 得到 `hostNetwork: true` 和 `dnsPolicy: ClusterFirstWithHostNet`,所以集群的 DNS 名称仍可解析。
@@ -68,7 +68,7 @@ HotLoop 按 CODESYS 文档所述,通过运行时自己的 OPC UA 服务器读写
 - **至少一次。** 中断之后,一个读数可能到达两次,因为追赶有意与已经发出的内容重叠。`deviceId`、`tag` 和 `ts` 可以标识重复。事件是实时推送,没有可供追赶的历史,所以在 broker 不在时产生的事件会丢失,目标的状态会计入。
 - **写入中途消失的 broker。** 目标会在 25 秒内变为下线,那次写入中的读数记为尚欠,而不是保持上线、队列不断溢出。
 - **刚刚创建的 topic。** 第一次查看一个刚创建的 topic,无论是你创建的还是目标自己上一次尝试创建的,都会等它存在并有 leader,而不是报告目标下线。
-- **代价。** 每个带数据库的产品的二进制增加约 5 MiB。Edge Relay 没有 historian 目标,所以不带它。客户端是 franz-go,在 `NOTICE` 中注明。
+- **代价。** 每个带数据库的产品的二进制增加约 5 MiB。Relay 没有 historian 目标,所以不带它。客户端是 franz-go,在 `NOTICE` 中注明。
 - **升级。** 迁移 0026 给 historian 目标增加一个 `options` 列,对每个已有的目标都是空的。对它们没有任何变化。记录格式以及哪些已验证哪些没有,见 [Historian 目标](/zh-hans/iot/historian-targets/#kafka-api事件流)。
 
 ### 基于 UADP 的 OPC UA PubSub

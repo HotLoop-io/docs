@@ -128,7 +128,7 @@ API の大部分は camelCase(`deviceId`、`pollIntervalMs`、`createdAt`)で、
 
 ### この製品にないもの
 
-HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Edge Relay として提供され、その製品にない機能はオフになっているのではなく、バイナリに入っていません。IoT、Edge、Gateway でもそのルートは、同じ権限チェックのあとに、両端の名前を示す 404 で応答するので、スクリプトは「違う箱」と「違う URL」を区別できます。
+HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Relay として提供され、その製品にない機能はオフになっているのではなく、バイナリに入っていません。IoT、Edge、Gateway でもそのルートは、同じ権限チェックのあとに、両端の名前を示す 404 で応答するので、スクリプトは「違う箱」と「違う URL」を区別できます。
 
 ```json
 {"error":"scheduled reports are part of HotLoop Gateway; this is HotLoop IoT","product":"iot","feature":"reports"}
@@ -2298,7 +2298,7 @@ Ignition Perspective プロジェクトを読み、すべてのビューから G
 
 ### `POST /api/fleet/{id}/update`
 
-リレーが保留している イメージ更新を承認します。`Node Control/Update` を発行します。`{"status":"update approved"}`。管理者のみ。リレーは終了し、スーパーバイザーが追従するイメージを起動するため、その間データが途切れます。`HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve` に設定されたリレーでのみ動作し、ほかのリレーは無視したことをログに残します。リクエストはイメージを指定しません。指定を入れる場所がなく、それが要点です。[Edge Relay リファレンス](/ja/edge-relay/reference/#relay-の更新)を参照してください。
+リレーが保留している イメージ更新を承認します。`Node Control/Update` を発行します。`{"status":"update approved"}`。管理者のみ。リレーは終了し、スーパーバイザーが追従するイメージを起動するため、その間データが途切れます。`HOTLOOP_RELAY_UPDATE_MODE=approve` に設定されたリレーでのみ動作し、ほかのリレーは無視したことをログに残します。リクエストはイメージを指定しません。指定を入れる場所がなく、それが要点です。[Relay リファレンス](/ja/relay/reference/#relay-の更新)を参照してください。
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2306,7 +2306,7 @@ Ignition Perspective プロジェクトを読み、すべてのビューから G
 
 ### `DELETE /api/fleet/{id}/config`
 
-プッシュを取り消します。ブローカー上の保持された設定を消して、以降のどの起動でも適用されないようにし、いま接続中のリレーはプッシュされたファイルを捨ててライブでローカルのデバイスファイルに戻ります。本文なし。`{"status":"config push cleared"}`、不明なメンバーは `404`、Gateway がブローカーに接続されていなければ `503`。プッシュと同様に管理者のみ。何も再起動しません。リレーがオンラインの間に送ってください。オフラインのリレーには届きません。[Edge Relay リファレンス](/ja/edge-relay/reference/#プッシュされたファイルの場所とどちらが優先されるか)を参照してください。
+プッシュを取り消します。ブローカー上の保持された設定を消して、以降のどの起動でも適用されないようにし、いま接続中のリレーはプッシュされたファイルを捨ててライブでローカルのデバイスファイルに戻ります。本文なし。`{"status":"config push cleared"}`、不明なメンバーは `404`、Gateway がブローカーに接続されていなければ `503`。プッシュと同様に管理者のみ。何も再起動しません。リレーがオンラインの間に送ってください。オフラインのリレーには届きません。[Relay リファレンス](/ja/relay/reference/#プッシュされたファイルの場所とどちらが優先されるか)を参照してください。
 
 ## 通知
 

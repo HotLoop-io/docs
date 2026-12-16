@@ -3,9 +3,9 @@ title: "HotLoop 제품: 5개 라인의 8개 제품"
 description: "다섯 개 릴리스 라인에 나오는 여덟 제품과 코어 제품별 구성, 사용하는 데이터베이스, 설치 방법, 사이트를 상위 제품으로 올리는 방법을 안내합니다."
 ---
 
-HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 성장하는 네 가지(IoT, Edge, Gateway, Edge Relay)에, 로직 연결을 맡는 Flow, 워크플로를 맡는 Cascade, PLC 자체 화면을 위한 HotLoop for CODESYS, PLC 값을 네트워크로 내보내는 Transmitter가 더해집니다.
+HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 성장하는 네 가지(IoT, Edge, Gateway, Relay)에, 로직 연결을 맡는 Flow, 워크플로를 맡는 Cascade, PLC 자체 화면을 위한 HotLoop for CODESYS, PLC 값을 네트워크로 내보내는 Transmitter가 더해집니다.
 
-제품은 다섯 개의 릴리스 라인으로 나옵니다. **HotLoop core**는 IoT, Edge, Gateway, Edge Relay로, 네 제품이 하나의 코드와 하나의 태그를 씁니다. 코어 릴리스는 네 제품을 같은 버전으로 동시에 내며, 제품마다 이미지, Helm 차트, Podman Quadlet 유닛이 따로 있습니다. 장비에 맞는 제품을 고르시면 됩니다. 모든 제품이 HotLoop의 모든 프로토콜을 지원하므로, 책상 위의 PLC를 읽으려고 상위 제품으로 올릴 필요가 없습니다. 제품을 가르는 것은 기능이지 프로토콜이 아닙니다.
+제품은 다섯 개의 릴리스 라인으로 나옵니다. **HotLoop core**는 IoT, Edge, Gateway, Relay로, 네 제품이 하나의 코드와 하나의 태그를 씁니다. 코어 릴리스는 네 제품을 같은 버전으로 동시에 내며, 제품마다 이미지, Helm 차트, Podman Quadlet 유닛이 따로 있습니다. 장비에 맞는 제품을 고르시면 됩니다. 모든 제품이 HotLoop의 모든 프로토콜을 지원하므로, 책상 위의 PLC를 읽으려고 상위 제품으로 올릴 필요가 없습니다. 제품을 가르는 것은 기능이지 프로토콜이 아닙니다.
 
 **Flow**, **Cascade**, **HotLoop for CODESYS**, **Transmitter**는 각자의 라인과 버전이 있어서, Flow 릴리스가 코어를 바꾸는 일은 없고 그 반대도 마찬가지입니다. 표 아래의 내용은 모두 코어에 관한 것입니다. 여덟 제품 각각의 시작점은 다음과 같습니다.
 
@@ -14,7 +14,7 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
 | **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">문서</a> | <a href="/iot/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
 | **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">문서</a> | <a href="/edge/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
 | **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">문서</a> | <a href="/gateway/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">문서</a> | <a href="/edge-relay/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">문서</a> | <a href="/relay/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">문서</a> | <a href="/flow/install/">설치</a> | <a href="/releases/#hotloop-flow">노트</a> | <a href="/flow/roadmap/">로드맵</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">문서</a> | <a href="/cascade/running/">설치</a> | <a href="/releases/#hotloop-cascade">노트</a> | <a href="/cascade/roadmap/">로드맵</a> |
 | **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">문서</a> | <a href="/codesys/install/">설치</a> | <a href="/releases/codesys-0-3-10/">노트</a> | <a href="/codesys/roadmap/">로드맵</a> |
@@ -22,15 +22,15 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
 
 다음 표는 코어 네 제품을 비교합니다.
 
-| <span class="sr-only">세부 정보</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
+| <span class="sr-only">세부 정보</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
 | 용도 | 자동화의 기반. Pi, NUC, 캐비닛 속 박스 | 기계 옆 박스. 상위 연결이 끊겨도 계속 동작합니다 | 사이트의 두뇌 | 폴링하고, 전달하고, 살아남습니다. 데이터베이스도 UI도 없습니다 |
 | 엔티티, 자동화, 헬퍼, 스크립트, 레시피, 블루프린트, Glass 화면, 로그북, 알림, MCP, 디스커버리를 지원하는 MQTT, ISA-18.2 알람, 백업, 모든 드라이버 | 예 | 예 | 예 | 드라이버만 |
 | OPC UA 서버, 저장 후 전달을 갖춘 Sparkplug 엣지 퍼블리싱 | | 예 | 예 | 퍼블리싱만 |
 | 플릿, 멀티 사이트, 예약 보고서 | | | 예 | |
-| 이미지 | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |
-| 차트 | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-edge-relay` |
-| Quadlet 유닛 | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/edge-relay.container` |
+| 이미지 | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-relay` |
+| 차트 | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-relay` |
+| Quadlet 유닛 | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/relay.container` |
 | SQLite용 Quadlet 유닛 | `deploy/quadlet/iot/sqlite/` | `deploy/quadlet/edge/sqlite/` | `deploy/quadlet/gateway/sqlite/` | 없음 |
 | 차트의 `database.type` | `postgresql` (기본값), `sqlite` | `timescaledb` (기본값), `postgresql`, `sqlite` | `timescaledb` (기본값), `postgresql`, `sqlite` | 없음 |
 | 아키텍처 | amd64, arm64, arm/v7 | amd64, arm64, arm/v7 | amd64, arm64 | amd64, arm64, arm/v7 |
@@ -58,7 +58,7 @@ Gateway는 4.17.0까지 출시된 이름을 그대로 씁니다. 이미지는 `g
 - **Pi, 스마트 플러그, 센서 몇 개, Tasmota와 Zigbee2MQTT가 가득한 MQTT 브로커, 또는 책상 위의 PLC 한 대:** IoT. 이미지가 가장 작고(arm에서 약 29 MB) 일반 PostgreSQL 이미지는 TimescaleDB의 6분의 1이어서, SD 카드에서는 이 숫자가 중요합니다.
 - **라인 옆에 고정한 박스로, OPC UA로 SCADA에 데이터를 주거나 Sparkplug로 상위에 게시하며 상위 연결이 끊겨도 버티는 경우:** Edge.
 - **사이트 전체: 모든 라인, 일정에 따라 메일로 보내는 보고서, 보고를 올리는 엣지 릴레이, 한 화면에서 보는 여러 사이트:** Gateway.
-- **폴링하고 전달만 하면 되고 관리할 데이터베이스가 없어야 하는 박스:** Edge Relay. [Edge Relay 레퍼런스](/ko/edge-relay/reference/)를 참조하세요.
+- **폴링하고 전달만 하면 되고 관리할 데이터베이스가 없어야 하는 박스:** Relay. [Relay 레퍼런스](/ko/relay/reference/)를 참조하세요.
 
 ## 크기
 
@@ -69,7 +69,7 @@ Gateway는 4.17.0까지 출시된 이름을 그대로 씁니다. 이미지는 `g
 | IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
 | Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
 | Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | 빌드 안 함 |
-| Edge Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
 
 디스크에 놓인 크기입니다. 장치가 없으면 HotLoop은 RSS 약 10 MB, PostgreSQL은 약 12 MB를 쓰는데, 이것은 하한선이지 실제 값이 아닙니다. 장치를 폴링할 때 제품이 쓰는 양은 장치에 따라 달라집니다.
 
@@ -89,7 +89,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 제품이 무엇이든 릴리스 이름은 `hotloop`으로 하세요. 데이터베이스 볼륨, Secret, Service의 이름이 릴리스 이름을 따르며, 이 이름을 유지해야 나중에 사이트를 상위 제품으로 올릴 수 있습니다(아래 참조).
 
-EmberNet에서는 제품마다 App Store에 별도의 카드가 있습니다. "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway", "HotLoop Edge Relay"입니다. 스토어에서 배포하면 대시보드의 테넌트 레이블이 차트가 만드는 모든 리소스에 들어가고, Running Apps에는 `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway`, `HotLoop-Edge-Relay`로 표시됩니다.
+EmberNet에서는 제품마다 App Store에 별도의 카드가 있습니다. "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway", "HotLoop Relay"입니다. 스토어에서 배포하면 대시보드의 테넌트 레이블이 차트가 만드는 모든 리소스에 들어가고, Running Apps에는 `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway`, `HotLoop-Edge-Relay`로 표시됩니다.
 
 ### Podman Quadlet
 
@@ -108,4 +108,4 @@ IoT에서 Edge, Gateway로 올려도 모든 장치, 태그, 엔티티, 자동화
 
 ## 릴리스 방식
 
-`v` 태그 하나로 네 제품이 모두 릴리스되므로 IoT, Edge, Gateway, Edge Relay는 항상 같은 버전을 씁니다. 무엇이든 빌드하기 전에 모든 차트의 버전과 이미지가 태그와 일치하는지, 모든 Quadlet 앱 유닛이 헬스체크와 함께 `:stable`을 따르는지, 모든 데이터베이스 유닛이 해당 차트와 일치하며 자동 업데이트되지 않는지 확인합니다. IoT와 Edge 차트는 Gateway 차트에서 생성되므로 한쪽을 고치면 세 곳 모두에 반영됩니다.
+`v` 태그 하나로 네 제품이 모두 릴리스되므로 IoT, Edge, Gateway, Relay는 항상 같은 버전을 씁니다. 무엇이든 빌드하기 전에 모든 차트의 버전과 이미지가 태그와 일치하는지, 모든 Quadlet 앱 유닛이 헬스체크와 함께 `:stable`을 따르는지, 모든 데이터베이스 유닛이 해당 차트와 일치하며 자동 업데이트되지 않는지 확인합니다. IoT와 Edge 차트는 Gateway 차트에서 생성되므로 한쪽을 고치면 세 곳 모두에 반영됩니다.

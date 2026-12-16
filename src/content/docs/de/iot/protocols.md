@@ -94,7 +94,7 @@ rejected/                   server certificates the driver turned away
 
 Es wird bei einem normalen Start nicht neu erzeugt, sodass einem Server, dem gesagt wurde, ihm zu vertrauen, das nicht erneut gesagt werden muss. Es wird, mit einer Warnung, dass jeder Server das neue genehmigen muss, nur ersetzt, wenn es nicht gelesen werden kann, kein RSA mit mindestens 2048 Bit ist oder weniger als 30 Tage Restlaufzeit hat. Geräte, die zum selben Zeitpunkt starten, teilen sich ein Zertifikat, statt dass jedes sein eigenes schreibt.
 
-Das Verzeichnis muss beschreibbar und persistent sein. Im Helm-Chart ist das `opcuaClient.persistence.enabled` (standardmäßig aus, weil es einer bestehenden Installation ein Volume hinzufügt); am Edge Relay ist es das vorhandene Volume `/data`. Ohne beschreibbares Verzeichnis meldet ein gesichertes Gerät einen Fehler, der die zu setzende Variable nennt, statt mit Zertifikaten zu verbinden, die beim nächsten Neustart verloren wären.
+Das Verzeichnis muss beschreibbar und persistent sein. Im Helm-Chart ist das `opcuaClient.persistence.enabled` (standardmäßig aus, weil es einer bestehenden Installation ein Volume hinzufügt); am Relay ist es das vorhandene Volume `/data`. Ohne beschreibbares Verzeichnis meldet ein gesichertes Gerät einen Fehler, der die zu setzende Variable nennt, statt mit Zertifikaten zu verbinden, die beim nächsten Neustart verloren wären.
 
 Der **Server** muss diesem Zertifikat ebenfalls vertrauen, was eine Einstellung des Servers selbst ist. Beim eigenen Server von HotLoop ist es derselbe Handgriff: Das Zertifikat des Treibers erscheint nach dem ersten abgelehnten Versuch im Verzeichnis `rejected/` des Servers, und das Verschieben nach `trusted/` genehmigt es. Schließt ein Server die Verbindung, während der gesicherte Kanal geöffnet wird, so weisen viele Server ein Zertifikat ab, dem sie nicht vertrauen; der Fehler nennt dann die Zertifikatsdatei dieses Clients und ihren Fingerabdruck, damit der Bediener weiß, wonach er am Server suchen muss.
 
@@ -145,7 +145,7 @@ Das Passwort ist überall ein Geheimnis, wo der Treiber und die API damit umgehe
 - **Logs und Fehler.** Weder die Logzeilen des Treibers noch irgendein Fehler, den er zurückgibt, tragen das Passwort: Die Meldungen werden aus Statuscodes und den nicht geheimen Einstellungen des Geräts gebaut. Die Tests erfassen das Prozess-Log, das Log des Servers und die Fehler und durchsuchen alle nach dem Passwort.
 - **MCP-Werkzeuge und -Ressourcen, der Live-Ereignisstrom, das Systemlog.** Keines gibt die Konfiguration eines Geräts zurück (jedes beschreibt ein Gerät über einen festen Satz von Feldern), und die Tests rufen jedes Werkzeug und jede Ressource auf, öffnen den Strom und lesen das Systemlog bei konfiguriertem Passwort und finden es nirgends.
 - **Die Datenbank und Backups.** Das Passwort wird in der Spalte `config` des Geräts gespeichert, wie die der anderen Treiber. Bis 4.16.0 liegt es dort im Klartext, und ein Backup enthält es. Ab 4.17.0 ist es mit einem Schlüssel verschlüsselt, der außerhalb der Datenbank liegt (siehe "Encrypted at rest" weiter unten), sodass ein Dump oder Backup Chiffretext enthält. In beiden Fällen siehe [Backups und Wiederherstellung](/de/iot/backup/#sicherungsdateien-schützen) und schützen Sie die Datenbank und das Backup-Volume entsprechend.
-- **Das Edge Relay.** Auch eine Gerätedatei trägt das Passwort. Legen Sie im Helm-Chart eine Gerätedatei mit Zugangsdaten in ein Secret und benennen Sie es in `devicesSecret`; Geräte, die direkt in den Werten des Charts gesetzt sind, landen in einer ConfigMap. Eine Gerätedatei, die per Fleet-Config-Push gesendet wird, wird retained auf einem MQTT-Topic veröffentlicht, sodass der Broker TLS verwenden und einschränken muss, wer dieses Topic lesen darf.
+- **Das Relay.** Auch eine Gerätedatei trägt das Passwort. Legen Sie im Helm-Chart eine Gerätedatei mit Zugangsdaten in ein Secret und benennen Sie es in `devicesSecret`; Geräte, die direkt in den Werten des Charts gesetzt sind, landen in einer ConfigMap. Eine Gerätedatei, die per Fleet-Config-Push gesendet wird, wird retained auf einem MQTT-Topic veröffentlicht, sodass der Broker TLS verwenden und einschränken muss, wer dieses Topic lesen darf.
 
 Ein falsches Passwort ist ein klarer Fehler, in einem Versuch, ohne Hängen und ohne Wiederholung im Treiber:
 
@@ -209,7 +209,7 @@ In dieser Richtung wurde nur geprüft, was der Server von 8.3 ab Werk anbietet: 
 
 **Auch die andere Richtung ist verifiziert: Der OPC-UA-Client von Ignition 8.3.9 liest den OPC-UA-Server von HotLoop**, angemeldet als HotLoop-Viewer, über jede Sicherheitsrichtlinie und jeden Modus, die Ignition anbietet. Einrichtung, Zertifikatsvertrauen in beide Richtungen, Stolpersteine und die Richtlinienmatrix stehen unter [OPC-UA-Server](/de/edge/opc-ua-server/#ignition-83-als-client). Dabei wurden zwei HotLoop-Fehler gefunden, beide behoben: Der Server erzeugte bei jedem Neuanlegen seines Containers ein neues Zertifikat, was das Vertrauen von Ignition nach jedem Upgrade brach, und Tags entdecken deklarierte jeden Tag als float, sodass ein Text-Tag als `Bad_TypeMismatch` bei Ignition ankam (oben).
 
-Als Nächstes: Der Sparkplug-Edge-Node von HotLoop und das Edge Relay laufen gegen die MQTT Engine von Ignition.
+Als Nächstes: Der Sparkplug-Edge-Node von HotLoop und das Relay laufen gegen die MQTT Engine von Ignition.
 
 ### OPC UA PubSub (UADP)
 
@@ -674,7 +674,7 @@ Jeder Treiber, der eine bereits dekodierte Zahl liefert, prüft dieselbe Liste: 
 
 ### Wo es liegt
 
-Am Tag, mit ihm gespeichert. Über die API ist es die Liste `noData` bei `POST /api/tags` (siehe [die HTTP-API](/de/iot/api/#post-apitags)), im Editor ist es das Feld oben, und in einem Edge Relay ist es dasselbe JSON im Tag der Gerätedatei (siehe [Edge-Relay-Referenz](/de/edge-relay/reference/)). Das Speichern des Tags lädt das laufende Gerät neu, sodass eine Änderung bei der nächsten Abfrage wirksam wird und nichts von Hand neu gestartet wird. Eine erneute Entdeckung lässt die Liste eines Tags unangetastet.
+Am Tag, mit ihm gespeichert. Über die API ist es die Liste `noData` bei `POST /api/tags` (siehe [die HTTP-API](/de/iot/api/#post-apitags)), im Editor ist es das Feld oben, und in einem Relay ist es dasselbe JSON im Tag der Gerätedatei (siehe [Edge-Relay-Referenz](/de/relay/reference/)). Das Speichern des Tags lädt das laufende Gerät neu, sodass eine Änderung bei der nächsten Abfrage wirksam wird und nichts von Hand neu gestartet wird. Eine erneute Entdeckung lässt die Liste eines Tags unangetastet.
 
 ## Qualität
 

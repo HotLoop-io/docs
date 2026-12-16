@@ -58,6 +58,8 @@ for (const f of walk(dist).filter((f) => f.endsWith('index.html'))) {
   const route = rel === '' ? 'home' : rel;
   if (SKIP.has(route.split(sep)[0])) continue;
   const root = parse(readFileSync(f, 'utf8'));
+  // Astro's redirect stubs are not a page of copy. Vale would grade "Redirecting from …".
+  if (root.querySelector('meta[http-equiv="refresh"]')) continue;
   const main = root.querySelector('main .sl-markdown-content, main') || root;
   main.querySelectorAll('script,style,svg,nav,footer,header').forEach((e) => e.remove());
   const lines = [];

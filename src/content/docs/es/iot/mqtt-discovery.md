@@ -319,9 +319,9 @@ La contraseña se sella con la clave de credenciales de dispositivo (`HOTLOOP_SE
 
 Cambie un broker y el oyente y cada dispositivo suyo se reconectan con los nuevos ajustes. Desactive uno y sus dispositivos se quedan, leyendo mal y diciendo que su broker no está en ejecución aquí. Eliminar uno se lleva consigo la bandeja, y se rechaza, nombrándolos, mientras sigan existiendo dispositivos que alguien aceptó de él.
 
-## En un Edge Relay
+## En un Relay
 
-Un Edge Relay también descubre, con el mismo código, pero no tiene base de datos donde guardar una decisión ni pantalla donde tomarla. Así que toma lo que oye, lo lee y lo reenvía por Sparkplug, y nada de lo que encuentra se puede armar: sus tags son de solo lectura como cada tag descubierto, sus dispositivos nunca se aceptan y el relay no tiene ninguna ruta de escritura. Nombre los brokers en su archivo de dispositivos; véase la [referencia de Edge Relay](/es/edge-relay/reference/#discovery-41810). Un dispositivo que se puede ordenar llega por el otro lado: aceptado y armado en un Gateway, en un archivo que este envía. Olvida lo que oyó cuando se detiene, y lo oye de nuevo desde el broker.
+Un Relay también descubre, con el mismo código, pero no tiene base de datos donde guardar una decisión ni pantalla donde tomarla. Así que toma lo que oye, lo lee y lo reenvía por Sparkplug, y nada de lo que encuentra se puede armar: sus tags son de solo lectura como cada tag descubierto, sus dispositivos nunca se aceptan y el relay no tiene ninguna ruta de escritura. Nombre los brokers en su archivo de dispositivos; véase la [referencia de Relay](/es/relay/reference/#discovery-41810). Un dispositivo que se puede ordenar llega por el otro lado: aceptado y armado en un Gateway, en un archivo que este envía. Olvida lo que oyó cuando se detiene, y lo oye de nuevo desde el broker.
 
 ## Reinicios y repeticiones
 

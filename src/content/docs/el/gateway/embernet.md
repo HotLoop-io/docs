@@ -18,7 +18,7 @@ editUrl: false
 - [Πρόσβαση στο EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
 - [Το HotLoop Edge στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
 - [Το HotLoop IoT στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [Το HotLoop Edge Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [Το HotLoop Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [Το HotLoop Flow στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
 - [Το HotLoop Cascade στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 - [Το HotLoop for CODESYS στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)

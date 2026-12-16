@@ -16,7 +16,7 @@ EmberNet ドキュメントでの掲載場所です。
 - [AnvilMQ メッセージブローカー](https://docs.embernet.ai/docs/services/anvilmq)
 - [EmberCORE へのアクセス](https://docs.embernet.ai/docs/dashboard/access)
 - [EmberNet の HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet の HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet の HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet の HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 
 [企業での HotLoop の利用](/ja/business/)では、ライセンスと連絡方法を説明しています。

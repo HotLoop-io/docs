@@ -50,7 +50,7 @@ helm upgrade hotloop hotloop/hotloop --version {{hotloop}} \
   --namespace hotloop --reset-then-reuse-values
 ```
 
-The same for `hotloop-edge`, `hotloop-iot` and `hotloop-edge-relay`. The database is already PostgreSQL 17 from 4.18.11, and nothing here changes it, so `helm rollback` to 4.18.11 is fine.
+The same for `hotloop-edge`, `hotloop-iot` and `hotloop-relay`. The database is already PostgreSQL 17 from 4.18.11, and nothing here changes it, so `helm rollback` to 4.18.11 is fine.
 
 - **Agents can write.** `allowMcpWrites` is on by default in the code and in all three charts. A deployment that has `allowWrites` on and never set `allowMcpWrites` gets agent writes at this upgrade, through the same gate as the screen. A deployment that saved `allowMcpWrites: false` stays off. If you want agents read-only, set it `false` before you upgrade.
 - **The MCP endpoint always has a token.** A bare binary or a Quadlet unit that never set one makes its own at first start and keeps it in its database. `hotloop mcp-token` prints it, and an agent pointed at `/mcp` with no token stops working until you give it that one.
@@ -91,9 +91,9 @@ The same for `hotloop-edge` and `hotloop-iot`. Take a backup on 4.18.10 first an
 - **A lockout is on now, for every install.** Ten wrong passwords or PINs in a row lock that one account for 5 minutes, and an admin can unlock it. A script that retries a wrong password more than ten times starts getting `429`. `HOTLOOP_AUTH_LOCKOUT_ATTEMPTS=0` turns it off.
 - **Turning the upgrade off.** `database.postgresql.upgrade.enabled: false` drops the init containers, and a volume still on 16 then stops the database from starting. Leave it on. With it on, a fresh install still pulls the PostgreSQL 16 image once per node, because an init container's image is pulled before it runs.
 
-### Quadlet, and the Edge Relay
+### Quadlet, and the Relay
 
-Copy the new `hotloop-db.container`, `hotloop-db-upgrade.container`, and `hotloop-db-upgrade.sh` from your product's directory in `deploy/quadlet/` into the units directory, run `systemctl daemon-reload`, and restart `hotloop-db.service`. The database unit requires the upgrade unit, so a box that only got the new database unit does not start on 16 data, and says why. The Edge Relay has no database and nothing to do. It ships at {{hotloop}} because every product ships in lockstep.
+Copy the new `hotloop-db.container`, `hotloop-db-upgrade.container`, and `hotloop-db-upgrade.sh` from your product's directory in `deploy/quadlet/` into the units directory, run `systemctl daemon-reload`, and restart `hotloop-db.service`. The database unit requires the upgrade unit, so a box that only got the new database unit does not start on 16 data, and says why. The Relay has no database and nothing to do. It ships at {{hotloop}} because every product ships in lockstep.
 
 ### API changes from 4.18.10
 
@@ -124,9 +124,9 @@ helm upgrade <release> hotloop/hotloop --version {{hotloop}} --reset-then-reuse-
 - **Going back to 4.17.0 is a database swap now, not a `helm rollback`.** The schema only grew and 4.17.0 runs on it, but 4.17.0's database is PostgreSQL 16 and will not open the 17 directory the upgrade left; the swap back is in the 4.18.10 section. Take a backup before you upgrade anyway. From here on the app also counts how far ahead its database is, and refuses to start, naming both versions, once the database is two releases ahead of it.
 - **Want a different product?** IoT to Edge to the Gateway keeps every device, tag, entity, automation, alarm, user, and hour of history. Take a backup, then `helm upgrade hotloop hotloop/hotloop-edge` on the same release. [The lineup](/products/) has the how. Going back down a product is not a move to make on a box you care about.
 
-### The Edge Relay, and Quadlet
+### The Relay, and Quadlet
 
-Upgrade the relay's chart with `--reset-then-reuse-values` too. Quadlet users take the new `edge-relay.container`: it follows `:stable` instead of pinning 4.17.0, and it carries the healthcheck and `--sdnotify=healthy` that make a bad update roll back. Without those two a dead update is reported as a success. A device file pushed from the Gateway applies live now, with no restart, where on 4.17.0 it waited for one. [The Edge Relay install page](/edge-relay/install/) has the unit in full.
+Upgrade the relay's chart with `--reset-then-reuse-values` too. Quadlet users take the new `relay.container`: it follows `:stable` instead of pinning 4.17.0, and it carries the healthcheck and `--sdnotify=healthy` that make a bad update roll back. Without those two a dead update is reported as a success. A device file pushed from the Gateway applies live now, with no restart, where on 4.17.0 it waited for one. [The Relay install page](/relay/install/) has the unit in full.
 
 The Gateway has Quadlet units now, which 4.17.0 didn't. They're the `gateway/` directory of [Podman Quadlet](/install/quadlet/), and [the Gateway install page](/gateway/install/#podman-quadlet) has the steps.
 
@@ -140,7 +140,7 @@ The Gateway has Quadlet units now, which 4.17.0 didn't. They're the `gateway/` d
 
 This is the hop to 4.17.0, and from 4.17.0 you go on to {{hotloop}} with [the section above](#upgrading-from-4170). Everything below was proven against 4.17.0.
 
-Why bother: 4.16.0 has bugs a running plant can trip over, and 4.17.0 fixes them. The command prompt can swallow a Set, so an operator watches the prompt close, figures the setpoint went out, and nothing was written. Saving a rule in the editor, even to rename it, quietly resets its run budget to five minutes. A device file pushed to an Edge Relay never lands, while the Gateway says `config pushed`. And an EmberNet App Store deploy loses its tenant. On top of the fixes you get [recipes](/iot/recipes/), [scripts](/iot/scripts/), [blueprints](/iot/blueprints/), [helpers](/iot/helpers/), the [logbook](/iot/logbook/), the new [automation](/iot/automations/) steps, read-only [UniFi](/iot/unifi/), and [MCP](/iot/mcp/) going from 16 tools to 25.
+Why bother: 4.16.0 has bugs a running plant can trip over, and 4.17.0 fixes them. The command prompt can swallow a Set, so an operator watches the prompt close, figures the setpoint went out, and nothing was written. Saving a rule in the editor, even to rename it, quietly resets its run budget to five minutes. A device file pushed to a Relay never lands, while the Gateway says `config pushed`. And an EmberNet App Store deploy loses its tenant. On top of the fixes you get [recipes](/iot/recipes/), [scripts](/iot/scripts/), [blueprints](/iot/blueprints/), [helpers](/iot/helpers/), the [logbook](/iot/logbook/), the new [automation](/iot/automations/) steps, read-only [UniFi](/iot/unifi/), and [MCP](/iot/mcp/) going from 16 tools to 25.
 
 It's a plain `helm upgrade`. We rendered both charts at both versions: every selector and every volume claim is identical, and the only new object is the key's Secret.
 
@@ -162,13 +162,13 @@ We checked this by running the released 4.16.0 image on a database, then 4.17.0 
 
 So the new job after this upgrade: back up `<release>-secret-key` the way you back up the rest of the cluster's secrets, and keep it somewhere other than next to your backups. A key sitting beside the backups it protects protects nothing. [Install](/gateway/install/#back-up-the-key-before-you-need-it) has the rest of what the key covers.
 
-### The Edge Relay
+### The Relay
 
 The relay is 4.17.0 too, released from the same tag. Upgrade its chart to 4.17.0, by the same kind of URL, `https://hotloop.io/hotloop/hotloop-edge-relay-4.17.0.tgz`, and with the same flag rule: `--reset-then-reuse-values` or your values file. `--reuse-values` on the relay doesn't even fail. It drops the chart's new `pushedDevicesFile` default, renders the variable empty, and a push goes right back to dying on the read-only mount. Then know four things.
 
 - **A pushed device file lives at `/data/pushed-devices.json`** (`HOTLOOP_EDGE_RELAY_PUSHED_FILE`, the chart's `pushedDevicesFile`), on the relay's volume. It wins over the chart's `devices` for as long as it exists, through restarts, reschedules, and a `helm upgrade` that changes `devices`. The relay logs which file it booted from. To go back to the local file, `DELETE /api/fleet/{id}/config` on the Gateway (`fleet.config`) while the relay is connected, then restart it. That restart is 4.17.0's. From 4.18.10 a connected relay switches back on the spot.
 - **An old push can come back.** A push you made to a 4.16.0 relay never landed, but the broker still holds it, retained, and a 4.17.0 relay picks it up at its first boot and runs it. If it's stale, clear it with the same `DELETE` right after the upgrade and restart the relay. From 4.18.10 the clear applies live and the restart isn't needed.
-- **Quadlet: take the new `edge-relay.container`.** 4.17.0's unit pinned 4.17.0 and set `HOTLOOP_EDGE_RELAY_PUSHED_FILE`, and the current one sets it too, but follows `:stable` instead. Without that line a push still fails on the read-only root. [The Edge Relay install page](/edge-relay/install/#quadlet) has the unit in full.
+- **Quadlet: take the new `relay.container`.** 4.17.0's unit pinned 4.17.0 and set `HOTLOOP_EDGE_RELAY_PUSHED_FILE`, and the current one sets it too, but follows `:stable` instead. Without that line a push still fails on the read-only root. [The Relay install page](/relay/install/#quadlet) has the unit in full.
 - **`persistence.enabled=false` boots now,** on an emptyDir capped at `persistence.size`. Know what it costs before you pick it: every time the pod is replaced you lose the forward queue, any pushed device file, and the OPC UA client certificate. Anything you care about gets a PVC, which is the default.
 
 ### What a script against the API will notice

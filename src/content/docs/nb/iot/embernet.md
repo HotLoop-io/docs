@@ -15,7 +15,7 @@ Hvor det står i EmberNet-dokumentasjonen:
 - [Oversikt over App Store](https://docs.embernet.ai/docs/app-store/overview)
 - [HotLoop Gateway i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
 - [HotLoop Edge i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop Edge Relay i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [Bruke HotLoop i en bedrift](/nb/business/) dekker lisens og hvordan du kommer i kontakt med oss.
 

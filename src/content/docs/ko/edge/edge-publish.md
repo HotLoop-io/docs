@@ -7,7 +7,7 @@ Sparkplug 게시는 4.5.0부터 HotLoop을 Sparkplug B **에지 노드**로 만�
 
 Sparkplug 게시는 Gateway와 Edge에서 기본으로 켜져 있으며, 차트나 환경에서, 또는 관리자가 설정의 "알람과 읽기값이 가는 곳"에 입력한 브로커와 Sparkplug 그룹이 생길 때까지 대기합니다([알람 알림](/ko/iot/notifications/#알람이-가는-곳-설정) 참고). 거기에 저장된 값이 우선하며, 게시자가 큐 파일과 노드를 소유하므로 HotLoop이 시작할 때 읽힙니다. 아무것도 지정하지 않으면 아무것도 게시하지 않으며 HotLoop의 시작을 막지 않습니다.
 
-이 기능을 켜면 같은 Gateway 프로세스 안에서 실행되며 여전히 TimescaleDB에 연결되어 있으므로, 현장에서 전체 Gateway의 UI와 이력을 로컬에서도 쓰면서 중앙 Gateway로의 업링크도 원할 때 유용합니다. 여러 Edge Relay의 플릿 관리는 4.7.0(Birth와 Death로 추적)과 4.8.0(구성 푸시)에서 추가되었습니다. 플릿 관리 페이지를 참조하십시오.
+이 기능을 켜면 같은 Gateway 프로세스 안에서 실행되며 여전히 TimescaleDB에 연결되어 있으므로, 현장에서 전체 Gateway의 UI와 이력을 로컬에서도 쓰면서 중앙 Gateway로의 업링크도 원할 때 유용합니다. 여러 Relay의 플릿 관리는 4.7.0(Birth와 Death로 추적)과 4.8.0(구성 푸시)에서 추가되었습니다. 플릿 관리 페이지를 참조하십시오.
 
 ## 켜기
 
@@ -125,7 +125,7 @@ AWS IoT Core는 인증서로 장치를 받아들입니다. 8883 포트의 TLS �
 
 키는 봉인된 상태로 저장되며 다시 표시되지 않습니다. 정책은 클라이언트 id `iiot-edge-<group>-<node>`가 연결하고, `spBv1.0/<group>/*`에 게시하고, `spBv1.0/<group>/NCMD/<node>`를 구독하도록 허용해야 합니다. 같은 노드의 구성 토픽을 구독하는 것도 허용해야 합니다. 브로커가 핸드셰이크를 거부하면 업링크가 끊긴 것입니다. 판독값은 디스크에서 기다렸다가 해결되면 전송됩니다.
 
-차트(Gateway, Edge, Edge Relay)에서 `edgePublish.clientCertSecret`은 Secret을 가리킵니다. 이 Secret에는 `tls.crt`와 `tls.key`가 있고, 사설 CA인 경우에만 `ca.crt`가 있습니다. 차트가 이를 마운트하고 `edgePublish.tls: true`와 함께 세 개의 `_FILE` 변수를 설정합니다.
+차트(Gateway, Edge, Relay)에서 `edgePublish.clientCertSecret`은 Secret을 가리킵니다. 이 Secret에는 `tls.crt`와 `tls.key`가 있고, 사설 CA인 경우에만 `ca.crt`가 있습니다. 차트가 이를 마운트하고 `edgePublish.tls: true`와 함께 세 개의 `_FILE` 변수를 설정합니다.
 
 **검증된 것:** 로그인, 인증서가 없는 노드와 다른 CA의 인증서를 가진 노드가 거부되는 것. 또한 올바른 인증서를 가진 노드가 NBIRTH와 NDATA를 게시하는 것. 근거는 `require_certificate`가 켜진 실제 Mosquitto 2.1.2입니다. **다음:** 같은 실행을 AWS IoT Core 자체에서 하는 것.
 
@@ -156,4 +156,4 @@ edgePublish:
 - 노드 id의 기본값은 Pod 호스트 이름이 아니라 릴리스 이름입니다. Deployment Pod는 롤아웃마다 새 호스트 이름을 받으며, 호스트는 매번 새 엣지 노드를 보게 되고 버퍼링된 읽기값이 그 아래에서 재전송됩니다.
 - Deployment는 `Recreate`로 전환되며 `replicaCount`는 1이어야 합니다. 큐 파일은 잠금을 쓰므로, 롤링 업데이트에서는 새 Pod가 이를 열 수 없고 준비 상태가 되지 못해 롤아웃이 멈춥니다. 그리고 복제본 둘은 한 노드 id를 가진 두 퍼블리셔가 됩니다.
 
-Edge Relay 차트(`charts/hotloop-edge-relay`)에는 `enabled`를 제외하고 비슷한 방식의 자체 `edgePublish:` 블록이 있습니다. Relay는 항상 게시합니다.
+Relay 차트(`charts/hotloop-relay`)에는 `enabled`를 제외하고 비슷한 방식의 자체 `edgePublish:` 블록이 있습니다. Relay는 항상 게시합니다.

@@ -128,7 +128,7 @@ Flotte, Benachrichtigungen, Sicherungen und geplante Berichte sind aus, solange 
 
 ### Nicht in diesem Produkt
 
-HotLoop wird als IoT, Edge, Gateway und Edge Relay aus einer Codebasis geliefert, und eine Funktion, die ein Produkt nicht hat, ist nicht ausgeschaltet, sie ist nicht in der Binärdatei. Bei IoT, Edge und Gateway antworten ihre Routen nach derselben Berechtigungsprüfung trotzdem, mit einem 404, der das sagt und beide Enden nennt, damit ein Skript »falsche Box« von »falsche URL« unterscheiden kann:
+HotLoop wird als IoT, Edge, Gateway und Relay aus einer Codebasis geliefert, und eine Funktion, die ein Produkt nicht hat, ist nicht ausgeschaltet, sie ist nicht in der Binärdatei. Bei IoT, Edge und Gateway antworten ihre Routen nach derselben Berechtigungsprüfung trotzdem, mit einem 404, der das sagt und beide Enden nennt, damit ein Skript »falsche Box« von »falsche URL« unterscheiden kann:
 
 ```json
 {"error":"scheduled reports are part of HotLoop Gateway; this is HotLoop IoT","product":"iot","feature":"reports"}
@@ -2298,7 +2298,7 @@ Veröffentlicht `Node Control/Reboot`. `{"status":"restart requested"}`. Nur fü
 
 ### `POST /api/fleet/{id}/update`
 
-Genehmigt das Image-Update, das ein Relay zurückhält. Veröffentlicht `Node Control/Update`. `{"status":"update approved"}`. Nur für Administratoren: Das Relay beendet sich und sein Supervisor startet das Image, dem es folgt, es verliert also seine Daten für die Zeit, die das dauert. Es bewirkt nur bei einem Relay etwas, das auf `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve` steht; jedes andere Relay protokolliert, dass es ihn ignoriert hat. Die Anfrage nennt kein Image: Es gibt nichts, wo man eines eintragen könnte, und das ist der Punkt. Siehe die [Edge-Relay-Referenz](/de/edge-relay/reference/#ein-relay-aktualisieren).
+Genehmigt das Image-Update, das ein Relay zurückhält. Veröffentlicht `Node Control/Update`. `{"status":"update approved"}`. Nur für Administratoren: Das Relay beendet sich und sein Supervisor startet das Image, dem es folgt, es verliert also seine Daten für die Zeit, die das dauert. Es bewirkt nur bei einem Relay etwas, das auf `HOTLOOP_RELAY_UPDATE_MODE=approve` steht; jedes andere Relay protokolliert, dass es ihn ignoriert hat. Die Anfrage nennt kein Image: Es gibt nichts, wo man eines eintragen könnte, und das ist der Punkt. Siehe die [Edge-Relay-Referenz](/de/relay/reference/#ein-relay-aktualisieren).
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2306,7 +2306,7 @@ Schiebt eine neue Gerätedatei auf das Relay, das sie live anwendet: kein Neusta
 
 ### `DELETE /api/fleet/{id}/config`
 
-Nimmt den Push zurück. Löscht die gehaltene Konfiguration auf dem Broker, damit kein späterer Start sie anwendet, und ein Relay, das gerade verbunden ist, verwirft seine geschobene Datei und kehrt live zu seiner lokalen Gerätedatei zurück. Kein Body. `{"status":"config push cleared"}`, `404` für ein unbekanntes Mitglied, `503`, wenn das Gateway nicht mit dem Broker verbunden ist. Nur für Administratoren, wie das Pushen. Es startet nichts neu. Senden Sie es, solange das Relay online ist: Ein Offline-Relay hört es nie. Siehe die [Edge-Relay-Referenz](/de/edge-relay/reference/#wo-eine-gepushte-datei-liegt-und-welche-datei-gewinnt).
+Nimmt den Push zurück. Löscht die gehaltene Konfiguration auf dem Broker, damit kein späterer Start sie anwendet, und ein Relay, das gerade verbunden ist, verwirft seine geschobene Datei und kehrt live zu seiner lokalen Gerätedatei zurück. Kein Body. `{"status":"config push cleared"}`, `404` für ein unbekanntes Mitglied, `503`, wenn das Gateway nicht mit dem Broker verbunden ist. Nur für Administratoren, wie das Pushen. Es startet nichts neu. Senden Sie es, solange das Relay online ist: Ein Offline-Relay hört es nie. Siehe die [Edge-Relay-Referenz](/de/relay/reference/#wo-eine-gepushte-datei-liegt-und-welche-datei-gewinnt).
 
 ## Benachrichtigungen
 

@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Glass er der anleggets skjermbilder bor, og et Glass-skjermbilde er en side med kort som noen har bygd. Målere, trender, lister over entiteter, en knapp som starter pumpa, en planløsning med temperaturene plassert der sonene er. Bygg så mange anlegget trenger, gi hvert til rollene som trenger det eller til den ene skjermen det bor på, og den gamle Board er bare ett av dem.
 
-Den finnes i HotLoop IoT, Edge og Gateway. Edge Relay har ikke noe brukergrensesnitt og ingen Glass-skjermbilder. Glass-panelmodus er bygd av denne siden og ingenting annet, og det er grunnen til at resten av siden er som den er.
+Den finnes i HotLoop IoT, Edge og Gateway. Relay har ikke noe brukergrensesnitt og ingen Glass-skjermbilder. Glass-panelmodus er bygd av denne siden og ingenting annet, og det er grunnen til at resten av siden er som den er.
 
 ## Høytytende HMI, bygget for ISA-101
 
@@ -258,4 +258,4 @@ Tabellen er `dashboards`, lagt til i migrering 0023 for PostgreSQL, TimescaleDB 
 - **Pikselnøyaktige oppsett.** Med vilje, se over. Hvis en maskins HMI virkelig trenger en kontroll på et fast sted, er det en skjerm bygd for den maskinen, og det er ikke det dette er.
 - **Synlighet per kort.** Et Glass-skjermbilde tilbys roller; et kort ikke. To målgrupper med ulike kort er to Glass-skjermbilder.
 - **Et flisekart.** Se `map`-kortet.
-- **Glass-skjermbilder i Edge Relay.** Det har ikke noe brukergrensesnitt.
+- **Glass-skjermbilder i Relay.** Det har ikke noe brukergrensesnitt.

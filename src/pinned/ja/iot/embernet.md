@@ -13,7 +13,7 @@ EmberNet ドキュメントでの掲載場所です。
 - [App Store 概要](https://docs.embernet.ai/docs/app-store/overview)
 - [EmberNet の HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
 - [EmberNet の HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet の HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet の HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [企業での HotLoop の利用](/ja/business/)では、ライセンスと連絡方法を説明しています。
 

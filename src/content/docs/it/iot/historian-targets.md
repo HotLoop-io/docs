@@ -7,7 +7,7 @@ HotLoop conserva il proprio storico, e questo non cambia. Ma un impianto ha già
 
 Ogni lettura che lo storico integrato conserva va a ogni destinazione: le stesse letture, dopo la stessa banda morta, con la stessa qualità. Né di più né di meno. Un andamento tracciato dalla destinazione e uno tracciato in HotLoop coincidono, perché sono le stesse righe.
 
-Le destinazioni sono in HotLoop IoT, Edge e Gateway. Non nell'Edge Relay: non ha uno storico proprio da cui allineare una destinazione, e il compito di un relay è portare le letture a un Gateway, che può scriverle ovunque.
+Le destinazioni sono in HotLoop IoT, Edge e Gateway. Non nel Relay: non ha uno storico proprio da cui allineare una destinazione, e il compito di un relay è portare le letture a un Gateway, che può scriverle ovunque.
 
 Database in cui scrive HotLoop:
 

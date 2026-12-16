@@ -319,9 +319,9 @@ La password è sigillata con la chiave delle credenziali dei dispositivi (`HOTLO
 
 Modificate un broker e il listener e ogni dispositivo che ne proviene si riconnettono con le nuove impostazioni. Disattivatene uno e i suoi dispositivi restano, leggono male e dicono che il loro broker qui non è in esecuzione. Rimuoverne uno porta via la casella, ed è rifiutato, nominandoli, finché esistono dispositivi che qualcuno ha accettato da lì.
 
-## Su un Edge Relay
+## Su un Relay
 
-Anche un Edge Relay rileva, con lo stesso codice, ma non ha un database in cui conservare una decisione né una schermata su cui prenderla. Quindi prende ciò che sente, lo legge e lo inoltra via Sparkplug, e nulla di ciò che trova può essere armato: i suoi tag sono in sola lettura come ogni tag rilevato, i suoi dispositivi non vengono mai accettati, e il relay non ha alcun percorso di scrittura. Indicate i broker nel suo file dei dispositivi; vedi il [riferimento dell'Edge Relay](/it/edge-relay/reference/#discovery-41810). Un dispositivo che si può comandare arriva dall'altro lato: accettato e armato su un Gateway, in un file che quello invia. Dimentica ciò che ha sentito quando si ferma, e lo risente dal broker.
+Anche un Relay rileva, con lo stesso codice, ma non ha un database in cui conservare una decisione né una schermata su cui prenderla. Quindi prende ciò che sente, lo legge e lo inoltra via Sparkplug, e nulla di ciò che trova può essere armato: i suoi tag sono in sola lettura come ogni tag rilevato, i suoi dispositivi non vengono mai accettati, e il relay non ha alcun percorso di scrittura. Indicate i broker nel suo file dei dispositivi; vedi il [riferimento del Relay](/it/relay/reference/#discovery-41810). Un dispositivo che si può comandare arriva dall'altro lato: accettato e armato su un Gateway, in un file che quello invia. Dimentica ciò che ha sentito quando si ferma, e lo risente dal broker.
 
 ## Riavvii e riproduzioni
 

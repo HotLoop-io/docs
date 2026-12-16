@@ -5,7 +5,7 @@ description: "Exporte una pantalla Glass a un archivo e impórtela en otra insta
 
 Una pantalla es del cliente, y viaja como un archivo. Exporte una pantalla Glass de una instalación, impórtelo en otra, y nada de él vive en el código de HotLoop: ni la maquetación, ni los nombres de los tags, ni el texto. El mismo archivo funciona en HotLoop IoT, Edge y Gateway, porque ejecutan un solo conjunto de pantallas Glass ([HotLoop Glass](/es/iot/dashboards/)).
 
-Edge Relay no tiene interfaz ni pantallas. Las pantallas Glass de Flow forman parte de sus flujos, que tienen su propio Importar y Exportar. En HotLoop for CODESYS las pantallas son las de Edge.
+Relay no tiene interfaz ni pantallas. Las pantallas Glass de Flow forman parte de sus flujos, que tienen su propio Importar y Exportar. En HotLoop for CODESYS las pantallas son las de Edge.
 
 ## Cómo usarlo
 

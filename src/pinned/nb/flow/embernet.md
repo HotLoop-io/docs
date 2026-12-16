@@ -16,7 +16,7 @@ Hvor det står i EmberNet-dokumentasjonen:
 - [AnvilMQ meldingsbroker](https://docs.embernet.ai/docs/services/anvilmq)
 - [Tilgang til EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
 - [HotLoop Gateway i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge Relay i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [HotLoop Cascade i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 
 [Bruke HotLoop i en bedrift](/nb/business/) dekker lisens og hvordan du kommer i kontakt med oss.

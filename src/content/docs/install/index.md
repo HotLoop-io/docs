@@ -24,13 +24,13 @@ There are two ways to run a HotLoop product for real: Helm on k3s or any Kuberne
 | [HotLoop IoT](/iot/overview/) | 4.27.1 | Yes | Yes | [Install IoT](/iot/install/) |
 | [HotLoop Edge](/edge/overview/) | 4.27.1 | Yes | Yes | [Install Edge](/edge/install/) |
 | [HotLoop Gateway](/gateway/overview/) | 4.27.1 | Yes | Yes | [Install the Gateway](/gateway/install/) |
-| [HotLoop Edge Relay](/edge-relay/overview/) | 4.27.1 | Yes | Yes | [Install the Edge Relay](/edge-relay/install/) |
+| [HotLoop Relay](/relay/overview/) | 4.27.1 | Yes | Yes | [Install the Relay](/relay/install/) |
 | [HotLoop Flow](/flow/overview/) | 2.18.5 | Yes | Yes | [Install Flow](/flow/install/) |
 | [HotLoop Cascade](/cascade/overview/) | 1.7.1 | Yes, no login needed | Yes, no login needed, see [Cascade with Podman Quadlet](/cascade/quadlet/) | [Running Cascade](/cascade/running/) |
 | [HotLoop for CODESYS](/codesys/overview/) | 0.3.10 | Yes, or the EmberCORE App Store | No | [Install HotLoop for CODESYS](/codesys/install/) |
 | [HotLoop Transmitter](/transmitter/overview/) | 1.3.0 | No, it is a CODESYS library | No, it is a CODESYS library | [Install Transmitter](/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway, and the Edge Relay come out of one tag, in lockstep, so they share a version number. Flow, Cascade, HotLoop for CODESYS, and Transmitter have their own. The IoT, Edge, and Gateway Quadlet units need Podman 5.0 or newer, and the relay's unit was run on Podman 4.9.3. Raspberry Pi OS Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer.
+HotLoop IoT, Edge, Gateway, and the Relay come out of one tag, in lockstep, so they share a version number. Flow, Cascade, HotLoop for CODESYS, and Transmitter have their own. The IoT, Edge, and Gateway Quadlet units need Podman 5.0 or newer, and the relay's unit was run on Podman 4.9.3. Raspberry Pi OS Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer.
 
 ## Install from the EmberNet App Store
 
@@ -51,7 +51,7 @@ Your browser cannot play this video. <a href="/embernet-install/install-hotloop-
 
 2. Pick the **HotLoop** category, then press **Deploy** on HotLoop Gateway. Each HotLoop product has its own card in this category.
 
-   ![The App Store filtered to the HotLoop category, showing the HotLoop Cascade, Edge, Edge Relay, Flow, Gateway, and IoT cards](/embernet-install/hotloop-install-02-hotloop-apps.webp)
+   ![The App Store filtered to the HotLoop category, showing the HotLoop Cascade, Edge, Relay, Flow, Gateway, and IoT cards](/embernet-install/hotloop-install-02-hotloop-apps.webp)
 
 3. Choose the node and press **Deploy** again.
 

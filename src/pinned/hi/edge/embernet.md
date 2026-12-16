@@ -13,7 +13,7 @@ EmberNet दस्तावेज़ों में यह कहाँ है:
 - [App Store का सारांश](https://docs.embernet.ai/docs/app-store/overview)
 - [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
 - [EmberNet पर HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet पर HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet पर HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet पर FUXA](https://docs.embernet.ai/docs/app-store/fuxa)
 - [EmberNet पर HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
 

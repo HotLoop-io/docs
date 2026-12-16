@@ -3,7 +3,7 @@ title: "HotLoop-veikart"
 description: "Hva HotLoop core tilbyr i dag og hva det gjør videre: drivere, Glass-skjermbilder, Edge, flåtestyring og OPC UA PubSub."
 ---
 
-HotLoop core er IoT, Edge, Gateway og Edge Relay: én kodebase, én versjon, én utgivelse for alle fire. Alt under Klart i dag er med i pakken i dag. Neste er hva hvert punkt kommer til å gjøre når det kommer.
+HotLoop core er IoT, Edge, Gateway og Relay: én kodebase, én versjon, én utgivelse for alle fire. Alt under Klart i dag er med i pakken i dag. Neste er hva hvert punkt kommer til å gjøre når det kommer.
 
 De andre linjene har egne veikart: <a href="/nb/flow/roadmap/">Flow</a>, <a href="/nb/cascade/roadmap/">Cascade</a>, <a href="/nb/codesys/roadmap/">HotLoop for CODESYS</a> og <a href="/nb/transmitter/roadmap/">Transmitter</a>. <a href="/nb/products/">Produktlinjen</a> viser alle åtte side om side.
 
@@ -20,7 +20,7 @@ De andre linjene har egne veikart: <a href="/nb/flow/roadmap/">Flow</a>, <a href
 - **OPC UA PubSub.** Abonner og publiser over UADP, med signerte og krypterte meldinger, også gjennom en multicast-ruter.
 - **Interoperabilitet med Ignition.** OPC UA lest begge veier med Ignition 8.3.9 over en sikret kanal.
 - **Edge.** En OPC UA-server for SCADA-et du allerede har, og Sparkplug-publisering med lagre og videresende som holder anlegget i gang uten forbindelse.
-- **Edge Relay og flåtestyring.** En liten videresender uten database og skjerm, og en Gateway som følger og styrer hvert registrerte relay.
+- **Relay og flåtestyring.** En liten videresender uten database og skjerm, og en Gateway som følger og styrer hvert registrerte relay.
 - **Agenttilgang.** Mer enn 170 verktøy slik at en agent leser anlegget og bare rører det du har armert, gjennom Safe writes.
 - **Safe updates og Safe writes.** Bokser følger `:stable` og ruller seg selv tilbake når en oppdatering ikke starter, og hver skriving går gjennom én port med revisjonsspor.
 

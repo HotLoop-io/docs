@@ -209,7 +209,7 @@ In questa direzione è stato esercitato solo ciò che il server della 8.3 offre 
 
 **Anche l'altra direzione è verificata: il client OPC UA di Ignition 8.3.9 legge il server OPC UA di HotLoop**, con accesso come visualizzatore HotLoop, su ogni politica e modalità di sicurezza che Ignition offre. La configurazione, la fiducia dei certificati in entrambe le direzioni, le trappole e la matrice delle politiche sono in [Server OPC UA](/it/edge/opc-ua-server/#ignition-83-come-client). Ha trovato due bug di HotLoop, entrambi corretti: il server generava un nuovo certificato ogni volta che il suo container veniva ricreato, il che rompeva la fiducia di Ignition dopo ogni aggiornamento, e Scopri i tag dichiarava ogni tag come float, quindi un tag di testo arrivava a Ignition come `Bad_TypeMismatch` (sopra).
 
-Prossimamente: il nodo edge Sparkplug di HotLoop e l'Edge Relay gireranno contro l'MQTT Engine di Ignition.
+Prossimamente: il nodo edge Sparkplug di HotLoop e il Relay gireranno contro l'MQTT Engine di Ignition.
 
 ### OPC UA PubSub (UADP)
 
@@ -674,7 +674,7 @@ Ogni driver che consegna un numero già decodificato controlla la stessa lista: 
 
 ### Dove risiede
 
-Sul tag, salvato con esso. Tramite l'API è la lista `noData` su `POST /api/tags` (vedi [l'API HTTP](/it/iot/api/#post-apitags)), nell'editor è la casella sopra, e in un Edge Relay è lo stesso JSON nel tag del file di dispositivo (vedi [Riferimento Edge Relay](/it/edge-relay/reference/)). Salvare il tag ricarica il dispositivo in esecuzione, quindi una modifica ha effetto alla successiva interrogazione e nulla si riavvia a mano. Una nuova scoperta lascia intatta la lista di un tag.
+Sul tag, salvato con esso. Tramite l'API è la lista `noData` su `POST /api/tags` (vedi [l'API HTTP](/it/iot/api/#post-apitags)), nell'editor è la casella sopra, e in un Relay è lo stesso JSON nel tag del file di dispositivo (vedi [Riferimento Relay](/it/relay/reference/)). Salvare il tag ricarica il dispositivo in esecuzione, quindi una modifica ha effetto alla successiva interrogazione e nulla si riavvia a mano. Una nuova scoperta lascia intatta la lista di un tag.
 
 ## Qualità
 

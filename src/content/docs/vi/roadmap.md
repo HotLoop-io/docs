@@ -3,7 +3,7 @@ title: "Lộ trình HotLoop"
 description: "Những gì HotLoop core cung cấp hôm nay và việc tiếp theo: trình điều khiển, màn hình Glass, Edge, quản lý đội thiết bị và OPC UA PubSub."
 ---
 
-HotLoop core gồm IoT, Edge, Gateway và Edge Relay: một mã nguồn, một phiên bản, một bản phát hành cho cả bốn. Mọi thứ trong mục Có sẵn hôm nay đã nằm trong hộp từ hôm nay. Tiếp theo cho biết từng mục sẽ làm gì khi đến.
+HotLoop core gồm IoT, Edge, Gateway và Relay: một mã nguồn, một phiên bản, một bản phát hành cho cả bốn. Mọi thứ trong mục Có sẵn hôm nay đã nằm trong hộp từ hôm nay. Tiếp theo cho biết từng mục sẽ làm gì khi đến.
 
 Các dòng khác có lộ trình riêng: <a href="/vi/flow/roadmap/">Flow</a>, <a href="/vi/cascade/roadmap/">Cascade</a>, <a href="/vi/codesys/roadmap/">HotLoop for CODESYS</a> và <a href="/vi/transmitter/roadmap/">Transmitter</a>. <a href="/vi/products/">Dòng sản phẩm</a> xếp cả tám cạnh nhau.
 
@@ -20,7 +20,7 @@ Các dòng khác có lộ trình riêng: <a href="/vi/flow/roadmap/">Flow</a>, <
 - **OPC UA PubSub.** Đăng ký và xuất bản qua UADP, với thông điệp được ký và mã hóa, và đi qua cả bộ định tuyến multicast.
 - **Tương thích với Ignition.** OPC UA đọc hai chiều với Ignition 8.3.9 qua kênh bảo mật.
 - **Edge.** Một máy chủ OPC UA cho SCADA bạn đang có, và xuất bản Sparkplug với lưu rồi chuyển tiếp giữ nhà máy chạy khi đường lên mất.
-- **Edge Relay và quản lý đội thiết bị.** Một bộ chuyển tiếp nhỏ không cơ sở dữ liệu, không màn hình, và một Gateway theo dõi, ra lệnh cho mọi relay đã đăng ký.
+- **Relay và quản lý đội thiết bị.** Một bộ chuyển tiếp nhỏ không cơ sở dữ liệu, không màn hình, và một Gateway theo dõi, ra lệnh cho mọi relay đã đăng ký.
 - **Truy cập cho tác tử.** Hơn 170 công cụ để tác tử đọc nhà máy và chỉ chạm vào những gì bạn đã kích hoạt, qua Safe writes.
 - **Safe updates và Safe writes.** Hộp theo `:stable` và tự quay lại khi bản cập nhật không khởi động được, còn mọi lần ghi đi qua một cổng duy nhất có dấu vết kiểm toán.
 

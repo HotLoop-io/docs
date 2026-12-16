@@ -3,9 +3,9 @@ title: "Produits HotLoop : huit sur cinq lignes"
 description: "Huit produits sur cinq lignes de versions : contenu de chaque produit du cœur, base de données, installation et passage d'un site à la gamme supérieure."
 ---
 
-HotLoop, ce sont huit produits pour l'atelier : quatre qui grandissent avec un site (IoT, Edge, Gateway et Edge Relay), plus Flow pour le câblage logiciel, Cascade pour les workflows, HotLoop for CODESYS pour l'écran propre de l'automate et Transmitter pour publier les valeurs d'un automate sur le réseau.
+HotLoop, ce sont huit produits pour l'atelier : quatre qui grandissent avec un site (IoT, Edge, Gateway et Relay), plus Flow pour le câblage logiciel, Cascade pour les workflows, HotLoop for CODESYS pour l'écran propre de l'automate et Transmitter pour publier les valeurs d'un automate sur le réseau.
 
-Ils sortent sur cinq lignes de versions. **HotLoop core** regroupe IoT, Edge, Gateway et Edge Relay : quatre produits, un seul code, une seule étiquette. Chaque version du core publie les quatre en même temps, avec le même numéro de version, chacun avec sa propre image, son propre chart Helm et ses propres unités Podman Quadlet. Choisissez celui qui convient à la machine. Chaque produit parle tous les protocoles de HotLoop, donc vous ne montez jamais en gamme juste pour lire l'automate posé sur votre établi. Ce sont les fonctions qui les distinguent. Pas les protocoles.
+Ils sortent sur cinq lignes de versions. **HotLoop core** regroupe IoT, Edge, Gateway et Relay : quatre produits, un seul code, une seule étiquette. Chaque version du core publie les quatre en même temps, avec le même numéro de version, chacun avec sa propre image, son propre chart Helm et ses propres unités Podman Quadlet. Choisissez celui qui convient à la machine. Chaque produit parle tous les protocoles de HotLoop, donc vous ne montez jamais en gamme juste pour lire l'automate posé sur votre établi. Ce sont les fonctions qui les distinguent. Pas les protocoles.
 
 **Flow**, **Cascade**, **HotLoop for CODESYS** et **Transmitter** ont leurs propres lignes et leurs propres versions : une version de Flow ne bouge jamais le core, et inversement. Tout ce qui suit le tableau concerne le core. Voici où commence chacun des huit :
 
@@ -14,7 +14,7 @@ Ils sortent sur cinq lignes de versions. **HotLoop core** regroupe IoT, Edge, Ga
 | **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Documentation</a> | <a href="/iot/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
 | **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Documentation</a> | <a href="/edge/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
 | **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Documentation</a> | <a href="/gateway/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">Documentation</a> | <a href="/edge-relay/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Documentation</a> | <a href="/relay/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Documentation</a> | <a href="/flow/install/">Installation</a> | <a href="/releases/#hotloop-flow">Notes</a> | <a href="/flow/roadmap/">Feuille de route</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Documentation</a> | <a href="/cascade/running/">Installation</a> | <a href="/releases/#hotloop-cascade">Notes</a> | <a href="/cascade/roadmap/">Feuille de route</a> |
 | **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Documentation</a> | <a href="/codesys/install/">Installation</a> | <a href="/releases/codesys-0-3-10/">Notes</a> | <a href="/codesys/roadmap/">Feuille de route</a> |
@@ -22,15 +22,15 @@ Ils sortent sur cinq lignes de versions. **HotLoop core** regroupe IoT, Edge, Ga
 
 Le tableau suivant compare les quatre produits du core.
 
-| <span class="sr-only">Détails</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
+| <span class="sr-only">Détails</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
 | À quoi il sert | La base d'automatisation. Un Pi, un NUC, un boîtier dans un placard | Un boîtier à côté de la machine, qui continue de tourner même si la liaison montante tombe | Le cerveau du site | Interroger, transmettre, survivre. Sans base de données ni interface |
 | Entités, automatisations, assistants, scripts, recettes, modèles, écrans Glass, journal, notifications, MCP, MQTT avec découverte, alarmes ISA-18.2, sauvegardes, tous les pilotes | oui | oui | oui | pilotes seulement |
 | Serveur OPC UA, publication Sparkplug en périphérie avec stockage et retransmission | | oui | oui | publication seulement |
 | Parc, multi-sites, rapports planifiés | | | oui | |
-| Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |
-| Chart | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-edge-relay` |
-| Unités Quadlet | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/edge-relay.container` |
+| Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-relay` |
+| Chart | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-relay` |
+| Unités Quadlet | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/relay.container` |
 | Unités Quadlet sur SQLite | `deploy/quadlet/iot/sqlite/` | `deploy/quadlet/edge/sqlite/` | `deploy/quadlet/gateway/sqlite/` | aucune |
 | `database.type` dans le chart | `postgresql` (par défaut), `sqlite` | `timescaledb` (par défaut), `postgresql`, `sqlite` | `timescaledb` (par défaut), `postgresql`, `sqlite` | aucun |
 | Architectures | amd64, arm64, arm/v7 | amd64, arm64, arm/v7 | amd64, arm64 | amd64, arm64, arm/v7 |
@@ -58,7 +58,7 @@ Un produit plus petit répond donc de ce qu'il n'a pas, au lieu de faire semblan
 - **Un Pi, des prises connectées, quelques capteurs, un broker MQTT plein de Tasmota et de Zigbee2MQTT, ou un automate sur un établi :** IoT. C'est la plus petite image (environ 29 Mo sur arm) et l'image de PostgreSQL classique fait un sixième de celle de TimescaleDB, ce qui, sur une carte SD, est le chiffre qui compte.
 - **Un boîtier fixé à côté d'une ligne, qui alimente un SCADA en OPC UA ou publie vers le haut en Sparkplug et encaisse la perte de la liaison montante :** Edge.
 - **Le site : toutes les lignes, des rapports envoyés par courriel selon un planning, des edge relays qui remontent leurs données, plus d'un site sur un seul écran :** Gateway.
-- **Un boîtier qui doit seulement interroger et transmettre, sans base de données à surveiller :** Edge Relay. Voir la [référence Edge Relay](/fr/edge-relay/reference/).
+- **Un boîtier qui doit seulement interroger et transmettre, sans base de données à surveiller :** Relay. Voir la [référence Relay](/fr/relay/reference/).
 
 ## Tailles
 
@@ -69,7 +69,7 @@ L'image, c'est le binaire plus environ 3 Mo de base.
 | IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
 | Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
 | Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | non compilé |
-| Edge Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
 
 Ce sont les tailles sur disque. Sans aucun appareil, HotLoop occupe environ 10 Mo de RSS et PostgreSQL environ 12 Mo, et c'est le plancher, pas le chiffre réel : ce qu'un produit consomme avec des appareils interrogés dépend de ces appareils.
 
@@ -89,7 +89,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Appelez la release `hotloop`, quel que soit le produit. Le nom de la release est celui que portent le volume de la base de données, les Secrets et le Service, et le conserver est ce qui permet à un site de monter plus tard d'un produit (voir plus bas).
 
-Sur EmberNet, chacun est sa propre carte dans l'App Store : « HotLoop IoT », « HotLoop Edge », « HotLoop Gateway » et « HotLoop Edge Relay ». Un déploiement depuis la boutique intègre les étiquettes de locataire du tableau de bord dans tout ce que le chart génère, et Running Apps les affiche sous les noms `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` et `HotLoop-Edge-Relay`.
+Sur EmberNet, chacun est sa propre carte dans l'App Store : « HotLoop IoT », « HotLoop Edge », « HotLoop Gateway » et « HotLoop Relay ». Un déploiement depuis la boutique intègre les étiquettes de locataire du tableau de bord dans tout ce que le chart génère, et Running Apps les affiche sous les noms `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` et `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 
@@ -108,4 +108,4 @@ Faites d'abord une sauvegarde (`POST /api/backup`, voir [Sauvegardes et restaura
 
 ## Comment ils sont publiés
 
-Une seule étiquette `v` publie les quatre, donc IoT, Edge, le Gateway et l'Edge Relay partagent toujours la même version. Avant toute compilation, on vérifie que la version et l'image de chaque chart correspondent à l'étiquette, que chaque unité Quadlet d'application suit `:stable` avec un contrôle de santé, et que chaque unité de base de données correspond à son chart sans jamais être mise à jour automatiquement. Les charts IoT et Edge sont générés à partir du chart du Gateway, donc une correction apportée à l'un atteint les trois.
+Une seule étiquette `v` publie les quatre, donc IoT, Edge, le Gateway et le Relay partagent toujours la même version. Avant toute compilation, on vérifie que la version et l'image de chaque chart correspondent à l'étiquette, que chaque unité Quadlet d'application suit `:stable` avec un contrôle de santé, et que chaque unité de base de données correspond à son chart sans jamais être mise à jour automatiquement. Les charts IoT et Edge sont générés à partir du chart du Gateway, donc une correction apportée à l'un atteint les trois.

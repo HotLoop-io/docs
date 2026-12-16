@@ -15,7 +15,7 @@ sidebar:
 - **能送到手机上的通知:** 带 Acknowledge 按钮的 ntfy 和 Discord 机器人、Gotify,以及 Discord webhook,并用速率限制把一大波通知合并成一条摘要。
 - **对运行中的工厂有意义的修复:** 取消搁置(unshelve)可能清掉一条未确认的报警;OPC UA 订阅可能永远沉默,而会话仍显示已连接;一个不出声的 Modbus 设备最多要 15 分钟才被判定为掉线;失败的 webhook 会把自己的 URL 写进日志,而对 Discord 和 ntfy 来说,这个 URL 就是密码;恢复时按位置加载列;每次重新部署都会替换 OPC UA 服务器的证书,于是 Ignition 不再信任它;Discover tags 把每个 OPC UA 节点都导入成 float;Settings 画面列出了没有任何东西会读取的轮询变量。
 - **Ignition 8.3.9 可以读取我们的 OPC UA 服务器**,已端到端验证,服务器现在把制造商报告为 `HotLoop`。
-- **Edge Relay 随版本发布**,有自己的镜像和 chart,与 Gateway 同步更新。TimescaleDB 2.30.1,扩展现在会自行更新。
+- **Relay 随版本发布**,有自己的镜像和 chart,与 Gateway 同步更新。TimescaleDB 2.30.1,扩展现在会自行更新。
 
 ### API 变更
 

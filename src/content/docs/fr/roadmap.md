@@ -3,7 +3,7 @@ title: "Feuille de route HotLoop"
 description: "Ce que HotLoop core offre aujourd'hui et ce qu'il fera ensuite : pilotes, écrans Glass, Edge, gestion de parc et OPC UA PubSub."
 ---
 
-HotLoop core, c'est IoT, Edge, Gateway et Edge Relay : un seul code, une seule version, une seule publication pour les quatre. Tout ce qui figure sous Disponible aujourd'hui est dans la boîte. Ensuite, c'est ce que chaque élément fera à son arrivée.
+HotLoop core, c'est IoT, Edge, Gateway et Relay : un seul code, une seule version, une seule publication pour les quatre. Tout ce qui figure sous Disponible aujourd'hui est dans la boîte. Ensuite, c'est ce que chaque élément fera à son arrivée.
 
 Les autres gammes ont leur propre feuille de route : <a href="/fr/flow/roadmap/">Flow</a>, <a href="/fr/cascade/roadmap/">Cascade</a>, <a href="/fr/codesys/roadmap/">HotLoop for CODESYS</a> et <a href="/fr/transmitter/roadmap/">Transmitter</a>. La <a href="/fr/products/">gamme</a> les présente tous les huit côte à côte.
 
@@ -20,7 +20,7 @@ Les autres gammes ont leur propre feuille de route : <a href="/fr/flow/roadmap/"
 - **OPC UA PubSub.** S'abonner et publier en UADP, avec des messages signés et chiffrés, et à travers un routeur multicast.
 - **Interopérabilité avec Ignition.** OPC UA lu dans les deux sens avec Ignition 8.3.9 sur un canal sécurisé.
 - **Edge.** Un serveur OPC UA pour le SCADA que vous possédez déjà, et la publication Sparkplug avec stockage-retransmission qui garde l'usine en marche liaison coupée.
-- **Edge Relay et gestion de parc.** Un petit relais sans base de données ni écran, et une Gateway qui suit et commande chaque relais enregistré.
+- **Relay et gestion de parc.** Un petit relais sans base de données ni écran, et une Gateway qui suit et commande chaque relais enregistré.
 - **Accès pour les agents.** Plus de 170 outils pour qu'un agent lise l'usine et ne touche que ce que vous avez armé, par Safe writes.
 - **Safe updates et Safe writes.** Les boîtes suivent `:stable` et reviennent en arrière seules quand une mise à jour ne démarre pas, et chaque écriture passe par une seule porte avec une piste d'audit.
 

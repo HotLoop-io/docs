@@ -22,7 +22,7 @@ This release carries everything 4.23.0's notes list. Weather and energy, the web
 - **A picture card on a panel page fits its card** and no longer sets the row height.
 - **The database upgrade unit of a Quadlet install skips itself** when the volume has nothing to upgrade, because Podman 5.7 will not start a container with nothing to run, and the bundled database's name is fitted to the 52 characters a StatefulSet can have.
 - **The charts keep their credentials Secret on uninstall**, like the database's volume: a reinstall of the same name used to generate a new password the kept database refused. To start clean, delete the Secret by hand with the volume.
-- **The Kafka output waits** on the broker for a topic made a moment ago for as long as its connect allows, and the Edge Relay's documented outage queue figures are the measured ones (about two minutes at 2,000 readings a second).
+- **The Kafka output waits** on the broker for a topic made a moment ago for as long as its connect allows, and the Relay's documented outage queue figures are the measured ones (about two minutes at 2,000 readings a second).
 - Fixes found by the test suite: the OPC UA test users are hashed at bcrypt's lowest cost, so a login in the suite no longer outgrows what the test client waits on a slow runner (the server and its login are unchanged), the live feed forgets what it sent the moment its last page leaves, the OPC UA server says when its listener holds the port, and several tests no longer sleep for things that happen on their own time.
 
 ## Migrations
