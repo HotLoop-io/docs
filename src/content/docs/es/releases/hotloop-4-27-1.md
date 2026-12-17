@@ -5,4 +5,4 @@ sidebar:
   label: "4.27.1"
 ---
 
-La 4.27.1 es la compilación multiarquitectura de la 4.27.0. Es el mismo código. Está compilado para arm64 (y arm/v7 en Edge, IoT y Edge Relay) además de amd64. Todo lo de la 4.27.0 está incluido. Lea la [4.27.0](/es/releases/hotloop-4-27-0/) para saber qué cambió.
+La 4.27.1 es la compilación multiarquitectura de la 4.27.0. Es el mismo código. Está compilado para arm64 (y arm/v7 en Edge, IoT y Relay) además de amd64. Todo lo de la 4.27.0 está incluido. Lea la [4.27.0](/es/releases/hotloop-4-27-0/) para saber qué cambió.

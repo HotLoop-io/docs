@@ -12,7 +12,7 @@ Không Docker, và không có `podman run` lẻ loi từ một shell chết cùn
 | `iot/` | HotLoop IoT, kèm PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, kèm TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, kèm TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| thư mục này | HotLoop Edge Relay, không có cơ sở dữ liệu | `ghcr.io/hotloop-io/hotloop-edge-relay` |
+| thư mục này | HotLoop Relay, không có cơ sở dữ liệu | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [Trang sản phẩm](/vi/products/) cho biết bạn cần loại nào.
 
@@ -30,7 +30,7 @@ Mỗi thư mục có cùng các unit và một script:
 
 Ba secret của Podman giữ những gì không nên nằm trong tệp: `hotloop-db-password`, `hotloop-secret-key` (mã hóa mật khẩu thiết bị trong cơ sở dữ liệu; hãy giữ một bản sao ngoài máy) và `hotloop-admin-password-hash` (mã băm bcrypt của mật khẩu quản trị viên đầu tiên, không bao giờ là chính mật khẩu).
 
-**Podman 5.0 trở lên.** Raspberry Pi OS Bookworm đi kèm Podman 4.3, bản hoàn toàn không có Quadlet: hãy dùng Raspberry Pi OS Trixie (Podman 5.4) trở lên. Các bản cập nhật bên dưới đã chạy trên Podman 6.1.3; unit của Edge Relay, dùng cùng các khóa, chạy trên 4.9.3. Và hãy đặt volume cơ sở dữ liệu trên SSD USB, không phải thẻ SD. Lịch sử ghi suốt ngày, và thẻ SD chết chính vì điều đó.
+**Podman 5.0 trở lên.** Raspberry Pi OS Bookworm đi kèm Podman 4.3, bản hoàn toàn không có Quadlet: hãy dùng Raspberry Pi OS Trixie (Podman 5.4) trở lên. Các bản cập nhật bên dưới đã chạy trên Podman 6.1.3; unit của Relay, dùng cùng các khóa, chạy trên 4.9.3. Và hãy đặt volume cơ sở dữ liệu trên SSD USB, không phải thẻ SD. Lịch sử ghi suốt ngày, và thẻ SD chết chính vì điều đó.
 
 ### Vì sao mọi sản phẩm dùng cùng tên
 
@@ -98,27 +98,27 @@ PostgreSQL thuần trên Edge hoặc Gateway là unit TimescaleDB với `Environ
 
 `iot/sqlite/hotloop.container` và volume của nó đã được chạy không cần root trên Podman 4.9.3 dưới systemd (`systemctl --user`) từ các tệp đã commit, chỉ đổi tên, cổng, image (dựng từ cùng cây mã) và thư mục runtime mà trình quản lý người dùng cần. Unit lên khỏe, `/healthz` và `/readyz` trả 200, quản trị viên đăng nhập từ secret băm, `/api/status` trả lời, `hotloop.db`, `hotloop.db-wal` và `hotloop.db-shm` xuất hiện trên volume, và một lần khởi động lại không áp dụng migration nào và đăng nhập quản trị viên lại. Các unit `sqlite/` của Edge và Gateway là cùng một tệp ngoài image và giá trị lưu giữ mặc định, và đã được chạy dưới systemd với quyền root trên một Pi thật, trên phần cứng thật (2026-11-17).
 
-## Edge Relay
+## Relay
 
-- **`edge-relay-hold.conf`**: tùy chọn: giữ các bản cập nhật image cho đến khi người vận hành chấp thuận. Một drop-in của systemd, không thuộc bản cài mặc định.
-- **`edge-relay.container`**, chính dịch vụ. Các bước cài đặt đầy đủ nằm trong chú thích ở phần đầu của nó; hãy đọc trước khi sao chép bất cứ thứ gì.
-- **`edge-relay-data.volume`**, một volume Podman có tên cho hàng đợi chuyển tiếp, để các số đọc đang đệm sống sót qua lần khởi động lại container. Podman tự tạo nó lần đầu dịch vụ khởi động.
-- **`devices.example.json`**, điểm khởi đầu cho tệp thiết bị. Sao chép nó tới `/etc/edge-relay/devices.json` và sửa cho các thiết bị thực tế tại nhà máy này; định dạng đầy đủ nằm trong [tài liệu tham chiếu Edge Relay](/vi/edge-relay/reference/).
+- **`relay-hold.conf`**: tùy chọn: giữ các bản cập nhật image cho đến khi người vận hành chấp thuận. Một drop-in của systemd, không thuộc bản cài mặc định.
+- **`relay.container`**, chính dịch vụ. Các bước cài đặt đầy đủ nằm trong chú thích ở phần đầu của nó; hãy đọc trước khi sao chép bất cứ thứ gì.
+- **`relay-data.volume`**, một volume Podman có tên cho hàng đợi chuyển tiếp, để các số đọc đang đệm sống sót qua lần khởi động lại container. Podman tự tạo nó lần đầu dịch vụ khởi động.
+- **`devices.example.json`**, điểm khởi đầu cho tệp thiết bị. Sao chép nó tới `/etc/relay/devices.json` và sửa cho các thiết bị thực tế tại nhà máy này; định dạng đầy đủ nằm trong [tài liệu tham chiếu Relay](/vi/relay/reference/).
 
 ### Bắt đầu nhanh
 
 ```sh
-sudo mkdir -p /etc/containers/systemd /etc/edge-relay
-sudo cp edge-relay.container edge-relay-data.volume /etc/containers/systemd/
-sudo cp devices.example.json /etc/edge-relay/devices.json   # then edit it
-sudo "$EDITOR" /etc/containers/systemd/edge-relay.container  # broker, group, node
+sudo mkdir -p /etc/containers/systemd /etc/relay
+sudo cp relay.container relay-data.volume /etc/containers/systemd/
+sudo cp devices.example.json /etc/relay/devices.json   # then edit it
+sudo "$EDITOR" /etc/containers/systemd/relay.container  # broker, group, node
 
 # Skip this if the broker takes anonymous connections.
-printf '%s' 'your-broker-password' | sudo podman secret create edge-relay-broker-password -
+printf '%s' 'your-broker-password' | sudo podman secret create relay-broker-password -
 
 sudo systemctl daemon-reload
-sudo systemctl start edge-relay.service
-sudo systemctl status edge-relay.service
+sudo systemctl start relay.service
+sudo systemctl status relay.service
 curl localhost:8081/status
 ```
 
@@ -128,10 +128,10 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Nếu một image mới không qua được kiểm tra sức khỏe, Podman đặt lại image cũ. Danh sách đội thiết bị của Gateway hiển thị phiên bản và digest image của từng relay và ghi lại mọi thay đổi. Để giữ các bản cập nhật cho đến khi quản trị viên chấp thuận trên Gateway, hãy cài `edge-relay-hold.conf` như chú thích ở đầu tệp đó nói và tắt bộ hẹn giờ. Mọi việc điều này làm, và những gì nó không làm được, nằm trong [tài liệu tham chiếu Edge Relay](/vi/edge-relay/reference/#cập-nhật-một-relay).
+Nếu một image mới không qua được kiểm tra sức khỏe, Podman đặt lại image cũ. Danh sách đội thiết bị của Gateway hiển thị phiên bản và digest image của từng relay và ghi lại mọi thay đổi. Để giữ các bản cập nhật cho đến khi quản trị viên chấp thuận trên Gateway, hãy cài `relay-hold.conf` như chú thích ở đầu tệp đó nói và tắt bộ hẹn giờ. Mọi việc điều này làm, và những gì nó không làm được, nằm trong [tài liệu tham chiếu Relay](/vi/relay/reference/#cập-nhật-một-relay).
 
-Để áp dụng thay đổi của tệp cục bộ: sửa nó, rồi chạy `sudo systemctl restart edge-relay.service`. Relay đọc tệp đó khi khởi động và không theo dõi nó.
+Để áp dụng thay đổi của tệp cục bộ: sửa nó, rồi chạy `sudo systemctl restart relay.service`. Relay đọc tệp đó khi khởi động và không theo dõi nó.
 
-Tệp thiết bị do Gateway đẩy xuống không cần gì trong số đó: nó áp dụng ngay, không cần khởi động lại. Nó không thể ghi vào `/etc/edge-relay/devices.json` (được gắn `:ro` trên root chỉ đọc), nên nó nằm trên volume dữ liệu là `/data/pushed-devices.json`, và khi nó còn tồn tại, đó là tệp relay chạy và khởi động từ. Các chỉnh sửa của bạn với tệp cục bộ nằm không dùng cho đến khi bạn xóa bản đẩy: `DELETE /api/fleet/{id}/config` trên Gateway khi relay đang chạy, và nó chuyển về tệp cục bộ ngay. Journal cho biết nó đang dùng tệp nào, nên hãy kiểm tra ở đó trước khi nghi ngờ JSON của bạn.
+Tệp thiết bị do Gateway đẩy xuống không cần gì trong số đó: nó áp dụng ngay, không cần khởi động lại. Nó không thể ghi vào `/etc/relay/devices.json` (được gắn `:ro` trên root chỉ đọc), nên nó nằm trên volume dữ liệu là `/data/pushed-devices.json`, và khi nó còn tồn tại, đó là tệp relay chạy và khởi động từ. Các chỉnh sửa của bạn với tệp cục bộ nằm không dùng cho đến khi bạn xóa bản đẩy: `DELETE /api/fleet/{id}/config` trên Gateway khi relay đang chạy, và nó chuyển về tệp cục bộ ngay. Journal cho biết nó đang dùng tệp nào, nên hãy kiểm tra ở đó trước khi nghi ngờ JSON của bạn.
 
 Đã kiểm chứng với tệp nhị phân `quadlet` thật (`/usr/libexec/podman/quadlet -dryrun` của `podman-5.8.6`): cả hai unit được phân tích sạch và tạo ra lệnh `podman run` như mong đợi, với phụ thuộc volume và secret được nối tự động.

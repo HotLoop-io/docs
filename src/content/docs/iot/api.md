@@ -210,7 +210,7 @@ feature answers 400 with an error naming the variable:
 
 ### Not in this product
 
-HotLoop ships as IoT, Edge, Gateway, and Edge Relay out of one codebase, and a feature a
+HotLoop ships as IoT, Edge, Gateway, and Relay out of one codebase, and a feature a
 product doesn't have isn't switched off, it isn't in the binary. On IoT, Edge, and Gateway its routes still answer, after the same permission check, with a 404 that says so and
 names both ends, so a script can tell "wrong box" from "wrong URL":
 
@@ -3290,10 +3290,10 @@ restarting a relay drops its data until it is back.
 Approves the image update a relay is holding for. Publishes `Node Control/Update`.
 `{"status":"update approved"}`. Admin-only: the relay exits and its supervisor
 starts whatever image it follows, so it drops its data for the moment that takes.
-It only does something to a relay set to `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`;
+It only does something to a relay set to `HOTLOOP_RELAY_UPDATE_MODE=approve`;
 any other relay logs that it ignored it. The request names no image: there is
 nothing to put one in, which is the point. See
-[Edge Relay reference](/edge-relay/reference/#updating-a-relay).
+[Relay reference](/relay/reference/#updating-a-relay).
 
 ### `POST /api/fleet/{id}/config`
 
@@ -3315,7 +3315,7 @@ to its local device file live. No body. `{"status":"config push cleared"}`,
 `404` for an unknown member, `503` when the Gateway isn't connected to the
 broker. Admin-only, like pushing. It doesn't restart anything. Send it while
 the relay is online: an offline relay never hears it. See
-[Edge Relay reference](/edge-relay/reference/#where-a-pushed-file-lives-and-which-file-wins).
+[Relay reference](/relay/reference/#where-a-pushed-file-lives-and-which-file-wins).
 
 ## Notifications
 

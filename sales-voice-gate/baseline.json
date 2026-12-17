@@ -74,15 +74,15 @@
   "codesys/where-it-stands": {
     "SentenceLength": 5
   },
-  "edge-relay/install": {
+  "relay/install": {
     "Grade": 1,
     "SentenceLength": 37
   },
-  "edge-relay/overview": {
+  "relay/overview": {
     "Grade": 1,
     "SentenceLength": 23
   },
-  "edge-relay/reference": {
+  "relay/reference": {
     "Grade": 1,
     "SentenceLength": 107
   },

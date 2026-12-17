@@ -13,7 +13,7 @@ EmberNet दस्तावेज़ों में यह कहाँ है:
 - [App Store का सारांश](https://docs.embernet.ai/docs/app-store/overview)
 - [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
 - [EmberNet पर HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet पर HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet पर HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 

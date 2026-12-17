@@ -1,6 +1,6 @@
 ---
 title: "توثيق HotLoop"
-description: "توثيق جميع منتجات HotLoop: IoT وEdge وGateway وEdge Relay وFlow وCascade وHotLoop for CODESYS وTransmitter، مع طريقة تثبيتها وإعدادها واستخدامها."
+description: "توثيق جميع منتجات HotLoop: IoT وEdge وGateway وRelay وFlow وCascade وHotLoop for CODESYS وTransmitter، مع طريقة تثبيتها وإعدادها واستخدامها."
 template: splash
 editUrl: false
 hero:
@@ -23,7 +23,7 @@ import LatestReleases from '../../../components/LatestReleases.astro';
 
 ## العائلة
 
-HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو مع الموقع (IoT وEdge وGateway وEdge Relay)، إضافة إلى Flow لربط المنطق، وCascade لسير العمل، وHotLoop for CODESYS لشاشة وحدة PLC نفسها، وTransmitter لإخراج قيم وحدة PLC إلى الشبكة. تصدر على خمسة خطوط إصدار، فلكل خط إصداره الخاص. يعرض كل قسم في الشريط الجانبي ما يشحنه ذلك المنتج فقط، ويشير المنتج الأكبر إلى الصفحات التي يرثها من الأصغر.
+HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو مع الموقع (IoT وEdge وGateway وRelay)، إضافة إلى Flow لربط المنطق، وCascade لسير العمل، وHotLoop for CODESYS لشاشة وحدة PLC نفسها، وTransmitter لإخراج قيم وحدة PLC إلى الشبكة. تصدر على خمسة خطوط إصدار، فلكل خط إصداره الخاص. يعرض كل قسم في الشريط الجانبي ما يشحنه ذلك المنتج فقط، ويشير المنتج الأكبر إلى الصفحات التي يرثها من الأصغر.
 
 <ProductPicker />
 
@@ -37,7 +37,7 @@ HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو م�
   <LinkCard title="ربط المواقع" description="إدارة الأسطول وتجميعات متعددة المواقع وتقارير مجدولة." href="/ar/gateway/overview/" />
   <LinkCard title="ربط المنطق في Flow" description="شغّل تدفقات Node-RED لديك على بيئة تشغيل Go." href="/ar/flow/quick-start/" />
   <LinkCard title="أتمتة سير العمل التجاري في Cascade" description="تتحول الإنذارات والجداول الزمنية إلى سير عمل بنقاط تحقق." href="/ar/cascade/running/" />
-  <LinkCard title="التمرير من جهاز صغير" description="اقرأ ومرّر عبر Sparkplug B وخزّن مؤقتًا عند انقطاع الوصلة." href="/ar/edge-relay/overview/" />
+  <LinkCard title="التمرير من جهاز صغير" description="اقرأ ومرّر عبر Sparkplug B وخزّن مؤقتًا عند انقطاع الوصلة." href="/ar/relay/overview/" />
   <LinkCard title="وضع شاشات على وحدة PLC من CODESYS" description="شاشات وإنذارات وسجل بجانب بيئة التشغيل، دون تثبيت أي شيء داخل CODESYS." href="/ar/codesys/overview/" />
   <LinkCard title="النشر من داخل وحدة PLC" description="OPC UA PubSub عبر UDP من مكتبة CODESYS في مشروعك." href="/ar/transmitter/overview/" />
 </CardGrid>
@@ -57,5 +57,5 @@ HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو م�
 - [تثبيت HotLoop](/ar/install/)، طريقا الدخول: Helm على k3s، أو Podman Quadlet على جهاز.
 - [بوابة الكتابة](/ar/gateway/write-gate/)، الصفحة التي يجب قراءتها قبل أن يرى مصنع حقيقي أي شيء من هذا.
 - [التحديث التلقائي لـ :stable](/ar/install/auto-update/)، ماذا يفعل الجهاز حين لا يبدأ إصدار.
-- إلى أين يتجه كل منتج: [خارطة طريق HotLoop](/ar/roadmap/) لـ IoT وEdge وGateway وEdge Relay، و[خارطة طريق Flow](/ar/flow/roadmap/)، و[خارطة طريق Cascade](/ar/cascade/roadmap/)، و[خارطة طريق HotLoop for CODESYS](/ar/codesys/roadmap/)، و[خارطة طريق Transmitter](/ar/transmitter/roadmap/).
+- إلى أين يتجه كل منتج: [خارطة طريق HotLoop](/ar/roadmap/) لـ IoT وEdge وGateway وRelay، و[خارطة طريق Flow](/ar/flow/roadmap/)، و[خارطة طريق Cascade](/ar/cascade/roadmap/)، و[خارطة طريق HotLoop for CODESYS](/ar/codesys/roadmap/)، و[خارطة طريق Transmitter](/ar/transmitter/roadmap/).
 - [استخدام HotLoop في الأعمال](/ar/business/)، إذا كان الجهاز ملكًا لشركة.

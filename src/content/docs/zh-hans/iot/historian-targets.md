@@ -7,7 +7,7 @@ HotLoop 保存自己的历史记录，这一点不会变。但工厂本来就有
 
 内置历史库保存的每一条读数都会发往每一个目标：同样的读数，经过同样的死区，带着同样的质量。不多也不少。从目标画出的趋势和在 HotLoop 里画出的趋势一致，因为它们是同样的行。
 
-目标在 HotLoop IoT、Edge 和 Gateway 中提供。Edge Relay 不提供：它没有自己的历史可用来让目标追平，而中继的全部工作就是把读数送到 Gateway，由 Gateway 写到任何地方。
+目标在 HotLoop IoT、Edge 和 Gateway 中提供。Relay 不提供：它没有自己的历史可用来让目标追平，而中继的全部工作就是把读数送到 Gateway，由 Gateway 写到任何地方。
 
 HotLoop 可以写入的数据库：
 

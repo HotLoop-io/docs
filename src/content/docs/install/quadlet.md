@@ -18,7 +18,7 @@ no user logged in, restart on failure, log to journald.
 | `iot/` | HotLoop IoT, with PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, with TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, with TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| this directory | HotLoop Edge Relay, no database | `ghcr.io/hotloop-io/hotloop-edge-relay` |
+| this directory | HotLoop Relay, no database | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [the products page](/products/) says which one you want.
 
@@ -56,7 +56,7 @@ bcrypt hash of the first admin's password, never the password).
 
 **Podman 5.0 or newer.** Raspberry Pi OS Bookworm ships Podman 4.3, which has
 no Quadlet at all: use Raspberry Pi OS Trixie (Podman 5.4) or newer. The
-updates below were run on Podman 6.1.3; the Edge Relay's unit, which shares the
+updates below were run on Podman 6.1.3; the Relay's unit, which shares the
 same keys, on 4.9.3. And put the database volume on a USB SSD, not the SD card.
 History writes all day, and SD cards die of exactly that.
 
@@ -180,34 +180,34 @@ and a restart applied no migrations and logged the admin in again. Edge and
 Gateway `sqlite/` units are the same file apart from the image and the
 retention default, and have been run under systemd as root on a real Pi, on bare metal (2026-11-17).
 
-## Edge Relay
+## Relay
 
-- **`edge-relay-hold.conf`**: opt-in: hold image updates until an operator
+- **`relay-hold.conf`**: opt-in: hold image updates until an operator
   approves them. A systemd drop-in, not part of a default install.
-- **`edge-relay.container`**, the service itself. Full install steps are in
+- **`relay.container`**, the service itself. Full install steps are in
   its own header comment; read it before copying anything.
-- **`edge-relay-data.volume`**, a named Podman volume for the forward
+- **`relay-data.volume`**, a named Podman volume for the forward
   queue, so buffered readings survive a container restart. Podman creates it
   automatically the first time the service starts.
 - **`devices.example.json`**, a starting point for the device file. Copy it
-  to `/etc/edge-relay/devices.json` and edit it for the actual devices at
-  this site, see [the Edge Relay reference](/edge-relay/reference/) for the
+  to `/etc/relay/devices.json` and edit it for the actual devices at
+  this site, see [the Relay reference](/relay/reference/) for the
   full format.
 
 ### Quick start
 
 ```sh
-sudo mkdir -p /etc/containers/systemd /etc/edge-relay
-sudo cp edge-relay.container edge-relay-data.volume /etc/containers/systemd/
-sudo cp devices.example.json /etc/edge-relay/devices.json   # then edit it
-sudo "$EDITOR" /etc/containers/systemd/edge-relay.container  # broker, group, node
+sudo mkdir -p /etc/containers/systemd /etc/relay
+sudo cp relay.container relay-data.volume /etc/containers/systemd/
+sudo cp devices.example.json /etc/relay/devices.json   # then edit it
+sudo "$EDITOR" /etc/containers/systemd/relay.container  # broker, group, node
 
 # Skip this if the broker takes anonymous connections.
-printf '%s' 'your-broker-password' | sudo podman secret create edge-relay-broker-password -
+printf '%s' 'your-broker-password' | sudo podman secret create relay-broker-password -
 
 sudo systemctl daemon-reload
-sudo systemctl start edge-relay.service
-sudo systemctl status edge-relay.service
+sudo systemctl start relay.service
+sudo systemctl status relay.service
 curl localhost:8081/status
 ```
 
@@ -221,16 +221,16 @@ sudo systemctl enable --now podman-auto-update.timer
 If a new image can't pass its healthcheck, Podman puts the old one back. The
 Gateway's fleet list shows each relay's version and image digest and logs every
 change. To hold updates until an admin approves them on the Gateway, install
-`edge-relay-hold.conf` as the comment at the top of that file says, and turn the
+`relay-hold.conf` as the comment at the top of that file says, and turn the
 timer off. Everything this does, and what it can't, is in
-[the Edge Relay reference](/edge-relay/reference/#updating-a-relay).
+[the Relay reference](/relay/reference/#updating-a-relay).
 
 To pick up a change to the local file: edit it, then
-`sudo systemctl restart edge-relay.service`. The relay reads that file at boot
+`sudo systemctl restart relay.service`. The relay reads that file at boot
 and doesn't watch it.
 
 A device file the Gateway pushes doesn't need any of that: it applies live,
-without a restart. It can't be written to `/etc/edge-relay/devices.json`
+without a restart. It can't be written to `/etc/relay/devices.json`
 (that's mounted `:ro` on a read-only root), so it goes on the data volume as
 `/data/pushed-devices.json`, and while that exists it's what the relay runs
 and boots from. Your edits to the local file sit there unused until you clear

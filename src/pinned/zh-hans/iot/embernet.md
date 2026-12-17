@@ -13,7 +13,7 @@ HotLoop IoT 是自动化的基础，小到可以在 Raspberry Pi 上运行。Emb
 - [App Store 概览](https://docs.embernet.ai/docs/app-store/overview)
 - [EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
 - [EmberNet 上的 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet 上的 HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet 上的 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [在企业中使用 HotLoop](/zh-hans/business/)介绍许可方式和联系我们的方法。
 

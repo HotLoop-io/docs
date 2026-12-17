@@ -83,7 +83,7 @@ Các lớp thiết bị được chuyển sang thực thể, nên liên kết c�
 
 Chỉ các thiết bị đã adopt mới có tag. Một switch mà ai đó cắm vào nhưng chưa ai adopt thì chưa thuộc mạng của nhà máy. Một điểm mà bảng điều khiển không báo cáo sẽ đọc ở trạng thái xấu, không bao giờ là số không bịa ra: switch không báo cáo công suất PoE có các tag `poe_w` đọc xấu.
 
-Edge Relay cũng có thể thăm dò bảng điều khiển. Nó đọc các tag mà tệp thiết bị của nó khai báo và không thêm tag nào, vì không có nơi để lưu.
+Relay cũng có thể thăm dò bảng điều khiển. Nó đọc các tag mà tệp thiết bị của nó khai báo và không thêm tag nào, vì không có nơi để lưu.
 
 ## Lệnh
 

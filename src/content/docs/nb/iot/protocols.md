@@ -209,7 +209,7 @@ Bare det 8.3-serveren tilbyr rett ut av boksen ble prøvd i denne retningen: `Ba
 
 **Den andre retningen er også verifisert: Ignition 8.3.9 sin OPC UA-klient leser HotLoops OPC UA-server**, pålogget som en HotLoop-seer, over hver sikkerhetspolicy og modus Ignition tilbyr. Oppsettet, sertifikattilliten begge veier, fallgruvene og policymatrisen står i [OPC UA-server](/nb/edge/opc-ua-server/#ignition-83-som-klient). Den fant to HotLoop-feil, begge rettet: serveren laget et nytt sertifikat hver gang containeren ble gjenopprettet, noe som brøt Ignitions tillit etter hver oppgradering, og Oppdag tagger deklarerte hver tag som float, så en teksttag nådde Ignition som `Bad_TypeMismatch` (ovenfor).
 
-Neste: HotLoops Sparkplug-kantnode og Edge Relay skal kjøre mot Ignitions MQTT Engine.
+Neste: HotLoops Sparkplug-kantnode og Relay skal kjøre mot Ignitions MQTT Engine.
 
 ### OPC UA PubSub (UADP)
 
@@ -674,7 +674,7 @@ Hver driver som leverer et allerede dekodet tall sjekker den samme listen: S7com
 
 ### Hvor det bor
 
-På taggen, lagret med den. Gjennom API-et er det `noData`-listen på `POST /api/tags` (se [HTTP-API-et](/nb/iot/api/#post-apitags)), i redigereren er det boksen ovenfor, og i en Edge Relay er det den samme JSON-en i enhetsfilens tag (se [Edge Relay-referanse](/nb/edge-relay/reference/)). Å lagre taggen laster den kjørende enheten på nytt, så en endring trer i kraft ved neste polling og ingenting startes på nytt for hånd. En ny oppdagelse lar en tags liste være i fred.
+På taggen, lagret med den. Gjennom API-et er det `noData`-listen på `POST /api/tags` (se [HTTP-API-et](/nb/iot/api/#post-apitags)), i redigereren er det boksen ovenfor, og i en Relay er det den samme JSON-en i enhetsfilens tag (se [Relay-referanse](/nb/relay/reference/)). Å lagre taggen laster den kjørende enheten på nytt, så en endring trer i kraft ved neste polling og ingenting startes på nytt for hånd. En ny oppdagelse lar en tags liste være i fred.
 
 ## Kvalitet
 

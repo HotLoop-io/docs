@@ -1,11 +1,11 @@
 ---
 title: "Utgivelsesnotater for HotLoop core"
-description: "Ett sett utgivelsesnotater for HotLoop IoT, Edge, Gateway og Edge Relay, som kommer fra én tagg på én versjon, nyeste utgivelse først."
+description: "Ett sett utgivelsesnotater for HotLoop IoT, Edge, Gateway og Relay, som kommer fra én tagg på én versjon, nyeste utgivelse først."
 sidebar:
   label: "Alle core-utgivelser"
 ---
 
-HotLoop IoT, Edge, Gateway og Edge Relay er én kodebase og kommer sammen fra én tagg, så det finnes ett sett utgivelsesnotater for alle fire, og dette er det. Den nyeste er 4.27.1. De samme notatene står på [hotloop.io](https://hotloop.io/releases/core/), med datoen hver kom ut. Flow, Cascade, HotLoop for CODESYS og Transmitter har sine egne, i [indeksen over utgivelsesnotater](/nb/releases/).
+HotLoop IoT, Edge, Gateway og Relay er én kodebase og kommer sammen fra én tagg, så det finnes ett sett utgivelsesnotater for alle fire, og dette er det. Den nyeste er 4.27.1. De samme notatene står på [hotloop.io](https://hotloop.io/releases/core/), med datoen hver kom ut. Flow, Cascade, HotLoop for CODESYS og Transmitter har sine egne, i [indeksen over utgivelsesnotater](/nb/releases/).
 
 Hver utgivelse har sin egen side, skrevet dagen den kom ut. Et notat merket «kommer i neste utgivelse» beskriver en utgivelse som ikke er ute ennå, så ingenting i det er i det du har installert.
 

@@ -3,9 +3,9 @@ title: "Sản phẩm HotLoop: tám trên năm dòng"
 description: "Tám sản phẩm trên năm dòng phát hành: mỗi sản phẩm lõi có gì, chạy cơ sở dữ liệu nào, cài đặt ra sao và nâng một địa điểm lên sản phẩm lớn hơn như thế nào."
 ---
 
-HotLoop gồm tám sản phẩm cho nhà máy: bốn sản phẩm lớn lên cùng một địa điểm (IoT, Edge, Gateway và Edge Relay), cùng Flow để nối logic, Cascade cho quy trình công việc, HotLoop for CODESYS cho màn hình riêng của PLC và Transmitter để đưa giá trị của PLC lên mạng.
+HotLoop gồm tám sản phẩm cho nhà máy: bốn sản phẩm lớn lên cùng một địa điểm (IoT, Edge, Gateway và Relay), cùng Flow để nối logic, Cascade cho quy trình công việc, HotLoop for CODESYS cho màn hình riêng của PLC và Transmitter để đưa giá trị của PLC lên mạng.
 
-Chúng được phát hành trên năm dòng phiên bản. **HotLoop core** gồm IoT, Edge, Gateway và Edge Relay: bốn sản phẩm, một mã nguồn, một thẻ. Mỗi bản phát hành core đưa cả bốn ra cùng lúc, cùng số phiên bản, mỗi sản phẩm có image, chart Helm và các đơn vị Podman Quadlet riêng. Hãy chọn sản phẩm hợp với thiết bị. Mọi sản phẩm đều nói được mọi giao thức HotLoop có, nên bạn không bao giờ phải lên sản phẩm lớn hơn chỉ để đọc chiếc PLC trên bàn thử. Chức năng mới là thứ phân biệt chúng. Giao thức thì không.
+Chúng được phát hành trên năm dòng phiên bản. **HotLoop core** gồm IoT, Edge, Gateway và Relay: bốn sản phẩm, một mã nguồn, một thẻ. Mỗi bản phát hành core đưa cả bốn ra cùng lúc, cùng số phiên bản, mỗi sản phẩm có image, chart Helm và các đơn vị Podman Quadlet riêng. Hãy chọn sản phẩm hợp với thiết bị. Mọi sản phẩm đều nói được mọi giao thức HotLoop có, nên bạn không bao giờ phải lên sản phẩm lớn hơn chỉ để đọc chiếc PLC trên bàn thử. Chức năng mới là thứ phân biệt chúng. Giao thức thì không.
 
 **Flow**, **Cascade**, **HotLoop for CODESYS** và **Transmitter** là các dòng riêng với phiên bản riêng, nên một bản phát hành Flow không bao giờ làm core thay đổi, và ngược lại. Mọi thứ bên dưới bảng đều nói về core. Đây là điểm bắt đầu của từng sản phẩm trong tám sản phẩm:
 
@@ -14,7 +14,7 @@ Chúng được phát hành trên năm dòng phiên bản. **HotLoop core** gồ
 | **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Tài liệu</a> | <a href="/iot/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
 | **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Tài liệu</a> | <a href="/edge/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
 | **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Tài liệu</a> | <a href="/gateway/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">Tài liệu</a> | <a href="/edge-relay/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Tài liệu</a> | <a href="/relay/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Tài liệu</a> | <a href="/flow/install/">Cài đặt</a> | <a href="/releases/#hotloop-flow">Ghi chú</a> | <a href="/flow/roadmap/">Lộ trình</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Tài liệu</a> | <a href="/cascade/running/">Cài đặt</a> | <a href="/releases/#hotloop-cascade">Ghi chú</a> | <a href="/cascade/roadmap/">Lộ trình</a> |
 | **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Tài liệu</a> | <a href="/codesys/install/">Cài đặt</a> | <a href="/releases/codesys-0-3-10/">Ghi chú</a> | <a href="/codesys/roadmap/">Lộ trình</a> |
@@ -22,15 +22,15 @@ Chúng được phát hành trên năm dòng phiên bản. **HotLoop core** gồ
 
 Bảng sau so sánh bốn sản phẩm của core.
 
-| <span class="sr-only">Chi tiết</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
+| <span class="sr-only">Chi tiết</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
 | Dùng để làm gì | Nền tảng tự động hóa. Một Pi, một NUC, một hộp trong tủ | Một hộp cạnh máy, vẫn chạy khi đường lên trên bị đứt | Bộ não của địa điểm | Thăm dò, chuyển tiếp, trụ vững. Không cơ sở dữ liệu, không giao diện |
 | Thực thể, tự động hóa, trợ thủ, script, công thức, bản mẫu, màn hình Glass, nhật ký, thông báo, MCP, MQTT có khám phá, báo động ISA-18.2, sao lưu và mọi trình điều khiển | có | có | có | chỉ trình điều khiển |
 | Máy chủ OPC UA, xuất bản Sparkplug ở rìa có lưu rồi chuyển tiếp | | có | có | chỉ xuất bản |
 | Đội thiết bị, nhiều địa điểm, báo cáo theo lịch | | | có | |
-| Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |
-| Chart | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-edge-relay` |
-| Đơn vị Quadlet | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/edge-relay.container` |
+| Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-relay` |
+| Chart | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-relay` |
+| Đơn vị Quadlet | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/relay.container` |
 | Đơn vị Quadlet trên SQLite | `deploy/quadlet/iot/sqlite/` | `deploy/quadlet/edge/sqlite/` | `deploy/quadlet/gateway/sqlite/` | không có |
 | `database.type` trong chart | `postgresql` (mặc định), `sqlite` | `timescaledb` (mặc định), `postgresql`, `sqlite` | `timescaledb` (mặc định), `postgresql`, `sqlite` | không có |
 | Kiến trúc | amd64, arm64, arm/v7 | amd64, arm64, arm/v7 | amd64, arm64 | amd64, arm64, arm/v7 |
@@ -58,7 +58,7 @@ Vì vậy một sản phẩm nhỏ hơn trả lời thẳng về những gì nó
 - **Một Pi, ổ cắm thông minh, vài cảm biến, một broker MQTT đầy Tasmota và Zigbee2MQTT, hoặc một PLC trên bàn thử:** IoT. Đây là image nhỏ nhất (khoảng 29 MB trên arm) và image PostgreSQL thường chỉ bằng một phần sáu image TimescaleDB, mà trên thẻ SD thì đó là con số quan trọng.
 - **Một hộp bắt vít cạnh một dây chuyền, cấp dữ liệu cho SCADA qua OPC UA hoặc xuất bản lên trên qua Sparkplug và chịu được lúc đường lên trên bị đứt:** Edge.
 - **Địa điểm: mọi dây chuyền, báo cáo gửi email theo lịch, các edge relay báo về, nhiều hơn một địa điểm trên một màn hình:** Gateway.
-- **Một hộp chỉ cần thăm dò và chuyển tiếp, không có cơ sở dữ liệu phải chăm:** Edge Relay. Xem [tài liệu tham chiếu Edge Relay](/vi/edge-relay/reference/).
+- **Một hộp chỉ cần thăm dò và chuyển tiếp, không có cơ sở dữ liệu phải chăm:** Relay. Xem [tài liệu tham chiếu Relay](/vi/relay/reference/).
 
 ## Kích thước
 
@@ -69,7 +69,7 @@ Image là tệp nhị phân cộng khoảng 3 MB cơ sở.
 | IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
 | Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
 | Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | không dựng |
-| Edge Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
 
 Đây là kích thước trên ổ đĩa. Khi chưa có thiết bị nào, HotLoop chiếm khoảng 10 MB RSS và PostgreSQL khoảng 12 MB, và đó là mức sàn, không phải con số thực: mức một sản phẩm dùng khi có thiết bị được thăm dò phụ thuộc vào các thiết bị đó.
 
@@ -89,7 +89,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Hãy đặt tên bản phát hành là `hotloop`, bất kể sản phẩm nào. Tên bản phát hành là tên mà ổ lưu trữ của cơ sở dữ liệu, các Secret và Service được đặt theo, và giữ nguyên nó là điều cho phép một địa điểm sau này nâng lên sản phẩm lớn hơn (xem bên dưới).
 
-Trên EmberNet, mỗi sản phẩm là một thẻ riêng trong App Store: "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway" và "HotLoop Edge Relay". Một lần triển khai từ cửa hàng gắn các nhãn tenant của bảng điều khiển vào mọi thứ chart tạo ra, và Running Apps hiển thị chúng là `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` và `HotLoop-Edge-Relay`.
+Trên EmberNet, mỗi sản phẩm là một thẻ riêng trong App Store: "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway" và "HotLoop Relay". Một lần triển khai từ cửa hàng gắn các nhãn tenant của bảng điều khiển vào mọi thứ chart tạo ra, và Running Apps hiển thị chúng là `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` và `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 
@@ -108,4 +108,4 @@ Hãy sao lưu trước (`POST /api/backup`, xem [Sao lưu và khôi phục](/vi/
 
 ## Cách chúng được phát hành
 
-Một thẻ `v` phát hành cả bốn, nên IoT, Edge, Gateway và Edge Relay luôn chung một phiên bản. Trước khi dựng bất cứ thứ gì, hệ thống kiểm tra phiên bản và image của mọi chart khớp với thẻ, mọi đơn vị ứng dụng Quadlet theo `:stable` kèm kiểm tra sức khỏe, và mọi đơn vị cơ sở dữ liệu khớp với chart của nó và không bao giờ tự cập nhật. Chart IoT và Edge được tạo từ chart Gateway, nên một bản sửa ở một nơi đến được cả ba.
+Một thẻ `v` phát hành cả bốn, nên IoT, Edge, Gateway và Relay luôn chung một phiên bản. Trước khi dựng bất cứ thứ gì, hệ thống kiểm tra phiên bản và image của mọi chart khớp với thẻ, mọi đơn vị ứng dụng Quadlet theo `:stable` kèm kiểm tra sức khỏe, và mọi đơn vị cơ sở dữ liệu khớp với chart của nó và không bao giờ tự cập nhật. Chart IoT và Edge được tạo từ chart Gateway, nên một bản sửa ở một nơi đến được cả ba.

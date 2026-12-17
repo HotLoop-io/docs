@@ -7,7 +7,7 @@ description: "HotLoop core, Flow, Cascade, HotLoop for CODESYS, Transmitter의 �
 
 ## HotLoop core
 
-IoT, Edge, Gateway, Edge Relay는 하나의 태그에서 함께 나오므로 [하나의 릴리스 노트](/ko/releases/core/)를 공유합니다.
+IoT, Edge, Gateway, Relay는 하나의 태그에서 함께 나오므로 [하나의 릴리스 노트](/ko/releases/core/)를 공유합니다.
 
 - [core 4.27.1 릴리스 노트](/ko/releases/hotloop-4-27-1/)
 - [core 4.27.0 릴리스 노트](/ko/releases/hotloop-4-27-0/)

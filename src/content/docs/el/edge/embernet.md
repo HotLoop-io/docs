@@ -15,7 +15,7 @@ editUrl: false
 - [Επισκόπηση του App Store](https://docs.embernet.ai/docs/app-store/overview)
 - [Το HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
 - [Το HotLoop IoT στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [Το HotLoop Edge Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [Το HotLoop Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [Το FUXA στο EmberNet](https://docs.embernet.ai/docs/app-store/fuxa)
 - [Το HotLoop for CODESYS στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
 

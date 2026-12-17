@@ -5,7 +5,7 @@ description: "Esportate una schermata Glass in un file e importatela in un'altra
 
 Una schermata è del cliente, e viaggia come file. Esportate una schermata Glass da un'installazione, importatela in un'altra, e nulla di essa vive nel codice di HotLoop: né il layout, né i nomi dei tag, né il testo. Lo stesso file funziona in HotLoop IoT, Edge e Gateway, perché eseguono un unico insieme di schermate Glass ([HotLoop Glass](/it/iot/dashboards/)).
 
-Edge Relay non ha interfaccia né schermate. Le schermate Glass di Flow fanno parte dei suoi flussi, che hanno i propri Importa ed Esporta. Per HotLoop for CODESYS le schermate sono quelle di Edge.
+Relay non ha interfaccia né schermate. Le schermate Glass di Flow fanno parte dei suoi flussi, che hanno i propri Importa ed Esporta. Per HotLoop for CODESYS le schermate sono quelle di Edge.
 
 ## Come si usa
 

@@ -13,7 +13,7 @@ EmberNet ドキュメントでの掲載場所です。
 - [App Store 概要](https://docs.embernet.ai/docs/app-store/overview)
 - [EmberNet の HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
 - [EmberNet の HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet の HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet の HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet の FUXA](https://docs.embernet.ai/docs/app-store/fuxa)
 - [EmberNet の HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
 

@@ -319,9 +319,9 @@ Mật khẩu được niêm phong bằng khóa thông tin xác thực thiết b�
 
 Đổi một broker và bộ lắng nghe cùng mọi thiết bị từ nó kết nối lại với cài đặt mới. Tắt một cái và các thiết bị của nó vẫn còn, đọc xấu và nói rằng broker của chúng không chạy ở đây. Gỡ một broker kéo theo hộp thư đến của nó, và bị từ chối, nêu tên chúng, trong khi các thiết bị mà ai đó đã chấp nhận từ nó vẫn tồn tại.
 
-## Trên một Edge Relay
+## Trên một Relay
 
-Một Edge Relay cũng khám phá, bằng cùng mã, nhưng nó không có cơ sở dữ liệu để giữ một quyết định và không có màn hình để đưa ra quyết định. Vì vậy nó lấy bất cứ thứ gì nó nghe thấy, đọc và chuyển tiếp qua Sparkplug, và không có gì nó tìm thấy có thể được kích hoạt: các tag của nó chỉ đọc như mọi tag đã phát hiện, các thiết bị của nó không bao giờ được chấp nhận, và relay không có đường ghi nào cả. Hãy nêu tên các broker trong tệp thiết bị của nó; xem [tham chiếu Edge Relay](/vi/edge-relay/reference/#khám-phá-41810). Một thiết bị bạn có thể ra lệnh đến đó bằng đường khác: được chấp nhận và kích hoạt trên một Gateway, trong một tệp mà nó đẩy xuống. Nó quên những gì đã nghe khi dừng, và nghe lại từ broker.
+Một Relay cũng khám phá, bằng cùng mã, nhưng nó không có cơ sở dữ liệu để giữ một quyết định và không có màn hình để đưa ra quyết định. Vì vậy nó lấy bất cứ thứ gì nó nghe thấy, đọc và chuyển tiếp qua Sparkplug, và không có gì nó tìm thấy có thể được kích hoạt: các tag của nó chỉ đọc như mọi tag đã phát hiện, các thiết bị của nó không bao giờ được chấp nhận, và relay không có đường ghi nào cả. Hãy nêu tên các broker trong tệp thiết bị của nó; xem [tham chiếu Relay](/vi/relay/reference/#khám-phá-41810). Một thiết bị bạn có thể ra lệnh đến đó bằng đường khác: được chấp nhận và kích hoạt trên một Gateway, trong một tệp mà nó đẩy xuống. Nó quên những gì đã nghe khi dừng, và nghe lại từ broker.
 
 ## Khởi động lại và phát lại
 

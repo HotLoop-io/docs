@@ -15,7 +15,7 @@ readings, after the same deadband, with the same quality. Not more, not
 fewer. A trend drawn from the target and one drawn in HotLoop agree, because
 they're the same rows.
 
-Targets are in HotLoop IoT, Edge and Gateway. Not the Edge Relay: it has no
+Targets are in HotLoop IoT, Edge and Gateway. Not the Relay: it has no
 history of its own to catch a target up from, and a relay's whole job is
 getting readings to a Gateway, which can write them anywhere.
 

@@ -24,13 +24,13 @@ editUrl: false
 | [HotLoop IoT](/zh-hans/iot/overview/) | 4.27.1 | 支持 | 支持 | [安装 IoT](/zh-hans/iot/install/) |
 | [HotLoop Edge](/zh-hans/edge/overview/) | 4.27.1 | 支持 | 支持 | [安装 Edge](/zh-hans/edge/install/) |
 | [HotLoop Gateway](/zh-hans/gateway/overview/) | 4.27.1 | 支持 | 支持 | [安装 Gateway](/zh-hans/gateway/install/) |
-| [HotLoop Edge Relay](/zh-hans/edge-relay/overview/) | 4.27.1 | 支持 | 支持 | [安装 Edge Relay](/zh-hans/edge-relay/install/) |
+| [HotLoop Relay](/zh-hans/relay/overview/) | 4.27.1 | 支持 | 支持 | [安装 Relay](/zh-hans/relay/install/) |
 | [HotLoop Flow](/zh-hans/flow/overview/) | 2.18.5 | 支持 | 支持 | [安装 Flow](/zh-hans/flow/install/) |
 | [HotLoop Cascade](/zh-hans/cascade/overview/) | 1.7.1 | 支持，无需登录 | 支持，无需登录, 参见 [用 Podman Quadlet 运行 Cascade](/zh-hans/cascade/quadlet/) | [运行 Cascade](/zh-hans/cascade/running/) |
 | [HotLoop for CODESYS](/zh-hans/codesys/overview/) | 0.3.10 | 支持，或通过 EmberCORE App Store | 不支持 | [安装 HotLoop for CODESYS](/zh-hans/codesys/install/) |
 | [HotLoop Transmitter](/zh-hans/transmitter/overview/) | 1.3.0 | 不支持，它是 CODESYS 库 | 不支持，它是 CODESYS 库 | [安装 Transmitter](/zh-hans/transmitter/install/) |
 
-HotLoop IoT、Edge、Gateway 和 Edge Relay 出自同一个标签，同步发布，所以共用一个版本号。Flow、Cascade、HotLoop for CODESYS 和 Transmitter 各有自己的版本号。IoT、Edge 和 Gateway 的 Quadlet 单元需要 Podman 5.0 或更高，中继的单元在 Podman 4.9.3 上运行过。Raspberry Pi OS Bookworm 自带 4.3，完全没有 Quadlet，所以 Pi 需要 Trixie 或更新的系统。
+HotLoop IoT、Edge、Gateway 和 Relay 出自同一个标签，同步发布，所以共用一个版本号。Flow、Cascade、HotLoop for CODESYS 和 Transmitter 各有自己的版本号。IoT、Edge 和 Gateway 的 Quadlet 单元需要 Podman 5.0 或更高，中继的单元在 Podman 4.9.3 上运行过。Raspberry Pi OS Bookworm 自带 4.3，完全没有 Quadlet，所以 Pi 需要 Trixie 或更新的系统。
 
 ## 从 EmberNet App Store 安装
 
@@ -51,7 +51,7 @@ HotLoop IoT、Edge、Gateway 和 Edge Relay 出自同一个标签，同步发布
 
 2. 选择 **HotLoop** 类别，然后在 HotLoop Gateway 上点 **部署**。HotLoop 的每个产品在这个类别里都有自己的卡片。
 
-   ![按 HotLoop 类别筛选的 App Store，显示 HotLoop Cascade、Edge、Edge Relay、Flow、Gateway 和 IoT 的卡片](/embernet-install/hotloop-install-02-hotloop-apps.webp)
+   ![按 HotLoop 类别筛选的 App Store，显示 HotLoop Cascade、Edge、Relay、Flow、Gateway 和 IoT 的卡片](/embernet-install/hotloop-install-02-hotloop-apps.webp)
 
 3. 选择节点，再点一次 **部署**。
 

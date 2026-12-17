@@ -15,7 +15,7 @@ Las notas completas están en el README: Qué cambió en 4.16.0 y, debajo, cada 
 - **Notificaciones que llegan al teléfono:** ntfy y el bot de Discord con botón Acknowledge, Gotify y un webhook de Discord, con límites de frecuencia que reúnen una avalancha en un solo resumen.
 - **Correcciones que importan en una planta en marcha:** al quitar el aplazamiento (unshelve) se podía borrar una alarma sin reconocer; una suscripción OPC UA podía quedarse muda para siempre mientras la sesión decía conectada; un dispositivo Modbus que callaba tardaba hasta 15 minutos en darse por caído; un webhook fallido registraba su URL, que en Discord y ntfy es la contraseña; la restauración cargaba las columnas por posición; cada redespliegue cambiaba el certificado del servidor OPC UA, así que Ignition dejaba de confiar en él; Discover tags importaba cada nodo OPC UA como float; la pantalla Settings nombraba variables de sondeo que nadie lee.
 - **Ignition 8.3.9 lee nuestro servidor OPC UA**, verificado de punta a punta, y ahora el servidor informa `HotLoop` como fabricante.
-- **El Edge Relay llega** con su propia imagen y su propio chart, en sincronía con el Gateway. TimescaleDB 2.30.1, y la extensión se actualiza sola.
+- **El Relay llega** con su propia imagen y su propio chart, en sincronía con el Gateway. TimescaleDB 2.30.1, y la extensión se actualiza sola.
 
 ### Cambios en la API
 

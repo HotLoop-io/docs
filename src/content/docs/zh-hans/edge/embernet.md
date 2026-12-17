@@ -15,7 +15,7 @@ HotLoop Edge 是 IoT 加上 OPC UA 服务器，以及带存储转发的 Sparkplu
 - [App Store 概览](https://docs.embernet.ai/docs/app-store/overview)
 - [EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
 - [EmberNet 上的 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet 上的 HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet 上的 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet 上的 FUXA](https://docs.embernet.ai/docs/app-store/fuxa)
 - [EmberNet 上的 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
 

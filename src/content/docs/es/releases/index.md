@@ -7,7 +7,7 @@ Cada versión tiene su propia página, escrita el día en que salió. Una nota m
 
 ## HotLoop core
 
-IoT, Edge, Gateway y Edge Relay salen juntos de una sola etiqueta, así que comparten [un solo conjunto de notas de versión](/es/releases/core/).
+IoT, Edge, Gateway y Relay salen juntos de una sola etiqueta, así que comparten [un solo conjunto de notas de versión](/es/releases/core/).
 
 - [Notas de versión: HotLoop core 4.27.1](/es/releases/hotloop-4-27-1/)
 - [Notas de versión: HotLoop core 4.27.0](/es/releases/hotloop-4-27-0/)

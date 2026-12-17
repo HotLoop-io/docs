@@ -1,11 +1,11 @@
 ---
 title: "Versionshinweise zu HotLoop core"
-description: "Ein Satz Versionshinweise für HotLoop IoT, Edge, Gateway und Edge Relay, die aus einem Tag in einer Version erscheinen, die neueste zuerst."
+description: "Ein Satz Versionshinweise für HotLoop IoT, Edge, Gateway und Relay, die aus einem Tag in einer Version erscheinen, die neueste zuerst."
 sidebar:
   label: "Alle Core-Versionen"
 ---
 
-HotLoop IoT, Edge, Gateway und Edge Relay sind eine Codebasis und erscheinen zusammen aus einem Tag, also gibt es einen Satz Versionshinweise für alle vier, und das ist dieser. Die neueste ist 4.27.1. Dieselben Hinweise stehen auf [hotloop.io](https://hotloop.io/releases/core/), mit dem Datum, an dem jede erschien. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigenen, im [Index der Versionshinweise](/de/releases/).
+HotLoop IoT, Edge, Gateway und Relay sind eine Codebasis und erscheinen zusammen aus einem Tag, also gibt es einen Satz Versionshinweise für alle vier, und das ist dieser. Die neueste ist 4.27.1. Dieselben Hinweise stehen auf [hotloop.io](https://hotloop.io/releases/core/), mit dem Datum, an dem jede erschien. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigenen, im [Index der Versionshinweise](/de/releases/).
 
 Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hinweis, der als „kommt in der nächsten Version" markiert ist, beschreibt eine Version, die noch nicht erschienen ist, also ist nichts davon in dem, was Sie installiert haben.
 

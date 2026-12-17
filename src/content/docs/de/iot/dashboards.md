@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Glass ist der Ort, an dem die Bildschirme der Anlage leben, und eine Glass-Bildschirmseite ist eine Seite aus Karten, die jemand gebaut hat. Anzeigen, Trends, Listen von Entitäten, eine Taste, die die Pumpe startet, ein Hallenplan, auf dem die Temperaturen dort sitzen, wo die Zonen sind. Bauen Sie so viele, wie das Werk braucht, geben Sie jedes den Rollen, die es brauchen, oder dem einen Bildschirm, auf dem es lebt, und das alte Board ist nur eines davon.
 
-Es ist in HotLoop IoT, Edge und Gateway. Das Edge Relay hat keine Oberfläche und keine Glass-Seiten. Der Glass-Panel-Modus ist aus dieser Seite und sonst nichts gebaut, und das ist der Grund, warum der Rest so ist, wie er ist.
+Es ist in HotLoop IoT, Edge und Gateway. Das Relay hat keine Oberfläche und keine Glass-Seiten. Der Glass-Panel-Modus ist aus dieser Seite und sonst nichts gebaut, und das ist der Grund, warum der Rest so ist, wie er ist.
 
 ## Hochleistungs-HMI, gebaut für ISA-101
 
@@ -258,4 +258,4 @@ Die Tabelle ist `dashboards`, hinzugefügt in Migration 0023 für PostgreSQL, Ti
 - **Pixelgenaue Layouts.** Siehe oben. Wenn die HMI einer Maschine wirklich ein Bedienelement an einer festen Stelle braucht, ist das ein für diese Maschine gebauter Bildschirm, und es ist nicht das, was dies hier ist.
 - **Sichtbarkeit pro Karte.** Eine Glass-Bildschirmseite wird Rollen angeboten; eine Karte nicht. Zwei Zielgruppen mit verschiedenen Karten sind zwei Glass-Bildschirmseiten.
 - **Eine Kachelkarte.** Siehe die Karte `map`.
-- **Glass-Bildschirmseiten im Edge Relay.** Es hat keine Oberfläche.
+- **Glass-Bildschirmseiten im Relay.** Es hat keine Oberfläche.

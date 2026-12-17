@@ -24,13 +24,13 @@ editUrl: false
 | [HotLoop IoT](/bg/iot/overview/) | 4.27.1 | Да | Да | [Инсталиране на IoT](/bg/iot/install/) |
 | [HotLoop Edge](/bg/edge/overview/) | 4.27.1 | Да | Да | [Инсталиране на Edge](/bg/edge/install/) |
 | [HotLoop Gateway](/bg/gateway/overview/) | 4.27.1 | Да | Да | [Инсталиране на Gateway](/bg/gateway/install/) |
-| [HotLoop Edge Relay](/bg/edge-relay/overview/) | 4.27.1 | Да | Да | [Инсталиране на Edge Relay](/bg/edge-relay/install/) |
+| [HotLoop Relay](/bg/relay/overview/) | 4.27.1 | Да | Да | [Инсталиране на Relay](/bg/relay/install/) |
 | [HotLoop Flow](/bg/flow/overview/) | 2.18.5 | Да | Да | [Инсталиране на Flow](/bg/flow/install/) |
 | [HotLoop Cascade](/bg/cascade/overview/) | 1.7.1 | Да, без вход | Да, без вход, вижте [Cascade с Podman Quadlet](/bg/cascade/quadlet/) | [Пускане на Cascade](/bg/cascade/running/) |
 | [HotLoop for CODESYS](/bg/codesys/overview/) | 0.3.10 | Да, или App Store на EmberCORE | Не | [Инсталиране на HotLoop for CODESYS](/bg/codesys/install/) |
 | [HotLoop Transmitter](/bg/transmitter/overview/) | 1.3.0 | Не, това е библиотека за CODESYS | Не, това е библиотека за CODESYS | [Инсталиране на Transmitter](/bg/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway и Edge Relay излизат от един етикет, наведнъж, затова споделят един номер на версията. Flow, Cascade, HotLoop for CODESYS и Transmitter имат собствени. Quadlet единиците за IoT, Edge и Gateway изискват Podman 5.0 или по-нов, а тази на релето е пускана на Podman 4.9.3. Raspberry Pi OS Bookworm е с 4.3, който изобщо няма Quadlet, така че Pi иска Trixie или по-нов.
+HotLoop IoT, Edge, Gateway и Relay излизат от един етикет, наведнъж, затова споделят един номер на версията. Flow, Cascade, HotLoop for CODESYS и Transmitter имат собствени. Quadlet единиците за IoT, Edge и Gateway изискват Podman 5.0 или по-нов, а тази на релето е пускана на Podman 4.9.3. Raspberry Pi OS Bookworm е с 4.3, който изобщо няма Quadlet, така че Pi иска Trixie или по-нов.
 
 ## Инсталиране от EmberNet App Store
 
@@ -51,7 +51,7 @@ HotLoop IoT, Edge, Gateway и Edge Relay излизат от един етике
 
 2. Изберете категорията **HotLoop** и натиснете **Внедри** при HotLoop Gateway. Всеки продукт на HotLoop има своя карта в тази категория.
 
-   ![App Store, филтриран по категория HotLoop, с картите HotLoop Cascade, Edge, Edge Relay, Flow, Gateway и IoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
+   ![App Store, филтриран по категория HotLoop, с картите HotLoop Cascade, Edge, Relay, Flow, Gateway и IoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
 
 3. Изберете възела и натиснете **Внедри** отново.
 

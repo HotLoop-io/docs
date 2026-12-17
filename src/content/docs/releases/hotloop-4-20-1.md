@@ -9,6 +9,6 @@ sidebar:
 
 This is the multi-arch build of [4.20.0](/releases/hotloop-4-20-0/). The product code is the same as 4.20.0's: the new web UI at `/` and the MCP tools that change configuration. 4.20.0 was the amd64 build, and `stable` kept the arm images it already held.
 
-4.20.1 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Edge Relay for amd64, arm64 and arm/v7. Read [4.20.0's notes](/releases/hotloop-4-20-0/) for everything that changed since 4.19.11.
+4.20.1 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Relay for amd64, arm64 and arm/v7. Read [4.20.0's notes](/releases/hotloop-4-20-0/) for everything that changed since 4.19.11.
 
 - All four charts (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) are at 4.20.1, with every earlier version still in the index.

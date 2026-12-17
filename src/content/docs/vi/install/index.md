@@ -24,13 +24,13 @@ Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s
 | [HotLoop IoT](/vi/iot/overview/) | 4.27.1 | Có | Có | [Cài đặt IoT](/vi/iot/install/) |
 | [HotLoop Edge](/vi/edge/overview/) | 4.27.1 | Có | Có | [Cài đặt Edge](/vi/edge/install/) |
 | [HotLoop Gateway](/vi/gateway/overview/) | 4.27.1 | Có | Có | [Cài đặt Gateway](/vi/gateway/install/) |
-| [HotLoop Edge Relay](/vi/edge-relay/overview/) | 4.27.1 | Có | Có | [Cài đặt Edge Relay](/vi/edge-relay/install/) |
+| [HotLoop Relay](/vi/relay/overview/) | 4.27.1 | Có | Có | [Cài đặt Relay](/vi/relay/install/) |
 | [HotLoop Flow](/vi/flow/overview/) | 2.18.5 | Có | Có | [Cài đặt Flow](/vi/flow/install/) |
 | [HotLoop Cascade](/vi/cascade/overview/) | 1.7.1 | Có, không cần đăng nhập | Có, không cần đăng nhập, xem [Cascade với Podman Quadlet](/vi/cascade/quadlet/) | [Chạy Cascade](/vi/cascade/running/) |
 | [HotLoop for CODESYS](/vi/codesys/overview/) | 0.3.10 | Có, hoặc App Store của EmberCORE | Không | [Cài đặt HotLoop for CODESYS](/vi/codesys/install/) |
 | [HotLoop Transmitter](/vi/transmitter/overview/) | 1.3.0 | Không, nó là một thư viện CODESYS | Không, nó là một thư viện CODESYS | [Cài đặt Transmitter](/vi/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway và Edge Relay ra cùng một thẻ, đồng bộ, nên chung một số phiên bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có số riêng. Các đơn vị Quadlet của IoT, Edge và Gateway cần Podman 5.0 trở lên, còn đơn vị của relay đã được chạy trên Podman 4.9.3. Raspberry Pi OS Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một Pi cần Trixie trở lên.
+HotLoop IoT, Edge, Gateway và Relay ra cùng một thẻ, đồng bộ, nên chung một số phiên bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có số riêng. Các đơn vị Quadlet của IoT, Edge và Gateway cần Podman 5.0 trở lên, còn đơn vị của relay đã được chạy trên Podman 4.9.3. Raspberry Pi OS Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một Pi cần Trixie trở lên.
 
 ## Cài đặt từ EmberNet App Store
 
@@ -51,7 +51,7 @@ Trình duyệt của bạn không phát được video này. <a href="/embernet-
 
 2. Chọn danh mục **HotLoop**, rồi bấm **Triển khai** ở HotLoop Gateway. Mỗi sản phẩm HotLoop có thẻ riêng trong danh mục này.
 
-   ![App Store lọc theo danh mục HotLoop, hiện các thẻ HotLoop Cascade, Edge, Edge Relay, Flow, Gateway và IoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
+   ![App Store lọc theo danh mục HotLoop, hiện các thẻ HotLoop Cascade, Edge, Relay, Flow, Gateway và IoT](/embernet-install/hotloop-install-02-hotloop-apps.webp)
 
 3. Chọn nút, rồi bấm **Triển khai** lần nữa.
 

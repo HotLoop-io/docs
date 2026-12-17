@@ -7,7 +7,7 @@ description: "ما الذي قدّمه كل إصدار من HotLoop core وFlow 
 
 ## HotLoop core
 
-يصدر IoT وEdge وGateway وEdge Relay معًا من وسم واحد، لذا يتشاركون [مجموعة واحدة من ملاحظات الإصدار](/ar/releases/core/).
+يصدر IoT وEdge وGateway وRelay معًا من وسم واحد، لذا يتشاركون [مجموعة واحدة من ملاحظات الإصدار](/ar/releases/core/).
 
 - [ملاحظات الإصدار: HotLoop core 4.27.1](/ar/releases/hotloop-4-27-1/)
 - [ملاحظات الإصدار: HotLoop core 4.27.0](/ar/releases/hotloop-4-27-0/)

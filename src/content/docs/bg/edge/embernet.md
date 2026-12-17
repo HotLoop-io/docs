@@ -15,7 +15,7 @@ HotLoop Edge е IoT плюс OPC UA сървър и публикуване по 
 - [Общ преглед на App Store](https://docs.embernet.ai/docs/app-store/overview)
 - [HotLoop Gateway в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
 - [HotLoop IoT в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Edge Relay в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [FUXA в EmberNet](https://docs.embernet.ai/docs/app-store/fuxa)
 - [HotLoop for CODESYS в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
 

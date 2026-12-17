@@ -9,6 +9,6 @@ sidebar:
 
 This is the multi-arch build of [4.25.3](/releases/hotloop-4-25-3/). The product code is the same as 4.25.3's: the Entities screen opens fast on a plant of eleven thousand points, a plant with ninety Glass screens finds any of them in two moves, an alarm reads on a phone, and a switch port that HotLoop turns off stays off.
 
-4.25.4 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Edge Relay for amd64, arm64 and arm/v7. Read [4.25.3's notes](/releases/hotloop-4-25-3/) for everything that changed.
+4.25.4 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Relay for amd64, arm64 and arm/v7. Read [4.25.3's notes](/releases/hotloop-4-25-3/) for everything that changed.
 
 - All four charts (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) are at 4.25.4, with every earlier version still in the index.

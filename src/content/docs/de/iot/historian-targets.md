@@ -7,7 +7,7 @@ HotLoop führt seine eigene Historie, und das bleibt so. Aber ein Werk hat berei
 
 Jede Messung, die der eingebaute Historian speichert, geht an jedes Ziel: dieselben Messungen, nach demselben Totband, mit derselben Qualität. Nicht mehr, nicht weniger. Ein Verlauf aus dem Ziel und einer aus HotLoop stimmen überein, weil es dieselben Zeilen sind.
 
-Ziele gibt es in HotLoop IoT, Edge und Gateway. Nicht im Edge Relay: Er hat keine eigene Historie, aus der er ein Ziel nachziehen könnte, und die ganze Aufgabe eines Relays ist es, Messungen zu einem Gateway zu bringen, das sie überallhin schreiben kann.
+Ziele gibt es in HotLoop IoT, Edge und Gateway. Nicht im Relay: Er hat keine eigene Historie, aus der er ein Ziel nachziehen könnte, und die ganze Aufgabe eines Relays ist es, Messungen zu einem Gateway zu bringen, das sie überallhin schreiben kann.
 
 Datenbanken, in die HotLoop schreibt:
 

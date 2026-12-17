@@ -5,7 +5,7 @@ description: "Glass 화면을 파일로 내보내 다른 설치로 가져오며,
 
 화면은 고객의 것이며 파일로 옮겨 다닙니다. 한 설치에서 Glass 화면을 내보내 다른 설치로 가져오면, 레이아웃도 태그 이름도 텍스트도 HotLoop의 코드에 남아 있지 않습니다. 같은 파일이 HotLoop IoT, Edge, Gateway에서 모두 동작합니다. 세 제품이 하나의 Glass 화면 세트를 실행하기 때문입니다([HotLoop Glass](/ko/iot/dashboards/)).
 
-Edge Relay에는 UI도 화면도 없습니다. Flow의 Glass 화면은 플로의 일부이며 플로에는 자체 가져오기와 내보내기가 있습니다. HotLoop for CODESYS의 화면은 Edge의 화면입니다.
+Relay에는 UI도 화면도 없습니다. Flow의 Glass 화면은 플로의 일부이며 플로에는 자체 가져오기와 내보내기가 있습니다. HotLoop for CODESYS의 화면은 Edge의 화면입니다.
 
 ## 사용 방법
 

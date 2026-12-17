@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Glass es donde viven las pantallas de la planta, y una pantalla Glass es una página de tarjetas que alguien construyó. Indicadores, tendencias, listas de entidades, un botón que arranca la bomba, un plano de planta con las temperaturas colocadas donde están las zonas. Construya tantos como necesite la planta, dé cada uno a los roles que lo necesitan o a la única pantalla en la que vive, y el antiguo Board es solo uno más.
 
-Está en HotLoop IoT, Edge y Gateway. El Edge Relay no tiene interfaz ni pantallas Glass. El modo de panel Glass se construye con esta página y nada más, y esa es la razón de que el resto sea como es.
+Está en HotLoop IoT, Edge y Gateway. El Relay no tiene interfaz ni pantallas Glass. El modo de panel Glass se construye con esta página y nada más, y esa es la razón de que el resto sea como es.
 
 ## HMI de alto rendimiento, hecho para ISA-101
 
@@ -258,4 +258,4 @@ La tabla es `dashboards`, añadida en la migración 0023 para PostgreSQL, Timesc
 - **Diseños exactos al píxel.** A propósito, arriba. Si la HMI de una máquina necesita de verdad un control en un lugar fijo, eso es una pantalla construida para esa máquina, y no es lo que es esto.
 - **Visibilidad por tarjeta.** Una pantalla Glass se ofrece a roles; una tarjeta no. Dos audiencias con tarjetas distintas son dos pantallas Glass.
 - **Un mapa de teselas.** Consulte la tarjeta `map`.
-- **Pantallas Glass en el Edge Relay.** No tiene interfaz.
+- **Pantallas Glass en el Relay.** No tiene interfaz.

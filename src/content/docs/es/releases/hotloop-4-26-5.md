@@ -5,4 +5,4 @@ sidebar:
   label: "4.26.5"
 ---
 
-La 4.26.5 es la compilación multiarquitectura de la 4.26.3: el mismo código, compilado para arm64 (y arm/v7 en Edge, IoT y Edge Relay) además de amd64. Lea la [4.26.3](/es/releases/hotloop-4-26-3/) para saber qué cambió en el producto.
+La 4.26.5 es la compilación multiarquitectura de la 4.26.3: el mismo código, compilado para arm64 (y arm/v7 en Edge, IoT y Relay) además de amd64. Lea la [4.26.3](/es/releases/hotloop-4-26-3/) para saber qué cambió en el producto.

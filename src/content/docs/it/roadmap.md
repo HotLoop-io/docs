@@ -3,7 +3,7 @@ title: "Roadmap di HotLoop"
 description: "Ciò che HotLoop core offre oggi e ciò che farà dopo: driver, schermate Glass, Edge, gestione della flotta e OPC UA PubSub."
 ---
 
-HotLoop core è IoT, Edge, Gateway ed Edge Relay: un solo codice, una sola versione, un solo rilascio per tutti e quattro. Tutto ciò che è sotto Già disponibile è nella confezione oggi. Prossimamente indica che cosa farà ogni voce quando arriverà.
+HotLoop core è IoT, Edge, Gateway e Relay: un solo codice, una sola versione, un solo rilascio per tutti e quattro. Tutto ciò che è sotto Già disponibile è nella confezione oggi. Prossimamente indica che cosa farà ogni voce quando arriverà.
 
 Le altre linee hanno le proprie roadmap: <a href="/it/flow/roadmap/">Flow</a>, <a href="/it/cascade/roadmap/">Cascade</a>, <a href="/it/codesys/roadmap/">HotLoop for CODESYS</a> e <a href="/it/transmitter/roadmap/">Transmitter</a>. La <a href="/it/products/">gamma</a> li mette tutti e otto uno accanto all'altro.
 
@@ -20,7 +20,7 @@ Le altre linee hanno le proprie roadmap: <a href="/it/flow/roadmap/">Flow</a>, <
 - **OPC UA PubSub.** Sottoscrivere e pubblicare in UADP, con messaggi firmati e cifrati, anche attraverso un router multicast.
 - **Interoperabilità con Ignition.** OPC UA letto in entrambe le direzioni con Ignition 8.3.9 su un canale protetto.
 - **Edge.** Un server OPC UA per lo SCADA che avete già e la pubblicazione Sparkplug con store-and-forward che tiene in marcia l'impianto a collegamento caduto.
-- **Edge Relay e gestione della flotta.** Un piccolo inoltratore senza database né schermo, e un Gateway che tiene traccia e comanda ogni relay registrato.
+- **Relay e gestione della flotta.** Un piccolo inoltratore senza database né schermo, e un Gateway che tiene traccia e comanda ogni relay registrato.
 - **Accesso per gli agenti.** Più di 170 strumenti perché un agente legga l'impianto e tocchi solo ciò che avete armato, tramite Safe writes.
 - **Safe updates e Safe writes.** Le scatole seguono `:stable` e tornano indietro da sole quando un aggiornamento non parte, e ogni scrittura passa da un solo punto con una traccia di audit.
 

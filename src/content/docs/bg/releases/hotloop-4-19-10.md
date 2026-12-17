@@ -7,7 +7,7 @@ sidebar:
 
 Това е multi-arch изграждането на [4.19.8](/bg/releases/hotloop-4-19-8/). Продуктовият код е същият като на 4.19.8.
 
-4.19.10 изгражда пълния набор: Gateway за amd64 и arm64, а Edge, IoT и Edge Relay за amd64, arm64 и arm/v7. Прочетете [бележките на 4.19.8](/bg/releases/hotloop-4-19-8/) за всичко, което се е променило след последното multi-arch издание.
+4.19.10 изгражда пълния набор: Gateway за amd64 и arm64, а Edge, IoT и Relay за amd64, arm64 и arm/v7. Прочетете [бележките на 4.19.8](/bg/releases/hotloop-4-19-8/) за всичко, което се е променило след последното multi-arch издание.
 
 - И четирите chart-а (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) са на 4.19.10, като всяка по-ранна версия още е в индекса.
 - Следващото издание, което носи промени, го връща на `linux/amd64`.

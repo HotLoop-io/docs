@@ -51,7 +51,7 @@ helm upgrade hotloop hotloop/hotloop --version 4.27.1 \
   --namespace hotloop --reset-then-reuse-values
 ```
 
-`hotloop-edge`、`hotloop-iot` 和 `hotloop-edge-relay` 同样如此。数据库从 4.18.11 起就已经是 PostgreSQL 17，这里没有任何内容会改变它，所以 `helm rollback` 回到 4.18.11 没有问题。
+`hotloop-edge`、`hotloop-iot` 和 `hotloop-relay` 同样如此。数据库从 4.18.11 起就已经是 PostgreSQL 17，这里没有任何内容会改变它，所以 `helm rollback` 回到 4.18.11 没有问题。
 
 - **代理可以写入。** `allowMcpWrites` 在代码和三个 chart 中默认开启。已开启 `allowWrites` 且从未设置 `allowMcpWrites` 的部署，会在这次升级时通过与界面相同的闸门获得代理写入能力。已保存 `allowMcpWrites: false` 的部署保持关闭。如果您希望代理只读，请在升级前把它设为 `false`。
 - **MCP 端点始终有令牌。** 从未设置令牌的独立二进制或 Quadlet 单元会在首次启动时自己生成一个，并保存在它的数据库里。`hotloop mcp-token` 会打印它，而指向 `/mcp` 却没有令牌的代理会停止工作，直到您把这个令牌给它。
@@ -92,9 +92,9 @@ helm upgrade <release> hotloop/hotloop --version 4.27.1 --reset-then-reuse-value
 - **现在每个安装都启用了锁定。** 连续十次输错密码或 PIN 会把该账户锁定 5 分钟，管理员可以解锁。重试错误密码超过十次的脚本会开始收到 `429`。`HOTLOOP_AUTH_LOCKOUT_ATTEMPTS=0` 可以关闭它。
 - **关闭升级。** `database.postgresql.upgrade.enabled: false` 会去掉 init 容器，此时仍在 16 上的卷会让数据库无法启动。请保持开启。开启时，全新安装仍然会在每个节点上拉取一次 PostgreSQL 16 镜像，因为 init 容器的镜像在运行之前就会被拉取。
 
-### Quadlet 和 Edge Relay
+### Quadlet 和 Relay
 
-把新的 `hotloop-db.container`、`hotloop-db-upgrade.container` 和 `hotloop-db-upgrade.sh` 从您产品在 `deploy/quadlet/` 中的目录复制到单元目录，运行 `systemctl daemon-reload`，然后重启 `hotloop-db.service`。数据库单元依赖升级单元，所以只拿到新数据库单元的设备不会在 16 的数据上启动，并会说明原因。Edge Relay 没有数据库，无需操作。它随 4.27.1 一同发布，因为所有产品同步发布。
+把新的 `hotloop-db.container`、`hotloop-db-upgrade.container` 和 `hotloop-db-upgrade.sh` 从您产品在 `deploy/quadlet/` 中的目录复制到单元目录，运行 `systemctl daemon-reload`，然后重启 `hotloop-db.service`。数据库单元依赖升级单元，所以只拿到新数据库单元的设备不会在 16 的数据上启动，并会说明原因。Relay 没有数据库，无需操作。它随 4.27.1 一同发布，因为所有产品同步发布。
 
 ### 从 4.18.10 起的 API 变化
 
@@ -125,9 +125,9 @@ helm upgrade <release> hotloop/hotloop --version 4.27.1 --reset-then-reuse-value
 - **回退到 4.17.0 现在是一次数据库交换，而不是 `helm rollback`。** 数据库结构只增不减，4.17.0 可以在上面运行，但 4.17.0 的数据库是 PostgreSQL 16，无法打开升级留下的 17 目录；反向交换见 4.18.10 一节。无论如何，升级前请先备份。从这里开始，应用还会计算它的数据库领先自己多远，一旦数据库领先两个版本，它会拒绝启动，并写明两个版本号。
 - **想换一个产品？** 从 IoT 到 Edge 再到 Gateway，每一个设备、变量、实体、自动化、报警、用户和每一小时的历史数据都会保留。先备份，然后在同一个发布上执行 `helm upgrade hotloop hotloop/hotloop-edge`。具体做法见[产品阵容](/zh-hans/products/)。在您在意的设备上，不要降到低一级的产品。
 
-### Edge Relay 和 Quadlet
+### Relay 和 Quadlet
 
-也请用 `--reset-then-reuse-values` 升级中继的 chart。Quadlet 用户请换上新的 `edge-relay.container`：它跟随 `:stable`，不再固定在 4.17.0，并带有让有问题的更新回滚的 healthcheck 和 `--sdnotify=healthy`。没有这两项，失效的更新会被报告为成功。从 Gateway 推送的设备文件现在会立即生效，无需重启，而在 4.17.0 上要等到重启。单元的完整内容见 [Edge Relay 安装页](/zh-hans/edge-relay/install/)。
+也请用 `--reset-then-reuse-values` 升级中继的 chart。Quadlet 用户请换上新的 `relay.container`：它跟随 `:stable`，不再固定在 4.17.0，并带有让有问题的更新回滚的 healthcheck 和 `--sdnotify=healthy`。没有这两项，失效的更新会被报告为成功。从 Gateway 推送的设备文件现在会立即生效，无需重启，而在 4.17.0 上要等到重启。单元的完整内容见 [Relay 安装页](/zh-hans/relay/install/)。
 
 Gateway 现在有了 Quadlet 单元，4.17.0 没有。它们在 [Podman Quadlet](/zh-hans/install/quadlet/) 的 `gateway/` 目录中，步骤见 [Gateway 安装页](/zh-hans/gateway/install/#podman-quadlet)。
 
@@ -141,7 +141,7 @@ Gateway 现在有了 Quadlet 单元，4.17.0 没有。它们在 [Podman Quadlet]
 
 这是通往 4.17.0 的一步，从 4.17.0 起您按[上面一节](#从-4170-升级)继续升到 4.27.1。下面的所有内容都已针对 4.17.0 验证过。
 
-为什么要升级：4.16.0 有一些可能让运行中的工厂碰到的缺陷，4.17.0 修复了它们。命令提示符可能吞掉一次 Set，于是操作员看着提示符关闭，以为设定值已发出，实际什么都没写入。在编辑器里保存规则，哪怕只是改名，也会悄悄把它的运行预算重置为五分钟。推送到 Edge Relay 的设备文件永远到不了，而 Gateway 却显示 `config pushed`。EmberNet 应用商店的部署还会丢失它的租户。除了这些修复，您还会得到[配方](/zh-hans/iot/recipes/)、[脚本](/zh-hans/iot/scripts/)、[蓝图](/zh-hans/iot/blueprints/)、[辅助项](/zh-hans/iot/helpers/)、[日志簿](/zh-hans/iot/logbook/)、新的[自动化](/zh-hans/iot/automations/)步骤、只读的 [UniFi](/zh-hans/iot/unifi/)，以及从 16 个工具增加到 25 个的 [MCP](/zh-hans/iot/mcp/)。
+为什么要升级：4.16.0 有一些可能让运行中的工厂碰到的缺陷，4.17.0 修复了它们。命令提示符可能吞掉一次 Set，于是操作员看着提示符关闭，以为设定值已发出，实际什么都没写入。在编辑器里保存规则，哪怕只是改名，也会悄悄把它的运行预算重置为五分钟。推送到 Relay 的设备文件永远到不了，而 Gateway 却显示 `config pushed`。EmberNet 应用商店的部署还会丢失它的租户。除了这些修复，您还会得到[配方](/zh-hans/iot/recipes/)、[脚本](/zh-hans/iot/scripts/)、[蓝图](/zh-hans/iot/blueprints/)、[辅助项](/zh-hans/iot/helpers/)、[日志簿](/zh-hans/iot/logbook/)、新的[自动化](/zh-hans/iot/automations/)步骤、只读的 [UniFi](/zh-hans/iot/unifi/)，以及从 16 个工具增加到 25 个的 [MCP](/zh-hans/iot/mcp/)。
 
 这是一次普通的 `helm upgrade`。我们把两个 chart 在两个版本上都渲染过：每个选择器和每个卷声明都相同，唯一的新对象是密钥的 Secret。
 
@@ -163,13 +163,13 @@ helm upgrade <release> https://hotloop.io/hotloop/hotloop-4.17.0.tgz --reset-the
 
 所以这次升级之后的新工作是：像备份集群里其他 Secret 那样备份 `<release>-secret-key`，并把它放在备份以外的地方。放在它所保护的备份旁边的密钥什么也保护不了。密钥覆盖的其他内容见[安装](/zh-hans/gateway/install/#在需要之前先备份密钥)。
 
-### Edge Relay
+### Relay
 
 中继同样是 4.17.0，从同一个标签发布。请用同样形式的 URL `https://hotloop.io/hotloop/hotloop-edge-relay-4.17.0.tgz` 把它的 chart 升级到 4.17.0，参数规则也一样：`--reset-then-reuse-values` 或您的取值文件。在中继上使用 `--reuse-values` 甚至不会报错。它会丢掉 chart 新增的 `pushedDevicesFile` 默认值，把该变量渲染为空，推送又会在只读挂载上失败。接下来请了解四件事。
 
 - **推送过来的设备文件位于 `/data/pushed-devices.json`**（`HOTLOOP_EDGE_RELAY_PUSHED_FILE`，chart 的 `pushedDevicesFile`），在中继的卷上。只要它存在，就优先于 chart 的 `devices`，重启、Pod 重新调度以及修改 `devices` 的 `helm upgrade` 都不会改变这一点。中继会在日志里记录它从哪个文件启动。要回到本地文件，请在中继保持连接时对 Gateway 执行 `DELETE /api/fleet/{id}/config`（`fleet.config`），然后重启它。这次重启是 4.17.0 的行为。从 4.18.10 起，已连接的中继会立即切换。
 - **旧的推送可能回来。** 您向 4.16.0 中继做的推送从未送达，但代理仍以 retained 方式保存着它，4.17.0 中继会在首次启动时取走并运行它。如果它已过时，请在升级后立即用同一个 `DELETE` 清除，并重启中继。从 4.18.10 起，清除会立即生效，不需要重启。
-- **Quadlet：换上新的 `edge-relay.container`。** 4.17.0 的单元固定在 4.17.0，并设置了 `HOTLOOP_EDGE_RELAY_PUSHED_FILE`，现在的单元也设置了它，但跟随 `:stable`。没有那一行，推送仍会在只读根目录上失败。单元的完整内容见 [Edge Relay 安装页](/zh-hans/edge-relay/install/#quadlet)。
+- **Quadlet：换上新的 `relay.container`。** 4.17.0 的单元固定在 4.17.0，并设置了 `HOTLOOP_EDGE_RELAY_PUSHED_FILE`，现在的单元也设置了它，但跟随 `:stable`。没有那一行，推送仍会在只读根目录上失败。单元的完整内容见 [Relay 安装页](/zh-hans/relay/install/#quadlet)。
 - **`persistence.enabled=false` 现在可以启动，** 使用上限为 `persistence.size` 的 emptyDir。选它之前请先了解代价：每次 Pod 被替换，您都会丢失转发队列、任何推送过来的设备文件以及 OPC UA 客户端证书。您在意的内容请使用 PVC，这也是默认设置。
 
 ### 调用 API 的脚本会注意到的变化

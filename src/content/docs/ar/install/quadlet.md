@@ -12,7 +12,7 @@ description: "شغّل HotLoop كخدمات systemd حقيقية على Pi أو 
 | `iot/` | HotLoop IoT، مع PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge، مع TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway، مع TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| هذا المجلد | HotLoop Edge Relay، بلا قاعدة بيانات | `ghcr.io/hotloop-io/hotloop-edge-relay` |
+| هذا المجلد | HotLoop Relay، بلا قاعدة بيانات | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [صفحة المنتجات](/ar/products/) تبيّن لك أيها تحتاج.
 
@@ -30,7 +30,7 @@ description: "شغّل HotLoop كخدمات systemd حقيقية على Pi أو 
 
 ثلاثة أسرار Podman تحمل ما لا ينتمي إلى ملف: `hotloop-db-password`، و`hotloop-secret-key` (يشفّر كلمات مرور الأجهزة في قاعدة البيانات؛ احتفظ بنسخة خارج الجهاز)، و`hotloop-admin-password-hash` (تجزئة bcrypt لكلمة مرور المسؤول الأول، وليست كلمة المرور أبدًا).
 
-**Podman 5.0 أو أحدث.** يأتي Raspberry Pi OS Bookworm مع Podman 4.3 الذي لا يحوي Quadlet إطلاقًا: استخدم Raspberry Pi OS Trixie (Podman 5.4) أو أحدث. جرى تشغيل التحديثات أدناه على Podman 6.1.3؛ ووحدة Edge Relay، التي تشترك في المفاتيح نفسها، على 4.9.3. وضع المجلد الحجمي لقاعدة البيانات على قرص SSD عبر USB، لا على بطاقة SD. يكتب السجل التاريخي طوال اليوم، وبطاقات SD تموت من ذلك تمامًا.
+**Podman 5.0 أو أحدث.** يأتي Raspberry Pi OS Bookworm مع Podman 4.3 الذي لا يحوي Quadlet إطلاقًا: استخدم Raspberry Pi OS Trixie (Podman 5.4) أو أحدث. جرى تشغيل التحديثات أدناه على Podman 6.1.3؛ ووحدة Relay، التي تشترك في المفاتيح نفسها، على 4.9.3. وضع المجلد الحجمي لقاعدة البيانات على قرص SSD عبر USB، لا على بطاقة SD. يكتب السجل التاريخي طوال اليوم، وبطاقات SD تموت من ذلك تمامًا.
 
 ### لماذا تستخدم كل المنتجات الأسماء نفسها
 
@@ -98,27 +98,27 @@ PostgreSQL العادي على Edge أو Gateway هو وحدة TimescaleDB مع 
 
 شُغّل `iot/sqlite/hotloop.container` ومجلده الحجمي دون root على Podman 4.9.3 تحت systemd (`systemctl --user`) من الملفات المودعة، مع تغيير الأسماء والمنفذ والصورة (المبنية من الشجرة نفسها) ودليل التشغيل الذي يحتاجه مدير المستخدم فقط. بدأت الوحدة سليمة، وردّ `/healthz` و`/readyz` بالرمز 200، وسجّل المسؤول دخوله من سر التجزئة، وردّ `/api/status`، وظهرت `hotloop.db` و`hotloop.db-wal` و`hotloop.db-shm` على المجلد الحجمي، ولم تطبّق إعادة التشغيل أي ترحيل وسجّلت دخول المسؤول من جديد. وحدتا `sqlite/` في Edge وGateway هما الملف نفسه عدا الصورة والقيمة الافتراضية للاحتفاظ، وقد شُغّلتا تحت systemd بصلاحيات root على جهاز Pi حقيقي، على عتاد فعلي (2026-11-17).
 
-## Edge Relay
+## Relay
 
-- **`edge-relay-hold.conf`**: اختياري: يحجز تحديثات الصورة حتى يوافق عليها مشغّل. إضافة drop-in لـ systemd، وليست جزءًا من تثبيت افتراضي.
-- **`edge-relay.container`**، الخدمة نفسها. خطوات التثبيت الكاملة في تعليق رأسها؛ اقرأه قبل نسخ أي شيء.
-- **`edge-relay-data.volume`**، مجلد Podman حجمي مسمّى لطابور الإعادة، حتى تبقى القراءات المخزّنة مؤقتًا بعد إعادة تشغيل الحاوية. ينشئه Podman تلقائيًا أول مرة تبدأ فيها الخدمة.
-- **`devices.example.json`**، نقطة انطلاق لملف الأجهزة. انسخه إلى `/etc/edge-relay/devices.json` وعدّله ليناسب الأجهزة الفعلية في هذا الموقع؛ والصيغة الكاملة في [مرجع Edge Relay](/ar/edge-relay/reference/).
+- **`relay-hold.conf`**: اختياري: يحجز تحديثات الصورة حتى يوافق عليها مشغّل. إضافة drop-in لـ systemd، وليست جزءًا من تثبيت افتراضي.
+- **`relay.container`**، الخدمة نفسها. خطوات التثبيت الكاملة في تعليق رأسها؛ اقرأه قبل نسخ أي شيء.
+- **`relay-data.volume`**، مجلد Podman حجمي مسمّى لطابور الإعادة، حتى تبقى القراءات المخزّنة مؤقتًا بعد إعادة تشغيل الحاوية. ينشئه Podman تلقائيًا أول مرة تبدأ فيها الخدمة.
+- **`devices.example.json`**، نقطة انطلاق لملف الأجهزة. انسخه إلى `/etc/relay/devices.json` وعدّله ليناسب الأجهزة الفعلية في هذا الموقع؛ والصيغة الكاملة في [مرجع Relay](/ar/relay/reference/).
 
 ### بداية سريعة
 
 ```sh
-sudo mkdir -p /etc/containers/systemd /etc/edge-relay
-sudo cp edge-relay.container edge-relay-data.volume /etc/containers/systemd/
-sudo cp devices.example.json /etc/edge-relay/devices.json   # then edit it
-sudo "$EDITOR" /etc/containers/systemd/edge-relay.container  # broker, group, node
+sudo mkdir -p /etc/containers/systemd /etc/relay
+sudo cp relay.container relay-data.volume /etc/containers/systemd/
+sudo cp devices.example.json /etc/relay/devices.json   # then edit it
+sudo "$EDITOR" /etc/containers/systemd/relay.container  # broker, group, node
 
 # Skip this if the broker takes anonymous connections.
-printf '%s' 'your-broker-password' | sudo podman secret create edge-relay-broker-password -
+printf '%s' 'your-broker-password' | sudo podman secret create relay-broker-password -
 
 sudo systemctl daemon-reload
-sudo systemctl start edge-relay.service
-sudo systemctl status edge-relay.service
+sudo systemctl start relay.service
+sudo systemctl status relay.service
 curl localhost:8081/status
 ```
 
@@ -128,10 +128,10 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-إن لم تجتز صورة جديدة فحص صحتها، يعيد Podman الصورة القديمة. تعرض قائمة الأسطول في Gateway إصدار كل مرحّل وملخّص صورته وتسجّل كل تغيير. ولحجز التحديثات حتى يوافق عليها مسؤول في Gateway، ثبّت `edge-relay-hold.conf` كما يقول التعليق في أعلى ذلك الملف، وأوقف المؤقّت. كل ما يفعله هذا، وما لا يستطيعه، في [مرجع Edge Relay](/ar/edge-relay/reference/#تحديث-relay).
+إن لم تجتز صورة جديدة فحص صحتها، يعيد Podman الصورة القديمة. تعرض قائمة الأسطول في Gateway إصدار كل مرحّل وملخّص صورته وتسجّل كل تغيير. ولحجز التحديثات حتى يوافق عليها مسؤول في Gateway، ثبّت `relay-hold.conf` كما يقول التعليق في أعلى ذلك الملف، وأوقف المؤقّت. كل ما يفعله هذا، وما لا يستطيعه، في [مرجع Relay](/ar/relay/reference/#تحديث-relay).
 
-لتطبيق تغيير على الملف المحلي: عدّله، ثم نفّذ `sudo systemctl restart edge-relay.service`. يقرأ المرحّل ذلك الملف عند الإقلاع ولا يراقبه.
+لتطبيق تغيير على الملف المحلي: عدّله، ثم نفّذ `sudo systemctl restart relay.service`. يقرأ المرحّل ذلك الملف عند الإقلاع ولا يراقبه.
 
-ملف الأجهزة الذي يدفعه Gateway لا يحتاج إلى شيء من هذا: يُطبَّق مباشرة دون إعادة تشغيل. لا يمكن كتابته إلى `/etc/edge-relay/devices.json` (فهو مركّب `:ro` على جذر للقراءة فقط)، لذا يوضع على مجلد البيانات الحجمي باسم `/data/pushed-devices.json`، وما دام موجودًا فهو ما يشغّله المرحّل ويقلع منه. تبقى تعديلاتك على الملف المحلي دون استخدام حتى تمسح ما دُفع: `DELETE /api/fleet/{id}/config` على Gateway أثناء تشغيل المرحّل، فيعود إلى الملف المحلي فورًا. يذكر journal أي ملف يعمل عليه، فتحقق هناك قبل أن تشكّ في JSON الخاص بك.
+ملف الأجهزة الذي يدفعه Gateway لا يحتاج إلى شيء من هذا: يُطبَّق مباشرة دون إعادة تشغيل. لا يمكن كتابته إلى `/etc/relay/devices.json` (فهو مركّب `:ro` على جذر للقراءة فقط)، لذا يوضع على مجلد البيانات الحجمي باسم `/data/pushed-devices.json`، وما دام موجودًا فهو ما يشغّله المرحّل ويقلع منه. تبقى تعديلاتك على الملف المحلي دون استخدام حتى تمسح ما دُفع: `DELETE /api/fleet/{id}/config` على Gateway أثناء تشغيل المرحّل، فيعود إلى الملف المحلي فورًا. يذكر journal أي ملف يعمل عليه، فتحقق هناك قبل أن تشكّ في JSON الخاص بك.
 
 تم التحقق مقابل ملف `quadlet` الثنائي الحقيقي (`/usr/libexec/podman/quadlet -dryrun` من `podman-5.8.6`): تُحلَّل الوحدتان دون أخطاء وتولّدان استدعاء `podman run` المتوقع، مع ربط تبعية المجلد الحجمي والسر تلقائيًا.

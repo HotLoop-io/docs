@@ -5,7 +5,7 @@ description: "把 Glass 画面导出为文件，再导入另一个安装，所�
 
 画面属于客户，并以文件的形式流转。从一个安装导出 Glass 画面，导入另一个安装，它的任何内容都不存放在 HotLoop 的代码里：不是布局，不是变量名，也不是文字。同一个文件在 HotLoop IoT、Edge 和 Gateway 中都能用，因为它们运行同一套 Glass 画面（[HotLoop Glass](/zh-hans/iot/dashboards/)）。
 
-Edge Relay 没有界面，也没有画面。Flow 的 Glass 画面是其流程的一部分，流程有自己的导入和导出。对于 HotLoop for CODESYS，画面就是 Edge 的画面。
+Relay 没有界面，也没有画面。Flow 的 Glass 画面是其流程的一部分，流程有自己的导入和导出。对于 HotLoop for CODESYS，画面就是 Edge 的画面。
 
 ## 使用方法
 

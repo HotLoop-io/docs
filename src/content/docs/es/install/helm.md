@@ -147,7 +147,7 @@ Limite el ingress al namespace del panel cuando lo conozca. El egress es deliber
 
 ### Hardware: radios USB, adaptadores serie y Bluetooth
 
-Desde la 4.19.7 todos los charts de HotLoop (Gateway, IoT, Edge y el Edge Relay) traen activado el acceso que necesita el hardware, de modo que una instalación simple desde la App Store o desde helm ve lo que está conectado al nodo sin ninguna edición a mano, en la red de pods. Es el bloque `hardware:` de `values.yaml`: tres interruptores activados por defecto y uno opcional desactivado:
+Desde la 4.19.7 todos los charts de HotLoop (Gateway, IoT, Edge y el Relay) traen activado el acceso que necesita el hardware, de modo que una instalación simple desde la App Store o desde helm ve lo que está conectado al nodo sin ninguna edición a mano, en la red de pods. Es el bloque `hardware:` de `values.yaml`: tres interruptores activados por defecto y uno opcional desactivado:
 
 | Valor | Por defecto | Qué hace |
 |---|---|---|

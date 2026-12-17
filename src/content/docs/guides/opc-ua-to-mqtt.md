@@ -13,7 +13,7 @@ Nineteen native drivers, OPC UA, Modbus and Sparkplug B in one namespace. Free t
 
 Keep PubSub in the same stream as the rest of the plant. [Try HotLoop free](/iot/install/).
 
-## Point the Edge Relay at the server
+## Point the Relay at the server
 
 The device file names the server and the node ids to read.
 
@@ -41,7 +41,7 @@ The device file names the server and the node ids to read.
 }
 ```
 
-[Install the relay](/edge-relay/install/) with Helm or Podman Quadlet, name your broker and group, and the tags appear as a Sparkplug B edge node.
+[Install the relay](/relay/install/) with Helm or Podman Quadlet, name your broker and group, and the tags appear as a Sparkplug B edge node.
 
 ## It subscribes, it does not poll
 

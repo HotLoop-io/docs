@@ -7,6 +7,6 @@ sidebar:
 
 Dette er multi-arkitektur-bygget av [4.25.6](/nb/releases/hotloop-4-25-6/). Produktkoden er den samme som i 4.25.6: en panel-PC åpner Glass-skjermbildet sitt på sekunder i et anlegg med nitti skjermbilder, et skjermbilde passer i displayet med hele den nederste linjen, og en omstart venter ikke lenger på en bortkommen MQTT-klient.
 
-4.25.7 bygger hele settet: Gateway for amd64 og arm64, og Edge, IoT og Edge Relay for amd64, arm64 og arm/v7. Les [notatene for 4.25.6](/nb/releases/hotloop-4-25-6/) for alt som er endret.
+4.25.7 bygger hele settet: Gateway for amd64 og arm64, og Edge, IoT og Relay for amd64, arm64 og arm/v7. Les [notatene for 4.25.6](/nb/releases/hotloop-4-25-6/) for alt som er endret.
 
 - Alle fire chartene (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) står på 4.25.7, med alle tidligere versjoner fortsatt i indeksen.

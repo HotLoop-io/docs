@@ -18,7 +18,7 @@ Hvor det står i EmberNet-dokumentasjonen:
 - [Tilgang til EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
 - [HotLoop Edge i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
 - [HotLoop IoT i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Edge Relay i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Relay i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [HotLoop Flow i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
 - [HotLoop Cascade i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 - [HotLoop for CODESYS i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)

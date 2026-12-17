@@ -27,12 +27,12 @@ export const GLOBAL = [
   { sub: [/\s*\(`(?:Containerfile|Dockerfile)[^`]*`[^()]*\)/g, ''] },
   // A pointer to a file in our repository is a pointer to a page on this site, said by what it is.
   { sub: [/\[`?docs\/PRODUCTS\.md`?\]/g, '[the products page]'] },
-  { sub: [/\[`?docs\/EDGE-RELAY\.md`?\]/g, '[the Edge Relay reference]'] },
+  { sub: [/\[`?docs\/(?:EDGE-RELAY|RELAY)\.md`?\]/g, '[the Relay reference]'] },
   { sub: [/\[`?docs\/EDGE-PUBLISH\.md`?\]/g, '[Edge publish]'] },
   { sub: [/\[`?docs\/DEPLOYMENT\.md`?\]/g, '[the k3s and Helm page]'] },
   { sub: [/\[`?docs\/ROADMAP\.md`?\]/g, '[the roadmap]'] },
   { sub: [/\[`?docs\/MCP\.md`?\]/g, '[the MCP page]'] },
-  { sub: [/(?<![\w/.-])`?docs\/EDGE-RELAY\.md`?/g, 'the Edge Relay reference'] },
+  { sub: [/(?<![\w/.-])`?docs\/(?:EDGE-RELAY|RELAY)\.md`?/g, 'the Relay reference'] },
   { sub: [/(?<![\w/.-])`?docs\/EDGE-PUBLISH\.md`?/g, 'the Edge publish page'] },
   { sub: [/(?<![\w/.-])`?docs\/FLEET\.md`?/g, 'the fleet management page'] },
   { sub: [/(?<![\w/.-])`?docs\/DEPLOYMENT\.md`?/g, 'the k3s and Helm page'] },
@@ -47,7 +47,7 @@ export const GLOBAL = [
   // Our build files, our repository layout, and the libraries and test peers underneath.
   { cut: /\bthird_party\b|\bCGO_ENABLED\b|\bContainerfile|\bDockerfile|\bdocker-publish|\bthis repo(?:sitory)?\b|\b[a-z_]+\.go\b|\bmain\.go\b|\b(?:gopcua|awcullen|asyncua|bacpypes3?|gosnmp|snmpd|pymodbus|open62541|opc-plc|OPC PLC|Pallets Jinja2|libplctag|nptdms|otel\/opentelemetry-collector)\b/ },
   // A page name the subs above put at the start of a sentence starts with a capital.
-  { sub: [/(?<!\b(?:e\.g|i\.e|vs|etc))([.!?]\s+)the (MCP page|roadmap|products page|k3s and Helm page|Edge Relay reference|Edge publish page|fleet management page|alarm notifications page)\b/g, (m, a, b) => `${a}The ${b}`] },
+  { sub: [/(?<!\b(?:e\.g|i\.e|vs|etc))([.!?]\s+)the (MCP page|roadmap|products page|k3s and Helm page|Relay reference|Edge publish page|fleet management page|alarm notifications page)\b/g, (m, a, b) => `${a}The ${b}`] },
   // A generated reference page's note to its maintainers is for them, not the reader, so it stays in the source as a comment.
   { sub: [/^(Generated from [^\n]*\. Do not edit by hand[^\n]*(?:\n[^\n]+)*)\n/gm, (m, note) => `<!-- ${note.replace(/\s*\n\s*/g, ' ').replace(/--/g, '-')} -->\n`] },
   { sub: [/ in the lab\b/g, ' in testing'] },
@@ -98,7 +98,7 @@ export const PRE = {
 
   'releases/hotloop-4-18-10': [
     { sub: [/There is no 4\.18\.0, 4\.18\.1[\s\S]*?plus what changed on main since 4\.18\.3 was\s+tagged\./,
-      "There is no 4.18.0, 4.18.1, 4.18.2, 4.18.3, 4.18.4, 4.18.5, 4.18.6, 4.18.7 or 4.18.9 to install, and 4.18.8 is not one to run. Nine of those tags published nothing. 4.18.8 left images on ghcr.io with no chart and no release, and moved `:stable` and `:latest` for the Gateway, Edge Relay and IoT, so a box that follows `:stable` may have run 4.18.8 until it updated. 4.18.10 replaces it and carries every fix from those tags. A discovered device's value could be stamped older than its own \"nothing yet\" reading, and the cache dropped it. The dashboard stops redrawing a gauge that hasn't changed. The broker built into HotLoop refused a listener's subscription when its packet id matched a message it was sending that same client, so the device behind that subscription was never discovered, and a client that published with the same packet id as a QoS 1 or 2 message the broker still owed made the broker drop its own message and never resend it after a reconnect. The broker keeps the two directions in separate tables now, and a broker that refuses a subscription says so in its log. A dashboard still loading no longer writes its address over the one the person had just moved to. If your phones log in to ntfy with a password from the same address HotLoop publishes from, give that user a tier too. 4.18.10 is everything 4.18.0 was going to be, plus what changed since 4.18.3 was tagged."] },
+      "There is no 4.18.0, 4.18.1, 4.18.2, 4.18.3, 4.18.4, 4.18.5, 4.18.6, 4.18.7 or 4.18.9 to install, and 4.18.8 is not one to run. Nine of those tags published nothing. 4.18.8 left images on ghcr.io with no chart and no release, and moved `:stable` and `:latest` for the Gateway, Relay and IoT, so a box that follows `:stable` may have run 4.18.8 until it updated. 4.18.10 replaces it and carries every fix from those tags. A discovered device's value could be stamped older than its own \"nothing yet\" reading, and the cache dropped it. The dashboard stops redrawing a gauge that hasn't changed. The broker built into HotLoop refused a listener's subscription when its packet id matched a message it was sending that same client, so the device behind that subscription was never discovered, and a client that published with the same packet id as a QoS 1 or 2 message the broker still owed made the broker drop its own message and never resend it after a reconnect. The broker keeps the two directions in separate tables now, and a broker that refuses a subscription says so in its log. A dashboard still loading no longer writes its address over the one the person had just moved to. If your phones log in to ntfy with a password from the same address HotLoop publishes from, give that user a tier too. 4.18.10 is everything 4.18.0 was going to be, plus what changed since 4.18.3 was tagged."] },
   ],
   'releases/cascade-0-1-1': [
     { sub: [/its chart test failed on a hosted runner and we cancelled the run, so nothing reached the registry\. A tag stays where it is, so this is the same code with the test fixed\. That test checked[\s\S]*?pass by luck\./, "it was cancelled before anything reached the registry. A tag stays where it is, so this is the same code, published."] },
@@ -133,7 +133,7 @@ export const PRE = {
     { sub: [ws('once that shape is proven on the lab controller and one empty port.'), 'once that shape is proven on a real controller and one empty port.'] },
   ],
   'products': [
-    { rewrite: 'How they ship', text: 'One `v` tag releases all four, so IoT, Edge, the Gateway and the Edge Relay always share a version. Before anything is built, every chart\'s version and image is checked against the tag, every Quadlet app unit is checked to follow `:stable` with a healthcheck, and every database unit is checked to match its chart and never be auto-updated. The IoT and Edge charts are generated from the Gateway chart, so a fix to one reaches all three.' },
+    { rewrite: 'How they ship', text: 'One `v` tag releases all four, so IoT, Edge, the Gateway and the Relay always share a version. Before anything is built, every chart\'s version and image is checked against the tag, every Quadlet app unit is checked to follow `:stable` with a healthcheck, and every database unit is checked to match its chart and never be auto-updated. The IoT and Edge charts are generated from the Gateway chart, so a fix to one reaches all three.' },
     { sub: [ws("Those are on disk. What a product uses running, with devices polling on a real Pi, hasn't been measured yet: idle with no devices, HotLoop sits around 10 MB of RSS and PostgreSQL around 12 MB, and that's the floor, not the number."),
       "Those are on disk. Running with no devices, HotLoop sits around 10 MB of RSS and PostgreSQL around 12 MB, and that's the floor, not the number: what a product uses with devices polling depends on the devices."] },
     { sub: [/What's been run: the Quadlet units, IoT then Edge then the Gateway,[\s\S]*?until it has been\./,
@@ -218,8 +218,8 @@ export const PRE = {
     { sub: [ws("(bbolt's own count of leaf bytes)"), "(the queue's own count of leaf bytes)"] },
     { drop: /It only\s+creates and removes containers named `sfp-\*`/ },
   ],
-  'edge-relay/reference': [
-    { sub: [ws('`cmd/edge-relay` never imports `internal/store` (PostgreSQL/TimescaleDB), `internal/api` (the web UI and auth), `internal/mcpserver`, `internal/mcpclient`, `internal/automation` or `internal/entity` (the entity registry).'),
+  'relay/reference': [
+    { sub: [ws('`cmd/relay` never imports `internal/store` (PostgreSQL/TimescaleDB), `internal/api` (the web UI and auth), `internal/mcpserver`, `internal/mcpclient`, `internal/automation` or `internal/entity` (the entity registry).'),
       'It carries no database, no web UI, no authentication, no MCP server or client, no automation engine and no entity registry.'] },
   ],
   'iot/integrations': [
@@ -446,7 +446,7 @@ const VOICE = {
 | Gateway OPC UA client → Ignition OPC UA server, secured, signed in | **Verified** (4.15.2) |
 | Ignition OPC UA client → Gateway OPC UA server | **Verified** (September 27, 2026, Ignition 8.3.9 against 4.15.3), every policy Ignition offers |
 | Gateway Sparkplug edge node → Ignition MQTT Engine | Next. Needs the Cirrus Link MQTT Engine 5.x module for 8.3 |
-| Edge Relay → Ignition MQTT Engine | Next, with the same module |
+| Relay → Ignition MQTT Engine | Next, with the same module |
 | Gateway as Sparkplug host ← Ignition MQTT Transmission | Next |
 
 ---` },
@@ -530,7 +530,7 @@ PAGE['cascade/status'] = [...(PAGE['cascade/status'] || []), { sub: [ws("What is
 // repo's own docs keep saying, and a section that is proof is named for what it has been run against (Patrick 2026-11-28). These
 // are page rules, so a source doc that changes under one stops the sync and gets read again.
 const SELL = {
-  'gateway/reports': [], 'gateway/fleet': [], 'edge-relay/reference': [], 'edge/edge-publish': [], 'edge/opc-ua-server': [], 'iot/backup': [], 'iot/broker': [], 'iot/notifications': [],
+  'gateway/reports': [], 'gateway/fleet': [], 'relay/reference': [], 'edge/edge-publish': [], 'edge/opc-ua-server': [], 'iot/backup': [], 'iot/broker': [], 'iot/notifications': [],
 };
 for (const slug of Object.keys(SELL)) PAGE[slug] = [...(PAGE[slug] || []), { sub: [/^## What has and has not been verified$/m, '## What it has been run against'] }];
 const add = (slug, ...rules) => { PAGE[slug] = [...(PAGE[slug] || []), ...rules]; };
@@ -566,7 +566,7 @@ add('flow/flowlab',
   { cut: /That is the event structure, and it is not built/ },
   { cut: /A scripted serial device, to test a cable pull or a run of garbage frames, is not built/ });
 add('iot/dashboards', { drop: /^- \*\*Holding a button\.\*\*/ });
-add('iot/protocols', { sub: [ws("HotLoop's Sparkplug edge node and Edge Relay against Ignition's MQTT Engine are next and not done."), "Next: HotLoop's Sparkplug edge node and Edge Relay will run against Ignition's MQTT Engine."] });
+add('iot/protocols', { sub: [ws("HotLoop's Sparkplug edge node and Relay against Ignition's MQTT Engine are next and not done."), "Next: HotLoop's Sparkplug edge node and Relay will run against Ignition's MQTT Engine."] });
 // The keyword block goes in front of the Native drivers heading, which the page gets from the rename in the page rules above, so it has to run after them (it was in PRE, where the heading does not exist yet).
 add('iot/protocols', { sub: [ws('## Native drivers'), `## EtherNet/IP gateway software for the plant floor
 

@@ -39,7 +39,7 @@ and below it every version back to 4.4.0.
   variables that nothing reads.
 - **Ignition 8.3.9 reads our OPC UA server**, verified end to end, and the
   server reports `HotLoop` as its manufacturer now.
-- **The Edge Relay ships** as its own image and chart, in lockstep with the
+- **The Relay ships** as its own image and chart, in lockstep with the
   Gateway. TimescaleDB 2.30.1, and the extension updates itself now.
 
 ### API changes

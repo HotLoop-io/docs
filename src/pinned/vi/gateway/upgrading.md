@@ -49,7 +49,7 @@ helm upgrade hotloop hotloop/hotloop --version {{hotloop}} \
   --namespace hotloop --reset-then-reuse-values
 ```
 
-Giống như vậy cho `hotloop-edge`, `hotloop-iot` và `hotloop-edge-relay`. Cơ sở dữ liệu đã là PostgreSQL 17 từ 4.18.11, và không có gì ở đây thay đổi nó, nên `helm rollback` về 4.18.11 là ổn.
+Giống như vậy cho `hotloop-edge`, `hotloop-iot` và `hotloop-relay`. Cơ sở dữ liệu đã là PostgreSQL 17 từ 4.18.11, và không có gì ở đây thay đổi nó, nên `helm rollback` về 4.18.11 là ổn.
 
 - **Agent có thể ghi.** `allowMcpWrites` được bật theo mặc định trong mã và trong cả ba chart. Một bản triển khai có `allowWrites` bật và chưa bao giờ đặt `allowMcpWrites` sẽ nhận ghi từ agent ở lần nâng cấp này, qua cùng cổng kiểm soát như màn hình. Bản triển khai đã lưu `allowMcpWrites: false` vẫn tắt. Nếu bạn muốn agent chỉ đọc, hãy đặt nó thành `false` trước khi nâng cấp.
 - **Endpoint MCP luôn có token.** Một tệp nhị phân chạy riêng hoặc một unit Quadlet chưa từng đặt token sẽ tự tạo một cái ở lần khởi động đầu và giữ trong cơ sở dữ liệu của nó. `hotloop mcp-token` in nó ra, và một agent trỏ tới `/mcp` mà không có token sẽ ngừng hoạt động cho đến khi bạn đưa token này cho nó.
@@ -90,9 +90,9 @@ Giống như vậy cho `hotloop-edge` và `hotloop-iot`. Hãy sao lưu trên 4.1
 - **Giờ có khóa tài khoản, cho mọi bản cài.** Mười lần nhập sai mật khẩu hoặc PIN liên tiếp sẽ khóa riêng tài khoản đó 5 phút, và quản trị viên có thể mở khóa. Một script thử lại mật khẩu sai hơn mười lần sẽ bắt đầu nhận `429`. `HOTLOOP_AUTH_LOCKOUT_ATTEMPTS=0` tắt nó.
 - **Tắt việc nâng cấp.** `database.postgresql.upgrade.enabled: false` bỏ các init container, và khi đó ổ lưu trữ còn ở 16 sẽ làm cơ sở dữ liệu không khởi động. Hãy để bật. Khi bật, bản cài mới vẫn kéo image PostgreSQL 16 một lần trên mỗi node, vì image của init container được kéo trước khi nó chạy.
 
-### Quadlet và Edge Relay
+### Quadlet và Relay
 
-Chép `hotloop-db.container`, `hotloop-db-upgrade.container` và `hotloop-db-upgrade.sh` mới từ thư mục sản phẩm của bạn trong `deploy/quadlet/` vào thư mục unit, chạy `systemctl daemon-reload` và khởi động lại `hotloop-db.service`. Unit cơ sở dữ liệu yêu cầu unit nâng cấp, nên một thiết bị chỉ nhận unit cơ sở dữ liệu mới sẽ không khởi động trên dữ liệu 16, và nói rõ lý do. Edge Relay không có cơ sở dữ liệu và không có gì phải làm. Nó được phát hành ở {{hotloop}} vì mọi sản phẩm phát hành đồng bộ với nhau.
+Chép `hotloop-db.container`, `hotloop-db-upgrade.container` và `hotloop-db-upgrade.sh` mới từ thư mục sản phẩm của bạn trong `deploy/quadlet/` vào thư mục unit, chạy `systemctl daemon-reload` và khởi động lại `hotloop-db.service`. Unit cơ sở dữ liệu yêu cầu unit nâng cấp, nên một thiết bị chỉ nhận unit cơ sở dữ liệu mới sẽ không khởi động trên dữ liệu 16, và nói rõ lý do. Relay không có cơ sở dữ liệu và không có gì phải làm. Nó được phát hành ở {{hotloop}} vì mọi sản phẩm phát hành đồng bộ với nhau.
 
 ### Thay đổi API từ 4.18.10
 
@@ -123,9 +123,9 @@ helm upgrade <release> hotloop/hotloop --version {{hotloop}} --reset-then-reuse-
 - **Quay lại 4.17.0 giờ là một phép hoán đổi cơ sở dữ liệu, không phải `helm rollback`.** Lược đồ chỉ lớn thêm và 4.17.0 chạy được trên nó, nhưng cơ sở dữ liệu của 4.17.0 là PostgreSQL 16 và sẽ không mở thư mục 17 mà lần nâng cấp để lại; phép hoán đổi ngược nằm ở phần 4.18.10. Dù sao cũng hãy sao lưu trước khi nâng cấp. Từ đây ứng dụng cũng đếm cơ sở dữ liệu đi trước nó bao xa, và từ chối khởi động, nêu tên cả hai phiên bản, khi cơ sở dữ liệu đã đi trước hai bản phát hành.
 - **Muốn một sản phẩm khác?** Từ IoT lên Edge lên Gateway giữ nguyên mọi thiết bị, tag, thực thể, tự động hóa, báo động, người dùng và từng giờ lịch sử. Hãy sao lưu, rồi `helm upgrade hotloop hotloop/hotloop-edge` trên cùng release. [Dòng sản phẩm](/vi/products/) có cách làm. Đi ngược xuống một sản phẩm thấp hơn không phải việc nên làm trên thiết bị bạn coi trọng.
 
-### Edge Relay và Quadlet
+### Relay và Quadlet
 
-Hãy nâng cấp chart của relay cũng với `--reset-then-reuse-values`. Người dùng Quadlet lấy `edge-relay.container` mới: nó theo `:stable` thay vì ghim 4.17.0, và mang healthcheck cùng `--sdnotify=healthy` giúp một bản cập nhật xấu được rollback. Thiếu hai thứ đó, một bản cập nhật chết vẫn được báo là thành công. Một tệp thiết bị đẩy từ Gateway giờ được áp dụng ngay, không cần khởi động lại, trong khi ở 4.17.0 nó phải chờ một lần. [Trang cài đặt Edge Relay](/vi/edge-relay/install/) có unit đầy đủ.
+Hãy nâng cấp chart của relay cũng với `--reset-then-reuse-values`. Người dùng Quadlet lấy `relay.container` mới: nó theo `:stable` thay vì ghim 4.17.0, và mang healthcheck cùng `--sdnotify=healthy` giúp một bản cập nhật xấu được rollback. Thiếu hai thứ đó, một bản cập nhật chết vẫn được báo là thành công. Một tệp thiết bị đẩy từ Gateway giờ được áp dụng ngay, không cần khởi động lại, trong khi ở 4.17.0 nó phải chờ một lần. [Trang cài đặt Relay](/vi/relay/install/) có unit đầy đủ.
 
 Gateway giờ có các unit Quadlet, thứ mà 4.17.0 không có. Chúng nằm trong thư mục `gateway/` của [Podman Quadlet](/vi/install/quadlet/), và [trang cài đặt Gateway](/vi/gateway/install/#podman-quadlet) có các bước.
 
@@ -139,7 +139,7 @@ Gateway giờ có các unit Quadlet, thứ mà 4.17.0 không có. Chúng nằm t
 
 Đây là bước tới 4.17.0, và từ 4.17.0 bạn đi tiếp tới {{hotloop}} theo [phần ở trên](#nâng-cấp-từ-4170). Mọi điều bên dưới đã được kiểm chứng với 4.17.0.
 
-Vì sao nên làm: 4.16.0 có lỗi mà một nhà máy đang chạy có thể vấp phải, và 4.17.0 sửa chúng. Dòng lệnh có thể nuốt mất một lệnh Set, nên vận hành viên thấy dòng lệnh đóng lại, tưởng giá trị đặt đã đi, mà không có gì được ghi. Lưu một quy tắc trong trình soạn thảo, kể cả chỉ để đổi tên, lặng lẽ đặt lại ngân sách chạy của nó về năm phút. Một tệp thiết bị đẩy tới Edge Relay không bao giờ tới nơi, trong khi Gateway báo `config pushed`. Và một bản triển khai từ App Store của EmberNet mất tenant của nó. Ngoài các bản sửa, bạn có [công thức](/vi/iot/recipes/), [script](/vi/iot/scripts/), [blueprint](/vi/iot/blueprints/), [helper](/vi/iot/helpers/), [sổ nhật ký](/vi/iot/logbook/), các bước [tự động hóa](/vi/iot/automations/) mới, [UniFi](/vi/iot/unifi/) chỉ đọc, và [MCP](/vi/iot/mcp/) tăng từ 16 công cụ lên 25.
+Vì sao nên làm: 4.16.0 có lỗi mà một nhà máy đang chạy có thể vấp phải, và 4.17.0 sửa chúng. Dòng lệnh có thể nuốt mất một lệnh Set, nên vận hành viên thấy dòng lệnh đóng lại, tưởng giá trị đặt đã đi, mà không có gì được ghi. Lưu một quy tắc trong trình soạn thảo, kể cả chỉ để đổi tên, lặng lẽ đặt lại ngân sách chạy của nó về năm phút. Một tệp thiết bị đẩy tới Relay không bao giờ tới nơi, trong khi Gateway báo `config pushed`. Và một bản triển khai từ App Store của EmberNet mất tenant của nó. Ngoài các bản sửa, bạn có [công thức](/vi/iot/recipes/), [script](/vi/iot/scripts/), [blueprint](/vi/iot/blueprints/), [helper](/vi/iot/helpers/), [sổ nhật ký](/vi/iot/logbook/), các bước [tự động hóa](/vi/iot/automations/) mới, [UniFi](/vi/iot/unifi/) chỉ đọc, và [MCP](/vi/iot/mcp/) tăng từ 16 công cụ lên 25.
 
 Đó là một `helm upgrade` đơn giản. Chúng tôi đã render cả hai chart ở cả hai phiên bản: mọi selector và mọi volume claim đều giống hệt, và đối tượng mới duy nhất là Secret của khóa.
 
@@ -161,13 +161,13 @@ Chúng tôi đã kiểm tra điều này bằng cách chạy image 4.16.0 đã p
 
 Vì vậy việc mới sau lần nâng cấp này: sao lưu `<release>-secret-key` theo cách bạn sao lưu các secret khác của cluster, và giữ nó ở nơi khác, không phải cạnh các bản sao lưu. Một khóa nằm cạnh chính các bản sao lưu nó bảo vệ thì không bảo vệ được gì. [Cài đặt](/vi/gateway/install/#sao-lưu-khóa-trước-khi-bạn-cần-đến-nó) có phần còn lại về những gì khóa này bao phủ.
 
-### Edge Relay
+### Relay
 
 Relay cũng là 4.17.0, phát hành từ cùng tag. Hãy nâng cấp chart của nó lên 4.17.0, bằng cùng loại URL, `https://hotloop.io/hotloop/hotloop-edge-relay-4.17.0.tgz`, và với cùng quy tắc cờ: `--reset-then-reuse-values` hoặc tệp giá trị của bạn. `--reuse-values` trên relay thậm chí không thất bại. Nó bỏ mặc định `pushedDevicesFile` mới của chart, render biến đó rỗng, và một lần đẩy lại chết trên điểm gắn chỉ đọc. Khi đó hãy biết bốn điều.
 
 - **Tệp thiết bị đã đẩy nằm ở `/data/pushed-devices.json`** (`HOTLOOP_EDGE_RELAY_PUSHED_FILE`, `pushedDevicesFile` của chart), trên ổ lưu trữ của relay. Nó thắng `devices` của chart chừng nào còn tồn tại, qua các lần khởi động lại, chuyển pod, và một `helm upgrade` thay đổi `devices`. Relay ghi vào nhật ký nó đã khởi động từ tệp nào. Để quay về tệp cục bộ, `DELETE /api/fleet/{id}/config` trên Gateway (`fleet.config`) khi relay đang kết nối, rồi khởi động lại nó. Lần khởi động lại đó là của 4.17.0. Từ 4.18.10, một relay đang kết nối chuyển ngay tại chỗ.
 - **Một lần đẩy cũ có thể quay lại.** Một lần đẩy bạn làm tới relay 4.16.0 không bao giờ tới nơi, nhưng broker vẫn giữ nó, retained, và relay 4.17.0 nhận nó ở lần khởi động đầu và chạy nó. Nếu nó đã cũ, hãy xóa bằng cùng `DELETE` ngay sau khi nâng cấp rồi khởi động lại relay. Từ 4.18.10 việc xóa được áp dụng ngay và không cần khởi động lại.
-- **Quadlet: lấy `edge-relay.container` mới.** Unit của 4.17.0 ghim 4.17.0 và đặt `HOTLOOP_EDGE_RELAY_PUSHED_FILE`, và unit hiện tại cũng đặt nó, nhưng theo `:stable`. Thiếu dòng đó, một lần đẩy vẫn thất bại trên thư mục gốc chỉ đọc. [Trang cài đặt Edge Relay](/vi/edge-relay/install/#quadlet) có unit đầy đủ.
+- **Quadlet: lấy `relay.container` mới.** Unit của 4.17.0 ghim 4.17.0 và đặt `HOTLOOP_EDGE_RELAY_PUSHED_FILE`, và unit hiện tại cũng đặt nó, nhưng theo `:stable`. Thiếu dòng đó, một lần đẩy vẫn thất bại trên thư mục gốc chỉ đọc. [Trang cài đặt Relay](/vi/relay/install/#quadlet) có unit đầy đủ.
 - **`persistence.enabled=false` giờ khởi động được,** trên một emptyDir bị giới hạn ở `persistence.size`. Hãy biết cái giá trước khi chọn: mỗi lần pod bị thay, bạn mất hàng đợi chuyển tiếp, mọi tệp thiết bị đã đẩy và chứng chỉ client OPC UA. Thứ gì bạn quan tâm thì dùng PVC, đó là mặc định.
 
 ### Một script gọi API sẽ nhận thấy gì

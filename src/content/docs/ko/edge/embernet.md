@@ -15,7 +15,7 @@ EmberNet 문서에서 볼 수 있는 곳입니다.
 - [App Store 개요](https://docs.embernet.ai/docs/app-store/overview)
 - [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
 - [EmberNet의 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet의 HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet의 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet의 FUXA](https://docs.embernet.ai/docs/app-store/fuxa)
 - [EmberNet의 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
 

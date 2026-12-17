@@ -7,7 +7,7 @@ Sparkplug 发布自 4.5.0 起，把 HotLoop 变成一个 Sparkplug B **边缘节
 
 Sparkplug 发布在 Gateway 和 Edge 中默认开启，在拥有代理和 Sparkplug 组之前保持空闲；代理和组可来自图表或环境，也可由管理员在设置的“告警和读数去向”中填写（参见[告警通知](/zh-hans/iot/notifications/#报警发往何处设置)）。那里保存的内容优先，并在 HotLoop 启动时读取，因为发布者拥有队列文件和节点。什么都没给时，它不发布任何内容，也不阻止 HotLoop 启动。
 
-打开它之后，它运行在同一个 Gateway 进程内，仍然连接着 TimescaleDB，适用于现场既想在本地使用完整 Gateway 的界面和历史数据，又想向中央 Gateway 上行的情况。针对多个 Edge Relay 的设备群管理，在 4.7.0（根据它们的 Birth 和 Death 进行跟踪）和 4.8.0（配置推送）中加入；见设备群管理页面。
+打开它之后，它运行在同一个 Gateway 进程内，仍然连接着 TimescaleDB，适用于现场既想在本地使用完整 Gateway 的界面和历史数据，又想向中央 Gateway 上行的情况。针对多个 Relay 的设备群管理，在 4.7.0（根据它们的 Birth 和 Death 进行跟踪）和 4.8.0（配置推送）中加入；见设备群管理页面。
 
 ## 打开它
 
@@ -125,7 +125,7 @@ AWS IoT Core 通过证书接纳设备。它是 8883 端口上的 TLS 之上的 M
 
 密钥以密封方式存储，不会再次显示。策略必须允许客户端 id `iiot-edge-<group>-<node>` 连接、向 `spBv1.0/<group>/*` 发布并订阅 `spBv1.0/<group>/NCMD/<node>`。它还必须允许其订阅同一节点的配置主题。代理拒绝握手，就意味着上行链路中断。这时读数会在磁盘上等待，修复后再发出。
 
-在 Chart（Gateway、Edge 和 Edge Relay）中，`edgePublish.clientCertSecret` 指向一个 Secret。它包含 `tls.crt` 和 `tls.key`，仅在使用私有 CA 时还有 `ca.crt`。Chart 会挂载它并设置三个 `_FILE` 变量，同时设置 `edgePublish.tls: true`。
+在 Chart（Gateway、Edge 和 Relay）中，`edgePublish.clientCertSecret` 指向一个 Secret。它包含 `tls.crt` 和 `tls.key`，仅在使用私有 CA 时还有 `ca.crt`。Chart 会挂载它并设置三个 `_FILE` 变量，同时设置 `edgePublish.tls: true`。
 
 **已验证：** 登录，没有证书的节点和持有其他 CA 证书的节点被拒绝。还有持有正确证书的节点发布 NBIRTH 和 NDATA。依据是启用了 `require_certificate` 的真实 Mosquitto 2.1.2。**接下来：** 对 AWS IoT Core 本身运行同样的测试。
 
@@ -156,4 +156,4 @@ edgePublish:
 - 节点 id 默认是发布名称，而不是 Pod 的主机名。Deployment 的 Pod 每次滚动发布都会得到新的主机名，主机每次都会看到一个新的边缘节点，缓冲的读数就会在它名下回放。
 - Deployment 切换为 `Recreate`，`replicaCount` 必须为 1。队列文件会加锁：在滚动更新下，新 Pod 打不开它，永远不会就绪，发布就会卡住。而且两个副本就会是同一个节点 id 上的两个发布器。
 
-Edge Relay 图表（`charts/hotloop-edge-relay`）有它自己的 `edgePublish:` 块，思路相同，只是没有 `enabled`：relay 总是发布。
+Relay 图表（`charts/hotloop-relay`）有它自己的 `edgePublish:` 块，思路相同，只是没有 `enabled`：relay 总是发布。

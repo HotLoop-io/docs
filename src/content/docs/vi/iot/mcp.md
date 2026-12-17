@@ -351,7 +351,7 @@ Một tác tử có thể thay đổi một màn hình Glass, một broker hay m
 
 ### Quản trị
 
-Tài khoản người dùng, cài đặt, bản sao lưu, chính sách leo thang, các đích historian, tài khoản đăng nhập broker, đội Edge Relay và báo cáo theo lịch là của quản trị viên, và chúng cũng là tool: bốn mươi ba cái, cùng mẫu với phần còn lại. Mỗi cái là một route chạy qua handler của chính nó với quyền mà route đó yêu cầu (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), một lý do cho mỗi thay đổi và agent trong dòng kiểm toán. Một route từ chối thì từ chối agent bằng đúng lời đó. Các lệnh đọc (tool `list_` và `get_`) không cần lý do hay công tắc ghi, nhưng vẫn cần vai trò ghi của người gọi khi có đặt vai trò, vì quyền mà chúng mang là của quản trị viên. Các tool về đội thiết bị và báo cáo chỉ có trong sản phẩm có tính năng đó.
+Tài khoản người dùng, cài đặt, bản sao lưu, chính sách leo thang, các đích historian, tài khoản đăng nhập broker, đội Relay và báo cáo theo lịch là của quản trị viên, và chúng cũng là tool: bốn mươi ba cái, cùng mẫu với phần còn lại. Mỗi cái là một route chạy qua handler của chính nó với quyền mà route đó yêu cầu (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), một lý do cho mỗi thay đổi và agent trong dòng kiểm toán. Một route từ chối thì từ chối agent bằng đúng lời đó. Các lệnh đọc (tool `list_` và `get_`) không cần lý do hay công tắc ghi, nhưng vẫn cần vai trò ghi của người gọi khi có đặt vai trò, vì quyền mà chúng mang là của quản trị viên. Các tool về đội thiết bị và báo cáo chỉ có trong sản phẩm có tính năng đó.
 
 Hai điều là của riêng các route và đáng biết trước khi tin cậy một công cụ:
 

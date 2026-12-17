@@ -7,7 +7,7 @@ Sparkplug-publisering, siden 4.5.0, gjør HotLoop til en Sparkplug B **kantnode*
 
 Sparkplug-publisering er på som standard i Gateway og Edge og hviler til den har en broker og en Sparkplug-gruppe, fra chartet eller miljøet, eller lagt inn av en administrator under Innstillinger, «Hvor alarmer og avlesninger går» (se [Alarmvarsler](/nb/iot/notifications/#hvor-alarmer-går-innstillinger)). Det som er lagret der, gjelder, og leses når HotLoop starter, fordi publisereren eier køfilen og noden. Uten noe oppgitt publiserer den ingenting og hindrer ikke HotLoop i å starte.
 
-Slått på kjører den i samme Gateway-prosess, fortsatt koblet til TimescaleDB, noe som er nyttig når et anlegg vil ha hele Gateways grensesnitt og historikk lokalt og i tillegg en opplenke til en sentral. Flåtestyring for mange Edge Relay kom i 4.7.0 (sporing, fra deres births og deaths) og 4.8.0 (konfigurasjonspush); se siden om flåtestyring.
+Slått på kjører den i samme Gateway-prosess, fortsatt koblet til TimescaleDB, noe som er nyttig når et anlegg vil ha hele Gateways grensesnitt og historikk lokalt og i tillegg en opplenke til en sentral. Flåtestyring for mange Relay kom i 4.7.0 (sporing, fra deres births og deaths) og 4.8.0 (konfigurasjonspush); se siden om flåtestyring.
 
 ## Slå den på
 
@@ -125,7 +125,7 @@ AWS IoT Core tar imot en enhet via sertifikatet. Det er MQTT over TLS på port 8
 
 Nøkkelen lagres forseglet og vises ikke igjen. Policyen må la klient-id-en `iiot-edge-<group>-<node>` koble til, publisere til `spBv1.0/<group>/*` og abonnere på `spBv1.0/<group>/NCMD/<node>`. Den må også la den abonnere på samme nodes konfigurasjons-topic. En megler som avviser handshaken, er opplinken nede. Avlesningene venter på disk og går når det er fikset.
 
-I chartet (Gateway, Edge og Edge Relay) navngir `edgePublish.clientCertSecret` en Secret. Den har `tls.crt` og `tls.key`, og `ca.crt` bare for en privat CA. Chartet monterer den og setter de tre `_FILE`-variablene, med `edgePublish.tls: true`.
+I chartet (Gateway, Edge og Relay) navngir `edgePublish.clientCertSecret` en Secret. Den har `tls.crt` og `tls.key`, og `ca.crt` bare for en privat CA. Chartet monterer den og setter de tre `_FILE`-variablene, med `edgePublish.tls: true`.
 
 **Verifisert:** innloggingen, en node uten sertifikat og en node med ett fra en annen CA som avvises. Også en node med det riktige som publiserer NBIRTH og NDATA. Beviset er en ekte Mosquitto 2.1.2 med `require_certificate`. **Neste:** den samme kjøringen mot selve AWS IoT Core.
 
@@ -156,4 +156,4 @@ Noen få ting bestemmer chartet for deg:
 - Node-ID-en er som standard release-navnet, ikke pod-vertsnavnet. En Deployment-pod får nytt vertsnavn ved hver utrulling, og verten ville sett en ny kantnode hver gang, med de bufrede avlesningene avspilt under den.
 - Deployment bytter til `Recreate`, og `replicaCount` må være 1. Køfilen tar en lås: Under en rullerende oppdatering kan den nye poden ikke åpne den, blir aldri klar, og utrullingen henger. Og to replikaer ville vært to utgivere på én node-ID.
 
-Edge Relay-chartet (`charts/hotloop-edge-relay`) har sin egen `edgePublish:`-blokk etter samme mønster, uten `enabled`: Relayen publiserer alltid.
+Relay-chartet (`charts/hotloop-relay`) har sin egen `edgePublish:`-blokk etter samme mønster, uten `enabled`: Relayen publiserer alltid.

@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Glass là nơi các màn hình của nhà máy nằm, và một màn hình Glass là một trang thẻ do ai đó dựng nên. Đồng hồ đo, xu hướng, danh sách thực thể, một nút khởi động máy bơm, một sơ đồ mặt bằng với nhiệt độ đặt đúng chỗ các khu vực. Nhà máy cần bao nhiêu thì dựng bấy nhiêu, giao mỗi bảng cho các vai trò cần nó hoặc cho đúng một màn hình nơi nó nằm, và Board cũ chỉ là một trong số đó.
 
-Có trong HotLoop IoT, Edge và Gateway. Edge Relay không có giao diện và không có màn hình Glass. Chế độ bảng điều khiển Glass được dựng hoàn toàn từ trang này và không từ gì khác, và đó là lý do phần còn lại của trang có hình dạng như hiện nay.
+Có trong HotLoop IoT, Edge và Gateway. Relay không có giao diện và không có màn hình Glass. Chế độ bảng điều khiển Glass được dựng hoàn toàn từ trang này và không từ gì khác, và đó là lý do phần còn lại của trang có hình dạng như hiện nay.
 
 ## HMI hiệu năng cao, xây dựng cho ISA-101
 
@@ -258,4 +258,4 @@ Bảng dữ liệu là `dashboards`, thêm trong migration 0023 cho PostgreSQL, 
 - **Bố cục chính xác đến điểm ảnh.** Cố ý như vậy, như đã nói ở trên. Nếu HMI của một cỗ máy thật sự cần một điều khiển ở vị trí cố định, đó là một màn hình dựng cho cỗ máy ấy, và không phải việc của tính năng này.
 - **Hiển thị theo từng thẻ.** Một màn hình Glass được cấp cho các vai trò; một thẻ thì không. Hai nhóm người xem với các thẻ khác nhau là hai màn hình Glass.
 - **Bản đồ ô.** Xem thẻ `map`.
-- **Màn hình Glass trong Edge Relay.** Nó không có giao diện.
+- **Màn hình Glass trong Relay.** Nó không có giao diện.

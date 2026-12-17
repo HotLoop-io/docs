@@ -5,7 +5,7 @@ description: "Einen Glass-Bildschirm als Datei exportieren und importieren, mit 
 
 Ein Bildschirm gehört dem Kunden und reist als Datei. Exportieren Sie eine Glass-Bildschirmseite aus einer Installation, importieren Sie es in eine andere, und nichts davon steckt im Code von HotLoop: weder das Layout noch die Tag-Namen noch der Text. Dieselbe Datei funktioniert in HotLoop IoT, Edge und Gateway, weil sie einen gemeinsamen Satz Glass-Bildschirmseiten betreiben ([HotLoop Glass](/de/iot/dashboards/)).
 
-Das Edge Relay hat keine Oberfläche und keine Bildschirme. Die Glass-Bildschirmseiten von Flow sind Teil seiner Flows, die ihr eigenes Importieren und Exportieren haben. Bei HotLoop for CODESYS sind die Bildschirme die von Edge.
+Das Relay hat keine Oberfläche und keine Bildschirme. Die Glass-Bildschirmseiten von Flow sind Teil seiner Flows, die ihr eigenes Importieren und Exportieren haben. Bei HotLoop for CODESYS sind die Bildschirme die von Edge.
 
 ## So geht es
 

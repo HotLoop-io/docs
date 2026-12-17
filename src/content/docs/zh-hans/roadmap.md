@@ -3,7 +3,7 @@ title: "HotLoop 路线图"
 description: "HotLoop core 今天提供什么、接下来做什么：驱动、Glass 画面、Edge、设备群管理和 OPC UA PubSub。"
 ---
 
-HotLoop core 包括 IoT、Edge、Gateway 和 Edge Relay：一套代码、一个版本、四款产品同一次发布。「现已提供」下的一切今天就在产品里。「接下来」说明每一项到来后会做什么。
+HotLoop core 包括 IoT、Edge、Gateway 和 Relay：一套代码、一个版本、四款产品同一次发布。「现已提供」下的一切今天就在产品里。「接下来」说明每一项到来后会做什么。
 
 其他产品线有各自的路线图：<a href="/zh-hans/flow/roadmap/">Flow</a>、<a href="/zh-hans/cascade/roadmap/">Cascade</a>、<a href="/zh-hans/codesys/roadmap/">HotLoop for CODESYS</a> 和 <a href="/zh-hans/transmitter/roadmap/">Transmitter</a>。<a href="/zh-hans/products/">产品阵容</a>把八款并排列出。
 
@@ -20,7 +20,7 @@ HotLoop core 包括 IoT、Edge、Gateway 和 Edge Relay：一套代码、一个�
 - **OPC UA PubSub。** 通过 UADP 订阅和发布，支持签名和加密的消息，也能跨越组播路由器。
 - **与 Ignition 互通。** 通过安全通道与 Ignition 8.3.9 双向读取的 OPC UA。
 - **Edge。** 面向您已有 SCADA 的 OPC UA 服务器，以及带存储转发的 Sparkplug 发布，上联中断时让工厂照常运转。
-- **Edge Relay 与设备群管理。** 没有数据库也没有界面的小型转发器，以及跟踪并指挥每个已注册 Relay 的 Gateway。
+- **Relay 与设备群管理。** 没有数据库也没有界面的小型转发器，以及跟踪并指挥每个已注册 Relay 的 Gateway。
 - **智能体访问。** 超过 170 个工具，让智能体读取工厂，并只操作您启用过的内容，全程经由 Safe writes。
 - **Safe updates 与 Safe writes。** 设备跟随 `:stable`，更新无法启动时自动回退，每次写入都经过留有审计记录的同一道关口。
 

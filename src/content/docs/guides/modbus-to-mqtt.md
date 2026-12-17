@@ -11,7 +11,7 @@ There are three ways. Pick by what the box is for.
 
 | Path | Use it when |
 |---|---|
-| [Edge Relay](/edge-relay/overview/) | You want a headless box at the machine that polls and forwards, with no database and no screen. |
+| [Relay](/relay/overview/) | You want a headless box at the machine that polls and forwards, with no database and no screen. |
 | [Gateway, Edge, or IoT](/gateway/overview/) | You want screens, alarms, and a historian beside the polling, and a broker in the same process. |
 | [Flow](/flow/overview/) | You want to wire it yourself, with a transform between the register and the topic. |
 
@@ -27,7 +27,7 @@ Vendors disagree about which register comes first in a float32. HotLoop supports
 
 ## Modbus to MQTT in one step
 
-HotLoop reads Modbus TCP and RTU devices and publishes the values to your MQTT broker as plain topics or as Sparkplug B. It serves the same values on OPC UA. Put the headless Edge Relay on any low-cost box next to the machine: readings queue to disk when the uplink dies and replay when it returns. You keep the data, and you lose the glue code.
+HotLoop reads Modbus TCP and RTU devices and publishes the values to your MQTT broker as plain topics or as Sparkplug B. It serves the same values on OPC UA. Put the headless Relay on any low-cost box next to the machine: readings queue to disk when the uplink dies and replay when it returns. You keep the data, and you lose the glue code.
 
 [Follow Modbus to MQTT step by step.](https://hotloop.io/modbus-to-mqtt/)
 
@@ -37,7 +37,7 @@ Modbus is the 1979 workhorse of plant data. HotLoop is a PLC gateway with ninete
 
 [See the HotLoop Gateway.](https://hotloop.io/gateway/)
 
-## With the Edge Relay
+## With the Relay
 
 You need a broker to publish to and a Sparkplug group id. The relay reads one device file, and the device is a Modbus device by `protocol` and `address`.
 
@@ -65,7 +65,7 @@ You need a broker to publish to and a Sparkplug group id. The relay reads one de
 }
 ```
 
-Install the relay with [Helm or Podman Quadlet](/edge-relay/install/) and point it at the broker. From then on every reading goes out as a Sparkplug B edge node, with births, sequence numbers, and deaths the way the specification says.
+Install the relay with [Helm or Podman Quadlet](/relay/install/) and point it at the broker. From then on every reading goes out as a Sparkplug B edge node, with births, sequence numbers, and deaths the way the specification says.
 
 ## Write the register address the way the manual prints it
 
@@ -100,7 +100,7 @@ Flow has Modbus read and write nodes and MQTT 5 nodes, so the flow is a Modbus r
 
 - [Build a unified namespace on Sparkplug B](/guides/unified-namespace/) with the same relay.
 - [OPC UA to MQTT](/guides/opc-ua-to-mqtt/), for devices that speak OPC UA.
-- [Install the Edge Relay](/edge-relay/install/).
+- [Install the Relay](/relay/install/).
 
 ## Questions
 
@@ -110,7 +110,7 @@ A Modbus TCP gateway reads the registers of PLCs, drives and meters and passes t
 
 ### How do I get Modbus to MQTT?
 
-HotLoop polls Modbus TCP and RTU devices and publishes them to an MQTT broker as plain topics or as Sparkplug B. The headless Edge Relay does the same job on a low-cost box next to the machine and queues readings to disk until the uplink returns.
+HotLoop polls Modbus TCP and RTU devices and publishes them to an MQTT broker as plain topics or as Sparkplug B. The headless Relay does the same job on a low-cost box next to the machine and queues readings to disk until the uplink returns.
 
 ### Is HotLoop a PLC gateway for more than Modbus?
 

@@ -3,9 +3,9 @@ title: "منتجات HotLoop: ثمانية في خمسة مسارات"
 description: "ثمانية منتجات في خمسة مسارات للإصدارات: ما في كل منتج أساسي، وقاعدة البيانات التي يشغّلها، وطريقة تثبيتها، وكيف ينتقل الموقع إلى منتج أكبر."
 ---
 
-HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو مع الموقع (IoT وEdge وGateway وEdge Relay)، إضافة إلى Flow لربط المنطق، وCascade لسير العمل، وHotLoop for CODESYS لشاشة وحدة PLC نفسها، وTransmitter لإخراج قيم وحدة PLC إلى الشبكة.
+HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو مع الموقع (IoT وEdge وGateway وRelay)، إضافة إلى Flow لربط المنطق، وCascade لسير العمل، وHotLoop for CODESYS لشاشة وحدة PLC نفسها، وTransmitter لإخراج قيم وحدة PLC إلى الشبكة.
 
-تصدر هذه المنتجات في خمسة مسارات للإصدارات. **HotLoop core** هو IoT وEdge وGateway وEdge Relay: أربعة منتجات، وشيفرة واحدة، ووسم واحد. كل إصدار من core يطرح الأربعة معًا برقم إصدار واحد، ولكل منها صورته ومخطط Helm الخاص به ووحدات Podman Quadlet الخاصة به. اختر ما يناسب الجهاز. كل منتج يتحدث كل البروتوكولات التي يملكها HotLoop، فلا تحتاج أبدًا إلى الانتقال إلى منتج أكبر لمجرد قراءة وحدة PLC على طاولتك. الميزات هي ما يفصل بين المنتجات. أما البروتوكولات فلا.
+تصدر هذه المنتجات في خمسة مسارات للإصدارات. **HotLoop core** هو IoT وEdge وGateway وRelay: أربعة منتجات، وشيفرة واحدة، ووسم واحد. كل إصدار من core يطرح الأربعة معًا برقم إصدار واحد، ولكل منها صورته ومخطط Helm الخاص به ووحدات Podman Quadlet الخاصة به. اختر ما يناسب الجهاز. كل منتج يتحدث كل البروتوكولات التي يملكها HotLoop، فلا تحتاج أبدًا إلى الانتقال إلى منتج أكبر لمجرد قراءة وحدة PLC على طاولتك. الميزات هي ما يفصل بين المنتجات. أما البروتوكولات فلا.
 
 أما **Flow** و**Cascade** و**HotLoop for CODESYS** و**Transmitter** فلكل منها مساره وإصداراته، لذلك لا يحرّك إصدار Flow الـ core أبدًا، والعكس صحيح. كل ما تحت الجدول يخص الـ core. وهذه نقطة البداية لكل منتج من المنتجات الثمانية:
 
@@ -14,7 +14,7 @@ HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو م�
 | **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">التوثيق</a> | <a href="/iot/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
 | **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">التوثيق</a> | <a href="/edge/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
 | **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">التوثيق</a> | <a href="/gateway/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">التوثيق</a> | <a href="/edge-relay/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">التوثيق</a> | <a href="/relay/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">التوثيق</a> | <a href="/flow/install/">التثبيت</a> | <a href="/releases/#hotloop-flow">الملاحظات</a> | <a href="/flow/roadmap/">خارطة الطريق</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">التوثيق</a> | <a href="/cascade/running/">التثبيت</a> | <a href="/releases/#hotloop-cascade">الملاحظات</a> | <a href="/cascade/roadmap/">خارطة الطريق</a> |
 | **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">التوثيق</a> | <a href="/codesys/install/">التثبيت</a> | <a href="/releases/codesys-0-3-10/">الملاحظات</a> | <a href="/codesys/roadmap/">خارطة الطريق</a> |
@@ -22,15 +22,15 @@ HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو م�
 
 يقارن الجدول التالي بين منتجات الـ core الأربعة.
 
-| <span class="sr-only">التفاصيل</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
+| <span class="sr-only">التفاصيل</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
 | ما الغرض منه | أساس الأتمتة. جهاز Pi أو NUC أو صندوق في خزانة | صندوق عند الآلة، يواصل العمل حتى لو انقطع الاتصال الصاعد | عقل الموقع | يستعلم ويمرّر ويصمد. بلا قاعدة بيانات وبلا واجهة |
 | الكيانات والأتمتة والمساعدات والسكربتات والوصفات والقوالب وشاشات Glass وسجل الأحداث والإشعارات وMCP وMQTT مع الاكتشاف وإنذارات ISA-18.2 والنسخ الاحتياطية وكل برنامج تشغيل | نعم | نعم | نعم | برامج التشغيل فقط |
 | خادم OPC UA، ونشر Sparkplug عند الحافة مع التخزين ثم التمرير | | نعم | نعم | النشر فقط |
 | أسطول الأجهزة، ومواقع متعددة، وتقارير مجدولة | | | نعم | |
-| الصورة | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |
-| المخطط | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-edge-relay` |
-| وحدات Quadlet | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/edge-relay.container` |
+| الصورة | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-relay` |
+| المخطط | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-relay` |
+| وحدات Quadlet | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/relay.container` |
 | وحدات Quadlet على SQLite | `deploy/quadlet/iot/sqlite/` | `deploy/quadlet/edge/sqlite/` | `deploy/quadlet/gateway/sqlite/` | لا يوجد |
 | `database.type` في المخطط | `postgresql` (افتراضي)، `sqlite` | `timescaledb` (افتراضي)، `postgresql`، `sqlite` | `timescaledb` (افتراضي)، `postgresql`، `sqlite` | لا يوجد |
 | المعماريات | amd64, arm64, arm/v7 | amd64, arm64, arm/v7 | amd64, arm64 | amd64, arm64, arm/v7 |
@@ -58,7 +58,7 @@ HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو م�
 - **جهاز Pi، أو مقابس ذكية، أو بضعة مستشعرات، أو وسيط MQTT مليء بأجهزة Tasmota وZigbee2MQTT، أو وحدة PLC واحدة على طاولة:** IoT. وهو أصغر صورة (نحو 29 ميغابايت على arm)، وصورة PostgreSQL العادية سدس صورة TimescaleDB، وهذا هو الرقم المهم على بطاقة SD.
 - **صندوق مثبّت بجانب خط إنتاج، يغذّي نظام SCADA عبر OPC UA أو ينشر إلى الأعلى عبر Sparkplug ويتحمل انقطاع الاتصال الصاعد:** Edge.
 - **الموقع: كل الخطوط، وتقارير تُرسل بالبريد حسب جدول، ومُمرِّرات حافة تبلّغ، وأكثر من موقع على شاشة واحدة:** Gateway.
-- **صندوق يكتفي بالاستعلام والتمرير، دون قاعدة بيانات تحتاج إلى رعاية:** Edge Relay. راجع [مرجع Edge Relay](/ar/edge-relay/reference/).
+- **صندوق يكتفي بالاستعلام والتمرير، دون قاعدة بيانات تحتاج إلى رعاية:** Relay. راجع [مرجع Relay](/ar/relay/reference/).
 
 ## الأحجام
 
@@ -69,7 +69,7 @@ HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو م�
 | IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
 | Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
 | Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | غير مبني |
-| Edge Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
 
 هذه الأحجام على القرص. دون أجهزة يستهلك HotLoop نحو 10 ميغابايت من RSS وPostgreSQL نحو 12 ميغابايت، وهذا هو الحد الأدنى لا الرقم الفعلي: ما يستهلكه المنتج مع أجهزة يستعلم عنها يعتمد على الأجهزة.
 
@@ -89,7 +89,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 سمِّ الإصدار `hotloop` أيًّا كان المنتج. فاسم الإصدار هو ما تُسمّى به وحدة تخزين قاعدة البيانات وSecrets وService، والاحتفاظ به هو ما يتيح للموقع أن ينتقل لاحقًا إلى منتج أكبر (انظر أدناه).
 
-في EmberNet، لكل منتج بطاقته الخاصة في App Store: "HotLoop IoT" و"HotLoop Edge" و"HotLoop Gateway" و"HotLoop Edge Relay". ينشر النشر من المتجر وسوم المستأجر الخاصة بلوحة المعلومات في كل ما يولّده المخطط، ويعرضها Running Apps بالأسماء `HotLoop-IoT` و`HotLoop-Edge` و`HotLoop-Gateway` و`HotLoop-Edge-Relay`.
+في EmberNet، لكل منتج بطاقته الخاصة في App Store: "HotLoop IoT" و"HotLoop Edge" و"HotLoop Gateway" و"HotLoop Relay". ينشر النشر من المتجر وسوم المستأجر الخاصة بلوحة المعلومات في كل ما يولّده المخطط، ويعرضها Running Apps بالأسماء `HotLoop-IoT` و`HotLoop-Edge` و`HotLoop-Gateway` و`HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 
@@ -108,4 +108,4 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 ## كيف تصدر
 
-يُصدر وسم `v` واحد المنتجات الأربعة كلها، فيتشارك IoT وEdge وGateway وEdge Relay الإصدار نفسه دائمًا. وقبل بناء أي شيء، يُتحقق من أن إصدار كل مخطط وصورته يطابقان الوسم، وأن كل وحدة تطبيق في Quadlet تتبع `:stable` مع فحص صحة، وأن كل وحدة قاعدة بيانات تطابق مخططها ولا تُحدَّث تلقائيًا أبدًا. تُولَّد مخططات IoT وEdge من مخطط Gateway، فيصل إصلاح أحدها إلى الثلاثة.
+يُصدر وسم `v` واحد المنتجات الأربعة كلها، فيتشارك IoT وEdge وGateway وRelay الإصدار نفسه دائمًا. وقبل بناء أي شيء، يُتحقق من أن إصدار كل مخطط وصورته يطابقان الوسم، وأن كل وحدة تطبيق في Quadlet تتبع `:stable` مع فحص صحة، وأن كل وحدة قاعدة بيانات تطابق مخططها ولا تُحدَّث تلقائيًا أبدًا. تُولَّد مخططات IoT وEdge من مخطط Gateway، فيصل إصلاح أحدها إلى الثلاثة.

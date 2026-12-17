@@ -18,7 +18,7 @@ EmberNet 문서에서 볼 수 있는 곳입니다.
 - [AnvilMQ 메시지 브로커](https://docs.embernet.ai/docs/services/anvilmq)
 - [EmberCORE 접근](https://docs.embernet.ai/docs/dashboard/access)
 - [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet의 HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet의 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet의 HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 
 [기업에서 HotLoop 사용하기](/ko/business/)에서 라이선스와 문의 방법을 안내합니다.

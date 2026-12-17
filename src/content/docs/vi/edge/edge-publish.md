@@ -7,7 +7,7 @@ Xuất bản Sparkplug, từ 4.5.0, biến HotLoop thành một **nút biên** S
 
 Xuất bản Sparkplug được bật theo mặc định trong Gateway và Edge và nằm im cho đến khi có broker và nhóm Sparkplug, từ chart hoặc môi trường, hoặc do quản trị viên nhập ở Cài đặt, "Báo động và số đọc đi đâu" (xem [Thông báo báo động](/vi/iot/notifications/#báo-động-đi-đâu-cài-đặt)). Những gì lưu ở đó được ưu tiên và được đọc khi HotLoop khởi động, vì bên xuất bản sở hữu tệp hàng đợi và nút. Không có gì được nhập thì nó không xuất bản gì và không ngăn HotLoop khởi động.
 
-Khi bật tính năng này, nó chạy ngay trong cùng tiến trình Gateway, vẫn kết nối với TimescaleDB, hữu ích khi một địa điểm muốn có cả giao diện và lịch sử của Gateway đầy đủ ngay tại chỗ lẫn đường lên một Gateway trung tâm. Việc quản lý đội thiết bị cho nhiều Edge Relay có từ 4.7.0 (theo dõi, dựa trên Birth và Death của chúng) và 4.8.0 (đẩy cấu hình); xem trang quản lý đội thiết bị.
+Khi bật tính năng này, nó chạy ngay trong cùng tiến trình Gateway, vẫn kết nối với TimescaleDB, hữu ích khi một địa điểm muốn có cả giao diện và lịch sử của Gateway đầy đủ ngay tại chỗ lẫn đường lên một Gateway trung tâm. Việc quản lý đội thiết bị cho nhiều Relay có từ 4.7.0 (theo dõi, dựa trên Birth và Death của chúng) và 4.8.0 (đẩy cấu hình); xem trang quản lý đội thiết bị.
 
 ## Bật tính năng
 
@@ -125,7 +125,7 @@ AWS IoT Core nhận một thiết bị qua chứng chỉ của nó. Đó là MQT
 
 Khóa được lưu ở dạng niêm phong và không hiển thị lại. Chính sách phải cho phép client id `iiot-edge-<group>-<node>` kết nối, phát hành tới `spBv1.0/<group>/*` và đăng ký `spBv1.0/<group>/NCMD/<node>`. Nó cũng phải cho phép đăng ký topic cấu hình của cùng nút đó. Một broker từ chối bắt tay là đường lên bị ngừng. Các số đọc chờ trên đĩa và đi khi sự cố được khắc phục.
 
-Trong chart (Gateway, Edge và Edge Relay), `edgePublish.clientCertSecret` nêu tên một Secret. Nó chứa `tls.crt` và `tls.key`, và `ca.crt` chỉ với CA riêng. Chart gắn nó và đặt ba biến `_FILE`, cùng `edgePublish.tls: true`.
+Trong chart (Gateway, Edge và Relay), `edgePublish.clientCertSecret` nêu tên một Secret. Nó chứa `tls.crt` và `tls.key`, và `ca.crt` chỉ với CA riêng. Chart gắn nó và đặt ba biến `_FILE`, cùng `edgePublish.tls: true`.
 
 **Đã xác minh:** đăng nhập, một nút không có chứng chỉ và một nút có chứng chỉ của CA khác bị từ chối. Cũng như một nút có chứng chỉ đúng phát hành NBIRTH và NDATA. Bằng chứng là một Mosquitto 2.1.2 thật với `require_certificate`. **Tiếp theo:** cùng lần chạy đó trên chính AWS IoT Core.
 
@@ -156,4 +156,4 @@ Một vài điều mà biểu đồ quyết định thay bạn:
 - Id nút mặc định là tên bản phát hành, không phải tên máy của pod. Một pod Deployment nhận tên máy mới ở mỗi lần triển khai, và host sẽ thấy một nút biên mới mỗi lần, với các giá trị đọc đã đệm được phát lại dưới nó.
 - Deployment chuyển sang `Recreate` và `replicaCount` phải là 1. Tệp hàng đợi dùng khóa: dưới một lần cập nhật cuốn chiếu, pod mới không mở được nó, không bao giờ sẵn sàng và việc triển khai bị treo. Và hai bản sao sẽ là hai bộ xuất bản trên một id nút.
 
-Biểu đồ Edge Relay (`charts/hotloop-edge-relay`) có khối `edgePublish:` riêng theo cùng hướng, trừ `enabled`: relay luôn xuất bản.
+Biểu đồ Relay (`charts/hotloop-relay`) có khối `edgePublish:` riêng theo cùng hướng, trừ `enabled`: relay luôn xuất bản.

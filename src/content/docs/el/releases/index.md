@@ -7,7 +7,7 @@ description: "Τι έφερε κάθε έκδοση των HotLoop core, Flow, C
 
 ## HotLoop core
 
-Τα IoT, Edge, Gateway και Edge Relay βγαίνουν μαζί από μία ετικέτα, οπότε μοιράζονται [ένα σύνολο σημειώσεων έκδοσης](/el/releases/core/).
+Τα IoT, Edge, Gateway και Relay βγαίνουν μαζί από μία ετικέτα, οπότε μοιράζονται [ένα σύνολο σημειώσεων έκδοσης](/el/releases/core/).
 
 - [Σημειώσεις έκδοσης: HotLoop core 4.27.1](/el/releases/hotloop-4-27-1/)
 - [Σημειώσεις έκδοσης: HotLoop core 4.27.0](/el/releases/hotloop-4-27-0/)

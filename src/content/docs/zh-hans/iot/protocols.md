@@ -209,7 +209,7 @@ OPC UA 已针对 Ignition 8.3.9 和独立的 OPC UA 服务器运行，使用匿�
 
 **另一个方向也已验证：Ignition 8.3.9 的 OPC UA 客户端读取 HotLoop 的 OPC UA 服务器**，以 HotLoop viewer 身份登录，涵盖 Ignition 提供的每种安全策略和模式。配置、双向的证书信任、注意事项以及策略矩阵见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/#以-ignition-83-作为客户端)。它发现了两个 HotLoop 的缺陷，均已修复：每次容器重建服务器都会生成新证书，导致每次升级后 Ignition 的信任都被破坏；Discover tags 把每个变量都声明为 float，所以文本变量到达 Ignition 时是 `Bad_TypeMismatch`(见上文)。
 
-接下来：HotLoop 的 Sparkplug 边缘节点和 Edge Relay 将与 Ignition 的 MQTT Engine 一起运行。
+接下来：HotLoop 的 Sparkplug 边缘节点和 Relay 将与 Ignition 的 MQTT Engine 一起运行。
 
 ### OPC UA PubSub (UADP)
 
@@ -674,7 +674,7 @@ multi-state-value:2           present value of a multi-state value
 
 ### 位置
 
-在变量上，随变量一起保存。通过 API，它是 `POST /api/tags` 上的 `noData` 列表(参见 [HTTP API](/zh-hans/iot/api/#post-apitags))，在编辑器中是上面的那个框，在 Edge Relay 中是设备文件的变量中的同一段 JSON(参见 [Edge Relay 参考](/zh-hans/edge-relay/reference/))。保存变量会重新加载正在运行的设备，所以改动在下一次轮询时生效，无需手动重启任何东西。重新发现不会动变量的列表。
+在变量上，随变量一起保存。通过 API，它是 `POST /api/tags` 上的 `noData` 列表(参见 [HTTP API](/zh-hans/iot/api/#post-apitags))，在编辑器中是上面的那个框，在 Relay 中是设备文件的变量中的同一段 JSON(参见 [Relay 参考](/zh-hans/relay/reference/))。保存变量会重新加载正在运行的设备，所以改动在下一次轮询时生效，无需手动重启任何东西。重新发现不会动变量的列表。
 
 ## 质量
 

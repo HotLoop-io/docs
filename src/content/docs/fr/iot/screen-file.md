@@ -5,7 +5,7 @@ description: "Exportez un écran Glass vers un fichier et importez-le ailleurs, 
 
 Un écran appartient au client, et il voyage sous forme de fichier. Exportez un écran Glass depuis une installation, importez-le dans une autre, et rien de lui ne vit dans le code de HotLoop : ni la mise en page, ni les noms des tags, ni le texte. Le même fichier fonctionne dans HotLoop IoT, Edge et Gateway, car ils exécutent un seul jeu d'écrans Glass ([HotLoop Glass](/fr/iot/dashboards/)).
 
-Edge Relay n'a ni interface ni écrans. Les écrans Glass de Flow font partie de ses flux, qui ont leur propre Importer et Exporter. Pour HotLoop for CODESYS, les écrans sont ceux d'Edge.
+Relay n'a ni interface ni écrans. Les écrans Glass de Flow font partie de ses flux, qui ont leur propre Importer et Exporter. Pour HotLoop for CODESYS, les écrans sont ceux d'Edge.
 
 ## L'utiliser
 

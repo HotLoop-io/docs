@@ -7,7 +7,7 @@ Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hi
 
 ## HotLoop core
 
-IoT, Edge, Gateway und Edge Relay erscheinen zusammen aus einem Tag, also teilen sie sich [einen Satz Versionshinweise](/de/releases/core/).
+IoT, Edge, Gateway und Relay erscheinen zusammen aus einem Tag, also teilen sie sich [einen Satz Versionshinweise](/de/releases/core/).
 
 - [Versionshinweise: HotLoop core 4.27.1](/de/releases/hotloop-4-27-1/)
 - [Versionshinweise: HotLoop core 4.27.0](/de/releases/hotloop-4-27-0/)

@@ -16,7 +16,7 @@ HotLoop Gateway 是完整的历史数据库、报警服务器、自动化引擎�
 - [EmberCORE 访问](https://docs.embernet.ai/docs/dashboard/access)
 - [EmberNet 上的 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
 - [EmberNet 上的 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet 上的 HotLoop Edge Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet 上的 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
 - [EmberNet 上的 HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
 - [EmberNet 上的 HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
 - [EmberNet 上的 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)

@@ -7,7 +7,7 @@ HotLoop giữ lịch sử riêng của mình và điều đó không thay đổi
 
 Mọi số đo mà historian tích hợp lưu giữ đều đi tới mọi đích: cùng số đo, sau cùng vùng chết, với cùng chất lượng. Không nhiều hơn, không ít hơn. Xu hướng vẽ từ đích và xu hướng vẽ trong HotLoop khớp nhau, vì chúng là cùng các hàng.
 
-Đích có trong HotLoop IoT, Edge và Gateway. Không có trong Edge Relay: nó không có lịch sử riêng để đưa một đích bắt kịp, và toàn bộ việc của relay là chuyển số đo tới một Gateway, nơi có thể ghi chúng đi bất cứ đâu.
+Đích có trong HotLoop IoT, Edge và Gateway. Không có trong Relay: nó không có lịch sử riêng để đưa một đích bắt kịp, và toàn bộ việc của relay là chuyển số đo tới một Gateway, nơi có thể ghi chúng đi bất cứ đâu.
 
 Các cơ sở dữ liệu HotLoop ghi vào:
 

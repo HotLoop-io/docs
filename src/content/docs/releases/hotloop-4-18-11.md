@@ -118,7 +118,7 @@ What changed in 4.18.11.
 - **One new migration, `0025_kiosk_pin`,** for PostgreSQL and SQLite. It only adds
   columns (a PIN hash, a session's idle limit, and the lockout counters), every one
   with a default, so 4.18.10 runs on the schema it leaves. `pg_dump` first, like always.
-- **Edge Relay:** no database and nothing to do. It ships at 4.18.11 because
+- **Relay:** no database and nothing to do. It ships at 4.18.11 because
   every product ships in lockstep.
 
 ### What else is in it
@@ -197,9 +197,9 @@ What changed in 4.18.11.
   bdSeq and nothing new in the second. If the node was being stopped just then,
   the second landed after its NDEATH and a host saw a stopped node announce itself
   again. The sender now publishes a birth only when the session has none or a tag
-  needs announcing. It is in the Edge Relay too. No topic, field or setting
+  needs announcing. It is in the Relay too. No topic, field or setting
   changed.
-- **Docs that were wrong in 4.18.10.** Four links and counts: the Edge Relay page
+- **Docs that were wrong in 4.18.10.** Four links and counts: the Relay page
   linked a discovery anchor that was never the heading, the 4.18.10 notes linked
   a 4.18.4 anchor, and the MCP page said twenty-five tools over a table of
   twenty-seven, which is what the code registers. The README and the roadmap said

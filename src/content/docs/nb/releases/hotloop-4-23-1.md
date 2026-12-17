@@ -20,7 +20,7 @@ Denne versjonen bærer alt notatene for 4.23.0 lister. Vær og energi, webgrense
 - **Et bildekort på en panelside passer i kortet sitt** og setter ikke lenger radhøyden.
 - **Database-oppgraderingsenheten til en Quadlet-installasjon hopper over seg selv** når volumet ikke har noe å oppgradere, fordi Podman 5.7 ikke starter en container uten noe å kjøre, og navnet på den medfølgende databasen er tilpasset de 52 tegnene et StatefulSet kan ha.
 - **Chartene beholder legitimasjons-Secret ved avinstallering**, som databasens volum: en ominstallasjon med samme navn pleide å generere et nytt passord som den beholdte databasen avviste. For å starte rent, slett Secret for hånd sammen med volumet.
-- **Kafka-utgangen venter** på megleren på et topic laget et øyeblikk siden så lenge tilkoblingen tillater, og Edge Relays dokumenterte tall for avbruddskøen er de målte (omtrent to minutter ved 2,000 målinger i sekundet).
+- **Kafka-utgangen venter** på megleren på et topic laget et øyeblikk siden så lenge tilkoblingen tillater, og Relays dokumenterte tall for avbruddskøen er de målte (omtrent to minutter ved 2,000 målinger i sekundet).
 - Rettinger testpakken fant: OPC UA-testbrukerne hashes med bcrypts laveste kostnad, så en innlogging i pakken ikke lenger overskrider det testklienten venter på en treg runner (serveren og innloggingen er uendret), direktefeeden glemmer det den sendte i det siste siden går, OPC UA-serveren sier når lytteren holder porten, og flere tester sover ikke lenger på ting som skjer i sin egen tid.
 
 ## Migreringer

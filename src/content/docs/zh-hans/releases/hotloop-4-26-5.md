@@ -5,4 +5,4 @@ sidebar:
   label: "4.26.5"
 ---
 
-4.26.5 是 4.26.3 的多架构构建：同样的代码，除 amd64 外，还为 arm64（Edge、IoT 和 Edge Relay 另有 arm/v7）构建。产品有哪些变化，请阅读 [4.26.3](/zh-hans/releases/hotloop-4-26-3/)。
+4.26.5 是 4.26.3 的多架构构建：同样的代码，除 amd64 外，还为 arm64（Edge、IoT 和 Relay 另有 arm/v7）构建。产品有哪些变化，请阅读 [4.26.3](/zh-hans/releases/hotloop-4-26-3/)。

@@ -9,6 +9,6 @@ sidebar:
 
 This is the multi-arch build of [4.24.4](/releases/hotloop-4-24-4/). The product code is the same as 4.24.4's: the screen feature is HotLoop Glass, in the menu, the labels and the messages, in all fourteen languages.
 
-4.24.5 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Edge Relay for amd64, arm64 and arm/v7. Read [4.24.4's notes](/releases/hotloop-4-24-4/) for everything that changed.
+4.24.5 builds the full set: the Gateway for amd64 and arm64, and Edge, IoT and the Relay for amd64, arm64 and arm/v7. Read [4.24.4's notes](/releases/hotloop-4-24-4/) for everything that changed.
 
 - All four charts (`hotloop`, `hotloop-iot`, `hotloop-edge`, `hotloop-edge-relay`) are at 4.24.5, with every earlier version still in the index.

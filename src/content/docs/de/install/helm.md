@@ -147,7 +147,7 @@ Beschränken Sie den Ingress auf den Namespace des Dashboards, sobald er bekannt
 
 ### Hardware: USB-Funkmodule, serielle Adapter und Bluetooth
 
-Ab 4.19.7 wird jedes HotLoop-Chart (Gateway, IoT, Edge und der Edge Relay) mit eingeschaltetem Zugriff für Hardware ausgeliefert, sodass eine einfache Installation aus dem App Store oder mit helm sieht, was am Node steckt, ohne Handarbeit, im Pod-Netzwerk. Es ist der Block `hardware:` in `values.yaml`: drei Schalter, die standardmäßig an sind, und eine Option, die standardmäßig aus ist:
+Ab 4.19.7 wird jedes HotLoop-Chart (Gateway, IoT, Edge und der Relay) mit eingeschaltetem Zugriff für Hardware ausgeliefert, sodass eine einfache Installation aus dem App Store oder mit helm sieht, was am Node steckt, ohne Handarbeit, im Pod-Netzwerk. Es ist der Block `hardware:` in `values.yaml`: drei Schalter, die standardmäßig an sind, und eine Option, die standardmäßig aus ist:
 
 | Wert | Standard | Was er bewirkt |
 |---|---|---|

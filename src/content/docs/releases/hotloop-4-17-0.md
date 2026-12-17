@@ -35,7 +35,7 @@ What changed in 4.17.0.
   until somebody does both at the rack.
 - **Device passwords are encrypted** in the database and in backups, with a
   key the chart generates into `<release>-secret-key` and keeps.
-- **Fixes a 4.16.0 plant can trip over:** an Edge Relay from the chart or the
+- **Fixes a 4.16.0 plant can trip over:** a Relay from the chart or the
   Quadlet unit ignored every config push, and one with persistence off didn't
   boot; a hand edit in the rule editor reset the rule's run budget; the command
   prompt's verdict could move Set out from under the click; a late update could
@@ -74,7 +74,7 @@ What changed in 4.17.0.
   backups. Going back to 4.16.0 means restoring your pre-upgrade dump.
 - Rendering the chart with `helm template` instead of installing it? Bring your
   own key in `secretKey.existingSecret`, or every render makes a new one.
-- Edge Relay: a pushed device file lives at `/data/pushed-devices.json` and
+- Relay: a pushed device file lives at `/data/pushed-devices.json` and
   wins over the chart's `devices` while it exists; `DELETE
   /api/fleet/{id}/config` clears it. A push that failed on 4.16.0 is still
   retained on the broker and lands at the first 4.17.0 boot. Quadlet users take

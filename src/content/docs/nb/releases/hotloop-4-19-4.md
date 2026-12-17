@@ -16,7 +16,7 @@ Det som er nytt siden 4.19.1: chartene har en innstilling `hostNetwork`.
 
 ## hostNetwork
 
-Hvert HotLoop-chart med en pod (chartene for Gateway, IoT og Edge og det for Edge Relay) tar `hostNetwork: true`. Det er av som standard, og med det av rendrer chartet nøyaktig det 4.19.1 sitt gjorde.
+Hvert HotLoop-chart med en pod (chartene for Gateway, IoT og Edge og det for Relay) tar `hostNetwork: true`. Det er av som standard, og med det av rendrer chartet nøyaktig det 4.19.1 sitt gjorde.
 
 - **Hva det er til for.** En pod som må høre det noden hører: UDP-multicast på nodens loopback (en PLS-runtime på samme boks som publiserer OPC UA PubSub til en multicast-gruppe over loopback), eller et andre nettverkskort. Et pod-nettverk bærer ingen av delene.
 - **Hva det gjør.** Deployment får `hostNetwork: true` og `dnsPolicy: ClusterFirstWithHostNet`, så DNS-navnene i klyngen fortsetter å løses.
@@ -68,7 +68,7 @@ Dette berører en driver anlegg kjører, så uten omsvøp: OPC UA-driveren ba om
 - **Det er minst én gang.** En måling kan komme to ganger etter et avbrudd, fordi innhentingen med vilje overlapper det som allerede har gått ut. `deviceId`, `tag` og `ts` navngir en duplikat. Hendelser er direktefeeden og har ingen historikk å hente inn, så en som produseres mens megleren er borte, går tapt, og målets status teller den.
 - **En megler som forsvinner midt i en skriving.** Målet går ned innen 25 sekunder og målingene i den skrivingen skyldes, i stedet for å bli stående oppe med køen som flyter over.
 - **Et topic laget et øyeblikk siden.** Det første blikket på et topic som nettopp ble laget, av deg eller av målets egen siste forsøk, venter på at det finnes og har en leder i stedet for å melde målet ned.
-- **Hva det koster.** Omtrent 5 MiB på binærfilen til hvert produkt med en database. Edge Relay har ingen historian-mål og bærer det ikke. Klienten er franz-go, oppgitt i `NOTICE`.
+- **Hva det koster.** Omtrent 5 MiB på binærfilen til hvert produkt med en database. Relay har ingen historian-mål og bærer det ikke. Klienten er franz-go, oppgitt i `NOTICE`.
 - **Oppgradere.** Migrering 0026 legger til en `options`-kolonne på historian-målene, tom for hvert mål som finnes. Ingenting endrer seg for dem. [Historian-mål](/nb/iot/historian-targets/#kafka-api-hendelsesstrøm) har postformatene og hva som er og ikke er bevist.
 
 ### OPC UA PubSub over UADP

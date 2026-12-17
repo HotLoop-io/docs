@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Glass è dove vivono le schermate dell'impianto, e una schermata Glass è una pagina di schede che qualcuno ha costruito. Indicatori, andamenti, elenchi di entità, un pulsante che avvia la pompa, una planimetria con le temperature messe dove sono le zone. Costruiscine quante ne servono allo stabilimento, assegna ciascuna ai ruoli che ne hanno bisogno o all'unico schermo su cui vive, e la vecchia Board è solo una di esse.
 
-È in HotLoop IoT, Edge e Gateway. L'Edge Relay non ha interfaccia né schermate Glass. La modalità pannello Glass è costruita con questa pagina e nient'altro, ed è per questo che il resto della pagina è fatto così.
+È in HotLoop IoT, Edge e Gateway. Il Relay non ha interfaccia né schermate Glass. La modalità pannello Glass è costruita con questa pagina e nient'altro, ed è per questo che il resto della pagina è fatto così.
 
 ## HMI ad alte prestazioni, costruito per ISA-101
 
@@ -258,4 +258,4 @@ La tabella è `dashboards`, aggiunta nella migrazione 0023 per PostgreSQL, Times
 - **Layout esatti al pixel.** Di proposito, vedi sopra. Se l'HMI di una macchina ha davvero bisogno di un controllo in un punto fisso, quella è una schermata costruita per quella macchina, e non è ciò che è questa.
 - **Visibilità per scheda.** Una schermata Glass viene offerta ai ruoli; una scheda no. Due pubblici con schede diverse sono due schermate Glass.
 - **Una mappa a tessere.** Vedi la scheda `map`.
-- **Schermate Glass nell'Edge Relay.** Non ha interfaccia.
+- **Schermate Glass nel Relay.** Non ha interfaccia.

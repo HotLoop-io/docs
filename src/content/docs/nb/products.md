@@ -3,9 +3,9 @@ title: "HotLoop-produkter: åtte på fem linjer"
 description: "Åtte produkter på fem utgivelseslinjer: hva hvert kjerneprodukt har, databasen det bruker, hvordan du installerer dem og hvordan en lokasjon oppgraderer."
 ---
 
-HotLoop er åtte produkter for fabrikkgulvet: fire som vokser med en lokasjon (IoT, Edge, Gateway og Edge Relay), pluss Flow for logikk og kobling, Cascade for arbeidsflyter, HotLoop for CODESYS for PLS-ens egen skjerm og Transmitter for å legge verdiene fra en PLS ut på nettverket.
+HotLoop er åtte produkter for fabrikkgulvet: fire som vokser med en lokasjon (IoT, Edge, Gateway og Relay), pluss Flow for logikk og kobling, Cascade for arbeidsflyter, HotLoop for CODESYS for PLS-ens egen skjerm og Transmitter for å legge verdiene fra en PLS ut på nettverket.
 
-De utgis på fem utgivelseslinjer. **HotLoop core** er IoT, Edge, Gateway og Edge Relay: fire produkter, én kodebase, én tagg. Hver kjerneutgivelse leverer alle fire samtidig, med samme versjon, hver med sitt eget image, sitt eget Helm-chart og sine egne Podman Quadlet-enheter. Velg det som passer boksen. Alle snakker alle protokollene HotLoop har, så du går aldri opp et produkt bare for å lese PLS-en på arbeidsbenken. Funksjonene skiller produktene. Protokollene gjør det ikke.
+De utgis på fem utgivelseslinjer. **HotLoop core** er IoT, Edge, Gateway og Relay: fire produkter, én kodebase, én tagg. Hver kjerneutgivelse leverer alle fire samtidig, med samme versjon, hver med sitt eget image, sitt eget Helm-chart og sine egne Podman Quadlet-enheter. Velg det som passer boksen. Alle snakker alle protokollene HotLoop har, så du går aldri opp et produkt bare for å lese PLS-en på arbeidsbenken. Funksjonene skiller produktene. Protokollene gjør det ikke.
 
 **Flow**, **Cascade**, **HotLoop for CODESYS** og **Transmitter** er egne linjer med egne versjoner, så en Flow-utgivelse flytter aldri kjernen, og omvendt. Alt under tabellen gjelder kjernen. Her starter hver av de åtte:
 
@@ -14,7 +14,7 @@ De utgis på fem utgivelseslinjer. **HotLoop core** er IoT, Edge, Gateway og Edg
 | **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Dokumentasjon</a> | <a href="/iot/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
 | **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Dokumentasjon</a> | <a href="/edge/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
 | **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Dokumentasjon</a> | <a href="/gateway/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
-| **HotLoop Edge Relay** | HotLoop core | <a href="/edge-relay/overview/">Dokumentasjon</a> | <a href="/edge-relay/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Dokumentasjon</a> | <a href="/relay/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Dokumentasjon</a> | <a href="/flow/install/">Installasjon</a> | <a href="/releases/#hotloop-flow">Notater</a> | <a href="/flow/roadmap/">Veikart</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Dokumentasjon</a> | <a href="/cascade/running/">Installasjon</a> | <a href="/releases/#hotloop-cascade">Notater</a> | <a href="/cascade/roadmap/">Veikart</a> |
 | **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Dokumentasjon</a> | <a href="/codesys/install/">Installasjon</a> | <a href="/releases/codesys-0-3-10/">Notater</a> | <a href="/codesys/roadmap/">Veikart</a> |
@@ -22,15 +22,15 @@ De utgis på fem utgivelseslinjer. **HotLoop core** er IoT, Edge, Gateway og Edg
 
 Tabellen under sammenligner de fire kjerneproduktene.
 
-| <span class="sr-only">Detaljer</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Edge Relay |
+| <span class="sr-only">Detaljer</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
 | Hva det er til | Automasjonsbasen. En Pi, en NUC, en boks i et skap | En boks ved maskinen, som fortsetter selv om forbindelsen oppover dør | Lokasjonens hjerne | Hent, videresend, overlev. Ingen database, ingen brukerflate |
 | Entiteter, automasjoner, hjelpere, skript, oppskrifter, blueprints, Glass-skjermbilder, logg, varslinger, MCP, MQTT med oppdagelse, ISA-18.2-alarmer, sikkerhetskopier og alle drivere | ja | ja | ja | bare drivere |
 | OPC UA-server, Sparkplug-publisering ved kanten med lagring og videresending | | ja | ja | bare publisering |
 | Flåte, flere lokasjoner, planlagte rapporter | | | ja | |
-| Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-edge-relay` |
-| Chart | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-edge-relay` |
-| Quadlet-enheter | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/edge-relay.container` |
+| Image | `ghcr.io/hotloop-io/hotloop-iot` | `ghcr.io/hotloop-io/hotloop-edge` | `ghcr.io/hotloop-io/hotloop` | `ghcr.io/hotloop-io/hotloop-relay` |
+| Chart | `hotloop-iot` | `hotloop-edge` | `hotloop` | `hotloop-relay` |
+| Quadlet-enheter | `deploy/quadlet/iot/` | `deploy/quadlet/edge/` | `deploy/quadlet/gateway/` | `deploy/quadlet/relay.container` |
 | Quadlet-enheter på SQLite | `deploy/quadlet/iot/sqlite/` | `deploy/quadlet/edge/sqlite/` | `deploy/quadlet/gateway/sqlite/` | ingen |
 | `database.type` i chartet | `postgresql` (standard), `sqlite` | `timescaledb` (standard), `postgresql`, `sqlite` | `timescaledb` (standard), `postgresql`, `sqlite` | ingen |
 | Arkitekturer | amd64, arm64, arm/v7 | amd64, arm64, arm/v7 | amd64, arm64 | amd64, arm64, arm/v7 |
@@ -58,7 +58,7 @@ Derfor svarer et mindre produkt for det det ikke har, i stedet for å late som:
 - **En Pi, smarte stikkontakter, noen få sensorer, en MQTT-broker full av Tasmota og Zigbee2MQTT, eller én PLS på en arbeidsbenk:** IoT. Det er det minste imaget (omtrent 29 MB på arm), og imaget til vanlig PostgreSQL er en sjettedel av TimescaleDBs, som på et SD-kort er tallet som teller.
 - **En boks skrudd fast ved siden av en linje, som mater et SCADA over OPC UA eller publiserer oppover over Sparkplug og tåler at forbindelsen oppover faller ut:** Edge.
 - **Lokasjonen: alle linjer, rapporter sendt på e-post etter plan, edge relays som rapporterer inn, mer enn én lokasjon på én skjerm:** Gateway.
-- **En boks som bare skal hente og videresende, uten database å passe på:** Edge Relay. Se [Edge Relay-referansen](/nb/edge-relay/reference/).
+- **En boks som bare skal hente og videresende, uten database å passe på:** Relay. Se [Relay-referansen](/nb/relay/reference/).
 
 ## Størrelser
 
@@ -69,7 +69,7 @@ Imaget er binærfilen pluss omtrent 3 MB base.
 | IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
 | Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
 | Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | ikke bygget |
-| Edge Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
 
 Dette er størrelsen på disk. Uten enheter ligger HotLoop på rundt 10 MB RSS og PostgreSQL på rundt 12 MB, og det er bunnen, ikke tallet i drift: hva et produkt bruker med enheter som poller, avhenger av enhetene.
 
@@ -89,7 +89,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Kall releasen `hotloop`, uansett produkt. Release-navnet er det databasens volum, Secrets og Service er oppkalt etter, og å beholde det er det som lar en lokasjon gå opp et produkt senere (under).
 
-På EmberNet er hvert av dem sitt eget kort i App Store: «HotLoop IoT», «HotLoop Edge», «HotLoop Gateway» og «HotLoop Edge Relay». En utrulling fra butikken legger dashbordets tenant-etiketter inn i alt chartet genererer, og Running Apps viser dem som `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` og `HotLoop-Edge-Relay`.
+På EmberNet er hvert av dem sitt eget kort i App Store: «HotLoop IoT», «HotLoop Edge», «HotLoop Gateway» og «HotLoop Relay». En utrulling fra butikken legger dashbordets tenant-etiketter inn i alt chartet genererer, og Running Apps viser dem som `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` og `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 
@@ -108,4 +108,4 @@ Ta en sikkerhetskopi først (`POST /api/backup`, se [Sikkerhetskopier og gjenopp
 
 ## Hvordan de utgis
 
-Én `v`-tagg utgir alle fire, så IoT, Edge, Gateway og Edge Relay deler alltid versjon. Før noe bygges, kontrolleres det at versjon og image for hvert chart stemmer med taggen, at hver Quadlet-appenhet følger `:stable` med en helsesjekk, og at hver databaseenhet stemmer med chartet sitt og aldri oppdateres automatisk. IoT- og Edge-chartene genereres fra Gateway-chartet, så en rettelse i ett når alle tre.
+Én `v`-tagg utgir alle fire, så IoT, Edge, Gateway og Relay deler alltid versjon. Før noe bygges, kontrolleres det at versjon og image for hvert chart stemmer med taggen, at hver Quadlet-appenhet følger `:stable` med en helsesjekk, og at hver databaseenhet stemmer med chartet sitt og aldri oppdateres automatisk. IoT- og Edge-chartene genereres fra Gateway-chartet, så en rettelse i ett når alle tre.

@@ -83,7 +83,7 @@ Die Geräteklassen setzen sich in den Entitäten fort, sodass der Link eines Por
 
 Nur adoptierte Geräte bekommen Tags. Ein Switch, den jemand eingesteckt und niemand adoptiert hat, gehört noch nicht zum Netzwerk des Werks. Ein Punkt, den die Konsole nicht meldet, liest schlecht, nie eine erfundene Null: Ein Switch, der keine PoE-Leistung meldet, hat schlecht lesende `poe_w`-Tags.
 
-Auch das Edge Relay kann eine Konsole abfragen. Es liest die Tags, die seine Gerätedatei deklariert, und legt keine an, weil es keinen Ort hat, sie aufzubewahren.
+Auch das Relay kann eine Konsole abfragen. Es liest die Tags, die seine Gerätedatei deklariert, und legt keine an, weil es keinen Ort hat, sie aufzubewahren.
 
 ## Befehle
 
