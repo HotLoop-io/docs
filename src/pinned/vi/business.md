@@ -15,7 +15,7 @@ Rộng hơn người ta nghĩ, để ranh giới rõ ràng với mọi người.
 
 ## Chuẩn bị
 
-EmberNet, nền tảng triển khai hàng đầu của HotLoop, đóng gói HotLoop và thiết lập giấy phép cho bạn. Hãy gửi email tới [info@hotloop.ai](mailto:info@hotloop.ai). Cho chúng tôi biết bạn muốn chạy gì, trên bao nhiêu máy và ở đâu, chúng tôi sẽ chuẩn bị giấy phép phù hợp.
+EmberNet, nền tảng triển khai hàng đầu của HotLoop, đóng gói HotLoop và thiết lập giấy phép cho bạn. Hãy gửi email tới [info@hotloop.io](mailto:info@hotloop.io). Cho chúng tôi biết bạn muốn chạy gì, trên bao nhiêu máy và ở đâu, chúng tôi sẽ chuẩn bị giấy phép phù hợp.
 
 ## Nền tảng đối tác
 
@@ -27,4 +27,4 @@ Fireball là đối tác thương mại của HotLoop và cung cấp hỗ trợ,
 
 ## Vẫn chưa chắc?
 
-Hãy hỏi trước. Rẻ hơn nhiều so với việc biết sau khi đã xây mọi thứ trên một giả định sai. Gửi email tới [info@hotloop.ai](mailto:info@hotloop.ai) và chúng tôi sẽ cho bạn biết bạn đứng ở phía nào của ranh giới.
+Hãy hỏi trước. Rẻ hơn nhiều so với việc biết sau khi đã xây mọi thứ trên một giả định sai. Gửi email tới [info@hotloop.io](mailto:info@hotloop.io) và chúng tôi sẽ cho bạn biết bạn đứng ở phía nào của ranh giới.

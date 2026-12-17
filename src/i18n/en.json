@@ -17,7 +17,7 @@
   "f.terms": "Terms of Service",
   "f.discussions": "Discussions",
   "f.reddit": "Reddit, r/HotLoop",
-  "f.support": "Support by EmberNet",
+  "f.support": "Support by Fireball",
   "m.core.blurb": "One codebase, one version. IoT to Edge to Gateway is the path a site grows along, and Relay is the headless forwarder beside them.",
   "m.own.blurb": "Its own release line, running next to HotLoop.",
   "m.iot": "The automation base, built in Go for OT.",

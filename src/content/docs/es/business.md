@@ -17,7 +17,7 @@ Más de lo que la gente espera, para que la línea quede clara para todos. Si lo
 
 ## Cómo prepararse
 
-EmberNet, la plataforma de despliegue líder de HotLoop, empaqueta HotLoop y prepara su licencia. Escriba a [info@hotloop.ai](mailto:info@hotloop.ai). Cuéntenos qué quiere ejecutar, en cuántas máquinas y dónde, y le prepararemos con la licencia adecuada.
+EmberNet, la plataforma de despliegue líder de HotLoop, empaqueta HotLoop y prepara su licencia. Escriba a [info@hotloop.io](mailto:info@hotloop.io). Cuéntenos qué quiere ejecutar, en cuántas máquinas y dónde, y le prepararemos con la licencia adecuada.
 
 ## Plataformas asociadas
 
@@ -29,4 +29,4 @@ Fireball es el socio comercial de HotLoop y ofrece soporte, SLA y garantías. La
 
 ## ¿Aún no lo tiene claro?
 
-Pregunte primero. Sale mucho más barato que descubrirlo después de montarlo todo sobre una suposición equivocada. Escriba a [info@hotloop.ai](mailto:info@hotloop.ai) y le diremos de qué lado de la línea está.
+Pregunte primero. Sale mucho más barato que descubrirlo después de montarlo todo sobre una suposición equivocada. Escriba a [info@hotloop.io](mailto:info@hotloop.io) y le diremos de qué lado de la línea está.

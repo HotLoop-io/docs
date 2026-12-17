@@ -15,7 +15,7 @@ HotLoop Flow là công cụ luồng trực quan cho nhà máy, viết bằng Go.
 
 ### Một giải pháp thay thế Node-RED bạn có thể đưa vào vận hành
 
-Node-RED mọc lan tràn đang tốn kém của bạn. HotLoop đưa chính các kết nối đó vào một hệ thống bạn sở hữu, với 18 driver gốc và HotLoop Glass cho các màn hình. [Dùng thử HotLoop miễn phí](https://docs.hotloop.io/flow/install/).
+Node-RED mọc lan tràn đang tốn kém của bạn. HotLoop đưa chính các kết nối đó vào một hệ thống bạn sở hữu, với 19 driver gốc và HotLoop Glass cho các màn hình. [Dùng thử HotLoop miễn phí](https://docs.hotloop.io/flow/install/).
 
 ### HMI Node-RED bạn có thể đưa vào vận hành
 

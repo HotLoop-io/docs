@@ -15,7 +15,7 @@ sidebar:
 
 ## 準備の進め方
 
-HotLoop の主力デプロイプラットフォームである EmberNet が HotLoop をパッケージ化し、ライセンスを設定します。[info@hotloop.ai](mailto:info@hotloop.ai) までご連絡ください。何を、何台で、どこで動かしたいかを伝えていただければ、適切なライセンスをご用意します。
+HotLoop の主力デプロイプラットフォームである EmberNet が HotLoop をパッケージ化し、ライセンスを設定します。[info@hotloop.io](mailto:info@hotloop.io) までご連絡ください。何を、何台で、どこで動かしたいかを伝えていただければ、適切なライセンスをご用意します。
 
 ## パートナープラットフォーム
 
@@ -27,4 +27,4 @@ Fireball は HotLoop の商用パートナーとして、サポート、SLA、�
 
 ## まだ迷っていますか?
 
-先に聞いてください。間違った前提で全部を作ってから気づくより、はるかに安く済みます。[info@hotloop.ai](mailto:info@hotloop.ai) までご連絡いただければ、どちら側にあたるかお答えします。
+先に聞いてください。間違った前提で全部を作ってから気づくより、はるかに安く済みます。[info@hotloop.io](mailto:info@hotloop.io) までご連絡いただければ、どちら側にあたるかお答えします。

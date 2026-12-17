@@ -15,7 +15,7 @@ Più di quanto la gente si aspetti, così il confine è chiaro per tutti. Se lo 
 
 ## Metterti in regola
 
-EmberNet, la piattaforma di distribuzione principale di HotLoop, impacchetta HotLoop e prepara la tua licenza. Scrivi a [info@hotloop.ai](mailto:info@hotloop.ai). Dicci cosa vuoi eseguire, su quante macchine e dove, e ti metteremo in regola con la licenza giusta.
+EmberNet, la piattaforma di distribuzione principale di HotLoop, impacchetta HotLoop e prepara la tua licenza. Scrivi a [info@hotloop.io](mailto:info@hotloop.io). Dicci cosa vuoi eseguire, su quante macchine e dove, e ti metteremo in regola con la licenza giusta.
 
 ## Piattaforme partner
 
@@ -27,4 +27,4 @@ Fireball è il partner commerciale di HotLoop e offre supporto, SLA e garanzie. 
 
 ## Ancora nel dubbio?
 
-Chiedi prima. Costa molto meno che scoprirlo dopo aver costruito tutto su un'ipotesi sbagliata. Scrivi a [info@hotloop.ai](mailto:info@hotloop.ai) e ti diremo da che parte della linea ti trovi.
+Chiedi prima. Costa molto meno che scoprirlo dopo aver costruito tutto su un'ipotesi sbagliata. Scrivi a [info@hotloop.io](mailto:info@hotloop.io) e ti diremo da che parte della linea ti trovi.

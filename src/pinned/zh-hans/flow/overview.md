@@ -15,7 +15,7 @@ HotLoop Flow 是面向工厂现场的可视化流程引擎，用 Go 编写。您
 
 ### 一个可以直接上线的 Node-RED 替代方案
 
-Node-RED 无序蔓延正在让您付出代价。HotLoop 把同样的连接带进一个属于您自己的系统，自带 18 个原生驱动，屏幕用 HotLoop Glass。[免费试用 HotLoop](https://docs.hotloop.io/flow/install/)。
+Node-RED 无序蔓延正在让您付出代价。HotLoop 把同样的连接带进一个属于您自己的系统，自带 19 个原生驱动，屏幕用 HotLoop Glass。[免费试用 HotLoop](https://docs.hotloop.io/flow/install/)。
 
 ### 可以直接上线的 Node-RED HMI
 

@@ -17,7 +17,7 @@
   "f.terms": "सेवा की शर्तें",
   "f.discussions": "चर्चाएं",
   "f.reddit": "Reddit, r/HotLoop",
-  "f.support": "EmberNet द्वारा सहायता",
+  "f.support": "Fireball द्वारा सहायता",
   "m.core.blurb": "एक कोडबेस और एक संस्करण। IoT से Edge और फिर Gateway वह रास्ता है जिस पर एक साइट बढ़ती है, और Relay बिना स्क्रीन वाला फ़ॉरवर्डर है जो इनके साथ काम करता है।",
   "m.own.blurb": "अपनी रिलीज़ लाइन, जो HotLoop के साथ चलती है।",
   "m.iot": "OT के लिए Go में बना ऑटोमेशन आधार।",

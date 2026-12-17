@@ -17,7 +17,7 @@
   "f.terms": "利用規約",
   "f.discussions": "ディスカッション",
   "f.reddit": "Reddit、r/HotLoop",
-  "f.support": "EmberNet によるサポート",
+  "f.support": "Fireball によるサポート",
   "m.core.blurb": "コードベースもバージョンも 1 つ。IoT から Edge、Gateway へと進むのがサイトの成長の道筋で、Relay は画面を持たずにその脇で動く転送役です。",
   "m.own.blurb": "HotLoop と並んで動く、独自のリリースライン。",
   "m.iot": "OT のために Go で作られた、オートメーションの土台。",

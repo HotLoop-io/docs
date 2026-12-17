@@ -17,7 +17,7 @@ editUrl: false
 
 ## 준비하기
 
-HotLoop의 대표 배포 플랫폼인 EmberNet이 HotLoop을 패키징하고 라이선스를 준비해 드립니다. [info@hotloop.ai](mailto:info@hotloop.ai)로 문의하세요. 무엇을, 몇 대의 장비에, 어디에서 운영하려는지 알려 주시면 알맞은 라이선스로 준비해 드립니다.
+HotLoop의 대표 배포 플랫폼인 EmberNet이 HotLoop을 패키징하고 라이선스를 준비해 드립니다. [info@hotloop.io](mailto:info@hotloop.io)로 문의하세요. 무엇을, 몇 대의 장비에, 어디에서 운영하려는지 알려 주시면 알맞은 라이선스로 준비해 드립니다.
 
 ## 파트너 플랫폼
 
@@ -29,4 +29,4 @@ Fireball은 HotLoop의 상업 파트너로서 지원, SLA, 보증을 제공합�
 
 ## 아직 확실하지 않나요?
 
-먼저 물어보세요. 잘못된 가정 위에 모든 것을 구축한 뒤에 알게 되는 것보다 훨씬 저렴합니다. [info@hotloop.ai](mailto:info@hotloop.ai)로 문의하시면 어느 쪽에 해당하는지 알려 드립니다.
+먼저 물어보세요. 잘못된 가정 위에 모든 것을 구축한 뒤에 알게 되는 것보다 훨씬 저렴합니다. [info@hotloop.io](mailto:info@hotloop.io)로 문의하시면 어느 쪽에 해당하는지 알려 드립니다.

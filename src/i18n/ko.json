@@ -17,7 +17,7 @@
   "f.terms": "서비스 약관",
   "f.discussions": "토론",
   "f.reddit": "Reddit, r/HotLoop",
-  "f.support": "EmberNet 지원",
+  "f.support": "Fireball 지원",
   "m.core.blurb": "하나의 코드베이스, 하나의 버전. IoT에서 Edge, Gateway로 이어지는 길이 사이트가 성장하는 경로이며, Relay는 화면 없이 그 곁에서 동작하는 전달기입니다.",
   "m.own.blurb": "HotLoop 옆에서 동작하는 독립 릴리스 라인입니다.",
   "m.iot": "OT를 위해 Go로 만든 자동화 기반.",

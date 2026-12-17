@@ -17,7 +17,7 @@ Mehr, als die Leute erwarten, damit die Grenze für alle klar ist. Wenn ein Unte
 
 ## Einrichtung
 
-EmberNet, die führende Bereitstellungsplattform von HotLoop, paketiert HotLoop und richtet Ihre Lizenz ein. Schreiben Sie an [info@hotloop.ai](mailto:info@hotloop.ai). Sagen Sie uns, was Sie betreiben wollen, auf wie vielen Maschinen und wo, und wir richten Sie mit der passenden Lizenz ein.
+EmberNet, die führende Bereitstellungsplattform von HotLoop, paketiert HotLoop und richtet Ihre Lizenz ein. Schreiben Sie an [info@hotloop.io](mailto:info@hotloop.io). Sagen Sie uns, was Sie betreiben wollen, auf wie vielen Maschinen und wo, und wir richten Sie mit der passenden Lizenz ein.
 
 ## Partnerplattformen
 
@@ -29,4 +29,4 @@ Fireball ist der Vertriebspartner von HotLoop und bietet Support, SLAs und Gewä
 
 ## Noch unsicher?
 
-Fragen Sie zuerst. Das ist viel billiger, als es erst zu erfahren, nachdem alles auf einer falschen Annahme aufgebaut wurde. Schreiben Sie an [info@hotloop.ai](mailto:info@hotloop.ai), und wir sagen Ihnen, auf welcher Seite der Linie Sie stehen.
+Fragen Sie zuerst. Das ist viel billiger, als es erst zu erfahren, nachdem alles auf einer falschen Annahme aufgebaut wurde. Schreiben Sie an [info@hotloop.io](mailto:info@hotloop.io), und wir sagen Ihnen, auf welcher Seite der Linie Sie stehen.

@@ -9,7 +9,7 @@ You built it in Node-RED and it works. Here is how to run the same flows.json in
 
 ## A Node-RED alternative you can ship
 
-Node-RED sprawl is costing you. HotLoop takes the same connections into a system you own, with 18 native drivers and HotLoop Glass for the screens. [Try HotLoop free](/iot/install/).
+Node-RED sprawl is costing you. HotLoop takes the same connections into a system you own, with 19 native drivers and HotLoop Glass for the screens. [Try HotLoop free](/iot/install/).
 
 ## Node-RED HMI you can ship
 

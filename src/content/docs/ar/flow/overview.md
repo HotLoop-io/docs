@@ -17,7 +17,7 @@ HotLoop Flow محرك تدفقات مرئي للمصنع، مكتوب بلغة G
 
 ### بديل لـ Node-RED يمكنك تشغيله في الإنتاج
 
-تفشّي Node-RED يكلفك. يأخذ HotLoop الاتصالات نفسها إلى نظام تملكه، مع 18 مشغّلًا أصليًا وHotLoop Glass للشاشات. [جرّب HotLoop مجانًا](https://docs.hotloop.io/flow/install/).
+تفشّي Node-RED يكلفك. يأخذ HotLoop الاتصالات نفسها إلى نظام تملكه، مع 19 مشغّلًا أصليًا وHotLoop Glass للشاشات. [جرّب HotLoop مجانًا](https://docs.hotloop.io/flow/install/).
 
 ### واجهة HMI لـ Node-RED يمكنك تشغيلها في الإنتاج
 

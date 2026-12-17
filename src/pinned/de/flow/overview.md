@@ -15,7 +15,7 @@ HotLoop Flow ist eine visuelle Flow-Engine für die Fertigung, geschrieben in Go
 
 ### Eine Node-RED-Alternative, die Sie in Produktion bringen können
 
-Der Wildwuchs bei Node-RED kostet Sie Geld. HotLoop holt dieselben Verbindungen in ein System, das Ihnen gehört, mit 18 nativen Treibern und HotLoop Glass für die Bildschirme. [HotLoop kostenlos testen](https://docs.hotloop.io/flow/install/).
+Der Wildwuchs bei Node-RED kostet Sie Geld. HotLoop holt dieselben Verbindungen in ein System, das Ihnen gehört, mit 19 nativen Treibern und HotLoop Glass für die Bildschirme. [HotLoop kostenlos testen](https://docs.hotloop.io/flow/install/).
 
 ### Node-RED-HMI, das Sie in Produktion bringen können
 
