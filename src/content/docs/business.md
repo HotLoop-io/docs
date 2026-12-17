@@ -17,7 +17,7 @@ More than people expect, so the line is clear for everyone. If a business or any
 
 ## Getting set up
 
-EmberNet, HotLoop's premier deployment platform, packages HotLoop and sets up your license. Email [info@hotloop.ai](mailto:info@hotloop.ai). Tell us what you want to run, on how many machines, and where, and we'll set you up with the right license for it.
+EmberNet, HotLoop's premier deployment platform, packages HotLoop and sets up your license. Email [info@hotloop.io](mailto:info@hotloop.io). Tell us what you want to run, on how many machines, and where, and we'll set you up with the right license for it.
 
 ## Partner platforms
 
@@ -29,4 +29,4 @@ Fireball is HotLoop's commercial partner and provides support, SLAs, and warrant
 
 ## Still not sure?
 
-Ask first. It's a lot cheaper than finding out after a whole setup is built on a wrong guess. Email [info@hotloop.ai](mailto:info@hotloop.ai) and we'll tell you which side of the line you're on.
+Ask first. It's a lot cheaper than finding out after a whole setup is built on a wrong guess. Email [info@hotloop.io](mailto:info@hotloop.io) and we'll tell you which side of the line you're on.

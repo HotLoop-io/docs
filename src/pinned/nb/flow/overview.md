@@ -15,7 +15,7 @@ HotLoop Flow er en visuell flytmotor for fabrikkgulvet, skrevet i Go. Du kobler 
 
 ### Et Node-RED-alternativ du kan sette i produksjon
 
-Node-RED-villveksten koster deg. HotLoop tar de samme forbindelsene inn i et system du eier, med 18 innebygde drivere og HotLoop Glass til skjermene. [Prøv HotLoop gratis](https://docs.hotloop.io/flow/install/).
+Node-RED-villveksten koster deg. HotLoop tar de samme forbindelsene inn i et system du eier, med 19 innebygde drivere og HotLoop Glass til skjermene. [Prøv HotLoop gratis](https://docs.hotloop.io/flow/install/).
 
 ### Node-RED-HMI du kan sette i produksjon
 

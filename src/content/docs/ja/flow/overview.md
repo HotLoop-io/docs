@@ -17,7 +17,7 @@ HotLoop Flow は、Go で書かれた現場向けのビジュアルなフロー�
 
 ### 現場に出せる Node-RED の代替
 
-Node-RED が増え続けることがコストになっています。HotLoop は同じ接続を自分たちのものになるシステムに移し、18 個のネイティブドライバーと、画面用の HotLoop Glass を備えています。[HotLoop を無料で試す](https://docs.hotloop.io/flow/install/)。
+Node-RED が増え続けることがコストになっています。HotLoop は同じ接続を自分たちのものになるシステムに移し、19 個のネイティブドライバーと、画面用の HotLoop Glass を備えています。[HotLoop を無料で試す](https://docs.hotloop.io/flow/install/)。
 
 ### 現場に出せる Node-RED HMI
 

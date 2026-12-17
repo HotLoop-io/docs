@@ -17,7 +17,7 @@ HotLoop Flow는 Go로 작성된 생산 현장용 시각적 플로 엔진입니�
 
 ### 현장에 투입할 수 있는 Node-RED 대안
 
-Node-RED가 마구 늘어나는 것이 비용이 되고 있습니다. HotLoop은 같은 연결을 여러분이 소유하는 시스템으로 옮기며, 네이티브 드라이버 18개와 화면용 HotLoop Glass를 갖추고 있습니다. [HotLoop 무료로 사용해 보기](https://docs.hotloop.io/flow/install/).
+Node-RED가 마구 늘어나는 것이 비용이 되고 있습니다. HotLoop은 같은 연결을 여러분이 소유하는 시스템으로 옮기며, 네이티브 드라이버 19개와 화면용 HotLoop Glass를 갖추고 있습니다. [HotLoop 무료로 사용해 보기](https://docs.hotloop.io/flow/install/).
 
 ### 현장에 투입할 수 있는 Node-RED HMI
 

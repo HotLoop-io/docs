@@ -17,7 +17,7 @@ Mer enn folk venter, slik at grensen er tydelig for alle. Hvis en bedrift eller 
 
 ## Komme i gang
 
-EmberNet, HotLoops ledende plattform for distribusjon, pakker HotLoop og setter opp lisensen din. Send e-post til [info@hotloop.ai](mailto:info@hotloop.ai). Fortell oss hva du vil kjøre, på hvor mange maskiner og hvor, så setter vi deg opp med riktig lisens.
+EmberNet, HotLoops ledende plattform for distribusjon, pakker HotLoop og setter opp lisensen din. Send e-post til [info@hotloop.io](mailto:info@hotloop.io). Fortell oss hva du vil kjøre, på hvor mange maskiner og hvor, så setter vi deg opp med riktig lisens.
 
 ## Partnerplattformer
 
@@ -29,4 +29,4 @@ Fireball er HotLoops kommersielle partner og leverer support, SLA-er og garantie
 
 ## Fortsatt usikker?
 
-Spør først. Det er mye billigere enn å finne det ut etter at alt er bygget på en feil antakelse. Send e-post til [info@hotloop.ai](mailto:info@hotloop.ai), så sier vi hvilken side av streken du står på.
+Spør først. Det er mye billigere enn å finne det ut etter at alt er bygget på en feil antakelse. Send e-post til [info@hotloop.io](mailto:info@hotloop.io), så sier vi hvilken side av streken du står på.

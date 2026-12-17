@@ -15,7 +15,7 @@ sidebar:
 
 ## 做好准备
 
-HotLoop 的首选部署平台 EmberNet 负责打包 HotLoop 并为您配置许可证。请发邮件到 [info@hotloop.ai](mailto:info@hotloop.ai)。告诉我们您想运行什么、在多少台机器上、在哪里，我们会为您配好合适的许可证。
+HotLoop 的首选部署平台 EmberNet 负责打包 HotLoop 并为您配置许可证。请发邮件到 [info@hotloop.io](mailto:info@hotloop.io)。告诉我们您想运行什么、在多少台机器上、在哪里，我们会为您配好合适的许可证。
 
 ## 合作伙伴平台
 
@@ -27,4 +27,4 @@ Fireball 是 HotLoop 的商业合作伙伴，提供支持、SLA 和保修。社�
 
 ## 仍然不确定？
 
-先问。这比把一切建在错误假设上之后才发现要便宜得多。发邮件到 [info@hotloop.ai](mailto:info@hotloop.ai)，我们会告诉您处于界线的哪一边。
+先问。这比把一切建在错误假设上之后才发现要便宜得多。发邮件到 [info@hotloop.io](mailto:info@hotloop.io)，我们会告诉您处于界线的哪一边。

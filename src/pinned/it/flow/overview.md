@@ -15,7 +15,7 @@ HotLoop Flow è un motore di flussi visuale per l'impianto, scritto in Go. Si co
 
 ### Un'alternativa a Node-RED che puoi mettere in produzione
 
-La proliferazione di Node-RED ti costa. HotLoop porta le stesse connessioni in un sistema che è tuo, con 18 driver nativi e HotLoop Glass per le schermate. [Prova HotLoop gratis](https://docs.hotloop.io/flow/install/).
+La proliferazione di Node-RED ti costa. HotLoop porta le stesse connessioni in un sistema che è tuo, con 19 driver nativi e HotLoop Glass per le schermate. [Prova HotLoop gratis](https://docs.hotloop.io/flow/install/).
 
 ### HMI Node-RED che puoi mettere in produzione
 

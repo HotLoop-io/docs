@@ -17,7 +17,7 @@
   "f.terms": "Điều khoản dịch vụ",
   "f.discussions": "Thảo luận",
   "f.reddit": "Reddit, r/HotLoop",
-  "f.support": "Hỗ trợ bởi EmberNet",
+  "f.support": "Hỗ trợ bởi Fireball",
   "m.core.blurb": "Một mã nguồn và một phiên bản. Từ IoT đến Edge rồi Gateway là con đường một địa điểm lớn lên, còn Relay là bộ chuyển tiếp không có màn hình, làm việc bên cạnh chúng.",
   "m.own.blurb": "Dòng phát hành riêng, chạy cạnh HotLoop.",
   "m.iot": "Nền tảng tự động hóa, viết bằng Go cho OT.",

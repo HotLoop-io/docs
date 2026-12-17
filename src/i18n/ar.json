@@ -17,7 +17,7 @@
   "f.terms": "شروط الخدمة",
   "f.discussions": "النقاشات",
   "f.reddit": "Reddit، r/HotLoop",
-  "f.support": "الدعم من EmberNet",
+  "f.support": "الدعم من Fireball",
   "m.core.blurb": "قاعدة شيفرة واحدة وإصدار واحد. من IoT إلى Edge ثم Gateway هو الطريق الذي ينمو عليه الموقع، أما Relay فهو المُمرِّر بلا شاشة الذي يعمل بجانبها.",
   "m.own.blurb": "خط إصدارات خاص به، يعمل بجانب HotLoop.",
   "m.iot": "قاعدة الأتمتة، مبنية بلغة Go لشبكات التشغيل OT.",
