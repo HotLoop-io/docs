@@ -9,7 +9,7 @@ The text below is mirrored from the canonical copy and is what decides things, s
 
 HotLoop IoT, Edge, Gateway, Edge Relay, Flow, Cascade, HotLoop for CODESYS, and Transmitter. HotLoop LLC.
 
-Last updated: November 19, 2026. Effective: October 19, 2026.
+Last updated: December 17, 2026. Effective: October 19, 2026.
 
 These terms apply to everyone who downloads, installs or uses HotLoop. They explain what you can do with it, what we do for you, and what happens if something goes wrong. By downloading, installing or using HotLoop, or by using our websites, you agree to them. If you accept for an organization, you confirm you can bind it.
 
@@ -51,9 +51,17 @@ These terms apply to everyone who downloads, installs or uses HotLoop. They expl
 - (d) disrupt the Sites, GitHub Discussions, or the registries and servers we distribute from;
 - (e) overload the Sites or our release channels with scripted or automated requests beyond ordinary use;
 - (f) impersonate anyone, or misstate your connection to HotLoop;
-- (g) reverse engineer, decompile or disassemble HotLoop, except to the extent that the law gives you that right despite these terms.
+- (g) reverse engineer, decompile or disassemble HotLoop, or derive its source code, algorithms, protocols or file formats from its binaries, images, firmware or network traffic, except to the extent that the law gives you that right despite these terms;
+- (h) circumvent, disable, tamper with or forge any license key, signature, catalogue verification, update check or other technical protection;
+- (i) remove or change copyright, license, NOTICE or trademark markings;
+- (j) use HotLoop, its documentation, interfaces, output or behavior to specify, design or have another person or team build a functionally equivalent or competing product or service, including by clean-room or white-room methods and by AI or automated re-implementation;
+- (k) use scrapers, bots or other automated means to extract content, data, catalogues or listings from the Sites, our APIs, registries or app stores, other than ordinary search engine indexing and the normal download of releases, charts and images;
+- (l) publish benchmark or comparative test results of HotLoop without our written consent;
+- (m) help anyone else do any of the above.
 
-4.3 We may remove content from the Sites, and block accounts from our repositories and Discussions, for serious or repeated breach of these terms.
+4.3 We may remove content from the Sites, and block accounts from our repositories and Discussions, for serious or repeated breach of these terms. We may also block access to the Sites, our APIs, registries and release channels from any address or account that breaches 4.2.
+
+4.4 Section 15 of the license describes the Protected Materials and sets out the same limits in full. Where it and 4.2 overlap, they apply together, and the license wins on what you may do with the Software.
 
 ## 5. No hosting, resale or embedding
 
@@ -159,7 +167,7 @@ These terms apply to everyone who downloads, installs or uses HotLoop. They expl
 
 18.3 Each side pays its own attorney fees and costs, whatever the outcome.
 
-18.4 Nothing stops either of us seeking an urgent court order to protect confidential information or intellectual property.
+18.4 Nothing stops either of us seeking an urgent court order to protect confidential information or intellectual property. If you breach 4.2 or section 5, we may ask for an injunction or other urgent relief without posting a bond and without proving actual damages, in addition to every other remedy.
 
 ## 19. Which document wins
 
@@ -179,4 +187,4 @@ These terms apply to everyone who downloads, installs or uses HotLoop. They expl
 
 20.6 These terms create no partnership, agency or employment, and give no rights to third parties.
 
-20.7 Sections 3, 5, 8, 14, 15, 16, 17, 18 and 19 continue after these terms end.
+20.7 Sections 3, 4.2, 4.4, 5, 8, 14, 15, 16, 17, 18 and 19 continue after these terms end.
