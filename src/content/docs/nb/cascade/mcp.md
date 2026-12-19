@@ -189,7 +189,7 @@ Ti ruter avviser en nøkkel selv, fordi de vil ha en innlogget person, og MCP-se
 
 Et agentsteg kan kalle verktøy på eksterne MCP-servere. Det kan være en historikers, et CMMS, en leverandørs, eller en som ditt eget team driver. Det er slått på fra start, uten noe å skru på. Steget er `ai.agent`, «AI: run an agent». Verktøyene er nå av to slag side om side. Det ene er andre arbeidsflyter i samme prosjekt, som før. Det andre er verktøyene til MCP-serverne du legger til.
 
-Den snakker strømmende HTTP, og det eldre HTTP+SSE for servere som ikke har gått over ennå. Den bruker protokollversjonene Cascades egen server snakker. Klienten tilbyr den nyeste, 2026-07-28. Den lander på den nyeste serveren også har, ned til 2024-11-05. Håndtrykket og hvert kall går over TLS. Klienten foretrekker den sterkeste post-kvante nøkkelutvekslingen den andre enden tilbyr. Det er ML-KEM-1024 med P-384, deretter ML-KEM-768 med X25519. Den faller tilbake til klassisk bare for en server som ikke har noen av dem.
+Den snakker strømmende HTTP, og det eldre HTTP+SSE for servere som ikke har gått over ennå. Den bruker protokollversjonene Cascades egen server snakker. Klienten tilbyr den nyeste, 2026-07-28. Den lander på den nyeste serveren også har, ned til 2024-11-05. Håndtrykket og hvert kall går over TLS. Klienten bruker ML-KEM-1024 med P-384 til post-kvante nøkkelutveksling. Den faller tilbake til klassisk bare for en server som ikke har den.
 
 ### En server er en legitimasjon
 

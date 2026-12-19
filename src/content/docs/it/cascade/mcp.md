@@ -189,7 +189,7 @@ Dieci route respingono da sole una chiave, perché vogliono una persona autentic
 
 Un passo agente può chiamare gli strumenti di server MCP esterni. Possono essere quelli di uno storico, di un CMMS, di un fornitore, o di uno gestito dal tuo team. È attivo di serie, senza nulla da accendere. Il passo è `ai.agent`, «AI: run an agent». I suoi strumenti ora sono di due tipi affiancati. Gli uni sono altri flussi dello stesso progetto, come prima. Gli altri sono gli strumenti dei server MCP che gli aggiungi.
 
-Parla HTTP in streaming, e il vecchio HTTP+SSE per i server che non sono ancora passati. Usa le versioni del protocollo che parla il server di Cascade stesso. Il client offre la più recente, 2026-07-28. Si ferma sulla più recente che il server ha a sua volta, fino a 2024-11-05. L'handshake e ogni chiamata viaggiano su TLS. Il client preferisce lo scambio di chiavi post-quantistico più forte che l'altro capo offre. È ML-KEM-1024 con P-384, poi ML-KEM-768 con X25519. Torna al classico solo per un server che non ha né l'uno né l'altro.
+Parla HTTP in streaming, e il vecchio HTTP+SSE per i server che non sono ancora passati. Usa le versioni del protocollo che parla il server di Cascade stesso. Il client offre la più recente, 2026-07-28. Si ferma sulla più recente che il server ha a sua volta, fino a 2024-11-05. L'handshake e ogni chiamata viaggiano su TLS. Il client usa ML-KEM-1024 con P-384 per lo scambio di chiavi post-quantistico. Torna al classico solo per un server che non lo ha.
 
 ### Un server è una credenziale
 

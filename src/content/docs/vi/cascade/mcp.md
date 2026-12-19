@@ -189,7 +189,7 @@ Mười tuyến tự từ chối khóa vì chúng cần một người đã đă
 
 Một bước tác tử có thể gọi công cụ trên các máy chủ MCP bên ngoài. Đó có thể là máy chủ của hệ thống lịch sử, CMMS, nhà cung cấp, hoặc một máy chủ do chính đội của bạn vận hành. Nó bật sẵn, không có gì để bật. Bước đó là `ai.agent`, "AI: run an agent". Công cụ của nó giờ có hai loại đứng cạnh nhau. Một loại là các quy trình khác trong cùng dự án, như trước. Loại kia là công cụ của các máy chủ MCP bạn thêm vào.
 
-Nó nói HTTP dạng luồng, và HTTP+SSE cũ hơn cho các máy chủ chưa chuyển sang. Nó dùng các phiên bản giao thức mà chính máy chủ của Cascade nói. Máy khách đề nghị bản mới nhất, 2026-07-28. Nó chốt ở bản mới nhất mà máy chủ cũng có, xuống tới 2024-11-05. Quá trình bắt tay và mỗi lệnh gọi đều chạy trên TLS. Máy khách ưu tiên trao đổi khóa hậu lượng tử mạnh nhất mà đầu bên kia đưa ra. Đó là ML-KEM-1024 với P-384, rồi ML-KEM-768 với X25519. Nó chỉ quay về loại cổ điển với máy chủ không có loại nào trong hai.
+Nó nói HTTP dạng luồng, và HTTP+SSE cũ hơn cho các máy chủ chưa chuyển sang. Nó dùng các phiên bản giao thức mà chính máy chủ của Cascade nói. Máy khách đề nghị bản mới nhất, 2026-07-28. Nó chốt ở bản mới nhất mà máy chủ cũng có, xuống tới 2024-11-05. Quá trình bắt tay và mỗi lệnh gọi đều chạy trên TLS. Máy khách dùng ML-KEM-1024 với P-384 cho trao đổi khóa hậu lượng tử. Nó chỉ quay về loại cổ điển với máy chủ không có loại này.
 
 ### Máy chủ là một thông tin xác thực
 
