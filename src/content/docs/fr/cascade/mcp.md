@@ -189,7 +189,7 @@ Dix routes écartent d'elles-mêmes une clé, parce qu'elles veulent une personn
 
 Une étape d'agent peut appeler les outils de serveurs MCP extérieurs. Ce peut être ceux d'un historien, d'une GMAO, d'un fournisseur, ou d'un serveur que votre propre équipe exploite. Elle est activée d'office, sans rien à enclencher. L'étape est `ai.agent`, « AI: run an agent ». Ses outils sont désormais de deux sortes côte à côte. Les uns sont d'autres workflows du même projet, comme avant. Les autres sont les outils des serveurs MCP que vous lui ajoutez.
 
-Il parle HTTP en flux continu, et l'ancien HTTP+SSE pour les serveurs qui n'ont pas encore migré. Il utilise les versions du protocole que parle le serveur de Cascade lui-même. Le client propose la plus récente, 2026-07-28. Il retient la plus récente que le serveur a aussi, jusqu'à 2024-11-05. La négociation et chaque appel passent sur TLS. Le client préfère l'échange de clés post-quantique le plus fort que propose l'autre extrémité. C'est ML-KEM-1024 avec P-384, puis ML-KEM-768 avec X25519. Il ne retombe sur le classique que pour un serveur qui n'a ni l'un ni l'autre.
+Il parle HTTP en flux continu, et l'ancien HTTP+SSE pour les serveurs qui n'ont pas encore migré. Il utilise les versions du protocole que parle le serveur de Cascade lui-même. Le client propose la plus récente, 2026-07-28. Il retient la plus récente que le serveur a aussi, jusqu'à 2024-11-05. La négociation et chaque appel passent sur TLS. Le client utilise ML-KEM-1024 avec P-384 pour l'échange de clés post-quantique. Il ne retombe sur le classique que pour un serveur qui ne l'a pas.
 
 ### Un serveur est un jeu d'identifiants
 

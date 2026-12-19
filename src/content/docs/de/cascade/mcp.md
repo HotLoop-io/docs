@@ -189,7 +189,7 @@ Zehn Routen weisen einen Schlüssel selbst ab, weil sie eine angemeldete Person 
 
 Ein Agent-Schritt kann Werkzeuge auf externen MCP-Servern aufrufen. Das können die eines Historians, eines CMMS, eines Herstellers oder eines Servers sein, den Ihr eigenes Team betreibt. Er ist von Haus aus eingeschaltet, es gibt nichts zu aktivieren. Der Schritt ist `ai.agent`, „AI: run an agent“. Seine Werkzeuge sind jetzt von zwei Arten nebeneinander. Die einen sind andere Workflows im selben Projekt, wie bisher. Die anderen sind die Werkzeuge der MCP-Server, die Sie ihm hinzufügen.
 
-Er spricht streamfähiges HTTP und das ältere HTTP+SSE für Server, die noch nicht umgestellt haben. Er nutzt die Protokollversionen, die Cascades eigener Server spricht. Der Client bietet die neueste an, 2026-07-28. Er einigt sich auf die neueste, die auch der Server hat, bis hinab zu 2024-11-05. Der Handshake und jeder Aufruf laufen über TLS. Der Client bevorzugt den stärksten Post-Quanten-Schlüsselaustausch, den die Gegenseite anbietet. Das ist ML-KEM-1024 mit P-384, dann ML-KEM-768 mit X25519. Auf klassisch fällt er nur bei einem Server zurück, der keinen von beiden kennt.
+Er spricht streamfähiges HTTP und das ältere HTTP+SSE für Server, die noch nicht umgestellt haben. Er nutzt die Protokollversionen, die Cascades eigener Server spricht. Der Client bietet die neueste an, 2026-07-28. Er einigt sich auf die neueste, die auch der Server hat, bis hinab zu 2024-11-05. Der Handshake und jeder Aufruf laufen über TLS. Der Client nutzt ML-KEM-1024 mit P-384 für den Post-Quanten-Schlüsselaustausch. Auf klassisch fällt er nur bei einem Server zurück, der ihn nicht kennt.
 
 ### Ein Server ist ein Zugangsdatensatz
 

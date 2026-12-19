@@ -236,7 +236,7 @@ what a leaked key's holder should be able to do first.
 
 An agent step can call tools on outside MCP servers. Those are a historian's, a CMMS's, a vendor's, or one your own team runs. It ships on, with nothing to switch. The step is `ai.agent`, "AI: run an agent". Its tools are now two kinds side by side. One is other workflows in the same project, as before. The other is the tools of the MCP servers you add to it.
 
-It speaks streamable HTTP, and the older HTTP+SSE for servers that haven't moved over. It uses the protocol versions Cascade's own server speaks. The client offers the newest, 2026-07-28. It settles on the newest the server also has, down to 2024-11-05. The handshake and every call run over TLS. The client prefers the strongest post-quantum key exchange the other end offers. That is ML-KEM-1024 with P-384, then ML-KEM-768 with X25519. It falls back to classical only for a server that has neither.
+It speaks streamable HTTP, and the older HTTP+SSE for servers that haven't moved over. It uses the protocol versions Cascade's own server speaks. The client offers the newest, 2026-07-28. It settles on the newest the server also has, down to 2024-11-05. The handshake and every call run over TLS. The client uses ML-KEM-1024 with P-384 for its post-quantum key exchange. It falls back to classical only for a server that does not have it.
 
 ### A server is a credential
 
