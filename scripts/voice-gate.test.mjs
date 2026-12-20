@@ -12,7 +12,7 @@ const gate = resolve(HERE, 'voice-gate.mjs');
 function run(body) {
   const dist = mkdtempSync(join(tmpdir(), 'voice-gate-test-'));
   mkdirSync(join(dist, 'voice-test'), { recursive: true });
-  writeFileSync(join(dist, 'voice-test', 'index.html'), `<html><body><main><h1>Voice test</h1><p>${body}</p></main></body></html>`);
+  writeFileSync(join(dist, 'voice-test', 'index.html'), `<html><body><main><h1>Test page</h1><p>${body}</p></main></body></html>`);
   const r = spawnSync('node', [gate, dist], { encoding: 'utf8' });
   rmSync(dist, { recursive: true, force: true });
   return r;
@@ -23,7 +23,7 @@ if (bad.status !== 1 || !/Filler/.test(bad.stderr)) {
   console.error('voice-gate.test: a page with filler words did not fail the gate (status ' + bad.status + ')\n' + bad.stderr + bad.stdout);
   process.exit(1);
 }
-const good = run('HotLoop reads a Modbus register every second.');
+const good = run('The pump runs. The valve opens. You see it on screen.');
 if (good.status !== 0) {
   console.error('voice-gate.test: a plain page failed the gate (status ' + good.status + ')\n' + good.stderr + good.stdout);
   process.exit(1);
