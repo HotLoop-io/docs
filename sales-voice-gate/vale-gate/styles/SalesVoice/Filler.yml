@@ -1,0 +1,26 @@
+extends: existence
+message: "'%s' is filler that reads as machine-written. Say the plain fact instead."
+level: error
+ignorecase: true
+tokens:
+  - seamless(?:ly)?
+  - robust
+  - cutting[- ]edge
+  - state[- ]of[- ]the[- ]art
+  - game[- ]chang(?:er|ing)
+  - next[- ]level
+  - revolutioni[sz]e[sd]?
+  - unlock(?:s|ed|ing)? (?:the |your |their )?(?:full |true |hidden )?(?:potential|power|value|insights?|possibilities)
+  - empower(?:s|ed|ing)?
+  - elevat(?:e|es|ed|ing) (?:your|the|their)
+  - leverag(?:e|es|ed|ing)
+  - harness(?:es|ed|ing)\b
+  - harness the
+  - streamlin(?:e|es|ed|ing)
+  - supercharg(?:e|es|ed|ing)
+  - delv(?:e|es|ed|ing)
+  - holistic
+  - synergy
+  - best[- ]in[- ]class
+  - world[- ]class
+  - innovative
