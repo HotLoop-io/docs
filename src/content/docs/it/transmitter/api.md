@@ -66,3 +66,32 @@ Il blocco conserva gli indirizzi che gli dà, quindi dopo una modifica online ch
 ## Come chiamarlo
 
 Chiami l'istanza una volta per ciclo da un solo task. Non chiami un'istanza da due task. Più publisher in un programma vanno bene e ognuno ha il proprio socket; dia a ciascuno il proprio writer group id e dataset writer id.
+
+## FB_HLTX_TaskInfo: i tempi di scansione di un task
+
+Un blocco legge le statistiche del task del runtime stesso, i numeri che mostra il monitor dei task di CODESYS, in variabili semplici. Il tempo di scansione di un task arriva così a HotLoop, EmberCORE e a qualsiasi client OPC UA come variabile del tuo programma. Chiama l'istanza `HLTX_Task<nome>`: HotLoop la legge come ogni variabile, HotLoop for CODESYS conserva ogni variabile `HLTX_Task` senza cambiare il suo profilo, ed EmberCORE elenca il task nei tempi di scansione di quel runtime.
+
+```iecst
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // esportala nella configurazione dei simboli
+
+// alla fine del programma che gira nel task
+GVL_Scan.HLTX_TaskMain();
+```
+
+| Uscita | Significato |
+|---|---|
+| `sTaskName` | il nome del task in cui gira il blocco |
+| `udiIntervalUs` | il tempo di ciclo impostato del task, in microsecondi (0 per un task libero o a evento) |
+| `udiCycleUs` | quanto è durato il programma nel ciclo precedente, in microsecondi |
+| `udiAvgUs` | tempo di ciclo medio dall'ultimo azzeramento delle statistiche da parte del runtime |
+| `udiMaxUs` | tempo di ciclo più lungo da allora |
+| `udiMinUs` | tempo di ciclo più breve da allora |
+| `diJitterUs` | il jitter del task adesso, in microsecondi, negativo se un ciclo è partito in anticipo |
+| `diJitterMinUs`, `diJitterMaxUs` | jitter minimo e massimo da allora |
+| `udiCycleCount` | cicli eseguiti dal task |
+| `bValid` | TRUE quando il blocco ha letto il task |
+| `udiResult` | il risultato del runtime stesso all'ultima lettura, 0 va bene |
+
+### Come chiamarlo
+
+Chiama un'istanza per task, una volta per ciclo, alla fine di un programma che gira in quel task, così `udiCycleUs` è il ciclo appena finito. Legge contatori e non scrive nulla nel runtime. Dai a ogni task la sua istanza: un'istanza chiamata da due task riporta l'ultimo che l'ha chiamata.

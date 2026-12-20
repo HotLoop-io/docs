@@ -66,3 +66,32 @@ Der Baustein behält die Adressen, die Sie ihm geben. Rufen Sie nach einer Onlin
 ## Aufruf
 
 Rufen Sie die Instanz einmal pro Zyklus aus einer einzigen Task auf. Rufen Sie eine Instanz nicht aus zwei Tasks auf. Mehrere Publisher in einem Programm sind in Ordnung, und jeder hat seinen eigenen Socket; geben Sie jedem seine eigene Writer-Group-ID und DataSetWriter-ID.
+
+## FB_HLTX_TaskInfo: die Zykluszeiten einer Task
+
+Ein Baustein liest die eigenen Task-Statistiken der Runtime, die Zahlen des CODESYS-Task-Monitors, in einfache Variablen. Die Zykluszeit einer Task erreicht so HotLoop, EmberCORE und jeden OPC-UA-Client als Variable Ihres Programms. Nennen Sie die Instanz `HLTX_Task<Name>`: HotLoop liest sie wie jede Variable, HotLoop for CODESYS behält jede `HLTX_Task`-Variable ohne Änderung am Profil, und EmberCORE führt die Task unter den Zykluszeiten dieser Runtime auf.
+
+```iecst
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // in der Symbolkonfiguration exportieren
+
+// am Ende des Programms, das in der Task läuft
+GVL_Scan.HLTX_TaskMain();
+```
+
+| Ausgang | Bedeutung |
+|---|---|
+| `sTaskName` | der Name der Task, in der der Baustein läuft |
+| `udiIntervalUs` | die eingestellte Zykluszeit der Task in Mikrosekunden (0 bei freilaufender oder ereignisgesteuerter Task) |
+| `udiCycleUs` | wie lange das Programm im vorigen Zyklus brauchte, in Mikrosekunden |
+| `udiAvgUs` | mittlere Zykluszeit seit dem letzten Zurücksetzen der Statistik durch die Runtime |
+| `udiMaxUs` | längste Zykluszeit seitdem |
+| `udiMinUs` | kürzeste Zykluszeit seitdem |
+| `diJitterUs` | der Jitter der Task jetzt in Mikrosekunden, negativ, wenn ein Zyklus zu früh begann |
+| `diJitterMinUs`, `diJitterMaxUs` | kleinster und größter Jitter seitdem |
+| `udiCycleCount` | Zyklen, die die Task gelaufen ist |
+| `bValid` | TRUE, sobald der Baustein die Task gelesen hat |
+| `udiResult` | das eigene Ergebnis der Runtime beim letzten Lesen, 0 ist in Ordnung |
+
+### Aufruf
+
+Rufen Sie eine Instanz pro Task einmal je Zyklus am Ende eines Programms auf, das in dieser Task läuft, damit `udiCycleUs` der gerade beendete Zyklus ist. Der Baustein liest Zähler und schreibt nichts in die Runtime. Geben Sie jeder Task eine eigene Instanz: Eine Instanz, die aus zwei Tasks aufgerufen wird, meldet die Task, die sie zuletzt aufgerufen hat.

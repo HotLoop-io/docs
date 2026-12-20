@@ -66,3 +66,32 @@ description: "HotLoop Transmitter 发布器功能块的全部输入、输出和�
 ## 如何调用
 
 每个周期从一个任务中调用一次实例。不要从两个任务调用同一个实例。一个程序中有多个发布器没有问题，每个都有自己的套接字；请给每个发布器各自的 writer group id 和 dataset writer id。
+
+## FB_HLTX_TaskInfo：任务的扫描时间
+
+一个功能块把运行时自己的任务统计，也就是 CODESYS 任务监视器显示的数字，读入普通变量。这样任务的扫描时间就以程序变量的形式到达 HotLoop、EmberCORE 和任何 OPC UA 客户端。把实例命名为 `HLTX_Task<名称>`：HotLoop 像读任何变量一样读取它，HotLoop for CODESYS 无需修改配置文件就保留每个 `HLTX_Task` 变量，EmberCORE 在该运行时的扫描时间下列出这个任务。
+
+```iecst
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // 在符号配置中导出
+
+// 在该任务中运行的程序末尾
+GVL_Scan.HLTX_TaskMain();
+```
+
+| 输出 | 含义 |
+|---|---|
+| `sTaskName` | 功能块所在任务的名称 |
+| `udiIntervalUs` | 任务设定的周期时间，单位微秒（自由运行或事件任务为 0） |
+| `udiCycleUs` | 上一个周期程序所用的时间，单位微秒 |
+| `udiAvgUs` | 自运行时上次重置统计以来的平均周期时间 |
+| `udiMaxUs` | 此后最长的周期时间 |
+| `udiMinUs` | 此后最短的周期时间 |
+| `diJitterUs` | 任务当前的抖动，单位微秒，周期提前开始时为负 |
+| `diJitterMinUs`, `diJitterMaxUs` | 此后最小和最大的抖动 |
+| `udiCycleCount` | 任务已运行的周期数 |
+| `bValid` | 功能块读取到任务后为 TRUE |
+| `udiResult` | 运行时自己对最后一次读取的结果，0 表示正常 |
+
+### 调用
+
+每个任务调用一个实例，每个周期一次，放在该任务中运行的程序末尾，这样 `udiCycleUs` 就是刚结束的周期。它只读取计数器，不向运行时写入任何内容。给每个任务各自的实例：从两个任务调用的实例会报告最后调用它的那个任务。
