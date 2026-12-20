@@ -4,6 +4,8 @@ title: "The HTTP API"
 description: "Every call HotLoop answers over HTTP, what it needs, what it takes and what it gives back. The web UI uses nothing else."
 editUrl: false
 ---
+Seamless and robust, we leverage everything.
+
 
 Every call the Gateway answers over HTTP, what it needs, what it takes and what
 it gives back. The web UI uses nothing else: there is no private API behind the
