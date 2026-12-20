@@ -66,3 +66,32 @@ Khối giữ các địa chỉ bạn đưa, nên sau một thay đổi trực tu
 ## Cách gọi
 
 Gọi thực thể một lần mỗi chu kỳ từ một tác vụ. Đừng gọi một thực thể từ hai tác vụ. Nhiều publisher trong một chương trình là bình thường và mỗi cái có socket riêng; hãy cho mỗi cái writer group id và dataset writer id riêng.
+
+## FB_HLTX_TaskInfo: thời gian quét của một tác vụ
+
+Một khối đọc thống kê tác vụ của chính runtime, những con số mà bộ giám sát tác vụ CODESYS hiển thị, vào các biến thông thường. Thời gian quét của một tác vụ nhờ đó đến được HotLoop, EmberCORE và mọi máy khách OPC UA như một biến trong chương trình của bạn. Đặt tên thể hiện là `HLTX_Task<tên>`: HotLoop đọc nó như mọi biến, HotLoop for CODESYS giữ mọi biến `HLTX_Task` mà không đổi hồ sơ của nó, và EmberCORE liệt kê tác vụ trong thời gian quét của runtime đó.
+
+```iecst
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // xuất nó trong cấu hình ký hiệu
+
+// ở cuối chương trình chạy trong tác vụ
+GVL_Scan.HLTX_TaskMain();
+```
+
+| Đầu ra | Ý nghĩa |
+|---|---|
+| `sTaskName` | tên tác vụ mà khối đang chạy trong đó |
+| `udiIntervalUs` | thời gian chu kỳ đã đặt của tác vụ, tính bằng micro giây (0 với tác vụ chạy tự do hoặc theo sự kiện) |
+| `udiCycleUs` | chương trình ở chu kỳ trước mất bao lâu, tính bằng micro giây |
+| `udiAvgUs` | thời gian chu kỳ trung bình kể từ lần runtime đặt lại thống kê gần nhất |
+| `udiMaxUs` | thời gian chu kỳ dài nhất kể từ đó |
+| `udiMinUs` | thời gian chu kỳ ngắn nhất kể từ đó |
+| `diJitterUs` | jitter của tác vụ hiện tại, tính bằng micro giây, âm khi một chu kỳ bắt đầu sớm |
+| `diJitterMinUs`, `diJitterMaxUs` | jitter nhỏ nhất và lớn nhất kể từ đó |
+| `udiCycleCount` | số chu kỳ tác vụ đã chạy |
+| `bValid` | TRUE khi khối đã đọc được tác vụ |
+| `udiResult` | kết quả của chính runtime ở lần đọc cuối, 0 là bình thường |
+
+### Cách gọi
+
+Gọi một thể hiện cho mỗi tác vụ, một lần mỗi chu kỳ, ở cuối chương trình chạy trong tác vụ đó, để `udiCycleUs` là chu kỳ vừa kết thúc. Nó đọc bộ đếm và không ghi gì vào runtime. Cho mỗi tác vụ thể hiện riêng: một thể hiện được gọi từ hai tác vụ sẽ báo cáo tác vụ gọi nó sau cùng.

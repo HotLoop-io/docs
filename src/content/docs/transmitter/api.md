@@ -69,3 +69,32 @@ the fields again. WORD, DWORD and LWORD go in as UINT, UDINT and ULINT through t
 
 Call the instance once per cycle from one task. Do not call one instance from two tasks. Several publishers in
 one program are fine and each owns its own socket; give each its own writer group and dataset writer id.
+
+## FB_HLTX_TaskInfo: the scan times of a task
+
+One block reads the runtime's own task statistics into plain variables. They are the numbers the CODESYS task monitor shows. A task's scan time then reaches HotLoop, EmberCORE and any OPC UA client as a variable of your program. Name the instance `HLTX_Task<name>`. HotLoop reads it like any variable. HotLoop for CODESYS keeps every `HLTX_Task` variable with no change to its profile. EmberCORE lists the task under that runtime's scan times.
+
+```iecst
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
+
+// at the end of the program that runs in the task
+GVL_Scan.HLTX_TaskMain();
+```
+
+| Output | Meaning |
+|---|---|
+| `sTaskName` | the name of the task the block runs in |
+| `udiIntervalUs` | the task's cycle time setting, microseconds (0 for a freewheeling or event task) |
+| `udiCycleUs` | how long the previous cycle's program took, microseconds |
+| `udiAvgUs` | average cycle time since the runtime last reset its statistics |
+| `udiMaxUs` | longest cycle time since then |
+| `udiMinUs` | shortest cycle time since then |
+| `diJitterUs` | the runtime's jitter for the task now, microseconds, negative when a cycle started early |
+| `diJitterMinUs`, `diJitterMaxUs` | smallest and largest jitter since then |
+| `udiCycleCount` | cycles the task has run |
+| `bValid` | TRUE once the block has read the task |
+| `udiResult` | the runtime's own result of the last read, 0 is fine |
+
+### Calling it
+
+Call one instance per task, once per cycle, at the end of a program that runs in that task. Then `udiCycleUs` is the cycle that just finished. It reads counters and writes nothing to the runtime. Give each task its own instance. An instance called from two tasks reports whichever called it last.

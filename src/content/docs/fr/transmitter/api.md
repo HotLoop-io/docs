@@ -66,3 +66,32 @@ Le bloc conserve les adresses que vous lui donnez, donc après un changement en 
 ## L'appeler
 
 Appelez l'instance une fois par cycle depuis une seule tâche. N'appelez pas une instance depuis deux tâches. Plusieurs éditeurs dans un même programme ne posent pas de problème et chacun possède son propre socket ; donnez à chacun son propre writer group id et dataset writer id.
+
+## FB_HLTX_TaskInfo : les temps de cycle d'une tâche
+
+Un bloc lit les statistiques de tâche du runtime lui-même, les chiffres que montre le moniteur de tâches CODESYS, dans des variables simples. Le temps de cycle d'une tâche arrive ainsi à HotLoop, EmberCORE et tout client OPC UA comme une variable de votre programme. Nommez l'instance `HLTX_Task<nom>` : HotLoop la lit comme n'importe quelle variable, HotLoop for CODESYS garde chaque variable `HLTX_Task` sans changer son profil, et EmberCORE liste la tâche dans les temps de cycle de ce runtime.
+
+```iecst
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // exportez-la dans la configuration des symboles
+
+// à la fin du programme qui s'exécute dans la tâche
+GVL_Scan.HLTX_TaskMain();
+```
+
+| Sortie | Signification |
+|---|---|
+| `sTaskName` | le nom de la tâche dans laquelle le bloc s'exécute |
+| `udiIntervalUs` | le temps de cycle réglé de la tâche, en microsecondes (0 pour une tâche libre ou sur événement) |
+| `udiCycleUs` | la durée du programme au cycle précédent, en microsecondes |
+| `udiAvgUs` | temps de cycle moyen depuis la dernière remise à zéro des statistiques par le runtime |
+| `udiMaxUs` | temps de cycle le plus long depuis |
+| `udiMinUs` | temps de cycle le plus court depuis |
+| `diJitterUs` | la gigue de la tâche à l'instant, en microsecondes, négative si un cycle a démarré en avance |
+| `diJitterMinUs`, `diJitterMaxUs` | gigue la plus petite et la plus grande depuis |
+| `udiCycleCount` | cycles exécutés par la tâche |
+| `bValid` | TRUE dès que le bloc a lu la tâche |
+| `udiResult` | le résultat du runtime lui-même à la dernière lecture, 0 est correct |
+
+### L'appeler
+
+Appelez une instance par tâche, une fois par cycle, à la fin d'un programme qui s'exécute dans cette tâche, pour que `udiCycleUs` soit le cycle qui vient de finir. Il lit des compteurs et n'écrit rien dans le runtime. Donnez à chaque tâche sa propre instance : une instance appelée depuis deux tâches rapporte la dernière qui l'a appelée.

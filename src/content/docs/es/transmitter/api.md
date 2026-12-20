@@ -66,3 +66,32 @@ El bloque conserva las direcciones que usted le da, así que tras un cambio en l
 ## Cómo llamarlo
 
 Llame a la instancia una vez por ciclo desde una sola tarea. No llame a una instancia desde dos tareas. Varios publicadores en un mismo programa no son problema y cada uno tiene su propio socket; dé a cada uno su propio writer group id y dataset writer id.
+
+## FB_HLTX_TaskInfo: los tiempos de ciclo de una tarea
+
+Un bloque lee las estadísticas de tarea del propio runtime, los números que muestra el monitor de tareas de CODESYS, en variables simples. El tiempo de ciclo de una tarea llega así a HotLoop, EmberCORE y cualquier cliente OPC UA como una variable de su programa. Nombre la instancia `HLTX_Task<nombre>`: HotLoop la lee como cualquier variable, HotLoop for CODESYS conserva cada variable `HLTX_Task` sin cambiar su perfil, y EmberCORE lista la tarea en los tiempos de ciclo de ese runtime.
+
+```iecst
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // expórtela en la configuración de símbolos
+
+// al final del programa que se ejecuta en la tarea
+GVL_Scan.HLTX_TaskMain();
+```
+
+| Salida | Significado |
+|---|---|
+| `sTaskName` | el nombre de la tarea en la que se ejecuta el bloque |
+| `udiIntervalUs` | el tiempo de ciclo configurado de la tarea, en microsegundos (0 para una tarea libre o por evento) |
+| `udiCycleUs` | lo que tardó el programa del ciclo anterior, en microsegundos |
+| `udiAvgUs` | tiempo de ciclo medio desde que el runtime reinició sus estadísticas |
+| `udiMaxUs` | tiempo de ciclo más largo desde entonces |
+| `udiMinUs` | tiempo de ciclo más corto desde entonces |
+| `diJitterUs` | el jitter de la tarea ahora, en microsegundos, negativo si un ciclo empezó antes |
+| `diJitterMinUs`, `diJitterMaxUs` | jitter menor y mayor desde entonces |
+| `udiCycleCount` | ciclos que ha ejecutado la tarea |
+| `bValid` | TRUE cuando el bloque ya ha leído la tarea |
+| `udiResult` | el resultado del propio runtime en la última lectura, 0 es correcto |
+
+### Cómo llamarlo
+
+Llame a una instancia por tarea, una vez por ciclo, al final de un programa que se ejecuta en esa tarea, para que `udiCycleUs` sea el ciclo que acaba de terminar. Lee contadores y no escribe nada en el runtime. Dé a cada tarea su propia instancia: una instancia llamada desde dos tareas informa de la última que la llamó.

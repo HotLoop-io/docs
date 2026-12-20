@@ -66,3 +66,32 @@ description: "HotLoop Transmitter 퍼블리셔 펑션 블록의 모든 입력, �
 ## 호출 방법
 
 인스턴스는 한 태스크에서 사이클마다 한 번 호출하세요. 하나의 인스턴스를 두 태스크에서 호출하지 마세요. 한 프로그램에 퍼블리셔가 여러 개 있어도 괜찮고 각각 자신의 소켓을 가집니다. 각각에 고유한 writer group id와 dataset writer id를 주세요.
+
+## FB_HLTX_TaskInfo: 태스크의 스캔 시간
+
+블록 하나가 런타임 자체의 태스크 통계, 즉 CODESYS 태스크 모니터가 보여 주는 숫자를 일반 변수로 읽어 옵니다. 그러면 태스크의 스캔 시간이 프로그램의 변수로서 HotLoop, EmberCORE, 모든 OPC UA 클라이언트에 닿습니다. 인스턴스 이름을 `HLTX_Task<이름>`으로 지으세요. HotLoop은 이를 다른 변수처럼 읽고, HotLoop for CODESYS는 프로필을 바꾸지 않아도 모든 `HLTX_Task` 변수를 유지하며, EmberCORE는 해당 런타임의 스캔 시간 아래에 태스크를 나열합니다.
+
+```iecst
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // 심볼 구성에서 내보내세요
+
+// 태스크에서 실행되는 프로그램의 끝에서
+GVL_Scan.HLTX_TaskMain();
+```
+
+| 출력 | 의미 |
+|---|---|
+| `sTaskName` | 블록이 실행되는 태스크의 이름 |
+| `udiIntervalUs` | 태스크의 설정된 사이클 시간, 마이크로초 (자유 실행 또는 이벤트 태스크는 0) |
+| `udiCycleUs` | 이전 사이클에서 프로그램이 걸린 시간, 마이크로초 |
+| `udiAvgUs` | 런타임이 통계를 마지막으로 초기화한 뒤의 평균 사이클 시간 |
+| `udiMaxUs` | 그 뒤의 가장 긴 사이클 시간 |
+| `udiMinUs` | 그 뒤의 가장 짧은 사이클 시간 |
+| `diJitterUs` | 태스크의 현재 지터, 마이크로초, 사이클이 일찍 시작했으면 음수 |
+| `diJitterMinUs`, `diJitterMaxUs` | 그 뒤의 가장 작은 지터와 가장 큰 지터 |
+| `udiCycleCount` | 태스크가 실행한 사이클 수 |
+| `bValid` | 블록이 태스크를 읽으면 TRUE |
+| `udiResult` | 마지막 읽기에 대한 런타임 자체의 결과, 0이면 정상 |
+
+### 호출
+
+태스크당 인스턴스 하나를, 사이클마다 한 번, 그 태스크에서 실행되는 프로그램의 끝에서 호출하세요. 그러면 `udiCycleUs`가 방금 끝난 사이클이 됩니다. 카운터를 읽기만 하고 런타임에는 아무것도 쓰지 않습니다. 태스크마다 자기 인스턴스를 주세요. 두 태스크에서 호출한 인스턴스는 마지막에 호출한 태스크를 보고합니다.

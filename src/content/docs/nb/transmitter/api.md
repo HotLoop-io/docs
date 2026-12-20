@@ -66,3 +66,32 @@ Blokken beholder adressene du gir den, så etter en online-endring som flytter v
 ## Å kalle den
 
 Kall instansen én gang per syklus fra én oppgave. Ikke kall én instans fra to oppgaver. Flere publishere i ett program er greit, og hver har sin egen socket; gi hver sin egen writer group id og dataset writer id.
+
+## FB_HLTX_TaskInfo: syklustidene til en oppgave
+
+En blokk leser kjøretidens egen oppgavestatistikk, tallene CODESYS' oppgavemonitor viser, inn i vanlige variabler. Syklustiden til en oppgave når dermed HotLoop, EmberCORE og enhver OPC UA-klient som en variabel i programmet ditt. Gi instansen navnet `HLTX_Task<navn>`: HotLoop leser den som enhver variabel, HotLoop for CODESYS beholder hver `HLTX_Task`-variabel uten endring i profilen, og EmberCORE viser oppgaven under syklustidene til den kjøretiden.
+
+```iecst
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // eksporter den i symbolkonfigurasjonen
+
+// på slutten av programmet som kjører i oppgaven
+GVL_Scan.HLTX_TaskMain();
+```
+
+| Utgang | Betydning |
+|---|---|
+| `sTaskName` | navnet på oppgaven blokken kjører i |
+| `udiIntervalUs` | oppgavens innstilte syklustid i mikrosekunder (0 for en fritt løpende eller hendelsesstyrt oppgave) |
+| `udiCycleUs` | hvor lang tid programmet brukte i forrige syklus, i mikrosekunder |
+| `udiAvgUs` | gjennomsnittlig syklustid siden kjøretiden sist nullstilte statistikken |
+| `udiMaxUs` | lengste syklustid siden da |
+| `udiMinUs` | korteste syklustid siden da |
+| `diJitterUs` | oppgavens jitter nå, i mikrosekunder, negativ når en syklus startet tidlig |
+| `diJitterMinUs`, `diJitterMaxUs` | minste og største jitter siden da |
+| `udiCycleCount` | sykluser oppgaven har kjørt |
+| `bValid` | TRUE når blokken har lest oppgaven |
+| `udiResult` | kjøretidens eget resultat av siste lesing, 0 er bra |
+
+### Kall
+
+Kall én instans per oppgave, én gang per syklus, på slutten av et program som kjører i den oppgaven, slik at `udiCycleUs` er syklusen som nettopp ble ferdig. Den leser tellere og skriver ingenting til kjøretiden. Gi hver oppgave sin egen instans: en instans som kalles fra to oppgaver rapporterer den som kalte den sist.
