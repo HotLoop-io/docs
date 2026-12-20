@@ -72,7 +72,7 @@ one program are fine and each owns its own socket; give each its own writer grou
 
 ## FB_HLTX_TaskInfo: the scan times of a task
 
-One block reads the runtime's own task statistics, the numbers the CODESYS task monitor shows, into plain variables. A task's scan time then reaches HotLoop, EmberCORE and any OPC UA client as a variable of your program. Name the instance `HLTX_Task<name>`: HotLoop reads it like any variable, HotLoop for CODESYS keeps every `HLTX_Task` variable with no change to its profile, and EmberCORE lists the task under that runtime's scan times.
+One block reads the runtime's own task statistics into plain variables. They are the numbers the CODESYS task monitor shows. A task's scan time then reaches HotLoop, EmberCORE and any OPC UA client as a variable of your program. Name the instance `HLTX_Task<name>`. HotLoop reads it like any variable. HotLoop for CODESYS keeps every `HLTX_Task` variable with no change to its profile. EmberCORE lists the task under that runtime's scan times.
 
 ```iecst
 GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
@@ -97,4 +97,4 @@ GVL_Scan.HLTX_TaskMain();
 
 ### Calling it
 
-Call one instance per task, once per cycle, at the end of a program that runs in that task, so `udiCycleUs` is the cycle that just finished. It reads counters and writes nothing to the runtime. Give each task its own instance: an instance called from two tasks reports whichever called it last.
+Call one instance per task, once per cycle, at the end of a program that runs in that task. Then `udiCycleUs` is the cycle that just finished. It reads counters and writes nothing to the runtime. Give each task its own instance. An instance called from two tasks reports whichever called it last.
