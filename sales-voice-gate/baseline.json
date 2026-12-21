@@ -1,10 +1,10 @@
 {
   "business": {
-    "SentenceLength": 3
+    "SentenceLength": 3,
+    "GuideChain": 1
   },
   "cascade/ai": {
-    "Grade": 1,
-    "SentenceLength": 11
+    "SentenceLength": 10
   },
   "cascade/approvals": {
     "SentenceLength": 2
@@ -13,30 +13,35 @@
     "SentenceLength": 1
   },
   "cascade/connectors": {
-    "SentenceLength": 16
+    "SentenceLength": 16,
+    "GuideChain": 1
   },
   "cascade/editor": {
     "Grade": 1,
     "SentenceLength": 17
   },
   "cascade/file-steps": {
-    "SentenceLength": 2
+    "GuideChain": 1
   },
   "cascade/git": {
     "Grade": 1,
-    "SentenceLength": 17
+    "SentenceLength": 17,
+    "GuideChain": 1
   },
   "cascade/governance": {
-    "SentenceLength": 71
+    "SentenceLength": 71,
+    "GuideChain": 2
   },
   "cascade/identity": {
-    "SentenceLength": 44
+    "SentenceLength": 44,
+    "GuideChain": 1
   },
   "cascade/importing": {
     "Grade": 1,
     "SentenceLength": 3
   },
   "cascade/mcp": {
+    "GuideChain": 8,
     "SentenceLength": 18
   },
   "cascade/observability": {
@@ -48,7 +53,8 @@
   },
   "cascade/quadlet": {
     "Grade": 1,
-    "SentenceLength": 16
+    "SentenceLength": 16,
+    "GuideChain": 1
   },
   "cascade/roadmap": {
     "SentenceLength": 7
@@ -57,7 +63,8 @@
     "SentenceLength": 4
   },
   "cascade/status": {
-    "SentenceLength": 10
+    "SentenceLength": 9,
+    "GuideChain": 1
   },
   "codesys/install": {
     "SentenceLength": 14
@@ -72,33 +79,26 @@
     "SentenceLength": 4
   },
   "codesys/where-it-stands": {
-    "SentenceLength": 5
-  },
-  "relay/install": {
-    "Grade": 1,
-    "SentenceLength": 37
-  },
-  "relay/overview": {
-    "Grade": 1,
-    "SentenceLength": 23
-  },
-  "relay/reference": {
-    "Grade": 1,
-    "SentenceLength": 107
+    "SentenceLength": 5,
+    "GuideChain": 1
   },
   "edge/edge-publish": {
     "Grade": 1,
-    "SentenceLength": 83
+    "SentenceLength": 83,
+    "GuideChain": 1
   },
   "edge/install": {
-    "SentenceLength": 24
+    "SentenceLength": 24,
+    "GuideChain": 1
   },
   "edge/opc-ua-server": {
     "Grade": 1,
-    "SentenceLength": 141
+    "SentenceLength": 141,
+    "GuideChain": 3
   },
   "edge/overview": {
-    "SentenceLength": 11
+    "SentenceLength": 11,
+    "GuideChain": 1
   },
   "flow/admin-api": {
     "Grade": 1,
@@ -109,7 +109,8 @@
     "SentenceLength": 11
   },
   "flow/benchmarks": {
-    "SentenceLength": 10
+    "SentenceLength": 10,
+    "GuideChain": 2
   },
   "flow/building": {
     "Grade": 1,
@@ -123,10 +124,12 @@
     "SentenceLength": 6
   },
   "flow/deploying": {
-    "SentenceLength": 40
+    "SentenceLength": 40,
+    "GuideChain": 1
   },
   "flow/deploys": {
-    "SentenceLength": 62
+    "SentenceLength": 62,
+    "GuideChain": 4
   },
   "flow/durable-state": {
     "SentenceLength": 50
@@ -140,7 +143,8 @@
   },
   "flow/flowlab": {
     "Grade": 1,
-    "SentenceLength": 127
+    "SentenceLength": 127,
+    "GuideChain": 2
   },
   "flow/install": {
     "SentenceLength": 36
@@ -158,7 +162,8 @@
     "SentenceLength": 31
   },
   "flow/overview": {
-    "SentenceLength": 11
+    "SentenceLength": 11,
+    "GuideChain": 1
   },
   "flow/palette": {
     "Grade": 1,
@@ -169,7 +174,8 @@
     "SentenceLength": 55
   },
   "flow/plugins": {
-    "SentenceLength": 25
+    "SentenceLength": 25,
+    "GuideChain": 1
   },
   "flow/quick-start": {
     "SentenceLength": 4
@@ -208,76 +214,55 @@
     "SentenceLength": 6
   },
   "flow/typed-wires": {
-    "SentenceLength": 19
+    "SentenceLength": 19,
+    "GuideChain": 1
   },
   "flow/where-it-stands": {
     "Grade": 1,
     "SentenceLength": 7
   },
-  "gateway/automations": {
-    "Grade": 1
-  },
-  "gateway/blueprints": {
-    "Grade": 1
-  },
   "gateway/fleet": {
     "Grade": 1,
     "SentenceLength": 34
   },
-  "gateway/helpers": {
-    "Grade": 1
-  },
   "gateway/install": {
     "SentenceLength": 30
   },
-  "gateway/logbook": {
-    "Grade": 1
-  },
-  "gateway/mcp": {
-    "Grade": 1
-  },
   "gateway/overview": {
-    "SentenceLength": 33
-  },
-  "gateway/protocols": {
-    "Grade": 1
-  },
-  "gateway/recipes": {
-    "Grade": 1
+    "SentenceLength": 33,
+    "GuideChain": 2
   },
   "gateway/reports": {
-    "SentenceLength": 38
-  },
-  "gateway/scripts": {
-    "Grade": 1
-  },
-  "gateway/unifi": {
-    "Grade": 1
+    "SentenceLength": 38,
+    "GuideChain": 2
   },
   "gateway/upgrading": {
+    "GuideChain": 8,
     "SentenceLength": 109,
     "Lawyering": 1
   },
   "gateway/write-gate": {
-    "SentenceLength": 31
-  },
-  "getting-started.html": {
-    "Grade": 1
+    "SentenceLength": 31,
+    "GuideChain": 2
   },
   "guides/labview-vi-import": {
     "SentenceLength": 16
   },
   "guides/modbus-to-mqtt": {
-    "SentenceLength": 14
+    "SentenceLength": 14,
+    "GuideChain": 1
   },
   "guides/node-red-to-flow": {
-    "SentenceLength": 18
+    "SentenceLength": 18,
+    "GuideChain": 1
   },
   "guides/opc-ua-to-mqtt": {
-    "SentenceLength": 7
+    "SentenceLength": 7,
+    "GuideChain": 1
   },
   "guides/unified-namespace": {
-    "SentenceLength": 14
+    "SentenceLength": 14,
+    "GuideChain": 1
   },
   "guides/webvisu-to-hotloop": {
     "SentenceLength": 8
@@ -286,73 +271,101 @@
     "SentenceLength": 5
   },
   "install": {
-    "SentenceLength": 9
+    "SentenceLength": 8
   },
   "install/auto-update": {
     "Grade": 1,
     "SentenceLength": 30,
-    "Lawyering": 1
+    "Lawyering": 1,
+    "GuideChain": 2
   },
   "install/helm": {
     "Grade": 1,
-    "SentenceLength": 92
+    "SentenceLength": 92,
+    "GuideChain": 3
   },
   "install/quadlet": {
     "Grade": 1,
-    "SentenceLength": 27
+    "SentenceLength": 27,
+    "GuideChain": 1
   },
   "iot/api": {
-    "SentenceLength": 340
+    "SentenceLength": 340,
+    "GuideChain": 62
   },
   "iot/authentication": {
     "Grade": 1,
-    "SentenceLength": 92
+    "SentenceLength": 92,
+    "GuideChain": 2
   },
   "iot/automations": {
-    "SentenceLength": 78
+    "SentenceLength": 78,
+    "GuideChain": 2
   },
   "iot/backup": {
     "Grade": 1,
     "SentenceLength": 80,
+    "GuideChain": 3,
     "Hedges": 1
   },
   "iot/blueprints": {
-    "SentenceLength": 27
+    "SentenceLength": 27,
+    "GuideChain": 2
   },
   "iot/broker": {
     "Grade": 1,
     "SentenceLength": 36
+  },
+  "iot/codesys-alarms": {
+    "GuideChain": 2
   },
   "iot/codesys-screen-import": {
     "Grade": 1,
     "SentenceLength": 27
   },
   "iot/dashboards": {
-    "SentenceLength": 173
+    "SentenceLength": 173,
+    "GuideChain": 8
   },
   "iot/energy": {
-    "SentenceLength": 31
+    "SentenceLength": 31,
+    "GuideChain": 2
   },
   "iot/entities": {
     "Grade": 1,
-    "SentenceLength": 159
+    "SentenceLength": 159,
+    "GuideChain": 2
   },
   "iot/equipment": {
     "Grade": 1,
-    "SentenceLength": 39
+    "SentenceLength": 39,
+    "GuideChain": 1
+  },
+  "iot/firmata": {
+    "GuideChain": 2
   },
   "iot/helpers": {
-    "SentenceLength": 33
+    "SentenceLength": 33,
+    "GuideChain": 2
   },
   "iot/historian-targets": {
-    "SentenceLength": 52
+    "SentenceLength": 52,
+    "GuideChain": 7
+  },
+  "iot/home-assistant-import": {
+    "GuideChain": 6
+  },
+  "iot/home-pack": {
+    "GuideChain": 1
   },
   "iot/install": {
-    "SentenceLength": 19
+    "SentenceLength": 19,
+    "GuideChain": 1
   },
   "iot/integrations": {
     "Grade": 1,
-    "SentenceLength": 40
+    "SentenceLength": 40,
+    "GuideChain": 1
   },
   "iot/languages": {
     "Grade": 1,
@@ -362,57 +375,88 @@
     "SentenceLength": 31
   },
   "iot/mcp": {
-    "SentenceLength": 86
+    "SentenceLength": 86,
+    "GuideChain": 1
   },
   "iot/migrations": {
-    "SentenceLength": 11
+    "SentenceLength": 11,
+    "GuideChain": 3
   },
   "iot/mqtt-discovery": {
     "Grade": 1,
-    "SentenceLength": 117
+    "SentenceLength": 117,
+    "GuideChain": 2
   },
   "iot/network-discovery": {
-    "SentenceLength": 22
+    "SentenceLength": 22,
+    "GuideChain": 1
   },
   "iot/notifications": {
     "Grade": 1,
     "SentenceLength": 138,
+    "GuideChain": 6,
     "Lawyering": 2
   },
+  "iot/onvif": {
+    "GuideChain": 2
+  },
   "iot/overview": {
-    "SentenceLength": 8
+    "SentenceLength": 8,
+    "GuideChain": 2
+  },
+  "iot/perspective-import": {
+    "GuideChain": 4
+  },
+  "iot/presence": {
+    "GuideChain": 3
   },
   "iot/protocols": {
     "Grade": 1,
-    "SentenceLength": 280
+    "SentenceLength": 280,
+    "GuideChain": 3
   },
   "iot/recipes": {
+    "GuideChain": 3,
     "SentenceLength": 40
   },
   "iot/screen-file": {
-    "SentenceLength": 21
+    "SentenceLength": 21,
+    "GuideChain": 2
   },
   "iot/scripts": {
+    "GuideChain": 1,
     "SentenceLength": 36
+  },
+  "iot/serial-protocols": {
+    "GuideChain": 8
   },
   "iot/sun": {
     "SentenceLength": 18,
     "Lawyering": 1
   },
   "iot/unifi": {
-    "SentenceLength": 88
+    "SentenceLength": 88,
+    "GuideChain": 2
   },
   "iot/weather": {
     "SentenceLength": 16
   },
-  "licensing": {
-    "Grade": 1
-  },
-  "licensing.html": {
-    "Grade": 1
-  },
   "products": {
-    "SentenceLength": 25
+    "SentenceLength": 25,
+    "GuideChain": 1
+  },
+  "relay/install": {
+    "GuideChain": 3,
+    "SentenceLength": 37
+  },
+  "relay/overview": {
+    "Grade": 1,
+    "SentenceLength": 23
+  },
+  "relay/reference": {
+    "Grade": 1,
+    "SentenceLength": 105,
+    "GuideChain": 1
   },
   "releases": {
     "SentenceLength": 2
@@ -480,6 +524,9 @@
   "releases/cascade-1-6-3": {
     "SentenceLength": 2
   },
+  "releases/cascade-1-7-1": {
+    "GuideChain": 2
+  },
   "releases/codesys-0-3-0": {
     "SentenceLength": 6
   },
@@ -515,7 +562,8 @@
     "SentenceLength": 17
   },
   "releases/flow-2-10-0": {
-    "SentenceLength": 19
+    "SentenceLength": 19,
+    "GuideChain": 2
   },
   "releases/flow-2-10-1": {
     "SentenceLength": 2
@@ -524,7 +572,8 @@
     "SentenceLength": 1
   },
   "releases/flow-2-11-0": {
-    "SentenceLength": 18
+    "SentenceLength": 18,
+    "GuideChain": 1
   },
   "releases/flow-2-11-1": {
     "SentenceLength": 3
@@ -533,7 +582,8 @@
     "SentenceLength": 28
   },
   "releases/flow-2-12-1": {
-    "SentenceLength": 2
+    "SentenceLength": 2,
+    "GuideChain": 1
   },
   "releases/flow-2-13-0": {
     "Grade": 1,
@@ -589,7 +639,8 @@
     "SentenceLength": 3
   },
   "releases/flow-2-18-0": {
-    "SentenceLength": 6
+    "SentenceLength": 6,
+    "GuideChain": 1
   },
   "releases/flow-2-18-1": {
     "SentenceLength": 3
@@ -622,7 +673,8 @@
     "SentenceLength": 5
   },
   "releases/flow-2-7-0": {
-    "SentenceLength": 19
+    "SentenceLength": 19,
+    "GuideChain": 1
   },
   "releases/flow-2-7-1": {
     "SentenceLength": 3
@@ -641,30 +693,32 @@
   },
   "releases/hotloop-4-16-0": {
     "Grade": 1,
-    "SentenceLength": 9
+    "SentenceLength": 9,
+    "GuideChain": 1
   },
   "releases/hotloop-4-17-0": {
     "Grade": 1,
-    "SentenceLength": 11
+    "SentenceLength": 11,
+    "GuideChain": 1
   },
   "releases/hotloop-4-18-10": {
     "SentenceLength": 25
   },
   "releases/hotloop-4-18-11": {
     "SentenceLength": 67,
-    "Lawyering": 1
-  },
-  "releases/hotloop-4-18-3": {
-    "Grade": 1
+    "Lawyering": 1,
+    "GuideChain": 1
   },
   "releases/hotloop-4-19-10": {
     "SentenceLength": 2
   },
   "releases/hotloop-4-19-11": {
-    "SentenceLength": 20
+    "SentenceLength": 20,
+    "GuideChain": 1
   },
   "releases/hotloop-4-19-4": {
-    "SentenceLength": 58
+    "SentenceLength": 58,
+    "GuideChain": 1
   },
   "releases/hotloop-4-19-5": {
     "SentenceLength": 3
@@ -697,29 +751,36 @@
     "SentenceLength": 3
   },
   "releases/hotloop-4-23-1": {
-    "SentenceLength": 8
+    "SentenceLength": 8,
+    "GuideChain": 3
   },
   "releases/hotloop-4-23-2": {
     "SentenceLength": 16
   },
   "releases/hotloop-4-23-3": {
-    "SentenceLength": 3
+    "SentenceLength": 3,
+    "GuideChain": 2
   },
   "releases/hotloop-4-23-4": {
-    "SentenceLength": 6
+    "SentenceLength": 6,
+    "GuideChain": 1
   },
   "releases/hotloop-4-23-5": {
-    "SentenceLength": 8
+    "SentenceLength": 8,
+    "GuideChain": 2
   },
   "releases/hotloop-4-23-6": {
     "Grade": 1,
-    "SentenceLength": 25
+    "SentenceLength": 25,
+    "GuideChain": 2
   },
   "releases/hotloop-4-24-0": {
-    "SentenceLength": 5
+    "SentenceLength": 5,
+    "GuideChain": 1
   },
   "releases/hotloop-4-24-2": {
-    "SentenceLength": 7
+    "SentenceLength": 7,
+    "GuideChain": 1
   },
   "releases/hotloop-4-24-3": {
     "Grade": 1,
@@ -738,7 +799,8 @@
     "SentenceLength": 3
   },
   "releases/hotloop-4-25-0": {
-    "SentenceLength": 17
+    "SentenceLength": 17,
+    "GuideChain": 1
   },
   "releases/hotloop-4-25-1": {
     "SentenceLength": 3
@@ -761,16 +823,24 @@
   "releases/hotloop-4-25-7": {
     "SentenceLength": 3
   },
+  "releases/hotloop-4-26-3": {
+    "GuideChain": 1
+  },
+  "releases/hotloop-4-27-0": {
+    "GuideChain": 2
+  },
   "releases/transmitter-1-0-0": {
     "Grade": 1,
     "SentenceLength": 17
   },
   "releases/transmitter-1-1-0": {
-    "SentenceLength": 14
+    "SentenceLength": 14,
+    "GuideChain": 1
   },
   "releases/transmitter-1-2-0": {
     "Grade": 1,
-    "SentenceLength": 15
+    "SentenceLength": 15,
+    "GuideChain": 1
   },
   "releases/transmitter-1-3-0": {
     "SentenceLength": 13
@@ -779,13 +849,15 @@
     "SentenceLength": 9
   },
   "transmitter/api": {
-    "SentenceLength": 2
+    "SentenceLength": 2,
+    "GuideChain": 2
   },
   "transmitter/embernet": {
     "SentenceLength": 1
   },
   "transmitter/install": {
     "Grade": 1,
+    "GuideNegative": 1,
     "SentenceLength": 6
   },
   "transmitter/overview": {
