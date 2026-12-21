@@ -17,7 +17,7 @@ CODESYS 개발 시스템 3.5 SP22 이상과, 대상에 SysSocket 및 SysTimeRtc 
 4. `HLTX.FB_HLTX_Publisher`를 선언하고 필드를 추가한 뒤 사이클마다 호출합니다(예제는 README에 있습니다).
 5. 컨트롤러에 다운로드합니다. 대상은 컨트롤러의 네트워크에서 닿을 수 있어야 하며, 멀티캐스트라면 네트워크의 스위치가 해당 그룹을 전달해야 합니다.
 
-`.compiled-library` 파일은 소스가 빠진 같은 라이브러리입니다. Library Manager에 Structured Text가 보이지 않기를 원하면 이쪽을 설치하세요. 같은 폴더에 `HotLoopTransmitter-1.3.0.compiled-library`로 있습니다.
+`.compiled-library` 파일은 소스가 빠진 같은 라이브러리입니다. Library Manager에서 Structured Text를 숨기고 싶다면 이쪽을 설치하세요. 같은 폴더에 `HotLoopTransmitter-1.3.0.compiled-library`로 있습니다.
 
 무엇이 도착하는지 확인하려면 대상 포트의 어떤 UDP 리스너든 쓸 수 있습니다. 포트에서 수신하거나 멀티캐스트 그룹에 가입해 각 데이터그램을 헥사 값과 함께 JSON 한 줄로 출력하는 작은 Go 프로그램이면 충분합니다.
 

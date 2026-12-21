@@ -17,7 +17,7 @@ Seit 1.1.0 enthält das Release auch `HotLoopTransmitter-1.3.0.package`, unter h
 4. Deklarieren Sie einen `HLTX.FB_HLTX_Publisher`, fügen Sie Ihre Felder hinzu und rufen Sie ihn in jedem Zyklus auf (das README hat das Beispiel).
 5. Laden Sie auf die Steuerung. Das Ziel muss aus dem Netz der Steuerung erreichbar sein; bei Multicast müssen die Switches des Netzes die Gruppe weiterleiten.
 
-Die Datei `.compiled-library` ist dieselbe Bibliothek ohne Quelltext. Installieren Sie diese, wenn der Structured Text im Library Manager nicht sichtbar sein soll. Sie liegt im selben Ordner, als `HotLoopTransmitter-1.3.0.compiled-library`.
+Die Datei `.compiled-library` ist dieselbe Bibliothek ohne Quelltext. Installieren Sie diese, wenn der Structured Text im Library Manager verborgen bleiben soll. Sie liegt im selben Ordner, als `HotLoopTransmitter-1.3.0.compiled-library`.
 
 Um zu prüfen, was ankommt, genügt jeder UDP-Listener auf dem Zielport. Ein kleines Go-Programm, das auf einem Port lauscht oder einer Multicast-Gruppe beitritt und jedes Datagramm als JSON-Zeile mit seinem Hex ausgibt, funktioniert gut.
 

@@ -17,7 +17,7 @@ Desde 1.1.0 la versión incluye también `HotLoopTransmitter-1.3.0.package`, en 
 4. Declare un `HLTX.FB_HLTX_Publisher`, añada sus campos y llámelo en cada ciclo (el README tiene el ejemplo).
 5. Descargue al controlador. El destino debe ser alcanzable desde la red del controlador; para multicast, los switches de la red deben transportar el grupo.
 
-El archivo `.compiled-library` es la misma biblioteca sin su código fuente. Instale ese si no quiere que el Structured Text sea visible en el Library Manager. Está en la misma carpeta, como `HotLoopTransmitter-1.3.0.compiled-library`.
+El archivo `.compiled-library` es la misma biblioteca sin su código fuente. Instale ese si quiere que el Structured Text quede oculto en el Library Manager. Está en la misma carpeta, como `HotLoopTransmitter-1.3.0.compiled-library`.
 
 Para comprobar lo que llega, sirve cualquier receptor UDP en el puerto de destino. Un programa pequeño en Go que escuche en un puerto o se una a un grupo multicast e imprima cada datagrama como una línea de JSON con su hexadecimal funciona bien.
 

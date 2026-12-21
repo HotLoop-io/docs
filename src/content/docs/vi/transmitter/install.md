@@ -17,7 +17,7 @@ Từ 1.1.0, bản phát hành còn có `HotLoopTransmitter-1.3.0.package`, tại
 4. Khai báo một `HLTX.FB_HLTX_Publisher`, thêm các trường và gọi nó mỗi chu kỳ (README có ví dụ).
 5. Tải xuống bộ điều khiển. Đích phải truy cập được từ mạng của bộ điều khiển; với multicast, các switch của mạng phải chuyển tiếp nhóm đó.
 
-Tệp `.compiled-library` là cùng thư viện nhưng không có mã nguồn. Hãy cài tệp này nếu bạn không muốn Structured Text hiện trong Library Manager. Nó nằm trong cùng thư mục, tên là `HotLoopTransmitter-1.3.0.compiled-library`.
+Tệp `.compiled-library` là cùng thư viện nhưng không có mã nguồn. Hãy cài tệp này nếu bạn muốn Structured Text được ẩn trong Library Manager. Nó nằm trong cùng thư mục, tên là `HotLoopTransmitter-1.3.0.compiled-library`.
 
 Để kiểm tra thứ gì đang đến, bất kỳ trình lắng nghe UDP nào trên cổng đích đều dùng được. Một chương trình Go nhỏ lắng nghe trên một cổng hoặc tham gia một nhóm multicast và in mỗi datagram thành một dòng JSON kèm dạng hex là đủ tốt.
 
