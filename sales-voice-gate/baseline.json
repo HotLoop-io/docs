@@ -857,7 +857,6 @@
   },
   "transmitter/install": {
     "Grade": 1,
-    "GuideNegative": 1,
     "SentenceLength": 6
   },
   "transmitter/overview": {

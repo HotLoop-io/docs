@@ -17,7 +17,7 @@ Siden 1.1.0 har utgivelsen også `HotLoopTransmitter-1.3.0.package`, på https:/
 4. Deklarer en `HLTX.FB_HLTX_Publisher`, legg til feltene dine, og kall den hver syklus (README har eksempelet).
 5. Last ned til kontrolleren. Målet må kunne nås fra kontrollerens nettverk; for multicast må bryterne i nettverket føre gruppen videre.
 
-Filen `.compiled-library` er det samme biblioteket uten kildekoden. Installer den hvis du ikke vil at Structured Text skal være synlig i Library Manager. Den ligger i samme mappe, som `HotLoopTransmitter-1.3.0.compiled-library`.
+Filen `.compiled-library` er det samme biblioteket uten kildekoden. Installer den hvis du vil at Structured Text skal være skjult i Library Manager. Den ligger i samme mappe, som `HotLoopTransmitter-1.3.0.compiled-library`.
 
 For å kontrollere hva som kommer frem, fungerer hvilken som helst UDP-lytter på målporten. Et lite Go-program som lytter på en port eller blir med i en multicast-gruppe og skriver ut hver datagram som en JSON-linje med hex fungerer godt.
 

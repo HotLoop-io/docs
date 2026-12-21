@@ -17,7 +17,7 @@ description: "把库安装到 CODESYS 库仓库，添加到工程，以及功能
 4. 声明一个 `HLTX.FB_HLTX_Publisher`，添加你的字段，每个周期调用它（示例见 README）。
 5. 下载到控制器。目标地址必须能从控制器所在网络访问；组播的话，网络中的交换机必须转发该组。
 
-`.compiled-library` 文件是同一个库，但不含源代码。如果你不想让 Structured Text 在 Library Manager 中可见，就安装这一个。它在同一文件夹中，名为 `HotLoopTransmitter-1.3.0.compiled-library`。
+`.compiled-library` 文件是同一个库，但不含源代码。如果你想让 Structured Text 在 Library Manager 中保持隐藏，就安装这一个。它在同一文件夹中，名为 `HotLoopTransmitter-1.3.0.compiled-library`。
 
 要检查收到了什么，目标端口上的任何 UDP 监听器都可以。一个在端口上监听或加入组播组、并把每个数据报连同十六进制内容打印成一行 JSON 的小型 Go 程序就很好用。
 

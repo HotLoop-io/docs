@@ -17,7 +17,7 @@ CODESYS 開発システム 3.5 SP22 以降と、ターゲットに SysSocket と
 4. `HLTX.FB_HLTX_Publisher` を宣言し、フィールドを追加して、毎サイクル呼び出します(例は README にあります)。
 5. コントローラにダウンロードします。宛先はコントローラのネットワークから到達できる必要があります。マルチキャストの場合は、ネットワークのスイッチがそのグループを通す必要があります。
 
-`.compiled-library` ファイルは、ソースを含まない同じライブラリです。Library Manager に Structured Text を見せたくない場合はこちらをインストールしてください。同じフォルダに `HotLoopTransmitter-1.3.0.compiled-library` としてあります。
+`.compiled-library` ファイルは、ソースを含まない同じライブラリです。Library Manager で Structured Text を非表示にしたい場合はこちらをインストールしてください。同じフォルダに `HotLoopTransmitter-1.3.0.compiled-library` としてあります。
 
 届くものを確認するには、宛先ポートで待ち受ける UDP リスナーなら何でも使えます。ポートで待ち受けるか、マルチキャストグループに参加して、各データグラムを 16 進数付きの JSON 1 行として出力する小さな Go プログラムで十分です。
 
