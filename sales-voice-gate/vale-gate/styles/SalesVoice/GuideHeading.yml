@@ -1,0 +1,20 @@
+extends: script
+message: "Heading may be a label, fragment, riddle or missing feature. Language Guide 2: give every heading a tension (a pain, a stake, a contrast or a payoff) that a scanning buyer understands alone. A human reviews this one."
+level: warning
+scope: heading
+script: |
+  text := import("text")
+
+  matches := []
+  t := text.trim_space(scope)
+  words := text.fields(t)
+  low := text.to_lower(t)
+  bad := false
+  if len(words) > 0 {
+    if len(words) <= 4 { bad = true }
+    if (text.has_prefix(low, "no ") && text.contains(low, ", no ")) || text.contains(low, ", nothing ") { bad = true }
+    if text.has_prefix(low, "beyond ") || text.has_prefix(low, "ride out ") || text.has_prefix(low, "on the ") || text.has_prefix(low, "inside ") || text.has_prefix(low, "about ") || text.has_prefix(low, "what is ") || text.has_prefix(low, "overview") || text.has_prefix(low, "features") { bad = true }
+  }
+  if bad {
+    matches = append(matches, {begin: 0, end: len(scope)})
+  }

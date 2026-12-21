@@ -1,0 +1,15 @@
+extends: existence
+message: "'%s' is negative or defensive framing. Language Guide 10.4: lead with the positive capability and the payoff, and say the same fact as what the buyer gets."
+level: error
+ignorecase: true
+tokens:
+  - '\bnever sends? (?:a |any |every )?(?:question|prompt|query|request)s?\b'
+  - '\b(?:do|does|did) not want\b'
+  - "\\b(?:don't|doesn't) want\\b"
+  - '\b(?:rules|alerts?|checks?|detections?) (?:that )?stays? quiet\b'
+  - '\bno flag day\b'
+  - '\bstill using\b'
+  - '\b(?:a|any|every) (?:cluster|site|box|node|link|endpoint)s? without [A-Z][a-z]+ on every\b'
+  - '\bnothing new to open\b'
+  - '\bnone of this means\b'
+  - '\bthat one is not automatic\b'

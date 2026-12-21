@@ -1,0 +1,19 @@
+extends: existence
+message: "'%s' breaks the post-quantum rules. Language Guide 10.5 and 10.6: EmberNet has always had post-quantum protection, so pitch Flux 2.3.9 as an upgrade, and lead with why it matters now: it makes links harder for AI to break. Recorded traffic, harvest-now, decrypt-later and tomorrow's computers are retired."
+level: error
+ignorecase: true
+tokens:
+  - 'recorded traffic'
+  - 'traffic recorded'
+  - 'recorded today'
+  - 'harvest[- ]now'
+  - 'decrypt[- ]later'
+  - "tomorrow['’]?s computers"
+  - 'still matter in ten years'
+  - 'quantum computer cannot'
+  - 'quantum computers cannot'
+  - '\bnew post-quantum'
+  - '\bfirst post-quantum'
+  - '\b(?:introduc\w+|launch\w*) (?:new )?post-quantum'
+  - 'released [^\n]{0,40}\bwith post-quantum (?:protection|encryption)'
+  - 'post-quantum (?:is|are) (?:new|here)\b'

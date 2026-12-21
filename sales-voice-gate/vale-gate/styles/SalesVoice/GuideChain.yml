@@ -1,0 +1,87 @@
+extends: script
+message: "Run of short flat sentences. Language Guide 2 and 10.3: merge them with so, because, while or which, so the reader gets cause and payoff."
+level: error
+scope: paragraph
+script: |
+  text := import("text")
+
+  // Flat Dick-and-Jane chains of Language Guide 2 and 10.3.
+  matches := []
+
+  conn := func(s) {
+    l := text.to_lower(s)
+    return text.contains(l, " so ") || text.contains(l, " so,") || text.contains(l, " because ") || text.contains(l, " while ") || text.contains(l, " which ") || text.contains(l, " whereas ")
+  }
+
+  sents := []
+  start := 0
+  n := len(scope)
+  i := 0
+  for i < n {
+    c := scope[i]
+    if c == '.' || c == '!' || c == '?' {
+      j := i + 1
+      for j < n && (scope[j] == '"' || scope[j] == ')' || scope[j] == '\'') {
+        j += 1
+      }
+      if j >= n || scope[j] == ' ' || scope[j] == '\n' {
+        s := string(scope[start:j])
+        sents = append(sents, {b: start, e: j, w: len(text.fields(s)), c: conn(s)})
+        start = j
+      }
+      i = j
+    } else {
+      i += 1
+    }
+  }
+  if start < n {
+    rest := string(scope[start:n])
+    if len(text.trim_space(rest)) > 0 {
+      sents = append(sents, {b: start, e: n, w: len(text.fields(rest)), c: conn(rest)})
+    }
+  }
+
+  // 1) three or more in a row of 8 words or fewer (Language Guide 2 and 10.3);
+  // 2) four or more in a row of 12 words or fewer with no so, because, while or which in them;
+  // 3) three in a row of 14 words or fewer, two of them 8 or fewer, with no so, because, while or which in them.
+  report := func(limit, need, noconn) {
+    run := 0
+    rb := 0
+    for k := 0; k <= len(sents); k += 1 {
+      ok := k < len(sents) && sents[k].w <= limit && sents[k].w > 0 && !(noconn && sents[k].c)
+      if ok {
+        if run == 0 {
+          rb = sents[k].b
+        }
+        run += 1
+      } else {
+        if run >= need {
+          matches = append(matches, {begin: rb, end: sents[k-1].e})
+        }
+        run = 0
+      }
+    }
+  }
+
+  report(8, 3, false)
+  if len(matches) == 0 {
+    report(12, 4, true)
+  }
+  if len(matches) == 0 {
+    for k := 0; k+2 < len(sents); k += 1 {
+      short := 0
+      ok := true
+      for m := k; m < k+3; m += 1 {
+        if sents[m].w > 14 || sents[m].w == 0 || sents[m].c {
+          ok = false
+        }
+        if sents[m].w <= 8 {
+          short += 1
+        }
+      }
+      if ok && short >= 2 {
+        matches = append(matches, {begin: sents[k].b, end: sents[k+2].e})
+        break
+      }
+    }
+  }

@@ -81,6 +81,15 @@ jobs:
 
       - uses: actions/configure-pages@v6
 
+      # Language Guide rules (sales-voice-gate/vale-gate, Guide*): the three press drafts Eric rejected on 2026-12-21 must be flagged in every
+      # fault family, and his approved rewrites and the guide's own good lines must not be. The build's voice gate then fails on any hit.
+      - name: Language Guide gate tests
+        run: |
+          curl -fsSL https://github.com/vale-cli/vale/releases/download/v3.27.0/vale_3.27.0_Linux_64-bit.tar.gz -o "$RUNNER_TEMP/vale.tgz"
+          echo "c80d62f6bce87b81843ac5b512a26e63213927b957adba0a64fc594570da2000  $RUNNER_TEMP/vale.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/vale.tgz" -C "$RUNNER_TEMP" vale
+          VALE="$RUNNER_TEMP/vale" bash sales-voice-gate/tests/run.sh
+
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@v5

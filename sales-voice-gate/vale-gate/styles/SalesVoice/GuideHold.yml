@@ -1,0 +1,13 @@
+extends: existence
+message: "'%s' is an engineering hold or test-status note. Language Guide 10.1: marketing copy sells the shipped product; test status and QA notes stay in engineering threads."
+level: error
+ignorecase: false
+scope: raw
+tokens:
+  - '\bHold:'
+  - '(?i)\b(?:I|we) have not yet (?:read|run|checked|proved|tested)'
+  - '(?i)\bhave not yet run on\b'
+  - '(?i)\bhas not yet run on\b'
+  - '(?i)\bis the check\)'
+  - '(?i)\bthe release goes only after\b'
+  - '(?i)\bit goes only after\b'
