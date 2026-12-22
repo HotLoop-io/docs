@@ -15,7 +15,11 @@ rmSync(pages, { recursive: true, force: true });
 mkdirSync(join(pages, 'docs'), { recursive: true });
 cpSync(dist, join(pages, 'docs'), { recursive: true });
 // GitHub Pages reads CNAME from the artifact root, not from /docs.
-if (existsSync(join(dist, 'CNAME'))) cpSync(join(dist, 'CNAME'), join(pages, 'CNAME'));
+const customDomain = existsSync(join(dist, 'CNAME'));
+if (customDomain) cpSync(join(dist, 'CNAME'), join(pages, 'CNAME'));
+// With no custom domain the docs are the project site, hotloop-io.github.io/docs/. The hotloop.io pod asks it for /docs/<page>, which
+// Pages maps to <page> at the artifact root, so the build is also packed at the root.
+if (!customDomain) cpSync(dist, pages, { recursive: true });
 
 // Old links. Before the move every page answered at the root of docs.hotloop.io, so each old path
 // /x/ gets a page that lands on /docs/x/, and the root lands on /docs/. They are generated from the
@@ -29,7 +33,7 @@ function* routes(dir, rel = '') {
   }
 }
 let redirects = 0;
-for (const r of routes(dist)) {
+for (const r of customDomain ? routes(dist) : []) {
   if (r === 'docs' || r.startsWith('docs/')) continue;
   const to = r ? `/docs/${r}/` : '/docs/';
   const out = join(pages, r);
