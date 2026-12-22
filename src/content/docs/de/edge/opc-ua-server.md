@@ -1,6 +1,6 @@
 ---
 title: "OPC-UA-Server"
-description: "Veröffentlicht konfigurierte Geräte und Tags als schreibgeschützten OPC-UA-Adressraum, damit Ihr SCADA jeden Tag ohne neuen Treiber sieht."
+description: "Veröffentlicht konfigurierte Geräte und Tags als OPC-UA-Adressraum, damit Ihr SCADA jeden Tag sieht und einen scharfgeschalteten Tag über Safe writes schreibt."
 ---
 
 Der OPC-UA-Server von HotLoop veröffentlicht seit 4.13.0 die im Gateway konfigurierten Geräte und Tags als OPC-UA-Adressraum. Ein OPC-UA-Client eines Drittanbieters, ein SCADA-Paket, ein HMI, ein Historian oder ein Testwerkzeug wie UaExpert kann so die Live-Tags des Gateways lesen, ohne dass jemand einen HotLoop-Treiber für die Gegenseite schreiben muss.

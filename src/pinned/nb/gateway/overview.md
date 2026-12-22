@@ -70,7 +70,7 @@ Nytt i 4.17.0, og ikke i 4.16.0:
 
 HotLoop er én kodebase levert som fire produkter, alle utgitt sammen fra én tag: IoT, Edge, Gateway og Relay. Gateway er toppen: alt i IoT og Edge, pluss flåtestyring, oppsummeringer på tvers av lokasjoner og planlagte rapporter. Funksjoner skiller produktene. Protokoller gjør aldri det: alle produkter snakker alle protokollene vi har, så ingen må kjøpe seg opp et nivå for å lese PLS-en på benken sin. [Produktlinjen](/nb/products/) viser hva hvert produkt har.
 
-Alle fire kan installeres i dag, alle i {{hotloop}}. Relayet har eget image og eget chart, omtrent 15 MB mot Gateways 37, uten database og uten grensesnitt. Flåtestyringen i Gateway sporer og styrer hvert registrerte relay fra Flåte-skjermbildet, og alle kontrollene finnes også i API-et (`/api/fleet`).
+Alle fire kan installeres i dag, alle i {{hotloop}}. Relayet har eget image og eget chart, omtrent 15 MB mot Gateways 37, uten database og uten grensesnitt. Flåtestyringen i Gateway sporer og styrer hvert registrerte relay over API-et og MCP (`/api/fleet`). Det finnes ikke noe Flåte-skjermbilde i Gateways brukergrensesnitt.
 
 Bruker du det på et anlegg? [Bruke HotLoop i en bedrift](/nb/business/) forklarer lisensiering og hvordan du når oss.
 

@@ -404,7 +404,7 @@ Mỗi kênh có `MinPriority` riêng, mức ưu tiên báo động nhẹ nhất 
 
 ## Những gì nó không phải
 
-**Không phải nạp lại kênh trực tiếp.** Các kênh được đọc một lần, từ cấu hình, khi tiến trình khởi động, giống `EdgePublishConfig` và `FleetConfig`. Đổi `HOTLOOP_NOTIFY_*` cần khởi động lại mới có hiệu lực, không có API để thêm hay bớt kênh khi đang chạy trong bản MVP này. Chính sách leo thang là ngoại lệ: ai được báo tiếp theo và khi nào là dữ liệu bạn chỉnh sửa và có hiệu lực khi bạn lưu (xem "Leo thang").
+**Các kênh lưu trong Cài đặt có hiệu lực ngay.** Quản trị viên lưu một đích trong Cài đặt sẽ dựng lại các kênh báo động tại chỗ, nên báo động tiếp theo dùng đích mới mà không cần khởi động lại. `HOTLOOP_NOTIFY_*` gieo các kênh đó lúc khởi động, và những gì lưu trong Cài đặt thắng. Đổi một biến môi trường vẫn cần khởi động lại. Bật thông báo sau một lần khởi động với `HOTLOOP_NOTIFY_ENABLED` sai cũng cần khởi động lại, vì bộ điều phối chỉ được dựng khi thông báo đã bật lúc khởi động. Đích của bộ phát Edge áp dụng lúc khởi động lại, vì nó sở hữu một tệp hàng đợi và một nút Sparkplug. Chính sách leo thang là dữ liệu bạn chỉnh sửa, và có hiệu lực khi bạn lưu (xem "Leo thang").
 
 **Không phải một bảng riêng.** Mọi lần thử thông báo, thành công hay thất bại, được ghi qua `runtime.Manager.Event`, cùng cơ chế sự kiện kiểm toán tổng quát mà mọi báo động và thao tác đội thiết bị đã ghi qua. Không cần phát minh một bảng `notifications` riêng cho một tính năng cỡ này; nhật ký hệ thống đã trả lời được câu "thông báo có được gửi không, và có chạy được không".
 

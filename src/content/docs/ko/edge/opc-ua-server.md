@@ -1,6 +1,6 @@
 ---
 title: "OPC UA 서버"
-description: "설정한 장치와 태그를 읽기 전용 OPC UA 주소 공간으로 게시합니다. 이미 쓰고 있는 SCADA가 새 드라이버 없이 모든 태그를 봅니다."
+description: "설정한 장치와 태그를 OPC UA 주소 공간으로 게시합니다. 이미 쓰고 있는 SCADA가 모든 태그를 보고, Safe writes로 무장한 태그를 씁니다."
 ---
 
 HotLoop의 OPC UA 서버는 4.13.0부터 Gateway에 설정된 장치와 태그를 OPC UA 주소 공간으로 게시합니다. 그래서 타사 OPC UA 클라이언트, SCADA 패키지, HMI, 히스토리안, UaExpert 같은 테스트 도구가 상대편을 위한 HotLoop 드라이버를 따로 만들 필요 없이 Gateway의 실시간 태그를 읽을 수 있습니다.

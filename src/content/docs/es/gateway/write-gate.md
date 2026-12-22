@@ -109,4 +109,4 @@ La aplicación no puede imponerlo todo, y es mejor decirlo que dejar que usted l
 
 - **No es un enclavamiento.** Un disparo que protege a las personas o a la planta pertenece al PLC, cableado donde debe estar, no a nada que se ejecute en una red.
 - **No vigila su broker.** Si envía comandos de nodo a edge relays por MQTT, el control de acceso del propio broker tiene que restringir quién puede publicarlos a las credenciales del Gateway.
-- **El servidor OPC UA no puede escribir en absoluto.** Es de solo lectura, sin manejador de escritura ni ajuste que lo añada, así que el SCADA que lo lee no puede comandar nada a través de él.
+- **El servidor OPC UA escribe a través de Safe writes.** Un usuario con sesión y `values.write` escribe un tag marcado como escribible, y `safety.allowWrites` sigue teniendo que estar activo. Una sesión anónima se queda en solo lectura. [Escribir un tag](/es/edge/opc-ua-server/#escribir-un-tag) tiene los códigos de estado.

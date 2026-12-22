@@ -93,7 +93,7 @@ HotLoop does not have yet makes the rule wait.
 
 One thing HotLoop cannot say exactly refuses the whole item, and the plan names it. A rule that commands equipment could arrive with half its steps. It could arrive with a trigger that fires on something other than what it fired on. It would run and do the wrong thing, which is worse than not arriving.
 
-So these are `unsupported`, with the reason in the plan. Jinja templates anywhere (in a condition, a value, a delay) are unsupported. So are `choose`, `if`, `repeat`, `parallel`, `wait_template` and `wait_for_trigger`. Attribute triggers are out, and so are device, zone, event, calendar and template triggers. Device and label targets are out too. Any key on a trigger or condition that the importer does not read is out. A key like `weekday` changes what a trigger means.
+So these are `unsupported`, with the reason in the plan. A Jinja template that is not one expression is unsupported. `choose` and `if` come across as branch helper scripts. A `repeat` with an integer `count` from 1 to 20 is written out that many times. `repeat` with `while`, `until` or `for_each` is unsupported. A templated count, a count outside 1 to 20, and `repeat.index` are unsupported too. Deeply nested `choose` or `if` past the script depth limit is refused. A plain `condition`, or a `stop` that does not fail the run, inside a branch is refused. `parallel` and `wait_for_trigger` are unsupported. A `wait_template` with no timeout is unsupported. Attribute triggers are out, and so are device, zone, event, calendar and template triggers. Device and label targets are out too. Any key on a trigger or condition that the importer does not read is out. A key like `weekday` changes what a trigger means.
 
 Three more statuses:
 

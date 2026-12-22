@@ -121,7 +121,7 @@ export const PAGES = [
 
   // ---- HotLoop Edge: what it adds on top of IoT ----
   { product: 'edge', group: 'What Edge adds', slug: 'edge/edge-publish', repo: 'hotloop', file: 'docs/EDGE-PUBLISH.md', title: 'Sparkplug publishing and store-and-forward', description: 'Publish everything a box reads to a central Gateway as a Sparkplug B edge node, buffer to disk when the link drops, and replay in order.' },
-  { product: 'edge', group: 'What Edge adds', slug: 'edge/opc-ua-server', repo: 'hotloop', file: 'docs/OPCUA-SERVER.md', title: 'OPC UA server', description: 'Publish configured devices and tags as a read-only OPC UA address space, so the SCADA you already own sees every tag without a new driver.' },
+  { product: 'edge', group: 'What Edge adds', slug: 'edge/opc-ua-server', repo: 'hotloop', file: 'docs/OPCUA-SERVER.md', title: 'OPC UA server', description: 'Publish configured devices and tags as an OPC UA address space, so the SCADA you already own sees every tag and writes a writable tag through Safe writes.' },
 
   // ---- HotLoop Gateway: what it adds on top of Edge ----
   { product: 'gateway', group: 'What the Gateway adds', slug: 'gateway/fleet', repo: 'hotloop', file: 'docs/FLEET.md', title: 'Fleet management', description: 'Track every Relay from its Sparkplug births and deaths, and send rebirth, restart or a new device file without driving out to the box.' },

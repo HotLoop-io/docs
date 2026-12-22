@@ -70,7 +70,7 @@ Novità della 4.17.0 rispetto alla 4.16.0:
 
 HotLoop è un'unica base di codice distribuita come quattro prodotti, tutti rilasciati insieme da un solo tag: IoT, Edge, il Gateway e il Relay. Il Gateway è il vertice: tutto ciò che c'è in IoT ed Edge, più gestione della flotta, riepiloghi multisito e report pianificati. Le funzioni dividono i prodotti. I protocolli mai: ogni prodotto parla tutti i protocolli che abbiamo, così nessuno deve salire di livello per leggere il PLC del proprio banco. [La gamma](/it/products/) spiega che cosa porta ciascuno.
 
-Tutti e quattro sono installabili oggi, tutti in {{hotloop}}. Il relay ha la sua immagine e il suo chart, circa 15 MB contro i 37 del Gateway, senza database né interfaccia. La gestione della flotta del Gateway tiene traccia e comanda ogni relay registrato dalla schermata Flotta, e ogni controllo è disponibile anche tramite API (`/api/fleet`).
+Tutti e quattro sono installabili oggi, tutti in {{hotloop}}. Il relay ha la sua immagine e il suo chart, circa 15 MB contro i 37 del Gateway, senza database né interfaccia. La gestione della flotta del Gateway tiene traccia e comanda ogni relay registrato tramite API e MCP (`/api/fleet`). Non c'è una schermata Flotta nell'interfaccia del Gateway.
 
 La usate in uno stabilimento? [Usare HotLoop in azienda](/it/business/) spiega le licenze e come contattarci.
 

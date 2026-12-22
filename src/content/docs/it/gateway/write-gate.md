@@ -109,4 +109,4 @@ L'applicazione non può imporre tutto, ed è meglio dirlo che lasciarlo dare per
 
 - **Non è un interblocco.** Uno scatto che protegge le persone o l'impianto appartiene al PLC, cablato dove deve stare, non a qualcosa che gira su una rete.
 - **Non controlla il suo broker.** Se invia comandi di nodo agli edge relay via MQTT, il controllo accessi del broker stesso deve limitare alle credenziali del Gateway chi può pubblicarli.
-- **Il server OPC UA non può scrivere affatto.** È in sola lettura, senza gestore di scrittura né impostazione che ne aggiunga uno, quindi lo SCADA che lo legge non può comandare nulla attraverso di esso.
+- **Il server OPC UA scrive tramite Safe writes.** Un utente autenticato con `values.write` scrive un tag segnato come scrivibile, e `safety.allowWrites` deve ancora essere attivo. Una sessione anonima resta in sola lettura. [Scrivere un tag](/it/edge/opc-ua-server/#scrivere-un-tag) ha i codici di stato.

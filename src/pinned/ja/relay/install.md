@@ -257,4 +257,4 @@ extraEnv:
 
 `statusUrl` は省略できます。なければ、Gateway は誕生と死亡のメッセージからオンラインかオフラインかを知ります。あれば、Gateway はリレーの `/status` もポーリングしてキューの深さとデバイス数を取得し、届かないリレーは健全なゼロではなく到達不能として表示されます。上の Quadlet ユニットは 8081 を `127.0.0.1` にしか公開しないので、別のマシンの Gateway は `PublishPort=` を変更するまで `/status` に届かず、変更すればそのネットワークの誰からも届くようになります。
 
-それ以降、Gateway はリレーを追跡し、`POST /api/fleet/{id}/rebirth`、`POST /api/fleet/{id}/restart`、`POST /api/fleet/{id}/update`、`POST /api/fleet/{id}/config` を送れます。最後のものがプッシュで、4.17.0 から届き、4.16.0 では一度も届かず、4.18.10 からすぐに反映されます。`DELETE /api/fleet/{id}/config` はプッシュを消去し、リレーはその場でローカルファイルに戻ります。これらはすべて API のみで、Gateway の UI にフリート画面はありません。これらのどれかに頼る前に、Gateway だけがコマンドとデバイスファイルを発行できるよう、ブローカーの ACL を固めてください。理由は[概要](/ja/relay/overview/#誰が命令できるか)に書かれています。
+それ以降、Gateway はリレーを追跡し、`POST /api/fleet/{id}/rebirth`、`POST /api/fleet/{id}/restart`、`POST /api/fleet/{id}/update`、`POST /api/fleet/{id}/config` を送れます。最後のものがプッシュで、4.17.0 から届き、4.16.0 では一度も届かず、4.18.10 からすぐに反映されます。`DELETE /api/fleet/{id}/config` はプッシュを消去し、リレーはその場でローカルファイルに戻ります。これらはすべて API と MCP で、Gateway の UI にフリート画面はありません。これらのどれかに頼る前に、Gateway だけがコマンドとデバイスファイルを発行できるよう、ブローカーの ACL を固めてください。理由は[概要](/ja/relay/overview/#誰が命令できるか)に書かれています。

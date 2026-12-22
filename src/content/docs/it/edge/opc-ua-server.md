@@ -1,6 +1,6 @@
 ---
 title: "Server OPC UA"
-description: "Pubblica i dispositivi e i tag configurati come spazio degli indirizzi OPC UA in sola lettura: il tuo SCADA vede ogni tag senza un nuovo driver."
+description: "Pubblica i dispositivi e i tag configurati come spazio degli indirizzi OPC UA: il tuo SCADA vede ogni tag e scrive un tag armato tramite Safe writes."
 ---
 
 Il server OPC UA di HotLoop, dalla versione 4.13.0, pubblica i dispositivi e i tag configurati nel Gateway come spazio degli indirizzi OPC UA, così un client OPC UA di terze parti, un pacchetto SCADA, un HMI, uno storico o uno strumento di prova come UaExpert può leggere i tag in tempo reale del Gateway senza che nessuno scriva un driver HotLoop per l'altro lato.

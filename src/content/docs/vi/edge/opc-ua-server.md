@@ -1,6 +1,6 @@
 ---
 title: "Máy chủ OPC UA"
-description: "Công bố thiết bị và tag đã cấu hình thành không gian địa chỉ OPC UA chỉ đọc, để SCADA bạn đang dùng thấy mọi tag mà không cần trình điều khiển mới."
+description: "Công bố thiết bị và tag đã cấu hình thành không gian địa chỉ OPC UA, để SCADA bạn đang dùng thấy mọi tag và ghi một tag đã vũ trang qua Safe writes."
 ---
 
 Máy chủ OPC UA của HotLoop, từ phiên bản 4.13.0, công bố các thiết bị và tag đã cấu hình trong Gateway thành một không gian địa chỉ OPC UA. Nhờ vậy một client OPC UA của bên thứ ba, một gói SCADA, một HMI, một historian hay một công cụ kiểm thử như UaExpert có thể đọc các tag trực tiếp của Gateway mà không ai phải viết trình điều khiển HotLoop cho phía bên kia.

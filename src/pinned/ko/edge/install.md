@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Edge {{hotloop}} 설치"
-description: "HotLoop Edge를 Helm으로 k3s에, 또는 Podman Quadlet으로 산업용 PC에 설치한 다음 OPC UA 서버와 Sparkplug 게시를 켭니다."
+description: "HotLoop Edge를 Helm으로 k3s에, 또는 Podman Quadlet으로 산업용 PC에 설치합니다. OPC UA 서버와 Sparkplug 게시는 첫 시작부터 켜져 있습니다."
 sidebar:
   label: "설치"
 ---
@@ -40,7 +40,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 둘 다 처음 설치할 때부터 켜져 있으며, 각각 필요한 것이 생길 때까지 대기하므로 어느 쪽도 설치나 시작을 막지 않습니다. 둘 중 하나를 `false`로 설정하면 리스너, Service, 볼륨, Ingress를 만들지 않습니다.
 
-**OPC UA 서버**는 켜져 있으며(`opcuaServer.enabled`), 포트 4840에서 인증이 켜진 채 동작하고, 관리자가 설정에서 볼 수 있는 `opcua-reader` 로그인이 자동 생성됩니다. 인증서가 맞도록 `opcuaServer.endpointHost`를 클라이언트가 장비에 접속하는 이름으로 설정하십시오. [OPC UA 서버](/ko/edge/opc-ua-server/)에 보안 모델이 있으며, 읽기 전용입니다.
+**OPC UA 서버**는 켜져 있으며(`opcuaServer.enabled`), 포트 4840에서 인증이 켜진 채 동작하고, 관리자가 설정에서 볼 수 있는 `opcua-reader` 로그인이 자동 생성됩니다. 인증서가 맞도록 `opcuaServer.endpointHost`를 클라이언트가 장비에 접속하는 이름으로 설정하십시오. [OPC UA 서버](/ko/edge/opc-ua-server/)에 보안 모델이 있으며, 클라이언트가 Safe writes로 무장한 태그를 씁니다.
 
 **박스 상태와 호스트 마운트.** 차트의 OPC UA 서버는 EmberNet 대시보드를 위해 이 박스 자체의 상태(CPU, 메모리, 디스크, 에이전트가 파일을 쓸 때의 실시간 지터)도 제공하며, 대시보드용으로 태그와 값만 읽을 수 있는 로그인을 만듭니다. 기본으로 켜져 있습니다. 차트는 호스트의 루트를 `/host`에, `/proc`을 `/host/proc`에 모두 읽기 전용으로 마운트하며 권한은 추가하지 않습니다. 제한된 Pod Security 프로파일을 적용하는 클러스터는 hostPath를 거부하므로, 그곳에서는 장치도 마운트도 없도록 `opcuaServer.dashboard.boxHealth.enabled: false`로 두거나, 장치는 유지하되 디스크와 CPU 값을 불량으로 표시하고 무엇을 마운트해야 하는지 알려 주도록 `opcuaServer.dashboard.boxHealth.hostMount: false`로 둡니다. 나머지는 [OPC UA 서버](/ko/edge/opc-ua-server/#embernet-대시보드를-위한-장비-상태)에 있습니다.
 

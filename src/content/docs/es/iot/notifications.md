@@ -404,7 +404,7 @@ Cada canal tiene su propio `MinPriority`, la prioridad de alarma menos grave por
 
 ## Lo que no es
 
-**No es una recarga en caliente de los canales.** Los canales se leen una vez, de la configuración, al arrancar el proceso, igual que `EdgePublishConfig` y `FleetConfig`. Cambiar `HOTLOOP_NOTIFY_*` necesita un reinicio para surtir efecto, y en este MVP no hay API para añadir o quitar un canal en ejecución. La política de escalado es la excepción: a quién se avisa después, y cuándo, son datos que usted edita y surten efecto al guardarlos (consulte "Escalado").
+**Los canales guardados en Ajustes se aplican al momento.** Un administrador que guarda un destino en Ajustes reconstruye los canales de alarma en su sitio, así que la siguiente alarma usa el destino nuevo sin reinicio. `HOTLOOP_NOTIFY_*` siembra esos canales al arrancar, y lo guardado en Ajustes gana. Cambiar una variable de entorno sigue necesitando un reinicio. Encender las notificaciones después de un arranque con `HOTLOOP_NOTIFY_ENABLED` en falso también necesita un reinicio, porque el despachador solo se construye si las notificaciones estaban activas al arrancar. El destino del publicador de Edge se aplica al reiniciar, porque posee un archivo de cola y un nodo Sparkplug. La política de escalado es un dato que usted edita, y surte efecto al guardarla (consulte "Escalado").
 
 **No es una tabla propia.** Cada intento de notificación, con éxito o fallido, se escribe mediante `runtime.Manager.Event`, el mismo mecanismo genérico de eventos de auditoría por el que ya pasan todas las acciones de alarmas y de flota. No hizo falta inventar una tabla `notifications` dedicada para una función de este tamaño; el registro del sistema ya responde a "se envió una notificación y funcionó".
 
