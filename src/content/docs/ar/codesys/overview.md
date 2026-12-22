@@ -19,7 +19,7 @@ HotLoop for CODESYS هو HotLoop يعمل على العقدة نفسها الت�
 
 | الجزء | ما هو | أين يوجد |
 |---|---|---|
-| الـ chart ‏`hotloop-codesys` | غلاف حول `hotloop-edge` بإعدادات افتراضية لبيئة تشغيل على عقدة: SQLite ونسخة واحدة، وتعطيل ما لا حاجة إليه بجانب PLC. تصل إليه كل إصلاحات charts في HotLoop. | `https://hotloop.io/hotloop-codesys/` |
+| الـ chart ‏`hotloop-codesys` | غلاف حول `hotloop-edge` بإعدادات افتراضية لبيئة تشغيل على عقدة: SQLite ونسخة واحدة، وتفعيل كل ميزات HotLoop Edge. تصل إليه كل إصلاحات charts في HotLoop. | `https://hotloop.io/hotloop-codesys/` |
 | الـ provisioner | ملف تنفيذي ثابت واحد بلغة Go يطبّق ملفًا تعريفيًا على HotLoop ويُبقيه سليمًا. لا يحتفظ بأي ملف تعريفي. | `ghcr.io/hotloop-io/hotloop-provision` |
 | ملف تعريفي | ملف JSON واحد: الجهاز، والمتغيرات المطلوب الاحتفاظ بها، والإنذارات، وشاشة واحدة. المُدخل الوحيد الذي تقدّمه. | Secret في فضاء أسماء التثبيت، [موصوف هنا](/ar/codesys/profile/) |
 

@@ -49,7 +49,7 @@ Các trình lắng nghe OPC UA PubSub của HotLoop gắn một cổng UDP một
 3. Nó xem lại mỗi năm phút và giữ thiết bị đúng khi chương trình PLC thay đổi. Các biến mà hồ sơ liệt kê và PLC nay đã có sẽ được thêm, còn biến mà PLC không còn có sẽ được đọc là xấu cùng lý do của máy chủ.
 4. Cả hai pod đều chịu được `node.kubernetes.io/unreachable` và `not-ready` mà không có `tolerationSeconds`, nên một nút mất control plane vẫn giữ chúng. Chart tự mang theo điều này và không phụ thuộc vào cài đặt của cụm.
 
-Máy chủ OPC UA, broker nhúng, xuất bản từ edge và sao lưu đều tắt, vì không thứ nào được mong muốn bên cạnh một runtime. Bật một thứ qua values của `hotloop-edge` nếu bạn muốn.
+Máy chủ OPC UA, broker nhúng, xuất bản từ edge kèm lưu và chuyển tiếp, và sao lưu đều bật từ lần khởi động đầu, nên mọi tính năng của HotLoop Edge có sẵn bên cạnh runtime. Đổi bất kỳ thứ nào qua values của `hotloop-edge`.
 
 ## Kiểm tra
 

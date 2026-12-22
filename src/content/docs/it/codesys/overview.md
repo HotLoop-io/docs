@@ -19,7 +19,7 @@ HotLoop for CODESYS è HotLoop che gira sullo stesso nodo di un runtime CODESYS.
 
 | Parte | Cos'è | Dove si trova |
 |---|---|---|
-| Il chart, `hotloop-codesys` | Un involucro attorno a `hotloop-edge` con valori predefiniti per un runtime su un nodo: SQLite, una replica, e disattivato ciò che non serve accanto a un PLC. Ogni correzione dei chart HotLoop lo raggiunge. | `https://hotloop.io/hotloop-codesys/` |
+| Il chart, `hotloop-codesys` | Un involucro attorno a `hotloop-edge` con valori predefiniti per un runtime su un nodo: SQLite, una replica, e ogni funzione di HotLoop Edge attiva. Ogni correzione dei chart HotLoop lo raggiunge. | `https://hotloop.io/hotloop-codesys/` |
 | Il provisioner | Un solo binario Go statico che applica un profilo a HotLoop e lo mantiene corretto. Non conserva alcun profilo. | `ghcr.io/hotloop-io/hotloop-provision` |
 | Un profilo | Un file JSON: il dispositivo, le variabili da conservare, gli allarmi e una schermata. L'unico input che date voi. | Un Secret nel namespace dell'installazione, [descritto qui](/it/codesys/profile/) |
 

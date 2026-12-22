@@ -19,7 +19,7 @@ HotLoop for CODESYS е HotLoop, който работи на същия възе
 
 | Част | Какво е | Къде се намира |
 |---|---|---|
-| Chart `hotloop-codesys` | Обвивка около `hotloop-edge` със стойности по подразбиране за runtime на възел: SQLite, една реплика и изключено всичко, което не е нужно до PLC. Всяка поправка на charts на HotLoop стига до него. | `https://hotloop.io/hotloop-codesys/` |
+| Chart `hotloop-codesys` | Обвивка около `hotloop-edge` със стойности по подразбиране за runtime на възел: SQLite, една реплика и включена всяка функция на HotLoop Edge. Всяка поправка на charts на HotLoop стига до него. | `https://hotloop.io/hotloop-codesys/` |
 | Provisioner | Един статичен двоичен файл на Go, който прилага профил към HotLoop и го поддържа правилен. Не съдържа профил. | `ghcr.io/hotloop-io/hotloop-provision` |
 | Профил | Един JSON файл: устройството, променливите, които да се пазят, авариите и един екран. Единственият вход, който давате. | Secret в пространството от имена на инсталацията, [описан тук](/bg/codesys/profile/) |
 

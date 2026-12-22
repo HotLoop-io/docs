@@ -19,7 +19,7 @@ Es una ejecución real: la interfaz predeterminada de HotLoop leyendo un runtime
 
 | Parte | Qué es | Dónde está |
 |---|---|---|
-| El chart, `hotloop-codesys` | Un envoltorio de `hotloop-edge` con valores predeterminados para un runtime en un nodo: SQLite, una réplica, y desactivado lo que no hace falta junto a un PLC. Todas las correcciones de los charts de HotLoop le llegan. | `https://hotloop.io/hotloop-codesys/` |
+| El chart, `hotloop-codesys` | Un envoltorio de `hotloop-edge` con valores predeterminados para un runtime en un nodo: SQLite, una réplica, y cada función de HotLoop Edge activada. Todas las correcciones de los charts de HotLoop le llegan. | `https://hotloop.io/hotloop-codesys/` |
 | El provisioner | Un único binario estático en Go que aplica un perfil a HotLoop y lo mantiene correcto. No guarda ningún perfil. | `ghcr.io/hotloop-io/hotloop-provision` |
 | Un perfil | Un archivo JSON: el dispositivo, las variables que conservar, las alarmas y una pantalla. La única entrada que usted da. | Un Secret en el espacio de nombres de la instalación, [descrito aquí](/es/codesys/profile/) |
 

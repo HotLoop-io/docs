@@ -19,7 +19,7 @@ Das ist ein echter Lauf: die Standardoberfläche von HotLoop liest eine CODESYS 
 
 | Teil | Was es ist | Wo es liegt |
 |---|---|---|
-| Das Chart `hotloop-codesys` | Ein Wrapper um `hotloop-edge` mit Standardwerten für eine Runtime auf einem Knoten: SQLite, ein Replikat, und abgeschaltet, was neben einer SPS nicht gebraucht wird. Jede Korrektur der HotLoop-Charts kommt hier an. | `https://hotloop.io/hotloop-codesys/` |
+| Das Chart `hotloop-codesys` | Ein Wrapper um `hotloop-edge` mit Standardwerten für eine Runtime auf einem Knoten: SQLite, ein Replikat, und jede HotLoop-Edge-Funktion eingeschaltet. Jede Korrektur der HotLoop-Charts kommt hier an. | `https://hotloop.io/hotloop-codesys/` |
 | Der Provisioner | Eine statische Go-Binärdatei, die ein Profil auf HotLoop anwendet und es richtig hält. Sie hält kein Profil. | `ghcr.io/hotloop-io/hotloop-provision` |
 | Ein Profil | Eine JSON-Datei: das Gerät, die zu behaltenden Variablen, die Alarme und ein Bild. Die einzige Eingabe, die Sie geben. | Ein Secret im Namespace der Installation, [hier beschrieben](/de/codesys/profile/) |
 

@@ -19,7 +19,7 @@ HotLoop の 8 つの製品の 1 つで、独自のリリースラインを持ち
 
 | 部分 | 内容 | 場所 |
 |---|---|---|
-| チャート `hotloop-codesys` | ノード上のランタイム向けの既定値を持つ `hotloop-edge` のラッパー: SQLite、レプリカ 1 つ、PLC の隣で不要なものはオフ。HotLoop チャートの修正はすべてここにも届きます。 | `https://hotloop.io/hotloop-codesys/` |
+| チャート `hotloop-codesys` | ノード上のランタイム向けの既定値を持つ `hotloop-edge` のラッパー: SQLite、レプリカ 1 つ、HotLoop Edge のすべての機能がオン。HotLoop チャートの修正はすべてここにも届きます。 | `https://hotloop.io/hotloop-codesys/` |
 | プロビジョナー | プロファイルを HotLoop に適用し、正しい状態に保つ静的な Go バイナリ 1 つ。プロファイルは持ちません。 | `ghcr.io/hotloop-io/hotloop-provision` |
 | プロファイル | JSON ファイル 1 つ: デバイス、保持する変数、アラーム、画面 1 つ。利用者が与える唯一の入力。 | インストールの名前空間にある Secret、[こちらで説明](/ja/codesys/profile/) |
 

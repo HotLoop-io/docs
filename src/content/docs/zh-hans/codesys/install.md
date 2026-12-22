@@ -49,7 +49,7 @@ HotLoop 的 OPC UA PubSub 监听器会独占一个 UDP 端口，所以同一个�
 3. 它每五分钟再看一次，并随着 PLC 程序的变化让设备保持正确。配置文件列出而 PLC 现在有的变量会被加入，PLC 不再有的变量会被读作坏值，并带有服务器给出的原因。
 4. 两个 pod 都容忍 `node.kubernetes.io/unreachable` 和 `not-ready`，不设置 `tolerationSeconds`，所以失去控制平面的节点会保留它们。Chart 自己带着这一点，不依赖集群的设置。
 
-OPC UA 服务器、内嵌 broker、边缘发布和备份是关闭的，因为运行时旁边都不需要它们。如果需要，可通过 `hotloop-edge` 的 values 开启其中一项。
+OPC UA 服务器、内嵌 broker、带存储转发的边缘发布和备份从首次启动起全部开启，HotLoop Edge 的每项功能都在运行时旁边可用。可通过 `hotloop-edge` 的 values 修改其中任何一项。
 
 ## 检查
 

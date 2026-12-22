@@ -19,7 +19,7 @@ HotLoop for CODESYS 就是和 CODESYS 运行时运行在同一个节点上的 Ho
 
 | 部分 | 是什么 | 位置 |
 |---|---|---|
-| Chart `hotloop-codesys` | 围绕 `hotloop-edge` 的封装，带有节点上运行时的默认值：SQLite、一个副本，并关闭 PLC 旁边不需要的部分。HotLoop chart 的每个修复都会到达这里。 | `https://hotloop.io/hotloop-codesys/` |
+| Chart `hotloop-codesys` | 围绕 `hotloop-edge` 的封装，带有节点上运行时的默认值：SQLite、一个副本，并开启 HotLoop Edge 的所有功能。HotLoop chart 的每个修复都会到达这里。 | `https://hotloop.io/hotloop-codesys/` |
 | Provisioner | 一个静态 Go 二进制文件，把配置文件应用到 HotLoop 并使其保持正确。它不保存任何配置文件。 | `ghcr.io/hotloop-io/hotloop-provision` |
 | 配置文件 | 一个 JSON 文件：设备、要保留的变量、报警和一个画面。你提供的唯一输入。 | 安装命名空间中的一个 Secret，[在此说明](/zh-hans/codesys/profile/) |
 

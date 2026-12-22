@@ -19,7 +19,7 @@ Dette er en ekte kjøring: HotLoops standardgrensesnitt som leser en CODESYS Con
 
 | Del | Hva det er | Hvor det ligger |
 |---|---|---|
-| Chartet `hotloop-codesys` | En innpakning rundt `hotloop-edge` med standardverdier for en kjøretid på en node: SQLite, én replika, og det du ikke trenger ved siden av en PLS slått av. Hver chart-rettelse i HotLoop når det. | `https://hotloop.io/hotloop-codesys/` |
+| Chartet `hotloop-codesys` | En innpakning rundt `hotloop-edge` med standardverdier for en kjøretid på en node: SQLite, én replika, og hver funksjon i HotLoop Edge slått på. Hver chart-rettelse i HotLoop når det. | `https://hotloop.io/hotloop-codesys/` |
 | Provisioneren | Én statisk Go-binær som bruker en profil på HotLoop og holder den riktig. Den har ingen profil selv. | `ghcr.io/hotloop-io/hotloop-provision` |
 | En profil | Én JSON-fil: enheten, variablene som skal beholdes, alarmene og ett skjermbilde. Den ene inndataen du gir. | En Secret i installasjonens navnerom, [beskrevet her](/nb/codesys/profile/) |
 

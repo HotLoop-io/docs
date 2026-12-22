@@ -49,7 +49,7 @@ HotLoops OPC UA PubSub-lyttere binder en UDP-port eksklusivt, så to lyttere på
 3. Den ser etter på nytt hvert femte minutt og holder enheten riktig etter hvert som PLS-programmet endres. Variabler en profil lister og som PLS-en nå har, legges til, og en som PLS-en ikke lenger har, leses som dårlig med serverens begrunnelse.
 4. Begge poddene tåler `node.kubernetes.io/unreachable` og `not-ready` uten `tolerationSeconds`, slik at en node som mister kontrollplanet sitt, beholder dem. Chartet har dette med seg selv og avhenger ikke av klyngens innstilling.
 
-OPC UA-serveren, den innebygde brokeren, edge-publisering og sikkerhetskopier er av, fordi ingen av dem er ønsket ved siden av en kjøretid. Slå en på gjennom values i `hotloop-edge` hvis du vil.
+OPC UA-serveren, den innebygde brokeren, edge-publisering med lagring og videresending og sikkerhetskopier er på fra første oppstart, så hver funksjon i HotLoop Edge finnes ved siden av kjøretiden. Endre hvilken som helst gjennom values i `hotloop-edge`.
 
 ## Sjekk det
 

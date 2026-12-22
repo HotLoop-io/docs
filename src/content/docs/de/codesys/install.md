@@ -49,7 +49,7 @@ Die OPC-UA-PubSub-Listener von HotLoop binden einen UDP-Port exklusiv, zwei List
 3. Er schaut alle fünf Minuten erneut nach und hält das Gerät aktuell, wenn sich das SPS-Programm ändert. Variablen, die ein Profil auflistet und die die SPS jetzt hat, werden hinzugefügt, und eine, die die SPS nicht mehr hat, liest sich mit dem Grund des Servers als schlecht.
 4. Beide Pods tolerieren `node.kubernetes.io/unreachable` und `not-ready` ohne `tolerationSeconds`, sodass ein Knoten, der seine Control Plane verliert, sie behält. Das Chart bringt das selbst mit und hängt nicht von der Einstellung des Clusters ab.
 
-Der OPC-UA-Server, der eingebettete Broker, die Edge-Veröffentlichung und Backups sind aus, weil keines davon neben einer Runtime gewünscht ist. Schalten Sie eines über die Values von `hotloop-edge` ein, wenn Sie es möchten.
+Der OPC-UA-Server, der eingebettete Broker, die Edge-Veröffentlichung mit Store-and-Forward und Backups sind ab dem ersten Start an, sodass jede HotLoop-Edge-Funktion neben der Runtime verfügbar ist. Ändern Sie jedes davon über die Values von `hotloop-edge`.
 
 ## Prüfen
 
