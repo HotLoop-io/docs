@@ -810,11 +810,7 @@ different sets of alarms, nothing requires them to agree.
 
 ## What it is not
 
-**Not a live-reload of the channels.** Channels are read once, from
-configuration, at process start, the same as `EdgePublishConfig` and
-`FleetConfig`. Changing `HOTLOOP_NOTIFY_*` needs a restart to take effect, there is no API to add or remove a channel at runtime in this MVP. The
-escalation policy is the exception: who is told next, and when, is data you edit
-and it takes effect when you save it (see "Escalation").
+**Channels saved in Settings apply at once.** An admin who saves a destination under Settings rebuilds the alarm channels in place, so the next alarm uses the new target with no restart. `HOTLOOP_NOTIFY_*` seeds those channels at startup, and what is saved in Settings wins. Changing an environment variable still needs a restart. Turning notifications on after a start with `HOTLOOP_NOTIFY_ENABLED` false also needs a restart, because the dispatcher is built only when notifications were on at start. The edge publisher's destination applies on restart, because it owns a queue file and a Sparkplug node. The escalation policy is data you edit, and it takes effect when you save it (see "Escalation").
 
 **Not a table of its own.** Every notification attempt, success or
 failure, is written through `runtime.Manager.Event`, the same generic

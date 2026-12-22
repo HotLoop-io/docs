@@ -109,4 +109,4 @@ The application can't enforce everything, and it's better to say so than to let 
 
 - **It isn't an interlock.** A trip that protects people or the plant belongs in the PLC, hard-wired where it has to be, not in anything that runs on a network.
 - **It doesn't police your broker.** If you push node commands to edge relays over MQTT, the broker's own access control has to restrict who can publish them to the Gateway's credentials.
-- **The OPC UA server can't write at all.** It's read-only, with no write handler and no setting that adds one, so the SCADA reading it can't command anything through it.
+- **The OPC UA server writes through Safe writes.** A signed-in user with `values.write` writes a tag marked writable, and `safety.allowWrites` still has to be on. An anonymous session stays read-only. [Writing a tag](/edge/opc-ua-server/#writing-a-tag) has the status codes.

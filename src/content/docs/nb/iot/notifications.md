@@ -404,7 +404,7 @@ Hver kanal har sin egen `MinPriority`, den minst alvorlige alarmprioriteten den 
 
 ## Hva det ikke er
 
-**Ikke en live-omlasting av kanalene.** Kanalene leses én gang, fra konfigurasjonen, ved prosessoppstart, på samme måte som `EdgePublishConfig` og `FleetConfig`. Å endre `HOTLOOP_NOTIFY_*` krever en omstart for å tre i kraft, og det finnes ikke noe API for å legge til eller fjerne en kanal under kjøring i denne MVP-en. Eskaleringspolicyen er unntaket: Hvem som varsles neste gang, og når, er data du redigerer, og det trer i kraft når du lagrer (se "Eskalering").
+**Kanaler lagret i Innstillinger gjelder med en gang.** En administrator som lagrer et mål under Innstillinger, bygger alarmkanalene på nytt på stedet, så neste alarm bruker det nye målet uten omstart. `HOTLOOP_NOTIFY_*` sår disse kanalene ved oppstart, og det som er lagret i Innstillinger vinner. Å endre en miljøvariabel krever fortsatt en omstart. Å slå på varsler etter en start med `HOTLOOP_NOTIFY_ENABLED` usann krever også en omstart, fordi dispatchereren bare bygges når varsler var på ved start. Edge-publiseringens mål gjelder ved omstart, fordi det eier en køfil og en Sparkplug-node. Eskaleringspolicyen er data du redigerer, og den trer i kraft når du lagrer (se "Eskalering").
 
 **Ikke en egen tabell.** Hvert varselforsøk, vellykket eller ikke, skrives gjennom `runtime.Manager.Event`, den samme generiske revisjonshendelsesmekanismen hver alarm- og flåtehandling allerede logger gjennom. Det var ikke behov for å finne på en egen `notifications`-tabell for en funksjon av denne størrelsen; systemloggen svarer allerede på "ble et varsel sendt, og virket det".
 

@@ -257,4 +257,4 @@ extraEnv:
 
 `statusUrl` 是可选的。没有它，Gateway 通过出生和死亡消息得知在线和离线。有了它，Gateway 还会轮询中继的 `/status` 以获取队列深度和设备数量，而它无法连到的中继会显示为不可达，绝不会显示成健康的零。上面的 Quadlet unit 只在 `127.0.0.1` 上发布 8081，所以另一台机器上的 Gateway 无法访问 `/status`，除非您修改 `PublishPort=`，而那样做之后，该网络上的任何人也都能访问。
 
-从此 Gateway 跟踪该中继，并可以向它发送 `POST /api/fleet/{id}/rebirth`、`POST /api/fleet/{id}/restart`、`POST /api/fleet/{id}/update` 或 `POST /api/fleet/{id}/config`。最后一个就是推送，从 4.17.0 起生效，在 4.16.0 上从未生效，并自 4.18.10 起实时应用。`DELETE /api/fleet/{id}/config` 清除一次推送，中继立即回到它的本地文件。这一切都只通过 API：Gateway 的界面里没有设备群页面。在依赖其中任何一项之前，请锁紧代理的 ACL，使只有 Gateway 能发布命令和设备文件。[概览](/zh-hans/relay/overview/#谁能指挥它)说明了原因。
+从此 Gateway 跟踪该中继，并可以向它发送 `POST /api/fleet/{id}/rebirth`、`POST /api/fleet/{id}/restart`、`POST /api/fleet/{id}/update` 或 `POST /api/fleet/{id}/config`。最后一个就是推送，从 4.17.0 起生效，在 4.16.0 上从未生效，并自 4.18.10 起实时应用。`DELETE /api/fleet/{id}/config` 清除一次推送，中继立即回到它的本地文件。这一切都通过 API 和 MCP：Gateway 的界面里没有设备群页面。在依赖其中任何一项之前，请锁紧代理的 ACL，使只有 Gateway 能发布命令和设备文件。[概览](/zh-hans/relay/overview/#谁能指挥它)说明了原因。

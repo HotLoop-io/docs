@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Edge {{hotloop}} 導入"
-description: "HotLoop Edge を Helm で k3s に、または Podman Quadlet で産業用 PC にインストールし、OPC UA サーバーと Sparkplug 発行を有効にします。"
+description: "HotLoop Edge を Helm で k3s に、または Podman Quadlet で産業用 PC にインストールします。OPC UA サーバーと Sparkplug 発行は最初の起動からオンです。"
 sidebar:
   label: "インストール"
 ---
@@ -40,7 +40,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 どちらもインストール直後からオンで、それぞれ必要なものが揃うまで待機するため、インストールや起動を妨げません。どちらかを`false`にすると、リスナー、Service、ボリューム、Ingressは作られません。
 
-**OPC UAサーバー**はオン（`opcuaServer.enabled`）で、ポート4840、認証オン、管理者が設定で確認できる自動生成の`opcua-reader`ログイン付きです。証明書が一致するように、`opcuaServer.endpointHost`にはクライアントが機器に接続する名前を設定してください。[OPC UAサーバー](/ja/edge/opc-ua-server/)にセキュリティモデルがあり、読み取り専用です。
+**OPC UAサーバー**はオン（`opcuaServer.enabled`）で、ポート4840、認証オン、管理者が設定で確認できる自動生成の`opcua-reader`ログイン付きです。証明書が一致するように、`opcuaServer.endpointHost`にはクライアントが機器に接続する名前を設定してください。[OPC UAサーバー](/ja/edge/opc-ua-server/)にセキュリティモデルがあり、クライアントは Safe writes で武装したタグを書き込めます。
 
 **ボックスの状態とホストのマウント。** チャートの OPC UA サーバーは、EmberNet ダッシュボード向けにこのボックス自身の状態(CPU、メモリ、ディスク、エージェントがファイルを書き込む場合はリアルタイムジッター)も提供し、ダッシュボード用にタグと値だけを読めるログインを作ります。これは既定で有効です。チャートはホストのルートを `/host` に、`/proc` を `/host/proc` に、どちらも読み取り専用でマウントし、権限は追加しません。制限付き Pod Security プロファイルを適用するクラスターは hostPath を拒否するため、そこでは、デバイスもマウントも不要なら `opcuaServer.dashboard.boxHealth.enabled: false` を、デバイスは残しつつディスクと CPU の値を不良として表示し何をマウントすべきか示すなら `opcuaServer.dashboard.boxHealth.hostMount: false` を設定します。残りは [OPC UA サーバー](/ja/edge/opc-ua-server/#embernet-ダッシュボード向けのボックスの状態)にあります。
 

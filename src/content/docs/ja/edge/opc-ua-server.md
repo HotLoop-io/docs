@@ -1,6 +1,6 @@
 ---
 title: "OPC UA サーバー"
-description: "設定済みのデバイスとタグを読み取り専用の OPC UA アドレス空間として公開します。今お使いの SCADA が、新しいドライバーなしですべてのタグを見られます。"
+description: "設定済みのデバイスとタグを OPC UA アドレス空間として公開します。今お使いの SCADA がすべてのタグを見て、Safe writes で武装したタグを書き込めます。"
 ---
 
 HotLoop の OPC UA サーバーは 4.13.0 から、Gateway に設定されたデバイスとタグを OPC UA のアドレス空間として公開します。サードパーティの OPC UA クライアント、SCADA パッケージ、HMI、ヒストリアン、UaExpert のようなテストツールが、相手側のために HotLoop ドライバーを書かなくても、Gateway のライブのタグを読み取れます。

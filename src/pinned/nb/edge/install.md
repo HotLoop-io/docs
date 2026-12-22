@@ -1,6 +1,6 @@
 ---
 title: "Installere HotLoop Edge {{hotloop}}"
-description: "Installer HotLoop Edge på k3s med Helm eller på en industri-PC med Podman Quadlet, og slå så på OPC UA-serveren og Sparkplug-publiseringen."
+description: "Installer HotLoop Edge på k3s med Helm eller på en industri-PC med Podman Quadlet. OPC UA-serveren og Sparkplug-publiseringen er på fra første start."
 sidebar:
   label: "Installasjon"
 ---
@@ -40,7 +40,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 Begge er på fra første installasjon, og hver hviler til den har det den trenger, så ingen av dem stopper installasjonen eller starten. Sett en av dem til `false`, og den lager ingen listener, Service, volum eller Ingress.
 
-**OPC UA-serveren** er på (`opcuaServer.enabled`), på port 4840, med autentisering på og en generert `opcua-reader`-pålogging som en administrator ser under Innstillinger. Sett `opcuaServer.endpointHost` til navnet en klient når maskinen på, slik at sertifikatet stemmer. [OPC UA-serveren](/nb/edge/opc-ua-server/) har sikkerhetsmodellen, og den er skrivebeskyttet.
+**OPC UA-serveren** er på (`opcuaServer.enabled`), på port 4840, med autentisering på og en generert `opcua-reader`-pålogging som en administrator ser under Innstillinger. Sett `opcuaServer.endpointHost` til navnet en klient når maskinen på, slik at sertifikatet stemmer. [OPC UA-serveren](/nb/edge/opc-ua-server/) har sikkerhetsmodellen, og en klient skriver en armert tag gjennom Safe writes.
 
 **Boksens helse og vertsmonteringen.** OPC UA-serveren i chartet leverer også helsen til denne boksen (CPU, minne, disk og sanntidsjitter når en agent skriver filen) til EmberNet-dashbordet, og lager en innlogging for dashbordet som kan lese tags og verdier og ingenting annet. Det er på som standard: chartet monterer vertens rot på `/host` og dens `/proc` på `/host/proc`, begge skrivebeskyttet, og legger ikke til noen rettigheter. Et cluster som håndhever den begrensede Pod Security-profilen avviser en hostPath, og der setter du `opcuaServer.dashboard.boxHealth.enabled: false` for ingen enhet og ingen monteringer, eller `opcuaServer.dashboard.boxHealth.hostMount: false` for å beholde enheten, med disk- og CPU-avlesningen merket som dårlig og med beskjed om hva som må monteres. [OPC UA-serveren](/nb/edge/opc-ua-server/#maskinhelse-for-embernet-dashbordet) har resten.
 

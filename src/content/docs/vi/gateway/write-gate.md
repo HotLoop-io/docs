@@ -109,4 +109,4 @@ Trên cổng, `safety.confirmWrites` (mặc định bật) khiến màn hình xi
 
 - **Nó không phải khóa liên động.** Một ngắt bảo vệ con người hoặc nhà máy thuộc về PLC, đấu dây cứng ở nơi cần thiết, không thuộc về thứ gì chạy trên mạng.
 - **Nó không giám sát broker của bạn.** Nếu bạn đẩy lệnh nút tới edge relay qua MQTT, kiểm soát truy cập của chính broker phải giới hạn ai được phát hành chúng ở thông tin xác thực của Gateway.
-- **Máy chủ OPC UA hoàn toàn không thể ghi.** Nó chỉ đọc, không có bộ xử lý ghi và không có thiết lập nào thêm vào, nên SCADA đọc nó không thể ra lệnh gì qua nó.
+- **Máy chủ OPC UA ghi qua Safe writes.** Người dùng đã đăng nhập với `values.write` ghi một tag được đánh dấu ghi được, và `safety.allowWrites` vẫn phải bật. Phiên ẩn danh vẫn chỉ đọc. [Ghi một tag](/vi/edge/opc-ua-server/#ghi-một-tag) có các mã trạng thái.
