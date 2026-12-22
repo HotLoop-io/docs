@@ -19,7 +19,7 @@ editUrl: false
 
 | Μέρος | Τι είναι | Πού βρίσκεται |
 |---|---|---|
-| Το chart `hotloop-codesys` | Ένα περίβλημα γύρω από το `hotloop-edge` με προεπιλογές για runtime σε κόμβο: SQLite, ένα replica, και απενεργοποιημένα όσα δεν χρειάζονται δίπλα σε PLC. Κάθε διόρθωση των charts του HotLoop το φτάνει. | `https://hotloop.io/hotloop-codesys/` |
+| Το chart `hotloop-codesys` | Ένα περίβλημα γύρω από το `hotloop-edge` με προεπιλογές για runtime σε κόμβο: SQLite, ένα replica, και ενεργοποιημένη κάθε λειτουργία του HotLoop Edge. Κάθε διόρθωση των charts του HotLoop το φτάνει. | `https://hotloop.io/hotloop-codesys/` |
 | Ο provisioner | Ένα στατικό δυαδικό Go που εφαρμόζει ένα προφίλ στο HotLoop και το κρατά σωστό. Δεν κρατά κανένα προφίλ. | `ghcr.io/hotloop-io/hotloop-provision` |
 | Ένα προφίλ | Ένα αρχείο JSON: η συσκευή, οι μεταβλητές που θα κρατηθούν, οι συναγερμοί και μία οθόνη. Η μοναδική είσοδος που δίνετε. | Ένα Secret στο namespace της εγκατάστασης, [περιγράφεται εδώ](/el/codesys/profile/) |
 

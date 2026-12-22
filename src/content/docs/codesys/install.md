@@ -49,7 +49,7 @@ HotLoop's OPC UA PubSub listeners bind a UDP port exclusively, so two listeners 
 3. It looks again every five minutes and keeps the device right as the PLC's program changes. Variables a profile lists that the PLC now has are added, and one the PLC no longer has reads bad with the server's reason.
 4. Both pods tolerate `node.kubernetes.io/unreachable` and `not-ready` with no `tolerationSeconds`, so a node that loses its control plane keeps them. The chart carries this itself and does not depend on the cluster's setting.
 
-The OPC UA server, the embedded broker, edge publishing, and backups are off, because none of them is wanted beside a runtime. Turn one on through the `hotloop-edge` values if you want it.
+The OPC UA server, the embedded broker, edge publishing with store and forward, and backups are all on from the first start, so every HotLoop Edge feature is there beside the runtime. Change any of them through the `hotloop-edge` values.
 
 ## Check it
 

@@ -19,7 +19,7 @@ HotLoop 제품 여덟 가지 중 하나이며 자체 릴리스 라인이 있습�
 
 | 부분 | 무엇인가 | 위치 |
 |---|---|---|
-| 차트 `hotloop-codesys` | 노드의 런타임을 위한 기본값을 갖춘 `hotloop-edge` 래퍼: SQLite, 레플리카 하나, PLC 옆에서 필요 없는 것은 끔. HotLoop 차트의 모든 수정이 여기에도 반영됩니다. | `https://hotloop.io/hotloop-codesys/` |
+| 차트 `hotloop-codesys` | 노드의 런타임을 위한 기본값을 갖춘 `hotloop-edge` 래퍼: SQLite, 레플리카 하나, HotLoop Edge의 모든 기능은 켬. HotLoop 차트의 모든 수정이 여기에도 반영됩니다. | `https://hotloop.io/hotloop-codesys/` |
 | 프로비저너 | 프로필을 HotLoop에 적용하고 올바르게 유지하는 정적 Go 바이너리 하나. 프로필은 보관하지 않습니다. | `ghcr.io/hotloop-io/hotloop-provision` |
 | 프로필 | JSON 파일 하나: 장치, 보관할 변수, 알람, 화면 하나. 사용자가 주는 유일한 입력. | 설치의 네임스페이스에 있는 Secret, [여기에 설명](/ko/codesys/profile/) |
 

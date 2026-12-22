@@ -19,7 +19,7 @@ C'est un vrai essai : l'interface par défaut de HotLoop lisant un runtime CODES
 
 | Partie | Ce que c'est | Où elle se trouve |
 |---|---|---|
-| Le chart, `hotloop-codesys` | Une enveloppe autour de `hotloop-edge` avec des valeurs par défaut pour un runtime sur un nœud : SQLite, un réplica, et ce dont on n'a pas besoin à côté d'un automate désactivé. Chaque correctif des charts HotLoop lui parvient. | `https://hotloop.io/hotloop-codesys/` |
+| Le chart, `hotloop-codesys` | Une enveloppe autour de `hotloop-edge` avec des valeurs par défaut pour un runtime sur un nœud : SQLite, un réplica, et chaque fonction de HotLoop Edge activée. Chaque correctif des charts HotLoop lui parvient. | `https://hotloop.io/hotloop-codesys/` |
 | Le provisioner | Un seul binaire Go statique qui applique un profil à HotLoop et le maintient correct. Il ne détient aucun profil. | `ghcr.io/hotloop-io/hotloop-provision` |
 | Un profil | Un fichier JSON : l'appareil, les variables à conserver, les alarmes et un écran. La seule entrée que vous fournissez. | Un Secret dans le namespace de l'installation, [décrit ici](/fr/codesys/profile/) |
 

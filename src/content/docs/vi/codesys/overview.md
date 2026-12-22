@@ -19,7 +19,7 @@ HotLoop for CODESYS là HotLoop chạy trên cùng một nút với runtime CODE
 
 | Phần | Là gì | Nằm ở đâu |
 |---|---|---|
-| Chart `hotloop-codesys` | Lớp bọc quanh `hotloop-edge` với mặc định cho runtime trên một nút: SQLite, một replica và tắt những phần không cần bên cạnh PLC. Mọi bản sửa chart của HotLoop đều đến được đây. | `https://hotloop.io/hotloop-codesys/` |
+| Chart `hotloop-codesys` | Lớp bọc quanh `hotloop-edge` với mặc định cho runtime trên một nút: SQLite, một replica và bật mọi tính năng của HotLoop Edge. Mọi bản sửa chart của HotLoop đều đến được đây. | `https://hotloop.io/hotloop-codesys/` |
 | Provisioner | Một tệp nhị phân Go tĩnh áp hồ sơ vào HotLoop và giữ cho nó đúng. Nó không giữ hồ sơ nào. | `ghcr.io/hotloop-io/hotloop-provision` |
 | Hồ sơ | Một tệp JSON: thiết bị, các biến cần giữ, các cảnh báo và một màn hình. Đầu vào duy nhất bạn cung cấp. | Một Secret trong namespace của bản cài, [mô tả tại đây](/vi/codesys/profile/) |
 

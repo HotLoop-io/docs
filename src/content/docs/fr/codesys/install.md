@@ -49,7 +49,7 @@ Les écouteurs OPC UA PubSub de HotLoop se lient à un port UDP de façon exclus
 3. Il regarde de nouveau toutes les cinq minutes et garde l'appareil à jour à mesure que le programme de l'automate change. Les variables qu'un profil liste et que l'automate a désormais sont ajoutées, et celle que l'automate n'a plus se lit comme mauvaise avec la raison du serveur.
 4. Les deux pods tolèrent `node.kubernetes.io/unreachable` et `not-ready` sans `tolerationSeconds`, de sorte qu'un nœud qui perd son plan de contrôle les garde. Le chart le porte lui-même et ne dépend pas du réglage du cluster.
 
-Le serveur OPC UA, le broker intégré, la publication en edge et les sauvegardes sont désactivés, car aucun n'est souhaité à côté d'un runtime. Activez-en un par les values de `hotloop-edge` si vous le voulez.
+Le serveur OPC UA, le broker intégré, la publication en edge avec stockage et retransmission et les sauvegardes sont activés dès le premier démarrage, si bien que chaque fonction de HotLoop Edge est là à côté du runtime. Modifiez-en une par les values de `hotloop-edge`.
 
 ## Vérifiez-le
 

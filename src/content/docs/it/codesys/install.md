@@ -49,7 +49,7 @@ I listener OPC UA PubSub di HotLoop si legano a una porta UDP in modo esclusivo,
 3. Controlla di nuovo ogni cinque minuti e mantiene il dispositivo allineato mentre il programma del PLC cambia. Le variabili che un profilo elenca e che il PLC ora ha vengono aggiunte, e una che il PLC non ha più viene letta come non valida con il motivo del server.
 4. Entrambi i pod tollerano `node.kubernetes.io/unreachable` e `not-ready` senza `tolerationSeconds`, così un nodo che perde il suo piano di controllo li mantiene. Il chart lo porta con sé e non dipende dall'impostazione del cluster.
 
-Il server OPC UA, il broker integrato, la pubblicazione sull'edge e i backup sono disattivati, perché nessuno è voluto accanto a un runtime. Se ne vuole attivare uno, lo si fa dai values di `hotloop-edge`.
+Il server OPC UA, il broker integrato, la pubblicazione sull'edge con store and forward e i backup sono attivi dal primo avvio, così ogni funzione di HotLoop Edge è presente accanto al runtime. Si modifica ciascuno dai values di `hotloop-edge`.
 
 ## Verificarlo
 

@@ -19,7 +19,7 @@ HotLoop for CODESYS वह HotLoop है जो CODESYS रनटाइम व�
 
 | हिस्सा | यह क्या है | कहाँ रहता है |
 |---|---|---|
-| चार्ट `hotloop-codesys` | नोड पर रनटाइम के लिए डिफ़ॉल्ट वाला `hotloop-edge` का रैपर: SQLite, एक रेप्लिका, और जो PLC के बगल में नहीं चाहिए वह बंद। HotLoop चार्ट की हर फ़िक्स इस तक पहुँचती है। | `https://hotloop.io/hotloop-codesys/` |
+| चार्ट `hotloop-codesys` | नोड पर रनटाइम के लिए डिफ़ॉल्ट वाला `hotloop-edge` का रैपर: SQLite, एक रेप्लिका, और HotLoop Edge की हर सुविधा चालू। HotLoop चार्ट की हर फ़िक्स इस तक पहुँचती है। | `https://hotloop.io/hotloop-codesys/` |
 | प्रोविज़नर | एक स्टैटिक Go बाइनरी जो प्रोफ़ाइल को HotLoop पर लागू करती है और उसे सही रखती है। इसके पास कोई प्रोफ़ाइल नहीं रहती। | `ghcr.io/hotloop-io/hotloop-provision` |
 | प्रोफ़ाइल | एक JSON फ़ाइल: डिवाइस, रखे जाने वाले वेरिएबल, अलार्म और एक स्क्रीन। वह एकमात्र इनपुट जो आप देते हैं। | इंस्टॉल के नेमस्पेस में एक Secret, [यहाँ वर्णित](/hi/codesys/profile/) |
 

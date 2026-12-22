@@ -18,7 +18,7 @@ That is a real run: HotLoop's default interface reading a CODESYS Control for Li
 
 | Part | What it is | Where it lives |
 |---|---|---|
-| The chart, `hotloop-codesys` | A wrapper around `hotloop-edge` with defaults for a runtime on a node: SQLite, one replica, and the parts you don't need beside a PLC switched off. Every HotLoop chart fix reaches it. | `{{codesysChartRepo}}` |
+| The chart, `hotloop-codesys` | A wrapper around `hotloop-edge` with defaults for a runtime on a node: SQLite, one replica, and every HotLoop Edge feature switched on. Every HotLoop chart fix reaches it. | `{{codesysChartRepo}}` |
 | The provisioner | One static Go binary that applies a profile to HotLoop and keeps it right. It holds no profile. | `ghcr.io/hotloop-io/hotloop-provision` |
 | A profile | One JSON file: the device, the variables to keep, the alarms, and one screen. The one input you give. | A Secret in the install's namespace, [described here](/codesys/profile/) |
 
