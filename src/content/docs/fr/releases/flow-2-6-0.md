@@ -16,7 +16,7 @@ Nous l'avons ajouté parce qu'une liaison qui abandonne le plus ancien n'a pas r
 ## Ce qui a changé
 
 - Le texte de licence livré dans l'image écrit EmberNet comme le fait la copie canonique. Trois lignes, orthographe seulement.
-- Les images du README sont de simples images, claire puis sombre, donc elles s'affichent sur docs.hotloop.io.
+- Les images du README sont de simples images, claire puis sombre, donc elles s'affichent sur hotloop.io/docs.
 
 ## Nouveaux réglages
 

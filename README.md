@@ -1,11 +1,12 @@
-# docs.hotloop.io
+# hotloop.io/docs
 
-Source for [docs.hotloop.io](https://docs.hotloop.io), the documentation for every HotLoop product, built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build) and published to GitHub Pages on every push to `main`.
+Source for [hotloop.io/docs](https://hotloop.io/docs/), the documentation for every HotLoop product, built with [Astro](https://astro.build) and [Starlight](https://starlight.astro.build). The canonical URLs are `https://hotloop.io/docs/`. The Astro `base` is `/docs`, so every page, asset, canonical, hreflang and sitemap URL carries that prefix. `npm run pack` copies `dist/` into `pages/docs` so a site root can serve the build at `/docs/`. GitHub Pages still publishes that packed tree on every push to `main`. While `public/CNAME` stays `docs.hotloop.io`, Pages answers at `https://docs.hotloop.io/docs/`. The companion site [HotLoop-io/HotLoop-io.github.io](https://github.com/HotLoop-io/HotLoop-io.github.io) serves `/docs/` on hotloop.io. After that cutover, `https://docs.hotloop.io/*` redirects to `https://hotloop.io/docs/*`.
 
 ```
 npm install
-npm run dev       # http://localhost:4321
+npm run dev       # http://localhost:4321/docs/
 npm run build     # builds to dist/, then audits it
+npm run pack      # copies dist/ into pages/docs for a site root
 ```
 
 Node 22.12 or newer is required, and `.nvmrc` pins the version the build uses.

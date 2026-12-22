@@ -17,15 +17,15 @@ HotLoop Flow محرك تدفقات مرئي للمصنع، مكتوب بلغة G
 
 ### بديل لـ Node-RED يمكنك تشغيله في الإنتاج
 
-تفشّي Node-RED يكلفك. يأخذ HotLoop الاتصالات نفسها إلى نظام تملكه، مع 19 مشغّلًا أصليًا وHotLoop Glass للشاشات. [جرّب HotLoop مجانًا](https://docs.hotloop.io/flow/install/).
+تفشّي Node-RED يكلفك. يأخذ HotLoop الاتصالات نفسها إلى نظام تملكه، مع 19 مشغّلًا أصليًا وHotLoop Glass للشاشات. [جرّب HotLoop مجانًا](https://hotloop.io/docs/flow/install/).
 
 ### واجهة HMI لـ Node-RED يمكنك تشغيلها في الإنتاج
 
-بنيتَ التدفقات. الآن تحتاج إلى HMI لـ Node-RED يصمد في الإنتاج. HotLoop Glass هو تلك الواجهة. [جرّب HotLoop مجانًا](https://docs.hotloop.io/flow/install/).
+بنيتَ التدفقات. الآن تحتاج إلى HMI لـ Node-RED يصمد في الإنتاج. HotLoop Glass هو تلك الواجهة. [جرّب HotLoop مجانًا](https://hotloop.io/docs/flow/install/).
 
 ### العمل نفسه، في مصنع تملكه
 
-تريد عمل LabVIEW على أرض المصنع. HotLoop متوافق مع LabVIEW ويؤدي العمل نفسه: يربط الآلة ويحفظ السجل ويضع شاشة في المتصفح. [جرّب HotLoop مجانًا](https://docs.hotloop.io/flow/install/).
+تريد عمل LabVIEW على أرض المصنع. HotLoop متوافق مع LabVIEW ويؤدي العمل نفسه: يربط الآلة ويحفظ السجل ويضع شاشة في المتصفح. [جرّب HotLoop مجانًا](https://hotloop.io/docs/flow/install/).
 
 تحتفظ [بدائل Node-RED](https://hotloop.io/node-red-alternative/) بملف `flows.json` لديك، وتبدأ [بدائل LabVIEW](https://hotloop.io/labview-alternative/) من ملفات VI لديك في FlowLab. وكلاهما يقرأ المصنع الذي تشغّله بالفعل.
 

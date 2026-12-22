@@ -15,15 +15,15 @@ HotLoop Flow là công cụ luồng trực quan cho nhà máy, viết bằng Go.
 
 ### Một giải pháp thay thế Node-RED bạn có thể đưa vào vận hành
 
-Node-RED mọc lan tràn đang tốn kém của bạn. HotLoop đưa chính các kết nối đó vào một hệ thống bạn sở hữu, với 19 driver gốc và HotLoop Glass cho các màn hình. [Dùng thử HotLoop miễn phí](https://docs.hotloop.io/flow/install/).
+Node-RED mọc lan tràn đang tốn kém của bạn. HotLoop đưa chính các kết nối đó vào một hệ thống bạn sở hữu, với 19 driver gốc và HotLoop Glass cho các màn hình. [Dùng thử HotLoop miễn phí](https://hotloop.io/docs/flow/install/).
 
 ### HMI Node-RED bạn có thể đưa vào vận hành
 
-Bạn đã xây các luồng. Giờ bạn cần một HMI Node-RED chịu được môi trường sản xuất. HotLoop Glass chính là HMI đó. [Dùng thử HotLoop miễn phí](https://docs.hotloop.io/flow/install/).
+Bạn đã xây các luồng. Giờ bạn cần một HMI Node-RED chịu được môi trường sản xuất. HotLoop Glass chính là HMI đó. [Dùng thử HotLoop miễn phí](https://hotloop.io/docs/flow/install/).
 
 ### Cùng một việc, trên nhà máy của chính bạn
 
-Bạn muốn công việc của LabVIEW trên sàn nhà máy. HotLoop tương thích với LabVIEW và làm đúng việc đó: kết nối máy, lưu lịch sử và đưa một màn hình lên trình duyệt. [Dùng thử HotLoop miễn phí](https://docs.hotloop.io/flow/install/).
+Bạn muốn công việc của LabVIEW trên sàn nhà máy. HotLoop tương thích với LabVIEW và làm đúng việc đó: kết nối máy, lưu lịch sử và đưa một màn hình lên trình duyệt. [Dùng thử HotLoop miễn phí](https://hotloop.io/docs/flow/install/).
 
 [Giải pháp thay thế Node-RED](https://hotloop.io/node-red-alternative/) giữ nguyên `flows.json` của bạn, còn [giải pháp thay thế LabVIEW](https://hotloop.io/labview-alternative/) bắt đầu từ các VI của bạn trong FlowLab. Cả hai đều đọc nhà máy bạn đang vận hành.
 

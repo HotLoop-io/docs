@@ -16,7 +16,7 @@ Wir haben es eingebaut, weil eine Drop-Oldest-Verbindung bei einigen Tausend Tes
 ## Was sich geändert hat
 
 - Der im Image mitgelieferte Lizenztext schreibt EmberNet so, wie es die kanonische Kopie tut. Drei Zeilen, nur Schreibweise.
-- Die Bilder der README sind schlichte Bilder, erst hell, dann dunkel, sodass sie auf docs.hotloop.io erscheinen.
+- Die Bilder der README sind schlichte Bilder, erst hell, dann dunkel, sodass sie auf hotloop.io/docs erscheinen.
 
 ## Neue Einstellungen
 

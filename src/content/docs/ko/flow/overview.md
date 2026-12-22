@@ -17,15 +17,15 @@ HotLoop Flow는 Go로 작성된 생산 현장용 시각적 플로 엔진입니�
 
 ### 현장에 투입할 수 있는 Node-RED 대안
 
-Node-RED가 마구 늘어나는 것이 비용이 되고 있습니다. HotLoop은 같은 연결을 여러분이 소유하는 시스템으로 옮기며, 네이티브 드라이버 19개와 화면용 HotLoop Glass를 갖추고 있습니다. [HotLoop 무료로 사용해 보기](https://docs.hotloop.io/flow/install/).
+Node-RED가 마구 늘어나는 것이 비용이 되고 있습니다. HotLoop은 같은 연결을 여러분이 소유하는 시스템으로 옮기며, 네이티브 드라이버 19개와 화면용 HotLoop Glass를 갖추고 있습니다. [HotLoop 무료로 사용해 보기](https://hotloop.io/docs/flow/install/).
 
 ### 현장에 투입할 수 있는 Node-RED HMI
 
-플로는 만들었습니다. 이제 운영 환경에서 버티는 Node-RED HMI가 필요합니다. HotLoop Glass가 그 HMI입니다. [HotLoop 무료로 사용해 보기](https://docs.hotloop.io/flow/install/).
+플로는 만들었습니다. 이제 운영 환경에서 버티는 Node-RED HMI가 필요합니다. HotLoop Glass가 그 HMI입니다. [HotLoop 무료로 사용해 보기](https://hotloop.io/docs/flow/install/).
 
 ### 같은 일을, 여러분이 소유한 플랜트에서
 
-공장에서 LabVIEW가 하던 일을 원하십니다. HotLoop은 LabVIEW와 호환되며 같은 일을 합니다. 설비를 연결하고, 이력을 보관하고, 브라우저에 화면을 띄웁니다. [HotLoop 무료로 사용해 보기](https://docs.hotloop.io/flow/install/).
+공장에서 LabVIEW가 하던 일을 원하십니다. HotLoop은 LabVIEW와 호환되며 같은 일을 합니다. 설비를 연결하고, 이력을 보관하고, 브라우저에 화면을 띄웁니다. [HotLoop 무료로 사용해 보기](https://hotloop.io/docs/flow/install/).
 
 [Node-RED 대안](https://hotloop.io/node-red-alternative/)은 `flows.json`을 그대로 쓰고, [LabVIEW 대안](https://hotloop.io/labview-alternative/)은 FlowLab에서 VI로 시작합니다. 둘 다 이미 운영 중인 플랜트를 읽습니다.
 

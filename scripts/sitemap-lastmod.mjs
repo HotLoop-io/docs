@@ -32,7 +32,7 @@ let xml = readFileSync(sitemapPath, 'utf8');
 const stamps = new Map();
 const missing = [];
 for (const m of xml.matchAll(/<url>\s*<loc>([^<]+)<\/loc>/g)) {
-  const path = new URL(m[1]).pathname.replace(/^\/|\/$/g, '');
+  const path = new URL(m[1]).pathname.replace(/^\/docs\/?/, '').replace(/^\/|\/$/g, '');
   const base = path ? `src/content/docs/${path}` : 'src/content/docs/index';
   const hit = [`${base}.md`, `${base}.mdx`, `${base}/index.md`, `${base}/index.mdx`].find((f) => dates[f]);
   hit ? stamps.set(m[1], dates[hit]) : missing.push(m[1]);

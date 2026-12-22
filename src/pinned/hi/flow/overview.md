@@ -15,15 +15,15 @@ HotLoop Flow प्लांट के लिए एक विज़ुअल �
 
 ### Node-RED का विकल्प जिसे आप प्रोडक्शन में लगा सकते हैं
 
-Node-RED का बेतहाशा फैलाव आपको महँगा पड़ रहा है। HotLoop वही कनेक्शन एक ऐसे सिस्टम में ले आता है जो आपका अपना है, 19 नेटिव ड्राइवर और स्क्रीन के लिए HotLoop Glass के साथ। [HotLoop मुफ़्त आज़माएँ](https://docs.hotloop.io/flow/install/)।
+Node-RED का बेतहाशा फैलाव आपको महँगा पड़ रहा है। HotLoop वही कनेक्शन एक ऐसे सिस्टम में ले आता है जो आपका अपना है, 19 नेटिव ड्राइवर और स्क्रीन के लिए HotLoop Glass के साथ। [HotLoop मुफ़्त आज़माएँ](https://hotloop.io/docs/flow/install/)।
 
 ### Node-RED HMI जिसे आप प्रोडक्शन में लगा सकते हैं
 
-फ़्लो आपने बना लिए। अब आपको ऐसा Node-RED HMI चाहिए जो प्रोडक्शन में टिके। HotLoop Glass वही HMI है। [HotLoop मुफ़्त आज़माएँ](https://docs.hotloop.io/flow/install/)।
+फ़्लो आपने बना लिए। अब आपको ऐसा Node-RED HMI चाहिए जो प्रोडक्शन में टिके। HotLoop Glass वही HMI है। [HotLoop मुफ़्त आज़माएँ](https://hotloop.io/docs/flow/install/)।
 
 ### वही काम, आपके अपने प्लांट पर
 
-आप प्लांट फ़्लोर पर LabVIEW वाला काम चाहते हैं। HotLoop LabVIEW के साथ संगत है और वही काम करता है: मशीन को जोड़ना, हिस्ट्री रखना और ब्राउज़र में स्क्रीन देना। [HotLoop मुफ़्त आज़माएँ](https://docs.hotloop.io/flow/install/)।
+आप प्लांट फ़्लोर पर LabVIEW वाला काम चाहते हैं। HotLoop LabVIEW के साथ संगत है और वही काम करता है: मशीन को जोड़ना, हिस्ट्री रखना और ब्राउज़र में स्क्रीन देना। [HotLoop मुफ़्त आज़माएँ](https://hotloop.io/docs/flow/install/)।
 
 [Node-RED के विकल्प](https://hotloop.io/node-red-alternative/) आपकी `flows.json` रखते हैं, और [LabVIEW के विकल्प](https://hotloop.io/labview-alternative/) FlowLab में आपके VI से शुरू होते हैं। दोनों वही प्लांट पढ़ते हैं जो आप पहले से चला रहे हैं।
 

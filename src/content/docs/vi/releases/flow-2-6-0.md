@@ -16,7 +16,7 @@ Chúng tôi thêm nó vì một dây bỏ cái cũ nhất đã không xả hết
 ## Có gì thay đổi
 
 - Văn bản giấy phép đi kèm trong image viết EmberNet đúng như bản chuẩn. Ba dòng, chỉ chính tả.
-- Các hình trong README là ảnh thường, sáng rồi tối, nên hiển thị được trên docs.hotloop.io.
+- Các hình trong README là ảnh thường, sáng rồi tối, nên hiển thị được trên hotloop.io/docs.
 
 ## Cài đặt mới
 
