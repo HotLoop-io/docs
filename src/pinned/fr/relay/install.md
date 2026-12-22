@@ -14,7 +14,7 @@ Deux méthodes prises en charge, toutes deux en conteneurs, toutes deux démarra
 Quelle que soit la méthode, le relay a besoin de deux choses : un broker sur lequel publier et un identifiant de groupe Sparkplug. L'image se télécharge sans connexion.
 
 :::note[Si vous venez de la 4.17.0 ou de la 4.16.0]
-À partir de la 4.17.0, mettez le chart à niveau avec `--reset-then-reuse-values`, et les utilisateurs de Quadlet prennent le nouveau `relay.container`, qui suit `:stable` au lieu de figer la 4.17.0. [Mise à niveau depuis la 4.17.0](/fr/gateway/upgrading/#le-relay-et-quadlet) contient la partie du relay. Le relay de la 4.16.0 ne pouvait recevoir un fichier d'appareils poussé dans aucune des deux installations ci-dessous : l'envoi échouait sur un montage en lecture seule pendant que le Gateway affichait `config pushed`, et `persistence.enabled=false` ne démarrait même pas. La 4.17.0 a corrigé les deux, et [Mise à niveau depuis la 4.16.0](/fr/gateway/upgrading/#le-relay) contient cette partie, y compris l'envoi périmé que le broker peut renvoyer au premier démarrage.
+Mettez à niveau le chart avec `--reset-then-reuse-values`, et les utilisateurs de Quadlet prennent le nouveau `relay.container`, qui suit `:stable` au lieu de figer une version. [Mise à niveau depuis 4.18.10](/fr/gateway/upgrading/#quadlet-et-le-relay) contient la partie du relay.
 :::
 
 ## Le fichier d'appareils

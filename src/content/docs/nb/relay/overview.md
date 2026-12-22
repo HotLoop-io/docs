@@ -11,7 +11,7 @@ Relay er den uten grensesnitt. Den sitter på en Pi eller en liten industri-PC v
 
 Den gjeldende utgivelsen er 4.27.1: `ghcr.io/hotloop-io/hotloop-relay:4.27.1`, bygget for amd64, arm64 og arm/v7 (en Pi 3 eller en 32-bits Pi OS-installasjon er nøyaktig den boksen et relé ender opp på), omtrent 15 MB, lastet ned uten innlogging, og chartet `hotloop-relay` fra `https://hotloop.io/hotloop`. 4.16.0 var den første utgivelsen som publiserte det, og arm/v7 kom med 4.18.10. Det deler versjonsnummer med Gateway, og en utgivelse nekter å gå ut med mindre begge charts bærer taggens versjon og Quadlet-enheten følger `:stable`. Så releet får en ny versjon hver utgivelse, enten koden endret seg eller ikke. Ett versjonsnummer å spørre om, og et relé-chart kan aldri peke på et image ingen har pushet. [Installer det](/nb/relay/install/).
 
-Oppgraderer du et relé? [Oppgradere fra 4.17.0](/nb/gateway/upgrading/#relay-og-quadlet) og [oppgradere fra 4.16.0](/nb/gateway/upgrading/#relay) har reléets del.
+Oppgraderer du en relay? [Oppgradering fra 4.18.10](/nb/gateway/upgrading/#quadlet-og-relay) har relay-delen.
 
 ## Hva det ikke er
 

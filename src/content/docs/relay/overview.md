@@ -11,7 +11,7 @@ The Relay is the headless one. It sits on a Pi or a small industrial PC next to 
 
 The current release is 4.27.1: `ghcr.io/hotloop-io/hotloop-relay:4.27.1` built for amd64, arm64 and arm/v7 (a Pi 3 or a 32-bit Pi OS install is exactly the box a relay ends up on), about 15 MB, pulled with no login, and the `hotloop-relay` chart from `https://hotloop.io/hotloop`. 4.16.0 was the first release that published it, and arm/v7 came with 4.18.10. It shares a version number with the Gateway, and a release refuses to go out unless both charts carry the tag's version and the Quadlet unit follows `:stable`. So the relay gets a new version every release whether its code changed or not. One version number to ask about, and a relay chart can never point at an image nobody pushed. [Install it](/relay/install/).
 
-Upgrading a relay? [Upgrading from 4.17.0](/gateway/upgrading/#the-relay-and-quadlet) and [upgrading from 4.16.0](/gateway/upgrading/#the-relay) have the relay's part.
+Upgrading a relay? [Upgrading from 4.18.10](/gateway/upgrading/#quadlet-and-the-relay) has the relay's part.
 
 ## What it is not
 
