@@ -1,6 +1,6 @@
 ---
 title: "Gateway를 {{hotloop}}로 업그레이드"
-description: "4.18.10 이후의 어떤 릴리스에서든 HotLoop Gateway를 업그레이드합니다. 단순한 helm upgrade, 추가된 마이그레이션, PostgreSQL 17 전환까지 다섯 가지 경로를 다룹니다."
+description: "4.18.10 이후 릴리스에서 HotLoop Gateway를 업그레이드합니다. 단순한 helm upgrade, 추가된 마이그레이션, PostgreSQL 17 전환까지 다섯 가지 경로를 다룹니다."
 sidebar:
   label: "업그레이드"
 ---

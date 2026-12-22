@@ -1,6 +1,6 @@
 ---
 title: "Gateway {{hotloop}} へのアップグレード"
-description: "4.18.10 以降のどのリリースからでも HotLoop Gateway をアップグレードできます。単純な helm upgrade、追加マイグレーション、PostgreSQL 17 への移行まで、5つの手順を扱います。"
+description: "4.18.10 以降のリリースから HotLoop Gateway をアップグレードできます。単純な helm upgrade、追加マイグレーション、PostgreSQL 17 への移行まで、5つの手順を扱います。"
 sidebar:
   label: "アップグレード"
 ---
