@@ -15,7 +15,7 @@ Two supported ways, both containers, both starting on boot and restarting when t
 Whichever way you go, the relay needs two things: a broker to publish to, and a Sparkplug group id. The image pulls with no login.
 
 :::note[Coming from 4.17.0 or 4.16.0]
-From 4.17.0, upgrade the chart with `--reset-then-reuse-values`, and Quadlet users take the new `relay.container`, which follows `:stable` instead of pinning 4.17.0. [Upgrading from 4.17.0](/gateway/upgrading/#the-relay-and-quadlet) has the relay's part. 4.16.0's relay couldn't take a pushed device file on either install below: the push died on a read-only mount while the Gateway said `config pushed`, and `persistence.enabled=false` didn't even boot. 4.17.0 fixed both, and [Upgrading from 4.16.0](/gateway/upgrading/#the-relay) has that part, including the stale push the broker may hand back at first boot.
+Upgrade the chart with `--reset-then-reuse-values`, and Quadlet users take the new `relay.container`, which follows `:stable` instead of pinning a release. [Upgrading from 4.18.10](/gateway/upgrading/#quadlet-and-the-relay) has the relay's part.
 :::
 
 ## The device file

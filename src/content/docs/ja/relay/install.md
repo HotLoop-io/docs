@@ -16,7 +16,7 @@ Edge Relay は HotLoop Relay になりました。すでに動いているイン
 どちらの方法でも、リレーには 2 つのものが必要です。発行先のブローカーと、Sparkplug のグループ id です。イメージはログインなしで取得できます。
 
 :::note[4.17.0 または 4.16.0 から移行する場合]
-4.17.0 以降は、チャートを `--reset-then-reuse-values` でアップグレードしてください。Quadlet を使っている場合は、4.17.0 に固定せず `:stable` に追従する新しい `relay.container` を使います。リレーに関する部分は[4.17.0 からのアップグレード](/ja/gateway/upgrading/#relay-と-quadlet)にあります。4.16.0 のリレーは、以下のどちらの導入方法でも、プッシュされたデバイスファイルを受け取れませんでした。Gateway は `config pushed` と表示するのに、プッシュは読み取り専用のマウントで失敗し、`persistence.enabled=false` は起動すらしませんでした。4.17.0 で両方を修正しており、初回起動時にブローカーが返すことのある古いプッシュを含むその部分は、[4.16.0 からのアップグレード](/ja/gateway/upgrading/#relay)にあります。
+チャートは `--reset-then-reuse-values` でアップグレードし、Quadlet を使う場合は、リリースを固定せず `:stable` に従う新しい `relay.container` を使います。 [4.18.10 からのアップグレード](/ja/gateway/upgrading/#quadlet-と-relay) にリレーの部分があります。
 :::
 
 ## デバイスファイル
