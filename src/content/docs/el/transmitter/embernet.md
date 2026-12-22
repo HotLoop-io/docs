@@ -10,8 +10,8 @@ editUrl: false
 
 Οι σελίδες του EmberNet που την αναφέρουν:
 
-- [HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop for CODESYS στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Gateway στο EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop for CODESYS στο EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 Η σελίδα [Χρήση του HotLoop σε μια επιχείρηση](/el/business/) καλύπτει την αδειοδότηση και πώς θα επικοινωνήσετε μαζί μας.
 

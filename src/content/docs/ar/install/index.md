@@ -73,7 +73,7 @@ editUrl: false
 
    ![لوحة HotLoop بمؤشرات حية لاستخدام المعالج والذاكرة والقرص على العقدة، مع Glass في القائمة](/embernet-install/hotloop-install-08-board-live.webp)
 
-توثيق EmberNet يشرح التثبيت نفسه صفحة بصفحة: [HotLoop Gateway على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
+توثيق EmberNet يشرح التثبيت نفسه صفحة بصفحة: [HotLoop Gateway على EmberNet](https://embernet.ai/docs/app-store/hotloop).
 
 ## قبل وضع أحدها في مصنع حقيقي
 

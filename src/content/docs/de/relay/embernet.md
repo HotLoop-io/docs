@@ -11,12 +11,12 @@ HotLoop Relay ist ein Sparkplug-B-Edge-Node ohne Oberfläche, der abfragt und we
 
 Wo es in der EmberNet-Dokumentation steht:
 
-- [HotLoop Relay in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [Übersicht des App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop IoT in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Flow in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
+- [HotLoop Relay in EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [Übersicht des App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway in EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge in EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop IoT in EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop Flow in EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
 
 [HotLoop im Unternehmen nutzen](/de/business/) behandelt die Lizenz und wie Sie uns erreichen.
 

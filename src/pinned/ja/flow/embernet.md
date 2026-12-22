@@ -9,15 +9,15 @@ HotLoop Flow は現場向けのビジュアルなフローエンジンです。E
 
 EmberNet ドキュメントでの掲載場所です。
 
-- [EmberNet の HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [App Store 概要](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet の Node-RED](https://docs.embernet.ai/docs/app-store/node-red)
-- [EmberNet の AnvilMQ](https://docs.embernet.ai/docs/app-store/anvilmq)
-- [AnvilMQ メッセージブローカー](https://docs.embernet.ai/docs/services/anvilmq)
-- [EmberCORE へのアクセス](https://docs.embernet.ai/docs/dashboard/access)
-- [EmberNet の HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet の HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet の HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
+- [EmberNet の HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
+- [App Store 概要](https://embernet.ai/docs/app-store/overview)
+- [EmberNet の Node-RED](https://embernet.ai/docs/app-store/node-red)
+- [EmberNet の AnvilMQ](https://embernet.ai/docs/app-store/anvilmq)
+- [AnvilMQ メッセージブローカー](https://embernet.ai/docs/services/anvilmq)
+- [EmberCORE へのアクセス](https://embernet.ai/docs/dashboard/access)
+- [EmberNet の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet の HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet の HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 [企業での HotLoop の利用](/ja/business/)では、ライセンスと連絡方法を説明しています。
 

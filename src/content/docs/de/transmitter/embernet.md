@@ -10,8 +10,8 @@ HotLoop Transmitter ist eine CODESYS-Bibliothek, die SPS-Werte als OPC UA PubSub
 
 Die EmberNet-Seiten, die sie erwähnen:
 
-- [HotLoop Gateway auf EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop for CODESYS auf EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Gateway auf EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop for CODESYS auf EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [HotLoop im Unternehmen nutzen](/de/business/) behandelt die Lizenzierung und wie Sie uns erreichen.
 

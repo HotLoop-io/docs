@@ -73,7 +73,7 @@ EmberNet에서는 설치가 곧 App Store입니다. 선택한 노드에 같은 H
 
    ![노드의 CPU, 메모리, 디스크 사용률을 실시간 게이지로 보여 주는 HotLoop 보드, 메뉴에 Glass 표시](/embernet-install/hotloop-install-08-board-live.webp)
 
-EmberNet 문서에서도 같은 설치 과정을 페이지별로 안내합니다. [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
+EmberNet 문서에서도 같은 설치 과정을 페이지별로 안내합니다. [EmberNet의 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 
 ## 실제 공장에 올리기 전에
 

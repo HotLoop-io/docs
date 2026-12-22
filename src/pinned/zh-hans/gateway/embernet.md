@@ -9,17 +9,17 @@ HotLoop Gateway 是完整的历史数据库、报警服务器、自动化引擎�
 
 它在 EmberNet 文档中的位置：
 
-- [EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [App Store 概览](https://docs.embernet.ai/docs/app-store/overview)
-- [平台概览](https://docs.embernet.ai/docs/platform/overview)
-- [平台架构](https://docs.embernet.ai/docs/platform/architecture)
-- [EmberCORE 访问](https://docs.embernet.ai/docs/dashboard/access)
-- [EmberNet 上的 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet 上的 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet 上的 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet 上的 HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [EmberNet 上的 HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [EmberNet 上的 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [App Store 概览](https://embernet.ai/docs/app-store/overview)
+- [平台概览](https://embernet.ai/docs/platform/overview)
+- [平台架构](https://embernet.ai/docs/platform/architecture)
+- [EmberCORE 访问](https://embernet.ai/docs/dashboard/access)
+- [EmberNet 上的 HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet 上的 HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet 上的 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet 上的 HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
+- [EmberNet 上的 HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [EmberNet 上的 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [在企业中使用 HotLoop](/zh-hans/business/)介绍许可方式和联系我们的方法。
 

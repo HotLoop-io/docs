@@ -10,10 +10,10 @@ editUrl: false
 
 Πού βρίσκεται στην τεκμηρίωση του EmberNet:
 
-- [HotLoop for CODESYS στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
-- [Επισκόπηση του App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop for CODESYS στο EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [Επισκόπηση του App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway στο EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge στο EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
 
 Η σελίδα του Gateway καλύπτει και το HotLoop Transmitter, τη βιβλιοθήκη CODESYS που δημοσιεύει OPC UA PubSub.
 

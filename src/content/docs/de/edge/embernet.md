@@ -11,13 +11,13 @@ HotLoop Edge ist IoT plus ein OPC-UA-Server und Sparkplug-B-Veröffentlichung mi
 
 Wo es in der EmberNet-Dokumentation steht:
 
-- [HotLoop Edge in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [Übersicht des App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop IoT in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Relay in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [FUXA in EmberNet](https://docs.embernet.ai/docs/app-store/fuxa)
-- [HotLoop for CODESYS in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Edge in EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [Übersicht des App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway in EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop IoT in EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop Relay in EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [FUXA in EmberNet](https://embernet.ai/docs/app-store/fuxa)
+- [HotLoop for CODESYS in EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 FUXA liest einen Edge über OPC UA, und HotLoop for CODESYS installiert ihn neben einer Runtime.
 

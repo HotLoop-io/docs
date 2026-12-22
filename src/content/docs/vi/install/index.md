@@ -73,7 +73,7 @@ Trình duyệt của bạn không phát được video này. <a href="/embernet-
 
    ![Bảng HotLoop với đồng hồ trực tiếp cho mức dùng CPU, bộ nhớ và ổ đĩa của nút, với Glass trong menu](/embernet-install/hotloop-install-08-board-live.webp)
 
-Tài liệu EmberNet cũng hướng dẫn cùng cách cài đặt này theo từng trang: [HotLoop Gateway trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
+Tài liệu EmberNet cũng hướng dẫn cùng cách cài đặt này theo từng trang: [HotLoop Gateway trên EmberNet](https://embernet.ai/docs/app-store/hotloop).
 
 ## Trước khi đưa một sản phẩm vào nhà máy thật
 

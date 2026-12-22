@@ -11,9 +11,9 @@ HotLoop Cascade is workflow automation where every step is checkpointed. EmberNe
 
 Where it is on the EmberNet docs:
 
-- [HotLoop Cascade on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [App Store Overview](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
+- [HotLoop Cascade on EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [App Store Overview](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway on EmberNet](https://embernet.ai/docs/app-store/hotloop)
 
 [Using HotLoop in a business](/business/) covers licensing and how to reach us.
 

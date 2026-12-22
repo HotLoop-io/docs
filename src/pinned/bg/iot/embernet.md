@@ -9,11 +9,11 @@ HotLoop IoT е основата за автоматизация, достатъ�
 
 Къде се намира в документацията на EmberNet:
 
-- [HotLoop IoT в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [Общ преглед на App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop Relay в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop IoT в EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [Общ преглед на App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop Relay в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [HotLoop в бизнеса](/bg/business/) обяснява лиценза и как да се свържете с нас.
 

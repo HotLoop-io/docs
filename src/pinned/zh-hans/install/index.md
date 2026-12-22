@@ -71,7 +71,7 @@ HotLoop IoT、Edge、Gateway 和 Relay 出自同一个标签，同步发布，�
 
    ![HotLoop 看板，用实时仪表显示节点的 CPU、内存和磁盘使用率，菜单中有 Glass](/embernet-install/hotloop-install-08-board-live.webp)
 
-EmberNet 文档也逐页讲解同样的安装过程：[EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)。
+EmberNet 文档也逐页讲解同样的安装过程：[EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)。
 
 ## 在把它放进真实工厂之前
 

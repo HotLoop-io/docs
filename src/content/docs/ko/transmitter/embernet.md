@@ -10,8 +10,8 @@ HotLoop Transmitter는 PLC 값을 UDP 위의 OPC UA PubSub으로 발행하는 CO
 
 이 라이브러리를 언급하는 EmberNet 페이지:
 
-- [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet의 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet의 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet의 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [업무에서 HotLoop 사용하기](/ko/business/)에서 라이선스와 문의 방법을 안내합니다.
 

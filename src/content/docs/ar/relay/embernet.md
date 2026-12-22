@@ -11,12 +11,12 @@ HotLoop Relay عقدة حافة Sparkplug B بلا واجهة، تستعلم و�
 
 مكانه في وثائق EmberNet:
 
-- [HotLoop Relay على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [نظرة عامة على App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop IoT على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Flow على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
+- [HotLoop Relay على EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [نظرة عامة على App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway على EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge على EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop IoT على EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop Flow على EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
 
 تغطي صفحة [استخدام HotLoop في الأعمال](/ar/business/) الترخيص وطريقة التواصل معنا.
 

@@ -11,12 +11,12 @@ HotLoop Relay е Sparkplug B периферен възел без интерфе
 
 Къде се намира в документацията на EmberNet:
 
-- [HotLoop Relay в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [Общ преглед на App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop IoT в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Flow в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
+- [HotLoop Relay в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [Общ преглед на App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop IoT в EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop Flow в EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
 
 [HotLoop в бизнеса](/bg/business/) обяснява лиценза и как да се свържете с нас.
 

@@ -9,11 +9,11 @@ HotLoop IoT is the automation base, small enough for a Raspberry Pi. EmberNet pa
 
 Where it is on the EmberNet docs:
 
-- [HotLoop IoT on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [App Store Overview](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop Relay on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop IoT on EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [App Store Overview](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway on EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge on EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop Relay on EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [Using HotLoop in a business](/business/) covers licensing and how to reach us.
 

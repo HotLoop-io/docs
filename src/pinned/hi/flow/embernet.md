@@ -9,15 +9,15 @@ HotLoop Flow प्लांट के लिए एक विज़ुअल �
 
 EmberNet दस्तावेज़ों में यह कहाँ है:
 
-- [EmberNet पर HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [App Store का सारांश](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet पर Node-RED](https://docs.embernet.ai/docs/app-store/node-red)
-- [EmberNet पर AnvilMQ](https://docs.embernet.ai/docs/app-store/anvilmq)
-- [AnvilMQ मैसेज ब्रोकर](https://docs.embernet.ai/docs/services/anvilmq)
-- [EmberCORE तक पहुँच](https://docs.embernet.ai/docs/dashboard/access)
-- [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet पर HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
+- [EmberNet पर HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
+- [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
+- [EmberNet पर Node-RED](https://embernet.ai/docs/app-store/node-red)
+- [EmberNet पर AnvilMQ](https://embernet.ai/docs/app-store/anvilmq)
+- [AnvilMQ मैसेज ब्रोकर](https://embernet.ai/docs/services/anvilmq)
+- [EmberCORE तक पहुँच](https://embernet.ai/docs/dashboard/access)
+- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet पर HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 

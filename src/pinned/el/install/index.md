@@ -71,7 +71,7 @@ sidebar:
 
    ![Ο πίνακας του HotLoop με ζωντανά όργανα για τη χρήση επεξεργαστή, μνήμης και δίσκου του κόμβου, με το Glass στο μενού](/embernet-install/hotloop-install-08-board-live.webp)
 
-Η τεκμηρίωση του EmberNet δείχνει την ίδια εγκατάσταση σελίδα προς σελίδα: [HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
+Η τεκμηρίωση του EmberNet δείχνει την ίδια εγκατάσταση σελίδα προς σελίδα: [HotLoop Gateway στο EmberNet](https://embernet.ai/docs/app-store/hotloop).
 
 ## Πριν το βάλετε σε πραγματικό εργοστάσιο
 

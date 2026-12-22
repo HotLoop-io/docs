@@ -9,12 +9,12 @@ sidebar:
 
 Πού βρίσκεται στα έγγραφα του EmberNet:
 
-- [Το HotLoop Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [Επισκόπηση του App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Το HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [Το HotLoop Edge στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [Το HotLoop IoT στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [Το HotLoop Flow στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
+- [Το HotLoop Relay στο EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [Επισκόπηση του App Store](https://embernet.ai/docs/app-store/overview)
+- [Το HotLoop Gateway στο EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [Το HotLoop Edge στο EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [Το HotLoop IoT στο EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [Το HotLoop Flow στο EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
 
 Το [HotLoop σε επιχείρηση](/el/business/) καλύπτει την άδεια χρήσης και πώς θα επικοινωνήσετε μαζί μας.
 

@@ -11,9 +11,9 @@ HotLoop Cascade वर्कफ़्लो ऑटोमेशन है जि�
 
 EmberNet दस्तावेज़ों में यह कहाँ है:
 
-- [EmberNet पर HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [App Store का सारांश](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
+- [EmberNet पर HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
+- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 

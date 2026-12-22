@@ -71,7 +71,7 @@ Su navegador no puede reproducir este vídeo. <a href="/embernet-install/install
 
    ![El tablero de HotLoop con indicadores en vivo de CPU, memoria y disco del nodo, con Glass en el menú](/embernet-install/hotloop-install-08-board-live.webp)
 
-La documentación de EmberNet recorre la misma instalación página por página: [HotLoop Gateway en EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
+La documentación de EmberNet recorre la misma instalación página por página: [HotLoop Gateway en EmberNet](https://embernet.ai/docs/app-store/hotloop).
 
 ## Antes de ponerlo en una planta real
 

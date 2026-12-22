@@ -11,13 +11,13 @@ editUrl: false
 
 Πού βρίσκεται στα έγγραφα του EmberNet:
 
-- [Το HotLoop Edge στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [Επισκόπηση του App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Το HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [Το HotLoop IoT στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [Το HotLoop Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [Το FUXA στο EmberNet](https://docs.embernet.ai/docs/app-store/fuxa)
-- [Το HotLoop for CODESYS στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [Το HotLoop Edge στο EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [Επισκόπηση του App Store](https://embernet.ai/docs/app-store/overview)
+- [Το HotLoop Gateway στο EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [Το HotLoop IoT στο EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [Το HotLoop Relay στο EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [Το FUXA στο EmberNet](https://embernet.ai/docs/app-store/fuxa)
+- [Το HotLoop for CODESYS στο EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 Το FUXA διαβάζει ένα Edge μέσω OPC UA, και το HotLoop for CODESYS το εγκαθιστά δίπλα σε ένα runtime.
 

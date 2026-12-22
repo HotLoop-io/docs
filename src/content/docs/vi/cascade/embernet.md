@@ -11,9 +11,9 @@ HotLoop Cascade là tự động hóa quy trình trong đó mỗi bước đều
 
 Vị trí của nó trong tài liệu EmberNet:
 
-- [HotLoop Cascade trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [Tổng quan App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
+- [HotLoop Cascade trên EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [Tổng quan App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway trên EmberNet](https://embernet.ai/docs/app-store/hotloop)
 
 [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.
 

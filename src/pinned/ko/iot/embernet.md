@@ -9,11 +9,11 @@ HotLoop IoT는 Raspberry Pi에서도 돌아갈 만큼 작은 자동화 기반입
 
 EmberNet 문서에서 볼 수 있는 곳입니다.
 
-- [EmberNet의 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [App Store 개요](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet의 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet의 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet의 HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [App Store 개요](https://embernet.ai/docs/app-store/overview)
+- [EmberNet의 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet의 HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet의 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [기업에서 HotLoop 사용하기](/ko/business/)에서 라이선스와 문의 방법을 안내합니다.
 

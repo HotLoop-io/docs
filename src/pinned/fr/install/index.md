@@ -71,7 +71,7 @@ Votre navigateur ne peut pas lire cette vidéo. <a href="/embernet-install/insta
 
    ![Le tableau HotLoop avec des jauges en direct pour le processeur, la mémoire et le disque du nœud, avec Glass dans le menu](/embernet-install/hotloop-install-08-board-live.webp)
 
-La documentation EmberNet déroule la même installation page par page : [HotLoop Gateway sur EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
+La documentation EmberNet déroule la même installation page par page : [HotLoop Gateway sur EmberNet](https://embernet.ai/docs/app-store/hotloop).
 
 ## Avant de le mettre sur une vraie usine
 

@@ -10,8 +10,8 @@ HotLoop Transmitter مكتبة CODESYS تنشر قيم PLC بصيغة OPC UA Pub
 
 صفحات EmberNet التي تذكرها:
 
-- [HotLoop Gateway على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop for CODESYS على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Gateway على EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop for CODESYS على EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 تغطي صفحة [استخدام HotLoop في الأعمال](/ar/business/) الترخيص وطريقة التواصل معنا.
 

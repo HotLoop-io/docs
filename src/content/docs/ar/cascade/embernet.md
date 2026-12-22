@@ -11,9 +11,9 @@ HotLoop Cascade هو أتمتة لسير العمل تحتفظ فيها كل خ�
 
 مكانه في وثائق EmberNet:
 
-- [HotLoop Cascade على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [نظرة عامة على App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
+- [HotLoop Cascade على EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [نظرة عامة على App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway على EmberNet](https://embernet.ai/docs/app-store/hotloop)
 
 تغطي صفحة [استخدام HotLoop في الأعمال](/ar/business/) الترخيص وطريقة التواصل معنا.
 

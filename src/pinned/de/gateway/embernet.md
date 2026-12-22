@@ -9,17 +9,17 @@ HotLoop Gateway ist der vollständige Historian, Alarmserver, die Automatisierun
 
 Wo es in der EmberNet-Dokumentation steht:
 
-- [HotLoop Gateway in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [Übersicht des App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Übersicht der Plattform](https://docs.embernet.ai/docs/platform/overview)
-- [Architektur der Plattform](https://docs.embernet.ai/docs/platform/architecture)
-- [Zugriff auf EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
-- [HotLoop Edge in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop IoT in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Relay in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [HotLoop Flow in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [HotLoop Cascade in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [HotLoop for CODESYS in EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Gateway in EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [Übersicht des App Store](https://embernet.ai/docs/app-store/overview)
+- [Übersicht der Plattform](https://embernet.ai/docs/platform/overview)
+- [Architektur der Plattform](https://embernet.ai/docs/platform/architecture)
+- [Zugriff auf EmberCORE](https://embernet.ai/docs/dashboard/access)
+- [HotLoop Edge in EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop IoT in EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop Relay in EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Flow in EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
+- [HotLoop Cascade in EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [HotLoop for CODESYS in EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [HotLoop im Unternehmen nutzen](/de/business/) behandelt die Lizenz und wie Sie uns erreichen.
 

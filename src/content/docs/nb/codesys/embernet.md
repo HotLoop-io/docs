@@ -10,10 +10,10 @@ HotLoop for CODESYS er HotLoop ved siden av en CODESYS-kjøretid. EmberNet pakke
 
 Hvor det står i EmberNet-dokumentasjonen:
 
-- [HotLoop for CODESYS på EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
-- [App Store-oversikt](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway på EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge på EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop for CODESYS på EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [App Store-oversikt](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway på EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge på EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
 
 Gateway-siden dekker også HotLoop Transmitter, CODESYS-biblioteket som publiserer OPC UA PubSub.
 

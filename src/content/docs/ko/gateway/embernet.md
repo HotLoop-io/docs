@@ -11,17 +11,17 @@ HotLoop Gateway는 완전한 히스토리안, 알람 서버, 자동화 엔진, M
 
 EmberNet 문서에서 볼 수 있는 곳입니다.
 
-- [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [App Store 개요](https://docs.embernet.ai/docs/app-store/overview)
-- [플랫폼 개요](https://docs.embernet.ai/docs/platform/overview)
-- [플랫폼 아키텍처](https://docs.embernet.ai/docs/platform/architecture)
-- [EmberCORE 접근](https://docs.embernet.ai/docs/dashboard/access)
-- [EmberNet의 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet의 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet의 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet의 HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [EmberNet의 HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [EmberNet의 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet의 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [App Store 개요](https://embernet.ai/docs/app-store/overview)
+- [플랫폼 개요](https://embernet.ai/docs/platform/overview)
+- [플랫폼 아키텍처](https://embernet.ai/docs/platform/architecture)
+- [EmberCORE 접근](https://embernet.ai/docs/dashboard/access)
+- [EmberNet의 HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet의 HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet의 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet의 HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
+- [EmberNet의 HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [EmberNet의 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [기업에서 HotLoop 사용하기](/ko/business/)에서 라이선스와 문의 방법을 안내합니다.
 

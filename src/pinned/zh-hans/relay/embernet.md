@@ -9,12 +9,12 @@ HotLoop Relay 是一个无界面的 Sparkplug B 边缘节点，负责轮询和�
 
 它在 EmberNet 文档中的位置：
 
-- [EmberNet 上的 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [App Store 概览](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet 上的 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet 上的 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet 上的 HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
+- [EmberNet 上的 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [App Store 概览](https://embernet.ai/docs/app-store/overview)
+- [EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet 上的 HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet 上的 HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet 上的 HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
 
 [在企业中使用 HotLoop](/zh-hans/business/)介绍许可方式和联系我们的方法。
 

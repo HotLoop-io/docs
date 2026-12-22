@@ -11,17 +11,17 @@ HotLoop Gateway पूरा हिस्टोरियन, अलार्म 
 
 EmberNet दस्तावेज़ों में यह कहाँ है:
 
-- [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [App Store का सारांश](https://docs.embernet.ai/docs/app-store/overview)
-- [प्लेटफ़ॉर्म का सारांश](https://docs.embernet.ai/docs/platform/overview)
-- [प्लेटफ़ॉर्म आर्किटेक्चर](https://docs.embernet.ai/docs/platform/architecture)
-- [EmberCORE तक पहुँच](https://docs.embernet.ai/docs/dashboard/access)
-- [EmberNet पर HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet पर HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet पर HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet पर HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [EmberNet पर HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [EmberNet पर HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
+- [प्लेटफ़ॉर्म का सारांश](https://embernet.ai/docs/platform/overview)
+- [प्लेटफ़ॉर्म आर्किटेक्चर](https://embernet.ai/docs/platform/architecture)
+- [EmberCORE तक पहुँच](https://embernet.ai/docs/dashboard/access)
+- [EmberNet पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet पर HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet पर HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
+- [EmberNet पर HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [EmberNet पर HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 

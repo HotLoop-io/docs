@@ -73,7 +73,7 @@ Nettleseren din kan ikke spille av denne videoen. <a href="/embernet-install/ins
 
    ![HotLoop-tavlen med levende målere for CPU-, minne- og diskbruk på noden, med Glass i menyen](/embernet-install/hotloop-install-08-board-live.webp)
 
-EmberNet-dokumentasjonen går gjennom den samme installasjonen side for side: [HotLoop Gateway på EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
+EmberNet-dokumentasjonen går gjennom den samme installasjonen side for side: [HotLoop Gateway på EmberNet](https://embernet.ai/docs/app-store/hotloop).
 
 ## Før du setter en på et ekte anlegg
 

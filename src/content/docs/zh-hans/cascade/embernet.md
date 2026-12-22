@@ -11,9 +11,9 @@ HotLoop Cascade 是每一步都有检查点的工作流自动化。EmberNet 从 
 
 它在 EmberNet 文档中的位置：
 
-- [EmberNet 上的 HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [App Store 概览](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
+- [EmberNet 上的 HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [App Store 概览](https://embernet.ai/docs/app-store/overview)
+- [EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 
 [在企业中使用 HotLoop](/zh-hans/business/)介绍许可方式和联系我们的方法。
 

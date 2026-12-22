@@ -10,10 +10,10 @@ HotLoop for CODESYS は、CODESYS ランタイムの隣で動く HotLoop です�
 
 EmberNet ドキュメントでの場所:
 
-- [EmberNet 上の HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
-- [App Store の概要](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet 上の HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet 上の HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet 上の HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [App Store の概要](https://embernet.ai/docs/app-store/overview)
+- [EmberNet 上の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet 上の HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
 
 Gateway のページでは、OPC UA PubSub を発行する CODESYS ライブラリ HotLoop Transmitter も扱っています。
 
