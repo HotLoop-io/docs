@@ -14,7 +14,7 @@ editUrl: false
 :::
 
 :::note[Eldre charts hentes med URL]
-Indeksen i chart-lageret beholder Gatewayens charts tilbake til 4.16.0, så `hotloop/hotloop --version 4.17.0` løses, og arkivene serveres også med URL. Kommandoene under for 4.16.0 og 4.17.0 navngir charten med URL-en, som `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`, og det virker begge veier. IoT og Edge begynner på 4.18.10.
+Indeksen til chart-repositoriet beholder Gateways charts tilbake til 4.18.10, så `hotloop/hotloop --version 4.18.10` blir løst. IoT og Edge starter ved 4.18.10.
 :::
 
 ## Oppgradere fra 4.25.7

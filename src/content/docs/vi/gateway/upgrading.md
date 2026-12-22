@@ -14,7 +14,7 @@ Có tám đường lên 4.27.1 và chúng chẳng giống nhau chút nào. Từ 
 :::
 
 :::note[Chart cũ được tải bằng URL]
-Chỉ mục của kho chart giữ các chart của Gateway tới 4.16.0, nên `hotloop/hotloop --version 4.17.0` phân giải được, và các gói cũng được phục vụ qua URL. Các lệnh bên dưới cho 4.16.0 và 4.17.0 gọi chart bằng URL của nó, như `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`, và cách nào cũng chạy. IoT và Edge bắt đầu từ 4.18.10.
+Chỉ mục của kho chart giữ các chart của Gateway đến 4.18.10, nên `hotloop/hotloop --version 4.18.10` được phân giải. IoT và Edge bắt đầu từ 4.18.10.
 :::
 
 ## Nâng cấp từ 4.25.7

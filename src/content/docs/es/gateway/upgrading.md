@@ -14,7 +14,7 @@ Ocho caminos hasta 4.27.1, y no se parecen en nada. Desde 4.25.7 es un simple `h
 :::
 
 :::note[Los charts antiguos se descargan por URL]
-El índice del repositorio de charts conserva los charts del Gateway hasta 4.16.0, así que `hotloop/hotloop --version 4.17.0` se resuelve, y los paquetes también se sirven por URL. Los comandos de abajo para 4.16.0 y 4.17.0 nombran el chart por su URL, como `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`, y funciona de las dos maneras. IoT y Edge empiezan en 4.18.10.
+El índice del repositorio de charts conserva los charts del Gateway hasta 4.18.10, así que `hotloop/hotloop --version 4.18.10` se resuelve. IoT y Edge empiezan en 4.18.10.
 :::
 
 ## Actualizar desde 4.25.7

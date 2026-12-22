@@ -14,7 +14,7 @@ editUrl: false
 :::
 
 :::note[旧版 chart 通过 URL 获取]
-chart 仓库的索引保留了 Gateway 直到 4.16.0 的 chart，因此 `hotloop/hotloop --version 4.17.0` 可以解析，安装包也可以通过 URL 获取。下面 4.16.0 和 4.17.0 的命令用 URL 指定 chart，例如 `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`，两种方式都可以。IoT 和 Edge 从 4.18.10 开始。
+chart 仓库的索引保留 Gateway 的 chart 直到 4.18.10，因此 `hotloop/hotloop --version 4.18.10` 可以解析。IoT 和 Edge 从 4.18.10 开始。
 :::
 
 ## 从 4.25.7 升级

@@ -14,7 +14,7 @@ editUrl: false
 :::
 
 :::note[تُجلب الـ charts الأقدم بعنوان URL]
-يحتفظ فهرس مستودع الـ charts بـ charts الـ Gateway حتى 4.16.0، فيُحلّ `hotloop/hotloop --version 4.17.0`، وتُقدَّم الحزم أيضًا بعنوان URL. تسمّي الأوامر أدناه الخاصة بـ 4.16.0 و4.17.0 الـ chart بعنوانه، مثل `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`، ويعمل ذلك بالطريقتين. يبدأ IoT وEdge من 4.18.10.
+يحتفظ فهرس مستودع الـ chart بـ charts الـ Gateway حتى 4.18.10، فيُحلّ الأمر `hotloop/hotloop --version 4.18.10`. ويبدأ IoT وEdge من 4.18.10.
 :::
 
 ## الترقية من 4.25.7

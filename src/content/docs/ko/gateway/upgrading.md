@@ -14,7 +14,7 @@ editUrl: false
 :::
 
 :::note[이전 차트는 URL로 가져옵니다]
-차트 저장소 색인에는 Gateway 차트가 4.16.0까지 남아 있으므로 `hotloop/hotloop --version 4.17.0`이 해석되며, 패키지는 URL로도 제공됩니다. 아래의 4.16.0과 4.17.0 명령은 `https://hotloop.io/hotloop/hotloop-4.17.0.tgz`처럼 차트를 URL로 지정하며, 어느 쪽이든 동작합니다. IoT와 Edge는 4.18.10부터 시작합니다.
+차트 저장소의 인덱스는 Gateway 차트를 4.18.10까지 보관하므로 `hotloop/hotloop --version 4.18.10`이 해석됩니다. IoT와 Edge는 4.18.10부터 시작합니다.
 :::
 
 ## 4.25.7에서 업그레이드
