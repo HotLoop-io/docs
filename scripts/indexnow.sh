@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# IndexNow for a site served by GitHub Pages: tells the search engines which pages a deploy changed, after it is live.
+# IndexNow for the docs served at https://hotloop.io/docs/: tells the search engines which pages a deploy changed, after it is live.
 #
-#   HOST=docs.example.com KEY=<hex key> ENTRY=sitemap.xml scripts/indexnow.sh snapshot   before the build, saves the live sitemap
+#   HOST=hotloop.io KEY=<hex key> ENTRY=sitemap.xml SITE_BASE_OVERRIDE=https://hotloop.io/docs scripts/indexnow.sh snapshot
 #   HOST=... KEY=... ENTRY=... scripts/indexnow.sh ping <dist>                           after the deploy job, submits what changed
 #
-# The protocol: https://www.indexnow.org/documentation. The key is public by design and is served by the site at /<KEY>.txt
+# The protocol: https://www.indexnow.org/documentation. The key is public by design and is served by the site at /docs/<KEY>.txt
 # (the site's own static folder carries the file). `ping` waits until the live site serves the key file and a sitemap
 # identical to the one just built (so a page cache that still holds the old deploy is never read as "nothing changed"),
 # then POSTs the URLs that are new or whose <lastmod> moved since the snapshot, up to 10,000 per POST; 200 and 202 are success.
@@ -21,7 +21,7 @@ locs() { grep -o '<loc>[^<]*</loc>' | sed 's/<[^>]*>//g'; }
 # every "loc lastmod" pair of a sitemap file
 pairs() { sed 's#</url>#</url>\n#g' "$1" | sed -nE 's#.*<loc>([^<]+)</loc>(<lastmod>([^<]*)</lastmod>)?.*#\1 \3#p'; }
 # the sitemap files an entry names: the entry itself, and, if it is an index, each child (path under the host)
-children() { grep -q '<sitemapindex' "$1" && locs < "$1" | sed -E 's#^https?://[^/]+/##' || true; }
+children() { grep -q '<sitemapindex' "$1" && locs < "$1" | sed -E 's#^https?://[^/]+/docs/##' || true; }
 
 case "${1:-}" in
 snapshot)
@@ -53,13 +53,13 @@ ping)
   for f in "${files[@]}"; do [ -f "$WORK/before/$(flat "$f")" ] && pairs "$WORK/before/$(flat "$f")" >> "$WORK/old" || true; done
   sort -u "$WORK/old" -o "$WORK/old"
   # new or moved: a (loc, lastmod) pair that was not in the live sitemap before this deploy
-  sort -u "$WORK/new" | comm -13 "$WORK/old" - | awk -v h="https://$HOST/" 'index($1,h)==1 {print $1}' | sort -u > "$WORK/urls"
+  sort -u "$WORK/new" | comm -13 "$WORK/old" - | awk -v h="$BASE/" 'index($1,h)==1 {print $1}' | sort -u > "$WORK/urls"
   n=$(wc -l < "$WORK/urls"); echo "$n URLs new or changed since the previous deploy"
   [ "$n" -gt 0 ] || { echo "nothing to submit for $HOST"; exit 0; }
   rm -f "$WORK"/chunk.*; split -l 10000 "$WORK/urls" "$WORK/chunk."
   rc=0
   for chunk in "$WORK"/chunk.*; do
-    jq -n --arg host "$HOST" --arg key "$KEY" --arg loc "https://$HOST/$KEY.txt" --rawfile urls "$chunk" \
+    jq -n --arg host "$HOST" --arg key "$KEY" --arg loc "$BASE/$KEY.txt" --rawfile urls "$chunk" \
       '{host:$host, key:$key, keyLocation:$loc, urlList:($urls | split("\n") | map(select(length > 0)))}' > "$WORK/payload.json"
     code=000
     for attempt in 1 2 3; do

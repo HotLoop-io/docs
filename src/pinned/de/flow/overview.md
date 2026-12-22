@@ -15,15 +15,15 @@ HotLoop Flow ist eine visuelle Flow-Engine für die Fertigung, geschrieben in Go
 
 ### Eine Node-RED-Alternative, die Sie in Produktion bringen können
 
-Der Wildwuchs bei Node-RED kostet Sie Geld. HotLoop holt dieselben Verbindungen in ein System, das Ihnen gehört, mit 19 nativen Treibern und HotLoop Glass für die Bildschirme. [HotLoop kostenlos testen](https://docs.hotloop.io/flow/install/).
+Der Wildwuchs bei Node-RED kostet Sie Geld. HotLoop holt dieselben Verbindungen in ein System, das Ihnen gehört, mit 19 nativen Treibern und HotLoop Glass für die Bildschirme. [HotLoop kostenlos testen](https://hotloop.io/docs/flow/install/).
 
 ### Node-RED-HMI, das Sie in Produktion bringen können
 
-Sie haben die Flows gebaut. Jetzt brauchen Sie ein Node-RED-HMI, das in der Produktion hält. HotLoop Glass ist dieses HMI. [HotLoop kostenlos testen](https://docs.hotloop.io/flow/install/).
+Sie haben die Flows gebaut. Jetzt brauchen Sie ein Node-RED-HMI, das in der Produktion hält. HotLoop Glass ist dieses HMI. [HotLoop kostenlos testen](https://hotloop.io/docs/flow/install/).
 
 ### Dieselbe Aufgabe, in einer Anlage, die Ihnen gehört
 
-Sie wollen die Aufgabe von LabVIEW in der Fertigung. HotLoop ist mit LabVIEW kompatibel und erledigt dieselbe Aufgabe: die Maschine anbinden, den Verlauf speichern und einen Bildschirm in den Browser bringen. [HotLoop kostenlos testen](https://docs.hotloop.io/flow/install/).
+Sie wollen die Aufgabe von LabVIEW in der Fertigung. HotLoop ist mit LabVIEW kompatibel und erledigt dieselbe Aufgabe: die Maschine anbinden, den Verlauf speichern und einen Bildschirm in den Browser bringen. [HotLoop kostenlos testen](https://hotloop.io/docs/flow/install/).
 
 Die [Node-RED-Alternativen](https://hotloop.io/node-red-alternative/) behalten Ihre `flows.json`, und die [LabVIEW-Alternativen](https://hotloop.io/labview-alternative/) starten mit Ihren VIs in FlowLab. Beide lesen die Anlage, die Sie schon betreiben.
 

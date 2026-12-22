@@ -10,6 +10,9 @@ const ws = (s) => new RegExp(s.trim().split(/\s+/).map((w) => w.replace(/[.*+?^$
 
 // Every page. These never have to match.
 export const GLOBAL = [
+  // Canonical docs URLs live on hotloop.io/docs. A source README that still names the old host is rewritten here.
+  { sub: [/https:\/\/docs\.hotloop\.io/g, 'https://hotloop.io/docs'] },
+  { sub: [/\bdocs\.hotloop\.io\b/g, 'hotloop.io/docs'] },
   // The Dashboards page is HotLoop Glass now. A release note written before that keeps the word it was written with, so a link label the sync takes from the page's title goes back (Patrick 2026-11-28: past release notes stay as written).
   { sub: [/\[HotLoop Glass\]\(\/iot\/dashboards\//g, '[Dashboards](/iot/dashboards/'], only: /^releases\/hotloop-(?:[0-3]|4-(?:\d|1\d|2[0-3])|4-24-[0-3])(?:-|$)/ },
   // Cascade's own docs name one another by file. On this site each is a page, and the sentence that only points at a file goes.

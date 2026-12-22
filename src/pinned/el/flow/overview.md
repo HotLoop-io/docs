@@ -15,15 +15,15 @@ description: "Μια οπτική μηχανή ροών για το εργοστ
 
 ### Μια εναλλακτική του Node-RED που μπορείτε να βάλετε σε παραγωγή
 
-Ο ανεξέλεγκτος πολλαπλασιασμός του Node-RED σας κοστίζει. Το HotLoop φέρνει τις ίδιες συνδέσεις σε ένα σύστημα που σας ανήκει, με 19 εγγενείς drivers και HotLoop Glass για τις οθόνες. [Δοκιμάστε το HotLoop δωρεάν](https://docs.hotloop.io/flow/install/).
+Ο ανεξέλεγκτος πολλαπλασιασμός του Node-RED σας κοστίζει. Το HotLoop φέρνει τις ίδιες συνδέσεις σε ένα σύστημα που σας ανήκει, με 19 εγγενείς drivers και HotLoop Glass για τις οθόνες. [Δοκιμάστε το HotLoop δωρεάν](https://hotloop.io/docs/flow/install/).
 
 ### HMI Node-RED που μπορείτε να βάλετε σε παραγωγή
 
-Φτιάξατε τις ροές. Τώρα χρειάζεστε ένα HMI Node-RED που αντέχει στην παραγωγή. Το HotLoop Glass είναι αυτό το HMI. [Δοκιμάστε το HotLoop δωρεάν](https://docs.hotloop.io/flow/install/).
+Φτιάξατε τις ροές. Τώρα χρειάζεστε ένα HMI Node-RED που αντέχει στην παραγωγή. Το HotLoop Glass είναι αυτό το HMI. [Δοκιμάστε το HotLoop δωρεάν](https://hotloop.io/docs/flow/install/).
 
 ### Η ίδια δουλειά, σε ένα εργοστάσιο που σας ανήκει
 
-Θέλετε τη δουλειά του LabVIEW στο εργοστάσιο. Το HotLoop είναι συμβατό με το LabVIEW και κάνει την ίδια δουλειά: συνδέει τη μηχανή, κρατά το ιστορικό και βάζει μια οθόνη στον περιηγητή. [Δοκιμάστε το HotLoop δωρεάν](https://docs.hotloop.io/flow/install/).
+Θέλετε τη δουλειά του LabVIEW στο εργοστάσιο. Το HotLoop είναι συμβατό με το LabVIEW και κάνει την ίδια δουλειά: συνδέει τη μηχανή, κρατά το ιστορικό και βάζει μια οθόνη στον περιηγητή. [Δοκιμάστε το HotLoop δωρεάν](https://hotloop.io/docs/flow/install/).
 
 Οι [εναλλακτικές του Node-RED](https://hotloop.io/node-red-alternative/) κρατούν το `flows.json` σας, και οι [εναλλακτικές του LabVIEW](https://hotloop.io/labview-alternative/) ξεκινούν από τα VI σας στο FlowLab. Και οι δύο διαβάζουν το εργοστάσιο που ήδη λειτουργείτε.
 

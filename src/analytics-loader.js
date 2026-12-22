@@ -1,4 +1,4 @@
-// Google Analytics and Microsoft Clarity for docs.hotloop.io, read by astro.config.mjs and put in every page head, in every language.
+// Google Analytics and Microsoft Clarity for hotloop.io/docs, read by astro.config.mjs and put in every page head, in every language.
 // Built to Eric's plan "Cookie notice and country detection plan, Dec 13 2026": consent defaults at page start (granted for everyone, denied for the EU,
 // the UK and Switzerland), the stored choice applied right after, Google Analytics on every page, Clarity at idle on Accept or on a positive out-of-region
 // lookup (https://hotloop.io/_geo, our nginx with the GeoLite2 country database), never after a Decline. When that call fails, the browser time zone is
@@ -34,7 +34,7 @@
     document.head.appendChild(g);
     gtag('config', GA_ID, { anonymize_ip: true });
   }
-  // docs.hotloop.io has no form; its contact path is the footer mail link. A click on any mailto link is told to Google Analytics and
+  // The docs site has no form; its contact path is the footer mail link. A click on any mailto link is told to Google Analytics and
   // Clarity as contact_click. Clarity gets it only where it is allowed to run.
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href^="mailto:"]') : null;

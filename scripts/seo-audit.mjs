@@ -11,7 +11,13 @@ import { join, relative, sep, posix } from 'node:path';
 import { parse } from 'node-html-parser';
 
 const dist = process.argv[2] || 'dist';
-const SITE = process.env.SITE_URL || null;
+const SITE = process.env.SITE_URL || 'https://hotloop.io/docs';
+const BASE = '/docs';
+const stripBase = (pathname) => {
+  if (!pathname) return pathname;
+  if (pathname === BASE || pathname === `${BASE}/`) return '/';
+  return pathname.startsWith(`${BASE}/`) ? pathname.slice(BASE.length) : pathname;
+};
 
 const TITLE_MAX = 60;       // Google truncates around 600px, roughly 60 characters
 const TITLE_MIN = 15;
@@ -166,7 +172,7 @@ for (const f of htmlFiles) {
   else {
     if (!/^https:\/\//.test(canon)) err(route, `canonical is not absolute https: ${canon}`);
     let path;
-    try { path = new URL(canon).pathname; } catch { path = canon; }
+    try { path = stripBase(new URL(canon).pathname); } catch { path = canon; }
     if (!is404 && path !== route) err(route, `canonical points elsewhere: ${canon}`);
     if (SITE && !canon.startsWith(SITE)) err(route, `canonical is not on ${SITE}: ${canon}`);
   }
@@ -179,7 +185,7 @@ for (const f of htmlFiles) {
   if (og && !/^https:\/\//.test(og)) err(route, `og:image is not absolute: ${og}`);
   if (og) {
     try {
-      const ogPath = new URL(og).pathname;
+      const ogPath = stripBase(new URL(og).pathname);
       if (!exists.has(ogPath)) err(route, `og:image does not exist in the build: ${ogPath}`);
     } catch {}
   }
@@ -193,6 +199,12 @@ for (const f of htmlFiles) {
   // images need alt text (empty is fine, it means decorative; absent is not)
   for (const img of root.querySelectorAll('img')) {
     if (img.getAttribute('alt') === undefined) err(route, `<img> without alt: ${img.getAttribute('src')}`);
+    const src = img.getAttribute('src') || '';
+    if (src.startsWith('/') && src !== BASE && !src.startsWith(`${BASE}/`)) err(route, `image src is missing the ${BASE} base: ${src}`);
+  }
+  for (const el of root.querySelectorAll('source[src], video[poster]')) {
+    const src = el.getAttribute('src') || el.getAttribute('poster') || '';
+    if (src.startsWith('/') && src !== BASE && !src.startsWith(`${BASE}/`)) err(route, `media URL is missing the ${BASE} base: ${src}`);
   }
 
   // the 404 page must not be indexed
@@ -217,15 +229,16 @@ for (const f of htmlFiles) {
     for (const tag of [want, 'en', 'x-default']) if (!map.has(tag)) err(route, `hreflang is missing ${tag}`);
     for (const [tag, url] of alts) {
       let path;
-      try { path = new URL(url).pathname; } catch { err(route, `hreflang ${tag} is not an absolute URL: ${url}`); continue; }
+      try { path = stripBase(new URL(url).pathname); } catch { err(route, `hreflang ${tag} is not an absolute URL: ${url}`); continue; }
       if (!url.startsWith('https://')) err(route, `hreflang ${tag} is not https: ${url}`);
+      if (SITE && !url.startsWith(SITE)) err(route, `hreflang ${tag} is not on ${SITE}: ${url}`);
       const there = alternatesByRoute.get(path);
       if (!there) { err(route, `hreflang ${tag} points at a page that is not in the build: ${path}`); continue; }
       if (there.fallback) err(route, `hreflang ${tag} points at ${path}, which is only English under a language folder`);
       if (there.want !== (tag === 'x-default' ? 'en' : tag)) err(route, `hreflang ${tag} points at ${path}, which is ${there.want}`);
-      if (!there.alts.some(([, u]) => new URL(u).pathname === route)) err(route, `hreflang ${tag} (${path}) does not link back`);
+      if (!there.alts.some(([, u]) => stripBase(new URL(u).pathname) === route)) err(route, `hreflang ${tag} (${path}) does not link back`);
     }
-    if (new URL(map.get(want)).pathname !== route) err(route, `hreflang ${want} is not this page`);
+    if (stripBase(new URL(map.get(want)).pathname) !== route) err(route, `hreflang ${want} is not this page`);
   }
 }
 
@@ -234,7 +247,12 @@ for (const [route, links] of linksByRoute) {
   for (const raw of new Set(links)) {
     if (/^(https?:|mailto:|tel:|javascript:)/i.test(raw) || raw.startsWith('//')) continue;
     const [pathPart, frag] = raw.split('#');
-    const abs = pathPart === '' ? route : posix.normalize(pathPart.startsWith('/') ? pathPart : posix.join(posix.dirname(route), pathPart));
+    if (pathPart.startsWith('/') && pathPart !== BASE && !pathPart.startsWith(`${BASE}/`)) {
+      err(route, `internal link is missing the ${BASE} base: ${raw}`);
+      continue;
+    }
+    const rooted = pathPart.startsWith('/') ? stripBase(pathPart) : pathPart;
+    const abs = pathPart === '' ? route : posix.normalize(pathPart.startsWith('/') ? rooted : posix.join(posix.dirname(route), pathPart));
     const candidates = [abs, abs.endsWith('/') ? abs + 'index.html' : abs + '/index.html', abs];
     const hit = candidates.find((c) => exists.has(c));
     if (!hit) { err(route, `broken internal link: ${raw}`); continue; }

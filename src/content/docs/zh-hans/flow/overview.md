@@ -17,15 +17,15 @@ HotLoop Flow 是面向工厂现场的可视化流程引擎，用 Go 编写。您
 
 ### 一个可以直接上线的 Node-RED 替代方案
 
-Node-RED 无序蔓延正在让您付出代价。HotLoop 把同样的连接带进一个属于您自己的系统，自带 19 个原生驱动，屏幕用 HotLoop Glass。[免费试用 HotLoop](https://docs.hotloop.io/flow/install/)。
+Node-RED 无序蔓延正在让您付出代价。HotLoop 把同样的连接带进一个属于您自己的系统，自带 19 个原生驱动，屏幕用 HotLoop Glass。[免费试用 HotLoop](https://hotloop.io/docs/flow/install/)。
 
 ### 可以直接上线的 Node-RED HMI
 
-流程您已经建好了。现在您需要一个能在生产环境里扛得住的 Node-RED HMI。HotLoop Glass 就是这个 HMI。[免费试用 HotLoop](https://docs.hotloop.io/flow/install/)。
+流程您已经建好了。现在您需要一个能在生产环境里扛得住的 Node-RED HMI。HotLoop Glass 就是这个 HMI。[免费试用 HotLoop](https://hotloop.io/docs/flow/install/)。
 
 ### 同样的活，在您自己的工厂里干
 
-您想在车间里做 LabVIEW 的活。HotLoop 与 LabVIEW 兼容，做同样的事：连接机器、保存历史，并在浏览器里放一块屏幕。[免费试用 HotLoop](https://docs.hotloop.io/flow/install/)。
+您想在车间里做 LabVIEW 的活。HotLoop 与 LabVIEW 兼容，做同样的事：连接机器、保存历史，并在浏览器里放一块屏幕。[免费试用 HotLoop](https://hotloop.io/docs/flow/install/)。
 
 [Node-RED 替代方案](https://hotloop.io/node-red-alternative/)保留您的 `flows.json`，[LabVIEW 替代方案](https://hotloop.io/labview-alternative/)从您在 FlowLab 中的 VI 开始。两者读取的都是您已在运行的工厂。
 

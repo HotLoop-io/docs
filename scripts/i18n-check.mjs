@@ -63,7 +63,7 @@ for (const { code } of codes) {
       if (n === 'Flow' && /\bFlow\b/.test(e) === false) continue;
       if (new RegExp(`(^|[^A-Za-z])${norm(n).replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}([^A-Za-z]|$)`).test(norm(e)) && !has(v, n)) err(code, k, `"${n}" is in the English and gone from the translation`);
     }
-    if (v === e && e.length > 24 && !/docs\.hotloop\.io/.test(e)) err(code, k, 'identical to the English');
+    if (v === e && e.length > 24 && !/hotloop\.io\/docs/.test(e)) err(code, k, 'identical to the English');
   }
 }
 

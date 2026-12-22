@@ -1,7 +1,7 @@
 /* HotLoop design tokens. CANONICAL.
  *
  * The only copy that decides anything is this file, in HotLoop-io/HotLoop-io.
- * hotloop.io, docs.hotloop.io, and each product's embedded UI are meant to vendor
+ * hotloop.io, hotloop.io/docs, and each product's embedded UI are meant to vendor
  * a copy of it. A CI step that diffs each copy against this one is planned and
  * does not exist yet, so until it does, keep the copies in sync by hand. Edit
  * it here first, then update them.

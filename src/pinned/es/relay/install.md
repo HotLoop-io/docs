@@ -131,7 +131,7 @@ Guarde esto como `/etc/containers/systemd/relay.container` y cambie el broker, e
 ```ini
 [Unit]
 Description=HotLoop Relay
-Documentation=https://docs.hotloop.io/relay/reference/
+Documentation=https://hotloop.io/docs/relay/reference/
 After=network-online.target
 Wants=network-online.target
 
