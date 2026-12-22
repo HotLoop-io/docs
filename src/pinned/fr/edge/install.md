@@ -1,6 +1,6 @@
 ---
 title: "Installer HotLoop Edge {{hotloop}}"
-description: "Installez HotLoop Edge sur k3s avec Helm ou sur un PC industriel avec Podman Quadlet, puis activez le serveur OPC UA et la publication Sparkplug."
+description: "Installez HotLoop Edge sur k3s avec Helm ou sur un PC industriel avec Podman Quadlet. OPC UA et Sparkplug sont actifs dès le premier démarrage."
 sidebar:
   label: "Installation"
 ---
@@ -40,7 +40,7 @@ Ouvrez `http://localhost:8080`. Les écritures sont désactivées à la livraiso
 
 Les deux sont activés dès la première installation, et chacun reste inactif tant qu'il n'a pas ce qu'il lui faut, si bien qu'aucun n'empêche l'installation ni le démarrage. Mettez l'un ou l'autre à `false` et il ne génère ni listener, ni Service, ni volume, ni Ingress.
 
-**Le serveur OPC UA** est activé (`opcuaServer.enabled`), sur le port 4840, avec l'authentification activée et un identifiant `opcua-reader` généré qu'un administrateur voit sous Paramètres. Fixez `opcuaServer.endpointHost` au nom par lequel un client joint la machine, pour que le certificat y corresponde. [Le serveur OPC UA](/fr/edge/opc-ua-server/) explique le modèle de sécurité, et il est en lecture seule.
+**Le serveur OPC UA** est activé (`opcuaServer.enabled`), sur le port 4840, avec l'authentification activée et un identifiant `opcua-reader` généré qu'un administrateur voit sous Paramètres. Fixez `opcuaServer.endpointHost` au nom par lequel un client joint la machine, pour que le certificat y corresponde. [Le serveur OPC UA](/fr/edge/opc-ua-server/) explique le modèle de sécurité, et un client écrit un tag armé via Safe writes.
 
 **La santé du boîtier et le montage de l'hôte.** Le serveur OPC UA du chart sert aussi la santé de ce boîtier (CPU, mémoire, disque, et gigue temps réel quand un agent écrit le fichier) pour le tableau de bord EmberNet, et il crée pour le tableau de bord un identifiant qui peut lire les tags et les valeurs, rien d'autre. C'est activé par défaut : le chart monte la racine de l'hôte sur `/host` et son `/proc` sur `/host/proc`, tous deux en lecture seule, sans ajouter de privilège. Un cluster qui applique le profil Pod Security restreint refuse un hostPath, et il faut alors mettre `opcuaServer.dashboard.boxHealth.enabled: false` pour ne plus avoir ni périphérique ni montage, ou `opcuaServer.dashboard.boxHealth.hostMount: false` pour garder le périphérique, avec la lecture du disque et du CPU signalée comme mauvaise en indiquant quoi monter. [Le serveur OPC UA](/fr/edge/opc-ua-server/#santé-de-la-machine-pour-le-tableau-de-bord-embernet) donne le reste.
 

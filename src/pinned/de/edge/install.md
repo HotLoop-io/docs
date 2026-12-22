@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Edge {{hotloop}} installieren"
-description: "HotLoop Edge auf k3s mit Helm oder auf einem Industrie-PC mit Podman Quadlet installieren, dann OPC-UA-Server und Sparkplug einschalten."
+description: "HotLoop Edge auf k3s mit Helm oder auf einem Industrie-PC mit Podman Quadlet installieren. OPC UA und Sparkplug sind vom ersten Start an an."
 sidebar:
   label: "Installation"
 ---
@@ -40,7 +40,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 Beide sind von der ersten Installation an an, und jedes bleibt untätig, bis es hat, was es braucht, sodass keines die Installation oder den Start verhindert. Setzen Sie eines von beiden auf `false`, und es erzeugt keinen Listener, keinen Service, kein Volume und keinen Ingress.
 
-**Der OPC-UA-Server** ist an (`opcuaServer.enabled`), auf Port 4840, mit eingeschalteter Authentifizierung und einem erzeugten Login `opcua-reader`, den ein Administrator unter Einstellungen sieht. Setzen Sie `opcuaServer.endpointHost` auf den Namen, unter dem ein Client die Maschine erreicht, damit das Zertifikat dazu passt. [Der OPC-UA-Server](/de/edge/opc-ua-server/) beschreibt das Sicherheitsmodell, und er ist schreibgeschützt.
+**Der OPC-UA-Server** ist an (`opcuaServer.enabled`), auf Port 4840, mit eingeschalteter Authentifizierung und einem erzeugten Login `opcua-reader`, den ein Administrator unter Einstellungen sieht. Setzen Sie `opcuaServer.endpointHost` auf den Namen, unter dem ein Client die Maschine erreicht, damit das Zertifikat dazu passt. [Der OPC-UA-Server](/de/edge/opc-ua-server/) beschreibt das Sicherheitsmodell, und ein Client schreibt einen scharfgeschalteten Tag über Safe writes.
 
 **Box-Gesundheit und der Host-Mount.** Der OPC-UA-Server des Charts liefert auch die Gesundheit dieser Box (CPU, Speicher, Platte und Echtzeit-Jitter, wenn ein Agent die Datei schreibt) für das EmberNet-Dashboard und legt für das Dashboard einen Login an, der Tags und Werte lesen kann und sonst nichts. Das ist standardmäßig an: Das Chart mountet das Root des Hosts unter `/host` und dessen `/proc` unter `/host/proc`, beides schreibgeschützt, und fügt keine Rechte hinzu. Ein Cluster, der das restriktive Pod-Security-Profil durchsetzt, lehnt einen hostPath ab, und dort setzen Sie `opcuaServer.dashboard.boxHealth.enabled: false` für kein Gerät und keine Mounts oder `opcuaServer.dashboard.boxHealth.hostMount: false`, um das Gerät zu behalten, wobei die Platten- und CPU-Werte als schlecht markiert werden und sagen, was zu mounten ist. [Der OPC-UA-Server](/de/edge/opc-ua-server/#gerätezustand-für-das-embernet-dashboard) hat den Rest.
 

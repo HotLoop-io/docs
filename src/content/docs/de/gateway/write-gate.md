@@ -109,4 +109,4 @@ Die Anwendung kann nicht alles erzwingen, und es ist besser, das zu sagen, als S
 
 - **Es ist keine Verriegelung.** Eine Abschaltung, die Menschen oder die Anlage schützt, gehört in die SPS, fest verdrahtet, wo sie hingehört, und nicht in etwas, das in einem Netzwerk läuft.
 - **Es überwacht Ihren Broker nicht.** Wenn Sie Knotenbefehle per MQTT a Relays senden, muss die eigene Zugriffskontrolle des Brokers einschränken, wer sie veröffentlichen darf, nämlich auf die Zugangsdaten des Gateways.
-- **Der OPC-UA-Server kann gar nicht schreiben.** Er ist schreibgeschützt, ohne Schreib-Handler und ohne Einstellung, die einen hinzufügt, sodass das SCADA, das ihn liest, darüber nichts ansteuern kann.
+- **Der OPC-UA-Server schreibt über Safe writes.** Ein angemeldeter Benutzer mit `values.write` schreibt einen als schreibbar markierten Tag, und `safety.allowWrites` muss weiter an sein. Eine anonyme Sitzung bleibt schreibgeschützt. [Einen Tag schreiben](/de/edge/opc-ua-server/#ein-tag-schreiben) hat die Statuscodes.

@@ -1,6 +1,6 @@
 ---
 title: "OPC UA-server"
-description: "Publiser konfigurerte enheter og tags som et skrivebeskyttet OPC UA-adresserom, så SCADA-systemet du allerede eier ser alle tags uten ny driver."
+description: "Publiser konfigurerte enheter og tags som et OPC UA-adresserom, så SCADA-systemet du allerede eier ser alle tags og skriver en armert tag gjennom Safe writes."
 ---
 
 OPC UA-serveren i HotLoop publiserer, siden 4.13.0, enhetene og taggene som er konfigurert i Gateway som et OPC UA-adresserom. En OPC UA-klient fra en tredjepart, en SCADA-pakke, en HMI, en historian eller et testverktøy som UaExpert kan dermed lese Gatewayens live tags uten at noen skriver en HotLoop-driver for den andre siden.

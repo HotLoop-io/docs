@@ -70,7 +70,7 @@ MQTT 历史库保存每一个 topic。ISA-18.2 报警管理把每个事件都留
 
 HotLoop 是一套代码，作为四个产品发布，全部从同一个标签一起发布：IoT、Edge、Gateway 和 Relay。Gateway 是顶端：包含 IoT 和 Edge 的一切，外加设备群管理、多站点汇总和定时报告。功能区分产品，协议绝不区分：每个产品都支持我们拥有的每一种协议，没有人需要为了读取自己工作台上的 PLC 而升级到更高档。[产品阵容](/zh-hans/products/)说明了各个产品包含什么。
 
-四个产品今天都可以安装，版本都是 {{hotloop}}。Relay 有自己的镜像和 Chart，约 15 MB，而 Gateway 是 37 MB，没有数据库也没有界面。Gateway 的设备群管理通过设备群屏幕跟踪并指挥每一个已注册的 Relay，所有控制在 API（`/api/fleet`）上也同样可用。
+四个产品今天都可以安装，版本都是 {{hotloop}}。Relay 有自己的镜像和 Chart，约 15 MB，而 Gateway 是 37 MB，没有数据库也没有界面。Gateway 的设备群管理通过 API 和 MCP（`/api/fleet`）跟踪并指挥每一个已注册的 Relay。Gateway 的界面里没有设备群屏幕。
 
 要在工厂里使用？[在企业中使用 HotLoop](/zh-hans/business/)介绍了许可以及如何联系我们。
 

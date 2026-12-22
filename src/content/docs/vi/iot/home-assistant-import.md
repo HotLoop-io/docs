@@ -73,7 +73,7 @@ Một `repeat` có số lần được viết ra bấy nhiêu lần, tối đa 2
 
 Một điều HotLoop không thể diễn đạt chính xác sẽ khiến cả mục bị từ chối, và kế hoạch nêu rõ điều đó. Một quy tắc điều khiển thiết bị có thể đến chỉ với một nửa số bước. Nó có thể đến với trigger kích hoạt theo thứ khác với trước. Nó sẽ chạy và làm sai, còn tệ hơn là không đến.
 
-Vì vậy những mục sau là `unsupported`, kèm lý do trong kế hoạch. Mẫu Jinja ở bất cứ đâu (trong điều kiện, giá trị, độ trễ) không được hỗ trợ. `choose`, `if`, `repeat`, `parallel`, `wait_template` và `wait_for_trigger` cũng vậy. Trigger thuộc tính bị loại, trigger thiết bị, vùng, sự kiện, lịch và mẫu cũng vậy. Đích là thiết bị và nhãn cũng bị loại. Bất kỳ khóa nào trên trigger hay điều kiện mà bộ nhập không đọc đều bị loại. Một khóa như `weekday` đổi ý nghĩa của trigger.
+Vì vậy những mục sau là `unsupported`, kèm lý do trong kế hoạch. Mẫu Jinja không phải một biểu thức thì không được hỗ trợ. `choose` và `if` đến dưới dạng script hỗ trợ nhánh. Một `repeat` với `count` nguyên từ 1 đến 20 được viết ra bấy nhiêu lần. `repeat` với `while`, `until` hoặc `for_each` không được hỗ trợ. Số lần dạng mẫu, số lần ngoài 1 đến 20, và `repeat.index` cũng không được hỗ trợ. `choose` hoặc `if` lồng quá giới hạn độ sâu script bị từ chối. Một `condition` đơn, hoặc một `stop` không làm lần chạy thất bại, bên trong một nhánh bị từ chối. `parallel` và `wait_for_trigger` không được hỗ trợ. `wait_template` không có thời hạn chờ không được hỗ trợ. Trigger thuộc tính bị loại, trigger thiết bị, vùng, sự kiện, lịch và mẫu cũng vậy. Đích là thiết bị và nhãn cũng bị loại. Bất kỳ khóa nào trên trigger hay điều kiện mà bộ nhập không đọc đều bị loại. Một khóa như `weekday` đổi ý nghĩa của trigger.
 
 Ba trạng thái nữa:
 

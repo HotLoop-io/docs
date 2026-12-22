@@ -1,6 +1,6 @@
 ---
 title: "OPC UA 服务器"
-description: "把配置好的设备和变量发布为只读的 OPC UA 地址空间，让您现有的 SCADA 无需新驱动就能看到每个变量。"
+description: "把配置好的设备和变量发布为 OPC UA 地址空间，让您现有的 SCADA 看到每个变量，并通过 Safe writes 写入已启用的变量。"
 ---
 
 HotLoop 的 OPC UA 服务器自 4.13.0 起，把 Gateway 中配置的设备和变量发布为 OPC UA 地址空间。第三方 OPC UA 客户端、SCADA 软件包、HMI、历史数据库，或 UaExpert 这类测试工具，都可以读取 Gateway 的实时变量，无需任何人为另一端编写 HotLoop 驱动。
