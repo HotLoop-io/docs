@@ -89,7 +89,7 @@
  }
 };
   function go() {
-    var path = location.pathname.replace(/\/?$/, '/');
+    var path = location.pathname.replace(/^\/docs(?=\/|$)/, '').replace(/\/?$/, '/') || '/';
     var map = A[path];
     if (!map || !location.hash) return;
     var old;

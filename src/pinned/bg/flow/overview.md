@@ -15,15 +15,15 @@ HotLoop Flow е визуален механизъм за потоци за це�
 
 ### Алтернатива на Node-RED, която можете да пуснете в производство
 
-Разрастването на Node-RED ви струва скъпо. HotLoop пренася същите връзки в система, която е ваша, с 19 вградени драйвера и HotLoop Glass за екраните. [Опитайте HotLoop безплатно](https://docs.hotloop.io/flow/install/).
+Разрастването на Node-RED ви струва скъпо. HotLoop пренася същите връзки в система, която е ваша, с 19 вградени драйвера и HotLoop Glass за екраните. [Опитайте HotLoop безплатно](https://hotloop.io/docs/flow/install/).
 
 ### HMI за Node-RED, който можете да пуснете в производство
 
-Построихте потоците. Сега ви трябва HMI за Node-RED, който издържа в производство. HotLoop Glass е този HMI. [Опитайте HotLoop безплатно](https://docs.hotloop.io/flow/install/).
+Построихте потоците. Сега ви трябва HMI за Node-RED, който издържа в производство. HotLoop Glass е този HMI. [Опитайте HotLoop безплатно](https://hotloop.io/docs/flow/install/).
 
 ### Същата работа, в завод, който е ваш
 
-Искате работата на LabVIEW в цеха. HotLoop е съвместим с LabVIEW и върши същата работа: свързва машината, пази историята и поставя екран в браузъра. [Опитайте HotLoop безплатно](https://docs.hotloop.io/flow/install/).
+Искате работата на LabVIEW в цеха. HotLoop е съвместим с LabVIEW и върши същата работа: свързва машината, пази историята и поставя екран в браузъра. [Опитайте HotLoop безплатно](https://hotloop.io/docs/flow/install/).
 
 [Алтернативите на Node-RED](https://hotloop.io/node-red-alternative/) запазват вашия `flows.json`, а [алтернативите на LabVIEW](https://hotloop.io/labview-alternative/) тръгват от вашите VI във FlowLab. И двете четат завода, който вече управлявате.
 

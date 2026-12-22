@@ -18,7 +18,7 @@ We added it because a drop-oldest wire failed to drain once in a few thousand te
 ## What changed
 
 - The license text shipped in the image spells EmberNet the way the canonical copy does. Three lines, spelling only.
-- The README's pictures are plain images, light then dark, so they show on docs.hotloop.io.
+- The README's pictures are plain images, light then dark, so they show on hotloop.io/docs.
 
 ## New settings
 

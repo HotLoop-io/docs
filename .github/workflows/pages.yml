@@ -1,8 +1,10 @@
 name: Deploy Pages
 
-# Deploys docs.hotloop.io on every push to main. Pages keeps serving the last
-# successful deployment if a build fails, so a broken build never takes the site
-# down. Pages must be set to "GitHub Actions" as its source in the repo settings.
+# Builds the docs for https://hotloop.io/docs/ on every push to main. Pages keeps
+# serving the last successful deployment if a build fails, so a broken build never
+# takes the origin down. Pages must be set to "GitHub Actions" as its source.
+# The companion site HotLoop-io/HotLoop-io.github.io serves this build at /docs/
+# on hotloop.io. After that cutover, https://docs.hotloop.io/* 301s to https://hotloop.io/docs/*.
 on:
   push:
     branches: [main]
@@ -44,9 +46,10 @@ jobs:
       - name: Save the live sitemap
         if: github.event_name != 'pull_request'
         env:
-          HOST: docs.hotloop.io
+          HOST: hotloop.io
           KEY: e15b34670c58ec3bb0213604cd0b70a5
           ENTRY: sitemap-index.xml
+          SITE_BASE_OVERRIDE: https://hotloop.io/docs
         run: scripts/indexnow.sh snapshot
 
       - run: npm ci
@@ -92,9 +95,14 @@ jobs:
 
       - run: npm run build
 
+      # Astro writes files at the root of dist/ with every URL under /docs. Pack them
+      # under pages/docs so a site root (Pages origin or hotloop.io nginx) serves /docs/.
+      - name: Pack the build under /docs
+        run: node scripts/pack-pages.mjs dist pages
+
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: pages
 
       - name: Keep the sitemaps for the IndexNow ping
         if: github.event_name != 'pull_request'
@@ -133,7 +141,8 @@ jobs:
           path: indexnow
       - name: Ping
         env:
-          HOST: docs.hotloop.io
+          HOST: hotloop.io
           KEY: e15b34670c58ec3bb0213604cd0b70a5
           ENTRY: sitemap-index.xml
+          SITE_BASE_OVERRIDE: https://hotloop.io/docs
         run: scripts/indexnow.sh ping indexnow/after

@@ -49,6 +49,7 @@ async function vale() {
 const walk = (d, o = []) => { for (const e of readdirSync(d)) { const p = join(d, e); statSync(p).isDirectory() ? walk(p, o) : o.push(p); } return o; };
 
 // One markdown file per page, named for its site so the site rules apply (docs.hotloop.io__<slug>.page.md).
+// The prefix stays docs.hotloop.io so Vale keeps the docs rules; hotloop.io*.md would turn on the marketing Raspberry Pi rule.
 const work = join(ROOT, 'node_modules/.cache/voice-gate-copy');
 rmSync(work, { recursive: true, force: true });
 mkdirSync(work, { recursive: true });

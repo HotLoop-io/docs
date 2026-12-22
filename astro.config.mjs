@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
 
 import { existsSync, readFileSync } from 'node:fs';
+import { BASE_PATH, DOCS_HOME, SITE, withBase } from './src/site.mjs';
 
 // English plus the thirteen languages the HotLoop products ship in. English stays at the root, so every
 // existing URL is where it was; the others sit under their own folder. Starlight serves the English page
@@ -54,10 +55,11 @@ const hasOwnPage = (folder, rest) => {
 };
 const FOLDERS = Object.keys(LOCALES).filter((k) => k !== 'root');
 // Legal boilerplate answers 200 but is not a page we want found, so it stays out of the sitemap too.
-const NOT_IN_SITEMAP = /^https:\/\/[^/]+\/(?:[a-z-]+\/)?(?:license|terms)\/?$/;
+const NOT_IN_SITEMAP = /^https:\/\/[^/]+\/docs\/(?:[a-z-]+\/)?(?:license|terms)\/?$/;
 const sitemapFilter = (page) => {
   if (NOT_IN_SITEMAP.test(page)) return false;
-  const m = /^https:\/\/[^/]+\/([^/]+)\/(.*?)\/?$/.exec(page);
+  const path = new URL(page).pathname.replace(/^\/docs(?=\/|$)/, '') || '/';
+  const m = /^\/([^/]+)\/(.*?)\/?$/.exec(path);
   if (!m || !FOLDERS.includes(m[1])) return true;
   return hasOwnPage(m[1], m[2]);
 };
@@ -74,7 +76,8 @@ const DETECT = `(function(){
   document.addEventListener('change',function(e){
     var s=e.target&&e.target.closest?e.target.closest('starlight-lang-select select'):null;
     if(!s)return;
-    var m=/^\\/(es|fr|it|de|nb|bg|el|ko|ja|vi|hi|zh-hans|ar)(\\/|$)/.exec(String(s.value).replace(/^https?:\\/\\/[^/]+/,''));
+    var path=String(s.value).replace(/^https?:\\/\\/[^/]+/,'').replace(/^\\/docs(?=\\/|$)/,'')||'/';
+    var m=/^\\/(es|fr|it|de|nb|bg|el|ko|ja|vi|hi|zh-hans|ar)(\\/|$)/.exec(path);
     set(m?(m[1]==='zh-hans'?'zh-Hans':m[1]):'en');
   },true);
   if(document.documentElement.lang!=='en')return;
@@ -102,7 +105,8 @@ const localize = (items) => items.map((it) => {
   return out;
 });
 
-const site = 'https://docs.hotloop.io';
+const site = SITE;
+const docsHome = DOCS_HOME;
 
 // The sync (scripts/sync-docs.mjs) writes which pages exist and whether each is in the
 // latest release. The sidebar is built from it, so a page can't be forgotten.
@@ -136,6 +140,7 @@ const relSort = (a, b) => b.slug.localeCompare(a.slug, undefined, { numeric: tru
 
 export default defineConfig({
   site,
+  base: BASE_PATH,
   trailingSlash: 'always',
   // The old hand-written pages. Anything that linked to them lands somewhere real.
   redirects: {
@@ -278,21 +283,21 @@ export default defineConfig({
             {
               '@context': 'https://schema.org',
               '@type': 'WebSite',
-              '@id': `${site}/#website`,
+              '@id': `${docsHome}#website`,
               name: 'HotLoop Docs',
-              url: `${site}/`,
+              url: docsHome,
               inLanguage: 'en',
               publisher: { '@type': 'Organization', '@id': 'https://hotloop.io/#organization', name: 'HotLoop', url: 'https://hotloop.io/' },
             },
           ]).replace(/</g, '\\u003c'),
         },
-        { tag: 'meta', attrs: { property: 'og:image', content: `${site}/og/docs.png` } },
+        { tag: 'meta', attrs: { property: 'og:image', content: `${docsHome}og/docs.png` } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
-        { tag: 'meta', attrs: { name: 'twitter:image', content: `${site}/og/docs.png` } },
-        { tag: 'link', attrs: { rel: 'icon', href: '/icon-32.png', sizes: '32x32', type: 'image/png' } },
-        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' } },
-        { tag: 'link', attrs: { rel: 'manifest', href: '/site.webmanifest' } },
+        { tag: 'meta', attrs: { name: 'twitter:image', content: `${docsHome}og/docs.png` } },
+        { tag: 'link', attrs: { rel: 'icon', href: withBase('/icon-32.png'), sizes: '32x32', type: 'image/png' } },
+        { tag: 'link', attrs: { rel: 'apple-touch-icon', href: withBase('/apple-touch-icon.png') } },
+        { tag: 'link', attrs: { rel: 'manifest', href: withBase('/site.webmanifest') } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#FBFAF8', media: '(prefers-color-scheme: light)' } },
         { tag: 'meta', attrs: { name: 'theme-color', content: '#14120F', media: '(prefers-color-scheme: dark)' } },
       ],
