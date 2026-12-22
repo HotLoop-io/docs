@@ -10,10 +10,10 @@ HotLoop for CODESYS е HotLoop до runtime на CODESYS. EmberNet го паке
 
 Къде се намира в документацията на EmberNet:
 
-- [HotLoop for CODESYS в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
-- [Преглед на App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop for CODESYS в EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [Преглед на App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
 
 Страницата за Gateway покрива и HotLoop Transmitter, библиотеката за CODESYS, която публикува OPC UA PubSub.
 

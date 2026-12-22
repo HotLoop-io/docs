@@ -10,8 +10,8 @@ HotLoop Transmitter एक CODESYS लाइब्रेरी है जो PLC
 
 वे EmberNet पेज जो इसका ज़िक्र करते हैं:
 
-- [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet पर HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) में लाइसेंस और हमसे संपर्क करने का तरीका है।
 

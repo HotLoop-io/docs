@@ -10,8 +10,8 @@ HotLoop Transmitter là một thư viện CODESYS xuất bản giá trị của 
 
 Các trang EmberNet nhắc đến nó:
 
-- [HotLoop Gateway trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop for CODESYS trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Gateway trên EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop for CODESYS trên EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.
 

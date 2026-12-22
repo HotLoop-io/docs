@@ -9,15 +9,15 @@ HotLoop Flow е визуален механизъм за потоци за це�
 
 Къде се намира в документацията на EmberNet:
 
-- [HotLoop Flow в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [Общ преглед на App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Node-RED в EmberNet](https://docs.embernet.ai/docs/app-store/node-red)
-- [AnvilMQ в EmberNet](https://docs.embernet.ai/docs/app-store/anvilmq)
-- [Брокер за съобщения AnvilMQ](https://docs.embernet.ai/docs/services/anvilmq)
-- [Достъп до EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
-- [HotLoop Gateway в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Relay в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [HotLoop Cascade в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
+- [HotLoop Flow в EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
+- [Общ преглед на App Store](https://embernet.ai/docs/app-store/overview)
+- [Node-RED в EmberNet](https://embernet.ai/docs/app-store/node-red)
+- [AnvilMQ в EmberNet](https://embernet.ai/docs/app-store/anvilmq)
+- [Брокер за съобщения AnvilMQ](https://embernet.ai/docs/services/anvilmq)
+- [Достъп до EmberCORE](https://embernet.ai/docs/dashboard/access)
+- [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Relay в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Cascade в EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 [HotLoop в бизнеса](/bg/business/) обяснява лиценза и как да се свържете с нас.
 

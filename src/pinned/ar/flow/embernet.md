@@ -9,15 +9,15 @@ HotLoop Flow محرك تدفقات مرئي للمصنع. تقوم EmberNet بت
 
 مكانه في وثائق EmberNet:
 
-- [HotLoop Flow على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [نظرة عامة على App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Node-RED على EmberNet](https://docs.embernet.ai/docs/app-store/node-red)
-- [AnvilMQ على EmberNet](https://docs.embernet.ai/docs/app-store/anvilmq)
-- [وسيط رسائل AnvilMQ](https://docs.embernet.ai/docs/services/anvilmq)
-- [الوصول إلى EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
-- [HotLoop Gateway على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Relay على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [HotLoop Cascade على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
+- [HotLoop Flow على EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
+- [نظرة عامة على App Store](https://embernet.ai/docs/app-store/overview)
+- [Node-RED على EmberNet](https://embernet.ai/docs/app-store/node-red)
+- [AnvilMQ على EmberNet](https://embernet.ai/docs/app-store/anvilmq)
+- [وسيط رسائل AnvilMQ](https://embernet.ai/docs/services/anvilmq)
+- [الوصول إلى EmberCORE](https://embernet.ai/docs/dashboard/access)
+- [HotLoop Gateway على EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Relay على EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Cascade على EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 تغطي صفحة [استخدام HotLoop في الأعمال](/ar/business/) الترخيص وطريقة التواصل معنا.
 

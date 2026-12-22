@@ -11,9 +11,9 @@ HotLoop Cascade er arbeidsflytautomatisering der hvert trinn har et sjekkpunkt. 
 
 Hvor det står i EmberNet-dokumentasjonen:
 
-- [HotLoop Cascade i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [Oversikt over App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
+- [HotLoop Cascade i EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [Oversikt over App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway i EmberNet](https://embernet.ai/docs/app-store/hotloop)
 
 [Bruke HotLoop i en bedrift](/nb/business/) dekker lisens og hvordan du kommer i kontakt med oss.
 

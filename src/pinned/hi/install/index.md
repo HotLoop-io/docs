@@ -71,7 +71,7 @@ EmberNet पर इंस्टॉल का मतलब है App Store। �
 
    ![नोड के CPU, मेमोरी और डिस्क उपयोग के लाइव गेज वाला HotLoop बोर्ड, मेनू में Glass के साथ](/embernet-install/hotloop-install-08-board-live.webp)
 
-EmberNet के दस्तावेज़ भी यही इंस्टॉल पेज दर पेज समझाते हैं: [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)।
+EmberNet के दस्तावेज़ भी यही इंस्टॉल पेज दर पेज समझाते हैं: [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)।
 
 ## इसे असली प्लांट पर लगाने से पहले
 

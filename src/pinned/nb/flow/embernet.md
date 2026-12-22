@@ -9,15 +9,15 @@ HotLoop Flow er en visuell flytmotor for fabrikkgulvet. EmberNet pakker og insta
 
 Hvor det står i EmberNet-dokumentasjonen:
 
-- [HotLoop Flow i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [Oversikt over App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Node-RED i EmberNet](https://docs.embernet.ai/docs/app-store/node-red)
-- [AnvilMQ i EmberNet](https://docs.embernet.ai/docs/app-store/anvilmq)
-- [AnvilMQ meldingsbroker](https://docs.embernet.ai/docs/services/anvilmq)
-- [Tilgang til EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
-- [HotLoop Gateway i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Relay i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [HotLoop Cascade i EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
+- [HotLoop Flow i EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
+- [Oversikt over App Store](https://embernet.ai/docs/app-store/overview)
+- [Node-RED i EmberNet](https://embernet.ai/docs/app-store/node-red)
+- [AnvilMQ i EmberNet](https://embernet.ai/docs/app-store/anvilmq)
+- [AnvilMQ meldingsbroker](https://embernet.ai/docs/services/anvilmq)
+- [Tilgang til EmberCORE](https://embernet.ai/docs/dashboard/access)
+- [HotLoop Gateway i EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Relay i EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Cascade i EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 [Bruke HotLoop i en bedrift](/nb/business/) dekker lisens og hvordan du kommer i kontakt med oss.
 

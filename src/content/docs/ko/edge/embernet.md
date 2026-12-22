@@ -11,13 +11,13 @@ HotLoop Edge는 IoT에 OPC UA 서버와 저장 후 전달 방식의 Sparkplug B 
 
 EmberNet 문서에서 볼 수 있는 곳입니다.
 
-- [EmberNet의 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [App Store 개요](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet의 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet의 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet의 FUXA](https://docs.embernet.ai/docs/app-store/fuxa)
-- [EmberNet의 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet의 HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [App Store 개요](https://embernet.ai/docs/app-store/overview)
+- [EmberNet의 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet의 HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet의 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet의 FUXA](https://embernet.ai/docs/app-store/fuxa)
+- [EmberNet의 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 FUXA는 OPC UA로 Edge를 읽고, HotLoop for CODESYS는 런타임 옆에 Edge를 설치합니다.
 

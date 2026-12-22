@@ -10,10 +10,10 @@ HotLoop for CODESYS CODESYS रनटाइम के बगल में चल
 
 EmberNet दस्तावेज़ में यह कहाँ है:
 
-- [EmberNet पर HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
-- [App Store अवलोकन](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet पर HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [App Store अवलोकन](https://embernet.ai/docs/app-store/overview)
+- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
 
 Gateway पेज HotLoop Transmitter को भी कवर करता है, वह CODESYS लाइब्रेरी जो OPC UA PubSub प्रकाशित करती है।
 

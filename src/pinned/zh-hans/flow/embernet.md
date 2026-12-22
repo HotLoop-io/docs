@@ -9,15 +9,15 @@ HotLoop Flow 是面向工厂现场的可视化流程引擎。EmberNet 从 App St
 
 它在 EmberNet 文档中的位置：
 
-- [EmberNet 上的 HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [App Store 概览](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet 上的 Node-RED](https://docs.embernet.ai/docs/app-store/node-red)
-- [EmberNet 上的 AnvilMQ](https://docs.embernet.ai/docs/app-store/anvilmq)
-- [AnvilMQ 消息代理](https://docs.embernet.ai/docs/services/anvilmq)
-- [EmberCORE 访问](https://docs.embernet.ai/docs/dashboard/access)
-- [EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet 上的 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet 上的 HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
+- [EmberNet 上的 HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
+- [App Store 概览](https://embernet.ai/docs/app-store/overview)
+- [EmberNet 上的 Node-RED](https://embernet.ai/docs/app-store/node-red)
+- [EmberNet 上的 AnvilMQ](https://embernet.ai/docs/app-store/anvilmq)
+- [AnvilMQ 消息代理](https://embernet.ai/docs/services/anvilmq)
+- [EmberCORE 访问](https://embernet.ai/docs/dashboard/access)
+- [EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet 上的 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet 上的 HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 [在企业中使用 HotLoop](/zh-hans/business/)介绍许可方式和联系我们的方法。
 

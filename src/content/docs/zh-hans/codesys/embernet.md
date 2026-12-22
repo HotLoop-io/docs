@@ -10,10 +10,10 @@ HotLoop for CODESYS 是与 CODESYS 运行时并排运行的 HotLoop。EmberNet �
 
 它在 EmberNet 文档中的位置：
 
-- [EmberNet 上的 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
-- [App Store 概览](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet 上的 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet 上的 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [App Store 概览](https://embernet.ai/docs/app-store/overview)
+- [EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet 上的 HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
 
 Gateway 页面还涵盖 HotLoop Transmitter，即发布 OPC UA PubSub 的 CODESYS 库。
 

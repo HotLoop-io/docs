@@ -73,7 +73,7 @@ EmberNet では、インストールは App Store です。選んだノードに
 
    ![ノードの CPU、メモリ、ディスク使用率のライブゲージが並ぶ HotLoop のボード、メニューに Glass がある](/embernet-install/hotloop-install-08-board-live.webp)
 
-EmberNet のドキュメントでも、同じインストールをページごとに順に説明しています。[EmberNet 上の HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
+EmberNet のドキュメントでも、同じインストールをページごとに順に説明しています。[EmberNet 上の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 
 ## 実際の工場に入れる前に
 

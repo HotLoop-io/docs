@@ -73,7 +73,7 @@ Ihr Browser kann dieses Video nicht abspielen. <a href="/embernet-install/instal
 
    ![Das HotLoop-Board mit Live-Anzeigen für CPU-, Speicher- und Datenträgerauslastung des Knotens, mit Glass im Menü](/embernet-install/hotloop-install-08-board-live.webp)
 
-Die EmberNet-Dokumentation führt dieselbe Installation Seite für Seite vor: [HotLoop Gateway auf EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
+Die EmberNet-Dokumentation führt dieselbe Installation Seite für Seite vor: [HotLoop Gateway auf EmberNet](https://embernet.ai/docs/app-store/hotloop).
 
 ## Bevor Sie eines in ein echtes Werk stellen
 

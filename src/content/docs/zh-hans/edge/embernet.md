@@ -11,13 +11,13 @@ HotLoop Edge 是 IoT 加上 OPC UA 服务器，以及带存储转发的 Sparkplu
 
 它在 EmberNet 文档中的位置：
 
-- [EmberNet 上的 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [App Store 概览](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet 上的 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet 上的 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet 上的 FUXA](https://docs.embernet.ai/docs/app-store/fuxa)
-- [EmberNet 上的 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet 上的 HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [App Store 概览](https://embernet.ai/docs/app-store/overview)
+- [EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet 上的 HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet 上的 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet 上的 FUXA](https://embernet.ai/docs/app-store/fuxa)
+- [EmberNet 上的 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 FUXA 通过 OPC UA 读取 Edge，HotLoop for CODESYS 则把它安装在运行时旁边。
 

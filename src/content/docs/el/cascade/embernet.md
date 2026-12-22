@@ -11,9 +11,9 @@ editUrl: false
 
 Πού βρίσκεται στα έγγραφα του EmberNet:
 
-- [Το HotLoop Cascade στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [Επισκόπηση του App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Το HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
+- [Το HotLoop Cascade στο EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [Επισκόπηση του App Store](https://embernet.ai/docs/app-store/overview)
+- [Το HotLoop Gateway στο EmberNet](https://embernet.ai/docs/app-store/hotloop)
 
 Το [HotLoop σε επιχείρηση](/el/business/) καλύπτει την άδεια χρήσης και πώς θα επικοινωνήσετε μαζί μας.
 

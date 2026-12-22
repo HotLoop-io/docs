@@ -9,17 +9,17 @@ HotLoop Gateway е пълният архив на данни, сървърът �
 
 Къде се намира в документацията на EmberNet:
 
-- [HotLoop Gateway в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [Общ преглед на App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Общ преглед на платформата](https://docs.embernet.ai/docs/platform/overview)
-- [Архитектура на платформата](https://docs.embernet.ai/docs/platform/architecture)
-- [Достъп до EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
-- [HotLoop Edge в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop IoT в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Relay в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [HotLoop Flow в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [HotLoop Cascade в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [HotLoop for CODESYS в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [Общ преглед на App Store](https://embernet.ai/docs/app-store/overview)
+- [Общ преглед на платформата](https://embernet.ai/docs/platform/overview)
+- [Архитектура на платформата](https://embernet.ai/docs/platform/architecture)
+- [Достъп до EmberCORE](https://embernet.ai/docs/dashboard/access)
+- [HotLoop Edge в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop IoT в EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop Relay в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Flow в EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
+- [HotLoop Cascade в EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [HotLoop for CODESYS в EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [HotLoop в бизнеса](/bg/business/) обяснява лиценза и как да се свържете с нас.
 

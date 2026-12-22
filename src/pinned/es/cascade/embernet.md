@@ -9,9 +9,9 @@ HotLoop Cascade es automatización de flujos de trabajo en la que cada paso tien
 
 Dónde está en la documentación de EmberNet:
 
-- [HotLoop Cascade en EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [Resumen de la App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway en EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
+- [HotLoop Cascade en EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [Resumen de la App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway en EmberNet](https://embernet.ai/docs/app-store/hotloop)
 
 [Usar HotLoop en una empresa](/es/business/) explica la licencia y cómo contactarnos.
 

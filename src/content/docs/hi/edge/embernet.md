@@ -11,13 +11,13 @@ HotLoop Edge, IoT के साथ एक OPC UA सर्वर और स्�
 
 EmberNet दस्तावेज़ों में यह कहाँ है:
 
-- [EmberNet पर HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [App Store का सारांश](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet पर HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet पर FUXA](https://docs.embernet.ai/docs/app-store/fuxa)
-- [EmberNet पर HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
+- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet पर HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet पर FUXA](https://embernet.ai/docs/app-store/fuxa)
+- [EmberNet पर HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 FUXA, OPC UA के ज़रिए Edge को पढ़ता है, और HotLoop for CODESYS उसे रनटाइम के बगल में इंस्टॉल करता है।
 

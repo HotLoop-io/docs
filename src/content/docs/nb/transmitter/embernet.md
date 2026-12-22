@@ -10,8 +10,8 @@ HotLoop Transmitter er et CODESYS-bibliotek som publiserer PLS-verdier som OPC U
 
 EmberNet-sidene som nevner det:
 
-- [HotLoop Gateway på EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop for CODESYS på EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Gateway på EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop for CODESYS på EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [Bruke HotLoop i en bedrift](/nb/business/) forklarer lisensiering og hvordan du når oss.
 

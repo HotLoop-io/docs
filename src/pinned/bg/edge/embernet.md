@@ -9,13 +9,13 @@ HotLoop Edge е IoT плюс OPC UA сървър и публикуване по 
 
 Къде се намира в документацията на EmberNet:
 
-- [HotLoop Edge в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [Общ преглед на App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop IoT в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Relay в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [FUXA в EmberNet](https://docs.embernet.ai/docs/app-store/fuxa)
-- [HotLoop for CODESYS в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Edge в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [Общ преглед на App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop IoT в EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop Relay в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [FUXA в EmberNet](https://embernet.ai/docs/app-store/fuxa)
+- [HotLoop for CODESYS в EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 FUXA чете Edge през OPC UA, а HotLoop for CODESYS го инсталира до среда за изпълнение.
 

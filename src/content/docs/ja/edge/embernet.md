@@ -11,13 +11,13 @@ HotLoop Edge は、IoT に OPC UA サーバーと、蓄積転送付きの Sparkp
 
 EmberNet ドキュメントでの掲載場所です。
 
-- [EmberNet の HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [App Store 概要](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet の HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet の HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet の HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet の FUXA](https://docs.embernet.ai/docs/app-store/fuxa)
-- [EmberNet の HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet の HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [App Store 概要](https://embernet.ai/docs/app-store/overview)
+- [EmberNet の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet の HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet の HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNet の FUXA](https://embernet.ai/docs/app-store/fuxa)
+- [EmberNet の HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 FUXA は OPC UA 経由で Edge を読み取り、HotLoop for CODESYS はランタイムの隣に Edge をインストールします。
 

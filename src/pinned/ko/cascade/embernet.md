@@ -9,9 +9,9 @@ HotLoop Cascade는 모든 단계에 체크포인트가 있는 워크플로 자�
 
 EmberNet 문서에서 볼 수 있는 곳입니다.
 
-- [EmberNet의 HotLoop Cascade](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [App Store 개요](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
+- [EmberNet의 HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [App Store 개요](https://embernet.ai/docs/app-store/overview)
+- [EmberNet의 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 
 [기업에서 HotLoop 사용하기](/ko/business/)에서 라이선스와 문의 방법을 안내합니다.
 

@@ -9,12 +9,12 @@ HotLoop Relay बिना इंटरफ़ेस वाला Sparkplug B ए
 
 EmberNet दस्तावेज़ों में यह कहाँ है:
 
-- [EmberNet पर HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [App Store का सारांश](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet पर HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet पर HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet पर HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
+- [EmberNet पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
+- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet पर HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet पर HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 

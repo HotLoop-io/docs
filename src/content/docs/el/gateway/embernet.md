@@ -11,17 +11,17 @@ editUrl: false
 
 Πού βρίσκεται στα έγγραφα του EmberNet:
 
-- [Το HotLoop Gateway στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [Επισκόπηση του App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Επισκόπηση της πλατφόρμας](https://docs.embernet.ai/docs/platform/overview)
-- [Αρχιτεκτονική της πλατφόρμας](https://docs.embernet.ai/docs/platform/architecture)
-- [Πρόσβαση στο EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
-- [Το HotLoop Edge στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [Το HotLoop IoT στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [Το HotLoop Relay στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [Το HotLoop Flow στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [Το HotLoop Cascade στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
-- [Το HotLoop for CODESYS στο EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [Το HotLoop Gateway στο EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [Επισκόπηση του App Store](https://embernet.ai/docs/app-store/overview)
+- [Επισκόπηση της πλατφόρμας](https://embernet.ai/docs/platform/overview)
+- [Αρχιτεκτονική της πλατφόρμας](https://embernet.ai/docs/platform/architecture)
+- [Πρόσβαση στο EmberCORE](https://embernet.ai/docs/dashboard/access)
+- [Το HotLoop Edge στο EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [Το HotLoop IoT στο EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [Το HotLoop Relay στο EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [Το HotLoop Flow στο EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
+- [Το HotLoop Cascade στο EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [Το HotLoop for CODESYS στο EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 Το [HotLoop σε επιχείρηση](/el/business/) καλύπτει την άδεια χρήσης και πώς θα επικοινωνήσετε μαζί μας.
 

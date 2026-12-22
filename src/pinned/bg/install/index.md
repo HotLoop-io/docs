@@ -71,7 +71,7 @@ HotLoop IoT, Edge, Gateway и Relay излизат от един етикет, �
 
    ![Таблото на HotLoop с индикатори на живо за процесора, паметта и диска на възела, с Glass в менюто](/embernet-install/hotloop-install-08-board-live.webp)
 
-Документацията на EmberNet показва същото инсталиране страница по страница: [HotLoop Gateway в EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
+Документацията на EmberNet показва същото инсталиране страница по страница: [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop).
 
 ## Преди да го сложите в истински завод
 

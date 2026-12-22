@@ -11,11 +11,11 @@ HotLoop IoT هو أساس الأتمتة، صغير بما يكفي لجهاز R
 
 مكانه في وثائق EmberNet:
 
-- [HotLoop IoT على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [نظرة عامة على App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop Relay على EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop IoT على EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [نظرة عامة على App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway على EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge على EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop Relay على EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 
 تغطي صفحة [استخدام HotLoop في الأعمال](/ar/business/) الترخيص وطريقة التواصل معنا.
 

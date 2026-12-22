@@ -71,7 +71,7 @@ Your browser cannot play this video. <a href="/embernet-install/install-hotloop-
 
    ![The HotLoop board with live gauges for CPU, memory, and disk utilization on the node, with Glass in the menu](/embernet-install/hotloop-install-08-board-live.webp)
 
-The EmberNet docs walk the same install with a page for each app: [HotLoop Gateway on EmberNet](https://docs.embernet.ai/docs/app-store/hotloop).
+The EmberNet docs walk the same install with a page for each app: [HotLoop Gateway on EmberNet](https://embernet.ai/docs/app-store/hotloop).
 
 ## Before you put one on a real plant
 

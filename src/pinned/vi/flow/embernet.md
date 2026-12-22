@@ -9,15 +9,15 @@ HotLoop Flow là công cụ luồng trực quan cho nhà máy. EmberNet đóng g
 
 Vị trí của nó trong tài liệu EmberNet:
 
-- [HotLoop Flow trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-flow)
-- [Tổng quan App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [Node-RED trên EmberNet](https://docs.embernet.ai/docs/app-store/node-red)
-- [AnvilMQ trên EmberNet](https://docs.embernet.ai/docs/app-store/anvilmq)
-- [Broker thông điệp AnvilMQ](https://docs.embernet.ai/docs/services/anvilmq)
-- [Truy cập EmberCORE](https://docs.embernet.ai/docs/dashboard/access)
-- [HotLoop Gateway trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop Relay trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [HotLoop Cascade trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-cascade)
+- [HotLoop Flow trên EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
+- [Tổng quan App Store](https://embernet.ai/docs/app-store/overview)
+- [Node-RED trên EmberNet](https://embernet.ai/docs/app-store/node-red)
+- [AnvilMQ trên EmberNet](https://embernet.ai/docs/app-store/anvilmq)
+- [Broker thông điệp AnvilMQ](https://embernet.ai/docs/services/anvilmq)
+- [Truy cập EmberCORE](https://embernet.ai/docs/dashboard/access)
+- [HotLoop Gateway trên EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Relay trên EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Cascade trên EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.
 

@@ -11,13 +11,13 @@ HotLoop Edge là IoT cộng với máy chủ OPC UA và việc phát hành Spark
 
 Vị trí của nó trong tài liệu EmberNet:
 
-- [HotLoop Edge trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [Tổng quan App Store](https://docs.embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop)
-- [HotLoop IoT trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [HotLoop Relay trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [FUXA trên EmberNet](https://docs.embernet.ai/docs/app-store/fuxa)
-- [HotLoop for CODESYS trên EmberNet](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [HotLoop Edge trên EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
+- [Tổng quan App Store](https://embernet.ai/docs/app-store/overview)
+- [HotLoop Gateway trên EmberNet](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop IoT trên EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop Relay trên EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [FUXA trên EmberNet](https://embernet.ai/docs/app-store/fuxa)
+- [HotLoop for CODESYS trên EmberNet](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 FUXA đọc một Edge qua OPC UA, và HotLoop for CODESYS cài nó cạnh một runtime.
 

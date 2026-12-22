@@ -9,12 +9,12 @@ HotLoop Relay는 폴링하고 전달하는, 화면이 없는 Sparkplug B 엣지 
 
 EmberNet 문서에서 볼 수 있는 곳입니다.
 
-- [EmberNet의 HotLoop Relay](https://docs.embernet.ai/docs/app-store/hotloop-edge-relay)
-- [App Store 개요](https://docs.embernet.ai/docs/app-store/overview)
-- [EmberNet의 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet의 HotLoop Edge](https://docs.embernet.ai/docs/app-store/hotloop-edge)
-- [EmberNet의 HotLoop IoT](https://docs.embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet의 HotLoop Flow](https://docs.embernet.ai/docs/app-store/hotloop-flow)
+- [EmberNet의 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [App Store 개요](https://embernet.ai/docs/app-store/overview)
+- [EmberNet의 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet의 HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNet의 HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNet의 HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
 
 [기업에서 HotLoop 사용하기](/ko/business/)에서 라이선스와 문의 방법을 안내합니다.
 

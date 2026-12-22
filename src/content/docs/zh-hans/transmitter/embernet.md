@@ -10,8 +10,8 @@ HotLoop Transmitter 是一个 CODESYS 库，通过 UDP 把 PLC 的值以 OPC UA 
 
 提到它的 EmberNet 页面：
 
-- [EmberNet 上的 HotLoop Gateway](https://docs.embernet.ai/docs/app-store/hotloop)
-- [EmberNet 上的 HotLoop for CODESYS](https://docs.embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNet 上的 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [在企业中使用 HotLoop](/zh-hans/business/)介绍了许可以及如何联系我们。
 
