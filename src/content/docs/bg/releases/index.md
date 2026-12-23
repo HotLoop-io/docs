@@ -3,12 +3,24 @@ title: "Бележки към изданията"
 description: "Какво донесе всяко издание на HotLoop core, Flow, Cascade, HotLoop for CODESYS и Transmitter и какво идва в следващото, най-новото първо."
 ---
 
-Всяко издание има своя страница, написана в деня, в който е излязло. Бележка, маркирана като „идва в следващото издание", описва издание, което още не е излязло, така че нищо от нея не е в това, което сте инсталирали. Последното издание на HotLoop core е 4.27.1, последното на Flow е 2.18.5, а последното на Cascade е 1.7.1.
+Всяко издание има своя страница, написана в деня, в който е излязло. Бележка, маркирана като „идва в следващото издание", описва издание, което още не е излязло, така че нищо от нея не е в това, което сте инсталирали. Последното издание на HotLoop core е 4.32.10, последното на Flow е 2.20.1, а последното на Cascade е 1.9.4.
 
 ## HotLoop core
 
 IoT, Edge, Gateway и Relay излизат заедно от един таг, затова споделят [един набор бележки към изданията](/bg/releases/core/).
 
+- [Бележки към изданието: HotLoop core 4.32.10](/bg/releases/hotloop-4-32-10/)
+- [Бележки към изданието: HotLoop core 4.32.8](/bg/releases/hotloop-4-32-8/)
+- [Бележки към изданието: HotLoop core 4.32.7](/bg/releases/hotloop-4-32-7/)
+- [Бележки към изданието: HotLoop core 4.32.6](/bg/releases/hotloop-4-32-6/)
+- [Бележки към изданието: HotLoop core 4.32.4](/bg/releases/hotloop-4-32-4/)
+- [Бележки към изданието: HotLoop core 4.32.3](/bg/releases/hotloop-4-32-3/)
+- [Бележки към изданието: HotLoop core 4.32.2](/bg/releases/hotloop-4-32-2/)
+- [Бележки към изданието: HotLoop core 4.31.3](/bg/releases/hotloop-4-31-3/)
+- [Бележки към изданието: HotLoop core 4.31.2](/bg/releases/hotloop-4-31-2/)
+- [Бележки към изданието: HotLoop core 4.30.0](/bg/releases/hotloop-4-30-0/)
+- [Бележки към изданието: HotLoop core 4.29.0](/bg/releases/hotloop-4-29-0/)
+- [Бележки към изданието: HotLoop core 4.28.0](/bg/releases/hotloop-4-28-0/)
 - [Бележки към изданието: HotLoop core 4.27.1](/bg/releases/hotloop-4-27-1/)
 - [Бележки към изданието: HotLoop core 4.27.0](/bg/releases/hotloop-4-27-0/)
 - [Бележки към изданието: HotLoop core 4.26.5](/bg/releases/hotloop-4-26-5/)
@@ -53,6 +65,12 @@ IoT, Edge, Gateway и Relay излизат заедно от един таг, з
 
 ## HotLoop Flow
 
+- [Бележки към изданието: HotLoop Flow 2.20.1](/bg/releases/flow-2-20-1/)
+- [Бележки към изданието: HotLoop Flow 2.20.0](/bg/releases/flow-2-20-0/)
+- [Бележки към изданието: HotLoop Flow 2.19.1](/bg/releases/flow-2-19-1/)
+- [Бележки към изданието: HotLoop Flow 2.19.0](/bg/releases/flow-2-19-0/)
+- [Бележки към изданието: HotLoop Flow 2.18.8](/bg/releases/flow-2-18-8/)
+- [Бележки към изданието: HotLoop Flow 2.18.7](/bg/releases/flow-2-18-7/)
 - [Бележки към изданието: HotLoop Flow 2.18.5](/bg/releases/flow-2-18-5/)
 - [Бележки към изданието: HotLoop Flow 2.18.4](/bg/releases/flow-2-18-4/)
 - [Бележки към изданието: HotLoop Flow 2.18.3](/bg/releases/flow-2-18-3/)
@@ -98,6 +116,12 @@ IoT, Edge, Gateway и Relay излизат заедно от един таг, з
 
 ## HotLoop Cascade
 
+- [Бележки към HotLoop Cascade 1.9.4](/bg/releases/cascade-1-9-4/)
+- [Бележки към HotLoop Cascade 1.9.2](/bg/releases/cascade-1-9-2/)
+- [Бележки към HotLoop Cascade 1.8.2](/bg/releases/cascade-1-8-2/)
+- [Бележки към HotLoop Cascade 1.8.1](/bg/releases/cascade-1-8-1/)
+- [Бележки към HotLoop Cascade 1.8.0](/bg/releases/cascade-1-8-0/)
+- [Бележки към HotLoop Cascade 1.7.3](/bg/releases/cascade-1-7-3/)
 - [Бележки към HotLoop Cascade 1.7.1](/bg/releases/cascade-1-7-1/)
 - [Бележки към HotLoop Cascade 1.6.3](/bg/releases/cascade-1-6-3/)
 - [Бележки към HotLoop Cascade 1.6.2](/bg/releases/cascade-1-6-2/)

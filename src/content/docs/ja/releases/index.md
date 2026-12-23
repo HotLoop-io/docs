@@ -3,12 +3,24 @@ title: "リリースノート"
 description: "HotLoop core、Flow、Cascade、HotLoop for CODESYS、Transmitterの各リリースの内容と、次のリリースで提供されるものを、新しい順に並べています。"
 ---
 
-リリースごとに、公開した日に書いた専用のページがあります。「次のリリースで提供」と記されたノートはまだ出ていないリリースの説明なので、その内容はインストール済みのものには入っていません。最新のHotLoop coreのリリースは4.27.1、最新のFlowのリリースは2.18.5、最新のCascadeのリリースは1.7.1です。
+リリースごとに、公開した日に書いた専用のページがあります。「次のリリースで提供」と記されたノートはまだ出ていないリリースの説明なので、その内容はインストール済みのものには入っていません。最新のHotLoop coreのリリースは4.32.10、最新のFlowのリリースは2.20.1、最新のCascadeのリリースは1.9.4です。
 
 ## HotLoop core
 
 IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされるので、[1つのリリースノート](/ja/releases/core/)を共有します。
 
+- [core 4.32.10 リリースノート](/ja/releases/hotloop-4-32-10/)
+- [core 4.32.8 リリースノート](/ja/releases/hotloop-4-32-8/)
+- [core 4.32.7 リリースノート](/ja/releases/hotloop-4-32-7/)
+- [core 4.32.6 リリースノート](/ja/releases/hotloop-4-32-6/)
+- [core 4.32.4 リリースノート](/ja/releases/hotloop-4-32-4/)
+- [core 4.32.3 リリースノート](/ja/releases/hotloop-4-32-3/)
+- [core 4.32.2 リリースノート](/ja/releases/hotloop-4-32-2/)
+- [core 4.31.3 リリースノート](/ja/releases/hotloop-4-31-3/)
+- [core 4.31.2 リリースノート](/ja/releases/hotloop-4-31-2/)
+- [core 4.30.0 リリースノート](/ja/releases/hotloop-4-30-0/)
+- [core 4.29.0 リリースノート](/ja/releases/hotloop-4-29-0/)
+- [core 4.28.0 リリースノート](/ja/releases/hotloop-4-28-0/)
 - [core 4.27.1 リリースノート](/ja/releases/hotloop-4-27-1/)
 - [core 4.27.0 リリースノート](/ja/releases/hotloop-4-27-0/)
 - [core 4.26.5 リリースノート](/ja/releases/hotloop-4-26-5/)
@@ -53,6 +65,12 @@ IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされ
 
 ## HotLoop Flow
 
+- [Flow 2.20.1 リリースノート](/ja/releases/flow-2-20-1/)
+- [Flow 2.20.0 リリースノート](/ja/releases/flow-2-20-0/)
+- [Flow 2.19.1 リリースノート](/ja/releases/flow-2-19-1/)
+- [Flow 2.19.0 リリースノート](/ja/releases/flow-2-19-0/)
+- [Flow 2.18.8 リリースノート](/ja/releases/flow-2-18-8/)
+- [Flow 2.18.7 リリースノート](/ja/releases/flow-2-18-7/)
 - [Flow 2.18.5 リリースノート](/ja/releases/flow-2-18-5/)
 - [Flow 2.18.4 リリースノート](/ja/releases/flow-2-18-4/)
 - [Flow 2.18.3 リリースノート](/ja/releases/flow-2-18-3/)
@@ -98,6 +116,12 @@ IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされ
 
 ## HotLoop Cascade
 
+- [リリースノート: Cascade 1.9.4](/ja/releases/cascade-1-9-4/)
+- [リリースノート: Cascade 1.9.2](/ja/releases/cascade-1-9-2/)
+- [リリースノート: Cascade 1.8.2](/ja/releases/cascade-1-8-2/)
+- [リリースノート: Cascade 1.8.1](/ja/releases/cascade-1-8-1/)
+- [リリースノート: Cascade 1.8.0](/ja/releases/cascade-1-8-0/)
+- [リリースノート: Cascade 1.7.3](/ja/releases/cascade-1-7-3/)
 - [リリースノート: Cascade 1.7.1](/ja/releases/cascade-1-7-1/)
 - [リリースノート: Cascade 1.6.3](/ja/releases/cascade-1-6-3/)
 - [リリースノート: Cascade 1.6.2](/ja/releases/cascade-1-6-2/)

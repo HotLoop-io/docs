@@ -5,10 +5,22 @@ sidebar:
   label: "جميع إصدارات core"
 ---
 
-HotLoop IoT وEdge وGateway وRelay قاعدة شيفرة واحدة وتصدر معًا من وسم واحد، لذا توجد مجموعة واحدة من ملاحظات الإصدار للأربعة، وهي هذه. الأحدث هو 4.27.1. الملاحظات نفسها على [hotloop.io](https://hotloop.io/releases/core/)، مع تاريخ صدور كل منها. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلها ملاحظاتها الخاصة في [فهرس ملاحظات الإصدار](/ar/releases/).
+HotLoop IoT وEdge وGateway وRelay قاعدة شيفرة واحدة وتصدر معًا من وسم واحد، لذا توجد مجموعة واحدة من ملاحظات الإصدار للأربعة، وهي هذه. الأحدث هو 4.32.10. الملاحظات نفسها على [hotloop.io](https://hotloop.io/releases/core/)، مع تاريخ صدور كل منها. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلها ملاحظاتها الخاصة في [فهرس ملاحظات الإصدار](/ar/releases/).
 
 لكل إصدار صفحته الخاصة، كُتبت يوم صدوره. الملاحظة المعلَّمة بعبارة "قادم في الإصدار التالي" تصف إصدارًا لم يصدر بعد، فلا شيء فيها موجود في ما ثبّتَّه.
 
+- [ملاحظات الإصدار: HotLoop core 4.32.10](/ar/releases/hotloop-4-32-10/)
+- [ملاحظات الإصدار: HotLoop core 4.32.8](/ar/releases/hotloop-4-32-8/)
+- [ملاحظات الإصدار: HotLoop core 4.32.7](/ar/releases/hotloop-4-32-7/)
+- [ملاحظات الإصدار: HotLoop core 4.32.6](/ar/releases/hotloop-4-32-6/)
+- [ملاحظات الإصدار: HotLoop core 4.32.4](/ar/releases/hotloop-4-32-4/)
+- [ملاحظات الإصدار: HotLoop core 4.32.3](/ar/releases/hotloop-4-32-3/)
+- [ملاحظات الإصدار: HotLoop core 4.32.2](/ar/releases/hotloop-4-32-2/)
+- [ملاحظات الإصدار: HotLoop core 4.31.3](/ar/releases/hotloop-4-31-3/)
+- [ملاحظات الإصدار: HotLoop core 4.31.2](/ar/releases/hotloop-4-31-2/)
+- [ملاحظات الإصدار: HotLoop core 4.30.0](/ar/releases/hotloop-4-30-0/)
+- [ملاحظات الإصدار: HotLoop core 4.29.0](/ar/releases/hotloop-4-29-0/)
+- [ملاحظات الإصدار: HotLoop core 4.28.0](/ar/releases/hotloop-4-28-0/)
 - [ملاحظات الإصدار: HotLoop core 4.27.1](/ar/releases/hotloop-4-27-1/)
 - [ملاحظات الإصدار: HotLoop core 4.27.0](/ar/releases/hotloop-4-27-0/)
 - [ملاحظات الإصدار: HotLoop core 4.26.5](/ar/releases/hotloop-4-26-5/)

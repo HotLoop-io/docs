@@ -3,12 +3,24 @@ title: "릴리스 노트"
 description: "HotLoop core, Flow, Cascade, HotLoop for CODESYS, Transmitter의 모든 릴리스에 담긴 내용과 다음 릴리스에 올 내용을 최신순으로 보여 줍니다."
 ---
 
-릴리스마다 나온 날 쓴 자기 페이지가 있습니다. "다음 릴리스에서 제공"이라고 표시된 노트는 아직 나오지 않은 릴리스를 설명하므로, 그 안의 내용은 설치되어 있는 것에 들어 있지 않습니다. 최신 HotLoop core 릴리스는 4.27.1, 최신 Flow 릴리스는 2.18.5, 최신 Cascade 릴리스는 1.7.1입니다.
+릴리스마다 나온 날 쓴 자기 페이지가 있습니다. "다음 릴리스에서 제공"이라고 표시된 노트는 아직 나오지 않은 릴리스를 설명하므로, 그 안의 내용은 설치되어 있는 것에 들어 있지 않습니다. 최신 HotLoop core 릴리스는 4.32.10, 최신 Flow 릴리스는 2.20.1, 최신 Cascade 릴리스는 1.9.4입니다.
 
 ## HotLoop core
 
 IoT, Edge, Gateway, Relay는 하나의 태그에서 함께 나오므로 [하나의 릴리스 노트](/ko/releases/core/)를 공유합니다.
 
+- [core 4.32.10 릴리스 노트](/ko/releases/hotloop-4-32-10/)
+- [core 4.32.8 릴리스 노트](/ko/releases/hotloop-4-32-8/)
+- [core 4.32.7 릴리스 노트](/ko/releases/hotloop-4-32-7/)
+- [core 4.32.6 릴리스 노트](/ko/releases/hotloop-4-32-6/)
+- [core 4.32.4 릴리스 노트](/ko/releases/hotloop-4-32-4/)
+- [core 4.32.3 릴리스 노트](/ko/releases/hotloop-4-32-3/)
+- [core 4.32.2 릴리스 노트](/ko/releases/hotloop-4-32-2/)
+- [core 4.31.3 릴리스 노트](/ko/releases/hotloop-4-31-3/)
+- [core 4.31.2 릴리스 노트](/ko/releases/hotloop-4-31-2/)
+- [core 4.30.0 릴리스 노트](/ko/releases/hotloop-4-30-0/)
+- [core 4.29.0 릴리스 노트](/ko/releases/hotloop-4-29-0/)
+- [core 4.28.0 릴리스 노트](/ko/releases/hotloop-4-28-0/)
 - [core 4.27.1 릴리스 노트](/ko/releases/hotloop-4-27-1/)
 - [core 4.27.0 릴리스 노트](/ko/releases/hotloop-4-27-0/)
 - [core 4.26.5 릴리스 노트](/ko/releases/hotloop-4-26-5/)
@@ -53,6 +65,12 @@ IoT, Edge, Gateway, Relay는 하나의 태그에서 함께 나오므로 [하나�
 
 ## HotLoop Flow
 
+- [Flow 2.20.1 릴리스 노트](/ko/releases/flow-2-20-1/)
+- [Flow 2.20.0 릴리스 노트](/ko/releases/flow-2-20-0/)
+- [Flow 2.19.1 릴리스 노트](/ko/releases/flow-2-19-1/)
+- [Flow 2.19.0 릴리스 노트](/ko/releases/flow-2-19-0/)
+- [Flow 2.18.8 릴리스 노트](/ko/releases/flow-2-18-8/)
+- [Flow 2.18.7 릴리스 노트](/ko/releases/flow-2-18-7/)
 - [Flow 2.18.5 릴리스 노트](/ko/releases/flow-2-18-5/)
 - [Flow 2.18.4 릴리스 노트](/ko/releases/flow-2-18-4/)
 - [Flow 2.18.3 릴리스 노트](/ko/releases/flow-2-18-3/)
@@ -98,6 +116,12 @@ IoT, Edge, Gateway, Relay는 하나의 태그에서 함께 나오므로 [하나�
 
 ## HotLoop Cascade
 
+- [릴리스 노트: Cascade 1.9.4](/ko/releases/cascade-1-9-4/)
+- [릴리스 노트: Cascade 1.9.2](/ko/releases/cascade-1-9-2/)
+- [릴리스 노트: Cascade 1.8.2](/ko/releases/cascade-1-8-2/)
+- [릴리스 노트: Cascade 1.8.1](/ko/releases/cascade-1-8-1/)
+- [릴리스 노트: Cascade 1.8.0](/ko/releases/cascade-1-8-0/)
+- [릴리스 노트: Cascade 1.7.3](/ko/releases/cascade-1-7-3/)
 - [릴리스 노트: Cascade 1.7.1](/ko/releases/cascade-1-7-1/)
 - [릴리스 노트: Cascade 1.6.3](/ko/releases/cascade-1-6-3/)
 - [릴리스 노트: Cascade 1.6.2](/ko/releases/cascade-1-6-2/)

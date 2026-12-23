@@ -3,12 +3,24 @@ title: "रिलीज़ नोट्स"
 description: "HotLoop core, Flow, Cascade, HotLoop for CODESYS और Transmitter की हर रिलीज़ में क्या आया और अगली में क्या आ रहा है, सबसे नई सबसे ऊपर।"
 ---
 
-हर रिलीज़ का अपना पेज है, जो उसके जारी होने के दिन लिखा गया। "अगली रिलीज़ में आ रहा है" चिह्नित नोट ऐसी रिलीज़ का वर्णन करता है जो अभी जारी नहीं हुई, इसलिए उसमें लिखा कुछ भी आपके इंस्टॉल किए हुए में नहीं है। HotLoop core की सबसे नई रिलीज़ 4.27.1 है, Flow की सबसे नई 2.18.5 है और Cascade की सबसे नई 1.7.1 है।
+हर रिलीज़ का अपना पेज है, जो उसके जारी होने के दिन लिखा गया। "अगली रिलीज़ में आ रहा है" चिह्नित नोट ऐसी रिलीज़ का वर्णन करता है जो अभी जारी नहीं हुई, इसलिए उसमें लिखा कुछ भी आपके इंस्टॉल किए हुए में नहीं है। HotLoop core की सबसे नई रिलीज़ 4.32.10 है, Flow की सबसे नई 2.20.1 है और Cascade की सबसे नई 1.9.4 है।
 
 ## HotLoop core
 
 IoT, Edge, Gateway और Relay एक ही टैग से साथ जारी होते हैं, इसलिए वे [रिलीज़ नोट्स का एक ही सेट](/hi/releases/core/) साझा करते हैं।
 
+- [रिलीज़ नोट्स: HotLoop core 4.32.10](/hi/releases/hotloop-4-32-10/)
+- [रिलीज़ नोट्स: HotLoop core 4.32.8](/hi/releases/hotloop-4-32-8/)
+- [रिलीज़ नोट्स: HotLoop core 4.32.7](/hi/releases/hotloop-4-32-7/)
+- [रिलीज़ नोट्स: HotLoop core 4.32.6](/hi/releases/hotloop-4-32-6/)
+- [रिलीज़ नोट्स: HotLoop core 4.32.4](/hi/releases/hotloop-4-32-4/)
+- [रिलीज़ नोट्स: HotLoop core 4.32.3](/hi/releases/hotloop-4-32-3/)
+- [रिलीज़ नोट्स: HotLoop core 4.32.2](/hi/releases/hotloop-4-32-2/)
+- [रिलीज़ नोट्स: HotLoop core 4.31.3](/hi/releases/hotloop-4-31-3/)
+- [रिलीज़ नोट्स: HotLoop core 4.31.2](/hi/releases/hotloop-4-31-2/)
+- [रिलीज़ नोट्स: HotLoop core 4.30.0](/hi/releases/hotloop-4-30-0/)
+- [रिलीज़ नोट्स: HotLoop core 4.29.0](/hi/releases/hotloop-4-29-0/)
+- [रिलीज़ नोट्स: HotLoop core 4.28.0](/hi/releases/hotloop-4-28-0/)
 - [रिलीज़ नोट्स: HotLoop core 4.27.1](/hi/releases/hotloop-4-27-1/)
 - [रिलीज़ नोट्स: HotLoop core 4.27.0](/hi/releases/hotloop-4-27-0/)
 - [रिलीज़ नोट्स: HotLoop core 4.26.5](/hi/releases/hotloop-4-26-5/)
@@ -53,6 +65,12 @@ IoT, Edge, Gateway और Relay एक ही टैग से साथ जा�
 
 ## HotLoop Flow
 
+- [रिलीज़ नोट्स: HotLoop Flow 2.20.1](/hi/releases/flow-2-20-1/)
+- [रिलीज़ नोट्स: HotLoop Flow 2.20.0](/hi/releases/flow-2-20-0/)
+- [रिलीज़ नोट्स: HotLoop Flow 2.19.1](/hi/releases/flow-2-19-1/)
+- [रिलीज़ नोट्स: HotLoop Flow 2.19.0](/hi/releases/flow-2-19-0/)
+- [रिलीज़ नोट्स: HotLoop Flow 2.18.8](/hi/releases/flow-2-18-8/)
+- [रिलीज़ नोट्स: HotLoop Flow 2.18.7](/hi/releases/flow-2-18-7/)
 - [रिलीज़ नोट्स: HotLoop Flow 2.18.5](/hi/releases/flow-2-18-5/)
 - [रिलीज़ नोट्स: HotLoop Flow 2.18.4](/hi/releases/flow-2-18-4/)
 - [रिलीज़ नोट्स: HotLoop Flow 2.18.3](/hi/releases/flow-2-18-3/)
@@ -98,6 +116,12 @@ IoT, Edge, Gateway और Relay एक ही टैग से साथ जा�
 
 ## HotLoop Cascade
 
+- [रिलीज़ नोट्स: HotLoop Cascade 1.9.4](/hi/releases/cascade-1-9-4/)
+- [रिलीज़ नोट्स: HotLoop Cascade 1.9.2](/hi/releases/cascade-1-9-2/)
+- [रिलीज़ नोट्स: HotLoop Cascade 1.8.2](/hi/releases/cascade-1-8-2/)
+- [रिलीज़ नोट्स: HotLoop Cascade 1.8.1](/hi/releases/cascade-1-8-1/)
+- [रिलीज़ नोट्स: HotLoop Cascade 1.8.0](/hi/releases/cascade-1-8-0/)
+- [रिलीज़ नोट्स: HotLoop Cascade 1.7.3](/hi/releases/cascade-1-7-3/)
 - [रिलीज़ नोट्स: HotLoop Cascade 1.7.1](/hi/releases/cascade-1-7-1/)
 - [रिलीज़ नोट्स: HotLoop Cascade 1.6.3](/hi/releases/cascade-1-6-3/)
 - [रिलीज़ नोट्स: HotLoop Cascade 1.6.2](/hi/releases/cascade-1-6-2/)

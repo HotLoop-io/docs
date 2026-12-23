@@ -3,12 +3,24 @@ title: "HotLoop 发布说明"
 description: "HotLoop core、Flow、Cascade、HotLoop for CODESYS 和 Transmitter 每个版本都发布了什么，以及下一个版本将带来什么，最新的在最前。"
 ---
 
-每个版本都有自己的页面，在发布当天写成。标有“将在下一个版本推出”的说明描述的是尚未发布的版本，所以其中的内容都不在你已安装的版本里。最新的 HotLoop core 版本是 4.27.1，最新的 Flow 版本是 2.18.5，最新的 Cascade 版本是 1.7.1。
+每个版本都有自己的页面，在发布当天写成。标有“将在下一个版本推出”的说明描述的是尚未发布的版本，所以其中的内容都不在你已安装的版本里。最新的 HotLoop core 版本是 4.32.10，最新的 Flow 版本是 2.20.1，最新的 Cascade 版本是 1.9.4。
 
 ## HotLoop core
 
 IoT、Edge、Gateway 和 Relay 从同一个标签一起发布，所以共用[一套发布说明](/zh-hans/releases/core/)。
 
+- [core 4.32.10 发布说明](/zh-hans/releases/hotloop-4-32-10/)
+- [core 4.32.8 发布说明](/zh-hans/releases/hotloop-4-32-8/)
+- [core 4.32.7 发布说明](/zh-hans/releases/hotloop-4-32-7/)
+- [core 4.32.6 发布说明](/zh-hans/releases/hotloop-4-32-6/)
+- [core 4.32.4 发布说明](/zh-hans/releases/hotloop-4-32-4/)
+- [core 4.32.3 发布说明](/zh-hans/releases/hotloop-4-32-3/)
+- [core 4.32.2 发布说明](/zh-hans/releases/hotloop-4-32-2/)
+- [core 4.31.3 发布说明](/zh-hans/releases/hotloop-4-31-3/)
+- [core 4.31.2 发布说明](/zh-hans/releases/hotloop-4-31-2/)
+- [core 4.30.0 发布说明](/zh-hans/releases/hotloop-4-30-0/)
+- [core 4.29.0 发布说明](/zh-hans/releases/hotloop-4-29-0/)
+- [core 4.28.0 发布说明](/zh-hans/releases/hotloop-4-28-0/)
 - [core 4.27.1 发布说明](/zh-hans/releases/hotloop-4-27-1/)
 - [core 4.27.0 发布说明](/zh-hans/releases/hotloop-4-27-0/)
 - [core 4.26.5 发布说明](/zh-hans/releases/hotloop-4-26-5/)
@@ -53,6 +65,12 @@ IoT、Edge、Gateway 和 Relay 从同一个标签一起发布，所以共用[一
 
 ## HotLoop Flow
 
+- [Flow 2.20.1 发布说明](/zh-hans/releases/flow-2-20-1/)
+- [Flow 2.20.0 发布说明](/zh-hans/releases/flow-2-20-0/)
+- [Flow 2.19.1 发布说明](/zh-hans/releases/flow-2-19-1/)
+- [Flow 2.19.0 发布说明](/zh-hans/releases/flow-2-19-0/)
+- [Flow 2.18.8 发布说明](/zh-hans/releases/flow-2-18-8/)
+- [Flow 2.18.7 发布说明](/zh-hans/releases/flow-2-18-7/)
 - [Flow 2.18.5 发布说明](/zh-hans/releases/flow-2-18-5/)
 - [Flow 2.18.4 发布说明](/zh-hans/releases/flow-2-18-4/)
 - [Flow 2.18.3 发布说明](/zh-hans/releases/flow-2-18-3/)
@@ -98,6 +116,12 @@ IoT、Edge、Gateway 和 Relay 从同一个标签一起发布，所以共用[一
 
 ## HotLoop Cascade
 
+- [发布说明: Cascade 1.9.4](/zh-hans/releases/cascade-1-9-4/)
+- [发布说明: Cascade 1.9.2](/zh-hans/releases/cascade-1-9-2/)
+- [发布说明: Cascade 1.8.2](/zh-hans/releases/cascade-1-8-2/)
+- [发布说明: Cascade 1.8.1](/zh-hans/releases/cascade-1-8-1/)
+- [发布说明: Cascade 1.8.0](/zh-hans/releases/cascade-1-8-0/)
+- [发布说明: Cascade 1.7.3](/zh-hans/releases/cascade-1-7-3/)
 - [发布说明: Cascade 1.7.1](/zh-hans/releases/cascade-1-7-1/)
 - [发布说明: Cascade 1.6.3](/zh-hans/releases/cascade-1-6-3/)
 - [发布说明: Cascade 1.6.2](/zh-hans/releases/cascade-1-6-2/)

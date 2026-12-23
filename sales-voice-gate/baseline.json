@@ -229,7 +229,7 @@
     "SentenceLength": 30
   },
   "gateway/overview": {
-    "SentenceLength": 33,
+    "SentenceLength": 32,
     "GuideChain": 2
   },
   "gateway/reports": {
@@ -237,12 +237,12 @@
     "GuideChain": 2
   },
   "gateway/upgrading": {
-    "GuideChain": 8,
-    "SentenceLength": 109,
+    "GuideChain": 4,
+    "SentenceLength": 51,
     "Lawyering": 1
   },
   "gateway/write-gate": {
-    "SentenceLength": 31,
+    "SentenceLength": 30,
     "GuideChain": 2
   },
   "guides/labview-vi-import": {
@@ -447,7 +447,7 @@
   },
   "relay/install": {
     "GuideChain": 3,
-    "SentenceLength": 37
+    "SentenceLength": 35
   },
   "relay/overview": {
     "Grade": 1,
@@ -526,6 +526,24 @@
   },
   "releases/cascade-1-7-1": {
     "GuideChain": 2
+  },
+  "releases/cascade-1-7-3": {
+    "SentenceLength": 2
+  },
+  "releases/cascade-1-8-0": {
+    "SentenceLength": 3
+  },
+  "releases/cascade-1-8-1": {
+    "SentenceLength": 1
+  },
+  "releases/cascade-1-8-2": {
+    "SentenceLength": 1
+  },
+  "releases/cascade-1-9-2": {
+    "SentenceLength": 10
+  },
+  "releases/cascade-1-9-4": {
+    "SentenceLength": 1
   },
   "releases/codesys-0-3-0": {
     "SentenceLength": 6
@@ -657,8 +675,27 @@
   "releases/flow-2-18-5": {
     "SentenceLength": 3
   },
+  "releases/flow-2-18-7": {
+    "SentenceLength": 5
+  },
+  "releases/flow-2-18-8": {
+    "SentenceLength": 3
+  },
+  "releases/flow-2-19-0": {
+    "GuideChain": 2,
+    "SentenceLength": 3
+  },
+  "releases/flow-2-19-1": {
+    "SentenceLength": 3
+  },
   "releases/flow-2-2-0": {
     "SentenceLength": 18
+  },
+  "releases/flow-2-20-0": {
+    "SentenceLength": 7
+  },
+  "releases/flow-2-20-1": {
+    "SentenceLength": 3
   },
   "releases/flow-2-3-0": {
     "SentenceLength": 39
@@ -828,6 +865,48 @@
   },
   "releases/hotloop-4-27-0": {
     "GuideChain": 2
+  },
+  "releases/hotloop-4-28-0": {
+    "SentenceLength": 3
+  },
+  "releases/hotloop-4-29-0": {
+    "SentenceLength": 4,
+    "GuideChain": 1
+  },
+  "releases/hotloop-4-30-0": {
+    "SentenceLength": 6,
+    "GuideChain": 1
+  },
+  "releases/hotloop-4-31-2": {
+    "SentenceLength": 1,
+    "GuideChain": 1
+  },
+  "releases/hotloop-4-31-3": {
+    "SentenceLength": 1
+  },
+  "releases/hotloop-4-32-10": {
+    "SentenceLength": 1
+  },
+  "releases/hotloop-4-32-2": {
+    "SentenceLength": 3,
+    "GuideChain": 1
+  },
+  "releases/hotloop-4-32-3": {
+    "SentenceLength": 1
+  },
+  "releases/hotloop-4-32-4": {
+    "SentenceLength": 1
+  },
+  "releases/hotloop-4-32-6": {
+    "SentenceLength": 4,
+    "GuideChain": 1
+  },
+  "releases/hotloop-4-32-7": {
+    "Grade": 1,
+    "SentenceLength": 5
+  },
+  "releases/hotloop-4-32-8": {
+    "SentenceLength": 2
   },
   "releases/transmitter-1-0-0": {
     "Grade": 1,

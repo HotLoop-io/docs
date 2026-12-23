@@ -1,0 +1,15 @@
+---
+title: "Utgivelsesnotater: HotLoop core 4.29.0"
+description: "Hva HotLoop core 4.29.0 gir deg, hva som endrer seg ved oppgradering og hva du bør lese før du rører et anlegg i drift."
+sidebar:
+  label: "4.29.0"
+---
+
+Et øyeblikksbilde før hver oppdatering, en tilbakerulling som gir deg dataene tilbake, et Home Assistant-import som tar med megleren, Shelly-ene og kameraene, og en hjemmeprofil som gjør det et hus forventer.
+
+- **Et øyeblikksbilde før oppdateringen, og en tilbakerulling som gjenoppretter det.** På som standard, sammen med sikkerhetskopien. Når en Helm-oppgradering flytter utgivelsen til en ny chart-versjon, tar en Job et øyeblikksbilde av databasen før noe endres, og den stanser oppdateringen hvis den ikke kan. Dashbordets tilbakerulling med ett trykk til en versjon som har et øyeblikksbilde, setter dataene tilbake slik de var, før appen starter. Før lot en tilbakerulling dataene stå slik den nyere versjonen hadde skrevet dem. Ikke lenger. Det anlegget skrev mellom oppdateringen og tilbakerullingen, erstattes av øyeblikksbildet, fordi det er punktet du ba om å gå tilbake til. Se [Sikkerhetskopi og gjenoppretting](/nb/iot/backup/).
+- **Home Assistant-importen tar med tilkoblingene også.** Sikkerhetskopien sier hvordan Home Assistant nådde enhetene sine, og importen lager nå de samme tilkoblingene: MQTT-megleren med innlogging og discovery-prefiks, hver Shelly på sin adresse, hvert ONVIF-kamera med innlogging. Importer den samme sikkerhetskopien en gang til når enhetene har meldt seg, og hver regel som ventet, kommer ut klar. Innlogginger forsegles før de lagres og vises aldri i en plan eller en logg. Se [Importere en Home Assistant-sikkerhetskopi](/nb/iot/home-assistant-import/).
+- **Hjemmeprofilen.** En husinstallasjon (`profile: home`) godtar hver enhet den finner og armerer hvert punkt som tar imot en kommando, i løpet av sekunder etter at enheten melder seg. En huseier skal ikke måtte lete etter en skjerm for at lyset skal slås av. Et anlegg, en Edge-boks og hver installasjon uten profilen beholder den forsiktige regelen og skriving av. Hvem som kan bruke et punkt, avgjøres fortsatt av personens rolle, så barnet kan fortsatt ikke låse opp døra. Se [MQTT-discovery](/nb/iot/mqtt-discovery/).
+- **KI-definisjonsbyggeren vet hvilke id-er som er tatt.** Da en protokoll ble utkastet fra PDF-en til en ekte produsent, ga en modell utkastet id-en til en definisjon HotLoop leverer, og lagringen ble avvist som skrivebeskyttet. Byggeren sender det nå tilbake, og modellen velger sin egen. Bevist på det ekte Denon-dokumentet mot en ekte modell, tre kjøringer av tre.
+- **To tester slutter å gjette.** Konsolltesten tok sesjonens eget poll-svar for svaret på sin egen sending, og abonnementstesten krevde en svelget publisering som biblioteket aldri hadde sendt. Begge er rettet, og konsolltesten er bevist under last: 52 feil på 59 kjøringer før, ingen på 60 etter.
+- **Oppgradere fra 4.28.0.** En vanlig `helm upgrade`. Ingen migrering og ingen ny hemmelighet. Snapshot-jobben kjører først, så gi utgivelsen sitt sikkerhetskopivolum hvis du hadde slått det av.

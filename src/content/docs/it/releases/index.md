@@ -3,12 +3,24 @@ title: "Note di rilascio"
 description: "Cosa ha portato ogni versione di HotLoop core, Flow, Cascade, HotLoop for CODESYS e Transmitter, e cosa arriva nella prossima, la più recente per prima."
 ---
 
-Ogni versione ha la sua pagina, scritta il giorno in cui è uscita. Una nota contrassegnata come "in arrivo nella prossima versione" descrive una versione non ancora uscita, quindi nulla di ciò che dice è in quello che hai installato. L'ultima versione di HotLoop core è la 4.27.1, l'ultima di Flow è la 2.18.5 e l'ultima di Cascade è la 1.7.1.
+Ogni versione ha la sua pagina, scritta il giorno in cui è uscita. Una nota contrassegnata come "in arrivo nella prossima versione" descrive una versione non ancora uscita, quindi nulla di ciò che dice è in quello che hai installato. L'ultima versione di HotLoop core è la 4.32.10, l'ultima di Flow è la 2.20.1 e l'ultima di Cascade è la 1.9.4.
 
 ## HotLoop core
 
 IoT, Edge, Gateway e Relay escono insieme da un solo tag, quindi condividono [un unico insieme di note di rilascio](/it/releases/core/).
 
+- [Note di rilascio: HotLoop core 4.32.10](/it/releases/hotloop-4-32-10/)
+- [Note di rilascio: HotLoop core 4.32.8](/it/releases/hotloop-4-32-8/)
+- [Note di rilascio: HotLoop core 4.32.7](/it/releases/hotloop-4-32-7/)
+- [Note di rilascio: HotLoop core 4.32.6](/it/releases/hotloop-4-32-6/)
+- [Note di rilascio: HotLoop core 4.32.4](/it/releases/hotloop-4-32-4/)
+- [Note di rilascio: HotLoop core 4.32.3](/it/releases/hotloop-4-32-3/)
+- [Note di rilascio: HotLoop core 4.32.2](/it/releases/hotloop-4-32-2/)
+- [Note di rilascio: HotLoop core 4.31.3](/it/releases/hotloop-4-31-3/)
+- [Note di rilascio: HotLoop core 4.31.2](/it/releases/hotloop-4-31-2/)
+- [Note di rilascio: HotLoop core 4.30.0](/it/releases/hotloop-4-30-0/)
+- [Note di rilascio: HotLoop core 4.29.0](/it/releases/hotloop-4-29-0/)
+- [Note di rilascio: HotLoop core 4.28.0](/it/releases/hotloop-4-28-0/)
 - [Note di rilascio: HotLoop core 4.27.1](/it/releases/hotloop-4-27-1/)
 - [Note di rilascio: HotLoop core 4.27.0](/it/releases/hotloop-4-27-0/)
 - [Note di rilascio: HotLoop core 4.26.5](/it/releases/hotloop-4-26-5/)
@@ -53,6 +65,12 @@ IoT, Edge, Gateway e Relay escono insieme da un solo tag, quindi condividono [un
 
 ## HotLoop Flow
 
+- [Note di rilascio: HotLoop Flow 2.20.1](/it/releases/flow-2-20-1/)
+- [Note di rilascio: HotLoop Flow 2.20.0](/it/releases/flow-2-20-0/)
+- [Note di rilascio: HotLoop Flow 2.19.1](/it/releases/flow-2-19-1/)
+- [Note di rilascio: HotLoop Flow 2.19.0](/it/releases/flow-2-19-0/)
+- [Note di rilascio: HotLoop Flow 2.18.8](/it/releases/flow-2-18-8/)
+- [Note di rilascio: HotLoop Flow 2.18.7](/it/releases/flow-2-18-7/)
 - [Note di rilascio: HotLoop Flow 2.18.5](/it/releases/flow-2-18-5/)
 - [Note di rilascio: HotLoop Flow 2.18.4](/it/releases/flow-2-18-4/)
 - [Note di rilascio: HotLoop Flow 2.18.3](/it/releases/flow-2-18-3/)
@@ -98,6 +116,12 @@ IoT, Edge, Gateway e Relay escono insieme da un solo tag, quindi condividono [un
 
 ## HotLoop Cascade
 
+- [Note di rilascio: HotLoop Cascade 1.9.4](/it/releases/cascade-1-9-4/)
+- [Note di rilascio: HotLoop Cascade 1.9.2](/it/releases/cascade-1-9-2/)
+- [Note di rilascio: HotLoop Cascade 1.8.2](/it/releases/cascade-1-8-2/)
+- [Note di rilascio: HotLoop Cascade 1.8.1](/it/releases/cascade-1-8-1/)
+- [Note di rilascio: HotLoop Cascade 1.8.0](/it/releases/cascade-1-8-0/)
+- [Note di rilascio: HotLoop Cascade 1.7.3](/it/releases/cascade-1-7-3/)
 - [Note di rilascio: HotLoop Cascade 1.7.1](/it/releases/cascade-1-7-1/)
 - [Note di rilascio: HotLoop Cascade 1.6.3](/it/releases/cascade-1-6-3/)
 - [Note di rilascio: HotLoop Cascade 1.6.2](/it/releases/cascade-1-6-2/)

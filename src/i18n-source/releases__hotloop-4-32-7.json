@@ -1,0 +1,34 @@
+{
+  "page": "releases/hotloop-4-32-7",
+  "english": "src/content/docs/releases/hotloop-4-32-7.md",
+  "langs": {
+    "es": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "fr": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "it": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "de": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "nb": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "bg": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "el": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "ko": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "ja": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "vi": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "hi": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "zh-hans": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"],
+    "ar": ["b6fb2784b020","e8f1fd93ec27","394c45ea5220","86a688171141","9f7e1b2cb207","cb84256e3bab"]
+  },
+  "versions": {
+    "es": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "fr": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "it": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "de": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "nb": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "bg": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "el": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "ko": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "ja": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "vi": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "hi": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "zh-hans": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "ar": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"}
+  }
+}

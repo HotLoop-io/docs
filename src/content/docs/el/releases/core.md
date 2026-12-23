@@ -5,10 +5,22 @@ sidebar:
   label: "Όλες οι εκδόσεις core"
 ---
 
-Τα HotLoop IoT, Edge, Gateway και Relay είναι μία βάση κώδικα και βγαίνουν μαζί από μία ετικέτα, οπότε υπάρχει ένα σύνολο σημειώσεων έκδοσης για τα τέσσερα, και είναι αυτό. Η τελευταία είναι η 4.27.1. Οι ίδιες σημειώσεις είναι στο [hotloop.io](https://hotloop.io/releases/core/), με την ημερομηνία που βγήκε η καθεμία. Τα Flow, Cascade, HotLoop for CODESYS και Transmitter έχουν τις δικές τους, στο [ευρετήριο σημειώσεων έκδοσης](/el/releases/).
+Τα HotLoop IoT, Edge, Gateway και Relay είναι μία βάση κώδικα και βγαίνουν μαζί από μία ετικέτα, οπότε υπάρχει ένα σύνολο σημειώσεων έκδοσης για τα τέσσερα, και είναι αυτό. Η τελευταία είναι η 4.32.10. Οι ίδιες σημειώσεις είναι στο [hotloop.io](https://hotloop.io/releases/core/), με την ημερομηνία που βγήκε η καθεμία. Τα Flow, Cascade, HotLoop for CODESYS και Transmitter έχουν τις δικές τους, στο [ευρετήριο σημειώσεων έκδοσης](/el/releases/).
 
 Κάθε έκδοση έχει τη δική της σελίδα, γραμμένη την ημέρα που κυκλοφόρησε. Μια σημείωση που φέρει την ένδειξη «έρχεται στην επόμενη έκδοση» περιγράφει μια έκδοση που δεν έχει κυκλοφορήσει ακόμη, οπότε τίποτα σε αυτήν δεν υπάρχει σε ό,τι έχετε εγκαταστήσει.
 
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.10](/el/releases/hotloop-4-32-10/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.8](/el/releases/hotloop-4-32-8/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.7](/el/releases/hotloop-4-32-7/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.6](/el/releases/hotloop-4-32-6/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.4](/el/releases/hotloop-4-32-4/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.3](/el/releases/hotloop-4-32-3/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.2](/el/releases/hotloop-4-32-2/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.31.3](/el/releases/hotloop-4-31-3/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.31.2](/el/releases/hotloop-4-31-2/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.30.0](/el/releases/hotloop-4-30-0/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.29.0](/el/releases/hotloop-4-29-0/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.28.0](/el/releases/hotloop-4-28-0/)
 - [Σημειώσεις έκδοσης: HotLoop core 4.27.1](/el/releases/hotloop-4-27-1/)
 - [Σημειώσεις έκδοσης: HotLoop core 4.27.0](/el/releases/hotloop-4-27-0/)
 - [Σημειώσεις έκδοσης: HotLoop core 4.26.5](/el/releases/hotloop-4-26-5/)
