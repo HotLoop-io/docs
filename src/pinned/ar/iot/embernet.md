@@ -5,7 +5,7 @@ sidebar:
   label: "في وثائق EmberNet"
 ---
 
-HotLoop IoT هو أساس الأتمتة، صغير بما يكفي لجهاز ARM منخفض التكلفة. تقوم EmberNet بتجميعه ونشره من App Store، وتغطي وثائق EmberNet هذا الجانب.
+HotLoop IoT هو أساس الأتمتة، صغير بما يكفي للوحة ARM منخفضة التكلفة. تقوم EmberNet بتجميعه ونشره من App Store، وتغطي وثائق EmberNet هذا الجانب.
 
 مكانه في وثائق EmberNet:
 

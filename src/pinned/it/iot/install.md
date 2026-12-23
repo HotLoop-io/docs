@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop IoT è uscito per la prima volta nella 4.18.10. L'immagine è `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, compilata per amd64, arm64 e arm/v7, e il chart è `hotloop-iot` nello stesso repository Helm del resto della gamma. Entrambi si scaricano senza accesso. Non c'è un percorso con Docker o Compose, e un semplice `podman run` lanciato da una shell che muore con la sessione non è un'installazione.
 
-Due strade. Un cluster usa Helm. Un scheda, un NUC o un piccolo PC industriale senza cluster usa Podman Quadlet. In entrambi i casi il database si sceglie una volta sola: PostgreSQL 17 (predefinito) o un file SQLite senza alcun contenitore di database.
+Due strade. Un cluster usa Helm. Una scheda ARM economica, un NUC o un piccolo PC industriale senza cluster usa Podman Quadlet. In entrambi i casi il database si sceglie una volta sola: PostgreSQL 17 (predefinito) o un file SQLite senza alcun contenitore di database.
 
 ## Helm
 
@@ -71,7 +71,7 @@ Metteteli in un file di valori e installate con `-f`.
 
 ## Podman Quadlet
 
-Per una scatola che non sta in un cluster. Quadlet trasforma i contenitori in veri servizi systemd: partono all'avvio senza nessuno connesso, ripartono quando muoiono e scrivono nel journal. Richiede **Podman 5.0 o successivo**. Debian Bookworm include la 4.3, che non ha affatto Quadlet, quindi una scheda vuole Trixie o successivo. Mettete il volume del database su un SSD USB e non sulla scheda SD, perché lo storico scrive tutto il giorno e le schede SD muoiono proprio di questo.
+Per una scatola che non sta in un cluster. Quadlet trasforma i contenitori in veri servizi systemd: partono all'avvio senza nessuno connesso, ripartono quando muoiono e scrivono nel journal. Richiede **Podman 5.0 o successivo**. Debian Bookworm include la 4.3, che non ha affatto Quadlet, quindi una scheda ARM richiede Debian Trixie o successivo. Metti il volume del database su un SSD USB e non sulla scheda SD, perché lo storico scrive tutto il giorno e le schede SD muoiono proprio di questo.
 
 Le unità sono nella directory `iot/` del repository HotLoop, sotto `deploy/quadlet/`. [Podman Quadlet](/it/install/quadlet/) spiega che cos'è ogni file. La versione breve per PostgreSQL:
 
@@ -110,7 +110,7 @@ Da IoT a Edge al Gateway si conserva ogni dispositivo, tag, entità, automazione
 
 ## Fin dove è stato provato
 
-Le unità Quadlet di IoT con SQLite e con PostgreSQL sono state eseguite sotto systemd, senza root, dai file di cui è stato fatto il commit, e un vero scheda sotto systemd come root e le immagini arm a 32 bit sono state eseguite su hardware reale, su bare metal (2026-11-17).
+Le unità Quadlet di IoT con SQLite e con PostgreSQL sono state eseguite sotto systemd, senza root, dai file di cui è stato fatto il commit, e una vera scheda ARM sotto systemd come root e le immagini arm a 32 bit sono state eseguite su hardware reale, su bare metal (2026-11-17).
 
 ## Licenza
 

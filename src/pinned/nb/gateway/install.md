@@ -75,7 +75,7 @@ Skriving leveres avslått, og det er poenget. Selv med `safety.allowWrites` på 
 
 ## Podman Quadlet
 
-For en boks som ikke er i en klynge. Quadlet gjør containerne til ekte systemd-tjenester: de starter ved oppstart uten at noen er logget inn, starter på nytt når de dør og logger til journalen. Det krever **Podman 5.0 eller nyere**. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet.
+For en boks som ikke er i en klynge. Quadlet gjør containerne til ekte systemd-tjenester: de starter ved oppstart uten at noen er logget inn, starter på nytt når de dør og logger til journalen. Det krever **Podman 5.0 eller nyere**. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Debian Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet.
 
 Enhetene ligger i katalogen `gateway/` i HotLoop-repositoriet, under `deploy/quadlet/`. [Podman Quadlet](/nb/install/quadlet/) forklarer hver fil.
 

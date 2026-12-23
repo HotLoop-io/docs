@@ -118,7 +118,7 @@ curl localhost:8081/status
 
 ## Quadlet
 
-クラスターの外にある ボード や産業用 PC 向けです。Quadlet はコンテナを本物の systemd サービスにします。誰もログインしていなくても起動時に立ち上がり、落ちたら再起動し、ジャーナルにログを出します。このユニットは Podman 4.9.3 で実行し、キーは Podman 5.8.6 の `quadlet` バイナリで確認しました。Debian Bookworm には Quadlet が全くない 4.3 が入っているので、Trixie 以降を使ってください。
+クラスターの外にあるボードや産業用 PC 向けです。Quadlet はコンテナを本物の systemd サービスにします。誰もログインしていなくても起動時に立ち上がり、落ちたら再起動し、ジャーナルにログを出します。このユニットは Podman 4.9.3 で実行し、キーは Podman 5.8.6 の `quadlet` バイナリで確認しました。Debian Bookworm には Quadlet が全くない 4.3 が入っているので、Debian Trixie 以降を使ってください。
 
 ユニットとそのデータボリュームは、HotLoop リポジトリの `deploy/quadlet/` に `devices.example.json` と並んでいます。まずディレクトリを作成します。
 

@@ -11,7 +11,7 @@ description: "Flow σε Kubernetes με Helm, σε μηχάνημα με Podman 
 
 | Έχετε | Χρησιμοποιήστε |
 |---|---|
-| Ένα cluster Kubernetes, k3s σε κουτί περιλαμβάνεται | [Helm](#kubernetes) |
+| Ένα cluster Kubernetes, συμπεριλαμβανομένου του k3s σε πλακέτα ARM | [Helm](#kubernetes) |
 | Ένα μηχάνημα Linux με systemd | [Podman με Quadlet](#podman-με-quadlet) |
 | Δέκα λεπτά και περιέργεια | [`podman run`](#podman-run) |
 

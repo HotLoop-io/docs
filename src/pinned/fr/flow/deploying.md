@@ -11,7 +11,7 @@ Trois voies d'entrée, toutes avec la même image, `ghcr.io/hotloop-io/hotloop-f
 
 | Vous avez | Utilisez |
 |---|---|
-| Un cluster Kubernetes, k3s sur un boîtier compris | [Helm](#kubernetes) |
+| Un cluster Kubernetes, dont k3s sur une carte ARM | [Helm](#kubernetes) |
 | Une machine Linux sous systemd | [Podman avec Quadlet](#podman-avec-quadlet) |
 | Dix minutes et de la curiosité | [`podman run`](#podman-run) |
 

@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Edge se lanzó por primera vez en la 4.18.10. La imagen es `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, compilada para amd64, arm64 y arm/v7, y el chart es `hotloop-edge` en el mismo repositorio Helm que el resto de la gama. Ambos se descargan sin iniciar sesión. No hay camino con Docker ni Compose, y un simple `podman run` desde una shell que muere con la sesión no es una instalación.
 
-Un clúster usa Helm. Un PC industrial o una placa sin clúster usa Podman Quadlet. La base de datos se elige una sola vez: TimescaleDB (la predeterminada), PostgreSQL normal o un archivo SQLite sin contenedor de base de datos.
+Un clúster usa Helm. Un PC industrial o una placa ARM económica sin clúster usa Podman Quadlet. La base de datos se elige una sola vez: TimescaleDB (la predeterminada), PostgreSQL normal o un archivo SQLite sin contenedor de base de datos.
 
 ## Helm
 
@@ -61,7 +61,7 @@ Ambos vienen activados desde la primera instalación, y cada uno queda inactivo 
 
 ## Podman Quadlet
 
-Quadlet convierte los contenedores en verdaderos servicios de systemd: arrancan al iniciar sin nadie conectado, se reinician cuando mueren y registran en el journal. Necesita **Podman 5.0 o posterior**. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una placa necesita Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD.
+Quadlet convierte los contenedores en verdaderos servicios de systemd: arrancan al iniciar sin nadie conectado, se reinician cuando mueren y registran en el journal. Necesita **Podman 5.0 o posterior**. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una placa necesita Debian Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD.
 
 Las unidades están en el directorio `edge/` del repositorio de HotLoop, dentro de `deploy/quadlet/`, y tienen los mismos nombres que las de IoT y el Gateway. [Podman Quadlet](/es/install/quadlet/) explica cada archivo.
 

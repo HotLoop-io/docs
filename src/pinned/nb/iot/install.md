@@ -71,7 +71,7 @@ Legg disse i en verdifil og installer med `-f`.
 
 ## Podman Quadlet
 
-For en boks som ikke står i et cluster. Quadlet gjør containerne om til ekte systemd-tjenester: de starter ved oppstart uten at noen er innlogget, starter på nytt når de dør og logger til journalen. Det krever **Podman 5.0 eller nyere**. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet, fordi historikken skriver hele dagen og SD-kort dør nettopp av det.
+For en boks som ikke står i et cluster. Quadlet gjør containerne om til ekte systemd-tjenester: de starter ved oppstart uten at noen er innlogget, starter på nytt når de dør og logger til journalen. Det krever **Podman 5.0 eller nyere**. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Debian Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet, fordi historikken skriver hele dagen og SD-kort dør nettopp av det.
 
 Enhetene ligger i `iot/`-mappen i HotLoop-repositoryet, under `deploy/quadlet/`. [Podman Quadlet](/nb/install/quadlet/) forklarer hva hver fil er. Kortversjonen for PostgreSQL:
 
