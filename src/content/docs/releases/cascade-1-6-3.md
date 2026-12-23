@@ -9,7 +9,7 @@ sidebar:
 
 ## What this is
 
-1.6.3 is 1.6.2 on arm64 too. A Raspberry Pi and every other arm box now gets the release amd64 boxes already have, with the Credential vault and Safe writes named on every screen and in every language. The code is 1.6.2's, the chart changes only its version, and every setting, route, screen and tool is what 1.6.2 has.
+1.6.3 is 1.6.2 on arm64 too. A low-cost box and every other arm box now gets the release amd64 boxes already have, with the Credential vault and Safe writes named on every screen and in every language. The code is 1.6.2's, the chart changes only its version, and every setting, route, screen and tool is what 1.6.2 has.
 
 ## Upgrading, and going back
 

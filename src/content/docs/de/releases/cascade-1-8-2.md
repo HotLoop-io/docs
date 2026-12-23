@@ -7,7 +7,7 @@ sidebar:
 
 ## Worum es geht
 
-1.8.2 ist 1.8.1 auch auf arm64. Ein Raspberry Pi und jedes andere arm-Gerät bekommen jetzt das Release, das amd64-Geräte schon haben: den MCP-Client, der ML-KEM-1024 mit P-384 als seinen einzigen postquantensicheren Austausch anbietet.
+1.8.2 ist 1.8.1 auch auf arm64. Ein günstiger Rechner und jedes andere arm-Gerät bekommen jetzt das Release, das amd64-Geräte schon haben: den MCP-Client, der ML-KEM-1024 mit P-384 als seinen einzigen postquantensicheren Austausch anbietet.
 
 ## Upgrade und zurück
 

@@ -7,13 +7,13 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop for CODESYS là một chart Helm, `hotloop-codesys`, cài HotLoop Edge và một bộ cấp phát hồ sơ trên cùng nút với một runtime CODESYS. Chart được công bố tại `https://hotloop.io/hotloop-codesys/`, với 0.3.10 là mới nhất, và image của bộ cấp phát tải về không cần đăng nhập. Trên EmberNet đây là một ứng dụng App Store. Không có EmberNet thì là Helm trên k3s.
+HotLoop for CODESYS là một chart Helm, `hotloop-codesys`, cài HotLoop Edge và một bộ cấp phát hồ sơ trên cùng nút với một runtime CODESYS. Chart được công bố tại `https://hotloop.io/hotloop-codesys/`, với 0.3.15 là mới nhất, và image của bộ cấp phát tải về không cần đăng nhập. Trên EmberNet đây là một ứng dụng App Store. Không có EmberNet thì là Helm trên k3s.
 
 ## Nút cần gì trước tiên
 
 - **Một runtime CODESYS trên cùng nút, công bố máy chủ OPC UA của nó trên cổng 4840.** Bộ cấp phát lấy địa chỉ của chính nút từ Kubernetes và đọc `<node address>:4840`. Chart của chính runtime công bố cổng đó trên máy chủ.
 - **Một Symbol Configuration trong chương trình PLC** với *Support OPC UA features* bật, liệt kê các biến bạn muốn xem, hoặc `{attribute 'symbol' := 'read'}` trên chúng trong phần khai báo. Một PLC không có Symbol Configuration trả lời bước thiết lập bằng một thông báo bảo hãy thêm một cái. Đây là thay đổi duy nhất đối với dự án PLC.
-- **HotLoop 4.24.0**, mà chart bao bọc. Trình kết nối CODESYS có từ HotLoop 4.19.4. Chart phụ thuộc vào chart `hotloop-edge` trên dòng `~4.24.0`.
+- **HotLoop 4.28.0**, mà chart bao bọc. Trình kết nối CODESYS có từ HotLoop 4.19.4. Chart phụ thuộc vào chart `hotloop-edge` trên dòng `~4.28.0`.
 - **Một hồ sơ.** Một Secret với một khóa. [Trang hồ sơ](/vi/codesys/profile/) có hình dạng của nó.
 
 ## Từ App Store của EmberCORE
@@ -26,7 +26,7 @@ Chart được đánh dấu cho nhân viên, nên Store liệt kê nó cho nhân
 kubectl -n <namespace> create secret generic <release>-profile --from-file=profile.json
 helm repo add hotloop-codesys https://hotloop.io/hotloop-codesys/
 helm repo update
-helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.10 -n <namespace>
+helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.15 -n <namespace>
 ```
 
 Đặt tên Secret là `<release>-profile`, hoặc đổi thứ chart tìm bằng `profile.existingSecret` (Secret) và `profile.key` (khóa, mặc định `profile.json`). Để ghim bản cài vào nút của runtime, đặt `nodeSelector`. Với HotLoop riêng lẻ, không có hồ sơ, để tự thiết lập bằng tay, hãy cài với `--set provisioner.enabled=false`.
@@ -36,7 +36,7 @@ helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.10 -n <name
 Một runtime cài từ chart của nó với `network.hostNetwork=true` giữ cổng 8080 của máy chủ cho WebVisu, nên trang của HotLoop không thể cũng lắng nghe trên 8080 ở đó. Chart cho trang của HotLoop lắng nghe trên 8090 bên trong pod và giữ Service trên 8080, để ô App Store và bộ cấp phát vẫn đến được nó như trước. Hãy cài với mạng máy chủ bật cho cả hai:
 
 ```bash
-helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.10 -n <namespace> \
+helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.15 -n <namespace> \
   --set hotloop-edge.hostNetwork=true --set hotloop-edge.service.targetPort=8090
 ```
 
@@ -49,7 +49,7 @@ Các trình lắng nghe OPC UA PubSub của HotLoop gắn một cổng UDP một
 3. Nó xem lại mỗi năm phút và giữ thiết bị đúng khi chương trình PLC thay đổi. Các biến mà hồ sơ liệt kê và PLC nay đã có sẽ được thêm, còn biến mà PLC không còn có sẽ được đọc là xấu cùng lý do của máy chủ.
 4. Cả hai pod đều chịu được `node.kubernetes.io/unreachable` và `not-ready` mà không có `tolerationSeconds`, nên một nút mất control plane vẫn giữ chúng. Chart tự mang theo điều này và không phụ thuộc vào cài đặt của cụm.
 
-Máy chủ OPC UA, broker nhúng, xuất bản từ edge kèm lưu và chuyển tiếp, và sao lưu đều bật từ lần khởi động đầu, nên mọi tính năng của HotLoop Edge có sẵn bên cạnh runtime. Đổi bất kỳ thứ nào qua values của `hotloop-edge`.
+Máy chủ OPC UA, broker nhúng, xuất bản từ edge và sao lưu đều tắt, vì không thứ nào được mong muốn bên cạnh một runtime. Bật một thứ qua values của `hotloop-edge` nếu bạn muốn.
 
 ## Kiểm tra
 

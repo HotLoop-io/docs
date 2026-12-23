@@ -8,7 +8,7 @@ editUrl: false
 
 HotLoop for CODESYS là HotLoop chạy trên cùng một nút với runtime CODESYS. Nó đọc biến của PLC qua máy chủ OPC UA của chính runtime, đưa chúng lên các màn hình chạy được trên panel PC, điện thoại hoặc màn hình treo tường, phát cảnh báo trên chúng và giữ lịch sử. Không có gì được cài trong CODESYS và không có gì ghi vào PLC. Đó là màn hình mà bạn lẽ ra phải dựng trong CODESYS WebVisu, nhưng được vẽ bên ngoài runtime. Bạn được gì: người vận hành có màn hình mà không phải tải gì xuống PLC, và PLC có thêm một đôi mắt thứ hai không phụ thuộc vào thứ gì khác trên nút.
 
-Đây là một trong tám sản phẩm HotLoop và có dòng phát hành riêng. Chart mới nhất là 0.3.8, xuất bản ngày 2026-11-16. Bên dưới là HotLoop Edge, nên mọi điều trên [các trang Edge](/vi/edge/overview/) cũng đúng ở đây.
+Đây là một trong tám sản phẩm HotLoop và có dòng phát hành riêng. Chart mới nhất là 0.3.8, xuất bản ngày 2026-12-20. Bên dưới là HotLoop Edge, nên mọi điều trên [các trang Edge](/vi/edge/overview/) cũng đúng ở đây.
 
 ![Màn hình Glass Line 2: bốn thẻ giá trị, một đồng hồ, xu hướng mười lăm phút và danh sách cảnh báo](/codesys/screen.png)
 ![Cùng màn hình, ở chế độ tối](/codesys/screen-dark.png)

@@ -7,7 +7,7 @@ sidebar:
 
 ## Hva dette er
 
-1.8.2 er 1.8.1 også på arm64. En Raspberry Pi og hver annen arm-boks får nå utgivelsen amd64-bokser allerede har: MCP-klienten som tilbyr ML-KEM-1024 med P-384 som sin eneste postkvantum-utveksling.
+1.8.2 er 1.8.1 også på arm64. En rimelig boks og hver annen arm-boks får nå utgivelsen amd64-bokser allerede har: MCP-klienten som tilbyr ML-KEM-1024 med P-384 som sin eneste postkvantum-utveksling.
 
 ## Oppgradere, og gå tilbake
 

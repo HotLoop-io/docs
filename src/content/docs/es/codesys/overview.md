@@ -8,7 +8,7 @@ editUrl: false
 
 HotLoop for CODESYS es HotLoop funcionando en el mismo nodo que un runtime de CODESYS. Lee las variables del PLC por el servidor OPC UA del propio runtime, las pone en pantallas que funcionan en un panel PC, un teléfono o una pared, genera alarmas sobre ellas y guarda el histórico. No se instala nada en CODESYS y nada escribe en el PLC. Es la pantalla que de otro modo construiría en CODESYS WebVisu, dibujada fuera del runtime. Lo que le aporta: los operadores tienen una pantalla sin descargar nada al PLC, y el PLC gana un segundo par de ojos que no depende de nada más del nodo.
 
-Es uno de los ocho productos de HotLoop y tiene su propia línea de versiones. El chart más reciente es el 0.3.8, publicado el 2026-11-16. Debajo está HotLoop Edge, así que todo lo de las [páginas de Edge](/es/edge/overview/) también es cierto aquí.
+Es uno de los ocho productos de HotLoop y tiene su propia línea de versiones. El chart más reciente es el 0.3.8, publicado el 2026-12-20. Debajo está HotLoop Edge, así que todo lo de las [páginas de Edge](/es/edge/overview/) también es cierto aquí.
 
 ![La pantalla Glass de Line 2: cuatro tarjetas de valor, un indicador, una tendencia de quince minutos y una lista de alarmas](/codesys/screen.png)
 ![Lo mismo, en oscuro](/codesys/screen-dark.png)

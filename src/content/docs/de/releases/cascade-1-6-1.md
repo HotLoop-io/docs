@@ -7,7 +7,7 @@ sidebar:
 
 ## Worum es geht
 
-1.6.1 ist 1.6.0 auch auf arm64. Ein Raspberry Pi und jede andere ARM-Maschine bekommt jetzt die Version, die amd64-Maschinen schon hatten. Der Code ist der von 1.6.0, das Chart ändert nur seine Version, und jede Einstellung, Route, Bildschirmseite und jedes Werkzeug ist das, was 1.6.0 hat, einschließlich Freigaben, KI-Schritten, Git, geschützten Instanzen und Konnektoren.
+1.6.1 ist 1.6.0 auch auf arm64. Ein günstiger Rechner und jede andere ARM-Maschine bekommt jetzt die Version, die amd64-Maschinen schon hatten. Der Code ist der von 1.6.0, das Chart ändert nur seine Version, und jede Einstellung, Route, Bildschirmseite und jedes Werkzeug ist das, was 1.6.0 hat, einschließlich Freigaben, KI-Schritten, Git, geschützten Instanzen und Konnektoren.
 
 ## Upgrade und zurück
 

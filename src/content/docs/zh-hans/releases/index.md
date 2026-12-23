@@ -147,7 +147,13 @@ IoT、Edge、Gateway 和 Relay 从同一个标签一起发布，所以共用[一
 
 ## HotLoop for CODESYS
 
+- [CODESYS 0.3.15 发布说明](/zh-hans/releases/codesys-0-3-15/)
+- [CODESYS 0.3.14 发布说明](/zh-hans/releases/codesys-0-3-14/)
+- [CODESYS 0.3.13 发布说明](/zh-hans/releases/codesys-0-3-13/)
+- [CODESYS 0.3.12 发布说明](/zh-hans/releases/codesys-0-3-12/)
+- [CODESYS 0.3.11 发布说明](/zh-hans/releases/codesys-0-3-11/)
 - [CODESYS 0.3.10 发布说明](/zh-hans/releases/codesys-0-3-10/)
+- [CODESYS 0.3.9 发布说明](/zh-hans/releases/codesys-0-3-9/)
 - [CODESYS 0.3.8 发布说明](/zh-hans/releases/codesys-0-3-8/)
 - [CODESYS 0.3.7 发布说明](/zh-hans/releases/codesys-0-3-7/)
 - [CODESYS 0.3.6 发布说明](/zh-hans/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ IoT、Edge、Gateway 和 Relay 从同一个标签一起发布，所以共用[一
 
 ## HotLoop Transmitter
 
+- [Transmitter 1.4.0 发布说明](/zh-hans/releases/transmitter-1-4-0/)
 - [Transmitter 1.3.0 发布说明](/zh-hans/releases/transmitter-1-3-0/)
 - [Transmitter 1.2.0 发布说明](/zh-hans/releases/transmitter-1-2-0/)
 - [Transmitter 1.1.0 发布说明](/zh-hans/releases/transmitter-1-1-0/)

@@ -9,7 +9,7 @@ sidebar:
 
 ## What this is
 
-1.8.2 is 1.8.1 on arm64 too. A Raspberry Pi and every other arm box now gets the release amd64 boxes already have: the MCP client that offers ML-KEM-1024 with P-384 as its one post-quantum exchange.
+1.8.2 is 1.8.1 on arm64 too. A low-cost box and every other arm box now gets the release amd64 boxes already have: the MCP client that offers ML-KEM-1024 with P-384 as its one post-quantum exchange.
 
 ## Upgrading, and going back
 

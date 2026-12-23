@@ -8,7 +8,7 @@ editUrl: false
 
 HotLoop for CODESYS 就是和 CODESYS 运行时运行在同一个节点上的 HotLoop。它通过运行时自带的 OPC UA 服务器读取 PLC 的变量，把它们放到能在面板电脑、手机或墙屏上使用的画面里，基于它们触发报警，并保存历史。CODESYS 中不安装任何东西，也没有任何东西写入 PLC。这就是你原本要在 CODESYS WebVisu 中搭建的画面，只是画在运行时之外。你得到的是：操作员无需向 PLC 下载就有画面，而 PLC 多了一双不依赖节点上任何其他东西的眼睛。
 
-它是 HotLoop 八个产品之一，有自己的发布线。最新的 chart 是 0.3.8，发布于 2026-11-16。它下面是 HotLoop Edge，所以 [Edge 页面](/zh-hans/edge/overview/)上的内容在这里同样成立。
+它是 HotLoop 八个产品之一，有自己的发布线。最新的 chart 是 0.3.8，发布于 2026-12-20。它下面是 HotLoop Edge，所以 [Edge 页面](/zh-hans/edge/overview/)上的内容在这里同样成立。
 
 ![Line 2 Glass 画面：四张数值卡片、一个仪表、十五分钟趋势和报警列表](/codesys/screen.png)
 ![同一画面，深色模式](/codesys/screen-dark.png)

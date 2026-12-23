@@ -8,7 +8,7 @@ editUrl: false
 
 HotLoop for CODESYS er HotLoop som kjører på samme node som en CODESYS-kjøretid. Det leser PLS-ens variabler gjennom kjøretidens egen OPC UA-server, legger dem på skjermbilder som fungerer på en panel-PC, en telefon eller en vegg, utløser alarmer på dem og beholder historikken. Ingenting installeres i CODESYS og ingenting skriver til PLS-en. Det er skjermbildet du ellers ville bygget i CODESYS WebVisu, tegnet utenfor kjøretiden. Hva det gir deg: operatørene får et skjermbilde uten nedlasting til PLS-en, og PLS-en får et ekstra par øyne som ikke er avhengig av noe annet på noden.
 
-Det er ett av de åtte HotLoop-produktene, og har sin egen utgivelseslinje. Det nyeste chartet er 0.3.8, publisert 2026-11-16. Under det ligger HotLoop Edge, så alt på [Edge-sidene](/nb/edge/overview/) gjelder også her.
+Det er ett av de åtte HotLoop-produktene, og har sin egen utgivelseslinje. Det nyeste chartet er 0.3.8, publisert 2026-12-20. Under det ligger HotLoop Edge, så alt på [Edge-sidene](/nb/edge/overview/) gjelder også her.
 
 ![Glass-skjermbildet Line 2: fire verdikort, en måler, en femten minutters trend og en alarmliste](/codesys/screen.png)
 ![Det samme, i mørkt](/codesys/screen-dark.png)

@@ -7,7 +7,7 @@ sidebar:
 
 ## Qué es esto
 
-La 1.8.2 es la 1.8.1 también en arm64. Una Raspberry Pi y cualquier otra caja arm reciben ahora la versión que las cajas amd64 ya tienen: el cliente MCP que ofrece ML-KEM-1024 con P-384 como su único intercambio poscuántico.
+La 1.8.2 es la 1.8.1 también en arm64. Una placa económica y cualquier otra caja arm reciben ahora la versión que las cajas amd64 ya tienen: el cliente MCP que ofrece ML-KEM-1024 con P-384 como su único intercambio poscuántico.
 
 ## Actualizar y volver atrás
 

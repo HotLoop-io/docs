@@ -7,13 +7,13 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop for CODESYS es un chart de Helm, `hotloop-codesys`, que instala HotLoop Edge y un aprovisionador en el mismo nodo que un runtime CODESYS. El chart se publica en `https://hotloop.io/hotloop-codesys/`, con 0.3.10 como la más reciente, y la imagen del aprovisionador se descarga sin iniciar sesión. En EmberNet es una app del App Store. Sin EmberNet es Helm sobre k3s.
+HotLoop for CODESYS es un chart de Helm, `hotloop-codesys`, que instala HotLoop Edge y un aprovisionador en el mismo nodo que un runtime CODESYS. El chart se publica en `https://hotloop.io/hotloop-codesys/`, con 0.3.15 como la más reciente, y la imagen del aprovisionador se descarga sin iniciar sesión. En EmberNet es una app del App Store. Sin EmberNet es Helm sobre k3s.
 
 ## Lo que necesita primero el nodo
 
 - **Un runtime CODESYS en el mismo nodo que publique su servidor OPC UA en el puerto 4840.** El aprovisionador obtiene la dirección del propio nodo desde Kubernetes y lee `<node address>:4840`. El chart del propio runtime publica ese puerto en el host.
 - **Una Symbol Configuration en el programa del PLC** con *Support OPC UA features* activado, que liste las variables que quiere ver, o `{attribute 'symbol' := 'read'}` en ellas en la declaración. Un PLC sin Symbol Configuration responde a la configuración con un mensaje que dice que hay que añadir una. Es el único cambio en el proyecto del PLC.
-- **HotLoop 4.24.0**, que el chart envuelve. El conector de CODESYS llegó con HotLoop 4.19.4. El chart depende del chart `hotloop-edge` en la línea `~4.24.0`.
+- **HotLoop 4.28.0**, que el chart envuelve. El conector de CODESYS llegó con HotLoop 4.19.4. El chart depende del chart `hotloop-edge` en la línea `~4.28.0`.
 - **Un perfil.** Un Secret con una clave. [La página del perfil](/es/codesys/profile/) tiene su forma.
 
 ## Desde el App Store de EmberCORE
@@ -26,7 +26,7 @@ El chart está marcado para el personal, así que el Store lo lista para el pers
 kubectl -n <namespace> create secret generic <release>-profile --from-file=profile.json
 helm repo add hotloop-codesys https://hotloop.io/hotloop-codesys/
 helm repo update
-helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.10 -n <namespace>
+helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.15 -n <namespace>
 ```
 
 Llame al Secret `<release>-profile`, o cambie lo que busca el chart con `profile.existingSecret` (el Secret) y `profile.key` (la clave, `profile.json` de forma predeterminada). Para fijar la instalación al nodo del runtime, defina `nodeSelector`. Para HotLoop solo, sin perfil, para configurarlo a mano, instale con `--set provisioner.enabled=false`.
@@ -36,7 +36,7 @@ Llame al Secret `<release>-profile`, o cambie lo que busca el chart con `profile
 Un runtime instalado desde su chart con `network.hostNetwork=true` ocupa el puerto 8080 del host para WebVisu, así que la página de HotLoop no puede escuchar también en el 8080 allí. El chart hace que la página de HotLoop escuche en el 8090 dentro del pod y mantiene el Service en el 8080, de modo que el icono del App Store y el aprovisionador llegan a ella como antes. Instale con la red del host activada para ambos:
 
 ```bash
-helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.10 -n <namespace> \
+helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.15 -n <namespace> \
   --set hotloop-edge.hostNetwork=true --set hotloop-edge.service.targetPort=8090
 ```
 
@@ -49,7 +49,7 @@ Los oyentes OPC UA PubSub de HotLoop enlazan un puerto UDP de forma exclusiva, a
 3. Vuelve a mirar cada cinco minutos y mantiene el dispositivo al día según cambia el programa del PLC. Las variables que un perfil lista y que el PLC ya tiene se añaden, y una que el PLC ya no tiene se lee como mala con el motivo del servidor.
 4. Los dos pods toleran `node.kubernetes.io/unreachable` y `not-ready` sin `tolerationSeconds`, así que un nodo que pierde su plano de control los conserva. El chart lo lleva consigo y no depende del ajuste del clúster.
 
-El servidor OPC UA, el broker integrado, la publicación en el edge con almacenamiento y reenvío y las copias de seguridad están activados desde el primer arranque, así que cada función de HotLoop Edge está junto al runtime. Cambie cualquiera mediante los values de `hotloop-edge`.
+El servidor OPC UA, el broker integrado, la publicación en el edge y las copias de seguridad están desactivados, porque ninguno se quiere junto a un runtime. Active uno mediante los values de `hotloop-edge` si lo desea.
 
 ## Compruébelo
 

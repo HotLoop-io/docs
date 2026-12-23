@@ -8,7 +8,7 @@ editUrl: false
 
 HotLoop for CODESYS ist HotLoop, das auf demselben Knoten läuft wie eine CODESYS-Runtime. Es liest die Variablen der SPS über den OPC-UA-Server der Runtime, legt sie auf Bilder, die auf einem Panel-PC, einem Telefon oder einer Wand funktionieren, löst Alarme darauf aus und führt die Historie. In CODESYS wird nichts installiert, und nichts schreibt in die SPS. Es ist das Bild, das Sie sonst in CODESYS WebVisu bauen würden, nur außerhalb der Runtime gezeichnet. Was Ihnen das bringt: Die Bediener bekommen ein Bild ohne Download auf die SPS, und die SPS bekommt ein zweites Augenpaar, das von nichts anderem auf dem Knoten abhängt.
 
-Es ist eines der acht HotLoop-Produkte und hat seine eigene Release-Linie. Das neueste Chart ist 0.3.8, veröffentlicht am 2026-11-16. Darunter liegt HotLoop Edge, alles auf den [Edge-Seiten](/de/edge/overview/) gilt also auch hier.
+Es ist eines der acht HotLoop-Produkte und hat seine eigene Release-Linie. Das neueste Chart ist 0.3.8, veröffentlicht am 2026-12-20. Darunter liegt HotLoop Edge, alles auf den [Edge-Seiten](/de/edge/overview/) gilt also auch hier.
 
 ![Das Glass-Bild Line 2: vier Wertkarten, eine Anzeige, ein Fünfzehn-Minuten-Trend und eine Alarmliste](/codesys/screen.png)
 ![Dasselbe, dunkel](/codesys/screen-dark.png)

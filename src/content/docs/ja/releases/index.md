@@ -147,7 +147,13 @@ IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされ
 
 ## HotLoop for CODESYS
 
+- [CODESYS 0.3.15 リリースノート](/ja/releases/codesys-0-3-15/)
+- [CODESYS 0.3.14 リリースノート](/ja/releases/codesys-0-3-14/)
+- [CODESYS 0.3.13 リリースノート](/ja/releases/codesys-0-3-13/)
+- [CODESYS 0.3.12 リリースノート](/ja/releases/codesys-0-3-12/)
+- [CODESYS 0.3.11 リリースノート](/ja/releases/codesys-0-3-11/)
 - [CODESYS 0.3.10 リリースノート](/ja/releases/codesys-0-3-10/)
+- [CODESYS 0.3.9 リリースノート](/ja/releases/codesys-0-3-9/)
 - [CODESYS 0.3.8 リリースノート](/ja/releases/codesys-0-3-8/)
 - [CODESYS 0.3.7 リリースノート](/ja/releases/codesys-0-3-7/)
 - [CODESYS 0.3.6 リリースノート](/ja/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされ
 
 ## HotLoop Transmitter
 
+- [Transmitter 1.4.0 リリースノート](/ja/releases/transmitter-1-4-0/)
 - [Transmitter 1.3.0 リリースノート](/ja/releases/transmitter-1-3-0/)
 - [Transmitter 1.2.0 リリースノート](/ja/releases/transmitter-1-2-0/)
 - [Transmitter 1.1.0 リリースノート](/ja/releases/transmitter-1-1-0/)

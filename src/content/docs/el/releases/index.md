@@ -147,7 +147,13 @@ description: "Τι έφερε κάθε έκδοση των HotLoop core, Flow, C
 
 ## HotLoop for CODESYS
 
+- [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.15](/el/releases/codesys-0-3-15/)
+- [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.14](/el/releases/codesys-0-3-14/)
+- [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.13](/el/releases/codesys-0-3-13/)
+- [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.12](/el/releases/codesys-0-3-12/)
+- [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.11](/el/releases/codesys-0-3-11/)
 - [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.10](/el/releases/codesys-0-3-10/)
+- [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.9](/el/releases/codesys-0-3-9/)
 - [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.8](/el/releases/codesys-0-3-8/)
 - [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.7](/el/releases/codesys-0-3-7/)
 - [Σημειώσεις έκδοσης HotLoop for CODESYS 0.3.6](/el/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ description: "Τι έφερε κάθε έκδοση των HotLoop core, Flow, C
 
 ## HotLoop Transmitter
 
+- [Σημειώσεις έκδοσης: HotLoop Transmitter 1.4.0](/el/releases/transmitter-1-4-0/)
 - [Σημειώσεις έκδοσης: HotLoop Transmitter 1.3.0](/el/releases/transmitter-1-3-0/)
 - [Σημειώσεις έκδοσης: HotLoop Transmitter 1.2.0](/el/releases/transmitter-1-2-0/)
 - [Σημειώσεις έκδοσης: HotLoop Transmitter 1.1.0](/el/releases/transmitter-1-1-0/)

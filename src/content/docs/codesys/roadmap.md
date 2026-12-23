@@ -17,8 +17,8 @@ What HotLoop for CODESYS ships today, and what it does next. [Where it stands](/
 - The device, tags, alarm, and screen made with no hand step, against a CODESYS Control for Linux SL 4.22.0.0 runtime in a container.
 - Recovery from a runtime restart with no hands, about 88 seconds.
 - A signed sign-in from the EmberCORE dashboard, with the refusals.
-- HotLoop 4.24.0, the release the chart wraps.
-- The chart published at `https://hotloop.io/hotloop-codesys/`, 0.3.10 the newest.
+- HotLoop 4.28.0, the release the chart wraps.
+- The chart published at `https://hotloop.io/hotloop-codesys/`, 0.3.15 the newest.
 - The provisioner image public, so it pulls with no login, 0.3.3.
 - A multi-arch provisioner image, amd64 and arm64, from 0.3.3 and chart 0.3.8.
 - Two OPC UA PubSub listeners on one UDP port, with HotLoop 4.22.0 and chart 0.3.7.

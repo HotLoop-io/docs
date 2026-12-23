@@ -147,7 +147,13 @@ description: "ما الذي قدّمه كل إصدار من HotLoop core وFlow 
 
 ## HotLoop for CODESYS
 
+- [ملاحظات الإصدار: HotLoop for CODESYS 0.3.15](/ar/releases/codesys-0-3-15/)
+- [ملاحظات الإصدار: HotLoop for CODESYS 0.3.14](/ar/releases/codesys-0-3-14/)
+- [ملاحظات الإصدار: HotLoop for CODESYS 0.3.13](/ar/releases/codesys-0-3-13/)
+- [ملاحظات الإصدار: HotLoop for CODESYS 0.3.12](/ar/releases/codesys-0-3-12/)
+- [ملاحظات الإصدار: HotLoop for CODESYS 0.3.11](/ar/releases/codesys-0-3-11/)
 - [ملاحظات الإصدار: HotLoop for CODESYS 0.3.10](/ar/releases/codesys-0-3-10/)
+- [ملاحظات الإصدار: HotLoop for CODESYS 0.3.9](/ar/releases/codesys-0-3-9/)
 - [ملاحظات الإصدار: HotLoop for CODESYS 0.3.8](/ar/releases/codesys-0-3-8/)
 - [ملاحظات الإصدار: HotLoop for CODESYS 0.3.7](/ar/releases/codesys-0-3-7/)
 - [ملاحظات الإصدار: HotLoop for CODESYS 0.3.6](/ar/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ description: "ما الذي قدّمه كل إصدار من HotLoop core وFlow 
 
 ## HotLoop Transmitter
 
+- [ملاحظات الإصدار: HotLoop Transmitter 1.4.0](/ar/releases/transmitter-1-4-0/)
 - [ملاحظات الإصدار: HotLoop Transmitter 1.3.0](/ar/releases/transmitter-1-3-0/)
 - [ملاحظات الإصدار: HotLoop Transmitter 1.2.0](/ar/releases/transmitter-1-2-0/)
 - [ملاحظات الإصدار: HotLoop Transmitter 1.1.0](/ar/releases/transmitter-1-1-0/)

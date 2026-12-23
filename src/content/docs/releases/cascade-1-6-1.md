@@ -9,7 +9,7 @@ sidebar:
 
 ## What this is
 
-1.6.1 is 1.6.0 on arm64 too. A Raspberry Pi and every other arm box now gets the release amd64 boxes already have. The code is 1.6.0's, the chart changes only its version, and every setting, route, screen and tool is what 1.6.0 has, including approvals, the AI steps, Git, protected instances and connectors.
+1.6.1 is 1.6.0 on arm64 too. A low-cost box and every other arm box now gets the release amd64 boxes already have. The code is 1.6.0's, the chart changes only its version, and every setting, route, screen and tool is what 1.6.0 has, including approvals, the AI steps, Git, protected instances and connectors.
 
 ## Upgrading, and going back
 

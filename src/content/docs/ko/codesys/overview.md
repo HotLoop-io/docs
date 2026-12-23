@@ -8,7 +8,7 @@ editUrl: false
 
 HotLoop for CODESYS는 CODESYS 런타임과 같은 노드에서 실행되는 HotLoop입니다. 런타임 자체의 OPC UA 서버로 PLC의 변수를 읽어 패널 PC, 휴대폰, 벽걸이 화면에서 동작하는 화면에 보여 주고, 그 값에 알람을 걸고, 이력을 보관합니다. CODESYS에는 아무것도 설치하지 않으며 PLC에 쓰는 것도 없습니다. CODESYS WebVisu에서 따로 만들었을 화면을 런타임 밖에서 그리는 셈입니다. 얻는 것: 운영자는 PLC에 다운로드하지 않고도 화면을 쓸 수 있고, PLC는 노드의 다른 어떤 것에도 의존하지 않는 두 번째 눈을 얻습니다.
 
-HotLoop 제품 여덟 가지 중 하나이며 자체 릴리스 라인이 있습니다. 가장 최신 차트는 2026-11-16에 게시된 0.3.8입니다. 그 아래에는 HotLoop Edge가 있으므로 [Edge 페이지](/ko/edge/overview/)의 내용은 여기에도 모두 해당합니다.
+HotLoop 제품 여덟 가지 중 하나이며 자체 릴리스 라인이 있습니다. 가장 최신 차트는 2026-12-20에 게시된 0.3.8입니다. 그 아래에는 HotLoop Edge가 있으므로 [Edge 페이지](/ko/edge/overview/)의 내용은 여기에도 모두 해당합니다.
 
 ![Line 2 Glass 화면: 값 카드 네 개, 게이지 하나, 15분 추세, 알람 목록](/codesys/screen.png)
 ![같은 화면, 어두운 모드](/codesys/screen-dark.png)

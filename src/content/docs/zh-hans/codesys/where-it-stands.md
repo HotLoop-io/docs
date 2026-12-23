@@ -10,7 +10,7 @@ editUrl: false
 
 ## 已发布的内容
 
-- **Chart。** `hotloop-codesys` 0.3.8 位于 `https://hotloop.io/hotloop-codesys/` 的索引中，发布于 2026-11-19，此前所有版本仍在旁边。它封装 HotLoop 4.22.0。安装 0.3.8：每个 chart 改了什么，见[发布说明](/zh-hans/releases/codesys-0-3-5/)。
+- **Chart。** `hotloop-codesys` 0.3.8 位于 `https://hotloop.io/hotloop-codesys/` 的索引中，发布于 2026-12-20，此前所有版本仍在旁边。它封装 HotLoop 4.22.0。安装 0.3.8：每个 chart 改了什么，见[发布说明](/zh-hans/releases/codesys-0-3-5/)。
 - **Provisioner 镜像。** 0.3.3 的 `ghcr.io/hotloop-io/hotloop-provision` 无需登录即可拉取，支持 amd64 和 arm64，由 chart 运行。
 - **App Store 条目。** 它在 EmberCORE App Store 中，由 EmberNet 安装到你的租户。
 

@@ -10,7 +10,7 @@ editUrl: false
 
 ## 출시된 것
 
-- **차트.** `hotloop-codesys` 0.3.8이 `https://hotloop.io/hotloop-codesys/`의 인덱스에 2026-11-19에 게시되어 있으며, 이전 버전도 모두 그대로 있습니다. HotLoop 4.22.0을 감쌉니다. 0.3.8 설치: 각 차트가 무엇을 바꿨는지는 [릴리스 노트](/ko/releases/codesys-0-3-5/)에 있습니다.
+- **차트.** `hotloop-codesys` 0.3.8이 `https://hotloop.io/hotloop-codesys/`의 인덱스에 2026-12-20에 게시되어 있으며, 이전 버전도 모두 그대로 있습니다. HotLoop 4.22.0을 감쌉니다. 0.3.8 설치: 각 차트가 무엇을 바꿨는지는 [릴리스 노트](/ko/releases/codesys-0-3-5/)에 있습니다.
 - **프로비저너 이미지.** 0.3.3의 `ghcr.io/hotloop-io/hotloop-provision`은 amd64와 arm64 모두 로그인 없이 받을 수 있으며 차트가 이를 실행합니다.
 - **App Store 등록.** EmberCORE App Store에 있으며 EmberNet이 테넌트에 설치합니다.
 
