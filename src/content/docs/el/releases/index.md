@@ -3,12 +3,24 @@ title: "Σημειώσεις έκδοσης"
 description: "Τι έφερε κάθε έκδοση των HotLoop core, Flow, Cascade, HotLoop for CODESYS και Transmitter και τι έρχεται στην επόμενη, η νεότερη πρώτη."
 ---
 
-Κάθε έκδοση έχει τη δική της σελίδα, γραμμένη την ημέρα που κυκλοφόρησε. Μια σημείωση που φέρει την ένδειξη «έρχεται στην επόμενη έκδοση» περιγράφει μια έκδοση που δεν έχει κυκλοφορήσει ακόμη, οπότε τίποτα σε αυτήν δεν υπάρχει σε ό,τι έχετε εγκαταστήσει. Η τελευταία έκδοση του HotLoop core είναι η 4.27.1, η τελευταία του Flow είναι η 2.18.5 και η τελευταία του Cascade είναι η 1.7.1.
+Κάθε έκδοση έχει τη δική της σελίδα, γραμμένη την ημέρα που κυκλοφόρησε. Μια σημείωση που φέρει την ένδειξη «έρχεται στην επόμενη έκδοση» περιγράφει μια έκδοση που δεν έχει κυκλοφορήσει ακόμη, οπότε τίποτα σε αυτήν δεν υπάρχει σε ό,τι έχετε εγκαταστήσει. Η τελευταία έκδοση του HotLoop core είναι η 4.32.10, η τελευταία του Flow είναι η 2.20.1 και η τελευταία του Cascade είναι η 1.9.4.
 
 ## HotLoop core
 
 Τα IoT, Edge, Gateway και Relay βγαίνουν μαζί από μία ετικέτα, οπότε μοιράζονται [ένα σύνολο σημειώσεων έκδοσης](/el/releases/core/).
 
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.10](/el/releases/hotloop-4-32-10/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.8](/el/releases/hotloop-4-32-8/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.7](/el/releases/hotloop-4-32-7/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.6](/el/releases/hotloop-4-32-6/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.4](/el/releases/hotloop-4-32-4/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.3](/el/releases/hotloop-4-32-3/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.32.2](/el/releases/hotloop-4-32-2/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.31.3](/el/releases/hotloop-4-31-3/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.31.2](/el/releases/hotloop-4-31-2/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.30.0](/el/releases/hotloop-4-30-0/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.29.0](/el/releases/hotloop-4-29-0/)
+- [Σημειώσεις έκδοσης: HotLoop core 4.28.0](/el/releases/hotloop-4-28-0/)
 - [Σημειώσεις έκδοσης: HotLoop core 4.27.1](/el/releases/hotloop-4-27-1/)
 - [Σημειώσεις έκδοσης: HotLoop core 4.27.0](/el/releases/hotloop-4-27-0/)
 - [Σημειώσεις έκδοσης: HotLoop core 4.26.5](/el/releases/hotloop-4-26-5/)
@@ -53,6 +65,12 @@ description: "Τι έφερε κάθε έκδοση των HotLoop core, Flow, C
 
 ## HotLoop Flow
 
+- [Σημειώσεις έκδοσης: HotLoop Flow 2.20.1](/el/releases/flow-2-20-1/)
+- [Σημειώσεις έκδοσης: HotLoop Flow 2.20.0](/el/releases/flow-2-20-0/)
+- [Σημειώσεις έκδοσης: HotLoop Flow 2.19.1](/el/releases/flow-2-19-1/)
+- [Σημειώσεις έκδοσης: HotLoop Flow 2.19.0](/el/releases/flow-2-19-0/)
+- [Σημειώσεις έκδοσης: HotLoop Flow 2.18.8](/el/releases/flow-2-18-8/)
+- [Σημειώσεις έκδοσης: HotLoop Flow 2.18.7](/el/releases/flow-2-18-7/)
 - [Σημειώσεις έκδοσης: HotLoop Flow 2.18.5](/el/releases/flow-2-18-5/)
 - [Σημειώσεις έκδοσης: HotLoop Flow 2.18.4](/el/releases/flow-2-18-4/)
 - [Σημειώσεις έκδοσης: HotLoop Flow 2.18.3](/el/releases/flow-2-18-3/)
@@ -98,6 +116,12 @@ description: "Τι έφερε κάθε έκδοση των HotLoop core, Flow, C
 
 ## HotLoop Cascade
 
+- [Σημειώσεις έκδοσης: HotLoop Cascade 1.9.4](/el/releases/cascade-1-9-4/)
+- [Σημειώσεις έκδοσης: HotLoop Cascade 1.9.2](/el/releases/cascade-1-9-2/)
+- [Σημειώσεις έκδοσης: HotLoop Cascade 1.8.2](/el/releases/cascade-1-8-2/)
+- [Σημειώσεις έκδοσης: HotLoop Cascade 1.8.1](/el/releases/cascade-1-8-1/)
+- [Σημειώσεις έκδοσης: HotLoop Cascade 1.8.0](/el/releases/cascade-1-8-0/)
+- [Σημειώσεις έκδοσης: HotLoop Cascade 1.7.3](/el/releases/cascade-1-7-3/)
 - [Σημειώσεις έκδοσης: HotLoop Cascade 1.7.1](/el/releases/cascade-1-7-1/)
 - [Σημειώσεις έκδοσης: HotLoop Cascade 1.6.3](/el/releases/cascade-1-6-3/)
 - [Σημειώσεις έκδοσης: HotLoop Cascade 1.6.2](/el/releases/cascade-1-6-2/)

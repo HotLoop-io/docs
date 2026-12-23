@@ -3,12 +3,24 @@ title: "Versionshinweise"
 description: "Was jede Version von HotLoop core, Flow, Cascade, HotLoop for CODESYS und Transmitter gebracht hat und was in der nächsten kommt, die neueste zuerst."
 ---
 
-Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hinweis, der als „kommt in der nächsten Version" markiert ist, beschreibt eine Version, die noch nicht erschienen ist, also ist nichts davon in dem, was Sie installiert haben. Die neueste Version von HotLoop core ist 4.27.1, die neueste von Flow ist 2.18.5 und die neueste von Cascade ist 1.7.1.
+Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hinweis, der als „kommt in der nächsten Version" markiert ist, beschreibt eine Version, die noch nicht erschienen ist, also ist nichts davon in dem, was Sie installiert haben. Die neueste Version von HotLoop core ist 4.32.10, die neueste von Flow ist 2.20.1 und die neueste von Cascade ist 1.9.4.
 
 ## HotLoop core
 
 IoT, Edge, Gateway und Relay erscheinen zusammen aus einem Tag, also teilen sie sich [einen Satz Versionshinweise](/de/releases/core/).
 
+- [Versionshinweise: HotLoop core 4.32.10](/de/releases/hotloop-4-32-10/)
+- [Versionshinweise: HotLoop core 4.32.8](/de/releases/hotloop-4-32-8/)
+- [Versionshinweise: HotLoop core 4.32.7](/de/releases/hotloop-4-32-7/)
+- [Versionshinweise: HotLoop core 4.32.6](/de/releases/hotloop-4-32-6/)
+- [Versionshinweise: HotLoop core 4.32.4](/de/releases/hotloop-4-32-4/)
+- [Versionshinweise: HotLoop core 4.32.3](/de/releases/hotloop-4-32-3/)
+- [Versionshinweise: HotLoop core 4.32.2](/de/releases/hotloop-4-32-2/)
+- [Versionshinweise: HotLoop core 4.31.3](/de/releases/hotloop-4-31-3/)
+- [Versionshinweise: HotLoop core 4.31.2](/de/releases/hotloop-4-31-2/)
+- [Versionshinweise: HotLoop core 4.30.0](/de/releases/hotloop-4-30-0/)
+- [Versionshinweise: HotLoop core 4.29.0](/de/releases/hotloop-4-29-0/)
+- [Versionshinweise: HotLoop core 4.28.0](/de/releases/hotloop-4-28-0/)
 - [Versionshinweise: HotLoop core 4.27.1](/de/releases/hotloop-4-27-1/)
 - [Versionshinweise: HotLoop core 4.27.0](/de/releases/hotloop-4-27-0/)
 - [Versionshinweise: HotLoop core 4.26.5](/de/releases/hotloop-4-26-5/)
@@ -53,6 +65,12 @@ IoT, Edge, Gateway und Relay erscheinen zusammen aus einem Tag, also teilen sie 
 
 ## HotLoop Flow
 
+- [Versionshinweise: HotLoop Flow 2.20.1](/de/releases/flow-2-20-1/)
+- [Versionshinweise: HotLoop Flow 2.20.0](/de/releases/flow-2-20-0/)
+- [Versionshinweise: HotLoop Flow 2.19.1](/de/releases/flow-2-19-1/)
+- [Versionshinweise: HotLoop Flow 2.19.0](/de/releases/flow-2-19-0/)
+- [Versionshinweise: HotLoop Flow 2.18.8](/de/releases/flow-2-18-8/)
+- [Versionshinweise: HotLoop Flow 2.18.7](/de/releases/flow-2-18-7/)
 - [Versionshinweise: HotLoop Flow 2.18.5](/de/releases/flow-2-18-5/)
 - [Versionshinweise: HotLoop Flow 2.18.4](/de/releases/flow-2-18-4/)
 - [Versionshinweise: HotLoop Flow 2.18.3](/de/releases/flow-2-18-3/)
@@ -98,6 +116,12 @@ IoT, Edge, Gateway und Relay erscheinen zusammen aus einem Tag, also teilen sie 
 
 ## HotLoop Cascade
 
+- [Versionshinweise: HotLoop Cascade 1.9.4](/de/releases/cascade-1-9-4/)
+- [Versionshinweise: HotLoop Cascade 1.9.2](/de/releases/cascade-1-9-2/)
+- [Versionshinweise: HotLoop Cascade 1.8.2](/de/releases/cascade-1-8-2/)
+- [Versionshinweise: HotLoop Cascade 1.8.1](/de/releases/cascade-1-8-1/)
+- [Versionshinweise: HotLoop Cascade 1.8.0](/de/releases/cascade-1-8-0/)
+- [Versionshinweise: HotLoop Cascade 1.7.3](/de/releases/cascade-1-7-3/)
 - [Versionshinweise: HotLoop Cascade 1.7.1](/de/releases/cascade-1-7-1/)
 - [Versionshinweise: HotLoop Cascade 1.6.3](/de/releases/cascade-1-6-3/)
 - [Versionshinweise: HotLoop Cascade 1.6.2](/de/releases/cascade-1-6-2/)

@@ -1,0 +1,15 @@
+---
+title: "Ghi chú phát hành: HotLoop core 4.29.0"
+description: "HotLoop core 4.29.0 có gì mới, điều gì thay đổi khi nâng cấp và nên đọc gì trước khi đụng vào một nhà máy đang chạy."
+sidebar:
+  label: "4.29.0"
+---
+
+Một ảnh chụp trước mỗi lần cập nhật, một lần khôi phục trả dữ liệu của bạn về, một lần nhập từ Home Assistant mang theo broker, các Shelly và camera, và một hồ sơ gia đình làm đúng điều một ngôi nhà mong đợi.
+
+- **Một ảnh chụp trước khi cập nhật và một lần khôi phục trả nó về.** Bật mặc định, cùng với bản sao lưu. Khi Helm upgrade chuyển bản phát hành sang phiên bản chart mới, một Job chụp ảnh cơ sở dữ liệu trước khi có gì thay đổi, và dừng cập nhật nếu không chụp được. Nút khôi phục một chạm của bảng điều khiển về phiên bản có ảnh chụp trả dữ liệu về như cũ, trước khi ứng dụng khởi động. Trước đây khôi phục để lại dữ liệu đúng như phiên bản mới ghi. Nay thì không. Những gì nhà máy ghi giữa lần cập nhật và lần khôi phục sẽ bị ảnh chụp thay thế, vì đó là thời điểm bạn yêu cầu quay về. Xem [Sao lưu và khôi phục](/vi/iot/backup/).
+- **Nhập từ Home Assistant mang theo cả các kết nối.** Bản sao lưu cho biết Home Assistant đã tới các thiết bị của nó thế nào, và lần nhập giờ tạo các kết nối giống vậy: broker MQTT với thông tin đăng nhập và tiền tố khám phá, mỗi Shelly tại địa chỉ của nó, mỗi camera ONVIF với thông tin đăng nhập. Nhập lại cùng bản sao lưu lần thứ hai khi các thiết bị đã tự báo danh, và mọi quy tắc đang chờ đều ra sẵn sàng. Thông tin đăng nhập được niêm phong trước khi lưu và không bao giờ hiện trong kế hoạch hay nhật ký. Xem [Nhập bản sao lưu Home Assistant](/vi/iot/home-assistant-import/).
+- **Hồ sơ gia đình.** Một bản cài đặt cho nhà ở (`profile: home`) chấp nhận mọi thiết bị nó thấy và kích hoạt mọi điểm nhận lệnh, trong vài giây sau khi thiết bị báo danh. Chủ nhà không nên phải tìm một màn hình để việc tắt đèn hoạt động. Một nhà máy, một hộp Edge và mọi bản cài không có hồ sơ này giữ quy tắc thận trọng và tắt ghi. Ai được dùng một điểm vẫn do vai trò của người đó quyết định, nên đứa trẻ vẫn không mở được cửa. Xem [Khám phá MQTT](/vi/iot/mqtt-discovery/).
+- **Trình dựng định nghĩa bằng AI biết id nào đã dùng.** Khi soạn một giao thức từ PDF của một nhà sản xuất thật, một mô hình đặt cho bản nháp id của một định nghĩa HotLoop có sẵn, và việc lưu bị từ chối vì chỉ đọc. Trình dựng giờ gửi điều đó trở lại và mô hình tự chọn id của mình. Đã chứng minh trên tài liệu Denon thật với mô hình thật, ba lần chạy trên ba.
+- **Hai bài kiểm thử thôi đoán mò.** Bài kiểm thử bảng điều khiển lấy câu trả lời thăm dò của chính phiên làm câu trả lời cho lần gửi của nó, còn bài kiểm thử đăng ký đòi một lần phát hành bị nuốt mà thư viện chưa từng gửi. Cả hai đã được sửa, và bài của bảng điều khiển đã được chứng minh dưới tải: 52 lần hỏng trong 59 lần chạy trước đó, không lần nào trong 60 lần sau.
+- **Nâng cấp từ 4.28.0.** Một lệnh `helm upgrade` bình thường. Không di chuyển dữ liệu và không bí mật mới. Job chụp ảnh chạy trước, nên hãy cấp cho bản phát hành ổ sao lưu của nó nếu bạn đã tắt đi.

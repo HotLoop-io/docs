@@ -42,8 +42,8 @@ export const CODESYS = {
 
 const ws = (s) => new RegExp(s.trim().split(/\s+/).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+'), 'g');
 
-// The two pages that say "Home Assistant" plainly, because importing a Home Assistant backup is what they are about. Everywhere else it is never named.
-export const NAMES_HOME_ASSISTANT = new Set(['iot/home-assistant-import', 'iot/home-pack', 'iot/api']);
+// The pages that say "Home Assistant" plainly (the 4.29.0 release note is the one that made the import bring its connections), because importing a Home Assistant backup is what they are about. Everywhere else it is never named.
+export const NAMES_HOME_ASSISTANT = new Set(['iot/home-assistant-import', 'iot/home-pack', 'iot/api', 'releases/hotloop-4-29-0']);
 
 // Wording the site never carries. Home Assistant is never named where a reader sees
 // it, and nothing says Apache-2.0 or "free for everything" any more.
@@ -192,9 +192,10 @@ export const PAGES = [
 
 // Release notes are every file in docs/releases, found on the ref, not listed here.
 export const RELEASE_NOTES = [
+  // 4.31.0 and 4.31.1 failed or were cancelled, 4.32.9 was never tagged, and Flow 2.18.6 has a tag and no release: none of them is a release, so none gets a page.
   // 4.19.6 and 4.19.7 were tagged and never published (4.19.8's notes say why and carry both), so they get no page. A note for a release that does not exist is a claim that it does.
-  { repo: 'hotloop', dir: 'docs/releases', slugPrefix: 'releases/hotloop-', label: 'HotLoop core', skip: ['4.19.6', '4.19.7', '4.26.0', '4.26.1', '4.26.2', '4.26.4'] },
-  { repo: 'flow', dir: 'docs/releases', slugPrefix: 'releases/flow-', label: 'HotLoop Flow' },
+  { repo: 'hotloop', dir: 'docs/releases', slugPrefix: 'releases/hotloop-', label: 'HotLoop core', skip: ['4.19.6', '4.19.7', '4.26.0', '4.26.1', '4.26.2', '4.26.4', '4.31.0', '4.31.1', '4.32.9'] },
+  { repo: 'flow', dir: 'docs/releases', slugPrefix: 'releases/flow-', label: 'HotLoop Flow', skip: ['2.18.6'] },
   // 0.1.0 was tagged and never published anything, so it gets no page. A note for a release that does not exist is a claim that it does.
   { repo: 'cascade', dir: 'docs/release-notes', slugPrefix: 'releases/cascade-', label: 'HotLoop Cascade', skip: ['0.1.0', '1.6.0-rc.2'] },
 ];

@@ -16,6 +16,9 @@
 //   --no-fetch               don't `git fetch` first.
 //   --legal <clone>          a clone of HotLoop-io/HotLoop-io. Renders its TERMS.md into the
 //                            License and Terms pages, once they are the new text. Until then neither page exists.
+//   --only-releases          write only the release note pages and the release index pages, and leave every other page, the pinned pages
+//                            and the repos block of sync.json as they are. A release lands its notes with this, so they never wait on
+//                            the full sync of every feature page. Pass --ref <repo>=<tag> and --release <repo>=<tag> for the new tag.
 //   --check                  write nothing. Exit 1 if what is committed differs from what
 //                            this run would write.
 //
@@ -61,6 +64,7 @@ for (const r of Object.keys(REPOS)) {
 const refArg = kv('ref');
 const relArg = kv('release');
 const CHECK = flag('check');
+const ONLY = flag('only-releases');
 
 // The License and Terms pages come from the canonical files, and only once they are the new text.
 const legalOut = new Map();
@@ -476,15 +480,22 @@ const meta = [];
 const log2 = [];
 for (const [slug, p] of mainPages) {
   const e = p.entry;
+  if (ONLY && !e.release) continue;
   const st = status(slug);
-  const body = transform(p);
+  let body = transform(p);
+  // Release pages only: a link into a section the site's page does not carry yet goes to the page, so it never lands on a missing anchor.
+  if (ONLY) body = body.replace(/\]\((\/[^)#\s]+\/)#([^)\s]+)\)/g, (m, path, a) => {
+    const f = join(CONTENT, path.replace(/^\/|\/$/g, '') + '.md');
+    return existsSync(f) && !headingSlugs(readFileSync(f, 'utf8')).has(a) ? `](${path})` : m;
+  });
   const fm = ['---', MARK, `title: ${JSON.stringify(e.title)}`, `description: ${JSON.stringify(e.description)}`, 'editUrl: false'];
   const side = [];
   if (e.label) side.push(`  label: ${JSON.stringify(e.label)}`);
   if (st === 'next') side.push('  badge:', '    text: Next release', '    variant: caution');
   if (side.length) fm.push('sidebar:', ...side);
   fm.push('---', '');
-  out.set(`${slug}.md`, fm.join('\n') + '\n' + banner(slug, st, e) + body);
+  // Release pages only: a page that is already committed is left alone, so an older note edited at its source does not reopen its 13 translations.
+  if (!(ONLY && existsSync(join(CONTENT, `${slug}.md`)))) out.set(`${slug}.md`, fm.join('\n') + '\n' + banner(slug, st, e) + body);
   meta.push({ slug, product: e.product, group: e.group, title: e.title, label: e.label || null, status: st, repo: e.repo, source: p.file, release: !!e.release });
   log2.push(`${st.padEnd(8)} ${slug.padEnd(34)} <- ${e.repo}:${p.file}`);
 }
@@ -547,7 +558,7 @@ ${rows('cascade')}
 
 // Pinned pages: hand-written, with the release versions filled in.
 const pinned = [];
-if (existsSync(PINNED)) {
+if (existsSync(PINNED) && !ONLY) {
   const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
   for (const f of walk(PINNED)) {
     const rel = relative(PINNED, f).split('\\').join('/');
@@ -571,14 +582,19 @@ if (existsSync(PINNED)) {
   }
 }
 
-const sync = {
+let sync = {
   repos: Object.fromEntries(Object.keys(REPOS).map((r) => [r, { slug: REPOS[r].slug, ref: refs[r], sha: shas[r], release: releases[r] }])),
   products: PRODUCTS,
   codesys: CODESYS,
   pages: meta,
   pinned,
 };
-for (const [k, v] of legalOut) out.set(k, v);
+// Release pages only: every other page, the pinned pages and which release the sync last read stay what is committed.
+if (ONLY) {
+  const prev = JSON.parse(readFileSync(join(ROOT, 'src/data/sync.json'), 'utf8'));
+  sync = { ...prev, pages: [...prev.pages.filter((m) => !m.release), ...meta] };
+}
+if (!ONLY) for (const [k, v] of legalOut) out.set(k, v);
 // Nothing a public page must not say gets through the sync, whatever the source repo says.
 {
   const hits = [...out].filter(([k]) => k !== '__sync.json').flatMap(([k, v]) => scan(k, v));
@@ -590,11 +606,11 @@ out.set('__sync.json', JSON.stringify(sync, null, 2) + '\n');
 const existing = [];
 const walkC = (d) => readdirSync(d).forEach((n) => { const p = join(d, n); statSync(p).isDirectory() ? walkC(p) : existing.push(p); });
 walkC(CONTENT);
-const stale = existing.filter((p) => /\.md$/.test(p) && readFileSync(p, 'utf8').includes(MARK) && !out.has(relative(CONTENT, p).split('\\').join('/')));
+const stale = ONLY ? [] : existing.filter((p) => /\.md$/.test(p) && readFileSync(p, 'utf8').includes(MARK) && !out.has(relative(CONTENT, p).split('\\').join('/')));
 
 // Synced images on disk that no page references any more.
 const staleAssets = [];
-{
+if (!ONLY) {
   const root = join(PUBLIC, IMAGE_ROOT);
   const walkA = (d) => { if (existsSync(d)) readdirSync(d).forEach((n) => { const p = join(d, n); statSync(p).isDirectory() ? walkA(p) : (!assets.has(relative(PUBLIC, p).split('\\').join('/')) && staleAssets.push(p)); }); };
   walkA(root);

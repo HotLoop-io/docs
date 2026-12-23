@@ -5,10 +5,22 @@ sidebar:
   label: "Todas las versiones de core"
 ---
 
-HotLoop IoT, Edge, Gateway y Relay son una sola base de código y salen juntos de una etiqueta, así que hay un solo conjunto de notas de versión para los cuatro, y es este. La última es la 4.27.1. Las mismas notas están en [hotloop.io](https://hotloop.io/releases/core/), con la fecha en que salió cada una. Flow, Cascade, HotLoop for CODESYS y Transmitter tienen las suyas, en el [índice de notas de versión](/es/releases/).
+HotLoop IoT, Edge, Gateway y Relay son una sola base de código y salen juntos de una etiqueta, así que hay un solo conjunto de notas de versión para los cuatro, y es este. La última es la 4.32.10. Las mismas notas están en [hotloop.io](https://hotloop.io/releases/core/), con la fecha en que salió cada una. Flow, Cascade, HotLoop for CODESYS y Transmitter tienen las suyas, en el [índice de notas de versión](/es/releases/).
 
 Cada versión tiene su propia página, escrita el día en que salió. Una nota marcada como "llega en la próxima versión" describe una versión que aún no ha salido, así que nada de ella está en lo que usted tiene instalado.
 
+- [Notas de versión: HotLoop core 4.32.10](/es/releases/hotloop-4-32-10/)
+- [Notas de versión: HotLoop core 4.32.8](/es/releases/hotloop-4-32-8/)
+- [Notas de versión: HotLoop core 4.32.7](/es/releases/hotloop-4-32-7/)
+- [Notas de versión: HotLoop core 4.32.6](/es/releases/hotloop-4-32-6/)
+- [Notas de versión: HotLoop core 4.32.4](/es/releases/hotloop-4-32-4/)
+- [Notas de versión: HotLoop core 4.32.3](/es/releases/hotloop-4-32-3/)
+- [Notas de versión: HotLoop core 4.32.2](/es/releases/hotloop-4-32-2/)
+- [Notas de versión: HotLoop core 4.31.3](/es/releases/hotloop-4-31-3/)
+- [Notas de versión: HotLoop core 4.31.2](/es/releases/hotloop-4-31-2/)
+- [Notas de versión: HotLoop core 4.30.0](/es/releases/hotloop-4-30-0/)
+- [Notas de versión: HotLoop core 4.29.0](/es/releases/hotloop-4-29-0/)
+- [Notas de versión: HotLoop core 4.28.0](/es/releases/hotloop-4-28-0/)
 - [Notas de versión: HotLoop core 4.27.1](/es/releases/hotloop-4-27-1/)
 - [Notas de versión: HotLoop core 4.27.0](/es/releases/hotloop-4-27-0/)
 - [Notas de versión: HotLoop core 4.26.5](/es/releases/hotloop-4-26-5/)

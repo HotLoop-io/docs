@@ -7,10 +7,22 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT, Edge, Gateway and Relay are one codebase and release together from one tag, so there is one set of release notes for all four, and this is it. The latest is 4.27.1. The same notes are on [hotloop.io](https://hotloop.io/releases/core/), with the date each one went out. Flow, Cascade, HotLoop for CODESYS and Transmitter have their own, on the [release notes index](/releases/).
+HotLoop IoT, Edge, Gateway and Relay are one codebase and release together from one tag, so there is one set of release notes for all four, and this is it. The latest is 4.32.10. The same notes are on [hotloop.io](https://hotloop.io/releases/core/), with the date each one went out. Flow, Cascade, HotLoop for CODESYS and Transmitter have their own, on the [release notes index](/releases/).
 
 Every release has its own page, written the day it shipped. A note marked "coming in the next release" describes a release that is not out yet, so nothing in it is in what you have installed.
 
+- [HotLoop core 4.32.10 release notes](/releases/hotloop-4-32-10/)
+- [HotLoop core 4.32.8 release notes](/releases/hotloop-4-32-8/)
+- [HotLoop core 4.32.7 release notes](/releases/hotloop-4-32-7/)
+- [HotLoop core 4.32.6 release notes](/releases/hotloop-4-32-6/)
+- [HotLoop core 4.32.4 release notes](/releases/hotloop-4-32-4/)
+- [HotLoop core 4.32.3 release notes](/releases/hotloop-4-32-3/)
+- [HotLoop core 4.32.2 release notes](/releases/hotloop-4-32-2/)
+- [HotLoop core 4.31.3 release notes](/releases/hotloop-4-31-3/)
+- [HotLoop core 4.31.2 release notes](/releases/hotloop-4-31-2/)
+- [HotLoop core 4.30.0 release notes](/releases/hotloop-4-30-0/)
+- [HotLoop core 4.29.0 release notes](/releases/hotloop-4-29-0/)
+- [HotLoop core 4.28.0 release notes](/releases/hotloop-4-28-0/)
 - [HotLoop core 4.27.1 release notes](/releases/hotloop-4-27-1/)
 - [HotLoop core 4.27.0 release notes](/releases/hotloop-4-27-0/)
 - [HotLoop core 4.26.5 release notes](/releases/hotloop-4-26-5/)

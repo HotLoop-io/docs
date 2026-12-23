@@ -1,0 +1,34 @@
+{
+  "page": "releases/hotloop-4-32-4",
+  "english": "src/content/docs/releases/hotloop-4-32-4.md",
+  "langs": {
+    "es": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "fr": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "it": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "de": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "nb": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "bg": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "el": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "ko": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "ja": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "vi": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "hi": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "zh-hans": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"],
+    "ar": ["67d966dfa7d6","68729a7ea85a","4b3743c3b621","6e320d0f3e8d"]
+  },
+  "versions": {
+    "es": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "fr": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "it": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "de": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "nb": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "bg": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "el": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "ko": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "ja": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "vi": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "hi": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "zh-hans": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"},
+    "ar": {"hotloop":"4.27.1","flow":"2.18.5","cascade":"1.7.1"}
+  }
+}

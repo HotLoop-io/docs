@@ -5,10 +5,22 @@ sidebar:
   label: "すべての core リリース"
 ---
 
-HotLoop IoT、Edge、Gateway、Relayは1つのコードベースで、1つのタグからまとめてリリースされるので、4製品のリリースノートは1つで、このページがそれです。最新は4.27.1です。同じノートは[hotloop.io](https://hotloop.io/releases/core/)にもあり、それぞれの公開日が付いています。Flow、Cascade、HotLoop for CODESYS、Transmitterには各自のノートがあり、[リリースノート一覧](/ja/releases/)にあります。
+HotLoop IoT、Edge、Gateway、Relayは1つのコードベースで、1つのタグからまとめてリリースされるので、4製品のリリースノートは1つで、このページがそれです。最新は4.32.10です。同じノートは[hotloop.io](https://hotloop.io/releases/core/)にもあり、それぞれの公開日が付いています。Flow、Cascade、HotLoop for CODESYS、Transmitterには各自のノートがあり、[リリースノート一覧](/ja/releases/)にあります。
 
 リリースごとに、公開した日に書いた専用のページがあります。「次のリリースで提供」と記されたノートはまだ出ていないリリースの説明なので、その内容はインストール済みのものには入っていません。
 
+- [core 4.32.10 リリースノート](/ja/releases/hotloop-4-32-10/)
+- [core 4.32.8 リリースノート](/ja/releases/hotloop-4-32-8/)
+- [core 4.32.7 リリースノート](/ja/releases/hotloop-4-32-7/)
+- [core 4.32.6 リリースノート](/ja/releases/hotloop-4-32-6/)
+- [core 4.32.4 リリースノート](/ja/releases/hotloop-4-32-4/)
+- [core 4.32.3 リリースノート](/ja/releases/hotloop-4-32-3/)
+- [core 4.32.2 リリースノート](/ja/releases/hotloop-4-32-2/)
+- [core 4.31.3 リリースノート](/ja/releases/hotloop-4-31-3/)
+- [core 4.31.2 リリースノート](/ja/releases/hotloop-4-31-2/)
+- [core 4.30.0 リリースノート](/ja/releases/hotloop-4-30-0/)
+- [core 4.29.0 リリースノート](/ja/releases/hotloop-4-29-0/)
+- [core 4.28.0 リリースノート](/ja/releases/hotloop-4-28-0/)
 - [core 4.27.1 リリースノート](/ja/releases/hotloop-4-27-1/)
 - [core 4.27.0 リリースノート](/ja/releases/hotloop-4-27-0/)
 - [core 4.26.5 リリースノート](/ja/releases/hotloop-4-26-5/)
