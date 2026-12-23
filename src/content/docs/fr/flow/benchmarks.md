@@ -5,7 +5,7 @@ description: "Démarrage, mémoire, débit et latence mesurés de Flow sur un po
 
 Des chiffres absolus uniquement. Un tableau comparatif bouge chaque fois que la machine change, et il finit par décrire l'autre produit plus que celui-ci.
 
-Flow répond à environ 15 000 requêtes par seconde sur un poste de bureau et à environ 13 000 par seconde sur un Raspberry Pi 5, avec moins de 30 MiB de mémoire sur le poste de bureau et 42 MiB sur le Pi. C'est tout l'intérêt d'un moteur de flux assez petit pour le boîtier qui se trouve dans l'atelier.
+Flow répond à environ 15 000 requêtes par seconde sur un poste de bureau et à environ 13 000 par seconde sur une carte ARM économique, avec moins de 30 MiB de mémoire sur le poste de bureau et 42 MiB sur le Pi. C'est tout l'intérêt d'un moteur de flux assez petit pour le boîtier qui se trouve dans l'atelier.
 
 ## Le flux
 
@@ -34,9 +34,9 @@ Mesuré sur un poste de bureau x86 (24 CPU), avec le binaire statique natif, tro
 | Moteur, par message | 2.61 µs | 3.11 µs | 2.20 µs |
 | Moteur, mémoire allouée par message | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Résultats sur un Raspberry Pi 5
+## Résultats sur une carte ARM économique
 
-Mesuré sur un Raspberry Pi 5 de 8 Go, avec son horloge plafonnée à 2.0 GHz, comme un pod sur k3s, sans rien d'autre sur le nœud. Le même flux, trois exécutions, chacune dans un pod neuf.
+Mesuré sur une carte ARM économique de 8 Go, avec son horloge plafonnée à 2.0 GHz, comme un pod sur k3s, sans rien d'autre sur le nœud. Le même flux, trois exécutions, chacune dans un pod neuf.
 
 | <span class="sr-only">Détails</span> | Exécution 1 | Exécution 2 | Exécution 3 |
 |---|---|---|---|

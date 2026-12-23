@@ -12,7 +12,7 @@ Mọi thứ trong mục Có sẵn hôm nay đã có trong Flow từ hôm nay. Ti
 - **Lịch sử, so sánh và hoàn tác.** Mỗi lần triển khai là một bản ghi bạn có thể so sánh và trả lại, với MFA và nhật ký kiểm toán từ bản phát hành đầu tiên.
 - **Kiểm thử luồng ngay cạnh luồng.** Một luồng đi kèm các bài kiểm thử chứng minh nó, và mỗi lần triển khai đều chạy chúng.
 - **Truy vết thông điệp và phát lại.** Nhấp vào một thông điệp gỡ lỗi, xem nó đã đi đâu và trông ra sao ở mỗi chặng, rồi phát lại vào một bản nháp.
-- **Trạng thái bền.** Dây bền sống sót sau kill, kho ngữ cảnh bằng SQLite không cgo và số liệu đo trên Raspberry Pi 5 thật: bộ nhớ, thời gian khởi động và thông lượng bền vững.
+- **Trạng thái bền.** Dây bền sống sót sau kill, kho ngữ cảnh bằng SQLite không cgo và số liệu đo trên bo mạch ARM giá rẻ thật: bộ nhớ, thời gian khởi động và thông lượng bền vững.
 - **Sàn nhà máy.** Phiên làm việc với thiết bị đo qua socket thô và cổng nối tiếp, nút phân tích, sơ đồ con, phát lại một lần chạy đã xong, `postgres out` bền và đẩy tới trạm, gửi một tệp luồng đến mọi bản cài Flow mà một tenant chạy trong EmberNet.
 - **Plugin không cần npm.** Plugin đã ký chỉ được nạp khi đã ký.
 - **Dây định kiểu và truy cập cho tác tử.** Luồng làm công cụ cho tác tử, với MCP hai chiều.
@@ -22,6 +22,6 @@ Mọi thứ trong mục Có sẵn hôm nay đã có trong Flow từ hôm nay. Ti
 
 ## Tiếp theo
 
-- **Số liệu Raspberry Pi 4 và Zero 2 W.** Bộ nhớ, thời gian khởi động, thông lượng và số lần ghi mỗi giờ trên thẻ SD, công bố cạnh kết quả của Pi 5.
+- **Số liệu bo mạch ARM giá rẻ nhỏ hơn.** Bộ nhớ, thời gian khởi động, thông lượng và số lần ghi mỗi giờ trên thẻ SD, công bố cạnh kết quả của Pi 5.
 - **Thu thập dữ liệu của NI.** Máy khách thu thập dữ liệu chạy với máy chủ của chính NI và một thiết bị.
 - **Một ngày trên Pi.** Một lần chạy kéo dài một ngày trên Pi, công bố cùng số liệu.

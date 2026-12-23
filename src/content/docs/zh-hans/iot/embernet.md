@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT 是自动化的基础，小到可以在 Raspberry Pi 上运行。EmberNet 从 App Store 打包并部署它，EmberNet 文档介绍这一部分。
+HotLoop IoT 是自动化的基础，小到可以在 低成本 ARM 板 上运行。EmberNet 从 App Store 打包并部署它，EmberNet 文档介绍这一部分。
 
 它在 EmberNet 文档中的位置：
 

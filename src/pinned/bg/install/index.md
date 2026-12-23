@@ -28,7 +28,7 @@ sidebar:
 | [HotLoop for CODESYS](/bg/codesys/overview/) | {{codesys}} | Да, или App Store на EmberCORE | Не | [Инсталиране на HotLoop for CODESYS](/bg/codesys/install/) |
 | [HotLoop Transmitter](/bg/transmitter/overview/) | 1.3.0 | Не, това е библиотека за CODESYS | Не, това е библиотека за CODESYS | [Инсталиране на Transmitter](/bg/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway и Relay излизат от един етикет, наведнъж, затова споделят един номер на версията. Flow, Cascade, HotLoop for CODESYS и Transmitter имат собствени. Quadlet единиците за IoT, Edge и Gateway изискват Podman 5.0 или по-нов, а тази на релето е пускана на Podman 4.9.3. Raspberry Pi OS Bookworm е с 4.3, който изобщо няма Quadlet, така че Pi иска Trixie или по-нов.
+HotLoop IoT, Edge, Gateway и Relay излизат от един етикет, наведнъж, затова споделят един номер на версията. Flow, Cascade, HotLoop for CODESYS и Transmitter имат собствени. Quadlet единиците за IoT, Edge и Gateway изискват Podman 5.0 или по-нов, а тази на релето е пускана на Podman 4.9.3. Debian Bookworm е с 4.3, който изобщо няма Quadlet, така че Pi иска Trixie или по-нов.
 
 ## Инсталиране от EmberNet App Store
 

@@ -95,7 +95,7 @@ En EmberNet, cada uno es su propia tarjeta en el App Store: "HotLoop IoT", "HotL
 
 Para una caja que no está en un clúster. Cada directorio de producto bajo `deploy/quadlet/` tiene cinco unidades: `hotloop.network`, `hotloop.container` (la aplicación), `hotloop-db.container` (su base de datos, la misma imagen y versión que ejecuta su chart), `hotloop-db.volume` y `hotloop-data.volume`. Los pasos de instalación están en la cabecera de cada `hotloop.container`, y [Podman Quadlet](/es/install/quadlet/) tiene el resto.
 
-Necesitan Podman 5.0 o superior. Raspberry Pi OS Bookworm incluye la 4.3, que no tiene Quadlet en absoluto, así que una Pi necesita Raspberry Pi OS Trixie o posterior. La aplicación sigue `:stable` y la actualización automática de Podman la mueve, con la base de datos fija: [el README de Quadlet](/es/install/auto-update/) explica cómo y por qué. Se instale como se instale, ponga la base de datos en un SSD USB y no en la tarjeta SD. El historial escribe todo el día, todos los días, y las tarjetas SD mueren precisamente de eso.
+Necesitan Podman 5.0 o superior. Debian Bookworm incluye la 4.3, que no tiene Quadlet en absoluto, así que una Pi necesita Debian Trixie o posterior. La aplicación sigue `:stable` y la actualización automática de Podman la mueve, con la base de datos fija: [el README de Quadlet](/es/install/auto-update/) explica cómo y por qué. Se instale como se instale, ponga la base de datos en un SSD USB y no en la tarjeta SD. El historial escribe todo el día, todos los días, y las tarjetas SD mueren precisamente de eso.
 
 ## Subir de producto sin reinstalar
 

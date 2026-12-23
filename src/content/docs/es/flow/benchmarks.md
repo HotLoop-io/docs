@@ -5,7 +5,7 @@ description: "Arranque, memoria, rendimiento y latencia medidos de Flow en un es
 
 Solo cifras absolutas. Una tabla comparativa se mueve cada vez que cambia el equipo y acaba describiendo más lo otro que esto.
 
-Flow responde unas 15 000 solicitudes por segundo en un equipo de escritorio y unas 13 000 por segundo en una Raspberry Pi 5, con menos de 30 MiB de memoria en el escritorio y 42 MiB en la Pi. Ese es todo el sentido de un motor de flujos lo bastante pequeño para la caja que está en la planta.
+Flow responde unas 15 000 solicitudes por segundo en un equipo de escritorio y unas 13 000 por segundo en una placa ARM económica, con menos de 30 MiB de memoria en el escritorio y 42 MiB en la Pi. Ese es todo el sentido de un motor de flujos lo bastante pequeño para la caja que está en la planta.
 
 ## El flujo
 
@@ -34,9 +34,9 @@ Medido en un equipo de escritorio x86 (24 CPU), con el binario estático nativo,
 | Motor, por mensaje | 2.61 µs | 3.11 µs | 2.20 µs |
 | Motor, memoria asignada por mensaje | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Resultados en una Raspberry Pi 5
+## Resultados en una placa ARM económica
 
-Medido en una Raspberry Pi 5 de 8 GB, con el reloj limitado a 2.0 GHz, como un pod en k3s, sin nada más en el nodo. El mismo flujo, tres ejecuciones, cada una en un pod nuevo.
+Medido en una placa ARM económica de 8 GB, con el reloj limitado a 2.0 GHz, como un pod en k3s, sin nada más en el nodo. El mismo flujo, tres ejecuciones, cada una en un pod nuevo.
 
 | <span class="sr-only">Detalles</span> | Ejecución 1 | Ejecución 2 | Ejecución 3 |
 |---|---|---|---|

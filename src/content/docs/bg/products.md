@@ -95,7 +95,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 За машина, която не е в клъстер. Всяка продуктова директория под `deploy/quadlet/` има пет единици: `hotloop.network`, `hotloop.container` (приложението), `hotloop-db.container` (неговата база данни, същият образ и версия като тези на чарта му), `hotloop-db.volume` и `hotloop-data.volume`. Стъпките за инсталиране са в заглавната част на всеки `hotloop.container`, а [Podman Quadlet](/bg/install/quadlet/) има останалото.
 
-Нужен е Podman 5.0 или по-нов. Raspberry Pi OS Bookworm идва с 4.3, който изобщо няма Quadlet, така че Pi иска Raspberry Pi OS Trixie или по-нов. Приложението следва `:stable` и автоматичното обновяване на Podman го мести, а базата данни е закована: [README-то на Quadlet](/bg/install/auto-update/) обяснява как и защо. Както и да е инсталирано, сложете базата данни на USB SSD, а не на SD картата. Историята пише през целия ден, всеки ден, и SD картите умират точно от това.
+Нужен е Podman 5.0 или по-нов. Debian Bookworm идва с 4.3, който изобщо няма Quadlet, така че Pi иска Debian Trixie или по-нов. Приложението следва `:stable` и автоматичното обновяване на Podman го мести, а базата данни е закована: [README-то на Quadlet](/bg/install/auto-update/) обяснява как и защо. Както и да е инсталирано, сложете базата данни на USB SSD, а не на SD картата. Историята пише през целия ден, всеки ден, и SD картите умират точно от това.
 
 ## Преминаване към по-голям продукт без нова инсталация
 

@@ -30,7 +30,7 @@ Docker は使わず、セッションとともに終了するシェルからの�
 
 3 つの Podman シークレットが、ファイルに置くべきでないものを保持します。`hotloop-db-password`、`hotloop-secret-key`(データベース内のデバイスのパスワードを暗号化します。コピーを機器の外に保管してください)、`hotloop-admin-password-hash`(最初の管理者のパスワードの bcrypt ハッシュで、パスワードそのものではありません)です。
 
-**Podman 5.0 以降。** Raspberry Pi OS Bookworm には Quadlet がまったくない Podman 4.3 が入っています。Raspberry Pi OS Trixie(Podman 5.4)以降を使ってください。以下のアップデートは Podman 6.1.3 で実行しました。同じキーを使う Relay のユニットは 4.9.3 で実行しています。また、データベースのボリュームは SD カードではなく USB SSD に置いてください。履歴は一日中書き込まれ、SD カードはまさにそれで壊れます。
+**Podman 5.0 以降。** Debian Bookworm には Quadlet がまったくない Podman 4.3 が入っています。Debian Trixie(Podman 5.4)以降を使ってください。以下のアップデートは Podman 6.1.3 で実行しました。同じキーを使う Relay のユニットは 4.9.3 で実行しています。また、データベースのボリュームは SD カードではなく USB SSD に置いてください。履歴は一日中書き込まれ、SD カードはまさにそれで壊れます。
 
 ### すべての製品が同じ名前を使う理由
 

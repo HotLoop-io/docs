@@ -139,8 +139,8 @@ runs), `hotloop-db.volume` and `hotloop-data.volume`. The install steps are in
 the header of each `hotloop.container`, and
 [Podman Quadlet](/install/quadlet/) has the rest.
 
-These need Podman 5.0 or newer. Raspberry Pi OS Bookworm ships 4.3,
-which has no Quadlet at all, so a Pi wants Raspberry Pi OS Trixie or newer. The
+These need Podman 5.0 or newer. Debian Bookworm ships 4.3,
+which has no Quadlet at all, so a low-cost ARM box wants Debian Trixie or newer. The
 app follows `:stable` and Podman's auto-update moves it, with the database
 pinned: [the Quadlet README](/install/auto-update/) has how and why.
 Whichever way it's installed, put the database on a USB SSD and not the SD

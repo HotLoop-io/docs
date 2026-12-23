@@ -139,4 +139,4 @@ when the first of them rolled back the other showed `true` instead, with a
 restart, and it ended up on the good image anyway. Which one rolls back first
 changed from run to run.
 
-Run on bare metal (2026-11-17), on a real Raspberry Pi and with a Quadlet auto-update against ghcr.io itself.
+Run on bare metal (2026-11-17), on a real low-cost ARM board and with a Quadlet auto-update against ghcr.io itself.

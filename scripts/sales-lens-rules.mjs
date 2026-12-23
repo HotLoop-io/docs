@@ -117,7 +117,7 @@ export const PRE = {
       'each piece tried against the real server it talks to: SAML, LDAP and Active Directory, SCIM, custom roles, external secrets, log streaming, variables, folders, insights, execution annotations, redaction policies, and S3 and Azure blob stores.'] },
   ],
   'cascade/quadlet': [
-    { sub: [ws('Not run: a real Raspberry Pi, and a Quadlet auto-update against ghcr.io itself.'), 'Run on bare metal (2026-11-17), on a real Raspberry Pi and with a Quadlet auto-update against ghcr.io itself.'] },
+    { sub: [ws('Not run: a real Raspberry Pi, and a Quadlet auto-update against ghcr.io itself.'), 'Run on bare metal (2026-11-17), on a real low-cost ARM board and with a Quadlet auto-update against ghcr.io itself.'] },
     { sub: [ws('the update path was not run there, and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'), 'and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'] },
   ],
   'install/quadlet': [
@@ -170,7 +170,7 @@ export const PRE = {
     { drop: /^```bash\nhotloop-flow bench -mode http/ },
     { drop: /^It starts the binary, times how long until the flow answers/ },
     { sub: [ws('(8 GB, four Cortex-A76 cores, Ubuntu 26.04.1, kernel `7.0.0-1020-raspi`)'), '(8 GB, four Cortex-A76 cores)'] },
-    { sub: [ws('The process, the board, the throttle readings, and what we didn\'t establish are in [docs/bench/](/flow/benchmarks/#results-on-a-raspberry-pi-5).'), 'The [benchmarks page](/flow/benchmarks/#results-on-a-raspberry-pi-5) has the Pi run in full.'] },
+    { sub: [ws('The process, the board, the throttle readings, and what we didn\'t establish are in [docs/bench/](/flow/benchmarks/#results-on-a-raspberry-pi-5).'), 'The [benchmarks page](/flow/benchmarks/#results-on-a-low-cost-arm-board) has the run on the board in full.'] },
     { sub: [ws('The method and the rest of the caveats are in docs/bench/.'), 'The [benchmarks page](/flow/benchmarks/) has the method and the caveats.'] },
   ],
   'iot/protocols': [
@@ -318,7 +318,7 @@ No Docker and no Compose. Cascade ships for Podman (with Quadlet) and for k3s (w
   'flow/benchmarks': [
     { all: `Absolute numbers only. A side-by-side table moves every time the box changes, and it ends up describing the other thing more than this one.
 
-Flow answers about 15,000 requests a second on a desktop and about 13,000 a second on a Raspberry Pi 5, in under 30 MiB of memory on the desktop and 42 MiB on the Pi. That is the whole point of a flow engine small enough for the box on the plant floor.
+Flow answers about 15,000 requests a second on a desktop and about 13,000 a second on a low-cost ARM board, in under 30 MiB of memory on the desktop and 42 MiB on the board. That is the whole point of a flow engine small enough for the box on the plant floor.
 
 ## The flow
 
@@ -347,9 +347,9 @@ Measured on an x86 desktop (24 CPUs), with the native static binary, three runs 
 | Engine, per message | 2.61 µs | 3.11 µs | 2.20 µs |
 | Engine, allocated per message | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Results on a Raspberry Pi 5
+## Results on a low-cost ARM board
 
-Measured on one Raspberry Pi 5 with 8 GB, with its clock capped at 2.0 GHz, as a pod on k3s, with nothing else on the node. The same flow, three runs, each in a fresh pod.
+Measured on one low-cost ARM board with 8 GB, with its clock capped at 2.0 GHz, as a pod on k3s, with nothing else on the node. The same flow, three runs, each in a fresh pod.
 
 | <span class="sr-only">Details</span> | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|

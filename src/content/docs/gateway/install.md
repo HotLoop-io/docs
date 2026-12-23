@@ -77,7 +77,7 @@ Writes ship off, and that's the point. Even with `safety.allowWrites` on, a tag 
 
 ## Podman Quadlet
 
-For a box that isn't in a cluster. Quadlet turns the containers into real systemd services: they start on boot with nobody logged in, restart when they die, and log to the journal. It needs **Podman 5.0 or newer**. Raspberry Pi OS Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer. Put the database volume on a USB SSD and not the SD card.
+For a box that isn't in a cluster. Quadlet turns the containers into real systemd services: they start on boot with nobody logged in, restart when they die, and log to the journal. It needs **Podman 5.0 or newer**. Debian Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer. Put the database volume on a USB SSD and not the SD card.
 
 The units are in the `gateway/` directory of the HotLoop repository, under `deploy/quadlet/`. [Podman Quadlet](/install/quadlet/) explains each file.
 

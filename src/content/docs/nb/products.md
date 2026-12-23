@@ -95,7 +95,7 @@ På EmberNet er hvert av dem sitt eget kort i App Store: «HotLoop IoT», «HotL
 
 For en boks som ikke står i en klynge. Hver produktkatalog under `deploy/quadlet/` har fem enheter: `hotloop.network`, `hotloop.container` (appen), `hotloop-db.container` (databasen, samme image og versjon som chartet kjører), `hotloop-db.volume` og `hotloop-data.volume`. Installasjonstrinnene står i toppen av hver `hotloop.container`, og [Podman Quadlet](/nb/install/quadlet/) har resten.
 
-De trenger Podman 5.0 eller nyere. Raspberry Pi OS Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en Pi trenger Raspberry Pi OS Trixie eller nyere. Appen følger `:stable`, og Podmans automatiske oppdatering flytter den, mens databasen er festet: [Quadlet-README-en](/nb/install/auto-update/) forklarer hvordan og hvorfor. Uansett hvordan den installeres: legg databasen på en USB-SSD og ikke på SD-kortet. Historikken skriver hele dagen, hver dag, og SD-kort dør nettopp av det.
+De trenger Podman 5.0 eller nyere. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en Pi trenger Debian Trixie eller nyere. Appen følger `:stable`, og Podmans automatiske oppdatering flytter den, mens databasen er festet: [Quadlet-README-en](/nb/install/auto-update/) forklarer hvordan og hvorfor. Uansett hvordan den installeres: legg databasen på en USB-SSD og ikke på SD-kortet. Historikken skriver hele dagen, hver dag, og SD-kort dør nettopp av det.
 
 ## Gå opp til et større produkt uten å installere på nytt
 

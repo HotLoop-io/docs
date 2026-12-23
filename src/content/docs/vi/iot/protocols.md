@@ -295,7 +295,7 @@ Một publisher lấy khóa từ một service bằng `HOTLOOP_UADP_PUBLISH_SKS_
 
 ### CODESYS
 
-Một PLC chạy runtime CODESYS Control (Linux SL, ARM64, Raspberry Pi, Windows, PLC ảo), được đọc và ghi theo tên mà lập trình viên đặt cho các biến: `Application.GVL_Line.rTemp`, không phải node id. Nó là trình điều khiển OPC UA cùng những thứ một PLC CODESYS cần thêm vào, nên mọi thứ trong [OPC UA: bảo mật và thông tin xác thực](#opc-ua-bảo-mật-và-thông-tin-xác-thực) đều đúng cho nó và các tùy chọn của nó chính là các tùy chọn đó.
+Một PLC chạy runtime CODESYS Control (Linux SL, ARM64, Windows, PLC ảo), được đọc và ghi theo tên mà lập trình viên đặt cho các biến: `Application.GVL_Line.rTemp`, không phải node id. Nó là trình điều khiển OPC UA cùng những thứ một PLC CODESYS cần thêm vào, nên mọi thứ trong [OPC UA: bảo mật và thông tin xác thực](#opc-ua-bảo-mật-và-thông-tin-xác-thực) đều đúng cho nó và các tùy chọn của nó chính là các tùy chọn đó.
 
 **Cảnh báo riêng của PLC.** Một dự án có Alarm Configuration giữ các cảnh báo của nó trong bộ quản lý cảnh báo của PLC. Với khối của thư viện HotLoop Alarms trong dự án (xem [Cảnh báo CODESYS](/vi/iot/codesys-alarms/)), HotLoop hiển thị các cảnh báo đó trong danh sách cảnh báo của mình, từ lúc thiết bị kết nối, và một xác nhận thực hiện trong HotLoop sẽ quay lại bộ quản lý cảnh báo. Đã xác minh trực tiếp với một runtime CODESYS Control for Linux SL 4.22.0.0 thật: trip, xác nhận, reset và confirm.
 

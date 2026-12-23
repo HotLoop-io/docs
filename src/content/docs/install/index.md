@@ -30,7 +30,7 @@ There are two ways to run a HotLoop product for real: Helm on k3s or any Kuberne
 | [HotLoop for CODESYS](/codesys/overview/) | 0.3.15 | Yes, or the EmberCORE App Store | No | [Install HotLoop for CODESYS](/codesys/install/) |
 | [HotLoop Transmitter](/transmitter/overview/) | 1.3.0 | No, it is a CODESYS library | No, it is a CODESYS library | [Install Transmitter](/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway, and the Relay come out of one tag, in lockstep, so they share a version number. Flow, Cascade, HotLoop for CODESYS, and Transmitter have their own. The IoT, Edge, and Gateway Quadlet units need Podman 5.0 or newer, and the relay's unit was run on Podman 4.9.3. Raspberry Pi OS Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer.
+HotLoop IoT, Edge, Gateway, and the Relay come out of one tag, in lockstep, so they share a version number. Flow, Cascade, HotLoop for CODESYS, and Transmitter have their own. The IoT, Edge, and Gateway Quadlet units need Podman 5.0 or newer, and the relay's unit was run on Podman 4.9.3. Debian Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer.
 
 ## Install from the EmberNet App Store
 

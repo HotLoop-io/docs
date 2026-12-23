@@ -295,7 +295,7 @@ DataSet 필드는 태그이거나, 여러 태그로 이루어진 배열이거나
 
 ### CODESYS
 
-CODESYS Control 런타임(Linux SL, ARM64, Raspberry Pi, Windows, 가상 PLC)을 실행하는 PLC를 프로그래머가 변수에 붙인 이름으로 읽고 씁니다. 노드 ID가 아니라 `Application.GVL_Line.rTemp`입니다. CODESYS PLC에 필요한 것을 얹은 OPC UA 드라이버이므로, [OPC UA: 보안과 자격 증명](#opc-ua-보안과-자격-증명)의 모든 내용이 이 드라이버에도 적용되며 옵션도 같습니다.
+CODESYS Control 런타임(Linux SL, ARM64, Windows, 가상 PLC)을 실행하는 PLC를 프로그래머가 변수에 붙인 이름으로 읽고 씁니다. 노드 ID가 아니라 `Application.GVL_Line.rTemp`입니다. CODESYS PLC에 필요한 것을 얹은 OPC UA 드라이버이므로, [OPC UA: 보안과 자격 증명](#opc-ua-보안과-자격-증명)의 모든 내용이 이 드라이버에도 적용되며 옵션도 같습니다.
 
 **PLC 자체의 알람.** Alarm Configuration이 있는 프로젝트는 알람을 PLC의 알람 관리자에 보관합니다. 프로젝트에 HotLoop Alarms 라이브러리의 블록이 있으면([CODESYS 알람](/ko/iot/codesys-alarms/) 참조), HotLoop은 장치가 연결된 순간부터 그 알람들을 알람 목록에 보여 주고, HotLoop에서 한 확인응답은 알람 관리자로 돌아갑니다. 실제 CODESYS Control for Linux SL 4.22.0.0 런타임으로 실시간 검증했습니다. 트립, 확인응답, 리셋, 확인.
 

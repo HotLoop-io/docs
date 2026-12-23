@@ -295,7 +295,7 @@ DataSet のフィールドは、タグ、複数のタグでできた配列、ま
 
 ### CODESYS
 
-CODESYS Control ランタイム(Linux SL、ARM64、Raspberry Pi、Windows、仮想 PLC)を実行する PLC を、プログラマーが変数に付けた名前で読み書きします。ノード ID ではなく `Application.GVL_Line.rTemp` です。CODESYS の PLC に必要なものを足した OPC UA ドライバーなので、[OPC UA: セキュリティと認証情報](#opc-ua-セキュリティと認証情報)の内容はすべてこれにも当てはまり、そのオプションがそのまま使えます。
+CODESYS Control ランタイム(Linux SL、ARM64、Windows、仮想 PLC)を実行する PLC を、プログラマーが変数に付けた名前で読み書きします。ノード ID ではなく `Application.GVL_Line.rTemp` です。CODESYS の PLC に必要なものを足した OPC UA ドライバーなので、[OPC UA: セキュリティと認証情報](#opc-ua-セキュリティと認証情報)の内容はすべてこれにも当てはまり、そのオプションがそのまま使えます。
 
 **PLC 自身のアラーム。** Alarm Configuration を持つプロジェクトは、アラームを PLC のアラームマネージャーに持っています。プロジェクトに HotLoop Alarms ライブラリのブロックがあれば([CODESYS アラーム](/ja/iot/codesys-alarms/)を参照)、HotLoop はデバイスが接続された時点からそれらのアラームをアラームリストに表示し、HotLoop で行った確認応答はアラームマネージャーに戻ります。実際の CODESYS Control for Linux SL 4.22.0.0 ランタイムでライブ検証済みです。トリップ、確認応答、リセット、確認。
 

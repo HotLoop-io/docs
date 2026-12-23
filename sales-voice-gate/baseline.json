@@ -286,7 +286,7 @@
   },
   "install/quadlet": {
     "Grade": 1,
-    "SentenceLength": 27,
+    "SentenceLength": 26,
     "GuideChain": 1
   },
   "iot/api": {

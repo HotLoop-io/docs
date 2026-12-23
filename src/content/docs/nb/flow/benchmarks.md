@@ -5,7 +5,7 @@ description: "Målt oppstartstid, minne, gjennomstrømning og forsinkelse for Fl
 
 Bare absolutte tall. En sammenstilling side om side flytter seg hver gang boksen endres, og ender opp med å beskrive det andre mer enn dette.
 
-Flow svarer på omtrent 15 000 forespørsler i sekundet på en stasjonær og omtrent 13 000 i sekundet på en Raspberry Pi 5, med under 30 MiB minne på den stasjonære og 42 MiB på Pi-en. Det er hele poenget med en flytmotor som er liten nok for boksen på produksjonsgulvet.
+Flow svarer på omtrent 15 000 forespørsler i sekundet på en stasjonær og omtrent 13 000 i sekundet på en rimelig ARM-boks, med under 30 MiB minne på den stasjonære og 42 MiB på Pi-en. Det er hele poenget med en flytmotor som er liten nok for boksen på produksjonsgulvet.
 
 ## Flyten
 
@@ -34,9 +34,9 @@ Målt på en x86-stasjonær (24 CPU-er), med den native statiske binærfilen, tr
 | Motor, per melding | 2.61 µs | 3.11 µs | 2.20 µs |
 | Motor, allokert per melding | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Resultater på en Raspberry Pi 5
+## Resultater på en rimelig ARM-boks
 
-Målt på én Raspberry Pi 5 med 8 GB, med klokken begrenset til 2.0 GHz, som en pod på k3s, uten noe annet på noden. Samme flyt, tre kjøringer, hver i en fersk pod.
+Målt på én rimelig ARM-boks med 8 GB, med klokken begrenset til 2.0 GHz, som en pod på k3s, uten noe annet på noden. Samme flyt, tre kjøringer, hver i en fersk pod.
 
 | <span class="sr-only">Detaljer</span> | Kjøring 1 | Kjøring 2 | Kjøring 3 |
 |---|---|---|---|

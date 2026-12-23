@@ -30,7 +30,7 @@ Hver mappe har de samme enhetene og ett skript:
 
 Tre Podman-secrets holder det som ikke hører hjemme i en fil: `hotloop-db-password`, `hotloop-secret-key` (krypterer enhetspassordene i databasen; ta vare på en kopi utenfor maskinen) og `hotloop-admin-password-hash` (bcrypt-hashen av den første administratorens passord, aldri selve passordet).
 
-**Podman 5.0 eller nyere.** Raspberry Pi OS Bookworm leveres med Podman 4.3, som ikke har Quadlet i det hele tatt: bruk Raspberry Pi OS Trixie (Podman 5.4) eller nyere. Oppdateringene nedenfor ble kjørt på Podman 6.1.3; Relays enhet, som deler de samme nøklene, på 4.9.3. Og legg databasevolumet på en USB-SSD, ikke på SD-kortet. Historikken skriver hele dagen, og SD-kort dør akkurat av det.
+**Podman 5.0 eller nyere.** Debian Bookworm leveres med Podman 4.3, som ikke har Quadlet i det hele tatt: bruk Debian Trixie (Podman 5.4) eller nyere. Oppdateringene nedenfor ble kjørt på Podman 6.1.3; Relays enhet, som deler de samme nøklene, på 4.9.3. Og legg databasevolumet på en USB-SSD, ikke på SD-kortet. Historikken skriver hele dagen, og SD-kort dør akkurat av det.
 
 ### Hvorfor alle produkter bruker de samme navnene
 

@@ -5,7 +5,7 @@ sidebar:
   label: "EmberNet दस्तावेज़ों में"
 ---
 
-HotLoop IoT ऑटोमेशन का आधार है, इतना छोटा कि Raspberry Pi पर चल जाए। EmberNet इसे App Store से पैकेज करके तैनात करता है, और EmberNet दस्तावेज़ उस पक्ष को कवर करते हैं।
+HotLoop IoT ऑटोमेशन का आधार है, इतना छोटा कि कम कीमत वाले ARM बोर्ड पर चल जाए। EmberNet इसे App Store से पैकेज करके तैनात करता है, और EmberNet दस्तावेज़ उस पक्ष को कवर करते हैं।
 
 EmberNet दस्तावेज़ों में यह कहाँ है:
 

@@ -95,7 +95,7 @@ EmberNet에서는 제품마다 App Store에 별도의 카드가 있습니다. "H
 
 클러스터에 속하지 않은 장비용입니다. `deploy/quadlet/` 아래의 제품 디렉터리마다 유닛이 다섯 개 있습니다. `hotloop.network`, `hotloop.container`(앱), `hotloop-db.container`(차트가 실행하는 것과 같은 이미지와 버전의 데이터베이스), `hotloop-db.volume`, `hotloop-data.volume`입니다. 설치 절차는 각 `hotloop.container`의 머리말에 있고, 나머지는 [Podman Quadlet](/ko/install/quadlet/)에 있습니다.
 
-Podman 5.0 이상이 필요합니다. Raspberry Pi OS Bookworm에는 Quadlet이 아예 없는 4.3이 들어 있으므로, Pi에는 Raspberry Pi OS Trixie 이상이 필요합니다. 앱은 `:stable`을 따르고 Podman의 자동 업데이트가 앱을 옮기며 데이터베이스는 고정됩니다. 방법과 이유는 [Quadlet README](/ko/install/auto-update/)에 있습니다. 어떤 방식으로 설치하든 데이터베이스는 SD 카드가 아니라 USB SSD에 두세요. 이력은 매일 온종일 기록되며, SD 카드는 바로 그 때문에 죽습니다.
+Podman 5.0 이상이 필요합니다. Debian Bookworm에는 Quadlet이 아예 없는 4.3이 들어 있으므로, Pi에는 Debian Trixie 이상이 필요합니다. 앱은 `:stable`을 따르고 Podman의 자동 업데이트가 앱을 옮기며 데이터베이스는 고정됩니다. 방법과 이유는 [Quadlet README](/ko/install/auto-update/)에 있습니다. 어떤 방식으로 설치하든 데이터베이스는 SD 카드가 아니라 USB SSD에 두세요. 이력은 매일 온종일 기록되며, SD 카드는 바로 그 때문에 죽습니다.
 
 ## 다시 설치하지 않고 더 큰 제품으로 올리기
 

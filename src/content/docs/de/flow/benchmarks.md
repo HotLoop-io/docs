@@ -5,7 +5,7 @@ description: "Gemessene Startzeit, Speicher, Durchsatz und Latenz von Flow auf D
 
 Nur absolute Zahlen. Eine Gegenüberstellung verschiebt sich jedes Mal, wenn sich die Box ändert, und beschreibt am Ende mehr das andere Produkt als dieses.
 
-Flow beantwortet etwa 15.000 Anfragen pro Sekunde auf einem Desktop und etwa 13.000 pro Sekunde auf einem Raspberry Pi 5, mit unter 30 MiB Speicher auf dem Desktop und 42 MiB auf dem Pi. Das ist der ganze Sinn einer Flow-Engine, die klein genug für die Box in der Anlage ist.
+Flow beantwortet etwa 15.000 Anfragen pro Sekunde auf einem Desktop und etwa 13.000 pro Sekunde auf einem günstigen ARM-Board, mit unter 30 MiB Speicher auf dem Desktop und 42 MiB auf dem Pi. Das ist der ganze Sinn einer Flow-Engine, die klein genug für die Box in der Anlage ist.
 
 ## Der Flow
 
@@ -34,9 +34,9 @@ Gemessen auf einem x86-Desktop (24 CPUs) mit dem nativen statischen Binary, je d
 | Engine, pro Nachricht | 2.61 µs | 3.11 µs | 2.20 µs |
 | Engine, zugewiesener Speicher pro Nachricht | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Ergebnisse auf einem Raspberry Pi 5
+## Ergebnisse auf einem günstigen ARM-Board
 
-Gemessen auf einem Raspberry Pi 5 mit 8 GB, Takt auf 2.0 GHz begrenzt, als Pod auf k3s, ohne sonst etwas auf dem Knoten. Derselbe Flow, drei Läufe, jeder in einem frischen Pod.
+Gemessen auf einem günstigen ARM-Board mit 8 GB, Takt auf 2.0 GHz begrenzt, als Pod auf k3s, ohne sonst etwas auf dem Knoten. Derselbe Flow, drei Läufe, jeder in einem frischen Pod.
 
 | <span class="sr-only">Details</span> | Lauf 1 | Lauf 2 | Lauf 3 |
 |---|---|---|---|

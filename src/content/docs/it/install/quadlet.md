@@ -30,7 +30,7 @@ Ogni directory ha le stesse unità e uno script:
 
 Tre secret di Podman contengono ciò che non va in un file: `hotloop-db-password`, `hotloop-secret-key` (cifra le password dei dispositivi nel database; tieni una copia fuori dalla macchina) e `hotloop-admin-password-hash` (l'hash bcrypt della password del primo amministratore, mai la password).
 
-**Podman 5.0 o successivo.** Raspberry Pi OS Bookworm include Podman 4.3, che non ha Quadlet: usa Raspberry Pi OS Trixie (Podman 5.4) o successivo. Gli aggiornamenti descritti sotto sono stati eseguiti su Podman 6.1.3; l'unità del Relay, che condivide le stesse chiavi, su 4.9.3. E metti il volume del database su un SSD USB, non sulla scheda SD. Lo storico scrive tutto il giorno, e le schede SD muoiono proprio per questo.
+**Podman 5.0 o successivo.** Debian Bookworm include Podman 4.3, che non ha Quadlet: usa Debian Trixie (Podman 5.4) o successivo. Gli aggiornamenti descritti sotto sono stati eseguiti su Podman 6.1.3; l'unità del Relay, che condivide le stesse chiavi, su 4.9.3. E metti il volume del database su un SSD USB, non sulla scheda SD. Lo storico scrive tutto il giorno, e le schede SD muoiono proprio per questo.
 
 ### Perché tutti i prodotti usano gli stessi nomi
 

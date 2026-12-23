@@ -63,7 +63,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-يحوّل Quadlet الحاويات إلى خدمات systemd حقيقية: تبدأ عند الإقلاع دون أن يكون أحد مسجّلًا، وتعيد التشغيل عندما تموت، وتسجّل في السجل. يحتاج **Podman 5.0 أو أحدث**. يأتي Raspberry Pi OS Bookworm بالإصدار 4.3 الذي لا يحتوي Quadlet إطلاقًا، لذا يحتاج Pi إلى Trixie أو أحدث. ضع وحدة تخزين قاعدة البيانات على قرص USB SSD وليس على بطاقة SD.
+يحوّل Quadlet الحاويات إلى خدمات systemd حقيقية: تبدأ عند الإقلاع دون أن يكون أحد مسجّلًا، وتعيد التشغيل عندما تموت، وتسجّل في السجل. يحتاج **Podman 5.0 أو أحدث**. يأتي Debian Bookworm بالإصدار 4.3 الذي لا يحتوي Quadlet إطلاقًا، لذا يحتاج Pi إلى Trixie أو أحدث. ضع وحدة تخزين قاعدة البيانات على قرص USB SSD وليس على بطاقة SD.
 
 الوحدات في المجلد `edge/` من مستودع HotLoop، تحت `deploy/quadlet/`، ولها الأسماء نفسها كوحدات IoT وGateway. [Podman Quadlet](/ar/install/quadlet/) يشرح كل ملف.
 

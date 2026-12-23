@@ -75,7 +75,7 @@ Schreibzugriffe sind ab Werk aus, und das ist der Sinn. Selbst mit `safety.allow
 
 ## Podman Quadlet
 
-Für eine Box ohne Cluster. Quadlet macht aus den Containern echte systemd-Dienste: Sie starten beim Booten, ohne dass jemand angemeldet ist, starten neu, wenn sie sterben, und schreiben ins Journal. Es braucht **Podman 5.0 oder neuer**. Raspberry Pi OS Bookworm liefert 4.3 mit, das gar kein Quadlet hat, ein Pi braucht also Trixie oder neuer. Legen Sie das Datenbank-Volume auf eine USB-SSD und nicht auf die SD-Karte.
+Für eine Box ohne Cluster. Quadlet macht aus den Containern echte systemd-Dienste: Sie starten beim Booten, ohne dass jemand angemeldet ist, starten neu, wenn sie sterben, und schreiben ins Journal. Es braucht **Podman 5.0 oder neuer**. Debian Bookworm liefert 4.3 mit, das gar kein Quadlet hat, ein Pi braucht also Trixie oder neuer. Legen Sie das Datenbank-Volume auf eine USB-SSD und nicht auf die SD-Karte.
 
 Die Units liegen im Verzeichnis `gateway/` des HotLoop-Repositorys, unter `deploy/quadlet/`. [Podman Quadlet](/de/install/quadlet/) erklärt jede Datei.
 

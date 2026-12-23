@@ -52,6 +52,12 @@ export const GLOBAL_RULES = [
   [/like a 64-bit Raspberry Pi or/g, 'like a low-cost 64-bit box or'],
   [/A Raspberry Pi and every other arm box/g, 'A low-cost box and every other arm box'],
   [/carry the Raspberry Pi 5 results/g, 'carry the low-cost ARM board results'],
+  // Safety net for anything a source repo says: the OS lines, the benchmark board, and the name alone.
+  [/Raspberry Pi OS (Bookworm|Trixie)/g, 'Debian $1'],
+  [/Raspberry Pi 5 Model B/g, 'low-cost ARM board'],
+  [/a real Raspberry Pi\b/g, 'a real low-cost ARM board'],
+  [/Raspberry Pi 5/g, 'low-cost ARM board'],
+  [/Raspberry Pi/g, 'low-cost ARM box'],
   [ws("the entity API is Home Assistant's shape, so that anything which already speaks it speaks this"),
     'the entity API uses the common entity, state and service shape, so that anything which already speaks it speaks this'],
   [ws('Home Assistant calls them scenes, and each is an entity, `scene.<id>`, too.'),

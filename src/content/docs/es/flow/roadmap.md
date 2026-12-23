@@ -12,7 +12,7 @@ Todo lo que figura en Disponible hoy está en Flow hoy. Lo siguiente es lo que h
 - **Historial, comparación y reversión.** Cada despliegue es un registro que puede comparar y devolver, con MFA y registro de auditoría desde la primera versión.
 - **Pruebas de flujo junto a los flujos.** Un flujo viaja con las pruebas que lo demuestran, y cada despliegue las ejecuta.
 - **Traza de mensajes y repetición.** Haga clic en un mensaje de depuración, vea adónde fue y cómo era en cada salto, y repítalo en un borrador.
-- **Estado duradero.** Cables duraderos que sobreviven a un kill, un almacén de contexto en SQLite sin cgo y cifras medidas en una Raspberry Pi 5 real: memoria, tiempo de arranque y rendimiento sostenido.
+- **Estado duradero.** Cables duraderos que sobreviven a un kill, un almacén de contexto en SQLite sin cgo y cifras medidas en una placa ARM económica real: memoria, tiempo de arranque y rendimiento sostenido.
 - **La planta.** Sesiones de instrumentos por sockets y serie, nodos de análisis, subdiagramas, repetición de una ejecución terminada, un `postgres out` duradero y el envío a estaciones, que lleva un archivo de flujo a cada instalación de Flow que un inquilino ejecuta en EmberNet.
 - **Plugins sin npm.** Los plugins firmados solo se cargan cuando están firmados.
 - **Cables tipados y acceso para agentes.** Flujos como herramientas de agentes, con MCP en ambos sentidos.
@@ -22,6 +22,6 @@ Todo lo que figura en Disponible hoy está en Flow hoy. Lo siguiente es lo que h
 
 ## Lo siguiente
 
-- **Cifras de Raspberry Pi 4 y Zero 2 W.** Memoria, tiempo de arranque, rendimiento y escrituras por hora en la tarjeta SD, publicadas junto a los resultados de la Pi 5.
+- **Cifras de placas ARM económicas más pequeñas.** Memoria, tiempo de arranque, rendimiento y escrituras por hora en la tarjeta SD, publicadas junto a los resultados de la Pi 5.
 - **Adquisición de datos de NI.** El cliente de adquisición de datos ejecutado contra el servidor de NI y un dispositivo.
 - **Un día en una Pi.** Una ejecución de un día en una Pi, publicada con sus cifras.

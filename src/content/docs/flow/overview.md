@@ -85,9 +85,9 @@ purpose, because that's what a client of your flow sees. And under saturation ev
 runtime queues and queueing owns the tail, which is why p99 wanders more than
 p50 between runs.
 
-### On a Raspberry Pi 5
+### On a low-cost ARM board
 
-The same flow and the same commands, 2026-10-22, on a Raspberry Pi 5 Model B
+The same flow and the same commands, 2026-10-22, on a low-cost ARM board
 (8 GB, four Cortex-A76 cores) with
 its clock capped at 2.0 GHz, running the published `2.2.0` arm64 image as a pod
 with nothing else on the node but cluster DaemonSets. Three runs, range printed.
@@ -105,7 +105,7 @@ with nothing else on the node but cluster DaemonSets. Three runs, range printed.
 The last row is the honest one for a box that stays loaded. The board hit its
 soft temperature limit under a minute in, throttled from about two minutes in,
 and sat at 83 to 86 C with the clock at 1.5 to 1.7 GHz for the rest.
-The [benchmarks page](/flow/benchmarks/#results-on-a-raspberry-pi-5) has the Pi run in full.
+The [benchmarks page](/flow/benchmarks/#results-on-a-low-cost-arm-board) has the run on the board in full.
 
 The [benchmarks page](/flow/benchmarks/) has the method and the caveats.
 

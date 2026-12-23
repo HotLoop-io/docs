@@ -295,7 +295,7 @@ DataSet 字段可以是一个变量、由多个变量组成的数组，或成员
 
 ### CODESYS
 
-运行 CODESYS Control 运行时(Linux SL、ARM64、Raspberry Pi、Windows、虚拟 PLC)的 PLC，按程序员给变量起的名字读写：`Application.GVL_Line.rTemp`，而不是节点 id。它是在 OPC UA 驱动之上加了 CODESYS PLC 所需内容的驱动，所以 [OPC UA:安全与凭据](#opc-ua安全与凭据)下的一切都适用于它，它的选项就是那些选项。
+运行 CODESYS Control 运行时(Linux SL、ARM64、Windows、虚拟 PLC)的 PLC，按程序员给变量起的名字读写：`Application.GVL_Line.rTemp`，而不是节点 id。它是在 OPC UA 驱动之上加了 CODESYS PLC 所需内容的驱动，所以 [OPC UA:安全与凭据](#opc-ua安全与凭据)下的一切都适用于它，它的选项就是那些选项。
 
 **PLC 自己的报警。** 带有 Alarm Configuration 的项目，把报警保存在 PLC 的报警管理器里。项目中有 HotLoop Alarms 库的功能块时（见 [CODESYS 报警](/zh-hans/iot/codesys-alarms/)），HotLoop 从设备连接的那一刻起，就在自己的报警列表里显示这些报警，在 HotLoop 里做的确认会回到报警管理器。已对照真实的 CODESYS Control for Linux SL 4.22.0.0 运行时做过实时验证：触发、确认、复位和确认完成。
 

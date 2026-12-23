@@ -77,7 +77,7 @@ Le scritture partono disattivate, ed è proprio il punto. Anche con `safety.allo
 
 ## Podman Quadlet
 
-Per una macchina che non è in un cluster. Quadlet trasforma i container in veri servizi systemd: partono all'avvio senza che nessuno sia collegato, ripartono quando muoiono e scrivono nel journal. Serve **Podman 5.0 o successivo**. Raspberry Pi OS Bookworm include la 4.3, che non ha Quadlet, quindi un Pi vuole Trixie o successivo. Mettete il volume del database su un SSD USB e non sulla scheda SD.
+Per una macchina che non è in un cluster. Quadlet trasforma i container in veri servizi systemd: partono all'avvio senza che nessuno sia collegato, ripartono quando muoiono e scrivono nel journal. Serve **Podman 5.0 o successivo**. Debian Bookworm include la 4.3, che non ha Quadlet, quindi un Pi vuole Trixie o successivo. Mettete il volume del database su un SSD USB e non sulla scheda SD.
 
 Le unit si trovano nella directory `gateway/` del repository HotLoop, sotto `deploy/quadlet/`. [Podman Quadlet](/it/install/quadlet/) spiega ogni file.
 
