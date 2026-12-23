@@ -10,7 +10,7 @@ Fireball Website Language Guide
 Flat copy is why clicks are low, and this guide exists so nobody ships it again. Eric Seme, CEO of Fireball Industries, set the test. Copy that reads like "See Spot run" fails however correct it is, because the buyer who hits it leaves. Every writer reads this guide before writing on embernet.ai, fireballindustries.com, hotloop.io or stablewerx.com, including store and docs. That covers people, the AI coding tools that regenerate pages for Patrick, and Scout's copy sweeps.
 
 
-Paste the whole guide into the AGENTS.md file of any site repo and it works as instructions. Every rule says what to do. Where its sources differ, Eric's sales-voice gate wins. Where a rule and a habit disagree, the rule wins. Version: December 14, 2026.
+Paste the whole guide into the AGENTS.md file of any site repo and it works as instructions. Every rule says what to do. Where its sources differ, the Fireball Sales Voice Profile in the Sales & Marketing shared drive wins, because it is the single current source for Fireball's voice. Where a rule and a habit disagree, the rule wins. Version: December 23, 2026.
 1. Make every page sell: open on the pain, close on one outcome
 Every page exists to bring in traffic and turn it into orders. A page that informs without selling hands the buyer to a competitor who sells.
 
@@ -149,10 +149,10 @@ Plan
     Work
     $600 per month, plus $400 per extra control plane
     Home
-    $10 per month or $99 per year, with the $49.50 Christmas pre-sale
+    $10 per month or $99 per year, with the $49.50 Christmas pre-sale while the live pricing page shows it
     
 
-The $49.50 pre-sale is intentional, so copy it as written. EmberNet's fee is flat per organization, with no charge per payload and no usage scaling. Sell one predictable bill.
+The $49.50 pre-sale is intentional, so copy it as written while the live pricing page shows it, and drop it when the page does. EmberNet's fee is flat per organization, with no charge per payload and no usage scaling. Sell one predictable bill.
 Sell source available under the exact license names
 * EmberNet's license is the EmberNet Source License 1.0. It converts to AGPL-3.0-or-later four years after each release.
 * Sell it as "source included". Every Fireball-written app ships with full source and runs on EmberNet. Any company can change it with an AI coding tool.
@@ -164,7 +164,7 @@ Spell every product name the way the buyer sees it
 * Write EmberNet Home and EmberNet Work, because Homefire is retired.
 * Write HotLoop Relay on first mention and Relay after that.
 * Write CODESYS first in every PLC list, and end every brand list open: "CODESYS, Rockwell, Siemens and more". Say "works with the brands you run".
-* Write StableWerx's legal name as Stableworks LLC and the brand as Stable Works.
+* Write the legal name of the company behind stablewerx.com as Stableworks LLC, and its brand as Stable Works.
 * Write IPLUSMOBOT as one word. Fireball distributes IPLUSMOBOT AMRs, and Vulcan is Fireball's own AMR.
 * Describe HotLoop as a separate company and a software product, and call it neither a controller nor a PLC.
 * Write EmberNet as HotLoop's premier deployment platform. The "Powered by EmberNet" logo sits in the bottom bar of hotloop.io and stablewerx.com.
@@ -250,8 +250,8 @@ The grep command for check 1:
 grep -niE "\b(may|might|could|should consider|likely|perhaps|possibly|only if|TBD|vendor-neutral|vendor-agnostic|AI-resistant|open source|learn more|get started|read more|fine print|disclaimer|caveat|n/m|not certified|aligned)\b" file.md
 
 Then run the Vale sales-voice gate on every file until it reports 0 errors. Name each file for its site, as in embernet.ai__pricing.hero.md. Eric sees a draft once all seven checks pass.
-8. Keep this guide the single source of truth
-Scout owns this guide in the Red Team shared drive. When Eric states a new rule, the guide changes first. The AGENTS.md copy in each repo follows that day, so every writer and AI tool works from one voice.
+8. Keep this guide in step with the Sales Voice Profile
+Scout owns this guide in the Red Team shared drive. When Eric states a new voice rule, the Fireball Sales Voice Profile changes first and this guide follows the same day. The AGENTS.md copy in each repo follows this guide that day, so every writer and AI tool works from one voice.
 
 
 9. Keep the sales pitch, and make every line make sense
