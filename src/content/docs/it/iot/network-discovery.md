@@ -78,7 +78,7 @@ Non ha mai bisogno di un socket raw né di un container privilegiato: un normale
 
 Cosa non può vedere: i rinnovi, che vanno in unicast al server. HotLoop sente un dispositivo quando entra, non ogni ora dopo.
 
-## Più repliche
+## schedaù repliche
 
 Solo la replica che detiene il lock del rilevamento di rete ascolta e sonda; le altre riprovano ogni 30 secondi, così una subentra se il titolare sparisce. Due che sondano interrogherebbero ogni dispositivo due volte.
 

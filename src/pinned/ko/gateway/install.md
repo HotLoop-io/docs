@@ -75,7 +75,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-클러스터에 속하지 않은 박스용입니다. Quadlet은 컨테이너를 진짜 systemd 서비스로 만듭니다. 아무도 로그인하지 않아도 부팅 때 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. **Podman 5.0 이상**이 필요합니다. Debian Bookworm은 Quadlet이 전혀 없는 4.3을 제공하므로, Pi에는 Trixie 이상이 필요합니다. 데이터베이스 볼륨은 SD 카드가 아닌 USB SSD에 두세요.
+클러스터에 속하지 않은 박스용입니다. Quadlet은 컨테이너를 진짜 systemd 서비스로 만듭니다. 아무도 로그인하지 않아도 부팅 때 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. **Podman 5.0 이상**이 필요합니다. Debian Bookworm은 Quadlet이 전혀 없는 4.3을 제공하므로, 보드에는 Trixie 이상이 필요합니다. 데이터베이스 볼륨은 SD 카드가 아닌 USB SSD에 두세요.
 
 유닛은 HotLoop 저장소의 `gateway/` 디렉터리, `deploy/quadlet/` 아래에 있습니다. [Podman Quadlet](/ko/install/quadlet/)에서 각 파일을 설명합니다.
 

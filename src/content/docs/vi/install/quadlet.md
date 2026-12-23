@@ -1,9 +1,9 @@
 ---
-title: "Podman Quadlet trên Pi"
-description: "Chạy HotLoop như các dịch vụ systemd thật trên Pi hoặc PC công nghiệp nhỏ bằng Podman Quadlet, không cần Docker, không Compose và không cần cụm."
+title: "Podman Quadlet trên bo mạch"
+description: "Chạy HotLoop như các dịch vụ systemd thật trên bo mạch hoặc PC công nghiệp nhỏ bằng Podman Quadlet, không cần Docker, không Compose và không cần cụm."
 ---
 
-Dành cho Pi hoặc PC công nghiệp nhỏ **không** thuộc một cụm k3s. Nếu thuộc, hãy dùng chart của sản phẩm. Thư mục này và các chart là hai cách được hỗ trợ để chạy HotLoop.
+Dành cho bo mạch hoặc PC công nghiệp nhỏ **không** thuộc một cụm k3s. Nếu thuộc, hãy dùng chart của sản phẩm. Thư mục này và các chart là hai cách được hỗ trợ để chạy HotLoop.
 
 Không Docker, và không có `podman run` lẻ loi từ một shell chết cùng phiên. Quadlet biến các container thành dịch vụ systemd thật: khởi động cùng máy mà không cần người dùng đăng nhập, tự khởi động lại khi lỗi và ghi log vào journald.
 
@@ -51,7 +51,7 @@ Volume và secret vẫn còn, cùng với mọi thiết bị, tag, cảnh báo, 
 
 Các tệp IoT, Edge và Gateway được giao, giữ nguyên, được tạo bằng trình tạo `quadlet` của Podman 6.1.3 với cùng cấu trúc: ứng dụng cần cơ sở dữ liệu và mạng, công bố cổng của riêng nó và mang nhãn tự động cập nhật, còn cơ sở dữ liệu không mang nhãn nào và không công bố gì.
 
-Sau đó các unit của Gateway được chạy thật: không cần root, dưới systemd, với một registry cục bộ thay cho ghcr.io và `podman auto-update` của chính các sản phẩm. Lần khởi động đầu với cơ sở dữ liệu khỏe và ứng dụng khỏe sau nó; một bản cập nhật lên bản phát hành thêm migration vào bảng mà ứng dụng đã dùng, thực hiện với thiết bị hiện có và dữ liệu của nó nguyên vẹn và container cơ sở dữ liệu không bao giờ khởi động lại; và một bản cập nhật lên bản phát hành migrate cơ sở dữ liệu rồi không thể khởi động, mà Podman đã quay lại, với bản trước khởi động khỏe trên cơ sở dữ liệu mà bản lỗi đã migrate. Edge và IoT chạy trên cùng các unit, và đã được chạy dưới systemd trên một Pi thật, trên phần cứng thật (2026-11-17).
+Sau đó các unit của Gateway được chạy thật: không cần root, dưới systemd, với một registry cục bộ thay cho ghcr.io và `podman auto-update` của chính các sản phẩm. Lần khởi động đầu với cơ sở dữ liệu khỏe và ứng dụng khỏe sau nó; một bản cập nhật lên bản phát hành thêm migration vào bảng mà ứng dụng đã dùng, thực hiện với thiết bị hiện có và dữ liệu của nó nguyên vẹn và container cơ sở dữ liệu không bao giờ khởi động lại; và một bản cập nhật lên bản phát hành migrate cơ sở dữ liệu rồi không thể khởi động, mà Podman đã quay lại, với bản trước khởi động khỏe trên cơ sở dữ liệu mà bản lỗi đã migrate. Edge và IoT chạy trên cùng các unit, và đã được chạy dưới systemd trên một bo mạch thật, trên phần cứng thật (2026-11-17).
 
 ## PostgreSQL 16 lên 17
 
@@ -90,13 +90,13 @@ sudo systemctl start hotloop.service
 curl -s localhost:8080/api/status
 ```
 
-Vài điều cần biết trước khi chọn. SQLite là một bộ ghi trên một đĩa cục bộ: Pi đặt volume trên SSD USB, và lưu trữ mạng không phải lựa chọn vì SQLite bị hỏng trên đó. Lịch sử là một bảng với một chỉ mục, không có phân vùng hay hypertable, nên một nhà máy có nhiều năm lịch sử mỗi giây cần các tệp PostgreSQL. Và chuyển một máy giữa SQLite và PostgreSQL là sao lưu rồi khôi phục ([Sao lưu và khôi phục](/vi/iot/backup/)), không phải hoán đổi unit: cơ sở dữ liệu mới bắt đầu trống. Đừng sao chép `sqlite/hotloop.container` đè lên một bản cài PostgreSQL đang chạy để "chuyển đổi"; nó không đọc dữ liệu của volume PostgreSQL.
+Vài điều cần biết trước khi chọn. SQLite là một bộ ghi trên một đĩa cục bộ: bo mạch đặt volume trên SSD USB, và lưu trữ mạng không phải lựa chọn vì SQLite bị hỏng trên đó. Lịch sử là một bảng với một chỉ mục, không có phân vùng hay hypertable, nên một nhà máy có nhiều năm lịch sử mỗi giây cần các tệp PostgreSQL. Và chuyển một máy giữa SQLite và PostgreSQL là sao lưu rồi khôi phục ([Sao lưu và khôi phục](/vi/iot/backup/)), không phải hoán đổi unit: cơ sở dữ liệu mới bắt đầu trống. Đừng sao chép `sqlite/hotloop.container` đè lên một bản cài PostgreSQL đang chạy để "chuyển đổi"; nó không đọc dữ liệu của volume PostgreSQL.
 
 PostgreSQL thuần trên Edge hoặc Gateway là unit TimescaleDB với `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` được thêm vào `hotloop.container`. Unit của IoT đã là PostgreSQL thuần, và IoT hoàn toàn không có unit TimescaleDB.
 
 ### Đã kiểm chứng (SQLite)
 
-`iot/sqlite/hotloop.container` và volume của nó đã được chạy không cần root trên Podman 4.9.3 dưới systemd (`systemctl --user`) từ các tệp đã commit, chỉ đổi tên, cổng, image (dựng từ cùng cây mã) và thư mục runtime mà trình quản lý người dùng cần. Unit lên khỏe, `/healthz` và `/readyz` trả 200, quản trị viên đăng nhập từ secret băm, `/api/status` trả lời, `hotloop.db`, `hotloop.db-wal` và `hotloop.db-shm` xuất hiện trên volume, và một lần khởi động lại không áp dụng migration nào và đăng nhập quản trị viên lại. Các unit `sqlite/` của Edge và Gateway là cùng một tệp ngoài image và giá trị lưu giữ mặc định, và đã được chạy dưới systemd với quyền root trên một Pi thật, trên phần cứng thật (2026-11-17).
+`iot/sqlite/hotloop.container` và volume của nó đã được chạy không cần root trên Podman 4.9.3 dưới systemd (`systemctl --user`) từ các tệp đã commit, chỉ đổi tên, cổng, image (dựng từ cùng cây mã) và thư mục runtime mà trình quản lý người dùng cần. Unit lên khỏe, `/healthz` và `/readyz` trả 200, quản trị viên đăng nhập từ secret băm, `/api/status` trả lời, `hotloop.db`, `hotloop.db-wal` và `hotloop.db-shm` xuất hiện trên volume, và một lần khởi động lại không áp dụng migration nào và đăng nhập quản trị viên lại. Các unit `sqlite/` của Edge và Gateway là cùng một tệp ngoài image và giá trị lưu giữ mặc định, và đã được chạy dưới systemd với quyền root trên một bo mạch thật, trên phần cứng thật (2026-11-17).
 
 ## Relay
 

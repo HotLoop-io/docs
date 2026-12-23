@@ -1,9 +1,9 @@
 ---
-title: "Podman Quadlet på en Pi"
-description: "Kjør HotLoop som ekte systemd-tjenester på en Pi eller en liten industri-PC med Podman Quadlet, uten Docker, uten Compose og uten klynge."
+title: "Podman Quadlet på en ARM-boks"
+description: "Kjør HotLoop som ekte systemd-tjenester på en ARM-boks eller en liten industri-PC med Podman Quadlet, uten Docker, uten Compose og uten klynge."
 ---
 
-For en Pi eller en liten industri-PC som **ikke** er en del av en k3s-klynge. Hvis den er det, bruker du produktets chart i stedet. Denne mappen og chartene er de to støttede måtene å kjøre HotLoop på.
+For en ARM-boks eller en liten industri-PC som **ikke** er en del av en k3s-klynge. Hvis den er det, bruker du produktets chart i stedet. Denne mappen og chartene er de to støttede måtene å kjøre HotLoop på.
 
 Ingen Docker, og ingen løs `podman run` fra et skall som dør med økten. Quadlet gjør containerne til ekte systemd-tjenester: de starter ved oppstart uten innlogget bruker, starter på nytt ved feil og logger til journald.
 
@@ -51,7 +51,7 @@ Det betyr også ett HotLoop per maskin. To ville slåss om port 8080 uansett.
 
 De leverte filene for IoT, Edge og Gateway, urørt, genereres med `quadlet`-generatoren fra Podman 6.1.3 med samme struktur: appen krever databasen og nettverket, publiserer sin egen port og har etiketten for automatisk oppdatering, mens databasen ikke har noen og ikke publiserer noe.
 
-Gateways enheter ble deretter kjørt på ekte: rootless, under systemd, med et lokalt register i stedet for ghcr.io og produktenes eget `podman auto-update`. En første start med databasen frisk og appen frisk etter den; en oppdatering til en versjon som legger en migrering til en tabell appen allerede bruker, tatt med den eksisterende enheten og dataene intakte og uten at databasecontaineren noen gang ble startet på nytt; og en oppdatering til en versjon som migrerer databasen og så ikke kan starte, som Podman rullet tilbake, med forrige versjon som startet frisk på databasen den mislykkede allerede hadde migrert. Edge og IoT kjører på de samme enhetene, og er kjørt under systemd på en ekte Pi, på bare metal (2026-11-17).
+Gateways enheter ble deretter kjørt på ekte: rootless, under systemd, med et lokalt register i stedet for ghcr.io og produktenes eget `podman auto-update`. En første start med databasen frisk og appen frisk etter den; en oppdatering til en versjon som legger en migrering til en tabell appen allerede bruker, tatt med den eksisterende enheten og dataene intakte og uten at databasecontaineren noen gang ble startet på nytt; og en oppdatering til en versjon som migrerer databasen og så ikke kan starte, som Podman rullet tilbake, med forrige versjon som startet frisk på databasen den mislykkede allerede hadde migrert. Edge og IoT kjører på de samme enhetene, og er kjørt under systemd på en ekte ARM-boks, på bare metal (2026-11-17).
 
 ## PostgreSQL 16 til 17
 
@@ -90,13 +90,13 @@ sudo systemctl start hotloop.service
 curl -s localhost:8080/api/status
 ```
 
-Noen ting å vite før du velger det. SQLite er én skriver på én lokal disk: en Pi legger volumet på en USB-SSD, og nettverkslagring er ikke et alternativ fordi SQLite blir ødelagt på det. Historikken er én tabell med en indeks, ikke partisjoner eller en hypertable, så et anlegg med år med historikk på ett sekund trenger PostgreSQL-filene. Og å flytte en maskin mellom SQLite og PostgreSQL er en sikkerhetskopi og en gjenoppretting ([Sikkerhetskopi og gjenoppretting](/nb/iot/backup/)), ikke et bytte av enheter: den nye databasen starter tom. Ikke kopier en `sqlite/hotloop.container` over en kjørende PostgreSQL-installasjon for å "bytte"; den leser ikke dataene i PostgreSQL-volumet.
+Noen ting å vite før du velger det. SQLite er én skriver på én lokal disk: en ARM-boks legger volumet på en USB-SSD, og nettverkslagring er ikke et alternativ fordi SQLite blir ødelagt på det. Historikken er én tabell med en indeks, ikke partisjoner eller en hypertable, så et anlegg med år med historikk på ett sekund trenger PostgreSQL-filene. Og å flytte en maskin mellom SQLite og PostgreSQL er en sikkerhetskopi og en gjenoppretting ([Sikkerhetskopi og gjenoppretting](/nb/iot/backup/)), ikke et bytte av enheter: den nye databasen starter tom. Ikke kopier en `sqlite/hotloop.container` over en kjørende PostgreSQL-installasjon for å "bytte"; den leser ikke dataene i PostgreSQL-volumet.
 
 Ren PostgreSQL på Edge eller Gateway er TimescaleDB-enheten med `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` lagt til i `hotloop.container`. IoTs enhet er allerede ren PostgreSQL, og IoT har ingen TimescaleDB-enhet i det hele tatt.
 
 ### Verifisert (SQLite)
 
-`iot/sqlite/hotloop.container` og volumet ble kjørt rootless på Podman 4.9.3 under systemd (`systemctl --user`) fra de innsjekkede filene, endret bare i navnene, porten, imaget (bygget fra samme tre) og kjøremappen en brukerbehandler trenger. Enheten kom opp frisk, `/healthz` og `/readyz` svarte 200, administratoren logget inn fra hash-secreten, `/api/status` svarte, `hotloop.db`, `hotloop.db-wal` og `hotloop.db-shm` dukket opp på volumet, og en omstart brukte ingen migreringer og logget administratoren inn igjen. Edge og Gateways `sqlite/`-enheter er samme fil bortsett fra imaget og standardverdien for oppbevaring, og er kjørt under systemd som root på en ekte Pi, på bare metal (2026-11-17).
+`iot/sqlite/hotloop.container` og volumet ble kjørt rootless på Podman 4.9.3 under systemd (`systemctl --user`) fra de innsjekkede filene, endret bare i navnene, porten, imaget (bygget fra samme tre) og kjøremappen en brukerbehandler trenger. Enheten kom opp frisk, `/healthz` og `/readyz` svarte 200, administratoren logget inn fra hash-secreten, `/api/status` svarte, `hotloop.db`, `hotloop.db-wal` og `hotloop.db-shm` dukket opp på volumet, og en omstart brukte ingen migreringer og logget administratoren inn igjen. Edge og Gateways `sqlite/`-enheter er samme fil bortsett fra imaget og standardverdien for oppbevaring, og er kjørt under systemd som root på en ekte ARM-boks, på bare metal (2026-11-17).
 
 ## Relay
 

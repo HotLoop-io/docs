@@ -14,7 +14,7 @@ for amd64 and arm64:
 
 | You have | Use |
 |---|---|
-| A Kubernetes cluster, k3s on a Pi included | [Helm](#kubernetes) |
+| A Kubernetes cluster, k3s on a low-cost box included | [Helm](#kubernetes) |
 | One Linux box running systemd | [Podman with Quadlet](#podman-with-quadlet) |
 | Ten minutes and curiosity | [`podman run`](#podman-run) |
 

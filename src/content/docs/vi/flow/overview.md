@@ -11,7 +11,7 @@ Trang này cũng nói về một vài điểm mới hơn HotLoop Flow 2.18.5, b�
 
 **Đấu dây cho nhà máy. Xem xét nó như xem xét mã.**
 
-HotLoop Flow là công cụ luồng trực quan cho nhà máy, viết bằng Go. Bạn đấu nối cảm biến, broker, PLC và cơ sở dữ liệu trên một canvas, và nó chạy các đường nối đó trong một tệp nhị phân tĩnh đủ nhỏ cho một chiếc Pi, với bộ lập lịch không đổ khi một cảm biến bắt đầu gửi nhanh hơn thứ đọc nó.
+HotLoop Flow là công cụ luồng trực quan cho nhà máy, viết bằng Go. Bạn đấu nối cảm biến, broker, PLC và cơ sở dữ liệu trên một canvas, và nó chạy các đường nối đó trong một tệp nhị phân tĩnh đủ nhỏ cho một chiếc bo mạch, với bộ lập lịch không đổ khi một cảm biến bắt đầu gửi nhanh hơn thứ đọc nó.
 
 ## Giải pháp thay thế Node-RED và giải pháp thay thế LabVIEW
 
@@ -72,7 +72,7 @@ Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một bo mạch ARM giá
 | Engine, chuỗi năm nút, không có I/O | **7.74 đến 8.15 µs mỗi thông điệp**, cấp phát 4.0 KB |
 | HTTP, cùng lệnh giữ trong 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-Dòng cuối là dòng trung thực cho một máy luôn có tải. Bo mạch chạm ngưỡng nhiệt mềm trong chưa đầy một phút, bị giảm xung từ khoảng phút thứ hai và nằm ở 83 đến 86 C với xung nhịp 1.5 đến 1.7 GHz trong phần còn lại. [Trang benchmark](/vi/flow/benchmarks/#kết-quả-trên-bo-mạch-arm-giá-rẻ) có toàn bộ lần chạy trên Pi.
+Dòng cuối là dòng trung thực cho một máy luôn có tải. Bo mạch chạm ngưỡng nhiệt mềm trong chưa đầy một phút, bị giảm xung từ khoảng phút thứ hai và nằm ở 83 đến 86 C với xung nhịp 1.5 đến 1.7 GHz trong phần còn lại. [Trang benchmark](/vi/flow/benchmarks/#kết-quả-trên-bo-mạch-arm-giá-rẻ) có toàn bộ lần chạy trên bo mạch.
 
 [Trang benchmark](/vi/flow/benchmarks/) có phương pháp và các lưu ý.
 

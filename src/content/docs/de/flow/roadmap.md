@@ -3,7 +3,7 @@ title: "Flow-Roadmap"
 description: "Was Flow heute bietet, von Verlauf und Rollback bis zu Warm-Standby und FlowLab, und was als Nächstes kommt."
 ---
 
-Flow verdrahtet die Anlage und lässt Sie sie wie Code prüfen. Jedes Deployment wird verglichen, getestet und ist einen Klick vom Rollback entfernt. Wenn um 3 Uhr nachts etwas schiefgeht, sehen Sie genau, welchen Weg eine Nachricht nahm und wie sie an jedem Hop aussah. Es läuft in einer einzigen statischen Binärdatei, klein genug für einen Pi, und liest Ihre vorhandene `flows.json` unverändert.
+Flow verdrahtet die Anlage und lässt Sie sie wie Code prüfen. Jedes Deployment wird verglichen, getestet und ist einen Klick vom Rollback entfernt. Wenn um 3 Uhr nachts etwas schiefgeht, sehen Sie genau, welchen Weg eine Nachricht nahm und wie sie an jedem Hop aussah. Es läuft in einer einzigen statischen Binärdatei, klein genug für ein Board, und liest Ihre vorhandene `flows.json` unverändert.
 
 Alles unter Heute enthalten ist heute in Flow. Als Nächstes sagt, was jeder Punkt tun wird, sobald er da ist.
 
@@ -22,6 +22,6 @@ Alles unter Heute enthalten ist heute in Flow. Als Nächstes sagt, was jeder Pun
 
 ## Als Nächstes
 
-- **Zahlen für kleinere günstige ARM-Boards.** Speicher, Startzeit, Durchsatz und SD-Karten-Schreibvorgänge pro Stunde, veröffentlicht neben den Pi-5-Ergebnissen.
+- **Zahlen für kleinere günstige ARM-Boards.** Speicher, Startzeit, Durchsatz und SD-Karten-Schreibvorgänge pro Stunde, veröffentlicht neben das Board-5-Ergebnissen.
 - **NI-Datenerfassung.** Der Datenerfassungs-Client, gelaufen gegen den eigenen Server von NI und ein Gerät.
-- **Ein Tag auf einem Pi.** Ein Lauf über einen Tag auf einem Pi, veröffentlicht mit seinen Zahlen.
+- **Ein Tag auf einem Board.** Ein Lauf über einen Tag auf einem Board, veröffentlicht mit seinen Zahlen.

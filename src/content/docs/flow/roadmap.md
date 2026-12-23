@@ -5,7 +5,7 @@ description: "What Flow ships today, from history and rollback to warm standby a
 editUrl: false
 ---
 
-Flow wires the plant and lets you review it like code. Every deploy is diffed, tested, and one click from rollback. When something goes sideways at 3 AM you see exactly which path a message took and what it looked like at every hop. It runs in one static binary small enough for a Pi, and it reads your existing `flows.json` unchanged.
+Flow wires the plant and lets you review it like code. Every deploy is diffed, tested, and one click from rollback. When something goes sideways at 3 AM you see exactly which path a message took and what it looked like at every hop. It runs in one static binary small enough for a cheap box, and it reads your existing `flows.json` unchanged.
 
 Everything under Shipped is in Flow today. Next is what each item will do when it lands.
 
@@ -24,6 +24,6 @@ Everything under Shipped is in Flow today. Next is what each item will do when i
 
 ## Next
 
-- **Numbers for smaller low-cost ARM boards.** Memory, start time, throughput, and SD card writes per hour, published beside the Pi 5 results.
+- **Numbers for smaller low-cost ARM boards.** Memory, start time, throughput, and SD card writes per hour, published beside the board results.
 - **NI data acquisition.** The data acquisition client run against NI's own server and a device.
-- **A day on a Pi.** A day-long run on a Pi, published with its numbers.
+- **A day on a low-cost box.** A day-long run on a low-cost box, published with its numbers.

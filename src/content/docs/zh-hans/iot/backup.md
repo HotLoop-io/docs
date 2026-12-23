@@ -146,7 +146,7 @@ Restore it with HotLoop <its version> or a later release
 
 无论是哪种数据库做的备份，备份都是同一种东西：PostgreSQL 的二进制 COPY 文件，加上一份写明每列 Postgres 类型的清单。所以把工厂从一个数据库迁到另一个，就是在旧库上做备份，再恢复到新库里。别无其他。
 
-- **SQLite 到 Postgres 或 TimescaleDB。** 那台已经超出文件承载能力的 Pi。做一次备份，把 `HOTLOOP_DB_*` 指向新服务器（`HOTLOOP_DB_TYPE=postgres`），恢复。在 TimescaleDB 服务器上，历史数据会落入 hypertable。
+- **SQLite 到 Postgres 或 TimescaleDB。** 那台已经超出文件承载能力的 低成本 ARM 板。做一次备份，把 `HOTLOOP_DB_*` 指向新服务器（`HOTLOOP_DB_TYPE=postgres`），恢复。在 TimescaleDB 服务器上，历史数据会落入 hypertable。
 - **Postgres 或 TimescaleDB 到 SQLite。** 缩减到小型设备的工厂。反方向做法相同，使用 `HOTLOOP_DB_TYPE=sqlite`。
 - **普通 Postgres 到 TimescaleDB，以及反过来。** 历史模式是固定的，所以把 Gateway 指向 IoT 设备的普通 Postgres 会保留其分区。要得到 hypertable，请恢复到全新的 TimescaleDB。反方向则得到分区。
 

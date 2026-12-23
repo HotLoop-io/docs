@@ -12,7 +12,7 @@ sidebar:
 | Имате | Използвайте | Страница |
 |---|---|---|
 | Клъстер с k3s или Kubernetes | Helm | [k3s и Helm](/bg/install/helm/) |
-| Pi, NUC или малък индустриален компютър, без клъстер | Podman Quadlet | [Podman Quadlet](/bg/install/quadlet/) |
+| платка, NUC или малък индустриален компютър, без клъстер | Podman Quadlet | [Podman Quadlet](/bg/install/quadlet/) |
 | Което и да е от двете и искате да знаете как се държат обновяванията | | [Безопасни обновявания](/bg/install/auto-update/) |
 
 ## Какво можете да инсталирате днес
@@ -28,7 +28,7 @@ sidebar:
 | [HotLoop for CODESYS](/bg/codesys/overview/) | {{codesys}} | Да, или App Store на EmberCORE | Не | [Инсталиране на HotLoop for CODESYS](/bg/codesys/install/) |
 | [HotLoop Transmitter](/bg/transmitter/overview/) | 1.3.0 | Не, това е библиотека за CODESYS | Не, това е библиотека за CODESYS | [Инсталиране на Transmitter](/bg/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway и Relay излизат от един етикет, наведнъж, затова споделят един номер на версията. Flow, Cascade, HotLoop for CODESYS и Transmitter имат собствени. Quadlet единиците за IoT, Edge и Gateway изискват Podman 5.0 или по-нов, а тази на релето е пускана на Podman 4.9.3. Debian Bookworm е с 4.3, който изобщо няма Quadlet, така че Pi иска Trixie или по-нов.
+HotLoop IoT, Edge, Gateway и Relay излизат от един етикет, наведнъж, затова споделят един номер на версията. Flow, Cascade, HotLoop for CODESYS и Transmitter имат собствени. Quadlet единиците за IoT, Edge и Gateway изискват Podman 5.0 или по-нов, а тази на релето е пускана на Podman 4.9.3. Debian Bookworm е с 4.3, който изобщо няма Quadlet, така че платка иска Trixie или по-нов.
 
 ## Инсталиране от EmberNet App Store
 
@@ -76,6 +76,6 @@ HotLoop IoT, Edge, Gateway и Relay излизат от един етикет, �
 ## Преди да го сложите в истински завод
 
 - Прочетете [вратата за запис](/bg/gateway/write-gate/). Тя е една и съща във всеки продукт и затова нищо не движи машина, която не сте взели на пускане.
-- Сложете базата данни на USB SSD, а не на SD картата, ако е Pi. Историята пише цял ден, всеки ден, а SD картите умират точно от това.
+- Сложете базата данни на USB SSD, а не на SD картата, ако е платка. Историята пише цял ден, всеки ден, а SD картите умират точно от това.
 - Архивирайте ключа за паролите на устройствата. Той не е в базата данни и не е в резервно копие, така че е част от вашите данни. [Резервни копия](/bg/iot/backup/) обяснява как.
 - Направете резервно копие, преди да качите обект на друг продукт или да надградите през версия, и го копирайте извън устройството.

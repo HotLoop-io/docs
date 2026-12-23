@@ -11,7 +11,7 @@ description: "Helm से Kubernetes पर, Podman और Quadlet वाली 
 
 | आपके पास है | इस्तेमाल करें |
 |---|---|
-| एक Kubernetes क्लस्टर, Pi पर k3s समेत | [Helm](#kubernetes) |
+| एक Kubernetes क्लस्टर, ARM बोर्ड पर k3s समेत | [Helm](#kubernetes) |
 | systemd चलाती एक Linux मशीन | [Quadlet के साथ Podman](#quadlet-के-साथ-podman) |
 | दस मिनट और जिज्ञासा | [`podman run`](#podman-run) |
 

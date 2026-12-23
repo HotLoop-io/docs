@@ -60,7 +60,7 @@ What changed in 4.18.10.
   own PostgreSQL, TimescaleDB, SQL Server, InfluxDB or MySQL/MariaDB, the same
   rows with the same quality.
 - **The database is a setting.** SQLite, PostgreSQL or TimescaleDB per product,
-  from the same binary. A Pi doesn't need a 300 MB database image.
+  from the same binary. A low-cost box doesn't need a 300 MB database image.
 - **Edge keeps the plant running with the WAN dead,** and its store and forward
   queue survives the ugly cases: a boot during an outage, a link that dies
   without a reset, a replay that has to outrun the plant.

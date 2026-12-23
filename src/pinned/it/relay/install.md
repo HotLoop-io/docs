@@ -118,7 +118,7 @@ Un file di dispositivi inviato vive sullo stesso volume, in `/data/pushed-device
 
 ## Quadlet
 
-Per un Pi o un PC industriale fuori da qualsiasi cluster. Quadlet trasforma il container in un vero servizio systemd: parte al boot senza nessuno connesso, si riavvia se si ferma e scrive nel journal. Questa unità è stata eseguita su Podman 4.9.3, e le sue chiavi sono state controllate con il binario `quadlet` di Podman 5.8.6. Debian Bookworm include la 4.3, che non ha Quadlet affatto, quindi usi Trixie o successivo.
+Per una scheda o un PC industriale fuori da qualsiasi cluster. Quadlet trasforma il container in un vero servizio systemd: parte al boot senza nessuno connesso, si riavvia se si ferma e scrive nel journal. Questa unità è stata eseguita su Podman 4.9.3, e le sue chiavi sono state controllate con il binario `quadlet` di Podman 5.8.6. Debian Bookworm include la 4.3, che non ha Quadlet affatto, quindi usi Trixie o successivo.
 
 L'unità e il suo volume dati sono in `deploy/quadlet/` nel repository di HotLoop, accanto a `devices.example.json`. Crei prima le directory:
 

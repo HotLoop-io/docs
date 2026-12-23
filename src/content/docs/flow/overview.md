@@ -13,7 +13,7 @@ This page also covers a few things that are newer than HotLoop Flow 2.18.5, the 
 
 HotLoop Flow is a visual flow engine for the plant floor, written in Go. You wire
 sensors, brokers, PLCs and databases together on a canvas, and it runs those
-wires in one static binary small enough for a Pi, with a scheduler that doesn't
+wires in one static binary small enough for a low-cost box, with a scheduler that doesn't
 fall over when a sensor starts talking faster than the thing reading it.
 
 ## Node-RED alternatives and LabVIEW alternatives

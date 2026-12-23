@@ -240,7 +240,7 @@ Cơ sở dữ liệu là một thiết lập, không phải một image. Mọi s
 | `HOTLOOP_DB_TYPE` | `postgres` | `postgres` hoặc `sqlite`. TimescaleDB là `postgres` với tiện ích mở rộng trên máy chủ |
 | `HOTLOOP_DB_PATH` | `/data/hotloop.db` | Tệp SQLite. Chỉ SQLite đọc nó |
 
-SQLite là bản Go thuần (`modernc.org/sqlite`), được biên dịch vào mọi image, nên không có container thứ hai, không có image Postgres 300 MB trên thẻ SD, và các bản build arm vẫn tĩnh. Đặt tệp trên một volume sống lâu hơn container, và trên Pi hãy đặt volume đó trên SSD USB. Một historian ghi vào thẻ SD cả ngày là cách để mua rất nhiều thẻ SD.
+SQLite là bản Go thuần (`modernc.org/sqlite`), được biên dịch vào mọi image, nên không có container thứ hai, không có image Postgres 300 MB trên thẻ SD, và các bản build arm vẫn tĩnh. Đặt tệp trên một volume sống lâu hơn container, và trên bo mạch hãy đặt volume đó trên SSD USB. Một historian ghi vào thẻ SD cả ngày là cách để mua rất nhiều thẻ SD.
 
 Điều giống nhau: mọi bảng, mọi cột, mọi tính năng. Điều khác:
 

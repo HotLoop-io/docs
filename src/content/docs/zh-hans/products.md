@@ -24,7 +24,7 @@ HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT
 
 | <span class="sr-only">详情</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
-| 适用场景 | 自动化的基础。一台 Pi、一台 NUC、柜子里的一个盒子 | 机器旁的盒子，上行链路断了也照常运行 | 站点的大脑 | 轮询、转发、扛住故障。没有数据库，没有界面 |
+| 适用场景 | 自动化的基础。一台 低成本 ARM 板、一台 NUC、柜子里的一个盒子 | 机器旁的盒子，上行链路断了也照常运行 | 站点的大脑 | 轮询、转发、扛住故障。没有数据库，没有界面 |
 | 实体、自动化、辅助项、脚本、配方、蓝图、Glass 画面、日志簿、通知、MCP、带发现功能的 MQTT、ISA-18.2 报警、备份和所有驱动 | 是 | 是 | 是 | 仅驱动 |
 | OPC UA 服务器、带存储转发的 Sparkplug 边缘发布 | | 是 | 是 | 仅发布 |
 | 设备群、多站点、定时报表 | | | 是 | |
@@ -55,7 +55,7 @@ Gateway 在 4.17.0 之前一直沿用发布时的名称：镜像 `ghcr.io/hotloo
 
 ## 选哪一款
 
-- **一台 Pi、智能插座、几个传感器、装满 Tasmota 和 Zigbee2MQTT 的 MQTT 代理，或工作台上的一台 PLC：** IoT。它的镜像最小（arm 上约 29 MB），而普通 PostgreSQL 的镜像只有 TimescaleDB 的六分之一，这在 SD 卡上是关键的数字。
+- **一台 低成本 ARM 板、智能插座、几个传感器、装满 Tasmota 和 Zigbee2MQTT 的 MQTT 代理，或工作台上的一台 PLC：** IoT。它的镜像最小（arm 上约 29 MB），而普通 PostgreSQL 的镜像只有 TimescaleDB 的六分之一，这在 SD 卡上是关键的数字。
 - **固定在产线旁的盒子，通过 OPC UA 向 SCADA 供数，或通过 Sparkplug 向上发布，并能扛过上行链路中断：** Edge。
 - **整个站点：每条产线、按计划邮件发送的报表、上报数据的边缘中继、一块屏幕上看多个站点：** Gateway。
 - **只需轮询和转发、没有数据库要维护的盒子：** Relay。参见 [Relay 参考](/zh-hans/relay/reference/)。
@@ -95,7 +95,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 适用于不在集群里的设备。`deploy/quadlet/` 下每个产品目录有五个单元：`hotloop.network`、`hotloop.container`（应用）、`hotloop-db.container`（它的数据库，与其图表运行的镜像和版本相同）、`hotloop-db.volume` 和 `hotloop-data.volume`。安装步骤写在每个 `hotloop.container` 的头部，其余内容见 [Podman Quadlet](/zh-hans/install/quadlet/)。
 
-需要 Podman 5.0 或更高版本。Debian Bookworm 自带 4.3，完全没有 Quadlet，所以 Pi 需要 Debian Trixie 或更新的系统。应用跟随 `:stable`，由 Podman 的自动更新推动，数据库则保持固定：[Quadlet 的 README](/zh-hans/install/auto-update/) 说明了方法和原因。无论怎样安装，都请把数据库放在 USB SSD 上，而不是 SD 卡上。历史每天整天都在写入，SD 卡正是因此损坏的。
+需要 Podman 5.0 或更高版本。Debian Bookworm 自带 4.3，完全没有 Quadlet，所以 低成本 ARM 板 需要 Debian Trixie 或更新的系统。应用跟随 `:stable`，由 Podman 的自动更新推动，数据库则保持固定：[Quadlet 的 README](/zh-hans/install/auto-update/) 说明了方法和原因。无论怎样安装，都请把数据库放在 USB SSD 上，而不是 SD 卡上。历史每天整天都在写入，SD 卡正是因此损坏的。
 
 ## 原地升级到更大的产品
 

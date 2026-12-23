@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 The Relay, since 4.6.0, is a second binary and runs on its own: a poll-and-forward Sparkplug B edge node with no database, no web
-UI, no auth and no write path. It exists to run on a Pi or a small industrial
+UI, no auth and no write path. It exists to run on a low-cost box or a small industrial
 PC at the edge, forwarding everything it reads to a full Gateway running
 somewhere with a real database, over the same Sparkplug B publisher 4.5.0 added.
 
@@ -213,7 +213,7 @@ and nobody remembers to go back to a plant floor and bump it. So the image a
 relay follows is `ghcr.io/hotloop-io/hotloop-relay:stable`, and every
 release moves that tag. What differs is who restarts the relay onto it.
 
-### Quadlet (a Pi or a small industrial PC): it updates itself
+### Quadlet (a low-cost box or a small industrial PC): it updates itself
 
 The unit in [`deploy/quadlet`](/install/quadlet/) follows `:stable`
 and carries the label Podman's auto-update looks for. Turn the timer on once
@@ -510,7 +510,7 @@ invoked from a shell that dies with the session, and no Docker:
   cluster than the Gateway it forwards to. Devices and tags are declared in
   `values.yaml` and rendered into a ConfigMap; the forward queue lives on a
   small PVC (see "Persistence off" below before you turn that off).
-- **`deploy/quadlet`**, a Podman Quadlet unit for a Pi or a small industrial
+- **`deploy/quadlet`**, a Podman Quadlet unit for a low-cost box or a small industrial
   PC that is not part of a k3s cluster at all. Quadlet turns the container
   into a real systemd service: starts on boot, restarts on failure, logs to
   journald, see that directory's own README for install steps.
@@ -522,7 +522,7 @@ Every release publishes both, from 4.16.0 on. The image is
 `ghcr.io/hotloop-io/hotloop-relay`, tagged with the release version (plus
 `major.minor`, `major`, `latest` and `stable`; the Quadlet unit follows
 `stable`, see [Updating a relay](#updating-a-relay)). It's amd64 and arm64, and 32-bit arm
-(arm/v7) from the first release after 4.17.0, because a Pi 3 or a 32-bit Pi OS
+(arm/v7) from the first release after 4.17.0, because a low-cost 32-bit ARM box or a 32-bit Debian
 install is exactly the box a relay ends up on. The chart is in the same Helm
 repository as the Gateway's:
 

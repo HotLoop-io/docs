@@ -354,7 +354,7 @@ COPY files and a manifest that names every column's Postgres type. So moving a p
 one database to another is a backup on the old one and a restore into the new
 one. Nothing else.
 
-- **SQLite to Postgres or TimescaleDB.** The Pi that outgrew its file. Take a
+- **SQLite to Postgres or TimescaleDB.** The box that outgrew its file. Take a
   backup, point `HOTLOOP_DB_*` at the new server (`HOTLOOP_DB_TYPE=postgres`),
   restore. On a TimescaleDB server the history lands in a hypertable.
 - **Postgres or TimescaleDB to SQLite.** A plant going down onto a small box.

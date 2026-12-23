@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Edge는 4.18.10에서 처음 출시되었습니다. 이미지는 amd64, arm64, arm/v7용으로 빌드된 `ghcr.io/hotloop-io/hotloop-edge:4.27.1`이고, 차트는 나머지 제품군과 같은 Helm 저장소에 있는 `hotloop-edge`입니다. 둘 다 로그인 없이 받을 수 있습니다. Docker나 Compose 경로는 없으며, 세션과 함께 사라지는 셸에서 실행한 단순한 `podman run`은 설치가 아닙니다.
 
-클러스터에는 Helm을 씁니다. 클러스터가 없는 산업용 PC나 Pi에는 Podman Quadlet을 씁니다. 데이터베이스는 한 번만 고르면 됩니다. TimescaleDB(기본값), 일반 PostgreSQL, 또는 데이터베이스 컨테이너가 전혀 없는 SQLite 파일입니다.
+클러스터에는 Helm을 씁니다. 클러스터가 없는 산업용 PC나 보드에는 Podman Quadlet을 씁니다. 데이터베이스는 한 번만 고르면 됩니다. TimescaleDB(기본값), 일반 PostgreSQL, 또는 데이터베이스 컨테이너가 전혀 없는 SQLite 파일입니다.
 
 ## Helm
 
@@ -63,7 +63,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-Quadlet은 컨테이너를 진짜 systemd 서비스로 바꿔 줍니다. 아무도 로그인하지 않아도 부팅 때 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. **Podman 5.0 이상**이 필요합니다. Debian Bookworm은 Quadlet이 전혀 없는 4.3을 제공하므로 Pi에는 Trixie 이상이 필요합니다. 데이터베이스 볼륨은 SD 카드가 아니라 USB SSD에 두세요.
+Quadlet은 컨테이너를 진짜 systemd 서비스로 바꿔 줍니다. 아무도 로그인하지 않아도 부팅 때 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. **Podman 5.0 이상**이 필요합니다. Debian Bookworm은 Quadlet이 전혀 없는 4.3을 제공하므로 보드에는 Trixie 이상이 필요합니다. 데이터베이스 볼륨은 SD 카드가 아니라 USB SSD에 두세요.
 
 유닛은 HotLoop 저장소의 `deploy/quadlet/` 아래 `edge/` 디렉터리에 있으며, IoT와 Gateway의 유닛과 이름이 같습니다. 각 파일의 설명은 [Podman Quadlet](/ko/install/quadlet/)에 있습니다.
 
@@ -104,7 +104,7 @@ IoT에서 Edge로, 다시 Gateway로 옮겨도 모든 장치, 태그, 엔티티,
 
 ## 어디까지 실행해 보았나
 
-Edge Quadlet 유닛은 루트 없이 systemd에서 실행해 보았으며, 마이그레이션하고 시작에 실패해 롤백되는 업데이트도 포함합니다. 실제 Pi를 루트 권한 systemd로 실행한 것과 32비트 arm 이미지는 실제 하드웨어에서, 베어메탈로 실행해 보았습니다(2026-11-17).
+Edge Quadlet 유닛은 루트 없이 systemd에서 실행해 보았으며, 마이그레이션하고 시작에 실패해 롤백되는 업데이트도 포함합니다. 실제 보드를 루트 권한 systemd로 실행한 것과 32비트 arm 이미지는 실제 하드웨어에서, 베어메탈로 실행해 보았습니다(2026-11-17).
 
 ## 라이선스
 

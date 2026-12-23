@@ -118,7 +118,7 @@ curl localhost:8081/status
 
 ## Quadlet
 
-클러스터 밖의 Pi나 산업용 PC용입니다. Quadlet은 컨테이너를 진짜 systemd 서비스로 만듭니다. 아무도 로그인하지 않아도 부팅 시 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. 이 유닛은 Podman 4.9.3에서 실행해 보았고, 키는 Podman 5.8.6의 `quadlet` 바이너리로 확인했습니다. Debian Bookworm은 Quadlet이 아예 없는 4.3을 제공하므로 Trixie 이상을 쓰세요.
+클러스터 밖의 보드나 산업용 PC용입니다. Quadlet은 컨테이너를 진짜 systemd 서비스로 만듭니다. 아무도 로그인하지 않아도 부팅 시 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. 이 유닛은 Podman 4.9.3에서 실행해 보았고, 키는 Podman 5.8.6의 `quadlet` 바이너리로 확인했습니다. Debian Bookworm은 Quadlet이 아예 없는 4.3을 제공하므로 Trixie 이상을 쓰세요.
 
 유닛과 그 데이터 볼륨은 HotLoop 저장소의 `deploy/quadlet/`에 `devices.example.json`과 함께 있습니다. 먼저 디렉터리를 만드세요.
 

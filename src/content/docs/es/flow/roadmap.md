@@ -3,7 +3,7 @@ title: "Hoja de ruta de Flow"
 description: "Lo que Flow ofrece hoy, del historial y la reversión a la espera en caliente y FlowLab, y lo que hará después."
 ---
 
-Flow cablea la planta y le deja revisarla como código. Cada despliegue se compara, se prueba y está a un clic de la reversión. Cuando algo sale mal a las 3 de la madrugada, ve exactamente por qué camino fue un mensaje y cómo era en cada salto. Corre en un único binario estático, lo bastante pequeño para una Pi, y lee su `flows.json` actual sin cambios.
+Flow cablea la planta y le deja revisarla como código. Cada despliegue se compara, se prueba y está a un clic de la reversión. Cuando algo sale mal a las 3 de la madrugada, ve exactamente por qué camino fue un mensaje y cómo era en cada salto. Corre en un único binario estático, lo bastante pequeño para una placa, y lee su `flows.json` actual sin cambios.
 
 Todo lo que figura en Disponible hoy está en Flow hoy. Lo siguiente es lo que hará cada elemento cuando llegue.
 
@@ -22,6 +22,6 @@ Todo lo que figura en Disponible hoy está en Flow hoy. Lo siguiente es lo que h
 
 ## Lo siguiente
 
-- **Cifras de placas ARM económicas más pequeñas.** Memoria, tiempo de arranque, rendimiento y escrituras por hora en la tarjeta SD, publicadas junto a los resultados de la Pi 5.
+- **Cifras de placas ARM económicas más pequeñas.** Memoria, tiempo de arranque, rendimiento y escrituras por hora en la tarjeta SD, publicadas junto a los resultados de la placa 5.
 - **Adquisición de datos de NI.** El cliente de adquisición de datos ejecutado contra el servidor de NI y un dispositivo.
-- **Un día en una Pi.** Una ejecución de un día en una Pi, publicada con sus cifras.
+- **Un día en una placa.** Una ejecución de un día en una placa, publicada con sus cifras.

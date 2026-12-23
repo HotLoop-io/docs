@@ -3,7 +3,7 @@ title: "Referanse for Relay"
 description: "Den hodeløse Sparkplug B-noden som spør og videresender: hva den gjør, hver innstilling, køen på disk, flåtekonfigurasjon og hvordan den settes i drift."
 ---
 
-Relay er siden 4.6.0 en egen binærfil som kjører for seg selv: en Sparkplug B-edge-node som spør og videresender, uten database, uten nettgrensesnitt, uten autentisering og uten skrivevei. Den er laget for å kjøre på en Pi eller en liten industri-PC ute ved kanten og videresender alt den leser til en full Gateway som kjører et annet sted med en ekte database, over den samme Sparkplug B-utgiveren som 4.5.0 la til.
+Relay er siden 4.6.0 en egen binærfil som kjører for seg selv: en Sparkplug B-edge-node som spør og videresender, uten database, uten nettgrensesnitt, uten autentisering og uten skrivevei. Den er laget for å kjøre på en ARM-boks eller en liten industri-PC ute ved kanten og videresender alt den leser til en full Gateway som kjører et annet sted med en ekte database, over den samme Sparkplug B-utgiveren som 4.5.0 la til.
 
 Merknaden til 4.5.0 sa det selv: edge-publisering fantes som en funksjon man kunne slå på inne i den fulle Gateway-prosessen, «ennå ikke den frittstående, lettere Relay-utgaven». Dette er den utgaven.
 
@@ -112,7 +112,7 @@ En relay oppdateres ikke av Gateway. Det kan den ikke: Gateway har ingen vei inn
 
 **Regelen er den hver HotLoop-boks følger: følg `:stable`, aldri pin.** En relay pinnet til `4.17.0` er akkurat så gammel som dagen noen installerte den, og ingen husker å gå tilbake til fabrikkgulvet og løfte den. Imaget en relay følger er derfor `ghcr.io/hotloop-io/hotloop-relay:stable`, og hver release flytter den taggen. Det som er forskjellig, er hvem som starter relayen på det.
 
-### Quadlet (en Pi eller en liten industri-PC): den oppdaterer seg selv
+### Quadlet (en ARM-boks eller en liten industri-PC): den oppdaterer seg selv
 
 Enheten i [`deploy/quadlet`](/nb/install/quadlet/) følger `:stable` og bærer etiketten Podmans automatiske oppdatering leter etter. Slå på timeren én gang per boks:
 
@@ -236,11 +236,11 @@ HotLoop er kjørt mot ekte utstyr og ekte servere, og på ekte maskinvare 2026-1
 To støttede veier, begge containere, ingen løs `podman run` kjørt fra et shell som dør med økten, og ingen Docker:
 
 - **`charts/hotloop-relay`**, en k3s-Helm-chart, adskilt fra Gateways egen chart (`charts/hotloop`), fordi en edge relay er en virkelig annerledes artefakt som ofte kjører i en annen, mindre klynge enn Gateway den videresender til. Enheter og tagger deklareres i `values.yaml` og rendres til et ConfigMap; videresendingskøen ligger på en liten PVC (se «Persistence off» nedenfor før du slår den av).
-- **`deploy/quadlet`**, en Podman Quadlet-enhet for en Pi eller en liten industri-PC som slett ikke er en del av en k3s-klynge. Quadlet gjør containeren til en ekte systemd-tjeneste: starter ved oppstart, starter på nytt ved feil, logger til journald; se README-en i den mappen for installasjonstrinn.
+- **`deploy/quadlet`**, en Podman Quadlet-enhet for en ARM-boks eller en liten industri-PC som slett ikke er en del av en k3s-klynge. Quadlet gjør containeren til en ekte systemd-tjeneste: starter ved oppstart, starter på nytt ved feil, logger til journald; se README-en i den mappen for installasjonstrinn.
 
 Begge bruker det samme imaget og de samme miljøvariablene dokumentert ovenfor.
 
-Hver release publiserer begge, fra 4.16.0. Imaget er `ghcr.io/hotloop-io/hotloop-relay`, merket med release-versjonen (pluss `major.minor`, `major`, `latest` og `stable`; Quadlet-enheten følger `stable`, se [Oppdatere en relay](#oppdatere-en-relay)). Det er amd64 og arm64, og 32-bits arm (arm/v7) fra første release etter 4.17.0, fordi en Pi 3 eller en 32-bits Pi OS-installasjon er nettopp boksen en relay ender på. Charten ligger i samme Helm-repo som Gateways:
+Hver release publiserer begge, fra 4.16.0. Imaget er `ghcr.io/hotloop-io/hotloop-relay`, merket med release-versjonen (pluss `major.minor`, `major`, `latest` og `stable`; Quadlet-enheten følger `stable`, se [Oppdatere en relay](#oppdatere-en-relay)). Det er amd64 og arm64, og 32-bits arm (arm/v7) fra første release etter 4.17.0, fordi en ARM-boks eller en 32-bits Debian-installasjon er nettopp boksen en relay ender på. Charten ligger i samme Helm-repo som Gateways:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

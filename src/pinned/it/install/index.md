@@ -12,7 +12,7 @@ Ci sono due modi per far girare davvero un prodotto HotLoop: Helm su k3s o su qu
 | Hai | Usa | Pagina |
 |---|---|---|
 | Un cluster k3s o Kubernetes | Helm | [k3s e Helm](/it/install/helm/) |
-| Un Pi, un NUC o un piccolo PC industriale, senza cluster | Podman Quadlet | [Podman Quadlet](/it/install/quadlet/) |
+| Un scheda, un NUC o un piccolo PC industriale, senza cluster | Podman Quadlet | [Podman Quadlet](/it/install/quadlet/) |
 | L'uno o l'altro, e vuoi sapere come si comportano gli aggiornamenti | | [Aggiornamenti sicuri](/it/install/auto-update/) |
 
 ## Cosa puoi installare oggi
@@ -28,7 +28,7 @@ Ci sono due modi per far girare davvero un prodotto HotLoop: Helm su k3s o su qu
 | [HotLoop for CODESYS](/it/codesys/overview/) | {{codesys}} | Sì, oppure l'App Store di EmberCORE | No | [Installa HotLoop for CODESYS](/it/codesys/install/) |
 | [HotLoop Transmitter](/it/transmitter/overview/) | 1.3.0 | No, è una libreria CODESYS | No, è una libreria CODESYS | [Installa Transmitter](/it/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway e Relay escono da un solo tag, in blocco, quindi condividono un numero di versione. Flow, Cascade, HotLoop for CODESYS e Transmitter hanno il proprio. Le unità Quadlet di IoT, Edge e Gateway richiedono Podman 5.0 o successivo, e quella del relay è stata eseguita su Podman 4.9.3. Debian Bookworm include la 4.3, che non ha affatto Quadlet, quindi un Pi richiede Trixie o successivo.
+HotLoop IoT, Edge, Gateway e Relay escono da un solo tag, in blocco, quindi condividono un numero di versione. Flow, Cascade, HotLoop for CODESYS e Transmitter hanno il proprio. Le unità Quadlet di IoT, Edge e Gateway richiedono Podman 5.0 o successivo, e quella del relay è stata eseguita su Podman 4.9.3. Debian Bookworm include la 4.3, che non ha affatto Quadlet, quindi una scheda richiede Trixie o successivo.
 
 ## Installare dall'App Store di EmberNet
 
@@ -76,6 +76,6 @@ La documentazione di EmberNet segue la stessa installazione pagina per pagina: [
 ## Prima di metterne uno in uno stabilimento reale
 
 - Leggi [il varco di scrittura](/it/gateway/write-gate/). È uguale in ogni prodotto, ed è il motivo per cui nulla muove una macchina che non hai armato.
-- Metti il database su un SSD USB e non sulla scheda SD, se è un Pi. Lo storico scrive tutto il giorno, ogni giorno, e le schede SD muoiono proprio per questo.
+- Metti il database su un SSD USB e non sulla scheda SD, se è una scheda. Lo storico scrive tutto il giorno, ogni giorno, e le schede SD muoiono proprio per questo.
 - Fai il backup della chiave delle password dei dispositivi. Non è nel database e non è in un backup, quindi fa parte dei tuoi dati. [Backup](/it/iot/backup/) spiega come.
 - Fai un backup prima di far salire un sito a un altro prodotto o di aggiornare tra due rilasci, e copialo fuori dal dispositivo.

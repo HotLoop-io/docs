@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop IoT는 4.18.10에서 처음 출시되었습니다. 이미지는 amd64, arm64, arm/v7용으로 빌드된 `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`이고, 차트는 나머지 제품군과 같은 Helm 저장소에 있는 `hotloop-iot`입니다. 둘 다 로그인 없이 받을 수 있습니다. Docker나 Compose 경로는 없으며, 세션과 함께 사라지는 셸에서 실행한 단순한 `podman run`은 설치가 아닙니다.
 
-방법은 두 가지입니다. 클러스터에는 Helm을 씁니다. 클러스터가 없는 Pi, NUC, 작은 산업용 PC에는 Podman Quadlet을 씁니다. 어느 쪽이든 데이터베이스는 한 번만 고르면 됩니다. PostgreSQL 17(기본값) 또는 데이터베이스 컨테이너가 전혀 없는 SQLite 파일입니다.
+방법은 두 가지입니다. 클러스터에는 Helm을 씁니다. 클러스터가 없는 보드, NUC, 작은 산업용 PC에는 Podman Quadlet을 씁니다. 어느 쪽이든 데이터베이스는 한 번만 고르면 됩니다. PostgreSQL 17(기본값) 또는 데이터베이스 컨테이너가 전혀 없는 SQLite 파일입니다.
 
 ## Helm
 
@@ -62,7 +62,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 | `publicUrl` | 비어 있음 | 공장 Wi-Fi의 휴대폰이 HotLoop에 접속하는 주소입니다. 없으면 알림에 돌아올 링크가 없고 ntfy에 확인 버튼이 생기지 않습니다. |
 | `safety.allowWrites` | `false` | 마스터 스위치입니다. 꺼져 있으면 어디서도 기계에 쓰지 않습니다. |
 | `safety.allowMcpWrites` | `true` | 에이전트가 같은 게이트를 통해 쓸 수 있게 하며 4.19.4부터 켜져 있습니다. 마스터 스위치를 따릅니다. `safety.allowWrites`가 꺼져 있으면 에이전트를 포함해 아무것도 쓰지 않습니다. `false`로 두면 에이전트는 공장 전체를 읽을 수는 있어도 쓰지는 못합니다. |
-| `historian.retentionDays` | `30` | 이력을 보관하는 일수입니다. Pi의 디스크는 작아서 Gateway와 Edge는 90일을 보관합니다. |
+| `historian.retentionDays` | `30` | 이력을 보관하는 일수입니다. 보드의 디스크는 작아서 Gateway와 Edge는 90일을 보관합니다. |
 | `logbook.retentionDays` | `90` | [로그북](/ko/iot/logbook/)이 보관하는 엔티티 상태 변화의 일수입니다. |
 | `database.postgresql.persistence.size` | `10Gi` | 이력이 저장되는 곳입니다. 태그 수와 위의 보관 기간에 맞춰 크기를 정하세요. |
 | `secretKey.existingSecret` | 비어 있음 | 직접 관리하며 장치 비밀번호 키를 담은 Secret입니다. 안정적인 키를 생성할 수 없는 `helm template`으로 차트를 렌더링한다면 설정하세요. |
@@ -71,7 +71,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-클러스터에 있지 않은 박스용입니다. Quadlet은 컨테이너를 진짜 systemd 서비스로 바꿔 줍니다. 아무도 로그인하지 않아도 부팅 때 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. **Podman 5.0 이상**이 필요합니다. Debian Bookworm은 Quadlet이 전혀 없는 4.3을 제공하므로 Pi에는 Trixie 이상이 필요합니다. 이력은 하루 종일 기록되고 SD 카드는 바로 그 때문에 죽으므로, 데이터베이스 볼륨은 SD 카드가 아니라 USB SSD에 두세요.
+클러스터에 있지 않은 박스용입니다. Quadlet은 컨테이너를 진짜 systemd 서비스로 바꿔 줍니다. 아무도 로그인하지 않아도 부팅 때 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. **Podman 5.0 이상**이 필요합니다. Debian Bookworm은 Quadlet이 전혀 없는 4.3을 제공하므로 보드에는 Trixie 이상이 필요합니다. 이력은 하루 종일 기록되고 SD 카드는 바로 그 때문에 죽으므로, 데이터베이스 볼륨은 SD 카드가 아니라 USB SSD에 두세요.
 
 유닛은 HotLoop 저장소의 `deploy/quadlet/` 아래 `iot/` 디렉터리에 있습니다. 각 파일이 무엇인지는 [Podman Quadlet](/ko/install/quadlet/)에 설명되어 있습니다. PostgreSQL용 짧은 버전은 이렇습니다.
 
@@ -110,7 +110,7 @@ IoT에서 Edge로, 다시 Gateway로 옮겨도 모든 장치, 태그, 엔티티,
 
 ## 어디까지 실행해 보았나
 
-IoT의 SQLite와 PostgreSQL Quadlet 유닛은 커밋된 파일로 루트 없이 systemd에서 실행해 보았고, 실제 Pi를 루트 권한 systemd로 실행한 것과 32비트 arm 이미지는 실제 하드웨어에서, 베어메탈로 실행해 보았습니다(2026-11-17).
+IoT의 SQLite와 PostgreSQL Quadlet 유닛은 커밋된 파일로 루트 없이 systemd에서 실행해 보았고, 실제 보드를 루트 권한 systemd로 실행한 것과 32비트 arm 이미지는 실제 하드웨어에서, 베어메탈로 실행해 보았습니다(2026-11-17).
 
 ## 라이선스
 

@@ -3,7 +3,7 @@ title: "Relay リファレンス"
 description: "ポーリングして転送するヘッドレスの Sparkplug B ノード。できること、すべての設定、ディスクに置くキュー、フリート設定、デプロイ方法を説明します。"
 ---
 
-Relay は 4.6.0 から独立して動く 2 つ目のバイナリです。データベース、Web UI、認証、書き込み経路を持たない、ポーリングして転送する Sparkplug B エッジノードです。Pi やエッジの小型産業用 PC で動かすためのもので、読み取ったものをすべて、4.5.0 で追加されたのと同じ Sparkplug B パブリッシャーを通して、実際のデータベースがある場所で動く完全な Gateway に転送します。
+Relay は 4.6.0 から独立して動く 2 つ目のバイナリです。データベース、Web UI、認証、書き込み経路を持たない、ポーリングして転送する Sparkplug B エッジノードです。ボード やエッジの小型産業用 PC で動かすためのもので、読み取ったものをすべて、4.5.0 で追加されたのと同じ Sparkplug B パブリッシャーを通して、実際のデータベースがある場所で動く完全な Gateway に転送します。
 
 4.5.0 のリリースノートにもはっきり書かれていました。Edge Publish は完全な Gateway プロセスの中でオンにできる機能として存在し、「単体で動くより軽量な Relay エディションはまだありません」とありました。これがそのエディションです。
 
@@ -112,7 +112,7 @@ Relay は Gateway では更新されません。できないのです。Gateway 
 
 **ルールは、すべての HotLoop マシンが従うものと同じです。`:stable` を追い、固定しません。** `4.17.0` に固定された Relay は、誰かが導入した日と同じ古さのままで、工場の現場まで戻って更新する人はいません。そのため Relay が追うイメージは `ghcr.io/hotloop-io/hotloop-relay:stable` で、リリースのたびにこのタグが動きます。違うのは、誰が Relay を再起動してそこに乗せるかです。
 
-### Quadlet(Pi または小型産業用 PC): 自分で更新します
+### Quadlet(ボード または小型産業用 PC): 自分で更新します
 
 [`deploy/quadlet`](/ja/install/quadlet/) のユニットは `:stable` を追い、Podman の自動更新が探すラベルを持っています。マシンごとに一度、タイマーをオンにします。
 
@@ -236,11 +236,11 @@ HotLoop は実際の機器と実際のサーバーに対して実行しており
 サポートされる経路は 2 つで、どちらもコンテナです。セッションとともに終了するシェルから実行する素の `podman run` はなく、Docker もありません。
 
 - **`charts/hotloop-relay`**、Gateway 自身のチャート(`charts/hotloop`)とは別の k3s Helm チャートです。Relay は、転送先の Gateway より小さな別のクラスターで動くことも多い、本質的に別の成果物だからです。デバイスとタグは `values.yaml` に宣言され、ConfigMap として生成されます。転送キューは小さな PVC に置かれます(オフにする前に、下の「永続化をオフにした場合」を参照してください)。
-- **`deploy/quadlet`**、k3s クラスターにまったく属さない Pi や小型産業用 PC のための Podman Quadlet ユニットです。Quadlet はコンテナを本物の systemd サービスにして、起動時に開始し、失敗時に再起動し、journald にログを出します。導入手順はそのディレクトリの README を参照してください。
+- **`deploy/quadlet`**、k3s クラスターにまったく属さない ボード や小型産業用 PC のための Podman Quadlet ユニットです。Quadlet はコンテナを本物の systemd サービスにして、起動時に開始し、失敗時に再起動し、journald にログを出します。導入手順はそのディレクトリの README を参照してください。
 
 どちらも同じイメージと、上に記載した同じ環境変数を使います。
 
-すべてのリリースは、4.16.0 以降、両方を公開します。イメージは `ghcr.io/hotloop-io/hotloop-relay` で、リリースバージョンのタグが付きます(さらに `major.minor`、`major`、`latest`、`stable`。Quadlet ユニットは `stable` を追います。[Relay の更新](#relay-の更新)を参照)。amd64 と arm64 に対応し、4.17.0 の次のリリースからは 32 ビット arm(arm/v7)にも対応します。Pi 3 や 32 ビットの Pi OS 環境が、まさに Relay の置かれるマシンだからです。チャートは Gateway のチャートと同じ Helm リポジトリにあります。
+すべてのリリースは、4.16.0 以降、両方を公開します。イメージは `ghcr.io/hotloop-io/hotloop-relay` で、リリースバージョンのタグが付きます(さらに `major.minor`、`major`、`latest`、`stable`。Quadlet ユニットは `stable` を追います。[Relay の更新](#relay-の更新)を参照)。amd64 と arm64 に対応し、4.17.0 の次のリリースからは 32 ビット arm(arm/v7)にも対応します。ボード や 32 ビットの Debian 環境が、まさに Relay の置かれるマシンだからです。チャートは Gateway のチャートと同じ Helm リポジトリにあります。
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

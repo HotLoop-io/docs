@@ -11,7 +11,7 @@ Denne siden dekker også noen ting som er nyere enn HotLoop Flow 2.18.5, den sis
 
 **Koble anlegget. Se det over som kode.**
 
-HotLoop Flow er en visuell flytmotor for fabrikkgulvet, skrevet i Go. Du kobler sensorer, brokere, PLS-er og databaser sammen på et lerret, og den kjører koblingene i én statisk binær som er liten nok for en Pi, med en planlegger som ikke faller sammen når en sensor begynner å snakke raskere enn det som leser den.
+HotLoop Flow er en visuell flytmotor for fabrikkgulvet, skrevet i Go. Du kobler sensorer, brokere, PLS-er og databaser sammen på et lerret, og den kjører koblingene i én statisk binær som er liten nok for en ARM-boks, med en planlegger som ikke faller sammen når en sensor begynner å snakke raskere enn det som leser den.
 
 ## Node-RED-alternativer og LabVIEW-alternativer
 
@@ -72,7 +72,7 @@ Samme flyt og samme kommandoer, 2026-10-22, på en rimelig ARM-boks (8 GB, fire 
 | Motor, kjede med fem noder, uten I/O | **7.74 til 8.15 µs per melding**, 4.0 KB allokert |
 | HTTP, samme kommando holdt i 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-Den siste raden er den ærlige for en maskin som holder seg belastet. Kortet nådde den myke temperaturgrensen på under et minutt, strupet fra omtrent to minutter og ble liggende på 83 til 86 C med klokken på 1.5 til 1.7 GHz resten av tiden. [Referansetestsiden](/nb/flow/benchmarks/#resultater-på-en-rimelig-arm-boks) har hele kjøringen på Pi-en.
+Den siste raden er den ærlige for en maskin som holder seg belastet. Kortet nådde den myke temperaturgrensen på under et minutt, strupet fra omtrent to minutter og ble liggende på 83 til 86 C med klokken på 1.5 til 1.7 GHz resten av tiden. [Referansetestsiden](/nb/flow/benchmarks/#resultater-på-en-rimelig-arm-boks) har hele kjøringen på boksen.
 
 [Referansetestsiden](/nb/flow/benchmarks/) har metoden og forbeholdene.
 

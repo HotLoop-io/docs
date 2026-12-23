@@ -146,7 +146,7 @@ Restore it with HotLoop <its version> or a later release
 
 백업은 어떤 데이터베이스가 만들었든 같은 것입니다. PostgreSQL의 바이너리 COPY 파일과 각 열의 Postgres 타입을 명시한 매니페스트이기 때문입니다. 그래서 공장을 한 데이터베이스에서 다른 데이터베이스로 옮기는 일은 이전 데이터베이스에서 백업하고 새 데이터베이스에 복원하는 것이 전부입니다.
 
-- **SQLite에서 Postgres 또는 TimescaleDB로.** 파일 한계를 넘어선 Pi입니다. 백업하고, `HOTLOOP_DB_*`를 새 서버로 지정하고(`HOTLOOP_DB_TYPE=postgres`), 복원하세요. TimescaleDB 서버에서는 이력이 hypertable에 들어갑니다.
+- **SQLite에서 Postgres 또는 TimescaleDB로.** 파일 한계를 넘어선 보드입니다. 백업하고, `HOTLOOP_DB_*`를 새 서버로 지정하고(`HOTLOOP_DB_TYPE=postgres`), 복원하세요. TimescaleDB 서버에서는 이력이 hypertable에 들어갑니다.
 - **Postgres 또는 TimescaleDB에서 SQLite로.** 작은 기기로 규모를 줄이는 공장입니다. 반대 방향도 같으며 `HOTLOOP_DB_TYPE=sqlite`를 씁니다.
 - **일반 Postgres에서 TimescaleDB로, 그리고 반대로.** 히스토리 모드는 한 번 정해지면 유지되므로, Gateway를 IoT 기기의 일반 Postgres에 연결하면 파티션이 유지됩니다. hypertable을 얻으려면 새 TimescaleDB에 복원하세요. 반대 방향에서는 파티션을 얻습니다.
 

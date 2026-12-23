@@ -146,7 +146,7 @@ La primera copia que haga esta versión lo registra todo, así que la alternativ
 
 Una copia es lo mismo con independencia de la base de datos que la hizo: archivos COPY binarios de PostgreSQL y un manifiesto que nombra el tipo de Postgres de cada columna. Por eso pasar una planta de una base de datos a otra es una copia en la antigua y una restauración en la nueva. Nada más.
 
-- **De SQLite a Postgres o TimescaleDB.** La Pi que se quedó pequeña con su archivo. Haga una copia, apunte `HOTLOOP_DB_*` al nuevo servidor (`HOTLOOP_DB_TYPE=postgres`) y restaure. En un servidor TimescaleDB el historial cae en una hypertable.
+- **De SQLite a Postgres o TimescaleDB.** La placa que se quedó pequeña con su archivo. Haga una copia, apunte `HOTLOOP_DB_*` al nuevo servidor (`HOTLOOP_DB_TYPE=postgres`) y restaure. En un servidor TimescaleDB el historial cae en una hypertable.
 - **De Postgres o TimescaleDB a SQLite.** Una planta que se reduce a un equipo pequeño. Lo mismo en sentido contrario, con `HOTLOOP_DB_TYPE=sqlite`.
 - **De Postgres normal a TimescaleDB, y viceversa.** El modo de historial es persistente, así que apuntar un Gateway al Postgres normal de una caja IoT mantiene sus particiones. Para obtener una hypertable, restaure en un TimescaleDB nuevo. Al revés se obtienen particiones.
 

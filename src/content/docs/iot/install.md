@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop IoT first shipped in 4.18.10. The image is `ghcr.io/hotloop-io/hotloop-iot:4.27.1`, built for amd64, arm64 and arm/v7, and the chart is `hotloop-iot` in the same Helm repository as the rest of the lineup. Both pull with no login. There is no Docker or Compose path, and a bare `podman run` from a shell that dies with the session isn't an install.
 
-Two ways in. A cluster gets Helm. A Pi, a NUC, or a small industrial PC with no cluster gets Podman Quadlet. Either way the database is a choice you make once: PostgreSQL 17 (the default), or a SQLite file with no database container at all.
+Two ways in. A cluster gets Helm. A low-cost box, a NUC, or a small industrial PC with no cluster gets Podman Quadlet. Either way the database is a choice you make once: PostgreSQL 17 (the default), or a SQLite file with no database container at all.
 
 ## Helm
 
@@ -64,7 +64,7 @@ Put these in a values file and install with `-f`.
 | `publicUrl` | empty | The address a phone on the plant Wi-Fi reaches HotLoop at. Without it, notifications have no link back and ntfy gets no Acknowledge button. |
 | `safety.allowWrites` | `false` | The master switch. Off, nothing writes to a machine, from anywhere. |
 | `safety.allowMcpWrites` | `true` | Lets agents write through the same gate, on since 4.19.4. It follows the master switch: with `safety.allowWrites` off, nothing writes, agents included. Set it `false` and agents can still read the whole plant and never write. |
-| `historian.retentionDays` | `30` | Days of history kept. The Gateway and Edge keep 90, because a Pi's disk is small. |
+| `historian.retentionDays` | `30` | Days of history kept. The Gateway and Edge keep 90, because a low-cost box's disk is small. |
 | `logbook.retentionDays` | `90` | Days of entity state changes the [logbook](/iot/logbook/) keeps. |
 | `database.postgresql.persistence.size` | `10Gi` | Your history lives here. Size it for your tag count and the retention above. |
 | `secretKey.existingSecret` | empty | A Secret you manage holding the device password key. Set it if you render the chart with `helm template`, which can't generate a stable key. |
@@ -73,7 +73,7 @@ Put these in a values file and install with `-f`.
 
 ## Podman Quadlet
 
-For a box that isn't in a cluster. Quadlet turns the containers into real systemd services: they start on boot with nobody logged in, restart when they die, and log to the journal. It needs **Podman 5.0 or newer**. Debian Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer. Put the database volume on a USB SSD and not the SD card, because history writes all day and SD cards die of exactly that.
+For a box that isn't in a cluster. Quadlet turns the containers into real systemd services: they start on boot with nobody logged in, restart when they die, and log to the journal. It needs **Podman 5.0 or newer**. Debian Bookworm ships 4.3, which has no Quadlet at all, so a low-cost box wants Trixie or newer. Put the database volume on a USB SSD and not the SD card, because history writes all day and SD cards die of exactly that.
 
 The units are in the `iot/` directory of the HotLoop repository, under `deploy/quadlet/`. [Podman Quadlet](/install/quadlet/) explains what each file is. The short version for PostgreSQL:
 
@@ -112,7 +112,7 @@ IoT to Edge to the Gateway keeps every device, tag, entity, automation, alarm, u
 
 ## How far it has been run
 
-IoT's SQLite and PostgreSQL Quadlet units have been run under systemd, rootless, from the committed files, and a real Pi under systemd as root and the 32-bit arm images have been run on real hardware, on bare metal (2026-11-17).
+IoT's SQLite and PostgreSQL Quadlet units have been run under systemd, rootless, from the committed files, and a real low-cost box under systemd as root and the 32-bit arm images have been run on real hardware, on bare metal (2026-11-17).
 
 ## License
 

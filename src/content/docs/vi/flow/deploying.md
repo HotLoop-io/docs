@@ -13,7 +13,7 @@ Ba cách vào, đều dùng cùng một image, `ghcr.io/hotloop-io/hotloop-flow`
 
 | Bạn có | Dùng |
 |---|---|
-| Một cluster Kubernetes, kể cả k3s trên Pi | [Helm](#kubernetes) |
+| Một cluster Kubernetes, kể cả k3s trên bo mạch | [Helm](#kubernetes) |
 | Một máy Linux chạy systemd | [Podman với Quadlet](#podman-với-quadlet) |
 | Mười phút và sự tò mò | [`podman run`](#podman-run) |
 

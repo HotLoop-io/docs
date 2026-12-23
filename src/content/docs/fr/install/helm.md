@@ -240,7 +240,7 @@ La base de données est un réglage, pas une image. Chaque produit fonctionne su
 | `HOTLOOP_DB_TYPE` | `postgres` | `postgres` ou `sqlite`. TimescaleDB est `postgres` avec l'extension sur le serveur |
 | `HOTLOOP_DB_PATH` | `/data/hotloop.db` | Le fichier SQLite. Seul SQLite le lit |
 
-SQLite est la version pure Go (`modernc.org/sqlite`), compilée dans chaque image : pas de second conteneur, pas d'image Postgres de 300 Mo sur une carte SD, et les builds arm restent statiques. Mettez le fichier sur un volume qui survit au conteneur, et sur un Pi mettez ce volume sur un SSD USB. Un historien qui écrit toute la journée sur une carte SD, c'est le moyen d'acheter beaucoup de cartes SD.
+SQLite est la version pure Go (`modernc.org/sqlite`), compilée dans chaque image : pas de second conteneur, pas d'image Postgres de 300 Mo sur une carte SD, et les builds arm restent statiques. Mettez le fichier sur un volume qui survit au conteneur, et sur un boîtier mettez ce volume sur un SSD USB. Un historien qui écrit toute la journée sur une carte SD, c'est le moyen d'acheter beaucoup de cartes SD.
 
 Ce qui est identique : chaque table, chaque colonne, chaque fonctionnalité. Ce qui diffère :
 

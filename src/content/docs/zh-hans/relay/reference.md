@@ -3,7 +3,7 @@ title: "Relay 参考"
 description: "无界面的 Sparkplug B 轮询转发节点：它做什么、每一项设置、磁盘队列、设备群配置以及如何部署。"
 ---
 
-Relay 自 4.6.0 起是第二个二进制文件，独立运行：一个轮询并转发的 Sparkplug B 边缘节点，没有数据库、没有网页界面、没有认证，也没有写入路径。它用来运行在 Pi 或边缘的小型工业 PC 上，把读到的一切，通过 4.5.0 加入的同一个 Sparkplug B 发布器，转发给运行在别处、带真正数据库的完整 Gateway。
+Relay 自 4.6.0 起是第二个二进制文件，独立运行：一个轮询并转发的 Sparkplug B 边缘节点，没有数据库、没有网页界面、没有认证，也没有写入路径。它用来运行在 低成本 ARM 板 或边缘的小型工业 PC 上，把读到的一切，通过 4.5.0 加入的同一个 Sparkplug B 发布器，转发给运行在别处、带真正数据库的完整 Gateway。
 
 4.5.0 自己的说明就直接讲过：Edge Publish 是一项可以在完整 Gateway 进程内打开的功能，“还不是独立的、更轻量的 Relay 版本”。这就是那个版本。
 
@@ -112,7 +112,7 @@ Relay 不是由 Gateway 更新的。也做不到：Gateway 没有办法进入那
 
 **规则与每一台 HotLoop 机器所遵循的相同：跟随 `:stable`，绝不固定版本。** 固定在 `4.17.0` 的 Relay，只会和安装它的那天一样旧，没有人会记得回到工厂现场去升级它。所以 Relay 跟随的镜像是 `ghcr.io/hotloop-io/hotloop-relay:stable`，每次发布都会移动这个标签。不同之处在于，由谁来重启 Relay 让它换到这个镜像上。
 
-### Quadlet（Pi 或小型工业 PC）：它自己更新
+### Quadlet（低成本 ARM 板 或小型工业 PC）：它自己更新
 
 [`deploy/quadlet`](/zh-hans/install/quadlet/) 中的单元跟随 `:stable`，并带有 Podman 自动更新所查找的标签。每台机器只需打开一次定时器：
 
@@ -236,11 +236,11 @@ HotLoop 已经在真实设备和真实服务器上运行过，并于 2026-11-17 
 两种受支持的方式，都是容器，没有从随会话一起消亡的 shell 里直接运行的 `podman run`，也没有 Docker：
 
 - **`charts/hotloop-relay`**，一个 k3s Helm 图表，与 Gateway 自己的图表（`charts/hotloop`）分开，因为 Relay 确实是另一种制品，常常运行在与它所转发的 Gateway 不同的、更小的集群里。设备和变量在 `values.yaml` 中声明并渲染成 ConfigMap；转发队列位于一个小的 PVC 上（关闭它之前，请看下文“关闭持久化”）。
-- **`deploy/quadlet`**，一个 Podman Quadlet 单元，适用于完全不属于 k3s 集群的 Pi 或小型工业 PC。Quadlet 把容器变成真正的 systemd 服务：开机启动，失败时重启，日志写入 journald；安装步骤请看该目录自己的 README。
+- **`deploy/quadlet`**，一个 Podman Quadlet 单元，适用于完全不属于 k3s 集群的 低成本 ARM 板 或小型工业 PC。Quadlet 把容器变成真正的 systemd 服务：开机启动，失败时重启，日志写入 journald；安装步骤请看该目录自己的 README。
 
 两者使用同一个镜像和上面记录的同一组环境变量。
 
-自 4.16.0 起，每个版本都会同时发布这两者。镜像是 `ghcr.io/hotloop-io/hotloop-relay`，以发布版本号作标签（另有 `major.minor`、`major`、`latest` 和 `stable`；Quadlet 单元跟随 `stable`，见[更新 Relay](#更新-relay)）。它支持 amd64 和 arm64，并从 4.17.0 之后的第一个版本起支持 32 位 arm（arm/v7），因为 Pi 3 或 32 位 Pi OS 安装，正是 Relay 最终落脚的那种机器。图表与 Gateway 的图表在同一个 Helm 仓库中：
+自 4.16.0 起，每个版本都会同时发布这两者。镜像是 `ghcr.io/hotloop-io/hotloop-relay`，以发布版本号作标签（另有 `major.minor`、`major`、`latest` 和 `stable`；Quadlet 单元跟随 `stable`，见[更新 Relay](#更新-relay)）。它支持 amd64 和 arm64，并从 4.17.0 之后的第一个版本起支持 32 位 arm（arm/v7），因为 低成本 ARM 板 3 或 32 位 Debian 安装，正是 Relay 最终落脚的那种机器。图表与 Gateway 的图表在同一个 Helm 仓库中：
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

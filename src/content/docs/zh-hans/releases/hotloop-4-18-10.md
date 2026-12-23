@@ -20,7 +20,7 @@ HotLoop 不再只是一个镜像的版本。IoT、Edge、Gateway 和 Relay 都�
 - **四个产品,四个镜像,四个 chart,一个标签。** `hotloop-iot` 和 `hotloop-edge` 在 ghcr.io 和 chart 仓库里是新的。Gateway 仍使用 `ghcr.io/hotloop-io/hotloop` 和 chart `hotloop`,所以正在运行它的人什么都不用改。产品是一次构建,不是一个设置:IoT 镜像里的 OPC UA 服务器不是被关掉了,而是根本不在里面。参见[产品页面](/zh-hans/products/)。
 - **MQTT 发现。** 把 ESPHome、Zigbee2MQTT、Tasmota 或 Shelly 指向 broker,它就会出现,并且已经在读数。在管理员接受它并手动启用每个点之前,它不能下达任何命令。网络发现(mDNS、SSDP、DHCP)只监听,除非你列出一个要探测的网络,否则不会发送任何东西。
 - **Historian 目标。** HotLoop 保存的每个读数也会写入工厂自己的 PostgreSQL、TimescaleDB、SQL Server、InfluxDB 或 MySQL/MariaDB,行相同,质量相同。
-- **数据库是一个设置。** 每个产品可以选 SQLite、PostgreSQL 或 TimescaleDB,用的是同一个二进制。Pi 不需要 300 MB 的数据库镜像。
+- **数据库是一个设置。** 每个产品可以选 SQLite、PostgreSQL 或 TimescaleDB,用的是同一个二进制。低成本 ARM 板 不需要 300 MB 的数据库镜像。
 - **WAN 断了,Edge 也让工厂继续运转**,它的存储转发队列能撑过糟糕的情况:停机期间启动、没有复位就断掉的链路、必须追上工厂速度的回放。
 - **每个设备盒都跟随 `:stable` 并自行更新**,无法启动的版本会回滚。迁移只增不减,应用会拒绝在比自己领先两个版本的 schema 上启动,所以这种回滚总是安全的。
 - **Relay** 可以即时应用推送的配置,不用重启,也不会丢失 Sparkplug 会话,并像 Gateway 一样发现 broker 上的设备。

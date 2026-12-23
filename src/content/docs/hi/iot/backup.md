@@ -146,7 +146,7 @@ Restore it with HotLoop <its version> or a later release
 
 बैकअप एक ही चीज़ है चाहे उसे किसी भी डेटाबेस ने लिया हो: PostgreSQL की बाइनरी COPY फ़ाइलें और एक मैनिफ़ेस्ट जो हर कॉलम का Postgres प्रकार बताता है। इसलिए किसी प्लांट को एक डेटाबेस से दूसरे में ले जाना पुराने पर बैकअप और नए में रिस्टोर है। और कुछ नहीं।
 
-- **SQLite से Postgres या TimescaleDB।** वह Pi जो अपनी फ़ाइल से बड़ा हो गया। बैकअप लें, `HOTLOOP_DB_*` को नए सर्वर की ओर करें (`HOTLOOP_DB_TYPE=postgres`), रिस्टोर करें। TimescaleDB सर्वर पर इतिहास एक hypertable में जाता है।
+- **SQLite से Postgres या TimescaleDB।** वह ARM बोर्ड जो अपनी फ़ाइल से बड़ा हो गया। बैकअप लें, `HOTLOOP_DB_*` को नए सर्वर की ओर करें (`HOTLOOP_DB_TYPE=postgres`), रिस्टोर करें। TimescaleDB सर्वर पर इतिहास एक hypertable में जाता है।
 - **Postgres या TimescaleDB से SQLite।** छोटे बॉक्स पर उतरता प्लांट। दूसरी दिशा में वही, `HOTLOOP_DB_TYPE=sqlite` के साथ।
 - **सादा Postgres से TimescaleDB, और वापस।** हिस्ट्री मोड स्थायी होता है, इसलिए Gateway को IoT बॉक्स के सादे Postgres की ओर करने पर उसके पार्टिशन बने रहते हैं। hypertable पाने के लिए ताज़ा TimescaleDB में रिस्टोर करें। दूसरी दिशा में आपको पार्टिशन मिलते हैं।
 

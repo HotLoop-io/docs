@@ -146,7 +146,7 @@ Bản sao lưu đầu tiên mà bản phát hành này tạo ghi lại mọi th�
 
 Bản sao lưu là một thứ giống nhau dù cơ sở dữ liệu nào tạo ra nó: các tệp COPY nhị phân của PostgreSQL và một manifest nêu kiểu Postgres của từng cột. Vì vậy chuyển một nhà máy từ cơ sở dữ liệu này sang cơ sở dữ liệu khác là một bản sao lưu trên cái cũ và một lần khôi phục vào cái mới. Không có gì khác.
 
-- **SQLite sang Postgres hoặc TimescaleDB.** Chiếc Pi đã vượt quá cái tệp của nó. Tạo bản sao lưu, trỏ `HOTLOOP_DB_*` tới máy chủ mới (`HOTLOOP_DB_TYPE=postgres`), khôi phục. Trên máy chủ TimescaleDB, lịch sử rơi vào một hypertable.
+- **SQLite sang Postgres hoặc TimescaleDB.** Chiếc bo mạch đã vượt quá cái tệp của nó. Tạo bản sao lưu, trỏ `HOTLOOP_DB_*` tới máy chủ mới (`HOTLOOP_DB_TYPE=postgres`), khôi phục. Trên máy chủ TimescaleDB, lịch sử rơi vào một hypertable.
 - **Postgres hoặc TimescaleDB sang SQLite.** Nhà máy thu nhỏ xuống một thiết bị nhỏ. Làm ngược lại tương tự, với `HOTLOOP_DB_TYPE=sqlite`.
 - **Postgres thường sang TimescaleDB, và ngược lại.** Chế độ lịch sử là cố định, nên trỏ một Gateway tới Postgres thường của một thiết bị IoT sẽ giữ nguyên các phân vùng. Để có hypertable, hãy khôi phục vào một TimescaleDB mới. Theo chiều ngược lại bạn nhận được các phân vùng.
 

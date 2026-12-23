@@ -240,7 +240,7 @@ database:
 | `HOTLOOP_DB_TYPE` | `postgres` | `postgres` または `sqlite`。TimescaleDB は、サーバーに拡張機能がある `postgres` です |
 | `HOTLOOP_DB_PATH` | `/data/hotloop.db` | SQLite のファイルです。SQLite だけが読みます |
 
-SQLite は純粋な Go 版(`modernc.org/sqlite`)で、すべてのイメージにコンパイルされているため、2 つ目のコンテナーも、SD カード上の 300 MB の Postgres イメージも要らず、arm のビルドは静的なままです。ファイルはコンテナーより長く残るボリュームに置き、Pi ではそのボリュームを USB SSD に置いてください。ヒストリアンが一日中 SD カードに書き込むのは、SD カードをたくさん買うための方法です。
+SQLite は純粋な Go 版(`modernc.org/sqlite`)で、すべてのイメージにコンパイルされているため、2 つ目のコンテナーも、SD カード上の 300 MB の Postgres イメージも要らず、arm のビルドは静的なままです。ファイルはコンテナーより長く残るボリュームに置き、ボード ではそのボリュームを USB SSD に置いてください。ヒストリアンが一日中 SD カードに書き込むのは、SD カードをたくさん買うための方法です。
 
 同じもの: すべてのテーブル、すべての列、すべての機能。違うもの:
 

@@ -24,7 +24,7 @@ HotLoop は現場のための 8 つの製品です。サイトとともに成長
 
 | <span class="sr-only">詳細</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
-| 用途 | オートメーションの土台。Pi、NUC、キャビネットの中の箱 | 機械のそばに置く箱。上位との接続が切れても動き続けます | サイトの頭脳 | ポーリングして、転送して、生き残る。データベースも UI もありません |
+| 用途 | オートメーションの土台。ボード、NUC、キャビネットの中の箱 | 機械のそばに置く箱。上位との接続が切れても動き続けます | サイトの頭脳 | ポーリングして、転送して、生き残る。データベースも UI もありません |
 | エンティティ、オートメーション、ヘルパー、スクリプト、レシピ、ブループリント、Glass画面、ログブック、お知らせ、MCP、ディスカバリー付き MQTT、ISA-18.2 アラーム、バックアップ、すべてのドライバー | はい | はい | はい | ドライバーのみ |
 | OPC UA サーバー、蓄積転送付きの Sparkplug エッジ配信 | | はい | はい | 配信のみ |
 | フリート、マルチサイト、定期レポート | | | はい | |
@@ -55,7 +55,7 @@ Gateway は 4.17.0 まで出荷されてきた名前をそのまま使います�
 
 ## どれを選ぶか
 
-- **Pi、スマートプラグ、いくつかのセンサー、Tasmota と Zigbee2MQTT でいっぱいの MQTT ブローカー、または机の上の PLC 1 台:** IoT。イメージは最小(arm で約 29 MB)で、素の PostgreSQL のイメージは TimescaleDB の 6 分の 1 です。SD カードでは、この数字が効いてきます。
+- **ボード、スマートプラグ、いくつかのセンサー、Tasmota と Zigbee2MQTT でいっぱいの MQTT ブローカー、または机の上の PLC 1 台:** IoT。イメージは最小(arm で約 29 MB)で、素の PostgreSQL のイメージは TimescaleDB の 6 分の 1 です。SD カードでは、この数字が効いてきます。
 - **ラインのそばに固定した箱で、OPC UA で SCADA にデータを渡す、または Sparkplug で上位へ配信し、上位との接続が切れても耐える場合:** Edge。
 - **サイト全体:すべてのライン、スケジュールでメール送信するレポート、報告を上げてくるエッジリレー、1 つの画面で見る複数のサイト:** Gateway。
 - **ポーリングして転送するだけで、面倒を見るデータベースがいらない箱:** Relay。[Relay リファレンス](/ja/relay/reference/)を参照してください。
@@ -95,7 +95,7 @@ EmberNet では、製品ごとに App Store の別々のカードになってい
 
 クラスターに入っていない機器向けです。`deploy/quadlet/` の下の製品ディレクトリにはそれぞれ 5 つのユニットがあります。`hotloop.network`、`hotloop.container`(アプリ)、`hotloop-db.container`(チャートが動かすものと同じイメージとバージョンのデータベース)、`hotloop-db.volume`、`hotloop-data.volume` です。インストール手順は各 `hotloop.container` の冒頭にあり、残りは [Podman Quadlet](/ja/install/quadlet/) にあります。
 
-Podman 5.0 以降が必要です。Debian Bookworm には Quadlet がまったくない 4.3 が入っているため、Pi には Debian Trixie 以降が必要です。アプリは `:stable` を追い、Podman の自動更新がそれを動かし、データベースは固定されます。方法と理由は [Quadlet の README](/ja/install/auto-update/) にあります。どの方法でインストールする場合でも、データベースは SD カードではなく USB SSD に置いてください。履歴は毎日一日中書き込まれ、SD カードはまさにそれが原因で壊れます。
+Podman 5.0 以降が必要です。Debian Bookworm には Quadlet がまったくない 4.3 が入っているため、ボード には Debian Trixie 以降が必要です。アプリは `:stable` を追い、Podman の自動更新がそれを動かし、データベースは固定されます。方法と理由は [Quadlet の README](/ja/install/auto-update/) にあります。どの方法でインストールする場合でも、データベースは SD カードではなく USB SSD に置いてください。履歴は毎日一日中書き込まれ、SD カードはまさにそれが原因で壊れます。
 
 ## 入れ替えずに上位の製品へ
 

@@ -12,7 +12,7 @@ Hay dos maneras de ejecutar un producto HotLoop de verdad: Helm sobre k3s o cual
 | Usted tiene | Use | Página |
 |---|---|---|
 | Un clúster k3s o Kubernetes | Helm | [k3s y Helm](/es/install/helm/) |
-| Una Pi, un NUC o un PC industrial pequeño, sin clúster | Podman Quadlet | [Podman Quadlet](/es/install/quadlet/) |
+| Una placa, un NUC o un PC industrial pequeño, sin clúster | Podman Quadlet | [Podman Quadlet](/es/install/quadlet/) |
 | Cualquiera de los dos, y quiere saber cómo se comportan las actualizaciones | | [Actualizaciones seguras](/es/install/auto-update/) |
 
 ## Lo que puede instalar hoy
@@ -28,7 +28,7 @@ Hay dos maneras de ejecutar un producto HotLoop de verdad: Helm sobre k3s o cual
 | [HotLoop for CODESYS](/es/codesys/overview/) | {{codesys}} | Sí, o la App Store de EmberCORE | No | [Instalar HotLoop for CODESYS](/es/codesys/install/) |
 | [HotLoop Transmitter](/es/transmitter/overview/) | 1.3.0 | No, es una biblioteca CODESYS | No, es una biblioteca CODESYS | [Instalar Transmitter](/es/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway y Relay salen de una misma etiqueta, en bloque, así que comparten número de versión. Flow, Cascade, HotLoop for CODESYS y Transmitter tienen el suyo. Las unidades Quadlet de IoT, Edge y Gateway necesitan Podman 5.0 o superior, y la del relay se ejecutó en Podman 4.9.3. Debian Bookworm trae la 4.3, que no tiene Quadlet, así que una Pi necesita Trixie o posterior.
+HotLoop IoT, Edge, Gateway y Relay salen de una misma etiqueta, en bloque, así que comparten número de versión. Flow, Cascade, HotLoop for CODESYS y Transmitter tienen el suyo. Las unidades Quadlet de IoT, Edge y Gateway necesitan Podman 5.0 o superior, y la del relay se ejecutó en Podman 4.9.3. Debian Bookworm trae la 4.3, que no tiene Quadlet, así que una placa necesita Trixie o posterior.
 
 ## Instalar desde el App Store de EmberNet
 
@@ -76,6 +76,6 @@ La documentación de EmberNet recorre la misma instalación página por página:
 ## Antes de ponerlo en una planta real
 
 - Lea [la compuerta de escritura](/es/gateway/write-gate/). Es igual en todos los productos, y es la razón por la que nada mueve una máquina que usted no armó.
-- Ponga la base de datos en un SSD USB y no en la tarjeta SD, si es una Pi. El historial escribe todo el día, todos los días, y las tarjetas SD mueren justo por eso.
+- Ponga la base de datos en un SSD USB y no en la tarjeta SD, si es una placa. El historial escribe todo el día, todos los días, y las tarjetas SD mueren justo por eso.
 - Haga copia de la clave de contraseñas de dispositivos. No está en la base de datos ni en una copia de seguridad, así que forma parte de sus datos. [Copias de seguridad](/es/iot/backup/) explica cómo.
 - Haga una copia de seguridad antes de subir un sitio a otro producto o de actualizar entre versiones, y llévela fuera del equipo.

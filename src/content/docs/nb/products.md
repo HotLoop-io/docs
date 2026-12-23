@@ -24,7 +24,7 @@ Tabellen under sammenligner de fire kjerneproduktene.
 
 | <span class="sr-only">Detaljer</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
-| Hva det er til | Automasjonsbasen. En Pi, en NUC, en boks i et skap | En boks ved maskinen, som fortsetter selv om forbindelsen oppover dør | Lokasjonens hjerne | Hent, videresend, overlev. Ingen database, ingen brukerflate |
+| Hva det er til | Automasjonsbasen. En ARM-boks, en NUC, en boks i et skap | En boks ved maskinen, som fortsetter selv om forbindelsen oppover dør | Lokasjonens hjerne | Hent, videresend, overlev. Ingen database, ingen brukerflate |
 | Entiteter, automasjoner, hjelpere, skript, oppskrifter, blueprints, Glass-skjermbilder, logg, varslinger, MCP, MQTT med oppdagelse, ISA-18.2-alarmer, sikkerhetskopier og alle drivere | ja | ja | ja | bare drivere |
 | OPC UA-server, Sparkplug-publisering ved kanten med lagring og videresending | | ja | ja | bare publisering |
 | Flåte, flere lokasjoner, planlagte rapporter | | | ja | |
@@ -55,7 +55,7 @@ Derfor svarer et mindre produkt for det det ikke har, i stedet for å late som:
 
 ## Hvilket produkt
 
-- **En Pi, smarte stikkontakter, noen få sensorer, en MQTT-broker full av Tasmota og Zigbee2MQTT, eller én PLS på en arbeidsbenk:** IoT. Det er det minste imaget (omtrent 29 MB på arm), og imaget til vanlig PostgreSQL er en sjettedel av TimescaleDBs, som på et SD-kort er tallet som teller.
+- **En ARM-boks, smarte stikkontakter, noen få sensorer, en MQTT-broker full av Tasmota og Zigbee2MQTT, eller én PLS på en arbeidsbenk:** IoT. Det er det minste imaget (omtrent 29 MB på arm), og imaget til vanlig PostgreSQL er en sjettedel av TimescaleDBs, som på et SD-kort er tallet som teller.
 - **En boks skrudd fast ved siden av en linje, som mater et SCADA over OPC UA eller publiserer oppover over Sparkplug og tåler at forbindelsen oppover faller ut:** Edge.
 - **Lokasjonen: alle linjer, rapporter sendt på e-post etter plan, edge relays som rapporterer inn, mer enn én lokasjon på én skjerm:** Gateway.
 - **En boks som bare skal hente og videresende, uten database å passe på:** Relay. Se [Relay-referansen](/nb/relay/reference/).
@@ -95,7 +95,7 @@ På EmberNet er hvert av dem sitt eget kort i App Store: «HotLoop IoT», «HotL
 
 For en boks som ikke står i en klynge. Hver produktkatalog under `deploy/quadlet/` har fem enheter: `hotloop.network`, `hotloop.container` (appen), `hotloop-db.container` (databasen, samme image og versjon som chartet kjører), `hotloop-db.volume` og `hotloop-data.volume`. Installasjonstrinnene står i toppen av hver `hotloop.container`, og [Podman Quadlet](/nb/install/quadlet/) har resten.
 
-De trenger Podman 5.0 eller nyere. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en Pi trenger Debian Trixie eller nyere. Appen følger `:stable`, og Podmans automatiske oppdatering flytter den, mens databasen er festet: [Quadlet-README-en](/nb/install/auto-update/) forklarer hvordan og hvorfor. Uansett hvordan den installeres: legg databasen på en USB-SSD og ikke på SD-kortet. Historikken skriver hele dagen, hver dag, og SD-kort dør nettopp av det.
+De trenger Podman 5.0 eller nyere. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Debian Trixie eller nyere. Appen følger `:stable`, og Podmans automatiske oppdatering flytter den, mens databasen er festet: [Quadlet-README-en](/nb/install/auto-update/) forklarer hvordan og hvorfor. Uansett hvordan den installeres: legg databasen på en USB-SSD og ikke på SD-kortet. Historikken skriver hele dagen, hver dag, og SD-kort dør nettopp av det.
 
 ## Gå opp til et større produkt uten å installere på nytt
 

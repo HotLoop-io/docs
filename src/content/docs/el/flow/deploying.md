@@ -13,7 +13,7 @@ editUrl: false
 
 | Έχετε | Χρησιμοποιήστε |
 |---|---|
-| Ένα cluster Kubernetes, k3s σε Pi περιλαμβάνεται | [Helm](#kubernetes) |
+| Ένα cluster Kubernetes, k3s σε κουτί περιλαμβάνεται | [Helm](#kubernetes) |
 | Ένα μηχάνημα Linux με systemd | [Podman με Quadlet](#podman-με-quadlet) |
 | Δέκα λεπτά και περιέργεια | [`podman run`](#podman-run) |
 

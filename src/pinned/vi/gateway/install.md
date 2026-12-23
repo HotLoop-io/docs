@@ -75,7 +75,7 @@ Thao tác ghi được giao ở trạng thái tắt, và đó chính là mục �
 
 ## Podman Quadlet
 
-Dành cho một hộp không nằm trong cụm. Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động cùng máy khi chưa ai đăng nhập, khởi động lại khi chết và ghi log vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản này hoàn toàn không có Quadlet, nên Pi cần Trixie trở lên. Hãy đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD.
+Dành cho một hộp không nằm trong cụm. Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động cùng máy khi chưa ai đăng nhập, khởi động lại khi chết và ghi log vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản này hoàn toàn không có Quadlet, nên bo mạch cần Trixie trở lên. Hãy đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD.
 
 Các unit nằm trong thư mục `gateway/` của kho HotLoop, dưới `deploy/quadlet/`. [Podman Quadlet](/vi/install/quadlet/) giải thích từng tệp.
 

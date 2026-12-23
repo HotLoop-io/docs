@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Edge は 4.18.10 で初めて公開されました。イメージは amd64、arm64、arm/v7 向けにビルドされた `ghcr.io/hotloop-io/hotloop-edge:4.27.1` で、チャートはほかの製品と同じ Helm リポジトリにある `hotloop-edge` です。どちらもログインなしで取得できます。Docker や Compose の経路は用意していません。セッションとともに終了するシェルから実行しただけの `podman run` は、インストールとは言えません。
 
-クラスターには Helm を使います。クラスターのない産業用 PC や Pi には Podman Quadlet を使います。データベースは一度だけ選びます。TimescaleDB(既定)、通常の PostgreSQL、またはデータベースコンテナを一切使わない SQLite ファイルです。
+クラスターには Helm を使います。クラスターのない産業用 PC や ボード には Podman Quadlet を使います。データベースは一度だけ選びます。TimescaleDB(既定)、通常の PostgreSQL、またはデータベースコンテナを一切使わない SQLite ファイルです。
 
 ## Helm
 
@@ -63,7 +63,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-Quadlet はコンテナを本物の systemd サービスにします。誰もログインしていなくても起動時に開始し、終了すれば再起動し、ジャーナルにログを残します。**Podman 5.0 以降**が必要です。Debian Bookworm には Quadlet のない 4.3 が入っているため、Pi には Trixie 以降が必要です。データベースのボリュームは SD カードではなく USB SSD に置いてください。
+Quadlet はコンテナを本物の systemd サービスにします。誰もログインしていなくても起動時に開始し、終了すれば再起動し、ジャーナルにログを残します。**Podman 5.0 以降**が必要です。Debian Bookworm には Quadlet のない 4.3 が入っているため、ボード には Trixie 以降が必要です。データベースのボリュームは SD カードではなく USB SSD に置いてください。
 
 ユニットは HotLoop リポジトリの `deploy/quadlet/` 以下の `edge/` ディレクトリにあり、IoT や Gateway のユニットと同じ名前です。各ファイルの説明は [Podman Quadlet](/ja/install/quadlet/) にあります。
 
@@ -104,7 +104,7 @@ IoT から Edge、さらに Gateway へ移しても、すべてのデバイス�
 
 ## どこまで実行したか
 
-Edge の Quadlet ユニットは、ルートなしの systemd で実行しています。移行し、起動できずにロールバックされる更新も含みます。実際の Pi をルート権限の systemd で動かした実行と、32 ビット arm イメージの実行は、実機のベアメタルで行いました(2026-11-17)。
+Edge の Quadlet ユニットは、ルートなしの systemd で実行しています。移行し、起動できずにロールバックされる更新も含みます。実際の ボード をルート権限の systemd で動かした実行と、32 ビット arm イメージの実行は、実機のベアメタルで行いました(2026-11-17)。
 
 ## ライセンス
 

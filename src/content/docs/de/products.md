@@ -24,7 +24,7 @@ Die folgende Tabelle vergleicht die vier Core-Produkte.
 
 | <span class="sr-only">Details</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
-| Wofür es gedacht ist | Die Automatisierungsbasis. Ein Pi, ein NUC, eine Kiste im Schrank | Eine Kiste an der Maschine, die weiterläuft, auch wenn die Verbindung nach oben ausfällt | Das Gehirn des Standorts | Abfragen, weiterleiten, durchhalten. Keine Datenbank, keine Oberfläche |
+| Wofür es gedacht ist | Die Automatisierungsbasis. Ein Board, ein NUC, eine Kiste im Schrank | Eine Kiste an der Maschine, die weiterläuft, auch wenn die Verbindung nach oben ausfällt | Das Gehirn des Standorts | Abfragen, weiterleiten, durchhalten. Keine Datenbank, keine Oberfläche |
 | Entitäten, Automatisierungen, Helfer, Skripte, Rezepte, Blueprints, Glass-Bildschirmseiten, Logbuch, Benachrichtigungen, MCP, MQTT mit Discovery, ISA-18.2-Alarme, Backups und jeder Treiber | ja | ja | ja | nur Treiber |
 | OPC-UA-Server, Sparkplug-Edge-Publishing mit Store and Forward | | ja | ja | nur Publishing |
 | Flotte, mehrere Standorte, geplante Berichte | | | ja | |
@@ -55,7 +55,7 @@ Darum steht ein kleineres Produkt für das gerade, was es nicht hat, statt etwas
 
 ## Welches Produkt
 
-- **Ein Pi, smarte Steckdosen, ein paar Sensoren, ein MQTT-Broker voller Tasmota und Zigbee2MQTT oder eine SPS auf dem Prüftisch:** IoT. Es hat das kleinste Image (etwa 29 MB auf arm), und das Image von reinem PostgreSQL ist ein Sechstel so groß wie das von TimescaleDB, was auf einer SD-Karte die Zahl ist, auf die es ankommt.
+- **Ein Board, smarte Steckdosen, ein paar Sensoren, ein MQTT-Broker voller Tasmota und Zigbee2MQTT oder eine SPS auf dem Prüftisch:** IoT. Es hat das kleinste Image (etwa 29 MB auf arm), und das Image von reinem PostgreSQL ist ein Sechstel so groß wie das von TimescaleDB, was auf einer SD-Karte die Zahl ist, auf die es ankommt.
 - **Eine Kiste, die neben einer Linie verschraubt ist, ein SCADA über OPC UA speist oder per Sparkplug nach oben veröffentlicht und den Ausfall der Verbindung nach oben übersteht:** Edge.
 - **Der Standort: jede Linie, per E-Mail geplant versendete Berichte, Relays, die sich melden, mehr als ein Standort auf einem Bildschirm:** Gateway.
 - **Eine Kiste, die nur abfragen und weiterleiten soll, ohne Datenbank, um die man sich kümmern muss:** Relay. Siehe die [Edge-Relay-Referenz](/de/relay/reference/).
@@ -95,7 +95,7 @@ Auf EmberNet ist jedes davon eine eigene Karte im App Store: „HotLoop IoT“, 
 
 Für ein Gerät, das nicht in einem Cluster steckt. Jedes Produktverzeichnis unter `deploy/quadlet/` enthält fünf Units: `hotloop.network`, `hotloop.container` (die App), `hotloop-db.container` (ihre Datenbank, dasselbe Image und dieselbe Version, die ihr Chart betreibt), `hotloop-db.volume` und `hotloop-data.volume`. Die Installationsschritte stehen im Kopf jeder `hotloop.container`, und [Podman Quadlet](/de/install/quadlet/) hat den Rest.
 
-Dazu wird Podman 5.0 oder neuer gebraucht. Debian Bookworm bringt 4.3 mit, das gar kein Quadlet hat, ein Pi braucht also Debian Trixie oder neuer. Die App folgt `:stable`, und das Auto-Update von Podman bewegt sie, die Datenbank bleibt festgesetzt: [Das Quadlet-README](/de/install/auto-update/) erklärt, wie und warum. Egal wie installiert wird: Legen Sie die Datenbank auf eine USB-SSD und nicht auf die SD-Karte. Der Verlauf schreibt den ganzen Tag, jeden Tag, und genau daran sterben SD-Karten.
+Dazu wird Podman 5.0 oder neuer gebraucht. Debian Bookworm bringt 4.3 mit, das gar kein Quadlet hat, ein Board braucht also Debian Trixie oder neuer. Die App folgt `:stable`, und das Auto-Update von Podman bewegt sie, die Datenbank bleibt festgesetzt: [Das Quadlet-README](/de/install/auto-update/) erklärt, wie und warum. Egal wie installiert wird: Legen Sie die Datenbank auf eine USB-SSD und nicht auf die SD-Karte. Der Verlauf schreibt den ganzen Tag, jeden Tag, und genau daran sterben SD-Karten.
 
 ## Auf ein größeres Produkt umsteigen, ohne neu zu installieren
 

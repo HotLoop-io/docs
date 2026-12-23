@@ -240,7 +240,7 @@ database:
 | `HOTLOOP_DB_TYPE` | `postgres` | `postgres` 또는 `sqlite`. TimescaleDB는 서버에 확장이 있는 `postgres`입니다 |
 | `HOTLOOP_DB_PATH` | `/data/hotloop.db` | SQLite 파일입니다. SQLite만 읽습니다 |
 
-SQLite는 순수 Go 버전(`modernc.org/sqlite`)이며 모든 이미지에 컴파일되어 있으므로 두 번째 컨테이너도, SD 카드 위의 300 MB Postgres 이미지도 없고, arm 빌드는 정적으로 유지됩니다. 파일은 컨테이너보다 오래 남는 볼륨에 두고, Pi에서는 그 볼륨을 USB SSD에 두세요. 히스토리안이 하루 종일 SD 카드에 쓰는 것은 SD 카드를 많이 사게 되는 방법입니다.
+SQLite는 순수 Go 버전(`modernc.org/sqlite`)이며 모든 이미지에 컴파일되어 있으므로 두 번째 컨테이너도, SD 카드 위의 300 MB Postgres 이미지도 없고, arm 빌드는 정적으로 유지됩니다. 파일은 컨테이너보다 오래 남는 볼륨에 두고, 보드에서는 그 볼륨을 USB SSD에 두세요. 히스토리안이 하루 종일 SD 카드에 쓰는 것은 SD 카드를 많이 사게 되는 방법입니다.
 
 같은 점: 모든 테이블, 모든 열, 모든 기능. 다른 점:
 

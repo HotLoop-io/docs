@@ -75,7 +75,7 @@ Les écritures sont désactivées à la livraison, et c'est tout l'intérêt. M�
 
 ## Podman Quadlet
 
-Pour un boîtier qui n'est pas dans un cluster. Quadlet transforme les conteneurs en vrais services systemd : ils démarrent au boot sans que personne soit connecté, redémarrent quand ils meurent et écrivent dans le journal. Il faut **Podman 5.0 ou plus récent**. Debian Bookworm fournit la 4.3, qui n'a pas du tout Quadlet, donc un Pi demande Trixie ou plus récent. Mettez le volume de la base sur un SSD USB et non sur la carte SD.
+Pour un boîtier qui n'est pas dans un cluster. Quadlet transforme les conteneurs en vrais services systemd : ils démarrent au boot sans que personne soit connecté, redémarrent quand ils meurent et écrivent dans le journal. Il faut **Podman 5.0 ou plus récent**. Debian Bookworm fournit la 4.3, qui n'a pas du tout Quadlet, donc un boîtier demande Trixie ou plus récent. Mettez le volume de la base sur un SSD USB et non sur la carte SD.
 
 Les unités se trouvent dans le répertoire `gateway/` du dépôt HotLoop, sous `deploy/quadlet/`. [Podman Quadlet](/fr/install/quadlet/) explique chaque fichier.
 

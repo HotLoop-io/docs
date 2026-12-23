@@ -14,7 +14,7 @@ editUrl: false
 | لديك | استخدم | الصفحة |
 |---|---|---|
 | عنقود k3s أو Kubernetes | Helm | [k3s وHelm](/ar/install/helm/) |
-| جهاز Pi أو NUC أو حاسوب صناعي صغير، بلا عنقود | Podman Quadlet | [Podman Quadlet](/ar/install/quadlet/) |
+| جهاز جهاز ARM أو NUC أو حاسوب صناعي صغير، بلا عنقود | Podman Quadlet | [Podman Quadlet](/ar/install/quadlet/) |
 | أيًّا منهما، وتريد معرفة كيف تتصرف التحديثات | | [تحديثات آمنة](/ar/install/auto-update/) |
 
 ## ما يمكنك تثبيته اليوم
@@ -30,7 +30,7 @@ editUrl: false
 | [HotLoop for CODESYS](/ar/codesys/overview/) | 0.3.15 | نعم، أو متجر تطبيقات EmberCORE | لا | [تثبيت HotLoop for CODESYS](/ar/codesys/install/) |
 | [HotLoop Transmitter](/ar/transmitter/overview/) | 1.3.0 | لا، فهو مكتبة CODESYS | لا، فهو مكتبة CODESYS | [تثبيت Transmitter](/ar/transmitter/install/) |
 
-تخرج HotLoop IoT وEdge وGateway وRelay من وسم واحد، معًا، لذا تتشارك رقم إصدار واحدًا. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلكل منها رقمه. وحدات Quadlet الخاصة بـ IoT وEdge وGateway تحتاج إلى Podman 5.0 أو أحدث، وقد شُغّلت وحدة المُمرِّر على Podman 4.9.3. يأتي Debian Bookworm بالإصدار 4.3 الذي لا يدعم Quadlet إطلاقًا، لذا يحتاج Pi إلى Trixie أو أحدث.
+تخرج HotLoop IoT وEdge وGateway وRelay من وسم واحد، معًا، لذا تتشارك رقم إصدار واحدًا. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلكل منها رقمه. وحدات Quadlet الخاصة بـ IoT وEdge وGateway تحتاج إلى Podman 5.0 أو أحدث، وقد شُغّلت وحدة المُمرِّر على Podman 4.9.3. يأتي Debian Bookworm بالإصدار 4.3 الذي لا يدعم Quadlet إطلاقًا، لذا يحتاج جهاز ARM إلى Trixie أو أحدث.
 
 ## التثبيت من EmberNet App Store
 
@@ -78,6 +78,6 @@ editUrl: false
 ## قبل وضع أحدها في مصنع حقيقي
 
 - اقرأ [بوابة الكتابة](/ar/gateway/write-gate/). هي نفسها في كل منتج، وهذا سبب أن لا شيء يحرّك آلة لم تفعّلها.
-- ضع قاعدة البيانات على قرص USB SSD وليس بطاقة SD، إن كان الجهاز Pi. يكتب السجل طوال اليوم كل يوم، وبطاقات SD تموت بسبب ذلك تحديدًا.
+- ضع قاعدة البيانات على قرص USB SSD وليس بطاقة SD، إن كان الجهاز جهاز ARM. يكتب السجل طوال اليوم كل يوم، وبطاقات SD تموت بسبب ذلك تحديدًا.
 - احتفظ بنسخة من مفتاح كلمات مرور الأجهزة. إنه ليس في قاعدة البيانات ولا في النسخة الاحتياطية، فهو جزء من بياناتك. تشرح [النسخ الاحتياطية](/ar/iot/backup/) الطريقة.
 - خذ نسخة احتياطية قبل أن ترقّي موقعًا إلى منتج أعلى أو تحدّث عبر إصدار، وانسخها إلى خارج الجهاز.

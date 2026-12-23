@@ -118,7 +118,7 @@ Un fichier d'appareils poussé vit sur ce même volume, dans `/data/pushed-devic
 
 ## Quadlet
 
-Pour un Pi ou un PC industriel hors de tout cluster. Quadlet transforme le conteneur en un vrai service systemd : il démarre au boot sans que personne soit connecté, redémarre s'il s'arrête et journalise dans le journal. Cette unité a été exécutée sur Podman 4.9.3, et ses clés ont été vérifiées avec le binaire `quadlet` de Podman 5.8.6. Debian Bookworm fournit la 4.3, qui n'a aucun Quadlet, utilisez donc Trixie ou plus récent.
+Pour un boîtier ou un PC industriel hors de tout cluster. Quadlet transforme le conteneur en un vrai service systemd : il démarre au boot sans que personne soit connecté, redémarre s'il s'arrête et journalise dans le journal. Cette unité a été exécutée sur Podman 4.9.3, et ses clés ont été vérifiées avec le binaire `quadlet` de Podman 5.8.6. Debian Bookworm fournit la 4.3, qui n'a aucun Quadlet, utilisez donc Trixie ou plus récent.
 
 L'unité et son volume de données se trouvent dans `deploy/quadlet/` dans le dépôt HotLoop, à côté de `devices.example.json`. Créez d'abord les répertoires :
 

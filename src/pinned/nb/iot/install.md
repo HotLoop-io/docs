@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop IoT kom første gang i 4.18.10. Imaget er `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, bygget for amd64, arm64 og arm/v7, og chartet er `hotloop-iot` i samme Helm-repository som resten av produktrekken. Begge lastes ned uten innlogging. Det finnes ingen Docker- eller Compose-vei, og en bar `podman run` fra et skall som dør med økten er ikke en installasjon.
 
-To veier. Et cluster bruker Helm. En Pi, en NUC eller en liten industri-PC uten cluster bruker Podman Quadlet. Uansett velger du databasen én gang: PostgreSQL 17 (standard) eller en SQLite-fil helt uten databasecontainer.
+To veier. Et cluster bruker Helm. En ARM-boks, en NUC eller en liten industri-PC uten cluster bruker Podman Quadlet. Uansett velger du databasen én gang: PostgreSQL 17 (standard) eller en SQLite-fil helt uten databasecontainer.
 
 ## Helm
 
@@ -62,7 +62,7 @@ Legg disse i en verdifil og installer med `-f`.
 | `publicUrl` | tom | Adressen en telefon på anleggets Wi-Fi når HotLoop på. Uten den har varsler ingen lenke tilbake, og ntfy får ingen Bekreft-knapp. |
 | `safety.allowWrites` | `false` | Hovedbryteren. Av, skriver ingenting til en maskin, fra noe sted. |
 | `safety.allowMcpWrites` | `true` | Lar agenter skrive gjennom samme port, på siden 4.19.4. Den følger hovedbryteren: med `safety.allowWrites` av skriver ingenting, agenter inkludert. Sett den til `false`, og agenter kan fortsatt lese hele anlegget og aldri skrive. |
-| `historian.retentionDays` | `30` | Antall dager med historikk som beholdes. Gateway og Edge beholder 90, fordi disken på en Pi er liten. |
+| `historian.retentionDays` | `30` | Antall dager med historikk som beholdes. Gateway og Edge beholder 90, fordi disken på en ARM-boks er liten. |
 | `logbook.retentionDays` | `90` | Dager med tilstandsendringer for entiteter som [loggboken](/nb/iot/logbook/) beholder. |
 | `database.postgresql.persistence.size` | `10Gi` | Her bor historikken din. Dimensjoner den etter antall tags og oppbevaringen over. |
 | `secretKey.existingSecret` | tom | En Secret du styrer selv, med nøkkelen til enhetspassordene. Sett den hvis du rendrer chartet med `helm template`, som ikke kan generere en stabil nøkkel. |
@@ -71,7 +71,7 @@ Legg disse i en verdifil og installer med `-f`.
 
 ## Podman Quadlet
 
-For en boks som ikke står i et cluster. Quadlet gjør containerne om til ekte systemd-tjenester: de starter ved oppstart uten at noen er innlogget, starter på nytt når de dør og logger til journalen. Det krever **Podman 5.0 eller nyere**. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en Pi trenger Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet, fordi historikken skriver hele dagen og SD-kort dør nettopp av det.
+For en boks som ikke står i et cluster. Quadlet gjør containerne om til ekte systemd-tjenester: de starter ved oppstart uten at noen er innlogget, starter på nytt når de dør og logger til journalen. Det krever **Podman 5.0 eller nyere**. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet, fordi historikken skriver hele dagen og SD-kort dør nettopp av det.
 
 Enhetene ligger i `iot/`-mappen i HotLoop-repositoryet, under `deploy/quadlet/`. [Podman Quadlet](/nb/install/quadlet/) forklarer hva hver fil er. Kortversjonen for PostgreSQL:
 
@@ -110,7 +110,7 @@ Fra IoT til Edge til Gateway beholdes hver enhet, tag, entitet, automasjon, alar
 
 ## Hvor langt den er kjørt
 
-IoTs Quadlet-enheter for SQLite og PostgreSQL er kjørt under systemd, uten root, fra de innsjekkede filene, og en ekte Pi under systemd som root og de 32-bits arm-imagene er kjørt på ekte maskinvare, på bare metal (2026-11-17).
+IoTs Quadlet-enheter for SQLite og PostgreSQL er kjørt under systemd, uten root, fra de innsjekkede filene, og en ekte ARM-boks under systemd som root og de 32-bits arm-imagene er kjørt på ekte maskinvare, på bare metal (2026-11-17).
 
 ## Lisens
 
