@@ -8,7 +8,7 @@ editUrl: false
 
 HotLoop for CODESYS, c'est HotLoop qui tourne sur le même nœud qu'un runtime CODESYS. Il lit les variables de l'automate par le serveur OPC UA du runtime, les met sur des écrans qui fonctionnent sur un PC de panneau, un téléphone ou un écran mural, lève des alarmes dessus et garde l'historique. Rien n'est installé dans CODESYS et rien n'écrit dans l'automate. C'est l'écran que vous construiriez autrement dans CODESYS WebVisu, dessiné hors du runtime. Ce que cela vous apporte : les opérateurs ont un écran sans téléchargement vers l'automate, et l'automate gagne une seconde paire d'yeux qui ne dépend de rien d'autre sur le nœud.
 
-C'est l'un des huit produits HotLoop, avec sa propre ligne de versions. Le chart le plus récent est le 0.3.8, publié le 2026-11-16. En dessous se trouve HotLoop Edge, donc tout ce que disent les [pages Edge](/fr/edge/overview/) est vrai ici aussi.
+C'est l'un des huit produits HotLoop, avec sa propre ligne de versions. Le chart le plus récent est le 0.3.8, publié le 2026-12-20. En dessous se trouve HotLoop Edge, donc tout ce que disent les [pages Edge](/fr/edge/overview/) est vrai ici aussi.
 
 ![L'écran Glass Line 2 : quatre cartes de valeur, une jauge, une courbe de quinze minutes et une liste d'alarmes](/codesys/screen.png)
 ![La même, en mode sombre](/codesys/screen-dark.png)

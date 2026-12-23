@@ -10,7 +10,7 @@ Trang này cho biết những gì đã được xuất bản và HotLoop for COD
 
 ## Những gì đã ra mắt
 
-- **Chart.** `hotloop-codesys` 0.3.8 có trong chỉ mục tại `https://hotloop.io/hotloop-codesys/`, xuất bản ngày 2026-11-19, với mọi phiên bản trước vẫn nằm bên cạnh. Nó bọc HotLoop 4.22.0. Cài 0.3.8: [ghi chú phát hành](/vi/releases/codesys-0-3-5/) nói mỗi chart đã thay đổi gì.
+- **Chart.** `hotloop-codesys` 0.3.8 có trong chỉ mục tại `https://hotloop.io/hotloop-codesys/`, xuất bản ngày 2026-12-20, với mọi phiên bản trước vẫn nằm bên cạnh. Nó bọc HotLoop 4.22.0. Cài 0.3.8: [ghi chú phát hành](/vi/releases/codesys-0-3-5/) nói mỗi chart đã thay đổi gì.
 - **Ảnh provisioner.** `ghcr.io/hotloop-io/hotloop-provision` ở 0.3.3 kéo về được mà không cần đăng nhập, cho amd64 và arm64, và chart chạy nó.
 - **Mục trong App Store.** Nó có trong App Store của EmberCORE, và EmberNet cài nó vào tenant của bạn.
 

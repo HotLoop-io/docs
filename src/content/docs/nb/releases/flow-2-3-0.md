@@ -47,7 +47,7 @@ Det er ni nodetyper til, 79 til sammen: fem for HotLoop med tilkoblingen, og fir
 - Skrivenodene har de to nye feltene, tomme som standard. Uten en HotLoop valgt oppfører en skrivenode seg som i 2.2.0.
 - Skjemavalidatoren er `santhosh-tekuri/jsonschema` v6 (permissivt lisensiert) og MCP er Go-SDK-en `modelcontextprotocol/go-sdk` v1.8.0. Begge er nye Go-moduler, så lisensteksten imaget har med i `/usr/share/doc/hotloop-flow/` har flere oppføringer. WebAssembly-kjøretiden var allerede i 2.2.0.
 - Tre rettelser av den varige køen. En fjernet varig forbindelse avviser nå en sen skriving og teller den som forkastet, og å fjerne en venter ikke lenger hele lukketidsavbruddet på et mål som står fast i en melding. Før ble en melding som ble levert tilbake etter at forbindelsen var borte, værende belastet kvoten til en omstart. En forbindelse som forkaster eldste, kaster ikke lenger ut en melding som allerede var bekreftet eller som pumpen nettopp hadde lest, noe som ga tilbake samme plass to ganger og lot køens dybde og kvoten ligge under det som var på disk. Teksten om den varige kvoten i `docs/durable/README.md` sier nå at en omdirigert melding kan sette kvoten noen få meldinger over for et øyeblikk.
-- README-en og `docs/bench/` har med resultatene fra Raspberry Pi 5, og veikartet krysser av Pi 5 og lar Pi 4, Zero 2 W og skrivingene til SD-kortet stå åpne.
+- README-en og `docs/bench/` har med resultatene fra et rimelig ARM-kort, og veikartet krysser av Pi 5 og lar Pi 4, Zero 2 W og skrivingene til SD-kortet stå åpne.
 
 ## Oppgraderingsnotater
 

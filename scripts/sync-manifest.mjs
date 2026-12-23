@@ -31,12 +31,12 @@ export const PRODUCTS = [
 ];
 
 // HotLoop for CODESYS, its own release line (HotLoop-io/hotloop-codesys). The chart is published at
-// `chartRepo` (0.3.10 is the newest, 2026-11-23) and wraps HotLoop `needsCore`. The pages that name the
+// `chartRepo` (0.3.15 is the newest) and wraps HotLoop `needsCore`. The pages that name the
 // version and the chart read these through {{codesys}}, {{codesysNeeds}} and {{codesysChartRepo}}, so the
 // next chart is one edit here and a release note in src/pinned/releases.
 export const CODESYS = {
-  version: '0.3.10',
-  needsCore: '4.24.0',
+  version: '0.3.15',
+  needsCore: '4.28.0',
   chartRepo: 'https://hotloop.io/hotloop-codesys/',
 };
 
@@ -48,6 +48,10 @@ export const NAMES_HOME_ASSISTANT = new Set(['iot/home-assistant-import', 'iot/h
 // Wording the site never carries. Home Assistant is never named where a reader sees
 // it, and nothing says Apache-2.0 or "free for everything" any more.
 export const GLOBAL_RULES = [
+  // HotLoop copy names no Raspberry Pi: it runs on any low-cost box next to a machine (Language Guide, section 10).
+  [/like a 64-bit Raspberry Pi or/g, 'like a low-cost 64-bit box or'],
+  [/A Raspberry Pi and every other arm box/g, 'A low-cost box and every other arm box'],
+  [/carry the Raspberry Pi 5 results/g, 'carry the low-cost ARM board results'],
   [ws("the entity API is Home Assistant's shape, so that anything which already speaks it speaks this"),
     'the entity API uses the common entity, state and service shape, so that anything which already speaks it speaks this'],
   [ws('Home Assistant calls them scenes, and each is an entity, `scene.<id>`, too.'),
@@ -293,7 +297,7 @@ Object.assign(SLUG_RULES, {
          ['Flow', 'Flow', 'flow/overview', 'flow/install', 'releases/#hotloop-flow', 'flow/roadmap'],
          ['Cascade', 'Cascade', 'cascade/overview', 'cascade/running', 'releases/#hotloop-cascade', 'cascade/roadmap'],
          ['for CODESYS', 'HotLoop for CODESYS', 'codesys/overview', 'codesys/install', `releases/codesys-${CODESYS.version.replace(/\./g, '-')}`, 'codesys/roadmap'],
-         ['Transmitter', 'Transmitter', 'transmitter/overview', 'transmitter/install', 'releases/transmitter-1-3-0', 'transmitter/roadmap']]
+         ['Transmitter', 'Transmitter', 'transmitter/overview', 'transmitter/install', 'releases/transmitter-1-4-0', 'transmitter/roadmap']]
         .map(([n, l, d, i, r, m]) => `| **HotLoop ${n}** | ${l} | <a href="/${d}/">Docs</a> | <a href="/${i}/">Install</a> | <a href="/${r}${r.includes('#') ? '' : '/'}">Notes</a> | <a href="/${m}/">Roadmap</a> |`).join('\n')
       + '\n\nThe table that follows compares the four core products.'],
   ],

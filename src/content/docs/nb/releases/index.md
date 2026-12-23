@@ -147,7 +147,13 @@ IoT, Edge, Gateway og Relay kommer sammen fra én tagg, så de deler [ett sett u
 
 ## HotLoop for CODESYS
 
+- [Utgivelsesnotater HotLoop for CODESYS 0.3.15](/nb/releases/codesys-0-3-15/)
+- [Utgivelsesnotater HotLoop for CODESYS 0.3.14](/nb/releases/codesys-0-3-14/)
+- [Utgivelsesnotater HotLoop for CODESYS 0.3.13](/nb/releases/codesys-0-3-13/)
+- [Utgivelsesnotater HotLoop for CODESYS 0.3.12](/nb/releases/codesys-0-3-12/)
+- [Utgivelsesnotater HotLoop for CODESYS 0.3.11](/nb/releases/codesys-0-3-11/)
 - [Utgivelsesnotater HotLoop for CODESYS 0.3.10](/nb/releases/codesys-0-3-10/)
+- [Utgivelsesnotater HotLoop for CODESYS 0.3.9](/nb/releases/codesys-0-3-9/)
 - [Utgivelsesnotater HotLoop for CODESYS 0.3.8](/nb/releases/codesys-0-3-8/)
 - [Utgivelsesnotater HotLoop for CODESYS 0.3.7](/nb/releases/codesys-0-3-7/)
 - [Utgivelsesnotater HotLoop for CODESYS 0.3.6](/nb/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ IoT, Edge, Gateway og Relay kommer sammen fra én tagg, så de deler [ett sett u
 
 ## HotLoop Transmitter
 
+- [Utgivelsesnotater: HotLoop Transmitter 1.4.0](/nb/releases/transmitter-1-4-0/)
 - [Utgivelsesnotater: HotLoop Transmitter 1.3.0](/nb/releases/transmitter-1-3-0/)
 - [Utgivelsesnotater: HotLoop Transmitter 1.2.0](/nb/releases/transmitter-1-2-0/)
 - [Utgivelsesnotater: HotLoop Transmitter 1.1.0](/nb/releases/transmitter-1-1-0/)

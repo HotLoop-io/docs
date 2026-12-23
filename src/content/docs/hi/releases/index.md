@@ -147,7 +147,13 @@ IoT, Edge, Gateway और Relay एक ही टैग से साथ जा�
 
 ## HotLoop for CODESYS
 
+- [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.15](/hi/releases/codesys-0-3-15/)
+- [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.14](/hi/releases/codesys-0-3-14/)
+- [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.13](/hi/releases/codesys-0-3-13/)
+- [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.12](/hi/releases/codesys-0-3-12/)
+- [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.11](/hi/releases/codesys-0-3-11/)
 - [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.10](/hi/releases/codesys-0-3-10/)
+- [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.9](/hi/releases/codesys-0-3-9/)
 - [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.8](/hi/releases/codesys-0-3-8/)
 - [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.7](/hi/releases/codesys-0-3-7/)
 - [रिलीज़ नोट्स: HotLoop for CODESYS 0.3.6](/hi/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ IoT, Edge, Gateway और Relay एक ही टैग से साथ जा�
 
 ## HotLoop Transmitter
 
+- [रिलीज़ नोट्स: HotLoop Transmitter 1.4.0](/hi/releases/transmitter-1-4-0/)
 - [रिलीज़ नोट्स: HotLoop Transmitter 1.3.0](/hi/releases/transmitter-1-3-0/)
 - [रिलीज़ नोट्स: HotLoop Transmitter 1.2.0](/hi/releases/transmitter-1-2-0/)
 - [रिलीज़ नोट्स: HotLoop Transmitter 1.1.0](/hi/releases/transmitter-1-1-0/)

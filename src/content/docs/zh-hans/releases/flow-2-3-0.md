@@ -47,7 +47,7 @@ HotLoop Flow 2.3.0 这个版本里，Flow 以三种新方式触达工厂的其�
 - 写入节点带有这两个新字段，默认为空。没有选择 HotLoop 时，写入节点的行为与 2.2.0 一致。
 - 模式验证器是 `santhosh-tekuri/jsonschema` v6（宽松许可），MCP 使用 Go SDK `modelcontextprotocol/go-sdk` v1.8.0。两者都是新的 Go 模块，所以镜像在 `/usr/share/doc/hotloop-flow/` 中携带的许可证文本条目更多了。WebAssembly 运行时在 2.2.0 中就已存在。
 - 持久队列的三项修复。被移除的持久连线现在会拒绝迟到的写入并把它计为丢弃，移除一条连线也不再为卡在某条消息上的目标等待整个关闭超时。以前，连线消失后被交回的消息会一直占用配额直到重启。丢弃最旧消息的连线不再挤掉已确认的消息或泵刚读取的消息，那会把同一块空间归还两次，使队列深度和配额低于磁盘上的实际量。`docs/durable/README.md` 中关于持久配额的文字现在说明，被转移的消息可能让配额暂时超出几条消息。
-- README 和 `docs/bench/` 带有 Raspberry Pi 5 的结果，路线图勾掉了 Pi 5，保留 Pi 4、Zero 2 W 和 SD 卡写入为未完成。
+- README 和 `docs/bench/` 带有 低成本 ARM 板的结果，路线图勾掉了 Pi 5，保留 Pi 4、Zero 2 W 和 SD 卡写入为未完成。
 
 ## 升级说明
 

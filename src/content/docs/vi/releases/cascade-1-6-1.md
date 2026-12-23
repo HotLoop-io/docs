@@ -7,7 +7,7 @@ sidebar:
 
 ## Đây là gì
 
-1.6.1 là 1.6.0 chạy được cả trên arm64. Raspberry Pi và mọi máy arm khác giờ nhận được bản phát hành mà máy amd64 đã có. Mã là của 1.6.0, chart chỉ đổi phiên bản, và mọi cài đặt, route, màn hình và công cụ đều là những gì 1.6.0 có, gồm cả phê duyệt, các bước AI, Git, các phiên bản được bảo vệ và các trình kết nối.
+1.6.1 là 1.6.0 chạy được cả trên arm64. Hộp giá rẻ và mọi máy arm khác giờ nhận được bản phát hành mà máy amd64 đã có. Mã là của 1.6.0, chart chỉ đổi phiên bản, và mọi cài đặt, route, màn hình và công cụ đều là những gì 1.6.0 có, gồm cả phê duyệt, các bước AI, Git, các phiên bản được bảo vệ và các trình kết nối.
 
 ## Nâng cấp, và quay lại
 

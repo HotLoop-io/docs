@@ -7,7 +7,7 @@ sidebar:
 
 ## Qué es esto
 
-1.6.3 es la 1.6.2 también en arm64. Una Raspberry Pi y cualquier otro equipo arm recibe ahora la versión que los equipos amd64 ya tienen, con el Credential vault y Safe writes nombrados en cada pantalla y en cada idioma. El código es el de 1.6.2, el chart solo cambia su versión, y cada ajuste, ruta, pantalla y herramienta es lo que tiene la 1.6.2.
+1.6.3 es la 1.6.2 también en arm64. Una placa económica y cualquier otro equipo arm recibe ahora la versión que los equipos amd64 ya tienen, con el Credential vault y Safe writes nombrados en cada pantalla y en cada idioma. El código es el de 1.6.2, el chart solo cambia su versión, y cada ajuste, ruta, pantalla y herramienta es lo que tiene la 1.6.2.
 
 ## Actualizar y volver atrás
 

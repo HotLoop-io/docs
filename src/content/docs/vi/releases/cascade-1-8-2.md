@@ -7,7 +7,7 @@ sidebar:
 
 ## Đây là gì
 
-1.8.2 là 1.8.1 trên cả arm64. Raspberry Pi và mọi hộp arm khác giờ nhận bản phát hành mà các hộp amd64 đã có: máy khách MCP đưa ra ML-KEM-1024 với P-384 làm trao đổi hậu lượng tử duy nhất.
+1.8.2 là 1.8.1 trên cả arm64. Hộp giá rẻ và mọi hộp arm khác giờ nhận bản phát hành mà các hộp amd64 đã có: máy khách MCP đưa ra ML-KEM-1024 với P-384 làm trao đổi hậu lượng tử duy nhất.
 
 ## Nâng cấp, và quay lại
 

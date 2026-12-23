@@ -10,7 +10,7 @@ editUrl: false
 
 ## Τι έχει κυκλοφορήσει
 
-- **Το chart.** Το `hotloop-codesys` 0.3.8 είναι στο ευρετήριο στο `https://hotloop.io/hotloop-codesys/`, δημοσιευμένο στις 2026-11-19, με όλες τις προηγούμενες εκδόσεις ακόμη δίπλα του. Τυλίγει το HotLoop 4.22.0. Εγκαταστήστε το 0.3.8: [οι σημειώσεις έκδοσης](/el/releases/codesys-0-3-5/) λένε τι άλλαξε κάθε chart.
+- **Το chart.** Το `hotloop-codesys` 0.3.8 είναι στο ευρετήριο στο `https://hotloop.io/hotloop-codesys/`, δημοσιευμένο στις 2026-12-20, με όλες τις προηγούμενες εκδόσεις ακόμη δίπλα του. Τυλίγει το HotLoop 4.22.0. Εγκαταστήστε το 0.3.8: [οι σημειώσεις έκδοσης](/el/releases/codesys-0-3-5/) λένε τι άλλαξε κάθε chart.
 - **Η εικόνα του provisioner.** Το `ghcr.io/hotloop-io/hotloop-provision` στο 0.3.3 κατεβαίνει χωρίς σύνδεση, για amd64 και για arm64, και το chart το τρέχει.
 - **Η καταχώριση στο App Store.** Είναι στο App Store του EmberCORE, και το EmberNet την εγκαθιστά στον tenant σας.
 

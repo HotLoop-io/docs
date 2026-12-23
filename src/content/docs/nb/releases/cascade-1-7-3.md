@@ -7,7 +7,7 @@ sidebar:
 
 ## Hva dette er
 
-1.7.3 er 1.7.1 også på arm64. En Raspberry Pi og hver annen arm-boks får nå utgivelsen amd64-bokser allerede har, med Cascade som MCP-klient: agentsteg som bruker verktøyene til MCP-servere du legger til, en persons godkjenning foran verktøyene du velger, og steget MCP: call a tool. Koden er 1.7.1s, chartet endrer bare versjonen sin, og hver innstilling, rute, skjerm og verktøy er det 1.7.1 har.
+1.7.3 er 1.7.1 også på arm64. En rimelig boks og hver annen arm-boks får nå utgivelsen amd64-bokser allerede har, med Cascade som MCP-klient: agentsteg som bruker verktøyene til MCP-servere du legger til, en persons godkjenning foran verktøyene du velger, og steget MCP: call a tool. Koden er 1.7.1s, chartet endrer bare versjonen sin, og hver innstilling, rute, skjerm og verktøy er det 1.7.1 har.
 
 ## Oppgradere, og gå tilbake
 

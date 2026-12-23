@@ -7,13 +7,13 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop for CODESYS 是一个 Helm Chart，名为 `hotloop-codesys`，它在运行 CODESYS 运行时的同一节点上安装 HotLoop Edge 和一个配置器。Chart 发布在 `https://hotloop.io/hotloop-codesys/`，最新版本是 0.3.10，配置器镜像无需登录即可拉取。在 EmberNet 上它是 App Store 应用。没有 EmberNet 时，它就是 k3s 上的 Helm。
+HotLoop for CODESYS 是一个 Helm Chart，名为 `hotloop-codesys`，它在运行 CODESYS 运行时的同一节点上安装 HotLoop Edge 和一个配置器。Chart 发布在 `https://hotloop.io/hotloop-codesys/`，最新版本是 0.3.15，配置器镜像无需登录即可拉取。在 EmberNet 上它是 App Store 应用。没有 EmberNet 时，它就是 k3s 上的 Helm。
 
 ## 节点首先需要什么
 
 - **同一节点上的 CODESYS 运行时，并在 4840 端口发布它的 OPC UA 服务器。** 配置器从 Kubernetes 获取节点自己的地址，并读取 `<node address>:4840`。运行时自己的 Chart 会在主机上发布该端口。
 - **PLC 程序中的 Symbol Configuration**，开启 *Support OPC UA features*，列出你想看到的变量，或者在声明中给它们加上 `{attribute 'symbol' := 'read'}`。没有 Symbol Configuration 的 PLC 会用一条提示添加的消息回应设置请求。这是对 PLC 项目唯一的改动。
-- **HotLoop 4.24.0**，由该 Chart 封装。CODESYS 连接器随 HotLoop 4.19.4 一起提供。该 Chart 依赖 `~4.24.0` 系列的 `hotloop-edge` Chart。
+- **HotLoop 4.28.0**，由该 Chart 封装。CODESYS 连接器随 HotLoop 4.19.4 一起提供。该 Chart 依赖 `~4.28.0` 系列的 `hotloop-edge` Chart。
 - **一个配置文件。** 一个带一个键的 Secret。[配置文件页面](/zh-hans/codesys/profile/)里有它的格式。
 
 ## 通过 EmberCORE App Store
@@ -26,7 +26,7 @@ HotLoop for CODESYS 是一个 Helm Chart，名为 `hotloop-codesys`，它在运�
 kubectl -n <namespace> create secret generic <release>-profile --from-file=profile.json
 helm repo add hotloop-codesys https://hotloop.io/hotloop-codesys/
 helm repo update
-helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.10 -n <namespace>
+helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.15 -n <namespace>
 ```
 
 把 Secret 命名为 `<release>-profile`，或用 `profile.existingSecret`（Secret）和 `profile.key`（键，默认 `profile.json`）更改 Chart 查找的内容。要把安装固定在运行时所在的节点，设置 `nodeSelector`。如果只要 HotLoop、不要配置文件、想手动设置，用 `--set provisioner.enabled=false` 安装。
@@ -36,7 +36,7 @@ helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.10 -n <name
 用自己的 Chart 并设置 `network.hostNetwork=true` 安装的运行时，会为 WebVisu 占用主机的 8080 端口，所以 HotLoop 的页面在那里不能同时监听 8080。该 Chart 让 HotLoop 的页面在 pod 内监听 8090，并让 Service 保持在 8080，所以 App Store 图块和配置器仍像以前一样访问它。安装时对两者都开启主机网络：
 
 ```bash
-helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.10 -n <namespace> \
+helm install <release> hotloop-codesys/hotloop-codesys --version 0.3.15 -n <namespace> \
   --set hotloop-edge.hostNetwork=true --set hotloop-edge.service.targetPort=8090
 ```
 
@@ -49,7 +49,7 @@ HotLoop 的 OPC UA PubSub 监听器会独占一个 UDP 端口，所以同一个�
 3. 它每五分钟再看一次，并随着 PLC 程序的变化让设备保持正确。配置文件列出而 PLC 现在有的变量会被加入，PLC 不再有的变量会被读作坏值，并带有服务器给出的原因。
 4. 两个 pod 都容忍 `node.kubernetes.io/unreachable` 和 `not-ready`，不设置 `tolerationSeconds`，所以失去控制平面的节点会保留它们。Chart 自己带着这一点，不依赖集群的设置。
 
-OPC UA 服务器、内嵌 broker、带存储转发的边缘发布和备份从首次启动起全部开启，HotLoop Edge 的每项功能都在运行时旁边可用。可通过 `hotloop-edge` 的 values 修改其中任何一项。
+OPC UA 服务器、内嵌 broker、边缘发布和备份是关闭的，因为运行时旁边都不需要它们。如果需要，可通过 `hotloop-edge` 的 values 开启其中一项。
 
 ## 检查
 

@@ -147,7 +147,13 @@ IoT, Edge, Gateway et Relay sortent ensemble d'une même étiquette, ils partage
 
 ## HotLoop for CODESYS
 
+- [Notes de HotLoop for CODESYS 0.3.15](/fr/releases/codesys-0-3-15/)
+- [Notes de HotLoop for CODESYS 0.3.14](/fr/releases/codesys-0-3-14/)
+- [Notes de HotLoop for CODESYS 0.3.13](/fr/releases/codesys-0-3-13/)
+- [Notes de HotLoop for CODESYS 0.3.12](/fr/releases/codesys-0-3-12/)
+- [Notes de HotLoop for CODESYS 0.3.11](/fr/releases/codesys-0-3-11/)
 - [Notes de HotLoop for CODESYS 0.3.10](/fr/releases/codesys-0-3-10/)
+- [Notes de HotLoop for CODESYS 0.3.9](/fr/releases/codesys-0-3-9/)
 - [Notes de HotLoop for CODESYS 0.3.8](/fr/releases/codesys-0-3-8/)
 - [Notes de HotLoop for CODESYS 0.3.7](/fr/releases/codesys-0-3-7/)
 - [Notes de HotLoop for CODESYS 0.3.6](/fr/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ IoT, Edge, Gateway et Relay sortent ensemble d'une même étiquette, ils partage
 
 ## HotLoop Transmitter
 
+- [Notes de version : HotLoop Transmitter 1.4.0](/fr/releases/transmitter-1-4-0/)
 - [Notes de version : HotLoop Transmitter 1.3.0](/fr/releases/transmitter-1-3-0/)
 - [Notes de version : HotLoop Transmitter 1.2.0](/fr/releases/transmitter-1-2-0/)
 - [Notes de version : HotLoop Transmitter 1.1.0](/fr/releases/transmitter-1-1-0/)

@@ -536,7 +536,13 @@ ${rows('cascade')}
 
 ## HotLoop for CODESYS
 
+- [HotLoop for CODESYS 0.3.15 release notes](/releases/codesys-0-3-15/)
+- [HotLoop for CODESYS 0.3.14 release notes](/releases/codesys-0-3-14/)
+- [HotLoop for CODESYS 0.3.13 release notes](/releases/codesys-0-3-13/)
+- [HotLoop for CODESYS 0.3.12 release notes](/releases/codesys-0-3-12/)
+- [HotLoop for CODESYS 0.3.11 release notes](/releases/codesys-0-3-11/)
 - [HotLoop for CODESYS 0.3.10 release notes](/releases/codesys-0-3-10/)
+- [HotLoop for CODESYS 0.3.9 release notes](/releases/codesys-0-3-9/)
 - [HotLoop for CODESYS 0.3.8 release notes](/releases/codesys-0-3-8/)
 - [HotLoop for CODESYS 0.3.7 release notes](/releases/codesys-0-3-7/)
 - [HotLoop for CODESYS 0.3.6 release notes](/releases/codesys-0-3-6/)
@@ -549,6 +555,7 @@ ${rows('cascade')}
 
 ## HotLoop Transmitter
 
+- [HotLoop Transmitter 1.4.0 release notes](/releases/transmitter-1-4-0/)
 - [HotLoop Transmitter 1.3.0 release notes](/releases/transmitter-1-3-0/)
 - [HotLoop Transmitter 1.2.0 release notes](/releases/transmitter-1-2-0/)
 - [HotLoop Transmitter 1.1.0 release notes](/releases/transmitter-1-1-0/)
@@ -557,8 +564,9 @@ ${rows('cascade')}
 }
 
 // Pinned pages: hand-written, with the release versions filled in.
+const prevSync = ONLY ? JSON.parse(readFileSync(join(ROOT, 'src/data/sync.json'), 'utf8')) : null;
 const pinned = [];
-if (existsSync(PINNED) && !ONLY) {
+if (existsSync(PINNED)) {
   const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
   for (const f of walk(PINNED)) {
     const rel = relative(PINNED, f).split('\\').join('/');
@@ -567,10 +575,10 @@ if (existsSync(PINNED) && !ONLY) {
     // is out, somebody reads it again and bumps the line, or the sync stops here.
     const rv = /^reviewed: (\w+)=(\S+)\n/m.exec(t);
     if (rv) {
-      if (releases[rv[1]].version !== rv[2] && !flag('allow-stale-pinned')) fail(`${rel} was last read against ${rv[1]} ${rv[2]}, and the latest release is ${releases[rv[1]].version}. Read the page against that release, then change its reviewed: line.`);
+      if (!ONLY && releases[rv[1]].version !== rv[2] && !flag('allow-stale-pinned')) fail(`${rel} was last read against ${rv[1]} ${rv[2]}, and the latest release is ${releases[rv[1]].version}. Read the page against that release, then change its reviewed: line.`);
       t = t.replace(rv[0], '');
     }
-    t = t.replace(/\{\{(hotloop|flow|cascade)\}\}/g, (_, r) => releases[r].version).replace(/\{\{LICENSE_URL\}\}/g, licenseUrl());
+    t = t.replace(/\{\{(hotloop|flow|cascade)\}\}/g, (_, r) => (ONLY ? prevSync.repos[r].release.version : releases[r].version)).replace(/\{\{LICENSE_URL\}\}/g, licenseUrl());
     // HotLoop for CODESYS has no release of core to read, so its tokens come from the manifest.
     t = t.replace(/\{\{codesysNeeds\}\}/g, CODESYS.needsCore).replace(/\{\{codesysChartRepo\}\}/g, CODESYS.chartRepo).replace(/\{\{codesys\}\}/g, CODESYS.version);
     // A Go template like `{{.Digest}}` in a unit file is content. An unfilled token is {{word}}.
@@ -592,7 +600,7 @@ let sync = {
 // Release pages only: every other page, the pinned pages and which release the sync last read stay what is committed.
 if (ONLY) {
   const prev = JSON.parse(readFileSync(join(ROOT, 'src/data/sync.json'), 'utf8'));
-  sync = { ...prev, pages: [...prev.pages.filter((m) => !m.release), ...meta] };
+  sync = { ...prev, pages: [...prev.pages.filter((m) => !m.release), ...meta], pinned };
 }
 if (!ONLY) for (const [k, v] of legalOut) out.set(k, v);
 // Nothing a public page must not say gets through the sync, whatever the source repo says.

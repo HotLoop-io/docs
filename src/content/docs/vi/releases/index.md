@@ -147,7 +147,13 @@ IoT, Edge, Gateway và Relay phát hành cùng nhau từ một tag, nên dùng c
 
 ## HotLoop for CODESYS
 
+- [Ghi chú phát hành HotLoop for CODESYS 0.3.15](/vi/releases/codesys-0-3-15/)
+- [Ghi chú phát hành HotLoop for CODESYS 0.3.14](/vi/releases/codesys-0-3-14/)
+- [Ghi chú phát hành HotLoop for CODESYS 0.3.13](/vi/releases/codesys-0-3-13/)
+- [Ghi chú phát hành HotLoop for CODESYS 0.3.12](/vi/releases/codesys-0-3-12/)
+- [Ghi chú phát hành HotLoop for CODESYS 0.3.11](/vi/releases/codesys-0-3-11/)
 - [Ghi chú phát hành HotLoop for CODESYS 0.3.10](/vi/releases/codesys-0-3-10/)
+- [Ghi chú phát hành HotLoop for CODESYS 0.3.9](/vi/releases/codesys-0-3-9/)
 - [Ghi chú phát hành HotLoop for CODESYS 0.3.8](/vi/releases/codesys-0-3-8/)
 - [Ghi chú phát hành HotLoop for CODESYS 0.3.7](/vi/releases/codesys-0-3-7/)
 - [Ghi chú phát hành HotLoop for CODESYS 0.3.6](/vi/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ IoT, Edge, Gateway và Relay phát hành cùng nhau từ một tag, nên dùng c
 
 ## HotLoop Transmitter
 
+- [Ghi chú phát hành: HotLoop Transmitter 1.4.0](/vi/releases/transmitter-1-4-0/)
 - [Ghi chú phát hành: HotLoop Transmitter 1.3.0](/vi/releases/transmitter-1-3-0/)
 - [Ghi chú phát hành: HotLoop Transmitter 1.2.0](/vi/releases/transmitter-1-2-0/)
 - [Ghi chú phát hành: HotLoop Transmitter 1.1.0](/vi/releases/transmitter-1-1-0/)

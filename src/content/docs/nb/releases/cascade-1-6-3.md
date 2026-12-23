@@ -7,7 +7,7 @@ sidebar:
 
 ## Hva dette er
 
-1.6.3 er 1.6.2 også på arm64. En Raspberry Pi og hver annen arm-maskin får nå utgaven amd64-maskiner allerede har, med Credential vault og Safe writes navngitt på hver skjerm og i hvert språk. Koden er 1.6.2s, chartet endrer bare versjonen sin, og hver innstilling, rute, skjerm og verktøy er det 1.6.2 har.
+1.6.3 er 1.6.2 også på arm64. En rimelig boks og hver annen arm-maskin får nå utgaven amd64-maskiner allerede har, med Credential vault og Safe writes navngitt på hver skjerm og i hvert språk. Koden er 1.6.2s, chartet endrer bare versjonen sin, og hver innstilling, rute, skjerm og verktøy er det 1.6.2 har.
 
 ## Oppgradere, og gå tilbake
 

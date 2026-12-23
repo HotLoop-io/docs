@@ -10,7 +10,7 @@ editUrl: false
 
 ## ما صدر
 
-- **الـ chart.** الإصدار `hotloop-codesys` 0.3.8 موجود في الفهرس على `https://hotloop.io/hotloop-codesys/`، نُشر في 2026-11-19، مع بقاء كل الإصدارات السابقة بجانبه. وهو يغلّف HotLoop 4.22.0. ثبّت 0.3.8: تذكر [ملاحظات الإصدار](/ar/releases/codesys-0-3-5/) ما غيّره كل chart.
+- **الـ chart.** الإصدار `hotloop-codesys` 0.3.8 موجود في الفهرس على `https://hotloop.io/hotloop-codesys/`، نُشر في 2026-12-20، مع بقاء كل الإصدارات السابقة بجانبه. وهو يغلّف HotLoop 4.22.0. ثبّت 0.3.8: تذكر [ملاحظات الإصدار](/ar/releases/codesys-0-3-5/) ما غيّره كل chart.
 - **صورة الـ provisioner.** الصورة `ghcr.io/hotloop-io/hotloop-provision` بالإصدار 0.3.3 تُسحب دون تسجيل دخول، لمعماريتي amd64 وarm64، ويشغّلها الـ chart.
 - **إدراج App Store.** هو في App Store الخاص بـ EmberCORE، وتثبّته EmberNet على الـ tenant لديك.
 

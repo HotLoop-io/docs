@@ -147,7 +147,13 @@ IoT, Edge, Gateway, Relay는 하나의 태그에서 함께 나오므로 [하나�
 
 ## HotLoop for CODESYS
 
+- [CODESYS 0.3.15 릴리스 노트](/ko/releases/codesys-0-3-15/)
+- [CODESYS 0.3.14 릴리스 노트](/ko/releases/codesys-0-3-14/)
+- [CODESYS 0.3.13 릴리스 노트](/ko/releases/codesys-0-3-13/)
+- [CODESYS 0.3.12 릴리스 노트](/ko/releases/codesys-0-3-12/)
+- [CODESYS 0.3.11 릴리스 노트](/ko/releases/codesys-0-3-11/)
 - [CODESYS 0.3.10 릴리스 노트](/ko/releases/codesys-0-3-10/)
+- [CODESYS 0.3.9 릴리스 노트](/ko/releases/codesys-0-3-9/)
 - [CODESYS 0.3.8 릴리스 노트](/ko/releases/codesys-0-3-8/)
 - [CODESYS 0.3.7 릴리스 노트](/ko/releases/codesys-0-3-7/)
 - [CODESYS 0.3.6 릴리스 노트](/ko/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ IoT, Edge, Gateway, Relay는 하나의 태그에서 함께 나오므로 [하나�
 
 ## HotLoop Transmitter
 
+- [Transmitter 1.4.0 릴리스 노트](/ko/releases/transmitter-1-4-0/)
 - [Transmitter 1.3.0 릴리스 노트](/ko/releases/transmitter-1-3-0/)
 - [Transmitter 1.2.0 릴리스 노트](/ko/releases/transmitter-1-2-0/)
 - [Transmitter 1.1.0 릴리스 노트](/ko/releases/transmitter-1-1-0/)

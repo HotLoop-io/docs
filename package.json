@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "sync": "node scripts/sync-docs.mjs",
-    "build": "node scripts/i18n-check.mjs && node scripts/i18n-source.mjs && node scripts/og.mjs && astro build && node scripts/prefix-base.mjs dist && node scripts/sitemap-lastmod.mjs dist && node scripts/seo-audit.mjs dist && node scripts/voice-gate.test.mjs && node scripts/voice-gate.mjs dist",
+    "build": "node scripts/i18n-check.mjs && node scripts/i18n-source.mjs && node scripts/og.mjs && astro build && node scripts/prefix-base.mjs dist && node scripts/sitemap-lastmod.mjs dist && node scripts/seo-audit.mjs dist && node scripts/voice-gate.test.mjs && node scripts/voice-gate.mjs dist && node scripts/raspberry-gate.mjs dist",
     "preview": "astro preview",
     "pack": "node scripts/pack-pages.mjs dist pages",
     "audit": "node scripts/seo-audit.mjs dist && node scripts/voice-gate.test.mjs && node scripts/voice-gate.mjs dist",

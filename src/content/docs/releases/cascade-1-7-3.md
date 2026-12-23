@@ -9,7 +9,7 @@ sidebar:
 
 ## What this is
 
-1.7.3 is 1.7.1 on arm64 too. A Raspberry Pi and every other arm box now gets the release amd64 boxes already have, with Cascade as an MCP client: agent steps that use the tools of MCP servers you add, a person's approval in front of the tools you choose, and the MCP: call a tool step. The code is 1.7.1's, the chart changes only its version, and every setting, route, screen and tool is what 1.7.1 has.
+1.7.3 is 1.7.1 on arm64 too. A low-cost box and every other arm box now gets the release amd64 boxes already have, with Cascade as an MCP client: agent steps that use the tools of MCP servers you add, a person's approval in front of the tools you choose, and the MCP: call a tool step. The code is 1.7.1's, the chart changes only its version, and every setting, route, screen and tool is what 1.7.1 has.
 
 ## Upgrading, and going back
 

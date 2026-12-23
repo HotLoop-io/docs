@@ -147,7 +147,13 @@ IoT, Edge, Gateway и Relay излизат заедно от един таг, з
 
 ## HotLoop for CODESYS
 
+- [Бележки към HotLoop for CODESYS 0.3.15](/bg/releases/codesys-0-3-15/)
+- [Бележки към HotLoop for CODESYS 0.3.14](/bg/releases/codesys-0-3-14/)
+- [Бележки към HotLoop for CODESYS 0.3.13](/bg/releases/codesys-0-3-13/)
+- [Бележки към HotLoop for CODESYS 0.3.12](/bg/releases/codesys-0-3-12/)
+- [Бележки към HotLoop for CODESYS 0.3.11](/bg/releases/codesys-0-3-11/)
 - [Бележки към HotLoop for CODESYS 0.3.10](/bg/releases/codesys-0-3-10/)
+- [Бележки към HotLoop for CODESYS 0.3.9](/bg/releases/codesys-0-3-9/)
 - [Бележки към HotLoop for CODESYS 0.3.8](/bg/releases/codesys-0-3-8/)
 - [Бележки към HotLoop for CODESYS 0.3.7](/bg/releases/codesys-0-3-7/)
 - [Бележки към HotLoop for CODESYS 0.3.6](/bg/releases/codesys-0-3-6/)
@@ -160,6 +166,7 @@ IoT, Edge, Gateway и Relay излизат заедно от един таг, з
 
 ## HotLoop Transmitter
 
+- [Бележки към HotLoop Transmitter 1.4.0](/bg/releases/transmitter-1-4-0/)
 - [Бележки към HotLoop Transmitter 1.3.0](/bg/releases/transmitter-1-3-0/)
 - [Бележки към HotLoop Transmitter 1.2.0](/bg/releases/transmitter-1-2-0/)
 - [Бележки към HotLoop Transmitter 1.1.0](/bg/releases/transmitter-1-1-0/)

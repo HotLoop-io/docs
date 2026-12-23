@@ -10,7 +10,7 @@ Cette page recense ce qui est publié et ce contre quoi HotLoop for CODESYS a to
 
 ## Ce qui est sorti
 
-- **Le chart.** `hotloop-codesys` 0.3.8 est dans l'index à `https://hotloop.io/hotloop-codesys/`, publié le 2026-11-19, avec toutes les versions précédentes toujours à côté. Il enveloppe HotLoop 4.22.0. Installez la 0.3.8 : [les notes de version](/fr/releases/codesys-0-3-5/) disent ce que chaque chart a changé.
+- **Le chart.** `hotloop-codesys` 0.3.8 est dans l'index à `https://hotloop.io/hotloop-codesys/`, publié le 2026-12-20, avec toutes les versions précédentes toujours à côté. Il enveloppe HotLoop 4.22.0. Installez la 0.3.8 : [les notes de version](/fr/releases/codesys-0-3-5/) disent ce que chaque chart a changé.
 - **L'image du provisioner.** `ghcr.io/hotloop-io/hotloop-provision` en 0.3.3 se récupère sans connexion, pour amd64 et pour arm64, et le chart la fait tourner.
 - **La fiche App Store.** Elle est dans l'App Store EmberCORE, et EmberNet l'installe sur votre tenant.
 

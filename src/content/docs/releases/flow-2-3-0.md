@@ -49,7 +49,7 @@ That is nine more node types, 79 in all: five for HotLoop with its connection, a
 - The write nodes carry the two new fields, empty by default. With no HotLoop picked, a write node behaves as it did in 2.2.0.
 - The schema validator is `santhosh-tekuri/jsonschema` v6 (permissively licensed) and MCP is the Go SDK, `modelcontextprotocol/go-sdk` v1.8.0. Both are new Go modules, so the license text the image carries in `/usr/share/doc/hotloop-flow/` has more entries. The WebAssembly runtime was already in 2.2.0.
 - Three durable queue fixes. A removed durable wire now refuses a late write and counts it as dropped, and removing one no longer waits the whole close timeout on a target that is stuck in a message. Before, a message handed back after the wire was gone stayed charged to the quota until a restart. A drop-oldest wire no longer evicts a message that was already acknowledged or that the pump had just read, which gave the same space back twice and left the queue's depth and the quota below what was on disk. The durable quota text in `docs/durable/README.md` now says a diverted message can put the quota a few messages over for a moment.
-- The README and `docs/bench/` carry the Raspberry Pi 5 results, and the roadmap checks off the Pi 5 and leaves the Pi 4, the Zero 2 W and the SD card writes open.
+- The README and `docs/bench/` carry the low-cost ARM board results, and the roadmap checks off the Pi 5 and leaves the Pi 4, the Zero 2 W and the SD card writes open.
 
 ## Upgrade notes
 

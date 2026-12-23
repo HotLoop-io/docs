@@ -7,7 +7,7 @@ sidebar:
 
 ## Hva dette er
 
-1.6.1 er 1.6.0 også på arm64. En Raspberry Pi og alle andre arm-maskiner får nå utgivelsen amd64-maskiner allerede hadde. Koden er 1.6.0 sin, chartet endrer bare versjonen sin, og hver innstilling, rute, skjerm og hvert verktøy er det 1.6.0 har, inkludert godkjenninger, AI-trinn, Git, beskyttede instanser og kontakter.
+1.6.1 er 1.6.0 også på arm64. En rimelig boks og alle andre arm-maskiner får nå utgivelsen amd64-maskiner allerede hadde. Koden er 1.6.0 sin, chartet endrer bare versjonen sin, og hver innstilling, rute, skjerm og hvert verktøy er det 1.6.0 har, inkludert godkjenninger, AI-trinn, Git, beskyttede instanser og kontakter.
 
 ## Oppgradere, og gå tilbake
 
