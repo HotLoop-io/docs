@@ -14,7 +14,7 @@ editUrl: false
 | Έχετε | Χρησιμοποιήστε | Σελίδα |
 |---|---|---|
 | Ένα cluster k3s ή Kubernetes | Helm | [k3s και Helm](/el/install/helm/) |
-| Ένα Pi, ένα NUC ή έναν μικρό βιομηχανικό υπολογιστή, χωρίς cluster | Podman Quadlet | [Podman Quadlet](/el/install/quadlet/) |
+| Ένα κουτί, ένα NUC ή έναν μικρό βιομηχανικό υπολογιστή, χωρίς cluster | Podman Quadlet | [Podman Quadlet](/el/install/quadlet/) |
 | Όποιο από τα δύο, και θέλετε να ξέρετε πώς συμπεριφέρονται οι ενημερώσεις | | [Ασφαλείς ενημερώσεις](/el/install/auto-update/) |
 
 ## Τι μπορείτε να εγκαταστήσετε σήμερα
@@ -30,7 +30,7 @@ editUrl: false
 | [HotLoop for CODESYS](/el/codesys/overview/) | 0.3.15 | Ναι, ή το App Store του EmberCORE | Όχι | [Εγκατάσταση του HotLoop for CODESYS](/el/codesys/install/) |
 | [HotLoop Transmitter](/el/transmitter/overview/) | 1.3.0 | Όχι, είναι βιβλιοθήκη CODESYS | Όχι, είναι βιβλιοθήκη CODESYS | [Εγκατάσταση του Transmitter](/el/transmitter/install/) |
 
-Τα HotLoop IoT, Edge, Gateway και Relay βγαίνουν από μία ετικέτα, μαζί, γι' αυτό μοιράζονται έναν αριθμό έκδοσης. Τα Flow, Cascade, HotLoop for CODESYS και Transmitter έχουν τον δικό τους. Οι μονάδες Quadlet των IoT, Edge και Gateway χρειάζονται Podman 5.0 ή νεότερο, και η μονάδα του relay έτρεξε σε Podman 4.9.3. Το Debian Bookworm έρχεται με το 4.3, που δεν έχει καθόλου Quadlet, οπότε ένα Pi θέλει Trixie ή νεότερο.
+Τα HotLoop IoT, Edge, Gateway και Relay βγαίνουν από μία ετικέτα, μαζί, γι' αυτό μοιράζονται έναν αριθμό έκδοσης. Τα Flow, Cascade, HotLoop for CODESYS και Transmitter έχουν τον δικό τους. Οι μονάδες Quadlet των IoT, Edge και Gateway χρειάζονται Podman 5.0 ή νεότερο, και η μονάδα του relay έτρεξε σε Podman 4.9.3. Το Debian Bookworm έρχεται με το 4.3, που δεν έχει καθόλου Quadlet, οπότε ένα κουτί θέλει Trixie ή νεότερο.
 
 ## Εγκατάσταση από το EmberNet App Store
 
@@ -78,6 +78,6 @@ editUrl: false
 ## Πριν το βάλετε σε πραγματικό εργοστάσιο
 
 - Διαβάστε [την πύλη εγγραφής](/el/gateway/write-gate/). Είναι ίδια σε κάθε προϊόν, και γι' αυτό τίποτα δεν κινεί μια μηχανή που δεν οπλίσατε.
-- Βάλτε τη βάση δεδομένων σε USB SSD και όχι στην κάρτα SD, αν είναι Pi. Το ιστορικό γράφει όλη μέρα, κάθε μέρα, και οι κάρτες SD πεθαίνουν ακριβώς από αυτό.
+- Βάλτε τη βάση δεδομένων σε USB SSD και όχι στην κάρτα SD, αν είναι κουτί. Το ιστορικό γράφει όλη μέρα, κάθε μέρα, και οι κάρτες SD πεθαίνουν ακριβώς από αυτό.
 - Κρατήστε αντίγραφο ασφαλείας του κλειδιού των κωδικών των συσκευών. Δεν είναι στη βάση δεδομένων ούτε σε αντίγραφο ασφαλείας, άρα είναι μέρος των δεδομένων σας. Τα [Αντίγραφα ασφαλείας](/el/iot/backup/) εξηγούν πώς.
 - Κρατήστε αντίγραφο ασφαλείας πριν ανεβάσετε μια τοποθεσία σε άλλο προϊόν ή αναβαθμίσετε ανάμεσα σε εκδόσεις, και αντιγράψτε το εκτός κουτιού.

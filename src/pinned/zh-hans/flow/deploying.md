@@ -11,7 +11,7 @@ description: "用 Helm 在 Kubernetes 上部署 Flow，在装有 Podman 和 Quad
 
 | 您拥有 | 使用 |
 |---|---|
-| 一个 Kubernetes 集群，包括 Pi 上的 k3s | [Helm](#kubernetes) |
+| 一个 Kubernetes 集群，包括 低成本 ARM 板 上的 k3s | [Helm](#kubernetes) |
 | 一台运行 systemd 的 Linux 机器 | [带 Quadlet 的 Podman](#带-quadlet-的-podman) |
 | 十分钟和好奇心 | [`podman run`](#podman-run) |
 

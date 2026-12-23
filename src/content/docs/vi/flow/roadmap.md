@@ -3,7 +3,7 @@ title: "Lộ trình của Flow"
 description: "Những gì Flow cung cấp hôm nay, từ lịch sử và hoàn tác đến dự phòng nóng và FlowLab, và việc tiếp theo."
 ---
 
-Flow nối dây nhà máy và để bạn rà soát nó như mã. Mỗi lần triển khai đều được so sánh, kiểm thử và cách hoàn tác một cú nhấp. Khi có chuyện xảy ra lúc 3 giờ sáng, bạn thấy chính xác thông điệp đi đường nào và trông ra sao ở mỗi chặng. Nó chạy trong một tệp nhị phân tĩnh đủ nhỏ cho một chiếc Pi, và đọc `flows.json` hiện có của bạn mà không sửa gì.
+Flow nối dây nhà máy và để bạn rà soát nó như mã. Mỗi lần triển khai đều được so sánh, kiểm thử và cách hoàn tác một cú nhấp. Khi có chuyện xảy ra lúc 3 giờ sáng, bạn thấy chính xác thông điệp đi đường nào và trông ra sao ở mỗi chặng. Nó chạy trong một tệp nhị phân tĩnh đủ nhỏ cho một chiếc bo mạch, và đọc `flows.json` hiện có của bạn mà không sửa gì.
 
 Mọi thứ trong mục Có sẵn hôm nay đã có trong Flow từ hôm nay. Tiếp theo cho biết từng mục sẽ làm gì khi đến.
 
@@ -22,6 +22,6 @@ Mọi thứ trong mục Có sẵn hôm nay đã có trong Flow từ hôm nay. Ti
 
 ## Tiếp theo
 
-- **Số liệu bo mạch ARM giá rẻ nhỏ hơn.** Bộ nhớ, thời gian khởi động, thông lượng và số lần ghi mỗi giờ trên thẻ SD, công bố cạnh kết quả của Pi 5.
+- **Số liệu bo mạch ARM giá rẻ nhỏ hơn.** Bộ nhớ, thời gian khởi động, thông lượng và số lần ghi mỗi giờ trên thẻ SD, công bố cạnh kết quả của bo mạch 5.
 - **Thu thập dữ liệu của NI.** Máy khách thu thập dữ liệu chạy với máy chủ của chính NI và một thiết bị.
-- **Một ngày trên Pi.** Một lần chạy kéo dài một ngày trên Pi, công bố cùng số liệu.
+- **Một ngày trên bo mạch.** Một lần chạy kéo dài một ngày trên bo mạch, công bố cùng số liệu.

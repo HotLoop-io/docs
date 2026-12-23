@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop IoT ra mắt lần đầu trong 4.18.10. Image là `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, build cho amd64, arm64 và arm/v7, còn chart là `hotloop-iot` trong cùng kho Helm với phần còn lại của dòng sản phẩm. Cả hai đều tải về không cần đăng nhập. Không có đường Docker hay Compose, và đó là còn một lệnh `podman run` trần chạy từ shell chết theo phiên thì không phải là cài đặt.
 
-Có hai cách. Cụm máy chủ dùng Helm. Pi, NUC hoặc PC công nghiệp nhỏ không có cụm dùng Podman Quadlet. Dù cách nào, cơ sở dữ liệu chỉ chọn một lần: PostgreSQL 17 (mặc định) hoặc một tệp SQLite không cần container cơ sở dữ liệu nào.
+Có hai cách. Cụm máy chủ dùng Helm. bo mạch, NUC hoặc PC công nghiệp nhỏ không có cụm dùng Podman Quadlet. Dù cách nào, cơ sở dữ liệu chỉ chọn một lần: PostgreSQL 17 (mặc định) hoặc một tệp SQLite không cần container cơ sở dữ liệu nào.
 
 ## Helm
 
@@ -62,7 +62,7 @@ Giờ hãy thêm một thiết bị, khám phá các tag của nó và thử ghi
 | `publicUrl` | trống | Địa chỉ để điện thoại trên Wi-Fi nhà máy tới HotLoop. Thiếu nó, thông báo không có liên kết quay lại và ntfy không có nút Xác nhận. |
 | `safety.allowWrites` | `false` | Công tắc tổng. Tắt thì không có gì ghi vào máy, từ bất cứ đâu. |
 | `safety.allowMcpWrites` | `true` | Cho phép tác nhân ghi qua cùng cổng, bật từ 4.19.4. Nó theo công tắc tổng: khi `safety.allowWrites` tắt, không có gì ghi, kể cả tác nhân. Đặt `false` và tác nhân vẫn đọc được cả nhà máy nhưng không bao giờ ghi. |
-| `historian.retentionDays` | `30` | Số ngày lịch sử được giữ. Gateway và Edge giữ 90, vì đĩa của Pi nhỏ. |
+| `historian.retentionDays` | `30` | Số ngày lịch sử được giữ. Gateway và Edge giữ 90, vì đĩa của bo mạch nhỏ. |
 | `logbook.retentionDays` | `90` | Số ngày thay đổi trạng thái thực thể mà [nhật ký](/vi/iot/logbook/) giữ. |
 | `database.postgresql.persistence.size` | `10Gi` | Lịch sử của bạn nằm ở đây. Chọn cỡ theo số tag và thời gian giữ ở trên. |
 | `secretKey.existingSecret` | trống | Một Secret do bạn quản lý chứa khóa mật khẩu thiết bị. Đặt nếu bạn dựng chart bằng `helm template`, vốn không tạo được khóa ổn định. |
@@ -71,7 +71,7 @@ Giờ hãy thêm một thiết bị, khám phá các tag của nó và thử ghi
 
 ## Podman Quadlet
 
-Dành cho hộp không nằm trong cụm. Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết, và ghi nhật ký vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản không có Quadlet, nên Pi cần Trixie trở lên. Đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, vì lịch sử ghi cả ngày và thẻ SD chết đúng vì điều đó.
+Dành cho hộp không nằm trong cụm. Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết, và ghi nhật ký vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản không có Quadlet, nên bo mạch cần Trixie trở lên. Đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, vì lịch sử ghi cả ngày và thẻ SD chết đúng vì điều đó.
 
 Các unit nằm trong thư mục `iot/` của kho HotLoop, dưới `deploy/quadlet/`. [Podman Quadlet](/vi/install/quadlet/) giải thích từng tệp là gì. Bản ngắn cho PostgreSQL:
 
@@ -110,7 +110,7 @@ Từ IoT lên Edge lên Gateway vẫn giữ mọi thiết bị, tag, thực th�
 
 ## Đã chạy đến đâu
 
-Các unit Quadlet của IoT cho SQLite và PostgreSQL đã chạy dưới systemd, không root, từ các tệp đã commit, và một Pi thật dưới systemd với quyền root cùng các image arm 32 bit đã chạy trên phần cứng thật, trên máy vật lý (2026-11-17).
+Các unit Quadlet của IoT cho SQLite và PostgreSQL đã chạy dưới systemd, không root, từ các tệp đã commit, và một bo mạch thật dưới systemd với quyền root cùng các image arm 32 bit đã chạy trên phần cứng thật, trên máy vật lý (2026-11-17).
 
 ## Giấy phép
 

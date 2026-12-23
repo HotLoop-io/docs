@@ -65,7 +65,7 @@ Il blocco conserva gli indirizzi che gli dà, quindi dopo una modifica online ch
 
 ## Come chiamarlo
 
-Chiami l'istanza una volta per ciclo da un solo task. Non chiami un'istanza da due task. Più publisher in un programma vanno bene e ognuno ha il proprio socket; dia a ciascuno il proprio writer group id e dataset writer id.
+Chiami l'istanza una volta per ciclo da un solo task. Non chiami un'istanza da due task. schedaù publisher in un programma vanno bene e ognuno ha il proprio socket; dia a ciascuno il proprio writer group id e dataset writer id.
 
 ## FB_HLTX_TaskInfo: i tempi di scansione di un task
 

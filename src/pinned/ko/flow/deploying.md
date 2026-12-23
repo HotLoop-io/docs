@@ -11,7 +11,7 @@ description: "Helm으로 Kubernetes에, Podman과 Quadlet이 있는 기기에, �
 
 | 보유 환경 | 사용할 것 |
 |---|---|
-| Kubernetes 클러스터(Pi의 k3s 포함) | [Helm](#kubernetes) |
+| Kubernetes 클러스터(보드의 k3s 포함) | [Helm](#kubernetes) |
 | systemd가 도는 Linux 기기 한 대 | [Quadlet을 쓰는 Podman](#quadlet을-쓰는-podman) |
 | 10분과 호기심 | [`podman run`](#podman-run) |
 

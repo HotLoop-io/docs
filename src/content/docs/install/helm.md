@@ -318,7 +318,7 @@ below):
 SQLite is the pure Go one (`modernc.org/sqlite`), compiled into every image, so
 there's no second container, no 300 MB Postgres image on an SD card, and the
 arm builds stay static. Put the file on a volume that outlives the container,
-and on a Pi put that volume on a USB SSD. A historian writing to an SD card all
+and on a low-cost box put that volume on a USB SSD. A historian writing to an SD card all
 day is how you buy a lot of SD cards.
 
 What's the same: every table, every column, every feature. What's different:

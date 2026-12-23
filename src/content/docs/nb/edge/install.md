@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Edge kom første gang i 4.18.10. Imaget er `ghcr.io/hotloop-io/hotloop-edge:4.27.1`, bygget for amd64, arm64 og arm/v7, og chartet er `hotloop-edge` i samme Helm-repository som resten av produktrekken. Begge lastes ned uten innlogging. Det finnes ingen Docker- eller Compose-vei, og en bar `podman run` fra et skall som dør med økten er ikke en installasjon.
 
-Et cluster bruker Helm. En industri-PC eller en Pi uten cluster bruker Podman Quadlet. Databasen velger du én gang: TimescaleDB (standard), vanlig PostgreSQL eller en SQLite-fil helt uten databasecontainer.
+Et cluster bruker Helm. En industri-PC eller en ARM-boks uten cluster bruker Podman Quadlet. Databasen velger du én gang: TimescaleDB (standard), vanlig PostgreSQL eller en SQLite-fil helt uten databasecontainer.
 
 ## Helm
 
@@ -63,7 +63,7 @@ Begge er på fra første installasjon, og hver hviler til den har det den trenge
 
 ## Podman Quadlet
 
-Quadlet gjør containerne om til ekte systemd-tjenester: de starter ved oppstart uten at noen er innlogget, starter på nytt når de dør og logger til journalen. Det krever **Podman 5.0 eller nyere**. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en Pi trenger Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet.
+Quadlet gjør containerne om til ekte systemd-tjenester: de starter ved oppstart uten at noen er innlogget, starter på nytt når de dør og logger til journalen. Det krever **Podman 5.0 eller nyere**. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet.
 
 Enhetene ligger i `edge/`-mappen i HotLoop-repositoryet, under `deploy/quadlet/`, og har de samme navnene som IoT og Gateway sine. [Podman Quadlet](/nb/install/quadlet/) forklarer hver fil.
 
@@ -104,7 +104,7 @@ Fra IoT til Edge til Gateway beholdes hver enhet, tag, entitet, automasjon, alar
 
 ## Hvor langt den er kjørt
 
-Edge sine Quadlet-enheter er kjørt under systemd, uten root, inkludert en oppdatering som migrerer, ikke får startet og rulles tilbake. En ekte Pi under systemd som root og de 32-bits arm-imagene er kjørt på ekte maskinvare, på bare metal (2026-11-17).
+Edge sine Quadlet-enheter er kjørt under systemd, uten root, inkludert en oppdatering som migrerer, ikke får startet og rulles tilbake. En ekte ARM-boks under systemd som root og de 32-bits arm-imagene er kjørt på ekte maskinvare, på bare metal (2026-11-17).
 
 ## Lisens
 

@@ -14,7 +14,7 @@ editUrl: false
 | 您有 | 使用 | 页面 |
 |---|---|---|
 | 一个 k3s 或 Kubernetes 集群 | Helm | [k3s 和 Helm](/zh-hans/install/helm/) |
-| 一块 Pi、一台 NUC 或一台小型工控机，没有集群 | Podman Quadlet | [Podman Quadlet](/zh-hans/install/quadlet/) |
+| 一块 低成本 ARM 板、一台 NUC 或一台小型工控机，没有集群 | Podman Quadlet | [Podman Quadlet](/zh-hans/install/quadlet/) |
 | 两者皆可，并且想了解更新的行为 | | [安全更新](/zh-hans/install/auto-update/) |
 
 ## 今天可以安装的产品
@@ -30,7 +30,7 @@ editUrl: false
 | [HotLoop for CODESYS](/zh-hans/codesys/overview/) | 0.3.15 | 支持，或通过 EmberCORE App Store | 不支持 | [安装 HotLoop for CODESYS](/zh-hans/codesys/install/) |
 | [HotLoop Transmitter](/zh-hans/transmitter/overview/) | 1.3.0 | 不支持，它是 CODESYS 库 | 不支持，它是 CODESYS 库 | [安装 Transmitter](/zh-hans/transmitter/install/) |
 
-HotLoop IoT、Edge、Gateway 和 Relay 出自同一个标签，同步发布，所以共用一个版本号。Flow、Cascade、HotLoop for CODESYS 和 Transmitter 各有自己的版本号。IoT、Edge 和 Gateway 的 Quadlet 单元需要 Podman 5.0 或更高，中继的单元在 Podman 4.9.3 上运行过。Debian Bookworm 自带 4.3，完全没有 Quadlet，所以 Pi 需要 Trixie 或更新的系统。
+HotLoop IoT、Edge、Gateway 和 Relay 出自同一个标签，同步发布，所以共用一个版本号。Flow、Cascade、HotLoop for CODESYS 和 Transmitter 各有自己的版本号。IoT、Edge 和 Gateway 的 Quadlet 单元需要 Podman 5.0 或更高，中继的单元在 Podman 4.9.3 上运行过。Debian Bookworm 自带 4.3，完全没有 Quadlet，所以 低成本 ARM 板 需要 Trixie 或更新的系统。
 
 ## 从 EmberNet App Store 安装
 
@@ -78,6 +78,6 @@ EmberNet 文档也逐页讲解同样的安装过程：[EmberNet 上的 HotLoop G
 ## 在把它放进真实工厂之前
 
 - 请阅读[写入关口](/zh-hans/gateway/write-gate/)。它在每款产品里都一样，这也是没有任何东西能驱动您未解除保护的机器的原因。
-- 如果是 Pi，请把数据库放在 USB SSD 上，而不是 SD 卡。历史数据每天全天都在写入，SD 卡正是死于这个。
+- 如果是 低成本 ARM 板，请把数据库放在 USB SSD 上，而不是 SD 卡。历史数据每天全天都在写入，SD 卡正是死于这个。
 - 备份设备密码密钥。它不在数据库里，也不在备份里，所以它本身就是您数据的一部分。做法见[备份](/zh-hans/iot/backup/)。
 - 把站点升到更高一级的产品、或跨版本升级之前，先做备份，并把备份复制到设备之外。

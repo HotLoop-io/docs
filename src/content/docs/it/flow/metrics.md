@@ -37,7 +37,7 @@ Prometheus su `/metrics`, per nodo, con le etichette `node` e `type` su tutto ci
 | `hotloop_flow_context_flush_failures_total` | counter | Scritture del contesto fallite. Le modifiche vengono conservate e riprovate. Dovrebbe essere zero. |
 | `hotloop_flow_audit_write_failures_total` | counter | Voci di audit che non è stato possibile scrivere. Dovrebbe restare zero per sempre. |
 | `hotloop_flow_traces_kept` | gauge | Tracce di messaggi nel buffer in questo momento. |
-| `hotloop_flow_trace_bytes` | gauge | Più o meno quanto occupano. Limitato da `trace.maxBytes`. |
+| `hotloop_flow_trace_bytes` | gauge | schedaù o meno quanto occupano. Limitato da `trace.maxBytes`. |
 | `hotloop_flow_traces_started_total` | counter | Tracce di messaggi avviate. |
 | `hotloop_flow_traces_forgotten_total` | counter | Tracce espulse per fare spazio. |
 | `hotloop_flow_traces_skipped_total` | counter | Messaggi non tracciati perché si è raggiunto `trace.perSecond`. |

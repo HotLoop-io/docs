@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Edge first shipped in 4.18.10. The image is `ghcr.io/hotloop-io/hotloop-edge:4.27.1`, built for amd64, arm64 and arm/v7, and the chart is `hotloop-edge` in the same Helm repository as the rest of the lineup. Both pull with no login. There is no Docker or Compose path, and a bare `podman run` from a shell that dies with the session isn't an install.
 
-A cluster gets Helm. An industrial PC or a Pi with no cluster gets Podman Quadlet. The database is a choice you make once: TimescaleDB (the default), plain PostgreSQL or a SQLite file with no database container at all.
+A cluster gets Helm. An industrial PC or a low-cost box with no cluster gets Podman Quadlet. The database is a choice you make once: TimescaleDB (the default), plain PostgreSQL or a SQLite file with no database container at all.
 
 ## Helm
 
@@ -63,7 +63,7 @@ Both are on from the first install, and each idles until it has what it needs, s
 
 ## Podman Quadlet
 
-Quadlet turns the containers into real systemd services: they start on boot with nobody logged in, restart when they die, and log to the journal. It needs **Podman 5.0 or newer**. Debian Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer. Put the database volume on a USB SSD and not the SD card.
+Quadlet turns the containers into real systemd services: they start on boot with nobody logged in, restart when they die, and log to the journal. It needs **Podman 5.0 or newer**. Debian Bookworm ships 4.3, which has no Quadlet at all, so a low-cost box wants Trixie or newer. Put the database volume on a USB SSD and not the SD card.
 
 The units are in the `edge/` directory of the HotLoop repository, under `deploy/quadlet/`, and they have the same names as IoT's and the Gateway's. [Podman Quadlet](/install/quadlet/) explains each file.
 
@@ -104,7 +104,7 @@ IoT to Edge to the Gateway keeps every device, tag, entity, automation, alarm, u
 
 ## How far it has been run
 
-The Edge Quadlet units have been run under systemd, rootless, including an update that migrates, can't start, and gets rolled back. A real Pi under systemd as root and the 32-bit arm images have been run on real hardware, on bare metal (2026-11-17).
+The Edge Quadlet units have been run under systemd, rootless, including an update that migrates, can't start, and gets rolled back. A real low-cost box under systemd as root and the 32-bit arm images have been run on real hardware, on bare metal (2026-11-17).
 
 ## License
 

@@ -14,7 +14,7 @@ Det er to måter å kjøre et HotLoop-produkt på for alvor: Helm på k3s eller 
 | Du har | Bruk | Side |
 |---|---|---|
 | En k3s- eller Kubernetes-klynge | Helm | [k3s og Helm](/nb/install/helm/) |
-| En Pi, en NUC eller en liten industri-PC, uten klynge | Podman Quadlet | [Podman Quadlet](/nb/install/quadlet/) |
+| En ARM-boks, en NUC eller en liten industri-PC, uten klynge | Podman Quadlet | [Podman Quadlet](/nb/install/quadlet/) |
 | Begge deler, og du vil vite hvordan oppdateringer oppfører seg | | [Trygge oppdateringer](/nb/install/auto-update/) |
 
 ## Hva du kan installere i dag
@@ -30,7 +30,7 @@ Det er to måter å kjøre et HotLoop-produkt på for alvor: Helm på k3s eller 
 | [HotLoop for CODESYS](/nb/codesys/overview/) | 0.3.15 | Ja, eller EmberCORE App Store | Nei | [Installer HotLoop for CODESYS](/nb/codesys/install/) |
 | [HotLoop Transmitter](/nb/transmitter/overview/) | 1.3.0 | Nei, det er et CODESYS-bibliotek | Nei, det er et CODESYS-bibliotek | [Installer Transmitter](/nb/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway og Relay kommer fra én tagg, i takt, så de deler et versjonsnummer. Flow, Cascade, HotLoop for CODESYS og Transmitter har sitt eget. Quadlet-enhetene for IoT, Edge og Gateway trenger Podman 5.0 eller nyere, og releens enhet ble kjørt på Podman 4.9.3. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en Pi trenger Trixie eller nyere.
+HotLoop IoT, Edge, Gateway og Relay kommer fra én tagg, i takt, så de deler et versjonsnummer. Flow, Cascade, HotLoop for CODESYS og Transmitter har sitt eget. Quadlet-enhetene for IoT, Edge og Gateway trenger Podman 5.0 eller nyere, og releens enhet ble kjørt på Podman 4.9.3. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Trixie eller nyere.
 
 ## Installer fra EmberNet App Store
 
@@ -78,6 +78,6 @@ EmberNet-dokumentasjonen går gjennom den samme installasjonen side for side: [H
 ## Før du setter en på et ekte anlegg
 
 - Les [skriveporten](/nb/gateway/write-gate/). Den er lik i alle produkter, og det er derfor ingenting flytter en maskin du ikke har armert.
-- Legg databasen på en USB-SSD og ikke på SD-kortet, hvis det er en Pi. Historikken skriver hele dagen, hver dag, og SD-kort dør nettopp av det.
+- Legg databasen på en USB-SSD og ikke på SD-kortet, hvis det er en ARM-boks. Historikken skriver hele dagen, hver dag, og SD-kort dør nettopp av det.
 - Ta sikkerhetskopi av nøkkelen til enhetspassordene. Den ligger ikke i databasen og ikke i en sikkerhetskopi, så den er en del av dataene dine. [Sikkerhetskopier](/nb/iot/backup/) forklarer hvordan.
 - Ta en sikkerhetskopi før du flytter en lokasjon opp et produkt eller oppgraderer på tvers av en utgivelse, og kopier den bort fra boksen.

@@ -146,7 +146,7 @@ Restore it with HotLoop <its version> or a later release
 
 バックアップは、どのデータベースが取ったものでも同じものです。PostgreSQLのバイナリCOPYファイルと、各列のPostgres型を示すマニフェストだからです。そのため、工場を1つのデータベースから別のデータベースに移すことは、古い方でバックアップを取り、新しい方に復元することに尽きます。それ以外は何もありません。
 
-- **SQLiteからPostgresまたはTimescaleDBへ。** ファイルでは足りなくなったPiの場合です。バックアップを取り、`HOTLOOP_DB_*`を新しいサーバーに向け(`HOTLOOP_DB_TYPE=postgres`)、復元します。TimescaleDBサーバーでは、履歴はhypertableに入ります。
+- **SQLiteからPostgresまたはTimescaleDBへ。** ファイルでは足りなくなったボードの場合です。バックアップを取り、`HOTLOOP_DB_*`を新しいサーバーに向け(`HOTLOOP_DB_TYPE=postgres`)、復元します。TimescaleDBサーバーでは、履歴はhypertableに入ります。
 - **PostgresまたはTimescaleDBからSQLiteへ。** 小さな機器に規模を落とす工場の場合です。逆方向も同じで、`HOTLOOP_DB_TYPE=sqlite`を使います。
 - **通常のPostgresからTimescaleDBへ、そしてその逆。** 履歴モードは固定されるため、GatewayをIoT機器の通常のPostgresに向けるとパーティションが維持されます。hypertableにしたい場合は、新しいTimescaleDBに復元します。逆方向ではパーティションになります。
 

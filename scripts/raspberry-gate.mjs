@@ -19,7 +19,7 @@ for (const f of walk(dist).filter((f) => f.endsWith('index.html'))) {
   const root = parse(readFileSync(f, 'utf8'));
   const main = root.querySelector('main') || root;
   main.querySelectorAll('script,style,svg').forEach((e) => e.remove());
-  const n = (main.text.match(/Raspberry[\s\u00a0-]*Pi/gi) || []).length;
+  const n = (main.text.match(/Raspberry[\s\u00a0-]*Pi|(?<![A-Za-z0-9])Pi(?![A-Za-z0-9])|树莓派/g) || []).length;
   if (n) now[route] = n;
 }
 const baseFile = join(ROOT, 'sales-voice-gate/raspberry-pi-baseline.json');

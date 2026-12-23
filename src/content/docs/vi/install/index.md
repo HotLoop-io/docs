@@ -14,7 +14,7 @@ Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s
 | Bạn có | Dùng | Trang |
 |---|---|---|
 | Một cụm k3s hoặc Kubernetes | Helm | [k3s và Helm](/vi/install/helm/) |
-| Một Pi, một NUC hoặc một máy tính công nghiệp nhỏ, không có cụm | Podman Quadlet | [Podman Quadlet](/vi/install/quadlet/) |
+| Một bo mạch, một NUC hoặc một máy tính công nghiệp nhỏ, không có cụm | Podman Quadlet | [Podman Quadlet](/vi/install/quadlet/) |
 | Cái nào cũng được, và bạn muốn biết các bản cập nhật hoạt động ra sao | | [Cập nhật an toàn](/vi/install/auto-update/) |
 
 ## Những gì bạn cài được hôm nay
@@ -30,7 +30,7 @@ Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s
 | [HotLoop for CODESYS](/vi/codesys/overview/) | 0.3.15 | Có, hoặc App Store của EmberCORE | Không | [Cài đặt HotLoop for CODESYS](/vi/codesys/install/) |
 | [HotLoop Transmitter](/vi/transmitter/overview/) | 1.3.0 | Không, nó là một thư viện CODESYS | Không, nó là một thư viện CODESYS | [Cài đặt Transmitter](/vi/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway và Relay ra cùng một thẻ, đồng bộ, nên chung một số phiên bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có số riêng. Các đơn vị Quadlet của IoT, Edge và Gateway cần Podman 5.0 trở lên, còn đơn vị của relay đã được chạy trên Podman 4.9.3. Debian Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một Pi cần Trixie trở lên.
+HotLoop IoT, Edge, Gateway và Relay ra cùng một thẻ, đồng bộ, nên chung một số phiên bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có số riêng. Các đơn vị Quadlet của IoT, Edge và Gateway cần Podman 5.0 trở lên, còn đơn vị của relay đã được chạy trên Podman 4.9.3. Debian Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một bo mạch cần Trixie trở lên.
 
 ## Cài đặt từ EmberNet App Store
 
@@ -78,6 +78,6 @@ Tài liệu EmberNet cũng hướng dẫn cùng cách cài đặt này theo từ
 ## Trước khi đưa một sản phẩm vào nhà máy thật
 
 - Hãy đọc [cổng ghi](/vi/gateway/write-gate/). Nó giống nhau ở mọi sản phẩm, và đó là lý do không gì điều khiển được một máy mà bạn chưa cho phép.
-- Đặt cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, nếu là Pi. Lịch sử ghi cả ngày, mỗi ngày, và thẻ SD chết chính vì điều đó.
+- Đặt cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, nếu là bo mạch. Lịch sử ghi cả ngày, mỗi ngày, và thẻ SD chết chính vì điều đó.
 - Sao lưu khóa mật khẩu thiết bị. Nó không nằm trong cơ sở dữ liệu và không nằm trong bản sao lưu, nên nó là một phần dữ liệu của bạn. [Sao lưu](/vi/iot/backup/) giải thích cách làm.
 - Sao lưu trước khi nâng một địa điểm lên sản phẩm cao hơn hoặc nâng cấp qua một bản phát hành, và chép nó ra ngoài thiết bị.

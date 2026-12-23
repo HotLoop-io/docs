@@ -29,7 +29,7 @@ The table that follows compares the four core products.
 
 | <span class="sr-only">Details</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
-| What it's for | The automation base. A Pi, a NUC, a box in a closet | A box at the machine, with the uplink allowed to die | The site brain | Poll, forward, survive. No database, no UI |
+| What it's for | The automation base. A low-cost box, a NUC, a box in a closet | A box at the machine, with the uplink allowed to die | The site brain | Poll, forward, survive. No database, no UI |
 | Entities, automations, helpers, scripts, recipes, blueprints, Glass screens, logbook, notifications, MCP, MQTT with discovery, ISA-18.2 alarms, backups, every driver | yes | yes | yes | drivers only |
 | OPC UA server, Sparkplug edge publishing with store and forward | | yes | yes | publishing only |
 | Fleet, multi-site, scheduled reports | | | yes | |
@@ -81,7 +81,7 @@ So a smaller product answers for what it doesn't have instead of pretending:
 
 ## Which one
 
-- **A Pi, smart plugs, a few sensors, an MQTT broker full of Tasmota and
+- **A low-cost box, smart plugs, a few sensors, an MQTT broker full of Tasmota and
   Zigbee2MQTT, or one PLC on a bench:** IoT. It's the smallest image (about 29
   MB on arm) and plain PostgreSQL's image is a sixth of TimescaleDB's, which on
   an SD card is the number that matters.

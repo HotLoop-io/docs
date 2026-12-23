@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Edge erschien erstmals in 4.18.10. Das Image ist `ghcr.io/hotloop-io/hotloop-edge:4.27.1`, gebaut für amd64, arm64 und arm/v7, und das Chart ist `hotloop-edge` im selben Helm-Repository wie der Rest der Produktreihe. Beides lässt sich ohne Anmeldung laden. Es gibt keinen Docker- oder Compose-Weg, und ein bloßes `podman run` aus einer Shell, die mit der Sitzung stirbt, ist keine Installation.
 
-Ein Cluster nimmt Helm. Ein Industrie-PC oder ein Pi ohne Cluster nimmt Podman Quadlet. Die Datenbank wählen Sie einmal: TimescaleDB (der Standard), reines PostgreSQL oder eine SQLite-Datei ganz ohne Datenbank-Container.
+Ein Cluster nimmt Helm. Ein Industrie-PC oder ein Board ohne Cluster nimmt Podman Quadlet. Die Datenbank wählen Sie einmal: TimescaleDB (der Standard), reines PostgreSQL oder eine SQLite-Datei ganz ohne Datenbank-Container.
 
 ## Helm
 
@@ -63,7 +63,7 @@ Beide sind von der ersten Installation an an, und jedes bleibt untätig, bis es 
 
 ## Podman Quadlet
 
-Quadlet macht aus den Containern echte systemd-Dienste: Sie starten beim Booten, ohne dass jemand angemeldet ist, starten neu, wenn sie sterben, und schreiben ins Journal. Es braucht **Podman 5.0 oder neuer**. Debian Bookworm liefert 4.3, das gar kein Quadlet hat, also braucht ein Pi Trixie oder neuer. Legen Sie das Datenbank-Volume auf eine USB-SSD und nicht auf die SD-Karte.
+Quadlet macht aus den Containern echte systemd-Dienste: Sie starten beim Booten, ohne dass jemand angemeldet ist, starten neu, wenn sie sterben, und schreiben ins Journal. Es braucht **Podman 5.0 oder neuer**. Debian Bookworm liefert 4.3, das gar kein Quadlet hat, also braucht ein Board Trixie oder neuer. Legen Sie das Datenbank-Volume auf eine USB-SSD und nicht auf die SD-Karte.
 
 Die Units liegen im Verzeichnis `edge/` des HotLoop-Repositorys, unter `deploy/quadlet/`, und heißen genauso wie die von IoT und vom Gateway. [Podman Quadlet](/de/install/quadlet/) erklärt jede Datei.
 
@@ -104,7 +104,7 @@ Von IoT zu Edge zum Gateway bleibt jedes Gerät, jeder Tag, jede Entität, Autom
 
 ## Wie weit es erprobt ist
 
-Die Edge-Quadlet-Units wurden unter systemd rootless ausgeführt, einschließlich eines Updates, das migriert, nicht starten kann und zurückgerollt wird. Ein echter Pi unter systemd als root und die 32-Bit-arm-Images wurden auf echter Hardware ausgeführt, auf Bare Metal (2026-11-17).
+Die Edge-Quadlet-Units wurden unter systemd rootless ausgeführt, einschließlich eines Updates, das migriert, nicht starten kann und zurückgerollt wird. Ein echtes Board unter systemd als root und die 32-Bit-arm-Images wurden auf echter Hardware ausgeführt, auf Bare Metal (2026-11-17).
 
 ## Lizenz
 

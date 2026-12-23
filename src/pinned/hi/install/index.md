@@ -12,7 +12,7 @@ HotLoop उत्पाद को असल में चलाने के द
 | आपके पास | उपयोग करें | पृष्ठ |
 |---|---|---|
 | k3s या Kubernetes क्लस्टर | Helm | [k3s और Helm](/hi/install/helm/) |
-| Pi, NUC या छोटा औद्योगिक PC, बिना क्लस्टर के | Podman Quadlet | [Podman Quadlet](/hi/install/quadlet/) |
+| ARM बोर्ड, NUC या छोटा औद्योगिक PC, बिना क्लस्टर के | Podman Quadlet | [Podman Quadlet](/hi/install/quadlet/) |
 | दोनों में से कोई, और आप जानना चाहते हैं कि अपडेट कैसे व्यवहार करते हैं | | [सुरक्षित अपडेट](/hi/install/auto-update/) |
 
 ## आज आप क्या इंस्टॉल कर सकते हैं
@@ -28,7 +28,7 @@ HotLoop उत्पाद को असल में चलाने के द
 | [HotLoop for CODESYS](/hi/codesys/overview/) | {{codesys}} | हां, या EmberCORE App Store | नहीं | [HotLoop for CODESYS इंस्टॉल करें](/hi/codesys/install/) |
 | [HotLoop Transmitter](/hi/transmitter/overview/) | 1.3.0 | नहीं, यह एक CODESYS लाइब्रेरी है | नहीं, यह एक CODESYS लाइब्रेरी है | [Transmitter इंस्टॉल करें](/hi/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway और Relay एक ही टैग से, एक साथ निकलते हैं, इसलिए इनका संस्करण संख्या एक है। Flow, Cascade, HotLoop for CODESYS और Transmitter की अपनी है। IoT, Edge और Gateway की Quadlet यूनिट को Podman 5.0 या नया चाहिए, और रिले की यूनिट Podman 4.9.3 पर चलाई गई थी। Debian Bookworm के साथ 4.3 आता है, जिसमें Quadlet है ही नहीं, इसलिए Pi को Trixie या नया चाहिए।
+HotLoop IoT, Edge, Gateway और Relay एक ही टैग से, एक साथ निकलते हैं, इसलिए इनका संस्करण संख्या एक है। Flow, Cascade, HotLoop for CODESYS और Transmitter की अपनी है। IoT, Edge और Gateway की Quadlet यूनिट को Podman 5.0 या नया चाहिए, और रिले की यूनिट Podman 4.9.3 पर चलाई गई थी। Debian Bookworm के साथ 4.3 आता है, जिसमें Quadlet है ही नहीं, इसलिए ARM बोर्ड को Trixie या नया चाहिए।
 
 ## EmberNet App Store से इंस्टॉल करें
 
@@ -76,6 +76,6 @@ EmberNet के दस्तावेज़ भी यही इंस्टॉ�
 ## इसे असली प्लांट पर लगाने से पहले
 
 - [राइट गेट](/hi/gateway/write-gate/) पढ़ें। यह हर उत्पाद में एक जैसा है, और इसी कारण कुछ भी ऐसी मशीन को नहीं चलाता जिसे आपने आर्म नहीं किया।
-- अगर Pi है, तो डेटाबेस SD कार्ड पर नहीं, USB SSD पर रखें। इतिहास रोज़ पूरे दिन लिखता है, और SD कार्ड ठीक इसी से मरते हैं।
+- अगर ARM बोर्ड है, तो डेटाबेस SD कार्ड पर नहीं, USB SSD पर रखें। इतिहास रोज़ पूरे दिन लिखता है, और SD कार्ड ठीक इसी से मरते हैं।
 - डिवाइस पासवर्ड कुंजी का बैकअप लें। यह न डेटाबेस में है न बैकअप में, इसलिए यह आपके डेटा का हिस्सा है। कैसे, यह [बैकअप](/hi/iot/backup/) बताता है।
 - किसी साइट को ऊपर के उत्पाद पर ले जाने या रिलीज़ के पार अपग्रेड करने से पहले बैकअप लें, और उसे बॉक्स से बाहर कॉपी करें।

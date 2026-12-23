@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Edge 首次发布于 4.18.10。镜像是 `ghcr.io/hotloop-io/hotloop-edge:4.27.1`，为 amd64、arm64 和 arm/v7 构建，图表是与产品系列其余部分同一个 Helm 仓库中的 `hotloop-edge`。两者都无需登录即可拉取。我们没有提供 Docker 或 Compose 路径，从会随会话一起结束的 shell 里直接敲一条 `podman run` 也不算安装。
 
-有集群就用 Helm。没有集群的工业 PC 或 Pi 用 Podman Quadlet。数据库只需选一次：TimescaleDB（默认）、普通 PostgreSQL，或完全不需要数据库容器的 SQLite 文件。
+有集群就用 Helm。没有集群的工业 PC 或 低成本 ARM 板 用 Podman Quadlet。数据库只需选一次：TimescaleDB（默认）、普通 PostgreSQL，或完全不需要数据库容器的 SQLite 文件。
 
 ## Helm
 
@@ -63,7 +63,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-Quadlet 把容器变成真正的 systemd 服务：无人登录时随开机启动，崩溃后重启，并写入日志。它需要 **Podman 5.0 或更高版本**。Debian Bookworm 自带的是 4.3，完全没有 Quadlet，所以 Pi 需要 Trixie 或更新的系统。数据库卷请放在 USB SSD 上，不要放在 SD 卡上。
+Quadlet 把容器变成真正的 systemd 服务：无人登录时随开机启动，崩溃后重启，并写入日志。它需要 **Podman 5.0 或更高版本**。Debian Bookworm 自带的是 4.3，完全没有 Quadlet，所以 低成本 ARM 板 需要 Trixie 或更新的系统。数据库卷请放在 USB SSD 上，不要放在 SD 卡上。
 
 这些单元在 HotLoop 仓库 `deploy/quadlet/` 下的 `edge/` 目录中，名称与 IoT 和 Gateway 的相同。每个文件的说明见 [Podman Quadlet](/zh-hans/install/quadlet/)。
 
@@ -104,7 +104,7 @@ sudo systemctl enable --now podman-auto-update.timer
 
 ## 已经运行到什么程度
 
-Edge 的 Quadlet 单元已在 systemd 下以非 root 方式运行过，包括一次会迁移、无法启动并被回滚的更新。真实的 Pi 在 systemd 下以 root 运行，以及 32 位 arm 镜像，都已在真实硬件上、裸机环境中运行过（2026-11-17）。
+Edge 的 Quadlet 单元已在 systemd 下以非 root 方式运行过，包括一次会迁移、无法启动并被回滚的更新。真实的 低成本 ARM 板 在 systemd 下以 root 运行，以及 32 位 arm 镜像，都已在真实硬件上、裸机环境中运行过（2026-11-17）。
 
 ## 许可
 

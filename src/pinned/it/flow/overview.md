@@ -9,7 +9,7 @@ Questa pagina descrive anche alcune novità più recenti di HotLoop Flow {{flow}
 
 **Cablare l'impianto. Rivederlo come codice.**
 
-HotLoop Flow è un motore di flussi visuale per l'impianto, scritto in Go. Si collegano sensori, broker, PLC e database su una tela, e li esegue in un unico binario statico abbastanza piccolo per un Pi, con uno scheduler che non cede quando un sensore comincia a parlare più in fretta di ciò che lo legge.
+HotLoop Flow è un motore di flussi visuale per l'impianto, scritto in Go. Si collegano sensori, broker, PLC e database su una tela, e li esegue in un unico binario statico abbastanza piccolo per una scheda, con uno scheduler che non cede quando un sensore comincia a parlare più in fretta di ciò che lo legge.
 
 ## Alternative a Node-RED e alternative a LabVIEW
 
@@ -70,7 +70,7 @@ Lo stesso flusso e gli stessi comandi, il 2026-10-22, su una scheda ARM economic
 | Motore, catena di cinque nodi, senza I/O | **7.74 a 8.15 µs a messaggio**, 4.0 KB allocati |
 | HTTP, lo stesso comando mantenuto per 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-L'ultima riga è quella onesta per una macchina che resta sotto carico. La scheda ha raggiunto il limite di temperatura morbido in meno di un minuto, ha iniziato a ridurre la frequenza dopo circa due minuti ed è rimasta a 83 a 86 C con il clock a 1.5 a 1.7 GHz per il resto del tempo. La [pagina dei benchmark](/it/flow/benchmarks/#risultati-su-un-raspberry-pi-5) ha la prova sul Pi per intero.
+L'ultima riga è quella onesta per una macchina che resta sotto carico. La scheda ha raggiunto il limite di temperatura morbido in meno di un minuto, ha iniziato a ridurre la frequenza dopo circa due minuti ed è rimasta a 83 a 86 C con il clock a 1.5 a 1.7 GHz per il resto del tempo. La [pagina dei benchmark](/it/flow/benchmarks/#risultati-su-un-raspberry-pi-5) ha la prova sul scheda per intero.
 
 La [pagina dei benchmark](/it/flow/benchmarks/) ha il metodo e le avvertenze.
 

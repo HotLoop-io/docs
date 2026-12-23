@@ -5,7 +5,7 @@ description: "Målt oppstartstid, minne, gjennomstrømning og forsinkelse for Fl
 
 Bare absolutte tall. En sammenstilling side om side flytter seg hver gang boksen endres, og ender opp med å beskrive det andre mer enn dette.
 
-Flow svarer på omtrent 15 000 forespørsler i sekundet på en stasjonær og omtrent 13 000 i sekundet på en rimelig ARM-boks, med under 30 MiB minne på den stasjonære og 42 MiB på Pi-en. Det er hele poenget med en flytmotor som er liten nok for boksen på produksjonsgulvet.
+Flow svarer på omtrent 15 000 forespørsler i sekundet på en stasjonær og omtrent 13 000 i sekundet på en rimelig ARM-boks, med under 30 MiB minne på den stasjonære og 42 MiB på boksen. Det er hele poenget med en flytmotor som er liten nok for boksen på produksjonsgulvet.
 
 ## Flyten
 

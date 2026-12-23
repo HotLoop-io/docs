@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop IoT は 4.18.10 で初めて公開されました。イメージは amd64、arm64、arm/v7 向けにビルドされた `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}` で、チャートはほかの製品と同じ Helm リポジトリにある `hotloop-iot` です。どちらもログインなしで取得できます。Docker や Compose の経路は用意していません。セッションとともに終了するシェルから実行しただけの `podman run` は、インストールとは言えません。
 
-方法は 2 つです。クラスターには Helm を使います。クラスターのない Pi、NUC、小型の産業用 PC には Podman Quadlet を使います。どちらでも、データベースは一度だけ選びます。PostgreSQL 17(既定)か、データベースコンテナを一切使わない SQLite ファイルです。
+方法は 2 つです。クラスターには Helm を使います。クラスターのない ボード、NUC、小型の産業用 PC には Podman Quadlet を使います。どちらでも、データベースは一度だけ選びます。PostgreSQL 17(既定)か、データベースコンテナを一切使わない SQLite ファイルです。
 
 ## Helm
 
@@ -62,7 +62,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 | `publicUrl` | 空 | 工場の Wi-Fi 上のスマートフォンが HotLoop に接続するアドレスです。ないと通知に戻るリンクがなく、ntfy に確認ボタンも付きません。 |
 | `safety.allowWrites` | `false` | マスタースイッチです。オフなら、どこからも機械には何も書き込まれません。 |
 | `safety.allowMcpWrites` | `true` | エージェントが同じゲートを通して書き込めるようにする設定で、4.19.4 からオンです。マスタースイッチに従います。`safety.allowWrites` がオフなら、エージェントを含め何も書き込みません。`false` にすると、エージェントは工場全体を読み取れても、書き込みは決してできません。 |
-| `historian.retentionDays` | `30` | 履歴を保持する日数です。Pi のディスクは小さいため、Gateway と Edge は 90 日保持します。 |
+| `historian.retentionDays` | `30` | 履歴を保持する日数です。ボード のディスクは小さいため、Gateway と Edge は 90 日保持します。 |
 | `logbook.retentionDays` | `90` | [ログブック](/ja/iot/logbook/)が保持するエンティティの状態変化の日数です。 |
 | `database.postgresql.persistence.size` | `10Gi` | 履歴はここに保存されます。タグ数と上の保持期間に合わせてサイズを決めてください。 |
 | `secretKey.existingSecret` | 空 | デバイスパスワードの鍵を保持する、自分で管理する Secret です。安定した鍵を生成できない `helm template` でチャートをレンダリングする場合に設定します。 |
@@ -71,7 +71,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-クラスターにないボックス向けです。Quadlet はコンテナを本物の systemd サービスにします。誰もログインしていなくても起動時に開始し、終了すれば再起動し、ジャーナルにログを残します。**Podman 5.0 以降**が必要です。Debian Bookworm には Quadlet のない 4.3 が入っているため、Pi には Trixie 以降が必要です。履歴は一日中書き込まれ、SD カードはまさにそれで壊れるので、データベースのボリュームは SD カードではなく USB SSD に置いてください。
+クラスターにないボックス向けです。Quadlet はコンテナを本物の systemd サービスにします。誰もログインしていなくても起動時に開始し、終了すれば再起動し、ジャーナルにログを残します。**Podman 5.0 以降**が必要です。Debian Bookworm には Quadlet のない 4.3 が入っているため、ボード には Trixie 以降が必要です。履歴は一日中書き込まれ、SD カードはまさにそれで壊れるので、データベースのボリュームは SD カードではなく USB SSD に置いてください。
 
 ユニットは HotLoop リポジトリの `deploy/quadlet/` 以下の `iot/` ディレクトリにあります。各ファイルの説明は [Podman Quadlet](/ja/install/quadlet/) にあります。PostgreSQL の場合の要点は次のとおりです。
 
@@ -110,7 +110,7 @@ IoT から Edge、さらに Gateway へ移しても、すべてのデバイス�
 
 ## どこまで実行したか
 
-IoT の SQLite と PostgreSQL の Quadlet ユニットは、コミット済みのファイルから、ルートなしの systemd で実行しています。実際の Pi をルート権限の systemd で動かした実行と、32 ビット arm イメージの実行は、実機のベアメタルで行いました(2026-11-17)。
+IoT の SQLite と PostgreSQL の Quadlet ユニットは、コミット済みのファイルから、ルートなしの systemd で実行しています。実際の ボード をルート権限の systemd で動かした実行と、32 ビット arm イメージの実行は、実機のベアメタルで行いました(2026-11-17)。
 
 ## ライセンス
 

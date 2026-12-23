@@ -47,7 +47,7 @@ Sono altri nove tipi di nodo, 79 in tutto: cinque per HotLoop con la sua conness
 - I nodi di scrittura hanno i due nuovi campi, vuoti per impostazione predefinita. Senza un HotLoop scelto, un nodo di scrittura si comporta come nella 2.2.0.
 - Il validatore di schemi è `santhosh-tekuri/jsonschema` v6 (con licenza permissiva) e MCP è l'SDK Go, `modelcontextprotocol/go-sdk` v1.8.0. Entrambi sono nuovi moduli Go, quindi il testo di licenza che l'immagine porta in `/usr/share/doc/hotloop-flow/` ha più voci. Il runtime WebAssembly era già nella 2.2.0.
 - Tre correzioni alla coda durevole. Un collegamento durevole rimosso ora rifiuta una scrittura in ritardo e la conta come scartata, e rimuoverne uno non attende più l'intero timeout di chiusura su una destinazione bloccata su un messaggio. Prima, un messaggio restituito dopo che il collegamento era sparito restava addebitato alla quota fino a un riavvio. Un collegamento che scarta il più vecchio non espelle più un messaggio già confermato o che la pompa aveva appena letto, cosa che restituiva due volte lo stesso spazio e lasciava la profondità della coda e la quota sotto ciò che era su disco. Il testo sulla quota durevole in `docs/durable/README.md` ora dice che un messaggio deviato può portare la quota di qualche messaggio oltre il limite per un momento.
-- Il README e `docs/bench/` riportano i risultati di una scheda ARM economica, e la roadmap spunta il Pi 5 e lascia aperti il Pi 4, lo Zero 2 W e le scritture sulla scheda SD.
+- Il README e `docs/bench/` riportano i risultati di una scheda ARM economica, e la roadmap spunta il scheda e lascia aperti il scheda, lo Zero 2 W e le scritture sulla scheda SD.
 
 ## Note di aggiornamento
 

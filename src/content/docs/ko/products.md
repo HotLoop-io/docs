@@ -24,7 +24,7 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
 
 | <span class="sr-only">세부 정보</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
-| 용도 | 자동화의 기반. Pi, NUC, 캐비닛 속 박스 | 기계 옆 박스. 상위 연결이 끊겨도 계속 동작합니다 | 사이트의 두뇌 | 폴링하고, 전달하고, 살아남습니다. 데이터베이스도 UI도 없습니다 |
+| 용도 | 자동화의 기반. 보드, NUC, 캐비닛 속 박스 | 기계 옆 박스. 상위 연결이 끊겨도 계속 동작합니다 | 사이트의 두뇌 | 폴링하고, 전달하고, 살아남습니다. 데이터베이스도 UI도 없습니다 |
 | 엔티티, 자동화, 헬퍼, 스크립트, 레시피, 블루프린트, Glass 화면, 로그북, 알림, MCP, 디스커버리를 지원하는 MQTT, ISA-18.2 알람, 백업, 모든 드라이버 | 예 | 예 | 예 | 드라이버만 |
 | OPC UA 서버, 저장 후 전달을 갖춘 Sparkplug 엣지 퍼블리싱 | | 예 | 예 | 퍼블리싱만 |
 | 플릿, 멀티 사이트, 예약 보고서 | | | 예 | |
@@ -55,7 +55,7 @@ Gateway는 4.17.0까지 출시된 이름을 그대로 씁니다. 이미지는 `g
 
 ## 어떤 제품을 고를까
 
-- **Pi, 스마트 플러그, 센서 몇 개, Tasmota와 Zigbee2MQTT가 가득한 MQTT 브로커, 또는 책상 위의 PLC 한 대:** IoT. 이미지가 가장 작고(arm에서 약 29 MB) 일반 PostgreSQL 이미지는 TimescaleDB의 6분의 1이어서, SD 카드에서는 이 숫자가 중요합니다.
+- **보드, 스마트 플러그, 센서 몇 개, Tasmota와 Zigbee2MQTT가 가득한 MQTT 브로커, 또는 책상 위의 PLC 한 대:** IoT. 이미지가 가장 작고(arm에서 약 29 MB) 일반 PostgreSQL 이미지는 TimescaleDB의 6분의 1이어서, SD 카드에서는 이 숫자가 중요합니다.
 - **라인 옆에 고정한 박스로, OPC UA로 SCADA에 데이터를 주거나 Sparkplug로 상위에 게시하며 상위 연결이 끊겨도 버티는 경우:** Edge.
 - **사이트 전체: 모든 라인, 일정에 따라 메일로 보내는 보고서, 보고를 올리는 엣지 릴레이, 한 화면에서 보는 여러 사이트:** Gateway.
 - **폴링하고 전달만 하면 되고 관리할 데이터베이스가 없어야 하는 박스:** Relay. [Relay 레퍼런스](/ko/relay/reference/)를 참조하세요.
@@ -95,7 +95,7 @@ EmberNet에서는 제품마다 App Store에 별도의 카드가 있습니다. "H
 
 클러스터에 속하지 않은 장비용입니다. `deploy/quadlet/` 아래의 제품 디렉터리마다 유닛이 다섯 개 있습니다. `hotloop.network`, `hotloop.container`(앱), `hotloop-db.container`(차트가 실행하는 것과 같은 이미지와 버전의 데이터베이스), `hotloop-db.volume`, `hotloop-data.volume`입니다. 설치 절차는 각 `hotloop.container`의 머리말에 있고, 나머지는 [Podman Quadlet](/ko/install/quadlet/)에 있습니다.
 
-Podman 5.0 이상이 필요합니다. Debian Bookworm에는 Quadlet이 아예 없는 4.3이 들어 있으므로, Pi에는 Debian Trixie 이상이 필요합니다. 앱은 `:stable`을 따르고 Podman의 자동 업데이트가 앱을 옮기며 데이터베이스는 고정됩니다. 방법과 이유는 [Quadlet README](/ko/install/auto-update/)에 있습니다. 어떤 방식으로 설치하든 데이터베이스는 SD 카드가 아니라 USB SSD에 두세요. 이력은 매일 온종일 기록되며, SD 카드는 바로 그 때문에 죽습니다.
+Podman 5.0 이상이 필요합니다. Debian Bookworm에는 Quadlet이 아예 없는 4.3이 들어 있으므로, 보드에는 Debian Trixie 이상이 필요합니다. 앱은 `:stable`을 따르고 Podman의 자동 업데이트가 앱을 옮기며 데이터베이스는 고정됩니다. 방법과 이유는 [Quadlet README](/ko/install/auto-update/)에 있습니다. 어떤 방식으로 설치하든 데이터베이스는 SD 카드가 아니라 USB SSD에 두세요. 이력은 매일 온종일 기록되며, SD 카드는 바로 그 때문에 죽습니다.
 
 ## 다시 설치하지 않고 더 큰 제품으로 올리기
 

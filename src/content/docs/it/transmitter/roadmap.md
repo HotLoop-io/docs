@@ -10,7 +10,7 @@ Ciò che HotLoop Transmitter offre oggi, versione per versione.
 * Marche temporali al millisecondo, dall'ora ad alta risoluzione dell'orologio. `bHighResTimestamp` torna ai secondi interi.
 * Campi WSTRING, inviati come UTF-8 in Variant e RawData (`AddWString`).
 * Uno stato per campo, così un valore Bad viene inviato come Bad (`SetStatus`).
-* Più DataSetMessage in un NetworkMessage, con l’array Sizes, così un datagramma può portare più di un writer (`AddDataSet`).
+* schedaù DataSetMessage in un NetworkMessage, con l’array Sizes, così un datagramma può portare più di un writer (`AddDataSet`).
 * Data Delta Frame e messaggi KeepAlive, per ridurre i byte di un dataset quasi stabile. Si attiva con l’impostazione `bDeltaFrames`.
 
 ## Rilasciato nella 1.2.0
@@ -33,7 +33,7 @@ Ciò che HotLoop Transmitter offre oggi, versione per versione.
 ## Prossimamente
 
 - **Il runtime CODESYS ARM64.** Transmitter girerà come app su un runtime CODESYS Control for Linux ARM64, scaricata dall'IDE su un dispositivo arm64.
-- **Più runtime e CPU CODESYS.** Il publisher girerà su più runtime e famiglie di processori CODESYS, accanto al runtime Control for Linux SL 4.22.0.0 su cui gira oggi.
+- **schedaù runtime e CPU CODESYS.** Il publisher girerà su più runtime e famiglie di processori CODESYS, accanto al runtime Control for Linux SL 4.22.0.0 su cui gira oggi.
 - **CPU big-endian.** Transmitter pubblicherà valori corretti da processori big-endian.
 - **Multicast su una rete d'impianto.** Il publisher invierà a un gruppo multicast letto da ricevitori su altri host e altri segmenti.
 - **Il nodo di un cliente.** Transmitter girerà sul nodo PLC di un cliente, pubblicando i valori di quell'impianto verso HotLoop.

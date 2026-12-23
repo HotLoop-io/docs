@@ -26,4 +26,4 @@ Ciò che HotLoop for CODESYS offre oggi e ciò che farà dopo. [Stato](/it/codes
 
 ## Prossimamente
 
-- **Più di una schermata in un profilo.** Un profilo porterà più schermate, ciascuna creata senza interventi manuali.
+- **schedaù di una schermata in un profilo.** Un profilo porterà più schermate, ciascuna creata senza interventi manuali.

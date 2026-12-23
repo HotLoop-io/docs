@@ -12,7 +12,7 @@ Il y a deux façons d'exécuter un produit HotLoop pour de bon : Helm sur k3s o
 | Vous avez | Utilisez | Page |
 |---|---|---|
 | Un cluster k3s ou Kubernetes | Helm | [k3s et Helm](/fr/install/helm/) |
-| Un Pi, un NUC ou un petit PC industriel, sans cluster | Podman Quadlet | [Podman Quadlet](/fr/install/quadlet/) |
+| Un boîtier, un NUC ou un petit PC industriel, sans cluster | Podman Quadlet | [Podman Quadlet](/fr/install/quadlet/) |
 | L'un ou l'autre, et vous voulez savoir comment se comportent les mises à jour | | [Mises à jour sûres](/fr/install/auto-update/) |
 
 ## Ce que vous pouvez installer aujourd'hui
@@ -28,7 +28,7 @@ Il y a deux façons d'exécuter un produit HotLoop pour de bon : Helm sur k3s o
 | [HotLoop for CODESYS](/fr/codesys/overview/) | {{codesys}} | Oui, ou l'App Store EmberCORE | Non | [Installer HotLoop for CODESYS](/fr/codesys/install/) |
 | [HotLoop Transmitter](/fr/transmitter/overview/) | 1.3.0 | Non, c'est une bibliothèque CODESYS | Non, c'est une bibliothèque CODESYS | [Installer Transmitter](/fr/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway et Relay sortent d'un même tag, en bloc, donc ils partagent un numéro de version. Flow, Cascade, HotLoop for CODESYS et Transmitter ont le leur. Les unités Quadlet d'IoT, Edge et Gateway demandent Podman 5.0 ou plus, et celle du relais a tourné sur Podman 4.9.3. Debian Bookworm fournit la 4.3, qui n'a pas du tout Quadlet : un Pi veut donc Trixie ou plus récent.
+HotLoop IoT, Edge, Gateway et Relay sortent d'un même tag, en bloc, donc ils partagent un numéro de version. Flow, Cascade, HotLoop for CODESYS et Transmitter ont le leur. Les unités Quadlet d'IoT, Edge et Gateway demandent Podman 5.0 ou plus, et celle du relais a tourné sur Podman 4.9.3. Debian Bookworm fournit la 4.3, qui n'a pas du tout Quadlet : un boîtier veut donc Trixie ou plus récent.
 
 ## Installer depuis l'App Store EmberNet
 
@@ -76,6 +76,6 @@ La documentation EmberNet déroule la même installation page par page : [HotLoo
 ## Avant de le mettre sur une vraie usine
 
 - Lisez [le sas d'écriture](/fr/gateway/write-gate/). Il est identique dans chaque produit, et c'est pour cela que rien ne déplace une machine que vous n'avez pas armée.
-- Mettez la base de données sur un SSD USB et non sur la carte SD, si c'est un Pi. L'historique écrit toute la journée, tous les jours, et les cartes SD meurent exactement de cela.
+- Mettez la base de données sur un SSD USB et non sur la carte SD, si c'est un boîtier. L'historique écrit toute la journée, tous les jours, et les cartes SD meurent exactement de cela.
 - Sauvegardez la clé des mots de passe d'appareils. Elle n'est ni dans la base ni dans une sauvegarde, donc elle fait partie de vos données. [Sauvegardes](/fr/iot/backup/) explique comment.
 - Faites une sauvegarde avant de faire monter un site d'un produit ou de mettre à niveau entre deux versions, et copiez-la hors du boîtier.

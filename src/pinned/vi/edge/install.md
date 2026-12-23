@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop Edge ra mắt lần đầu trong 4.18.10. Image là `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, build cho amd64, arm64 và arm/v7, còn chart là `hotloop-edge` trong cùng kho Helm với phần còn lại của dòng sản phẩm. Cả hai đều tải về không cần đăng nhập. Không có đường Docker hay Compose, và đó là còn một lệnh `podman run` trần chạy từ shell chết theo phiên thì không phải là cài đặt.
 
-Cụm máy chủ dùng Helm. PC công nghiệp hoặc Pi không có cụm dùng Podman Quadlet. Cơ sở dữ liệu chỉ chọn một lần: TimescaleDB (mặc định), PostgreSQL thường, hoặc một tệp SQLite không cần container cơ sở dữ liệu nào.
+Cụm máy chủ dùng Helm. PC công nghiệp hoặc bo mạch không có cụm dùng Podman Quadlet. Cơ sở dữ liệu chỉ chọn một lần: TimescaleDB (mặc định), PostgreSQL thường, hoặc một tệp SQLite không cần container cơ sở dữ liệu nào.
 
 ## Helm
 
@@ -61,7 +61,7 @@ Cả hai đều bật từ lần cài đầu tiên, và mỗi cái nghỉ cho đ
 
 ## Podman Quadlet
 
-Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết, và ghi nhật ký vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản không có Quadlet, nên Pi cần Trixie trở lên. Đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD.
+Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết, và ghi nhật ký vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản không có Quadlet, nên bo mạch cần Trixie trở lên. Đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD.
 
 Các unit nằm trong thư mục `edge/` của kho HotLoop, dưới `deploy/quadlet/`, và có cùng tên với unit của IoT và Gateway. [Podman Quadlet](/vi/install/quadlet/) giải thích từng tệp.
 
@@ -102,7 +102,7 @@ Từ IoT lên Edge lên Gateway vẫn giữ mọi thiết bị, tag, thực th�
 
 ## Đã chạy đến đâu
 
-Các unit Quadlet của Edge đã chạy dưới systemd, không root, gồm cả một lần cập nhật chuyển đổi dữ liệu, không khởi động được và bị quay lui. Một Pi thật dưới systemd với quyền root và các image arm 32 bit đã chạy trên phần cứng thật, trên máy vật lý (2026-11-17).
+Các unit Quadlet của Edge đã chạy dưới systemd, không root, gồm cả một lần cập nhật chuyển đổi dữ liệu, không khởi động được và bị quay lui. Một bo mạch thật dưới systemd với quyền root và các image arm 32 bit đã chạy trên phần cứng thật, trên máy vật lý (2026-11-17).
 
 ## Giấy phép
 

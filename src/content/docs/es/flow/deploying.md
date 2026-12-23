@@ -13,7 +13,7 @@ Tres vías de entrada, todas con la misma imagen, `ghcr.io/hotloop-io/hotloop-fl
 
 | Usted tiene | Use |
 |---|---|
-| Un clúster de Kubernetes, incluido k3s en una Pi | [Helm](#kubernetes) |
+| Un clúster de Kubernetes, incluido k3s en una placa | [Helm](#kubernetes) |
 | Una máquina Linux con systemd | [Podman con Quadlet](#podman-con-quadlet) |
 | Diez minutos y curiosidad | [`podman run`](#podman-run) |
 

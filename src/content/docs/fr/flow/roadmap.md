@@ -3,7 +3,7 @@ title: "Feuille de route de Flow"
 description: "Ce que Flow offre aujourd'hui, de l'historique et du retour arrière à la veille active et FlowLab, et ce qu'il fera ensuite."
 ---
 
-Flow câble l'usine et vous laisse la relire comme du code. Chaque déploiement est comparé, testé et à un clic du retour arrière. Quand quelque chose tourne mal à 3 h du matin, vous voyez exactement par quel chemin est passé un message et à quoi il ressemblait à chaque saut. Il tourne dans un seul binaire statique assez petit pour une Pi, et il lit votre `flows.json` existant sans le modifier.
+Flow câble l'usine et vous laisse la relire comme du code. Chaque déploiement est comparé, testé et à un clic du retour arrière. Quand quelque chose tourne mal à 3 h du matin, vous voyez exactement par quel chemin est passé un message et à quoi il ressemblait à chaque saut. Il tourne dans un seul binaire statique assez petit pour une carte, et il lit votre `flows.json` existant sans le modifier.
 
 Tout ce qui figure sous Disponible aujourd'hui est dans Flow aujourd'hui. Ensuite, c'est ce que chaque élément fera à son arrivée.
 
@@ -22,6 +22,6 @@ Tout ce qui figure sous Disponible aujourd'hui est dans Flow aujourd'hui. Ensuit
 
 ## Ensuite
 
-- **Chiffres de cartes ARM économiques plus petites.** Mémoire, temps de démarrage, débit et écritures par heure sur la carte SD, publiés à côté des résultats de la Pi 5.
+- **Chiffres de cartes ARM économiques plus petites.** Mémoire, temps de démarrage, débit et écritures par heure sur la carte SD, publiés à côté des résultats de la carte 5.
 - **Acquisition de données NI.** Le client d'acquisition de données exécuté contre le serveur de NI et un appareil.
-- **Un jour sur une Pi.** Une exécution d'une journée sur une Pi, publiée avec ses chiffres.
+- **Un jour sur une carte.** Une exécution d'une journée sur une carte, publiée avec ses chiffres.

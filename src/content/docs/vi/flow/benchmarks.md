@@ -5,7 +5,7 @@ description: "Thời gian khởi động, bộ nhớ, thông lượng và độ 
 
 Chỉ có số liệu tuyệt đối. Một bảng so sánh song song thay đổi mỗi khi hộp thay đổi, và rốt cuộc mô tả thứ kia nhiều hơn thứ này.
 
-Flow phản hồi khoảng 15.000 yêu cầu mỗi giây trên máy tính để bàn và khoảng 13.000 mỗi giây trên bo mạch ARM giá rẻ, với dưới 30 MiB bộ nhớ trên máy tính để bàn và 42 MiB trên Pi. Đó là toàn bộ ý nghĩa của một công cụ chạy luồng đủ nhỏ cho chiếc hộp trên sàn nhà máy.
+Flow phản hồi khoảng 15.000 yêu cầu mỗi giây trên máy tính để bàn và khoảng 13.000 mỗi giây trên bo mạch ARM giá rẻ, với dưới 30 MiB bộ nhớ trên máy tính để bàn và 42 MiB trên bo mạch. Đó là toàn bộ ý nghĩa của một công cụ chạy luồng đủ nhỏ cho chiếc hộp trên sàn nhà máy.
 
 ## Luồng
 

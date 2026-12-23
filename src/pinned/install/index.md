@@ -12,7 +12,7 @@ There are two ways to run a HotLoop product for real: Helm on k3s or any Kuberne
 | You have | Use | Page |
 |---|---|---|
 | A k3s or Kubernetes cluster | Helm | [k3s and Helm](/install/helm/) |
-| A Pi, a NUC or a small industrial PC, no cluster | Podman Quadlet | [Podman Quadlet](/install/quadlet/) |
+| A low-cost box, a NUC or a small industrial PC, no cluster | Podman Quadlet | [Podman Quadlet](/install/quadlet/) |
 | Either, and you want to know how updates behave | | [Safe updates](/install/auto-update/) |
 
 ## What you can install today
@@ -28,7 +28,7 @@ There are two ways to run a HotLoop product for real: Helm on k3s or any Kuberne
 | [HotLoop for CODESYS](/codesys/overview/) | {{codesys}} | Yes, or the EmberCORE App Store | No | [Install HotLoop for CODESYS](/codesys/install/) |
 | [HotLoop Transmitter](/transmitter/overview/) | 1.3.0 | No, it is a CODESYS library | No, it is a CODESYS library | [Install Transmitter](/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway, and the Relay come out of one tag, in lockstep, so they share a version number. Flow, Cascade, HotLoop for CODESYS, and Transmitter have their own. The IoT, Edge, and Gateway Quadlet units need Podman 5.0 or newer, and the relay's unit was run on Podman 4.9.3. Debian Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer.
+HotLoop IoT, Edge, Gateway, and the Relay come out of one tag, in lockstep, so they share a version number. Flow, Cascade, HotLoop for CODESYS, and Transmitter have their own. The IoT, Edge, and Gateway Quadlet units need Podman 5.0 or newer, and the relay's unit was run on Podman 4.9.3. Debian Bookworm ships 4.3, which has no Quadlet at all, so a low-cost box wants Trixie or newer.
 
 ## Install from the EmberNet App Store
 
@@ -76,6 +76,6 @@ The EmberNet docs walk the same install with a page for each app: [HotLoop Gatew
 ## Before you put one on a real plant
 
 - Read [the write gate](/gateway/write-gate/). It is the same in every product, and it's why nothing moves a machine you didn't arm.
-- Put the database on a USB SSD and not the SD card, if it's a Pi. History writes all day, every day, and SD cards die of exactly that.
+- Put the database on a USB SSD and not the SD card, if it's a low-cost box. History writes all day, every day, and SD cards die of exactly that.
 - Back up the device password key. It isn't in the database and it isn't in a backup, so it is part of your data. [Backups](/iot/backup/) says how.
 - Take a backup before you move a site up a product or upgrade across a release, and copy it off the box.

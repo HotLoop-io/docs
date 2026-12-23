@@ -3,7 +3,7 @@ title: "Riferimento di Relay"
 description: "Nodo Sparkplug B senza interfaccia che interroga e inoltra: cosa fa, ogni impostazione, la coda su disco, la config di flotta e come si distribuisce."
 ---
 
-Il Relay, dalla 4.6.0, è un secondo binario e funziona da solo: un nodo edge Sparkplug B che interroga e inoltra, senza database, senza interfaccia web, senza autenticazione e senza percorso di scrittura. È fatto per girare su un Pi o su un piccolo PC industriale in periferia e inoltra tutto ciò che legge a un Gateway completo, che gira altrove con un vero database, tramite lo stesso publisher Sparkplug B aggiunto dalla 4.5.0.
+Il Relay, dalla 4.6.0, è un secondo binario e funziona da solo: un nodo edge Sparkplug B che interroga e inoltra, senza database, senza interfaccia web, senza autenticazione e senza percorso di scrittura. È fatto per girare su una scheda o su un piccolo PC industriale in periferia e inoltra tutto ciò che legge a un Gateway completo, che gira altrove con un vero database, tramite lo stesso publisher Sparkplug B aggiunto dalla 4.5.0.
 
 La nota della 4.5.0 lo diceva già: la pubblicazione edge esisteva come funzione attivabile dentro il processo del Gateway completo, "non ancora l'edizione Relay autonoma e più leggera". Questa è quell'edizione.
 
@@ -112,7 +112,7 @@ Un relay non viene aggiornato dal Gateway. Non può: il Gateway non ha modo di e
 
 **La regola è quella che segue ogni box HotLoop: seguire `:stable`, mai fissare.** Un relay fissato a `4.17.0` ha esattamente l'età del giorno in cui qualcuno lo ha installato, e nessuno si ricorda di tornare in reparto ad aggiornarlo. L'immagine che un relay segue è quindi `ghcr.io/hotloop-io/hotloop-relay:stable`, e ogni release sposta quel tag. Cambia chi riavvia il relay su di essa.
 
-### Quadlet (un Pi o un piccolo PC industriale): si aggiorna da solo
+### Quadlet (una scheda o un piccolo PC industriale): si aggiorna da solo
 
 L'unità in [`deploy/quadlet`](/it/install/quadlet/) segue `:stable` e porta l'etichetta che cerca l'aggiornamento automatico di Podman. Attivi il timer una volta per macchina:
 
@@ -225,7 +225,7 @@ Deliberatamente nessuna autenticazione davanti a nessuno dei due: un edge relay 
 
 Nomi di variabile e valori predefiniti identici a quelli della `RuntimeConfig` del Gateway; vedi la sua sezione "Polling" nella pagina k3s e Helm per le stesse impostazioni espresse come valori Helm, perché entrambi i binari caricano questa configurazione con la stessa funzione `config.LoadRuntimeConfig()`, non con due copie che potrebbero divergere.
 
-Più ogni variabile `HOTLOOP_EDGE_PUBLISH_*` che la pagina Edge publish documenta, con una differenza: `HOTLOOP_EDGE_PUBLISH_ENABLED` viene ignorata e l'inoltro è sempre attivo; pubblicare ciò che legge è l'intero scopo di questo binario, non una funzione opzionale come sul Gateway.
+schedaù ogni variabile `HOTLOOP_EDGE_PUBLISH_*` che la pagina Edge publish documenta, con una differenza: `HOTLOOP_EDGE_PUBLISH_ENABLED` viene ignorata e l'inoltro è sempre attivo; pubblicare ciò che legge è l'intero scopo di questo binario, non una funzione opzionale come sul Gateway.
 
 ## Contro che cosa è stato eseguito
 
@@ -236,11 +236,11 @@ HotLoop è stato eseguito su apparecchiature reali e server reali, e su hardware
 Due percorsi supportati, entrambi con container, nessun `podman run` isolato lanciato da una shell che muore con la sessione, e niente Docker:
 
 - **`charts/hotloop-relay`**, un chart Helm per k3s, separato dal chart del Gateway (`charts/hotloop`), perché un edge relay è un artefatto davvero diverso che spesso gira in un cluster diverso e più piccolo di quello del Gateway a cui inoltra. Dispositivi e tag si dichiarano in `values.yaml` e vengono resi in un ConfigMap; la coda di inoltro sta su un piccolo PVC (vedi "Persistence off" più avanti prima di disattivarlo).
-- **`deploy/quadlet`**, un'unità Podman Quadlet per un Pi o un piccolo PC industriale che non fa parte di alcun cluster k3s. Quadlet trasforma il container in un vero servizio systemd: parte all'avvio, riparte in caso di errore, scrive su journald; vedi il README di quella directory per l'installazione.
+- **`deploy/quadlet`**, un'unità Podman Quadlet per una scheda o un piccolo PC industriale che non fa parte di alcun cluster k3s. Quadlet trasforma il container in un vero servizio systemd: parte all'avvio, riparte in caso di errore, scrive su journald; vedi il README di quella directory per l'installazione.
 
 Entrambi usano la stessa immagine e le stesse variabili d'ambiente documentate sopra.
 
-Ogni release pubblica entrambi, dalla 4.16.0. L'immagine è `ghcr.io/hotloop-io/hotloop-relay`, con tag della versione della release (più `major.minor`, `major`, `latest` e `stable`; l'unità Quadlet segue `stable`, vedi [Aggiornare un relay](#aggiornare-un-relay)). È amd64 e arm64, e arm a 32 bit (arm/v7) dalla prima release dopo la 4.17.0, perché un Pi 3 o un'installazione Pi OS a 32 bit è proprio il box dove finisce un relay. Il chart è nello stesso repository Helm di quello del Gateway:
+Ogni release pubblica entrambi, dalla 4.16.0. L'immagine è `ghcr.io/hotloop-io/hotloop-relay`, con tag della versione della release (più `major.minor`, `major`, `latest` e `stable`; l'unità Quadlet segue `stable`, vedi [Aggiornare un relay](#aggiornare-un-relay)). È amd64 e arm64, e arm a 32 bit (arm/v7) dalla prima release dopo la 4.17.0, perché un scheda o un'installazione Debian a 32 bit è proprio il box dove finisce un relay. Il chart è nello stesso repository Helm di quello del Gateway:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

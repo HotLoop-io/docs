@@ -1,9 +1,9 @@
 ---
-title: "Podman Quadlet sur un Pi"
-description: "Exécutez HotLoop comme de vrais services systemd sur un Pi ou un petit PC industriel avec Podman Quadlet, sans Docker, sans Compose et sans cluster."
+title: "Podman Quadlet sur un boîtier"
+description: "Exécutez HotLoop comme de vrais services systemd sur un boîtier ou un petit PC industriel avec Podman Quadlet, sans Docker, sans Compose et sans cluster."
 ---
 
-Pour un Pi ou un petit PC industriel qui ne fait **pas** partie d'un cluster k3s. S'il en fait partie, utilisez plutôt le chart du produit. Ce répertoire et les charts sont les deux façons prises en charge d'exécuter HotLoop.
+Pour un boîtier ou un petit PC industriel qui ne fait **pas** partie d'un cluster k3s. S'il en fait partie, utilisez plutôt le chart du produit. Ce répertoire et les charts sont les deux façons prises en charge d'exécuter HotLoop.
 
 Pas de Docker, et pas de `podman run` isolé depuis un shell qui meurt avec la session. Quadlet transforme les conteneurs en vrais services systemd : démarrage au boot sans utilisateur connecté, redémarrage en cas d'échec, journaux dans journald.
 
@@ -51,7 +51,7 @@ Cela signifie aussi un seul HotLoop par machine. Deux se disputeraient de toute 
 
 Les fichiers livrés d'IoT, d'Edge et du Gateway, non modifiés, se génèrent avec le générateur `quadlet` de Podman 6.1.3 avec la même structure : l'application exige la base de données et le réseau, publie son propre port et porte l'étiquette de mise à jour automatique, tandis que la base n'en porte aucune et ne publie rien.
 
-Les unités du Gateway ont ensuite été exécutées pour de vrai : sans privilèges, sous systemd, avec un registre local à la place de ghcr.io et le propre `podman auto-update` des produits. Un premier démarrage avec la base saine puis l'application saine ; une mise à jour vers une version qui ajoute une migration à une table que l'application utilise déjà, réalisée avec l'appareil existant et ses données intacts et sans jamais redémarrer le conteneur de la base ; et une mise à jour vers une version qui migre la base puis ne peut pas démarrer, que Podman a annulée, la version précédente redémarrant saine sur la base que la défaillante avait déjà migrée. Edge et IoT fonctionnent avec les mêmes unités et ont été exécutés sous systemd sur un vrai Pi, sur du matériel réel (2026-11-17).
+Les unités du Gateway ont ensuite été exécutées pour de vrai : sans privilèges, sous systemd, avec un registre local à la place de ghcr.io et le propre `podman auto-update` des produits. Un premier démarrage avec la base saine puis l'application saine ; une mise à jour vers une version qui ajoute une migration à une table que l'application utilise déjà, réalisée avec l'appareil existant et ses données intacts et sans jamais redémarrer le conteneur de la base ; et une mise à jour vers une version qui migre la base puis ne peut pas démarrer, que Podman a annulée, la version précédente redémarrant saine sur la base que la défaillante avait déjà migrée. Edge et IoT fonctionnent avec les mêmes unités et ont été exécutés sous systemd sur un vrai boîtier, sur du matériel réel (2026-11-17).
 
 ## PostgreSQL 16 vers 17
 
@@ -90,13 +90,13 @@ sudo systemctl start hotloop.service
 curl -s localhost:8080/api/status
 ```
 
-Quelques points à connaître avant de choisir. SQLite est un seul écrivain sur un seul disque local : sur un Pi, le volume va sur un SSD USB, et le stockage réseau n'est pas une option parce que SQLite s'y corrompt. L'historique est une table avec un index, pas des partitions ni une hypertable, donc un site avec des années d'historique à la seconde veut les fichiers PostgreSQL. Et passer une machine de SQLite à PostgreSQL, ou l'inverse, est une sauvegarde et une restauration ([Sauvegarde et restauration](/fr/iot/backup/)), pas un échange d'unités : la nouvelle base démarre vide. Ne copiez pas un `sqlite/hotloop.container` sur une installation PostgreSQL en marche pour « basculer » ; il ne lit pas les données du volume PostgreSQL.
+Quelques points à connaître avant de choisir. SQLite est un seul écrivain sur un seul disque local : sur un boîtier, le volume va sur un SSD USB, et le stockage réseau n'est pas une option parce que SQLite s'y corrompt. L'historique est une table avec un index, pas des partitions ni une hypertable, donc un site avec des années d'historique à la seconde veut les fichiers PostgreSQL. Et passer une machine de SQLite à PostgreSQL, ou l'inverse, est une sauvegarde et une restauration ([Sauvegarde et restauration](/fr/iot/backup/)), pas un échange d'unités : la nouvelle base démarre vide. Ne copiez pas un `sqlite/hotloop.container` sur une installation PostgreSQL en marche pour « basculer » ; il ne lit pas les données du volume PostgreSQL.
 
 PostgreSQL simple sur Edge ou le Gateway, c'est l'unité TimescaleDB avec `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` ajouté à `hotloop.container`. L'unité d'IoT est déjà du PostgreSQL simple, et IoT n'a aucune unité TimescaleDB.
 
 ### Vérifié (SQLite)
 
-`iot/sqlite/hotloop.container` et son volume ont été exécutés sans privilèges sur Podman 4.9.3 sous systemd (`systemctl --user`) à partir des fichiers validés, modifiés seulement pour les noms, le port, l'image (construite depuis le même arbre) et le répertoire d'exécution dont un gestionnaire utilisateur a besoin. L'unité est montée saine, `/healthz` et `/readyz` ont répondu 200, l'administrateur s'est connecté à partir du secret de hash, `/api/status` a répondu, `hotloop.db`, `hotloop.db-wal` et `hotloop.db-shm` sont apparus sur le volume, et un redémarrage n'a appliqué aucune migration et a reconnecté l'administrateur. Les unités `sqlite/` d'Edge et du Gateway sont le même fichier à l'image et à la rétention par défaut près, et ont été exécutées sous systemd en root sur un vrai Pi, sur du matériel réel (2026-11-17).
+`iot/sqlite/hotloop.container` et son volume ont été exécutés sans privilèges sur Podman 4.9.3 sous systemd (`systemctl --user`) à partir des fichiers validés, modifiés seulement pour les noms, le port, l'image (construite depuis le même arbre) et le répertoire d'exécution dont un gestionnaire utilisateur a besoin. L'unité est montée saine, `/healthz` et `/readyz` ont répondu 200, l'administrateur s'est connecté à partir du secret de hash, `/api/status` a répondu, `hotloop.db`, `hotloop.db-wal` et `hotloop.db-shm` sont apparus sur le volume, et un redémarrage n'a appliqué aucune migration et a reconnecté l'administrateur. Les unités `sqlite/` d'Edge et du Gateway sont le même fichier à l'image et à la rétention par défaut près, et ont été exécutées sous systemd en root sur un vrai boîtier, sur du matériel réel (2026-11-17).
 
 ## Relay
 

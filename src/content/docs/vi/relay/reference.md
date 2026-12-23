@@ -3,7 +3,7 @@ title: "Tham chiếu Relay"
 description: "Nút Sparkplug B không giao diện, thăm dò rồi chuyển tiếp: nó làm gì, mọi cài đặt, hàng đợi trên đĩa, cấu hình đội thiết bị và cách triển khai."
 ---
 
-Từ 4.6.0, Relay là tệp nhị phân thứ hai và chạy độc lập: một nút biên Sparkplug B thăm dò rồi chuyển tiếp, không có cơ sở dữ liệu, không có giao diện web, không có xác thực và không có đường ghi. Nó được tạo ra để chạy trên Pi hoặc một PC công nghiệp nhỏ ở biên, chuyển tiếp mọi thứ nó đọc được tới một Gateway đầy đủ chạy ở nơi có cơ sở dữ liệu thực sự, qua cùng bộ xuất bản Sparkplug B mà 4.5.0 đã thêm vào.
+Từ 4.6.0, Relay là tệp nhị phân thứ hai và chạy độc lập: một nút biên Sparkplug B thăm dò rồi chuyển tiếp, không có cơ sở dữ liệu, không có giao diện web, không có xác thực và không có đường ghi. Nó được tạo ra để chạy trên bo mạch hoặc một PC công nghiệp nhỏ ở biên, chuyển tiếp mọi thứ nó đọc được tới một Gateway đầy đủ chạy ở nơi có cơ sở dữ liệu thực sự, qua cùng bộ xuất bản Sparkplug B mà 4.5.0 đã thêm vào.
 
 Ghi chú của chính 4.5.0 đã nói thẳng điều này: Edge Publish tồn tại như một tính năng có thể bật bên trong tiến trình Gateway đầy đủ, "chưa phải phiên bản Relay nhẹ hơn chạy độc lập." Đây chính là phiên bản đó.
 
@@ -112,7 +112,7 @@ Một Relay không được Gateway cập nhật. Không thể: Gateway không c
 
 **Quy tắc là quy tắc mà mọi máy HotLoop đều theo: bám `:stable`, không bao giờ ghim.** Một Relay bị ghim ở `4.17.0` cũ đúng bằng ngày có người cài nó, và không ai nhớ quay lại sàn nhà máy để nâng nó lên. Vì vậy image mà một Relay theo là `ghcr.io/hotloop-io/hotloop-relay:stable`, và mỗi bản phát hành di chuyển thẻ đó. Khác nhau ở chỗ ai khởi động lại Relay lên image đó.
 
-### Quadlet (một Pi hoặc PC công nghiệp nhỏ): tự cập nhật
+### Quadlet (một bo mạch hoặc PC công nghiệp nhỏ): tự cập nhật
 
 Đơn vị trong [`deploy/quadlet`](/vi/install/quadlet/) theo `:stable` và mang nhãn mà tính năng tự cập nhật của Podman tìm. Hãy bật bộ hẹn giờ một lần cho mỗi máy:
 
@@ -236,11 +236,11 @@ HotLoop đã được chạy với thiết bị thật và máy chủ thật, v�
 Hai cách được hỗ trợ, cả hai đều là container, không có `podman run` trần chạy từ một shell chết cùng phiên, và không có Docker:
 
 - **`charts/hotloop-relay`**, một biểu đồ Helm cho k3s, tách riêng khỏi biểu đồ của chính Gateway (`charts/hotloop`), vì một Relay thực sự là một sản phẩm khác, thường chạy trong một cụm khác, nhỏ hơn cụm có Gateway mà nó chuyển tiếp tới. Thiết bị và tag được khai báo trong `values.yaml` và kết xuất thành một ConfigMap; hàng đợi chuyển tiếp nằm trên một PVC nhỏ (xem "Tắt lưu trữ bền vững" bên dưới trước khi bạn tắt nó).
-- **`deploy/quadlet`**, một đơn vị Podman Quadlet cho một Pi hoặc PC công nghiệp nhỏ hoàn toàn không thuộc cụm k3s nào. Quadlet biến container thành một dịch vụ systemd thực thụ: khởi động khi bật máy, khởi động lại khi lỗi, ghi nhật ký vào journald; xem README của chính thư mục đó để biết các bước cài đặt.
+- **`deploy/quadlet`**, một đơn vị Podman Quadlet cho một bo mạch hoặc PC công nghiệp nhỏ hoàn toàn không thuộc cụm k3s nào. Quadlet biến container thành một dịch vụ systemd thực thụ: khởi động khi bật máy, khởi động lại khi lỗi, ghi nhật ký vào journald; xem README của chính thư mục đó để biết các bước cài đặt.
 
 Cả hai dùng cùng một image và cùng các biến môi trường đã ghi ở trên.
 
-Mỗi bản phát hành đều xuất bản cả hai, từ 4.16.0. Image là `ghcr.io/hotloop-io/hotloop-relay`, gắn thẻ với phiên bản phát hành (cộng `major.minor`, `major`, `latest` và `stable`; đơn vị Quadlet theo `stable`, xem [Cập nhật một Relay](#cập-nhật-một-relay)). Nó có amd64 và arm64, và arm 32 bit (arm/v7) từ bản phát hành đầu tiên sau 4.17.0, vì một Pi 3 hoặc bản cài Pi OS 32 bit chính là loại máy mà một Relay thường nằm trên. Biểu đồ nằm trong cùng kho Helm với biểu đồ của Gateway:
+Mỗi bản phát hành đều xuất bản cả hai, từ 4.16.0. Image là `ghcr.io/hotloop-io/hotloop-relay`, gắn thẻ với phiên bản phát hành (cộng `major.minor`, `major`, `latest` và `stable`; đơn vị Quadlet theo `stable`, xem [Cập nhật một Relay](#cập-nhật-một-relay)). Nó có amd64 và arm64, và arm 32 bit (arm/v7) từ bản phát hành đầu tiên sau 4.17.0, vì một bo mạch hoặc bản cài Debian 32 bit chính là loại máy mà một Relay thường nằm trên. Biểu đồ nằm trong cùng kho Helm với biểu đồ của Gateway:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

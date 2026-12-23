@@ -47,7 +47,7 @@ Cela fait neuf types de nœuds de plus, 79 au total : cinq pour HotLoop avec sa 
 - Les nœuds d'écriture portent les deux nouveaux champs, vides par défaut. Sans HotLoop choisi, un nœud d'écriture se comporte comme en 2.2.0.
 - Le validateur de schémas est `santhosh-tekuri/jsonschema` v6 (sous licence permissive) et MCP est le SDK Go, `modelcontextprotocol/go-sdk` v1.8.0. Ce sont deux nouveaux modules Go, donc le texte de licence que l'image embarque dans `/usr/share/doc/hotloop-flow/` compte plus d'entrées. Le runtime WebAssembly était déjà dans la 2.2.0.
 - Trois correctifs de la file durable. Une liaison durable supprimée refuse désormais une écriture tardive et la compte comme abandonnée, et en supprimer une n'attend plus tout le délai de fermeture sur une cible bloquée sur un message. Avant, un message rendu après la disparition de la liaison restait imputé au quota jusqu'à un redémarrage. Une liaison qui abandonne le plus ancien n'évince plus un message déjà acquitté ou que la pompe venait de lire, ce qui rendait deux fois le même espace et laissait la profondeur de la file et le quota sous ce qu'il y avait sur le disque. Le texte sur le quota durable dans `docs/durable/README.md` précise maintenant qu'un message dérivé peut dépasser le quota de quelques messages un instant.
-- Le README et `docs/bench/` portent les résultats d'une carte ARM économique, et la feuille de route coche le Pi 5 et laisse ouverts le Pi 4, le Zero 2 W et les écritures sur la carte SD.
+- Le README et `docs/bench/` portent les résultats d'une carte ARM économique, et la feuille de route coche le boîtier et laisse ouverts le boîtier, le Zero 2 W et les écritures sur la carte SD.
 
 ## Notes de mise à jour
 

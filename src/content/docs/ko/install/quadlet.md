@@ -1,9 +1,9 @@
 ---
 title: "Podman Quadlet 설치"
-description: "Docker, Compose, 클러스터 없이 Podman Quadlet으로 Pi나 소형 산업용 PC에서 HotLoop을 실제 systemd 서비스로 실행하세요."
+description: "Docker, Compose, 클러스터 없이 Podman Quadlet으로 보드나 소형 산업용 PC에서 HotLoop을 실제 systemd 서비스로 실행하세요."
 ---
 
-k3s 클러스터에 속하지 **않은** Pi나 소형 산업용 PC용입니다. 속해 있다면 제품의 차트를 사용하세요. 이 디렉터리와 차트가 HotLoop을 실행하는 두 가지 지원 방식입니다.
+k3s 클러스터에 속하지 **않은** 보드나 소형 산업용 PC용입니다. 속해 있다면 제품의 차트를 사용하세요. 이 디렉터리와 차트가 HotLoop을 실행하는 두 가지 지원 방식입니다.
 
 Docker도 없고, 세션과 함께 죽는 셸에서 실행하는 단발성 `podman run`도 없습니다. Quadlet은 컨테이너를 실제 systemd 서비스로 바꿉니다. 로그인한 사용자가 없어도 부팅 시 시작하고, 실패하면 다시 시작하며, journald에 로그를 남깁니다.
 
@@ -51,7 +51,7 @@ sudo systemctl restart hotloop.service hotloop-db.service
 
 배포된 IoT, Edge, Gateway 파일은 수정 없이 Podman 6.1.3의 `quadlet` 생성기로 같은 구조로 생성됩니다. 앱은 데이터베이스와 네트워크를 요구하고, 자체 포트를 게시하며, 자동 업데이트 레이블을 달고 있고, 데이터베이스는 레이블이 없고 아무것도 게시하지 않습니다.
 
-이어서 Gateway 유닛을 실제로 실행했습니다. 루트 없이, systemd 아래에서, ghcr.io 대신 로컬 레지스트리와 제품 자체의 `podman auto-update`로 했습니다. 데이터베이스가 정상이고 그 뒤에 앱이 정상인 첫 시작, 앱이 이미 쓰는 테이블에 마이그레이션을 추가하는 릴리스로의 업데이트(기존 장치와 데이터가 그대로이고 데이터베이스 컨테이너는 한 번도 재시작되지 않음), 그리고 데이터베이스를 마이그레이션한 뒤 시작하지 못하는 릴리스로의 업데이트(Podman이 롤백했고, 이전 릴리스가 실패한 릴리스가 이미 마이그레이션한 데이터베이스 위에서 정상 시작)를 확인했습니다. Edge와 IoT는 같은 유닛으로 실행되며, 실제 Pi의 베어메탈에서 systemd로 실행했습니다(2026-11-17).
+이어서 Gateway 유닛을 실제로 실행했습니다. 루트 없이, systemd 아래에서, ghcr.io 대신 로컬 레지스트리와 제품 자체의 `podman auto-update`로 했습니다. 데이터베이스가 정상이고 그 뒤에 앱이 정상인 첫 시작, 앱이 이미 쓰는 테이블에 마이그레이션을 추가하는 릴리스로의 업데이트(기존 장치와 데이터가 그대로이고 데이터베이스 컨테이너는 한 번도 재시작되지 않음), 그리고 데이터베이스를 마이그레이션한 뒤 시작하지 못하는 릴리스로의 업데이트(Podman이 롤백했고, 이전 릴리스가 실패한 릴리스가 이미 마이그레이션한 데이터베이스 위에서 정상 시작)를 확인했습니다. Edge와 IoT는 같은 유닛으로 실행되며, 실제 보드의 베어메탈에서 systemd로 실행했습니다(2026-11-17).
 
 ## PostgreSQL 16에서 17로
 
@@ -90,13 +90,13 @@ sudo systemctl start hotloop.service
 curl -s localhost:8080/api/status
 ```
 
-선택하기 전에 알아 둘 점이 있습니다. SQLite는 로컬 디스크 하나에 쓰는 기록자 하나입니다. Pi에서는 볼륨을 USB SSD에 두며, SQLite는 네트워크 스토리지에서 손상되므로 네트워크 스토리지는 선택지가 아닙니다. 이력은 인덱스가 있는 테이블 하나이며 파티션이나 하이퍼테이블이 아니므로, 1초 간격으로 수년간의 이력을 쌓는 현장은 PostgreSQL 파일이 필요합니다. 그리고 장비를 SQLite와 PostgreSQL 사이에서 옮기는 일은 유닛 교체가 아니라 백업과 복원([백업과 복원](/ko/iot/backup/))입니다. 새 데이터베이스는 비어 있는 상태로 시작합니다. "전환"하려고 `sqlite/hotloop.container`를 실행 중인 PostgreSQL 설치 위에 복사하지 마세요. PostgreSQL 볼륨의 데이터를 읽지 않습니다.
+선택하기 전에 알아 둘 점이 있습니다. SQLite는 로컬 디스크 하나에 쓰는 기록자 하나입니다. 보드에서는 볼륨을 USB SSD에 두며, SQLite는 네트워크 스토리지에서 손상되므로 네트워크 스토리지는 선택지가 아닙니다. 이력은 인덱스가 있는 테이블 하나이며 파티션이나 하이퍼테이블이 아니므로, 1초 간격으로 수년간의 이력을 쌓는 현장은 PostgreSQL 파일이 필요합니다. 그리고 장비를 SQLite와 PostgreSQL 사이에서 옮기는 일은 유닛 교체가 아니라 백업과 복원([백업과 복원](/ko/iot/backup/))입니다. 새 데이터베이스는 비어 있는 상태로 시작합니다. "전환"하려고 `sqlite/hotloop.container`를 실행 중인 PostgreSQL 설치 위에 복사하지 마세요. PostgreSQL 볼륨의 데이터를 읽지 않습니다.
 
 Edge나 Gateway에서 일반 PostgreSQL은 `hotloop.container`에 `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false`를 추가한 TimescaleDB 유닛입니다. IoT의 유닛은 이미 일반 PostgreSQL이며, IoT에는 TimescaleDB 유닛이 아예 없습니다.
 
 ### 검증 (SQLite)
 
-`iot/sqlite/hotloop.container`와 그 볼륨을 커밋된 파일 그대로 Podman 4.9.3의 systemd(`systemctl --user`) 아래에서 루트 없이 실행했으며, 바꾼 것은 이름, 포트, 이미지(같은 트리에서 빌드), 사용자 매니저에 필요한 런타임 디렉터리뿐입니다. 유닛은 정상으로 올라왔고, `/healthz`와 `/readyz`는 200으로 응답했으며, 관리자는 해시 시크릿으로 로그인했고, `/api/status`가 응답했으며, `hotloop.db`, `hotloop.db-wal`, `hotloop.db-shm`이 볼륨에 나타났고, 재시작은 마이그레이션을 적용하지 않고 관리자를 다시 로그인시켰습니다. Edge와 Gateway의 `sqlite/` 유닛은 이미지와 보존 기본값을 빼면 같은 파일이며, 실제 Pi의 베어메탈에서 루트로 systemd 아래 실행했습니다(2026-11-17).
+`iot/sqlite/hotloop.container`와 그 볼륨을 커밋된 파일 그대로 Podman 4.9.3의 systemd(`systemctl --user`) 아래에서 루트 없이 실행했으며, 바꾼 것은 이름, 포트, 이미지(같은 트리에서 빌드), 사용자 매니저에 필요한 런타임 디렉터리뿐입니다. 유닛은 정상으로 올라왔고, `/healthz`와 `/readyz`는 200으로 응답했으며, 관리자는 해시 시크릿으로 로그인했고, `/api/status`가 응답했으며, `hotloop.db`, `hotloop.db-wal`, `hotloop.db-shm`이 볼륨에 나타났고, 재시작은 마이그레이션을 적용하지 않고 관리자를 다시 로그인시켰습니다. Edge와 Gateway의 `sqlite/` 유닛은 이미지와 보존 기본값을 빼면 같은 파일이며, 실제 보드의 베어메탈에서 루트로 systemd 아래 실행했습니다(2026-11-17).
 
 ## Relay
 

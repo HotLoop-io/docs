@@ -11,7 +11,7 @@ description: "Flow в Kubernetes с Helm, на машина с Podman и Quadlet
 
 | Имате | Използвайте |
 |---|---|
-| Kubernetes клъстер, включително k3s на Pi | [Helm](#kubernetes) |
+| Kubernetes клъстер, включително k3s на платка | [Helm](#kubernetes) |
 | Една Linux машина със systemd | [Podman с Quadlet](#podman-с-quadlet) |
 | Десет минути и любопитство | [`podman run`](#podman-run) |
 

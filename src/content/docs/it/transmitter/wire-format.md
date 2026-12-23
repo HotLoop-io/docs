@@ -40,7 +40,7 @@ Poiché Count è 1, il payload non ha l'array Sizes. Il blocco non invia messagg
 | 2 | FieldCount | solo Variant. Omesso per RawData (7.2.4.5.5) |
 | ... | i campi | nell'ordine in cui sono stati aggiunti |
 
-## Più DataSetMessage in un NetworkMessage
+## schedaù DataSetMessage in un NetworkMessage
 
 Dopo `AddDataSet`, il Count del PayloadHeader è il numero di DataSet ed elenca ogni DataSetWriterId, e il payload inizia con l’array Sizes, una dimensione in byte UInt16 per DataSetMessage (7.2.4.5.3), poi i DataSetMessage uno dopo l’altro. Il DataSet 1 usa writer id, numero di sequenza e ConfigurationVersion propri del blocco; ogni altro DataSet ha il proprio writer id, versione maggiore e numero di sequenza del DataSetMessage. Il Timestamp del NetworkMessage e quello di ogni DataSetMessage sono lo stesso istante. Senza `AddDataSet` il messaggio è esattamente quello di prima, Count 1 e nessun Sizes.
 

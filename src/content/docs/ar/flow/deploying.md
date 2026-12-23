@@ -13,7 +13,7 @@ editUrl: false
 
 | لديك | استخدم |
 |---|---|
-| عنقود Kubernetes، بما فيه k3s على Pi | [Helm](#kubernetes) |
+| عنقود Kubernetes، بما فيه k3s على جهاز ARM | [Helm](#kubernetes) |
 | جهاز Linux واحد يشغّل systemd | [Podman مع Quadlet](#podman-مع-quadlet) |
 | عشر دقائق وفضول | [`podman run`](#podman-run) |
 

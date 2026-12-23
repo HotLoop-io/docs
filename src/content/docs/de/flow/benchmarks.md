@@ -5,7 +5,7 @@ description: "Gemessene Startzeit, Speicher, Durchsatz und Latenz von Flow auf D
 
 Nur absolute Zahlen. Eine Gegenüberstellung verschiebt sich jedes Mal, wenn sich die Box ändert, und beschreibt am Ende mehr das andere Produkt als dieses.
 
-Flow beantwortet etwa 15.000 Anfragen pro Sekunde auf einem Desktop und etwa 13.000 pro Sekunde auf einem günstigen ARM-Board, mit unter 30 MiB Speicher auf dem Desktop und 42 MiB auf dem Pi. Das ist der ganze Sinn einer Flow-Engine, die klein genug für die Box in der Anlage ist.
+Flow beantwortet etwa 15.000 Anfragen pro Sekunde auf einem Desktop und etwa 13.000 pro Sekunde auf einem günstigen ARM-Board, mit unter 30 MiB Speicher auf dem Desktop und 42 MiB auf dem Board. Das ist der ganze Sinn einer Flow-Engine, die klein genug für die Box in der Anlage ist.
 
 ## Der Flow
 

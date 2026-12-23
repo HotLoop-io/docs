@@ -5,7 +5,7 @@ description: "Arranque, memoria, rendimiento y latencia medidos de Flow en un es
 
 Solo cifras absolutas. Una tabla comparativa se mueve cada vez que cambia el equipo y acaba describiendo más lo otro que esto.
 
-Flow responde unas 15 000 solicitudes por segundo en un equipo de escritorio y unas 13 000 por segundo en una placa ARM económica, con menos de 30 MiB de memoria en el escritorio y 42 MiB en la Pi. Ese es todo el sentido de un motor de flujos lo bastante pequeño para la caja que está en la planta.
+Flow responde unas 15 000 solicitudes por segundo en un equipo de escritorio y unas 13 000 por segundo en una placa ARM económica, con menos de 30 MiB de memoria en el escritorio y 42 MiB en la placa. Ese es todo el sentido de un motor de flujos lo bastante pequeño para la caja que está en la planta.
 
 ## El flujo
 

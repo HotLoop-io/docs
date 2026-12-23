@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop IoT 首次发布于 4.18.10。镜像是 `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`，为 amd64、arm64 和 arm/v7 构建，图表是与产品系列其余部分同一个 Helm 仓库中的 `hotloop-iot`。两者都无需登录即可拉取。我们没有提供 Docker 或 Compose 路径，从会随会话一起结束的 shell 里直接敲一条 `podman run` 也不算安装。
 
-有两种方式。有集群就用 Helm。没有集群的 Pi、NUC 或小型工业 PC 用 Podman Quadlet。无论哪种，数据库只需选一次：PostgreSQL 17（默认），或完全不需要数据库容器的 SQLite 文件。
+有两种方式。有集群就用 Helm。没有集群的 低成本 ARM 板、NUC 或小型工业 PC 用 Podman Quadlet。无论哪种，数据库只需选一次：PostgreSQL 17（默认），或完全不需要数据库容器的 SQLite 文件。
 
 ## Helm
 
@@ -62,7 +62,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 | `publicUrl` | 空 | 工厂 Wi-Fi 上的手机访问 HotLoop 所用的地址。没有它，通知里就没有返回链接，ntfy 也不会有确认按钮。 |
 | `safety.allowWrites` | `false` | 总开关。关闭时，任何地方都不会向机器写入。 |
 | `safety.allowMcpWrites` | `true` | 允许代理通过同一个关口写入，从 4.19.4 起默认开启。它跟随总开关：`safety.allowWrites` 关闭时，包括代理在内什么都不会写入。设为 `false`，代理仍能读取整个工厂，但永远不会写入。 |
-| `historian.retentionDays` | `30` | 历史保留的天数。Gateway 和 Edge 保留 90 天，因为 Pi 的磁盘很小。 |
+| `historian.retentionDays` | `30` | 历史保留的天数。Gateway 和 Edge 保留 90 天，因为 低成本 ARM 板 的磁盘很小。 |
 | `logbook.retentionDays` | `90` | [日志簿](/zh-hans/iot/logbook/)保留实体状态变化的天数。 |
 | `database.postgresql.persistence.size` | `10Gi` | 你的历史存放在这里。按变量数量和上面的保留期来确定大小。 |
 | `secretKey.existingSecret` | 空 | 由你自己管理、保存设备密码密钥的 Secret。如果用无法生成稳定密钥的 `helm template` 渲染图表，就设置它。 |
@@ -71,7 +71,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-用于不在集群里的盒子。Quadlet 把容器变成真正的 systemd 服务：无人登录时随开机启动，崩溃后重启，并写入日志。它需要 **Podman 5.0 或更高版本**。Debian Bookworm 自带的是 4.3，完全没有 Quadlet，所以 Pi 需要 Trixie 或更新的系统。数据库卷请放在 USB SSD 上，不要放在 SD 卡上，因为历史整天都在写入，SD 卡正是死于这个。
+用于不在集群里的盒子。Quadlet 把容器变成真正的 systemd 服务：无人登录时随开机启动，崩溃后重启，并写入日志。它需要 **Podman 5.0 或更高版本**。Debian Bookworm 自带的是 4.3，完全没有 Quadlet，所以 低成本 ARM 板 需要 Trixie 或更新的系统。数据库卷请放在 USB SSD 上，不要放在 SD 卡上，因为历史整天都在写入，SD 卡正是死于这个。
 
 这些单元在 HotLoop 仓库 `deploy/quadlet/` 下的 `iot/` 目录中。每个文件是什么，见 [Podman Quadlet](/zh-hans/install/quadlet/)。PostgreSQL 的简要做法：
 
@@ -110,7 +110,7 @@ sudo systemctl enable --now podman-auto-update.timer
 
 ## 已经运行到什么程度
 
-IoT 的 SQLite 和 PostgreSQL Quadlet 单元已用提交的文件在 systemd 下以非 root 方式运行过，真实的 Pi 在 systemd 下以 root 运行，以及 32 位 arm 镜像，都已在真实硬件上、裸机环境中运行过（2026-11-17）。
+IoT 的 SQLite 和 PostgreSQL Quadlet 单元已用提交的文件在 systemd 下以非 root 方式运行过，真实的 低成本 ARM 板 在 systemd 下以 root 运行，以及 32 位 arm 镜像，都已在真实硬件上、裸机环境中运行过（2026-11-17）。
 
 ## 许可
 

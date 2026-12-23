@@ -146,7 +146,7 @@ Restore it with HotLoop <its version> or a later release
 
 النسخة الاحتياطية هي الشيء نفسه أيًّا كانت قاعدة البيانات التي أخذتها: ملفات COPY الثنائية لـ PostgreSQL وبيان يسمّي نوع Postgres لكل عمود. لذلك فإن نقل مصنع من قاعدة بيانات إلى أخرى هو نسخة احتياطية على القديمة واستعادة في الجديدة. لا شيء غير ذلك.
 
-- **من SQLite إلى Postgres أو TimescaleDB.** جهاز Pi الذي تجاوز ملفه. خذ نسخة احتياطية، ووجّه `HOTLOOP_DB_*` إلى الخادم الجديد (`HOTLOOP_DB_TYPE=postgres`)، واستعد. وعلى خادم TimescaleDB يقع التاريخ في hypertable.
+- **من SQLite إلى Postgres أو TimescaleDB.** جهاز جهاز ARM الذي تجاوز ملفه. خذ نسخة احتياطية، ووجّه `HOTLOOP_DB_*` إلى الخادم الجديد (`HOTLOOP_DB_TYPE=postgres`)، واستعد. وعلى خادم TimescaleDB يقع التاريخ في hypertable.
 - **من Postgres أو TimescaleDB إلى SQLite.** مصنع ينزل إلى جهاز صغير. الأمر نفسه في الاتجاه الآخر، مع `HOTLOOP_DB_TYPE=sqlite`.
 - **من Postgres العادي إلى TimescaleDB، والعكس.** وضع التاريخ ثابت، فتوجيه Gateway إلى Postgres العادي في جهاز IoT يُبقي أقسامه. وللحصول على hypertable استعد إلى TimescaleDB جديد. وفي الاتجاه الآخر تحصل على أقسام.
 

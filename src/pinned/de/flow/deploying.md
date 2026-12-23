@@ -11,7 +11,7 @@ Drei Wege hinein, alle mit demselben Image, `ghcr.io/hotloop-io/hotloop-flow`, g
 
 | Sie haben | Nutzen Sie |
 |---|---|
-| Einen Kubernetes-Cluster, auch k3s auf einem Pi | [Helm](#kubernetes) |
+| Einen Kubernetes-Cluster, auch k3s auf einem Board | [Helm](#kubernetes) |
 | Eine Linux-Maschine mit systemd | [Podman mit Quadlet](#podman-mit-quadlet) |
 | Zehn Minuten und Neugier | [`podman run`](#podman-run) |
 

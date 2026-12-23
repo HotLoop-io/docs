@@ -24,7 +24,7 @@ La tabla siguiente compara los cuatro productos del core.
 
 | <span class="sr-only">Detalles</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
-| Para qué sirve | La base de automatización. Una Pi, un NUC, una caja en un armario | Una caja junto a la máquina, que sigue funcionando aunque el enlace superior se caiga | El cerebro del sitio | Consultar, reenviar, sobrevivir. Sin base de datos y sin interfaz |
+| Para qué sirve | La base de automatización. Una placa, un NUC, una caja en un armario | Una caja junto a la máquina, que sigue funcionando aunque el enlace superior se caiga | El cerebro del sitio | Consultar, reenviar, sobrevivir. Sin base de datos y sin interfaz |
 | Entidades, automatizaciones, ayudantes, scripts, recetas, plantillas, pantallas Glass, registro, notificaciones, MCP, MQTT con descubrimiento, alarmas ISA-18.2, copias de seguridad y todos los drivers | sí | sí | sí | solo drivers |
 | Servidor OPC UA, publicación Sparkplug en el borde con almacenamiento y reenvío | | sí | sí | solo publicación |
 | Flota, varios sitios, informes programados | | | sí | |
@@ -55,7 +55,7 @@ Por eso un producto menor responde por lo que no tiene en lugar de fingir:
 
 ## Cuál elegir
 
-- **Una Pi, enchufes inteligentes, unos pocos sensores, un broker MQTT lleno de Tasmota y Zigbee2MQTT, o un PLC en un banco:** IoT. Es la imagen más pequeña (unos 29 MB en arm) y la imagen de PostgreSQL normal es una sexta parte de la de TimescaleDB, que en una tarjeta SD es la cifra que importa.
+- **Una placa, enchufes inteligentes, unos pocos sensores, un broker MQTT lleno de Tasmota y Zigbee2MQTT, o un PLC en un banco:** IoT. Es la imagen más pequeña (unos 29 MB en arm) y la imagen de PostgreSQL normal es una sexta parte de la de TimescaleDB, que en una tarjeta SD es la cifra que importa.
 - **Una caja atornillada junto a una línea, que alimenta un SCADA por OPC UA o publica hacia arriba por Sparkplug y aguanta que el enlace se caiga:** Edge.
 - **El sitio: todas las líneas, informes enviados por correo con programación, relés de borde que reportan, más de un sitio en una pantalla:** Gateway.
 - **Una caja que solo debe consultar y reenviar, sin base de datos que vigilar:** Relay. Vea la [referencia de Relay](/es/relay/reference/).
@@ -95,7 +95,7 @@ En EmberNet, cada uno es su propia tarjeta en el App Store: "HotLoop IoT", "HotL
 
 Para una caja que no está en un clúster. Cada directorio de producto bajo `deploy/quadlet/` tiene cinco unidades: `hotloop.network`, `hotloop.container` (la aplicación), `hotloop-db.container` (su base de datos, la misma imagen y versión que ejecuta su chart), `hotloop-db.volume` y `hotloop-data.volume`. Los pasos de instalación están en la cabecera de cada `hotloop.container`, y [Podman Quadlet](/es/install/quadlet/) tiene el resto.
 
-Necesitan Podman 5.0 o superior. Debian Bookworm incluye la 4.3, que no tiene Quadlet en absoluto, así que una Pi necesita Debian Trixie o posterior. La aplicación sigue `:stable` y la actualización automática de Podman la mueve, con la base de datos fija: [el README de Quadlet](/es/install/auto-update/) explica cómo y por qué. Se instale como se instale, ponga la base de datos en un SSD USB y no en la tarjeta SD. El historial escribe todo el día, todos los días, y las tarjetas SD mueren precisamente de eso.
+Necesitan Podman 5.0 o superior. Debian Bookworm incluye la 4.3, que no tiene Quadlet en absoluto, así que una placa necesita Debian Trixie o posterior. La aplicación sigue `:stable` y la actualización automática de Podman la mueve, con la base de datos fija: [el README de Quadlet](/es/install/auto-update/) explica cómo y por qué. Se instale como se instale, ponga la base de datos en un SSD USB y no en la tarjeta SD. El historial escribe todo el día, todos los días, y las tarjetas SD mueren precisamente de eso.
 
 ## Subir de producto sin reinstalar
 

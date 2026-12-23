@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop IoT erschien erstmals in 4.18.10. Das Image ist `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`, gebaut für amd64, arm64 und arm/v7, und das Chart ist `hotloop-iot` im selben Helm-Repository wie der Rest der Produktreihe. Beides lässt sich ohne Anmeldung laden. Es gibt keinen Docker- oder Compose-Weg, und ein bloßes `podman run` aus einer Shell, die mit der Sitzung stirbt, ist keine Installation.
 
-Zwei Wege. Ein Cluster nimmt Helm. Ein Pi, ein NUC oder ein kleiner Industrie-PC ohne Cluster nimmt Podman Quadlet. So oder so wählen Sie die Datenbank einmal: PostgreSQL 17 (der Standard) oder eine SQLite-Datei ganz ohne Datenbank-Container.
+Zwei Wege. Ein Cluster nimmt Helm. Ein Board, ein NUC oder ein kleiner Industrie-PC ohne Cluster nimmt Podman Quadlet. So oder so wählen Sie die Datenbank einmal: PostgreSQL 17 (der Standard) oder eine SQLite-Datei ganz ohne Datenbank-Container.
 
 ## Helm
 
@@ -62,7 +62,7 @@ Tragen Sie diese in eine Values-Datei ein und installieren Sie mit `-f`.
 | `publicUrl` | leer | Die Adresse, unter der ein Telefon im Werks-WLAN HotLoop erreicht. Ohne sie haben Benachrichtigungen keinen Link zurück, und ntfy bekommt keinen Quittieren-Knopf. |
 | `safety.allowWrites` | `false` | Der Hauptschalter. Aus, schreibt nichts auf eine Maschine, von nirgendwo. |
 | `safety.allowMcpWrites` | `true` | Lässt Agenten durch dasselbe Gate schreiben, seit 4.19.4 an. Er folgt dem Hauptschalter: Ist `safety.allowWrites` aus, schreibt nichts, auch keine Agenten. Setzen Sie ihn auf `false`, und Agenten können weiter die ganze Anlage lesen und nie schreiben. |
-| `historian.retentionDays` | `30` | Tage an gespeichertem Verlauf. Das Gateway und Edge behalten 90, weil die Platte eines Pi klein ist. |
+| `historian.retentionDays` | `30` | Tage an gespeichertem Verlauf. Das Gateway und Edge behalten 90, weil die Platte eines Board klein ist. |
 | `logbook.retentionDays` | `90` | Tage an Zustandsänderungen von Entitäten, die das [Logbuch](/de/iot/logbook/) behält. |
 | `database.postgresql.persistence.size` | `10Gi` | Hier lebt Ihr Verlauf. Dimensionieren Sie es nach Ihrer Tag-Anzahl und der Aufbewahrung oben. |
 | `secretKey.existingSecret` | leer | Ein Secret, das Sie selbst verwalten und das den Schlüssel für die Gerätepasswörter enthält. Setzen Sie es, wenn Sie das Chart mit `helm template` rendern, das keinen stabilen Schlüssel erzeugen kann. |
@@ -71,7 +71,7 @@ Tragen Sie diese in eine Values-Datei ein und installieren Sie mit `-f`.
 
 ## Podman Quadlet
 
-Für eine Box, die nicht in einem Cluster steckt. Quadlet macht aus den Containern echte systemd-Dienste: Sie starten beim Booten, ohne dass jemand angemeldet ist, starten neu, wenn sie sterben, und schreiben ins Journal. Es braucht **Podman 5.0 oder neuer**. Debian Bookworm liefert 4.3, das gar kein Quadlet hat, also braucht ein Pi Trixie oder neuer. Legen Sie das Datenbank-Volume auf eine USB-SSD und nicht auf die SD-Karte, denn der Verlauf schreibt den ganzen Tag, und genau daran sterben SD-Karten.
+Für eine Box, die nicht in einem Cluster steckt. Quadlet macht aus den Containern echte systemd-Dienste: Sie starten beim Booten, ohne dass jemand angemeldet ist, starten neu, wenn sie sterben, und schreiben ins Journal. Es braucht **Podman 5.0 oder neuer**. Debian Bookworm liefert 4.3, das gar kein Quadlet hat, also braucht ein Board Trixie oder neuer. Legen Sie das Datenbank-Volume auf eine USB-SSD und nicht auf die SD-Karte, denn der Verlauf schreibt den ganzen Tag, und genau daran sterben SD-Karten.
 
 Die Units liegen im Verzeichnis `iot/` des HotLoop-Repositorys, unter `deploy/quadlet/`. [Podman Quadlet](/de/install/quadlet/) erklärt, was jede Datei ist. Die Kurzfassung für PostgreSQL:
 
@@ -110,7 +110,7 @@ Von IoT zu Edge zum Gateway bleibt jedes Gerät, jeder Tag, jede Entität, Autom
 
 ## Wie weit es erprobt ist
 
-Die Quadlet-Units von IoT für SQLite und für PostgreSQL wurden unter systemd rootless aus den eingecheckten Dateien ausgeführt, und ein echter Pi unter systemd als root sowie die 32-Bit-arm-Images wurden auf echter Hardware ausgeführt, auf Bare Metal (2026-11-17).
+Die Quadlet-Units von IoT für SQLite und für PostgreSQL wurden unter systemd rootless aus den eingecheckten Dateien ausgeführt, und ein echtes Board unter systemd als root sowie die 32-Bit-arm-Images wurden auf echter Hardware ausgeführt, auf Bare Metal (2026-11-17).
 
 ## Lizenz
 

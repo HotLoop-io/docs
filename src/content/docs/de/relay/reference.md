@@ -3,7 +3,7 @@ title: "Relay Referenz"
 description: "Der kopflose Sparkplug-B-Knoten zum Abfragen und Weiterleiten: Funktionen, alle Einstellungen, Warteschlange auf der Platte, Flottenkonfiguration, Betrieb."
 ---
 
-Der Relay ist seit 4.6.0 eine zweite Binärdatei und läuft eigenständig: ein Sparkplug-B-Edge-Knoten, der abfragt und weiterleitet, ohne Datenbank, ohne Web-Oberfläche, ohne Authentifizierung und ohne Schreibpfad. Er läuft auf einem Pi oder einem kleinen Industrie-PC am Edge und leitet alles, was er liest, über denselben Sparkplug-B-Publisher, den 4.5.0 eingeführt hat, an ein vollständiges Gateway weiter, das irgendwo mit einer echten Datenbank läuft.
+Der Relay ist seit 4.6.0 eine zweite Binärdatei und läuft eigenständig: ein Sparkplug-B-Edge-Knoten, der abfragt und weiterleitet, ohne Datenbank, ohne Web-Oberfläche, ohne Authentifizierung und ohne Schreibpfad. Er läuft auf einem Board oder einem kleinen Industrie-PC am Edge und leitet alles, was er liest, über denselben Sparkplug-B-Publisher, den 4.5.0 eingeführt hat, an ein vollständiges Gateway weiter, das irgendwo mit einer echten Datenbank läuft.
 
 Die Notiz zu 4.5.0 sagte es selbst: Edge Publish gab es als Funktion, die man im vollständigen Gateway-Prozess einschalten konnte, "noch nicht die eigenständige, schlankere Edge-Relay-Edition". Das hier ist diese Edition.
 
@@ -112,7 +112,7 @@ Ein Relay wird nicht vom Gateway aktualisiert. Das geht nicht: Das Gateway hat k
 
 **Die Regel ist die, der jede HotLoop-Box folgt: `:stable` verfolgen, nie pinnen.** Ein auf `4.17.0` gepinntes Relay ist genau so alt wie am Tag der Installation, und niemand denkt daran, zurück auf den Hallenboden zu gehen und es anzuheben. Das Image, dem ein Relay folgt, ist daher `ghcr.io/hotloop-io/hotloop-relay:stable`, und jedes Release verschiebt diesen Tag. Der Unterschied liegt darin, wer das Relay darauf neu startet.
 
-### Quadlet (ein Pi oder ein kleiner Industrie-PC): aktualisiert sich selbst
+### Quadlet (ein Board oder ein kleiner Industrie-PC): aktualisiert sich selbst
 
 Die Unit in [`deploy/quadlet`](/de/install/quadlet/) folgt `:stable` und trägt das Label, nach dem Podmans Auto-Update sucht. Schalten Sie den Timer einmal pro Rechner ein:
 
@@ -236,11 +236,11 @@ HotLoop wurde mit echten Geräten und echten Servern betrieben, und am 2026-11-1
 Zwei unterstützte Wege, beide Container, kein bloßes `podman run` aus einer Shell, die mit der Sitzung stirbt, und kein Docker:
 
 - **`charts/hotloop-relay`**, ein k3s-Helm-Chart, getrennt vom eigenen Chart des Gateways (`charts/hotloop`), weil ein Relay ein wirklich anderes Artefakt ist, das oft in einem anderen, kleineren Cluster läuft als das Gateway, an das er weiterleitet. Geräte und Tags werden in `values.yaml` deklariert und in eine ConfigMap gerendert; die Weiterleitungswarteschlange liegt auf einem kleinen PVC (siehe "Persistence off" unten, bevor Sie es abschalten).
-- **`deploy/quadlet`**, eine Podman-Quadlet-Unit für einen Pi oder einen kleinen Industrie-PC, der gar nicht Teil eines k3s-Clusters ist. Quadlet macht den Container zu einem echten systemd-Dienst: startet beim Booten, startet bei Fehlern neu, schreibt ins journald; die Installationsschritte stehen in der README dieses Verzeichnisses.
+- **`deploy/quadlet`**, eine Podman-Quadlet-Unit für ein Board oder einen kleinen Industrie-PC, der gar nicht Teil eines k3s-Clusters ist. Quadlet macht den Container zu einem echten systemd-Dienst: startet beim Booten, startet bei Fehlern neu, schreibt ins journald; die Installationsschritte stehen in der README dieses Verzeichnisses.
 
 Beide nutzen dasselbe Image und dieselben oben dokumentierten Umgebungsvariablen.
 
-Jedes Release veröffentlicht beide, ab 4.16.0. Das Image ist `ghcr.io/hotloop-io/hotloop-relay`, getaggt mit der Release-Version (dazu `major.minor`, `major`, `latest` und `stable`; die Quadlet-Unit folgt `stable`, siehe [Ein Relay aktualisieren](#ein-relay-aktualisieren)). Es gibt es für amd64 und arm64 und ab dem ersten Release nach 4.17.0 auch für 32-Bit-arm (arm/v7), denn ein Pi 3 oder eine 32-Bit-Pi-OS-Installation ist genau die Box, auf der ein Relay landet. Das Chart liegt im selben Helm-Repository wie das des Gateways:
+Jedes Release veröffentlicht beide, ab 4.16.0. Das Image ist `ghcr.io/hotloop-io/hotloop-relay`, getaggt mit der Release-Version (dazu `major.minor`, `major`, `latest` und `stable`; die Quadlet-Unit folgt `stable`, siehe [Ein Relay aktualisieren](#ein-relay-aktualisieren)). Es gibt es für amd64 und arm64 und ab dem ersten Release nach 4.17.0 auch für 32-Bit-arm (arm/v7), denn ein Board oder eine 32-Bit-Board-OS-Installation ist genau die Box, auf der ein Relay landet. Das Chart liegt im selben Helm-Repository wie das des Gateways:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

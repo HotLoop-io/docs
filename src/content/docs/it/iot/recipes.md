@@ -182,7 +182,7 @@ Ogni applicazione, comprese quelle rifiutate, è una riga di `recipe_application
 
 Ogni applicazione è una riga nel log di sistema sotto la scena, e una voce nel [registro di bordo](/it/iot/logbook/), di tipo `recipe`, accanto alle scritture che ha fatto. La cronologia di una ricetta conserva le sue 5000 applicazioni più recenti.
 
-## Più di un processo
+## schedaù di un processo
 
 Ogni modifica a una ricetta e ogni applicazione viene annunciata a ogni processo sul database, quindi una ricetta salvata su un pod è quella che applica l'altro, e un'applicazione fatta da un processo `--mcp-stdio` muove l'entità scene del Gateway.
 

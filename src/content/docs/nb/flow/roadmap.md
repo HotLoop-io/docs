@@ -3,7 +3,7 @@ title: "Veikart for Flow"
 description: "Hva Flow tilbyr i dag, fra historikk og tilbakerulling til varm standby og FlowLab, og hva det gjør videre."
 ---
 
-Flow kabler anlegget og lar deg gjennomgå det som kode. Hver utrulling sammenlignes, testes og er ett klikk fra tilbakerulling. Når noe går galt klokka 3 om natten, ser du nøyaktig hvilken vei en melding tok og hvordan den så ut i hvert hopp. Den kjører i én statisk binærfil som er liten nok for en Pi, og leser din eksisterende `flows.json` uendret.
+Flow kabler anlegget og lar deg gjennomgå det som kode. Hver utrulling sammenlignes, testes og er ett klikk fra tilbakerulling. Når noe går galt klokka 3 om natten, ser du nøyaktig hvilken vei en melding tok og hvordan den så ut i hvert hopp. Den kjører i én statisk binærfil som er liten nok for en ARM-boks, og leser din eksisterende `flows.json` uendret.
 
 Alt under Klart i dag er i Flow i dag. Neste er hva hvert punkt kommer til å gjøre når det kommer.
 
@@ -22,6 +22,6 @@ Alt under Klart i dag er i Flow i dag. Neste er hva hvert punkt kommer til å gj
 
 ## Neste
 
-- **Tall for mindre rimelige ARM-bokser.** Minne, starttid, gjennomstrømning og SD-kortskrivinger per time, publisert ved siden av Pi 5-resultatene.
+- **Tall for mindre rimelige ARM-bokser.** Minne, starttid, gjennomstrømning og SD-kortskrivinger per time, publisert ved siden av ARM-boks-resultatene.
 - **NI-datainnsamling.** Datainnsamlingsklienten kjørt mot NIs egen server og en enhet.
-- **En dag på en Pi.** En dagslang kjøring på en Pi, publisert med tallene.
+- **En dag på en ARM-boks.** En dagslang kjøring på en ARM-boks, publisert med tallene.

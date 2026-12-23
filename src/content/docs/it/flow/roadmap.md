@@ -3,7 +3,7 @@ title: "Roadmap di Flow"
 description: "Ciò che Flow offre oggi, dalla cronologia e dal ripristino alla standby a caldo e a FlowLab, e ciò che farà dopo."
 ---
 
-Flow cabla l'impianto e vi lascia rivederlo come codice. Ogni deploy è confrontato, testato e a un clic dal ripristino. Quando alle 3 di notte qualcosa va storto, vedete esattamente quale percorso ha fatto un messaggio e che aspetto aveva a ogni salto. Gira in un unico binario statico abbastanza piccolo per una Pi e legge il vostro `flows.json` esistente senza modificarlo.
+Flow cabla l'impianto e vi lascia rivederlo come codice. Ogni deploy è confrontato, testato e a un clic dal ripristino. Quando alle 3 di notte qualcosa va storto, vedete esattamente quale percorso ha fatto un messaggio e che aspetto aveva a ogni salto. Gira in un unico binario statico abbastanza piccolo per una scheda e legge il vostro `flows.json` esistente senza modificarlo.
 
 Tutto ciò che è sotto Già disponibile è in Flow oggi. Prossimamente indica che cosa farà ogni voce quando arriverà.
 
@@ -22,6 +22,6 @@ Tutto ciò che è sotto Già disponibile è in Flow oggi. Prossimamente indica c
 
 ## Prossimamente
 
-- **Numeri per schede ARM economiche più piccole.** Memoria, tempo di avvio, throughput e scritture all'ora sulla scheda SD, pubblicati accanto ai risultati della Pi 5.
+- **Numeri per schede ARM economiche più piccole.** Memoria, tempo di avvio, throughput e scritture all'ora sulla scheda SD, pubblicati accanto ai risultati della scheda 5.
 - **Acquisizione dati NI.** Il client di acquisizione dati eseguito contro il server di NI e un dispositivo.
-- **Un giorno su una Pi.** Un'esecuzione di un giorno su una Pi, pubblicata con i suoi numeri.
+- **Un giorno su una scheda.** Un'esecuzione di un giorno su una scheda, pubblicata con i suoi numeri.

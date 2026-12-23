@@ -13,7 +13,7 @@ Tre veier inn, alle med samme image, `ghcr.io/hotloop-io/hotloop-flow`, bygget f
 
 | Du har | Bruk |
 |---|---|
-| En Kubernetes-klynge, k3s på en Pi inkludert | [Helm](#kubernetes) |
+| En Kubernetes-klynge, k3s på en ARM-boks inkludert | [Helm](#kubernetes) |
 | Én Linux-maskin med systemd | [Podman med Quadlet](#podman-med-quadlet) |
 | Ti minutter og nysgjerrighet | [`podman run`](#podman-run) |
 

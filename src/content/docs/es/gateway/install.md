@@ -77,7 +77,7 @@ Las escrituras vienen desactivadas, y ese es el objetivo. Incluso con `safety.al
 
 ## Podman Quadlet
 
-Para una caja que no está en un clúster. Quadlet convierte los contenedores en servicios de systemd de verdad: arrancan con el sistema sin que nadie haya iniciado sesión, se reinician cuando mueren y escriben en el diario. Necesita **Podman 5.0 o más reciente**. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una Pi necesita Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD.
+Para una caja que no está en un clúster. Quadlet convierte los contenedores en servicios de systemd de verdad: arrancan con el sistema sin que nadie haya iniciado sesión, se reinician cuando mueren y escriben en el diario. Necesita **Podman 5.0 o más reciente**. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una placa necesita Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD.
 
 Las unidades están en el directorio `gateway/` del repositorio de HotLoop, bajo `deploy/quadlet/`. [Podman Quadlet](/es/install/quadlet/) explica cada archivo.
 
