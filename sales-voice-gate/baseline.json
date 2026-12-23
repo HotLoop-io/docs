@@ -900,6 +900,12 @@
   "releases/hotloop-4-32-10": {
     "SentenceLength": 1
   },
+  "releases/hotloop-4-32-14": {
+    "SentenceLength": 5
+  },
+  "releases/hotloop-4-32-15": {
+    "SentenceLength": 1
+  },
   "releases/hotloop-4-32-2": {
     "SentenceLength": 3,
     "GuideChain": 1

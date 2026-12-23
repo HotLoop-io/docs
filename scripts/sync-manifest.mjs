@@ -205,7 +205,7 @@ export const PAGES = [
 export const RELEASE_NOTES = [
   // 4.31.0 and 4.31.1 failed or were cancelled, 4.32.9 was never tagged, and Flow 2.18.6 has a tag and no release: none of them is a release, so none gets a page.
   // 4.19.6 and 4.19.7 were tagged and never published (4.19.8's notes say why and carry both), so they get no page. A note for a release that does not exist is a claim that it does.
-  { repo: 'hotloop', dir: 'docs/releases', slugPrefix: 'releases/hotloop-', label: 'HotLoop core', skip: ['4.19.6', '4.19.7', '4.26.0', '4.26.1', '4.26.2', '4.26.4', '4.31.0', '4.31.1', '4.32.9'] },
+  { repo: 'hotloop', dir: 'docs/releases', slugPrefix: 'releases/hotloop-', label: 'HotLoop core', skip: ['4.19.6', '4.19.7', '4.26.0', '4.26.1', '4.26.2', '4.26.4', '4.31.0', '4.31.1', '4.32.9', '4.32.11', '4.32.12', '4.32.13'] },
   { repo: 'flow', dir: 'docs/releases', slugPrefix: 'releases/flow-', label: 'HotLoop Flow', skip: ['2.18.6'] },
   // 0.1.0 was tagged and never published anything, so it gets no page. A note for a release that does not exist is a claim that it does.
   { repo: 'cascade', dir: 'docs/release-notes', slugPrefix: 'releases/cascade-', label: 'HotLoop Cascade', skip: ['0.1.0', '1.6.0-rc.2'] },
