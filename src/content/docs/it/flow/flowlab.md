@@ -152,7 +152,7 @@ Il nodo è stato eseguito contro un server sostitutivo che parla le stesse chiam
 
 `/panel/<diagram id>` su un runtime apre una pagina con i controlli, gli indicatori e i grafici del diagramma, con l'accesso fatto come per l'editor. È fatta per essere usata con il pollice: niente al suo interno è più piccolo di un dito. Un grafico conserva i suoi ultimi 1.024 punti a meno che tu non lo cambi, e dice quanti ne ha lasciati cadere. Un grafico sostituisce i suoi dati a ogni array. Un grafico XY traccia x contro y e tiene anche la storia. Un grafico a intensità accetta una griglia, un array di righe di numeri tutte della stessa lunghezza (fino a 512 per 512), e disegna ogni valore come un colore dal più piccolo al più grande che contiene, sostituendo l'immagine a ogni griglia; un array piatto o una griglia irregolare è un errore sul filo di errore del nodo.
 
-schedaù persone possono seguire una stessa esecuzione. Impostare un controllo dal browser richiede `diagram.run`, viene verificato sul server e scritto nel registro di controllo.
+Più persone possono seguire una stessa esecuzione. Impostare un controllo dal browser richiede `diagram.run`, viene verificato sul server e scritto nel registro di controllo.
 
 ## Controlli
 

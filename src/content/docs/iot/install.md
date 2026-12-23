@@ -64,7 +64,7 @@ Put these in a values file and install with `-f`.
 | `publicUrl` | empty | The address a phone on the plant Wi-Fi reaches HotLoop at. Without it, notifications have no link back and ntfy gets no Acknowledge button. |
 | `safety.allowWrites` | `false` | The master switch. Off, nothing writes to a machine, from anywhere. |
 | `safety.allowMcpWrites` | `true` | Lets agents write through the same gate, on since 4.19.4. It follows the master switch: with `safety.allowWrites` off, nothing writes, agents included. Set it `false` and agents can still read the whole plant and never write. |
-| `historian.retentionDays` | `30` | Days of history kept. The Gateway and Edge keep 90, because a low-cost box's disk is small. |
+| `historian.retentionDays` | `30` | Days of history kept. The Gateway and Edge keep 90, because the disk on a low-cost box is small. |
 | `logbook.retentionDays` | `90` | Days of entity state changes the [logbook](/iot/logbook/) keeps. |
 | `database.postgresql.persistence.size` | `10Gi` | Your history lives here. Size it for your tag count and the retention above. |
 | `secretKey.existingSecret` | empty | A Secret you manage holding the device password key. Set it if you render the chart with `helm template`, which can't generate a stable key. |

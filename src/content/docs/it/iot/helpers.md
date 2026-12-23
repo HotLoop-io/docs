@@ -111,7 +111,7 @@ Una pianificazione è attiva dentro i suoi blocchi e inattiva fuori:
 - Finché un blocco è attivo, il suo `data` è negli attributi dell'entità (`crew: "B"`), e `next_event` dice sempre quando la pianificazione cambierà.
 - Viene letta sull'orologio a muro del fuso orario del sito (`HOTLOOP_SITE_TIMEZONE`), perché un turno che inizia alle 06:00 inizia alle 06:00 anche nel giorno del cambio d'ora. La notte in cui le lancette vanno avanti, l'ora che non avviene non è attiva; la notte in cui tornano indietro, l'ora che avviene due volte è attiva entrambe le volte.
 
-## schedaù di un processo
+## Più di un processo
 
 Ogni modifica viene annunciata con un `NOTIFY` di Postgres, e ogni processo che detiene gli helper ascolta. Un helper impostato in un processo mostra il suo nuovo valore in tutti gli altri entro un andata e ritorno, un helper creato o eliminato in uno compare o sparisce negli altri, e una modifica fatta con `PUT /api/helpers/{entity_id}` viene recepita allo stesso modo (una fatta con `PUT /api/entities/{entity_id}` raggiunge gli altri alla loro successiva sincronizzazione del registro, come quella di qualsiasi entità). Ogni scrittura è condizionata alla revisione della riga, quindi due processi che incrementano lo stesso contatore insieme non perdono mai un conteggio, e un timer che entrambi detengono viene terminato da uno solo dei due.
 

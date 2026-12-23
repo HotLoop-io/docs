@@ -1,9 +1,9 @@
 ---
 title: "Podman Quadlet 安装"
-description: "用 Podman Quadlet 在 低成本 ARM 板 或小型工业 PC 上把 HotLoop 作为真正的 systemd 服务运行，无需 Docker、Compose 和集群。"
+description: "用 Podman Quadlet 在低成本 ARM 开发板或小型工业 PC 上把 HotLoop 作为真正的 systemd 服务运行，无需 Docker、Compose 和集群。"
 ---
 
-适用于**不属于** k3s 集群的 低成本 ARM 板 或小型工业 PC。如果属于，请改用产品的 chart。本目录和 chart 是运行 HotLoop 的两种受支持方式。
+适用于**不属于** k3s 集群的低成本 ARM 开发板或小型工业 PC。如果属于，请改用产品的 chart。本目录和 chart 是运行 HotLoop 的两种受支持方式。
 
 不用 Docker，也不用随会话结束而消失的 shell 里的临时 `podman run`。Quadlet 把容器变成真正的 systemd 服务：开机即启动，无需用户登录，失败时自动重启，日志写入 journald。
 
@@ -51,7 +51,7 @@ sudo systemctl restart hotloop.service hotloop-db.service
 
 交付的 IoT、Edge 和 Gateway 文件，不做任何改动，用 Podman 6.1.3 的 `quadlet` 生成器生成后结构相同：应用依赖数据库和网络，发布自己的端口，带有自动更新标签，而数据库没有标签，也不发布任何端口。
 
-随后 Gateway 的单元被真实运行：无 root、在 systemd 下，用本地注册表代替 ghcr.io，并使用各产品自己的 `podman auto-update`。首次启动时数据库健康、随后应用健康；更新到一个为应用已在使用的表新增迁移的版本，现有设备及其数据完好，数据库容器从未重启；以及更新到一个迁移了数据库却无法启动的版本，Podman 将其回滚，前一个版本在失败版本已迁移过的数据库上健康启动。Edge 和 IoT 使用相同的单元运行，并已在真实的 低成本 ARM 板 上、在裸机上于 systemd 下运行过（2026-11-17）。
+随后 Gateway 的单元被真实运行：无 root、在 systemd 下，用本地注册表代替 ghcr.io，并使用各产品自己的 `podman auto-update`。首次启动时数据库健康、随后应用健康；更新到一个为应用已在使用的表新增迁移的版本，现有设备及其数据完好，数据库容器从未重启；以及更新到一个迁移了数据库却无法启动的版本，Podman 将其回滚，前一个版本在失败版本已迁移过的数据库上健康启动。Edge 和 IoT 使用相同的单元运行，并已在真实的低成本 ARM 开发板上、在裸机上于 systemd 下运行过（2026-11-17）。
 
 ## PostgreSQL 16 升到 17
 
@@ -90,13 +90,13 @@ sudo systemctl start hotloop.service
 curl -s localhost:8080/api/status
 ```
 
-选择之前有几点需要了解。SQLite 是单个本地磁盘上的单个写入者：低成本 ARM 板 把卷放在 USB SSD 上，网络存储不可选，因为 SQLite 在上面会损坏。历史数据是一张带一个索引的表，没有分区或超表，所以每秒记录、积累多年历史的现场需要 PostgreSQL 文件。而在 SQLite 与 PostgreSQL 之间移动设备是备份和恢复（[备份与恢复](/zh-hans/iot/backup/)），不是更换单元：新数据库从空开始。不要为了“切换”而把 `sqlite/hotloop.container` 复制到正在运行的 PostgreSQL 安装之上；它不会读取 PostgreSQL 卷的数据。
+选择之前有几点需要了解。SQLite 是单个本地磁盘上的单个写入者：低成本 ARM 开发板把卷放在 USB SSD 上，网络存储不可选，因为 SQLite 在上面会损坏。历史数据是一张带一个索引的表，没有分区或超表，所以每秒记录、积累多年历史的现场需要 PostgreSQL 文件。而在 SQLite 与 PostgreSQL 之间移动设备是备份和恢复（[备份与恢复](/zh-hans/iot/backup/)），不是更换单元：新数据库从空开始。不要为了“切换”而把 `sqlite/hotloop.container` 复制到正在运行的 PostgreSQL 安装之上；它不会读取 PostgreSQL 卷的数据。
 
 在 Edge 或 Gateway 上使用纯 PostgreSQL，就是在 `hotloop.container` 中加入 `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` 的 TimescaleDB 单元。IoT 的单元本来就是纯 PostgreSQL,IoT 完全没有 TimescaleDB 单元。
 
 ### 已验证（SQLite）
 
-`iot/sqlite/hotloop.container` 及其卷从已提交的文件在 Podman 4.9.3 上于 systemd(`systemctl --user`)下无 root 运行，只改了名称、端口、镜像（由同一代码树构建）以及用户管理器所需的运行时目录。单元健康启动，`/healthz` 和 `/readyz` 返回 200，管理员用哈希密钥登录，`/api/status` 有响应，`hotloop.db`、`hotloop.db-wal` 和 `hotloop.db-shm` 出现在卷上，重启没有应用任何迁移并让管理员再次登录。Edge 和 Gateway 的 `sqlite/` 单元除镜像和保留期默认值外是同一个文件，并已在真实的 低成本 ARM 板 上、在裸机上以 root 于 systemd 下运行过（2026-11-17）。
+`iot/sqlite/hotloop.container` 及其卷从已提交的文件在 Podman 4.9.3 上于 systemd(`systemctl --user`)下无 root 运行，只改了名称、端口、镜像（由同一代码树构建）以及用户管理器所需的运行时目录。单元健康启动，`/healthz` 和 `/readyz` 返回 200，管理员用哈希密钥登录，`/api/status` 有响应，`hotloop.db`、`hotloop.db-wal` 和 `hotloop.db-shm` 出现在卷上，重启没有应用任何迁移并让管理员再次登录。Edge 和 Gateway 的 `sqlite/` 单元除镜像和保留期默认值外是同一个文件，并已在真实的低成本 ARM 开发板上、在裸机上以 root 于 systemd 下运行过（2026-11-17）。
 
 ## Relay
 

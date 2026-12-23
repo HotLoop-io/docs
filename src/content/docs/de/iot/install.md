@@ -64,7 +64,7 @@ Tragen Sie diese in eine Values-Datei ein und installieren Sie mit `-f`.
 | `publicUrl` | leer | Die Adresse, unter der ein Telefon im Werks-WLAN HotLoop erreicht. Ohne sie haben Benachrichtigungen keinen Link zurück, und ntfy bekommt keinen Quittieren-Knopf. |
 | `safety.allowWrites` | `false` | Der Hauptschalter. Aus, schreibt nichts auf eine Maschine, von nirgendwo. |
 | `safety.allowMcpWrites` | `true` | Lässt Agenten durch dasselbe Gate schreiben, seit 4.19.4 an. Er folgt dem Hauptschalter: Ist `safety.allowWrites` aus, schreibt nichts, auch keine Agenten. Setzen Sie ihn auf `false`, und Agenten können weiter die ganze Anlage lesen und nie schreiben. |
-| `historian.retentionDays` | `30` | Tage an gespeichertem Verlauf. Das Gateway und Edge behalten 90, weil die Platte eines Board klein ist. |
+| `historian.retentionDays` | `30` | Tage an gespeichertem Verlauf. Das Gateway und Edge behalten 90, weil die Platte eines Boards klein ist. |
 | `logbook.retentionDays` | `90` | Tage an Zustandsänderungen von Entitäten, die das [Logbuch](/de/iot/logbook/) behält. |
 | `database.postgresql.persistence.size` | `10Gi` | Hier lebt Ihr Verlauf. Dimensionieren Sie es nach Ihrer Tag-Anzahl und der Aufbewahrung oben. |
 | `secretKey.existingSecret` | leer | Ein Secret, das Sie selbst verwalten und das den Schlüssel für die Gerätepasswörter enthält. Setzen Sie es, wenn Sie das Chart mit `helm template` rendern, das keinen stabilen Schlüssel erzeugen kann. |
@@ -73,7 +73,7 @@ Tragen Sie diese in eine Values-Datei ein und installieren Sie mit `-f`.
 
 ## Podman Quadlet
 
-Für eine Box, die nicht in einem Cluster steckt. Quadlet macht aus den Containern echte systemd-Dienste: Sie starten beim Booten, ohne dass jemand angemeldet ist, starten neu, wenn sie sterben, und schreiben ins Journal. Es braucht **Podman 5.0 oder neuer**. Debian Bookworm liefert 4.3, das gar kein Quadlet hat, also braucht ein Board Trixie oder neuer. Legen Sie das Datenbank-Volume auf eine USB-SSD und nicht auf die SD-Karte, denn der Verlauf schreibt den ganzen Tag, und genau daran sterben SD-Karten.
+Für eine Box, die nicht in einem Cluster steckt. Quadlet macht aus den Containern echte systemd-Dienste: Sie starten beim Booten, ohne dass jemand angemeldet ist, starten neu, wenn sie sterben, und schreiben ins Journal. Es braucht **Podman 5.0 oder neuer**. Debian Bookworm liefert 4.3, das gar kein Quadlet hat, ein Board braucht also Debian Trixie oder neuer. Legen Sie das Datenbank-Volume auf eine USB-SSD und nicht auf die SD-Karte, denn der Verlauf schreibt den ganzen Tag, und genau daran sterben SD-Karten.
 
 Die Units liegen im Verzeichnis `iot/` des HotLoop-Repositorys, unter `deploy/quadlet/`. [Podman Quadlet](/de/install/quadlet/) erklärt, was jede Datei ist. Die Kurzfassung für PostgreSQL:
 

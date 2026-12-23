@@ -73,7 +73,7 @@ Póngalos en un archivo de valores e instale con `-f`.
 
 ## Podman Quadlet
 
-Para una caja que no está en un clúster. Quadlet convierte los contenedores en verdaderos servicios de systemd: arrancan al iniciar sin nadie conectado, se reinician cuando mueren y registran en el journal. Necesita **Podman 5.0 o posterior**. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una placa necesita Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD, porque el historial escribe todo el día y las tarjetas SD mueren justo de eso.
+Para una caja que no está en un clúster. Quadlet convierte los contenedores en verdaderos servicios de systemd: arrancan al iniciar sin nadie conectado, se reinician cuando mueren y registran en el journal. Necesita **Podman 5.0 o posterior**. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una placa necesita Debian Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD, porque el historial escribe todo el día y las tarjetas SD mueren justo de eso.
 
 Las unidades están en el directorio `iot/` del repositorio de HotLoop, dentro de `deploy/quadlet/`. [Podman Quadlet](/es/install/quadlet/) explica qué es cada archivo. La versión corta para PostgreSQL:
 

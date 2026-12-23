@@ -240,7 +240,7 @@ Die Datenbank ist eine Einstellung, kein Image. Jedes Produkt läuft aus demselb
 | `HOTLOOP_DB_TYPE` | `postgres` | `postgres` oder `sqlite`. TimescaleDB ist `postgres` mit der Erweiterung auf dem Server |
 | `HOTLOOP_DB_PATH` | `/data/hotloop.db` | Die SQLite-Datei. Nur SQLite liest sie |
 
-SQLite ist die reine Go-Variante (`modernc.org/sqlite`), in jedes Image einkompiliert, also kein zweiter Container, kein 300-MB-Postgres-Image auf einer SD-Karte, und die arm-Builds bleiben statisch. Legen Sie die Datei auf ein Volume, das den Container überlebt, und legen Sie dieses Volume auf einem Board auf eine USB-SSD. Ein Historian, der den ganzen Tag auf eine SD-Karte schreibt, ist der Weg, viele SD-Karten zu kaufen.
+SQLite ist die reine Go-Variante (`modernc.org/sqlite`), in jedes Image einkompiliert, also kein zweiter Container, kein 300-MB-Postgres-Image auf einer SD-Karte, und die arm-Builds bleiben statisch. Legen Sie die Datei auf ein Volume, das den Container überlebt, und legen Sie dieses Volume bei einem Board auf eine USB-SSD. Ein Historian, der den ganzen Tag auf eine SD-Karte schreibt, ist der Weg, viele SD-Karten zu kaufen.
 
 Was gleich ist: jede Tabelle, jede Spalte, jede Funktion. Was anders ist:
 

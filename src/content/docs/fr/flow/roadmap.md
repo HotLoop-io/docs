@@ -22,6 +22,6 @@ Tout ce qui figure sous Disponible aujourd'hui est dans Flow aujourd'hui. Ensuit
 
 ## Ensuite
 
-- **Chiffres de cartes ARM économiques plus petites.** Mémoire, temps de démarrage, débit et écritures par heure sur la carte SD, publiés à côté des résultats de la carte 5.
+- **Chiffres de cartes ARM économiques plus petites.** Mémoire, temps de démarrage, débit et écritures par heure sur la carte SD, publiés à côté des résultats de la première carte.
 - **Acquisition de données NI.** Le client d'acquisition de données exécuté contre le serveur de NI et un appareil.
-- **Un jour sur une carte.** Une exécution d'une journée sur une carte, publiée avec ses chiffres.
+- **Une journée sur une carte ARM économique.** Une exécution d'une journée sur une carte ARM économique, publiée avec ses chiffres.

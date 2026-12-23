@@ -13,7 +13,7 @@ Tre modi per entrare, tutti con la stessa immagine, `ghcr.io/hotloop-io/hotloop-
 
 | Avete | Usate |
 |---|---|
-| Un cluster Kubernetes, k3s su una scheda compreso | [Helm](#kubernetes) |
+| Un cluster Kubernetes, compreso k3s su una scheda ARM | [Helm](#kubernetes) |
 | Una macchina Linux con systemd | [Podman con Quadlet](#podman-con-quadlet) |
 | Dieci minuti e curiosità | [`podman run`](#podman-run) |
 
@@ -114,7 +114,7 @@ Su un pod che eseguite voi stessi, montate il PEM e impostate `HOTLOOP_FLOW_ASSE
 | `persistence.size`, `persistence.storageClass` | `2Gi`, predefinito del cluster | Dove vive `/data`. |
 | `store.context.persist`, `store.context.flushInterval` | attivo, `30s` | Il contesto tra i riavvii, e quanto aspetta un valore modificato prima di essere scritto. Un kill -9 perde quel tanto. |
 | `store.durable.maxBytes`, `store.durable.ackFlush` | 256 MiB, `100ms` | La quota su disco dei fili durevoli, e quanto aspetta un messaggio consegnato prima di essere segnato come completato. |
-| `store.synchronous` | `normal` | `full` esegue fsync a ogni commit. schedaù sicuro contro un'interruzione di corrente, più duro per la scheda. |
+| `store.synchronous` | `normal` | `full` esegue fsync a ogni commit. Più sicuro contro un'interruzione di corrente, più duro per la scheda. |
 | `trace.enabled`, `trace.perSecond` | attivo, `1000` | Il tracciamento dei messaggi, ciò che sta dietro il clic su un messaggio di debug per vedere dove è andato. `perSecond` limita i nuovi tracciamenti al secondo così una linea veloce non ne paga il prezzo; `0` traccia ogni messaggio. |
 | `trace.traces`, `trace.maxHops`, `trace.maxMessageBytes`, `trace.maxBytes` | `256`, `512`, `16384`, `16777216` | Quanto tracciamento viene conservato, in memoria, e mai di più. Un riavvio ricomincia l'elenco. |
 | `trace.otlp.endpoint` | vuoto | L'indirizzo OTLP/HTTP di un collector OpenTelemetry, come `http://collector:4318`. Vuoto significa nessuna esportazione. `trace.otlp.serviceName` e `trace.otlp.interval` lo accompagnano. |

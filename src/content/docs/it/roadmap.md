@@ -21,7 +21,7 @@ Le altre linee hanno le proprie roadmap: <a href="/it/flow/roadmap/">Flow</a>, <
 - **Interoperabilità con Ignition.** OPC UA letto in entrambe le direzioni con Ignition 8.3.9 su un canale protetto.
 - **Edge.** Un server OPC UA per lo SCADA che avete già e la pubblicazione Sparkplug con store-and-forward che tiene in marcia l'impianto a collegamento caduto.
 - **Relay e gestione della flotta.** Un piccolo inoltratore senza database né schermo, e un Gateway che tiene traccia e comanda ogni relay registrato.
-- **Accesso per gli agenti.** schedaù di 170 strumenti perché un agente legga l'impianto e tocchi solo ciò che avete armato, tramite Safe writes.
+- **Accesso per gli agenti.** Più di 170 strumenti perché un agente legga l'impianto e tocchi solo ciò che avete armato, tramite Safe writes.
 - **Safe updates e Safe writes.** Le scatole seguono `:stable` e tornano indietro da sole quando un aggiornamento non parte, e ogni scrittura passa da un solo punto con una traccia di audit.
 
 ## Prossimamente

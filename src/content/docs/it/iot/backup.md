@@ -115,7 +115,7 @@ schema at <this database's newest migration> (HotLoop <this version>). ...
 Restore it with HotLoop <its version> or a later release
 ```
 
-"schedaù recente" significa migrazioni, non stringhe di versione. Una stringa di versione dice quale binario ha fatto il backup, e le build di sviluppo, le release candidate e i rami di hotfix rendono un'ipotesi il confronto. Le migrazioni dicono com'era davvero lo schema, e vengono confrontate come insieme, quindi una migrazione mancante viene colta ovunque cada nell'ordine. Le versioni sono nel messaggio perché la versione è ciò su cui può agire: con quale release ripristinare.
+"Più recente" significa migrazioni, non stringhe di versione. Una stringa di versione dice quale binario ha fatto il backup, e le build di sviluppo, le release candidate e i rami di hotfix rendono un'ipotesi il confronto. Le migrazioni dicono com'era davvero lo schema, e vengono confrontate come insieme, quindi una migrazione mancante viene colta ovunque cada nell'ordine. Le versioni sono nel messaggio perché la versione è ciò su cui può agire: con quale release ripristinare.
 
 **Un backup con una colonna che questa versione non ha più: rifiutato, per nome.** Il giorno in cui una migrazione elimina, rinomina o cambia il tipo di una colonna, un backup precedente ha dati per cui la nuova tabella non ha posto. Il ripristino non tira a indovinare. Nomina ogni colonna di questo tipo, in ogni tabella, prima di caricare qualsiasi cosa:
 
@@ -146,7 +146,7 @@ Il primo backup che questa release fa registra tutto, quindi il ripiego conta so
 
 Un backup è la stessa cosa qualunque database lo abbia fatto: file COPY binari di PostgreSQL e un manifest che nomina il tipo Postgres di ogni colonna. Spostare un impianto da un database a un altro è quindi un backup sul vecchio e un ripristino nel nuovo. Nient'altro.
 
-- **Da SQLite a Postgres o TimescaleDB.** Il scheda che ha superato il suo file. Faccia un backup, punti `HOTLOOP_DB_*` al nuovo server (`HOTLOOP_DB_TYPE=postgres`) e ripristini. Su un server TimescaleDB lo storico finisce in una hypertable.
+- **Da SQLite a Postgres o TimescaleDB.** La scheda che ha superato il suo file. Fai un backup, punta `HOTLOOP_DB_*` al nuovo server (`HOTLOOP_DB_TYPE=postgres`) e ripristina. Su un server TimescaleDB lo storico finisce in una hypertable.
 - **Da Postgres o TimescaleDB a SQLite.** Un impianto che scende su una macchina piccola. Lo stesso nell'altro senso, con `HOTLOOP_DB_TYPE=sqlite`.
 - **Da Postgres semplice a TimescaleDB, e viceversa.** La modalità di storico è persistente, quindi puntare un Gateway al Postgres semplice di una macchina IoT mantiene le sue partizioni. Per ottenere una hypertable, ripristini in un TimescaleDB nuovo. Nell'altro senso si ottengono partizioni.
 

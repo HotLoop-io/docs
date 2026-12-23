@@ -2,6 +2,8 @@
 // pages of hotloop.io, so a translation or a docs page could still name it. This reads the text of EVERY built page in every language
 // and holds each page to a ratchet: a page's count of "Raspberry Pi" may go down and never up, and a new page starts at zero.
 //
+// A bare "Pi" or "Pis" counts only when no Latin letter, accented or not, touches it, so the Italian "Più" and "Piè" never count.
+//
 //   node scripts/raspberry-gate.mjs [dist] [--write-baseline]
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, resolve, dirname, sep } from 'node:path';
@@ -19,7 +21,7 @@ for (const f of walk(dist).filter((f) => f.endsWith('index.html'))) {
   const root = parse(readFileSync(f, 'utf8'));
   const main = root.querySelector('main') || root;
   main.querySelectorAll('script,style,svg').forEach((e) => e.remove());
-  const n = (main.text.match(/Raspberry[\s\u00a0-]*Pi|(?<![A-Za-z0-9])Pi(?![A-Za-z0-9])|树莓派/g) || []).length;
+  const n = (main.text.match(/Raspberry[\s\u00a0-]*Pi|(?<![A-Za-z0-9\u00C0-\u024F])Pis?(?![A-Za-z0-9\u00C0-\u024F])|树莓派/g) || []).length;
   if (n) now[route] = n;
 }
 const baseFile = join(ROOT, 'sales-voice-gate/raspberry-pi-baseline.json');

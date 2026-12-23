@@ -225,7 +225,7 @@ Deliberatamente nessuna autenticazione davanti a nessuno dei due: un edge relay 
 
 Nomi di variabile e valori predefiniti identici a quelli della `RuntimeConfig` del Gateway; vedi la sua sezione "Polling" nella pagina k3s e Helm per le stesse impostazioni espresse come valori Helm, perché entrambi i binari caricano questa configurazione con la stessa funzione `config.LoadRuntimeConfig()`, non con due copie che potrebbero divergere.
 
-schedaù ogni variabile `HOTLOOP_EDGE_PUBLISH_*` che la pagina Edge publish documenta, con una differenza: `HOTLOOP_EDGE_PUBLISH_ENABLED` viene ignorata e l'inoltro è sempre attivo; pubblicare ciò che legge è l'intero scopo di questo binario, non una funzione opzionale come sul Gateway.
+Più ogni variabile `HOTLOOP_EDGE_PUBLISH_*` che la pagina Edge publish documenta, con una differenza: `HOTLOOP_EDGE_PUBLISH_ENABLED` viene ignorata e l'inoltro è sempre attivo; pubblicare ciò che legge è l'intero scopo di questo binario, non una funzione opzionale come sul Gateway.
 
 ## Contro che cosa è stato eseguito
 
@@ -240,7 +240,7 @@ Due percorsi supportati, entrambi con container, nessun `podman run` isolato lan
 
 Entrambi usano la stessa immagine e le stesse variabili d'ambiente documentate sopra.
 
-Ogni release pubblica entrambi, dalla 4.16.0. L'immagine è `ghcr.io/hotloop-io/hotloop-relay`, con tag della versione della release (più `major.minor`, `major`, `latest` e `stable`; l'unità Quadlet segue `stable`, vedi [Aggiornare un relay](#aggiornare-un-relay)). È amd64 e arm64, e arm a 32 bit (arm/v7) dalla prima release dopo la 4.17.0, perché un scheda o un'installazione Debian a 32 bit è proprio il box dove finisce un relay. Il chart è nello stesso repository Helm di quello del Gateway:
+Ogni release pubblica entrambi, dalla 4.16.0. L'immagine è `ghcr.io/hotloop-io/hotloop-relay`, con tag della versione della release (più `major.minor`, `major`, `latest` e `stable`; l'unità Quadlet segue `stable`, vedi [Aggiornare un relay](#aggiornare-un-relay)). È amd64 e arm64, e arm a 32 bit (arm/v7) dalla prima release dopo la 4.17.0, perché una scheda ARM economica o un'installazione Debian a 32 bit è proprio il box dove finisce un relay. Il chart è nello stesso repository Helm di quello del Gateway:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

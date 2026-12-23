@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT は、低価格の ARM ボード に載るほど小さなオートメーション基盤です。EmberNet が App Store からパッケージ化して展開し、その部分は EmberNet ドキュメントで説明しています。
+HotLoop IoT は、低価格の ARM ボードに載るほど小さなオートメーション基盤です。EmberNet が App Store からパッケージ化して展開し、その部分は EmberNet ドキュメントで説明しています。
 
 EmberNet ドキュメントでの掲載場所です。
 

@@ -47,7 +47,7 @@ HotLoop Flow 2.3.0 là bản phát hành mà Flow vươn tới phần còn lại
 - Các nút ghi mang hai trường mới, mặc định để trống. Khi chưa chọn HotLoop, một nút ghi hoạt động như trong 2.2.0.
 - Bộ kiểm tra schema là `santhosh-tekuri/jsonschema` v6 (giấy phép cho phép rộng rãi) và MCP là Go SDK, `modelcontextprotocol/go-sdk` v1.8.0. Cả hai là module Go mới, nên văn bản giấy phép mà image mang trong `/usr/share/doc/hotloop-flow/` có thêm mục. Runtime WebAssembly đã có trong 2.2.0.
 - Ba bản sửa cho hàng đợi bền. Một dây bền đã bị gỡ giờ từ chối một lần ghi muộn và đếm nó là bị bỏ, và việc gỡ một dây không còn chờ hết thời gian chờ đóng đối với một đích đang kẹt trong một thông điệp. Trước đây, một thông điệp được trả lại sau khi dây đã mất vẫn bị tính vào hạn mức cho đến khi khởi động lại. Một dây bỏ cái cũ nhất không còn đẩy ra một thông điệp đã được xác nhận hoặc vừa được bơm đọc, điều từng trả cùng một khoảng trống hai lần và làm độ sâu hàng đợi cùng hạn mức thấp hơn những gì có trên đĩa. Đoạn văn về hạn mức bền trong `docs/durable/README.md` giờ nói rằng một thông điệp bị chuyển hướng có thể khiến hạn mức vượt vài thông điệp trong chốc lát.
-- README và `docs/bench/` mang kết quả của bo mạch ARM giá rẻ, và lộ trình đánh dấu xong bo mạch và để mở bo mạch, Zero 2 W và việc ghi vào thẻ SD.
+- README và `docs/bench/` mang kết quả của bo mạch ARM giá rẻ, và lộ trình đánh dấu xong bo mạch đầu tiên và để mở các bo mạch nhỏ hơn, Zero 2 W và việc ghi vào thẻ SD.
 
 ## Ghi chú nâng cấp
 

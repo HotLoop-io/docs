@@ -22,6 +22,6 @@ Tutto ciò che è sotto Già disponibile è in Flow oggi. Prossimamente indica c
 
 ## Prossimamente
 
-- **Numeri per schede ARM economiche più piccole.** Memoria, tempo di avvio, throughput e scritture all'ora sulla scheda SD, pubblicati accanto ai risultati della scheda 5.
+- **Numeri per schede ARM economiche più piccole.** Memoria, tempo di avvio, throughput e scritture all'ora sulla scheda SD, pubblicati accanto ai risultati della prima scheda.
 - **Acquisizione dati NI.** Il client di acquisizione dati eseguito contro il server di NI e un dispositivo.
-- **Un giorno su una scheda.** Un'esecuzione di un giorno su una scheda, pubblicata con i suoi numeri.
+- **Un giorno su una scheda ARM economica.** Un'esecuzione di un giorno su una scheda ARM economica, pubblicata con i suoi numeri.

@@ -146,7 +146,7 @@ La première sauvegarde que fait cette version consigne tout, donc le repli ne c
 
 Une sauvegarde est la même chose quelle que soit la base de données qui l'a faite : des fichiers COPY binaires de PostgreSQL et un manifeste qui nomme le type Postgres de chaque colonne. Passer une usine d'une base de données à une autre revient donc à une sauvegarde sur l'ancienne et une restauration dans la nouvelle. Rien d'autre.
 
-- **De SQLite vers Postgres ou TimescaleDB.** Le boîtier que son fichier ne suffit plus. Faites une sauvegarde, pointez `HOTLOOP_DB_*` vers le nouveau serveur (`HOTLOOP_DB_TYPE=postgres`), restaurez. Sur un serveur TimescaleDB, l'historique atterrit dans une hypertable.
+- **De SQLite vers Postgres ou TimescaleDB.** La carte que son fichier SQLite ne suffit plus à contenir. Faites une sauvegarde, pointez `HOTLOOP_DB_*` vers le nouveau serveur (`HOTLOOP_DB_TYPE=postgres`), restaurez. Sur un serveur TimescaleDB, l'historique atterrit dans une hypertable.
 - **De Postgres ou TimescaleDB vers SQLite.** Une usine qui redescend sur une petite machine. La même chose dans l'autre sens, avec `HOTLOOP_DB_TYPE=sqlite`.
 - **De Postgres simple vers TimescaleDB, et inversement.** Le mode d'historique est persistant, donc pointer un Gateway vers le Postgres simple d'une machine IoT conserve ses partitions. Pour obtenir une hypertable, restaurez dans un TimescaleDB neuf. Dans l'autre sens, vous obtenez des partitions.
 
