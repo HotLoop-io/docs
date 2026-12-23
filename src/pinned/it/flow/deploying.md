@@ -11,7 +11,7 @@ Tre modi per entrare, tutti con la stessa immagine, `ghcr.io/hotloop-io/hotloop-
 
 | Avete | Usate |
 |---|---|
-| Un cluster Kubernetes, k3s su una scheda compreso | [Helm](#kubernetes) |
+| Un cluster Kubernetes, compreso k3s su una scheda ARM | [Helm](#kubernetes) |
 | Una macchina Linux con systemd | [Podman con Quadlet](#podman-con-quadlet) |
 | Dieci minuti e curiosità | [`podman run`](#podman-run) |
 

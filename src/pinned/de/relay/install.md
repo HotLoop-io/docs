@@ -118,7 +118,7 @@ Eine gepushte Gerätedatei liegt auf demselben Volume, unter `/data/pushed-devic
 
 ## Quadlet
 
-Für ein Board oder Industrie-PC außerhalb jedes Clusters. Quadlet macht den Container zu einem echten systemd-Dienst: Er startet beim Booten, ohne dass jemand angemeldet ist, startet neu, wenn er stirbt, und schreibt ins Journal. Diese Unit lief auf Podman 4.9.3, und ihre Schlüssel wurden gegen das `quadlet`-Binary von Podman 5.8.6 geprüft. Debian Bookworm liefert 4.3, das gar kein Quadlet hat, nehmen Sie also Trixie oder neuer.
+Für ein Board oder einen Industrie-PC außerhalb jedes Clusters. Quadlet macht den Container zu einem echten systemd-Dienst: Er startet beim Booten, ohne dass jemand angemeldet ist, startet neu, wenn er stirbt, und schreibt ins Journal. Diese Unit lief auf Podman 4.9.3, und ihre Schlüssel wurden gegen das `quadlet`-Binary von Podman 5.8.6 geprüft. Debian Bookworm liefert 4.3, das gar kein Quadlet hat, nehmen Sie also Trixie oder neuer.
 
 Die Unit und ihr Datenvolume liegen in `deploy/quadlet/` im HotLoop-Repository, neben `devices.example.json`. Legen Sie zuerst die Verzeichnisse an:
 

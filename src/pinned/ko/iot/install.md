@@ -7,7 +7,7 @@ sidebar:
 
 HotLoop IoT는 4.18.10에서 처음 출시되었습니다. 이미지는 amd64, arm64, arm/v7용으로 빌드된 `ghcr.io/hotloop-io/hotloop-iot:{{hotloop}}`이고, 차트는 나머지 제품군과 같은 Helm 저장소에 있는 `hotloop-iot`입니다. 둘 다 로그인 없이 받을 수 있습니다. Docker나 Compose 경로는 없으며, 세션과 함께 사라지는 셸에서 실행한 단순한 `podman run`은 설치가 아닙니다.
 
-방법은 두 가지입니다. 클러스터에는 Helm을 씁니다. 클러스터가 없는 보드, NUC, 작은 산업용 PC에는 Podman Quadlet을 씁니다. 어느 쪽이든 데이터베이스는 한 번만 고르면 됩니다. PostgreSQL 17(기본값) 또는 데이터베이스 컨테이너가 전혀 없는 SQLite 파일입니다.
+방법은 두 가지입니다. 클러스터에는 Helm을 씁니다. 클러스터가 없는 저렴한 ARM 보드, NUC, 작은 산업용 PC에는 Podman Quadlet을 씁니다. 어느 쪽이든 데이터베이스는 한 번만 고르면 됩니다. PostgreSQL 17(기본값) 또는 데이터베이스 컨테이너가 전혀 없는 SQLite 파일입니다.
 
 ## Helm
 
@@ -71,7 +71,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-클러스터에 있지 않은 박스용입니다. Quadlet은 컨테이너를 진짜 systemd 서비스로 바꿔 줍니다. 아무도 로그인하지 않아도 부팅 때 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. **Podman 5.0 이상**이 필요합니다. Debian Bookworm은 Quadlet이 전혀 없는 4.3을 제공하므로 보드에는 Trixie 이상이 필요합니다. 이력은 하루 종일 기록되고 SD 카드는 바로 그 때문에 죽으므로, 데이터베이스 볼륨은 SD 카드가 아니라 USB SSD에 두세요.
+클러스터에 있지 않은 박스용입니다. Quadlet은 컨테이너를 진짜 systemd 서비스로 바꿔 줍니다. 아무도 로그인하지 않아도 부팅 때 시작하고, 죽으면 다시 시작하며, 저널에 로그를 남깁니다. **Podman 5.0 이상**이 필요합니다. Debian Bookworm은 Quadlet이 전혀 없는 4.3을 제공하므로 보드에는 Debian Trixie 이상이 필요합니다. 이력은 하루 종일 기록되고 SD 카드는 바로 그 때문에 죽으므로, 데이터베이스 볼륨은 SD 카드가 아니라 USB SSD에 두세요.
 
 유닛은 HotLoop 저장소의 `deploy/quadlet/` 아래 `iot/` 디렉터리에 있습니다. 각 파일이 무엇인지는 [Podman Quadlet](/ko/install/quadlet/)에 설명되어 있습니다. PostgreSQL용 짧은 버전은 이렇습니다.
 
