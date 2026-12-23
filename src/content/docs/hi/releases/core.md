@@ -5,10 +5,13 @@ sidebar:
   label: "सभी core रिलीज़"
 ---
 
-HotLoop IoT, Edge, Gateway और Relay एक ही कोडबेस हैं और एक ही टैग से साथ जारी होते हैं, इसलिए चारों के लिए रिलीज़ नोट्स का एक ही सेट है, और वह यही है। सबसे नई 4.32.16 है। यही नोट्स [hotloop.io](https://hotloop.io/releases/core/) पर भी हैं, हर एक के जारी होने की तारीख के साथ। Flow, Cascade, HotLoop for CODESYS और Transmitter के अपने नोट्स हैं, [रिलीज़ नोट्स सूची](/hi/releases/) में।
+HotLoop IoT, Edge, Gateway और Relay एक ही कोडबेस हैं और एक ही टैग से साथ जारी होते हैं, इसलिए चारों के लिए रिलीज़ नोट्स का एक ही सेट है, और वह यही है। सबसे नई 4.32.19 है। यही नोट्स [hotloop.io](https://hotloop.io/releases/core/) पर भी हैं, हर एक के जारी होने की तारीख के साथ। Flow, Cascade, HotLoop for CODESYS और Transmitter के अपने नोट्स हैं, [रिलीज़ नोट्स सूची](/hi/releases/) में।
 
 हर रिलीज़ का अपना पेज है, जो उसके जारी होने के दिन लिखा गया। "अगली रिलीज़ में आ रहा है" चिह्नित नोट ऐसी रिलीज़ का वर्णन करता है जो अभी जारी नहीं हुई, इसलिए उसमें लिखा कुछ भी आपके इंस्टॉल किए हुए में नहीं है।
 
+- [रिलीज़ नोट्स: HotLoop core 4.32.19](/hi/releases/hotloop-4-32-19/)
+- [रिलीज़ नोट्स: HotLoop core 4.32.18](/hi/releases/hotloop-4-32-18/)
+- [रिलीज़ नोट्स: HotLoop core 4.32.17](/hi/releases/hotloop-4-32-17/)
 - [रिलीज़ नोट्स: HotLoop core 4.32.16](/hi/releases/hotloop-4-32-16/)
 - [रिलीज़ नोट्स: HotLoop core 4.32.15](/hi/releases/hotloop-4-32-15/)
 - [रिलीज़ नोट्स: HotLoop core 4.32.14](/hi/releases/hotloop-4-32-14/)

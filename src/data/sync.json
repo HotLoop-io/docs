@@ -1689,6 +1689,39 @@
       "release": true
     },
     {
+      "slug": "releases/hotloop-4-32-17",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.32.17 release notes",
+      "label": "4.32.17",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.32.17.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-32-18",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.32.18 release notes",
+      "label": "4.32.18",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.32.18.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-32-19",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.32.19 release notes",
+      "label": "4.32.19",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.32.19.md",
+      "release": true
+    },
+    {
       "slug": "releases/hotloop-4-32-2",
       "product": "releases",
       "group": "HotLoop core",
