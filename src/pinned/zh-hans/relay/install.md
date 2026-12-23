@@ -118,7 +118,7 @@ curl localhost:8081/status
 
 ## Quadlet
 
-适用于任何集群之外的树莓派或工控机。Quadlet 把容器变成真正的 systemd 服务：无人登录时开机自启，退出后重启，并写入 journal。这个 unit 在 Podman 4.9.3 上运行过，它的键用 Podman 5.8.6 的 `quadlet` 二进制文件核对过。Raspberry Pi OS Bookworm 自带的是完全没有 Quadlet 的 4.3，所以请使用 Trixie 或更新版本。
+适用于任何集群之外的树莓派或工控机。Quadlet 把容器变成真正的 systemd 服务：无人登录时开机自启，退出后重启，并写入 journal。这个 unit 在 Podman 4.9.3 上运行过，它的键用 Podman 5.8.6 的 `quadlet` 二进制文件核对过。Debian Bookworm 自带的是完全没有 Quadlet 的 4.3，所以请使用 Trixie 或更新版本。
 
 这个 unit 及其数据卷位于 HotLoop 仓库的 `deploy/quadlet/` 中，紧挨着 `devices.example.json`。先创建目录：
 

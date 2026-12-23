@@ -63,7 +63,7 @@ Ambos vienen activados desde la primera instalación, y cada uno queda inactivo 
 
 ## Podman Quadlet
 
-Quadlet convierte los contenedores en verdaderos servicios de systemd: arrancan al iniciar sin nadie conectado, se reinician cuando mueren y registran en el journal. Necesita **Podman 5.0 o posterior**. Raspberry Pi OS Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una Pi necesita Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD.
+Quadlet convierte los contenedores en verdaderos servicios de systemd: arrancan al iniciar sin nadie conectado, se reinician cuando mueren y registran en el journal. Necesita **Podman 5.0 o posterior**. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una Pi necesita Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD.
 
 Las unidades están en el directorio `edge/` del repositorio de HotLoop, dentro de `deploy/quadlet/`, y tienen los mismos nombres que las de IoT y el Gateway. [Podman Quadlet](/es/install/quadlet/) explica cada archivo.
 

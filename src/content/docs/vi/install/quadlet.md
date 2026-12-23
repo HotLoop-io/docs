@@ -30,7 +30,7 @@ Mỗi thư mục có cùng các unit và một script:
 
 Ba secret của Podman giữ những gì không nên nằm trong tệp: `hotloop-db-password`, `hotloop-secret-key` (mã hóa mật khẩu thiết bị trong cơ sở dữ liệu; hãy giữ một bản sao ngoài máy) và `hotloop-admin-password-hash` (mã băm bcrypt của mật khẩu quản trị viên đầu tiên, không bao giờ là chính mật khẩu).
 
-**Podman 5.0 trở lên.** Raspberry Pi OS Bookworm đi kèm Podman 4.3, bản hoàn toàn không có Quadlet: hãy dùng Raspberry Pi OS Trixie (Podman 5.4) trở lên. Các bản cập nhật bên dưới đã chạy trên Podman 6.1.3; unit của Relay, dùng cùng các khóa, chạy trên 4.9.3. Và hãy đặt volume cơ sở dữ liệu trên SSD USB, không phải thẻ SD. Lịch sử ghi suốt ngày, và thẻ SD chết chính vì điều đó.
+**Podman 5.0 trở lên.** Debian Bookworm đi kèm Podman 4.3, bản hoàn toàn không có Quadlet: hãy dùng Debian Trixie (Podman 5.4) trở lên. Các bản cập nhật bên dưới đã chạy trên Podman 6.1.3; unit của Relay, dùng cùng các khóa, chạy trên 4.9.3. Và hãy đặt volume cơ sở dữ liệu trên SSD USB, không phải thẻ SD. Lịch sử ghi suốt ngày, và thẻ SD chết chính vì điều đó.
 
 ### Vì sao mọi sản phẩm dùng cùng tên
 

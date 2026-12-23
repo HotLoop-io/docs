@@ -119,7 +119,7 @@ A pushed device file lives on that same volume, at `/data/pushed-devices.json` (
 
 ## Quadlet
 
-For a Pi or an industrial PC outside any cluster. Quadlet turns the container into a real systemd service: it starts on boot with nobody logged in, restarts when it dies, and logs to the journal. This unit was run on Podman 4.9.3, and its keys were checked against the `quadlet` binary of Podman 5.8.6. Raspberry Pi OS Bookworm ships 4.3, which has no Quadlet at all, so use Trixie or newer.
+For a Pi or an industrial PC outside any cluster. Quadlet turns the container into a real systemd service: it starts on boot with nobody logged in, restarts when it dies, and logs to the journal. This unit was run on Podman 4.9.3, and its keys were checked against the `quadlet` binary of Podman 5.8.6. Debian Bookworm ships 4.3, which has no Quadlet at all, so use Trixie or newer.
 
 The unit and its data volume are in `deploy/quadlet/` in the HotLoop repository, next to `devices.example.json`. Make the directories first:
 

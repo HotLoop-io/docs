@@ -5,7 +5,7 @@ description: "Flussi di lavoro che collegano l'impianto a tutto il resto, con ch
 
 Cascade fa dialogare l'impianto con tutto il resto. Un allarme, un webhook, una pianificazione, una nuova riga o una raffica MQTT diventa un lotto di elementi, e gli elementi attraversano passaggi che chiamano sistemi reali con credenziali reali. Se un'API non risponde o la macchina si riavvia a metà strada, il lavoro termina comunque, perché ogni passaggio ha un checkpoint e un nuovo tentativo è una riga nel database.
 
-È un solo binario Go statico. SQLite su un Raspberry Pi, oppure Postgres con quanti worker si vuole su k3s. Anche la coda è Postgres, quindi non c'è un Redis da sorvegliare su un cluster d'impianto.
+È un solo binario Go statico. SQLite su una scheda ARM economica, oppure Postgres con quanti worker si vuole su k3s. Anche la coda è Postgres, quindi non c'è un Redis da sorvegliare su un cluster d'impianto.
 
 ## Che cosa non fa
 

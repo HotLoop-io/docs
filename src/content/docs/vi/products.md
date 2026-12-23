@@ -95,7 +95,7 @@ Trên EmberNet, mỗi sản phẩm là một thẻ riêng trong App Store: "HotL
 
 Dành cho một thiết bị không nằm trong cụm. Mỗi thư mục sản phẩm dưới `deploy/quadlet/` có năm đơn vị: `hotloop.network`, `hotloop.container` (ứng dụng), `hotloop-db.container` (cơ sở dữ liệu của nó, cùng image và phiên bản mà chart của nó chạy), `hotloop-db.volume` và `hotloop-data.volume`. Các bước cài đặt nằm ở đầu mỗi tệp `hotloop.container`, và [Podman Quadlet](/vi/install/quadlet/) có phần còn lại.
 
-Cần Podman 5.0 trở lên. Raspberry Pi OS Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một Pi cần Raspberry Pi OS Trixie trở lên. Ứng dụng theo `:stable` và tính năng tự cập nhật của Podman di chuyển nó, còn cơ sở dữ liệu được ghim cố định: [README của Quadlet](/vi/install/auto-update/) giải thích cách làm và lý do. Cài theo cách nào cũng vậy, hãy đặt cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD. Lịch sử ghi suốt cả ngày, ngày nào cũng vậy, và thẻ SD hỏng chính vì điều đó.
+Cần Podman 5.0 trở lên. Debian Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một Pi cần Debian Trixie trở lên. Ứng dụng theo `:stable` và tính năng tự cập nhật của Podman di chuyển nó, còn cơ sở dữ liệu được ghim cố định: [README của Quadlet](/vi/install/auto-update/) giải thích cách làm và lý do. Cài theo cách nào cũng vậy, hãy đặt cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD. Lịch sử ghi suốt cả ngày, ngày nào cũng vậy, và thẻ SD hỏng chính vì điều đó.
 
 ## Nâng lên sản phẩm lớn hơn tại chỗ
 

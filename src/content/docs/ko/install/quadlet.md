@@ -30,7 +30,7 @@ Docker도 없고, 세션과 함께 죽는 셸에서 실행하는 단발성 `podm
 
 세 개의 Podman 시크릿이 파일에 두면 안 되는 것을 보관합니다. `hotloop-db-password`, `hotloop-secret-key`(데이터베이스의 장치 비밀번호를 암호화합니다. 사본을 장비 밖에 보관하세요), `hotloop-admin-password-hash`(첫 관리자 비밀번호의 bcrypt 해시이며 비밀번호 자체는 아닙니다)입니다.
 
-**Podman 5.0 이상.** Raspberry Pi OS Bookworm에는 Quadlet이 전혀 없는 Podman 4.3이 들어 있습니다. Raspberry Pi OS Trixie(Podman 5.4) 이상을 사용하세요. 아래 업데이트는 Podman 6.1.3에서 실행했고, 같은 키를 쓰는 Relay 유닛은 4.9.3에서 실행했습니다. 그리고 데이터베이스 볼륨은 SD 카드가 아니라 USB SSD에 두세요. 이력은 하루 종일 기록되고, SD 카드는 바로 그것 때문에 죽습니다.
+**Podman 5.0 이상.** Debian Bookworm에는 Quadlet이 전혀 없는 Podman 4.3이 들어 있습니다. Debian Trixie(Podman 5.4) 이상을 사용하세요. 아래 업데이트는 Podman 6.1.3에서 실행했고, 같은 키를 쓰는 Relay 유닛은 4.9.3에서 실행했습니다. 그리고 데이터베이스 볼륨은 SD 카드가 아니라 USB SSD에 두세요. 이력은 하루 종일 기록되고, SD 카드는 바로 그것 때문에 죽습니다.
 
 ### 모든 제품이 같은 이름을 쓰는 이유
 

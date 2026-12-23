@@ -14,7 +14,7 @@ Everything under Shipped is in Flow today. Next is what each item will do when i
 - **History, diff, and rollback.** Every deploy is a record you can compare and put back, with MFA and an audit log from the first release.
 - **Flow tests next to the flows.** A flow ships with the tests that prove it, and every deploy runs them.
 - **Message trace and replay.** Click a debug message, see where it went and what it looked like at every hop, and replay it into a draft.
-- **Durable state.** Durable wires that survive a kill, a context store in SQLite with no cgo, and numbers measured on a real Raspberry Pi 5: memory, start time, and sustained throughput.
+- **Durable state.** Durable wires that survive a kill, a context store in SQLite with no cgo, and numbers measured on a real low-cost ARM board 5: memory, start time, and sustained throughput.
 - **The plant floor.** Instrument sessions over raw sockets and serial, analysis nodes, sub-diagrams, replay of a finished run, a durable `postgres out`, and station push, which sends one flow file to every Flow install a tenant runs in EmberNet.
 - **Plugins without npm.** Signed plugins load only when signed.
 - **Typed wires and agent access.** Flows as agent tools, with MCP in both directions.
@@ -24,6 +24,6 @@ Everything under Shipped is in Flow today. Next is what each item will do when i
 
 ## Next
 
-- **Raspberry Pi 4 and Zero 2 W numbers.** Memory, start time, throughput, and SD card writes per hour, published beside the Pi 5 results.
+- **Numbers for smaller low-cost ARM boards.** Memory, start time, throughput, and SD card writes per hour, published beside the Pi 5 results.
 - **NI data acquisition.** The data acquisition client run against NI's own server and a device.
 - **A day on a Pi.** A day-long run on a Pi, published with its numbers.

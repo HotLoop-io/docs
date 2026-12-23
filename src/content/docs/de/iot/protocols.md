@@ -295,7 +295,7 @@ Ein Publisher holt seine Schlüssel von einem Dienst mit `HOTLOOP_UADP_PUBLISH_S
 
 ### CODESYS
 
-Eine SPS, die eine CODESYS-Control-Runtime ausführt (Linux SL, ARM64, Raspberry Pi, Windows, die virtuelle SPS), gelesen und beschrieben über die Namen, die ihr Programmierer den Variablen gegeben hat: `Application.GVL_Line.rTemp`, nicht eine Knoten-ID. Es ist der OPC-UA-Treiber mit dem, was eine CODESYS-SPS zusätzlich braucht, sodass alles unter [OPC UA: Sicherheit und Zugangsdaten](#opc-ua-sicherheit-und-zugangsdaten) für ihn gilt und seine Optionen diese Optionen sind.
+Eine SPS, die eine CODESYS-Control-Runtime ausführt (Linux SL, ARM64, Windows, die virtuelle SPS), gelesen und beschrieben über die Namen, die ihr Programmierer den Variablen gegeben hat: `Application.GVL_Line.rTemp`, nicht eine Knoten-ID. Es ist der OPC-UA-Treiber mit dem, was eine CODESYS-SPS zusätzlich braucht, sodass alles unter [OPC UA: Sicherheit und Zugangsdaten](#opc-ua-sicherheit-und-zugangsdaten) für ihn gilt und seine Optionen diese Optionen sind.
 
 **Die eigenen Alarme der SPS.** Ein Projekt mit einer Alarm Configuration hält seine Alarme im Alarmmanager der SPS. Mit dem Baustein der HotLoop-Alarms-Bibliothek im Projekt (siehe [Alarme einer CODESYS-SPS](/de/iot/codesys-alarms/)) zeigt HotLoop diese Alarme in seiner Alarmliste, vom Moment an, in dem das Gerät verbunden ist, und eine in HotLoop gemachte Quittierung geht zurück an den Alarmmanager. Live geprüft gegen eine echte CODESYS-Control-for-Linux-SL-4.22.0.0-Laufzeit: Auslösen, Quittieren, Zurücksetzen und Bestätigen.
 

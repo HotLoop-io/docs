@@ -5,7 +5,7 @@ description: "Thời gian khởi động, bộ nhớ, thông lượng và độ 
 
 Chỉ có số liệu tuyệt đối. Một bảng so sánh song song thay đổi mỗi khi hộp thay đổi, và rốt cuộc mô tả thứ kia nhiều hơn thứ này.
 
-Flow phản hồi khoảng 15.000 yêu cầu mỗi giây trên máy tính để bàn và khoảng 13.000 mỗi giây trên Raspberry Pi 5, với dưới 30 MiB bộ nhớ trên máy tính để bàn và 42 MiB trên Pi. Đó là toàn bộ ý nghĩa của một công cụ chạy luồng đủ nhỏ cho chiếc hộp trên sàn nhà máy.
+Flow phản hồi khoảng 15.000 yêu cầu mỗi giây trên máy tính để bàn và khoảng 13.000 mỗi giây trên bo mạch ARM giá rẻ, với dưới 30 MiB bộ nhớ trên máy tính để bàn và 42 MiB trên Pi. Đó là toàn bộ ý nghĩa của một công cụ chạy luồng đủ nhỏ cho chiếc hộp trên sàn nhà máy.
 
 ## Luồng
 
@@ -34,9 +34,9 @@ hotloop-flow bench -mode engine -chain 5 -messages 200000
 | Công cụ, mỗi tin nhắn | 2.61 µs | 3.11 µs | 2.20 µs |
 | Công cụ, bộ nhớ cấp phát mỗi tin nhắn | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Kết quả trên Raspberry Pi 5
+## Kết quả trên bo mạch ARM giá rẻ
 
-Đo trên một Raspberry Pi 5 8 GB, xung nhịp giới hạn ở 2.0 GHz, chạy như một pod trên k3s, không có gì khác trên nút. Cùng một luồng, ba lần chạy, mỗi lần trong một pod mới.
+Đo trên một bo mạch ARM giá rẻ 8 GB, xung nhịp giới hạn ở 2.0 GHz, chạy như một pod trên k3s, không có gì khác trên nút. Cùng một luồng, ba lần chạy, mỗi lần trong một pod mới.
 
 | <span class="sr-only">Chi tiết</span> | Lần chạy 1 | Lần chạy 2 | Lần chạy 3 |
 |---|---|---|---|

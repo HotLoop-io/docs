@@ -56,9 +56,9 @@ Bare absolutte tall, så du kan sjekke dem på din egen maskinvare. Tre kjøring
 
 Vit hva disse tallene ikke er. HTTP-tallet går med vilje gjennom hele HTTP-stakken, fordi det er det en klient av flyten din ser. Og under metning køer enhver kjøretid, og køingen eier halen, og det er derfor p99 svinger mer enn p50 mellom kjøringene.
 
-### På en Raspberry Pi 5
+### På en rimelig ARM-boks
 
-Samme flyt og samme kommandoer, 2026-10-22, på en Raspberry Pi 5 Model B (8 GB, fire Cortex-A76-kjerner) med klokken begrenset til 2.0 GHz, med det publiserte arm64-imaget `2.2.0` som en pod og ingenting annet på noden enn klyngens DaemonSets. Tre kjøringer, området skrives ut.
+Samme flyt og samme kommandoer, 2026-10-22, på en rimelig ARM-boks (8 GB, fire Cortex-A76-kjerner) med klokken begrenset til 2.0 GHz, med det publiserte arm64-imaget `2.2.0` som en pod og ingenting annet på noden enn klyngens DaemonSets. Tre kjøringer, området skrives ut.
 
 | Mål | Resultat |
 |---|---|

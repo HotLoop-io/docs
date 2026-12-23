@@ -295,7 +295,7 @@ Un publisher prend ses clés auprès d'un service avec `HOTLOOP_UADP_PUBLISH_SKS
 
 ### CODESYS
 
-Un automate qui exécute un runtime CODESYS Control (Linux SL, ARM64, Raspberry Pi, Windows, l'automate virtuel), lu et écrit par les noms que son programmeur a donnés aux variables : `Application.GVL_Line.rTemp`, pas un identifiant de nœud. C'est le pilote OPC UA avec ce dont un automate CODESYS a besoin en plus, de sorte que tout ce qui figure dans [OPC UA : sécurité et identifiants](#opc-ua-sécurité-et-identifiants) vaut pour lui et que ses options sont ces options.
+Un automate qui exécute un runtime CODESYS Control (Linux SL, ARM64, Windows, l'automate virtuel), lu et écrit par les noms que son programmeur a donnés aux variables : `Application.GVL_Line.rTemp`, pas un identifiant de nœud. C'est le pilote OPC UA avec ce dont un automate CODESYS a besoin en plus, de sorte que tout ce qui figure dans [OPC UA : sécurité et identifiants](#opc-ua-sécurité-et-identifiants) vaut pour lui et que ses options sont ces options.
 
 **Les alarmes propres de l'automate.** Un projet avec une Alarm Configuration garde ses alarmes dans le gestionnaire d'alarmes de l'automate. Avec le bloc de la bibliothèque HotLoop Alarms dans le projet (voir [Alarmes d'un automate CODESYS](/fr/iot/codesys-alarms/)), HotLoop montre ces alarmes dans sa liste d'alarmes dès que l'appareil est connecté, et un acquittement fait dans HotLoop retourne au gestionnaire d'alarmes. Vérifié en direct contre un vrai runtime CODESYS Control for Linux SL 4.22.0.0 : déclenchement, acquittement, réarmement et confirmation.
 

@@ -73,7 +73,7 @@ Giờ hãy thêm một thiết bị, khám phá các tag của nó và thử ghi
 
 ## Podman Quadlet
 
-Dành cho hộp không nằm trong cụm. Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết, và ghi nhật ký vào journal. Nó cần **Podman 5.0 trở lên**. Raspberry Pi OS Bookworm đi kèm 4.3, bản không có Quadlet, nên Pi cần Trixie trở lên. Đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, vì lịch sử ghi cả ngày và thẻ SD chết đúng vì điều đó.
+Dành cho hộp không nằm trong cụm. Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết, và ghi nhật ký vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản không có Quadlet, nên Pi cần Trixie trở lên. Đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, vì lịch sử ghi cả ngày và thẻ SD chết đúng vì điều đó.
 
 Các unit nằm trong thư mục `iot/` của kho HotLoop, dưới `deploy/quadlet/`. [Podman Quadlet](/vi/install/quadlet/) giải thích từng tệp là gì. Bản ngắn cho PostgreSQL:
 

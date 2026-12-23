@@ -58,9 +58,9 @@ Uniquement des chiffres absolus, pour que vous puissiez les vérifier sur votre 
 
 Sachez ce que ces chiffres ne sont pas. Le chiffre HTTP traverse toute la pile HTTP exprès, parce que c'est ce que voit un client de votre flux. Et sous saturation, tout environnement d'exécution met en file, et la file domine la queue de distribution, c'est pourquoi p99 varie plus que p50 d'une exécution à l'autre.
 
-### Sur un Raspberry Pi 5
+### Sur une carte ARM économique
 
-Le même flux et les mêmes commandes, le 2026-10-22, sur un Raspberry Pi 5 Model B (8 GB, quatre cœurs Cortex-A76) dont l'horloge est plafonnée à 2.0 GHz, avec l'image arm64 publiée `2.2.0` comme pod, sans rien d'autre sur le nœud hormis les DaemonSets du cluster. Trois exécutions, la plage est affichée.
+Le même flux et les mêmes commandes, le 2026-10-22, sur une carte ARM économique (8 GB, quatre cœurs Cortex-A76) dont l'horloge est plafonnée à 2.0 GHz, avec l'image arm64 publiée `2.2.0` comme pod, sans rien d'autre sur le nœud hormis les DaemonSets du cluster. Trois exécutions, la plage est affichée.
 
 | Mesure | Résultat |
 |---|---|
@@ -72,7 +72,7 @@ Le même flux et les mêmes commandes, le 2026-10-22, sur un Raspberry Pi 5 Mode
 | Moteur, chaîne de cinq nœuds, sans E/S | **7.74 à 8.15 µs par message**, 4.0 KB alloués |
 | HTTP, la même commande tenue 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-La dernière ligne est la plus honnête pour une machine qui reste chargée. La carte a atteint sa limite de température douce en moins d'une minute, a commencé à brider vers la deuxième minute, et est restée entre 83 et 86 C avec l'horloge entre 1.5 et 1.7 GHz pour le reste. La [page des benchmarks](/fr/flow/benchmarks/#résultats-sur-un-raspberry-pi-5) donne l'essai complet sur le Pi.
+La dernière ligne est la plus honnête pour une machine qui reste chargée. La carte a atteint sa limite de température douce en moins d'une minute, a commencé à brider vers la deuxième minute, et est restée entre 83 et 86 C avec l'horloge entre 1.5 et 1.7 GHz pour le reste. La [page des benchmarks](/fr/flow/benchmarks/#résultats-sur-une-carte-arm-économique) donne l'essai complet sur le Pi.
 
 La [page des benchmarks](/fr/flow/benchmarks/) donne la méthode et les réserves.
 

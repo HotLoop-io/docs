@@ -58,9 +58,9 @@ Nur absolute Zahlen, damit Sie sie auf Ihrer eigenen Hardware nachprüfen könne
 
 Wissen Sie, was diese Zahlen nicht sind. Die HTTP-Zahl läuft absichtlich durch den ganzen HTTP-Stack, denn das sieht ein Client Ihres Flows. Und unter Sättigung reiht jede Laufzeit ein, und das Einreihen bestimmt das Ende der Verteilung, weshalb p99 zwischen den Läufen stärker schwankt als p50.
 
-### Auf einem Raspberry Pi 5
+### Auf einem günstigen ARM-Board
 
-Derselbe Flow und dieselben Befehle, am 2026-10-22, auf einem Raspberry Pi 5 Model B (8 GB, vier Cortex-A76-Kerne) mit auf 2.0 GHz begrenztem Takt, mit dem veröffentlichten arm64-Image `2.2.0` als Pod und sonst nichts auf dem Knoten außer den DaemonSets des Clusters. Drei Läufe, gedruckt wird der Bereich.
+Derselbe Flow und dieselben Befehle, am 2026-10-22, auf einem günstigen ARM-Board (8 GB, vier Cortex-A76-Kerne) mit auf 2.0 GHz begrenztem Takt, mit dem veröffentlichten arm64-Image `2.2.0` als Pod und sonst nichts auf dem Knoten außer den DaemonSets des Clusters. Drei Läufe, gedruckt wird der Bereich.
 
 | Messwert | Ergebnis |
 |---|---|
@@ -72,7 +72,7 @@ Derselbe Flow und dieselben Befehle, am 2026-10-22, auf einem Raspberry Pi 5 Mod
 | Engine, Kette aus fünf Knoten, ohne E/A | **7.74 bis 8.15 µs pro Nachricht**, 4.0 KB zugewiesen |
 | HTTP, derselbe Befehl 600 s lang gehalten | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-Die letzte Zeile ist die ehrliche für eine Maschine, die dauerhaft unter Last bleibt. Die Platine erreichte ihre weiche Temperaturgrenze nach weniger als einer Minute, drosselte ab etwa der zweiten Minute und blieb den Rest der Zeit bei 83 bis 86 C mit einem Takt von 1.5 bis 1.7 GHz. Die [Benchmark-Seite](/de/flow/benchmarks/#ergebnisse-auf-einem-raspberry-pi-5) hat den Pi-Lauf vollständig.
+Die letzte Zeile ist die ehrliche für eine Maschine, die dauerhaft unter Last bleibt. Die Platine erreichte ihre weiche Temperaturgrenze nach weniger als einer Minute, drosselte ab etwa der zweiten Minute und blieb den Rest der Zeit bei 83 bis 86 C mit einem Takt von 1.5 bis 1.7 GHz. Die [Benchmark-Seite](/de/flow/benchmarks/#ergebnisse-auf-einem-günstigen-arm-board) hat den Pi-Lauf vollständig.
 
 Die [Benchmark-Seite](/de/flow/benchmarks/) hat die Methode und die Einschränkungen.
 

@@ -30,7 +30,7 @@ description: "用 Podman Quadlet 在 Pi 或小型工业 PC 上把 HotLoop 作为
 
 三个 Podman 密钥保存不适合放进文件的内容：`hotloop-db-password`、`hotloop-secret-key`（加密数据库中的设备密码；请在设备之外保留一份副本）和 `hotloop-admin-password-hash`（首位管理员密码的 bcrypt 哈希，绝不是密码本身）。
 
-**Podman 5.0 或更高版本。** Raspberry Pi OS Bookworm 自带的是完全没有 Quadlet 的 Podman 4.3：请使用 Raspberry Pi OS Trixie(Podman 5.4)或更高版本。下面的更新是在 Podman 6.1.3 上运行的；共用相同键的 Relay 单元则在 4.9.3 上运行。另外，请把数据库卷放在 USB SSD 上，而不是 SD 卡上。历史数据全天都在写入，SD 卡正是这样损坏的。
+**Podman 5.0 或更高版本。** Debian Bookworm 自带的是完全没有 Quadlet 的 Podman 4.3：请使用 Debian Trixie(Podman 5.4)或更高版本。下面的更新是在 Podman 6.1.3 上运行的；共用相同键的 Relay 单元则在 4.9.3 上运行。另外，请把数据库卷放在 USB SSD 上，而不是 SD 卡上。历史数据全天都在写入，SD 卡正是这样损坏的。
 
 ### 为什么所有产品使用相同的名称
 

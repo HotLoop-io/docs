@@ -73,7 +73,7 @@ Put these in a values file and install with `-f`.
 
 ## Podman Quadlet
 
-For a box that isn't in a cluster. Quadlet turns the containers into real systemd services: they start on boot with nobody logged in, restart when they die, and log to the journal. It needs **Podman 5.0 or newer**. Raspberry Pi OS Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer. Put the database volume on a USB SSD and not the SD card, because history writes all day and SD cards die of exactly that.
+For a box that isn't in a cluster. Quadlet turns the containers into real systemd services: they start on boot with nobody logged in, restart when they die, and log to the journal. It needs **Podman 5.0 or newer**. Debian Bookworm ships 4.3, which has no Quadlet at all, so a Pi wants Trixie or newer. Put the database volume on a USB SSD and not the SD card, because history writes all day and SD cards die of exactly that.
 
 The units are in the `iot/` directory of the HotLoop repository, under `deploy/quadlet/`. [Podman Quadlet](/install/quadlet/) explains what each file is. The short version for PostgreSQL:
 

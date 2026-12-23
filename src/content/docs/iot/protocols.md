@@ -632,7 +632,7 @@ A publisher takes its keys from a service with `HOTLOOP_UADP_PUBLISH_SKS_GROUP` 
 
 ### CODESYS
 
-A PLC that runs a CODESYS Control runtime (Linux SL, ARM64, Raspberry Pi, Windows,
+A PLC that runs a CODESYS Control runtime (Linux SL, ARM64, Windows,
 the virtual PLC), read and written by the names its programmer gave the
 variables: `Application.GVL_Line.rTemp`, not a node id. It is the OPC UA driver
 with the things a CODESYS PLC needs on top, so everything under

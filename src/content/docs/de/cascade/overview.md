@@ -5,7 +5,7 @@ description: "Workflows, die die Anlage mit allem anderen verbinden. Mit Checkpo
 
 Cascade bringt die Anlage mit allem anderen ins Gespräch. Ein Alarm, ein Webhook, ein Zeitplan, eine neue Zeile oder ein MQTT-Schwall wird zu einem Stapel von Elementen, und die Elemente laufen durch Schritte, die echte Systeme mit echten Zugangsdaten aufrufen. Fällt eine API aus oder startet der Rechner mittendrin neu, wird der Auftrag trotzdem fertig, denn jeder Schritt hat einen Checkpoint, und ein Wiederholungsversuch ist eine Zeile in der Datenbank.
 
-Es ist eine einzige statische Go-Binärdatei. SQLite auf einem Raspberry Pi oder Postgres mit so vielen Workern, wie Sie wollen, auf k3s. Postgres ist auch die Warteschlange, also gibt es kein Redis, das Sie in einem Anlagen-Cluster beaufsichtigen müssen.
+Es ist eine einzige statische Go-Binärdatei. SQLite auf einem günstigen ARM-Board oder Postgres mit so vielen Workern, wie Sie wollen, auf k3s. Postgres ist auch die Warteschlange, also gibt es kein Redis, das Sie in einem Anlagen-Cluster beaufsichtigen müssen.
 
 ## Was es nicht tut
 

@@ -30,7 +30,7 @@ HotLoop 製品を本番で動かす方法は 2 つです。k3s など任意の K
 | [HotLoop for CODESYS](/ja/codesys/overview/) | 0.3.15 | 可、または EmberCORE App Store | 不可 | [HotLoop for CODESYS をインストール](/ja/codesys/install/) |
 | [HotLoop Transmitter](/ja/transmitter/overview/) | 1.3.0 | 不可、CODESYS ライブラリです | 不可、CODESYS ライブラリです | [Transmitter をインストール](/ja/transmitter/install/) |
 
-HotLoop IoT、Edge、Gateway、Relay は 1 つのタグから同時に出るため、同じバージョン番号を共有します。Flow、Cascade、HotLoop for CODESYS、Transmitter はそれぞれ独自のバージョンです。IoT、Edge、Gateway の Quadlet ユニットには Podman 5.0 以降が必要で、リレーのユニットは Podman 4.9.3 で動作確認しました。Raspberry Pi OS Bookworm には Quadlet が全くない 4.3 が入っているので、Pi には Trixie 以降が必要です。
+HotLoop IoT、Edge、Gateway、Relay は 1 つのタグから同時に出るため、同じバージョン番号を共有します。Flow、Cascade、HotLoop for CODESYS、Transmitter はそれぞれ独自のバージョンです。IoT、Edge、Gateway の Quadlet ユニットには Podman 5.0 以降が必要で、リレーのユニットは Podman 4.9.3 で動作確認しました。Debian Bookworm には Quadlet が全くない 4.3 が入っているので、Pi には Trixie 以降が必要です。
 
 ## EmberNet App Store からインストールする
 

@@ -120,7 +120,7 @@ Tệp thiết bị được đẩy nằm trên cùng volume đó, tại `/data/p
 
 ## Quadlet
 
-Dành cho Pi hoặc PC công nghiệp nằm ngoài mọi cluster. Quadlet biến container thành một dịch vụ systemd thật: khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết và ghi log vào journal. Unit này đã được chạy trên Podman 4.9.3, và các khóa của nó được kiểm tra bằng tệp nhị phân `quadlet` của Podman 5.8.6. Raspberry Pi OS Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, vì vậy hãy dùng Trixie hoặc mới hơn.
+Dành cho Pi hoặc PC công nghiệp nằm ngoài mọi cluster. Quadlet biến container thành một dịch vụ systemd thật: khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết và ghi log vào journal. Unit này đã được chạy trên Podman 4.9.3, và các khóa của nó được kiểm tra bằng tệp nhị phân `quadlet` của Podman 5.8.6. Debian Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, vì vậy hãy dùng Trixie hoặc mới hơn.
 
 Unit và volume dữ liệu của nó nằm trong `deploy/quadlet/` của kho HotLoop, cạnh `devices.example.json`. Trước hết hãy tạo các thư mục:
 

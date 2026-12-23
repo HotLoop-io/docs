@@ -5,7 +5,7 @@ description: "Des flux de travail qui relient l'usine à tout le reste, avec poi
 
 Cascade fait parler l'usine à tout le reste. Une alarme, un webhook, une planification, une nouvelle ligne ou une rafale MQTT devient un lot d'éléments, et ces éléments traversent des étapes qui appellent de vrais systèmes avec de vrais identifiants. Si une API tombe ou si la machine redémarre en cours de route, le travail se termine quand même, car chaque étape est enregistrée comme point de reprise et un nouvel essai est une ligne dans la base de données.
 
-C'est un seul binaire Go statique. SQLite sur un Raspberry Pi, ou Postgres avec autant de workers que vous voulez sur k3s. Postgres sert aussi de file d'attente : pas de Redis à surveiller sur un cluster d'usine.
+C'est un seul binaire Go statique. SQLite sur une carte ARM économique, ou Postgres avec autant de workers que vous voulez sur k3s. Postgres sert aussi de file d'attente : pas de Redis à surveiller sur un cluster d'usine.
 
 ## Ce qu'il ne fait pas
 

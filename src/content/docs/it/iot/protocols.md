@@ -295,7 +295,7 @@ Un publisher prende le sue chiavi da un servizio con `HOTLOOP_UADP_PUBLISH_SKS_G
 
 ### CODESYS
 
-Un PLC che esegue un runtime CODESYS Control (Linux SL, ARM64, Raspberry Pi, Windows, il PLC virtuale), letto e scritto con i nomi che il suo programmatore ha dato alle variabili: `Application.GVL_Line.rTemp`, non un id di nodo. È il driver OPC UA con ciò di cui un PLC CODESYS ha bisogno in più, quindi tutto ciò che sta in [OPC UA: sicurezza e credenziali](#opc-ua-sicurezza-e-credenziali) vale per esso e le sue opzioni sono quelle opzioni.
+Un PLC che esegue un runtime CODESYS Control (Linux SL, ARM64, Windows, il PLC virtuale), letto e scritto con i nomi che il suo programmatore ha dato alle variabili: `Application.GVL_Line.rTemp`, non un id di nodo. È il driver OPC UA con ciò di cui un PLC CODESYS ha bisogno in più, quindi tutto ciò che sta in [OPC UA: sicurezza e credenziali](#opc-ua-sicurezza-e-credenziali) vale per esso e le sue opzioni sono quelle opzioni.
 
 **Gli allarmi propri del PLC.** Un progetto con un'Alarm Configuration tiene i suoi allarmi nel gestore di allarmi del PLC. Con il blocco della libreria HotLoop Alarms nel progetto (vedi [Allarmi CODESYS](/it/iot/codesys-alarms/)) HotLoop mostra quegli allarmi nel suo elenco allarmi, dal momento in cui il dispositivo è connesso, e un riconoscimento fatto in HotLoop torna al gestore di allarmi. Verificato dal vivo contro un vero runtime CODESYS Control for Linux SL 4.22.0.0: trip, riconoscimento, reset e conferma.
 

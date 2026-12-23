@@ -12,7 +12,7 @@ Alles unter Heute enthalten ist heute in Flow. Als Nächstes sagt, was jeder Pun
 - **Verlauf, Vergleich und Rollback.** Jedes Deployment ist ein Eintrag, den Sie vergleichen und zurückspielen können, mit MFA und Audit-Log von der ersten Version an.
 - **Flow-Tests neben den Flows.** Ein Flow kommt mit den Tests, die ihn belegen, und jedes Deployment führt sie aus.
 - **Nachrichten-Trace und Replay.** Klicken Sie auf eine Debug-Nachricht, sehen Sie, wohin sie ging und wie sie an jedem Hop aussah, und spielen Sie sie in einen Entwurf zurück.
-- **Dauerhafter Zustand.** Dauerhafte Leitungen, die einen Kill überleben, ein Kontextspeicher in SQLite ohne cgo und Zahlen, gemessen auf einem echten Raspberry Pi 5: Speicher, Startzeit und anhaltender Durchsatz.
+- **Dauerhafter Zustand.** Dauerhafte Leitungen, die einen Kill überleben, ein Kontextspeicher in SQLite ohne cgo und Zahlen, gemessen auf einem echten günstigen ARM-Board: Speicher, Startzeit und anhaltender Durchsatz.
 - **Die Anlage.** Instrumentensitzungen über rohe Sockets und seriell, Analyseknoten, Unterdiagramme, Replay eines beendeten Laufs, ein dauerhaftes `postgres out` und Station Push, das eine Flow-Datei an jede Flow-Installation schickt, die ein Mandant in EmberNet betreibt.
 - **Plugins ohne npm.** Signierte Plugins werden nur geladen, wenn sie signiert sind.
 - **Typisierte Leitungen und Agentenzugriff.** Flows als Werkzeuge für Agenten, mit MCP in beide Richtungen.
@@ -22,6 +22,6 @@ Alles unter Heute enthalten ist heute in Flow. Als Nächstes sagt, was jeder Pun
 
 ## Als Nächstes
 
-- **Zahlen für Raspberry Pi 4 und Zero 2 W.** Speicher, Startzeit, Durchsatz und SD-Karten-Schreibvorgänge pro Stunde, veröffentlicht neben den Pi-5-Ergebnissen.
+- **Zahlen für kleinere günstige ARM-Boards.** Speicher, Startzeit, Durchsatz und SD-Karten-Schreibvorgänge pro Stunde, veröffentlicht neben den Pi-5-Ergebnissen.
 - **NI-Datenerfassung.** Der Datenerfassungs-Client, gelaufen gegen den eigenen Server von NI und ein Gerät.
 - **Ein Tag auf einem Pi.** Ein Lauf über einen Tag auf einem Pi, veröffentlicht mit seinen Zahlen.

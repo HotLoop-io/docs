@@ -56,9 +56,9 @@ Chỉ có số tuyệt đối, để bạn kiểm tra trên phần cứng của 
 
 Hãy biết những con số này không phải là gì. Con số HTTP cố ý đi qua toàn bộ ngăn xếp HTTP, vì đó là thứ mà một client của luồng bạn nhìn thấy. Và khi bão hòa, mọi runtime đều xếp hàng và việc xếp hàng quyết định phần đuôi, nên p99 dao động giữa các lần chạy nhiều hơn p50.
 
-### Trên Raspberry Pi 5
+### Trên bo mạch ARM giá rẻ
 
-Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một Raspberry Pi 5 Model B (8 GB, bốn lõi Cortex-A76) với xung nhịp giới hạn ở 2.0 GHz, chạy image arm64 đã phát hành `2.2.0` dưới dạng một pod, không có gì khác trên nút ngoài các DaemonSet của cụm. Ba lần chạy, khoảng giá trị được in ra.
+Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một bo mạch ARM giá rẻ (8 GB, bốn lõi Cortex-A76) với xung nhịp giới hạn ở 2.0 GHz, chạy image arm64 đã phát hành `2.2.0` dưới dạng một pod, không có gì khác trên nút ngoài các DaemonSet của cụm. Ba lần chạy, khoảng giá trị được in ra.
 
 | Chỉ số | Kết quả |
 |---|---|

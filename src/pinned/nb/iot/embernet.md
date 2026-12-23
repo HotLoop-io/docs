@@ -5,7 +5,7 @@ sidebar:
   label: "I EmberNet-dokumentasjonen"
 ---
 
-HotLoop IoT er automatiseringsgrunnlaget, lite nok til en Raspberry Pi. EmberNet pakker og installerer det fra App Store, og EmberNet-dokumentasjonen dekker den siden.
+HotLoop IoT er automatiseringsgrunnlaget, lite nok til en rimelig ARM-boks. EmberNet pakker og installerer det fra App Store, og EmberNet-dokumentasjonen dekker den siden.
 
 Hvor det står i EmberNet-dokumentasjonen:
 

@@ -56,9 +56,9 @@ Solo numeri assoluti, così da poterli verificare sul proprio hardware. Tre esec
 
 Conviene chiarire che cosa questi numeri non sono. Il numero HTTP attraversa apposta tutto lo stack HTTP, perché è ciò che vede un client del flusso. E sotto saturazione ogni runtime accoda e l'accodamento domina la coda della distribuzione, ed è per questo che p99 oscilla più di p50 da una esecuzione all'altra.
 
-### Su un Raspberry Pi 5
+### Su una scheda ARM economica
 
-Lo stesso flusso e gli stessi comandi, il 2026-10-22, su un Raspberry Pi 5 Model B (8 GB, quattro core Cortex-A76) con il clock limitato a 2.0 GHz, con l'immagine arm64 pubblicata `2.2.0` come pod e nient'altro sul nodo oltre ai DaemonSet del cluster. Tre esecuzioni, viene riportato l'intervallo.
+Lo stesso flusso e gli stessi comandi, il 2026-10-22, su una scheda ARM economica (8 GB, quattro core Cortex-A76) con il clock limitato a 2.0 GHz, con l'immagine arm64 pubblicata `2.2.0` come pod e nient'altro sul nodo oltre ai DaemonSet del cluster. Tre esecuzioni, viene riportato l'intervallo.
 
 | Misura | Risultato |
 |---|---|

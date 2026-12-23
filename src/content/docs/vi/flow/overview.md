@@ -58,9 +58,9 @@ Chỉ có số tuyệt đối, để bạn kiểm tra trên phần cứng của 
 
 Hãy biết những con số này không phải là gì. Con số HTTP cố ý đi qua toàn bộ ngăn xếp HTTP, vì đó là thứ mà một client của luồng bạn nhìn thấy. Và khi bão hòa, mọi runtime đều xếp hàng và việc xếp hàng quyết định phần đuôi, nên p99 dao động giữa các lần chạy nhiều hơn p50.
 
-### Trên Raspberry Pi 5
+### Trên bo mạch ARM giá rẻ
 
-Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một Raspberry Pi 5 Model B (8 GB, bốn lõi Cortex-A76) với xung nhịp giới hạn ở 2.0 GHz, chạy image arm64 đã phát hành `2.2.0` dưới dạng một pod, không có gì khác trên nút ngoài các DaemonSet của cụm. Ba lần chạy, khoảng giá trị được in ra.
+Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một bo mạch ARM giá rẻ (8 GB, bốn lõi Cortex-A76) với xung nhịp giới hạn ở 2.0 GHz, chạy image arm64 đã phát hành `2.2.0` dưới dạng một pod, không có gì khác trên nút ngoài các DaemonSet của cụm. Ba lần chạy, khoảng giá trị được in ra.
 
 | Chỉ số | Kết quả |
 |---|---|
@@ -72,7 +72,7 @@ Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một Raspberry Pi 5 Mod
 | Engine, chuỗi năm nút, không có I/O | **7.74 đến 8.15 µs mỗi thông điệp**, cấp phát 4.0 KB |
 | HTTP, cùng lệnh giữ trong 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-Dòng cuối là dòng trung thực cho một máy luôn có tải. Bo mạch chạm ngưỡng nhiệt mềm trong chưa đầy một phút, bị giảm xung từ khoảng phút thứ hai và nằm ở 83 đến 86 C với xung nhịp 1.5 đến 1.7 GHz trong phần còn lại. [Trang benchmark](/vi/flow/benchmarks/#kết-quả-trên-raspberry-pi-5) có toàn bộ lần chạy trên Pi.
+Dòng cuối là dòng trung thực cho một máy luôn có tải. Bo mạch chạm ngưỡng nhiệt mềm trong chưa đầy một phút, bị giảm xung từ khoảng phút thứ hai và nằm ở 83 đến 86 C với xung nhịp 1.5 đến 1.7 GHz trong phần còn lại. [Trang benchmark](/vi/flow/benchmarks/#kết-quả-trên-bo-mạch-arm-giá-rẻ) có toàn bộ lần chạy trên Pi.
 
 [Trang benchmark](/vi/flow/benchmarks/) có phương pháp và các lưu ý.
 

@@ -56,9 +56,9 @@ Nur absolute Zahlen, damit Sie sie auf Ihrer eigenen Hardware nachprüfen könne
 
 Wissen Sie, was diese Zahlen nicht sind. Die HTTP-Zahl läuft absichtlich durch den ganzen HTTP-Stack, denn das sieht ein Client Ihres Flows. Und unter Sättigung reiht jede Laufzeit ein, und das Einreihen bestimmt das Ende der Verteilung, weshalb p99 zwischen den Läufen stärker schwankt als p50.
 
-### Auf einem Raspberry Pi 5
+### Auf einem günstigen ARM-Board
 
-Derselbe Flow und dieselben Befehle, am 2026-10-22, auf einem Raspberry Pi 5 Model B (8 GB, vier Cortex-A76-Kerne) mit auf 2.0 GHz begrenztem Takt, mit dem veröffentlichten arm64-Image `2.2.0` als Pod und sonst nichts auf dem Knoten außer den DaemonSets des Clusters. Drei Läufe, gedruckt wird der Bereich.
+Derselbe Flow und dieselben Befehle, am 2026-10-22, auf einem günstigen ARM-Board (8 GB, vier Cortex-A76-Kerne) mit auf 2.0 GHz begrenztem Takt, mit dem veröffentlichten arm64-Image `2.2.0` als Pod und sonst nichts auf dem Knoten außer den DaemonSets des Clusters. Drei Läufe, gedruckt wird der Bereich.
 
 | Messwert | Ergebnis |
 |---|---|

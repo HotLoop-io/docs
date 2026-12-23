@@ -95,7 +95,7 @@ EmberNet पर हर एक App Store में अपना अलग का�
 
 उस मशीन के लिए जो क्लस्टर में नहीं है। `deploy/quadlet/` के नीचे हर उत्पाद की डायरेक्टरी में पांच यूनिट हैं: `hotloop.network`, `hotloop.container` (ऐप), `hotloop-db.container` (उसका डेटाबेस, वही इमेज और संस्करण जो उसका चार्ट चलाता है), `hotloop-db.volume` और `hotloop-data.volume`। इंस्टॉल के चरण हर `hotloop.container` के शीर्ष में हैं, और बाकी [Podman Quadlet](/hi/install/quadlet/) में है।
 
-इनके लिए Podman 5.0 या नया चाहिए। Raspberry Pi OS Bookworm के साथ 4.3 आता है, जिसमें Quadlet बिल्कुल नहीं है, इसलिए Pi को Raspberry Pi OS Trixie या नया चाहिए। ऐप `:stable` को फ़ॉलो करता है और Podman का ऑटो-अपडेट उसे आगे बढ़ाता है, जबकि डेटाबेस पिन रहता है: [Quadlet README](/hi/install/auto-update/) में कैसे और क्यों बताया है। इंस्टॉल जैसे भी करें, डेटाबेस USB SSD पर रखें, SD कार्ड पर नहीं। इतिहास पूरे दिन, हर दिन लिखता है, और SD कार्ड ठीक इसी से मरते हैं।
+इनके लिए Podman 5.0 या नया चाहिए। Debian Bookworm के साथ 4.3 आता है, जिसमें Quadlet बिल्कुल नहीं है, इसलिए Pi को Debian Trixie या नया चाहिए। ऐप `:stable` को फ़ॉलो करता है और Podman का ऑटो-अपडेट उसे आगे बढ़ाता है, जबकि डेटाबेस पिन रहता है: [Quadlet README](/hi/install/auto-update/) में कैसे और क्यों बताया है। इंस्टॉल जैसे भी करें, डेटाबेस USB SSD पर रखें, SD कार्ड पर नहीं। इतिहास पूरे दिन, हर दिन लिखता है, और SD कार्ड ठीक इसी से मरते हैं।
 
 ## दोबारा इंस्टॉल किए बिना बड़े उत्पाद पर जाना
 

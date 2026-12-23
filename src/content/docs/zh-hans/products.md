@@ -95,7 +95,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 适用于不在集群里的设备。`deploy/quadlet/` 下每个产品目录有五个单元：`hotloop.network`、`hotloop.container`（应用）、`hotloop-db.container`（它的数据库，与其图表运行的镜像和版本相同）、`hotloop-db.volume` 和 `hotloop-data.volume`。安装步骤写在每个 `hotloop.container` 的头部，其余内容见 [Podman Quadlet](/zh-hans/install/quadlet/)。
 
-需要 Podman 5.0 或更高版本。Raspberry Pi OS Bookworm 自带 4.3，完全没有 Quadlet，所以 Pi 需要 Raspberry Pi OS Trixie 或更新的系统。应用跟随 `:stable`，由 Podman 的自动更新推动，数据库则保持固定：[Quadlet 的 README](/zh-hans/install/auto-update/) 说明了方法和原因。无论怎样安装，都请把数据库放在 USB SSD 上，而不是 SD 卡上。历史每天整天都在写入，SD 卡正是因此损坏的。
+需要 Podman 5.0 或更高版本。Debian Bookworm 自带 4.3，完全没有 Quadlet，所以 Pi 需要 Debian Trixie 或更新的系统。应用跟随 `:stable`，由 Podman 的自动更新推动，数据库则保持固定：[Quadlet 的 README](/zh-hans/install/auto-update/) 说明了方法和原因。无论怎样安装，都请把数据库放在 USB SSD 上，而不是 SD 卡上。历史每天整天都在写入，SD 卡正是因此损坏的。
 
 ## 原地升级到更大的产品
 

@@ -12,7 +12,7 @@ Tout ce qui figure sous Disponible aujourd'hui est dans Flow aujourd'hui. Ensuit
 - **Historique, comparaison et retour arrière.** Chaque déploiement est un enregistrement que vous pouvez comparer et remettre, avec MFA et journal d'audit dès la première version.
 - **Des tests de flux à côté des flux.** Un flux voyage avec les tests qui le prouvent, et chaque déploiement les exécute.
 - **Trace des messages et rejeu.** Cliquez sur un message de débogage, voyez où il est allé et à quoi il ressemblait à chaque saut, puis rejouez-le dans un brouillon.
-- **État durable.** Des fils durables qui survivent à un kill, un magasin de contexte en SQLite sans cgo et des chiffres mesurés sur une vraie Raspberry Pi 5 : mémoire, temps de démarrage et débit soutenu.
+- **État durable.** Des fils durables qui survivent à un kill, un magasin de contexte en SQLite sans cgo et des chiffres mesurés sur une vraie carte ARM économique : mémoire, temps de démarrage et débit soutenu.
 - **L'atelier.** Des sessions d'instruments sur sockets bruts et série, des nœuds d'analyse, des sous-diagrammes, le rejeu d'une exécution terminée, un `postgres out` durable et la diffusion vers les stations, qui envoie un fichier de flux à chaque installation de Flow qu'un locataire exploite dans EmberNet.
 - **Des plugins sans npm.** Les plugins signés ne se chargent que s'ils sont signés.
 - **Fils typés et accès pour les agents.** Des flux comme outils d'agent, avec MCP dans les deux sens.
@@ -22,6 +22,6 @@ Tout ce qui figure sous Disponible aujourd'hui est dans Flow aujourd'hui. Ensuit
 
 ## Ensuite
 
-- **Chiffres Raspberry Pi 4 et Zero 2 W.** Mémoire, temps de démarrage, débit et écritures par heure sur la carte SD, publiés à côté des résultats de la Pi 5.
+- **Chiffres de cartes ARM économiques plus petites.** Mémoire, temps de démarrage, débit et écritures par heure sur la carte SD, publiés à côté des résultats de la Pi 5.
 - **Acquisition de données NI.** Le client d'acquisition de données exécuté contre le serveur de NI et un appareil.
 - **Un jour sur une Pi.** Une exécution d'une journée sur une Pi, publiée avec ses chiffres.

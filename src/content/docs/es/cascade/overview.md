@@ -5,7 +5,7 @@ description: "Flujos de trabajo que conectan la planta con todo, con puntos de c
 
 Cascade hace que la planta hable con todo lo demás. Una alarma, un webhook, una programación, una fila nueva o una ráfaga de MQTT se convierte en un lote de elementos, y los elementos pasan por pasos que llaman a sistemas reales con credenciales reales. Si una API deja de responder o el equipo se reinicia a mitad de camino, el trabajo termina igualmente, porque cada paso tiene un punto de control y un reintento es una fila en la base de datos.
 
-Es un único binario Go estático. SQLite en una Raspberry Pi, o Postgres con todos los workers que quiera en k3s. Postgres es también la cola, así que no hay un Redis que vigilar en un clúster de planta.
+Es un único binario Go estático. SQLite en una placa ARM económica, o Postgres con todos los workers que quiera en k3s. Postgres es también la cola, así que no hay un Redis que vigilar en un clúster de planta.
 
 ## Lo que no hace
 

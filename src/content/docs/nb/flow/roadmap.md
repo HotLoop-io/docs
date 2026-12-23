@@ -12,7 +12,7 @@ Alt under Klart i dag er i Flow i dag. Neste er hva hvert punkt kommer til å gj
 - **Historikk, sammenligning og tilbakerulling.** Hver utrulling er en post du kan sammenligne og rulle tilbake til, med MFA og revisjonslogg fra første utgivelse.
 - **Flytester ved siden av flytene.** En flyt kommer med testene som beviser den, og hver utrulling kjører dem.
 - **Meldingssporing og avspilling.** Klikk på en feilsøkingsmelding, se hvor den gikk og hvordan den så ut i hvert hopp, og spill den av i et utkast.
-- **Varig tilstand.** Varige ledninger som overlever et kill, et kontekstlager i SQLite uten cgo og tall målt på en ekte Raspberry Pi 5: minne, starttid og vedvarende gjennomstrømning.
+- **Varig tilstand.** Varige ledninger som overlever et kill, et kontekstlager i SQLite uten cgo og tall målt på en ekte rimelig ARM-boks: minne, starttid og vedvarende gjennomstrømning.
 - **Anleggsgulvet.** Instrumentøkter over rå sockets og seriell, analysenoder, underdiagrammer, avspilling av en ferdig kjøring, en varig `postgres out` og stasjonspush, som sender én flytfil til hver Flow-installasjon en leietaker kjører i EmberNet.
 - **Plugins uten npm.** Signerte plugins lastes bare når de er signert.
 - **Typede ledninger og agenttilgang.** Flyter som agentverktøy, med MCP begge veier.
@@ -22,6 +22,6 @@ Alt under Klart i dag er i Flow i dag. Neste er hva hvert punkt kommer til å gj
 
 ## Neste
 
-- **Tall for Raspberry Pi 4 og Zero 2 W.** Minne, starttid, gjennomstrømning og SD-kortskrivinger per time, publisert ved siden av Pi 5-resultatene.
+- **Tall for mindre rimelige ARM-bokser.** Minne, starttid, gjennomstrømning og SD-kortskrivinger per time, publisert ved siden av Pi 5-resultatene.
 - **NI-datainnsamling.** Datainnsamlingsklienten kjørt mot NIs egen server og en enhet.
 - **En dag på en Pi.** En dagslang kjøring på en Pi, publisert med tallene.

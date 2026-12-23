@@ -12,7 +12,7 @@ Tutto ciò che è sotto Già disponibile è in Flow oggi. Prossimamente indica c
 - **Cronologia, confronto e ripristino.** Ogni deploy è una registrazione che potete confrontare e rimettere, con MFA e registro di audit fin dalla prima versione.
 - **Test dei flussi accanto ai flussi.** Un flusso viaggia con i test che lo dimostrano e ogni deploy li esegue.
 - **Traccia dei messaggi e replay.** Fate clic su un messaggio di debug, vedete dove è andato e che aspetto aveva a ogni salto, e riproducetelo in una bozza.
-- **Stato durevole.** Fili durevoli che sopravvivono a un kill, un archivio di contesto in SQLite senza cgo e numeri misurati su una vera Raspberry Pi 5: memoria, tempo di avvio e throughput sostenuto.
+- **Stato durevole.** Fili durevoli che sopravvivono a un kill, un archivio di contesto in SQLite senza cgo e numeri misurati su una vera scheda ARM economica: memoria, tempo di avvio e throughput sostenuto.
 - **Il reparto produttivo.** Sessioni di strumenti su socket grezzi e seriale, nodi di analisi, sotto-diagrammi, replay di un'esecuzione conclusa, un `postgres out` durevole e l'invio alle stazioni, che porta un file di flusso a ogni installazione di Flow che un tenant gestisce in EmberNet.
 - **Plugin senza npm.** I plugin firmati si caricano solo se firmati.
 - **Fili tipizzati e accesso per gli agenti.** Flussi come strumenti per gli agenti, con MCP in entrambe le direzioni.
@@ -22,6 +22,6 @@ Tutto ciò che è sotto Già disponibile è in Flow oggi. Prossimamente indica c
 
 ## Prossimamente
 
-- **Numeri per Raspberry Pi 4 e Zero 2 W.** Memoria, tempo di avvio, throughput e scritture all'ora sulla scheda SD, pubblicati accanto ai risultati della Pi 5.
+- **Numeri per schede ARM economiche più piccole.** Memoria, tempo di avvio, throughput e scritture all'ora sulla scheda SD, pubblicati accanto ai risultati della Pi 5.
 - **Acquisizione dati NI.** Il client di acquisizione dati eseguito contro il server di NI e un dispositivo.
 - **Un giorno su una Pi.** Un'esecuzione di un giorno su una Pi, pubblicata con i suoi numeri.

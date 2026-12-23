@@ -61,7 +61,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-Quadlet 把容器变成真正的 systemd 服务：无人登录时随开机启动，崩溃后重启，并写入日志。它需要 **Podman 5.0 或更高版本**。Raspberry Pi OS Bookworm 自带的是 4.3，完全没有 Quadlet，所以 Pi 需要 Trixie 或更新的系统。数据库卷请放在 USB SSD 上，不要放在 SD 卡上。
+Quadlet 把容器变成真正的 systemd 服务：无人登录时随开机启动，崩溃后重启，并写入日志。它需要 **Podman 5.0 或更高版本**。Debian Bookworm 自带的是 4.3，完全没有 Quadlet，所以 Pi 需要 Trixie 或更新的系统。数据库卷请放在 USB SSD 上，不要放在 SD 卡上。
 
 这些单元在 HotLoop 仓库 `deploy/quadlet/` 下的 `edge/` 目录中，名称与 IoT 和 Gateway 的相同。每个文件的说明见 [Podman Quadlet](/zh-hans/install/quadlet/)。
 

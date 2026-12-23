@@ -54,8 +54,8 @@ Three Podman secrets hold what doesn't belong in a file:
 database; keep a copy off the box) and `hotloop-admin-password-hash` (the
 bcrypt hash of the first admin's password, never the password).
 
-**Podman 5.0 or newer.** Raspberry Pi OS Bookworm ships Podman 4.3, which has
-no Quadlet at all: use Raspberry Pi OS Trixie (Podman 5.4) or newer. The
+**Podman 5.0 or newer.** Debian Bookworm ships Podman 4.3, which has
+no Quadlet at all: use Debian Trixie (Podman 5.4) or newer. The
 updates below were run on Podman 6.1.3; the Relay's unit, which shares the
 same keys, on 4.9.3. And put the database volume on a USB SSD, not the SD card.
 History writes all day, and SD cards die of exactly that.

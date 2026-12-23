@@ -56,9 +56,9 @@ Solo cifras absolutas, para que pueda comprobarlas en su propio hardware. Tres e
 
 Tenga claro lo que estas cifras no son. La cifra HTTP pasa por toda la pila HTTP a propósito, porque eso es lo que ve un cliente de su flujo. Y bajo saturación todo entorno de ejecución hace cola y la cola manda en la cola de la distribución, por eso p99 varía más que p50 entre ejecuciones.
 
-### En una Raspberry Pi 5
+### En una placa ARM económica
 
-El mismo flujo y los mismos comandos, el 2026-10-22, en una Raspberry Pi 5 Model B (8 GB, cuatro núcleos Cortex-A76) con el reloj limitado a 2.0 GHz, ejecutando la imagen arm64 publicada `2.2.0` como un pod sin nada más en el nodo salvo los DaemonSets del clúster. Tres ejecuciones, se imprime el rango.
+El mismo flujo y los mismos comandos, el 2026-10-22, en una placa ARM económica (8 GB, cuatro núcleos Cortex-A76) con el reloj limitado a 2.0 GHz, ejecutando la imagen arm64 publicada `2.2.0` como un pod sin nada más en el nodo salvo los DaemonSets del clúster. Tres ejecuciones, se imprime el rango.
 
 | Medida | Resultado |
 |---|---|

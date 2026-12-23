@@ -295,7 +295,7 @@ En publisher henter nøklene sine fra en tjeneste med `HOTLOOP_UADP_PUBLISH_SKS_
 
 ### CODESYS
 
-En PLS som kjører en CODESYS Control-runtime (Linux SL, ARM64, Raspberry Pi, Windows, den virtuelle PLS-en), lest og skrevet med navnene programmereren ga variablene: `Application.GVL_Line.rTemp`, ikke en node-id. Det er OPC UA-driveren med det en CODESYS-PLS trenger i tillegg, så alt under [OPC UA: sikkerhet og legitimasjon](#opc-ua-sikkerhet-og-legitimasjon) gjelder for den, og alternativene er de alternativene.
+En PLS som kjører en CODESYS Control-runtime (Linux SL, ARM64, Windows, den virtuelle PLS-en), lest og skrevet med navnene programmereren ga variablene: `Application.GVL_Line.rTemp`, ikke en node-id. Det er OPC UA-driveren med det en CODESYS-PLS trenger i tillegg, så alt under [OPC UA: sikkerhet og legitimasjon](#opc-ua-sikkerhet-og-legitimasjon) gjelder for den, og alternativene er de alternativene.
 
 **PLS-ens egne alarmer.** Et prosjekt med en Alarm Configuration har alarmene sine i PLS-ens alarmbehandler. Med blokken fra HotLoop Alarms-biblioteket i prosjektet (se [CODESYS-alarmer](/nb/iot/codesys-alarms/)) viser HotLoop disse alarmene i alarmlisten sin, fra øyeblikket enheten er tilkoblet, og en kvittering gjort i HotLoop går tilbake til alarmbehandleren. Verifisert live mot en ekte CODESYS Control for Linux SL 4.22.0.0-runtime: utløsning, kvittering, tilbakestilling og bekreftelse.
 

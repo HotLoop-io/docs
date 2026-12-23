@@ -5,7 +5,7 @@ description: "Tempo di avvio, memoria, throughput e latenza misurati di Flow su 
 
 Solo numeri assoluti. Una tabella affiancata si sposta ogni volta che cambia la macchina e finisce per descrivere l'altro prodotto più di questo.
 
-Flow risponde a circa 15.000 richieste al secondo su un desktop e a circa 13.000 al secondo su un Raspberry Pi 5, con meno di 30 MiB di memoria sul desktop e 42 MiB sul Pi. È tutto il senso di un motore di flussi abbastanza piccolo per il box che sta in reparto.
+Flow risponde a circa 15.000 richieste al secondo su un desktop e a circa 13.000 al secondo su una scheda ARM economica, con meno di 30 MiB di memoria sul desktop e 42 MiB sul Pi. È tutto il senso di un motore di flussi abbastanza piccolo per il box che sta in reparto.
 
 ## Il flusso
 
@@ -34,9 +34,9 @@ Misurato su un desktop x86 (24 CPU), con il binario statico nativo, tre esecuzio
 | Motore, per messaggio | 2.61 µs | 3.11 µs | 2.20 µs |
 | Motore, memoria allocata per messaggio | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Risultati su un Raspberry Pi 5
+## Risultati su una scheda ARM economica
 
-Misurato su un Raspberry Pi 5 da 8 GB, con il clock limitato a 2.0 GHz, come pod su k3s, senza nient'altro sul nodo. Lo stesso flusso, tre esecuzioni, ciascuna in un pod nuovo.
+Misurato su una scheda ARM economica da 8 GB, con il clock limitato a 2.0 GHz, come pod su k3s, senza nient'altro sul nodo. Lo stesso flusso, tre esecuzioni, ciascuna in un pod nuovo.
 
 | <span class="sr-only">Dettagli</span> | Esecuzione 1 | Esecuzione 2 | Esecuzione 3 |
 |---|---|---|---|

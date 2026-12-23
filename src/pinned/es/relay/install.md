@@ -118,7 +118,7 @@ Un archivo de dispositivos enviado vive en ese mismo volumen, en `/data/pushed-d
 
 ## Quadlet
 
-Para una Pi o un PC industrial fuera de cualquier clúster. Quadlet convierte el contenedor en un verdadero servicio systemd: arranca al encender sin nadie con sesión iniciada, se reinicia si se cae y registra en el journal. Esta unidad se ejecutó en Podman 4.9.3, y sus claves se comprobaron con el binario `quadlet` de Podman 5.8.6. Raspberry Pi OS Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que use Trixie o posterior.
+Para una Pi o un PC industrial fuera de cualquier clúster. Quadlet convierte el contenedor en un verdadero servicio systemd: arranca al encender sin nadie con sesión iniciada, se reinicia si se cae y registra en el journal. Esta unidad se ejecutó en Podman 4.9.3, y sus claves se comprobaron con el binario `quadlet` de Podman 5.8.6. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que use Trixie o posterior.
 
 La unidad y su volumen de datos están en `deploy/quadlet/` en el repositorio de HotLoop, junto a `devices.example.json`. Cree primero los directorios:
 

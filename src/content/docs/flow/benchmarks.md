@@ -7,7 +7,7 @@ editUrl: false
 
 Absolute numbers only. A side-by-side table moves every time the box changes, and it ends up describing the other thing more than this one.
 
-Flow answers about 15,000 requests a second on a desktop and about 13,000 a second on a Raspberry Pi 5, in under 30 MiB of memory on the desktop and 42 MiB on the Pi. That is the whole point of a flow engine small enough for the box on the plant floor.
+Flow answers about 15,000 requests a second on a desktop and about 13,000 a second on a low-cost ARM board, in under 30 MiB of memory on the desktop and 42 MiB on the board. That is the whole point of a flow engine small enough for the box on the plant floor.
 
 ## The flow
 
@@ -36,9 +36,9 @@ Measured on an x86 desktop (24 CPUs), with the native static binary, three runs 
 | Engine, per message | 2.61 µs | 3.11 µs | 2.20 µs |
 | Engine, allocated per message | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Results on a Raspberry Pi 5
+## Results on a low-cost ARM board
 
-Measured on one Raspberry Pi 5 with 8 GB, with its clock capped at 2.0 GHz, as a pod on k3s, with nothing else on the node. The same flow, three runs, each in a fresh pod.
+Measured on one low-cost ARM board with 8 GB, with its clock capped at 2.0 GHz, as a pod on k3s, with nothing else on the node. The same flow, three runs, each in a fresh pod.
 
 | <span class="sr-only">Details</span> | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
