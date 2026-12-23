@@ -3,7 +3,7 @@ title: "Relay Referenz"
 description: "Der kopflose Sparkplug-B-Knoten zum Abfragen und Weiterleiten: Funktionen, alle Einstellungen, Warteschlange auf der Platte, Flottenkonfiguration, Betrieb."
 ---
 
-Der Relay ist seit 4.6.0 eine zweite Binärdatei und läuft eigenständig: ein Sparkplug-B-Edge-Knoten, der abfragt und weiterleitet, ohne Datenbank, ohne Web-Oberfläche, ohne Authentifizierung und ohne Schreibpfad. Er läuft auf einem Board oder einem kleinen Industrie-PC am Edge und leitet alles, was er liest, über denselben Sparkplug-B-Publisher, den 4.5.0 eingeführt hat, an ein vollständiges Gateway weiter, das irgendwo mit einer echten Datenbank läuft.
+Das Relay ist seit 4.6.0 eine zweite Binärdatei und läuft eigenständig: ein Sparkplug-B-Edge-Knoten, der abfragt und weiterleitet, ohne Datenbank, ohne Web-Oberfläche, ohne Authentifizierung und ohne Schreibpfad. Es läuft auf einem Board oder einem kleinen Industrie-PC am Edge und leitet alles, was es liest, über denselben Sparkplug-B-Publisher, den 4.5.0 eingeführt hat, an ein vollständiges Gateway weiter, das irgendwo mit einer echten Datenbank läuft.
 
 Die Notiz zu 4.5.0 sagte es selbst: Edge Publish gab es als Funktion, die man im vollständigen Gateway-Prozess einschalten konnte, "noch nicht die eigenständige, schlankere Edge-Relay-Edition". Das hier ist diese Edition.
 
@@ -240,7 +240,7 @@ Zwei unterstützte Wege, beide Container, kein bloßes `podman run` aus einer Sh
 
 Beide nutzen dasselbe Image und dieselben oben dokumentierten Umgebungsvariablen.
 
-Jedes Release veröffentlicht beide, ab 4.16.0. Das Image ist `ghcr.io/hotloop-io/hotloop-relay`, getaggt mit der Release-Version (dazu `major.minor`, `major`, `latest` und `stable`; die Quadlet-Unit folgt `stable`, siehe [Ein Relay aktualisieren](#ein-relay-aktualisieren)). Es gibt es für amd64 und arm64 und ab dem ersten Release nach 4.17.0 auch für 32-Bit-arm (arm/v7), denn ein Board oder eine 32-Bit-Board-OS-Installation ist genau die Box, auf der ein Relay landet. Das Chart liegt im selben Helm-Repository wie das des Gateways:
+Jedes Release veröffentlicht beide, ab 4.16.0. Das Image ist `ghcr.io/hotloop-io/hotloop-relay`, getaggt mit der Release-Version (dazu `major.minor`, `major`, `latest` und `stable`; die Quadlet-Unit folgt `stable`, siehe [Ein Relay aktualisieren](#ein-relay-aktualisieren)). Es gibt es für amd64 und arm64 und ab dem ersten Release nach 4.17.0 auch für 32-Bit-arm (arm/v7), denn ein günstiges 32-Bit-ARM-Board oder eine 32-Bit-Debian-Installation ist genau die Box, auf der ein Relay landet. Das Chart liegt im selben Helm-Repository wie das des Gateways:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

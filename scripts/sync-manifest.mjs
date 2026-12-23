@@ -58,6 +58,7 @@ export const GLOBAL_RULES = [
   [/a real Raspberry Pi\b/g, 'a real low-cost ARM board'],
   [/Raspberry Pi 5/g, 'low-cost ARM board'],
   [/Raspberry Pi/g, 'low-cost ARM box'],
+  [/\byour Pis\b/g, 'your low-cost boards'],
   [ws("the entity API is Home Assistant's shape, so that anything which already speaks it speaks this"),
     'the entity API uses the common entity, state and service shape, so that anything which already speaks it speaks this'],
   [ws('Home Assistant calls them scenes, and each is an entity, `scene.<id>`, too.'),

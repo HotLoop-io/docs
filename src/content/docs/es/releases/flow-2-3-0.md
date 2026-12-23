@@ -47,7 +47,7 @@ Son nueve tipos de nodo más, 79 en total: cinco para HotLoop con su conexión, 
 - Los nodos de escritura llevan los dos campos nuevos, vacíos por defecto. Sin un HotLoop elegido, un nodo de escritura se comporta como en la 2.2.0.
 - El validador de esquemas es `santhosh-tekuri/jsonschema` v6 (de licencia permisiva) y MCP es el SDK de Go, `modelcontextprotocol/go-sdk` v1.8.0. Ambos son módulos de Go nuevos, así que el texto de licencia que la imagen lleva en `/usr/share/doc/hotloop-flow/` tiene más entradas. El runtime de WebAssembly ya estaba en la 2.2.0.
 - Tres correcciones de la cola durable. Una conexión durable eliminada ahora rechaza una escritura tardía y la cuenta como descartada, y eliminar una ya no espera todo el tiempo de cierre a un destino atascado en un mensaje. Antes, un mensaje devuelto después de que la conexión desapareciera seguía cargado en la cuota hasta un reinicio. Una conexión que descarta lo más antiguo ya no expulsa un mensaje que ya estaba confirmado o que la bomba acababa de leer, lo que devolvía el mismo espacio dos veces y dejaba la profundidad de la cola y la cuota por debajo de lo que había en disco. El texto sobre la cuota durable en `docs/durable/README.md` ahora dice que un mensaje desviado puede superar la cuota unos pocos mensajes durante un momento.
-- El README y `docs/bench/` incluyen los resultados de una placa ARM económica, y la hoja de ruta marca la placa como hecha y deja abiertas la placa, la Zero 2 W y las escrituras en la tarjeta SD.
+- El README y `docs/bench/` incluyen los resultados de una placa ARM económica, y la hoja de ruta marca la primera placa como hecha y deja abiertas las placas más pequeñas, la Zero 2 W y las escrituras en la tarjeta SD.
 
 ## Notas de actualización
 

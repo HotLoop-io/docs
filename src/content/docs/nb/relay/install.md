@@ -120,7 +120,7 @@ En pushet enhetsfil ligger på det samme volumet, i `/data/pushed-devices.json` 
 
 ## Quadlet
 
-For en ARM-boks eller en industri-PC utenfor enhver klynge. Quadlet gjør containeren til en ekte systemd-tjeneste: den starter ved oppstart uten at noen er pålogget, starter på nytt når den dør og logger til journalen. Denne unit-en ble kjørt på Podman 4.9.3, og nøklene ble sjekket mot `quadlet`-binæren fra Podman 5.8.6. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så bruk Trixie eller nyere.
+For en ARM-boks eller en industri-PC utenfor enhver klynge. Quadlet gjør containeren til en ekte systemd-tjeneste: den starter ved oppstart uten at noen er pålogget, starter på nytt når den dør og logger til journalen. Denne unit-en ble kjørt på Podman 4.9.3, og nøklene ble sjekket mot `quadlet`-binæren fra Podman 5.8.6. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så bruk Debian Trixie eller nyere.
 
 Unit-en og datavolumet ligger i `deploy/quadlet/` i HotLoop-repoet, ved siden av `devices.example.json`. Lag katalogene først:
 

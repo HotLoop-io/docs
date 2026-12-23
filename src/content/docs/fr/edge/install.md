@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop Edge est sorti pour la première fois dans la 4.18.10. L'image est `ghcr.io/hotloop-io/hotloop-edge:4.27.1`, construite pour amd64, arm64 et arm/v7, et le chart est `hotloop-edge` dans le même dépôt Helm que le reste de la gamme. Les deux se téléchargent sans connexion. Il n'y a pas de voie Docker ni Compose, et un simple `podman run` lancé depuis un shell qui meurt avec la session n'est pas une installation.
 
-Un cluster utilise Helm. Un PC industriel ou un boîtier sans cluster utilise Podman Quadlet. La base de données se choisit une seule fois : TimescaleDB (par défaut), PostgreSQL simple ou un fichier SQLite sans aucun conteneur de base de données.
+Un cluster utilise Helm. Un PC industriel ou une carte ARM économique sans cluster utilise Podman Quadlet. La base de données se choisit une seule fois : TimescaleDB (par défaut), PostgreSQL simple ou un fichier SQLite sans aucun conteneur de base de données.
 
 ## Helm
 
@@ -63,7 +63,7 @@ Les deux sont activés dès la première installation, et chacun reste inactif t
 
 ## Podman Quadlet
 
-Quadlet transforme les conteneurs en vrais services systemd : ils démarrent au boot sans personne de connecté, redémarrent quand ils meurent et écrivent dans le journal. Il faut **Podman 5.0 ou plus récent**. Debian Bookworm fournit la 4.3, qui n'a pas du tout Quadlet, donc un boîtier demande Trixie ou plus récent. Mettez le volume de la base sur un SSD USB et non sur la carte SD.
+Quadlet transforme les conteneurs en vrais services systemd : ils démarrent au boot sans personne de connecté, redémarrent quand ils meurent et écrivent dans le journal. Il faut **Podman 5.0 ou plus récent**. Debian Bookworm fournit la 4.3, qui n'a pas du tout Quadlet, donc une carte ARM a besoin de Debian Trixie ou plus récent. Mettez le volume de la base sur un SSD USB et non sur la carte SD.
 
 Les unités sont dans le répertoire `edge/` du dépôt HotLoop, sous `deploy/quadlet/`, et portent les mêmes noms que celles d'IoT et de la Gateway. [Podman Quadlet](/fr/install/quadlet/) explique chaque fichier.
 
@@ -104,7 +104,7 @@ D'IoT à Edge puis à la Gateway, on conserve chaque appareil, tag, entité, aut
 
 ## Jusqu'où il a été exécuté
 
-Les unités Quadlet d'Edge ont été exécutées sous systemd, sans root, y compris une mise à jour qui migre, ne démarre pas et est annulée. Un vrai boîtier sous systemd en root et les images arm 32 bits ont été exécutés sur du matériel réel, sur machine physique (2026-11-17).
+Les unités Quadlet d'Edge ont été exécutées sous systemd, sans root, y compris une mise à jour qui migre, ne démarre pas et est annulée. Une vraie carte ARM sous systemd en root et les images arm 32 bits ont été exécutées sur du matériel réel, sur machine physique (2026-11-17).
 
 ## Licence
 

@@ -30,7 +30,7 @@ Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s
 | [HotLoop for CODESYS](/vi/codesys/overview/) | 0.3.15 | Có, hoặc App Store của EmberCORE | Không | [Cài đặt HotLoop for CODESYS](/vi/codesys/install/) |
 | [HotLoop Transmitter](/vi/transmitter/overview/) | 1.3.0 | Không, nó là một thư viện CODESYS | Không, nó là một thư viện CODESYS | [Cài đặt Transmitter](/vi/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway và Relay ra cùng một thẻ, đồng bộ, nên chung một số phiên bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có số riêng. Các đơn vị Quadlet của IoT, Edge và Gateway cần Podman 5.0 trở lên, còn đơn vị của relay đã được chạy trên Podman 4.9.3. Debian Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một bo mạch cần Trixie trở lên.
+HotLoop IoT, Edge, Gateway và Relay ra từ cùng một tag, đồng bộ, nên chung một số phiên bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có số riêng. Các đơn vị Quadlet của IoT, Edge và Gateway cần Podman 5.0 trở lên, còn đơn vị của relay đã được chạy trên Podman 4.9.3. Debian Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một bo mạch cần Debian Trixie trở lên.
 
 ## Cài đặt từ EmberNet App Store
 

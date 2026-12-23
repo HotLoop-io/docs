@@ -110,7 +110,7 @@ Ogni esecuzione è una riga di `script_runs`: chi, come, i campi ricevuti dopo i
 
 La riga di un'esecuzione viene aperta prima del suo primo passo e chiusa dopo l'ultimo. L'arresto del processo annulla ogni esecuzione in corso dov'è e la registra come `cancelled: interrupted by restart`. Un'esecuzione interrotta da un crash, senza nessuno che ne chiuda la riga, viene marcata allo stesso modo al successivo avvio del Gateway. **Nulla riprende un'esecuzione.** Proseguire dal passo quattro di un ciclo CIP un'ora dopo, senza che nessuno lo chieda, su uno stabilimento che è andato avanti, è peggio che dire che si è fermato.
 
-## schedaù di un processo
+## Più di un processo
 
 Il Gateway e un processo `--mcp-stdio` accanto a esso (o due pod a metà aggiornamento) eseguono entrambi script. Lo stato di un'esecuzione vive nel database, e ogni processo ascolta le modifiche su `hotloop_script`, quindi:
 

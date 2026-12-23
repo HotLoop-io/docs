@@ -24,7 +24,7 @@ Le tableau suivant compare les quatre produits du core.
 
 | <span class="sr-only">Détails</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
-| À quoi il sert | La base d'automatisation. Un boîtier, un NUC, un boîtier dans un placard | Un boîtier à côté de la machine, qui continue de tourner même si la liaison montante tombe | Le cerveau du site | Interroger, transmettre, survivre. Sans base de données ni interface |
+| À quoi il sert | La base d'automatisation. Une carte ARM économique, un NUC, un boîtier dans un placard | Un boîtier à côté de la machine, qui continue de tourner même si la liaison montante tombe | Le cerveau du site | Interroger, transmettre, survivre. Sans base de données ni interface |
 | Entités, automatisations, assistants, scripts, recettes, modèles, écrans Glass, journal, notifications, MCP, MQTT avec découverte, alarmes ISA-18.2, sauvegardes, tous les pilotes | oui | oui | oui | pilotes seulement |
 | Serveur OPC UA, publication Sparkplug en périphérie avec stockage et retransmission | | oui | oui | publication seulement |
 | Parc, multi-sites, rapports planifiés | | | oui | |
@@ -55,7 +55,7 @@ Un produit plus petit répond donc de ce qu'il n'a pas, au lieu de faire semblan
 
 ## Lequel choisir
 
-- **Un boîtier, des prises connectées, quelques capteurs, un broker MQTT plein de Tasmota et de Zigbee2MQTT, ou un automate sur un établi :** IoT. C'est la plus petite image (environ 29 Mo sur arm) et l'image de PostgreSQL classique fait un sixième de celle de TimescaleDB, ce qui, sur une carte SD, est le chiffre qui compte.
+- **Une carte ARM économique, des prises connectées, quelques capteurs, un broker MQTT plein de Tasmota et de Zigbee2MQTT, ou un automate sur un établi :** IoT. C'est la plus petite image (environ 29 Mo sur arm) et l'image de PostgreSQL classique fait un sixième de celle de TimescaleDB, ce qui, sur une carte SD, est le chiffre qui compte.
 - **Un boîtier fixé à côté d'une ligne, qui alimente un SCADA en OPC UA ou publie vers le haut en Sparkplug et encaisse la perte de la liaison montante :** Edge.
 - **Le site : toutes les lignes, des rapports envoyés par courriel selon un planning, des edge relays qui remontent leurs données, plus d'un site sur un seul écran :** Gateway.
 - **Un boîtier qui doit seulement interroger et transmettre, sans base de données à surveiller :** Relay. Voir la [référence Relay](/fr/relay/reference/).
@@ -95,7 +95,7 @@ Sur EmberNet, chacun est sa propre carte dans l'App Store : « HotLoop IoT », �
 
 Pour une machine qui n'est pas dans un cluster. Chaque répertoire de produit sous `deploy/quadlet/` contient cinq unités : `hotloop.network`, `hotloop.container` (l'application), `hotloop-db.container` (sa base de données, la même image et la même version que celles de son chart), `hotloop-db.volume` et `hotloop-data.volume`. Les étapes d'installation figurent dans l'en-tête de chaque `hotloop.container`, et [Podman Quadlet](/fr/install/quadlet/) donne le reste.
 
-Il faut Podman 5.0 ou plus récent. Debian Bookworm fournit la 4.3, qui n'a aucun Quadlet, donc un boîtier demande Debian Trixie ou plus récent. L'application suit `:stable` et la mise à jour automatique de Podman la déplace, la base de données restant épinglée : [le README de Quadlet](/fr/install/auto-update/) explique comment et pourquoi. Quelle que soit la méthode, placez la base de données sur un SSD USB et non sur la carte SD. L'historique écrit toute la journée, tous les jours, et les cartes SD meurent justement de cela.
+Il faut Podman 5.0 ou plus récent. Debian Bookworm fournit la 4.3, qui n'a aucun Quadlet, donc une carte ARM a besoin de Debian Trixie ou plus récent. L'application suit `:stable` et la mise à jour automatique de Podman la déplace, la base de données restant épinglée : [le README de Quadlet](/fr/install/auto-update/) explique comment et pourquoi. Quelle que soit la méthode, placez la base de données sur un SSD USB et non sur la carte SD. L'historique écrit toute la journée, tous les jours, et les cartes SD meurent justement de cela.
 
 ## Monter en gamme sans réinstaller
 

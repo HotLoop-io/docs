@@ -240,7 +240,7 @@ database:
 | `HOTLOOP_DB_TYPE` | `postgres` | `postgres` 或 `sqlite`。TimescaleDB 是服务器上带扩展的 `postgres` |
 | `HOTLOOP_DB_PATH` | `/data/hotloop.db` | SQLite 文件。只有 SQLite 会读取它 |
 
-SQLite 是纯 Go 版本（`modernc.org/sqlite`），编译进了每个镜像，所以没有第二个容器，SD 卡上没有 300 MB 的 Postgres 镜像，arm 构建仍是静态的。把文件放在比容器活得更久的卷上，在 低成本 ARM 板 上把那个卷放在 USB SSD 上。历史记录器整天往 SD 卡上写，是买很多 SD 卡的办法。
+SQLite 是纯 Go 版本（`modernc.org/sqlite`），编译进了每个镜像，所以没有第二个容器，SD 卡上没有 300 MB 的 Postgres 镜像，arm 构建仍是静态的。把文件放在比容器活得更久的卷上，在低成本 ARM 开发板上把那个卷放在 USB SSD 上。历史记录器整天往 SD 卡上写，是买很多 SD 卡的办法。
 
 相同之处：每张表、每一列、每个功能。不同之处：
 

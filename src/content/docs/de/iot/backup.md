@@ -146,7 +146,7 @@ Die erste Sicherung, die dieses Release erstellt, hält alles fest, sodass die R
 
 Eine Sicherung ist dasselbe, egal welche Datenbank sie erstellt hat: binäre COPY-Dateien von PostgreSQL und ein Manifest, das den Postgres-Typ jeder Spalte nennt. Ein Werk von einer Datenbank in eine andere zu bringen ist also eine Sicherung auf der alten und eine Wiederherstellung in der neuen. Sonst nichts.
 
-- **SQLite nach Postgres oder TimescaleDB.** Der Board, der seiner Datei entwachsen ist. Sicherung erstellen, `HOTLOOP_DB_*` auf den neuen Server richten (`HOTLOOP_DB_TYPE=postgres`), wiederherstellen. Auf einem TimescaleDB-Server landet die Historie in einer Hypertable.
+- **SQLite nach Postgres oder TimescaleDB.** Das Board, das seiner Datei entwachsen ist. Sicherung erstellen, `HOTLOOP_DB_*` auf den neuen Server richten (`HOTLOOP_DB_TYPE=postgres`), wiederherstellen. Auf einem TimescaleDB-Server landet die Historie in einer Hypertable.
 - **Postgres oder TimescaleDB nach SQLite.** Ein Werk, das auf ein kleines Gerät umzieht. Dasselbe in die andere Richtung, mit `HOTLOOP_DB_TYPE=sqlite`.
 - **Reines Postgres nach TimescaleDB und zurück.** Der Historienmodus ist festgelegt, wenn man also ein Gateway auf das reine Postgres eines IoT-Geräts richtet, behält es seine Partitionen. Für eine Hypertable stellen Sie in ein frisches TimescaleDB wieder her. In die andere Richtung erhalten Sie Partitionen.
 

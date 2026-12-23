@@ -13,7 +13,7 @@ editUrl: false
 
 | お使いの環境 | 使うもの |
 |---|---|
-| Kubernetes クラスター(ボード 上の k3s を含む) | [Helm](#kubernetes) |
+| Kubernetes クラスター(ボード上の k3s を含む) | [Helm](#kubernetes) |
 | systemd が動く Linux マシン 1 台 | [Quadlet 付きの Podman](#quadlet-付きの-podman) |
 | 10 分と好奇心 | [`podman run`](#podman-run) |
 

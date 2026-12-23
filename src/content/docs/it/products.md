@@ -24,7 +24,7 @@ La tabella seguente confronta i quattro prodotti del core.
 
 | <span class="sr-only">Dettagli</span> | HotLoop IoT | HotLoop Edge | HotLoop Gateway | HotLoop Relay |
 |---|---|---|---|---|
-| A cosa serve | La base dell'automazione. Un scheda, un NUC, una scatola in un armadio | Una scatola accanto alla macchina, che continua a funzionare anche se il collegamento a monte cade | Il cervello del sito | Interrogare, inoltrare, sopravvivere. Nessun database, nessuna interfaccia |
+| A cosa serve | La base dell'automazione. Una scheda ARM economica, un NUC, una scatola in un armadio | Una scatola accanto alla macchina, che continua a funzionare anche se il collegamento a monte cade | Il cervello del sito | Interrogare, inoltrare, sopravvivere. Nessun database, nessuna interfaccia |
 | Entità, automazioni, helper, script, ricette, blueprint, schermate Glass, logbook, notifiche, MCP, MQTT con discovery, allarmi ISA-18.2, backup e ogni driver | sì | sì | sì | solo driver |
 | Server OPC UA, pubblicazione Sparkplug all'edge con store and forward | | sì | sì | solo pubblicazione |
 | Flotta, multi-sito, report pianificati | | | sì | |
@@ -55,7 +55,7 @@ Per questo un prodotto più piccolo risponde di ciò che non ha, invece di far f
 
 ## Quale scegliere
 
-- **Un scheda, prese smart, qualche sensore, un broker MQTT pieno di Tasmota e Zigbee2MQTT, o un PLC su un banco:** IoT. È l'immagine più piccola (circa 29 MB su arm) e l'immagine di PostgreSQL semplice è un sesto di quella di TimescaleDB, che su una scheda SD è il numero che conta.
+- **Una scheda ARM economica, prese smart, qualche sensore, un broker MQTT pieno di Tasmota e Zigbee2MQTT, o un PLC su un banco:** IoT. È l'immagine più piccola (circa 29 MB su arm) e l'immagine di PostgreSQL semplice è un sesto di quella di TimescaleDB, che su una scheda SD è il numero che conta.
 - **Una scatola fissata accanto a una linea, che alimenta un SCADA via OPC UA o pubblica a monte via Sparkplug e regge la caduta del collegamento a monte:** Edge.
 - **Il sito: ogni linea, report inviati per e-mail in modo pianificato, edge relay che riferiscono, più di un sito su un solo schermo:** Gateway.
 - **Una scatola che deve solo interrogare e inoltrare, senza un database da curare:** Relay. Vedi il [riferimento di Relay](/it/relay/reference/).
@@ -95,7 +95,7 @@ Su EmberNet ciascuno è una scheda a sé nell'App Store: "HotLoop IoT", "HotLoop
 
 Per una macchina che non è in un cluster. Ogni directory di prodotto sotto `deploy/quadlet/` ha cinque unità: `hotloop.network`, `hotloop.container` (l'app), `hotloop-db.container` (il suo database, la stessa immagine e versione che esegue il suo chart), `hotloop-db.volume` e `hotloop-data.volume`. I passaggi di installazione sono nell'intestazione di ogni `hotloop.container`, e [Podman Quadlet](/it/install/quadlet/) ha il resto.
 
-Serve Podman 5.0 o successivo. Debian Bookworm include la 4.3, che non ha alcun Quadlet, quindi una scheda richiede Debian Trixie o successivo. L'app segue `:stable` e l'aggiornamento automatico di Podman la sposta, con il database fissato: [il README di Quadlet](/it/install/auto-update/) spiega come e perché. In ogni caso, mettete il database su un SSD USB e non sulla scheda SD. Lo storico scrive tutto il giorno, ogni giorno, e le schede SD muoiono proprio di questo.
+Serve Podman 5.0 o successivo. Debian Bookworm include la 4.3, che non ha alcun Quadlet, quindi una scheda ARM richiede Debian Trixie o successivo. L'app segue `:stable` e l'aggiornamento automatico di Podman la sposta, con il database fissato: [il README di Quadlet](/it/install/auto-update/) spiega come e perché. In ogni caso, metti il database su un SSD USB e non sulla scheda SD. Lo storico scrive tutto il giorno, ogni giorno, e le schede SD muoiono proprio di questo.
 
 ## Passare a un prodotto più grande senza reinstallare
 

@@ -9,7 +9,7 @@ editUrl: false
 
 HotLoop IoT ra mắt lần đầu trong 4.18.10. Image là `ghcr.io/hotloop-io/hotloop-iot:4.27.1`, build cho amd64, arm64 và arm/v7, còn chart là `hotloop-iot` trong cùng kho Helm với phần còn lại của dòng sản phẩm. Cả hai đều tải về không cần đăng nhập. Không có đường Docker hay Compose, và đó là còn một lệnh `podman run` trần chạy từ shell chết theo phiên thì không phải là cài đặt.
 
-Có hai cách. Cụm máy chủ dùng Helm. bo mạch, NUC hoặc PC công nghiệp nhỏ không có cụm dùng Podman Quadlet. Dù cách nào, cơ sở dữ liệu chỉ chọn một lần: PostgreSQL 17 (mặc định) hoặc một tệp SQLite không cần container cơ sở dữ liệu nào.
+Có hai cách. Cụm máy chủ dùng Helm. Một bo mạch ARM giá rẻ, NUC hoặc PC công nghiệp nhỏ không có cụm dùng Podman Quadlet. Dù cách nào, cơ sở dữ liệu chỉ chọn một lần: PostgreSQL 17 (mặc định) hoặc một tệp SQLite không cần container cơ sở dữ liệu nào.
 
 ## Helm
 
@@ -73,7 +73,7 @@ Giờ hãy thêm một thiết bị, khám phá các tag của nó và thử ghi
 
 ## Podman Quadlet
 
-Dành cho hộp không nằm trong cụm. Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết, và ghi nhật ký vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản không có Quadlet, nên bo mạch cần Trixie trở lên. Đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, vì lịch sử ghi cả ngày và thẻ SD chết đúng vì điều đó.
+Dành cho hộp không nằm trong cụm. Quadlet biến các container thành dịch vụ systemd thật: chúng khởi động khi bật máy mà không cần ai đăng nhập, khởi động lại khi chết, và ghi nhật ký vào journal. Nó cần **Podman 5.0 trở lên**. Debian Bookworm đi kèm 4.3, bản không có Quadlet, nên bo mạch cần Debian Trixie trở lên. Đặt volume cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, vì lịch sử ghi cả ngày và thẻ SD chết đúng vì điều đó.
 
 Các unit nằm trong thư mục `iot/` của kho HotLoop, dưới `deploy/quadlet/`. [Podman Quadlet](/vi/install/quadlet/) giải thích từng tệp là gì. Bản ngắn cho PostgreSQL:
 

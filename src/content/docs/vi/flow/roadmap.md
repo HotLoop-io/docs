@@ -22,6 +22,6 @@ Mọi thứ trong mục Có sẵn hôm nay đã có trong Flow từ hôm nay. Ti
 
 ## Tiếp theo
 
-- **Số liệu bo mạch ARM giá rẻ nhỏ hơn.** Bộ nhớ, thời gian khởi động, thông lượng và số lần ghi mỗi giờ trên thẻ SD, công bố cạnh kết quả của bo mạch 5.
+- **Số liệu bo mạch ARM giá rẻ nhỏ hơn.** Bộ nhớ, thời gian khởi động, thông lượng và số lần ghi mỗi giờ trên thẻ SD, công bố cạnh kết quả của bo mạch đầu tiên.
 - **Thu thập dữ liệu của NI.** Máy khách thu thập dữ liệu chạy với máy chủ của chính NI và một thiết bị.
-- **Một ngày trên bo mạch.** Một lần chạy kéo dài một ngày trên bo mạch, công bố cùng số liệu.
+- **Một ngày trên bo mạch ARM giá rẻ.** Một lần chạy kéo dài một ngày trên bo mạch ARM giá rẻ, công bố cùng số liệu.

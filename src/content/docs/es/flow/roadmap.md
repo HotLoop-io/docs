@@ -22,6 +22,6 @@ Todo lo que figura en Disponible hoy está en Flow hoy. Lo siguiente es lo que h
 
 ## Lo siguiente
 
-- **Cifras de placas ARM económicas más pequeñas.** Memoria, tiempo de arranque, rendimiento y escrituras por hora en la tarjeta SD, publicadas junto a los resultados de la placa 5.
+- **Cifras de placas ARM económicas más pequeñas.** Memoria, tiempo de arranque, rendimiento y escrituras por hora en la tarjeta SD, publicadas junto a los resultados de la primera placa.
 - **Adquisición de datos de NI.** El cliente de adquisición de datos ejecutado contra el servidor de NI y un dispositivo.
-- **Un día en una placa.** Una ejecución de un día en una placa, publicada con sus cifras.
+- **Un día en una placa económica.** Una ejecución de un día en una placa económica, publicada con sus cifras.

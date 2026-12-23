@@ -240,7 +240,7 @@ error="write /etc/relay/devices.json.tmp: open /etc/relay/devices.json.tmp: read
 
 Και τα δύο χρησιμοποιούν την ίδια εικόνα και τις ίδιες μεταβλητές περιβάλλοντος που τεκμηριώνονται παραπάνω.
 
-Κάθε έκδοση δημοσιεύει και τα δύο, από την 4.16.0. Η εικόνα είναι `ghcr.io/hotloop-io/hotloop-relay`, με tag την έκδοση (συν `major.minor`, `major`, `latest` και `stable`· η μονάδα Quadlet ακολουθεί το `stable`, δείτε [Ενημέρωση ενός relay](#ενημέρωση-ενός-relay)). Είναι amd64 και arm64, και arm 32 bit (arm/v7) από την πρώτη έκδοση μετά την 4.17.0, επειδή ένα κουτί ή μια εγκατάσταση Debian 32 bit είναι ακριβώς το κουτί όπου καταλήγει ένα relay. Το chart βρίσκεται στο ίδιο αποθετήριο Helm με αυτό του Gateway:
+Κάθε έκδοση δημοσιεύει και τα δύο, από την 4.16.0. Η εικόνα είναι `ghcr.io/hotloop-io/hotloop-relay`, με tag την έκδοση (συν `major.minor`, `major`, `latest` και `stable`· η μονάδα Quadlet ακολουθεί το `stable`, δείτε [Ενημέρωση ενός relay](#ενημέρωση-ενός-relay)). Είναι amd64 και arm64, και arm 32 bit (arm/v7) από την πρώτη έκδοση μετά την 4.17.0, επειδή μια πλακέτα ARM 32 bit ή μια εγκατάσταση Debian 32 bit είναι ακριβώς το κουτί όπου καταλήγει ένα relay. Το chart βρίσκεται στο ίδιο αποθετήριο Helm με αυτό του Gateway:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

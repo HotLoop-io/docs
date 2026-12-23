@@ -14,7 +14,7 @@ Ein HotLoop-Produkt läuft auf zwei Arten richtig: mit Helm auf k3s oder jedem K
 | Sie haben | Nutzen Sie | Seite |
 |---|---|---|
 | Einen k3s- oder Kubernetes-Cluster | Helm | [k3s und Helm](/de/install/helm/) |
-| Einen Board, einen NUC oder einen kleinen Industrie-PC, ohne Cluster | Podman Quadlet | [Podman Quadlet](/de/install/quadlet/) |
+| Ein Board, ein NUC oder einen kleinen Industrie-PC, ohne Cluster | Podman Quadlet | [Podman Quadlet](/de/install/quadlet/) |
 | Beides, und Sie wollen wissen, wie sich Updates verhalten | | [Sichere Updates](/de/install/auto-update/) |
 
 ## Was Sie heute installieren können
@@ -30,7 +30,7 @@ Ein HotLoop-Produkt läuft auf zwei Arten richtig: mit Helm auf k3s oder jedem K
 | [HotLoop for CODESYS](/de/codesys/overview/) | 0.3.15 | Ja, oder der EmberCORE App Store | Nein | [HotLoop for CODESYS installieren](/de/codesys/install/) |
 | [HotLoop Transmitter](/de/transmitter/overview/) | 1.3.0 | Nein, es ist eine CODESYS-Bibliothek | Nein, es ist eine CODESYS-Bibliothek | [Transmitter installieren](/de/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway und Relay kommen aus einem Tag, im Gleichschritt, und teilen sich deshalb eine Versionsnummer. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigene. Die Quadlet-Units von IoT, Edge und Gateway brauchen Podman 5.0 oder neuer, und die des Relays lief auf Podman 4.9.3. Debian Bookworm liefert 4.3 mit, das Quadlet gar nicht kennt, ein Board braucht also Trixie oder neuer.
+HotLoop IoT, Edge, Gateway und Relay kommen aus einem Tag, im Gleichschritt, und teilen sich deshalb eine Versionsnummer. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigene. Die Quadlet-Units von IoT, Edge und Gateway brauchen Podman 5.0 oder neuer, und die des Relays lief auf Podman 4.9.3. Debian Bookworm liefert 4.3 mit, das Quadlet gar nicht kennt, ein Board braucht also Debian Trixie oder neuer.
 
 ## Aus dem EmberNet App Store installieren
 

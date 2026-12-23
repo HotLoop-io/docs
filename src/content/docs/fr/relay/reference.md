@@ -3,7 +3,7 @@ title: "Référence de Relay"
 description: "Le nœud Sparkplug B sans interface qui interroge et relaie : ce qu'il fait, chaque réglage, la file sur disque, la config de flotte et le déploiement."
 ---
 
-Le Relay, depuis la 4.6.0, est un second binaire qui tourne seul : un nœud edge Sparkplug B qui interroge et transmet, sans base de données, sans interface web, sans authentification et sans chemin d'écriture. Il est fait pour tourner sur un boîtier ou un petit PC industriel en périphérie et transmet tout ce qu'il lit à un Gateway complet, qui tourne ailleurs avec une vraie base de données, par le même éditeur Sparkplug B que la 4.5.0 a ajouté.
+Le Relay, depuis la 4.6.0, est un second binaire qui tourne seul : un nœud edge Sparkplug B qui interroge et transmet, sans base de données, sans interface web, sans authentification et sans chemin d'écriture. Il est fait pour tourner sur un boîtier ou un petit PC industriel en périphérie et transmet tout ce qu'il lit à une Gateway complète, qui tourne ailleurs avec une vraie base de données, par le même éditeur Sparkplug B que la 4.5.0 a ajouté.
 
 La note de la 4.5.0 le disait elle-même : la publication edge existait comme une fonction qu'on pouvait activer dans le processus du Gateway complet, « pas encore l'édition Relay autonome et plus légère ». Voici cette édition.
 
@@ -240,7 +240,7 @@ Deux chemins pris en charge, tous deux en conteneurs, aucun `podman run` isolé 
 
 Les deux utilisent la même image et les mêmes variables d'environnement documentées plus haut.
 
-Chaque release publie les deux, depuis la 4.16.0. L'image est `ghcr.io/hotloop-io/hotloop-relay`, taguée avec la version de la release (plus `major.minor`, `major`, `latest` et `stable` ; l'unité Quadlet suit `stable`, voir [Mettre à jour un relay](#mettre-à-jour-un-relay)). Elle existe en amd64 et arm64, et en arm 32 bits (arm/v7) dès la première release après la 4.17.0, car un boîtier ou une installation Debian 32 bits est exactement le boîtier où un relay finit. Le chart est dans le même dépôt Helm que celui du Gateway :
+Chaque release publie les deux, depuis la 4.16.0. L'image est `ghcr.io/hotloop-io/hotloop-relay`, taguée avec la version de la release (plus `major.minor`, `major`, `latest` et `stable` ; l'unité Quadlet suit `stable`, voir [Mettre à jour un relay](#mettre-à-jour-un-relay)). Elle existe en amd64 et arm64, et en arm 32 bits (arm/v7) dès la première release après la 4.17.0, car une carte ARM 32 bits ou une installation Debian 32 bits est exactement le boîtier où un relay finit. Le chart est dans le même dépôt Helm que celui du Gateway :
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

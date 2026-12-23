@@ -240,7 +240,7 @@ Il database è un'impostazione, non un'immagine. Ogni prodotto funziona su SQLit
 | `HOTLOOP_DB_TYPE` | `postgres` | `postgres` o `sqlite`. TimescaleDB è `postgres` con l'estensione sul server |
 | `HOTLOOP_DB_PATH` | `/data/hotloop.db` | Il file SQLite. Lo legge solo SQLite |
 
-SQLite è la versione pura Go (`modernc.org/sqlite`), compilata in ogni immagine, quindi niente secondo container, niente immagine Postgres da 300 MB su una scheda SD, e le build arm restano statiche. Metti il file su un volume che sopravvive al container, e su una scheda metti quel volume su un SSD USB. Uno storico che scrive tutto il giorno su una scheda SD è il modo di comprare molte schede SD.
+SQLite è la versione pura Go (`modernc.org/sqlite`), compilata in ogni immagine, quindi niente secondo container, niente immagine Postgres da 300 MB su una scheda SD, e le build arm restano statiche. Metti il file su un volume che sopravvive al container, e su una scheda ARM metti quel volume su un SSD USB. Uno storico che scrive tutto il giorno su una scheda SD è il modo di comprare molte schede SD.
 
 Cosa è uguale: ogni tabella, ogni colonna, ogni funzione. Cosa è diverso:
 
@@ -452,7 +452,7 @@ La probe di avvio concede due minuti, perché una prima installazione esegue le 
 
 ## Risoluzione dei problemi
 
-**Un dispositivo resta in `connecting`.** Guarda `lastError` sulla scheda del dispositivo. schedaù spesso un firewall tra il pod e l'apparecchiatura, o la porta sbagliata. Il chart non limita l'egress, quindi una NetworkPolicy che lo blocca è qualcos'altro sul cluster.
+**Un dispositivo resta in `connecting`.** Guarda `lastError` sulla scheda del dispositivo. Più spesso un firewall tra il pod e l'apparecchiatura, o la porta sbagliata. Il chart non limita l'egress, quindi una NetworkPolicy che lo blocca è qualcos'altro sul cluster.
 
 **I tag leggono qualità pessima.** Il dispositivo ha risposto ma il punto no. Per Modbus, controlla la base degli indirizzi, `oneBased` se i tuoi disegni usano la numerazione 40001. Per OPC UA, controlla che il node id sia stato risolto; preferisci la forma `nsu=`.
 

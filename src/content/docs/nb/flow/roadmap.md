@@ -22,6 +22,6 @@ Alt under Klart i dag er i Flow i dag. Neste er hva hvert punkt kommer til å gj
 
 ## Neste
 
-- **Tall for mindre rimelige ARM-bokser.** Minne, starttid, gjennomstrømning og SD-kortskrivinger per time, publisert ved siden av ARM-boks-resultatene.
+- **Tall for mindre, rimelige ARM-bokser.** Minne, starttid, gjennomstrømning og SD-kortskrivinger per time, publisert ved siden av resultatene for den første boksen.
 - **NI-datainnsamling.** Datainnsamlingsklienten kjørt mot NIs egen server og en enhet.
-- **En dag på en ARM-boks.** En dagslang kjøring på en ARM-boks, publisert med tallene.
+- **En dag på en rimelig ARM-boks.** En dagslang kjøring på en rimelig ARM-boks, publisert med tallene.

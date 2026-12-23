@@ -123,7 +123,7 @@ Due strade. Il webhook è un cercapersone: incolla un URL, ricevi gli allarmi in
 | Colore | Critica rosso, alta arancione, media giallo, bassa blu |
 | Descrizione | Il messaggio dell'allarme |
 | Campi | Tag (`device/tag`), Valore (la lettura che l'ha attivato), Limite (`hi 90`, dalla definizione), Area / Linea (dal dispositivo), Attivato (nel fuso orario di ciascun lettore) |
-| schedaè di pagina | `HotLoop | <HOTLOOP_PLANT_NAME>`, così un server con più impianti può distinguerli (solo `HotLoop` quando il nome dell'impianto non è impostato) |
+| Piè di pagina | `HotLoop | <HOTLOOP_PLANT_NAME>`, così un server con più impianti può distinguerli (solo `HotLoop` quando il nome dell'impianto non è impostato) |
 | Pulsanti (solo bot) | Riconosci, Sospendi 1 h, Apri in HotLoop |
 
 Un'ondata diventa un riepilogo, come su ogni altro canale: i primi cinque partono, poi un messaggio elenca il resto, con tutti i nomi che entrano e il conteggio degli altri, così il conteggio non viene mai tagliato.

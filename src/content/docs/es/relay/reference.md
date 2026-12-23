@@ -240,7 +240,7 @@ Dos caminos admitidos, ambos con contenedores, ningún `podman run` suelto lanza
 
 Ambos usan la misma imagen y las mismas variables de entorno documentadas arriba.
 
-Cada release publica ambos, desde la 4.16.0. La imagen es `ghcr.io/hotloop-io/hotloop-relay`, etiquetada con la versión de la release (más `major.minor`, `major`, `latest` y `stable`; la unidad Quadlet sigue `stable`, vea [Actualizar un relay](#actualizar-un-relay)). Es amd64 y arm64, y arm de 32 bits (arm/v7) desde la primera release posterior a la 4.17.0, porque una placa o una instalación de Debian de 32 bits es justo la caja en la que acaba un relay. El chart está en el mismo repositorio de Helm que el del Gateway:
+Cada release publica ambos, desde la 4.16.0. La imagen es `ghcr.io/hotloop-io/hotloop-relay`, etiquetada con la versión de la release (más `major.minor`, `major`, `latest` y `stable`; la unidad Quadlet sigue `stable`, vea [Actualizar un relay](#actualizar-un-relay)). Es amd64 y arm64, y arm de 32 bits (arm/v7) desde la primera release posterior a la 4.17.0, porque una placa ARM económica o una instalación de Debian de 32 bits es justo la caja en la que acaba un relay. El chart está en el mismo repositorio de Helm que el del Gateway:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

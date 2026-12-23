@@ -22,6 +22,6 @@ Alles unter Heute enthalten ist heute in Flow. Als Nächstes sagt, was jeder Pun
 
 ## Als Nächstes
 
-- **Zahlen für kleinere günstige ARM-Boards.** Speicher, Startzeit, Durchsatz und SD-Karten-Schreibvorgänge pro Stunde, veröffentlicht neben das Board-5-Ergebnissen.
+- **Zahlen für kleinere günstige ARM-Boards.** Speicher, Startzeit, Durchsatz und SD-Karten-Schreibvorgänge pro Stunde, veröffentlicht neben den Ergebnissen des Boards.
 - **NI-Datenerfassung.** Der Datenerfassungs-Client, gelaufen gegen den eigenen Server von NI und ein Gerät.
-- **Ein Tag auf einem Board.** Ein Lauf über einen Tag auf einem Board, veröffentlicht mit seinen Zahlen.
+- **Ein Tag auf einem günstigen Board.** Ein Lauf über einen Tag auf einem günstigen Board, veröffentlicht mit seinen Zahlen.

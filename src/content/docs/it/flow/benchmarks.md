@@ -5,7 +5,7 @@ description: "Tempo di avvio, memoria, throughput e latenza misurati di Flow su 
 
 Solo numeri assoluti. Una tabella affiancata si sposta ogni volta che cambia la macchina e finisce per descrivere l'altro prodotto più di questo.
 
-Flow risponde a circa 15.000 richieste al secondo su un desktop e a circa 13.000 al secondo su una scheda ARM economica, con meno di 30 MiB di memoria sul desktop e 42 MiB sul scheda. È tutto il senso di un motore di flussi abbastanza piccolo per il box che sta in reparto.
+Flow risponde a circa 15.000 richieste al secondo su un desktop e a circa 13.000 al secondo su una scheda ARM economica, con meno di 30 MiB di memoria sul desktop e 42 MiB sulla scheda. È tutto il senso di un motore di flussi abbastanza piccolo per il box che sta in reparto.
 
 ## Il flusso
 

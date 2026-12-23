@@ -77,7 +77,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## Podman Quadlet
 
-适用于不在集群里的机器。Quadlet 把容器变成真正的 systemd 服务：它们在开机时启动，不需要有人登录，挂掉后会重启，并把日志写入 journal。它需要 **Podman 5.0 或更新版本**。Debian Bookworm 自带的是 4.3，完全没有 Quadlet，所以 低成本 ARM 板 需要 Trixie 或更新版本。把数据库卷放在 USB SSD 上，不要放在 SD 卡上。
+适用于不在集群里的机器。Quadlet 把容器变成真正的 systemd 服务：它们在开机时启动，不需要有人登录，挂掉后会重启，并把日志写入 journal。它需要 **Podman 5.0 或更新版本**。Debian Bookworm 自带的是 4.3，完全没有 Quadlet，所以低成本 ARM 开发板需要 Debian Trixie 或更新版本。把数据库卷放在 USB SSD 上，不要放在 SD 卡上。
 
 这些单元在 HotLoop 仓库的 `gateway/` 目录下的 `deploy/quadlet/` 里。[Podman Quadlet](/zh-hans/install/quadlet/)解释了每个文件。
 

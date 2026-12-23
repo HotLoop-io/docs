@@ -146,7 +146,7 @@ Den første sikkerhetskopien denne utgaven tar, registrerer alt, så reserveløs
 
 En sikkerhetskopi er det samme uansett hvilken database som tok den: PostgreSQLs binære COPY-filer og et manifest som navngir hver kolonnes Postgres-type. Å flytte et anlegg fra en database til en annen er derfor en sikkerhetskopi på den gamle og en gjenoppretting inn i den nye. Ingenting mer.
 
-- **SQLite til Postgres eller TimescaleDB.** boksen som vokste ut av filen sin. Ta en sikkerhetskopi, pek `HOTLOOP_DB_*` mot den nye serveren (`HOTLOOP_DB_TYPE=postgres`), gjenopprett. På en TimescaleDB-server havner historikken i en hypertable.
+- **SQLite til Postgres eller TimescaleDB.** ARM-boksen som har vokst ut av filen sin. Ta en sikkerhetskopi, pek `HOTLOOP_DB_*` mot den nye serveren (`HOTLOOP_DB_TYPE=postgres`), gjenopprett. På en TimescaleDB-server havner historikken i en hypertable.
 - **Postgres eller TimescaleDB til SQLite.** Et anlegg som går ned på en liten enhet. Det samme motsatt vei, med `HOTLOOP_DB_TYPE=sqlite`.
 - **Vanlig Postgres til TimescaleDB, og tilbake.** Historikkmodusen er klebrig, så å peke en Gateway mot en IoT-enhets vanlige Postgres beholder partisjonene. For å få en hypertable, gjenopprett inn i en fersk TimescaleDB. Motsatt vei får du partisjoner.
 
