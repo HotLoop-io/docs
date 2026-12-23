@@ -906,6 +906,10 @@
   "releases/hotloop-4-32-15": {
     "SentenceLength": 1
   },
+  "releases/hotloop-4-32-16": {
+    "Grade": 1,
+    "SentenceLength": 1
+  },
   "releases/hotloop-4-32-2": {
     "SentenceLength": 3,
     "GuideChain": 1
