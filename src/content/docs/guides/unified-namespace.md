@@ -15,7 +15,7 @@ A unified namespace is one place, usually an MQTT broker, where every machine pu
 
 ## Unified namespace software, fed by 19 native drivers
 
-Stop leaving data in separate streams. HotLoop writes them into one namespace you own. [Try HotLoop free](/iot/install/).
+Stop leaving data in separate streams, because HotLoop writes them into one namespace you own. [Set up a free demo](/iot/install/).
 
 ## MQTT Sparkplug B primary host, done to the spec
 

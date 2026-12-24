@@ -11,7 +11,7 @@ through steps that call real systems with real credentials. If an API is down or
 the box reboots halfway through, the job still finishes, because every step is
 checkpointed and a retry is a row in the database.
 
-It's one static Go binary. SQLite on a low-cost ARM box, or Postgres with as many
+It's one static Go binary. SQLite on a low-cost box, or Postgres with as many
 workers as you want on k3s. Postgres is the queue too, so there's no Redis to
 babysit on a plant cluster.
 

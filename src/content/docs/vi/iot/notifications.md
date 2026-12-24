@@ -80,7 +80,7 @@ Nội dung nhận được:
 | Chạm | Mở danh sách báo động của HotLoop, khi đã đặt `HOTLOOP_PUBLIC_URL` |
 | Nút | **Xác nhận**, khi đã đặt `HOTLOOP_PUBLIC_URL`. Xem "Liên kết xác nhận" |
 
-### Lưu ý về iPhone
+### Cách cảnh báo trên iPhone hoạt động
 
 Android chạy được mà không cần internet: ứng dụng ntfy giữ kết nối riêng tới máy chủ của bạn và nhận mọi tin nhắn ngay lập tức qua Wi-Fi nhà máy.
 

@@ -80,7 +80,7 @@ Che cosa arriva:
 | Tocco | Apre l'elenco allarmi di HotLoop, quando `HOTLOOP_PUBLIC_URL` è impostato |
 | Pulsante | **Riconosci**, quando `HOTLOOP_PUBLIC_URL` è impostato. Vedi "Link di riconoscimento" |
 
-### L'avvertenza per iPhone
+### Come funzionano gli avvisi su iPhone
 
 Android funziona senza internet: l'app ntfy mantiene una propria connessione con il tuo server e riceve ogni messaggio all'istante sul Wi-Fi dell'impianto.
 

@@ -34,7 +34,7 @@ hotloop-flow bench -mode engine -chain 5 -messages 200000
 | Công cụ, mỗi tin nhắn | 2.61 µs | 3.11 µs | 2.20 µs |
 | Công cụ, bộ nhớ cấp phát mỗi tin nhắn | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Kết quả trên bo mạch ARM giá rẻ
+## Kết quả trên bo mạch ARM64 giá rẻ
 
 Đo trên một bo mạch ARM giá rẻ 8 GB, xung nhịp giới hạn ở 2.0 GHz, chạy như một pod trên k3s, không có gì khác trên nút. Cùng một luồng, ba lần chạy, mỗi lần trong một pod mới.
 

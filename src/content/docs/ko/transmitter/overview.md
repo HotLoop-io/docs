@@ -58,4 +58,4 @@ CODESYS Control for Linux SL 4.22.0.0 런타임과 베어메탈(2026-11-17). 무
 
 ## 라이선스
 
-모든 HotLoop 제품과 같은 HotLoop Source License Agreement 1.0입니다. 무료로 사용할 수 있고 소스가 공개되어 있지만 OSI 기준의 오픈 소스는 아니며, 5절에 따라 라이브러리를 자체 PLC 프로젝트에 넣고 컴파일된 결과물을 납품하거나 판매할 수 있습니다. 라이브러리 자체는 안 됩니다. [라이선스 페이지](https://hotloop.io/license/)에 전문이 있습니다.
+모든 HotLoop 제품과 같은 HotLoop Source License Agreement 1.0입니다. HotLoop Source License Agreement 1.0에 따라 무료로 사용할 수 있고 소스가 공개되어 있습니다. 각 버전은 릴리스 4년 뒤 AGPL-3.0 이상으로 전환됩니다. 5절에 따라 라이브러리를 자체 PLC 프로젝트에 넣고 컴파일된 결과물을 납품하거나 판매할 수 있습니다. 라이브러리 자체는 안 됩니다. [라이선스 페이지](https://hotloop.io/license/)에 전문이 있습니다.

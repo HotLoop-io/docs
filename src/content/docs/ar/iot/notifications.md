@@ -80,7 +80,7 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 | النقر | يفتح قائمة إنذارات HotLoop عند ضبط `HOTLOOP_PUBLIC_URL` |
 | الزر | **إقرار**، عند ضبط `HOTLOOP_PUBLIC_URL`. راجع "روابط الإقرار" |
 
-### تنبيه بخصوص iPhone
+### كيف تعمل تنبيهات iPhone
 
 يعمل Android دون إنترنت إطلاقًا: يحتفظ تطبيق ntfy باتصاله الخاص بخادمك ويتلقى كل رسالة فورًا عبر Wi-Fi المصنع.
 

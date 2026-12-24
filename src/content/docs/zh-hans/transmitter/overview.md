@@ -58,4 +58,4 @@ CODESYS Control for Linux SL 4.22.0.0 运行时，以及裸机 (2026-11-17)。�
 
 ## 许可
 
-HotLoop Source License Agreement 1.0，与每一个 HotLoop 产品相同。可免费使用，源代码可查看，但不是 OSI 定义的开源。第 5 条允许你把这个库构建进自己的 PLC 工程，并交付或销售编译后的成果，但不能交付或销售库本身。全文见[许可页面](https://hotloop.io/license/)。
+HotLoop Source License Agreement 1.0，与每一个 HotLoop 产品相同。根据 HotLoop Source License Agreement 1.0，它可免费使用且源码可用。每个版本在发布四年后转为 AGPL-3.0 或更高版本。第 5 条允许你把这个库构建进自己的 PLC 工程，并交付或销售编译后的成果，但不能交付或销售库本身。全文见[许可页面](https://hotloop.io/license/)。

@@ -36,7 +36,7 @@ Measured on an x86 desktop (24 CPUs), with the native static binary, three runs 
 | Engine, per message | 2.61 µs | 3.11 µs | 2.20 µs |
 | Engine, allocated per message | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Results on a low-cost ARM board
+## Results on a low-cost ARM64 box
 
 Measured on one low-cost ARM board with 8 GB, with its clock capped at 2.0 GHz, as a pod on k3s, with nothing else on the node. The same flow, three runs, each in a fresh pod.
 

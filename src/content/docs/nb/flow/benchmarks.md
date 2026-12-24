@@ -34,7 +34,7 @@ Målt på en x86-stasjonær (24 CPU-er), med den native statiske binærfilen, tr
 | Motor, per melding | 2.61 µs | 3.11 µs | 2.20 µs |
 | Motor, allokert per melding | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Resultater på en rimelig ARM-boks
+## Resultater på en rimelig ARM64-boks
 
 Målt på én rimelig ARM-boks med 8 GB, med klokken begrenset til 2.0 GHz, som en pod på k3s, uten noe annet på noden. Samme flyt, tre kjøringer, hver i en fersk pod.
 

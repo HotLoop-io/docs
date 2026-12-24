@@ -108,4 +108,4 @@ Le unità Quadlet di Edge sono state eseguite sotto systemd, senza root, compres
 
 ## Licenza
 
-HotLoop Edge è sotto l'HotLoop Source License Agreement 1.0. È gratuito e con sorgenti disponibili, non open source secondo l'OSI. L'uso domestico è gratuito, così come quello di scuole, organizzazioni non profit ed enti pubblici per le proprie attività. Vedete [la pagina della licenza](/it/license/) e [Usare HotLoop in un'azienda](/it/business/).
+HotLoop Edge è sotto l'HotLoop Source License Agreement 1.0. Sotto l'HotLoop Source License Agreement 1.0, è gratuito da usare e con sorgenti disponibili. Ogni versione passa ad AGPL-3.0 o successiva quattro anni dopo il rilascio. L'uso domestico è gratuito, così come quello di scuole, organizzazioni non profit ed enti pubblici per le proprie attività. Vedete [la pagina della licenza](/it/license/) e [Usare HotLoop in un'azienda](/it/business/).

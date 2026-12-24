@@ -80,7 +80,7 @@ Was ankommt:
 | Tippen | Öffnet HotLoops Alarmliste, wenn `HOTLOOP_PUBLIC_URL` gesetzt ist |
 | Schaltfläche | **Quittieren**, wenn `HOTLOOP_PUBLIC_URL` gesetzt ist. Siehe "Quittierlinks" |
 
-### Der Vorbehalt beim iPhone
+### So funktionieren iPhone-Benachrichtigungen
 
 Android funktioniert ganz ohne Internet: Die ntfy-App hält eine eigene Verbindung zu Ihrem Server und bekommt jede Nachricht sofort über das WLAN der Anlage.
 

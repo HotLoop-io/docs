@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT er automatiseringsgrunnlaget, lite nok til en rimelig ARM-boks. EmberNet pakker og installerer det fra App Store, og EmberNet-dokumentasjonen dekker den siden.
+HotLoop IoT er automatiseringsgrunnlaget, lite nok til en hvilken som helst rimelig boks ved siden av en maskin. EmberNet pakker og installerer det fra App Store, og EmberNet-dokumentasjonen dekker den siden.
 
 Hvor det står i EmberNet-dokumentasjonen:
 

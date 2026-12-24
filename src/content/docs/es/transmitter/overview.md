@@ -58,4 +58,4 @@ El runtime CODESYS Control for Linux SL 4.22.0.0, y en hardware sin sistema oper
 
 ## Licencia
 
-El HotLoop Source License Agreement 1.0, igual que todos los productos de HotLoop. Es de uso gratuito y de código disponible, no es código abierto según la OSI, y su sección 5 le permite integrar la biblioteca en sus propios proyectos de PLC y entregar o vender el resultado compilado, nunca la biblioteca en sí. La [página de licencia](https://hotloop.io/license/) tiene el texto.
+El HotLoop Source License Agreement 1.0, igual que todos los productos de HotLoop. Bajo el HotLoop Source License Agreement 1.0, es de uso gratuito y de código disponible. Cada versión pasa a AGPL-3.0 o posterior cuatro años después de su publicación. Su sección 5 le permite integrar la biblioteca en sus propios proyectos de PLC y entregar o vender el resultado compilado, nunca la biblioteca en sí. La [página de licencia](https://hotloop.io/license/) tiene el texto.

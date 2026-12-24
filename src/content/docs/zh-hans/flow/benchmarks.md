@@ -34,7 +34,7 @@ hotloop-flow bench -mode engine -chain 5 -messages 200000
 | 引擎，每条消息 | 2.61 µs | 3.11 µs | 2.20 µs |
 | 引擎，每条消息分配 | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## 低成本 ARM 开发板上的结果
+## 低成本 ARM64 开发板上的结果
 
 在一块 8 GB 的低成本 ARM 开发板上测得，时钟限制在 2.0 GHz，作为 k3s 上的 Pod 运行，节点上没有其他任何东西。同一个流程，三次运行，每次都在全新的 Pod 中。
 

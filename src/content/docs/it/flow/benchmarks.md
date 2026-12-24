@@ -34,7 +34,7 @@ Misurato su un desktop x86 (24 CPU), con il binario statico nativo, tre esecuzio
 | Motore, per messaggio | 2.61 µs | 3.11 µs | 2.20 µs |
 | Motore, memoria allocata per messaggio | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Risultati su una scheda ARM economica
+## Risultati su una scheda ARM64 a basso costo
 
 Misurato su una scheda ARM economica da 8 GB, con il clock limitato a 2.0 GHz, come pod su k3s, senza nient'altro sul nodo. Lo stesso flusso, tre esecuzioni, ciascuna in un pod nuovo.
 

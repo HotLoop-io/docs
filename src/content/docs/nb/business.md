@@ -9,7 +9,7 @@ editUrl: false
 
 Kjører du HotLoop på jobb? Her er hvordan lisensen behandler det og hvordan du kommer i gang.
 
-Alle HotLoop-produkter følger HotLoop Source License Agreement 1.0: IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS og HotLoop Transmitter. HotLoop har åpen kildekode å lese, men er ikke åpen kildekode etter OSI, og kildekoden til Flow er offentlig. Hjemmebruk er gratis, og det samme gjelder bruk i skoler, ideelle organisasjoner og offentlige organer for deres egen drift. [Lisenssiden](/nb/license/) har detaljene, og den fullstendige avtalen går foran alt som står her.
+Alle HotLoop-produkter følger HotLoop Source License Agreement 1.0: IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS og HotLoop Transmitter. Under HotLoop Source License Agreement 1.0 er det gratis å bruke og har tilgjengelig kildekode. Hver versjon går over til AGPL-3.0 eller nyere fire år etter utgivelsen. Kildekoden til Flow er offentlig. Bruk hjemme er gratis, og det samme gjelder skoler, ideelle organisasjoner og offentlige organer for deres egen drift. [Lisenssiden](/nb/license/) har detaljene, og den fullstendige avtalen går foran alt som står her.
 
 ## Hva som regnes som forretningsbruk
 

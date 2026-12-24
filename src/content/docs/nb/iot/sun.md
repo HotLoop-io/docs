@@ -47,7 +47,7 @@ Under midnattssolen eller i mørketiden kan neste solnedgang eller soloppgang v�
 - **Solhøyde midt på dagen** er når solen står rett mot sør (rett mot nord, sør for ekvator) og er høyest. Det er sjelden 12:00 på klokka; på vestkanten av en tidssone om sommeren er det godt over ett.
 - **Høyden** er der solen ser ut til å stå, korrigert for refraksjon. Asimut regnes fra sann nord, ikke magnetisk.
 
-Forbeholdet om flat horisont: disse verdiene gjelder en horisont på havnivå. Et anlegg i en dal mister solen bak åsryggen før solnedgang, og HotLoop kjenner ikke åsryggen. Legg en forskyvning på utløseren.
+Soltidene er satt for en horisont på havnivå. Et anlegg i en dal mister solen bak åsryggen før solnedgang, og HotLoop kjenner ikke åsryggen. Legg en forskyvning på utløseren.
 
 ## Hvordan vi vet at det stemmer
 

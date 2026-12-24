@@ -108,4 +108,4 @@ sudo systemctl enable --now podman-auto-update.timer
 
 ## الترخيص
 
-HotLoop Edge تحت HotLoop Source License Agreement 1.0. هو مجاني ومتاح المصدر، وليس مفتوح المصدر وفق OSI. الاستخدام المنزلي والمخبري مجاني، وكذلك استخدام المدارس والمنظمات غير الربحية والجهات الحكومية لعملياتها الخاصة. راجع [صفحة الترخيص](/ar/license/) و[استخدام HotLoop في الأعمال](/ar/business/).
+HotLoop Edge تحت HotLoop Source License Agreement 1.0. بموجب HotLoop Source License Agreement 1.0، استخدامه مجاني وشيفرته المصدرية متاحة. يتحول كل إصدار إلى AGPL-3.0 أو أحدث بعد أربع سنوات من صدوره. الاستخدام المنزلي والمخبري مجاني، وكذلك استخدام المدارس والمنظمات غير الربحية والجهات الحكومية لعملياتها الخاصة. راجع [صفحة الترخيص](/ar/license/) و[استخدام HotLoop في الأعمال](/ar/business/).

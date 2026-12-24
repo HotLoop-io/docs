@@ -58,4 +58,4 @@ CODESYS Control for Linux SL 4.22.0.0 ランタイム、およびベアメタル
 
 ## ライセンス
 
-すべての HotLoop 製品と同じ HotLoop Source License Agreement 1.0 です。無料で使え、ソースは公開されていますが、OSI の定義によるオープンソースではありません。第 5 条により、ライブラリを自社の PLC プロジェクトに組み込み、コンパイル済みの成果物を納品または販売できます。ライブラリそのものは対象外です。全文は[ライセンスのページ](https://hotloop.io/license/)にあります。
+すべての HotLoop 製品と同じ HotLoop Source License Agreement 1.0 です。HotLoop Source License Agreement 1.0 の下で、無料で使え、ソースが公開されています。各バージョンはリリースの 4 年後に AGPL-3.0 以降へ移ります。第 5 条により、ライブラリを自社の PLC プロジェクトに組み込み、コンパイル済みの成果物を納品または販売できます。ライブラリそのものは対象外です。全文は[ライセンスのページ](https://hotloop.io/license/)にあります。

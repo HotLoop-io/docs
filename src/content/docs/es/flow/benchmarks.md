@@ -34,7 +34,7 @@ Medido en un equipo de escritorio x86 (24 CPU), con el binario estático nativo,
 | Motor, por mensaje | 2.61 µs | 3.11 µs | 2.20 µs |
 | Motor, memoria asignada por mensaje | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Resultados en una placa ARM económica
+## Resultados en una placa ARM64 de bajo costo
 
 Medido en una placa ARM económica de 8 GB, con el reloj limitado a 2.0 GHz, como un pod en k3s, sin nada más en el nodo. El mismo flujo, tres ejecuciones, cada una en un pod nuevo.
 

@@ -47,4 +47,4 @@ Este binario se ha ejecutado en bare metal (2026-11-17). Sus drivers de OPC UA, 
 
 ## Licencia
 
-El Relay está bajo el HotLoop Source License Agreement 1.0, como todo producto HotLoop. Es gratuito y de código disponible, no de código abierto según la OSI, y cada versión se convierte a AGPL-3.0 o posterior cuatro años después de su lanzamiento. El uso doméstico es gratuito, y también el de escuelas, organizaciones sin ánimo de lucro y organismos públicos para su propia actividad. [La página de licencia](/es/license/) tiene el texto.
+El Relay está bajo el HotLoop Source License Agreement 1.0, como todo producto HotLoop. Bajo el HotLoop Source License Agreement 1.0, es de uso gratuito y de código disponible. Cada versión pasa a AGPL-3.0 o posterior cuatro años después de su publicación. El uso doméstico es gratuito, y también el de escuelas, organizaciones sin ánimo de lucro y organismos públicos para su propia actividad. [La página de licencia](/es/license/) tiene el texto.

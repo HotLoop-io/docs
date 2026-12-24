@@ -47,7 +47,7 @@ Unter der Mitternachtssonne oder in der Polarnacht kann der nächste Sonnenunter
 - **Der Sonnenhöchststand** ist, wenn die Sonne genau im Süden steht (genau im Norden südlich des Äquators) und am höchsten. Es ist selten 12:00 Uhr auf der Uhr; am Westrand einer Zeitzone ist es im Sommer deutlich nach eins.
 - **Die Elevation** ist, wo die Sonne zu sein scheint, korrigiert um die Refraktion. Der Azimut wird von geografisch Nord gemessen, nicht von magnetisch Nord.
 
-Der Vorbehalt des flachen Horizonts: Die Werte gelten für einen Horizont auf Meereshöhe. Eine Anlage in einem Tal verliert die Sonne vor Sonnenuntergang hinter dem Kamm, und HotLoop kennt den Kamm nicht. Setzen Sie einen Versatz auf den Auslöser.
+Die Sonnenzeiten gelten für einen Horizont auf Meereshöhe. Eine Anlage in einem Tal verliert die Sonne vor Sonnenuntergang hinter dem Kamm, und HotLoop kennt den Kamm nicht. Setzen Sie einen Versatz auf den Auslöser.
 
 ## Woher wir wissen, dass es stimmt
 

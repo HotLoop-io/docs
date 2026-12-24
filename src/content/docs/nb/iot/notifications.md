@@ -80,7 +80,7 @@ Det som kommer frem:
 | Trykk | Åpner alarmlisten i HotLoop, når `HOTLOOP_PUBLIC_URL` er satt |
 | Knapp | **Kvitter**, når `HOTLOOP_PUBLIC_URL` er satt. Se "Kvitteringslenker" |
 
-### Forbeholdet for iPhone
+### Slik fungerer iPhone-varsler
 
 Android fungerer helt uten internett: ntfy-appen holder sin egen forbindelse til serveren din og får hver melding umiddelbart over Wi-Fi på anlegget.
 

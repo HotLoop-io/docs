@@ -58,4 +58,4 @@ Im Einsatz in einem Werk? [HotLoop im Unternehmen nutzen](/de/business/) behande
 
 ## Lizenz
 
-Das HotLoop Source License Agreement 1.0, wie bei jedem HotLoop-Produkt. Die Nutzung ist kostenlos und der Quellcode einsehbar, es ist keine Open Source im Sinne der OSI, und Abschnitt 5 erlaubt es Ihnen, die Bibliothek in Ihre eigenen SPS-Projekte einzubauen und das kompilierte Ergebnis auszuliefern oder zu verkaufen, nie die Bibliothek selbst. Die [Lizenzseite](https://hotloop.io/license/) hat den Text.
+Das HotLoop Source License Agreement 1.0, wie bei jedem HotLoop-Produkt. Unter dem HotLoop Source License Agreement 1.0 ist es kostenlos nutzbar und der Quellcode ist verfügbar. Jede Version wird vier Jahre nach ihrer Veröffentlichung zu AGPL-3.0 oder später. Abschnitt 5 erlaubt es Ihnen, die Bibliothek in Ihre eigenen SPS-Projekte einzubauen und das kompilierte Ergebnis auszuliefern oder zu verkaufen, nie die Bibliothek selbst. Die [Lizenzseite](https://hotloop.io/license/) hat den Text.

@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT es la base de automatización, lo bastante pequeña para una placa ARM económica. EmberNet lo empaqueta y lo despliega desde la App Store, y la documentación de EmberNet cubre ese lado.
+HotLoop IoT es la base de automatización, lo bastante pequeña para cualquier placa de bajo costo junto a una máquina. EmberNet lo empaqueta y lo despliega desde la App Store, y la documentación de EmberNet cubre ese lado.
 
 Dónde está en la documentación de EmberNet:
 

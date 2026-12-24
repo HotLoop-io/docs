@@ -116,4 +116,4 @@ Fügen Sie ein Gerät hinzu, lassen Sie seine Tags erkennen und sehen Sie zu, wi
 
 ## Lizenz
 
-HotLoop Gateway steht unter der HotLoop Source License Agreement 1.0. Es ist kostenlos nutzbar und quelloffen einsehbar, aber keine OSI-Open-Source-Software. Privat- und Laborbetrieb sind kostenlos, ebenso die Nutzung durch Schulen, gemeinnützige Organisationen und Behörden für ihren eigenen Betrieb. Siehe [die Lizenzseite](/de/license/) und [HotLoop im Unternehmen nutzen](/de/business/).
+HotLoop Gateway steht unter dem HotLoop Source License Agreement 1.0. Unter dem HotLoop Source License Agreement 1.0 ist es kostenlos nutzbar und der Quellcode ist verfügbar. Jede Version wird vier Jahre nach ihrer Veröffentlichung zu AGPL-3.0 oder später. Die Nutzung zu Hause ist kostenlos, ebenso die Nutzung durch Schulen, gemeinnützige Organisationen und Behörden für ihren eigenen Betrieb. Siehe [die Lizenzseite](/de/license/) und [HotLoop im Unternehmen nutzen](/de/business/).
