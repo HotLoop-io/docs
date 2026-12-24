@@ -1744,6 +1744,17 @@
       "release": true
     },
     {
+      "slug": "releases/hotloop-4-32-21",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.32.21 release notes",
+      "label": "4.32.21",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.32.21.md",
+      "release": true
+    },
+    {
       "slug": "releases/hotloop-4-32-3",
       "product": "releases",
       "group": "HotLoop core",
@@ -2632,6 +2643,17 @@
       "status": "released",
       "repo": "cascade",
       "source": "docs/release-notes/1.9.4.md",
+      "release": true
+    },
+    {
+      "slug": "releases/cascade-1-9-5",
+      "product": "releases",
+      "group": "HotLoop Cascade",
+      "title": "HotLoop Cascade 1.9.5 release notes",
+      "label": "1.9.5",
+      "status": "released",
+      "repo": "cascade",
+      "source": "docs/release-notes/1.9.5.md",
       "release": true
     }
   ],

@@ -3,12 +3,13 @@ title: "HotLoop 发布说明"
 description: "HotLoop core、Flow、Cascade、HotLoop for CODESYS 和 Transmitter 每个版本都发布了什么，以及下一个版本将带来什么，最新的在最前。"
 ---
 
-每个版本都有自己的页面，在发布当天写成。标有“将在下一个版本推出”的说明描述的是尚未发布的版本，所以其中的内容都不在你已安装的版本里。最新的 HotLoop core 版本是 4.32.20，最新的 Flow 版本是 2.20.1，最新的 Cascade 版本是 1.9.4。
+每个版本都有自己的页面，在发布当天写成。标有“将在下一个版本推出”的说明描述的是尚未发布的版本，所以其中的内容都不在你已安装的版本里。最新的 HotLoop core 版本是 4.32.21，最新的 Flow 版本是 2.20.1，最新的 Cascade 版本是 1.9.5。
 
 ## HotLoop core
 
 IoT、Edge、Gateway 和 Relay 从同一个标签一起发布，所以共用[一套发布说明](/zh-hans/releases/core/)。
 
+- [core 4.32.21 发布说明](/zh-hans/releases/hotloop-4-32-21/)
 - [core 4.32.20 发布说明](/zh-hans/releases/hotloop-4-32-20/)
 - [core 4.32.19 发布说明](/zh-hans/releases/hotloop-4-32-19/)
 - [core 4.32.18 发布说明](/zh-hans/releases/hotloop-4-32-18/)
@@ -123,6 +124,7 @@ IoT、Edge、Gateway 和 Relay 从同一个标签一起发布，所以共用[一
 
 ## HotLoop Cascade
 
+- [发布说明: Cascade 1.9.5](/zh-hans/releases/cascade-1-9-5/)
 - [发布说明: Cascade 1.9.4](/zh-hans/releases/cascade-1-9-4/)
 - [发布说明: Cascade 1.9.2](/zh-hans/releases/cascade-1-9-2/)
 - [发布说明: Cascade 1.8.2](/zh-hans/releases/cascade-1-8-2/)

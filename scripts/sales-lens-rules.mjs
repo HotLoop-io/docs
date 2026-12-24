@@ -1042,3 +1042,17 @@ add('iot/notifications',
 add('iot/sun',
   { sub: [ws('The flat-horizon caveat: these are for a sea-level horizon.'), 'Sun times are set for a sea-level horizon.'] },
 );
+
+// Cascade 1.9.5 notes: every sentence at 20 words or fewer, the Language Guide's reading rule. The source repo's note ships as tagged.
+add('releases/cascade-1-9-5',
+  { sub: [ws('The image keeps its data in /data, so the database, the key and the files land on the volume you gave it, with no setting to remember.'), 'The image keeps its data in /data, so your database, key and files land on your volume.'] },
+  { sub: [ws('so a named volume or a mounted folder there holds everything with no HOTLOOP_CASCADE_DATA_DIR.'), 'so a named volume or a mounted folder there holds everything.'] },
+  { sub: [ws('An install with its database or key in the old folder under the home directory keeps reading it, and HOTLOOP_CASCADE_DATA_DIR still wins when you set it.'), 'An install with data in the old home folder keeps reading it, and HOTLOOP_CASCADE_DATA_DIR wins when set.'] },
+);
+
+// Core 4.32.21 notes: plainer words so the page reads at the grade the gate holds. The tagged note in the repo is unchanged.
+add('releases/hotloop-4-32-21',
+  { sub: [ws('A PLC alarm you acknowledge after it clears now stays acknowledged, so one acknowledge is all it takes.'), 'A PLC alarm you acknowledge after it clears stays acknowledged, so one press is all it takes.'] },
+  { sub: [ws('Agent access shows Agent writes as refused whenever writes are off, so the screen matches what your agents can do.'), 'When writes are off, Agent access shows them as refused, so the screen matches what your agents can do.'] },
+  { sub: [ws('Upgrade in one command with `helm upgrade`, and every setting and reading carries over.'), 'Run one `helm upgrade`, and every setting and reading carries over.'] },
+);
