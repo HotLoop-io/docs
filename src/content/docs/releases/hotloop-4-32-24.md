@@ -7,4 +7,4 @@ sidebar:
   label: "4.32.24"
 ---
 
-4.32.24 brings the 4.32.23 release to every architecture, with the same code built for arm64 and amd64. Edge, IoT and the Relay also run on arm/v7. Everything in 4.32.23 is in it, so read [4.32.23](https://github.com/HotLoop-io/hotloop/releases/tag/v4.32.23) for what changed.
+4.32.24 brings the 4.32.23 release to every architecture, with the same code built for arm64 and amd64. Edge, IoT and the Relay also run on arm/v7. Everything in 4.32.23 is in it, so read [4.32.23](/releases/hotloop-4-32-23/) for what changed.
