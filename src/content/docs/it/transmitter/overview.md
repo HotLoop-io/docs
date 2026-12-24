@@ -58,4 +58,4 @@ La usate in uno stabilimento? [Usare HotLoop in azienda](/it/business/) spiega l
 
 ## Licenza
 
-L'HotLoop Source License Agreement 1.0, come ogni prodotto HotLoop. È gratuita da usare e con sorgente disponibile, non open source secondo l'OSI, e la sua sezione 5 permette di integrare la libreria nei propri progetti PLC e di consegnare o vendere il risultato compilato, mai la libreria stessa. La [pagina della licenza](https://hotloop.io/license/) ha il testo.
+L'HotLoop Source License Agreement 1.0, come ogni prodotto HotLoop. Sotto l'HotLoop Source License Agreement 1.0, è gratuito da usare e con sorgenti disponibili. Ogni versione passa ad AGPL-3.0 o successiva quattro anni dopo il rilascio. La sua sezione 5 permette di integrare la libreria nei propri progetti PLC e di consegnare o vendere il risultato compilato, mai la libreria stessa. La [pagina della licenza](https://hotloop.io/license/) ha il testo.

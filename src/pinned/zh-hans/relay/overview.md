@@ -45,4 +45,4 @@ Relay 已经针对真实的 Mosquitto 代理端到端运行过：一条读数穿
 
 ## 许可
 
-Relay 和每个 HotLoop 产品一样，使用 HotLoop Source License Agreement 1.0。它免费使用，源代码可查看，但不是 OSI 定义的开源，每个版本在发布四年后转为 AGPL-3.0 或更高版本。家庭使用免费，学校、非营利组织和政府机构为自身运营使用也免费。全文见[许可页面](/zh-hans/license/)。
+Relay 和每个 HotLoop 产品一样，使用 HotLoop Source License Agreement 1.0。根据 HotLoop Source License Agreement 1.0，它可免费使用且源码可用。每个版本在发布四年后转为 AGPL-3.0 或更高版本。家庭使用免费，学校、非营利组织和政府机构为自身运营使用也免费。全文见[许可页面](/zh-hans/license/)。

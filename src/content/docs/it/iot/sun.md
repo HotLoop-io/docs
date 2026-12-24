@@ -47,7 +47,7 @@ Sotto il sole di mezzanotte o nella notte polare, il prossimo tramonto o la pros
 - **Il mezzogiorno solare** è quando il sole è esattamente a sud (a nord, a sud dell'equatore) e più alto. Raramente sono le 12:00 dell'orologio; sul bordo occidentale di un fuso orario in estate è ben dopo l'una.
 - **L'elevazione** è dove appare il sole, corretta per la rifrazione. L'azimut è misurato dal nord vero, non da quello magnetico.
 
-L'avvertenza dell'orizzonte piatto: questi valori valgono per un orizzonte a livello del mare. Un impianto in una valle perde il sole dietro la cresta prima del tramonto, e HotLoop non conosce la cresta. Mettete uno scostamento sul trigger.
+Gli orari del sole sono calcolati per un orizzonte a livello del mare. Un impianto in una valle perde il sole dietro la cresta prima del tramonto, e HotLoop non conosce la cresta. Mettete uno scostamento sul trigger.
 
 ## Come sappiamo che è giusto
 

@@ -75,4 +75,4 @@ Running it at a plant? [Using HotLoop in a business](/business/) covers licensin
 
 ## License
 
-The HotLoop Source License Agreement 1.0, the same as every HotLoop product. It is free to use and source-available, not OSI open source, and its section 5 lets you build the library into your own PLC projects and deliver or sell the compiled result, never the library itself. The [license page](https://hotloop.io/license/) has the text.
+The HotLoop Source License Agreement 1.0, the same as every HotLoop product. Under the HotLoop Source License Agreement 1.0, it is free to use and source available. Each version converts to AGPL-3.0 or later four years after its release. Its section 5 lets you build the library into your own PLC projects and deliver or sell the compiled result, never the library itself. The [license page](https://hotloop.io/license/) has the text.

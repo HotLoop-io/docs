@@ -34,7 +34,7 @@ Gemessen auf einem x86-Desktop (24 CPUs) mit dem nativen statischen Binary, je d
 | Engine, pro Nachricht | 2.61 µs | 3.11 µs | 2.20 µs |
 | Engine, zugewiesener Speicher pro Nachricht | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Ergebnisse auf einem günstigen ARM-Board
+## Ergebnisse auf einem günstigen ARM64-Board
 
 Gemessen auf einem günstigen ARM-Board mit 8 GB, Takt auf 2.0 GHz begrenzt, als Pod auf k3s, ohne sonst etwas auf dem Knoten. Derselbe Flow, drei Läufe, jeder in einem frischen Pod.
 

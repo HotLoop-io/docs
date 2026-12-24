@@ -58,4 +58,4 @@ Dùng ở nhà máy? [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói v�
 
 ## Giấy phép
 
-HotLoop Source License Agreement 1.0, giống mọi sản phẩm HotLoop. Miễn phí sử dụng và mở mã nguồn để xem, không phải mã nguồn mở theo OSI, và mục 5 cho phép bạn tích hợp thư viện vào dự án PLC của riêng mình rồi giao hoặc bán kết quả đã biên dịch, không bao giờ là chính thư viện. [Trang giấy phép](https://hotloop.io/license/) có toàn văn.
+HotLoop Source License Agreement 1.0, giống mọi sản phẩm HotLoop. Theo HotLoop Source License Agreement 1.0, nó miễn phí để dùng và có mã nguồn sẵn có. Mỗi phiên bản chuyển sang AGPL-3.0 trở lên bốn năm sau khi phát hành. Mục 5 cho phép bạn tích hợp thư viện vào dự án PLC của riêng mình rồi giao hoặc bán kết quả đã biên dịch, không bao giờ là chính thư viện. [Trang giấy phép](https://hotloop.io/license/) có toàn văn.

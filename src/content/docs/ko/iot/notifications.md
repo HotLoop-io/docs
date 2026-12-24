@@ -80,7 +80,7 @@ URL은 서버만 가리킵니다. 토픽은 URL이 아니라 별도 설정에 �
 | 탭 | `HOTLOOP_PUBLIC_URL`이 설정되어 있으면 HotLoop 알람 목록을 엽니다 |
 | 버튼 | `HOTLOOP_PUBLIC_URL`이 설정되어 있으면 **확인**. "확인 링크"를 참고하십시오 |
 
-### iPhone 관련 주의
+### iPhone 알림이 작동하는 방식
 
 Android는 인터넷 없이도 동작합니다. ntfy 앱이 서버와 자체 연결을 유지하며 플랜트 Wi-Fi로 모든 메시지를 즉시 받습니다.
 

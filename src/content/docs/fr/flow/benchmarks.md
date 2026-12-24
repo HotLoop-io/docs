@@ -34,7 +34,7 @@ Mesuré sur un poste de bureau x86 (24 CPU), avec le binaire statique natif, tro
 | Moteur, par message | 2.61 µs | 3.11 µs | 2.20 µs |
 | Moteur, mémoire allouée par message | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Résultats sur une carte ARM économique
+## Résultats sur une carte ARM64 à bas coût
 
 Mesuré sur une carte ARM économique de 8 Go, avec son horloge plafonnée à 2.0 GHz, comme un pod sur k3s, sans rien d'autre sur le nœud. Le même flux, trois exécutions, chacune dans un pod neuf.
 

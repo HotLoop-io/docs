@@ -47,7 +47,7 @@ Dưới mặt trời nửa đêm hay trong đêm địa cực, lần mặt trờ
 - **Buổi trưa mặt trời** là lúc mặt trời đúng hướng nam (đúng hướng bắc, ở phía nam xích đạo) và ở điểm cao nhất. Hiếm khi đó là 12:00 trên đồng hồ; ở rìa phía tây của một múi giờ vào mùa hè, nó muộn hơn một giờ chiều khá nhiều.
 - **Độ cao** là chỗ mặt trời trông thấy, đã hiệu chỉnh khúc xạ. Phương vị tính từ hướng bắc thật, không phải bắc từ.
 
-Lưu ý về đường chân trời phẳng: các giá trị này dành cho đường chân trời ngang mực nước biển. Một nhà máy trong thung lũng mất mặt trời sau sườn núi trước lúc lặn, và HotLoop không biết về sườn núi. Hãy đặt một độ lệch cho trigger.
+Giờ mặt trời được đặt theo đường chân trời ngang mực nước biển. Một nhà máy trong thung lũng mất mặt trời sau sườn núi trước lúc lặn, và HotLoop không biết về sườn núi. Hãy đặt một độ lệch cho trigger.
 
 ## Làm sao chúng tôi biết là đúng
 

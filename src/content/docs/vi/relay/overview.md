@@ -47,4 +47,4 @@ Dùng nó ở nhà máy? [Dùng HotLoop trong doanh nghiệp](/vi/business/) nó
 
 ## Giấy phép
 
-Relay theo HotLoop Source License Agreement 1.0, như mọi sản phẩm HotLoop. Nó miễn phí và có mã nguồn để xem, không phải mã nguồn mở theo OSI, và mỗi phiên bản chuyển sang AGPL-3.0 hoặc mới hơn bốn năm sau khi phát hành. Dùng tại nhà là miễn phí, cũng như việc trường học, tổ chức phi lợi nhuận và cơ quan nhà nước dùng cho hoạt động của chính họ. [Trang giấy phép](/vi/license/) có nội dung đầy đủ.
+Relay theo HotLoop Source License Agreement 1.0, như mọi sản phẩm HotLoop. Theo HotLoop Source License Agreement 1.0, nó miễn phí để dùng và có mã nguồn sẵn có. Mỗi phiên bản chuyển sang AGPL-3.0 trở lên bốn năm sau khi phát hành. Dùng tại nhà là miễn phí, cũng như việc trường học, tổ chức phi lợi nhuận và cơ quan nhà nước dùng cho hoạt động của chính họ. [Trang giấy phép](/vi/license/) có nội dung đầy đủ.

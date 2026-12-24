@@ -80,7 +80,7 @@ Ce qui arrive :
 | Toucher | Ouvre la liste d'alarmes de HotLoop, quand `HOTLOOP_PUBLIC_URL` est définie |
 | Bouton | **Acquitter**, quand `HOTLOOP_PUBLIC_URL` est définie. Voir « Liens d'acquittement » |
 
-### La réserve pour iPhone
+### Comment fonctionnent les alertes sur iPhone
 
 Android fonctionne sans aucun internet : l'application ntfy garde sa propre connexion avec votre serveur et reçoit chaque message instantanément par le Wi-Fi de l'usine.
 

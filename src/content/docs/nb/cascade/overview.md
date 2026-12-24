@@ -5,7 +5,7 @@ description: "Arbeidsflyter som får anlegget til å snakke med alt annet, med s
 
 Cascade får anlegget til å snakke med alt annet. En alarm, en webhook, en tidsplan, en ny rad eller en MQTT-byge blir til en pakke med elementer, og elementene går gjennom trinn som kaller ekte systemer med ekte legitimasjon. Hvis et API er nede eller maskinen starter på nytt midtveis, blir jobben likevel ferdig, fordi hvert trinn har et sjekkpunkt og et nytt forsøk er en rad i databasen.
 
-Det er én statisk Go-binærfil. SQLite på en rimelig ARM-boks, eller Postgres med så mange workere du vil på k3s. Postgres er også køen, så det er ingen Redis å passe på i et anleggs-cluster.
+Det er én statisk Go-binærfil. SQLite på en rimelig boks, eller Postgres med så mange workere du vil på k3s. Postgres er også køen, så det er ingen Redis å passe på i et anleggs-cluster.
 
 ## Hva den ikke gjør
 

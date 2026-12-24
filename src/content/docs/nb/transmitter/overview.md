@@ -58,4 +58,4 @@ Bruker du det på et anlegg? [Bruke HotLoop i en bedrift](/nb/business/) forklar
 
 ## Lisens
 
-HotLoop Source License Agreement 1.0, som for alle HotLoop-produkter. Det er gratis å bruke og har tilgjengelig kildekode, ikke åpen kildekode etter OSI, og seksjon 5 lar deg bygge biblioteket inn i dine egne PLS-prosjekter og levere eller selge det kompilerte resultatet, aldri selve biblioteket. [Lisenssiden](https://hotloop.io/license/) har teksten.
+HotLoop Source License Agreement 1.0, som for alle HotLoop-produkter. Under HotLoop Source License Agreement 1.0 er det gratis å bruke og har tilgjengelig kildekode. Hver versjon går over til AGPL-3.0 eller nyere fire år etter utgivelsen. Seksjon 5 lar deg bygge biblioteket inn i dine egne PLS-prosjekter og levere eller selge det kompilerte resultatet, aldri selve biblioteket. [Lisenssiden](https://hotloop.io/license/) har teksten.

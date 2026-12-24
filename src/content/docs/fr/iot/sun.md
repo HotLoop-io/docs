@@ -47,7 +47,7 @@ Sous le soleil de minuit ou dans la nuit polaire, le prochain coucher ou lever p
 - **Le midi solaire** est le moment où le soleil est plein sud (plein nord, au sud de l'équateur) et au plus haut. Il est rarement 12:00 à l'horloge ; en été, sur le bord ouest d'un fuseau horaire, il est bien plus d'une heure.
 - **L'élévation** est l'endroit où le soleil semble être, corrigée de la réfraction. L'azimut se mesure depuis le nord vrai, pas le nord magnétique.
 
-La réserve de l'horizon plat : ces valeurs valent pour un horizon au niveau de la mer. Une usine dans une vallée perd le soleil derrière la crête avant le coucher, et HotLoop ne connaît pas la crête. Mettez un décalage sur le déclencheur.
+Les heures du soleil sont calculées pour un horizon au niveau de la mer. Une usine dans une vallée perd le soleil derrière la crête avant le coucher, et HotLoop ne connaît pas la crête. Mettez un décalage sur le déclencheur.
 
 ## Comment nous savons que c'est juste
 

@@ -80,7 +80,7 @@ Lo que llega:
 | Toque | Abre la lista de alarmas de HotLoop, cuando `HOTLOOP_PUBLIC_URL` está configurada |
 | Botón | **Reconocer**, cuando `HOTLOOP_PUBLIC_URL` está configurada. Consulte "Enlaces de reconocimiento" |
 
-### La advertencia del iPhone
+### Cómo funcionan las alertas del iPhone
 
 Android funciona sin internet: la app de ntfy mantiene su propia conexión con su servidor y recibe cada mensaje al instante por el Wi-Fi de la planta.
 

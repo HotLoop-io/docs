@@ -5,7 +5,7 @@ sidebar:
   label: "Trong tài liệu EmberNet"
 ---
 
-HotLoop IoT là nền tảng tự động hóa, đủ nhỏ để chạy trên bo mạch ARM giá rẻ. EmberNet đóng gói và triển khai nó từ App Store, và tài liệu EmberNet nói về phần đó.
+HotLoop IoT là nền tảng tự động hóa, đủ nhỏ để chạy trên bất kỳ bo mạch giá rẻ nào đặt cạnh máy. EmberNet đóng gói và triển khai nó từ App Store, và tài liệu EmberNet nói về phần đó.
 
 Vị trí của nó trong tài liệu EmberNet:
 

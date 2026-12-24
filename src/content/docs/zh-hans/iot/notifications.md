@@ -80,7 +80,7 @@ URL 只是服务器。主题放在它自己的设置里，绝不放进 URL：这
 | 点按 | 设置了 `HOTLOOP_PUBLIC_URL` 时，打开 HotLoop 的报警列表 |
 | 按钮 | **确认**，设置了 `HOTLOOP_PUBLIC_URL` 时出现。参见“确认链接” |
 
-### iPhone 的限制
+### iPhone 提醒的工作方式
 
 Android 完全无需互联网也能工作：ntfy 应用保持自己与您服务器的连接，通过工厂 Wi-Fi 即时收到每条消息。
 

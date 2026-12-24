@@ -47,7 +47,7 @@ Bajo el sol de medianoche o en la noche polar, el próximo atardecer o amanecer 
 - **El mediodía solar** es cuando el sol está justo al sur (justo al norte, al sur del ecuador) y en su punto más alto. Rara vez son las 12:00 del reloj; en el borde occidental de una zona horaria, en verano, es bastante después de la una.
 - **La elevación** es dónde se ve el sol, corregida por la refracción. El acimut se mide desde el norte verdadero, no el magnético.
 
-La salvedad del horizonte plano: estos valores son para un horizonte a nivel del mar. Una planta en un valle pierde el sol tras la cresta antes del atardecer, y HotLoop no conoce la cresta. Ponga un desplazamiento en el disparador.
+Los horarios del sol se calculan para un horizonte a nivel del mar. Una planta en un valle pierde el sol tras la cresta antes del atardecer, y HotLoop no conoce la cresta. Ponga un desplazamiento en el disparador.
 
 ## Cómo sabemos que es correcto
 

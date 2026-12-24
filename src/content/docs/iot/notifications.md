@@ -167,7 +167,7 @@ What arrives:
 | Tap | Opens HotLoop's alarm list, when `HOTLOOP_PUBLIC_URL` is set |
 | Button | **Acknowledge**, when `HOTLOOP_PUBLIC_URL` is set. See "Acknowledge links" |
 
-### The iPhone caveat
+### How iPhone alerts work
 
 Android works with no internet at all: the ntfy app keeps its own connection to
 your server and gets every message instantly over the plant Wi-Fi.

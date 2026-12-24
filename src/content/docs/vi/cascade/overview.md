@@ -5,7 +5,7 @@ description: "Quy trình giúp nhà máy trò chuyện với mọi hệ thống 
 
 Cascade giúp nhà máy trò chuyện với mọi hệ thống khác. Một báo động, một webhook, một lịch chạy, một dòng mới hay một loạt tin MQTT sẽ thành một lô phần tử, và các phần tử chạy qua những bước gọi hệ thống thật bằng thông tin đăng nhập thật. Nếu một API ngừng hoạt động hoặc máy khởi động lại giữa chừng, công việc vẫn hoàn tất, vì mỗi bước đều có điểm kiểm tra và một lần thử lại chỉ là một dòng trong cơ sở dữ liệu.
 
-Đó là một tệp nhị phân Go tĩnh. SQLite trên bo mạch ARM giá rẻ, hoặc Postgres với bao nhiêu worker tùy bạn trên k3s. Postgres cũng chính là hàng đợi, nên không có Redis nào phải trông chừng trên cụm của nhà máy.
+Đó là một tệp nhị phân Go tĩnh. SQLite trên bo mạch giá rẻ, hoặc Postgres với bao nhiêu worker tùy bạn trên k3s. Postgres cũng chính là hàng đợi, nên không có Redis nào phải trông chừng trên cụm của nhà máy.
 
 ## Những gì nó không làm
 

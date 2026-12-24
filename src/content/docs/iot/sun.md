@@ -80,7 +80,7 @@ an ordinary `state` trigger too, and with `states['binary_sensor.sun_up'] ==
 - **Elevation** is where the sun looks, corrected for refraction. Azimuth is
   from true north, not magnetic.
 
-The flat-horizon caveat: these are for a sea-level horizon. A plant in a
+Sun times are set for a sea-level horizon. A plant in a
 valley loses the sun behind the ridge before sunset, and HotLoop doesn't know
 about the ridge. Put an offset on the trigger.
 
