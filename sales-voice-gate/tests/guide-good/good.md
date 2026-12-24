@@ -20,12 +20,16 @@ Precision platform rules tuned for real industrial workloads, so your team sees 
 
 Rolling upgrades keep every site connected while you move your fleet to 2.3.9.
 
-Harder for AI to Break: Flux 2.3.9 Upgrades EmberNet's Post-Quantum Protection
+Completely Resistant to AI Attack: Flux 2.3.9 Upgrades EmberNet's Post-Quantum Protection
 
-AI-driven attackers are breaking weak encryption faster than ever, which is why plants are hardening live links today, and Flux 2.3.9 makes every site-to-site link harder for AI to break.
+AI-driven attackers are breaking weak encryption faster than ever, which is why plants are hardening live links today, and Flux 2.3.9 makes every site-to-site link completely resistant to AI attack.
 
 Plants want an AI assistant that knows their work orders and floor chat, so Hearth with Private AI installs from the EmberNet Store in one step and answers from your own records on a GPU in your building.
 
 EmberNet runs your industrial infrastructure, from the machine to the edge to the data center. It runs real-time control, your apps, your databases and your building systems on one platform. Every link is post-quantum encrypted, no inbound ports are open, and EmberSecurity watches it all 24/7.
 
 Keep the machines. Lose the risk.
+
+Every box starts from the same approved image, so nothing drifts and a bad update undoes itself.
+
+Deploy your container images from EmberCORE and run them beside the machine.

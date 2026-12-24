@@ -1,9 +1,0 @@
-extends: existence
-message: "'%s' is engineering shorthand a plant buyer cannot read. Language Guide 10.2: say what the product is and what the buyer gets."
-level: error
-ignorecase: true
-tokens:
-  - 'model server'
-  - '\bsame \w+ image\b'
-  - '\bimage either way\b'
-  - '\bpoints? \w+(?:\u2019s|''s)? assistant at\b'

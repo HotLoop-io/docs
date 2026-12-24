@@ -39,3 +39,9 @@ Fireball Industries today released Flux 2.3.9, with post-quantum protection.
 The same Hearth image either way.
 
 ## Your SCADA keeps reading, nothing on the screen changes
+
+Time tracking that knows where the work happened.
+
+One line set up this way might be a fit for yours.
+
+The platform understands your plant.

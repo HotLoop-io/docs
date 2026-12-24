@@ -28,13 +28,13 @@ for n in sorted(n for n in hits if n.startswith("approved-") or n.startswith("gu
 rej = {f"rejected-DRAFT-SPECIAL-{k}.page.md" for k in ("4-hearth-private-ai", "5-embersecurity-arm64", "6-flux-post-quantum")}
 for n in rej:
     if n not in hits: print("FAIL rejected draft not flagged:", n); fail.append(n)
-need = {"GuideHold": 3, "GuideNegative": 3, "GuideChain": 1, "GuidePostQuantum": 1, "GuideJargon": 1}
+need = {"GuideHold": 3, "GuideNegative": 3, "GuideChain": 1, "GuidePostQuantum": 1, "GuideClarity": 1}
 total = collections.Counter()
 for n in rej: total.update(hits[n])
 for r, k in need.items():
     if total[r] < 1: print("FAIL no hit for", r); fail.append(r)
 bad = collections.Counter(hits["guide-bad-bad.page.md"])
-want = {"GuideHold": 3, "GuideNegative": 6, "GuideChain": 3, "GuidePostQuantum": 5, "GuideJargon": 3, "GuideHeading": 5}
+want = {"GuideHold": 3, "GuideNegative": 6, "GuideChain": 3, "GuidePostQuantum": 5, "GuideClarity": 6, "GuideHeading": 5}
 for r, k in want.items():
     if bad[r] < k: print("FAIL guide's own bad examples: %s hit %d times, expected at least %d" % (r, bad[r], k)); fail.append(r)
 print("guide-bad hits:", dict(bad))
