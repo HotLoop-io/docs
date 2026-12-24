@@ -5,6 +5,6 @@ sidebar:
   label: "4.32.20"
 ---
 
-Le tunnel Flux à côté de HotLoop démarre sur chaque installation, donc les alertes par texto atteignent votre système téléphonique par ce chemin. Il tourne avec les mêmes permissions et les mêmes réglages que le tunnel d'EmberNet.
+Le tunnel Flux à côté de HotLoop démarre sur chaque nœud, donc les alertes par texto atteignent votre système téléphonique par ce chemin. Il tourne avec les mêmes permissions et les mêmes réglages que le tunnel d'EmberNet.
 
 Lancez un simple `helm upgrade`, et chaque réglage et chaque mesure sont conservés.

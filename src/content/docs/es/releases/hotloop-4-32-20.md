@@ -5,6 +5,6 @@ sidebar:
   label: "4.32.20"
 ---
 
-El túnel Flux junto a HotLoop arranca en cada instalación, así que las alertas de texto llegan a tu sistema telefónico a través de él. Funciona con los mismos permisos y ajustes que el propio túnel de EmberNet.
+El túnel Flux junto a HotLoop arranca en cada nodo, así que las alertas de texto llegan a tu sistema telefónico a través de él. Funciona con los mismos permisos y ajustes que el propio túnel de EmberNet.
 
 Ejecuta un simple `helm upgrade` y cada ajuste y cada lectura se conservan.

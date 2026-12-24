@@ -5,6 +5,6 @@ sidebar:
   label: "4.32.20"
 ---
 
-Flux-tunnelen ved siden av HotLoop starter på hver installasjon, så tekstvarsler når telefonsystemet ditt gjennom den. Den kjører med de samme rettighetene og innstillingene som EmberNets egen tunnel.
+Flux-tunnelen ved siden av HotLoop starter på hver node, så tekstvarsler når telefonsystemet ditt gjennom den. Den kjører med de samme rettighetene og innstillingene som EmberNets egen tunnel.
 
 Kjør en vanlig `helm upgrade`, så følger hver innstilling og hver måling med.
