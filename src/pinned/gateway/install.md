@@ -115,4 +115,4 @@ Add a device, discover its tags, and watch them come in. [Protocols](/iot/protoc
 
 ## Licensing
 
-HotLoop Gateway is under the HotLoop Source License Agreement 1.0. It is free to use and source available under the HotLoop Source License Agreement 1.0, and each version converts to AGPL-3.0 or later four years after its release. Home use is free, and so is use by schools, nonprofits and government bodies for their own operations. See [the License page](/license/) and [Using HotLoop in a business](/business/).
+HotLoop Gateway is under the HotLoop Source License Agreement 1.0. Under the HotLoop Source License Agreement 1.0, it is free to use and source available. Each version converts to AGPL-3.0 or later four years after its release. Home use is free, and so is use by schools, nonprofits and government bodies for their own operations. See [the License page](/license/) and [Using HotLoop in a business](/business/).

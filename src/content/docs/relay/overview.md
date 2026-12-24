@@ -47,4 +47,4 @@ Running it at a plant? [Using HotLoop in a business](/business/) covers licensin
 
 ## License
 
-The Relay is under the HotLoop Source License Agreement 1.0, like every HotLoop product. It is free to use and source available under the HotLoop Source License Agreement 1.0, and each version converts to AGPL-3.0 or later four years after its release. Home use is free, and so is use by schools, nonprofits and government bodies for their own operations. [The License page](/license/) has the text.
+The Relay is under the HotLoop Source License Agreement 1.0, like every HotLoop product. Under the HotLoop Source License Agreement 1.0, it is free to use and source available. Each version converts to AGPL-3.0 or later four years after its release. Home use is free, and so is use by schools, nonprofits and government bodies for their own operations. [The License page](/license/) has the text.
