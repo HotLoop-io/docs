@@ -5,7 +5,7 @@ sidebar:
   label: "설치"
 ---
 
-HotLoop Gateway {{hotloop}}는 amd64와 arm64용 컨테이너 이미지(amd64에서 약 37MB, arm64에서 약 35MB)와 Helm 차트로 제공됩니다. 둘 다 로그인 없이 받을 수 있습니다. 4.17.0까지 사용하던 이름, 이미지 `ghcr.io/hotloop-io/hotloop`와 차트 `hotloop`를 그대로 유지하므로 이미 운영 중인 분은 아무것도 바꿀 필요가 없습니다. 이전 릴리스가 이미 실행 중인가요? 그 위에 설치하지 마세요. [업그레이드](/ko/gateway/upgrading/)에 4.17.0에서 올라가는 길(단순한 `helm upgrade`)과 4.16.0 및 4.3.1에서 단계별로 올라가는 길이 있습니다.
+HotLoop Gateway {{hotloop}}는 amd64와 arm64용 컨테이너 이미지(amd64에서 약 69MB, arm64에서 약 65MB)와 Helm 차트로 제공됩니다. 둘 다 로그인 없이 받을 수 있습니다. 4.17.0까지 사용하던 이름, 이미지 `ghcr.io/hotloop-io/hotloop`와 차트 `hotloop`를 그대로 유지하므로 이미 운영 중인 분은 아무것도 바꿀 필요가 없습니다. 이전 릴리스가 이미 실행 중인가요? 그 위에 설치하지 마세요. [업그레이드](/ko/gateway/upgrading/)에 4.17.0에서 올라가는 길(단순한 `helm upgrade`)과 4.16.0 및 4.3.1에서 단계별로 올라가는 길이 있습니다.
 
 실제로 운영하는 방법은 두 가지입니다. k3s를 포함한 모든 Kubernetes에서 쓰는 Helm 차트, 그리고 클러스터가 없는 박스에서 쓰는 Podman Quadlet(아래)입니다. Docker나 Compose 경로는 없으며, 세션과 함께 사라지는 셸에서 실행한 단순한 `podman run`은 설치가 아닙니다.
 
