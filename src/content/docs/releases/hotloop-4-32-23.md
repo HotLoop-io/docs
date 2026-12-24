@@ -7,6 +7,6 @@ sidebar:
   label: "4.32.23"
 ---
 
-Glass screens now fit what is on them, so an idle machine no longer fills the page with empty cards. Cards are as tall as their content and pack tight, so no hole opens beside a tall neighbor. An empty group or an all-off bit grid folds into one line that opens with a click. Fleet management is now on in Gateway out of the box. It listens on the Gateway's own broker, so every relay you point at it shows up with nothing to set.
+Glass screens now fit what is on them, so an idle machine no longer fills the page with empty cards. Cards are as tall as their content and pack tight, so no hole opens beside a tall neighbor. An empty group or an all-off bit grid folds into one line that opens with a click. Fleet management is now on in Gateway out of the box. It uses the Gateway's own broker, so every relay appears with nothing to set.
 
 Run one `helm upgrade`, and every setting and reading carries over.

@@ -1060,4 +1060,5 @@ add('releases/hotloop-4-32-21',
 // Core 4.32.23 notes: the upgrade line in plainer words so the page reads at the grade the gate holds.
 add('releases/hotloop-4-32-23',
   { sub: [ws('Upgrade in one command with `helm upgrade`, and every setting and reading carries over.'), 'Run one `helm upgrade`, and every setting and reading carries over.'] },
+  { sub: [ws("It listens on the Gateway's own broker, so every relay you point at it shows up with nothing to set."), "It uses the Gateway's own broker, so every relay appears with nothing to set."] },
 );
