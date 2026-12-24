@@ -7,6 +7,6 @@ sidebar:
   label: "4.32.23"
 ---
 
-Glass screens now fit what is on them, so an idle machine no longer fills the page with empty cards. Cards are as tall as their content and pack tight, so no hole opens beside a tall neighbor. An empty group or an all-off bit grid folds into one line that opens with a click. Fleet management is now on in Gateway out of the box. It uses the Gateway's own broker, so every relay appears with nothing to set.
+Glass screens now fit what is on them, so an idle machine no longer fills the page with empty cards. Cards are as tall as their content and pack tight, so no hole opens beside a tall neighbor. An empty group or an all-off bit grid folds into one line that opens with a click. Fleet management is now on in Gateway out of the box. It uses the Gateway's own broker, so every relay appears with nothing to set. An import reads Tag bindings and braced tags in expressions, so screens from a gateway backup show live values. With one-based addressing on, 40021 reads register 20, so the numbers in your drawings work as written.
 
 Run one `helm upgrade`, and every setting and reading carries over.

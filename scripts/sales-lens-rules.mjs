@@ -1060,5 +1060,11 @@ add('releases/hotloop-4-32-21',
 // Core 4.32.23 notes: the upgrade line in plainer words so the page reads at the grade the gate holds.
 add('releases/hotloop-4-32-23',
   { sub: [ws('Upgrade in one command with `helm upgrade`, and every setting and reading carries over.'), 'Run one `helm upgrade`, and every setting and reading carries over.'] },
-  { sub: [ws("It listens on the Gateway's own broker, so every relay you point at it shows up with nothing to set."), "It uses the Gateway's own broker, so every relay appears with nothing to set."] },
+  { sub: [ws("It listens on the Gateway's own broker, so every relay you point at it shows up with nothing to set."), "It uses the Gateway's own broker, so every relay appears with nothing to set. An import reads Tag bindings and braced tags in expressions, so screens from a gateway backup show live values. With one-based addressing on, 40021 reads register 20, so the numbers in your drawings work as written."] },
+);
+
+// Core 4.32.24: the multi-arch build says it brings 4.32.23 to every architecture, in sentences of 20 words or fewer.
+add('releases/hotloop-4-32-24',
+  { sub: [ws('4.32.24 is the multi-arch build of 4.32.23: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64.'), '4.32.24 brings the 4.32.23 release to every architecture, with the same code on arm64 and amd64. Edge, IoT and the Relay also run on arm/v7.'] },
+  { sub: [/\[4\.32\.23\]\(https:\/\/github\.com\/HotLoop-io\/hotloop\/releases\/tag\/v4\.32\.23\)/g, '[4.32.23](/releases/hotloop-4-32-23/)'] },
 );
