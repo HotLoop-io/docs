@@ -82,7 +82,7 @@ So a smaller product answers for what it doesn't have instead of pretending:
 ## Which one
 
 - **A low-cost box, smart plugs, a few sensors, an MQTT broker full of Tasmota and
-  Zigbee2MQTT, or one PLC on a bench:** IoT. It's the smallest image (about 29
+  Zigbee2MQTT, or one PLC on a bench:** IoT. It's the smallest image (about 58
   MB on arm) and plain PostgreSQL's image is a sixth of TimescaleDB's, which on
   an SD card is the number that matters.
 - **A box bolted next to a line, feeding SCADA over OPC UA, or publishing
@@ -95,14 +95,14 @@ So a smaller product answers for what it doesn't have instead of pretending:
 ## Sizes
 
 The image is the binary plus
-about 3 MB of base.
+about 4 MB of base.
 
 | <span class="sr-only">Details</span> | amd64 image / binary | arm64 image / binary | arm/v7 image / binary |
 |---|---|---|---|
-| IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
-| Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
-| Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | not built |
-| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| IoT | 62.5 / 58.8 MB | 58.2 / 54.5 MB | 58.3 / 54.7 MB |
+| Edge | 68.3 / 64.6 MB | 63.8 / 60.2 MB | 63.9 / 60.2 MB |
+| Gateway | 69.4 / 65.7 MB | 64.9 / 61.2 MB | not built |
+| Relay | 20.0 / 16.6 MB | 18.7 / 15.3 MB | 19.0 / 15.6 MB |
 
 Those are on disk. Running with no devices, HotLoop sits around 10 MB of RSS and PostgreSQL around 12 MB, and that's the floor, not the number: what a product uses with devices polling depends on the devices.
 

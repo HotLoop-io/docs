@@ -69,7 +69,7 @@ I stdio-modus går all logging til stderr. Alt som skrives til stdout ville øde
 
 ## Verktøy
 
-Det er hundre og åttifire: tjuesju som leser anlegget og kommanderer det, syttifem som endrer konfigurasjonen ([nedenfor](#endre-konfigurasjon)), trettini lesinger og prøvekjøringer som hører til ([nedenfor](#lesinger-og-prøvekjøringer)) og førtitre for administrasjon ([nedenfor](#administrasjon)).
+Det er hundre og åttisju: tjuesju som leser anlegget og kommanderer det, syttifem som endrer konfigurasjonen ([nedenfor](#endre-konfigurasjon)), førtito lesinger og prøvekjøringer som hører til ([nedenfor](#lesinger-og-prøvekjøringer)) og førtitre for administrasjon ([nedenfor](#administrasjon)).
 
 | Verktøy | Gjør |
 |---|---|

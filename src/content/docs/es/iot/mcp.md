@@ -69,7 +69,7 @@ En modo stdio todo el registro va a stderr. Cualquier cosa escrita en stdout cor
 
 ## Herramientas
 
-Ciento ochenta y cuatro: veintisiete que leen la planta y la ordenan, setenta y cinco que cambian su configuración ([más abajo](#cambiar-la-configuración)), treinta y nueve lecturas y simulaciones que las acompañan ([más abajo](#lecturas-y-simulaciones)) y cuarenta y tres de administración ([más abajo](#administración)).
+Ciento ochenta y siete: veintisiete que leen la planta y la ordenan, setenta y cinco que cambian su configuración ([más abajo](#cambiar-la-configuración)), cuarenta y dos lecturas y simulaciones que las acompañan ([más abajo](#lecturas-y-simulaciones)) y cuarenta y tres de administración ([más abajo](#administración)).
 
 | Herramienta | Qué hace |
 |---|---|

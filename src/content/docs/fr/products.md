@@ -55,21 +55,21 @@ Un produit plus petit répond donc de ce qu'il n'a pas, au lieu de faire semblan
 
 ## Lequel choisir
 
-- **Une carte ARM économique, des prises connectées, quelques capteurs, un broker MQTT plein de Tasmota et de Zigbee2MQTT, ou un automate sur un établi :** IoT. C'est la plus petite image (environ 29 Mo sur arm) et l'image de PostgreSQL classique fait un sixième de celle de TimescaleDB, ce qui, sur une carte SD, est le chiffre qui compte.
+- **Une carte ARM économique, des prises connectées, quelques capteurs, un broker MQTT plein de Tasmota et de Zigbee2MQTT, ou un automate sur un établi :** IoT. C'est la plus petite image (environ 58 Mo sur arm) et l'image de PostgreSQL classique fait un sixième de celle de TimescaleDB, ce qui, sur une carte SD, est le chiffre qui compte.
 - **Un boîtier fixé à côté d'une ligne, qui alimente un SCADA en OPC UA ou publie vers le haut en Sparkplug et encaisse la perte de la liaison montante :** Edge.
 - **Le site : toutes les lignes, des rapports envoyés par courriel selon un planning, des edge relays qui remontent leurs données, plus d'un site sur un seul écran :** Gateway.
 - **Un boîtier qui doit seulement interroger et transmettre, sans base de données à surveiller :** Relay. Voir la [référence Relay](/fr/relay/reference/).
 
 ## Tailles
 
-L'image, c'est le binaire plus environ 3 Mo de base.
+L'image, c'est le binaire plus environ 4 Mo de base.
 
 | <span class="sr-only">Détails</span> | image / binaire amd64 | image / binaire arm64 | image / binaire arm/v7 |
 |---|---|---|---|
-| IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
-| Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
-| Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | non compilé |
-| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| IoT | 62.5 / 58.8 MB | 58.2 / 54.5 MB | 58.3 / 54.7 MB |
+| Edge | 68.3 / 64.6 MB | 63.8 / 60.2 MB | 63.9 / 60.2 MB |
+| Gateway | 69.4 / 65.7 MB | 64.9 / 61.2 MB | non compilé |
+| Relay | 20.0 / 16.6 MB | 18.7 / 15.3 MB | 19.0 / 15.6 MB |
 
 Ce sont les tailles sur disque. Sans aucun appareil, HotLoop occupe environ 10 Mo de RSS et PostgreSQL environ 12 Mo, et c'est le plancher, pas le chiffre réel : ce qu'un produit consomme avec des appareils interrogés dépend de ces appareils.
 

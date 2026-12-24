@@ -5,7 +5,7 @@ sidebar:
   label: "Installazione"
 ---
 
-HotLoop Gateway {{hotloop}} viene distribuito come immagine di container per amd64 e arm64, di circa 37 MB su amd64 e 35 MB su arm64, più un chart Helm. Entrambi si scaricano senza accesso. Mantiene i nomi con cui è uscito fino alla 4.17.0, immagine `ghcr.io/hotloop-io/hotloop` e chart `hotloop`, così chi lo usa non deve cambiare nulla. Avete già in funzione una versione precedente? Non installate sopra. [Aggiornamento](/it/gateway/upgrading/) descrive il percorso dalla 4.17.0, un semplice `helm upgrade`, e i percorsi dalla 4.16.0 e dalla 4.3.1, che procedono a tappe.
+HotLoop Gateway {{hotloop}} viene distribuito come immagine di container per amd64 e arm64, di circa 69 MB su amd64 e 65 MB su arm64, più un chart Helm. Entrambi si scaricano senza accesso. Mantiene i nomi con cui è uscito fino alla 4.17.0, immagine `ghcr.io/hotloop-io/hotloop` e chart `hotloop`, così chi lo usa non deve cambiare nulla. Avete già in funzione una versione precedente? Non installate sopra. [Aggiornamento](/it/gateway/upgrading/) descrive il percorso dalla 4.17.0, un semplice `helm upgrade`, e i percorsi dalla 4.16.0 e dalla 4.3.1, che procedono a tappe.
 
 Due modi per usarlo davvero: il chart Helm su qualsiasi Kubernetes, k3s compreso, e Podman Quadlet su una macchina fuori da un cluster, più sotto. Non c'è un percorso con Docker o Compose, e un semplice `podman run` lanciato da una shell che muore con la sessione non è un'installazione.
 

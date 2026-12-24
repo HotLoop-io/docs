@@ -5,10 +5,11 @@ sidebar:
   label: "جميع إصدارات core"
 ---
 
-HotLoop IoT وEdge وGateway وRelay قاعدة شيفرة واحدة وتصدر معًا من وسم واحد، لذا توجد مجموعة واحدة من ملاحظات الإصدار للأربعة، وهي هذه. الأحدث هو 4.32.19. الملاحظات نفسها على [hotloop.io](https://hotloop.io/releases/core/)، مع تاريخ صدور كل منها. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلها ملاحظاتها الخاصة في [فهرس ملاحظات الإصدار](/ar/releases/).
+HotLoop IoT وEdge وGateway وRelay قاعدة شيفرة واحدة وتصدر معًا من وسم واحد، لذا توجد مجموعة واحدة من ملاحظات الإصدار للأربعة، وهي هذه. الأحدث هو 4.32.20. الملاحظات نفسها على [hotloop.io](https://hotloop.io/releases/core/)، مع تاريخ صدور كل منها. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلها ملاحظاتها الخاصة في [فهرس ملاحظات الإصدار](/ar/releases/).
 
 لكل إصدار صفحته الخاصة، كُتبت يوم صدوره. الملاحظة المعلَّمة بعبارة "قادم في الإصدار التالي" تصف إصدارًا لم يصدر بعد، فلا شيء فيها موجود في ما ثبّتَّه.
 
+- [ملاحظات الإصدار: HotLoop core 4.32.20](/ar/releases/hotloop-4-32-20/)
 - [ملاحظات الإصدار: HotLoop core 4.32.19](/ar/releases/hotloop-4-32-19/)
 - [ملاحظات الإصدار: HotLoop core 4.32.18](/ar/releases/hotloop-4-32-18/)
 - [ملاحظات الإصدار: HotLoop core 4.32.17](/ar/releases/hotloop-4-32-17/)

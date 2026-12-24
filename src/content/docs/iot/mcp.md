@@ -111,7 +111,7 @@ corrupt the protocol stream.
 
 ## Tools
 
-One hundred and eighty-four of them: twenty-seven that read the plant and command it, seventy-five that change its configuration ([below](#changing-configuration)), thirty-nine reads and dry runs that go with them ([below](#reads-and-dry-runs)) and forty-three for administration ([below](#administration)).
+One hundred and eighty-seven of them: twenty-seven that read the plant and command it, seventy-five that change its configuration ([below](#changing-configuration)), forty-two reads and dry runs that go with them ([below](#reads-and-dry-runs)) and forty-three for administration ([below](#administration)).
 
 | Tool | Does |
 |---|---|

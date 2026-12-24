@@ -71,7 +71,7 @@ New in 4.17.0, and not in 4.16.0:
 
 HotLoop is one codebase shipped as four products, all released together from one tag: IoT, Edge, the Gateway, and the Relay. The Gateway is the top of it: everything in IoT and Edge, plus fleet management, multi-site roll-ups, and scheduled reports. Features split the products. Protocols never will: every product speaks every protocol we have, so nobody has to buy up a tier to read the PLC on their bench. [The lineup](/products/) has what each one carries.
 
-All four are installable today, all {{hotloop}}. The relay is its own image and chart, about 15 MB against the Gateway's 37, with no database and no UI. The Gateway's Fleet management tracks and commands every registered relay over the API and MCP (`/api/fleet`). There is no Fleet screen in the Gateway's UI.
+All four are installable today, all {{hotloop}}. The relay is its own image and chart, about 20 MB against the Gateway's 69, with no database and no UI. The Gateway's Fleet management tracks and commands every registered relay over the API and MCP (`/api/fleet`). There is no Fleet screen in the Gateway's UI.
 
 Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
 

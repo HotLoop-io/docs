@@ -72,7 +72,7 @@ Mới trong 4.17.0, không có trong 4.16.0:
 
 HotLoop là một mã nguồn được giao thành bốn sản phẩm, tất cả phát hành cùng nhau từ một tag: IoT, Edge, Gateway và Relay. Gateway là đỉnh của dòng này: mọi thứ trong IoT và Edge, cộng với quản lý đội thiết bị, tổng hợp nhiều địa điểm và báo cáo theo lịch. Tính năng phân chia các sản phẩm. Giao thức thì không bao giờ: mọi sản phẩm nói mọi giao thức chúng tôi có, để không ai phải mua bậc cao hơn chỉ để đọc PLC trên bàn thử của mình. [Dòng sản phẩm](/vi/products/) cho biết mỗi sản phẩm có gì.
 
-Cả bốn đều cài đặt được ngay hôm nay, tất cả là 4.27.1. Relay có image và chart riêng, khoảng 15 MB so với 37 MB của Gateway, không có cơ sở dữ liệu và không có giao diện. Phần quản lý đội thiết bị của Gateway theo dõi và ra lệnh cho mọi relay đã đăng ký qua API và MCP (`/api/fleet`). Giao diện của Gateway không có màn hình Đội thiết bị.
+Cả bốn đều cài đặt được ngay hôm nay, tất cả là 4.27.1. Relay có image và chart riêng, khoảng 20 MB so với 69 MB của Gateway, không có cơ sở dữ liệu và không có giao diện. Phần quản lý đội thiết bị của Gateway theo dõi và ra lệnh cho mọi relay đã đăng ký qua API và MCP (`/api/fleet`). Giao diện của Gateway không có màn hình Đội thiết bị.
 
 Dùng ở nhà máy? [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.
 

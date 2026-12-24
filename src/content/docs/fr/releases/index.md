@@ -3,12 +3,13 @@ title: "Notes de version"
 description: "Ce qu'a apporté chaque version de HotLoop core, Flow, Cascade, HotLoop for CODESYS et Transmitter, et ce qui suit, la plus récente d'abord."
 ---
 
-Chaque version a sa propre page, écrite le jour de sa sortie. Une note marquée « arrive dans la prochaine version » décrit une version qui n'est pas encore sortie : rien de ce qu'elle dit n'est dans ce que vous avez installé. La dernière version de HotLoop core est la 4.32.19, la dernière de Flow est la 2.20.1 et la dernière de Cascade est la 1.9.4.
+Chaque version a sa propre page, écrite le jour de sa sortie. Une note marquée « arrive dans la prochaine version » décrit une version qui n'est pas encore sortie : rien de ce qu'elle dit n'est dans ce que vous avez installé. La dernière version de HotLoop core est la 4.32.20, la dernière de Flow est la 2.20.1 et la dernière de Cascade est la 1.9.4.
 
 ## HotLoop core
 
 IoT, Edge, Gateway et Relay sortent ensemble d'une même étiquette, ils partagent donc [un seul jeu de notes de version](/fr/releases/core/).
 
+- [Notes de version: HotLoop core 4.32.20](/fr/releases/hotloop-4-32-20/)
 - [Notes de version: HotLoop core 4.32.19](/fr/releases/hotloop-4-32-19/)
 - [Notes de version: HotLoop core 4.32.18](/fr/releases/hotloop-4-32-18/)
 - [Notes de version: HotLoop core 4.32.17](/fr/releases/hotloop-4-32-17/)

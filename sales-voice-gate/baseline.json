@@ -920,6 +920,9 @@
     "SentenceLength": 3,
     "GuideChain": 1
   },
+  "releases/hotloop-4-32-20": {
+    "Grade": 1
+  },
   "releases/hotloop-4-32-3": {
     "SentenceLength": 1
   },

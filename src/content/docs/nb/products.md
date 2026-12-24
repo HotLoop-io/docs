@@ -55,21 +55,21 @@ Derfor svarer et mindre produkt for det det ikke har, i stedet for å late som:
 
 ## Hvilket produkt
 
-- **En ARM-boks, smarte stikkontakter, noen få sensorer, en MQTT-broker full av Tasmota og Zigbee2MQTT, eller én PLS på en arbeidsbenk:** IoT. Det er det minste imaget (omtrent 29 MB på arm), og imaget til vanlig PostgreSQL er en sjettedel av TimescaleDBs, som på et SD-kort er tallet som teller.
+- **En ARM-boks, smarte stikkontakter, noen få sensorer, en MQTT-broker full av Tasmota og Zigbee2MQTT, eller én PLS på en arbeidsbenk:** IoT. Det er det minste imaget (omtrent 58 MB på arm), og imaget til vanlig PostgreSQL er en sjettedel av TimescaleDBs, som på et SD-kort er tallet som teller.
 - **En boks skrudd fast ved siden av en linje, som mater et SCADA over OPC UA eller publiserer oppover over Sparkplug og tåler at forbindelsen oppover faller ut:** Edge.
 - **Lokasjonen: alle linjer, rapporter sendt på e-post etter plan, edge relays som rapporterer inn, mer enn én lokasjon på én skjerm:** Gateway.
 - **En boks som bare skal hente og videresende, uten database å passe på:** Relay. Se [Relay-referansen](/nb/relay/reference/).
 
 ## Størrelser
 
-Imaget er binærfilen pluss omtrent 3 MB base.
+Imaget er binærfilen pluss omtrent 4 MB base.
 
 | <span class="sr-only">Detaljer</span> | image / binærfil amd64 | image / binærfil arm64 | image / binærfil arm/v7 |
 |---|---|---|---|
-| IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
-| Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
-| Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | ikke bygget |
-| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| IoT | 62.5 / 58.8 MB | 58.2 / 54.5 MB | 58.3 / 54.7 MB |
+| Edge | 68.3 / 64.6 MB | 63.8 / 60.2 MB | 63.9 / 60.2 MB |
+| Gateway | 69.4 / 65.7 MB | 64.9 / 61.2 MB | ikke bygget |
+| Relay | 20.0 / 16.6 MB | 18.7 / 15.3 MB | 19.0 / 15.6 MB |
 
 Dette er størrelsen på disk. Uten enheter ligger HotLoop på rundt 10 MB RSS og PostgreSQL på rundt 12 MB, og det er bunnen, ikke tallet i drift: hva et produkt bruker med enheter som poller, avhenger av enhetene.
 

@@ -69,7 +69,7 @@ Im stdio-Modus geht die gesamte Protokollierung nach stderr. Alles, was auf stdo
 
 ## Tools
 
-Einhundertvierundachtzig davon: siebenundzwanzig, die die Anlage lesen und steuern, fünfundsiebzig, die ihre Konfiguration ändern ([unten](#konfiguration-ändern)), neununddreißig Lese- und Probelauf-Tools dazu ([unten](#lesevorgänge-und-probeläufe)) und dreiundvierzig für die Administration ([unten](#administration)).
+Einhundertsiebenundachtzig davon: siebenundzwanzig, die die Anlage lesen und steuern, fünfundsiebzig, die ihre Konfiguration ändern ([unten](#konfiguration-ändern)), zweiundvierzig Lese- und Probelauf-Tools dazu ([unten](#lesevorgänge-und-probeläufe)) und dreiundvierzig für die Administration ([unten](#administration)).
 
 | Werkzeug | Tut |
 |---|---|
