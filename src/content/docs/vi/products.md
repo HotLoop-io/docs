@@ -55,21 +55,21 @@ Vì vậy một sản phẩm nhỏ hơn trả lời thẳng về những gì nó
 
 ## Chọn sản phẩm nào
 
-- **Một bo mạch, ổ cắm thông minh, vài cảm biến, một broker MQTT đầy Tasmota và Zigbee2MQTT, hoặc một PLC trên bàn thử:** IoT. Đây là image nhỏ nhất (khoảng 29 MB trên arm) và image PostgreSQL thường chỉ bằng một phần sáu image TimescaleDB, mà trên thẻ SD thì đó là con số quan trọng.
+- **Một bo mạch, ổ cắm thông minh, vài cảm biến, một broker MQTT đầy Tasmota và Zigbee2MQTT, hoặc một PLC trên bàn thử:** IoT. Đây là image nhỏ nhất (khoảng 58 MB trên arm) và image PostgreSQL thường chỉ bằng một phần sáu image TimescaleDB, mà trên thẻ SD thì đó là con số quan trọng.
 - **Một hộp bắt vít cạnh một dây chuyền, cấp dữ liệu cho SCADA qua OPC UA hoặc xuất bản lên trên qua Sparkplug và chịu được lúc đường lên trên bị đứt:** Edge.
 - **Địa điểm: mọi dây chuyền, báo cáo gửi email theo lịch, các edge relay báo về, nhiều hơn một địa điểm trên một màn hình:** Gateway.
 - **Một hộp chỉ cần thăm dò và chuyển tiếp, không có cơ sở dữ liệu phải chăm:** Relay. Xem [tài liệu tham chiếu Relay](/vi/relay/reference/).
 
 ## Kích thước
 
-Image là tệp nhị phân cộng khoảng 3 MB cơ sở.
+Image là tệp nhị phân cộng khoảng 4 MB cơ sở.
 
 | <span class="sr-only">Chi tiết</span> | image / tệp nhị phân amd64 | image / tệp nhị phân arm64 | image / tệp nhị phân arm/v7 |
 |---|---|---|---|
-| IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
-| Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
-| Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | không dựng |
-| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| IoT | 62.5 / 58.8 MB | 58.2 / 54.5 MB | 58.3 / 54.7 MB |
+| Edge | 68.3 / 64.6 MB | 63.8 / 60.2 MB | 63.9 / 60.2 MB |
+| Gateway | 69.4 / 65.7 MB | 64.9 / 61.2 MB | không dựng |
+| Relay | 20.0 / 16.6 MB | 18.7 / 15.3 MB | 19.0 / 15.6 MB |
 
 Đây là kích thước trên ổ đĩa. Khi chưa có thiết bị nào, HotLoop chiếm khoảng 10 MB RSS và PostgreSQL khoảng 12 MB, và đó là mức sàn, không phải con số thực: mức một sản phẩm dùng khi có thiết bị được thăm dò phụ thuộc vào các thiết bị đó.
 

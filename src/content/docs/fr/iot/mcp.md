@@ -69,7 +69,7 @@ En mode stdio, toute la journalisation va sur stderr. Tout ce qui serait écrit 
 
 ## Outils
 
-Cent quatre-vingt-quatre : vingt-sept qui lisent l'usine et la commandent, soixante-quinze qui changent sa configuration ([plus bas](#modifier-la-configuration)), trente-neuf lectures et simulations qui les accompagnent ([plus bas](#lectures-et-simulations)) et quarante-trois pour l'administration ([plus bas](#administration)).
+Cent quatre-vingt-sept : vingt-sept qui lisent l'usine et la commandent, soixante-quinze qui changent sa configuration ([plus bas](#modifier-la-configuration)), quarante-deux lectures et simulations qui les accompagnent ([plus bas](#lectures-et-simulations)) et quarante-trois pour l'administration ([plus bas](#administration)).
 
 | Outil | Fait |
 |---|---|

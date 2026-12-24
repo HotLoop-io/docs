@@ -69,7 +69,7 @@ In modalità stdio tutto il logging va su stderr. Qualsiasi cosa scritta su stdo
 
 ## Strumenti
 
-Sono centottantaquattro: ventisette che leggono l'impianto e lo comandano, settantacinque che ne cambiano la configurazione ([sotto](#modificare-la-configurazione)), trentanove letture e prove a secco che le accompagnano ([sotto](#letture-e-simulazioni)) e quarantatré per l'amministrazione ([sotto](#amministrazione)).
+Sono centottantasette: ventisette che leggono l'impianto e lo comandano, settantacinque che ne cambiano la configurazione ([sotto](#modificare-la-configurazione)), quarantadue letture e prove a secco che le accompagnano ([sotto](#letture-e-simulazioni)) e quarantatré per l'amministrazione ([sotto](#amministrazione)).
 
 | Strumento | Cosa fa |
 |---|---|

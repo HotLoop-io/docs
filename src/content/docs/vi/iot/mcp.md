@@ -69,7 +69,7 @@ Cùng tệp nhị phân phục vụ MCP trên stdin và stdout với `--mcp-stdi
 
 ## Công cụ
 
-Tổng cộng một trăm tám mươi tư tool: hai mươi bảy tool đọc nhà máy và ra lệnh cho nó, bảy mươi lăm tool thay đổi cấu hình ([bên dưới](#thay-đổi-cấu-hình)), ba mươi chín tool đọc và chạy thử đi kèm ([bên dưới](#đọc-và-chạy-thử)) và bốn mươi ba tool quản trị ([bên dưới](#quản-trị)).
+Tổng cộng một trăm tám mươi bảy tool: hai mươi bảy tool đọc nhà máy và ra lệnh cho nó, bảy mươi lăm tool thay đổi cấu hình ([bên dưới](#thay-đổi-cấu-hình)), bốn mươi hai tool đọc và chạy thử đi kèm ([bên dưới](#đọc-và-chạy-thử)) và bốn mươi ba tool quản trị ([bên dưới](#quản-trị)).
 
 | Công cụ | Làm gì |
 |---|---|

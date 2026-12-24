@@ -55,21 +55,21 @@ Por eso un producto menor responde por lo que no tiene en lugar de fingir:
 
 ## Cuál elegir
 
-- **Una placa, enchufes inteligentes, unos pocos sensores, un broker MQTT lleno de Tasmota y Zigbee2MQTT, o un PLC en un banco:** IoT. Es la imagen más pequeña (unos 29 MB en arm) y la imagen de PostgreSQL normal es una sexta parte de la de TimescaleDB, que en una tarjeta SD es la cifra que importa.
+- **Una placa, enchufes inteligentes, unos pocos sensores, un broker MQTT lleno de Tasmota y Zigbee2MQTT, o un PLC en un banco:** IoT. Es la imagen más pequeña (unos 58 MB en arm) y la imagen de PostgreSQL normal es una sexta parte de la de TimescaleDB, que en una tarjeta SD es la cifra que importa.
 - **Una caja atornillada junto a una línea, que alimenta un SCADA por OPC UA o publica hacia arriba por Sparkplug y aguanta que el enlace se caiga:** Edge.
 - **El sitio: todas las líneas, informes enviados por correo con programación, relés de borde que reportan, más de un sitio en una pantalla:** Gateway.
 - **Una caja que solo debe consultar y reenviar, sin base de datos que vigilar:** Relay. Vea la [referencia de Relay](/es/relay/reference/).
 
 ## Tamaños
 
-La imagen es el binario más unos 3 MB de base.
+La imagen es el binario más unos 4 MB de base.
 
 | <span class="sr-only">Detalles</span> | imagen / binario en amd64 | imagen / binario en arm64 | imagen / binario en arm/v7 |
 |---|---|---|---|
-| IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
-| Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
-| Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | no compilado |
-| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| IoT | 62.5 / 58.8 MB | 58.2 / 54.5 MB | 58.3 / 54.7 MB |
+| Edge | 68.3 / 64.6 MB | 63.8 / 60.2 MB | 63.9 / 60.2 MB |
+| Gateway | 69.4 / 65.7 MB | 64.9 / 61.2 MB | no compilado |
+| Relay | 20.0 / 16.6 MB | 18.7 / 15.3 MB | 19.0 / 15.6 MB |
 
 Estas son las cifras en disco. Sin dispositivos, HotLoop ronda los 10 MB de RSS y PostgreSQL unos 12 MB, y ese es el suelo, no la cifra real: lo que usa un producto con dispositivos consultándose depende de los dispositivos.
 

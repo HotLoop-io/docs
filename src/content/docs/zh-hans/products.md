@@ -55,21 +55,21 @@ Gateway 在 4.17.0 之前一直沿用发布时的名称：镜像 `ghcr.io/hotloo
 
 ## 选哪一款
 
-- **一台低成本 ARM 开发板、智能插座、几个传感器、装满 Tasmota 和 Zigbee2MQTT 的 MQTT 代理，或工作台上的一台 PLC：** IoT。它的镜像最小（arm 上约 29 MB），而普通 PostgreSQL 的镜像只有 TimescaleDB 的六分之一，这在 SD 卡上是关键的数字。
+- **一台低成本 ARM 开发板、智能插座、几个传感器、装满 Tasmota 和 Zigbee2MQTT 的 MQTT 代理，或工作台上的一台 PLC：** IoT。它的镜像最小（arm 上约 58 MB），而普通 PostgreSQL 的镜像只有 TimescaleDB 的六分之一，这在 SD 卡上是关键的数字。
 - **固定在产线旁的盒子，通过 OPC UA 向 SCADA 供数，或通过 Sparkplug 向上发布，并能扛过上行链路中断：** Edge。
 - **整个站点：每条产线、按计划邮件发送的报表、上报数据的边缘中继、一块屏幕上看多个站点：** Gateway。
 - **只需轮询和转发、没有数据库要维护的盒子：** Relay。参见 [Relay 参考](/zh-hans/relay/reference/)。
 
 ## 大小
 
-镜像是二进制文件加上约 3 MB 的基础层。
+镜像是二进制文件加上约 4 MB 的基础层。
 
 | <span class="sr-only">详情</span> | amd64 镜像 / 二进制 | arm64 镜像 / 二进制 | arm/v7 镜像 / 二进制 |
 |---|---|---|---|
-| IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
-| Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
-| Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | 不构建 |
-| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| IoT | 62.5 / 58.8 MB | 58.2 / 54.5 MB | 58.3 / 54.7 MB |
+| Edge | 68.3 / 64.6 MB | 63.8 / 60.2 MB | 63.9 / 60.2 MB |
+| Gateway | 69.4 / 65.7 MB | 64.9 / 61.2 MB | 不构建 |
+| Relay | 20.0 / 16.6 MB | 18.7 / 15.3 MB | 19.0 / 15.6 MB |
 
 这些是磁盘上的大小。没有设备时，HotLoop 的 RSS 约 10 MB，PostgreSQL 约 12 MB，这是下限，不是实际数值：产品在轮询设备时用多少，取决于设备。
 

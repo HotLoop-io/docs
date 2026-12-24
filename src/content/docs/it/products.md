@@ -55,21 +55,21 @@ Per questo un prodotto più piccolo risponde di ciò che non ha, invece di far f
 
 ## Quale scegliere
 
-- **Una scheda ARM economica, prese smart, qualche sensore, un broker MQTT pieno di Tasmota e Zigbee2MQTT, o un PLC su un banco:** IoT. È l'immagine più piccola (circa 29 MB su arm) e l'immagine di PostgreSQL semplice è un sesto di quella di TimescaleDB, che su una scheda SD è il numero che conta.
+- **Una scheda ARM economica, prese smart, qualche sensore, un broker MQTT pieno di Tasmota e Zigbee2MQTT, o un PLC su un banco:** IoT. È l'immagine più piccola (circa 58 MB su arm) e l'immagine di PostgreSQL semplice è un sesto di quella di TimescaleDB, che su una scheda SD è il numero che conta.
 - **Una scatola fissata accanto a una linea, che alimenta un SCADA via OPC UA o pubblica a monte via Sparkplug e regge la caduta del collegamento a monte:** Edge.
 - **Il sito: ogni linea, report inviati per e-mail in modo pianificato, edge relay che riferiscono, più di un sito su un solo schermo:** Gateway.
 - **Una scatola che deve solo interrogare e inoltrare, senza un database da curare:** Relay. Vedi il [riferimento di Relay](/it/relay/reference/).
 
 ## Dimensioni
 
-L'immagine è il binario più circa 3 MB di base.
+L'immagine è il binario più circa 4 MB di base.
 
 | <span class="sr-only">Dettagli</span> | immagine / binario amd64 | immagine / binario arm64 | immagine / binario arm/v7 |
 |---|---|---|---|
-| IoT | 31.2 / 28.0 MB | 29.1 / 26.0 MB | 29.2 / 26.0 MB |
-| Edge | 36.5 / 33.3 MB | 34.2 / 31.0 MB | 34.3 / 31.1 MB |
-| Gateway | 37.1 / 33.9 MB | 34.8 / 31.6 MB | non compilato |
-| Relay | 15.7 / 12.5 MB | 14.9 / 11.7 MB | 15.1 / 11.9 MB |
+| IoT | 62.5 / 58.8 MB | 58.2 / 54.5 MB | 58.3 / 54.7 MB |
+| Edge | 68.3 / 64.6 MB | 63.8 / 60.2 MB | 63.9 / 60.2 MB |
+| Gateway | 69.4 / 65.7 MB | 64.9 / 61.2 MB | non compilato |
+| Relay | 20.0 / 16.6 MB | 18.7 / 15.3 MB | 19.0 / 15.6 MB |
 
 Sono le dimensioni su disco. Senza dispositivi, HotLoop sta intorno ai 10 MB di RSS e PostgreSQL intorno ai 12 MB, ed è il minimo, non il valore reale: ciò che un prodotto usa con dispositivi in polling dipende dai dispositivi.
 
