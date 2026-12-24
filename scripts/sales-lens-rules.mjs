@@ -1056,3 +1056,8 @@ add('releases/hotloop-4-32-21',
   { sub: [ws('Agent access shows Agent writes as refused whenever writes are off, so the screen matches what your agents can do.'), 'When writes are off, Agent access shows them as refused, so the screen matches what your agents can do.'] },
   { sub: [ws('Upgrade in one command with `helm upgrade`, and every setting and reading carries over.'), 'Run one `helm upgrade`, and every setting and reading carries over.'] },
 );
+
+// Core 4.32.23 notes: the upgrade line in plainer words so the page reads at the grade the gate holds.
+add('releases/hotloop-4-32-23',
+  { sub: [ws('Upgrade in one command with `helm upgrade`, and every setting and reading carries over.'), 'Run one `helm upgrade`, and every setting and reading carries over.'] },
+);
