@@ -170,7 +170,7 @@ export const PRE = {
     { drop: /^```bash\nhotloop-flow bench -mode http/ },
     { drop: /^It starts the binary, times how long until the flow answers/ },
     { sub: [ws('(8 GB, four Cortex-A76 cores, Ubuntu 26.04.1, kernel `7.0.0-1020-raspi`)'), '(8 GB, four Cortex-A76 cores)'] },
-    { sub: [ws('The process, the board, the throttle readings, and what we didn\'t establish are in [docs/bench/](/flow/benchmarks/#results-on-a-raspberry-pi-5).'), 'The [benchmarks page](/flow/benchmarks/#results-on-a-low-cost-arm-board) has the run on the board in full.'] },
+    { sub: [ws('The process, the board, the throttle readings, and what we didn\'t establish are in [docs/bench/](/flow/benchmarks/#results-on-a-raspberry-pi-5).'), 'The [benchmarks page](/flow/benchmarks/#results-on-a-low-cost-arm64-box) has the run on the board in full.'] },
     { sub: [ws('The method and the rest of the caveats are in docs/bench/.'), 'The [benchmarks page](/flow/benchmarks/) has the method and the caveats.'] },
   ],
   'iot/protocols': [
@@ -347,7 +347,7 @@ Measured on an x86 desktop (24 CPUs), with the native static binary, three runs 
 | Engine, per message | 2.61 µs | 3.11 µs | 2.20 µs |
 | Engine, allocated per message | 3,868 bytes | 3,869 bytes | 3,868 bytes |
 
-## Results on a low-cost ARM board
+## Results on a low-cost ARM64 box
 
 Measured on one low-cost ARM board with 8 GB, with its clock capped at 2.0 GHz, as a pod on k3s, with nothing else on the node. The same flow, three runs, each in a fresh pod.
 
@@ -1027,4 +1027,18 @@ add('iot/api',
 );
 add('iot/api',
   { sub: [ws("The person is the one the caller's account is linked to; `person` names another and needs `presence.write`."), "The person is the one the caller's account is linked to. `person` names another, and that needs `presence.write` to be held."] },
+);
+
+// Language Guide fixes, 2026-12-24: HotLoop runs on any low-cost box next to a machine, and no heading or line says caveat.
+add('cascade/overview',
+  { sub: [ws('SQLite on a low-cost ARM box, or'), 'SQLite on a low-cost box, or'] },
+);
+add('flow/overview',
+  { sub: [/^### On a low-cost ARM board$/m, '### Results on a low-cost ARM64 box'] },
+);
+add('iot/notifications',
+  { sub: [/^### The iPhone caveat$/m, '### How iPhone alerts work'] },
+);
+add('iot/sun',
+  { sub: [ws('The flat-horizon caveat: these are for a sea-level horizon.'), 'Sun times are set for a sea-level horizon.'] },
 );
