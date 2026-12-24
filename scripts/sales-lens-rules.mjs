@@ -1065,6 +1065,6 @@ add('releases/hotloop-4-32-23',
 
 // Core 4.32.24: the multi-arch build says it brings 4.32.23 to every architecture, in sentences of 20 words or fewer.
 add('releases/hotloop-4-32-24',
-  { sub: [ws('4.32.24 is the multi-arch build of 4.32.23: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64.'), '4.32.24 brings the 4.32.23 release to every architecture, with the same code built for arm64 and amd64. Edge, IoT and the Relay also run on arm/v7.'] },
+  { sub: [ws('4.32.24 is the multi-arch build of 4.32.23: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64.'), '4.32.24 brings the 4.32.23 release to every architecture, with the same code on arm64 and amd64. Edge, IoT and the Relay also run on arm/v7.'] },
   { sub: [/\[4\.32\.23\]\(https:\/\/github\.com\/HotLoop-io\/hotloop\/releases\/tag\/v4\.32\.23\)/g, '[4.32.23](/releases/hotloop-4-32-23/)'] },
 );
