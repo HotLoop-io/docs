@@ -7,11 +7,11 @@ sidebar:
 
 ## Di cosa si tratta
 
-La 1.9.5 fa funzionare senza sforzo un volume montato su /data. L'immagine tiene i suoi dati in /data, così il database, la chiave e i file finiscono sul volume che le hai dato, senza nessuna impostazione da ricordare.
+La 1.9.5 fa funzionare senza sforzo un volume montato su /data. L'immagine tiene i suoi dati in /data, così il database, la chiave e i file finiscono sul volume che le hai dato.
 
 ## Cosa è cambiato
 
-- **Dati in /data per impostazione predefinita.** L'immagine possiede /data per l'utente senza privilegi, così un volume con nome o una cartella montata lì contiene tutto senza HOTLOOP_CASCADE_DATA_DIR.
+- **Dati in /data per impostazione predefinita.** L'immagine possiede /data per l'utente senza privilegi, così un volume con nome o una cartella montata lì contiene tutto.
 - **Le installazioni esistenti tengono i loro dati.** Un'installazione con il database o la chiave nella vecchia cartella sotto la home continua a leggerli, e HOTLOOP_CASCADE_DATA_DIR vince ancora quando lo imposti.
 - **La pagina dell'identità.** Il documento di rilevamento SCIM indica la pagina dell'identità su hotloop.io/docs, che risponde 200.
 

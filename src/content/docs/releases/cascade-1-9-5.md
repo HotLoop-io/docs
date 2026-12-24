@@ -9,12 +9,12 @@ sidebar:
 
 ## What this is
 
-1.9.5 makes a volume mounted at /data just work. The image keeps its data in /data, so the database, the key and the files land on the volume you gave it, with no setting to remember.
+1.9.5 makes a volume mounted at /data just work. The image keeps its data in /data, so your database, key and files land on your volume.
 
 ## What changed
 
-- **Data in /data by default.** The image owns /data for the nonroot user, so a named volume or a mounted folder there holds everything with no HOTLOOP_CASCADE_DATA_DIR.
-- **Existing installs keep their data.** An install with its database or key in the old folder under the home directory keeps reading it, and HOTLOOP_CASCADE_DATA_DIR still wins when you set it.
+- **Data in /data by default.** The image owns /data for the nonroot user, so a named volume or a mounted folder there holds everything.
+- **Existing installs keep their data.** An install with data in the old home folder keeps reading it, and HOTLOOP_CASCADE_DATA_DIR wins when set.
 - **The identity page.** The SCIM discovery document names the identity page at hotloop.io/docs, which answers 200.
 
 ## Upgrading, and going back

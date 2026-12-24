@@ -7,6 +7,6 @@ sidebar:
   label: "4.32.21"
 ---
 
-A PLC alarm you acknowledge after it clears now stays acknowledged, so one acknowledge is all it takes. Agent access shows Agent writes as refused whenever writes are off, so the screen matches what your agents can do. A field station reads its fuel, burn rate, refuel forecast, theft alarm and generator hours from files.
+A PLC alarm you acknowledge after it clears stays acknowledged, so one press is all it takes. When writes are off, Agent access shows them as refused, so the screen matches what your agents can do. A field station reads its fuel, burn rate, refuel forecast, theft alarm and generator hours from files.
 
-Upgrade in one command with `helm upgrade`, and every setting and reading carries over.
+Run one `helm upgrade`, and every setting and reading carries over.

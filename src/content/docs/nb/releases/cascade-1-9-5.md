@@ -7,11 +7,11 @@ sidebar:
 
 ## Hva dette er
 
-Med 1.9.5 fungerer et volum montert på /data uten videre. Bildet holder dataene sine i /data, så databasen, nøkkelen og filene havner på volumet du ga det, uten noen innstilling å huske.
+Med 1.9.5 fungerer et volum montert på /data uten videre. Bildet holder dataene sine i /data, så databasen, nøkkelen og filene havner på volumet du ga det.
 
 ## Hva som er endret
 
-- **Data i /data som standard.** Bildet eier /data for brukeren uten rettigheter, så et navngitt volum eller en montert mappe der rommer alt uten HOTLOOP_CASCADE_DATA_DIR.
+- **Data i /data som standard.** Bildet eier /data for brukeren uten rettigheter, så et navngitt volum eller en montert mappe der rommer alt.
 - **Eksisterende installasjoner beholder dataene sine.** En installasjon med databasen eller nøkkelen i den gamle mappen under hjemmekatalogen leser dem videre, og HOTLOOP_CASCADE_DATA_DIR gjelder fortsatt først når du setter den.
 - **Identitetssiden.** SCIM-oppdagelsesdokumentet navngir identitetssiden på hotloop.io/docs, som svarer 200.
 

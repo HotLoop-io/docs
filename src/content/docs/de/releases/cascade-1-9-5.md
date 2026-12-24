@@ -7,11 +7,11 @@ sidebar:
 
 ## Worum es geht
 
-Mit 1.9.5 funktioniert ein Volume, das unter /data eingehängt ist, ohne weiteres. Das Image hält seine Daten in /data, sodass Datenbank, Schlüssel und Dateien auf dem Volume landen, das Sie ihm gegeben haben, ohne dass Sie sich eine Einstellung merken müssen.
+Mit 1.9.5 funktioniert ein Volume, das unter /data eingehängt ist, ohne weiteres. Das Image hält seine Daten in /data, sodass Datenbank, Schlüssel und Dateien auf dem Volume landen, das Sie ihm gegeben haben.
 
 ## Was sich geändert hat
 
-- **Daten standardmäßig in /data.** Das Image besitzt /data für den Nutzer ohne Rechte, sodass ein benanntes Volume oder ein eingehängter Ordner dort alles enthält, ohne HOTLOOP_CASCADE_DATA_DIR.
+- **Daten standardmäßig in /data.** Das Image besitzt /data für den Nutzer ohne Rechte, sodass ein benanntes Volume oder ein eingehängter Ordner dort alles enthält.
 - **Bestehende Installationen behalten ihre Daten.** Eine Installation mit Datenbank oder Schlüssel im alten Ordner unter dem Home-Verzeichnis liest sie weiter, und HOTLOOP_CASCADE_DATA_DIR gilt weiterhin vorrangig, wenn Sie es setzen.
 - **Die Identitätsseite.** Das SCIM-Discovery-Dokument nennt die Identitätsseite unter hotloop.io/docs, die mit 200 antwortet.
 
