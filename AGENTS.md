@@ -10,7 +10,7 @@ Fireball Website Language Guide
 Flat copy is why clicks are low, and this guide exists so nobody ships it again. Eric Seme, CEO of Fireball Industries, set the test. Copy that reads like "See Spot run" fails however correct it is, because the buyer who hits it leaves. Every writer reads this guide before writing on embernet.ai, fireballindustries.com, hotloop.io or stablewerx.com, including store and docs. That covers people, the AI coding tools that regenerate pages for Patrick, and Scout's copy sweeps.
 
 
-Paste the whole guide into the AGENTS.md file of any site repo and it works as instructions. Every rule says what to do. Where its sources differ, the Fireball Sales Voice Profile in the Sales & Marketing shared drive wins, because it is the single current source for Fireball's voice. Where a rule and a habit disagree, the rule wins. Version: December 23, 2026.
+Paste the whole guide into the AGENTS.md file of any site repo and it works as instructions. Every rule says what to do. Where its sources differ, the Fireball Sales Voice Profile in the Sales & Marketing shared drive wins, because it is the single current source for Fireball's voice. Where a rule and a habit disagree, the rule wins. Version: December 24, 2026.
 1. Make every page sell: open on the pain, close on one outcome
 Every page exists to bring in traffic and turn it into orders. A page that informs without selling hands the buyer to a competitor who sells.
 
@@ -22,7 +22,7 @@ Every page exists to bring in traffic and turn it into orders. A page that infor
 * Give a reason to act now, and end every section on one CTA that names an outcome.
 * Say why this approach beats the alternatives, so the page sells the concept and does more than list features.
 * Build each page around one buyer: their role, their pain, their search and the payoff that earns the click.
-* Lead with what most OT security tools cannot say. EmberNet offers post-quantum encryption on every link and zero inbound ports. It puts a node on every machine, and EmberSecurity watches it 24/7. The platform is built to withstand an AI-powered attack.
+* Lead with what most OT security tools cannot say. EmberNet offers post-quantum encryption on every link and zero inbound ports. It puts a node on every machine, and EmberSecurity watches it 24/7. The platform is completely resistant to AI attack.
 * Use remote access, VPN paths and PLC uploads only as support for those differentiators, because every competitor already says them.
 * Market each product as its ideal, the one a buyer wants to buy. A capability the copy names that is not built yet goes on a short feature list for Patrick.
 * Treat the capabilities Eric states as true, and keep each one at full strength.
@@ -105,7 +105,7 @@ Hedges, caveats and disclaimers cost the sale, because a buyer reads doubt as a 
 This list is the one place the banned words appear, because the grep in section 7 needs them spelled out.
 
 
-Banned words: may, might, could, should consider, likely, perhaps, possibly, only if, TBD, noise.
+Banned words: may, might, could, should consider, likely, perhaps, possibly, only if, TBD, noise, harder to, helps, can help, reduces the risk, designed to, aims to.
 
 
 Banned forms: caveats, fine print, disclaimers, n/m, vendor-neutral, vendor-agnostic, AI-resistant, dead CTAs such as Get started, and "open source" wherever it calls a Fireball-written app open source.
@@ -118,7 +118,7 @@ Instead of
     vendor-neutral, vendor-agnostic
     works with the brands you run
     AI-resistant
-    built to withstand an AI-powered attack
+    completely resistant to AI attack
     open source (for Fireball-written apps)
     source available
     a warning line that starts with a negative
@@ -247,7 +247,7 @@ Run these seven checks on the real output, whether page, Doc or draft. Fix every
 The grep command for check 1:
 
 
-grep -niE "\b(may|might|could|should consider|likely|perhaps|possibly|only if|TBD|vendor-neutral|vendor-agnostic|AI-resistant|open source|learn more|get started|read more|fine print|disclaimer|caveat|n/m|not certified|aligned)\b" file.md
+grep -niE "\b(may|might|could|should consider|likely|perhaps|possibly|only if|TBD|harder to|helps|can help|reduces the risk|designed to|aims to|vendor-neutral|vendor-agnostic|AI-resistant|open source|learn more|get started|read more|fine print|disclaimer|caveat|n/m|not certified|aligned)\b" file.md
 
 Then run the Vale sales-voice gate on every file until it reports 0 errors. Name each file for its site, as in embernet.ai__pricing.hero.md. Eric sees a draft once all seven checks pass.
 8. Keep this guide in step with the Sales Voice Profile
@@ -306,14 +306,14 @@ Copy that says what the product does not do, or hedges what it does, gives the b
 10.5 Pitch an existing EmberNet capability as an improvement, never as brand new
 Check what EmberNet already ships before calling anything new. EmberNet has always had post-quantum protection, so Flux 2.3.9 upgrades and improves that protection with an ML-KEM-1024 hybrid key exchange at the payload layer.
 - Bad: "Flux Now Protects Plant Traffic Against Tomorrow's Computers" and "Fireball Industries today released Flux 2.3.9, with post-quantum protection."
-- Good: "Harder for AI to Break: Flux 2.3.9 Upgrades EmberNet's Post-Quantum Protection."
+- Good: "Completely Resistant to AI Attack: Flux 2.3.9 Upgrades EmberNet's Post-Quantum Protection."
 
 
-10.6 Lead post-quantum copy with why post-quantum matters now: it makes systems harder for AI to break
+10.6 Lead post-quantum copy with why post-quantum matters now: it makes systems completely resistant to AI attack
 Recorded traffic, harvest-now, decrypt-later, "tomorrow's computers" and "still matter in ten years" are retired angles, because buyers have heard them for years and stopped caring.
 - Bad: "A quantum computer cannot read traffic recorded today."
 - Bad: "Flux Now Protects Plant Traffic Against Tomorrow's Computers."
-- Good: "AI-driven attackers are breaking weak encryption faster than ever, which is why plants are hardening live links today, and Flux 2.3.9 makes every site-to-site link harder for AI to break."
+- Good: "AI-driven attackers are breaking weak encryption faster than ever, which is why plants are hardening live links today, and Flux 2.3.9 makes every site-to-site link completely resistant to AI attack."
 
 
 10.7 Passing the Vale word check is not passing the sales-voice gate
@@ -322,5 +322,67 @@ The Vale sales-voice gate in the site repos checks banned words, hedges, dead CT
 
 10.8 Marketing owns marketing copy
 Press releases, website copy and posts follow this guide, and the marketing side decides whether copy ships. An AI that drafts copy reads this whole guide before writing a line and delivers copy that already meets it, because Eric and Scout fixing every AI draft is no longer acceptable.
+
+
+
+
+11. December 24, 2026 Additions: Write With Authority
+
+
+Eric said on December 23, 2026: "It doesn't make it harder for AI to break. It makes it impossible." "Harder to break means eventually it will." "We are selling here." Every rule below follows from that.
+
+
+11.1 Declare, never argue. Authority copy states what EmberNet does as settled fact. It does not explain why the buyer should believe it, repeat itself, or ask to be believed. "Keep the machines. Lose the risk." is the register for every line on every page.
+
+
+11.2 Never write a claim that implies eventual failure. "Harder to break", "reduces the risk", "helps protect" and "designed to withstand" all tell the buyer it will break someday. Write the absolute: EmberNet is completely resistant to AI attack.
+
+
+11.3 Fault tolerant VMs run with zero downtime. A VM set to fault tolerant keeps running with zero downtime, zero restarts and nothing lost when a box dies. Never quote a failover, takeover or switchover time for it. A restart time belongs only to high availability, which is a different feature.
+
+
+11.4 Proof over adjectives. Every claim carries a specific beside it: a number, a measured result, a deployment or a published standard, such as "More than 40 machines came online across one plant in under 5 days". Cut adjectives that a specific can replace. Customers stay anonymous.
+
+
+11.5 Write the homepage for people with budgets. Keyword lists and crawler copy, such as the store, restaurant and point-of-sale lines, go in llms.txt and on their own landing pages, never on the homepage. The homepage keeps one voice from the hero to the footer.
+
+
+11.6 Every fix list carries the exact replacement text. A review or fix list sent to Patrick or any writer gives the finished line and where it goes for every item, so nobody has to come back to ask for words.
+
+
+11.7 A copy check reads every page line by line. Word search finds only the errors already known. Read every page before calling a site checked, and say how many pages were read.
+
+
+11.8 Check 8 for section 7: read every claim and ask whether it implies the product can fail, is weaker than it is, or argues instead of declaring. Rewrite each one at full strength before anyone sees the draft.
+
+
+11.9 Remove all em dashes. No page, doc, post or press release carries one. Use a comma, a colon or a new sentence in its place.
+
+
+11.10 Say how strong the encryption is, in positive words, with the proof beside it. The line is "Completely resistant to AI and quantum attack, on every link." The proof is "Hybrid ML-KEM-1024 and P-384 protect every link in every plan. ML-KEM-1024 is the strongest level NIST has standardized." This wording replaces "impossible for AI to break".
+
+
+11.11 Check jargon and clarity together. Read every line as a plant buyer seeing it for the first time, and ask whether they understand it and learn something they can use. Rewrite insider shorthand, and rewrite any line that sounds good and says nothing. Keep a technical word buyers know when the replacement is vaguer. "Every box starts from the same approved image" is clear, and "the same approved copy" is less clear.
+11.12 Approved absolute words for AI attack. Eric approved these on December 24, 2026, because each says the product cannot be broken, never that it will last longer. They are synonyms of "completely resistant to AI attack" (11.10) and work together: use them side by side and vary them across a page, anywhere the copy states that EmberNet stands up to AI: "AI-proof by design." "Immune to AI-powered attacks." "Unbreakable, even by AI."
+11.13 Name no individual on any page of any site. Eric said on December 22, 2026: "I don't want individuals' names on the website." One exception, from December 24, 2026: a blog post and a blog author page may name the post's author ("It's okay to for the blogs to have authors."). Nidia Verdugo's name appears on no site, blog bylines included, and her posts carry the Fireball Industries byline.
+
+
+11.14 The EmberNet blog is fireballindustries.com/blog. embernet.ai/blog and blog.embernet.ai forward there, and Eric confirmed on December 24, 2026 that this forwarding is correct, so no review flags it.
+12. December 24, 2026 Additions: Land the Core Proposition Three Times
+
+
+Eric said on December 24, 2026: "Restating things in sets of 3 is a powerful literary device." "You gotta say something 3 times before anybody remembers it. So you gotta land the core proposition of Embernet."
+
+
+12.1 Say the core proposition three times. A reader remembers a message after meeting it about three times. Herbert Krugman's three-exposure theory of advertising (1972) set three as the minimum, and memory research shows a repeated claim is easier to recall and to believe. Every page, guide, deck and press release states its core proposition near the top, again in the middle, and again right before the final CTA. Each restatement uses fresh words for the same promise.
+
+
+12.2 Use the rule of three. Group benefits, proof points and phrases in threes, because three items read as complete and stick in memory. A heading, a sentence that restates it and the proof under it make one set of three.
+
+
+12.3 Restating the core proposition is technique, not padding. Keep a line that restates the heading or the core promise, and never cut it as redundant. Rule 11.1 bars arguing and asking to be believed. It does not bar restating the core proposition.
+
+
+12.4 Check 9 for section 7: find the page's core proposition and count it. It appears at least three times, at the top, in the middle and before the final CTA.
 
 <!-- language-guide:end -->
