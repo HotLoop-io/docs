@@ -9,6 +9,7 @@ HotLoop IoT, Edge, Gateway og Relay er én kodebase og kommer sammen fra én tag
 
 Hver utgivelse har sin egen side, skrevet dagen den kom ut. Et notat merket «kommer i neste utgivelse» beskriver en utgivelse som ikke er ute ennå, så ingenting i det er i det du har installert.
 
+- [Utgivelsesnotater: HotLoop core 4.32.27](/nb/releases/hotloop-4-32-27/)
 - [Utgivelsesnotater: HotLoop core 4.32.25](/nb/releases/hotloop-4-32-25/)
 - [Utgivelsesnotater: HotLoop core 4.32.24](/nb/releases/hotloop-4-32-24/)
 - [Utgivelsesnotater: HotLoop core 4.32.23](/nb/releases/hotloop-4-32-23/)

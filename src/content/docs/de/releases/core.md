@@ -9,6 +9,7 @@ HotLoop IoT, Edge, Gateway und Relay sind eine Codebasis und erscheinen zusammen
 
 Jede Version hat ihre eigene Seite, geschrieben am Tag ihres Erscheinens. Ein Hinweis, der als „kommt in der nächsten Version" markiert ist, beschreibt eine Version, die noch nicht erschienen ist, also ist nichts davon in dem, was Sie installiert haben.
 
+- [Versionshinweise: HotLoop core 4.32.27](/de/releases/hotloop-4-32-27/)
 - [Versionshinweise: HotLoop core 4.32.25](/de/releases/hotloop-4-32-25/)
 - [Versionshinweise: HotLoop core 4.32.24](/de/releases/hotloop-4-32-24/)
 - [Versionshinweise: HotLoop core 4.32.23](/de/releases/hotloop-4-32-23/)

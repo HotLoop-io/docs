@@ -9,6 +9,7 @@ HotLoop IoT, Edge, Gateway và Relay là một mã nguồn và phát hành cùng
 
 Mỗi bản phát hành có trang riêng, viết vào ngày nó ra. Một ghi chú đánh dấu "sẽ có trong bản phát hành tiếp theo" mô tả một bản chưa ra, nên không có gì trong đó nằm trong những gì bạn đã cài.
 
+- [Ghi chú phát hành: HotLoop core 4.32.27](/vi/releases/hotloop-4-32-27/)
 - [Ghi chú phát hành: HotLoop core 4.32.25](/vi/releases/hotloop-4-32-25/)
 - [Ghi chú phát hành: HotLoop core 4.32.24](/vi/releases/hotloop-4-32-24/)
 - [Ghi chú phát hành: HotLoop core 4.32.23](/vi/releases/hotloop-4-32-23/)

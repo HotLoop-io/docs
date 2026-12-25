@@ -994,5 +994,9 @@
   "transmitter/wire-format": {
     "Grade": 1,
     "SentenceLength": 22
+  },
+  "releases/hotloop-4-32-27": {
+    "Grade": 1,
+    "SentenceLength": 1
   }
 }
