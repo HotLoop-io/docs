@@ -323,4 +323,11 @@ The Vale sales-voice gate in the site repos checks banned words, hedges, dead CT
 10.8 Marketing owns marketing copy
 Press releases, website copy and posts follow this guide, and the marketing side decides whether copy ships. An AI that drafts copy reads this whole guide before writing a line and delivers copy that already meets it, because Eric and Scout fixing every AI draft is no longer acceptable.
 
+11. December 24, 2026 Additions
+
+11.13 Name no individual on any page of any site. Eric said on December 22, 2026: "I don't want individuals' names on the website." One exception, from December 24, 2026: a blog post and a blog author page may name the post's author ("It's okay to for the blogs to have authors."). Nidia Verdugo's name appears on no site, blog bylines included, and her posts carry the Fireball Industries byline.
+
+11.14 The EmberNet blog is fireballindustries.com/blog. embernet.ai/blog and blog.embernet.ai forward there, and Eric confirmed on December 24, 2026 that this forwarding is correct, so no review flags it.
+
+
 <!-- language-guide:end -->
