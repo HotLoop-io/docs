@@ -1777,6 +1777,17 @@
       "release": true
     },
     {
+      "slug": "releases/hotloop-4-32-25",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.32.25 release notes",
+      "label": "4.32.25",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.32.25.md",
+      "release": true
+    },
+    {
       "slug": "releases/hotloop-4-32-3",
       "product": "releases",
       "group": "HotLoop core",
