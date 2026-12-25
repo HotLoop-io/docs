@@ -923,6 +923,10 @@
   "releases/hotloop-4-32-20": {
     "Grade": 1
   },
+  "releases/hotloop-4-32-25": {
+    "Grade": 1,
+    "SentenceLength": 1
+  },
   "releases/hotloop-4-32-3": {
     "SentenceLength": 1
   },
