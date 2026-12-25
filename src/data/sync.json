@@ -1799,6 +1799,17 @@
       "release": true
     },
     {
+      "slug": "releases/hotloop-4-32-28",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.32.28 release notes",
+      "label": "4.32.28",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.32.28.md",
+      "release": true
+    },
+    {
       "slug": "releases/hotloop-4-32-3",
       "product": "releases",
       "group": "HotLoop core",

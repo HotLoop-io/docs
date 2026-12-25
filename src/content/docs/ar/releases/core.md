@@ -9,6 +9,7 @@ HotLoop IoT وEdge وGateway وRelay قاعدة شيفرة واحدة وتصدر
 
 لكل إصدار صفحته الخاصة، كُتبت يوم صدوره. الملاحظة المعلَّمة بعبارة "قادم في الإصدار التالي" تصف إصدارًا لم يصدر بعد، فلا شيء فيها موجود في ما ثبّتَّه.
 
+- [ملاحظات الإصدار: HotLoop core 4.32.28](/ar/releases/hotloop-4-32-28/)
 - [ملاحظات الإصدار: HotLoop core 4.32.27](/ar/releases/hotloop-4-32-27/)
 - [ملاحظات الإصدار: HotLoop core 4.32.25](/ar/releases/hotloop-4-32-25/)
 - [ملاحظات الإصدار: HotLoop core 4.32.24](/ar/releases/hotloop-4-32-24/)
