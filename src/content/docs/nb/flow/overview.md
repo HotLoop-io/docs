@@ -72,6 +72,6 @@ Samme flyt og samme kommandoer, 2026-10-22, på en rimelig ARM-boks (8 GB, fire 
 
 Den siste raden er den ærlige for en maskin som holder seg belastet. Boksen nådde den myke temperaturgrensen på under et minutt, strupet fra omtrent to minutter og ble liggende på 83 til 86 C med klokken på 1.5 til 1.7 GHz resten av tiden. [Referansetestsiden](/nb/flow/benchmarks/#resultater-på-en-rimelig-arm64-boks) har hele kjøringen på boksen.
 
-[Referansetestsiden](/nb/flow/benchmarks/) har metoden og forbeholdene.
+[Referansetestsiden](/nb/flow/benchmarks/) har metoden og de målte grensene.
 
 Skal du bruke den i et anlegg? [Bruke HotLoop i en bedrift](/nb/business/) dekker lisensen og hvordan du når oss.

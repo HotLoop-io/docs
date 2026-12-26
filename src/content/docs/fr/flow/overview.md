@@ -72,6 +72,6 @@ Le même flux et les mêmes commandes, le 2026-10-22, sur une carte ARM économi
 
 La dernière ligne est la plus honnête pour une machine qui reste chargée. La carte a atteint sa limite de température douce en moins d'une minute, a commencé à brider vers la deuxième minute, et est restée entre 83 et 86 C avec l'horloge entre 1.5 et 1.7 GHz pour le reste. La [page des benchmarks](/fr/flow/benchmarks/#résultats-sur-une-carte-arm64-à-bas-coût) donne l'essai complet sur la carte.
 
-La [page des benchmarks](/fr/flow/benchmarks/) donne la méthode et les réserves.
+La [page des benchmarks](/fr/flow/benchmarks/) donne la méthode et les limites mesurées.
 
 Vous l'utilisez dans une usine ? [Utiliser HotLoop en entreprise](/fr/business/) couvre la licence et la façon de nous joindre.

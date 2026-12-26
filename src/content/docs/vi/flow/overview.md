@@ -72,6 +72,6 @@ Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một bo mạch ARM giá
 
 Dòng cuối là dòng trung thực cho một máy luôn có tải. Bo mạch chạm ngưỡng nhiệt mềm trong chưa đầy một phút, bị giảm xung từ khoảng phút thứ hai và nằm ở 83 đến 86 C với xung nhịp 1.5 đến 1.7 GHz trong phần còn lại. [Trang benchmark](/vi/flow/benchmarks/#kết-quả-trên-bo-mạch-arm64-giá-rẻ) có toàn bộ lần chạy trên bo mạch.
 
-[Trang benchmark](/vi/flow/benchmarks/) có phương pháp và các lưu ý.
+[Trang benchmark](/vi/flow/benchmarks/) có phương pháp và các giới hạn đã đo.
 
 Bạn dùng nó ở nhà máy? [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.

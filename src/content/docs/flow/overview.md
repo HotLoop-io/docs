@@ -107,6 +107,6 @@ soft temperature limit under a minute in, throttled from about two minutes in,
 and sat at 83 to 86 C with the clock at 1.5 to 1.7 GHz for the rest.
 The [benchmarks page](/flow/benchmarks/#results-on-a-low-cost-arm64-box) has the run on the board in full.
 
-The [benchmarks page](/flow/benchmarks/) has the method and the caveats.
+The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.
 
 Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.

@@ -72,6 +72,6 @@ Derselbe Flow und dieselben Befehle, am 2026-10-22, auf einem günstigen ARM-Boa
 
 Die letzte Zeile ist die ehrliche für eine Maschine, die dauerhaft unter Last bleibt. Das Board erreichte seine weiche Temperaturgrenze nach weniger als einer Minute, drosselte ab etwa der zweiten Minute und blieb den Rest der Zeit bei 83 bis 86 C mit einem Takt von 1.5 bis 1.7 GHz. Die [Benchmark-Seite](/de/flow/benchmarks/#ergebnisse-auf-einem-günstigen-arm64-board) hat den Lauf auf dem Board vollständig.
 
-Die [Benchmark-Seite](/de/flow/benchmarks/) hat die Methode und die Einschränkungen.
+Die [Benchmark-Seite](/de/flow/benchmarks/) hat die Methode und die gemessenen Grenzen.
 
 Setzen Sie es in einem Werk ein? [HotLoop im Unternehmen nutzen](/de/business/) behandelt die Lizenz und wie Sie uns erreichen.
