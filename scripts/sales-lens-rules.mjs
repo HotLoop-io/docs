@@ -194,8 +194,8 @@ export const PRE = {
     { sub: [ws('(which is how the lab does it)'), ''] },
   ],
   'iot/broker': [
-    { sub: [ws('`internal/edgepublish` (the Gateway acting as a Sparkplug edge node) and `internal/fleet` (tracking registered edge relays) both connect'), 'Edge publish (the Gateway acting as a Sparkplug edge node) and fleet management (tracking registered edge relays) both connect'] },
-    { sub: [ws("`internal/edgepublish`, `internal/fleet`, or an external edge relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at"), "Edge publish, fleet management, or an external edge relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at"] },
+    { sub: [ws('`internal/edgepublish` (the Gateway acting as a Sparkplug edge node) and `internal/fleet` (tracking registered edge relays) both connect'), 'Edge publish (the Gateway acting as a Sparkplug edge node) and fleet management (tracking registered relays) both connect'] },
+    { sub: [ws("`internal/edgepublish`, `internal/fleet`, or an external edge relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at"), "Edge publish, fleet management, or an external relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at"] },
   ],
   'iot/backup': [
     { sub: [ws('`--restore-from=<dir>` is a `cmd/hotloop` flag, not an environment variable,'), '`--restore-from=<dir>` is a command-line flag on the `hotloop` binary, not an environment variable,'] },
@@ -204,7 +204,7 @@ export const PRE = {
     { sub: [ws("have no data yet in any of the tables `internal/backup.Tables` lists (a brand new, empty database is the normal case; `store.Migrate` will build the schema in step 3)."), 'have no data yet in any of the backed-up tables (a brand new, empty database is the normal case; the schema will be built in step 3).'] },
   ],
   'gateway/fleet': [
-    { sub: [ws('Off by default (`HOTLOOP_FLEET_ENABLED`): a deployment with no edge relays has no broker to point this at.'), 'Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your edge relays publish to.'] },
+    { sub: [ws('Off by default (`HOTLOOP_FLEET_ENABLED`): a deployment with no edge relays has no broker to point this at.'), 'Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your relays publish to.'] },
   ],
   'gateway/reports': [
     { sub: [ws('Alarm email is `internal/notify`.'), 'Alarm email is its own feature, [alarm notifications](/iot/notifications/).'] },

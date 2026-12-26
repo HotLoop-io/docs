@@ -5,20 +5,20 @@ description: "Track every Relay from its Sparkplug births and deaths, and send r
 editUrl: false
 ---
 
-Fleet management, since 4.7.0, lets the Gateway track registered edge relays, whether they're alive, and, for an
+Fleet management, since 4.7.0, lets the Gateway track registered relays, whether they're alive, and, for an
 authorized operator, ask one to rebirth, restart, or adopt a newly pushed
-config. Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your edge relays publish to.
+config. Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your relays publish to.
 
 ## What it is not
 
 Fleet management owns its own, separate MQTT
-connection and answers a different question: is a *registered* edge relay
+connection and answers a different question: is a *registered* relay
 alive, not what value is on one of its tags. Bolting this onto the
 tag-polling driver would have meant either forcing an operator to configure
 a compatible Device just to get fleet visibility, or reaching into that
 package's private per-node bookkeeping, which was never built to be shared.
 
-**Not automatic.** An edge relay showing up on the broker does not make it a
+**Not automatic.** A relay showing up on the broker does not make it a
 fleet member. Membership is declared, a row in `fleet_members`, created
 through `POST /api/fleet`, the same distinction this app already draws
 between a tag a driver discovers and a tag someone configures. An NBIRTH

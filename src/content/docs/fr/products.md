@@ -57,7 +57,7 @@ Un produit plus petit répond donc de ce qu'il n'a pas, au lieu de faire semblan
 
 - **Une carte ARM économique, des prises connectées, quelques capteurs, un broker MQTT plein de Tasmota et de Zigbee2MQTT, ou un automate sur un établi :** IoT. C'est la plus petite image (environ 58 Mo sur arm) et l'image de PostgreSQL classique fait un sixième de celle de TimescaleDB, ce qui, sur une carte SD, est le chiffre qui compte.
 - **Un boîtier fixé à côté d'une ligne, qui alimente un SCADA en OPC UA ou publie vers le haut en Sparkplug et encaisse la perte de la liaison montante :** Edge.
-- **Le site : toutes les lignes, des rapports envoyés par courriel selon un planning, des edge relays qui remontent leurs données, plus d'un site sur un seul écran :** Gateway.
+- **Le site : toutes les lignes, des rapports envoyés par courriel selon un planning, des relays qui remontent leurs données, plus d'un site sur un seul écran :** Gateway.
 - **Un boîtier qui doit seulement interroger et transmettre, sans base de données à surveiller :** Relay. Voir la [référence Relay](/fr/relay/reference/).
 
 ## Tailles

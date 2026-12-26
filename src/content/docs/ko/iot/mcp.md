@@ -402,7 +402,7 @@ Glass 화면, 브로커, 설비 트리의 노드를 바꿀 수 있는 에이전�
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**엣지 릴레이 플릿 (Gateway)**
+**릴레이 플릿 (Gateway)**
 
 | 도구 | 경로 | 권한 |
 |---|---|---|

@@ -108,5 +108,5 @@ Oppå grinda gjør `safety.confirmWrites` (på som standard) at skjermene ber om
 Applikasjonen kan ikke håndheve alt, og det er bedre å si det enn å la deg anta.
 
 - **Det er ikke en sperre.** En utkobling som beskytter folk eller anlegget hører hjemme i PLS-en, fastkoblet der den må være, ikke i noe som kjører på et nettverk.
-- **Den overvåker ikke brokeren din.** Hvis du sender nodekommandoer til edge relays over MQTT, må brokerens egen tilgangskontroll begrense hvem som kan publisere dem til Gateways legitimasjon.
+- **Den overvåker ikke brokeren din.** Hvis du sender nodekommandoer til relays over MQTT, må brokerens egen tilgangskontroll begrense hvem som kan publisere dem til Gateways legitimasjon.
 - **OPC UA-serveren skriver gjennom Safe writes.** En innlogget bruker med `values.write` skriver en tag merket skrivbar, og `safety.allowWrites` må fortsatt være på. En anonym økt forblir skrivebeskyttet. [Skrive en tag](/nb/edge/opc-ua-server/#skrive-en-tag) har statuskodene.

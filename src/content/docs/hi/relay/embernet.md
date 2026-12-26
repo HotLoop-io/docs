@@ -20,4 +20,4 @@ EmberNet दस्तावेज़ों में यह कहाँ है:
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 
-[HotLoop Relay के सारांश](/hi/relay/overview/) पर लौटें, या [hotloop.io पर HotLoop Relay का पृष्ठ](https://hotloop.io/edge-relay/) देखें।
+[HotLoop Relay के सारांश](/hi/relay/overview/) पर लौटें, या [hotloop.io पर HotLoop Relay का पृष्ठ](https://hotloop.io/relay/) देखें।

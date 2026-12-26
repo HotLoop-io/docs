@@ -7,13 +7,13 @@ HotLoop có thể chạy broker MQTT riêng ngay trong cùng tiến trình, từ
 
 ## Vì sao nó có mặt
 
-Xuất bản ở edge (Gateway đóng vai nút edge Sparkplug) và quản lý đội thiết bị (theo dõi các edge relay đã đăng ký) đều kết nối *ra ngoài* tới một broker MQTT qua `BrokerAddress`, và chưa bao giờ tự chạy broker. Điều đó ổn khi hệ thống đã có broker, dù là một Mosquitto sẵn có hay một broker chạy cạnh HotLoop vì lý do khác. Nhưng không ổn nếu đó là lựa chọn *duy nhất*: dự án này tồn tại để giảm số bộ phận chuyển động mà một nhà máy phụ thuộc vào, và việc đòi hỏi thêm một phần hạ tầng chỉ để có trung tâm Sparkplug cho một Gateway sẽ là đưa một bộ phận chuyển động trở lại bằng cửa sau.
+Xuất bản ở edge (Gateway đóng vai nút edge Sparkplug) và quản lý đội thiết bị (theo dõi các relay đã đăng ký) đều kết nối *ra ngoài* tới một broker MQTT qua `BrokerAddress`, và chưa bao giờ tự chạy broker. Điều đó ổn khi hệ thống đã có broker, dù là một Mosquitto sẵn có hay một broker chạy cạnh HotLoop vì lý do khác. Nhưng không ổn nếu đó là lựa chọn *duy nhất*: dự án này tồn tại để giảm số bộ phận chuyển động mà một nhà máy phụ thuộc vào, và việc đòi hỏi thêm một phần hạ tầng chỉ để có trung tâm Sparkplug cho một Gateway sẽ là đưa một bộ phận chuyển động trở lại bằng cửa sau.
 
-Với `HOTLOOP_BROKER_ENABLED=true`, chính tiến trình này lắng nghe các kết nối MQTT trên địa chỉ của nó. Xuất bản ở edge, quản lý đội thiết bị, hoặc `HOTLOOP_EDGE_PUBLISH_BROKER` của một edge relay bên ngoài đều có thể trỏ tới `localhost:1883` (trong cụm, là địa chỉ Service của chính Gateway).
+Với `HOTLOOP_BROKER_ENABLED=true`, chính tiến trình này lắng nghe các kết nối MQTT trên địa chỉ của nó. Xuất bản ở edge, quản lý đội thiết bị, hoặc `HOTLOOP_EDGE_PUBLISH_BROKER` của một relay bên ngoài đều có thể trỏ tới `localhost:1883` (trong cụm, là địa chỉ Service của chính Gateway).
 
 ## Khi nào dùng, khi nào không
 
-**Hãy dùng nó** cho một Gateway, một số ít edge relay và lưu lượng mà một broker tích hợp, dùng chung tiến trình với historian, bộ máy cảnh báo và HTTP API, có thể xử lý thoải mái, trường hợp phổ biến mà toàn bộ dự án này nhắm tới: một nhà máy, một thiết bị, hạ tầng tối thiểu.
+**Hãy dùng nó** cho một Gateway, một số ít relay và lưu lượng mà một broker tích hợp, dùng chung tiến trình với historian, bộ máy cảnh báo và HTTP API, có thể xử lý thoải mái, trường hợp phổ biến mà toàn bộ dự án này nhắm tới: một nhà máy, một thiết bị, hạ tầng tối thiểu.
 
 **Đừng dùng nó** thay cho broker cấp sản xuất ở quy mô thật: nhiều ứng dụng host Sparkplug độc lập, phân phối tới rất nhiều bên nhận, cầu nối giữa các site, hoặc tải cần clustering, mở rộng theo chiều ngang hay các công cụ vận hành riêng của một broker (số đo chi tiết, ACL động, hệ sinh thái plugin) đều là lý do chính đáng để chạy Mosquitto, EMQX hay một broker chuyên dụng khác, và trỏ `EdgePublishConfig`/`FleetConfig` của chính Gateway tới đó như mọi hệ thống khác đã có thể làm. Gói này không cạnh tranh với trường hợp sử dụng đó; nó tồn tại cho những hệ thống mà nếu không sẽ không có broker nào cả.
 
@@ -38,7 +38,7 @@ Thay đổi trên một đăng nhập có hiệu lực từ gói tin kế tiếp
 
 Zigbee2MQTT là trường hợp đặc biệt: một cầu nối thông báo mọi thiết bị trên sóng vô tuyến của nó, nên hồ sơ của nó có thể xuất bản ở bất cứ đâu dưới tiền tố. Đó là việc của cầu nối, và là lý do màn hình Discovered cho thấy ai đã thông báo gì.
 
-**`HOTLOOP_BROKER_USERS`** là danh sách cũ các cặp `user:password` (chỉ dấu hai chấm đầu tiên là dấu tách, nên mật khẩu có thể chứa một dấu). Các đăng nhập này có thể làm mọi thứ, trên mọi topic, y như 4.16 và 4.17. Không ai nâng cấp vào một nhà máy mà lưu lượng Sparkplug đột nhiên bị chặn bởi một ACL họ chưa từng viết. Điều đó cũng có nghĩa mỗi đăng nhập này là một chìa khóa cho cả nhà máy. Hãy chuyển thiết bị sang các đăng nhập tạo trong HotLoop và giữ các đăng nhập từ biến môi trường cho những thứ thật sự cần tất cả: đội thiết bị, một edge relay, bộ xuất bản edge. Được kiểm tra trong thời gian không đổi; tên người dùng với mật khẩu sai bị từ chối.
+**`HOTLOOP_BROKER_USERS`** là danh sách cũ các cặp `user:password` (chỉ dấu hai chấm đầu tiên là dấu tách, nên mật khẩu có thể chứa một dấu). Các đăng nhập này có thể làm mọi thứ, trên mọi topic, y như 4.16 và 4.17. Không ai nâng cấp vào một nhà máy mà lưu lượng Sparkplug đột nhiên bị chặn bởi một ACL họ chưa từng viết. Điều đó cũng có nghĩa mỗi đăng nhập này là một chìa khóa cho cả nhà máy. Hãy chuyển thiết bị sang các đăng nhập tạo trong HotLoop và giữ các đăng nhập từ biến môi trường cho những thứ thật sự cần tất cả: đội thiết bị, một relay, bộ xuất bản edge. Được kiểm tra trong thời gian không đổi; tên người dùng với mật khẩu sai bị từ chối.
 
 **Ẩn danh** (`HOTLOOP_BROKER_ALLOW_ANONYMOUS`, mặc định `false`) là bất cứ thứ gì, cho bất kỳ ai có thể tới được cổng. Đó là lựa chọn bật riêng cho từng hệ thống, dành cho mạng LAN đáng tin cậy hoặc giàn thử nghiệm, không bao giờ là điều tiến trình này tự quyết định là ổn, và màn hình Discovered nói điều đó bằng màu đỏ khi nó đang bật. Nó không nới lỏng gì cho client có gửi tên người dùng: mật khẩu sai vẫn là mật khẩu sai.
 

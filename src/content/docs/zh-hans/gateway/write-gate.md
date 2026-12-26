@@ -108,5 +108,5 @@ write refused: press-01/Zone1_Temp: this tag is not marked writable
 应用程序无法强制一切，说明白比让您自行假设要好。
 
 - **它不是联锁。** 保护人员或工厂的跳闸属于 PLC，硬接线在它必须在的地方，而不属于任何运行在网络上的东西。
-- **它不监管您的代理服务器。** 如果您通过 MQTT 向边缘中继推送节点命令，代理服务器自己的访问控制必须限制谁能发布它们，只允许 Gateway 的凭据。
+- **它不监管您的代理服务器。** 如果您通过 MQTT 向中继推送节点命令，代理服务器自己的访问控制必须限制谁能发布它们，只允许 Gateway 的凭据。
 - **OPC UA 服务器通过 Safe writes 写入。** 持有 `values.write` 的已登录用户写入标记为可写的变量，并且 `safety.allowWrites` 仍须开启。匿名会话保持只读。[写入变量](/zh-hans/edge/opc-ua-server/#写入变量)列出了状态码。

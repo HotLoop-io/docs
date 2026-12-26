@@ -108,5 +108,5 @@ Trên cổng, `safety.confirmWrites` (mặc định bật) khiến màn hình xi
 Ứng dụng không thể ép buộc mọi thứ, và nói ra thì tốt hơn là để bạn tự cho là có.
 
 - **Nó không phải khóa liên động.** Một ngắt bảo vệ con người hoặc nhà máy thuộc về PLC, đấu dây cứng ở nơi cần thiết, không thuộc về thứ gì chạy trên mạng.
-- **Nó không giám sát broker của bạn.** Nếu bạn đẩy lệnh nút tới edge relay qua MQTT, kiểm soát truy cập của chính broker phải giới hạn ai được phát hành chúng ở thông tin xác thực của Gateway.
+- **Nó không giám sát broker của bạn.** Nếu bạn đẩy lệnh nút tới relay qua MQTT, kiểm soát truy cập của chính broker phải giới hạn ai được phát hành chúng ở thông tin xác thực của Gateway.
 - **Máy chủ OPC UA ghi qua Safe writes.** Người dùng đã đăng nhập với `values.write` ghi một tag được đánh dấu ghi được, và `safety.allowWrites` vẫn phải bật. Phiên ẩn danh vẫn chỉ đọc. [Ghi một tag](/vi/edge/opc-ua-server/#ghi-một-tag) có các mã trạng thái.

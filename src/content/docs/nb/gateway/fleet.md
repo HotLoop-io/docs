@@ -3,13 +3,13 @@ title: "Flåtestyring"
 description: "Følg hvert Relay gjennom Sparkplug-fødsler og -dødsfall, og send rebirth, omstart eller en ny enhetsfil uten å kjøre ut til boksen."
 ---
 
-Flåtestyring, siden 4.7.0, lar Gateway holde styr på registrerte edge relays, om de lever, og, for en autorisert operatør, be ett om å gjøre rebirth, starte på nytt eller ta i bruk en nylig sendt konfigurasjon. Slå den på med `HOTLOOP_FLEET_ENABLED` og pek den mot brokeren som edge relayene dine publiserer til.
+Flåtestyring, siden 4.7.0, lar Gateway holde styr på registrerte relays, om de lever, og, for en autorisert operatør, be ett om å gjøre rebirth, starte på nytt eller ta i bruk en nylig sendt konfigurasjon. Slå den på med `HOTLOOP_FLEET_ENABLED` og pek den mot brokeren som relayene dine publiserer til.
 
 ## Hva det ikke er
 
-Flåtestyring har sin egen, adskilte MQTT-tilkobling og svarer på et annet spørsmål: lever et *registrert* edge relay, ikke hvilken verdi ett av tagene har. Å skru den på driveren som poller tags ville enten ha tvunget en operatør til å sette opp en kompatibel Enhet bare for å se flåten, eller grave i den private bokføringen per node i den pakken, som aldri var laget for deling.
+Flåtestyring har sin egen, adskilte MQTT-tilkobling og svarer på et annet spørsmål: lever et *registrert* relay, ikke hvilken verdi ett av tagene har. Å skru den på driveren som poller tags ville enten ha tvunget en operatør til å sette opp en kompatibel Enhet bare for å se flåten, eller grave i den private bokføringen per node i den pakken, som aldri var laget for deling.
 
-**Ikke automatisk.** At et edge relay dukker opp på brokeren gjør det ikke til medlem av flåten. Medlemskap erklæres, som en rad i `fleet_members` opprettet med `POST /api/fleet`, samme skille som denne appen allerede gjør mellom et tag en driver oppdager og et tag noen konfigurerer. En NBIRTH fra en gruppe eller node ingen har registrert logges på debug-nivå og ignoreres ellers.
+**Ikke automatisk.** At et relay dukker opp på brokeren gjør det ikke til medlem av flåten. Medlemskap erklæres, som en rad i `fleet_members` opprettet med `POST /api/fleet`, samme skille som denne appen allerede gjør mellom et tag en driver oppdager og et tag noen konfigurerer. En NBIRTH fra en gruppe eller node ingen har registrert logges på debug-nivå og ignoreres ellers.
 
 ## Hvordan det henger sammen
 

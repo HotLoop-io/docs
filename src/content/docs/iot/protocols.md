@@ -193,7 +193,7 @@ certificate rather than each writing their own.
 
 The directory must be writable and persistent. In the Helm chart that is
 `opcuaClient.persistence.enabled` (off by default, because it adds a volume to an
-existing install); on the edge relay it is the existing `/data` volume. Without a
+existing install); on the relay it is the existing `/data` volume. Without a
 writable directory a secured device reports an error that names the variable to
 set, rather than connecting with certificates that would be lost at the next
 restart.
@@ -308,7 +308,7 @@ The password is a secret everywhere the driver and the API handle it:
   "Encrypted at rest" below), so a dump or a backup holds ciphertext. Either way,
   see [Backups and restore](/iot/backup/#protect-the-backup-files) and protect the database
   and the backup volume accordingly.
-- **The edge relay.** A device file carries the password too. In the Helm chart, put
+- **The relay.** A device file carries the password too. In the Helm chart, put
   a device file with credentials in a Secret and name it in `devicesSecret`;
   devices set directly in the chart's values end up in a ConfigMap. A device file
   pushed through fleet config push is published, retained, to an MQTT topic, so

@@ -674,7 +674,7 @@ Jeder Treiber, der eine bereits dekodierte Zahl liefert, prüft dieselbe Liste: 
 
 ### Wo es liegt
 
-Am Tag, mit ihm gespeichert. Über die API ist es die Liste `noData` bei `POST /api/tags` (siehe [die HTTP-API](/de/iot/api/#post-apitags)), im Editor ist es das Feld oben, und in einem Relay ist es dasselbe JSON im Tag der Gerätedatei (siehe [Edge-Relay-Referenz](/de/relay/reference/)). Das Speichern des Tags lädt das laufende Gerät neu, sodass eine Änderung bei der nächsten Abfrage wirksam wird und nichts von Hand neu gestartet wird. Eine erneute Entdeckung lässt die Liste eines Tags unangetastet.
+Am Tag, mit ihm gespeichert. Über die API ist es die Liste `noData` bei `POST /api/tags` (siehe [die HTTP-API](/de/iot/api/#post-apitags)), im Editor ist es das Feld oben, und in einem Relay ist es dasselbe JSON im Tag der Gerätedatei (siehe [Relay-Referenz](/de/relay/reference/)). Das Speichern des Tags lädt das laufende Gerät neu, sodass eine Änderung bei der nächsten Abfrage wirksam wird und nichts von Hand neu gestartet wird. Eine erneute Entdeckung lässt die Liste eines Tags unangetastet.
 
 ## Qualität
 

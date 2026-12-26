@@ -13,7 +13,7 @@ existence.
 
 ## Why this exists
 
-Edge publish (the Gateway acting as a Sparkplug edge node) and fleet management (tracking registered edge relays) both connect *outward* to
+Edge publish (the Gateway acting as a Sparkplug edge node) and fleet management (tracking registered relays) both connect *outward* to
 an MQTT broker over `BrokerAddress`, they have never run one themselves.
 That is fine when a deployment already has a broker, whether that's an
 existing Mosquitto instance or one run alongside HotLoop for other reasons.
@@ -23,12 +23,12 @@ infrastructure just to get a Sparkplug hub running for one Gateway would be
 adding a moving part back in through the side door.
 
 With `HOTLOOP_BROKER_ENABLED=true`, this same process listens for MQTT
-connections on its own address. Edge publish, fleet management, or an external edge relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at
+connections on its own address. Edge publish, fleet management, or an external relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at
 `localhost:1883` (in-cluster, the Gateway's own Service address) instead.
 
 ## When to use this, and when not to
 
-**Use it** for a single Gateway, a handful of edge relays, and traffic
+**Use it** for a single Gateway, a handful of relays, and traffic
 volumes an embedded broker sharing a process with the historian, the
 alarm engine and the HTTP API can comfortably absorb, the common case this
 whole project targets: one plant, one box, minimal infrastructure.
@@ -87,7 +87,7 @@ every topic, exactly like 4.16 and 4.17. Nobody upgrades
 into a plant whose Sparkplug traffic suddenly bounces off an ACL they never
 wrote. It also means each of those logins is a key to the whole plant. Move
 devices to logins made in HotLoop and keep the env ones for the things that
-really need everything: the fleet, an edge relay, the edge publisher. Checked in
+really need everything: the fleet, a relay, the edge publisher. Checked in
 constant time; a username with the wrong password is refused.
 
 **Anonymous** (`HOTLOOP_BROKER_ALLOW_ANONYMOUS`, default `false`) is anything,

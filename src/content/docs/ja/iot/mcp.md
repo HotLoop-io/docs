@@ -402,7 +402,7 @@ Glass画面、ブローカー、設備ツリーのノードを変更できるエ
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**エッジリレーのフリート (Gateway)**
+**リレーのフリート (Gateway)**
 
 | ツール | ルート | 権限 |
 |---|---|---|

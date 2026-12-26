@@ -57,7 +57,7 @@ Gateway 在 4.17.0 之前一直沿用发布时的名称：镜像 `ghcr.io/hotloo
 
 - **一台低成本 ARM 开发板、智能插座、几个传感器、装满 Tasmota 和 Zigbee2MQTT 的 MQTT 代理，或工作台上的一台 PLC：** IoT。它的镜像最小（arm 上约 58 MB），而普通 PostgreSQL 的镜像只有 TimescaleDB 的六分之一，这在 SD 卡上是关键的数字。
 - **固定在产线旁的盒子，通过 OPC UA 向 SCADA 供数，或通过 Sparkplug 向上发布，并能扛过上行链路中断：** Edge。
-- **整个站点：每条产线、按计划邮件发送的报表、上报数据的边缘中继、一块屏幕上看多个站点：** Gateway。
+- **整个站点：每条产线、按计划邮件发送的报表、上报数据的中继、一块屏幕上看多个站点：** Gateway。
 - **只需轮询和转发、没有数据库要维护的盒子：** Relay。参见 [Relay 参考](/zh-hans/relay/reference/)。
 
 ## 大小

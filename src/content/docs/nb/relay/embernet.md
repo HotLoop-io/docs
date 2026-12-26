@@ -20,4 +20,4 @@ Hvor det står i EmberNet-dokumentasjonen:
 
 [Bruke HotLoop i en bedrift](/nb/business/) dekker lisens og hvordan du kommer i kontakt med oss.
 
-Tilbake til [oversikten for HotLoop Relay](/nb/relay/overview/), eller [siden om HotLoop Relay på hotloop.io](https://hotloop.io/edge-relay/).
+Tilbake til [oversikten for HotLoop Relay](/nb/relay/overview/), eller [siden om HotLoop Relay på hotloop.io](https://hotloop.io/relay/).

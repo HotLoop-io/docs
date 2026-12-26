@@ -2270,7 +2270,7 @@ Ignition Perspective 프로젝트를 읽고 모든 뷰로 Glass 패널을 만듭
 
 ## 플릿
 
-등록된 엣지 릴레이, Sparkplug를 통한 실시간 상태, 그리고 릴레이로 보내는 명령입니다. `HOTLOOP_FLEET_ENABLED`가 필요합니다. [플릿 관리](/ko/gateway/fleet/)를 참고하세요.
+등록된 릴레이, Sparkplug를 통한 실시간 상태, 그리고 릴레이로 보내는 명령입니다. `HOTLOOP_FLEET_ENABLED`가 필요합니다. [플릿 관리](/ko/gateway/fleet/)를 참고하세요.
 
 ### `GET /api/fleet`
 
