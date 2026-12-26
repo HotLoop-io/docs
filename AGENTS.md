@@ -385,4 +385,17 @@ Eric said on December 24, 2026: "Restating things in sets of 3 is a powerful lit
 
 12.4 Check 9 for section 7: find the page's core proposition and count it. It appears at least three times, at the top, in the middle and before the final CTA.
 
+
+13. December 25, 2026 Additions: Use the Real Word, Not a Stand-In Image
+
+
+13.1 Name the real thing, and teach it when you need to.
+Plain language means simple, accurate words, not cute stand-ins. Every technical idea in our copy has a real name (encrypted, open port, container, private network). Use it.
+1. Don't replace a real term with a homey image that blurs or changes its meaning. "Locked link" suggests a padlock, not encryption. "Sealed space" means nothing to anyone.
+2. When readers may not know the real term, pair it with a familiar image the first time, so the image teaches the term: "EmberNet has zero open ports, so there are no open doors for an attacker to try." After that, either term can stand on its own.
+3. Keep an everyday word when it's already how people talk and it's defined once. "Box" for an EmberNode is fine.
+
+
+13.2 Check 10 for section 7: for every image or comparison, ask whether the real term appears with it, whether it's accurate, and whether a plant manager would find it clear rather than childish. If not, use the real word.
+
 <!-- language-guide:end -->
