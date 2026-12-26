@@ -1,0 +1,25 @@
+# Jargon and clarity in one check (Eric, 2026-12-24). It asks one question: does a plant buyer understand this line on the first read?
+# Part 1 is insider shorthand a plant buyer does not know. Part 2 is a line that is easy to read and still tells the buyer nothing.
+# Words plant buyers know pass, even when they are technical: image, approved image, container, node, control plane, firmware.
+# Never add a word here because it sounds technical. Add it only when the plain replacement is clearer than the word.
+extends: existence
+message: "'%s' is not clear to a plant buyer on the first read. Language Guide 10.2 and 11.11: say what it is and what the buyer gets, and keep a word buyers know when the replacement is vaguer."
+level: error
+ignorecase: true
+tokens:
+  # Part 1: insider shorthand
+  - 'model server'
+  - 'image either way'
+  - 'points? \w+(?:\u2019s|''s)? assistant at'
+  - '(?:daemon|stateful)sets?'
+  - 'init ?containers?'
+  - 'kubelets?'
+  - 'configmaps?'
+  - 'tmpfs'
+  # Part 2: says nothing the buyer can use
+  - '(?:software|platform|system|dashboard|console|app|tracking|EmberNet|EmberCORE|EmberSecurity|EmberFLUX|EmberRTOS|EmberOps|HotLoop|Hearth) (?:that )?(?:knows|thinks|understands|believes|cares|realizes)'
+  - 'fit for yours'
+  - 'and so on'
+  - 'things like'
+  - 'a number of'
+  - 'various'
