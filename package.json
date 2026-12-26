@@ -28,5 +28,10 @@
     "github-slugger": "^2.0.0",
     "node-html-parser": "^9.0.4",
     "opentype.js": "^2.0.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0"
+    }
   }
 }
