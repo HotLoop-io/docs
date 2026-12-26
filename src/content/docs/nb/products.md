@@ -57,7 +57,7 @@ Derfor svarer et mindre produkt for det det ikke har, i stedet for å late som:
 
 - **En ARM-boks, smarte stikkontakter, noen få sensorer, en MQTT-broker full av Tasmota og Zigbee2MQTT, eller én PLS på en arbeidsbenk:** IoT. Det er det minste imaget (omtrent 58 MB på arm), og imaget til vanlig PostgreSQL er en sjettedel av TimescaleDBs, som på et SD-kort er tallet som teller.
 - **En boks skrudd fast ved siden av en linje, som mater et SCADA over OPC UA eller publiserer oppover over Sparkplug og tåler at forbindelsen oppover faller ut:** Edge.
-- **Lokasjonen: alle linjer, rapporter sendt på e-post etter plan, edge relays som rapporterer inn, mer enn én lokasjon på én skjerm:** Gateway.
+- **Lokasjonen: alle linjer, rapporter sendt på e-post etter plan, relays som rapporterer inn, mer enn én lokasjon på én skjerm:** Gateway.
 - **En boks som bare skal hente og videresende, uten database å passe på:** Relay. Se [Relay-referansen](/nb/relay/reference/).
 
 ## Størrelser

@@ -18,4 +18,4 @@ HotLoop Relay عقدة حافة Sparkplug B بلا واجهة، تستعلم و�
 
 تغطي صفحة [استخدام HotLoop في الأعمال](/ar/business/) الترخيص وطريقة التواصل معنا.
 
-العودة إلى [نظرة عامة على HotLoop Relay](/ar/relay/overview/)، أو إلى [صفحة HotLoop Relay على hotloop.io](https://hotloop.io/edge-relay/).
+العودة إلى [نظرة عامة على HotLoop Relay](/ar/relay/overview/)، أو إلى [صفحة HotLoop Relay على hotloop.io](https://hotloop.io/relay/).

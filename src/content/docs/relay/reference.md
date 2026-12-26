@@ -21,7 +21,7 @@ different, much smaller set of dependencies. It carries no database, no web UI, 
 
 **Not able to serve a UI, take a write, or answer an MCP tool call.** All
 three need something this binary deliberately does not have: an
-authenticated identity to attribute the action to. An edge relay decides
+authenticated identity to attribute the action to. A relay decides
 nothing and confirms nothing back to a human; it reads and forwards.
 
 **Not configured through a database, and it has no config API of its own.**
@@ -78,7 +78,7 @@ instead of as a number. See [No-data values](/iot/protocols/#no-data-values).
 
 All seven of the Gateway's protocol drivers are compiled in: OPC UA, Modbus,
 MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect and HTTP. Nothing about the
-device file format is edge-relay-specific.
+device file format is relay-specific.
 
 ### Discovery (4.18.10)
 
@@ -459,7 +459,7 @@ Two endpoints, both unauthenticated, both read-only:
   under `discovery`, how each one is doing and how many devices it found (see
   [Discovery](#discovery-41810)).
 
-Deliberately no auth in front of either: an edge relay has no user database,
+Deliberately no auth in front of either: a relay has no user database,
 no session store and no identity system to build one from, and adding a
 single shared token would be theatre rather than security for two endpoints
 that expose nothing sensitive. Run it behind whatever network perimeter the
@@ -505,7 +505,7 @@ Two supported paths, both containers, no bare `podman run`
 invoked from a shell that dies with the session, and no Docker:
 
 - **`charts/hotloop-relay`**, a k3s Helm chart, separate from
-  the Gateway's own chart (`charts/hotloop`), since an edge relay is
+  the Gateway's own chart (`charts/hotloop`), since a relay is
   a genuinely different artifact that often runs in a different, smaller
   cluster than the Gateway it forwards to. Devices and tags are declared in
   `values.yaml` and rendered into a ConfigMap; the forward queue lives on a

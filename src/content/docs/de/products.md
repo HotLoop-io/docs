@@ -58,7 +58,7 @@ Darum steht ein kleineres Produkt für das gerade, was es nicht hat, statt etwas
 - **Ein Board, smarte Steckdosen, ein paar Sensoren, ein MQTT-Broker voller Tasmota und Zigbee2MQTT oder eine SPS auf dem Prüftisch:** IoT. Es hat das kleinste Image (etwa 58 MB auf arm), und das Image von reinem PostgreSQL ist ein Sechstel so groß wie das von TimescaleDB, was auf einer SD-Karte die Zahl ist, auf die es ankommt.
 - **Eine Kiste, die neben einer Linie verschraubt ist, ein SCADA über OPC UA speist oder per Sparkplug nach oben veröffentlicht und den Ausfall der Verbindung nach oben übersteht:** Edge.
 - **Der Standort: jede Linie, per E-Mail geplant versendete Berichte, Relays, die sich melden, mehr als ein Standort auf einem Bildschirm:** Gateway.
-- **Eine Kiste, die nur abfragen und weiterleiten soll, ohne Datenbank, um die man sich kümmern muss:** Relay. Siehe die [Edge-Relay-Referenz](/de/relay/reference/).
+- **Eine Kiste, die nur abfragen und weiterleiten soll, ohne Datenbank, um die man sich kümmern muss:** Relay. Siehe die [Relay-Referenz](/de/relay/reference/).
 
 ## Größen
 

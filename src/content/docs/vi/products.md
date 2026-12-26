@@ -57,7 +57,7 @@ Vì vậy một sản phẩm nhỏ hơn trả lời thẳng về những gì nó
 
 - **Một bo mạch, ổ cắm thông minh, vài cảm biến, một broker MQTT đầy Tasmota và Zigbee2MQTT, hoặc một PLC trên bàn thử:** IoT. Đây là image nhỏ nhất (khoảng 58 MB trên arm) và image PostgreSQL thường chỉ bằng một phần sáu image TimescaleDB, mà trên thẻ SD thì đó là con số quan trọng.
 - **Một hộp bắt vít cạnh một dây chuyền, cấp dữ liệu cho SCADA qua OPC UA hoặc xuất bản lên trên qua Sparkplug và chịu được lúc đường lên trên bị đứt:** Edge.
-- **Địa điểm: mọi dây chuyền, báo cáo gửi email theo lịch, các edge relay báo về, nhiều hơn một địa điểm trên một màn hình:** Gateway.
+- **Địa điểm: mọi dây chuyền, báo cáo gửi email theo lịch, các relay báo về, nhiều hơn một địa điểm trên một màn hình:** Gateway.
 - **Một hộp chỉ cần thăm dò và chuyển tiếp, không có cơ sở dữ liệu phải chăm:** Relay. Xem [tài liệu tham chiếu Relay](/vi/relay/reference/).
 
 ## Kích thước

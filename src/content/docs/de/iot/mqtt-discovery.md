@@ -321,7 +321,7 @@ Das Passwort wird mit dem Geräte-Zugangsdaten-Schlüssel (`HOTLOOP_SECRET_KEY_F
 
 ## An einem Relay
 
-Ein Relay erkennt auch, mit demselben Code, hat aber keine Datenbank, in der es eine Entscheidung halten könnte, und keinen Bildschirm, auf dem man eine treffen könnte. Es nimmt also, was es hört, liest es und leitet es über Sparkplug weiter, und nichts, was es findet, lässt sich scharf schalten: seine Tags sind wie jeder erkannte Tag schreibgeschützt, seine Geräte werden nie angenommen, und das Relay hat gar keinen Schreibpfad. Benennen Sie die Broker in seiner Geräte-Datei; siehe die [Edge-Relay-Referenz](/de/relay/reference/#discovery-41810). Ein Gerät, das Sie befehlen können, kommt von der anderen Seite dorthin: angenommen und scharf geschaltet an einem Gateway, in einer Datei, die dieses pusht. Es vergisst, was es gehört hat, wenn es stoppt, und hört es vom Broker erneut.
+Ein Relay erkennt auch, mit demselben Code, hat aber keine Datenbank, in der es eine Entscheidung halten könnte, und keinen Bildschirm, auf dem man eine treffen könnte. Es nimmt also, was es hört, liest es und leitet es über Sparkplug weiter, und nichts, was es findet, lässt sich scharf schalten: seine Tags sind wie jeder erkannte Tag schreibgeschützt, seine Geräte werden nie angenommen, und das Relay hat gar keinen Schreibpfad. Benennen Sie die Broker in seiner Geräte-Datei; siehe die [Relay-Referenz](/de/relay/reference/#discovery-41810). Ein Gerät, das Sie befehlen können, kommt von der anderen Seite dorthin: angenommen und scharf geschaltet an einem Gateway, in einer Datei, die dieses pusht. Es vergisst, was es gehört hat, wenn es stoppt, und hört es vom Broker erneut.
 
 ## Neustarts und Wiederholungen
 

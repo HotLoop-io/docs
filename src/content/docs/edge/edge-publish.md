@@ -20,7 +20,7 @@ node. With nothing given it publishes nothing and does not stop HotLoop starting
 Turning this on runs it inside the same Gateway process, still connected to
 TimescaleDB, useful when a site wants the full Gateway's UI and history
 locally as well as an uplink to a central one.
-Fleet management for many edge relays landed in 4.7.0 (tracking, from their
+Fleet management for many relays landed in 4.7.0 (tracking, from their
 births and deaths) and 4.8.0 (config push); see the fleet management page.
 
 ## Turning it on

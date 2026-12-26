@@ -20,4 +20,4 @@ Vị trí của nó trong tài liệu EmberNet:
 
 [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.
 
-Quay lại [tổng quan HotLoop Relay](/vi/relay/overview/), hoặc [trang HotLoop Relay trên hotloop.io](https://hotloop.io/edge-relay/).
+Quay lại [tổng quan HotLoop Relay](/vi/relay/overview/), hoặc [trang HotLoop Relay trên hotloop.io](https://hotloop.io/relay/).

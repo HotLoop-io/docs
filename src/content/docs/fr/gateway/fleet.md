@@ -3,13 +3,13 @@ title: "Gestion de parc"
 description: "Suivez chaque Relay par ses naissances et morts Sparkplug, et envoyez rebirth, redémarrage ou fichier d'appareils sans aller jusqu'au boîtier."
 ---
 
-La gestion de parc, depuis 4.7.0, permet à la Gateway de suivre les edge relays enregistrés, de savoir s'ils sont vivants et, pour un opérateur autorisé, de demander à l'un d'eux un rebirth, un redémarrage ou l'adoption d'une configuration qui vient d'être envoyée. Activez-la avec `HOTLOOP_FLEET_ENABLED` et pointez-la vers le broker sur lequel vos edge relays publient.
+La gestion de parc, depuis 4.7.0, permet à la Gateway de suivre les relays enregistrés, de savoir s'ils sont vivants et, pour un opérateur autorisé, de demander à l'un d'eux un rebirth, un redémarrage ou l'adoption d'une configuration qui vient d'être envoyée. Activez-la avec `HOTLOOP_FLEET_ENABLED` et pointez-la vers le broker sur lequel vos relays publient.
 
 ## Ce qu'il n'est pas
 
-La gestion de parc possède sa propre connexion MQTT, séparée, et répond à une autre question : un edge relay *enregistré* est-il vivant, et non quelle valeur porte un de ses tags. L'accrocher au pilote qui scrute les tags aurait obligé soit à configurer un Appareil compatible rien que pour voir le parc, soit à fouiller la comptabilité privée par nœud de ce paquet, qui n'a jamais été conçue pour être partagée.
+La gestion de parc possède sa propre connexion MQTT, séparée, et répond à une autre question : un relay *enregistré* est-il vivant, et non quelle valeur porte un de ses tags. L'accrocher au pilote qui scrute les tags aurait obligé soit à configurer un Appareil compatible rien que pour voir le parc, soit à fouiller la comptabilité privée par nœud de ce paquet, qui n'a jamais été conçue pour être partagée.
 
-**Pas automatique.** Un edge relay qui apparaît sur le broker ne devient pas pour autant membre du parc. L'appartenance se déclare, par une ligne de `fleet_members` créée avec `POST /api/fleet`, la même distinction que cette application fait déjà entre un tag qu'un pilote découvre et un tag que quelqu'un configure. Un NBIRTH d'un groupe ou d'un nœud que personne n'a enregistré est consigné au niveau debug, puis ignoré.
+**Pas automatique.** Un relay qui apparaît sur le broker ne devient pas pour autant membre du parc. L'appartenance se déclare, par une ligne de `fleet_members` créée avec `POST /api/fleet`, la même distinction que cette application fait déjà entre un tag qu'un pilote découvre et un tag que quelqu'un configure. Un NBIRTH d'un groupe ou d'un nœud que personne n'a enregistré est consigné au niveau debug, puis ignoré.
 
 ## Comment tout s'articule
 

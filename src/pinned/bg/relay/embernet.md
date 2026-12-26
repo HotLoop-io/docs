@@ -18,4 +18,4 @@ HotLoop Relay е Sparkplug B периферен възел без интерфе
 
 [HotLoop в бизнеса](/bg/business/) обяснява лиценза и как да се свържете с нас.
 
-Обратно към [прегледа на HotLoop Relay](/bg/relay/overview/) или към [страницата за HotLoop Relay в hotloop.io](https://hotloop.io/edge-relay/).
+Обратно към [прегледа на HotLoop Relay](/bg/relay/overview/) или към [страницата за HotLoop Relay в hotloop.io](https://hotloop.io/relay/).

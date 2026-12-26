@@ -11,7 +11,7 @@ La nota della 4.5.0 lo diceva già: la pubblicazione edge esisteva come funzione
 
 **Non è un Gateway più piccolo con meno opzioni.** È un binario diverso, con un insieme di dipendenze molto più ridotto. Non ha database, interfaccia web, autenticazione, server o client MCP, motore di automazione né registro delle entità.
 
-**Non può servire un'interfaccia, accettare una scrittura o rispondere a una chiamata di strumento MCP.** Tutte e tre richiedono ciò che questo binario non ha di proposito: un'identità autenticata a cui attribuire l'azione. Un edge relay non decide nulla e non conferma nulla a una persona; legge e inoltra.
+**Non può servire un'interfaccia, accettare una scrittura o rispondere a una chiamata di strumento MCP.** Tutte e tre richiedono ciò che questo binario non ha di proposito: un'identità autenticata a cui attribuire l'azione. Un relay non decide nulla e non conferma nulla a una persona; legge e inoltra.
 
 **Non si configura tramite database e non ha una propria API di configurazione.** Dispositivi e tag arrivano da un file JSON locale letto all'avvio, o da un file che il Gateway invia tramite il broker e che si applica in diretta (vedi [Invio della configurazione](#invio-della-configurazione-480)). Sul relay nulla resta in ascolto di una nuova configurazione: l'unico ingresso è la connessione al broker che già apre verso l'esterno.
 
@@ -49,7 +49,7 @@ Tutto ciò che segue un'interrogazione, il driver, il bus dei tag, il publisher 
 
 Un tag accetta tutto ciò che accettano quelli del Gateway, `noData` incluso: un elenco di valori grezzi che significano "nessuna misura" (lo 0x8005 di un registratore), ciascuno con il suo motivo, così un canale morto risulta errato sul relay e nel flusso Sparkplug invece di apparire come un numero. Vedi [Valori senza dati](/it/iot/protocols/#valori-senza-dati).
 
-Tutti e sette i driver di protocollo del Gateway sono compilati: OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect e HTTP. Nulla nel formato del file dei dispositivi è specifico dell'edge relay.
+Tutti e sette i driver di protocollo del Gateway sono compilati: OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect e HTTP. Nulla nel formato del file dei dispositivi è specifico del relay.
 
 ### Discovery (4.18.10)
 
@@ -203,7 +203,7 @@ Due endpoint, entrambi senza autenticazione, entrambi di sola lettura:
 - `GET /healthz`: il processo è attivo. Nient'altro; un dispositivo disconnesso non significa che questo processo non sia sano.
 - `GET /status`, un'istantanea: conteggio dei dispositivi per stato di connessione, numero di tag, profondità attuale della coda di inoltro, elenco dei protocolli compilati e `uplink`: se il broker è connesso, se è in corso una riproduzione, e cosa contiene la coda di inoltro, quanto pesa su disco e quanto ha scartato al suo limite (vedi la pagina Edge publish, "When the uplink is down"). Nessun valore dei tag, nessun indirizzo dei dispositivi, nessuna configurazione: è una superficie di monitoraggio, non una copia ridotta della schermata Glass del Gateway. `version`, `imageDigest` e `updateMode` dicono che build è e se trattiene gli aggiornamenti. Dice anche, sotto `config`, quale file dei dispositivi è in esecuzione: `source` (`local` o `pushed`), `path`, il suo `digest` sha256, `appliedAt` e `rejected`, l'ultimo file che il relay ha rifiutato e perché, finché non se ne applica uno successivo. Il digest, non il file: il Gateway può confrontarlo con ciò che ha inviato senza che indirizzi e credenziali del file escano su una porta non autenticata. Con un broker `discovery` nel file dice anche, sotto `discovery`, come sta andando ciascuno e quanti dispositivi ha trovato (vedi [Discovery](#discovery-41810)).
 
-Deliberatamente nessuna autenticazione davanti a nessuno dei due: un edge relay non ha database utenti, archivio di sessioni né sistema di identità da cui costruirne una, e aggiungere un singolo token condiviso sarebbe teatro più che sicurezza per due endpoint che non espongono nulla di sensibile. Lo esegua dietro il perimetro di rete del dispositivo stesso, la stessa aspettativa che la modalità `auth.insecure` del Gateway già documenta per un deployment dietro un proxy fidato.
+Deliberatamente nessuna autenticazione davanti a nessuno dei due: un relay non ha database utenti, archivio di sessioni né sistema di identità da cui costruirne una, e aggiungere un singolo token condiviso sarebbe teatro più che sicurezza per due endpoint che non espongono nulla di sensibile. Lo esegua dietro il perimetro di rete del dispositivo stesso, la stessa aspettativa che la modalità `auth.insecure` del Gateway già documenta per un deployment dietro un proxy fidato.
 
 ## Configurazione
 
@@ -235,7 +235,7 @@ HotLoop è stato eseguito su apparecchiature reali e server reali, e su hardware
 
 Due percorsi supportati, entrambi con container, nessun `podman run` isolato lanciato da una shell che muore con la sessione, e niente Docker:
 
-- **`charts/hotloop-relay`**, un chart Helm per k3s, separato dal chart del Gateway (`charts/hotloop`), perché un edge relay è un artefatto davvero diverso che spesso gira in un cluster diverso e più piccolo di quello del Gateway a cui inoltra. Dispositivi e tag si dichiarano in `values.yaml` e vengono resi in un ConfigMap; la coda di inoltro sta su un piccolo PVC (vedi "Persistence off" più avanti prima di disattivarlo).
+- **`charts/hotloop-relay`**, un chart Helm per k3s, separato dal chart del Gateway (`charts/hotloop`), perché un relay è un artefatto davvero diverso che spesso gira in un cluster diverso e più piccolo di quello del Gateway a cui inoltra. Dispositivi e tag si dichiarano in `values.yaml` e vengono resi in un ConfigMap; la coda di inoltro sta su un piccolo PVC (vedi "Persistence off" più avanti prima di disattivarlo).
 - **`deploy/quadlet`**, un'unità Podman Quadlet per una scheda o un piccolo PC industriale che non fa parte di alcun cluster k3s. Quadlet trasforma il container in un vero servizio systemd: parte all'avvio, riparte in caso di errore, scrive su journald; vedi il README di quella directory per l'installazione.
 
 Entrambi usano la stessa immagine e le stesse variabili d'ambiente documentate sopra.

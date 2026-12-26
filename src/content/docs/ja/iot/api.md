@@ -2270,7 +2270,7 @@ Ignition Perspective プロジェクトを読み、すべてのビューから G
 
 ## フリート
 
-登録済みのエッジリレー、Sparkplug 上のライブの稼働状況、およびそれらへのコマンドです。`HOTLOOP_FLEET_ENABLED` が必要です。[フリート管理](/ja/gateway/fleet/)を参照してください。
+登録済みのリレー、Sparkplug 上のライブの稼働状況、およびそれらへのコマンドです。`HOTLOOP_FLEET_ENABLED` が必要です。[フリート管理](/ja/gateway/fleet/)を参照してください。
 
 ### `GET /api/fleet`
 

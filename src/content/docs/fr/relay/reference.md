@@ -11,7 +11,7 @@ La note de la 4.5.0 le disait elle-même : la publication edge existait comme un
 
 **Pas un Gateway plus petit avec moins d'options.** C'est un autre binaire, avec bien moins de dépendances. Il n'embarque ni base de données, ni interface web, ni authentification, ni serveur ou client MCP, ni moteur d'automatisation, ni registre d'entités.
 
-**Incapable de servir une interface, d'accepter une écriture ou de répondre à un appel d'outil MCP.** Les trois exigent ce que ce binaire n'a volontairement pas : une identité authentifiée à laquelle attribuer l'action. Un edge relay ne décide rien et ne confirme rien à une personne ; il lit et il transmet.
+**Incapable de servir une interface, d'accepter une écriture ou de répondre à un appel d'outil MCP.** Les trois exigent ce que ce binaire n'a volontairement pas : une identité authentifiée à laquelle attribuer l'action. Un relay ne décide rien et ne confirme rien à une personne ; il lit et il transmet.
 
 **Non configuré par une base de données, et sans API de configuration propre.** Les appareils et les tags viennent d'un fichier JSON local lu au démarrage, ou d'un fichier que le Gateway pousse par le broker et qui s'applique en direct (voir [Envoi de configuration](#envoi-de-configuration-480)). Rien n'écoute sur le relay pour une nouvelle configuration : la seule entrée est la connexion au broker qu'il ouvre déjà vers l'extérieur.
 
@@ -49,7 +49,7 @@ Tout ce qui suit une interrogation, le pilote, le bus de tags, l'éditeur Sparkp
 
 Un tag accepte tout ce qu'acceptent ceux du Gateway, `noData` compris : une liste de valeurs brutes qui signifient « pas de mesure » (le 0x8005 d'un enregistreur), chacune avec sa raison, pour qu'une voie morte s'affiche en erreur sur le relay et dans le flux Sparkplug au lieu d'un nombre. Voir [Valeurs sans donnée](/fr/iot/protocols/#valeurs-sans-données).
 
-Les sept pilotes de protocole du Gateway sont compilés : OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect et HTTP. Rien dans le format du fichier d'appareils n'est propre à l'edge relay.
+Les sept pilotes de protocole du Gateway sont compilés : OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect et HTTP. Rien dans le format du fichier d'appareils n'est propre au relay.
 
 ### Discovery (4.18.10)
 
@@ -203,7 +203,7 @@ Deux endpoints, tous deux sans authentification, tous deux en lecture seule :
 - `GET /healthz` : le processus tourne. Rien de plus ; un appareil déconnecté ne rend pas ce processus malsain.
 - `GET /status`, un instantané : nombre d'appareils par état de connexion, nombre de tags, profondeur actuelle de la file de transmission, liste des protocoles compilés, et `uplink` : si le broker est connecté, si une relecture est en cours, et ce que la file de transmission contient, pèse sur disque et a abandonné à sa limite (voir la page Edge publish, « When the uplink is down »). Aucune valeur de tag, aucune adresse d'appareil, aucune configuration : c'est une surface de supervision, pas une copie réduite de l'écran Glass du Gateway. `version`, `imageDigest` et `updateMode` disent de quel build il s'agit et s'il retient les mises à jour. Il indique aussi, sous `config`, quel fichier d'appareils tourne : `source` (`local` ou `pushed`), `path`, son `digest` sha256, `appliedAt` et `rejected`, le dernier fichier que le relay a refusé et pourquoi, jusqu'à ce qu'un envoi suivant s'applique. Le digest, pas le fichier : le Gateway peut le comparer à ce qu'il a poussé sans que les adresses et identifiants du fichier sortent par un port non authentifié. Avec un broker `discovery` dans le fichier, il indique aussi, sous `discovery`, comment va chacun et combien d'appareils il a trouvés (voir [Discovery](#discovery-41810)).
 
-Délibérément aucune authentification devant l'un ou l'autre : un edge relay n'a ni base d'utilisateurs, ni magasin de sessions, ni système d'identité pour en bâtir une, et ajouter un seul jeton partagé serait du théâtre plutôt que de la sécurité pour deux endpoints qui n'exposent rien de sensible. Exécutez-le derrière le périmètre réseau dont dépend l'appareil lui-même, la même attente que documente déjà le mode `auth.insecure` du Gateway pour un déploiement derrière un proxy de confiance.
+Délibérément aucune authentification devant l'un ou l'autre : un relay n'a ni base d'utilisateurs, ni magasin de sessions, ni système d'identité pour en bâtir une, et ajouter un seul jeton partagé serait du théâtre plutôt que de la sécurité pour deux endpoints qui n'exposent rien de sensible. Exécutez-le derrière le périmètre réseau dont dépend l'appareil lui-même, la même attente que documente déjà le mode `auth.insecure` du Gateway pour un déploiement derrière un proxy de confiance.
 
 ## Configuration
 
@@ -235,7 +235,7 @@ HotLoop a été exécuté sur du vrai matériel et de vrais serveurs, et sur du 
 
 Deux chemins pris en charge, tous deux en conteneurs, aucun `podman run` isolé lancé depuis un shell qui meurt avec la session, et pas de Docker :
 
-- **`charts/hotloop-relay`**, un chart Helm k3s, séparé du chart propre du Gateway (`charts/hotloop`), car un edge relay est un artefact vraiment différent qui tourne souvent dans un autre cluster, plus petit, que le Gateway auquel il transmet. Les appareils et les tags se déclarent dans `values.yaml` et sont rendus dans un ConfigMap ; la file de transmission vit sur un petit PVC (voir « Persistence off » plus bas avant de le désactiver).
+- **`charts/hotloop-relay`**, un chart Helm k3s, séparé du chart propre du Gateway (`charts/hotloop`), car un relay est un artefact vraiment différent qui tourne souvent dans un autre cluster, plus petit, que le Gateway auquel il transmet. Les appareils et les tags se déclarent dans `values.yaml` et sont rendus dans un ConfigMap ; la file de transmission vit sur un petit PVC (voir « Persistence off » plus bas avant de le désactiver).
 - **`deploy/quadlet`**, une unité Podman Quadlet pour un boîtier ou un petit PC industriel qui ne fait pas du tout partie d'un cluster k3s. Quadlet transforme le conteneur en vrai service systemd : démarre au boot, redémarre en cas d'échec, écrit dans journald ; voir le README de ce répertoire pour l'installation.
 
 Les deux utilisent la même image et les mêmes variables d'environnement documentées plus haut.
