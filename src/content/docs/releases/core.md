@@ -7,10 +7,12 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT, Edge, Gateway and Relay are one codebase and release together from one tag, so there is one set of release notes for all four, and this is it. The latest is 4.32.25. The same notes are on [hotloop.io](https://hotloop.io/releases/core/), with the date each one went out. Flow, Cascade, HotLoop for CODESYS and Transmitter have their own, on the [release notes index](/releases/).
+HotLoop IoT, Edge, Gateway and Relay are one codebase and release together from one tag, so there is one set of release notes for all four, and this is it. The latest is 4.32.28. The same notes are on [hotloop.io](https://hotloop.io/releases/core/), with the date each one went out. Flow, Cascade, HotLoop for CODESYS and Transmitter have their own, on the [release notes index](/releases/).
 
 Every release has its own page, written the day it shipped. A note marked "coming in the next release" describes a release that is not out yet, so nothing in it is in what you have installed.
 
+- [HotLoop core 4.32.28 release notes](/releases/hotloop-4-32-28/)
+- [HotLoop core 4.32.27 release notes](/releases/hotloop-4-32-27/)
 - [HotLoop core 4.32.25 release notes](/releases/hotloop-4-32-25/)
 - [HotLoop core 4.32.24 release notes](/releases/hotloop-4-32-24/)
 - [HotLoop core 4.32.23 release notes](/releases/hotloop-4-32-23/)
