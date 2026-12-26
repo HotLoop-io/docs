@@ -72,6 +72,6 @@ El mismo flujo y los mismos comandos, el 2026-10-22, en una placa ARM económica
 
 La última fila es la honesta para una máquina que se mantiene cargada. La placa llegó a su límite de temperatura suave en menos de un minuto, empezó a reducir la frecuencia a partir de los dos minutos y se quedó a 83 a 86 C con el reloj a 1.5 a 1.7 GHz el resto del tiempo. La [página de benchmarks](/es/flow/benchmarks/#resultados-en-una-placa-arm64-de-bajo-costo) tiene la ejecución en la placa completa.
 
-La [página de benchmarks](/es/flow/benchmarks/) tiene el método y las salvedades.
+La [página de benchmarks](/es/flow/benchmarks/) tiene el método y los límites medidos.
 
 ¿Lo va a usar en una planta? [Usar HotLoop en una empresa](/es/business/) cubre la licencia y cómo contactarnos.

@@ -171,7 +171,7 @@ export const PRE = {
     { drop: /^It starts the binary, times how long until the flow answers/ },
     { sub: [ws('(8 GB, four Cortex-A76 cores, Ubuntu 26.04.1, kernel `7.0.0-1020-raspi`)'), '(8 GB, four Cortex-A76 cores)'] },
     { sub: [ws('The process, the board, the throttle readings, and what we didn\'t establish are in [docs/bench/](/flow/benchmarks/#results-on-a-raspberry-pi-5).'), 'The [benchmarks page](/flow/benchmarks/#results-on-a-low-cost-arm64-box) has the run on the board in full.'] },
-    { sub: [ws('The method and the rest of the caveats are in docs/bench/.'), 'The [benchmarks page](/flow/benchmarks/) has the method and the caveats.'] },
+    { sub: [ws('The method and the rest of the caveats are in docs/bench/.'), 'The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.'] },
   ],
   'iot/protocols': [
     { sub: [ws('A bare string is rejected as an address. gopcua would happily read `Temperature` as `ns=0;s=Temperature`, which means a typo parses cleanly into a node that does not exist and the tag reads bad forever.'),
@@ -501,7 +501,7 @@ Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a
     { sub: [ws('so you can go disagree with me on your own hardware.'), 'so you can check them on your own hardware.'] },
     { sub: [/\s+It isn't a scheduler\s+benchmark and we won't let anybody quote it as one\./, ''] },
     { sub: [/\s+The\s+idle RSS is about five times the x86 figure above and we don't know why yet\./, ''] },
-    { sub: [ws('The [benchmarks page](/flow/benchmarks/) has the method and the caveats.'), `The [benchmarks page](/flow/benchmarks/) has the method and the caveats.\n\n${PLANT}`] },
+    { sub: [ws('The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.'), `The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.\n\n${PLANT}`] },
   ],
   'flow/plant-floor': [
     { sub: [ws('`scan` could find a PLC and nothing in the palette could talk to it, which is a funny thing to ship in a product for plants. Modbus TCP, S7, EtherNet/IP, OPC UA and Sparkplug B are in now.'),
