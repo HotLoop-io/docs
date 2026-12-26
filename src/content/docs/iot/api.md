@@ -3247,7 +3247,7 @@ that works, so it says so.
 
 ## Fleet
 
-Registered edge relays, their live presence over Sparkplug, and commands to
+Registered relays, their live presence over Sparkplug, and commands to
 them. Needs `HOTLOOP_FLEET_ENABLED`. See [Fleet management](/gateway/fleet/).
 
 ### `GET /api/fleet`

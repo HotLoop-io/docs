@@ -5,7 +5,7 @@ description: "Der kopflose Sparkplug-B-Knoten zum Abfragen und Weiterleiten: Fun
 
 Das Relay ist seit 4.6.0 eine zweite Binärdatei und läuft eigenständig: ein Sparkplug-B-Edge-Knoten, der abfragt und weiterleitet, ohne Datenbank, ohne Web-Oberfläche, ohne Authentifizierung und ohne Schreibpfad. Es läuft auf einem Board oder einem kleinen Industrie-PC am Edge und leitet alles, was es liest, über denselben Sparkplug-B-Publisher, den 4.5.0 eingeführt hat, an ein vollständiges Gateway weiter, das irgendwo mit einer echten Datenbank läuft.
 
-Die Notiz zu 4.5.0 sagte es selbst: Edge Publish gab es als Funktion, die man im vollständigen Gateway-Prozess einschalten konnte, "noch nicht die eigenständige, schlankere Edge-Relay-Edition". Das hier ist diese Edition.
+Die Notiz zu 4.5.0 sagte es selbst: Edge Publish gab es als Funktion, die man im vollständigen Gateway-Prozess einschalten konnte, "noch nicht die eigenständige, schlankere Relay-Edition". Das hier ist diese Edition.
 
 ## Was es nicht ist
 
@@ -49,7 +49,7 @@ Alles nach einer Abfrage, der Treiber, der Tag-Bus, der Sparkplug-Publisher und 
 
 Ein Tag unterstützt alles, was die Tags des Gateways können, auch `noData`: eine Liste roher Werte, die "keine Messung" bedeuten (die 0x8005 eines Schreibers), jeweils mit einem Grund, damit ein toter Kanal auf dem Relay und im Sparkplug-Stream als schlecht erscheint und nicht als Zahl. Siehe [Keine-Daten-Werte](/de/iot/protocols/#werte-ohne-daten).
 
-Alle sieben Protokolltreiber des Gateways sind einkompiliert: OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect und HTTP. Am Format der Gerätedatei ist nichts Edge-Relay-spezifisch.
+Alle sieben Protokolltreiber des Gateways sind einkompiliert: OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect und HTTP. Am Format der Gerätedatei ist nichts Relay-spezifisch.
 
 ### Discovery (4.18.10)
 

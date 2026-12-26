@@ -524,7 +524,7 @@ permission their route asks for, so they stay behind the write role.
 ### Administration
 
 User accounts, settings, backups, the escalation policy, the historian targets,
-the broker logins, the fleet of edge relays and scheduled reports are the
+the broker logins, the fleet of relays and scheduled reports are the
 administrator's, and they are tools as well: forty-three of them, the same
 pattern as the rest. Each is one route run through its own handler with the
 permission that route asks for (`users.manage`, `settings.write`, `backup.run`,
@@ -591,7 +591,7 @@ Two things are the routes' own and worth knowing before relying on a tool:
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**The fleet of edge relays (Gateway)**
+**The fleet of relays (Gateway)**
 
 | Tool | Route | Permission |
 |---|---|---|

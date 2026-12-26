@@ -402,7 +402,7 @@ Due cose sono proprie delle route e vale la pena conoscerle prima di fidarsi di 
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**La flotta di edge relay (Gateway)**
+**La flotta di relay (Gateway)**
 
 | Strumento | Route | Permesso |
 |---|---|---|

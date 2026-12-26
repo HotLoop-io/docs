@@ -402,7 +402,7 @@ To ting er rutenes egne og verdt å vite før du stoler på et verktøy:
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**Flåten av edge relays (Gateway)**
+**Flåten av relays (Gateway)**
 
 | Verktøy | Rute | Tillatelse |
 |---|---|---|

@@ -156,4 +156,4 @@ Einige Dinge entscheidet das Chart für Sie:
 - Die Knoten-ID ist standardmäßig der Release-Name, nicht der Pod-Hostname. Ein Deployment-Pod bekommt bei jedem Rollout einen neuen Hostnamen, und der Host sähe jedes Mal einen neuen Edge-Knoten, mit den gepufferten Messwerten unter ihm wiedergegeben.
 - Das Deployment wechselt auf `Recreate`, und `replicaCount` muss 1 sein. Die Warteschlangendatei nimmt eine Sperre: Bei einem fortlaufenden Update kann der neue Pod sie nicht öffnen, wird nie bereit, und das Rollout hängt. Und zwei Replikate wären zwei Publisher auf einer Knoten-ID.
 
-Das Edge-Relay-Chart (`charts/hotloop-relay`) hat einen eigenen `edgePublish:`-Block nach demselben Muster, ohne `enabled`: Das Relay veröffentlicht immer.
+Das Relay-Chart (`charts/hotloop-relay`) hat einen eigenen `edgePublish:`-Block nach demselben Muster, ohne `enabled`: Das Relay veröffentlicht immer.

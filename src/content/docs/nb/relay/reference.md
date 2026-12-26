@@ -11,7 +11,7 @@ Merknaden til 4.5.0 sa det selv: edge-publisering fantes som en funksjon man kun
 
 **Ikke en mindre Gateway med færre valg.** Det er en annen binærfil med et langt mindre sett avhengigheter. Den har ingen database, ikke noe nettgrensesnitt, ingen autentisering, ingen MCP-server eller -klient, ingen automatiseringsmotor og ikke noe enhetsregister.
 
-**Kan ikke levere et grensesnitt, ta imot en skriving eller svare på et MCP-verktøykall.** Alle tre krever noe denne binærfilen bevisst ikke har: en autentisert identitet å tilskrive handlingen. En edge relay bestemmer ingenting og bekrefter ingenting tilbake til et menneske; den leser og videresender.
+**Kan ikke levere et grensesnitt, ta imot en skriving eller svare på et MCP-verktøykall.** Alle tre krever noe denne binærfilen bevisst ikke har: en autentisert identitet å tilskrive handlingen. En relay bestemmer ingenting og bekrefter ingenting tilbake til et menneske; den leser og videresender.
 
 **Ikke konfigurert gjennom en database, og den har ikke noe eget konfigurasjons-API.** Enheter og tagger kommer fra en lokal JSON-fil som leses ved oppstart, eller fra en fil Gateway sender over megleren, som tas i bruk direkte (se [Konfigurasjonssending](#konfigurasjonssending-480)). Ingenting på relayen lytter etter ny konfigurasjon: den eneste veien inn er meglerforbindelsen den allerede ringer ut på.
 
@@ -49,7 +49,7 @@ Alt etter en spørring, driveren, tagg-bussen, Sparkplug-utgiveren og videresend
 
 En tagg tar alt Gateways tagger tar, `noData` inkludert: en liste med rå verdier som betyr «ingen måling» (en logers 0x8005), hver med en årsak, slik at en død kanal vises som dårlig på relayen og i Sparkplug-strømmen i stedet for som et tall. Se [Verdier uten data](/nb/iot/protocols/#verdier-uten-data).
 
-Alle Gateways sju protokolldrivere er kompilert inn: OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect og HTTP. Ingenting i formatet på enhetsfilen er spesifikt for edge relay.
+Alle Gateways sju protokolldrivere er kompilert inn: OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect og HTTP. Ingenting i formatet på enhetsfilen er spesifikt for relay.
 
 ### Discovery (4.18.10)
 
@@ -203,7 +203,7 @@ To endepunkter, begge uten autentisering, begge skrivebeskyttet:
 - `GET /healthz`: prosessen er oppe. Ikke noe mer; at en enhet er frakoblet, betyr ikke at denne prosessen er usunn.
 - `GET /status`, et øyeblikksbilde: antall enheter per tilkoblingstilstand, antall tagger, videresendingskøens nåværende dybde, den innkompilerte protokolllisten og `uplink`: om megleren er tilkoblet, om en avspilling pågår, og hva videresendingskøen holder, veier på disk og har droppet ved grensen sin (se siden Edge publish, «When the uplink is down»). Ingen tagg-verdier, ingen enhetsadresser, ingen konfigurasjon: dette er en overvåkingsflate, ikke en mindre kopi av Gateways Glass-skjermbilde. `version`, `imageDigest` og `updateMode` sier hvilken build det er og om den holder tilbake oppdateringer. Den sier også, under `config`, hvilken enhetsfil som kjører: `source` (`local` eller `pushed`), `path`, dens sha256-`digest`, `appliedAt` og `rejected`, den siste filen relayen avviste og hvorfor, til en senere sending tas i bruk. Digesten, ikke filen: Gateway kan sammenligne den med det den sendte uten at filens adresser og legitimasjon går ut på en uautentisert port. Med en `discovery`-megler i filen sier den også, under `discovery`, hvordan hver av dem har det og hvor mange enheter den fant (se [Discovery](#discovery-41810)).
 
-Bevisst ingen autentisering foran noen av dem: en edge relay har ingen brukerdatabase, ingen øktlagring og ikke noe identitetssystem å bygge en av, og å legge til ett felles token ville vært teater, ikke sikkerhet, for to endepunkter som ikke eksponerer noe sensitivt. Kjør den bak det nettverksperimeteret selve enheten sitter bak, den samme forventningen som Gateways egen `auth.insecure`-modus allerede dokumenterer for en driftsetting bak en betrodd proxy.
+Bevisst ingen autentisering foran noen av dem: en relay har ingen brukerdatabase, ingen øktlagring og ikke noe identitetssystem å bygge en av, og å legge til ett felles token ville vært teater, ikke sikkerhet, for to endepunkter som ikke eksponerer noe sensitivt. Kjør den bak det nettverksperimeteret selve enheten sitter bak, den samme forventningen som Gateways egen `auth.insecure`-modus allerede dokumenterer for en driftsetting bak en betrodd proxy.
 
 ## Konfigurasjon
 
@@ -235,7 +235,7 @@ HotLoop er kjørt mot ekte utstyr og ekte servere, og på ekte maskinvare 2026-1
 
 To støttede veier, begge containere, ingen løs `podman run` kjørt fra et shell som dør med økten, og ingen Docker:
 
-- **`charts/hotloop-relay`**, en k3s-Helm-chart, adskilt fra Gateways egen chart (`charts/hotloop`), fordi en edge relay er en virkelig annerledes artefakt som ofte kjører i en annen, mindre klynge enn Gateway den videresender til. Enheter og tagger deklareres i `values.yaml` og rendres til et ConfigMap; videresendingskøen ligger på en liten PVC (se «Persistence off» nedenfor før du slår den av).
+- **`charts/hotloop-relay`**, en k3s-Helm-chart, adskilt fra Gateways egen chart (`charts/hotloop`), fordi en relay er en virkelig annerledes artefakt som ofte kjører i en annen, mindre klynge enn Gateway den videresender til. Enheter og tagger deklareres i `values.yaml` og rendres til et ConfigMap; videresendingskøen ligger på en liten PVC (se «Persistence off» nedenfor før du slår den av).
 - **`deploy/quadlet`**, en Podman Quadlet-enhet for en ARM-boks eller en liten industri-PC som slett ikke er en del av en k3s-klynge. Quadlet gjør containeren til en ekte systemd-tjeneste: starter ved oppstart, starter på nytt ved feil, logger til journald; se README-en i den mappen for installasjonstrinn.
 
 Begge bruker det samme imaget og de samme miljøvariablene dokumentert ovenfor.

@@ -3,13 +3,13 @@ title: "Quản lý đội thiết bị"
 description: "Theo dõi mọi Relay qua các lần sinh và chết Sparkplug, rồi gửi rebirth, khởi động lại hay tệp thiết bị mới mà không cần ra tận máy."
 ---
 
-Quản lý đội thiết bị, từ 4.7.0, cho phép Gateway theo dõi các edge relay đã đăng ký, xem chúng còn sống không và, với người vận hành được cấp quyền, yêu cầu một relay rebirth, khởi động lại hoặc nhận cấu hình vừa đẩy xuống. Bật bằng `HOTLOOP_FLEET_ENABLED` và trỏ nó tới broker mà các edge relay của bạn xuất bản lên.
+Quản lý đội thiết bị, từ 4.7.0, cho phép Gateway theo dõi các relay đã đăng ký, xem chúng còn sống không và, với người vận hành được cấp quyền, yêu cầu một relay rebirth, khởi động lại hoặc nhận cấu hình vừa đẩy xuống. Bật bằng `HOTLOOP_FLEET_ENABLED` và trỏ nó tới broker mà các relay của bạn xuất bản lên.
 
 ## Nó không phải là gì
 
-Quản lý đội thiết bị có kết nối MQTT riêng, tách biệt, và trả lời một câu hỏi khác: một edge relay *đã đăng ký* còn sống không, chứ không phải một tag của nó đang có giá trị gì. Gắn nó vào trình điều khiển thăm dò tag sẽ buộc người vận hành phải cấu hình một Thiết bị tương thích chỉ để thấy đội thiết bị, hoặc phải chọc vào sổ sách riêng theo từng nút của gói đó, thứ chưa bao giờ được làm ra để chia sẻ.
+Quản lý đội thiết bị có kết nối MQTT riêng, tách biệt, và trả lời một câu hỏi khác: một relay *đã đăng ký* còn sống không, chứ không phải một tag của nó đang có giá trị gì. Gắn nó vào trình điều khiển thăm dò tag sẽ buộc người vận hành phải cấu hình một Thiết bị tương thích chỉ để thấy đội thiết bị, hoặc phải chọc vào sổ sách riêng theo từng nút của gói đó, thứ chưa bao giờ được làm ra để chia sẻ.
 
-**Không tự động.** Một edge relay xuất hiện trên broker không vì thế mà trở thành thành viên của đội. Tư cách thành viên được khai báo, bằng một dòng trong `fleet_members` tạo qua `POST /api/fleet`, cùng cách phân biệt mà ứng dụng này đã áp dụng giữa tag do trình điều khiển phát hiện và tag do một người cấu hình. Một NBIRTH từ nhóm hoặc nút mà chưa ai đăng ký chỉ được ghi ở mức debug rồi bỏ qua.
+**Không tự động.** Một relay xuất hiện trên broker không vì thế mà trở thành thành viên của đội. Tư cách thành viên được khai báo, bằng một dòng trong `fleet_members` tạo qua `POST /api/fleet`, cùng cách phân biệt mà ứng dụng này đã áp dụng giữa tag do trình điều khiển phát hiện và tag do một người cấu hình. Một NBIRTH từ nhóm hoặc nút mà chưa ai đăng ký chỉ được ghi ở mức debug rồi bỏ qua.
 
 ## Các phần khớp nhau thế nào
 

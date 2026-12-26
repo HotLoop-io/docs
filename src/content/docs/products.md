@@ -87,7 +87,7 @@ So a smaller product answers for what it doesn't have instead of pretending:
   an SD card is the number that matters.
 - **A box bolted next to a line, feeding SCADA over OPC UA, or publishing
   upstream over Sparkplug and riding out the uplink going down:** Edge.
-- **The site: every line, reports mailed on a schedule, edge relays reporting
+- **The site: every line, reports mailed on a schedule, relays reporting
   in, more than one site on one screen:** Gateway.
 - **A box that should poll and forward and nothing else, with no database to
   look after:** Relay. See [Relay reference](/relay/reference/).

@@ -2270,7 +2270,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 ## 设备群
 
-已注册的边缘中继,它们通过 Sparkplug 的实时在线状态,以及发给它们的命令。需要 `HOTLOOP_FLEET_ENABLED`。参见[设备群管理](/zh-hans/gateway/fleet/)。
+已注册的中继,它们通过 Sparkplug 的实时在线状态,以及发给它们的命令。需要 `HOTLOOP_FLEET_ENABLED`。参见[设备群管理](/zh-hans/gateway/fleet/)。
 
 ### `GET /api/fleet`
 

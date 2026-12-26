@@ -3,13 +3,13 @@ title: "Gestión de flota"
 description: "Siga cada Relay por sus nacimientos y muertes Sparkplug, y envíe rebirth, reinicio o un archivo de dispositivos nuevo sin ir hasta el equipo."
 ---
 
-Gestión de flota, desde 4.7.0: el Gateway sigue a los edge relays registrados, sabe si están vivos y, para un operador autorizado, puede pedir a uno que haga rebirth, se reinicie o adopte una configuración recién enviada. Se activa con `HOTLOOP_FLEET_ENABLED` y se apunta al broker en el que publican sus edge relays.
+Gestión de flota, desde 4.7.0: el Gateway sigue a los relays registrados, sabe si están vivos y, para un operador autorizado, puede pedir a uno que haga rebirth, se reinicie o adopte una configuración recién enviada. Se activa con `HOTLOOP_FLEET_ENABLED` y se apunta al broker en el que publican sus relays.
 
 ## Lo que no es
 
-La gestión de flota tiene su propia conexión MQTT, separada, y responde a otra pregunta: si un edge relay *registrado* está vivo, no qué valor tiene uno de sus tags. Acoplarla al driver que sondea tags habría obligado a configurar un Dispositivo compatible solo para ver la flota, o a meterse en la contabilidad privada por nodo de ese paquete, que nunca se pensó para compartirse.
+La gestión de flota tiene su propia conexión MQTT, separada, y responde a otra pregunta: si un relay *registrado* está vivo, no qué valor tiene uno de sus tags. Acoplarla al driver que sondea tags habría obligado a configurar un Dispositivo compatible solo para ver la flota, o a meterse en la contabilidad privada por nodo de ese paquete, que nunca se pensó para compartirse.
 
-**No es automática.** Que un edge relay aparezca en el broker no lo convierte en miembro de la flota. La pertenencia se declara, con una fila en `fleet_members` creada mediante `POST /api/fleet`, la misma distinción que esta aplicación ya hace entre un tag que descubre un driver y un tag que alguien configura. Un NBIRTH de un grupo o nodo que nadie registró se anota en depuración y, por lo demás, se ignora.
+**No es automática.** Que un relay aparezca en el broker no lo convierte en miembro de la flota. La pertenencia se declara, con una fila en `fleet_members` creada mediante `POST /api/fleet`, la misma distinción que esta aplicación ya hace entre un tag que descubre un driver y un tag que alguien configura. Un NBIRTH de un grupo o nodo que nadie registró se anota en depuración y, por lo demás, se ignora.
 
 ## Cómo encaja todo
 

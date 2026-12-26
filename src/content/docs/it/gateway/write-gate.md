@@ -108,5 +108,5 @@ Sopra il gate, `safety.confirmWrites` (attivo di default) fa sì che le schermat
 L'applicazione non può imporre tutto, ed è meglio dirlo che lasciarlo dare per scontato.
 
 - **Non è un interblocco.** Uno scatto che protegge le persone o l'impianto appartiene al PLC, cablato dove deve stare, non a qualcosa che gira su una rete.
-- **Non controlla il suo broker.** Se invia comandi di nodo agli edge relay via MQTT, il controllo accessi del broker stesso deve limitare alle credenziali del Gateway chi può pubblicarli.
+- **Non controlla il suo broker.** Se invia comandi di nodo ai relay via MQTT, il controllo accessi del broker stesso deve limitare alle credenziali del Gateway chi può pubblicarli.
 - **Il server OPC UA scrive tramite Safe writes.** Un utente autenticato con `values.write` scrive un tag segnato come scrivibile, e `safety.allowWrites` deve ancora essere attivo. Una sessione anonima resta in sola lettura. [Scrivere un tag](/it/edge/opc-ua-server/#scrivere-un-tag) ha i codici di stato.

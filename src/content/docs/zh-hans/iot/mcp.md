@@ -402,7 +402,7 @@ save_tag done.
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**edge relay 机群（Gateway）**
+**relay 机群（Gateway）**
 
 | 工具 | 路由 | 权限 |
 |---|---|---|

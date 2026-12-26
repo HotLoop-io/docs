@@ -1,10 +1,10 @@
 # HotLoop Source License Agreement 1.0
 
-Every HotLoop product is under the HotLoop Source License Agreement 1.0 below: HotLoop IoT, HotLoop Edge, HotLoop Gateway, HotLoop Edge Relay, HotLoop Flow, HotLoop Cascade, HotLoop for CODESYS, HotLoop Transmitter, Spark SDK and Spark Manager. A version that was released under an earlier license stays under that license.
+Every HotLoop product is under the HotLoop Source License Agreement 1.0 below: HotLoop IoT, HotLoop Edge, HotLoop Gateway, HotLoop Relay, HotLoop Flow, HotLoop Cascade, HotLoop for CODESYS, HotLoop Transmitter, Spark SDK and Spark Manager. A version that was released under an earlier license stays under that license.
 
 **Licensor:** HotLoop LLC
 
-**Licensed Work:** HotLoop IoT, HotLoop Edge, HotLoop Gateway, HotLoop Edge Relay, HotLoop Flow, HotLoop Cascade, HotLoop for CODESYS, HotLoop Transmitter, Spark SDK and Spark Manager, in the version of each that you received. The Licensed Work is (c) 2026 HotLoop LLC.
+**Licensed Work:** HotLoop IoT, HotLoop Edge, HotLoop Gateway, HotLoop Relay, HotLoop Flow, HotLoop Cascade, HotLoop for CODESYS, HotLoop Transmitter, Spark SDK and Spark Manager, in the version of each that you received. The Licensed Work is (c) 2026 HotLoop LLC.
 
 ## 1. What you may always do
 
