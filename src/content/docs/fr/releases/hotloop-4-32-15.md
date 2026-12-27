@@ -5,4 +5,4 @@ sidebar:
   label: "4.32.15"
 ---
 
-La 4.32.15 est la version multi-architecture de la 4.32.14 : le même code, compilé pour arm64 (et arm/v7 pour Edge, IoT et le Relay) en plus d'amd64. Tout ce qui est dans la 4.32.14 y figure. Lisez la [4.32.14](https://github.com/HotLoop-io/hotloop/releases/tag/v4.32.14) pour savoir ce qui a changé.
+La 4.32.15 est la version multi-architecture de la 4.32.14 : le même code, compilé pour arm64 (et arm/v7 pour Edge, IoT et le Relay) en plus d'amd64. Tout ce qui est dans la 4.32.14 y figure. Lisez la [4.32.14](/releases/hotloop-4-32-14/) pour savoir ce qui a changé.

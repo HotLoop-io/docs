@@ -5,4 +5,4 @@ sidebar:
   label: "4.32.18"
 ---
 
-4.32.18 是 4.32.17 的多架构构建：同样的代码，除 amd64 外还为 arm64（Edge、IoT 和 Relay 另有 arm/v7）构建。4.32.17 的全部内容都包含在内。有哪些变化，请阅读 [4.32.17](https://github.com/HotLoop-io/hotloop/releases/tag/v4.32.17)。
+4.32.18 是 4.32.17 的多架构构建：同样的代码，除 amd64 外还为 arm64（Edge、IoT 和 Relay 另有 arm/v7）构建。4.32.17 的全部内容都包含在内。有哪些变化，请阅读 [4.32.17](/releases/hotloop-4-32-17/)。

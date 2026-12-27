@@ -363,6 +363,13 @@ function rewriteLinks(text, page) {
         const gDest = (g[3] && anchorToSlug.get(`${gRepo}:${g[2]}#${g[3]}`)) || fileToSlug.get(`${gRepo}:${g[2]}`);
         if (gDest) return `[${named(label, gDest, off, str)}](${slugHref(gDest, g[3] && (pageSlugs.get(gDest) || new Set()).has(g[3]) ? g[3] : '')})`;
       }
+      // A release link into a private repo is a 404 for every reader who isn't us. When this site carries that version's release notes, the link goes to them.
+      const rt = /^https:\/\/github\.com\/HotLoop-io\/([^/]+)\/releases\/tag\/v?([0-9][^/#?]*)$/.exec(target);
+      if (rt && Object.values(REPOS).some((r) => r.private && r.slug === `HotLoop-io/${rt[1]}`)) {
+        const rn = RELEASE_NOTES.find((n) => REPOS[n.repo].slug === `HotLoop-io/${rt[1]}`);
+        const rs = rn && `${rn.slugPrefix}${rt[2].replace(/\./g, '-')}`;
+        return rs && mainPages.has(rs) ? `[${label}](${slugHref(rs, '')})` : label;
+      }
       // A link into a private repo is a 404 for every reader who isn't us.
       const m = /^https:\/\/github\.com\/HotLoop-io\/([^/]+)\/(blob|tree|blame|commit|pull|issues)\//.exec(target);
       if (m && Object.values(REPOS).some((r) => r.private && r.slug === `HotLoop-io/${m[1]}`)) return label;

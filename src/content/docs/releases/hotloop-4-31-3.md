@@ -7,4 +7,4 @@ sidebar:
   label: "4.31.3"
 ---
 
-4.31.3 is the multi-arch build of 4.31.2: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64. Everything in 4.31.2 is in it, so read [4.31.2](https://github.com/HotLoop-io/hotloop/releases/tag/v4.31.2) for what changed.
+4.31.3 is the multi-arch build of 4.31.2: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64. Everything in 4.31.2 is in it, so read [4.31.2](/releases/hotloop-4-31-2/) for what changed.
