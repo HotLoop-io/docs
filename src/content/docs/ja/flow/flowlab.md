@@ -133,7 +133,7 @@ durable の `dia-mqtt-out` は、ブローカーが応答している間はそ�
 
 `dia-daq-read` は、CompactDAQ シャーシなどの NI ハードウェアのタスクを、NI 自身のオープンな gRPC Device Server を通じて読み取ります。Flow はネットワーク経由でそのサーバーと通信するため、ハードウェアは Flow と別のマシンにあっても構わず、Flow に NI のドライバーやベンダーのライブラリは要りません。静的なバイナリ1つのままです。
 
-**ハードウェアをつないだマシン** に、NI の DAQmx ドライバーと NI の gRPC Device Server(https://github.com/ni/grpc-device、MIT ライセンス)をインストールします。サーバーは、設定ファイルで変えない限りそのマシン上(`localhost`、ポート 31763)だけで待ち受けます。別のマシンの Flow から接続するには、サーバーの `server_config.json` で `address` を `[::]` または使いたいインターフェースに設定し、設定の隣の `certs` フォルダーにファイルを置いて `server_cert`、`server_key`、相互 TLS では `root_cert` を設定して TLS を有効にします。お使いのバージョンの詳細は NI の README にあります。サーバーの既定の保護されていないポートを工場のネットワークに開けたままにしないでください。到達できる人は誰でもハードウェアを操作できます。
+**ハードウェアをつないだマシン** に、NI の DAQmx ドライバーと NI の gRPC Device Server([github.com/ni/grpc-device](https://github.com/ni/grpc-device)、MIT ライセンス)をインストールします。サーバーは、設定ファイルで変えない限りそのマシン上(`localhost`、ポート 31763)だけで待ち受けます。別のマシンの Flow から接続するには、サーバーの `server_config.json` で `address` を `[::]` または使いたいインターフェースに設定し、設定の隣の `certs` フォルダーにファイルを置いて `server_cert`、`server_key`、相互 TLS では `root_cert` を設定して TLS を有効にします。お使いのバージョンの詳細は NI の README にあります。サーバーの既定の保護されていないポートを工場のネットワークに開けたままにしないでください。到達できる人は誰でもハードウェアを操作できます。
 
 **ノードでは** 次を設定します。
 
