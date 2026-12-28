@@ -969,7 +969,6 @@ add('iot/api',
 add('releases/hotloop-4-26-5',
   { sub: [ws("4.26.5 is the multi-arch build of 4.26.3: the same code, built for"), "4.26.5 is the multi-arch build of 4.26.3. It is the same code. It is built for"] },
   { sub: [ws("4.26.4, the first try, never published: its test job ran the browser tests four minutes past their limit on a slower runner. They now have a limit of their own. Read"), "Read"] },
-  { sub: [/\[4\.26\.3\]\(https:\/\/github\.com\/HotLoop-io\/hotloop\/releases\/tag\/v4\.26\.3\)/g, '[4.26.3](/releases/hotloop-4-26-3/)'] },
 );
 add('iot/authentication',
   { sub: [ws("The home assistant (`Embernet-ai/homefire-assistant`) hears a person and acts for them."), "The voice assistant hears a person and acts for them."] },
@@ -1018,7 +1017,6 @@ add('releases/hotloop-4-27-0',
   { sub: [ws("A kid commands lights, fans and switches and reads the rooms; a guest commands lights; an adult does what an operator does and sees where the household is."), "A kid commands lights, fans and switches and reads the rooms. A guest commands lights. An adult does what an operator does and sees where the household is."] },
 );
 add('releases/hotloop-4-27-1',
-  { sub: [/\[4\.27\.0\]\(https:\/\/github\.com\/HotLoop-io\/hotloop\/releases\/tag\/v4\.27\.0\)/g, '[4.27.0](/releases/hotloop-4-27-0/)'] },
   { sub: [ws("4.27.1 is the multi-arch build of 4.27.0: the same code, built for"), "4.27.1 is the multi-arch build of 4.27.0. It is the same code. It is built for"] },
   { sub: [ws("Everything in 4.27.0 is in it, so read"), "Everything in 4.27.0 is in it. Read"] },
 );
@@ -1066,5 +1064,4 @@ add('releases/hotloop-4-32-23',
 // Core 4.32.24: the multi-arch build says it brings 4.32.23 to every architecture, in sentences of 20 words or fewer.
 add('releases/hotloop-4-32-24',
   { sub: [ws('4.32.24 is the multi-arch build of 4.32.23: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64.'), '4.32.24 brings the 4.32.23 release to every architecture, with the same code on arm64 and amd64. Edge, IoT and the Relay also run on arm/v7.'] },
-  { sub: [/\[4\.32\.23\]\(https:\/\/github\.com\/HotLoop-io\/hotloop\/releases\/tag\/v4\.32\.23\)/g, '[4.32.23](/releases/hotloop-4-32-23/)'] },
 );
