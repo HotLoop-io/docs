@@ -3,10 +3,6 @@ title: "Διαμόρφωση"
 description: "Κάθε ρύθμιση που διαβάζει το Flow, η προεπιλογή της, η μεταβλητή περιβάλλοντος που την αντικαθιστά και τι κάνει μια λάθος τιμή στην εκκίνηση."
 ---
 
-:::note[Καλύπτει και όσα έρχονται]
-Αυτή η σελίδα καλύπτει και μερικά πράγματα πιο νέα από το HotLoop Flow 2.18.5, την τελευταία έκδοση. Μέρος τους μπορεί να μην υπάρχει σε αυτό που έχετε εγκαταστήσει. Οι [σημειώσεις έκδοσης](/el/releases/) λένε τι άλλαξε.
-:::
-
 Δηλωτικό YAML με αντικατάσταση από μεταβλητές περιβάλλοντος. Μπορείτε να το επικυρώσετε, να το συγκρίνετε, να το παράγετε από ένα ConfigMap και να το αναλύσετε χωρίς να το εκτελέσετε, και αυτό είναι όλα όσα πρέπει να επιτρέπει ένα αρχείο διαμόρφωσης, και τίποτα παραπάνω. Κάθε πεδίο παρακάτω είναι προαιρετικό και εμφανίζεται με την προεπιλογή του.
 
 ```yaml
@@ -27,6 +23,9 @@ data:
   credentialSecret: ""      # empty means plaintext, which is refused by default
   allowPlaintextCredentials: false
   backupGenerations: 3
+
+writes:
+  enabled: true             # the write gate's master switch; off refuses every Modbus write and records it as refused
 
 history:
   retain: 100               # deployment records kept under data.dir/deployments; 0 keeps all
@@ -75,7 +74,7 @@ discovery:
   allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: true
+  enabled: false            # ships off; true turns it on, for the commands named here
   allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
@@ -144,9 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Κεφαλίδες για τον συλλέκτη, ζεύγη `Name=value` χωρισμένα με κόμματα, που προστίθενται σε όσες υπάρχουν στο αρχείο. Για ένα κλειδί API που δεν έχει θέση σε ένα ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | Η ποσόστωση δίσκου για τα ανθεκτικά καλώδια και πόσο περιμένει ένα παραδομένο μήνυμα για να σημανθεί ως ολοκληρωμένο. |
 | `HOTLOOP_FLOW_TESTS_GATE` | Η [πύλη ανάπτυξης](/el/flow/tests/#η-πύλη-ανάπτυξης), ενεργή από προεπιλογή· το `false` την απενεργοποιεί. |
+| `HOTLOOP_FLOW_WRITES_ENABLED` | Ο γενικός διακόπτης της [πύλης εγγραφής](/el/flow/write-gate/), ενεργός από προεπιλογή· το `false` απορρίπτει κάθε εγγραφή Modbus και καταγράφει την καθεμία ως απορριφθείσα. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Καταγραφή. |
 | `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Κόμβοι ανακάλυψης, ενεργοί από προεπιλογή· το `false` τους απενεργοποιεί. Τα CIDR χωρισμένα με κόμμα αντικαθιστούν τα προεπιλεγμένα ιδιωτικά εύρη. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Ο κόμβος exec, ενεργός από προεπιλογή· το `false` τον απενεργοποιεί. Οι εντολές χωρισμένες με κόμμα αντικαθιστούν τα προεπιλεγμένα εργαλεία πεδίου. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Ο κόμβος exec, ανενεργός από προεπιλογή· το `true` τον ενεργοποιεί και χρειάζεται εντολές που ορίζονται στο `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` (χωρισμένες με κόμμα), επειδή η ενεργοποίηση χωρίς καμία είναι σφάλμα εκκίνησης. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Πού βρίσκονται τα plugins και ποια κλειδιά εκδοτών είναι έμπιστα. Κλειδιά χωρισμένα με κόμματα. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Τι μπορούν να χρησιμοποιούν τα plugins: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | Τα όρια μνήμης και χρόνου ανά μήνυμα ενός κόμβου plugin. |

@@ -3,10 +3,6 @@ title: "Postura de seguridad"
 description: "Sin inicio de sesión no arranca, exec viene desactivado, los archivos están acotados y las credenciales se cifran. Qué rechaza Flow y cómo desactivarlo."
 ---
 
-:::note[Incluye lo que viene]
-Esta página también cubre algunas cosas más nuevas que HotLoop Flow 2.18.5, la última versión. Es posible que parte de ello no esté en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
-:::
-
 La regla de fondo: cualquiera que pueda desplegar un flujo puede hacer que la máquina haga cosas, porque para eso sirven los flujos. Por eso "quién puede desplegar un flujo" lo responde el operador, y nunca un valor por defecto.
 
 **No arranca sin autenticación.** No es una advertencia en un registro que nadie lee, ni un valor por defecto que se espera que usted cambie: es un error de arranque con la solución escrita al lado. Desactivarla requiere `HOTLOOP_FLOW_INSECURE=true` en el entorno, porque un archivo de configuración no puede hacerlo por sí solo: el archivo es donde acaba lo que se copia y se pega. Si lo hace, el registro avisa en cada arranque y el editor lleva una insignia de **no login**, para que la siguiente persona sepa que la puerta está abierta.

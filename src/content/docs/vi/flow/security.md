@@ -3,10 +3,6 @@ title: "Tư thế bảo mật"
 description: "Không đăng nhập là lỗi khởi động, exec xuất xưởng ở trạng thái tắt, nút tệp bị giới hạn, thông tin xác thực được mã hóa. Flow từ chối gì và cách tắt."
 ---
 
-:::note[Bao gồm cả những gì sắp có]
-Trang này cũng nói về một vài điểm mới hơn HotLoop Flow 2.18.5, bản phát hành mới nhất. Một phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết có gì thay đổi.
-:::
-
 Quy tắc nằm bên dưới tất cả những điều này: bất kỳ ai có thể triển khai một luồng đều có thể khiến máy làm mọi việc, vì luồng sinh ra là để làm vậy. Nên câu hỏi "ai được triển khai một luồng" do người vận hành trả lời, và không bao giờ do một giá trị mặc định.
 
 **Nó không khởi động nếu không có xác thực.** Không phải một cảnh báo trong nhật ký không ai đọc, không phải một mặc định mà bạn được tin sẽ đổi: đó là lỗi khởi động với cách sửa được in ngay bên cạnh. Tắt nó cần `HOTLOOP_FLOW_INSECURE=true` trong môi trường, vì một tệp cấu hình không thể tự làm việc này: tệp là nơi những thứ sao chép và dán rơi vào. Làm vậy thì nhật ký cảnh báo ở mỗi lần khởi động và trình soạn thảo mang một huy hiệu **no login**, để người kế tiếp biết cửa đang mở.

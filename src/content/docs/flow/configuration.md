@@ -5,10 +5,6 @@ description: "Every setting Flow reads, its default, its environment override an
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Flow 2.18.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 Declarative YAML with environment overrides. You can validate it, diff it,
 template it out of a ConfigMap and reason about it without running it, which is
 everything a config file should let you do and nothing more. Every field below is
@@ -32,6 +28,9 @@ data:
   credentialSecret: ""      # empty means plaintext, which is refused by default
   allowPlaintextCredentials: false
   backupGenerations: 3
+
+writes:
+  enabled: true             # the write gate's master switch; off refuses every Modbus write and records it as refused
 
 history:
   retain: 100               # deployment records kept under data.dir/deployments; 0 keeps all
@@ -80,7 +79,7 @@ discovery:
   allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: true
+  enabled: false            # ships off; true turns it on, for the commands named here
   allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
@@ -154,9 +153,10 @@ Secret.
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Headers for the collector, `Name=value` pairs separated by commas, added to any in the file. For an API key that has no business in a ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | The disk quota for durable wires, and how long a delivered message waits to be marked done. |
 | `HOTLOOP_FLOW_TESTS_GATE` | The [deploy gate](/flow/tests/#the-deploy-gate), on by default; `false` turns it off. |
+| `HOTLOOP_FLOW_WRITES_ENABLED` | The [write gate](/flow/write-gate/) master switch, on by default; `false` refuses every Modbus write and records each one as refused. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Logging. |
 | `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Discovery nodes, on by default; `false` turns them off. Comma-separated CIDRs replace the default private ranges. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | The exec node, on by default; `false` turns it off. Comma-separated commands replace the default field tools. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | The exec node, off by default; `true` turns it on, and it needs commands named in `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` (comma-separated), because enabled with none is a startup error. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Where plugins are, and the publisher keys to trust. Comma-separated keys. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | What plugins may use: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | The ceilings on a plugin node's memory and per-message time. |

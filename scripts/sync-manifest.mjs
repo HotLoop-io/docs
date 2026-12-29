@@ -58,6 +58,9 @@ export const GLOBAL_RULES = [
   [/a real Raspberry Pi\b/g, 'a real low-cost ARM board'],
   [/Raspberry Pi 5/g, 'low-cost ARM board'],
   [/Raspberry Pi/g, 'low-cost ARM box'],
+  // A source that says "a Pi" in prose means a low-cost box (the Flow README opening and deploying guide did, until their own fix is in a release).
+  [/\ba Pi\b/g, 'a low-cost box'],
+  [/\bA Pi\b/g, 'A low-cost box'],
   [/\byour Pis\b/g, 'your low-cost boards'],
   [ws("the entity API is Home Assistant's shape, so that anything which already speaks it speaks this"),
     'the entity API uses the common entity, state and service shape, so that anything which already speaks it speaks this'],
@@ -112,7 +115,7 @@ export const PAGES = [
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/notifications', repo: 'hotloop', file: 'docs/NOTIFY.md', title: 'Alarm notifications', description: 'ntfy, Gotify, Discord, webhooks and email. Press Acknowledge on your phone and the alarm is acknowledged, signed and single use.' },
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/mcp', repo: 'hotloop', file: 'docs/MCP.md', title: 'Agent access', description: 'Let an agent read the whole plant and touch only what you armed, through the write gate, with a stated reason logged next to every write.' },
 
-  { product: 'iot', group: 'Devices and data', slug: 'iot/protocols', repo: 'hotloop', file: 'docs/PROTOCOLS.md', title: 'Native Drivers for a PLC Gateway', linkLabel: 'Native drivers', description: 'A PLC gateway with nineteen native drivers: OPC UA gateway, Modbus TCP gateway, MQTT Sparkplug B, EtherNet/IP gateway, S7comm, MTConnect and HTTP.' },
+  { product: 'iot', group: 'Devices and data', slug: 'iot/protocols', repo: 'hotloop', file: 'docs/PROTOCOLS.md', title: 'Native Drivers for a PLC Gateway', linkLabel: 'Native drivers', description: 'A PLC gateway with twenty native drivers: OPC UA gateway, Modbus TCP gateway, MQTT Sparkplug B, EtherNet/IP gateway, S7comm, MTConnect and HTTP.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/serial-protocols', repo: 'hotloop', file: 'docs/SERIAL-PROTOCOLS.md', title: 'Serial and text protocol devices', description: 'Bring AV receivers, projectors, displays, matrix switchers, lighting and pool gear online with one driver. Write, test and share definitions yourself.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/firmata', repo: 'hotloop', file: 'docs/FIRMATA.md', title: 'Arduino I/O', description: 'Plug in an Arduino and its pins become tags. Read a switch, drive a relay, dim an LED, turn a servo or read I2C, over USB or TCP.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/onvif', repo: 'hotloop', file: 'docs/ONVIF.md', title: 'ONVIF cameras', description: 'Add any ONVIF camera, encoder or NVR with its address and login. Get streams, snapshots, pan tilt zoom, and motion and tamper events as tags.' },
@@ -238,6 +241,13 @@ export const SLUG_RULES = {
   'releases/cascade-0-1-1': [
     [ws('The registry is private. `podman login ghcr.io` as root once, or the pull fails and the box stays on what it has.'), 'The registry was private for this release, so it wanted a `podman login ghcr.io` as root first. The image and chart are public from 0.1.2 on and pull with no login.'],
   ],
+  // The write gate paragraphs in the Flow README run past 20 words a sentence, which the Language Guide caps. Same facts, shorter sentences.
+  'flow/write-gate': [
+    [ws("Every Modbus write a flow makes goes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range, writes an audit row before the value is sent and completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries, and the row names the device and unit, the target (such as `holding:100:float32`), the value or list, and the flow and node that asked."),
+      "Every Modbus write a flow makes goes through the write gate HotLoop Gateway uses. No value reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range. It writes an audit row before the value is sent, completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries. The row names the device and unit, the target (such as `holding:100:float32`) and the value or list. It also names the flow and node that asked."],
+    [ws("The state database holds the two tables: `write_tag` (set `writable` to 0 to switch a target off, or set `has_range`, `min_value` and `max_value` to refuse a number outside its limits) and `write_audit`."),
+      "The state database holds two tables, `write_tag` and `write_audit`. In `write_tag`, set `writable` to 0 to switch a target off. Set `has_range`, `min_value` and `max_value` to refuse a number outside its limits."],
+  ],
   // The 2.22.0 notes are tagged and cannot change, and four of their sentences run past 20 words, which the Language Guide caps. Same facts, shorter sentences.
   'releases/flow-2-22-0': [
     [ws('puts every Modbus write a flow makes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record, a range check and an off switch.'), 'puts every Modbus write a flow makes through the write gate HotLoop Gateway uses. A value never reaches your equipment without a record, a range check and an off switch.'],
@@ -269,6 +279,10 @@ Object.assign(SLUG_RULES, {
   'gateway/reports': [
     [ws('Ops <ops@example.com>'), 'Support <support@example.com>'],
     [/ops@example\.com/g, 'support@example.com'],
+  ],
+  // The sync refuses the license name on purpose. This sentence credits a library the Kafka target links, so it says permissive and keeps the credit.
+  'iot/historian-targets': [
+    [ws('package on [gokrb5](https://github.com/jcmturner/gokrb5) (Apache-2.0)'), 'package on [gokrb5](https://github.com/jcmturner/gokrb5) (permissively licensed)'],
   ],
   'iot/mcp': [
     [/mcp:pat@example\.com/g, 'mcp:support@example.com'],

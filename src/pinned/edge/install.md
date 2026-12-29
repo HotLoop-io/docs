@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.27.1
+reviewed: hotloop=4.33.1
 title: "Install HotLoop Edge {{hotloop}}"
 description: "Install HotLoop Edge on k3s with Helm, or on an industrial PC with Podman Quadlet. The OPC UA server and Sparkplug publishing are on from the first start."
 sidebar:

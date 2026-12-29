@@ -3,10 +3,6 @@ title: "الإعدادات"
 description: "كل إعداد تقرؤه Flow وقيمته الافتراضية ومتغير البيئة الذي يتجاوزه وما تفعله قيمة خاطئة عند بدء التشغيل."
 ---
 
-:::note[يتناول أيضًا ما هو قادم]
-تتناول هذه الصفحة أيضًا بعض الأمور الأحدث من HotLoop Flow 2.18.5، وهو أحدث إصدار. قد لا يكون بعضها موجودًا فيما ثبّتّه. [ملاحظات الإصدار](/ar/releases/) توضح ما الذي تغيّر.
-:::
-
 ملف YAML تصريحي مع تجاوز عبر متغيرات البيئة. يمكنك التحقق منه ومقارنته وتوليده من ConfigMap والتفكير فيه دون تشغيله، وهذا كل ما ينبغي أن يتيحه ملف الإعدادات ولا شيء أكثر. كل حقل أدناه اختياري ومعروض بقيمته الافتراضية.
 
 ```yaml
@@ -27,6 +23,9 @@ data:
   credentialSecret: ""      # empty means plaintext, which is refused by default
   allowPlaintextCredentials: false
   backupGenerations: 3
+
+writes:
+  enabled: true             # the write gate's master switch; off refuses every Modbus write and records it as refused
 
 history:
   retain: 100               # deployment records kept under data.dir/deployments; 0 keeps all
@@ -75,7 +74,7 @@ discovery:
   allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: true
+  enabled: false            # ships off; true turns it on, for the commands named here
   allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
@@ -144,9 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | ترويسات الجامع، أزواج `Name=value` مفصولة بفواصل، تُضاف إلى ما في الملف. لمفتاح API لا مكان له في ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | حصة القرص للأسلاك الدائمة، ومدة انتظار الرسالة المسلَّمة قبل أن تُعلَّم منتهية. |
 | `HOTLOOP_FLOW_TESTS_GATE` | [بوابة النشر](/ar/flow/tests/#بوابة-النشر)، مفعّلة افتراضيًا؛ و`false` يعطّلها. |
+| `HOTLOOP_FLOW_WRITES_ENABLED` | المفتاح الرئيسي لـ[بوابة الكتابة](/ar/flow/write-gate/)، مفعّل افتراضياً؛ وتؤدي القيمة `false` إلى رفض كل عملية كتابة Modbus وتسجيل كل واحدة منها على أنها مرفوضة. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | التسجيل. |
 | `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | عقد الاكتشاف، مفعّلة افتراضيًا؛ و`false` يعطّلها. وتحلّ نطاقات CIDR المفصولة بفواصل محل النطاقات الخاصة الافتراضية. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | عقدة exec، مفعّلة افتراضيًا؛ و`false` يعطّلها. وتحلّ الأوامر المفصولة بفواصل محل أدوات الميدان الافتراضية. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | عقدة exec، معطّلة افتراضياً؛ تفعّلها القيمة `true`، وتحتاج إلى أوامر مذكورة في `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` (مفصولة بفواصل)، لأن تفعيلها دون أي أمر خطأ في بدء التشغيل. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | أين توجد الإضافات، ومفاتيح الناشرين الموثوقة. مفاتيح مفصولة بفواصل. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | ما يمكن للإضافات استخدامه: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | الحدود القصوى لذاكرة عقدة الإضافة ولوقتها لكل رسالة. |

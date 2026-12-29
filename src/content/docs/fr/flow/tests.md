@@ -3,10 +3,6 @@ title: "Des tests à côté des flux"
 description: "Écrivez un fichier de tests à côté d'un flux, lancez-le sur une horloge simulée, conditionnez le déploiement à sa réussite : rien ne sort du test."
 ---
 
-:::note[Couvre ce qui arrive]
-Cette page couvre aussi quelques nouveautés plus récentes que HotLoop Flow 2.18.5, la dernière version. Une partie peut ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
-:::
-
 « Ma modification a-t-elle cassé la ligne ? » doit trouver sa réponse avant le déploiement, auprès de la personne qui modifie, et non à 3 h du matin auprès de la personne d'astreinte. Un flux peut donc avoir des tests, en YAML, qui vivent à côté du fichier du flux et passent par la même relecture :
 
 ```yaml

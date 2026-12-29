@@ -14,14 +14,14 @@
     },
     "flow": {
       "slug": "HotLoop-io/hotloop-flow",
-      "ref": "353f38f",
-      "sha": "353f38fa9e104827fc2173916a9f2b04bade4a29",
+      "ref": "v2.22.0",
+      "sha": "621b34e4e1f088cdc70fae3e294c143e48a20f9c",
       "release": {
-        "tag": "v2.18.5",
-        "version": "2.18.5",
+        "tag": "v2.22.0",
+        "version": "2.22.0",
         "prerelease": false,
-        "publishedAt": "2026-11-29T01:09:50Z",
-        "sha": "36ee38f176feb504f3c40882f535cc48030f17f7"
+        "publishedAt": "2026-12-29T03:46:55Z",
+        "sha": "35d99d887f43d8a42e662136575d825ee42318ea"
       }
     },
     "cascade": {
@@ -616,7 +616,7 @@
       "group": "Start here",
       "title": "HotLoop Flow",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -715,7 +715,7 @@
       "group": "Review and test",
       "title": "Tests next to the flows",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -825,7 +825,18 @@
       "group": "Run it",
       "title": "Security posture",
       "label": null,
-      "status": "changed",
+      "status": "released",
+      "repo": "flow",
+      "source": "README.md",
+      "release": false
+    },
+    {
+      "slug": "flow/write-gate",
+      "product": "flow",
+      "group": "Run it",
+      "title": "Every Modbus write leaves a record",
+      "label": null,
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -836,7 +847,7 @@
       "group": "Run it",
       "title": "Configuration",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "README.md",
       "release": false
@@ -891,7 +902,7 @@
       "group": "Run it",
       "title": "Deploying Flow",
       "label": null,
-      "status": "changed",
+      "status": "released",
       "repo": "flow",
       "source": "docs/deploying.md",
       "release": false

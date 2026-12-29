@@ -3,10 +3,6 @@ title: "Pruebas junto a los flujos"
 description: "Escriba un archivo de pruebas junto a un flujo, ejecútelo con un reloj simulado, condicione el despliegue a que pase y nada sale de la prueba."
 ---
 
-:::note[Incluye lo que viene]
-Esta página también cubre algunas cosas más nuevas que HotLoop Flow 2.18.5, la última versión. Es posible que parte de ello no esté en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
-:::
-
 "¿Mi cambio rompió la línea?" debe responderse antes del despliegue, por quien hace el cambio, y no a las 3 de la madrugada por quien está de guardia. Por eso un flujo puede tener pruebas, que son YAML y viven junto al archivo del flujo y pasan por la misma revisión:
 
 ```yaml

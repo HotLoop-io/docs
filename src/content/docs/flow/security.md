@@ -5,10 +5,6 @@ description: "No login is a startup error, exec ships off, file nodes are fenced
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Flow 2.18.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 The rule underneath all of this: anyone who can deploy a flow can make the box do
 things, because that's what flows are for. So "who can deploy a flow" gets
 answered by the operator, and never by a default.

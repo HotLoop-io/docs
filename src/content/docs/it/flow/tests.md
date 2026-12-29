@@ -3,10 +3,6 @@ title: "Test accanto ai flussi"
 description: "Scrivete un file di test accanto a un flusso, eseguitelo su un orologio simulato, subordinate il deploy al suo esito: nulla esce dal test."
 ---
 
-:::note[Include ciò che sta per arrivare]
-Questa pagina descrive anche alcune novità più recenti di HotLoop Flow 2.18.5, l'ultima versione. Una parte potrebbe non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
-:::
-
 "La mia modifica ha rotto la linea?" deve trovare risposta prima del deploy, da chi fa la modifica, non alle 3 di notte da chi è di reperibilità. Per questo un flusso può avere dei test: sono in YAML, stanno accanto al file del flusso e passano dalla stessa revisione:
 
 ```yaml
