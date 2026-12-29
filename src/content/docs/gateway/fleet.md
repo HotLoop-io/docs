@@ -7,7 +7,11 @@ editUrl: false
 
 Fleet management, since 4.7.0, lets the Gateway track registered relays, whether they're alive, and, for an
 authorized operator, ask one to rebirth, restart, or adopt a newly pushed
-config. Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your relays publish to.
+config. On by default in the Gateway: with no `HOTLOOP_FLEET_BROKER` it
+listens on the Gateway's own embedded broker, logged in as HotLoop itself, so
+a relay pointed at the Gateway shows up with nothing configured. A Gateway
+whose embedded broker is off stays idle until it has one, or a broker is named
+in `HOTLOOP_FLEET_BROKER`.
 
 ## What it is not
 
@@ -125,8 +129,9 @@ it again once the relay is back.
 Every relay puts its version and the digest of its image in each birth, and so
 does an Edge or a Gateway with edge publish on, so a box registered here as a
 member shows the same (string
-metrics named `Node Info/Version` and `Node Info/ImageDigest`, with no alias, so
-a Sparkplug host that doesn't know them ignores them). `GET /api/fleet` shows
+metrics named `HotLoop/Version` and `HotLoop/ImageDigest`, with no alias, so
+a Sparkplug host that doesn't know them ignores them; relays older than this
+release say them as `Node Info/...`, and the Gateway reads both). `GET /api/fleet` shows
 them as `release` on each member: `version`, `imageDigest` and `since`, when the
 Gateway first heard that build. A relay from before this reports none, and the
 Gateway says nothing about it rather than invent an "unknown build".
@@ -183,8 +188,8 @@ Two layers, deliberately not one:
 
 | Variable | Default | <span class="sr-only">Details</span> |
 |---|---|---|
-| `HOTLOOP_FLEET_ENABLED` | `false` | The feature is off until this is set |
-| `HOTLOOP_FLEET_BROKER` | n/a | Required when enabled. Bare host, `host:port`, or a full URL |
+| `HOTLOOP_FLEET_ENABLED` | `true` | Set `false` to switch fleet management off. Set to `true` on a box with no embedded broker and no `HOTLOOP_FLEET_BROKER` and HotLoop refuses to start, saying so |
+| `HOTLOOP_FLEET_BROKER` | the embedded broker | Bare host, `host:port`, or a full URL. Unset, the fleet manager uses the Gateway's own broker and its own login (`HOTLOOP_FLEET_USER` and `_PASSWORD`, `_TLS` do not apply to it) |
 | `HOTLOOP_FLEET_USER` / `_PASSWORD` | n/a | Broker credentials |
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Per-deployment opt-in; never set this by default |

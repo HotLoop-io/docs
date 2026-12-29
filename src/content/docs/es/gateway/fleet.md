@@ -3,7 +3,7 @@ title: "Gestión de flota"
 description: "Siga cada Relay por sus nacimientos y muertes Sparkplug, y envíe rebirth, reinicio o un archivo de dispositivos nuevo sin ir hasta el equipo."
 ---
 
-Gestión de flota, desde 4.7.0: el Gateway sigue a los relays registrados, sabe si están vivos y, para un operador autorizado, puede pedir a uno que haga rebirth, se reinicie o adopte una configuración recién enviada. Se activa con `HOTLOOP_FLEET_ENABLED` y se apunta al broker en el que publican sus relays.
+La gestión de flota, desde 4.7.0, permite al Gateway seguir a los relays registrados, saber si están vivos y, para un operador autorizado, pedir a uno que haga rebirth, se reinicie o adopte una configuración recién enviada. Viene activada por defecto en el Gateway: sin `HOTLOOP_FLEET_BROKER` escucha en el broker embebido del propio Gateway, con la sesión iniciada como el propio HotLoop, así que un relay apuntado al Gateway aparece sin configurar nada. Un Gateway con el broker embebido desactivado queda inactivo hasta que tenga uno o se indique un broker en `HOTLOOP_FLEET_BROKER`.
 
 ## Lo que no es
 
@@ -44,7 +44,7 @@ Un archivo enviado se guarda en el volumen de datos del relay, no sobre su archi
 
 ## Qué ejecuta cada relay, y cómo se actualiza
 
-Cada relay pone su versión y el resumen de su imagen en cada nacimiento, y también lo hace un Edge o un Gateway con la publicación edge activada, así que un equipo registrado aquí como miembro muestra lo mismo (métricas de cadena llamadas `Node Info/Version` y `Node Info/ImageDigest`, sin alias, de modo que un host Sparkplug que no las conoce las ignora). `GET /api/fleet` las muestra como `release` en cada miembro: `version`, `imageDigest` y `since`, cuando el Gateway oyó por primera vez esa compilación. Un relay anterior no informa de nada, y el Gateway no dice nada al respecto en vez de inventar una "compilación desconocida".
+Cada relay pone su versión y el resumen de su imagen en cada nacimiento, y también lo hace un Edge o un Gateway con la publicación edge activada, así que un equipo registrado aquí como miembro muestra lo mismo (métricas de cadena llamadas `HotLoop/Version` y `HotLoop/ImageDigest`, sin alias, de modo que un host Sparkplug que no las conoce las ignora; los relays anteriores a esta versión las dicen como `Node Info/...`, y el Gateway lee ambas). `GET /api/fleet` las muestra como `release` en cada miembro: `version`, `imageDigest` y `since`, cuando el Gateway oyó por primera vez esa compilación. Un relay anterior no informa de nada, y el Gateway no dice nada al respecto en vez de inventar una "compilación desconocida".
 
 Cuando cambia la compilación de un miembro, el Gateway lo escribe en el registro del sistema como un evento `config` de ese miembro, con la versión y el resumen antiguos y nuevos en su detalle (`{"kind":"fleet.release",...}`). La primera compilación que oye también se registra, como la referencia contra la que se mide la siguiente. Sobrevive a un reinicio del Gateway, porque el último registro se lee de vuelta del log: un reinicio nunca inventa una actualización. Es la pista de auditoría de cada actualización que recibe un relay, por la vía que sea (el temporizador de Podman, una aprobación, `helm upgrade`, alguien en el equipo), porque el Gateway no provoca una actualización y solo puede informar de ella. Una etiqueta móvil es como se actualiza `:stable`, así que un resumen distinto bajo la misma versión también se registra, como "una imagen distinta de la misma versión".
 
@@ -74,8 +74,8 @@ Dos capas, deliberadamente no una:
 
 | Variable | Valor por defecto | <span class="sr-only">Detalles</span> |
 |---|---|---|
-| `HOTLOOP_FLEET_ENABLED` | `false` | La función está desactivada hasta que se defina |
-| `HOTLOOP_FLEET_BROKER` | n/a | Obligatoria si está activada. Un host a secas, `host:port` o una URL completa |
+| `HOTLOOP_FLEET_ENABLED` | `true` | Defínalo en `false` para desactivar la gestión de flota. Defínalo en `true` en un equipo sin broker embebido y sin `HOTLOOP_FLEET_BROKER` y HotLoop se niega a arrancar, y lo dice |
+| `HOTLOOP_FLEET_BROKER` | el broker embebido | Un host a secas, `host:port` o una URL completa. Sin definir, el gestor de flota usa el broker del propio Gateway y su propio inicio de sesión (`HOTLOOP_FLEET_USER` y `_PASSWORD`, `_TLS` no se aplican a él) |
 | `HOTLOOP_FLEET_USER` / `_PASSWORD` | n/a | Credenciales del broker |
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Opción de cada despliegue; nunca la active por defecto |

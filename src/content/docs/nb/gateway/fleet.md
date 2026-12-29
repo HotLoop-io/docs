@@ -3,7 +3,7 @@ title: "Flåtestyring"
 description: "Følg hvert Relay gjennom Sparkplug-fødsler og -dødsfall, og send rebirth, omstart eller en ny enhetsfil uten å kjøre ut til boksen."
 ---
 
-Flåtestyring, siden 4.7.0, lar Gateway holde styr på registrerte relays, om de lever, og, for en autorisert operatør, be ett om å gjøre rebirth, starte på nytt eller ta i bruk en nylig sendt konfigurasjon. Slå den på med `HOTLOOP_FLEET_ENABLED` og pek den mot brokeren som relayene dine publiserer til.
+Flåtestyring, siden 4.7.0, lar Gateway følge registrerte relayer, se om de lever og, for en autorisert operatør, be en om å gjøre rebirth, starte på nytt eller ta i bruk en nylig sendt konfigurasjon. Den er på som standard i Gateway: uten `HOTLOOP_FLEET_BROKER` lytter den på Gateways egen innebygde megler, logget inn som HotLoop selv, så en relay som peker mot Gateway dukker opp uten at noe er konfigurert. En Gateway der den innebygde megleren er av, forblir inaktiv til den har en, eller til en megler er oppgitt i `HOTLOOP_FLEET_BROKER`.
 
 ## Hva det ikke er
 
@@ -44,7 +44,7 @@ En sendt fil havner på relayets datavolum, ikke oppå dens lokale enhetsfil, og
 
 ## Hva hvert relay kjører, og oppdateringer
 
-Hvert relay legger versjonen sin og sammendraget av imaget i hver fødsel, og det gjør også en Edge eller en Gateway med edge-publisering på, så en boks registrert her som medlem viser det samme (strengmetrikker som heter `Node Info/Version` og `Node Info/ImageDigest`, uten alias, så en Sparkplug-host som ikke kjenner dem ignorerer dem). `GET /api/fleet` viser dem som `release` på hvert medlem: `version`, `imageDigest` og `since`, da Gateway først hørte den utgaven. Et relay fra før dette rapporterer ingen, og Gateway sier ingenting om det i stedet for å finne opp en "ukjent utgave".
+Hvert relay legger versjonen sin og sammendraget av imaget i hver fødsel, og det gjør også en Edge eller en Gateway med edge-publisering på, så en boks registrert her som medlem viser det samme (strengmetrikker som heter `HotLoop/Version` og `HotLoop/ImageDigest`, uten alias, så en Sparkplug-host som ikke kjenner dem ignorerer dem; relayer eldre enn denne versjonen sier dem som `Node Info/...`, og Gateway leser begge). `GET /api/fleet` viser dem som `release` på hvert medlem: `version`, `imageDigest` og `since`, da Gateway først hørte den utgaven. Et relay fra før dette rapporterer ingen, og Gateway sier ingenting om det i stedet for å finne opp en "ukjent utgave".
 
 Når et medlems utgave endres, skriver Gateway det til systemloggen som en `config`-hendelse på det medlemmet, med gammel og ny versjon og sammendrag i detaljene (`{"kind":"fleet.release",...}`). Den første utgaven den noen gang hører logges også, som utgangspunktet det neste måles mot. Det overlever en omstart av Gateway, fordi den siste posten leses tilbake fra loggen: en omstart finner aldri opp en oppdatering. Dette er revisjonssporet for hver oppdatering et relay tar, uansett vei (Podmans tidtaker, en godkjenning, `helm upgrade`, noen på boksen), fordi Gateway ikke forårsaker en oppdatering og bare kan rapportere den. En flyttbar tag er måten `:stable` oppdateres på, så et endret sammendrag under samme versjon logges også, som "et annet image av samme versjon".
 
@@ -74,8 +74,8 @@ To lag, med vilje ikke ett:
 
 | Variabel | Standard | <span class="sr-only">Detaljer</span> |
 |---|---|---|
-| `HOTLOOP_FLEET_ENABLED` | `false` | Funksjonen er av til dette er satt |
-| `HOTLOOP_FLEET_BROKER` | n/a | Påkrevd når aktivert. En ren host, `host:port` eller en full URL |
+| `HOTLOOP_FLEET_ENABLED` | `true` | Sett `false` for å slå av flåtestyring. Sett `true` på en boks uten innebygd megler og uten `HOTLOOP_FLEET_BROKER`, og HotLoop nekter å starte og sier fra om det |
+| `HOTLOOP_FLEET_BROKER` | den innebygde megleren | Bare vert, `host:port` eller en full URL. Uten verdi bruker flåtestyringen Gateways egen megler og egen innlogging (`HOTLOOP_FLEET_USER` og `_PASSWORD`, `_TLS` gjelder ikke for den) |
 | `HOTLOOP_FLEET_USER` / `_PASSWORD` | n/a | Påloggingsopplysninger til brokeren |
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Opt-in per utrulling; sett aldri dette som standard |

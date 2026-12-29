@@ -1,5 +1,5 @@
 ---
-title: "安全更新"
+title: "设备安全更新"
 description: "每台设备都跟随 stable 标签，由 Podman 移动该标签。说明更新做什么、回滚无法撤销什么，以及如何在您批准之前暂缓更新。"
 ---
 
@@ -56,7 +56,7 @@ sudo systemctl enable --now podman-auto-update.timer
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-Relay 有一点不同：Gateway 可以在车队界面批准它的更新，因为中继本来就在监听它所转发到的 Gateway 的命令。IoT、Edge 和 Gateway 没有这样的通道可以触达，而为此建一个，就是在网页界面上放一个“重启此设备”按钮，去实现 `sudo podman auto-update` 已经提供的功能。中继的暂缓请参阅 [Relay 参考](/zh-hans/relay/reference/#更新-relay)和 `relay-hold.conf`。
+Relay 有一点不同：Gateway 可以在车队界面批准它的更新，因为 relay 本来就在监听它所转发到的 Gateway 的命令。IoT、Edge 和 Gateway 没有这样的通道可以触达，而要建一个，就得在网页界面里放一个“重启这台设备”的按钮，去实现 `sudo podman auto-update` 已经做到的功能。关于 relay 的暂缓，请参阅 [Relay 参考](/zh-hans/relay/reference/#更新-relay) 和 `relay-hold.conf`（`edge-relay-hold.conf` 是以前的文件名）。
 
 ## Gateway 看到什么
 

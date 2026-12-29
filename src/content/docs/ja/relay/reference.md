@@ -3,6 +3,20 @@ title: "Relay リファレンス"
 description: "ポーリングして転送するヘッドレスの Sparkplug B ノード。できること、すべての設定、ディスクに置くキュー、フリート設定、デプロイ方法を説明します。"
 ---
 
+Edge Relay は Relay になりました。製品は HotLoop Relay です。HotLoop Edge は別の製品で、変わりません。
+
+すでに動いているインストールは動き続けます。以前の識別子も、これまでと同じ働きをします。
+
+| <span class="sr-only">詳細</span> | 現在 | 引き続き動作 |
+|---|---|---|
+| イメージ | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` は `:stable` を含めて同じイメージです |
+| Helm チャート | `hotloop-relay` | `hotloop-edge-relay` も引き続き公開されます。Pod セレクターが変わらないよう、既存のリリースはそのチャートでアップグレードしてください。新規インストールは `hotloop-relay` を使います |
+| イメージ内のバイナリ | `/relay` | `/edge-relay` は同じファイルです |
+| 環境変数 | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | 新しい名前が未設定のとき `HOTLOOP_EDGE_RELAY_*` が読まれます。両方が設定されている場合は新しい名前が優先されます |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container` は引き続き `edge-relay.service` をインストールし、ボリューム `edge-relay-data` を保ちます。両方のユニットをインストールしないでください |
+| App Store | カード「HotLoop Relay」、チャート `hotloop-relay`、ラベル `HotLoop-Relay` | チャート `hotloop-edge-relay` は、その名前でインストールされたアプリを引き続きアップグレードします。カードのタイトルは HotLoop Relay です。ストアがアイコンを見つけられるよう、ラベルは `HotLoop-Edge-Relay` のままです |
+| 設定トピック | `hotloop/edge-relay-config/<group>/<node>` | 変更なし。すでにデプロイされている Gateway と relay は、このトピックで通信します |
+
 Relay は 4.6.0 から独立して動く 2 つ目のバイナリです。データベース、Web UI、認証、書き込み経路を持たない、ポーリングして転送する Sparkplug B エッジノードです。ボードやエッジの小型産業用 PC で動かすためのもので、読み取ったものをすべて、4.5.0 で追加されたのと同じ Sparkplug B パブリッシャーを通して、実際のデータベースがある場所で動く完全な Gateway に転送します。
 
 4.5.0 のリリースノートにもはっきり書かれていました。Edge Publish は完全な Gateway プロセスの中でオンにできる機能として存在し、「単体で動くより軽量な Relay エディションはまだありません」とありました。これがそのエディションです。
@@ -240,7 +254,7 @@ HotLoop は実際の機器と実際のサーバーに対して実行しており
 
 どちらも同じイメージと、上に記載した同じ環境変数を使います。
 
-すべてのリリースは、4.16.0 以降、両方を公開します。イメージは `ghcr.io/hotloop-io/hotloop-relay` で、リリースバージョンのタグが付きます(さらに `major.minor`、`major`、`latest`、`stable`。Quadlet ユニットは `stable` を追います。[Relay の更新](#relay-の更新)を参照)。amd64 と arm64 に対応し、4.17.0 の次のリリースからは 32 ビット arm(arm/v7)にも対応します。低価格の ARM ボードや 32 ビットの Debian 環境が、まさに Relay の置かれるマシンだからです。チャートは Gateway のチャートと同じ Helm リポジトリにあります。
+リリースごとに、4.16.0 から両方を公開しています。イメージは `ghcr.io/hotloop-io/hotloop-relay` で、リリースバージョンのタグが付きます(さらに `major.minor`、`major`、`latest`、`stable` が付き、Quadlet ユニットは `stable` に従います。[relay の更新](#relay-の更新)を参照)。amd64 と arm64 に対応し、4.17.0 の次の最初のリリースからは 32 ビット arm(arm/v7)にも対応します。低価格の 32 ビット ARM 機器や 32 ビットの Debian インストールこそ、relay が最終的に載る機器だからです。チャートは Gateway のチャートと同じ Helm リポジトリにあります。
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

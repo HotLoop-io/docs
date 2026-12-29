@@ -12,7 +12,7 @@ description: "用 Podman Quadlet 在低成本 ARM 开发板或小型工业 PC �
 | `iot/` | HotLoop IoT，含 PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge，含 TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway，含 TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| 本目录 | HotLoop Relay，无数据库 | `ghcr.io/hotloop-io/hotloop-relay` |
+| 本目录中的 `relay.container` | HotLoop Relay，无数据库 | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [产品页面](/zh-hans/products/)会告诉您需要哪一个。
 
@@ -103,7 +103,9 @@ curl -s localhost:8080/api/status
 - **`relay-hold.conf`**：可选：在操作员批准之前保留镜像更新。是 systemd 的 drop-in，不属于默认安装。
 - **`relay.container`**，服务本身。完整安装步骤在它自己头部的注释里；复制任何内容之前请先阅读。
 - **`relay-data.volume`**，用于转发队列的具名 Podman 卷，使缓冲的读数在容器重启后依然保留。服务首次启动时 Podman 会自动创建它。
-- **`devices.example.json`**，设备文件的起点。把它复制到 `/etc/relay/devices.json`，并按本现场的实际设备编辑；完整格式见 [Relay 参考](/zh-hans/relay/reference/)。
+- **`devices.example.json`**，设备文件的起点。把它复制到 `/etc/relay/devices.json`，并按本站点的实际设备修改；完整格式见 [Relay 参考](/zh-hans/relay/reference/)。
+
+`edge-relay.container`、`edge-relay-data.volume` 和 `edge-relay-hold.conf` 是以前的文件名。已经在使用它们的安装会继续工作。不要在同一台设备上同时安装两个单元。
 
 ### 快速开始
 
@@ -128,7 +130,7 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-如果新镜像通不过健康检查，Podman 会把旧镜像放回去。Gateway 的设备群列表显示每个中继的版本和镜像摘要，并记录每一次变更。若要在管理员于 Gateway 上批准之前保留更新，请按该文件顶部注释所述安装 `relay-hold.conf`，并关闭定时器。这样做能做到的一切，以及做不到的，都在 [Relay 参考](/zh-hans/relay/reference/#更新-relay)中。
+如果新镜像通不过它的健康检查，Podman 会把旧镜像放回去。Gateway 的车队列表会显示每个 relay 的版本和镜像摘要，并记录每次变化。要把更新暂缓到管理员在 Gateway 上批准为止，请按该文件顶部注释的说明安装 `relay-hold.conf`，并关闭定时器。它能做什么、不能做什么，都在 [Relay 参考](/zh-hans/relay/reference/#更新-relay) 里。
 
 要使本地文件的更改生效：编辑它，然后运行 `sudo systemctl restart relay.service`。中继在启动时读取该文件，不会监视它。
 

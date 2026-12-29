@@ -17,8 +17,8 @@ HotLoop са осем продукта за производствения це�
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Документация</a> | <a href="/relay/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Документация</a> | <a href="/flow/install/">Инсталиране</a> | <a href="/releases/#hotloop-flow">Бележки</a> | <a href="/flow/roadmap/">Пътна карта</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Документация</a> | <a href="/cascade/running/">Инсталиране</a> | <a href="/releases/#hotloop-cascade">Бележки</a> | <a href="/cascade/roadmap/">Пътна карта</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Документация</a> | <a href="/codesys/install/">Инсталиране</a> | <a href="/releases/codesys-0-3-10/">Бележки</a> | <a href="/codesys/roadmap/">Пътна карта</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Документация</a> | <a href="/transmitter/install/">Инсталиране</a> | <a href="/releases/transmitter-1-3-0/">Бележки</a> | <a href="/transmitter/roadmap/">Пътна карта</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Документация</a> | <a href="/codesys/install/">Инсталиране</a> | <a href="/releases/codesys-0-3-15/">Бележки</a> | <a href="/codesys/roadmap/">Пътна карта</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Документация</a> | <a href="/transmitter/install/">Инсталиране</a> | <a href="/releases/transmitter-1-4-0/">Бележки</a> | <a href="/transmitter/roadmap/">Пътна карта</a> |
 
 Следващата таблица сравнява четирите продукта на core.
 
@@ -41,6 +41,8 @@ HotLoop са осем продукта за производствения це�
 Базата данни е настройка, не образ: `HOTLOOP_DB_TYPE=sqlite` и `HOTLOOP_DB_PATH` слагат всеки от трите върху SQLite файл, изобщо без контейнер за база данни (DEPLOYMENT.md, „SQLite“). Чартовете приемат същия избор като `database.type`, а Quadlet единиците като директориите `sqlite/`, като всеки продукт предлага само базите от таблицата по-горе: ако поискате `timescaledb` от чарта на IoT, инсталирането пропада. Преминаването от една база към друга е архивиране и възстановяване (BACKUP.md).
 
 Gateway запази имената, с които излезе, до 4.17.0 включително: образ `ghcr.io/hotloop-io/hotloop`, чарт `hotloop`. Който го ползва, не трябва да сменя нищо.
+
+Relay запази имената, под които се издаваше, преди да бъде преименуван. Предишният образ, чарт, Quadlet единица и променливи на средата продължават да работят. [Справочникът за Relay](/bg/relay/reference/) съдържа списъка.
 
 ## Каквото има в един продукт, това има в бинарния файл
 
@@ -95,7 +97,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 За машина, която не е в клъстер. Всяка продуктова директория под `deploy/quadlet/` има пет единици: `hotloop.network`, `hotloop.container` (приложението), `hotloop-db.container` (неговата база данни, същият образ и версия като тези на чарта му), `hotloop-db.volume` и `hotloop-data.volume`. Стъпките за инсталиране са в заглавната част на всеки `hotloop.container`, а [Podman Quadlet](/bg/install/quadlet/) има останалото.
 
-Нужен е Podman 5.0 или по-нов. Debian Bookworm идва с 4.3, който изобщо няма Quadlet, така че платка изисква Debian Trixie или по-нов. Приложението следва `:stable` и автоматичното обновяване на Podman го мести, а базата данни е закована: [README-то на Quadlet](/bg/install/auto-update/) обяснява как и защо. Както и да е инсталирано, сложете базата данни на USB SSD, а не на SD картата. Историята пише през целия ден, всеки ден, и SD картите умират точно от това.
+Те изискват Podman 5.0 или по-нов. Debian Bookworm се доставя с 4.3, който няма Quadlet изобщо, така че евтино устройство има нужда от Debian Trixie или по-нов. Приложението следва `:stable`, а автоматичното обновяване на Podman го премества, с фиксирана база данни: [README на Quadlet](/bg/install/auto-update/) обяснява как и защо. Както и да е инсталирано, сложете базата данни на USB SSD, а не на SD картата. Историята записва през целия ден, всеки ден, и SD картите умират точно от това.
 
 ## Преминаване към по-голям продукт без нова инсталация
 

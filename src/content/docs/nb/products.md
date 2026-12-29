@@ -17,8 +17,8 @@ De utgis på fem utgivelseslinjer. **HotLoop core** er IoT, Edge, Gateway og Rel
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Dokumentasjon</a> | <a href="/relay/install/">Installasjon</a> | <a href="/releases/#hotloop-core">Notater</a> | <a href="/roadmap/">Veikart</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Dokumentasjon</a> | <a href="/flow/install/">Installasjon</a> | <a href="/releases/#hotloop-flow">Notater</a> | <a href="/flow/roadmap/">Veikart</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Dokumentasjon</a> | <a href="/cascade/running/">Installasjon</a> | <a href="/releases/#hotloop-cascade">Notater</a> | <a href="/cascade/roadmap/">Veikart</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Dokumentasjon</a> | <a href="/codesys/install/">Installasjon</a> | <a href="/releases/codesys-0-3-10/">Notater</a> | <a href="/codesys/roadmap/">Veikart</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Dokumentasjon</a> | <a href="/transmitter/install/">Installasjon</a> | <a href="/releases/transmitter-1-3-0/">Notater</a> | <a href="/transmitter/roadmap/">Veikart</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Dokumentasjon</a> | <a href="/codesys/install/">Installasjon</a> | <a href="/releases/codesys-0-3-15/">Notater</a> | <a href="/codesys/roadmap/">Veikart</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Dokumentasjon</a> | <a href="/transmitter/install/">Installasjon</a> | <a href="/releases/transmitter-1-4-0/">Notater</a> | <a href="/transmitter/roadmap/">Veikart</a> |
 
 Tabellen under sammenligner de fire kjerneproduktene.
 
@@ -41,6 +41,8 @@ Tabellen under sammenligner de fire kjerneproduktene.
 Databasen er en innstilling, ikke et image: `HOTLOOP_DB_TYPE=sqlite` og `HOTLOOP_DB_PATH` setter hvilket som helst av de tre på en SQLite-fil, helt uten databasecontainer (DEPLOYMENT.md, «SQLite»). Chartene tar det samme valget som `database.type` og Quadlet-enhetene som `sqlite/`-katalogene, og hvert produkt tilbyr bare databasene i tabellen over: å be IoT-chartet om `timescaledb` får installasjonen til å feile. Å gå fra én database til en annen er en sikkerhetskopi og en gjenoppretting (BACKUP.md).
 
 Gateway beholdt navnene den kom ut med til og med 4.17.0: image `ghcr.io/hotloop-io/hotloop`, chart `hotloop`. Ingen som kjører den må endre noe.
+
+Relay beholdt navnene det ble utgitt under før det ble omdøpt. Det forrige imaget, chartet, Quadlet-enheten og miljøvariablene fungerer fortsatt. [Relay-referansen](/nb/relay/reference/) har listen.
 
 ## Det som er i et produkt, er det som er i binærfilen
 
@@ -95,7 +97,7 @@ På EmberNet er hvert av dem sitt eget kort i App Store: «HotLoop IoT», «HotL
 
 For en boks som ikke står i en klynge. Hver produktkatalog under `deploy/quadlet/` har fem enheter: `hotloop.network`, `hotloop.container` (appen), `hotloop-db.container` (databasen, samme image og versjon som chartet kjører), `hotloop-db.volume` og `hotloop-data.volume`. Installasjonstrinnene står i toppen av hver `hotloop.container`, og [Podman Quadlet](/nb/install/quadlet/) har resten.
 
-De trenger Podman 5.0 eller nyere. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Debian Trixie eller nyere. Appen følger `:stable`, og Podmans automatiske oppdatering flytter den, mens databasen er festet: [Quadlet-README-en](/nb/install/auto-update/) forklarer hvordan og hvorfor. Uansett hvordan den installeres: legg databasen på en USB-SSD og ikke på SD-kortet. Historikken skriver hele dagen, hver dag, og SD-kort dør nettopp av det.
+De trenger Podman 5.0 eller nyere. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en rimelig boks trenger Debian Trixie eller nyere. Appen følger `:stable`, og Podmans automatiske oppdatering flytter den, med databasen festet: [Quadlet-README](/nb/install/auto-update/) forklarer hvordan og hvorfor. Uansett hvordan den installeres, legg databasen på en USB-SSD og ikke på SD-kortet. Historikken skriver hele dagen, hver dag, og SD-kort dør nettopp av det.
 
 ## Gå opp til et større produkt uten å installere på nytt
 

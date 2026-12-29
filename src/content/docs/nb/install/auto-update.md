@@ -56,7 +56,7 @@ Standard er ingen tilbakeholding: oppdateringer skjer når timeren utløses. Et 
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-Relay er annerledes på ett punkt: en Gateway kan godkjenne oppdateringen sin fra flåteskjermen, fordi et relé allerede lytter etter kommandoer fra Gatewayen det videresender til. IoT, Edge og Gateway har ingen slik kanal å nås gjennom, og å bygge en ville satt en «start denne maskinen på nytt»-knapp på et webgrensesnitt for en funksjon som `sudo podman auto-update` allerede er. Se [Relay-referansen](/nb/relay/reference/#oppdatere-en-relay) for reléets tilbakeholding, og `relay-hold.conf`.
+Relay er annerledes på ett punkt: En Gateway kan godkjenne oppdateringen fra flåteskjermen, fordi en relay allerede lytter etter kommandoer fra Gateway den videresender til. IoT, Edge og Gateway har ingen slik kanal for å nå dem, og å bygge en ville satt en «start denne boksen på nytt»-knapp i et webgrensesnitt for en funksjon som `sudo podman auto-update` allerede er. Se [Relay-referansen](/nb/relay/reference/#oppdatere-en-relay) for relayens tilbakehold, og `relay-hold.conf` (`edge-relay-hold.conf` er det forrige filnavnet).
 
 ## Hva Gatewayen ser
 

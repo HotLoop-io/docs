@@ -3,6 +3,20 @@ title: "Référence de Relay"
 description: "Le nœud Sparkplug B sans interface qui interroge et relaie : ce qu'il fait, chaque réglage, la file sur disque, la config de flotte et le déploiement."
 ---
 
+Edge Relay s'appelle désormais Relay. Le produit est HotLoop Relay. HotLoop Edge est un autre produit et reste inchangé.
+
+Une installation déjà en service continue de fonctionner. Ces identifiants précédents font toujours ce qu'ils faisaient :
+
+| <span class="sr-only">Détails</span> | Maintenant | Fonctionne toujours |
+|---|---|---|
+| Image | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` est la même image, `:stable` compris |
+| Chart Helm | `hotloop-relay` | `hotloop-edge-relay` est toujours publié. Mettez à jour une release existante avec ce chart pour que le sélecteur du pod reste le même. Une nouvelle installation utilise `hotloop-relay` |
+| Binaire dans l'image | `/relay` | `/edge-relay` est le même fichier |
+| Environnement | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | `HOTLOOP_EDGE_RELAY_*` est lu quand le nouveau nom n'est pas défini. Le nouveau nom l'emporte quand les deux le sont |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container` installe toujours `edge-relay.service` et garde le volume `edge-relay-data`. N'installez pas les deux unités |
+| App Store | carte « HotLoop Relay », chart `hotloop-relay`, étiquette `HotLoop-Relay` | le chart `hotloop-edge-relay` met toujours à jour une app installée sous ce nom. Le titre de sa carte est HotLoop Relay. Son étiquette reste `HotLoop-Edge-Relay` pour que la boutique retrouve l'icône |
+| Topic de configuration | `hotloop/edge-relay-config/<group>/<node>` | inchangé. Un Gateway et un relay déjà déployés parlent ce topic |
+
 Le Relay, depuis la 4.6.0, est un second binaire qui tourne seul : un nœud edge Sparkplug B qui interroge et transmet, sans base de données, sans interface web, sans authentification et sans chemin d'écriture. Il est fait pour tourner sur un boîtier ou un petit PC industriel en périphérie et transmet tout ce qu'il lit à une Gateway complète, qui tourne ailleurs avec une vraie base de données, par le même éditeur Sparkplug B que la 4.5.0 a ajouté.
 
 La note de la 4.5.0 le disait elle-même : la publication edge existait comme une fonction qu'on pouvait activer dans le processus du Gateway complet, « pas encore l'édition Relay autonome et plus légère ». Voici cette édition.
@@ -240,7 +254,7 @@ Deux chemins pris en charge, tous deux en conteneurs, aucun `podman run` isolé 
 
 Les deux utilisent la même image et les mêmes variables d'environnement documentées plus haut.
 
-Chaque release publie les deux, depuis la 4.16.0. L'image est `ghcr.io/hotloop-io/hotloop-relay`, taguée avec la version de la release (plus `major.minor`, `major`, `latest` et `stable` ; l'unité Quadlet suit `stable`, voir [Mettre à jour un relay](#mettre-à-jour-un-relay)). Elle existe en amd64 et arm64, et en arm 32 bits (arm/v7) dès la première release après la 4.17.0, car une carte ARM 32 bits ou une installation Debian 32 bits est exactement le boîtier où un relay finit. Le chart est dans le même dépôt Helm que celui du Gateway :
+Chaque release publie les deux, depuis la 4.16.0. L'image est `ghcr.io/hotloop-io/hotloop-relay`, étiquetée avec la version de la release (plus `major.minor`, `major`, `latest` et `stable` ; l'unité Quadlet suit `stable`, voir [Mettre à jour un relay](#mettre-à-jour-un-relay)). Elle est en amd64 et arm64, et en arm 32 bits (arm/v7) depuis la première release après la 4.17.0, parce qu'un équipement ARM 32 bits à bas coût ou une installation Debian 32 bits est exactement l'équipement sur lequel finit un relay. Le chart se trouve dans le même dépôt Helm que celui du Gateway :
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

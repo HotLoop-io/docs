@@ -56,7 +56,7 @@ sudo systemctl enable --now podman-auto-update.timer
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-Relay は1点だけ異なります。リレーは転送先の Gateway からのコマンドをすでに待ち受けているため、Gateway はフリート画面からリレーの更新を承認できます。IoT、Edge、Gateway にはそのようなチャネルがなく、作ると、`sudo podman auto-update` がすでに果たしている機能のために、Web UI に「この機器を再起動」ボタンを置くことになります。リレーの保留については [Relay リファレンス](/ja/relay/reference/#relay-の更新)と `relay-hold.conf` を参照してください。
+Relay は一点だけ違います。relay は転送先の Gateway からのコマンドをすでに待ち受けているので、Gateway はフリート画面からその更新を承認できます。IoT、Edge、Gateway には到達するためのそのようなチャネルがなく、作れば `sudo podman auto-update` がすでに担っている機能のために、Web UI に「この機器を再起動」ボタンを置くことになります。relay の保留については [Relay リファレンス](/ja/relay/reference/#relay-の更新) と `relay-hold.conf`(`edge-relay-hold.conf` は以前のファイル名です)を参照してください。
 
 ## Gateway から見えるもの
 

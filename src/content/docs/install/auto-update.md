@@ -143,7 +143,7 @@ Gateway it forwards to. IoT, Edge, and Gateway have no such channel to reach the
 and building one would put a "restart this box" button on a web UI for the sake
 of a feature that `sudo podman auto-update` already is. See
 [Relay reference](/relay/reference/#updating-a-relay) for the relay's
-hold, and `relay-hold.conf`.
+hold, and `relay-hold.conf` (`edge-relay-hold.conf` is the previous filename).
 
 ## What the Gateway sees
 

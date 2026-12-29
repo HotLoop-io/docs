@@ -54,13 +54,22 @@ topic), `Start()` fails with an error that says so; a node nobody can command
 should not come up pretending otherwise. A reconnect that cannot resubscribe
 does not birth on that session; readings keep going to the forward queue.
 
-**A broker that isn't there doesn't stop the boot.** Refused is a config
-problem and fails `Start()`. Unreachable is an outage: `Start()` logs it,
-returns, and the node keeps trying in the background (one second, doubling to
-a minute) with every reading going to the forward queue. It used to fail on
-that too, and the Gateway and the Edge exit when edge publish fails to start,
-so a box rebooted during a WAN outage crash-looped with no screens, no alarms,
-no automations and nothing buffered until the WAN came back.
+**A broker that isn't there, or that says no, doesn't stop the boot.** An Edge
+runs its machine whatever its uplink does. A broker that is down, unreachable,
+refuses the port, fails DNS or swallows the connection is an outage: `Start()`
+waits `StartGrace` (3 seconds) for the first connect and for the subscription
+acknowledgement, logs that it is starting without the uplink, returns, and keeps
+trying in the background, one second doubling to a minute, with every reading
+going to the forward queue. A broker that answers and turns the node away (bad
+credentials, a refused CONNACK, an ACL that does not let it read its own `NCMD`
+topic) is a configuration mistake: it logs at error level and says why under
+`edgePublish.refused` in `GET /api/diagnostics`, the node does not birth on a
+session no host can command, and the readings queue until the broker accepts it.
+It used to fail `Start()` on both, and the Gateway and the Edge exit when edge
+publish fails to start, so a box rebooted during a WAN outage, or against a
+black hole that held the connect for its whole timeout twice over, took 30
+seconds or more to come up or crash-looped with no screens, no alarms, no
+automations and nothing buffered.
 
 **NBIRTH once per connection.** Every known tag, announced by name with a
 stable alias, and its current value. A birth happens on first connect, on
@@ -288,6 +297,22 @@ reading published again as data, which is the only kind a host could mistake
 for a new one. In the steady run and the ten-kill run, received now equals
 handed out exactly: 1,296,275 and 916,350.
 
+## Placing tags on the unified namespace
+
+When EmberCORE's namespace designer saves a model, it publishes it retained at `<group>/_uns/model`, where the group is the
+tenant's slug. An edge node subscribes to that topic when it connects, so a node that restarts gets the last model straight
+away. A tag the model places is announced in the next NBIRTH under its path on the tree
+(`<enterprise>/<site>/<area>/<line>/<cell>/<tag>`) instead of `device/tag`, and carries its unit as the Sparkplug property
+`EngUnit` and its quality as `Quality` (192 good, 0 bad). A tag no node claims keeps its own name. The same answer is the
+`uns` tag the InfluxDB historian writes beside `device_id` and `tag_name`, so a Glass or Grafana tile can name a tag by its
+address on the tree and find the same point on the broker and in the history.
+
+A binding is the tag's source name, `<device>/<tag>`, or the topic the broker shows with the edge node in front,
+`<node>/<device>/<tag>`, which is what the designer writes when you pick a topic from its browser. Both place the same tag.
+
+The model needs no setting: a node that has been sent none behaves exactly as before. A model that does not parse is
+ignored and logged, and an empty retained message takes the model away.
+
 ## What it has been run against
 
 HotLoop has been run against real equipment and real servers, and on bare metal on 2026-11-17.
@@ -368,5 +393,5 @@ A few things the chart decides for you:
   goes ready, and the rollout hangs. And two replicas would be two publishers
   on one node id.
 
-The Relay chart (`charts/hotloop-relay`) has its own `edgePublish:`
+The Relay chart (`charts/hotloop-edge-relay`) has its own `edgePublish:`
 block along the same lines, minus `enabled`: the relay always publishes.

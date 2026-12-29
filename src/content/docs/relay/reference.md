@@ -5,6 +5,20 @@ description: "The headless poll-and-forward Sparkplug B node: what it does, ever
 editUrl: false
 ---
 
+Edge Relay is now Relay. The product is HotLoop Relay. HotLoop Edge is a different product and is unchanged.
+
+An install that is already running keeps working. These previous identifiers still do what they did:
+
+| <span class="sr-only">Details</span> | Now | Still works |
+|---|---|---|
+| Image | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` is the same image, including `:stable` |
+| Helm chart | `hotloop-relay` | `hotloop-edge-relay` is still published. Upgrade an existing release with that chart so the pod selector stays the same. A new install uses `hotloop-relay` |
+| Binary in the image | `/relay` | `/edge-relay` is the same file |
+| Environment | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | `HOTLOOP_EDGE_RELAY_*` is read when the new name is unset. The new name wins when both are set |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container` still installs `edge-relay.service` and keeps the volume `edge-relay-data`. Do not install both units |
+| App Store | card "HotLoop Relay", chart `hotloop-relay`, label `HotLoop-Relay` | chart `hotloop-edge-relay` still upgrades an app installed under that name. Its card title is HotLoop Relay. Its label stays `HotLoop-Edge-Relay` so the store can find the icon |
+| Config topic | `hotloop/edge-relay-config/<group>/<node>` | unchanged. A Gateway and a relay already deployed speak this topic |
+
 The Relay, since 4.6.0, is a second binary and runs on its own: a poll-and-forward Sparkplug B edge node with no database, no web
 UI, no auth and no write path. It exists to run on a low-cost box or a small industrial
 PC at the edge, forwarding everything it reads to a full Gateway running
@@ -522,8 +536,7 @@ Every release publishes both, from 4.16.0 on. The image is
 `ghcr.io/hotloop-io/hotloop-relay`, tagged with the release version (plus
 `major.minor`, `major`, `latest` and `stable`; the Quadlet unit follows
 `stable`, see [Updating a relay](#updating-a-relay)). It's amd64 and arm64, and 32-bit arm
-(arm/v7) from the first release after 4.17.0, because a low-cost 32-bit ARM box or a 32-bit Debian
-install is exactly the box a relay ends up on. The chart is in the same Helm
+(arm/v7) from the first release after 4.17.0, because a low-cost 32-bit ARM box or a 32-bit Debian install is exactly the box a relay ends up on. The chart is in the same Helm
 repository as the Gateway's:
 
 ```sh

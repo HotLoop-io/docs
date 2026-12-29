@@ -18,7 +18,7 @@ no user logged in, restart on failure, log to journald.
 | `iot/` | HotLoop IoT, with PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, with TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, with TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| this directory | HotLoop Relay, no database | `ghcr.io/hotloop-io/hotloop-relay` |
+| `relay.container` in this directory | HotLoop Relay, no database | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [the products page](/products/) says which one you want.
 
@@ -191,8 +191,12 @@ retention default, and have been run under systemd as root on a real low-cost bo
   automatically the first time the service starts.
 - **`devices.example.json`**, a starting point for the device file. Copy it
   to `/etc/relay/devices.json` and edit it for the actual devices at
-  this site, see [the Relay reference](/relay/reference/) for the
+  this site, see [Relay reference](/relay/reference/) for the
   full format.
+
+`edge-relay.container`, `edge-relay-data.volume` and `edge-relay-hold.conf` are
+the previous filenames. An install that already uses them keeps working. Don't
+install both units on one box.
 
 ### Quick start
 
@@ -223,7 +227,7 @@ Gateway's fleet list shows each relay's version and image digest and logs every
 change. To hold updates until an admin approves them on the Gateway, install
 `relay-hold.conf` as the comment at the top of that file says, and turn the
 timer off. Everything this does, and what it can't, is in
-[the Relay reference](/relay/reference/#updating-a-relay).
+[Relay reference](/relay/reference/#updating-a-relay).
 
 To pick up a change to the local file: edit it, then
 `sudo systemctl restart relay.service`. The relay reads that file at boot
