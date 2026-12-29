@@ -9,7 +9,7 @@ MCP läuft in Cascade in beide Richtungen. Diese Seite enthält die beiden Hälf
 
 Cascade hat einen MCP-Server, und er liest und schreibt. Er wird eingeschaltet ausgeliefert, unter `/mcp` auf derselben Adresse wie die API und der Editor, und ein Agent, der sich verbindet, kann tun, was die Person hinter seinem Schlüssel tun kann, und nicht mehr. Es gibt keinen Nur-Lese-Modus, den man umgehen müsste, denn ein Server, den ein Agent ansehen, aber nicht anfassen kann, ist eine Statusseite, und die haben Sie schon.
 
-92 Werkzeuge, und jedes ist eine Route der REST-API. Ein Aufruf geht nicht neben der Route her, er geht durch sie hindurch: Der Handler der Route prüft die Berechtigung, validiert den Body, macht die Änderung und schreibt die Audit-Zeile. Nichts wurde in den MCP-Server kopiert, das auseinanderlaufen könnte, und nichts wurde ausgelassen, um es zu umgehen.
+106 Werkzeuge, und jedes ist eine Route der REST-API. Ein Aufruf geht nicht neben der Route her, er geht durch sie hindurch: Der Handler der Route prüft die Berechtigung, validiert den Body, macht die Änderung und schreibt die Audit-Zeile. Nichts wurde in den MCP-Server kopiert, das auseinanderlaufen könnte, und nichts wurde ausgelassen, um es zu umgehen.
 
 Was das für Sie heißt: Wenn Sie einen Workflow, Zugangsdaten, ein Projekt oder eine Person im Editor ändern können, kann ein Agent mit Ihrem Schlüssel das auch, mit den Grenzen Ihrer Rolle, und das Audit-Log vermerkt, dass es ein Agent war und welcher.
 
@@ -132,6 +132,20 @@ Werkzeuge mit Body nehmen einen `body`, dasselbe JSON, das die REST-API nimmt. `
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | lesen |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | lesen |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | lesen |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | lesen |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | schreiben |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | lesen |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | schreiben |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | lesen |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | schreiben |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | schreiben |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | lesen |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | schreiben |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | lesen |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | lesen |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | schreiben |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | schreiben |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ Zehn Routen weisen einen Schlüssel selbst ab, weil sie eine angemeldete Person 
 
 Ein Agent-Schritt kann Werkzeuge auf externen MCP-Servern aufrufen. Das können die eines Historians, eines CMMS, eines Herstellers oder eines Servers sein, den Ihr eigenes Team betreibt. Er ist von Haus aus eingeschaltet, es gibt nichts zu aktivieren. Der Schritt ist `ai.agent`, „AI: run an agent“. Seine Werkzeuge sind jetzt von zwei Arten nebeneinander. Die einen sind andere Workflows im selben Projekt, wie bisher. Die anderen sind die Werkzeuge der MCP-Server, die Sie ihm hinzufügen.
 
-Er spricht streamfähiges HTTP und das ältere HTTP+SSE für Server, die noch nicht umgestellt haben. Er nutzt die Protokollversionen, die Cascades eigener Server spricht. Der Client bietet die neueste an, 2026-07-28. Er einigt sich auf die neueste, die auch der Server hat, bis hinab zu 2024-11-05. Der Handshake und jeder Aufruf laufen über TLS. Der Client nutzt ML-KEM-1024 mit P-384 für den Post-Quanten-Schlüsselaustausch. Auf klassisch fällt er nur bei einem Server zurück, der ihn nicht kennt.
+Er spricht Streamable HTTP und das ältere HTTP+SSE für Server, die noch nicht umgestiegen sind. Er nutzt die Protokollversionen, die Cascades eigener Server spricht. Der Client bietet die neueste an, 2026-07-28. Er einigt sich auf die neueste, die auch der Server hat, bis hinunter zu 2024-11-05. Der Handshake und jeder Aufruf laufen über TLS. Der Client bevorzugt den stärksten Post-Quanten-Schlüsselaustausch, ML-KEM-1024 mit P-384. Auf klassisch fällt er nur bei einem Server zurück, der ihn nicht anbietet.
 
 ### Ein Server ist ein Zugangsdatensatz
 

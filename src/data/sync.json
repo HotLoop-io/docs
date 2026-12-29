@@ -26,14 +26,14 @@
     },
     "cascade": {
       "slug": "HotLoop-io/hotloop-cascade",
-      "ref": "v1.7.1",
-      "sha": "a784957fee6fabf7f23a209a05def348925422ea",
+      "ref": "v1.9.5",
+      "sha": "9f229434b10d618ac6302b0f0746e849902cf288",
       "release": {
-        "tag": "v1.7.1",
-        "version": "1.7.1",
+        "tag": "v1.9.5",
+        "version": "1.9.5",
         "prerelease": false,
         "publishedAt": null,
-        "sha": "54b64019146c5bba0f5e6413200e07f13fbc70a7"
+        "sha": "35ee0b25089e2f20cb0de65e0234251087b1e752"
       }
     }
   },

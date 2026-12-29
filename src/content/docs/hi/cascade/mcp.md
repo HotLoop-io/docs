@@ -9,7 +9,7 @@ Cascade में MCP दोनों दिशाओं में चलता 
 
 Cascade में एक MCP सर्वर है, और वह पढ़ता भी है और लिखता भी। यह चालू आता है, `/mcp` पर, API और एडिटर वाले उसी पते पर, और इससे जुड़ने वाला एजेंट वही कर सकता है जो उसकी कुंजी के पीछे का व्यक्ति कर सकता है, उससे ज़्यादा कुछ नहीं। कोई केवल-पढ़ने वाला मोड नहीं है जिसके इर्द-गिर्द घूमना पड़े, क्योंकि जिस सर्वर को एजेंट देख तो सके पर छू न सके, वह एक स्टेटस पेज है, और वह आपके पास पहले से है।
 
-92 टूल, और हर एक REST API का एक रूट है। कॉल रूट के बगल से नहीं जाती, उसी के भीतर से जाती है: रूट का अपना हैंडलर अनुमति जाँचता है, बॉडी को मान्य करता है, बदलाव करता है और ऑडिट पंक्ति लिखता है। MCP सर्वर में कुछ भी कॉपी नहीं हुआ जो अलग पड़ जाए, और कुछ भी बाहर नहीं छोड़ा गया जिसे लाँघा जा सके।
+106 टूल, और हर एक REST API का एक रूट है। कॉल रूट के बगल से नहीं जाती, उसी के भीतर से जाती है: रूट का अपना हैंडलर अनुमति जाँचता है, बॉडी को मान्य करता है, बदलाव करता है और ऑडिट पंक्ति लिखता है। MCP सर्वर में कुछ भी कॉपी नहीं हुआ जो अलग पड़ जाए, और कुछ भी बाहर नहीं छोड़ा गया जिसे लाँघा जा सके।
 
 आपके लिए इसका मतलब: अगर कोई वर्कफ़्लो, क्रेडेंशियल, प्रोजेक्ट या व्यक्ति ऐसी चीज़ है जिसे आप एडिटर से बदल सकते हैं, तो आपकी कुंजी रखने वाला एजेंट भी उसे बदल सकता है, आपकी भूमिका की सीमाओं के भीतर, और ऑडिट लॉग बताता है कि यह एजेंट था और कौन सा।
 
@@ -132,6 +132,20 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | पढ़ना |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | पढ़ना |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | पढ़ना |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | पढ़ना |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | लिखना |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | पढ़ना |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | लिखना |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | पढ़ना |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | लिखना |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | लिखना |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | पढ़ना |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | लिखना |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | पढ़ना |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | पढ़ना |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | लिखना |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | लिखना |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 एजेंट स्टेप बाहरी MCP सर्वरों के टूल कॉल कर सकता है। वे किसी हिस्टोरियन के, CMMS के, किसी वेंडर के, या आपकी अपनी टीम के चलाए सर्वर के हो सकते हैं। यह पहले से चालू आता है, कुछ ऑन नहीं करना पड़ता। स्टेप `ai.agent`, "AI: run an agent" है। इसके टूल अब दो तरह के हैं, साथ-साथ। एक, उसी प्रोजेक्ट के दूसरे वर्कफ़्लो, पहले की तरह। दूसरे, आपके जोड़े MCP सर्वरों के टूल।
 
-यह स्ट्रीम होने वाला HTTP बोलता है, और उन सर्वरों के लिए पुराना HTTP+SSE जो अभी बदले नहीं हैं। यह प्रोटोकॉल के वे संस्करण इस्तेमाल करता है जो Cascade का अपना सर्वर बोलता है। क्लाइंट सबसे नया, 2026-07-28, सुझाता है। वह सबसे नए उस संस्करण पर ठहरता है जो सर्वर के पास भी हो, 2024-11-05 तक। हैंडशेक और हर कॉल TLS पर चलते हैं। क्लाइंट पोस्ट-क्वांटम की-एक्सचेंज के लिए ML-KEM-1024 के साथ P-384 इस्तेमाल करता है। क्लासिकल पर वह केवल उस सर्वर के लिए लौटता है जिसके पास यह नहीं है।
+यह स्ट्रीम करने योग्य HTTP बोलता है, और उन सर्वरों के लिए पुराना HTTP+SSE भी जो अभी नहीं बदले हैं। यह वे प्रोटोकॉल संस्करण इस्तेमाल करता है जो Cascade का अपना सर्वर बोलता है। क्लाइंट सबसे नया, 2026-07-28, पेश करता है। वह उस सबसे नए संस्करण पर ठहरता है जो सर्वर के पास भी है, 2024-11-05 तक नीचे जाकर। हैंडशेक और हर कॉल TLS पर चलते हैं। क्लाइंट सबसे मज़बूत पोस्ट-क्वांटम की-एक्सचेंज, P-384 के साथ ML-KEM-1024, को प्राथमिकता देता है। वह क्लासिकल पर केवल उस सर्वर के लिए लौटता है जो इसे नहीं देता।
 
 ### सर्वर एक क्रेडेंशियल है
 

@@ -9,7 +9,7 @@ Cascade では MCP が双方向で動きます。このページには 2 つの�
 
 CascadeにはMCPサーバーがあり、読み取りも書き込みもできます。標準で有効で、APIやエディターと同じアドレスの`/mcp`にあります。接続したエージェントは、そのキーの持ち主ができることをでき、それ以上はできません。回り込むべき読み取り専用モードはありません。エージェントが見られても触れないサーバーはステータスページにすぎず、それはすでにお持ちだからです。
 
-ツールは 92 個で、そのすべてが REST API のルートです。呼び出しはルートの横を通らず、ルートを通ります。ルート自身のハンドラーが権限を確認し、本文を検証し、変更を行い、監査行を書きます。MCP サーバーにコピーされたものはないので食い違うことはなく、省かれたものもないので迂回されることもありません。
+ツールは 106 個で、そのすべてが REST API のルートです。呼び出しはルートの横を通らず、ルートを通ります。ルート自身のハンドラーが権限を確認し、本文を検証し、変更を行い、監査行を書きます。MCP サーバーにコピーされたものはないので食い違うことはなく、省かれたものもないので迂回されることもありません。
 
 これが意味すること。エディターから変更できるワークフロー、認証情報、プロジェクト、ユーザーは、あなたのキーを持つエージェントも、あなたのロールの範囲内で変更できます。そして監査ログには、エージェントが行ったこととどのエージェントかが残ります。
 
@@ -132,6 +132,20 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | 読み取り |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | 読み取り |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | 読み取り |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | 読み取り |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | 書き込み |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | 読み取り |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | 書き込み |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | 読み取り |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | 書き込み |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | 書き込み |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | 読み取り |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | 書き込み |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | 読み取り |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | 読み取り |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | 書き込み |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | 書き込み |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 エージェントステップは、外部の MCP サーバーのツールを呼び出せます。ヒストリアン、CMMS、ベンダー、あるいは自社のチームが運用するサーバーのものです。最初から有効で、オンにするものはありません。ステップは `ai.agent`、「AI: run an agent」です。ツールは、並んだ 2 種類になりました。1 つは、これまでどおり同じプロジェクトの他のワークフローです。もう 1 つは、追加した MCP サーバーのツールです。
 
-ストリーミング対応の HTTP を話し、まだ移行していないサーバー向けに従来の HTTP+SSE も話します。Cascade 自身のサーバーが話すプロトコルバージョンを使います。クライアントは最新の 2026-07-28 を提示します。サーバーも持つ最新のものに決め、2024-11-05 まで下がります。ハンドシェイクと各呼び出しは TLS 上で行われます。クライアントは、ポスト量子の鍵交換に ML-KEM-1024 と P-384 を使います。これを持たないサーバーに対してのみ、従来方式に戻ります。
+ストリーミング対応の HTTP を話し、まだ移っていないサーバー向けに古い HTTP+SSE も話します。Cascade 自身のサーバーが話すプロトコルのバージョンを使います。クライアントは最新の 2026-07-28 を提示し、サーバーも持つ最新のものに、2024-11-05 まで下がって合わせます。ハンドシェイクもすべての呼び出しも TLS 上で行われます。クライアントは最も強いポスト量子鍵交換である ML-KEM-1024 と P-384 を優先します。それを提供しないサーバーに対してだけ従来方式に戻ります。
 
 ### サーバーは資格情報です
 

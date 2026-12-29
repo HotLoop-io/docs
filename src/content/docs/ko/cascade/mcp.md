@@ -9,7 +9,7 @@ Cascade에서 MCP는 양방향으로 동작합니다. 이 페이지에는 두 �
 
 Cascade에는 MCP 서버가 있으며, 읽기와 쓰기를 모두 합니다. 기본으로 켜져 있고 API, 편집기와 같은 주소의 `/mcp`에 있으며, 여기에 연결한 에이전트는 키를 가진 사람이 할 수 있는 일을 할 수 있고 그 이상은 할 수 없습니다. 돌아가야 할 읽기 전용 모드는 없습니다. 에이전트가 볼 수만 있고 손댈 수 없는 서버는 상태 페이지이고, 상태 페이지는 이미 있기 때문입니다.
 
-도구는 92개이며, 모두 REST API의 경로입니다. 호출은 경로 옆으로 가지 않고 경로를 통과합니다. 경로 자체의 핸들러가 권한을 확인하고, 본문을 검증하고, 변경을 수행하고, 감사 행을 씁니다. MCP 서버에 복사된 것이 없어 어긋날 일이 없고, 우회하도록 빠진 것도 없습니다.
+도구는 106개이며, 모두 REST API의 경로입니다. 호출은 경로 옆으로 가지 않고 경로를 통과합니다. 경로 자체의 핸들러가 권한을 확인하고, 본문을 검증하고, 변경을 수행하고, 감사 행을 씁니다. MCP 서버에 복사된 것이 없어 어긋날 일이 없고, 우회하도록 빠진 것도 없습니다.
 
 이것이 의미하는 바는 다음과 같습니다. 편집기에서 바꿀 수 있는 워크플로, 자격 증명, 프로젝트, 사용자는 당신의 키를 가진 에이전트도 당신 역할의 한도 안에서 바꿀 수 있으며, 감사 로그에는 에이전트가 했다는 사실과 어느 에이전트인지가 남습니다.
 
@@ -132,6 +132,20 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | 읽기 |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | 읽기 |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | 읽기 |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | 읽기 |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | 쓰기 |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | 읽기 |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | 쓰기 |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | 읽기 |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | 쓰기 |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | 쓰기 |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | 읽기 |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | 쓰기 |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | 읽기 |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | 읽기 |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | 쓰기 |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | 쓰기 |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 에이전트 단계는 외부 MCP 서버의 도구를 호출할 수 있습니다. 이력 저장소, CMMS, 공급업체의 서버일 수도 있고, 사내 팀이 운영하는 서버일 수도 있습니다. 기본으로 켜져 있어 따로 켤 것이 없습니다. 이 단계는 `ai.agent`, "AI: run an agent"입니다. 이제 이 단계의 도구는 나란히 놓인 두 종류입니다. 하나는 이전처럼 같은 프로젝트의 다른 워크플로입니다. 다른 하나는 추가한 MCP 서버의 도구입니다.
 
-스트리밍 가능한 HTTP를 사용하며, 아직 옮겨 가지 않은 서버를 위해 이전 방식인 HTTP+SSE도 지원합니다. Cascade 자체 서버가 쓰는 프로토콜 버전을 사용합니다. 클라이언트는 가장 새로운 2026-07-28을 제안합니다. 서버도 가진 가장 새로운 버전으로 정하며, 2024-11-05까지 내려갑니다. 핸드셰이크와 모든 호출은 TLS 위에서 이뤄집니다. 클라이언트는 포스트 퀀텀 키 교환에 ML-KEM-1024와 P-384를 사용합니다. 이를 지원하지 않는 서버에 대해서만 기존 방식으로 돌아갑니다.
+스트리밍 HTTP를 쓰며, 아직 넘어오지 않은 서버를 위해 이전의 HTTP+SSE도 씁니다. Cascade 자체 서버가 쓰는 프로토콜 버전을 사용합니다. 클라이언트는 가장 새 버전인 2026-07-28을 제시하고, 서버도 가진 가장 새 버전으로 2024-11-05까지 내려가며 맞춥니다. 핸드셰이크와 모든 호출은 TLS 위에서 이루어집니다. 클라이언트는 가장 강력한 포스트 양자 키 교환인 ML-KEM-1024와 P-384를 선호합니다. 이를 제공하지 않는 서버에만 고전 방식으로 돌아갑니다.
 
 ### 서버는 자격 증명입니다
 

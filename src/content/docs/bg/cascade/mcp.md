@@ -9,7 +9,7 @@ MCP работи в двете посоки в Cascade. Тази страниц�
 
 Cascade има MCP сървър и той чете и записва. Доставя се включен, на `/mcp`, на същия адрес като API и редактора, и агент, който се свърже с него, може да прави каквото може човекът зад неговия ключ и нищо повече. Няма режим само за четене, който да заобикаляте, защото сървър, който агентът може да гледа, но не и да докосва, е страница за състояние, а такава вече имате.
 
-92 инструмента, и всеки е маршрут на REST API. Извикването не върви до маршрута, а минава през него: обработчикът на самия маршрут проверява разрешението, валидира тялото, прави промяната и пише реда в одита. В MCP сървъра не е копирано нищо, което да се разминава, и нищо не е оставено извън него, за да се заобикаля.
+106 инструмента, и всеки е маршрут на REST API. Извикването не върви до маршрута, а минава през него: обработчикът на самия маршрут проверява разрешението, валидира тялото, прави промяната и пише реда в одита. В MCP сървъра не е копирано нищо, което да се разминава, и нищо не е оставено извън него, за да се заобикаля.
 
 Какво означава това за вас: ако работен процес, данни за вход, проект или човек е нещо, което можете да промените от редактора, агент с вашия ключ също може да го промени, в границите на вашата роля, а журналът за одит казва, че е бил агент, и кой.
 
@@ -132,6 +132,20 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | четене |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | четене |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | четене |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | четене |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | запис |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | четене |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | запис |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | четене |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | запис |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | запис |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | четене |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | запис |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | четене |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | четене |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | запис |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | запис |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 Стъпка на агент може да извиква инструменти на външни MCP сървъри. Това могат да са на хронологична система, на CMMS, на доставчик или на сървър, който поддържа вашият екип. Тя е включена по подразбиране, няма какво да се пуска. Стъпката е `ai.agent`, „AI: run an agent“. Инструментите ѝ вече са от два вида един до друг. Едните са други работни потоци в същия проект, както досега. Другите са инструментите на MCP сървърите, които ѝ добавите.
 
-Говори стрийминг HTTP и по-старото HTTP+SSE за сървъри, които още не са преминали. Ползва версиите на протокола, които говори собственият сървър на Cascade. Клиентът предлага най-новата, 2026-07-28. Спира се на най-новата, която има и сървърът, чак до 2024-11-05. Ръкостискането и всяко извикване вървят през TLS. Клиентът използва ML-KEM-1024 с P-384 за постквантовия обмен на ключове. Към класическия се връща само при сървър, който го няма.
+Говори стрийминг HTTP и по-стария HTTP+SSE за сървъри, които още не са преминали. Ползва версиите на протокола, които говори собственият сървър на Cascade. Клиентът предлага най-новата, 2026-07-28. Спира на най-новата, която има и сървърът, чак до 2024-11-05. Ръкостискането и всяко извикване минават през TLS. Клиентът предпочита най-силния постквантов обмен на ключове, ML-KEM-1024 с P-384. Връща се към класическия само за сървър, който не го предлага.
 
 ### Сървърът е идентификационни данни
 
