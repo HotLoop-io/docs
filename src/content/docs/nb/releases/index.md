@@ -3,7 +3,7 @@ title: "Utgivelsesnotater"
 description: "Hva hver utgivelse av HotLoop core, Flow, Cascade, HotLoop for CODESYS og Transmitter ga, og hva som kommer i den neste, nyeste først."
 ---
 
-Hver utgivelse har sin egen side, skrevet dagen den kom ut. Et notat merket «kommer i neste utgivelse» beskriver en utgivelse som ikke er ute ennå, så ingenting i det er i det du har installert. Den nyeste utgivelsen av HotLoop core er 4.33.1, den nyeste av Flow er 2.20.1 og den nyeste av Cascade er 1.9.5.
+Hver utgivelse har sin egen side, skrevet dagen den kom ut. Et notat merket «kommer i neste utgivelse» beskriver en utgivelse som ikke er ute ennå, så ingenting i det er i det du har installert. Den nyeste utgivelsen av HotLoop core er 4.33.1, den nyeste av Flow er 2.22.0 og den nyeste av Cascade er 1.9.5.
 
 ## HotLoop core
 
@@ -80,6 +80,7 @@ IoT, Edge, Gateway og Relay kommer sammen fra én tagg, så de deler [ett sett u
 
 ## HotLoop Flow
 
+- [Utgivelsesnotater: HotLoop Flow 2.22.0](/nb/releases/flow-2-22-0/)
 - [Utgivelsesnotater: HotLoop Flow 2.20.1](/nb/releases/flow-2-20-1/)
 - [Utgivelsesnotater: HotLoop Flow 2.20.0](/nb/releases/flow-2-20-0/)
 - [Utgivelsesnotater: HotLoop Flow 2.19.1](/nb/releases/flow-2-19-1/)

@@ -1,6 +1,6 @@
 ---
 title: "HotLoop Gateway को {{hotloop}} पर अपग्रेड करना"
-description: "4.18.10 या उसके बाद की रिलीज़ से HotLoop Gateway अपग्रेड करें। पाँच रास्ते सादा helm upgrade, जोड़े गए माइग्रेशन और PostgreSQL 17 में बदलाव को कवर करते हैं।"
+description: "HotLoop Gateway अपग्रेड करें। पाँच रास्ते सादा helm upgrade, जोड़े गए माइग्रेशन और PostgreSQL 17 में बदलाव को कवर करते हैं।"
 sidebar:
   label: "अपग्रेड"
 ---

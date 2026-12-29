@@ -61,7 +61,7 @@ Il blocco `config` di un dispositivo può contenere credenziali, come `username`
 helm repo add hotloop https://hotloop.io/hotloop
 helm repo update
 helm install press-line-3 hotloop/hotloop-relay \
-  --version 4.27.1 --namespace hotloop --create-namespace \
+  --version 4.33.1 --namespace hotloop --create-namespace \
   --set edgePublish.broker=tcp://gateway.plant.local:1883 \
   --set edgePublish.group=Plant1 \
   --set edgePublish.node=press-line-3 \
@@ -94,7 +94,7 @@ Finiscono in un ConfigMap e nel record della release Helm, e chiunque possa legg
 
 ```bash
 kubectl -n hotloop create secret generic press-devices --from-file=devices.json
-helm upgrade press-line-3 hotloop/hotloop-relay --version 4.27.1 \
+helm upgrade press-line-3 hotloop/hotloop-relay --version 4.33.1 \
   --reset-then-reuse-values --set devicesSecret=press-devices
 ```
 

@@ -21,10 +21,10 @@ Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s
 
 | Sản phẩm | Bản phát hành mới nhất | Helm | Quadlet | Bắt đầu từ đây |
 |---|---|---|---|---|
-| [HotLoop IoT](/vi/iot/overview/) | 4.27.1 | Có | Có | [Cài đặt IoT](/vi/iot/install/) |
-| [HotLoop Edge](/vi/edge/overview/) | 4.27.1 | Có | Có | [Cài đặt Edge](/vi/edge/install/) |
-| [HotLoop Gateway](/vi/gateway/overview/) | 4.27.1 | Có | Có | [Cài đặt Gateway](/vi/gateway/install/) |
-| [HotLoop Relay](/vi/relay/overview/) | 4.27.1 | Có | Có | [Cài đặt Relay](/vi/relay/install/) |
+| [HotLoop IoT](/vi/iot/overview/) | 4.33.1 | Có | Có | [Cài đặt IoT](/vi/iot/install/) |
+| [HotLoop Edge](/vi/edge/overview/) | 4.33.1 | Có | Có | [Cài đặt Edge](/vi/edge/install/) |
+| [HotLoop Gateway](/vi/gateway/overview/) | 4.33.1 | Có | Có | [Cài đặt Gateway](/vi/gateway/install/) |
+| [HotLoop Relay](/vi/relay/overview/) | 4.33.1 | Có | Có | [Cài đặt Relay](/vi/relay/install/) |
 | [HotLoop Flow](/vi/flow/overview/) | 2.18.5 | Có | Có | [Cài đặt Flow](/vi/flow/install/) |
 | [HotLoop Cascade](/vi/cascade/overview/) | 1.7.1 | Có, không cần đăng nhập | Có, không cần đăng nhập, xem [Cascade với Podman Quadlet](/vi/cascade/quadlet/) | [Chạy Cascade](/vi/cascade/running/) |
 | [HotLoop for CODESYS](/vi/codesys/overview/) | 0.3.15 | Có, hoặc App Store của EmberCORE | Không | [Cài đặt HotLoop for CODESYS](/vi/codesys/install/) |
