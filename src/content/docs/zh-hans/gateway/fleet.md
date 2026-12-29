@@ -3,7 +3,7 @@ title: "设备群管理"
 description: "通过 Sparkplug 的出生与死亡消息跟踪每个 Relay，无需跑到现场，就能发送 rebirth、重启或新的设备文件。"
 ---
 
-设备群管理自 4.7.0 起，让 Gateway 跟踪已注册的中继，了解它们是否在线，并让获得授权的操作员请求某个中继执行 rebirth、重启或采用刚推送的配置。用 `HOTLOOP_FLEET_ENABLED` 开启它，并指向您的中继发布消息所用的代理。
+自 4.7.0 起，车队管理让 Gateway 跟踪已注册的 relay，知道它们是否存活，并让获得授权的操作员要求某个 relay 执行 rebirth、重启或采用刚推送的配置。它在 Gateway 中默认开启：没有 `HOTLOOP_FLEET_BROKER` 时，它监听 Gateway 自带的内置代理，并以 HotLoop 自身登录，所以指向 Gateway 的 relay 无需任何配置就会出现。内置代理关闭的 Gateway 会保持空闲，直到它有了代理，或者在 `HOTLOOP_FLEET_BROKER` 中指定了代理。
 
 ## 它不是什么
 
@@ -44,7 +44,7 @@ description: "通过 Sparkplug 的出生与死亡消息跟踪每个 Relay，无�
 
 ## 每个中继运行什么，以及更新
 
-每个中继都在每条出生消息里带上自己的版本和镜像摘要，开启了边缘发布的 Edge 或 Gateway 也是如此，所以在这里注册为成员的主机会显示同样的信息（名为 `Node Info/Version` 和 `Node Info/ImageDigest` 的字符串指标，没有别名，不认识它们的 Sparkplug 主机会忽略）。`GET /api/fleet` 把它们显示为每个成员的 `release`：`version`、`imageDigest` 和 `since`，即 Gateway 第一次听到该构建的时间。更早的中继不会报告，Gateway 对此保持沉默，而不是编造一个“未知构建”。
+每个中继都在每条出生消息里带上自己的版本和镜像摘要，开启了边缘发布的 Edge 或 Gateway 也是如此，所以在这里注册为成员的主机会显示同样的信息（名为 `HotLoop/Version` 和 `HotLoop/ImageDigest` 的字符串指标，没有别名，不认识它们的 Sparkplug 主机会忽略；早于此版本的 relay 把它们报告为 `Node Info/...`，Gateway 两种都会读取）。`GET /api/fleet` 把它们显示为每个成员的 `release`：`version`、`imageDigest` 和 `since`，即 Gateway 第一次听到该构建的时间。更早的中继不会报告，Gateway 对此保持沉默，而不是编造一个“未知构建”。
 
 当成员的构建发生变化时，Gateway 会把它作为该成员的 `config` 事件写入系统日志，详情中带有旧版本、新版本和摘要（`{"kind":"fleet.release",...}`）。它听到的第一个构建也会被记录，作为衡量下一个构建的基线。这在 Gateway 重启后依然保留，因为最后一条记录是从日志读回来的：重启绝不会凭空造出一次更新。这是中继接受的每一次更新的审计轨迹，无论通过什么途径（Podman 的定时器、一次批准、`helm upgrade`、现场的某个人），因为 Gateway 不会引发更新，只能报告它。移动的标签是 `:stable` 更新的方式，所以同一版本下摘要变化也会被记录，记为“同一版本的另一个镜像”。
 
@@ -74,8 +74,8 @@ description: "通过 Sparkplug 的出生与死亡消息跟踪每个 Relay，无�
 
 | 变量 | 默认值 | <span class="sr-only">详情</span> |
 |---|---|---|
-| `HOTLOOP_FLEET_ENABLED` | `false` | 设置之前，该功能关闭 |
-| `HOTLOOP_FLEET_BROKER` | n/a | 启用时必填。纯主机名、`host:port` 或完整 URL |
+| `HOTLOOP_FLEET_ENABLED` | `true` | 设为 `false` 可关闭车队管理。在没有内置代理也没有 `HOTLOOP_FLEET_BROKER` 的盒子上设为 `true`，HotLoop 会拒绝启动并说明原因 |
+| `HOTLOOP_FLEET_BROKER` | 内置代理 | 仅主机名、`host:port` 或完整 URL。未设置时，车队管理器使用 Gateway 自带的代理和它自己的登录（`HOTLOOP_FLEET_USER` 和 `_PASSWORD`、`_TLS` 不适用于它） |
 | `HOTLOOP_FLEET_USER` / `_PASSWORD` | n/a | 代理凭据 |
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | 由各个部署自行选择；绝不要默认开启 |

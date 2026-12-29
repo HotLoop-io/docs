@@ -3,6 +3,20 @@ title: "Tham chiếu Relay"
 description: "Nút Sparkplug B không giao diện, thăm dò rồi chuyển tiếp: nó làm gì, mọi cài đặt, hàng đợi trên đĩa, cấu hình đội thiết bị và cách triển khai."
 ---
 
+Edge Relay giờ là Relay. Sản phẩm là HotLoop Relay. HotLoop Edge là một sản phẩm khác và không thay đổi.
+
+Một bản cài đặt đang chạy vẫn tiếp tục hoạt động. Các định danh trước đây vẫn làm đúng việc chúng từng làm:
+
+| <span class="sr-only">Chi tiết</span> | Hiện nay | Vẫn hoạt động |
+|---|---|---|
+| Image | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` là cùng một image, kể cả `:stable` |
+| Helm chart | `hotloop-relay` | `hotloop-edge-relay` vẫn được phát hành. Hãy nâng cấp một release hiện có bằng chart đó để bộ chọn pod giữ nguyên. Cài đặt mới dùng `hotloop-relay` |
+| Tệp thực thi trong image | `/relay` | `/edge-relay` là cùng một tệp |
+| Môi trường | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | `HOTLOOP_EDGE_RELAY_*` được đọc khi tên mới chưa được đặt. Tên mới được ưu tiên khi cả hai đều được đặt |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container` vẫn cài `edge-relay.service` và giữ volume `edge-relay-data`. Đừng cài cả hai unit |
+| App Store | thẻ "HotLoop Relay", chart `hotloop-relay`, nhãn `HotLoop-Relay` | chart `hotloop-edge-relay` vẫn nâng cấp một ứng dụng đã cài dưới tên đó. Tiêu đề thẻ của nó là HotLoop Relay. Nhãn của nó vẫn là `HotLoop-Edge-Relay` để cửa hàng tìm thấy biểu tượng |
+| Chủ đề cấu hình | `hotloop/edge-relay-config/<group>/<node>` | không thay đổi. Một Gateway và một relay đã triển khai vẫn dùng chủ đề này |
+
 Từ 4.6.0, Relay là tệp nhị phân thứ hai và chạy độc lập: một nút biên Sparkplug B thăm dò rồi chuyển tiếp, không có cơ sở dữ liệu, không có giao diện web, không có xác thực và không có đường ghi. Nó được tạo ra để chạy trên bo mạch hoặc một PC công nghiệp nhỏ ở biên, chuyển tiếp mọi thứ nó đọc được tới một Gateway đầy đủ chạy ở nơi có cơ sở dữ liệu thực sự, qua cùng bộ xuất bản Sparkplug B mà 4.5.0 đã thêm vào.
 
 Ghi chú của chính 4.5.0 đã nói thẳng điều này: Edge Publish tồn tại như một tính năng có thể bật bên trong tiến trình Gateway đầy đủ, "chưa phải phiên bản Relay nhẹ hơn chạy độc lập." Đây chính là phiên bản đó.
@@ -240,7 +254,7 @@ Hai cách được hỗ trợ, cả hai đều là container, không có `podman
 
 Cả hai dùng cùng một image và cùng các biến môi trường đã ghi ở trên.
 
-Mỗi bản phát hành đều xuất bản cả hai, từ 4.16.0. Image là `ghcr.io/hotloop-io/hotloop-relay`, gắn thẻ với phiên bản phát hành (cộng `major.minor`, `major`, `latest` và `stable`; đơn vị Quadlet theo `stable`, xem [Cập nhật một Relay](#cập-nhật-một-relay)). Nó có amd64 và arm64, và arm 32 bit (arm/v7) từ bản phát hành đầu tiên sau 4.17.0, vì một bo mạch hoặc bản cài Debian 32 bit chính là loại máy mà một Relay thường nằm trên. Biểu đồ nằm trong cùng kho Helm với biểu đồ của Gateway:
+Mỗi bản phát hành đều công bố cả hai, từ 4.16.0. Image là `ghcr.io/hotloop-io/hotloop-relay`, được gắn thẻ theo phiên bản phát hành (kèm `major.minor`, `major`, `latest` và `stable`; unit Quadlet đi theo `stable`, xem [Cập nhật một relay](#cập-nhật-một-relay)). Nó có amd64 và arm64, và arm 32 bit (arm/v7) từ bản phát hành đầu tiên sau 4.17.0, vì một thiết bị ARM 32 bit giá rẻ hoặc một bản cài Debian 32 bit chính là loại máy mà relay thường chạy trên đó. Chart nằm trong cùng kho Helm với chart của Gateway:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

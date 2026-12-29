@@ -3,6 +3,20 @@ title: "Relay संदर्भ"
 description: "पोल करके आगे भेजने वाला हेडलेस Sparkplug B नोड: यह क्या करता है, हर सेटिंग, डिस्क पर कतार, फ़्लीट कॉन्फ़िग और इसे कैसे तैनात किया जाता है।"
 ---
 
+Edge Relay अब Relay है। उत्पाद HotLoop Relay है। HotLoop Edge एक अलग उत्पाद है और अपरिवर्तित है।
+
+जो इंस्टॉलेशन पहले से चल रहा है, वह चलता रहता है। ये पिछले पहचानकर्ता अब भी वही करते हैं जो पहले करते थे:
+
+| <span class="sr-only">विवरण</span> | अब | अब भी काम करता है |
+|---|---|---|
+| इमेज | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` वही इमेज है, `:stable` सहित |
+| Helm चार्ट | `hotloop-relay` | `hotloop-edge-relay` अब भी प्रकाशित होता है। मौजूदा रिलीज़ को उसी चार्ट से अपग्रेड करें ताकि pod सेलेक्टर वही रहे। नया इंस्टॉल `hotloop-relay` का उपयोग करता है |
+| इमेज में बाइनरी | `/relay` | `/edge-relay` वही फ़ाइल है |
+| एनवायरनमेंट | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | नया नाम सेट न होने पर `HOTLOOP_EDGE_RELAY_*` पढ़ा जाता है। दोनों सेट हों तो नया नाम जीतता है |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container` अब भी `edge-relay.service` इंस्टॉल करता है और वॉल्यूम `edge-relay-data` रखता है। दोनों यूनिट इंस्टॉल न करें |
+| App Store | कार्ड "HotLoop Relay", चार्ट `hotloop-relay`, लेबल `HotLoop-Relay` | चार्ट `hotloop-edge-relay` उस नाम से इंस्टॉल किए गए ऐप को अब भी अपग्रेड करता है। उसके कार्ड का शीर्षक HotLoop Relay है। उसका लेबल `HotLoop-Edge-Relay` ही रहता है ताकि स्टोर को आइकन मिल जाए |
+| कॉन्फ़िग टॉपिक | `hotloop/edge-relay-config/<group>/<node>` | अपरिवर्तित। पहले से तैनात Gateway और relay इसी टॉपिक पर बात करते हैं |
+
 Relay, 4.6.0 से, एक दूसरा बाइनरी है और अपने आप चलता है: पोल करके आगे भेजने वाला Sparkplug B एज नोड, जिसमें कोई डेटाबेस, वेब UI, ऑथ और राइट पाथ नहीं है। इसे ARM बोर्ड या एज पर किसी छोटे औद्योगिक PC पर चलाने के लिए बनाया गया है, और यह जो कुछ पढ़ता है उसे उसी Sparkplug B पब्लिशर से, जो 4.5.0 में जोड़ा गया था, ऐसे पूर्ण Gateway तक भेजता है जो कहीं असली डेटाबेस के साथ चल रहा हो।
 
 4.5.0 के अपने नोट में यह सीधे कहा गया था: Edge Publish एक ऐसी सुविधा के रूप में था जिसे पूर्ण Gateway प्रोसेस के भीतर चालू किया जा सकता था, "अभी अलग से चलने वाला हल्का Relay संस्करण नहीं।" यह वही संस्करण है।
@@ -240,7 +254,7 @@ HotLoop को असली उपकरण और असली सर्वर 
 
 दोनों एक ही इमेज और ऊपर दिए वही पर्यावरण चर इस्तेमाल करते हैं।
 
-हर रिलीज़ 4.16.0 से दोनों प्रकाशित करती है। इमेज `ghcr.io/hotloop-io/hotloop-relay` है, जिस पर रिलीज़ वर्ज़न का टैग होता है (साथ में `major.minor`, `major`, `latest` और `stable`; Quadlet यूनिट `stable` को फ़ॉलो करती है, [Relay अपडेट करना](#relay-अपडेट-करना) देखें)। यह amd64 और arm64 है, और 4.17.0 के बाद की पहली रिलीज़ से 32-बिट arm (arm/v7) भी, क्योंकि ARM बोर्ड या 32-बिट Debian इंस्टॉल ठीक वही मशीन है जिस पर Relay पहुँचता है। चार्ट उसी Helm रिपॉज़िटरी में है जिसमें Gateway का है:
+हर रिलीज़ 4.16.0 से दोनों प्रकाशित करती है। इमेज `ghcr.io/hotloop-io/hotloop-relay` है, जिस पर रिलीज़ के संस्करण का टैग होता है (साथ में `major.minor`, `major`, `latest` और `stable`; Quadlet यूनिट `stable` का अनुसरण करती है, देखें [relay को अपडेट करना](#relay-अपडेट-करना))। यह amd64 और arm64 है, और 4.17.0 के बाद की पहली रिलीज़ से 32-बिट arm (arm/v7) भी, क्योंकि कम लागत वाला 32-बिट ARM बॉक्स या 32-बिट Debian इंस्टॉल ठीक वही बॉक्स है जिस पर relay अंत में चलता है। चार्ट उसी Helm रिपॉज़िटरी में है जिसमें Gateway का चार्ट है:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

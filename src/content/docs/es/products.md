@@ -17,8 +17,8 @@ Se publican en cinco líneas de versiones. **HotLoop core** son IoT, Edge, Gatew
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Documentación</a> | <a href="/relay/install/">Instalación</a> | <a href="/releases/#hotloop-core">Notas</a> | <a href="/roadmap/">Hoja de ruta</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Documentación</a> | <a href="/flow/install/">Instalación</a> | <a href="/releases/#hotloop-flow">Notas</a> | <a href="/flow/roadmap/">Hoja de ruta</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Documentación</a> | <a href="/cascade/running/">Instalación</a> | <a href="/releases/#hotloop-cascade">Notas</a> | <a href="/cascade/roadmap/">Hoja de ruta</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Documentación</a> | <a href="/codesys/install/">Instalación</a> | <a href="/releases/codesys-0-3-10/">Notas</a> | <a href="/codesys/roadmap/">Hoja de ruta</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Documentación</a> | <a href="/transmitter/install/">Instalación</a> | <a href="/releases/transmitter-1-3-0/">Notas</a> | <a href="/transmitter/roadmap/">Hoja de ruta</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Documentación</a> | <a href="/codesys/install/">Instalación</a> | <a href="/releases/codesys-0-3-15/">Notas</a> | <a href="/codesys/roadmap/">Hoja de ruta</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Documentación</a> | <a href="/transmitter/install/">Instalación</a> | <a href="/releases/transmitter-1-4-0/">Notas</a> | <a href="/transmitter/roadmap/">Hoja de ruta</a> |
 
 La tabla siguiente compara los cuatro productos del core.
 
@@ -41,6 +41,8 @@ La tabla siguiente compara los cuatro productos del core.
 La base de datos es un ajuste, no una imagen: `HOTLOOP_DB_TYPE=sqlite` y `HOTLOOP_DB_PATH` ponen cualquiera de los tres sobre un archivo SQLite, sin ningún contenedor de base de datos (DEPLOYMENT.md, "SQLite"). Los charts aceptan la misma elección como `database.type` y las unidades Quadlet como los directorios `sqlite/`, y cada producto ofrece solo las bases de datos de la tabla anterior: pedirle `timescaledb` al chart de IoT hace fallar la instalación. Pasar de una base de datos a otra es una copia de seguridad y una restauración (BACKUP.md).
 
 El Gateway conservó los nombres con los que salió hasta la 4.17.0: imagen `ghcr.io/hotloop-io/hotloop`, chart `hotloop`. Quien ya lo usa no tiene que cambiar nada.
+
+El Relay conservó los nombres con los que se publicaba antes de cambiar de nombre. La imagen, el chart, la unidad Quadlet y las variables de entorno anteriores siguen funcionando. La [referencia del Relay](/es/relay/reference/) tiene la lista.
 
 ## Lo que hay en un producto es lo que hay en el binario
 
@@ -95,7 +97,7 @@ En EmberNet, cada uno es su propia tarjeta en el App Store: "HotLoop IoT", "HotL
 
 Para una caja que no está en un clúster. Cada directorio de producto bajo `deploy/quadlet/` tiene cinco unidades: `hotloop.network`, `hotloop.container` (la aplicación), `hotloop-db.container` (su base de datos, la misma imagen y versión que ejecuta su chart), `hotloop-db.volume` y `hotloop-data.volume`. Los pasos de instalación están en la cabecera de cada `hotloop.container`, y [Podman Quadlet](/es/install/quadlet/) tiene el resto.
 
-Necesitan Podman 5.0 o superior. Debian Bookworm incluye la 4.3, que no tiene Quadlet en absoluto, así que una placa necesita Debian Trixie o posterior. La aplicación sigue `:stable` y la actualización automática de Podman la mueve, con la base de datos fija: [el README de Quadlet](/es/install/auto-update/) explica cómo y por qué. Se instale como se instale, ponga la base de datos en un SSD USB y no en la tarjeta SD. El historial escribe todo el día, todos los días, y las tarjetas SD mueren precisamente de eso.
+Necesitan Podman 5.0 o superior. Debian Bookworm incluye la 4.3, que no tiene Quadlet en absoluto, así que un equipo de bajo costo necesita Debian Trixie o posterior. La aplicación sigue `:stable` y la actualización automática de Podman la mueve, con la base de datos fija: [el README de Quadlet](/es/install/auto-update/) explica cómo y por qué. Se instale como se instale, ponga la base de datos en un SSD USB y no en la tarjeta SD. El historial escribe todo el día, todos los días, y las tarjetas SD mueren precisamente de eso.
 
 ## Subir de producto sin reinstalar
 

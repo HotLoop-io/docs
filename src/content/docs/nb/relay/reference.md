@@ -3,6 +3,20 @@ title: "Referanse for Relay"
 description: "Den hodeløse Sparkplug B-noden som spør og videresender: hva den gjør, hver innstilling, køen på disk, flåtekonfigurasjon og hvordan den settes i drift."
 ---
 
+Edge Relay heter nå Relay. Produktet er HotLoop Relay. HotLoop Edge er et annet produkt og er uendret.
+
+En installasjon som allerede kjører, fortsetter å fungere. Disse tidligere identifikatorene gjør fortsatt det de gjorde:
+
+| <span class="sr-only">Detaljer</span> | Nå | Fungerer fortsatt |
+|---|---|---|
+| Image | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` er det samme imaget, inkludert `:stable` |
+| Helm-chart | `hotloop-relay` | `hotloop-edge-relay` publiseres fortsatt. Oppgrader en eksisterende release med det chartet slik at pod-velgeren forblir den samme. En ny installasjon bruker `hotloop-relay` |
+| Binærfil i imaget | `/relay` | `/edge-relay` er den samme filen |
+| Miljø | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | `HOTLOOP_EDGE_RELAY_*` leses når det nye navnet ikke er satt. Det nye navnet vinner når begge er satt |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container` installerer fortsatt `edge-relay.service` og beholder volumet `edge-relay-data`. Ikke installer begge enhetene |
+| App Store | kort «HotLoop Relay», chart `hotloop-relay`, etikett `HotLoop-Relay` | chartet `hotloop-edge-relay` oppgraderer fortsatt en app installert under det navnet. Korttittelen er HotLoop Relay. Etiketten forblir `HotLoop-Edge-Relay` slik at butikken finner ikonet |
+| Konfigurasjonsemne | `hotloop/edge-relay-config/<group>/<node>` | uendret. En Gateway og en relay som allerede er utplassert, snakker dette emnet |
+
 Relay er siden 4.6.0 en egen binærfil som kjører for seg selv: en Sparkplug B-edge-node som spør og videresender, uten database, uten nettgrensesnitt, uten autentisering og uten skrivevei. Den er laget for å kjøre på en ARM-boks eller en liten industri-PC ute ved kanten og videresender alt den leser til en full Gateway som kjører et annet sted med en ekte database, over den samme Sparkplug B-utgiveren som 4.5.0 la til.
 
 Merknaden til 4.5.0 sa det selv: edge-publisering fantes som en funksjon man kunne slå på inne i den fulle Gateway-prosessen, «ennå ikke den frittstående, lettere Relay-utgaven». Dette er den utgaven.
@@ -240,7 +254,7 @@ To støttede veier, begge containere, ingen løs `podman run` kjørt fra et shel
 
 Begge bruker det samme imaget og de samme miljøvariablene dokumentert ovenfor.
 
-Hver release publiserer begge, fra 4.16.0. Imaget er `ghcr.io/hotloop-io/hotloop-relay`, merket med release-versjonen (pluss `major.minor`, `major`, `latest` og `stable`; Quadlet-enheten følger `stable`, se [Oppdatere en relay](#oppdatere-en-relay)). Det er amd64 og arm64, og 32-bits arm (arm/v7) fra første release etter 4.17.0, fordi en ARM-boks eller en 32-bits Debian-installasjon er nettopp boksen en relay ender på. Charten ligger i samme Helm-repo som Gateways:
+Hver release publiserer begge, fra 4.16.0. Imaget er `ghcr.io/hotloop-io/hotloop-relay`, merket med release-versjonen (pluss `major.minor`, `major`, `latest` og `stable`; Quadlet-enheten følger `stable`, se [Oppdatere en relay](#oppdatere-en-relay)). Det er amd64 og arm64, og 32-bits arm (arm/v7) fra den første releasen etter 4.17.0, fordi en rimelig 32-bits ARM-boks eller en 32-bits Debian-installasjon er nettopp boksen en relay ender opp på. Chartet ligger i samme Helm-repository som Gateways:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

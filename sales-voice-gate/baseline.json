@@ -77,7 +77,7 @@
   },
   "edge/edge-publish": {
     "Grade": 1,
-    "SentenceLength": 83,
+    "SentenceLength": 80,
     "GuideChain": 1
   },
   "edge/install": {
@@ -225,7 +225,7 @@
   },
   "gateway/fleet": {
     "Grade": 1,
-    "SentenceLength": 34
+    "SentenceLength": 33
   },
   "gateway/install": {
     "SentenceLength": 30
@@ -277,7 +277,6 @@
   "install/auto-update": {
     "Grade": 1,
     "SentenceLength": 30,
-    "Lawyering": 1,
     "GuideChain": 2
   },
   "install/helm": {
@@ -452,7 +451,7 @@
     "SentenceLength": 16
   },
   "products": {
-    "SentenceLength": 25,
+    "SentenceLength": 24,
     "GuideChain": 1,
     "GuideClarity": 1
   },

@@ -17,8 +17,8 @@ Escono su cinque linee di rilascio. **HotLoop core** è composto da IoT, Edge, G
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Documentazione</a> | <a href="/relay/install/">Installazione</a> | <a href="/releases/#hotloop-core">Note</a> | <a href="/roadmap/">Roadmap</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Documentazione</a> | <a href="/flow/install/">Installazione</a> | <a href="/releases/#hotloop-flow">Note</a> | <a href="/flow/roadmap/">Roadmap</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Documentazione</a> | <a href="/cascade/running/">Installazione</a> | <a href="/releases/#hotloop-cascade">Note</a> | <a href="/cascade/roadmap/">Roadmap</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Documentazione</a> | <a href="/codesys/install/">Installazione</a> | <a href="/releases/codesys-0-3-10/">Note</a> | <a href="/codesys/roadmap/">Roadmap</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Documentazione</a> | <a href="/transmitter/install/">Installazione</a> | <a href="/releases/transmitter-1-3-0/">Note</a> | <a href="/transmitter/roadmap/">Roadmap</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Documentazione</a> | <a href="/codesys/install/">Installazione</a> | <a href="/releases/codesys-0-3-15/">Note</a> | <a href="/codesys/roadmap/">Roadmap</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Documentazione</a> | <a href="/transmitter/install/">Installazione</a> | <a href="/releases/transmitter-1-4-0/">Note</a> | <a href="/transmitter/roadmap/">Roadmap</a> |
 
 La tabella seguente confronta i quattro prodotti del core.
 
@@ -41,6 +41,8 @@ La tabella seguente confronta i quattro prodotti del core.
 Il database è un'impostazione, non un'immagine: `HOTLOOP_DB_TYPE=sqlite` e `HOTLOOP_DB_PATH` portano uno qualsiasi dei tre su un file SQLite, senza alcun container di database (DEPLOYMENT.md, "SQLite"). I chart accettano la stessa scelta come `database.type` e le unità Quadlet come le directory `sqlite/`, e ogni prodotto offre solo i database della tabella qui sopra: chiedere `timescaledb` al chart di IoT fa fallire l'installazione. Passare da un database a un altro significa fare un backup e un ripristino (BACKUP.md).
 
 Il Gateway ha mantenuto i nomi con cui è uscito fino alla 4.17.0: immagine `ghcr.io/hotloop-io/hotloop`, chart `hotloop`. Chi lo usa non deve cambiare nulla.
+
+Il Relay ha mantenuto i nomi con cui veniva pubblicato prima del cambio di nome. L'immagine, il chart, l'unità Quadlet e le variabili d'ambiente precedenti funzionano ancora. Il [riferimento del Relay](/it/relay/reference/) ne contiene l'elenco.
 
 ## Ciò che c'è in un prodotto è ciò che c'è nel binario
 
@@ -95,7 +97,7 @@ Su EmberNet ciascuno è una scheda a sé nell'App Store: "HotLoop IoT", "HotLoop
 
 Per una macchina che non è in un cluster. Ogni directory di prodotto sotto `deploy/quadlet/` ha cinque unità: `hotloop.network`, `hotloop.container` (l'app), `hotloop-db.container` (il suo database, la stessa immagine e versione che esegue il suo chart), `hotloop-db.volume` e `hotloop-data.volume`. I passaggi di installazione sono nell'intestazione di ogni `hotloop.container`, e [Podman Quadlet](/it/install/quadlet/) ha il resto.
 
-Serve Podman 5.0 o successivo. Debian Bookworm include la 4.3, che non ha alcun Quadlet, quindi una scheda ARM richiede Debian Trixie o successivo. L'app segue `:stable` e l'aggiornamento automatico di Podman la sposta, con il database fissato: [il README di Quadlet](/it/install/auto-update/) spiega come e perché. In ogni caso, metti il database su un SSD USB e non sulla scheda SD. Lo storico scrive tutto il giorno, ogni giorno, e le schede SD muoiono proprio di questo.
+Richiedono Podman 5.0 o successivo. Debian Bookworm include la 4.3, che non ha affatto Quadlet, quindi un dispositivo a basso costo richiede Debian Trixie o successivo. L'applicazione segue `:stable` e l'aggiornamento automatico di Podman la sposta, con il database fissato: [il README di Quadlet](/it/install/auto-update/) spiega come e perché. Comunque sia installata, metti il database su un SSD USB e non sulla scheda SD. Lo storico scrive tutto il giorno, ogni giorno, e le schede SD muoiono proprio per questo.
 
 ## Passare a un prodotto più grande senza reinstallare
 

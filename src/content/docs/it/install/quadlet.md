@@ -12,7 +12,7 @@ Niente Docker, e niente `podman run` isolato da una shell che muore con la sessi
 | `iot/` | HotLoop IoT, con PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, con TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, con TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| questa directory | HotLoop Relay, senza database | `ghcr.io/hotloop-io/hotloop-relay` |
+| `relay.container` in questa directory | HotLoop Relay, senza database | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [La pagina dei prodotti](/it/products/) indica quale ti serve.
 
@@ -103,7 +103,9 @@ PostgreSQL semplice su Edge o sul Gateway è l'unità TimescaleDB con `Environme
 - **`relay-hold.conf`**: facoltativo: trattiene gli aggiornamenti dell'immagine finché un operatore non li approva. Un file integrativo systemd, non parte di un'installazione predefinita.
 - **`relay.container`**, il servizio vero e proprio. I passaggi completi di installazione sono nel commento della sua intestazione; leggilo prima di copiare qualsiasi cosa.
 - **`relay-data.volume`**, un volume Podman con nome per la coda di inoltro, così le letture in buffer sopravvivono al riavvio del container. Podman lo crea automaticamente al primo avvio del servizio.
-- **`devices.example.json`**, un punto di partenza per il file dei dispositivi. Copialo in `/etc/relay/devices.json` e modificalo per i dispositivi reali di questo sito; vedi [il riferimento del Relay](/it/relay/reference/) per il formato completo.
+- **`devices.example.json`**, un punto di partenza per il file dei dispositivi. Copialo in `/etc/relay/devices.json` e modificalo per i dispositivi reali di questo sito; consulta [il riferimento del Relay](/it/relay/reference/) per il formato completo.
+
+`edge-relay.container`, `edge-relay-data.volume` e `edge-relay-hold.conf` sono i nomi di file precedenti. Un'installazione che li usa già continua a funzionare. Non installare entrambe le unità sullo stesso dispositivo.
 
 ### Avvio rapido
 
@@ -128,7 +130,7 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Se una nuova immagine non supera il controllo di stato, Podman rimette quella vecchia. L'elenco della flotta del Gateway mostra versione e digest dell'immagine di ogni relay e registra ogni modifica. Per trattenere gli aggiornamenti finché un amministratore non li approva sul Gateway, installa `relay-hold.conf` come indica il commento in cima a quel file e spegni il timer. Tutto ciò che fa, e ciò che non può fare, è nel [riferimento del Relay](/it/relay/reference/#aggiornare-un-relay).
+Se una nuova immagine non supera il controllo di stato, Podman rimette quella vecchia. L'elenco della flotta del Gateway mostra la versione e il digest dell'immagine di ogni relay e registra ogni cambiamento. Per trattenere gli aggiornamenti finché un amministratore non li approva sul Gateway, installa `relay-hold.conf` come dice il commento in cima a quel file, e spegni il timer. Tutto ciò che questo fa, e ciò che non può fare, è nel [riferimento del Relay](/it/relay/reference/#aggiornare-un-relay).
 
 Per applicare una modifica al file locale: modificalo, poi `sudo systemctl restart relay.service`. Il relay legge quel file all'avvio e non lo controlla.
 

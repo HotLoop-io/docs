@@ -3,7 +3,7 @@ title: "フリート管理"
 description: "Sparkplug の誕生と終了で Relay を追跡し、現地へ行かずに rebirth、再起動、新しいデバイスファイルを送れます。"
 ---
 
-フリート管理は 4.7.0 から、Gateway が登録済みのリレーを追跡し、生きているかを把握し、権限のあるオペレーターがリレーに rebirth、再起動、送ったばかりの設定の採用を依頼できるようにします。`HOTLOOP_FLEET_ENABLED` で有効にし、リレーが発行するブローカーを指定します。
+フリート管理は、4.7.0 から、Gateway が登録された relay を追跡し、生きているかを確認し、権限のあるオペレーターが relay に rebirth、再起動、送信されたばかりの設定の採用を依頼できるようにします。Gateway では既定でオンです。`HOTLOOP_FLEET_BROKER` がなければ、Gateway 自身の組み込みブローカーで HotLoop 自身としてログインして待ち受けるため、Gateway を指す relay は何も設定しなくても現れます。組み込みブローカーがオフの Gateway は、ブローカーを持つか、`HOTLOOP_FLEET_BROKER` にブローカーが指定されるまで待機したままです。
 
 ## 何ではないか
 
@@ -44,7 +44,7 @@ description: "Sparkplug の誕生と終了で Relay を追跡し、現地へ行�
 
 ## 各リレーが実行しているものと更新
 
-すべてのリレーは、誕生のたびに自分のバージョンとイメージのダイジェストを載せ、エッジ発行を有効にした Edge や Gateway も同様なので、ここでメンバーとして登録されたボックスも同じものを表示します(`Node Info/Version` と `Node Info/ImageDigest` という文字列メトリクス、エイリアスなしで、知らない Sparkplug ホストは無視します)。`GET /api/fleet` はそれらを各メンバーの `release` として表示します。`version`、`imageDigest`、`since`(Gateway がそのビルドを初めて受け取った時刻)です。それ以前のリレーは何も報告せず、Gateway は「不明なビルド」をでっち上げずに何も言いません。
+すべてのリレーは、誕生のたびに自分のバージョンとイメージのダイジェストを載せ、エッジ発行を有効にした Edge や Gateway も同様なので、ここでメンバーとして登録されたボックスも同じものを表示します(`HotLoop/Version` と `HotLoop/ImageDigest` という文字列メトリクス、エイリアスなしで、知らない Sparkplug ホストは無視します、このリリースより古い relay は `Node Info/...` として送り、Gateway は両方を読みます)。`GET /api/fleet` はそれらを各メンバーの `release` として表示します。`version`、`imageDigest`、`since`(Gateway がそのビルドを初めて受け取った時刻)です。それ以前のリレーは何も報告せず、Gateway は「不明なビルド」をでっち上げずに何も言いません。
 
 メンバーのビルドが変わると、Gateway はそのメンバーの `config` イベントとしてシステムログに書き、詳細に古いバージョンとダイジェストと新しいバージョンとダイジェストを入れます(`{"kind":"fleet.release",...}`)。初めて受け取ったビルドも、次のビルドと比べる基準として記録されます。最後の記録はログから読み戻されるので Gateway の再起動後も保たれ、再起動が更新をでっち上げることはありません。これは、リレーが受けるあらゆる更新の監査記録で、経路は問いません(Podman のタイマー、承認、`helm upgrade`、ボックスの前の人)。Gateway は更新を起こさず、報告するだけだからです。移動するタグが `:stable` の更新の仕組みなので、同じバージョンのままダイジェストが変わった場合も「同じバージョンの別のイメージ」として記録されます。
 
@@ -74,8 +74,8 @@ description: "Sparkplug の誕生と終了で Relay を追跡し、現地へ行�
 
 | 変数 | 既定値 | <span class="sr-only">詳細</span> |
 |---|---|---|
-| `HOTLOOP_FLEET_ENABLED` | `false` | 設定するまで機能は無効です |
-| `HOTLOOP_FLEET_BROKER` | n/a | 有効時は必須です。ホストのみ、`host:port`、または完全な URL |
+| `HOTLOOP_FLEET_ENABLED` | `true` | `false` にするとフリート管理がオフになります。組み込みブローカーも `HOTLOOP_FLEET_BROKER` もない機器で `true` にすると、HotLoop は起動を拒否し、その旨を伝えます |
+| `HOTLOOP_FLEET_BROKER` | 組み込みブローカー | ホスト名のみ、`host:port`、または完全な URL。未設定なら、フリートマネージャーは Gateway 自身のブローカーと自身のログインを使います(`HOTLOOP_FLEET_USER`、`_PASSWORD`、`_TLS` は適用されません) |
 | `HOTLOOP_FLEET_USER` / `_PASSWORD` | n/a | ブローカーの認証情報 |
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | デプロイごとに自分で選ぶオプションです。既定では絶対に設定しないでください |

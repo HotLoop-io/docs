@@ -56,7 +56,7 @@ Standardmäßig gibt es keinen Halt: Updates laufen, wenn der Timer auslöst. Ei
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-Der Relay ist in einem Punkt anders: Ein Gateway kann sein Update über die Flottenansicht freigeben, weil ein Relay ohnehin auf Befehle des Gateways lauscht, an den es weiterleitet. IoT, Edge und Gateway haben keinen solchen Kanal, und einen zu bauen würde einen Knopf "dieses Gerät neu starten" auf eine Weboberfläche setzen, für eine Funktion, die `sudo podman auto-update` schon ist. Den Halt des Relays und `relay-hold.conf` finden Sie in der [Relay-Referenz](/de/relay/reference/#ein-relay-aktualisieren).
+Das Relay unterscheidet sich in einem Punkt: Ein Gateway kann sein Update auf dem Flottenbildschirm freigeben, weil ein Relay bereits auf Befehle des Gateways hört, an das es weiterleitet. IoT, Edge und Gateway haben keinen solchen Kanal, über den man sie erreichen könnte, und einen zu bauen würde einen Knopf "dieses Gerät neu starten" in eine Weboberfläche setzen, für eine Funktion, die `sudo podman auto-update` bereits ist. Siehe die [Relay-Referenz](/de/relay/reference/#ein-relay-aktualisieren) für das Zurückhalten des Relay und `relay-hold.conf` (`edge-relay-hold.conf` ist der frühere Dateiname).
 
 ## Was der Gateway sieht
 

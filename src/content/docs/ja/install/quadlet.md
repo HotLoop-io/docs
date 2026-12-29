@@ -12,7 +12,7 @@ Docker は使わず、セッションとともに終了するシェルからの�
 | `iot/` | HotLoop IoT、PostgreSQL 17 付き | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge、TimescaleDB 付き | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway、TimescaleDB 付き | `ghcr.io/hotloop-io/hotloop` |
-| このディレクトリ | HotLoop Relay、データベースなし | `ghcr.io/hotloop-io/hotloop-relay` |
+| このディレクトリの `relay.container` | HotLoop Relay、データベースなし | `ghcr.io/hotloop-io/hotloop-relay` |
 
 どれが必要かは[製品ページ](/ja/products/)でわかります。
 
@@ -103,7 +103,9 @@ Edge や Gateway で素の PostgreSQL にするには、TimescaleDB のユニッ
 - **`relay-hold.conf`**: 任意です。オペレーターが承認するまでイメージの更新を保留します。systemd のドロップインで、標準のインストールには含まれません。
 - **`relay.container`**: サービス本体です。完全なインストール手順は冒頭のコメントにあるので、何かをコピーする前に読んでください。
 - **`relay-data.volume`**: 転送キュー用の名前付き Podman ボリュームで、バッファーされた読み取り値がコンテナーの再起動後も残ります。サービスが最初に起動するときに Podman が自動で作成します。
-- **`devices.example.json`**: デバイスファイルの出発点です。`/etc/relay/devices.json` にコピーし、この現場の実際のデバイスに合わせて編集してください。完全な形式は [Relay のリファレンス](/ja/relay/reference/)にあります。
+- **`devices.example.json`** は、デバイスファイルの出発点です。`/etc/relay/devices.json` にコピーし、このサイトの実際のデバイスに合わせて編集してください。完全な形式は [Relay リファレンス](/ja/relay/reference/)を参照してください。
+
+`edge-relay.container`、`edge-relay-data.volume`、`edge-relay-hold.conf` は以前のファイル名です。すでにこれらを使っているインストールは動き続けます。1 台の機器に両方のユニットをインストールしないでください。
 
 ### クイックスタート
 
@@ -128,7 +130,7 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-新しいイメージがヘルスチェックに通らなければ、Podman は古いイメージを戻します。Gateway のフリート一覧には各リレーのバージョンとイメージダイジェストが表示され、すべての変更が記録されます。管理者が Gateway で承認するまで更新を保留するには、そのファイルの冒頭のコメントのとおりに `relay-hold.conf` をインストールし、タイマーをオフにします。これができることとできないことのすべては、[Relay のリファレンス](/ja/relay/reference/#relay-の更新)にあります。
+新しいイメージがヘルスチェックを通らなければ、Podman が古いイメージを戻します。Gateway のフリート一覧は、各 relay のバージョンとイメージのダイジェストを表示し、すべての変更を記録します。管理者が Gateway で承認するまで更新を保留するには、そのファイルの先頭のコメントに従って `relay-hold.conf` をインストールし、タイマーをオフにします。これが行うこと、行えないことは、すべて [Relay リファレンス](/ja/relay/reference/#relay-の更新)にあります。
 
 ローカルファイルの変更を反映するには、編集してから `sudo systemctl restart relay.service` を実行します。リレーはそのファイルを起動時に読み込み、監視はしません。
 

@@ -17,8 +17,8 @@ HotLoop प्लांट के लिए आठ उत्पाद हैं:
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">दस्तावेज़</a> | <a href="/relay/install/">इंस्टॉल</a> | <a href="/releases/#hotloop-core">नोट्स</a> | <a href="/roadmap/">रोडमैप</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">दस्तावेज़</a> | <a href="/flow/install/">इंस्टॉल</a> | <a href="/releases/#hotloop-flow">नोट्स</a> | <a href="/flow/roadmap/">रोडमैप</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">दस्तावेज़</a> | <a href="/cascade/running/">इंस्टॉल</a> | <a href="/releases/#hotloop-cascade">नोट्स</a> | <a href="/cascade/roadmap/">रोडमैप</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">दस्तावेज़</a> | <a href="/codesys/install/">इंस्टॉल</a> | <a href="/releases/codesys-0-3-10/">नोट्स</a> | <a href="/codesys/roadmap/">रोडमैप</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">दस्तावेज़</a> | <a href="/transmitter/install/">इंस्टॉल</a> | <a href="/releases/transmitter-1-3-0/">नोट्स</a> | <a href="/transmitter/roadmap/">रोडमैप</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">दस्तावेज़</a> | <a href="/codesys/install/">इंस्टॉल</a> | <a href="/releases/codesys-0-3-15/">नोट्स</a> | <a href="/codesys/roadmap/">रोडमैप</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">दस्तावेज़</a> | <a href="/transmitter/install/">इंस्टॉल</a> | <a href="/releases/transmitter-1-4-0/">नोट्स</a> | <a href="/transmitter/roadmap/">रोडमैप</a> |
 
 नीचे की तालिका कोर के चारों उत्पादों की तुलना करती है।
 
@@ -41,6 +41,8 @@ HotLoop प्लांट के लिए आठ उत्पाद हैं:
 डेटाबेस एक सेटिंग है, इमेज नहीं: `HOTLOOP_DB_TYPE=sqlite` और `HOTLOOP_DB_PATH` तीनों में से किसी को भी बिना किसी डेटाबेस कंटेनर के एक SQLite फ़ाइल पर रख देते हैं (DEPLOYMENT.md, "SQLite")। चार्ट यही चुनाव `database.type` के रूप में लेते हैं और Quadlet यूनिट `sqlite/` डायरेक्टरी के रूप में, और हर उत्पाद केवल ऊपर की तालिका के डेटाबेस देता है: IoT चार्ट से `timescaledb` मांगने पर इंस्टॉल विफल हो जाता है। एक डेटाबेस से दूसरे पर जाना बैकअप और रिस्टोर है (BACKUP.md)।
 
 Gateway ने 4.17.0 तक के लिए वही नाम रखे जिनके साथ वह आया था: इमेज `ghcr.io/hotloop-io/hotloop`, चार्ट `hotloop`। इसे चला रहे किसी को कुछ बदलने की ज़रूरत नहीं।
+
+Relay ने वे नाम बनाए रखे हैं जिनके तहत वह नाम बदलने से पहले जारी होता था। पिछला इमेज, चार्ट, Quadlet यूनिट और एनवायरनमेंट वेरिएबल अब भी काम करते हैं। सूची [Relay संदर्भ](/hi/relay/reference/) में है।
 
 ## उत्पाद में जो है, वही बाइनरी में है
 
@@ -95,7 +97,7 @@ EmberNet पर हर एक App Store में अपना अलग का�
 
 उस मशीन के लिए जो क्लस्टर में नहीं है। `deploy/quadlet/` के नीचे हर उत्पाद की डायरेक्टरी में पांच यूनिट हैं: `hotloop.network`, `hotloop.container` (ऐप), `hotloop-db.container` (उसका डेटाबेस, वही इमेज और संस्करण जो उसका चार्ट चलाता है), `hotloop-db.volume` और `hotloop-data.volume`। इंस्टॉल के चरण हर `hotloop.container` के शीर्ष में हैं, और बाकी [Podman Quadlet](/hi/install/quadlet/) में है।
 
-इनके लिए Podman 5.0 या नया चाहिए। Debian Bookworm के साथ 4.3 आता है, जिसमें Quadlet बिल्कुल नहीं है, इसलिए ARM बोर्ड को Debian Trixie या नया चाहिए। ऐप `:stable` को फ़ॉलो करता है और Podman का ऑटो-अपडेट उसे आगे बढ़ाता है, जबकि डेटाबेस पिन रहता है: [Quadlet README](/hi/install/auto-update/) में कैसे और क्यों बताया है। इंस्टॉल जैसे भी करें, डेटाबेस USB SSD पर रखें, SD कार्ड पर नहीं। इतिहास पूरे दिन, हर दिन लिखता है, और SD कार्ड ठीक इसी से मरते हैं।
+इन्हें Podman 5.0 या नया चाहिए। Debian Bookworm में 4.3 आता है, जिसमें Quadlet बिल्कुल नहीं है, इसलिए कम लागत वाले बॉक्स को Debian Trixie या नया चाहिए। ऐप `:stable` का अनुसरण करता है और Podman का ऑटो-अपडेट उसे आगे बढ़ाता है, डेटाबेस पिन रहता है: कैसे और क्यों, यह [Quadlet README](/hi/install/auto-update/) में है। जैसे भी इंस्टॉल हो, डेटाबेस को SD कार्ड पर नहीं, USB SSD पर रखें। इतिहास पूरे दिन, हर दिन लिखता है, और SD कार्ड ठीक इसी से मरते हैं।
 
 ## दोबारा इंस्टॉल किए बिना बड़े उत्पाद पर जाना
 

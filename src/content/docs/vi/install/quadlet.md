@@ -12,7 +12,7 @@ Không Docker, và không có `podman run` lẻ loi từ một shell chết cùn
 | `iot/` | HotLoop IoT, kèm PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, kèm TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, kèm TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| thư mục này | HotLoop Relay, không có cơ sở dữ liệu | `ghcr.io/hotloop-io/hotloop-relay` |
+| `relay.container` trong thư mục này | HotLoop Relay, không có cơ sở dữ liệu | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [Trang sản phẩm](/vi/products/) cho biết bạn cần loại nào.
 
@@ -103,7 +103,9 @@ PostgreSQL thuần trên Edge hoặc Gateway là unit TimescaleDB với `Environ
 - **`relay-hold.conf`**: tùy chọn: giữ các bản cập nhật image cho đến khi người vận hành chấp thuận. Một drop-in của systemd, không thuộc bản cài mặc định.
 - **`relay.container`**, chính dịch vụ. Các bước cài đặt đầy đủ nằm trong chú thích ở phần đầu của nó; hãy đọc trước khi sao chép bất cứ thứ gì.
 - **`relay-data.volume`**, một volume Podman có tên cho hàng đợi chuyển tiếp, để các số đọc đang đệm sống sót qua lần khởi động lại container. Podman tự tạo nó lần đầu dịch vụ khởi động.
-- **`devices.example.json`**, điểm khởi đầu cho tệp thiết bị. Sao chép nó tới `/etc/relay/devices.json` và sửa cho các thiết bị thực tế tại nhà máy này; định dạng đầy đủ nằm trong [tài liệu tham chiếu Relay](/vi/relay/reference/).
+- **`devices.example.json`**, điểm khởi đầu cho tệp thiết bị. Sao chép nó vào `/etc/relay/devices.json` và chỉnh cho các thiết bị thực tế của địa điểm này; xem [tài liệu tham khảo Relay](/vi/relay/reference/) để biết định dạng đầy đủ.
+
+`edge-relay.container`, `edge-relay-data.volume` và `edge-relay-hold.conf` là các tên tệp trước đây. Một bản cài đặt đang dùng chúng vẫn hoạt động. Đừng cài cả hai unit trên một máy.
 
 ### Bắt đầu nhanh
 
@@ -128,7 +130,7 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Nếu một image mới không qua được kiểm tra sức khỏe, Podman đặt lại image cũ. Danh sách đội thiết bị của Gateway hiển thị phiên bản và digest image của từng relay và ghi lại mọi thay đổi. Để giữ các bản cập nhật cho đến khi quản trị viên chấp thuận trên Gateway, hãy cài `relay-hold.conf` như chú thích ở đầu tệp đó nói và tắt bộ hẹn giờ. Mọi việc điều này làm, và những gì nó không làm được, nằm trong [tài liệu tham chiếu Relay](/vi/relay/reference/#cập-nhật-một-relay).
+Nếu một image mới không qua được kiểm tra sức khỏe, Podman đặt lại image cũ. Danh sách đội thiết bị của Gateway hiển thị phiên bản và digest image của từng relay và ghi lại mọi thay đổi. Để giữ các bản cập nhật cho đến khi quản trị viên phê duyệt trên Gateway, hãy cài `relay-hold.conf` như chú thích ở đầu tệp đó nói, và tắt bộ hẹn giờ. Mọi điều nó làm, và những gì nó không làm được, nằm trong [tài liệu tham khảo Relay](/vi/relay/reference/#cập-nhật-một-relay).
 
 Để áp dụng thay đổi của tệp cục bộ: sửa nó, rồi chạy `sudo systemctl restart relay.service`. Relay đọc tệp đó khi khởi động và không theo dõi nó.
 

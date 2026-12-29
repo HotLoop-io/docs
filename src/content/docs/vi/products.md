@@ -17,8 +17,8 @@ Chúng được phát hành trên năm dòng phiên bản. **HotLoop core** gồ
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Tài liệu</a> | <a href="/relay/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Tài liệu</a> | <a href="/flow/install/">Cài đặt</a> | <a href="/releases/#hotloop-flow">Ghi chú</a> | <a href="/flow/roadmap/">Lộ trình</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Tài liệu</a> | <a href="/cascade/running/">Cài đặt</a> | <a href="/releases/#hotloop-cascade">Ghi chú</a> | <a href="/cascade/roadmap/">Lộ trình</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Tài liệu</a> | <a href="/codesys/install/">Cài đặt</a> | <a href="/releases/codesys-0-3-10/">Ghi chú</a> | <a href="/codesys/roadmap/">Lộ trình</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Tài liệu</a> | <a href="/transmitter/install/">Cài đặt</a> | <a href="/releases/transmitter-1-3-0/">Ghi chú</a> | <a href="/transmitter/roadmap/">Lộ trình</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Tài liệu</a> | <a href="/codesys/install/">Cài đặt</a> | <a href="/releases/codesys-0-3-15/">Ghi chú</a> | <a href="/codesys/roadmap/">Lộ trình</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Tài liệu</a> | <a href="/transmitter/install/">Cài đặt</a> | <a href="/releases/transmitter-1-4-0/">Ghi chú</a> | <a href="/transmitter/roadmap/">Lộ trình</a> |
 
 Bảng sau so sánh bốn sản phẩm của core.
 
@@ -41,6 +41,8 @@ Bảng sau so sánh bốn sản phẩm của core.
 Cơ sở dữ liệu là một thiết lập, không phải một image: `HOTLOOP_DB_TYPE=sqlite` và `HOTLOOP_DB_PATH` đưa bất kỳ sản phẩm nào trong ba sản phẩm lên một tệp SQLite, hoàn toàn không cần container cơ sở dữ liệu (DEPLOYMENT.md, "SQLite"). Chart nhận cùng lựa chọn đó dưới dạng `database.type` và các đơn vị Quadlet dưới dạng các thư mục `sqlite/`, và mỗi sản phẩm chỉ cung cấp các cơ sở dữ liệu trong bảng trên: yêu cầu chart IoT dùng `timescaledb` sẽ làm việc cài đặt thất bại. Chuyển từ cơ sở dữ liệu này sang cơ sở dữ liệu khác là một lần sao lưu rồi khôi phục (BACKUP.md).
 
 Gateway giữ nguyên các tên nó đã phát hành cho đến 4.17.0: image `ghcr.io/hotloop-io/hotloop`, chart `hotloop`. Ai đang chạy nó không phải đổi gì cả.
+
+Relay giữ lại những tên mà nó từng phát hành trước khi được đổi tên. Image, chart, unit Quadlet và các biến môi trường trước đây vẫn hoạt động. [Tài liệu tham khảo Relay](/vi/relay/reference/) có danh sách đầy đủ.
 
 ## Sản phẩm có gì thì tệp nhị phân có đó
 
@@ -95,7 +97,7 @@ Trên EmberNet, mỗi sản phẩm là một thẻ riêng trong App Store: "HotL
 
 Dành cho một thiết bị không nằm trong cụm. Mỗi thư mục sản phẩm dưới `deploy/quadlet/` có năm đơn vị: `hotloop.network`, `hotloop.container` (ứng dụng), `hotloop-db.container` (cơ sở dữ liệu của nó, cùng image và phiên bản mà chart của nó chạy), `hotloop-db.volume` và `hotloop-data.volume`. Các bước cài đặt nằm ở đầu mỗi tệp `hotloop.container`, và [Podman Quadlet](/vi/install/quadlet/) có phần còn lại.
 
-Cần Podman 5.0 trở lên. Debian Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một bo mạch cần Debian Trixie trở lên. Ứng dụng theo `:stable` và tính năng tự cập nhật của Podman di chuyển nó, còn cơ sở dữ liệu được ghim cố định: [README của Quadlet](/vi/install/auto-update/) giải thích cách làm và lý do. Cài theo cách nào cũng vậy, hãy đặt cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD. Lịch sử ghi suốt cả ngày, ngày nào cũng vậy, và thẻ SD hỏng chính vì điều đó.
+Chúng cần Podman 5.0 trở lên. Debian Bookworm đi kèm 4.3, bản không có Quadlet nào, nên một thiết bị giá rẻ cần Debian Trixie trở lên. Ứng dụng đi theo `:stable` và tính năng tự cập nhật của Podman di chuyển nó, với cơ sở dữ liệu được ghim: [README của Quadlet](/vi/install/auto-update/) giải thích cách làm và lý do. Dù cài theo cách nào, hãy đặt cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD. Lịch sử ghi cả ngày, mỗi ngày, và thẻ SD chết chính vì điều đó.
 
 ## Nâng lên sản phẩm lớn hơn tại chỗ
 
