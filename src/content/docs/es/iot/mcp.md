@@ -345,6 +345,9 @@ Un agente que puede cambiar una pantalla Glass, un broker o un nodo del árbol d
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -397,6 +400,8 @@ Dos cosas son propias de las rutas y conviene conocerlas antes de fiarse de una 
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+Las herramientas de creación y actualización aceptan el mismo cuerpo que el formulario, así que la configuración de Kerberos, OAuth, certificado de cliente y registro de esquemas de un destino Kafka se define igual a través de MCP: en `options` (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` y el resto) y en `secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), que se escriben y nunca se devuelven: `list_historian_targets` indica cuáles están guardados en `secretsSet`. Vea [Destinos del historiador](/es/iot/historian-targets/#iniciar-sesión).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |

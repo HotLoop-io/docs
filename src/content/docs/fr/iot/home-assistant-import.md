@@ -10,12 +10,28 @@ C'est la lecture d'un fichier. Rien de la sauvegarde ne s'exécute. HotLoop ne g
 ## Comment ça se passe
 
 1. Dans Home Assistant, faites une sauvegarde (Paramètres, Système, Sauvegardes) et téléchargez le `.tar`. Une sauvegarde avec mot de passe convient : gardez le mot de passe sous la main.
-2. Pointez d'abord vos appareils vers HotLoop, pour qu'il y ait quelque chose à associer. Envoyez les appareils MQTT vers le broker de HotLoop ([Découverte MQTT](/fr/iot/mqtt-discovery/)). Ajoutez les Shelly et les caméras par adresse ([Appareils Shelly](/fr/iot/shelly/), [Caméras ONVIF](/fr/iot/onvif/)).
+2. Rien à faire d'abord. La sauvegarde dit comment Home Assistant atteignait ses équipements, et l'import fait les mêmes connexions (voir « Les équipements auxquels Home Assistant était connecté » ci-dessous). Les équipements qui passent par un pont, ou qu'aucun pilote HotLoop ne parle, sont listés avec la façon de les faire entrer ([Découverte MQTT](/fr/iot/mqtt-discovery/), [Équipements Shelly](/fr/iot/shelly/), [Caméras ONVIF](/fr/iot/onvif/)).
 3. Dans HotLoop, ouvrez Automation rules ou Procedures et choisissez Import from Home Assistant. Sélectionnez le `.tar` et saisissez son mot de passe s'il en a un. Via l'API, c'est `POST /api/import/home-assistant` avec le `.tar` comme corps de la requête ([L'API HTTP](/fr/iot/api/)). Rien n'est créé. Vous obtenez un plan et un jeton.
 4. Lisez le plan. Chaque règle, script et scène dit ce qu'il adviendra d'elle. Chacune de celles qui peuvent être créées a une case, cochée.
 5. Décochez ce que vous préférez laisser de côté et confirmez. Via l'API, c'est `POST /api/import/home-assistant/{token}`, avec `skip` pour la même chose.
 
-Vous pouvez réimporter chaque fois que vous ajoutez un appareil. Une deuxième importation remplace ce que la première a créé et laisse tranquille tout ce que quelqu'un a écrit à la main.
+Après le premier import, les équipements derrière le broker MQTT s'annoncent, importez donc la même sauvegarde une seconde fois : toutes les règles qui les attendaient sortent prêtes. Vous pouvez importer de nouveau chaque fois que vous ajoutez un équipement. Un second import remplace ce que le premier a créé et laisse tranquille tout ce que quelqu'un a écrit à la main.
+
+## Les équipements auxquels Home Assistant était connecté
+
+Home Assistant garde dans la sauvegarde chaque intégration qu'il avait configurée (`.storage/core.config_entries`), avec l'adresse et l'identifiant qu'il utilisait. Pour celles dont HotLoop a un pilote, le plan liste une connexion à faire, et la confirmer la crée :
+
+| Intégration Home Assistant | Dans HotLoop |
+|---|---|
+| MQTT | Le broker, tel que HotLoop l'écoute pour la découverte ([Découverte MQTT](/fr/iot/mqtt-discovery/)), sous l'id `ha-<host>` (points remplacés par des tirets), avec le même identifiant et le même préfixe de découverte, TLS quand Home Assistant l'utilisait, et chaque équipement qu'il annonce est créé de lui-même |
+| Shelly | Un équipement `shelly` à la même adresse, avec son mot de passe s'il en avait un ([Équipements Shelly](/fr/iot/shelly/)) |
+| ONVIF | Un équipement `onvif` à la même adresse, avec son nom d'utilisateur et son mot de passe ([Caméras ONVIF](/fr/iot/onvif/)) |
+
+Chaque identifiant est scellé avec la clé secrète de HotLoop avant d'être stocké, n'apparaît dans aucun plan ni aucune réponse de l'API, et n'est jamais écrit dans un journal. Un HotLoop sans clé secrète ne crée pas de connexion portant un identifiant : le plan le dit et indique quoi définir (`HOTLOOP_SECRET_KEY_FILE`). Une connexion que HotLoop a déjà, vers le même broker ou à la même adresse, est laissée telle quelle. Les connexions sont créées en premier, avant les règles.
+
+HotLoop ne connaît les équipements derrière un broker qu'une fois qu'ils s'annoncent, ce qui arrive après la création de la connexion. C'est pourquoi un second import rend prêtes les règles en attente : il fait correspondre chaque entité par le `unique_id` que Home Assistant lui avait donné, que l'équipement annonce de nouveau. Un Shelly ou une caméra devient un équipement et ses tags apparaissent à la première interrogation. Une règle qui surveille l'une de leurs entités est associée à l'entité HotLoop de même identifiant d'entité, et le plan liste chaque entité qu'il n'a pas pu associer, avec ce qu'il faut faire.
+
+Les intégrations pour lesquelles HotLoop n'a pas de pilote (le protocole propre d'ESPHome, Hue, Zigbee, Z-Wave et Matter sans pont) sont listées comme avant, avec la façon de les faire entrer.
 
 ## Comment un appareil est associé
 

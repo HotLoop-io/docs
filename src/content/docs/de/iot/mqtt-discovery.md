@@ -7,6 +7,23 @@ Richten Sie ein Gerät auf den Broker von HotLoop, und es erscheint. Seine Senso
 
 Und es kann nichts befehlen. Jeder Punkt, den die Erkennung anlegt, ist schreibgeschützt und bleibt es, bis ein admin das Gerät annimmt und dann jeden Punkt von Hand scharf schaltet, mit Blick auf das genaue Topic, an das der Befehl geht. Ein Gerät, das sich ankündigt, ist ein Gerät, das Ihnen sagt, was es ist. Das ist nützlich. Es ist kein Gerät, das sich das Recht verdient, in Ihrer Anlage ein Relais zu schalten, und HotLoop tut nicht so, als wäre es das.
 
+Das ist die Regel für ein Werk, und sie ist der Standard. Ein Haus ist der einzige Ort, an dem sie umgedreht wird: siehe [Das Heimprofil](#das-heimprofil).
+
+## Das Heimprofil
+
+Eine Hausinstallation (`profile: home` im Chart, `HOTLOOP_PROFILE=home`) folgt der obigen Regel nicht. Sie akzeptiert jedes Gerät, das sie findet, und schaltet jeden Punkt scharf, der einen Befehl annimmt, Schlösser und Türen eingeschlossen, und sie schaltet Schreibzugriffe ein (`HOTLOOP_ALLOW_WRITES` ist dort standardmäßig true; ein Deployment, das false sagt, behält false).
+
+Warum. Die Regel stimmt dort, wo jemand in einem Werk weiß, welcher Punkt eines Geräts Stahl bewegt. In einem Haus ist die Person, die das Licht anschließt, diejenige, die für jeden Punkt jedes Geräts auf Akzeptieren und Scharfschalten geklickt hätte, und ein Hausbesitzer, der erst einen Bildschirm finden muss, bevor „Licht ausschalten“ funktioniert, hat kein Zuhause bekommen. Eine Hausinstallation steuert daher jedes Gerät, das sie findet.
+
+Was es genau tut:
+
+- Jedes entdeckte Gerät, das zu einem Gerät gemacht wurde (eine Quelle mit `autoCreate`, was der eingebettete Broker ist), wird als Akteur `home profile` innerhalb weniger Sekunden nach seiner ersten Ankündigung akzeptiert.
+- Jeder Punkt einer Komponente mit einem Befehls-Topic wird scharf geschaltet, über denselben Store-Aufruf, den der Tag-Editor macht, und seine Steuer-Entität erscheint. Ein Sensor ohne Befehls-Topic hat nichts, was sich scharf schalten ließe, und bleibt schreibgeschützt.
+- Jedes Tag wird nur einmal scharf geschaltet. Ein Punkt, den eine Person ausschaltet, bleibt aus, und ein Gerät, das eine Person selbst akzeptiert hat, bleibt ihr überlassen.
+- Jede dieser Aktionen ist eine Audit-Zeile am Gerät, „home profile armed N point(s)“, und die Schreibzugriffe selbst laufen durch dasselbe Schreib-Gate, mit denselben Bereichsprüfungen und demselben Audit wie jeder andere.
+
+Was sich nicht ändert: Ein Werk, eine Edge-Box und jede Installation ohne das Profil behalten die obige Regel und `safety.allowWrites: false`. Was eine Person steuern darf, bestimmen weiterhin die Rollen von HotLoop: Ein Kind kann die Tür weiterhin nicht entriegeln, weil die Rolle `light`, `fan` und `switch` enthält und sonst nichts ([Authentifizierung und Benutzer](/de/iot/authentication/)). Das Profil schaltet die Punkte scharf; die Rolle der Person entscheidet, wer sie nutzen darf.
+
 ## Wer es spricht
 
 Das Format ist das mit Topics wie `homeassistant/sensor/kitchen/power/config`. Es trägt den Namen des Projekts, das es definiert hat; HotLoop spricht es, weil die Publisher es tun, und das ist die ganze Beziehung.

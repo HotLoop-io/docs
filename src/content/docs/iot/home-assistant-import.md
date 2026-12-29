@@ -13,7 +13,7 @@ It is a reading of a file. Nothing in the backup runs. HotLoop keeps only the fe
 
 1. In Home Assistant, take a backup (Settings, System, Backups) and download
    the `.tar`. A backup with a password is fine: keep the password to hand.
-2. Point your devices at HotLoop first, so there is something to match. Send MQTT devices to HotLoop's broker ([MQTT discovery](/iot/mqtt-discovery/)). Add Shellys and cameras by address ([Shelly devices](/iot/shelly/), [ONVIF cameras](/iot/onvif/)).
+2. Nothing to do first. The backup says how Home Assistant reached its devices, so the import makes the same connections. See "The devices Home Assistant was connected to" below. Devices that join through a bridge are listed with the way to bring them in. So are devices that no HotLoop driver speaks ([MQTT discovery](/iot/mqtt-discovery/), [Shelly devices](/iot/shelly/), [ONVIF cameras](/iot/onvif/)).
 3. In HotLoop, open Automation rules or Procedures and choose Import from Home Assistant. Pick the `.tar`, and enter its password if it has one. Over the
    API it is `POST /api/import/home-assistant` with the `.tar` as the request
    body ([The HTTP API](/iot/api/)). Nothing is made. You get a
@@ -22,8 +22,29 @@ It is a reading of a file. Nothing in the backup runs. HotLoop keeps only the fe
 5. Untick anything you would rather leave out and confirm. Over the API it is
    `POST /api/import/home-assistant/{token}`, with `skip` for the same.
 
-You can import again whenever you add a device. A second import replaces what
+After the first import the devices behind the MQTT broker announce themselves. So import the same backup a second time, and every rule that was waiting for them comes out ready. You can import again whenever you add a device. A second import replaces what
 the first one made and leaves alone everything somebody wrote by hand.
+
+## The devices Home Assistant was connected to
+
+Home Assistant keeps every integration it had set up in the backup (`.storage/core.config_entries`). It keeps the address and login it used. For the
+ones HotLoop has a driver for, the plan lists a connection to make, and
+confirming makes it:
+
+| Home Assistant integration | In HotLoop |
+|---|---|
+| MQTT | The broker, as one HotLoop listens to for discovery ([MQTT discovery](/iot/mqtt-discovery/)), under the id `ha-<host>` (dots as dashes), with the same login and discovery prefix, TLS when Home Assistant used it, and every device it announces made on its own |
+| Shelly | A `shelly` device at the same address, with its password when it had one ([Shelly devices](/iot/shelly/)) |
+| ONVIF | An `onvif` device at the same address, with its username and password ([ONVIF cameras](/iot/onvif/)) |
+
+Every login is sealed with HotLoop's secret key before it is stored. It shows in no plan and no API answer, and it is never written to a log. A HotLoop with no secret key does not make a connection that carries a login. The plan says so, and says what to set (`HOTLOOP_SECRET_KEY_FILE`). A connection HotLoop already has,
+to the same broker or at the same address, is left as it is. Connections are
+made first, before the rules.
+
+The devices behind a broker are known to HotLoop only once they announce themselves. That is after the connection is made. That is why a second import turns the waiting rules ready. It matches each entity by the `unique_id` Home Assistant gave it, which the device announces again. A Shelly or a camera
+becomes a device and its tags appear on the first poll. A rule that watches one of their entities is matched to the HotLoop entity with the same entity id. The plan lists every entity it did not match, with what to do.
+
+Integrations HotLoop has no driver for are listed as before, with how to bring them in. They are ESPHome's own protocol, Hue, Zigbee, Z-Wave and Matter without a bridge.
 
 ## How a device is matched
 

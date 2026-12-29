@@ -16,6 +16,28 @@ itself is a device telling you what it is. That's useful. It is not a device
 earning the right to flip a relay on your plant, and HotLoop doesn't pretend it
 is.
 
+That is the rule for a plant, and it is the default. A house is the one place
+it is turned around: see [The home profile](#the-home-profile).
+
+## The home profile
+
+A house install (`profile: home` in the chart, `HOTLOOP_PROFILE=home`) does not
+follow the rule above. It accepts every device it finds and arms every point that takes a command, locks and doors included. It also turns writes on. `HOTLOOP_ALLOW_WRITES` defaults to true there, and a deployment that says false keeps false.
+
+Why. The rule is right where somebody at a plant knows which of a device's points
+moves steel. In a house, whoever plugs in the light would be the one to click accept and arm on it. That means every point of every device. A homeowner who has to find a screen before "turn off the light" works has not been given a home. So a home install controls every device it finds.
+
+What it does, exactly:
+
+- A discovered device that has become a device is accepted as the actor `home profile`. That means a source with `autoCreate`, which the embedded broker is. It happens within a few seconds of its first announcement.
+- Every point of a component that has a command topic is armed, and its control entity appears. The store call is the one the tag editor makes. A sensor with
+  no command topic has nothing to arm and stays read-only.
+- Each tag is armed once. A point a person turns off stays off, and a device a
+  person accepted themselves is left to them.
+- Every one of these is an audit line against the device, "home profile armed N point(s)". The writes themselves go through the same write gate, range checks and audit as any other.
+
+What does not change: a plant, an Edge box and every install without the profile keep the rule above. They also keep `safety.allowWrites: false`. What a person may command is still HotLoop's roles. A kid still cannot unlock the door, because the role holds only `light`, `fan` and `switch` ([Authentication and users](/iot/authentication/)). The profile arms the points, and the person's role decides who may use them.
+
 ## What speaks it
 
 The format is the one with topics like `homeassistant/sensor/kitchen/power/config`.

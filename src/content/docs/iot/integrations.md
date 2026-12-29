@@ -41,7 +41,7 @@ More are added on this framework as they can be proven against a real server.
 
 An integration brings a device in. To send HotLoop's readings and events out to a
 Kafka broker, see [the Kafka API event stream](/iot/historian-targets/#kafka-api-event-stream)
-under historian targets: Apache Kafka and Redpanda, TLS and SASL, readings on one
+under historian targets: Apache Kafka and Redpanda, TLS, SASL, client certificates, Kerberos and OAuth, with a schema registry if you run one, readings on one
 topic and the system log on another. To send them as OPC UA PubSub (UADP over UDP),
 or to read a publisher's, see [OPC UA PubSub](/iot/protocols/#opc-ua-pubsub-uadp):
 reading one is a device with the protocol `opcua-pubsub`, with no setup flow, since

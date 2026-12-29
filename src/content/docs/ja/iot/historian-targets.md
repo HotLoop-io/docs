@@ -17,7 +17,7 @@ HotLoopが書き込めるデータベース:
 | Microsoft SQL Server | SQL Server 2025 CU9 | [下記](#microsoft-sql-server) |
 | InfluxDB 2と3 | InfluxDB 2.9.1とInfluxDB 3 Core 3.12.0 | [下記](#influxdb-2と3) |
 | MySQLとMariaDB | MySQL 26.7.0とMariaDB 13.0.2 | [下記](#mysqlとmariadb) |
-| Kafka API(イベントストリーム) | Apache Kafka 4.4.0とRedpanda 26.2.6 | [下記](#kafka-apiイベントストリーム) |
+| Kafka API(イベントストリーム) | Apache Kafka 4.4.0 と Redpanda 26.2.6。Apache Kafka 4.4.0 では相互 TLS、Kerberos、OAuth、Avro・JSON Schema・Protobuf のレジストリに対応 | [下](#kafka-apiイベントストリーム) |
 | Amazon S3 と S3 互換ストア | Garage 2.4.1(独自のリージョンで署名)。Amazon S3 そのものは次に | [下記](#amazon-s3-と-s3-互換ストア) |
 | Azure Event Hubs と Microsoft Fabric Eventstream | Apache Kafka 4.4.0 とそれらのサービスのログイン。Azure のサービス自体は次に | [下記](#azure-event-hubs-と-microsoft-fabric) |
 
@@ -209,7 +209,50 @@ CREATE TABLE hotloop_history (
 - トピックがなければ、HotLoopがブローカー自身の既定のパーティションとレプリケーションで作成します。トピックを作れないログインは、ブローカーが示す理由とともに停止したターゲットになるため、そのログインで作れない場合は先に作成しておいてください。
 - `options.sasl`は`scram-sha-512`、`scram-sha-256`、`plain`のいずれかで、`username`と`password`を使います。PLAINはパスワードをそのまま送るため、HotLoopは`useTls`なしでは拒否します。ブローカーが断ったログインは**停止**で、状態に「the broker refused the login」と表示され、「測定値の拒否」と表示されることはありません。
 - `useTls`はブローカーの証明書を検証します。自前のCAで署名された場合は、そのCAをPEMとして`options.caCert`に指定してください。`insecureSkipVerify`は検証せずに暗号化します。
-- クライアント証明書(相互TLS)、Kerberos、OAuthのログインには対応していません。
+- 相互 TLS、Kerberos、OAuth、スキーマレジストリも同じ方法で設定します。すぐ下のセクションを参照してください。
+
+### サインイン
+
+この一覧のものはすべて、ほかと同じフォーム(設定、ヒストリアンターゲット)と同じ API ボディにあります。シークレットは書き込まれるだけで読み戻されません。API は保存されているものを示し(`secretsSet`)、更新で省いたシークレットはそのまま残り、`""` を指定すると消えます。パスワードと同じく、`HOTLOOP_SECRET_KEY_FILE` の鍵で封印されます。
+
+**相互 TLS。** すべてのクライアントに証明書を求めるブローカー(`ssl.client.auth=required`)向けです。クライアント証明書とその後ろのチェーンを PEM で `options.clientCert` に、鍵を `secrets.clientKey` に入れてください。SASL ログインを重ねても重ねなくても動作し、`useTls` が必要です。証明書を求めたのに受け取れなかったブローカーは、ブローカー自身の言葉(`tls: certificate required`)とともに **down** になります。
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
+ "options":{"caCert":"-----BEGIN CERTIFICATE-----...","clientCert":"-----BEGIN CERTIFICATE-----..."},
+ "secrets":{"clientKey":"-----BEGIN PRIVATE KEY-----..."}}
+```
+
+**Kerberos (SASL/GSSAPI)。** `options.sasl` は `gssapi` です。`username` はプリンシパルで、`user` または `user@REALM` です。realm は `options.kerberosRealm` に指定し(またはプリンシパルに書き)、KDC は `options.kerberosKdc` に `host` または `host:port`(指定がなければ 88)で指定すると、HotLoop が `krb5.conf` を書きます。あるいは自前の `krb5.conf` 全体を `options.kerberosConfig` に貼り付けると、それが優先されます。ブローカーのサービス名は、`options.kerberosService` が別のものを指定しない限り `kafka` で、HotLoop が要求するチケットは `service/broker-host` です。ホストは、ブローカーが通知するとおりの表記になります。`password` か、`secrets.keytab`(keytab ファイル、base64)の keytab でサインインします。TLS 上(`SASL_SSL`)でも、なし(`SASL_PLAINTEXT`)でも動作します。KDC がプリンシパルを拒否すると、ターゲットは KDC の理由とともに **down** になります。
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9093","username":"hotloop","useTls":true,
+ "options":{"sasl":"gssapi","kerberosRealm":"PLANT.EXAMPLE","kerberosKdc":"kdc.plant.local"},
+ "secrets":{"keytab":"BQIAAAA..."}}
+```
+
+**OAuth (SASL/OAUTHBEARER)。** `options.sasl` は `oauthbearer` です。HotLoop は、お使いの ID プロバイダー(Keycloak、Entra ID、Okta など、クライアントクレデンシャルグラントを持つもの)のクライアントです。`username` はクライアント id、`options.oauthTokenUrl` はトークンエンドポイント、`secrets.oauthSecret` はクライアントシークレット、`options.oauthScope` は省略可能なスコープです。HotLoop は接続がサインインするときにトークンを取得し、期限が近づくまで保持します。ベアラートークンは読んだ人にとってパスワードと同じ価値があるため、`useTls` が必要です。ID プロバイダーが拒否したシークレットは、その応答とともにターゲットを **down** にし、ブローカーが受け付けないトークンはブローカー側の問題です。
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
+ "options":{"sasl":"oauthbearer","oauthTokenUrl":"https://idp.plant.local/realms/plant/protocol/openid-connect/token"},
+ "secrets":{"oauthSecret":"..."}}
+```
+
+### スキーマレジストリ経由で書き込む
+
+`options.registryUrl` を指定すると、レコードは Confluent のシリアライザーが書くのと同じ方式でスキーマを番号で持つため、Confluent 自身のコンシューマー、ksqlDB、Flink、Spark、kcat が、こちらのコードなしで読めます。Confluent の REST API を話すあらゆるレジストリで動作します。Confluent Schema Registry、Apicurio Registry(`/apis/ccompat/v7` のアドレス)、Karapace、Redpanda のレジストリです。
+
+- `options.registryFormat` は `avro`(レジストリ URL があれば既定)、`json`(JSON Schema)、`protobuf` のいずれかです。
+- `options.registryUser` と `secrets.registryPassword` は、レジストリにある場合の基本ログインです。
+- HotLoop は、ターゲットが接続するたびに、スキーマを `<topic>-value`(レジストリの既定のサブジェクト名)の下に登録します。レジストリにすでにあるものを登録しても何も起きません。サブジェクトにこのスキーマと互換性のないスキーマがある場合、誰も読めないレコードを書くのではなく、レジストリの言葉とともにターゲットが **down** になります。
+- `https` の場合、ターゲットの `caCert` と `insecureSkipVerify` はレジストリにも適用されます。
+
+各レコードの値はワイヤーフォーマットです。バイト `0`、レジストリからの 4 バイトのスキーマ id(ビッグエンディアン)、Protobuf ならメッセージインデックス `0`、そしてペイロード(Avro バイナリ、Protobuf、JSON Schema の場合は上と同じ JSON)です。キーは引き続き `deviceId/tag` です。`content-type` は `application/avro`、`application/x-protobuf`、`application/json` のいずれかです。
+
+スキーマは、フィールドごとに JSON と同じ内容を表します。読み取り値は `ts`(Avro では `timestamp-micros`、Protobuf では `ts_micros`、JSON Schema では日時文字列)、`deviceId`、`tag`、`value`(null 可)、`text`(null 可)、`nonFinite`、`quality`、`unit` で、イベントは `at`、`severity`、`category`、`subject`、`actor`、`message`、`detail` です。最後のフィールドは、Avro と Protobuf でその行がテキストとして持っていた JSON です。フィールドは既定値付きで追加されるだけなので、後方互換に設定されたレジストリは受け付け続けます。
+
+Avro は [hamba/avro](https://github.com/hamba/avro)(MIT)の上に作った HotLoop 独自のエンコーダーで、Protobuf は Go の protobuf ライブラリのワイヤーエンコーディングで書き出します。
 
 **測定値のトピックに入る内容。** 測定値1件につきJSONオブジェクト1つで、キーは`deviceId/tag`です。これにより1つのタグの測定値が1つのパーティション内で順序を保ちます。
 
@@ -275,7 +318,7 @@ Azure Event Hubs へ、またカスタムエンドポイント経由で Microsof
 
 **検証済み:** ターゲット契約の全体(停止、再起動、ハングしたストア、保持)、ログインとリージョンの拒否、読み戻した全オブジェクトです。根拠は Garage 2.4.1 です。署名処理は Amazon のドキュメントにある 2 つの例で確認しました。**次に:** 同じ契約を Amazon S3 そのもので実行します。
 
-HotLoopは[franz-go](https://github.com/twmb/franz-go)(BSD-3-Clause)を通してKafka APIを話し、`NOTICE`に明記されています。バイナリは約5 MiB増えました。
+HotLoop は [franz-go](https://github.com/twmb/franz-go)(BSD-3-Clause)を通じて Kafka API を話します。Kerberos は [gokrb5](https://github.com/jcmturner/gokrb5)(寛容なライセンス)上のパッケージ、OAuth トークンは golang.org/x/oauth2(BSD-3-Clause)を使い、すべて `NOTICE` に明記されています。バイナリは約 5 MiB 増えました。
 
 ## テストの方法
 

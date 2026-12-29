@@ -87,6 +87,8 @@ Et kort er `id` (unik i Glass-skjermbildet, laget av siden), `type`, en valgfri 
 | `camera` | Et stillbilde som oppdateres, eller en bevegelses-JPEG-strøm | `url`, `stream`, `refreshSec` | 6 x 4 |
 | `map` | En planløsning med levende tagger plassert på den | `image`, `markers` | 6 x 5 |
 | `setpoint` | Et tall som tastes inn for én tag, med grenser, en enhet og en bekreftelse, og det enheten melder tilbake | `tag`, `label`, `min`, `max`, `step`, `unit`, `decimals`, `confirm` | 3 x 3 |
+| `machine` | En maskin som én flis: tilstanden, trinnet, tid i syklus, to til fire avlesninger og en liten trend, og et trykk som åpner skjermen | `running`, `fault`, `online`, `stage`, `clock`, `readings`, `trend`, `screen` | 3 x 3 |
+| `bits` | Alarm- eller statusbiter som et kompakt rutenett av navngitte celler | `bits`, `tone` | 4 x 2 |
 | `symbols` | Et bilde av en maskin eller en prosess: symboler plassert per piksel på en bakgrunn, forbundet med rør, tegnet fra taggene sine | `image`, `width`, `height`, `symbols`, `pipes`, `view` | 8 x 5 |
 
 Ting som er verdt å vite om dem som ikke er opplagte:
@@ -131,7 +133,32 @@ Ting som er verdt å vite om dem som ikke er opplagte:
   Bare det som er forbundet lagres. Siden regner ut ruten overalt der den tegner røret: rette vinkler, rundt hvert symbol på siden med klaring, med så få hjørner som mulig, og et rør som forlater et symbol forlater det den veien koblingspunktet vender. Flytt et symbol og rørene legger seg om mens det flyttes, i byggeren og i en lagret fil. En T er et `junction`-symbol med tre rør på seg (punktene `n`, `e`, `s` og `w` ligger alle i senteret), og i byggeren deler det å slippe et rør på et annet røret med en forgrening for deg. `medium` er ett av `process` (standard), `water`, `wastewater`, `fuel`, `oil`, `air`, `steam`, `gas`, `chemical`, `coolant`, `hydraulic`, `vacuum`, `nitrogen`, `power` eller `signal`. Hver har sin farge, og signal og power har også sitt eget linjemønster, så et rør skilles aldri bare på farge. `tag` (med `invert`) sier når mediet beveger seg i røret, fra `from` til `to`, og `flow` sier det med en regel, de samme reglene som `show` og `colors` på et symbol bruker. Et rør med ingen av delene tegnes fullt og stille. `label` er opptil 24 tegn langs røret. Et rør holder én tag eller én regel, ikke begge. En side rommer opptil 120 symboler og 240 rør.
 
   **Verktøylinjen.** Hvert symbols-kort har, når det vises og når det bygges, en verktøylinje øverst til høyre: zoom inn, zoom ut, tilpass siden, minikartet og høyytelsesvisningen. Zoom er også Ctrl og hjulet (et vanlig hjul fortsetter å rulle Glass-skjermbildet), `+`, `-` og `0` på siden; dra siden for å panorere. Når du har zoomet inn, viser minikartet hele siden med en ramme der du er, og å trykke eller dra på det tar deg dit. Høyytelsesvisningen er den grå ISA-101-siden: grått utstyr og grå rør, en mørkere fyll for i drift eller åpen i stedet for grønt, rørets medium som en kort kode ved siden av (W for vann, S for damp, SIG for signal), og en farge bare på det som er i alarm eller malt av en regel. `view` satt til `hp` får en side til å åpne i den; verktøylinjen bytter begge veier for den som ser, og ingenting lagres av det. Flyt animeres bare når personen ikke har bedt systemet sitt om mindre bevegelse.
-- **`markdown`** bygges til DOM-noder og aldri til HTML, så ingenting som tastes inn i det, kan bli markup eller et skript.
+- **`machine`** er én maskin på ett kort, så et anlegg med førti maskiner er førti fliser og ikke fire hundre kort. Kortets tittel er maskinens navn. Tilstanden er den første av **fault** (regelen `fault` holder), **offline** (en `online`-regel er gitt og holder ikke), **running** (regelen `running` holder, eller, uten `running`-regel, trinnet er over null) og **idle**, i den rekkefølgen. En maskin ingen har hørt fra ennå, er i ro, som tegnes rolig og ikke som en feil: en tagg uten god avlesning setter aldri en maskin i feil eller frakoblet. Reglene er symbolreglene (`tag`, `op`, `value`, og `all` eller `any` av dem), så den samme regelen som tenner en lampe, sier at en maskin går.
+
+  `stage` er en tagg og `names`, trinnnummeret som tekst til navnet (`{"tag": "dryer-5/stage", "names": {"1": "Freeze"}}`); et nummer uten navn leses «Trinn 3» på personens språk, og null leses som ingen trinn. `clock` er tiden i syklus fra en `hours`-, `minutes`- og `seconds`-tagg (hvilken som helst av dem), vist som `3:25` mens en syklus pågår (registrene til en maskin i ro holder siste syklus, så den viser ingen). `readings` er opptil seks tall, hver med en `tag`, en `label` (aldri det rå taggnavnet), en valgfri `unit` (taggens egen ellers) og `decimals`. `invalid` lister verdiene en enhet sender for «ingen sensor» (et termoelement som leser åpent, sender 2519 på noen PLS-er), og `min` og `max` området som er troverdig: en avlesning utenfor begge vises som en strek, og det gjør også en uten god avlesning, så en vaktverdi aldri leses som en temperatur. `trend` er en liten linje for én tagg (`tag`, `minutes` fra 5 til 10080, 60 hvis utelatt) under avlesningene. `screen` er id-en til Glass-skjermen et trykk åpner. Den slås ikke opp når skjermen lagres, fordi skjermer lagres i vilkårlig rekkefølge: en skjerm som ikke finnes, eller som ikke tilbys denne personen, lar flisen stå uten lenken. På en veggskjerm (under) er ikke en flis en lenke.
+
+  En flis styrer ingenting, så den navngir ingen skrivetagg. Skriften dimensjoneres etter flisens egen bredde (og på en veggskjerm også høyden), så en flis leses likt på en telefon og på en TV. Her er et helt maskinkort:
+
+```json
+{
+  "id": "d5", "type": "machine", "title": "Dryer 5", "w": 3, "h": 3,
+  "config": {
+    "running": { "tag": "dryer-5/cycle_running" },
+    "fault": { "tag": "dryer-5/fault" },
+    "stage": { "tag": "dryer-5/stage", "names": { "1": "Freeze", "2": "Dry" } },
+    "clock": { "hours": "dryer-5/cycle_02", "minutes": "dryer-5/cycle_01" },
+    "readings": [
+      { "tag": "dryer-5/ice_bank_01", "label": "Ice bank 1", "unit": "°F", "decimals": 0, "invalid": [2519] },
+      { "tag": "dryer-5/chamber_vac", "label": "Vacuum", "decimals": 2 }
+    ],
+    "screen": "dryer-5"
+  }
+}
+```
+
+- **`bits`** er et alarm- eller statusord som navngitte biter: opptil 64 bits, hver med en `tag`, en `label` (hele navnet, som er cellens verktøytips og det en skjermleser sier) og en valgfri `short` på opptil seks tegn som cellen viser (nummeret hvis utelatt). En celle lyser mens taggen er på, i kortets `tone` (`bad`, standarden, `warn`, `ok` eller `info`), og sier «on» eller «off» i ord i tillegg til farge. `invert` leser en bit motsatt vei. En bit uten god avlesning er dempet med stiplet kant, verken tent eller en feil. Under rutenettet står det hvor mange som er på, og de tre første navngis.
+- **Et tall klippes aldri.** `value`-kortet dimensjonerer tallet etter kortets bredde, så `-1234.56` og `12345` leses hele i et smalt kort; enheten teller med i bredden.
+- **`markdown`** bygges i DOM-noder og aldri i HTML, så ingenting som skrives inn kan bli markup eller et skript. En lenke er `[text](https://...)` eller `[text](screen:dryer-5)`, som åpner en annen Glass-skjerm i HotLoop (id-en etter `screen:` er en skjerm-id). Den er bare en lenke der denne personen tilbys skjermen og siden ikke er en veggskjerm; ellers leses den som ordene sine.
 - **`gauge`, `value`, `map`, `setpoint`** viser «ikke lenger på denne gatewayen» hvis taggen slettes etter at Glass-skjermbildet ble lagret, i stedet for en skive som aldri beveger seg.
 
 ## Panelkortet
@@ -164,6 +191,8 @@ Det den får av å være et Glass-skjermbilde, er bryteren (den er den første p
 **Per rolle.** `roles` bestemmer hvem som tilbys et Glass-skjermbilde. `homeFor` bestemmer hvor en rolle havner. En operatør med `line-2` som startside åpner HotLoop på Linje 2. Med et URL-fragment i adressen (`#alarms`) åpnes siden der adressen sier.
 
 **Per skjerm.** En skjerm er en fysisk skjerm. Åpne HotLoop på `/?screen=<name>`, så viser den Glass-skjermbildet der `screens` har det navnet, uten topptekst, uten faner og med større trykkflater, fordi ingen som går forbi en panel-PC trenger en vei ut av siden. Et navn ingen Glass-skjermbilde har, sier det i stedet for å vise noe annet.
+
+**En veggskjerm passer til skjermen sin.** På en skjerm åpnet på denne måten deler kortene hele høyden på skjermen, så et brett bygd for en 1920 x 1080-TV er det samme brettet på en 3840 x 2160, uten rulling: rader er like skiver av skjermen, et korts `h` sier hvor mange skiver det tar, og skriften i en maskinflis, et bitrutenett og et tallkort dimensjoneres fra kortet, så et kort er like lesbart bakerst i rommet som det ved siden av. Sett alarmkortet først, så ligger det øverst. Legg til `&theme=dark` i adressen (`/?screen=wall-tv&theme=dark`) for en mørk skjerm med høy kontrast; skjermen husker det, så adressen trenger det én gang, og `&theme=light` setter det tilbake. Ingenting på en veggskjerm er en lenke eller en knapp, så en flis der åpner ikke en annen skjerm.
 
 **Et panel logger folk inn, ikke seg selv.** Når ingen er innlogget, viser det ett enkelt felt for «PIN eller adgangskort». En operatør taster PIN-en sin, eller skanner kortet sitt (en leser av typen keyboard wedge taster den inn i feltet), og panelet åpner Glass-skjermbildet. Navnet og en **Sign out**-knapp står i hjørnet, siden toppteksten som ville vist dem, er borte. Hver skriving en knapp på det Glass-skjermbildet gjør, går gjennom Safe writes som den personen, og revisjonssporet og Logbook navngir dem: «olga wrote 250 to line-02/Speed», ikke «panel-3». Etter femten minutter uten at noen rører skjermen (en innstilling) logger panelet dem ut og går tilbake til feltet, og en skriving sendt etter det, nektes. En administrator gir hver person en kode under **Settings, Users**. Det hele, hva et adgangskort er, hvordan koden lagres og hva den ikke gjør, står i [Autentisering og brukere](/nb/iot/authentication/#kioskpaneler-pin-eller-adgangskort-og-utlogging-ved-inaktivitet).
 

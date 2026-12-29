@@ -19,6 +19,7 @@ Có sáu kênh, và đó là toàn bộ danh sách (xem "Thông báo" trong [l�
 
 - **ntfy**: thông báo đẩy tới điện thoại, kèm nút **Xác nhận** xác nhận báo động ngay trong HotLoop. Miễn phí, và bạn có thể chạy máy chủ trong mạng nhà máy mà không cần internet. Xem "Thiết lập ntfy".
 - **Gotify**: thông báo đẩy tới điện thoại. Miễn phí, tự lưu trữ, chạy được khi không có internet. Không có nút bấm và không có ứng dụng iPhone, nên đó là một máy nhắn tin chứ không phải kênh hai chiều. Xem "Thiết lập Gotify".
+- **Tin nhắn văn bản**: một SMS gửi đến điện thoại, qua hệ thống điện thoại EmberNet của bạn (Rung). Một tin ngắn đến mỗi số bạn liệt kê, kèm mức ưu tiên, tên, thông điệp và nguồn của cảnh báo. Không có nút nào, nên nó là một máy nhắn tin. Xem "Tin nhắn văn bản".
 - **Discord webhook**: một embed trong kênh Discord, tô màu theo mức ưu tiên, kèm tag, giá trị, giới hạn, khu vực và dây chuyền. Dán một URL là chạy. Báo động nghiêm trọng có thể nhắc một vai trò. Không có nút bấm. Xem "Discord".
 - **Discord bot**: cùng nội dung đó, kèm các nút **Xác nhận** và **Hoãn** tác động lên báo động và ghi lại ai đã nhấn. Các lần nhấn quay về qua kết nối HotLoop tự mở tới Discord, nên nhà máy không cần địa chỉ công khai. Xem "Discord".
 
@@ -109,6 +110,16 @@ Token được đặt trong header `X-Gotify-Key`, không bao giờ là `?token=
 Mức ưu tiên được ánh xạ theo cách ứng dụng Android xử lý: Nghiêm trọng 10 và Cao 8 là mức quan trọng cao (có âm thanh và cửa sổ nổi), Trung bình 5 là thông báo thường có âm thanh, Thấp 2 là im lặng. Tin nhắn là Markdown (tên báo động in đậm, chi tiết dạng danh sách, văn bản của chính báo động được thoát ký tự để tên có dấu sao vẫn đọc đúng là tên đó), và chạm vào sẽ mở danh sách báo động của HotLoop khi đã đặt `HOTLOOP_PUBLIC_URL`.
 
 **Không xác nhận được.** Thông báo Gotify không có nút hành động, nên không có cách nào đặt nút Xác nhận lên đó, và chúng tôi sẽ không giả lập bằng một liên kết xác nhận chỉ với GET thường: trình xem trước liên kết và bộ quét bảo mật tự mở liên kết, và một báo động không bao giờ được để robot xác nhận. Hãy xác nhận trong HotLoop. **Cũng không có ứng dụng iPhone.**
+
+## Tin nhắn văn bản
+
+HotLoop gửi tin nhắn qua hệ thống điện thoại bạn đã chạy, Rung, và không bao giờ tự nói chuyện với nhà mạng. Trong **Cài đặt > Cảnh báo và giá trị đọc được gửi đến đâu**, mở **Tin nhắn văn bản** và nhập ba thứ:
+
+- **Điểm cuối của hệ thống điện thoại**: điểm cuối nhắn tin của Rung của bạn. Một bản cài không có danh tính vẫn khởi động và chạy như mọi khi, không có đường hầm và không có tin nhắn.
+- **Token**: token mà Rung đã tạo cho lần triển khai này. Đó là một bí mật và không bao giờ hiển thị lại.
+- **Số điện thoại**: phân tách bằng dấu phẩy, của Hoa Kỳ hoặc Canada, viết theo bất kỳ cách nào (`216-555-0100`, `+1 216 555 0100`).
+
+Mỗi cảnh báo có mức ưu tiên bằng hoặc cao hơn mức của kênh (mặc định là Cao) trở thành một tin nhắn đến mọi số, ví dụ `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. Một tin nhắn bị cắt ở 450 ký tự. Bản tóm tắt nêu tên ba cảnh báo đầu tiên và đếm phần còn lại. Một số mà Rung từ chối không giữ các số khác lại, và lỗi cho biết bao nhiêu số thất bại, không bao giờ nói số nào. Chart nhận các cài đặt tương tự dưới `notify.sms` (`url`, `token` hoặc `existingSecret`, `to`, `minPriority`), và môi trường dưới dạng `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` và `_ENABLED`.
 
 ## Discord
 
@@ -245,6 +256,7 @@ Một lần sụt điện hay khởi động lại PLC làm bốn mươi báo đ
 |---|---|---|
 | ntfy | 10 | 5 s (dưới giới hạn riêng của ntfy.sh là 60, rồi một mỗi 5 s, theo IP) |
 | Gotify | 10 | 5 s |
+| Tin nhắn văn bản | 5 | 30 s (một bản tóm tắt thay cho một loạt cảnh báo) |
 | Webhook | 10 | 5 s |
 | SMTP | 5 | 12 s |
 | Discord webhook | 5 | 2 s (Discord cho phép một webhook khoảng 5 yêu cầu mỗi 2 s, và một kênh 30 tin nhắn mỗi phút) |
@@ -428,6 +440,11 @@ Mỗi kênh có `MinPriority` riêng, mức ưu tiên báo động nhẹ nhất 
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Bỏ qua kiểm tra chứng chỉ khi nâng cấp STARTTLS, hoặc khi bắt tay TLS ngầm định. Tùy chọn theo từng hệ thống; không bao giờ đặt mặc định |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` trên cổng 465, còn lại `false` | TLS từ byte đầu tiên thay vì STARTTLS; xem "TLS ngầm định, cổng 465". Đặt nó để ghi đè theo cổng |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Cùng các giá trị như của webhook |
+| `HOTLOOP_NOTIFY_SMS_ENABLED` | `true` | Kênh ở trạng thái nhàn rỗi cho đến khi có URL, token và một số điện thoại |
+| `HOTLOOP_NOTIFY_SMS_URL` | không có | Bắt buộc. Điểm cuối nhắn tin của hệ thống điện thoại, `http://` hoặc `https://` |
+| `HOTLOOP_NOTIFY_SMS_TOKEN` | không có | Bắt buộc. Bearer token mà hệ thống điện thoại đã tạo cho lần triển khai này |
+| `HOTLOOP_NOTIFY_SMS_TO` | không có | Bắt buộc. Các số điện thoại phân tách bằng dấu phẩy |
+| `HOTLOOP_NOTIFY_SMS_MIN_PRIORITY` | `high` | Cùng các giá trị với webhook |
 | `HOTLOOP_NOTIFY_NTFY_ENABLED` | `false` | |
 | `HOTLOOP_NOTIFY_NTFY_URL` | none | Bắt buộc. Chỉ máy chủ, `https://ntfy.example.com`, không có đường dẫn |
 | `HOTLOOP_NOTIFY_NTFY_TOPIC` | none | Bắt buộc. 1 đến 64 chữ cái, chữ số, `-` và `_`. Trên máy chủ công khai nó là mật khẩu |

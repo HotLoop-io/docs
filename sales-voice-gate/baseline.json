@@ -292,8 +292,8 @@
     "GuideChain": 1
   },
   "iot/api": {
-    "SentenceLength": 340,
-    "GuideChain": 62,
+    "SentenceLength": 337,
+    "GuideChain": 61,
     "GuideClarity": 3
   },
   "iot/authentication": {
@@ -328,7 +328,7 @@
     "SentenceLength": 27
   },
   "iot/dashboards": {
-    "SentenceLength": 173,
+    "SentenceLength": 171,
     "GuideChain": 8,
     "GuideClarity": 3
   },
@@ -419,7 +419,7 @@
   },
   "iot/protocols": {
     "Grade": 1,
-    "SentenceLength": 280,
+    "SentenceLength": 279,
     "GuideClarity": 1,
     "GuideChain": 3
   },

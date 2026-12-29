@@ -82,6 +82,8 @@ Auf einer neuen Maschine oder wenn nichts läuft, ist dieselbe Wiederherstellung
 hotloop --restore-from=/data/backups/20260918T220000Z
 ```
 
+Ein Standby macht bei jedem Start mit `--restore-latest-if-empty=/data/backups` dasselbe: Es lädt die neueste Sicherung im Verzeichnis nur dann, wenn die Datenbank nichts von diesen Daten enthält, und beendet sich mit 0, ohne etwas anzufassen, wenn sie welche enthält, wenn das Verzeichnis noch keine Sicherung hat oder wenn die neueste noch eintrifft (eine Sicherung zählt, sobald ihr Manifest da ist, und das Manifest wird zuletzt geschrieben). Eine Sicherung, die es nicht laden kann, aus einem neueren Schema oder mit einem Schlüssel versiegelt, den dieses HotLoop nicht hat, ist ein Fehler, und der Pod startet nicht leer. Das Chart führt es als Init-Container aus, wenn `backup.restoreLatestIfEmpty` true ist, was EmberCORE bei der zweiten Installation eines Redundanzpaars setzt.
+
 Was dabei in welcher Reihenfolge geschieht:
 
 1. Lädt die Konfiguration und verbindet sich genau wie bei einem gewöhnlichen Start mit der Datenbank: `store.Open` führt dieselben Migrationen aus und baut das Schema auf, in das die Wiederherstellung gleich Daten lädt.
@@ -151,6 +153,15 @@ Eine Sicherung ist dasselbe, egal welche Datenbank sie erstellt hat: binäre COP
 - **Reines Postgres nach TimescaleDB und zurück.** Der Historienmodus ist festgelegt, wenn man also ein Gateway auf das reine Postgres eines IoT-Geräts richtet, behält es seine Partitionen. Für eine Hypertable stellen Sie in ein frisches TimescaleDB wieder her. In die andere Richtung erhalten Sie Partitionen.
 
 Was beim Einspielen geprüft wird, ist das, was bei jeder Wiederherstellung geprüft wird: jede Spalte nach Namen und Typ gegen das Ziel, wobei die Spalten von SQLite als ihre Postgres-Typen gelesen werden, sodass eine Sicherung des einen in das andere wiederhergestellt wird oder aus demselben Grund abgelehnt wird wie überall. `history_mode` wird nie kopiert: Das Ziel behält, was seine eigenen Migrationen entschieden haben. Die Sequenzen stimmen auf beiden: Bei Postgres verschiebt sie `fixSequences`, und das AUTOINCREMENT von SQLite rückt von selbst über jede darin wiederhergestellte ID hinaus.
+
+## Ein Snapshot vor einem Update
+
+Standardmäßig eingeschaltet (`snapshot.enabled` im Chart, braucht `backup.enabled`). Wenn ein Helm-Upgrade das Release auf eine andere Chart-Version bringt, führt ein Pre-Upgrade-Job `hotloop --snapshot-to=/data/backups/snapshots/<the version it left>` aus, bevor etwas geändert wird, und hinterlässt eine Marker-ConfigMap namens `<release>-snap-<version>` (Punkte als Bindestriche), sobald der Snapshot vollständig ist. Der Snapshot ist eine Sicherung wie jede andere, in einem einzigen konsistenten Lesevorgang erstellt und in einem eigenen Verzeichnis abgelegt, damit die Aufbewahrung der täglichen Sicherungen ihn nie mitzählt oder löscht.
+
+- **Zuerst läuft keine Migration.** Der Job ist das neue Image, das auf die alte Datenbank zeigt, also öffnet er die Datenbank ohne Migration und sichert die Tabellen, die diese Datenbank hat: Eine Tabelle, die das neue Release hinzufügt, ist nicht da und hat nichts zu verlieren. Das heißt auch, dass das erste Update auf ein Release mit dieser Funktion abgedeckt ist, selbst wenn das verlassene Release keinen Snapshot-Befehl hat.
+- **Ein Snapshot, der nicht erstellt werden kann, stoppt das Update.** Ohne einen wird nichts geändert.
+- **Das Zurückrollen bringt die Daten zurück.** Das Ein-Tipp-Zurückrollen des Dashboards auf eine Version, deren Marker existiert, setzt `snapshot.restore`, und das Chart führt `hotloop --snapshot-restore` in einem Init-Container aus, nachdem die Datenbank antwortet und bevor die App startet, wenn der neuere Pod weg ist. Es ersetzt alle Tabellen, die der Snapshot enthält, in einer Transaktion, genau wie die Wiederherstellung der API, und hinterlässt `.restored` im Verzeichnis des Snapshots mit dem Namen des zurückgespielten Snapshots, sodass ein Pod-Neustart nie denselben Snapshot über das legt, was das Werk seitdem geschrieben hat. Was das Werk nach dem Update und vor dem Zurückrollen geschrieben hat, wird durch den Snapshot ersetzt: Der Snapshot ist der Punkt, zu dem das Zurückrollen zurückgeht.
+- **Was es erreichen kann.** Die Wiederherstellung ist Teil des Charts, zu dem Sie zurückrollen, also ist das erste Zurückrollen, das Daten zurückbringt, eines auf eine Version, die diese Funktion hat.
 
 ## Aus- und einschalten
 

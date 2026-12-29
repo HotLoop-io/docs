@@ -17,7 +17,7 @@ Databaser HotLoop skriver til:
 | Microsoft SQL Server | SQL Server 2025 CU9 | [nedenfor](#microsoft-sql-server) |
 | InfluxDB 2 og 3 | InfluxDB 2.9.1 og InfluxDB 3 Core 3.12.0 | [nedenfor](#influxdb-2-og-3) |
 | MySQL og MariaDB | MySQL 26.7.0 og MariaDB 13.0.2 | [nedenfor](#mysql-og-mariadb) |
-| Kafka-API (hendelsesstrøm) | Apache Kafka 4.4.0 og Redpanda 26.2.6 | [nedenfor](#kafka-api-hendelsesstrøm) |
+| Kafka-API (hendelsesstrøm) | Apache Kafka 4.4.0 og Redpanda 26.2.6; gjensidig TLS, Kerberos, OAuth og Avro-, JSON Schema- og Protobuf-registre på Apache Kafka 4.4.0 | [nedenfor](#kafka-api-hendelsesstrøm) |
 | Amazon S3 og S3-kompatible lagre | Garage 2.4.1 (signert i en egen region); Amazon S3 selv er neste | [nedenfor](#amazon-s3-og-s3-kompatible-lagre) |
 | Azure Event Hubs og Microsoft Fabric Eventstream | Apache Kafka 4.4.0 med tjenestenes innlogging; selve Azure-tjenestene er neste | [nedenfor](#azure-event-hubs-og-microsoft-fabric) |
 
@@ -209,7 +209,50 @@ Ikke en database: en strøm. Hver måling historianen lagrer, går til et Kafka-
 - HotLoop lager topicene hvis de ikke finnes, med brokerens egne standard partisjoner og replikering. En pålogging som ikke kan lage dem, er et mål som er nede med brokerens begrunnelse, så lag dem først hvis din ikke kan.
 - `options.sasl` er `scram-sha-512`, `scram-sha-256` eller `plain`, med `username` og `password`. PLAIN sender passordet som det er, så HotLoop avviser det uten `useTls`. En pålogging brokeren avviser, er **nede**, med «the broker refused the login» i statusen, aldri «avviser målinger».
 - `useTls` kontrollerer brokerens sertifikat. Hvis det ble signert av din egen CA, legg CA-en i `options.caCert` som PEM. `insecureSkipVerify` krypterer uten å kontrollere.
-- Klientsertifikater (gjensidig TLS), Kerberos og OAuth-pålogginger støttes ikke.
+- Gjensidig TLS, Kerberos, OAuth og et skjemaregister settes opp på samme måte, i seksjonene rett under.
+
+### Logge inn
+
+Alt på denne listen ligger i samme skjema som resten (Innstillinger, Historikermål) og i samme API-body. Hemmeligheter skrives og leses aldri tilbake: API-et sier hvilke som er lagret (`secretsSet`), og en hemmelighet utelatt i en oppdatering blir som den er, mens `""` sletter den. De forsegles med nøkkelen i `HOTLOOP_SECRET_KEY_FILE`, som passordet.
+
+**Gjensidig TLS.** For en megler som ber hver klient om et sertifikat (`ssl.client.auth=required`). Legg klientsertifikatet, og en eventuell kjede bak det, i `options.clientCert` som PEM og nøkkelen i `secrets.clientKey`. Det fungerer med eller uten en SASL-innlogging oppå, og trenger `useTls`. En megler som vil ha et sertifikat og ikke får det, er **down**, med meglerens egne ord (`tls: certificate required`).
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
+ "options":{"caCert":"-----BEGIN CERTIFICATE-----...","clientCert":"-----BEGIN CERTIFICATE-----..."},
+ "secrets":{"clientKey":"-----BEGIN PRIVATE KEY-----..."}}
+```
+
+**Kerberos (SASL/GSSAPI).** `options.sasl` er `gssapi`. `username` er principalen, `user` eller `user@REALM`. Oppgi realmen i `options.kerberosRealm` (eller skriv den i principalen) og KDC-en i `options.kerberosKdc`, `host` eller `host:port` (88 hvis ikke oppgitt), og HotLoop skriver `krb5.conf`; eller lim inn en hel egen `krb5.conf` i `options.kerberosConfig`, som vinner. Meglerens tjenestenavn er `kafka` med mindre `options.kerberosService` sier noe annet, og billetten HotLoop ber om er `service/broker-host`, med verten nøyaktig slik megleren kunngjør den. Logg inn med `password`, eller med en keytab i `secrets.keytab` (keytab-filen, base64). Det fungerer over TLS (`SASL_SSL`) og uten (`SASL_PLAINTEXT`). En KDC som avviser principalen, gjør målet **down**, med KDC-ens årsak.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9093","username":"hotloop","useTls":true,
+ "options":{"sasl":"gssapi","kerberosRealm":"PLANT.EXAMPLE","kerberosKdc":"kdc.plant.local"},
+ "secrets":{"keytab":"BQIAAAA..."}}
+```
+
+**OAuth (SASL/OAUTHBEARER).** `options.sasl` er `oauthbearer`. HotLoop er en klient av identitetsleverandøren din (Keycloak, Entra ID, Okta, alt som har client credentials grant): `username` er klient-id-en, `options.oauthTokenUrl` token-endepunktet, `secrets.oauthSecret` klienthemmeligheten og `options.oauthScope` et valgfritt omfang. HotLoop henter et token når en tilkobling logger inn og beholder det til det snart utløper. Det trenger `useTls`, fordi et bærertoken er like godt som et passord for den som leser det. En hemmelighet identitetsleverandøren avviser, gjør målet **down** med svaret dens; et token megleren ikke godtar, er meglerens sak.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
+ "options":{"sasl":"oauthbearer","oauthTokenUrl":"https://idp.plant.local/realms/plant/protocol/openid-connect/token"},
+ "secrets":{"oauthSecret":"..."}}
+```
+
+### Skrive gjennom et skjemaregister
+
+Oppgi `options.registryUrl`, og postene bærer skjemaet sitt som et nummer, slik Confluents serialiserere skriver dem, så Confluents egne konsumenter, ksqlDB, Flink, Spark og kcat leser dem uten kode fra oss. Det fungerer med ethvert register som snakker Confluents REST-API: Confluent Schema Registry, Apicurio Registry (adressen `/apis/ccompat/v7`), Karapace, Redpandas.
+
+- `options.registryFormat` er `avro` (standard når det finnes en register-URL), `json` (JSON Schema) eller `protobuf`.
+- `options.registryUser` og `secrets.registryPassword` er registerets basic-innlogging, når det har en.
+- HotLoop registrerer skjemaene sine under `<topic>-value` (registerets standard emnenavn) hver gang målet kobler til. Å registrere det registeret allerede har, gjør ingenting. Hvis emnet har et skjema dette ikke er kompatibelt med, er målet **down** med registerets ord, i stedet for å skrive poster ingen kan lese.
+- Med `https` gjelder målets `caCert` og `insecureSkipVerify` også for registeret.
+
+Verdien i hver post er wire-formatet: byte `0`, den 4-byte store skjema-id-en fra registeret (big endian), for Protobuf meldingsindeksen `0`, så nyttelasten: Avro binær, Protobuf eller, for JSON Schema, den samme JSON-en som over. Nøkkelen forblir `deviceId/tag`. `content-type` sier `application/avro`, `application/x-protobuf` eller `application/json`.
+
+Skjemaene sier det samme som JSON-en, felt for felt. En avlesning er `ts` (`timestamp-micros` i Avro, `ts_micros` i Protobuf, en dato-tid-streng i JSON Schema), `deviceId`, `tag`, `value` (nullbar), `text` (nullbar), `nonFinite`, `quality` og `unit`; en hendelse er `at`, `severity`, `category`, `subject`, `actor`, `message` og `detail`, som er JSON-en linjen bar som tekst i Avro og Protobuf. Et felt legges bare til, med en standardverdi, så et register satt til bakoverkompatibilitet fortsetter å ta imot dem.
+
+Avro er HotLoops egen koder over [hamba/avro](https://github.com/hamba/avro) (MIT); Protobuf skrives med wire-kodingen til Go-protobuf-biblioteket.
 
 **Hva som havner på målingstopicet.** Ett JSON-objekt per måling, med nøkkelen `deviceId/tag` slik at én tags målinger holder rekkefølgen på én partisjon:
 
@@ -275,7 +318,7 @@ En feil nøkkel er målet nede. Det er også en feil hemmelighet, en feil region
 
 **Verifisert:** hele målets kontrakt (avbrudd, omstart, hengende lager, oppbevaring), avvisningene av innlogging og region, og hvert objekt lest tilbake. Beviset er Garage 2.4.1. Signereren kontrolleres mot to eksempler fra Amazons dokumentasjon. **Neste:** den samme kontrakten kjørt mot selve Amazon S3.
 
-HotLoop snakker Kafka-API-et gjennom [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), oppgitt i `NOTICE`. Det la omtrent 5 MiB til binærfilen.
+HotLoop snakker Kafka-API-et gjennom [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), med Kerberos-pakken på [gokrb5](https://github.com/jcmturner/gokrb5) (permissivt lisensiert) og golang.org/x/oauth2 (BSD-3-Clause) for OAuth-tokenet, alt kreditert i `NOTICE`. Det la omtrent 5 MiB til binærfilen.
 
 ## Hvordan det testes
 

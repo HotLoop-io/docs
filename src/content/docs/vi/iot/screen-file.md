@@ -49,6 +49,8 @@ JSON UTF-8, tối đa 4 MiB.
 
 **Tài nguyên nằm bên trong.** Một mặt bằng trên thẻ bản đồ và nền của thẻ biểu tượng là các data URL PNG base64 trong `config` của thẻ, nên một tệp là toàn bộ màn hình, và gửi nó cũng là gửi cả hình ảnh. Giới hạn là của màn hình Glass: 700 KB mỗi hình và 2 MiB mỗi màn hình.
 
+**Liên kết giữa các màn hình.** `screen` của một thẻ `machine` và một liên kết markdown dạng `[text](screen:dryer-5)` gọi tên một màn hình Glass khác bằng id. Chúng không nằm trong `requires` và việc nhập không kiểm tra chúng, vì các màn hình của một nhà máy được nhập theo thứ tự bất kỳ; khi màn hình không có ở đó, hoặc không được cung cấp cho người dùng, ô và liên kết hiển thị như văn bản thường. Tệp màn hình giữ nguyên các id như đã viết, nên hãy nhập những màn hình mà một ô mở ra bằng cùng các id đó.
+
 **`requires`.** Những gì màn hình cần từ bản cài đặt nơi nó đến, tính từ các thẻ: mọi tag nó đọc (với kiểu và đơn vị nó có ở nơi được xuất, và liệu một nút hay giá trị đặt có ghi vào nó không) và các id thực thể, script, công thức, thiết bị và thiết bị máy móc mà các thẻ nêu. Nó dành cho con người và cho các công cụ muốn xem trước khi nhập. Việc nhập tính lại từ các thẻ và không bao giờ tin khối này. Khi kiểu của một tag trong tệp khác với tag nơi nó đến, đó là một cảnh báo.
 
 **Bảng treo tường không được xuất.** Nó là các đồng hồ đo được ghim của một bản cài đặt, không phải một bố cục. Xuất nó cho ra `400`, và một tệp có `kind` là `wall` bị từ chối.

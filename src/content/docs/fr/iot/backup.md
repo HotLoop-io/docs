@@ -82,6 +82,8 @@ Sur une machine neuve, ou sans rien qui tourne, la même restauration est une op
 hotloop --restore-from=/data/backups/20260918T220000Z
 ```
 
+Un standby fait la même chose à chaque démarrage avec `--restore-latest-if-empty=/data/backups` : il charge la sauvegarde la plus récente du répertoire seulement quand la base ne contient rien de ces données, et sort avec 0 sans rien toucher quand elle en contient, quand le répertoire n'a pas encore de sauvegarde ou quand la plus récente est encore en cours d'arrivée (une sauvegarde compte une fois son manifeste présent, et le manifeste est écrit en dernier). Une sauvegarde qu'il ne peut pas charger, issue d'un schéma plus récent ou scellée avec une clé que ce HotLoop n'a pas, est une erreur et le pod ne démarre pas vide. Le chart l'exécute comme conteneur d'initialisation quand `backup.restoreLatestIfEmpty` vaut true, ce qu'EmberCORE active sur la seconde installation d'une paire de redondance.
+
 Ce que cela fait, dans l'ordre :
 
 1. Charge la configuration et se connecte à la base de données exactement comme un démarrage ordinaire : `store.Open` exécute les mêmes migrations et construit le schéma dans lequel la restauration va charger les données.
@@ -151,6 +153,15 @@ Une sauvegarde est la même chose quelle que soit la base de données qui l'a fa
 - **De Postgres simple vers TimescaleDB, et inversement.** Le mode d'historique est persistant, donc pointer un Gateway vers le Postgres simple d'une machine IoT conserve ses partitions. Pour obtenir une hypertable, restaurez dans un TimescaleDB neuf. Dans l'autre sens, vous obtenez des partitions.
 
 Ce qui est vérifié à l'entrée est ce qui est vérifié pour toute restauration : chaque colonne par nom et par type face à la cible, avec les colonnes de SQLite lues comme leurs types Postgres, si bien qu'une sauvegarde de l'un se restaure dans l'autre ou est refusée pour la même raison qu'ailleurs. `history_mode` n'est jamais copié : la cible garde ce que ses propres migrations ont décidé. Les séquences sont correctes des deux côtés : sur Postgres, `fixSequences` les déplace, et l'AUTOINCREMENT de SQLite avance tout seul au-delà de tout identifiant qui y est restauré.
+
+## Un instantané avant une mise à jour
+
+Activé par défaut (`snapshot.enabled` dans le chart, demande `backup.enabled`). Quand une mise à jour Helm fait passer la release à une autre version du chart, un Job de pré-mise à jour exécute `hotloop --snapshot-to=/data/backups/snapshots/<the version it left>` avant de rien changer, et laisse un ConfigMap marqueur nommé `<release>-snap-<version>` (points remplacés par des tirets) une fois l'instantané complet. L'instantané est une sauvegarde comme une autre, prise en une seule lecture cohérente, conservée dans un répertoire à part pour que la rétention des sauvegardes quotidiennes ne la compte ni ne la supprime jamais.
+
+- **Aucune migration ne s'exécute avant.** Le Job est la nouvelle image pointée sur l'ancienne base, donc il ouvre la base sans migrer, et il sauvegarde les tables que cette base possède : une table qu'ajoute la nouvelle release n'y est pas et n'a rien à perdre. Cela signifie aussi que la première mise à jour vers une release qui a cette fonction est couverte même si la release quittée n'a pas la commande d'instantané.
+- **Un instantané qui ne peut pas être pris arrête la mise à jour.** Rien n'est changé sans lui.
+- **Le retour en arrière remet les données.** Le retour en un geste du tableau de bord vers une version dont le marqueur existe définit `snapshot.restore`, et le chart exécute `hotloop --snapshot-restore` dans un conteneur d'initialisation, une fois la base de données joignable et avant le démarrage de l'application, le pod plus récent ayant disparu. Il remplace toutes les tables que l'instantané contient en une seule transaction, exactement comme la restauration de l'API, et laisse `.restored` dans le répertoire de l'instantané en nommant l'instantané qu'il a remis, si bien qu'un redémarrage du pod ne remet jamais le même instantané par-dessus ce que l'usine a écrit depuis. Ce que l'usine a écrit après la mise à jour et avant le retour en arrière est remplacé par l'instantané : l'instantané est le point où revient le retour en arrière.
+- **Ce qu'il peut atteindre.** La restauration fait partie du chart vers lequel on revient, si bien que le premier retour en arrière qui ramène des données est un retour vers une version qui a cette fonction.
 
 ## Le désactiver et le réactiver
 
