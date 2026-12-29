@@ -33,7 +33,7 @@ Node-RED का बेतहाशा फैलाव आपको महँग�
 
 यह आपके मौजूदा फ़्लो भी बिना बदलाव के चलाता है। वह [आगे](/hi/flow/migrating-from-node-red/) है, क्योंकि वह एक सुविधा है, मुख्य बात नहीं।
 
-मौजूदा रिलीज़ `2.22.0` है। इमेज amd64 और arm64 के लिए `ghcr.io/hotloop-io/hotloop-flow:2.22.0` है, Helm रेपो `https://hotloop.io/hotloop-flow/` है, और [Flow डिप्लॉय करना](/hi/flow/deploying/) में Kubernetes, Podman और Quadlet हैं। इसमें संदेशों के लिए 117 नोड प्रकार और FlowLab डायग्राम के लिए 39 हैं। घर पर उपयोग मुफ़्त है, स्कूलों, गैर-लाभकारी संस्थाओं और सरकारी उपयोग के लिए भी, और पार्टनर प्लेटफ़ॉर्म EmberNet के ज़रिए उपयोग, व्यावसायिक उपयोग समेत, असीमित है, HotLoop Source License Agreement के तहत।
+मौजूदा रिलीज़ `2.22.1` है। इमेज amd64 और arm64 के लिए `ghcr.io/hotloop-io/hotloop-flow:2.22.1` है, Helm रेपो `https://hotloop.io/hotloop-flow/` है, और [Flow डिप्लॉय करना](/hi/flow/deploying/) में Kubernetes, Podman और Quadlet हैं। इसमें संदेशों के लिए 117 नोड प्रकार और FlowLab डायग्राम के लिए 39 हैं। घर पर उपयोग मुफ़्त है, स्कूलों, गैर-लाभकारी संस्थाओं और सरकारी उपयोग के लिए भी, और पार्टनर प्लेटफ़ॉर्म EmberNet के ज़रिए उपयोग, व्यावसायिक उपयोग समेत, असीमित है, HotLoop Source License Agreement के तहत।
 
 ## आंकड़े
 

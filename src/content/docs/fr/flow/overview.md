@@ -33,7 +33,7 @@ Ce que cela veut dire par une mauvaise nuit :
 
 Il exécute aussi vos flux existants tels quels. C'est [plus bas](/fr/flow/migrating-from-node-red/), parce que c'est une fonctionnalité, pas l'essentiel.
 
-La version actuelle est `2.22.0`. L'image est `ghcr.io/hotloop-io/hotloop-flow:2.22.0` pour amd64 et arm64, le dépôt Helm est `https://hotloop.io/hotloop-flow/`, et [Déployer Flow](/fr/flow/deploying/) couvre Kubernetes, Podman et Quadlet. Il compte 117 types de nœuds pour les messages et 39 pour les diagrammes FlowLab. L'usage à domicile est gratuit, de même que celui des écoles, des associations et des administrations, et l'usage via EmberNet, une plateforme partenaire, usage professionnel compris, est sans restriction, sous le HotLoop Source License Agreement.
+La version actuelle est `2.22.1`. L'image est `ghcr.io/hotloop-io/hotloop-flow:2.22.1` pour amd64 et arm64, le dépôt Helm est `https://hotloop.io/hotloop-flow/`, et [Déployer Flow](/fr/flow/deploying/) couvre Kubernetes, Podman et Quadlet. Il compte 117 types de nœuds pour les messages et 39 pour les diagrammes FlowLab. L'usage à domicile est gratuit, de même que celui des écoles, des associations et des administrations, et l'usage via EmberNet, une plateforme partenaire, usage professionnel compris, est sans restriction, sous le HotLoop Source License Agreement.
 
 ## Les chiffres
 
