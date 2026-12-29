@@ -1,6 +1,6 @@
 ---
 title: "Actualizar HotLoop Gateway a {{hotloop}}"
-description: "Actualice HotLoop Gateway desde 4.18.10 o posterior. Cinco rutas cubren un helm upgrade simple, las migraciones añadidas y el paso a PostgreSQL 17."
+description: "Actualice HotLoop Gateway. Cinco rutas cubren un helm upgrade simple, las migraciones añadidas y el paso a PostgreSQL 17."
 sidebar:
   label: "Actualización"
 ---

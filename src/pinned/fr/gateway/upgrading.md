@@ -1,6 +1,6 @@
 ---
 title: "Mettre à niveau HotLoop Gateway vers {{hotloop}}"
-description: "Mettez à niveau HotLoop Gateway depuis 4.18.10 ou plus récent. Cinq parcours : helm upgrade simple, migrations ajoutées, passage à PostgreSQL 17."
+description: "Mettez à niveau HotLoop Gateway. Cinq parcours : helm upgrade simple, migrations ajoutées, passage à PostgreSQL 17."
 sidebar:
   label: "Mise à niveau"
 ---

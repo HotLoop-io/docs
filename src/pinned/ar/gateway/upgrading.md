@@ -1,6 +1,6 @@
 ---
 title: "ترقية HotLoop Gateway إلى {{hotloop}}"
-description: "رقِّ HotLoop Gateway من 4.18.10 أو أحدث. تغطي خمسة مسارات أمر helm upgrade البسيط وعمليات ترحيل مضافة والانتقال إلى PostgreSQL 17."
+description: "رقِّ HotLoop Gateway. تغطي خمسة مسارات أمر helm upgrade البسيط وعمليات ترحيل مضافة والانتقال إلى PostgreSQL 17."
 sidebar:
   label: "الترقية"
 ---

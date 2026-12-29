@@ -1865,6 +1865,28 @@
       "release": true
     },
     {
+      "slug": "releases/hotloop-4-33-0",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.33.0 release notes",
+      "label": "4.33.0",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.33.0.md",
+      "release": true
+    },
+    {
+      "slug": "releases/hotloop-4-33-1",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.33.1 release notes",
+      "label": "4.33.1",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.33.1.md",
+      "release": true
+    },
+    {
       "slug": "releases/flow-2-1-0",
       "product": "releases",
       "group": "HotLoop Flow",
@@ -2280,6 +2302,17 @@
       "status": "released",
       "repo": "flow",
       "source": "docs/releases/2.20.1.md",
+      "release": true
+    },
+    {
+      "slug": "releases/flow-2-22-0",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.22.0 release notes",
+      "label": "2.22.0",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.22.0.md",
       "release": true
     },
     {
@@ -2709,28 +2742,6 @@
       "status": "released",
       "repo": "cascade",
       "source": "docs/release-notes/1.9.5.md",
-      "release": true
-    },
-    {
-      "slug": "releases/hotloop-4-33-0",
-      "product": "releases",
-      "group": "HotLoop core",
-      "title": "HotLoop core 4.33.0 release notes",
-      "label": "4.33.0",
-      "status": "released",
-      "repo": "hotloop",
-      "source": "docs/releases/4.33.0.md",
-      "release": true
-    },
-    {
-      "slug": "releases/hotloop-4-33-1",
-      "product": "releases",
-      "group": "HotLoop core",
-      "title": "HotLoop core 4.33.1 release notes",
-      "label": "4.33.1",
-      "status": "released",
-      "repo": "hotloop",
-      "source": "docs/releases/4.33.1.md",
       "release": true
     }
   ],

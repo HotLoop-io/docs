@@ -169,6 +169,7 @@ export const PAGES = [
   { product: 'flow', group: 'Run it', slug: 'flow/mcp', repo: 'flow', file: 'README.md', sections: ['MCP, in both directions'], title: 'MCP, in both directions', description: 'An agent can call a flow as a tool, and a flow can call a tool on any MCP server, with three nodes and one config node.' },
   { product: 'flow', group: 'Nodes', slug: 'flow/compatibility', repo: 'flow', file: 'docs/compatibility.md', title: 'Node-RED compatibility', description: 'Every deliberate divergence from Node-RED, node by node, with the reason, so an imported flow gets the answer it got before.' },
   { product: 'flow', group: 'Run it', slug: 'flow/security', repo: 'flow', file: 'README.md', sections: ['Security posture'], title: 'Security posture', description: 'No login is a startup error, exec ships off, file nodes are fenced, and credentials are encrypted. What Flow refuses and how to opt out.' },
+  { product: 'flow', group: 'Run it', slug: 'flow/write-gate', repo: 'flow', file: 'README.md', sections: ['The write gate'], title: 'Every Modbus write leaves a record', description: 'Every Modbus write a flow makes passes the write gate: a master switch, a writable flag, a range check and an audit row before the value is sent.' },
   { product: 'flow', group: 'Run it', slug: 'flow/configuration', repo: 'flow', file: 'README.md', sections: ['Configuration'], title: 'Configuration', description: 'Every setting Flow reads, its default, its environment override and what a bad value does at startup.' },
   { product: 'flow', group: 'Run it', slug: 'flow/admin-api', repo: 'flow', file: 'README.md', sections: ['The admin API'], title: 'The admin API', description: 'The HTTP and websocket calls the editor and the command line use, what each needs and what it returns.' },
   { product: 'flow', group: 'Run it', slug: 'flow/metrics', repo: 'flow', file: 'README.md', sections: ['Metrics'], title: 'Metrics', description: 'The Prometheus metrics Flow exposes per node, so a backed-up wire or a full inbox shows up on a graph before it shows up as an outage.' },
@@ -206,7 +207,8 @@ export const RELEASE_NOTES = [
   // 4.31.0 and 4.31.1 failed or were cancelled, 4.32.9 was never tagged, and Flow 2.18.6 has a tag and no release: none of them is a release, so none gets a page.
   // 4.19.6 and 4.19.7 were tagged and never published (4.19.8's notes say why and carry both), so they get no page. A note for a release that does not exist is a claim that it does.
   { repo: 'hotloop', dir: 'docs/releases', slugPrefix: 'releases/hotloop-', label: 'HotLoop core', skip: ['4.19.6', '4.19.7', '4.26.0', '4.26.1', '4.26.2', '4.26.4', '4.31.0', '4.31.1', '4.32.9', '4.32.11', '4.32.12', '4.32.13', '4.32.26'] },
-  { repo: 'flow', dir: 'docs/releases', slugPrefix: 'releases/flow-', label: 'HotLoop Flow', skip: ['2.18.6'] },
+  // Flow 2.21.0 was never published: its image build hung in the arm64 pass and was cancelled, so 2.22.0 follows 2.20.1.
+  { repo: 'flow', dir: 'docs/releases', slugPrefix: 'releases/flow-', label: 'HotLoop Flow', skip: ['2.18.6', '2.21.0'] },
   // 0.1.0 was tagged and never published anything, so it gets no page. A note for a release that does not exist is a claim that it does.
   { repo: 'cascade', dir: 'docs/release-notes', slugPrefix: 'releases/cascade-', label: 'HotLoop Cascade', skip: ['0.1.0', '1.6.0-rc.2'] },
 ];
@@ -221,11 +223,12 @@ export const SKIPPED_SECTIONS = {
       'The rest of HotLoop', // the lineup lives here already, and the license wording lives on the License page
       'Licence', // the License page renders the canonical text
       'License', // the same section since the spelling fix
+      'Notes From the Guy Who Wrote It', // the author's note lives on hotloop.io, and the docs pages stay product reference
     ],
   },
   cascade: {
     // MCP, AI steps, Git and Connectors are their own pages, from docs/MCP.md, AI.md, GIT.md and CONNECTORS.md
-    'README.md': ['License', 'MCP', 'AI steps', 'Git, environments and protected instances', 'Connectors as files'],
+    'README.md': ['License', 'Notes From the Guy Who Wrote It', 'MCP', 'AI steps', 'Git, environments and protected instances', 'Connectors as files'],
   },
 };
 

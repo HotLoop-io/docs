@@ -1,6 +1,6 @@
 ---
 title: "Nâng cấp HotLoop Gateway lên {{hotloop}}"
-description: "Nâng cấp HotLoop Gateway từ 4.18.10 trở lên. Năm lộ trình: một lần helm upgrade đơn giản, migration thêm vào và chuyển sang PostgreSQL 17."
+description: "Nâng cấp HotLoop Gateway. Năm lộ trình: một lần helm upgrade đơn giản, migration thêm vào và chuyển sang PostgreSQL 17."
 sidebar:
   label: "Nâng cấp"
 ---

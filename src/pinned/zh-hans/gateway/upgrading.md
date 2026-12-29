@@ -1,6 +1,6 @@
 ---
 title: "将 Gateway 升级到 {{hotloop}}"
-description: "从 4.18.10 及之后的任意版本升级 HotLoop Gateway。五条路径涵盖普通的 helm upgrade、新增的迁移，以及迁移到 PostgreSQL 17。"
+description: "升级 HotLoop Gateway。五条路径涵盖普通的 helm upgrade、新增的迁移，以及迁移到 PostgreSQL 17。"
 sidebar:
   label: "升级"
 ---
