@@ -5,15 +5,18 @@ description: "Ask a model you run or have a key for, or let an agent use your ot
 editUrl: false
 ---
 
-Two steps ask a language model. **AI: ask a model** (`ai.chat`) is for one answer. **AI: run an agent** (`ai.agent`) is for a model that works toward a goal. It uses your other workflows, and the tools of outside MCP servers, as its tools.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop Cascade 1.9.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
 
-The model is yours. A credential of type **AI model** says where it runs and
-which one to use, and nothing in Cascade sends a prompt anywhere else. There is
-no hosted service, no account with us and nothing to turn on: run a model on a
-box you own, or use a hosted service with your own key. Every call goes through
-the egress policy like any other outbound call, so a model on your plant
-network has to be allowed (`HOTLOOP_CASCADE_EGRESS_ALLOW`, by host
-name or CIDR).
+Two steps ask a language model. **AI: ask a model** (`ai.chat`) gets one answer, while **AI: run an agent** (`ai.agent`) works toward a goal. An agent's tools are your other workflows and the tools of outside MCP servers.
+
+The model is yours. A credential of type **AI model** says where it runs and which one to use. Nothing in Cascade sends a prompt anywhere else. There is
+no hosted service, no account with us and nothing to turn on. You run a model on
+a box you own, or you use a hosted service with your own key. Every call goes
+through the egress policy like any other outbound call. A model on your plant
+network is allowed, by host name or CIDR, in
+`HOTLOOP_CASCADE_EGRESS_ALLOW`.
 
 ## The credential
 
@@ -38,12 +41,122 @@ name or CIDR).
     model: my-model
 ```
 
-The answer goes under `ai` on the item (change it with `into`):
+The answer goes under `ai` on the item, and `into` changes where. It holds
 `ai.text`, `ai.model`, `ai.finishReason` and `ai.usage.inputTokens` and
-`outputTokens`. With `output: json` the model is asked for a JSON object, a
-`schema` makes servers that enforce one hold it to that shape, and the parsed
-object is in `ai.json`. A reply that isn't JSON stops the step with what the
+`outputTokens`. With `output: json` the model is asked for a JSON object. A `schema` makes servers that enforce one hold it to that shape, so `ai.json` holds the parsed object. A reply that isn't JSON stops the step with what the
 model wrote.
+
+### Remember a conversation
+
+`ai.chat` and `ai.agent` take `conversation`, an expression for the chat id or
+the ticket id (`{{ item.json.chat }}`). With it, the step loads what was said under that key before the first turn. It saves the conversation after the last. So the answer to a
+second message knows the first. Without it nothing changes.
+
+`memoryTurns` (default 20) is how many turns are kept word for word. Past that, the
+same model folds the oldest turns into a short summary. The summary goes in the
+instructions from then on. A turn is a person's message and all that follows, so no tool call is kept without its answer.
+
+Runs on one key take turns. A run holds the conversation while it works and the next
+one waits. A waiting chat or agent suspends in the database and holds no worker.
+It picks up again within a few seconds of the hold ending. A run that fails lets go
+at once, and a hold that is lost lapses after five minutes.
+
+A conversation is kept in the database, compressed, per project. The project's
+redaction policies and the secrets the run opened are scrubbed out of it before it is
+written. `conversationKeep` says how long after its last turn it is forgotten. Empty
+follows the instance's retention setting, and with none it is kept.
+
+`GET /api/v1/projects/{project}/conversations` (`list_conversations`) lists the keys.
+It shows their turns, size and expiry, and never what was said. `DELETE
+.../conversations?key=` (`delete_conversation`, with a reason) erases one, so a
+customer can have a person's history removed. It is an `execution.delete` action
+and a `conversation.deleted` row in the audit log.
+
+### Send images and files to the model
+
+`ai.chat` and `ai.agent` take `attachments`. They name the item's binary attachments to send with the prompt, such as `[photo]`, or an expression:
+
+```yaml
+    prompt: What does the label on this part say?
+    attachments: [photo]
+```
+
+An image (PNG, JPEG, GIF or WebP) goes as an image part. That is a data URL on the
+OpenAI protocol and an image block on Anthropic's. A PDF goes as a document block on
+Anthropic's protocol. On the OpenAI protocol it goes as its text, read the way
+`file.pdfText` reads it. A text, JSON or XML file goes as text. Anything else stops the step, and the message says what a model is sent. `maxAttachmentMB` (default 20) caps the files in one request. When they are over, the step stops before anything is sent.
+
+A message keeps a reference to each file and never its bytes. That holds in a conversation and in an agent's saved turns. The bytes are read from the blob store when a turn is made.
+A conversation that outlives a file's blob is sent a line saying the file is no longer
+kept. A server may refuse an image because the model can't see (a 400 that names
+images or vision). Then the step stops and says that, instead of showing the server's
+words. This is tried against a real Ollama with a small vision model. The request shapes are tried against servers written from the OpenAI and Anthropic documentation.
+
+### A GPU that starts when it is needed
+
+`gpu.ensure` starts, stops, reads or waits for a GPU deployment you rent. It works with DeepInfra (credential **DeepInfra**, a deployment id) and RunPod (credential **RunPod**, a pod id). A model that is off when nobody needs it is on when a workflow does.
+
+```yaml
+- name: Wake the GPU
+  type: gpu.ensure
+  version: 1
+  params: {operation: ensureWarm, deployment: fkj843kjh8, waitFor: 15m}
+  credentials: {gpu: deepinfra-key, model: my-vllm}     # the model slot is the AI model credential that points at it
+```
+
+* **ensureWarm** (the default) takes a lease on the deployment and looks at `/models`
+  on the model credential's address. When it doesn't answer, the step starts the
+deployment. DeepInfra uses `POST /deploy/{id}/start`, and RunPod uses
+`POST /v2/pods/{id}/action` with `start`. Then it waits every 15 seconds until the model answers or `waitFor`
+  (20 minutes) passes. The wait is a suspension, so a cold start of five minutes holds
+  no worker. A run that gives up lets go of its lease.
+* **start**, **stop** and **status** do just that. `status` says `running`, `starting`,
+  `stopping` or `stopped`, the vendor's own word, and how many leases are open.
+* **release** gives the run's lease back. A lease that is never released lapses after
+  `leaseFor` (an hour).
+* **stop** goes through only when no run holds a lease on the deployment. The deployment also has to be unused for `idleFor` (10 minutes). Otherwise the step succeeds with
+  `stopped: false` and the reason, so a workflow never stops a GPU another is using.
+  `start` and `stop` each write an audit row (`gpu.start`, `gpu.stop`).
+
+`docs/examples/gpu-idle-stop.yaml` is a workflow on a schedule. It calls stop every ten
+minutes, which the leases make safe. Fallbacks and budgets work with it. Put a second
+model in `fallbacks`, and a lease-holding workflow covers the minutes a GPU is warming.
+
+### What the models cost
+
+Every call to a model (a chat, an agent turn, an embedding, a rerank) is a row of
+`ai_usage`. The row holds the project, workflow, run and step. It also holds the credential and model that answered, and the tokens the server reported. Prometheus gets
+`cascade_ai_tokens_total{project,model,direction}`. Put a price on the **AI model** credential, in dollars per million input and output tokens. Then the usage is also shown in dollars, and a credential with no price counts 0. The numbers are on Insights, under Model use. They are also in `GET /api/v1/ai-usage` (`get_ai_usage`),
+grouped by `model`, `project`, `workflow`, `credential` or `day`.
+
+A project can have budgets. Set them with `PUT /api/v1/projects/{project}/ai-budgets`
+(`set_ai_budgets`). Read them with `GET` (`list_ai_budgets`), which also shows what the
+period has used and when it resets. Each one is daily or monthly (UTC), in tokens or
+dollars, for the whole project or one credential:
+
+* A **soft** limit writes an `ai.budget.soft` audit row once a period. It also starts the budget's `alertWorkflow`. That is a workflow of the project that starts with **When another workflow runs this one**. It gets the budget and the use as its item.
+* A **hard** limit is checked before every call. `hardAction: stop` fails the step
+  with the reason. `park` makes a chat, an agent, a retrieval or an embedding step wait in the database. It carries on when the period resets.
+  A call already out is never cut off, and it is counted when it ends.
+
+### When the model is down
+
+`ai.chat` and `ai.agent` take `fallbacks`: more AI model credentials, in order.
+
+```yaml
+    fallbacks: [backup_gpu, hosted]
+  credentials:
+    model: my-model
+    "fallback:backup_gpu": second-vllm
+    "fallback:hosted": hosted-key
+```
+
+The first model may be unreachable, take too long, answer 429 or fail with a 5xx. Then the next one is asked the same thing. A refusal another model would only
+repeat stops the step, so a fallback never hides a mistake. That covers a 400, a
+prompt the model won't take and an address the egress policy closes. `ai.model` on the
+item names the model that answered. An agent can move to another model between
+turns, because its saved messages belong to no protocol. Embeddings have no
+fallback, because vectors from two models don't belong in one table.
 
 ## Run an agent
 
@@ -68,20 +181,67 @@ model wrote.
 
 Each tool is a workflow in the same project that starts with **When another
 workflow runs this one**. When the model asks for a tool, Cascade runs that
-workflow with the arguments the model gave as one item, waits for it, and hands
-its last output back to the model as the tool's result. A failed tool goes back
+workflow with the arguments the model gave as one item. It waits for the run and
+hands the last output back to the model as the tool's result. A failed tool goes back
 as an error the model can read and react to. A name the step never offered goes
-back the same way. This repeats until the model answers without asking for
-another tool, or `maxTurns` (1 to 50, default 10) is reached and the step stops.
+back the same way. This repeats until the model answers without asking for another tool. It also stops when `maxTurns` (1 to 50, default 10) is reached.
 
-Between turns the run waits in the database, not in a worker, so a tool that
-takes an hour costs nothing and a restart loses only the turn in flight. Each
-item is its own conversation, and the result is on the item under `ai`: `text`,
+Between turns the run waits in the database, not in a worker. A tool that
+takes an hour costs nothing, and a restart loses only the turn in flight. Each
+item is its own conversation. The result is on the item under `ai`: `text`,
 `turns`, `toolCalls` (the names, in order), `model` and `usage`.
 
 Because a tool is a workflow, it has the permissions of its own project and
-its own credentials, and shows up in the executions list like any other run.
+its own credentials. It also shows up in the executions list like any other run.
 Give an agent only the tools you would give a person on that shift.
+
+### A workflow tool that waits for a person
+
+A tool that sends, pays or writes can carry `approve: true`:
+
+```yaml
+    tools:
+      - name: send_quote
+        description: Emails the quote to the customer.
+        workflow: 0197b2a4-....
+        approve: true
+```
+
+The call parks the run in the database, and a person is asked. The question names
+the tool, the workflow and the exact arguments the model gave. A yes starts the workflow, while a no tells the model a person refused, with the comment. It uses the step's `approvalIdentity`, `approvers` and `approvalTimeout`. The approval page and audit rows match those of an MCP tool that waits. It adds an `agent.tool` row that says what was decided and by whom. The row names the arguments and never shows their values. Tools that need no
+approval run first in a turn. Each held call is put to a person one at a time. A restart while a question waits loses nothing.
+
+### Answer a person while the model is still writing
+
+A person waiting on a chat bubble or a voice reply can't wait for a whole answer.
+Set **Stream** on the agent and start the workflow from a webhook trigger whose
+**Answer** is `stream`. The request stays open, and the caller gets server-sent
+events as the run goes.
+
+| Event | What it carries |
+|---|---|
+| `start` | The execution's id. |
+| `turn` | A turn of the agent begins (`item`, `turn`). Throw away the text you hold for that turn, because a restart or a fallback sends it again. |
+| `text` | A piece of what the model is writing (`text`). |
+| `tool_start`, `tool_end` | A tool starts and finishes, whether it is another workflow or an MCP tool. It carries its arguments and what came back (`name`, `id`, `ok`, `result`). |
+| `approval` | A call is waiting for a person, with the page to answer at (`url`). The stream stays open while the run waits, up to the webhook's timeout. |
+| `done` | The run is over and its result is in `result`, as `whenDone` would answer. |
+| `error` | The run failed, with the reason. |
+| `timeout` | The webhook's timeout passed and the run is still going. It finishes anyway. |
+
+The model is read as an event stream. That works in the OpenAI protocol, which Ollama, vLLM and llama.cpp send too, and in Anthropic's. So the first words reach the caller while the
+model is still writing. The run is saved after each finished turn, as it always
+was, and nothing is saved per word. A restart in the middle of a turn goes on from the last finished turn. A tool that had finished isn't run again. Tool calls
+are still sub-workflows, so they are durable, and an approval still parks the run.
+
+The step writes the events to the database, and the webhook reads them from it, so
+they cross pods. In a split release the webhook pods hold the callers' requests. The workers run the turns, so a live chat never waits behind queued bulk runs.
+A caller that hangs up changes nothing about the run, which finishes with its
+record whole. A proxy in front has to pass the events through as they come. The answer
+carries `X-Accel-Buffering: no`, which nginx honours. A run's events go when
+the run does.
+
+Without the setting, an agent works as it always did.
 
 ### Tools on an MCP server
 
@@ -98,5 +258,160 @@ to the workflow tools:
     "mcp:plant": my-plant-server
 ```
 
-A server is a credential of the type **MCP server**. Its address and token are sealed in the credential vault. You choose which of its tools the agent may use. You choose which of them wait for a person's approval before they are called. Those approvals are the same ones an **Ask for approval** step makes, with the same page and record. Every call is a row in the audit log. The MCP page has all of it
-under "Cascade as an MCP client".
+A server is a credential of the type **MCP server**, so the credential vault seals its address and token. You choose which of its tools the agent may use. You also choose which of them wait for a person's approval before they are called. Those
+approvals are the same ones an **Ask for approval** step makes. They use the same
+page and record, and every call is a row in the audit log. The MCP page has all of
+it under "Cascade as an MCP client".
+
+## Search your own documents
+
+Four steps and a table make a private search over documents, with the model
+and the database both yours. Nothing here sends text anywhere the credentials
+don't name.
+
+```
+trigger -> doc.convert (Office files, scans) or file.pdfText (PDFs with text)
+        -> doc.chunk -> ai.embed -> ai.index          (put a document in)
+trigger -> ai.retrieve -> ai.chat / ai.agent           (ask a question)
+```
+
+**The table.** Every passage carries the groups that may read it. This is the
+layout the steps expect, with the column names the steps default to:
+
+```sql
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE chunks (
+  id            bigserial PRIMARY KEY,
+  source_id     text   NOT NULL,       -- which document
+  chunk_index   int    NOT NULL,       -- its place in it
+  content       text   NOT NULL,
+  title_path    text,                  -- "Manual > Reset"
+  embedding     vector(384) NOT NULL,  -- the length your embedding model makes
+  access_groups text[] NOT NULL,       -- who may read it
+  UNIQUE (source_id, chunk_index)
+);
+CREATE INDEX ON chunks USING hnsw (embedding vector_cosine_ops);
+CREATE INDEX ON chunks USING gin (access_groups);
+CREATE INDEX ON chunks USING gin (to_tsvector('simple', content));  -- for hybrid search
+```
+
+**Embed (`ai.embed`).** Sends each item's `input` to `/embeddings` on the model
+credential's server. Ollama, vLLM and llama.cpp serve it at the same base URL as
+the chat endpoint. The step sends batches of `batchSize` (default 64). It puts the
+vector on the item under `into` (default `embedding`) as `{embedding, model,
+dimensions, usage}`. Anthropic has no embeddings endpoint, so the step stops and says
+so. A text the model refuses stops the step with its item number. A long run parks
+its vectors in the database every few seconds. So a retry after a failure at the
+300th passage starts from the last request that worked.
+
+**Chunk (`doc.chunk`).** Cuts text or Markdown into passages by `heading`,
+`paragraph` or `size` (with `overlap`), and never inside a word. A cut lands on a blank line first. Then it tries the end of a sentence, a line and a space, in that order.
+Japanese and Chinese full stops count as the end of a sentence. A run with no break at all in `maxChars` characters, such as a long URL, is cut at a character.
+Each item has `sourceId`, `chunkIndex`, `text`, `titlePath` and `groups`. `groups` is
+required, because a passage no group may read could never be found.
+
+**Convert (`doc.convert`).** Sends an attachment to a docling-serve server and puts
+the Markdown on the item. The **Document conversion server** credential holds the
+server's URL, and an API key when it has one. It is for Word, Excel, PowerPoint,
+images and scans. A PDF with text can keep using `file.pdfText`.
+
+**Index (`ai.index`).** Upserts the passages by document and place, in one
+transaction. It also deletes the passages of those documents that the new version no
+longer has. So reading a changed document replaces its own passages and no
+one else's. All the passages of a document have to arrive in the same run.
+Each run writes one `ai.index` audit row (table and counts, never text).
+
+**Retrieve (`ai.retrieve`).** Embeds the question with the model credential, or takes a vector. It finds the `k` nearest passages in the table by `cosine`, `l2` or `inner` distance. It returns one item per passage, or one item with a list. Each carries
+`text`, `score` (higher is nearer), `source` and `metadata`.
+
+`groups` is required, and a step without it doesn't save. The step always filters
+on the passages' access groups column, in every query it makes. So a person
+never gets another group's passage, with full text search turned on too. A
+`groups` value that is missing when the step runs stops it instead of searching
+unfiltered. An empty list returns nothing. With `permission: session`, the step instead sets a session variable (`groupsSetting`) in the same read-only transaction. The table's own row-level security policy reads it. That needs a login
+that is not a superuser, because PostgreSQL doesn't apply policies to them.
+
+`hybrid: true` also ranks by the words of the question, using PostgreSQL full text
+search (`searchConfig` default `simple`). It merges the two lists by reciprocal
+rank, so a part number is found as well as a similar idea. A **reranker**
+credential reorders the nearest `candidates` passages and adds its own
+`rerankScore`. It is an AI model credential whose server answers `/rerank`, as vLLM
+does for a cross-encoder model. It changes the order and nothing else.
+
+A retrieval workflow (trigger, `ai.retrieve`, return) is an agent tool like any other. So an agent searches your documents with no new code.
+
+## Test a workflow before a change goes live
+
+A workflow that answers with a model changes when its prompt, its model or its
+tools change. The way to know it still does the job is to run it on cases with known answers. An eval does that. It runs the workflow
+once for every case in a dataset and scores each answer.
+
+### The dataset
+
+A dataset is JSON Lines kept with the workflow, one case a line:
+
+```
+{"name": "small refund", "input": {"amount": 10}, "checks": [{"type": "contains", "path": "ai.text", "value": "approved"}]}
+{"name": "large refund", "input": {"amount": 900}, "expected": {"route": "manager"}}
+```
+
+`input` is the item the workflow is run with. `expected`, when it is there, has
+to equal the whole answer item. `checks` hold what else the answer has to satisfy.
+Each one gets a pass or fail and a score from 0 to 1:
+
+| Check | What it asks |
+|---|---|
+| `exact` | The value at `path` equals `value`. |
+| `contains` | The text at `path` holds `value`, or the list holds it. |
+| `regex` | The text at `path` matches `pattern`. |
+| `schema` | The value at `path` fits the JSON Schema in `schema`. |
+| `toolCalls` | An agent's `toolCalls` hold the names in `tools` in that order, with other calls allowed between them. With `"strict": true` they hold exactly those. With no `path` it finds the agent's list. |
+| `judge` | A model grades the answer at `path` against `rubric` from 0 to 10, and the check passes at `min` (0 to 1, default 0.7) or more. |
+
+`path` is a dotted path into the answer item, like `ai.text` or `rows.0.name`.
+Empty is the whole item. A case's score is the mean of its checks and it passes when
+all of them do. A run's score is the mean of its cases. A case whose workflow fails
+counts as failed, with the reason.
+
+Keep a dataset with `PUT /api/v1/workflows/{workflow}/eval-dataset`
+(`set_eval_dataset`). Read it with `GET` (`get_eval_dataset`) and forget it with `DELETE` (`delete_eval_dataset`). A dataset that doesn't parse, or has a case with
+nothing to check, is refused with its line number. Up to 1,000 cases.
+
+### Run it
+
+**Evals: test a workflow** (`eval.run`) runs another workflow of the project, once per case. That workflow starts with **When another workflow runs this one**.
+The cases run as sub-workflows, `parallel` at a time (default 4, up to 32). They wait in the database like an agent's tools. So a long eval holds no worker, and a restart loses nothing. It takes one item. Its answer carries the run's `score`, `passed`, `failed` and `pass`, plus every case's checks. `pass` means the score reached `minScore` (default 0.8). `failBelow` stops the step when the score is short. The step takes the
+workflow's own dataset, or `cases` of its own.
+
+A `judge` check needs an AI model credential in the step's **judge** slot. Its
+calls are metered and budgeted like any other model call.
+
+`definition` runs a version that is not saved. The cases run it and the saved workflow
+stays as it is. The run is kept as a candidate for the version it would become.
+When that definition is saved, its score shows against the saved version.
+
+`POST /api/v1/workflows/{workflow}/evals` (`run_eval`) does the same without a
+workflow to hold the step. It runs the dataset, waits for the result and answers
+with it. It takes `dataset` for cases of its own and `definition` for a change to score before saving. It also takes `judge` for the credential, `parallel` and `timeoutSeconds`.
+
+### What each version scored
+
+Every run is kept against the version it tested, with its cases' checks and the execution that made each answer. List them newest first with `GET /api/v1/workflows/{workflow}/evals`
+(`list_eval_runs`). Open one with `GET /api/v1/evals/{run}` (`get_eval_run`).
+
+The versions list (`GET .../versions`) carries each version's newest score. The editor shows it beside the version while nothing is selected. An eval's executions are marked `eval` and are kept for as long as runs are.
+
+### The gate on a protected instance
+
+`PUT /api/v1/projects/{project}/eval-gate` (`set_eval_gate`) sets a minimum score for
+the project. `requireDataset` refuses a change to a workflow that has no dataset.
+On a protected instance, a Git pull then runs the dataset of every workflow it would
+change. It runs against the version the pull would save, before the pull saves it.
+A score under the gate refuses that workflow and reports the score and the cases that passed. The workflow stays as it was. A score at the gate or above takes it live, while the dataset comes with the workflow. A pull takes a changed `.eval.jsonl` first, so the cases that came with a change judge it. A protected instance does
+not edit datasets by hand, for the same reason it does not edit workflows.
+
+Datasets travel in Git beside their workflows, as `name--id.eval.jsonl` in the
+same folder. A push writes them and a pull takes them, with the same rules as the
+workflows. A change on one side is carried over. A change on both sides is reported
+and left alone unless `force` says which side wins. A dataset deleted in the
+repository is deleted here with `prune`.

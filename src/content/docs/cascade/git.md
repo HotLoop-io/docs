@@ -5,29 +5,28 @@ description: "Keep a project's workflows in a Git repository, name an instance d
 editUrl: false
 ---
 
-A project's workflows can live in a Git repository. You build on a development
-instance, push, and a production instance pulls the same workflows, so every
-change to what runs on the line has an author, a message and a commit you can
-review. A production instance can be protected, so its workflows change no
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop Cascade 1.9.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
+A project's workflows can live in a Git repository. You build on a development instance and push, and a production instance pulls the same workflows. So every change to what runs on the line has an author, a message and a commit you can review. A production instance can be protected, and then its workflows change no
 other way.
 
 ## Connect a project
 
-On the Projects screen, open a project and use its **Git** card: the repository
-address, the branch, a folder in the repository, and a login. Through the API
-it is `PUT /api/v1/projects/{project}/git`, and through MCP `connect_git`.
+On the Projects screen, open a project and use its **Git** card. It asks for the
+repository address, the branch, a folder in the repository, and a login. Through the
+API it is `PUT /api/v1/projects/{project}/git`, and through MCP `connect_git`.
 
 * The address is `https://`, with no login in it. HTTP works for a server on
   your own network. SSH addresses are refused.
-* The login is a credential of type **Git repository login**: a username and a
+* The login is a credential of type **Git repository login**. It holds a username and a
   token or password, sealed in the vault. A repository that needs no login takes
   none. The credential has to be in the project or shared into it.
 * The branch defaults to `main`, and a branch that doesn't exist yet is made by
   the first push. The folder is where the project's files go: empty is the top
   of the repository.
-* Every call goes through the egress policy, so a Git server on your plant
-  network has to be allowed by host name or address
-  (`HOTLOOP_CASCADE_EGRESS_ALLOW`).
+* Every call goes through the egress policy. A Git server on your plant network must be allowed by host name or address in `HOTLOOP_CASCADE_EGRESS_ALLOW`.
 
 Connecting a project to a different repository or folder forgets what was in
 step with the old one.
@@ -35,12 +34,14 @@ step with the old one.
 ## What is in the repository
 
 One file per workflow, in the folder: `oven-setpoint--0197b2a4-....yaml`, the
-workflow's name and its id. The file is the workflow as Cascade stores it. The
-id is what makes it the same workflow on every instance, so a workflow pulled
+workflow's name and its id. The file is the workflow as Cascade stores it. The id is what makes it the same workflow on every instance. So a workflow pulled
 into production keeps its id, and renaming it in the editor moves its file.
 Credentials never go in the repository, and neither do variables, runs or who
-is a member of the project: they differ between environments, and a workflow
+is a member of the project. They differ between environments, so a workflow
 refers to a credential by the slot it fills.
+
+A workflow's eval cases (`docs/AI.md`) travel beside it as `oven-setpoint--0197b2a4-....eval.jsonl`.
+A protected instance can hold a pull until a changed workflow's cases meet the project's eval gate.
 
 A hand written file works too. Name it `anything--<a new uuid>.yaml`, or just
 `<uuid>.yaml`, and the next pull makes it a workflow.
@@ -61,54 +62,45 @@ A hand written file works too. Name it `anything--<a new uuid>.yaml`, or just
 | deleted in the repository, deleted here | Gone on one side since the last sync. |
 
 **Push** (`POST .../git/push`, `git_push`) writes every workflow that isn't
-already in the repository, commits them as the person who pushed, with the
+already in the repository. It commits them as the person who pushed, with the
 message they gave, and pushes. A workflow deleted here has its file removed.
-Pushing again with nothing changed makes no commit. A workflow someone changed
-in the repository since the last sync is left alone and reported, because
-pushing it would erase their change: pull first, or push with `force` to make
-this instance win.
+Pushing again with nothing changed makes no commit. A workflow changed in the repository since the last sync is left alone and reported. Pushing it would erase that change. Pull first, or push with `force` to make this instance win.
 
 **Pull** (`POST .../git/pull`, `git_pull`) makes the project match the
 repository. New files become workflows, turned off until someone turns them on.
 Files that changed become new versions, in the workflow's history, with the
-version it replaced. Nothing is lost on the way: a workflow changed here and
-not pushed is kept, a conflict is reported and left alone unless `force` says
-the repository wins, and a workflow deleted in the repository is deleted here
-only when you pass `prune`. A new version of an active workflow that wouldn't
-run is refused and reported instead of being put in place.
+version it replaced. Nothing is lost on the way. A workflow changed here and
+not pushed is kept. A conflict is reported and left alone unless `force` says
+the repository wins. A workflow deleted in the repository is deleted here
+only when you pass `prune`. A new version of an active workflow that would not
+run is refused and reported, not put in place.
 
-Each answer lists every workflow with what was done to it: created, updated,
-deleted, pushed, removed, kept, or refused with the reason.
+Each answer lists every workflow with what was done to it. The answer is created,
+updated, deleted, pushed, removed, kept, or refused with the reason.
 
 Pushing and pulling need to edit workflows in the project (pulling needs to
-create them, and `prune` to delete them). Status needs to read them.
-Connecting and disconnecting need `project.update`. The audit log records
+create them, and `prune` to delete them). Status needs to read them, and connecting and disconnecting need `project.update`. The audit log records
 `git.connected`, `git.pushed`, `git.pulled` and `git.disconnected`.
 
 ## Environments
 
-An instance has a name for what it is, like `development` or `production`,
-shown in a badge at the top of every screen. Set it on the Settings page, or
-with `HOTLOOP_CASCADE_ENVIRONMENT` (the chart's `environment` value), which
+An instance has a name for what it is, like `development` or `production`. A badge
+at the top of every screen shows it. Set it on the Settings page, or with
+`HOTLOOP_CASCADE_ENVIRONMENT` (the chart's `environment` value). The variable
 wins and can't be changed from the editor.
 
 The way to run environments is one repository and one branch per promotion
-path: the development instance pushes to a branch, the change is reviewed and
-merged in Git by whatever process you already have, and the production instance
-pulls the branch it follows. Different environments have their own credentials,
+path. The development instance pushes to a branch. Your existing process reviews and
+merges the change in Git, and the production instance pulls the branch it follows. Different environments have their own credentials,
 variables and projects, because those are not in the repository.
 
 ## Protected instances
 
-A protected instance refuses to have its workflows changed by hand. Creating,
-saving, restoring and deleting a workflow are refused in the editor, the API
-and MCP, with a message that says why, and the editor stops offering them. The
+A protected instance refuses to have its workflows changed by hand. The editor, the API and MCP refuse to create, save, restore or delete a workflow, and the message says why. The editor stops offering these actions. The
 instance still pulls from Git, because that is how its workflows change, and it
-does not push to it. Everything that differs between environments stays open:
-credentials, variables, running workflows and reading runs, and turning a
-workflow on or off.
+does not push to it. Everything that differs between environments stays open. That covers credentials,
+variables, running workflows, reading runs, and turning a workflow on or off.
 
-Turn it on from the Settings page (an owner or admin), or set
-`HOTLOOP_CASCADE_PROTECTED=true` (the chart's `protected` value). The
+An owner or admin turns it on from the Settings page. Or set `HOTLOOP_CASCADE_PROTECTED=true`, which is the chart's `protected` value. The
 deployment's value is the instance's own: no setting, route or tool can turn it
 off.

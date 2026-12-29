@@ -26,8 +26,8 @@
     },
     "cascade": {
       "slug": "HotLoop-io/hotloop-cascade",
-      "ref": "v1.9.5",
-      "sha": "9f229434b10d618ac6302b0f0746e849902cf288",
+      "ref": "hldocs2-ref",
+      "sha": "72bad58445c8ddaccac8ff07c3b4b2bfad7500a9",
       "release": {
         "tag": "v1.9.5",
         "version": "1.9.5",
@@ -88,8 +88,8 @@
     }
   ],
   "codesys": {
-    "version": "0.3.10",
-    "needsCore": "4.24.0",
+    "version": "0.3.15",
+    "needsCore": "4.28.0",
     "chartRepo": "https://hotloop.io/hotloop-codesys/"
   },
   "pages": [
@@ -552,7 +552,7 @@
       "label": null,
       "status": "released",
       "repo": "hotloop",
-      "source": "docs/EDGE-RELAY.md",
+      "source": "docs/RELAY.md",
       "release": false
     },
     {
@@ -1023,7 +1023,7 @@
       "group": "Use it",
       "title": "AI steps",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "cascade",
       "source": "docs/AI.md",
       "release": false
@@ -1045,7 +1045,7 @@
       "group": "Governance",
       "title": "Git, environments and protected instances",
       "label": null,
-      "status": "released",
+      "status": "changed",
       "repo": "cascade",
       "source": "docs/GIT.md",
       "release": false
