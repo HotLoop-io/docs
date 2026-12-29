@@ -15,7 +15,7 @@ what the person behind its key can do and nothing past that. There is no read
 only mode to find your way round, because a server an agent can look at and not
 touch is a status page, and you already have one of those.
 
-92 tools, and every one of them is a route of the REST API. A call doesn't go
+106 tools, and every one of them is a route of the REST API. A call doesn't go
 beside the route, it goes through it: the route's own handler checks the
 permission, validates the body, makes the change and writes the audit row. Nothing
 was copied into the MCP server to drift, and nothing was left out of it to skip.
@@ -168,6 +168,20 @@ gives any tool's schema, so the first call is right.
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | read |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | read |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | read |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | read |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | write |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | read |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | write |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | read |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | write |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | write |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | read |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | write |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | read |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | read |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | write |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | write |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -236,7 +250,7 @@ what a leaked key's holder should be able to do first.
 
 An agent step can call tools on outside MCP servers. Those are a historian's, a CMMS's, a vendor's, or one your own team runs. It ships on, with nothing to switch. The step is `ai.agent`, "AI: run an agent". Its tools are now two kinds side by side. One is other workflows in the same project, as before. The other is the tools of the MCP servers you add to it.
 
-It speaks streamable HTTP, and the older HTTP+SSE for servers that haven't moved over. It uses the protocol versions Cascade's own server speaks. The client offers the newest, 2026-07-28. It settles on the newest the server also has, down to 2024-11-05. The handshake and every call run over TLS. The client uses ML-KEM-1024 with P-384 for its post-quantum key exchange. It falls back to classical only for a server that does not have it.
+It speaks streamable HTTP, and the older HTTP+SSE for servers that haven't moved over. It uses the protocol versions Cascade's own server speaks. The client offers the newest, 2026-07-28. It settles on the newest the server also has, down to 2024-11-05. The handshake and every call run over TLS. The client prefers the strongest post-quantum key exchange, ML-KEM-1024 with P-384. It falls back to classical only for a server that does not offer it.
 
 ### A server is a credential
 

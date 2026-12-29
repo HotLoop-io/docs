@@ -9,7 +9,7 @@ description: "Το Cascade έχει διακομιστή MCP που διαβάζ
 
 Το Cascade έχει διακομιστή MCP, και διαβάζει και γράφει. Παραδίδεται ενεργοποιημένος, στο `/mcp`, στην ίδια διεύθυνση με το API και τον επεξεργαστή, και ένας πράκτορας που συνδέεται σε αυτόν μπορεί να κάνει ό,τι μπορεί το άτομο πίσω από το κλειδί του και τίποτα παραπάνω. Δεν υπάρχει λειτουργία μόνο ανάγνωσης να παρακάμψετε, γιατί ένας διακομιστής που ένας πράκτορας μπορεί να κοιτάζει και να μην αγγίζει είναι σελίδα κατάστασης, και έχετε ήδη μία.
 
-92 εργαλεία, και καθένα είναι διαδρομή του REST API. Μια κλήση δεν πηγαίνει δίπλα στη διαδρομή, περνά μέσα από αυτήν: ο χειριστής της ίδιας της διαδρομής ελέγχει την άδεια, επικυρώνει το σώμα, κάνει την αλλαγή και γράφει τη γραμμή ελέγχου. Τίποτα δεν αντιγράφηκε στον διακομιστή MCP ώστε να αποκλίνει, και τίποτα δεν έμεινε έξω ώστε να παρακαμφθεί.
+106 εργαλεία, και καθένα είναι διαδρομή του REST API. Μια κλήση δεν πηγαίνει δίπλα στη διαδρομή, περνά μέσα από αυτήν: ο χειριστής της ίδιας της διαδρομής ελέγχει την άδεια, επικυρώνει το σώμα, κάνει την αλλαγή και γράφει τη γραμμή ελέγχου. Τίποτα δεν αντιγράφηκε στον διακομιστή MCP ώστε να αποκλίνει, και τίποτα δεν έμεινε έξω ώστε να παρακαμφθεί.
 
 Τι σημαίνει αυτό για εσάς: αν μια ροή εργασίας, ένα διαπιστευτήριο, ένα έργο ή ένας χρήστης είναι κάτι που μπορείτε να αλλάξετε από τον επεξεργαστή, ένας πράκτορας με το κλειδί σας μπορεί να το αλλάξει κι αυτός, με τα όρια του ρόλου σας, και το αρχείο ελέγχου λέει ότι ήταν πράκτορας και ποιος.
 
@@ -132,6 +132,20 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | ανάγνωση |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | ανάγνωση |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | ανάγνωση |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | ανάγνωση |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | εγγραφή |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | ανάγνωση |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | εγγραφή |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | ανάγνωση |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | εγγραφή |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | εγγραφή |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | ανάγνωση |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | εγγραφή |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | ανάγνωση |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | ανάγνωση |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | εγγραφή |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | εγγραφή |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 Ένα βήμα πράκτορα μπορεί να καλεί εργαλεία σε εξωτερικούς διακομιστές MCP. Μπορεί να είναι ενός ιστορικού, ενός CMMS, ενός προμηθευτή ή ενός που τρέχει η δική σας ομάδα. Έρχεται ενεργό, χωρίς τίποτα να ανάψει. Το βήμα είναι το `ai.agent`, «AI: run an agent». Τα εργαλεία του είναι πλέον δύο ειδών δίπλα δίπλα. Το ένα είναι άλλες ροές εργασίας του ίδιου έργου, όπως πριν. Τα άλλα είναι τα εργαλεία των διακομιστών MCP που του προσθέτετε.
 
-Μιλά HTTP με ροή, και το παλαιότερο HTTP+SSE για διακομιστές που δεν έχουν μεταβεί. Χρησιμοποιεί τις εκδόσεις πρωτοκόλλου που μιλά ο ίδιος ο διακομιστής του Cascade. Ο πελάτης προσφέρει τη νεότερη, 2026-07-28. Καταλήγει στη νεότερη που έχει και ο διακομιστής, έως 2024-11-05. Η χειραψία και κάθε κλήση τρέχουν πάνω από TLS. Ο πελάτης χρησιμοποιεί ML-KEM-1024 με P-384 για τη μετακβαντική ανταλλαγή κλειδιών. Επιστρέφει στην κλασική μόνο για διακομιστή που δεν την έχει.
+Μιλά streamable HTTP, και το παλαιότερο HTTP+SSE για διακομιστές που δεν έχουν περάσει ακόμη. Χρησιμοποιεί τις εκδόσεις πρωτοκόλλου που μιλά ο ίδιος ο διακομιστής του Cascade. Ο πελάτης προσφέρει τη νεότερη, 2026-07-28. Καταλήγει στη νεότερη που έχει και ο διακομιστής, μέχρι το 2024-11-05. Η χειραψία και κάθε κλήση τρέχουν πάνω από TLS. Ο πελάτης προτιμά την ισχυρότερη μετακβαντική ανταλλαγή κλειδιών, ML-KEM-1024 με P-384. Πέφτει στην κλασική μόνο για διακομιστή που δεν την προσφέρει.
 
 ### Ένας διακομιστής είναι διαπιστευτήριο
 
