@@ -17,7 +17,7 @@ Các cơ sở dữ liệu HotLoop ghi vào:
 | Microsoft SQL Server | SQL Server 2025 CU9 | [bên dưới](#microsoft-sql-server) |
 | InfluxDB 2 và 3 | InfluxDB 2.9.1 và InfluxDB 3 Core 3.12.0 | [bên dưới](#influxdb-2-và-3) |
 | MySQL và MariaDB | MySQL 26.7.0 và MariaDB 13.0.2 | [bên dưới](#mysql-và-mariadb) |
-| Kafka API (luồng sự kiện) | Apache Kafka 4.4.0 và Redpanda 26.2.6 | [bên dưới](#kafka-api-luồng-sự-kiện) |
+| Kafka API (luồng sự kiện) | Apache Kafka 4.4.0 và Redpanda 26.2.6; TLS hai chiều, Kerberos, OAuth và các registry Avro, JSON Schema và Protobuf trên Apache Kafka 4.4.0 | [bên dưới](#kafka-api-luồng-sự-kiện) |
 | Amazon S3 và các kho tương thích S3 | Garage 2.4.1 (ký trong một vùng riêng); bản thân Amazon S3 là bước tiếp theo | [bên dưới](#amazon-s3-và-các-kho-tương-thích-s3) |
 | Azure Event Hubs và Microsoft Fabric Eventstream | Apache Kafka 4.4.0 với cách đăng nhập của các dịch vụ; bản thân các dịch vụ Azure là bước tiếp theo | [bên dưới](#azure-event-hubs-và-microsoft-fabric) |
 
@@ -209,7 +209,50 @@ Không phải cơ sở dữ liệu: là một luồng. Mọi số đo historian 
 - HotLoop tạo các topic nếu chưa có, với số partition và bản sao mặc định của chính broker. Tài khoản không tạo được chúng là một đích ngừng kèm lý do của broker, nên hãy tạo trước nếu tài khoản của bạn không làm được.
 - `options.sasl` là `scram-sha-512`, `scram-sha-256` hoặc `plain`, cùng `username` và `password`. PLAIN gửi mật khẩu nguyên dạng, nên HotLoop từ chối nếu không có `useTls`. Tài khoản broker từ chối là **ngừng**, với "the broker refused the login" trong trạng thái, không bao giờ là "từ chối số đo".
 - `useTls` kiểm tra chứng chỉ của broker. Nếu nó do CA của chính bạn ký, hãy đặt CA vào `options.caCert` dạng PEM. `insecureSkipVerify` mã hóa mà không kiểm tra.
-- Chứng chỉ máy khách (mutual TLS), Kerberos và đăng nhập OAuth không được hỗ trợ.
+- TLS hai chiều, Kerberos, OAuth và schema registry được thiết lập theo cùng cách, trong các phần ngay bên dưới.
+
+### Đăng nhập
+
+Mọi thứ trong danh sách này nằm trên cùng biểu mẫu với phần còn lại (Cài đặt, Đích của bộ lưu lịch sử) và trong cùng phần thân API. Các bí mật được ghi vào và không bao giờ đọc ngược lại: API cho biết cái nào đã được lưu (`secretsSet`), và một bí mật bị bỏ qua trong một lần cập nhật sẽ giữ nguyên, trong khi `""` xóa nó. Chúng được niêm phong bằng khóa trong `HOTLOOP_SECRET_KEY_FILE`, giống như mật khẩu.
+
+**TLS hai chiều.** Dành cho một broker yêu cầu chứng chỉ từ mọi máy khách (`ssl.client.auth=required`). Đặt chứng chỉ máy khách, và mọi chuỗi phía sau nó, vào `options.clientCert` dưới dạng PEM và khóa của nó vào `secrets.clientKey`. Nó hoạt động có hoặc không có đăng nhập SASL bên trên, và cần `useTls`. Một broker muốn chứng chỉ mà không nhận được sẽ **down**, kèm chính lời của broker (`tls: certificate required`).
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
+ "options":{"caCert":"-----BEGIN CERTIFICATE-----...","clientCert":"-----BEGIN CERTIFICATE-----..."},
+ "secrets":{"clientKey":"-----BEGIN PRIVATE KEY-----..."}}
+```
+
+**Kerberos (SASL/GSSAPI).** `options.sasl` là `gssapi`. `username` là principal, `user` hoặc `user@REALM`. Đặt realm trong `options.kerberosRealm` (hoặc viết nó trong principal) và KDC trong `options.kerberosKdc`, `host` hoặc `host:port` (88 nếu không chỉ định), và HotLoop ghi `krb5.conf`; hoặc dán nguyên một `krb5.conf` của riêng bạn vào `options.kerberosConfig`, cái này được ưu tiên. Tên dịch vụ của broker là `kafka` trừ khi `options.kerberosService` nói khác, và vé mà HotLoop xin là `service/broker-host`, với host đúng như broker công bố. Đăng nhập bằng `password`, hoặc bằng keytab trong `secrets.keytab` (tệp keytab, base64). Nó hoạt động qua TLS (`SASL_SSL`) và không có (`SASL_PLAINTEXT`). Một KDC từ chối principal làm đích **down**, kèm lý do của KDC.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9093","username":"hotloop","useTls":true,
+ "options":{"sasl":"gssapi","kerberosRealm":"PLANT.EXAMPLE","kerberosKdc":"kdc.plant.local"},
+ "secrets":{"keytab":"BQIAAAA..."}}
+```
+
+**OAuth (SASL/OAUTHBEARER).** `options.sasl` là `oauthbearer`. HotLoop là một client của nhà cung cấp danh tính của bạn (Keycloak, Entra ID, Okta, bất cứ thứ gì có client credentials grant): `username` là client id, `options.oauthTokenUrl` là điểm cuối token, `secrets.oauthSecret` là bí mật của client và `options.oauthScope` là một phạm vi tùy chọn. HotLoop lấy một token khi một kết nối đăng nhập và giữ nó cho đến khi sắp hết hạn. Nó cần `useTls`, vì một bearer token có giá trị như mật khẩu đối với ai đọc được nó. Một bí mật mà nhà cung cấp danh tính từ chối làm đích **down** kèm câu trả lời của nó; một token mà broker không chấp nhận là việc của broker.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
+ "options":{"sasl":"oauthbearer","oauthTokenUrl":"https://idp.plant.local/realms/plant/protocol/openid-connect/token"},
+ "secrets":{"oauthSecret":"..."}}
+```
+
+### Ghi qua một schema registry
+
+Đặt `options.registryUrl` và các bản ghi mang schema của chúng theo số, như cách các bộ tuần tự hóa của Confluent ghi, nên chính các consumer của Confluent, ksqlDB, Flink, Spark và kcat đọc chúng mà không cần mã của chúng tôi. Nó hoạt động với mọi registry nói API REST của Confluent: Confluent Schema Registry, Apicurio Registry (địa chỉ `/apis/ccompat/v7` của nó), Karapace, registry của Redpanda.
+
+- `options.registryFormat` là `avro` (mặc định khi đã có URL registry), `json` (JSON Schema) hoặc `protobuf`.
+- `options.registryUser` và `secrets.registryPassword` là đăng nhập cơ bản của registry, khi nó có.
+- HotLoop đăng ký các schema của nó dưới `<topic>-value` (tên subject mặc định của registry) mỗi lần đích kết nối. Đăng ký những gì registry đã có thì không làm gì cả. Nếu subject chứa một schema mà schema này không tương thích, đích sẽ **down** kèm lời của registry, thay vì ghi các bản ghi mà không ai đọc được.
+- Với `https`, `caCert` và `insecureSkipVerify` của đích cũng áp dụng cho registry.
+
+Giá trị của mỗi bản ghi là định dạng truyền: byte `0`, id schema 4 byte từ registry (big endian), với Protobuf là chỉ mục thông điệp `0`, rồi đến phần tải: Avro nhị phân, Protobuf hoặc, với JSON Schema, cùng JSON như ở trên. Khóa vẫn là `deviceId/tag`. `content-type` ghi `application/avro`, `application/x-protobuf` hoặc `application/json`.
+
+Các schema nói điều giống như JSON, từng trường một. Một giá trị đọc gồm `ts` (`timestamp-micros` trong Avro, `ts_micros` trong Protobuf, một chuỗi ngày giờ trong JSON Schema), `deviceId`, `tag`, `value` (nullable), `text` (nullable), `nonFinite`, `quality` và `unit`; một sự kiện gồm `at`, `severity`, `category`, `subject`, `actor`, `message` và `detail`, là JSON mà dòng đó mang dưới dạng văn bản trong Avro và Protobuf. Một trường chỉ được thêm vào, kèm giá trị mặc định, nên một registry đặt ở chế độ tương thích ngược vẫn tiếp tục nhận chúng.
+
+Avro là bộ mã hóa riêng của HotLoop trên nền [hamba/avro](https://github.com/hamba/avro) (MIT); Protobuf được ghi bằng cách mã hóa truyền của thư viện protobuf của Go.
 
 **Những gì vào topic số đo.** Mỗi số đo là một đối tượng JSON, với khóa `deviceId/tag` để các số đo của một tag giữ đúng thứ tự trên một partition:
 
@@ -275,7 +318,7 @@ Khóa sai khiến đích bị ngừng. Bí mật sai, vùng sai và bucket khôn
 
 **Đã xác minh:** toàn bộ hợp đồng của đích (mất kết nối, khởi động lại, kho treo, lưu giữ), các từ chối đăng nhập và vùng, và mọi đối tượng được đọc lại. Bằng chứng là Garage 2.4.1. Bộ ký được kiểm tra trên hai ví dụ trong tài liệu của Amazon. **Tiếp theo:** cùng hợp đồng đó chạy trên chính Amazon S3.
 
-HotLoop nói Kafka API qua [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), được ghi nhận trong `NOTICE`. Nó làm tệp nhị phân nặng thêm khoảng 5 MiB.
+HotLoop nói API Kafka qua [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), với gói Kerberos của nó trên [gokrb5](https://github.com/jcmturner/gokrb5) (giấy phép cho phép rộng rãi) và golang.org/x/oauth2 (BSD-3-Clause) cho token OAuth, tất cả được ghi nhận trong `NOTICE`. Nó làm tệp nhị phân tăng thêm khoảng 5 MiB.
 
 ## Cách kiểm thử
 

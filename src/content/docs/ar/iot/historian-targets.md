@@ -17,7 +17,7 @@ description: "اكتب كل قراءة يحتفظ بها HotLoop أيضًا في
 | Microsoft SQL Server | SQL Server 2025 CU9 | [أدناه](#microsoft-sql-server) |
 | InfluxDB 2 و3 | InfluxDB 2.9.1 وInfluxDB 3 Core 3.12.0 | [أدناه](#influxdb-2-و3) |
 | MySQL وMariaDB | MySQL 26.7.0 وMariaDB 13.0.2 | [أدناه](#mysql-وmariadb) |
-| واجهة Kafka API (تدفق الأحداث) | Apache Kafka 4.4.0 وRedpanda 26.2.6 | [أدناه](#واجهة-kafka-api-تدفق-الأحداث) |
+| Kafka API (تدفق الأحداث) | Apache Kafka 4.4.0 وRedpanda 26.2.6؛ وTLS المتبادل وKerberos وOAuth وسجلات Avro وJSON Schema وProtobuf على Apache Kafka 4.4.0 | [أدناه](#واجهة-kafka-api-تدفق-الأحداث) |
 | Amazon S3 والمخازن المتوافقة مع S3 | Garage 2.4.1 (موقَّع في منطقة خاصة به)؛ وAmazon S3 نفسه هو التالي | [أدناه](#amazon-s3-والمخازن-المتوافقة-مع-s3) |
 | Azure Event Hubs وMicrosoft Fabric Eventstream | Apache Kafka 4.4.0 مع تسجيل الدخول الخاص بالخدمتين؛ وخدمات Azure نفسها هي التالية | [أدناه](#azure-event-hubs-وmicrosoft-fabric) |
 
@@ -209,7 +209,50 @@ CREATE TABLE hotloop_history (
 - ينشئ HotLoop الـ topics إن لم تكن موجودة، بالأقسام والنسخ المتماثلة الافتراضية للوسيط نفسه. وحساب الدخول الذي لا يستطيع إنشاءها وجهة متوقفة مع سبب الوسيط، فأنشئها أولًا إن كان حسابك لا يستطيع.
 - `options.sasl` هو `scram-sha-512` أو `scram-sha-256` أو `plain`، مع `username` و`password`. يرسل PLAIN كلمة المرور كما هي، ولذلك يرفضه HotLoop بدون `useTls`. وحساب الدخول الذي يرفضه الوسيط **متوقف**، مع "the broker refused the login" في الحالة، وليس "يرفض القراءات" أبدًا.
 - يتحقق `useTls` من شهادة الوسيط. فإذا وقّعتها جهة إصدار الشهادات CA الخاصة بك، فضع الـ CA في `options.caCert` بصيغة PEM. ويشفّر `insecureSkipVerify` دون التحقق.
-- شهادات العميل (TLS المتبادل) وKerberos وتسجيلات دخول OAuth غير مدعومة.
+- يُضبط TLS المتبادل وKerberos وOAuth وسجل المخططات بالطريقة نفسها، في الأقسام التالية مباشرة.
+
+### تسجيل الدخول
+
+كل ما في هذه القائمة موجود في النموذج نفسه مع بقية الإعدادات (الإعدادات، وجهات المؤرشف) وفي جسم API نفسه. تُكتب الأسرار ولا تُقرأ أبدًا: تذكر API أيّها محفوظ (`secretsSet`)، والسر الذي يُحذف في تحديث يبقى كما هو، بينما تمسحه القيمة `""`. وتُختم بالمفتاح الموجود في `HOTLOOP_SECRET_KEY_FILE`، مثل كلمة المرور.
+
+**TLS المتبادل.** لوسيط يطلب شهادة من كل عميل (`ssl.client.auth=required`). ضع شهادة العميل وأي سلسلة خلفها في `options.clientCert` بصيغة PEM ومفتاحها في `secrets.clientKey`. وهو يعمل مع تسجيل دخول SASL فوقه أو من دونه، ويحتاج إلى `useTls`. والوسيط الذي يريد شهادة ولا يحصل عليها يصبح **down**، مع كلمات الوسيط نفسه (`tls: certificate required`).
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
+ "options":{"caCert":"-----BEGIN CERTIFICATE-----...","clientCert":"-----BEGIN CERTIFICATE-----..."},
+ "secrets":{"clientKey":"-----BEGIN PRIVATE KEY-----..."}}
+```
+
+**Kerberos (SASL/GSSAPI).** `options.sasl` هو `gssapi`. `username` هو الـ principal، `user` أو `user@REALM`. أعطِ الـ realm في `options.kerberosRealm` (أو اكتبه في الـ principal) والـ KDC في `options.kerberosKdc`، `host` أو `host:port` (88 إن لم يُذكر)، ويكتب HotLoop الملف `krb5.conf`؛ أو الصق `krb5.conf` كاملًا من عندك في `options.kerberosConfig`، وهو ما له الأولوية. اسم خدمة الوسيط هو `kafka` ما لم يقل `options.kerberosService` غير ذلك، والتذكرة التي يطلبها HotLoop هي `service/broker-host`، والمضيف تمامًا كما يعلنه الوسيط. سجّل الدخول بـ `password` أو بـ keytab في `secrets.keytab` (ملف keytab بترميز base64). وهو يعمل عبر TLS (`SASL_SSL`) ودونه (`SASL_PLAINTEXT`). والـ KDC الذي يرفض الـ principal يجعل الوجهة **down** مع سبب الـ KDC.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9093","username":"hotloop","useTls":true,
+ "options":{"sasl":"gssapi","kerberosRealm":"PLANT.EXAMPLE","kerberosKdc":"kdc.plant.local"},
+ "secrets":{"keytab":"BQIAAAA..."}}
+```
+
+**OAuth (SASL/OAUTHBEARER).** `options.sasl` هو `oauthbearer`. HotLoop عميل لمزوّد الهوية لديك (Keycloak أو Entra ID أو Okta أو أي نظام فيه منح بيانات اعتماد العميل): `username` هو معرّف العميل، و`options.oauthTokenUrl` نقطة نهاية الرمز، و`secrets.oauthSecret` سر العميل، و`options.oauthScope` نطاق اختياري. يأخذ HotLoop رمزًا عند تسجيل دخول الاتصال ويحتفظ به حتى يوشك على الانتهاء. ويحتاج إلى `useTls`، لأن رمز الحامل يعادل كلمة مرور لمن يقرؤه. والسر الذي يرفضه مزوّد الهوية يجعل الوجهة **down** مع ردّه؛ والرمز الذي لا يقبله الوسيط شأن الوسيط.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
+ "options":{"sasl":"oauthbearer","oauthTokenUrl":"https://idp.plant.local/realms/plant/protocol/openid-connect/token"},
+ "secrets":{"oauthSecret":"..."}}
+```
+
+### الكتابة عبر سجل المخططات
+
+حدّد `options.registryUrl` فتحمل السجلات مخططها برقمه، كما تكتبها مسلسِلات Confluent، فيقرؤها مستهلكو Confluent أنفسهم وksqlDB وFlink وSpark وkcat دون أي شيفرة منا. وهو يعمل مع أي سجل يتحدث واجهة REST الخاصة بـ Confluent: Confluent Schema Registry وApicurio Registry (عنوانه `/apis/ccompat/v7`) وKarapace وسجل Redpanda.
+
+- `options.registryFormat` هو `avro` (الافتراضي متى وُجد عنوان URL للسجل) أو `json` (JSON Schema) أو `protobuf`.
+- `options.registryUser` و`secrets.registryPassword` هما تسجيل الدخول الأساسي للسجل، إن كان له.
+- يسجّل HotLoop مخططاته تحت `<topic>-value` (تسمية الموضوع الافتراضية في السجل) في كل مرة تتصل فيها الوجهة. وتسجيل ما يحتويه السجل أصلًا لا يفعل شيئًا. وإذا كان الموضوع يحتوي مخططًا لا يتوافق معه هذا المخطط، تصبح الوجهة **down** مع كلمات السجل، بدلًا من كتابة سجلات لا يستطيع أحد قراءتها.
+- مع `https` تنطبق `caCert` و`insecureSkipVerify` الخاصتان بالوجهة على السجل أيضًا.
+
+قيمة كل سجل هي صيغة السلك: البايت `0`، ثم معرّف المخطط ذو 4 بايتات من السجل (big endian)، وفي Protobuf فهرس الرسالة `0`، ثم الحمولة: Avro ثنائي أو Protobuf أو، في JSON Schema، JSON نفسه الوارد أعلاه. ويبقى المفتاح `deviceId/tag`. ويذكر `content-type` القيمة `application/avro` أو `application/x-protobuf` أو `application/json`.
+
+تقول المخططات الشيء نفسه الذي يقوله JSON، حقلًا بحقل. القراءة هي `ts` (`timestamp-micros` في Avro، و`ts_micros` في Protobuf، وسلسلة تاريخ ووقت في JSON Schema) و`deviceId` و`tag` و`value` (يقبل القيمة الفارغة) و`text` (يقبل الفارغة) و`nonFinite` و`quality` و`unit`؛ والحدث هو `at` و`severity` و`category` و`subject` و`actor` و`message` و`detail`، وهو JSON الذي كان السطر يحمله نصًّا في Avro وProtobuf. ولا يُضاف الحقل إلا مع قيمة افتراضية، فيواصل السجل المضبوط على التوافق مع الإصدارات السابقة قبولها.
+
+Avro هو مرمّز HotLoop الخاص فوق [hamba/avro](https://github.com/hamba/avro) (MIT)؛ ويُكتب Protobuf بترميز السلك في مكتبة protobuf الخاصة بـ Go.
 
 **ما يصل إلى topic القراءات.** كائن JSON لكل قراءة، بالمفتاح `deviceId/tag` ليبقى ترتيب قراءات الوسم الواحد في قسم واحد:
 
@@ -275,7 +318,7 @@ CREATE TABLE hotloop_history (
 
 **تم التحقق:** من كامل عقد الوجهة (الانقطاع وإعادة التشغيل والمخزن العالق والاحتفاظ) ورفض تسجيل الدخول والمنطقة وكل كائن قُرئ مرة أخرى. والدليل هو Garage 2.4.1. ويُفحص المُوقِّع على مثالين من توثيق Amazon. **التالي:** تشغيل العقد نفسه على Amazon S3 نفسه.
 
-يتكلم HotLoop واجهة Kafka API عبر [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause)، المذكور في `NOTICE`. وقد زاد الملف التنفيذي نحو 5 MiB.
+يتحدث HotLoop واجهة Kafka عبر [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause)، مع حزمة Kerberos فيها فوق [gokrb5](https://github.com/jcmturner/gokrb5) (برخصة متساهلة) وgolang.org/x/oauth2 (BSD-3-Clause) لرمز OAuth، وكلها مذكورة في `NOTICE`. وقد زادت حجم الملف التنفيذي نحو 5 MiB.
 
 ## كيف يُختبر
 

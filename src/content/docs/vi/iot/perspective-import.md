@@ -71,7 +71,7 @@ Việc nhập đọc những gì chốt chặn của mỗi bộ xử lý yêu c�
 * Script của gateway (thư viện dự án): một bộ xử lý gọi một script sẽ được liệt kê.
 * Cửa sổ Vision và tag máy khách.
 * Pipeline báo động và hồ sơ thông báo: HotLoop có quản lý báo động và thông báo riêng, thiết lập trên các màn hình của chúng.
-* Lịch sử tag: historian của HotLoop bắt đầu từ ngày nó chạy.
+* Lịch sử thẻ: đưa nó sang bằng [việc nhập lịch sử](/vi/iot/api/), từ bộ lưu lịch sử SQL của Ignition hoặc từ một bản xuất của nó.
 
 ## Giới hạn
 

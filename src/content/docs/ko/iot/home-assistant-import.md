@@ -10,12 +10,28 @@ description: "백업을 올리고, 계획을 읽고, 확인하세요. 자동화,
 ## 진행 방법
 
 1. Home Assistant에서 백업(설정, 시스템, 백업)을 만들고 `.tar`를 내려받습니다. 비밀번호가 있는 백업도 괜찮습니다. 비밀번호를 가까이 두세요.
-2. 연결할 대상이 있도록 먼저 장치를 HotLoop으로 향하게 합니다. MQTT 장치는 HotLoop의 브로커로 보냅니다([MQTT 검색](/ko/iot/mqtt-discovery/)). Shelly와 카메라는 주소로 추가합니다([Shelly 장치](/ko/iot/shelly/), [ONVIF 카메라](/ko/iot/onvif/)).
+2. 먼저 할 일은 없습니다. 백업에는 Home Assistant가 장치에 어떻게 연결했는지가 들어 있고, 가져오기는 같은 연결을 만듭니다(아래 "Home Assistant가 연결되어 있던 장치" 참고). 브리지를 통해 들어오거나 HotLoop 드라이버가 지원하지 않는 장치는 가져오는 방법과 함께 나열됩니다([MQTT 검색](/ko/iot/mqtt-discovery/), [Shelly 장치](/ko/iot/shelly/), [ONVIF 카메라](/ko/iot/onvif/)).
 3. HotLoop에서 Automation rules 또는 Procedures를 열고 Import from Home Assistant를 선택합니다. `.tar`를 고르고, 비밀번호가 있으면 입력합니다. API로는 `.tar`를 요청 본문으로 `POST /api/import/home-assistant`를 호출합니다([HTTP API](/ko/iot/api/)). 아무것도 만들어지지 않으며, 계획과 토큰을 받습니다.
 4. 계획을 읽습니다. 각 규칙, 스크립트, 장면에 무슨 일이 일어날지가 적혀 있습니다. 만들 수 있는 항목에는 선택 상자가 있으며 선택되어 있습니다.
 5. 제외하고 싶은 것은 선택을 해제하고 확인합니다. API로는 `POST /api/import/home-assistant/{token}`이며, 같은 목적으로 `skip`을 씁니다.
 
-장치를 추가할 때마다 다시 가져올 수 있습니다. 두 번째 가져오기는 첫 번째가 만든 것을 교체하고, 누군가 손으로 쓴 것은 그대로 둡니다.
+첫 번째 가져오기 후에는 MQTT 브로커 뒤의 장치가 스스로 알려 오므로, 같은 백업을 한 번 더 가져오세요. 그 장치를 기다리던 모든 규칙이 준비된 상태로 나옵니다. 장치를 추가할 때마다 다시 가져와도 됩니다. 두 번째 가져오기는 첫 번째가 만든 것을 교체하고, 누군가 손으로 작성한 것은 그대로 둡니다.
+
+## Home Assistant가 연결되어 있던 장치
+
+Home Assistant는 설정해 둔 모든 통합을, 사용하던 주소와 로그인과 함께 백업(`.storage/core.config_entries`)에 보관합니다. HotLoop에 드라이버가 있는 통합에 대해서는 계획에 만들 연결이 나열되고, 확인하면 연결이 만들어집니다.
+
+| Home Assistant 통합 | HotLoop에서 |
+|---|---|
+| MQTT | HotLoop이 검색을 위해 수신하는 브로커([MQTT 검색](/ko/iot/mqtt-discovery/))로, id는 `ha-<host>`(점은 대시)이며, 같은 로그인과 검색 접두사를 쓰고, Home Assistant가 썼다면 TLS를 쓰며, 브로커가 알리는 모든 장치는 저절로 만들어집니다 |
+| Shelly | 같은 주소의 `shelly` 장치이며, 암호가 있었다면 그것도 함께 가져옵니다([Shelly 장치](/ko/iot/shelly/)) |
+| ONVIF | 같은 주소의 `onvif` 장치이며, 사용자 이름과 암호도 함께 가져옵니다([ONVIF 카메라](/ko/iot/onvif/)) |
+
+모든 로그인은 저장되기 전에 HotLoop의 비밀 키로 봉인되며, 어떤 계획이나 API 응답에도 나타나지 않고 로그에도 절대 기록되지 않습니다. 비밀 키가 없는 HotLoop은 로그인이 포함된 연결을 만들지 않으며, 계획이 그 사실과 설정할 값(`HOTLOOP_SECRET_KEY_FILE`)을 알려 줍니다. HotLoop에 이미 있는 연결(같은 브로커 또는 같은 주소)은 그대로 둡니다. 연결은 규칙보다 먼저 만들어집니다.
+
+HotLoop은 브로커 뒤의 장치를 그 장치가 스스로 알린 뒤에야 알게 되며, 이는 연결이 만들어진 다음입니다. 그래서 두 번째 가져오기가 대기 중이던 규칙을 준비 상태로 만듭니다. Home Assistant가 각 엔티티에 부여했고 장치가 다시 알리는 `unique_id`로 엔티티를 대응시키기 때문입니다. Shelly나 카메라는 장치가 되고 그 태그는 첫 폴링에 나타납니다. 그 엔티티를 지켜보는 규칙은 같은 엔티티 id를 가진 HotLoop 엔티티에 대응되며, 대응하지 못한 엔티티는 해야 할 일과 함께 계획에 나열됩니다.
+
+HotLoop에 드라이버가 없는 통합(ESPHome 고유 프로토콜, Hue, Zigbee, Z-Wave, 브리지 없는 Matter)은 이전처럼 가져오는 방법과 함께 나열됩니다.
 
 ## 장치를 연결하는 방법
 

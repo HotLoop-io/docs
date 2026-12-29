@@ -76,7 +76,7 @@ The import reads what each handler's guard asks for. A tag a handler writes only
 * Vision windows and client tags.
 * Alarm pipelines and notification profiles: HotLoop has its own alarm
   management and notifications, set up on their screens.
-* Tag history: HotLoop's historian starts from the day it runs.
+* Tag history: bring it across with [the history import](/iot/api/), from Ignition's SQL historian or an export of it.
 
 ## Limits
 

@@ -49,6 +49,8 @@ JSON in UTF-8, fino a 4 MiB.
 
 **Le risorse sono all'interno.** Una pianta su una scheda mappa e lo sfondo di una scheda di simboli sono URL di dati PNG in base64 nel `config` della scheda, quindi un solo file è l'intera schermata, e inviarlo significa inviare anche l'immagine. I limiti sono quelli della schermata Glass: 700 KB per immagine e 2 MiB per schermata.
 
+**Collegamenti tra schermate.** Il `screen` di una scheda `machine` e un link markdown della forma `[text](screen:dryer-5)` indicano un'altra schermata Glass tramite il suo id. Non sono in `requires` e un'importazione non li verifica, perché le schermate di uno stabilimento si importano in qualsiasi ordine; dove la schermata non c'è, o non è offerta alla persona, il riquadro e il link si leggono come testo semplice. Un file di schermata conserva gli id come scritti, quindi importa le schermate che un riquadro apre con gli stessi id.
+
 **`requires`.** Ciò che la schermata richiede dall'installazione su cui arriva, calcolato dalle schede: ogni tag che legge (con il tipo e l'unità che aveva dove è stato esportato, e se un pulsante o un setpoint vi scrive) e gli id di entità, script, ricette, dispositivi e apparecchiature che le schede nominano. Serve alle persone e agli strumenti che vogliono guardare prima di importare. L'importazione lo ricalcola dalle schede e non si fida mai di questo blocco. Dove il tipo di un tag nel file differisce da quello del tag su cui arriva, è un avviso.
 
 **La bacheca a parete non viene esportata.** È l'insieme degli indicatori fissati di un'installazione, non un layout. Esportarla dà un `400`, e un file il cui `kind` è `wall` viene rifiutato.

@@ -27,7 +27,7 @@ Databases HotLoop writes to:
 | Microsoft SQL Server | SQL Server 2025 CU9 | [below](#microsoft-sql-server) |
 | InfluxDB 2 and 3 | InfluxDB 2.9.1 and InfluxDB 3 Core 3.12.0 | [below](#influxdb-2-and-3) |
 | MySQL and MariaDB | MySQL 26.7.0 and MariaDB 13.0.2 | [below](#mysql-and-mariadb) |
-| Kafka API (event stream) | Apache Kafka 4.4.0 and Redpanda 26.2.6 | [below](#kafka-api-event-stream) |
+| Kafka API (event stream) | Apache Kafka 4.4.0 and Redpanda 26.2.6; mutual TLS, Kerberos, OAuth and Avro, JSON Schema and Protobuf registries on Apache Kafka 4.4.0 | [below](#kafka-api-event-stream) |
 | Amazon S3 and S3-compatible stores | Garage 2.4.1 (signed in a region of its own); Amazon S3 itself is next | [below](#amazon-s3-and-s3-compatible-stores) |
 | Azure Event Hubs and Microsoft Fabric Eventstream | Apache Kafka 4.4.0 with the services' login; the Azure services themselves are next | [below](#azure-event-hubs-and-microsoft-fabric) |
 
@@ -341,8 +341,69 @@ history, same "a broker that's down slows nothing down" as every other target.
 - `useTls` checks the broker's certificate. If it was signed by your own CA,
   put the CA in `options.caCert` as PEM. `insecureSkipVerify` encrypts without
   checking.
-- Client certificates (mutual TLS), Kerberos and OAuth logins are not
-  supported.
+- Mutual TLS, Kerberos, OAuth and a schema registry are set up the same way, in the sections below.
+
+### Signing in
+
+Everything here is on the same form as the rest (Settings, Historian targets), and in the same API body. Secrets are written and never read back. The API says which are stored (`secretsSet`). A secret left out of an update stays as it is, while `""` clears it. They are sealed with the key in
+`HOTLOOP_SECRET_KEY_FILE`, the same as the password.
+
+**Mutual TLS.** For a broker that asks every client for a certificate
+(`ssl.client.auth=required`). Put the client certificate, and any chain behind
+it, in `options.clientCert` as PEM. Put its key in `secrets.clientKey`. It works
+with or without a SASL login on top, and needs `useTls`. A broker that wants a certificate and gets none is **down**, with its own words
+(`tls: certificate required`).
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
+ "options":{"caCert":"-----BEGIN CERTIFICATE-----...","clientCert":"-----BEGIN CERTIFICATE-----..."},
+ "secrets":{"clientKey":"-----BEGIN PRIVATE KEY-----..."}}
+```
+
+**Kerberos (SASL/GSSAPI).** `options.sasl` is `gssapi`, and `username` is the
+principal, `user` or `user@REALM`. Give the realm in `options.kerberosRealm`, which you can also write in the principal. Give the KDC in `options.kerberosKdc`, as `host` or `host:port` (88 unless given). HotLoop then writes the `krb5.conf`. Or paste a whole `krb5.conf` of your own in `options.kerberosConfig`, which wins. The broker's service name is `kafka` unless `options.kerberosService` says otherwise. The ticket HotLoop asks for is `service/broker-host`, with the host exactly as the broker advertises it. Sign in with the `password`, or with a
+keytab in `secrets.keytab` (the keytab file, base64). It works over TLS
+(`SASL_SSL`) and without (`SASL_PLAINTEXT`). A KDC that turns the principal
+down makes the target **down**, with the KDC's reason.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9093","username":"hotloop","useTls":true,
+ "options":{"sasl":"gssapi","kerberosRealm":"PLANT.EXAMPLE","kerberosKdc":"kdc.plant.local"},
+ "secrets":{"keytab":"BQIAAAA..."}}
+```
+
+**OAuth (SASL/OAUTHBEARER).** `options.sasl` is `oauthbearer`. HotLoop is a client of your identity provider (Keycloak, Entra ID, Okta, anything that has the client credentials grant). `username` is the client id and `options.oauthTokenUrl` is the token endpoint. `secrets.oauthSecret` is the client secret, and `options.oauthScope` is an optional scope. HotLoop takes a token when
+a connection signs in and keeps it until it is about to end. It needs `useTls`,
+because a bearer token is as good as a password to whoever reads it. A secret the identity provider turns down is **down** with its answer. A token the broker doesn't accept is the broker's.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
+ "options":{"sasl":"oauthbearer","oauthTokenUrl":"https://idp.plant.local/realms/plant/protocol/openid-connect/token"},
+ "secrets":{"oauthSecret":"..."}}
+```
+
+### Writing through a schema registry
+
+Give `options.registryUrl` and the records carry their schema by number, the way Confluent's serializers write them. So Confluent's own consumers, ksqlDB, Flink, Spark and kcat read them with no code of ours. It works with any registry that speaks Confluent's REST API. That covers Confluent Schema Registry, Apicurio Registry (its `/apis/ccompat/v7` address), Karapace and Redpanda's.
+
+- `options.registryFormat` is `avro` (the default once there is a registry URL),
+  `json` (JSON Schema) or `protobuf`.
+- `options.registryUser` and `secrets.registryPassword` are the registry's
+  basic login, when it has one.
+- HotLoop registers its schemas under `<topic>-value` (the registry's default
+  subject naming) each time the target connects. Registering what the registry
+  already holds is a no-op. If the subject holds a schema this one clashes with, the target is **down** with the registry's words. It does not write records nobody can read.
+- With `https`, the target's `caCert` and `insecureSkipVerify` apply to the
+  registry too.
+
+Each record's value is the wire format. It is byte `0`, then the 4 byte schema id from the registry (big endian). For Protobuf, the message index `0` follows. The payload is Avro binary, Protobuf, or, for JSON Schema, the same JSON as above. The key stays
+`deviceId/tag`. `content-type` says `application/avro`, `application/x-protobuf`
+or `application/json`.
+
+The schemas say the same as the JSON, field for field. A reading starts with `ts`. That is `timestamp-micros` in Avro, `ts_micros` in Protobuf and a date-time string in JSON Schema. The rest of a reading is `deviceId`, `tag`, `value` (nullable), `text` (nullable), `nonFinite`, `quality` and `unit`. An event is `at`, `severity`, `category`, `subject`, `actor`, `message` and `detail`. In Avro and Protobuf, that last field is the JSON the line carried as text. A field is only ever added, with a default, so a registry
+set to backward compatibility keeps taking them.
+
+Avro is HotLoop's own encoder over [hamba/avro](https://github.com/hamba/avro) (MIT). Protobuf is written with the Go protobuf library's wire encoding.
 
 **What lands on the readings topic.** One JSON object per reading, keyed
 `deviceId/tag` so one tag's readings stay in order on one partition:
@@ -446,8 +507,10 @@ the login and region refusals, and every object read back. The proof is Garage 2
 **Next:** the same contract run against Amazon S3 itself.
 
 HotLoop speaks the Kafka API through
-[franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), credited in
-`NOTICE`. It added about 5 MiB to the binary.
+[franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause). Its Kerberos
+package is on [gokrb5](https://github.com/jcmturner/gokrb5) (permissively licensed).
+golang.org/x/oauth2 (BSD-3-Clause) handles the OAuth token, while
+`NOTICE` credits all three. It added about 5 MiB to the binary.
 
 ## How it's tested
 

@@ -7,6 +7,23 @@ Pointez un appareil vers le broker de HotLoop et il apparaît. Ses capteurs lise
 
 Et il ne peut rien commander. Chaque point que crée la découverte est en lecture seule, et le reste jusqu'à ce qu'un admin accepte l'appareil puis arme chaque point à la main, en regardant le topic exact vers lequel la commande ira. Un appareil qui s'annonce est un appareil qui vous dit ce qu'il est. C'est utile. Ce n'est pas un appareil qui gagne le droit de basculer un relais de votre usine, et HotLoop ne fait pas semblant que ce le soit.
 
+C'est la règle pour une usine, et c'est la valeur par défaut. Une maison est le seul endroit où elle est inversée : voir [Le profil domestique](#le-profil-domestique).
+
+## Le profil domestique
+
+Une installation domestique (`profile: home` dans le chart, `HOTLOOP_PROFILE=home`) ne suit pas la règle ci-dessus. Elle accepte tous les équipements qu'elle découvre et arme tous les points qui acceptent une commande, serrures et portes comprises, et elle active les écritures (`HOTLOOP_ALLOW_WRITES` vaut true par défaut dans ce cas ; un déploiement qui dit false garde false).
+
+Pourquoi. La règle est juste là où quelqu'un, dans une usine, sait lequel des points d'un équipement déplace de l'acier. Dans une maison, la personne qui branche la lumière est celle qui aurait cliqué sur accepter et armer, pour chaque point de chaque équipement, et un propriétaire qui doit chercher un écran avant que « éteindre la lumière » fonctionne n'a pas reçu une maison. Une installation domestique commande donc tous les équipements qu'elle découvre.
+
+Ce qu'il fait, exactement :
+
+- Tout équipement découvert qui est devenu un équipement (une source avec `autoCreate`, ce qu'est le broker embarqué) est accepté, sous l'acteur `home profile`, quelques secondes après sa première annonce.
+- Tout point d'un composant qui a un topic de commande est armé, par le même appel au magasin que fait l'éditeur de tags, et son entité de contrôle apparaît. Un capteur sans topic de commande n'a rien à armer et reste en lecture seule.
+- Chaque tag est armé une seule fois. Un point qu'une personne désactive reste désactivé, et un équipement qu'une personne a accepté elle-même lui est laissé.
+- Chacune de ces actions est une ligne d'audit sur l'équipement, « home profile armed N point(s) », et les écritures elles-mêmes passent par la même porte d'écriture, avec les mêmes contrôles de plage et le même audit que toute autre.
+
+Ce qui ne change pas : une usine, un équipement Edge et toute installation sans le profil gardent la règle ci-dessus et `safety.allowWrites: false`. Ce qu'une personne peut commander reste défini par les rôles de HotLoop : un enfant ne peut toujours pas déverrouiller la porte, parce que le rôle contient `light`, `fan` et `switch` et rien d'autre ([Authentification et utilisateurs](/fr/iot/authentication/)). Le profil arme les points ; le rôle de la personne décide qui peut les utiliser.
+
 ## Qui le parle
 
 Le format est celui des topics comme `homeassistant/sensor/kitchen/power/config`. Il porte le nom du projet qui l'a défini ; HotLoop le parle parce que les éditeurs le font, et c'est toute la relation.

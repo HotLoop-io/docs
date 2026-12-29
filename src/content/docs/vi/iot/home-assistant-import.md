@@ -10,12 +10,28 @@ Mang ngôi nhà bạn đã xây sang. Tải lên bản sao lưu mà Home Assista
 ## Cách thực hiện
 
 1. Trong Home Assistant, tạo một bản sao lưu (Cài đặt, Hệ thống, Sao lưu) và tải tệp `.tar` về. Bản sao lưu có mật khẩu vẫn được: hãy giữ mật khẩu sẵn bên mình.
-2. Trước hết hãy trỏ các thiết bị của bạn về HotLoop, để có thứ để khớp. Gửi thiết bị MQTT tới broker của HotLoop ([Khám phá MQTT](/vi/iot/mqtt-discovery/)). Thêm Shelly và camera bằng địa chỉ ([Thiết bị Shelly](/vi/iot/shelly/), [Camera ONVIF](/vi/iot/onvif/)).
+2. Không cần làm gì trước. Bản sao lưu cho biết Home Assistant đã kết nối đến các thiết bị của nó như thế nào, và việc nhập tạo các kết nối giống như vậy (xem "Các thiết bị mà Home Assistant đã kết nối" bên dưới). Các thiết bị vào qua một cầu nối, hoặc mà không driver HotLoop nào nói được, được liệt kê kèm cách đưa chúng vào ([Khám phá MQTT](/vi/iot/mqtt-discovery/), [Thiết bị Shelly](/vi/iot/shelly/), [Camera ONVIF](/vi/iot/onvif/)).
 3. Trong HotLoop, mở Automation rules hoặc Procedures và chọn Import from Home Assistant. Chọn tệp `.tar` và nhập mật khẩu của nó nếu có. Qua API, đó là `POST /api/import/home-assistant` với `.tar` làm phần thân yêu cầu ([API HTTP](/vi/iot/api/)). Không có gì được tạo. Bạn nhận được một kế hoạch và một token.
 4. Đọc kế hoạch. Mỗi quy tắc, script và cảnh cho biết điều gì sẽ xảy ra với nó. Mỗi mục có thể được tạo đều có một ô, đã được đánh dấu.
 5. Bỏ chọn bất cứ thứ gì bạn muốn để ngoài rồi xác nhận. Qua API, đó là `POST /api/import/home-assistant/{token}`, với `skip` cho cùng mục đích.
 
-Bạn có thể nhập lại mỗi khi thêm một thiết bị. Lần nhập thứ hai thay thế những gì lần đầu đã tạo và để yên mọi thứ ai đó đã viết tay.
+Sau lần nhập đầu tiên, các thiết bị phía sau broker MQTT tự công bố, nên hãy nhập cùng bản sao lưu đó lần thứ hai: mọi quy tắc từng chờ chúng đều ra ở trạng thái sẵn sàng. Bạn có thể nhập lại mỗi khi thêm một thiết bị. Lần nhập thứ hai thay thế những gì lần đầu đã tạo và để yên mọi thứ mà ai đó đã viết bằng tay.
+
+## Các thiết bị mà Home Assistant đã kết nối
+
+Home Assistant giữ trong bản sao lưu mọi tích hợp mà nó đã thiết lập (`.storage/core.config_entries`), cùng địa chỉ và thông tin đăng nhập nó đã dùng. Với những tích hợp mà HotLoop có driver, kế hoạch liệt kê một kết nối cần tạo, và xác nhận sẽ tạo nó:
+
+| Tích hợp Home Assistant | Trong HotLoop |
+|---|---|
+| MQTT | Broker, đúng như HotLoop lắng nghe để khám phá ([Khám phá MQTT](/vi/iot/mqtt-discovery/)), với id `ha-<host>` (dấu chấm thành dấu gạch ngang), cùng thông tin đăng nhập và tiền tố khám phá, TLS nếu Home Assistant đã dùng, và mỗi thiết bị nó công bố được tự tạo |
+| Shelly | Một thiết bị `shelly` ở cùng địa chỉ, kèm mật khẩu nếu nó có ([Thiết bị Shelly](/vi/iot/shelly/)) |
+| ONVIF | Một thiết bị `onvif` ở cùng địa chỉ, kèm tên người dùng và mật khẩu ([Camera ONVIF](/vi/iot/onvif/)) |
+
+Mọi thông tin đăng nhập được niêm phong bằng khóa bí mật của HotLoop trước khi lưu, không hiện trong kế hoạch hay phản hồi API nào, và không bao giờ được ghi vào nhật ký. Một HotLoop không có khóa bí mật sẽ không tạo kết nối mang thông tin đăng nhập: kế hoạch nói rõ điều đó và cần đặt gì (`HOTLOOP_SECRET_KEY_FILE`). Một kết nối mà HotLoop đã có, đến cùng broker hoặc cùng địa chỉ, được giữ nguyên. Các kết nối được tạo trước, trước các quy tắc.
+
+HotLoop chỉ biết các thiết bị phía sau một broker khi chúng công bố, việc này xảy ra sau khi kết nối được tạo. Đó là lý do lần nhập thứ hai làm cho các quy tắc đang chờ trở nên sẵn sàng: nó ghép từng thực thể theo `unique_id` mà Home Assistant đã gán cho nó, và thiết bị công bố lại mã đó. Một Shelly hoặc một camera trở thành thiết bị và các thẻ của nó xuất hiện ở lần thăm dò đầu tiên. Một quy tắc theo dõi một trong các thực thể của chúng được ghép với thực thể HotLoop có cùng id thực thể, và kế hoạch liệt kê mọi thực thể không ghép được, kèm việc cần làm.
+
+Các tích hợp mà HotLoop không có driver (giao thức riêng của ESPHome, Hue, Zigbee, Z-Wave và Matter không có cầu nối) được liệt kê như trước, kèm cách đưa chúng vào.
 
 ## Cách một thiết bị được khớp
 

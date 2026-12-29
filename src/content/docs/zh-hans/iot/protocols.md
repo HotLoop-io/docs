@@ -1,6 +1,6 @@
 ---
 title: "PLC 网关的原生驱动"
-description: "带十九个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
+description: "拥有二十个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
 ---
 
 本文准确说明网关支持哪些协议、每个驱动已验证到什么程度，以及其余协议该怎么处理。请先读这一篇，与它不一致时，以它为准。
@@ -13,11 +13,11 @@ description: "带十九个原生驱动的 PLC 网关：OPC UA 网关、Modbus TC
 
 ## HotLoop 是不止 Modbus 的 PLC 网关吗？
 
-是的。HotLoop 自带十九个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都会列出它是针对什么测试的。作为 PLC 网关，它在一个程序里同时是 Modbus TCP 网关、OPC UA 网关、MQTT Sparkplug B 网关和西门子 S7 网关。
+是的。HotLoop 自带二十个原生驱动，包括 OPC UA、Modbus TCP 和 RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 SNMP。每个驱动都会说明它针对什么做过测试。作为 PLC 网关，它在一个程序里同时是 Modbus TCP 网关、OPC UA 网关、MQTT Sparkplug B 网关和西门子 S7 网关。
 
 ## 原生驱动
 
-HotLoop 原生支持十九种协议，全部编译在同一个二进制文件里：OPC UA、Modbus TCP/RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP 和 REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access、Box health，以及文本和串口协议（一个驱动对应定义所描述的每一种协议，见[串口和文本协议设备](/zh-hans/iot/serial-protocols/)）。无需安装插件，也无需购买驱动包。另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过[网关模式](#其他一切网关模式)接入。
+HotLoop 原生支持二十种协议，全部编译在同一个二进制文件里：OPC UA、Modbus TCP/RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP 和 REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、IEC 61850、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access、Box health，以及文本和串行协议（每个由定义描述的协议对应一个驱动，参见[串行和文本协议设备](/zh-hans/iot/serial-protocols/)）。无需安装插件，也无需购买驱动包。另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过[网关模式](#其他一切网关模式)接入。
 
 ## 每个驱动都对照什么运行过
 
@@ -209,7 +209,7 @@ OPC UA 已针对 Ignition 8.3.9 和独立的 OPC UA 服务器运行，使用匿�
 
 **另一个方向也已验证：Ignition 8.3.9 的 OPC UA 客户端读取 HotLoop 的 OPC UA 服务器**，以 HotLoop viewer 身份登录，涵盖 Ignition 提供的每种安全策略和模式。配置、双向的证书信任、注意事项以及策略矩阵见 [OPC UA 服务器](/zh-hans/edge/opc-ua-server/#以-ignition-83-作为客户端)。它发现了两个 HotLoop 的缺陷，均已修复：每次容器重建服务器都会生成新证书，导致每次升级后 Ignition 的信任都被破坏；Discover tags 把每个变量都声明为 float，所以文本变量到达 Ignition 时是 `Bad_TypeMismatch`(见上文)。
 
-接下来：HotLoop 的 Sparkplug 边缘节点和 Relay 将与 Ignition 的 MQTT Engine 一起运行。
+路线图表格里写明了每次运行检查了什么。
 
 ### OPC UA PubSub (UADP)
 
@@ -295,7 +295,7 @@ DataSet 字段可以是一个变量、由多个变量组成的数组，或成员
 
 ### CODESYS
 
-运行 CODESYS Control 运行时(Linux SL、ARM64、Windows、虚拟 PLC)的 PLC，按程序员给变量起的名字读写：`Application.GVL_Line.rTemp`，而不是节点 id。它是在 OPC UA 驱动之上加了 CODESYS PLC 所需内容的驱动，所以 [OPC UA:安全与凭据](#opc-ua安全与凭据)下的一切都适用于它，它的选项就是那些选项。
+运行 CODESYS Control 运行时的 PLC（Linux SL、ARM64、低成本 ARM 设备、Windows、虚拟 PLC），按其程序员给变量起的名字读写：`Application.GVL_Line.rTemp`，而不是节点 id。它是在 OPC UA 驱动之上加上 CODESYS PLC 额外需要的东西，所以[OPC UA：安全与凭据](#opc-ua安全与凭据)下的一切都适用于它，它的选项就是那些选项。
 
 **PLC 自己的报警。** 带有 Alarm Configuration 的项目，把报警保存在 PLC 的报警管理器里。项目中有 HotLoop Alarms 库的功能块时（见 [CODESYS 报警](/zh-hans/iot/codesys-alarms/)），HotLoop 从设备连接的那一刻起，就在自己的报警列表里显示这些报警，在 HotLoop 里做的确认会回到报警管理器。已对照真实的 CODESYS Control for Linux SL 4.22.0.0 运行时做过实时验证：触发、确认、复位和确认完成。
 
@@ -352,7 +352,7 @@ coil:5                      a single coil
 
 **字顺序**是人们最容易设错的设置，顺序错误的 float 在屏幕上并不明显错误，它是一个看似合理却不真实的数字。厂商手册所印的名称对应的四种排列都受支持：`ABCD`、`CDAB`、`BADC`、`DCBA`。用 `byteOrder` 设置设备的默认值，并用第四个地址字段为每个变量覆盖。
 
-**寻址**是原始的、从零开始的。如果你的图纸使用传统的 40001 式编号，请设置 `oneBased: true` 并照图纸写数字。差一位是最古老的 Modbus 错误。
+**寻址**是原始的，从零开始。如果你的图纸使用传统的 40001 风格编号，请设置 `oneBased: true`，并照图纸写编号：`holding:40021` 和 `holding:400021` 都是寄存器 20，`input:30002` 是输入寄存器 1，普通的 `holding:21` 也是寄存器 20。差一位是 Modbus 最古老的错误。
 
 读取会合并成块：相邻和接近相邻的寄存器合并成一个请求。`maxGap` 控制为避免第二次往返而值得多读多少个未使用的寄存器(默认 8),`maxBlock` 限制单个请求的大小(默认 120，协议上限 125)。
 
@@ -447,6 +447,12 @@ $.data.temperature            a leading $. is accepted
 ### 设备健康
 
 HotLoop 运行所在的机器，作为只读设备：`cpu_util_pct`（自上次读取以来非空闲的 CPU 时间）、`mem_util_pct`（MemTotal 相对于 MemAvailable）、`disk_util_pct`（机器的磁盘，即以只读方式挂载在 `diskPath` 的主机根目录的 statfs，默认为 `/host`）、`data_util_pct`（位于 `dataPath` 的卷，即 `/data`，或者那里尚未挂载任何东西时上面最近的现有文件夹），以及当 `jitterFile` 指向实时代理重写的 JSON 文件 `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}` 时的 `rtos_jitter_core1_us` 到 `core3_us`（超过五分钟的文件读作坏值）。CPU 和内存来自 `procRoot`（`/proc`，或在挂载了主机的 proc 时为 `/host/proc`）。无法读取的值是带原因的坏质量，绝不是零。该设备由 `HOTLOOP_BOX_HEALTH_NODE` 创建（[OPC UA 服务器](/zh-hans/edge/opc-ua-server/#设备健康面向-embernet-仪表板)）。
+
+### IEC 61850
+
+变电站 IED，通过 TCP 102 上的 MMS 读取。用协议 `iec61850` 和 IED 的地址添加设备（端口默认为 102）。标签的地址是数据属性的对象引用，功能约束写在方括号里：`IED1PROT/MMXU1.TotW.mag.f[MX]` 指逻辑设备 `IED1PROT`、逻辑节点 `MMXU1`、数据对象 `TotW`、属性 `mag.f` 和约束 `MX`。IED 列出的 MMS 形式（`IED1PROT/MMXU1$MX$TotW$mag$f`）同样可用。浏览会把每个逻辑设备的每个变量列为标签可以使用的地址，不含控制（`CO`）和设置（`SP`）。
+
+浮点数按其本身读取，整数或布尔值读作数字，像断路器位置这样的双点读作它的两个比特组成的数字（`01` 分为 1，`10` 合为 2，比特在文本中），时间戳读作秒，具体时间在文本中。IED 拒绝的变量读作质量不良，并附上 IED 给出的原因，而同一请求中的其他变量保持良好。写入会被拒绝：Operate 控制服务不属于这个驱动。
 
 ### Shelly
 
@@ -574,7 +580,7 @@ multi-state-value:2           present value of a multi-state value
 
 ## 向外发送：Kafka API
 
-以上所有内容都是把设备的值引入。HotLoop 也可以把它们作为事件流发送到 Kafka 代理：历史数据库保存的每个读数，以及系统日志的每一行(报警、设备上线和离线、变更)，以 JSON 形式发到你指定的主题上。它是一种历史数据库目标，在设置的历史数据库目标中配置，支持 Apache Kafka、Redpanda 以及任何使用 Kafka API 的系统，支持 TLS 和 SASL 登录。记录格式、这里的"at least once"是什么意思，以及哪些已证明、哪些没有，见[历史数据库目标](/zh-hans/iot/historian-targets/#kafka-api事件流)。客户端是 [franz-go](https://github.com/twmb/franz-go)。
+以上所有内容都是把设备的值带进来。HotLoop 也可以把它们作为事件流送出到 Kafka 代理：历史库保存的每一条读数，以及系统日志的每一行（报警、设备掉线和恢复、变更），以 JSON 发到你命名的主题上。这是一个历史库目标，在设置、历史库目标下配置，支持 Apache Kafka、Redpanda 以及任何使用 Kafka API 的系统，可通过 TLS 配合 SASL 登录、客户端证书、Kerberos 或 OAuth，并可通过 Avro、JSON Schema 或 Protobuf 的模式注册表。记录格式、这里“至少一次”的含义、哪些已经验证哪些没有，见[历史库目标](/zh-hans/iot/historian-targets/#kafka-api事件流)。客户端是 [franz-go](https://github.com/twmb/franz-go)。
 
 ## 其他一切：网关模式
 

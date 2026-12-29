@@ -345,6 +345,9 @@ Một tác tử có thể thay đổi một màn hình Glass, một broker hay m
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -397,6 +400,8 @@ Hai điều là của riêng các route và đáng biết trước khi tin cậy
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+Các công cụ tạo và cập nhật nhận cùng phần thân với biểu mẫu, nên các cài đặt Kerberos, OAuth, chứng chỉ máy khách và schema registry của một đích Kafka được đặt theo cùng cách qua MCP: trong `options` (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` và phần còn lại) và `secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), được ghi vào và không bao giờ đọc ngược lại: `list_historian_targets` cho biết những mục nào đã được lưu trong `secretsSet`. Xem [Đích của bộ lưu lịch sử](/vi/iot/historian-targets/#đăng-nhập).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |

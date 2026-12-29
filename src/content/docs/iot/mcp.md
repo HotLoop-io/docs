@@ -5,8 +5,7 @@ description: "Let an agent read the whole plant and touch only what you armed, t
 editUrl: false
 ---
 
-The gateway speaks MCP in both directions: agents can read and drive the plant,
-and an automation rule can call a tool somewhere else.
+The gateway speaks MCP in both directions. Agents can read and drive the plant, and an automation rule can call a tool somewhere else.
 
 The design rule is that **an agent is a caller like any other**. The tools read
 through the same cache the UI reads and write through the same gate the UI
@@ -517,6 +516,9 @@ permission their route asks for, so they stay behind the write role.
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -586,6 +588,8 @@ Two things are the routes' own and worth knowing before relying on a tool:
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+The create and update tools take the same body as the form. So a Kafka target's settings are set the same way through MCP. That covers Kerberos, OAuth, the client certificate and the schema registry. They go under `options` (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` and the rest). Secrets go under `secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`). They are written and never read back, so `list_historian_targets` says which are stored in `secretsSet`. See [Historian targets](/iot/historian-targets/#signing-in).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |

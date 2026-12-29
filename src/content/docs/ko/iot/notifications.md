@@ -19,6 +19,7 @@ description: "ntfy, Gotify, Discord, 웹훅, 이메일. 휴대폰에서 확인�
 
 - **ntfy**: 휴대폰 푸시이며, 알람을 HotLoop으로 바로 확인 처리하는 **확인** 버튼이 있습니다. 무료이고, 서버를 인터넷 없이 플랜트 네트워크에서 운영할 수 있습니다. "ntfy 설정"을 참고하십시오.
 - **Gotify**: 휴대폰 푸시입니다. 무료이고 자체 호스팅이며 인터넷 없이 동작합니다. 버튼과 iPhone 앱이 없으므로 양방향이 아닌 호출기입니다. "Gotify 설정"을 참고하십시오.
+- **문자 메시지**: EmberNet 전화 시스템(Rung)을 통해 전화로 보내는 SMS입니다. 목록에 넣은 각 번호로 알람의 우선순위, 이름, 메시지, 출처를 담은 짧은 문자 한 통을 보냅니다. 버튼이 없으므로 호출기와 같습니다. "문자 메시지"를 참고하세요.
 - **Discord 웹훅**: 우선순위별로 색을 입힌 Discord 채널의 임베드이며 태그, 값, 한계값, 구역, 라인이 표시됩니다. URL을 붙여넣으면 동작합니다. 위험 알람은 역할을 호출할 수 있습니다. 버튼은 없습니다. "Discord"를 참고하십시오.
 - **Discord 봇**: 같은 메시지에 알람에 작용하고 누른 사람을 기록하는 **확인**과 **보류** 버튼이 붙습니다. 버튼 누름은 HotLoop이 Discord로 여는 연결을 통해 돌아오므로 플랜트에 공개 주소가 필요하지 않습니다. "Discord"를 참고하십시오.
 
@@ -109,6 +110,16 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 우선순위는 Android 앱이 처리하는 방식에 맞춰 매핑됩니다. 위험 10과 높음 8은 중요도가 높음(소리와 헤드업 팝업), 보통 5는 소리가 있는 일반 알림, 낮음 2는 무음입니다. 메시지는 Markdown이며(알람 이름은 굵게, 세부 정보는 목록으로, 알람 자체의 텍스트는 이스케이프되어 별표가 들어간 이름도 그 이름 그대로 읽힙니다), `HOTLOOP_PUBLIC_URL`이 설정되어 있으면 탭했을 때 HotLoop 알람 목록이 열립니다.
 
 **확인 기능 없음.** Gotify 알림에는 액션 버튼이 없으므로 확인 버튼을 달 방법이 없으며, 단순 GET으로 확인 처리하는 링크로 흉내 내지도 않습니다. 링크 미리보기와 보안 스캐너는 스스로 링크를 열기 때문이고, 알람은 로봇이 확인해서는 안 됩니다. HotLoop에서 확인하십시오. **iPhone 앱도 없습니다.**
+
+## 문자 메시지
+
+HotLoop은 이미 운영 중인 전화 시스템 Rung를 통해 문자를 보내며, 통신사와 직접 통신하지 않습니다. **설정 > 알람과 읽기값이 가는 곳**에서 **문자 메시지**를 열고 세 가지를 입력하세요.
+
+- **전화 시스템 엔드포인트**: Rung의 문자 엔드포인트입니다. 아이덴티티가 없는 설치는 터널도 문자도 없이 평소와 똑같이 시작하고 동작합니다.
+- **토큰**: Rung가 이 배포를 위해 발급한 토큰입니다. 비밀 값이며 다시 표시되지 않습니다.
+- **전화번호**: 쉼표로 구분하며 미국 또는 캐나다 번호이고, 어떤 형식으로 써도 됩니다(`216-555-0100`, `+1 216 555 0100`).
+
+채널의 우선순위(기본값은 높음) 이상인 알람마다 모든 번호로 문자 한 통이 갑니다. 예: `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. 문자는 450자에서 잘립니다. 요약은 처음 세 알람의 이름을 말하고 나머지는 개수만 셉니다. Rung가 거부한 번호가 있어도 다른 번호는 막히지 않으며, 오류는 몇 개가 실패했는지만 알려 주고 어느 번호인지는 알려 주지 않습니다. 차트는 `notify.sms`(`url`, `token` 또는 `existingSecret`, `to`, `minPriority`) 아래에서 같은 설정을 받고, 환경 변수로는 `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY`, `_ENABLED`를 받습니다.
 
 ## Discord
 
@@ -245,6 +256,7 @@ Discord는 봇에 누름에 응답할 시간을 3초 주므로 HotLoop이 가장
 |---|---|---|
 | ntfy | 10 | 5 s (ntfy.sh 자체 제한인 60 이하, 이후 IP당 5 s에 하나) |
 | Gotify | 10 | 5 s |
+| 문자 메시지 | 5 | 30초 (요약이 연속 알람을 대신함) |
 | 웹훅 | 10 | 5 s |
 | SMTP | 5 | 12 s |
 | Discord 웹훅 | 5 | 2 s (Discord는 웹훅에 2 s당 약 5건, 채널에 분당 30개 메시지를 허용합니다) |
@@ -428,6 +440,11 @@ TLS 전용 리스너를 가진 실제 SMTP 서버 라이브러리와, 고정된 
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | STARTTLS 전환 시 또는 암시적 TLS 핸드셰이크 시 인증서 검증을 건너뜁니다. 배포별 선택 사항이며 기본으로 설정하지 마십시오 |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | 465번 포트면 `true`, 그 외 `false` | STARTTLS 대신 첫 바이트부터 TLS. "암시적 TLS, 465번 포트"를 참고하십시오. 포트를 무시하려면 설정합니다 |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | 웹훅과 같은 값 |
+| `HOTLOOP_NOTIFY_SMS_ENABLED` | `true` | URL, 토큰, 번호가 생길 때까지 채널은 대기 상태입니다 |
+| `HOTLOOP_NOTIFY_SMS_URL` | 없음 | 필수. 전화 시스템의 문자 엔드포인트, `http://` 또는 `https://` |
+| `HOTLOOP_NOTIFY_SMS_TOKEN` | 없음 | 필수. 전화 시스템이 이 배포를 위해 발급한 bearer 토큰 |
+| `HOTLOOP_NOTIFY_SMS_TO` | 없음 | 필수. 쉼표로 구분한 전화번호 |
+| `HOTLOOP_NOTIFY_SMS_MIN_PRIORITY` | `high` | 웹훅과 같은 값 |
 | `HOTLOOP_NOTIFY_NTFY_ENABLED` | `false` | |
 | `HOTLOOP_NOTIFY_NTFY_URL` | none | 필수. 서버만, `https://ntfy.example.com`, 경로 없이 |
 | `HOTLOOP_NOTIFY_NTFY_TOPIC` | none | 필수. 영문자, 숫자, `-`, `_` 1자에서 64자. 공개 서버에서는 비밀번호입니다 |

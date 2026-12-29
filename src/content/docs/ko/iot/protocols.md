@@ -1,6 +1,6 @@
 ---
 title: "PLC 게이트웨이용 네이티브 드라이버"
-description: "네이티브 드라이버 19종의 PLC 게이트웨이: OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP."
+description: "네이티브 드라이버 스무 개를 갖춘 PLC 게이트웨이: OPC UA, Modbus TCP, MQTT Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP."
 ---
 
 이 문서는 게이트웨이가 정확히 어떤 프로토콜을 사용하는지, 각 드라이버를 어디까지 검증했는지, 그 밖의 프로토콜은 어떻게 해야 하는지를 설명합니다. 가장 먼저 읽을 문서이며, 다른 내용과 다를 때 이 문서를 기준으로 삼으십시오.
@@ -13,11 +13,11 @@ EtherNet/IP 태그를 Modbus, OPC UA, MQTT와 같은 네임스페이스로 가�
 
 ## HotLoop은 Modbus 이상을 다루는 PLC 게이트웨이인가요?
 
-네. HotLoop에는 OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP를 포함해 19개의 네이티브 드라이버가 들어 있습니다. 각 드라이버에는 무엇을 상대로 시험했는지가 적혀 있습니다. PLC 게이트웨이로서는 Modbus TCP 게이트웨이, OPC UA 게이트웨이, MQTT Sparkplug B 게이트웨이, Siemens S7 게이트웨이가 하나의 프로그램에 들어 있습니다.
+네. HotLoop은 OPC UA, Modbus TCP와 RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP, SNMP를 포함해 네이티브 드라이버 스무 개를 제공합니다. 각 드라이버는 무엇으로 테스트했는지 밝힙니다. PLC 게이트웨이로서는 Modbus TCP 게이트웨이, OPC UA 게이트웨이, MQTT Sparkplug B 게이트웨이, Siemens S7 게이트웨이를 하나의 프로그램에 담고 있습니다.
 
 ## 네이티브 드라이버
 
-HotLoop은 19개의 프로토콜을 네이티브로 사용하며, 모두 하나의 바이너리에 컴파일되어 있습니다. OPC UA, Modbus TCP/RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP와 REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health, 그리고 텍스트와 시리얼 프로토콜(정의가 설명하는 모든 프로토콜에 드라이버 하나. [시리얼 및 텍스트 프로토콜 장치](/ko/iot/serial-protocols/) 참조)입니다. 설치할 플러그인도, 구입할 드라이버 팩도 없습니다. 프로토콜 8개(PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen, FANUC FOCAS)는 [게이트웨이 모드](#그-밖의-모든-것-게이트웨이-모드)로 들어옵니다.
+HotLoop은 스무 가지 프로토콜을 네이티브로 사용하며, 모두 하나의 바이너리에 컴파일되어 있습니다. OPC UA, Modbus TCP/RTU, MQTT와 Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP와 REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health, 그리고 텍스트와 시리얼 프로토콜(정의가 설명하는 모든 프로토콜에 대한 드라이버 하나, [시리얼 및 텍스트 프로토콜 장치](/ko/iot/serial-protocols/) 참고)입니다. 설치할 플러그인도, 구입할 드라이버 팩도 없습니다. 프로토콜 여덟 가지(PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen, FANUC FOCAS)는 [게이트웨이 모드](#그-밖의-모든-것-게이트웨이-모드)로 들어옵니다.
 
 ## 각 드라이버를 무엇에 대해 실행했는가
 
@@ -209,7 +209,7 @@ OPC UA는 Ignition 8.3.9와 독립된 OPC UA 서버들을 상대로, `None`, `Si
 
 **반대 방향도 검증되었습니다. Ignition 8.3.9의 OPC UA 클라이언트가 HotLoop의 OPC UA 서버를 읽습니다.** HotLoop 뷰어로 로그인하여 Ignition이 제공하는 모든 보안 정책과 모드에서 확인했습니다. 설정, 양방향 인증서 신뢰, 주의할 점, 정책 매트릭스는 [OPC UA 서버](/ko/edge/opc-ua-server/#클라이언트로서의-ignition-83)에 있습니다. 이 과정에서 HotLoop의 버그 두 가지를 찾아 모두 수정했습니다. 서버가 컨테이너를 다시 만들 때마다 새 인증서를 만들어 업그레이드할 때마다 Ignition의 신뢰가 깨졌고, Discover tags가 모든 태그를 float로 선언하여 텍스트 태그가 Ignition에 `Bad_TypeMismatch`로 전달되었습니다(위 참조).
 
-다음: HotLoop의 Sparkplug 엣지 노드와 Relay가 Ignition의 MQTT Engine과 함께 실행됩니다.
+로드맵 표에는 각 실행이 확인한 내용이 있습니다.
 
 ### OPC UA PubSub (UADP)
 
@@ -295,7 +295,7 @@ DataSet 필드는 태그이거나, 여러 태그로 이루어진 배열이거나
 
 ### CODESYS
 
-CODESYS Control 런타임(Linux SL, ARM64, Windows, 가상 PLC)을 실행하는 PLC를 프로그래머가 변수에 붙인 이름으로 읽고 씁니다. 노드 ID가 아니라 `Application.GVL_Line.rTemp`입니다. CODESYS PLC에 필요한 것을 얹은 OPC UA 드라이버이므로, [OPC UA: 보안과 자격 증명](#opc-ua-보안과-자격-증명)의 모든 내용이 이 드라이버에도 적용되며 옵션도 같습니다.
+CODESYS Control 런타임(Linux SL, ARM64, 저가형 ARM 장비, Windows, 가상 PLC)을 실행하는 PLC로, 노드 id가 아니라 프로그래머가 변수에 붙인 이름 `Application.GVL_Line.rTemp`로 읽고 씁니다. CODESYS PLC에 추가로 필요한 것을 갖춘 OPC UA 드라이버이므로 [OPC UA: 보안과 자격 증명](#opc-ua-보안과-자격-증명)의 모든 내용이 그대로 적용되고, 옵션도 그 옵션입니다.
 
 **PLC 자체의 알람.** Alarm Configuration이 있는 프로젝트는 알람을 PLC의 알람 관리자에 보관합니다. 프로젝트에 HotLoop Alarms 라이브러리의 블록이 있으면([CODESYS 알람](/ko/iot/codesys-alarms/) 참조), HotLoop은 장치가 연결된 순간부터 그 알람들을 알람 목록에 보여 주고, HotLoop에서 한 확인응답은 알람 관리자로 돌아갑니다. 실제 CODESYS Control for Linux SL 4.22.0.0 런타임으로 실시간 검증했습니다. 트립, 확인응답, 리셋, 확인.
 
@@ -352,7 +352,7 @@ coil:5                      a single coil
 
 **워드 순서**는 사람들이 가장 자주 틀리는 설정이며, 순서가 틀린 float는 화면에서 분명히 틀려 보이지 않고 사실이 아닌 그럴듯한 숫자가 됩니다. 벤더 매뉴얼이 인쇄하는 이름으로 네 가지 순열을 모두 지원합니다. `ABCD`, `CDAB`, `BADC`, `DCBA`. 장치 기본값은 `byteOrder`로 설정하고, 태그별로는 네 번째 주소 필드로 덮어씁니다.
 
-**주소 지정**은 가공하지 않은 0 기반입니다. 도면이 전통적인 40001 방식의 번호를 쓴다면 `oneBased: true`를 설정하고 도면의 번호를 그대로 쓰십시오. 이것을 한 칸 틀리는 것은 Modbus에서 가장 오래된 버그입니다.
+**주소 지정**은 가공하지 않은 0 기반입니다. 도면이 40001 방식의 전통적인 번호를 쓴다면 `oneBased: true`로 설정하고 도면의 번호를 그대로 쓰세요. `holding:40021`과 `holding:400021`은 둘 다 레지스터 20이고, `input:30002`는 입력 레지스터 1이며, 그냥 `holding:21`도 레지스터 20입니다. 하나 차이로 틀리는 것은 Modbus에서 가장 오래된 버그입니다.
 
 읽기는 블록으로 병합됩니다. 인접하거나 가까운 레지스터는 요청 하나가 됩니다. `maxGap`은 왕복을 한 번 더 하지 않기 위해 사용하지 않는 레지스터를 몇 개까지 같이 읽을지(기본값 8)를 제어하고, `maxBlock`은 요청 하나의 상한입니다(기본값 120, 프로토콜 상한 125).
 
@@ -447,6 +447,12 @@ $.data.temperature            a leading $. is accepted
 ### 박스 상태
 
 HotLoop이 실행되는 장비를 읽기 전용 장치로 제공합니다. `cpu_util_pct`(마지막 읽기 이후 유휴가 아닌 CPU 시간), `mem_util_pct`(MemTotal 대비 MemAvailable), `disk_util_pct`(장비의 디스크, `diskPath`에 읽기 전용으로 마운트된 호스트 루트의 statfs, 기본값 `/host`), `data_util_pct`(`dataPath`의 볼륨 `/data`, 아직 마운트된 것이 없으면 그 위에서 가장 가까운 기존 폴더), 그리고 `jitterFile`이 실시간 에이전트가 다시 쓰는 JSON 파일 `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}`을 가리킬 때 `rtos_jitter_core1_us`부터 `core3_us`까지(5분보다 오래된 파일은 불량으로 읽힘). CPU와 메모리는 `procRoot`(`/proc`, 또는 호스트의 것이 마운트되어 있으면 `/host/proc`)에서 가져옵니다. 읽을 수 없는 값은 사유와 함께 불량 품질이며 0이 되지 않습니다. 장치는 `HOTLOOP_BOX_HEALTH_NODE`가 만듭니다([OPC UA 서버](/ko/edge/opc-ua-server/#embernet-대시보드를-위한-장비-상태)).
+
+### IEC 61850
+
+변전소 IED를 TCP 102의 MMS로 읽습니다. 프로토콜 `iec61850`과 IED의 주소로 장치를 추가하세요(포트 기본값은 102). 태그의 주소는 데이터 속성의 객체 참조에 기능 제약을 대괄호로 붙인 것입니다. `IED1PROT/MMXU1.TotW.mag.f[MX]`는 논리 장치 `IED1PROT`, 논리 노드 `MMXU1`, 데이터 객체 `TotW`, 속성 `mag.f`, 제약 `MX`입니다. IED가 나열하는 MMS 형식(`IED1PROT/MMXU1$MX$TotW$mag$f`)도 동작합니다. 탐색은 제어(`CO`)와 설정(`SP`)을 뺀, 모든 논리 장치의 모든 변수를 태그가 쓸 수 있는 주소로 나열합니다.
+
+float은 그 값 그대로, 정수나 bool은 숫자로, 차단기 위치 같은 더블 포인트는 두 비트가 만드는 숫자로(`01` 꺼짐은 1, `10` 켜짐은 2이며 비트는 텍스트에 표시) 읽고, 타임스탬프는 시간이 텍스트에 담긴 초로 읽습니다. IED가 거부한 변수는 IED가 밝힌 이유와 함께 불량 품질로 읽히고, 같은 요청의 다른 변수는 정상으로 유지됩니다. 쓰기는 거부됩니다. Operate 제어 서비스는 이 드라이버에 포함되지 않습니다.
 
 ### Shelly
 
@@ -574,7 +580,7 @@ multi-state-value:2           present value of a multi-state value
 
 ## 내보내기: Kafka API
 
-위의 모든 것은 장치의 값을 들여옵니다. HotLoop은 값을 Kafka 브로커로 이벤트 스트림으로 내보낼 수도 있습니다. 히스토리안이 보관하는 모든 읽기 값과 시스템 로그의 모든 줄(알람, 장치 연결과 끊김, 변경)을 지정한 토픽에 JSON으로 보냅니다. 설정의 히스토리안 대상에서 설정하며, Apache Kafka, Redpanda, 그 밖에 Kafka API를 사용하는 모든 것을 TLS와 SASL 로그인으로 받아들입니다. 레코드 형식, 여기서 "at least once"의 의미, 검증된 것과 그렇지 않은 것은 [히스토리안 대상](/ko/iot/historian-targets/#kafka-api-이벤트-스트림)에 있습니다. 클라이언트는 [franz-go](https://github.com/twmb/franz-go)입니다.
+위의 모든 것은 장치의 값을 들여옵니다. HotLoop은 이 값을 Kafka 브로커로 이벤트 스트림으로 내보낼 수도 있습니다. 히스토리언이 보관하는 모든 읽기값과 시스템 로그의 모든 줄(알람, 장치의 다운과 복구, 변경)을 지정한 토픽에 JSON으로 보냅니다. 설정, 히스토리언 대상에서 구성하는 히스토리언 대상이며, Apache Kafka, Redpanda, Kafka API를 쓰는 모든 것을 TLS 위에서 SASL 로그인, 클라이언트 인증서, Kerberos 또는 OAuth로 사용할 수 있고, Avro, JSON Schema, Protobuf 스키마 레지스트리도 지원합니다. 레코드 형식, 여기서 "최소 한 번"이 뜻하는 것, 검증된 것과 아닌 것은 [히스토리언 대상](/ko/iot/historian-targets/#kafka-api-이벤트-스트림)에 있습니다. 클라이언트는 [franz-go](https://github.com/twmb/franz-go)입니다.
 
 ## 그 밖의 모든 것: 게이트웨이 모드
 

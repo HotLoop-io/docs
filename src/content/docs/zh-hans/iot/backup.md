@@ -82,6 +82,8 @@ report_runs → entity_state_log → tag_history
 hotloop --restore-from=/data/backups/20260918T220000Z
 ```
 
+备用节点每次启动时用 `--restore-latest-if-empty=/data/backups` 做同样的事：只有数据库里没有这些数据时，才加载目录中最新的备份；如果已有数据、目录里还没有备份、或最新的备份还在传入（备份在它的清单存在后才算数，清单最后写入），它就不碰任何东西，以 0 退出。它无法加载的备份，比如来自更新的架构，或用这个 HotLoop 没有的密钥封存的备份，是一个错误，pod 不会以空库启动。当 `backup.restoreLatestIfEmpty` 为 true 时，chart 会把它作为初始化容器运行，EmberCORE 会在冗余对的第二次安装上设置它。
+
 它按顺序做的事情：
 
 1. 加载配置，并像一次普通启动那样连接数据库：`store.Open` 运行相同的迁移，构建恢复即将向其加载数据的架构。
@@ -151,6 +153,15 @@ Restore it with HotLoop <its version> or a later release
 - **普通 Postgres 到 TimescaleDB，以及反过来。** 历史模式是固定的，所以把 Gateway 指向 IoT 设备的普通 Postgres 会保留其分区。要得到 hypertable，请恢复到全新的 TimescaleDB。反方向则得到分区。
 
 导入时检查的内容与任何恢复检查的内容相同：每一列按名称和类型与目标核对，SQLite 的列按其对应的 Postgres 类型读取，所以一方的备份可以恢复到另一方，或者因与任何地方相同的原因被拒绝。`history_mode` 从不复制：目标保留它自己的迁移所做的决定。序列在两边都会正确：在 Postgres 上由 `fixSequences` 移动，而 SQLite 的 AUTOINCREMENT 会自己越过任何恢复到其中的 id。
+
+## 更新前的快照
+
+默认开启（chart 中的 `snapshot.enabled`，需要 `backup.enabled`）。当 Helm 升级把发布移到另一个 chart 版本时，升级前的 Job 会在改动任何东西之前运行 `hotloop --snapshot-to=/data/backups/snapshots/<the version it left>`，并在快照完整后留下名为 `<release>-snap-<version>`（点号换成短横线）的标记 ConfigMap。快照和其他备份一样，是一次一致读取得到的备份，存放在自己的目录里，因此每日备份的保留策略永远不会统计或删除它。
+
+- **不会先运行任何迁移。** 这个 Job 是指向旧数据库的新镜像，所以它在不迁移的情况下打开数据库，并备份该数据库已有的表：新发布新增的表还不在那里，也就没有什么可丢失的。这也意味着，即使被离开的发布没有快照命令，升级到带有此功能的发布的第一次更新同样受到保护。
+- **无法生成的快照会让更新停下。** 没有快照，什么都不会改动。
+- **回滚会把数据放回去。** 在仪表盘上一键回滚到某个标记存在的版本，会设置 `snapshot.restore`，chart 则在数据库响应之后、应用启动之前、较新的 pod 已经消失的情况下，在初始化容器中运行 `hotloop --snapshot-restore`。它在一个事务里替换快照携带的所有表，与 API 的恢复完全一样，并在快照目录里留下 `.restored`，写明它放回的快照，所以 pod 重启绝不会把同一个快照再盖到此后工厂写入的内容上。工厂在更新之后、回滚之前写入的内容会被快照替换：快照就是回滚回到的那个时间点。
+- **它能到达什么程度。** 恢复是你要回滚到的那个 chart 的一部分，所以第一次能把数据带回来的回滚，是回滚到带有此功能的版本。
 
 ## 关闭与开启
 

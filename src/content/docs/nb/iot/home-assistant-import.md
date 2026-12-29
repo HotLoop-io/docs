@@ -10,12 +10,28 @@ Det er en lesing av en fil. Ingenting i sikkerhetskopien kjøres. HotLoop behold
 ## Slik går det
 
 1. Ta en sikkerhetskopi i Home Assistant (Innstillinger, System, Sikkerhetskopier) og last ned `.tar`-filen. En sikkerhetskopi med passord går fint: ha passordet for hånden.
-2. Pek enhetene dine mot HotLoop først, så det er noe å koble til. Send MQTT-enheter til HotLoops broker ([MQTT-oppdaging](/nb/iot/mqtt-discovery/)). Legg til Shelly-enheter og kameraer med adresse ([Shelly-enheter](/nb/iot/shelly/), [ONVIF-kameraer](/nb/iot/onvif/)).
+2. Ingenting å gjøre først. Sikkerhetskopien sier hvordan Home Assistant nådde enhetene sine, og importen lager de samme tilkoblingene (se «Enhetene Home Assistant var koblet til» nedenfor). Enheter som kommer inn gjennom en bro, eller som ingen HotLoop-driver snakker med, listes opp med måten å hente dem inn på ([MQTT-oppdagelse](/nb/iot/mqtt-discovery/), [Shelly-enheter](/nb/iot/shelly/), [ONVIF-kameraer](/nb/iot/onvif/)).
 3. Åpne Automation rules eller Procedures i HotLoop og velg Import from Home Assistant. Velg `.tar`-filen og skriv inn passordet hvis den har ett. Over API-et er det `POST /api/import/home-assistant` med `.tar`-filen som forespørselens innhold ([HTTP-API-et](/nb/iot/api/)). Ingenting opprettes. Du får en plan og et token.
 4. Les planen. Hver regel, hvert skript og hver scene sier hva som skjer med den. Hver som kan opprettes har en avmerkingsboks, huket av.
 5. Fjern avmerkingen for alt du heller vil utelate, og bekreft. Over API-et er det `POST /api/import/home-assistant/{token}`, med `skip` for det samme.
 
-Du kan importere på nytt hver gang du legger til en enhet. En andre import erstatter det den første lagde og lar alt noen har skrevet for hånd være i fred.
+Etter den første importen melder enhetene bak MQTT-megleren seg, så importer den samme sikkerhetskopien en gang til: hver regel som ventet på dem, kommer ut klar. Du kan importere på nytt hver gang du legger til en enhet. En ny import erstatter det den første lagde og lar alt noen har skrevet for hånd, være i fred.
+
+## Enhetene Home Assistant var koblet til
+
+Home Assistant lagrer hver integrasjon den hadde satt opp i sikkerhetskopien (`.storage/core.config_entries`), med adressen og innloggingen den brukte. For dem HotLoop har en driver for, lister planen en tilkobling som skal lages, og bekreftelse lager den:
+
+| Home Assistant-integrasjon | I HotLoop |
+|---|---|
+| MQTT | Megleren, slik HotLoop lytter til den for oppdagelse ([MQTT-oppdagelse](/nb/iot/mqtt-discovery/)), under id-en `ha-<host>` (punktum som bindestrek), med samme innlogging og oppdagelsesprefiks, TLS når Home Assistant brukte det, og hver enhet den kunngjør, opprettes av seg selv |
+| Shelly | En `shelly`-enhet på samme adresse, med passordet hvis den hadde ett ([Shelly-enheter](/nb/iot/shelly/)) |
+| ONVIF | En `onvif`-enhet på samme adresse, med brukernavn og passord ([ONVIF-kameraer](/nb/iot/onvif/)) |
+
+Hver innlogging forsegles med HotLoops hemmelige nøkkel før den lagres, vises ikke i noen plan eller API-svar, og skrives aldri til en logg. Et HotLoop uten hemmelig nøkkel lager ikke en tilkobling som bærer en innlogging: planen sier det og hva som må settes (`HOTLOOP_SECRET_KEY_FILE`). En tilkobling HotLoop allerede har, til samme megler eller på samme adresse, blir som den er. Tilkoblinger lages først, før reglene.
+
+HotLoop kjenner enhetene bak en megler først når de melder seg, og det skjer etter at tilkoblingen er laget. Derfor gjør en ny import de ventende reglene klare: den matcher hver entitet med `unique_id` Home Assistant ga den, som enheten melder på nytt. En Shelly eller et kamera blir en enhet, og taggene vises ved første polling. En regel som følger med på en av entitetene deres, matches med HotLoop-entiteten med samme entitets-id, og planen lister hver entitet den ikke fikk matchet, med hva som må gjøres.
+
+Integrasjoner HotLoop ikke har noen driver for (ESPHomes egen protokoll, Hue, Zigbee, Z-Wave og Matter uten bro) listes som før, med måten å hente dem inn på.
 
 ## Slik kobles en enhet
 

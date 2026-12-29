@@ -82,6 +82,8 @@ Su una macchina nuova, o con nulla in esecuzione, lo stesso ripristino è un fla
 hotloop --restore-from=/data/backups/20260918T220000Z
 ```
 
+Uno standby fa lo stesso a ogni avvio con `--restore-latest-if-empty=/data/backups`: carica il backup più recente della directory solo quando il database non contiene nulla di quei dati, ed esce con 0 senza toccare nulla quando li contiene, quando la directory non ha ancora un backup o quando il più recente sta ancora arrivando (un backup conta quando il suo manifesto è presente, e il manifesto viene scritto per ultimo). Un backup che non può caricare, di uno schema più recente o sigillato con una chiave che questo HotLoop non ha, è un errore e il pod non parte vuoto. Il chart lo esegue come init container quando `backup.restoreLatestIfEmpty` è true, valore che EmberCORE imposta sulla seconda installazione di una coppia di ridondanza.
+
 Che cosa fa, in ordine:
 
 1. Carica la configurazione e si connette al database esattamente come un avvio normale: `store.Open` esegue le stesse migrazioni, costruendo lo schema in cui il ripristino sta per caricare i dati.
@@ -151,6 +153,15 @@ Un backup è la stessa cosa qualunque database lo abbia fatto: file COPY binari 
 - **Da Postgres semplice a TimescaleDB, e viceversa.** La modalità di storico è persistente, quindi puntare un Gateway al Postgres semplice di una macchina IoT mantiene le sue partizioni. Per ottenere una hypertable, ripristini in un TimescaleDB nuovo. Nell'altro senso si ottengono partizioni.
 
 Ciò che viene controllato in ingresso è ciò che viene controllato per qualsiasi ripristino: ogni colonna per nome e tipo rispetto alla destinazione, con le colonne di SQLite lette come i loro tipi Postgres, così un backup dell'uno si ripristina nell'altro o viene rifiutato per lo stesso motivo che avrebbe ovunque. `history_mode` non viene mai copiato: la destinazione mantiene ciò che hanno deciso le sue migrazioni. Le sequenze risultano corrette in entrambi: su Postgres le sposta `fixSequences`, e l'AUTOINCREMENT di SQLite avanza da solo oltre qualsiasi id ripristinato al suo interno.
+
+## Uno snapshot prima di un aggiornamento
+
+Attivo per impostazione predefinita (`snapshot.enabled` nel chart, richiede `backup.enabled`). Quando un aggiornamento Helm porta la release a un'altra versione del chart, un Job di pre-aggiornamento esegue `hotloop --snapshot-to=/data/backups/snapshots/<the version it left>` prima di cambiare qualsiasi cosa, e lascia un ConfigMap marcatore chiamato `<release>-snap-<version>` (punti come trattini) quando lo snapshot è completo. Lo snapshot è un backup come gli altri, preso in un'unica lettura coerente, conservato in una directory propria in modo che la retention dei backup giornalieri non lo conti né lo cancelli mai.
+
+- **Nessuna migrazione viene eseguita prima.** Il Job è la nuova immagine puntata al vecchio database, quindi apre il database senza migrare, ed esegue il backup delle tabelle che quel database ha: una tabella che aggiunge la nuova release non c'è e non ha nulla da perdere. Questo significa anche che il primo aggiornamento a una release che ha questa funzione è coperto anche se la release che si lascia non ha il comando di snapshot.
+- **Uno snapshot che non può essere preso ferma l'aggiornamento.** Nulla viene cambiato senza uno.
+- **Il rollback rimette i dati a posto.** Il rollback con un tocco della dashboard a una versione il cui marcatore esiste imposta `snapshot.restore`, e il chart esegue `hotloop --snapshot-restore` in un init container, dopo che il database risponde e prima che parta l'app, con il pod più nuovo ormai rimosso. Sostituisce tutte le tabelle che lo snapshot contiene in un'unica transazione, esattamente come fa il ripristino dell'API, e lascia `.restored` nella directory dello snapshot con il nome dello snapshot rimesso, così un riavvio del pod non rimette mai lo stesso snapshot sopra ciò che lo stabilimento ha scritto da allora. Ciò che lo stabilimento ha scritto dopo l'aggiornamento e prima del rollback viene sostituito dallo snapshot: lo snapshot è il punto a cui torna il rollback.
+- **Cosa può raggiungere.** Il ripristino fa parte del chart a cui si torna, quindi il primo rollback che riporta i dati è verso una versione che ha questa funzione.
 
 ## Disattivarlo e riattivarlo
 

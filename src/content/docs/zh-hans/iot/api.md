@@ -177,6 +177,8 @@ HotLoop 以 IoT、Edge、Gateway 和 Relay 的形式由同一套代码发布，�
 | `dashboards.read` | 是 | 是 | 是 |
 | `dashboards.write` | 否 | 否 | 是 |
 | `energy.read` | 是 | 是 | 是 |
+| `tv.display` | 否 | 否 | 是 |
+| `tv.manage` | 否 | 否 | 是 |
 | `energy.write` | 否 | 否 | 是 |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -289,6 +291,29 @@ HotLoop 以 IoT、Edge、Gateway 和 Relay 的形式由同一套代码发布，�
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -407,6 +432,7 @@ HotLoop 以 IoT、Edge、Gateway 和 Relay 的形式由同一套代码发布，�
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -464,6 +490,13 @@ HotLoop 以 IoT、Edge、Gateway 和 Relay 的形式由同一套代码发布，�
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | 任意 | `/mcp` | MCP 令牌 | all |
 | 任意 | `/mcp/` | MCP 令牌 | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -656,7 +689,7 @@ Readiness。用 5 秒的时间预算对数据库做 ping。
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -997,6 +1030,102 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 ### `DELETE /api/camera-clips/{clip}`
 
 删除一个片段及其文件。仍在写入的片段返回 `400`。
+
+## Vision 区域
+
+安装在工厂地面上的摄像机、画在地面上的区域，以及检测器发现的人，在进入、离开和缺少安全装备时会被监视。读取需要 `devices.read`；更改任何内容需要 `devices.write`。
+
+### `GET /api/vision/zones`
+
+每个区域，及其类型、以地面米数表示的轮廓和阈值。
+
+### `PUT /api/vision/zones/{id}`
+
+绘制或修改一个区域：`name`、`kind`（`station`、`restricted`、`ppe_required` 或 `no_coverage`）、`polygon`（三个或更多互不交叉的 `{x, y}` 角点），以及可选的 `min_dwell_seconds`（2）、`gap_seconds`（3）、`margin_meters`（0.3）和 `require_ppe`（`hard_hat`、`vest`、`glasses`）。轮廓不是一个面积、或类型不存在时返回 `400`。
+
+### `DELETE /api/vision/zones/{id}`
+
+删除一个区域。区域不存在时返回 `404`。
+
+### `GET /api/vision/cameras`
+
+每台摄像机的标定：它的锚点、以米为单位的重投影误差，以及它是否 `degraded`。
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+根据 `anchors`（四个或更多 `{name, world, pixel}` 特征）把摄像机与地面对齐。少于四个、名称重复或锚点在同一条直线上时返回 `400`。
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+给被碰动的摄像机提供锚点新的画面位置 `{"pixels":{"<anchor>":{x,y}}}`，按锚点名称给出。地面位置和每个区域保持原样。
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+清除摄像机的标定。摄像机没有标定时返回 `404`。
+
+### `POST /api/vision/cameras/{id}/detections`
+
+一幅画面中发现的人：`{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`。响应会列出他们引发的事件。来自未标定摄像机的画面位置返回 `400`。
+
+### `GET /api/vision/events`
+
+事件，最新的在前：`enter`、`exit` 和 `ppe_missing`。可用 `?zone=` 和 `?limit=`（100）。
+
+### `GET /api/vision/occupancy`
+
+每个区域里现在有多少人。
+
+### `GET /api/vision/live`
+
+摄像机实时画面的提供位置：`{"enabled":true,"player":"<go2rtc address>/stream.html?src="}`，屏幕会在后面加上摄像机的设备 id；没有设置 go2rtc 应用时是 `{"enabled":false}`。
+
+### `GET /api/vision/stations`
+
+每个工位：监视人员所在的工位区域、机器的循环标签，以及每次到访和每个循环时查询的规则文件。
+
+### `PUT /api/vision/stations/{id}`
+
+创建或修改一个工位：`zone`（一个类型为 `station` 的已绘制区域），以及可选的 `name`、`cycle_tag` 和 `rule`。区域未绘制或不是工位区域时返回 `400`。
+
+### `DELETE /api/vision/stations/{id}`
+
+删除一个工位及其数据。工位不存在时返回 `404`。
+
+### `GET /api/vision/stations/metrics`
+
+每个工位的数据：`present`、`visits`、`time_at_station_seconds`、`cycles_confirmed`、`cycles_unattended` 和 `task_seconds`。
+
+### `POST /api/vision/stations/{id}/cycles`
+
+一个机器循环，`{"at":"<RFC 3339>"}`（省略则为现在）。工位上有人的循环会被确认并累加任务用时；没有人则单独计数。响应是该工位的数据。工位不存在时返回 `404`。
+
+### `GET /api/vision/stations/decisions`
+
+规则文件对每次到访和每个循环给出的答复，最新的在前。可用 `?station=` 和 `?limit=`（100）。
+
+### `GET /api/vision/stations/actions`
+
+规则文件启动的自动化：每一条带有工位、规则文件、触发原因和它的 `result`（`ran`、`debounced` 或 `failed`，附错误信息）。可用 `?station=` 和 `?limit=`（100）。
+
+### `GET /api/vision/stacklights`
+
+每个信号灯塔：它现在的状态（`state`、`since`）、它经历过的每个状态的 `seconds_in_state`，以及它发生了多少次 `changes`。
+
+### `PUT /api/vision/stacklights/{id}`
+
+创建或修改一个信号灯塔：`camera`、`region`（以画面像素表示的 `x`、`y`、`w`、`h`），以及可选的 `name`、`machine`、`states` 和 `min_seconds`（1）。没有摄像机或区域为空的灯返回 `400`。
+
+### `DELETE /api/vision/stacklights/{id}`
+
+删除一个信号灯塔及其历史。灯塔不存在时返回 `404`。
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+分类器在灯塔区域中看到的内容，`{"at":"<RFC 3339>","state":"red"}`（省略 `at` 则为现在）。响应包含该读数引发的 `change`（没有则为 null），以及灯塔的数据。灯塔未列出的状态或比上一次更早的读数返回 `400`；灯塔不存在时返回 `404`。
+
+### `GET /api/vision/stacklights/{id}/history`
+
+灯塔的状态变化，最新的在前。可用 `?since=`（RFC 3339 时间）和 `?limit=`（200）。灯塔不存在时返回 `404`。
 
 ## 无线电
 
@@ -1932,6 +2061,36 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 确认令牌所指的计划，只能一次，只对上传它的用户，并在 30 分钟内。请求体可以指定要排除的条目：`{"skip":["automation:night_motion"]}`。创建每一个未被跳过的 `ready` 条目：先是脚本和场景，然后是规则，最后重新加载一次。每个条目各自应答，所以一个失败不会让其他的停下来。`200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`。令牌已使用、已过期或属于其他用户时返回 `404`。
 
+## 历史导入
+
+把工厂保存在另一个历史库里的历史带过来，让多年前开始的趋势越过 HotLoop 接手的那一天继续延伸。它能读取 Ignition 的 SQL 历史库、InfluxDB（行协议和带注解的 CSV）、PI Web API 的记录值、AVEVA Historian，以及任何带表头行的 CSV。全部内容见下文。
+
+### `POST /api/import/history`
+
+仅限管理员（`settings.write`）：它会写入工厂的记录。请求体就是文件，原样发送，选项作为查询参数。也可以发送 `multipart/form-data`，选项作为字段，格式需要时再加一个 `tags` 部分（Ignition 的 `sqlth_te` 表），最后是 `file` 部分。
+
+| 选项 | <span class="sr-only">详细信息</span> |
+|---|---|
+| `format` | `auto`（默认，从文件判断）、`csv`、`ignition`、`influx-lp`、`influx-csv` 或 `pi-json` |
+| `timezone` | 不带时区的时间所用的时区，IANA 名称，如 `America/New_York`。默认 `UTC` |
+| `device` | 把每个旧标签放到这个 HotLoop 设备上，并保留其路径作为标签名。省略时，路径的第一部分就是设备 |
+| `map` | 一个从旧标签名到 `"device/tag"` 的 JSON 对象。它优先于 `device` |
+| `tag` | 标签，用于只含一个标签且没有说明是哪个的文件（PI Web API 数据流、两列的 CSV） |
+| `precision` | InfluxDB 行协议时间戳的单位：`ns`（默认）、`us`、`ms` 或 `s` |
+| `since`, `until` | 只保留这个时间窗内的读数 |
+| `dryRun` | `true` 表示只读取、放置和计数，不写入任何内容 |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+`live` 表示 HotLoop 今天有一个同名标签，所以它的趋势会从导入的读数继续下去。在同一时刻已经存在于历史中的读数是 `duplicate`，会被保留不动：同一个文件导入两次不会增加任何内容。导入的读数绝不会改变标签当前持有的值。无法读取的文件、需要标签表却没有提供的格式、不是时区名称的时区，或者没有任何读数能够放置的文件，都返回 `400`。每次导入都会连同执行者记录在系统日志中。
+
 ## 脚本
 
 有名字的动作序列，按需运行：从这里、从规则的 `call_script` 步骤、从 MCP 的 `run_script`，或通过脚本的实体（`script.turn_on`）。这个序列就是自动化语言。步骤所做的每一次写入，都以 `script:<id>` 的身份经过 Safe writes，来源是启动它的人。完整内容见[脚本](/zh-hans/iot/scripts/)。
@@ -2270,7 +2429,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 ## 设备群
 
-已注册的中继,它们通过 Sparkplug 的实时在线状态,以及发给它们的命令。需要 `HOTLOOP_FLEET_ENABLED`。参见[设备群管理](/zh-hans/gateway/fleet/)。
+已注册的 relay、它们通过 Sparkplug 的实时在线状态，以及发给它们的命令。在 Gateway 中默认开启（`HOTLOOP_FLEET_ENABLED=false` 可关闭）。参见[车队管理](/zh-hans/gateway/fleet/)。
 
 ### `GET /api/fleet`
 
@@ -2298,7 +2457,7 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 
 ### `POST /api/fleet/{id}/update`
 
-批准中继暂扣的镜像更新。发布 `Node Control/Update`。`{"status":"update approved"}`。仅限管理员:中继退出,其监督程序启动它所跟随的镜像,所以在这段时间内它会丢失数据。它只对设置为 `HOTLOOP_RELAY_UPDATE_MODE=approve` 的中继起作用;其他任何中继会记录它已忽略。请求不指定任何镜像:没有地方可以放一个,这正是关键所在。参见 [Relay 参考](/zh-hans/relay/reference/#更新-relay)。
+批准 relay 正在暂缓的镜像更新。会发布 `Node Control/Update`，返回 `{"status":"update approved"}`。仅限管理员：relay 会退出，它的监督进程会启动它所跟随的镜像，所以在这段时间里它会丢掉自己的数据。只有设置为 `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve` 的 relay 才会有反应；其他 relay 会记录它已忽略此请求。请求不指定任何镜像：没有地方可以填，这正是用意。参见 [Relay 参考](/zh-hans/relay/reference/#更新-relay)。
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2470,7 +2629,7 @@ Gateway 联合的每个站点,通过 MCP 并行询问其工厂状态,每个 6 �
 
 ### `GET /api/destinations`
 
-报警和边缘读数发往何处，每种类型一条：`webhook`、`smtp`、`ntfy`、`gotify`、`discord_webhook`、`discord_bot` 和 `edge_publish`。每条都有其 `fields`（键、标签、类型、是否为密钥或必填）、`enabled`、一个 `state`（`active`：正在发送；`needs`：已开启并在等待其目的地，`missing` 指出它在等什么；`off`；`needs-restart`：已保存，边缘发布器在 HotLoop 重启时应用）、明文的 `values`，以及 `set`，它说明哪些密钥字段有值。密钥的值绝不会返回。当管理员在设置中保存时 `source` 为 `saved`，当由 chart 或环境变量提供时为 `environment`。每种类型默认开启，并在有地方可发送之前保持空闲；没有哪一种会拒绝启动。
+报警和 edge 读数的去向，每种类型一个条目：`webhook`、`smtp`、`ntfy`、`gotify`、`sms`、`discord_webhook`、`discord_bot` 和 `edge_publish`，其中最后一个在 IoT 中不会列出，对 `PUT /api/destinations/edge_publish` 的回应是缺失功能会返回的 404。每个条目有它的 `fields`（键、标签、类型、是否为密钥或必填）、`enabled`、`state`（`active`：正在发送；`needs`：已开启并在等待它的目的地，`missing` 说明它在等什么；`off`；`needs-restart`：已保存，edge 发布器在 HotLoop 重启时应用）、明文的 `values`，以及说明哪些密钥字段已有值的 `set`。密钥的值永远不会返回。管理员在设置中保存的，`source` 为 `saved`；由 chart 或环境提供的，则为 `environment`。每种类型默认开启，在有地方可发之前保持空闲，没有任何一种会阻止启动。
 
 ```json
 {"destinations":[{"id":"webhook","name":"Webhook","enabled":true,"state":"needs",
@@ -2480,7 +2639,7 @@ Gateway 联合的每个站点,通过 MCP 并行询问其工厂状态,每个 6 �
 
 ### `GET /api/opcua/server`
 
-OPC UA 服务器正在做什么，以及客户端如何登录。`state` 是 `active`、`idle`（HotLoop 认证已关闭，因此没有可登录的用户；`reason` 会这样说明）、`off` 或 `unavailable`（此产品没有该服务器）。开启时，`endpoint` 是客户端连接的 URL，并且在开启认证时，`username` 和 `password` 是 HotLoop 为 OPC UA 客户端创建的登录账户（`opcua-reader`，只能读取变量和值，别的什么都不能做，密码为自动生成）。需要 `users.manage`，因为密码就在其中。该服务器默认开启；其密码可以像任何用户的密码一样修改，下次启动会让这里显示的密码重新生效。
+OPC UA 服务器正在做什么，以及客户端如何登录。`state` 为 `active`、`idle`（HotLoop 认证已关闭，没有可登录的用户；`reason` 会说明）或 `off`。没有该服务器的产品 IoT，对其他任何缺失的路由一样会返回带有 `product` 和 `feature` 的 404（参见[不在本产品中](#本产品中没有的功能)）。开启时，`endpoint` 是客户端连接的 URL；认证开启时，`username` 和 `password` 是 HotLoop 为 OPC UA 客户端创建的登录（`opcua-reader`，只能读取标签和值，别无其他，密码为自动生成）。需要 `users.manage`，因为密码就在其中。服务器默认开启；它的密码可以像任何用户的密码一样修改，下次启动会让这里显示的密码重新生效。
 
 ### `PUT /api/destinations/{kind}`
 
@@ -2628,6 +2787,38 @@ OPC UA 服务器正在做什么，以及客户端如何登录。`state` 是 `act
 `id` 是该行在其自身轨迹中的 id(对状态变化而言,是实体不可变的 id),它与 `at` 和 `kind` 一起就是 `next` 所编码的内容:此页之后的一页是在该顺序下严格更早的全部内容,不管这期间添加了什么。`next` 在最后一页省略。`suppressed` 是该实体在这次变化之前没有被记录的变化数,因为它的变化速度快过一次十个、之后每两秒一个。
 
 未知的类型、格式错误的时间、`from` 不早于 `to`、超过 1000 的 limit、编造的游标,或同时给出 `entity` 和 `equipment_id`,返回 `400`;不存在的节点返回 `404`。当日志簿没有在响应的进程中运行时返回 `503`。
+
+## 墙面电视
+
+墙面电视通过一个代码配对，然后读取它自己的播放列表。
+
+### `POST /api/tv/pair/start`
+
+无需登录。电视请求一个代码。返回 `{code, pollId, expiresIn}`；代码（如 `K7QM-4XPD`）显示在电视上，有效期十分钟。
+
+### `GET /api/tv/pair/poll`
+
+无需登录。`?id=<pollId>`。管理员批准代码之前返回 `{status: "waiting"}`，批准后返回一次 `{status: "paired", token}`。已过期的代码返回 410。
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage`（管理员）。请求体 `{code, name, playlist: [{dashboard, seconds}]}`。用显示角色创建电视的账户并返回 `{id, name}`。播放列表至少指定一个 Glass 屏幕，每个显示 5 到 3600 秒。
+
+### `GET /api/tv`
+
+`tv.manage`。每台已配对的电视及其播放列表、`online` 和 `lastSeen`。
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`。请求体 `{name, playlist}`。重命名电视并替换它的播放列表。
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`。取消电视的配对，它的会话立即结束。
+
+### `GET /api/tv/boards`
+
+`tv.display`。电视自己的播放列表，带有每个 Glass 屏幕的卡片，`{id, name, playlist: [{seconds, board}], serverTime}`。电视会轮询它，并从 `GET /api/stream` 读取实时值。
 
 ## 实时推送
 

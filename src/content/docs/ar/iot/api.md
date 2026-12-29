@@ -177,6 +177,8 @@ HTTP/1.1 403 Forbidden
 | `dashboards.read` | نعم | نعم | نعم |
 | `dashboards.write` | لا | لا | نعم |
 | `energy.read` | نعم | نعم | نعم |
+| `tv.display` | لا | لا | نعم |
+| `tv.manage` | لا | لا | نعم |
 | `energy.write` | لا | لا | نعم |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -289,6 +291,29 @@ HTTP/1.1 403 Forbidden
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -407,6 +432,7 @@ HTTP/1.1 403 Forbidden
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -464,6 +490,13 @@ HTTP/1.1 403 Forbidden
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | أي طريقة | `/mcp` | رمز MCP | all |
 | أي طريقة | `/mcp/` | رمز MCP | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -656,7 +689,7 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -997,6 +1030,102 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 ### `DELETE /api/camera-clips/{clip}`
 
 يزيل مقطعًا وملفه. `400` لمقطع لا يزال قيد الكتابة.
+
+## مناطق Vision
+
+كاميرات موضوعة على أرضية المصنع، ومناطق مرسومة عليها، والأشخاص الذين يعثر عليهم كاشف فيُراقَبون عند الدخول والخروج وعند غياب معدات السلامة. القراءة تحتاج إلى `devices.read`؛ وتغيير أي شيء يحتاج إلى `devices.write`.
+
+### `GET /api/vision/zones`
+
+كل منطقة، مع نوعها وحدودها بأمتار الأرضية وعتباتها.
+
+### `PUT /api/vision/zones/{id}`
+
+يرسم منطقة أو يغيّرها: `name` و`kind` (`station` أو `restricted` أو `ppe_required` أو `no_coverage`) و`polygon` (ثلاث زوايا `{x, y}` أو أكثر لا تتقاطع) واختياريًا `min_dwell_seconds` (2) و`gap_seconds` (3) و`margin_meters` (0.3) و`require_ppe` (`hard_hat` و`vest` و`glasses`). `400` لحدود ليست مساحة أو لنوع لا يملكه أحد.
+
+### `DELETE /api/vision/zones/{id}`
+
+يزيل منطقة. `404` لمنطقة غير موجودة.
+
+### `GET /api/vision/cameras`
+
+معايرة كل كاميرا: نقاط ارتكازها وخطأ إعادة الإسقاط بالأمتار وما إذا كانت `degraded`.
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+يضبط كاميرا على الأرضية انطلاقًا من `anchors`، أي أربع سمات أو أكثر `{name, world, pixel}`. `400` لأقل من أربع أو أسماء مكررة أو نقاط ارتكاز على خط واحد.
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+يعطي كاميرا تحرّكت مواضع الصورة الجديدة لنقاط الارتكاز، `{"pixels":{"<anchor>":{x,y}}}`، باسم نقطة الارتكاز. وتبقى مواضع الأرضية وكل منطقة كما كانت.
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+ينسى معايرة كاميرا. `404` لكاميرا ليست لها معايرة.
+
+### `POST /api/vision/cameras/{id}/detections`
+
+الأشخاص الذين وجدتهم صورة واحدة: `{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`. وتسرد الاستجابة الأحداث التي تسبّبوا بها. `400` لموضع صورة من كاميرا بلا معايرة.
+
+### `GET /api/vision/events`
+
+الأحداث، الأحدث أولًا: `enter` و`exit` و`ppe_missing`. و`?zone=` و`?limit=` (100).
+
+### `GET /api/vision/occupancy`
+
+كم شخصًا في كل منطقة الآن.
+
+### `GET /api/vision/live`
+
+المكان الذي يُقدَّم منه العرض المباشر للكاميرا: `{"enabled":true,"player":"<go2rtc address>/stream.html?src="}`، وتضيف الشاشة إليه معرّف جهاز الكاميرا، أو `{"enabled":false}` عندما لا يكون تطبيق go2rtc مضبوطًا.
+
+### `GET /api/vision/stations`
+
+كل محطة: منطقة المحطة التي يُراقَب فيها الأشخاص ووسم دورة الآلة وملف القواعد الذي يُسأل عنه في كل زيارة ودورة.
+
+### `PUT /api/vision/stations/{id}`
+
+ينشئ محطة أو يغيّرها: `zone` (منطقة مرسومة من نوع `station`) واختياريًا `name` و`cycle_tag` و`rule`. `400` لمنطقة غير مرسومة أو ليست منطقة محطة.
+
+### `DELETE /api/vision/stations/{id}`
+
+يزيل محطة وأرقامها. `404` لمحطة غير موجودة.
+
+### `GET /api/vision/stations/metrics`
+
+أرقام كل محطة: `present` و`visits` و`time_at_station_seconds` و`cycles_confirmed` و`cycles_unattended` و`task_seconds`.
+
+### `POST /api/vision/stations/{id}/cycles`
+
+دورة آلة واحدة، `{"at":"<RFC 3339>"}` (الآن إن حُذف). الدورة التي يكون فيها شخص عند المحطة تُؤكَّد وتضيف وقت المهمة؛ وبلا أحد تُحتسب على حدة. والاستجابة هي أرقام المحطة. `404` لمحطة غير موجودة.
+
+### `GET /api/vision/stations/decisions`
+
+ما أجابت به ملفات القواعد عن كل زيارة ودورة، الأحدث أولًا. و`?station=` و`?limit=` (100).
+
+### `GET /api/vision/stations/actions`
+
+الأتمتة التي بدأتها ملفات القواعد: كل واحدة مع المحطة وملف القواعد وما أطلقها و`result` الخاص بها (`ran` أو `debounced` أو `failed`، مع الخطأ). و`?station=` و`?limit=` (100).
+
+### `GET /api/vision/stacklights`
+
+كل برج إشارة ضوئية: أين هو الآن (`state` و`since`)، و`seconds_in_state` لكل حالة مرّ بها، وكم `changes` أجرى.
+
+### `PUT /api/vision/stacklights/{id}`
+
+ينشئ برج إشارة ضوئية أو يغيّره: `camera` و`region` (`x` و`y` و`w` و`h` ببكسلات الصورة) واختياريًا `name` و`machine` و`states` و`min_seconds` (1). `400` لضوء بلا كاميرا أو بمنطقة فارغة.
+
+### `DELETE /api/vision/stacklights/{id}`
+
+يزيل برج إشارة ضوئية وسجله. `404` لبرج غير موجود.
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+ما رآه المصنِّف في منطقة الضوء، `{"at":"<RFC 3339>","state":"red"}` (الآن إن حُذف `at`). وتحمل الاستجابة `change` الذي سبّبته القراءة، أو null، وأرقام الضوء. `400` لحالة لا يسردها الضوء أو لقراءة أقدم من آخر قراءة؛ و`404` لضوء غير موجود.
+
+### `GET /api/vision/stacklights/{id}/history`
+
+تغيّرات حالة الضوء، الأحدث أولًا. و`?since=` (وقت بصيغة RFC 3339) و`?limit=` (200). `404` لضوء غير موجود.
 
 ## أجهزة الراديو
 
@@ -1932,6 +2061,36 @@ ISA-18.2: التفعيل والإقرار والعودة إلى الوضع ال�
 
 يؤكد الخطة التي يسمّيها الرمز، مرة واحدة، للمستخدم الذي رفعها، خلال 30 دقيقة. قد يسمّي الجسم عناصر تُترك: `{"skip":["automation:night_motion"]}`. ينشئ كل عنصر `ready` لم يُتخطَّ: السكربتات والمشاهد أولًا، ثم القواعد، وإعادة تحميل واحدة. يجيب كل عنصر عن نفسه، فالذي يفشل لا يوقف الباقي. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` لرمز استُخدم أو انتهت صلاحيته أو هو لمستخدم آخر.
 
+## استيراد السجل التاريخي
+
+انقل السجل التاريخي الذي احتفظ به مصنع في مؤرشف آخر، ليستمر اتجاه بدأ قبل سنوات عبر اليوم الذي تولّى فيه HotLoop. يقرأ مؤرشف SQL في Ignition وInfluxDB (بروتوكول الأسطر وCSV المعلَّق) والقيم المسجلة في PI Web API وAVEVA Historian وأي CSV له صف عناوين. كل شيء أدناه.
+
+### `POST /api/import/history`
+
+للمسؤولين فقط (`settings.write`): فهو يكتب في سجل المصنع. جسم الطلب هو الملف، يُرسل كما هو، والخيارات معاملات استعلام. أو أرسل `multipart/form-data` والخيارات حقولًا، ثم جزء `tags` حين يحتاجه التنسيق (جدول `sqlth_te` في Ignition)، وجزء `file` أخيرًا.
+
+| الخيار | <span class="sr-only">التفاصيل</span> |
+|---|---|
+| `format` | `auto` (الافتراضي، يُقرأ من الملف) أو `csv` أو `ignition` أو `influx-lp` أو `influx-csv` أو `pi-json` |
+| `timezone` | المنطقة الزمنية لوقت لا يحملها، اسم IANA مثل `America/New_York`. الافتراضي `UTC` |
+| `device` | ضع كل وسم قديم على جهاز HotLoop هذا واحتفظ بمساره اسمًا للوسم. وإن حُذف فالجزء الأول من المسار هو الجهاز |
+| `map` | كائن JSON من اسم الوسم القديم إلى `"device/tag"`. وله الأولوية على `device` |
+| `tag` | الوسم، لملف فيه وسم واحد لا يقول أيّ وسم هو (تدفق من PI Web API أو CSV بعمودين) |
+| `precision` | وحدة الطابع الزمني في بروتوكول الأسطر في InfluxDB: `ns` (الافتراضي) أو `us` أو `ms` أو `s` |
+| `since`, `until` | يُبقي القراءات داخل هذه النافذة فقط |
+| `dryRun` | `true` للقراءة والوضع والعدّ دون كتابة أي شيء |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+تعني `live` أن لدى HotLoop اليوم وسمًا بهذا الاسم، فيستمر اتجاهه من القراءات المستوردة. والقراءة الموجودة أصلًا في السجل في اللحظة نفسها هي `duplicate` وتُترك: فالملف نفسه مرتين لا يضيف شيئًا. ولا تغيّر القراءات المستوردة أبدًا ما يحمله الوسم الآن. `400` لملف لا يمكن قراءته، أو تنسيق يحتاج إلى جدول وسوم لم يصل، أو منطقة زمنية ليست اسم منطقة، أو ملف لم يمكن وضع أي قراءة منه. ويُسجَّل كل استيراد في سجل النظام مع من أجراه.
+
 ## السكربتات
 
 تسلسلات إجراءات مسمّاة، تُشغَّل عند الطلب: من هنا، أو من خطوة `call_script` في قاعدة، أو من `run_script` في MCP، أو عبر كيان السكربت (`script.turn_on`). التسلسل هو لغة الأتمتة. وكل كتابة تجريها خطوة تمر عبر Safe writes بوصفها `script:<id>`، مع مصدر من بدأها. كل شيء في [السكربتات](/ar/iot/scripts/).
@@ -2270,7 +2429,7 @@ ISA-18.2: التفعيل والإقرار والعودة إلى الوضع ال�
 
 ## أسطول الأجهزة
 
-المرحّلات الطرفية المسجّلة، وحضورها المباشر عبر Sparkplug، والأوامر الموجّهة إليها. يحتاج إلى `HOTLOOP_FLEET_ENABLED`. راجع [إدارة أسطول الأجهزة](/ar/gateway/fleet/).
+أجهزة relay المسجّلة وحضورها المباشر عبر Sparkplug والأوامر الموجّهة إليها. مفعّل افتراضيًا في Gateway (و`HOTLOOP_FLEET_ENABLED=false` يعطّله). راجع [إدارة الأسطول](/ar/gateway/fleet/).
 
 ### `GET /api/fleet`
 
@@ -2298,7 +2457,7 @@ ISA-18.2: التفعيل والإقرار والعودة إلى الوضع ال�
 
 ### `POST /api/fleet/{id}/update`
 
-يوافق على تحديث الصورة الذي يحتجزه مرحّل. ينشر `Node Control/Update`. `{"status":"update approved"}`. للمسؤولين فقط: يخرج المرحّل ويبدأ المشرف عليه أي صورة يتبعها، فيفقد بياناته خلال المدة التي يستغرقها ذلك. لا يفعل شيئاً إلا مع مرحّل مضبوط على `HOTLOOP_RELAY_UPDATE_MODE=approve`؛ وأي مرحّل آخر يسجّل أنه تجاهله. الطلب لا يسمّي أي صورة: لا يوجد مكان لوضع واحدة، وهذا هو المقصود. راجع [مرجع Relay](/ar/relay/reference/#تحديث-relay).
+يعتمد تحديث الصورة الذي يحتجزه relay. ينشر `Node Control/Update`. `{"status":"update approved"}`. للمسؤولين فقط: يخرج relay ويبدأ المشرف عليه الصورة التي يتبعها، فيفقد بياناته طوال هذه المدة. ولا يفعل شيئًا إلا مع relay مضبوط على `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`؛ أما أي relay آخر فيسجّل أنه تجاهله. ولا يسمّي الطلب أي صورة: لا مكان لوضع واحدة، وهذا هو المقصود. راجع [مرجع Relay](/ar/relay/reference/#تحديث-relay).
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2470,7 +2629,7 @@ extruder-1,Temperature,C,2026-09-27T19:29:54+00:00,2026-09-27T20:29:54+00:00,19.
 
 ### `GET /api/destinations`
 
-أين تذهب الإنذارات وقراءات الحافة، بإدخال واحد لكل نوع: `webhook` و`smtp` و`ntfy` و`gotify` و`discord_webhook` و`discord_bot` و`edge_publish`. لكل إدخال `fields` الخاصة به (المفتاح والتسمية والنوع وكونه سريًا أو مطلوبًا) و`enabled` و`state` (`active`: يرسل؛ `needs`: مفعّل وينتظر وجهته، و`missing` يسمّي ما ينتظره؛ `off`؛ `needs-restart`: محفوظ، ويطبّقه ناشر الحافة عند إعادة تشغيل HotLoop) و`values` الصريحة، و`set` الذي يبيّن أي الحقول السرية لها قيمة. لا تُعاد قيمة السر أبدًا. و`source` هو `saved` عندما حفظه مسؤول في الإعدادات و`environment` عندما أعطاه الـ chart أو البيئة. كل نوع مفعّل افتراضيًا ويبقى خاملًا إلى أن يجد مكانًا يرسل إليه؛ ولا يرفض أيٌّ منها البدء.
+وجهة الإنذارات وقراءات edge، بإدخال واحد لكل نوع: `webhook` و`smtp` و`ntfy` و`gotify` و`sms` و`discord_webhook` و`discord_bot` و`edge_publish`، وهذا الأخير لا يسرده IoT ويجيب على `PUT /api/destinations/edge_publish` بـ 404 كأي ميزة ينقصه. ولكل منها `fields` (المفتاح والتسمية والنوع وكونه سرًّا أو مطلوبًا) و`enabled` و`state` (`active`: يرسل؛ `needs`: مفعّل وينتظر وجهته، و`missing` يسمّي ما ينتظره؛ `off`؛ `needs-restart`: محفوظ، وينشره ناشر edge عند إعادة تشغيل HotLoop) و`values` الصريحة و`set` الذي يذكر أي حقول سرية لها قيمة. ولا تُعاد قيمة السر أبدًا. و`source` هو `saved` عندما حفظه مسؤول في الإعدادات و`environment` عندما قدّمه المخطط أو البيئة. كل نوع مفعّل افتراضيًا وخامل حتى تكون له جهة يرسل إليها؛ ولا شيء منها يمنع الإقلاع.
 
 ```json
 {"destinations":[{"id":"webhook","name":"Webhook","enabled":true,"state":"needs",
@@ -2480,7 +2639,7 @@ extruder-1,Temperature,C,2026-09-27T19:29:54+00:00,2026-09-27T20:29:54+00:00,19.
 
 ### `GET /api/opcua/server`
 
-ما الذي يفعله خادم OPC UA وكيف يسجّل العميل الدخول. `state` هو `active` أو `idle` (مصادقة HotLoop معطّلة فلا مستخدمين لتسجيل الدخول بهم؛ ويذكر `reason` ذلك) أو `off` أو `unavailable` (لا يوجد الخادم في هذا المنتج). وعندما يكون مفعّلًا، فإن `endpoint` هو عنوان URL الذي يتصل به العميل، ومع تفعيل المصادقة يكون `username` و`password` حساب الدخول الذي أنشأه HotLoop لعملاء OPC UA (`opcua-reader`، الذي يقرأ الوسوم والقيم ولا يفعل شيئًا آخر، بكلمة مرور مولَّدة). يحتاج إلى `users.manage` لأن كلمة المرور فيه. الخادم مفعّل افتراضيًا؛ ويمكن تغيير كلمة مروره كما تُغيَّر كلمة مرور أي مستخدم، ويجعل البدء التالي كلمة المرور المعروضة هنا تعمل من جديد.
+ما الذي يفعله خادم OPC UA وكيف يسجّل العميل الدخول. `state` هو `active` أو `idle` (مصادقة HotLoop معطّلة فلا يوجد مستخدمون للدخول؛ ويقول `reason` ذلك) أو `off`. والمنتج الذي لا يملك الخادم، IoT، يردّ بـ 404 مع `product` و`feature` كأي مسار آخر ينقصه (راجع [ليس في هذا المنتج](#غير-موجود-في-هذا-المنتج)). وعند تشغيله يكون `endpoint` هو عنوان URL الذي يتصل به العميل، ومع تفعيل المصادقة يكون `username` و`password` هما تسجيل الدخول الذي أنشأه HotLoop لعملاء OPC UA (`opcua-reader`، الذي يقرأ الوسوم والقيم ولا شيء غير ذلك، بكلمة مرور مولَّدة). ويحتاج إلى `users.manage` لأن كلمة المرور فيه. والخادم مفعّل افتراضيًا؛ ويمكن تغيير كلمة مروره كأي مستخدم، ويجعل الإقلاع التالي كلمة المرور المعروضة هنا تعمل من جديد.
 
 ### `PUT /api/destinations/{kind}`
 
@@ -2628,6 +2787,38 @@ extruder-1,Temperature,C,2026-09-27T19:29:54+00:00,2026-09-27T20:29:54+00:00,19.
 `id` هو معرّف الصف في مساره الخاص (لتغيّر الحالة، المعرّف الثابت للكيان)، ومع `at` و`kind` هو ما يرمّزه `next`: الصفحة التي بعد هذه هي كل ما هو أقدم تماماً بهذا الترتيب، مهما أُضيف في الأثناء. يُحذف `next` في الصفحة الأخيرة. `suppressed` هو عدد تغيّرات ذلك الكيان قبل هذا التغيّر التي لم تُسجَّل، لأنه كان يتغير أسرع من عشرة دفعة واحدة ثم واحد كل ثانيتين.
 
 `400` لنوع غير معروف، أو وقت مشوّه، أو `from` ليس قبل `to`، أو حد يزيد على 1000، أو مؤشر مختلَق، أو `entity` و`equipment_id` معاً؛ `404` لعقدة غير موجودة. `503` عندما لا يعمل سجل الأحداث في العملية التي تردّ.
+
+## شاشات تلفزيون الجدار
+
+يقترن تلفزيون الجدار برمز ثم يقرأ قائمة التشغيل الخاصة به.
+
+### `POST /api/tv/pair/start`
+
+بلا تسجيل دخول. يطلب التلفزيون رمزًا. يردّ بـ `{code, pollId, expiresIn}`؛ ويظهر الرمز (مثل `K7QM-4XPD`) على التلفزيون ويستمر عشر دقائق.
+
+### `GET /api/tv/pair/poll`
+
+بلا تسجيل دخول. `?id=<pollId>`. `{status: "waiting"}` إلى أن يعتمد مسؤول الرمز، ثم `{status: "paired", token}` مرة واحدة. والرمز المنتهي يردّ بـ 410.
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage` (مسؤول). الجسم `{code, name, playlist: [{dashboard, seconds}]}`. ينشئ حساب التلفزيون بدور العرض ويردّ بـ `{id, name}`. وتسمّي قائمة التشغيل شاشة Glass واحدة على الأقل، تُعرض كل منها من 5 إلى 3600 ثانية.
+
+### `GET /api/tv`
+
+`tv.manage`. كل تلفزيون مقترن مع قائمة تشغيله و`online` و`lastSeen`.
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`. الجسم `{name, playlist}`. يعيد تسمية التلفزيون ويستبدل قائمة تشغيله.
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`. يلغي اقتران التلفزيون؛ وتنتهي جلسته فورًا.
+
+### `GET /api/tv/boards`
+
+`tv.display`. قائمة تشغيل التلفزيون نفسه مع بطاقات كل شاشة Glass، `{id, name, playlist: [{seconds, board}], serverTime}`. يستطلعها التلفزيون ويقرأ القيم الحية من `GET /api/stream`.
 
 ## البث المباشر
 

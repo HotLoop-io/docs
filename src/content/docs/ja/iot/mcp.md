@@ -345,6 +345,9 @@ Glass画面、ブローカー、設備ツリーのノードを変更できるエ
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -397,6 +400,8 @@ Glass画面、ブローカー、設備ツリーのノードを変更できるエ
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+作成と更新のツールはフォームと同じボディを受け取るため、Kafka ターゲットの Kerberos、OAuth、クライアント証明書、スキーマレジストリの設定も MCP で同じように設定します。`options`(`sasl`、`kerberosRealm`、`kerberosKdc`、`oauthTokenUrl`、`clientCert`、`registryUrl`、`registryFormat` など)と `secrets`(`clientKey`、`keytab`、`oauthSecret`、`registryPassword`)に入れ、後者は書き込まれるだけで読み戻されません。保存されているものは `list_historian_targets` が `secretsSet` で示します。[ヒストリアンターゲット](/ja/iot/historian-targets/#サインイン)を参照してください。
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |

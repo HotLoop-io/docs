@@ -3,13 +3,13 @@
     "hotloop": {
       "slug": "HotLoop-io/hotloop",
       "ref": "v4.33.1",
-      "sha": "d24c437cee336b579bc37dcf624de349b75d3856",
+      "sha": "6e0b638be1bc720fc02c1e6d397d5278c534e3d8",
       "release": {
         "tag": "v4.33.1",
         "version": "4.33.1",
         "prerelease": false,
         "publishedAt": "2026-12-28T03:05:59Z",
-        "sha": "f35a9c811913fd7e8351c475fa14246d457fec1a"
+        "sha": "6e0b638be1bc720fc02c1e6d397d5278c534e3d8"
       }
     },
     "flow": {
@@ -27,7 +27,7 @@
     "cascade": {
       "slug": "HotLoop-io/hotloop-cascade",
       "ref": "hldocs2-ref",
-      "sha": "72bad58445c8ddaccac8ff07c3b4b2bfad7500a9",
+      "sha": "cccb43b216cbdb78db2b5a9e12aaac7f90c29cea",
       "release": {
         "tag": "v1.9.5",
         "version": "1.9.5",
