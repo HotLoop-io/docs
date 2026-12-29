@@ -3,10 +3,6 @@ title: "Конфигурация"
 description: "Всяка настройка, която Flow чете, стойността ѝ по подразбиране, променливата на средата и какво прави грешна стойност при стартиране."
 ---
 
-:::note[Обхваща и това, което предстои]
-Тази страница обхваща и някои неща, по-нови от HotLoop Flow 2.18.5, последната версия. Част от тях може да не са в това, което сте инсталирали. [Бележките по версиите](/bg/releases/) казват какво се е променило.
-:::
-
 Декларативен YAML с презаписване чрез променливи на средата. Можете да го валидирате, сравнявате, генерирате от ConfigMap и да разсъждавате за него, без да го изпълнявате, а това е всичко, което един конфигурационен файл трябва да позволява, и нищо повече. Всяко поле по-долу е по избор и е показано със стойността си по подразбиране.
 
 ```yaml
@@ -27,6 +23,9 @@ data:
   credentialSecret: ""      # empty means plaintext, which is refused by default
   allowPlaintextCredentials: false
   backupGenerations: 3
+
+writes:
+  enabled: true             # the write gate's master switch; off refuses every Modbus write and records it as refused
 
 history:
   retain: 100               # deployment records kept under data.dir/deployments; 0 keeps all
@@ -75,7 +74,7 @@ discovery:
   allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: true
+  enabled: false            # ships off; true turns it on, for the commands named here
   allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
@@ -144,9 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Заглавки за колектора, двойки `Name=value`, разделени със запетаи, добавени към тези във файла. За API ключ, който няма място в ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | Дисковата квота за трайните връзки и колко дълго доставено съобщение чака да бъде отбелязано като готово. |
 | `HOTLOOP_FLOW_TESTS_GATE` | [Бариерата при внедряване](/bg/flow/tests/#бариерата-на-внедряването), включена по подразбиране; `false` я изключва. |
+| `HOTLOOP_FLOW_WRITES_ENABLED` | Главният превключвател на [вратата за запис](/bg/flow/write-gate/), включен по подразбиране; `false` отказва всеки Modbus запис и го записва като отказан. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Журналиране. |
 | `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Възли за откриване, включени по подразбиране; `false` ги изключва. CIDR, разделени със запетаи, заменят частните диапазони по подразбиране. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Възелът exec, включен по подразбиране; `false` го изключва. Команди, разделени със запетаи, заменят инструментите за терена по подразбиране. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Exec възелът, изключен по подразбиране; `true` го включва и той изисква команди, зададени в `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` (разделени със запетаи), защото включен без нито една е грешка при стартиране. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Къде са плъгините и ключовете на издателите, на които се вярва. Ключове, разделени със запетаи. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Какво могат да ползват плъгините: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | Горните граници на паметта и времето за съобщение на възел на плъгин. |

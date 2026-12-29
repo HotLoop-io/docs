@@ -3,10 +3,6 @@ title: "Kiểm thử cạnh các luồng"
 description: "Viết tệp kiểm thử cạnh luồng, chạy trên đồng hồ giả lập, buộc việc triển khai vào kết quả đó, và không có gì thoát ra khỏi bài kiểm thử."
 ---
 
-:::note[Bao gồm cả những gì sắp có]
-Trang này cũng nói về một vài điểm mới hơn HotLoop Flow 2.18.5, bản phát hành mới nhất. Một phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết có gì thay đổi.
-:::
-
 "Thay đổi của tôi có làm hỏng dây chuyền không?" cần được trả lời trước khi triển khai, bởi người thực hiện thay đổi, chứ không phải lúc 3 giờ sáng bởi người trực. Vì vậy một luồng có thể có các bài kiểm thử, là YAML nằm cạnh tệp luồng và đi qua cùng một quy trình xem xét:
 
 ```yaml

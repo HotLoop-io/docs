@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.27.1
+reviewed: hotloop=4.33.1
 title: "PLC Gateway, PLC Historian and MQTT Historian"
 description: "PLC historian and MQTT historian in one box, with ISA-18.2 alarm management and a PLC gateway. Nineteen native drivers. Free to use."
 sidebar:

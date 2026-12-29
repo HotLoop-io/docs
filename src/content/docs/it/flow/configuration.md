@@ -3,10 +3,6 @@ title: "Configurazione"
 description: "Ogni impostazione che Flow legge, il suo valore predefinito, la variabile d'ambiente e cosa fa un valore errato all'avvio."
 ---
 
-:::note[Include ciò che sta per arrivare]
-Questa pagina descrive anche alcune novità più recenti di HotLoop Flow 2.18.5, l'ultima versione. Una parte potrebbe non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
-:::
-
 YAML dichiarativo con sostituzioni tramite variabili d'ambiente. Si può validare, confrontare, generare da un ConfigMap e ragionarci sopra senza eseguirlo, che è tutto ciò che un file di configurazione deve permettere e niente di più. Ogni campo qui sotto è facoltativo ed è mostrato al suo valore predefinito.
 
 ```yaml
@@ -27,6 +23,9 @@ data:
   credentialSecret: ""      # empty means plaintext, which is refused by default
   allowPlaintextCredentials: false
   backupGenerations: 3
+
+writes:
+  enabled: true             # the write gate's master switch; off refuses every Modbus write and records it as refused
 
 history:
   retain: 100               # deployment records kept under data.dir/deployments; 0 keeps all
@@ -75,7 +74,7 @@ discovery:
   allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: true
+  enabled: false            # ships off; true turns it on, for the commands named here
   allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
@@ -144,9 +143,10 @@ L'ambiente prevale sul file, che è l'unica suddivisione praticabile su Kubernet
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Intestazioni per il collector, coppie `Name=value` separate da virgole, aggiunte a quelle del file. Per una chiave API che non ha nulla da fare in un ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | La quota su disco dei fili durevoli e quanto a lungo un messaggio consegnato attende di essere segnato come completato. |
 | `HOTLOOP_FLOW_TESTS_GATE` | Il [gate di rilascio](/it/flow/tests/#il-gate-di-deploy), attivo per impostazione predefinita; `false` lo disattiva. |
+| `HOTLOOP_FLOW_WRITES_ENABLED` | L'interruttore generale del [write gate](/it/flow/write-gate/), attivo per impostazione predefinita; `false` rifiuta ogni scrittura Modbus e registra ciascuna come rifiutata. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Registrazione. |
 | `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Nodi di individuazione, attivi per impostazione predefinita; `false` li disattiva. I CIDR separati da virgole sostituiscono gli intervalli privati predefiniti. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Il nodo exec, attivo per impostazione predefinita; `false` lo disattiva. I comandi separati da virgole sostituiscono gli strumenti da campo predefiniti. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Il nodo exec, disattivato per impostazione predefinita; `true` lo attiva e servono comandi indicati in `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` (separati da virgole), perché attivarlo senza nessuno è un errore di avvio. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Dove si trovano i plugin e le chiavi dei publisher di cui fidarsi. Chiavi separate da virgole. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Cosa possono usare i plugin: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | I limiti di memoria e di tempo per messaggio di un nodo plugin. |

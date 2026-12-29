@@ -3,10 +3,6 @@ title: "Konfiguration"
 description: "Jede Einstellung, die Flow liest, ihr Standardwert, ihre Umgebungsvariable und was ein falscher Wert beim Start bewirkt."
 ---
 
-:::note[Behandelt auch, was kommt]
-Diese Seite behandelt auch einiges, das neuer ist als HotLoop Flow 2.18.5, die aktuelle Version. Manches davon ist in Ihrer Installation vielleicht noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
-:::
-
 Deklaratives YAML mit Überschreibung per Umgebungsvariablen. Sie können es validieren, vergleichen, aus einer ConfigMap erzeugen und darüber nachdenken, ohne es auszuführen, und das ist alles, was eine Konfigurationsdatei erlauben sollte, und nicht mehr. Jedes Feld unten ist optional und mit seinem Standardwert dargestellt.
 
 ```yaml
@@ -27,6 +23,9 @@ data:
   credentialSecret: ""      # empty means plaintext, which is refused by default
   allowPlaintextCredentials: false
   backupGenerations: 3
+
+writes:
+  enabled: true             # the write gate's master switch; off refuses every Modbus write and records it as refused
 
 history:
   retain: 100               # deployment records kept under data.dir/deployments; 0 keeps all
@@ -75,7 +74,7 @@ discovery:
   allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: true
+  enabled: false            # ships off; true turns it on, for the commands named here
   allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
@@ -144,9 +143,10 @@ Die Umgebung hat Vorrang vor der Datei, und das ist die einzige praktikable Auft
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Header für den Collector, `Name=value`-Paare, durch Kommas getrennt, zusätzlich zu denen in der Datei. Für einen API-Schlüssel, der nichts in einer ConfigMap zu suchen hat. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | Das Plattenkontingent für dauerhafte Leitungen und wie lange eine zugestellte Nachricht darauf wartet, als erledigt markiert zu werden. |
 | `HOTLOOP_FLOW_TESTS_GATE` | Das [Deploy-Gate](/de/flow/tests/#das-deploy-gate), standardmäßig eingeschaltet; `false` schaltet es aus. |
+| `HOTLOOP_FLOW_WRITES_ENABLED` | Der Hauptschalter des [Write Gate](/de/flow/write-gate/), standardmäßig an; `false` lehnt jeden Modbus-Schreibvorgang ab und hält jeden als abgelehnt fest. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Protokollierung. |
 | `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Discovery-Knoten, standardmäßig eingeschaltet; `false` schaltet sie aus. Durch Kommas getrennte CIDRs ersetzen die privaten Standardbereiche. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Der Exec-Knoten, standardmäßig eingeschaltet; `false` schaltet ihn aus. Durch Kommas getrennte Befehle ersetzen die Standard-Feldwerkzeuge. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Der Exec-Knoten, standardmäßig aus; `true` schaltet ihn ein, und er braucht Befehle in `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` (durch Kommas getrennt), denn eingeschaltet ohne Befehle ist ein Startfehler. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Wo die Plugins liegen und welchen Herausgeberschlüsseln vertraut wird. Schlüssel, durch Kommas getrennt. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Was Plugins nutzen dürfen: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | Die Obergrenzen für Speicher und Zeit pro Nachricht eines Plugin-Knotens. |

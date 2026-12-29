@@ -117,7 +117,7 @@ export const PRE = {
       'each piece tried against the real server it talks to: SAML, LDAP and Active Directory, SCIM, custom roles, external secrets, log streaming, variables, folders, insights, execution annotations, redaction policies, and S3 and Azure blob stores.'] },
   ],
   'cascade/quadlet': [
-    { sub: [ws('Not run: a real Raspberry Pi, and a Quadlet auto-update against ghcr.io itself.'), 'Run on bare metal (2026-11-17), on a real low-cost ARM board and with a Quadlet auto-update against ghcr.io itself.'] },
+    { sub: [ws('Not run: a real low-cost ARM board, and a Quadlet auto-update against ghcr.io itself.'), 'Run on bare metal (2026-11-17), on a real low-cost ARM board and with a Quadlet auto-update against ghcr.io itself.'] },
     { sub: [ws('the update path was not run there, and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'), 'and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'] },
   ],
   'install/quadlet': [
@@ -194,8 +194,8 @@ export const PRE = {
     { sub: [ws('(which is how the lab does it)'), ''] },
   ],
   'iot/broker': [
-    { sub: [ws('`internal/edgepublish` (the Gateway acting as a Sparkplug edge node) and `internal/fleet` (tracking registered edge relays) both connect'), 'Edge publish (the Gateway acting as a Sparkplug edge node) and fleet management (tracking registered relays) both connect'] },
-    { sub: [ws("`internal/edgepublish`, `internal/fleet`, or an external edge relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at"), "Edge publish, fleet management, or an external relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at"] },
+    { sub: [ws('`internal/edgepublish` (the Gateway acting as a Sparkplug edge node) and `internal/fleet` (tracking registered relays) both connect'), 'Edge publish (the Gateway acting as a Sparkplug edge node) and fleet management (tracking registered relays) both connect'] },
+    { sub: [ws("`internal/edgepublish`, `internal/fleet`, or an external relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at"), "Edge publish, fleet management, or an external relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at"] },
   ],
   'iot/backup': [
     { sub: [ws('`--restore-from=<dir>` is a `cmd/hotloop` flag, not an environment variable,'), '`--restore-from=<dir>` is a command-line flag on the `hotloop` binary, not an environment variable,'] },
@@ -204,7 +204,6 @@ export const PRE = {
     { sub: [ws("have no data yet in any of the tables `internal/backup.Tables` lists (a brand new, empty database is the normal case; `store.Migrate` will build the schema in step 3)."), 'have no data yet in any of the backed-up tables (a brand new, empty database is the normal case; the schema will be built in step 3).'] },
   ],
   'gateway/fleet': [
-    { sub: [ws('Off by default (`HOTLOOP_FLEET_ENABLED`): a deployment with no edge relays has no broker to point this at.'), 'Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your relays publish to.'] },
   ],
   'gateway/reports': [
     { sub: [ws('Alarm email is `internal/notify`.'), 'Alarm email is its own feature, [alarm notifications](/iot/notifications/).'] },
@@ -224,6 +223,7 @@ export const PRE = {
     { drop: /It only\s+creates and removes containers named `sfp-\*`/ },
   ],
   'relay/reference': [
+    { sub: [/^\| Source \| `cmd\/relay`[^\n]*\n/m, ''] },
     { sub: [ws('`cmd/relay` never imports `internal/store` (PostgreSQL/TimescaleDB), `internal/api` (the web UI and auth), `internal/mcpserver`, `internal/mcpclient`, `internal/automation` or `internal/entity` (the entity registry).'),
       'It carries no database, no web UI, no authentication, no MCP server or client, no automation engine and no entity registry.'] },
   ],
@@ -378,7 +378,7 @@ RSS is the process's own resident memory, read from \`/proc\`. It is not what \`
   ],
 
   'iot/protocols': [
-    { sub: [/^## The (?:eighteen|nineteen) native drivers$/m, '## Native drivers'] },
+    { sub: [/^## The (?:eighteen|nineteen|twenty) native drivers$/m, '## Native drivers'] },
     { rewrite: 'What each driver has been run against', text: `Every driver has been run against the real protocol, and the core drivers have been run on bare metal (2026-11-17). Kafka goes out as an event stream.
 
 Vendors differ about their defaults: which certificates and token policies an OPC UA server offers, what a BACnet controller puts in its object list, which MIBs an SNMP device serves, how a PLC numbers its data. A new device at a new site is still a commissioning job, so compare a known value on the integration's probe with the device's own display before you trust a screen.` },
@@ -572,7 +572,6 @@ add('flow/flowlab',
   { cut: /That is the event structure, and it is not built/ },
   { cut: /A scripted serial device, to test a cable pull or a run of garbage frames, is not built/ });
 add('iot/dashboards', { drop: /^- \*\*Holding a button\.\*\*/ });
-add('iot/protocols', { sub: [ws("HotLoop's Sparkplug edge node and Relay against Ignition's MQTT Engine are next and not done."), "Next: HotLoop's Sparkplug edge node and Relay will run against Ignition's MQTT Engine."] });
 // The keyword block goes in front of the Native drivers heading, which the page gets from the rename in the page rules above, so it has to run after them (it was in PRE, where the heading does not exist yet).
 add('iot/protocols', { sub: [ws('## Native drivers'), `## EtherNet/IP gateway software for the plant floor
 
@@ -580,7 +579,7 @@ Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Try 
 
 ## Is HotLoop a PLC gateway for more than Modbus?
 
-Yes. HotLoop ships nineteen native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
+Yes. HotLoop ships twenty native drivers, including OPC UA, Modbus TCP and RTU, MQTT and Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP and SNMP. Each driver lists what it was tested against. As a PLC gateway it is a Modbus TCP gateway, an OPC UA gateway, an MQTT Sparkplug B gateway and a Siemens S7 gateway in one program.
 
 ## Native drivers`] });
 
@@ -727,7 +726,6 @@ add("iot/home-pack",
 add("iot/home-assistant-import",
   para("Bring the home you built across.", "Bring the home you built across. Upload the backup Home Assistant made, read what HotLoop will do with it, and confirm. Your automations, scripts and scenes arrive as HotLoop rules and scripts. Every device Home Assistant knew is matched to the entity HotLoop already has for it."),
   para("It is a reading of a file.", "It is a reading of a file. Nothing in the backup runs. HotLoop keeps only the few configuration files it needs. The recorder database and the media in the backup are skipped as the file streams past."),
-  para("2. Point your devices at HotLoop first", "2. Point your devices at HotLoop first, so there is something to match. Send MQTT devices to HotLoop's broker ([MQTT discovery](/iot/mqtt-discovery/)). Add Shellys and cameras by address ([Shelly devices](/iot/shelly/), [ONVIF cameras](/iot/onvif/))."),
   para("Home Assistant's registry gives every entity", "Home Assistant's registry gives every entity a `unique_id`. A device that announces itself to HotLoop's broker carries the same one. So HotLoop matches on that first, and on the same `entity_id` second. A rule that watched `light.kitchen` in Home Assistant watches whatever HotLoop calls that light now."),
   para("An entity with no match is listed", "An entity with no match is listed with what to do about it. Bring the device in over MQTT, or add the Shelly or the camera by address. For a Zigbee, Z-Wave, Matter or Thread device, use its MQTT bridge. That means Zigbee2MQTT, Z-Wave JS UI or a Matter bridge."),
   para("Triggers: state", "Triggers: state (with `from`, `to` and `for`), numeric state (one limit, as a crossing), clock time. Also time pattern (hours and minutes), sun with an offset, Home Assistant starting, MQTT topic and webhook."),
@@ -793,7 +791,7 @@ add('cascade/mcp',
   { sub: [ws("An agent step can call tools on outside MCP servers: a historian's, a CMMS's, a vendor's, one your own team runs."), "An agent step can call tools on outside MCP servers. Those are a historian's, a CMMS's, a vendor's, or one your own team runs."] },
   { sub: [ws("The step is `ai.agent`, \"AI: run an agent\", and its tools are now two kinds side by side: other workflows in the same project, as before, and the tools of the MCP servers you add to it."), "The step is `ai.agent`, \"AI: run an agent\". Its tools are now two kinds side by side. One is other workflows in the same project, as before. The other is the tools of the MCP servers you add to it."] },
   { sub: [ws("It speaks streamable HTTP, and the older HTTP+SSE for servers that haven't moved over, at the protocol versions Cascade's own server speaks (the client offers the newest, 2026-07-28, and settles on the newest the server also has, down to 2024-11-05)."), "It speaks streamable HTTP, and the older HTTP+SSE for servers that haven't moved over. It uses the protocol versions Cascade's own server speaks. The client offers the newest, 2026-07-28. It settles on the newest the server also has, down to 2024-11-05."] },
-  { sub: [ws("The handshake and every call run over TLS, and the client uses ML-KEM-1024 with P-384 for its post-quantum key exchange, falling back to classical only for a server that does not have it."), "The handshake and every call run over TLS. The client uses ML-KEM-1024 with P-384 for its post-quantum key exchange. It falls back to classical only for a server that does not have it."] },
+  { sub: [ws("The handshake and every call run over TLS, and the client prefers the strongest post-quantum key exchange, ML-KEM-1024 with P-384, and falls back to classical only for a server that does not offer it."), "The handshake and every call run over TLS. The client prefers the strongest post-quantum key exchange, ML-KEM-1024 with P-384. It falls back to classical only for a server that does not offer it."] },
   { sub: [ws("It is a credential like any other, so it is sealed in the vault, kept in a project, shared into other projects to be used and never read there, readable and writable from the editor, the REST API and Cascade's own MCP server, and scrubbed from everything a run saves or logs."), "It is a credential like any other. It is sealed in the vault and kept in a project. It can be shared into other projects to be used and never read there. It is readable and writable from the editor, the REST API and Cascade's own MCP server. It is scrubbed from everything a run saves or logs."] },
   { sub: [ws("Plain `http` is accepted only to this machine or a private network address, because a token in the clear across a plant network is the thing the TLS is there to prevent."), "Plain `http` is accepted only to this machine or a private network address. A token in the clear across a plant network is the thing the TLS is there to prevent."] },
   { sub: [ws("A server on a private or local address is reached when an admin has opened that address in `HOTLOOP_CASCADE_EGRESS_ALLOW`, and not before; the error says so."), "An admin opens a private or local address in `HOTLOOP_CASCADE_EGRESS_ALLOW`. Then a server there is reached. Before then, the error says so."] },

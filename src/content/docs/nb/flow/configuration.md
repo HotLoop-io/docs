@@ -3,10 +3,6 @@ title: "Konfigurasjon"
 description: "Hver innstilling Flow leser, standardverdien, miljøvariabelen som overstyrer den, og hva en ugyldig verdi gjør ved oppstart."
 ---
 
-:::note[Dekker det som kommer]
-Denne siden dekker også noen ting som er nyere enn HotLoop Flow 2.18.5, den siste utgaven. Deler av det er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
-:::
-
 Deklarativ YAML med overstyring fra miljøvariabler. Du kan validere den, sammenligne den, generere den fra en ConfigMap og resonnere om den uten å kjøre den, og det er alt en konfigurasjonsfil skal la deg gjøre, og ikke mer. Alle feltene nedenfor er valgfrie og vist med standardverdien.
 
 ```yaml
@@ -27,6 +23,9 @@ data:
   credentialSecret: ""      # empty means plaintext, which is refused by default
   allowPlaintextCredentials: false
   backupGenerations: 3
+
+writes:
+  enabled: true             # the write gate's master switch; off refuses every Modbus write and records it as refused
 
 history:
   retain: 100               # deployment records kept under data.dir/deployments; 0 keeps all
@@ -75,7 +74,7 @@ discovery:
   allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: true
+  enabled: false            # ships off; true turns it on, for the commands named here
   allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
@@ -144,9 +143,10 @@ Miljøet går foran filen, som er den eneste fungerende delingen på Kubernetes:
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Headere for samleren, `Name=value`-par atskilt med komma, lagt til dem i filen. For en API-nøkkel som ikke har noe i en ConfigMap å gjøre. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | Diskkvoten for varige ledninger, og hvor lenge en levert melding venter på å bli markert som ferdig. |
 | `HOTLOOP_FLOW_TESTS_GATE` | [Utrullingsporten](/nb/flow/tests/#utrullingsporten), på som standard; `false` slår den av. |
+| `HOTLOOP_FLOW_WRITES_ENABLED` | Hovedbryteren for [skrivegrinda](/nb/flow/write-gate/), på som standard; `false` avviser hver Modbus-skriving og logger hver enkelt som avvist. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Logging. |
 | `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Oppdagelsesnoder, på som standard; `false` slår dem av. Kommaseparerte CIDR-er erstatter de private standardområdene. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Exec-noden, på som standard; `false` slår den av. Kommaseparerte kommandoer erstatter standardverktøyene for felt. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Exec-noden, av som standard; `true` slår den på, og den trenger kommandoer oppgitt i `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` (kommaseparert), fordi påslått uten noen er en oppstartsfeil. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Hvor pluginene ligger, og utgivernøklene som skal stoles på. Nøkler atskilt med komma. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Hva plugins kan bruke: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | Taket for minne og tid per melding i en plugin-node. |

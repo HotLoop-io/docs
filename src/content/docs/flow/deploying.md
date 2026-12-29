@@ -5,10 +5,6 @@ description: "Flow on Kubernetes with Helm, on a box with Podman and Quadlet, or
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Flow 2.18.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 Three ways in, all from the same image, `ghcr.io/hotloop-io/hotloop-flow`, built
 for amd64 and arm64:
 
@@ -73,7 +69,7 @@ To choose your own instead:
 
 ```bash
 helm install line3-flows hotloop-flow/hotloop-flow \
-  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
+  --set auth.passwordHash="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.22.0 hash-password -password 'something-long')" \
   --set hotloopFlow.credentialSecret="$(openssl rand -hex 32)"
 ```
 
@@ -184,7 +180,7 @@ On a pod you run yourself, mount the PEM and set `HOTLOOP_FLOW_ASSERTION_PUBLIC_
 | `audit.maxBytes`, `audit.keep` | 16 MiB, `4` | When `/data/audit.log` rotates, and how many rotated files stay beside it. |
 | `tests.gate`, `tests.timeout` | on, `2m` | `true` refuses a deploy whose flows fail `/data/flows.test.yaml`. With no suite there is nothing to fail and the deploy goes through. `false` deploys without checking. |
 | `discovery.enabled`, `discovery.allowedCIDRs` | on, the private ranges | The scan nodes, bounded by the list. Name your own networks to replace it. Enabled with an empty list refuses to start. |
-| `exec.enabled`, `exec.allowedCommands` | on, a short list of field tools | The exec node. Name your own commands to replace the list. Same rule. |
+| `exec.enabled`, `exec.allowedCommands` | off, a short list of field tools in the chart | The exec node ships disabled. Set it on and name the commands a flow may run. Enabled with an empty list refuses to start. |
 | `files.allowedPaths` | empty | Extra trees the file nodes may reach beyond `/data`. |
 | `secrets.mounts` | empty | Secrets to mount read-only, each `{secretName, mountPath}`, for a tls-config's files and `ew_credentialFiles`. Each path joins the secret scope and never the file nodes'. |
 | `plugins.enabled` | on | [Plugins](/flow/plugins/). On, with `plugins.trustedKeys` empty, every plugin is refused. |
@@ -220,7 +216,7 @@ so the unit can be copied around, committed and reviewed without carrying
 anything that matters.
 
 ```bash
-printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 \
+printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.22.0 \
   hash-password -password 'something-long')" | podman secret create hotloop-flow-admin-hash -
 printf '%s' "$(openssl rand -hex 32)" | podman secret create hotloop-flow-credential-secret -
 ```
@@ -239,7 +235,7 @@ After=network-online.target
 
 [Container]
 ContainerName=hotloop-flow
-Image=ghcr.io/hotloop-io/hotloop-flow:2.18.5
+Image=ghcr.io/hotloop-io/hotloop-flow:2.22.0
 PublishPort=1880:1880
 Volume=hotloop-flow-data:/data
 Environment=HOTLOOP_FLOW_ADMIN_USER=admin
@@ -327,9 +323,9 @@ To try it, not to run a line on:
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
-  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.18.5 hash-password -password 'something-long')" \
+  -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH="$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.22.0 hash-password -password 'something-long')" \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.18.5
+  ghcr.io/hotloop-io/hotloop-flow:2.22.0
 ```
 
 Then open <http://localhost:1880>. That credential secret is new every time you

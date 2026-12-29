@@ -3,10 +3,6 @@ title: "Sicherheitshaltung"
 description: "Ohne Anmeldung kein Start, exec ist aus, Datei-Knoten sind eingegrenzt, Zugangsdaten verschlüsselt. Was Flow ablehnt und wie man es abschaltet."
 ---
 
-:::note[Behandelt auch, was kommt]
-Diese Seite behandelt auch einiges, das neuer ist als HotLoop Flow 2.18.5, die aktuelle Version. Manches davon ist in Ihrer Installation vielleicht noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
-:::
-
 Die Regel darunter: Wer einen Flow deployen kann, kann die Maschine Dinge tun lassen, denn dafür sind Flows da. Also wird „wer einen Flow deployen darf“ vom Betreiber beantwortet, und nie von einem Standardwert.
 
 **Er startet nicht ohne Authentifizierung.** Keine Warnung in einem Log, das niemand liest, kein Standardwert, den man hoffentlich ändert: ein Startfehler mit der Lösung direkt daneben. Das Abschalten erfordert `HOTLOOP_FLOW_INSECURE=true` in der Umgebung, weil eine Konfigurationsdatei das nicht allein kann: Die Datei ist der Ort, an dem ein Copy-and-paste landet. Wer es tut, bekommt bei jedem Start eine Warnung im Log, und der Editor trägt ein **no login**-Abzeichen, damit der Nächste weiß, dass die Tür offen ist.

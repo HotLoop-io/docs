@@ -3,10 +3,6 @@ title: "Tester ved siden av flytene"
 description: "Skriv en testfil ved siden av en flyt, kjør den på en simulert klokke, la utrullingen avhenge av den, så forlater ingenting testen."
 ---
 
-:::note[Dekker det som kommer]
-Denne siden dekker også noen ting som er nyere enn HotLoop Flow 2.18.5, den siste utgaven. Deler av det er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
-:::
-
 «Ødela endringen min linjen?» skal få svar før utrullingen, av den som gjør endringen, ikke klokken 03 om natten av den som har vakt. Derfor kan en flyt ha tester, og de er YAML som ligger ved siden av flytfilen og går gjennom samme gjennomgang:
 
 ```yaml

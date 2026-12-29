@@ -3,10 +3,6 @@ title: "Sikkerhetsholdning"
 description: "Uten pålogging starter den ikke, exec er avslått, filnoder er avgrenset og legitimasjon er kryptert. Hva Flow avviser, og hvordan du slår det av."
 ---
 
-:::note[Dekker det som kommer]
-Denne siden dekker også noen ting som er nyere enn HotLoop Flow 2.18.5, den siste utgaven. Deler av det er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
-:::
-
 Regelen under det hele: alle som kan rulle ut en flyt, kan få maskinen til å gjøre ting, for det er det flyter er til for. Derfor besvares «hvem som kan rulle ut en flyt» av operatøren, og aldri av en standardverdi.
 
 **Den starter ikke uten autentisering.** Ikke en advarsel i en logg ingen leser, ikke en standardverdi du forventes å endre: en oppstartsfeil med rettelsen skrevet ved siden av. Å slå den av krever `HOTLOOP_FLOW_INSECURE=true` i miljøet, fordi en konfigurasjonsfil ikke kan gjøre det alene: filen er der en kopier og lim inn havner. Gjør du det, advarer loggen ved hver oppstart, og editoren bærer et **no login**-merke, slik at neste person vet at døren står åpen.
