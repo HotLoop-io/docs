@@ -33,7 +33,7 @@ Hva det betyr en dårlig natt:
 
 Den kjører også de eksisterende flytene dine uendret. Det står [lenger ned](/nb/flow/migrating-from-node-red/), fordi det er en funksjon, ikke poenget.
 
-Gjeldende utgivelse er `2.22.0`. Avbildningen er `ghcr.io/hotloop-io/hotloop-flow:2.22.0` for amd64 og arm64, Helm-repoet er `https://hotloop.io/hotloop-flow/`, og [Deploye Flow](/nb/flow/deploying/) har Kubernetes, Podman og Quadlet. Den har 117 nodetyper for meldinger og 39 for FlowLab-diagrammer. Bruk hjemme er gratis, det samme er bruk i skoler, ideelle organisasjoner og offentlig sektor, og bruk gjennom EmberNet, en partnerplattform, forretningsbruk inkludert, er ubegrenset, under HotLoop Source License Agreement.
+Gjeldende utgivelse er `2.22.1`. Avbildningen er `ghcr.io/hotloop-io/hotloop-flow:2.22.1` for amd64 og arm64, Helm-repoet er `https://hotloop.io/hotloop-flow/`, og [Deploye Flow](/nb/flow/deploying/) har Kubernetes, Podman og Quadlet. Den har 117 nodetyper for meldinger og 39 for FlowLab-diagrammer. Bruk hjemme er gratis, det samme er bruk i skoler, ideelle organisasjoner og offentlig sektor, og bruk gjennom EmberNet, en partnerplattform, forretningsbruk inkludert, er ubegrenset, under HotLoop Source License Agreement.
 
 ## Tallene
 

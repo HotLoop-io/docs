@@ -33,7 +33,7 @@ LabVIEW の仕事を現場でやりたい。HotLoop は LabVIEW と互換で、�
 
 既存のフローもそのまま実行できます。これは要点ではなく機能のひとつなので、[後ほど](/ja/flow/migrating-from-node-red/)説明します。
 
-現在のリリースは `2.22.0` です。イメージは amd64 と arm64 向けの `ghcr.io/hotloop-io/hotloop-flow:2.22.0`、Helm リポジトリは `https://hotloop.io/hotloop-flow/` で、[Flow のデプロイ](/ja/flow/deploying/)に Kubernetes、Podman、Quadlet があります。メッセージ用のノードタイプが 117、FlowLab ダイアグラム用が 39 あります。家庭での利用は無料で、学校、非営利団体、政府の利用も無料です。パートナープラットフォームである EmberNet 経由の利用は、事業利用を含めて制限がなく、HotLoop Source License Agreement に従います。
+現在のリリースは `2.22.1` です。イメージは amd64 と arm64 向けの `ghcr.io/hotloop-io/hotloop-flow:2.22.1`、Helm リポジトリは `https://hotloop.io/hotloop-flow/` で、[Flow のデプロイ](/ja/flow/deploying/)に Kubernetes、Podman、Quadlet があります。メッセージ用のノードタイプが 117、FlowLab ダイアグラム用が 39 あります。家庭での利用は無料で、学校、非営利団体、政府の利用も無料です。パートナープラットフォームである EmberNet 経由の利用は、事業利用を含めて制限がなく、HotLoop Source License Agreement に従います。
 
 ## 数値
 
