@@ -238,6 +238,14 @@ export const SLUG_RULES = {
   'releases/cascade-0-1-1': [
     [ws('The registry is private. `podman login ghcr.io` as root once, or the pull fails and the box stays on what it has.'), 'The registry was private for this release, so it wanted a `podman login ghcr.io` as root first. The image and chart are public from 0.1.2 on and pull with no login.'],
   ],
+  // The 2.22.0 notes are tagged and cannot change, and four of their sentences run past 20 words, which the Language Guide caps. Same facts, shorter sentences.
+  'releases/flow-2-22-0': [
+    [ws('puts every Modbus write a flow makes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record, a range check and an off switch.'), 'puts every Modbus write a flow makes through the write gate HotLoop Gateway uses. A value never reaches your equipment without a record, a range check and an off switch.'],
+    [ws("Every Modbus write goes through the gate: the master switch first, then the target's writable flag and range, then an audit row opened before the value is sent and completed after."), "Every Modbus write goes through the gate. The master switch checks first, then the target's writable flag and range. An audit row opens before the value is sent and completes after."],
+    [ws('The row names the device and unit, the target (such as `holding:100:float32`), the value or list, and the flow and node that asked.'), 'The row names the device and unit, the target (such as `holding:100:float32`) and the value or list. It also names the flow and node that asked.'],
+    [ws('so a flow that wrote yesterday writes today.'), 'so a flow that wrote yesterday still writes.'],
+    [ws('The first start adds two tables, `write_tag` and `write_audit`, to your state database, and nothing else in your data changes.'), 'The first start adds two tables to your state database, `write_tag` and `write_audit`. Nothing else in your data changes.'],
+  ],
   // The only Apache text left is about the ported Node-RED files, which keep their own headers. The sync refuses the word on purpose, so say it without naming the license.
   'releases/flow-2-2-0': [
     [ws('The ported Node-RED files keep their Apache-2.0 headers and credits, so the Apache text now ships in `LICENSES/Apache-2.0.txt` next to `NOTICE`,'), 'The ported Node-RED files keep their original license headers and credits, so their license text now ships in `LICENSES/` next to `NOTICE`,'],
