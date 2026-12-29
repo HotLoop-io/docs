@@ -336,6 +336,9 @@ function image(e, alt, target, baseDir, all) {
   return `![${alt}](${t.url})`;
 }
 
+// hotloop's docs/EDGE-RELAY.md became a "Moved" stub for docs/RELAY.md when Edge Relay was renamed to Relay (4.32), and other docs still link to the old name.
+const MOVED_FILES = { 'hotloop:docs/EDGE-RELAY.md': 'docs/RELAY.md' };
+
 function rewriteLinks(text, page) {
   const e = page.entry;
   const repoInfo = REPOS[e.repo];
@@ -385,7 +388,9 @@ function rewriteLinks(text, page) {
       warn(`${e.slug}: anchor #${anchor} is not on any page, link text kept: ${label}`);
       return label;
     }
-    const resolved = posix.normalize(posix.join(baseDir, pathPart));
+    // A source file that now says only "Moved" points readers at its successor: links to the old name land on the new page, anchors and all.
+    const resolved0 = posix.normalize(posix.join(baseDir, pathPart));
+    const resolved = MOVED_FILES[`${e.repo}:${resolved0}`] ?? resolved0;
     const key = `${e.repo}:${resolved}`;
     let dest = anchor ? anchorToSlug.get(`${key}#${anchor}`) : null;
     if (!dest) dest = fileToSlug.get(key);

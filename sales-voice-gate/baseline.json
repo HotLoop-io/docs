@@ -3,9 +3,6 @@
     "SentenceLength": 3,
     "GuideChain": 1
   },
-  "cascade/ai": {
-    "SentenceLength": 10
-  },
   "cascade/approvals": {
     "SentenceLength": 2
   },
@@ -21,11 +18,6 @@
     "SentenceLength": 17
   },
   "cascade/file-steps": {
-    "GuideChain": 1
-  },
-  "cascade/git": {
-    "Grade": 1,
-    "SentenceLength": 17,
     "GuideChain": 1
   },
   "cascade/governance": {
@@ -954,6 +946,10 @@
     "Grade": 1,
     "SentenceLength": 1
   },
+  "releases/hotloop-4-32-27": {
+    "Grade": 1,
+    "SentenceLength": 1
+  },
   "releases/hotloop-4-32-3": {
     "SentenceLength": 1
   },
@@ -1021,9 +1017,5 @@
   "transmitter/wire-format": {
     "Grade": 1,
     "SentenceLength": 22
-  },
-  "releases/hotloop-4-32-27": {
-    "Grade": 1,
-    "SentenceLength": 1
   }
 }

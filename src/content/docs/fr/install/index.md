@@ -25,8 +25,8 @@ Il y a deux façons d'exécuter un produit HotLoop pour de bon : Helm sur k3s o
 | [HotLoop Edge](/fr/edge/overview/) | 4.33.1 | Oui | Oui | [Installer Edge](/fr/edge/install/) |
 | [HotLoop Gateway](/fr/gateway/overview/) | 4.33.1 | Oui | Oui | [Installer Gateway](/fr/gateway/install/) |
 | [HotLoop Relay](/fr/relay/overview/) | 4.33.1 | Oui | Oui | [Installer Relay](/fr/relay/install/) |
-| [HotLoop Flow](/fr/flow/overview/) | 2.18.5 | Oui | Oui | [Installer Flow](/fr/flow/install/) |
-| [HotLoop Cascade](/fr/cascade/overview/) | 1.7.1 | Oui, sans connexion | Oui, sans connexion, voir [Cascade avec Podman Quadlet](/fr/cascade/quadlet/) | [Exécuter Cascade](/fr/cascade/running/) |
+| [HotLoop Flow](/fr/flow/overview/) | 2.22.1 | Oui | Oui | [Installer Flow](/fr/flow/install/) |
+| [HotLoop Cascade](/fr/cascade/overview/) | 1.9.5 | Oui, sans connexion | Oui, sans connexion, voir [Cascade avec Podman Quadlet](/fr/cascade/quadlet/) | [Exécuter Cascade](/fr/cascade/running/) |
 | [HotLoop for CODESYS](/fr/codesys/overview/) | 0.3.15 | Oui, ou l'App Store EmberCORE | Non | [Installer HotLoop for CODESYS](/fr/codesys/install/) |
 | [HotLoop Transmitter](/fr/transmitter/overview/) | 1.3.0 | Non, c'est une bibliothèque CODESYS | Non, c'est une bibliothèque CODESYS | [Installer Transmitter](/fr/transmitter/install/) |
 

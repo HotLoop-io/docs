@@ -121,8 +121,8 @@ export const PRE = {
     { sub: [ws('the update path was not run there, and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'), 'and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'] },
   ],
   'install/quadlet': [
-    { sub: [ws('Edge and IoT were generated and compared, not run. Under systemd on a real Pi: not yet.'), 'Edge and IoT run on the same units, and have been run under systemd on a real Pi, on bare metal (2026-11-17).'] },
-    { sub: [ws('and were checked by the guard, not run. Under systemd as root on a real Pi: not yet.'), 'and have been run under systemd as root on a real Pi, on bare metal (2026-11-17).'] },
+    { sub: [ws('Edge and IoT were generated and compared, not run. Under systemd on a real Pi: not yet.'), 'Edge and IoT run on the same units, and have been run under systemd on a real low-cost box, on bare metal (2026-11-17).'] },
+    { sub: [ws('and were checked by the guard, not run. Under systemd as root on a real Pi: not yet.'), 'and have been run under systemd as root on a real low-cost box, on bare metal (2026-11-17).'] },
     { sub: [ws("That move has been run, IoT to Edge to the Gateway on one set of volumes. Going back down a product hasn't been yet, so don't, on a box you care about."),
       "That move has been run, IoT to Edge to the Gateway on one set of volumes. Going back down a product is not a move to make on a box you care about."] },
   ],
@@ -813,11 +813,6 @@ add('cascade/mcp',
   { sub: [ws("A server that can't be reached at the start of a turn, or that refuses the credential, fails the step with the reason, and never with the token in it."), "A server that can't be reached at the start of a turn fails the step with the reason. So does one that refuses the credential. The reason never has the token in it."] },
   { sub: [ws("Cascade never writes to equipment, and an outside tool is not an exception it makes for itself: a tool that moves a valve is the server's, and `approve` is how you put a person in front of it."), "Cascade never writes to equipment, and an outside tool is not an exception it makes for itself. A tool that moves a valve is the server's. `approve` is how you put a person in front of it."] },
   { sub: [ws("A model reading a tool's answer can be led by it, so give an agent the tools its job needs, set the ones that change something to wait, and let the audit log be what you read afterward."), "A model reading a tool's answer can be led by it. So give an agent the tools its job needs. Set the ones that change something to wait. Let the audit log be what you read afterward."] });
-add('cascade/ai',
-  { sub: [ws("Two steps ask a language model: **AI: ask a model** (`ai.chat`) for one answer, and **AI: run an agent** (`ai.agent`) for a model that works toward a goal using your other workflows, and the tools of outside MCP servers, as its tools."), "Two steps ask a language model. **AI: ask a model** (`ai.chat`) is for one answer. **AI: run an agent** (`ai.agent`) is for a model that works toward a goal. It uses your other workflows, and the tools of outside MCP servers, as its tools."] },
-  { sub: [ws("A server is a credential of the type **MCP server**, so its address and token are sealed in the credential vault."), "A server is a credential of the type **MCP server**. Its address and token are sealed in the credential vault."] },
-  { sub: [ws("You choose which of its tools the agent may use, and which of them wait for a person's approval before they are called."), "You choose which of its tools the agent may use. You choose which of them wait for a person's approval before they are called."] },
-  { sub: [ws("Those approvals are the same ones an **Ask for approval** step makes, with the same page and record, and every call is a row in the audit log."), "Those approvals are the same ones an **Ask for approval** step makes, with the same page and record. Every call is a row in the audit log."] });
 add('cascade/mcp',
   { sub: [ws("`writes` means every tool the server doesn't mark read only, which is how a server says a tool changes something."), "`writes` means every tool the server doesn't mark read only. That is how a server says a tool changes something."] },
 );
@@ -1082,3 +1077,8 @@ add('cascade/status', { sub: [ws("1.8.0 gives the editor a real keyboard: Ctrl+K
 add('cascade/status', { sub: [ws("1.8.1 makes the MCP client offer ML-KEM-1024 as its one post-quantum exchange, and 1.8.2 is 1.8.1 with the arm64 image added."), "1.8.1 makes the MCP client offer ML-KEM-1024 as its one post-quantum exchange. 1.8.2 is 1.8.1 with the arm64 image added."] });
 add('cascade/status', { sub: [ws("1.9.2 finishes private AI: an agent that answers while the model is still writing, evals that score a workflow before a change goes live, search over your own documents with a permission filter, conversation memory, images and files for a vision model, model use and budgets, a fallback model, and a GPU that starts and stops with the work. It adds nine tables,"), "1.9.2 finishes private AI. An agent answers while the model is still writing, and evals score a workflow before a change goes live. You search your own documents with a permission filter and keep conversation memory. A vision model takes images and files. Model use and budgets, a fallback model, and a GPU that starts and stops with the work come with it. It adds nine tables,"] });
 add('cascade/status', { sub: [ws("1.9.5 makes the image keep its data in `/data`, so a volume mounted there just works, and an install with its database in the old folder keeps reading it."), "1.9.5 makes the image keep its data in `/data`, so a volume mounted there just works. An install with its database in the old folder keeps reading it."] });
+// The source says Pi in these three places. The site says what the box is, so a buyer reads "low-cost box" and no board's name.
+add('relay/reference',
+  { sub: [ws('because a low-cost box 3 or a 32-bit Pi OS install'), 'because a low-cost 32-bit ARM box or a 32-bit Debian install'] });
+add('iot/backup',
+  { sub: [ws('The Pi that outgrew its file.'), 'The box that outgrew its file.'] });

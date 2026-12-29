@@ -25,8 +25,8 @@ editUrl: false
 | [HotLoop Edge](/ar/edge/overview/) | 4.33.1 | نعم | نعم | [تثبيت Edge](/ar/edge/install/) |
 | [HotLoop Gateway](/ar/gateway/overview/) | 4.33.1 | نعم | نعم | [تثبيت Gateway](/ar/gateway/install/) |
 | [HotLoop Relay](/ar/relay/overview/) | 4.33.1 | نعم | نعم | [تثبيت Relay](/ar/relay/install/) |
-| [HotLoop Flow](/ar/flow/overview/) | 2.18.5 | نعم | نعم | [تثبيت Flow](/ar/flow/install/) |
-| [HotLoop Cascade](/ar/cascade/overview/) | 1.7.1 | نعم، دون تسجيل دخول | نعم، دون تسجيل دخول, انظر [Cascade مع Podman Quadlet](/ar/cascade/quadlet/) | [تشغيل Cascade](/ar/cascade/running/) |
+| [HotLoop Flow](/ar/flow/overview/) | 2.22.1 | نعم | نعم | [تثبيت Flow](/ar/flow/install/) |
+| [HotLoop Cascade](/ar/cascade/overview/) | 1.9.5 | نعم، دون تسجيل دخول | نعم، دون تسجيل دخول, انظر [Cascade مع Podman Quadlet](/ar/cascade/quadlet/) | [تشغيل Cascade](/ar/cascade/running/) |
 | [HotLoop for CODESYS](/ar/codesys/overview/) | 0.3.15 | نعم، أو متجر تطبيقات EmberCORE | لا | [تثبيت HotLoop for CODESYS](/ar/codesys/install/) |
 | [HotLoop Transmitter](/ar/transmitter/overview/) | 1.3.0 | لا، فهو مكتبة CODESYS | لا، فهو مكتبة CODESYS | [تثبيت Transmitter](/ar/transmitter/install/) |
 

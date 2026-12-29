@@ -25,8 +25,8 @@ editUrl: false
 | [HotLoop Edge](/el/edge/overview/) | 4.33.1 | Ναι | Ναι | [Εγκατάσταση του Edge](/el/edge/install/) |
 | [HotLoop Gateway](/el/gateway/overview/) | 4.33.1 | Ναι | Ναι | [Εγκατάσταση του Gateway](/el/gateway/install/) |
 | [HotLoop Relay](/el/relay/overview/) | 4.33.1 | Ναι | Ναι | [Εγκατάσταση του Relay](/el/relay/install/) |
-| [HotLoop Flow](/el/flow/overview/) | 2.18.5 | Ναι | Ναι | [Εγκατάσταση του Flow](/el/flow/install/) |
-| [HotLoop Cascade](/el/cascade/overview/) | 1.7.1 | Ναι, χωρίς σύνδεση χρήστη | Ναι, χωρίς σύνδεση χρήστη, δείτε [Cascade με Podman Quadlet](/el/cascade/quadlet/) | [Λειτουργία του Cascade](/el/cascade/running/) |
+| [HotLoop Flow](/el/flow/overview/) | 2.22.1 | Ναι | Ναι | [Εγκατάσταση του Flow](/el/flow/install/) |
+| [HotLoop Cascade](/el/cascade/overview/) | 1.9.5 | Ναι, χωρίς σύνδεση χρήστη | Ναι, χωρίς σύνδεση χρήστη, δείτε [Cascade με Podman Quadlet](/el/cascade/quadlet/) | [Λειτουργία του Cascade](/el/cascade/running/) |
 | [HotLoop for CODESYS](/el/codesys/overview/) | 0.3.15 | Ναι, ή το App Store του EmberCORE | Όχι | [Εγκατάσταση του HotLoop for CODESYS](/el/codesys/install/) |
 | [HotLoop Transmitter](/el/transmitter/overview/) | 1.3.0 | Όχι, είναι βιβλιοθήκη CODESYS | Όχι, είναι βιβλιοθήκη CODESYS | [Εγκατάσταση του Transmitter](/el/transmitter/install/) |
 
