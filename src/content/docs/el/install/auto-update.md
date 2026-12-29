@@ -56,7 +56,7 @@ sudo systemctl enable --now podman-auto-update.timer
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-Το Relay διαφέρει σε ένα σημείο: ένα Gateway μπορεί να εγκρίνει την ενημέρωσή του από την οθόνη του στόλου, επειδή ένα relay ακούει ήδη για εντολές από το Gateway στο οποίο προωθεί. Το IoT, το Edge και το Gateway δεν έχουν τέτοιο κανάλι, και η δημιουργία του θα έβαζε ένα κουμπί «επανεκκίνηση αυτού του μηχανήματος» σε μια διεπαφή web για μια λειτουργία που το `sudo podman auto-update` ήδη είναι. Δείτε την [αναφορά του Relay](/el/relay/reference/#ενημέρωση-ενός-relay) για το κράτημα του relay, και το `relay-hold.conf`.
+Το Relay διαφέρει σε ένα σημείο: ένα Gateway μπορεί να εγκρίνει την ενημέρωσή του από την οθόνη του στόλου, επειδή ένα relay ακούει ήδη εντολές από το Gateway στο οποίο προωθεί. Τα IoT, Edge και Gateway δεν έχουν τέτοιο κανάλι για να τα προσεγγίσει κανείς, και η δημιουργία ενός θα έβαζε ένα κουμπί «επανεκκίνηση αυτού του κουτιού» σε μια διεπαφή web για μια λειτουργία που το `sudo podman auto-update` ήδη είναι. Δείτε την [αναφορά του Relay](/el/relay/reference/#ενημέρωση-ενός-relay) για την κράτηση του relay, και το `relay-hold.conf` (το `edge-relay-hold.conf` είναι το προηγούμενο όνομα αρχείου).
 
 ## Τι βλέπει το Gateway
 

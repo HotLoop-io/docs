@@ -56,7 +56,7 @@ sudo systemctl enable --now podman-auto-update.timer
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-يختلف Relay في أمر واحد: يستطيع Gateway الموافقة على تحديثه من شاشة الأسطول، لأن المرحّل يصغي أصلًا إلى أوامر Gateway الذي يمرّر إليه. أما IoT وEdge وGateway فلا قناة من هذا النوع للوصول إليها، وبناء واحدة يعني وضع زر "أعد تشغيل هذا الجهاز" على واجهة ويب لميزة هي بالفعل `sudo podman auto-update`. راجع [مرجع Relay](/ar/relay/reference/#تحديث-relay) لإيقاف المرحّل، و`relay-hold.conf`.
+يختلف Relay في نقطة واحدة: يستطيع Gateway اعتماد تحديثه من شاشة الأسطول، لأن relay يستمع أصلًا إلى أوامر Gateway الذي يمرّر إليه. أما IoT وEdge وGateway فليس لها قناة من هذا النوع للوصول إليها، وبناء قناة كهذه سيضع زر «أعد تشغيل هذا الجهاز» في واجهة ويب من أجل ميزة هي بالفعل `sudo podman auto-update`. راجع [مرجع Relay](/ar/relay/reference/#تحديث-relay) لمعرفة احتجاز relay، وكذلك `relay-hold.conf` (`edge-relay-hold.conf` هو اسم الملف السابق).
 
 ## ما الذي يراه Gateway
 

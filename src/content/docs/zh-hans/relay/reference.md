@@ -3,6 +3,20 @@ title: "Relay 参考"
 description: "无界面的 Sparkplug B 轮询转发节点：它做什么、每一项设置、磁盘队列、设备群配置以及如何部署。"
 ---
 
+Edge Relay 现在叫 Relay。产品是 HotLoop Relay。HotLoop Edge 是另一个产品，保持不变。
+
+已经在运行的安装会继续工作。这些以前的标识符仍然做它们原来做的事：
+
+| <span class="sr-only">详细信息</span> | 现在 | 仍然可用 |
+|---|---|---|
+| 镜像 | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` 是同一个镜像，包括 `:stable` |
+| Helm chart | `hotloop-relay` | `hotloop-edge-relay` 仍在发布。请用该 chart 升级现有发布，这样 Pod 选择器保持不变。新安装使用 `hotloop-relay` |
+| 镜像中的二进制文件 | `/relay` | `/edge-relay` 是同一个文件 |
+| 环境变量 | `HOTLOOP_RELAY_DEVICES_FILE`、`HOTLOOP_RELAY_PUSHED_FILE`、`HOTLOOP_RELAY_LISTEN_ADDR`、`HOTLOOP_RELAY_UPDATE_MODE` | 新名称未设置时会读取 `HOTLOOP_EDGE_RELAY_*`。两者都设置时以新名称为准 |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container` 仍会安装 `edge-relay.service` 并保留卷 `edge-relay-data`。不要同时安装两个单元 |
+| App Store | 卡片“HotLoop Relay”，chart `hotloop-relay`，标签 `HotLoop-Relay` | chart `hotloop-edge-relay` 仍会升级以该名称安装的应用。它的卡片标题是 HotLoop Relay。它的标签仍是 `HotLoop-Edge-Relay`，以便应用商店找到图标 |
+| 配置主题 | `hotloop/edge-relay-config/<group>/<node>` | 不变。已经部署的 Gateway 和 relay 使用的就是这个主题 |
+
 Relay 自 4.6.0 起是第二个二进制文件，独立运行：一个轮询并转发的 Sparkplug B 边缘节点，没有数据库、没有网页界面、没有认证，也没有写入路径。它用来运行在低成本 ARM 开发板或边缘的小型工业 PC 上，把读到的一切，通过 4.5.0 加入的同一个 Sparkplug B 发布器，转发给运行在别处、带真正数据库的完整 Gateway。
 
 4.5.0 自己的说明就直接讲过：Edge Publish 是一项可以在完整 Gateway 进程内打开的功能，“还不是独立的、更轻量的 Relay 版本”。这就是那个版本。
@@ -240,7 +254,7 @@ HotLoop 已经在真实设备和真实服务器上运行过，并于 2026-11-17 
 
 两者使用同一个镜像和上面记录的同一组环境变量。
 
-自 4.16.0 起，每个版本都会同时发布这两者。镜像是 `ghcr.io/hotloop-io/hotloop-relay`，以发布版本号作标签（另有 `major.minor`、`major`、`latest` 和 `stable`；Quadlet 单元跟随 `stable`，见[更新 Relay](#更新-relay)）。它支持 amd64 和 arm64，并从 4.17.0 之后的第一个版本起支持 32 位 arm（arm/v7），因为低成本的 32 位 ARM 开发板或 32 位 Debian 安装，正是 Relay 最终落脚的那种机器。图表与 Gateway 的图表在同一个 Helm 仓库中：
+从 4.16.0 起，每个发布都会同时发布这两项。镜像是 `ghcr.io/hotloop-io/hotloop-relay`，以发布版本打标签（另有 `major.minor`、`major`、`latest` 和 `stable`；Quadlet 单元跟随 `stable`，参见[更新 relay](#更新-relay)）。它提供 amd64 和 arm64，并且从 4.17.0 之后的第一个发布起提供 32 位 arm（arm/v7），因为低成本的 32 位 ARM 设备或 32 位 Debian 安装正是 relay 最终运行的设备。chart 与 Gateway 的 chart 在同一个 Helm 仓库中：
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

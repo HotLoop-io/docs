@@ -56,7 +56,7 @@ Par défaut, il n'y a pas de suspension : les mises à jour ont lieu quand le mi
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-Le Relay diffère sur un point : un Gateway peut approuver sa mise à jour depuis l'écran de flotte, parce qu'un relais écoute déjà les commandes du Gateway vers lequel il transmet. IoT, Edge et Gateway n'ont pas de tel canal pour les joindre, et en construire un mettrait un bouton « redémarrer cette machine » sur une interface web pour une fonction que `sudo podman auto-update` est déjà. Voir la [référence du Relay](/fr/relay/reference/#mettre-à-jour-un-relay) pour la suspension du relais, et `relay-hold.conf`.
+Le Relay se distingue sur un point : un Gateway peut approuver sa mise à jour depuis l'écran de flotte, parce qu'un relay écoute déjà les commandes du Gateway vers lequel il retransmet. IoT, Edge et Gateway n'ont pas de canal de ce genre pour les atteindre, et en construire un mettrait un bouton « redémarrer cet équipement » dans une interface web pour une fonction que `sudo podman auto-update` est déjà. Consultez la [référence du Relay](/fr/relay/reference/#mettre-à-jour-un-relay) pour la retenue du relay, et `relay-hold.conf` (`edge-relay-hold.conf` est l'ancien nom du fichier).
 
 ## Ce que voit le Gateway
 

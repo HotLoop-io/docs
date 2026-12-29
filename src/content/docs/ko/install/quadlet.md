@@ -12,7 +12,7 @@ Docker도 없고, 세션과 함께 죽는 셸에서 실행하는 단발성 `podm
 | `iot/` | HotLoop IoT, PostgreSQL 17 포함 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, TimescaleDB 포함 | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, TimescaleDB 포함 | `ghcr.io/hotloop-io/hotloop` |
-| 이 디렉터리 | HotLoop Relay, 데이터베이스 없음 | `ghcr.io/hotloop-io/hotloop-relay` |
+| 이 디렉터리의 `relay.container` | HotLoop Relay, 데이터베이스 없음 | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [제품 페이지](/ko/products/)에서 어느 것이 필요한지 알 수 있습니다.
 
@@ -103,7 +103,9 @@ Edge나 Gateway에서 일반 PostgreSQL은 `hotloop.container`에 `Environment=H
 - **`relay-hold.conf`**: 선택 사항입니다. 운영자가 승인할 때까지 이미지 업데이트를 보류합니다. systemd 드롭인이며 기본 설치에는 포함되지 않습니다.
 - **`relay.container`**: 서비스 자체입니다. 전체 설치 단계는 자체 머리말의 주석에 있으니 무엇이든 복사하기 전에 읽으세요.
 - **`relay-data.volume`**: 전달 대기열을 위한 이름 있는 Podman 볼륨이며, 버퍼에 쌓인 측정값이 컨테이너 재시작 뒤에도 남게 합니다. 서비스가 처음 시작될 때 Podman이 자동으로 만듭니다.
-- **`devices.example.json`**: 장치 파일의 출발점입니다. `/etc/relay/devices.json`에 복사해 이 현장의 실제 장치에 맞게 편집하세요. 전체 형식은 [Relay 레퍼런스](/ko/relay/reference/)에 있습니다.
+- **`devices.example.json`**은 장치 파일의 출발점입니다. `/etc/relay/devices.json`으로 복사해 이 사이트의 실제 장치에 맞게 편집하세요. 전체 형식은 [Relay 레퍼런스](/ko/relay/reference/)를 참고하세요.
+
+`edge-relay.container`, `edge-relay-data.volume`, `edge-relay-hold.conf`는 이전 파일 이름입니다. 이미 이를 쓰는 설치는 계속 동작합니다. 한 장비에 두 유닛을 모두 설치하지 마세요.
 
 ### 빠른 시작
 
@@ -128,7 +130,7 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-새 이미지가 상태 점검을 통과하지 못하면 Podman이 이전 이미지를 되돌려 놓습니다. Gateway의 장비 목록에는 각 릴레이의 버전과 이미지 다이제스트가 표시되고 모든 변경이 기록됩니다. 관리자가 Gateway에서 승인할 때까지 업데이트를 보류하려면, 그 파일 맨 위 주석의 안내대로 `relay-hold.conf`를 설치하고 타이머를 끄세요. 이것이 하는 모든 일과 하지 못하는 일은 [Relay 레퍼런스](/ko/relay/reference/#relay-업데이트)에 있습니다.
+새 이미지가 헬스체크를 통과하지 못하면 Podman이 이전 이미지로 되돌립니다. Gateway의 플릿 목록에는 각 relay의 버전과 이미지 다이제스트가 표시되고 모든 변경이 기록됩니다. 관리자가 Gateway에서 승인할 때까지 업데이트를 보류하려면 그 파일 맨 위 주석의 안내대로 `relay-hold.conf`를 설치하고 타이머를 끄세요. 이것이 하는 일과 할 수 없는 일은 [Relay 레퍼런스](/ko/relay/reference/#relay-업데이트)에 모두 있습니다.
 
 로컬 파일의 변경을 반영하려면 파일을 편집한 뒤 `sudo systemctl restart relay.service`를 실행하세요. 릴레이는 부팅할 때 그 파일을 읽고 변화를 감시하지 않습니다.
 

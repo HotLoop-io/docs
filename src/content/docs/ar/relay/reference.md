@@ -3,6 +3,20 @@ title: "مرجع Relay"
 description: "عقدة Sparkplug B بلا واجهة تستعلم وتعيد الإرسال: ما تفعله وكل إعداد فيها وطابور القرص وإعداد أسطول الأجهزة وطريقة نشرها."
 ---
 
+أصبح Edge Relay الآن Relay. المنتج هو HotLoop Relay. أما HotLoop Edge فمنتج مختلف ولم يتغير.
+
+التثبيت الذي يعمل بالفعل يواصل العمل. وما زالت هذه المعرّفات السابقة تفعل ما كانت تفعله:
+
+| <span class="sr-only">التفاصيل</span> | الآن | ما زال يعمل |
+|---|---|---|
+| الصورة | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` هي الصورة نفسها، بما في ذلك `:stable` |
+| مخطط Helm | `hotloop-relay` | ما زال `hotloop-edge-relay` يُنشر. حدّث إصدارًا قائمًا بهذا المخطط ليبقى محدِّد الـ pod كما هو. التثبيت الجديد يستخدم `hotloop-relay` |
+| الملف التنفيذي في الصورة | `/relay` | `/edge-relay` هو الملف نفسه |
+| البيئة | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | يُقرأ `HOTLOOP_EDGE_RELAY_*` عندما لا يكون الاسم الجديد مضبوطًا. ويتقدّم الاسم الجديد عندما يُضبط الاثنان |
+| Quadlet | `deploy/quadlet/relay.container` | ما زال `edge-relay.container` يثبّت `edge-relay.service` ويحتفظ بالمجلد `edge-relay-data`. لا تثبّت الوحدتين معًا |
+| App Store | بطاقة "HotLoop Relay"، المخطط `hotloop-relay`، الوسم `HotLoop-Relay` | ما زال المخطط `hotloop-edge-relay` يحدّث تطبيقًا مثبّتًا بهذا الاسم. عنوان بطاقته HotLoop Relay. ويبقى وسمه `HotLoop-Edge-Relay` ليجد المتجر الأيقونة |
+| موضوع الإعداد | `hotloop/edge-relay-config/<group>/<node>` | دون تغيير. يتخاطب Gateway وrelay تم نشرهما بالفعل عبر هذا الموضوع |
+
 منذ الإصدار 4.6.0 أصبح Relay ملفًا تنفيذيًا ثانيًا يعمل بمفرده: عقدة حافة Sparkplug B تستعلم وتعيد الإرسال، بلا قاعدة بيانات ولا واجهة ويب ولا مصادقة ولا مسار كتابة. صُمّمت لتعمل على لوحة ARM أو حاسوب صناعي صغير عند الحافة، فتعيد إرسال كل ما تقرؤه إلى Gateway كامل يعمل في مكان فيه قاعدة بيانات حقيقية، عبر ناشر Sparkplug B نفسه الذي أضافه الإصدار 4.5.0.
 
 قالت ملاحظة الإصدار 4.5.0 هذا بوضوح: كان Edge Publish ميزة يمكن تشغيلها داخل عملية Gateway الكامل، و"ليس بعد إصدار Relay المستقل الأخف". هذا هو ذلك الإصدار.
@@ -240,7 +254,7 @@ error="write /etc/relay/devices.json.tmp: open /etc/relay/devices.json.tmp: read
 
 كلاهما يستخدم الصورة نفسها ومتغيرات البيئة نفسها الموثّقة أعلاه.
 
-كل إصدار ينشر الاثنين، منذ 4.16.0. الصورة هي `ghcr.io/hotloop-io/hotloop-relay`، موسومة بنسخة الإصدار (إضافة إلى `major.minor` و`major` و`latest` و`stable`؛ وتتبع وحدة Quadlet العلامة `stable`، راجع [تحديث Relay](#تحديث-relay)). وهي بمعماريتي amd64 وarm64، وبمعمارية arm 32 بت (arm/v7) منذ أول إصدار بعد 4.17.0، لأن لوحة ARM أو تثبيت Debian بنظام 32 بت هو بالضبط الجهاز الذي ينتهي إليه Relay. المخطط في مستودع Helm نفسه الذي فيه مخطط Gateway:
+يصدر كل إصدار الاثنين، منذ 4.16.0. الصورة هي `ghcr.io/hotloop-io/hotloop-relay` موسومة بنسخة الإصدار (إضافة إلى `major.minor` و`major` و`latest` و`stable`؛ وتتبع وحدة Quadlet الوسم `stable`، راجع [تحديث relay](#تحديث-relay)). وهي متاحة لمعماريتي amd64 وarm64، ولمعمارية arm بـ 32 بت (arm/v7) منذ أول إصدار بعد 4.17.0، لأن جهاز ARM منخفض التكلفة بـ 32 بت أو تثبيت Debian بـ 32 بت هو بالضبط الجهاز الذي ينتهي عليه relay. والمخطط في مستودع Helm نفسه الذي فيه مخطط Gateway:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

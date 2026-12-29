@@ -22,8 +22,8 @@ PLC on your bench. Features split them. Protocols don't.
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Docs</a> | <a href="/relay/install/">Install</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Roadmap</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Docs</a> | <a href="/flow/install/">Install</a> | <a href="/releases/#hotloop-flow">Notes</a> | <a href="/flow/roadmap/">Roadmap</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Docs</a> | <a href="/cascade/running/">Install</a> | <a href="/releases/#hotloop-cascade">Notes</a> | <a href="/cascade/roadmap/">Roadmap</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Docs</a> | <a href="/codesys/install/">Install</a> | <a href="/releases/codesys-0-3-10/">Notes</a> | <a href="/codesys/roadmap/">Roadmap</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Docs</a> | <a href="/transmitter/install/">Install</a> | <a href="/releases/transmitter-1-3-0/">Notes</a> | <a href="/transmitter/roadmap/">Roadmap</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Docs</a> | <a href="/codesys/install/">Install</a> | <a href="/releases/codesys-0-3-15/">Notes</a> | <a href="/codesys/roadmap/">Roadmap</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Docs</a> | <a href="/transmitter/install/">Install</a> | <a href="/releases/transmitter-1-4-0/">Notes</a> | <a href="/transmitter/roadmap/">Roadmap</a> |
 
 The table that follows compares the four core products.
 
@@ -54,6 +54,10 @@ backup and a restore (BACKUP.md).
 The Gateway kept the names it shipped under through 4.17.0: image
 `ghcr.io/hotloop-io/hotloop`, chart `hotloop`. Nobody running it has to change
 a thing.
+
+Relay kept the names it shipped under before it was renamed. The previous
+image, chart, Quadlet unit and environment variables still work. [Relay reference](/relay/reference/)
+has the list.
 
 ## What's in a product is what's in the binary
 
@@ -140,7 +144,7 @@ the header of each `hotloop.container`, and
 [Podman Quadlet](/install/quadlet/) has the rest.
 
 These need Podman 5.0 or newer. Debian Bookworm ships 4.3,
-which has no Quadlet at all, so a low-cost ARM box wants Debian Trixie or newer. The
+which has no Quadlet at all, so a low-cost box wants Debian Trixie or newer. The
 app follows `:stable` and Podman's auto-update moves it, with the database
 pinned: [the Quadlet README](/install/auto-update/) has how and why.
 Whichever way it's installed, put the database on a USB SSD and not the SD
