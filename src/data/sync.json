@@ -3,13 +3,13 @@
     "hotloop": {
       "slug": "HotLoop-io/hotloop",
       "ref": "v4.33.1",
-      "sha": "6e0b638be1bc720fc02c1e6d397d5278c534e3d8",
+      "sha": "da818f128a0e0a45d7562f69d059723cd3f9dc93",
       "release": {
         "tag": "v4.33.1",
         "version": "4.33.1",
         "prerelease": false,
         "publishedAt": "2026-12-28T03:05:59Z",
-        "sha": "6e0b638be1bc720fc02c1e6d397d5278c534e3d8"
+        "sha": "da818f128a0e0a45d7562f69d059723cd3f9dc93"
       }
     },
     "flow": {
