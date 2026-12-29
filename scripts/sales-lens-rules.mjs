@@ -296,6 +296,7 @@ export const PAGE = {
   ],
   'install/auto-update': [
     { drop: /^- It is a step in the release checklist\.$/ },
+    { sub: [ws('So a rollback no longer has a release-notes caveat.'), 'So a rollback no longer needs a warning in the release notes.'] },
   ],
 
   'flow/building': [
