@@ -82,6 +82,8 @@ Trên một máy mới, hoặc khi chưa chạy gì, việc khôi phục tương
 hotloop --restore-from=/data/backups/20260918T220000Z
 ```
 
+Một standby làm điều tương tự ở mỗi lần khởi động với `--restore-latest-if-empty=/data/backups`: nó chỉ tải bản sao lưu mới nhất trong thư mục khi cơ sở dữ liệu không chứa dữ liệu nào trong số đó, và thoát với 0 mà không đụng đến gì khi có chứa, khi thư mục chưa có bản sao lưu nào, hoặc khi bản mới nhất vẫn đang đến (một bản sao lưu được tính khi manifest của nó đã có, và manifest được ghi cuối cùng). Một bản sao lưu mà nó không thể tải, từ lược đồ mới hơn hoặc được niêm phong bằng khóa mà HotLoop này không có, là một lỗi và pod không khởi động trống. Chart chạy nó như một init container khi `backup.restoreLatestIfEmpty` là true, giá trị mà EmberCORE đặt trên lần cài thứ hai của một cặp dự phòng.
+
 Điều này làm gì, theo thứ tự:
 
 1. Nạp cấu hình và kết nối tới cơ sở dữ liệu đúng như một lần khởi động thông thường: `store.Open` chạy cùng các migration, dựng schema mà bản khôi phục sắp nạp dữ liệu vào.
@@ -151,6 +153,15 @@ Bản sao lưu là một thứ giống nhau dù cơ sở dữ liệu nào tạo 
 - **Postgres thường sang TimescaleDB, và ngược lại.** Chế độ lịch sử là cố định, nên trỏ một Gateway tới Postgres thường của một thiết bị IoT sẽ giữ nguyên các phân vùng. Để có hypertable, hãy khôi phục vào một TimescaleDB mới. Theo chiều ngược lại bạn nhận được các phân vùng.
 
 Những gì được kiểm tra khi nạp vào là những gì được kiểm tra với mọi lần khôi phục: từng cột theo tên và kiểu so với đích, với các cột của SQLite được đọc như kiểu Postgres của chúng, nên bản sao lưu từ bên này được khôi phục vào bên kia hoặc bị từ chối vì cùng lý do như ở bất cứ đâu. `history_mode` không bao giờ được sao chép: đích giữ những gì các migration của chính nó đã quyết định. Các sequence ra đúng ở cả hai: trên Postgres `fixSequences` dời chúng, còn AUTOINCREMENT của SQLite tự dời qua mọi id được khôi phục vào nó.
+
+## Một ảnh chụp nhanh trước khi cập nhật
+
+Bật theo mặc định (`snapshot.enabled` trong chart, cần `backup.enabled`). Khi một lần nâng cấp Helm chuyển release sang phiên bản chart khác, một Job trước khi nâng cấp chạy `hotloop --snapshot-to=/data/backups/snapshots/<the version it left>` trước khi thay đổi bất cứ thứ gì, và để lại một ConfigMap đánh dấu tên `<release>-snap-<version>` (dấu chấm thành dấu gạch ngang) khi ảnh chụp nhanh đã đầy đủ. Ảnh chụp nhanh là một bản sao lưu như mọi bản khác, được lấy trong một lần đọc nhất quán, lưu trong một thư mục riêng để chính sách giữ lại của các bản sao lưu hằng ngày không bao giờ đếm hay xóa nó.
+
+- **Không có migration nào chạy trước.** Job là image mới trỏ vào cơ sở dữ liệu cũ, nên nó mở cơ sở dữ liệu mà không migrate, và sao lưu các bảng mà cơ sở dữ liệu đó có: một bảng mà release mới thêm vào không có ở đó và không có gì để mất. Điều đó cũng có nghĩa là lần cập nhật đầu tiên lên một release có tính năng này vẫn được bảo vệ, dù release bị rời đi không có lệnh ảnh chụp nhanh.
+- **Một ảnh chụp nhanh không thể lấy được sẽ dừng việc cập nhật.** Không có gì được thay đổi nếu thiếu nó.
+- **Hoàn tác đưa dữ liệu trở lại.** Hoàn tác một chạm của bảng điều khiển về một phiên bản có đánh dấu sẽ đặt `snapshot.restore`, và chart chạy `hotloop --snapshot-restore=<dir>` trong một init container, sau khi cơ sở dữ liệu trả lời và trước khi ứng dụng khởi động, khi pod mới hơn đã biến mất. Nó thay thế mọi bảng mà ảnh chụp nhanh mang theo trong một giao dịch, đúng như cách khôi phục của API, và để lại `.restored` trong thư mục của ảnh chụp nhanh, ghi tên ảnh đã đưa lại, nên việc khởi động lại pod không bao giờ đặt cùng ảnh chụp đó lên trên những gì nhà máy đã ghi kể từ đó. Những gì nhà máy ghi sau khi cập nhật và trước khi hoàn tác sẽ bị thay bằng ảnh chụp nhanh: ảnh chụp nhanh là điểm mà hoàn tác quay về.
+- **Nó với tới đâu.** Việc khôi phục là một phần của chart mà bạn hoàn tác về, nên lần hoàn tác đầu tiên đưa dữ liệu trở lại là hoàn tác về một phiên bản có tính năng này.
 
 ## Tắt và bật
 

@@ -49,6 +49,8 @@ JSON en UTF-8, de hasta 4 MiB.
 
 **Los recursos van dentro.** Un plano en una tarjeta de mapa y el fondo de una tarjeta de símbolos son URL de datos PNG en base64 dentro del `config` de la tarjeta, así que un solo archivo es la pantalla entera, y enviarlo es enviar también la imagen. Los límites son los de la pantalla Glass: 700 KB por imagen y 2 MiB por pantalla.
 
+**Enlaces entre pantallas.** La propiedad `screen` de una tarjeta `machine` y un enlace markdown con la forma `[text](screen:dryer-5)` nombran otra pantalla de Glass por su id. No están en `requires` y una importación no los comprueba, porque las pantallas de una planta se importan en cualquier orden; donde la pantalla no existe, o no se ofrece a la persona, el mosaico y el enlace se leen como texto sin formato. Un archivo de pantalla conserva los ids tal como están escritos, así que importe las pantallas que abre un mosaico con los mismos ids.
+
 **`requires`.** Lo que la pantalla necesita de la instalación donde aterriza, calculado a partir de las tarjetas: cada tag que lee (con el tipo y la unidad que tenía donde se exportó, y si un botón o una consigna escribe en él) y los ids de entidades, scripts, recetas, dispositivos y equipos que nombran las tarjetas. Es para personas y para herramientas que quieran mirar antes de importar. La importación lo vuelve a calcular a partir de las tarjetas y nunca se fía de este bloque. Cuando el tipo de un tag en el archivo difiere del tag en el que aterriza, es una advertencia.
 
 **El tablero mural no se exporta.** Es el conjunto de indicadores fijados de una instalación, no una maquetación. Exportarlo da un `400`, y se rechaza un archivo cuyo `kind` sea `wall`.

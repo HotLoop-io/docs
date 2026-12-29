@@ -71,7 +71,7 @@ La importación lee lo que pide la guarda de cada manejador. Un tag que un manej
 * Scripts del gateway (la biblioteca del proyecto): se lista cualquier manejador que llame a uno.
 * Ventanas Vision y tags de cliente.
 * Canalizaciones de alarmas y perfiles de notificación: HotLoop tiene su propia gestión de alarmas y notificaciones, que se configuran en sus pantallas.
-* Historial de tags: el historiador de HotLoop empieza desde el día en que funciona.
+* Historial de tags: tráigalo con la importación de historial (HISTORIAN-IMPORT.md), desde el historiador SQL de Ignition o desde una exportación suya.
 
 ## Límites
 

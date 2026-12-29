@@ -71,7 +71,7 @@ Importen leser hva vakten i hver behandler ber om. En tagg en behandler bare skr
 * Gateway-skript (prosjektbiblioteket): en behandler som kaller ett, listes.
 * Vision-vinduer og klienttagger.
 * Alarmpipelines og varslingsprofiler: HotLoop har sin egen alarmhåndtering og varsling, satt opp i deres skjermbilder.
-* Tagghistorikk: HotLoops historian starter fra dagen den kjører.
+* Tagghistorikk: ta den med over med historikkimporten (HISTORIAN-IMPORT.md), fra Ignitions SQL-historiker eller en eksport av den.
 
 ## Grenser
 

@@ -345,6 +345,9 @@ save_tag done.
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -397,6 +400,8 @@ save_tag done.
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+Инструментите за създаване и обновяване приемат същото тяло като формуляра, така че настройките за Kerberos, OAuth, клиентски сертификат и schema registry на Kafka цел се задават по същия начин през MCP: в `options` (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` и останалите) и в `secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), които се записват и никога не се четат обратно: `list_historian_targets` показва кои са запазени в `secretsSet`. Вижте [Цели на историка](/bg/iot/historian-targets/#вход).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |

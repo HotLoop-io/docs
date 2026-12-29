@@ -10,12 +10,28 @@ description: "上传备份，阅读计划，确认。自动化、脚本和场景
 ## 流程
 
 1. 在 Home Assistant 中创建备份（设置、系统、备份），并下载 `.tar`。带密码的备份也可以：请把密码准备好。
-2. 先把你的设备指向 HotLoop，这样才有东西可以匹配。把 MQTT 设备指向 HotLoop 的代理（[MQTT 发现](/zh-hans/iot/mqtt-discovery/)）。Shelly 和摄像机按地址添加（[Shelly 设备](/zh-hans/iot/shelly/)、[ONVIF 摄像机](/zh-hans/iot/onvif/)）。
+2. 无需先做任何事。备份中写明了 Home Assistant 是如何连接到它的设备的，导入会建立同样的连接（见下文“Home Assistant 曾连接的设备”）。通过桥接器加入的设备，或没有任何 HotLoop 驱动能识别的设备，会连同接入方法一起列出（[MQTT 发现](/zh-hans/iot/mqtt-discovery/)、[Shelly 设备](/zh-hans/iot/shelly/)、[ONVIF 摄像机](/zh-hans/iot/onvif/)）。
 3. 在 HotLoop 中打开 Automation rules 或 Procedures，选择 Import from Home Assistant。选取 `.tar`，如果有密码就输入。通过 API 则是 `POST /api/import/home-assistant`，把 `.tar` 作为请求体（[HTTP API](/zh-hans/iot/api/)）。不会创建任何内容。你会得到一份计划和一个令牌。
 4. 阅读计划。每条规则、脚本和场景都会说明将如何处理。每一个可以创建的项目都有一个已勾选的复选框。
 5. 取消勾选想排除的项目并确认。通过 API 则是 `POST /api/import/home-assistant/{token}`，用 `skip` 达到同样的效果。
 
-每次添加设备后都可以再导入一次。第二次导入会替换第一次创建的内容，不会动任何人手工写的东西。
+第一次导入之后，MQTT 代理后面的设备会自己报到，所以请把同一个备份再导入第二次：所有在等它们的规则都会变成就绪状态。每次添加设备，都可以再导入一次。第二次导入会替换第一次创建的内容，并且不去动任何人手写的内容。
+
+## Home Assistant 曾连接的设备
+
+Home Assistant 在备份中（`.storage/core.config_entries`）保存了它设置过的每个集成，以及它使用的地址和登录信息。对于 HotLoop 有驱动的那些，计划会列出一个要建立的连接，确认后就会建立：
+
+| Home Assistant 集成 | 在 HotLoop 中 |
+|---|---|
+| MQTT | HotLoop 为发现而监听的代理（[MQTT 发现](/zh-hans/iot/mqtt-discovery/)），id 为 `ha-<host>`（点号换成短横线），使用相同的登录信息和发现前缀，Home Assistant 用过 TLS 的话也用 TLS，它公告的每台设备都会自行建立 |
+| Shelly | 位于同一地址的 `shelly` 设备，如果有密码也一并带上（[Shelly 设备](/zh-hans/iot/shelly/)） |
+| ONVIF | 位于同一地址的 `onvif` 设备，连同用户名和密码（[ONVIF 摄像机](/zh-hans/iot/onvif/)） |
+
+每个登录信息在保存前都会用 HotLoop 的密钥封存，不会出现在任何计划或 API 响应中，也从不写入日志。没有密钥的 HotLoop 不会建立带登录信息的连接：计划会说明这一点以及要设置什么（`HOTLOOP_SECRET_KEY_FILE`）。HotLoop 已有的连接（同一个代理，或同一个地址）保持原样。连接最先建立，在规则之前。
+
+HotLoop 只有在代理后面的设备自己报到之后才认识它们，这发生在连接建立之后。所以第二次导入会让等待中的规则变成就绪：它按 Home Assistant 给每个实体的 `unique_id` 来匹配，而设备会再次公告这个 id。Shelly 或摄像机会成为设备，它的标签在第一次轮询时出现。监视它们某个实体的规则，会匹配到实体 id 相同的 HotLoop 实体，计划会列出每个无法匹配的实体，以及该怎么办。
+
+HotLoop 没有驱动的集成（ESPHome 自有协议、Hue、Zigbee、Z-Wave 以及没有桥接器的 Matter）和以前一样列出，并附上接入方法。
 
 ## 设备如何匹配
 

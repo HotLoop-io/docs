@@ -177,6 +177,8 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Relay 
 | `dashboards.read` | हाँ | हाँ | हाँ |
 | `dashboards.write` | नहीं | नहीं | हाँ |
 | `energy.read` | हाँ | हाँ | हाँ |
+| `tv.display` | नहीं | नहीं | हाँ |
+| `tv.manage` | नहीं | नहीं | हाँ |
 | `energy.write` | नहीं | नहीं | हाँ |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -289,6 +291,29 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Relay 
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -407,6 +432,7 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Relay 
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -464,6 +490,13 @@ HotLoop एक ही कोडबेस से IoT, Edge, Gateway और Relay 
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | कोई भी | `/mcp` | MCP टोकन | all |
 | कोई भी | `/mcp/` | MCP टोकन | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -656,7 +689,7 @@ OPC UA सर्वर में साइन इन के लिए उपय�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -997,6 +1030,102 @@ ONVIF कैमरा प्रोफ़ाइल की मौजूदा त�
 ### `DELETE /api/camera-clips/{clip}`
 
 एक क्लिप और उसकी फ़ाइल हटाता है। जो क्लिप अभी लिखा जा रहा है उसके लिए `400`।
+
+## Vision ज़ोन
+
+प्लांट के फ़र्श पर लगे कैमरे, उस पर बनाए गए ज़ोन, और वे लोग जिन्हें डिटेक्टर पाता है और जिन पर प्रवेश करने, बाहर जाने और सुरक्षा उपकरण न पहनने पर नज़र रखी जाती है। VISION.md देखें। पढ़ने के लिए `devices.read` चाहिए; कुछ भी बदलने के लिए `devices.write`।
+
+### `GET /api/vision/zones`
+
+हर ज़ोन, उसके प्रकार, फ़र्श के मीटर में उसकी रूपरेखा और उसकी सीमाओं के साथ।
+
+### `PUT /api/vision/zones/{id}`
+
+ज़ोन बनाता या बदलता है: `name`, `kind` (`station`, `restricted`, `ppe_required` या `no_coverage`), `polygon` (तीन या अधिक `{x, y}` कोने जो एक-दूसरे को न काटें) और वैकल्पिक रूप से `min_dwell_seconds` (2), `gap_seconds` (3), `margin_meters` (0.3) और `require_ppe` (`hard_hat`, `vest`, `glasses`)। जो रूपरेखा क्षेत्र नहीं है या ऐसा प्रकार जो किसी के पास नहीं, उसके लिए `400`।
+
+### `DELETE /api/vision/zones/{id}`
+
+ज़ोन हटाता है। जो ज़ोन मौजूद नहीं है उसके लिए `404`।
+
+### `GET /api/vision/cameras`
+
+हर कैमरे का कैलिब्रेशन: उसके एंकर, मीटर में री-प्रोजेक्शन त्रुटि और क्या वह `degraded` है।
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+`anchors`, यानी चार या अधिक `{name, world, pixel}` फ़ीचर, से कैमरे को फ़र्श से मिलाता है। चार से कम, दोहराए गए नाम, या एक रेखा पर एंकर के लिए `400`।
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+खिसक चुके कैमरे को एंकर की नई तस्वीर की स्थितियाँ देता है, `{"pixels":{"<anchor>":{x,y}}}`, एंकर के नाम से। फ़र्श की स्थितियाँ और हर ज़ोन जैसे थे वैसे रहते हैं।
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+कैमरे का कैलिब्रेशन भुला देता है। जिसके पास नहीं है उसके लिए `404`।
+
+### `POST /api/vision/cameras/{id}/detections`
+
+एक तस्वीर में मिले लोग: `{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`। उत्तर उन इवेंट को सूचीबद्ध करता है जो उन्होंने पैदा किए। बिना कैलिब्रेशन वाले कैमरे की तस्वीर की स्थिति के लिए `400`।
+
+### `GET /api/vision/events`
+
+इवेंट, नए पहले: `enter`, `exit` और `ppe_missing`। `?zone=` और `?limit=` (100)।
+
+### `GET /api/vision/occupancy`
+
+अभी हर ज़ोन में कितने लोग हैं।
+
+### `GET /api/vision/live`
+
+कैमरे का लाइव व्यू कहाँ परोसा जाता है: `{"enabled":true,"player":"<go2rtc address>/stream.html?src="}`, जिसमें स्क्रीन कैमरे की डिवाइस id जोड़ती है, या `{"enabled":false}` जब कोई go2rtc ऐप सेट नहीं है। VISION.md देखें।
+
+### `GET /api/vision/stations`
+
+हर स्टेशन: वह स्टेशन ज़ोन जिसमें लोगों पर नज़र रखी जाती है, मशीन का साइकिल टैग और वह नियम फ़ाइल जिससे हर विज़िट और साइकिल पर पूछा जाता है। VISION.md देखें।
+
+### `PUT /api/vision/stations/{id}`
+
+स्टेशन बनाता या बदलता है: `zone` (`station` प्रकार का बनाया गया ज़ोन) और वैकल्पिक रूप से `name`, `cycle_tag` और `rule`। ऐसे ज़ोन के लिए `400` जो बना नहीं है या स्टेशन ज़ोन नहीं है।
+
+### `DELETE /api/vision/stations/{id}`
+
+स्टेशन और उसके आँकड़े हटाता है। जो स्टेशन मौजूद नहीं है उसके लिए `404`।
+
+### `GET /api/vision/stations/metrics`
+
+हर स्टेशन के आँकड़े: `present`, `visits`, `time_at_station_seconds`, `cycles_confirmed`, `cycles_unattended` और `task_seconds`।
+
+### `POST /api/vision/stations/{id}/cycles`
+
+एक मशीन साइकिल, `{"at":"<RFC 3339>"}` (छोड़ने पर अभी)। जिस साइकिल में स्टेशन पर कोई था वह पुष्ट होती है और कार्य समय जोड़ती है; कोई न हो तो उसे अलग गिना जाता है। उत्तर स्टेशन के आँकड़े हैं। जो स्टेशन मौजूद नहीं है उसके लिए `404`।
+
+### `GET /api/vision/stations/decisions`
+
+नियम फ़ाइलों ने हर विज़िट और साइकिल पर क्या उत्तर दिया, नए पहले। `?station=` और `?limit=` (100)।
+
+### `GET /api/vision/stations/actions`
+
+नियम फ़ाइलों ने जो ऑटोमेशन शुरू किए: हर एक स्टेशन, नियम फ़ाइल, जिसने उसे ट्रिगर किया और उसके `result` (`ran`, `debounced` या `failed`, त्रुटि के साथ) के साथ। `?station=` और `?limit=` (100)।
+
+### `GET /api/vision/stacklights`
+
+हर स्टैक लाइट: वह अभी कहाँ है (`state`, `since`), हर उस स्थिति के लिए `seconds_in_state` जिसमें वह रही है, और उसने कितने `changes` किए हैं। VISION.md देखें।
+
+### `PUT /api/vision/stacklights/{id}`
+
+स्टैक लाइट बनाता या बदलता है: `camera`, `region` (तस्वीर के पिक्सेल में `x`, `y`, `w`, `h`) और वैकल्पिक रूप से `name`, `machine`, `states` और `min_seconds` (1)। बिना कैमरे वाली या खाली क्षेत्र वाली लाइट के लिए `400`।
+
+### `DELETE /api/vision/stacklights/{id}`
+
+स्टैक लाइट और उसका इतिहास हटाता है। जो लाइट मौजूद नहीं है उसके लिए `404`।
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+क्लासिफ़ायर ने लाइट के क्षेत्र में क्या देखा, `{"at":"<RFC 3339>","state":"red"}` (`at` छोड़ने पर अभी)। उत्तर में वह `change` है जो रीडिंग ने पैदा किया, या null, और लाइट के आँकड़े। जिस स्थिति को लाइट सूचीबद्ध नहीं करती या आख़िरी से पुरानी रीडिंग के लिए `400`; जो लाइट मौजूद नहीं है उसके लिए `404`।
+
+### `GET /api/vision/stacklights/{id}/history`
+
+लाइट की स्थिति के बदलाव, नए पहले। `?since=` (RFC 3339 समय) और `?limit=` (200)। जो लाइट मौजूद नहीं है उसके लिए `404`।
 
 ## रेडियो
 
@@ -1932,6 +2061,36 @@ Home Assistant का बैकअप लेकर आएँ। उसके ऑ
 
 टोकन जिस योजना का नाम लेता है उसे पक्का करता है, एक बार, उस उपयोगकर्ता के लिए जिसने उसे अपलोड किया, 30 मिनट के अंदर। बॉडी छोड़े जाने वाले आइटम बता सकती है: `{"skip":["automation:night_motion"]}`। हर `ready` आइटम बनाता है जो छोड़ा नहीं गया: पहले स्क्रिप्ट और सीन, फिर नियम, और एक रीलोड। हर आइटम अपना जवाब खुद देता है, इसलिए जो फ़ेल हो वह बाकियों को नहीं रोकता। `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`। ऐसे टोकन के लिए `404` जो इस्तेमाल हो चुका है, एक्सपायर हो गया है या किसी और उपयोगकर्ता का है।
 
+## इतिहास इम्पोर्ट
+
+किसी प्लांट ने दूसरे हिस्टोरियन में जो इतिहास रखा था उसे पार लाएँ, ताकि वर्षों पहले शुरू हुआ ट्रेंड उस दिन के पार भी चलता रहे जब HotLoop ने कार्यभार संभाला। यह Ignition का SQL हिस्टोरियन, InfluxDB (लाइन प्रोटोकॉल और annotated CSV), PI Web API के रिकॉर्ड किए गए मान, AVEVA Historian और हेडर पंक्ति वाली किसी भी CSV को पढ़ता है। सब कुछ HISTORIAN-IMPORT.md में है।
+
+### `POST /api/import/history`
+
+केवल एडमिन (`settings.write`): यह प्लांट के रिकॉर्ड में लिखता है। अनुरोध की बॉडी फ़ाइल है, जैसी है वैसी भेजी गई, विकल्प क्वेरी पैरामीटर के रूप में। या विकल्पों को फ़ील्ड बनाकर `multipart/form-data` भेजें, फिर `tags` भाग जब फ़ॉर्मेट को चाहिए (Ignition की `sqlth_te` तालिका), और सबसे अंत में `file` भाग।
+
+| विकल्प | <span class="sr-only">विवरण</span> |
+|---|---|
+| `format` | `auto` (डिफ़ॉल्ट, फ़ाइल से पढ़ा जाता है), `csv`, `ignition`, `influx-lp`, `influx-csv` या `pi-json` |
+| `timezone` | उस समय का ज़ोन जिसमें कोई नहीं है, `America/New_York` जैसा IANA नाम। डिफ़ॉल्ट `UTC` |
+| `device` | हर पुराने टैग को इस HotLoop डिवाइस पर रखें और उसके पथ को टैग नाम के रूप में रखें। छोड़ने पर पथ का पहला भाग डिवाइस होता है |
+| `map` | पुराने टैग नाम से `"device/tag"` तक का JSON ऑब्जेक्ट। यह `device` पर भारी पड़ता है |
+| `tag` | वह टैग, ऐसी फ़ाइल के लिए जिसमें एक ही है और जो नहीं बताती कि कौन-सा (PI Web API स्ट्रीम, दो कॉलम वाली CSV) |
+| `precision` | InfluxDB लाइन प्रोटोकॉल टाइमस्टैम्प की इकाई: `ns` (डिफ़ॉल्ट), `us`, `ms` या `s` |
+| `since`, `until` | केवल इस विंडो की रीडिंग रखता है |
+| `dryRun` | `true` पढ़ने, रखने और गिनने के लिए, और कुछ नहीं लिखने के लिए |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+`live` बताता है कि HotLoop के पास आज उस नाम का टैग है, इसलिए उसका ट्रेंड इम्पोर्ट की गई रीडिंग से आगे चलता है। जो रीडिंग उसी क्षण इतिहास में पहले से है वह `duplicate` है और छोड़ दी जाती है: वही फ़ाइल दो बार कुछ नहीं जोड़ती। इम्पोर्ट की गई रीडिंग कभी नहीं बदलती कि टैग अब क्या रखता है। न पढ़ी जा सकने वाली फ़ाइल, ऐसे फ़ॉर्मेट जिसे टैग तालिका चाहिए जो नहीं आई, ऐसे टाइमज़ोन जो ज़ोन नाम नहीं है, या ऐसी फ़ाइल जिसकी कोई रीडिंग रखी न जा सकी, उनके लिए `400`। हर इम्पोर्ट सिस्टम लॉग में दर्ज होता है, यह भी कि किसने किया।
+
 ## स्क्रिप्ट
 
 क्रियाओं के नाम वाले क्रम, माँग पर चलने वाले: यहाँ से, किसी नियम के `call_script` चरण से, MCP के `run_script` से, या स्क्रिप्ट की एंटिटी (`script.turn_on`) के ज़रिए। क्रम ऑटोमेशन की भाषा है। चरण की हर लिखाई `script:<id>` के रूप में Safe writes से गुज़रती है, उसे शुरू करने वाले के स्रोत के साथ। सब कुछ [स्क्रिप्ट](/hi/iot/scripts/) में है।
@@ -2270,7 +2429,7 @@ Ignition Perspective प्रोजेक्ट पढ़ता है और �
 
 ## फ़्लीट
 
-पंजीकृत एज रिले, Sparkplug पर उनकी लाइव उपस्थिति, और उन्हें भेजे जाने वाले कमांड। `HOTLOOP_FLEET_ENABLED` चाहिए। देखें [फ़्लीट प्रबंधन](/hi/gateway/fleet/)।
+पंजीकृत relay, Sparkplug पर उनकी लाइव उपस्थिति और उन्हें भेजे जाने वाले कमांड। Gateway में डिफ़ॉल्ट रूप से चालू (`HOTLOOP_FLEET_ENABLED=false` इसे बंद करता है)। [फ़्लीट प्रबंधन](/hi/gateway/fleet/) देखें।
 
 ### `GET /api/fleet`
 
@@ -2298,7 +2457,7 @@ Ignition Perspective प्रोजेक्ट पढ़ता है और �
 
 ### `POST /api/fleet/{id}/update`
 
-रिले जिस इमेज अपडेट को रोके हुए है उसे मंज़ूर करता है। `Node Control/Update` प्रकाशित करता है। `{"status":"update approved"}`। केवल एडमिन: रिले बाहर निकलता है और उसका सुपरवाइज़र वह इमेज शुरू करता है जिसे वह फ़ॉलो करता है, इसलिए इसमें लगने वाले समय तक उसका डेटा रुकता है। यह केवल `HOTLOOP_RELAY_UPDATE_MODE=approve` पर सेट रिले पर कुछ करता है; कोई और रिले लॉग करता है कि उसने इसे अनदेखा किया। अनुरोध किसी इमेज का नाम नहीं लेता: उसे रखने की कोई जगह नहीं है, और यही मक़सद है। देखें [Relay संदर्भ](/hi/relay/reference/#relay-अपडेट-करना)।
+उस इमेज अपडेट को मंज़ूर करता है जो relay रोके हुए है। `Node Control/Update` प्रकाशित करता है। `{"status":"update approved"}`। केवल एडमिन: relay बाहर निकलता है और उसका सुपरवाइज़र वह इमेज शुरू करता है जिसे वह फ़ॉलो करता है, इसलिए उतनी देर के लिए उसका डेटा चला जाता है। यह केवल `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve` पर सेट relay पर कुछ करता है; कोई भी दूसरा relay लॉग करता है कि उसने इसे अनदेखा किया। अनुरोध किसी इमेज का नाम नहीं देता: उसे रखने की जगह ही नहीं है, और यही मक़सद है। [Relay संदर्भ](/hi/relay/reference/#relay-अपडेट-करना) देखें।
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2470,7 +2629,7 @@ HTML `sandbox` Content-Security-Policy के साथ परोसी जा�
 
 ### `GET /api/destinations`
 
-अलार्म और एज रीडिंग कहां जाते हैं, हर प्रकार की एक प्रविष्टि: `webhook`, `smtp`, `ntfy`, `gotify`, `discord_webhook`, `discord_bot` और `edge_publish`। हर एक में उसके `fields` (कुंजी, लेबल, प्रकार, सीक्रेट या अनिवार्य है या नहीं), `enabled`, एक `state` (`active`: भेज रहा है; `needs`: चालू है और अपने गंतव्य का इंतज़ार कर रहा है, `missing` बताता है कि किसका; `off`; `needs-restart`: सहेजा गया, और एज पब्लिशर इसे HotLoop के रीस्टार्ट पर लागू करता है), सादे `values`, और `set` हैं, जो बताता है कि किन सीक्रेट फ़ील्ड में मान है। सीक्रेट का मान कभी लौटाया नहीं जाता। `source` तब `saved` है जब एडमिन ने इसे सेटिंग में सहेजा और तब `environment` जब चार्ट या एनवायरनमेंट ने दिया। हर प्रकार डिफ़ॉल्ट रूप से चालू है और तब तक निष्क्रिय रहता है जब तक उसके पास भेजने की जगह न हो; कोई भी शुरुआत से मना नहीं करता।
+अलार्म और edge रीडिंग कहाँ जाते हैं, हर प्रकार की एक प्रविष्टि: `webhook`, `smtp`, `ntfy`, `gotify`, `sms`, `discord_webhook`, `discord_bot` और `edge_publish`, जिसे IoT सूचीबद्ध नहीं करता और `PUT /api/destinations/edge_publish` का उत्तर किसी भी अनुपस्थित सुविधा के 404 से देता है। हर एक के पास अपने `fields` (कुंजी, लेबल, प्रकार, गुप्त है या आवश्यक), `enabled`, एक `state` (`active`: भेजता है; `needs`: चालू और अपने गंतव्य की प्रतीक्षा में, `missing` बताता है कि किसकी प्रतीक्षा है; `off`; `needs-restart`: सहेजा गया, और edge पब्लिशर इसे तब लागू करता है जब HotLoop रीस्टार्ट होता है), सादे `values` और `set` हैं, जो बताता है कि किन गुप्त फ़ील्ड में मान है। गुप्त का मान कभी लौटाया नहीं जाता। `source` `saved` है जब किसी एडमिन ने इसे सेटिंग्स में सहेजा और `environment` जब चार्ट या एनवायरनमेंट ने दिया। हर प्रकार डिफ़ॉल्ट रूप से चालू है और भेजने की जगह मिलने तक निष्क्रिय; कोई भी स्टार्टअप नहीं रोकता।
 
 ```json
 {"destinations":[{"id":"webhook","name":"Webhook","enabled":true,"state":"needs",
@@ -2480,7 +2639,7 @@ HTML `sandbox` Content-Security-Policy के साथ परोसी जा�
 
 ### `GET /api/opcua/server`
 
-OPC UA सर्वर क्या कर रहा है और कोई क्लाइंट कैसे लॉगिन करता है। `state` है `active`, `idle` (HotLoop प्रमाणीकरण बंद है, इसलिए लॉगिन करने के लिए कोई उपयोगकर्ता नहीं; `reason` यही बताता है), `off` या `unavailable` (इस उत्पाद में सर्वर नहीं है)। जब यह चालू हो, `endpoint` वह URL है जिससे क्लाइंट जुड़ता है, और प्रमाणीकरण चालू हो तो `username` और `password` वह लॉगिन हैं जो HotLoop ने OPC UA क्लाइंट के लिए बनाया (`opcua-reader`, जो टैग और मान पढ़ सकता है और कुछ नहीं, जनरेट किए पासवर्ड के साथ)। इसके लिए `users.manage` चाहिए, क्योंकि पासवर्ड इसमें है। सर्वर डिफ़ॉल्ट रूप से चालू है; इसका पासवर्ड किसी भी उपयोगकर्ता की तरह बदला जा सकता है, और अगली शुरुआत यहां दिखाए गए पासवर्ड को फिर चला देती है।
+OPC UA सर्वर क्या कर रहा है और क्लाइंट कैसे लॉगिन करता है। `state` `active`, `idle` (HotLoop प्रमाणीकरण बंद है, इसलिए लॉगिन करने को कोई उपयोगकर्ता नहीं; `reason` यह बताता है) या `off` है। जिस उत्पाद में सर्वर नहीं है, IoT, वह अपनी किसी भी दूसरी अनुपस्थित रूट की तरह `product` और `feature` के साथ 404 देता है (देखें [इस उत्पाद में नहीं](#इस-उत्पाद-में-नहीं))। चालू होने पर `endpoint` वह URL है जिससे क्लाइंट जुड़ता है, और प्रमाणीकरण चालू होने पर `username` और `password` वह लॉगिन हैं जो HotLoop ने OPC UA क्लाइंट के लिए बनाया (`opcua-reader`, जो टैग और मान पढ़ सकता है और कुछ नहीं, जनरेट किए पासवर्ड के साथ)। इसके लिए `users.manage` चाहिए, क्योंकि पासवर्ड इसमें है। सर्वर डिफ़ॉल्ट रूप से चालू है; उसका पासवर्ड किसी भी उपयोगकर्ता की तरह बदला जा सकता है, और अगला स्टार्ट यहाँ दिखाए गए पासवर्ड को फिर से काम करने लायक बना देता है।
 
 ### `PUT /api/destinations/{kind}`
 
@@ -2628,6 +2787,38 @@ OPC UA सर्वर क्या कर रहा है और कोई क
 `id` उसकी अपनी ट्रेल में पंक्ति की id है (स्थिति बदलाव के लिए, एंटिटी की अपरिवर्तनीय id), और `at` और `kind` के साथ यही वह है जिसे `next` एन्कोड करता है: इस पन्ने के बाद का पन्ना उस क्रम में कड़ाई से पुराना सब कुछ है, इस बीच जो भी जोड़ा गया हो। `next` आख़िरी पन्ने पर छोड़ दिया जाता है। `suppressed` इस बदलाव से पहले उस एंटिटी के कितने बदलाव लॉग नहीं हुए, क्योंकि वह एक साथ दस से तेज़ और फिर हर दो सेकंड में एक बदल रही थी।
 
 अज्ञात प्रकार, ग़लत बने समय, `to` से पहले न आने वाले `from`, 1000 से ऊपर की सीमा, गढ़े हुए कर्सर, या `entity` और `equipment_id` साथ होने पर `400`; ऐसे नोड के लिए `404` जो मौजूद नहीं। जब उत्तर देने वाली प्रोसेस में लॉगबुक नहीं चल रही तब `503`।
+
+## दीवार टीवी
+
+दीवार टीवी एक कोड से पेयर होता है और फिर अपनी प्लेलिस्ट पढ़ता है। TV.md देखें।
+
+### `POST /api/tv/pair/start`
+
+साइन-इन नहीं चाहिए। टीवी एक कोड माँगता है। उत्तर `{code, pollId, expiresIn}` है; कोड (जैसे `K7QM-4XPD`) टीवी पर दिखता है और दस मिनट चलता है।
+
+### `GET /api/tv/pair/poll`
+
+साइन-इन नहीं चाहिए। `?id=<pollId>`। जब तक एडमिन कोड मंज़ूर नहीं करता `{status: "waiting"}`, फिर एक बार `{status: "paired", token}`। जो कोड समाप्त हो चुका है वह 410 देता है।
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage` (एडमिन)। बॉडी `{code, name, playlist: [{dashboard, seconds}]}`। डिस्प्ले भूमिका के साथ टीवी का खाता बनाता है और `{id, name}` देता है। प्लेलिस्ट में कम से कम एक Glass स्क्रीन होती है, हर एक 5 से 3600 सेकंड तक दिखाई जाती है।
+
+### `GET /api/tv`
+
+`tv.manage`। हर पेयर किया गया टीवी, उसकी प्लेलिस्ट, `online` और `lastSeen` के साथ।
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`। बॉडी `{name, playlist}`। टीवी का नाम बदलता है और उसकी प्लेलिस्ट बदल देता है।
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`। टीवी की पेयरिंग हटाता है; उसका सत्र तुरंत समाप्त हो जाता है।
+
+### `GET /api/tv/boards`
+
+`tv.display`। टीवी की अपनी प्लेलिस्ट, हर Glass स्क्रीन के कार्ड के साथ, `{id, name, playlist: [{seconds, board}], serverTime}`। टीवी इसे पोल करता है और लाइव मान `GET /api/stream` से पढ़ता है।
 
 ## लाइव फ़ीड
 

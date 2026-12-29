@@ -209,6 +209,15 @@ run once, against a freshly migrated, empty database:
 hotloop --restore-from=/data/backups/20260918T220000Z
 ```
 
+A standby does the same on every start with `--restore-latest-if-empty=/data/backups`: it
+loads the newest backup in the directory only when the database holds none of that data, and
+exits 0 without touching anything when it does, when the directory has no backup yet, or when the
+newest one is still arriving (a backup counts once its manifest is there, and the manifest is
+written last). A backup it cannot load, from a newer schema or sealed with a key this HotLoop
+does not have, is an error and the pod does not start empty. The chart runs it as an init
+container when `backup.restoreLatestIfEmpty` is true, which EmberCORE sets on the second install
+of a redundancy pair.
+
 What this does, in order:
 
 1. Loads configuration and connects to the database exactly like an
@@ -371,6 +380,24 @@ the same reason it would anywhere. `history_mode` is never copied: the target
 keeps what its own migrations decided. Sequences come out right on both: on
 Postgres `fixSequences` moves them, and SQLite's AUTOINCREMENT moves itself
 past any id restored into it.
+
+## A snapshot before an update
+
+On by default (`snapshot.enabled` in the chart, needs `backup.enabled`). When a Helm upgrade moves the release to a different chart version, a pre-upgrade Job runs
+`hotloop --snapshot-to=/data/backups/snapshots/<the version it left>` before anything is changed, and leaves a marker ConfigMap named `<release>-snap-<version>`
+(dots as dashes) once the snapshot is whole. The snapshot is a backup like any other, taken in the one consistent read, kept in a directory of its own so the
+daily backups' retention never counts or deletes it.
+
+- **No migration runs first.** The Job is the new image pointed at the old database, so it opens the database without migrating, and it backs up the tables that
+  database has: a table the new release adds is not there and has nothing to lose. That also means the first update to a release that has this feature is
+  covered even though the release being left has no snapshot command.
+- **A snapshot that cannot be taken stops the update.** Nothing is changed without one.
+- **The rollback puts the data back.** The dashboard's one-tap rollback to a version whose marker exists sets `snapshot.restore`, and the chart runs
+  `hotloop --snapshot-restore=<dir>` in an init container, after the database answers and before the app starts, with the newer pod gone. It replaces every table
+  the snapshot carries in one transaction, exactly as the API's restore does, and leaves `.restored` in the snapshot's directory naming the snapshot it put back, so
+  a pod restart never puts the same snapshot over what the plant has written since. What the plant wrote after the update and before the rollback is replaced by
+  the snapshot: the snapshot is the point the rollback goes back to.
+- **What it can reach.** The restore is part of the chart you roll back to, so the first rollback that brings data back is to a version that has this feature.
 
 ## Switching it off and on
 

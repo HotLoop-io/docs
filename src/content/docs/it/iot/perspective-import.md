@@ -71,7 +71,7 @@ L'importazione legge ciò che chiede la guardia di ogni gestore. Un tag che un g
 * Script del gateway (la libreria del progetto): un gestore che ne chiama uno viene elencato.
 * Finestre Vision e tag client.
 * Pipeline di allarme e profili di notifica: HotLoop ha la sua gestione di allarmi e notifiche, impostata nelle loro schermate.
-* Storico dei tag: lo storico di HotLoop parte dal giorno in cui gira.
+* Storico dei tag: portalo con l'importazione dello storico (HISTORIAN-IMPORT.md), dallo storico SQL di Ignition o da un'esportazione di esso.
 
 ## Limiti
 

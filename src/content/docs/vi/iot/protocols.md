@@ -1,6 +1,6 @@
 ---
 title: "Driver gốc cho gateway PLC"
-description: "Gateway PLC với mười chín driver gốc: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect và HTTP."
+description: "Một gateway PLC với hai mươi driver gốc: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect và HTTP."
 ---
 
 Tài liệu này nói chính xác gateway nói được những gì, mỗi trình điều khiển đã được kiểm chứng đến đâu và phải làm gì với mọi thứ còn lại. Đây là tài liệu nên đọc đầu tiên, và là tài liệu đáng tin khi có điều gì mâu thuẫn với nó.
@@ -13,11 +13,11 @@ Danh sách giao thức gốc được lấy từ các trình điều khiển đ�
 
 ## HotLoop có phải gateway PLC cho nhiều hơn Modbus không?
 
-Có. HotLoop có sẵn mười chín driver gốc, gồm OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi driver ghi rõ nó đã được kiểm thử với cái gì. Là một gateway PLC, nó là gateway Modbus TCP, gateway OPC UA, gateway MQTT Sparkplug B và gateway Siemens S7 trong cùng một chương trình.
+Có. HotLoop đi kèm hai mươi driver gốc, trong đó có OPC UA, Modbus TCP và RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP và SNMP. Mỗi driver cho biết nó đã được kiểm thử với gì. Là gateway PLC, nó là gateway Modbus TCP, gateway OPC UA, gateway MQTT Sparkplug B và gateway Siemens S7 trong một chương trình.
 
 ## Trình điều khiển gốc
 
-HotLoop nói chuyện gốc với mười chín giao thức, tất cả được biên dịch vào một binary duy nhất: OPC UA, Modbus TCP/RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP và REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health và các giao thức văn bản và nối tiếp (một driver cho mọi giao thức mà một định nghĩa mô tả, xem [Thiết bị giao thức nối tiếp và văn bản](/vi/iot/serial-protocols/)). Không có plugin nào phải cài và không có gói driver nào phải mua. Tám giao thức nữa (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen và FANUC FOCAS) vào qua [chế độ gateway](#mọi-thứ-còn-lại-chế-độ-gateway).
+HotLoop nói hai mươi giao thức một cách gốc, tất cả được biên dịch vào một tệp nhị phân duy nhất: OPC UA, Modbus TCP/RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP và REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health và các giao thức văn bản và nối tiếp (một driver cho mỗi giao thức mà một định nghĩa mô tả, xem [Thiết bị giao thức nối tiếp và văn bản](/vi/iot/serial-protocols/)). Không có plugin nào để cài và không có gói driver nào để mua. Tám giao thức nữa (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen và FANUC FOCAS) đi vào qua [chế độ gateway](#mọi-thứ-còn-lại-chế-độ-gateway).
 
 ## Mỗi driver đã được chạy với những gì
 
@@ -209,7 +209,7 @@ Chỉ những gì máy chủ của 8.3 cung cấp ngay khi cài mới được t
 
 **Chiều ngược lại cũng đã được kiểm chứng: client OPC UA của Ignition 8.3.9 đọc máy chủ OPC UA của HotLoop**, đăng nhập với tư cách viewer của HotLoop, qua mọi chính sách và chế độ bảo mật mà Ignition cung cấp. Phần thiết lập, sự tin cậy chứng chỉ theo cả hai chiều, các điểm cần lưu ý và ma trận chính sách nằm ở [Máy chủ OPC UA](/vi/edge/opc-ua-server/#ignition-83-làm-client). Nó đã tìm ra hai lỗi của HotLoop, cả hai đã được sửa: máy chủ tạo chứng chỉ mới mỗi lần container của nó được tạo lại, làm hỏng sự tin cậy của Ignition sau mỗi lần nâng cấp, và Discover tags khai báo mọi tag là float, nên một tag văn bản đến Ignition là `Bad_TypeMismatch` (ở trên).
 
-Tiếp theo: nút biên Sparkplug của HotLoop và Relay sẽ chạy với MQTT Engine của Ignition.
+Bảng lộ trình có những gì mỗi lần chạy đã kiểm tra. Bản so sánh Edge và Ignition Edge nằm trong EDGE-VS-IGNITION-EDGE.md.
 
 ### OPC UA PubSub (UADP)
 
@@ -295,7 +295,7 @@ Một publisher lấy khóa từ một service bằng `HOTLOOP_UADP_PUBLISH_SKS_
 
 ### CODESYS
 
-Một PLC chạy runtime CODESYS Control (Linux SL, ARM64, Windows, PLC ảo), được đọc và ghi theo tên mà lập trình viên đặt cho các biến: `Application.GVL_Line.rTemp`, không phải node id. Nó là trình điều khiển OPC UA cùng những thứ một PLC CODESYS cần thêm vào, nên mọi thứ trong [OPC UA: bảo mật và thông tin xác thực](#opc-ua-bảo-mật-và-thông-tin-xác-thực) đều đúng cho nó và các tùy chọn của nó chính là các tùy chọn đó.
+Một PLC chạy runtime CODESYS Control (Linux SL, ARM64, thiết bị ARM giá rẻ, Windows, PLC ảo), được đọc và ghi theo những cái tên mà lập trình viên của nó đã đặt cho các biến: `Application.GVL_Line.rTemp`, không phải id nút. Đó là driver OPC UA kèm những thứ mà một PLC CODESYS cần thêm, nên mọi thứ trong [OPC UA: bảo mật và thông tin xác thực](#opc-ua-bảo-mật-và-thông-tin-xác-thực) đều áp dụng cho nó và các tùy chọn của nó chính là những tùy chọn đó.
 
 **Cảnh báo riêng của PLC.** Một dự án có Alarm Configuration giữ các cảnh báo của nó trong bộ quản lý cảnh báo của PLC. Với khối của thư viện HotLoop Alarms trong dự án (xem [Cảnh báo CODESYS](/vi/iot/codesys-alarms/)), HotLoop hiển thị các cảnh báo đó trong danh sách cảnh báo của mình, từ lúc thiết bị kết nối, và một xác nhận thực hiện trong HotLoop sẽ quay lại bộ quản lý cảnh báo. Đã xác minh trực tiếp với một runtime CODESYS Control for Linux SL 4.22.0.0 thật: trip, xác nhận, reset và confirm.
 
@@ -352,7 +352,7 @@ coil:5                      a single coil
 
 **Thứ tự word** là cài đặt mà mọi người hay làm sai nhất, và một số float đọc sai thứ tự không hiển nhiên sai trên màn hình, nó là một con số hợp lý nhưng không phải sự thật. Cả bốn hoán vị đều được hỗ trợ theo các tên mà sổ tay nhà cung cấp in: `ABCD`, `CDAB`, `BADC`, `DCBA`. Đặt mặc định cho thiết bị bằng `byteOrder` và ghi đè cho từng tag bằng trường địa chỉ thứ tư.
 
-**Địa chỉ hóa** là thô và bắt đầu từ không. Nếu bản vẽ của bạn dùng cách đánh số kiểu 40001 truyền thống, hãy đặt `oneBased: true` và viết các số từ bản vẽ. Sai lệch một đơn vị ở đây là lỗi Modbus lâu đời nhất.
+**Địa chỉ** là thô và bắt đầu từ không. Nếu bản vẽ của bạn dùng cách đánh số truyền thống kiểu 40001, hãy đặt `oneBased: true` và viết các số từ bản vẽ: `holding:40021` và `holding:400021` đều là thanh ghi 20, `input:30002` là thanh ghi đầu vào 1, và một `holding:21` trơn cũng là thanh ghi 20. Sai lệch một đơn vị là lỗi Modbus lâu đời nhất.
 
 Các lần đọc được gộp thành khối: các thanh ghi liền kề và gần kề trở thành một yêu cầu. `maxGap` kiểm soát bao nhiêu thanh ghi không dùng đáng đọc để tránh một lượt đi về thứ hai (mặc định 8), `maxBlock` giới hạn một yêu cầu đơn (mặc định 120, trần của giao thức là 125).
 
@@ -447,6 +447,12 @@ Một yêu cầu phục vụ mọi tag trên thiết bị. `Browse` đi qua tài
 ### Tình trạng máy
 
 Chính máy mà HotLoop đang chạy, như một thiết bị chỉ đọc: `cpu_util_pct` (thời gian CPU không rảnh kể từ lần đọc trước), `mem_util_pct` (MemTotal so với MemAvailable), `disk_util_pct` (đĩa của máy, một statfs của gốc máy chủ gắn chỉ đọc tại `diskPath`, mặc định `/host`), `data_util_pct` (volume tại `dataPath`, `/data`, hoặc thư mục gần nhất phía trên còn tồn tại khi chưa có gì được gắn ở đó), và `rtos_jitter_core1_us` đến `core3_us` khi `jitterFile` chỉ tên tệp JSON `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}` mà một agent thời gian thực ghi lại (tệp cũ hơn năm phút được đọc là lỗi). CPU và bộ nhớ lấy từ `procRoot` (`/proc`, hoặc `/host/proc` khi của máy chủ được gắn). Một giá trị không đọc được có chất lượng lỗi kèm lý do, không bao giờ là số không. Thiết bị do `HOTLOOP_BOX_HEALTH_NODE` tạo ra ([Máy chủ OPC UA](/vi/edge/opc-ua-server/#tình-trạng-máy-cho-bảng-điều-khiển-embernet)).
+
+### IEC 61850
+
+Các IED trạm biến áp, được đọc qua MMS trên TCP 102. Thêm một thiết bị với giao thức `iec61850` và địa chỉ của IED (cổng mặc định là 102). Địa chỉ của một thẻ là tham chiếu đối tượng của thuộc tính dữ liệu kèm ràng buộc chức năng trong ngoặc vuông: `IED1PROT/MMXU1.TotW.mag.f[MX]` là thiết bị logic `IED1PROT`, nút logic `MMXU1`, đối tượng dữ liệu `TotW`, thuộc tính `mag.f`, ràng buộc `MX`. Dạng MMS mà IED liệt kê (`IED1PROT/MMXU1$MX$TotW$mag$f`) cũng dùng được. Duyệt liệt kê mọi biến của mọi thiết bị logic, dưới dạng địa chỉ mà một thẻ có thể dùng, bỏ qua các điều khiển (`CO`) và cài đặt (`SP`).
+
+Một số thực được đọc như chính nó, một số nguyên hoặc bool như một con số, một điểm đôi như vị trí của máy cắt như con số mà hai bit của nó tạo thành (`01` tắt là 1, `10` bật là 2, các bit trong văn bản), và một dấu thời gian như số giây kèm thời điểm trong văn bản. Một biến mà IED từ chối được đọc với chất lượng xấu cùng lý do của IED, trong khi các biến khác trong cùng yêu cầu vẫn tốt. Các lần ghi bị từ chối: dịch vụ điều khiển Operate không thuộc driver này.
 
 ### Shelly
 
@@ -574,7 +580,7 @@ Tùy chọn thiết bị (`config`):
 
 ## Đi ra: Kafka API
 
-Mọi thứ ở trên đưa giá trị của thiết bị vào. HotLoop cũng có thể gửi chúng ra một Kafka broker như một luồng sự kiện: mọi số đọc mà historian giữ, và mọi dòng của log hệ thống (cảnh báo, thiết bị lên và xuống, thay đổi), dưới dạng JSON trên các topic bạn đặt tên. Nó là một đích historian, được thiết lập trong Cài đặt, Historian targets, và nhận Apache Kafka, Redpanda và bất cứ thứ gì nói Kafka API, qua TLS với đăng nhập SASL. Các định dạng bản ghi, "at least once" nghĩa là gì ở đây, và điều gì đã và chưa được chứng minh nằm ở [Historian targets](/vi/iot/historian-targets/#kafka-api-luồng-sự-kiện). Client là [franz-go](https://github.com/twmb/franz-go).
+Mọi thứ ở trên đưa các giá trị của một thiết bị vào. HotLoop cũng có thể gửi chúng ra một broker Kafka dưới dạng luồng sự kiện: mọi giá trị đọc mà bộ lưu lịch sử giữ, và mọi dòng của nhật ký hệ thống (cảnh báo, thiết bị mất và có lại kết nối, thay đổi), dưới dạng JSON trên các chủ đề bạn đặt tên. Đó là một đích của bộ lưu lịch sử, được thiết lập trong Cài đặt, Đích của bộ lưu lịch sử, và nhận Apache Kafka, Redpanda và mọi thứ nói API Kafka, qua TLS với đăng nhập SASL, chứng chỉ máy khách, Kerberos hoặc OAuth, và qua schema registry ở dạng Avro, JSON Schema hoặc Protobuf. Các định dạng bản ghi, "ít nhất một lần" ở đây nghĩa là gì, và điều gì đã và chưa được chứng minh nằm trong [Đích của bộ lưu lịch sử](/vi/iot/historian-targets/#kafka-api-luồng-sự-kiện). Client là [franz-go](https://github.com/twmb/franz-go).
 
 ## Mọi thứ còn lại: chế độ gateway
 

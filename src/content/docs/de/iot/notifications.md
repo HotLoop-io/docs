@@ -19,6 +19,7 @@ Es sind sechs, und das ist die Liste (siehe "Benachrichtigungen" in der [HotLoop
 
 - **ntfy**: eine Push-Nachricht aufs Handy, mit einer Schaltfläche **Quittieren**, die den Alarm direkt in HotLoop quittiert. Kostenlos, und den Server können Sie im Anlagennetz ganz ohne Internet betreiben. Siehe "ntfy einrichten".
 - **Gotify**: eine Push-Nachricht aufs Handy. Kostenlos, selbst gehostet, funktioniert ohne Internet. Keine Schaltflächen und keine iPhone-App, also ein Pager, kein Zweiwegekanal. Siehe "Gotify einrichten".
+- **Textnachricht**: eine SMS an ein Telefon, gesendet über Ihr EmberNet-Telefonsystem (Rung). Eine kurze Nachricht an jede Nummer, die Sie auflisten, mit Priorität, Name, Meldung und Quelle des Alarms. Keine Schaltflächen, es ist also ein Pager. Siehe "Textnachrichten".
 - **Discord-Webhook**: eine Einbettung in einem Discord-Kanal, nach Priorität eingefärbt, mit Tag, Wert, Grenzwert, Bereich und Linie. URL einfügen, und es funktioniert. Kritische Alarme können eine Rolle erwähnen. Keine Schaltflächen. Siehe "Discord".
 - **Discord-Bot**: dieselbe Nachricht, mit den Schaltflächen **Quittieren** und **Ausblenden**, die auf den Alarm wirken und festhalten, wer sie gedrückt hat. Die Klicks kommen über eine Verbindung zurück, die HotLoop zu Discord öffnet, die Anlage braucht also keine öffentliche Adresse. Siehe "Discord".
 
@@ -109,6 +110,16 @@ Das Token kommt in den Header `X-Gotify-Key`, nie als `?token=` in die URL, wo e
 Die Prioritäten entsprechen dem, was die Android-App daraus macht: Kritisch 10 und Hoch 8 sind hohe Wichtigkeit (Ton und Heads-up-Einblendung), Mittel 5 ist eine normale Benachrichtigung mit Ton, Niedrig 2 ist lautlos. Die Nachricht ist Markdown (der Alarmname fett, die Details als Liste, der eigene Alarmtext maskiert, damit ein Name mit Sternchen als dieser Name erscheint), und Antippen öffnet HotLoops Alarmliste, wenn `HOTLOOP_PUBLIC_URL` gesetzt ist.
 
 **Kein Quittieren.** Gotify-Benachrichtigungen haben keine Aktionsschaltflächen, also lässt sich keine Schaltfläche Quittieren anbringen, und wir täuschen sie nicht mit einem Link vor, der bei einem einfachen GET quittiert: Link-Vorschauen und Sicherheitsscanner öffnen Links von selbst, und ein Alarm darf nie von einem Roboter quittiert werden. Quittieren Sie in HotLoop. Auch **keine iPhone-App**.
+
+## Textnachrichten
+
+HotLoop sendet eine Textnachricht über das Telefonsystem, das Sie bereits betreiben, Rung, und spricht nie selbst mit einem Mobilfunkanbieter. Öffnen Sie unter **Einstellungen > Wohin Alarme und Messwerte gehen** **Textnachricht** und geben Sie drei Dinge ein:
+
+- **Endpunkt des Telefonsystems**: der Text-Endpunkt Ihres Rung. Eine Installation ohne die Identität startet und läuft wie immer, ohne Tunnel und ohne Textnachrichten.
+- **Token**: das Token, das Rung für dieses Deployment ausgestellt hat. Es ist ein Geheimnis und wird nie wieder angezeigt.
+- **Telefonnummern**: durch Kommas getrennt, aus den USA oder Kanada, in beliebiger Schreibweise (`216-555-0100`, `+1 216 555 0100`).
+
+Jeder Alarm mit der Priorität des Kanals oder höher (standardmäßig Hoch) wird zu einer Textnachricht an jede Nummer, zum Beispiel `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. Eine Nachricht wird bei 450 Zeichen abgeschnitten. Eine Zusammenfassung nennt die ersten drei Alarme und zählt den Rest. Eine Nummer, die Rung ablehnt, hält die anderen nicht auf, und der Fehler sagt, wie viele gescheitert sind, nie welche Nummer. Das Chart nimmt dieselben Einstellungen unter `notify.sms` (`url`, `token` oder `existingSecret`, `to`, `minPriority`) und die Umgebung als `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` und `_ENABLED`.
 
 ## Discord
 
@@ -245,6 +256,7 @@ Ein Spannungseinbruch oder ein SPS-Neustart löst vierzig Alarme in einer Sekund
 |---|---|---|
 | ntfy | 10 | 5 s (unter dem eigenen Limit von ntfy.sh von 60, dann eines alle 5 s, je IP) |
 | Gotify | 10 | 5 s |
+| Textnachricht | 5 | 30 s (eine Zusammenfassung ersetzt einen Schwall) |
 | Webhook | 10 | 5 s |
 | SMTP | 5 | 12 s |
 | Discord-Webhook | 5 | 2 s (Discord erlaubt einem Webhook etwa 5 Anfragen alle 2 s und einem Kanal 30 Nachrichten pro Minute) |
@@ -428,6 +440,11 @@ Jeder Kanal hat sein eigenes `MinPriority`, die am wenigsten schwere Alarmpriori
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Überspringt die Zertifikatsprüfung beim STARTTLS-Wechsel oder beim Handshake des impliziten TLS. Entscheidung je Installation; nie als Standard setzen |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` auf Port 465, sonst `false` | TLS ab dem ersten Byte statt STARTTLS; siehe "Implizites TLS, Port 465". Setzen Sie es, um den Port zu übersteuern |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Dieselben Werte wie beim Webhook |
+| `HOTLOOP_NOTIFY_SMS_ENABLED` | `true` | Der Kanal ist untätig, bis er eine URL, ein Token und eine Nummer hat |
+| `HOTLOOP_NOTIFY_SMS_URL` | keiner | Erforderlich. Der Text-Endpunkt des Telefonsystems, `http://` oder `https://` |
+| `HOTLOOP_NOTIFY_SMS_TOKEN` | keiner | Erforderlich. Das Bearer-Token, das das Telefonsystem für dieses Deployment ausgestellt hat |
+| `HOTLOOP_NOTIFY_SMS_TO` | keiner | Erforderlich. Durch Kommas getrennte Telefonnummern |
+| `HOTLOOP_NOTIFY_SMS_MIN_PRIORITY` | `high` | Dieselben Werte wie beim Webhook |
 | `HOTLOOP_NOTIFY_NTFY_ENABLED` | `false` | |
 | `HOTLOOP_NOTIFY_NTFY_URL` | none | Erforderlich. Nur der Server, `https://ntfy.example.com`, ohne Pfad |
 | `HOTLOOP_NOTIFY_NTFY_TOPIC` | none | Erforderlich. 1 bis 64 Buchstaben, Ziffern, `-` und `_`. Auf einem öffentlichen Server ist es das Passwort |

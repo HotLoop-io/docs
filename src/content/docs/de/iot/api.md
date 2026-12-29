@@ -177,6 +177,8 @@ Wer was hat. Ein Konto mit ausdrücklicher Berechtigungsliste hat genau das, was
 | `dashboards.read` | ja | ja | ja |
 | `dashboards.write` | nein | nein | ja |
 | `energy.read` | ja | ja | ja |
+| `tv.display` | nein | nein | ja |
+| `tv.manage` | nein | nein | ja |
 | `energy.write` | nein | nein | ja |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -289,6 +291,29 @@ Die Spalte Produkt nennt das kleinste HotLoop, das die Route hat: `all` ist IoT,
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -407,6 +432,7 @@ Die Spalte Produkt nennt das kleinste HotLoop, das die Route hat: `all` ist IoT,
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -464,6 +490,13 @@ Die Spalte Produkt nennt das kleinste HotLoop, das die Route hat: `all` ist IoT,
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | beliebig | `/mcp` | MCP-Token | all |
 | beliebig | `/mcp/` | MCP-Token | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -656,7 +689,7 @@ Die Kopfleiste: Laufzeitzähler, die Alarmübersicht, der Name der Anlage und we
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -997,6 +1030,102 @@ Der Clip als `video/mp4`. Er unterstützt `Range`, damit der Player eines Browse
 ### `DELETE /api/camera-clips/{clip}`
 
 Entfernt einen Clip und seine Datei. `400` für einen, der noch geschrieben wird.
+
+## Vision-Zonen
+
+Kameras, die auf dem Werksboden platziert sind, darauf gezeichnete Zonen und die Personen, die ein Detektor findet und beim Betreten, Verlassen und beim Fehlen der Schutzausrüstung beobachtet. Siehe VISION.md. Lesen braucht `devices.read`; alles zu ändern braucht `devices.write`.
+
+### `GET /api/vision/zones`
+
+Jede Zone, mit ihrer Art, ihrem Umriss in Bodenmetern und ihren Schwellenwerten.
+
+### `PUT /api/vision/zones/{id}`
+
+Zeichnet oder ändert eine Zone: `name`, `kind` (`station`, `restricted`, `ppe_required` oder `no_coverage`), `polygon` (drei oder mehr `{x, y}`-Ecken, die sich nicht kreuzen) und optional `min_dwell_seconds` (2), `gap_seconds` (3), `margin_meters` (0.3) und `require_ppe` (`hard_hat`, `vest`, `glasses`). `400` für einen Umriss, der keine Fläche ist, oder eine Art, die es nicht gibt.
+
+### `DELETE /api/vision/zones/{id}`
+
+Entfernt eine Zone. `404` für eine, die es nicht gibt.
+
+### `GET /api/vision/cameras`
+
+Die Kalibrierung jeder Kamera: ihre Anker, der Reprojektionsfehler in Metern und ob sie `degraded` ist.
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+Passt eine Kamera dem Boden an, aus `anchors`, vier oder mehr `{name, world, pixel}`-Merkmalen. `400` bei weniger als vier, doppelten Namen oder Ankern auf einer Linie.
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+Gibt einer verschobenen Kamera die neuen Bildpositionen der Anker, `{"pixels":{"<anchor>":{x,y}}}`, nach Ankername. Die Bodenpositionen und jede Zone bleiben, wie sie waren.
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+Vergisst die Kalibrierung einer Kamera. `404` für eine, die keine hat.
+
+### `POST /api/vision/cameras/{id}/detections`
+
+Die Personen, die ein Bild gefunden hat: `{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`. Die Antwort listet die Ereignisse auf, die sie ausgelöst haben. `400` für eine Bildposition von einer Kamera ohne Kalibrierung.
+
+### `GET /api/vision/events`
+
+Ereignisse, die neuesten zuerst: `enter`, `exit` und `ppe_missing`. `?zone=` und `?limit=` (100).
+
+### `GET /api/vision/occupancy`
+
+Wie viele Personen sich jetzt in jeder Zone befinden.
+
+### `GET /api/vision/live`
+
+Wo die Live-Ansicht einer Kamera bereitgestellt wird: `{"enabled":true,"player":"<go2rtc address>/stream.html?src="}`, an das der Bildschirm die Geräte-ID der Kamera anhängt, oder `{"enabled":false}`, wenn keine go2rtc-App gesetzt ist. Siehe VISION.md.
+
+### `GET /api/vision/stations`
+
+Jede Station: die Stationszone, in der Personen beobachtet werden, das Zyklus-Tag der Maschine und die Regeldatei, die bei jedem Besuch und Zyklus befragt wird. Siehe VISION.md.
+
+### `PUT /api/vision/stations/{id}`
+
+Legt eine Station an oder ändert sie: `zone` (eine gezeichnete Zone der Art `station`) und optional `name`, `cycle_tag` und `rule`. `400` für eine Zone, die nicht gezeichnet ist oder keine Stationszone ist.
+
+### `DELETE /api/vision/stations/{id}`
+
+Entfernt eine Station und ihre Zahlen. `404` für eine, die es nicht gibt.
+
+### `GET /api/vision/stations/metrics`
+
+Die Zahlen jeder Station: `present`, `visits`, `time_at_station_seconds`, `cycles_confirmed`, `cycles_unattended` und `task_seconds`.
+
+### `POST /api/vision/stations/{id}/cycles`
+
+Ein Maschinenzyklus, `{"at":"<RFC 3339>"}` (jetzt, wenn weggelassen). Ein Zyklus mit jemandem an der Station ist bestätigt und addiert Aufgabenzeit; ohne jemanden wird er gesondert gezählt. Die Antwort sind die Zahlen der Station. `404` für eine Station, die es nicht gibt.
+
+### `GET /api/vision/stations/decisions`
+
+Was die Regeldateien für jeden Besuch und Zyklus geantwortet haben, die neuesten zuerst. `?station=` und `?limit=` (100).
+
+### `GET /api/vision/stations/actions`
+
+Die Automatisierungen, die die Regeldateien gestartet haben: jede mit der Station, der Regeldatei, dem Auslöser und ihrem `result` (`ran`, `debounced` oder `failed`, mit dem Fehler). `?station=` und `?limit=` (100).
+
+### `GET /api/vision/stacklights`
+
+Jede Signalsäule: wo sie jetzt steht (`state`, `since`), `seconds_in_state` für jeden Zustand, in dem sie war, und wie viele `changes` sie gemacht hat. Siehe VISION.md.
+
+### `PUT /api/vision/stacklights/{id}`
+
+Legt eine Signalsäule an oder ändert sie: `camera`, `region` (`x`, `y`, `w`, `h` in Bildpixeln) und optional `name`, `machine`, `states` und `min_seconds` (1). `400` für eine Säule ohne Kamera oder mit leerer Region.
+
+### `DELETE /api/vision/stacklights/{id}`
+
+Entfernt eine Signalsäule und ihren Verlauf. `404` für eine, die es nicht gibt.
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+Was ein Klassifikator in der Region der Säule gesehen hat, `{"at":"<RFC 3339>","state":"red"}` (jetzt, wenn `at` weggelassen wird). Die Antwort enthält das `change`, das der Messwert ausgelöst hat, oder null, und die Zahlen der Säule. `400` für einen Zustand, den die Säule nicht aufführt, oder einen Messwert, der älter ist als der letzte; `404` für eine Säule, die es nicht gibt.
+
+### `GET /api/vision/stacklights/{id}/history`
+
+Die Zustandswechsel der Säule, die neuesten zuerst. `?since=` (eine RFC-3339-Zeit) und `?limit=` (200). `404` für eine Säule, die es nicht gibt.
 
 ## Funkmodule
 
@@ -1932,6 +2061,36 @@ Jedes Element hat einen Status. `ready` ist exakt und nennt nur Entitäten, die 
 
 Bestätigt den Plan, den das Token nennt, einmal, für den Benutzer, der ihn hochgeladen hat, innerhalb von 30 Minuten. Der Body kann Elemente nennen, die ausgelassen werden: `{"skip":["automation:night_motion"]}`. Legt jedes `ready`-Element an, das nicht übersprungen wird: zuerst Skripte und Szenen, dann Regeln, und ein einziges Neuladen. Jedes Element antwortet für sich, sodass eines, das fehlschlägt, die anderen nicht aufhält. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` für ein Token, das schon benutzt wurde, abgelaufen ist oder einem anderen Benutzer gehört.
 
+## Verlaufsimport
+
+Holen Sie den Verlauf herüber, den ein Werk in einem anderen Historian geführt hat, damit ein Trend, der vor Jahren begann, über den Tag hinaus weiterläuft, an dem HotLoop übernommen hat. Es liest den SQL-Historian von Ignition, InfluxDB (Line Protocol und annotiertes CSV), die aufgezeichneten Werte der PI Web API, AVEVA Historian und jedes CSV mit Kopfzeile. Alles steht in HISTORIAN-IMPORT.md.
+
+### `POST /api/import/history`
+
+Nur für Administratoren (`settings.write`): Es schreibt in das Protokoll des Werks. Der Request-Body ist die Datei, unverändert gesendet, mit den Optionen als Abfrageparametern. Oder senden Sie `multipart/form-data` mit den Optionen als Feldern, dann einem `tags`-Teil, wenn das Format einen braucht (die Tabelle `sqlth_te` von Ignition), und zuletzt dem `file`-Teil.
+
+| Option | <span class="sr-only">Details</span> |
+|---|---|
+| `format` | `auto` (der Standard, aus der Datei gelesen), `csv`, `ignition`, `influx-lp`, `influx-csv` oder `pi-json` |
+| `timezone` | Die Zone einer Zeit, die keine trägt, ein IANA-Name wie `America/New_York`. Standard `UTC` |
+| `device` | Legt jedes Legacy-Tag auf dieses HotLoop-Gerät und behält seinen Pfad als Tag-Namen. Weggelassen, ist der erste Teil des Pfads das Gerät |
+| `map` | Ein JSON-Objekt aus Legacy-Tag-Name zu `"device/tag"`. Es hat Vorrang vor `device` |
+| `tag` | Das Tag, für eine Datei mit nur einem, die nicht sagt, welches (ein PI-Web-API-Stream, ein CSV mit zwei Spalten) |
+| `precision` | Die Einheit eines Zeitstempels im InfluxDB-Line-Protocol: `ns` (Standard), `us`, `ms` oder `s` |
+| `since`, `until` | Behält nur Messwerte aus diesem Fenster |
+| `dryRun` | `true`, um zu lesen, zuzuordnen und zu zählen, und nichts zu schreiben |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+`live` sagt, dass HotLoop heute ein Tag mit diesem Namen hat, sodass sein Trend ab den importierten Messwerten weiterläuft. Ein Messwert, der im selben Moment bereits im Verlauf steht, ist ein `duplicate` und bleibt: Dieselbe Datei zweimal fügt nichts hinzu. Importierte Messwerte ändern nie, was ein Tag jetzt hält. `400` für eine Datei, die nicht gelesen werden kann, ein Format, das eine Tag-Tabelle braucht, die nicht kam, eine Zeitzone, die kein Zonenname ist, oder eine Datei, von der kein Messwert zugeordnet werden konnte. Jeder Import steht im Systemprotokoll mit dem, der ihn gemacht hat.
+
 ## Skripte
 
 Benannte Abfolgen von Aktionen, auf Abruf ausgeführt: von hier, aus dem `call_script`-Schritt einer Regel, aus `run_script` von MCP oder über die Entität des Skripts (`script.turn_on`). Die Abfolge ist die Automatisierungssprache. Jeder Schreibzugriff eines Schritts geht als `script:<id>` über Safe writes, mit der Quelle dessen, der es gestartet hat. Alles steht in [Skripte](/de/iot/scripts/).
@@ -2270,7 +2429,7 @@ Der Body, bis zu 1 MiB, wird an die Regel übergeben. `202` `{"accepted":"fill-n
 
 ## Flotte
 
-Registrierte Relays, ihre Live-Präsenz über Sparkplug und Befehle an sie. Braucht `HOTLOOP_FLEET_ENABLED`. Siehe [Flottenverwaltung](/de/gateway/fleet/).
+Registrierte Relays, ihre Live-Präsenz über Sparkplug und Befehle an sie. Im Gateway standardmäßig eingeschaltet (`HOTLOOP_FLEET_ENABLED=false` schaltet es aus). Siehe [Flottenverwaltung](/de/gateway/fleet/).
 
 ### `GET /api/fleet`
 
@@ -2298,7 +2457,7 @@ Veröffentlicht `Node Control/Reboot`. `{"status":"restart requested"}`. Nur fü
 
 ### `POST /api/fleet/{id}/update`
 
-Genehmigt das Image-Update, das ein Relay zurückhält. Veröffentlicht `Node Control/Update`. `{"status":"update approved"}`. Nur für Administratoren: Das Relay beendet sich und sein Supervisor startet das Image, dem es folgt, es verliert also seine Daten für die Zeit, die das dauert. Es bewirkt nur bei einem Relay etwas, das auf `HOTLOOP_RELAY_UPDATE_MODE=approve` steht; jedes andere Relay protokolliert, dass es ihn ignoriert hat. Die Anfrage nennt kein Image: Es gibt nichts, wo man eines eintragen könnte, und das ist der Punkt. Siehe die [Relay-Referenz](/de/relay/reference/#ein-relay-aktualisieren).
+Gibt das Image-Update frei, das ein Relay zurückhält. Veröffentlicht `Node Control/Update`. `{"status":"update approved"}`. Nur für Administratoren: Das Relay beendet sich, und sein Supervisor startet das Image, dem es folgt, sodass es für diese Zeit seine Daten verliert. Es wirkt nur bei einem Relay, das auf `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve` steht; jedes andere Relay protokolliert, dass es das ignoriert hat. Die Anfrage nennt kein Image: Es gibt nichts, wo man eines eintragen könnte, und das ist der Punkt. Siehe die [Relay-Referenz](/de/relay/reference/#ein-relay-aktualisieren).
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2470,7 +2629,7 @@ Die Zähler eines unerreichbaren Standorts bedeuten nichts und werden aus der Su
 
 ### `GET /api/destinations`
 
-Wohin Alarme und Edge-Messwerte gehen, ein Eintrag pro Art: `webhook`, `smtp`, `ntfy`, `gotify`, `discord_webhook`, `discord_bot` und `edge_publish`. Jeder hat seine `fields` (Schlüssel, Beschriftung, Typ, ob geheim oder erforderlich), `enabled`, einen `state` (`active`: sendet; `needs`: an und wartet auf sein Ziel, wobei `missing` nennt, worauf er wartet; `off`; `needs-restart`: gespeichert, und der Edge-Publisher wendet es beim Neustart von HotLoop an), die `values` im Klartext und `set`, das sagt, welche geheimen Felder einen Wert haben. Der Wert eines Geheimnisses wird nie zurückgegeben. `source` ist `saved`, wenn ein Administrator es unter Einstellungen gespeichert hat, und `environment`, wenn das Chart oder die Umgebung es gegeben hat. Jede Art ist standardmäßig an und untätig, bis sie ein Ziel zum Senden hat; keine verhindert den Start.
+Wohin Alarme und Edge-Messwerte gehen, ein Eintrag pro Art: `webhook`, `smtp`, `ntfy`, `gotify`, `sms`, `discord_webhook`, `discord_bot` und `edge_publish`, das IoT nicht auflistet und auf `PUT /api/destinations/edge_publish` mit dem 404 jeder fehlenden Funktion antwortet. Jede hat ihre `fields` (Schlüssel, Beschriftung, Typ, ob geheim oder erforderlich), `enabled`, einen `state` (`active`: sie sendet; `needs`: eingeschaltet und wartet auf ihr Ziel, `missing` nennt, worauf sie wartet; `off`; `needs-restart`: gespeichert, und der Edge-Publisher übernimmt es beim Neustart von HotLoop), die einfachen `values` und `set`, das sagt, welche geheimen Felder einen Wert haben. Der Wert eines Geheimnisses wird nie zurückgegeben. `source` ist `saved`, wenn ein Administrator es unter Einstellungen gespeichert hat, und `environment`, wenn das Chart oder die Umgebung es geliefert hat. Jede Art ist standardmäßig eingeschaltet und untätig, bis sie ein Ziel zum Senden hat; keine verhindert den Start.
 
 ```json
 {"destinations":[{"id":"webhook","name":"Webhook","enabled":true,"state":"needs",
@@ -2480,7 +2639,7 @@ Wohin Alarme und Edge-Messwerte gehen, ein Eintrag pro Art: `webhook`, `smtp`, `
 
 ### `GET /api/opcua/server`
 
-Was der OPC-UA-Server tut und wie sich ein Client anmeldet. `state` ist `active`, `idle` (die HotLoop-Authentifizierung ist aus, also gibt es keine Benutzer, mit denen man sich anmelden könnte; `reason` sagt das), `off` oder `unavailable` (dieses Produkt hat den Server nicht). Wenn er an ist, ist `endpoint` die URL, mit der sich ein Client verbindet, und bei eingeschalteter Authentifizierung sind `username` und `password` der Login, den HotLoop für OPC-UA-Clients angelegt hat (`opcua-reader`, der Tags und Werte lesen darf und sonst nichts, mit einem erzeugten Passwort). Braucht `users.manage`, weil das Passwort darin steht. Der Server ist standardmäßig an; sein Passwort lässt sich wie das jedes Benutzers ändern, und der nächste Start lässt das hier gezeigte wieder funktionieren.
+Was der OPC-UA-Server gerade tut und wie sich ein Client anmeldet. `state` ist `active`, `idle` (die HotLoop-Authentifizierung ist aus, es gibt also keine Benutzer zum Anmelden; `reason` sagt das) oder `off`. Ein Produkt, das den Server nicht hat, IoT, antwortet mit 404 samt `product` und `feature` jeder anderen Route, die ihm fehlt (siehe [Nicht in diesem Produkt](#nicht-in-diesem-produkt)). Ist er an, ist `endpoint` die URL, mit der sich ein Client verbindet, und bei eingeschalteter Authentifizierung sind `username` und `password` die Anmeldung, die HotLoop für OPC-UA-Clients angelegt hat (`opcua-reader`, der Tags und Werte lesen darf und sonst nichts, mit einem generierten Passwort). Es braucht `users.manage`, weil das Passwort darin steht. Der Server ist standardmäßig an; sein Passwort lässt sich wie das jedes Benutzers ändern, und der nächste Start lässt das hier gezeigte wieder funktionieren.
 
 ### `PUT /api/destinations/{kind}`
 
@@ -2628,6 +2787,38 @@ Eine Zeitleiste dessen, was passiert ist, neueste zuerst: Zustandsänderungen vo
 `id` ist die id der Zeile in ihrer eigenen Spur (bei einer Zustandsänderung die unveränderliche id der Entität), und mit `at` und `kind` ist sie das, was `next` kodiert: Die Seite danach ist alles, was in dieser Reihenfolge strikt älter ist, was auch immer inzwischen hinzugekommen ist. `next` entfällt auf der letzten Seite. `suppressed` ist, wie viele Änderungen dieser Entität vor dieser nicht protokolliert wurden, weil sie sich schneller änderte als zehn auf einmal und dann eine alle zwei Sekunden.
 
 `400` für eine unbekannte Art, eine fehlerhafte Zeit, `from` nicht vor `to`, ein Limit über 1000, einen erfundenen Cursor oder `entity` und `equipment_id` zusammen; `404` für einen Knoten, der nicht existiert. `503`, wenn das Logbuch nicht in dem Prozess läuft, der antwortet.
+
+## Wand-Fernseher
+
+Ein Wand-Fernseher wird über einen Code gekoppelt und liest dann seine eigene Wiedergabeliste. Siehe TV.md.
+
+### `POST /api/tv/pair/start`
+
+Keine Anmeldung. Der Fernseher fordert einen Code an. Antwortet `{code, pollId, expiresIn}`; der Code (wie `K7QM-4XPD`) wird auf dem Fernseher angezeigt und gilt zehn Minuten.
+
+### `GET /api/tv/pair/poll`
+
+Keine Anmeldung. `?id=<pollId>`. `{status: "waiting"}`, bis ein Administrator den Code freigibt, dann einmal `{status: "paired", token}`. Ein abgelaufener Code antwortet mit 410.
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage` (Administrator). Body `{code, name, playlist: [{dashboard, seconds}]}`. Legt das Konto des Fernsehers mit der Anzeigerolle an und antwortet `{id, name}`. Eine Wiedergabeliste nennt mindestens einen Glass-Bildschirm, jeden 5 bis 3600 Sekunden lang gezeigt.
+
+### `GET /api/tv`
+
+`tv.manage`. Jeder gekoppelte Fernseher mit seiner Wiedergabeliste, `online` und `lastSeen`.
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`. Body `{name, playlist}`. Benennt den Fernseher um und ersetzt seine Wiedergabeliste.
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`. Hebt die Kopplung des Fernsehers auf; seine Sitzung endet sofort.
+
+### `GET /api/tv/boards`
+
+`tv.display`. Die eigene Wiedergabeliste des Fernsehers mit den Karten jedes Glass-Bildschirms, `{id, name, playlist: [{seconds, board}], serverTime}`. Der Fernseher fragt sie regelmäßig ab und liest die Live-Werte von `GET /api/stream`.
 
 ## Live-Feed
 

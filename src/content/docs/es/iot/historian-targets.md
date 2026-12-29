@@ -17,7 +17,7 @@ Bases de datos en las que escribe HotLoop:
 | Microsoft SQL Server | SQL Server 2025 CU9 | [abajo](#microsoft-sql-server) |
 | InfluxDB 2 y 3 | InfluxDB 2.9.1 e InfluxDB 3 Core 3.12.0 | [abajo](#influxdb-2-y-3) |
 | MySQL y MariaDB | MySQL 26.7.0 y MariaDB 13.0.2 | [abajo](#mysql-y-mariadb) |
-| API de Kafka (flujo de eventos) | Apache Kafka 4.4.0 y Redpanda 26.2.6 | [abajo](#api-de-kafka-flujo-de-eventos) |
+| API de Kafka (flujo de eventos) | Apache Kafka 4.4.0 y Redpanda 26.2.6; TLS mutuo, Kerberos, OAuth y registros de Avro, JSON Schema y Protobuf en Apache Kafka 4.4.0 | [abajo](#api-de-kafka-flujo-de-eventos) |
 | Amazon S3 y almacenes compatibles con S3 | Garage 2.4.1 (firmado en una región propia); Amazon S3 en sí es lo siguiente | [abajo](#amazon-s3-y-almacenes-compatibles-con-s3) |
 | Azure Event Hubs y Microsoft Fabric Eventstream | Apache Kafka 4.4.0 con el inicio de sesión de los servicios; los servicios de Azure en sí son lo siguiente | [abajo](#azure-event-hubs-y-microsoft-fabric) |
 
@@ -209,7 +209,50 @@ No es una base de datos: es un flujo. Cada lectura que guarda el historiador va 
 - HotLoop crea los topics si no existen, con las particiones y la replicación por defecto del propio broker. Un inicio de sesión que no puede crearlos es un destino caído con el motivo del broker, así que créelos antes si el suyo no puede.
 - `options.sasl` es `scram-sha-512`, `scram-sha-256` o `plain`, con el `username` y la `password`. PLAIN envía la contraseña tal cual, así que HotLoop la rechaza sin `useTls`. Un inicio de sesión que el broker rechaza está **caído**, con "the broker refused the login" en el estado, nunca "rechazando lecturas".
 - `useTls` comprueba el certificado del broker. Si lo firmó su propia CA, ponga la CA en `options.caCert` como PEM. `insecureSkipVerify` cifra sin comprobar.
-- No se admiten certificados de cliente (TLS mutuo), Kerberos ni inicios de sesión OAuth.
+- El TLS mutuo, Kerberos, OAuth y un registro de esquemas se configuran de la misma manera, en las secciones inmediatamente siguientes.
+
+### Iniciar sesión
+
+Todo lo de esta lista está en el mismo formulario que el resto (Ajustes, Destinos del historiador) y en el mismo cuerpo de la API. Los secretos se escriben y nunca se leen de vuelta: la API dice cuáles están guardados (`secretsSet`), y un secreto que se omite en una actualización se queda como está, mientras que `""` lo borra. Se sellan con la clave de `HOTLOOP_SECRET_KEY_FILE`, igual que la contraseña.
+
+**TLS mutuo.** Para un broker que pide un certificado a cada cliente (`ssl.client.auth=required`). Ponga el certificado de cliente, y cualquier cadena detrás de él, en `options.clientCert` como PEM y su clave en `secrets.clientKey`. Funciona con o sin un inicio de sesión SASL encima, y necesita `useTls`. Un broker que quiere un certificado y no lo recibe queda **down**, con las palabras del propio broker (`tls: certificate required`).
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
+ "options":{"caCert":"-----BEGIN CERTIFICATE-----...","clientCert":"-----BEGIN CERTIFICATE-----..."},
+ "secrets":{"clientKey":"-----BEGIN PRIVATE KEY-----..."}}
+```
+
+**Kerberos (SASL/GSSAPI).** `options.sasl` es `gssapi`. `username` es el principal, `user` o `user@REALM`. Indique el realm en `options.kerberosRealm` (o escríbalo en el principal) y el KDC en `options.kerberosKdc`, `host` o `host:port` (88 si no se indica), y HotLoop escribe el `krb5.conf`; o pegue un `krb5.conf` completo propio en `options.kerberosConfig`, que prevalece. El nombre de servicio del broker es `kafka` salvo que `options.kerberosService` diga otra cosa, y el ticket que pide HotLoop es `service/broker-host`, con el host exactamente como lo anuncia el broker. Inicie sesión con la `password`, o con un keytab en `secrets.keytab` (el archivo keytab, en base64). Funciona sobre TLS (`SASL_SSL`) y sin él (`SASL_PLAINTEXT`). Un KDC que rechaza el principal deja el destino **down**, con el motivo del KDC.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9093","username":"hotloop","useTls":true,
+ "options":{"sasl":"gssapi","kerberosRealm":"PLANT.EXAMPLE","kerberosKdc":"kdc.plant.local"},
+ "secrets":{"keytab":"BQIAAAA..."}}
+```
+
+**OAuth (SASL/OAUTHBEARER).** `options.sasl` es `oauthbearer`. HotLoop es un cliente de su proveedor de identidad (Keycloak, Entra ID, Okta, cualquiera que tenga la concesión de credenciales de cliente): `username` es el id de cliente, `options.oauthTokenUrl` el punto final del token, `secrets.oauthSecret` el secreto del cliente y `options.oauthScope` un ámbito opcional. HotLoop toma un token cuando una conexión inicia sesión y lo conserva hasta que está a punto de vencer. Necesita `useTls`, porque un token de portador vale como una contraseña para quien lo lea. Un secreto que el proveedor de identidad rechaza deja el destino **down** con su respuesta; un token que el broker no acepta es cosa del broker.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
+ "options":{"sasl":"oauthbearer","oauthTokenUrl":"https://idp.plant.local/realms/plant/protocol/openid-connect/token"},
+ "secrets":{"oauthSecret":"..."}}
+```
+
+### Escribir a través de un registro de esquemas
+
+Indique `options.registryUrl` y los registros llevan su esquema por número, como los escriben los serializadores de Confluent, así que los consumidores propios de Confluent, ksqlDB, Flink, Spark y kcat los leen sin código nuestro. Funciona con cualquier registro que hable la API REST de Confluent: Confluent Schema Registry, Apicurio Registry (su dirección `/apis/ccompat/v7`), Karapace, el de Redpanda.
+
+- `options.registryFormat` es `avro` (el valor por defecto cuando hay una URL de registro), `json` (JSON Schema) o `protobuf`.
+- `options.registryUser` y `secrets.registryPassword` son el inicio de sesión básico del registro, cuando lo tiene.
+- HotLoop registra sus esquemas bajo `<topic>-value` (el nombre de asunto por defecto del registro) cada vez que el destino se conecta. Registrar lo que el registro ya tiene no hace nada. Si el asunto contiene un esquema con el que este no es compatible, el destino queda **down** con las palabras del registro, en lugar de escribir registros que nadie puede leer.
+- Con `https`, el `caCert` y `insecureSkipVerify` del destino se aplican también al registro.
+
+El valor de cada registro es el formato de cable: el byte `0`, el id de esquema de 4 bytes del registro (big endian), para Protobuf el índice de mensaje `0`, y luego la carga: Avro binario, Protobuf o, para JSON Schema, el mismo JSON de arriba. La clave sigue siendo `deviceId/tag`. `content-type` dice `application/avro`, `application/x-protobuf` o `application/json`.
+
+Los esquemas dicen lo mismo que el JSON, campo por campo. Una lectura es `ts` (`timestamp-micros` en Avro, `ts_micros` en Protobuf, una cadena de fecha y hora en JSON Schema), `deviceId`, `tag`, `value` (anulable), `text` (anulable), `nonFinite`, `quality` y `unit`; un evento es `at`, `severity`, `category`, `subject`, `actor`, `message` y `detail`, que es el JSON que la línea llevaba como texto en Avro y Protobuf. Un campo solo se añade, con un valor por defecto, así que un registro configurado con compatibilidad hacia atrás sigue aceptándolos.
+
+Avro es el codificador propio de HotLoop sobre [hamba/avro](https://github.com/hamba/avro) (MIT); Protobuf se escribe con la codificación de cable de la biblioteca protobuf de Go.
 
 **Qué llega al topic de lecturas.** Un objeto JSON por lectura, con la clave `deviceId/tag` para que las lecturas de un tag se mantengan en orden en una partición:
 
@@ -275,7 +318,7 @@ Una clave incorrecta es el destino caído. También lo son un secreto incorrecto
 
 **Verificado:** todo el contrato del destino (corte, reinicio, almacén colgado, retención), los rechazos de inicio de sesión y de región, y cada objeto leído de vuelta. La prueba es Garage 2.4.1. El firmante se comprueba contra dos ejemplos de la documentación de Amazon. **Lo siguiente:** el mismo contrato ejecutado contra Amazon S3 en sí.
 
-HotLoop habla la API de Kafka a través de [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), citado en `NOTICE`. Añadió unos 5 MiB al binario.
+HotLoop habla la API de Kafka a través de [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), con su paquete de Kerberos sobre [gokrb5](https://github.com/jcmturner/gokrb5) (con licencia permisiva) y golang.org/x/oauth2 (BSD-3-Clause) para el token de OAuth, todo citado en `NOTICE`. Añadió unos 5 MiB al binario.
 
 ## Cómo se prueba
 

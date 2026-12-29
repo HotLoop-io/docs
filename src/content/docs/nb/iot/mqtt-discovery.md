@@ -7,6 +7,23 @@ Pek en enhet mot HotLoops megler, så dukker den opp. Sensorene leser, bryterne 
 
 Og den kan ikke kommandere noe. Hvert punkt oppdagelsen lager er skrivebeskyttet, og blir det til en admin godtar enheten og så armerer hvert punkt for hånd, mens vedkommende ser på nøyaktig det topicet kommandoen går til. En enhet som kunngjør seg selv er en enhet som forteller deg hva den er. Det er nyttig. Det er ikke en enhet som tjener retten til å slå av og på et relé i anlegget ditt, og HotLoop later ikke som om den gjør det.
 
+Det er regelen for et anlegg, og den er standard. Et hjem er det eneste stedet den snus: se [Hjemmeprofilen](#hjemmeprofilen).
+
+## Hjemmeprofilen
+
+En hjeminstallasjon (`profile: home` i chartet, `HOTLOOP_PROFILE=home`) følger ikke regelen over. Den godtar hver enhet den finner og armerer hvert punkt som tar imot en kommando, låser og dører inkludert, og den slår på skriving (`HOTLOOP_ALLOW_WRITES` er true som standard der; en utplassering som sier false beholder false).
+
+Hvorfor. Regelen er riktig der noen på et anlegg vet hvilket av en enhets punkter som flytter stål. I et hjem er den som kobler til lyset den som ville klikket godta og armer, for hvert punkt på hver enhet, og en huseier som må finne en skjerm før «slå av lyset» fungerer, har ikke fått et hjem. Patricks avgjørelse, 2026-12-12: en hjeminstallasjon styrer hver enhet den finner.
+
+Hva den gjør, nøyaktig:
+
+- Hver oppdaget enhet som er gjort til en enhet (en kilde med `autoCreate`, noe den innebygde megleren er) godtas, som aktøren `home profile`, i løpet av noen sekunder etter første kunngjøring.
+- Hvert punkt i en komponent som har et kommandoemne, armeres, med det samme lagerkallet som tagg-editoren gjør, og kontrollentiteten vises. En sensor uten kommandoemne har ingenting å armere og forblir skrivebeskyttet.
+- Hver tagg armeres én gang. Et punkt en person slår av, forblir av, og en enhet en person selv godtok, overlates til dem.
+- Hver av disse er en revisjonslinje mot enheten, «home profile armed N point(s)», og selve skrivingene går gjennom den samme skriveporten, med de samme områdesjekkene og den samme revisjonen som alle andre.
+
+Det som ikke endres: et anlegg, en Edge-boks og hver installasjon uten profilen beholder regelen over og `safety.allowWrites: false`. Hva en person kan styre, er fortsatt HotLoops roller: et barn kan fortsatt ikke låse opp døren, fordi rollen har `light`, `fan` og `switch` og ingenting annet ([Autentisering og brukere](/nb/iot/authentication/)). Profilen armerer punktene; personens rolle avgjør hvem som kan bruke dem.
+
 ## Hvem som snakker det
 
 Formatet er det med topics som `homeassistant/sensor/kitchen/power/config`. Det bærer navnet til prosjektet som definerte det; HotLoop snakker det fordi publisherne gjør det, og det er hele forholdet.

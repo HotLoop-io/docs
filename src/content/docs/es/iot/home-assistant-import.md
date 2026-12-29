@@ -10,12 +10,28 @@ Es una lectura de un archivo. Nada de la copia se ejecuta. HotLoop solo conserva
 ## Cómo se hace
 
 1. En Home Assistant, haga una copia de seguridad (Ajustes, Sistema, Copias de seguridad) y descargue el `.tar`. Una copia con contraseña sirve: tenga la contraseña a mano.
-2. Apunte primero sus dispositivos a HotLoop, para que haya algo con lo que emparejar. Envíe los dispositivos MQTT al broker de HotLoop ([Descubrimiento MQTT](/es/iot/mqtt-discovery/)). Añada los Shelly y las cámaras por dirección ([Dispositivos Shelly](/es/iot/shelly/), [Cámaras ONVIF](/es/iot/onvif/)).
+2. Nada que hacer primero. La copia dice cómo llegaba Home Assistant a sus dispositivos, y la importación hace las mismas conexiones (vea "Los dispositivos a los que estaba conectado Home Assistant" más abajo). Los dispositivos que entran por un puente, o que ningún driver de HotLoop habla, se listan con la forma de traerlos ([Descubrimiento MQTT](/es/iot/mqtt-discovery/), [Dispositivos Shelly](/es/iot/shelly/), [Cámaras ONVIF](/es/iot/onvif/)).
 3. En HotLoop, abra Automation rules o Procedures y elija Import from Home Assistant. Escoja el `.tar` e introduzca su contraseña si la tiene. Por la API es `POST /api/import/home-assistant` con el `.tar` como cuerpo de la petición ([La API HTTP](/es/iot/api/)). No se crea nada. Obtiene un plan y un token.
 4. Lea el plan. Cada regla, script y escena dice qué le pasará. Todo lo que se puede crear tiene una casilla, marcada.
 5. Desmarque lo que prefiera dejar fuera y confirme. Por la API es `POST /api/import/home-assistant/{token}`, con `skip` para lo mismo.
 
-Puede importar de nuevo cada vez que añada un dispositivo. Una segunda importación reemplaza lo que creó la primera y deja en paz todo lo que alguien escribió a mano.
+Después de la primera importación, los dispositivos detrás del broker MQTT se anuncian, así que importe la misma copia una segunda vez: todas las reglas que los esperaban salen listas. Puede importar de nuevo cada vez que añada un dispositivo. Una segunda importación reemplaza lo que creó la primera y deja en paz todo lo que alguien escribió a mano.
+
+## Los dispositivos a los que estaba conectado Home Assistant
+
+Home Assistant guarda en la copia cada integración que tenía configurada (`.storage/core.config_entries`), con la dirección y el inicio de sesión que usaba. Para las que HotLoop tiene un driver, el plan lista una conexión por hacer, y al confirmar se crea:
+
+| Integración de Home Assistant | En HotLoop |
+|---|---|
+| MQTT | El broker, tal como lo escucha HotLoop para el descubrimiento ([Descubrimiento MQTT](/es/iot/mqtt-discovery/)), con el id `ha-<host>` (puntos como guiones), con el mismo inicio de sesión y prefijo de descubrimiento, TLS cuando Home Assistant lo usaba, y cada dispositivo que anuncia se crea por sí solo |
+| Shelly | Un dispositivo `shelly` en la misma dirección, con su contraseña si la tenía ([Dispositivos Shelly](/es/iot/shelly/)) |
+| ONVIF | Un dispositivo `onvif` en la misma dirección, con su usuario y contraseña ([Cámaras ONVIF](/es/iot/onvif/)) |
+
+Cada inicio de sesión se sella con la clave secreta de HotLoop antes de guardarse, no aparece en ningún plan ni en ninguna respuesta de la API, y nunca se escribe en un registro. Un HotLoop sin clave secreta no crea una conexión que lleve un inicio de sesión: el plan lo dice y qué definir (`HOTLOOP_SECRET_KEY_FILE`). Una conexión que HotLoop ya tiene, con el mismo broker o en la misma dirección, se deja como está. Las conexiones se crean primero, antes que las reglas.
+
+HotLoop solo conoce los dispositivos detrás de un broker cuando se anuncian, lo que ocurre después de crear la conexión. Por eso una segunda importación deja listas las reglas en espera: empareja cada entidad por el `unique_id` que le dio Home Assistant, que el dispositivo anuncia de nuevo. Un Shelly o una cámara se convierte en dispositivo y sus etiquetas aparecen en el primer sondeo. Una regla que vigila una de sus entidades se empareja con la entidad de HotLoop con el mismo id de entidad, y el plan lista cada entidad que no pudo emparejar, con lo que hay que hacer.
+
+Las integraciones para las que HotLoop no tiene driver (el protocolo propio de ESPHome, Hue, Zigbee, Z-Wave y Matter sin puente) se listan como antes, con la forma de traerlas.
 
 ## Cómo se empareja un dispositivo
 

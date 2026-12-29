@@ -71,7 +71,7 @@ Ignition 的 `isAuthorized` 检查一个人的安全级别。HotLoop 也有同�
 * 网关脚本（项目库）：调用它的处理器会被列出。
 * Vision 窗口和客户端变量。
 * 报警管道和通知配置：HotLoop 有自己的报警管理和通知，在各自的画面上设置。
-* 变量历史：HotLoop 的历史数据库从它开始运行的那天起记录。
+* 标签历史：用历史导入（HISTORIAN-IMPORT.md）把它带过来，来源是 Ignition 的 SQL 历史库或它的导出文件。
 
 ## 限制
 

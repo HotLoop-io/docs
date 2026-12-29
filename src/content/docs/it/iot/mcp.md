@@ -345,6 +345,9 @@ Un agente che può modificare una schermata Glass, un broker o un nodo dell'albe
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -397,6 +400,8 @@ Due cose sono proprie delle route e vale la pena conoscerle prima di fidarsi di 
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+Gli strumenti di creazione e aggiornamento accettano lo stesso corpo del modulo, quindi le impostazioni Kerberos, OAuth, certificato client e schema registry di una destinazione Kafka si impostano allo stesso modo tramite MCP: sotto `options` (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` e il resto) e `secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), che vengono scritti e mai riletti: `list_historian_targets` dice quali sono memorizzati in `secretsSet`. Vedi [Destinazioni dello storico](/it/iot/historian-targets/#accedere).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |

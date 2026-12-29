@@ -19,6 +19,7 @@ Seks, og det er hele listen (se "Varsler" i [veikartet for HotLoop](/nb/roadmap/
 
 - **ntfy**: et push-varsel til en telefon, med en **Kvitter**-knapp som kvitterer alarmen rett tilbake i HotLoop. Gratis, og du kan kjøre serveren på anleggsnettverket uten internett i det hele tatt. Se "Sette opp ntfy".
 - **Gotify**: et push-varsel til en telefon. Gratis, selvhostet, fungerer uten internett. Ingen knapper og ingen iPhone-app, så det er en personsøker, ikke toveis. Se "Sette opp Gotify".
+- **Tekstmelding**: en SMS til en telefon, sendt gjennom ditt EmberNet-telefonsystem (Rung). Én kort tekst til hvert nummer du lister opp, med alarmens prioritet, navn, melding og kilde. Ingen knapper, så det er en personsøker. Se «Tekstmeldinger».
 - **Discord-webhook**: en innbygging i en Discord-kanal, farget etter prioritet, med tag, verdi, grense, område og linje. Lim inn en URL, så fungerer det. Kritiske alarmer kan pinge en rolle. Ingen knapper. Se "Discord".
 - **Discord-bot**: den samme meldingen, med knappene **Kvitter** og **Utsett** som virker på alarmen og registrerer hvem som trykket. Trykkene kommer tilbake over en forbindelse HotLoop åpner til Discord, så anlegget trenger ingen offentlig adresse. Se "Discord".
 
@@ -109,6 +110,16 @@ Tokenet går i `X-Gotify-Key`-headeren, aldri som `?token=` i URL-en, der det vi
 Prioritetene tilsvarer det Android-appen gjør med dem: Kritisk 10 og Høy 8 er høy viktighet (lyd og et varsel som dukker opp), Middels 5 er et vanlig varsel med lyd, Lav 2 er stille. Meldingen er Markdown (alarmens navn i fet, detaljene som liste, alarmens egen tekst escapet slik at et navn med en stjerne leses som det navnet), og et trykk åpner alarmlisten i HotLoop når `HOTLOOP_PUBLIC_URL` er satt.
 
 **Ingen kvittering.** Gotify-varsler har ingen handlingsknapper, så det er ingen måte å legge en Kvitter-knapp på et, og vi later ikke som med en lenke som kvitterer på en vanlig GET: Lenkeforhåndsvisere og sikkerhetsskannere åpner lenker av seg selv, og en alarm må aldri kvitteres av en robot. Kvitter i HotLoop. **Ingen iPhone-app** heller.
+
+## Tekstmeldinger
+
+HotLoop sender en tekst gjennom telefonsystemet du allerede kjører, Rung, og snakker aldri selv med en operatør. Under **Innstillinger > Hvor alarmer og avlesninger går**, åpne **Tekstmelding** og skriv inn tre ting:
+
+- **Endepunkt for telefonsystemet**: tekstendepunktet til din Rung. En installasjon uten identiteten starter og kjører som alltid, uten tunnel og uten tekster.
+- **Token**: tokenet Rung utstedte for denne utplasseringen. Det er en hemmelighet og vises aldri igjen.
+- **Telefonnumre**: kommaseparert, USA eller Canada, skrevet på hvilken som helst måte (`216-555-0100`, `+1 216 555 0100`).
+
+Hver alarm på kanalens prioritet eller høyere (Høy som standard) blir én tekst til hvert nummer, for eksempel `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. En tekst kuttes ved 450 tegn. En oppsummering nevner de tre første alarmene og teller resten. Et nummer Rung avviser, holder ikke tilbake de andre, og feilen sier hvor mange som mislyktes, aldri hvilket nummer. Chartet tar de samme innstillingene under `notify.sms` (`url`, `token` eller `existingSecret`, `to`, `minPriority`), og miljøet som `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` og `_ENABLED`.
 
 ## Discord
 
@@ -245,6 +256,7 @@ Et spenningsfall eller en PLS-omstart utløser førti alarmer på et sekund. Én
 |---|---|---|
 | ntfy | 10 | 5 s (under ntfy.sh egen grense på 60, så én hvert 5. s, per IP) |
 | Gotify | 10 | 5 s |
+| Tekstmelding | 5 | 30 s (en oppsummering erstatter en byge) |
 | Webhook | 10 | 5 s |
 | SMTP | 5 | 12 s |
 | Discord-webhook | 5 | 2 s (Discord tillater en webhook omtrent 5 forespørsler hvert 2. s, og en kanal 30 meldinger i minuttet) |
@@ -428,6 +440,11 @@ Hver kanal har sin egen `MinPriority`, den minst alvorlige alarmprioriteten den 
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Hopp over sertifikatkontrollen ved STARTTLS-oppgraderingen, eller i håndtrykket for implisitt TLS. Valg per anlegg; sett aldri denne som standard |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` på port 465, ellers `false` | TLS fra første byte i stedet for STARTTLS; se "Implisitt TLS, port 465". Sett den for å overstyre porten |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | De samme verdiene som for webhooken |
+| `HOTLOOP_NOTIFY_SMS_ENABLED` | `true` | Kanalen er inaktiv til den har en URL, et token og et nummer |
+| `HOTLOOP_NOTIFY_SMS_URL` | ingen | Påkrevd. Telefonsystemets tekstendepunkt, `http://` eller `https://` |
+| `HOTLOOP_NOTIFY_SMS_TOKEN` | ingen | Påkrevd. Bærertokenet telefonsystemet utstedte for denne utplasseringen |
+| `HOTLOOP_NOTIFY_SMS_TO` | ingen | Påkrevd. Kommaseparerte telefonnumre |
+| `HOTLOOP_NOTIFY_SMS_MIN_PRIORITY` | `high` | Samme verdier som for webhooken |
 | `HOTLOOP_NOTIFY_NTFY_ENABLED` | `false` | |
 | `HOTLOOP_NOTIFY_NTFY_URL` | none | Påkrevd. Bare serveren, `https://ntfy.example.com`, uten sti |
 | `HOTLOOP_NOTIFY_NTFY_TOPIC` | none | Påkrevd. 1 til 64 bokstaver, sifre, `-` og `_`. På en offentlig server er det passordet |

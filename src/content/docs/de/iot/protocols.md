@@ -1,6 +1,6 @@
 ---
 title: "Native Treiber für ein SPS-Gateway"
-description: "Ein SPS-Gateway mit neunzehn nativen Treibern: OPC-UA-Gateway, Modbus-TCP-Gateway, MQTT Sparkplug B, EtherNet/IP-Gateway, S7comm, MTConnect und HTTP."
+description: "Ein SPS-Gateway mit zwanzig nativen Treibern: OPC-UA-Gateway, Modbus-TCP-Gateway, MQTT Sparkplug B, EtherNet/IP-Gateway, S7comm, MTConnect und HTTP."
 ---
 
 Dieses Dokument sagt genau, was das Gateway spricht, wie weit jeder Treiber verifiziert wurde und was bei allem anderen zu tun ist. Es ist das Erste, was Sie lesen sollten, und das, auf das Sie sich verlassen, wenn etwas davon abweicht.
@@ -13,11 +13,11 @@ Bringen Sie EtherNet/IP-Tags in denselben Namensraum wie Modbus, OPC UA und MQTT
 
 ## Ist HotLoop ein SPS-Gateway für mehr als Modbus?
 
-Ja. HotLoop liefert neunzehn native Treiber mit, darunter OPC UA, Modbus TCP und RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP und SNMP. Jeder Treiber führt auf, wogegen er getestet wurde. Als SPS-Gateway ist es ein Modbus-TCP-Gateway, ein OPC-UA-Gateway, ein MQTT-Sparkplug-B-Gateway und ein Siemens-S7-Gateway in einem Programm.
+Ja. HotLoop bringt zwanzig native Treiber mit, darunter OPC UA, Modbus TCP und RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP und SNMP. Jeder Treiber nennt, wogegen er getestet wurde. Als SPS-Gateway ist es ein Modbus-TCP-Gateway, ein OPC-UA-Gateway, ein MQTT-Sparkplug-B-Gateway und ein Siemens-S7-Gateway in einem Programm.
 
 ## Native Treiber
 
-HotLoop spricht neunzehn Protokolle nativ, alle in ein einziges Binary einkompiliert: OPC UA, Modbus TCP/RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP und REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health und die Text- und seriellen Protokolle (ein Treiber für jedes Protokoll, das eine Definition beschreibt, siehe [Serielle und Textprotokoll-Geräte](/de/iot/serial-protocols/)). Kein Plugin zu installieren und kein Treiberpaket zu kaufen. Acht weitere Protokolle (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen und FANUC FOCAS) kommen über den [Gateway-Modus](#alles-andere-gateway-modus) herein.
+HotLoop spricht zwanzig Protokolle nativ, alle in ein einziges Binary kompiliert: OPC UA, Modbus TCP/RTU, MQTT und Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP und REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health und die Text- und seriellen Protokolle (ein Treiber für jedes Protokoll, das eine Definition beschreibt, siehe [Serielle und Textprotokoll-Geräte](/de/iot/serial-protocols/)). Kein Plugin zu installieren und kein Treiberpaket zu kaufen. Acht weitere Protokolle (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen und FANUC FOCAS) kommen über den [Gateway-Modus](#alles-andere-gateway-modus) herein.
 
 ## Wogegen jeder Treiber gelaufen ist
 
@@ -209,7 +209,7 @@ In dieser Richtung wurde nur geprüft, was der Server von 8.3 ab Werk anbietet: 
 
 **Auch die andere Richtung ist verifiziert: Der OPC-UA-Client von Ignition 8.3.9 liest den OPC-UA-Server von HotLoop**, angemeldet als HotLoop-Viewer, über jede Sicherheitsrichtlinie und jeden Modus, die Ignition anbietet. Einrichtung, Zertifikatsvertrauen in beide Richtungen, Stolpersteine und die Richtlinienmatrix stehen unter [OPC-UA-Server](/de/edge/opc-ua-server/#ignition-83-als-client). Dabei wurden zwei HotLoop-Fehler gefunden, beide behoben: Der Server erzeugte bei jedem Neuanlegen seines Containers ein neues Zertifikat, was das Vertrauen von Ignition nach jedem Upgrade brach, und Tags entdecken deklarierte jeden Tag als float, sodass ein Text-Tag als `Bad_TypeMismatch` bei Ignition ankam (oben).
 
-Als Nächstes: Der Sparkplug-Edge-Node von HotLoop und das Relay laufen gegen die MQTT Engine von Ignition.
+Die Roadmap-Tabelle enthält, was jeder Lauf geprüft hat. Der Vergleich von Edge und Ignition Edge steht in EDGE-VS-IGNITION-EDGE.md.
 
 ### OPC UA PubSub (UADP)
 
@@ -295,7 +295,7 @@ Ein Publisher holt seine Schlüssel von einem Dienst mit `HOTLOOP_UADP_PUBLISH_S
 
 ### CODESYS
 
-Eine SPS, die eine CODESYS-Control-Runtime ausführt (Linux SL, ARM64, Windows, die virtuelle SPS), gelesen und beschrieben über die Namen, die ihr Programmierer den Variablen gegeben hat: `Application.GVL_Line.rTemp`, nicht eine Knoten-ID. Es ist der OPC-UA-Treiber mit dem, was eine CODESYS-SPS zusätzlich braucht, sodass alles unter [OPC UA: Sicherheit und Zugangsdaten](#opc-ua-sicherheit-und-zugangsdaten) für ihn gilt und seine Optionen diese Optionen sind.
+Eine SPS, die eine CODESYS-Control-Runtime ausführt (Linux SL, ARM64, kostengünstiges ARM-Gerät, Windows, die virtuelle SPS), gelesen und geschrieben über die Namen, die ihr Programmierer den Variablen gegeben hat: `Application.GVL_Line.rTemp`, keine Knoten-ID. Es ist der OPC-UA-Treiber mit dem, was eine CODESYS-SPS zusätzlich braucht, sodass alles unter [OPC UA: Sicherheit und Zugangsdaten](#opc-ua-sicherheit-und-zugangsdaten) auch für ihn gilt und seine Optionen diese Optionen sind.
 
 **Die eigenen Alarme der SPS.** Ein Projekt mit einer Alarm Configuration hält seine Alarme im Alarmmanager der SPS. Mit dem Baustein der HotLoop-Alarms-Bibliothek im Projekt (siehe [Alarme einer CODESYS-SPS](/de/iot/codesys-alarms/)) zeigt HotLoop diese Alarme in seiner Alarmliste, vom Moment an, in dem das Gerät verbunden ist, und eine in HotLoop gemachte Quittierung geht zurück an den Alarmmanager. Live geprüft gegen eine echte CODESYS-Control-for-Linux-SL-4.22.0.0-Laufzeit: Auslösen, Quittieren, Zurücksetzen und Bestätigen.
 
@@ -352,7 +352,7 @@ coil:5                      a single coil
 
 **Die Wortreihenfolge** ist die Einstellung, die man am häufigsten falsch macht, und ein mit falscher Reihenfolge gelesener float ist auf einem Bildschirm nicht offensichtlich falsch, sondern eine plausible Zahl, die nicht der Wahrheit entspricht. Alle vier Permutationen werden unter den Namen unterstützt, die die Herstellerhandbücher drucken: `ABCD`, `CDAB`, `BADC`, `DCBA`. Setzen Sie einen Gerätestandard mit `byteOrder` und überschreiben Sie ihn pro Tag mit dem vierten Adressfeld.
 
-**Die Adressierung** ist roh und nullbasiert. Wenn Ihre Zeichnungen die traditionelle Nummerierung im Stil von 40001 verwenden, setzen Sie `oneBased: true` und schreiben Sie die Nummern aus den Zeichnungen. Um eins daneben zu liegen, ist der älteste Modbus-Fehler überhaupt.
+**Die Adressierung** ist roh und nullbasiert. Wenn Ihre Pläne die traditionelle Nummerierung im Stil von 40001 verwenden, setzen Sie `oneBased: true` und schreiben Sie die Nummern aus den Plänen: `holding:40021` und `holding:400021` sind beide Register 20, `input:30002` ist Eingangsregister 1, und ein schlichtes `holding:21` ist ebenfalls Register 20. Sich um eins zu irren, ist der älteste Modbus-Fehler überhaupt.
 
 Lesevorgänge werden zu Blöcken zusammengefasst: benachbarte und fast benachbarte Register werden zu einer Anfrage. `maxGap` steuert, wie viele ungenutzte Register sich zu lesen lohnen, um einen zweiten Round Trip zu vermeiden (Standard 8), `maxBlock` begrenzt eine einzelne Anfrage (Standard 120, Protokollgrenze 125).
 
@@ -447,6 +447,12 @@ Eine Anfrage bedient jeden Tag am Gerät. `Browse` durchläuft das Dokument und 
 ### Zustand der Box
 
 Die Maschine, auf der HotLoop läuft, als schreibgeschütztes Gerät: `cpu_util_pct` (nicht im Leerlauf verbrachte CPU-Zeit seit dem letzten Lesen), `mem_util_pct` (MemTotal gegenüber MemAvailable), `disk_util_pct` (die Platte der Maschine, ein statfs der schreibgeschützt in `diskPath` eingehängten Wurzel des Hosts, standardmäßig `/host`), `data_util_pct` (das Volume unter `dataPath`, `/data`, oder der nächste darüberliegende vorhandene Ordner, wenn dort noch nichts eingehängt ist), und `rtos_jitter_core1_us` bis `core3_us`, wenn `jitterFile` die JSON-Datei `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}` nennt, die ein Echtzeit-Agent neu schreibt (eine Datei, die älter als fünf Minuten ist, liest sich als schlecht). CPU und Speicher kommen aus `procRoot` (`/proc`, oder `/host/proc`, wenn das des Hosts eingehängt ist). Ein Wert, der nicht gelesen werden kann, hat schlechte Qualität mit dem Grund, nie null. Das Gerät wird von `HOTLOOP_BOX_HEALTH_NODE` angelegt ([OPC-UA-Server](/de/edge/opc-ua-server/#gerätezustand-für-das-embernet-dashboard)).
+
+### IEC 61850
+
+Schaltanlagen-IEDs, gelesen über MMS auf TCP 102. Fügen Sie ein Gerät mit dem Protokoll `iec61850` und der Adresse des IED hinzu (der Port ist standardmäßig 102). Die Adresse eines Tags ist die Objektreferenz des Datenattributs mit seiner funktionalen Einschränkung in eckigen Klammern: `IED1PROT/MMXU1.TotW.mag.f[MX]` ist das logische Gerät `IED1PROT`, der logische Knoten `MMXU1`, das Datenobjekt `TotW`, das Attribut `mag.f` und die Einschränkung `MX`. Die MMS-Form, die das IED listet (`IED1PROT/MMXU1$MX$TotW$mag$f`), funktioniert ebenfalls. Durchsuchen listet jede Variable jedes logischen Geräts als Adressen, die ein Tag verwenden kann, und lässt Steuerungen (`CO`) und Einstellungen (`SP`) aus.
+
+Ein Float wird als er selbst gelesen, ein Integer oder Bool als Zahl, ein Doppelpunkt wie die Stellung eines Leistungsschalters als die Zahl, die seine zwei Bits ergeben (`01` aus ist 1, `10` an ist 2, die Bits im Text), und ein Zeitstempel als Sekunden mit der Uhrzeit im Text. Eine Variable, die das IED verweigert, liest sich mit schlechter Qualität und dem Grund des IED, während die anderen in derselben Anfrage gut bleiben. Schreibzugriffe werden abgelehnt: Der Steuerdienst Operate ist nicht Teil dieses Treibers.
 
 ### Shelly
 
@@ -574,7 +580,7 @@ Die Adresse ist `host` oder `host:port`, standardmäßig Port 47808. In BACnet/I
 
 ## Nach draußen: die Kafka-API
 
-Alles oben holt die Werte eines Geräts herein. HotLoop kann sie auch als Ereignisstrom an einen Kafka-Broker senden: jeden Messwert, den der Historian aufbewahrt, und jede Zeile des Systemlogs (Alarme, ausfallende und wiederkehrende Geräte, Änderungen), als JSON auf Topics, die Sie benennen. Es ist ein Historian-Ziel, eingerichtet unter Einstellungen, Verlaufsziele, und es nimmt Apache Kafka, Redpanda und alles andere, das die Kafka-API spricht, über TLS mit einer SASL-Anmeldung. Die Satzformate, was "mindestens einmal" hier bedeutet und was belegt ist und was nicht, stehen unter [Historian-Ziele](/de/iot/historian-targets/#kafka-api-ereignisstrom). Der Client ist [franz-go](https://github.com/twmb/franz-go).
+Alles oben Genannte holt die Werte eines Geräts herein. HotLoop kann sie auch als Ereignisstrom an einen Kafka-Broker senden: jeden Messwert, den der Historian behält, und jede Zeile des Systemprotokolls (Alarme, Geräte, die ausfallen und zurückkehren, Änderungen), als JSON auf Topics, die Sie benennen. Es ist ein Historian-Ziel, eingerichtet unter Einstellungen, Historian-Ziele, und es nimmt Apache Kafka, Redpanda und alles, was die Kafka-API spricht, über TLS mit einer SASL-Anmeldung, einem Clientzertifikat, Kerberos oder OAuth und über eine Schema-Registry in Avro, JSON Schema oder Protobuf. Die Satzformate, was "mindestens einmal" hier bedeutet und was bewiesen ist und was nicht, stehen unter [Historian-Ziele](/de/iot/historian-targets/#kafka-api-ereignisstrom). Der Client ist [franz-go](https://github.com/twmb/franz-go).
 
 ## Alles andere: Gateway-Modus
 

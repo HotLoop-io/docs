@@ -71,7 +71,7 @@ L'import lit ce que demande la garde de chaque gestionnaire. Un tag qu'un gestio
 * Scripts de la passerelle (la bibliothèque du projet) : un gestionnaire qui en appelle un est listé.
 * Fenêtres Vision et tags client.
 * Pipelines d'alarmes et profils de notification : HotLoop a sa propre gestion des alarmes et des notifications, réglée sur leurs écrans.
-* Historique des tags : l'historien de HotLoop démarre le jour où il tourne.
+* Historique des tags : apportez-le avec l'import d'historique (HISTORIAN-IMPORT.md), depuis l'historien SQL d'Ignition ou depuis un export de celui-ci.
 
 ## Limites
 

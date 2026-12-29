@@ -48,6 +48,9 @@ to run.
 - **Gotify**: a push to a phone. Free, self-hosted, works with no internet.
   No buttons and no iPhone app, so it's a pager, not a two-way. See "Setting
   up Gotify".
+- **Text message**: an SMS to a phone, sent through your EmberNet phone system
+  (Rung). One short text to each number you list, with the alarm's priority,
+  name, message and source. No buttons, so it's a pager. See "Text messages".
 - **Discord webhook**: an embed in a Discord channel, colored by priority,
   with the tag, value, limit, area and line. Paste a URL and it works. Critical
   alarms can ping a role. No buttons. See "Discord".
@@ -218,6 +221,28 @@ way to put an Acknowledge button on one, and we won't fake it with a link that
 acknowledges on a plain GET: link previewers and security scanners open links
 on their own, and an alarm must never be acknowledged by a robot. Acknowledge
 in HotLoop. **No iPhone app** either.
+
+## Text messages
+
+HotLoop sends a text through the phone system you already run, Rung, and never
+talks to a carrier itself. Under **Settings > Where alarms and readings go**,
+open **Text message** and enter three things:
+
+- **Phone system endpoint**: your Rung's text endpoint. An install without the
+  identity starts and runs as always, with no tunnel and no texts.
+- **Token**: the token Rung minted for this deployment. It is a secret and is
+  never shown again.
+- **Phone numbers**: comma separated, US or Canada, written any way (`216-555-0100`,
+  `+1 216 555 0100`).
+
+Each alarm at or above the channel's priority (High by default) becomes one text
+to every number, for example `Critical: Battery voltage very low, Battery at
+41.20 V, below 42 V (shunt/battery_voltage)`. A text is cut at 450 characters. A
+summary names the first three alarms and counts the rest. A number Rung refuses
+does not hold back the others, and the error says how many failed, never which
+number. The chart takes the same settings under `notify.sms` (`url`, `token` or
+`existingSecret`, `to`, `minPriority`), and the environment as
+`HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` and `_ENABLED`.
 
 ## Discord
 
@@ -471,6 +496,7 @@ then one more every refill.
 |---|---|---|
 | ntfy | 10 | 5 s (under ntfy.sh's own limit of 60, then one per 5 s, per IP) |
 | Gotify | 10 | 5 s |
+| Text message | 5 | 30 s (a summary stands in for a burst) |
 | Webhook | 10 | 5 s |
 | SMTP | 5 | 12 s |
 | Discord webhook | 5 | 2 s (Discord allows a webhook about 5 requests every 2 s, and a channel 30 messages a minute) |
@@ -845,6 +871,11 @@ replacement for it.
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Skip certificate verification on the STARTTLS upgrade, or on the handshake of implicit TLS. Per-deployment opt-in; never set this by default |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` on port 465, otherwise `false` | TLS from the first byte instead of STARTTLS; see "Implicit TLS, port 465". Set it to override the port |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Same values as the webhook's |
+| `HOTLOOP_NOTIFY_SMS_ENABLED` | `true` | The channel is idle until it has a URL, a token and a number |
+| `HOTLOOP_NOTIFY_SMS_URL` | none | Required. The phone system's text endpoint, `http://` or `https://` |
+| `HOTLOOP_NOTIFY_SMS_TOKEN` | none | Required. The bearer token the phone system minted for this deployment |
+| `HOTLOOP_NOTIFY_SMS_TO` | none | Required. Comma-separated phone numbers |
+| `HOTLOOP_NOTIFY_SMS_MIN_PRIORITY` | `high` | Same values as the webhook's |
 | `HOTLOOP_NOTIFY_NTFY_ENABLED` | `false` | |
 | `HOTLOOP_NOTIFY_NTFY_URL` | none | Required. The server alone, `https://ntfy.example.com`, no path |
 | `HOTLOOP_NOTIFY_NTFY_TOPIC` | none | Required. 1 to 64 letters, digits, `-` and `_`. On a public server it's the password |

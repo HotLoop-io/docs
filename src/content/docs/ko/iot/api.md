@@ -177,6 +177,8 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Relay로 제공�
 | `dashboards.read` | 예 | 예 | 예 |
 | `dashboards.write` | 아니요 | 아니요 | 예 |
 | `energy.read` | 예 | 예 | 예 |
+| `tv.display` | 아니요 | 아니요 | 예 |
+| `tv.manage` | 아니요 | 아니요 | 예 |
 | `energy.write` | 아니요 | 아니요 | 예 |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -289,6 +291,29 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Relay로 제공�
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -407,6 +432,7 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Relay로 제공�
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -464,6 +490,13 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Relay로 제공�
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | 모두 | `/mcp` | MCP 토큰 | all |
 | 모두 | `/mcp/` | MCP 토큰 | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -656,7 +689,7 @@ OPC UA 서버 로그인을 위해 사용자에 연결된 모든 X.509 인증서�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -997,6 +1030,102 @@ ONVIF 카메라의 영상을 노드 자체 디스크에 클립으로 보관하�
 ### `DELETE /api/camera-clips/{clip}`
 
 클립과 그 파일을 삭제합니다. 아직 기록 중인 클립은 `400`.
+
+## Vision 구역
+
+공장 바닥에 설치한 카메라, 그 위에 그린 구역, 그리고 감지기가 찾은 사람이 들어오거나 나가거나 안전 장비를 착용하지 않았을 때 감시되는 것을 다룹니다. VISION.md를 참고하세요. 읽으려면 `devices.read`가, 무엇이든 바꾸려면 `devices.write`가 필요합니다.
+
+### `GET /api/vision/zones`
+
+모든 구역과 그 종류, 바닥 미터 단위의 윤곽, 임계값입니다.
+
+### `PUT /api/vision/zones/{id}`
+
+구역을 그리거나 바꿉니다. `name`, `kind`(`station`, `restricted`, `ppe_required`, `no_coverage`), `polygon`(서로 교차하지 않는 세 개 이상의 `{x, y}` 꼭짓점), 그리고 선택적으로 `min_dwell_seconds`(2), `gap_seconds`(3), `margin_meters`(0.3), `require_ppe`(`hard_hat`, `vest`, `glasses`)를 받습니다. 면적이 되지 않는 윤곽이나 없는 종류에는 `400`을 반환합니다.
+
+### `DELETE /api/vision/zones/{id}`
+
+구역을 제거합니다. 없는 구역에는 `404`를 반환합니다.
+
+### `GET /api/vision/cameras`
+
+모든 카메라의 보정 정보입니다. 앵커, 미터 단위의 재투영 오차, `degraded` 여부를 담습니다.
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+`anchors`, 즉 네 개 이상의 `{name, world, pixel}` 특징으로 카메라를 바닥에 맞춥니다. 네 개 미만, 이름 중복, 앵커가 한 직선 위에 있으면 `400`을 반환합니다.
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+옮겨진 카메라에 앵커의 새 화면상 위치 `{"pixels":{"<anchor>":{x,y}}}`를 앵커 이름으로 지정합니다. 바닥 위치와 모든 구역은 그대로 유지됩니다.
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+카메라의 보정 정보를 지웁니다. 보정 정보가 없는 카메라에는 `404`를 반환합니다.
+
+### `POST /api/vision/cameras/{id}/detections`
+
+한 장의 화면에서 찾은 사람들입니다. `{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`. 응답에는 그들이 일으킨 이벤트가 나열됩니다. 보정되지 않은 카메라의 화면상 위치에는 `400`을 반환합니다.
+
+### `GET /api/vision/events`
+
+이벤트이며 최신순입니다. `enter`, `exit`, `ppe_missing`. `?zone=`과 `?limit=`(100)를 받습니다.
+
+### `GET /api/vision/occupancy`
+
+각 구역에 지금 몇 명이 있는지 알려 줍니다.
+
+### `GET /api/vision/live`
+
+카메라의 실시간 화면이 제공되는 위치입니다. `{"enabled":true,"player":"<go2rtc address>/stream.html?src="}`이며 화면이 카메라의 장치 id를 덧붙이고, go2rtc 앱이 설정되지 않았다면 `{"enabled":false}`입니다. VISION.md를 참고하세요.
+
+### `GET /api/vision/stations`
+
+모든 스테이션입니다. 사람을 감시하는 스테이션 구역, 기계의 사이클 태그, 방문과 사이클마다 문의하는 규칙 파일을 담습니다. VISION.md를 참고하세요.
+
+### `PUT /api/vision/stations/{id}`
+
+스테이션을 만들거나 바꿉니다. `zone`(`station` 종류로 그린 구역)과 선택적으로 `name`, `cycle_tag`, `rule`을 받습니다. 그려지지 않았거나 스테이션 구역이 아닌 구역에는 `400`을 반환합니다.
+
+### `DELETE /api/vision/stations/{id}`
+
+스테이션과 그 수치를 제거합니다. 없는 스테이션에는 `404`를 반환합니다.
+
+### `GET /api/vision/stations/metrics`
+
+각 스테이션의 수치입니다. `present`, `visits`, `time_at_station_seconds`, `cycles_confirmed`, `cycles_unattended`, `task_seconds`.
+
+### `POST /api/vision/stations/{id}/cycles`
+
+기계 사이클 하나입니다. `{"at":"<RFC 3339>"}`(생략하면 지금). 스테이션에 사람이 있던 사이클은 확인되어 작업 시간에 더해지고, 아무도 없었다면 따로 집계됩니다. 응답은 스테이션의 수치입니다. 없는 스테이션에는 `404`를 반환합니다.
+
+### `GET /api/vision/stations/decisions`
+
+규칙 파일이 각 방문과 사이클에 대해 내놓은 답이며 최신순입니다. `?station=`과 `?limit=`(100)를 받습니다.
+
+### `GET /api/vision/stations/actions`
+
+규칙 파일이 시작한 자동화입니다. 각각 스테이션, 규칙 파일, 촉발 원인, `result`(`ran`, `debounced`, `failed`이며 실패 시 오류 포함)를 담습니다. `?station=`과 `?limit=`(100)를 받습니다.
+
+### `GET /api/vision/stacklights`
+
+모든 스택 라이트입니다. 지금의 상태(`state`, `since`), 거쳐 온 상태마다의 `seconds_in_state`, 그리고 `changes` 횟수를 담습니다. VISION.md를 참고하세요.
+
+### `PUT /api/vision/stacklights/{id}`
+
+스택 라이트를 만들거나 바꿉니다. `camera`, `region`(화면 픽셀 단위의 `x`, `y`, `w`, `h`), 선택적으로 `name`, `machine`, `states`, `min_seconds`(1)를 받습니다. 카메라가 없거나 영역이 비어 있으면 `400`을 반환합니다.
+
+### `DELETE /api/vision/stacklights/{id}`
+
+스택 라이트와 그 이력을 제거합니다. 없는 라이트에는 `404`를 반환합니다.
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+분류기가 라이트 영역에서 본 것입니다. `{"at":"<RFC 3339>","state":"red"}`(`at`을 생략하면 지금). 응답에는 그 읽기값이 일으킨 `change`(없으면 null)와 라이트의 수치가 담깁니다. 라이트에 없는 상태나 마지막 것보다 오래된 읽기값에는 `400`을, 없는 라이트에는 `404`를 반환합니다.
+
+### `GET /api/vision/stacklights/{id}/history`
+
+라이트의 상태 변화이며 최신순입니다. `?since=`(RFC 3339 시각)와 `?limit=`(200)를 받습니다. 없는 라이트에는 `404`를 반환합니다.
 
 ## 무선 모듈
 
@@ -1932,6 +2061,36 @@ Home Assistant 백업을 가져옵니다. 그 자동화, 스크립트, 씬은 Ho
 
 토큰이 가리키는 계획을, 한 번만, 그것을 업로드한 사용자에 대해, 30분 안에 확정합니다. 본문에는 제외할 항목을 지정할 수 있습니다. `{"skip":["automation:night_motion"]}`. 건너뛰지 않은 모든 `ready` 항목을 만듭니다. 스크립트와 씬이 먼저, 그다음 규칙, 그리고 다시 불러오기 한 번입니다. 각 항목은 스스로 결과를 답하므로 하나가 실패해도 다른 것은 멈추지 않습니다. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. 이미 쓴 토큰, 만료된 토큰, 다른 사용자의 토큰은 `404`.
 
+## 이력 가져오기
+
+공장이 다른 히스토리언에 보관하던 이력을 가져와, 몇 년 전에 시작된 추세가 HotLoop이 이어받은 날을 지나서도 계속되게 합니다. Ignition의 SQL 히스토리언, InfluxDB(라인 프로토콜과 주석 CSV), PI Web API의 기록 값, AVEVA Historian, 헤더 행이 있는 모든 CSV를 읽습니다. 자세한 내용은 모두 HISTORIAN-IMPORT.md에 있습니다.
+
+### `POST /api/import/history`
+
+관리자 전용(`settings.write`)입니다. 공장의 기록에 씁니다. 요청 본문은 파일 그대로이며 옵션은 쿼리 매개변수로 보냅니다. 또는 옵션을 필드로 담은 `multipart/form-data`를 보내고, 형식에 필요하면 `tags` 부분(Ignition의 `sqlth_te` 테이블)을, 마지막에 `file` 부분을 보냅니다.
+
+| 옵션 | <span class="sr-only">세부 정보</span> |
+|---|---|
+| `format` | `auto`(기본값, 파일에서 판별), `csv`, `ignition`, `influx-lp`, `influx-csv`, `pi-json` |
+| `timezone` | 시간대가 없는 시각에 적용할 시간대로, `America/New_York` 같은 IANA 이름입니다. 기본값은 `UTC` |
+| `device` | 모든 기존 태그를 이 HotLoop 장치에 두고 경로를 태그 이름으로 유지합니다. 생략하면 경로의 첫 부분이 장치입니다 |
+| `map` | 기존 태그 이름에서 `"device/tag"`로의 JSON 객체입니다. `device`보다 우선합니다 |
+| `tag` | 태그 하나만 담고 어느 태그인지 알려 주지 않는 파일(PI Web API 스트림, 두 열짜리 CSV)에 쓰는 태그입니다 |
+| `precision` | InfluxDB 라인 프로토콜 타임스탬프의 단위: `ns`(기본값), `us`, `ms`, `s` |
+| `since`, `until` | 이 구간의 읽기값만 남깁니다 |
+| `dryRun` | `true`면 읽고, 배치하고, 개수만 세며 아무것도 쓰지 않습니다 |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+`live`는 HotLoop에 지금 그 이름의 태그가 있다는 뜻이며, 따라서 추세가 가져온 읽기값에 이어서 진행됩니다. 같은 시각에 이미 이력에 있는 읽기값은 `duplicate`이며 그대로 둡니다. 같은 파일을 두 번 가져와도 아무것도 늘지 않습니다. 가져온 읽기값은 태그가 지금 가진 값을 절대 바꾸지 않습니다. 읽을 수 없는 파일, 오지 않은 태그 표가 필요한 형식, 시간대 이름이 아닌 시간대, 읽기값을 하나도 배치하지 못한 파일에는 `400`을 반환합니다. 모든 가져오기는 누가 했는지와 함께 시스템 로그에 남습니다.
+
 ## 스크립트
 
 이름이 붙은 액션의 순서로, 필요할 때 실행됩니다. 여기서, 규칙의 `call_script` 단계에서, MCP의 `run_script`에서, 또는 스크립트의 엔터티(`script.turn_on`)를 통해 실행할 수 있습니다. 이 순서는 자동화 언어입니다. 단계가 하는 모든 쓰기는 시작한 사람을 소스로 하여 `script:<id>`로 Safe writes를 거칩니다. 모든 내용은 [스크립트](/ko/iot/scripts/)에 있습니다.
@@ -2270,7 +2429,7 @@ Ignition Perspective 프로젝트를 읽고 모든 뷰로 Glass 패널을 만듭
 
 ## 플릿
 
-등록된 릴레이, Sparkplug를 통한 실시간 상태, 그리고 릴레이로 보내는 명령입니다. `HOTLOOP_FLEET_ENABLED`가 필요합니다. [플릿 관리](/ko/gateway/fleet/)를 참고하세요.
+등록된 relay, Sparkplug를 통한 실시간 존재 여부, 그리고 relay로 보내는 명령입니다. Gateway에서는 기본으로 켜져 있습니다(`HOTLOOP_FLEET_ENABLED=false`로 끕니다). [플릿 관리](/ko/gateway/fleet/)를 참고하세요.
 
 ### `GET /api/fleet`
 
@@ -2298,7 +2457,7 @@ Ignition Perspective 프로젝트를 읽고 모든 뷰로 Glass 패널을 만듭
 
 ### `POST /api/fleet/{id}/update`
 
-릴레이가 보류 중인 이미지 업데이트를 승인합니다. `Node Control/Update`를 게시합니다. `{"status":"update approved"}`. 관리자 전용입니다. 릴레이가 종료되고 감독자가 따르는 이미지를 시작하므로, 그동안 데이터가 끊깁니다. `HOTLOOP_RELAY_UPDATE_MODE=approve`로 설정된 릴레이에서만 작동하며, 다른 릴레이는 무시했다고 기록합니다. 요청은 이미지를 지정하지 않습니다. 이미지를 넣을 곳이 없으며, 그것이 요점입니다. [Relay 참조](/ko/relay/reference/#relay-업데이트)를 참고하세요.
+relay가 보류 중인 이미지 업데이트를 승인합니다. `Node Control/Update`를 게시하며 응답은 `{"status":"update approved"}`입니다. 관리자 전용입니다. relay가 종료되고 감독자가 따르는 이미지를 시작하므로, 그동안 데이터를 잠시 잃습니다. `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`로 설정된 relay에만 효과가 있고, 다른 relay는 무시했다고 기록합니다. 요청에는 이미지 이름이 없습니다. 넣을 곳이 없으며 그것이 요점입니다. [Relay 레퍼런스](/ko/relay/reference/#relay-업데이트)를 참고하세요.
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2470,7 +2629,7 @@ Gateway가 연합하는 모든 사이트에 MCP로 공장 상태를 병렬로 �
 
 ### `GET /api/destinations`
 
-알람과 엣지 측정값이 가는 곳이며, 종류마다 항목이 하나씩 있습니다: `webhook`, `smtp`, `ntfy`, `gotify`, `discord_webhook`, `discord_bot`, `edge_publish`. 각 항목에는 `fields`(키, 레이블, 유형, 시크릿 여부와 필수 여부), `enabled`, `state`(`active`: 전송 중, `needs`: 켜져 있으며 대상을 기다리는 중이고 `missing`이 기다리는 것을 알려 줌, `off`, `needs-restart`: 저장되었으며 엣지 퍼블리셔는 HotLoop이 재시작될 때 반영), 일반 `values`, 그리고 어떤 시크릿 필드에 값이 있는지 알려 주는 `set`이 있습니다. 시크릿의 값은 절대 반환되지 않습니다. `source`는 관리자가 설정에서 저장했으면 `saved`, 차트나 환경이 지정했으면 `environment`입니다. 모든 종류가 기본으로 켜져 있고 보낼 곳이 생길 때까지 대기하며, 어느 것도 시작을 막지 않습니다.
+알람과 엣지 읽기값이 가는 곳이며 종류마다 항목이 하나씩 있습니다. `webhook`, `smtp`, `ntfy`, `gotify`, `sms`, `discord_webhook`, `discord_bot`, `edge_publish`이며, 마지막 항목은 IoT에 나열되지 않고 `PUT /api/destinations/edge_publish`에 없는 기능이 주는 404로 답합니다. 각 항목은 `fields`(키, 레이블, 타입, 비밀 여부, 필수 여부), `enabled`, `state`(`active`: 전송 중, `needs`: 켜져 있고 목적지를 기다리는 중이며 `missing`이 기다리는 것을 알려 줌, `off`, `needs-restart`: 저장되었고 HotLoop이 다시 시작될 때 엣지 퍼블리셔가 적용), 평문 `values`, 그리고 어떤 비밀 필드에 값이 있는지 알려 주는 `set`을 가집니다. 비밀 값은 절대 반환되지 않습니다. `source`는 관리자가 설정에서 저장했으면 `saved`, 차트나 환경이 준 값이면 `environment`입니다. 모든 종류는 기본으로 켜져 있고 보낼 곳이 생길 때까지 대기하며, 어느 것도 시작을 막지 않습니다.
 
 ```json
 {"destinations":[{"id":"webhook","name":"Webhook","enabled":true,"state":"needs",
@@ -2480,7 +2639,7 @@ Gateway가 연합하는 모든 사이트에 MCP로 공장 상태를 병렬로 �
 
 ### `GET /api/opcua/server`
 
-OPC UA 서버가 무엇을 하고 있으며 클라이언트가 어떻게 로그인하는지 알려 줍니다. `state`는 `active`, `idle`(HotLoop 인증이 꺼져 있어 로그인할 사용자가 없음, `reason`이 그렇게 알려 줌), `off`, `unavailable`(이 제품에는 서버가 없음) 중 하나입니다. 켜져 있으면 `endpoint`는 클라이언트가 접속하는 URL이고, 인증이 켜져 있으면 `username`과 `password`는 HotLoop이 OPC UA 클라이언트용으로 만든 로그인입니다(`opcua-reader`, 태그와 값만 읽을 수 있고 다른 것은 할 수 없으며 비밀번호는 자동 생성). 비밀번호가 들어 있으므로 `users.manage`가 필요합니다. 서버는 기본으로 켜져 있으며, 비밀번호는 다른 사용자와 마찬가지로 바꿀 수 있고, 다음에 시작하면 여기 표시된 비밀번호가 다시 작동합니다.
+OPC UA 서버가 하는 일과 클라이언트가 로그인하는 방법입니다. `state`는 `active`, `idle`(HotLoop 인증이 꺼져 있어 로그인할 사용자가 없으며 `reason`이 이를 알려 줌), `off` 중 하나입니다. 서버가 없는 제품인 IoT는 없는 다른 경로와 마찬가지로 `product`와 `feature`를 담은 404를 반환합니다([이 제품에 없는 것](#이-제품에-없는-기능) 참고). 켜져 있으면 `endpoint`는 클라이언트가 접속하는 URL이고, 인증이 켜져 있으면 `username`과 `password`는 HotLoop이 OPC UA 클라이언트용으로 만든 로그인(`opcua-reader`, 태그와 값 읽기만 가능하며 비밀번호는 생성됨)입니다. 비밀번호가 들어 있으므로 `users.manage`가 필요합니다. 서버는 기본으로 켜져 있으며, 비밀번호는 다른 사용자처럼 바꿀 수 있고, 다음 시작 때 여기 표시된 비밀번호가 다시 동작하게 됩니다.
 
 ### `PUT /api/destinations/{kind}`
 
@@ -2628,6 +2787,38 @@ HotLoop이 자체 데이터베이스에 더해 이력을 기록하는 공장 자
 `id`는 해당 기록 안에서의 행의 id이며(상태 변경이면 엔티티의 불변 id), `at`, `kind`와 함께 `next`가 인코딩하는 값입니다. 이 페이지 다음 페이지는 그동안 무엇이 추가되었든 그 순서에서 엄격하게 더 오래된 모든 것입니다. `next`는 마지막 페이지에서는 빠집니다. `suppressed`는 그 엔티티가 한 번에 열 개보다 빠르게, 그다음에는 2초에 하나씩 바뀌어서 이 변경 이전에 기록되지 않은 변경의 수입니다.
 
 알 수 없는 종류, 잘못된 형식의 시각, `to`보다 앞서지 않는 `from`, 1000을 넘는 limit, 지어낸 커서, 또는 `entity`와 `equipment_id`를 함께 쓴 경우는 `400`, 존재하지 않는 노드는 `404`입니다. 응답하는 프로세스에서 로그북이 실행 중이 아니면 `503`.
+
+## 벽걸이 TV
+
+벽걸이 TV는 코드로 페어링한 다음 자신의 재생 목록을 읽습니다. TV.md를 참고하세요.
+
+### `POST /api/tv/pair/start`
+
+로그인이 필요 없습니다. TV가 코드를 요청합니다. `{code, pollId, expiresIn}`로 응답하며, 코드(예: `K7QM-4XPD`)는 TV에 표시되고 10분 동안 유효합니다.
+
+### `GET /api/tv/pair/poll`
+
+로그인이 필요 없습니다. `?id=<pollId>`. 관리자가 코드를 승인할 때까지 `{status: "waiting"}`이고, 승인되면 한 번 `{status: "paired", token}`을 반환합니다. 만료된 코드는 410으로 응답합니다.
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage`(관리자). 본문은 `{code, name, playlist: [{dashboard, seconds}]}`입니다. 디스플레이 역할로 TV의 계정을 만들고 `{id, name}`으로 응답합니다. 재생 목록에는 Glass 화면이 하나 이상 있어야 하며 각각 5초에서 3600초 동안 표시됩니다.
+
+### `GET /api/tv`
+
+`tv.manage`. 페어링된 모든 TV와 재생 목록, `online`, `lastSeen`.
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`. 본문은 `{name, playlist}`입니다. TV의 이름을 바꾸고 재생 목록을 교체합니다.
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`. TV의 페어링을 해제하며 세션은 즉시 종료됩니다.
+
+### `GET /api/tv/boards`
+
+`tv.display`. 각 Glass 화면의 카드가 포함된 TV 자신의 재생 목록 `{id, name, playlist: [{seconds, board}], serverTime}`입니다. TV는 이를 폴링하고 실시간 값은 `GET /api/stream`에서 읽습니다.
 
 ## 실시간 피드
 

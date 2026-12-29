@@ -177,6 +177,8 @@ Hvem som har hva. En konto med en uttrykkelig tillatelsesliste har akkurat det l
 | `dashboards.read` | ja | ja | ja |
 | `dashboards.write` | nei | nei | ja |
 | `energy.read` | ja | ja | ja |
+| `tv.display` | nei | nei | ja |
+| `tv.manage` | nei | nei | ja |
 | `energy.write` | nei | nei | ja |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -289,6 +291,29 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -407,6 +432,7 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -464,6 +490,13 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | alle | `/mcp` | MCP-token | all |
 | alle | `/mcp/` | MCP-token | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -656,7 +689,7 @@ Toppraden: kjøretidstellere, alarmoppsummeringen, anleggets navn og hvilket pro
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -997,6 +1030,102 @@ Klippet som `video/mp4`. Det støtter `Range` slik at nettleserens spiller kan s
 ### `DELETE /api/camera-clips/{clip}`
 
 Fjerner et klipp og filen. `400` for et som fortsatt skrives.
+
+## Vision-soner
+
+Kameraer plassert på anleggsgulvet, soner tegnet på det, og personene en detektor finner overvåket når de går inn, går ut eller mangler verneutstyr. Se VISION.md. Lesing krever `devices.read`; å endre noe krever `devices.write`.
+
+### `GET /api/vision/zones`
+
+Hver sone, med typen, omrisset i gulvmeter og terskelverdiene.
+
+### `PUT /api/vision/zones/{id}`
+
+Tegner eller endrer en sone: `name`, `kind` (`station`, `restricted`, `ppe_required` eller `no_coverage`), `polygon` (tre eller flere `{x, y}`-hjørner som ikke krysser hverandre) og eventuelt `min_dwell_seconds` (2), `gap_seconds` (3), `margin_meters` (0.3) og `require_ppe` (`hard_hat`, `vest`, `glasses`). `400` for et omriss som ikke er et område eller en type ingen har.
+
+### `DELETE /api/vision/zones/{id}`
+
+Fjerner en sone. `404` for en som ikke finnes.
+
+### `GET /api/vision/cameras`
+
+Kalibreringen til hvert kamera: ankrene, reprojeksjonsfeilen i meter og om det er `degraded`.
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+Tilpasser et kamera til gulvet fra `anchors`, fire eller flere `{name, world, pixel}`-trekk. `400` for færre enn fire, gjentatte navn eller ankre på én linje.
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+Gir et flyttet kamera ankrenes nye bildeposisjoner, `{"pixels":{"<anchor>":{x,y}}}`, etter ankernavn. Gulvposisjonene og hver sone forblir som de var.
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+Glemmer kalibreringen til et kamera. `404` for ett som ikke har noen.
+
+### `POST /api/vision/cameras/{id}/detections`
+
+Personene ett bilde fant: `{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`. Svaret lister hendelsene de forårsaket. `400` for en bildeposisjon fra et kamera uten kalibrering.
+
+### `GET /api/vision/events`
+
+Hendelser, nyeste først: `enter`, `exit` og `ppe_missing`. `?zone=` og `?limit=` (100).
+
+### `GET /api/vision/occupancy`
+
+Hvor mange personer som er i hver sone nå.
+
+### `GET /api/vision/live`
+
+Hvor direktevisningen av et kamera serveres: `{"enabled":true,"player":"<go2rtc address>/stream.html?src="}`, som skjermen legger kameraets enhets-id til, eller `{"enabled":false}` når ingen go2rtc-app er satt. Se VISION.md.
+
+### `GET /api/vision/stations`
+
+Hver stasjon: stasjonssonen personer overvåkes i, maskinens syklustagg og regelfilen det spørres om ved hvert besøk og hver syklus. Se VISION.md.
+
+### `PUT /api/vision/stations/{id}`
+
+Lager eller endrer en stasjon: `zone` (en tegnet sone av typen `station`) og eventuelt `name`, `cycle_tag` og `rule`. `400` for en sone som ikke er tegnet eller ikke er en stasjonssone.
+
+### `DELETE /api/vision/stations/{id}`
+
+Fjerner en stasjon og tallene dens. `404` for en som ikke finnes.
+
+### `GET /api/vision/stations/metrics`
+
+Tallene for hver stasjon: `present`, `visits`, `time_at_station_seconds`, `cycles_confirmed`, `cycles_unattended` og `task_seconds`.
+
+### `POST /api/vision/stations/{id}/cycles`
+
+En maskinsyklus, `{"at":"<RFC 3339>"}` (nå hvis utelatt). En syklus med noen på stasjonen bekreftes og legger til oppgavetid; uten noen telles den separat. Svaret er stasjonens tall. `404` for en stasjon som ikke finnes.
+
+### `GET /api/vision/stations/decisions`
+
+Hva regelfilene svarte for hvert besøk og hver syklus, nyeste først. `?station=` og `?limit=` (100).
+
+### `GET /api/vision/stations/actions`
+
+Automatiseringene regelfilene startet: hver med stasjonen, regelfilen, det som utløste den og `result` (`ran`, `debounced` eller `failed`, med feilen). `?station=` og `?limit=` (100).
+
+### `GET /api/vision/stacklights`
+
+Hvert signaltårn: hvor det er nå (`state`, `since`), `seconds_in_state` for hver tilstand det har vært i, og hvor mange `changes` det har gjort. Se VISION.md.
+
+### `PUT /api/vision/stacklights/{id}`
+
+Lager eller endrer et signaltårn: `camera`, `region` (`x`, `y`, `w`, `h` i bildepiksler) og eventuelt `name`, `machine`, `states` og `min_seconds` (1). `400` for et lys uten kamera eller med tom region.
+
+### `DELETE /api/vision/stacklights/{id}`
+
+Fjerner et signaltårn og historikken. `404` for et som ikke finnes.
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+Hva en klassifiserer så i lysets region, `{"at":"<RFC 3339>","state":"red"}` (nå hvis `at` utelates). Svaret inneholder `change` avlesningen forårsaket, eller null, og lysets tall. `400` for en tilstand lyset ikke lister eller en avlesning eldre enn den siste; `404` for et lys som ikke finnes.
+
+### `GET /api/vision/stacklights/{id}/history`
+
+Lysets tilstandsendringer, nyeste først. `?since=` (et RFC 3339-tidspunkt) og `?limit=` (200). `404` for et lys som ikke finnes.
 
 ## Radioer
 
@@ -1932,6 +2061,36 @@ Hvert element har en status. `ready` er nøyaktig og navngir bare entiteter HotL
 
 Bekrefter planen tokenet navngir, én gang, for brukeren som lastet den opp, innen 30 minutter. Body kan navngi elementer som skal utelates: `{"skip":["automation:night_motion"]}`. Lager hvert `ready`-element som ikke er hoppet over: skript og scener først, så regler, og én omlasting. Hvert element svarer for seg selv, så ett som feiler, stopper ikke de andre. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` for et token som er brukt, utløpt eller en annen brukers.
 
+## Historikkimport
+
+Ta med historikken et anlegg har hatt i en annen historiker, så en trend som startet for år siden fortsetter gjennom dagen HotLoop tok over. Den leser Ignitions SQL-historiker, InfluxDB (linjeprotokoll og annotert CSV), registrerte verdier fra PI Web API, AVEVA Historian og enhver CSV med overskriftsrad. Alt står i HISTORIAN-IMPORT.md.
+
+### `POST /api/import/history`
+
+Bare for administratorer (`settings.write`): den skriver inn i anleggets journal. Forespørselens body er filen, sendt som den er, med valgene som spørringsparametere. Eller send `multipart/form-data` med valgene som felt, så en `tags`-del når formatet trenger en (Ignitions `sqlth_te`-tabell), og `file`-delen sist.
+
+| Valg | <span class="sr-only">Detaljer</span> |
+|---|---|
+| `format` | `auto` (standard, leses fra filen), `csv`, `ignition`, `influx-lp`, `influx-csv` eller `pi-json` |
+| `timezone` | Sonen for et tidspunkt som ikke har noen, et IANA-navn som `America/New_York`. Standard `UTC` |
+| `device` | Legg hver eldre tagg på denne HotLoop-enheten og behold stien som taggnavn. Utelatt er første del av stien enheten |
+| `map` | Et JSON-objekt fra eldre taggnavn til `"device/tag"`. Det vinner over `device` |
+| `tag` | Taggen, for en fil med bare én som ikke sier hvilken (en PI Web API-strøm, en CSV med to kolonner) |
+| `precision` | Enheten til et tidsstempel i InfluxDB-linjeprotokollen: `ns` (standard), `us`, `ms` eller `s` |
+| `since`, `until` | Beholder bare avlesninger i dette vinduet |
+| `dryRun` | `true` for å lese, plassere og telle, og ikke skrive noe |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+`live` sier at HotLoop har en tagg med det navnet i dag, så trenden fortsetter fra de importerte avlesningene. En avlesning som allerede er i historikken i samme øyeblikk, er en `duplicate` og blir stående: den samme filen to ganger legger ikke til noe. Importerte avlesninger endrer aldri det en tagg holder nå. `400` for en fil som ikke kan leses, et format som trenger en tagg-tabell som ikke kom, en tidssone som ikke er et sonenavn, eller en fil der ingen avlesninger kunne plasseres. Hver import står i systemloggen med hvem som gjorde den.
+
 ## Skript
 
 Navngitte sekvenser av handlinger, kjørt på forespørsel: herfra, fra en regels `call_script`-trinn, fra MCPs `run_script`, eller gjennom skriptets entitet (`script.turn_on`). Sekvensen er automasjonsspråket. Hver skriving et trinn gjør, går gjennom Safe writes som `script:<id>`, med kilden til den som startet det. Alt står i [Skript](/nb/iot/scripts/).
@@ -2270,7 +2429,7 @@ Bodyen, opptil 1 MiB, gis til regelen. `202` `{"accepted":"fill-now"}`. `404` `"
 
 ## Flåte
 
-Registrerte edge-reléer, deres sanntidsnærvær over Sparkplug, og kommandoer til dem. Trenger `HOTLOOP_FLEET_ENABLED`. Se [Flåtestyring](/nb/gateway/fleet/).
+Registrerte relayer, deres sanntidsnærvær over Sparkplug og kommandoer til dem. På som standard i Gateway (`HOTLOOP_FLEET_ENABLED=false` slår det av). Se [Flåtestyring](/nb/gateway/fleet/).
 
 ### `GET /api/fleet`
 
@@ -2298,7 +2457,7 @@ Publiserer `Node Control/Reboot`. `{"status":"restart requested"}`. Bare for adm
 
 ### `POST /api/fleet/{id}/update`
 
-Godkjenner bildeoppdateringen et relé holder tilbake. Publiserer `Node Control/Update`. `{"status":"update approved"}`. Bare for administratorer: reléet avslutter og veilederen starter det bildet det følger, så det mister dataene sine så lenge det tar. Det gjør bare noe med et relé satt til `HOTLOOP_RELAY_UPDATE_MODE=approve`; ethvert annet relé logger at det ignorerte det. Forespørselen nevner ikke noe bilde: det finnes ikke noe sted å legge et, og det er poenget. Se [Relay-referansen](/nb/relay/reference/#oppdatere-en-relay).
+Godkjenner image-oppdateringen en relay holder tilbake. Publiserer `Node Control/Update`. `{"status":"update approved"}`. Bare for administratorer: relayet avslutter og veilederen starter det imaget det følger, så det mister dataene sine så lenge det tar. Det gjør bare noe med en relay satt til `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`; enhver annen relay logger at den ignorerte det. Forespørselen navngir ikke noe image: det finnes ingenting å sette et inn i, og det er poenget. Se [Relay-referansen](/nb/relay/reference/#oppdatere-en-relay).
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2470,7 +2629,7 @@ Tallene fra en lokasjon som ikke kan nås betyr ingenting og utelates fra summen
 
 ### `GET /api/destinations`
 
-Hvor alarmer og edge-målinger går, én oppføring per type: `webhook`, `smtp`, `ntfy`, `gotify`, `discord_webhook`, `discord_bot` og `edge_publish`. Hver har sine `fields` (nøkkel, etikett, type, om den er hemmelig eller påkrevd), `enabled`, en `state` (`active`: den sender; `needs`: på og venter på målet sitt, med `missing` som sier hva den venter på; `off`; `needs-restart`: lagret, og edge-publisereren bruker det når HotLoop starter på nytt), de vanlige `values`, og `set`, som sier hvilke hemmelige felt som har en verdi. Verdien til en hemmelighet returneres aldri. `source` er `saved` når en administrator lagret den under Innstillinger og `environment` når chartet eller miljøet ga den. Hver type er på som standard og hviler til den har et sted å sende; ingen nekter oppstart.
+Hvor alarmer og edge-avlesninger går, én oppføring per type: `webhook`, `smtp`, `ntfy`, `gotify`, `sms`, `discord_webhook`, `discord_bot` og `edge_publish`, som IoT ikke lister og svarer `PUT /api/destinations/edge_publish` med 404 for enhver funksjon det mangler. Hver har sine `fields` (nøkkel, etikett, type, om den er hemmelig eller påkrevd), `enabled`, en `state` (`active`: den sender; `needs`: på og venter på målet sitt, med `missing` som navngir hva den venter på; `off`; `needs-restart`: lagret, og edge-publisereren tar den i bruk når HotLoop starter på nytt), de vanlige `values` og `set`, som sier hvilke hemmelige felt som har en verdi. Verdien til en hemmelighet returneres aldri. `source` er `saved` når en administrator lagret den under Innstillinger og `environment` når chartet eller miljøet ga den. Alle typer er på som standard og inaktive til de har et sted å sende; ingen hindrer oppstart.
 
 ```json
 {"destinations":[{"id":"webhook","name":"Webhook","enabled":true,"state":"needs",
@@ -2480,7 +2639,7 @@ Hvor alarmer og edge-målinger går, én oppføring per type: `webhook`, `smtp`,
 
 ### `GET /api/opcua/server`
 
-Hva OPC UA-serveren gjør og hvordan en klient logger på. `state` er `active`, `idle` (HotLoop-autentisering er av, så det finnes ingen brukere å logge på som; `reason` sier det), `off` eller `unavailable` (dette produktet har ikke serveren). Når den er på, er `endpoint` URL-en en klient kobler til, og med autentisering på er `username` og `password` påloggingen HotLoop lagde for OPC UA-klienter (`opcua-reader`, som kan lese tagger og verdier og ingenting annet, med et generert passord). Krever `users.manage`, fordi passordet står i svaret. Serveren er på som standard; passordet kan endres som hvilken som helst brukers, og neste oppstart får det som vises her til å virke igjen.
+Hva OPC UA-serveren gjør og hvordan en klient logger inn. `state` er `active`, `idle` (HotLoop-autentiseringen er av, så det finnes ingen brukere å logge inn som; `reason` sier det) eller `off`. Et produkt som ikke har serveren, IoT, svarer 404 med `product` og `feature` for enhver annen rute det mangler (se [Ikke i dette produktet](#ikke-i-dette-produktet)). Når den er på, er `endpoint` URL-en en klient kobler til, og med autentisering på er `username` og `password` innloggingen HotLoop laget for OPC UA-klienter (`opcua-reader`, som kan lese tagger og verdier og ingenting annet, med et generert passord). Det trenger `users.manage`, fordi passordet er i svaret. Serveren er på som standard; passordet kan endres som alle brukeres, og neste oppstart får det som vises her til å fungere igjen.
 
 ### `PUT /api/destinations/{kind}`
 
@@ -2628,6 +2787,38 @@ Hver endring, skriving, pålogging og tilkoblingsovergang, nyeste først.
 `id` er radens id i sitt eget spor (for en tilstandsendring, entitetens uforanderlige id), og sammen med `at` og `kind` er det det `next` koder: siden etter denne er alt som strengt er eldre i den rekkefølgen, uansett hva som er lagt til i mellomtiden. `next` utelates på siste side. `suppressed` er hvor mange endringer av den entiteten før denne som ikke ble logget, fordi den endret seg raskere enn ti om gangen og så én hvert andre sekund.
 
 `400` for en ukjent type, en ugyldig tid, `from` ikke før `to`, en grense over 1000, en oppdiktet markør, eller `entity` og `equipment_id` sammen; `404` for en node som ikke finnes. `503` når loggboken ikke kjører i prosessen som svarer.
+
+## Vegg-TV-er
+
+En vegg-TV pares med en kode og leser deretter sin egen spilleliste. Se TV.md.
+
+### `POST /api/tv/pair/start`
+
+Ingen innlogging. TV-en ber om en kode. Svarer `{code, pollId, expiresIn}`; koden (som `K7QM-4XPD`) vises på TV-en og varer ti minutter.
+
+### `GET /api/tv/pair/poll`
+
+Ingen innlogging. `?id=<pollId>`. `{status: "waiting"}` til en administrator godkjenner koden, deretter `{status: "paired", token}` én gang. En kode som er utløpt, svarer 410.
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage` (administrator). Body `{code, name, playlist: [{dashboard, seconds}]}`. Lager TV-ens konto med visningsrollen og svarer `{id, name}`. En spilleliste navngir minst én Glass-skjerm, hver vist i 5 til 3600 sekunder.
+
+### `GET /api/tv`
+
+`tv.manage`. Hver paret TV med spillelisten sin, `online` og `lastSeen`.
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`. Body `{name, playlist}`. Gir TV-en nytt navn og erstatter spillelisten.
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`. Opphever paringen av TV-en; økten avsluttes med en gang.
+
+### `GET /api/tv/boards`
+
+`tv.display`. TV-ens egen spilleliste med kortene til hver Glass-skjerm, `{id, name, playlist: [{seconds, board}], serverTime}`. TV-en poller den og leser de levende verdiene fra `GET /api/stream`.
 
 ## Direktestrøm
 

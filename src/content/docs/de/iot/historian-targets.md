@@ -17,7 +17,7 @@ Datenbanken, in die HotLoop schreibt:
 | Microsoft SQL Server | SQL Server 2025 CU9 | [unten](#microsoft-sql-server) |
 | InfluxDB 2 und 3 | InfluxDB 2.9.1 und InfluxDB 3 Core 3.12.0 | [unten](#influxdb-2-und-3) |
 | MySQL und MariaDB | MySQL 26.7.0 und MariaDB 13.0.2 | [unten](#mysql-und-mariadb) |
-| Kafka-API (Ereignisstrom) | Apache Kafka 4.4.0 und Redpanda 26.2.6 | [unten](#kafka-api-ereignisstrom) |
+| Kafka-API (Ereignisstrom) | Apache Kafka 4.4.0 und Redpanda 26.2.6; gegenseitiges TLS, Kerberos, OAuth und Avro-, JSON-Schema- und Protobuf-Registries auf Apache Kafka 4.4.0 | [unten](#kafka-api-ereignisstrom) |
 | Amazon S3 und S3-kompatible Speicher | Garage 2.4.1 (in einer eigenen Region signiert); Amazon S3 selbst ist als Nächstes dran | [unten](#amazon-s3-und-s3-kompatible-speicher) |
 | Azure Event Hubs und Microsoft Fabric Eventstream | Apache Kafka 4.4.0 mit der Anmeldung der Dienste; die Azure-Dienste selbst sind als Nächstes dran | [unten](#azure-event-hubs-und-microsoft-fabric) |
 
@@ -209,7 +209,50 @@ Keine Datenbank: ein Strom. Jede Messung, die der Historian speichert, geht in e
 - HotLoop legt die Topics an, wenn sie fehlen, mit den Standard-Partitionen und der Standard-Replikation des Brokers. Ein Login, das sie nicht anlegen kann, ist ein Ziel, das mit dem Grund des Brokers nicht erreichbar ist, legen Sie sie also vorher an, wenn Ihres das nicht kann.
 - `options.sasl` ist `scram-sha-512`, `scram-sha-256` oder `plain`, mit `username` und `password`. PLAIN sendet das Passwort unverändert, daher lehnt HotLoop es ohne `useTls` ab. Ein Login, das der Broker abweist, ist **nicht erreichbar**, mit „the broker refused the login“ im Status, nie „lehnt Messungen ab“.
 - `useTls` prüft das Zertifikat des Brokers. Wurde es von Ihrer eigenen CA signiert, legen Sie die CA als PEM in `options.caCert` ab. `insecureSkipVerify` verschlüsselt ohne Prüfung.
-- Client-Zertifikate (gegenseitiges TLS), Kerberos und OAuth-Logins werden nicht unterstützt.
+- Gegenseitiges TLS, Kerberos, OAuth und eine Schema-Registry werden auf dieselbe Weise eingerichtet, in den Abschnitten direkt darunter.
+
+### Anmelden
+
+Alles in dieser Liste steht im selben Formular wie der Rest (Einstellungen, Historian-Ziele) und im selben API-Body. Geheimnisse werden geschrieben und nie zurückgelesen: Die API sagt, welche gespeichert sind (`secretsSet`), und ein bei einem Update weggelassenes Geheimnis bleibt, wie es ist, während `""` es löscht. Sie werden mit dem Schlüssel aus `HOTLOOP_SECRET_KEY_FILE` versiegelt, genau wie das Passwort.
+
+**Gegenseitiges TLS.** Für einen Broker, der von jedem Client ein Zertifikat verlangt (`ssl.client.auth=required`). Legen Sie das Clientzertifikat und jede Kette dahinter als PEM in `options.clientCert` und den Schlüssel in `secrets.clientKey`. Es funktioniert mit oder ohne SASL-Anmeldung darüber und braucht `useTls`. Ein Broker, der ein Zertifikat will und keines bekommt, ist **down**, mit den eigenen Worten des Brokers (`tls: certificate required`).
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
+ "options":{"caCert":"-----BEGIN CERTIFICATE-----...","clientCert":"-----BEGIN CERTIFICATE-----..."},
+ "secrets":{"clientKey":"-----BEGIN PRIVATE KEY-----..."}}
+```
+
+**Kerberos (SASL/GSSAPI).** `options.sasl` ist `gssapi`. `username` ist der Principal, `user` oder `user@REALM`. Geben Sie den Realm in `options.kerberosRealm` an (oder schreiben Sie ihn in den Principal) und den KDC in `options.kerberosKdc`, `host` oder `host:port` (88, wenn nicht angegeben), und HotLoop schreibt die `krb5.conf`; oder fügen Sie eine ganze eigene `krb5.conf` in `options.kerberosConfig` ein, die Vorrang hat. Der Dienstname des Brokers ist `kafka`, sofern `options.kerberosService` nichts anderes sagt, und das Ticket, das HotLoop anfordert, ist `service/broker-host`, mit dem Host genau so, wie der Broker ihn ankündigt. Melden Sie sich mit dem `password` an oder mit einem Keytab in `secrets.keytab` (die Keytab-Datei, base64). Es funktioniert über TLS (`SASL_SSL`) und ohne (`SASL_PLAINTEXT`). Ein KDC, der den Principal abweist, setzt das Ziel auf **down**, mit dem Grund des KDC.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9093","username":"hotloop","useTls":true,
+ "options":{"sasl":"gssapi","kerberosRealm":"PLANT.EXAMPLE","kerberosKdc":"kdc.plant.local"},
+ "secrets":{"keytab":"BQIAAAA..."}}
+```
+
+**OAuth (SASL/OAUTHBEARER).** `options.sasl` ist `oauthbearer`. HotLoop ist ein Client Ihres Identitätsanbieters (Keycloak, Entra ID, Okta, alles mit dem Client-Credentials-Grant): `username` ist die Client-ID, `options.oauthTokenUrl` der Token-Endpunkt, `secrets.oauthSecret` das Client-Geheimnis und `options.oauthScope` ein optionaler Scope. HotLoop holt ein Token, wenn sich eine Verbindung anmeldet, und behält es, bis es fast abläuft. Es braucht `useTls`, weil ein Bearer-Token für jeden, der es liest, so gut ist wie ein Passwort. Ein Geheimnis, das der Identitätsanbieter abweist, macht das Ziel **down** mit dessen Antwort; ein Token, das der Broker nicht akzeptiert, ist Sache des Brokers.
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
+ "options":{"sasl":"oauthbearer","oauthTokenUrl":"https://idp.plant.local/realms/plant/protocol/openid-connect/token"},
+ "secrets":{"oauthSecret":"..."}}
+```
+
+### Über eine Schema-Registry schreiben
+
+Geben Sie `options.registryUrl` an, und die Datensätze tragen ihr Schema als Nummer, so wie die Serializer von Confluent sie schreiben, sodass Confluents eigene Consumer, ksqlDB, Flink, Spark und kcat sie ohne Code von uns lesen. Es funktioniert mit jeder Registry, die die REST-API von Confluent spricht: Confluent Schema Registry, Apicurio Registry (ihre Adresse `/apis/ccompat/v7`), Karapace, die von Redpanda.
+
+- `options.registryFormat` ist `avro` (der Standard, sobald es eine Registry-URL gibt), `json` (JSON Schema) oder `protobuf`.
+- `options.registryUser` und `secrets.registryPassword` sind die Basic-Anmeldung der Registry, falls sie eine hat.
+- HotLoop registriert seine Schemas unter `<topic>-value` (der Standard-Subject-Name der Registry), jedes Mal wenn sich das Ziel verbindet. Das Registrieren dessen, was die Registry schon hat, tut nichts. Enthält das Subject ein Schema, mit dem dieses nicht kompatibel ist, ist das Ziel **down** mit den Worten der Registry, statt Datensätze zu schreiben, die niemand lesen kann.
+- Mit `https` gelten `caCert` und `insecureSkipVerify` des Ziels auch für die Registry.
+
+Der Wert jedes Datensatzes ist das Wire-Format: Byte `0`, die 4-Byte-Schema-ID aus der Registry (Big Endian), bei Protobuf der Nachrichtenindex `0`, dann die Nutzlast: Avro-Binärformat, Protobuf oder, bei JSON Schema, dasselbe JSON wie oben. Der Schlüssel bleibt `deviceId/tag`. `content-type` sagt `application/avro`, `application/x-protobuf` oder `application/json`.
+
+Die Schemas sagen dasselbe wie das JSON, Feld für Feld. Ein Messwert ist `ts` (`timestamp-micros` in Avro, `ts_micros` in Protobuf, ein Datum-Zeit-String in JSON Schema), `deviceId`, `tag`, `value` (nullable), `text` (nullable), `nonFinite`, `quality` und `unit`; ein Ereignis ist `at`, `severity`, `category`, `subject`, `actor`, `message` und `detail`, das ist das JSON, das die Zeile in Avro und Protobuf als Text trug. Ein Feld wird immer nur hinzugefügt, mit einem Standardwert, sodass eine auf Abwärtskompatibilität eingestellte Registry sie weiter annimmt.
+
+Avro ist der eigene Encoder von HotLoop auf Basis von [hamba/avro](https://github.com/hamba/avro) (MIT); Protobuf wird mit der Wire-Kodierung der Go-Protobuf-Bibliothek geschrieben.
 
 **Was im Topic für Messungen landet.** Ein JSON-Objekt pro Messung, mit dem Schlüssel `deviceId/tag`, damit die Messungen eines Tags auf einer Partition in Reihenfolge bleiben:
 
@@ -275,7 +318,7 @@ Ein falscher Schlüssel ist das Ziel als nicht erreichbar. Ebenso ein falsches G
 
 **Verifiziert:** der gesamte Ziel-Vertrag (Ausfall, Neustart, hängender Speicher, Aufbewahrung), die Ablehnungen bei Anmeldung und Region und jedes zurückgelesene Objekt. Der Beleg ist Garage 2.4.1. Der Signierer wird an zwei Beispielen aus Amazons Dokumentation geprüft. **Als Nächstes:** derselbe Vertrag gegen Amazon S3 selbst.
 
-HotLoop spricht die Kafka-API über [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), genannt in `NOTICE`. Es hat die Binärdatei um etwa 5 MiB größer gemacht.
+HotLoop spricht die Kafka-API über [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), mit dessen Kerberos-Paket auf [gokrb5](https://github.com/jcmturner/gokrb5) (permissiv lizenziert) und golang.org/x/oauth2 (BSD-3-Clause) für das OAuth-Token, alles in `NOTICE` aufgeführt. Es hat dem Binary etwa 5 MiB hinzugefügt.
 
 ## So wird getestet
 

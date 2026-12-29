@@ -82,6 +82,8 @@ På en ny boks, eller med ingenting i gang, er den samme gjenopprettingen et fla
 hotloop --restore-from=/data/backups/20260918T220000Z
 ```
 
+En standby gjør det samme ved hver oppstart med `--restore-latest-if-empty=/data/backups`: den laster den nyeste sikkerhetskopien i mappen bare når databasen ikke inneholder noe av disse dataene, og avslutter med 0 uten å røre noe når den gjør det, når mappen ikke har noen sikkerhetskopi ennå, eller når den nyeste fortsatt kommer inn (en sikkerhetskopi teller når manifestet er der, og manifestet skrives sist). En sikkerhetskopi den ikke kan laste, fra et nyere skjema eller forseglet med en nøkkel dette HotLoop ikke har, er en feil, og poden starter ikke tom. Chartet kjører den som en init-container når `backup.restoreLatestIfEmpty` er true, noe EmberCORE setter på den andre installasjonen i et redundanspar.
+
 Hva dette gjør, i rekkefølge:
 
 1. Laster konfigurasjonen og kobler til databasen akkurat som en vanlig oppstart: `store.Open` kjører de samme migreringene og bygger skjemaet gjenopprettingen straks laster data inn i.
@@ -151,6 +153,15 @@ En sikkerhetskopi er det samme uansett hvilken database som tok den: PostgreSQLs
 - **Vanlig Postgres til TimescaleDB, og tilbake.** Historikkmodusen er klebrig, så å peke en Gateway mot en IoT-enhets vanlige Postgres beholder partisjonene. For å få en hypertable, gjenopprett inn i en fersk TimescaleDB. Motsatt vei får du partisjoner.
 
 Det som kontrolleres på vei inn, er det som kontrolleres for enhver gjenoppretting: hver kolonne etter navn og type mot målet, med SQLites kolonner lest som sine Postgres-typer, slik at en sikkerhetskopi fra den ene gjenopprettes inn i den andre eller avvises av samme grunn som ellers. `history_mode` kopieres aldri: målet beholder det sine egne migreringer bestemte. Sekvensene blir riktige på begge: på Postgres flytter `fixSequences` dem, og SQLites AUTOINCREMENT flytter seg selv forbi enhver id gjenopprettet inn i den.
+
+## Et øyeblikksbilde før en oppdatering
+
+På som standard (`snapshot.enabled` i chartet, krever `backup.enabled`). Når en Helm-oppgradering flytter releasen til en annen chart-versjon, kjører en Job før oppgradering `hotloop --snapshot-to=/data/backups/snapshots/<the version it left>` før noe endres, og legger igjen en markør-ConfigMap kalt `<release>-snap-<version>` (punktum som bindestrek) når øyeblikksbildet er helt. Øyeblikksbildet er en sikkerhetskopi som alle andre, tatt i én konsistent lesing og lagret i en egen mappe slik at oppbevaringen av de daglige sikkerhetskopiene aldri teller eller sletter det.
+
+- **Ingen migrering kjører først.** Jobben er det nye imaget pekt mot den gamle databasen, så den åpner databasen uten å migrere, og tar sikkerhetskopi av tabellene databasen har: en tabell den nye releasen legger til er ikke der og har ingenting å miste. Det betyr også at den første oppdateringen til en release som har denne funksjonen er dekket, selv om releasen som forlates ikke har øyeblikksbilde-kommandoen.
+- **Et øyeblikksbilde som ikke kan tas, stopper oppdateringen.** Ingenting endres uten ett.
+- **Tilbakerullingen setter dataene tilbake.** Dashbordets ett-trykks tilbakerulling til en versjon der markøren finnes, setter `snapshot.restore`, og chartet kjører `hotloop --snapshot-restore=<dir>` i en init-container, etter at databasen svarer og før appen starter, med den nyere poden borte. Den erstatter alle tabeller øyeblikksbildet har i én transaksjon, nøyaktig som API-ets gjenoppretting, og legger igjen `.restored` i øyeblikksbildets mappe med navnet på bildet den satte tilbake, så en pod-omstart aldri legger samme øyeblikksbilde over det anlegget har skrevet siden. Det anlegget skrev etter oppdateringen og før tilbakerullingen, erstattes av øyeblikksbildet: øyeblikksbildet er punktet tilbakerullingen går tilbake til.
+- **Hva den kan nå.** Gjenopprettingen er en del av chartet du ruller tilbake til, så den første tilbakerullingen som bringer data tilbake, går til en versjon som har denne funksjonen.
 
 ## Slå den av og på
 

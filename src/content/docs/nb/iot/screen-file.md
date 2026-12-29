@@ -49,6 +49,8 @@ UTF-8 JSON, opptil 4 MiB.
 
 **Ressursene ligger inni.** En planløsning på et kartkort og bakgrunnen til et symbolkort er base64 PNG-data-URL-er i kortets `config`, så én fil er hele skjermen, og å sende den er å sende bildet også. Grensene er Glass-skjermbildets: 700 KB per bilde og 2 MiB per skjerm.
 
+**Lenker mellom skjermer.** `screen` på et `machine`-kort og en markdown-lenke på formen `[text](screen:dryer-5)` navngir en annen Glass-skjerm med id-en. De står ikke i `requires`, og en import sjekker dem ikke, fordi skjermene til ett anlegg importeres i vilkårlig rekkefølge; der skjermen ikke finnes, eller ikke tilbys personen, leses flisen og lenken som ren tekst. En skjermfil beholder id-ene slik de er skrevet, så importer skjermene en flis åpner med de samme id-ene.
+
 **`requires`.** Hva skjermen trenger fra installasjonen den havner på, regnet ut fra kortene: hver tag den leser (med typen og enheten den hadde der den ble eksportert, og om en knapp eller et settpunkt skriver til den) og id-ene til entiteter, skript, oppskrifter, enheter og utstyr kortene nevner. Det er for folk og for verktøy som vil se før de importerer. Importen regner det ut på nytt fra kortene og stoler aldri på denne blokken. Der typen til en tag i filen avviker fra taggen den havner på, er det en advarsel.
 
 **Veggtavlen eksporteres ikke.** Den er en installasjons festede målere, ikke et oppsett. Å eksportere den gir en `400`, og en fil der `kind` er `wall` avvises.

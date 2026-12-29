@@ -177,6 +177,8 @@ Ai có quyền gì. Tài khoản có danh sách quyền tường minh chỉ có 
 | `dashboards.read` | có | có | có |
 | `dashboards.write` | không | không | có |
 | `energy.read` | có | có | có |
+| `tv.display` | không | không | có |
+| `tv.manage` | không | không | có |
 | `energy.write` | không | không | có |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -289,6 +291,29 @@ Cột sản phẩm cho biết HotLoop nhỏ nhất có route đó: `all` là IoT
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -407,6 +432,7 @@ Cột sản phẩm cho biết HotLoop nhỏ nhất có route đó: `all` là IoT
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -464,6 +490,13 @@ Cột sản phẩm cho biết HotLoop nhỏ nhất có route đó: `all` là IoT
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | bất kỳ | `/mcp` | token MCP | all |
 | bất kỳ | `/mcp/` | token MCP | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -656,7 +689,7 @@ Thanh tiêu đề: bộ đếm runtime, tóm tắt báo động, tên nhà máy 
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -997,6 +1030,102 @@ Clip dưới dạng `video/mp4`. Nó hỗ trợ `Range` để trình phát của
 ### `DELETE /api/camera-clips/{clip}`
 
 Xóa một clip và tệp của nó. `400` với clip vẫn đang được ghi.
+
+## Vùng Vision
+
+Các camera đặt trên sàn nhà máy, các vùng được vẽ trên đó, và những người mà một bộ phát hiện tìm thấy được theo dõi khi vào, ra hoặc thiếu đồ bảo hộ. Xem VISION.md. Đọc cần `devices.read`; thay đổi bất cứ điều gì cần `devices.write`.
+
+### `GET /api/vision/zones`
+
+Mọi vùng, cùng loại, đường viền tính bằng mét trên sàn và các ngưỡng của nó.
+
+### `PUT /api/vision/zones/{id}`
+
+Vẽ hoặc thay đổi một vùng: `name`, `kind` (`station`, `restricted`, `ppe_required` hoặc `no_coverage`), `polygon` (ba góc `{x, y}` trở lên không cắt nhau) và tùy chọn `min_dwell_seconds` (2), `gap_seconds` (3), `margin_meters` (0.3) và `require_ppe` (`hard_hat`, `vest`, `glasses`). `400` cho đường viền không phải là một vùng hoặc một loại không ai có.
+
+### `DELETE /api/vision/zones/{id}`
+
+Xóa một vùng. `404` cho vùng không tồn tại.
+
+### `GET /api/vision/cameras`
+
+Hiệu chuẩn của mọi camera: các điểm neo, sai số tái chiếu tính bằng mét và việc nó có `degraded` hay không.
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+Khớp một camera với sàn từ `anchors`, bốn đặc điểm `{name, world, pixel}` trở lên. `400` cho ít hơn bốn, tên trùng lặp hoặc các điểm neo nằm trên một đường thẳng.
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+Cung cấp cho một camera bị xê dịch các vị trí ảnh mới của các điểm neo, `{"pixels":{"<anchor>":{x,y}}}`, theo tên điểm neo. Vị trí trên sàn và mọi vùng vẫn như cũ.
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+Xóa hiệu chuẩn của một camera. `404` cho camera không có.
+
+### `POST /api/vision/cameras/{id}/detections`
+
+Những người mà một bức ảnh tìm thấy: `{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`. Phản hồi liệt kê các sự kiện mà họ gây ra. `400` cho vị trí ảnh từ một camera chưa hiệu chuẩn.
+
+### `GET /api/vision/events`
+
+Các sự kiện, mới nhất trước: `enter`, `exit` và `ppe_missing`. `?zone=` và `?limit=` (100).
+
+### `GET /api/vision/occupancy`
+
+Hiện có bao nhiêu người trong mỗi vùng.
+
+### `GET /api/vision/live`
+
+Nơi phục vụ chế độ xem trực tiếp của một camera: `{"enabled":true,"player":"<go2rtc address>/stream.html?src="}`, màn hình thêm id thiết bị của camera vào đó, hoặc `{"enabled":false}` khi chưa đặt ứng dụng go2rtc nào. Xem VISION.md.
+
+### `GET /api/vision/stations`
+
+Mọi trạm: vùng trạm nơi người được theo dõi, thẻ chu kỳ của máy và tệp quy tắc được hỏi ở mỗi lượt đến và mỗi chu kỳ. Xem VISION.md.
+
+### `PUT /api/vision/stations/{id}`
+
+Tạo hoặc thay đổi một trạm: `zone` (một vùng đã vẽ thuộc loại `station`) và tùy chọn `name`, `cycle_tag` và `rule`. `400` cho vùng chưa được vẽ hoặc không phải vùng trạm.
+
+### `DELETE /api/vision/stations/{id}`
+
+Xóa một trạm và các con số của nó. `404` cho trạm không tồn tại.
+
+### `GET /api/vision/stations/metrics`
+
+Các con số của mỗi trạm: `present`, `visits`, `time_at_station_seconds`, `cycles_confirmed`, `cycles_unattended` và `task_seconds`.
+
+### `POST /api/vision/stations/{id}/cycles`
+
+Một chu kỳ của máy, `{"at":"<RFC 3339>"}` (bây giờ nếu bỏ qua). Một chu kỳ có người ở trạm được xác nhận và cộng thêm thời gian tác vụ; không có ai thì được đếm riêng. Phản hồi là các con số của trạm. `404` cho trạm không tồn tại.
+
+### `GET /api/vision/stations/decisions`
+
+Những gì các tệp quy tắc đã trả lời cho mỗi lượt đến và mỗi chu kỳ, mới nhất trước. `?station=` và `?limit=` (100).
+
+### `GET /api/vision/stations/actions`
+
+Các tự động hóa mà các tệp quy tắc đã bắt đầu: mỗi cái kèm trạm, tệp quy tắc, điều đã kích hoạt nó và `result` của nó (`ran`, `debounced` hoặc `failed`, kèm lỗi). `?station=` và `?limit=` (100).
+
+### `GET /api/vision/stacklights`
+
+Mọi đèn tháp: hiện ở đâu (`state`, `since`), `seconds_in_state` cho mỗi trạng thái nó đã qua và nó đã thực hiện bao nhiêu `changes`. Xem VISION.md.
+
+### `PUT /api/vision/stacklights/{id}`
+
+Tạo hoặc thay đổi một đèn tháp: `camera`, `region` (`x`, `y`, `w`, `h` tính bằng điểm ảnh) và tùy chọn `name`, `machine`, `states` và `min_seconds` (1). `400` cho đèn không có camera hoặc có vùng rỗng.
+
+### `DELETE /api/vision/stacklights/{id}`
+
+Xóa một đèn tháp và lịch sử của nó. `404` cho đèn không tồn tại.
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+Những gì một bộ phân loại đã thấy trong vùng của đèn, `{"at":"<RFC 3339>","state":"red"}` (bây giờ nếu bỏ `at`). Phản hồi chứa `change` mà giá trị đọc đã gây ra, hoặc null, và các con số của đèn. `400` cho trạng thái mà đèn không liệt kê hoặc giá trị đọc cũ hơn giá trị cuối; `404` cho đèn không tồn tại.
+
+### `GET /api/vision/stacklights/{id}/history`
+
+Các thay đổi trạng thái của đèn, mới nhất trước. `?since=` (một thời điểm RFC 3339) và `?limit=` (200). `404` cho đèn không tồn tại.
 
 ## Radio
 
@@ -1932,6 +2061,36 @@ Mỗi mục có một trạng thái. `ready` là chính xác và chỉ nêu các
 
 Xác nhận kế hoạch mà token nêu tên, một lần, cho người dùng đã tải nó lên, trong vòng 30 phút. Nội dung có thể nêu các mục bỏ ra: `{"skip":["automation:night_motion"]}`. Tạo mọi mục `ready` không bị bỏ qua: script và scene trước, rồi đến quy tắc, và một lần nạp lại. Mỗi mục tự trả lời cho mình, nên một mục thất bại không làm dừng các mục khác. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` cho một token đã dùng, đã hết hạn, hoặc của người dùng khác.
 
+## Nhập lịch sử
+
+Đưa sang lịch sử mà một nhà máy đã giữ trong bộ lưu lịch sử khác, để một xu hướng bắt đầu từ nhiều năm trước tiếp tục qua ngày HotLoop tiếp quản. Nó đọc bộ lưu lịch sử SQL của Ignition, InfluxDB (line protocol và CSV có chú thích), các giá trị đã ghi của PI Web API, AVEVA Historian và mọi CSV có dòng tiêu đề. Tất cả nằm trong HISTORIAN-IMPORT.md.
+
+### `POST /api/import/history`
+
+Chỉ dành cho quản trị viên (`settings.write`): nó ghi vào hồ sơ của nhà máy. Phần thân yêu cầu là tệp, gửi nguyên trạng, với các tùy chọn là tham số truy vấn. Hoặc gửi `multipart/form-data` với các tùy chọn là trường, rồi một phần `tags` khi định dạng cần (bảng `sqlth_te` của Ignition), và phần `file` ở cuối.
+
+| Tùy chọn | <span class="sr-only">Chi tiết</span> |
+|---|---|
+| `format` | `auto` (mặc định, đọc từ tệp), `csv`, `ignition`, `influx-lp`, `influx-csv` hoặc `pi-json` |
+| `timezone` | Múi giờ của một thời điểm không mang múi giờ nào, một tên IANA như `America/New_York`. Mặc định `UTC` |
+| `device` | Đặt mọi thẻ cũ lên thiết bị HotLoop này và giữ đường dẫn của nó làm tên thẻ. Nếu bỏ qua, phần đầu của đường dẫn là thiết bị |
+| `map` | Một đối tượng JSON từ tên thẻ cũ sang `"device/tag"`. Nó được ưu tiên hơn `device` |
+| `tag` | Thẻ, cho một tệp chỉ có một thẻ mà không nói là thẻ nào (một luồng PI Web API, một CSV hai cột) |
+| `precision` | Đơn vị của dấu thời gian trong line protocol của InfluxDB: `ns` (mặc định), `us`, `ms` hoặc `s` |
+| `since`, `until` | Chỉ giữ các giá trị đọc trong khoảng này |
+| `dryRun` | `true` để đọc, đặt và đếm, và không ghi gì |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+`live` cho biết HotLoop hiện có một thẻ với tên đó, nên xu hướng của nó tiếp tục từ các giá trị đọc đã nhập. Một giá trị đọc đã có trong lịch sử ở cùng thời điểm là `duplicate` và được giữ nguyên: cùng một tệp nhập hai lần không thêm gì. Các giá trị đọc đã nhập không bao giờ thay đổi những gì một thẻ đang giữ. `400` cho tệp không đọc được, định dạng cần một bảng thẻ nhưng không có, múi giờ không phải tên múi giờ, hoặc tệp mà không giá trị đọc nào đặt được. Mỗi lần nhập đều có trong nhật ký hệ thống kèm người thực hiện.
+
 ## Script
 
 Các chuỗi hành động có tên, chạy theo yêu cầu: từ đây, từ một bước `call_script` của quy tắc, từ `run_script` của MCP, hoặc qua thực thể của script (`script.turn_on`). Chuỗi này là ngôn ngữ tự động hóa. Mọi lệnh ghi mà một bước thực hiện đều đi qua Safe writes dưới dạng `script:<id>`, với nguồn là người đã khởi động nó. Mọi thứ nằm trong [Scripts](/vi/iot/scripts/).
@@ -2270,7 +2429,7 @@ Nội dung gửi kèm, tối đa 1 MiB, được chuyển cho quy tắc. `202` `
 
 ## Đội thiết bị
 
-Các relay biên đã đăng ký, trạng thái hiện diện trực tiếp của chúng qua Sparkplug, và các lệnh gửi tới chúng. Cần `HOTLOOP_FLEET_ENABLED`. Xem [Quản lý đội thiết bị](/vi/gateway/fleet/).
+Các relay đã đăng ký, sự hiện diện trực tiếp của chúng qua Sparkplug và các lệnh gửi đến chúng. Bật mặc định trong Gateway (`HOTLOOP_FLEET_ENABLED=false` tắt nó). Xem [Quản lý đội thiết bị](/vi/gateway/fleet/).
 
 ### `GET /api/fleet`
 
@@ -2298,7 +2457,7 @@ Phát hành `Node Control/Reboot`. `{"status":"restart requested"}`. Chỉ dành
 
 ### `POST /api/fleet/{id}/update`
 
-Duyệt bản cập nhật image mà một relay đang giữ. Phát hành `Node Control/Update`. `{"status":"update approved"}`. Chỉ dành cho quản trị viên: relay thoát và bộ giám sát của nó khởi chạy image mà nó theo, nên nó mất dữ liệu trong khoảng thời gian đó. Nó chỉ có tác dụng với relay đặt ở `HOTLOOP_RELAY_UPDATE_MODE=approve`; relay nào khác ghi nhật ký rằng đã bỏ qua. Yêu cầu không nêu image nào: không có chỗ để đặt một cái, và đó chính là mục đích. Xem [tài liệu tham chiếu Relay](/vi/relay/reference/#cập-nhật-một-relay).
+Phê duyệt bản cập nhật image mà một relay đang giữ. Phát hành `Node Control/Update`. `{"status":"update approved"}`. Chỉ dành cho quản trị viên: relay thoát và trình giám sát của nó khởi động image mà nó theo dõi, nên nó mất dữ liệu trong khoảng thời gian đó. Nó chỉ có tác dụng với relay đặt `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`; relay khác ghi nhận rằng nó đã bỏ qua. Yêu cầu không nêu image nào: không có chỗ để đặt, và đó chính là mục đích. Xem [tài liệu tham khảo Relay](/vi/relay/reference/#cập-nhật-một-relay).
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2470,7 +2629,7 @@ Số đếm của một địa điểm không liên lạc được không có ng
 
 ### `GET /api/destinations`
 
-Nơi báo động và số đọc edge được gửi tới, mỗi loại một mục: `webhook`, `smtp`, `ntfy`, `gotify`, `discord_webhook`, `discord_bot` và `edge_publish`. Mỗi mục có `fields` của nó (khóa, nhãn, kiểu, có phải bí mật hay bắt buộc không), `enabled`, một `state` (`active`: đang gửi; `needs`: đã bật và chờ đích của nó, với `missing` nêu tên thứ nó chờ; `off`; `needs-restart`: đã lưu, và edge publisher áp dụng khi HotLoop khởi động lại), các `values` thông thường, và `set`, cho biết trường bí mật nào có giá trị. Giá trị của một bí mật không bao giờ được trả về. `source` là `saved` khi quản trị viên đã lưu nó trong Cài đặt và `environment` khi chart hoặc biến môi trường cung cấp. Mọi loại đều mặc định bật và nghỉ cho đến khi có nơi để gửi; không loại nào từ chối khởi động.
+Nơi cảnh báo và các giá trị đọc edge được gửi đến, mỗi loại một mục: `webhook`, `smtp`, `ntfy`, `gotify`, `sms`, `discord_webhook`, `discord_bot` và `edge_publish`, loại mà IoT không liệt kê và trả lời `PUT /api/destinations/edge_publish` bằng 404 của bất kỳ tính năng nào nó thiếu. Mỗi mục có `fields` (khóa, nhãn, kiểu, có phải bí mật hoặc bắt buộc không), `enabled`, một `state` (`active`: đang gửi; `needs`: đã bật và đang chờ đích của nó, với `missing` nêu rõ nó chờ gì; `off`; `needs-restart`: đã lưu, và bộ phát hành edge áp dụng khi HotLoop khởi động lại), các `values` thường và `set`, cho biết trường bí mật nào có giá trị. Giá trị của một bí mật không bao giờ được trả về. `source` là `saved` khi quản trị viên đã lưu trong Cài đặt và `environment` khi chart hoặc môi trường cung cấp. Mọi loại đều bật mặc định và nhàn rỗi cho đến khi có nơi để gửi; không loại nào chặn việc khởi động.
 
 ```json
 {"destinations":[{"id":"webhook","name":"Webhook","enabled":true,"state":"needs",
@@ -2480,7 +2639,7 @@ Nơi báo động và số đọc edge được gửi tới, mỗi loại một 
 
 ### `GET /api/opcua/server`
 
-Máy chủ OPC UA đang làm gì và một client đăng nhập thế nào. `state` là `active`, `idle` (xác thực của HotLoop đang tắt nên không có người dùng để đăng nhập; `reason` nói như vậy), `off` hoặc `unavailable` (sản phẩm này không có máy chủ). Khi nó bật, `endpoint` là URL mà client kết nối tới, và khi bật xác thực, `username` và `password` là tài khoản mà HotLoop đã tạo cho các client OPC UA (`opcua-reader`, chỉ đọc được tag và giá trị, với mật khẩu sinh tự động). Cần `users.manage`, vì mật khẩu nằm trong đó. Máy chủ mặc định bật; mật khẩu của nó có thể đổi như của bất kỳ người dùng nào, và lần khởi động tiếp theo làm cho mật khẩu hiển thị ở đây hoạt động lại.
+Máy chủ OPC UA đang làm gì và một client đăng nhập thế nào. `state` là `active`, `idle` (xác thực của HotLoop đang tắt nên không có người dùng để đăng nhập; `reason` nói rõ điều đó) hoặc `off`. Một sản phẩm không có máy chủ, IoT, trả lời 404 kèm `product` và `feature` của bất kỳ tuyến nào khác mà nó thiếu (xem [Không có trong sản phẩm này](#không-có-trong-sản-phẩm-này)). Khi bật, `endpoint` là URL mà một client kết nối tới, và khi xác thực bật, `username` và `password` là thông tin đăng nhập mà HotLoop tạo cho các client OPC UA (`opcua-reader`, chỉ được đọc thẻ và giá trị chứ không làm gì khác, với mật khẩu được tạo sẵn). Cần `users.manage`, vì mật khẩu nằm trong đó. Máy chủ bật mặc định; mật khẩu của nó đổi được như của mọi người dùng, và lần khởi động kế tiếp làm cho mật khẩu hiển thị ở đây hoạt động trở lại.
 
 ### `PUT /api/destinations/{kind}`
 
@@ -2628,6 +2787,38 @@ Một dòng thời gian duy nhất về những gì đã xảy ra, mới nhất 
 `id` là id của hàng trong dấu vết riêng của nó (với thay đổi trạng thái, là id bất biến của thực thể), và cùng với `at` và `kind` là thứ mà `next` mã hóa: trang sau trang này là mọi thứ cũ hơn hẳn theo thứ tự đó, bất kể điều gì được thêm vào trong lúc đó. `next` được bỏ ở trang cuối. `suppressed` là số thay đổi của thực thể đó trước thay đổi này đã không được ghi nhật ký, vì nó thay đổi nhanh hơn mười lần cùng lúc rồi một lần mỗi hai giây.
 
 `400` cho loại không xác định, thời gian sai định dạng, `from` không trước `to`, giới hạn trên 1000, con trỏ bịa ra, hoặc `entity` và `equipment_id` cùng nhau; `404` cho nút không tồn tại. `503` khi nhật ký sự kiện không chạy trong tiến trình đang trả lời.
+
+## TV treo tường
+
+Một TV treo tường ghép đôi bằng một mã rồi đọc danh sách phát của chính nó. Xem TV.md.
+
+### `POST /api/tv/pair/start`
+
+Không cần đăng nhập. TV yêu cầu một mã. Trả lời `{code, pollId, expiresIn}`; mã (như `K7QM-4XPD`) hiển thị trên TV và có hiệu lực mười phút.
+
+### `GET /api/tv/pair/poll`
+
+Không cần đăng nhập. `?id=<pollId>`. `{status: "waiting"}` cho đến khi quản trị viên phê duyệt mã, rồi `{status: "paired", token}` một lần. Mã đã hết hạn trả lời 410.
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage` (quản trị viên). Phần thân `{code, name, playlist: [{dashboard, seconds}]}`. Tạo tài khoản của TV với vai trò màn hình hiển thị và trả lời `{id, name}`. Một danh sách phát nêu ít nhất một màn hình Glass, mỗi màn hình hiển thị từ 5 đến 3600 giây.
+
+### `GET /api/tv`
+
+`tv.manage`. Mọi TV đã ghép đôi cùng danh sách phát, `online` và `lastSeen`.
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`. Phần thân `{name, playlist}`. Đổi tên TV và thay thế danh sách phát của nó.
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`. Hủy ghép đôi TV; phiên của nó kết thúc ngay lập tức.
+
+### `GET /api/tv/boards`
+
+`tv.display`. Danh sách phát riêng của TV kèm các thẻ của từng màn hình Glass, `{id, name, playlist: [{seconds, board}], serverTime}`. TV thăm dò nó và đọc các giá trị trực tiếp từ `GET /api/stream`.
 
 ## Luồng trực tiếp
 

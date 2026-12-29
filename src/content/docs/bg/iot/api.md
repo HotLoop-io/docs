@@ -177,6 +177,8 @@ HotLoop се доставя като IoT, Edge, Gateway и Relay от една �
 | `dashboards.read` | да | да | да |
 | `dashboards.write` | не | не | да |
 | `energy.read` | да | да | да |
+| `tv.display` | не | не | да |
+| `tv.manage` | не | не | да |
 | `energy.write` | не | не | да |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -289,6 +291,29 @@ HotLoop се доставя като IoT, Edge, Gateway и Relay от една �
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -407,6 +432,7 @@ HotLoop се доставя като IoT, Edge, Gateway и Relay от една �
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -464,6 +490,13 @@ HotLoop се доставя като IoT, Edge, Gateway и Relay от една �
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | всички | `/mcp` | MCP токен | all |
 | всички | `/mcp/` | MCP токен | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -656,7 +689,7 @@ Readiness. Пингва базата данни с бюджет от 5 секу�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -997,6 +1030,102 @@ SSID-тата на обекта с `enabled`, мрежата, в която са
 ### `DELETE /api/camera-clips/{clip}`
 
 Премахва клип и файла му. `400` за такъв, който още се записва.
+
+## Зони на Vision
+
+Камери, поставени на пода на завода, зони, начертани върху него, и хората, които детекторът открива и следи кога влизат, излизат или им липсва предпазно оборудване. Вижте VISION.md. Четенето изисква `devices.read`; промяната на каквото и да е изисква `devices.write`.
+
+### `GET /api/vision/zones`
+
+Всяка зона с вида ѝ, контура ѝ в метри на пода и прагове.
+
+### `PUT /api/vision/zones/{id}`
+
+Начертава или променя зона: `name`, `kind` (`station`, `restricted`, `ppe_required` или `no_coverage`), `polygon` (три или повече ъгъла `{x, y}`, които не се пресичат) и по избор `min_dwell_seconds` (2), `gap_seconds` (3), `margin_meters` (0.3) и `require_ppe` (`hard_hat`, `vest`, `glasses`). `400` за контур, който не е площ, или вид, който никой няма.
+
+### `DELETE /api/vision/zones/{id}`
+
+Премахва зона. `404` за такава, която я няма.
+
+### `GET /api/vision/cameras`
+
+Калибрирането на всяка камера: нейните котви, грешката при препроектиране в метри и дали е `degraded`.
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+Напасва камера към пода от `anchors`, четири или повече елемента `{name, world, pixel}`. `400` за по-малко от четири, повтарящи се имена или котви на една линия.
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+Дава на преместена камера новите позиции на котвите в картината, `{"pixels":{"<anchor>":{x,y}}}`, по име на котва. Позициите на пода и всяка зона остават каквито са били.
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+Забравя калибрирането на камера. `404` за такава, която няма.
+
+### `POST /api/vision/cameras/{id}/detections`
+
+Хората, които една картина е намерила: `{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`. Отговорът изброява събитията, които са причинили. `400` за позиция в картината от камера без калибриране.
+
+### `GET /api/vision/events`
+
+Събития, най-новите първи: `enter`, `exit` и `ppe_missing`. `?zone=` и `?limit=` (100).
+
+### `GET /api/vision/occupancy`
+
+Колко души има сега във всяка зона.
+
+### `GET /api/vision/live`
+
+Откъде се сервира живият изглед на камера: `{"enabled":true,"player":"<go2rtc address>/stream.html?src="}`, към който екранът добавя идентификатора на устройството на камерата, или `{"enabled":false}`, когато не е зададено приложение go2rtc. Вижте VISION.md.
+
+### `GET /api/vision/stations`
+
+Всяка станция: зоната на станцията, в която се следят хората, тагът за цикъл на машината и файлът с правила, който се пита при всяко посещение и цикъл. Вижте VISION.md.
+
+### `PUT /api/vision/stations/{id}`
+
+Създава или променя станция: `zone` (начертана зона от вид `station`) и по избор `name`, `cycle_tag` и `rule`. `400` за зона, която не е начертана или не е зона на станция.
+
+### `DELETE /api/vision/stations/{id}`
+
+Премахва станция и числата ѝ. `404` за такава, която я няма.
+
+### `GET /api/vision/stations/metrics`
+
+Числата на всяка станция: `present`, `visits`, `time_at_station_seconds`, `cycles_confirmed`, `cycles_unattended` и `task_seconds`.
+
+### `POST /api/vision/stations/{id}/cycles`
+
+Един цикъл на машината, `{"at":"<RFC 3339>"}` (сега, ако е пропуснато). Цикъл с някого на станцията е потвърден и добавя време за задача; без никого се брои отделно. Отговорът са числата на станцията. `404` за станция, която я няма.
+
+### `GET /api/vision/stations/decisions`
+
+Какво са отговорили файловете с правила за всяко посещение и цикъл, най-новите първи. `?station=` и `?limit=` (100).
+
+### `GET /api/vision/stations/actions`
+
+Автоматизациите, които файловете с правила са стартирали: всяка със станцията, файла с правила, какво я е задействало и `result` (`ran`, `debounced` или `failed`, с грешката). `?station=` и `?limit=` (100).
+
+### `GET /api/vision/stacklights`
+
+Всяка сигнална колона: къде е сега (`state`, `since`), `seconds_in_state` за всяко състояние, в което е била, и колко `changes` е направила. Вижте VISION.md.
+
+### `PUT /api/vision/stacklights/{id}`
+
+Създава или променя сигнална колона: `camera`, `region` (`x`, `y`, `w`, `h` в пиксели на картината) и по избор `name`, `machine`, `states` и `min_seconds` (1). `400` за светлина без камера или с празна област.
+
+### `DELETE /api/vision/stacklights/{id}`
+
+Премахва сигнална колона и историята ѝ. `404` за такава, която я няма.
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+Какво е видял един класификатор в областта на светлината, `{"at":"<RFC 3339>","state":"red"}` (сега, ако `at` е пропуснато). Отговорът съдържа `change`, който показанието е причинило, или null, и числата на светлината. `400` за състояние, което светлината не изброява, или показание, по-старо от последното; `404` за светлина, която я няма.
+
+### `GET /api/vision/stacklights/{id}/history`
+
+Промените на състоянието на светлината, най-новите първи. `?since=` (време по RFC 3339) и `?limit=` (200). `404` за светлина, която я няма.
 
 ## Радиа
 
@@ -1932,6 +2061,36 @@ ISA-18.2: възникването, потвърждаването и връща
 
 Потвърждава плана, който токенът назовава, веднъж, за потребителя, който го е качил, в рамките на 30 минути. Тялото може да назове елементи, които да се оставят настрана: `{"skip":["automation:night_motion"]}`. Създава всеки елемент `ready`, който не е пропуснат: първо скриптовете и сцените, после правилата, и едно презареждане. Всеки елемент отговаря за себе си, така че един, който пропадне, не спира другите. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`. `404` за токен, който е използван, изтекъл или е на друг потребител.
 
+## Импорт на история
+
+Пренесете историята, която един завод е пазил в друг историк, така че тенденция, започнала преди години, да продължи през деня, в който HotLoop е поел. Чете SQL историка на Ignition, InfluxDB (line protocol и анотиран CSV), записаните стойности на PI Web API, AVEVA Historian и всеки CSV със заглавен ред. Всичко е в HISTORIAN-IMPORT.md.
+
+### `POST /api/import/history`
+
+Само за администратори (`settings.write`): записва в архива на завода. Тялото на заявката е файлът, изпратен както е, с опциите като параметри на заявката. Или изпратете `multipart/form-data` с опциите като полета, после част `tags`, когато форматът изисква такава (таблицата `sqlth_te` на Ignition), и накрая частта `file`.
+
+| Опция | <span class="sr-only">Подробности</span> |
+|---|---|
+| `format` | `auto` (по подразбиране, чете се от файла), `csv`, `ignition`, `influx-lp`, `influx-csv` или `pi-json` |
+| `timezone` | Зоната на време, което не носи такава, име по IANA като `America/New_York`. По подразбиране `UTC` |
+| `device` | Поставете всеки стар таг на това устройство на HotLoop и запазете пътя му като име на тага. Ако е пропуснато, първата част на пътя е устройството |
+| `map` | JSON обект от име на стар таг към `"device/tag"`. Има предимство пред `device` |
+| `tag` | Тагът, за файл само с един, който не казва кой (поток на PI Web API, CSV с две колони) |
+| `precision` | Единицата на времеви печат в line protocol на InfluxDB: `ns` (по подразбиране), `us`, `ms` или `s` |
+| `since`, `until` | Запазва само показанията в този прозорец |
+| `dryRun` | `true`, за да прочете, постави и преброи, без да записва нищо |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+`live` казва, че HotLoop днес има таг с това име, така че тенденцията му продължава от импортираните показания. Показание, което вече е в историята в същия миг, е `duplicate` и се оставя: един и същ файл два пъти не добавя нищо. Импортираните показания никога не променят това, което един таг държи сега. `400` за файл, който не може да се прочете, формат, който изисква таблица с тагове, която не е дошла, часова зона, която не е име на зона, или файл, от който нито едно показание не е могло да се постави. Всеки импорт е в системния журнал с това кой го е направил.
+
 ## Скриптове
 
 Именувани последователности от действия, изпълнявани при поискване: оттук, от стъпката `call_script` на правило, от `run_script` на MCP или през същността на скрипта (`script.turn_on`). Последователността е езикът на автоматизацията. Всеки запис, който стъпка прави, минава през Safe writes като `script:<id>`, с източника на този, който го е стартирал. Всичко е в [Скриптове](/bg/iot/scripts/).
@@ -2270,7 +2429,7 @@ ISA-18.2: възникването, потвърждаването и връща
 
 ## Парк
 
-Регистрирани гранични релета, тяхното присъствие на живо през Sparkplug и команди към тях. Изисква `HOTLOOP_FLEET_ENABLED`. Вижте [Управление на парка](/bg/gateway/fleet/).
+Регистрирани релета, тяхното присъствие на живо през Sparkplug и команди към тях. Включено по подразбиране в Gateway (`HOTLOOP_FLEET_ENABLED=false` го изключва). Вижте [Управление на флота](/bg/gateway/fleet/).
 
 ### `GET /api/fleet`
 
@@ -2298,7 +2457,7 @@ ISA-18.2: възникването, потвърждаването и връща
 
 ### `POST /api/fleet/{id}/update`
 
-Одобрява актуализацията на образа, която релето задържа. Публикува `Node Control/Update`. `{"status":"update approved"}`. Само за администратори: релето излиза и супервайзорът му стартира образа, който следва, така че губи данните си за времето, което това отнема. Прави нещо само на реле, зададено на `HOTLOOP_RELAY_UPDATE_MODE=approve`; всяко друго реле записва, че го е игнорирало. Заявката не назовава образ: няма къде да се постави такъв, и това е целта. Вижте [справочника на Relay](/bg/relay/reference/#обновяване-на-реле).
+Одобрява обновяването на образа, което релето задържа. Публикува `Node Control/Update`. `{"status":"update approved"}`. Само за администратори: релето излиза и неговият супервайзор стартира образа, който следва, така че то губи данните си за времето, което това отнема. Прави нещо само на реле, зададено на `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`; всяко друго реле записва, че го е игнорирало. Заявката не назовава образ: няма къде да се постави такъв, и това е смисълът. Вижте [Справочник за Relay](/bg/relay/reference/#обновяване-на-реле).
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2470,7 +2629,7 @@ HTML се сервира със `sandbox` Content-Security-Policy: отчетъ�
 
 ### `GET /api/destinations`
 
-Накъде отиват алармите и edge показанията, по един запис за вид: `webhook`, `smtp`, `ntfy`, `gotify`, `discord_webhook`, `discord_bot` и `edge_publish`. Всеки има свои `fields` (ключ, етикет, тип, дали е секретно или задължително), `enabled`, `state` (`active`: изпраща; `needs`: включен и чака своя получател, като `missing` назовава какво чака; `off`; `needs-restart`: записан, а edge публикуващият модул го прилага, когато HotLoop се рестартира), обикновените `values` и `set`, което казва кои секретни полета имат стойност. Стойността на секрет никога не се връща. `source` е `saved`, когато администратор го е записал в Настройки, и `environment`, когато го е дал chart-ът или средата. Всеки вид е включен по подразбиране и бездейства, докато няма къде да изпраща; никой не отказва стартирането.
+Къде отиват алармите и edge показанията, по един запис за вид: `webhook`, `smtp`, `ntfy`, `gotify`, `sms`, `discord_webhook`, `discord_bot` и `edge_publish`, което IoT не изброява и отговаря на `PUT /api/destinations/edge_publish` с 404 на всяка липсваща функция. Всеки има своите `fields` (ключ, етикет, тип, дали е тайна или задължително), `enabled`, `state` (`active`: изпраща; `needs`: включен и чака своята цел, като `missing` назовава какво чака; `off`; `needs-restart`: запазен, и издателят на edge го прилага при рестартиране на HotLoop), обикновените `values` и `set`, което казва кои тайни полета имат стойност. Стойността на тайна никога не се връща. `source` е `saved`, когато администратор я е запазил в Настройки, и `environment`, когато чартът или средата са я дали. Всеки вид е включен по подразбиране и неактивен, докато няма къде да изпраща; никой не пречи на стартирането.
 
 ```json
 {"destinations":[{"id":"webhook","name":"Webhook","enabled":true,"state":"needs",
@@ -2480,7 +2639,7 @@ HTML се сервира със `sandbox` Content-Security-Policy: отчетъ�
 
 ### `GET /api/opcua/server`
 
-Какво прави OPC UA сървърът и как влиза клиент. `state` е `active`, `idle` (автентикацията на HotLoop е изключена, така че няма потребители, с които да се влезе; `reason` го казва), `off` или `unavailable` (този продукт няма сървъра). Когато е включен, `endpoint` е URL адресът, към който се свързва клиент, а при включена автентикация `username` и `password` са входът, който HotLoop е създал за OPC UA клиенти (`opcua-reader`, който може да чете тагове и стойности и нищо повече, с генерирана парола). Изисква `users.manage`, защото паролата е в отговора. Сървърът е включен по подразбиране; паролата му може да се смени като на всеки потребител, а следващото стартиране кара показаната тук да работи отново.
+Какво прави OPC UA сървърът и как влиза един клиент. `state` е `active`, `idle` (удостоверяването на HotLoop е изключено, така че няма потребители за вход; `reason` го казва) или `off`. Продукт, който няма сървъра, IoT, отговаря с 404 с `product` и `feature` на всеки друг маршрут, който му липсва (вижте [Не е в този продукт](#няма-го-в-този-продукт)). Когато е включен, `endpoint` е URL адресът, към който се свързва клиент, а при включено удостоверяване `username` и `password` са входът, който HotLoop е направил за OPC UA клиентите (`opcua-reader`, който може да чете тагове и стойности и нищо друго, с генерирана парола). Изисква `users.manage`, защото паролата е в него. Сървърът е включен по подразбиране; паролата му може да се смени като на всеки потребител, а следващото стартиране кара показаната тук да заработи отново.
 
 ### `PUT /api/destinations/{kind}`
 
@@ -2628,6 +2787,38 @@ HTML се сервира със `sandbox` Content-Security-Policy: отчетъ�
 `id` е id на реда в собствената му следа (при промяна на състоянието, неизменният id на обекта) и заедно с `at` и `kind` е това, което `next` кодира: страницата след тази е всичко строго по-старо в този ред, каквото и да е добавено междувременно. `next` се пропуска на последната страница. `suppressed` е колко промени на този обект преди тази не са били записани, защото той се е променял по-бързо от десет наведнъж и после една на всеки две секунди.
 
 `400` за непознат вид, неправилно време, `from` не преди `to`, лимит над 1000, измислен курсор, или `entity` и `equipment_id` заедно; `404` за възел, който не съществува. `503`, когато дневникът на събитията не работи в процеса, който отговаря.
+
+## Стенни телевизори
+
+Стенен телевизор се сдвоява с код и после чете собствения си плейлист. Вижте TV.md.
+
+### `POST /api/tv/pair/start`
+
+Без вход. Телевизорът иска код. Отговаря с `{code, pollId, expiresIn}`; кодът (като `K7QM-4XPD`) се показва на телевизора и важи десет минути.
+
+### `GET /api/tv/pair/poll`
+
+Без вход. `?id=<pollId>`. `{status: "waiting"}`, докато администратор одобри кода, после `{status: "paired", token}` веднъж. Код, който е изтекъл, отговаря с 410.
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage` (администратор). Тяло `{code, name, playlist: [{dashboard, seconds}]}`. Създава акаунта на телевизора с ролята за дисплей и отговаря с `{id, name}`. Плейлистът назовава поне един екран на Glass, всеки показван от 5 до 3600 секунди.
+
+### `GET /api/tv`
+
+`tv.manage`. Всеки сдвоен телевизор с плейлиста му, `online` и `lastSeen`.
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`. Тяло `{name, playlist}`. Преименува телевизора и заменя плейлиста му.
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`. Прекратява сдвояването на телевизора; сесията му свършва веднага.
+
+### `GET /api/tv/boards`
+
+`tv.display`. Собственият плейлист на телевизора с картите на всеки екран на Glass, `{id, name, playlist: [{seconds, board}], serverTime}`. Телевизорът го запитва периодично и чете живите стойности от `GET /api/stream`.
 
 ## Поток на живо
 

@@ -517,6 +517,9 @@ permission their route asks for, so they stay behind the write role.
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -586,6 +589,14 @@ Two things are the routes' own and worth knowing before relying on a tool:
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+The create and update tools take the same body as the form, so a Kafka target's
+Kerberos, OAuth, client certificate and schema registry settings are set the same
+way through MCP: under `options` (`sasl`, `kerberosRealm`, `kerberosKdc`,
+`oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` and the rest) and
+`secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), which are
+written and never read back: `list_historian_targets` says which are stored in
+`secretsSet`. See [Historian targets](/iot/historian-targets/#signing-in).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |

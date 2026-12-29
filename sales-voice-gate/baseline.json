@@ -292,8 +292,8 @@
     "GuideChain": 1
   },
   "iot/api": {
-    "SentenceLength": 340,
-    "GuideChain": 62,
+    "SentenceLength": 354,
+    "GuideChain": 65,
     "GuideClarity": 3
   },
   "iot/authentication": {
@@ -308,8 +308,9 @@
   },
   "iot/backup": {
     "Grade": 1,
-    "SentenceLength": 80,
+    "SentenceLength": 91,
     "GuideChain": 3,
+    "GuideClarity": 3,
     "Hedges": 1
   },
   "iot/blueprints": {
@@ -328,7 +329,7 @@
     "SentenceLength": 27
   },
   "iot/dashboards": {
-    "SentenceLength": 173,
+    "SentenceLength": 209,
     "GuideChain": 8,
     "GuideClarity": 3
   },
@@ -355,11 +356,12 @@
     "GuideChain": 2
   },
   "iot/historian-targets": {
-    "SentenceLength": 52,
-    "GuideChain": 7
+    "SentenceLength": 66,
+    "GuideChain": 8
   },
   "iot/home-assistant-import": {
-    "GuideChain": 6
+    "GuideChain": 6,
+    "SentenceLength": 8
   },
   "iot/home-pack": {
     "GuideChain": 1
@@ -381,7 +383,8 @@
     "SentenceLength": 31
   },
   "iot/mcp": {
-    "SentenceLength": 86,
+    "Grade": 1,
+    "SentenceLength": 88,
     "GuideChain": 1
   },
   "iot/migrations": {
@@ -390,7 +393,7 @@
   },
   "iot/mqtt-discovery": {
     "Grade": 1,
-    "SentenceLength": 117,
+    "SentenceLength": 124,
     "GuideChain": 2
   },
   "iot/network-discovery": {
@@ -400,7 +403,7 @@
   },
   "iot/notifications": {
     "Grade": 1,
-    "SentenceLength": 138,
+    "SentenceLength": 140,
     "GuideChain": 6,
     "GuideClarity": 1
   },
@@ -412,14 +415,15 @@
     "GuideChain": 2
   },
   "iot/perspective-import": {
-    "GuideChain": 4
+    "GuideChain": 4,
+    "SentenceLength": 1
   },
   "iot/presence": {
     "GuideChain": 3
   },
   "iot/protocols": {
     "Grade": 1,
-    "SentenceLength": 280,
+    "SentenceLength": 285,
     "GuideClarity": 1,
     "GuideChain": 3
   },
@@ -428,7 +432,7 @@
     "SentenceLength": 40
   },
   "iot/screen-file": {
-    "SentenceLength": 21,
+    "SentenceLength": 22,
     "GuideChain": 2
   },
   "iot/scripts": {

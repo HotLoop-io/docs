@@ -345,6 +345,9 @@ Un agent qui peut modifier un écran Glass, un broker ou un nœud de l'arbre des
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -397,6 +400,8 @@ Deux choses sont propres aux routes et valent d'être connues avant de se fier �
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+Les outils de création et de mise à jour prennent le même corps que le formulaire, si bien que les réglages Kerberos, OAuth, certificat client et registre de schémas d'une cible Kafka se définissent de la même manière par MCP : sous `options` (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` et le reste) et `secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), qui s'écrivent et ne se relisent jamais : `list_historian_targets` indique lesquels sont stockés dans `secretsSet`. Voyez [Cibles de l'historien](/fr/iot/historian-targets/#se-connecter).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |

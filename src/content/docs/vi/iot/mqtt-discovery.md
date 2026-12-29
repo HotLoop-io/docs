@@ -7,6 +7,23 @@ Trỏ một thiết bị tới broker của HotLoop và nó hiện ra. Cảm bi�
 
 Và nó không thể ra lệnh gì. Mọi điểm mà khám phá tạo ra đều chỉ đọc, và giữ nguyên như vậy cho đến khi admin chấp nhận thiết bị rồi kích hoạt từng điểm bằng tay, nhìn đúng topic mà lệnh sẽ đi tới. Một thiết bị tự thông báo là một thiết bị cho bạn biết nó là gì. Điều đó hữu ích. Nó không phải là một thiết bị giành được quyền đóng cắt một rơ-le trong nhà máy của bạn, và HotLoop không giả vờ rằng nó là vậy.
 
+Đó là quy tắc cho một nhà máy, và là mặc định. Một ngôi nhà là nơi duy nhất nó bị đảo ngược: xem [Hồ sơ gia đình](#hồ-sơ-gia-đình).
+
+## Hồ sơ gia đình
+
+Một bản cài đặt gia đình (`profile: home` trong chart, `HOTLOOP_PROFILE=home`) không theo quy tắc ở trên. Nó chấp nhận mọi thiết bị tìm thấy và kích hoạt mọi điểm nhận lệnh, kể cả khóa và cửa, và bật việc ghi (`HOTLOOP_ALLOW_WRITES` mặc định là true ở đó; một triển khai ghi false thì giữ false).
+
+Lý do. Quy tắc đúng ở nơi một người trong nhà máy biết điểm nào của thiết bị làm di chuyển thép. Trong một ngôi nhà, người cắm đèn là người đã nhấp chấp nhận và kích hoạt, cho từng điểm của từng thiết bị, và một chủ nhà phải tìm một màn hình trước khi "tắt đèn" hoạt động thì chưa được trao một ngôi nhà. Quyết định của Patrick, 2026-12-12: một bản cài đặt gia đình điều khiển mọi thiết bị nó tìm thấy.
+
+Chính xác nó làm gì:
+
+- Mọi thiết bị được phát hiện đã trở thành thiết bị (một nguồn có `autoCreate`, như broker nhúng) đều được chấp nhận, với tư cách tác nhân `home profile`, trong vòng vài giây sau thông báo đầu tiên.
+- Mọi điểm của một thành phần có chủ đề lệnh được kích hoạt, bằng chính lệnh gọi kho mà trình soạn thẻ thực hiện, và thực thể điều khiển của nó xuất hiện. Một cảm biến không có chủ đề lệnh thì không có gì để kích hoạt và vẫn chỉ đọc.
+- Mỗi thẻ chỉ được kích hoạt một lần. Một điểm mà người dùng tắt thì vẫn tắt, và một thiết bị mà người dùng tự chấp nhận thì để cho họ tự quản.
+- Mỗi hành động này là một dòng kiểm toán trên thiết bị, "home profile armed N point(s)", và bản thân các lần ghi đi qua cùng cổng ghi, với cùng kiểm tra phạm vi và cùng kiểm toán như mọi lần ghi khác.
+
+Điều không thay đổi: một nhà máy, một hộp Edge và mọi bản cài đặt không có hồ sơ này vẫn giữ quy tắc ở trên và `safety.allowWrites: false`. Những gì một người được phép ra lệnh vẫn do các vai trò của HotLoop quyết định: một đứa trẻ vẫn không thể mở khóa cửa, vì vai trò chỉ có `light`, `fan` và `switch` và không gì khác ([Xác thực và người dùng](/vi/iot/authentication/)). Hồ sơ kích hoạt các điểm; vai trò của người đó quyết định ai được dùng chúng.
+
 ## Những gì dùng định dạng này
 
 Định dạng này là loại có topic như `homeassistant/sensor/kitchen/power/config`. Nó mang tên của dự án đã định nghĩa nó; HotLoop dùng nó vì các nhà xuất bản dùng, và đó là toàn bộ mối quan hệ.

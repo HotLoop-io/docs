@@ -16,6 +16,44 @@ itself is a device telling you what it is. That's useful. It is not a device
 earning the right to flip a relay on your plant, and HotLoop doesn't pretend it
 is.
 
+That is the rule for a plant, and it is the default. A house is the one place
+it is turned around: see [The home profile](#the-home-profile).
+
+## The home profile
+
+A house install (`profile: home` in the chart, `HOTLOOP_PROFILE=home`) does not
+follow the rule above. It accepts every device it finds and arms every point
+that takes a command, locks and doors included, and it turns writes on
+(`HOTLOOP_ALLOW_WRITES` defaults to true there; a deployment that says false
+keeps false).
+
+Why. The rule is right where somebody at a plant knows which of a device's points
+moves steel. In a house the person who plugs in the light is the person who would
+have clicked accept and arm on it, for every point of every device, and a
+homeowner who has to find a screen before "turn off the light" works has not been
+given a home. Patrick's call, 2026-12-12: a home install controls every device it
+finds.
+
+What it does, exactly:
+
+- Every discovered device that has been made into a device (a source with
+  `autoCreate`, which the embedded broker is) is accepted, as the actor
+  `home profile`, within a few seconds of its first announcement.
+- Every point of a component that has a command topic is armed, by the same
+  store call the tag editor makes, and its control entity appears. A sensor with
+  no command topic has nothing to arm and stays read-only.
+- Each tag is armed once. A point a person turns off stays off, and a device a
+  person accepted themselves is left to them.
+- Every one of these is an audit line against the device, "home profile armed N
+  point(s)", and the writes themselves go through the same write gate, with the
+  same range checks and the same audit, as any other.
+
+What does not change: a plant, an Edge box and every install without the profile
+keep the rule above and `safety.allowWrites: false`. What a person may command is
+still HotLoop's roles: a kid still cannot unlock the door, because the role holds
+`light`, `fan` and `switch` and nothing else ([Authentication and users](/iot/authentication/)). The profile
+arms the points; the person's role decides who may use them.
+
 ## What speaks it
 
 The format is the one with topics like `homeassistant/sensor/kitchen/power/config`.
