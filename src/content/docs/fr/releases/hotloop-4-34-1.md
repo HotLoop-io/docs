@@ -1,0 +1,8 @@
+---
+title: "Notes de version: HotLoop core 4.34.1"
+description: "Ce qu'apporte HotLoop core 4.34.1, ce qui change à la mise à jour et ce qu'il faut lire avant de toucher une usine en production."
+sidebar:
+  label: "4.34.1"
+---
+
+La 4.34.1 est la version multi-architecture de la 4.34.0 : le même code, compilé pour arm64 (et arm/v7 pour Edge, IoT et le Relay) en plus d'amd64. Tout ce qui est dans la 4.34.0 y figure. Lisez la [4.34.0](/releases/hotloop-4-34-0/) pour savoir ce qui a changé.
