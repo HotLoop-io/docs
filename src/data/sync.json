@@ -14,14 +14,14 @@
     },
     "flow": {
       "slug": "HotLoop-io/hotloop-flow",
-      "ref": "v2.22.1",
-      "sha": "96d46afec72d4e5034f4577a08d50a70e3a08996",
+      "ref": "v2.23.1",
+      "sha": "3dd177681d5c207129123c2fcab9d2cd2e11f7bf",
       "release": {
-        "tag": "v2.22.1",
-        "version": "2.22.1",
+        "tag": "v2.23.1",
+        "version": "2.23.1",
         "prerelease": false,
-        "publishedAt": "2026-12-29T04:44:11Z",
-        "sha": "3085b1539872b9ac694e61aa78b4eff239d3489c"
+        "publishedAt": "2026-12-30T00:25:12Z",
+        "sha": "3dd177681d5c207129123c2fcab9d2cd2e11f7bf"
       }
     },
     "cascade": {

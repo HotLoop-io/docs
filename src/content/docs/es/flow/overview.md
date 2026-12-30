@@ -33,7 +33,7 @@ Lo que eso significa en una mala noche:
 
 También ejecuta sus flujos existentes sin cambios. Eso está [más abajo](/es/flow/migrating-from-node-red/), porque es una función, no el objetivo.
 
-La versión actual es `2.22.1`. La imagen es `ghcr.io/hotloop-io/hotloop-flow:2.22.1` para amd64 y arm64, el repositorio de Helm es `https://hotloop.io/hotloop-flow/`, y [Desplegar Flow](/es/flow/deploying/) trata de Kubernetes, Podman y Quadlet. Tiene 117 tipos de nodo para mensajes y 39 para diagramas de FlowLab. El uso doméstico es gratuito, igual que el de escuelas, organizaciones sin ánimo de lucro y administraciones, y el uso a través de EmberNet, una plataforma asociada, uso empresarial incluido, es ilimitado, bajo el HotLoop Source License Agreement.
+La versión actual es `2.23.1`. La imagen es `ghcr.io/hotloop-io/hotloop-flow:2.23.1` para amd64 y arm64, el repositorio de Helm es `https://hotloop.io/hotloop-flow/`, y [Desplegar Flow](/es/flow/deploying/) trata de Kubernetes, Podman y Quadlet. Tiene 117 tipos de nodo para mensajes y 39 para diagramas de FlowLab. El uso doméstico es gratuito, igual que el de escuelas, organizaciones sin ánimo de lucro y administraciones, y el uso a través de EmberNet, una plataforma asociada, uso empresarial incluido, es ilimitado, bajo el HotLoop Source License Agreement.
 
 ## Las cifras
 
