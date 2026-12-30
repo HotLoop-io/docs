@@ -14,14 +14,14 @@
     },
     "flow": {
       "slug": "HotLoop-io/hotloop-flow",
-      "ref": "v2.23.1",
-      "sha": "3dd177681d5c207129123c2fcab9d2cd2e11f7bf",
+      "ref": "v2.23.2",
+      "sha": "754f03f3a25e39129135044cbe99d8b9d057a71d",
       "release": {
-        "tag": "v2.23.1",
-        "version": "2.23.1",
+        "tag": "v2.23.2",
+        "version": "2.23.2",
         "prerelease": false,
-        "publishedAt": "2026-12-30T00:25:12Z",
-        "sha": "3dd177681d5c207129123c2fcab9d2cd2e11f7bf"
+        "publishedAt": "2026-12-30T02:34:36Z",
+        "sha": "754f03f3a25e39129135044cbe99d8b9d057a71d"
       }
     },
     "cascade": {
@@ -2357,6 +2357,17 @@
       "status": "released",
       "repo": "flow",
       "source": "docs/releases/2.23.1.md",
+      "release": true
+    },
+    {
+      "slug": "releases/flow-2-23-2",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.23.2 release notes",
+      "label": "2.23.2",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.23.2.md",
       "release": true
     },
     {
