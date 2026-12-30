@@ -33,7 +33,7 @@ Node-RED가 마구 늘어나는 것이 비용이 되고 있습니다. HotLoop은
 
 기존 플로도 그대로 실행합니다. 이것은 핵심이 아니라 기능이므로 [아래](/ko/flow/migrating-from-node-red/)에서 다룹니다.
 
-현재 릴리스는 `2.23.1`입니다. 이미지는 amd64와 arm64용 `ghcr.io/hotloop-io/hotloop-flow:2.23.1`이고, Helm 저장소는 `https://hotloop.io/hotloop-flow/`이며, [Flow 배포](/ko/flow/deploying/)에 Kubernetes, Podman, Quadlet이 있습니다. 메시지용 노드 타입 117개와 FlowLab 다이어그램용 39개를 갖추고 있습니다. 가정에서의 사용은 무료이고, 학교, 비영리 단체, 정부의 사용도 무료이며, 파트너 플랫폼인 EmberNet을 통한 사용은 기업 사용을 포함해 제한이 없습니다. HotLoop Source License Agreement에 따릅니다.
+현재 릴리스는 `2.23.2`입니다. 이미지는 amd64와 arm64용 `ghcr.io/hotloop-io/hotloop-flow:2.23.2`이고, Helm 저장소는 `https://hotloop.io/hotloop-flow/`이며, [Flow 배포](/ko/flow/deploying/)에 Kubernetes, Podman, Quadlet이 있습니다. 메시지용 노드 타입 117개와 FlowLab 다이어그램용 39개를 갖추고 있습니다. 가정에서의 사용은 무료이고, 학교, 비영리 단체, 정부의 사용도 무료이며, 파트너 플랫폼인 EmberNet을 통한 사용은 기업 사용을 포함해 제한이 없습니다. HotLoop Source License Agreement에 따릅니다.
 
 ## 수치
 

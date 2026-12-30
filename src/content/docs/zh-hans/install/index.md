@@ -25,7 +25,7 @@ editUrl: false
 | [HotLoop Edge](/zh-hans/edge/overview/) | 4.33.1 | 支持 | 支持 | [安装 Edge](/zh-hans/edge/install/) |
 | [HotLoop Gateway](/zh-hans/gateway/overview/) | 4.33.1 | 支持 | 支持 | [安装 Gateway](/zh-hans/gateway/install/) |
 | [HotLoop Relay](/zh-hans/relay/overview/) | 4.33.1 | 支持 | 支持 | [安装 Relay](/zh-hans/relay/install/) |
-| [HotLoop Flow](/zh-hans/flow/overview/) | 2.22.1 | 支持 | 支持 | [安装 Flow](/zh-hans/flow/install/) |
+| [HotLoop Flow](/zh-hans/flow/overview/) | 2.23.2 | 支持 | 支持 | [安装 Flow](/zh-hans/flow/install/) |
 | [HotLoop Cascade](/zh-hans/cascade/overview/) | 1.9.5 | 支持，无需登录 | 支持，无需登录, 参见 [用 Podman Quadlet 运行 Cascade](/zh-hans/cascade/quadlet/) | [运行 Cascade](/zh-hans/cascade/running/) |
 | [HotLoop for CODESYS](/zh-hans/codesys/overview/) | 0.3.15 | 支持，或通过 EmberCORE App Store | 不支持 | [安装 HotLoop for CODESYS](/zh-hans/codesys/install/) |
 | [HotLoop Transmitter](/zh-hans/transmitter/overview/) | 1.3.0 | 不支持，它是 CODESYS 库 | 不支持，它是 CODESYS 库 | [安装 Transmitter](/zh-hans/transmitter/install/) |

@@ -25,7 +25,7 @@ Ein HotLoop-Produkt läuft auf zwei Arten richtig: mit Helm auf k3s oder jedem K
 | [HotLoop Edge](/de/edge/overview/) | 4.33.1 | Ja | Ja | [Edge installieren](/de/edge/install/) |
 | [HotLoop Gateway](/de/gateway/overview/) | 4.33.1 | Ja | Ja | [Das Gateway installieren](/de/gateway/install/) |
 | [HotLoop Relay](/de/relay/overview/) | 4.33.1 | Ja | Ja | [Das Relay installieren](/de/relay/install/) |
-| [HotLoop Flow](/de/flow/overview/) | 2.22.1 | Ja | Ja | [Flow installieren](/de/flow/install/) |
+| [HotLoop Flow](/de/flow/overview/) | 2.23.2 | Ja | Ja | [Flow installieren](/de/flow/install/) |
 | [HotLoop Cascade](/de/cascade/overview/) | 1.9.5 | Ja, ohne Login | Ja, ohne Login, siehe [Cascade mit Podman Quadlet](/de/cascade/quadlet/) | [Cascade betreiben](/de/cascade/running/) |
 | [HotLoop for CODESYS](/de/codesys/overview/) | 0.3.15 | Ja, oder der EmberCORE App Store | Nein | [HotLoop for CODESYS installieren](/de/codesys/install/) |
 | [HotLoop Transmitter](/de/transmitter/overview/) | 1.3.0 | Nein, es ist eine CODESYS-Bibliothek | Nein, es ist eine CODESYS-Bibliothek | [Transmitter installieren](/de/transmitter/install/) |

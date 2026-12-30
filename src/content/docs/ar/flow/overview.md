@@ -33,7 +33,7 @@ HotLoop Flow محرك تدفقات مرئي للمصنع، مكتوب بلغة G
 
 وهو يشغّل تدفقاتك الحالية دون تغيير أيضًا. وهذا [أدناه](/ar/flow/migrating-from-node-red/)، لأنه ميزة وليس الغاية.
 
-الإصدار الحالي هو `2.23.1`. الصورة هي `ghcr.io/hotloop-io/hotloop-flow:2.23.1` لمعماريتي amd64 وarm64، ومستودع Helm هو `https://hotloop.io/hotloop-flow/`، ويتناول [نشر Flow](/ar/flow/deploying/) كلًّا من Kubernetes وPodman وQuadlet. فيه 117 نوعًا من العقد للرسائل و39 لمخططات FlowLab. الاستخدام المنزلي مجاني، وكذلك استخدام المدارس والمنظمات غير الربحية والجهات الحكومية، والاستخدام عبر EmberNet، وهي منصة شريكة، بما فيه الاستخدام التجاري، غير مقيّد، بموجب HotLoop Source License Agreement.
+الإصدار الحالي هو `2.23.2`. الصورة هي `ghcr.io/hotloop-io/hotloop-flow:2.23.2` لمعماريتي amd64 وarm64، ومستودع Helm هو `https://hotloop.io/hotloop-flow/`، ويتناول [نشر Flow](/ar/flow/deploying/) كلًّا من Kubernetes وPodman وQuadlet. فيه 117 نوعًا من العقد للرسائل و39 لمخططات FlowLab. الاستخدام المنزلي مجاني، وكذلك استخدام المدارس والمنظمات غير الربحية والجهات الحكومية، والاستخدام عبر EmberNet، وهي منصة شريكة، بما فيه الاستخدام التجاري، غير مقيّد، بموجب HotLoop Source License Agreement.
 
 ## الأرقام
 
