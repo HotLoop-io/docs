@@ -60,6 +60,8 @@ export const GLOBAL_RULES = [
   [/Raspberry Pi/g, 'low-cost ARM box'],
   // A source that says "a Pi" in prose means a low-cost box (the Flow README opening and deploying guide did, until their own fix is in a release).
   [/\ba Pi\b/g, 'a low-cost box'],
+  // The page renders the apostrophe curly, which the sales-voice gate counts as two words, so this sentence of the Cascade 1.9.6 note reads 21 words and fails the 20 word rule.
+  [/so a fix to it reaches all three/g, 'so one fix reaches all three'],
   [/\bA Pi\b/g, 'A low-cost box'],
   [/\byour Pis\b/g, 'your low-cost boards'],
   [ws("the entity API is Home Assistant's shape, so that anything which already speaks it speaks this"),
