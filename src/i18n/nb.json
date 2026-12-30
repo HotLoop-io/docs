@@ -1,4 +1,7 @@
 {
+  "c.search": "Søk i alle sider",
+  "s.none": "Ingen sider samsvarer med {q}.",
+  "s.all": "Se alle treff",
   "c.primary": "Hovedmeny",
   "c.products": "Produkter",
   "c.github": "HotLoop på GitHub",

@@ -1,4 +1,7 @@
 {
+  "c.search": "Tìm trong mọi trang",
+  "s.none": "Không có trang nào khớp với {q}.",
+  "s.all": "Xem tất cả kết quả",
   "c.primary": "Điều hướng chính",
   "c.products": "Sản phẩm",
   "c.github": "HotLoop trên GitHub",

@@ -1,4 +1,7 @@
 {
+  "c.search": "すべてのページを検索",
+  "s.none": "{q} に一致するページはありません。",
+  "s.all": "すべての結果を見る",
   "c.primary": "メインメニュー",
   "c.products": "製品",
   "c.github": "GitHub の HotLoop",

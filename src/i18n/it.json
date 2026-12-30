@@ -1,4 +1,7 @@
 {
+  "c.search": "Cerca in tutte le pagine",
+  "s.none": "Nessuna pagina corrisponde a {q}.",
+  "s.all": "Vedi tutti i risultati",
   "c.primary": "Principale",
   "c.products": "Prodotti",
   "c.github": "HotLoop su GitHub",
