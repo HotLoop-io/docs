@@ -2338,6 +2338,28 @@
       "release": true
     },
     {
+      "slug": "releases/flow-2-23-0",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.23.0 release notes",
+      "label": "2.23.0",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.23.0.md",
+      "release": true
+    },
+    {
+      "slug": "releases/flow-2-23-1",
+      "product": "releases",
+      "group": "HotLoop Flow",
+      "title": "HotLoop Flow 2.23.1 release notes",
+      "label": "2.23.1",
+      "status": "released",
+      "repo": "flow",
+      "source": "docs/releases/2.23.1.md",
+      "release": true
+    },
+    {
       "slug": "releases/flow-2-3-0",
       "product": "releases",
       "group": "HotLoop Flow",
