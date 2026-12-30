@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop Flow 2.22.1 が現行版です。`ghcr.io/hotloop-io/hotloop-flow:2.22.1` として提供され、amd64 と arm64 向けのイメージ(amd64 のイメージは 2.8.0 で Podman の表示で 45.64 MB でした)に加えて、Helm チャートと、ご自身でビルドできるソースがあります。2.9.0、2.9.1、2.10.0、2.11.0、2.12.0、2.13.0、2.14.0、2.15.0、2.16.0、2.16.2、2.16.3、2.16.4、2.16.5、2.16.6、2.18.7、2.19.0、2.20.0、2.22.0 は amd64 のみで、2.10.2、2.11.1、2.12.1、2.13.1、2.14.1、2.15.1、2.16.1、2.18.8、2.19.1、2.20.1、2.22.1 は amd64 と arm64 向けにビルドされます(2.10.1 にはチャートがあってイメージがないため、固定しないでください)。そのため、2.13.1 にとどまっていたボードや arm64 のマシンは 2.22.1 に移れます。イメージは distroless で、非 root ユーザーとして動き、中にシェルがないため、ご自身にとっても、そこにいるべきでない誰かにとっても、入り込む先がありません。このページには Docker や Compose の手順はありません。1台なら Podman、サービスにするなら Quadlet、クラスタなら Helm です。
+HotLoop Flow 2.23.1 が現行版です。`ghcr.io/hotloop-io/hotloop-flow:2.23.1` として提供され、amd64 と arm64 向けのイメージ(amd64 のイメージは 2.8.0 で Podman の表示で 45.64 MB でした)に加えて、Helm チャートと、ご自身でビルドできるソースがあります。2.9.0、2.9.1、2.10.0、2.11.0、2.12.0、2.13.0、2.14.0、2.15.0、2.16.0、2.16.2、2.16.3、2.16.4、2.16.5、2.16.6、2.18.7、2.19.0、2.20.0、2.22.0 は amd64 のみで、2.10.2、2.11.1、2.12.1、2.13.1、2.14.1、2.15.1、2.16.1、2.18.8、2.19.1、2.20.1、2.23.1 は amd64 と arm64 向けにビルドされます(2.10.1 にはチャートがあってイメージがないため、固定しないでください)。そのため、2.13.1 にとどまっていたボードや arm64 のマシンは 2.23.1 に移れます。イメージは distroless で、非 root ユーザーとして動き、中にシェルがないため、ご自身にとっても、そこにいるべきでない誰かにとっても、入り込む先がありません。このページには Docker や Compose の手順はありません。1台なら Podman、サービスにするなら Quadlet、クラスタなら Helm です。
 
 Flow はロックされた状態で起動します。フローはコマンドを実行できるので、管理者アカウントがなければ起動を拒否します。また、フローとともに保存されるすべてのブローカーとデータベースのパスワードを暗号化する認証情報のシークレットがなくても、起動を拒否します。以下のどの手順でも、この2つを設定します。
 
@@ -18,7 +18,7 @@ Flow はロックされた状態で起動します。フローはコマンドを
 まずパスワードのハッシュを作ります。イメージにはシェルがないので、ハッシュ化はバイナリ自身のサブコマンドで行い、8文字未満は拒否します。
 
 ```bash
-podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.22.1 hash-password -password 'something-long'
+podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.23.1 hash-password -password 'something-long'
 ```
 
 次に認証情報のシークレットを作り、1年後にも見つかる場所に保存します。
@@ -34,7 +34,7 @@ podman run -d --name hotloop-flow -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
   -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH='<the hash>' \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET='<the secret>' \
-  ghcr.io/hotloop-io/hotloop-flow:2.22.1
+  ghcr.io/hotloop-io/hotloop-flow:2.23.1
 ```
 
 `http://localhost:1880/` を開き、`admin` でサインインします。`/health` はプロセスが立ち上がるとバージョンを返し、`/ready` はランタイムが実際に起動したかどうかを返します。
@@ -64,7 +64,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=ghcr.io/hotloop-io/hotloop-flow:2.22.1
+Image=ghcr.io/hotloop-io/hotloop-flow:2.23.1
 ContainerName=hotloop-flow
 PublishPort=1880:1880
 Volume=hotloop-flow-data:/data
