@@ -3,12 +3,13 @@ title: "リリースノート"
 description: "HotLoop core、Flow、Cascade、HotLoop for CODESYS、Transmitterの各リリースの内容と、次のリリースで提供されるものを、新しい順に並べています。"
 ---
 
-リリースごとに、公開した日に書いた専用のページがあります。「次のリリースで提供」と記されたノートはまだ出ていないリリースの説明なので、その内容はインストール済みのものには入っていません。最新のHotLoop coreのリリースは4.34.1、最新のFlowのリリースは2.23.2、最新のCascadeのリリースは1.9.7です。
+リリースごとに、公開した日に書いた専用のページがあります。「次のリリースで提供」と記されたノートはまだ出ていないリリースの説明なので、その内容はインストール済みのものには入っていません。最新のHotLoop coreのリリースは4.34.2、最新のFlowのリリースは2.23.2、最新のCascadeのリリースは1.9.7です。
 
 ## HotLoop core
 
 IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされるので、[1つのリリースノート](/ja/releases/core/)を共有します。
 
+- [core 4.34.2 リリースノート](/ja/releases/hotloop-4-34-2/)
 - [core 4.34.1 リリースノート](/ja/releases/hotloop-4-34-1/)
 - [core 4.34.0 リリースノート](/ja/releases/hotloop-4-34-0/)
 - [core 4.33.1 リリースノート](/ja/releases/hotloop-4-33-1/)

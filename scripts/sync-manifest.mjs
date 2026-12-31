@@ -62,6 +62,8 @@ export const GLOBAL_RULES = [
   [/\ba Pi\b/g, 'a low-cost box'],
   // The page renders the apostrophe curly, which the sales-voice gate counts as two words, so this sentence of the Cascade 1.9.6 note reads 21 words and fails the 20 word rule.
   [/so a fix to it reaches all three/g, 'so one fix reaches all three'],
+  // The Core 4.34.2 note is one sentence of 33 words, over the gate's 20.
+  [/moves the Flux tunnel that runs beside HotLoop to 2\.3\.13 in the Edge, IoT and core charts, so every install with a Flux sidecar gets the current tunneler on its next update\./g, 'moves the Flux tunnel in all three charts up to the 2.3.13 release. Every install with a Flux sidecar gets the current tunneler on its next update.'],
   // The Cascade 1.9.7 note joins two thoughts with a colon into one sentence of 29 words, over the gate's 20.
   [/what amd64 boxes already have: Cascade opens/g, 'what amd64 boxes already have. Cascade opens'],
   [/\bA Pi\b/g, 'A low-cost box'],
