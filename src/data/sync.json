@@ -2831,6 +2831,17 @@
       "repo": "cascade",
       "source": "docs/release-notes/1.9.6.md",
       "release": true
+    },
+    {
+      "slug": "releases/cascade-1-9-7",
+      "product": "releases",
+      "group": "HotLoop Cascade",
+      "title": "HotLoop Cascade 1.9.7 release notes",
+      "label": "1.9.7",
+      "status": "released",
+      "repo": "cascade",
+      "source": "docs/release-notes/1.9.7.md",
+      "release": true
     }
   ],
   "pinned": [
