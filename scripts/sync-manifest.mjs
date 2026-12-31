@@ -64,6 +64,8 @@ export const GLOBAL_RULES = [
   [/so a fix to it reaches all three/g, 'so one fix reaches all three'],
   // The Core 4.34.2 note is one sentence of 33 words, over the gate's 20.
   [/moves the Flux tunnel that runs beside HotLoop to 2\.3\.13 in the Edge, IoT and core charts, so every install with a Flux sidecar gets the current tunneler on its next update\./g, 'moves the Flux tunnel in all three charts up to the 2.3.13 release. Every install with a Flux sidecar gets the current tunneler on its next update.'],
+  // The Core 4.34.3 note opens on engineering words ("multi-arch build") and runs 29 words in one sentence, over the gate's 20.
+  [/4\.34\.3 is the multi-arch build of 4\.34\.2: the same code, built for arm64 \(and arm\/v7 for Edge, IoT and the Relay\) as well as amd64\./g, '4.34.3 puts every Arm box on the same code as your x86 boxes. Gateway, Edge, IoT and Relay run on 64-bit Arm. Edge, IoT and Relay also run on 32-bit Arm.'],
   // The Cascade 1.9.7 note joins two thoughts with a colon into one sentence of 29 words, over the gate's 20.
   [/what amd64 boxes already have: Cascade opens/g, 'what amd64 boxes already have. Cascade opens'],
   [/\bA Pi\b/g, 'A low-cost box'],
