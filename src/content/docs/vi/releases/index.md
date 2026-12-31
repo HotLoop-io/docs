@@ -3,7 +3,7 @@ title: "Ghi chú phát hành"
 description: "Mỗi bản phát hành của HotLoop core, Flow, Cascade, HotLoop for CODESYS và Transmitter đã mang gì, và bản kế tiếp sẽ mang gì, bản mới nhất đứng đầu."
 ---
 
-Mỗi bản phát hành có trang riêng, viết vào ngày nó ra. Một ghi chú đánh dấu "sẽ có trong bản phát hành tiếp theo" mô tả một bản chưa ra, nên không có gì trong đó nằm trong những gì bạn đã cài. Bản phát hành HotLoop core mới nhất là 4.34.1, bản Flow mới nhất là 2.23.2 và bản Cascade mới nhất là 1.9.6.
+Mỗi bản phát hành có trang riêng, viết vào ngày nó ra. Một ghi chú đánh dấu "sẽ có trong bản phát hành tiếp theo" mô tả một bản chưa ra, nên không có gì trong đó nằm trong những gì bạn đã cài. Bản phát hành HotLoop core mới nhất là 4.34.1, bản Flow mới nhất là 2.23.2 và bản Cascade mới nhất là 1.9.7.
 
 ## HotLoop core
 
@@ -138,6 +138,7 @@ IoT, Edge, Gateway và Relay phát hành cùng nhau từ một tag, nên dùng c
 
 ## HotLoop Cascade
 
+- [Ghi chú phát hành: HotLoop Cascade 1.9.7](/vi/releases/cascade-1-9-7/)
 - [Ghi chú phát hành: HotLoop Cascade 1.9.6](/vi/releases/cascade-1-9-6/)
 - [Ghi chú phát hành: HotLoop Cascade 1.9.5](/vi/releases/cascade-1-9-5/)
 - [Ghi chú phát hành: HotLoop Cascade 1.9.4](/vi/releases/cascade-1-9-4/)
