@@ -1931,6 +1931,17 @@
       "release": true
     },
     {
+      "slug": "releases/hotloop-4-34-3",
+      "product": "releases",
+      "group": "HotLoop core",
+      "title": "HotLoop core 4.34.3 release notes",
+      "label": "4.34.3",
+      "status": "released",
+      "repo": "hotloop",
+      "source": "docs/releases/4.34.3.md",
+      "release": true
+    },
+    {
       "slug": "releases/flow-2-1-0",
       "product": "releases",
       "group": "HotLoop Flow",
