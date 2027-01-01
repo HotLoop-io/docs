@@ -3,10 +3,6 @@ title: "HotLoop Flow、視覚的なフローエンジン"
 description: "現場向けのビジュアルなフローエンジンを Go のバイナリ1つで提供します。すべてのキューに上限があり、デプロイはレビューでき、既存の Node-RED フローもそのまま読み込めます。"
 ---
 
-:::note[今後の内容も扱っています]
-このページは、最新リリースの HotLoop Flow 2.18.5 より新しい内容も一部扱っています。その一部は、お使いのバージョンに入っていないことがあります。[リリースノート](/ja/releases/)で何が変わったかを確認できます。
-:::
-
 **現場を配線する。コードのようにレビューする。**
 
 HotLoop Flow は、Go で書かれた現場向けのビジュアルなフローエンジンです。センサー、ブローカー、PLC、データベースをキャンバス上で配線すると、ボードに収まるほど小さい静的バイナリ1つがその配線を実行します。センサーが読み取り側より速く話し始めても、スケジューラは崩れません。
@@ -37,7 +33,7 @@ LabVIEW の仕事を現場でやりたい。HotLoop は LabVIEW と互換で、�
 
 既存のフローもそのまま実行できます。これは要点ではなく機能のひとつなので、[後ほど](/ja/flow/migrating-from-node-red/)説明します。
 
-現在のリリースは `2.18.5` です。イメージは amd64 と arm64 向けの `ghcr.io/hotloop-io/hotloop-flow:2.18.5`、Helm リポジトリは `https://hotloop.io/hotloop-flow/` で、[Flow のデプロイ](/ja/flow/deploying/)に Kubernetes、Podman、Quadlet があります。メッセージ用のノードタイプが 117、FlowLab ダイアグラム用が 39 あります。家庭での利用は無料で、学校、非営利団体、政府の利用も無料です。パートナープラットフォームである EmberNet 経由の利用は、事業利用を含めて制限がなく、HotLoop Source License Agreement に従います。
+現在のリリースは `2.23.2` です。イメージは amd64 と arm64 向けの `ghcr.io/hotloop-io/hotloop-flow:2.23.2`、Helm リポジトリは `https://hotloop.io/hotloop-flow/` で、[Flow のデプロイ](/ja/flow/deploying/)に Kubernetes、Podman、Quadlet があります。メッセージ用のノードタイプが 117、FlowLab ダイアグラム用が 39 あります。家庭での利用は無料で、学校、非営利団体、政府の利用も無料です。パートナープラットフォームである EmberNet 経由の利用は、事業利用を含めて制限がなく、HotLoop Source License Agreement に従います。
 
 ## 数値
 
@@ -72,6 +68,6 @@ LabVIEW の仕事を現場でやりたい。HotLoop は LabVIEW と互換で、�
 
 負荷がかかり続けるマシンでは、最後の行が正直な数値です。ボードは1分足らずでソフトな温度上限に達し、約2分からスロットリングが入り、その後は 83 ~ 86 C、クロック 1.5 ~ 1.7 GHz のままでした。ボードでの実行の全体は[ベンチマークのページ](/ja/flow/benchmarks/#低価格の-arm64-ボードでの結果)にあります。
 
-測定方法と注意点は[ベンチマークのページ](/ja/flow/benchmarks/)にあります。
+測定方法と測定した限界は[ベンチマークのページ](/ja/flow/benchmarks/)にあります。
 
 工場でお使いになりますか。ライセンスと連絡方法は[企業で HotLoop を使う](/ja/business/)にあります。

@@ -133,7 +133,7 @@ durable 的 `dia-mqtt-out` 在代理应答时直接发给代理。不应答时�
 
 `dia-daq-read` 通过 NI 自己的开放 gRPC Device Server，读取 NI 硬件（如 CompactDAQ 机箱）上的任务。Flow 通过网络与该服务器通信，所以硬件可以在与 Flow 不同的机器上，Flow 不需要 NI 驱动，也不需要自带的厂商库。它仍然是一个静态二进制文件。
 
-**在连接硬件的机器上**，安装 NI 的 DAQmx 驱动和 NI 的 gRPC Device Server（https://github.com/ni/grpc-device，MIT 许可证）。在配置文件另有规定之前，服务器只在那台机器上监听（`localhost`，端口 31763）。要从另一台机器上的 Flow 访问它，把它的 `server_config.json` 里的 `address` 设为 `[::]` 或您想要的接口，并设置 `server_cert`、`server_key`，双向 TLS 还要设置 `root_cert`，文件放在配置旁边的 `certs` 文件夹里，以此开启 TLS。您所运行版本的详细说明在 NI 的 README 中。不要让服务器默认的、不受保护的端口在工厂网络上开放：任何能连上它的人都能操作硬件。
+**在连接硬件的机器上**，安装 NI 的 DAQmx 驱动和 NI 的 gRPC Device Server（[github.com/ni/grpc-device](https://github.com/ni/grpc-device)，MIT 许可证）。在配置文件另有规定之前，服务器只在那台机器上监听（`localhost`，端口 31763）。要从另一台机器上的 Flow 访问它，把它的 `server_config.json` 里的 `address` 设为 `[::]` 或您想要的接口，并设置 `server_cert`、`server_key`，双向 TLS 还要设置 `root_cert`，文件放在配置旁边的 `certs` 文件夹里，以此开启 TLS。您所运行版本的详细说明在 NI 的 README 中。不要让服务器默认的、不受保护的端口在工厂网络上开放：任何能连上它的人都能操作硬件。
 
 **在节点中**，设置：
 

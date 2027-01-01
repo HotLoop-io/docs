@@ -3,6 +3,20 @@ title: "Referencia de Relay"
 description: "El nodo Sparkplug B sin interfaz que consulta y reenvía: qué hace, cada ajuste, la cola en disco, la configuración de flota y cómo se despliega."
 ---
 
+Edge Relay ahora es Relay. El producto es HotLoop Relay. HotLoop Edge es otro producto y no cambia.
+
+Una instalación que ya está en marcha sigue funcionando. Estos identificadores anteriores siguen haciendo lo que hacían:
+
+| <span class="sr-only">Detalles</span> | Ahora | Sigue funcionando |
+|---|---|---|
+| Imagen | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` es la misma imagen, incluido `:stable` |
+| Chart de Helm | `hotloop-relay` | `hotloop-edge-relay` se sigue publicando. Actualice una release existente con ese chart para que el selector del pod no cambie. Una instalación nueva usa `hotloop-relay` |
+| Binario en la imagen | `/relay` | `/edge-relay` es el mismo archivo |
+| Entorno | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | `HOTLOOP_EDGE_RELAY_*` se lee cuando el nombre nuevo no está definido. El nombre nuevo prevalece cuando ambos están definidos |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container` sigue instalando `edge-relay.service` y conserva el volumen `edge-relay-data`. No instale ambas unidades |
+| App Store | tarjeta "HotLoop Relay", chart `hotloop-relay`, etiqueta `HotLoop-Relay` | el chart `hotloop-edge-relay` sigue actualizando una app instalada con ese nombre. El título de su tarjeta es HotLoop Relay. Su etiqueta sigue siendo `HotLoop-Edge-Relay` para que la tienda encuentre el icono |
+| Tópico de configuración | `hotloop/edge-relay-config/<group>/<node>` | sin cambios. Un Gateway y un relay ya desplegados hablan este tópico |
+
 El Relay, desde la 4.6.0, es un segundo binario y funciona por sí solo: un nodo edge Sparkplug B que consulta y reenvía, sin base de datos, sin interfaz web, sin autenticación y sin ruta de escritura. Está hecho para correr en una placa o en un PC industrial pequeño en el borde, reenviando todo lo que lee a un Gateway completo que corre en otro sitio con una base de datos real, por el mismo publicador Sparkplug B que añadió la 4.5.0.
 
 La propia nota de la 4.5.0 lo decía: la publicación en el borde existía como una función que se podía activar dentro del proceso del Gateway completo, "todavía no la edición independiente y más ligera del Relay". Esta es esa edición.
@@ -11,7 +25,7 @@ La propia nota de la 4.5.0 lo decía: la publicación en el borde existía como 
 
 **No es un Gateway más pequeño con menos opciones.** Es un binario distinto con un conjunto de dependencias mucho menor. No lleva base de datos, interfaz web, autenticación, servidor ni cliente MCP, motor de automatización ni registro de entidades.
 
-**No puede servir una interfaz, aceptar una escritura ni responder a una llamada de herramienta MCP.** Las tres necesitan algo que este binario no tiene a propósito: una identidad autenticada a la que atribuir la acción. Un edge relay no decide nada y no confirma nada a una persona; lee y reenvía.
+**No puede servir una interfaz, aceptar una escritura ni responder a una llamada de herramienta MCP.** Las tres necesitan algo que este binario no tiene a propósito: una identidad autenticada a la que atribuir la acción. Un relay no decide nada y no confirma nada a una persona; lee y reenvía.
 
 **No se configura con una base de datos y no tiene API de configuración propia.** Los dispositivos y las etiquetas vienen de un archivo JSON local que se lee al arrancar, o de un archivo que el Gateway envía por el broker y que se aplica en vivo (vea [Envío de configuración](#envío-de-configuración-480)). Nada escucha en el relay una configuración nueva: la única entrada es la conexión al broker que ya abre hacia fuera.
 
@@ -49,7 +63,7 @@ Todo lo que sigue a una consulta, el controlador, el bus de etiquetas, el public
 
 Una etiqueta admite todo lo que admiten las del Gateway, `noData` incluido: una lista de valores crudos que significan "sin medición" (el 0x8005 de un registrador), cada uno con su motivo, de modo que un canal muerto aparece como erróneo en el relay y en el flujo Sparkplug en vez de como un número. Vea [Valores sin datos](/es/iot/protocols/#valores-sin-datos).
 
-Los siete controladores de protocolo del Gateway vienen compilados: OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect y HTTP. Nada del formato del archivo de dispositivos es específico del edge relay.
+Los siete controladores de protocolo del Gateway vienen compilados: OPC UA, Modbus, MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect y HTTP. Nada del formato del archivo de dispositivos es específico del relay.
 
 ### Discovery (4.18.10)
 
@@ -203,7 +217,7 @@ Dos endpoints, ambos sin autenticación, ambos de solo lectura:
 - `GET /healthz`: el proceso está en marcha. Nada más; que un dispositivo esté desconectado no significa que este proceso no esté sano.
 - `GET /status`, una instantánea: recuento de dispositivos por estado de conexión, número de etiquetas, la profundidad actual de la cola de reenvío, la lista de protocolos compilados y `uplink`: si el broker está conectado, si hay una reproducción en curso y qué contiene la cola de reenvío, cuánto pesa en disco y cuánto ha descartado en su límite (vea la página Edge publish, "When the uplink is down"). Sin valores de etiquetas, sin direcciones de dispositivos, sin configuración: es una superficie de monitorización, no una copia menor de la pantalla Glass del Gateway. `version`, `imageDigest` y `updateMode` dicen qué build es y si retiene actualizaciones. También dice, en `config`, qué archivo de dispositivos está en marcha: `source` (`local` o `pushed`), `path`, su `digest` sha256, `appliedAt` y `rejected`, el último archivo que el relay rechazó y por qué, hasta que se aplica un envío posterior. El digest, no el archivo: el Gateway puede cotejarlo con lo que envió sin que las direcciones y credenciales del archivo salgan por un puerto sin autenticación. Con un broker `discovery` en el archivo también dice, en `discovery`, cómo va cada uno y cuántos dispositivos encontró (vea [Discovery](#discovery-41810)).
 
-Deliberadamente sin autenticación delante de ninguno: un edge relay no tiene base de datos de usuarios, almacén de sesiones ni sistema de identidad con el que montar una, y añadir un único token compartido sería teatro y no seguridad para dos endpoints que no exponen nada sensible. Ejecútelo detrás del perímetro de red del propio dispositivo, la misma expectativa que ya documenta el modo `auth.insecure` del Gateway para un despliegue tras un proxy de confianza.
+Deliberadamente sin autenticación delante de ninguno: un relay no tiene base de datos de usuarios, almacén de sesiones ni sistema de identidad con el que montar una, y añadir un único token compartido sería teatro y no seguridad para dos endpoints que no exponen nada sensible. Ejecútelo detrás del perímetro de red del propio dispositivo, la misma expectativa que ya documenta el modo `auth.insecure` del Gateway para un despliegue tras un proxy de confianza.
 
 ## Configuración
 
@@ -235,12 +249,12 @@ HotLoop se ha ejecutado con equipos reales y servidores reales, y en hardware re
 
 Dos caminos admitidos, ambos con contenedores, ningún `podman run` suelto lanzado desde una shell que muere con la sesión, y sin Docker:
 
-- **`charts/hotloop-relay`**, un chart de Helm para k3s, separado del chart propio del Gateway (`charts/hotloop`), porque un edge relay es un artefacto realmente distinto que suele correr en un clúster distinto y más pequeño que el del Gateway al que reenvía. Los dispositivos y etiquetas se declaran en `values.yaml` y se renderizan en un ConfigMap; la cola de reenvío vive en un PVC pequeño (vea "Persistence off" más abajo antes de desactivarlo).
+- **`charts/hotloop-relay`**, un chart de Helm para k3s, separado del chart propio del Gateway (`charts/hotloop`), porque un relay es un artefacto realmente distinto que suele correr en un clúster distinto y más pequeño que el del Gateway al que reenvía. Los dispositivos y etiquetas se declaran en `values.yaml` y se renderizan en un ConfigMap; la cola de reenvío vive en un PVC pequeño (vea "Persistence off" más abajo antes de desactivarlo).
 - **`deploy/quadlet`**, una unidad Podman Quadlet para una placa o un PC industrial pequeño que no forma parte de ningún clúster k3s. Quadlet convierte el contenedor en un servicio systemd de verdad: arranca con la máquina, se reinicia si falla y escribe en journald; vea el README de ese directorio para los pasos de instalación.
 
 Ambos usan la misma imagen y las mismas variables de entorno documentadas arriba.
 
-Cada release publica ambos, desde la 4.16.0. La imagen es `ghcr.io/hotloop-io/hotloop-relay`, etiquetada con la versión de la release (más `major.minor`, `major`, `latest` y `stable`; la unidad Quadlet sigue `stable`, vea [Actualizar un relay](#actualizar-un-relay)). Es amd64 y arm64, y arm de 32 bits (arm/v7) desde la primera release posterior a la 4.17.0, porque una placa ARM económica o una instalación de Debian de 32 bits es justo la caja en la que acaba un relay. El chart está en el mismo repositorio de Helm que el del Gateway:
+Cada release publica ambos, desde la 4.16.0. La imagen es `ghcr.io/hotloop-io/hotloop-relay`, etiquetada con la versión de la release (más `major.minor`, `major`, `latest` y `stable`; la unidad Quadlet sigue `stable`, vea [Actualizar un relay](#actualizar-un-relay)). Es amd64 y arm64, y arm de 32 bits (arm/v7) desde la primera release posterior a la 4.17.0, porque un equipo ARM de 32 bits de bajo costo o una instalación de Debian de 32 bits es justo el equipo en el que acaba un relay. El chart está en el mismo repositorio de Helm que el del Gateway:
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

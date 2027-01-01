@@ -10,12 +10,28 @@ Es ist das Lesen einer Datei. Nichts aus der Sicherung läuft. HotLoop behält n
 ## So läuft es ab
 
 1. Erstellen Sie in Home Assistant ein Backup (Einstellungen, System, Backups) und laden Sie die `.tar` herunter. Ein Backup mit Passwort ist in Ordnung: Halten Sie das Passwort bereit.
-2. Richten Sie Ihre Geräte zuerst auf HotLoop aus, damit es etwas zuzuordnen gibt. Schicken Sie MQTT-Geräte an den Broker von HotLoop ([MQTT-Erkennung](/de/iot/mqtt-discovery/)). Fügen Sie Shellys und Kameras per Adresse hinzu ([Shelly-Geräte](/de/iot/shelly/), [ONVIF-Kameras](/de/iot/onvif/)).
+2. Zuerst ist nichts zu tun. Die Sicherung sagt, wie Home Assistant seine Geräte erreicht hat, und der Import stellt dieselben Verbindungen her (siehe "Die Geräte, mit denen Home Assistant verbunden war" unten). Geräte, die über eine Bridge hinzukommen oder die kein HotLoop-Treiber spricht, werden mit dem Weg aufgelistet, sie hereinzuholen ([MQTT-Erkennung](/de/iot/mqtt-discovery/), [Shelly-Geräte](/de/iot/shelly/), [ONVIF-Kameras](/de/iot/onvif/)).
 3. Öffnen Sie in HotLoop Automation rules oder Procedures und wählen Sie Import from Home Assistant. Wählen Sie die `.tar` und geben Sie ihr Passwort ein, falls sie eines hat. Über die API ist es `POST /api/import/home-assistant` mit der `.tar` als Anfragekörper ([Die HTTP-API](/de/iot/api/)). Es wird nichts angelegt. Sie erhalten einen Plan und ein Token.
 4. Lesen Sie den Plan. Jede Regel, jedes Skript und jede Szene sagt, was damit geschieht. Jede, die angelegt werden kann, hat ein Kästchen, angekreuzt.
 5. Entfernen Sie das Häkchen bei allem, was Sie lieber weglassen, und bestätigen Sie. Über die API ist es `POST /api/import/home-assistant/{token}`, mit `skip` für dasselbe.
 
-Sie können erneut importieren, sooft Sie ein Gerät hinzufügen. Ein zweiter Import ersetzt, was der erste angelegt hat, und lässt alles in Ruhe, was jemand von Hand geschrieben hat.
+Nach dem ersten Import melden sich die Geräte hinter dem MQTT-Broker an, importieren Sie also dieselbe Sicherung ein zweites Mal: Jede Regel, die auf sie gewartet hat, kommt bereit heraus. Sie können erneut importieren, wann immer Sie ein Gerät hinzufügen. Ein zweiter Import ersetzt, was der erste erstellt hat, und lässt alles in Ruhe, was jemand von Hand geschrieben hat.
+
+## Die Geräte, mit denen Home Assistant verbunden war
+
+Home Assistant hält in der Sicherung jede Integration fest, die es eingerichtet hatte (`.storage/core.config_entries`), mit der Adresse und der Anmeldung, die es verwendet hat. Für die, für die HotLoop einen Treiber hat, listet der Plan eine herzustellende Verbindung auf, und das Bestätigen stellt sie her:
+
+| Home-Assistant-Integration | In HotLoop |
+|---|---|
+| MQTT | Der Broker, wie ihn HotLoop für die Erkennung abhört ([MQTT-Erkennung](/de/iot/mqtt-discovery/)), unter der ID `ha-<host>` (Punkte als Bindestriche), mit derselben Anmeldung und demselben Erkennungspräfix, TLS, wenn Home Assistant es verwendet hat, und jedes Gerät, das er ankündigt, wird von selbst angelegt |
+| Shelly | Ein `shelly`-Gerät unter derselben Adresse, mit seinem Passwort, falls es eines hatte ([Shelly-Geräte](/de/iot/shelly/)) |
+| ONVIF | Ein `onvif`-Gerät unter derselben Adresse, mit Benutzername und Passwort ([ONVIF-Kameras](/de/iot/onvif/)) |
+
+Jede Anmeldung wird vor dem Speichern mit dem geheimen Schlüssel von HotLoop versiegelt, erscheint in keinem Plan und in keiner API-Antwort und wird nie in ein Protokoll geschrieben. Ein HotLoop ohne geheimen Schlüssel legt keine Verbindung an, die eine Anmeldung trägt: Der Plan sagt das und was zu setzen ist (`HOTLOOP_SECRET_KEY_FILE`). Eine Verbindung, die HotLoop schon hat, zum selben Broker oder unter derselben Adresse, bleibt, wie sie ist. Verbindungen werden zuerst angelegt, vor den Regeln.
+
+HotLoop kennt die Geräte hinter einem Broker erst, wenn sie sich melden, und das geschieht nach dem Herstellen der Verbindung. Darum macht ein zweiter Import die wartenden Regeln bereit: Er ordnet jede Entität über die `unique_id` zu, die Home Assistant ihr gegeben hat und die das Gerät erneut meldet. Ein Shelly oder eine Kamera wird zu einem Gerät, und seine Tags erscheinen bei der ersten Abfrage. Eine Regel, die eine ihrer Entitäten beobachtet, wird der HotLoop-Entität mit derselben Entitäts-ID zugeordnet, und der Plan listet jede Entität auf, die er nicht zuordnen konnte, mit dem, was zu tun ist.
+
+Integrationen, für die HotLoop keinen Treiber hat (das eigene Protokoll von ESPHome, Hue, Zigbee, Z-Wave und Matter ohne Bridge), werden wie bisher aufgelistet, mit dem Weg, sie hereinzuholen.
 
 ## So wird ein Gerät zugeordnet
 

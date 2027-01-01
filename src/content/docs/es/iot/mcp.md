@@ -345,13 +345,16 @@ Un agente que puede cambiar una pantalla Glass, un broker o un nodo del árbol d
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
 
 ### Administración
 
-Las cuentas de usuario, los ajustes, las copias de seguridad, la política de escalado, los destinos del historiador, los inicios de sesión del broker, la flota de edge relays y los informes programados son del administrador, y también son herramientas: cuarenta y tres, con el mismo patrón que el resto. Cada una es una ruta ejecutada por su propio manejador con el permiso que esa ruta pide (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), un motivo para cada cambio y el agente en la línea de auditoría. Una ruta que rechaza rechaza a un agente con las mismas palabras. Las lecturas (las herramientas `list_` y `get_`) no necesitan motivo ni interruptor de escritura, y aun así necesitan el rol de escritura de quien llama cuando hay uno definido, porque el permiso que llevan es de administrador. Las herramientas de flota y de informes existen solo en un producto que tiene la función.
+Las cuentas de usuario, los ajustes, las copias de seguridad, la política de escalado, los destinos del historiador, los inicios de sesión del broker, la flota de relays y los informes programados son del administrador, y también son herramientas: cuarenta y tres, con el mismo patrón que el resto. Cada una es una ruta ejecutada por su propio manejador con el permiso que esa ruta pide (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), un motivo para cada cambio y el agente en la línea de auditoría. Una ruta que rechaza rechaza a un agente con las mismas palabras. Las lecturas (las herramientas `list_` y `get_`) no necesitan motivo ni interruptor de escritura, y aun así necesitan el rol de escritura de quien llama cuando hay uno definido, porque el permiso que llevan es de administrador. Las herramientas de flota y de informes existen solo en un producto que tiene la función.
 
 Dos cosas son propias de las rutas y conviene conocerlas antes de fiarse de una herramienta:
 
@@ -397,12 +400,14 @@ Dos cosas son propias de las rutas y conviene conocerlas antes de fiarse de una 
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+Las herramientas de creación y actualización aceptan el mismo cuerpo que el formulario, así que la configuración de Kerberos, OAuth, certificado de cliente y registro de esquemas de un destino Kafka se define igual a través de MCP: en `options` (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` y el resto) y en `secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), que se escriben y nunca se devuelven: `list_historian_targets` indica cuáles están guardados en `secretsSet`. Vea [Destinos del historiador](/es/iot/historian-targets/#iniciar-sesión).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**La flota de edge relays (Gateway)**
+**La flota de relays (Gateway)**
 
 | Herramienta | Ruta | Permiso |
 |---|---|---|

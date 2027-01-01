@@ -71,7 +71,7 @@ Der Import liest, was die Absicherung jedes Handlers verlangt. Ein Tag, das ein 
 * Gateway-Skripte (die Projektbibliothek): Ein Handler, der eines aufruft, wird aufgelistet.
 * Vision-Fenster und Client-Tags.
 * Alarm-Pipelines und Benachrichtigungsprofile: HotLoop hat eine eigene Alarmverwaltung und Benachrichtigungen, die auf ihren Bildschirmseiten eingerichtet werden.
-* Tag-Verlauf: Der Historian von HotLoop beginnt an dem Tag, an dem er läuft.
+* Tag-Verlauf: Bringen Sie ihn mit [dem Verlaufsimport](/de/iot/api/) herüber, aus dem SQL-Historian von Ignition oder aus einem Export davon.
 
 ## Grenzen
 

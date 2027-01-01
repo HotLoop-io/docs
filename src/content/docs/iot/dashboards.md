@@ -132,6 +132,8 @@ should hear that and not the person pressing it.
 | `camera` | A snapshot that refreshes, or a motion JPEG stream | `url`, `stream`, `refreshSec` | 6 x 4 |
 | `map` | A floor plan with live tags placed on it | `image`, `markers` | 6 x 5 |
 | `setpoint` | A number entered for one tag, with limits, a unit and a confirm, and what the device reports back | `tag`, `label`, `min`, `max`, `step`, `unit`, `decimals`, `confirm` | 3 x 3 |
+| `machine` | One machine as one tile: its state, stage, time in cycle, two to four readings and a small trend, and a tap that opens its screen | `running`, `fault`, `online`, `stage`, `clock`, `readings`, `trend`, `screen` | 3 x 3 |
+| `bits` | Alarm or status bits as a compact grid of named cells | `bits`, `tone` | 4 x 2 |
 | `symbols` | A picture of a machine or a process: symbols placed by pixel on a background, joined by pipes, drawn from their tags | `image`, `width`, `height`, `symbols`, `pipes`, `view` | 8 x 5 |
 
 Things worth knowing about the ones that aren't obvious:
@@ -317,8 +319,35 @@ Things worth knowing about the ones that aren't obvious:
   painted by a rule. `view` set to `hp` makes a page open in it; the toolbar
   switches either way for whoever is looking, and nothing is stored by that.
   Flow is animated only when the person has not asked their system for less motion.
+- **`machine`** is one machine on one card, so forty machines are forty tiles, not four hundred cards. The card's title is the machine's name. Its state is the first that fits, in this order. It is **fault** when the `fault` rule holds, and **offline** when a given `online` rule does not hold. It is **running** when the `running` rule holds or, with no `running` rule, the stage is above zero. Otherwise it is **idle**. A machine nobody has heard from yet is idle, which draws calmly and not as an error. A tag with no good reading never makes a machine fault or offline. Rules are the symbol rules: `tag`, `op`, `value`, and `all` or `any` of them. So the same rule that lights a lamp says a machine is running.
+
+  `stage` is a tag, and `names` maps the stage number, as text, to its name. An example is `{"tag": "dryer-5/stage", "names": {"1": "Freeze"}}`. A number with no name reads "Stage 3" in the person's language, and zero reads as no stage. `clock` is the time in cycle, from an `hours`, `minutes` and `seconds` tag (any of them). It shows as `3:25` while a cycle is on. An idle machine's registers hold its last cycle, so it shows none. `readings` are up to six numbers. Each has a `tag`, a `label` (never the raw tag name), an optional `unit` and `decimals`. The tag's own unit applies otherwise. `invalid` lists the values a device sends for "no sensor". A thermocouple that reads open sends 2519 on some PLCs. `min` and `max` give the range that is believable, so a reading outside either shows as a dash. So does one with no good reading, so a sentinel is never read as a temperature. `trend` is a small line of one tag under the readings. It takes `tag` and `minutes` (5 to 10080, 60 if left out). `screen` is the id of the Glass screen a tap opens. It is not looked up when the screen is saved, because screens are saved in any order. A screen that is missing, or not offered to this person, leaves the tile without the link. On a wall display (below) a tile is not a link.
+
+  A tile commands nothing, so it names no write tag. Its type is sized from the tile's own width (and, on a wall display, its height too). A tile therefore reads the same on a phone and on a TV. Here is one whole machine card:
+
+```json
+{
+  "id": "d5", "type": "machine", "title": "Dryer 5", "w": 3, "h": 3,
+  "config": {
+    "running": { "tag": "dryer-5/cycle_running" },
+    "fault": { "tag": "dryer-5/fault" },
+    "stage": { "tag": "dryer-5/stage", "names": { "1": "Freeze", "2": "Dry" } },
+    "clock": { "hours": "dryer-5/cycle_02", "minutes": "dryer-5/cycle_01" },
+    "readings": [
+      { "tag": "dryer-5/ice_bank_01", "label": "Ice bank 1", "unit": "°F", "decimals": 0, "invalid": [2519] },
+      { "tag": "dryer-5/chamber_vac", "label": "Vacuum", "decimals": 2 }
+    ],
+    "screen": "dryer-5"
+  }
+}
+```
+
+- **`bits`** is an alarm or status word as named bits, up to 64 of them. Each entry has a `tag` and a `label`. The label is its full name, which is the cell's tooltip and what a screen reader says. An optional `short` of up to six characters is what the cell shows (its number if left out). A cell is lit while its tag is on, in the card's `tone`. The tone is `bad` (the default), `warn`, `ok` or `info`. The cell says "on" or "off" in words as well as color. `invert` reads a bit the other way up. A bit with no
+  good reading is dim with a dashed edge, not lit and not an error. Under the
+  grid it says how many are on and names the first three.
+- **A number never clips.** The `value` card sizes its number to the width of the card. So `-1234.56` and `12345` read whole in a narrow card, and the unit counts toward the width.
 - **`markdown`** is built into DOM nodes and never into HTML, so nothing typed
-  into it can become markup or a script.
+  into it can become markup or a script. A link is `[text](https://...)` or `[text](screen:dryer-5)`. The second opens another Glass screen inside HotLoop, and the id after `screen:` is a screen id. It is a link only where this person is offered that screen, and not on a wall display. Anywhere else it reads as its words.
 - **`gauge`, `value`, `map`, `setpoint`** show "not on this gateway any more" if their tag
   is deleted after the Glass screen was saved, instead of a dial that never moves.
 
@@ -404,6 +433,9 @@ URL fragment in the address (`#alarms`) the page opens where the address says.
 no header, no tabs and bigger touch targets, because nobody walking past a panel
 PC has a use for a way out of the page. A name that no Glass screen has says so
 instead of showing something else.
+
+**A wall display fits its screen.** On a screen opened this way the cards share the whole height of the display, so nothing scrolls. A board built for a 1920 x 1080 TV is the same board on a 3840 x 2160 one. Rows are equal slices of the screen, and a card's `h` says how many slices it takes. The type in a machine tile, a bit grid and a number card is sized from the card. So a card is as readable at the back of the room as the one beside it. Put the alarms card first
+and it is on top. Add `&theme=dark` to the address (`/?screen=wall-tv&theme=dark`) for a dark display with high contrast. The display keeps it, so the address needs it once, and `&theme=light` sets it back. Nothing on a wall display is a link or a button, so a tile there opens no other screen.
 
 **A panel signs people in, not itself.** With nobody signed in it shows a single
 "PIN or badge" field. An operator types their PIN, or scans their badge (a

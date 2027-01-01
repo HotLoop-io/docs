@@ -3,12 +3,18 @@ title: "リリースノート"
 description: "HotLoop core、Flow、Cascade、HotLoop for CODESYS、Transmitterの各リリースの内容と、次のリリースで提供されるものを、新しい順に並べています。"
 ---
 
-リリースごとに、公開した日に書いた専用のページがあります。「次のリリースで提供」と記されたノートはまだ出ていないリリースの説明なので、その内容はインストール済みのものには入っていません。最新のHotLoop coreのリリースは4.32.28、最新のFlowのリリースは2.20.1、最新のCascadeのリリースは1.9.5です。
+リリースごとに、公開した日に書いた専用のページがあります。「次のリリースで提供」と記されたノートはまだ出ていないリリースの説明なので、その内容はインストール済みのものには入っていません。最新のHotLoop coreのリリースは4.34.3、最新のFlowのリリースは2.23.2、最新のCascadeのリリースは1.9.7です。
 
 ## HotLoop core
 
 IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされるので、[1つのリリースノート](/ja/releases/core/)を共有します。
 
+- [core 4.34.3 リリースノート](/ja/releases/hotloop-4-34-3/)
+- [core 4.34.2 リリースノート](/ja/releases/hotloop-4-34-2/)
+- [core 4.34.1 リリースノート](/ja/releases/hotloop-4-34-1/)
+- [core 4.34.0 リリースノート](/ja/releases/hotloop-4-34-0/)
+- [core 4.33.1 リリースノート](/ja/releases/hotloop-4-33-1/)
+- [core 4.33.0 リリースノート](/ja/releases/hotloop-4-33-0/)
 - [core 4.32.28 リリースノート](/ja/releases/hotloop-4-32-28/)
 - [core 4.32.27 リリースノート](/ja/releases/hotloop-4-32-27/)
 - [core 4.32.25 リリースノート](/ja/releases/hotloop-4-32-25/)
@@ -78,6 +84,11 @@ IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされ
 
 ## HotLoop Flow
 
+- [Flow 2.23.2 リリースノート](/ja/releases/flow-2-23-2/)
+- [Flow 2.23.1 リリースノート](/ja/releases/flow-2-23-1/)
+- [Flow 2.23.0 リリースノート](/ja/releases/flow-2-23-0/)
+- [Flow 2.22.1 リリースノート](/ja/releases/flow-2-22-1/)
+- [Flow 2.22.0 リリースノート](/ja/releases/flow-2-22-0/)
 - [Flow 2.20.1 リリースノート](/ja/releases/flow-2-20-1/)
 - [Flow 2.20.0 リリースノート](/ja/releases/flow-2-20-0/)
 - [Flow 2.19.1 リリースノート](/ja/releases/flow-2-19-1/)
@@ -129,6 +140,8 @@ IoT、Edge、Gateway、Relayは1つのタグからまとめてリリースされ
 
 ## HotLoop Cascade
 
+- [リリースノート: Cascade 1.9.7](/ja/releases/cascade-1-9-7/)
+- [リリースノート: Cascade 1.9.6](/ja/releases/cascade-1-9-6/)
 - [リリースノート: Cascade 1.9.5](/ja/releases/cascade-1-9-5/)
 - [リリースノート: Cascade 1.9.4](/ja/releases/cascade-1-9-4/)
 - [リリースノート: Cascade 1.9.2](/ja/releases/cascade-1-9-2/)

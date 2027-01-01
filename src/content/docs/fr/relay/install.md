@@ -61,7 +61,7 @@ Le bloc `config` d'un appareil peut contenir des identifiants, comme le `usernam
 helm repo add hotloop https://hotloop.io/hotloop
 helm repo update
 helm install press-line-3 hotloop/hotloop-relay \
-  --version 4.27.1 --namespace hotloop --create-namespace \
+  --version 4.33.1 --namespace hotloop --create-namespace \
   --set edgePublish.broker=tcp://gateway.plant.local:1883 \
   --set edgePublish.group=Plant1 \
   --set edgePublish.node=press-line-3 \
@@ -94,7 +94,7 @@ Elles finissent dans un ConfigMap et dans l'enregistrement de la release Helm, e
 
 ```bash
 kubectl -n hotloop create secret generic press-devices --from-file=devices.json
-helm upgrade press-line-3 hotloop/hotloop-relay --version 4.27.1 \
+helm upgrade press-line-3 hotloop/hotloop-relay --version 4.33.1 \
   --reset-then-reuse-values --set devicesSecret=press-devices
 ```
 

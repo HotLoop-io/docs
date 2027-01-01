@@ -73,7 +73,7 @@ failed one left. That is safe, and it is held safe three ways
   is (`sudo podman auto-update`, or pull it and restart). Or restore a backup
   taken by the release you are on ([Backups and restore](/iot/backup/)).
 
-So a rollback no longer has a release-notes caveat. What it still can't undo is
+So a rollback no longer needs a warning in the release notes. What it still can't undo is
 data: the failed release may have written rows the old one ignores. Take a
 backup before you turn updates on; it is the one thing between a bad release
 and a restore.
@@ -143,7 +143,7 @@ Gateway it forwards to. IoT, Edge, and Gateway have no such channel to reach the
 and building one would put a "restart this box" button on a web UI for the sake
 of a feature that `sudo podman auto-update` already is. See
 [Relay reference](/relay/reference/#updating-a-relay) for the relay's
-hold, and `relay-hold.conf`.
+hold, and `relay-hold.conf` (`edge-relay-hold.conf` is the previous filename).
 
 ## What the Gateway sees
 

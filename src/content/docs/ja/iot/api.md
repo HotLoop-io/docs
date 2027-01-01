@@ -177,6 +177,8 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Relay とし
 | `dashboards.read` | はい | はい | はい |
 | `dashboards.write` | いいえ | いいえ | はい |
 | `energy.read` | はい | はい | はい |
+| `tv.display` | いいえ | いいえ | はい |
+| `tv.manage` | いいえ | いいえ | はい |
 | `energy.write` | いいえ | いいえ | はい |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -289,6 +291,29 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Relay とし
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -407,6 +432,7 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Relay とし
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -464,6 +490,13 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Relay とし
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | すべて | `/mcp` | MCP トークン | all |
 | すべて | `/mcp/` | MCP トークン | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -656,7 +689,7 @@ OPC UA サーバーへのサインイン用にユーザーに紐づけられた�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -997,6 +1030,102 @@ ONVIF カメラの映像を、ノード自身のディスクにクリップと�
 ### `DELETE /api/camera-clips/{clip}`
 
 クリップとそのファイルを削除します。まだ書き込み中のものは `400`。
+
+## Vision ゾーン
+
+工場の床に設置したカメラ、その上に描いたゾーン、そして検出器が見つけた人が入る、出る、安全装備をつけていないときに監視されることを扱います。読み取りには `devices.read` が、何かを変更するには `devices.write` が必要です。
+
+### `GET /api/vision/zones`
+
+すべてのゾーンと、その種類、床のメートル単位の輪郭、しきい値です。
+
+### `PUT /api/vision/zones/{id}`
+
+ゾーンを描く、または変更します。`name`、`kind`(`station`、`restricted`、`ppe_required`、`no_coverage`)、`polygon`(交差しない 3 つ以上の `{x, y}` の頂点)、そして任意で `min_dwell_seconds`(2)、`gap_seconds`(3)、`margin_meters`(0.3)、`require_ppe`(`hard_hat`、`vest`、`glasses`)を指定します。面積にならない輪郭や、存在しない種類には `400` を返します。
+
+### `DELETE /api/vision/zones/{id}`
+
+ゾーンを削除します。存在しないものには `404` を返します。
+
+### `GET /api/vision/cameras`
+
+すべてのカメラのキャリブレーションです。アンカー、メートル単位の再投影誤差、`degraded` かどうかを含みます。
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+`anchors`(4 つ以上の `{name, world, pixel}` の特徴)から、カメラを床に合わせます。4 つ未満、名前の重複、アンカーが一直線上にある場合は `400` を返します。
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+動かされたカメラに、アンカーの新しい画像上の位置 `{"pixels":{"<anchor>":{x,y}}}` を、アンカー名で与えます。床の位置とすべてのゾーンはそのままです。
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+カメラのキャリブレーションを消去します。持っていないものには `404` を返します。
+
+### `POST /api/vision/cameras/{id}/detections`
+
+1 枚の画像が見つけた人々です。`{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`。応答には、それらが引き起こしたイベントが一覧されます。キャリブレーションのないカメラの画像上の位置には `400` を返します。
+
+### `GET /api/vision/events`
+
+イベントを新しい順に返します。`enter`、`exit`、`ppe_missing`。`?zone=` と `?limit=`(100)を指定できます。
+
+### `GET /api/vision/occupancy`
+
+各ゾーンに今何人いるかを返します。
+
+### `GET /api/vision/live`
+
+カメラのライブビューが提供される場所です。`{"enabled":true,"player":"<go2rtc address>/stream.html?src="}` で、画面がカメラのデバイス id を付け足します。go2rtc アプリが設定されていない場合は `{"enabled":false}` です。
+
+### `GET /api/vision/stations`
+
+すべてのステーションです。人を監視するステーションゾーン、機械のサイクルタグ、訪問とサイクルのたびに照会されるルールファイルを含みます。
+
+### `PUT /api/vision/stations/{id}`
+
+ステーションを作成または変更します。`zone`(`station` 種別で描いたゾーン)と、任意で `name`、`cycle_tag`、`rule` を指定します。描かれていないゾーン、またはステーションゾーンでないゾーンには `400` を返します。
+
+### `DELETE /api/vision/stations/{id}`
+
+ステーションとその数値を削除します。存在しないものには `404` を返します。
+
+### `GET /api/vision/stations/metrics`
+
+各ステーションの数値です。`present`、`visits`、`time_at_station_seconds`、`cycles_confirmed`、`cycles_unattended`、`task_seconds`。
+
+### `POST /api/vision/stations/{id}/cycles`
+
+機械のサイクル 1 回分です。`{"at":"<RFC 3339>"}`(省略時は現在)。ステーションに人がいたサイクルは確認され、作業時間に加算されます。誰もいなければ別に数えられます。応答はそのステーションの数値です。存在しないステーションには `404` を返します。
+
+### `GET /api/vision/stations/decisions`
+
+ルールファイルが各訪問とサイクルに対して返した答えを、新しい順に返します。`?station=` と `?limit=`(100)を指定できます。
+
+### `GET /api/vision/stations/actions`
+
+ルールファイルが開始した自動化です。それぞれ、ステーション、ルールファイル、引き金になったもの、`result`(`ran`、`debounced`、`failed`。失敗時はエラー付き)を含みます。`?station=` と `?limit=`(100)を指定できます。
+
+### `GET /api/vision/stacklights`
+
+すべてのスタックライトです。現在の状態(`state`、`since`)、これまでに取った各状態の `seconds_in_state`、そして行った `changes` の数を含みます。
+
+### `PUT /api/vision/stacklights/{id}`
+
+スタックライトを作成または変更します。`camera`、`region`(画像ピクセルの `x`、`y`、`w`、`h`)、任意で `name`、`machine`、`states`、`min_seconds`(1)を指定します。カメラのないライト、または領域が空のライトには `400` を返します。
+
+### `DELETE /api/vision/stacklights/{id}`
+
+スタックライトとその履歴を削除します。存在しないものには `404` を返します。
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+分類器がライトの領域で見たものです。`{"at":"<RFC 3339>","state":"red"}`(`at` を省略すると現在)。応答には、その読み取りが引き起こした `change`(なければ null)と、ライトの数値が入ります。ライトにない状態や、直前より古い読み取りには `400`、存在しないライトには `404` を返します。
+
+### `GET /api/vision/stacklights/{id}/history`
+
+ライトの状態変化を新しい順に返します。`?since=`(RFC 3339 の時刻)と `?limit=`(200)を指定できます。存在しないライトには `404` を返します。
 
 ## 無線モジュール
 
@@ -1932,6 +2061,36 @@ Home Assistant のバックアップを取り込みます。そのオートメ�
 
 トークンが指すプランを、1 回だけ、それをアップロードしたユーザーに対し、30 分以内に確定します。本文には、除外する項目を指定できます。`{"skip":["automation:night_motion"]}`。スキップされていないすべての `ready` 項目を作ります。先にスクリプトとシーン、次にルール、そして 1 回の再読み込みです。各項目は個別に結果を返すので、1 つが失敗してもほかは止まりません。`200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`。使用済み、期限切れ、または別のユーザーのトークンは `404`。
 
+## 履歴インポート
+
+工場が別のヒストリアンに保存していた履歴を取り込み、何年も前に始まったトレンドを、HotLoop が引き継いだ日を越えて続けられるようにします。Ignition の SQL ヒストリアン、InfluxDB(ラインプロトコルと注釈付き CSV)、PI Web API の記録値、AVEVA Historian、ヘッダー行のある任意の CSV を読み取ります。詳細は以下にあります。
+
+### `POST /api/import/history`
+
+管理者のみ(`settings.write`)です。工場の記録に書き込みます。リクエストボディはそのまま送るファイルで、オプションはクエリパラメーターで渡します。または、オプションをフィールドとした `multipart/form-data` を送り、形式が必要とする場合は `tags` パート(Ignition の `sqlth_te` テーブル)、最後に `file` パートを付けます。
+
+| オプション | <span class="sr-only">詳細</span> |
+|---|---|
+| `format` | `auto`(既定、ファイルから判定)、`csv`、`ignition`、`influx-lp`、`influx-csv`、`pi-json` |
+| `timezone` | タイムゾーンを持たない時刻のゾーンで、`America/New_York` のような IANA 名です。既定は `UTC` |
+| `device` | すべてのレガシータグをこの HotLoop デバイスに置き、パスをタグ名として保ちます。省略すると、パスの最初の部分がデバイスになります |
+| `map` | レガシータグ名から `"device/tag"` への JSON オブジェクトです。`device` より優先されます |
+| `tag` | タグ 1 つだけを含み、どのタグかを示さないファイル(PI Web API のストリーム、2 列の CSV)に使うタグです |
+| `precision` | InfluxDB ラインプロトコルのタイムスタンプの単位: `ns`(既定)、`us`、`ms`、`s` |
+| `since`, `until` | この期間内の読み取り値だけを残します |
+| `dryRun` | `true` にすると、読み取り、配置、カウントだけを行い、何も書き込みません |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+`live` は、HotLoop に今その名前のタグがあり、そのトレンドがインポートした読み取り値から続くことを示します。同じ時刻にすでに履歴にある読み取り値は `duplicate` で、そのまま残されます。同じファイルを 2 回インポートしても何も増えません。インポートした読み取り値が、タグが今保持している値を変えることはありません。読み取れないファイル、届いていないタグ表を必要とする形式、ゾーン名ではないタイムゾーン、どの読み取り値も配置できなかったファイルには `400` を返します。すべてのインポートは、実行した人とともにシステムログに残ります。
+
 ## スクリプト
 
 名前付きのアクションの列で、必要に応じて実行されます。ここから、ルールの `call_script` ステップから、MCP の `run_script` から、またはスクリプトのエンティティ(`script.turn_on`)を通じて実行できます。この列はオートメーション言語です。ステップが行うすべての書き込みは、起動した人をソースとして、`script:<id>` として Safe writes を通ります。詳細はすべて[スクリプト](/ja/iot/scripts/)にあります。
@@ -2270,7 +2429,7 @@ Ignition Perspective プロジェクトを読み、すべてのビューから G
 
 ## フリート
 
-登録済みのエッジリレー、Sparkplug 上のライブの稼働状況、およびそれらへのコマンドです。`HOTLOOP_FLEET_ENABLED` が必要です。[フリート管理](/ja/gateway/fleet/)を参照してください。
+登録された relay、Sparkplug 上のライブな存在状況、そして relay へのコマンドです。Gateway では既定でオンです(`HOTLOOP_FLEET_ENABLED=false` でオフになります)。[フリート管理](/ja/gateway/fleet/)を参照してください。
 
 ### `GET /api/fleet`
 
@@ -2298,7 +2457,7 @@ Ignition Perspective プロジェクトを読み、すべてのビューから G
 
 ### `POST /api/fleet/{id}/update`
 
-リレーが保留している イメージ更新を承認します。`Node Control/Update` を発行します。`{"status":"update approved"}`。管理者のみ。リレーは終了し、スーパーバイザーが追従するイメージを起動するため、その間データが途切れます。`HOTLOOP_RELAY_UPDATE_MODE=approve` に設定されたリレーでのみ動作し、ほかのリレーは無視したことをログに残します。リクエストはイメージを指定しません。指定を入れる場所がなく、それが要点です。[Relay リファレンス](/ja/relay/reference/#relay-の更新)を参照してください。
+relay が保留しているイメージ更新を承認します。`Node Control/Update` を公開し、`{"status":"update approved"}` を返します。管理者のみです。relay は終了し、そのスーパーバイザーが従っているイメージを起動するため、その間はデータを一時的に失います。`HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve` に設定された relay にだけ作用し、それ以外の relay は無視したことを記録します。リクエストにイメージは指定しません。指定する場所がなく、それが狙いです。[Relay リファレンス](/ja/relay/reference/#relay-の更新)を参照してください。
 
 ### `POST /api/fleet/{id}/config`
 
@@ -2470,7 +2629,7 @@ Gateway が連携しているすべてのサイトに、MCP でプラントの�
 
 ### `GET /api/destinations`
 
-アラームとエッジの測定値の送り先で、種類ごとに1項目あります：`webhook`、`smtp`、`ntfy`、`gotify`、`discord_webhook`、`discord_bot`、`edge_publish`。各項目には、`fields`（キー、ラベル、型、シークレットか必須か）、`enabled`、`state`（`active`：送信中、`needs`：オンで送り先を待っており`missing`が待っているものを示す、`off`、`needs-restart`：保存済みで、エッジパブリッシャーはHotLoopの再起動時に反映）、プレーンな`values`、どのシークレットフィールドに値があるかを示す`set`があります。シークレットの値は返されません。`source`は、管理者が設定で保存した場合は`saved`、チャートや環境変数で指定された場合は`environment`です。すべての種類はデフォルトでオンで、送り先ができるまで待機します。起動を拒否するものはありません。
+アラームとエッジの読み取り値の送信先で、種類ごとに 1 項目あります。`webhook`、`smtp`、`ntfy`、`gotify`、`sms`、`discord_webhook`、`discord_bot`、`edge_publish` で、最後のものは IoT には一覧されず、`PUT /api/destinations/edge_publish` にはない機能が返す 404 で答えます。各項目は、`fields`(キー、ラベル、型、シークレットか必須か)、`enabled`、`state`(`active`: 送信中、`needs`: オンで送信先を待っている状態で、`missing` が待っているものを示す、`off`、`needs-restart`: 保存済みで、HotLoop の再起動時にエッジパブリッシャーが適用)、平文の `values`、そしてどのシークレットフィールドに値があるかを示す `set` を持ちます。シークレットの値は決して返されません。`source` は、管理者が設定で保存した場合は `saved`、チャートまたは環境が与えた場合は `environment` です。すべての種類は既定でオンで、送信先ができるまで待機し、どれも起動を妨げません。
 
 ```json
 {"destinations":[{"id":"webhook","name":"Webhook","enabled":true,"state":"needs",
@@ -2480,7 +2639,7 @@ Gateway が連携しているすべてのサイトに、MCP でプラントの�
 
 ### `GET /api/opcua/server`
 
-OPC UAサーバーが何をしているか、クライアントがどうログインするかを返します。`state`は`active`、`idle`（HotLoopの認証がオフでログインするユーザーがいない。`reason`がそう伝えます）、`off`、`unavailable`（この製品にはサーバーがない）のいずれかです。オンのとき、`endpoint`はクライアントが接続するURLで、認証がオンなら、`username`と`password`はHotLoopがOPC UAクライアント用に作ったログインです（`opcua-reader`。タグと値を読むことしかできず、パスワードは自動生成）。パスワードが含まれるため、`users.manage`が必要です。サーバーはデフォルトでオンです。パスワードは他のユーザーと同じように変更でき、次の起動でここに表示されるものが再び使えるようになります。
+OPC UA サーバーが何をしているか、クライアントがどうログインするかです。`state` は `active`、`idle`(HotLoop の認証がオフで、ログインするユーザーがいない場合で、`reason` がそう伝えます)、`off` のいずれかです。サーバーを持たない製品である IoT は、ほかの無い経路と同様に、`product` と `feature` を添えた 404 を返します([この製品にないもの](#この製品にないもの)を参照)。オンのとき、`endpoint` はクライアントが接続する URL で、認証がオンなら `username` と `password` は、HotLoop が OPC UA クライアント用に作ったログイン(タグと値の読み取りだけができる `opcua-reader`、パスワードは生成されたもの)です。パスワードが含まれるため、`users.manage` が必要です。サーバーは既定でオンで、パスワードはほかのユーザーと同様に変更でき、次の起動でここに表示されているものが再び使えるようになります。
 
 ### `PUT /api/destinations/{kind}`
 
@@ -2628,6 +2787,38 @@ HotLoop が自身のデータベースに加えて履歴を書き込む、プラ
 `id` は、その履歴内での行の id(状態変更ではエンティティの不変の id)で、`at`、`kind` とともに `next` がエンコードするものです。このページの次のページは、その間に何が追加されても、その順序で厳密に古いすべてです。`next` は最後のページでは省かれます。`suppressed` は、そのエンティティが一度に 10 件、その後は 2 秒に1件より速く変化していたために、この変更より前に記録されなかった変更の数です。
 
 不明な種類、不正な形式の時刻、`to` より前でない `from`、1000 を超える limit、でっち上げのカーソル、または `entity` と `equipment_id` の併用は `400`、存在しないノードは `404` です。応答しているプロセスでログブックが動いていなければ `503`。
+
+## 壁面テレビ
+
+壁面テレビはコードでペアリングし、そのあと自分のプレイリストを読み取ります。
+
+### `POST /api/tv/pair/start`
+
+サインインは不要です。テレビがコードを要求します。`{code, pollId, expiresIn}` を返し、コード(`K7QM-4XPD` のような形)はテレビに表示され、10 分間有効です。
+
+### `GET /api/tv/pair/poll`
+
+サインインは不要です。`?id=<pollId>`。管理者がコードを承認するまでは `{status: "waiting"}`、承認後は 1 度だけ `{status: "paired", token}` を返します。期限切れのコードは 410 を返します。
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage`(管理者)。ボディは `{code, name, playlist: [{dashboard, seconds}]}`。ディスプレイロールでテレビのアカウントを作成し、`{id, name}` を返します。プレイリストには Glass 画面を少なくとも 1 つ指定し、それぞれ 5 秒から 3600 秒の間表示されます。
+
+### `GET /api/tv`
+
+`tv.manage`。ペアリング済みのすべてのテレビと、そのプレイリスト、`online`、`lastSeen`。
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`。ボディは `{name, playlist}`。テレビの名前を変更し、プレイリストを置き換えます。
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`。テレビのペアリングを解除し、セッションはただちに終了します。
+
+### `GET /api/tv/boards`
+
+`tv.display`。各 Glass 画面のカードを含む、テレビ自身のプレイリスト `{id, name, playlist: [{seconds, board}], serverTime}` です。テレビはこれをポーリングし、ライブ値は `GET /api/stream` から読み取ります。
 
 ## ライブフィード
 

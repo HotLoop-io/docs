@@ -1,0 +1,34 @@
+{
+  "page": "flow/write-gate",
+  "english": "src/content/docs/flow/write-gate.md",
+  "langs": {
+    "es": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "fr": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "it": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "de": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "nb": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "bg": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "el": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "ko": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "ja": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "vi": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "hi": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "zh-hans": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"],
+    "ar": ["3bd9a167898a","8a9145c5cff1","726d76dc6e84","85619170e12c"]
+  },
+  "versions": {
+    "es": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "fr": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "it": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "de": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "nb": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "bg": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "el": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "ko": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "ja": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "vi": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "hi": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "zh-hans": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"},
+    "ar": {"hotloop":"4.33.1","flow":"2.22.0","cascade":"1.7.1"}
+  }
+}

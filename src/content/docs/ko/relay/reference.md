@@ -3,6 +3,20 @@ title: "Relay 참조"
 description: "폴링 후 전달하는 헤드리스 Sparkplug B 노드: 하는 일, 모든 설정, 디스크 기반 큐, 플릿 구성, 배포 방법을 설명합니다."
 ---
 
+Edge Relay는 이제 Relay입니다. 제품은 HotLoop Relay입니다. HotLoop Edge는 다른 제품이며 달라지지 않습니다.
+
+이미 실행 중인 설치는 계속 동작합니다. 이전 식별자들은 예전과 같은 일을 합니다.
+
+| <span class="sr-only">세부 정보</span> | 지금 | 계속 동작함 |
+|---|---|---|
+| 이미지 | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay`는 `:stable`을 포함해 같은 이미지입니다 |
+| Helm 차트 | `hotloop-relay` | `hotloop-edge-relay`도 계속 게시됩니다. 파드 셀렉터가 그대로 유지되도록 기존 릴리스는 그 차트로 업그레이드하세요. 새 설치는 `hotloop-relay`를 사용합니다 |
+| 이미지 안의 바이너리 | `/relay` | `/edge-relay`는 같은 파일입니다 |
+| 환경 | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | 새 이름이 설정되지 않았을 때 `HOTLOOP_EDGE_RELAY_*`를 읽습니다. 둘 다 설정되면 새 이름이 우선합니다 |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container`는 계속 `edge-relay.service`를 설치하고 볼륨 `edge-relay-data`를 유지합니다. 두 유닛을 모두 설치하지 마세요 |
+| App Store | 카드 "HotLoop Relay", 차트 `hotloop-relay`, 레이블 `HotLoop-Relay` | 차트 `hotloop-edge-relay`는 그 이름으로 설치된 앱을 계속 업그레이드합니다. 카드 제목은 HotLoop Relay입니다. 스토어가 아이콘을 찾도록 레이블은 `HotLoop-Edge-Relay`로 유지됩니다 |
+| 구성 토픽 | `hotloop/edge-relay-config/<group>/<node>` | 변경 없음. 이미 배포된 Gateway와 relay는 이 토픽으로 통신합니다 |
+
 Relay는 4.6.0부터 별도의 두 번째 바이너리로 단독 실행됩니다. 데이터베이스, 웹 UI, 인증, 쓰기 경로가 없는 폴링 후 전달 방식의 Sparkplug B 엣지 노드입니다. 보드나 엣지의 소형 산업용 PC에서 실행하도록 만들어졌으며, 읽은 모든 데이터를 4.5.0에서 추가된 것과 같은 Sparkplug B 퍼블리셔를 통해, 실제 데이터베이스가 있는 곳에서 실행되는 전체 Gateway로 전달합니다.
 
 4.5.0의 릴리스 노트에도 이렇게 적혀 있었습니다. Edge Publish는 전체 Gateway 프로세스 안에서 켤 수 있는 기능으로 존재했으며, "독립 실행형의 더 가벼운 Relay 에디션은 아직 아니었습니다." 이것이 바로 그 에디션입니다.
@@ -240,7 +254,7 @@ HotLoop는 실제 장비와 실제 서버를 대상으로 실행했으며, 2026-
 
 둘 다 같은 이미지와 위에 문서화된 같은 환경 변수를 사용합니다.
 
-모든 릴리스는 4.16.0부터 둘 다 게시합니다. 이미지는 `ghcr.io/hotloop-io/hotloop-relay`이며 릴리스 버전으로 태그되고(`major.minor`, `major`, `latest`, `stable`도 함께, Quadlet 유닛은 `stable`을 따릅니다. [Relay 업데이트](#relay-업데이트) 참조) amd64와 arm64를 지원하고, 4.17.0 이후 첫 릴리스부터는 32비트 arm(arm/v7)도 지원합니다. 보드나 32비트 Debian 설치가 바로 Relay가 놓이게 되는 장비이기 때문입니다. 차트는 Gateway의 차트와 같은 Helm 저장소에 있습니다.
+모든 릴리스가 4.16.0부터 둘 다 게시합니다. 이미지는 `ghcr.io/hotloop-io/hotloop-relay`이고 릴리스 버전으로 태그됩니다(`major.minor`, `major`, `latest`, `stable`도 붙으며, Quadlet 유닛은 `stable`을 따릅니다. [relay 업데이트](#relay-업데이트) 참고). amd64와 arm64를 지원하고, 4.17.0 이후 첫 릴리스부터 32비트 arm(arm/v7)도 지원합니다. 저가형 32비트 ARM 장비나 32비트 Debian 설치가 바로 relay가 올라가는 장비이기 때문입니다. 차트는 Gateway 차트와 같은 Helm 저장소에 있습니다.
 
 ```sh
 helm repo add hotloop https://hotloop.io/hotloop/

@@ -17,8 +17,8 @@ description: "Οκτώ προϊόντα σε πέντε γραμμές εκδό�
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Τεκμηρίωση</a> | <a href="/relay/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Τεκμηρίωση</a> | <a href="/flow/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-flow">Σημειώσεις</a> | <a href="/flow/roadmap/">Οδικός χάρτης</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Τεκμηρίωση</a> | <a href="/cascade/running/">Εγκατάσταση</a> | <a href="/releases/#hotloop-cascade">Σημειώσεις</a> | <a href="/cascade/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Τεκμηρίωση</a> | <a href="/codesys/install/">Εγκατάσταση</a> | <a href="/releases/codesys-0-3-10/">Σημειώσεις</a> | <a href="/codesys/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Τεκμηρίωση</a> | <a href="/transmitter/install/">Εγκατάσταση</a> | <a href="/releases/transmitter-1-3-0/">Σημειώσεις</a> | <a href="/transmitter/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Τεκμηρίωση</a> | <a href="/codesys/install/">Εγκατάσταση</a> | <a href="/releases/codesys-0-3-15/">Σημειώσεις</a> | <a href="/codesys/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Τεκμηρίωση</a> | <a href="/transmitter/install/">Εγκατάσταση</a> | <a href="/releases/transmitter-1-4-0/">Σημειώσεις</a> | <a href="/transmitter/roadmap/">Οδικός χάρτης</a> |
 
 Ο πίνακας που ακολουθεί συγκρίνει τα τέσσερα προϊόντα του core.
 
@@ -42,6 +42,8 @@ description: "Οκτώ προϊόντα σε πέντε γραμμές εκδό�
 
 Το Gateway κράτησε τα ονόματα με τα οποία βγήκε μέχρι και την 4.17.0: εικόνα `ghcr.io/hotloop-io/hotloop`, chart `hotloop`. Όποιος το τρέχει δεν χρειάζεται να αλλάξει τίποτα.
 
+Το Relay κράτησε τα ονόματα με τα οποία κυκλοφορούσε πριν μετονομαστεί. Η προηγούμενη εικόνα, το chart, η μονάδα Quadlet και οι μεταβλητές περιβάλλοντος εξακολουθούν να λειτουργούν. Η [αναφορά του Relay](/el/relay/reference/) έχει τη λίστα.
+
 ## Ό,τι υπάρχει σε ένα προϊόν είναι ό,τι υπάρχει στο εκτελέσιμο
 
 Ένα προϊόν είναι μια μεταγλώττιση, όχι ρύθμιση. Το `-tags hotloop_iot` χτίζει το IoT, το `-tags hotloop_edge` χτίζει το Edge και χωρίς ετικέτα χτίζεται το Gateway. Ό,τι δεν έχει ένα προϊόν δεν είναι απενεργοποιημένο, απλώς δεν υπάρχει: ο διακομιστής OPC UA δεν είναι καθόλου στην εικόνα του IoT, οπότε καμία μεταβλητή περιβάλλοντος, κανένα αρχείο τιμών και καμία κακή μέρα δεν μπορεί να τον ενεργοποιήσει.
@@ -57,7 +59,7 @@ description: "Οκτώ προϊόντα σε πέντε γραμμές εκδό�
 
 - **Μια πλακέτα ARM, έξυπνες πρίζες, λίγοι αισθητήρες, ένας broker MQTT γεμάτος Tasmota και Zigbee2MQTT, ή ένα PLC σε πάγκο:** IoT. Είναι η μικρότερη εικόνα (περίπου 58 MB σε arm) και η εικόνα του απλού PostgreSQL είναι το ένα έκτο της TimescaleDB, που σε κάρτα SD είναι ο αριθμός που μετράει.
 - **Ένα κουτί βιδωμένο δίπλα σε μια γραμμή, που τροφοδοτεί ένα SCADA μέσω OPC UA ή δημοσιεύει προς τα πάνω μέσω Sparkplug και αντέχει να πέσει η σύνδεση προς τα πάνω:** Edge.
-- **Η τοποθεσία: κάθε γραμμή, αναφορές που στέλνονται με email με πρόγραμμα, edge relays που αναφέρονται, περισσότερες από μία τοποθεσίες σε μία οθόνη:** Gateway.
+- **Η τοποθεσία: κάθε γραμμή, αναφορές που στέλνονται με email με πρόγραμμα, relays που αναφέρονται, περισσότερες από μία τοποθεσίες σε μία οθόνη:** Gateway.
 - **Ένα κουτί που απλώς διαβάζει και προωθεί, χωρίς βάση δεδομένων να φροντίζετε:** Relay. Δείτε την [αναφορά του Relay](/el/relay/reference/).
 
 ## Μεγέθη
@@ -95,7 +97,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Για ένα μηχάνημα που δεν είναι σε cluster. Κάθε κατάλογος προϊόντος κάτω από το `deploy/quadlet/` έχει πέντε μονάδες: `hotloop.network`, `hotloop.container` (η εφαρμογή), `hotloop-db.container` (η βάση δεδομένων της, η ίδια εικόνα και έκδοση με του chart της), `hotloop-db.volume` και `hotloop-data.volume`. Τα βήματα εγκατάστασης είναι στην κεφαλίδα κάθε `hotloop.container`, και το [Podman Quadlet](/el/install/quadlet/) έχει τα υπόλοιπα.
 
-Χρειάζονται Podman 5.0 ή νεότερο. Το Debian Bookworm έρχεται με το 4.3, που δεν έχει καθόλου Quadlet, οπότε μια πλακέτα ARM χρειάζεται Debian Trixie ή νεότερο. Η εφαρμογή ακολουθεί το `:stable` και η αυτόματη ενημέρωση του Podman τη μετακινεί, με τη βάση δεδομένων καρφιτσωμένη: [το README του Quadlet](/el/install/auto-update/) εξηγεί πώς και γιατί. Όπως κι αν εγκατασταθεί, βάλτε τη βάση δεδομένων σε SSD USB και όχι στην κάρτα SD. Το ιστορικό γράφει όλη μέρα, κάθε μέρα, και οι κάρτες SD πεθαίνουν ακριβώς απ' αυτό.
+Χρειάζονται Podman 5.0 ή νεότερο. Το Debian Bookworm περιλαμβάνει το 4.3, που δεν έχει καθόλου Quadlet, οπότε ένα κουτί χαμηλού κόστους χρειάζεται Debian Trixie ή νεότερο. Η εφαρμογή ακολουθεί το `:stable` και η αυτόματη ενημέρωση του Podman τη μετακινεί, με τη βάση δεδομένων καρφωμένη: [το README του Quadlet](/el/install/auto-update/) εξηγεί πώς και γιατί. Όπως κι αν εγκατασταθεί, βάλτε τη βάση δεδομένων σε USB SSD και όχι στην κάρτα SD. Το ιστορικό γράφει όλη μέρα, κάθε μέρα, και οι κάρτες SD πεθαίνουν ακριβώς από αυτό.
 
 ## Αναβάθμιση σε μεγαλύτερο προϊόν χωρίς επανεγκατάσταση
 

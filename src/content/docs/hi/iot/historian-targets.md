@@ -17,7 +17,7 @@ HotLoop जिन डेटाबेस में लिखता है:
 | Microsoft SQL Server | SQL Server 2025 CU9 | [नीचे](#microsoft-sql-server) |
 | InfluxDB 2 और 3 | InfluxDB 2.9.1 और InfluxDB 3 Core 3.12.0 | [नीचे](#influxdb-2-और-3) |
 | MySQL और MariaDB | MySQL 26.7.0 और MariaDB 13.0.2 | [नीचे](#mysql-और-mariadb) |
-| Kafka API (इवेंट स्ट्रीम) | Apache Kafka 4.4.0 और Redpanda 26.2.6 | [नीचे](#kafka-api-इवेंट-स्ट्रीम) |
+| Kafka API (इवेंट स्ट्रीम) | Apache Kafka 4.4.0 और Redpanda 26.2.6; Apache Kafka 4.4.0 पर म्यूचुअल TLS, Kerberos, OAuth और Avro, JSON Schema तथा Protobuf रजिस्ट्री | [नीचे](#kafka-api-इवेंट-स्ट्रीम) |
 | Amazon S3 और S3-संगत स्टोर | Garage 2.4.1 (अपने क्षेत्र में हस्ताक्षरित); Amazon S3 स्वयं अगला है | [नीचे](#amazon-s3-और-s3-संगत-स्टोर) |
 | Azure Event Hubs और Microsoft Fabric Eventstream | Apache Kafka 4.4.0 सेवाओं के लॉगिन के साथ; Azure सेवाएँ स्वयं अगली हैं | [नीचे](#azure-event-hubs-और-microsoft-fabric) |
 
@@ -209,7 +209,50 @@ CREATE TABLE hotloop_history (
 - टॉपिक न हों तो HotLoop उन्हें ब्रोकर के अपने डिफ़ॉल्ट पार्टीशन और रेप्लिकेशन के साथ बना देता है। जो लॉगिन उन्हें नहीं बना सकता, वह ब्रोकर के कारण के साथ बंद लक्ष्य है, इसलिए अगर आपका लॉगिन नहीं बना सकता तो पहले उन्हें बना लें।
 - `options.sasl` `scram-sha-512`, `scram-sha-256` या `plain` है, `username` और `password` के साथ। PLAIN पासवर्ड को जैसा है वैसा भेजता है, इसलिए HotLoop उसे `useTls` के बिना अस्वीकार कर देता है। जिस लॉगिन को ब्रोकर ठुकरा दे वह **बंद** है, स्थिति में "the broker refused the login" के साथ, कभी "मापों को अस्वीकार करता" नहीं।
 - `useTls` ब्रोकर का प्रमाणपत्र जाँचता है। अगर उस पर आपकी अपनी CA ने हस्ताक्षर किए हैं, तो CA को PEM के रूप में `options.caCert` में रखें। `insecureSkipVerify` बिना जाँचे एन्क्रिप्ट करता है।
-- क्लाइंट प्रमाणपत्र (म्यूचुअल TLS), Kerberos और OAuth लॉगिन समर्थित नहीं हैं।
+- म्यूचुअल TLS, Kerberos, OAuth और स्कीमा रजिस्ट्री उसी तरह सेट होते हैं, ठीक नीचे के सेक्शन में।
+
+### साइन इन करना
+
+इस सूची की हर चीज़ बाक़ी की तरह उसी फ़ॉर्म (सेटिंग्स, हिस्टोरियन टारगेट) और उसी API बॉडी में है। सीक्रेट लिखे जाते हैं और कभी वापस नहीं पढ़े जाते: API बताता है कि कौन-से सहेजे गए हैं (`secretsSet`), और अपडेट में छोड़ा गया सीक्रेट जैसा है वैसा रहता है, जबकि `""` उसे मिटा देता है। उन्हें `HOTLOOP_SECRET_KEY_FILE` की कुंजी से सील किया जाता है, पासवर्ड की तरह।
+
+**म्यूचुअल TLS।** ऐसे ब्रोकर के लिए जो हर क्लाइंट से सर्टिफ़िकेट माँगता है (`ssl.client.auth=required`)। क्लाइंट सर्टिफ़िकेट, और उसके पीछे की कोई भी चेन, `options.clientCert` में PEM के रूप में रखें और उसकी कुंजी `secrets.clientKey` में। यह ऊपर SASL लॉगिन के साथ या उसके बिना काम करता है, और इसे `useTls` चाहिए। जो ब्रोकर सर्टिफ़िकेट चाहता है और नहीं पाता, वह ब्रोकर के अपने शब्दों (`tls: certificate required`) के साथ **down** हो जाता है।
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
+ "options":{"caCert":"-----BEGIN CERTIFICATE-----...","clientCert":"-----BEGIN CERTIFICATE-----..."},
+ "secrets":{"clientKey":"-----BEGIN PRIVATE KEY-----..."}}
+```
+
+**Kerberos (SASL/GSSAPI)।** `options.sasl` `gssapi` है। `username` प्रिंसिपल है, `user` या `user@REALM`। realm `options.kerberosRealm` में दें (या प्रिंसिपल में लिखें) और KDC `options.kerberosKdc` में, `host` या `host:port` (न दिया जाए तो 88), और HotLoop `krb5.conf` लिखता है; या अपना पूरा `krb5.conf` `options.kerberosConfig` में चिपकाएँ, जो प्राथमिकता पाता है। ब्रोकर का सर्विस नाम `kafka` है जब तक `options.kerberosService` कुछ और न कहे, और जो टिकट HotLoop माँगता है वह `service/broker-host` है, होस्ट ठीक वैसे जैसे ब्रोकर घोषित करता है। `password` से साइन इन करें, या `secrets.keytab` (keytab फ़ाइल, base64) में keytab से। यह TLS (`SASL_SSL`) पर और उसके बिना (`SASL_PLAINTEXT`) चलता है। जो KDC प्रिंसिपल को अस्वीकार करता है, वह टारगेट को KDC के कारण के साथ **down** कर देता है।
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9093","username":"hotloop","useTls":true,
+ "options":{"sasl":"gssapi","kerberosRealm":"PLANT.EXAMPLE","kerberosKdc":"kdc.plant.local"},
+ "secrets":{"keytab":"BQIAAAA..."}}
+```
+
+**OAuth (SASL/OAUTHBEARER)।** `options.sasl` `oauthbearer` है। HotLoop आपके आइडेंटिटी प्रोवाइडर (Keycloak, Entra ID, Okta, जो भी client credentials grant रखता हो) का क्लाइंट है: `username` क्लाइंट id है, `options.oauthTokenUrl` टोकन एंडपॉइंट, `secrets.oauthSecret` क्लाइंट सीक्रेट और `options.oauthScope` एक वैकल्पिक स्कोप। कनेक्शन के साइन इन करने पर HotLoop एक टोकन लेता है और उसे समाप्त होने के ठीक पहले तक रखता है। इसे `useTls` चाहिए, क्योंकि जो इसे पढ़े उसके लिए bearer टोकन पासवर्ड जितना ही काम का है। जिस सीक्रेट को आइडेंटिटी प्रोवाइडर अस्वीकार करे वह टारगेट को उसके उत्तर के साथ **down** कर देता है; जो टोकन ब्रोकर स्वीकार नहीं करता वह ब्रोकर का मामला है।
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
+ "options":{"sasl":"oauthbearer","oauthTokenUrl":"https://idp.plant.local/realms/plant/protocol/openid-connect/token"},
+ "secrets":{"oauthSecret":"..."}}
+```
+
+### स्कीमा रजिस्ट्री के ज़रिए लिखना
+
+`options.registryUrl` दें और रिकॉर्ड अपना स्कीमा संख्या से ले जाते हैं, जैसे Confluent के serializer उन्हें लिखते हैं, इसलिए Confluent के अपने कंज़्यूमर, ksqlDB, Flink, Spark और kcat उन्हें हमारे किसी कोड के बिना पढ़ लेते हैं। यह Confluent की REST API बोलने वाली हर रजिस्ट्री के साथ काम करता है: Confluent Schema Registry, Apicurio Registry (उसका `/apis/ccompat/v7` पता), Karapace, Redpanda की।
+
+- `options.registryFormat` `avro` है (रजिस्ट्री URL होने पर डिफ़ॉल्ट), `json` (JSON Schema) या `protobuf`।
+- `options.registryUser` और `secrets.registryPassword` रजिस्ट्री का बेसिक लॉगिन हैं, जब उसमें हो।
+- HotLoop हर बार टारगेट के कनेक्ट होने पर अपने स्कीमा `<topic>-value` (रजिस्ट्री का डिफ़ॉल्ट subject नाम) के तहत रजिस्टर करता है। जो रजिस्ट्री में पहले से है उसे रजिस्टर करना कुछ नहीं करता। अगर subject में ऐसा स्कीमा है जिससे यह संगत नहीं है, तो ऐसे रिकॉर्ड लिखने के बजाय जिन्हें कोई नहीं पढ़ सकता, टारगेट रजिस्ट्री के शब्दों के साथ **down** हो जाता है।
+- `https` के साथ, टारगेट के `caCert` और `insecureSkipVerify` रजिस्ट्री पर भी लागू होते हैं।
+
+हर रिकॉर्ड का मान वायर फ़ॉर्मेट है: बाइट `0`, रजिस्ट्री से 4 बाइट की स्कीमा id (big endian), Protobuf के लिए संदेश इंडेक्स `0`, फिर पेलोड: Avro बाइनरी, Protobuf या, JSON Schema के लिए, वही JSON जो ऊपर है। कुंजी `deviceId/tag` ही रहती है। `content-type` में `application/avro`, `application/x-protobuf` या `application/json` होता है।
+
+स्कीमा फ़ील्ड-दर-फ़ील्ड वही कहते हैं जो JSON कहता है। रीडिंग `ts` (Avro में `timestamp-micros`, Protobuf में `ts_micros`, JSON Schema में तारीख-समय स्ट्रिंग), `deviceId`, `tag`, `value` (nullable), `text` (nullable), `nonFinite`, `quality` और `unit` है; इवेंट `at`, `severity`, `category`, `subject`, `actor`, `message` और `detail` है, जो वह JSON है जिसे पंक्ति Avro और Protobuf में टेक्स्ट के रूप में ले जाती थी। फ़ील्ड केवल जोड़ा जाता है, डिफ़ॉल्ट के साथ, इसलिए बैकवर्ड कम्पैटिबिलिटी पर सेट रजिस्ट्री उन्हें लेती रहती है।
+
+Avro HotLoop का अपना एनकोडर है जो [hamba/avro](https://github.com/hamba/avro) (MIT) पर बना है; Protobuf Go की protobuf लाइब्रेरी की वायर एनकोडिंग से लिखा जाता है।
 
 **माप के टॉपिक पर क्या पहुँचता है।** हर माप के लिए एक JSON ऑब्जेक्ट, कुंजी `deviceId/tag` के साथ ताकि एक टैग के माप एक पार्टीशन में क्रम में रहें:
 
@@ -275,7 +318,7 @@ Azure Event Hubs को, और अपने कस्टम एंडपॉइ�
 
 **सत्यापित:** टारगेट का पूरा अनुबंध (आउटेज, रीस्टार्ट, अटका स्टोर, रिटेंशन), लॉगिन और क्षेत्र के अस्वीकरण, और वापस पढ़ा गया हर ऑब्जेक्ट। प्रमाण Garage 2.4.1 है। हस्ताक्षरकर्ता Amazon के दस्तावेज़ के दो उदाहरणों से जाँचा गया। **आगे:** यही अनुबंध स्वयं Amazon S3 के विरुद्ध चलाना।
 
-HotLoop Kafka API [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause) के ज़रिए बोलता है, जिसका श्रेय `NOTICE` में दिया गया है। इससे बाइनरी लगभग 5 MiB बड़ी हुई।
+HotLoop Kafka API को [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause) के ज़रिए बोलता है, उसके Kerberos पैकेज के साथ जो [gokrb5](https://github.com/jcmturner/gokrb5) (उदार लाइसेंस) पर है, और OAuth टोकन के लिए golang.org/x/oauth2 (BSD-3-Clause), सब `NOTICE` में दर्ज। इसने बाइनरी में लगभग 5 MiB जोड़े।
 
 ## इसका परीक्षण कैसे होता है
 

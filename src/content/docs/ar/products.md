@@ -17,8 +17,8 @@ HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو م�
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">التوثيق</a> | <a href="/relay/install/">التثبيت</a> | <a href="/releases/#hotloop-core">الملاحظات</a> | <a href="/roadmap/">خارطة الطريق</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">التوثيق</a> | <a href="/flow/install/">التثبيت</a> | <a href="/releases/#hotloop-flow">الملاحظات</a> | <a href="/flow/roadmap/">خارطة الطريق</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">التوثيق</a> | <a href="/cascade/running/">التثبيت</a> | <a href="/releases/#hotloop-cascade">الملاحظات</a> | <a href="/cascade/roadmap/">خارطة الطريق</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">التوثيق</a> | <a href="/codesys/install/">التثبيت</a> | <a href="/releases/codesys-0-3-10/">الملاحظات</a> | <a href="/codesys/roadmap/">خارطة الطريق</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">التوثيق</a> | <a href="/transmitter/install/">التثبيت</a> | <a href="/releases/transmitter-1-3-0/">الملاحظات</a> | <a href="/transmitter/roadmap/">خارطة الطريق</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">التوثيق</a> | <a href="/codesys/install/">التثبيت</a> | <a href="/releases/codesys-0-3-15/">الملاحظات</a> | <a href="/codesys/roadmap/">خارطة الطريق</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">التوثيق</a> | <a href="/transmitter/install/">التثبيت</a> | <a href="/releases/transmitter-1-4-0/">الملاحظات</a> | <a href="/transmitter/roadmap/">خارطة الطريق</a> |
 
 يقارن الجدول التالي بين منتجات الـ core الأربعة.
 
@@ -41,6 +41,8 @@ HotLoop ثمانية منتجات لأرض المصنع: أربعة تنمو م�
 قاعدة البيانات إعداد وليست صورة: يضع `HOTLOOP_DB_TYPE=sqlite` و`HOTLOOP_DB_PATH` أيًّا من الثلاثة على ملف SQLite دون أي حاوية لقاعدة البيانات (DEPLOYMENT.md، "SQLite"). تقبل المخططات الاختيار نفسه بصيغة `database.type`، وتقبله وحدات Quadlet بصيغة الأدلة `sqlite/`، ولا يقدّم كل منتج إلا قواعد البيانات المذكورة في الجدول أعلاه: طلب `timescaledb` من مخطط IoT يُفشل التثبيت. الانتقال من قاعدة بيانات إلى أخرى نسخة احتياطية ثم استعادة (BACKUP.md).
 
 احتفظ Gateway بالأسماء التي صدر بها حتى 4.17.0: الصورة `ghcr.io/hotloop-io/hotloop` والمخطط `hotloop`. ولا يحتاج من يشغّله إلى تغيير أي شيء.
+
+احتفظ Relay بالأسماء التي صدر بها قبل تغيير اسمه. ما زالت الصورة والمخطط ووحدة Quadlet ومتغيرات البيئة السابقة تعمل. يتضمن [مرجع Relay](/ar/relay/reference/) القائمة.
 
 ## ما في المنتج هو ما في الملف التنفيذي
 
@@ -95,7 +97,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 لجهاز ليس ضمن عنقود. يحتوي كل دليل منتج تحت `deploy/quadlet/` على خمس وحدات: `hotloop.network` و`hotloop.container` (التطبيق) و`hotloop-db.container` (قاعدة بياناته، بالصورة والإصدار نفسيهما اللذين يشغّلهما مخططه) و`hotloop-db.volume` و`hotloop-data.volume`. خطوات التثبيت في ترويسة كل `hotloop.container`، وباقي التفاصيل في [Podman Quadlet](/ar/install/quadlet/).
 
-تحتاج إلى Podman 5.0 أو أحدث. يأتي Debian Bookworm بالإصدار 4.3 الذي لا يدعم Quadlet إطلاقًا، لذا تحتاج لوحة ARM إلى Debian Trixie أو أحدث. يتبع التطبيق `:stable` ويحرّكه التحديث التلقائي في Podman، بينما تبقى قاعدة البيانات مثبّتة: يشرح [README الخاص بـ Quadlet](/ar/install/auto-update/) الكيفية والسبب. وأيًّا كانت طريقة التثبيت، ضع قاعدة البيانات على قرص SSD عبر USB لا على بطاقة SD. فالسجل يكتب طوال اليوم كل يوم، وبطاقات SD تموت من ذلك بالتحديد.
+تحتاج إلى Podman 5.0 أو أحدث. يأتي Debian Bookworm بالإصدار 4.3 الذي لا يتضمن Quadlet إطلاقًا، لذا يحتاج الجهاز منخفض التكلفة إلى Debian Trixie أو أحدث. يتبع التطبيق `:stable` ويحرّكه التحديث التلقائي في Podman، مع تثبيت قاعدة البيانات: يشرح [ملف README الخاص بـ Quadlet](/ar/install/auto-update/) الكيفية والسبب. مهما كانت طريقة التثبيت، ضع قاعدة البيانات على قرص SSD عبر USB وليس على بطاقة SD. يكتب السجل التاريخي طوال اليوم كل يوم، وبطاقات SD تموت بالضبط بسبب ذلك.
 
 ## الترقية إلى منتج أكبر في مكانه
 

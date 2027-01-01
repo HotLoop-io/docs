@@ -85,6 +85,10 @@ symbols card are base64 PNG data URLs in the card's `config`, so one file is the
 whole screen, and sending it is sending the picture too. The limits are the
 Glass screen's: 700 KB a picture and 2 MiB a screen.
 
+**Links between screens.** A `machine` card's `screen` and a markdown link of the
+form `[text](screen:dryer-5)` name another Glass screen by id. They are not in `requires`, and an import does not check them. That is because the screens of one plant are imported in any order. Where the screen is missing or not offered to the person, the tile and the link read as plain text. A screen file keeps the ids as
+written, so import the screens a tile opens with the same ids.
+
 **`requires`.** What the screen needs from the install it lands on, worked out
 from the cards: every tag it reads (with the type and unit it had where it was
 exported, and whether a button or setpoint writes to it) and the entities,

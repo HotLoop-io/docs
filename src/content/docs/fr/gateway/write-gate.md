@@ -108,5 +108,5 @@ Au-dessus de la porte, `safety.confirmWrites` (activé par défaut) fait demande
 L'application ne peut pas tout imposer, et mieux vaut le dire que vous laisser le supposer.
 
 - **Ce n'est pas un verrouillage de sécurité.** Un arrêt qui protège les personnes ou l'usine appartient à l'automate, câblé là où il doit l'être, pas à quoi que ce soit qui tourne sur un réseau.
-- **Elle ne surveille pas votre broker.** Si vous envoyez des commandes de nœud aux edge relays par MQTT, le contrôle d'accès du broker lui-même doit restreindre aux identifiants du Gateway le droit de les publier.
+- **Elle ne surveille pas votre broker.** Si vous envoyez des commandes de nœud aux relays par MQTT, le contrôle d'accès du broker lui-même doit restreindre aux identifiants du Gateway le droit de les publier.
 - **Le serveur OPC UA écrit via Safe writes.** Un utilisateur connecté avec `values.write` écrit un tag marqué inscriptible, et `safety.allowWrites` doit encore être actif. Une session anonyme reste en lecture seule. [Écrire un tag](/fr/edge/opc-ua-server/#écrire-un-tag) donne les codes d'état.

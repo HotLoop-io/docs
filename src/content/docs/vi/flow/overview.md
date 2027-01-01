@@ -3,10 +3,6 @@ title: "HotLoop Flow, công cụ luồng trực quan"
 description: "Công cụ luồng trực quan cho nhà máy trong một tệp nhị phân Go, mỗi hàng đợi có trần, bản triển khai xem xét được, luồng Node-RED hiện có nạp nguyên vẹn."
 ---
 
-:::note[Bao gồm cả những gì sắp có]
-Trang này cũng nói về một vài điểm mới hơn HotLoop Flow 2.18.5, bản phát hành mới nhất. Một phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết có gì thay đổi.
-:::
-
 **Đấu dây cho nhà máy. Xem xét nó như xem xét mã.**
 
 HotLoop Flow là công cụ luồng trực quan cho nhà máy, viết bằng Go. Bạn đấu nối cảm biến, broker, PLC và cơ sở dữ liệu trên một canvas, và nó chạy các đường nối đó trong một tệp nhị phân tĩnh đủ nhỏ cho một chiếc bo mạch, với bộ lập lịch không đổ khi một cảm biến bắt đầu gửi nhanh hơn thứ đọc nó.
@@ -37,7 +33,7 @@ Trong một đêm tồi tệ, điều đó có nghĩa là:
 
 Nó cũng chạy nguyên vẹn các luồng hiện có của bạn. Phần đó ở [bên dưới](/vi/flow/migrating-from-node-red/), vì đó là một tính năng, không phải điểm chính.
 
-Bản phát hành hiện tại là `2.18.5`. Image là `ghcr.io/hotloop-io/hotloop-flow:2.18.5` cho amd64 và arm64, kho Helm là `https://hotloop.io/hotloop-flow/`, và [Triển khai Flow](/vi/flow/deploying/) có Kubernetes, Podman và Quadlet. Nó có 117 loại nút cho thông điệp và 39 cho sơ đồ FlowLab. Dùng tại nhà là miễn phí, trường học, tổ chức phi lợi nhuận và cơ quan nhà nước cũng vậy, và dùng qua EmberNet, một nền tảng đối tác, kể cả dùng cho doanh nghiệp, không bị hạn chế, theo HotLoop Source License Agreement.
+Bản phát hành hiện tại là `2.23.2`. Image là `ghcr.io/hotloop-io/hotloop-flow:2.23.2` cho amd64 và arm64, kho Helm là `https://hotloop.io/hotloop-flow/`, và [Triển khai Flow](/vi/flow/deploying/) có Kubernetes, Podman và Quadlet. Nó có 117 loại nút cho thông điệp và 39 cho sơ đồ FlowLab. Dùng tại nhà là miễn phí, trường học, tổ chức phi lợi nhuận và cơ quan nhà nước cũng vậy, và dùng qua EmberNet, một nền tảng đối tác, kể cả dùng cho doanh nghiệp, không bị hạn chế, theo HotLoop Source License Agreement.
 
 ## Các con số
 
@@ -72,6 +68,6 @@ Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một bo mạch ARM giá
 
 Dòng cuối là dòng trung thực cho một máy luôn có tải. Bo mạch chạm ngưỡng nhiệt mềm trong chưa đầy một phút, bị giảm xung từ khoảng phút thứ hai và nằm ở 83 đến 86 C với xung nhịp 1.5 đến 1.7 GHz trong phần còn lại. [Trang benchmark](/vi/flow/benchmarks/#kết-quả-trên-bo-mạch-arm64-giá-rẻ) có toàn bộ lần chạy trên bo mạch.
 
-[Trang benchmark](/vi/flow/benchmarks/) có phương pháp và các lưu ý.
+[Trang benchmark](/vi/flow/benchmarks/) có phương pháp và các giới hạn đã đo.
 
 Bạn dùng nó ở nhà máy? [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.

@@ -3,10 +3,6 @@ title: "HotLoop Flow, il motore di flussi visuale"
 description: "Un motore di flussi visuale per l'impianto in un binario Go, con un tetto per coda, rilasci rivedibili e i flussi Node-RED caricati senza modifiche."
 ---
 
-:::note[Include ciò che sta per arrivare]
-Questa pagina descrive anche alcune novità più recenti di HotLoop Flow 2.18.5, l'ultima versione. Una parte potrebbe non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
-:::
-
 **Cablare l'impianto. Rivederlo come codice.**
 
 HotLoop Flow è un motore di flussi visuale per l'impianto, scritto in Go. Si collegano sensori, broker, PLC e database su una tela, e li esegue in un unico binario statico abbastanza piccolo per una scheda, con uno scheduler che non cede quando un sensore comincia a parlare più in fretta di ciò che lo legge.
@@ -37,7 +33,7 @@ Che cosa significa in una brutta notte:
 
 Esegue anche i flussi esistenti senza modifiche. Se ne parla [più sotto](/it/flow/migrating-from-node-red/), perché è una funzione, non il punto.
 
-La versione attuale è `2.18.5`. L'immagine è `ghcr.io/hotloop-io/hotloop-flow:2.18.5` per amd64 e arm64, il repository Helm è `https://hotloop.io/hotloop-flow/`, e [Distribuire Flow](/it/flow/deploying/) copre Kubernetes, Podman e Quadlet. Ha 117 tipi di nodo per i messaggi e 39 per i diagrammi FlowLab. L'uso domestico è gratuito, così come quello di scuole, organizzazioni non profit e pubblica amministrazione, e l'uso tramite EmberNet, una piattaforma partner, uso aziendale incluso, è illimitato, secondo l'HotLoop Source License Agreement.
+La versione attuale è `2.23.2`. L'immagine è `ghcr.io/hotloop-io/hotloop-flow:2.23.2` per amd64 e arm64, il repository Helm è `https://hotloop.io/hotloop-flow/`, e [Distribuire Flow](/it/flow/deploying/) copre Kubernetes, Podman e Quadlet. Ha 117 tipi di nodo per i messaggi e 39 per i diagrammi FlowLab. L'uso domestico è gratuito, così come quello di scuole, organizzazioni non profit e pubblica amministrazione, e l'uso tramite EmberNet, una piattaforma partner, uso aziendale incluso, è illimitato, secondo l'HotLoop Source License Agreement.
 
 ## I numeri
 
@@ -72,6 +68,6 @@ Lo stesso flusso e gli stessi comandi, il 2026-10-22, su una scheda ARM economic
 
 L'ultima riga è quella onesta per una macchina che resta sotto carico. La scheda ha raggiunto il limite di temperatura morbido in meno di un minuto, ha iniziato a ridurre la frequenza dopo circa due minuti ed è rimasta a 83 a 86 C con il clock a 1.5 a 1.7 GHz per il resto del tempo. La [pagina dei benchmark](/it/flow/benchmarks/#risultati-su-una-scheda-arm64-a-basso-costo) riporta la prova completa sulla scheda.
 
-La [pagina dei benchmark](/it/flow/benchmarks/) ha il metodo e le avvertenze.
+La [pagina dei benchmark](/it/flow/benchmarks/) ha il metodo e i limiti misurati.
 
 Lo si usa in uno stabilimento? [Usare HotLoop in azienda](/it/business/) spiega la licenza e come contattarci.

@@ -3,10 +3,6 @@ title: "Postura di sicurezza"
 description: "Senza accesso non si avvia, exec è disattivato, i nodi file sono delimitati e le credenziali sono cifrate. Cosa rifiuta Flow e come disattivarlo."
 ---
 
-:::note[Include ciò che sta per arrivare]
-Questa pagina descrive anche alcune novità più recenti di HotLoop Flow 2.18.5, l'ultima versione. Una parte potrebbe non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
-:::
-
 La regola di fondo: chiunque possa distribuire un flusso può far fare cose alla macchina, perché a questo servono i flussi. Quindi "chi può distribuire un flusso" lo decide l'operatore, e mai un valore predefinito.
 
 **Non si avvia senza autenticazione.** Non un avviso in un registro che nessuno legge, non un valore predefinito che si spera voi cambiate: un errore di avvio con la correzione stampata accanto. Disattivarla richiede `HOTLOOP_FLOW_INSECURE=true` nell'ambiente, perché un file di configurazione non può farlo da solo: il file è dove finisce un copia e incolla. Se lo fate, il registro avvisa a ogni avvio e l'editor porta un badge **no login**, così la persona successiva sa che la porta è aperta.

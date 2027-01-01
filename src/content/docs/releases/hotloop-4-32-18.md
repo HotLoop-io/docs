@@ -7,4 +7,4 @@ sidebar:
   label: "4.32.18"
 ---
 
-4.32.18 is the multi-arch build of 4.32.17: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64. Everything in 4.32.17 is in it, so read [4.32.17](https://github.com/HotLoop-io/hotloop/releases/tag/v4.32.17) for what changed.
+4.32.18 is the multi-arch build of 4.32.17: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64. Everything in 4.32.17 is in it, so read [4.32.17](/releases/hotloop-4-32-17/) for what changed.

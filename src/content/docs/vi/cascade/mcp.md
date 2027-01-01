@@ -9,7 +9,7 @@ MCP chạy theo cả hai chiều trong Cascade. Trang này có hai nửa. [Máy 
 
 Cascade có một máy chủ MCP, và nó vừa đọc vừa ghi. Nó được phát hành ở trạng thái bật, tại `/mcp` cùng địa chỉ với API và trình soạn thảo, và một tác tử kết nối vào đó có thể làm những gì người giữ khóa của nó làm được, không hơn. Không có chế độ chỉ đọc nào để bạn phải đi vòng, vì một máy chủ mà tác tử chỉ nhìn được mà không chạm được thì chỉ là một trang trạng thái, và bạn đã có sẵn một trang như vậy rồi.
 
-92 công cụ, và mỗi công cụ là một tuyến của REST API. Một lệnh gọi không đi bên cạnh tuyến, mà đi qua nó: trình xử lý của chính tuyến kiểm tra quyền, xác thực nội dung, thực hiện thay đổi và ghi dòng kiểm toán. Không có gì được sao chép vào máy chủ MCP để lệch đi, và không có gì bị bỏ ra ngoài để bị lách qua.
+106 công cụ, và mỗi công cụ là một tuyến của REST API. Một lệnh gọi không đi bên cạnh tuyến, mà đi qua nó: trình xử lý của chính tuyến kiểm tra quyền, xác thực nội dung, thực hiện thay đổi và ghi dòng kiểm toán. Không có gì được sao chép vào máy chủ MCP để lệch đi, và không có gì bị bỏ ra ngoài để bị lách qua.
 
 Điều đó có nghĩa là: nếu một quy trình, thông tin đăng nhập, dự án hay con người là thứ bạn đổi được từ trình soạn thảo, thì một tác tử cầm khóa của bạn cũng đổi được, trong giới hạn vai trò của bạn, và nhật ký kiểm toán ghi rằng đó là một tác tử và là tác tử nào.
 
@@ -132,6 +132,20 @@ Các công cụ có nội dung nhận một `body`, cùng JSON mà REST API nh�
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | đọc |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | đọc |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | đọc |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | đọc |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | ghi |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | đọc |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | ghi |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | đọc |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | ghi |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | ghi |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | đọc |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | ghi |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | đọc |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | đọc |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | ghi |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | ghi |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ Mười tuyến tự từ chối khóa vì chúng cần một người đã đă
 
 Một bước tác tử có thể gọi công cụ trên các máy chủ MCP bên ngoài. Đó có thể là máy chủ của hệ thống lịch sử, CMMS, nhà cung cấp, hoặc một máy chủ do chính đội của bạn vận hành. Nó bật sẵn, không có gì để bật. Bước đó là `ai.agent`, "AI: run an agent". Công cụ của nó giờ có hai loại đứng cạnh nhau. Một loại là các quy trình khác trong cùng dự án, như trước. Loại kia là công cụ của các máy chủ MCP bạn thêm vào.
 
-Nó nói HTTP dạng luồng, và HTTP+SSE cũ hơn cho các máy chủ chưa chuyển sang. Nó dùng các phiên bản giao thức mà chính máy chủ của Cascade nói. Máy khách đề nghị bản mới nhất, 2026-07-28. Nó chốt ở bản mới nhất mà máy chủ cũng có, xuống tới 2024-11-05. Quá trình bắt tay và mỗi lệnh gọi đều chạy trên TLS. Máy khách dùng ML-KEM-1024 với P-384 cho trao đổi khóa hậu lượng tử. Nó chỉ quay về loại cổ điển với máy chủ không có loại này.
+Nó nói HTTP truyền phát, và HTTP+SSE cũ hơn cho các máy chủ chưa chuyển sang. Nó dùng các phiên bản giao thức mà chính máy chủ của Cascade nói. Máy khách đưa ra bản mới nhất, 2026-07-28. Nó chốt ở bản mới nhất mà máy chủ cũng có, lùi xuống tới 2024-11-05. Bắt tay và mọi lời gọi đều chạy trên TLS. Máy khách ưu tiên phép trao đổi khóa hậu lượng tử mạnh nhất, ML-KEM-1024 với P-384. Nó chỉ quay về kiểu cổ điển với máy chủ không cung cấp phép này.
 
 ### Máy chủ là một thông tin xác thực
 

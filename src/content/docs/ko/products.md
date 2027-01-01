@@ -17,8 +17,8 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">문서</a> | <a href="/relay/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">문서</a> | <a href="/flow/install/">설치</a> | <a href="/releases/#hotloop-flow">노트</a> | <a href="/flow/roadmap/">로드맵</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">문서</a> | <a href="/cascade/running/">설치</a> | <a href="/releases/#hotloop-cascade">노트</a> | <a href="/cascade/roadmap/">로드맵</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">문서</a> | <a href="/codesys/install/">설치</a> | <a href="/releases/codesys-0-3-10/">노트</a> | <a href="/codesys/roadmap/">로드맵</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">문서</a> | <a href="/transmitter/install/">설치</a> | <a href="/releases/transmitter-1-3-0/">노트</a> | <a href="/transmitter/roadmap/">로드맵</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">문서</a> | <a href="/codesys/install/">설치</a> | <a href="/releases/codesys-0-3-15/">노트</a> | <a href="/codesys/roadmap/">로드맵</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">문서</a> | <a href="/transmitter/install/">설치</a> | <a href="/releases/transmitter-1-4-0/">노트</a> | <a href="/transmitter/roadmap/">로드맵</a> |
 
 다음 표는 코어 네 제품을 비교합니다.
 
@@ -42,6 +42,8 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
 
 Gateway는 4.17.0까지 출시된 이름을 그대로 씁니다. 이미지는 `ghcr.io/hotloop-io/hotloop`, 차트는 `hotloop`입니다. 이미 쓰고 계신 분은 아무것도 바꿀 필요가 없습니다.
 
+Relay는 이름이 바뀌기 전에 배포되던 이름을 그대로 유지합니다. 이전 이미지, 차트, Quadlet 유닛, 환경 변수가 계속 동작합니다. 전체 목록은 [Relay 레퍼런스](/ko/relay/reference/)에 있습니다.
+
 ## 제품에 들어 있는 것은 바이너리에 들어 있는 것입니다
 
 제품은 설정이 아니라 빌드입니다. `-tags hotloop_iot`는 IoT를, `-tags hotloop_edge`는 Edge를 빌드하고, 태그가 없으면 Gateway가 빌드됩니다. 제품에 없는 기능은 꺼져 있는 것이 아니라 아예 없습니다. IoT 이미지에는 OPC UA 서버가 아예 들어 있지 않으므로 어떤 환경 변수나 values 파일, 어떤 실수로도 켤 수 없습니다.
@@ -57,7 +59,7 @@ Gateway는 4.17.0까지 출시된 이름을 그대로 씁니다. 이미지는 `g
 
 - **저렴한 ARM 보드, 스마트 플러그, 센서 몇 개, Tasmota와 Zigbee2MQTT가 가득한 MQTT 브로커, 또는 책상 위의 PLC 한 대:** IoT. 이미지가 가장 작고(arm에서 약 58 MB) 일반 PostgreSQL 이미지는 TimescaleDB의 6분의 1이어서, SD 카드에서는 이 숫자가 중요합니다.
 - **라인 옆에 고정한 박스로, OPC UA로 SCADA에 데이터를 주거나 Sparkplug로 상위에 게시하며 상위 연결이 끊겨도 버티는 경우:** Edge.
-- **사이트 전체: 모든 라인, 일정에 따라 메일로 보내는 보고서, 보고를 올리는 엣지 릴레이, 한 화면에서 보는 여러 사이트:** Gateway.
+- **사이트 전체: 모든 라인, 일정에 따라 메일로 보내는 보고서, 보고를 올리는 릴레이, 한 화면에서 보는 여러 사이트:** Gateway.
 - **폴링하고 전달만 하면 되고 관리할 데이터베이스가 없어야 하는 박스:** Relay. [Relay 레퍼런스](/ko/relay/reference/)를 참조하세요.
 
 ## 크기
@@ -95,7 +97,7 @@ EmberNet에서는 제품마다 App Store에 별도의 카드가 있습니다. "H
 
 클러스터에 속하지 않은 장비용입니다. `deploy/quadlet/` 아래의 제품 디렉터리마다 유닛이 다섯 개 있습니다. `hotloop.network`, `hotloop.container`(앱), `hotloop-db.container`(차트가 실행하는 것과 같은 이미지와 버전의 데이터베이스), `hotloop-db.volume`, `hotloop-data.volume`입니다. 설치 절차는 각 `hotloop.container`의 머리말에 있고, 나머지는 [Podman Quadlet](/ko/install/quadlet/)에 있습니다.
 
-Podman 5.0 이상이 필요합니다. Debian Bookworm에는 Quadlet이 아예 없는 4.3이 들어 있으므로, 보드에는 Debian Trixie 이상이 필요합니다. 앱은 `:stable`을 따르고 Podman의 자동 업데이트가 앱을 옮기며 데이터베이스는 고정됩니다. 방법과 이유는 [Quadlet README](/ko/install/auto-update/)에 있습니다. 어떤 방식으로 설치하든 데이터베이스는 SD 카드가 아니라 USB SSD에 두세요. 이력은 매일 온종일 기록되며, SD 카드는 바로 그 때문에 죽습니다.
+이들은 Podman 5.0 이상이 필요합니다. Debian Bookworm은 Quadlet이 아예 없는 4.3을 포함하므로, 저가형 장비에는 Debian Trixie 이상이 필요합니다. 앱은 `:stable`을 따르고 Podman의 자동 업데이트가 이를 옮기며 데이터베이스는 고정됩니다. 방법과 이유는 [Quadlet README](/ko/install/auto-update/)에 있습니다. 어떤 방식으로 설치하든 데이터베이스는 SD 카드가 아니라 USB SSD에 두세요. 이력은 매일 하루 종일 기록되며, SD 카드는 바로 그것 때문에 죽습니다.
 
 ## 다시 설치하지 않고 더 큰 제품으로 올리기
 

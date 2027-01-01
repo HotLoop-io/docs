@@ -3,10 +3,6 @@ title: "HotLoop Flow, den visuelle flytmotoren"
 description: "En visuell flytmotor for fabrikkgulvet i én Go-binær, med tak på hver kø, gjennomgåbare utrullinger og dine Node-RED-flyter lastet uendret."
 ---
 
-:::note[Dekker det som kommer]
-Denne siden dekker også noen ting som er nyere enn HotLoop Flow 2.18.5, den siste utgaven. Deler av det er kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
-:::
-
 **Koble anlegget. Se det over som kode.**
 
 HotLoop Flow er en visuell flytmotor for fabrikkgulvet, skrevet i Go. Du kobler sensorer, brokere, PLS-er og databaser sammen på et lerret, og den kjører koblingene i én statisk binær som er liten nok for en ARM-boks, med en planlegger som ikke faller sammen når en sensor begynner å snakke raskere enn det som leser den.
@@ -37,7 +33,7 @@ Hva det betyr en dårlig natt:
 
 Den kjører også de eksisterende flytene dine uendret. Det står [lenger ned](/nb/flow/migrating-from-node-red/), fordi det er en funksjon, ikke poenget.
 
-Gjeldende utgivelse er `2.18.5`. Avbildningen er `ghcr.io/hotloop-io/hotloop-flow:2.18.5` for amd64 og arm64, Helm-repoet er `https://hotloop.io/hotloop-flow/`, og [Deploye Flow](/nb/flow/deploying/) har Kubernetes, Podman og Quadlet. Den har 117 nodetyper for meldinger og 39 for FlowLab-diagrammer. Bruk hjemme er gratis, det samme er bruk i skoler, ideelle organisasjoner og offentlig sektor, og bruk gjennom EmberNet, en partnerplattform, forretningsbruk inkludert, er ubegrenset, under HotLoop Source License Agreement.
+Gjeldende utgivelse er `2.23.2`. Avbildningen er `ghcr.io/hotloop-io/hotloop-flow:2.23.2` for amd64 og arm64, Helm-repoet er `https://hotloop.io/hotloop-flow/`, og [Deploye Flow](/nb/flow/deploying/) har Kubernetes, Podman og Quadlet. Den har 117 nodetyper for meldinger og 39 for FlowLab-diagrammer. Bruk hjemme er gratis, det samme er bruk i skoler, ideelle organisasjoner og offentlig sektor, og bruk gjennom EmberNet, en partnerplattform, forretningsbruk inkludert, er ubegrenset, under HotLoop Source License Agreement.
 
 ## Tallene
 
@@ -72,6 +68,6 @@ Samme flyt og samme kommandoer, 2026-10-22, på en rimelig ARM-boks (8 GB, fire 
 
 Den siste raden er den ærlige for en maskin som holder seg belastet. Boksen nådde den myke temperaturgrensen på under et minutt, strupet fra omtrent to minutter og ble liggende på 83 til 86 C med klokken på 1.5 til 1.7 GHz resten av tiden. [Referansetestsiden](/nb/flow/benchmarks/#resultater-på-en-rimelig-arm64-boks) har hele kjøringen på boksen.
 
-[Referansetestsiden](/nb/flow/benchmarks/) har metoden og forbeholdene.
+[Referansetestsiden](/nb/flow/benchmarks/) har metoden og de målte grensene.
 
 Skal du bruke den i et anlegg? [Bruke HotLoop i en bedrift](/nb/business/) dekker lisensen og hvordan du når oss.

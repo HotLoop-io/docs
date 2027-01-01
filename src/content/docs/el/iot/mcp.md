@@ -345,13 +345,16 @@ save_tag done.
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
 
 ### Διαχείριση
 
-Οι λογαριασμοί χρηστών, οι ρυθμίσεις, τα αντίγραφα ασφαλείας, η πολιτική κλιμάκωσης, οι προορισμοί του historian, οι συνδέσεις του broker, ο στόλος των edge relays και οι προγραμματισμένες αναφορές ανήκουν στον διαχειριστή, και είναι κι αυτά εργαλεία: σαράντα τρία, με το ίδιο μοτίβο όπως τα υπόλοιπα. Το καθένα είναι μία διαδρομή που τρέχει από τον δικό της χειριστή με το δικαίωμα που ζητά αυτή η διαδρομή (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), έναν λόγο για κάθε αλλαγή και τον πράκτορα στη γραμμή ελέγχου. Μια διαδρομή που αρνείται, αρνείται έναν πράκτορα με τα ίδια λόγια. Οι αναγνώσεις (τα εργαλεία `list_` και `get_`) δεν χρειάζονται λόγο ούτε διακόπτη εγγραφής, και χρειάζονται ακόμη τον ρόλο εγγραφής του καλούντος όταν έχει οριστεί, επειδή το δικαίωμα που φέρουν είναι του διαχειριστή. Τα εργαλεία στόλου και αναφορών υπάρχουν μόνο σε προϊόν που έχει τη λειτουργία.
+Οι λογαριασμοί χρηστών, οι ρυθμίσεις, τα αντίγραφα ασφαλείας, η πολιτική κλιμάκωσης, οι προορισμοί του historian, οι συνδέσεις του broker, ο στόλος των relays και οι προγραμματισμένες αναφορές ανήκουν στον διαχειριστή, και είναι κι αυτά εργαλεία: σαράντα τρία, με το ίδιο μοτίβο όπως τα υπόλοιπα. Το καθένα είναι μία διαδρομή που τρέχει από τον δικό της χειριστή με το δικαίωμα που ζητά αυτή η διαδρομή (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), έναν λόγο για κάθε αλλαγή και τον πράκτορα στη γραμμή ελέγχου. Μια διαδρομή που αρνείται, αρνείται έναν πράκτορα με τα ίδια λόγια. Οι αναγνώσεις (τα εργαλεία `list_` και `get_`) δεν χρειάζονται λόγο ούτε διακόπτη εγγραφής, και χρειάζονται ακόμη τον ρόλο εγγραφής του καλούντος όταν έχει οριστεί, επειδή το δικαίωμα που φέρουν είναι του διαχειριστή. Τα εργαλεία στόλου και αναφορών υπάρχουν μόνο σε προϊόν που έχει τη λειτουργία.
 
 Δύο πράγματα ανήκουν στις ίδιες τις διαδρομές και αξίζει να τα γνωρίζετε πριν βασιστείτε σε ένα εργαλείο:
 
@@ -397,12 +400,14 @@ save_tag done.
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+Τα εργαλεία δημιουργίας και ενημέρωσης δέχονται το ίδιο σώμα με τη φόρμα, οπότε οι ρυθμίσεις Kerberos, OAuth, πιστοποιητικού πελάτη και registry σχημάτων ενός προορισμού Kafka ορίζονται με τον ίδιο τρόπο μέσω MCP: στο `options` (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` και τα υπόλοιπα) και στο `secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), που γράφονται και δεν διαβάζονται ποτέ πίσω: το `list_historian_targets` λέει ποια είναι αποθηκευμένα στο `secretsSet`. Δείτε [Προορισμοί ιστορικού](/el/iot/historian-targets/#σύνδεση).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**Ο στόλος των edge relays (Gateway)**
+**Ο στόλος των relays (Gateway)**
 
 | Εργαλείο | Διαδρομή | Άδεια |
 |---|---|---|

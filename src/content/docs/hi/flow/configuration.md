@@ -3,10 +3,6 @@ title: "कॉन्फ़िगरेशन"
 description: "Flow जो हर सेटिंग पढ़ता है, उसका डिफ़ॉल्ट, उसका एनवायरनमेंट ओवरराइड और गलत मान स्टार्टअप पर क्या करता है।"
 ---
 
-:::note[आने वाली बातें भी शामिल हैं]
-यह पेज HotLoop Flow 2.18.5, यानी सबसे नए रिलीज़, से भी नई कुछ बातें बताता है। इनमें से कुछ आपके इंस्टॉल किए हुए संस्करण में न हों। [रिलीज़ नोट्स](/hi/releases/) बताते हैं कि क्या बदला।
-:::
-
 एनवायरनमेंट ओवरराइड के साथ डिक्लेरेटिव YAML। आप इसे बिना चलाए मान्य कर सकते हैं, इसका अंतर देख सकते हैं, इसे ConfigMap से बना सकते हैं और इस पर सोच-विचार कर सकते हैं, जो एक कॉन्फ़िग फ़ाइल से अपेक्षित सब कुछ है, और इससे ज़्यादा नहीं। नीचे का हर फ़ील्ड वैकल्पिक है और अपने डिफ़ॉल्ट के साथ दिखाया गया है।
 
 ```yaml
@@ -27,6 +23,9 @@ data:
   credentialSecret: ""      # empty means plaintext, which is refused by default
   allowPlaintextCredentials: false
   backupGenerations: 3
+
+writes:
+  enabled: true             # the write gate's master switch; off refuses every Modbus write and records it as refused
 
 history:
   retain: 100               # deployment records kept under data.dir/deployments; 0 keeps all
@@ -75,7 +74,7 @@ discovery:
   allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: true
+  enabled: false            # ships off; true turns it on, for the commands named here
   allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
@@ -144,9 +143,10 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | कलेक्टर के हेडर, अल्पविराम से अलग किए गए `Name=value` जोड़े, फ़ाइल में दिए गए हेडर में जुड़ते हैं। ऐसी API कुंजी के लिए जिसका ConfigMap में रहना ठीक नहीं। |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | टिकाऊ वायर का डिस्क कोटा, और डिलीवर हुआ संदेश पूरा चिह्नित होने के लिए कितनी देर इंतज़ार करता है। |
 | `HOTLOOP_FLOW_TESTS_GATE` | [डिप्लॉय गेट](/hi/flow/tests/#डिप्लॉय-गेट), डिफ़ॉल्ट रूप से चालू; `false` इसे बंद करता है। |
+| `HOTLOOP_FLOW_WRITES_ENABLED` | [राइट गेट](/hi/flow/write-gate/) का मास्टर स्विच, डिफ़ॉल्ट रूप से चालू; `false` हर Modbus राइट अस्वीकार करता है और हर एक को अस्वीकृत के रूप में दर्ज करता है। |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | लॉगिंग। |
 | `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | डिस्कवरी नोड, डिफ़ॉल्ट रूप से चालू; `false` इन्हें बंद करता है। कॉमा से अलग किए CIDR डिफ़ॉल्ट निजी रेंज की जगह लेते हैं। |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | exec नोड, डिफ़ॉल्ट रूप से चालू; `false` इसे बंद करता है। कॉमा से अलग किए कमांड डिफ़ॉल्ट फ़ील्ड टूल की जगह लेते हैं। |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | exec नोड, डिफ़ॉल्ट रूप से बंद; `true` इसे चालू करता है, और इसके लिए `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` में कमांड (अल्पविराम से अलग) देने पड़ते हैं, क्योंकि बिना किसी कमांड के चालू करना स्टार्टअप त्रुटि है। |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | प्लगइन कहाँ हैं, और भरोसेमंद पब्लिशर कुंजियाँ। अल्पविराम से अलग कुंजियाँ। |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | प्लगइन क्या इस्तेमाल कर सकते हैं: `name=cap,cap;name=cap`। |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | प्लगइन नोड की मेमोरी और प्रति संदेश समय की ऊपरी सीमाएँ। |

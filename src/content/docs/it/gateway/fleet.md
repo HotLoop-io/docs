@@ -3,13 +3,13 @@ title: "Gestione della flotta"
 description: "Segui ogni Relay dalle sue nascite e morti Sparkplug e invia rebirth, riavvio o un nuovo file dei dispositivi senza andare fino al box."
 ---
 
-La gestione della flotta, dalla 4.7.0, permette al Gateway di tenere traccia degli edge relay registrati, di sapere se sono vivi e, per un operatore autorizzato, di chiedere a uno di fare rebirth, riavviarsi o adottare una configurazione appena inviata. Si attiva con `HOTLOOP_FLEET_ENABLED` e si punta al broker su cui pubblicano i tuoi edge relay.
+La gestione della flotta, dalla 4.7.0, permette al Gateway di tracciare i relay registrati, di sapere se sono vivi e, per un operatore autorizzato, di chiedere a uno di fare un rebirth, di riavviarsi o di adottare una configurazione appena inviata. È attiva per impostazione predefinita nel Gateway: senza `HOTLOOP_FLEET_BROKER` resta in ascolto sul broker incorporato del Gateway stesso, con l'accesso fatto come HotLoop, quindi un relay puntato al Gateway compare senza configurare nulla. Un Gateway con il broker incorporato disattivato resta inattivo finché non ne ha uno o finché un broker non viene indicato in `HOTLOOP_FLEET_BROKER`.
 
 ## Che cosa non è
 
-La gestione della flotta ha una propria connessione MQTT, separata, e risponde a un'altra domanda: se un edge relay *registrato* è vivo, non quale valore ha uno dei suoi tag. Agganciarla al driver che interroga i tag avrebbe costretto a configurare un Dispositivo compatibile solo per vedere la flotta, oppure a mettere mano alla contabilità privata per nodo di quel pacchetto, che non è mai stata pensata per essere condivisa.
+La gestione della flotta ha una propria connessione MQTT, separata, e risponde a un'altra domanda: se un relay *registrato* è vivo, non quale valore ha uno dei suoi tag. Agganciarla al driver che interroga i tag avrebbe costretto a configurare un Dispositivo compatibile solo per vedere la flotta, oppure a mettere mano alla contabilità privata per nodo di quel pacchetto, che non è mai stata pensata per essere condivisa.
 
-**Non è automatica.** Un edge relay che compare sul broker non diventa per questo membro della flotta. L'appartenenza si dichiara, con una riga in `fleet_members` creata tramite `POST /api/fleet`, la stessa distinzione che questa applicazione già fa tra un tag scoperto da un driver e un tag configurato da una persona. Un NBIRTH di un gruppo o nodo che nessuno ha registrato viene scritto a livello debug e per il resto ignorato.
+**Non è automatica.** Un relay che compare sul broker non diventa per questo membro della flotta. L'appartenenza si dichiara, con una riga in `fleet_members` creata tramite `POST /api/fleet`, la stessa distinzione che questa applicazione già fa tra un tag scoperto da un driver e un tag configurato da una persona. Un NBIRTH di un gruppo o nodo che nessuno ha registrato viene scritto a livello debug e per il resto ignorato.
 
 ## Come si incastra tutto
 
@@ -44,7 +44,7 @@ Un file inviato finisce nel volume dati del relay, non sopra il suo file locale 
 
 ## Che cosa esegue ogni relay, e come si aggiorna
 
-Ogni relay mette la sua versione e l'impronta della sua immagine in ogni nascita, e lo stesso fa un Edge o un Gateway con la pubblicazione edge attiva, quindi un box registrato qui come membro mostra le stesse cose (metriche di tipo stringa chiamate `Node Info/Version` e `Node Info/ImageDigest`, senza alias, così un host Sparkplug che non le conosce le ignora). `GET /api/fleet` le mostra come `release` su ogni membro: `version`, `imageDigest` e `since`, quando il Gateway ha sentito per la prima volta quella build. Un relay precedente non ne riporta nessuna, e il Gateway non ne dice nulla invece di inventare una "build sconosciuta".
+Ogni relay mette la sua versione e l'impronta della sua immagine in ogni nascita, e lo stesso fa un Edge o un Gateway con la pubblicazione edge attiva, quindi un box registrato qui come membro mostra le stesse cose (metriche di tipo stringa chiamate `HotLoop/Version` e `HotLoop/ImageDigest`, senza alias, così un host Sparkplug che non le conosce le ignora; i relay precedenti a questa versione le dicono come `Node Info/...`, e il Gateway legge entrambe). `GET /api/fleet` le mostra come `release` su ogni membro: `version`, `imageDigest` e `since`, quando il Gateway ha sentito per la prima volta quella build. Un relay precedente non ne riporta nessuna, e il Gateway non ne dice nulla invece di inventare una "build sconosciuta".
 
 Quando la build di un membro cambia, il Gateway la scrive nel log di sistema come evento `config` su quel membro, con la vecchia e la nuova versione e impronta nel dettaglio (`{"kind":"fleet.release",...}`). Viene registrata anche la prima build che sente, come riferimento con cui misurare la successiva. Sopravvive al riavvio del Gateway, perché l'ultimo record viene riletto dal log: un riavvio non inventa mai un aggiornamento. È la traccia di audit di ogni aggiornamento che un relay riceve, per qualunque via (il timer di Podman, un'approvazione, `helm upgrade`, qualcuno sul box), perché il Gateway non causa un aggiornamento e può solo segnalarlo. Un tag mobile è il modo in cui si aggiorna `:stable`, quindi viene registrata anche un'impronta diversa sotto la stessa versione, come "un'immagine diversa della stessa versione".
 
@@ -74,8 +74,8 @@ Due livelli, volutamente non uno solo:
 
 | Variabile | Predefinito | <span class="sr-only">Dettagli</span> |
 |---|---|---|
-| `HOTLOOP_FLEET_ENABLED` | `false` | La funzione è disattivata finché non viene impostata |
-| `HOTLOOP_FLEET_BROKER` | n/a | Obbligatoria se attiva. Un host semplice, `host:port` o un URL completo |
+| `HOTLOOP_FLEET_ENABLED` | `true` | Imposti `false` per disattivare la gestione della flotta. Imposti `true` su un dispositivo senza broker incorporato e senza `HOTLOOP_FLEET_BROKER` e HotLoop rifiuta di avviarsi, dicendolo |
+| `HOTLOOP_FLEET_BROKER` | il broker incorporato | Un host semplice, `host:port` o un URL completo. Se non è impostato, il gestore della flotta usa il broker del Gateway e il suo accesso (`HOTLOOP_FLEET_USER` e `_PASSWORD`, `_TLS` non si applicano) |
 | `HOTLOOP_FLEET_USER` / `_PASSWORD` | n/a | Credenziali del broker |
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Da attivare per singolo deployment; non impostarlo mai come predefinito |

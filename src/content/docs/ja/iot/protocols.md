@@ -1,6 +1,6 @@
 ---
 title: "PLC ゲートウェイのネイティブドライバー"
-description: "ネイティブドライバー 19 種の PLC ゲートウェイ。OPC UA、Modbus TCP、MQTT Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP に対応。"
+description: "ネイティブドライバー 20 種の PLC ゲートウェイ。OPC UA、Modbus TCP、MQTT Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP。"
 ---
 
 このドキュメントは、ゲートウェイが何を話せるのか、各ドライバーをどこまで検証したのか、それ以外のものにはどう対処するのかを正確に説明します。最初に読むべきドキュメントであり、他の記述と食い違うときに信頼すべきものです。
@@ -13,11 +13,11 @@ EtherNet/IP のタグを、Modbus、OPC UA、MQTT と同じ名前空間に取り
 
 ## HotLoop は Modbus 以外にも使える PLC ゲートウェイですか
 
-はい。HotLoop には、OPC UA、Modbus TCP と RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP、SNMP を含む、19 のネイティブドライバーが付いています。各ドライバーには、何に対してテストしたかが記載されています。PLC ゲートウェイとしては、Modbus TCP ゲートウェイ、OPC UA ゲートウェイ、MQTT Sparkplug B ゲートウェイ、Siemens S7 ゲートウェイが 1 つのプログラムに入っています。
+はい。HotLoop には、OPC UA、Modbus TCP と RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、BACnet/IP、SNMP を含む 20 種のネイティブドライバーが入っています。各ドライバーには、何に対してテストしたかが記されています。PLC ゲートウェイとしては、Modbus TCP ゲートウェイ、OPC UA ゲートウェイ、MQTT Sparkplug B ゲートウェイ、Siemens S7 ゲートウェイが 1 つのプログラムに収まっています。
 
 ## ネイティブドライバー
 
-HotLoop は 19 のプロトコルをネイティブに話し、すべて 1 つのバイナリにコンパイルされています。OPC UA、Modbus TCP/RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP と REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access、Box health、そしてテキストとシリアルのプロトコル(定義が記述するすべてのプロトコルに 1 つのドライバー。[シリアルとテキストのプロトコルデバイス](/ja/iot/serial-protocols/)を参照)です。インストールするプラグインも、購入するドライバーパックもありません。さらに 8 つのプロトコル(PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen、FANUC FOCAS)は、[ゲートウェイモード](#それ以外すべて-ゲートウェイモード)から入ってきます。
+HotLoop は 20 のプロトコルをネイティブに話し、すべて 1 つのバイナリにコンパイルされています。OPC UA、Modbus TCP/RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP と REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、IEC 61850、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access、Box health、そしてテキストとシリアルのプロトコル(定義が記述するすべてのプロトコルに対して 1 つのドライバー。[シリアルとテキストプロトコルのデバイス](/ja/iot/serial-protocols/)を参照)です。インストールするプラグインも、購入するドライバーパックもありません。さらに 8 つのプロトコル(PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen、FANUC FOCAS)は[ゲートウェイモード](#それ以外すべて-ゲートウェイモード)経由で入ります。
 
 ## 各ドライバーを何に対して動かしたか
 
@@ -209,7 +209,7 @@ OPC UA は、Ignition 8.3.9 と独立した OPC UA サーバーに対して、`N
 
 **逆の方向も検証済みです。Ignition 8.3.9 の OPC UA クライアントが HotLoop の OPC UA サーバーを読み取ります。**HotLoop の viewer としてサインインし、Ignition が提供するすべてのセキュリティポリシーとモードで確認しました。セットアップ、双方向の証明書の信頼、注意点、ポリシーの一覧は [OPC UA サーバー](/ja/edge/opc-ua-server/#クライアントとしての-ignition-83)にあります。これにより HotLoop のバグが 2 件見つかり、どちらも修正済みです。コンテナーを作り直すたびにサーバーが新しい証明書を生成し、アップグレードのたびに Ignition の信頼が壊れていたこと、そして Discover tags がすべてのタグを float と宣言していたため、テキストのタグが Ignition に `Bad_TypeMismatch` で届いていたことです(上記)。
 
-次に: HotLoop の Sparkplug エッジノードと Relay が Ignition の MQTT Engine を相手に動きます。
+ロードマップの表には、各実行が確認した内容があります。
 
 ### OPC UA PubSub (UADP)
 
@@ -295,7 +295,7 @@ DataSet のフィールドは、タグ、複数のタグでできた配列、ま
 
 ### CODESYS
 
-CODESYS Control ランタイム(Linux SL、ARM64、Windows、仮想 PLC)を実行する PLC を、プログラマーが変数に付けた名前で読み書きします。ノード ID ではなく `Application.GVL_Line.rTemp` です。CODESYS の PLC に必要なものを足した OPC UA ドライバーなので、[OPC UA: セキュリティと認証情報](#opc-ua-セキュリティと認証情報)の内容はすべてこれにも当てはまり、そのオプションがそのまま使えます。
+CODESYS Control ランタイム(Linux SL、ARM64、低価格の ARM 機器、Windows、仮想 PLC)を実行する PLC で、ノード id ではなく、プログラマーが変数に付けた名前 `Application.GVL_Line.rTemp` で読み書きします。CODESYS PLC に追加で必要なものを備えた OPC UA ドライバーなので、[OPC UA: セキュリティと資格情報](#opc-ua-セキュリティと認証情報)の内容はすべてそのまま当てはまり、オプションもそれらのオプションです。
 
 **PLC 自身のアラーム。** Alarm Configuration を持つプロジェクトは、アラームを PLC のアラームマネージャーに持っています。プロジェクトに HotLoop Alarms ライブラリのブロックがあれば([CODESYS アラーム](/ja/iot/codesys-alarms/)を参照)、HotLoop はデバイスが接続された時点からそれらのアラームをアラームリストに表示し、HotLoop で行った確認応答はアラームマネージャーに戻ります。実際の CODESYS Control for Linux SL 4.22.0.0 ランタイムでライブ検証済みです。トリップ、確認応答、リセット、確認。
 
@@ -352,7 +352,7 @@ coil:5                      a single coil
 
 **ワード順序**は人が最もよく間違える設定で、順序の誤った float は画面上では明らかな間違いに見えず、真実ではないもっともらしい数字になります。ベンダーのマニュアルが載せている名前で、4 つの並びをすべてサポートします。`ABCD`、`CDAB`、`BADC`、`DCBA`。デバイスの既定は `byteOrder` で設定し、タグごとに 4 番目のアドレスフィールドで上書きします。
 
-**アドレス指定**は加工しない 0 始まりです。図面が従来の 40001 形式の番号を使っているなら、`oneBased: true` にして、図面の番号をそのまま書いてください。これを 1 つ間違えるのは、Modbus で最も古いバグです。
+**アドレス指定**は生の 0 始まりです。図面が 40001 形式の従来の番号付けを使っている場合は、`oneBased: true` を設定し、図面の番号をそのまま書いてください。`holding:40021` と `holding:400021` はどちらもレジスター 20、`input:30002` は入力レジスター 1、単なる `holding:21` もレジスター 20 です。1 つずれるのは、Modbus で最も古いバグです。
 
 読み取りはブロックにまとめられます。隣接または近接するレジスターは 1 つのリクエストになります。`maxGap` は、往復をもう 1 回するのを避けるために、使っていないレジスターをいくつまで一緒に読む価値があるか(既定 8)を制御し、`maxBlock` は 1 リクエストの上限です(既定 120、プロトコルの上限 125)。
 
@@ -447,6 +447,12 @@ $.data.temperature            a leading $. is accepted
 ### ボックスの状態
 
 HotLoopが動いている機器を、読み取り専用のデバイスとして提供します。`cpu_util_pct`（前回の読み取り以降のアイドルでないCPU時間）、`mem_util_pct`（MemTotalに対するMemAvailable）、`disk_util_pct`（機器のディスク。`diskPath`に読み取り専用でマウントしたホストのルートのstatfs、既定は`/host`）、`data_util_pct`（`dataPath`のボリューム`/data`。まだ何もマウントされていなければ、その上にある最も近い既存のフォルダー）、そして`jitterFile`がリアルタイムエージェントの書き換えるJSONファイル`{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}`を指しているときの`rtos_jitter_core1_us`から`core3_us`（5分より古いファイルは不良として読まれます）です。CPUとメモリは`procRoot`（`/proc`、またはホストのものがマウントされていれば`/host/proc`）から取得します。読み取れない値は、理由とともに不良の品質となり、決して0にはなりません。デバイスは`HOTLOOP_BOX_HEALTH_NODE`によって作られます（[OPC UA サーバー](/ja/edge/opc-ua-server/#embernet-ダッシュボード向けのボックスの状態)）。
+
+### IEC 61850
+
+変電所の IED を、TCP 102 上の MMS で読みます。プロトコル `iec61850` と IED のアドレスでデバイスを追加します(ポートの既定は 102)。タグのアドレスは、データ属性のオブジェクト参照に機能制約を角括弧で付けたものです。`IED1PROT/MMXU1.TotW.mag.f[MX]` は、論理デバイス `IED1PROT`、論理ノード `MMXU1`、データオブジェクト `TotW`、属性 `mag.f`、制約 `MX` を指します。IED が列挙する MMS 形式(`IED1PROT/MMXU1$MX$TotW$mag$f`)も使えます。ブラウズは、制御(`CO`)と設定(`SP`)を除く、すべての論理デバイスのすべての変数を、タグが使えるアドレスとして一覧します。
+
+float はそのまま、整数や bool は数値として、遮断器の位置のようなダブルポイントは 2 つのビットが作る数値として(`01` オフは 1、`10` オンは 2、ビットはテキストに表示)、タイムスタンプは時刻をテキストに含む秒として読みます。IED が拒否した変数は、IED の理由とともに不良品質として読まれ、同じ要求の他の変数は正常なままです。書き込みは拒否されます。Operate 制御サービスは、このドライバーには含まれません。
 
 ### Shelly
 
@@ -574,7 +580,7 @@ multi-state-value:2           present value of a multi-state value
 
 ## 外へ送る: Kafka API
 
-ここまでのすべては、デバイスの値を取り込みます。HotLoop は、値を Kafka ブローカーにイベントストリームとして送り出すこともできます。ヒストリアンが保持するすべての読み取り値と、システムログのすべての行(アラーム、デバイスの接続と切断、変更)を、指定したトピックに JSON で送ります。設定のヒストリアンのターゲットで設定し、Apache Kafka、Redpanda、その他 Kafka API を話すものを、TLS と SASL ログインで受け付けます。レコードの形式、ここでの「at least once」の意味、検証済みのものとそうでないものは、[ヒストリアンのターゲット](/ja/iot/historian-targets/#kafka-apiイベントストリーム)にあります。クライアントは [franz-go](https://github.com/twmb/franz-go) です。
+ここまでのものは、デバイスの値を取り込みます。HotLoop は、それらをイベントストリームとして Kafka ブローカーへ送り出すこともできます。ヒストリアンが保持するすべての読み取り値と、システムログのすべての行(アラーム、デバイスの断と復帰、変更)を、指定したトピックに JSON で送ります。これは、設定のヒストリアンターゲットで設定するヒストリアンターゲットで、Apache Kafka、Redpanda、および Kafka API を話すあらゆるものに対応し、TLS 上で SASL ログイン、クライアント証明書、Kerberos、OAuth を使え、Avro、JSON Schema、Protobuf のスキーマレジストリ経由でも送れます。レコード形式、ここでの「少なくとも 1 回」の意味、そして検証済みのものと未検証のものは、[ヒストリアンターゲット](/ja/iot/historian-targets/#kafka-apiイベントストリーム)にあります。クライアントは [franz-go](https://github.com/twmb/franz-go) です。
 
 ## それ以外すべて: ゲートウェイモード
 

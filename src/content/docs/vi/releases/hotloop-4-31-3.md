@@ -5,4 +5,4 @@ sidebar:
   label: "4.31.3"
 ---
 
-4.31.3 là bản dựng đa kiến trúc của 4.31.2: cùng một mã, dựng cho arm64 (và arm/v7 với Edge, IoT và Relay) ngoài amd64. Mọi thứ trong 4.31.2 đều có trong đó. Hãy đọc [4.31.2](https://github.com/HotLoop-io/hotloop/releases/tag/v4.31.2) để biết đã thay đổi những gì.
+4.31.3 là bản dựng đa kiến trúc của 4.31.2: cùng một mã, dựng cho arm64 (và arm/v7 với Edge, IoT và Relay) ngoài amd64. Mọi thứ trong 4.31.2 đều có trong đó. Hãy đọc [4.31.2](/releases/hotloop-4-31-2/) để biết đã thay đổi những gì.

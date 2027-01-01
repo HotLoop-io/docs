@@ -5,20 +5,20 @@ description: "Track every Relay from its Sparkplug births and deaths, and send r
 editUrl: false
 ---
 
-Fleet management, since 4.7.0, lets the Gateway track registered edge relays, whether they're alive, and, for an
+Fleet management, since 4.7.0, lets the Gateway track registered relays, whether they're alive, and, for an
 authorized operator, ask one to rebirth, restart, or adopt a newly pushed
-config. Switch it on with `HOTLOOP_FLEET_ENABLED` and point it at the broker your edge relays publish to.
+config. On by default in the Gateway. With no `HOTLOOP_FLEET_BROKER` it listens on the Gateway's own embedded broker, logged in as HotLoop itself. So a relay pointed at the Gateway shows up with nothing configured. A Gateway whose embedded broker is off stays idle until it has one. Naming a broker in `HOTLOOP_FLEET_BROKER` also ends the wait.
 
 ## What it is not
 
 Fleet management owns its own, separate MQTT
-connection and answers a different question: is a *registered* edge relay
+connection and answers a different question: is a *registered* relay
 alive, not what value is on one of its tags. Bolting this onto the
 tag-polling driver would have meant either forcing an operator to configure
 a compatible Device just to get fleet visibility, or reaching into that
 package's private per-node bookkeeping, which was never built to be shared.
 
-**Not automatic.** An edge relay showing up on the broker does not make it a
+**Not automatic.** A relay showing up on the broker does not make it a
 fleet member. Membership is declared, a row in `fleet_members`, created
 through `POST /api/fleet`, the same distinction this app already draws
 between a tag a driver discovers and a tag someone configures. An NBIRTH
@@ -122,11 +122,7 @@ it again once the relay is back.
 
 ## What each relay runs, and updates
 
-Every relay puts its version and the digest of its image in each birth, and so
-does an Edge or a Gateway with edge publish on, so a box registered here as a
-member shows the same (string
-metrics named `Node Info/Version` and `Node Info/ImageDigest`, with no alias, so
-a Sparkplug host that doesn't know them ignores them). `GET /api/fleet` shows
+Every relay puts its version and the digest of its image in each birth. So does an Edge or a Gateway with edge publish on. A box registered here as a member shows the same. They are string metrics named `HotLoop/Version` and `HotLoop/ImageDigest`, with no alias. A Sparkplug host that doesn't know them ignores them. Relays older than this release say them as `Node Info/...`, and the Gateway reads both. `GET /api/fleet` shows
 them as `release` on each member: `version`, `imageDigest` and `since`, when the
 Gateway first heard that build. A relay from before this reports none, and the
 Gateway says nothing about it rather than invent an "unknown build".
@@ -183,8 +179,8 @@ Two layers, deliberately not one:
 
 | Variable | Default | <span class="sr-only">Details</span> |
 |---|---|---|
-| `HOTLOOP_FLEET_ENABLED` | `false` | The feature is off until this is set |
-| `HOTLOOP_FLEET_BROKER` | n/a | Required when enabled. Bare host, `host:port`, or a full URL |
+| `HOTLOOP_FLEET_ENABLED` | `true` | Set `false` to switch fleet management off. Set to `true` on a box with no embedded broker and no `HOTLOOP_FLEET_BROKER` and HotLoop refuses to start, saying so |
+| `HOTLOOP_FLEET_BROKER` | the embedded broker | Bare host, `host:port`, or a full URL. Unset, the fleet manager uses the Gateway's own broker and its own login (`HOTLOOP_FLEET_USER` and `_PASSWORD`, `_TLS` do not apply to it) |
 | `HOTLOOP_FLEET_USER` / `_PASSWORD` | n/a | Broker credentials |
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Per-deployment opt-in; never set this by default |

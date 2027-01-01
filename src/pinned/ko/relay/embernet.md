@@ -18,4 +18,4 @@ EmberNet 문서에서 볼 수 있는 곳입니다.
 
 [기업에서 HotLoop 사용하기](/ko/business/)에서 라이선스와 문의 방법을 안내합니다.
 
-[HotLoop Relay 개요](/ko/relay/overview/)로 돌아가거나, [hotloop.io의 HotLoop Relay 페이지](https://hotloop.io/edge-relay/)로 이동하세요.
+[HotLoop Relay 개요](/ko/relay/overview/)로 돌아가거나, [hotloop.io의 HotLoop Relay 페이지](https://hotloop.io/relay/)로 이동하세요.

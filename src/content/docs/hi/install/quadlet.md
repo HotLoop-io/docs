@@ -12,7 +12,7 @@ description: "Docker, Compose और क्लस्टर के बिना, 
 | `iot/` | HotLoop IoT, PostgreSQL 17 के साथ | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, TimescaleDB के साथ | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, TimescaleDB के साथ | `ghcr.io/hotloop-io/hotloop` |
-| यह डायरेक्टरी | HotLoop Relay, बिना डेटाबेस के | `ghcr.io/hotloop-io/hotloop-relay` |
+| इस डायरेक्टरी में `relay.container` | HotLoop Relay, बिना डेटाबेस | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [उत्पाद पेज](/hi/products/) बताता है कि आपको कौन सा चाहिए।
 
@@ -103,7 +103,9 @@ Edge या Gateway पर सादा PostgreSQL वही TimescaleDB यू�
 - **`relay-hold.conf`**: वैकल्पिक: जब तक ऑपरेटर मंज़ूरी न दे, इमेज अपडेट रोके रखता है। systemd का drop-in, डिफ़ॉल्ट इंस्टॉल का हिस्सा नहीं।
 - **`relay.container`**, सेवा खुद। इंस्टॉल के पूरे चरण उसके अपने हेडर की टिप्पणी में हैं; कुछ भी कॉपी करने से पहले उसे पढ़ें।
 - **`relay-data.volume`**, फ़ॉरवर्ड कतार के लिए एक नामित Podman वॉल्यूम, ताकि बफ़र की गई रीडिंग कंटेनर रीस्टार्ट के बाद भी बची रहें। सेवा पहली बार शुरू होने पर Podman इसे अपने आप बना देता है।
-- **`devices.example.json`**, डिवाइस फ़ाइल के लिए शुरुआती बिंदु। इसे `/etc/relay/devices.json` में कॉपी करें और इस साइट के असली डिवाइसों के लिए संपादित करें; पूरा फ़ॉर्मैट [Relay संदर्भ](/hi/relay/reference/) में है।
+- **`devices.example.json`**, डिवाइस फ़ाइल के लिए शुरुआती बिंदु। इसे `/etc/relay/devices.json` में कॉपी करें और इस साइट के असली डिवाइस के लिए संपादित करें; पूरे फ़ॉर्मेट के लिए [Relay संदर्भ](/hi/relay/reference/) देखें।
+
+`edge-relay.container`, `edge-relay-data.volume` और `edge-relay-hold.conf` पिछले फ़ाइल नाम हैं। जो इंस्टॉल पहले से इन्हें उपयोग करता है वह चलता रहता है। एक बॉक्स पर दोनों यूनिट इंस्टॉल न करें।
 
 ### त्वरित शुरुआत
 
@@ -128,7 +130,7 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-अगर कोई नई इमेज अपनी स्वास्थ्य जांच पास नहीं करती, तो Podman पुरानी वापस रख देता है। Gateway की फ़्लीट सूची हर रिले का संस्करण और इमेज डाइजेस्ट दिखाती है और हर बदलाव दर्ज करती है। अपडेट तब तक रोकने के लिए जब तक कोई एडमिन Gateway पर मंज़ूरी न दे, उस फ़ाइल की शुरुआत की टिप्पणी के अनुसार `relay-hold.conf` इंस्टॉल करें और टाइमर बंद करें। यह सब जो करता है, और जो नहीं कर सकता, [Relay संदर्भ](/hi/relay/reference/#relay-अपडेट-करना) में है।
+अगर नई इमेज अपनी हेल्थचेक पास नहीं करती, तो Podman पुरानी इमेज वापस रख देता है। Gateway की फ़्लीट सूची हर relay का संस्करण और इमेज डाइजेस्ट दिखाती है और हर बदलाव लॉग करती है। अपडेट को तब तक रोकने के लिए जब तक कोई एडमिन उन्हें Gateway पर मंज़ूर न करे, उस फ़ाइल के ऊपर की टिप्पणी के अनुसार `relay-hold.conf` इंस्टॉल करें और टाइमर बंद करें। यह जो करता है, और जो नहीं कर सकता, वह सब [Relay संदर्भ](/hi/relay/reference/#relay-अपडेट-करना) में है।
 
 लोकल फ़ाइल में बदलाव लागू करने के लिए: उसे संपादित करें, फिर `sudo systemctl restart relay.service` चलाएं। रिले वह फ़ाइल बूट पर पढ़ता है और उसकी निगरानी नहीं करता।
 

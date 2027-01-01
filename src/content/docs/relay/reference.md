@@ -5,6 +5,20 @@ description: "The headless poll-and-forward Sparkplug B node: what it does, ever
 editUrl: false
 ---
 
+Edge Relay is now Relay, so the product is HotLoop Relay. HotLoop Edge is a different product and is unchanged.
+
+An install that is already running keeps working. These previous identifiers still do what they did:
+
+| <span class="sr-only">Details</span> | Now | Still works |
+|---|---|---|
+| Image | `ghcr.io/hotloop-io/hotloop-relay` | `ghcr.io/hotloop-io/hotloop-edge-relay` is the same image, including `:stable` |
+| Helm chart | `hotloop-relay` | `hotloop-edge-relay` is still published. Upgrade an existing release with that chart so the pod selector stays the same. A new install uses `hotloop-relay` |
+| Binary in the image | `/relay` | `/edge-relay` is the same file |
+| Environment | `HOTLOOP_RELAY_DEVICES_FILE`, `HOTLOOP_RELAY_PUSHED_FILE`, `HOTLOOP_RELAY_LISTEN_ADDR`, `HOTLOOP_RELAY_UPDATE_MODE` | `HOTLOOP_EDGE_RELAY_*` is read when the new name is unset. The new name wins when both are set |
+| Quadlet | `deploy/quadlet/relay.container` | `edge-relay.container` still installs `edge-relay.service` and keeps the volume `edge-relay-data`. Do not install both units |
+| App Store | card "HotLoop Relay", chart `hotloop-relay`, label `HotLoop-Relay` | chart `hotloop-edge-relay` still upgrades an app installed under that name. Its card title is HotLoop Relay. Its label stays `HotLoop-Edge-Relay` so the store can find the icon |
+| Config topic | `hotloop/edge-relay-config/<group>/<node>` | unchanged. A Gateway and a relay already deployed speak this topic |
+
 The Relay, since 4.6.0, is a second binary and runs on its own: a poll-and-forward Sparkplug B edge node with no database, no web
 UI, no auth and no write path. It exists to run on a low-cost box or a small industrial
 PC at the edge, forwarding everything it reads to a full Gateway running
@@ -21,7 +35,7 @@ different, much smaller set of dependencies. It carries no database, no web UI, 
 
 **Not able to serve a UI, take a write, or answer an MCP tool call.** All
 three need something this binary deliberately does not have: an
-authenticated identity to attribute the action to. An edge relay decides
+authenticated identity to attribute the action to. A relay decides
 nothing and confirms nothing back to a human; it reads and forwards.
 
 **Not configured through a database, and it has no config API of its own.**
@@ -78,7 +92,7 @@ instead of as a number. See [No-data values](/iot/protocols/#no-data-values).
 
 All seven of the Gateway's protocol drivers are compiled in: OPC UA, Modbus,
 MQTT/Sparkplug B, EtherNet/IP, S7comm, MTConnect and HTTP. Nothing about the
-device file format is edge-relay-specific.
+device file format is relay-specific.
 
 ### Discovery (4.18.10)
 
@@ -459,7 +473,7 @@ Two endpoints, both unauthenticated, both read-only:
   under `discovery`, how each one is doing and how many devices it found (see
   [Discovery](#discovery-41810)).
 
-Deliberately no auth in front of either: an edge relay has no user database,
+Deliberately no auth in front of either: a relay has no user database,
 no session store and no identity system to build one from, and adding a
 single shared token would be theatre rather than security for two endpoints
 that expose nothing sensitive. Run it behind whatever network perimeter the
@@ -505,7 +519,7 @@ Two supported paths, both containers, no bare `podman run`
 invoked from a shell that dies with the session, and no Docker:
 
 - **`charts/hotloop-relay`**, a k3s Helm chart, separate from
-  the Gateway's own chart (`charts/hotloop`), since an edge relay is
+  the Gateway's own chart (`charts/hotloop`), since a relay is
   a genuinely different artifact that often runs in a different, smaller
   cluster than the Gateway it forwards to. Devices and tags are declared in
   `values.yaml` and rendered into a ConfigMap; the forward queue lives on a
@@ -522,8 +536,7 @@ Every release publishes both, from 4.16.0 on. The image is
 `ghcr.io/hotloop-io/hotloop-relay`, tagged with the release version (plus
 `major.minor`, `major`, `latest` and `stable`; the Quadlet unit follows
 `stable`, see [Updating a relay](#updating-a-relay)). It's amd64 and arm64, and 32-bit arm
-(arm/v7) from the first release after 4.17.0, because a low-cost 32-bit ARM box or a 32-bit Debian
-install is exactly the box a relay ends up on. The chart is in the same Helm
+(arm/v7) from the first release after 4.17.0, because a low-cost 32-bit ARM box or a 32-bit Debian install is exactly the box a relay ends up on. The chart is in the same Helm
 repository as the Gateway's:
 
 ```sh

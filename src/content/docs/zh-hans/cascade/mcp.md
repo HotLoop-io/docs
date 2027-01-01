@@ -9,7 +9,7 @@ description: "Cascade 内置可读可写的 MCP 服务器：91 个工具，每�
 
 Cascade 有一个 MCP 服务器，既能读也能写。它默认开启，位于 `/mcp`，与 API 和编辑器在同一个地址，连接它的智能体能做的，就是持有该密钥的人能做的，不会更多。这里没有需要绕开的只读模式，因为智能体只能看、不能碰的服务器，其实就是一个状态页，而您已经有一个了。
 
-共 92 个工具，每一个都是 REST API 的一条路由。调用不是在路由旁边进行，而是经过路由：路由自己的处理程序检查权限、验证请求体、做出更改并写入审计行。没有任何内容被复制进 MCP 服务器而产生偏差，也没有任何内容被排除在外而被绕过。
+共 106 个工具，每一个都是 REST API 的一条路由。调用不是在路由旁边进行，而是经过路由：路由自己的处理程序检查权限、验证请求体、做出更改并写入审计行。没有任何内容被复制进 MCP 服务器而产生偏差，也没有任何内容被排除在外而被绕过。
 
 这对您意味着：如果某个工作流、凭据、项目或用户是您可以在编辑器里修改的，那么持有您密钥的智能体也能修改，受您角色的限制，并且审计日志会记录这是智能体所为，以及是哪一个。
 
@@ -132,6 +132,20 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | 读取 |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | 读取 |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | 读取 |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | 读取 |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | 写入 |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | 读取 |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | 写入 |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | 读取 |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | 写入 |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | 写入 |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | 读取 |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | 写入 |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | 读取 |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | 读取 |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | 写入 |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | 写入 |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 智能体步骤可以调用外部 MCP 服务器上的工具。它们可以是历史数据库、CMMS、供应商的，也可以是您自己团队运行的。它默认开启，无需另外打开。该步骤是 `ai.agent`，“AI: run an agent”。它的工具现在是并列的两类。一类是同一项目中的其他工作流，和以前一样。另一类是您添加的 MCP 服务器的工具。
 
-它使用可流式传输的 HTTP，并为尚未迁移的服务器支持较早的 HTTP+SSE。它采用 Cascade 自己的服务器所支持的协议版本。客户端提出最新的 2026-07-28，并选定服务器也支持的最新版本，最低到 2024-11-05。握手和每次调用都经过 TLS。客户端使用 ML-KEM-1024 加 P-384 进行后量子密钥交换。只有对不支持它的服务器，才会回退到经典方式。
+它使用流式 HTTP，对还没有迁移的服务器则使用较旧的 HTTP+SSE。它采用 Cascade 自己的服务器所使用的协议版本。客户端提供最新的 2026-07-28，并与服务器也具备的最新版本达成一致，最低到 2024-11-05。握手和每次调用都经过 TLS。客户端优先选择最强的后量子密钥交换，即 ML-KEM-1024 加 P-384。只有遇到不提供它的服务器，才会回退到经典方式。
 
 ### 服务器就是一个凭据
 

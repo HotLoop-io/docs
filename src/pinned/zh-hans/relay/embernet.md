@@ -18,4 +18,4 @@ HotLoop Relay 是一个无界面的 Sparkplug B 边缘节点，负责轮询和�
 
 [在企业中使用 HotLoop](/zh-hans/business/)介绍许可方式和联系我们的方法。
 
-返回 [HotLoop Relay 概览](/zh-hans/relay/overview/)，或前往 [hotloop.io 上的 HotLoop Relay 页面](https://hotloop.io/edge-relay/)。
+返回 [HotLoop Relay 概览](/zh-hans/relay/overview/)，或前往 [hotloop.io 上的 HotLoop Relay 页面](https://hotloop.io/relay/)。

@@ -82,6 +82,8 @@ En una máquina nueva, o sin nada en marcha, la misma restauración es una opci�
 hotloop --restore-from=/data/backups/20260918T220000Z
 ```
 
+Un standby hace lo mismo en cada arranque con `--restore-latest-if-empty=/data/backups`: carga la copia más reciente del directorio solo cuando la base de datos no contiene nada de esos datos, y sale con 0 sin tocar nada cuando sí los contiene, cuando el directorio aún no tiene copia o cuando la más reciente aún está llegando (una copia cuenta cuando su manifiesto está allí, y el manifiesto se escribe al final). Una copia que no puede cargar, de un esquema más nuevo o sellada con una clave que este HotLoop no tiene, es un error y el pod no arranca vacío. El chart la ejecuta como contenedor de inicialización cuando `backup.restoreLatestIfEmpty` es true, valor que EmberCORE activa en la segunda instalación de una pareja de redundancia.
+
 Lo que hace, por orden:
 
 1. Carga la configuración y se conecta a la base de datos exactamente como un arranque normal: `store.Open` ejecuta las mismas migraciones y construye el esquema en el que la restauración va a cargar los datos.
@@ -151,6 +153,15 @@ Una copia es lo mismo con independencia de la base de datos que la hizo: archivo
 - **De Postgres normal a TimescaleDB, y viceversa.** El modo de historial es persistente, así que apuntar un Gateway al Postgres normal de una caja IoT mantiene sus particiones. Para obtener una hypertable, restaure en un TimescaleDB nuevo. Al revés se obtienen particiones.
 
 Lo que se comprueba al entrar es lo que se comprueba en cualquier restauración: cada columna por nombre y tipo frente al destino, leyendo las columnas de SQLite como sus tipos de Postgres, de modo que una copia de uno se restaura en el otro o se rechaza por la misma razón que en cualquier otro sitio. `history_mode` nunca se copia: el destino conserva lo que decidieron sus propias migraciones. Las secuencias quedan bien en ambos: en Postgres las mueve `fixSequences`, y el AUTOINCREMENT de SQLite avanza solo más allá de cualquier id restaurado en él.
+
+## Una copia instantánea antes de una actualización
+
+Activada por defecto (`snapshot.enabled` en el chart, requiere `backup.enabled`). Cuando una actualización de Helm lleva la release a otra versión del chart, un Job previo a la actualización ejecuta `hotloop --snapshot-to=/data/backups/snapshots/<the version it left>` antes de cambiar nada, y deja un ConfigMap marcador llamado `<release>-snap-<version>` (puntos como guiones) cuando la copia instantánea está completa. La copia instantánea es una copia de seguridad como cualquier otra, tomada en una sola lectura consistente, guardada en un directorio propio para que la retención de las copias diarias nunca la cuente ni la borre.
+
+- **No se ejecuta ninguna migración antes.** El Job es la imagen nueva apuntando a la base de datos antigua, así que abre la base de datos sin migrar, y respalda las tablas que esa base de datos tiene: una tabla que añade la nueva release no está allí y no tiene nada que perder. Eso también significa que la primera actualización a una release que tiene esta función queda cubierta aunque la release que se deja no tenga el comando de copia instantánea.
+- **Una copia instantánea que no se puede tomar detiene la actualización.** No se cambia nada sin una.
+- **La reversión devuelve los datos.** La reversión con un toque del panel a una versión cuyo marcador existe define `snapshot.restore`, y el chart ejecuta `hotloop --snapshot-restore` en un contenedor de inicialización, después de que la base de datos responda y antes de que arranque la aplicación, con el pod más nuevo ya retirado. Reemplaza todas las tablas que lleva la copia instantánea en una sola transacción, exactamente como lo hace la restauración de la API, y deja `.restored` en el directorio de la copia nombrando la copia que repuso, así que un reinicio del pod nunca vuelve a poner la misma copia sobre lo que la planta ha escrito desde entonces. Lo que la planta escribió después de la actualización y antes de la reversión se reemplaza por la copia instantánea: la copia es el punto al que vuelve la reversión.
+- **Qué puede alcanzar.** La restauración forma parte del chart al que se vuelve, así que la primera reversión que trae datos de vuelta es hacia una versión que tiene esta función.
 
 ## Desactivarlo y activarlo
 

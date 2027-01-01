@@ -345,6 +345,9 @@ Glass 화면, 브로커, 설비 트리의 노드를 바꿀 수 있는 에이전�
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -397,12 +400,14 @@ Glass 화면, 브로커, 설비 트리의 노드를 바꿀 수 있는 에이전�
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+생성 및 업데이트 도구는 폼과 같은 본문을 받으므로, Kafka 대상의 Kerberos, OAuth, 클라이언트 인증서, 스키마 레지스트리 설정도 MCP로 똑같이 지정합니다. `options`(`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` 등)와 `secrets`(`clientKey`, `keytab`, `oauthSecret`, `registryPassword`)에 넣으며, 후자는 쓰기만 되고 다시 읽을 수 없습니다. 저장된 항목은 `list_historian_targets`가 `secretsSet`에서 알려 줍니다. [히스토리언 대상](/ko/iot/historian-targets/#로그인)을 참고하세요.
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**엣지 릴레이 플릿 (Gateway)**
+**릴레이 플릿 (Gateway)**
 
 | 도구 | 경로 | 권한 |
 |---|---|---|

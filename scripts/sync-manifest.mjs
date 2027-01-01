@@ -58,6 +58,17 @@ export const GLOBAL_RULES = [
   [/a real Raspberry Pi\b/g, 'a real low-cost ARM board'],
   [/Raspberry Pi 5/g, 'low-cost ARM board'],
   [/Raspberry Pi/g, 'low-cost ARM box'],
+  // A source that says "a Pi" in prose means a low-cost box (the Flow README opening and deploying guide did, until their own fix is in a release).
+  [/\ba Pi\b/g, 'a low-cost box'],
+  // The page renders the apostrophe curly, which the sales-voice gate counts as two words, so this sentence of the Cascade 1.9.6 note reads 21 words and fails the 20 word rule.
+  [/so a fix to it reaches all three/g, 'so one fix reaches all three'],
+  // The Core 4.34.2 note is one sentence of 33 words, over the gate's 20.
+  [/moves the Flux tunnel that runs beside HotLoop to 2\.3\.13 in the Edge, IoT and core charts, so every install with a Flux sidecar gets the current tunneler on its next update\./g, 'moves the Flux tunnel in all three charts up to the 2.3.13 release. Every install with a Flux sidecar gets the current tunneler on its next update.'],
+  // The Core 4.34.3 note opens on engineering words ("multi-arch build") and runs 29 words in one sentence, over the gate's 20.
+  [/4\.34\.3 is the multi-arch build of 4\.34\.2: the same code, built for arm64 \(and arm\/v7 for Edge, IoT and the Relay\) as well as amd64\./g, '4.34.3 puts every Arm box on the same code as your x86 boxes. Gateway, Edge, IoT and Relay run on 64-bit Arm. Edge, IoT and Relay also run on 32-bit Arm.'],
+  // The Cascade 1.9.7 note joins two thoughts with a colon into one sentence of 29 words, over the gate's 20.
+  [/what amd64 boxes already have: Cascade opens/g, 'what amd64 boxes already have. Cascade opens'],
+  [/\bA Pi\b/g, 'A low-cost box'],
   [/\byour Pis\b/g, 'your low-cost boards'],
   [ws("the entity API is Home Assistant's shape, so that anything which already speaks it speaks this"),
     'the entity API uses the common entity, state and service shape, so that anything which already speaks it speaks this'],
@@ -112,7 +123,7 @@ export const PAGES = [
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/notifications', repo: 'hotloop', file: 'docs/NOTIFY.md', title: 'Alarm notifications', description: 'ntfy, Gotify, Discord, webhooks and email. Press Acknowledge on your phone and the alarm is acknowledged, signed and single use.' },
   { product: 'iot', group: 'Screens and alerts', slug: 'iot/mcp', repo: 'hotloop', file: 'docs/MCP.md', title: 'Agent access', description: 'Let an agent read the whole plant and touch only what you armed, through the write gate, with a stated reason logged next to every write.' },
 
-  { product: 'iot', group: 'Devices and data', slug: 'iot/protocols', repo: 'hotloop', file: 'docs/PROTOCOLS.md', title: 'Native Drivers for a PLC Gateway', linkLabel: 'Native drivers', description: 'A PLC gateway with nineteen native drivers: OPC UA gateway, Modbus TCP gateway, MQTT Sparkplug B, EtherNet/IP gateway, S7comm, MTConnect and HTTP.' },
+  { product: 'iot', group: 'Devices and data', slug: 'iot/protocols', repo: 'hotloop', file: 'docs/PROTOCOLS.md', title: 'Native Drivers for a PLC Gateway', linkLabel: 'Native drivers', description: 'A PLC gateway with twenty native drivers: OPC UA gateway, Modbus TCP gateway, MQTT Sparkplug B, EtherNet/IP gateway, S7comm, MTConnect and HTTP.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/serial-protocols', repo: 'hotloop', file: 'docs/SERIAL-PROTOCOLS.md', title: 'Serial and text protocol devices', description: 'Bring AV receivers, projectors, displays, matrix switchers, lighting and pool gear online with one driver. Write, test and share definitions yourself.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/firmata', repo: 'hotloop', file: 'docs/FIRMATA.md', title: 'Arduino I/O', description: 'Plug in an Arduino and its pins become tags. Read a switch, drive a relay, dim an LED, turn a servo or read I2C, over USB or TCP.' },
   { product: 'iot', group: 'Devices and data', slug: 'iot/onvif', repo: 'hotloop', file: 'docs/ONVIF.md', title: 'ONVIF cameras', description: 'Add any ONVIF camera, encoder or NVR with its address and login. Get streams, snapshots, pan tilt zoom, and motion and tamper events as tags.' },
@@ -143,7 +154,7 @@ export const PAGES = [
 
   // ---- shared pages: install, Podman Quadlet, k3s and Helm, auto-update, the lineup ----
   { product: 'shared', group: 'Install', slug: 'install/helm', repo: 'hotloop', file: 'docs/DEPLOYMENT.md', title: 'k3s and Helm', description: 'Deploy any HotLoop chart on k3s or any Kubernetes: the values worth setting, the database choice, upgrades, rollbacks and what a good install looks like.' },
-  { product: 'shared', group: 'Install', slug: 'install/quadlet', repo: 'hotloop', file: 'deploy/quadlet/README.md', stopAt: 'Updates', title: 'Podman Quadlet', description: 'Run HotLoop as real systemd services on a Pi or small industrial PC with Podman Quadlet, with no Docker, no Compose and no cluster.' },
+  { product: 'shared', group: 'Install', slug: 'install/quadlet', repo: 'hotloop', file: 'deploy/quadlet/README.md', stopAt: 'Updates', title: 'Podman Quadlet', description: 'Run HotLoop as real systemd services on a low-cost box or small industrial PC with Podman Quadlet, with no Docker, no Compose and no cluster.' },
   { product: 'shared', group: 'Install', slug: 'install/auto-update', repo: 'hotloop', file: 'deploy/quadlet/README.md', sections: ['Updates'], title: 'Safe updates', description: 'Every box follows the stable tag and Podman moves it. What an update does, what a rollback cannot undo, and how to hold updates until you say.' },
   { product: 'shared', group: 'Lineup', slug: 'products', repo: 'hotloop', file: 'docs/PRODUCTS.md', title: 'HotLoop products: eight on five release lines', description: 'Eight products on five release lines, what each core product has, which database each runs, how to install them and how to move a site up.' },
   { product: 'shared', group: 'Lineup', slug: 'roadmap', repo: 'hotloop', file: 'docs/ROADMAP.md', title: 'HotLoop roadmap', description: "What HotLoop core ships today and what it does next: drivers, Glass screens, Edge, Fleet management, and OPC UA PubSub." },
@@ -169,6 +180,7 @@ export const PAGES = [
   { product: 'flow', group: 'Run it', slug: 'flow/mcp', repo: 'flow', file: 'README.md', sections: ['MCP, in both directions'], title: 'MCP, in both directions', description: 'An agent can call a flow as a tool, and a flow can call a tool on any MCP server, with three nodes and one config node.' },
   { product: 'flow', group: 'Nodes', slug: 'flow/compatibility', repo: 'flow', file: 'docs/compatibility.md', title: 'Node-RED compatibility', description: 'Every deliberate divergence from Node-RED, node by node, with the reason, so an imported flow gets the answer it got before.' },
   { product: 'flow', group: 'Run it', slug: 'flow/security', repo: 'flow', file: 'README.md', sections: ['Security posture'], title: 'Security posture', description: 'No login is a startup error, exec ships off, file nodes are fenced, and credentials are encrypted. What Flow refuses and how to opt out.' },
+  { product: 'flow', group: 'Run it', slug: 'flow/write-gate', repo: 'flow', file: 'README.md', sections: ['The write gate'], title: 'Every Modbus write leaves a record', description: 'Every Modbus write a flow makes passes the write gate: a master switch, a writable flag, a range check and an audit row before the value is sent.' },
   { product: 'flow', group: 'Run it', slug: 'flow/configuration', repo: 'flow', file: 'README.md', sections: ['Configuration'], title: 'Configuration', description: 'Every setting Flow reads, its default, its environment override and what a bad value does at startup.' },
   { product: 'flow', group: 'Run it', slug: 'flow/admin-api', repo: 'flow', file: 'README.md', sections: ['The admin API'], title: 'The admin API', description: 'The HTTP and websocket calls the editor and the command line use, what each needs and what it returns.' },
   { product: 'flow', group: 'Run it', slug: 'flow/metrics', repo: 'flow', file: 'README.md', sections: ['Metrics'], title: 'Metrics', description: 'The Prometheus metrics Flow exposes per node, so a backed-up wire or a full inbox shows up on a graph before it shows up as an outage.' },
@@ -205,8 +217,9 @@ export const PAGES = [
 export const RELEASE_NOTES = [
   // 4.31.0 and 4.31.1 failed or were cancelled, 4.32.9 was never tagged, and Flow 2.18.6 has a tag and no release: none of them is a release, so none gets a page.
   // 4.19.6 and 4.19.7 were tagged and never published (4.19.8's notes say why and carry both), so they get no page. A note for a release that does not exist is a claim that it does.
-  { repo: 'hotloop', dir: 'docs/releases', slugPrefix: 'releases/hotloop-', label: 'HotLoop core', skip: ['4.19.6', '4.19.7', '4.26.0', '4.26.1', '4.26.2', '4.26.4', '4.31.0', '4.31.1', '4.32.9', '4.32.11', '4.32.12', '4.32.13'] },
-  { repo: 'flow', dir: 'docs/releases', slugPrefix: 'releases/flow-', label: 'HotLoop Flow', skip: ['2.18.6'] },
+  { repo: 'hotloop', dir: 'docs/releases', slugPrefix: 'releases/hotloop-', label: 'HotLoop core', skip: ['4.19.6', '4.19.7', '4.26.0', '4.26.1', '4.26.2', '4.26.4', '4.31.0', '4.31.1', '4.32.9', '4.32.11', '4.32.12', '4.32.13', '4.32.26'] },
+  // Flow 2.21.0 was never published: its image build hung in the arm64 pass and was cancelled, so 2.22.0 follows 2.20.1.
+  { repo: 'flow', dir: 'docs/releases', slugPrefix: 'releases/flow-', label: 'HotLoop Flow', skip: ['2.18.6', '2.21.0'] },
   // 0.1.0 was tagged and never published anything, so it gets no page. A note for a release that does not exist is a claim that it does.
   { repo: 'cascade', dir: 'docs/release-notes', slugPrefix: 'releases/cascade-', label: 'HotLoop Cascade', skip: ['0.1.0', '1.6.0-rc.2'] },
 ];
@@ -221,11 +234,12 @@ export const SKIPPED_SECTIONS = {
       'The rest of HotLoop', // the lineup lives here already, and the license wording lives on the License page
       'Licence', // the License page renders the canonical text
       'License', // the same section since the spelling fix
+      'Notes From the Guy Who Wrote It', // the author's note lives on hotloop.io, and the docs pages stay product reference
     ],
   },
   cascade: {
     // MCP, AI steps, Git and Connectors are their own pages, from docs/MCP.md, AI.md, GIT.md and CONNECTORS.md
-    'README.md': ['License', 'MCP', 'AI steps', 'Git, environments and protected instances', 'Connectors as files'],
+    'README.md': ['License', 'Notes From the Guy Who Wrote It', 'MCP', 'AI steps', 'Git, environments and protected instances', 'Connectors as files'],
   },
 };
 
@@ -234,6 +248,21 @@ export const SLUG_RULES = {
   // The 0.1.1 notes were true when written. The registry has been public since 0.1.2, so say both.
   'releases/cascade-0-1-1': [
     [ws('The registry is private. `podman login ghcr.io` as root once, or the pull fails and the box stays on what it has.'), 'The registry was private for this release, so it wanted a `podman login ghcr.io` as root first. The image and chart are public from 0.1.2 on and pull with no login.'],
+  ],
+  // The write gate paragraphs in the Flow README run past 20 words a sentence, which the Language Guide caps. Same facts, shorter sentences.
+  'flow/write-gate': [
+    [ws("Every Modbus write a flow makes goes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range, writes an audit row before the value is sent and completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries, and the row names the device and unit, the target (such as `holding:100:float32`), the value or list, and the flow and node that asked."),
+      "Every Modbus write a flow makes goes through the write gate HotLoop Gateway uses. No value reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range. It writes an audit row before the value is sent, completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries. The row names the device and unit, the target (such as `holding:100:float32`) and the value or list. It also names the flow and node that asked."],
+    [ws("The state database holds the two tables: `write_tag` (set `writable` to 0 to switch a target off, or set `has_range`, `min_value` and `max_value` to refuse a number outside its limits) and `write_audit`."),
+      "The state database holds two tables: `write_tag`, which keeps each target's switch and limits, and `write_audit`. In `write_tag`, set `writable` to 0 to switch a target off. Set `has_range`, `min_value` and `max_value` to refuse a number outside its limits."],
+  ],
+  // The 2.22.0 notes are tagged and cannot change, and four of their sentences run past 20 words, which the Language Guide caps. Same facts, shorter sentences.
+  'releases/flow-2-22-0': [
+    [ws('puts every Modbus write a flow makes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record, a range check and an off switch.'), 'puts every Modbus write a flow makes through the write gate HotLoop Gateway uses. A value never reaches your equipment without a record, a range check and an off switch.'],
+    [ws("Every Modbus write goes through the gate: the master switch first, then the target's writable flag and range, then an audit row opened before the value is sent and completed after."), "Every Modbus write goes through the gate. The master switch checks first, then the target's writable flag and range. An audit row opens before the value is sent and completes after."],
+    [ws('The row names the device and unit, the target (such as `holding:100:float32`), the value or list, and the flow and node that asked.'), 'The row names the device and unit, the target (such as `holding:100:float32`) and the value or list. It also names the flow and node that asked.'],
+    [ws('so a flow that wrote yesterday writes today.'), 'so a flow that wrote yesterday still writes.'],
+    [ws('The first start adds two tables, `write_tag` and `write_audit`, to your state database, and nothing else in your data changes.'), 'The first start adds two tables to your state database, `write_tag` and `write_audit`. Nothing else in your data changes.'],
   ],
   // The only Apache text left is about the ported Node-RED files, which keep their own headers. The sync refuses the word on purpose, so say it without naming the license.
   'releases/flow-2-2-0': [
@@ -258,6 +287,10 @@ Object.assign(SLUG_RULES, {
   'gateway/reports': [
     [ws('Ops <ops@example.com>'), 'Support <support@example.com>'],
     [/ops@example\.com/g, 'support@example.com'],
+  ],
+  // The sync refuses the license name on purpose. This sentence credits a library the Kafka target links, so it says permissive and keeps the credit.
+  'iot/historian-targets': [
+    [ws('package is on [gokrb5](https://github.com/jcmturner/gokrb5) (Apache-2.0)'), 'package is on [gokrb5](https://github.com/jcmturner/gokrb5) (permissively licensed)'],
   ],
   'iot/mcp': [
     [/mcp:pat@example\.com/g, 'mcp:support@example.com'],

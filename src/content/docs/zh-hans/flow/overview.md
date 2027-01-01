@@ -3,10 +3,6 @@ title: "HotLoop Flow 可视化流程引擎"
 description: "面向工厂现场的可视化流程引擎，一个 Go 二进制文件即可运行，每个队列都有上限，部署可审阅，您现有的 Node-RED 流程原样加载。"
 ---
 
-:::note[也涵盖即将推出的内容]
-本页也涉及一些比最新版本 HotLoop Flow 2.18.5 更新的内容。其中一部分可能不在您已安装的版本里。[发行说明](/zh-hans/releases/)说明了有哪些变化。
-:::
-
 **为工厂接线，像审阅代码一样审阅它。**
 
 HotLoop Flow 是面向工厂现场的可视化流程引擎，用 Go 编写。您在画布上把传感器、代理、PLC 和数据库连接起来，它在一个小到能放进低成本 ARM 开发板的静态二进制文件里运行这些连线，调度器不会因为传感器说话比读取它的一方更快而垮掉。
@@ -37,7 +33,7 @@ Node-RED 无序蔓延正在让您付出代价。HotLoop 把同样的连接带进
 
 它也能原样运行您现有的流程。这部分在[后面](/zh-hans/flow/migrating-from-node-red/)，因为它是一项功能，不是重点。
 
-当前版本是 `2.18.5`。镜像是适用于 amd64 和 arm64 的 `ghcr.io/hotloop-io/hotloop-flow:2.18.5`，Helm 仓库是 `https://hotloop.io/hotloop-flow/`，[部署 Flow](/zh-hans/flow/deploying/) 介绍了 Kubernetes、Podman 和 Quadlet。它有 117 种消息节点类型和 39 种 FlowLab 图节点类型。家庭使用免费，学校、非营利组织和政府的使用也免费，通过合作伙伴平台 EmberNet 的使用（包括商业使用）不受限制，依据 HotLoop Source License Agreement。
+当前版本是 `2.23.2`。镜像是适用于 amd64 和 arm64 的 `ghcr.io/hotloop-io/hotloop-flow:2.23.2`，Helm 仓库是 `https://hotloop.io/hotloop-flow/`，[部署 Flow](/zh-hans/flow/deploying/) 介绍了 Kubernetes、Podman 和 Quadlet。它有 117 种消息节点类型和 39 种 FlowLab 图节点类型。家庭使用免费，学校、非营利组织和政府的使用也免费，通过合作伙伴平台 EmberNet 的使用（包括商业使用）不受限制，依据 HotLoop Source License Agreement。
 
 ## 数据
 
@@ -72,6 +68,6 @@ Node-RED 无序蔓延正在让您付出代价。HotLoop 把同样的连接带进
 
 对于一直处于负载下的机器，最后一行才是实话。开发板不到一分钟就触及软温度上限，大约两分钟后开始降频，其余时间保持在 83 至 86 C，时钟 1.5 至 1.7 GHz。[基准测试页面](/zh-hans/flow/benchmarks/#低成本-arm64-开发板上的结果)有完整的低成本 ARM 开发板运行记录。
 
-[基准测试页面](/zh-hans/flow/benchmarks/)有测试方法和注意事项。
+[基准测试页面](/zh-hans/flow/benchmarks/)有测试方法和实测的限制。
 
 要在工厂里使用吗？[在企业中使用 HotLoop](/zh-hans/business/)说明了许可以及如何联系我们。

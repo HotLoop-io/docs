@@ -56,7 +56,7 @@ sudo systemctl enable --now podman-auto-update.timer
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-Relay एक बात में अलग है: Gateway फ़्लीट स्क्रीन से अपना अपडेट मंज़ूर कर सकता है, क्योंकि रिले पहले से उस Gateway के कमांड सुनता है जिसे वह फ़ॉरवर्ड करता है। IoT, Edge और Gateway तक पहुँचने के लिए ऐसा कोई चैनल नहीं है, और उसे बनाने का मतलब वेब UI पर "इस डिवाइस को रीस्टार्ट करें" बटन रखना होगा, जबकि वह सुविधा `sudo podman auto-update` पहले से है। रिले को रोकने के लिए [Relay संदर्भ](/hi/relay/reference/#relay-अपडेट-करना) और `relay-hold.conf` देखें।
+Relay एक बात में अलग है: Gateway फ़्लीट स्क्रीन से उसका अपडेट मंज़ूर कर सकता है, क्योंकि relay पहले से उस Gateway के कमांड सुनता है जिसे वह फ़ॉरवर्ड करता है। IoT, Edge और Gateway तक पहुँचने के लिए ऐसा कोई चैनल नहीं है, और उसे बनाने से वेब UI में "यह बॉक्स रीस्टार्ट करें" बटन आ जाता, उस सुविधा के लिए जो `sudo podman auto-update` पहले से है। relay के होल्ड के लिए [Relay संदर्भ](/hi/relay/reference/#relay-अपडेट-करना) और `relay-hold.conf` देखें (`edge-relay-hold.conf` पिछला फ़ाइल नाम है)।
 
 ## Gateway क्या देखता है
 

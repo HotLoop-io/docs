@@ -345,13 +345,16 @@ save_tag done.
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
 
 ### प्रशासन
 
-उपयोगकर्ता खाते, सेटिंग, बैकअप, एस्केलेशन नीति, हिस्टोरियन गंतव्य, ब्रोकर लॉगिन, edge relay का बेड़ा और शेड्यूल्ड रिपोर्ट एडमिन के हैं, और वे भी टूल हैं: तैंतालीस, बाकी जैसे ही पैटर्न के। हर एक अपने हैंडलर से चलाया गया रूट है, उस अनुमति के साथ जो वह रूट माँगता है (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), हर बदलाव की एक वजह और ऑडिट पंक्ति में एजेंट। जो रूट इनकार करता है वह एजेंट को उन्हीं शब्दों में इनकार करता है। रीड (`list_` और `get_` टूल) को वजह या राइट स्विच नहीं चाहिए, और फिर भी कॉल करने वाले की राइट भूमिका चाहिए जब कोई सेट हो, क्योंकि जो अनुमति वे रखते हैं वह एडमिन की है। बेड़े और रिपोर्ट के टूल केवल उसी उत्पाद में हैं जिसमें वह फ़ीचर है।
+उपयोगकर्ता खाते, सेटिंग, बैकअप, एस्केलेशन नीति, हिस्टोरियन गंतव्य, ब्रोकर लॉगिन, relay का बेड़ा और शेड्यूल्ड रिपोर्ट एडमिन के हैं, और वे भी टूल हैं: तैंतालीस, बाकी जैसे ही पैटर्न के। हर एक अपने हैंडलर से चलाया गया रूट है, उस अनुमति के साथ जो वह रूट माँगता है (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), हर बदलाव की एक वजह और ऑडिट पंक्ति में एजेंट। जो रूट इनकार करता है वह एजेंट को उन्हीं शब्दों में इनकार करता है। रीड (`list_` और `get_` टूल) को वजह या राइट स्विच नहीं चाहिए, और फिर भी कॉल करने वाले की राइट भूमिका चाहिए जब कोई सेट हो, क्योंकि जो अनुमति वे रखते हैं वह एडमिन की है। बेड़े और रिपोर्ट के टूल केवल उसी उत्पाद में हैं जिसमें वह फ़ीचर है।
 
 दो चीज़ें रूट की अपनी हैं और किसी टूल पर भरोसा करने से पहले जानने लायक हैं:
 
@@ -397,12 +400,14 @@ save_tag done.
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+क्रिएट और अपडेट टूल फ़ॉर्म जैसी ही बॉडी लेते हैं, इसलिए Kafka टारगेट की Kerberos, OAuth, क्लाइंट सर्टिफ़िकेट और स्कीमा रजिस्ट्री सेटिंग्स MCP से भी उसी तरह सेट होती हैं: `options` में (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` और बाक़ी) और `secrets` में (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), जो लिखे जाते हैं और कभी वापस नहीं पढ़े जाते: `list_historian_targets` बताता है कि कौन-से `secretsSet` में सहेजे गए हैं। [हिस्टोरियन टारगेट](/hi/iot/historian-targets/#साइन-इन-करना) देखें।
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**edge relay का बेड़ा (Gateway)**
+**relay का बेड़ा (Gateway)**
 
 | टूल | रूट | अनुमति |
 |---|---|---|

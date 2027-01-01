@@ -9,7 +9,7 @@ MCP går begge veier i Cascade. Denne siden har de to halvdelene. [Serveren](#se
 
 Cascade har en MCP-server, og den leser og skriver. Den leveres på, på `/mcp` på samme adresse som API-et og editoren, og en agent som kobler til den, kan gjøre det personen bak nøkkelen kan gjøre, og ingenting utover det. Det finnes ingen skrivebeskyttet modus å komme seg rundt, for en server en agent kan se på men ikke røre, er en statusside, og den har du allerede.
 
-92 verktøy, og hvert av dem er en rute i REST-API-et. Et kall går ikke ved siden av ruten, det går gjennom den: rutens egen behandler sjekker tillatelsen, validerer innholdet, gjør endringen og skriver revisjonsraden. Ingenting er kopiert inn i MCP-serveren for å drive fra hverandre, og ingenting er utelatt for å gå utenom.
+106 verktøy, og hvert av dem er en rute i REST-API-et. Et kall går ikke ved siden av ruten, det går gjennom den: rutens egen behandler sjekker tillatelsen, validerer innholdet, gjør endringen og skriver revisjonsraden. Ingenting er kopiert inn i MCP-serveren for å drive fra hverandre, og ingenting er utelatt for å gå utenom.
 
 Hva det betyr for deg: hvis en arbeidsflyt, en legitimasjon, et prosjekt eller en person er noe du kan endre fra editoren, kan en agent med nøkkelen din endre det også, innenfor rollens grenser, og revisjonsloggen sier at det var en agent og hvilken.
 
@@ -132,6 +132,20 @@ Verktøy med innhold tar en `body`, den samme JSON-en REST-API-et tar. `describe
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | lesing |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | lesing |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | lesing |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | lesing |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | skriving |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | lesing |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | skriving |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | lesing |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | skriving |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | skriving |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | lesing |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | skriving |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | lesing |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | lesing |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | skriving |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | skriving |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ Ti ruter avviser en nøkkel selv, fordi de vil ha en innlogget person, og MCP-se
 
 Et agentsteg kan kalle verktøy på eksterne MCP-servere. Det kan være en historikers, et CMMS, en leverandørs, eller en som ditt eget team driver. Det er slått på fra start, uten noe å skru på. Steget er `ai.agent`, «AI: run an agent». Verktøyene er nå av to slag side om side. Det ene er andre arbeidsflyter i samme prosjekt, som før. Det andre er verktøyene til MCP-serverne du legger til.
 
-Den snakker strømmende HTTP, og det eldre HTTP+SSE for servere som ikke har gått over ennå. Den bruker protokollversjonene Cascades egen server snakker. Klienten tilbyr den nyeste, 2026-07-28. Den lander på den nyeste serveren også har, ned til 2024-11-05. Håndtrykket og hvert kall går over TLS. Klienten bruker ML-KEM-1024 med P-384 til post-kvante nøkkelutveksling. Den faller tilbake til klassisk bare for en server som ikke har den.
+Den snakker streambar HTTP, og den eldre HTTP+SSE for servere som ikke har gått over ennå. Den bruker protokollversjonene Cascades egen server snakker. Klienten tilbyr den nyeste, 2026-07-28. Den lander på den nyeste serveren også har, ned til 2024-11-05. Håndtrykket og hvert kall går over TLS. Klienten foretrekker den sterkeste postkvantumutvekslingen av nøkler, ML-KEM-1024 med P-384. Den faller tilbake til klassisk bare for en server som ikke tilbyr den.
 
 ### En server er en legitimasjon
 

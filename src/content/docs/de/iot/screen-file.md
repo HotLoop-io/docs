@@ -49,6 +49,8 @@ UTF-8-JSON, bis zu 4 MiB.
 
 **Die Ressourcen sind enthalten.** Ein Grundriss auf einer Kartenkarte und der Hintergrund einer Symbolkarte sind Base64-PNG-Daten-URLs im `config` der Karte, eine Datei ist also der ganze Bildschirm, und sie zu senden heißt, auch das Bild zu senden. Die Grenzen sind die der Glass-Bildschirmseite: 700 KB pro Bild und 2 MiB pro Bildschirm.
 
+**Verknüpfungen zwischen Bildschirmen.** Das `screen` einer `machine`-Karte und ein Markdown-Link der Form `[text](screen:dryer-5)` nennen einen anderen Glass-Bildschirm über seine ID. Sie stehen nicht in `requires`, und ein Import prüft sie nicht, weil die Bildschirme eines Werks in beliebiger Reihenfolge importiert werden; wo der Bildschirm fehlt oder der Person nicht angeboten wird, lesen sich die Kachel und der Link als einfacher Text. Eine Bildschirmdatei behält die IDs, wie sie geschrieben sind, importieren Sie also die Bildschirme, die eine Kachel öffnet, mit denselben IDs.
+
 **`requires`.** Was der Bildschirm von der Installation braucht, auf der er landet, aus den Karten berechnet: jedes Tag, das er liest (mit dem Typ und der Einheit, die es dort hatte, wo es exportiert wurde, und ob eine Schaltfläche oder ein Sollwert darauf schreibt) und die IDs der Entitäten, Skripte, Rezepte, Geräte und Anlagen, die die Karten nennen. Das ist für Menschen und für Werkzeuge, die vor dem Import nachsehen wollen. Der Import berechnet es aus den Karten neu und traut diesem Block nie. Weicht der Typ eines Tags in der Datei vom Tag ab, auf dem es landet, ist das eine Warnung.
 
 **Die Wandtafel wird nicht exportiert.** Sie ist die angepinnte Anzeigengruppe einer Installation, kein Layout. Sie zu exportieren ergibt ein `400`, und eine Datei, deren `kind` `wall` ist, wird abgelehnt.

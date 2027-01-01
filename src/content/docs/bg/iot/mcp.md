@@ -345,13 +345,16 @@ save_tag done.
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
 
 ### Администрация
 
-Потребителските профили, настройките, резервните копия, политиката за ескалация, целите на историка, входовете на брокера, флотата от edge relay и планираните отчети са на администратора и те също са инструменти: четирийсет и три, по същия образец като останалите. Всеки е един маршрут, изпълняван от собствения си обработчик с разрешението, което този маршрут иска (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), причина за всяка промяна и агента в реда на одита. Маршрут, който отказва, отказва агент със същите думи. Четенията (инструментите `list_` и `get_`) не се нуждаят от причина и от превключвател за запис и въпреки това се нуждаят от ролята за запис на извикващия, когато има зададена, защото разрешението, което носят, е на администратор. Инструментите за флота и отчети съществуват само в продукт, който има функцията.
+Потребителските профили, настройките, резервните копия, политиката за ескалация, целите на историка, входовете на брокера, флотата от relay и планираните отчети са на администратора и те също са инструменти: четирийсет и три, по същия образец като останалите. Всеки е един маршрут, изпълняван от собствения си обработчик с разрешението, което този маршрут иска (`users.manage`, `settings.write`, `backup.run`, `fleet.restart`...), причина за всяка промяна и агента в реда на одита. Маршрут, който отказва, отказва агент със същите думи. Четенията (инструментите `list_` и `get_`) не се нуждаят от причина и от превключвател за запис и въпреки това се нуждаят от ролята за запис на извикващия, когато има зададена, защото разрешението, което носят, е на администратор. Инструментите за флота и отчети съществуват само в продукт, който има функцията.
 
 Две неща са собствени на маршрутите и си струва да се знаят, преди да се разчита на инструмент:
 
@@ -397,12 +400,14 @@ save_tag done.
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+Инструментите за създаване и обновяване приемат същото тяло като формуляра, така че настройките за Kerberos, OAuth, клиентски сертификат и schema registry на Kafka цел се задават по същия начин през MCP: в `options` (`sasl`, `kerberosRealm`, `kerberosKdc`, `oauthTokenUrl`, `clientCert`, `registryUrl`, `registryFormat` и останалите) и в `secrets` (`clientKey`, `keytab`, `oauthSecret`, `registryPassword`), които се записват и никога не се четат обратно: `list_historian_targets` показва кои са запазени в `secretsSet`. Вижте [Цели на историка](/bg/iot/historian-targets/#вход).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**Флотът от edge relays (Gateway)**
+**Флотът от relays (Gateway)**
 
 | Инструмент | Маршрут | Разрешение |
 |---|---|---|

@@ -345,13 +345,16 @@ save_tag done.
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
 
 ### الإدارة
 
-حسابات المستخدمين والإعدادات والنسخ الاحتياطية وسياسة التصعيد ووجهات المؤرّخ وتسجيلات دخول الوسيط وأسطول edge relays والتقارير المجدولة هي للمسؤول، وهي أدوات أيضًا: ثلاث وأربعون، بالنمط نفسه كالباقي. كل منها مسار واحد يُنفَّذ بمعالجه الخاص بالصلاحية التي يطلبها ذلك المسار (`users.manage` و`settings.write` و`backup.run` و`fleet.restart`...)، وسبب لكل تغيير والوكيل في سطر التدقيق. المسار الذي يرفض يرفض الوكيل بالكلمات نفسها. القراءات (أدوات `list_` و`get_`) لا تحتاج سببًا ولا مفتاح كتابة، ومع ذلك تحتاج دور الكتابة لدى المتّصل عند ضبط واحد، لأن الصلاحية التي تحملها هي صلاحية مسؤول. وأدوات الأسطول والتقارير موجودة فقط في منتج فيه الميزة.
+حسابات المستخدمين والإعدادات والنسخ الاحتياطية وسياسة التصعيد ووجهات المؤرّخ وتسجيلات دخول الوسيط وأسطول relays والتقارير المجدولة هي للمسؤول، وهي أدوات أيضًا: ثلاث وأربعون، بالنمط نفسه كالباقي. كل منها مسار واحد يُنفَّذ بمعالجه الخاص بالصلاحية التي يطلبها ذلك المسار (`users.manage` و`settings.write` و`backup.run` و`fleet.restart`...)، وسبب لكل تغيير والوكيل في سطر التدقيق. المسار الذي يرفض يرفض الوكيل بالكلمات نفسها. القراءات (أدوات `list_` و`get_`) لا تحتاج سببًا ولا مفتاح كتابة، ومع ذلك تحتاج دور الكتابة لدى المتّصل عند ضبط واحد، لأن الصلاحية التي تحملها هي صلاحية مسؤول. وأدوات الأسطول والتقارير موجودة فقط في منتج فيه الميزة.
 
 أمران خاصان بالمسارات نفسها ويستحقان المعرفة قبل الاعتماد على أداة:
 
@@ -397,12 +400,14 @@ save_tag done.
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+تقبل أدوات الإنشاء والتحديث الجسم نفسه الذي يقبله النموذج، فتُضبط إعدادات Kerberos وOAuth وشهادة العميل وسجل المخططات لوجهة Kafka بالطريقة نفسها عبر MCP: ضمن `options` (`sasl` و`kerberosRealm` و`kerberosKdc` و`oauthTokenUrl` و`clientCert` و`registryUrl` و`registryFormat` وبقية الحقول) و`secrets` (`clientKey` و`keytab` و`oauthSecret` و`registryPassword`)، وهي تُكتب ولا تُقرأ أبدًا: يوضّح `list_historian_targets` أيّها محفوظ في `secretsSet`. راجع [وجهات المؤرشف](/ar/iot/historian-targets/#تسجيل-الدخول).
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**أسطول مرحّلات edge ‏(Gateway)**
+**أسطول مرحّلات ‏(Gateway)**
 
 | الأداة | المسار | الصلاحية |
 |---|---|---|

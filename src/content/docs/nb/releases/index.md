@@ -3,12 +3,18 @@ title: "Utgivelsesnotater"
 description: "Hva hver utgivelse av HotLoop core, Flow, Cascade, HotLoop for CODESYS og Transmitter ga, og hva som kommer i den neste, nyeste først."
 ---
 
-Hver utgivelse har sin egen side, skrevet dagen den kom ut. Et notat merket «kommer i neste utgivelse» beskriver en utgivelse som ikke er ute ennå, så ingenting i det er i det du har installert. Den nyeste utgivelsen av HotLoop core er 4.32.28, den nyeste av Flow er 2.20.1 og den nyeste av Cascade er 1.9.5.
+Hver utgivelse har sin egen side, skrevet dagen den kom ut. Et notat merket «kommer i neste utgivelse» beskriver en utgivelse som ikke er ute ennå, så ingenting i det er i det du har installert. Den nyeste utgivelsen av HotLoop core er 4.34.3, den nyeste av Flow er 2.23.2 og den nyeste av Cascade er 1.9.7.
 
 ## HotLoop core
 
 IoT, Edge, Gateway og Relay kommer sammen fra én tagg, så de deler [ett sett utgivelsesnotater](/nb/releases/core/).
 
+- [Utgivelsesnotater: HotLoop core 4.34.3](/nb/releases/hotloop-4-34-3/)
+- [Utgivelsesnotater: HotLoop core 4.34.2](/nb/releases/hotloop-4-34-2/)
+- [Utgivelsesnotater: HotLoop core 4.34.1](/nb/releases/hotloop-4-34-1/)
+- [Utgivelsesnotater: HotLoop core 4.34.0](/nb/releases/hotloop-4-34-0/)
+- [Utgivelsesnotater: HotLoop core 4.33.1](/nb/releases/hotloop-4-33-1/)
+- [Utgivelsesnotater: HotLoop core 4.33.0](/nb/releases/hotloop-4-33-0/)
 - [Utgivelsesnotater: HotLoop core 4.32.28](/nb/releases/hotloop-4-32-28/)
 - [Utgivelsesnotater: HotLoop core 4.32.27](/nb/releases/hotloop-4-32-27/)
 - [Utgivelsesnotater: HotLoop core 4.32.25](/nb/releases/hotloop-4-32-25/)
@@ -78,6 +84,11 @@ IoT, Edge, Gateway og Relay kommer sammen fra én tagg, så de deler [ett sett u
 
 ## HotLoop Flow
 
+- [Utgivelsesnotater: HotLoop Flow 2.23.2](/nb/releases/flow-2-23-2/)
+- [Utgivelsesnotater: HotLoop Flow 2.23.1](/nb/releases/flow-2-23-1/)
+- [Utgivelsesnotater: HotLoop Flow 2.23.0](/nb/releases/flow-2-23-0/)
+- [Utgivelsesnotater: HotLoop Flow 2.22.1](/nb/releases/flow-2-22-1/)
+- [Utgivelsesnotater: HotLoop Flow 2.22.0](/nb/releases/flow-2-22-0/)
 - [Utgivelsesnotater: HotLoop Flow 2.20.1](/nb/releases/flow-2-20-1/)
 - [Utgivelsesnotater: HotLoop Flow 2.20.0](/nb/releases/flow-2-20-0/)
 - [Utgivelsesnotater: HotLoop Flow 2.19.1](/nb/releases/flow-2-19-1/)
@@ -129,6 +140,8 @@ IoT, Edge, Gateway og Relay kommer sammen fra én tagg, så de deler [ett sett u
 
 ## HotLoop Cascade
 
+- [Utgivelsesnotater: HotLoop Cascade 1.9.7](/nb/releases/cascade-1-9-7/)
+- [Utgivelsesnotater: HotLoop Cascade 1.9.6](/nb/releases/cascade-1-9-6/)
 - [Utgivelsesnotater: HotLoop Cascade 1.9.5](/nb/releases/cascade-1-9-5/)
 - [Utgivelsesnotater: HotLoop Cascade 1.9.4](/nb/releases/cascade-1-9-4/)
 - [Utgivelsesnotater: HotLoop Cascade 1.9.2](/nb/releases/cascade-1-9-2/)

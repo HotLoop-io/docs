@@ -3,13 +3,13 @@ title: "Quản lý đội thiết bị"
 description: "Theo dõi mọi Relay qua các lần sinh và chết Sparkplug, rồi gửi rebirth, khởi động lại hay tệp thiết bị mới mà không cần ra tận máy."
 ---
 
-Quản lý đội thiết bị, từ 4.7.0, cho phép Gateway theo dõi các edge relay đã đăng ký, xem chúng còn sống không và, với người vận hành được cấp quyền, yêu cầu một relay rebirth, khởi động lại hoặc nhận cấu hình vừa đẩy xuống. Bật bằng `HOTLOOP_FLEET_ENABLED` và trỏ nó tới broker mà các edge relay của bạn xuất bản lên.
+Quản lý đội thiết bị, từ 4.7.0, cho phép Gateway theo dõi các relay đã đăng ký, biết chúng còn sống không và, với người vận hành được ủy quyền, yêu cầu một relay rebirth, khởi động lại hoặc áp dụng cấu hình vừa được gửi. Tính năng này bật mặc định trong Gateway: khi không có `HOTLOOP_FLEET_BROKER`, nó lắng nghe trên broker nhúng của chính Gateway, đăng nhập bằng chính HotLoop, nên một relay trỏ về Gateway sẽ xuất hiện mà không cần cấu hình gì. Một Gateway có broker nhúng bị tắt sẽ ở trạng thái nhàn rỗi cho đến khi có một broker hoặc một broker được chỉ định trong `HOTLOOP_FLEET_BROKER`.
 
 ## Nó không phải là gì
 
-Quản lý đội thiết bị có kết nối MQTT riêng, tách biệt, và trả lời một câu hỏi khác: một edge relay *đã đăng ký* còn sống không, chứ không phải một tag của nó đang có giá trị gì. Gắn nó vào trình điều khiển thăm dò tag sẽ buộc người vận hành phải cấu hình một Thiết bị tương thích chỉ để thấy đội thiết bị, hoặc phải chọc vào sổ sách riêng theo từng nút của gói đó, thứ chưa bao giờ được làm ra để chia sẻ.
+Quản lý đội thiết bị có kết nối MQTT riêng, tách biệt, và trả lời một câu hỏi khác: một relay *đã đăng ký* còn sống không, chứ không phải một tag của nó đang có giá trị gì. Gắn nó vào trình điều khiển thăm dò tag sẽ buộc người vận hành phải cấu hình một Thiết bị tương thích chỉ để thấy đội thiết bị, hoặc phải chọc vào sổ sách riêng theo từng nút của gói đó, thứ chưa bao giờ được làm ra để chia sẻ.
 
-**Không tự động.** Một edge relay xuất hiện trên broker không vì thế mà trở thành thành viên của đội. Tư cách thành viên được khai báo, bằng một dòng trong `fleet_members` tạo qua `POST /api/fleet`, cùng cách phân biệt mà ứng dụng này đã áp dụng giữa tag do trình điều khiển phát hiện và tag do một người cấu hình. Một NBIRTH từ nhóm hoặc nút mà chưa ai đăng ký chỉ được ghi ở mức debug rồi bỏ qua.
+**Không tự động.** Một relay xuất hiện trên broker không vì thế mà trở thành thành viên của đội. Tư cách thành viên được khai báo, bằng một dòng trong `fleet_members` tạo qua `POST /api/fleet`, cùng cách phân biệt mà ứng dụng này đã áp dụng giữa tag do trình điều khiển phát hiện và tag do một người cấu hình. Một NBIRTH từ nhóm hoặc nút mà chưa ai đăng ký chỉ được ghi ở mức debug rồi bỏ qua.
 
 ## Các phần khớp nhau thế nào
 
@@ -44,7 +44,7 @@ Tệp được đẩy nằm trên ổ dữ liệu của relay, không đè lên 
 
 ## Mỗi relay đang chạy gì, và cập nhật
 
-Mỗi relay ghi phiên bản và mã băm image của mình vào mỗi lần sinh, Edge hay Gateway bật công bố edge cũng vậy, nên một hộp đăng ký ở đây làm thành viên hiện cùng thông tin (các metric chuỗi tên `Node Info/Version` và `Node Info/ImageDigest`, không có bí danh, nên host Sparkplug không biết chúng sẽ bỏ qua). `GET /api/fleet` hiển thị chúng dưới dạng `release` của từng thành viên: `version`, `imageDigest` và `since`, thời điểm Gateway nghe thấy bản dựng đó lần đầu. Relay cũ hơn không báo gì, và Gateway không nói gì về nó thay vì bịa ra một "bản dựng không rõ".
+Mỗi relay ghi phiên bản và mã băm image của mình vào mỗi lần sinh, Edge hay Gateway bật công bố edge cũng vậy, nên một hộp đăng ký ở đây làm thành viên hiện cùng thông tin (các metric chuỗi tên `HotLoop/Version` và `HotLoop/ImageDigest`, không có bí danh, nên host Sparkplug không biết chúng sẽ bỏ qua; các relay cũ hơn bản phát hành này nói chúng là `Node Info/...`, và Gateway đọc cả hai). `GET /api/fleet` hiển thị chúng dưới dạng `release` của từng thành viên: `version`, `imageDigest` và `since`, thời điểm Gateway nghe thấy bản dựng đó lần đầu. Relay cũ hơn không báo gì, và Gateway không nói gì về nó thay vì bịa ra một "bản dựng không rõ".
 
 Khi bản dựng của một thành viên đổi, Gateway ghi vào nhật ký hệ thống một sự kiện `config` cho thành viên đó, với phiên bản và mã băm cũ và mới trong chi tiết (`{"kind":"fleet.release",...}`). Bản dựng đầu tiên nó nghe thấy cũng được ghi, làm mốc để đo bản kế tiếp. Nó sống sót qua lần khởi động lại Gateway, vì bản ghi cuối được đọc lại từ nhật ký: khởi động lại không bao giờ bịa ra một lần cập nhật. Đây là dấu vết kiểm toán của mọi lần cập nhật mà relay nhận, bằng bất kỳ đường nào (bộ hẹn giờ của Podman, một lần phê duyệt, `helm upgrade`, ai đó ở máy), vì Gateway không gây ra cập nhật và chỉ có thể báo cáo nó. Một tag di động là cách `:stable` cập nhật, nên mã băm đổi dưới cùng phiên bản cũng được ghi, là "một image khác của cùng phiên bản".
 
@@ -74,8 +74,8 @@ Hai lớp, cố ý không phải một:
 
 | Biến | Mặc định | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
-| `HOTLOOP_FLEET_ENABLED` | `false` | Tính năng tắt cho đến khi đặt biến này |
-| `HOTLOOP_FLEET_BROKER` | n/a | Bắt buộc khi bật. Chỉ host, `host:port` hoặc một URL đầy đủ |
+| `HOTLOOP_FLEET_ENABLED` | `true` | Đặt `false` để tắt quản lý đội thiết bị. Đặt `true` trên một máy không có broker nhúng và không có `HOTLOOP_FLEET_BROKER` thì HotLoop từ chối khởi động và nói rõ điều đó |
+| `HOTLOOP_FLEET_BROKER` | broker nhúng | Chỉ tên máy chủ, `host:port` hoặc URL đầy đủ. Khi không đặt, trình quản lý đội thiết bị dùng broker của chính Gateway và đăng nhập riêng của nó (`HOTLOOP_FLEET_USER` và `_PASSWORD`, `_TLS` không áp dụng cho nó) |
 | `HOTLOOP_FLEET_USER` / `_PASSWORD` | n/a | Thông tin đăng nhập broker |
 | `HOTLOOP_FLEET_TLS` | `false` | |
 | `HOTLOOP_FLEET_TLS_SKIP_VERIFY` | `false` | Tùy chọn riêng của từng lần triển khai; đừng bao giờ đặt mặc định |

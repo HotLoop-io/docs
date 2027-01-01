@@ -9,7 +9,7 @@ description: "لدى Cascade خادم MCP يقرأ ويكتب: 91 أداة، ك�
 
 لدى Cascade خادم MCP، وهو يقرأ ويكتب. يُشحن مفعّلًا، على `/mcp` في العنوان نفسه الخاص بـ API والمحرر، ويستطيع الوكيل الذي يتصل به أن يفعل ما يستطيعه صاحب مفتاحه، ولا شيء بعد ذلك. لا يوجد وضع للقراءة فقط تحتاج إلى الالتفاف حوله، لأن الخادم الذي يستطيع الوكيل أن ينظر إليه ولا يلمسه ليس سوى صفحة حالة، ولديك واحدة بالفعل.
 
-92 أداة، وكل واحدة منها مسار في واجهة REST البرمجية. لا يمر الاستدعاء بجانب المسار بل عبره: يتحقق معالج المسار نفسه من الإذن، ويتحقق من الجسم، وينفّذ التغيير، ويكتب سطر التدقيق. لم يُنسخ شيء إلى خادم MCP فيتباعد، ولم يُترك شيء خارجه فيُتجاوَز.
+106 أداة، وكل واحدة منها مسار في واجهة REST البرمجية. لا يمر الاستدعاء بجانب المسار بل عبره: يتحقق معالج المسار نفسه من الإذن، ويتحقق من الجسم، وينفّذ التغيير، ويكتب سطر التدقيق. لم يُنسخ شيء إلى خادم MCP فيتباعد، ولم يُترك شيء خارجه فيُتجاوَز.
 
 وما معنى ذلك لك: إن كان سير العمل أو بيانات الاعتماد أو المشروع أو الشخص شيئًا تستطيع تغييره من المحرر، فيستطيع وكيل يحمل مفتاحك تغييره أيضًا، ضمن حدود دورك، ويذكر سجل التدقيق أنه كان وكيلًا وأي وكيل.
 
@@ -132,6 +132,20 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 | `get_step_output` | `GET /api/v1/executions/{execution}/steps/{step}/output` | `execution.read` | قراءة |
 | `get_insights` | `GET /api/v1/insights` | `execution.read` | قراءة |
 | `list_approvals` | `GET /api/v1/approvals` | `execution.read` | read |
+| `get_ai_usage` | `GET /api/v1/ai-usage` | `execution.read` | قراءة |
+| `list_ai_budgets` | `GET /api/v1/projects/{project}/ai-budgets` | `execution.read` | قراءة |
+| `set_ai_budgets` | `PUT /api/v1/projects/{project}/ai-budgets` | `project.update` | كتابة |
+| `list_conversations` | `GET /api/v1/projects/{project}/conversations` | `execution.read` | قراءة |
+| `delete_conversation` | `DELETE /api/v1/projects/{project}/conversations` | `execution.delete` | كتابة |
+| `get_eval_dataset` | `GET /api/v1/workflows/{workflow}/eval-dataset` | `workflow.read` | قراءة |
+| `set_eval_dataset` | `PUT /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | كتابة |
+| `delete_eval_dataset` | `DELETE /api/v1/workflows/{workflow}/eval-dataset` | `workflow.update` | كتابة |
+| `list_eval_runs` | `GET /api/v1/workflows/{workflow}/evals` | `workflow.read` | قراءة |
+| `run_eval` | `POST /api/v1/workflows/{workflow}/evals` | `workflow.execute` | كتابة |
+| `get_eval_run` | `GET /api/v1/evals/{run}` | `workflow.read` | قراءة |
+| `get_eval_gate` | `GET /api/v1/projects/{project}/eval-gate` | `project.read` | قراءة |
+| `set_eval_gate` | `PUT /api/v1/projects/{project}/eval-gate` | `project.update` | كتابة |
+| `delete_eval_gate` | `DELETE /api/v1/projects/{project}/eval-gate` | `project.update` | كتابة |
 | `get_git` | `GET /api/v1/projects/{project}/git` | `workflow.read` | read |
 | `connect_git` | `PUT /api/v1/projects/{project}/git` | `project.update` | write |
 | `disconnect_git` | `DELETE /api/v1/projects/{project}/git` | `project.update` | write |
@@ -189,7 +203,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 يمكن لخطوة وكيل أن تستدعي أدوات على خوادم MCP خارجية. قد تكون لمُؤرشِف بيانات، أو CMMS، أو مورّد، أو خادم يشغّله فريقك. وهي مفعّلة افتراضيًا، فلا شيء تشغّله. الخطوة هي `ai.agent`، "AI: run an agent". وأدواتها الآن نوعان جنبًا إلى جنب. أحدهما سير عمل أخرى في المشروع نفسه، كما كان. والآخر أدوات خوادم MCP التي تضيفها إليها.
 
-يتحدث HTTP القابل للبث، وHTTP+SSE الأقدم للخوادم التي لم تنتقل بعد. ويستخدم إصدارات البروتوكول التي يتحدثها خادم Cascade نفسه. يعرض العميل الأحدث، 2026-07-28. ويستقر على الأحدث الذي يملكه الخادم أيضًا، نزولًا إلى 2024-11-05. والمصافحة وكل استدعاء يجريان عبر TLS. ويستخدم العميل ML-KEM-1024 مع P-384 لتبادل مفاتيح ما بعد الكم. ولا يعود إلى التقليدي إلا مع خادم لا يملكه.
+يتحدث HTTP القابل للبث، وHTTP+SSE الأقدم للخوادم التي لم تنتقل بعد. ويستخدم إصدارات البروتوكول التي يتحدثها خادم Cascade نفسه. يعرض العميل الأحدث، 2026-07-28. ويستقر على الأحدث الذي يملكه الخادم أيضًا، نزولًا إلى 2024-11-05. يجري المصافحة وكل استدعاء عبر TLS. ويفضّل العميل أقوى تبادل مفاتيح بعد الكم، وهو ML-KEM-1024 مع P-384. ولا يعود إلى الكلاسيكي إلا مع خادم لا يقدّمه.
 
 ### الخادم هو بيانات اعتماد
 

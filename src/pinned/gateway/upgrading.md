@@ -1,7 +1,7 @@
 ---
-reviewed: hotloop=4.27.1
+reviewed: hotloop=4.33.1
 title: "Upgrading HotLoop Gateway to {{hotloop}}"
-description: "Upgrade HotLoop Gateway from 4.18.10 or later. Five paths cover a plain helm upgrade, added migrations, and the move to PostgreSQL 17."
+description: "Upgrade HotLoop Gateway. Five paths cover a plain helm upgrade, added migrations, and the move to PostgreSQL 17."
 sidebar:
   label: "Upgrading"
 ---

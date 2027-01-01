@@ -49,6 +49,8 @@ JSON en UTF-8, jusqu'à 4 MiB.
 
 **Les ressources sont à l'intérieur.** Un plan sur une carte de plan et l'arrière-plan d'une carte de symboles sont des URL de données PNG en base64 dans le `config` de la carte, donc un seul fichier est l'écran entier, et l'envoyer, c'est aussi envoyer l'image. Les limites sont celles de l'écran Glass : 700 Ko par image et 2 MiB par écran.
 
+**Liens entre écrans.** Le `screen` d'une carte `machine` et un lien markdown de la forme `[text](screen:dryer-5)` désignent un autre écran Glass par son identifiant. Ils ne sont pas dans `requires` et un import ne les vérifie pas, parce que les écrans d'une usine s'importent dans n'importe quel ordre ; là où l'écran n'existe pas, ou n'est pas proposé à la personne, la tuile et le lien se lisent comme du texte brut. Un fichier d'écran garde les identifiants tels qu'écrits, donc importez les écrans qu'ouvre une tuile avec les mêmes identifiants.
+
 **`requires`.** Ce dont l'écran a besoin de l'installation où il atterrit, calculé à partir des cartes : chaque tag qu'il lit (avec le type et l'unité qu'il avait là où il a été exporté, et si un bouton ou une consigne y écrit) et les ids d'entités, de scripts, de recettes, d'appareils et d'équipements que les cartes citent. C'est pour les personnes et pour les outils qui veulent regarder avant d'importer. L'import le recalcule à partir des cartes et ne se fie jamais à ce bloc. Quand le type d'un tag dans le fichier diffère de celui du tag où il atterrit, c'est un avertissement.
 
 **Le tableau mural n'est pas exporté.** C'est l'ensemble des jauges épinglées d'une installation, pas une mise en page. L'exporter donne un `400`, et un fichier dont le `kind` est `wall` est refusé.

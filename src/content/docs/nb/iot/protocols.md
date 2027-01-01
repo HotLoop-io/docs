@@ -1,6 +1,6 @@
 ---
 title: "Native drivere for en PLS-gateway"
-description: "En PLS-gateway med nitten native drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
+description: "Et PLS-gateway med tjue native drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
 ---
 
 Dette dokumentet sier nøyaktig hva gatewayen snakker, nøyaktig hvor langt hver driver er verifisert, og hva du gjør med alt annet. Det er det første du bør lese, og det du kan stole på når noe er uenig med det.
@@ -13,11 +13,11 @@ Ta EtherNet/IP-tagger inn i samme navnerom som Modbus, OPC UA og MQTT. [Prøv Ho
 
 ## Er HotLoop en PLS-gateway for mer enn Modbus?
 
-Ja. HotLoop leveres med nitten innebygde drivere, blant dem OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver oppgir hva den er testet mot. Som PLS-gateway er den en Modbus TCP-gateway, en OPC UA-gateway, en MQTT Sparkplug B-gateway og en Siemens S7-gateway i ett program.
+Ja. HotLoop leveres med tjue native drivere, blant dem OPC UA, Modbus TCP og RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP og SNMP. Hver driver oppgir hva den er testet mot. Som PLS-gateway er det en Modbus TCP-gateway, en OPC UA-gateway, en MQTT Sparkplug B-gateway og en Siemens S7-gateway i ett program.
 
 ## Innebygde drivere
 
-HotLoop snakker nitten protokoller innebygd, alle kompilert inn i én binær: OPC UA, Modbus TCP/RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP og REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health og tekst- og serieprotokollene (én driver for hver protokoll en definisjon beskriver, se [Enheter med serie- og tekstprotokoller](/nb/iot/serial-protocols/)). Ingen plugin å installere og ingen driverpakke å kjøpe. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
+HotLoop snakker tjue protokoller nativt, alle kompilert inn i én binærfil: OPC UA, Modbus TCP/RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP og REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health og tekst- og serieprotokollene (én driver for hver protokoll en definisjon beskriver, se [Serie- og tekstprotokollenheter](/nb/iot/serial-protocols/)). Ingen plugin å installere og ingen driverpakke å kjøpe. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
 
 ## Hva hver driver er kjørt mot
 
@@ -94,7 +94,7 @@ rejected/                   server certificates the driver turned away
 
 Det genereres ikke på nytt ved en vanlig oppstart, så en server som er bedt om å stole på det blir ikke bedt om det igjen. Det erstattes, med en advarsel om at hver server må godkjenne det nye, bare hvis det ikke kan leses, ikke er RSA på minst 2048 bit eller har under 30 dager igjen. Enheter som starter samtidig deler ett sertifikat i stedet for at hver skriver sitt eget.
 
-Mappen må være skrivbar og vedvarende. I Helm-charten er det `opcuaClient.persistence.enabled` (av som standard, fordi det legger et volum til en eksisterende installasjon); på edge relay er det det eksisterende `/data`-volumet. Uten en skrivbar mappe melder en sikret enhet en feil som navngir variabelen som må settes, i stedet for å koble til med sertifikater som ville gått tapt ved neste omstart.
+Mappen må være skrivbar og vedvarende. I Helm-charten er det `opcuaClient.persistence.enabled` (av som standard, fordi det legger et volum til en eksisterende installasjon); på relay er det det eksisterende `/data`-volumet. Uten en skrivbar mappe melder en sikret enhet en feil som navngir variabelen som må settes, i stedet for å koble til med sertifikater som ville gått tapt ved neste omstart.
 
 **Serveren** må også stole på dette sertifikatet, som er serverens egen innstilling. For HotLoops egen server er det samme grep: driverens sertifikat dukker opp i serverens `rejected/`-mappe etter det første avviste forsøket, og å flytte det til `trusted/` godkjenner det. Når en server lukker tilkoblingen mens den sikre kanalen åpnes, som er slik mange servere avviser et sertifikat de ikke stoler på, navngir feilen denne klientens sertifikatfil og fingeravtrykket, slik at operatøren vet hva han skal lete etter på serveren.
 
@@ -145,7 +145,7 @@ Passordet er en hemmelighet overalt der driveren og API-et håndterer det:
 - **Logger og feil.** Verken driverens loggmeldinger eller noen feil den returnerer bærer passordet: meldingene bygges fra statuskoder og enhetens ikke-hemmelige innstillinger. Testene fanger prosessloggen, serverens logg og feilene, og søker i alle etter passordet.
 - **MCP-verktøy og ressurser, den levende hendelsesstrømmen, systemloggen.** Ingen returnerer en enhets konfigurasjon (hver beskriver en enhet gjennom et fast sett felt), og testene kaller hvert verktøy og hver ressurs, åpner strømmen og leser systemloggen med et passord konfigurert, og finner det ingen steder.
 - **Databasen og sikkerhetskopier.** Passordet lagres i enhetens `config`-kolonne, som de andre driverne sine. Opp til 4.16.0 ligger det i klartekst, og en sikkerhetskopi inneholder det. Fra 4.17.0 er det kryptert med en nøkkel som oppbevares utenfor databasen (se "Encrypted at rest" nedenfor), så en dump eller sikkerhetskopi inneholder chiffertekst. Uansett, se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#beskytt-sikkerhetskopifilene) og beskytt databasen og sikkerhetskopivolumet deretter.
-- **Edge relay.** En enhetsfil bærer også passordet. I Helm-charten legger du en enhetsfil med legitimasjon i en Secret og navngir den i `devicesSecret`; enheter satt direkte i chartens verdier havner i en ConfigMap. En enhetsfil som sendes med fleet config push publiseres, retained, til et MQTT-topic, så megleren må bruke TLS og begrense hvem som kan lese det topicet.
+- **Relay.** En enhetsfil bærer også passordet. I Helm-charten legger du en enhetsfil med legitimasjon i en Secret og navngir den i `devicesSecret`; enheter satt direkte i chartens verdier havner i en ConfigMap. En enhetsfil som sendes med fleet config push publiseres, retained, til et MQTT-topic, så megleren må bruke TLS og begrense hvem som kan lese det topicet.
 
 Et feil passord er en tydelig feil, i ett forsøk, uten heng og uten gjentatte forsøk inne i driveren:
 
@@ -209,7 +209,7 @@ Bare det 8.3-serveren tilbyr rett ut av boksen ble prøvd i denne retningen: `Ba
 
 **Den andre retningen er også verifisert: Ignition 8.3.9 sin OPC UA-klient leser HotLoops OPC UA-server**, pålogget som en HotLoop-seer, over hver sikkerhetspolicy og modus Ignition tilbyr. Oppsettet, sertifikattilliten begge veier, fallgruvene og policymatrisen står i [OPC UA-server](/nb/edge/opc-ua-server/#ignition-83-som-klient). Den fant to HotLoop-feil, begge rettet: serveren laget et nytt sertifikat hver gang containeren ble gjenopprettet, noe som brøt Ignitions tillit etter hver oppgradering, og Oppdag tagger deklarerte hver tag som float, så en teksttag nådde Ignition som `Bad_TypeMismatch` (ovenfor).
 
-Neste: HotLoops Sparkplug-kantnode og Relay skal kjøre mot Ignitions MQTT Engine.
+Veikartabellen har det hver kjøring sjekket.
 
 ### OPC UA PubSub (UADP)
 
@@ -295,7 +295,7 @@ En publisher henter nøklene sine fra en tjeneste med `HOTLOOP_UADP_PUBLISH_SKS_
 
 ### CODESYS
 
-En PLS som kjører en CODESYS Control-runtime (Linux SL, ARM64, Windows, den virtuelle PLS-en), lest og skrevet med navnene programmereren ga variablene: `Application.GVL_Line.rTemp`, ikke en node-id. Det er OPC UA-driveren med det en CODESYS-PLS trenger i tillegg, så alt under [OPC UA: sikkerhet og legitimasjon](#opc-ua-sikkerhet-og-legitimasjon) gjelder for den, og alternativene er de alternativene.
+En PLS som kjører en CODESYS Control-runtime (Linux SL, ARM64, rimelig ARM-boks, Windows, den virtuelle PLS-en), lest og skrevet med navnene programmereren ga variablene: `Application.GVL_Line.rTemp`, ikke en node-id. Det er OPC UA-driveren med det en CODESYS-PLS trenger i tillegg, så alt under [OPC UA: sikkerhet og legitimasjon](#opc-ua-sikkerhet-og-legitimasjon) gjelder for den, og alternativene er de alternativene.
 
 **PLS-ens egne alarmer.** Et prosjekt med en Alarm Configuration har alarmene sine i PLS-ens alarmbehandler. Med blokken fra HotLoop Alarms-biblioteket i prosjektet (se [CODESYS-alarmer](/nb/iot/codesys-alarms/)) viser HotLoop disse alarmene i alarmlisten sin, fra øyeblikket enheten er tilkoblet, og en kvittering gjort i HotLoop går tilbake til alarmbehandleren. Verifisert live mot en ekte CODESYS Control for Linux SL 4.22.0.0-runtime: utløsning, kvittering, tilbakestilling og bekreftelse.
 
@@ -352,7 +352,7 @@ coil:5                      a single coil
 
 **Ordrekkefølgen** er innstillingen folk tar feil på, og en float lest med feil rekkefølge er ikke åpenbart feil på en skjerm, det er et plausibelt tall som ikke er sannheten. Alle fire permutasjonene støttes med navnene leverandørenes håndbøker trykker: `ABCD`, `CDAB`, `BADC`, `DCBA`. Sett en enhetsstandard med `byteOrder` og overstyr per tag med det fjerde adressefeltet.
 
-**Adressering** er rå og nullbasert. Hvis tegningene dine bruker den tradisjonelle nummereringen i 40001-stil, sett `oneBased: true` og skriv tallene fra tegningene. Å ta feil med én er den eldste Modbus-feilen som finnes.
+**Adresseringen** er rå og nullbasert. Hvis tegningene dine bruker den tradisjonelle nummereringen i 40001-stil, sett `oneBased: true` og skriv numrene fra tegningene: `holding:40021` og `holding:400021` er begge register 20, `input:30002` er inngangsregister 1, og et enkelt `holding:21` er også register 20. Å ta feil med én er den eldste Modbus-feilen som finnes.
 
 Lesinger slås sammen til blokker: tilstøtende og nesten tilstøtende registre blir én forespørsel. `maxGap` styrer hvor mange ubrukte registre det er verdt å lese for å unngå en ekstra runde (standard 8), `maxBlock` setter tak på én forespørsel (standard 120, protokollens tak 125).
 
@@ -447,6 +447,12 @@ Den tredje formen er den som betyr noe: disse API-ene elsker å returnere en uor
 ### Boksens helse
 
 Maskinen HotLoop kjører på, som en skrivebeskyttet enhet: `cpu_util_pct` (CPU-tid som ikke er inaktiv siden forrige lesing), `mem_util_pct` (MemTotal mot MemAvailable), `disk_util_pct` (maskinens disk, en statfs av vertens rot montert skrivebeskyttet på `diskPath`, `/host` som standard), `data_util_pct` (volumet på `dataPath`, `/data`, eller nærmeste mappe over som finnes når ingenting er montert der ennå), og `rtos_jitter_core1_us` til `core3_us` når `jitterFile` navngir JSON-filen `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}` som en sanntidsagent skriver på nytt (en fil eldre enn fem minutter leses som dårlig). CPU og minne kommer fra `procRoot` (`/proc`, eller `/host/proc` når vertens er montert). En verdi som ikke kan leses har dårlig kvalitet med årsaken, aldri null. Enheten lages av `HOTLOOP_BOX_HEALTH_NODE` ([OPC UA-server](/nb/edge/opc-ua-server/#maskinhelse-for-embernet-dashbordet)).
+
+### IEC 61850
+
+Understasjons-IED-er, lest over MMS på TCP 102. Legg til en enhet med protokollen `iec61850` og IED-ens adresse (porten er 102 som standard). Adressen til en tagg er objektreferansen til dataattributtet med funksjonell begrensning i klammer: `IED1PROT/MMXU1.TotW.mag.f[MX]` er den logiske enheten `IED1PROT`, den logiske noden `MMXU1`, dataobjektet `TotW`, attributtet `mag.f` og begrensningen `MX`. MMS-formen IED-en lister (`IED1PROT/MMXU1$MX$TotW$mag$f`) fungerer også. Bla gjennom lister hver variabel i hver logiske enhet, som adresser en tagg kan bruke, og utelater kontroller (`CO`) og innstillinger (`SP`).
+
+En float leses som seg selv, et heltall eller en bool som et tall, et dobbeltpunkt som posisjonen til en bryter som tallet de to bitene danner (`01` av er 1, `10` på er 2, bitene i teksten), og et tidsstempel som sekunder med klokkeslettet i teksten. En variabel IED-en avviser, leses med dårlig kvalitet og IED-ens årsak, mens de andre i samme forespørsel forblir gode. Skriving avvises: kontrolltjenesten Operate er ikke en del av denne driveren.
 
 ### Shelly
 
@@ -574,7 +580,7 @@ Adressen er `host` eller `host:port`, port 47808 som standard. Ingenting i BACne
 
 ## Ut: Kafka-API-et
 
-Alt ovenfor henter inn en enhets verdier. HotLoop kan også sende dem ut til en Kafka-megler som en hendelsesstrøm: hver avlesning historian lagrer, og hver linje i systemloggen (alarmer, enheter som faller ut og kommer tilbake, endringer), som JSON på topics du navngir. Det er et historian-mål, satt opp under Innstillinger, Historikkmål, og det tar Apache Kafka, Redpanda og alt annet som snakker Kafka-API-et, over TLS med en SASL-pålogging. Postformatene, hva "minst én gang" betyr her, og hva som er og ikke er bevist står i [Historian-mål](/nb/iot/historian-targets/#kafka-api-hendelsesstrøm). Klienten er [franz-go](https://github.com/twmb/franz-go).
+Alt over henter inn verdiene fra en enhet. HotLoop kan også sende dem ut til en Kafka-megler som en hendelsesstrøm: hver avlesning historikeren beholder, og hver linje i systemloggen (alarmer, enheter som går ned og opp, endringer), som JSON på emner du navngir. Det er et historikermål, satt opp under Innstillinger, Historikermål, og det tar Apache Kafka, Redpanda og alt annet som snakker Kafka-API-et, over TLS med en SASL-innlogging, et klientsertifikat, Kerberos eller OAuth, og gjennom et skjemaregister i Avro, JSON Schema eller Protobuf. Postformatene, hva «minst én gang» betyr her, og hva som er og ikke er bevist, står i [Historikermål](/nb/iot/historian-targets/#kafka-api-hendelsesstrøm). Klienten er [franz-go](https://github.com/twmb/franz-go).
 
 ## Alt annet: gateway-modus
 

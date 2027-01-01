@@ -17,8 +17,8 @@ Ils sortent sur cinq lignes de versions. **HotLoop core** regroupe IoT, Edge, Ga
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Documentation</a> | <a href="/relay/install/">Installation</a> | <a href="/releases/#hotloop-core">Notes</a> | <a href="/roadmap/">Feuille de route</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Documentation</a> | <a href="/flow/install/">Installation</a> | <a href="/releases/#hotloop-flow">Notes</a> | <a href="/flow/roadmap/">Feuille de route</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Documentation</a> | <a href="/cascade/running/">Installation</a> | <a href="/releases/#hotloop-cascade">Notes</a> | <a href="/cascade/roadmap/">Feuille de route</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Documentation</a> | <a href="/codesys/install/">Installation</a> | <a href="/releases/codesys-0-3-10/">Notes</a> | <a href="/codesys/roadmap/">Feuille de route</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Documentation</a> | <a href="/transmitter/install/">Installation</a> | <a href="/releases/transmitter-1-3-0/">Notes</a> | <a href="/transmitter/roadmap/">Feuille de route</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Documentation</a> | <a href="/codesys/install/">Installation</a> | <a href="/releases/codesys-0-3-15/">Notes</a> | <a href="/codesys/roadmap/">Feuille de route</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Documentation</a> | <a href="/transmitter/install/">Installation</a> | <a href="/releases/transmitter-1-4-0/">Notes</a> | <a href="/transmitter/roadmap/">Feuille de route</a> |
 
 Le tableau suivant compare les quatre produits du core.
 
@@ -42,6 +42,8 @@ La base de données est un réglage, pas une image : `HOTLOOP_DB_TYPE=sqlite` et
 
 Le Gateway a gardé les noms sous lesquels il est sorti jusqu'à la 4.17.0 : image `ghcr.io/hotloop-io/hotloop`, chart `hotloop`. Personne n'a rien à changer.
 
+Le Relay a gardé les noms sous lesquels il était publié avant son changement de nom. L'image, le chart, l'unité Quadlet et les variables d'environnement précédents fonctionnent toujours. La [référence du Relay](/fr/relay/reference/) en donne la liste.
+
 ## Ce qu'il y a dans un produit, c'est ce qu'il y a dans le binaire
 
 Un produit est une compilation, pas un réglage. `-tags hotloop_iot` compile IoT, `-tags hotloop_edge` compile Edge, et sans étiquette on obtient le Gateway. Ce qu'un produit n'a pas n'est pas désactivé, il n'y est pas : le serveur OPC UA n'est pas du tout dans l'image IoT, donc aucune variable d'environnement, aucun fichier de valeurs et aucun mauvais jour ne peut l'allumer.
@@ -57,7 +59,7 @@ Un produit plus petit répond donc de ce qu'il n'a pas, au lieu de faire semblan
 
 - **Une carte ARM économique, des prises connectées, quelques capteurs, un broker MQTT plein de Tasmota et de Zigbee2MQTT, ou un automate sur un établi :** IoT. C'est la plus petite image (environ 58 Mo sur arm) et l'image de PostgreSQL classique fait un sixième de celle de TimescaleDB, ce qui, sur une carte SD, est le chiffre qui compte.
 - **Un boîtier fixé à côté d'une ligne, qui alimente un SCADA en OPC UA ou publie vers le haut en Sparkplug et encaisse la perte de la liaison montante :** Edge.
-- **Le site : toutes les lignes, des rapports envoyés par courriel selon un planning, des edge relays qui remontent leurs données, plus d'un site sur un seul écran :** Gateway.
+- **Le site : toutes les lignes, des rapports envoyés par courriel selon un planning, des relays qui remontent leurs données, plus d'un site sur un seul écran :** Gateway.
 - **Un boîtier qui doit seulement interroger et transmettre, sans base de données à surveiller :** Relay. Voir la [référence Relay](/fr/relay/reference/).
 
 ## Tailles
@@ -95,7 +97,7 @@ Sur EmberNet, chacun est sa propre carte dans l'App Store : « HotLoop IoT », �
 
 Pour une machine qui n'est pas dans un cluster. Chaque répertoire de produit sous `deploy/quadlet/` contient cinq unités : `hotloop.network`, `hotloop.container` (l'application), `hotloop-db.container` (sa base de données, la même image et la même version que celles de son chart), `hotloop-db.volume` et `hotloop-data.volume`. Les étapes d'installation figurent dans l'en-tête de chaque `hotloop.container`, et [Podman Quadlet](/fr/install/quadlet/) donne le reste.
 
-Il faut Podman 5.0 ou plus récent. Debian Bookworm fournit la 4.3, qui n'a aucun Quadlet, donc une carte ARM a besoin de Debian Trixie ou plus récent. L'application suit `:stable` et la mise à jour automatique de Podman la déplace, la base de données restant épinglée : [le README de Quadlet](/fr/install/auto-update/) explique comment et pourquoi. Quelle que soit la méthode, placez la base de données sur un SSD USB et non sur la carte SD. L'historique écrit toute la journée, tous les jours, et les cartes SD meurent justement de cela.
+Elles demandent Podman 5.0 ou plus récent. Debian Bookworm fournit la 4.3, qui n'a aucun Quadlet, si bien qu'un équipement à bas coût veut Debian Trixie ou plus récent. L'application suit `:stable` et la mise à jour automatique de Podman la déplace, avec la base de données épinglée : [le README de Quadlet](/fr/install/auto-update/) explique comment et pourquoi. Quelle que soit l'installation, mettez la base de données sur un SSD USB et non sur la carte SD. L'historique écrit toute la journée, tous les jours, et les cartes SD meurent justement de cela.
 
 ## Monter en gamme sans réinstaller
 

@@ -345,6 +345,9 @@ save_tag done.
 | `list_unifi_known_devices` | `GET /api/unifi/{id}/known` | `devices.read` |
 | `get_device_network` | `GET /api/devices/{id}/network` | `devices.read` |
 | `get_diagnostics` | `GET /api/diagnostics` | `status.read` |
+| `list_writes` | `GET /api/writes` | `values.read` |
+| `get_presence` | `GET /api/presence` | `presence.read` |
+| `list_recipe_applications` | `GET /api/recipes/{id}/applications` | `recipes.read` |
 | `browse_device` | `POST /api/devices/{id}/browse` | `devices.read` |
 | `validate_automation` | `POST /api/automations/validate` | `automations.write` |
 | `validate_script` | `POST /api/scripts/validate` | `scripts.write` |
@@ -397,12 +400,14 @@ save_tag done.
 | `create_historian_target` | `POST /api/historian/targets` | `settings.write` |
 | `update_historian_target` | `PUT /api/historian/targets/{id}` | `settings.write` |
 | `delete_historian_target` | `DELETE /api/historian/targets/{id}` | `settings.write` |
+
+创建和更新工具接受与表单相同的请求体，所以 Kafka 目标的 Kerberos、OAuth、客户端证书和模式注册表设置，通过 MCP 也用同样的方式设置：放在 `options`（`sasl`、`kerberosRealm`、`kerberosKdc`、`oauthTokenUrl`、`clientCert`、`registryUrl`、`registryFormat` 等）和 `secrets`（`clientKey`、`keytab`、`oauthSecret`、`registryPassword`）下，后者只写入，不会读回：`list_historian_targets` 会在 `secretsSet` 中说明哪些已保存。参阅[历史库目标](/zh-hans/iot/historian-targets/#登录)。
 | `list_broker_logins` | `GET /api/broker/logins` | `users.manage` |
 | `create_broker_login` | `POST /api/broker/logins` | `users.manage` |
 | `update_broker_login` | `PUT /api/broker/logins/{name}` | `users.manage` |
 | `delete_broker_login` | `DELETE /api/broker/logins/{name}` | `users.manage` |
 
-**edge relay 机群（Gateway）**
+**relay 机群（Gateway）**
 
 | 工具 | 路由 | 权限 |
 |---|---|---|

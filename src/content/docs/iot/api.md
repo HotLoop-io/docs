@@ -268,6 +268,8 @@ grants everything under a resource (`reports.*`). The admin role is `*`.
 | `dashboards.read` | yes | yes | yes |
 | `dashboards.write` | no | no | yes |
 | `energy.read` | yes | yes | yes |
+| `tv.display` | no | no | yes |
+| `tv.manage` | no | no | yes |
 | `energy.write` | no | no | yes |
 | `presence.read` | no | yes | yes |
 | `presence.report` | no | yes | yes |
@@ -391,6 +393,29 @@ see [Not in this product](#not-in-this-product).
 | `GET` | `/api/camera-clips/{clip}` | `devices.read` | all |
 | `GET` | `/api/camera-clips/{clip}/video` | `devices.read` | all |
 | `DELETE` | `/api/camera-clips/{clip}` | `devices.write` | all |
+| `GET` | `/api/vision/zones` | `devices.read` | all |
+| `PUT` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/zones/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/cameras` | `devices.read` | all |
+| `PUT` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/reregister` | `devices.write` | all |
+| `DELETE` | `/api/vision/cameras/{id}/calibration` | `devices.write` | all |
+| `POST` | `/api/vision/cameras/{id}/detections` | `devices.write` | all |
+| `GET` | `/api/vision/events` | `devices.read` | all |
+| `GET` | `/api/vision/occupancy` | `devices.read` | all |
+| `GET` | `/api/vision/live` | `devices.read` | all |
+| `GET` | `/api/vision/stations` | `devices.read` | all |
+| `PUT` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stations/{id}` | `devices.write` | all |
+| `GET` | `/api/vision/stations/metrics` | `devices.read` | all |
+| `POST` | `/api/vision/stations/{id}/cycles` | `devices.write` | all |
+| `GET` | `/api/vision/stations/decisions` | `devices.read` | all |
+| `GET` | `/api/vision/stations/actions` | `devices.read` | all |
+| `GET` | `/api/vision/stacklights` | `devices.read` | all |
+| `PUT` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `DELETE` | `/api/vision/stacklights/{id}` | `devices.write` | all |
+| `POST` | `/api/vision/stacklights/{id}/readings` | `devices.write` | all |
+| `GET` | `/api/vision/stacklights/{id}/history` | `devices.read` | all |
 | `GET` | `/api/radios` | `devices.read` | all |
 | `POST` | `/api/radios/pair` | `devices.write` | all |
 | `GET` | `/api/radios/pair/{id}` | `devices.read` | all |
@@ -509,6 +534,7 @@ see [Not in this product](#not-in-this-product).
 | `GET` | `/api/scripts` | `scripts.read` | all |
 | `POST` | `/api/import/home-assistant` | `automations.write` | all |
 | `POST` | `/api/import/home-assistant/{token}` | `automations.write` | all |
+| `POST` | `/api/import/history` | `settings.write` | all |
 | `POST` | `/api/scenes/capture` | `scripts.write` | all |
 | `POST` | `/api/scripts` | `scripts.write` | all |
 | `POST` | `/api/scripts/validate` | `scripts.write` | all |
@@ -566,6 +592,13 @@ see [Not in this product](#not-in-this-product).
 | `GET` | `/api/events` | `events.read` | all |
 | `GET` | `/api/logbook` | `logbook.read` | all |
 | `GET` | `/api/stream` | `status.read` | all |
+| `POST` | `/api/tv/pair/start` | none | all |
+| `GET` | `/api/tv/pair/poll` | none | all |
+| `POST` | `/api/tv/pair/approve` | `tv.manage` | all |
+| `GET` | `/api/tv` | `tv.manage` | all |
+| `PUT` | `/api/tv/{id}` | `tv.manage` | all |
+| `DELETE` | `/api/tv/{id}` | `tv.manage` | all |
+| `GET` | `/api/tv/boards` | `tv.display` | all |
 | any | `/mcp` | MCP token | all |
 | any | `/mcp/` | MCP token | all |
 | `GET` | `/manifest.webmanifest` | none | all |
@@ -844,7 +877,7 @@ binary and a Helm install can't) and is left out otherwise.
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.27.1"
+  "version": "4.33.1"
 }
 ```
 
@@ -1346,6 +1379,102 @@ the file is no longer on the node.
 ### `DELETE /api/camera-clips/{clip}`
 
 Removes a clip and its file. `400` for one that is still being written.
+
+## Vision zones
+
+Cameras sit on the plant floor and zones are drawn on it. The people a detector finds are watched for entering, leaving and missing safety gear. Reading needs `devices.read`; changing anything needs `devices.write`.
+
+### `GET /api/vision/zones`
+
+Every zone, with its kind, its outline in floor meters and its thresholds.
+
+### `PUT /api/vision/zones/{id}`
+
+Draws or changes a zone: `name`, `kind` (`station`, `restricted`, `ppe_required` or `no_coverage`) and `polygon`. A polygon has three or more `{x, y}` corners that do not cross. Optional are `min_dwell_seconds` (2), `gap_seconds` (3), `margin_meters` (0.3) and `require_ppe` (`hard_hat`, `vest`, `glasses`). `400` for an outline that is not an area or a kind nobody has.
+
+### `DELETE /api/vision/zones/{id}`
+
+Removes a zone. `404` for one that is not there.
+
+### `GET /api/vision/cameras`
+
+Every camera's calibration: its anchors, the reprojection error in meters and whether it is `degraded`.
+
+### `PUT /api/vision/cameras/{id}/calibration`
+
+Fits a camera to the floor from `anchors`, four or more `{name, world, pixel}` features. `400` for fewer than four, repeated names, or anchors on one line.
+
+### `POST /api/vision/cameras/{id}/reregister`
+
+Gives a bumped camera the anchors' new picture positions, `{"pixels":{"<anchor>":{x,y}}}`, by anchor name. The floor positions and every zone stay as they were.
+
+### `DELETE /api/vision/cameras/{id}/calibration`
+
+Forgets a camera's calibration. `404` for one that has none.
+
+### `POST /api/vision/cameras/{id}/detections`
+
+The people one picture found: `{"at":"<RFC 3339>","detections":[{"track","world"|"pixel","ppe","confidence"}]}`. The answer lists the events they caused, while `400` means a picture position from an uncalibrated camera.
+
+### `GET /api/vision/events`
+
+Events, newest first: `enter`, `exit` and `ppe_missing`. `?zone=` and `?limit=` (100).
+
+### `GET /api/vision/occupancy`
+
+How many people are in each zone now.
+
+### `GET /api/vision/live`
+
+Where the live view of a camera is served. It is `{"enabled":true,"player":"<go2rtc address>/stream.html?src="}`, and the screen adds the camera's device id. It is `{"enabled":false}` when no go2rtc app is set.
+
+### `GET /api/vision/stations`
+
+Every station, with the zone people are watched in and the machine's cycle tag. It also names the rule file asked about each visit and cycle.
+
+### `PUT /api/vision/stations/{id}`
+
+Makes or changes a station: `zone` (a drawn zone of kind `station`), and optionally `name`, `cycle_tag` and `rule`. `400` for a zone that is not drawn or is not a station zone.
+
+### `DELETE /api/vision/stations/{id}`
+
+Removes a station and its numbers. `404` for one that is not there.
+
+### `GET /api/vision/stations/metrics`
+
+Every station's numbers: `present`, `visits`, `time_at_station_seconds`, `cycles_confirmed`, `cycles_unattended` and `task_seconds`.
+
+### `POST /api/vision/stations/{id}/cycles`
+
+One machine cycle, `{"at":"<RFC 3339>"}` (now when left out). A cycle with someone at the station is confirmed and adds task time; with nobody there it is counted apart. The answer is the station's numbers. `404` for a station that is not there.
+
+### `GET /api/vision/stations/decisions`
+
+What the rule files answered for each visit and cycle, newest first. `?station=` and `?limit=` (100).
+
+### `GET /api/vision/stations/actions`
+
+The automations the rule files started. Each has the station, the rule file, its trigger and its `result` (`ran`, `debounced` or `failed`, with the error). `?station=` and `?limit=` (100).
+
+### `GET /api/vision/stacklights`
+
+Every stack light, with where it is now (`state`, `since`). It also has `seconds_in_state` for each state it has been in, and how many `changes` it has made.
+
+### `PUT /api/vision/stacklights/{id}`
+
+Makes or changes a stack light: `camera` and `region` (`x`, `y`, `w`, `h` in picture pixels). Optional are `name`, `machine`, `states` and `min_seconds` (1). `400` for a light with no camera or an empty region.
+
+### `DELETE /api/vision/stacklights/{id}`
+
+Removes a stack light and its history. `404` for one that is not there.
+
+### `POST /api/vision/stacklights/{id}/readings`
+
+What a classifier saw in the light's region, `{"at":"<RFC 3339>","state":"red"}` (now when `at` is left out). The answer holds the `change` the reading caused, or null, and the light's numbers. `400` for a state the light does not list or a reading older than the last one. `404` for a light that is not there.
+
+### `GET /api/vision/stacklights/{id}/history`
+
+The light's state changes, newest first, with `?since=` (an RFC 3339 time) and `?limit=` (200). `404` for a light that is not there.
 
 ## Radios
 
@@ -2696,6 +2825,41 @@ rules, and one reload. Each item answers for itself, so one that fails does
 not stop the others. `200` `{"made":4,"outcomes":[{"key":"...","kind":"automation","id":"ha_night_motion","made":true}]}`.
 `404` for a token that was used, expired, or is another user's.
 
+## History import
+
+Bring across the history a plant kept in another historian. A trend that began years ago then carries on through the day HotLoop took over. It reads Ignition's SQL historian and InfluxDB (line protocol and annotated CSV). It also reads PI Web API recorded values, AVEVA Historian and any CSV with a header row. Everything
+is below.
+
+### `POST /api/import/history`
+
+Admin only (`settings.write`): it writes into the plant's record. The request
+body is the file, sent as it is, with the options as query parameters. Or send `multipart/form-data` with the options as fields. Add a `tags` part when the format needs one (Ignition's `sqlth_te` table), and put the `file` part last.
+
+| Option | <span class="sr-only">Details</span> |
+|---|---|
+| `format` | `auto` (the default, read from the file), `csv`, `ignition`, `influx-lp`, `influx-csv` or `pi-json` |
+| `timezone` | The zone of a time that carries none, an IANA name such as `America/New_York`. Default `UTC` |
+| `device` | Put every legacy tag on this HotLoop device and keep its path as the tag name. Left out, the first part of the path is the device |
+| `map` | A JSON object of legacy tag name to `"device/tag"`. It wins over `device` |
+| `tag` | The tag, for a file of one that does not say which (a PI Web API stream, a two column CSV) |
+| `precision` | The unit of an InfluxDB line protocol timestamp: `ns` (default), `us`, `ms` or `s` |
+| `since`, `until` | Keep only readings in this window |
+| `dryRun` | `true` to read, place and count, and write nothing |
+
+`200`:
+
+```json
+{"format":"ignition","dryRun":false,"read":12,"imported":10,"duplicates":0,"outsideWindow":0,
+ "skipped":[{"reason":"a tagid the tag table does not name","count":1,"line":13}],
+ "tags":[{"source":"[default]Plant/Cooler1/AirTemp","deviceId":"Plant","tagName":"Cooler1/AirTemp","readings":3,"imported":3,"duplicates":0,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z","live":true}],
+ "tagCount":4,"first":"2026-01-01T00:00:00Z","last":"2026-01-01T00:02:00Z"}
+```
+
+`live` says HotLoop has a tag by that name today, so its trend runs on from the
+imported readings. A reading already in the history at the same instant is a `duplicate` and is left. The same file twice adds nothing. Imported readings
+never change what a tag holds now. `400` for a file that cannot be read or a format that needs a tag table that did not come. A timezone that is not a zone name, or a file with no usable reading, gets it too. Each import is in the
+system log with who did it.
+
 ## Scripts
 
 Named sequences of actions, run on demand: from here, from a rule's
@@ -3247,8 +3411,8 @@ that works, so it says so.
 
 ## Fleet
 
-Registered edge relays, their live presence over Sparkplug, and commands to
-them. Needs `HOTLOOP_FLEET_ENABLED`. See [Fleet management](/gateway/fleet/).
+Registered relays, their live presence over Sparkplug, and commands to
+them. On by default in the Gateway (`HOTLOOP_FLEET_ENABLED=false` switches it off). See [Fleet management](/gateway/fleet/).
 
 ### `GET /api/fleet`
 
@@ -3290,8 +3454,7 @@ restarting a relay drops its data until it is back.
 Approves the image update a relay is holding for. Publishes `Node Control/Update`.
 `{"status":"update approved"}`. Admin-only: the relay exits and its supervisor
 starts whatever image it follows, so it drops its data for the moment that takes.
-It only does something to a relay set to `HOTLOOP_RELAY_UPDATE_MODE=approve`;
-any other relay logs that it ignored it. The request names no image: there is
+It only acts on a relay set to `HOTLOOP_EDGE_RELAY_UPDATE_MODE=approve`. Any other relay logs that it ignored it. The request names no image: there is
 nothing to put one in, which is the point. See
 [Relay reference](/relay/reference/#updating-a-relay).
 
@@ -3557,8 +3720,7 @@ dangerous thing this screen could do. With no sites configured:
 
 ### `GET /api/destinations`
 
-Where alarms and edge readings go, one entry per kind: `webhook`, `smtp`, `ntfy`,
-`gotify`, `discord_webhook`, `discord_bot` and `edge_publish`. Each has its
+Where alarms and edge readings go. One entry per kind: `webhook`, `smtp`, `ntfy`, `gotify`, `sms`, `discord_webhook`, `discord_bot` and `edge_publish`. IoT does not list it, and `PUT /api/destinations/edge_publish` answers with the 404 of any feature it lacks. Each has its
 `fields` (key, label, type, whether it is a secret or required), `enabled`,
 a `state` (`active`: it sends; `needs`: on and waiting for its destination, with
 `missing` naming what it waits for; `off`; `needs-restart`: saved, and the edge
@@ -3576,10 +3738,7 @@ it has somewhere to send; none refuses startup.
 
 ### `GET /api/opcua/server`
 
-What the OPC UA server is doing and how a client logs in. `state` is `active`,
-`idle` (HotLoop authentication is off, so there are no users to log in as; `reason`
-says so), `off` or `unavailable` (this product does not have the server). When it
-is on, `endpoint` is the URL a client connects to, and with authentication on,
+What the OPC UA server is doing and how a client logs in. `state` is `active`, `idle` or `off`. It is idle when HotLoop authentication is off, so no user can log in, and `reason` says so. IoT does not have the server. It answers 404 with the `product` and `feature` of any route it lacks, as in [Not in this product](#not-in-this-product). When it is on, `endpoint` is the URL a client connects to, and with authentication on,
 `username` and `password` are the login HotLoop made for OPC UA clients
 (`opcua-reader`, who may read tags and values and nothing else, with a generated
 password). Needs `users.manage`, because the password is in it. The server is on by
@@ -3797,6 +3956,38 @@ was changing faster than ten at once and then one every two seconds.
 limit over 1000, a made-up cursor, or `entity` and `equipment_id` together;
 `404` for a node that does not exist. `503` when the logbook is not running
 in the process answering.
+
+## Wall TVs
+
+A wall TV pairs by a code and then reads its own playlist. 
+
+### `POST /api/tv/pair/start`
+
+No sign-in. The TV asks for a code. Answers `{code, pollId, expiresIn}`; the code (like `K7QM-4XPD`) is shown on the TV and lasts ten minutes.
+
+### `GET /api/tv/pair/poll`
+
+No sign-in, and the query is `?id=<pollId>`. The answer is `{status: "waiting"}` until an admin approves the code, then `{status: "paired", token}` once. A code that has expired answers 410.
+
+### `POST /api/tv/pair/approve`
+
+`tv.manage` (admin). Send `{code, name, playlist: [{dashboard, seconds}]}` and it makes the TV's account with the display role. It answers `{id, name}`. A playlist names at least one Glass screen, each shown 5 to 3600 seconds.
+
+### `GET /api/tv`
+
+`tv.manage`. Every paired TV with its playlist, `online` and `lastSeen`.
+
+### `PUT /api/tv/{id}`
+
+`tv.manage`. Send `{name, playlist}` to rename the TV and replace its playlist.
+
+### `DELETE /api/tv/{id}`
+
+`tv.manage`. Unpairs the TV; its session ends at once.
+
+### `GET /api/tv/boards`
+
+`tv.display`. The TV's own playlist with each Glass screen's cards, `{id, name, playlist: [{seconds, board}], serverTime}`. The TV polls it, and reads the live values from `GET /api/stream`.
 
 ## Live feed
 

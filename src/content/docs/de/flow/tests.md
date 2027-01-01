@@ -3,10 +3,6 @@ title: "Tests neben den Flows"
 description: "Testdatei neben dem Flow, Lauf auf simulierter Uhr, Deploy nur bei Erfolg. Nichts verlässt den Test."
 ---
 
-:::note[Behandelt auch, was kommt]
-Diese Seite behandelt auch einiges, das neuer ist als HotLoop Flow 2.18.5, die aktuelle Version. Manches davon ist in Ihrer Installation vielleicht noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
-:::
-
 „Hat meine Änderung die Linie kaputtgemacht?“ soll vor dem Deploy beantwortet werden, von dem, der die Änderung macht, und nicht um 3 Uhr nachts von dem, der Bereitschaft hat. Ein Flow kann deshalb Tests haben, und die sind YAML, liegen neben der Flow-Datei und gehen durch dieselbe Prüfung:
 
 ```yaml

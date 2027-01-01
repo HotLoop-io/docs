@@ -336,6 +336,9 @@ function image(e, alt, target, baseDir, all) {
   return `![${alt}](${t.url})`;
 }
 
+// hotloop's docs/EDGE-RELAY.md became a "Moved" stub for docs/RELAY.md when Edge Relay was renamed to Relay (4.32), and other docs still link to the old name.
+const MOVED_FILES = { 'hotloop:docs/EDGE-RELAY.md': 'docs/RELAY.md' };
+
 function rewriteLinks(text, page) {
   const e = page.entry;
   const repoInfo = REPOS[e.repo];
@@ -363,6 +366,13 @@ function rewriteLinks(text, page) {
         const gDest = (g[3] && anchorToSlug.get(`${gRepo}:${g[2]}#${g[3]}`)) || fileToSlug.get(`${gRepo}:${g[2]}`);
         if (gDest) return `[${named(label, gDest, off, str)}](${slugHref(gDest, g[3] && (pageSlugs.get(gDest) || new Set()).has(g[3]) ? g[3] : '')})`;
       }
+      // A release link into a private repo is a 404 for every reader who isn't us. When this site carries that version's release notes, the link goes to them.
+      const rt = /^https:\/\/github\.com\/HotLoop-io\/([^/]+)\/releases\/tag\/v?([0-9][^/#?]*)$/.exec(target);
+      if (rt && Object.values(REPOS).some((r) => r.private && r.slug === `HotLoop-io/${rt[1]}`)) {
+        const rn = RELEASE_NOTES.find((n) => REPOS[n.repo].slug === `HotLoop-io/${rt[1]}`);
+        const rs = rn && `${rn.slugPrefix}${rt[2].replace(/\./g, '-')}`;
+        return rs && mainPages.has(rs) ? `[${label}](${slugHref(rs, '')})` : label;
+      }
       // A link into a private repo is a 404 for every reader who isn't us.
       const m = /^https:\/\/github\.com\/HotLoop-io\/([^/]+)\/(blob|tree|blame|commit|pull|issues)\//.exec(target);
       if (m && Object.values(REPOS).some((r) => r.private && r.slug === `HotLoop-io/${m[1]}`)) return label;
@@ -378,7 +388,9 @@ function rewriteLinks(text, page) {
       warn(`${e.slug}: anchor #${anchor} is not on any page, link text kept: ${label}`);
       return label;
     }
-    const resolved = posix.normalize(posix.join(baseDir, pathPart));
+    // A source file that now says only "Moved" points readers at its successor: links to the old name land on the new page, anchors and all.
+    const resolved0 = posix.normalize(posix.join(baseDir, pathPart));
+    const resolved = MOVED_FILES[`${e.repo}:${resolved0}`] ?? resolved0;
     const key = `${e.repo}:${resolved}`;
     let dest = anchor ? anchorToSlug.get(`${key}#${anchor}`) : null;
     if (!dest) dest = fileToSlug.get(key);

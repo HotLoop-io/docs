@@ -19,6 +19,7 @@ Sono sei, e questa è la lista (vedi "Notifiche" nella [roadmap di HotLoop](/it/
 
 - **ntfy**: una notifica push sul telefono, con un pulsante **Riconosci** che riconosce l'allarme direttamente in HotLoop. Gratuito, e il server può girare sulla rete dell'impianto senza alcun accesso a internet. Vedi "Configurare ntfy".
 - **Gotify**: una notifica push sul telefono. Gratuito, self-hosted, funziona senza internet. Niente pulsanti e nessuna app per iPhone, quindi è un cercapersone, non una comunicazione a due vie. Vedi "Configurare Gotify".
+- **Messaggio di testo**: un SMS a un telefono, inviato tramite il tuo sistema telefonico EmberNet (Rung). Un breve messaggio a ogni numero che elenchi, con la priorità, il nome, il messaggio e l'origine dell'allarme. Nessun pulsante, quindi è un cercapersone. Vedi "Messaggi di testo".
 - **Webhook Discord**: un messaggio incorporato in un canale Discord, colorato per priorità, con tag, valore, limite, area e linea. Incolla un URL e funziona. Gli allarmi critici possono menzionare un ruolo. Niente pulsanti. Vedi "Discord".
 - **Bot Discord**: lo stesso messaggio, con i pulsanti **Riconosci** e **Sospendi** che agiscono sull'allarme e registrano chi li ha premuti. Le pressioni tornano su una connessione che HotLoop apre verso Discord, quindi l'impianto non ha bisogno di un indirizzo pubblico. Vedi "Discord".
 
@@ -109,6 +110,16 @@ Il token va nell'intestazione `X-Gotify-Key`, mai come `?token=` nell'URL, dove 
 Le priorità corrispondono a ciò che l'app Android ne fa: Critica 10 e Alta 8 sono di importanza alta (suono e finestra a comparsa), Media 5 è una notifica normale con suono, Bassa 2 è silenziosa. Il messaggio è in Markdown (il nome dell'allarme in grassetto, i dettagli come elenco, il testo dell'allarme con i caratteri speciali protetti così che un nome con un asterisco si legga com'è), e toccarlo apre l'elenco allarmi di HotLoop quando `HOTLOOP_PUBLIC_URL` è impostato.
 
 **Nessun riconoscimento.** Le notifiche Gotify non hanno pulsanti di azione, quindi non c'è modo di mettervi un pulsante Riconosci, e non lo simuleremo con un link che riconosce con un semplice GET: le anteprime dei link e gli scanner di sicurezza aprono i link da soli, e un allarme non deve mai essere riconosciuto da un robot. Riconosci in HotLoop. Nemmeno **un'app per iPhone**.
+
+## Messaggi di testo
+
+HotLoop invia un messaggio tramite il sistema telefonico che già usi, Rung, e non parla mai da solo con un operatore. In **Impostazioni > Dove vanno gli allarmi e le letture**, apri **Messaggio di testo** e inserisci tre cose:
+
+- **Endpoint del sistema telefonico**: l'endpoint dei messaggi di testo del tuo Rung. Un'installazione senza l'identità si avvia e funziona come sempre, senza tunnel e senza messaggi.
+- **Token**: il token che Rung ha generato per questa distribuzione. È un segreto e non viene più mostrato.
+- **Numeri di telefono**: separati da virgole, degli Stati Uniti o del Canada, scritti in qualsiasi modo (`216-555-0100`, `+1 216 555 0100`).
+
+Ogni allarme con la priorità del canale o superiore (Alta per impostazione predefinita) diventa un messaggio a ogni numero, per esempio `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. Un messaggio viene troncato a 450 caratteri. Un riepilogo nomina i primi tre allarmi e conta gli altri. Un numero che Rung rifiuta non blocca gli altri, e l'errore dice quanti sono falliti, mai quale numero. Il chart accetta le stesse impostazioni in `notify.sms` (`url`, `token` o `existingSecret`, `to`, `minPriority`), e l'ambiente come `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` e `_ENABLED`.
 
 ## Discord
 
@@ -245,6 +256,7 @@ Un calo di tensione o il riavvio di un PLC attiva quaranta allarmi in un secondo
 |---|---|---|
 | ntfy | 10 | 5 s (sotto il limite di ntfy.sh di 60, poi uno ogni 5 s, per IP) |
 | Gotify | 10 | 5 s |
+| Messaggio di testo | 5 | 30 s (un riepilogo sostituisce una raffica) |
 | Webhook | 10 | 5 s |
 | SMTP | 5 | 12 s |
 | Webhook Discord | 5 | 2 s (Discord concede a un webhook circa 5 richieste ogni 2 s, e a un canale 30 messaggi al minuto) |
@@ -428,6 +440,11 @@ Ogni canale ha il proprio `MinPriority`, la priorità di allarme meno grave per 
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Salta la verifica del certificato nel passaggio a STARTTLS, o nell'handshake del TLS implicito. Scelta per singola installazione; non impostarla mai come predefinita |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` sulla porta 465, altrimenti `false` | TLS dal primo byte invece di STARTTLS; vedi "TLS implicito, porta 465". Impostala per prevalere sulla porta |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Gli stessi valori di quelli del webhook |
+| `HOTLOOP_NOTIFY_SMS_ENABLED` | `true` | Il canale resta inattivo finché non ha un URL, un token e un numero |
+| `HOTLOOP_NOTIFY_SMS_URL` | nessuno | Obbligatorio. L'endpoint dei messaggi di testo del sistema telefonico, `http://` o `https://` |
+| `HOTLOOP_NOTIFY_SMS_TOKEN` | nessuno | Obbligatorio. Il token bearer che il sistema telefonico ha generato per questa distribuzione |
+| `HOTLOOP_NOTIFY_SMS_TO` | nessuno | Obbligatorio. Numeri di telefono separati da virgole |
+| `HOTLOOP_NOTIFY_SMS_MIN_PRIORITY` | `high` | Gli stessi valori del webhook |
 | `HOTLOOP_NOTIFY_NTFY_ENABLED` | `false` | |
 | `HOTLOOP_NOTIFY_NTFY_URL` | none | Obbligatorio. Solo il server, `https://ntfy.example.com`, senza percorso |
 | `HOTLOOP_NOTIFY_NTFY_TOPIC` | none | Obbligatorio. Da 1 a 64 lettere, cifre, `-` e `_`. Su un server pubblico è la password |

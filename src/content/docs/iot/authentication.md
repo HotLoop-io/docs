@@ -480,7 +480,7 @@ places hold them as they are stored:
   [Backups and restore](/iot/backup/#device-credentials-and-the-secret-key).
 - **Backups.** `devices.copy` in a backup holds them, encrypted or not exactly as
   the database does. See [Backups and restore](/iot/backup/#protect-the-backup-files).
-- **Edge relay device files.** The relay reads a JSON file that carries the
+- **Relay device files.** The relay reads a JSON file that carries the
   credentials of its devices. See
   [Relay reference](/relay/reference/#credentials-in-the-device-file-4150).
 - **Fleet config push.** A device file pushed to a relay is published to an MQTT topic,

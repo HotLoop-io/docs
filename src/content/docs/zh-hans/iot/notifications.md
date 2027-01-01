@@ -19,6 +19,7 @@ description: "支持 ntfy、Gotify、Discord、Webhook 和电子邮件。在手�
 
 - **ntfy**：推送到手机，带有**确认**按钮，可直接在 HotLoop 中确认报警。免费，并且您可以在工厂网络内运行服务器，完全不需要互联网。参见“设置 ntfy”。
 - **Gotify**：推送到手机。免费、自托管，无需互联网即可使用。没有按钮，也没有 iPhone 应用，所以它是呼机，而不是双向渠道。参见“设置 Gotify”。
+- **短信**：通过你的 EmberNet 电话系统（Rung）发给手机的短信。给你列出的每个号码发一条简短文字，包含报警的优先级、名称、消息和来源。没有按钮，所以它相当于寻呼机。参见“短信”。
 - **Discord Webhook**：Discord 频道中的一条嵌入消息，按优先级着色，包含变量、值、限值、区域和产线。粘贴一个 URL 就能用。严重报警可以提及某个角色。没有按钮。参见“Discord”。
 - **Discord 机器人**：同样的消息，带有**确认**和**搁置**按钮，这些按钮会对报警执行操作并记录是谁按的。按键事件通过 HotLoop 主动向 Discord 打开的连接传回，所以工厂不需要公网地址。参见“Discord”。
 
@@ -109,6 +110,16 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 优先级会对应到 Android 应用对它们的处理：严重 10 和高 8 是高重要性（有声音和弹出提示），中 5 是带声音的普通通知，低 2 是静音。消息是 Markdown（报警名称加粗，详情为列表，报警自身的文本经过转义，所以名称中带星号也会按该名称显示），设置了 `HOTLOOP_PUBLIC_URL` 时，点按它会打开 HotLoop 的报警列表。
 
 **不能确认。** Gotify 通知没有操作按钮，所以没有办法在上面放确认按钮，我们也不会用一个仅凭普通 GET 就确认的链接去假装：链接预览器和安全扫描器会自己打开链接，而报警绝不能被机器人确认。请在 HotLoop 中确认。**也没有 iPhone 应用。**
+
+## 短信
+
+HotLoop 通过你已经在运行的电话系统 Rung 发送短信，自己从不直接与运营商通信。在**设置 > 报警和读数的去向**下，打开**短信**，填写三项：
+
+- **电话系统端点**：你的 Rung 的短信端点。没有该身份的安装照常启动和运行，没有隧道，也没有短信。
+- **令牌**：Rung 为这个部署生成的令牌。它是机密，不会再次显示。
+- **电话号码**：用逗号分隔，美国或加拿大号码，写法不限（`216-555-0100`、`+1 216 555 0100`）。
+
+达到或高于该渠道优先级（默认为高）的每个报警，都会变成发给每个号码的一条短信，例如 `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`。一条短信会在 450 个字符处截断。摘要会点出前三个报警的名称，并统计其余的数量。Rung 拒绝的号码不会拖住其他号码，错误只说明有多少条失败，从不说明是哪个号码。chart 在 `notify.sms`（`url`、`token` 或 `existingSecret`、`to`、`minPriority`）下接受同样的设置，环境变量则是 `HOTLOOP_NOTIFY_SMS_URL`、`_TOKEN`、`_TO`、`_MIN_PRIORITY` 和 `_ENABLED`。
 
 ## Discord
 
@@ -245,6 +256,7 @@ Discord 给机器人三秒钟来答复一次按键，所以 HotLoop 首先做的
 |---|---|---|
 | ntfy | 10 | 5 s（低于 ntfy.sh 自身 60 的限制，之后按 IP 每 5 s 一条） |
 | Gotify | 10 | 5 s |
+| 短信 | 5 | 30 秒（用一条摘要代替一连串报警） |
 | Webhook | 10 | 5 s |
 | SMTP | 5 | 12 s |
 | Discord webhook | 5 | 2 s（Discord 允许一个 webhook 约每 2 s 发 5 个请求，一个频道每分钟 30 条消息） |
@@ -428,6 +440,11 @@ HOTLOOP_NOTIFY_SMTP_PORT=465
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | 在 STARTTLS 升级时或隐式 TLS 握手时跳过证书验证。按部署选择启用；绝不要默认设置 |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | 465 端口为 `true`，否则为 `false` | 从第一个字节起使用 TLS，而不是 STARTTLS；参见“隐式 TLS，465 端口”。设置它可覆盖端口判断 |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | 取值与 webhook 的相同 |
+| `HOTLOOP_NOTIFY_SMS_ENABLED` | `true` | 在有 URL、令牌和号码之前，该渠道保持空闲 |
+| `HOTLOOP_NOTIFY_SMS_URL` | 无 | 必填。电话系统的短信端点，`http://` 或 `https://` |
+| `HOTLOOP_NOTIFY_SMS_TOKEN` | 无 | 必填。电话系统为这个部署生成的 bearer 令牌 |
+| `HOTLOOP_NOTIFY_SMS_TO` | 无 | 必填。用逗号分隔的电话号码 |
+| `HOTLOOP_NOTIFY_SMS_MIN_PRIORITY` | `high` | 与 webhook 的取值相同 |
 | `HOTLOOP_NOTIFY_NTFY_ENABLED` | `false` | |
 | `HOTLOOP_NOTIFY_NTFY_URL` | none | 必填。仅服务器，`https://ntfy.example.com`，不带路径 |
 | `HOTLOOP_NOTIFY_NTFY_TOPIC` | none | 必填。1 到 64 个字母、数字、`-` 和 `_`。在公共服务器上它就是密码 |

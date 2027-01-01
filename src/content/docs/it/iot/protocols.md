@@ -1,6 +1,6 @@
 ---
 title: "Driver nativi per un gateway PLC"
-description: "Un gateway PLC con diciannove driver nativi: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect e HTTP."
+description: "Un gateway per PLC con venti driver nativi: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect e HTTP."
 ---
 
 Questo documento dice esattamente che cosa parla il gateway, fino a che punto è stato verificato ogni driver e che cosa fare per tutto il resto. È la prima cosa da leggere e quella di cui fidarsi quando qualcosa non coincide.
@@ -13,11 +13,11 @@ Porti i tag EtherNet/IP nello stesso namespace di Modbus, OPC UA e MQTT. [Provi 
 
 ## HotLoop è un gateway PLC per più del solo Modbus?
 
-Sì. HotLoop include diciannove driver nativi, tra cui OPC UA, Modbus TCP e RTU, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP e SNMP. Ogni driver indica contro che cosa è stato provato. Come gateway PLC è un gateway Modbus TCP, un gateway OPC UA, un gateway MQTT Sparkplug B e un gateway Siemens S7 in un solo programma.
+Sì. HotLoop include venti driver nativi, tra cui OPC UA, Modbus TCP e RTU, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, BACnet/IP e SNMP. Ogni driver indica rispetto a cosa è stato testato. Come gateway per PLC è un gateway Modbus TCP, un gateway OPC UA, un gateway MQTT Sparkplug B e un gateway Siemens S7 in un solo programma.
 
 ## Driver nativi
 
-HotLoop parla nativamente diciannove protocolli, tutti compilati in un unico binario: OPC UA, Modbus TCP/RTU, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP e REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health e i protocolli di testo e seriali (un driver per ogni protocollo che una definizione descrive, vedi [Dispositivi con protocolli seriali e di testo](/it/iot/serial-protocols/)). Nessun plugin da installare e nessun pacchetto di driver da comprare. Altri otto protocolli (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen e FANUC FOCAS) entrano tramite la [modalità gateway](#tutto-il-resto-modalità-gateway).
+HotLoop parla nativamente venti protocolli, tutti compilati in un unico binario: OPC UA, Modbus TCP/RTU, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP e REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health e i protocolli testuali e seriali (un driver per ogni protocollo che una definizione descrive, vedi [Dispositivi seriali e di testo](/it/iot/serial-protocols/)). Nessun plugin da installare e nessun pacchetto di driver da acquistare. Altri otto protocolli (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen e FANUC FOCAS) entrano tramite la [modalità gateway](#tutto-il-resto-modalità-gateway).
 
 ## Contro che cosa è stato provato ogni driver
 
@@ -94,7 +94,7 @@ rejected/                   server certificates the driver turned away
 
 Non viene rigenerato a un avvio normale, quindi a un server a cui è stato detto di fidarsi non viene detto di nuovo. Viene sostituito, con un avviso che ogni server deve approvare quello nuovo, solo se non si può leggere, non è RSA di almeno 2048 bit o gli restano meno di 30 giorni. I dispositivi che partono nello stesso momento condividono un certificato invece di scriverne ciascuno uno proprio.
 
-La directory deve essere scrivibile e persistente. Nel chart Helm è `opcuaClient.persistence.enabled` (disattivato per impostazione predefinita, perché aggiunge un volume a un'installazione esistente); sull'edge relay è il volume `/data` esistente. Senza una directory scrivibile, un dispositivo protetto segnala un errore che indica la variabile da impostare, invece di connettersi con certificati che andrebbero persi al riavvio successivo.
+La directory deve essere scrivibile e persistente. Nel chart Helm è `opcuaClient.persistence.enabled` (disattivato per impostazione predefinita, perché aggiunge un volume a un'installazione esistente); sul relay è il volume `/data` esistente. Senza una directory scrivibile, un dispositivo protetto segnala un errore che indica la variabile da impostare, invece di connettersi con certificati che andrebbero persi al riavvio successivo.
 
 Anche il **server** deve fidarsi di questo certificato, e questa è un'impostazione del server stesso. Per il server di HotLoop è lo stesso gesto: il certificato del driver compare nella directory `rejected/` del server dopo il primo tentativo rifiutato, e spostarlo in `trusted/` lo approva. Quando un server chiude la connessione mentre si apre il canale protetto, che è il modo in cui molti server respingono un certificato di cui non si fidano, l'errore indica il file del certificato di questo client e la sua impronta, così l'operatore sa che cosa cercare sul server.
 
@@ -145,7 +145,7 @@ La password è un segreto ovunque il driver e l'API la gestiscano:
 - **Log ed errori.** Né le righe di log del driver né alcun errore che restituisce portano la password: i messaggi sono costruiti a partire da codici di stato e dalle impostazioni non segrete del dispositivo. I test catturano il log del processo, il log del server e gli errori, e vi cercano la password.
 - **Strumenti e risorse MCP, il flusso di eventi in tempo reale, il log di sistema.** Nessuno restituisce la configurazione di un dispositivo (ciascuno descrive un dispositivo con un insieme fisso di campi), e i test chiamano ogni strumento e risorsa, aprono il flusso e leggono il log di sistema con una password configurata, e non la trovano da nessuna parte.
 - **Il database e i backup.** La password è memorizzata nella colonna `config` del dispositivo, come quelle degli altri driver. Fino alla 4.16.0 è in chiaro, e un backup la contiene. Dalla 4.17.0 è cifrata con una chiave conservata fuori dal database (vedi "Encrypted at rest" più avanti), quindi un dump o un backup contiene testo cifrato. In entrambi i casi, vedi [Backup e ripristino](/it/iot/backup/#proteggere-i-file-di-backup) e proteggi il database e il volume dei backup di conseguenza.
-- **L'edge relay.** Anche un file di dispositivo porta la password. Nel chart Helm, metti un file di dispositivo con credenziali in un Secret e indicalo in `devicesSecret`; i dispositivi impostati direttamente nei valori del chart finiscono in una ConfigMap. Un file di dispositivo inviato con fleet config push viene pubblicato, retained, su un topic MQTT, quindi il broker deve usare TLS e limitare chi può leggere quel topic.
+- **Il relay.** Anche un file di dispositivo porta la password. Nel chart Helm, metti un file di dispositivo con credenziali in un Secret e indicalo in `devicesSecret`; i dispositivi impostati direttamente nei valori del chart finiscono in una ConfigMap. Un file di dispositivo inviato con fleet config push viene pubblicato, retained, su un topic MQTT, quindi il broker deve usare TLS e limitare chi può leggere quel topic.
 
 Una password errata dà un errore chiaro, in un solo tentativo, senza blocchi e senza nuovi tentativi dentro il driver:
 
@@ -209,7 +209,7 @@ In questa direzione è stato esercitato solo ciò che il server della 8.3 offre 
 
 **Anche l'altra direzione è verificata: il client OPC UA di Ignition 8.3.9 legge il server OPC UA di HotLoop**, con accesso come visualizzatore HotLoop, su ogni politica e modalità di sicurezza che Ignition offre. La configurazione, la fiducia dei certificati in entrambe le direzioni, le trappole e la matrice delle politiche sono in [Server OPC UA](/it/edge/opc-ua-server/#ignition-83-come-client). Ha trovato due bug di HotLoop, entrambi corretti: il server generava un nuovo certificato ogni volta che il suo container veniva ricreato, il che rompeva la fiducia di Ignition dopo ogni aggiornamento, e Scopri i tag dichiarava ogni tag come float, quindi un tag di testo arrivava a Ignition come `Bad_TypeMismatch` (sopra).
 
-Prossimamente: il nodo edge Sparkplug di HotLoop e il Relay gireranno contro l'MQTT Engine di Ignition.
+La tabella della roadmap contiene ciò che ogni esecuzione ha verificato.
 
 ### OPC UA PubSub (UADP)
 
@@ -295,7 +295,7 @@ Un publisher prende le sue chiavi da un servizio con `HOTLOOP_UADP_PUBLISH_SKS_G
 
 ### CODESYS
 
-Un PLC che esegue un runtime CODESYS Control (Linux SL, ARM64, Windows, il PLC virtuale), letto e scritto con i nomi che il suo programmatore ha dato alle variabili: `Application.GVL_Line.rTemp`, non un id di nodo. È il driver OPC UA con ciò di cui un PLC CODESYS ha bisogno in più, quindi tutto ciò che sta in [OPC UA: sicurezza e credenziali](#opc-ua-sicurezza-e-credenziali) vale per esso e le sue opzioni sono quelle opzioni.
+Un PLC che esegue un runtime CODESYS Control (Linux SL, ARM64, dispositivo ARM a basso costo, Windows, il PLC virtuale), letto e scritto con i nomi che il suo programmatore ha dato alle variabili: `Application.GVL_Line.rTemp`, non un id di nodo. È il driver OPC UA con ciò di cui un PLC CODESYS ha bisogno in più, quindi tutto ciò che sta in [OPC UA: sicurezza e credenziali](#opc-ua-sicurezza-e-credenziali) vale per lui e le sue opzioni sono quelle opzioni.
 
 **Gli allarmi propri del PLC.** Un progetto con un'Alarm Configuration tiene i suoi allarmi nel gestore di allarmi del PLC. Con il blocco della libreria HotLoop Alarms nel progetto (vedi [Allarmi CODESYS](/it/iot/codesys-alarms/)) HotLoop mostra quegli allarmi nel suo elenco allarmi, dal momento in cui il dispositivo è connesso, e un riconoscimento fatto in HotLoop torna al gestore di allarmi. Verificato dal vivo contro un vero runtime CODESYS Control for Linux SL 4.22.0.0: trip, riconoscimento, reset e conferma.
 
@@ -352,7 +352,7 @@ coil:5                      a single coil
 
 **L'ordine delle parole** è l'impostazione che la gente sbaglia, e un float letto con l'ordine sbagliato non è ovviamente errato su una schermata: è un numero plausibile che non è la verità. Tutte e quattro le permutazioni sono supportate con i nomi che stampano i manuali dei produttori: `ABCD`, `CDAB`, `BADC`, `DCBA`. Imposta un valore predefinito del dispositivo con `byteOrder` e sovrascrivilo per tag con il quarto campo dell'indirizzo.
 
-**L'indirizzamento** è grezzo e a base zero. Se i tuoi schemi usano la numerazione tradizionale in stile 40001, imposta `oneBased: true` e scrivi i numeri degli schemi. Sbagliare di uno è il più vecchio bug di Modbus.
+**L'indirizzamento** è grezzo e a base zero. Se i tuoi disegni usano la numerazione tradizionale in stile 40001, imposta `oneBased: true` e scrivi i numeri dei disegni: `holding:40021` e `holding:400021` sono entrambi il registro 20, `input:30002` è il registro di input 1, e un semplice `holding:21` è anch'esso il registro 20. Sbagliare di uno è il bug più antico di Modbus.
 
 Le letture vengono unite in blocchi: registri adiacenti e quasi adiacenti diventano una sola richiesta. `maxGap` controlla quanti registri inutilizzati conviene leggere per evitare un secondo giro (8 per impostazione predefinita), `maxBlock` limita una singola richiesta (120 per impostazione predefinita, limite del protocollo 125).
 
@@ -447,6 +447,12 @@ Una richiesta serve ogni tag del dispositivo. `Browse` percorre il documento e s
 ### Stato di salute della macchina
 
 La macchina su cui gira HotLoop, come dispositivo di sola lettura: `cpu_util_pct` (tempo CPU non inattivo dall'ultima lettura), `mem_util_pct` (MemTotal rispetto a MemAvailable), `disk_util_pct` (il disco della macchina, uno statfs della radice dell'host montata in sola lettura in `diskPath`, `/host` per impostazione predefinita), `data_util_pct` (il volume in `dataPath`, `/data`, o la cartella esistente più vicina sopra di essa quando lì non è ancora montato nulla), e da `rtos_jitter_core1_us` a `core3_us` quando `jitterFile` nomina il file JSON `{"core1_us":3.2,"core2_us":2.9,"core3_us":4.1}` che un agente real-time riscrive (un file più vecchio di cinque minuti si legge come cattivo). CPU e memoria vengono da `procRoot` (`/proc`, o `/host/proc` quando è montato quello dell'host). Un valore che non può essere letto ha qualità cattiva con il motivo, mai zero. Il dispositivo è creato da `HOTLOOP_BOX_HEALTH_NODE` ([Server OPC UA](/it/edge/opc-ua-server/#stato-di-salute-della-macchina-per-la-dashboard-embernet)).
+
+### IEC 61850
+
+IED di sottostazione, letti via MMS su TCP 102. Aggiungi un dispositivo con il protocollo `iec61850` e l'indirizzo dell'IED (la porta è 102 per impostazione predefinita). L'indirizzo di un tag è il riferimento oggetto dell'attributo di dati con il suo vincolo funzionale tra parentesi quadre: `IED1PROT/MMXU1.TotW.mag.f[MX]` è il dispositivo logico `IED1PROT`, il nodo logico `MMXU1`, l'oggetto dati `TotW`, l'attributo `mag.f` e il vincolo `MX`. Funziona anche la forma MMS che l'IED elenca (`IED1PROT/MMXU1$MX$TotW$mag$f`). Esplora elenca ogni variabile di ogni dispositivo logico, come indirizzi che un tag può usare, escludendo i controlli (`CO`) e le impostazioni (`SP`).
+
+Un float si legge com'è, un intero o bool come numero, un punto doppio come la posizione di un interruttore come il numero che formano i suoi due bit (`01` spento è 1, `10` acceso è 2, i bit nel testo), e una marca temporale come secondi con l'ora nel testo. Una variabile che l'IED rifiuta si legge con qualità cattiva e il motivo dell'IED mentre le altre della stessa richiesta restano buone. Le scritture sono rifiutate: il servizio di controllo Operate non fa parte di questo driver.
 
 ### Shelly
 
@@ -574,7 +580,7 @@ L'indirizzo è `host` o `host:port`, porta 47808 per impostazione predefinita. N
 
 ## In uscita: l'API Kafka
 
-Tutto quanto sopra porta dentro i valori di un dispositivo. HotLoop può anche inviarli a un broker Kafka come flusso di eventi: ogni lettura che l'historian conserva, e ogni riga del log di sistema (allarmi, dispositivi che cadono e tornano, modifiche), come JSON sui topic che indichi. È una destinazione dell'historian, configurata in Impostazioni, Destinazioni dello storico, e accetta Apache Kafka, Redpanda e qualsiasi altra cosa che parli l'API Kafka, su TLS con un accesso SASL. I formati dei record, che cosa significa qui "almeno una volta", e che cosa è e non è dimostrato sono in [Destinazioni dell'historian](/it/iot/historian-targets/#api-kafka-flusso-di-eventi). Il client è [franz-go](https://github.com/twmb/franz-go).
+Tutto quanto sopra porta dentro i valori di un dispositivo. HotLoop può anche inviarli a un broker Kafka come flusso di eventi: ogni lettura che lo storico conserva e ogni riga del registro di sistema (allarmi, dispositivi che cadono e tornano, modifiche), come JSON sui topic che indichi. È una destinazione dello storico, configurata in Impostazioni, Destinazioni dello storico, e accetta Apache Kafka, Redpanda e qualsiasi altro che parli l'API Kafka, su TLS con un accesso SASL, un certificato client, Kerberos o OAuth, e tramite uno schema registry in Avro, JSON Schema o Protobuf. I formati dei record, cosa significa "almeno una volta" qui e cosa è e non è dimostrato sono in [Destinazioni dello storico](/it/iot/historian-targets/#api-kafka-flusso-di-eventi). Il client è [franz-go](https://github.com/twmb/franz-go).
 
 ## Tutto il resto: modalità gateway
 

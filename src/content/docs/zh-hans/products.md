@@ -17,8 +17,8 @@ HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">文档</a> | <a href="/relay/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">文档</a> | <a href="/flow/install/">安装</a> | <a href="/releases/#hotloop-flow">说明</a> | <a href="/flow/roadmap/">路线图</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">文档</a> | <a href="/cascade/running/">安装</a> | <a href="/releases/#hotloop-cascade">说明</a> | <a href="/cascade/roadmap/">路线图</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">文档</a> | <a href="/codesys/install/">安装</a> | <a href="/releases/codesys-0-3-10/">说明</a> | <a href="/codesys/roadmap/">路线图</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">文档</a> | <a href="/transmitter/install/">安装</a> | <a href="/releases/transmitter-1-3-0/">说明</a> | <a href="/transmitter/roadmap/">路线图</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">文档</a> | <a href="/codesys/install/">安装</a> | <a href="/releases/codesys-0-3-15/">说明</a> | <a href="/codesys/roadmap/">路线图</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">文档</a> | <a href="/transmitter/install/">安装</a> | <a href="/releases/transmitter-1-4-0/">说明</a> | <a href="/transmitter/roadmap/">路线图</a> |
 
 下表对比核心的四款产品。
 
@@ -42,6 +42,8 @@ HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT
 
 Gateway 在 4.17.0 之前一直沿用发布时的名称：镜像 `ghcr.io/hotloop-io/hotloop`，图表 `hotloop`。正在使用它的人什么都不用改。
 
+Relay 保留了改名之前发布时使用的名称。之前的镜像、chart、Quadlet 单元和环境变量仍然可用。完整列表见 [Relay 参考](/zh-hans/relay/reference/)。
+
 ## 产品里有什么，二进制文件里就有什么
 
 产品是一次构建，不是一项设置。`-tags hotloop_iot` 构建 IoT,`-tags hotloop_edge` 构建 Edge，不加标签则构建 Gateway。产品没有的功能不是被关掉了，而是根本不存在：OPC UA 服务器压根不在 IoT 镜像里，所以任何环境变量、values 文件或意外都无法把它打开。
@@ -57,7 +59,7 @@ Gateway 在 4.17.0 之前一直沿用发布时的名称：镜像 `ghcr.io/hotloo
 
 - **一台低成本 ARM 开发板、智能插座、几个传感器、装满 Tasmota 和 Zigbee2MQTT 的 MQTT 代理，或工作台上的一台 PLC：** IoT。它的镜像最小（arm 上约 58 MB），而普通 PostgreSQL 的镜像只有 TimescaleDB 的六分之一，这在 SD 卡上是关键的数字。
 - **固定在产线旁的盒子，通过 OPC UA 向 SCADA 供数，或通过 Sparkplug 向上发布，并能扛过上行链路中断：** Edge。
-- **整个站点：每条产线、按计划邮件发送的报表、上报数据的边缘中继、一块屏幕上看多个站点：** Gateway。
+- **整个站点：每条产线、按计划邮件发送的报表、上报数据的中继、一块屏幕上看多个站点：** Gateway。
 - **只需轮询和转发、没有数据库要维护的盒子：** Relay。参见 [Relay 参考](/zh-hans/relay/reference/)。
 
 ## 大小
@@ -95,7 +97,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 适用于不在集群里的设备。`deploy/quadlet/` 下每个产品目录有五个单元：`hotloop.network`、`hotloop.container`（应用）、`hotloop-db.container`（它的数据库，与其图表运行的镜像和版本相同）、`hotloop-db.volume` 和 `hotloop-data.volume`。安装步骤写在每个 `hotloop.container` 的头部，其余内容见 [Podman Quadlet](/zh-hans/install/quadlet/)。
 
-需要 Podman 5.0 或更高版本。Debian Bookworm 自带 4.3，完全没有 Quadlet，所以低成本 ARM 开发板需要 Debian Trixie 或更新的系统。应用跟随 `:stable`，由 Podman 的自动更新推动，数据库则保持固定：[Quadlet 的 README](/zh-hans/install/auto-update/) 说明了方法和原因。无论怎样安装，都请把数据库放在 USB SSD 上，而不是 SD 卡上。历史每天整天都在写入，SD 卡正是因此损坏的。
+它们需要 Podman 5.0 或更新版本。Debian Bookworm 自带的是完全没有 Quadlet 的 4.3，所以低成本设备需要 Debian Trixie 或更新版本。应用跟随 `:stable`，由 Podman 的自动更新来移动它，数据库保持固定：[Quadlet 的 README](/zh-hans/install/auto-update/) 说明了方法和原因。无论怎样安装，都请把数据库放在 USB SSD 上，而不是 SD 卡上。历史记录每天全天都在写入，SD 卡恰恰就是因此损坏的。
 
 ## 原地升级到更大的产品
 

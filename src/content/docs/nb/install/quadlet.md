@@ -12,7 +12,7 @@ Ingen Docker, og ingen løs `podman run` fra et skall som dør med økten. Quadl
 | `iot/` | HotLoop IoT, med PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge, med TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway, med TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| denne mappen | HotLoop Relay, uten database | `ghcr.io/hotloop-io/hotloop-relay` |
+| `relay.container` i denne mappen | HotLoop Relay, uten database | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [Produktsiden](/nb/products/) sier hvilket du trenger.
 
@@ -103,7 +103,9 @@ Ren PostgreSQL på Edge eller Gateway er TimescaleDB-enheten med `Environment=HO
 - **`relay-hold.conf`**: valgfri: holder tilbake image-oppdateringer til en operatør godkjenner dem. Et systemd-tillegg, ikke en del av en standardinstallasjon.
 - **`relay.container`**, selve tjenesten. De fulle installasjonstrinnene står i kommentaren i toppen av filen; les den før du kopierer noe.
 - **`relay-data.volume`**, et navngitt Podman-volum for videresendingskøen, slik at bufrede målinger overlever en omstart av containeren. Podman oppretter det automatisk første gang tjenesten starter.
-- **`devices.example.json`**, et utgangspunkt for enhetsfilen. Kopier den til `/etc/relay/devices.json` og rediger den for de faktiske enhetene på dette anlegget; det fulle formatet står i [referansen for Relay](/nb/relay/reference/).
+- **`devices.example.json`**, et utgangspunkt for enhetsfilen. Kopier den til `/etc/relay/devices.json` og rediger den for de faktiske enhetene på dette stedet; se [Relay-referansen](/nb/relay/reference/) for hele formatet.
+
+`edge-relay.container`, `edge-relay-data.volume` og `edge-relay-hold.conf` er de forrige filnavnene. En installasjon som allerede bruker dem, fortsetter å fungere. Ikke installer begge enhetene på samme boks.
 
 ### Hurtigstart
 
@@ -128,7 +130,7 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Hvis et nytt image ikke består helsesjekken sin, setter Podman det gamle tilbake. Gateways flåteliste viser hvert relés versjon og image-digest og logger hver endring. For å holde tilbake oppdateringer til en administrator godkjenner dem på Gateway, installerer du `relay-hold.conf` slik kommentaren øverst i den filen sier, og slår av tidtakeren. Alt dette gjør, og hva det ikke kan, står i [referansen for Relay](/nb/relay/reference/#oppdatere-en-relay).
+Hvis et nytt image ikke består helsesjekken, setter Podman det gamle tilbake. Gateways flåteliste viser versjonen og image-digesten til hver relay og logger hver endring. For å holde oppdateringer tilbake til en administrator godkjenner dem på Gateway, installer `relay-hold.conf` slik kommentaren øverst i filen sier, og slå av timeren. Alt dette gjør, og hva det ikke kan, står i [Relay-referansen](/nb/relay/reference/#oppdatere-en-relay).
 
 For å ta i bruk en endring i den lokale filen: rediger den, og kjør deretter `sudo systemctl restart relay.service`. Reléet leser den filen ved oppstart og overvåker den ikke.
 

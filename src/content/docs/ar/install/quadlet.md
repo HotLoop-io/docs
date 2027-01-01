@@ -12,7 +12,7 @@ description: "شغّل HotLoop كخدمات systemd حقيقية على لوحة
 | `iot/` | HotLoop IoT، مع PostgreSQL 17 | `ghcr.io/hotloop-io/hotloop-iot` |
 | `edge/` | HotLoop Edge، مع TimescaleDB | `ghcr.io/hotloop-io/hotloop-edge` |
 | `gateway/` | HotLoop Gateway، مع TimescaleDB | `ghcr.io/hotloop-io/hotloop` |
-| هذا المجلد | HotLoop Relay، بلا قاعدة بيانات | `ghcr.io/hotloop-io/hotloop-relay` |
+| `relay.container` في هذا الدليل | HotLoop Relay، بلا قاعدة بيانات | `ghcr.io/hotloop-io/hotloop-relay` |
 
 [صفحة المنتجات](/ar/products/) تبيّن لك أيها تحتاج.
 
@@ -103,7 +103,9 @@ PostgreSQL العادي على Edge أو Gateway هو وحدة TimescaleDB مع 
 - **`relay-hold.conf`**: اختياري: يحجز تحديثات الصورة حتى يوافق عليها مشغّل. إضافة drop-in لـ systemd، وليست جزءًا من تثبيت افتراضي.
 - **`relay.container`**، الخدمة نفسها. خطوات التثبيت الكاملة في تعليق رأسها؛ اقرأه قبل نسخ أي شيء.
 - **`relay-data.volume`**، مجلد Podman حجمي مسمّى لطابور الإعادة، حتى تبقى القراءات المخزّنة مؤقتًا بعد إعادة تشغيل الحاوية. ينشئه Podman تلقائيًا أول مرة تبدأ فيها الخدمة.
-- **`devices.example.json`**، نقطة انطلاق لملف الأجهزة. انسخه إلى `/etc/relay/devices.json` وعدّله ليناسب الأجهزة الفعلية في هذا الموقع؛ والصيغة الكاملة في [مرجع Relay](/ar/relay/reference/).
+- **`devices.example.json`**، نقطة بداية لملف الأجهزة. انسخه إلى `/etc/relay/devices.json` وعدّله لأجهزة هذا الموقع الفعلية؛ وراجع [مرجع Relay](/ar/relay/reference/) للصيغة الكاملة.
+
+`edge-relay.container` و`edge-relay-data.volume` و`edge-relay-hold.conf` هي أسماء الملفات السابقة. والتثبيت الذي يستخدمها بالفعل يواصل العمل. لا تثبّت الوحدتين على جهاز واحد.
 
 ### بداية سريعة
 
@@ -128,7 +130,7 @@ curl localhost:8081/status
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-إن لم تجتز صورة جديدة فحص صحتها، يعيد Podman الصورة القديمة. تعرض قائمة الأسطول في Gateway إصدار كل مرحّل وملخّص صورته وتسجّل كل تغيير. ولحجز التحديثات حتى يوافق عليها مسؤول في Gateway، ثبّت `relay-hold.conf` كما يقول التعليق في أعلى ذلك الملف، وأوقف المؤقّت. كل ما يفعله هذا، وما لا يستطيعه، في [مرجع Relay](/ar/relay/reference/#تحديث-relay).
+إذا لم تجتز صورة جديدة فحص سلامتها، يعيد Podman الصورة القديمة. وتعرض قائمة الأسطول في Gateway نسخة كل relay وبصمة صورته وتسجّل كل تغيير. ولاحتجاز التحديثات حتى يعتمدها مسؤول على Gateway، ثبّت `relay-hold.conf` كما يقول التعليق في أعلى ذلك الملف، وأوقف المؤقّت. وكل ما يفعله هذا وما لا يستطيعه موجود في [مرجع Relay](/ar/relay/reference/#تحديث-relay).
 
 لتطبيق تغيير على الملف المحلي: عدّله، ثم نفّذ `sudo systemctl restart relay.service`. يقرأ المرحّل ذلك الملف عند الإقلاع ولا يراقبه.
 

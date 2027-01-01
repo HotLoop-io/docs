@@ -3,10 +3,6 @@ title: "Cấu hình"
 description: "Mọi cài đặt mà Flow đọc, giá trị mặc định, biến môi trường ghi đè và việc một giá trị sai gây ra khi khởi động."
 ---
 
-:::note[Bao gồm cả những gì sắp có]
-Trang này cũng nói về một vài điểm mới hơn HotLoop Flow 2.18.5, bản phát hành mới nhất. Một phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết có gì thay đổi.
-:::
-
 YAML khai báo với phần ghi đè bằng biến môi trường. Bạn có thể kiểm tra tính hợp lệ, so sánh, tạo nó từ một ConfigMap và suy xét về nó mà không cần chạy, đó là tất cả những gì một tệp cấu hình nên cho phép và không hơn. Mọi trường bên dưới đều là tùy chọn và được hiển thị ở giá trị mặc định.
 
 ```yaml
@@ -27,6 +23,9 @@ data:
   credentialSecret: ""      # empty means plaintext, which is refused by default
   allowPlaintextCredentials: false
   backupGenerations: 3
+
+writes:
+  enabled: true             # the write gate's master switch; off refuses every Modbus write and records it as refused
 
 history:
   retain: 100               # deployment records kept under data.dir/deployments; 0 keeps all
@@ -75,7 +74,7 @@ discovery:
   allowedCIDRs: [10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10, fc00::/7, 127.0.0.0/8, "::1/128"]   # naming your own replaces these; enabled with this empty is a startup error
 
 exec:
-  enabled: true
+  enabled: false            # ships off; true turns it on, for the commands named here
   allowedCommands: [ping, curl, mbpoll, snmpget, snmpset, snmpwalk, date, hostname, uname, uptime, df, free, ls, cat, grep, jq, echo, "true"]   # naming your own replaces these; enabled with this empty is a startup error
 
 files:
@@ -144,9 +143,10 @@ Môi trường được ưu tiên hơn tệp, đây là cách chia duy nhất d�
 | `HOTLOOP_FLOW_TRACE_OTLP_HEADERS` | Tiêu đề cho bộ thu thập, các cặp `Name=value` ngăn cách bằng dấu phẩy, thêm vào những cái có trong tệp. Dành cho khóa API không nên nằm trong ConfigMap. |
 | `HOTLOOP_FLOW_DURABLE_MAX_BYTES`, `HOTLOOP_FLOW_DURABLE_ACK_FLUSH` | Hạn mức đĩa cho các dây bền vững, và thời gian một thông điệp đã giao chờ để được đánh dấu là xong. |
 | `HOTLOOP_FLOW_TESTS_GATE` | [Cổng triển khai](/vi/flow/tests/#cổng-chặn-triển-khai), bật theo mặc định; `false` tắt nó. |
+| `HOTLOOP_FLOW_WRITES_ENABLED` | Công tắc chính của [cổng ghi](/vi/flow/write-gate/), bật theo mặc định; `false` từ chối mọi lệnh ghi Modbus và ghi nhận từng lệnh là bị từ chối. |
 | `HOTLOOP_FLOW_LOG_LEVEL`, `HOTLOOP_FLOW_LOG_FORMAT` | Ghi nhật ký. |
 | `HOTLOOP_FLOW_DISCOVERY_ENABLED`, `HOTLOOP_FLOW_DISCOVERY_CIDRS` | Các nút khám phá, bật theo mặc định; `false` tắt chúng. Các CIDR cách nhau bằng dấu phẩy thay cho các dải riêng mặc định. |
-| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Nút exec, bật theo mặc định; `false` tắt nó. Các lệnh cách nhau bằng dấu phẩy thay cho các công cụ hiện trường mặc định. |
+| `HOTLOOP_FLOW_EXEC_ENABLED`, `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` | Nút exec, tắt theo mặc định; `true` bật nó, và nó cần các lệnh nêu trong `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS` (phân tách bằng dấu phẩy), vì bật mà không có lệnh nào là lỗi khởi động. |
 | `HOTLOOP_FLOW_PLUGINS_DIR`, `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS` | Nơi đặt plugin và các khóa nhà phát hành được tin cậy. Các khóa ngăn cách bằng dấu phẩy. |
 | `HOTLOOP_FLOW_PLUGIN_GRANTS` | Những gì plugin được dùng: `name=cap,cap;name=cap`. |
 | `HOTLOOP_FLOW_PLUGIN_MAX_MEMORY_MIB`, `HOTLOOP_FLOW_PLUGIN_MAX_TIMEOUT` | Mức trần về bộ nhớ và thời gian cho mỗi thông điệp của một nút plugin. |

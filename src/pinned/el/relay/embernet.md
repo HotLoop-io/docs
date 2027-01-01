@@ -18,4 +18,4 @@ sidebar:
 
 Το [HotLoop σε επιχείρηση](/el/business/) καλύπτει την άδεια χρήσης και πώς θα επικοινωνήσετε μαζί μας.
 
-Πίσω στην [επισκόπηση του HotLoop Relay](/el/relay/overview/), ή στη [σελίδα του HotLoop Relay στο hotloop.io](https://hotloop.io/edge-relay/).
+Πίσω στην [επισκόπηση του HotLoop Relay](/el/relay/overview/), ή στη [σελίδα του HotLoop Relay στο hotloop.io](https://hotloop.io/relay/).

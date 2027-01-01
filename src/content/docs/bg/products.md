@@ -17,8 +17,8 @@ HotLoop са осем продукта за производствения це�
 | **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Документация</a> | <a href="/relay/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
 | **HotLoop Flow** | Flow | <a href="/flow/overview/">Документация</a> | <a href="/flow/install/">Инсталиране</a> | <a href="/releases/#hotloop-flow">Бележки</a> | <a href="/flow/roadmap/">Пътна карта</a> |
 | **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Документация</a> | <a href="/cascade/running/">Инсталиране</a> | <a href="/releases/#hotloop-cascade">Бележки</a> | <a href="/cascade/roadmap/">Пътна карта</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Документация</a> | <a href="/codesys/install/">Инсталиране</a> | <a href="/releases/codesys-0-3-10/">Бележки</a> | <a href="/codesys/roadmap/">Пътна карта</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Документация</a> | <a href="/transmitter/install/">Инсталиране</a> | <a href="/releases/transmitter-1-3-0/">Бележки</a> | <a href="/transmitter/roadmap/">Пътна карта</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Документация</a> | <a href="/codesys/install/">Инсталиране</a> | <a href="/releases/codesys-0-3-15/">Бележки</a> | <a href="/codesys/roadmap/">Пътна карта</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Документация</a> | <a href="/transmitter/install/">Инсталиране</a> | <a href="/releases/transmitter-1-4-0/">Бележки</a> | <a href="/transmitter/roadmap/">Пътна карта</a> |
 
 Следващата таблица сравнява четирите продукта на core.
 
@@ -42,6 +42,8 @@ HotLoop са осем продукта за производствения це�
 
 Gateway запази имената, с които излезе, до 4.17.0 включително: образ `ghcr.io/hotloop-io/hotloop`, чарт `hotloop`. Който го ползва, не трябва да сменя нищо.
 
+Relay запази имената, под които се издаваше, преди да бъде преименуван. Предишният образ, чарт, Quadlet единица и променливи на средата продължават да работят. [Справочникът за Relay](/bg/relay/reference/) съдържа списъка.
+
 ## Каквото има в един продукт, това има в бинарния файл
 
 Продуктът е компилация, не настройка. `-tags hotloop_iot` компилира IoT, `-tags hotloop_edge` компилира Edge, а без таг се компилира Gateway. Което един продукт няма, не е изключено, а го няма: OPC UA сървърът изобщо не е в образа на IoT, така че никаква променлива на средата, никакъв файл със стойности и никакъв лош ден не могат да го включат.
@@ -57,7 +59,7 @@ Gateway запази имената, с които излезе, до 4.17.0 в�
 
 - **Евтина ARM платка, умни контакти, няколко датчика, MQTT брокер, пълен с Tasmota и Zigbee2MQTT, или едно PLC на бюрото:** IoT. Това е най-малкият образ (около 58 MB на arm), а образът на обикновения PostgreSQL е една шеста от този на TimescaleDB, което на SD карта е числото, което има значение.
 - **Кутия, закрепена до линия, която захранва SCADA през OPC UA или публикува нагоре през Sparkplug и преживява падането на връзката нагоре:** Edge.
-- **Обектът: всяка линия, отчети по имейл по график, edge relay-та, които докладват, повече от един обект на един екран:** Gateway.
+- **Обектът: всяка линия, отчети по имейл по график, relay-та, които докладват, повече от един обект на един екран:** Gateway.
 - **Кутия, която само да опитва и препраща, без база данни за поддържане:** Relay. Вижте [справката за Relay](/bg/relay/reference/).
 
 ## Размери
@@ -95,7 +97,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 За машина, която не е в клъстер. Всяка продуктова директория под `deploy/quadlet/` има пет единици: `hotloop.network`, `hotloop.container` (приложението), `hotloop-db.container` (неговата база данни, същият образ и версия като тези на чарта му), `hotloop-db.volume` и `hotloop-data.volume`. Стъпките за инсталиране са в заглавната част на всеки `hotloop.container`, а [Podman Quadlet](/bg/install/quadlet/) има останалото.
 
-Нужен е Podman 5.0 или по-нов. Debian Bookworm идва с 4.3, който изобщо няма Quadlet, така че платка изисква Debian Trixie или по-нов. Приложението следва `:stable` и автоматичното обновяване на Podman го мести, а базата данни е закована: [README-то на Quadlet](/bg/install/auto-update/) обяснява как и защо. Както и да е инсталирано, сложете базата данни на USB SSD, а не на SD картата. Историята пише през целия ден, всеки ден, и SD картите умират точно от това.
+Те изискват Podman 5.0 или по-нов. Debian Bookworm се доставя с 4.3, който няма Quadlet изобщо, така че евтино устройство има нужда от Debian Trixie или по-нов. Приложението следва `:stable`, а автоматичното обновяване на Podman го премества, с фиксирана база данни: [README на Quadlet](/bg/install/auto-update/) обяснява как и защо. Както и да е инсталирано, сложете базата данни на USB SSD, а не на SD картата. Историята записва през целия ден, всеки ден, и SD картите умират точно от това.
 
 ## Преминаване към по-голям продукт без нова инсталация
 

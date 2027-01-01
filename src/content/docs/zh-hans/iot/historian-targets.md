@@ -17,7 +17,7 @@ HotLoop 可以写入的数据库：
 | Microsoft SQL Server | SQL Server 2025 CU9 | [见下文](#microsoft-sql-server) |
 | InfluxDB 2 和 3 | InfluxDB 2.9.1 和 InfluxDB 3 Core 3.12.0 | [见下文](#influxdb-2-和-3) |
 | MySQL 和 MariaDB | MySQL 26.7.0 和 MariaDB 13.0.2 | [见下文](#mysql-和-mariadb) |
-| Kafka API（事件流） | Apache Kafka 4.4.0 和 Redpanda 26.2.6 | [见下文](#kafka-api事件流) |
+| Kafka API（事件流） | Apache Kafka 4.4.0 和 Redpanda 26.2.6；在 Apache Kafka 4.4.0 上支持双向 TLS、Kerberos、OAuth 以及 Avro、JSON Schema 和 Protobuf 注册表 | [见下文](#kafka-api事件流) |
 | Amazon S3 和兼容 S3 的存储 | Garage 2.4.1（在其自有区域中签名）；Amazon S3 本身是接下来的一步 | [见下文](#amazon-s3-和兼容-s3-的存储) |
 | Azure Event Hubs 和 Microsoft Fabric Eventstream | Apache Kafka 4.4.0，使用这些服务的登录方式；Azure 服务本身是接下来的一步 | [见下文](#azure-event-hubs-和-microsoft-fabric) |
 
@@ -209,7 +209,50 @@ CREATE TABLE hotloop_history (
 - 如果 topic 不存在，HotLoop 会按 broker 自身默认的分区数和副本数创建。无法创建它们的登录账号会成为带有 broker 原因的停止目标，所以如果您的账号不能创建，请先建好。
 - `options.sasl` 是 `scram-sha-512`、`scram-sha-256` 或 `plain`，配合 `username` 和 `password`。PLAIN 会原样发送密码，所以没有 `useTls` 时 HotLoop 会拒绝。被 broker 拒绝的登录属于**停止**，状态里显示“the broker refused the login”，绝不是“拒绝读数”。
 - `useTls` 会校验 broker 的证书。如果证书由您自己的 CA 签发，请把 CA 以 PEM 格式放入 `options.caCert`。`insecureSkipVerify` 加密但不校验。
-- 不支持客户端证书（双向 TLS）、Kerberos 和 OAuth 登录。
+- 双向 TLS、Kerberos、OAuth 和模式注册表也用同样的方式设置，见紧接着的下面几节。
+
+### 登录
+
+这份清单里的一切都和其余设置在同一个表单（设置、历史库目标）以及同一个 API 请求体里。密钥只写入，不会读回：API 会说明哪些已保存（`secretsSet`），更新时省略的密钥保持原样，而 `""` 会把它清掉。它们和密码一样，用 `HOTLOOP_SECRET_KEY_FILE` 里的密钥封存。
+
+**双向 TLS。** 适用于要求每个客户端提供证书的代理（`ssl.client.auth=required`）。把客户端证书及其后面的证书链以 PEM 格式放进 `options.clientCert`，把它的密钥放进 `secrets.clientKey`。无论上面是否叠加 SASL 登录都能工作，并且需要 `useTls`。要求证书却没有收到证书的代理会变成 **down**，并附上代理自己的话（`tls: certificate required`）。
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
+ "options":{"caCert":"-----BEGIN CERTIFICATE-----...","clientCert":"-----BEGIN CERTIFICATE-----..."},
+ "secrets":{"clientKey":"-----BEGIN PRIVATE KEY-----..."}}
+```
+
+**Kerberos（SASL/GSSAPI）。** `options.sasl` 为 `gssapi`。`username` 是主体，`user` 或 `user@REALM`。在 `options.kerberosRealm` 中给出 realm（或直接写进主体），在 `options.kerberosKdc` 中给出 KDC，`host` 或 `host:port`（未给出则为 88），HotLoop 会写出 `krb5.conf`；也可以把你自己的完整 `krb5.conf` 粘贴到 `options.kerberosConfig`，它优先。代理的服务名是 `kafka`，除非 `options.kerberosService` 另有指定，HotLoop 请求的票据是 `service/broker-host`，主机名与代理公布的完全一致。用 `password` 登录，或用 `secrets.keytab`（keytab 文件，base64）中的 keytab 登录。它既能在 TLS（`SASL_SSL`）上工作，也能不用 TLS（`SASL_PLAINTEXT`）。KDC 拒绝该主体时，目标会变成 **down**，并附上 KDC 给出的原因。
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9093","username":"hotloop","useTls":true,
+ "options":{"sasl":"gssapi","kerberosRealm":"PLANT.EXAMPLE","kerberosKdc":"kdc.plant.local"},
+ "secrets":{"keytab":"BQIAAAA..."}}
+```
+
+**OAuth（SASL/OAUTHBEARER）。** `options.sasl` 为 `oauthbearer`。HotLoop 是你的身份提供方（Keycloak、Entra ID、Okta，任何支持客户端凭据授权的系统）的客户端：`username` 是客户端 id，`options.oauthTokenUrl` 是令牌端点，`secrets.oauthSecret` 是客户端密钥，`options.oauthScope` 是可选的范围。连接登录时 HotLoop 获取一个令牌，并保留到它快要过期。它需要 `useTls`，因为对读到它的人来说，持有者令牌和密码一样好用。身份提供方拒绝的密钥会让目标变成 **down**，并附上它的回应；代理不接受的令牌则是代理的事。
+
+```json
+{"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
+ "options":{"sasl":"oauthbearer","oauthTokenUrl":"https://idp.plant.local/realms/plant/protocol/openid-connect/token"},
+ "secrets":{"oauthSecret":"..."}}
+```
+
+### 通过模式注册表写入
+
+给出 `options.registryUrl` 后，记录会按编号携带它们的模式，写法与 Confluent 的序列化器一致，所以 Confluent 自己的消费者、ksqlDB、Flink、Spark 和 kcat 都无需我们的任何代码就能读取。它适用于任何使用 Confluent REST API 的注册表：Confluent Schema Registry、Apicurio Registry（它的 `/apis/ccompat/v7` 地址）、Karapace，以及 Redpanda 自带的。
+
+- `options.registryFormat` 为 `avro`（有注册表 URL 后的默认值）、`json`（JSON Schema）或 `protobuf`。
+- `options.registryUser` 和 `secrets.registryPassword` 是注册表的基本登录信息（如果它有的话）。
+- 每次目标连接时，HotLoop 都会把它的模式注册到 `<topic>-value`（注册表默认的主题命名）下。注册表里已经有的内容再注册，不会产生任何变化。如果该主题下已有与这个模式不兼容的模式，目标会变成 **down** 并附上注册表的说明，而不是写出没有人能读的记录。
+- 使用 `https` 时，目标的 `caCert` 和 `insecureSkipVerify` 同样适用于注册表。
+
+每条记录的值是线路格式：字节 `0`、来自注册表的 4 字节模式 id（大端）、Protobuf 还有消息索引 `0`，然后是载荷：Avro 二进制、Protobuf，或者对 JSON Schema 来说就是上面那份相同的 JSON。键仍是 `deviceId/tag`。`content-type` 是 `application/avro`、`application/x-protobuf` 或 `application/json`。
+
+模式与 JSON 逐字段表达相同的内容。一条读数是 `ts`（Avro 中为 `timestamp-micros`，Protobuf 中为 `ts_micros`，JSON Schema 中为日期时间字符串）、`deviceId`、`tag`、`value`（可为空）、`text`（可为空）、`nonFinite`、`quality` 和 `unit`；一个事件是 `at`、`severity`、`category`、`subject`、`actor`、`message` 和 `detail`，其中最后一个字段就是该行在 Avro 和 Protobuf 中作为文本携带的那段 JSON。字段只会新增，并带默认值，所以设为向后兼容的注册表会一直接受它们。
+
+Avro 是 HotLoop 在 [hamba/avro](https://github.com/hamba/avro)（MIT）之上自己实现的编码器；Protobuf 使用 Go protobuf 库的线路编码写出。
 
 **写入读数 topic 的内容。** 每条读数一个 JSON 对象，键为 `deviceId/tag`，这样同一个变量的读数在一个分区内保持顺序：
 
@@ -275,7 +318,7 @@ CREATE TABLE hotloop_history (
 
 **已验证：** 目标的全部约定（中断、重启、挂起的存储、保留）、登录和区域拒绝，以及读回的每个对象。依据是 Garage 2.4.1。签名器对照 Amazon 文档中的两个示例检查。**接下来：** 对 Amazon S3 本身运行同样的约定。
 
-HotLoop 通过 [franz-go](https://github.com/twmb/franz-go)(BSD-3-Clause)使用 Kafka API，已在 `NOTICE` 中注明。它使二进制文件增加了约 5 MiB。
+HotLoop 通过 [franz-go](https://github.com/twmb/franz-go)（BSD-3-Clause）使用 Kafka API，Kerberos 包基于 [gokrb5](https://github.com/jcmturner/gokrb5)（宽松许可），OAuth 令牌使用 golang.org/x/oauth2（BSD-3-Clause），全部在 `NOTICE` 中注明。它使二进制文件增加了约 5 MiB。
 
 ## 如何测试
 

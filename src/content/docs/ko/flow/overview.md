@@ -3,10 +3,6 @@ title: "HotLoop Flow, 시각적 플로 엔진"
 description: "생산 현장을 위한 시각적 플로 엔진을 Go 바이너리 하나에 담았습니다. 모든 큐에 상한이 있고, 검토할 수 있는 배포를 제공하며, 기존 Node-RED 플로를 그대로 불러옵니다."
 ---
 
-:::note[곧 나올 내용도 다룹니다]
-이 페이지는 최신 릴리스인 HotLoop Flow 2.18.5보다 새로운 내용도 일부 다룹니다. 그중 일부는 설치하신 버전에 없을 수 있습니다. [릴리스 노트](/ko/releases/)에서 무엇이 바뀌었는지 확인할 수 있습니다.
-:::
-
 **현장을 배선하세요. 코드처럼 검토하세요.**
 
 HotLoop Flow는 Go로 작성된 생산 현장용 시각적 플로 엔진입니다. 캔버스에서 센서, 브로커, PLC, 데이터베이스를 연결하면, 보드에도 들어갈 만큼 작은 정적 바이너리 하나가 그 연결을 실행합니다. 센서가 읽는 쪽보다 빠르게 데이터를 쏟아내도 스케줄러가 무너지지 않습니다.
@@ -37,7 +33,7 @@ Node-RED가 마구 늘어나는 것이 비용이 되고 있습니다. HotLoop은
 
 기존 플로도 그대로 실행합니다. 이것은 핵심이 아니라 기능이므로 [아래](/ko/flow/migrating-from-node-red/)에서 다룹니다.
 
-현재 릴리스는 `2.18.5`입니다. 이미지는 amd64와 arm64용 `ghcr.io/hotloop-io/hotloop-flow:2.18.5`이고, Helm 저장소는 `https://hotloop.io/hotloop-flow/`이며, [Flow 배포](/ko/flow/deploying/)에 Kubernetes, Podman, Quadlet이 있습니다. 메시지용 노드 타입 117개와 FlowLab 다이어그램용 39개를 갖추고 있습니다. 가정에서의 사용은 무료이고, 학교, 비영리 단체, 정부의 사용도 무료이며, 파트너 플랫폼인 EmberNet을 통한 사용은 기업 사용을 포함해 제한이 없습니다. HotLoop Source License Agreement에 따릅니다.
+현재 릴리스는 `2.23.2`입니다. 이미지는 amd64와 arm64용 `ghcr.io/hotloop-io/hotloop-flow:2.23.2`이고, Helm 저장소는 `https://hotloop.io/hotloop-flow/`이며, [Flow 배포](/ko/flow/deploying/)에 Kubernetes, Podman, Quadlet이 있습니다. 메시지용 노드 타입 117개와 FlowLab 다이어그램용 39개를 갖추고 있습니다. 가정에서의 사용은 무료이고, 학교, 비영리 단체, 정부의 사용도 무료이며, 파트너 플랫폼인 EmberNet을 통한 사용은 기업 사용을 포함해 제한이 없습니다. HotLoop Source License Agreement에 따릅니다.
 
 ## 수치
 
@@ -72,6 +68,6 @@ Node-RED가 마구 늘어나는 것이 비용이 되고 있습니다. HotLoop은
 
 부하가 계속 걸리는 장비에는 마지막 행이 정직한 수치입니다. 보드는 1분이 채 되기 전에 소프트 온도 한계에 닿았고, 약 2분부터 성능이 제한되었으며, 나머지 시간 동안 83 ~ 86 C에서 클럭 1.5 ~ 1.7 GHz로 유지되었습니다. [벤치마크 페이지](/ko/flow/benchmarks/#저렴한-arm64-보드-결과)에 보드 실행 전체가 있습니다.
 
-[벤치마크 페이지](/ko/flow/benchmarks/)에 측정 방법과 유의 사항이 있습니다.
+[벤치마크 페이지](/ko/flow/benchmarks/)에 측정 방법과 측정된 한계가 있습니다.
 
 공장에서 쓰실 건가요? [기업에서 HotLoop 사용하기](/ko/business/)에서 라이선스와 문의 방법을 안내합니다.

@@ -3,10 +3,6 @@ title: "HotLoop Flow, die visuelle Flow-Engine"
 description: "Eine visuelle Flow-Engine für die Fertigung in einem Go-Binary, mit Obergrenze je Warteschlange, prüfbaren Deployments und Ihren Node-RED-Flows 1:1."
 ---
 
-:::note[Behandelt auch, was kommt]
-Diese Seite behandelt auch einiges, das neuer ist als HotLoop Flow 2.18.5, die aktuelle Version. Manches davon ist in Ihrer Installation vielleicht noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
-:::
-
 **Verdrahten Sie die Anlage. Prüfen Sie sie wie Code.**
 
 HotLoop Flow ist eine visuelle Flow-Engine für die Fertigung, geschrieben in Go. Sie verdrahten Sensoren, Broker, SPS und Datenbanken auf einer Zeichenfläche, und die Engine führt diese Verbindungen in einem einzigen statischen Binary aus, klein genug für ein Board, mit einem Scheduler, der nicht umfällt, wenn ein Sensor schneller redet, als das Gegenstück ihn lesen kann.
@@ -37,7 +33,7 @@ Was das in einer schlechten Nacht bedeutet:
 
 Er führt auch Ihre bestehenden Flows unverändert aus. Das steht [weiter unten](/de/flow/migrating-from-node-red/), weil es eine Funktion ist, nicht der Kern.
 
-Die aktuelle Version ist `2.18.5`. Das Image ist `ghcr.io/hotloop-io/hotloop-flow:2.18.5` für amd64 und arm64, das Helm-Repository ist `https://hotloop.io/hotloop-flow/`, und [Flow bereitstellen](/de/flow/deploying/) behandelt Kubernetes, Podman und Quadlet. Es hat 117 Knotentypen für Nachrichten und 39 für FlowLab-Diagramme. Die Nutzung zu Hause ist kostenlos, ebenso die durch Schulen, gemeinnützige Organisationen und Behörden, und die Nutzung über EmberNet, eine Partnerplattform, gewerbliche Nutzung eingeschlossen, ist uneingeschränkt, unter dem HotLoop Source License Agreement.
+Die aktuelle Version ist `2.23.2`. Das Image ist `ghcr.io/hotloop-io/hotloop-flow:2.23.2` für amd64 und arm64, das Helm-Repository ist `https://hotloop.io/hotloop-flow/`, und [Flow bereitstellen](/de/flow/deploying/) behandelt Kubernetes, Podman und Quadlet. Es hat 117 Knotentypen für Nachrichten und 39 für FlowLab-Diagramme. Die Nutzung zu Hause ist kostenlos, ebenso die durch Schulen, gemeinnützige Organisationen und Behörden, und die Nutzung über EmberNet, eine Partnerplattform, gewerbliche Nutzung eingeschlossen, ist uneingeschränkt, unter dem HotLoop Source License Agreement.
 
 ## Die Zahlen
 
@@ -72,6 +68,6 @@ Derselbe Flow und dieselben Befehle, am 2026-10-22, auf einem günstigen ARM-Boa
 
 Die letzte Zeile ist die ehrliche für eine Maschine, die dauerhaft unter Last bleibt. Das Board erreichte seine weiche Temperaturgrenze nach weniger als einer Minute, drosselte ab etwa der zweiten Minute und blieb den Rest der Zeit bei 83 bis 86 C mit einem Takt von 1.5 bis 1.7 GHz. Die [Benchmark-Seite](/de/flow/benchmarks/#ergebnisse-auf-einem-günstigen-arm64-board) hat den Lauf auf dem Board vollständig.
 
-Die [Benchmark-Seite](/de/flow/benchmarks/) hat die Methode und die Einschränkungen.
+Die [Benchmark-Seite](/de/flow/benchmarks/) hat die Methode und die gemessenen Grenzen.
 
 Setzen Sie es in einem Werk ein? [HotLoop im Unternehmen nutzen](/de/business/) behandelt die Lizenz und wie Sie uns erreichen.

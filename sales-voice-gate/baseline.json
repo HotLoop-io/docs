@@ -3,9 +3,6 @@
     "SentenceLength": 3,
     "GuideChain": 1
   },
-  "cascade/ai": {
-    "SentenceLength": 10
-  },
   "cascade/approvals": {
     "SentenceLength": 2
   },
@@ -21,11 +18,6 @@
     "SentenceLength": 17
   },
   "cascade/file-steps": {
-    "GuideChain": 1
-  },
-  "cascade/git": {
-    "Grade": 1,
-    "SentenceLength": 17,
     "GuideChain": 1
   },
   "cascade/governance": {
@@ -85,7 +77,7 @@
   },
   "edge/edge-publish": {
     "Grade": 1,
-    "SentenceLength": 83,
+    "SentenceLength": 80,
     "GuideChain": 1
   },
   "edge/install": {
@@ -233,7 +225,7 @@
   },
   "gateway/fleet": {
     "Grade": 1,
-    "SentenceLength": 34
+    "SentenceLength": 33
   },
   "gateway/install": {
     "SentenceLength": 30
@@ -285,7 +277,6 @@
   "install/auto-update": {
     "Grade": 1,
     "SentenceLength": 30,
-    "Lawyering": 1,
     "GuideChain": 2
   },
   "install/helm": {
@@ -300,8 +291,8 @@
     "GuideChain": 1
   },
   "iot/api": {
-    "SentenceLength": 340,
-    "GuideChain": 62,
+    "SentenceLength": 337,
+    "GuideChain": 61,
     "GuideClarity": 3
   },
   "iot/authentication": {
@@ -336,7 +327,7 @@
     "SentenceLength": 27
   },
   "iot/dashboards": {
-    "SentenceLength": 173,
+    "SentenceLength": 171,
     "GuideChain": 8,
     "GuideClarity": 3
   },
@@ -427,7 +418,7 @@
   },
   "iot/protocols": {
     "Grade": 1,
-    "SentenceLength": 280,
+    "SentenceLength": 279,
     "GuideClarity": 1,
     "GuideChain": 3
   },
@@ -460,7 +451,7 @@
     "SentenceLength": 16
   },
   "products": {
-    "SentenceLength": 25,
+    "SentenceLength": 24,
     "GuideChain": 1,
     "GuideClarity": 1
   },
@@ -954,6 +945,10 @@
     "Grade": 1,
     "SentenceLength": 1
   },
+  "releases/hotloop-4-32-27": {
+    "Grade": 1,
+    "SentenceLength": 1
+  },
   "releases/hotloop-4-32-3": {
     "SentenceLength": 1
   },
@@ -1021,9 +1016,5 @@
   "transmitter/wire-format": {
     "Grade": 1,
     "SentenceLength": 22
-  },
-  "releases/hotloop-4-32-27": {
-    "Grade": 1,
-    "SentenceLength": 1
   }
 }

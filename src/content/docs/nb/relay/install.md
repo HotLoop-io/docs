@@ -61,7 +61,7 @@ En enhets `config`-blokk kan inneholde påloggingsinformasjon, som `username` og
 helm repo add hotloop https://hotloop.io/hotloop
 helm repo update
 helm install press-line-3 hotloop/hotloop-relay \
-  --version 4.27.1 --namespace hotloop --create-namespace \
+  --version 4.33.1 --namespace hotloop --create-namespace \
   --set edgePublish.broker=tcp://gateway.plant.local:1883 \
   --set edgePublish.group=Plant1 \
   --set edgePublish.node=press-line-3 \
@@ -94,7 +94,7 @@ De havner i en ConfigMap og i Helm-releaseposten, og alle som kan lese ConfigMap
 
 ```bash
 kubectl -n hotloop create secret generic press-devices --from-file=devices.json
-helm upgrade press-line-3 hotloop/hotloop-relay --version 4.27.1 \
+helm upgrade press-line-3 hotloop/hotloop-relay --version 4.33.1 \
   --reset-then-reuse-values --set devicesSecret=press-devices
 ```
 

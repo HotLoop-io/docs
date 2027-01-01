@@ -18,4 +18,4 @@ Wo es in der EmberNet-Dokumentation steht:
 
 [HotLoop im Unternehmen nutzen](/de/business/) behandelt die Lizenz und wie Sie uns erreichen.
 
-Zurück zur [Übersicht zu HotLoop Relay](/de/relay/overview/) oder zur [Seite zu HotLoop Relay auf hotloop.io](https://hotloop.io/edge-relay/).
+Zurück zur [Übersicht zu HotLoop Relay](/de/relay/overview/) oder zur [Seite zu HotLoop Relay auf hotloop.io](https://hotloop.io/relay/).

@@ -1,6 +1,6 @@
 ---
 title: "Надграждане на HotLoop Gateway до {{hotloop}}"
-description: "Надградете HotLoop Gateway от 4.18.10 или по-нова. Пет пътя покриват обикновен helm upgrade, добавени миграции и преминаването към PostgreSQL 17."
+description: "Надградете HotLoop Gateway. Пет пътя покриват обикновен helm upgrade, добавени миграции и преминаването към PostgreSQL 17."
 sidebar:
   label: "Надграждане"
 ---

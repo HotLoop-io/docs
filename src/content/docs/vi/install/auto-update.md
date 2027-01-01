@@ -56,7 +56,7 @@ Mặc định là không giữ: cập nhật diễn ra khi bộ hẹn giờ kíc
   sudo systemctl daemon-reload && sudo systemctl restart podman-auto-update.timer
   ```
 
-Relay khác ở một điểm: một Gateway có thể phê duyệt bản cập nhật của relay từ màn hình đội thiết bị, vì relay vốn đã lắng nghe lệnh từ Gateway mà nó chuyển tiếp tới. IoT, Edge và Gateway không có kênh như vậy để tiếp cận, và xây dựng một kênh sẽ đặt nút "khởi động lại thiết bị này" lên giao diện web cho một tính năng mà `sudo podman auto-update` đã là. Xem [tài liệu tham chiếu Relay](/vi/relay/reference/#cập-nhật-một-relay) về việc giữ cập nhật của relay, và `relay-hold.conf`.
+Relay khác ở một điểm: Gateway có thể phê duyệt bản cập nhật của nó từ màn hình đội thiết bị, vì một relay đã lắng nghe lệnh từ Gateway mà nó chuyển tiếp tới. IoT, Edge và Gateway không có kênh như vậy để tiếp cận, và xây một kênh sẽ đặt nút "khởi động lại máy này" lên giao diện web cho một tính năng mà `sudo podman auto-update` đã là. Xem [tài liệu tham khảo Relay](/vi/relay/reference/#cập-nhật-một-relay) về việc giữ lại của relay, và `relay-hold.conf` (`edge-relay-hold.conf` là tên tệp trước đây).
 
 ## Gateway nhìn thấy gì
 

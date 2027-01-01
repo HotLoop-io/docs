@@ -7,6 +7,23 @@ Puntate un dispositivo al broker di HotLoop e compare. I suoi sensori leggono, i
 
 E non può comandare nulla. Ogni punto che il rilevamento crea è in sola lettura, e resta tale finché un admin accetta il dispositivo e poi arma ogni punto a mano, guardando l'esatto topic a cui andrà il comando. Un dispositivo che si annuncia è un dispositivo che vi dice cos'è. È utile. Non è un dispositivo che si guadagna il diritto di azionare un relè del vostro impianto, e HotLoop non finge che lo sia.
 
+Questa è la regola per uno stabilimento, ed è quella predefinita. Una casa è l'unico posto in cui viene invertita: vedi [Il profilo domestico](#il-profilo-domestico).
+
+## Il profilo domestico
+
+Un'installazione domestica (`profile: home` nel chart, `HOTLOOP_PROFILE=home`) non segue la regola precedente. Accetta ogni dispositivo che trova e arma ogni punto che accetta un comando, serrature e porte comprese, e attiva le scritture (`HOTLOOP_ALLOW_WRITES` è true per impostazione predefinita in questo caso; una distribuzione che dice false mantiene false).
+
+Perché. La regola è giusta dove qualcuno in uno stabilimento sa quale punto di un dispositivo muove l'acciaio. In una casa, chi collega la luce è la persona che avrebbe cliccato su accetta e arma, per ogni punto di ogni dispositivo, e a un proprietario che deve cercare una schermata prima che "spegni la luce" funzioni non è stata data una casa. Quindi un'installazione domestica controlla ogni dispositivo che trova.
+
+Cosa fa, esattamente:
+
+- Ogni dispositivo scoperto che è diventato un dispositivo (una sorgente con `autoCreate`, come lo è il broker incorporato) viene accettato, come attore `home profile`, entro pochi secondi dal suo primo annuncio.
+- Ogni punto di un componente che ha un topic di comando viene armato, con la stessa chiamata allo store che fa l'editor dei tag, e compare la sua entità di controllo. Un sensore senza topic di comando non ha nulla da armare e resta in sola lettura.
+- Ogni tag viene armato una sola volta. Un punto che una persona disattiva resta disattivato, e un dispositivo che una persona ha accettato da sé le resta in carico.
+- Ognuna di queste azioni è una riga di audit sul dispositivo, "home profile armed N point(s)", e le scritture stesse passano per la stessa porta di scrittura, con gli stessi controlli di intervallo e lo stesso audit di qualsiasi altra.
+
+Ciò che non cambia: uno stabilimento, un dispositivo Edge e ogni installazione senza il profilo mantengono la regola precedente e `safety.allowWrites: false`. Ciò che una persona può comandare resta definito dai ruoli di HotLoop: un bambino continua a non poter sbloccare la porta, perché il ruolo contiene `light`, `fan` e `switch` e nient'altro ([Autenticazione e utenti](/it/iot/authentication/)). Il profilo arma i punti; il ruolo della persona decide chi può usarli.
+
 ## Chi lo parla
 
 Il formato è quello dei topic come `homeassistant/sensor/kitchen/power/config`. Porta il nome del progetto che lo ha definito; HotLoop lo parla perché lo fanno i publisher, e questo è tutto il rapporto.
