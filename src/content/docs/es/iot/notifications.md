@@ -409,7 +409,7 @@ Cada canal tiene su propio `MinPriority`. Es la prioridad menos grave para la qu
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | Opcional. Omita ambas para un relé anónimo |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Obligatoria cuando el canal SMTP está habilitado |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Obligatoria cuando el canal SMTP está habilitado. Direcciones separadas por comas |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Exige que el relé ofrezca STARTTLS; consulte "TLS en el canal SMTP" arriba, STARTTLS se usa automáticamente siempre que se ofrece, sin importar este ajuste |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Exige que el relé ofrezca STARTTLS; consulte "El correo por SMTP pasa a TLS por sí solo" arriba, STARTTLS se usa automáticamente siempre que se ofrece, sin importar este ajuste |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Omite la verificación del certificado en la mejora STARTTLS, o en el acuerdo de TLS implícito. Opción por instalación; nunca la active por defecto |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` en el puerto 465, si no `false` | TLS desde el primer byte en lugar de STARTTLS; consulte "TLS implícito, puerto 465". Configúrelo para anular el puerto |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Los mismos valores que los del webhook |

@@ -23,15 +23,15 @@ HotLoop ghi vào các cơ sở dữ liệu này:
 
 ## Thêm một đích
 
-**Cài đặt, Đích của historian, Thêm đích**, hoặc `POST /api/historian/targets` (xem [HTTP API](/vi/iot/api/#đích-historian)). Chỉ dành cho quản trị viên, vì đích là nơi dữ liệu nhà máy đi tới, và quyết định đó thuộc về quản trị viên. Bất kỳ ai đọc được phần cài đặt đều thấy các đích và tình trạng của từng đích.
+Vào **Settings, Historian targets, Add a target**, hoặc gọi `POST /api/historian/targets` (xem [HTTP API](/vi/iot/api/#đích-historian)). Chỉ quản trị viên mới thêm được. Một đích là nơi dữ liệu nhà máy đi tới, và quyết định nơi đó là việc của quản trị viên. Ai đọc được cài đặt đều thấy các đích và tình trạng của từng đích.
 
-Một đích gồm loại, địa chỉ (`host` hoặc `host:port`), cơ sở dữ liệu, bảng và tài khoản đăng nhập. Mật khẩu được niêm phong bằng cùng khóa với thông tin xác thực của thiết bị (`HOTLOOP_SECRET_KEY_FILE`, xem [Sao lưu và khôi phục](/vi/iot/backup/)) và không bao giờ lấy ra được từ API. Không có khóa thì đích có mật khẩu bị từ chối: tài khoản cơ sở dữ liệu ở dạng rõ trong bản sao lưu chính là điều khóa này sinh ra để ngăn.
+Một đích gồm một loại, một địa chỉ (`host` hoặc `host:port`), một cơ sở dữ liệu, một bảng và một tài khoản đăng nhập. HotLoop niêm phong mật khẩu bằng cùng khóa với thông tin xác thực thiết bị (`HOTLOOP_SECRET_KEY_FILE`, xem [Sao lưu và khôi phục](/vi/iot/backup/)). API không bao giờ trả nó về. Không có khóa, đích có mật khẩu bị từ chối. Tài khoản cơ sở dữ liệu ở dạng rõ trong một bản sao lưu chính là thứ mà khóa đó sinh ra để ngăn chặn.
 
-HotLoop tạo bảng nếu chưa có. Nếu bảng đã có nhưng không phải do HotLoop tạo (không có sáu cột bên dưới), đích sẽ ở trạng thái ngừng và cho biết cột nào còn thiếu, thay vì từ chối từng số đo một.
+HotLoop tạo bảng nếu chưa có. Giả sử bảng đã có và không phải HotLoop tạo, nên nó thiếu sáu cột bên dưới. Khi đó đích ngừng hoạt động và nói cột nào thiếu. Như vậy tốt hơn việc từ chối từng số đọc một.
 
 ## Kiểm tra những gì đến bảng của đích
 
-Cùng sáu cột như lịch sử riêng của HotLoop, nên truy vấn viết cho bên này đọc được bên kia:
+Bảng có cùng sáu cột như lịch sử riêng của HotLoop, nên truy vấn viết cho bên này đọc được bên kia:
 
 | Cột | <span class="sr-only">Chi tiết</span> |
 |---|---|
@@ -42,23 +42,23 @@ Cùng sáu cột như lịch sử riêng của HotLoop, nên truy vấn viết c
 | `string_val` | Văn bản, hoặc để trống nếu là số |
 | `quality` | `good`, `bad` hoặc `uncertain` |
 
-Khóa chính là `(device_id, tag_name, ts)`, thiết bị và tag đứng trước vì xu hướng hỏi một tag theo thời gian. Khóa đó cũng là lý do gửi một số đo hai lần là vô hại: vẫn chỉ là một hàng. Phần bắt kịp bên dưới dựa vào điều này một cách.
+Khóa chính là `(device_id, tag_name, ts)`. Thiết bị và tag đứng trước, vì một xu hướng hỏi một tag theo thời gian. Khóa này cũng là lý do gửi một số đọc hai lần không gây hại: đó vẫn là một hàng. Cơ chế bù bên dưới dựa vào điều đó.
 
 ## Điều gì xảy ra với số đọc khi một đích ngừng chạy
 
-Đây là phần quan trọng, nên sau đây là chính xác những gì xảy ra.
+Đây chính xác là điều xảy ra khi một đích ngừng hoạt động, vì đây là phần quan trọng.
 
-**Việc thăm dò không bao giờ chờ nó.** Số đo đi tới đích qua một hàng đợi trong bộ nhớ, lớn bằng hàng đợi của historian tích hợp (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Việc giao một số đo không bao giờ bị chặn. Hàng đợi đầy sẽ bỏ số đo cũ nhất để lấy chỗ, cùng quy tắc mà historian tích hợp áp dụng và vì cùng lý do: hàng đợi không giới hạn trên một pod có giới hạn bộ nhớ sẽ kết thúc bằng OOM kill, và khi đó bạn mất cả phần tồn đọng, dữ liệu trực tiếp lẫn tiến trình. Một đích nằm sau tường lửa nuốt mọi gói tin đã được thử để không giữ chân thứ gì: không thăm dò, không historian tích hợp, không cả việc tắt máy.
+**Polling không bao giờ chờ một đích.** Số đọc đi tới một đích qua một hàng đợi trong bộ nhớ, có kích thước như historian tích hợp (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Chuyển giao một số đọc không bao giờ bị chặn. Hàng đợi đầy sẽ bỏ số đọc cũ nhất để nhường chỗ. Historian tích hợp theo cùng quy tắc vì cùng lý do. Hàng đợi không giới hạn trên pod có giới hạn bộ nhớ là một lần OOM kill. Bạn mất phần tồn đọng, dữ liệu trực tiếp và cả tiến trình. Một đích sau tường lửa nuốt mọi gói tin được kiểm thử là không làm chậm gì cả. Polling, historian tích hợp và việc tắt máy đều tiếp tục.
 
-**Nó bắt kịp khi quay lại.** Phần đang chờ trong hàng đợi đi trước. Phần hàng đợi buộc phải bỏ đi sau, lấy từ lịch sử riêng của HotLoop, nơi đã có sẵn từng số đo đó. Không có bản sao thứ hai trên đĩa để định cỡ hay làm đầy, và việc bắt kịp hoạt động chừng nào HotLoop còn giữ lịch sử (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 ngày nếu bạn chưa đổi), chứ không phải chừng nào một bộ đệm còn chịu được.
+**Nó bù lại khi đích trở lại.** Những gì chờ trong hàng đợi đi trước. Sau đó đến các số đọc mà hàng đợi buộc phải bỏ, lấy từ lịch sử riêng của HotLoop, nơi giữ đủ từng cái. Bạn không phải định cỡ hay lấp đầy bản sao thứ hai trên đĩa. Việc bù hoạt động chừng nào HotLoop còn giữ lịch sử của nó (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, mặc định 90 ngày).
 
-**Khởi động lại giữa chừng không làm mất dấu.** Thứ đích còn nợ là một khoảng thời gian ghi trong hàng của nó, không phải một đống số đo trong bộ nhớ. Dừng sạch sẽ ghi lại chính xác phần còn nợ. Sự cố thì không làm được, nên ngay khi một đích ngừng hoặc bắt đầu bỏ số đo, HotLoop ghi lại điểm bắt đầu, với đầu kia để mở. Lần khởi động sau sẽ gửi mọi thứ từ đó.
+**Khởi động lại giữa chừng không làm quên.** Thứ mà một đích còn được nợ là một khoảng thời gian ghi trong hàng của nó. Đó không phải một đống số đọc trong bộ nhớ. Dừng sạch sẽ ghi lại chính xác phần còn nợ. Sự cố đột ngột thì không làm được, nên HotLoop ghi lại nơi rắc rối bắt đầu, không có điểm cuối. Nó làm vậy ngay khi đích ngừng hoạt động hoặc bắt đầu bỏ số đọc. Lần khởi động kế tiếp gửi mọi thứ từ đó.
 
-**Nó nói rõ những gì không gửi được.** Có hai thứ không thể bắt kịp, và cả hai đều vào nhật ký hệ thống, kèm số lượng và thời điểm đo:
+**Nó nói thẳng những gì nó không gửi được.** Hai thứ không thể bù, và cả hai đều vào log hệ thống, kèm số lượng và thời điểm:
 
-- Số đọc cũ hơn thời hạn lưu giữ riêng của HotLoop vào lúc đích quay lại. Chúng cũng đã mất khỏi HotLoop, và nhật ký nêu chính xác khoảng đó. - Số đọc mà cơ sở dữ liệu của đích từ chối hẳn: giá trị mà cột của nó không chứa được, ràng buộc check mà ai đó đặt trên bảng. Lô được chia nhỏ cho đến khi tìm ra các số đọc nó không nhận, nên một số đọc xấu không bao giờ cản các số còn lại, và chúng được đếm là bị từ chối. Điều đó được nói nhiều nhất mỗi phút một lần, vì tag mà cơ sở dữ liệu không giữ được bị từ chối ở mỗi lần polling.
+- Số đọc cũ hơn thời gian lưu giữ của chính HotLoop lúc đích trở lại. Chúng cũng đã mất khỏi HotLoop, và log nêu đúng khoảng đó. - Số đọc mà cơ sở dữ liệu của đích từ chối hẳn. Ví dụ là một giá trị cột của nó không chứa được, hoặc một ràng buộc check ai đó đặt lên bảng. HotLoop chia nhỏ lô cho đến khi tìm ra các số đọc cơ sở dữ liệu không nhận. Một số đọc xấu không bao giờ giữ chân phần còn lại, và HotLoop đếm chúng là bị từ chối. Nó nói điều đó nhiều nhất một lần mỗi phút, vì một tag mà cơ sở dữ liệu không chứa được bị từ chối ở mỗi lần poll.
 
-Một cơ sở dữ liệu không cho HotLoop vào được (sai mật khẩu, không có quyền chèn, bảng thiếu cột) là **ngừng**, không bao giờ là "đang từ chối". Các số đo chờ, và ngay khi ai đó sửa xong, chúng được ghi vào. Chỉ những từ chối liên quan đến chính các số đo mới bị bỏ.
+Cơ sở dữ liệu không cho HotLoop vào được là **ngừng hoạt động**, không bao giờ là "từ chối". Gồm sai mật khẩu, không có quyền chèn và bảng thiếu cột. Số đọc chờ, và ngay khi có người sửa, chúng được ghi vào. HotLoop chỉ bỏ một số đọc khi việc từ chối là về chính số đọc đó.
 
 Mỗi bước đều vào nhật ký hệ thống, dưới chủ đề `historian/<id>`:
 
@@ -73,15 +73,15 @@ info     Historian target plant-pg caught up: 182211 readings taken between 2026
          2026-10-03T10:43:19Z went out from HotLoop's own history.
 ```
 
-Thẻ Cài đặt hiển thị điều tương tự theo thời gian thực: trạng thái (`writing`, `catching up`, `down`, `off`), lý do ngừng, lượng đang chờ và phần còn nợ.
+Thẻ Settings hiện chính điều đó trực tiếp. Nó hiện trạng thái (`writing`, `catching up`, `down`, `off`) và lý do ngừng hoạt động. Nó hiện bao nhiêu đang chờ và còn nợ gì.
 
-Việc bắt kịp đi sau số đo mới nhất còn nợ một phút, và chờ historian tích hợp theo kịp, vì một số đo còn trong hàng đợi đó thì chưa nằm trong cơ sở dữ liệu. Đọc vượt qua nó sẽ bỏ qua số đo đó vĩnh viễn.
+Việc bù chờ một phút sau số đọc mới nhất mà nó còn nợ. Nó cũng chờ historian tích hợp theo kịp. Một số đọc còn trong hàng đợi đó thì chưa vào cơ sở dữ liệu. Đọc vượt qua nó sẽ bỏ qua nó vĩnh viễn.
 
-## Tắt một đích, thay đổi hoặc gỡ bỏ nó
+## Tắt một đích, đổi nó hoặc gỡ nó
 
-Khi tắt, đích không nhận gì và không nợ gì cho khoảng thời gian bị tắt. Phần đã nợ từ trước vẫn còn nợ. Một thay đổi (mật khẩu mới, địa chỉ mới) khởi động lại đích với cài đặt mới, và phần đã nợ vẫn còn nợ. Gỡ đích thì quên phần đã nợ. Những gì đích đã có vẫn nằm trong cơ sở dữ liệu của nó.
+Khi tắt, một đích không nhận gì và không còn nợ gì trong thời gian tắt. Những gì đã nợ vẫn còn nợ. Một thay đổi (mật khẩu mới, địa chỉ mới) khởi động lại đích với cài đặt mới. Những gì nó còn nợ vẫn còn. Gỡ một đích sẽ quên phần nó còn nợ, và những gì nó đã giữ vẫn ở trong cơ sở dữ liệu của nó.
 
-Chỉ HotLoop đang phục vụ giao diện mới ghi vào các đích. Một trình hỗ trợ `--mcp-stdio` chạy bên cạnh thì không, nếu không mọi thứ sẽ đi ra hai lần.
+Chỉ HotLoop phục vụ UI mới ghi vào các đích. Một trợ lý `--mcp-stdio` chạy bên cạnh thì không, vì mọi thứ sẽ đi ra hai lần.
 
 ## PostgreSQL và TimescaleDB
 

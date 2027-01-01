@@ -409,7 +409,7 @@ HOTLOOP_NOTIFY_SMTP_PORT=465
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | Προαιρετικό. Παραλείψτε και τα δύο για ανώνυμο relay |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Υποχρεωτικό όταν το κανάλι SMTP είναι ενεργό |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Υποχρεωτικό όταν το κανάλι SMTP είναι ενεργό. Διευθύνσεις χωρισμένες με κόμμα |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Απαιτεί από το relay να προσφέρει STARTTLS· δείτε «TLS στο κανάλι SMTP» παραπάνω, το STARTTLS χρησιμοποιείται αυτόματα όποτε προσφέρεται ανεξάρτητα από αυτή τη ρύθμιση |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Απαιτεί από το relay να προσφέρει STARTTLS· δείτε «Το email μέσω SMTP αναβαθμίζεται μόνο του σε TLS» παραπάνω, το STARTTLS χρησιμοποιείται αυτόματα όποτε προσφέρεται ανεξάρτητα από αυτή τη ρύθμιση |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Παραλείπει την επαλήθευση πιστοποιητικού στην αναβάθμιση STARTTLS, ή στη χειραψία του άρρητου TLS. Προαιρετικό ανά εγκατάσταση· μην το ορίζετε ποτέ από προεπιλογή |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` στη θύρα 465, αλλιώς `false` | TLS από το πρώτο byte αντί για STARTTLS· δείτε «Άρρητο TLS, θύρα 465». Ορίστε το για να παρακάμψετε τη θύρα |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Οι ίδιες τιμές με του webhook |

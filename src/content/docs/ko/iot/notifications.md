@@ -409,7 +409,7 @@ TLS 전용 리스너가 있는 실제 SMTP 서버 라이브러리에 대해 확�
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | 선택. 익명 릴레이라면 둘 다 생략합니다 |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | SMTP 채널을 켜면 필수 |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | SMTP 채널을 켜면 필수. 쉼표로 구분한 주소 |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | 릴레이가 STARTTLS를 제공하도록 요구합니다. 위의 "SMTP 채널의 TLS"를 참고하십시오. STARTTLS는 이 설정과 관계없이 제공되면 자동으로 사용됩니다 |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | 릴레이가 STARTTLS를 제공하도록 요구합니다. 위의 "SMTP 이메일은 스스로 TLS로 업그레이드합니다"를 참고하십시오. STARTTLS는 이 설정과 관계없이 제공되면 자동으로 사용됩니다 |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | STARTTLS 전환 시 또는 암시적 TLS 핸드셰이크 시 인증서 검증을 건너뜁니다. 배포별 선택 사항이며 기본으로 설정하지 마십시오 |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | 465번 포트면 `true`, 그 외 `false` | STARTTLS 대신 첫 바이트부터 TLS. "암시적 TLS, 465번 포트"를 참고하십시오. 포트를 무시하려면 설정합니다 |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | 웹훅과 같은 값 |

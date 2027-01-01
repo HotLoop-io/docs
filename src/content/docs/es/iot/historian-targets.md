@@ -23,15 +23,15 @@ HotLoop escribe en estas bases de datos:
 
 ## Añada un destino
 
-**Ajustes, Destinos del historiador, Añadir un destino**, o `POST /api/historian/targets` (consulte [la API HTTP](/es/iot/api/#destinos-del-historiador)). Es solo para administradores, porque un destino es un lugar al que van los datos de la planta, y decidir cuál es cosa de un administrador. Quien pueda leer los ajustes ve los destinos y cómo va cada uno.
+Vaya a **Ajustes, Destinos del historiador, Añadir un destino**, o llame a `POST /api/historian/targets` (consulte [la API HTTP](/es/iot/api/#destinos-del-historiador)). Solo un administrador puede añadir uno. Un destino es un lugar al que van datos de la planta, y decidir cuál es cosa de un administrador. Todos los que pueden leer los ajustes ven los destinos y cómo le va a cada uno.
 
-Un destino es un tipo, una dirección (`host` o `host:port`), una base de datos, una tabla y un inicio de sesión. La contraseña se cifra con la misma clave que las credenciales de los dispositivos (`HOTLOOP_SECRET_KEY_FILE`, consulte [Copias de seguridad y restauración](/es/iot/backup/)) y nunca sale de la API. Sin clave, se rechaza un destino con contraseña: un inicio de sesión de base de datos en claro dentro de una copia es justo lo que esa clave existe para evitar.
+Un destino es un tipo, una dirección (`host` o `host:port`), una base de datos, una tabla y un acceso. HotLoop sella la contraseña con la misma clave que las credenciales de dispositivo (`HOTLOOP_SECRET_KEY_FILE`, consulte [Copias de seguridad y restauración](/es/iot/backup/)). La API nunca la devuelve. Sin clave, se rechaza un destino con contraseña. Un acceso a una base de datos en claro dentro de una copia de seguridad es exactamente lo que esa clave existe para evitar.
 
-HotLoop crea la tabla si no existe. Si existe pero no es una que HotLoop haya creado (no tiene las seis columnas de abajo), el destino queda caído e indica qué columnas faltan, en lugar de rechazar las lecturas una por una.
+HotLoop crea la tabla si no está. Supongamos que la tabla está y no la creó HotLoop, así que le faltan las seis columnas de abajo. El destino queda entonces caído y dice qué columnas faltan. Eso es mejor que rechazar cada lectura una a una.
 
 ## Compruebe lo que llega a la tabla del destino
 
-Las mismas seis columnas que tiene el historial propio de HotLoop, de modo que una consulta escrita para uno sirve para el otro:
+La tabla tiene las mismas seis columnas que el propio historial de HotLoop, así que una consulta escrita para uno lee el otro:
 
 | Columna | <span class="sr-only">Detalles</span> |
 |---|---|
@@ -42,23 +42,23 @@ Las mismas seis columnas que tiene el historial propio de HotLoop, de modo que u
 | `string_val` | El texto, o vacío si la lectura es un número |
 | `quality` | `good`, `bad` o `uncertain` |
 
-La clave primaria es `(device_id, tag_name, ts)`, con dispositivo y tag primero porque una tendencia pide un tag a lo largo del tiempo. Esa clave es también la razón de que enviar una lectura dos veces sea inofensivo: es una sola fila. La puesta al día de abajo se apoya en eso.
+La clave primaria es `(device_id, tag_name, ts)`. El dispositivo y el tag van primero, porque una tendencia pide un tag a lo largo del tiempo. La clave es también la razón de que enviar una lectura dos veces sea inofensivo: es una sola fila. La puesta al día de abajo se apoya en eso.
 
 ## Qué pasa con las lecturas cuando un destino está caído
 
-Esta es la parte que importa, así que aquí está exactamente lo que ocurre.
+Esto es exactamente lo que ocurre cuando un destino está caído, porque esta es la parte que importa.
 
-**El sondeo nunca lo espera.** Las lecturas llegan a un destino por una cola en memoria, tan grande como la del historiador integrado (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Entregar una lectura nunca bloquea. Una cola llena descarta su lectura más antigua para hacer sitio, la misma regla que sigue el historiador integrado y por la misma razón: una cola sin límite en un pod con límite de memoria acaba en un OOM kill, y entonces se pierden el atraso, los datos en vivo y el proceso. Un destino detrás de un firewall que se traga cada paquete está probado para no retener nada: ni el sondeo, ni el historiador integrado, ni un apagado.
+**El sondeo nunca espera a un destino.** Las lecturas van a un destino por una cola en memoria, dimensionada como la del historiador integrado (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Entregar una lectura nunca bloquea. Una cola llena descarta su lectura más antigua para hacer sitio. El historiador integrado sigue la misma regla por la misma razón. Una cola sin límite en un pod con límite de memoria es un OOM kill. Se pierde la acumulación, los datos en vivo y el proceso. Un destino detrás de un cortafuegos que se traga todos los paquetes está probado para no retener nada. El sondeo, el historiador integrado y un apagado siguen adelante.
 
-**Se pone al día cuando vuelve.** Lo que esperaba en la cola sale primero. Lo que la cola tuvo que descartar sale después, desde el historial propio de HotLoop, que ya contiene todas esas lecturas. No hay una segunda copia en disco que dimensionar ni llenar, y la puesta al día funciona mientras HotLoop conserve su historial (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 días salvo que lo haya cambiado), no mientras dure un búfer.
+**Se pone al día cuando vuelve.** Lo que esperaba en la cola sale primero. Después vienen las lecturas que la cola tuvo que descartar, tomadas del propio historial de HotLoop, que guarda todas. Usted no dimensiona ninguna segunda copia en disco ni rellena ninguna. La puesta al día funciona mientras HotLoop conserve su historial (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 días por defecto).
 
-**Un reinicio a medias no olvida.** Lo que se le debe a un destino es un rango de tiempo escrito en su fila, no un montón de lecturas en memoria. Una parada limpia anota exactamente lo que se debe. Un fallo no puede, así que en cuanto un destino cae o empieza a descartar, HotLoop anota dónde empezó, con el final abierto. El siguiente arranque envía todo desde ahí.
+**Un reinicio a mitad no se olvida.** Lo que se le debe a un destino es un intervalo de tiempo escrito en su fila. No es un montón de lecturas en memoria. Una parada limpia anota exactamente lo que se debe. Un fallo no puede, así que HotLoop anota dónde empezó el problema, sin fin. Lo hace en el momento en que un destino se cae o empieza a descartar. El siguiente arranque envía todo desde ahí.
 
-**Dice en voz alta lo que no puede enviar.** Hay dos cosas que no se pueden poner al día, y ambas van al registro del sistema, con cuántas son y cuándo se tomaron:
+**Dice en voz alta lo que no puede enviar.** Hay dos cosas que no se pueden poner al día, y ambas van al registro del sistema, con cuántas y cuándo:
 
-- Lecturas más antiguas que la propia retención de HotLoop cuando el destino vuelve. También han desaparecido de HotLoop, y el registro nombra el intervalo exacto. - Lecturas que la base de datos del destino rechaza de plano: un valor que su columna no admite, una restricción de comprobación que alguien puso en la tabla. El lote se divide hasta encontrar las lecturas que no acepta, así que una lectura mala nunca retiene a las demás, y se cuentan como rechazadas. Eso se dice como máximo una vez por minuto, porque un tag que la base de datos no admite se rechaza en cada sondeo.
+- Lecturas más antiguas que la propia retención de HotLoop cuando el destino vuelve. También han desaparecido de HotLoop, y el registro nombra el intervalo exacto. - Lecturas que la base de datos del destino rechaza de plano. Un ejemplo es un valor que su columna no admite, o una restricción de comprobación que alguien puso en la tabla. HotLoop divide el lote hasta encontrar las lecturas que la base de datos no acepta. Una lectura mala nunca retiene a las demás, y HotLoop las cuenta como rechazadas. Lo dice como máximo una vez por minuto, porque un tag que la base de datos no admite se rechaza en cada sondeo.
 
-Una base de datos que no deja entrar a HotLoop en absoluto (contraseña incorrecta, sin permiso de inserción, a la tabla le falta una columna) está **caída**, nunca "rechazando". Las lecturas esperan, y en cuanto alguien lo arregla, llegan. Solo se da por perdida una lectura cuando el rechazo es sobre la lectura misma.
+Una base de datos que no deja entrar a HotLoop en absoluto está **caída**, y nunca «rechazando». Eso abarca una contraseña incorrecta, la falta de permiso de inserción y una tabla a la que le falta una columna. Las lecturas esperan, y en cuanto alguien lo arregla, llegan. HotLoop solo renuncia a una lectura cuando el rechazo es sobre la propia lectura.
 
 Cada paso queda en el registro del sistema, bajo el asunto `historian/<id>`:
 
@@ -73,15 +73,15 @@ info     Historian target plant-pg caught up: 182211 readings taken between 2026
          2026-10-03T10:43:19Z went out from HotLoop's own history.
 ```
 
-La tarjeta de Ajustes muestra lo mismo en vivo: el estado (`writing`, `catching up`, `down`, `off`), por qué está caído, cuánto está esperando y qué falta por enviar.
+La tarjeta de Ajustes muestra lo mismo en vivo. Muestra el estado (`writing`, `catching up`, `down`, `off`) y por qué está caído. Muestra cuánto está esperando y qué se debe todavía.
 
-La puesta al día espera un minuto por detrás de la lectura más reciente que se debe, y a que el historiador integrado vaya al día, porque una lectura que sigue en esa cola todavía no está en la base de datos. Leer más allá la saltaría para siempre.
+La puesta al día espera un minuto detrás de la lectura más reciente que se debe. También espera a que el historiador integrado se ponga al día. Una lectura que sigue en esa cola todavía no está en la base de datos. Leer más allá de ella la saltaría para siempre.
 
 ## Apague un destino, cámbielo o elimínelo
 
-Apagado, un destino no recibe nada y no se le debe nada por el tiempo que está apagado. Lo que ya se le debía se le sigue debiendo. Un cambio (una contraseña nueva, una dirección nueva) lo reinicia con los nuevos ajustes, y lo que se le debía se le sigue debiendo. Eliminarlo borra lo que se le debía. Lo que ya contiene se queda en su base de datos.
+Un destino apagado no recibe nada y no se le debe nada por el tiempo que está apagado. Lo que ya se le debía sigue debiéndose. Un cambio (una contraseña nueva, una dirección nueva) reinicia el destino con los ajustes nuevos. Lo que se le debía se sigue debiendo. Eliminar un destino olvida lo que se le debía, y lo que ya contiene se queda en su base de datos.
 
-Solo escribe en los destinos el HotLoop que sirve la interfaz. Un ayudante `--mcp-stdio` que corra a su lado no lo hace; si no, todo saldría dos veces.
+Solo el HotLoop que sirve la interfaz escribe en los destinos. Un ayudante `--mcp-stdio` que se ejecuta a su lado no, porque todo saldría dos veces.
 
 ## PostgreSQL y TimescaleDB
 

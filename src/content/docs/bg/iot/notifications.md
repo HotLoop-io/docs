@@ -409,7 +409,7 @@ HOTLOOP_NOTIFY_SMTP_PORT=465
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | По избор. Пропуснете и двете за анонимен релей |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Задължително, когато каналът SMTP е включен |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Задължително, когато каналът SMTP е включен. Адреси, разделени със запетая |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Изисква релеят да предложи STARTTLS; вижте „TLS в канала SMTP“ по-горе, STARTTLS се ползва автоматично, когато е предложен, независимо от тази настройка |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Изисква релеят да предложи STARTTLS; вижте „Имейлът през SMTP преминава към TLS сам“ по-горе, STARTTLS се ползва автоматично, когато е предложен, независимо от тази настройка |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Пропуска проверката на сертификата при надграждането със STARTTLS или при ръкостискането на имплицитен TLS. По избор за внедряването; никога не го задавайте по подразбиране |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` на порт 465, иначе `false` | TLS от първия байт вместо STARTTLS; вижте „Имплицитен TLS, порт 465“. Задайте го, за да замените порта |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Същите стойности като при уебхука |

@@ -409,7 +409,7 @@ Jeder Kanal hat seine eigene `MinPriority`. Sie ist die am wenigsten schwere Pri
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | Optional. Beide weglassen für ein anonymes Relay |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Erforderlich, wenn der SMTP-Kanal aktiviert ist |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Erforderlich, wenn der SMTP-Kanal aktiviert ist. Durch Komma getrennte Adressen |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Verlangt, dass das Relay STARTTLS anbietet; siehe "TLS auf dem SMTP-Kanal" oben, STARTTLS wird automatisch genutzt, sobald es angeboten wird, unabhängig von dieser Einstellung |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Verlangt, dass das Relay STARTTLS anbietet; siehe "E-Mail über SMTP wechselt von selbst auf TLS" oben, STARTTLS wird automatisch genutzt, sobald es angeboten wird, unabhängig von dieser Einstellung |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Überspringt die Zertifikatsprüfung beim STARTTLS-Wechsel oder beim Handshake des impliziten TLS. Entscheidung je Installation; nie als Standard setzen |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` auf Port 465, sonst `false` | TLS ab dem ersten Byte statt STARTTLS; siehe "Implizites TLS, Port 465". Setzen Sie es, um den Port zu übersteuern |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Dieselben Werte wie beim Webhook |

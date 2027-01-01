@@ -23,15 +23,15 @@ HotLoop écrit dans ces bases de données :
 
 ## Ajoutez une cible
 
-**Paramètres, Cibles de l'historien, Ajouter une cible**, ou `POST /api/historian/targets` (voir [l'API HTTP](/fr/iot/api/#cibles-de-lhistorien)). Réservé aux administrateurs, car une cible est un endroit où partent les données de l'usine, et choisir lequel est une décision d'administrateur. Toute personne qui peut lire les paramètres voit les cibles et l'état de chacune.
+Allez dans **Paramètres, Cibles d'historien, Ajouter une cible**, ou appelez `POST /api/historian/targets` (voir [l'API HTTP](/fr/iot/api/#cibles-de-lhistorien)). Seul un admin peut en ajouter une. Une cible est un endroit où vont les données de l'usine, et décider où est l'affaire d'un admin. Toute personne qui peut lire les paramètres voit les cibles et comment chacune se porte.
 
-Une cible se compose d'un type, d'une adresse (`host` ou `host:port`), d'une base de données, d'une table et d'un identifiant de connexion. Le mot de passe est chiffré avec la même clé que les identifiants des appareils (`HOTLOOP_SECRET_KEY_FILE`, voir [Sauvegardes et restauration](/fr/iot/backup/)) et ne ressort jamais de l'API. Sans clé, une cible avec mot de passe est refusée : un identifiant de base de données en clair dans une sauvegarde est exactement ce que cette clé sert à empêcher.
+Une cible, c'est un type, une adresse (`host` ou `host:port`), une base de données, une table et un identifiant de connexion. HotLoop scelle le mot de passe avec la même clé que les identifiants d'appareils (`HOTLOOP_SECRET_KEY_FILE`, voir [Sauvegardes et restauration](/fr/iot/backup/)). L'API ne le renvoie jamais. Sans clé, une cible avec mot de passe est refusée. Cette clé existe justement pour qu'un identifiant de base de données n'apparaisse jamais en clair dans une sauvegarde.
 
-HotLoop crée la table si elle n'existe pas. Si elle existe mais n'a pas été créée par HotLoop (elle n'a pas les six colonnes ci-dessous), la cible est indisponible et indique quelles colonnes manquent, au lieu de refuser chaque mesure une à une.
+HotLoop crée la table si elle n'existe pas. Si la table existe sans que HotLoop l'ait créée, et qu'il lui manque les six colonnes ci-dessous, la cible passe alors en panne et dit quelles colonnes manquent. C'est mieux que de refuser chaque mesure une par une.
 
 ## Vérifiez ce qui arrive dans la table de la cible
 
-Les six mêmes colonnes que l'historique propre de HotLoop, si bien qu'une requête écrite pour l'un lit l'autre :
+La table a les mêmes six colonnes que l'historique propre de HotLoop, si bien qu'une requête écrite pour l'une lit l'autre :
 
 | Colonne | <span class="sr-only">Détails</span> |
 |---|---|
@@ -42,23 +42,23 @@ Les six mêmes colonnes que l'historique propre de HotLoop, si bien qu'une requ�
 | `string_val` | Le texte, ou vide pour un nombre |
 | `quality` | `good`, `bad` ou `uncertain` |
 
-La clé primaire est `(device_id, tag_name, ts)`, appareil et tag en premier car une tendance demande un tag dans le temps. Cette clé explique aussi pourquoi envoyer une mesure deux fois est sans danger: cela donne une seule ligne. Le rattrapage ci-dessous s'appuie là-dessus.
+La clé primaire est `(device_id, tag_name, ts)`. L'appareil et le tag viennent en premier, car une tendance demande un tag dans le temps. La clé explique aussi pourquoi envoyer une mesure deux fois est sans effet : c'est une seule ligne. Le rattrapage ci-dessous s'appuie là-dessus.
 
 ## Ce qu'il advient des mesures quand une cible est en panne
 
-C'est la partie qui compte, voici donc exactement ce qui se passe.
+Voici exactement ce qui se passe quand une cible est en panne, car c'est la partie qui compte.
 
-**L'interrogation ne l'attend jamais.** Les mesures vont vers une cible par une file en mémoire, aussi grande que celle de l'historien intégré (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Remettre une mesure ne bloque jamais. Une file pleine abandonne sa plus ancienne mesure pour faire de la place, la même règle que suit l'historien intégré, pour la même raison : une file sans limite sur un pod à mémoire limitée finit en OOM kill, et vous perdez alors l'arriéré, les données en direct et le processus. Une cible derrière un pare-feu qui avale chaque paquet est testée pour ne rien retenir : ni l'interrogation, ni l'historien intégré, ni un arrêt.
+**L'acquisition n'attend jamais une cible.** Les mesures vont vers une cible par une file en mémoire, dimensionnée comme celle de l'historien intégré (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Remettre une mesure ne bloque jamais. Une file pleine rejette sa plus ancienne mesure pour faire de la place. L'historien intégré suit la même règle pour la même raison. Une file sans limite sur un pod à mémoire plafonnée finit en OOM kill : vous perdez l'arriéré, les données en direct et le processus. Une cible derrière un pare-feu qui avale chaque paquet est testée pour ne rien retenir. L'acquisition, l'historien intégré et un arrêt continuent leur chemin.
 
-**Elle se remet à niveau à son retour.** Ce qui attendait dans la file part en premier. Ce que la file a dû abandonner part ensuite, depuis l'historique propre de HotLoop, qui contient déjà chacune de ces mesures. Il n'y a pas de seconde copie sur disque à dimensionner ni à remplir, et le rattrapage fonctionne aussi longtemps que HotLoop garde son historique (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 jours sauf changement de votre part), et non aussi longtemps qu'un tampon dure.
+**Elle rattrape son retard au retour.** Ce qui attendait dans la file part d'abord. Viennent ensuite les mesures que la file a dû rejeter, reprises dans l'historique propre de HotLoop, qui les garde toutes. Vous ne dimensionnez aucune seconde copie sur disque et n'en remplissez aucune. Le rattrapage fonctionne tant que HotLoop garde son historique (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 jours par défaut).
 
-**Un redémarrage en cours de route n'oublie rien.** Ce qui est dû à une cible est une plage de temps inscrite dans sa ligne, pas un tas de mesures en mémoire. Un arrêt propre note exactement ce qui est dû. Un plantage ne le peut pas, donc dès qu'une cible tombe ou se met à perdre des mesures, HotLoop note où cela a commencé, sans borne de fin. Le démarrage suivant envoie tout à partir de là.
+**Un redémarrage au milieu n'oublie rien.** Ce qui est dû à une cible est une plage de temps écrite dans sa ligne, et non un tas de mesures en mémoire. Un arrêt propre écrit exactement ce qui est dû. Un plantage ne le peut pas, alors HotLoop note où les ennuis ont commencé, sans borne de fin. Il le fait à l'instant où une cible tombe ou se met à rejeter. Le démarrage suivant envoie tout depuis ce point.
 
-**Elle dit à voix haute ce qu'elle ne peut pas envoyer.** Deux choses ne peuvent pas être rattrapées, et les deux vont dans le journal système, avec leur nombre et le moment où elles ont été prises :
+**Elle dit à voix haute ce qu'elle ne peut pas envoyer.** Deux choses ne se rattrapent pas, et toutes deux vont dans le journal système, avec combien et quand :
 
-- Des lectures plus anciennes que la rétention propre de HotLoop au moment où la cible revient. Elles sont perdues aussi pour HotLoop, et le journal nomme la plage exacte. - Des lectures que la base de la cible refuse net : une valeur que sa colonne ne peut pas contenir, une contrainte de vérification que quelqu'un a posée sur la table. Le lot est scindé jusqu'à trouver les lectures qu'elle n'accepte pas, si bien qu'une mauvaise lecture ne retient jamais les autres, et celles-ci sont comptées comme refusées. Cela n'est dit qu'une fois par minute au plus, parce qu'un tag que la base ne peut pas contenir est refusé à chaque interrogation.
+- Les mesures plus anciennes que la rétention de HotLoop au retour de la cible. Elles ont disparu de HotLoop aussi, et le journal nomme la plage exacte. - Les mesures que la base de la cible refuse net. Exemple : une valeur que sa colonne ne peut pas contenir, ou une contrainte de contrôle que quelqu'un a posée sur la table. HotLoop découpe le lot jusqu'à trouver les mesures que la base ne prendra pas. Une seule mauvaise mesure ne retient jamais les autres, et HotLoop les compte comme refusées. Il le signale au plus une fois par minute, car un tag que la base ne peut pas contenir est refusé à chaque scrutation.
 
-Une base de données qui ne laisse pas du tout entrer HotLoop (mauvais mot de passe, pas de droit d'insertion, une colonne manquante dans la table) est **indisponible**, jamais « en refus ». Les mesures attendent, et dès que quelqu'un corrige le problème, elles arrivent. On n'abandonne qu'un refus portant sur les mesures elles-mêmes.
+Une base qui ne laisse pas du tout entrer HotLoop est **en panne**, jamais « en refus ». Cela couvre un mauvais mot de passe, l'absence de droit d'insertion et une colonne manquante dans la table. Les mesures attendent, et dès que quelqu'un corrige, elles arrivent. HotLoop n'abandonne une mesure que lorsque le refus tient à la mesure elle-même.
 
 Chaque étape va dans le journal système, sous le sujet `historian/<id>` :
 
@@ -73,15 +73,15 @@ info     Historian target plant-pg caught up: 182211 readings taken between 2026
          2026-10-03T10:43:19Z went out from HotLoop's own history.
 ```
 
-La carte Paramètres montre la même chose en direct : l'état (`writing`, `catching up`, `down`, `off`), pourquoi la cible est indisponible, combien de mesures attendent et ce qui reste dû.
+La carte des Paramètres montre la même chose en direct. Elle montre l'état (`writing`, `catching up`, `down`, `off`) et pourquoi la cible est en panne. Elle montre combien attend et ce qui reste dû.
 
-Le rattrapage attend une minute derrière la mesure la plus récente qui est due, et que l'historien intégré soit à jour, car une mesure encore dans cette file n'est pas encore dans la base. Lire au-delà la ferait sauter définitivement.
+Le rattrapage attend une minute derrière la mesure la plus récente qui lui est due. Il attend aussi que l'historien intégré ait suivi. Une mesure encore dans cette file n'est pas encore dans la base. La dépasser la ferait sauter pour de bon.
 
-## Désactivez une cible, modifiez-la ou supprimez-la
+## Désactiver une cible, la modifier ou la supprimer
 
-Désactivée, une cible ne reçoit rien et on ne lui doit rien pour la durée de l'arrêt. Ce qu'on lui devait déjà reste dû. Une modification (nouveau mot de passe, nouvelle adresse) la relance avec les nouveaux paramètres, et ce qu'on lui devait reste dû. La supprimer fait oublier ce qu'on lui devait. Ce qu'elle contient déjà reste dans sa base de données.
+Désactivée, une cible ne reçoit rien et ne se voit rien devoir pour la période où elle est éteinte. Ce qui lui était déjà dû reste dû. Une modification (nouveau mot de passe, nouvelle adresse) repart de zéro avec les nouveaux réglages. Ce qui lui était dû reste dû. Supprimer une cible oublie ce qui lui était dû, et ce qu'elle détient déjà reste dans sa base.
 
-Seul le HotLoop qui sert l'interface écrit vers les cibles. Un assistant `--mcp-stdio` qui tourne à côté ne le fait pas, sinon tout partirait en double.
+Seul le HotLoop qui sert l'interface écrit vers les cibles. Un assistant `--mcp-stdio` qui tourne à côté ne le fait pas, car tout partirait en double.
 
 ## PostgreSQL et TimescaleDB
 

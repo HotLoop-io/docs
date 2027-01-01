@@ -23,15 +23,15 @@ HotLoop scrive in questi database:
 
 ## Aggiungi una destinazione
 
-**Impostazioni, Destinazioni dello storico, Aggiungi una destinazione**, oppure `POST /api/historian/targets` (vedere [l'API HTTP](/it/iot/api/#destinazioni-dello-storico)). È solo per gli amministratori, perché una destinazione è un posto dove vanno i dati dell'impianto, e deciderlo spetta a un amministratore. Chiunque possa leggere le impostazioni vede le destinazioni e come sta andando ciascuna.
+Vai in **Impostazioni, Destinazioni dello storico, Aggiungi una destinazione**, oppure chiama `POST /api/historian/targets` (vedi [l'API HTTP](/it/iot/api/#destinazioni-dello-storico)). Solo un admin può aggiungerne una. Una destinazione è un posto dove vanno i dati dell'impianto, e decidere dove spetta a un admin. Chiunque possa leggere le impostazioni vede le destinazioni e come sta andando ciascuna.
 
-Una destinazione è un tipo, un indirizzo (`host` o `host:port`), un database, una tabella e un login. La password è cifrata con la stessa chiave delle credenziali dei dispositivi (`HOTLOOP_SECRET_KEY_FILE`, vedere [Backup e ripristino](/it/iot/backup/)) e non esce mai dall'API. Senza chiave, una destinazione con password viene rifiutata: un login di database in chiaro in un backup è esattamente ciò che quella chiave serve a evitare.
+Una destinazione è un tipo, un indirizzo (`host` o `host:port`), un database, una tabella e un login. HotLoop sigilla la password con la stessa chiave delle credenziali dei dispositivi (`HOTLOOP_SECRET_KEY_FILE`, vedi [Backup e ripristino](/it/iot/backup/)). L'API non la restituisce mai. Senza chiave, una destinazione con password viene rifiutata. Quella chiave esiste proprio perché un login di database non finisca in chiaro in un backup.
 
-HotLoop crea la tabella se non esiste. Se esiste ma non è stata creata da HotLoop (non ha le sei colonne qui sotto), la destinazione risulta non attiva e indica quali colonne mancano, invece di rifiutare ogni lettura una per una.
+HotLoop crea la tabella se non c'è. Se la tabella c'è ma non l'ha creata HotLoop, e mancano le sei colonne qui sotto, la destinazione risulta giù e dice quali colonne mancano. È meglio che rifiutare ogni lettura una per una.
 
 ## Controlla cosa arriva nella tabella della destinazione
 
-Le stesse sei colonne dello storico di HotLoop, così una query scritta per uno legge anche l'altro:
+La tabella ha le stesse sei colonne dello storico di HotLoop, quindi una query scritta per l'una legge l'altra:
 
 | Colonna | <span class="sr-only">Dettagli</span> |
 |---|---|
@@ -42,23 +42,23 @@ Le stesse sei colonne dello storico di HotLoop, così una query scritta per uno 
 | `string_val` | Il testo, oppure vuoto per un numero |
 | `quality` | `good`, `bad` o `uncertain` |
 
-La chiave primaria è `(device_id, tag_name, ts)`, con dispositivo e tag per primi perché un andamento chiede un tag nel tempo. Quella chiave è anche il motivo per cui inviare una lettura due volte è innocuo: è una sola riga. L'allineamento qui sotto si appoggia su questo.
+La chiave primaria è `(device_id, tag_name, ts)`. Dispositivo e tag vengono per primi, perché un trend chiede un tag nel tempo. La chiave è anche il motivo per cui inviare una lettura due volte è innocuo: è una sola riga. Il recupero qui sotto si appoggia su questo.
 
 ## Cosa succede alle letture quando una destinazione è ferma
 
-Questa è la parte che conta, quindi ecco esattamente cosa succede.
+Ecco esattamente cosa accade quando una destinazione è giù, perché questa è la parte che conta.
 
-**Il polling non la aspetta mai.** Le letture vanno a una destinazione attraverso una coda in memoria, grande quanto quella dello storico integrato (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Consegnare una lettura non blocca mai. Una coda piena scarta la lettura più vecchia per fare posto, la stessa regola dello storico integrato e per lo stesso motivo: una coda senza limite su un pod con un limite di memoria finisce in un OOM kill, e allora si perdono l'arretrato, i dati in tempo reale e il processo. Una destinazione dietro un firewall che inghiotte ogni pacchetto è provata per non trattenere nulla: né il polling, né lo storico integrato, né uno spegnimento.
+**Il polling non aspetta mai una destinazione.** Le letture vanno a una destinazione attraverso una coda in memoria, dimensionata come quella dello storico integrato (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Consegnare una lettura non blocca mai. Una coda piena scarta la lettura più vecchia per fare posto. Lo storico integrato segue la stessa regola per la stessa ragione. Una coda illimitata su un pod con limite di memoria finisce in un OOM kill: perdi l'arretrato, i dati in tempo reale e il processo. Una destinazione dietro un firewall che inghiotte ogni pacchetto è testata per non trattenere nulla. Il polling, lo storico integrato e uno spegnimento proseguono.
 
-**Si allinea quando torna.** Ciò che aspettava nella coda parte per primo. Ciò che la coda ha dovuto scartare parte dopo, dallo storico di HotLoop, che contiene già ognuna di quelle letture. Non c'è una seconda copia su disco da dimensionare o riempire, e l'allineamento funziona finché HotLoop conserva il proprio storico (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 giorni salvo modifica), non finché dura un buffer.
+**Recupera quando torna.** Ciò che aspettava nella coda parte per primo. Poi arrivano le letture che la coda ha dovuto scartare, prese dallo storico di HotLoop, che le tiene tutte. Non dimensioni alcuna seconda copia su disco e non ne riempi nessuna. Il recupero funziona finché HotLoop conserva il suo storico (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 giorni per impostazione predefinita).
 
-**Un riavvio a metà non dimentica.** Ciò che è dovuto a una destinazione è un intervallo di tempo scritto nella sua riga, non un mucchio di letture in memoria. Un arresto pulito annota esattamente ciò che è dovuto. Un crash non può, quindi nel momento in cui una destinazione va giù o inizia a scartare, HotLoop annota da dove è iniziato, con fine aperta. Il successivo avvio invia tutto da lì.
+**Un riavvio a metà non dimentica.** Ciò che è dovuto a una destinazione è un intervallo di tempo scritto nella sua riga, e non un mucchio di letture in memoria. Uno stop pulito scrive esattamente ciò che è dovuto. Un crash non può, quindi HotLoop scrive dove sono iniziati i guai, senza fine. Lo fa nel momento in cui una destinazione va giù o inizia a scartare. Il prossimo avvio invia tutto da lì.
 
-**Dice ad alta voce ciò che non può inviare.** Due cose non si possono allineare, ed entrambe vanno nel log di sistema, con quante sono e quando sono state rilevate:
+**Dice ad alta voce ciò che non può inviare.** Due cose non si possono recuperare, ed entrambe vanno nel registro di sistema, con quante e quando:
 
-- Letture più vecchie della conservazione propria di HotLoop nel momento in cui la destinazione torna. Sono perse anche per HotLoop, e il log nomina l'intervallo esatto. - Letture che il database della destinazione rifiuta del tutto: un valore che la sua colonna non può contenere, un vincolo di controllo che qualcuno ha messo sulla tabella. Il lotto viene diviso finché si trovano le letture che non accetta, così una lettura sbagliata non trattiene mai le altre, e quelle vengono contate come rifiutate. Lo si dice al massimo una volta al minuto, perché un tag che il database non può contenere viene rifiutato a ogni lettura.
+- Le letture più vecchie della retention di HotLoop quando la destinazione torna. Sono sparite anche da HotLoop, e il registro nomina l'intervallo esatto. - Le letture che il database della destinazione rifiuta del tutto. Un esempio è un valore che la sua colonna non può contenere, o un vincolo di controllo che qualcuno ha messo sulla tabella. HotLoop divide il lotto finché non trova le letture che il database non prenderà. Una sola lettura sbagliata non trattiene mai le altre, e HotLoop le conta come rifiutate. Lo dice al massimo una volta al minuto, perché un tag che il database non può contenere viene rifiutato a ogni polling.
 
-Un database che non lascia entrare HotLoop (password sbagliata, nessun permesso di inserimento, una colonna mancante nella tabella) è **non attivo**, mai «in rifiuto». Le letture aspettano e, appena qualcuno lo sistema, arrivano. Si rinuncia solo a un rifiuto che riguarda le letture stesse.
+Un database che non lascia entrare HotLoop è **giù**, e mai « in rifiuto ». Vale per una password sbagliata, per l'assenza di permesso di inserimento e per una colonna mancante nella tabella. Le letture aspettano, e nel momento in cui qualcuno lo corregge, arrivano. HotLoop rinuncia a una lettura solo quando il rifiuto riguarda la lettura stessa.
 
 Ogni passaggio finisce nel log di sistema, sotto il soggetto `historian/<id>`:
 
@@ -73,15 +73,15 @@ info     Historian target plant-pg caught up: 182211 readings taken between 2026
          2026-10-03T10:43:19Z went out from HotLoop's own history.
 ```
 
-La scheda Impostazioni mostra la stessa cosa in tempo reale: lo stato (`writing`, `catching up`, `down`, `off`), perché non è attiva, quanto è in attesa e cosa è ancora dovuto.
+La scheda Impostazioni mostra la stessa cosa in tempo reale. Mostra lo stato (`writing`, `catching up`, `down`, `off`) e perché è giù. Mostra quanto aspetta e cosa è ancora dovuto.
 
-L'allineamento resta un minuto dietro la lettura più recente che è dovuta, e aspetta che lo storico integrato sia al passo, perché una lettura ancora in quella coda non è ancora nel database. Leggere oltre la farebbe saltare per sempre.
+Il recupero attende un minuto dietro la lettura più recente che gli è dovuta. Aspetta anche che lo storico integrato tenga il passo. Una lettura ancora in quella coda non è ancora nel database. Superarla la farebbe saltare per sempre.
 
 ## Disattiva una destinazione, modificala o rimuovila
 
-Spenta, una destinazione non riceve nulla e non le è dovuto nulla per il tempo in cui resta spenta. Ciò che le era già dovuto resta dovuto. Una modifica (una nuova password, un nuovo indirizzo) la riavvia con le nuove impostazioni, e ciò che le era dovuto resta dovuto. Rimuoverla fa dimenticare ciò che le era dovuto. Ciò che contiene già resta nel suo database.
+Disattivata, una destinazione non riceve nulla e non le è dovuto nulla per il tempo in cui è spenta. Ciò che le era già dovuto resta dovuto. Una modifica (una nuova password, un nuovo indirizzo) fa ripartire la destinazione con le nuove impostazioni. Ciò che le era dovuto resta dovuto. Rimuovere una destinazione dimentica ciò che le era dovuto, e ciò che già contiene resta nel suo database.
 
-Scrive nelle destinazioni solo l'HotLoop che serve l'interfaccia. Un helper `--mcp-stdio` che gira accanto non lo fa, altrimenti tutto uscirebbe due volte.
+Solo l'HotLoop che serve l'interfaccia scrive sulle destinazioni. Un helper `--mcp-stdio` che gira accanto non lo fa, perché tutto partirebbe due volte.
 
 ## PostgreSQL e TimescaleDB
 

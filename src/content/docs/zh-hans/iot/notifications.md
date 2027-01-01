@@ -409,7 +409,7 @@ HOTLOOP_NOTIFY_SMTP_PORT=465
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | 可选。匿名中继请两者都省略 |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | 启用 SMTP 渠道时必填 |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | 启用 SMTP 渠道时必填。以逗号分隔的地址 |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | 要求中继提供 STARTTLS；参见上面的“SMTP 渠道上的 TLS”，只要提供就会自动使用 STARTTLS，与此设置无关 |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | 要求中继提供 STARTTLS；参见上面的“SMTP 邮件会自动升级到 TLS”，只要提供就会自动使用 STARTTLS，与此设置无关 |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | 在 STARTTLS 升级时或隐式 TLS 握手时跳过证书验证。按部署选择启用；绝不要默认设置 |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | 465 端口为 `true`，否则为 `false` | 从第一个字节起使用 TLS，而不是 STARTTLS；参见“隐式 TLS，465 端口”。设置它可覆盖端口判断 |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | 取值与 webhook 的相同 |

@@ -23,15 +23,15 @@ HotLoop schreibt in diese Datenbanken:
 
 ## Ein Ziel hinzufügen
 
-**Einstellungen, Historian-Ziele, Ziel hinzufügen**, oder `POST /api/historian/targets` (siehe [die HTTP-API](/de/iot/api/#historian-ziele)). Das ist nur für Administratoren, denn ein Ziel ist ein Ort, an den Werksdaten gehen, und darüber entscheidet ein Administrator. Alle, die die Einstellungen lesen dürfen, sehen die Ziele und wie es jedem geht.
+Gehen Sie zu **Einstellungen, Historian-Ziele, Ziel hinzufügen**, oder rufen Sie `POST /api/historian/targets` auf (siehe [die HTTP-API](/de/iot/api/#historian-ziele)). Nur ein Administrator kann eines hinzufügen. Ein Ziel ist ein Ort, an den Werksdaten gehen, und darüber zu entscheiden ist die Entscheidung eines Administrators. Alle, die die Einstellungen lesen können, sehen die Ziele und wie es jedem geht.
 
-Ein Ziel besteht aus einer Art, einer Adresse (`host` oder `host:port`), einer Datenbank, einer Tabelle und einem Login. Das Passwort wird mit demselben Schlüssel wie die Zugangsdaten der Geräte verschlüsselt (`HOTLOOP_SECRET_KEY_FILE`, siehe [Sicherungen und Wiederherstellung](/de/iot/backup/)) und kommt nie wieder aus der API heraus. Ohne Schlüssel wird ein Ziel mit Passwort abgelehnt: Ein Datenbank-Login im Klartext in einer Sicherung ist genau das, was dieser Schlüssel verhindern soll.
+Ein Ziel ist eine Art, eine Adresse (`host` oder `host:port`), eine Datenbank, eine Tabelle und ein Login. HotLoop versiegelt das Passwort mit demselben Schlüssel wie die Zugangsdaten der Geräte (`HOTLOOP_SECRET_KEY_FILE`, siehe [Sicherungen und Wiederherstellung](/de/iot/backup/)). Die API gibt es nie zurück. Ohne Schlüssel wird ein Ziel mit Passwort abgelehnt. Ein Datenbank-Login im Klartext in einer Sicherung ist genau das, was dieser Schlüssel verhindern soll.
 
-HotLoop legt die Tabelle an, wenn sie fehlt. Gibt es sie, stammt aber nicht von HotLoop (ihr fehlen die sechs Spalten unten), ist das Ziel nicht erreichbar und nennt die fehlenden Spalten, statt jede Messung einzeln abzulehnen.
+HotLoop legt die Tabelle an, wenn sie nicht da ist. Angenommen, die Tabelle ist da und HotLoop hat sie nicht angelegt, sodass ihr die sechs Spalten unten fehlen. Dann ist das Ziel ausgefallen und nennt die fehlenden Spalten. Das schlägt, jeden Messwert einzeln abzulehnen.
 
 ## Prüfen, was in der Tabelle des Ziels ankommt
 
-Dieselben sechs Spalten wie in der eigenen Historie von HotLoop, damit eine Abfrage, die für die eine geschrieben ist, auch die andere liest:
+Die Tabelle hat dieselben sechs Spalten wie der eigene Verlauf von HotLoop, sodass eine Abfrage, die für den einen geschrieben ist, den anderen liest:
 
 | Spalte | <span class="sr-only">Details</span> |
 |---|---|
@@ -42,23 +42,23 @@ Dieselben sechs Spalten wie in der eigenen Historie von HotLoop, damit eine Abfr
 | `string_val` | Der Text, oder leer bei einer Zahl |
 | `quality` | `good`, `bad` oder `uncertain` |
 
-Der Primärschlüssel ist `(device_id, tag_name, ts)`, Gerät und Tag zuerst, weil ein Verlauf einen Tag über die Zeit abfragt. Dieser Schlüssel ist auch der Grund, warum es harmlos ist, eine Messung zweimal zu senden: Es ist eine Zeile. Das Nachholen unten stützt sich darauf.
+Der Primärschlüssel ist `(device_id, tag_name, ts)`. Gerät und Tag stehen zuerst, weil ein Trend ein Tag über die Zeit abfragt. Der Schlüssel ist auch der Grund, warum es harmlos ist, einen Messwert zweimal zu senden: Es ist eine Zeile. Das Nachholen unten stützt sich darauf.
 
 ## Was mit den Messwerten passiert, wenn ein Ziel ausfällt
 
-Das ist der Teil, auf den es ankommt, deshalb hier genau, was passiert.
+Hier steht genau, was passiert, wenn ein Ziel ausgefallen ist, denn das ist der Teil, auf den es ankommt.
 
-**Das Abfragen wartet nie darauf.** Messungen gehen über eine Warteschlange im Speicher an ein Ziel, so groß wie die des eingebauten Historians (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Eine Messung zu übergeben blockiert nie. Eine volle Warteschlange wirft ihre älteste Messung weg, um Platz zu machen, dieselbe Regel wie beim eingebauten Historian und aus demselben Grund: Eine unbegrenzte Warteschlange auf einem Pod mit Speicherlimit endet in einem OOM-Kill, und dann sind der Rückstand, die Live-Daten und der Prozess verloren. Ein Ziel hinter einer Firewall, die jedes Paket verschluckt, ist darauf getestet, nichts aufzuhalten: nicht das Abfragen, nicht den eingebauten Historian, nicht ein Herunterfahren.
+**Das Abfragen wartet nie auf ein Ziel.** Messwerte gehen über eine Warteschlange im Speicher an ein Ziel, bemessen wie die des eingebauten Historians (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Einen Messwert zu übergeben blockiert nie. Eine volle Warteschlange wirft ihren ältesten Messwert weg, um Platz zu machen. Der eingebaute Historian folgt derselben Regel aus demselben Grund. Eine unbegrenzte Warteschlange auf einem Pod mit Speicherlimit endet in einem OOM-Kill. Sie verlieren den Rückstand, die Live-Daten und den Prozess. Ein Ziel hinter einer Firewall, die jedes Paket verschluckt, ist darauf getestet, nichts aufzuhalten. Das Abfragen, der eingebaute Historian und ein Herunterfahren laufen weiter.
 
-**Es holt nach, wenn es wieder da ist.** Was in der Warteschlange wartete, geht zuerst. Was die Warteschlange verwerfen musste, geht danach, aus der eigenen Historie von HotLoop, die jede dieser Messungen bereits enthält. Es gibt keine zweite Kopie auf der Platte, die bemessen oder gefüllt werden müsste, und das Nachholen funktioniert so lange, wie HotLoop seine Historie behält (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 Tage, sofern Sie es nicht geändert haben), nicht so lange, wie ein Puffer reicht.
+**Es holt nach, wenn es wieder da ist.** Was in der Warteschlange wartete, geht zuerst. Dann kommen die Messwerte, die die Warteschlange verwerfen musste, aus dem eigenen Verlauf von HotLoop, der jeden davon enthält. Sie bemessen keine zweite Kopie auf der Platte und füllen keine. Das Nachholen funktioniert so lange, wie HotLoop seinen Verlauf behält (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, standardmäßig 90 Tage).
 
-**Ein Neustart mittendrin vergisst nichts.** Was einem Ziel noch geschuldet wird, ist ein Zeitbereich, der in seiner Zeile steht, kein Haufen Messungen im Speicher. Ein sauberes Beenden schreibt genau auf, was geschuldet wird. Ein Absturz kann das nicht. Deshalb notiert HotLoop in dem Moment, in dem ein Ziel ausfällt oder anfängt zu verwerfen, wo es begann, mit offenem Ende. Der nächste Start sendet alles ab dort.
+**Ein Neustart mittendrin vergisst nichts.** Was einem Ziel geschuldet wird, ist ein Zeitbereich, der in seiner Zeile steht. Es ist kein Haufen Messwerte im Speicher. Ein sauberes Beenden schreibt genau auf, was geschuldet wird. Ein Absturz kann das nicht, also schreibt HotLoop auf, wo die Schwierigkeit begann, mit offenem Ende. Das tut es in dem Moment, in dem ein Ziel ausfällt oder anfängt zu verwerfen. Der nächste Start sendet alles ab dort.
 
-**Es sagt laut, was es nicht senden kann.** Zwei Dinge lassen sich nicht nachholen, und beide gehen ins Systemprotokoll, mit Anzahl und Aufnahmezeit:
+**Es sagt laut, was es nicht senden kann.** Zwei Dinge lassen sich nicht nachholen, und beide gehen ins Systemprotokoll, mit Anzahl und Zeitpunkt:
 
-- Messungen, die bei der Rückkehr des Ziels älter sind als die eigene Aufbewahrung von HotLoop. Sie sind auch aus HotLoop verschwunden, und das Protokoll nennt den genauen Bereich. - Messungen, die die Datenbank des Ziels glatt ablehnt: ein Wert, den ihre Spalte nicht halten kann, eine Check-Constraint, die jemand auf die Tabelle gelegt hat. Der Stapel wird geteilt, bis die Messungen gefunden sind, die sie nicht annimmt, sodass eine schlechte Messung nie den Rest aufhält, und diese werden als abgelehnt gezählt. Das wird höchstens einmal pro Minute gesagt, denn ein Tag, das die Datenbank nicht halten kann, wird bei jeder Abfrage abgelehnt.
+- Messwerte, die bei der Rückkehr des Ziels älter sind als die eigene Aufbewahrung von HotLoop. Sie sind auch aus HotLoop verschwunden, und das Protokoll nennt den genauen Bereich. - Messwerte, die die Datenbank des Ziels glatt ablehnt. Ein Beispiel ist ein Wert, den ihre Spalte nicht halten kann, oder eine Check-Constraint, die jemand auf die Tabelle gelegt hat. HotLoop teilt den Stapel, bis es die Messwerte findet, die die Datenbank nicht annimmt. Ein schlechter Messwert hält nie den Rest auf, und HotLoop zählt diese als abgelehnt. Es sagt das höchstens einmal pro Minute, denn ein Tag, das die Datenbank nicht halten kann, wird bei jeder Abfrage abgelehnt.
 
-Eine Datenbank, die HotLoop gar nicht hineinlässt (falsches Passwort, keine Einfügerechte, der Tabelle fehlt eine Spalte), ist **nicht erreichbar**, nie „lehnt ab“. Die Messungen warten, und sobald jemand es behebt, kommen sie an. Aufgegeben wird nur bei einer Ablehnung, die die Messungen selbst betrifft.
+Eine Datenbank, die HotLoop gar nicht hineinlässt, ist **ausgefallen** und nie „lehnt ab“. Das umfasst ein falsches Passwort, fehlende Einfügerechte und eine Tabelle, der eine Spalte fehlt. Die Messwerte warten, und in dem Moment, in dem es jemand behebt, kommen sie an. HotLoop gibt einen Messwert nur auf, wenn die Ablehnung den Messwert selbst betrifft.
 
 Jeder Schritt steht im Systemprotokoll, unter dem Betreff `historian/<id>`:
 
@@ -73,15 +73,15 @@ info     Historian target plant-pg caught up: 182211 readings taken between 2026
          2026-10-03T10:43:19Z went out from HotLoop's own history.
 ```
 
-Die Karte in den Einstellungen zeigt dasselbe live: den Zustand (`writing`, `catching up`, `down`, `off`), warum es ausgefallen ist, wie viel wartet und was noch geschuldet wird.
+Die Karte in den Einstellungen zeigt dasselbe live. Sie zeigt den Zustand (`writing`, `catching up`, `down`, `off`) und warum es ausgefallen ist. Sie zeigt, wie viel wartet und was noch geschuldet wird.
 
-Das Nachholen bleibt eine Minute hinter der neuesten geschuldeten Messung zurück und wartet darauf, dass der eingebaute Historian mitkommt, denn eine Messung, die noch in dieser Warteschlange ist, steht noch nicht in der Datenbank. Darüber hinauszulesen würde sie für immer überspringen.
+Das Nachholen bleibt eine Minute hinter dem neuesten geschuldeten Messwert zurück. Es wartet auch darauf, dass der eingebaute Historian mitkommt. Ein Messwert, der noch in dieser Warteschlange ist, steht noch nicht in der Datenbank. Darüber hinauszulesen würde ihn für immer überspringen.
 
 ## Ein Ziel abschalten, ändern oder entfernen
 
-Ausgeschaltet bekommt ein Ziel nichts und ihm wird für die Zeit des Ausschaltens nichts geschuldet. Was ihm schon geschuldet wurde, bleibt geschuldet. Eine Änderung (neues Passwort, neue Adresse) startet es mit den neuen Einstellungen neu, und was ihm geschuldet wurde, bleibt geschuldet. Beim Entfernen wird vergessen, was ihm geschuldet wurde. Was es schon enthält, bleibt in seiner Datenbank.
+Ausgeschaltet bekommt ein Ziel nichts, und ihm wird für die Zeit des Ausschaltens nichts geschuldet. Was ihm schon geschuldet wurde, bleibt geschuldet. Eine Änderung (ein neues Passwort, eine neue Adresse) startet das Ziel mit den neuen Einstellungen neu. Was ihm geschuldet wurde, bleibt geschuldet. Beim Entfernen eines Ziels wird vergessen, was ihm geschuldet wurde, und was es schon enthält, bleibt in seiner Datenbank.
 
-Nur das HotLoop, das die Oberfläche bedient, schreibt in Ziele. Ein `--mcp-stdio`-Helfer daneben tut das nicht, sonst ginge alles doppelt hinaus.
+Nur das HotLoop, das die Oberfläche bedient, schreibt in Ziele. Ein `--mcp-stdio`-Helfer, der daneben läuft, tut das nicht, denn sonst ginge alles doppelt hinaus.
 
 ## PostgreSQL und TimescaleDB
 

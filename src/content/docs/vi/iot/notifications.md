@@ -409,7 +409,7 @@ Mỗi kênh có `MinPriority` riêng. Đó là mức ưu tiên ít nghiêm trọ
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | Tùy chọn. Bỏ cả hai nếu là máy chủ chuyển tiếp ẩn danh |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Bắt buộc khi bật kênh SMTP |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Bắt buộc khi bật kênh SMTP. Các địa chỉ cách nhau bằng dấu phẩy |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Yêu cầu máy chủ chuyển tiếp cung cấp STARTTLS; xem "TLS trên kênh SMTP" ở trên, STARTTLS được dùng tự động bất cứ khi nào được cung cấp, bất kể cài đặt này |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Yêu cầu máy chủ chuyển tiếp cung cấp STARTTLS; xem "Email qua SMTP tự nâng cấp lên TLS" ở trên, STARTTLS được dùng tự động bất cứ khi nào được cung cấp, bất kể cài đặt này |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Bỏ qua kiểm tra chứng chỉ khi nâng cấp STARTTLS, hoặc khi bắt tay TLS ngầm định. Tùy chọn theo từng hệ thống; không bao giờ đặt mặc định |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` trên cổng 465, còn lại `false` | TLS từ byte đầu tiên thay vì STARTTLS; xem "TLS ngầm định, cổng 465". Đặt nó để ghi đè theo cổng |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Cùng các giá trị như của webhook |

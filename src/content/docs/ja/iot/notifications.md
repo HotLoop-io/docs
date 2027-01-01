@@ -409,7 +409,7 @@ TLS のみのリスナーを持つ実際の SMTP サーバーライブラリに�
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | 任意。匿名リレーなら両方省略します |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | SMTPチャンネルを有効にする場合は必須 |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | SMTPチャンネルを有効にする場合は必須。カンマ区切りのアドレス |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | リレーがSTARTTLSを提供することを要求します。上の「SMTPチャンネルのTLS」を参照してください。STARTTLSは、この設定に関係なく、提供されていれば自動的に使われます |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | リレーがSTARTTLSを提供することを要求します。上の「SMTP によるメールは、自動で TLS にアップグレードします」を参照してください。STARTTLSは、この設定に関係なく、提供されていれば自動的に使われます |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | STARTTLSへの切り替え時、または暗黙的TLSのハンドシェイク時の証明書検証を省略します。環境ごとの任意設定で、既定では設定しないでください |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | ポート465なら`true`、それ以外は`false` | STARTTLSではなく最初のバイトからTLS。「暗黙的TLS、ポート465」を参照してください。ポートによる判定を上書きするときに設定します |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Webhookと同じ値 |

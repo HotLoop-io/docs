@@ -409,7 +409,7 @@ HOTLOOP_NOTIFY_SMTP_PORT=465
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | اختياري. احذفهما معًا لمرحِّل مجهول |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | مطلوب عند تفعيل قناة SMTP |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | مطلوب عند تفعيل قناة SMTP. عناوين مفصولة بفواصل |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | يشترط أن يعرض المرحِّل STARTTLS؛ راجع "TLS على قناة SMTP" أعلاه، ويُستخدم STARTTLS تلقائيًا كلما عُرض بصرف النظر عن هذا الإعداد |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | يشترط أن يعرض المرحِّل STARTTLS؛ راجع "البريد عبر SMTP يرتقي إلى TLS من تلقاء نفسه" أعلاه، ويُستخدم STARTTLS تلقائيًا كلما عُرض بصرف النظر عن هذا الإعداد |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | يتخطى التحقق من الشهادة عند ترقية STARTTLS، أو عند مصافحة TLS الضمني. اختياري لكل نشر؛ لا تضبطه افتراضيًا أبدًا |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` على المنفذ 465، وإلا `false` | TLS منذ البايت الأول بدل STARTTLS؛ راجع "TLS الضمني، المنفذ 465". اضبطه لتجاوز المنفذ |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | القيم نفسها كما في webhook |

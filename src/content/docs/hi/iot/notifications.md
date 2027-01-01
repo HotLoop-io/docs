@@ -409,7 +409,7 @@ HOTLOOP_NOTIFY_SMTP_PORT=465
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | वैकल्पिक। गुमनाम रिले के लिए दोनों छोड़ दीजिए |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | SMTP चैनल चालू होने पर आवश्यक |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | SMTP चैनल चालू होने पर आवश्यक। अल्पविराम से अलग पते |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | रिले से STARTTLS देना ज़रूरी कराता है; ऊपर "SMTP चैनल पर TLS" देखिए, STARTTLS इस सेटिंग से स्वतंत्र, जब भी दिया जाए अपने आप इस्तेमाल होता है |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | रिले से STARTTLS देना ज़रूरी कराता है; ऊपर "SMTP पर ईमेल अपने आप TLS में अपग्रेड होता है" देखिए, STARTTLS इस सेटिंग से स्वतंत्र, जब भी दिया जाए अपने आप इस्तेमाल होता है |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | STARTTLS अपग्रेड पर, या निहित TLS के हैंडशेक पर, प्रमाणपत्र सत्यापन छोड़ देता है। हर डिप्लॉयमेंट के लिए वैकल्पिक; इसे डिफ़ॉल्ट रूप से कभी सेट मत कीजिए |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | पोर्ट 465 पर `true`, वरना `false` | STARTTLS की जगह पहले बाइट से TLS; "निहित TLS, पोर्ट 465" देखिए। पोर्ट को बदलने के लिए इसे सेट कीजिए |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | वही मान जो वेबहुक के हैं |

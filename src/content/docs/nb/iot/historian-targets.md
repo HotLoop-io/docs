@@ -23,15 +23,15 @@ HotLoop skriver til disse databasene:
 
 ## Legg til et mål
 
-**Innstillinger, Historian-mål, Legg til et mål**, eller `POST /api/historian/targets` (se [HTTP-API-et](/nb/iot/api/#historian-mål)). Det er bare for administratorer, fordi et mål er et sted anleggsdata havner, og å bestemme hvor er en administrators sak. Alle som kan lese innstillingene, ser målene og hvordan det går med hvert enkelt.
+Gå til **Settings, Historian targets, Add a target**, eller kall `POST /api/historian/targets` (se [HTTP API-et](/nb/iot/api/#historian-mål)). Bare en admin kan legge til ett. Et mål er et sted anleggsdata går, og å bestemme hvor, er en admins avgjørelse. Alle som kan lese innstillingene, ser målene og hvordan hvert enkelt har det.
 
-Et mål er en type, en adresse (`host` eller `host:port`), en database, en tabell og en pålogging. Passordet krypteres med den samme nøkkelen som enhetenes legitimasjon (`HOTLOOP_SECRET_KEY_FILE`, se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/)) og kommer aldri ut av API-et igjen. Uten nøkkel avvises et mål med passord: en databasepålogging i klartekst i en sikkerhetskopi er nøyaktig det nøkkelen finnes for å hindre.
+Et mål er en type, en adresse (`host` eller `host:port`), en database, en tabell og en innlogging. HotLoop forsegler passordet med samme nøkkel som enhetslegitimasjon (`HOTLOOP_SECRET_KEY_FILE`, se [Backups and restore](/nb/iot/backup/)). API-et returnerer det aldri. Uten nøkkel avvises et mål med passord. En databaseinnlogging i klartekst i en sikkerhetskopi er nøyaktig det den nøkkelen finnes for å hindre.
 
-HotLoop lager tabellen hvis den ikke finnes. Hvis den finnes, men ikke er en HotLoop har laget (den har ikke de seks kolonnene nedenfor), er målet nede og sier hvilke kolonner som mangler, i stedet for at hver måling avvises én etter én.
+HotLoop lager tabellen hvis den ikke finnes. Anta at tabellen finnes og HotLoop ikke lagde den, så den mangler de seks kolonnene nedenfor. Målet er da nede og sier hvilke kolonner som mangler. Det slår å avvise hver måling én etter én.
 
 ## Sjekk hva som havner i tabellen til målet
 
-De samme seks kolonnene som HotLoops egen historikk har, slik at et søk skrevet for den ene leser den andre:
+Tabellen har de samme seks kolonnene HotLoops egen historikk har, så en spørring skrevet for den ene leser den andre:
 
 | Kolonne | <span class="sr-only">Detaljer</span> |
 |---|---|
@@ -42,23 +42,23 @@ De samme seks kolonnene som HotLoops egen historikk har, slik at et søk skrevet
 | `string_val` | Teksten, eller tomt for et tall |
 | `quality` | `good`, `bad` eller `uncertain` |
 
-Primærnøkkelen er `(device_id, tag_name, ts)`, enhet og tag først fordi en trend ber om én tag over tid. Den nøkkelen er også grunnen til at det er ufarlig å sende en måling to ganger: det blir én rad. Innhentingen nedenfor bygger på det.
+Primærnøkkelen er `(device_id, tag_name, ts)`. Enhet og tag kommer først, fordi en trend spør om én tag over tid. Nøkkelen er også grunnen til at det er harmløst å sende en måling to ganger: det er én rad. Innhentingen nedenfor bygger på det.
 
 ## Hva som skjer med målingene når et mål er nede
 
-Dette er delen som teller, så her er nøyaktig hva som skjer.
+Her er nøyaktig hva som skjer når et mål er nede, fordi dette er delen som betyr noe.
 
-**Pollingen venter aldri på det.** Målinger går til et mål gjennom en kø i minnet, like stor som den innebygde historianens (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Å levere fra seg en måling blokkerer aldri. En full kø kaster sin eldste måling for å lage plass, den samme regelen som den innebygde historianen følger, og av samme grunn: en ubegrenset kø på en pod med minnegrense ender i en OOM-kill, og da har du mistet etterslepet, live-dataene og prosessen. Et mål bak en brannmur som sluker hver pakke er testet til ikke å holde noe tilbake: ikke pollingen, ikke den innebygde historianen, ikke en nedstenging.
+**Pollingen venter aldri på et mål.** Målinger går til et mål gjennom en kø i minnet, dimensjonert som den innebygde historians (`HOTLOOP_HISTORIAN_QUEUE_SIZE`). Å levere fra seg en måling blokkerer aldri. En full kø dropper sin eldste måling for å gjøre plass. Den innebygde historian følger samme regel av samme grunn. En ubegrenset kø på en pod med minnegrense er en OOM-kill. Du mister bakloggen, de levende dataene og prosessen. Et mål bak en brannmur som sluker hver pakke, er testet til å ikke holde opp noe. Pollingen, den innebygde historian og en nedstengning fortsetter alle.
 
-**Det tar igjen når det er tilbake.** Det som ventet i køen, går først. Det køen måtte kaste, går deretter, fra HotLoops egen historikk, som allerede har hver eneste av de målingene. Det finnes ingen andre kopi på disk å dimensjonere eller fylle, og innhentingen virker så lenge HotLoop beholder historikken sin (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 dager hvis du ikke har endret det), ikke så lenge en buffer varer.
+**Det tar igjen når det er tilbake.** Det som ventet i køen, går først. Så kommer målingene køen måtte droppe, hentet fra HotLoops egen historikk, som har hver eneste. Du dimensjonerer ingen andre kopi på disk og fyller ingen. Innhentingen virker så lenge HotLoop beholder historikken sin (`HOTLOOP_HISTORIAN_RETENTION_DAYS`, 90 dager som standard).
 
-**En omstart midt i glemmer ingenting.** Det et mål skylder, er et tidsrom skrevet i raden dets, ikke en haug med målinger i minnet. En ren stopp skriver ned nøyaktig hva som er skyldt. Et krasj kan ikke det, så i det øyeblikket et mål går ned eller begynner å kaste, skriver HotLoop ned hvor det begynte, åpent i enden. Neste oppstart sender alt herfra.
+**En omstart midt i glemmer ikke.** Det et mål skylder, er et tidsrom skrevet i raden dets. Det er ikke en haug med målinger i minnet. En ren stopp skriver ned nøyaktig hva som er skyldt. Et krasj kan ikke det, så HotLoop skriver ned hvor problemet startet, uten slutt. Den gjør det i det øyeblikket et mål går ned eller begynner å droppe. Neste oppstart sender alt fra der.
 
-**Det sier høyt hva det ikke kan sende.** To ting kan ikke tas igjen, og begge havner i systemloggen, med hvor mange og når de ble tatt:
+**Det sier høyt hva det ikke kan sende.** To ting kan ikke tas igjen, og begge havner i systemloggen, med hvor mange og når:
 
-- Målinger som er eldre enn HotLoops egen oppbevaringstid når målet er tilbake. De er borte fra HotLoop også, og loggen navngir det nøyaktige området. - Målinger målets database rett og slett avviser: en verdi kolonnen ikke kan holde, en sjekkbegrensning noen la på tabellen. Batchen deles til målingene den ikke tar, er funnet, så én dårlig måling aldri holder opp resten, og de telles som avvist. Det sies høyst én gang i minuttet, fordi en tag databasen ikke kan holde, avvises ved hver polling.
+- Målinger som er eldre enn HotLoops egen oppbevaringstid når målet er tilbake. De er borte fra HotLoop også, og loggen navngir det nøyaktige området. - Målinger målets database rett og slett avviser. Et eksempel er en verdi kolonnen ikke kan holde, eller en sjekkbegrensning noen la på tabellen. HotLoop deler batchen til den finner målingene databasen ikke tar. Én dårlig måling holder aldri opp resten, og HotLoop teller de som avvist. Den sier det høyst én gang i minuttet, fordi en tag databasen ikke kan holde, avvises ved hver polling.
 
-En database som ikke slipper HotLoop inn i det hele tatt (feil passord, ingen rett til å sette inn, tabellen mangler en kolonne) er **nede**, aldri «avviser». Målingene venter, og i det øyeblikket noen fikser det, havner de. Det er bare en avvisning som gjelder selve målingene, som noen gang gis opp.
+En database som ikke slipper HotLoop inn i det hele tatt, er **nede**, aldri «avviser». Det dekker et feil passord, ingen rett til å sette inn og en tabell som mangler en kolonne. Målingene venter, og i det øyeblikket noen retter det, lander de. HotLoop gir opp en måling bare når avvisningen gjelder selve målingen.
 
 Hvert trinn havner i systemloggen, under emnet `historian/<id>`:
 
@@ -73,15 +73,15 @@ info     Historian target plant-pg caught up: 182211 readings taken between 2026
          2026-10-03T10:43:19Z went out from HotLoop's own history.
 ```
 
-Innstillingskortet viser det samme live: tilstanden (`writing`, `catching up`, `down`, `off`), hvorfor det er nede, hvor mye som venter og hva som fortsatt er skyldt.
+Settings-kortet viser det samme live. Det viser tilstanden (`writing`, `catching up`, `down`, `off`) og hvorfor det er nede. Det viser hvor mye som venter og hva som fortsatt er skyldt.
 
-Innhentingen holder seg et minutt bak den nyeste målingen som er skyldt, og venter på at den innebygde historianen henger med, fordi en måling som fortsatt står i den køen, ikke er i databasen ennå. Å lese forbi den ville hoppet over den for godt.
+Innhentingen venter ett minutt bak den nyeste målingen den skylder. Den venter også på at den innebygde historian skal henge med. En måling som fortsatt står i den køen, er ikke i databasen ennå. Å lese forbi den ville hoppet over den for godt.
 
-## Slå av et mål, endre det eller fjern det
+## Slå et mål av, endre det eller fjern det
 
-Slått av får et mål ingenting og skylder ingenting for tiden det er av. Det det allerede var skyldt, forblir skyldt. En endring (nytt passord, ny adresse) starter det på nytt med de nye innstillingene, og det det var skyldt, forblir skyldt. Å fjerne et mål glemmer det det var skyldt. Det det allerede har, blir værende i databasen dets.
+Slått av får et mål ingenting og skylder ingenting for tiden det er av. Det det allerede skyldte, forblir skyldt. En endring (et nytt passord, en ny adresse) starter målet på nytt med de nye innstillingene. Det det skyldte, er fortsatt skyldt. Å fjerne et mål glemmer hva det skyldte, og det det allerede holder, blir i databasen sin.
 
-Bare HotLoop-en som serverer grensesnittet, skriver til mål. En `--mcp-stdio`-hjelper ved siden av gjør det ikke, ellers ville alt gått ut to ganger.
+Bare HotLoop-en som serverer grensesnittet, skriver til mål. En `--mcp-stdio`-hjelper som kjører ved siden av, gjør det ikke, fordi alt ville gått ut to ganger.
 
 ## PostgreSQL og TimescaleDB
 

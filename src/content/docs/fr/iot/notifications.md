@@ -409,7 +409,7 @@ Chaque canal a son propre `MinPriority`. C'est la priorité la moins sévère po
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | Facultatif. Omettez les deux pour un relais anonyme |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Obligatoire quand le canal SMTP est activé |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Obligatoire quand le canal SMTP est activé. Adresses séparées par des virgules |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Exiger que le relais offre STARTTLS ; voir « TLS sur le canal SMTP » plus haut, STARTTLS est utilisé automatiquement dès qu'il est offert, quel que soit ce réglage |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Exiger que le relais offre STARTTLS ; voir «L'e-mail par SMTP passe en TLS tout seul» plus haut, STARTTLS est utilisé automatiquement dès qu'il est offert, quel que soit ce réglage |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Saute la vérification du certificat lors de la montée en STARTTLS, ou lors de la négociation du TLS implicite. Choix propre à chaque déploiement ; ne l'activez jamais par défaut |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` sur le port 465, sinon `false` | TLS dès le premier octet au lieu de STARTTLS ; voir « TLS implicite, port 465 ». Définissez-le pour passer outre le port |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Mêmes valeurs que celles du webhook |

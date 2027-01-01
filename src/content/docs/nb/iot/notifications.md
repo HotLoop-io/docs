@@ -409,7 +409,7 @@ Hver kanal har sin egen `MinPriority`. Det er den minst alvorlige prioriteten ka
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | Valgfritt. Utelat begge for et anonymt relé |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Påkrevd når SMTP-kanalen er aktivert |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Påkrevd når SMTP-kanalen er aktivert. Adresser adskilt med komma |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Krev at reléet tilbyr STARTTLS; se "TLS på SMTP-kanalen" over, STARTTLS brukes automatisk når det tilbys, uansett denne innstillingen |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Krev at reléet tilbyr STARTTLS; se "E-post over SMTP oppgraderer til TLS av seg selv" over, STARTTLS brukes automatisk når det tilbys, uansett denne innstillingen |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Hopp over sertifikatkontrollen ved STARTTLS-oppgraderingen, eller i håndtrykket for implisitt TLS. Valg per anlegg; sett aldri denne som standard |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` på port 465, ellers `false` | TLS fra første byte i stedet for STARTTLS; se "Implisitt TLS, port 465". Sett den for å overstyre porten |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | De samme verdiene som for webhooken |

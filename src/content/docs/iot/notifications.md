@@ -424,7 +424,7 @@ Each channel has its own `MinPriority`. It is the least severe priority the chan
 | `HOTLOOP_NOTIFY_SMTP_USERNAME` / `_PASSWORD` | n/a | Optional. Omit both for an anonymous relay |
 | `HOTLOOP_NOTIFY_SMTP_FROM` | n/a | Required when the SMTP channel is enabled |
 | `HOTLOOP_NOTIFY_SMTP_TO` | n/a | Required when the SMTP channel is enabled. Comma-separated addresses |
-| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Require the relay to offer STARTTLS; see "TLS on the SMTP channel" above, STARTTLS is used automatically whenever offered regardless of this setting |
+| `HOTLOOP_NOTIFY_SMTP_TLS` | `false` | Require the relay to offer STARTTLS; see "Email over SMTP upgrades to TLS on its own" above, STARTTLS is used automatically whenever offered regardless of this setting |
 | `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` | `false` | Skip certificate verification on the STARTTLS upgrade, or on the handshake of implicit TLS. Per-deployment opt-in; never set this by default |
 | `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` | `true` on port 465, otherwise `false` | TLS from the first byte instead of STARTTLS; see "Implicit TLS, port 465". Set it to override the port |
 | `HOTLOOP_NOTIFY_SMTP_MIN_PRIORITY` | `high` | Same values as the webhook's |
