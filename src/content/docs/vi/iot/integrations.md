@@ -3,9 +3,9 @@ title: "Tích hợp có hướng dẫn"
 description: "Trỏ HotLoop tới thiết bị bạn biết địa chỉ, xem thực tế trên đó có gì và giữ lại các điểm cần. Hỗ trợ SNMP, BACnet/IP, OPC UA, chỉ đọc."
 ---
 
-Tích hợp là cách để trỏ HotLoop tới một loại thiết bị mà bạn biết địa chỉ, trả lời vài câu hỏi, xem thực tế trên đó có gì và giữ lại các điểm bạn muốn. Nó tạo ra thiết bị và các tag của thiết bị. Thực thể được tạo từ các tag như với mọi tag khác, nên các điểm mới sẽ có trong API thực thể, trong tự động hóa và trên màn hình Glass sau một phút.
+Bạn biết địa chỉ của một thiết bị và muốn các số đọc của nó trên màn hình Glass chiều nay. Một tích hợp đưa bạn tới đó. Bạn trỏ HotLoop tới thiết bị, trả lời vài câu hỏi và xem trên nó có gì. Rồi bạn giữ những điểm muốn, và tích hợp tạo thiết bị cùng các tag của nó. Thực thể theo sau từ các tag như với mọi tag. Các điểm mới có trên API thực thể, trong tự động hóa và trên màn hình Glass một phút sau.
 
-Có ba cách để một thiết bị vào HotLoop, và chúng được thiết kế để dùng song song:
+Có ba cách để một thiết bị vào HotLoop, và chúng được thiết kế để đứng cạnh nhau:
 
 | <span class="sr-only">Chi tiết</span> | Ai bắt đầu | Cần gì |
 |---|---|---|
@@ -13,9 +13,9 @@ Có ba cách để một thiết bị vào HotLoop, và chúng được thiết 
 | [Phát hiện mạng](/vi/iot/network-discovery/) | Mạng, bằng cách được lắng nghe | Không cần gì từ thiết bị; nó cho bạn biết đã nghe thấy gì và HotLoop có thể giao tiếp với thiết bị như thế nào |
 | **Tích hợp** (trang này) | Bạn, với một địa chỉ | Một thiết bị trả lời theo giao thức của chính nó |
 
-Một tích hợp không bao giờ ghi vào thiết bị trong lúc thiết lập, và không có gì nó tạo ra được kích hoạt. Một điểm được tìm thấy là điểm chưa ai quyết định có thể ra lệnh, nên mọi tag mà một lần thiết lập tạo ra đều chỉ đọc cho đến khi ai đó kích hoạt nó, từng cái một, trong trình chỉnh sửa tag, giống như tag từ bất kỳ nguồn nào khác. Khi một người đã kích hoạt một tag, nó được ghi qua Safe writes như mọi tag.
+Tích hợp không bao giờ ghi vào thiết bị trong lúc thiết lập. Không gì nó tạo ra được kích hoạt. Điểm được tìm thấy là điểm mà chưa ai quyết định có thể ra lệnh. Vì vậy mọi tag mà một lần thiết lập tạo ra đều chỉ đọc cho đến khi có người kích hoạt. Bạn kích hoạt từng tag một trong trình soạn tag, như với tag từ bất kỳ nguồn nào. Khi một người đã kích hoạt một tag, nó được ghi qua Safe writes như mọi tag.
 
-## Có những gì
+## Bốn tích hợp đi kèm, mỗi cái đã được chứng minh với một máy chủ thật
 
 | Tích hợp | Giao thức | Đã kiểm chứng với |
 |---|---|---|
@@ -26,80 +26,132 @@ Một tích hợp không bao giờ ghi vào thiết bị trong lúc thiết lậ
 
 Sẽ có thêm tích hợp trên khung này khi chúng được chứng minh với một máy chủ thật.
 
-## Chiều ngược lại
+## Gửi số đọc của HotLoop ra ngoài thay vì đưa thiết bị vào
 
-Một tích hợp đưa một thiết bị vào. Để gửi các giá trị đọc và sự kiện của HotLoop ra một broker Kafka, xem [luồng sự kiện của API Kafka](/vi/iot/historian-targets/#kafka-api-luồng-sự-kiện) trong các đích của bộ lưu lịch sử: Apache Kafka và Redpanda, TLS, SASL, chứng chỉ máy khách, Kerberos và OAuth, kèm schema registry nếu bạn chạy một cái, các giá trị đọc trên một chủ đề và nhật ký hệ thống trên một chủ đề khác. Để gửi chúng dưới dạng OPC UA PubSub (UADP qua UDP), hoặc đọc của một nhà phát hành, xem [OPC UA PubSub](/vi/iot/protocols/#opc-ua-pubsub-uadp): đọc một cái là một thiết bị với giao thức `opcua-pubsub`, không có luồng thiết lập, vì một datagram mang vị trí trường chứ không mang tên.
+Tích hợp đưa một thiết bị vào. Để gửi số đọc và sự kiện của HotLoop ra một broker Kafka, xem [luồng sự kiện API Kafka](/vi/iot/historian-targets/#kafka-api-luồng-sự-kiện) trong các đích historian. Nó phủ Apache Kafka và Redpanda với TLS, SASL, chứng chỉ client, Kerberos và OAuth. Nó thêm schema registry nếu bạn chạy một cái, với số đọc ở một topic và nhật ký hệ thống ở topic khác.
+
+Để gửi chúng dưới dạng OPC UA PubSub (UADP qua UDP), hoặc đọc của một bên xuất bản, xem [OPC UA PubSub](/vi/iot/protocols/#opc-ua-pubsub-uadp). Đọc một cái là một thiết bị với giao thức `opcua-pubsub`. Nó không có luồng thiết lập, vì datagram mang vị trí trường chứ không có tên.
 
 ## SNMP
 
-Dành cho switch, UPS, PDU, đồng hồ đo điện hoặc bất cứ thứ gì chạy agent SNMP. Các câu hỏi phụ thuộc vào phiên bản: v2c hỏi một community, v3 hỏi một người dùng và chỉ những cụm mật khẩu mà mức bảo mật của nó cần. Không có community mặc định.
+Dùng nó cho switch, UPS, PDU, đồng hồ đo điện, hoặc bất cứ thứ gì chạy một agent SNMP. Các câu hỏi theo phiên bản, và không có community mặc định:
 
-Bộ thăm dò duyệt nhóm system, các bảng giao diện, tài nguyên máy chủ, bảng tải và đầu ra extend của một agent SNMP, tức các đối tượng mà HotLoop có thể đặt tên, và hiển thị từng đối tượng cùng giá trị mà agent cho biết nó đang giữ lúc này. Nó **gợi ý** những điểm mà người trỏ tới một thiết bị mới thường muốn: tên, vị trí và thời gian hoạt động của thiết bị (tính bằng giây, không phải phần trăm giây của agent), trạng thái vận hành và số lỗi của từng giao diện, các bộ đếm byte (loại 64 bit nếu agent có), các giá trị tải trung bình và mọi hàng extend. Trong phần ghi chú, nó cho biết có bao nhiêu điểm gợi ý là bộ đếm, vì bộ đếm trên biểu đồ cần một tốc độ.
+* Phiên bản 2c hỏi một community.
+* Phiên bản 3 hỏi một người dùng và chỉ những passphrase mà mức bảo mật của nó cần.
 
-Mọi thứ khác mà agent có vẫn đọc được: hãy thiết lập thủ công thành một tag có địa chỉ là OID. Xem [trình điều khiển SNMP](/vi/iot/protocols/#snmp) để biết một tag trở thành gì, một đối tượng bị thiếu sẽ ra sao và vì sao community v2c sai trông giống thiết bị đã chết.
+Probe duyệt nhóm system, các bảng giao diện, tài nguyên host, bảng tải và các đầu ra extend của agent SNMP. Đó là các đối tượng HotLoop đặt tên được. Probe hiển thị từng cái với những gì agent nói nó đang giữ ngay bây giờ. Nó **gợi ý** những cái mà người trỏ vào thiết bị mới muốn:
 
-Thiết lập chỉ đọc. Một tag bạn kích hoạt được ghi bằng SNMP SET, qua Safe writes: xem [driver SNMP](/vi/iot/protocols/#snmp).
+* Tên, vị trí và thời gian hoạt động của thiết bị, hiển thị bằng giây chứ không phải phần trăm giây của agent.
+* Trạng thái hoạt động và số lỗi của mỗi giao diện.
+* Bộ đếm byte của mỗi giao diện, loại 64 bit nếu agent có.
+* Các trung bình tải.
+* Bất kỳ dòng extend nào.
+
+Ghi chú của probe nói có bao nhiêu điểm được gợi ý là bộ đếm, vì bộ đếm trên biểu đồ cần một tốc độ.
+
+Mọi thứ khác agent có vẫn đọc được. Hãy thiết lập bằng tay dưới dạng tag có địa chỉ là OID. [Trình điều khiển SNMP](/vi/iot/protocols/#snmp) nói tag trở thành gì và đối tượng thiếu thì sao. Nó cũng nói vì sao community v2c sai trông như thiết bị chết.
+
+Thiết lập chỉ đọc. Tag bạn kích hoạt được ghi bằng SNMP SET, qua Safe writes: xem [trình điều khiển SNMP](/vi/iot/protocols/#snmp).
 
 ## BACnet/IP
 
-Dành cho bộ điều khiển tự động hóa tòa nhà, đồng hồ đo, bộ điều nhiệt: bất cứ thứ gì trên mạng IP nói BACnet. Các câu hỏi là địa chỉ của thiết bị, instance của thiết bị nếu bạn biết (và khi đó HotLoop từ chối nếu một thiết bị khác trả lời tại địa chỉ đó) và gửi từ card mạng nào nếu máy có hai card.
+Dùng nó cho bộ điều khiển tự động hóa tòa nhà, đồng hồ đo, bộ điều nhiệt, hoặc bất cứ thứ gì trên mạng IP nói BACnet. Các câu hỏi là:
 
-Bộ thăm dò hỏi thiết bị nó là gì, đọc danh sách đối tượng và đọc mọi đối tượng analog, binary và multi-state mà nó tìm thấy (cùng các giá trị integer, large analog, accumulator và character string): tên, mô tả, đơn vị, giá trị hiện tại và cờ trạng thái. Nó hiển thị từng đối tượng cùng giá trị vừa đọc và gợi ý một trăm đối tượng đầu tiên. Đơn vị đến dưới dạng nhãn và, nếu chúng chỉ một loại, kèm lớp thiết bị, nên một đầu vào `degrees-celsius` là nhiệt độ `°C`.
+* Địa chỉ của thiết bị.
+* Device instance, nếu bạn biết. Khi đó HotLoop từ chối thiết bị khác trả lời ở địa chỉ đó.
+* Gửi từ card mạng nào, nếu máy có hai.
 
-Trong phần ghi chú, nó cho biết có bao nhiêu đối tượng báo lỗi (chúng đọc ở trạng thái xấu cho đến khi thiết bị xóa lỗi) và bao nhiêu đối tượng đang ngừng hoạt động (chúng đọc ở trạng thái không chắc chắn, vì giá trị là giá trị đã được ghi vào). Mô tả của đối tượng multi-state liệt kê các trạng thái của nó, và mẫu của nó hiển thị trạng thái cùng với con số.
+Probe hỏi thiết bị nó là ai và đọc danh sách đối tượng của nó. Sau đó nó đọc:
 
-Thiết lập chỉ đọc. Một tag bạn kích hoạt được ghi bằng WriteProperty, qua Safe writes, với mức ưu tiên mà địa chỉ của nó nêu. HotLoop không với tới thiết bị sau một router BACnet: xem [driver BACnet/IP](/vi/iot/protocols/#bacnetip) để biết điều gì được hỗ trợ và điều gì không.
+* Mọi đối tượng analog, binary và multi-state nó tìm thấy.
+* Các giá trị integer, large analog, accumulator và character string.
+
+Với mỗi cái nó đọc tên, mô tả, đơn vị, giá trị hiện tại và các cờ trạng thái. Nó hiển thị từng cái với những gì vừa đọc, và gợi ý một trăm cái đầu. Đơn vị chuyển sang dưới dạng nhãn và, nếu chúng mang nghĩa đó, một loại thiết bị. Vì vậy đầu vào `degrees-celsius` là nhiệt độ `°C`.
+
+Ghi chú của probe nói có bao nhiêu đối tượng báo lỗi và bao nhiêu đối tượng ngừng dịch vụ. Đối tượng có lỗi đọc là xấu cho đến khi thiết bị xóa lỗi. Đối tượng ngừng dịch vụ đọc là không chắc, vì giá trị của nó là cái được ghi vào nó. Mô tả của đối tượng multi-state liệt kê các trạng thái của nó, và mẫu của nó hiển thị cả trạng thái lẫn con số.
+
+Thiết lập chỉ đọc. Tag bạn kích hoạt được ghi bằng WriteProperty, qua Safe writes, ở mức ưu tiên mà địa chỉ của nó nêu. HotLoop không với tới thiết bị sau router BACnet. Xem [trình điều khiển BACnet/IP](/vi/iot/protocols/#bacnetip) để biết cái gì được phủ và cái gì không.
 
 ## CODESYS
 
-Dành cho PLC chạy runtime CODESYS Control. Các câu hỏi là những câu của OPC UA (địa chỉ, bảo mật, tên người dùng và mật khẩu nếu quản lý người dùng của PLC được bật) và, chỉ khi bạn cần, phần ứng dụng cần liệt kê, tên PLC và ứng dụng, và số phần tử của một mảng cần liệt kê.
+Dùng nó cho PLC chạy runtime CODESYS Control. Các câu hỏi là của OPC UA. Đó là địa chỉ, bảo mật, và tên người dùng cùng mật khẩu nếu quản lý người dùng của PLC đang bật. Ba câu nữa là tùy chọn:
 
-Bộ thăm dò kết nối với máy chủ OPC UA của runtime, tìm PLC và ứng dụng của nó, rồi liệt kê các biến mà ứng dụng xuất ra (Symbol Configuration của nó) theo tên lập trình viên đã viết, cùng kiểu của chúng và việc mỗi biến có ghi được hay không. Nó gợi ý các biến của chính ứng dụng, không phải các phần tử của bộ đệm, và cho biết trong ghi chú đã liệt kê một phần bao nhiêu mảng. Với PLC không xuất gì, nó chỉ cách xuất một thứ.
+* Phần của ứng dụng cần liệt kê.
+* Tên PLC và ứng dụng.
+* Liệt kê bao nhiêu phần tử của một mảng.
 
-Thiết bị CODESYS được đọc mỗi giây một lần, đó là tần suất trình điều khiển yêu cầu máy chủ OPC UA của runtime theo dõi từng biến, nên màn hình chỉ chậm hơn PLC khoảng một giây và không hơn. Mặc định của chính runtime là năm giây, vốn chậm đối với màn hình: bơm khởi động và trang báo năm giây sau. Hãy đổi chu kỳ thăm dò của thiết bị, hoặc `samplingIntervalMs` của nó, để yêu cầu nhiều hơn; mức sàn áp dụng cho mọi thiết bị và OperationLimits của máy chủ vẫn được áp dụng.
+Probe kết nối tới máy chủ OPC UA của runtime và tìm PLC cùng ứng dụng của nó. Nó liệt kê các biến mà ứng dụng xuất ra (Symbol Configuration của nó) theo tên mà lập trình viên đã viết. Mỗi biến đi kèm kiểu và việc có ghi được không. Nó gợi ý các biến của riêng ứng dụng chứ không phải các phần tử của buffer. Ghi chú của nó nói có bao nhiêu mảng được liệt kê một phần. PLC không xuất gì được hướng dẫn cách xuất.
 
-Thiết lập với `"dashboard": true` trong yêu cầu thì các điểm bạn giữ lại còn có thêm một màn hình Glass mang tên thiết bị: một tiêu đề, xu hướng của các con số thay đổi, các cảnh báo của thiết bị và một thẻ giá trị cho từng điểm dưới tiêu đề của danh sách biến. Đó là màn hình đầu tiên được tạo từ chương trình đúng như hiện có, và được chỉnh sửa như mọi màn hình Glass. Không có gì trên đó ra lệnh bất cứ điều gì, và mọi tag vẫn chỉ đọc cho đến khi được kích hoạt.
+Thiết bị CODESYS được đọc mỗi giây một lần. Đó là tần suất trình điều khiển yêu cầu máy chủ OPC UA của runtime xem từng biến. Vì vậy màn hình chậm hơn PLC khoảng một giây và không hơn. Mặc định của chính runtime là năm giây, và thế là chậm cho một màn hình. Máy bơm khởi động và trang báo điều đó năm giây sau. Hãy đổi chu kỳ polling của thiết bị, hoặc `samplingIntervalMs` của nó, để yêu cầu nhiều hơn. Mức sàn mà mọi thiết bị bị giữ theo và OperationLimits của máy chủ vẫn áp dụng.
 
-PLC có runtime khởi động lại hoặc có chương trình mới được tải xuống sẽ tự được kết nối lại: xem [trình điều khiển CODESYS](/vi/iot/protocols/#codesys).
+Thêm `"dashboard": true` vào yêu cầu thiết lập, và các điểm bạn giữ cũng nhận một màn hình Glass. Nó được đặt tên theo thiết bị và có:
 
-## Quy trình
+* Một tiêu đề.
+* Xu hướng của các số đang chuyển động.
+* Các báo động của thiết bị.
+* Một thẻ giá trị cho mỗi điểm, dưới tiêu đề cho danh sách biến của nó. Đó là màn hình đầu tiên dựng từ chương trình như hiện có, và được sửa như mọi màn hình Glass. Không gì trên nó ra lệnh, và mọi tag vẫn chỉ đọc cho đến khi được kích hoạt.
 
-Ba lệnh gọi, theo thứ tự, và hai lệnh đầu không lưu gì.
+PLC có runtime khởi động lại hay chương trình mới tải xuống sẽ được nhận lại tự động. Xem [trình điều khiển CODESYS](/vi/iot/protocols/#codesys).
 
-1. **Hỏi.** `GET /api/integrations` liệt kê mọi tích hợp và các câu hỏi của chúng. Mỗi câu hỏi có một loại (`text`, `number`, `bool`, `choice` hoặc `secret`), một giá trị mặc định, bắt buộc hay không và, khi chỉ có ý nghĩa sau một câu trả lời khác, `showWhen`. Màn hình được vẽ từ đó và không gì khác, vì vậy một tích hợp mới không cần màn hình mới.
-2. **Xem.** `POST /api/integrations/{id}/probe` nhận các câu trả lời, kiểm tra chúng, kết nối tới thiết bị thật bằng trình điều khiển riêng của tích hợp và báo cáo nó là gì và có gì: một tên gợi ý, những gì nó nói về chính mình, các ghi chú đáng đọc và mọi điểm tìm thấy dưới dạng bản ghi có hình dạng của tag với `sample` của giá trị đã đọc, để bạn so sánh với con số trên màn hình của chính máy.
-3. **Giữ.** `POST /api/integrations/{id}/setup` nhận cùng các câu trả lời và tên của các điểm cần giữ (không nêu tên nào thì giữ những điểm được đánh dấu `suggested`), tạo thiết bị và các tag của nó rồi tải lại runtime. Thiết bị được bật và đang được thăm dò. Tích hợp có thể bố trí màn hình Glass đầu tiên (CODESYS) sẽ làm vậy khi yêu cầu có `"dashboard": true`, và trả về id của màn hình Glass.
+## Ba lệnh gọi đưa bạn từ một địa chỉ tới một thiết bị có tag
 
-Bước thiết lập xem lại thiết bị thay vì tin vào bộ thăm dò. Điều mà một client nghĩ nó đã tìm thấy một phút trước là một lời khẳng định, và các điểm được kiểm tra với thiết bị đúng như lúc thiết bị được tạo. Một tên không có trên thiết bị là lỗi `400`, không phải một điểm bị bỏ qua, vì có người đã yêu cầu nó theo tên.
+Hai lệnh gọi đầu không lưu gì.
 
-Một lần thiết lập thất bại giữa chừng (thiết bị đã lưu, các tag thì chưa) sẽ xóa thiết bị vừa tạo. Thiết bị đã tồn tại bị từ chối với lỗi `400` thay vì bị ghi đè: để thêm điểm vào thiết bị bạn đã có, hãy dùng Browse và Import của nó.
+1. **Hỏi.** `GET /api/integrations` liệt kê mọi tích hợp và câu hỏi của chúng. Mỗi câu hỏi có một loại (`text`, `number`, `bool`, `choice` hoặc `secret`), một mặc định, và có bắt buộc hay không. Khi nó chỉ quan trọng sau một câu trả lời khác, nó có `showWhen`. Màn hình được vẽ từ đó và không gì khác, vì vậy tích hợp mới không cần màn hình mới.
+2. **Xem.** `POST /api/integrations/{id}/probe` nhận các câu trả lời và kiểm tra chúng. Nó kết nối tới thiết bị thật bằng trình điều khiển riêng của tích hợp và báo nó là gì và nó có gì. Báo cáo chứa một tên gợi ý, những gì thiết bị nói về chính nó, và các ghi chú đáng đọc. Nó cũng chứa mọi điểm tìm thấy dưới dạng bản ghi kiểu tag với một `sample` của những gì nó đọc. Bạn có thể so sánh nó với con số trên màn hình của chính máy.
+3. **Giữ.** `POST /api/integrations/{id}/setup` nhận các câu trả lời đó và tên các điểm cần giữ.
+   * Không nêu tên nào thì giữ những cái được đánh dấu `suggested`.
+   * Nó tạo thiết bị và các tag của nó rồi nạp lại runtime, nên thiết bị được bật và đang polling.
+   * Tích hợp có thể bày ra một màn hình Glass đầu tiên (CODESYS) làm điều đó khi yêu cầu có `"dashboard": true`. Khi đó nó trả lời bằng id của màn hình Glass.
+
+Thiết lập nhìn lại thiết bị thay vì tin vào probe. Ý niệm của client về những gì nó tìm thấy một phút trước chỉ là một lời khẳng định. Các điểm được kiểm tra với thiết bị đúng như lúc thiết bị được tạo. Tên không có trên đó là `400`, không phải điểm bị bỏ qua, vì ai đó đã yêu cầu nó theo tên.
+
+Thiết lập thất bại giữa chừng, khi thiết bị đã lưu mà tag thì chưa, sẽ gỡ thiết bị nó vừa tạo. Thiết bị đã tồn tại bị từ chối với `400` và không bao giờ bị ghi đè. Để thêm điểm vào thiết bị bạn đã có, dùng Browse và Import của nó.
 
 ## Các câu trả lời được kiểm tra trước khi thử bất cứ điều gì
 
-Khung kiểm tra mọi câu trả lời với câu hỏi của nó trước khi tích hợp nhìn thấy, và báo cáo mọi vấn đề cùng lúc, nên một biểu mẫu chỉ phải sửa một lần:
+Khung kiểm tra mọi câu trả lời với câu hỏi của nó trước khi tích hợp thấy, và báo mọi vấn đề cùng lúc. Một biểu mẫu được sửa một lần, không phải một lần cho mỗi lỗi:
 
-* một câu hỏi bắt buộc bị để trống cho kết quả "X is required";
-* một số phải là số nguyên nằm trong phạm vi của câu hỏi, một lựa chọn phải là một trong các lựa chọn của nó, một bool phải là bool;
-* một câu trả lời cho câu hỏi mà tích hợp không hỏi sẽ bị từ chối, không bị bỏ qua, vì `pasword` viết sai mà bị loại im lặng là một thiết bị không đăng nhập được mà không có gợi ý nào về lý do;
-* một secret không được là chuỗi giữ chỗ `[redacted]` mà API hiển thị thay cho giá trị đã lưu. Gửi lại nó sẽ lưu chuỗi giữ chỗ làm mật khẩu;
-* một câu hỏi không hiển thị (`showWhen`) bị bỏ qua và không bắt buộc.
+* Câu hỏi bắt buộc bị bỏ trống là "X is required".
+* Số phải là số nguyên trong khoảng của câu hỏi.
+* Lựa chọn phải là một trong các lựa chọn.
+* Bool phải là bool.
+* Câu trả lời cho câu hỏi mà tích hợp không hỏi bị từ chối, không bị bỏ qua. Một `pasword` gõ sai bị lặng lẽ bỏ đi là thiết bị không đăng nhập được mà không có gợi ý vì sao.
+* Secret không thể là placeholder `[redacted]` mà API hiện thay cho giá trị đã lưu. Gửi nó trở lại sẽ lưu placeholder làm mật khẩu.
+* Câu hỏi không hiển thị (`showWhen`) bị bỏ qua và không bắt buộc.
 
-Thông tin xác thực được giữ như của một thiết bị: được niêm phong khi lưu trữ khi HotLoop có khóa niêm phong, và bị ẩn khỏi mọi phản hồi API và mọi lỗi. Bộ thăm dò không bao giờ lưu những gì nó được cung cấp.
+Thông tin xác thực được giữ như của thiết bị. Chúng được niêm phong khi lưu nếu HotLoop có khóa niêm phong, và bị ẩn khỏi mọi phản hồi API và mọi lỗi. Probe không bao giờ lưu những gì nó được đưa.
 
-## Khi thiết bị không trả lời
+## Thiết bị không trả lời nhận thông điệp của chính trình điều khiển
 
-`502`, kèm điều đã xảy ra: "could not reach the device: ..." khi không kết nối được gì, "connected, but could not list its points: ..." khi đã kết nối rồi không trả lời. Đó là phản hồi của thiết bị cần đọc, không phải lỗi của HotLoop và không phải yêu cầu sai. Cổng đóng, community sai hay tường lửa đều kết thúc ở đây, và thông báo là của chính trình điều khiển.
+Câu trả lời là `502` kèm điều đã sai, và nó ghi "could not reach the device: ..." khi không kết nối được gì, và "connected, but could not list its points: ..." khi đã kết nối rồi không trả lời. Đó là câu trả lời của thiết bị để đọc, không phải lỗi của HotLoop và không phải yêu cầu sai. Cổng đóng, community sai hay firewall đều kết thúc ở đây, và thông điệp là của chính trình điều khiển.
 
-## Vị trí trong sản phẩm
+## Ai được probe và thiết lập
 
-Bộ thăm dò và bước thiết lập vươn ra mạng từ máy HotLoop, nên cả hai đều cần `devices.write`, giống như lưu một thiết bị. Việc liệt kê cần `devices.read`. Mọi sản phẩm đều có chúng. Các route nằm trong [HTTP API](/vi/iot/api/#tích-hợp).
+Mỗi sản phẩm mang hai quyền:
 
-## Thêm một tích hợp
+* `devices.write` cho probe và thiết lập, vốn vươn qua mạng từ hộp HotLoop. Lưu một thiết bị cũng cần nó.
+* `devices.read` cho việc liệt kê.
 
-* `Info()` nói nó là gì: id, tên, giao thức của trình điều khiển, cách hỏi địa chỉ và các câu hỏi;
-* `Configure()` biến các câu trả lời đã kiểm tra thành địa chỉ và khối cấu hình riêng của trình điều khiển, và từ chối những gì một câu hỏi không diễn đạt được;
+Các route nằm trong [HTTP API](/vi/iot/api/#tích-hợp).
+
+## Thêm tích hợp cho giao thức bạn chứng minh được với máy chủ thật
+
+Tích hợp là một kiểu Go với ba phương thức và một lệnh gọi `Register` trong `init` của nó:
+
+* `Info()` nói nó là gì: id, tên, giao thức của trình điều khiển, cách hỏi địa chỉ, và các câu hỏi.
+* `Configure()` biến các câu trả lời đã kiểm tra thành một địa chỉ và khối cấu hình riêng của trình điều khiển. Nó từ chối những gì một câu hỏi không diễn đạt được.
 * `Discover()` tiếp cận thiết bị thật và báo cáo những gì có trên đó.
 
-Khi khởi động, khung từ chối một tích hợp không thể là một mục trong danh mục: id trùng lặp, giao thức mà mô hình không khai báo, câu hỏi không có nhãn, lựa chọn không có phương án, giá trị mặc định không phải câu trả lời hợp lệ, hoặc `showWhen` nêu tên một câu hỏi không tồn tại. Một bài kiểm thử cũng buộc mọi tích hợp phải dùng giao thức có trình điều khiển được biên dịch sẵn.
+Khi khởi động, khung từ chối tích hợp không thể là một mục trong danh mục. Đó là các trường hợp:
 
-Nơi không có máy chủ thật để chạy thì không có tích hợp, và [lộ trình](/vi/roadmap/) cho biết tích hợp nào đang chờ phần cứng.
+* Một id trùng.
+* Một giao thức mà mô hình không khai báo.
+* Một câu hỏi không có nhãn.
+* Một lựa chọn không có các lựa chọn.
+* Một mặc định không phải câu trả lời hợp lệ.
+* Một `showWhen` nêu câu hỏi không tồn tại.
+
+Một bài kiểm thử cũng giữ mọi tích hợp theo một giao thức có trình điều khiển được biên dịch sẵn.
+
+Nơi không có máy chủ thật để chạy, không có tích hợp. [Lộ trình](/vi/roadmap/) cho biết những cái nào đang chờ phần cứng.

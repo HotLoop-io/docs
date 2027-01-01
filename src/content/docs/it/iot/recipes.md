@@ -3,11 +3,11 @@ title: "Ricette di setpoint"
 description: "I setpoint di un grado di prodotto applicati in un colpo solo: controllati per intero, rifiutati per intero, scritti in ordine e riletti dal dispositivo."
 ---
 
-Una ricetta è un insieme di valori che vanno insieme verso lo stabilimento. Le temperature di zona, la velocità di linea e la luce della filiera del grado A. Il cambio alla bottiglia da 500 ml. L'abbassamento notturno. Ogni stabilimento ha queste cose, e ogni stabilimento ha da qualche parte un foglio plastificato con i numeri e un operatore che li digita uno alla volta, e ogni stabilimento ha la storia della notte in cui uno di loro è stato digitato sbagliato.
+Ogni stabilimento ha da qualche parte un foglio plastificato con i numeri del grado A: temperature di zona, velocità di linea e gioco della filiera. Un operatore li digita uno alla volta. Ogni stabilimento ha la storia della notte in cui uno di essi è stato inserito sbagliato. Lo stesso vale per il cambio alla bottiglia da 500 ml e per l'abbassamento notturno.
 
-Quindi i numeri vivono qui, e partono in un colpo solo: controllati per interi prima, inviati in ordine, riletti dal dispositivo dopo, ciascuno registrato. Ogni ricetta è anche un'entità, `scene.<id>`. È pensata per apparecchiature che possono far male a qualcuno, ed è per questo che la maggior parte di questa pagina parla di ciò che succede quando qualcosa va storto.
+Una ricetta tiene quei numeri in HotLoop e li invia insieme. Vengono prima controllati nel loro insieme e poi inviati in ordine. Ciascuno viene poi riletto dal dispositivo, e tutti sono nello storico. Ogni ricetta è anche un'entità, `scene.<id>`. È costruita per apparecchiature che possono far male a qualcuno: per questo la maggior parte di questa pagina riguarda cosa succede quando qualcosa va storto.
 
-## Com'è fatta una
+## Una ricetta è un insieme di valori, in ordine, con un controllo su ciascuno
 
 ```json
 {
@@ -31,16 +31,16 @@ Quindi i numeri vivono qui, e partono in un colpo solo: controllati per interi p
 }
 ```
 
-- **`id`** è composto da lettere minuscole, cifre e trattini bassi, e inizia con una lettera. È l'id oggetto della sua entità, `scene.grade_a`, e non cambia mai.
-- **`equipment_id`** è il nodo dell'albero delle apparecchiature a cui appartiene la ricetta, per ritrovarla. La schermata Ricette raggruppa per esso. Omettilo per una ricetta dell'intero stabilimento.
-- **`params`** sono ciò che prende un'applicazione: gli stessi campi tipizzati che ha uno script (`model.Field`: `number` con `min`, `max`, `step` e `unit`, `text`, `boolean`, `select`, `entity`, `duration`, `alarm`, `tag`). Una destinazione ne legge uno come `vars.<name>` in una voce di `data_expressions`.
-- **`precondition`** è un'espressione nel linguaggio delle automazioni che deve essere vera perché la ricetta parta. Omettila e non ce n'è nessuna.
-- **`targets`** sono i valori, **nell'ordine in cui partono**. Ognuno è un'entità, il servizio che la imposta e i dati di quel servizio, come valore (`data`) o calcolati dai parametri (`data_expressions`). Fino a 200.
-- **`verify_sec`** è il tempo concesso a ogni valore scritto per comparire in una lettura del dispositivo. Da 1 a 600, di default 10.
+* **`id`** è composto da lettere minuscole, cifre e trattini bassi, e inizia con una lettera. È l'id oggetto della sua entità, `scene.grade_a`, e non cambia mai.
+* **`equipment_id`** è il nodo dell'albero dell'impianto a cui appartiene la ricetta, per trovarla. La schermata Ricette raggruppa per esso. Omettilo per una ricetta dell'intero impianto.
+* **`params`** sono ciò che accetta un'applicazione. Sono gli stessi campi tipizzati di uno script. I tipi sono `number` con `min`, `max`, `step` e `unit`, poi `text`, `boolean`, `select`, `entity`, `duration`, `alarm` e `tag`. Una destinazione ne legge uno come `vars.<name>` in una voce `data_expressions`.
+* **`precondition`** è un'espressione del linguaggio delle automazioni che deve essere vera perché la ricetta parta. Omettila e non ce n'è.
+* **`targets`** sono i valori, **nell'ordine in cui partono**. Ognuno è un'entità, il servizio che la imposta e i dati di quel servizio. I dati sono un valore (`data`) oppure calcolati dai parametri (`data_expressions`). Puoi averne fino a 200.
+* **`verify_sec`** è il tempo concesso a ogni valore scritto per comparire in una lettura dal dispositivo. Va da 1 a 600, e il valore predefinito è 10.
 
-### Che cosa può essere una destinazione
+### Una destinazione imposta un valore, mai un'azione
 
-Una ricetta **imposta valori**. I servizi che accetta sono quelli che lasciano l'apparecchiatura con un valore:
+Una ricetta **imposta valori**. Accetta i servizi che lasciano un'apparecchiatura su un valore:
 
 | Dominio | Servizi |
 |---|---|
@@ -52,35 +52,60 @@ Una ricetta **imposta valori**. I servizi che accetta sono quelli che lasciano l
 | `motor` | `set_speed` |
 | `loop` | `set_setpoint`, `set_mode` |
 
-La pressione di un pulsante, l'avvio di un motore, l'azzeramento di un contatore, l'arresto di una valvola: rifiutati al salvataggio. Sono azioni, non valori, e appartengono a uno [script](/it/iot/scripts/). «Applica il grado A» che preme un pulsante di azzeramento ogni volta che qualcuno la applica non è ciò che nessuno intende per ricetta, e il giorno in cui succede durante una produzione è il giorno in cui lo scopri. Anche il toggle è rifiutato: una ricetta che inverte un interruttore fa il contrario una volta su due.
+La pressione di un pulsante, l'avvio di un motore, l'azzeramento di un contatore e l'arresto di una valvola vengono rifiutati al salvataggio. Sono azioni, non valori, e appartengono a uno [script](/it/iot/scripts/). «Applica il grado A» premerebbe un pulsante di azzeramento a ogni applicazione. Nessuno vuole questo da una ricetta, e il giorno in cui accade durante una produzione è il giorno in cui lo si scopre. Anche il toggle viene rifiutato, perché una ricetta che inverte un interruttore fa il contrario una volta su due.
 
-L'entità di una destinazione deve esistere al salvataggio, le sue espressioni devono compilare, e la stessa entità non può essere impostata due volte dallo stesso servizio (due valori per un'unica impostazione, e quale vincerebbe dipenderebbe da un ordine che nessuno legge). La modalità e il setpoint di un anello sono due impostazioni ed entrambe possono essere impostate; imposta prima la modalità, perché un setpoint per l'automatico non significa nulla per un anello rimasto in manuale.
+HotLoop controlla altre tre cose al salvataggio:
 
-## Applicarne una
+* L'entità di una destinazione deve esistere.
+* Le sue espressioni devono compilare.
+* La stessa entità non può essere impostata due volte dallo stesso servizio. Due valori per un'unica impostazione lascerebbero il vincitore a un ordine che nessuno legge.
 
-Dalla schermata Ricette, dal riquadro della ricetta nella schermata Entità, da un passo `apply_recipe` di una regola o di uno script, dall'`apply_recipe` di MCP, o con `POST /api/services/scene/turn_on`. Ognuno di essi fa esattamente questo:
+La modalità di un anello e il suo setpoint sono due impostazioni, ed entrambe si possono impostare. Imposta prima la modalità, perché un setpoint per auto non significa nulla per un anello lasciato in manuale.
+
+## Applica una ricetta dalla schermata, da una tessera, da una regola, da uno script o da un agente
+
+Ne applichi una da uno qualsiasi di questi, e ognuno fa esattamente ciò che segue:
+
+* La schermata Ricette.
+* La tessera della ricetta nella schermata Entità.
+* Un passo `apply_recipe` di una regola o di uno script.
+* L'`apply_recipe` di MCP.
+* `POST /api/services/scene/turn_on`.
 
 ### 1. Controllata per intero, rifiutata per intero
 
-Prima che un solo valore vada da qualche parte:
+Prima che un solo valore vada da qualche parte, HotLoop controlla tutto questo:
 
-- I parametri vengono controllati rispetto ai loro campi. **Un valore non viene mai spostato per adattarlo.** 450 in un campo il cui massimo è 400 viene rifiutato, non ridotto a
-  400. `"250"` per un numero viene rifiutato, non interpretato. 255 su un passo di 10 viene rifiutato, non arrotondato. Il numero che va allo stabilimento è esattamente quello che qualcuno ha inserito, oppure non va nulla.
-- Il permesso proprio della ricetta, quando ne nomina uno (più sotto), e gli interruttori di scrittura di MCP, per un agente.
-- La precondizione viene valutata rispetto allo stabilimento com'è adesso.
-- Ogni espressione di dati viene valutata. Una che fallisce rifiuta la ricetta; una destinazione non viene mai inviata senza il valore che avrebbe dovuto avere.
-- Nient'altro in questo processo può stare scrivendo su una delle sue entità (più sotto).
-- **Ogni destinazione è sottoposta ai controlli propri di Safe writes**, gli stessi che incontrerà la sua scrittura: scritture attive, tag scrivibile, valore nell'intervallo del tag, entità abilitata e d'accordo con il valore (il suo passo, le sue opzioni, un anello in manuale per la sua uscita), dispositivo connesso. `Services.Check`, che per un tag è `runtime.Manager.CheckWrite`. Non si scrive né si registra nulla in audit.
+* I parametri vengono controllati contro i loro campi. **Un valore non viene mai spostato per adattarlo.** Il numero che va all'impianto è esattamente quello che qualcuno ha inserito, oppure non va nulla:
+  * 450 su un campo il cui massimo è 400 viene rifiutato, non ridotto a 400.
+  * `"250"` per un numero viene rifiutato, non interpretato.
+  * 255 su un passo di 10 viene rifiutato, non arrotondato.
+* Il permesso proprio della ricetta, quando ne nomina uno (più sotto), e gli interruttori di scrittura MCP, per un agente.
+* La precondizione, valutata contro l'impianto com'è adesso.
+* Ogni espressione di dati. Una che fallisce fa rifiutare la ricetta, perché una destinazione non viene mai inviata senza il valore che doveva avere.
+* Nient'altro in questo processo sta scrivendo su una delle sue entità (vedi Sovrapposizione più sotto).
+* **Ogni destinazione, contro gli stessi controlli di Safe writes che la sua scrittura incontrerà, senza scrivere né registrare nulla.** I controlli sono:
+  * Le scritture sono attive.
+  * Il tag è scrivibile.
+  * Il valore è nell'intervallo del tag.
+      * L'entità è abilitata e accetta il valore. Comprende il suo passo, le sue opzioni e un anello in manuale per la sua uscita.
+  * Il dispositivo è connesso.
 
-**Se qualcosa fallisce, l'intera ricetta viene rifiutata e non viene scritto nulla.** Non le prime dieci destinazioni e poi un rifiuto. Nulla. E ricevi tutti i motivi, non solo il primo: a un operatore a cui si dice un problema, lo risolve e gli si dice il successivo, e una ricetta di quaranta destinazioni va sistemata in un colpo solo. Ogni destinazione dice quale era: `would_write`, `refused` con le parole del cancello, oppure `not_sent`.
+**Se qualcosa fallisce, l'intera ricetta viene rifiutata e nulla viene scritto.** Non ottieni mai le prime dieci destinazioni e poi un rifiuto. Ottieni ogni motivo, non solo il primo, così un operatore corregge una ricetta da quaranta destinazioni in un colpo. Ogni destinazione dice cos'era: `would_write`, `refused` con le parole del gate, o `not_sent`.
 
-### 2. Scritta in ordine, un id di chiamata, mai annullata
+### 2. Scritta in ordine, con un solo id di chiamata, e mai annullata
 
-Poi le destinazioni partono in ordine, ciascuna tramite `Services.Call` e quindi tramite `runtime.Manager.Write`, cioè tramite Safe writes. Non c'è una porta laterale. Ogni scrittura porta il **call id** dell'applicazione, così l'intera applicazione è `GET /api/writes?call=<id>`, nella traccia di audit, accanto a ogni altra scrittura che l'impianto abbia mai fatto.
+Poi le destinazioni partono in ordine, ciascuna da Safe writes, senza una porta di servizio. Ogni scrittura porta l'**id di chiamata** dell'applicazione. Trovi l'intera applicazione con `GET /api/writes?call=<id>`, nella traccia di audit accanto a ogni altra scrittura.
 
-Un controllo può passare e la scrittura fallire un attimo dopo. Un PLC risponde a una scrittura con un'eccezione. Qualcuno calcia un cavo. Qualcuno disarma un tag tra il controllo e la scrittura. **La prima destinazione che non passa ferma l'applicazione.** Quelle dopo non vengono inviate e riportano `skipped`.
+Un controllo può passare e la scrittura fallire un attimo dopo: un PLC può rispondere a una scrittura con un'eccezione, un cavo può essere staccato, o qualcuno può disarmare un tag tra il controllo e la scrittura. **La prima destinazione che non passa ferma l'applicazione.** Quelle dopo non vengono inviate e dicono `skipped`.
 
-**Nulla di ciò che è già stato scritto viene annullato.** È voluto, ed è la regola che segue ogni scrittura di HotLoop. Annullare è di per sé una scrittura: fatta senza che nessuno la chieda, su apparecchiature che si sono già mosse, in base a ciò che crediamo fosse il valore prima, nell'esatto momento in cui qualcosa ha appena dimostrato che lo stabilimento non si comporta come ci aspettavamo. È così che una ricetta applicata a metà diventa una linea completamente confusa. Decidere che cosa fare di una ricetta applicata a metà è compito dell'operatore, e ottiene esattamente le informazioni per farlo:
+**Nulla di ciò che è già scritto viene annullato.** È voluto e segue la regola che segue ogni scrittura HotLoop, perché annullare è a sua volta una scrittura:
+
+* Viene fatta senza che nessuno l'abbia chiesta.
+* Arriva su un'apparecchiatura che si è già mossa.
+* Arriva nel momento in cui qualcosa ha appena dimostrato che l'impianto non si comporta come previsto.
+
+È così che una ricetta applicata a metà diventa una linea del tutto confusa. Decidere cosa farne è compito dell'operatore, e l'operatore riceve esattamente le informazioni per farlo:
 
 ```text
 PARTIAL v3: 2 of 5 written before one failed, nothing undone
@@ -91,74 +116,98 @@ PARTIAL v3: 2 of 5 written before one failed, nothing undone
   5. select_option input_select.product: skipped
 ```
 
-Una destinazione è `written`, `failed` (è partita e il dispositivo ha detto di no, o non ha detto nulla, quindi non si sa se l'abbia presa), `not_sent` (il cancello l'ha respinta all'ultimo momento) oppure `skipped`. L'applicazione è `applied` (ogni destinazione scritta), `partial` (alcune lo sono state) oppure `failed` (la prima no).
+Ogni destinazione finisce in uno di quattro stati:
 
-La schermata Ricette offre allora **Applica le destinazioni rimanenti**. È una nuova applicazione, delle destinazioni che non sono state scritte, con la stessa versione e gli stessi parametri, controllata di nuovo per intero prima, sottoposta ad audit con un id di chiamata proprio, con `application:<id>` come genitore così le due si trovano insieme. Non è mai automatica. Qualcuno guarda che cosa è successo, sistema ciò che l'ha fermata e preme il pulsante.
+* `written`.
+* `failed`: è partita e il dispositivo ha detto no, o non ha detto nulla, quindi non si sa se abbia preso.
+* `not_sent`: il gate l'ha respinta all'ultimo momento.
+* `skipped`.
 
-### 3. Riletta
+L'applicazione è `applied` quando ogni destinazione è stata scritta, `partial` quando alcune lo sono state, e `failed` quando la prima non lo è stata.
 
-Scritto non è la stessa cosa di preso. Un PLC può accettare una scrittura e la sua logica sovrascriverla alla scansione successiva. Un registro scalato può prendere 12,34 e tenere 12,3. Quindi, dopo l'ultima scrittura, ogni valore scritto viene riletto:
+La schermata Ricette offre allora **Applica le destinazioni rimanenti**. È una nuova applicazione delle destinazioni che non sono state scritte, con la stessa versione e gli stessi parametri. Viene prima controllata di nuovo nel suo insieme e registrata con un proprio id di chiamata. Il suo genitore è `application:<id>`, così le due si trovano insieme. Non è mai automatica: qualcuno guarda cos'è successo, corregge ciò che l'ha fermata e preme il pulsante.
 
-- per una destinazione su un dispositivo, solo da una lettura **fatta dopo la sua scrittura**, così la cache che ricorda ciò che il dispositivo aveva detto prima non può confermare nulla;
-- dallo stato dell'entità o, per una valvola, un motore e un anello, dall'attributo che il servizio imposta (`current_position`, `speed`, `setpoint`, `mode`);
-- un numero entro un milionesimo di sé stesso (un registro float restituisce 0,1 come 0,10000000149, che è lo stesso setpoint), qualsiasi altra cosa esattamente.
+### 3. Riletta, perché scritto non significa accettato
 
-Ogni destinazione scritta è **`verified`** una volta riletta, oppure **`unconfirmed`** se non lo è stata entro `verify_sec`, con ciò che è stato letto al suo posto:
+Un PLC può accettare una scrittura e la sua stessa logica sovrascriverla alla scansione successiva. Un registro scalato può prendere 12,34 e tenere 12,3. Dopo l'ultima scrittura, HotLoop rilegge quindi ogni valore scritto:
+
+* Per una destinazione su un dispositivo, accetta solo una lettura **presa dopo la scrittura**. La cache che ricorda ciò che il dispositivo diceva prima non può confermare nulla.
+* Legge dallo stato dell'entità. Per una valvola, un motore e un anello legge l'attributo che il servizio imposta, cioè uno di questi:
+  * `current_position`, `speed`, `setpoint` o `mode`.
+* Un numero corrisponde entro un milionesimo di sé stesso. Un registro float restituisce 0,1 come 0,10000000149, che è lo stesso setpoint. Tutto il resto deve corrispondere esattamente.
+
+Ogni destinazione scritta è **`verified`** una volta riletta. È **`unconfirmed`** se non lo è stata entro `verify_sec`, e la riga dice cosa è stato letto al suo posto:
 
 ```text
   3. set_value number.line_02_speed: written, unconfirmed (not confirmed within 10s: read back 240, not 250)
 ```
 
-Il non confermato è mostrato in **ambra**, mai in verde, nella schermata Ricette, ed è un avviso nel registro di bordo e nel log di sistema. Non è un fallimento: il valore è partito e il dispositivo l'ha accettato, e l'applicazione resta `applied`. È un segnale che dice vai a guardare, perché potrebbe non essere stato preso. Un ausiliario tiene il proprio valore, quindi una destinazione ausiliaria viene verificata direttamente da esso.
+Unconfirmed appare in **ambra**, mai in verde, nella schermata Ricette. È un avviso nel registro e nel registro di sistema. Non è un fallimento, perché il valore è partito, il dispositivo l'ha accettato, e l'applicazione resta `applied`. È una bandiera che dice di andare a controllare, perché il dispositivo non ha ancora mostrato il valore. Un helper tiene il proprio valore, quindi una destinazione helper viene verificata direttamente da esso.
 
-La risposta torna quando la rilettura è finita, quindi applicare una ricetta richiede fino a `verify_sec`.
+La risposta torna a rilettura finita, quindi applicare una ricetta richiede fino a `verify_sec`.
 
-## Sovrapposizione
+## Due ricette non scrivono mai sullo stesso setpoint contemporaneamente
 
-Due ricette che intrecciano le loro scritture sullo stesso setpoint lo lasciano a quello che è arrivato per ultimo, che non è la ricetta di nessuno. Quindi, mentre un'applicazione scrive e rilegge, trattiene ogni entità che ha come destinazione, e un'altra applicazione che ne abbia una come destinazione viene rifiutata, `409`, con la ricetta che è di mezzo. Aspettala, poi applica.
+Due ricette che intrecciano le loro scritture sullo stesso setpoint lo lasciano a ciò che è arrivato per ultimo, che non è la ricetta di nessuno. Mentre un'applicazione scrive e rilegge, tiene quindi ogni entità che ha come destinazione. Un'altra applicazione che ne prende una di mira viene rifiutata con `409`. Il rifiuto dice quale ricetta è di mezzo: aspettala, poi applica.
 
-Questo è trattenuto nel processo: un'applicazione dal Gateway e una da un processo `--mcp-stdio` accanto non si trattengono a vicenda. Usa un solo scrittore, oppure tieni le ricette dell'agente e quelle degli operatori su apparecchiature diverse.
+Il blocco vive nel processo. Un'applicazione del Gateway e una di un processo `--mcp-stdio` accanto non si tengono a distanza a vicenda. Usa un solo scrittore, oppure tieni le ricette dell'agente e quelle degli operatori su apparecchiature diverse.
 
-## Versioni
+## Ogni cambiamento di ciò che una ricetta scrive è una nuova versione, e una versione non cambia mai
 
-Il nome, la descrizione, il nodo dell'apparecchiatura e il permesso di una ricetta sono della ricetta e cambiano sul posto. **Ciò che scrive è una versione, e una versione non viene mai modificata.** Salvare destinazioni diverse, parametri diversi, una precondizione diversa o un `verify_sec` diverso memorizza la versione successiva e la rende quella corrente. La versione 3 è esattamente ciò che era il giorno in cui è stata salvata, per sempre, e ogni applicazione registra la versione e i parametri con cui è stata eseguita. Ciò che è andato allo stabilimento martedì scorso ha sempre una risposta.
+Il nome, la descrizione, il nodo dell'apparecchiatura e il permesso di una ricetta sono della ricetta, e cambiano sul posto. **Ciò che scrive è una versione, e una versione non viene mai modificata.** Salvare altre destinazioni, altri parametri, un'altra precondizione o un altro `verify_sec` memorizza la versione successiva e la rende corrente. La versione 3 è esattamente ciò che era il giorno in cui è stata salvata, per sempre. Ogni applicazione registra la versione e i parametri con cui è girata: ciò che è andato all'impianto martedì scorso ha sempre una risposta.
 
-- Cambiare solo il nome, o solo la nota, non crea una versione.
-- Un salvataggio fatto su una versione che qualcun altro ha nel frattempo sostituito viene rifiutato, `409`, invece di buttare via in silenzio la sua modifica. L'editor invia la versione che stava modificando.
-- Una versione più vecchia può essere applicata: sceglila nel pannello di applicazione, oppure `"version": 2`. L'applicazione dice che era la versione 2.
-- Il pannello Versioni mostra ogni versione con chi l'ha salvata, la sua nota e che cosa è cambiato rispetto alla precedente, destinazione per destinazione.
+* Cambiare solo il nome, o solo la nota, non crea una versione.
+* Un salvataggio fatto su una versione che qualcun altro ha nel frattempo sostituito viene rifiutato con `409`. La loro modifica non viene mai buttata via in silenzio. L'editor invia la versione che stava modificando.
+* Puoi applicare una versione più vecchia scegliendola nel cassetto di applicazione o inviando `"version": 2`. L'applicazione dice che era la versione 2.
+* Il cassetto Versioni mostra ogni versione con chi l'ha salvata e la sua nota. Mostra anche cosa è cambiato rispetto alla precedente, destinazione per destinazione.
 
-Eliminare una ricetta ne elimina le versioni. Le sue applicazioni vengono conservate: sono ciò che è stato inviato allo stabilimento, e quella cronologia sopravvive alla ricetta.
+Cancellare una ricetta cancella le sue versioni. Le sue applicazioni vengono conservate, perché sono ciò che è stato inviato all'impianto e quello storico sopravvive alla ricetta.
 
-## Acquisirne una
+## Cattura una linea in marcia invece di digitare quaranta destinazioni
 
-Nessuno scrive a mano una ricetta di quaranta destinazioni quando la linea sta già producendo il grado A. **Acquisisci** prende le entità che scegli e prepara la bozza di una ricetta che reimposta ciascuna a ciò che contiene adesso, nell'ordine in cui le hai scelte: il valore di un numero, l'acceso o spento di un interruttore, l'opzione di un selettore, la posizione di una valvola, la velocità di un motore, la modalità di un anello e poi il suo setpoint. Le dai un nome, la sfoltisci, trasformi in parametri i numeri che cambiano a ogni ordine e la salvi.
+Nessuno scrive a mano una ricetta da quaranta destinazioni quando la linea sta già girando in grado A. **Cattura** prende le entità che scegli e redige una ricetta: la bozza riporta ognuna a ciò che tiene adesso, nell'ordine in cui le hai scelte:
 
-Un'entità il cui valore non è noto, o non è affidabile, viene **rifiutata, non acquisita**: una lettura di qualità diversa da buona, `unknown`, `unavailable`, un'entità disabilitata. Una ricetta costruita da una lettura cattiva riscrive quella lettura cattiva nello stabilimento, ogni volta che qualcuno la applica.
+* Il valore di un numero.
+* L'acceso o spento di un interruttore.
+* L'opzione di una selezione.
+* La posizione di una valvola.
+* La velocità di un motore.
+* La modalità di un anello, e poi il suo setpoint.
 
-## Chi può applicarne una
+Dai un nome alla bozza, la sfoltisci, trasformi in parametri i numeri che cambiano a ogni ordine e salvi.
 
-Gli operatori applicano le ricette (`recipes.apply`); gli amministratori le scrivono (`recipes.write`); tutti le leggono (`recipes.read`). Caricare il grado A è ciò per cui c'è l'operatore. Decidere che cos'è il grado A è una scelta da ingegnere.
+Un'entità il cui valore non è noto, o non è affidabile, viene **rifiutata, non catturata**. Comprende una lettura di qualità diversa da buona, `unknown`, `unavailable` e un'entità disabilitata. Una ricetta costruita da una lettura non valida riscrive la lettura non valida nell'impianto ogni volta che qualcuno la applica.
 
-Una ricetta può nominare un permesso proprio più ristretto: `"apply_permission": "recipes.apply.night_setback"`. Allora applicarla richiede anche quello, che il ruolo di operatore non possiede. Daglielo alle persone che possono applicare quella ricetta tramite il loro elenco di permessi:
+## Gli operatori applicano le ricette, gli ingegneri le scrivono
+
+Gli operatori applicano le ricette (`recipes.apply`), gli admin le scrivono (`recipes.write`) e tutti le leggono (`recipes.read`). Caricare il grado A è ciò per cui l'operatore è lì. Decidere cos'è il grado A è una scelta da ingegnere.
+
+Una ricetta può nominare un permesso più ristretto tutto suo, come `"apply_permission": "recipes.apply.night_setback"`. Applicarla richiede allora anche quel permesso, che il ruolo operator non possiede. Aggiungilo alla lista dei permessi di ogni persona autorizzata ad applicare quella ricetta:
 
 ```json
 ["recipes.read", "recipes.apply", "recipes.apply.night_setback"]
 ```
 
-`recipes.apply.*` concede quello di ogni ricetta, e un amministratore possiede tutto. Un utente che non lo ha viene rifiutato, e **il rifiuto è a registro**: un'applicazione rifiutata nella cronologia della ricetta, con il suo nome, come ogni altra. Lo stesso vale tramite l'entità scene.
+`recipes.apply.*` concede quello di ogni ricetta, e un admin possiede tutto.
 
-Un agente non possiede i permessi di alcun utente, quindi **un agente non applica mai una ricetta che nomina un permesso proprio**. Può leggerla e chiedere se verrebbe applicata; la risposta dice perché no.
+Un utente senza il permesso viene rifiutato, e **il rifiuto è registrato**: sta nella cronologia della ricetta con il suo nome, come ogni altra applicazione. L'entità scene funziona allo stesso modo.
 
-## La precondizione
+Un agente non possiede i permessi di alcun utente, quindi **un agente non applica mai una ricetta che nomina un proprio permesso**. Può leggere la ricetta e chiedere se si applicherebbe, e la risposta dice perché no.
+
+## Una precondizione ferma i numeri giusti nel momento sbagliato
 
 ```json
 "precondition": "states['input_boolean.line_ready'] == 'on' and float(states['sensor.line_02_die_temp']) < 250"
 ```
 
-Il linguaggio delle automazioni, valutato rispetto allo stabilimento com'è quando qualcuno preme Applica, con i parametri come `vars`. Falso rifiuta la ricetta, dicendolo. È una protezione contro l'applicazione dei numeri giusti nel momento sbagliato, non un interblocco: un interblocco vive nel PLC, dove funziona ancora quando la rete no.
+La precondizione è nel linguaggio delle automazioni. Quando qualcuno preme Applica, HotLoop la valuta:
 
-## Da una regola, uno script o un agente
+* Contro l'impianto com'è in quel momento.
+* Con i parametri come `vars`.
+
+Falso fa rifiutare la ricetta e lo dice. La precondizione protegge dall'applicare i numeri giusti nel momento sbagliato, e non è un interblocco: un interblocco vive nel PLC, dove funziona ancora quando la rete non funziona.
+
+## Applica una ricetta da una regola, da uno script o da un agente
 
 Una regola o uno script ne applica una con un passo `apply_recipe` (vedi [Automazioni](/it/iot/automations/)):
 
@@ -166,31 +215,42 @@ Una regola o uno script ne applica una con un passo `apply_recipe` (vedi [Automa
 {"type": "apply_recipe", "params": {"recipeId": "grade_a", "params": {"speed": 250}}}
 ```
 
-La applica come la regola, `automation:<id>`, o lo script, `script:<id>`, con la sorgente di quell'esecuzione su ogni scrittura, e il genitore dell'applicazione è l'esecuzione. Il passo fallisce a meno che ogni destinazione sia stata scritta; un valore non confermato non lo fa fallire, e la traccia dice `NOT confirmed by read-back`. Anche la prova a vuoto di uno script controlla la ricetta.
+Applica la ricetta come la regola, `automation:<id>`, o lo script, `script:<id>`, con la sorgente di quell'esecuzione su ogni scrittura. Il genitore dell'applicazione è l'esecuzione. Il passo fallisce a meno che ogni destinazione sia stata scritta. Un valore non confermato non lo fa fallire, e la traccia dice `NOT confirmed by read-back`. Anche la prova a secco di uno script controlla la ricetta.
 
-Tramite MCP, `list_recipes` mostra ogni ricetta con le sue destinazioni e i suoi parametri, `validate_recipe` chiede se una verrebbe applicata adesso e `apply_recipe` la applica, con un motivo **obbligatorio**. Le scritture di un agente portano la sorgente `mcp`, quindi il cancello si applica a ognuna di esse, e con le scritture disattivate (`HOTLOOP_ALLOW_WRITES`) `apply_recipe` viene rifiutato prima di controllare qualsiasi cosa. Vedi [Accesso per gli agenti](/it/iot/mcp/#ricette).
+Via MCP, la coprono tre strumenti:
 
-## La sua entità
+* `list_recipes` mostra ogni ricetta con le sue destinazioni e i suoi parametri.
+* `validate_recipe` chiede se una si applicherebbe adesso.
+* `apply_recipe` la applica, con un motivo **obbligatorio**.
 
-Ogni ricetta è un'entità `scene`, `scene.<id>`. Il suo stato è quando è stata applicata l'ultima volta (un'applicazione che ha scritto qualcosa), come marca temporale, e `unknown` finché non lo è mai stata. I suoi attributi dicono com'è andata l'applicazione più recente: `last_result`, `last_version`, `last_applied_by`, `last_application`, e `unconfirmed` quando altrettanti valori di una applicata non sono stati riletti. Il suo riquadro ha un pulsante Applica. `scene.turn_on` la applica, con `params` e `version` nei dati. Una regola può scattare sul suo stato, che cambia una volta per ogni applicazione che ha scritto qualcosa.
+Le scritture di un agente portano la sorgente `mcp`, quindi il gate si applica a ognuna. Con le scritture disattivate (`HOTLOOP_ALLOW_WRITES`), `apply_recipe` viene rifiutato prima che venga controllato qualsiasi cosa. Vedi [Accesso degli agenti](/it/iot/mcp/#ricette).
 
-Eliminare una ricetta rende orfana la sua entità, come eliminare uno script.
+## Ogni ricetta è un'entità che puoi vedere, applicare e usare come trigger
 
-## Il registro
+Ogni ricetta è un'entità `scene`. Il suo stato è l'ora della sua ultima applicazione che ha scritto qualcosa, oppure `unknown` prima della prima. I suoi attributi dicono com'è andata la più recente:
 
-Ogni applicazione, comprese quelle rifiutate, è una riga di `recipe_applications`: la ricetta, la versione, i parametri, chi, da dove, perché, l'id di chiamata, che cosa è successo a ogni destinazione e se è stata riletta. Viene aperta prima della prima scrittura e completata dopo la rilettura, quindi una in cui il processo muore a metà dice comunque che era iniziata. Il successivo avvio del Gateway la marca `failed`, `interrupted by restart`, puntando al suo id di chiamata nell'audit delle scritture. Nulla la riprende.
+* `last_result`, `last_version`, `last_applied_by` e `last_application`.
+* `unconfirmed`, quando altrettanti valori di un'applicazione riuscita non sono stati riletti.
 
-Ogni applicazione è una riga nel log di sistema sotto la scena, e una voce nel [registro di bordo](/it/iot/logbook/), di tipo `recipe`, accanto alle scritture che ha fatto. La cronologia di una ricetta conserva le sue 5000 applicazioni più recenti.
+La sua tessera ha un pulsante Applica, e `scene.turn_on` la applica, con `params` e `version` nei dati. Una regola può scattare sul suo stato, che si muove una volta per ogni applicazione che ha scritto qualcosa. Cancellare una ricetta rende orfana la sua entità, come cancellare uno script.
 
-## Più di un processo
+## Lo storico conserva ogni applicazione, rifiuti compresi
 
-Ogni modifica a una ricetta e ogni applicazione viene annunciata a ogni processo sul database, quindi una ricetta salvata su un pod è quella che applica l'altro, e un'applicazione fatta da un processo `--mcp-stdio` muove l'entità scene del Gateway.
+Ogni applicazione, comprese quelle rifiutate, è una riga di `recipe_applications`. La riga contiene la ricetta, la versione e i parametri, chi l'ha applicata, da dove e perché, e anche l'id di chiamata, cosa è diventata ogni destinazione e se è stata riletta.
 
-## Backup
+La riga viene aperta prima della prima scrittura e chiusa dopo la rilettura. Un'applicazione in cui il processo muore a metà dice quindi comunque di essere partita. Il successivo avvio del Gateway la segna `failed`, `interrupted by restart`, con il suo id di chiamata nell'audit delle scritture. Nulla la riprende.
 
-Le ricette, ogni versione e ogni applicazione sono nei backup e tornano esattamente com'erano. Un'applicazione che il backup ha colto a metà torna come `applying` e viene marcata `failed` al primo avvio, come dopo un crash. Vedi [Backup e ripristino](/it/iot/backup/).
+Ogni applicazione è una riga nel registro di sistema sotto la scena. È anche una voce del [registro](/it/iot/logbook/), di tipo `recipe`, accanto alle scritture che ha fatto. Lo storico di una ricetta conserva le sue 5000 applicazioni più recenti.
 
-## L'API
+## Ogni processo vede ogni cambiamento
+
+Ogni cambiamento di una ricetta e ogni applicazione viene annunciato a ogni processo sul database. Una ricetta salvata su un pod è quella che applica l'altro. Un'applicazione fatta da un processo `--mcp-stdio` muove l'entità scene del Gateway.
+
+## Ricette, versioni e applicazioni tornano con ogni backup
+
+Le ricette, ogni versione e ogni applicazione sono nei backup e tornano esattamente com'erano. Un'applicazione che il backup ha colto a metà torna `applying`. Viene segnata `failed` al primo avvio, come dopo un crash. Vedi [Backup e ripristino](/it/iot/backup/).
+
+## Ogni route delle ricette in un'unica tabella
 
 [L'API HTTP](/it/iot/api/#ricette) ha ogni route. In breve:
 
