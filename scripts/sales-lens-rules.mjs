@@ -565,7 +565,7 @@ add('iot/protocols',
   { cut: /Not shown: the IDE's Security Screen/ },
   { sub: [ws("**Routing is not built.** HotLoop talks to a device it can send a UDP datagram to. A controller on an MS/TP trunk behind a BACnet router, or on another BACnet network, is not reachable, and neither is a device only a BBMD can reach (foreign device registration). Address the router's own BACnet/IP side, or put a gateway in front:"), "**One BACnet network.** HotLoop talks to every device it can send a UDP datagram to. For a controller on an MS/TP trunk behind a BACnet router, address the router's own BACnet/IP side, or put a gateway in front:"] });
 add('flow/flowlab',
-  { sub: [ws('What is done: analog voltage in, analog current in, and thermocouple temperature in, finite or continuous, with a sample clock and an optional digital start trigger. What is not: digital in and out and counters use different read calls and are not built, and neither are writes, other trigger types, or scaling beyond what the module does.'), 'Analog voltage in, analog current in, and thermocouple temperature in, finite or continuous, with a sample clock and an optional digital start trigger.'] },
+  { cut: /Not yet built: digital in and out and counters/ },
   { cut: /That is the event structure, and it is not built/ },
   { cut: /A scripted serial device, to test a cable pull or a run of garbage frames, is not built/ });
 add('iot/dashboards', { drop: /^- \*\*Holding a button\.\*\*/ });
