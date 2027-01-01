@@ -5,17 +5,17 @@ description: "See Flow's measured start time, memory, throughput and latency on 
 editUrl: false
 ---
 
-Absolute numbers only. A side-by-side table moves every time the box changes, and it ends up describing the other thing more than this one.
+Every number here is absolute, because a side-by-side table moves every time the box changes.
 
-Flow answers about 15,000 requests a second on a desktop and about 13,000 a second on a low-cost ARM board, in under 30 MiB of memory on the desktop and 42 MiB on the board. That is the whole point of a flow engine small enough for the box on the plant floor.
+Flow answers about 15,000 requests a second on a desktop and about 13,000 a second on a low-cost ARM board. It does that in under 30 MiB of memory on the desktop and 42 MiB on the board, which is the point of a flow engine small enough for the box on the plant floor.
 
 ## The flow
 
-Five nodes: an HTTP endpoint, three property edits, a reply. It's the shape of a small real flow, which is what a benchmark of a flow engine should be about. The load generator is closed-loop: each client sends the next request when the last one came back, so it measures what the far end can absorb and cannot produce the misleading latency an open-loop generator reports when the target falls behind.
+Five nodes: an HTTP endpoint, three property edits, a reply. It's the shape of a small real flow, which is what a benchmark of a flow engine should be about. The load generator is closed-loop. Each client sends the next request when the last one came back, so it measures what the far end can absorb and never produces the misleading latency an open-loop generator reports when the target falls behind.
 
 ## Run it yourself
 
-`hotloop-flow bench` ships in the binary. `-launch` starts the binary, times how long until the flow answers (cold start), reads the process's resident memory two seconds later (idle), then samples it through the load and keeps the peak. `-target` without `-launch` drives an instance that is already running, a container or a pod, over HTTP, for throughput and latency.
+`hotloop-flow bench` ships in the binary. `-launch` starts the binary and times how long until the flow answers (cold start). It reads the process's resident memory two seconds later (idle), then samples it through the load and keeps the peak. `-target` without `-launch` drives an instance that is already running, a container or a pod, over HTTP, and measures throughput and latency.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -38,7 +38,7 @@ Measured on an x86 desktop (24 CPUs), with the native static binary, three runs 
 
 ## Results on a low-cost ARM64 box
 
-Measured on one low-cost ARM board with 8 GB, with its clock capped at 2.0 GHz, as a pod on k3s, with nothing else on the node. The same flow, three runs, each in a fresh pod.
+Measured on one low-cost ARM board with 8 GB, its clock capped at 2.0 GHz, as a pod on k3s alone on the node. The same flow, three runs, each in a fresh pod.
 
 | <span class="sr-only">Details</span> | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
@@ -48,18 +48,18 @@ Measured on one low-cost ARM board with 8 GB, with its clock capped at 2.0 GHz, 
 | HTTP latency p50 / p95 / p99 | 0.48 / 1.45 / 2.78 ms | 0.48 / 1.42 / 2.72 ms | 0.48 / 1.44 / 2.74 ms |
 | Engine, per message | 8.15 µs | 7.74 µs | 7.89 µs |
 
-Held for 600 seconds, the same command on the same board settles at 11.4k req/s with p50 at 0.58 ms and p99 at 3.00 ms. The board runs on a bare heatsink with no active cooler and throttles under that much load, so that is the honest figure for a box that stays loaded.
+Held at full load for 600 seconds, the same command on the same board settles at 11.4k req/s with p50 at 0.58 ms and p99 at 3.00 ms. The board runs on a bare heatsink with no active cooler and throttles under that much load, so that is the figure to plan around for a box that stays loaded.
 
-### What these numbers are not
+### What these numbers measure
 
-**HTTP throughput includes the HTTP stack.** It's what a client of your flow experiences. It is not a measurement of the scheduler. The engine rows are, with no I/O in the path at all.
+**HTTP throughput includes the HTTP stack.** It's what a client of your flow experiences, and the engine rows measure the scheduler with no I/O in the path at all.
 
-**One flow shape, one payload size, one concurrency.** A flow doing real I/O, an MQTT publish or a database write, is dominated by the I/O. These numbers are the runtime's own overhead, not a promise about every workload.
+**One flow shape, one payload size, one concurrency.** A flow doing real I/O, an MQTT publish or a database write, is dominated by the I/O. These numbers are the runtime's own overhead on one workload.
 
-**The tail moves more than the median.** Under saturation everything queues and queueing owns p99. The median is where the cost of handling a request shows up.
+**The tail moves more than the median.** Under saturation everything queues and queueing owns p99, while the median is where the cost of handling a request shows up.
 
-**This is the bench flow, not durable wires.** Nothing here measures the store behind a durable wire or SD card writes.
+**This is the bench flow.** The store behind a durable wire and SD card writes are measured on the durable state page.
 
 ## Memory
 
-RSS is the process's own resident memory, read from `/proc`. It is not what `podman stats` reports, which shows what the kernel charges to the container and can read much lower than the process really holds.
+RSS is the process's own resident memory, read from `/proc`. `podman stats` reports what the kernel charges to the container, which can read much lower than the process really holds.

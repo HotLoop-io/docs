@@ -6,26 +6,16 @@ editUrl: false
 ---
 
 The Function node runs on the JavaScript interpreter (see [Security posture](/flow/security/)). A call
-costs 11.6 to 13.7 µs. It is not a boundary against memory: a function that
-allocates in a loop grows the Go heap until the pod dies, and all the JavaScript interpreter can do
-about it is a wall-clock timeout.
+costs 11.6 to 13.7 µs, but it is not a boundary against memory. A function that allocates in a loop grows the Go heap until the pod dies, and all the JavaScript interpreter can do about it is a wall-clock timeout.
 
-That costs 184 to 196 µs a call, fifteen to sixteen times
+Its linear memory has a hard ceiling, and a guest that allocates past it gets a trap while the host carries on unbothered. That costs 184 to 196 µs a call, fifteen to sixteen times
 a JavaScript interpreter call. Worth paying exactly when you're running code you don't fully trust,
 and not otherwise.
 
-A flow runs a WASM guest through a plugin: a signed module with a descriptor the
-editor draws its dialog from, which gets no host access unless it asks and you
-say yes. Memory is capped per node, a message gets a timeout, and a guest that
-blows past either traps, lands at a Catch node with the reason, and takes nothing
-else down. All of it is in [Plugins without npm](/flow/plugins/), including how
-you trust a publisher's key and what the refusals say. What it means for you:
-the thing Node-RED needs npm and a whole Node.js install for, Flow runs as a
-sandboxed file you can verify before it loads.
+A flow runs a WASM guest through a plugin. A plugin is a signed module with a descriptor the editor draws its dialog from, and it gets host access only when it asks and you say yes. Memory is capped per node and a message gets a timeout. A guest that blows past either traps and lands at a Catch node with the reason, and it takes nothing else down. All of it is in [Plugins without npm](/flow/plugins/), including how
+you trust a publisher's key and what the refusals say. Node-RED needs npm and a whole Node.js install for this job. Flow runs it as a sandboxed file you can verify before it loads.
 
-A plugin can be written in Rust, TinyGo, Zig or AssemblyScript instead of
-JavaScript, so the signal processing an OT flow actually wants runs compiled,
-with a memory ceiling it can't argue with.
+A plugin can be written in Rust, TinyGo, Zig or AssemblyScript instead of JavaScript. The signal processing an OT flow actually wants then runs compiled, with a memory ceiling it can't argue with.
 
 The guest ABI is three exports, two of them allocator hooks, and it's that small. Every export is attack surface, and one more thing every guest
 author has to get right.
@@ -36,13 +26,11 @@ author has to get right.
 | `hotloop_flow_alloc` | `(size i32) -> i32` | yes |
 | `hotloop_flow_free` | `(ptr i32, size i32)` | no |
 
-The `i64` result packs an offset in the high 32 bits and a length in the low 32,
-pointing at a JSON response in the guest's own memory. Everything crosses as
+The `i64` result packs an offset in the high 32 bits and a length in the low 32. It points at a JSON response in the guest's own memory. Everything crosses as
 JSON, so a guest in any language can produce it without a shared schema
 compiler.
 
-The limits are small. This runs on edge hardware next to the flows
-that actually matter, and a node that needs more should have to say so:
+The limits are small. This runs on edge hardware next to the flows that actually matter, so a node that needs more has to say so:
 
 | Limit | the JavaScript interpreter | WASM |
 |---|---|---|
@@ -50,4 +38,4 @@ that actually matter, and a node that needs more should have to say so:
 | Memory ceiling | none enforceable | 16 MiB a node unless the plugin says otherwise, 64 MiB at most unless you raise `plugins.maxMemoryMiB`, hard |
 | Max output | 16 MiB | 8 MiB |
 
-Both runtimes are pure Go with no cgo.
+Both runtimes are pure Go with no cgo. Pull in one cgo dependency and the static binary and the distroless image go with it.
