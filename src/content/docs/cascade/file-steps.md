@@ -5,10 +5,10 @@ description: "Read, write, list and move files, build CSV or Excel, and read a P
 editUrl: false
 ---
 
-Let a workflow handle files in one directory you choose. The file steps work in
-`HOTLOOP_CASCADE_FILES_DIR` and stay inside it, so nothing outside that directory
-is touched. They read, write, list, move and delete files, build CSV or Excel
-files, and read Excel or a PDF's text. A trigger fires when a file shows up. The
-steps are on, because with none named they work in `files/` inside the data
+Let a workflow handle files in one directory you choose. The file steps work
+inside `HOTLOOP_CASCADE_FILES_DIR`, so nothing outside that directory is touched.
+They read, write, list, move and delete files, and they build CSV or Excel files.
+They also read Excel and a PDF's text, and a trigger fires when a file shows up.
+The steps are on: with none named, they work in `files/` inside the data
 directory. The chart gives them a volume of their own mounted at `/files`. Set
 the variable to `off` to turn them off.
