@@ -77,14 +77,7 @@ It is for people and for tools that want to look before they import. Import work
 Nothing is saved until every check passes:
 
 1. **The file.** It is JSON, with the right `format` and a version this build reads. It has no field this build does not know, and its kind is `cards`.
-2. **Your changes to it.** You can give it a new id or name, skip the assignments, and set the **map**. The map has these parts:
-
-* `tags` maps a whole key to a whole key. The old key is the tag as the file names it, or as it reads once the device has moved.
-* `devices` maps id to id. It also moves the device part of every tag the `tags` map does not name. Moving a screen from one PLC to another is therefore one entry.
-* `entities`, `scripts`, `recipes` and `equipment` map ids one by one. Ids are numbers that mean something only where they were made.
-
-A trend's legend text moves with its tag. A map entry no card used is a warning. A mapping that did nothing is how a screen ends up pointing at the old thing.
-
+2. **Your changes to it.** You can give it a new id or name, skip the assignments, and set the **map**. The map has `tags` (whole key to whole key, as the file names the tag or as it reads once the device has moved) and `devices` (id to id, which also moves the device part of every tag the `tags` map does not name, so moving a screen from one PLC to another is one entry). It also has `entities`, `scripts`, `recipes` and `equipment`, which map ids one by one because ids are numbers that mean something only where they were made. A trend's legend text moves with its tag. A map entry no card used is a warning, because a mapping that did nothing is how a screen ends up pointing at the old thing.
 3. **The Glass screen's own rules.** These cover the id, the name, every card's config, the sizes and the byte limit. They are checked in the form that is stored.
 4. **Everything the cards name, all of it.** Each missing tag, entity, script, recipe, device and equipment id is listed, not only the first. One pass says what to map. A button or setpoint on a tag that is not writable is `writable`. A button value or setpoint limit outside the tag's range is `screen`. A role that does not exist is `screen` too.
 5. **The id and the assignments.** An id that is taken is `exists`, unless you asked to **replace** it. Replace saves over that Glass screen at the version it has now. A save made while you were looking is therefore a `409`, not an overwrite.

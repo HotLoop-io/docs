@@ -96,13 +96,7 @@ next start sends everything from there.
 **It says out loud what it can't send.** Two things can't be caught up, and
 both go in the system log, with how many and when they were taken:
 
-- Readings older than HotLoop's own retention by the time the target is back.
-  They're gone from HotLoop too. The log names the exact range.
-- Readings the target's database refuses outright: a value its column can't
-  hold, a check constraint somebody put on the table. The batch is split
-  until the readings it won't take are found, so one bad reading never holds
-  up the rest, and those are counted as refused. That's said at most once a
-  minute, because a tag the database can't hold is refused on every poll.
+- Readings older than HotLoop's own retention by the time the target is back. They are gone from HotLoop too, and the log names the exact range. - Readings the target's database refuses outright: a value its column can't hold, a check constraint somebody put on the table. The batch is split until the readings it won't take are found, so one bad reading never holds up the rest, and those are counted as refused. That's said at most once a minute, because a tag the database can't hold is refused on every poll.
 
 A database that won't let HotLoop in at all (wrong password, no insert
 permission, the table missing a column) is **down**, never "refusing". The
@@ -148,21 +142,7 @@ helper running beside it doesn't, or everything would go out twice.
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- The port defaults to 5432. The table defaults to `hotloop_history`, and can
-  carry a schema (`history.hotloop`). The schema has to exist.
-- If the database has the TimescaleDB extension, the table HotLoop makes is a
-  hypertable on `ts`. If making it one fails, the table stays plain, it still
-  takes every reading, and the system log says why.
-- The login needs to connect, create the table the first time (or you create
-  it, with the six columns above), and insert into it. Nothing else. A login
-  that can read the table but not insert into it is a target that's down, not
-  one refusing readings.
-- `useTls` checks the server's certificate (`sslmode=verify-full`).
-  `insecureSkipVerify` encrypts without checking it (`sslmode=require`).
-  Without `useTls` the connection isn't encrypted (`sslmode=disable`).
-- NaN and the infinities go in as they are: `double precision` holds them.
-- Statements aren't prepared, so a PgBouncer in transaction mode in front of
-  the database is fine.
+- The port defaults to 5432, and the table to `hotloop_history`. The table can carry a schema (`history.hotloop`), which has to exist. - If the database has the TimescaleDB extension, the table HotLoop makes is a hypertable on `ts`. If making it one fails, the table stays plain, it still takes every reading, and the system log says why. - The login needs to connect, create the table the first time (or you create it, with the six columns above), and insert into it. Nothing else. A login that can read the table but not insert into it is a target that's down, not one refusing readings. - `useTls` checks the server's certificate (`sslmode=verify-full`). `insecureSkipVerify` encrypts without checking it (`sslmode=require`). Without `useTls` the connection isn't encrypted (`sslmode=disable`). - NaN and the infinities go in as they are: `double precision` holds them. - Statements aren't prepared, so a PgBouncer in transaction mode in front of the database is fine.
 
 The table, if you'd rather make it yourself:
 
@@ -185,25 +165,7 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- The port defaults to 1433, the table to `hotloop_history` in the `dbo`
-  schema. A schema in front (`history.hotloop`) is used as given, and has to
-  exist.
-- The database has to exist. HotLoop makes the table, not the database.
-- The table HotLoop makes has `ts` as `datetime2(6)`, the names as
-  `nvarchar`, `value` as `float`, `string_val` as `nvarchar(max)`, and the
-  primary key `(device_id, tag_name, ts)`. That key is why a tag name can be
-  380 characters at most, and a longer one is refused as a reading and said
-  so: a clustered key may be 900 bytes.
-- The login needs to connect, create the table the first time (or you create
-  it, with those six columns), and insert into it. A login that can read the
-  table but not insert is a target that's down, not one refusing readings.
-- **NaN and the infinities go in with their time and quality and no number.**
-  SQL Server's `float` can't hold them. The reading is there, and
-  `value` is NULL.
-- SQL Server encrypts the login itself, so the password never crosses in the
-  clear. `useTls` encrypts the readings too and checks the server's
-  certificate; `insecureSkipVerify` encrypts without checking it.
-- A reading already there is skipped, so sending one twice is one row.
+- The port defaults to 1433, the table to `hotloop_history` in the `dbo` schema. A schema in front (`history.hotloop`) is used as given, and has to exist. - The database has to exist. HotLoop makes the table, not the database. - The table HotLoop makes has `ts` as `datetime2(6)`, the names as `nvarchar`, `value` as `float`, `string_val` as `nvarchar(max)`, and the primary key `(device_id, tag_name, ts)`. That key is why a tag name can be 380 characters at most, and a longer one is refused as a reading and said so: a clustered key may be 900 bytes. - The login needs to connect, create the table the first time (or you create it, with those six columns), and insert into it. A login that can read the table but not insert is a target that's down, not one refusing readings. - **NaN and the infinities go in with their time and quality and no number.** SQL Server's `float` can't hold them, so the reading is there and `value` is NULL. - SQL Server encrypts the login itself, so the password never crosses in the clear. `useTls` encrypts the readings too and checks the server's certificate; `insecureSkipVerify` encrypts without checking it. - A reading already there is skipped, so sending one twice is one row.
 
 The table, if you'd rather make it yourself:
 
@@ -229,29 +191,7 @@ CREATE TABLE dbo.hotloop_history (
 One kind for both: they speak the same protocol and take the same statements
 here, and both are run in the test suite.
 
-- The port defaults to 3306, the table to `hotloop_history`. A name with the
-  database in front (`other.hotloop`) is used as given. The database has to
-  exist; HotLoop makes the table, not the database.
-- The table HotLoop makes is InnoDB with `ts` as `DATETIME(6)` in UTC,
-  `value` as `DOUBLE`, `string_val` as `LONGTEXT`, and the primary key
-  `(device_id, tag_name, ts)`. The names are `utf8mb4_bin`, because HotLoop's
-  tag names are case sensitive and the servers' default collation isn't:
-  `Temp` and `TEMP` would be one key. That key is why a tag name can be 512
-  characters at most, and a longer one is refused as a reading and said so.
-- **INSERT is the only privilege it needs** once the table is there, and
-  CREATE the first time if you'd rather HotLoop made it. It doesn't read the
-  table, and it doesn't use `ON DUPLICATE KEY UPDATE`, which would ask for
-  UPDATE too: a reading that's already there is a duplicate on the primary key,
-  and that is skipped.
-- **NaN and the infinities go in with their time and quality and no number.**
-  `DOUBLE` can't hold them. `value` is NULL.
-- A duplicate on some other unique index somebody added is not the same
-  reading: it's refused and said so, like a check constraint.
-- `useTls` encrypts and checks the server's certificate;
-  `insecureSkipVerify` encrypts without checking it. Without `useTls` the
-  password still doesn't cross in the clear (MySQL 8's default login sends it
-  encrypted with the server's key), but anybody in the middle could swap that
-  key, so say `useTls` for anything that isn't on the plant's own wire.
+- The port defaults to 3306, the table to `hotloop_history`. A name with the database in front (`other.hotloop`) is used as given. The database has to exist; HotLoop makes the table, not the database. - The table HotLoop makes is InnoDB with `ts` as `DATETIME(6)` in UTC, `value` as `DOUBLE`, `string_val` as `LONGTEXT`, and the primary key `(device_id, tag_name, ts)`. The names are `utf8mb4_bin`, because HotLoop's tag names are case sensitive and the servers' default collation isn't: `Temp` and `TEMP` would be one key. That key is why a tag name can be 512 characters at most, and a longer one is refused as a reading and said so. - **INSERT is the only privilege it needs** once the table is there, and CREATE the first time if you'd rather HotLoop made it. It doesn't read the table, and it doesn't use `ON DUPLICATE KEY UPDATE`, which would ask for UPDATE too: a reading that's already there is a duplicate on the primary key, and that is skipped. - **NaN and the infinities go in with their time and quality and no number.** `DOUBLE` can't hold them, so `value` is NULL. - A duplicate on some other unique index somebody added is not the same reading: it's refused and said so, like a check constraint. - `useTls` encrypts and checks the server's certificate; `insecureSkipVerify` encrypts without checking it. Without `useTls` the password still doesn't cross in the clear (MySQL 8's default login sends it encrypted with the server's key), but anybody in the middle could swap that key, so say `useTls` for anything that isn't on the plant's own wire.
 
 The table, if you'd rather make it yourself:
 

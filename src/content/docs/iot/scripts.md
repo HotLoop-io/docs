@@ -39,23 +39,8 @@ A script speaks the automation language and runs on the same sequence runner a r
 ```
 
 * **`id`** is lowercase letters, digits and underscores, starting with a letter. It is also its entity's object id, so this one is `script.cip_cycle`, and it never changes.
-* **`fields`** are what a run takes. They are the same typed inputs everywhere in HotLoop:
-
-* `number` with `min`, `max`, `step` and `unit`.
-* `text` with `max_length` and `pattern`.
-* `boolean`.
-* `select` with `options`.
-* `entity` with the `domain`s it takes.
-* `duration` (seconds, or `90s`, `1h30m`).
-* `alarm` and `tag`.
-
-Each field can be `required` or have a `default`. A default its own field would refuse is refused when you save. A step reads a field as `vars.<name>`.
-
-* **`sequence`** is the whole automation language, and [Automations](/iot/automations/) has every step. The step types are:
-
-* `call_service`, `write_tag`, `condition`, `wait` and `stop`.
-* `call_script`, `set_variable`, `delay`, `log_event` and the rest.
-
+* **`fields`** are what a run takes. They are the same typed inputs everywhere in HotLoop: `number` with `min`, `max`, `step` and `unit`, `text` with `max_length` and `pattern`, `boolean`, `select` with `options`, `entity` with the `domain`s it takes, `duration` (seconds, or `90s`, `1h30m`), `alarm` and `tag`. Each field can be `required` or have a `default`. A default its own field would refuse is refused when you save. A step reads a field as `vars.<name>`.
+* **`sequence`** is the whole automation language, and [Automations](/iot/automations/) has every step. The step types are `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` and the rest.
 * **`mode`** and **`maxRuntimeSec`** are below.
 
 A script is compiled when it is saved, like a rule. These are all refused at save:

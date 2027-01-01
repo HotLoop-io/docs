@@ -21,7 +21,7 @@ The driver covers equipment that speaks lines of text or simple frames over a so
 | `rfc2217://host:4001` | a serial port on a network adapter that speaks RFC 2217. The baud rate, data bits, parity and stop bits are sent to the adapter, so the definition's settings reach the line |
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | a serial port of this box, such as a USB adapter |
 
-3. Pick the options, for example `{"definition":"denon-avr-telnet"}`. Every option is below.
+3. Pick the options, for example `{"definition":"denon-avr-telnet"}`. Here is every option for step 3.
 
 * `definition` is the id.
 * `version` pins a version, and empty is the newest.

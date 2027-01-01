@@ -833,8 +833,7 @@ not this user's.
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-Forgets a certificate. Attaching it again makes it work again. `404` when it is
-not this user's. Deleting the user deletes its certificates.
+Forgets a certificate, and attaching it again makes it work again. `404` when it is not this user's, and deleting the user deletes its certificates.
 
 ## Status and diagnostics
 
@@ -1066,8 +1065,7 @@ The device, its tags and its labels.
 
 ### `DELETE /api/devices/{id}`
 
-Deletes the device, its tags and their entities. **Its history is kept.**
-`{"deleted":"tank-farm"}`, or `404`.
+Deletes the device, its tags and their entities, and **its history is kept**. `{"deleted":"tank-farm"}`, or `404`.
 
 ### `POST /api/devices/{id}/enabled`
 

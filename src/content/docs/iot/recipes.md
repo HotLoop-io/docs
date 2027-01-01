@@ -78,12 +78,7 @@ You apply one from any of these, and every one of them does exactly what follows
 
 Before a single value goes anywhere, HotLoop checks all of this:
 
-* The parameters are checked against their fields. **A value is never moved to fit.** The number that goes to the plant is exactly the one somebody entered, or nothing goes:
-
-* 450 on a field whose maximum is 400 is refused, not clamped to 400.
-* `"250"` for a number is refused, not parsed.
-* 255 on a step of 10 is refused, not rounded.
-
+* The parameters are checked against their fields. **A value is never moved to fit.** The number that goes to the plant is exactly the one somebody entered, or nothing goes. For example, 450 on a field whose maximum is 400 is refused, not clamped to 400. `"250"` for a number is refused, not parsed. 255 on a step of 10 is refused, not rounded.
 * The recipe's own permission, when it names one (below), and the MCP write switches, for an agent.
 * The precondition, evaluated against the plant as it is now.
 * Every data expression. One that fails refuses the recipe, because a target is never sent without the value it was meant to have.

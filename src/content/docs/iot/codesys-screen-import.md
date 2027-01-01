@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
 :::
 
 Your operators already know their CODESYS screen, so it comes with you. Export it from the IDE and import it into HotLoop. It opens as a HotLoop screen on the same PLC's variables. This is the way off WebVisu. The PLC keeps running its program while HotLoop reads it through the OPC UA connector, and the screen is HotLoop's. HotLoop for CODESYS runs the Edge, so this is its import too.
@@ -81,6 +81,6 @@ A TwinCAT `.TcVIS` file is the same visualization in the IDE's object archive XM
 - Buttons: every plain assignment in a button's input action becomes a button card that writes that value to X. Examples are `X := 5`, `X := TRUE` and `X := E_PMLCommand.ePMLCommand_Start`. The caption comes over as a label. A configured Toggle input becomes the pair of buttons, on and off. Code that is more than an assignment (a condition, a call, arithmetic) is reported with its text.
 - Enumerations: the OMAC PackML members (`E_PMLCommand`, `E_PMLUnitMode`) are known. Their numbers come from Beckhoff's PackML_HMI_Example configuration and the SPT-Libraries `E_PMLUnitMode` declaration. Any other enumeration goes in the import's `enums` (`{"E_Own.eOwn_Go": 7}`). A member with no known number is written by its name, and the report says so.
 - Expressions: a lamp's variable and an invisible variable can compare one tag with a number, TRUE, FALSE or an enumeration member. The operators are `=`, `<>`, `<`, `<=`, `>` and `>=`. They can also use NOT, AND and OR, with brackets. They become a symbol rule. See DASHBOARDS.md for a lamp's `lit` rule and a symbol's `show` and `colors` rules, which can combine rules with `all` and `any`. A comparison of two tags, arithmetic, and calls are reported with the part that the rule cannot say.
-- Frames: a frame shows another visualization, so send the project's other files with the first. In the API that is `codesysRelated`. In the dialog you pick several files, and the first is the screen. The frame's visualization is placed in the frame. Each input it takes is bound to the variable the frame was given. So V_Module's `HMI` becomes `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`. A frame whose visualization is not among the files is reported with its name.
+- Frames: a frame shows another visualization, so send the project's other files with the first. In the API that is `codesysRelated`, and in the dialog you pick several files and the first is the screen. The frame's visualization is placed in the frame, and each input it takes is bound to the variable the frame was given. So V_Module's `HMI` becomes `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`. A frame whose visualization is not among the files is reported with its name.
 
 The PackML set (V_Main with V_Module and V_MachineModule) maps 60 elements, and none are left unmapped.

@@ -86,32 +86,10 @@ For the same reason, the logbook holds back a change into unavailable or unknown
 
 ## Narrow the list by place, entity, person, kind, or time
 
-* **Where:** a node of the equipment tree and everything under it. HotLoop turns a place into every name the trails know it by:
-
-* The entities there, by their own place, else their device's, the same rule the Entities screen uses.
-* The devices there and every tag on them.
-* The alarms on those tags.
-* The automations with a trigger on any of it.
-* The node itself, for its configuration changes.
-* An automation run is also in a place if it wrote there while it ran, whatever triggered it.
-
+* **Where:** a node of the equipment tree and everything under it. HotLoop turns a place into every name the trails know it by: the entities there (by their own place, else their device's, the same rule the Entities screen uses), the devices there and every tag on them, the alarms on those tags, the automations with a trigger on any of it, and the node itself for its configuration changes. An automation run is also in a place if it wrote there while it ran, whatever triggered it.
 * **UniFi events:** a UniFi console's events are found by the network, not by anything a person placed on the tree. They belong to the switch a linked device hangs off and to every switch between it and the gateway. A switch dropping therefore shows under every line it feeds. A console placed on the tree finds the events about everything it adopted. See [UniFi Network](/iot/unifi/#events).
-* **Entity:** the same, for one entity. It finds:
-
-* Its state changes.
-* Writes to it and its tags.
-* Its alarms.
-* The rules it triggers or that wrote to it.
-* Config changes to it or its tags.
-* An entity that has since been deleted is still found by the name it had.
-
-* **Who:** part of the actor, ignoring case. Examples:
-
-* `alice`.
-* `automation:cooldown`, which is the rule's runs and every write it made.
-* `mcp:`, which is everything any agent did.
-* A state change the equipment made on its own has no actor.
-
+* **Entity:** the same, for one entity: its state changes, writes to it and its tags, its alarms, the rules it triggers or that wrote to it, and config changes to it or its tags. An entity that has since been deleted is still found by the name it had.
+* **Who:** part of the actor, ignoring case: `alice`, `automation:cooldown` (the rule's runs and every write it made), `mcp:` (everything any agent did). A state change the equipment made on its own has no actor.
 * **Kinds:** any of the kinds in the table above.
 * **When:** `from` and `to`.
 

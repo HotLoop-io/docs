@@ -50,18 +50,7 @@ If somebody edited the rule by hand since it was made, the review shows that edi
 ```
 
 * **`id`** is lowercase letters, digits and underscores, starting with a letter.
-* **`inputs`** are the blanks, typed. They are the same fields as everywhere else in HotLoop:
-
-* `number` with `min`, `max`, `step` and `unit`.
-* `text` with `max_length` and `pattern`.
-* `boolean`.
-* `select` with `options`.
-* `entity` with the `domain`s it takes.
-* `duration` (seconds, or `90s`, `1h30m`).
-* `alarm` and `tag`.
-
-Each can be `required` or have a `default`.
-
+* **`inputs`** are the blanks, typed. They are the same fields as everywhere else in HotLoop: `number` with `min`, `max`, `step` and `unit`, `text` with `max_length` and `pattern`, `boolean`, `select` with `options`, `entity` with the `domain`s it takes, `duration` (seconds, or `90s`, `1h30m`), `alarm` and `tag`. Each can be `required` or have a `default`.
 * **`template`** is the rule, in the automation language ([Automations](/iot/automations/)). It holds `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` and `maxRuntimeSec`. It does not hold `id`, `name` or `enabled`, because those belong to each rule made from it.
 
 ### Each blank becomes the input's value, with its type
@@ -70,15 +59,7 @@ Each can be `required` or have a `default`.
 
 **`${pump}`** inside a string is replaced too, and how depends on where:
 
-* In an expression it goes in as a **literal**. That covers these places:
-
-* A rule's `condition`.
-* An action's `expression`.
-* A value in `dataExpressions`, `argExpressions`, `fieldExpressions` or `paramExpressions`.
-* Anything between `{{` and `}}` in a message.
-
-A string is quoted, a number is a number, and `true`, `false` and `nil` stay as they are. The condition above, with a limit of 40, is `float(states['sensor.tank_level']) < 40`.
-
+* In an expression it goes in as a **literal**. That covers a rule's `condition`, an action's `expression`, a value in `dataExpressions`, `argExpressions`, `fieldExpressions` or `paramExpressions`, and anything between `{{` and `}}` in a message. A string is quoted, a number is a number, and `true`, `false` and `nil` stay as they are. The condition above, with a limit of 40, is `float(states['sensor.tank_level']) < 40`.
 * Anywhere else it is plain text: `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`** is an entity input's domain. Use it for a service name that has to match whichever kind of entity got picked. `"${counter.domain}.reset"` is `counter.reset` for a PLC's counter and `input_counter.reset` for a counter helper.
@@ -145,13 +126,6 @@ A rule is a standing order to command equipment every time its trigger fires, so
 
 * **Blueprints** the plant wrote are in the `blueprints` table. The built-in ones are in the binary and never stored.
 * **A rule made from one** is a row in `automations` like any other. It carries `blueprint_id`, `blueprint_version` and `blueprint_inputs`, which say where it came from. `GET /api/automations` has them as `blueprintId`, `blueprintVersion` and `blueprintInputs`.
-* **Every change** is in the system log and the logbook, with who made it:
-
-* *blueprint created*.
-* *blueprint saved, now version 2*.
-* *automation made from blueprint motor_running_too_long version 1*.
-* *automation upgraded from blueprint pump_watch version 1 to 2*.
-* *blueprint deleted*.
-
+* **Every change** is in the system log and the logbook, with who made it. The lines read *blueprint created*, *blueprint saved, now version 2*, *automation made from blueprint motor_running_too_long version 1*, *automation upgraded from blueprint pump_watch version 1 to 2* and *blueprint deleted*.
 * **Backups** carry both the blueprints and every rule's pin, so a restored plant offers exactly the upgrades it offered before. A backup from before blueprints existed restores every rule as written by hand.
 * A rule whose blueprint is gone keeps running exactly as it is. An example is a built-in one a later release dropped. There is just nothing to upgrade it to.

@@ -58,12 +58,7 @@ JWT gets in).
 | `HOTLOOP_MCP_OIDC_REQUIRED_ROLE` | `mcp.oidc.requiredRole` | a realm role the caller must hold |
 | `HOTLOOP_MCP_OIDC_WRITE_ROLE` | `mcp.oidc.writeRole` | limits writes per caller, see below |
 
-A Vord access token is checked against the issuer's JWKS (found through its
-discovery document, cached ten minutes, refetched on an unknown `kid`): RS256
-or ES256 only, `iss` equal to the issuer, `aud` containing the audience, `exp`
-and `nbf` with 30 s of skew, and an `email` (or `preferred_username`) claim.
-Vord puts only `account` in `aud` by default; give the client scope an
-audience mapper for the audience you set.
+A Vord access token is checked against the issuer's JWKS, found through its discovery document, cached ten minutes and refetched on an unknown `kid`. Only RS256 or ES256 pass. The token needs `iss` equal to the issuer, `aud` containing the audience, `exp` and `nbf` with 30 s of skew, and an `email` (or `preferred_username`) claim. Vord puts only `account` in `aud` by default; give the client scope an audience mapper for the audience you set.
 
 A hub assertion is `typ` `fb-assert+jwt`, EdDSA, `iss` `fireball-hub`,
 `aud` the configured audience (the Hub module sends `hotloop`), unexpired, signed
@@ -145,14 +140,7 @@ or `switch.conveyor_run`, wrapping one or more tags. See
 [Entities](/iot/entities/). For an agent they are usually the better handle:
 the name means something, and the entity knows what you can do to it.
 
-`list_entities` filters by `domain`, by `equipment` (a node of the equipment
-tree by id, name or path of names like `Plant A/Packing`, matching everything
-at or under it, an entity's own place winning over its device's), by `label`
-(label_id or name; an entity matches if it carries the label or its device
-does) and by `query`, a substring of the entity_id or name. Each result carries
-its current state and quality and the services it takes, as `domain.service`.
-An entity with no services is read-only. The services come from the entity
-layer, so a domain that gains one there shows up here with no change.
+`list_entities` filters by `domain`, by `equipment`, by `label` and by `query`, a substring of the entity_id or name. An `equipment` is a node of the equipment tree by id, name or path of names like `Plant A/Packing`. It matches everything at or under it, and an entity's own place wins over its device's. A `label` is a label_id or name, and an entity matches if it carries the label or its device does. Each result carries its current state and quality and the services it takes, as `domain.service`. An entity with no services is read-only. The services come from the entity layer, so a domain that gains one there shows up here with no change.
 
 `get_states` takes `entity_ids` and answers each with its state, quality,
 attributes and `last_changed`. It holds the same line `read_tag` does: an
@@ -185,32 +173,11 @@ that no console is read in its process: it never logs in to one, because the
 Gateway beside it already holds the session. Ask the Gateway's endpoint. See
 [UniFi Network](/iot/unifi/).
 
-`get_network_topology` is the map: each switch, access point and gateway under
-the one it is plugged into, with the port on both ends, the link, how many
-clients are on it, and the HotLoop devices linked to a client below it. That
-last part is the blast radius: it names the PLCs that lose their network if
-that switch goes. A switch the console lists as plugged into nothing says so
-and is not hung off the gateway. `get_network_events` is the console's newest
-events, newest first, with its own sentence, a warning flag where the console
-calls it negative, and whether the events websocket is live. Both take the
-console's `deviceId`, which can be left out when HotLoop reads only one, and
-both read the driver's last read like `find_network_client`, so they cost the
-console nothing and say the same thing in an `--mcp-stdio` helper: no console
-is read in that process. Older events are in `get_logbook`, filed under the
-switch or access point they were about.
+`get_network_topology` is the map: each switch, access point and gateway under the one it is plugged into, with the port on both ends, the link, how many clients are on it, and the HotLoop devices linked to a client below it. That last part is the blast radius, because it names the PLCs that lose their network if that switch goes. A switch the console lists as plugged into nothing says so and is not hung off the gateway. `get_network_events` is the console's newest events, newest first, with its own sentence, a warning flag where the console calls it negative, and whether the events websocket is live. Both take the console's `deviceId`, which can be left out when HotLoop reads only one. Both read the driver's last read like `find_network_client`, so they cost the console nothing. In an `--mcp-stdio` helper they say the same thing: no console is read in that process. Older events are in `get_logbook`, filed under the switch or access point they were about.
 
 ### The logbook
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see
-[Logbook](/iot/logbook/)): state changes, writes, alarm transitions,
-automation runs and configuration changes, newest first. It narrows by
-`entity`, by `equipment` (id, name or path, and everything under it; a name
-that matches two nodes is an error listing both), by `actor` (part of it:
-`mcp:` finds everything any agent did), by `kinds`, and by `minutes` back
-(default a day). A page with more after it ends by saying what to pass as
-`before` for the next. For "what happened before this went wrong" it is the
-better `recent_events`: the equipment's own state changes are in it, and the
-Safe writes' lines are not in it twice.
+`get_logbook` is the timeline `GET /api/logbook` serves (see [LOGBOOK.md](LOGBOOK.md)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment`, by `actor`, by `kinds`, and by `minutes` back (default a day). An `equipment` is an id, name or path, and everything under it, and a name that matches two nodes is an error listing both. An `actor` is part of the name, so `mcp:` finds everything any agent did. A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
 
 ### Scripts
 
@@ -270,12 +237,7 @@ goes on to make meets Safe writes, as for a rule a person made. See
 
 ## Changing configuration
 
-Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them. None is a second implementation. Each is one route of the REST API, and a call runs through that route's own handler. The validation, the permission check, the
-runtime reload and the audit line are the route's, with the agent as the actor
-(`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver,
-a rule that does not compile, a blueprint input out of range or a tag the
-discovered device has not been accepted for are refused in the words the screen
-shows, and nothing was changed.
+Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them. None is a second implementation. Each is one route of the REST API, and a call runs through that route's own handler. The validation, the permission check, the runtime reload and the audit line are the route's, with the agent as the actor (`mcp:<client>`, or `mcp:<email>` with a Vord login). A device with no driver is refused in the words the screen shows. So are a rule that does not compile, a blueprint input out of range and a tag the discovered device has not been accepted for. Nothing is changed.
 
 Each takes the route's path values by name (`id`, `device`, `name`...), `body`,
 the same JSON the API takes ([The HTTP API](/iot/api/) has every body), and a **required**
@@ -434,13 +396,7 @@ and never opens its port.
 | `screen_import` | `POST /api/dashboards/import` | `dashboards.write` |
 | `perspective_import` | `POST /api/dashboards/import/perspective` | `dashboards.write` |
 
-`import_codesys_alarms` takes the file the CODESYS IDE's Export Alarms wrote, as
-`contentBase64` (the bytes as they are on disk, which the IDE writes as UTF-16) or
-as `content` (the text, if you have it as text), with the `deviceId` the alarms belong to and, if you
-want them, `application` and `defaultPriority`. Left alone it only previews: it
-says which alarms would come across and which would not, saves nothing, and needs
-no reason. With `apply` true it saves them as alarm definitions, and then it needs
-a reason and the MCP write switch like every tool that changes configuration.
+`import_codesys_alarms` takes the file the CODESYS IDE's Export Alarms wrote, as `contentBase64` or as `content`, with the `deviceId` the alarms belong to and, if you want them, `application` and `defaultPriority`. `contentBase64` is the bytes as they are on disk, which the IDE writes as UTF-16. `content` is the text, if you have it as text. Left alone it only previews: it says which alarms would come across and which would not, saves nothing, and needs no reason. With `apply` true it saves them as alarm definitions, and then it needs a reason and the MCP write switch like every tool that changes configuration.
 
 `screen_export` answers a Glass screen as a HotLoop screen file ([Screen files](/iot/screen-file/)),
 and `screen_import` takes one in, on this install or another. It asks first:
@@ -657,13 +613,7 @@ between a tool call and a machine that stand between an operator's click and one
 A **reason is required** and is recorded next to the write. An audit row nobody
 can interpret six months later is barely better than none.
 
-`call_service` gets exactly the same three, because it is nothing but writes
-through the same gate, and then the entity's own checks on top (a number's
-step and narrower range, a text's pattern, the entity not being disabled). A
-refusal at any of them is audited against the entity as well as the tag:
-source `mcp`, the client by name, the entity_id, the service and the call id,
-the same row a refused `write_tag` leaves plus the entity. A call without a
-reason is refused before anything is attempted, like `write_tag`.
+`call_service` gets exactly the same three, because it is nothing but writes through the same gate, and then the entity's own checks on top (a number's step and narrower range, a text's pattern, the entity not being disabled). A refusal at any of them is audited against the entity as well as the tag. The row has source `mcp`, the client by name, the entity_id, the service and the call id. It is the same row a refused `write_tag` leaves, plus the entity. A call without a reason is refused before anything is attempted, like `write_tag`.
 
 `trigger_automation` is gated identically, because a rule's actions can command
 equipment; otherwise it would be a way around the checks `write_tag` meets.
