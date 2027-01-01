@@ -9,7 +9,7 @@ Before any value moves a machine, it passes seven checks. This page shows each o
 
 Every value headed for a device goes through **one function that can't be routed around**: a click on a screen, `POST /api/write`, an entity service call, an automation, a script, a recipe, an agent over MCP. The policy lives there and only there, because a check copied into six call sites is a check somebody forgets to add to the seventh, and the seventh is always the one that writes to the live press. A test fails the build if anything in the runtime can reach a device's write except through the gate. The test proves it can fail by planting four kinds of bypass in a copy of the package and catching every one.
 
-Try the gate in [the interactive version on hotloop.io](https://hotloop.io/gateway/#the-gate): flip the switches, send a setpoint and watch where it bounces.
+Try the gate in [hotloop.io's interactive version](https://hotloop.io/gateway/#the-gate). Flip the switches, send a setpoint and watch where it bounces.
 
 ## Seven checks stand between a request and your machine
 
