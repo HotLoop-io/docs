@@ -11,7 +11,7 @@ This page also covers a few things that are newer than HotLoop core 4.33.1, the 
 
 Anything the web UI can do, your script can do with the same calls and the same permissions. This page lists every call the Gateway answers over HTTP, what it needs, what it takes and what it gives back. The web UI uses nothing else, because there is no private API behind the screens.
 
-This file is checked against the code. It fails the build if a route is missing from the [endpoint index](#endpoint-index), if the index lists one that does not exist, or if the permission written here is not the one the code checks. So the list of routes and who can call them matches the API as it runs today. The request and response shapes below were taken from a running Gateway, and the tests do not check those, so a change to a handler changes its section here too.
+Every build checks this file against the code. It fails if a route is missing from the [endpoint index](#endpoint-index), if the index lists a route that does not exist, or if a permission written here is not the one the code checks. The [permissions table](#permissions) gets the same check. So the list of routes and who can call them matches the API as it runs today. The request and response shapes below were taken from a running Gateway, and the checks skip those, so a change to a handler changes its section here too.
 
 Deeper background lives with each feature: [Authentication and users](/iot/authentication/),
 [Entities](/iot/entities/), [Plant tree](/iot/equipment/),
