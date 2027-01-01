@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Gateway 文档位置"
-description: "docs.embernet.ai 上介绍 HotLoop Gateway 的页面：它在 App Store 中的条目，以及提到它的每一页。"
+title: "部署 HotLoop Gateway"
+description: "查找 docs.embernet.ai 上关于 HotLoop Gateway 的所有页面，从 App Store 上架信息到部署它的平台页面。"
 sidebar:
   label: "在 EmberNET 文档中"
 ---
 
-HotLoop Gateway 是完整的历史数据库、报警服务器、自动化引擎和 MCP 接口。EmberNET 从 App Store 打包并部署它，EmberNET 文档介绍这一部分。
+从 EmberNET App Store 一次安装，就能得到带历史库、报警服务器、自动化引擎和 MCP 的 HotLoop Gateway。它在那里如何运行，EmberNET 文档有说明。
 
-它在 EmberNET 文档中的位置：
+在 EmberNET 文档中查找 HotLoop Gateway：
 
 - [EmberNET 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 - [App Store 概览](https://embernet.ai/docs/app-store/overview)

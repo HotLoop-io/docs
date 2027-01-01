@@ -1,13 +1,13 @@
 ---
-title: "HotLoop for CODESYS roadmap"
-description: "What HotLoop for CODESYS ships today, from the chart and provisioner to bare metal runs, and what it does next."
+title: "HotLoop for CODESYS roadmap: shipped and next"
+description: "See what HotLoop for CODESYS ships today, from the chart and provisioner to bare metal runs, and what comes next."
 sidebar:
   label: "Roadmap"
 ---
 
-What HotLoop for CODESYS ships today, and what it does next. [Where it stands](/codesys/where-it-stands/) has the proof.
+Here is what HotLoop for CODESYS ships today and what comes next, so you can plan your install. [Where it stands](/codesys/where-it-stands/) has the proof.
 
-## Shipped
+## Shipped today: what you can install now
 
 - A chart around HotLoop Edge with defaults for a runtime on a node: SQLite, one replica, tolerations that keep both pods through a lost control plane.
 - A provisioner that applies a profile and keeps it right, with a revision that protects what a person changed.
@@ -23,6 +23,6 @@ What HotLoop for CODESYS ships today, and what it does next. [Where it stands](/
 - [Release notes](/releases/codesys-0-3-10/) for every chart, 0.3.0 to 0.3.10.
 - Run on bare metal (2026-11-17), including an install from the real App Store page as staff do it, k3s v1.35.7, a node that really loses its link to the control plane with the pods kept, a download from the CODESYS IDE while the runtime stays up, a runtime on the host's own network beside the HotLoop pod on one node, and a runtime with user management on and a certificate-secured OPC UA endpoint.
 
-## Next
+## Next: more than one screen per profile
 
-- **More than one screen in a profile.** A profile will carry several screens, each made with no hand step.
+- **Several screens in one profile.** A profile will carry several screens, each made with no hand step.

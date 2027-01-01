@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Relay の掲載先"
-description: "HotLoop Relay を扱う docs.embernet.ai のページです。App Store の掲載情報と、これに触れているすべてのページを載せています。"
+title: "HotLoop Relayを展開"
+description: "HotLoop Relayに関するdocs.embernet.aiのすべてのページを、App Storeの掲載から展開を説明するページまで見つけられます。"
 sidebar:
   label: "EmberNET ドキュメントで"
 ---
 
-HotLoop Relay は、ポーリングして転送する、画面を持たない Sparkplug B エッジノードです。EmberNET が App Store からパッケージ化して展開し、その部分は EmberNET ドキュメントで説明しています。
+EmberNETのApp Storeから、インターフェースのないSparkplug Bノードを機械に置けます。HotLoop Relayは機械をポーリングしてすべての値を転送し、EmberNETのドキュメントでは、EmberNETがこれをどうパッケージ化して展開するかを説明しています。
 
-EmberNET ドキュメントでの掲載場所です。
+EmberNETのドキュメントでHotLoop Relayを探す:
 
 - [EmberNET の HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 - [App Store 概要](https://embernet.ai/docs/app-store/overview)

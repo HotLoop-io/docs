@@ -8,7 +8,7 @@ editUrl: false
 ---
 
 :::note[Edgeはバージョン4.18.10から利用できます]
-amd64、arm64、arm/v7向けにビルドしたイメージ `ghcr.io/hotloop-io/hotloop-edge:4.33.1`、または `https://hotloop.io/hotloop` のチャート `hotloop-edge` を取得します。イメージはamd64で約68 MB、armで64 MBで、どちらもログインなしで取得できます。Quadletユニットは [Podman Quadlet](/ja/install/quadlet/) の `edge/` ディレクトリにあり、[インストールページ](/ja/edge/install/) で各手順を案内します。Gatewayは4.5.0から、エッジから上位へSparkplugを配信してきました。4.18.10以降は、Edgeが同じ役割を専用の小さなイメージで担います。
+amd64、arm64、arm/v7向けにビルドしたイメージ `ghcr.io/hotloop-io/hotloop-edge:4.33.1`、または `https://hotloop.io/hotloop` のチャート `hotloop-edge` を取得します。イメージはamd64で約69 MB、armで64 MBで、どちらもログインなしで取得できます。Quadletユニットは [Podman Quadlet](/ja/install/quadlet/) の `edge/` ディレクトリにあり、[インストールページ](/ja/edge/install/) で各手順を案内します。Gatewayは4.5.0から、エッジから上位へSparkplugを配信してきました。4.18.10以降は、Edgeが同じ役割を専用の小さなイメージで担います。
 :::
 
 WANの障害で機械のそばの画面が消えてはなりません。Edgeなら消えません。Edgeはラインの横に取り付けるボックスです。機械を読み取り、その場でルールを実行するので、ラインは見え続けます。リンクが戻ると、見たことをプラント全体に伝えます。すべての書き込みは、HotLoopの他の部分と同じ書き込みゲートを通ります。

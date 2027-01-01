@@ -1,15 +1,15 @@
 ---
-title: "Il profilo"
-description: "L'unico input di HotLoop for CODESYS: un JSON con revisione, il dispositivo e le sue variabili, allarmi e una schermata, e come lo applica il provisioner."
+title: "Il profilo: un file configura le schermate"
+description: "Dai a HotLoop for CODESYS un file JSON con revisione, dispositivo e variabili, allarmi e una schermata, e costruisce e mantiene la tua configurazione."
 sidebar:
   label: "Il profilo"
 ---
 
-Un profilo è un file JSON in un Secret nel namespace dell'installazione, sotto la chiave `profile.json`. Non è nel chart né nell'immagine del provisioner, quindi entrambi sono generici e pubblici, e nulla in nessuno dei due nomina le variabili di qualcuno. Lo fornisce chi installa l'app. Su EmberNET lo Store lo scrive come `<release>-profile`.
+Descrivi il tuo PLC una volta, in un profilo, e HotLoop costruisce il resto. Un profilo è un file JSON in un Secret nel namespace dell'installazione, sotto la chiave `profile.json`. Vive fuori dal chart e dall'immagine del provisioner, quindi entrambi restano generici e pubblici e nessuno nomina le variabili di nessuno. Lo fornisce chi installa l'app. Su EmberNET lo scrive lo Store come `<release>-profile`.
 
 Il provisioner lo rilegge a ogni passaggio, quindi un profilo più recente raggiunge un'installazione in esecuzione senza riavvio.
 
-## La forma
+## Quattro chiavi descrivono l'intera configurazione
 
 | Chiave | Che cosa contiene |
 |---|---|
@@ -20,7 +20,7 @@ Il provisioner lo rilegge a ogni passaggio, quindi un profilo più recente raggi
 
 Un profilo crea una schermata. Crea un dispositivo da `device`, o più dispositivi da `devices`, descritto di seguito.
 
-## Un elenco di dispositivi
+## Aggiungi un elenco di dispositivi per listener e più protocolli
 
 Un profilo può contenere `devices` accanto a `device` o al suo posto. Ogni voce è il corpo del `POST /api/devices` di HotLoop (`id`, `name`, `protocol`, `address`, `enabled`, `pollIntervalMs`, `timeoutMs` e `config`, il blocco proprio del protocollo) con i suoi `tags`, i descrittori che HotLoop importa per il dispositivo: `name`, `address`, `dataType` e, facoltativamente, `unit`, `description` e `deviceClass`. Ciò copre un listener OPC UA PubSub (UADP) con i suoi `dataSets` RawData, un client OPC UA e più dispositivi in un solo profilo. A ogni passaggio:
 
@@ -29,9 +29,9 @@ Un profilo può contenere `devices` accanto a `device` o al suo posto. Ogni voce
 - niente di tutto ciò attende il server OPC UA del nodo, quindi un listener si limita ad ascoltare, e un runtime fermo o in riavvio non trattiene nient'altro (il `device` singolo legge ancora il runtime, e un passaggio con esso fermo lo dice e riprova);
 - senza `devices` il profilo funziona esattamente come prima, e con entrambi presenti si applicano entrambi.
 
-Che cosa significa per voi: un listener PubSub, come uno alimentato da [HotLoop Transmitter](/it/transmitter/overview/), torna configurato da solo senza alcun PLC da cui leggere.
+Per te significa che un listener PubSub, come uno alimentato da [HotLoop Transmitter](/it/transmitter/overview/), torna configurato da solo senza alcun PLC da leggere.
 
-## Un esempio
+## Un esempio funzionante da copiare
 
 Questo è il profilo dietro le schermate della [panoramica](/it/codesys/overview/), con il programma dimostrativo di HotLoop. `GVL_Demo` è l'elenco delle variabili del programma dimostrativo, e le etichette sono inventate.
 
@@ -60,9 +60,9 @@ Questo è il profilo dietro le schermate della [panoramica](/it/codesys/overview
 
 Il `tag` di una scheda è l'id del dispositivo, una barra e il nome del punto. I tipi di scheda, le condizioni di allarme e il resto delle chiavi di una schermata sono gli stessi delle [schermate Glass](/it/iot/dashboards/) di HotLoop e dell'[API HTTP](/it/iot/api/).
 
-## Che cosa ne fa il provisioner
+## Cosa fa il provisioner per te
 
 - **Crea il dispositivo** se non ce n'è uno, e aggiunge ogni variabile di `points` che il PLC ha e il dispositivo no.
-- **Non scrive mai nel PLC.** Ogni tag che crea è in sola lettura, e un profilo non ha modo di segnarne uno come scrivibile.
+- **Mantiene il tuo PLC in sola lettura.** Ogni tag che crea è in sola lettura, e un profilo non ha modo di marcarne uno come scrivibile.
 - **Crea gli allarmi e la schermata** quando mancano, e li sostituisce solo quando `revision` è maggiore di quella che li ha creati. Una modifica fatta da una persona alla schermata in HotLoop sopravvive quindi finché non esce un profilo più recente.
-- **Continua a controllare.** Ogni cinque minuti, e prima dopo un passaggio che non ha potuto terminare, perché il runtime o HotLoop non rispondevano ancora.
+- **Continua a controllare.** Controlla ogni cinque minuti, e prima dopo un passaggio che non è finito perché il runtime o HotLoop non rispondevano ancora.

@@ -5,16 +5,16 @@ sidebar:
   label: "La puerta de escritura"
 ---
 
-Esto puede mover maquinaria. Por eso aquí tiene exactamente lo que se interpone entre una petición y un dispositivo, en el orden en que lo ejecuta el código.
+Antes de que un valor mueva una máquina, pasa siete comprobaciones. Esta página muestra cada una en el orden en que las ejecuta el código. Su equipo se mueve solo cuando el tag está armado, las escrituras están activadas y el valor está en rango. Cada intento deja una fila de auditoría.
 
-Todo valor que va a un dispositivo pasa por **una sola función que no se puede esquivar**: un clic en una pantalla, `POST /api/write`, una llamada a un servicio de entidad, una automatización, un script, una receta, un agente por MCP. La política vive ahí y solo ahí, porque una comprobación copiada en seis sitios es una comprobación que alguien olvida añadir en el séptimo, y el séptimo siempre es el que escribe en la prensa en producción. Una prueba hace fallar la compilación si algo del runtime puede llegar a la escritura de un dispositivo sin pasar por la puerta, y demuestra que puede fallar plantando cuatro tipos de desvío en una copia del paquete y detectando cada uno.
+Cada valor con destino a un dispositivo pasa por **una sola función que no se puede esquivar**: un clic en una pantalla, `POST /api/write`, una llamada de servicio de una entidad, una automatización, un script, una receta, un agente por MCP. La política vive ahí y solo ahí, porque una comprobación copiada en seis sitios es una comprobación que alguien olvida añadir al séptimo, y el séptimo siempre es el que escribe en la prensa en marcha. Una prueba hace fallar la compilación si algo del runtime puede llegar a la escritura de un dispositivo sin pasar por la puerta. La prueba demuestra que puede fallar plantando cuatro tipos de elusión en una copia del paquete y detectando cada una.
 
-¿Prefiere sentirlo en lugar de leerlo? [hotloop.io tiene una versión interactiva](https://hotloop.io/gateway/#the-gate). Accione los interruptores, envíe una consigna y vea exactamente dónde rebota.
+Pruebe la puerta en [la versión interactiva de hotloop.io](https://hotloop.io/gateway/#the-gate). Mueva los interruptores, envíe una consigna y vea dónde rebota.
 
-## Las comprobaciones, en orden
+## Siete comprobaciones se interponen entre una petición y su máquina
 
-1. **El solicitante puede escribir.** Esto ocurre en la puerta de la API, antes de la puerta de escritura. Un usuario con sesión necesita `values.write` para llamar a `POST /api/write`: los operadores y administradores lo tienen, los visores no, y sin él la API responde 403. La puerta de un agente es el token bearer de MCP, y sin él recibe un 401 y ni siquiera ve la lista de herramientas. En ambos casos la puerta de escritura no se entera de nada, así que no aparece en la auditoría de escrituras. (Una llamada a un servicio de entidad funciona distinto, [más abajo](#todas-las-puertas-la-misma-puerta-de-escritura).)
-2. **Las escrituras están activadas.** `safety.allowWrites`, el interruptor general. Desactivado por defecto desde 4.4.0.
+1. **El solicitante puede escribir.** Esto ocurre en la entrada de la API, antes de la puerta. Un usuario con sesión necesita `values.write` para llamar a `POST /api/write`: los operadores y administradores lo tienen, los visores no, y sin él la API responde 403. La entrada de un agente es el token bearer de MCP, y sin él recibe un 401 y ni siquiera ve la lista de herramientas. En ambos casos la puerta no se entera de nada, así que no aparece en la auditoría de escrituras. (Una llamada de servicio de una entidad funciona distinto, [más abajo](#todas-las-puertas-la-misma-puerta-de-escritura).)
+2. **Las escrituras están activadas.** `safety.allowWrites` es el interruptor general, y está desactivado de forma predeterminada desde la 4.4.0.
 3. **Las escrituras de agentes están activadas.** `safety.allowMcpWrites`, que se comprueba solo cuando la petición llegó por MCP. Estrecha el interruptor general y nunca puede saltárselo: con las escrituras activadas y este desactivado, un operador puede comandar un tag y un agente no. Si se activa con `safety.allowWrites` desactivado, el Gateway se niega a arrancar, en vez de dejarle adivinar cuál manda.
 4. **El tag está armado.** Todo tag es de solo lectura hasta que alguien lo marca como `writable`, uno por uno y. Una importación por exploración de 4000 tags no arma ninguno. Un tag que no existe también se rechaza aquí.
 5. **El valor está dentro del rango.** Cuando el tag tiene un rango y el valor es un número, un valor fuera de él **se rechaza, nunca se recorta**. Quien escribió 500 en un tag que llega como máximo a 400 cometió un error y necesita enterarse. Enviar 400 en silencio es hacer algo que nadie pidió, y nadie se entera.
@@ -25,7 +25,7 @@ Todo valor que va a un dispositivo pasa por **una sola función que no se puede 
 
 Todo rechazo desde la comprobación 2 en adelante se audita como rechazo: una fila con el actor, el origen, el valor que se pidió, el valor al que habría sustituido y `refused:` con el motivo, además de un aviso en el registro del sistema. Quien intenta una y otra vez comandar un tag que no le corresponde pasa desapercibido si no queda escrito, y un ingeniero debe poder encontrarlo después. La comprobación 1 no está en la auditoría de escrituras, porque la puerta no llegó a verla.
 
-### Por qué ese orden
+### Por qué el orden deja cada rechazo en el registro
 
 La política se ejecuta antes de abrir la fila de auditoría, así que un rechazo se registra como rechazo y no como un intento que casualmente falló. La fila de auditoría se abre antes de que el valor llegue al cable, así que una escritura que se cuelga, o que tumba el proceso, deja constancia de que se intentó. En una planta, "no sabemos si ese comando salió" es la peor respuesta posible.
 
@@ -33,7 +33,7 @@ La política se ejecuta antes de abrir la fila de auditoría, así que un rechaz
 
 La comprobación 7 pregunta si el dispositivo tiene un worker, no si su sesión está activa en este mismo instante. Un dispositivo que se cayó de la red y se está reconectando la supera. Se abre la fila de auditoría, el driver no tiene sesión y la escritura falla como `the device is not connected`, registrada como intento fallido y no como rechazo. En ambos casos no llega nada al dispositivo. La [prueba en seco](#pregunte-antes-de-enviar-la-prueba-en-seco) comprueba también la sesión, y lo avisa desde el principio.
 
-## Qué responde cada rechazo
+## Lea cada rechazo por su código de estado
 
 El código de estado dice de quién es el problema, porque así lo lee un operador.
 
@@ -83,30 +83,30 @@ En 4.16.0 el veredicto de la prueba en seco aparece un cuarto de segundo despué
 
 ## Todas las puertas, la misma puerta de escritura
 
-- **Las pantallas y `POST /api/write`.** El actor es el nombre del usuario con sesión, no una cabecera que cualquiera podría poner.
+- **Las pantallas y `POST /api/write`.** El actor es el nombre de usuario con sesión, no una cabecera que cualquiera pueda fijar.
 - **Servicios de entidad**, `POST /api/services/{domain}/{service}`. `switch.turn_on` sobre `switch.press_01_pump` es una escritura de tag a través de esta puerta, auditada contra la entidad con su entity_id, el servicio y un id de llamada. La pulsación de un botón son dos escrituras bajo un mismo id de llamada. Aquí un usuario sin `values.write` no se detiene en la puerta: el permiso que falta se entrega a la puerta de escritura como la comprobación propia del solicitante, de modo que una llamada de entidad denegada se audita contra la entidad, con el valor que se pidió, como cualquier otro rechazo, y sigue respondiendo 403.
-- **Las automatizaciones** escriben como `automation:<rule-id>`. Una regla no recibe más privilegios que una persona. Vea [Automatizaciones](/es/iot/automations/).
+- **Las automatizaciones** escriben como `automation:<rule-id>`, y una regla no recibe más privilegios que una persona. Vea [Automatizaciones](/es/iot/automations/).
 - **Los scripts**, novedad en 4.17.0, escriben como `script:<id>` y conservan el origen de quien los inició, de modo que un script que lanza un agente choca con el interruptor de agentes igual que el `write_tag` del propio agente.
 - **Las recetas**, novedad en 4.17.0, escriben cada destino bajo un mismo id de llamada, así que `GET /api/writes?call=<id>` es la aplicación completa en el registro de auditoría.
 - **Los agentes** escriben como `mcp:<client name>`. `write_tag` y `call_service` pasan las mismas comprobaciones que un operador, y ambos se niegan a ejecutarse sin un motivo declarado, que queda en el registro del sistema junto a la escritura. Una fila de auditoría que nadie sabe explicar seis meses después es solo una marca de tiempo con mala conciencia. `trigger_automation` se niega de plano mientras las escrituras de agentes están desactivadas, y también `run_script` y `apply_recipe`, porque una regla, un script o una receta pueden comandar equipos y de otro modo serían una forma de saltarse el interruptor. Vea [Model Context Protocol](/es/iot/mcp/).
 
-## Por qué las escrituras están desactivadas por defecto
+## Por qué una instalación nueva no ordena nada
 
 Antes de 4.4.0, `safety.allowWrites` y `safety.allowMcpWrites` eran `true` por defecto. Ahora son `false`. Un tag siempre fue de solo lectura hasta armarlo, pero una instalación nueva no debería estar a un flag `writable` de comandar equipos antes de que nadie la haya revisado.
 
 Encima de la puerta, `safety.confirmWrites` (activado por defecto) hace que las pantallas pidan confirmación antes de enviar nada. Es un aviso en el navegador, no una comprobación en la puerta, y es el único ajuste de seguridad que puede cambiar desde la pantalla de Ajustes. `safety.allowWrites` y `safety.allowMcpWrites` son de solo lectura ahí: el control maestro sobre si este proceso puede comandar equipos no debe estar tras la misma sesión de navegador que emite las escrituras.
 
-## Activar las escrituras, a propósito
+## Active las escrituras con intención, un tag armado cada vez
 
 1. Añada el dispositivo y descubra sus tags donde el protocolo pueda listarlos. Modbus y S7comm no pueden enumerar sus propios puntos, así que declárelos a partir de la documentación del dispositivo.
 2. Marque los tags como escribibles uno por uno, y solo los que quiera.
 3. Ponga `safety.allowWrites: true` en su archivo de valores y ejecute `helm upgrade`. Hasta que lo haga, nada de los pasos 1 y 2 puede mover una válvula.
-4. Solo si los agentes también deben comandar equipos, ponga `safety.allowMcpWrites: true`.
+4. Para dejar que los agentes también den órdenes a los equipos, fije `safety.allowMcpWrites: true`.
 
-## Lo que no hace
+## Combine la puerta con un enclavamiento y un broker cerrado
 
-La aplicación no puede imponerlo todo, y es mejor decirlo que dejar que usted lo dé por hecho.
+La puerta cubre cada escritura que llega a ella, y tres cosas quedan fuera, así que planifíquelas a la vez.
 
-- **No es un enclavamiento.** Un disparo que protege a las personas o a la planta pertenece al PLC, cableado donde debe estar, no a nada que se ejecute en una red.
-- **No vigila su broker.** Si envía comandos de nodo a relays por MQTT, el control de acceso del propio broker tiene que restringir quién puede publicarlos a las credenciales del Gateway.
+- **Ponga los enclavamientos en el PLC.** Un disparo que protege a las personas o a la planta pertenece al PLC, cableado donde haga falta, y no a nada que funcione en una red.
+- **Cierre su broker.** Si envía órdenes de nodo a los relays por MQTT, use el control de acceso propio del broker para limitar la publicación a las credenciales del Gateway.
 - **El servidor OPC UA escribe a través de Safe writes.** Un usuario con sesión y `values.write` escribe un tag marcado como escribible, y `safety.allowWrites` sigue teniendo que estar activo. Una sesión anónima se queda en solo lectura. [Escribir un tag](/es/edge/opc-ua-server/#escribir-un-tag) tiene los códigos de estado.

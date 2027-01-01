@@ -5,16 +5,16 @@ sidebar:
   label: "Cổng ghi"
 ---
 
-Hệ thống này có thể làm máy móc chuyển động. Vì vậy dưới đây là chính xác những gì nằm giữa một yêu cầu và một thiết bị, theo đúng thứ tự mã chạy.
+Trước khi một giá trị làm máy chuyển động, nó đi qua bảy bước kiểm tra. Trang này cho thấy từng bước theo thứ tự mã chạy chúng. Thiết bị của bạn chỉ chuyển động khi tag đã được kích hoạt, lệnh ghi đã bật và giá trị nằm trong khoảng. Mọi lần thử đều để lại một dòng kiểm toán.
 
-Mọi giá trị đi tới thiết bị đều qua **một hàm duy nhất không thể đi vòng**: một cú nhấp trên màn hình, `POST /api/write`, một lệnh gọi dịch vụ thực thể, một tự động hóa, một script, một công thức, một tác nhân qua MCP. Chính sách nằm ở đó và chỉ ở đó, vì một phép kiểm tra sao chép ra sáu nơi là phép kiểm tra mà ai đó quên thêm vào nơi thứ bảy, và nơi thứ bảy luôn là nơi ghi xuống chiếc máy ép đang chạy. Một bài kiểm thử làm bản dựng thất bại nếu có bất kỳ thứ gì trong runtime chạm tới thao tác ghi của thiết bị mà không qua cổng, và nó chứng minh mình có thể thất bại bằng cách cài bốn kiểu đi vòng vào một bản sao của gói rồi bắt được từng kiểu.
+Mọi giá trị gửi tới một thiết bị đều đi qua **một hàm duy nhất không thể đi vòng**: một cú nhấp trên màn hình, `POST /api/write`, một lời gọi dịch vụ của thực thể, một tự động hóa, một script, một công thức, một agent qua MCP. Chính sách nằm ở đó và chỉ ở đó, vì một bước kiểm tra chép ra sáu chỗ là một bước kiểm tra mà ai đó quên thêm vào chỗ thứ bảy, và chỗ thứ bảy luôn là chỗ ghi vào máy ép đang chạy. Một bài kiểm tra làm bản build thất bại nếu bất cứ thứ gì trong runtime có thể chạm tới lệnh ghi của thiết bị mà không qua cổng. Bài kiểm tra chứng minh nó có thể thất bại bằng cách cài bốn kiểu đi vòng vào một bản sao của gói và bắt được từng cái.
 
-Muốn tự cảm nhận thay vì đọc? [hotloop.io có một bản tương tác](https://hotloop.io/gateway/#the-gate). Bật tắt các công tắc, gửi một giá trị đặt và xem chính xác nó bị chặn ở đâu.
+Hãy thử cổng trong [phiên bản tương tác của hotloop.io](https://hotloop.io/gateway/#the-gate). Gạt các công tắc, gửi một giá trị đặt và xem nó bị bật lại ở đâu.
 
-## Các bước kiểm tra, theo thứ tự
+## Bảy bước kiểm tra đứng giữa một yêu cầu và máy của bạn
 
-1. **Bên gọi được phép ghi.** Bước này diễn ra ở cửa của API, trước cổng. Người dùng đã đăng nhập cần `values.write` để gọi `POST /api/write`: vận hành viên và quản trị viên có, người xem thì không, và nếu thiếu thì API trả 403. Cửa của tác nhân là bearer token MCP, nếu thiếu thì nhận 401 và thậm chí không thấy danh sách công cụ. Dù thế nào, cổng cũng không hề hay biết, nên nó không nằm trong nhật ký kiểm toán ghi. (Lệnh gọi dịch vụ thực thể hoạt động khác, [bên dưới](#mọi-cửa-cùng-một-cổng).)
-2. **Ghi đang bật.** `safety.allowWrites`, công tắc tổng. Mặc định tắt từ 4.4.0.
+1. **Người gọi được phép ghi.** Bước này xảy ra ở cửa của API, trước cổng. Người dùng đã đăng nhập cần `values.write` để gọi `POST /api/write`: người vận hành và quản trị viên có, người xem không, và thiếu nó thì API trả 403. Cửa của agent là bearer token của MCP, và thiếu nó thì nhận 401 và không thấy cả danh sách công cụ. Dù thế nào, cổng cũng không nghe thấy gì, nên nó không có trong kiểm toán lệnh ghi. (Một lời gọi dịch vụ của thực thể hoạt động khác, [bên dưới](#mọi-cửa-cùng-một-cổng).)
+2. **Lệnh ghi đã bật.** `safety.allowWrites` là công tắc tổng, và nó tắt theo mặc định từ 4.4.0.
 3. **Ghi của tác nhân đang bật.** `safety.allowMcpWrites`, chỉ được kiểm tra khi yêu cầu đến qua MCP. Nó thu hẹp công tắc tổng và không bao giờ vượt qua được nó: khi ghi bật mà cái này tắt, vận hành viên có thể ra lệnh cho tag còn tác nhân thì không. Nếu bật nó khi `safety.allowWrites` tắt, Gateway từ chối khởi động, thay vì để bạn đoán cái nào thắng.
 4. **Tag đã được kích hoạt.** Mọi tag chỉ đọc cho đến khi ai đó đánh dấu `writable`, từng cái một và. Nhập duyệt 4.000 tag không kích hoạt tag nào. Tag không tồn tại cũng bị từ chối ở đây.
 5. **Giá trị nằm trong khoảng.** Khi tag có một khoảng và giá trị là số, giá trị nằm ngoài khoảng sẽ **bị từ chối, không bao giờ bị cắt ngọn**. Người gõ 500 cho tag tối đa 400 đã mắc lỗi và cần biết điều đó. Âm thầm gửi 400 là làm điều không ai yêu cầu, và họ không bao giờ biết.
@@ -25,7 +25,7 @@ Muốn tự cảm nhận thay vì đọc? [hotloop.io có một bản tương t�
 
 Mọi từ chối từ bước 2 trở đi đều được kiểm toán như một từ chối: một dòng có người thực hiện, nguồn, giá trị được yêu cầu, giá trị lẽ ra bị thay thế và `refused:` kèm lý do, cộng một cảnh báo trong nhật ký hệ thống. Ai cứ liên tục cố ra lệnh cho tag mà họ không được phép thì sẽ vô hình nếu không được ghi lại, và kỹ sư cần tìm thấy điều đó về sau. Bước 1 không nằm trong kiểm toán ghi, vì cổng chưa từng thấy nó.
 
-### Vì sao theo thứ tự đó
+### Vì sao thứ tự giữ mọi lần từ chối trong bản ghi
 
 Chính sách chạy trước khi dòng kiểm toán mở, nên một từ chối được ghi là từ chối chứ không phải một lần thử tình cờ thất bại. Dòng kiểm toán mở trước khi giá trị chạm tới dây, nên một lệnh ghi bị treo, hoặc kéo sập cả tiến trình, vẫn để lại bằng chứng rằng nó đã được thử. Trên sàn nhà máy, "chúng tôi không biết lệnh đó đã đi ra chưa" là câu trả lời tệ nhất.
 
@@ -33,7 +33,7 @@ Chính sách chạy trước khi dòng kiểm toán mở, nên một từ chối
 
 Bước 7 hỏi thiết bị có worker hay không, không hỏi phiên của nó có đang hoạt động đúng lúc này hay không. Một thiết bị vừa rớt mạng và đang kết nối lại vẫn qua được. Dòng kiểm toán mở, driver không có phiên, và lệnh ghi thất bại với `the device is not connected`, được ghi là một lần thử thất bại chứ không phải từ chối. Dù sao cũng không có gì tới được thiết bị. [Chạy thử](#hỏi-trước-khi-gửi-chạy-thử) kiểm tra cả phiên, và nói rõ điều đó ngay từ đầu.
 
-## Mỗi từ chối trả lời gì
+## Đọc từng lần từ chối theo mã trạng thái
 
 Mã trạng thái cho biết vấn đề thuộc về ai, vì vận hành viên đọc nó như vậy.
 
@@ -83,30 +83,30 @@ Một lần chạy thử sạch là lời khuyên, không phải lời hứa. C�
 
 ## Mọi cửa, cùng một cổng
 
-- **Các màn hình và `POST /api/write`.** Người thực hiện là tên người dùng đã đăng nhập, không phải một header ai cũng đặt được.
+- **Các màn hình và `POST /api/write`.** Tác nhân là tên người dùng đã đăng nhập, không phải một header mà ai cũng đặt được.
 - **Dịch vụ thực thể**, `POST /api/services/{domain}/{service}`. `switch.turn_on` trên `switch.press_01_pump` là một lệnh ghi tag qua cổng này, được kiểm toán theo thực thể với entity_id, dịch vụ và một mã cuộc gọi. Một lần bấm nút là hai lệnh ghi dưới cùng một mã cuộc gọi. Người dùng không có `values.write` ở đây không bị chặn ở cửa: quyền còn thiếu được chuyển cho cổng như kiểm tra riêng của bên gọi, nên một lệnh gọi thực thể bị từ chối được kiểm toán theo thực thể, kèm giá trị được yêu cầu, như mọi từ chối khác, và vẫn trả 403.
-- **Tự động hóa** ghi dưới tên `automation:<rule-id>`. Một quy tắc không có nhiều đặc quyền hơn một con người. Xem [Tự động hóa](/vi/iot/automations/).
+- **Tự động hóa** ghi dưới tên `automation:<rule-id>`, và một quy tắc không có nhiều đặc quyền hơn một người. Xem [Tự động hóa](/vi/iot/automations/).
 - **Script**, mới trong 4.17.0, ghi dưới tên `script:<id>` và giữ nguồn của người khởi chạy, nên một script do tác nhân kích hoạt va vào công tắc tác nhân y như `write_tag` của chính tác nhân đó.
 - **Công thức**, mới trong 4.17.0, ghi mọi mục tiêu dưới cùng một mã cuộc gọi, nên `GET /api/writes?call=<id>` là toàn bộ lần áp dụng trong dấu vết kiểm toán.
 - **Tác nhân** ghi dưới tên `mcp:<client name>`. `write_tag` và `call_service` qua các bước kiểm tra giống vận hành viên, và cả hai từ chối chạy nếu không nêu lý do, lý do này được ghi vào nhật ký hệ thống cạnh lệnh ghi. Một dòng kiểm toán mà sáu tháng sau không ai giải thích được chỉ là một dấu thời gian với lương tâm cắn rứt. `trigger_automation` từ chối hoàn toàn khi ghi của tác nhân đang tắt, `run_script` và `apply_recipe` cũng vậy, vì một quy tắc, script hay công thức có thể ra lệnh cho thiết bị và nếu không sẽ là đường đi vòng qua công tắc. Xem [Model Context Protocol](/vi/iot/mcp/).
 
-## Vì sao ghi mặc định tắt
+## Vì sao bản cài mới không ra lệnh gì
 
 Trước 4.4.0, `safety.allowWrites` và `safety.allowMcpWrites` mặc định là `true`. Giờ chúng là `false`. Một tag luôn chỉ đọc cho đến khi được kích hoạt, nhưng một bản cài mới không nên chỉ cách một cờ `writable` là đã ra lệnh được cho thiết bị trước khi có ai xem qua.
 
 Trên cổng, `safety.confirmWrites` (mặc định bật) khiến màn hình xin xác nhận trước khi gửi bất cứ thứ gì. Đó là một lời nhắc trong trình duyệt, không phải một phép kiểm tra trong cổng, và là thiết lập an toàn duy nhất bạn đổi được từ màn hình Cài đặt. `safety.allowWrites` và `safety.allowMcpWrites` chỉ đọc ở đó là: quyền điều khiển tổng về việc tiến trình này có ra lệnh được cho thiết bị hay không không nên nằm sau chính phiên trình duyệt đang phát lệnh ghi.
 
-## Bật ghi, một cách có chủ ý
+## Bật lệnh ghi có chủ đích, từng tag đã kích hoạt một
 
 1. Thêm thiết bị và khám phá tag của nó nơi giao thức có thể liệt kê. Modbus và S7comm không thể tự liệt kê các điểm của mình, nên hãy khai báo chúng từ tài liệu của thiết bị.
 2. Đánh dấu tag là ghi được từng cái một, và chỉ những cái bạn muốn.
 3. Đặt `safety.allowWrites: true` trong tệp giá trị của bạn và chạy `helm upgrade`. Cho đến khi bạn làm vậy, không bước nào trong bước 1 và 2 có thể làm một van chuyển động.
-4. Chỉ khi các tác nhân cũng cần ra lệnh cho thiết bị, hãy đặt `safety.allowMcpWrites: true`.
+4. Để cho phép cả agent ra lệnh cho thiết bị, đặt `safety.allowMcpWrites: true`.
 
-## Những gì nó không làm
+## Kết hợp cổng với khóa liên động và một broker được khóa chặt
 
-Ứng dụng không thể ép buộc mọi thứ, và nói ra thì tốt hơn là để bạn tự cho là có.
+Cổng bao quát mọi lệnh ghi chạm tới nó, và ba thứ nằm ngoài nó, nên hãy lên kế hoạch cho chúng cùng lúc.
 
-- **Nó không phải khóa liên động.** Một ngắt bảo vệ con người hoặc nhà máy thuộc về PLC, đấu dây cứng ở nơi cần thiết, không thuộc về thứ gì chạy trên mạng.
-- **Nó không giám sát broker của bạn.** Nếu bạn đẩy lệnh nút tới relay qua MQTT, kiểm soát truy cập của chính broker phải giới hạn ai được phát hành chúng ở thông tin xác thực của Gateway.
+- **Đặt khóa liên động trong PLC.** Một ngắt bảo vệ con người hay nhà máy thuộc về PLC, đấu dây cứng ở nơi cần, chứ không phải thứ gì chạy trên mạng.
+- **Khóa chặt broker của bạn.** Nếu bạn đẩy lệnh nút tới các relay qua MQTT, hãy dùng kiểm soát truy cập của chính broker để giới hạn việc xuất bản chỉ cho thông tin xác thực của Gateway.
 - **Máy chủ OPC UA ghi qua Safe writes.** Người dùng đã đăng nhập với `values.write` ghi một tag được đánh dấu ghi được, và `safety.allowWrites` vẫn phải bật. Phiên ẩn danh vẫn chỉ đọc. [Ghi một tag](/vi/edge/opc-ua-server/#ghi-một-tag) có các mã trạng thái.

@@ -1,15 +1,15 @@
 ---
-title: "The profile"
-description: "Feed HotLoop for CODESYS one JSON file. It holds a revision, the device and its variables, alarms, and one screen."
+title: "The profile: one file sets up your screens"
+description: "Give HotLoop for CODESYS one JSON file with a revision, the device and its variables, alarms and one screen, and it builds and keeps your setup."
 sidebar:
   label: "The profile"
 ---
 
-A profile is one JSON file in a Secret in the install's namespace, under the key `profile.json`. It is not in the chart or in the provisioner image, so both are generic and public, and nothing in either names anyone's variables. Whoever installs the app gives it. On EmberNET the Store writes it as `<release>-profile`.
+You describe your PLC once, in a profile, and HotLoop builds the rest. A profile is one JSON file in a Secret in the install's namespace, under the key `profile.json`. It lives outside the chart and the provisioner image, so both stay generic and public and neither names anyone's variables. Whoever installs the app supplies it. On EmberNET the Store writes it as `<release>-profile`.
 
 The provisioner reads it again at every pass, so a newer profile reaches a running install without a restart.
 
-## The shape
+## Four keys describe your whole setup
 
 | Key | What it holds |
 |---|---|
@@ -20,7 +20,7 @@ The provisioner reads it again at every pass, so a newer profile reaches a runni
 
 One profile makes one screen. It makes one device from `device`, or several from `devices`, which is described next.
 
-## A list of devices
+## Add a list of devices for listeners and several protocols
 
 A profile can carry `devices` beside `device` or instead of it. Each entry is the body of HotLoop's `POST /api/devices` (`id`, `name`, `protocol`, `address`, `enabled`, `pollIntervalMs`, `timeoutMs`, and `config`, the protocol's own block) with its `tags`, the descriptors HotLoop imports for the device: `name`, `address`, `dataType`, and optionally `unit`, `description`, and `deviceClass`. That covers an OPC UA PubSub (UADP) listener with its RawData `dataSets`, an OPC UA client, and several devices in one profile. At every pass:
 
@@ -29,9 +29,9 @@ A profile can carry `devices` beside `device` or instead of it. Each entry is th
 - none of it waits on the node's OPC UA server, so a listener only listens, and a runtime that is down or restarting holds nothing else back (the single `device` still reads the runtime, and a pass with it down says so and tries again);
 - with `devices` absent the profile works exactly as before, and with both present both apply.
 
-What that means for you: a PubSub listener, such as one fed by [HotLoop Transmitter](/transmitter/overview/), comes back configured by itself with no PLC to read from.
+For you that means a PubSub listener, such as one fed by [HotLoop Transmitter](/transmitter/overview/), comes back configured by itself with no PLC to read from.
 
-## An example
+## A working example you can copy
 
 This is the profile behind the screenshots on the [overview](/codesys/overview/), against HotLoop's demo program. `GVL_Demo` is the demo program's variable list, and the labels are made up.
 
@@ -60,9 +60,9 @@ This is the profile behind the screenshots on the [overview](/codesys/overview/)
 
 A card's `tag` is the device id, a slash, and the point's name. The card types, the alarm conditions, and the rest of a screen's keys are the same as in HotLoop's [Glass screens](/iot/dashboards/) and [the HTTP API](/iot/api/).
 
-## What the provisioner does with it
+## What the provisioner does for you
 
 - **It makes the device** if there isn't one, and adds any variable of `points` that the PLC has and the device does not.
-- **It never writes to the PLC.** Every tag it makes is read-only, and a profile has no way to mark one writable.
+- **It keeps your PLC read-only.** Every tag it makes is read-only, and a profile has no way to mark one writable.
 - **It makes the alarms and the screen** when they are missing, and replaces them only when `revision` is higher than the one that made them. A change a person made to the screen in HotLoop therefore survives until a newer profile ships.
-- **It keeps looking.** Every five minutes, and sooner after a pass that could not finish, because the runtime or HotLoop was not answering yet.
+- **It keeps looking.** It looks every five minutes, and sooner after a pass that did not finish because the runtime or HotLoop was not answering yet.
