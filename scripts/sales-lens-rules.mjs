@@ -547,8 +547,7 @@ add('flow/failover',
   { sub: [/^## What is proven, and what is not$/m, '## What it has been run against'] },
   { drop: /^Not proven: a real PLC/ });
 add('flow/mcp',
-  { sub: [ws("**Not done:** OAuth (a bearer token is the only way in, either direction), stdio servers, resources, prompts, sampling, elicitation and progress notifications, and a tool's output schema. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way; against a server of the current revision it is tested only with Flow's own."), "A bearer token is the way in, in both directions. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way."] },
-  { sub: [ws('Rate limiting is per API token and off until you set it, so a token with no `rateLimit` is bounded only by the queues'), 'Rate limiting is per API token and switched on by setting `rateLimit`, so a token with no `rateLimit` is bounded by the queues'] });
+  { sub: [ws("**Not done:** OAuth (a bearer token is the only way in, either direction), stdio servers, resources, prompts, sampling, elicitation and progress notifications, and a tool's output schema. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way; against a server of the current revision it is tested only with Flow's own."), "A bearer token is the way in, in both directions. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way."] });
 add('flow/plant-floor',
   { cut: /Not done: a metric's metadata/ },
   { cut: /Not done: HotLoop records the account Flow signs in as/ },

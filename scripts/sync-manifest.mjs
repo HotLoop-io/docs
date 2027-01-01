@@ -330,7 +330,7 @@ Object.assign(SLUG_RULES, {
     [ws('both MIT or Apache-2.0, compiled into'), 'both permissively licensed, compiled into'],
   ],
   'flow/mcp': [
-    [ws('Apache-2.0 with some files still MIT while the project finishes relicensing,'), 'permissively licensed, with some files still MIT while the project finishes relicensing,'],
+    [ws('Apache-2.0 with some files still MIT while the project finishes relicensing'), 'permissively licensed, with some files still MIT while the project finishes relicensing'],
   ],
   'flow/typed-wires': [
     [ws('(Apache-2.0, pure Go)'), '(permissively licensed, pure Go)'],
