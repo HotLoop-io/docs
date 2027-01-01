@@ -7,14 +7,14 @@ cd "$(dirname "$0")/.."
 VALE=${VALE:-vale}
 CFG=$([ -f vale-gate/.vale.ini ] && echo vale-gate/.vale.ini || echo .vale.ini)
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-for d in rejected approved guide-bad guide-good; do for f in tests/$d/*.md; do cp "$f" "$T/docs.hotloop.io__$d-$(basename "$f" .md).page.md"; done; done
+for d in rejected approved guide-bad guide-good; do for f in tests/$d/*.md; do cp "$f" "$T/embernet.ai__$d-$(basename "$f" .md).page.md"; done; done
 "$VALE" --config "$CFG" --output=JSON "$T" > "$T/out.json" || true
 python3 -I - "$T/out.json" <<'PY'
 import json, sys, collections
 data = json.load(open(sys.argv[1]))
 hits = collections.defaultdict(lambda: collections.Counter())
 for path, alerts in data.items():
-    name = path.split("docs.hotloop.io__")[-1]
+    name = path.split("embernet.ai__")[-1]
     for a in alerts:
         r = a["Check"].split(".")[-1]
         if r.startswith("Guide"):
@@ -34,7 +34,9 @@ for n in rej: total.update(hits[n])
 for r, k in need.items():
     if total[r] < 1: print("FAIL no hit for", r); fail.append(r)
 bad = collections.Counter(hits["guide-bad-bad.page.md"])
-want = {"GuideHold": 3, "GuideNegative": 6, "GuideChain": 3, "GuidePostQuantum": 5, "GuideClarity": 6, "GuideHeading": 5}
+want = {"GuideHold": 3, "GuideNegative": 6, "GuideChain": 3, "GuidePostQuantum": 5, "GuideClarity": 8, "GuideHeading": 5,
+        "GuideBrand": 5, "GuideTrane": 1, "GuidePrice": 3, "GuideSupportHours": 3, "GuidePlumbing": 3, "GuideInternalTerms": 2, "GuideHotLoopOwnership": 2, "GuideTransitions": 2,
+        "GuideBanned": 6, "GuideReleaseCount": 1, "GuideNames": 3, "GuideDash": 2, "GuideOpenSource": 1, "GuideFailoverTime": 1}
 for r, k in want.items():
     if bad[r] < k: print("FAIL guide's own bad examples: %s hit %d times, expected at least %d" % (r, bad[r], k)); fail.append(r)
 print("guide-bad hits:", dict(bad))

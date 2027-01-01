@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' writes HotLoop as Fireball's. Language Guide 14.4: HotLoop is built by HotLoop LLC, an independent company, and distributed on EmberNET at no additional cost; never say Fireball wrote or built it."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:Fireball(?: Industries)?|we|our team|EmberNET) (?:wrote|built|made|created|developed|engineered|designed) HotLoop\b'
+  - '\b(?:our|Fireball(?:''s| Industries'')?) HotLoop\b'
+  - '\bHotLoop,? (?:is )?(?:built |made |written )?by Fireball\b'
+  - '\bHotLoop,? (?:is )?(?:our|a Fireball)\b'

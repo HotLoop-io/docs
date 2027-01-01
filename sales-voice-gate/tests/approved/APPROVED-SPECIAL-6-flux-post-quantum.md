@@ -1,8 +1,8 @@
-Harder for AI to Break: Flux 2.3.9 Upgrades EmberNet's Post-Quantum Protection
+Harder for AI to Break: Flux 2.3.9 Upgrades EmberNET's Post-Quantum Protection
 
-EmberNet has built post-quantum protection into plant traffic from day one, and now Flux 2.3.9 strengthens every site-to-site link with an ML-KEM-1024 hybrid key exchange over the outbound TLS 443 port your plant already allows.
+EmberNET has built post-quantum protection into plant traffic from day one, and now Flux 2.3.9 strengthens every site-to-site link with an ML-KEM-1024 hybrid key exchange over the outbound TLS 443 port your plant already allows.
 
-February 18, 2027. AI-driven attackers are breaking weak network encryption faster than ever, which is why industrial operators are hardening live plant links today instead of waiting years for a standards cycle. Fireball Industries today released Flux 2.3.9, upgrading EmberNet's existing post-quantum protection with an ML-KEM-1024 hybrid key exchange at the Flux payload layer, so every machine-to-machine and site-to-site link gets harder for AI to break.
+February 18, 2027. AI-driven attackers are breaking weak network encryption faster than ever, which is why industrial operators are hardening live plant links today instead of waiting years for a standards cycle. Fireball Industries today released Flux 2.3.9, upgrading EmberNET's existing post-quantum protection with an ML-KEM-1024 hybrid key exchange at the Flux payload layer, so every machine-to-machine and site-to-site link gets harder for AI to break.
 
 What your plant gets:
 

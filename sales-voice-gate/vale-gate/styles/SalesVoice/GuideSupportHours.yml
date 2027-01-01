@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' is a defensive support-hour or tier qualifier. Language Guide 14.3: keep it out of white papers and narrative prose when support tiers are not the topic, sell direct access to the engineers who built the product, and keep the tier split in pricing and comparison tables. A warning a human reviews."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bMon(?:day)?\s*(?:-|–|to|through)\s*Fri(?:day)?\b'
+  - '\bbusiness hours\b'
+  - '\b9\s*(?:-|–|to)\s*5\b'
+  - '\bEnterprise[- ]only\b'

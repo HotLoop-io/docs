@@ -1,0 +1,8 @@
+extends: existence
+message: "'%s' is not allowed as customer proof. Language Guide 14.3 and 16.2: never use Trane as a named customer or logo; the approved named proof is DayGlo and Shepherd Boy Farms (and Desert Difference on StableWerx)."
+level: error
+ignorecase: false
+nonword: true
+tokens:
+  - '\bTrane\b'
+  - '\bTRANE\b'

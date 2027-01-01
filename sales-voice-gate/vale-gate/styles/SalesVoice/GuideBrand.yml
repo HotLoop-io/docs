@@ -1,0 +1,12 @@
+extends: existence
+message: "'%s' is the wrong casing or spelling. Language Guide 14.3 and 16.3: write EmberNET in prose (emberNET is only the stylized mark) and StableWerx as one word; Stableworks LLC is the legal name and only appears with LLC."
+level: error
+ignorecase: false
+nonword: true
+tokens:
+  - '\bEmberNet\b'
+  - '\bEMBERNET\b'
+  - '\bStable Works\b'
+  - '\bStable-Works\b(?![ -]LLC)'
+  - '\bStableWorks\b'
+  - '\bStableworks\b(?! LLC)'

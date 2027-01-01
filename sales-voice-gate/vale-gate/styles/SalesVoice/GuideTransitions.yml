@@ -1,0 +1,12 @@
+extends: existence
+message: "'%s' is an AI filler transition. Language Guide 14.5: write like a sharp founder talking over coffee, and drop 'In today's landscape', 'Furthermore', 'Moreover', 'Additionally' and 'Let's dive in'."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - "\\bin today['’]s (?:fast-paced |ever-changing |digital |industrial |business )?(?:landscape|world|environment|market)\\b"
+  - '\bFurthermore,'
+  - '\bMoreover,'
+  - '\bAdditionally,'
+  - "\\blet['’]s dive in\\b"
+  - '\bin the ever[- ]evolving\b'

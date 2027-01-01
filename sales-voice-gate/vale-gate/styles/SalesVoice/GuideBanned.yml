@@ -1,0 +1,22 @@
+# The banned list from Language Guide section 4 and the grep in section 7 check 1, enforced as a rule. Hedges.yml only catches may, might and could before certain verbs;
+# the guide bans these words outright and says to reword a permission with "can" or "is allowed to" so the grep stays clean.
+# "may" is matched in lowercase only, so the month May and a sentence that starts with May as a name are not flagged. "open source" and "noise" are not here: open source is a
+# warning in GuideOpenSource because it is right for a third-party project, and the section 7 grep leaves "noise" out.
+extends: existence
+message: "'%s' is on the guide's banned list (section 4, check 1). State the claim flat, or reword a permission with 'can' or 'is allowed to'."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?-i:may)\b'
+  - '\bmight\b'
+  - '\bcould\b'
+  - '\blikely\b'
+  - '\bonly if\b'
+  - '\bharder to\b'
+  - '\bhelps\b'
+  - '\bcan help\b'
+  - '\breduces the risk\b'
+  - '\bdesigned to\b'
+  - '\baims to\b'
+  - '\baligned\b'

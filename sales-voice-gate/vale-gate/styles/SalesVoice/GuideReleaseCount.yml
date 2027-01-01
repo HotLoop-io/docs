@@ -1,0 +1,12 @@
+# Language Guide section 5: "Leave release counts, cycle counts and release-cadence lines off every page." Section 6 row "No release counts".
+extends: existence
+message: "'%s' is a release count or release-cadence line. Language Guide section 5 and 6: write that the operating system stays current with live updates and a bad update rolls back to the previous snapshot with one command."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\b\d[\d,]*\s+(?:tagged\s+)?(?:releases|tagged releases)\b'
+  - '\btagged releases\b'
+  - '\brelease (?:cadence|cycle|count)s?\b'
+  - '\bships? (?:small|tested|frequent)[^.]{0,30}releases often\b'
+  - '\breleases (?:every|each|a|per) (?:day|week|month|two weeks)\b'

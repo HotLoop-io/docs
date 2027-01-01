@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s' puts a cost in front of a buyer who did not ask for it. Language Guide 15: a price earns its place when it closes the sale, and an add-on price beside the plan price raises the bill the buyer pictures. Lead with what the buyer gets; the pricing page and a bid that asks for the price keep it."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\$\s?320\b'
+  - '\$\s?400 per extra control plane'
+  - '\$\s?550(?:/mo| a month| per month)? per extra server'
+  - '\b(?:each|every|per) (?:added|extra|additional) control planes?\b'
+  - '\bextra control planes? (?:is|are|cost|costs|at) \$'
