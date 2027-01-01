@@ -7,7 +7,7 @@ sidebar:
 
 Your machine runs an OPC UA server, and the rest of the plant wants those values on MQTT. HotLoop subscribes to the server, republishes every value as Sparkplug B, and serves it back as OPC UA.
 
-Nineteen native drivers put OPC UA, Modbus and Sparkplug B in one namespace you own. It is free, with no license keys. [Set up a free demo](https://hotloop.io/free-demo/) on your own OPC UA server.
+Twenty native drivers put OPC UA, Modbus and Sparkplug B in one namespace you own. It is free, with no license keys. [Set up a free demo](https://hotloop.io/free-demo/) on your own OPC UA server.
 
 ## Keep OPC UA PubSub in the same stream as the rest of the plant
 
