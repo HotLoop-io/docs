@@ -396,9 +396,6 @@ What to know:
   'iot/historian-targets': [
     { rewrite: "How it's tested", text: 'Every kind of target has been run against the real database or broker, through an outage that was cut and restored for real: the target ends up holding exactly what HotLoop holds, a restart while it is down catches up on the next start, and a target that hangs holds up neither polling nor the built-in historian.' },
   ],
-  'iot/network-discovery': [
-    { rewrite: "How it's tested", text: 'Discovery has been run on real networks against real announcers, ESPHome, Shelly and OPC UA nodes, a UPnP media server, and DHCP clients, and on bare metal on 2026-11-17.' },
-  ],
   'iot/migrations': [
     { section: 'The database engine is not a migration' },
     { section: 'What the check refuses' },
