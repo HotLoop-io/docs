@@ -5,26 +5,16 @@ description: "Describe a web API in one file and every call becomes a step: the 
 editUrl: false
 ---
 
-A connector is a file that says how to call a web API: where it is, how to sign
-in, what each call takes and what it answers. Cascade turns each operation into
-a step, with no code to write or run. The format is published (`connector
-schema` prints its JSON Schema) and versioned, so a connector written by anyone
-runs the same on any Cascade that reads the same version, and the tools to
-write, try, publish and install one are in the binary.
+A connector is a file that says how to call a web API. It says where the API is, how to sign in, what each call takes and what it answers. Cascade turns each operation into
+a step, with no code to write or run. The format is published (`connector schema` prints its JSON Schema) and versioned. A connector written by anyone therefore runs the same on any Cascade that reads the same version, and the binary holds the tools to write, try, publish and install one.
 
-A connector can do what an HTTP step can: call one API with one login. What
-it adds is that the call is named, its inputs are a form in the editor, the
-login is a credential type of its own, and it can be shared as a file.
+A connector can do what an HTTP step can: call one API with one login. What it adds is a named call, inputs that are a form in the editor, a login that is a credential type of its own, and sharing as a file.
 
 ## Where they live
 
 Connector files are read once, at start, from `HOTLOOP_CASCADE_CONNECTORS_DIR`
-(the `connectors` folder inside the data directory by default). A file that
-doesn't read is skipped with a warning in the log that says what is wrong with
-it, and the rest load. Restart to pick up a change. `hotloop-cascade connector
-list` says what is in the folder. Each operation is a step type named
-`<connector>.<operation>`, and the connector's credential, if it has one, is a
-credential type of its own in the Credentials screen.
+(the `connectors` folder inside the data directory by default). A file that doesn't read is skipped with a warning in the log that says what is wrong with it, while the rest load. Restart to pick up a change. `hotloop-cascade connector
+list` says what is in the folder. Each operation is a step type named `<connector>.<operation>`. The connector's credential, if it has one, is a credential type of its own in the Credentials screen.
 
 Every call goes through the egress policy, so an API on your plant network has
 to be allowed (`HOTLOOP_CASCADE_EGRESS_ALLOW`). A connector can only reach the
@@ -70,35 +60,19 @@ operations:
       - {name: Idempotency-Key, in: header}
 ```
 
-**auth** is `none`, `bearer` (`field` holds the token), `header` (`name` and
-`field`), `query` (`name` and `field`) or `basic` (`username` and `password`
-name the credential's fields). Secrets stay in the credential; the file never
+**auth** is `none`, `bearer` (`field` holds the token), `header` (`name` and `field`), `query` (`name` and `field`) or `basic`. For the last one, `username` and `password` name the credential's fields. Secrets stay in the credential; the file never
 holds one.
 
-**params** are an operation's inputs, and become the step's form. `in` says
-where one goes: `path` (fills `{name}` in the path, escaped, and has to be
-required), `query`, `header`, or `body` (a field of the JSON object sent). `kind` is `string`
-(the default), `text`, `number`, `integer`, `boolean`, `object`, `list` or
-`options` (with `options: [a, b]`); an object or list goes in the body. A value
-that doesn't fit its kind, or a required one that is empty, stops the step
-before anything is sent. Like any step input, a param can be an expression.
+**params** are an operation's inputs, and become the step's form. `in` says where one goes. `path` fills `{name}` in the path, escaped, and has to be required. The other places are `query`, `header`, and `body`, which is a field of the JSON object sent. `kind` is `string` (the default), `text`, `number`, `integer`, `boolean`, `object`, `list` or `options` (with `options: [a, b]`). An object or list goes in the body. A value that doesn't fit its kind, or a required one that is empty, stops the step before anything is sent. Like any step input, a param can be an expression.
 
-**result** says where the items are. With no `result` the answer is the
-item (a bare value is `{"value": ...}`, text is `{"body": ...}`, an empty
-answer is `{"status": 204}`). `path` is a dotted path into the answer, and with
-`each: true` the list there becomes one item per element, which is how a step
-puts out many items. An answer that is `null` where a list should be is an
+**result** says where the items are. With no `result` the answer is the item. A bare value is `{"value": ...}`, text is `{"body": ...}`, and an empty answer is `{"status": 204}`. `path` is a dotted path into the answer. With `each: true` the list there becomes one item per element, which is how a step puts out many items. An answer that is `null` where a list should be is an
 empty list.
 
-**paginate** walks a list for you, for a GET with `result.each`. `type: cursor`
-sends the cursor in query parameter `param` and reads the next one from the
-answer at `next`, and stops when it is empty or missing. `type: page` counts up
+**paginate** walks a list for you, for a GET with `result.each`. `type: cursor` sends the cursor in query parameter `param` and reads the next one from the answer at `next`. It stops when that is empty or missing. `type: page` counts up
 from `start` (1) and stops on a page with no items. Either stops at `maxPages`
 (100).
 
-A failed call is a failed step with what the API said, sorted the way the
-built in connectors sort it: a 429 or a 5xx can be retried by the step's retry
-policy, a 4xx can't, and a `Retry-After` is honored. The URL is never put in a
+A failed call is a failed step with what the API said, sorted the way the built in connectors sort it. The step's retry policy retries a 429 or a 5xx, leaves a 4xx, and honors a `Retry-After`. The URL is never put in a
 message, because it can carry a key.
 
 ## Writing one
@@ -132,9 +106,5 @@ hotloop-cascade connector install acme --index https://plant.example/connectors/
 hotloop-cascade connector install acme --index ... --version 1.1.0
 ```
 
-`install` fetches the index, picks the version (the newest by default), fetches
-the file from beside the index, refuses it if its hash isn't the index's or
-its name and version aren't the ones asked for, checks it against the spec, and
-only then writes it to the connectors directory. Restart Cascade to load it.
-Cascade doesn't name an index for you and never fetches one on its own: you
-say which, once, and only when you run `install`.
+`install` fetches the index, picks the version (the newest by default) and fetches the file from beside the index. It refuses the file if its hash isn't the index's or its name and version aren't the ones asked for. It then checks the file against the spec, and only then writes it to the connectors directory. Restart Cascade to load it.
+You name the index once, when you run `install`, and Cascade never fetches one on its own.
