@@ -1796,7 +1796,7 @@ its read entity. A setup that fails part way leaves no device behind.
 
 Brokers other than HotLoop's own that discovery listens to: a plant's
 Mosquitto, the broker a Zigbee2MQTT box brought along. See
-[MQTT discovery](/iot/mqtt-discovery/#other-brokers). Their passwords are sealed with the
+[MQTT discovery](/iot/mqtt-discovery/#use-a-broker-other-than-hotloops-own). Their passwords are sealed with the
 device credential key (`HOTLOOP_SECRET_KEY_FILE`) and never answered with;
 `passwordSet` says whether one is stored, and `passwordProblem` why a stored
 one can't be opened. Every change goes on the log and takes effect at once:
@@ -1887,7 +1887,7 @@ created or updated before the answer, so a client can ask for them straight
 away.
 
 A tag on a discovered device nobody has accepted can't be armed: `400`,
-"accept the device first". See [MQTT discovery](/iot/mqtt-discovery/#commands).
+"accept the device first". See [MQTT discovery](/iot/mqtt-discovery/#arm-a-command-point-by-point).
 
 ### `DELETE /api/tags/{device}/{name}`
 
