@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 A plant's network is equipment. When a PLC goes quiet, the first question is whether the fault is the PLC or its switch port. Until now the answer lived in the UniFi app on somebody's phone. So HotLoop reads the UniFi console itself. Every switch, every port, PoE draw, the WAN links and the site's health arrive as ordinary tags. That means alarms, trends, entities, automations, OPC UA and

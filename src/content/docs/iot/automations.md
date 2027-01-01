@@ -8,7 +8,7 @@ sidebar:
 ---
 
 :::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 A rule runs your plant's logic the same way every time: something happens, a condition holds, and actions run. Rules can command equipment, so two properties are not negotiable.
