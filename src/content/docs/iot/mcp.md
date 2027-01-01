@@ -5,20 +5,19 @@ description: "Let an agent read the whole plant and touch only what you armed, t
 editUrl: false
 ---
 
-The gateway speaks MCP in both directions. Agents can read and drive the plant, and an automation rule can call a tool somewhere else.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
 
-The design rule is that **an agent is a caller like any other**. The tools read
-through the same cache the UI reads and write through the same gate the UI
-writes through. There is no privileged path, no bypass, and no separate policy.
-A write an operator would be refused is refused; a write that succeeds lands in
-the same audit table with `mcp:` in front of the actor.
+Your agents can read and drive the plant through one audited door. The gateway speaks MCP in both directions, so an agent calls HotLoop and an automation rule calls a tool somewhere else.
+
+The design rule is that **an agent is a caller like any other**. The tools read through the same cache the UI reads and write through the same gate the UI writes through. There is no privileged path, no bypass and no separate policy. An agent is refused any write an operator would be refused, and a write that succeeds lands in the same audit table with `mcp:` in front of the actor.
 
 ## Serving
 
 ### Over HTTP
 
-Enabled by default at `/mcp` on the app's port, protected by a bearer token the
-chart generates into the release Secret.
+It is on by default at `/mcp` on the app's port. A bearer token protects it, and the chart generates that token into the release Secret.
 
 ```bash
 kubectl -n hotloop get secret <release> \
@@ -36,10 +35,7 @@ cannot even enumerate what exists. Leaving `mcp.token` empty makes the chart
 generate one, the default deployment is not accidentally the open one. Combine
 it with the NetworkPolicy; a token is a second line of defense, not the only one.
 
-The endpoint is never open. Run the binary with no `HOTLOOP_MCP_TOKEN` (a
-Quadlet unit, a bare `hotloop`) and it makes a token at its first start and keeps
-it in its database, so the same one comes back after a restart, on every replica
-and after a restore. `hotloop mcp-token` prints it (the log says it made one, and
+The endpoint is never open. Run the binary with no `HOTLOOP_MCP_TOKEN` (a Quadlet unit, a bare `hotloop`) and it makes a token at its first start. It keeps the token in its database, so the same one comes back after a restart, on every replica and after a restore. `hotloop mcp-token` prints it (the log says it made one, and
 never what it is). Set `HOTLOOP_MCP_TOKEN` to choose your own; with
 `HOTLOOP_MCP_OIDC_*` set the endpoint takes a login and keeps no token of its
 own. A client that used to connect to a bare binary with nothing now gets a `401`
@@ -218,9 +214,7 @@ Safe writes' lines are not in it twice.
 
 ### Scripts
 
-A script is a named sequence of steps somebody wrote once, the CIP cycle or
-the line purge, so an agent runs the plant's own procedure instead of making
-one up. See [Scripts](/iot/scripts/). `list_scripts` says what each takes.
+A script is a named sequence of steps somebody wrote once, like the CIP cycle or the line purge. An agent then runs the plant's own procedure instead of making one up (see [Scripts](/iot/scripts/)). `list_scripts` says what each takes.
 `run_script` takes `scriptId`, `fields`, a **required** `reason`, and two
 switches:
 
@@ -276,10 +270,7 @@ goes on to make meets Safe writes, as for a rule a person made. See
 
 ## Changing configuration
 
-Everything an agent can read, it can change. The tools above that read the plant
-have counterparts that change it, seventy of them, and none of them is a
-second implementation: each is one route of the REST API, and a call is run
-through that route's own handler. The validation, the permission check, the
+Everything an agent can read, it can change. The tools above that read the plant have counterparts that change it, seventy of them. None is a second implementation. Each is one route of the REST API, and a call runs through that route's own handler. The validation, the permission check, the
 runtime reload and the audit line are the route's, with the agent as the actor
 (`mcp:<client>`, or `mcp:<email>` with a Vord login), so a device with no driver,
 a rule that does not compile, a blueprint input out of range or a tag the
@@ -468,9 +459,7 @@ A real import needs `dryRun` false, a reason and the MCP write switch.
 
 ### Reads and dry runs
 
-An agent that can change a Glass screen, a broker or a node of the equipment tree
-has to be able to read what is there first, so each object a tool above changes
-has a read here, and the editors' dry runs are tools too. Each is one route run
+An agent that can change a Glass screen, a broker or a node of the equipment tree has to read what is there first. So each object a tool above changes has a read here, and the editors' dry runs are tools too. Each is one route run
 through its own handler with the read permission that route asks for. A read
 answers without a reason and without the write switch, and a caller the write role
 leaves out can still make them, because they carry a read permission and nothing
@@ -737,8 +726,7 @@ site has to know it is federated, and nothing connects inward to a plant network
 Two behaviors are deliberate and worth relying on:
 
 - A site that does not answer is shown as **unreachable, with the reason**, and
-  is left out of the roll-up. Counting a plant you cannot reach as zero alarms is
-  the worst thing a screen like this could do.
+  is left out of the roll-up. Counting a plant you cannot reach as zero alarms is the worst mistake a screen like this can make.
 - The numbers a site last reported are never shown. They look current and are not.
 
 Each site gets its own short deadline, so one plant on a dead link cannot hold up
