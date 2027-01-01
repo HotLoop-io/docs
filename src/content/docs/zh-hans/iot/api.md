@@ -4,12 +4,12 @@ description: "HotLoop 通过 HTTP 响应的每个调用,它需要什么、接受
 ---
 
 :::note[也涵盖即将到来的内容]
-本页也涵盖一些比最新版本 HotLoop core 4.33.1 更新的内容。其中部分内容可能不在您已安装的版本里。[发布说明](/zh-hans/releases/)会说明有哪些变化。
+本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
 :::
 
 网页界面能做的，您的脚本用同样的调用和同样的权限也能做。本页列出 Gateway 通过 HTTP 响应的每一个调用：它需要什么、接受什么、返回什么。网页界面只用这些，因为画面背后没有私有 API。
 
-每次构建都会把这个文件与代码核对。如果[端点索引](#端点索引)缺了某条路由，如果索引列出了不存在的路由，或者这里写的权限不是代码实际检查的权限，构建就会失败。[权限表](#权限)同样要过这道检查。所以路由清单以及谁能调用它们，与当前运行的 API 保持一致。下面的请求和响应格式取自一台正在运行的 Gateway，检查会跳过这些内容，所以处理程序一旦改动，这里对应的部分也会随之改变。
+每次构建都会把这个文件与代码核对。如果[端点索引](#端点索引)缺了某条路由，构建就会失败。如果索引列出了不存在的路由，或者这里写的权限不是代码实际检查的权限，构建同样会失败。[权限表](#权限)同样要过这道检查。所以路由清单以及谁能调用它们，与当前运行的 API 保持一致。下面的请求和响应格式取自一台正在运行的 Gateway，检查会跳过这些内容。所以处理程序一旦改动，这里对应的部分也会随之改变。
 
 每项功能更深入的背景见各自的页面：[认证与用户](/zh-hans/iot/authentication/)、[实体](/zh-hans/iot/entities/)、[工厂树](/zh-hans/iot/equipment/)、[自动化](/zh-hans/iot/automations/)、[计划报表](/zh-hans/gateway/reports/)、[设备群管理](/zh-hans/gateway/fleet/)、[报警通知](/zh-hans/iot/notifications/)、[备份与恢复](/zh-hans/iot/backup/)和 [代理访问](/zh-hans/iot/mcp/)。本页是清单，那些页面讲原因。
 
@@ -17,11 +17,11 @@ description: "HotLoop 通过 HTTP 响应的每个调用,它需要什么、接受
 
 ### 位置
 
-一切都在应用唯一的 HTTP 端口上（`HOTLOOP_LISTEN_ADDR`，默认 `:8080`）。如果代理把应用放在某个路径下提供，请设置 `HOTLOOP_BASE_PATH`，Gateway 会去掉该路径，因此 `/hotloop/api/devices` 和 `/api/devices` 是同一个调用。下面的路径都不带它。
+一切都在应用的同一个 HTTP 端口上（`HOTLOOP_LISTEN_ADDR`，默认 `:8080`）。如果代理把应用放在某个路径下提供服务，请设置 `HOTLOOP_BASE_PATH`，Gateway 会把它去掉。这样 `/hotloop/api/devices` 和 `/api/devices` 就是同一个调用。下面的路径都不带它。
 
 ### 登录：Cookie 或 Bearer 令牌
 
-每个 `/api/` 路由都需要会话，登录（用密码，或在自助终端面板上用 PIN 或工牌）、入站 Webhook 和报警确认链接除外，它们各自在请求中带有自己的凭证。`POST /api/auth/login` 返回一个令牌，同时把它设为 `iiot_session` Cookie（HttpOnly、SameSite=Lax，请求通过 TLS 或带 `X-Forwarded-Proto: https` 到达时为 Secure）。浏览器使用 Cookie，永远看不到令牌。脚本则改为发送令牌：
+每条 `/api/` 路由都需要会话，例外是登录（用密码，或在看板终端上用 PIN 或工牌）、入站 webhook 和报警确认链接。它们各自在请求里带着自己的凭证。`POST /api/auth/login` 返回一个令牌，同时把它设为 `iiot_session` cookie（HttpOnly、SameSite=Lax，请求经 TLS 或带 `X-Forwarded-Proto: https` 到达时为 Secure）。浏览器使用 cookie，永远看不到令牌。脚本则改为发送令牌：
 
 ```
 Authorization: Bearer 3f9c...e1
@@ -38,7 +38,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 
 令牌已被撤销或已过期时返回 `"the session is invalid or has expired"`，账户已被禁用时返回 `"this account no longer has access"`。
 
-设置 `HOTLOOP_AUTH_INSECURE=true` 后完全没有登录：什么都不检查，下面的每项权限都授予所有人，写入时记录的名称取自代理的 `X-EmberNET-User`、`X-Forwarded-User`、`X-Auth-Request-User`、`X-Remote-User` 或 `X-Forwarded-Email` 头，都没有设置则为 `operator`。只有在 NetworkPolicy 保证除仪表板代理外没有任何东西能访问该 Pod 时，这样做才合理。参见[认证与用户](/zh-hans/iot/authentication/#不登录运行)。
+设置 `HOTLOOP_AUTH_INSECURE=true` 时完全没有登录。什么都不检查，下面的每项权限都授予所有人，写入时记录的名字取自代理的 `X-EmberNET-User`、`X-Forwarded-User`、`X-Auth-Request-User`、`X-Remote-User` 或 `X-Forwarded-Email` 请求头，都没有则为 `operator`。只有在 NetworkPolicy 之后才合理，这条策略只允许仪表板代理访问 pod。参见[认证与用户](/zh-hans/iot/authentication/#不登录运行)。
 
 MCP 是独立的：它有自己的 Bearer 令牌（`HOTLOOP_MCP_TOKEN`），从不查看会话。参见 [MCP](#mcp)。
 
@@ -78,7 +78,7 @@ API 自身产生的每一个失败都是同一种形状的 JSON：
 
 API 无法归类的一切都是 500，绝不是 400。数据库故障若以 400 返回，就等于告诉操作员他输入错了，于是他去找一个根本不存在的笔误。
 
-有两种失败并非来自 API，是纯文本而不是 JSON：路径没有匹配任何路由时返回 `404 page not found`，已知路径用错误的方法调用时返回 `405 method not allowed`。
+有两种失败不是来自 API，而且是纯文本，不是 JSON。匹配不到任何路由的路径返回 `404 page not found`，用错误方法调用已知路径则返回 `405 method not allowed`。
 
 被拒绝的写入绝不会是 500。把策略拒绝显示成服务器故障的工厂界面，会教会操作员无视错误。
 
@@ -102,7 +102,7 @@ API 无法归类的一切都是 500，绝不是 400。数据库故障若以 400 
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-保存设备时，发送占位符（或省略该键）可保留已存的值，发送新值可替换，发送 `""` 或 `null` 可清除。新设备不能用占位符保存；如果保存会让设备改到另一台主机而仍保留凭据，会被拒绝，这样已存的密码就不会被带到别人的监听端。完整规则见[认证与用户](/zh-hans/iot/authentication/#设备凭据只写不读)。Gateway 持有的其他凭据也一样：设置里显示 `set` 或 `not set`，诊断信息会从出站 MCP 目标中去掉凭据，除登录交给您的那一个令牌外，此 API 中没有任何内容会返回密码哈希或会话令牌。
+保存设备时，发送占位符（或省略该键）会保留已存的值。发送新值会替换它，发送 `""` 或 `null` 会清除它。新设备不能用占位符保存。如果保存会带着保留的凭据把设备移到另一个主机，就会被拒绝，这样已存的密码就无法被带到别人的监听端。完整规则见[认证与用户](/zh-hans/iot/authentication/#设备凭据只写不读)。Gateway 持有的其他所有凭据也一样：设置显示 `set` 或 `not set`，诊断会从出站 MCP 目标中清除凭据，除了登录交给您的那一个之外，这个 API 不会返回任何密码哈希或会话令牌。
 
 ### camelCase，snake_case 处除外
 
@@ -1352,7 +1352,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 ## MQTT 代理
 
-除 HotLoop 自己的之外、发现功能所监听的代理：工厂的 Mosquitto，或 Zigbee2MQTT 盒子自带的代理。参见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/#使用-hotloop-自带代理之外的代理)。它们的密码用设备凭据密钥（`HOTLOOP_SECRET_KEY_FILE`）加封，绝不会返回；`passwordSet` 说明是否存有密码，`passwordProblem` 说明已存的密码为何无法打开。每项更改都会记入日志并立即生效：该代理的监听器和来自它的设备会重新连接。
+发现功能所监听的、HotLoop 自带之外的代理：工厂里的 Mosquitto，或 Zigbee2MQTT 盒子带来的代理。参见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/#使用-hotloop-自带代理之外的代理)。它们的密码用设备凭据密钥（`HOTLOOP_SECRET_KEY_FILE`）加封，永远不会在响应中返回；`passwordSet` 表示是否存有密码，`passwordProblem` 说明已存的密码为什么无法打开。每次更改都会进入日志并立即生效：该代理的监听端和设备会重新连接。
 
 ### `GET /api/mqtt/brokers`
 
@@ -1421,7 +1421,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 返回已保存的变量。用 `writable: true` 保存会如实记入日志：启用变量是一项安全决定，会记下是谁做的。变量的实体在响应之前就已创建或更新，所以客户端可以立即请求它们。
 
-尚无人接受的已发现设备上的变量不能被启用：返回 `400`，“accept the device first”。参见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/#逐点启用命令)。
+已发现但无人接受的设备上的 tag 不能被布防：返回 `400`，“请先接受该设备”。参见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/#逐点启用命令)。
 
 ### `DELETE /api/tags/{device}/{name}`
 

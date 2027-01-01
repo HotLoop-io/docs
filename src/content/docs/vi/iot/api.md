@@ -4,12 +4,12 @@ description: "Mọi lệnh gọi mà HotLoop trả lời qua HTTP, nó cần gì
 ---
 
 :::note[Bao gồm cả phần sắp ra mắt]
-Trang này cũng bao gồm một vài điều mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Bất cứ việc gì giao diện web làm được, script của bạn cũng làm được bằng cùng các lệnh gọi và cùng quyền. Trang này liệt kê mọi lệnh gọi mà Gateway trả lời qua HTTP, nó cần gì, nhận gì và trả về gì. Giao diện web không dùng gì khác, vì không có API riêng nào đứng sau các màn hình.
 
-Mỗi lần build đều kiểm tra tệp này với mã nguồn. Build sẽ lỗi nếu thiếu một route trong [chỉ mục endpoint](#chỉ-mục-endpoint), nếu chỉ mục liệt kê một route không tồn tại, hoặc nếu một quyền viết ở đây không phải quyền mà mã kiểm tra. [Bảng quyền](#quyền) cũng qua cùng bước kiểm tra. Nhờ vậy danh sách route và người được gọi chúng khớp với API như đang chạy hôm nay. Dạng yêu cầu và phản hồi bên dưới được lấy từ một Gateway đang chạy, và các bước kiểm tra bỏ qua chúng, nên thay đổi ở một handler cũng làm đổi phần của nó ở đây.
+Mỗi bản build kiểm tra tệp này với mã. Nó thất bại nếu thiếu một route trong [chỉ mục endpoint](#chỉ-mục-endpoint). Nó cũng thất bại nếu chỉ mục liệt kê route không tồn tại, hoặc nếu một quyền ghi ở đây không phải quyền mà mã kiểm tra. [Bảng quyền](#quyền) cũng qua cùng kiểm tra đó. Nhờ vậy danh sách route và ai gọi được chúng khớp với API như đang chạy hôm nay. Dạng yêu cầu và phản hồi bên dưới được lấy từ một Gateway đang chạy, và các kiểm tra bỏ qua chúng. Vì vậy thay đổi một handler cũng đổi mục của nó ở đây.
 
 Bối cảnh sâu hơn của từng tính năng nằm ở trang riêng của tính năng đó: [Xác thực và người dùng](/vi/iot/authentication/), [Thực thể](/vi/iot/entities/), [Cây nhà máy](/vi/iot/equipment/), [Tự động hóa](/vi/iot/automations/), [Báo cáo theo lịch](/vi/gateway/reports/), [Quản lý đội thiết bị](/vi/gateway/fleet/), [Thông báo báo động](/vi/iot/notifications/), [Sao lưu và khôi phục](/vi/iot/backup/) và [Truy cập cho tác tử](/vi/iot/mcp/). Trang này là danh sách; các trang kia nêu lý do.
 
@@ -17,11 +17,11 @@ Bối cảnh sâu hơn của từng tính năng nằm ở trang riêng của tí
 
 ### Nó nằm ở đâu
 
-Mọi thứ nằm trên một cổng HTTP duy nhất của ứng dụng (`HOTLOOP_LISTEN_ADDR`, mặc định `:8080`). Phía sau một proxy phục vụ ứng dụng dưới một đường dẫn, hãy đặt `HOTLOOP_BASE_PATH` và Gateway sẽ bỏ nó đi, nên `/hotloop/api/devices` và `/api/devices` là cùng một lệnh gọi. Các đường dẫn bên dưới được viết không có nó.
+Mọi thứ nằm trên một cổng HTTP của ứng dụng (`HOTLOOP_LISTEN_ADDR`, mặc định `:8080`). Sau một proxy phục vụ ứng dụng dưới một đường dẫn, đặt `HOTLOOP_BASE_PATH` và Gateway sẽ cắt nó đi. Khi đó `/hotloop/api/devices` và `/api/devices` là cùng một lệnh gọi. Các đường dẫn bên dưới được viết không có nó.
 
 ### Đăng nhập: cookie hoặc bearer token
 
-Mọi route `/api/` đều cần một phiên, trừ đăng nhập (bằng mật khẩu, hoặc bằng PIN hay thẻ tại một bảng điều khiển kiosk), các webhook đến và các liên kết xác nhận báo động, mỗi loại tự mang bằng chứng riêng trong yêu cầu. `POST /api/auth/login` trả về một token và đồng thời đặt nó thành cookie `iiot_session` (HttpOnly, SameSite=Lax, Secure khi yêu cầu đến qua TLS hoặc có `X-Forwarded-Proto: https`). Trình duyệt dùng cookie và không bao giờ thấy token. Một script thì gửi token thay vào đó:
+Mọi route `/api/` cần một phiên, trừ đăng nhập (bằng mật khẩu, hoặc bằng PIN hay thẻ ở bảng kiosk), webhook đi vào và liên kết xác nhận báo động. Mỗi cái mang bằng chứng riêng trong yêu cầu. `POST /api/auth/login` trả lời bằng một token và cũng đặt nó làm cookie `iiot_session` (HttpOnly, SameSite=Lax, Secure khi yêu cầu đến qua TLS hoặc với `X-Forwarded-Proto: https`). Trình duyệt dùng cookie và không bao giờ thấy token. Script gửi token:
 
 ```
 Authorization: Bearer 3f9c...e1
@@ -38,7 +38,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 
 hoặc `"the session is invalid or has expired"` với token đã bị thu hồi hay hết hạn, hoặc `"this account no longer has access"` với tài khoản đã bị tắt.
 
-Với `HOTLOOP_AUTH_INSECURE=true` thì không có đăng nhập nào cả: không có gì được kiểm tra, mọi quyền bên dưới được cấp cho tất cả mọi người, và tên ghi lại cho một thao tác ghi lấy từ header của proxy `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User` hoặc `X-Forwarded-Email`, hoặc là `operator` nếu không có header nào. Chỉ hợp lý phía sau một NetworkPolicy không cho gì chạm tới pod ngoài proxy của bảng điều khiển. Xem [Xác thực và người dùng](/vi/iot/authentication/#chạy-không-cần-đăng-nhập).
+Với `HOTLOOP_AUTH_INSECURE=true` hoàn toàn không có đăng nhập. Không gì được kiểm tra, mọi quyền bên dưới đều được cấp cho mọi người, và tên ghi cho một lệnh ghi lấy từ header `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User` hoặc `X-Forwarded-Email` của proxy, hoặc `operator` nếu không đặt cái nào. Điều đó chỉ hợp lý sau một NetworkPolicy không cho gì ngoài proxy của dashboard tới được pod. Xem [Xác thực và người dùng](/vi/iot/authentication/#chạy-không-cần-đăng-nhập).
 
 MCP là phần riêng: nó có bearer token riêng (`HOTLOOP_MCP_TOKEN`) và không bao giờ nhìn vào phiên. Xem [MCP](#mcp).
 
@@ -78,7 +78,7 @@ Mọi lỗi do chính API tạo ra đều là JSON với một dạng duy nhất
 
 Mọi thứ API không xếp loại được đều là 500, không bao giờ là 400. Sự cố cơ sở dữ liệu mà trả lời 400 sẽ báo cho người vận hành rằng họ gõ sai, và họ đi tìm một lỗi chính tả không hề có.
 
-Hai lỗi không đến từ API và là văn bản thuần, không phải JSON: một đường dẫn không khớp route nào trả lời `404 page not found`, và một đường dẫn đã biết gọi bằng sai phương thức trả lời `405 method not allowed`.
+Hai lỗi không đến từ API và là văn bản thuần, không phải JSON. Đường dẫn không khớp route nào trả lời `404 page not found`, và đường dẫn đã biết được gọi sai phương thức trả lời `405 method not allowed`.
 
 Một thao tác ghi bị từ chối không bao giờ là 500. Một màn hình nhà máy hiển thị việc từ chối theo chính sách như lỗi máy chủ sẽ dạy người vận hành bỏ qua các lỗi.
 
@@ -102,7 +102,7 @@ Thông tin xác thực lưu trong một thiết bị (mật khẩu broker, một
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-Khi lưu thiết bị, hãy gửi chỗ giữ chỗ (hoặc bỏ khóa đi) để giữ giá trị đã lưu, gửi giá trị mới để thay thế, và gửi `""` hoặc `null` để xóa. Thiết bị mới không thể lưu với chỗ giữ chỗ, và việc lưu chuyển thiết bị sang một host khác khi còn giữ thông tin xác thực sẽ bị từ chối, để mật khẩu đã lưu không thể bị mang sang listener của người khác. Quy tắc đầy đủ nằm ở [Xác thực và người dùng](/vi/iot/authentication/#thông-tin-xác-thực-của-thiết-bị-chỉ-ghi). Mọi thông tin xác thực khác mà Gateway nắm giữ cũng vậy: phần cài đặt hiện `set` hoặc `not set`, chẩn đoán loại bỏ thông tin xác thực khỏi các đích MCP gửi đi, và không gì trong API này trả về mã băm mật khẩu hay token phiên, trừ token duy nhất mà lần đăng nhập đưa cho bạn.
+Khi bạn lưu thiết bị, hãy gửi placeholder (hoặc bỏ khóa) để giữ giá trị đã lưu. Gửi giá trị mới để thay thế, và gửi `""` hoặc `null` để xóa. Thiết bị mới không lưu được với placeholder. Lần lưu chuyển thiết bị sang host khác mà còn giữ thông tin xác thực bị từ chối, để mật khẩu đã lưu không bị dắt sang listener của người khác. Các quy tắc đầy đủ nằm ở [Xác thực và người dùng](/vi/iot/authentication/#thông-tin-xác-thực-của-thiết-bị-chỉ-ghi). Điều tương tự đúng với mọi thông tin xác thực khác mà Gateway giữ: cài đặt hiện `set` hoặc `not set`, chẩn đoán làm sạch thông tin xác thực khỏi các đích MCP đi ra, và không gì trong API này trả về hash mật khẩu hay token phiên ngoài cái mà đăng nhập đưa cho bạn.
 
 ### camelCase, trừ chỗ dùng snake_case
 
@@ -1352,7 +1352,7 @@ Các điểm được kiểm tra với thiết bị như hiện tại, không ph
 
 ## Broker MQTT
 
-Các broker khác broker riêng của HotLoop mà việc khám phá lắng nghe: Mosquitto của nhà máy, broker mà một thiết bị Zigbee2MQTT mang theo. Xem [Khám phá MQTT](/vi/iot/mqtt-discovery/#dùng-broker-khác-ngoài-broker-của-hotloop). Mật khẩu của chúng được niêm phong bằng khóa thông tin xác thực thiết bị (`HOTLOOP_SECRET_KEY_FILE`) và không bao giờ được trả về; `passwordSet` cho biết có mật khẩu nào được lưu không, và `passwordProblem` vì sao mật khẩu đã lưu không mở được. Mỗi thay đổi đi vào nhật ký và có hiệu lực ngay: bộ lắng nghe và các thiết bị từ broker đó kết nối lại.
+Các broker ngoài broker của riêng HotLoop mà khám phá lắng nghe: Mosquitto của nhà máy, broker mà một hộp Zigbee2MQTT mang theo. Xem [MQTT discovery](/vi/iot/mqtt-discovery/#dùng-broker-khác-ngoài-broker-của-hotloop). Mật khẩu của chúng được niêm phong bằng khóa thông tin xác thực thiết bị (`HOTLOOP_SECRET_KEY_FILE`) và không bao giờ được trả lời; `passwordSet` cho biết có cái nào đã lưu, và `passwordProblem` vì sao cái đã lưu không mở được. Mọi thay đổi đều vào nhật ký và có hiệu lực ngay: trình lắng nghe và các thiết bị từ broker đó kết nối lại.
 
 ### `GET /api/mqtt/brokers`
 
@@ -1421,7 +1421,7 @@ Tạo tag nếu `deviceId` và `name` là mới, thay thế nếu không.
 
 Trả về tag đã lưu. Lưu một tag với `writable: true` được ghi nhật ký đúng như vậy: kích hoạt một tag là quyết định về an toàn và có tên người kèm theo. Các thực thể của tag được tạo hoặc cập nhật trước khi trả lời, nên máy khách có thể yêu cầu chúng ngay.
 
-Tag trên thiết bị đã khám phá mà chưa ai chấp nhận không thể kích hoạt: `400`, "accept the device first". Xem [Khám phá MQTT](/vi/iot/mqtt-discovery/#kích-hoạt-một-lệnh-từng-điểm-một).
+Tag trên thiết bị được phát hiện mà chưa ai chấp nhận không thể kích hoạt: `400`, "accept the device first". Xem [MQTT discovery](/vi/iot/mqtt-discovery/#kích-hoạt-một-lệnh-từng-điểm-một).
 
 ### `DELETE /api/tags/{device}/{name}`
 

@@ -4,12 +4,12 @@ description: "Chaque appel auquel HotLoop répond en HTTP, ce qu'il exige, ce qu
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Tout ce que l'interface web sait faire, votre script le fait avec les mêmes appels et les mêmes permissions. Cette page liste chaque appel auquel le Gateway répond en HTTP, ce qu'il exige, ce qu'il prend et ce qu'il renvoie. L'interface web n'utilise rien d'autre, car il n'y a aucune API privée derrière les écrans.
 
-Chaque build vérifie ce fichier contre le code. Il échoue si une route manque dans l'[index des endpoints](#index-des-endpoints), si l'index liste une route qui n'existe pas, ou si une permission écrite ici n'est pas celle que vérifie le code. Le [tableau des permissions](#autorisations) subit la même vérification : la liste des routes et de ceux qui peuvent les appeler correspond donc à l'API telle qu'elle tourne aujourd'hui. Les formes des requêtes et des réponses ci-dessous ont été relevées sur un Gateway en marche, et les vérifications les sautent : modifier un gestionnaire modifie donc aussi sa section ici.
+Chaque build vérifie ce fichier contre le code. Il échoue si une route manque dans l'[index des endpoints](#index-des-endpoints). Il échoue aussi si l'index liste une route qui n'existe pas, ou si une permission écrite ici n'est pas celle que vérifie le code. Le [tableau des permissions](#autorisations) subit la même vérification : la liste des routes et de ceux qui peuvent les appeler correspond donc à l'API telle qu'elle tourne aujourd'hui. Les formes des requêtes et des réponses ci-dessous ont été relevées sur un Gateway en marche, et les vérifications les sautent. Modifier un gestionnaire modifie donc aussi sa section ici.
 
 Le contexte de chaque fonction se trouve dans sa propre page : [Authentification et utilisateurs](/fr/iot/authentication/), [Entités](/fr/iot/entities/), [Arbre de l'usine](/fr/iot/equipment/), [Automatisations](/fr/iot/automations/), [Rapports planifiés](/fr/gateway/reports/), [Gestion de parc](/fr/gateway/fleet/), [Notifications d'alarme](/fr/iot/notifications/), [Sauvegardes et restauration](/fr/iot/backup/) et [Accès pour les agents](/fr/iot/mcp/). Cette page est la liste ; celles-là donnent les raisons.
 
@@ -17,11 +17,11 @@ Le contexte de chaque fonction se trouve dans sa propre page : [Authentification
 
 ### Où elle se trouve
 
-Tout passe par le seul port HTTP de l'application (`HOTLOOP_LISTEN_ADDR`, `:8080` par défaut). Derrière un proxy qui sert l'application sous un chemin, définissez `HOTLOOP_BASE_PATH` et le Gateway le retire, si bien que `/hotloop/api/devices` et `/api/devices` sont le même appel. Les chemins ci-dessous sont écrits sans lui.
+Tout passe par l'unique port HTTP de l'application (`HOTLOOP_LISTEN_ADDR`, `:8080` par défaut). Derrière un proxy qui sert l'application sous un chemin, définissez `HOTLOOP_BASE_PATH` et le Gateway le retire : `/hotloop/api/devices` et `/api/devices` sont alors le même appel. Les chemins ci-dessous sont écrits sans lui.
 
 ### Se connecter : un cookie ou un jeton bearer
 
-Toute route `/api/` demande une session, sauf la connexion (par mot de passe, ou par code PIN ou badge sur un panneau en libre-service), les webhooks entrants et les liens d'acquittement d'alarme, qui portent chacun leur propre preuve dans la requête. `POST /api/auth/login` répond avec un jeton et le place aussi dans le cookie `iiot_session` (HttpOnly, SameSite=Lax, Secure quand la requête est arrivée en TLS ou avec `X-Forwarded-Proto: https`). Un navigateur utilise le cookie et ne voit jamais le jeton. Un script envoie le jeton à la place :
+Chaque route `/api/` exige une session, sauf la connexion (par mot de passe, ou par PIN ou badge sur un panneau kiosque), les webhooks entrants et les liens d'acquittement d'alarme. Chacun porte sa propre preuve dans la requête. `POST /api/auth/login` répond avec un jeton et le pose aussi dans le cookie `iiot_session` (HttpOnly, SameSite=Lax, Secure quand la requête est arrivée en TLS ou avec `X-Forwarded-Proto: https`). Un navigateur utilise le cookie et ne voit jamais le jeton. Un script envoie le jeton à la place :
 
 ```
 Authorization: Bearer 3f9c...e1
@@ -38,7 +38,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 
 ou `"the session is invalid or has expired"` pour un jeton révoqué ou arrivé à échéance, ou `"this account no longer has access"` pour un compte désactivé.
 
-Avec `HOTLOOP_AUTH_INSECURE=true`, il n'y a plus de connexion du tout : rien n'est vérifié, toutes les autorisations ci-dessous sont accordées à tout le monde, et le nom enregistré pour une écriture vient de l'en-tête `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User` ou `X-Forwarded-Email` du proxy, ou vaut `operator` si aucun n'est défini. Cela n'a de sens que derrière une NetworkPolicy qui ne laisse atteindre le pod qu'au proxy du tableau de bord. Voir [Authentification et utilisateurs](/fr/iot/authentication/#fonctionner-sans-connexion).
+Avec `HOTLOOP_AUTH_INSECURE=true`, il n'y a aucune connexion du tout. Rien n'est vérifié, chaque permission ci-dessous est accordée à tout le monde, et le nom enregistré pour une écriture vient de l'en-tête `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User` ou `X-Forwarded-Email` du proxy, ou vaut `operator` si aucun n'est posé. Ce n'est raisonnable que derrière une NetworkPolicy qui ne laisse que le proxy du tableau de bord atteindre le pod. Voir [Authentification et utilisateurs](/fr/iot/authentication/#fonctionner-sans-connexion).
 
 MCP est à part : il a son propre jeton bearer (`HOTLOOP_MCP_TOKEN`) et ne regarde jamais une session. Voir [MCP](#mcp).
 
@@ -78,7 +78,7 @@ Tout échec produit par l'API elle-même est un JSON d'une seule forme :
 
 Tout ce que l'API ne sait pas classer est un 500, jamais un 400. Une panne de base de données renvoyée en 400 dit à l'opérateur qu'il a mal saisi quelque chose, et il part chercher une faute de frappe qui n'existe pas.
 
-Deux échecs ne viennent pas de l'API et sont du texte brut, pas du JSON : un chemin qui ne correspond à aucune route répond `404 page not found`, et un chemin connu appelé avec la mauvaise méthode répond `405 method not allowed`.
+Deux échecs ne viennent pas de l'API et sont en texte brut, pas en JSON. Un chemin qui ne correspond à aucune route répond `404 page not found`, et un chemin connu appelé avec la mauvaise méthode répond `405 method not allowed`.
 
 Une écriture refusée n'est jamais un 500. Un écran d'usine qui montre un refus de politique comme une panne du serveur apprend aux opérateurs à ignorer les erreurs.
 
@@ -102,7 +102,7 @@ Un identifiant stocké dans un appareil (un mot de passe de broker, un en-tête 
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-Quand vous enregistrez l'appareil, envoyez le marqueur (ou laissez la clé de côté) pour garder la valeur stockée, envoyez une nouvelle valeur pour la remplacer, et envoyez `""` ou `null` pour l'effacer. Un nouvel appareil ne peut pas être enregistré avec le marqueur, et un enregistrement qui déplace l'appareil vers un autre hôte en gardant un identifiant est refusé, pour qu'un mot de passe stocké ne puisse pas être emporté vers l'écouteur de quelqu'un d'autre. Les règles complètes sont dans [Authentification et utilisateurs](/fr/iot/authentication/#les-identifiants-dappareil-sont-en-écriture-seule). Il en va de même pour tout autre identifiant que détient le Gateway : les réglages affichent `set` ou `not set`, le diagnostic retire les identifiants des cibles MCP sortantes, et rien dans cette API ne renvoie un hachage de mot de passe ni un jeton de session, hormis celui que la connexion vous remet.
+Quand vous enregistrez l'appareil, envoyez le marqueur (ou omettez la clé) pour garder la valeur stockée. Envoyez une nouvelle valeur pour la remplacer, et `""` ou `null` pour l'effacer. Un nouvel appareil ne peut pas être enregistré avec le marqueur. Un enregistrement qui déplace l'appareil vers un autre hôte en gardant un identifiant est refusé : un mot de passe stocké ne peut donc pas être emmené vers l'écouteur de quelqu'un d'autre. Les règles complètes sont dans [Authentification et utilisateurs](/fr/iot/authentication/#les-identifiants-dappareil-sont-en-écriture-seule). Il en va de même pour tout autre identifiant que détient le Gateway : les réglages montrent `set` ou `not set`, les diagnostics effacent les identifiants des cibles MCP sortantes, et rien dans cette API ne renvoie un hachage de mot de passe ou un jeton de session, hormis celui que la connexion vous remet.
 
 ### camelCase, sauf là où c'est du snake_case
 
@@ -1352,7 +1352,7 @@ Les points sont vérifiés par rapport à l'appareil tel qu'il est maintenant, p
 
 ## Brokers MQTT
 
-Des brokers autres que celui de HotLoop que la découverte écoute : le Mosquitto d'une usine, le broker qu'une boîte Zigbee2MQTT a apporté. Voir [Découverte MQTT](/fr/iot/mqtt-discovery/#utiliser-un-autre-broker-que-celui-de-hotloop). Leurs mots de passe sont scellés avec la clé d'identifiants des appareils (`HOTLOOP_SECRET_KEY_FILE`) et jamais renvoyés ; `passwordSet` dit si l'un est stocké, et `passwordProblem` pourquoi un mot de passe stocké ne peut pas être ouvert. Chaque changement est journalisé et prend effet aussitôt : l'écouteur et les appareils de ce broker se reconnectent.
+Les brokers autres que celui de HotLoop que la découverte écoute : le Mosquitto d'une usine, le broker qu'un boîtier Zigbee2MQTT a apporté. Voir [Découverte MQTT](/fr/iot/mqtt-discovery/#utiliser-un-autre-broker-que-celui-de-hotloop). Leurs mots de passe sont scellés avec la clé d'identifiants d'appareil (`HOTLOOP_SECRET_KEY_FILE`) et jamais renvoyés : `passwordSet` dit si l'un est stocké, et `passwordProblem` pourquoi un mot de passe stocké ne peut pas être ouvert. Chaque changement est consigné et prend effet aussitôt : l'écouteur et les appareils de ce broker se reconnectent.
 
 ### `GET /api/mqtt/brokers`
 

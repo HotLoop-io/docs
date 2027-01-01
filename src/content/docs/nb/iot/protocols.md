@@ -4,7 +4,7 @@ description: "Et PLS-gateway med tjue native drivere: OPC UA-gateway, Modbus TCP
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 Koble til utstyret du allerede kjører, og vit før du begynner nøyaktig hva gatewayen snakker og hvor langt hver driver er verifisert. Denne siden sier også hva du gjør med alt annet. Les den først, og stol på den når noe er uenig med den.
@@ -21,7 +21,7 @@ Ja. HotLoop leveres med tjue native drivere, blant dem OPC UA, Modbus TCP og RTU
 
 ## Innebygde drivere
 
-HotLoop snakker tjue protokoller nativt, alle kompilert inn i én binærfil. De er OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP og IEC 61850. De er også MQTT og Sparkplug B, OPC UA PubSub, HTTP og REST, og SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata og ONVIF er også med. Det samme er CODESYS, Box health og tekst- og serieprotokollene, der én driver dekker hver protokoll en definisjon beskriver (se [Serielle og tekstbaserte enheter](/nb/iot/serial-protocols/)). Du installerer ingen plugin og kjøper ingen driverpakke. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
+HotLoop snakker tjue protokoller nativt, alle kompilert inn i én binærfil. De er OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP og IEC 61850. De er også MQTT og Sparkplug B, OPC UA PubSub, HTTP og REST, og SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata og ONVIF er også med. Det samme er CODESYS, Box health og tekst- og serieprotokollene. Én driver dekker hver protokoll en definisjon beskriver (se [Serielle og tekstbaserte enheter](/nb/iot/serial-protocols/)). Du installerer ingen plugin og kjøper ingen driverpakke. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
 
 ## Hva hver driver er kjørt mot
 
@@ -35,11 +35,11 @@ Leverandører er ulike når det gjelder standardverdier: hvilke sertifikater og 
 
 Foretrekk denne når en enhet gir deg et valg. Den utforsker, den er ordentlig sikret, og den abonnerer.
 
-Driveren **abonnerer i stedet for å polle**. Serveren sender en verdi når den endres, i et tempo den klarer, i stedet for å bli stilt det samme spørsmålet hver skanning av en klient som ikke vet om noe har beveget seg. Hvis en server avviser et abonnement, faller driveren tilbake til samlede lesinger i stedet for å la enheten feile.
+Driveren **abonnerer i stedet for å polle**. Serveren sender en verdi når den endrer seg, i en takt den klarer. En klient spør ikke lenger det samme spørsmålet ved hver skanning uten å vite om noe har beveget seg. Hvis en server avviser et abonnement, faller driveren tilbake til samlede lesinger i stedet for å la enheten feile.
 
-Den faller også tilbake når et abonnement ikke leverer noe i det hele tatt. En server sender hver nodes gjeldende verdi i sin første publisering og ikke igjen før den endres, så en tapt første publisering betyr et settpunkt som leses som dårlig så lenge økten varer. Hvis ti publiseringsintervaller går (minst fem sekunder) uten noen verdi fra abonnementet, logger driveren en advarsel, sletter abonnementet og leser taggene ved hver polling til enheten kobler til igjen. OPC UA-klientbiblioteket driveren er bygget på kan starte publiseringsløkken sin satt på pause på en belastet vert og aldri sende en publiseringsforespørsel; det er tilfellet dette finnes for.
+Den faller også tilbake når et abonnement ikke leverer noe i det hele tatt. En server sender den gjeldende verdien til hver node ved første publisering og aldri igjen før den endrer seg. En tapt første publisering betyr derfor et settpunkt som leser dårlig så lenge sesjonen varer. Går ti publiseringsintervaller (minst fem sekunder) uten verdi fra abonnementet, logger driveren en advarsel og sletter abonnementet. Deretter leser den taggene ved hver polling til enheten kobler til på nytt. OPC UA-klientbiblioteket driveren er bygd på, kan starte publiseringsløkken pauset på en belastet vert og aldri sende en publiseringsforespørsel; det er tilfellet dette finnes for.
 
-Den faller også tilbake når et abonnement stopper etter at verdier har kommet. Biblioteket beholder keep-alive-meldingene for seg selv, så en stoppet publiseringsløkke ser akkurat ut som et anlegg der ingenting endrer seg. Etter at et abonnement har vært stille i ti publiseringsintervaller (minst tretti sekunder), leser driveren hver node én gang og sammenligner den med det abonnementet sist leverte. Hvis en node er forskjellig i verdi eller kvalitet, holder serveren tilbake noe den ville ha sendt, så driveren logger en advarsel, sletter abonnementet og leser ved hver polling til enheten kobler til igjen. Hvis de stemmer, fortsetter den og sjekker på nytt etter samme stillhet. Et friskt, stille abonnement koster én samlet lesing hvert trettiende sekund.
+Den faller også tilbake når et abonnement stopper etter at verdier har kommet. Biblioteket holder keep-alive for seg selv, så en stoppet publiseringsløkke ser akkurat ut som en fabrikk der ingenting endrer seg. Når et abonnement har vært stille i ti publiseringsintervaller (minst tretti sekunder), leser driveren hver node én gang og sammenligner den med det abonnementet sist leverte. Hvis noen node skiller seg i verdi eller kvalitet, holder serveren noe den ville ha sendt. Driveren logger da en advarsel, sletter abonnementet og leser ved hver polling til enheten kobler til på nytt. Hvis de stemmer, fortsetter den og sjekker igjen etter samme stillhet. Et friskt, stille abonnement koster én samlet lesing hvert tretti sekund.
 
 **Adresser nodene med namespace-URI.** Dette betyr mer enn det ser ut:
 
@@ -54,13 +54,13 @@ En ren streng avvises som adresse. Lest som `ns=0;s=Temperature` ville en skrive
 
 **Oppdag tagger deklarerer hver tag som den typen serveren sier noden har**: Boolean er `bool`, heltallstypene beholder bredden sin (`int16`, `uint16`, `int32`, `uint32`, `int64`, `uint64`; SByte og Byte tar neste størrelse opp), Float og Double er `float`, og String, DateTime, LocalizedText og de andre typene driveren leser som tekst er `string`. En type serveren ikke oppgir, eller en uten bedre navn (en oppregning, en struktur), forblir `float`. Frem til Ignition-arbeidet nedenfor var hver oppdaget tag `float`. Driveren leste fortsatt teksten til en String-node, men taggen sa float, og Gatewayens egen OPC UA-server publiserer en tag som den typen den er deklarert som, så en klient av den serveren fikk `Bad_TypeMismatch`. Ignition viste Emberburns `System_Status` nøyaktig slik. Tagger importert før rettelsen beholder typen sin: endre en teksttag til `string` for hånd.
 
-Konfigurasjon: sikkerhets-, identitets- og sertifikatalternativene er beskrevet under [OPC UA: sikkerhet og legitimasjon](#opc-ua-sikkerhet-og-legitimasjon). De øvrige er `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` og `browseServerNodes`. Et alternativnavn driveren ikke kjenner er en feil som lister de den kjenner, ikke en innstilling som stille ignoreres: en skrivefeil i `securityMode` ville ellers koble til helt uten sikkerhet og se akkurat ut som en fungerende enhet.
+Konfigurasjon: Alternativene for sikkerhet, identitet og sertifikater står under [OPC UA: sikkerhet og legitimasjon](#opc-ua-sikkerhet-og-legitimasjon). De øvrige er `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`, `sessionTimeoutMs`, `browseMaxNodes`, `browseRoot` og `browseServerNodes`. Et alternativnavn driveren ikke kjenner, er en feil som lister de den kjenner. Det er aldri en innstilling som stille ignoreres, for en skrivefeil i `securityMode` ville ellers koblet til helt uten sikkerhet og sett ut akkurat som en fungerende enhet.
 
 **Oppdag tagger utelater serverens eget `Server`-objekt** (`i=2253`: status, kapabiliteter, diagnostikk, namespace-tabell og konfigurasjon). Hver OPC UA-server har ett, og det kan være hundrevis av variabler blandet med anleggets egne. Sett `browseServerNodes` til `true` på enheten for å få dem tilbake, eller sett `browseRoot` til `i=2253` for å se inni det; en browsing som starter der går likevel gjennom det.
 
 ### OPC UA: sikkerhet og legitimasjon
 
-Frem til 4.15.0 kunne driveren bare lage en anonym, usikret tilkobling, og ikke til noen server som følger spesifikasjonen: den spurte aldri serveren hvilke identitetstoken-policyer den tilbød, så den sendte en tom token-policy-id, som en samsvarende server avviser. Det inkluderte HotLoops egen OPC UA-server. Driveren oppdager nå serverens endepunkter, velger ett som passer enheten, og gjentar policy-id-en det endepunktet listet.
+Til og med 4.15.0 gjorde driveren bare anonyme, usikrede tilkoblinger, og den feilet mot enhver server som følger spesifikasjonen. Den spurte aldri serveren hvilke identitetstoken-policyer den tilbød, så den sendte en tom policy-id, som en samsvarende server avviser. Det gjaldt også HotLoops egen OPC UA-server. Driveren oppdager nå endepunktene til serveren, velger ett som passer enheten, og gjentar policy-id-en det endepunktet listet.
 
 #### Enhetsalternativer
 
@@ -80,7 +80,7 @@ En enhet uten noen av disse er det den alltid har vært: anonym, over en usikret
 
 #### Hvordan driveren velger et endepunkt
 
-Driveren ber serveren om endepunktene sine over en usikret kanal, noe spesifikasjonen krever at servere tillater for oppdagelse og som ikke bærer noe hemmelig, siden endepunktlisten er offentlig av design. Den beholder endepunktene der sikkerhetsmodus og policy samsvarer med enheten, og blant dem token-policyen for enhetens identitet (anonym, eller brukernavn når et `username` er satt). Identitetstokenet den deretter sender bærer policy-id-en det endepunktet listet; den sender aldri en tom.
+Driveren ber serveren om endepunktene sine over en usikret kanal. Spesifikasjonen krever at servere tillater det for oppdagelse, og det bærer ingenting hemmelig, siden endepunktlisten er offentlig av design. Den beholder endepunktene der sikkerhetsmodus og policy passer enheten, og blant dem token-policyen for identiteten til enheten (anonym, eller brukernavn når et `username` er satt). Identitetstokenet den så sender, bærer policy-id-en det endepunktet listet; den sender aldri en tom.
 
 - **Den velger aldri `Basic128Rsa15` eller `Basic256`.** Begge er foreldet hos OPC Foundation. Dette gjelder når en har høyeste sikkerhetsnivå på listen, som er slik servere rangerer dem, og når en er det eneste serveren tilbyr, og da feiler tilkoblingen med en feil som sier det. En enhet kan ikke konfigureres til å bruke en, og en token-policy som ville kryptert et passord med en av dem avvises også. HotLoops egen server tilbyr begge ved siden av de moderne policyene og kan ikke slå dem av, så dette prøves mot en ekte server, og testene sjekker at URI-en til ingen av dem dukker opp i det driveren sender.
 - **Når enheten ikke nevner noen policy, foretrekker den `Basic256Sha256`, så `Aes128_Sha256_RsaOaep`, så `Aes256_Sha256_RsaPss`**, uansett hvilket sikkerhetsnivå serveren gir dem. Rekkefølgen er etter hvor utbredt hver er, ikke etter styrke. Noen servere klarer ikke å åpne en kanal med `Aes256_Sha256_RsaPss` og lukker tilkoblingen uten å si hvorfor, så den brukes bare når en enhet nevner den.
@@ -623,7 +623,7 @@ Ethvert annet alternativ med et navn som ser ut som legitimasjon (det inneholder
 
 1. **Enheter → Legg til enhet.** Velg protokollen, gi den en adresse.
 2. **Oppdag tagger** der protokollen støtter det: OPC UA, EtherNet/IP, MTConnect, MQTT (etter en Sparkplug-fødsel), HTTP, SNMP, BACnet/IP, CODESYS. Modbus og S7comm kan ikke telle opp sine egne punkter, så deklarer dem fra enhetens dokumentasjon.
-3. Importerte tagger opprettes **skrivebeskyttet**. Et punkt enheten tilfeldigvis eksponerer er ikke et punkt noen har bestemt kan kommanderes. Merk tagger som skrivbare én om gangen, med vilje.
+3. Importerte tagger lages **skrivebeskyttet**. Et punkt enheten tilfeldigvis viser, er ikke et punkt noen har bestemt at det er lov å styre. Marker tagger som skrivbare én om gangen, med vilje.
 4. Sett `scale` og `offset` for rå tellinger: `engineering = raw × scale + offset`. Hvis instrumentet sender en kode når en kanal er død eller utenfor område, list den under [Verdier uten data](#verdier-uten-data) slik at den leses dårlig i stedet for som et tall.
 5. Sett en `deadband` på alt som er støyende. Den undertrykker historian-skriving for endringer som er for små til å bety noe, og uten den skriver en 12-bits sensor som jitrer i siste bit en rad hver skanning for alltid.
 

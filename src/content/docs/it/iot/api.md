@@ -4,12 +4,12 @@ description: "Ogni chiamata a cui HotLoop risponde via HTTP, cosa richiede, cosa
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 Tutto ciò che l'interfaccia web sa fare, il tuo script lo fa con le stesse chiamate e gli stessi permessi. Questa pagina elenca ogni chiamata a cui il Gateway risponde via HTTP, cosa richiede, cosa accetta e cosa restituisce. L'interfaccia web non usa nient'altro, perché dietro le schermate non c'è alcuna API privata.
 
-Ogni build controlla questo file contro il codice. Fallisce se una route manca nell'[indice degli endpoint](#indice-degli-endpoint), se l'indice elenca una route che non esiste, o se un permesso scritto qui non è quello che il codice controlla. La [tabella dei permessi](#permessi) subisce lo stesso controllo: l'elenco delle route e di chi può chiamarle corrisponde quindi all'API così com'è oggi. Le forme delle richieste e delle risposte qui sotto sono state prese da un Gateway in esecuzione, e i controlli le saltano: modificare un gestore modifica quindi anche la sua sezione qui.
+Ogni build controlla questo file contro il codice. Fallisce se una route manca nell'[indice degli endpoint](#indice-degli-endpoint). Fallisce anche se l'indice elenca una route che non esiste, o se un permesso scritto qui non è quello che il codice controlla. La [tabella dei permessi](#permessi) subisce lo stesso controllo: l'elenco delle route e di chi può chiamarle corrisponde quindi all'API così com'è oggi. Le forme delle richieste e delle risposte qui sotto sono state prese da un Gateway in esecuzione, e i controlli le saltano. Modificare un gestore modifica quindi anche la sua sezione qui.
 
 Il contesto di ogni funzione è nella sua pagina: [Autenticazione e utenti](/it/iot/authentication/), [Entità](/it/iot/entities/), [Albero dell'impianto](/it/iot/equipment/), [Automazioni](/it/iot/automations/), [Report pianificati](/it/gateway/reports/), [Gestione della flotta](/it/gateway/fleet/), [Notifiche degli allarmi](/it/iot/notifications/), [Backup e ripristino](/it/iot/backup/) e [Accesso per gli agenti](/it/iot/mcp/). Questa pagina è l'elenco; quelle spiegano i motivi.
 
@@ -17,11 +17,11 @@ Il contesto di ogni funzione è nella sua pagina: [Autenticazione e utenti](/it/
 
 ### Dove si trova
 
-Tutto passa dall'unica porta HTTP dell'applicazione (`HOTLOOP_LISTEN_ADDR`, `:8080` per impostazione predefinita). Dietro un proxy che serve l'applicazione sotto un percorso, impostate `HOTLOOP_BASE_PATH` e il Gateway lo toglie, quindi `/hotloop/api/devices` e `/api/devices` sono la stessa chiamata. I percorsi qui sotto sono scritti senza.
+Tutto passa dall'unica porta HTTP dell'applicazione (`HOTLOOP_LISTEN_ADDR`, `:8080` per impostazione predefinita). Dietro un proxy che serve l'applicazione sotto un percorso, imposta `HOTLOOP_BASE_PATH` e il Gateway lo rimuove: `/hotloop/api/devices` e `/api/devices` sono allora la stessa chiamata. I percorsi qui sotto sono scritti senza.
 
 ### Accedere: un cookie o un token bearer
 
-Ogni route `/api/` richiede una sessione, tranne l'accesso (con password, o con PIN o badge su un pannello kiosk), i webhook in ingresso e i link per riconoscere gli allarmi, ciascuno dei quali porta la propria prova nella richiesta. `POST /api/auth/login` risponde con un token e lo imposta anche come cookie `iiot_session` (HttpOnly, SameSite=Lax, Secure quando la richiesta è arrivata via TLS o con `X-Forwarded-Proto: https`). Un browser usa il cookie e non vede mai il token. Uno script invia invece il token:
+Ogni route `/api/` richiede una sessione, tranne l'accesso (con una password, o con un PIN o un badge su un pannello kiosk), i webhook in ingresso e i link di riconoscimento degli allarmi. Ognuno porta la propria prova nella richiesta. `POST /api/auth/login` risponde con un token e lo imposta anche come cookie `iiot_session` (HttpOnly, SameSite=Lax, Secure quando la richiesta è arrivata via TLS o con `X-Forwarded-Proto: https`). Un browser usa il cookie e non vede mai il token. Uno script invia invece il token:
 
 ```
 Authorization: Bearer 3f9c...e1
@@ -38,7 +38,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 
 oppure `"the session is invalid or has expired"` per un token revocato o scaduto, oppure `"this account no longer has access"` per un account disabilitato.
 
-Con `HOTLOOP_AUTH_INSECURE=true` non c'è alcun accesso: non viene controllato nulla, tutti i permessi qui sotto sono concessi a tutti, e il nome registrato per una scrittura arriva dall'header `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User` o `X-Forwarded-Email` del proxy, oppure è `operator` se nessuno è impostato. Ha senso solo dietro una NetworkPolicy che lasci raggiungere il pod soltanto dal proxy della dashboard. Vedere [Autenticazione e utenti](/it/iot/authentication/#funzionare-senza-accesso).
+Con `HOTLOOP_AUTH_INSECURE=true` non c'è alcun login. Nulla viene controllato, ogni permesso qui sotto è concesso a tutti, e il nome registrato per una scrittura viene dall'header `X-EmberNET-User`, `X-Forwarded-User`, `X-Auth-Request-User`, `X-Remote-User` o `X-Forwarded-Email` del proxy, oppure è `operator` se nessuno è impostato. È ragionevole solo dietro una NetworkPolicy che lasci raggiungere il pod solo dal proxy del dashboard. Vedi [Autenticazione e utenti](/it/iot/authentication/#funzionare-senza-accesso).
 
 MCP è separato: ha un proprio token bearer (`HOTLOOP_MCP_TOKEN`) e non guarda mai una sessione. Vedere [MCP](#mcp).
 
@@ -78,7 +78,7 @@ Ogni errore prodotto dall'API stessa è un JSON di una sola forma:
 
 Tutto ciò che l'API non sa collocare è un 500, mai un 400. Un'interruzione del database restituita come 400 dice all'operatore che ha scritto qualcosa di sbagliato, e va a cercare un errore di battitura che non c'è.
 
-Due errori non vengono dall'API e sono testo semplice, non JSON: un percorso che non corrisponde a nessuna route risponde `404 page not found`, e un percorso noto chiamato con il metodo sbagliato risponde `405 method not allowed`.
+Due errori non vengono dall'API e sono in testo semplice, non JSON. Un percorso che non corrisponde a nessuna route risponde `404 page not found`, e un percorso noto chiamato con il metodo sbagliato risponde `405 method not allowed`.
 
 Una scrittura rifiutata non è mai un 500. Una schermata di stabilimento che mostra un rifiuto di policy come un guasto del server insegna agli operatori a ignorare gli errori.
 
@@ -102,7 +102,7 @@ Una credenziale salvata in un dispositivo (una password di broker, un header HTT
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-Quando salvate il dispositivo, inviate il segnaposto (o lasciate fuori la chiave) per mantenere il valore salvato, inviate un valore nuovo per sostituirlo, e inviate `""` o `null` per cancellarlo. Un dispositivo nuovo non può essere salvato con il segnaposto, e un salvataggio che sposta il dispositivo su un altro host mantenendo una credenziale viene rifiutato, così una password salvata non può essere portata a un listener altrui. Le regole complete sono in [Autenticazione e utenti](/it/iot/authentication/#le-credenziali-dei-dispositivi-sono-in-sola-scrittura). Lo stesso vale per ogni altra credenziale che il Gateway custodisce: le impostazioni mostrano `set` o `not set`, la diagnostica toglie le credenziali dai target MCP in uscita, e nulla in questa API restituisce un hash di password o un token di sessione, tranne quello che vi consegna l'accesso.
+Quando salvi il dispositivo, invia il segnaposto (o ometti la chiave) per mantenere il valore memorizzato. Invia un nuovo valore per sostituirlo, e `""` o `null` per cancellarlo. Un nuovo dispositivo non può essere salvato con il segnaposto. Un salvataggio che sposta il dispositivo su un altro host mantenendo una credenziale viene rifiutato: una password memorizzata non può quindi essere portata via verso il listener di qualcun altro. Le regole complete sono in [Autenticazione e utenti](/it/iot/authentication/#le-credenziali-dei-dispositivi-sono-in-sola-scrittura). Lo stesso vale per ogni altra credenziale che il Gateway tiene: le impostazioni mostrano `set` o `not set`, la diagnostica ripulisce le credenziali dalle destinazioni MCP in uscita, e nulla in questa API restituisce un hash di password o un token di sessione tranne quello che il login ti consegna.
 
 ### camelCase, tranne dove è snake_case
 
@@ -1352,7 +1352,7 @@ I punti vengono controllati rispetto al dispositivo com'è adesso, non rispetto 
 
 ## Broker MQTT
 
-Broker diversi da quello di HotLoop che il rilevamento ascolta: il Mosquitto di uno stabilimento, il broker che una macchina Zigbee2MQTT ha portato con sé. Vedere [Rilevamento MQTT](/it/iot/mqtt-discovery/#usa-un-broker-diverso-da-quello-di-hotloop). Le loro password sono sigillate con la chiave delle credenziali dei dispositivi (`HOTLOOP_SECRET_KEY_FILE`) e non vengono mai restituite; `passwordSet` dice se ne è memorizzata una, e `passwordProblem` perché una memorizzata non si riesce ad aprire. Ogni modifica finisce nel registro e ha effetto subito: il listener e i dispositivi di quel broker si riconnettono.
+I broker diversi da quello di HotLoop che la scoperta ascolta: il Mosquitto di uno stabilimento, il broker che un box Zigbee2MQTT si è portato dietro. Vedi [Scoperta MQTT](/it/iot/mqtt-discovery/#usa-un-broker-diverso-da-quello-di-hotloop). Le loro password sono sigillate con la chiave delle credenziali dei dispositivi (`HOTLOOP_SECRET_KEY_FILE`) e non vengono mai restituite: `passwordSet` dice se ne è memorizzata una, e `passwordProblem` perché una memorizzata non può essere aperta. Ogni modifica viene registrata e ha effetto subito: il listener e i dispositivi di quel broker si riconnettono.
 
 ### `GET /api/mqtt/brokers`
 
@@ -1421,7 +1421,7 @@ Crea il tag se `deviceId` e `name` sono nuovi, lo sostituisce altrimenti.
 
 Risponde con il tag salvato. Salvarne uno con `writable: true` viene registrato come tale: armare un tag è una decisione di sicurezza e porta un nome accanto. Le entità del tag vengono create o aggiornate prima della risposta, quindi un client può chiederle subito.
 
-Un tag di un dispositivo rilevato che nessuno ha accettato non si può armare: `400`, «accept the device first». Vedere [Rilevamento MQTT](/it/iot/mqtt-discovery/#arma-un-comando-punto-per-punto).
+Un tag su un dispositivo scoperto che nessuno ha accettato non può essere armato: `400`, «accept the device first». Vedi [Scoperta MQTT](/it/iot/mqtt-discovery/#arma-un-comando-punto-per-punto).
 
 ### `DELETE /api/tags/{device}/{name}`
 
