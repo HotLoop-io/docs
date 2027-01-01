@@ -1,0 +1,10 @@
+extends: existence
+message: "'%s' is an internal partner term. Language Guide 14.3: keep the partner revenue splits (70/30, 40/60) and the five-year contract term off every public page and post."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\b70\s?/\s?30\b'
+  - '\b40\s?/\s?60\b'
+  - '\b(?:5|five)[- ]years? (?:contract|term|agreement|commitment)\b'
+  - '\b(?:contract|term|agreement) (?:of|for) (?:5|five) years\b'

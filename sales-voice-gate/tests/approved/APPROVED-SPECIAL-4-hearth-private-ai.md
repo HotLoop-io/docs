@@ -6,7 +6,7 @@ January 21, 2027. Supervisors lose hours digging through work orders, logs and f
 
 What your team gets:
 
-- One EmberNet Store install sets up Hearth and its private AI assistant together, ready to answer the same day.
+- One EmberNET Store install sets up Hearth and its private AI assistant together, ready to answer the same day.
 
 - Answers come from the work orders, tasks, documents and chat in Hearth, so every reply is about your plant.
 

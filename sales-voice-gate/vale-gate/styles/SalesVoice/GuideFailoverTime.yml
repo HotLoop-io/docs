@@ -1,0 +1,10 @@
+# Language Guide 11.3: "Never quote a failover, takeover or switchover time" for a fault tolerant full VM; a restart time belongs only to high availability. A rule cannot tell which feature a
+# sentence is about, so it flags a time quoted beside the word and a human reviews.
+extends: existence
+message: "'%s' quotes a failover, takeover or switchover time. Language Guide 11.3: a fault tolerant full VM keeps running with zero downtime and zero restarts, and a restart time belongs only to high availability."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\b(?:fail ?over|take ?over|switch ?over)\b[^.]{0,40}\b\d+(?:\.\d+)?\s*(?:ms|milliseconds?|seconds?|secs?|s|minutes?)\b'
+  - '\b\d+(?:\.\d+)?\s*(?:ms|milliseconds?|seconds?|secs?|minutes?)\s+(?:of\s+)?(?:fail ?over|take ?over|switch ?over)\b'

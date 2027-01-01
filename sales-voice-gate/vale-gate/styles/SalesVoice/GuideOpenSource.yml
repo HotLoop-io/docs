@@ -1,0 +1,9 @@
+# Language Guide section 4: "open source" wherever it calls a Fireball-written app open source is a banned form; use "source available" (what the model is) or "source included" (what the buyer gets).
+# It stays right for a third-party project and for a search query, so a rule cannot decide: it is a warning a human reviews.
+extends: existence
+message: "'%s': if it calls a Fireball-written app open source, write 'source available' (the model) or 'source included' (what the buyer gets). Third-party projects and search queries keep it. Language Guide section 4."
+level: warning
+ignorecase: true
+nonword: true
+tokens:
+  - '\bopen[- ]source\b'

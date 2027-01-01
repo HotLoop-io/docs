@@ -1,0 +1,9 @@
+# Language Guide 11.9: "Remove all em dashes. No page, doc, post or press release carries one. Use a comma, a colon or a new sentence in its place." Patrick's writing rule adds the en dash.
+# Patrick picker 2026-12-21: swap them for a comma, colon or period with no word change.
+extends: existence
+message: "A long dash is punctuation the guide bans (11.9). Use a comma, a colon or a new sentence."
+level: error
+nonword: true
+tokens:
+  - '\u2014'
+  - '\u2013'

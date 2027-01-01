@@ -23,3 +23,6 @@ tokens:
   - 'things like'
   - 'a number of'
   - 'various'
+  # Part 3: a stand-in image where the real word exists (13.1: 'locked link' suggests a padlock, not encryption; 'sealed space' means nothing)
+  - 'locked links?'
+  - 'sealed spaces?'

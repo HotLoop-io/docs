@@ -1,0 +1,11 @@
+# Names the guide keeps off every page. Section 5: write Plasma and keep Crucible off every page; Homefire is retired (EmberNET Home and EmberNET Work); SUSE stays out of every
+# page because EmberNET is a standalone platform (also Patrick picker 2026-12-24, remove every SUSE mention). Node-RED and Raspberry Pi have their own rules.
+extends: existence
+message: "'%s' stays off public pages. Language Guide section 5: Plasma, never Crucible; EmberNET Home and EmberNET Work, never Homefire; no SUSE, because EmberNET is a standalone platform."
+level: error
+ignorecase: true
+nonword: true
+tokens:
+  - '\bCrucible\b'
+  - '\bHomefire\b'
+  - '\bSUSE\b'
