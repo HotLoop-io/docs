@@ -5,36 +5,35 @@ description: "A broker in the same process, so one small box can be the whole in
 editUrl: false
 ---
 
-A small install should not need a second box just for MQTT, so HotLoop runs its own MQTT broker in the same process, since 4.11.0. It is on by default (`HOTLOOP_BROKER_ENABLED`), in the binary and in the Helm chart. It listens on :1883. In the Helm charts the Service always publishes 1883 and, with TLS on, 8883 as `broker.service.port` and `broker.tls.service.port`, pointing at the container's named ports. A pod on the node's network that listens elsewhere with `broker.port`, because the node already runs a broker on 1883, is still reached at `<release>-broker:1883`. If another broker on the box holds the port, the embedded broker idles and says so in the log, and HotLoop starts. Set `HOTLOOP_BROKER_LISTEN_ADDR` to a free address, or turn it off. A port you chose that cannot be bound is still an error: a deployment that already runs Mosquitto or EMQX has nothing to point this at, and a second broker beside an existing one is not a safe default to guess into existence.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
+A small install should not need a second box just for MQTT. So HotLoop runs its own MQTT broker in the same process, since 4.11.0. It is on by default (`HOTLOOP_BROKER_ENABLED`), in the binary and in the Helm chart. It listens on :1883.
+
+The Helm charts' Service always publishes 1883, and 8883 with TLS on. The ports are `broker.service.port` and `broker.tls.service.port`, and both point at the container's named ports. Does your node already run a broker on 1883? Set `broker.port` so the pod listens elsewhere. It is still reached at `<release>-broker:1883`.
+
+If another broker holds the port, the embedded broker idles and says so in the log. HotLoop still starts. Set `HOTLOOP_BROKER_LISTEN_ADDR` to a free address, or turn it off. A port you chose that cannot be bound is still an error. A deployment that already runs Mosquitto or EMQX has nothing to point this at. A second broker beside an existing one is not a safe default to guess into existence.
 
 ## Why HotLoop runs a broker itself
 
-Edge publish (the Gateway acting as a Sparkplug edge node) and fleet management (tracking registered relays) both connect *outward* to
-an MQTT broker over `BrokerAddress`, they have never run one themselves.
-That is fine when a deployment already has a broker, whether that's an
-existing Mosquitto instance or one run alongside HotLoop for other reasons.
-It is not fine as the *only* option: this project exists to cut the
-number of moving parts a plant floor depends on, and requiring a second piece of
-infrastructure just to get a Sparkplug hub running for one Gateway would be
-adding a moving part back in through the side door.
+Edge publish and fleet management both connect outward to an MQTT broker over `BrokerAddress`. Edge publish is the Gateway acting as a Sparkplug edge node, and fleet management tracks registered relays. Neither has ever run a broker itself, which is fine when a deployment already has one. It can be an existing Mosquitto instance, or one run beside HotLoop for other reasons. It is not fine as the only option. HotLoop exists to cut the moving parts a plant floor depends on. A second piece of infrastructure just for one Gateway's Sparkplug hub adds a moving part back through the side door.
 
-With `HOTLOOP_BROKER_ENABLED=true`, this same process listens for MQTT
-connections on its own address. Edge publish, fleet management, or an external relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at
-`localhost:1883` (in-cluster, the Gateway's own Service address) instead.
+With `HOTLOOP_BROKER_ENABLED=true`, the same process listens for MQTT connections on its own address. Point edge publish, fleet management, or an external relay's `HOTLOOP_EDGE_PUBLISH_BROKER` at `localhost:1883` instead. In-cluster, use the Gateway's own Service address.
 
 ## Pick the embedded broker or a dedicated one
 
-**Use it** for a single Gateway, a handful of relays, and traffic an embedded broker can absorb while it shares a process with the historian, the alarm engine and the HTTP API. That is the common case this whole project targets: one plant, one box, minimal infrastructure.
+**Use it** for a single Gateway, a handful of relays, and traffic an embedded broker can absorb. It shares a process with the historian, the alarm engine and the HTTP API. That is the common case this whole project targets: one plant, one box, minimal infrastructure.
 
-**Use a dedicated broker** when you need real scale: several independent Sparkplug host applications, very high fan-out, bridging between sites, clustering, horizontal scaling, or a broker's own operational tooling (detailed metrics, dynamic ACLs, plugin ecosystems). Run Mosquitto, EMQX or another dedicated broker, and point the Gateway's own `EdgePublishConfig` and `FleetConfig` at it like any other deployment already can. The embedded broker is for the deployments that would otherwise have no broker at all.
+**Use a dedicated broker** when you need real scale. That means several independent Sparkplug host applications, very high fan-out, bridging between sites, clustering or horizontal scaling. It also means a broker's own operational tooling: detailed metrics, dynamic ACLs, plugin ecosystems. Run Mosquitto, EMQX or another dedicated broker. Point the Gateway's own `EdgePublishConfig` and `FleetConfig` at it, like any other deployment. The embedded broker is for the deployments that would otherwise have no broker at all.
 
 ## Logins, and what each one is allowed to touch
 
 Three kinds of login get in, and they are not equal.
 
 **Logins made in HotLoop** (Settings, MQTT, or `/api/broker/logins` in
-[The HTTP API](/iot/api/)) carry rules: the topics the login may publish to and the
-topics it may subscribe to. `%u` in a rule is the login's own name and `%p` the
+[The HTTP API](/iot/api/)) carry rules: the topics the login is allowed to publish to and the
+topics it is allowed to subscribe to. `%u` in a rule is the login's own name and `%p` the
 discovery prefix. They start from a profile and are yours to edit after:
 
 | Profile | Publish | Subscribe | For |
@@ -46,97 +45,40 @@ discovery prefix. They start from a profile and are yours to edit after:
 | `integration` | nothing | `#` | a dashboard, a historian, you with MQTT Explorer |
 | `full` | `#` | `#` | anything, the whole plant |
 
-Name a Shelly's login after its topic prefix and it can announce itself and
-report as itself, and that's it. It can't publish to `cmnd/boiler/POWER`, it
-can't announce a device in somebody else's name, and it can't subscribe to `#`
-and read the plant. The broker checks every publish, every subscription, and
-every message on its way out to a subscriber, so a rule can't be stretched with
-a clever wildcard. A last will is checked too, when the client connects: the
-broker library publishes wills without asking anyone, so a login whose will
-points somewhere it may not publish doesn't get in. Otherwise a cheap plug
-could leave a retained `ON` on the boiler and pull its own power cord.
+Name a Shelly's login after its topic prefix and it announces itself and reports as itself. It cannot publish to `cmnd/boiler/POWER`. It cannot announce a device in somebody else's name. It cannot subscribe to `#` and read the plant. The broker checks every publish, every subscription and every outgoing message, so a clever wildcard cannot stretch a rule. It checks a last will too, when the client connects. The broker library publishes wills without asking anyone. So a login whose will points somewhere it cannot publish to does not get in. Otherwise a cheap plug would leave a retained `ON` on the boiler and pull its own power cord.
 
-A change to a login holds from that client's next packet. Narrow a login and
-its connected device loses the topics right then; delete one and the client
-still hanging on can do nothing at all, and can't connect again. Passwords are
-bcrypt hashes in `broker_logins`, which is in every backup; the API never
-answers with either.
+A change to a login takes hold with that client's next packet. Narrow a login and its connected device loses the topics right then. Delete one and the client still hanging on can do nothing, and cannot connect again. Passwords are bcrypt hashes in `broker_logins`, which is in every backup, and the API never answers with either.
 
-Zigbee2MQTT is the odd one: one bridge announces every device on its radio, so
-its profile may publish anywhere under the prefix. That's the bridge's job, and
-it's why the Discovered screen shows who announced what.
+Zigbee2MQTT is the odd one. One bridge announces every device on its radio, so its profile publishes anywhere under the prefix. That is the bridge's job, and it is why the Discovered screen shows who announced what.
 
-**`HOTLOOP_BROKER_USERS`** is the old list of `user:password` pairs (only the
-first colon splits, so a password may contain one). These can do anything, on
-every topic, exactly like 4.16 and 4.17. Nobody upgrades
-into a plant whose Sparkplug traffic suddenly bounces off an ACL they never
-wrote. It also means each of those logins is a key to the whole plant. Move
-devices to logins made in HotLoop and keep the env ones for the things that
-really need everything: the fleet, a relay, the edge publisher. Checked in
-constant time; a username with the wrong password is refused.
+**`HOTLOOP_BROKER_USERS`** is the old list of `user:password` pairs. Only the first colon splits, so a password can contain one. Each can do anything, on every topic, exactly like 4.16 and 4.17. Nobody upgrades into a plant whose Sparkplug traffic suddenly bounces off an ACL they never wrote. It also makes each of those logins a key to the whole plant. Move devices to logins made in HotLoop. Keep the env ones for the things that need everything: the fleet, a relay, the edge publisher. HotLoop checks them in constant time and refuses a username with the wrong password.
 
-**Anonymous** (`HOTLOOP_BROKER_ALLOW_ANONYMOUS`, default `false`) is anything,
-for anyone who can reach the port. It's a per-deployment opt-in for a trusted
-LAN or a test rig, never something this process decides is fine on its own,
-and the Discovered screen says so in red while it's on. It doesn't loosen
-anything for a client that does send a username: a wrong password is still a
-wrong password.
+**Anonymous** lets anyone who reaches the port do anything. Its setting is `HOTLOOP_BROKER_ALLOW_ANONYMOUS`, default `false`. You opt in per deployment, for a trusted LAN or a test rig. HotLoop never decides it is fine on its own, and the Discovered screen says so in red while it is on. It loosens nothing for a client that sends a username: a wrong password is still a wrong password.
 
 A broker with no `HOTLOOP_BROKER_USERS` and anonymous off starts fine. Until
 somebody makes a login in HotLoop, the only thing that can connect is HotLoop.
 
-Other brokers are their own business. On Mosquitto or EMQX, the ACLs are that
-broker's to enforce, the same boundary [Fleet management](/gateway/fleet/) draws, and
-[MQTT discovery](/iot/mqtt-discovery/) has an ACL for HotLoop's own login there.
+Other brokers enforce their own ACLs, the same boundary [Fleet management](/gateway/fleet/) draws. On Mosquitto or EMQX, [MQTT discovery](/iot/mqtt-discovery/) has an ACL for HotLoop's own login.
 
 ## Discover devices on the broker, with HotLoop's own login
 
-With the broker on, HotLoop listens on it for devices that announce
-themselves (see [MQTT discovery](/iot/mqtt-discovery/)). The broker notes which login and
-client published each discovery config. The Discovered screen shows it, and a
-device accepted from one login that gets announced by another is held for a
-person, with a warning in the log ("Kitchen re-announced by login garage-node;
-it was accepted from kitchen-node"). Either somebody moved the device to a new
-login, or a login is pretending to be a device it isn't. A person decides
-which.
+With the broker on, HotLoop listens on it for devices that announce themselves (see [MQTT discovery](/iot/mqtt-discovery/)). The broker notes which login and client published each discovery config. The Discovered screen shows it. A device accepted from one login and announced by another is held for a person. The log carries a warning: "Kitchen re-announced by login garage-node; it was accepted from kitchen-node". Either somebody moved the device to a new login, or a login is pretending to be a device it is not. A person decides which.
 
-HotLoop's own client on this broker (the discovery listener, and the drivers of
-discovered devices) logs in with a login the broker makes at every start and
-keeps only in memory. It can do anything. There is nothing to configure for
-it, nothing on disk, and nothing in a backup; it is a different one after every
-restart.
+HotLoop's own client on this broker is the discovery listener and the drivers of discovered devices. It logs in with a login the broker makes at every start and keeps only in memory. It can do anything. There is nothing to configure for it, nothing on disk, and nothing in a backup. It is a different one after every restart.
 
-## TLS
+## Encrypt broker connections with TLS
 
-A plain TCP listener (`HOTLOOP_BROKER_LISTEN_ADDR`, default `:1883`) is
-always available once the broker is enabled. Setting
-`HOTLOOP_BROKER_TLS_ENABLED=true` with `HOTLOOP_BROKER_TLS_CERT_FILE` and
-`HOTLOOP_BROKER_TLS_KEY_FILE` adds a second, independent listener
-(`HOTLOOP_BROKER_TLS_LISTEN_ADDR`, default `:8883`) terminated with that
-certificate. Both listeners run at once when TLS is enabled, nothing closes
-the plaintext one, so an operator who wants TLS-only reachability enforces
-that at the network layer (a NetworkPolicy, a firewall rule), the same way
-this chart already leaves broader network exposure decisions to
-`networkPolicy.ingress` rather than the application deciding on its own
-which of its own ports may be reached.
+A plain TCP listener (`HOTLOOP_BROKER_LISTEN_ADDR`, default `:1883`) is always available once the broker is enabled. Set `HOTLOOP_BROKER_TLS_ENABLED=true` to add a second, independent listener. Point `HOTLOOP_BROKER_TLS_CERT_FILE` and `HOTLOOP_BROKER_TLS_KEY_FILE` at its certificate and key. The listener is `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, default `:8883`. Both listeners run at once when TLS is enabled, and nothing closes the plaintext one. To allow TLS only, enforce it at the network layer, with a NetworkPolicy or a firewall rule. The chart leaves broader network exposure to `networkPolicy.ingress` in the same way.
 
-Unlike the SMTP
-channel's in-band STARTTLS upgrade of a single connection, the broker's TLS
-listener is a second, separate socket, the same shape Mosquitto, EMQX and
-most MQTT brokers use for a plaintext port alongside a TLS one, and the more
-natural fit for MQTT, which (unlike SMTP) has no widely-implemented in-band
-upgrade of its own.
+A broker that accepts credentials only in plaintext has the same problem as an SMTP channel that does. The problem is more direct here, because this process asks for the password. The TLS listener is a second, separate socket. Mosquitto, EMQX and most MQTT brokers use the same shape for a plaintext port beside a TLS one. It fits MQTT, which has no widely implemented in-band upgrade of its own.
 
-This package does not generate a certificate of its own, self-signed or
-otherwise, nothing downstream would end up trusting one it invented, so a
-real certificate (from an internal CA, `cert-manager`, or any other source)
-is always the operator's to provide.
+HotLoop generates no certificate of its own, self-signed or otherwise, because nothing downstream would trust one it invented. You provide a real certificate, from an internal CA, `cert-manager` or any other source.
 
 ## Turn the broker off and on with no restart
 
-An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.brokerEnabled`, true or false). Off closes the MQTT port and disconnects every client, and the devices that came through the broker read bad saying their broker is not running here; on opens it again with a new internal login, discovery listens to it again and those devices reconnect, with no restart. The logins made in HotLoop are kept. The choice is kept in the database, wins over `HOTLOOP_BROKER_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (its port is taken by another broker on the box). Every change is on the record in the system log with who made it.
+An admin turns the broker off or back on in Settings, Built-in services. MCP's `save_settings` does the same with `ui.brokerEnabled`, true or false. Off closes the MQTT port and disconnects every client. The devices that came through the broker read bad, saying their broker is not running here. On opens the port again with a new internal login. Discovery listens again and those devices reconnect, with no restart. The logins made in HotLoop are kept. The choice is kept in the database and wins over `HOTLOOP_BROKER_ENABLED`. It stays through a restart and an upgrade. The variable is only the default for an install that has never chosen. The entry shows whether the broker is running. When it is on and not running, it says why, for example that another broker on the box holds its port. Every change is in the system log with who made it.
 
-## Configuration
+## Settings that control the broker
 
 | Variable | Default | <span class="sr-only">Details</span> |
 |---|---|---|
