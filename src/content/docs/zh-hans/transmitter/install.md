@@ -7,17 +7,17 @@ description: "把库装进 CODESYS 库仓库，添加到项目里，再对照表
 
 ## 用 CODESYS Installer 一次装好
 
-从 1.1.0 起，发布包里还带有 `HotLoopTransmitter-1.3.0.package`，下载地址如下：https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package.在 IDE 里用 CODESYS Installer 安装：Tools, CODESYS Installer。也可以不开窗口，直接用它的命令行：`PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`。Installer 会把库放进该配置文件的库仓库，公司名为 HotLoop。然后转到下面的第 3 步。这个包和 `.library` 文件是同一个库，只是装进了 Installer 能读取的 ZIP，所以两种方式得到的库完全一样。
+从 1.1.0 起，发布包里还带有 `HotLoopTransmitter-1.3.0.package`，下载地址如下：https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. 在 IDE 里用 CODESYS Installer 安装：Tools, CODESYS Installer，或者不开窗口，直接用它的命令行：`PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`。Installer 会把库放进该配置文件的仓库，公司名为 HotLoop，所以接着进入第 3 步。两种方式得到的库完全一样，因为这个包就是装进 Installer 能读取的 ZIP 里的 `.library` 文件。
 
 ## 用库文件一步步安装
 
 1. 从 https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.library 下载 `HotLoopTransmitter-1.3.0.library`，并用同一文件夹中的 `SHA256SUMS` 校验（`sha256sum -c SHA256SUMS`）。
-2. 在 CODESYS IDE 中：Tools, Library Repository, Install，选择该文件。它现在位于仓库中的 HotLoop 公司名下。
+2. 在 CODESYS IDE 里依次选择 Tools, Library Repository, Install，选中文件，它就会以公司名 HotLoop 进入仓库。
 3. 在你的工程中，打开应用的 Library Manager，Add Library，选择 HotLoop Transmitter。SysSocket、SysTimeRtc 及其接口库会作为依赖一起带入，无需你操作。
 4. 声明一个 `HLTX.FB_HLTX_Publisher`，添加你的字段，每个周期调用它（示例见 README）。
-5. 下载到控制器。目标地址必须能从控制器所在网络访问；组播的话，网络中的交换机必须转发该组。
+5. 下载到控制器，控制器所在网络必须能到达目的地；组播时，网络中的交换机必须转发该组。
 
-`.compiled-library` 文件是不带源码的同一个库。想让 Structured Text 在 Library Manager 里保持隐藏，就安装这个文件。它和其他文件在同一个文件夹里，名为 `HotLoopTransmitter-1.3.0.compiled-library`。
+`.compiled-library` 文件是不带源码的同一个库，和 `HotLoopTransmitter-1.3.0.compiled-library` 在同一个文件夹里。想让 Structured Text 保持隐藏，就安装这个文件。
 
 目标端口上的任何 UDP 监听程序都能显示收到的内容。一个小小的 Go 程序就很好用，因为它监听一个端口或加入一个组播组。它把每个数据报连同十六进制内容打印成一行 JSON。
 
