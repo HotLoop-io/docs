@@ -5,21 +5,16 @@ description: "Variables, folders, annotated runs, redaction, insights, outside s
 editUrl: false
 ---
 
-How a plant keeps a growing pile of workflows under control: shared settings,
-folders, annotated runs, redaction, numbers over time, outside secrets, log
-streaming and where large data lives. Everything here is free and in every
+Keep a growing pile of workflows under control. This page covers shared settings, folders, annotated runs, redaction, numbers over time, outside secrets, log streaming and a home for large data. Everything here is free and in every
 build.
 
-Every endpoint named below is in the OpenAPI document at
-`/api/v1/openapi.json`, and every one has a test that calls it, on SQLite and on
-Postgres.
+Every endpoint named below is in the OpenAPI document at `/api/v1/openapi.json`. Every one has a test that calls it, on SQLite and on Postgres.
 
 ## Variables
 
-In the editor: Variables, in the top bar. Instance wide ones are at the top, and each project's under its name. Only what your role allows is offered.
+In the editor, find Variables in the top bar. Instance wide ones sit at the top and each project's sit under its name, and the editor offers only what your role allows.
 
-A variable is a named value a workflow reads as `vars.NAME`: a setpoint ceiling,
-a plant's name, a base URL that differs between the pilot line and the real one.
+A variable is a named value a workflow reads as `vars.NAME`. Examples are a setpoint ceiling, a plant's name, or a base URL that differs between the pilot line and the real one.
 
 ```yaml
 - name: Check limit
@@ -32,10 +27,8 @@ a plant's name, a base URL that differs between the pilot line and the real one.
 - A variable is **instance wide** or belongs to **one project**. Where both have
   a name, the project's wins, and only for that project's workflows.
 - A value is text, up to 8 KiB. Use `toNumber(vars.X)` when you need a number.
-- A name is letters, digits and underscores, starting with a letter or an
-  underscore, up to 64 long, because it has to read as `vars.NAME`.
-- **Variables are not secrets.** Anyone who can read the project reads its
-  variables, and the value is not scrubbed from run data. A password, a token or
+- A name is letters, digits and underscores, up to 64 long, starting with a letter or an underscore, because it has to read as `vars.NAME`.
+- ****Variables are not secrets.** Anyone who can read the project reads its variables, and the value stays in run data. A password, a token or
   a key goes in the credential vault, or in an external secret store (below).
 - A run reads its variables when it starts, and again if it resumes after a wait
   or a restart. A change reaches the next run, not one already in the middle of
@@ -48,17 +41,15 @@ a plant's name, a base URL that differs between the pilot line and the real one.
 | `PUT /api/v1/variables/{variable}` | Change its name and value. |
 | `DELETE /api/v1/variables/{variable}` | Delete it. |
 
-Who may: in a project, the `variable.read` permission lists them and
+Who can use them: in a project, the `variable.read` permission lists them and
 `variable.create`, `variable.update` and `variable.delete` change them. Viewers
-and operators read, editors and admins change. Instance wide variables are
-readable by anyone signed in, because any project's workflow can read them, and
-only an instance owner or admin changes them. A custom role can carry any of
+and operators read, editors and admins change. Anyone signed in can read instance wide variables, because any project's workflow can read them. Only an instance owner or admin changes them. A custom role can carry any of
 those four permissions. Changes are in the audit log as `variable.created`,
 `variable.updated` and `variable.deleted`, with the name and never the value.
 
 ## Folders
 
-In the editor: the workflow list is the folders. Make one with New folder, nest it with Add subfolder, and move a workflow from the list on its own row. Choosing a folder when you make a workflow puts it there.
+In the editor: the workflow list is the folders. Make one with New folder and nest it with Add subfolder, and move a workflow from the list on its own row. Choosing a folder when you make a workflow puts it there.
 
 Folders group a project's workflows and nest, the way a plant is laid out: area,
 line, cell.
@@ -68,8 +59,7 @@ line, cell.
 - Folders nest up to 10 deep.
 - A workflow is in one folder or at the top of its project. Saving a new
   version doesn't move it.
-- A folder with workflows or folders in it can't be deleted (409), so deleting a
-  folder is never how a workflow goes missing. A folder can't be moved inside
+- A folder with workflows or folders in it can't be deleted (409), so no workflow goes missing with a folder. A folder can't be moved inside
   itself or one of its own subfolders, and can't be moved to another project.
 
 | Call | What it does |
@@ -88,11 +78,9 @@ in the audit log, and moves as `workflow.moved`.
 
 ## Execution annotations
 
-In the editor: every run's page has an Annotation box with a thumbs up or down, a note and tags, and the executions list filters by tag and by vote.
+In the editor, every run's page has an Annotation box with a thumbs up or down, a note and tags. The executions list filters by tag and by vote.
 
-A person can say something about a run after it happened: a thumbs up or down, a
-note, and tags to find it by. "First good batch after the die change" and
-`scrap` are the kind of thing that goes here.
+A person can say something about a run after it happened, with a thumbs up or down, a note and tags to find it by. Notes like "First good batch after the die change" and tags like `scrap` go here.
 
 ```sh
 curl -X PUT $CASCADE/api/v1/executions/$RUN/annotation -H "Authorization: Bearer $KEY" \
@@ -111,28 +99,26 @@ curl -X PUT $CASCADE/api/v1/executions/$RUN/annotation -H "Authorization: Bearer
   log uses.
 - Annotating takes the `execution.annotate` permission, which operators,
   editors and admins have and viewers don't. Viewers read annotations.
-- An annotation goes when its run is deleted. The audit log keeps
-  `execution.annotated` and `execution.annotation_cleared` with the vote and
-  tags, and records only that a note was left, not what it said.
+- An annotation goes when its run is deleted. The audit log keeps `execution.annotated` and `execution.annotation_cleared` with the vote and tags. It records that a note was left, and keeps the note's words out.
 
 ## Keeping finished runs
 
 In the editor: Settings, Keep finished runs for (days). Through the API: `PATCH /api/v1/settings` with `{"retentionDays": 90}`, which takes the `instance.settings` permission like the rest of the settings.
 
-By default every finished run is kept for ever, as it always was. Set a number of days and a main deletes the finished runs (succeeded, failed or canceled) that ended longer ago than that, with their step data, once an hour. 0 turns it off again.
+By default every finished run is kept for ever, as it always was. Enter a day count and a main deletes the finished runs (succeeded, failed or canceled) that ended longer ago than that. It deletes their step data too, once an hour. 0 turns it off again.
 
-- A run that is queued, running or waiting is never touched, and neither is a run whose parent is still going, because the parent is going to ask what it did.
-- Each batch of up to 500 runs is its own transaction and writes one `execution.pruned` row to the audit log, with how many went and the cutoff. Changing the setting writes `instance.retention`.
+- A run that is queued, running or waiting is never touched. Neither is a run whose parent is still going, because the parent is going to ask what it did.
+- Each batch of up to 500 runs is its own transaction. It writes one `execution.pruned` row to the audit log, with how many went and the cutoff. Changing the setting writes `instance.retention`.
 - Every main runs the pass, and two at once only find less to do.
-- Blob cleanup follows the same pass, and runs once an hour whether retention is on or not, so a run deleted by hand is cleaned up too. See "Blob cleanup" below.
+- Blob cleanup follows the same pass. It runs once an hour whether retention is on or not, so a run deleted by hand is cleaned up too. See "Blob cleanup" below.
 
 ## Limiting an API key
 
 In the editor: Settings, API requests per key per minute. Through the API: `PATCH /api/v1/settings` with `{"apiRateLimit": 120}`, with the `instance.settings` permission.
 
-By default a key may call as often as it likes. Set a number and each API key, and each agent signed in over MCP with one, may make that many requests a minute. A call over the limit is answered `429` with a `Retry-After` header that says how many seconds to wait. Each key has its own count, so one runaway script can't use up another's. People signed in to the editor are not held to it.
+By default a key can call as often as it likes. Set a number and each API key makes that many requests a minute. Each agent signed in over MCP with a key makes the same number. A call over the limit is answered `429` with a `Retry-After` header that says how many seconds to wait. Each key has its own count, so one runaway script can't use up another's. People signed in to the editor are not held to it.
 
-The count is each process's own, because that is what protects the process: with three mains, a key can make up to three times the number, spread across them. A change to the setting reaches every main within five seconds. Changing it writes `instance.api_rate_limit` to the audit log, with the old and new numbers.
+The count is each process's own, because that is what protects the process. With three mains, a key makes up to three times the number, spread across them. A change to the setting reaches every main within five seconds. Changing it writes `instance.api_rate_limit` to the audit log, with the old and new numbers.
 
 A webhook has its own limit, set on the trigger, and an account locks after repeated wrong passwords; neither changes.
 
@@ -143,22 +129,19 @@ hotloop-cascade backup /backups/2026-11-20
 hotloop-cascade restore /backups/2026-11-20
 ```
 
-`backup` writes a new directory holding a consistent copy of the SQLite database (taken while the server runs, with `VACUUM INTO`), the key file that seals every stored credential, the blob files, and `manifest.json` with the SHA-256 of each. It takes the same `--database`, `--key-file` and `--blob-dir` settings the server does, from the same environment variables. The directory must not exist yet, or be empty; a backup is never mixed into an old one. With no key file there is no backup, because a database without its key has credentials nobody can read.
+`backup` writes a new directory. It holds a consistent copy of the SQLite database, taken while the server runs, with `VACUUM INTO`. It also holds the key file that seals every stored credential, the blob files, and `manifest.json` with the SHA-256 of each. It takes the same `--database`, `--key-file` and `--blob-dir` settings the server does, from the same environment variables. The directory must not exist yet, or be empty; a backup is never mixed into an old one. With no key file there is no backup, because a database without its key has credentials nobody can read.
 
-`restore` puts them back, and the server has to be stopped first. It checks every file against the manifest before it writes anything, so a damaged or incomplete backup changes nothing. It refuses to overwrite a database, or a key file that differs, that is already there; `--replace` says you mean it. Start the server afterward: it brings the schema up to date, and refuses a backup taken by a newer release than itself.
+`restore` puts them back, and the server has to be stopped first. It checks every file against the manifest before it writes anything, so a damaged or incomplete backup changes nothing. It leaves a database, or a key file that differs, that is already there untouched. `--replace` says you mean to overwrite. Start the server afterward and it brings the schema up to date. It refuses a backup taken by a newer release than itself.
 
-PostgreSQL: `backup` writes the key, the blobs and the manifest, and prints the `pg_dump --format=custom` command that makes the database's half, because that program is PostgreSQL's own and the Cascade image doesn't carry it. `restore` puts the key and blobs back and prints the `pg_restore` command. Blobs kept in S3 or Azure are not copied; back the bucket up there.
+PostgreSQL: `backup` writes the key, the blobs and the manifest. It prints the `pg_dump --format=custom` command that makes the database's half, because that program is PostgreSQL's own and the Cascade image doesn't carry it. `restore` puts the key and blobs back and prints the `pg_restore` command. Blobs kept in S3 or Azure are not copied; back the bucket up there.
 
-Before you upgrade a release that migrates, take one: migrations only go forward, and going back to the old image needs the backup.
+Before you upgrade a release that migrates, take one. Migrations only go forward, so going back to the old image needs the backup.
 
 ## Execution redaction policies
 
 In the editor: Settings, Redaction makes the policies. A workflow picks one in the editor's side panel with nothing selected, under Workflow settings.
 
-The credential vault already keeps secrets out of everything a run stores. A
-redaction policy is for the data that isn't a credential but doesn't belong in
-the execution history either: a badge number, an operator's name, a card number
-that came in on a webhook.
+The credential vault already keeps secrets out of everything a run stores. A redaction policy covers data that isn't a credential but doesn't belong in the execution history either. Examples are a badge number, an operator's name, or a card number that came in on a webhook.
 
 A policy is a name and rules:
 
@@ -169,8 +152,7 @@ A policy is a name and rules:
 - **patterns**: regular expressions, in Go's RE2 syntax. Every match inside any
   text is replaced with `[redacted]`. A pattern that matches the empty text is
   refused.
-- **steps**: optional. The policy covers only the steps listed. Empty means
-  every step.
+- ****steps**: optional. The policy covers only the steps listed, while empty means every step.
 - **appliesToAll**: optional. The policy covers every workflow, whether or not
   it names the policy.
 
@@ -190,14 +172,10 @@ What it does and when:
 - It scrubs each step's stored output, each step's stored error message, the
   execution's own error, and a stored webhook answer. It doesn't touch file
   contents: a policy reads item data, and a file is a reference to bytes.
-- What was stored is what a replay or a retry from the middle of that run will
-  start from, so a replay sees the scrubbed values. The workflow's trigger items
+- A replay or a retry from the middle of that run starts from what was stored, so a replay sees the scrubbed values. The workflow's trigger items
   are in the first step's output, and they are scrubbed too.
-- It reads the workflow as that run had it, so editing a workflow, or the
-  policy, never changes a run that is already over.
-- A workflow that names a policy that doesn't exist **fails closed**: its runs
-  keep no item data at all, the way the `metadata` save setting works, and the
-  workflow's `problems` say so. A missing policy must never mean data kept that
+- It reads the workflow as that run had it. Editing a workflow, or the policy, never changes a run that is already over.
+- A workflow that names a policy that doesn't exist **fails closed**. Its runs keep no item data at all, the way the `metadata` save setting works. The workflow's `problems` say so. A missing policy must never mean data kept that
   somebody meant to scrub.
 - A policy that workflows name can't be deleted (409), and its name can't change.
   Rules can.
@@ -215,10 +193,9 @@ permission, which owners and admins have. Each is in the audit log as
 
 ## Insights
 
-In the editor: Insights, in the top bar. Pick a window, a project and a workflow; it shows the totals, a chart and a table per day, and a table per workflow.
+In the editor: Insights, in the top bar. Pick a window, a project and a workflow. The page shows the totals, a chart and a table per day, and a table per workflow.
 
-`GET /api/v1/insights` adds the runs in a window up: how they ended, how long
-they took, per day and per workflow.
+`GET /api/v1/insights` adds the runs in a window up, per day and per workflow. It reports how they ended and how long they took.
 
 ```sh
 curl "$CASCADE/api/v1/insights?from=2026-10-10&to=2026-10-14&project=$PROJECT" -H "Authorization: Bearer $KEY"
@@ -229,27 +206,19 @@ curl "$CASCADE/api/v1/insights?from=2026-10-10&to=2026-10-14&project=$PROJECT" -
 - `project` and `workflow` narrow it. Without them it counts every project the
   caller can read executions in, so each person's numbers are their own.
 - A run counts on the UTC day it was created.
-- `totals` and every row in `days` and `workflows` carry `total`, `succeeded`,
-  `failed`, `canceled` and `unfinished` (queued, running or waiting), the
-  average and longest run time in milliseconds over runs that have both a start
-  and a finish, and `failureRate`.
+- `totals` and every row in `days` and `workflows` carry `total`, `succeeded`, `failed`, `canceled` and `unfinished` (queued, running or waiting). They also carry `failureRate`, and the average and longest run time in milliseconds over runs that have both a start and a finish.
 - `failureRate` is failed over succeeded plus failed. A canceled run isn't a
   failure and an unfinished one hasn't decided, so neither is in it. It is 0
   when nothing has finished either way.
-- `days` lists every UTC day in the window, with zeros for a day nothing ran, so
-  a chart has no gaps to guess at. `workflows` is the 50 busiest, busiest first.
+- `days` lists every UTC day in the window, with zeros for a day nothing ran, so a chart has no gaps. `workflows` holds the 50 busiest, busiest first.
 
-It reads the same execution rows the execution list does, so it needs the
-`execution.read` permission and a key scoped for it.
+It reads the same execution rows the execution list does. It therefore needs the `execution.read` permission and a key scoped for it.
 
 ## External secrets
 
-In the editor: Settings, External secrets. Add a provider, try it against a path from the same card, and see what the reference for it looks like.
+In the editor: Settings, External secrets. Add a provider and try it against a path from the same card. The card also shows what the reference looks like.
 
-A credential's secret field can point at a secret kept in HashiCorp Vault or
-OpenBao instead of holding the secret itself. Rotate the password in the store
-and every workflow uses the new one on its next run, with nobody editing a
-credential, and a copy of your database never holds the password.
+A credential's secret field can point at a secret kept in HashiCorp Vault or OpenBao. The credential then holds no secret itself. Rotate the password in the store and every workflow uses the new one on its next run. Nobody edits a credential. A copy of your database never holds the password.
 
 A reference looks like this, in any secret field of a credential:
 
@@ -259,18 +228,14 @@ secret://bao/plant/line-3/db#password
 
 That is the provider named `bao`, the secret at `plant/line-3/db`, and its
 `password` key. The credential stores that text, sealed like any secret.
-Nothing it points at is ever stored here: the value is read when a run opens
-the credential, held in memory for the provider's cache time, and scrubbed from
-everything the run saves, the same as a password in the vault. Only secret
+Nothing it points at is stored here. The value is read when a run opens the credential and held in memory for the provider's cache time. It is scrubbed from everything the run saves, the same as a password in the vault. Only secret
 fields take references. A reference typed into a field that isn't secret is just
 text.
 
 ### Setting up a provider
 
-A provider is the server, how Cascade signs in to it, and where it may read.
-Making, changing and removing one is an instance owner or admin's, the
-`secrets.manage` permission, and has to be done by a person signed in, not by an
-API key.
+A provider is the server, how Cascade signs in to it, and where it can read.
+An instance owner or admin makes, changes and removes one, with the `secrets.manage` permission. It takes a person signed in, not an API key.
 
 ```sh
 curl -X POST $CASCADE/api/v1/secret-providers -H "X-CSRF-Token: ..." -d '{
@@ -293,9 +258,7 @@ curl -X POST $CASCADE/api/v1/secret-providers -H "X-CSRF-Token: ..." -d '{
 | `projects` | Optional. The only projects that may use the provider. Left empty, every project may. |
 | `cacheSeconds` | How long a read secret is kept in memory, 0 to 3600. 30 by default. 0 reads every time. |
 
-How Cascade signs in (the token, or the AppRole id and secret) is sealed under
-the instance key, rewrapped by a key rotation with everything else, and never
-shown by any call. Leave it out of a change and the stored one stays.
+How Cascade signs in (the token, or the AppRole id and secret) is sealed under the instance key. A key rotation rewraps it with everything else, and no call ever shows it. Leave it out of a change and the stored one stays.
 
 `POST /api/v1/secret-providers/{provider}/test` signs in and, with a `path`,
 reads it, and says whether it worked. It never returns a value. `GET
@@ -305,33 +268,20 @@ people who build credentials need the names. The calls are in the audit log as
 
 ### What it won't do
 
-- **A provider needs allowed paths.** A token for Vault can usually read far
-  more than anyone who edits credentials should be able to name, and without a
-  list, anyone who can make a credential could point one at any secret the token
-  can reach and have a workflow send it somewhere. Give the provider the paths
+- **A provider needs allowed paths.** A token for Vault usually reads far more than anyone who edits credentials should name. The list of allowed paths stops a credential from pointing at any secret the token reaches and having a workflow send it somewhere. Give the provider the paths
   its credentials need and its policy the same.
-- **A reference is checked when the credential is saved**, not only when a run
-  uses it: the provider has to exist, be open to the credential's project, and
-  allow the path. A path with an empty part, a dot, or a `..` is refused.
-- **A run that can't read the secret fails and says why**, naming the provider,
-  the path and the key and never a value: no such provider, a path the
-  provider doesn't allow, no secret there, no such key, or the server's own
-  refusal (a policy that doesn't allow the read is "permission denied").
-- **Deleting a provider doesn't edit credentials.** Ones that point at it fail
-  when a run opens them, saying the provider is gone.
+- **A reference is checked when the credential is saved**, and again when a run uses it. The provider has to exist, be open to the credential's project, and allow the path. A path with an empty part, a dot, or a `..` is refused.
+- **A run that can't read the secret fails and says why.** It names the provider, the path and the key, and never a value. The reasons are no such provider, a path the provider doesn't allow, no secret there, no such key, or the server's own refusal. A policy that doesn't allow the read gives "permission denied".
+- **Deleting a provider leaves credentials as they are.** Ones that point at it fail when a run opens them, saying the provider is gone.
 - A secret value that really begins with `secret://` can't be stored as a
   secret, because it reads as a reference.
 - Values that are numbers or true or false are read as text. A value that is a
   whole object or a list is refused.
 ## Log streaming
 
-In the editor: Settings, Log streaming (owners and admins). Each destination shows how much it has sent, when it last delivered and its last error, with a button that sends one test event.
+In the editor: Settings, Log streaming (owners and admins). Each destination shows how much it has sent, when it last delivered and its last error. A button sends one test event.
 
-Send the audit log, and a line for every run that finishes, to the places a
-plant already keeps its logs: a syslog server, or anything that takes OTLP logs
-over HTTP (an OpenTelemetry collector, Loki, a log platform). Events leave as
-they happen, so a SIEM sees a failed sign-in in seconds, and the audit trail
-exists somewhere an administrator of this instance can't rewrite.
+Send the audit log, and a line for every run that finishes, to the places your plant already keeps its logs. That means a syslog server, or anything that takes OTLP logs over HTTP, such as an OpenTelemetry collector, Loki or a log platform. Events leave as they happen, so a SIEM sees a failed sign-in in seconds. The audit trail also exists somewhere an administrator of this instance can't rewrite.
 
 A destination is one place. Make as many as you need:
 
@@ -347,34 +297,24 @@ curl -X POST $CASCADE/api/v1/log-destinations -H "X-CSRF-Token: ..." -d '{
 }'
 ```
 
-Making, changing and removing destinations is for instance owners and admins
-(`logstream.manage`), by a person signed in and not by an API key, because a
-destination is where the audit log goes. The calls are in the audit log as
+Instance owners and admins (`logstream.manage`) make, change and remove destinations. A person signed in does it, not an API key, because a destination is where the audit log goes. The calls are in the audit log as
 `logstream.destination_created`, `_updated` and `_deleted`.
 
 ### What is sent
 
 - **Audit events**: every row of the audit log, with its sequence number and its
-  hash. The sequence number and the hash are how a receiver spots a repeat, and
-  the hash is the row's own, so the chain can be checked from what arrived. A
+  hash. The sequence number and the hash are how a receiver spots a repeat. The hash is the row's own, so the chain can be checked from what arrived. A
   failed or refused sign-in is a warning, everything else a notice.
-- **Execution events**: one for each run that finishes, whatever way it ends:
-  the run's id, the workflow's id and name, its project, status, mode, when it
-  was created, started and finished, how long it ran, and its error and the step
-  it failed at. A failed run is an error, a stopped one a notice, a good one
+- **Execution events**: one for each run that finishes, however it ends. An event holds the run's id, the workflow's id and name, its project, status and mode, and when it was created, started and finished. It also holds how long it ran, and its error and the step it failed at. A failed run is an error, a stopped one a notice, a good one
   informational. They are sent a couple of seconds after the run ends.
 - **Never item data.** What a run's steps saw and made stays in the run, where
   redaction policies protect it. The audit log never holds a secret.
 
-`events` picks one or both (`["audit"]`, `["execution"]`, the default both).
-`start` says where a new destination begins: `now`, the default, sends what
-happens after it is made, and `beginning` sends the whole audit log and every
-finished run first.
+`events` picks one or both (`["audit"]`, `["execution"]`, the default both). ``start` says where a new destination begins: `now`, the default, sends what happens after it is made, and `beginning` sends the whole audit log and every finished run first.
 
 ### Syslog
 
-A message is RFC 5424: `<priority>1 time host hotloop-cascade pid msgid - {json}`,
-with the event as one line of JSON. The priority is the facility times eight plus
+A message follows RFC 5424, as `<priority>1 time host hotloop-cascade pid msgid - {json}`, with the event as one line of JSON. The priority is the facility times eight plus
 the severity. The msgid is the audit action (`workflow.saved`) or the run's
 status.
 
@@ -389,45 +329,28 @@ status.
 
 ### OTLP
 
-Logs go to `endpoint` as OTLP over HTTP with a JSON body: a log record for each
-event, its body the event as JSON, and its parts as attributes
-(`cascade.event`, `cascade.action`, `cascade.status`, `cascade.project`,
-`cascade.actor.name` and so on) so a receiver can filter without parsing. The
+Logs go to `endpoint` as OTLP over HTTP with a JSON body. Each event is a log record whose body is the event as JSON. Its parts are attributes (`cascade.event`, `cascade.action`, `cascade.status`, `cascade.project`, ``cascade.actor.name` and the rest), so a receiver can filter without parsing. The
 resource says `service.name=hotloop-cascade`, its version and the host.
-`headers` are sent with every request, for a token or a tenant. They are sealed
-under the instance key, rewrapped by a key rotation, and never shown: the list
-says only their names. `caCert` and `serverName` work as for syslog.
+`headers` are sent with every request, for a token or a tenant. They are sealed under the instance key and rewrapped by a key rotation, and the list shows only their names. `caCert` and `serverName` work as for syslog.
 
 ### How delivery behaves
 
 - **At least once, in order.** A destination remembers the last audit row and
-  the last finished run it sent. One that is down gets everything it missed when
-  it comes back, in order, and a restart carries on where it stopped. If the
-  sender is cut off between sending and noting it, those events are sent again,
-  which is what the sequence numbers are for.
-- **A failing destination backs off**, one second and doubling to five minutes,
-  and its status says what went wrong and when: `lastError`, `lastErrorAt`. A
+  the last finished run it sent. One that is down gets everything it missed when it comes back, in order. A restart carries on where it stopped. If the sender is cut off between sending and noting it, those events are sent again, which is what the sequence numbers are for.
+- **A failing destination backs off**, starting at one second and doubling to five minutes. Its status says what went wrong and when, in `lastError` and `lastErrorAt`. A
   success clears it. Nothing is dropped while it is down, so the audit log is the
   limit, not a queue.
-- **One sender at a time.** With several mains, whichever holds a destination's
-  lease sends to it; the others wait and take over if it stops.
+- **One sender at a time.** With several mains, whichever holds a destination's lease sends to it. The others wait and take over if it stops.
 - **Changing a destination keeps its place.** Moving it to another address never
   resends or skips anything. Headers left out of a change are kept, and an empty
   object clears them. The name and kind can't change.
-- `POST /api/v1/log-destinations/{destination}/test` sends one made-up event
-  through the same path and says whether it arrived, with the reason when it
-  didn't. It moves nothing.
-- `GET /api/v1/log-destinations` shows each one's status: how many events it has
-  sent, the last audit sequence number delivered, when it last succeeded, and its
-  last error.
+- `POST /api/v1/log-destinations/{destination}/test` sends one made-up event through the same path. It says whether the event arrived, with the reason when it didn't. It moves nothing.
+- `GET /api/v1/log-destinations` shows each one's status. That covers how many events it has sent, the last audit sequence number delivered, when it last succeeded, and its last error.
 
 ## Where large data lives
 
-Files and big payloads that a run carries (a downloaded PDF, a camera frame, a
-spreadsheet) are stored as blobs, apart from the database. By default they sit
-on the instance's disk. Set `HOTLOOP_CASCADE_BLOB_STORE` to put them in an S3
-bucket or an Azure blob container instead, so the main can be rebuilt without
-carrying them and several mains share one copy.
+A run stores the files and big payloads it carries as blobs, apart from the database. A downloaded PDF, a camera frame and a spreadsheet are examples. By default they sit
+on the instance's disk. Set `HOTLOOP_CASCADE_BLOB_STORE` to put them in an S3 bucket or an Azure blob container instead. The main can then be rebuilt without carrying them, and several mains share one copy.
 
 | Setting | Meaning |
 | --- | --- |
@@ -445,38 +368,18 @@ carrying them and several mains share one copy.
 On the chart, set these through `env` and `extraEnv`, with the secrets coming from
 a Kubernetes Secret.
 
-- **Addressed by content.** A blob is stored under its SHA-256 (`sha256/ab/cdef...`),
-  so the same file is stored once however many runs carry it. Putting it again is
+- **Addressed by content.** A blob is stored under its SHA-256 (`sha256/ab/cdef...`), so the same file is stored once, however many runs carry it. Putting it again is
   a no-op, including when two runs do it at the same moment.
-- **Hashed before upload.** The data is read once into the spool file, hashed,
-  and then sent, so memory stays flat for any size. A blob over the size limit is
+- **Hashed before upload.** The data is read once into the spool file and hashed. Then it is sent, so memory stays flat for any size. A blob over the size limit is
   refused, and a cancelled upload leaves nothing behind in the bucket.
-- **Checked on the way out.** A read is verified against its hash as it streams,
-  so a corrupted object fails loudly instead of handing a run bad data.
-- **Size.** A single upload goes up as a multipart transfer on S3 and in blocks on
-  Azure, so the usual 5 GiB single-request limit does not apply.
-- **Blob cleanup.** Once an hour a pass removes the blobs no row points at: a
-  step output that was stored as a file because it was too big for the database,
-  and the attachments items carry. A blob is kept while any step run, partial
-  output, saved response or workflow still names it, directly or through a
-  stored output that holds the attachment, so a file shared by two runs with
-  identical output stays until the last one is gone. Only blobs last written
-  more than 24 hours ago are looked at, and putting bytes that are already stored
-  counts as writing them again after the first hour, so a file a step has just
-  stored and not yet recorded is never removed. A pass that can't read a stored
+- **Checked on the way out.** A read is verified against its hash as it streams. A corrupted object fails loudly instead of handing a run bad data.
+- **Size.** A single upload goes up as a multipart transfer on S3 and in blocks on Azure, so the usual 5 GiB single-request limit does not apply.
+- **Blob cleanup.** Once an hour a pass removes the blobs no row points at. Those are a step output stored as a file because it was too big for the database, and the attachments items carry. A blob is kept while any step run, partial output, saved response or workflow still names it. It can name the blob directly, or through a stored output that holds the attachment. A file shared by two runs with identical output therefore stays until the last one is gone. Only blobs last written more than 24 hours ago are looked at. Putting bytes that are already stored counts as writing them again after the first hour. A file a step has just stored and not yet recorded is therefore never removed. A pass that can't read a stored
   output removes nothing. It writes one `blobs.collected` row to the audit log
-  with how many files and bytes went. The pass assumes the blob store belongs to
-  one instance (the workers and the main of one install share it); two
-  installs pointed at the same bucket or folder would each remove the other's
-  files, so give each its own (`HOTLOOP_CASCADE_BLOB_S3_PREFIX` exists for this).
-- **Changing store later.** Existing blobs stay where they were written. Move
-  them to the new store before switching, because a reference to a blob the new
-  store lacks is a missing file.
+  with how many files and bytes went. The pass assumes the blob store belongs to one instance, meaning the workers and the main of one install share it. Two installs pointed at the same bucket or folder would each remove the other's files. Give each its own, and use `HOTLOOP_CASCADE_BLOB_S3_PREFIX` for this.
+- **Changing store later.** Existing blobs stay where they were written. Move them to the new store before switching, because a reference to a blob the new store lacks is a missing file.
 
-These two backends are tried against Garage and Azurite in the test stack, the
-same conformance suite as the disk store: put and read, empty blobs, dedupe under
-concurrency, corruption, the limit, bad ids, delete, list, a cancelled put, and a
-192 MiB streamed upload with a heap check.
+These two backends are tried against Garage and Azurite in the test stack, with the same conformance suite as the disk store. It covers put and read, empty blobs, dedupe under concurrency, corruption, the limit, bad ids, delete, list and a cancelled put. It also covers a 192 MiB streamed upload with a heap check.
 
 What it means for you: a rebuilt or replaced main finds every file its runs
 carried, with no copying.
