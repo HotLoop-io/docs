@@ -628,7 +628,7 @@ add('iot/weather',
 * **The station arrives as tags first.** Add its device (MQTT, Modbus or OPC UA), then bind the tags.` },
   { sub: [/^## What it does not do$/m, '## What you get'] });
 add('flow/compatibility',
-  { rewrite: 'Not supported at all', text: `**Native nodes for the ones a plant leans on.** Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail run natively under their own type names. The full list is in node-red-types.md. A node with no native type fails by itself and names its type, while the rest of the flow starts.` },
+  { rewrite: 'Not supported at all', text: `**Native nodes for the ones a plant leans on.** Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail run natively under their own type names. The file node-red-types.md holds the full list. A node with no native type fails by itself and names its type, while the rest of the flow starts.` },
   { sub: [/^## Not supported at all$/m, '## Community nodes'] });
 add('iot/codesys-screen-import',
   { rewrite: 'What does not come across', text: `Said in the import, one line each, never dropped quietly:
