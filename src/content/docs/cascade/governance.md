@@ -310,7 +310,7 @@ Instance owners and admins (`logstream.manage`) make, change and remove destinat
 - **Never item data.** What a run's steps saw and made stays in the run, where
   redaction policies protect it. The audit log never holds a secret.
 
-`events` picks one or both (`["audit"]`, `["execution"]`, the default both). ``start` says where a new destination begins: `now`, the default, sends what happens after it is made, and `beginning` sends the whole audit log and every finished run first.
+`events` picks one or both (`["audit"]`, `["execution"]`, the default both). `start` says where a new destination begins: `now`, the default, sends what happens after it is made, and `beginning` sends the whole audit log and every finished run first.
 
 ### Syslog
 
@@ -329,7 +329,7 @@ status.
 
 ### OTLP
 
-Logs go to `endpoint` as OTLP over HTTP with a JSON body. Each event is a log record whose body is the event as JSON. Its parts are attributes (`cascade.event`, `cascade.action`, `cascade.status`, `cascade.project`, ``cascade.actor.name` and the rest), so a receiver can filter without parsing. The
+Logs go to `endpoint` as OTLP over HTTP with a JSON body. Each event is a log record whose body is the event as JSON. Its parts are attributes (`cascade.event`, `cascade.action`, `cascade.status`, `cascade.project`, `cascade.actor.name` and the rest), so a receiver can filter without parsing. The
 resource says `service.name=hotloop-cascade`, its version and the host.
 `headers` are sent with every request, for a token or a tenant. They are sealed under the instance key and rewrapped by a key rotation, and the list shows only their names. `caCert` and `serverName` work as for syslog.
 
