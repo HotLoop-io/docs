@@ -274,7 +274,7 @@ writable, the value must be in range, and the attempt is audited as
 ### call_service
 
 Commands an entity by its service, the way `POST /api/services/...` and the
-MCP `call_service` tool do, and [Entities](/iot/entities/#services) lists what each domain takes.
+MCP `call_service` tool do, and [Entities](/iot/entities/#what-each-domain-takes) lists what each domain takes.
 
 ```json
 {
