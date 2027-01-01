@@ -1,9 +1,9 @@
 ---
-title: "Ce qui passe sur le fil"
-description: "Le NetworkMessage et le DataSetMessage qu'envoie HotLoop Transmitter, octet par octet, avec les sections d'OPC 10000-14 et 10000-6 qui définissent chacun."
+title: "Trame de Transmitter, octet par octet"
+description: "Lisez le NetworkMessage et le DataSetMessage qu'envoie HotLoop Transmitter, octet par octet, avec les sections d'OPC 10000-14 et 10000-6 qui définissent chacun."
 ---
 
-Chaque octet ci-dessous vient d'OPC 10000-14 (partie 14, PubSub) version 1.05 et d'OPC 10000-6 (partie 6, mappages), lues sur reference.opcfoundation.org le 2026-10-31. Les numéros de section sont ceux à ouvrir quand un octet semble faux. Rien ici n'a été appris en regardant les paquets d'un autre fournisseur.
+Chaque octet ci-dessous vient d'OPC 10000-14 (Partie 14, PubSub) version 1.05 et d'OPC 10000-6 (Partie 6, mappages). Nous avons lu les deux sur reference.opcfoundation.org le 2026-10-31. Les numéros de section sont ceux à ouvrir quand un octet paraît faux. Rien ici n'a été appris en regardant les paquets d'un autre fournisseur.
 
 Un bloc éditeur envoie un NetworkMessage par intervalle de publication. Un NetworkMessage porte un DataSetMessage, un Data Key Frame, donc chaque message contient tous les champs. Depuis 1.1.0, chaque message porte un horodatage de l'horloge de l'automate, dans le NetworkMessage et dans le DataSetMessage, sauf si `bTimestamp` vaut FALSE, auquel cas les octets sont exactement ceux de 1.0.0. Les tableaux montrent les deux : les lignes marquées horodaté n'existent que lorsque l'horodatage est activé.
 
@@ -44,11 +44,11 @@ Comme Count vaut 1, la charge utile n'a pas de tableau Sizes. Le bloc n'envoie n
 
 Après `AddDataSet`, le Count du PayloadHeader est le nombre de DataSets et liste chaque DataSetWriterId, et la charge utile commence par le tableau Sizes, une taille en octets UInt16 par DataSetMessage (7.2.4.5.3), puis les DataSetMessages l’un après l’autre. Le DataSet 1 utilise le writer id, le numéro de séquence et la ConfigurationVersion propres au bloc ; chacun des autres DataSets a son propre writer id, sa version majeure et son numéro de séquence de DataSetMessage. Le Timestamp du NetworkMessage et celui de chaque DataSetMessage sont le même instant. Sans `AddDataSet`, le message est exactement ce qu’il était, Count 1 et pas de Sizes.
 
-## Trames delta et KeepAlive
+## Les trames delta et les KeepAlive n'envoient que ce qui a changé
 
 Avec `bDeltaFrames`, le type de DataSetMessage dans DataSetFlags2 (bits 0 à 3) vaut 0 pour une trame clé, 1 pour un Data Delta Frame et 3 pour un KeepAlive, et le bit Timestamp reste comme avant. Une trame clé part en premier, puis tous les `uiKeyFrameEvery` messages. Entre elles, le bloc compare la variable de chaque champ (et son statut) à ce que portait le dernier message : une trame delta est `FieldCount` des champs modifiés (UInt16), puis pour chacun son `FieldIndex` à base zéro (UInt16) et son Variant ; quand rien n’a changé, le message est un KeepAlive, l’en-tête du DataSetMessage sans charge utile. Un KeepAlive porte le numéro de séquence du prochain DataSetMessage et ne le consomme pas, tandis que le numéro de séquence du NetworkMessage le compte bien. Les DataSets RawData envoient toujours des trames clés.
 
-## L'horodatage
+## L'horodatage vient de l'horloge de l'automate lui-même
 
 Le bloc lit l’horloge temps réel de l’automate une fois par message avec `SysTimeRtcHighResGet` (la bibliothèque système SysTimeRtc, fournie par le runtime), soit des millisecondes depuis 1970-01-01 UTC, et écrit `milliseconds * 10000 + 11644473600 * 10000000` comme DateTime. Les deux horodatages d’un message sont cette valeur unique. Si le runtime ne peut pas répondre à l’appel haute résolution, ou si `bHighResTimestamp` vaut FALSE, il lit `SysTimeRtcGet` (secondes entières) et écrit `(seconds + 11644473600) * 10000000`, comme la 1.1.0. Deux choses en découlent :
 
@@ -93,6 +93,6 @@ Pas de masque et pas de nombre : chaque champ est simplement sa valeur, dans l'o
 
 C’est la lecture de la pile de référence de l’OPC Foundation elle-même. Dans UA-.NETStandard (commit `fcfc84eab5c105780d7268474a47d344d100aca1`), `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs`, lignes 389 à 403, dit qu’une chaîne est "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding", et que pour un tableau "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements". `TryReadPaddedArray`, aux lignes 593 à 648, l’implémente, et `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` le vérifie. `docs/PROOF.md` contient le reste.
 
-## Taille
+## Chaque message tient dans un paquet
 
 Le bloc construit le message dans un tampon de 1472 octets : 1500 octets de charge utile Ethernet moins 20 d'IP et 8 d'UDP, donc un message ne se fragmente jamais. Une liste de champs qui ne tient pas met le bloc en `ConfigError` avec l'erreur `TooBig` ; il ne tronque pas. Un tableau REAL de 250 éléments en encodage Variant fait 1005 octets, donc un message avec ce tableau plus l'en-tête tient, et deux ne tiennent pas.

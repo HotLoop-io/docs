@@ -1,9 +1,9 @@
 ---
 title: "Was Transmitter zur SPS-Task hinzufügt"
-description: "Die gemessenen Kosten des Publishers auf einer zyklischen 20-ms-Task und was das über eine echte Steuerung aussagt und was nicht."
+description: "Die gemessenen Kosten des Publishers auf einer zyklischen 20-ms-Task und was das für die Auslegung auf Ihrer eigenen Steuerung bedeutet."
 ---
 
-Gemessen mit 1.1.0 und eingeschalteten Zeitstempeln. Die Runtime ist CODESYS Control for Linux SL 4.22.0.0 im Demomodus, mit einer zyklischen 20-ms-Task, die auf vier Kerne festgelegt ist. Der Veröffentlichungslauf hat zwei Publisher, einen Variant und einen RawData, die jeweils etwa 1,1 KB alle 100 ms senden, sodass in jedem fünften Zyklus eine Nachricht hinausgeht. Die Statistik wurde 45 s nach dem Start der Runtime zurückgesetzt und 240 s später gelesen.
+Das sind die gemessenen Kosten des Publishers in 1.1.0, mit aktiven Zeitstempeln. Die Runtime ist CODESYS Control for Linux SL 4.22.0.0 im Demomodus, mit einer zyklischen 20-ms-Task, die auf vier Kerne fixiert ist. Der Lauf hat zwei Publisher, einen Variant und einen RawData. Jeder sendet etwa 1,1 KB alle 100 ms, sodass jeden fünften Zyklus eine Nachricht hinausgeht. Die Statistik wurde 45 s nach dem Start der Runtime zurückgesetzt und 240 s später gelesen.
 
 | Messgröße | Basis (kein Publisher) | zwei Publisher, Zeitstempel an |
 |---|---|---|
@@ -15,10 +15,10 @@ Gemessen mit 1.1.0 und eingeschalteten Zeitstempeln. Die Runtime ist CODESYS Con
 | Zyklen ab 100 us | 0 | 0 |
 | Nachrichten gesendet / abgelehnt / Slots übersprungen | 0 / 0 / 0 | 2 849 / 0 / 3 |
 
-Was das aussagt:
+Was die Zahlen sagen:
 
-* **Ein Zyklus, der sendet, kostet 10 bis 100 us.** Rund 2 400 Zyklen im Fenster haben gesendet (jeder fünfte), die Sendezyklen sind also die gesamten Kosten: 96 Prozent davon brauchten 10 bis 50 us und 4 Prozent 50 bis 100 us, für zwei Nachrichten von etwa 1,16 KB. Die Zyklen dazwischen kosten so viel wie die Basis.
-* **Die mittleren Zusatzkosten liegen bei etwa 9,5 us pro 20-ms-Zyklus**, 0,05 Prozent der Task. Der Zeitstempel ist ein Uhrenlesezugriff und 17 Byte mehr pro Nachricht, und dieser Lauf zeigt dafür keine Kosten.
-* **Kein Senden wurde abgelehnt.** Drei Veröffentlichungs-Slots wurden übersprungen, die Task lief also dreimal zu spät. Der Baustein wartet nie auf das Netz, auch wenn ein Senden bei ausgelastetem Kernel langsam sein kann. Lesen Sie den längsten Wert daher als Grenze der Messung und legen Sie den Publisher in eine eigene Task mit niedriger Priorität, wenn die Haupttask knapp ist.
+* **Ein sendender Zyklus kostet 10 bis 100 us.** Etwa 2 400 Zyklen im Fenster haben gesendet (jeder fünfte), die sendenden Zyklen machen also die gesamten Kosten aus. Davon brauchten 96 Prozent 10 bis 50 us und 4 Prozent 50 bis 100 us, für zwei Nachrichten von etwa 1,16 KB. Die Zyklen dazwischen kosten, was die Grundlinie kostet.
+* **Die mittleren Mehrkosten betragen etwa 9,5 us pro 20-ms-Zyklus**, also 0,05 Prozent der Task. Der Zeitstempel ist ein Uhrenzugriff und 17 Byte mehr pro Nachricht, und dieser Lauf zeigt dafür keine Kosten.
+* **Kein Senden wurde abgelehnt.** Drei Publish-Slots wurden übersprungen, die Task lief also dreimal verspätet. Der Baustein wartet nie auf das Netzwerk, auch wenn ein Senden bei ausgelastetem Kernel langsam sein kann. Lesen Sie den längsten Wert als Grenze der Messung, und legen Sie den Publisher in eine eigene Task mit niedriger Priorität, wenn die Haupttask knapp ist.
 
-Was das nicht aussagt: die Kosten auf Ihrer Steuerung. Diese Zahlen stammen aus einem Container auf einem Allzweck-Host. Eine kleine ARM-CPU kann zehn- bis hundertmal langsamer sein, und die Kosten wachsen mit der Größe der Feldliste. Messen Sie es auf dem Zielsystem mit `udiLastCallUs`, `udiMaxCallUs`, `udiMaxEncodeUs` und `udiMaxSendUs` am Baustein, die genau dafür da sind.
+Ihre Steuerung bestimmt ihre eigenen Kosten. Diese Zahlen stammen aus einem Container auf einem Allzweck-Host. Eine kleine ARM-CPU kann zehn- bis hundertmal langsamer sein, und die Kosten wachsen mit der Größe der Feldliste. Messen Sie sie auf dem Target mit `udiLastCallUs`, `udiMaxCallUs`, `udiMaxEncodeUs` und `udiMaxSendUs` am Baustein, die genau dafür da sind.

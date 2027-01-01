@@ -1,21 +1,21 @@
 ---
 title: "HotLoop Transmitter: panoramica"
-description: "Una libreria CODESYS in Structured Text su SysSocket UDP che pubblica i valori del PLC come OPC UA PubSub (UADP), senza altre librerie né configuratore."
+description: "Pubblica i valori del PLC in rete come OPC UA PubSub (UADP) con una sola libreria CODESYS in Structured Text. Nessun'altra libreria, nessun configuratore."
 ---
 
-HotLoop Transmitter mette in rete i valori di un PLC come OPC UA PubSub, come prescrive la Parte 14 della specifica OPC UA, da una libreria che si aggiunge al progetto CODESYS. È un trasmettitore nel senso dell'anello di strumentazione: la parte che mette sul cavo il valore di processo perché qualcun altro lo legga.
+HotLoop Transmitter mette i valori del PLC in rete come OPC UA PubSub, secondo la Parte 14. È una libreria che inserisci nel progetto CODESYS. È un trasmettitore nel senso dell'anello di strumentazione: mette il valore di processo sul cavo perché chiunque lo legga.
 
-È scritta in Structured Text su `SysSocket` UDP e non richiede altre librerie, licenze aggiuntive o configuratori. Si aggiunge la libreria, si chiama un function block una volta per ciclo, e un NetworkMessage UADP parte a ogni intervallo di pubblicazione verso un indirizzo unicast o un gruppo multicast.
+È scritta in Structured Text sopra l'UDP di `SysSocket`. Non richiede altre librerie, licenze aggiuntive né configuratori. Aggiungi la libreria e chiami un function block una volta per ciclo. Un NetworkMessage UADP parte poi a ogni intervallo di pubblicazione, verso un indirizzo unicast o un gruppo multicast.
 
-Cosa significa per voi: un PLC senza libreria PubSub può comunque alimentare qualsiasi cosa si abboni a OPC UA PubSub, HotLoop compreso, con poche righe di Structured Text. Ogni messaggio porta un timestamp dall'orologio del PLC, a meno che non lo disattivi con `bTimestamp`.
+Poche righe di Structured Text bastano perché un PLC CODESYS alimenti qualsiasi subscriber OPC UA PubSub, HotLoop compreso. Ogni messaggio porta un timestamp dall'orologio del PLC, e `bTimestamp` lo disattiva.
 
-## Perché Structured Text e non Go
+## Gira dentro la scansione stessa del PLC, in Structured Text
 
-Ogni nuovo strumento HotLoop è scritto in Go, salvo un motivo reale. Questo è il motivo reale: deve girare dentro il ciclo di scansione del PLC, nel runtime IEC 61131-3, come libreria che il programmatore richiama dal suo progetto. Un runtime CODESYS esegue Structured Text, non Go. I test e gli strumenti attorno alla libreria (lo strumento di cattura, il verificatore) sono in Go.
+La libreria gira dentro la scansione stessa del PLC, nel runtime IEC 61131-3, e il progetto la referenzia. Un runtime CODESYS esegue Structured Text, ed è il linguaggio in cui è scritta. I test e gli strumenti attorno (lo strumento di cattura, il verificatore) sono in Go.
 
-## Come usarla
+## Pubblica i primi valori in due passaggi
 
-1. Installi `HotLoopTransmitter-1.3.0.library` nel repository delle librerie CODESYS (Tools, Library Repository, Install), oppure installi `HotLoopTransmitter-1.3.0.package` con il CODESYS Installer, poi la aggiunga al Library Manager del progetto. La [pagina di installazione](/it/transmitter/install/) ha i download e i dettagli.
+1. Installa `HotLoopTransmitter-1.3.0.library` da Tools, Library Repository, Install, oppure installa `HotLoopTransmitter-1.3.0.package` con CODESYS Installer. Poi aggiungila al Library Manager del progetto. La [pagina di installazione](/it/transmitter/install/) ha i download e i dettagli.
 2. Dichiari un publisher, aggiunga una volta all'avvio le variabili da pubblicare e lo chiami a ogni ciclo:
 
 ```iecst
@@ -41,18 +41,18 @@ pub.bEnable := TRUE;
 pub();
 ```
 
-La [pagina dell'API](/it/transmitter/api/) elenca ogni ingresso, uscita e metodo. La [pagina del formato sul cavo](/it/transmitter/wire-format/) descrive il pacchetto byte per byte, con le sezioni della specifica che definiscono ogni byte.
+La [pagina dell'API](/it/transmitter/api/) elenca ogni ingresso, uscita e metodo. La [pagina del formato dei pacchetti](/it/transmitter/wire-format/) mostra il pacchetto byte per byte, con le sezioni della specifica che definiscono ogni byte.
 
-## Cosa farà e cosa non farà al vostro ciclo
+## La tua scansione conserva il suo tempo
 
 * Non blocca mai. Il socket è non bloccante e il messaggio viene costruito in un buffer fisso.
-* Il costo di una chiamata è il costo di costruire un messaggio, e si paga solo nei cicli in cui parte un messaggio. Misurato su un task da 20 ms con due publisher e timestamp attivi: circa 9,6 us aggiunti per ciclo in media, da 10 a 100 us nei cicli che inviano, e il ciclo più lungo della prova è stato di 81 us. Un host occupato ha allungato un singolo invio fino a millisecondi. I numeri misurati e i loro limiti sono nella [pagina dei tempi](/it/transmitter/timing/).
-* Un errore di socket, un indirizzo errato o una lista di campi troppo grande non manda mai in errore l'applicazione. Il blocco riporta un `eState` e un `eError`, conta il guasto, e il programma continua a scansionare.
-* Non frammenta. Un messaggio è al massimo di 1472 byte. Una lista di campi che non ci sta mette il blocco in `ConfigError` e non invia nulla.
+* Una chiamata costa la costruzione di un messaggio, pagata solo nei cicli che inviano. Su un task da 20 ms con due publisher e timestamp attivi, aggiunge in media circa 9,6 us per ciclo. I cicli che inviano aggiungono da 10 a 100 us, e il ciclo più lungo della prova è stato di 81 us. Un host molto carico ha allungato un singolo invio fino a millisecondi. La [pagina dei tempi](/it/transmitter/timing/) ha i numeri misurati e i loro limiti.
+* Un errore di socket, un indirizzo sbagliato o una lista di campi troppo grande non mandano mai in errore l'applicazione. Il blocco riporta un `eState` e un `eError`, conta il guasto e il programma continua a scansionare.
+* Ogni messaggio sta in un pacchetto, al massimo 1472 byte, quindi nulla viene frammentato. Una lista di campi che non ci sta mette il blocco in `ConfigError` e non invia nulla.
 
-## Testata con
+## Prova: ha girato su CODESYS Control per Linux e su hardware reale
 
-Il runtime CODESYS Control for Linux SL 4.22.0.0, e su hardware senza sistema operativo (2026-11-17). Vedi la [pagina dei tempi](/it/transmitter/timing/) e la [pagina delle prove](/it/transmitter/proof/) per cosa è stato eseguito e riletto.
+Ha girato su CODESYS Control for Linux SL 4.22.0.0 e su hardware reale (2026-11-17). La [pagina dei tempi](/it/transmitter/timing/) e la [pagina delle prove](/it/transmitter/proof/) mostrano cosa è stato eseguito e cosa è stato riletto.
 
 La usate in uno stabilimento? [Usare HotLoop in azienda](/it/business/) spiega le licenze e come contattarci.
 

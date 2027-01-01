@@ -1,9 +1,9 @@
 ---
-title: "Τι πάει στη γραμμή"
-description: "NetworkMessage και DataSetMessage του HotLoop Transmitter, byte προς byte, με τις ενότητες των OPC 10000-14 και 10000-6 που ορίζουν το καθένα."
+title: "Πακέτο Transmitter, byte προς byte"
+description: "Διαβάστε το NetworkMessage και το DataSetMessage του HotLoop Transmitter, byte προς byte, με τα τμήματα των OPC 10000-14 και 10000-6 που ορίζουν το καθένα."
 ---
 
-Κάθε byte παρακάτω προέρχεται από το OPC 10000-14 (Μέρος 14, PubSub) έκδοση 1.05 και το OPC 10000-6 (Μέρος 6, αντιστοιχίσεις), που διαβάστηκαν στο reference.opcfoundation.org στις 2026-10-31. Οι αριθμοί ενοτήτων είναι αυτοί που ανοίγετε όταν ένα byte φαίνεται λάθος. Τίποτα από αυτά δεν μαθεύτηκε κοιτάζοντας πακέτα άλλου κατασκευαστή.
+Κάθε byte παρακάτω προέρχεται από το OPC 10000-14 (Μέρος 14, PubSub) έκδοση 1.05 και το OPC 10000-6 (Μέρος 6, αντιστοιχίσεις). Διαβάσαμε και τα δύο στο reference.opcfoundation.org στις 2026-10-31. Οι αριθμοί των τμημάτων είναι αυτοί που ανοίγετε όταν ένα byte φαίνεται λάθος. Τίποτα εδώ δεν μαθεύτηκε κοιτάζοντας πακέτα άλλου προμηθευτή.
 
 Ένα block publisher στέλνει ένα NetworkMessage ανά διάστημα δημοσίευσης. Ένα NetworkMessage μεταφέρει ένα DataSetMessage, ένα Data Key Frame, οπότε κάθε μήνυμα περιέχει κάθε πεδίο. Από το 1.1.0 κάθε μήνυμα φέρει χρονοσφραγίδα από το ρολόι του PLC, και στο NetworkMessage και στο DataSetMessage, εκτός αν το `bTimestamp` είναι FALSE, οπότε τα bytes είναι ακριβώς του 1.0.0. Οι πίνακες δείχνουν και τα δύο: οι γραμμές που σημειώνονται ως με σφραγίδα υπάρχουν μόνο όταν η χρονοσφραγίδα είναι ενεργή.
 
@@ -44,11 +44,11 @@ description: "NetworkMessage και DataSetMessage του HotLoop Transmitter, b
 
 Μετά το `AddDataSet`, το Count του PayloadHeader είναι ο αριθμός των DataSet και απαριθμεί κάθε DataSetWriterId, και το payload ξεκινά με τον πίνακα Sizes, ένα μέγεθος UInt16 σε byte ανά DataSetMessage (7.2.4.5.3), και ακολουθούν τα DataSetMessage το ένα μετά το άλλο. Το DataSet 1 χρησιμοποιεί το δικό του writer id, αριθμό ακολουθίας και ConfigurationVersion του block· κάθε άλλο DataSet έχει το δικό του writer id, major version και αριθμό ακολουθίας DataSetMessage. Το Timestamp του NetworkMessage και κάθε DataSetMessage είναι η ίδια χρονική στιγμή. Χωρίς `AddDataSet` το μήνυμα είναι ακριβώς ό,τι ήταν, Count 1 και χωρίς Sizes.
 
-## Delta πλαίσια και KeepAlive
+## Τα delta frames και τα KeepAlive στέλνουν μόνο ό,τι άλλαξε
 
 Με το `bDeltaFrames`, ο τύπος του DataSetMessage στο DataSetFlags2 (bit 0 έως 3) είναι 0 για βασικό πλαίσιο, 1 για Data Delta Frame και 3 για KeepAlive, και το bit του Timestamp παραμένει όπως πριν. Ένα βασικό πλαίσιο φεύγει πρώτο και κάθε `uiKeyFrameEvery` μηνύματα. Ανάμεσά τους το block συγκρίνει τη μεταβλητή κάθε πεδίου (και την κατάστασή του) με αυτό που έφερε το τελευταίο μήνυμα: ένα delta πλαίσιο είναι το `FieldCount` των πεδίων που άλλαξαν (UInt16), και μετά για το καθένα ο `FieldIndex` με βάση το μηδέν (UInt16) και το Variant του· όταν δεν άλλαξε τίποτα, το μήνυμα είναι KeepAlive, η κεφαλίδα του DataSetMessage χωρίς payload. Ένα KeepAlive φέρει τον αριθμό ακολουθίας του επόμενου DataSetMessage και δεν τον καταναλώνει, ενώ ο αριθμός ακολουθίας του NetworkMessage το μετρά. Τα RawData DataSet στέλνουν πάντα βασικά πλαίσια.
 
-## Η χρονοσφραγίδα
+## Η χρονοσφραγίδα προέρχεται από το ρολόι του ίδιου του PLC
 
 Το block διαβάζει το ρολόι πραγματικού χρόνου του PLC μία φορά ανά μήνυμα με το `SysTimeRtcHighResGet` (η βιβλιοθήκη συστήματος SysTimeRtc, που παρέχει το runtime), δηλαδή χιλιοστά του δευτερολέπτου από 1970-01-01 UTC, και γράφει `milliseconds * 10000 + 11644473600 * 10000000` ως DateTime. Και οι δύο χρονοσημάνσεις ενός μηνύματος είναι αυτή η μία τιμή. Αν το runtime δεν μπορεί να απαντήσει στην κλήση υψηλής ανάλυσης, ή το `bHighResTimestamp` είναι FALSE, διαβάζει το `SysTimeRtcGet` (ακέραια δευτερόλεπτα) και γράφει `(seconds + 11644473600) * 10000000`, όπως η 1.1.0. Από αυτό προκύπτουν δύο πράγματα:
 
@@ -93,6 +93,6 @@ description: "NetworkMessage και DataSetMessage του HotLoop Transmitter, b
 
 Αυτή είναι η ανάγνωση του ίδιου της στοίβας αναφοράς του OPC Foundation. Στο UA-.NETStandard (commit `fcfc84eab5c105780d7268474a47d344d100aca1`) το `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs`, γραμμές 389 έως 403, λέει ότι μια συμβολοσειρά "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding", και ότι για έναν πίνακα "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements". Το `TryReadPaddedArray` στις γραμμές 593 έως 648 το υλοποιεί, και το `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` το επιβεβαιώνει. Το `docs/PROOF.md` έχει τα υπόλοιπα.
 
-## Μέγεθος
+## Κάθε μήνυμα χωράει σε ένα πακέτο
 
 Το block χτίζει το μήνυμα σε buffer 1472 bytes: 1500 bytes Ethernet payload μείον 20 του IP και 8 του UDP, οπότε ένα μήνυμα δεν κατακερματίζεται ποτέ. Μια λίστα πεδίων που δεν χωράει βάζει το block σε `ConfigError` με σφάλμα `TooBig`· δεν κόβει. Ένας πίνακας REAL 250 στοιχείων σε κωδικοποίηση Variant είναι 1005 bytes, οπότε ένα μήνυμα με αυτόν τον πίνακα συν την κεφαλίδα χωράει, και δύο δεν χωράνε.

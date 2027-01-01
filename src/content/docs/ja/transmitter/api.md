@@ -1,11 +1,11 @@
 ---
-title: "Transmitter の API"
-description: "HotLoop Transmitter パブリッシャーファンクションブロックのすべての入力、出力、メソッド。"
+title: "Transmitter API: 全入力とメソッド"
+description: "HotLoop Transmitter のパブリッシャーファンクションブロックの全入力、出力、メソッドを確認し、迷わず設定できます。"
 ---
 
-すべて `HLTX` 名前空間にあります。ブロックは `HLTX.FB_HLTX_Publisher` です。
+すべて `HLTX` 名前空間にあり、ブロックは `HLTX.FB_HLTX_Publisher` です。
 
-## 入力
+## 入力: パブリッシャーを設定する
 
 | 入力 | 型 | 既定値 | 意味 |
 |---|---|---|---|
@@ -27,7 +27,7 @@ description: "HotLoop Transmitter パブリッシャーファンクションブ�
 | `bHighResTimestamp` | BOOL | TRUE | ランタイムが対応していれば時計のミリ秒の時刻でスタンプします。FALSE は 1.1.0 と同じ整数秒でスタンプします |
 | `tRetry` | TIME | T#2S | 連続 10 回の送信に失敗したあと、ソケットを開き直すまでの待ち時間 |
 
-## 出力
+## 出力: ブロックの状態とカウンターを読む
 
 | 出力 | 型 | 意味 |
 |---|---|---|
@@ -46,7 +46,7 @@ description: "HotLoop Transmitter パブリッシャーファンクションブ�
 | `udiLastCallUs`, `udiMaxCallUs` | UDINT | ブロックの直近の呼び出しで費やしたマイクロ秒と、有効化または `Clear()` 以降で最長の値 |
 | `udiMaxEncodeUs`, `udiMaxSendUs` | UDINT | 有効化または `Clear()` 以降で、メッセージ 1 つの組み立てに費やした最長時間と、送信呼び出し自体に費やした最長時間 |
 
-## メソッド
+## メソッド: 発行するフィールドを追加する
 
 フィールドは最初の呼び出しの前に一度、受信側が読むべき順序で追加します。各メソッドは、フィールドが受け付けられると TRUE を返します。最大 128 フィールドです。
 
@@ -63,18 +63,18 @@ description: "HotLoop Transmitter パブリッシャーファンクションブ�
 
 ブロックは渡されたアドレスを保持するので、変数を移動させるオンライン変更のあとは、`Clear()` を呼んでフィールドを追加し直してください。WORD、DWORD、LWORD は同じサイズのメソッドを通して UINT、UDINT、ULINT として入ります。
 
-## 呼び出し方
+## 1 つのタスクからサイクルごとに 1 回呼び出す
 
 インスタンスは 1 つのタスクから、サイクルごとに 1 回呼び出します。1 つのインスタンスを 2 つのタスクから呼び出さないでください。1 つのプログラムに複数のパブリッシャーがあっても問題なく、それぞれが自分のソケットを持ちます。それぞれに固有の writer group id と dataset writer id を与えてください。
 
-## FB_HLTX_TaskInfo: タスクのスキャンタイム
+## FB_HLTX_TaskInfo: タスクのスキャン時間を読む
 
-1つのブロックが、ランタイム自身のタスク統計、つまり CODESYS のタスクモニターが示す数値を、通常の変数に読み込みます。これでタスクのスキャンタイムが、プログラムの変数として HotLoop、EmberCORE、あらゆる OPC UA クライアントに届きます。インスタンスは `HLTX_Task<名前>` と名付けてください。HotLoop は他の変数と同じように読み、HotLoop for CODESYS はプロファイルを変えずにすべての `HLTX_Task` 変数を保持し、EmberCORE はそのランタイムのスキャンタイムの下にタスクを一覧します。
+1つのブロックが、ランタイム自身のタスク統計、つまり CODESYS のタスクモニターが示す数値を、通常の変数に読み込みます。これでタスクのスキャンタイムが、プログラムの変数として HotLoop、EmberCORE、あらゆる OPC UA クライアントに届きます。インスタンスは `HLTX_Task<name>` と名付けてください。HotLoop は他の変数と同じように読み、HotLoop for CODESYS はプロファイルを変えずにすべての `HLTX_Task` 変数を保持し、EmberCORE はそのランタイムのスキャンタイムの下にタスクを一覧します。
 
 ```iecst
-GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // シンボル構成でエクスポートします
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
 
-// タスクで動くプログラムの最後で
+// at the end of the program that runs in the task
 GVL_Scan.HLTX_TaskMain();
 ```
 
@@ -92,6 +92,6 @@ GVL_Scan.HLTX_TaskMain();
 | `bValid` | ブロックがタスクを読み取ると TRUE |
 | `udiResult` | 最後の読み取りに対するランタイム自身の結果、0 なら正常 |
 
-### 呼び出し方
+### タスクごとにインスタンスを 1 つ使う
 
 タスクごとに 1 つのインスタンスを、サイクルごとに 1 回、そのタスクで動くプログラムの最後で呼び出します。こうすると `udiCycleUs` は終わったばかりのサイクルになります。カウンターを読むだけで、ランタイムには何も書きません。タスクごとに専用のインスタンスを使ってください。2 つのタスクから呼んだインスタンスは、最後に呼んだタスクを報告します。

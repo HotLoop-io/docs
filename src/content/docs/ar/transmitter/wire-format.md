@@ -1,9 +1,9 @@
 ---
-title: "ما يمر على الخط"
-description: "رسالتا NetworkMessage وDataSetMessage اللتان يرسلهما HotLoop Transmitter، بايتًا بايتًا، مع أقسام OPC 10000-14 وOPC 10000-6 التي تعرّف كل بايت."
+title: "صيغة حزمة Transmitter، بايتًا بايتًا"
+description: "اقرأ NetworkMessage وDataSetMessage اللتين يرسلهما HotLoop Transmitter بايتًا بايتًا، مع أقسام OPC 10000-14 و10000-6 التي تعرّف كل بايت."
 ---
 
-كل بايت أدناه مأخوذ من OPC 10000-14 (الجزء 14، PubSub) الإصدار 1.05 ومن OPC 10000-6 (الجزء 6، التعيينات)، وقد قُرئا على reference.opcfoundation.org بتاريخ 2026-10-31. أرقام الأقسام هي ما يجب فتحه حين يبدو بايت خاطئًا. ولم يُتعلَّم شيء هنا من النظر إلى حزم بيانات أي مورّد آخر.
+كل بايت أدناه مأخوذ من OPC 10000-14 (الجزء 14، PubSub) الإصدار 1.05 ومن OPC 10000-6 (الجزء 6، التعيينات). قرأنا الاثنين على reference.opcfoundation.org بتاريخ 2026-10-31. أرقام الأقسام هي ما تفتحه حين يبدو بايت ما خاطئًا. ولم يُستخلص شيء هنا من النظر في حزم مورّد آخر.
 
 ترسل كتلة ناشر واحدة رسالة NetworkMessage واحدة في كل فاصل نشر. وتحمل NetworkMessage رسالة DataSetMessage واحدة، هي Data Key Frame، فكل رسالة تحتوي كل حقل. ومنذ 1.1.0 تحمل كل رسالة طابعًا زمنيًا من ساعة PLC، في NetworkMessage وفي DataSetMessage معًا، ما لم تكن `bTimestamp` تساوي FALSE، وعندها تكون البايتات هي بايتات 1.0.0 تمامًا. تعرض الجداول الحالتين: الصفوف المعلَّمة بأنها مختومة لا توجد إلا حين يكون الطابع الزمني مفعّلًا.
 
@@ -44,11 +44,11 @@ description: "رسالتا NetworkMessage وDataSetMessage اللتان يرسل
 
 بعد `AddDataSet` يكون Count في PayloadHeader هو عدد DataSet ويسرد كل DataSetWriterId، ويبدأ الحمل بمصفوفة Sizes، حجم بالبايت UInt16 لكل DataSetMessage (7.2.4.5.3)، ثم DataSetMessage واحدة تلو الأخرى. يستخدم DataSet 1 معرّف writer ورقم التسلسل وConfigurationVersion الخاصة بالكتلة؛ ولكل DataSet آخر معرّف writer ونسخة رئيسية ورقم تسلسل DataSetMessage خاصة به. Timestamp لـ NetworkMessage ولكل DataSetMessage هو اللحظة نفسها. من دون `AddDataSet` تكون الرسالة كما كانت تمامًا، Count 1 ولا Sizes.
 
-## إطارات delta وKeepAlive
+## الإطارات الفرقية وKeepAlive ترسل ما تغيّر فقط
 
 مع `bDeltaFrames` يكون نوع DataSetMessage في DataSetFlags2 (البتات 0 إلى 3) هو 0 للإطار الرئيسي و1 لـ Data Delta Frame و3 لـ KeepAlive، ويبقى بت Timestamp كما كان. يخرج إطار رئيسي أولًا ثم كل `uiKeyFrameEvery` رسالة. وبينها تقارن الكتلة متغير كل حقل (وحالته) بما حملته الرسالة الأخيرة: إطار delta هو `FieldCount` للحقول التي تغيرت (UInt16)، ثم لكل حقل `FieldIndex` بدءًا من الصفر (UInt16) وVariant الخاص به؛ وإذا لم يتغير شيء تكون الرسالة KeepAlive، أي ترويسة DataSetMessage بلا حمل. تحمل KeepAlive رقم تسلسل DataSetMessage التالية ولا تستهلكه، بينما يحسبها رقم تسلسل NetworkMessage. تُرسل مجموعات RawData إطارات رئيسية دائمًا.
 
-## الطابع الزمني
+## الطابع الزمني يأتي من ساعة PLC نفسها
 
 تقرأ الكتلة ساعة الزمن الحقيقي في PLC مرة لكل رسالة بـ `SysTimeRtcHighResGet` (مكتبة النظام SysTimeRtc التي يوفرها وقت التشغيل)، وهي مللي ثانية منذ 1970-01-01 UTC، وتكتب `milliseconds * 10000 + 11644473600 * 10000000` بوصفها DateTime. الطابعان الزمنيان في الرسالة هما هذه القيمة الواحدة. إذا لم يستطع وقت التشغيل الرد على الاستدعاء عالي الدقة، أو كان `bHighResTimestamp` يساوي FALSE، تقرأ `SysTimeRtcGet` (ثوانٍ كاملة) وتكتب `(seconds + 11644473600) * 10000000`، كما كان في 1.1.0. ويتبع ذلك أمران:
 
@@ -93,6 +93,6 @@ WSTRING في CODESYS هو UTF-16 ولا يحتاج إلى أي افتراض: ت�
 
 هذه هي قراءة حزمة المرجع التابعة لـ OPC Foundation نفسها. في UA-.NETStandard (الإيداع `fcfc84eab5c105780d7268474a47d344d100aca1`) يقول `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs`، السطور 389 إلى 403، إن السلسلة "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding"، وإنه بالنسبة إلى المصفوفة "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements". ينفذ `TryReadPaddedArray` في السطور 593 إلى 648 ذلك، ويتحقق منه `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs`. ويحتوي `docs/PROOF.md` على الباقي.
 
-## الحجم
+## كل رسالة تتسع في حزمة واحدة
 
 تبني الكتلة الرسالة في مخزن مؤقت من 1472 بايتًا: 1500 بايت حمولة Ethernet ناقص 20 لـ IP و8 لـ UDP، فلا تتجزأ الرسالة أبدًا. قائمة الحقول التي لا تتسع تضع الكتلة في `ConfigError` مع الخطأ `TooBig`؛ ولا تقتطع. ومصفوفة REAL من 250 عنصرًا بترميز Variant حجمها 1005 بايت، فتتسع رسالة تحوي تلك المصفوفة مع الترويسة، ولا تتسع رسالتان منها.

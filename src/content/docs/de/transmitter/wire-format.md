@@ -1,9 +1,9 @@
 ---
-title: "Was auf der Leitung steht"
-description: "NetworkMessage und DataSetMessage von HotLoop Transmitter, Byte für Byte, mit den Abschnitten aus OPC 10000-14 und 10000-6, die sie definieren."
+title: "Transmitter-Übertragungsformat, Byte für Byte"
+description: "Lesen Sie NetworkMessage und DataSetMessage von HotLoop Transmitter Byte für Byte, mit den Abschnitten von OPC 10000-14 und 10000-6, die jedes Byte festlegen."
 ---
 
-Jedes Byte unten stammt aus OPC 10000-14 (Teil 14, PubSub) Version 1.05 und OPC 10000-6 (Teil 6, Mappings), gelesen auf reference.opcfoundation.org am 2026-10-31. Die Abschnittsnummern sind die, die Sie aufschlagen, wenn ein Byte falsch aussieht. Nichts hiervon wurde durch den Blick auf die Pakete eines anderen Herstellers gelernt.
+Jedes Byte unten stammt aus OPC 10000-14 (Teil 14, PubSub) Version 1.05 und OPC 10000-6 (Teil 6, Mappings). Wir haben beide am 2026-10-31 auf reference.opcfoundation.org gelesen. Die Abschnittsnummern sind die, die Sie aufschlagen, wenn ein Byte nicht stimmig aussieht. Nichts davon stammt aus dem Betrachten der Pakete eines anderen Herstellers.
 
 Ein Publisher-Baustein sendet pro Veröffentlichungsintervall eine NetworkMessage. Eine NetworkMessage trägt eine DataSetMessage, einen Data Key Frame, jede Nachricht enthält also jedes Feld. Seit 1.1.0 trägt jede Nachricht einen Zeitstempel der SPS-Uhr, sowohl in der NetworkMessage als auch in der DataSetMessage, es sei denn `bTimestamp` ist FALSE, dann sind die Bytes genau die von 1.0.0. Die Tabellen zeigen beides: Die als gestempelt markierten Zeilen gibt es nur, wenn der Zeitstempel an ist.
 
@@ -44,11 +44,11 @@ Weil Count 1 ist, hat die Nutzlast kein Sizes-Array. Der Baustein sendet keine s
 
 Nach `AddDataSet` ist der Count des PayloadHeader die Anzahl der DataSets und listet jede DataSetWriterId, und die Nutzlast beginnt mit dem Sizes-Array, einer UInt16-Bytegröße je DataSetMessage (7.2.4.5.3), danach die DataSetMessages nacheinander. DataSet 1 nutzt die eigene Writer-ID, Sequenznummer und ConfigurationVersion des Bausteins; jedes weitere DataSet hat seine eigene Writer-ID, Hauptversion und DataSetMessage-Sequenznummer. Der Timestamp der NetworkMessage und jeder DataSetMessage sind derselbe Zeitpunkt. Ohne `AddDataSet` ist die Nachricht genau die bisherige, Count 1 und kein Sizes.
 
-## Delta Frames und KeepAlives
+## Delta-Frames und KeepAlives senden nur, was sich geändert hat
 
 Mit `bDeltaFrames` ist der DataSetMessage-Typ in DataSetFlags2 (Bits 0 bis 3) 0 für einen Key Frame, 1 für einen Data Delta Frame und 3 für einen KeepAlive, und das Timestamp-Bit bleibt wie zuvor. Ein Key Frame geht zuerst hinaus und danach alle `uiKeyFrameEvery` Nachrichten. Dazwischen vergleicht der Baustein die Variable jedes Felds (und seinen Status) mit dem, was die letzte Nachricht trug: ein Delta Frame ist `FieldCount` der geänderten Felder (UInt16), dann für jedes sein nullbasierter `FieldIndex` (UInt16) und sein Variant; hat sich nichts geändert, ist die Nachricht ein KeepAlive, der DataSetMessage-Header ohne Nutzlast. Ein KeepAlive trägt die Sequenznummer der nächsten DataSetMessage und verbraucht sie nicht, während die Sequenznummer der NetworkMessage ihn mitzählt. RawData-DataSets senden immer Key Frames.
 
-## Der Zeitstempel
+## Der Zeitstempel kommt von der Uhr der SPS selbst
 
 Der Baustein liest die Echtzeituhr der SPS einmal je Nachricht mit `SysTimeRtcHighResGet` (die Systembibliothek SysTimeRtc, die die Runtime bereitstellt), das sind Millisekunden seit 1970-01-01 UTC, und schreibt `milliseconds * 10000 + 11644473600 * 10000000` als DateTime. Beide Zeitstempel einer Nachricht sind dieser eine Wert. Kann die Runtime den hochauflösenden Aufruf nicht beantworten oder ist `bHighResTimestamp` FALSE, liest er `SysTimeRtcGet` (ganze Sekunden) und schreibt `(seconds + 11644473600) * 10000000`, wie 1.1.0. Daraus folgen zwei Dinge:
 
@@ -93,6 +93,6 @@ Keine Maske und keine Zahl: Jedes Feld ist einfach sein Wert, der Reihe nach, de
 
 Das ist die Lesart des Referenz-Stacks der OPC Foundation selbst. In UA-.NETStandard (Commit `fcfc84eab5c105780d7268474a47d344d100aca1`) sagt `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs`, Zeilen 389 bis 403, ein String werde "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding", und für ein Array "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements". `TryReadPaddedArray` in den Zeilen 593 bis 648 setzt das um, und `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` prüft es. `docs/PROOF.md` enthält den Rest.
 
-## Größe
+## Jede Nachricht passt in ein Paket
 
 Der Baustein baut die Nachricht in einem 1472-Byte-Puffer: 1500 Byte Ethernet-Nutzlast abzüglich 20 für IP und 8 für UDP, eine Nachricht fragmentiert also nie. Eine Feldliste, die nicht passt, setzt den Baustein mit dem Fehler `TooBig` in `ConfigError`; er schneidet nichts ab. Ein REAL-Array mit 250 Elementen in Variant-Kodierung hat 1005 Byte, eine Nachricht aus diesem Array plus Header passt also, zwei davon nicht.

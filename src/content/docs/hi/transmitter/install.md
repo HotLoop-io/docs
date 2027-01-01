@@ -1,31 +1,31 @@
 ---
 title: "HotLoop Transmitter इंस्टॉल करें"
-description: "लाइब्रेरी को CODESYS लाइब्रेरी रिपॉज़िटरी में इंस्टॉल करें, प्रोजेक्ट में जोड़ें, और ब्लॉक त्रुटि बताए तो क्या करें, यह जानें।"
+description: "लाइब्रेरी को CODESYS लाइब्रेरी रिपॉज़िटरी में इंस्टॉल करें, प्रोजेक्ट में जोड़ें और तालिका से किसी भी ब्लॉक त्रुटि को ठीक करें।"
 ---
 
-आपको CODESYS डेवलपमेंट सिस्टम 3.5 SP22 या नया चाहिए, और ऐसा रनटाइम जिसके टारगेट में SysSocket और SysTimeRtc कंपोनेंट हों। Linux SL के CODESYS Control रनटाइम में दोनों होते हैं (दूसरा टाइमस्टैम्प के लिए 1.1.0 में नया है)।
+आपको CODESYS 3.5 SP22 या उसके बाद का संस्करण चाहिए, और ऐसा रनटाइम जिसके टारगेट में SysSocket और SysTimeRtc कॉम्पोनेंट हों। Linux SL के CODESYS Control रनटाइम में दोनों मौजूद हैं। SysTimeRtc 1.1.0 में नया है और टाइमस्टैम्प देता है।
 
-## CODESYS Installer से
+## CODESYS Installer से एक ही बार में इंस्टॉल करें
 
-1.1.0 से रिलीज़ में `HotLoopTransmitter-1.3.0.package` भी है, https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. पर। इसे CODESYS Installer से इंस्टॉल करें (IDE में: Tools, CODESYS Installer), या बिना विंडो के उसकी कमांड लाइन से, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`। Installer लाइब्रेरी को उस प्रोफ़ाइल की लाइब्रेरी रिपॉज़िटरी में HotLoop कंपनी के तहत रख देता है, और आप नीचे चरण 3 पर जाते हैं। पैकेज वही लाइब्रेरी है जो `.library` फ़ाइल है, एक ZIP में जिसे Installer पढ़ता है, इसलिए दोनों रास्तों से एक ही लाइब्रेरी मिलती है।
+1.1.0 से रिलीज़ में `HotLoopTransmitter-1.3.0.package` भी शामिल है, जो यहां मिलता है: https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. इसे IDE में CODESYS Installer से इंस्टॉल करें: Tools, CODESYS Installer, या विंडो छोड़कर उसकी कमांड लाइन इस्तेमाल करें, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`। Installer लाइब्रेरी को उस प्रोफ़ाइल की रिपॉज़िटरी में HotLoop कंपनी के नाम के तहत रखता है, इसलिए आप चरण 3 पर जाएं। दोनों तरीकों से एक ही लाइब्रेरी मिलती है, क्योंकि पैकेज वही `.library` फ़ाइल है जो एक ZIP में रखी है जिसे Installer पढ़ता है।
 
-## लाइब्रेरी फ़ाइल से
+## लाइब्रेरी फ़ाइल से चरण दर चरण इंस्टॉल करें
 
 1. https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.library से `HotLoopTransmitter-1.3.0.library` डाउनलोड करें, और उसी फ़ोल्डर की `SHA256SUMS` से जाँचें (`sha256sum -c SHA256SUMS`)।
-2. CODESYS IDE में: Tools, Library Repository, Install, फ़ाइल चुनें। अब यह रिपॉज़िटरी में HotLoop कंपनी के तहत है।
+2. CODESYS IDE में: Tools, Library Repository, Install, फ़ाइल चुनें और वह HotLoop कंपनी के नाम के तहत रिपॉज़िटरी में आ जाती है।
 3. अपने प्रोजेक्ट में एप्लिकेशन का Library Manager खोलें, Add Library, और HotLoop Transmitter चुनें। SysSocket, SysTimeRtc और उनकी इंटरफ़ेस लाइब्रेरी निर्भरता के रूप में साथ आती हैं और आपसे कुछ नहीं माँगतीं।
 4. एक `HLTX.FB_HLTX_Publisher` घोषित करें, अपने फ़ील्ड जोड़ें, और हर चक्र में उसे कॉल करें (उदाहरण README में है)।
-5. कंट्रोलर पर डाउनलोड करें। गंतव्य कंट्रोलर के नेटवर्क से पहुँच में होना चाहिए; multicast के लिए नेटवर्क के स्विच को वह समूह आगे ले जाना होगा।
+5. कंट्रोलर पर डाउनलोड करें, जिसके नेटवर्क को डेस्टिनेशन तक पहुंचना चाहिए; मल्टीकास्ट के लिए नेटवर्क के स्विच को ग्रुप आगे ले जाना चाहिए।
 
-`.compiled-library` फ़ाइल वही लाइब्रेरी है, बिना स्रोत के। अगर आप चाहते हैं कि Structured Text Library Manager में छिपा रहे, तो यह वाली इंस्टॉल करें। यह उसी फ़ोल्डर में `HotLoopTransmitter-1.3.0.compiled-library` नाम से है।
+`.compiled-library` फ़ाइल वही लाइब्रेरी है, बस उसके सोर्स के बिना, और वह उसी फ़ोल्डर में `HotLoopTransmitter-1.3.0.compiled-library` नाम से है। Structured Text छिपा रखना हो तो यही इंस्टॉल करें।
 
-क्या पहुँच रहा है यह जाँचने के लिए गंतव्य पोर्ट पर कोई भी UDP लिसनर चलेगा। एक छोटा Go प्रोग्राम जो किसी पोर्ट पर सुनता है या multicast समूह से जुड़ता है और हर डेटाग्राम को उसके हेक्स के साथ JSON की एक पंक्ति के रूप में छापता है, अच्छा काम करता है।
+डेस्टिनेशन पोर्ट पर सुनने वाला कोई भी UDP लिस्नर दिखा देता है कि क्या आ रहा है। एक छोटा Go प्रोग्राम अच्छा काम करता है, क्योंकि वह किसी पोर्ट पर सुनता है या मल्टीकास्ट ग्रुप से जुड़ता है। वह हर डेटाग्राम को हेक्स के साथ JSON की एक पंक्ति के रूप में प्रिंट करता है।
 
-## HotLoop Alarms
+## PLC के अपने अलार्म के लिए HotLoop Alarms जोड़ें
 
-1.2.0 से रिलीज़ में उसी फ़ोल्डर में `HotLoopAlarms-1.0.0.0.library` और `HotLoopAlarms-1.0.0.0.compiled-library` भी हैं, जो PLC के अपने अलार्म की लाइब्रेरी है। इनमें से किसी एक को Transmitter लाइब्रेरी की तरह इंस्टॉल करें और एप्लिकेशन के Library Manager में जोड़ें। प्रोजेक्ट को एक Alarm Configuration चाहिए, और HotLoop 4.23.6 और बाद के संस्करण ब्लॉक को पढ़ते हैं।
+1.2.0 से उसी फ़ोल्डर में `HotLoopAlarms-1.0.0.0.library` और `HotLoopAlarms-1.0.0.0.compiled-library` भी हैं, जो PLC के अपने अलार्म के लिए लाइब्रेरी है। दोनों में से कोई एक Transmitter लाइब्रेरी की तरह ही इंस्टॉल करें और एप्लिकेशन के Library Manager में जोड़ें। प्रोजेक्ट में Alarm Configuration होना चाहिए, और HotLoop 4.23.6 व उसके बाद के संस्करण ब्लॉक को पढ़ते हैं।
 
-## अगर ब्लॉक त्रुटि बताए
+## तालिका से ब्लॉक त्रुटि ठीक करें
 
 | `eError` | अर्थ | क्या करें |
 |---|---|---|

@@ -1,9 +1,9 @@
 ---
-title: "Qué va por el cable"
-description: "El NetworkMessage y el DataSetMessage que envía HotLoop Transmitter, byte a byte, con las secciones de OPC 10000-14 y 10000-6 que definen cada uno."
+title: "Formato de trama de Transmitter, byte a byte"
+description: "Lea el NetworkMessage y el DataSetMessage que envía HotLoop Transmitter, byte a byte, con las secciones de OPC 10000-14 y 10000-6 que definen cada uno."
 ---
 
-Cada byte de abajo proviene de OPC 10000-14 (Parte 14, PubSub) versión 1.05 y de OPC 10000-6 (Parte 6, mapeos), leídas en reference.opcfoundation.org el 2026-10-31. Los números de sección son los que hay que abrir cuando un byte parece incorrecto. Nada de esto se aprendió mirando paquetes de otro fabricante.
+Cada byte de abajo sale de OPC 10000-14 (Parte 14, PubSub) versión 1.05 y de OPC 10000-6 (Parte 6, mapeos). Leímos ambas en reference.opcfoundation.org el 2026-10-31. Los números de sección son los que hay que abrir cuando un byte no cuadra. Nada de esto se aprendió mirando paquetes de otro fabricante.
 
 Un bloque publicador envía un NetworkMessage por intervalo de publicación. Un NetworkMessage lleva un DataSetMessage, un Data Key Frame, así que cada mensaje contiene todos los campos. Desde 1.1.0 cada mensaje lleva una marca de tiempo del reloj del PLC, tanto en el NetworkMessage como en el DataSetMessage, salvo que `bTimestamp` sea FALSE, en cuyo caso los bytes son exactamente los de 1.0.0. Las tablas muestran ambos casos: las filas marcadas como con marca solo están cuando la marca de tiempo está activada.
 
@@ -44,11 +44,11 @@ Como Count es 1, la carga útil no tiene array Sizes. El bloque no envía mensaj
 
 Tras `AddDataSet`, el Count del PayloadHeader es el número de DataSets y lista cada DataSetWriterId, y la carga útil empieza con el array Sizes, un tamaño en bytes UInt16 por DataSetMessage (7.2.4.5.3), seguido de los DataSetMessages uno tras otro. El DataSet 1 usa el writer id, el número de secuencia y la ConfigurationVersion propios del bloque; cada uno de los demás DataSets tiene su propio writer id, versión mayor y número de secuencia de DataSetMessage. El Timestamp del NetworkMessage y el de cada DataSetMessage son el mismo instante. Sin `AddDataSet` el mensaje es exactamente el de siempre, Count 1 y sin Sizes.
 
-## Tramas delta y KeepAlives
+## Las tramas delta y los KeepAlive envían solo lo que cambió
 
 Con `bDeltaFrames`, el tipo de DataSetMessage en DataSetFlags2 (bits 0 a 3) es 0 para una trama clave, 1 para un Data Delta Frame y 3 para un KeepAlive, y el bit de Timestamp sigue igual. Una trama clave sale primero y cada `uiKeyFrameEvery` mensajes. Entre ellas, el bloque compara la variable de cada campo (y su estado) con lo que llevó el último mensaje: una trama delta es `FieldCount` de los campos cambiados (UInt16), luego, para cada uno, su `FieldIndex` desde cero (UInt16) y su Variant; si nada cambió, el mensaje es un KeepAlive, la cabecera del DataSetMessage sin carga útil. Un KeepAlive lleva el número de secuencia del siguiente DataSetMessage y no lo consume, mientras que el número de secuencia del NetworkMessage sí lo cuenta. Los DataSets RawData envían siempre tramas clave.
 
-## La marca de tiempo
+## La marca de tiempo viene del reloj del propio PLC
 
 El bloque lee el reloj de tiempo real del PLC una vez por mensaje con `SysTimeRtcHighResGet` (la biblioteca de sistema SysTimeRtc, que aporta el runtime), que son milisegundos desde 1970-01-01 UTC, y escribe `milliseconds * 10000 + 11644473600 * 10000000` como DateTime. Ambas marcas de un mensaje son ese único valor. Si el runtime no puede responder a la llamada de alta resolución, o `bHighResTimestamp` es FALSE, lee `SysTimeRtcGet` (segundos completos) y escribe `(seconds + 11644473600) * 10000000`, como hacía 1.1.0. De ahí se siguen dos cosas:
 
@@ -93,6 +93,6 @@ Sin máscara y sin recuento: cada campo es solo su valor, en orden, así que el 
 
 Esta es la lectura de la pila de referencia de la propia OPC Foundation. En UA-.NETStandard (commit `fcfc84eab5c105780d7268474a47d344d100aca1`), `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs`, líneas 389 a 403, dicen que una cadena se "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding", y que para un array "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements". `TryReadPaddedArray`, en las líneas 593 a 648, lo implementa, y `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` lo comprueba. `docs/PROOF.md` tiene el resto.
 
-## Tamaño
+## Cada mensaje cabe en un paquete
 
 El bloque construye el mensaje en un búfer de 1472 bytes: 1500 bytes de carga útil Ethernet menos 20 de IP y 8 de UDP, de modo que un mensaje nunca se fragmenta. Una lista de campos que no cabe deja el bloque en `ConfigError` con el error `TooBig`; no trunca. Un array REAL de 250 elementos en codificación Variant ocupa 1005 bytes, así que cabe un mensaje con ese array más la cabecera, y dos no caben.

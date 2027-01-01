@@ -1,11 +1,11 @@
 ---
-title: "Transmitter API 안내"
-description: "HotLoop Transmitter 퍼블리셔 펑션 블록의 모든 입력, 출력, 메서드."
+title: "Transmitter API 입력과 메서드"
+description: "HotLoop Transmitter 퍼블리셔 펑션 블록의 모든 입력, 출력, 메서드를 찾아보고 추측 없이 게시를 설정하세요."
 ---
 
-모든 것은 `HLTX` 네임스페이스에 있습니다. 블록은 `HLTX.FB_HLTX_Publisher`입니다.
+모든 것은 `HLTX` 네임스페이스에 있고, 블록은 `HLTX.FB_HLTX_Publisher`입니다.
 
-## 입력
+## 입력: 퍼블리셔 설정하기
 
 | 입력 | 타입 | 기본값 | 의미 |
 |---|---|---|---|
@@ -27,7 +27,7 @@ description: "HotLoop Transmitter 퍼블리셔 펑션 블록의 모든 입력, �
 | `bHighResTimestamp` | BOOL | TRUE | 런타임이 지원하면 클록의 밀리초 시각으로 타임스탬프를 찍습니다. FALSE는 1.1.0처럼 정수 초로 찍습니다 |
 | `tRetry` | TIME | T#2S | 연속 열 번 전송에 실패한 뒤 소켓을 다시 열기까지 기다리는 시간 |
 
-## 출력
+## 출력: 블록의 상태와 카운터 읽기
 
 | 출력 | 타입 | 의미 |
 |---|---|---|
@@ -46,7 +46,7 @@ description: "HotLoop Transmitter 퍼블리셔 펑션 블록의 모든 입력, �
 | `udiLastCallUs`, `udiMaxCallUs` | UDINT | 블록의 마지막 호출에 쓴 마이크로초와, 활성화 또는 `Clear()` 이후 가장 긴 값 |
 | `udiMaxEncodeUs`, `udiMaxSendUs` | UDINT | 활성화 또는 `Clear()` 이후, 메시지 하나를 만드는 데 걸린 가장 긴 시간과 전송 호출 자체에 걸린 가장 긴 시간 |
 
-## 메서드
+## 메서드: 게시할 필드 추가하기
 
 필드는 첫 호출 전에 한 번, 수신자가 읽어야 하는 순서대로 추가합니다. 각 메서드는 필드가 받아들여지면 TRUE를 반환합니다. 최대 128개 필드입니다.
 
@@ -63,18 +63,18 @@ description: "HotLoop Transmitter 퍼블리셔 펑션 블록의 모든 입력, �
 
 블록은 사용자가 준 주소를 그대로 보관하므로, 변수를 옮기는 온라인 변경 후에는 `Clear()`를 호출하고 필드를 다시 추가하세요. WORD, DWORD, LWORD는 같은 크기의 메서드를 통해 UINT, UDINT, ULINT로 들어갑니다.
 
-## 호출 방법
+## 하나의 태스크에서 사이클마다 한 번 호출하기
 
 인스턴스는 한 태스크에서 사이클마다 한 번 호출하세요. 하나의 인스턴스를 두 태스크에서 호출하지 마세요. 한 프로그램에 퍼블리셔가 여러 개 있어도 괜찮고 각각 자신의 소켓을 가집니다. 각각에 고유한 writer group id와 dataset writer id를 주세요.
 
-## FB_HLTX_TaskInfo: 태스크의 스캔 시간
+## FB_HLTX_TaskInfo: 태스크의 스캔 시간 읽기
 
-블록 하나가 런타임 자체의 태스크 통계, 즉 CODESYS 태스크 모니터가 보여 주는 숫자를 일반 변수로 읽어 옵니다. 그러면 태스크의 스캔 시간이 프로그램의 변수로서 HotLoop, EmberCORE, 모든 OPC UA 클라이언트에 닿습니다. 인스턴스 이름을 `HLTX_Task<이름>`으로 지으세요. HotLoop은 이를 다른 변수처럼 읽고, HotLoop for CODESYS는 프로필을 바꾸지 않아도 모든 `HLTX_Task` 변수를 유지하며, EmberCORE는 해당 런타임의 스캔 시간 아래에 태스크를 나열합니다.
+블록 하나가 런타임 자체의 태스크 통계, 즉 CODESYS 태스크 모니터가 보여 주는 숫자를 일반 변수로 읽어 옵니다. 그러면 태스크의 스캔 시간이 프로그램의 변수로서 HotLoop, EmberCORE, 모든 OPC UA 클라이언트에 닿습니다. 인스턴스 이름을 `HLTX_Task<name>`으로 지으세요. HotLoop은 이를 다른 변수처럼 읽고, HotLoop for CODESYS는 프로필을 바꾸지 않아도 모든 `HLTX_Task` 변수를 유지하며, EmberCORE는 해당 런타임의 스캔 시간 아래에 태스크를 나열합니다.
 
 ```iecst
-GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // 심볼 구성에서 내보내세요
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
 
-// 태스크에서 실행되는 프로그램의 끝에서
+// at the end of the program that runs in the task
 GVL_Scan.HLTX_TaskMain();
 ```
 
@@ -92,6 +92,6 @@ GVL_Scan.HLTX_TaskMain();
 | `bValid` | 블록이 태스크를 읽으면 TRUE |
 | `udiResult` | 마지막 읽기에 대한 런타임 자체의 결과, 0이면 정상 |
 
-### 호출
+### 태스크마다 인스턴스 하나
 
 태스크당 인스턴스 하나를, 사이클마다 한 번, 그 태스크에서 실행되는 프로그램의 끝에서 호출하세요. 그러면 `udiCycleUs`가 방금 끝난 사이클이 됩니다. 카운터를 읽기만 하고 런타임에는 아무것도 쓰지 않습니다. 태스크마다 자기 인스턴스를 주세요. 두 태스크에서 호출한 인스턴스는 마지막에 호출한 태스크를 보고합니다.
