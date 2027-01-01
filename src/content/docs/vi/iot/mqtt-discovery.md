@@ -3,9 +3,13 @@ title: "Khám phá MQTT"
 description: "Trỏ ESPHome, Zigbee2MQTT, Tasmota hoặc Shelly tới broker và thiết bị tự hiện ra, chỉ đọc cho đến khi admin chấp nhận và kích hoạt từng điểm."
 ---
 
+:::note[Bao gồm cả những gì sắp có]
+Trang này cũng nói về một vài điều mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
+:::
+
 Trỏ một thiết bị tới broker của HotLoop và nó hiện ra. Cảm biến của nó đọc, công tắc của nó hiển thị trạng thái, các thực thể của nó mang tên, đơn vị và lớp mà nó đã thông báo. Không ai phải gõ danh sách tag.
 
-Và nó không thể ra lệnh gì. Mọi điểm mà khám phá tạo ra đều chỉ đọc, và giữ nguyên như vậy cho đến khi admin chấp nhận thiết bị rồi kích hoạt từng điểm bằng tay, nhìn đúng topic mà lệnh sẽ đi tới. Một thiết bị tự thông báo là một thiết bị cho bạn biết nó là gì. Điều đó hữu ích. Nó không phải là một thiết bị giành được quyền đóng cắt một rơ-le trong nhà máy của bạn, và HotLoop không giả vờ rằng nó là vậy.
+Discovery không bao giờ tự ra lệnh cho thứ gì. Mọi điểm nó tạo ra đều chỉ đọc, và giữ nguyên như vậy cho đến khi quản trị viên chấp nhận thiết bị. Sau đó quản trị viên tự tay kích hoạt từng điểm, nhìn đúng topic mà lệnh sẽ đi tới. Một thiết bị tự thông báo là một thiết bị cho bạn biết nó là gì. Điều đó hữu ích. Nhưng nó không cho thiết bị quyền đóng cắt một rơ-le trong nhà máy của bạn.
 
 Đó là quy tắc cho một nhà máy, và là mặc định. Một ngôi nhà là nơi duy nhất nó bị đảo ngược: xem [Hồ sơ gia đình](#hồ-sơ-gia-đình).
 
@@ -22,11 +26,11 @@ Chính xác nó làm gì:
 - Mỗi thẻ chỉ được kích hoạt một lần. Một điểm mà người dùng tắt thì vẫn tắt, và một thiết bị mà người dùng tự chấp nhận thì để cho họ tự quản.
 - Mỗi hành động này là một dòng kiểm toán trên thiết bị, "home profile armed N point(s)", và bản thân các lần ghi đi qua cùng cổng ghi, với cùng kiểm tra phạm vi và cùng kiểm toán như mọi lần ghi khác.
 
-Điều không thay đổi: một nhà máy, một hộp Edge và mọi bản cài đặt không có hồ sơ này vẫn giữ quy tắc ở trên và `safety.allowWrites: false`. Những gì một người được phép ra lệnh vẫn do các vai trò của HotLoop quyết định: một đứa trẻ vẫn không thể mở khóa cửa, vì vai trò chỉ có `light`, `fan` và `switch` và không gì khác ([Xác thực và người dùng](/vi/iot/authentication/)). Hồ sơ kích hoạt các điểm; vai trò của người đó quyết định ai được dùng chúng.
+Điều không thay đổi: một nhà máy, một thiết bị Edge và mọi bản cài không có profile đều giữ quy tắc ở trên. Chúng cũng giữ `safety.allowWrites: false`. Việc một người được phép ra lệnh gì vẫn do các vai trò của HotLoop quyết định. Một đứa trẻ vẫn không mở được khóa cửa, vì vai trò chỉ gồm `light`, `fan` và `switch` ([Xác thực và người dùng](/vi/iot/authentication/)). Profile kích hoạt các điểm, còn vai trò của người dùng quyết định ai được dùng chúng.
 
-## Những gì dùng định dạng này
+## Những thiết bị nào tự thông báo
 
-Định dạng này là loại có topic như `homeassistant/sensor/kitchen/power/config`. Nó mang tên của dự án đã định nghĩa nó; HotLoop dùng nó vì các nhà xuất bản dùng, và đó là toàn bộ mối quan hệ.
+Định dạng là loại dùng các topic như `homeassistant/sensor/kitchen/power/config`. Nó mang tên của dự án đã định nghĩa ra nó. HotLoop nói được định dạng này vì các nhà sản xuất phát hành theo nó, và đó là toàn bộ mối quan hệ.
 
 | Nhà xuất bản | Cách nó đến đây | Chúng tôi kiểm thử nó với cái gì |
 |---|---|---|
@@ -38,16 +42,16 @@ Chính xác nó làm gì:
 
 ESPHome được đối chiếu với các bản ghi từ nút thật, giống như Zigbee2MQTT.
 
-Các bản ghi là những thông điệp mà một bản cài đặt thật đã xuất bản, do người vận hành nó chụp lại, với nhà xuất bản, phiên bản và thiết bị được ghi chú và không thay đổi gì ngoài khoảng trắng của JSON.
+Các bản ghi là những thông điệp mà một bản cài thật đã phát hành. Người vận hành nó đã bắt lại, có ghi nhà phát hành, phiên bản và thiết bị, và không thay đổi gì ngoài khoảng trắng của JSON.
 
 ## Tasmota
 
-Tasmota hiện tại không xuất bản định dạng `homeassistant/`. Tài liệu của nó nói rằng nó đã bị gỡ khỏi mọi bản dựng. Những gì nó xuất bản, retained, là định dạng riêng:
+Tasmota hiện tại không phát hành định dạng `homeassistant/`, vì tài liệu của nó nói định dạng này đã bị gỡ khỏi mọi bản build. Thứ nó phát hành, dạng retained, là định dạng riêng của nó:
 
 - `tasmota/discovery/<MAC>/config`: thiết bị (topic của nó, mẫu full topic, các rơ-le và đèn, các từ bật và tắt, các từ last will);
 - `tasmota/discovery/<MAC>/sensors`: những gì cảm biến của nó đang đọc ngay lúc đó.
 
-Cả hai đều do `TasDiscovery` trong `xdrv_12_discovery.ino` của Tasmota ghi (đọc ở arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop biến hai thứ đó thành chính những thành phần mà mọi bên xuất bản khác tạo ra, nên mọi thứ sau đó (màn hình đã khám phá, chấp nhận, kích hoạt, Safe writes, số đọc) là một đường mã duy nhất. MAC là danh tính của thiết bị; một thiết bị cũng thông báo theo định dạng `homeassistant/` (firmware cũ với SetOption19) vẫn là cùng một thiết bị.
+Cả hai đều do `TasDiscovery` trong `xdrv_12_discovery.ino` của Tasmota viết ra (đọc tại arendst/Tasmota `development` 5c295fb, 2026-10-12). HotLoop biến cả hai thành cùng các thành phần mà mọi nhà phát hành khác tạo ra. Mọi thứ sau đó là một đường mã duy nhất: màn hình Discovered, chấp nhận, kích hoạt, Safe writes và việc đọc. MAC là danh tính của thiết bị. Một thiết bị còn thông báo theo định dạng `homeassistant/` (firmware cũ có SetOption19) vẫn là cùng một thiết bị.
 
 | Tasmota nói | HotLoop tạo ra |
 |---|---|
@@ -56,17 +60,25 @@ Cả hai đều do `TasDiscovery` trong `xdrv_12_discovery.ino` của Tasmota gh
 | mỗi con số trong thông điệp cảm biến | mỗi con số là một cảm biến, đọc từ `tele/<topic>/SENSOR` theo đường dẫn của nó (`ENERGY` `Power`, `SCD40` `CarbonDioxide`), với đơn vị và lớp mà Tasmota gán cho tên đó. Mảng của một đồng hồ ba pha là một cảm biến cho mỗi pha |
 | last will của nó | khả năng sẵn sàng: `tele/<topic>/LWT`, với các từ Online và Offline của chính thiết bị |
 
-Các topic được dựng theo cách Tasmota dựng: full topic của nó với `%prefix%` và `%topic%` được điền, nên một thiết bị mà chủ sở hữu đã đổi full topic (`tasmota/35D7A0/%prefix%/`, hoặc `bi/test/%topic%/%prefix%`) đọc và ra lệnh trên các topic mà nó thực sự dùng.
+Topic được dựng theo cách Tasmota dựng: full topic của nó với `%prefix%` và `%topic%` đã được điền. Thiết bị mà chủ của nó đã đổi full topic sẽ được đọc và nhận lệnh trên đúng các topic nó thực sự dùng. Ví dụ là `tasmota/35D7A0/%prefix%/` và `bi/test/%topic%/%prefix%`.
 
-Những gì nó không đọc, nó nói ra, trong các vấn đề của nguồn và không bao giờ bằng sự im lặng: rèm cuốn, đầu vào công tắc, nút bấm, iFan, camera, màu của đèn màu, và độ sáng của thiết bị có nhiều hơn một đèn. Không có gì trong các bản ghi cho thấy những thứ đó hoạt động, nên ở đây không tuyên bố là đọc chúng.
+HotLoop nói rõ những gì nó không đọc, trong phần vấn đề của nguồn, và không bao giờ im lặng về điều đó. Điều này gồm rèm cuốn, đầu vào công tắc, nút bấm, iFan và camera. Nó cũng gồm màu của đèn màu và độ sáng của thiết bị có hơn một đèn. Không có gì trong các bản ghi cho thấy những thứ đó hoạt động, nên ở đây không khẳng định là đọc được chúng.
 
-**Hỏi.** Tasmota báo một rơ-le khi nó thay đổi và báo mọi thứ mỗi năm phút. Vì vậy khi một thiết bị bắt đầu được đọc, HotLoop gửi một thông điệp rỗng tới `cmnd/<topic>/POWER`, mà Tasmota đáp lại bằng trạng thái của mọi rơ-le và không di chuyển gì; nếu thiếu nó, một thiết bị không thay đổi sẽ đọc là không rõ tới năm phút sau khi HotLoop khởi động. Thông điệp rỗng, tới một topic kết thúc bằng `POWER` và không gì khác, và một nguồn chỉ lắng nghe không gửi gì cả.
+**Hỏi.** Tasmota báo một rơ-le khi nó thay đổi và báo mọi thứ mỗi năm phút. Vì vậy khi một thiết bị bắt đầu được đọc, HotLoop gửi một tin nhắn rỗng tới `cmnd/<topic>/POWER`. Tasmota trả lời bằng trạng thái của mọi rơ-le và không di chuyển gì. Nếu không có bước này, thiết bị chưa đổi gì sẽ đọc là không rõ tới năm phút sau khi HotLoop khởi động. Tin nhắn rỗng và đi tới topic kết thúc bằng `POWER`. Nguồn chỉ nghe thì không gửi gì cả.
 
-**Độ sáng của một đèn** đến cùng telemetry của Tasmota (mỗi năm phút trừ khi `TelePeriod` của thiết bị ngắn hơn), không phải ngay lúc nó thay đổi. Bật và tắt đến ngay lập tức.
+**Độ sáng của đèn** đến cùng telemetry của Tasmota, mỗi năm phút trừ khi `TelePeriod` của thiết bị ngắn hơn. Nó không đến ngay lúc thay đổi. Bật và tắt thì đến ngay.
 
-**Trên mỗi broker**, định dạng này là một công tắc (`tasmota` trên broker, trong Cài đặt, MQTT). Một broker được thêm bây giờ có nó bật; broker nhúng luôn có nó; một broker đã tồn tại từ trước tiếp tục lắng nghe y như trước, nên nó tắt cho đến khi ai đó bật. Tắt nghĩa là HotLoop thậm chí không đăng ký `tasmota/discovery/#` ở đó.
+**Trên mỗi broker** định dạng này là một công tắc (`tasmota` trên broker, trong Settings, MQTT). Broker thêm vào bây giờ có nó bật, và broker nhúng luôn có nó. Broker đã có từ trước tiếp tục lắng nghe y như cũ, nên nó tắt cho đến khi ai đó bật. Tắt nghĩa là HotLoop thậm chí không subscribe `tasmota/discovery/#` ở đó.
 
-Một cấu hình không đáng tin, như mọi cấu hình khác. Một cái xuất bản dưới một MAC không phải MAC nó nói, một full topic không có `%topic%` hoặc có ký tự đại diện, một topic có dấu gạch chéo, một từ bật có dấu nháy, một phiên bản nó không biết: mỗi cái bị từ chối kèm lý do và không có gì được tạo ra. Một tên cảm biến có dấu nháy không bao giờ tới được một mẫu.
+Một cấu hình không đáng tin, như mọi cấu hình khác. HotLoop từ chối từng trường hợp dưới đây kèm lý do, và không tạo gì:
+
+- một tin nhắn xuất bản dưới MAC không phải MAC mà nó nêu tên;
+- một full topic không có `%topic%`, hoặc có ký tự đại diện;
+- một topic có dấu gạch chéo trong đó;
+- một từ "bật" có dấu nháy trong đó;
+- một phiên bản nó không biết.
+
+ Tên cảm biến có dấu nháy trong đó không bao giờ đến được một template.
 
 **Cái này được kiểm thử với gì.** Thông điệp thật của chín thiết bị, chụp từ chính bảng điều khiển của Tasmota:
 
@@ -82,13 +94,13 @@ Một cấu hình không đáng tin, như mọi cấu hình khác. Một cái xu
 | tuyamcu-energy-meter-custom-fulltopic-14.5.0 | đồng hồ năng lượng TuyaMCU, full topic đã đổi | github.com/arendst/Tasmota/issues/23165 |
 | wemos-2relay-15.1.0.1 | hai rơ-le, từ nhật ký bảng điều khiển của chính tác giả Tasmota | github.com/arendst/Tasmota/issues/24006 |
 
-Đây là các bản ghi, không phải một thiết bị trên bàn thử. Những thứ các bản ghi không có là độ sáng (dòng `tele/STATE` của bộ điều sáng bị lỗi trong nhật ký gốc; khóa `Dimmer` của nó nằm trong `STATUS11` của cùng bản ghi, mà Tasmota dựng bằng cùng một hàm) và truy vấn công suất được trả lời (các bản ghi cho thấy câu hỏi và câu trả lời, từ bảng điều khiển của Tasmota, không phải HotLoop hỏi).
+Hiện nay điều này được kiểm chứng bằng đầu ra đã ghi của thiết bị thật. Các bản ghi thiếu hai thứ. Một là độ sáng, vì dòng `tele/STATE` của bộ điều sáng bị hỏng trong nhật ký nguồn của nó. Khóa `Dimmer` của nó nằm trong `STATUS11` của cùng bản ghi, thứ mà Tasmota dựng bằng cùng một hàm. Hai là việc truy vấn công suất được trả lời. Các bản ghi cho thấy câu hỏi và câu trả lời từ console của Tasmota. Chúng không cho thấy HotLoop hỏi, nên bước đó chưa được chứng minh ở đây.
 
 ## Shelly
 
-Một Shelly Gen2, Gen3 hoặc Gen4 không thông báo gì. Không có topic cấu hình nào để chờ. Những gì nó làm, khi MQTT đã bật và thông báo trạng thái đã bật, là xuất bản toàn bộ trạng thái của mỗi thành phần lên `<prefix>/status/<component>` (`switch:0`, `cover:0`, `light:0`, `input:0`, một `boolean:200` ảo) mỗi khi nó thay đổi, và last will của nó lên `<prefix>/online`. Vì vậy HotLoop học thiết bị từ những gì nó nói: các thành phần nó đã xuất bản, các trường mà mỗi thành phần đã mang, và MAC từ trạng thái `sys` của nó. Tiền tố mặc định là id của thiết bị (`shellyplus2pm-485519968144`), tức là model và MAC của nó, nên một thiết bị trên tiền tố mặc định thậm chí không chờ `sys`. Một cái trên tiền tố do ai đó gõ (`ShellyLichtGarten`) phải xuất bản `sys` trước khi có thể phân biệt với cái khác, và cho đến lúc đó nó được nêu trong các vấn đề của nguồn và không được tạo.
+Shelly Gen2, Gen3 hoặc Gen4 không thông báo gì cả. Không có topic cấu hình nào để chờ. Khi bật MQTT và bật thông báo trạng thái, thiết bị xuất bản toàn bộ trạng thái của từng thành phần lên `<prefix>/status/<component>` mỗi lần nó thay đổi. Các thành phần là `switch:0`, `cover:0`, `light:0`, `input:0` và một `boolean:200` ảo. Last will của nó đi lên `<prefix>/online`. Vì vậy HotLoop học về thiết bị từ chính những gì nó nói. Đó là các thành phần nó đã xuất bản, các trường mà mỗi thành phần mang theo, và MAC từ trạng thái `sys`. Prefix mặc định là id của thiết bị (`shellyplus2pm-485519968144`), tức là model và MAC của nó. Thiết bị dùng prefix mặc định không phải chờ `sys`. Thiết bị dùng prefix do ai đó gõ (`ShellyLichtGarten`) phải xuất bản `sys` trước. Cho đến lúc đó HotLoop không thể phân biệt nó với thiết bị khác, nên phần vấn đề của nguồn nêu tên nó và HotLoop không tạo gì.
 
-Những gì đã học được giữ theo từng tiền tố và chỉ tăng thêm. Một thành phần im lặng không có nghĩa là đã bị gỡ, và một trạng thái có ít nội dung hơn lần trước không lấy đi gì, nên khởi động lại không làm thiết bị mất các bộ phận. Mọi thứ sau đó là cùng một đường như mọi bên xuất bản khác: màn hình đã khám phá, chấp nhận, kích hoạt từng điểm, Safe writes, số đọc.
+Những gì đã học được giữ theo từng prefix và chỉ tăng lên. Thành phần im lặng không có nghĩa là đã bị gỡ. Một trạng thái có ít nội dung hơn trạng thái trước không lấy đi gì cả. Vì vậy khởi động lại không làm thiết bị mất bộ phận. Mọi thứ sau đó đi theo con đường mà mọi bên xuất bản khác đi. Đó là màn hình Discovered, việc chấp nhận, kích hoạt từng điểm, Safe writes và việc đọc.
 
 | Shelly nói | HotLoop tạo ra |
 |---|---|
@@ -101,17 +113,25 @@ Những gì đã học được giữ theo từng tiền tố và chỉ tăng th
 | `boolean:n`, `number:n`, `enum:n` (thành phần ảo) | cảm biến chỉ đọc. Đặt một thành phần ảo là một lệnh gọi RPC, mà cái này không làm, và mỗi cái được nêu trong các vấn đề của nguồn |
 | last will `online` của nó | khả năng sẵn sàng, với `true` và `false` riêng của Shelly |
 
-Các lệnh là những lệnh mà trang MQTT của nhà sản xuất liệt kê dưới MQTT Control, và các bài kiểm thử buộc HotLoop theo danh sách đó: `on`, `off` và `toggle` cho công tắc; `set,<bool>,<brightness>` cho đèn; `open`, `close`, `stop` và `pos,<n>` cho cover. Mỗi lệnh là một lần ghi qua cổng, do một người kích hoạt.
+Trang MQTT của nhà sản xuất liệt kê các lệnh này dưới MQTT Control, và các bài kiểm thử buộc HotLoop theo đúng danh sách đó. Công tắc nhận `on`, `off` và `toggle`. Đèn nhận `set,<bool>,<brightness>`, còn cover nhận `open`, `close`, `stop` và `pos,<n>`. Mỗi lệnh là một lệnh ghi qua cổng, do con người kích hoạt.
 
-**Hỏi.** Một Shelly xuất bản một thành phần khi nó thay đổi, nên một thiết bị không thay đổi sẽ đọc là không rõ cho đến khi nó thay đổi. Khi một thiết bị bắt đầu được đọc, HotLoop gửi `status_update` tới `<prefix>/command`, mà theo cùng trang đó khiến thiết bị xuất bản trạng thái của các thành phần và không di chuyển gì. Chỉ là một từ đó, tới một topic kết thúc bằng `/command` và không gì khác, và một nguồn chỉ lắng nghe không gửi gì cả. Nó xảy ra mỗi khi việc đọc thiết bị bắt đầu, nên kích hoạt nhiều điểm liên tiếp sẽ hỏi nhiều lần.
+**Hỏi.** Shelly xuất bản một thành phần khi nó thay đổi, nên thiết bị chưa đổi sẽ đọc là không rõ cho đến lúc đó. Khi một thiết bị bắt đầu được đọc, HotLoop gửi `status_update` tới `<prefix>/command`. Cũng trang đó nói rằng việc này khiến thiết bị xuất bản trạng thái các thành phần của nó và không di chuyển gì. Chỉ là một từ đó, gửi tới topic kết thúc bằng `/command`, trong khi nguồn chỉ nghe thì không gửi gì. Việc này xảy ra mỗi lần bắt đầu đọc thiết bị, nên kích hoạt liên tiếp nhiều điểm sẽ hỏi nhiều lần.
 
-**Thiết bị phải bật những gì.** MQTT được bật, kèm địa chỉ broker; thông báo trạng thái bật (`status_ntf`); và, cho các lệnh, điều khiển bật (`enable_control`). Broker riêng của HotLoop có một hồ sơ đăng nhập `shelly`, đặt theo tiền tố của thiết bị, cho phép nó xuất bản các trạng thái của mình và nghe `<prefix>/command` và không gì khác.
+**Thiết bị cần bật những gì.** Bật MQTT, kèm địa chỉ broker, và thông báo trạng thái (`status_ntf`), và để nhận lệnh thì bật điều khiển (`enable_control`). Broker riêng của HotLoop có một hồ sơ đăng nhập `shelly`, đặt tên theo prefix của thiết bị. Nó cho phép thiết bị xuất bản trạng thái và nghe `<prefix>/command`, không gì khác.
 
-**Những gì nó không đọc.** Được nói ra, trong các vấn đề của nguồn, không bao giờ bằng sự im lặng: một thành phần thuộc loại chưa được cho xem (`lora:100` trên Gen4 có bộ bổ sung LoRa, một `pm1`, một `em`), một switch hay cover đã bỏ trường dùng để đọc, và việc đặt một thành phần ảo. Các sự kiện đầu vào (nhấn đôi, nhấn giữ) đến trên topic thông báo RPC, `<prefix>/events/rpc`, và không được đọc; chỉ `state` của đầu vào được đọc. Một tiền tố có nhiều hơn hai cấp (`home/garage/boiler`) không được nghe; một hoặc hai cấp thì có. Không có gì được gửi qua RPC.
+**Những gì nó không đọc.** Phần vấn đề của nguồn nói rõ, và HotLoop không bao giờ im lặng. Điều này gồm thành phần thuộc loại chưa được cho xem. Ví dụ là `lora:100` trên Gen4 có bộ mở rộng LoRa, một `pm1` và một `em`. Nó gồm công tắc hoặc cover bỏ trống trường dùng để đọc. Nó cũng gồm cài đặt của một thành phần ảo. Sự kiện đầu vào (bấm đúp, bấm giữ) đến trên topic thông báo RPC, `<prefix>/events/rpc`. HotLoop không đọc chúng, và chỉ đọc `state` của đầu vào. Prefix có hơn hai cấp (`home/garage/boiler`) không được nghe; một hoặc hai cấp thì được. Không có gì được gửi qua RPC.
 
-**Trên mỗi broker** nó là một công tắc (`shelly` trên broker, trong Cài đặt, MQTT). Một broker được thêm bây giờ có nó bật; broker nhúng luôn có nó; một broker đã tồn tại từ trước tiếp tục lắng nghe y như trước, nên nó tắt cho đến khi ai đó bật. Nó là công tắc vì các topic nó lắng nghe, `+/status/+`, rất rộng, và một broker mang thứ khác dưới `*/status/*` muốn nó tắt. Tắt nghĩa là HotLoop không đăng ký chúng ở đó.
+**Trên mỗi broker** đây là một công tắc (`shelly` trên broker, trong Settings, MQTT). Broker thêm vào bây giờ có nó bật, và broker nhúng luôn có nó. Broker đã có từ trước tiếp tục lắng nghe y như cũ, nên nó tắt cho đến khi ai đó bật. Nó là công tắc vì các topic nó nghe, `+/status/+`, rất rộng. Broker mang thứ khác dưới `*/status/*` sẽ muốn tắt nó. Tắt nghĩa là HotLoop không subscribe chúng ở đó.
 
-Nó không đáng tin, như mọi topic khác. Một tiền tố không phải chữ, chữ số và `_.-`, một thành phần không phải `kind:number`, một payload không phải đối tượng hoặc lớn hơn 64 KiB, một thiết bị khai báo hơn 64 thành phần, và hơn 512 thiết bị đang được học cùng lúc đều bị bỏ qua, và một cấu trúc được giữ dưới một tiền tố mà nói rằng nó là cái khác thì bị từ chối.
+Nó không đáng tin như mọi topic khác. HotLoop bỏ qua từng trường hợp sau:
+
+- một prefix không phải chữ cái, chữ số và `_.-`;
+- một thành phần không có dạng `kind:number`;
+- một payload không phải đối tượng, hoặc lớn hơn 64 KiB;
+- một thiết bị khai báo hơn 64 thành phần;
+- hơn 512 thiết bị đang được học cùng lúc.
+
+Nó từ chối một cấu trúc được lưu dưới một prefix mà lại nói mình thuộc prefix khác.
 
 **Cái này được kiểm thử với gì.** Mười lăm bộ thông điệp thật và chính tài liệu của nhà sản xuất.
 
@@ -133,40 +153,40 @@ Nó không đáng tin, như mọi topic khác. Một tiền tố không phải c
 | official-docs-mqtt-control | các lệnh MQTT Control của nhà sản xuất | cùng nơi |
 | official-docs-mqtt-page, official-docs-notifications | trang MQTT của nhà sản xuất và các ví dụ thông báo | cùng nơi |
 
-Hai trong số đó không thể dựng thành thiết bị, và các bài kiểm thử nói vậy: tiền tố của Pro 4PM có phần che của người đăng (`xxxx`) trong đó và không có `sys`, còn tiền tố của đèn vườn là tiền tố riêng và cũng không có. Cả hai chờ MAC của mình, như một thiết bị thật sẽ làm.
+Hai trong số đó không thể dựng thành thiết bị, và các bài kiểm thử nói rõ như vậy. Prefix của Pro 4PM có phần che của người đăng (`xxxx`) và không có `sys`. Prefix của đèn vườn là một prefix riêng và cũng không có `sys`. Cả hai đều chờ MAC của mình, như một thiết bị thật sẽ làm.
 
-**Cái này được xác minh dựa trên các bản ghi và tài liệu, không phải trên một Shelly ở bàn thử.** Chưa có cái nào ở đây. Các trạng thái là những gì thiết bị thật đã xuất bản, các topic HotLoop đọc là các topic mà những thiết bị đó đã dùng, và các lệnh có dạng mà nhà sản xuất ghi tài liệu. Những gì các bản ghi không thể cho thấy: một lệnh thực sự di chuyển rơ-le, một cover thực sự đi đến một vị trí, và câu trả lời cho `status_update`. Khi có một Shelly trên bàn thử, đó là ba việc cần thử trước.
+**Điều này được kiểm chứng bằng bản ghi và tài liệu, không phải bằng một chiếc Shelly trên bàn thử.** Hiện chưa có chiếc nào ở đây, nên các trạng thái là những gì thiết bị thật đã xuất bản. Các topic HotLoop đọc là các topic mà những thiết bị đó đã dùng. Các lệnh có dạng mà nhà sản xuất ghi trong tài liệu. Các bản ghi không cho thấy một lệnh làm rơ-le đóng cắt hay cover chạy tới một vị trí. Chúng cũng không cho thấy câu trả lời của `status_update`. Khi có một chiếc Shelly trên bàn thử, đó là ba việc cần thử đầu tiên.
 
 ## Điều gì xảy ra khi có thứ tự thông báo
 
-1. **Nó hiện ra.** Trên broker nhúng, một thiết bị tự thông báo là một thiết bị HotLoop ngay lập tức: giao thức `mqtt`, không đặt vào cây, được đặt tên theo cái nó tự gọi (`kitchen-plug`, rồi `-2` nếu trùng), đang đọc. Các tag của nó được đặt tên theo những gì nó đã thông báo (`power`, `relay`). Các thực thể của nó nhận tên, lớp thiết bị, lớp trạng thái, đơn vị, danh mục và biểu tượng mà cấu hình đã cho, và một thực thể mà cấu hình nói là tắt theo mặc định bắt đầu ở trạng thái vô hiệu hóa.
-2. **Không có gì được kích hoạt.** Mọi tag được tạo ra chỉ đọc. Một công tắc, một số hay một văn bản nhận ngay thực thể điều khiển của nó, chưa kích hoạt (`armed: false`), nên một màn hình hay một tự động hóa có thể gọi tên `switch.kitchen_plug_relay` từ ngày đầu. Nó bắt đầu hoạt động vào khoảnh khắc một người kích hoạt điểm, và không sớm hơn.
-3. **Admin quyết định.** Thiết bị, Đã phát hiện. Ai đã thông báo nó (trên broker nhúng, thông tin đăng nhập và id máy khách đã xuất bản cấu hình của nó), mọi thành phần nó sẽ tạo, mọi topic nó đọc, mọi topic lệnh đầy đủ, và những gì cần xem:
+1. **Nó xuất hiện.** Trên broker nhúng, thiết bị tự thông báo sẽ thành thiết bị HotLoop ngay lập tức. Nó có giao thức `mqtt` và không được đặt lên cây. Nó được đặt tên theo cái tên nó tự xưng (`kitchen-plug`, rồi `-2` nếu trùng). Nó được đọc. Các tag của nó được đặt tên theo những gì nó thông báo (`power`, `relay`). Các thực thể của nó nhận tên, loại thiết bị, loại trạng thái, đơn vị, danh mục và biểu tượng mà cấu hình cho. Thực thể mà cấu hình nói là tắt theo mặc định sẽ bắt đầu ở trạng thái vô hiệu hóa.
+2. **Không có gì được kích hoạt.** Mọi tag đều được tạo ở chế độ chỉ đọc. Công tắc, số hay văn bản nhận thực thể điều khiển ngay, ở trạng thái chưa kích hoạt (`armed: false`). Một màn hình hay tự động hóa có thể gọi tên `switch.kitchen_plug_relay` từ ngày đầu. Nó bắt đầu hoạt động vào lúc một người kích hoạt điểm đó, và không sớm hơn.
+3. **Quản trị viên quyết định.** Devices, Discovered. Trang cho biết ai đã thông báo nó (trên broker nhúng, là tài khoản đăng nhập và client id đã xuất bản cấu hình của nó). Trang liệt kê mọi thành phần mà thiết bị sẽ tạo và mọi topic nó đọc. Trang đưa đầy đủ từng topic lệnh, và những gì cần xem:
 
    - một topic lệnh nằm ngoài các topic mà thành phần đọc (một "cái đèn" mà các lệnh đi tới `cmnd/boiler/POWER`);
    - một topic lệnh nằm trong tiền tố khám phá, hoặc một cái mà thiết bị khác cũng tuyên bố;
    - một cấu hình yêu cầu lệnh retained, vì một lệnh retained phát lại mỗi lần thiết bị kết nối lại;
    - các mẫu mà HotLoop không thể đánh giá, và các khóa cấu hình mà định dạng không định nghĩa.
 
-   **Chấp nhận** giữ nó tiếp tục đọc và làm cho các điểm của nó có thể kích hoạt, từng điểm một, trong trình chỉnh sửa tag. Nó không kích hoạt gì. Nếu thiết bị đề xuất một khu vực và một nút của cây có đúng tên đó, hộp thoại chấp nhận điền sẵn nó. Một nhà xuất bản không được tự xếp mình vào Phòng nồi hơi; một người bấm chấp nhận. **Bỏ qua** loại bỏ thiết bị, tag và thực thể (lịch sử vẫn còn, như mọi thiết bị) và giữ nó bị loại khi nó thông báo lại. Xóa một thiết bị đã phát hiện giống như bỏ qua nó, vì một thiết bị cứ tiếp tục thông báo sẽ chỉ quay lại.
+   **Accept** giữ thiết bị ở chế độ đọc và cho phép kích hoạt các điểm của nó, từng điểm một, trong trình soạn tag. Nó không kích hoạt gì cả. Nếu thiết bị gợi ý một khu vực và một nút trên cây có đúng tên đó, hộp thoại chấp nhận sẽ điền sẵn. Bên xuất bản không được tự xếp mình vào Boiler Room; một người bấm chấp nhận. **Ignore** bỏ thiết bị, tag và thực thể (lịch sử vẫn còn, như mọi thiết bị) và giữ nó ở trạng thái bị bỏ khi nó thông báo lại. Xóa một thiết bị được phát hiện cũng giống như bỏ qua nó, vì thiết bị cứ thông báo mãi sẽ quay lại.
 
-## Khi nó đổi ý
+## Điều gì xảy ra khi thiết bị đổi thông báo của nó
 
-**Một thông tin đăng nhập khác bị giữ lại để xem xét, bất kể nó nói gì.** Trên broker nhúng, một thiết bị nhớ thông tin đăng nhập mà nó đã được chấp nhận từ đó. Cùng thiết bị được thông báo bởi một thông tin đăng nhập khác bị giữ lại để xem xét với hai thông tin đăng nhập đặt cạnh nhau, ngay cả khi cấu hình giống từng chữ, và nhật ký nhận một cảnh báo. Hoặc ai đó đã chuyển thiết bị sang thông tin đăng nhập mới, hoặc một thông tin đăng nhập đang thông báo một thiết bị không phải của nó. Áp dụng, và thông tin đăng nhập mới là cái mà nó được chấp nhận từ đó. Từ chối, và thông tin đăng nhập thông báo cùng thứ đó vẫn bị từ chối.
+**Tài khoản đăng nhập khác bị giữ lại để xem xét, dù nó nói gì.** Trên broker nhúng, thiết bị nhớ tài khoản đăng nhập đã được chấp nhận. Một tài khoản khác thông báo cùng thiết bị sẽ bị giữ lại để xem xét, với hai tài khoản đặt cạnh nhau. Điều này đúng ngay cả khi cấu hình giống từng chữ, và nhật ký ghi một cảnh báo. Hoặc ai đó đã chuyển thiết bị sang tài khoản mới, hoặc một tài khoản đang thông báo thiết bị không phải của nó. Apply thì tài khoản mới là tài khoản được chấp nhận. Reject thì tài khoản đó thông báo điều tương tự vẫn bị từ chối.
 
-**Một cấu hình thay đổi dưới một thiết bị đã được chấp nhận bị giữ lại để xem xét.** Cấu hình đã chấp nhận tiếp tục chạy. Màn hình Đã phát hiện hiển thị thay đổi theo từng trường, đang chạy so với đã thông báo, và admin áp dụng hoặc từ chối. Một đơn vị chuyển từ °C sang °F, hoặc một topic trạng thái trỏ sang nơi khác, chính là cách một con số sai có được bộ mặt đáng tin. Áp dụng một thay đổi không bao giờ đổi việc một điểm có được kích hoạt hay không: đó là quyết định của một người và vẫn như vậy.
+**Cấu hình thay đổi dưới một thiết bị đã được chấp nhận sẽ bị giữ lại để xem xét.** Cấu hình đã chấp nhận vẫn tiếp tục chạy. Màn hình Discovered cho thấy thay đổi theo từng trường, cái đang chạy so với cái đã thông báo, và quản trị viên áp dụng hoặc từ chối. Đơn vị chuyển từ °C sang °F là cách một con số sai có được vẻ ngoài đáng tin. Topic trạng thái trỏ sang chỗ khác cũng vậy. Việc áp dụng một thay đổi không bao giờ đổi việc một điểm có được kích hoạt hay không: đó là quyết định của con người và vẫn là của con người.
 
 Cập nhật firmware, tên thiết bị mới, model mới hay biểu tượng khác tự động được áp dụng. Không ai phải bấm vì một lần tăng phiên bản.
 
 Trước khi có ai chấp nhận một thiết bị, thông báo mới nhất luôn được áp dụng: chưa ai xây dựng trên nó.
 
-**Một cấu hình rỗng rút lại một thành phần.** Các điểm của nó đọc xấu, nói "bị nhà xuất bản rút lại lúc 14:02", và không có gì bị xóa. Một cảnh báo trên điểm đó giữ mục tiêu của nó và nói tại sao nó xấu. Nếu cùng thành phần đó quay lại, nó được khôi phục, và cho đến khi nó gửi giá trị mới, nó đọc "được thông báo lại sau khi rút lại; đang chờ giá trị tiếp theo" thay vì đưa giá trị từ trước khi nó rời đi ra như hiện tại. Một thiết bị không ai chấp nhận mà rút lại mọi thành phần của nó sẽ biến mất, vì không ai xây dựng trên nó.
+**Cấu hình rỗng sẽ rút một thành phần.** Các điểm của nó đọc là xấu, ghi "đã bị bên xuất bản rút lúc 14:02", và không có gì bị xóa. Báo động trên điểm đó giữ mục tiêu của mình và cho biết vì sao nó xấu. Nếu cùng thành phần đó quay lại, nó được phục hồi. Cho đến khi nó gửi giá trị mới, nó đọc là "đã thông báo lại sau khi bị rút; đang chờ giá trị tiếp theo". Nó không bao giờ đưa giá trị từ trước lúc nó rời đi ra như thể còn hiện hành. Thiết bị chưa ai chấp nhận mà rút mọi thành phần của nó sẽ biến mất, vì chưa ai xây gì trên nó.
 
-**Zigbee2MQTT đổi tên một thiết bị** xóa các topic cấu hình cũ của nó và thông báo các topic mới với cùng ID duy nhất. HotLoop định danh các thành phần theo ID duy nhất, nên đó là một lần rút lại và một lần khôi phục cách nhau một giây, và không mất gì.
+**Khi Zigbee2MQTT đổi tên thiết bị**, nó xóa các topic cấu hình cũ và thông báo topic mới với cùng unique ID. HotLoop khóa các thành phần theo unique ID. Vì vậy đó là một lần rút và một lần phục hồi cách nhau một giây, và không mất gì.
 
-## Đọc
+## Thiết bị được phát hiện được đọc như thế nào
 
-Một trạng thái đi qua mẫu giá trị của thành phần, nếu có, rồi qua phần so khớp riêng của thành phần: `payload_on`/`payload_off` cho cảm biến nhị phân (`ON`/`OFF` theo mặc định), `state_on`/`state_off` cho công tắc, một số cho một số, một trong các tùy chọn cho select. **Bất cứ thứ gì không khớp là một lần đọc xấu kèm lý do**, hiển thị trên ô:
+Một trạng thái đi qua value template của thành phần, nếu có, rồi qua phép khớp riêng của thành phần: Cảm biến nhị phân dùng `payload_on`/`payload_off` (`ON`/`OFF` theo mặc định). Công tắc dùng `state_on`/`state_off`. Số được đọc như số, và select được đọc như một trong các lựa chọn của nó. **Bất cứ thứ gì không khớp là một lần đọc xấu kèm lý do**, hiển thị trên ô:
 
 - `"CLOSE" is neither payload_on "CLOSED" nor payload_off "OPEN"`
 - `value_json has no key 'temperature'`
@@ -174,25 +194,25 @@ Một trạng thái đi qua mẫu giá trị của thành phần, nếu có, r�
 - `the publisher sent no value` (nó gửi `None`, `null`, không gì, hoặc `unknown`)
 - `no update for 300 s (expire_after)`
 
-Cái đầu tiên là thật: Zigbee2MQTT 1.41.0 thông báo cảm biến cửa sổ của một Avatto TRV07 theo cách đó, và người đã chụp nó đã mở một vấn đề vì cửa sổ không bao giờ hiện ra. HotLoop hiển thị nó là xấu và nói tại sao thay vì đoán.
+Trường hợp đầu là thật: Zigbee2MQTT 1.41.0 thông báo cảm biến cửa sổ của một Avatto TRV07 theo cách đó. Người ghi lại đã mở một issue vì cửa sổ không bao giờ hiện ra. HotLoop hiện nó là xấu và nói vì sao thay vì đoán.
 
-**Khả năng sẵn sàng** là đường liên kết của thiết bị, không phải một lần đọc. Khi thiết bị nói nó ngoại tuyến trên topic khả năng sẵn sàng, nó hiển thị là ngắt kết nối bằng chính lời của nó ("the device says it is offline (plug/status = offline)") và các thực thể của nó không khả dụng. Cho đến khi thông điệp khả năng sẵn sàng đầu tiên đến, một thiết bị có cấu hình khả năng sẵn sàng là không khả dụng. Đó là quy tắc của định dạng, và là quy tắc đúng. Phiên broker không bị phá vì việc đó: nó được dùng chung với mọi thiết bị khác trên broker đó.
+**Availability** là liên kết của thiết bị, không phải một lần đọc. Khi thiết bị nói nó offline trên topic availability của mình, nó hiện là ngắt kết nối. Nó nói bằng lời của chính nó: "thiết bị báo nó đang offline (plug/status = offline)". Các thực thể của nó không khả dụng. Cho đến khi tin availability đầu tiên đến, thiết bị có cấu hình availability thì chưa khả dụng. Đó là quy tắc của định dạng, và là quy tắc đúng. Phiên broker không bị ngắt vì việc này: nó dùng chung với mọi thiết bị khác trên broker đó.
 
-`expire_after` làm một giá trị xấu sau chừng đó giây không có cập nhật. `off_delay` tắt một cảm biến nhị phân sau chừng đó giây, vì cấu hình nói thiết bị không bao giờ gửi lệnh tắt. Các thuộc tính JSON được đưa vào thực thể, tối đa 64 khóa và 8 KiB, dưới các thuộc tính của chính HotLoop (`friendly_name`, `source`, `armed` và phần còn lại luôn thắng).
+`expire_after` khiến một giá trị thành xấu sau chừng đó giây không cập nhật. `off_delay` tắt một cảm biến nhị phân sau chừng đó giây. Cấu hình nói rằng thiết bị không bao giờ gửi tín hiệu tắt. Các attribute JSON được gắn vào thực thể, tối đa 64 khóa và 8 KiB. Các attribute của chính HotLoop (`friendly_name`, `source`, `armed` và các thứ còn lại) luôn thắng.
 
 Một thành phần không có topic trạng thái đọc xấu mãi mãi. HotLoop không bao giờ giả định một trạng thái từ một lệnh.
 
-## Lệnh
+## Kích hoạt một lệnh, từng điểm một
 
 Không có gì được ra lệnh cho đến khi ba điều là đúng, theo thứ tự này:
 
-1. **Một người đã chấp nhận thiết bị.** Cho đến lúc đó, trình chỉnh sửa tag sẽ không kích hoạt điểm nào trên nó ("hãy chấp nhận thiết bị trước"), và Safe writes tự từ chối các lệnh của nó, nên một dòng sửa tay hoặc một bản sao lưu cũ có điểm đã kích hoạt cũng chẳng đi đến đâu.
+1. **Một người đã chấp nhận thiết bị.** Cho đến lúc đó trình soạn tag sẽ không kích hoạt điểm nào của nó, và báo "hãy chấp nhận thiết bị trước". Safe writes cũng từ chối lệnh của nó, nên một dòng sửa tay hay một bản sao lưu cũ đã kích hoạt sẽ không đi đến đâu.
 2. **Một người đã kích hoạt điểm**, trong trình chỉnh sửa tag, từng điểm một. Trước ô đánh dấu, trình chỉnh sửa cho biết các lệnh đi đâu và gửi gì: "Commands go to `plug/relay/set`, sending ON or OFF."
-3. **Safe writes cho lệnh đi qua**, như mọi lần ghi khác: ghi đang bật, công tắc MCP cho tác tử, dải của tag, các kiểm tra riêng của thực thể, một phiên đang sống. Được kiểm toán cùng call id của nó, dù bị từ chối hay không. Lần chạy thử hỏi đúng những câu hỏi đó.
+3. **Safe writes cho lệnh đi qua**, như mọi lệnh ghi khác. Việc đó cần bật ghi và công tắc MCP cho agent. Nó cũng cần phạm vi của tag, các kiểm tra riêng của thực thể và một phiên đang hoạt động. Cuộc gọi được kiểm toán kèm call id, dù bị từ chối hay không, và lần chạy thử hỏi chính xác những câu hỏi như vậy.
 
-Những gì đi ra là những gì cấu hình nói: `payload_on` và `payload_off` cho công tắc, `payload_press` cho nút bấm, tùy chọn cho select, giá trị cho số hoặc văn bản (số nguyên giữ là số nguyên, `5` chứ không phải `5.0`), qua mẫu lệnh của cấu hình nếu có. Một nút bấm được nhấn một lần. "Thả" của nó sẽ là một lệnh thứ hai mà thiết bị chưa bao giờ yêu cầu, nên một nút bấm đã phát hiện là bắn một lần.
+Những gì đi ra là những gì cấu hình nói. Công tắc gửi `payload_on` và `payload_off`, nút bấm gửi `payload_press`, và select gửi lựa chọn. Số hay văn bản gửi giá trị. Số nguyên đi ra như số nguyên (`5` chứ không phải `5.0`), và command template của cấu hình được áp dụng khi có. Nút bấm được bấm một lần. Việc "nhả" của nó sẽ là lệnh thứ hai mà thiết bị chưa bao giờ yêu cầu, nên nút bấm được phát hiện là single shot.
 
-Một đèn nhận `payload_on`/`payload_off` (đèn lược đồ JSON, `{"state":"ON"}`), và độ sáng theo phần trăm được quy đổi theo `brightness_scale` riêng của nó và làm tròn, trên topic lệnh độ sáng của nó (đèn lược đồ JSON, `{"state":"ON", "brightness":128}`). Một cover nhận `payload_open`, `payload_close` hoặc `payload_stop`, và một vị trí được quy đổi từ phần trăm vào `position_closed`..`position_open` riêng của nó qua `set_position_template`. Một van nhận các payload mở và đóng của nó (một van báo vị trí, `position_open` và `position_closed` của nó), một vị trí trên topic lệnh của nó, và `payload_stop` một lần: như một nút bấm, lệnh dừng của một van đã phát hiện là bắn một lần. Một payload mà cấu hình tắt bằng `null` (một cover không có lệnh dừng) là một lệnh mà cổng từ chối kèm lý do.
+Đèn nhận `payload_on`/`payload_off`, và đèn theo schema JSON nhận `{"state":"ON"}`. Độ sáng đi tới topic lệnh độ sáng của nó, theo phần trăm, quy đổi theo `brightness_scale` của chính đèn và làm tròn. Đèn theo schema JSON nhận `{"state":"ON", "brightness":128}`. Cover nhận `payload_open`, `payload_close` hoặc `payload_stop`. Nó cũng nhận một vị trí, quy đổi từ phần trăm sang `position_closed`..`position_open` của chính nó qua `set_position_template`. Van nhận payload mở và đóng. Van báo vị trí còn nhận `position_open` và `position_closed`, một vị trí trên topic lệnh của nó, và `payload_stop` một lần. Lệnh dừng của van được phát hiện là single shot, như nút bấm. Payload mà cấu hình tắt bằng `null` là lệnh mà cổng từ chối, kèm lý do. Cover không có lệnh dừng là một trường hợp như vậy.
 
 Cổng từ chối một lệnh, kèm lý do, khi:
 
@@ -201,17 +221,17 @@ Cổng từ chối một lệnh, kèm lý do, khi:
 - nhà xuất bản đã rút lại thành phần;
 - mẫu lệnh của nó nằm ngoài tập con ("command template not supported: filter `regex_replace` is not supported at column 12"). Không bao giờ là "gửi giá trị thô thay thế";
 - cấu hình của nó không có topic lệnh;
-- cấu hình của nó không có payload cho điều được yêu cầu: một lệnh dừng trên cover có cấu hình nói `payload_stop: null`, một tùy chọn mà select không có, một độ sáng trên 100%. Payload được dựng ra trong lúc kiểm tra, nên chạy thử cũng nói không.
+- cấu hình của nó không có payload cho điều được yêu cầu. Ví dụ là lệnh dừng trên cover mà cấu hình ghi `payload_stop: null`. Các trường hợp khác là một lựa chọn mà select không có và độ sáng trên 100%. Payload được dựng ngay trong bước kiểm tra, nên lần chạy thử cũng trả lời không.
 
-**Các lệnh retained theo cấu hình.** Nếu một cấu hình yêu cầu `retain: true`, HotLoop xuất bản các lệnh của thành phần đó ở dạng retained, và nói điều đó ở mọi nơi một người quyết định về nó: màn hình Đã phát hiện đánh dấu nó và trình chỉnh sửa tag nói bằng lời đơn giản. Hãy hiểu điều đó nghĩa là gì trước khi kích hoạt một cái: broker giữ lệnh cuối cùng và đưa cho thiết bị mỗi khi thiết bị kết nối lại, lúc ba giờ sáng, khi không có tay ai chạm vào gì. Lệnh vẫn đã đi qua cổng và vẫn nằm trong dấu vết kiểm toán kèm một cái tên; nó chỉ xảy ra lần nữa.
+**Lệnh retained theo cấu hình.** Nếu cấu hình yêu cầu `retain: true`, HotLoop xuất bản lệnh của thành phần đó ở dạng retained. Nó nói rõ điều này ở mọi nơi một người phải quyết định. Màn hình Discovered đánh dấu nó và trình soạn tag nói bằng lời thường. Hãy hiểu điều đó nghĩa là gì trước khi kích hoạt. Broker giữ lệnh cuối cùng và đưa cho thiết bị mỗi lần nó kết nối lại. Việc đó có thể xảy ra lúc ba giờ sáng, khi không ai đụng tay vào gì cả. Lệnh vẫn đã đi qua cổng và vẫn nằm trong dấu vết kiểm toán kèm tên người chịu trách nhiệm. Nó chỉ xảy ra lần nữa.
 
-Không nơi nào có "xuất bản cái này lên topic kia": không trong tự động hóa, không trong script, không trong MCP. Đó sẽ là một cửa hông đi vòng quanh cổng với cái tên dễ nghe hơn. Trong mã, hai thứ trong khám phá xuất bản: lần ghi của trình điều khiển, mà chỉ cổng mới tới được, và thông điệp birth. Một bài kiểm thử bảo vệ kiểm tra kiểu của gói trình điều khiển và làm hỏng bản dựng nếu bất cứ thứ gì khác gọi một trong hai, với một lối vòng được cài sẵn để chứng minh nó có tác dụng.
+Không có "xuất bản cái này lên topic kia" ở bất cứ đâu: không trong tự động hóa, không trong script, không trong MCP. Đó sẽ là cửa hông vòng qua cổng với cái tên dễ nghe hơn. Trong mã, có hai thứ trong phần phát hiện xuất bản: lệnh ghi của trình điều khiển, mà chỉ cổng mới tới được, và birth. Một guard test kiểm tra kiểu của gói trình điều khiển. Nó làm hỏng bản build nếu bất cứ thứ gì khác gọi một trong hai, và một lối vòng được cài thử chứng minh bài kiểm thử có tác dụng.
 
 ## Mẫu
 
-Không Python, không công cụ Jinja. Không vòng lặp, nên một mẫu tốn bằng độ dài của nó.
+Không có Python, không có engine Jinja. Nó bao gồm tra cứu, một điều kiện, một dict dùng làm bảng tra và vài bộ lọc. Không có vòng lặp, nên một template tốn đúng bằng độ dài của nó.
 
-`{% set name = value %}` có trong đó, và chỉ dạng đó: Zigbee2MQTT viết chế độ của mọi bộ điều nhiệt dưới dạng `{% set values = {'manual':'heat', ...} %}` rồi tra cứu nó, và một bộ điều nhiệt mà chế độ không đọc được là bộ điều nhiệt bạn không thể tin. Không có không gian tên, không giải nén, không dạng khối. `.keys()` cũng có, chỉ ở vế phải của `in`, vì đó là nơi duy nhất các mẫu đó dùng nó.
+`{% set name = value %}` có, và chỉ dạng đó. Zigbee2MQTT viết chế độ của mỗi bộ điều nhiệt thành `{% set values = {'manual':'heat', ...} %}` rồi tra cứu nó. Bạn không thể tin một bộ điều nhiệt mà chế độ của nó không đọc được. Không có namespace, không có giải nén và không có dạng khối. `.keys()` có, nhưng chỉ ở vế phải của `in`, vì đó là nơi các template này dùng nó.
 
 | <span class="sr-only">Chi tiết</span> | <span class="sr-only">Chi tiết</span> |
 |---|---|
@@ -222,15 +242,15 @@ Không Python, không công cụ Jinja. Không vòng lặp, nên một mẫu t�
 | Bộ lọc | `float`, `int`, `round`, `bool`, `default`/`d`, `string`, `lower`, `upper`, `capitalize`, `title`, `trim`, `replace`, `truncate`, `abs`, `length`/`count`, `min`, `max`, `tojson`, `to_json`, `from_json`, `is_defined`, `iif` |
 | Hàm | `float()`, `int()`, `bool()`, `iif()`, `min()`, `max()` |
 
-Khi định dạng ghi tài liệu một bộ lọc khác với Jinja tiêu chuẩn, HotLoop theo định dạng. Cái quan trọng: **`float` và `int` không có giá trị mặc định sẽ thất bại** trên thứ không phải số. Jinja tiêu chuẩn lặng lẽ trả về `0`, và đó là số không báo rằng bể rỗng khi cảm biến đã ngừng trả lời.
+Khi định dạng ghi tài liệu một bộ lọc khác với Jinja gốc, HotLoop theo định dạng. Điều quan trọng nhất: **`float` và `int` không có giá trị mặc định sẽ thất bại** khi gặp thứ không phải số. Jinja gốc lặng lẽ trả về `0`. Đó chính là số không báo rằng bồn rỗng trong khi cảm biến đã ngừng trả lời.
 
 Các giá trị được hiển thị theo cách `str()` của Python hiển thị, vì cấu hình của mọi nhà xuất bản được viết theo đó: `True`, `None`, `21.0` vẫn là `21.0`. Đó không phải chuyện thẩm mỹ. Cảm biến tiếp điểm của Zigbee2MQTT thông báo `payload_on: false` và khớp với `False` đã hiển thị.
 
-**Một khóa bị thiếu là lỗi trừ khi đã được xử lý.** `{{ value_json.temperature }}` trên payload không có nó là một lần đọc xấu nói rõ như vậy, không phải chuỗi rỗng. `default`, `is defined` và một `{% if value_json.x %}` trần xử lý nó và ổn.
+**Khóa thiếu là lỗi trừ khi bạn đã xử lý nó.** Nếu payload không có `temperature`, `{{ value_json.temperature }}` là một lần đọc xấu và nói rõ như vậy. Nó không bao giờ là chuỗi rỗng. Hãy dùng `default`, `is defined` hoặc một `{% if value_json.x %}` trần để xử lý.
 
-**Ngoài tập con, bị từ chối khi cấu hình đến**, kèm vị trí: "value template not supported: filter `regex_findall_index` is not supported at column 12". Thành phần vẫn được tạo, để bạn thấy nó tồn tại, và đọc xấu với lý do đó. Không có kết xuất một phần theo nỗ lực tối đa và không có "dùng payload thô thay thế". Hai mẫu thật bị từ chối: `now()` (giá trị phụ thuộc vào lúc HotLoop đánh giá nó không phải là lần đọc của thiết bị), và một mẫu sự kiện Zigbee2MQTT dựng các mẫu regex với không gian tên và `regex_findall`.
+**Ngoài tập con này, bị từ chối ngay khi cấu hình đến**, kèm vị trí: "value template not supported: filter `regex_findall_index` is not supported at column 12". Thành phần vẫn được tạo, để bạn thấy nó tồn tại, và nó đọc là xấu kèm lý do đó. Không có kết xuất một phần theo kiểu cố hết sức và không có "dùng payload thô thay thế". Hai template thật bị từ chối. `now()` là một, vì giá trị của nó phụ thuộc vào lúc HotLoop đánh giá, không phụ thuộc vào thiết bị. Cái còn lại là template sự kiện của Zigbee2MQTT dựng mẫu regex bằng namespace và `regex_findall`.
 
-Giới hạn: mẫu 4 KiB, lồng 32 cấp, đầu ra 64 KiB, số nguyên 64 bit (tràn số là lỗi, không phải quay vòng).
+Giới hạn: template tối đa 4 KiB, lồng sâu 32, đầu ra 64 KiB và số nguyên 64 bit. Tràn là lỗi, không bao giờ là quay vòng.
 
 Các bộ lọc riêng của định dạng, không phải Jinja tiêu chuẩn, có các ca viết tay trích dẫn hành vi được ghi tài liệu mà mỗi bộ lọc buộc chúng tôi theo. Mọi mẫu trong các bản ghi đều phải phân tích được.
 
@@ -267,58 +287,58 @@ Các bộ lọc riêng của định dạng, không phải Jinja tiêu chuẩn, 
 | `camera` | `string`, một mã băm ngắn của ảnh mới nhất; bản thân ảnh được giữ trong bộ nhớ | một camera |
 | `image` | tương tự, cho một ảnh trên `image_topic`; hoặc `string`, URL từ `url_topic` | một ảnh |
 
-Với một đèn, một cover, một van, một sự kiện, một trigger và mọi thành phần trong các hàng sau chúng, các thực thể đọc riêng của tag được tạo ẩn: thứ đó là một thực thể trên các màn hình. Mỗi tag vẫn được kích hoạt riêng, nên một cover mà bạn tin vị trí nhưng không tin việc mở và đóng có thể đúng là như vậy. Một thứ có được giá trị sau khi được chấp nhận (firmware bắt đầu báo độ sáng) là một thay đổi cần xem xét, và khi một người áp dụng nó, thực thể nhận vai trò cùng với tag.
+Đèn, cover, van, sự kiện, trigger và các dòng sau chúng ẩn các thực thể riêng của tag. Vật đó là một thực thể trên các màn hình. Mỗi tag vẫn được kích hoạt riêng. Vì vậy một cover mà bạn tin vị trí nhưng không tin lệnh mở và đóng có thể đúng là như vậy. Thứ có thêm giá trị sau khi được chấp nhận là một thay đổi cần xem xét. Ví dụ là firmware bắt đầu báo độ sáng. Khi một người áp dụng thay đổi, thực thể nhận vai trò cùng với tag.
 
-Các thông điệp trạng thái của một đèn lược đồ JSON được gộp lại, vì lược đồ gửi những gì đã thay đổi: một thông điệp chỉ có độ sáng, hoặc riêng `last_seen` của Zigbee2MQTT, để đèn vẫn bật. Màu, nhiệt độ màu và hiệu ứng của nó được hiển thị như thuộc tính, không ra lệnh; bật, tắt và độ sáng thì có, và màn hình Đã phát hiện nói điều đó với đèn có màu. Các topic màu của đèn lược đồ mặc định cũng vậy: không đọc, không ra lệnh, và được liệt kê. Lược đồ mẫu không được hỗ trợ và nói rõ. Độ nghiêng của cover không được đọc hay ra lệnh, và nói rõ.
+Các tin trạng thái của đèn theo schema JSON được gộp lại, vì schema gửi những gì đã đổi. Tin chỉ có độ sáng, hoặc chỉ có `last_seen` của Zigbee2MQTT, giữ đèn ở trạng thái bật. Màu, nhiệt độ màu và hiệu ứng của nó được hiển thị như attribute và không nhận lệnh. Bật, tắt và độ sáng nhận lệnh. Màn hình Discovered nói điều này với đèn có màu. Các topic màu của đèn theo schema mặc định cũng vậy: không đọc, không nhận lệnh, và được liệt kê. Schema template không được hỗ trợ và nói rõ như vậy. Độ nghiêng của cover không được đọc hay nhận lệnh, và nói rõ như vậy.
 
 Một trigger thiết bị chỉ kích hoạt trên `payload` riêng của nó: Zigbee2MQTT đặt mọi hành động của một nút bấm trên một topic, và mỗi trigger là một trong số đó. Một trigger không có `payload` kích hoạt với bất cứ thứ gì trên topic của nó.
 
-Tốc độ của một quạt được đọc trên `speed_range_min`..`speed_range_max` riêng của cấu hình theo cách định dạng làm: bước đầu tiên trên mức tắt là phần trăm đầu tiên. Một mức mà cấu hình nói không thể xảy ra (một quạt ESPHome thông báo bốn bước và báo 25) là một lần đọc xấu nói rõ như vậy, không phải 625 phần trăm.
+Tốc độ quạt được đọc theo `speed_range_min`..`speed_range_max` của chính cấu hình, như định dạng quy định. Bước đầu tiên trên mức tắt là phần trăm đầu tiên. Mức mà cấu hình nói không thể xảy ra là một lần đọc xấu và nói rõ như vậy. Quạt ESPHome thông báo bốn bước mà báo 25 là một trường hợp, và nó không bao giờ đọc thành 625 phần trăm.
 
-Màn hình Đã phát hiện liệt kê mọi topic mà các lệnh của một thành phần có thể đi tới: topic độ sáng của một đèn, topic tốc độ của một quạt, cùng với topic chính, và đánh dấu mỗi cái nằm ngoài những gì thành phần đọc, nằm trong tiền tố, hoặc do thiết bị khác tuyên bố.
+Màn hình Discovered liệt kê mọi topic mà lệnh của một thành phần có thể đi tới. Điều đó gồm topic độ sáng của đèn và topic tốc độ của quạt, ngoài topic chính. Nó đánh dấu từng topic nằm ngoài những gì thành phần đọc, nằm trong prefix, hoặc bị thiết bị khác nhận.
 
-Phạm vi điểm đặt của một bộ điều nhiệt hay một bình nước nóng là của chính cấu hình, và mặc định của định dạng khi nó không cho (7 đến 35 °C cho bộ điều nhiệt, 43,3 đến 60 °C cho bình nước nóng, tính theo °F khi cấu hình nói `temperature_unit: F`). Đó là phạm vi của tag, nên cổng từ chối 31 °C với một van bộ tản nhiệt tối đa 30 trước khi gửi bất cứ gì. Các chế độ của nó là danh sách của cấu hình, và một chế độ nó không liệt kê bị từ chối theo cách tương tự. Các màn hình đưa ra đúng những chế độ đó, và khi một thay đổi được áp dụng mang tới chế độ mới, các màn hình cũng nhận được nó.
+Khoảng setpoint của bộ điều nhiệt hay bình nước nóng là của chính cấu hình. Khi cấu hình không đưa, giá trị mặc định của định dạng được áp dụng. Đó là 7 đến 35 °C cho bộ điều nhiệt và 43,3 đến 60 °C cho bình nước nóng. Nó tính theo °F khi cấu hình ghi `temperature_unit: F`. Đó là khoảng của tag. Vì vậy cổng từ chối 31 °C với một van bộ tản nhiệt tối đa 30, trước khi gửi bất cứ gì. Các chế độ của nó là danh sách của cấu hình, và chế độ không có trong danh sách bị từ chối theo cách tương tự. Các màn hình chỉ đưa ra đúng những chế độ đó, và khi một thay đổi được áp dụng mang thêm chế độ mới, các màn hình cũng nhận nó.
 
-`code` của một bảng báo động là thứ màn hình của người tiêu dùng yêu cầu trước khi gửi bất cứ gì. Trong HotLoop, ai được phép đặt hay hủy báo động là quyết định của cổng, với tag được một người kích hoạt và mọi lệnh được kiểm toán, nên hành động đi ra như cấu hình nói. Một bảng mà mẫu lệnh cần chính mã (`{{ code }}`) không thể bị ra lệnh: HotLoop không có mã nào để đặt vào đó, và màn hình Đã phát hiện nói rõ. `send_command_topic` của một robot hút bụi không được dùng: một lệnh tùy ý chính là thứ HotLoop không thể kiểm tra đối chiếu với cấu hình.
+`code` của bảng báo động là thứ màn hình của bên tiêu thụ hỏi trước khi gửi bất cứ gì. Trong HotLoop, cổng quyết định ai được phép kích hoạt hoặc tắt. Một người kích hoạt tag và mọi lệnh đều được kiểm toán, nên hành động được gửi đi đúng như cấu hình nói. Bảng mà command template của nó tự đòi mã (`{{ code }}`) không thể nhận lệnh: HotLoop không có mã để đặt vào đó, và màn hình Discovered nói rõ như vậy. `send_command_topic` của robot hút bụi không được dùng: một lệnh tùy ý chính là thứ HotLoop không thể kiểm tra so với cấu hình.
 
-Ảnh của một camera hoặc một image được giữ trong bộ nhớ, ảnh mới nhất cho mỗi thành phần, tới 4 MiB, và được phục vụ bởi `GET /api/entities/{entity_id}/image`. HotLoop chỉ giữ nó nếu các byte là JPEG, PNG, GIF hoặc WebP, bất kể `content_type` của cấu hình tuyên bố gì: SVG là một tài liệu chạy script, và một "bức ảnh" chạy script trên bất kỳ ai mở màn hình Glass là một lỗ hổng. Tag của nó giữ một mã băm ngắn, nên lịch sử cho biết khi nào ảnh đổi mà không cần cơ sở dữ liệu đầy JPEG. Một ảnh được thông báo bằng URL là một liên kết: HotLoop hiển thị nó, chỉ nếu là http hoặc https, và không bao giờ tải nó, vì một máy chủ tải bất kỳ địa chỉ nào mà thiết bị nêu tên có thể bị trỏ tới bất cứ thứ gì trên mạng. Cả hai đều không được ghi vào sổ nhật ký; một camera đổi mỗi giây và tag_history đã có mọi thay đổi.
+Hình của camera hay image được giữ trong bộ nhớ, hình mới nhất cho mỗi thành phần, tối đa 4 MiB. Nó được phục vụ bởi `GET /api/entities/{entity_id}/image`. HotLoop chỉ giữ khi các byte là JPEG, PNG, GIF hoặc WebP, bất kể `content_type` của cấu hình khai gì. SVG chạy được script, và một "hình" chạy script trên bất cứ ai mở màn hình Glass là một lỗ hổng. Tag của nó giữ một hash ngắn, nên lịch sử cho biết hình đổi lúc nào mà không cần cơ sở dữ liệu đầy JPEG. Hình được thông báo bằng URL là một liên kết, mà HotLoop chỉ hiển thị khi là http hoặc https và không bao giờ tải. Máy chủ tải bất cứ địa chỉ nào thiết bị nêu có thể bị chỉ tới bất cứ thứ gì trên mạng. Cả hai đều không được ghi vào logbook; camera đổi mỗi giây và tag_history đã có mọi thay đổi.
 
 Mọi thành phần mà định dạng định nghĩa đều trở thành một thứ gì đó. Một thành phần mà nó không định nghĩa (một `kettle`) được lưu cùng những gì nó đã thông báo và được liệt kê là không tạo ra gì. Định dạng không có thành phần ngày, giờ hay datetime, nên danh sách này cũng không có.
 
-Các ID thực thể là của HotLoop, tạo từ thiết bị và tag. `object_id` và `default_entity_id` của một cấu hình bị bỏ qua: một cấu hình không được chọn tên trong không gian tên của HotLoop, và một cái độc hại sẽ chọn `switch.boiler_main`.
+Entity ID là của HotLoop, tạo từ thiết bị và tag. HotLoop bỏ qua `object_id` và `default_entity_id` của cấu hình, vì cấu hình không tự chọn tên của nó. Một cấu hình thù địch sẽ chọn `switch.boiler_main` trong không gian tên của HotLoop.
 
-## Tất cả đều không đáng tin
+## Mọi thông báo đều không đáng tin cho đến khi một người chấp nhận
 
 Mọi thứ một cấu hình nói đều đến từ bất cứ ai có thể xuất bản trên tiền tố. Vì vậy:
 
-- tên và văn bản bị giới hạn độ dài và bị loại bỏ ký tự điều khiển, và màn hình đặt chúng lên trang dưới dạng văn bản, không bao giờ là HTML;
-- một topic có ký tự đại diện, một topic `$`, hoặc một `~` không có gốc để đặt vào bị từ chối kèm lý do;
-- một cấu hình trên 64 KiB bị từ chối; một thiết bị không thể có hơn 512 thành phần; không quá 256 thiết bị có thể chờ quyết định trên một broker; các thông điệp cấu hình quá 200 mỗi giây bị bỏ và được đếm. Mọi lần từ chối đều được đếm và hiển thị trên màn hình Đã phát hiện, không bao giờ bị bỏ mà không nói một lời;
-- HotLoop đăng ký `<prefix>/+/+/config` và `<prefix>/+/+/+/config`, không bao giờ `#` dưới tiền tố, nên một topic sâu lạc loài không thể khiến nó phân tích bất cứ thứ gì;
+- tên và văn bản bị giới hạn độ dài và bị bỏ ký tự điều khiển, và màn hình hiển thị chúng là văn bản, không bao giờ là HTML;
+- HotLoop từ chối topic có ký tự đại diện, topic `$` và `~` không có gốc để đặt vào đó. Nó đưa ra lý do;
+- HotLoop từ chối cấu hình trên 64 KiB. Một thiết bị có tối đa 512 thành phần, và tối đa 256 thiết bị chờ quyết định trên một broker. Tin cấu hình vượt 200 mỗi giây bị bỏ và được đếm. Mọi lần từ chối đều được đếm và hiển thị trên màn hình Discovered, không bao giờ bị bỏ mà không một lời;
+- HotLoop subscribe `<prefix>/+/+/config` và `<prefix>/+/+/+/config`, không bao giờ `#` dưới prefix. Một topic sâu lạc lõng không thể khiến nó phân tích bất cứ thứ gì;
 - một payload trạng thái trên 256 KiB, hoặc không phải UTF-8, là một lần đọc xấu.
 
-Khi cho phép kết nối ẩn danh trên broker nhúng, bất kỳ ai trên mạng cũng có thể thông báo thiết bị và xuất bản lên bất kỳ topic lệnh nào, và màn hình Đã phát hiện nói điều đó bằng màu đỏ. Hãy cấp cho mỗi thiết bị thông tin đăng nhập riêng, tạo trong HotLoop từ hồ sơ của nó, đặt theo topic của nó ([Broker MQTT nhúng](/vi/iot/broker/)): khi đó nó có thể tự thông báo và không gì khác, và không thể chạm vào topic lệnh của thiết bị khác.
+Khi bật kết nối ẩn danh trên broker nhúng, bất kỳ ai trên mạng cũng có thể thông báo thiết bị và xuất bản lên bất kỳ topic lệnh nào. Màn hình Discovered nói điều đó bằng màu đỏ. Hãy cho mỗi thiết bị tài khoản đăng nhập riêng tạo trong HotLoop, từ hồ sơ của nó, đặt tên theo topic của nó ([Broker MQTT nhúng](/vi/iot/broker/)). Khi đó nó chỉ có thể tự thông báo mình và không làm gì khác, và không thể đụng tới topic lệnh của thiết bị khác.
 
-## Phía broker
+## Thiết lập phía broker
 
-Khám phá chạy trên broker nhúng (xem [broker MQTT nhúng](/vi/iot/broker/)), bật theo mặc định bất cứ khi nào broker bật. Máy khách riêng của HotLoop đăng nhập bằng thông tin đăng nhập được tạo ở mỗi lần khởi động và chỉ giữ trong bộ nhớ: không có gì để cấu hình và không có gì trong bản sao lưu có thể bị rò rỉ. Nó xuất bản đúng một thứ của riêng mình, birth (`<prefix>/status` = `online`), khiến các nhà xuất bản lắng nghe nó thông báo lại.
+Phát hiện chạy trên broker nhúng (xem [broker MQTT nhúng](/vi/iot/broker/)), bật theo mặc định bất cứ khi nào broker chạy. Client riêng của HotLoop đăng nhập bằng tài khoản được tạo mỗi lần khởi động và chỉ giữ trong bộ nhớ. Không có gì để cấu hình và không có gì trong bản sao lưu có thể bị lộ. Nó xuất bản một thứ của riêng mình, birth (`<prefix>/status` = `online`). Các bên xuất bản đang lắng nghe nó sẽ thông báo lại.
 
 | Biến | Mặc định | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
 | `HOTLOOP_BROKER_DISCOVERY` | `true` | Lắng nghe các thông báo trên broker nhúng |
 | `HOTLOOP_BROKER_DISCOVERY_PREFIX` | `homeassistant` | Tiền tố topic mà chúng đến dưới đó |
 
-Một máy khách cho mỗi broker, `hotloop-disc-embedded`, được dùng chung bởi bộ lắng nghe và trình điều khiển của mọi thiết bị đã phát hiện. Một trình hỗ trợ `--mcp-stdio` không mở cái nào: một máy khách thứ hai cùng id sẽ đá máy khách của Gateway khỏi broker vài giây một lần. Với nhiều bản sao trên một cơ sở dữ liệu, chỉ bản giữ khóa khám phá mới lắng nghe.
+Một client cho mỗi broker, `hotloop-disc-embedded`, dùng chung bởi trình lắng nghe và trình điều khiển của mọi thiết bị được phát hiện. Trình hỗ trợ `--mcp-stdio` không mở cái nào. Client thứ hai cùng id sẽ đá client của Gateway khỏi broker mỗi vài giây. Với nhiều replica trên cùng một cơ sở dữ liệu, chỉ cái giữ khóa phát hiện mới lắng nghe.
 
-## Các broker khác
+## Dùng broker khác ngoài broker của HotLoop
 
-Nhiều nhà máy đã chạy sẵn một broker: một Mosquitto là UNS, cái mà một hộp Zigbee2MQTT mang theo. HotLoop cũng lắng nghe những broker đó. Cài đặt, MQTT, thêm một broker: một id (nó đặt tên broker trong mọi thiết bị đến từ đó), nó ở đâu, một thông tin đăng nhập và tiền tố mà các nhà xuất bản của nó thông báo dưới đó. Broker không cần bật, và HotLoop không cần broker nhúng để làm việc này.
+Nhiều nhà máy đã chạy sẵn một broker: một Mosquitto làm UNS, hay cái mà một hộp Zigbee2MQTT mang theo, và HotLoop cũng nghe cả những cái đó. Vào Settings, MQTT, và thêm một broker. Nó nhận một id, dùng để đặt tên broker trong mọi thiết bị đến từ nó. Nó cũng nhận địa chỉ broker, một tài khoản đăng nhập và prefix mà các bên xuất bản thông báo dưới đó. Broker không cần phải đang bật, và HotLoop không cần broker nhúng để làm việc này.
 
 Ba điều khác với broker riêng của HotLoop:
 
-- **Thiết bị chờ trong hộp thư đến.** Trên một broker nhà máy bận rộn, "tự hiện ra" nghĩa là ba trăm thiết bị trên màn hình trước bữa trưa. Vì vậy một thiết bị đã thông báo được liệt kê trên màn hình Đã phát hiện, không tạo gì và không đọc, cho đến khi ai đó chấp nhận. Khi đó nó được tạo, nó đọc, và các điểm của nó có thể được kích hoạt như bất kỳ cái nào khác. Một broker mà bạn tin tưởng đủ để đổ mọi thứ lên bạn có thể được chuyển sang "thiết bị tự hiện ra".
-- **Không last will.** HotLoop kết nối mà không có. Một will `offline` trên broker dùng chung sẽ báo cho mọi nhà xuất bản khác trên đó rằng có gì đó đã mất, trong khi chỉ là HotLoop. Các bài kiểm thử kiểm tra chính gói CONNECT, và rút phích cắm kết nối để chứng minh không có gì được nói.
-- **ACL là của riêng nó.** HotLoop không thể thấy ai đã xuất bản gì trên broker của người khác, nên không có "được thông báo bởi thông tin đăng nhập" ở đó, và những gì mỗi thông tin đăng nhập được chạm vào là việc của broker đó. Hãy cấp cho HotLoop một thông tin đăng nhập đọc tiền tố và các topic của thiết bị bạn chấp nhận, và ghi birth và các topic lệnh, không gì khác. Với Mosquitto:
+- **Thiết bị chờ trong hộp thư đến.** Broker nhà máy bận rộn có thể hiện ba trăm thiết bị mới trước bữa trưa. Vì vậy thiết bị được thông báo sẽ được liệt kê trên màn hình Discovered, chưa tạo gì và chưa đọc gì, cho đến khi có người chấp nhận. Sau đó nó được tạo, được đọc, và các điểm của nó có thể kích hoạt như mọi thiết bị khác. Broker bạn tin tưởng để mặc nó đổ mọi thứ vào có thể chuyển sang "thiết bị tự xuất hiện".
+- **Không có last will.** HotLoop kết nối mà không có. Một will `offline` trên broker dùng chung sẽ báo cho mọi bên xuất bản khác ở đó rằng có thứ gì đã biến mất, trong khi chỉ là HotLoop. Các bài kiểm thử kiểm tra chính gói CONNECT, và rút phích cắm kết nối để chứng minh không có gì được nói ra.
+- **ACL là của riêng nó.** HotLoop không thể thấy ai đã xuất bản gì trên broker của người khác. Vì vậy ở đó không có "thông báo bởi tài khoản". Mỗi tài khoản được phép đụng tới gì là việc của broker đó. Hãy cho HotLoop một tài khoản đọc prefix và các topic của những thiết bị bạn chấp nhận. Nó ghi birth và các topic lệnh, không gì khác. Với Mosquitto:
 
   ```
   user hotloop
@@ -330,27 +350,33 @@ Ba điều khác với broker riêng của HotLoop:
   topic write zigbee2mqtt/+/set
   ```
 
-**Chỉ lắng nghe** dành cho một broker mà HotLoop không được lên tiếng: UNS sản xuất, nhà máy của người khác. HotLoop không bao giờ xuất bản gì ở đó. Không birth, không lệnh. Đó là quy tắc của phiên, không phải của màn hình: việc xuất bản của nó bị từ chối, và Safe writes từ chối mọi lệnh tới thiết bị của nó với "broker plant-uns chỉ lắng nghe", kể cả chạy thử, ngay cả trên một thiết bị ai đó đã chấp nhận và một điểm ai đó đã kích hoạt. Đăng nhập của nó không cần gì ngoài các dòng `topic read`.
+**Listen-only** dành cho broker mà HotLoop không được nói trên đó: UNS sản xuất, nhà máy của người khác. HotLoop không bao giờ xuất bản gì ở đó, cả birth lẫn lệnh. Đó là quy tắc của phiên, không phải của màn hình, vì lệnh publish của nó bị từ chối. Safe writes từ chối mọi lệnh tới thiết bị của nó với "broker plant-uns là listen-only". Điều đó gồm cả lần chạy thử, và đúng ngay cả với thiết bị ai đó đã chấp nhận và điểm ai đó đã kích hoạt. Tài khoản của nó không cần gì ngoài các dòng `topic read`.
 
-Mật khẩu được niêm phong bằng khóa thông tin xác thực thiết bị (`HOTLOOP_SECRET_KEY_FILE`), giống mật khẩu của một bảng điều khiển UniFi, và không bao giờ ra khỏi API trở lại. Không có khóa, một broker có mật khẩu bị từ chối, không được lưu ở dạng rõ. Bản sao lưu mang nó ở dạng niêm phong và khôi phục theo cùng quy tắc như thông tin xác thực của thiết bị ([Sao lưu và khôi phục](/vi/iot/backup/)). Một broker có mật khẩu không mở được sẽ được liệt kê, không kết nối, và nói tại sao.
+Mật khẩu được niêm phong bằng khóa thông tin xác thực thiết bị (`HOTLOOP_SECRET_KEY_FILE`), giống như bảng điều khiển UniFi. Nó không bao giờ đi ra khỏi API. Không có khóa thì broker có mật khẩu bị từ chối, không được lưu ở dạng thường. Bản sao lưu mang nó ở dạng niêm phong và khôi phục theo cùng quy tắc như thông tin xác thực thiết bị ([Sao lưu và khôi phục](/vi/iot/backup/)). Broker có mật khẩu không mở được sẽ được liệt kê, không kết nối, và nói rõ vì sao.
 
 Đổi một broker và bộ lắng nghe cùng mọi thiết bị từ nó kết nối lại với cài đặt mới. Tắt một cái và các thiết bị của nó vẫn còn, đọc xấu và nói rằng broker của chúng không chạy ở đây. Gỡ một broker kéo theo hộp thư đến của nó, và bị từ chối, nêu tên chúng, trong khi các thiết bị mà ai đó đã chấp nhận từ nó vẫn tồn tại.
 
-## Trên một Relay
+## Chạy phát hiện trên Relay
 
-Một Relay cũng khám phá, bằng cùng mã, nhưng nó không có cơ sở dữ liệu để giữ một quyết định và không có màn hình để đưa ra quyết định. Vì vậy nó lấy bất cứ thứ gì nó nghe thấy, đọc và chuyển tiếp qua Sparkplug, và không có gì nó tìm thấy có thể được kích hoạt: các tag của nó chỉ đọc như mọi tag đã phát hiện, các thiết bị của nó không bao giờ được chấp nhận, và relay không có đường ghi nào cả. Hãy nêu tên các broker trong tệp thiết bị của nó; xem [tham chiếu Relay](/vi/relay/reference/#khám-phá-41810). Một thiết bị bạn có thể ra lệnh đến đó bằng đường khác: được chấp nhận và kích hoạt trên một Gateway, trong một tệp mà nó đẩy xuống. Nó quên những gì đã nghe khi dừng, và nghe lại từ broker.
+Relay cũng phát hiện, với cùng mã. Nó không có cơ sở dữ liệu để giữ quyết định và không có màn hình để đưa ra quyết định. Vì vậy nó lấy bất cứ thứ gì nghe được, đọc nó và chuyển tiếp qua Sparkplug. Không gì nó tìm thấy có thể được kích hoạt, vì tag của nó chỉ đọc và thiết bị của nó không bao giờ được chấp nhận. Relay không có đường ghi nào cả. Hãy nêu tên các broker trong tệp thiết bị của nó; xem [Tham chiếu Relay](/vi/relay/reference/#khám-phá-41810). Thiết bị bạn muốn ra lệnh đi theo đường khác. Bạn chấp nhận và kích hoạt nó trên Gateway, trong một tệp mà Gateway đẩy xuống. Nó quên những gì đã nghe khi dừng, và nghe lại từ broker.
 
 ## Khởi động lại và phát lại
 
 Các thiết bị đã chấp nhận chạy từ các hàng thiết bị của chúng. HotLoop không cần một thông điệp retained nào để khởi động lại cùng nhà máy.
 
-Broker nhúng không giữ gì qua lần khởi động lại, nên mọi cấu hình đều "thiếu" sau đó. **Một cấu hình thiếu không phải là rút lại**: chỉ cấu hình rỗng tường minh mới là rút lại. Bất cứ thứ gì khác sẽ rút lại toàn bộ nhà máy mỗi khi thiết bị khởi động lại. Cho đến khi một thiết bị gửi trạng thái tiếp theo, các thực thể của nó đọc là không rõ, không bao giờ là giá trị từ trước lần khởi động lại được ngụy trang như hiện tại.
+Broker nhúng không giữ gì qua lần khởi động lại, nên sau đó mọi cấu hình đều "thiếu". **Cấu hình thiếu không phải là rút**: chỉ cấu hình rỗng một cách tường minh mới là rút. Bất cứ điều gì khác sẽ rút cả nhà máy mỗi lần hộp khởi động lại. Cho đến khi thiết bị gửi trạng thái tiếp theo, các thực thể của nó đọc là không rõ. Chúng không bao giờ hiện giá trị từ trước lần khởi động lại như thể còn hiện hành.
 
-Một broker phát lại hàng trăm cấu hình retained cùng lúc là một lô: hai giây yên lặng, một lượt, một lần tải lại. Phát lại những gì đã có trong hồ sơ không thay đổi gì và không tải lại gì.
+Broker phát lại hàng trăm cấu hình retained cùng lúc là một lô. HotLoop chờ hai giây yên tĩnh, rồi làm một lượt và một lần nạp lại. Phát lại những gì đã có trong bản ghi không thay đổi và không nạp lại gì.
 
 ## Sao lưu
 
-`mqtt_devices` (ai đã chấp nhận và bỏ qua gì), `mqtt_configs` (mọi cấu hình đúng như khi đến, từng byte) và `mqtt_discovered` (từng thành phần, đã chuẩn hóa) có trong mọi bản sao lưu. Các quyết định là phần mà không thiết bị nào có thể thông báo lại.
+Mỗi bản sao lưu chứa ba bảng:
+
+- `mqtt_devices` ghi lại ai đã chấp nhận và bỏ qua cái gì.
+- `mqtt_configs` giữ mọi cấu hình đúng như khi nó đến, từng byte.
+- `mqtt_discovered` giữ từng thành phần, đã được chuẩn hóa.
+
+Các quyết định là phần mà không thiết bị nào có thể thông báo lại.
 
 ## API
 
@@ -358,4 +384,4 @@ Dưới `/api/discovery`. Xem [API HTTP](/vi/iot/api/#khám-phá-mqtt).
 
 ## Tìm thấy trên mạng
 
-Cùng màn hình đó liệt kê các thiết bị mà HotLoop nghe thấy trên mạng nhà máy qua mDNS, SSDP và DHCP, được quyết định theo cùng cách. Xem [Khám phá mạng](/vi/iot/network-discovery/).
+Cùng màn hình đó liệt kê các thiết bị HotLoop nghe được trên mạng nhà máy qua mDNS, SSDP và DHCP. Bạn quyết định về chúng theo cùng cách. Xem [Khám phá mạng](/vi/iot/network-discovery/).
