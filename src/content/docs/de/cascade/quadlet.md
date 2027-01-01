@@ -22,7 +22,7 @@ sudo systemctl start hotloop-cascade
 
 `postgres/`. Die Datenbank, der Server und, wenn Sie wollen, weitere Worker. Postgres ist die Warteschlange, also holen sich die Worker ihre Arbeit aus derselben Quelle. Die Datenbank liegt in einem eigenen Netzwerk und veröffentlicht keinen Port.
 
-Zuerst drei Geheimnisse, die Sie einmal anlegen. Die Befehle stehen ganz oben in `postgres/hotloop-cascade.container`. Der Schlüssel ist am wichtigsten: Geht er verloren, sind alle gespeicherten Zugangsdaten unlesbar. Bewahren Sie eine Kopie an einem Ort auf, der nicht dieser Rechner ist.
+Zuerst drei Secrets, die nur einmal angelegt werden. Die Befehle stehen oben in `postgres/hotloop-cascade.container`. Der Schlüssel ist am wichtigsten, denn sein Verlust macht jede gespeicherte Zugangsdaten unlesbar. Bewahren Sie eine Kopie an einem Ort auf, der nicht dieser Rechner ist.
 
 ```sh
 cd postgres
@@ -37,7 +37,7 @@ Weitere Worker: `hotloop-cascade-worker.container`. Worker teilen sich das Daten
 
 ## Einstellungen
 
-`/etc/hotloop-cascade/cascade.env`, ein `NAME=value` pro Zeile, und die Datei muss existieren, auch wenn sie leer ist (die `install`-Zeile legt sie an). Die, die Sie am ehesten brauchen:
+`/etc/hotloop-cascade/cascade.env`, ein `NAME=value` pro Zeile. Sie muss existieren, auch wenn sie leer ist, und die `install`-Zeile legt sie an. Die, die Sie wollen werden:
 
 | Einstellung | Was sie bewirkt |
 |---|---|
@@ -45,7 +45,7 @@ Weitere Worker: `hotloop-cascade-worker.container`. Worker teilen sich das Daten
 | `HOTLOOP_CASCADE_METRICS_TOKEN` | Verlangt `Authorization: Bearer` auf `/metrics`. |
 | `HOTLOOP_CASCADE_FILES_DIR` | Schaltet die Dateischritte in diesem Verzeichnis ein. Binden Sie es auch in den Container ein. |
 
-Die Units setzen nur das Datenverzeichnis, die Ports und den Schlüssel, und ein Wert in einer Unit gilt vor dem in der env-Datei, also lassen Sie diese in Ruhe. Nach einer Änderung: `sudo systemctl restart hotloop-cascade`.
+Die Units setzen nur das Datenverzeichnis, die Ports und den Schlüssel. Ein in einer Unit gesetzter Wert schlägt einen aus der env-Datei, lassen Sie diese also in Ruhe. Nach einer Änderung: `sudo systemctl restart hotloop-cascade`.
 
 ## Prüfen
 
@@ -65,18 +65,18 @@ Die App-Units folgen `:stable` und tragen `AutoUpdate=registry`. Schalten Sie de
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Wenn er auslöst, lädt Podman `:stable`, und hat sich der Digest geändert, startet es die Unit mit dem neuen Image neu. Die Unit gilt erst als gestartet, wenn der Container seinen Health-Check besteht (`Notify=healthy`; der Check ist das Binary, das sein eigenes `/readyz` abfragt, als JSON-Array, weil das Image keine Shell hat). Erreicht das neue Image das nie, setzt Podman das vorherige wieder unter `:stable` und startet es. Die Wartezeit beträgt bis zu 15 Minuten, weil ein neues Image beim Hochfahren die Datenbank migriert.
+Wenn er auslöst, zieht Podman `:stable`, und wenn sich der Digest geändert hat, startet es die Unit mit dem neuen Image neu. Die Unit gilt erst als gestartet, wenn der Container seine Gesundheitsprüfung besteht (`Notify=healthy`). Die Prüfung ist die Binärdatei, die ihr eigenes `/readyz` abfragt, als JSON-Array, weil das Image keine Shell hat. Erreicht das neue Image das nie, stellt Podman das vorherige wieder unter `:stable` und startet es. Die Wartezeit beträgt bis zu 15 Minuten, weil ein neues Image auf dem Weg nach oben die Datenbank migriert.
 
 Um Updates zurückzuhalten, bis Sie es sagen, lassen Sie den Timer aus und führen `sudo podman auto-update` aus, wenn Sie bereit sind. Damit sie nur in einem Zeitfenster stattfinden, installieren Sie `update-window.conf` (die Kopfzeilen erklären, wie).
 
-Zwei Dinge, die ein Rollback nicht rückgängig machen kann. Migrationen gehen nur vorwärts, also sichern Sie vorher, bevor Sie Updates einschalten. Ändert ein Release eine Tabelle so, dass das alte sie nicht mehr lesen kann, steht das in seinen Release Notes. Und die Datenbank: Ihr Image ist auf einen exakten Tag festgelegt und trägt, damit ein Datenbank-Upgrade immer ein Schritt ist, den Sie selbst gehen kein Update-Label. Ein neuer Server, der nicht startet, wird rückgängig gemacht, indem das alte Image zurückkommt. Ein neues Datenbank-Image kann dagegen starten, das Datenverzeichnis ändern und sich erst danach als Fehler erweisen. Innerhalb von PostgreSQL 18 ist das eine Änderung des Tags, nach den Release Notes und einer Sicherung.
+Zwei Dinge, die ein Rollback nicht rückgängig machen kann. Migrationen laufen nur vorwärts, machen Sie also ein Backup, bevor Sie Updates einschalten. Ein Release, das eine Tabelle so ändert, dass das alte sie nicht lesen kann, sagt das in seinen Release Notes. Und die Datenbank: Ihr Image ist auf einen exakten Tag festgelegt und trägt kein Update-Label, ein Datenbank-Upgrade ist also immer ein Schritt, den Sie selbst tun. Ein neues Server-Image, das nicht starten kann, wird rückgängig gemacht, indem das alte Image zurückgesetzt wird. Ein neues Datenbank-Image kann starten, das Datenverzeichnis ändern und sich erst dann als Fehler herausstellen. Innerhalb von PostgreSQL 18 ist das eine Änderung am Tag, nach den Release Notes und einem Backup.
 
-In der PostgreSQL-Variante sind der Server und jeder Worker eigene Units, also macht ein Update, das nicht startet, nur diese eine Unit rückgängig und nicht die daneben.
+In der PostgreSQL-Variante sind der Server und jeder Worker getrennte Units. Ein Update, das nicht starten kann, setzt diese eine Unit zurück und nicht die daneben.
 
 ## Was getestet wurde
 
-Die Units liefen wirklich auf Podman 6.1.3, rootless unter systemd, mit einer lokalen Registry anstelle von ghcr.io und den ausgelieferten Units unverändert bis auf die Host-Ports. Eigenständig und PostgreSQL gleichermaßen: ein erster Start, der auf einen gesunden Container wartet; ein Update auf einen neuen Digest, der gesund zurückkam, mit intakten Daten und, in der PostgreSQL-Variante, mit unberührtem Datenbank-Container; und ein Update auf ein Image, das beim Start beendet, was `podman auto-update` als `rolled back` meldete, mit dem vorherigen Digest wieder gesund und dem früheren Workflow weiter laufend. Als Root-Installation auf Podman 4.9.3 starteten und restarteten die früheren Units unter systemd; und `Notify=healthy` wird von Quadlet 4.9 nicht beachtet, weshalb die Units zusätzlich `--sdnotify=healthy` tragen.
+Die Units wurden wirklich auf Podman 6.1.3 ausgeführt, rootless unter systemd. Eine lokale Registry vertrat ghcr.io, und die ausgelieferten Units wurden bis auf die Host-Ports nicht bearbeitet. Die eigenständige und die PostgreSQL-Variante bestanden jeweils drei Prüfungen. Ein Erststart wartete auf einen gesunden Container. Ein Update auf einen neuen Digest kam gesund zurück, mit intakten Daten und, in der PostgreSQL-Variante, mit unberührtem Datenbank-Container. Ein Update auf ein Image, das beim Start beendet, meldete `podman auto-update` als `rolled back`, mit dem vorherigen Digest wieder gesund im Lauf und dem früheren Workflow weiter laufend. Als Root-Installation auf Podman 4.9.3 starteten und restarteten die früheren Units unter systemd. `Notify=healthy` wird vom Quadlet in 4.9 nicht beachtet, weshalb die Units zusätzlich `--sdnotify=healthy` tragen.
 
-Dann beide Varianten noch einmal als Root-Installation, so wie die Units es vorsehen, auf Podman 5.8.7 unter systemd in einem privilegierten Wegwerf-Container, mit derselben lokalen Registry anstelle von ghcr.io als Mirror und den Units unverändert. Eigenständig: Der Start wartete auf einen gesunden Container, ein beendeter Container kam gesund zurück, ein Update auf ein gutes Image kam gesund auf dem neuen Digest hoch, ein Update auf ein Image, das beim Start beendet, wurde als `rolled back` gemeldet, mit dem guten wieder im Betrieb, und nach jedem Schritt lief ein Workflow. PostgreSQL, mit dem Server und einem zusätzlichen Worker: `systemctl start` auf dem Server wartete, bis erst die Datenbank und dann der Server gesund waren, ein beendeter Server kam zurück, ein Update auf ein gutes Image verschob Server und Worker und ließ den Datenbank-Container in Ruhe, ein Update auf ein Image, das beim Start beendet, kam als `rolled back` zurück, mit beiden wieder auf dem guten Image und der Datenbank unberührt, und ein Workflow lief davor, dazwischen und danach. Eines sollten Sie beim Lesen dieser Ausgabe wissen: Server und Worker teilen sich ein Image, und als der erste zurückgerollt wurde, zeigte der andere stattdessen `true`, mit einem Neustart, und landete trotzdem auf dem guten Image. Welcher zuerst zurückrollt, änderte sich von Lauf zu Lauf.
+Danach liefen beide Varianten noch einmal als Root-Installation, so wie die Units es vorsehen, auf Podman 5.8.7 unter systemd in einem privilegierten Wegwerf-Container. Dieselbe lokale Registry diente als Spiegel von ghcr.io, und die Units wurden nicht bearbeitet. Eigenständig: Der Start wartete auf einen gesunden Container, und ein beendeter Container kam gesund zurück. Ein Update auf ein gutes Image kam gesund auf dem neuen Digest hoch, und ein Update auf ein Image, das beim Start beendet, wurde als `rolled back` gemeldet, mit dem guten wieder im Lauf. Nach jedem lief ein Workflow. PostgreSQL, mit dem Server und einem zusätzlichen Worker: `systemctl start` auf dem Server hielt, bis die Datenbank und dann der Server gesund waren, und ein beendeter Server kam zurück. Ein Update auf ein gutes Image bewegte den Server und den Worker und ließ den Datenbank-Container in Ruhe. Ein Update auf ein Image, das beim Start beendet, kam als `rolled back` zurück, beide wieder auf dem guten Image und die Datenbank weiter unberührt. Ein Workflow lief davor, dazwischen und danach. Beim Lesen dieser Ausgabe ist zu wissen, dass Server und Worker ein Image teilen. Als der erste zurückrollte, zeigte der andere stattdessen `true`, mit einem Neustart, und landete trotzdem auf dem guten Image. Welcher zuerst zurückrollt, änderte sich von Lauf zu Lauf.
 
 Auf Bare Metal ausgeführt (2026-11-17), auf einem echten günstigen ARM-Board und mit einem Quadlet-Auto-Update gegen ghcr.io selbst.
