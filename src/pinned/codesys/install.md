@@ -1,5 +1,5 @@
 ---
-title: "Install HotLoop for CODESYS beside your runtime"
+title: "Install HotLoop for CODESYS beside a runtime"
 description: "Install HotLoop for CODESYS from the EmberCORE App Store or with Helm, and see what the node needs, what it does itself and how to check it."
 sidebar:
   label: "Install"

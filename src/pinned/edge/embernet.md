@@ -1,5 +1,5 @@
 ---
-title: "Deploy HotLoop Edge from the EmberNET App Store"
+title: "Deploy HotLoop Edge from the App Store"
 description: "Find every docs.embernet.ai page on HotLoop Edge, from its App Store listing to the pages that cover deploying it."
 sidebar:
   label: "On the EmberNET docs"

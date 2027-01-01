@@ -1,5 +1,5 @@
 ---
-title: "The profile: one JSON file sets up your screens"
+title: "The profile: one file sets up your screens"
 description: "Give HotLoop for CODESYS one JSON file with a revision, the device and its variables, alarms and one screen, and it builds and keeps your setup."
 sidebar:
   label: "The profile"

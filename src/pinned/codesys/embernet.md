@@ -1,5 +1,5 @@
 ---
-title: "Deploy HotLoop for CODESYS from the EmberNET App Store"
+title: "Deploy HotLoop for CODESYS from the App Store"
 description: "Find every docs.embernet.ai page on HotLoop for CODESYS, from its App Store listing to the pages that cover deploying it."
 sidebar:
   label: "On the EmberNET docs"

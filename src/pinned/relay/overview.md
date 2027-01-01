@@ -1,6 +1,6 @@
 ---
 reviewed: hotloop=4.33.1
-title: "HotLoop Relay: a headless node that backfills outages"
+title: "HotLoop Relay: backfill uplink outages"
 description: "Poll your machines from a small box, forward every reading over Sparkplug B, and queue to disk when the uplink drops, with no database to run."
 sidebar:
   label: "Overview"
