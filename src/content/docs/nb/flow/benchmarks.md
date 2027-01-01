@@ -3,17 +3,17 @@ title: "Ytelsestester"
 description: "Målt oppstartstid, minne, gjennomstrømning og forsinkelse for Flow på en stasjonær og en billig boks, hva tallene ikke er, og hvordan du kjører testen."
 ---
 
-Bare absolutte tall. En sammenstilling side om side flytter seg hver gang boksen endres, og ender opp med å beskrive det andre mer enn dette.
+Hvert tall her er absolutt, fordi en side-ved-side-tabell flytter seg hver gang boksen endres.
 
-Flow svarer på omtrent 15 000 forespørsler i sekundet på en stasjonær og omtrent 13 000 i sekundet på en rimelig ARM-boks, med under 30 MiB minne på den stasjonære og 42 MiB på boksen. Det er hele poenget med en flytmotor som er liten nok for boksen på produksjonsgulvet.
+Flow besvarer omtrent 15,000 forespørsler i sekundet på en stasjonær og omtrent 13,000 i sekundet på et rimelig ARM-kort. Det skjer med under 30 MiB minne på den stasjonære og 42 MiB på kortet, som er hele poenget med en flytmotor som er liten nok for boksen på fabrikkgulvet.
 
 ## Flyten
 
-Fem noder: et HTTP-endepunkt, tre egenskapsendringer, et svar. Det er formen på en liten ekte flyt, som er det en ytelsestest av en flytmotor bør handle om. Lastgeneratoren er lukket sløyfe: hver klient sender neste forespørsel når den forrige kom tilbake, så den måler hva den andre enden kan ta unna og kan ikke produsere den misvisende forsinkelsen en åpen sløyfe melder når målet faller etter.
+Fem noder: et HTTP-endepunkt, tre egenskapsredigeringer, et svar. Det er formen til en liten ekte flyt, som er det en benchmark av en flytmotor bør handle om. Lastgeneratoren er lukket sløyfe. Hver klient sender neste forespørsel når den forrige kom tilbake, så den måler hva den andre enden tåler og gir aldri den misvisende ventetiden en åpen generator rapporterer når målet faller bak.
 
 ## Kjør den selv
 
-`hotloop-flow bench` følger med i binærfilen. `-launch` starter binærfilen, tar tiden til flyten svarer (kaldstart), leser prosessens residente minne to sekunder senere (ledig), og samler deretter prøver gjennom lasten og beholder toppen. `-target` uten `-launch` driver en instans som allerede kjører, en container eller en pod, over HTTP, for gjennomstrømning og forsinkelse.
+`hotloop-flow bench` følger med i binærfilen. `-launch` starter binærfilen og måler hvor lang tid det tar før flyten svarer (kaldstart). Den leser prosessens resident minne to sekunder senere (hvile), og sampler det så gjennom lasten og beholder toppen. `-target` uten `-launch` driver en instans som allerede kjører, en container eller en pod, over HTTP, og måler gjennomstrømning og ventetid.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -36,7 +36,7 @@ Målt på en x86-stasjonær (24 CPU-er), med den native statiske binærfilen, tr
 
 ## Resultater på en rimelig ARM64-boks
 
-Målt på én rimelig ARM-boks med 8 GB, med klokken begrenset til 2.0 GHz, som en pod på k3s, uten noe annet på noden. Samme flyt, tre kjøringer, hver i en fersk pod.
+Målt på ett rimelig ARM-kort med 8 GB, klokka begrenset til 2.0 GHz, som en pod på k3s alene på noden. Den samme flyten, tre kjøringer, hver i en fersk pod.
 
 | <span class="sr-only">Detaljer</span> | Kjøring 1 | Kjøring 2 | Kjøring 3 |
 |---|---|---|---|
@@ -46,18 +46,18 @@ Målt på én rimelig ARM-boks med 8 GB, med klokken begrenset til 2.0 GHz, som 
 | HTTP-forsinkelse p50 / p95 / p99 | 0.48 / 1.45 / 2.78 ms | 0.48 / 1.42 / 2.72 ms | 0.48 / 1.44 / 2.74 ms |
 | Motor, per melding | 8.15 µs | 7.74 µs | 7.89 µs |
 
-Holdt i 600 sekunder legger samme kommando på samme kort seg på 11.4k req/s med p50 på 0.58 ms og p99 på 3.00 ms. Kortet går med en enkel kjøleribbe uten aktiv kjøling og strupes under så mye last, så det er det ærlige tallet for en boks som holder seg belastet.
+Holdt på full last i 600 sekunder stabiliserer den samme kommandoen på samme kort seg på 11.4k req/s med p50 på 0.58 ms og p99 på 3.00 ms. Kortet går med en bar kjøleribbe uten aktiv kjøling og strupes under så mye last, så det er tallet å planlegge etter for en boks som forblir belastet.
 
-### Hva disse tallene ikke er
+### Hva disse tallene måler
 
-**HTTP-gjennomstrømningen inkluderer HTTP-stakken.** Med vilje: det er det en klient av flyten din opplever. Det er ikke en måling av planleggeren. Motorradene er det, uten noen I/O i veien.
+**HTTP-gjennomstrømningen inkluderer HTTP-stakken.** Det er det en klient av flyten din opplever, og motorradene måler planleggeren uten noen I/O i veien.
 
-**Én flytform, én nyttelaststørrelse, én samtidighet.** En flyt som gjør ekte I/O, en MQTT-publisering eller en databaseskriving, domineres av I/O-en. Disse tallene er kjøretidens eget overhead, ikke et løfte om alle arbeidsmengder.
+**Én flytform, én nyttelaststørrelse, én samtidighet.** En flyt med ekte I/O, en MQTT-publisering eller en databaseskriving, domineres av I/O-en. Disse tallene er kjøretidens egen overhead på én arbeidsbelastning.
 
-**Halen beveger seg mer enn medianen.** Under metning står alt i kø, og køen eier p99. Medianen er der kostnaden ved å håndtere en forespørsel vises.
+**Halen beveger seg mer enn medianen.** Under metning står alt i kø og køen eier p99, mens medianen er der kostnaden ved å håndtere en forespørsel viser seg.
 
-**Dette er testflyten, ikke varige koblinger.** Ingenting her måler lagringen bak en varig kobling eller skriving til SD-kort.
+**Dette er benchmark-flyten.** Lageret bak en varig ledning og skriving til SD-kort måles på siden om varig tilstand.
 
 ## Minne
 
-RSS er prosessens eget residente minne, lest fra `/proc`. Det er ikke det `podman stats` melder, som viser hva kjernen belaster containeren med og kan vise mye lavere enn det prosessen faktisk holder på.
+RSS er prosessens eget resident minne, lest fra `/proc`. `podman stats` rapporterer det kjernen belaster containeren med, som kan være mye lavere enn det prosessen faktisk holder.

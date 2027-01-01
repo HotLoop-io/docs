@@ -3,17 +3,17 @@ title: "Pruebas de rendimiento"
 description: "Arranque, memoria, rendimiento y latencia medidos de Flow en un escritorio y en una caja económica, lo que esas cifras no son y cómo repetir la prueba."
 ---
 
-Solo cifras absolutas. Una tabla comparativa se mueve cada vez que cambia el equipo y acaba describiendo más lo otro que esto.
+Cada cifra de aquí es absoluta, porque una tabla comparativa cambia cada vez que cambia la caja.
 
-Flow responde unas 15 000 solicitudes por segundo en un equipo de escritorio y unas 13 000 por segundo en una placa ARM económica, con menos de 30 MiB de memoria en el escritorio y 42 MiB en la placa. Ese es todo el sentido de un motor de flujos lo bastante pequeño para la caja que está en la planta.
+Flow responde a unas 15,000 peticiones por segundo en un equipo de escritorio y a unas 13,000 por segundo en una placa ARM económica. Lo hace con menos de 30 MiB de memoria en el escritorio y 42 MiB en la placa, que es justo el sentido de un motor de flujos lo bastante pequeño para la caja de la planta.
 
 ## El flujo
 
-Cinco nodos: un endpoint HTTP, tres ediciones de propiedades y una respuesta. Es la forma de un flujo real pequeño, que es de lo que debe tratar una prueba de rendimiento de un motor de flujos. El generador de carga es de bucle cerrado: cada cliente envía la siguiente solicitud cuando vuelve la anterior, así que mide lo que el otro extremo puede absorber y no puede producir la latencia engañosa que informa un generador de bucle abierto cuando el destino se queda atrás.
+Cinco nodos: un endpoint HTTP, tres ediciones de propiedades y una respuesta. Es la forma de un flujo real pequeño, que es de lo que debe tratar un benchmark de un motor de flujos. El generador de carga es de bucle cerrado. Cada cliente envía la siguiente petición cuando vuelve la anterior, así que mide lo que el otro extremo puede absorber y nunca produce la latencia engañosa que informa un generador de bucle abierto cuando el destino se queda atrás.
 
 ## Pruébelo usted mismo
 
-`hotloop-flow bench` viene en el binario. `-launch` inicia el binario, mide cuánto tarda en responder el flujo (arranque en frío), lee la memoria residente del proceso dos segundos después (en reposo) y luego la muestrea durante la carga y conserva el pico. `-target` sin `-launch` maneja una instancia que ya está en ejecución, un contenedor o un pod, por HTTP, para medir rendimiento y latencia.
+`hotloop-flow bench` viene en el binario. `-launch` arranca el binario y mide cuánto tarda el flujo en responder (arranque en frío). Lee la memoria residente del proceso dos segundos después (reposo), luego la muestrea durante la carga y guarda el pico. `-target` sin `-launch` maneja por HTTP una instancia que ya está en marcha, un contenedor o un pod, y mide el rendimiento y la latencia.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -36,7 +36,7 @@ Medido en un equipo de escritorio x86 (24 CPU), con el binario estático nativo,
 
 ## Resultados en una placa ARM64 de bajo costo
 
-Medido en una placa ARM económica de 8 GB, con el reloj limitado a 2.0 GHz, como un pod en k3s, sin nada más en el nodo. El mismo flujo, tres ejecuciones, cada una en un pod nuevo.
+Medido en una placa ARM económica con 8 GB, con el reloj limitado a 2.0 GHz, como pod en k3s, sola en el nodo. El mismo flujo, tres ejecuciones, cada una en un pod nuevo.
 
 | <span class="sr-only">Detalles</span> | Ejecución 1 | Ejecución 2 | Ejecución 3 |
 |---|---|---|---|
@@ -46,18 +46,18 @@ Medido en una placa ARM económica de 8 GB, con el reloj limitado a 2.0 GHz, com
 | Latencia HTTP p50 / p95 / p99 | 0.48 / 1.45 / 2.78 ms | 0.48 / 1.42 / 2.72 ms | 0.48 / 1.44 / 2.74 ms |
 | Motor, por mensaje | 8.15 µs | 7.74 µs | 7.89 µs |
 
-Mantenido durante 600 segundos, el mismo comando en la misma placa se estabiliza en 11.4k req/s con p50 de 0.58 ms y p99 de 3.00 ms. La placa funciona con un disipador pasivo sin ventilador y se limita con tanta carga, así que esa es la cifra honesta para un equipo que se mantiene cargado.
+Mantenida a plena carga durante 600 segundos, el mismo comando en la misma placa se estabiliza en 11.4k req/s con p50 de 0.58 ms y p99 de 3.00 ms. La placa funciona con un disipador desnudo sin refrigeración activa y reduce la frecuencia bajo tanta carga, así que esa es la cifra para planificar una caja que se mantiene cargada.
 
-### Lo que estas cifras no son
+### Qué miden estas cifras
 
-**El rendimiento HTTP incluye la pila HTTP.** A propósito: es lo que percibe un cliente de su flujo. No es una medición del planificador. Las filas del motor sí lo son, sin ninguna E/S en el camino.
+**El rendimiento HTTP incluye la pila HTTP.** Es lo que experimenta un cliente de su flujo, y las filas del motor miden el planificador sin ninguna E/S en el camino.
 
-**Una forma de flujo, un tamaño de carga útil, una concurrencia.** Un flujo con E/S real, una publicación MQTT o una escritura en una base de datos, está dominado por esa E/S. Estas cifras son la sobrecarga propia del entorno de ejecución, no una promesa sobre cada carga de trabajo.
+**Una forma de flujo, un tamaño de carga, una concurrencia.** Un flujo con E/S real, una publicación MQTT o una escritura en base de datos, está dominado por la E/S. Estas cifras son la sobrecarga propia del entorno de ejecución en una carga de trabajo.
 
-**La cola se mueve más que la mediana.** En saturación todo hace cola y la cola manda en p99. La mediana es donde se ve el costo de atender una solicitud.
+**La cola se mueve más que la mediana.** Bajo saturación todo hace cola y la cola manda en p99, mientras que la mediana es donde aparece el coste de atender una petición.
 
-**Este es el flujo de prueba, no los cables durables.** Nada aquí mide el almacén detrás de un cable durable ni las escrituras en tarjeta SD.
+**Este es el flujo del benchmark.** El almacén detrás de un cable duradero y las escrituras en tarjeta SD se miden en la página de estado duradero.
 
 ## Memoria
 
-RSS es la memoria residente del propio proceso, leída de `/proc`. No es lo que informa `podman stats`, que muestra lo que el kernel carga al contenedor y puede marcar mucho menos de lo que el proceso realmente retiene.
+RSS es la memoria residente del propio proceso, leída de `/proc`. `podman stats` informa de lo que el kernel carga al contenedor, que puede ser bastante menos de lo que el proceso realmente retiene.

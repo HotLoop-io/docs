@@ -3,17 +3,17 @@ title: "Leistungs-Benchmarks"
 description: "Gemessene Startzeit, Speicher, Durchsatz und Latenz von Flow auf Desktop und günstiger Box, was die Zahlen nicht sind und wie Sie den Test wiederholen."
 ---
 
-Nur absolute Zahlen. Eine Gegenüberstellung verschiebt sich jedes Mal, wenn sich die Box ändert, und beschreibt am Ende mehr das andere Produkt als dieses.
+Jede Zahl hier ist absolut, denn eine Gegenüberstellung verschiebt sich jedes Mal, wenn sich die Box ändert.
 
-Flow beantwortet etwa 15.000 Anfragen pro Sekunde auf einem Desktop und etwa 13.000 pro Sekunde auf einem günstigen ARM-Board, mit unter 30 MiB Speicher auf dem Desktop und 42 MiB auf dem Board. Das ist der ganze Sinn einer Flow-Engine, die klein genug für die Box in der Anlage ist.
+Flow beantwortet etwa 15,000 Anfragen pro Sekunde auf einem Desktop und etwa 13,000 pro Sekunde auf einem günstigen ARM-Board. Das gelingt mit weniger als 30 MiB Speicher auf dem Desktop und 42 MiB auf dem Board, und genau das ist der Sinn einer Flow-Engine, die klein genug für die Box in der Anlage ist.
 
 ## Der Flow
 
-Fünf Knoten: ein HTTP-Endpunkt, drei Eigenschaftsänderungen, eine Antwort. Es ist die Form eines kleinen echten Flows, und darum sollte es bei einem Benchmark einer Flow-Engine gehen. Der Lastgenerator arbeitet im geschlossenen Regelkreis: Jeder Client sendet die nächste Anfrage, wenn die letzte zurückkam, er misst also, was die Gegenseite aufnehmen kann, und kann nicht die irreführende Latenz erzeugen, die ein Generator mit offenem Kreis meldet, wenn das Ziel zurückfällt.
+Fünf Knoten: ein HTTP-Endpunkt, drei Eigenschaftsänderungen, eine Antwort. Das ist die Form eines kleinen echten Flows, und darum sollte es in einem Benchmark einer Flow-Engine gehen. Der Lastgenerator arbeitet im geschlossenen Regelkreis. Jeder Client sendet die nächste Anfrage, wenn die letzte zurück ist, und misst so, was die Gegenseite aufnehmen kann, ohne je die irreführende Latenz zu erzeugen, die ein offener Generator meldet, wenn das Ziel zurückfällt.
 
 ## Selbst ausführen
 
-`hotloop-flow bench` steckt im Binary. `-launch` startet das Binary, misst, wie lange es dauert, bis der Flow antwortet (Kaltstart), liest den residenten Speicher des Prozesses zwei Sekunden später (Leerlauf), tastet ihn dann während der Last ab und behält den Spitzenwert. `-target` ohne `-launch` steuert über HTTP eine bereits laufende Instanz an, einen Container oder einen Pod, für Durchsatz und Latenz.
+`hotloop-flow bench` ist im Binary enthalten. `-launch` startet das Binary und misst, wie lange es dauert, bis der Flow antwortet (Kaltstart). Es liest den residenten Speicher des Prozesses zwei Sekunden später (Leerlauf), tastet ihn dann während der Last ab und behält den Spitzenwert. `-target` ohne `-launch` treibt eine bereits laufende Instanz, einen Container oder einen Pod, über HTTP an und misst Durchsatz und Latenz.
 
 ```bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -36,7 +36,7 @@ Gemessen auf einem x86-Desktop (24 CPUs) mit dem nativen statischen Binary, je d
 
 ## Ergebnisse auf einem günstigen ARM64-Board
 
-Gemessen auf einem günstigen ARM-Board mit 8 GB, Takt auf 2.0 GHz begrenzt, als Pod auf k3s, ohne sonst etwas auf dem Knoten. Derselbe Flow, drei Läufe, jeder in einem frischen Pod.
+Gemessen auf einem günstigen ARM-Board mit 8 GB und auf 2.0 GHz begrenztem Takt, als Pod auf k3s, allein auf dem Knoten. Derselbe Flow, drei Läufe, jeweils in einem frischen Pod.
 
 | <span class="sr-only">Details</span> | Lauf 1 | Lauf 2 | Lauf 3 |
 |---|---|---|---|
@@ -46,18 +46,18 @@ Gemessen auf einem günstigen ARM-Board mit 8 GB, Takt auf 2.0 GHz begrenzt, als
 | HTTP-Latenz p50 / p95 / p99 | 0.48 / 1.45 / 2.78 ms | 0.48 / 1.42 / 2.72 ms | 0.48 / 1.44 / 2.74 ms |
 | Engine, pro Nachricht | 8.15 µs | 7.74 µs | 7.89 µs |
 
-Über 600 Sekunden gehalten, pendelt sich derselbe Befehl auf demselben Board bei 11.4k req/s ein, mit p50 bei 0.58 ms und p99 bei 3.00 ms. Das Board läuft mit einem bloßen Kühlkörper ohne aktive Kühlung und drosselt bei so viel Last, das ist also die ehrliche Zahl für eine Box, die ausgelastet bleibt.
+Bei 600 Sekunden Volllast pendelt sich derselbe Befehl auf demselben Board bei 11.4k req/s ein, mit p50 bei 0.58 ms und p99 bei 3.00 ms. Das Board läuft mit einem blanken Kühlkörper ohne aktive Kühlung und drosselt unter so viel Last, also ist das die Zahl, mit der man für eine dauerhaft ausgelastete Box plant.
 
-### Was diese Zahlen nicht sind
+### Was diese Zahlen messen
 
-**Der HTTP-Durchsatz schließt den HTTP-Stack ein.** Das erlebt ein Client Ihres Flows. Es ist keine Messung des Schedulers. Die Engine-Zeilen sind es, ganz ohne E/A im Pfad.
+**Der HTTP-Durchsatz schließt den HTTP-Stack ein.** Das erlebt ein Client Ihres Flows, und die Engine-Zeilen messen den Scheduler ganz ohne I/O im Pfad.
 
-**Eine Flow-Form, eine Nutzlastgröße, eine Parallelität.** Ein Flow mit echter E/A, einer MQTT-Veröffentlichung oder einem Datenbankschreibvorgang, wird von dieser E/A dominiert. Diese Zahlen sind der Eigenaufwand der Laufzeit, kein Versprechen für jede Last.
+**Eine Flow-Form, eine Payload-Größe, eine Parallelität.** Ein Flow mit echter I/O, einem MQTT-Publish oder einem Datenbankschreibvorgang, wird von der I/O dominiert. Diese Zahlen sind der eigene Overhead der Laufzeit bei einer Last.
 
-**Das Ende der Verteilung bewegt sich stärker als der Median.** Unter Sättigung stauen sich alle Anfragen, und der Stau bestimmt p99. Der Median zeigt, was die Bearbeitung einer Anfrage kostet.
+**Das Ende schwankt stärker als der Median.** Unter Sättigung staut sich alles, und der Stau bestimmt p99, während der Median zeigt, was die Bearbeitung einer Anfrage kostet.
 
-**Das ist der Benchmark-Flow, keine dauerhaften Verbindungen.** Nichts hier misst den Speicher hinter einer dauerhaften Verbindung oder Schreibvorgänge auf SD-Karten.
+**Das ist der Benchmark-Flow.** Der Speicher hinter einer dauerhaften Verbindung und SD-Karten-Schreibvorgänge werden auf der Seite zum dauerhaften Zustand gemessen.
 
 ## Speicher
 
-RSS ist der residente Speicher des Prozesses selbst, aus `/proc` gelesen. Es ist nicht das, was `podman stats` meldet, das zeigt, was der Kernel dem Container anrechnet, und viel weniger anzeigen kann, als der Prozess tatsächlich hält.
+RSS ist der resident gehaltene Speicher des Prozesses selbst, aus `/proc` gelesen. `podman stats` meldet, was der Kernel dem Container anrechnet, und das kann weit unter dem liegen, was der Prozess tatsächlich hält.
