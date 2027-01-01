@@ -1142,3 +1142,37 @@ add('iot/historian-targets',
   { sub: [/^## When a target is down$/m, '## What happens to readings when a target is down'] },
   { sub: [/^## Switching one off, changing one, removing one$/m, '## Switch a target off, change it or remove it'] },
   { sub: [/^## How it's tested$/m, '## What it has been run against'] });
+add('iot/automations',
+  { sub: [/^## Triggers$/m, '## Ten trigger types start a rule'] },
+  { sub: [/^## Conditions$/m, '## Conditions decide whether a rule goes on'] },
+  { sub: [/^## Actions$/m, '## Actions say what the rule does'] },
+  { sub: [/^## Run modes$/m, '## Choose what a rule does when it fires again'] },
+  { sub: [/^## Run history$/m, '## Read what every rule did in its run history'] },
+  { sub: [/^## Webhooks$/m, '## Start a rule from a webhook'] },
+  { sub: [/^## When a rule will not arm$/m, '## Fix a rule that will not arm'] });
+add('iot/notifications',
+  { sub: [/^## The channels$/m, '## Pick the channel that reaches your people'] },
+  { sub: [/^## Setting up ntfy$/m, '## Set up ntfy'] },
+  { sub: [/^## Setting up Gotify$/m, '## Set up Gotify'] },
+  { sub: [/^## Text messages$/m, '## Send text messages'] });
+add('iot/authentication',
+  { sub: [/^## The short version$/m, '## The short version: who can sign in and what they can do'] },
+  { sub: [/^## Getting the first account$/m, '## Create the first account'] },
+  { sub: [/^## Roles$/m, '## Roles decide what each person can do'] },
+  { sub: [/^## Security levels$/m, '## Choose a security level'] },
+  { sub: [/^## Managing users$/m, '## Manage users from the users screen'] });
+add('iot/backup',
+  { sub: [/^## What this is$/m, '## What a backup gives you'] },
+  { sub: [/^## What this is not$/m, '## Where backups stop and your own plan begins'] },
+  { sub: [/^## On-demand backups$/m, '## Take a backup on demand'] },
+  { sub: [/^## Scheduling and retention$/m, '## Schedule backups and set how long to keep them'] },
+  { sub: [/^## A snapshot before an update$/m, '## Take a snapshot before an update'] },
+  { sub: [/^## Switching it off and on$/m, '## Turn backups off and on'] });
+add('iot/dashboards',
+  { sub: [/^## Building$/m, '## Build a screen'] },
+  { sub: [/^## Layout$/m, '## Lay out the cards'] },
+  { sub: [/^## Permissions$/m, '## Set who can open and change screens'] });
+add('iot/entities',
+  { sub: [/^## Entity IDs$/m, '## Entity ids never change'] },
+  { sub: [/^## State$/m, "## Read an entity's state"] },
+  { sub: [/^## Services$/m, '## Call services to change an entity'] });

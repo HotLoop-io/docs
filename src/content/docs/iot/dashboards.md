@@ -459,7 +459,7 @@ account. Give a shared panel no such login.
 This is what Glass panel mode is: a Glass screen with `screens` set, on a machine that
 opens that address, with the people at it signing in by PIN or badge.
 
-## Building
+## Build a screen
 
 Whoever holds `dashboards.write` (admins) sees **Edit** on a Glass screen and
 **New Glass screen** in the bar. While editing:
@@ -481,7 +481,7 @@ save means somebody saved first: the page offers to load theirs.
 is a customer's data and moves between installs without anyone rebuilding it.
 See [Screen files](/iot/screen-file/).
 
-## Layout
+## Lay out the cards
 
 | Width | Columns | A card of `w` takes |
 |---|---|---|
@@ -568,7 +568,7 @@ kept, a write to a tag and an Acknowledge are both refused, the alarm is still
 unacknowledged and the write audit empty after the connection comes back, and
 signing out empties what was kept. Run on bare metal (2026-11-17), including installing on a real phone, Safari on an iPhone, and a real plant's Wi-Fi dropping out.
 
-## Permissions
+## Set who can open and change screens
 
 | Permission | Viewer | Operator | Admin |
 |---|---|---|---|
