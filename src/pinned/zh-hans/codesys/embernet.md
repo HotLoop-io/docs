@@ -5,7 +5,7 @@ sidebar:
   label: "在 EmberNET 文档中"
 ---
 
-您可以直接从 EmberNET App Store 把画面放到 CODESYS 运行时旁边。HotLoop for CODESYS 是运行在运行时旁边的 HotLoop，EmberNET 文档说明 EmberNET 如何打包和部署它。
+从 EmberNET App Store 安装 HotLoop for CODESYS，它就运行在您的运行时旁边。EmberNET 文档说明了安装方法。
 
 在 EmberNET 文档中查找 HotLoop for CODESYS：
 

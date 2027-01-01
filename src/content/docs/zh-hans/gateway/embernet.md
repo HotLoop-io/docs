@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-您可以从 EmberNET App Store 部署完整的历史库、报警服务器、自动化引擎和 MCP 接口。HotLoop Gateway 就是这款产品。EmberNET 文档说明 EmberNET 如何打包和部署它。
+从 EmberNET App Store 一次安装，就能得到带历史库、报警和 MCP 的 HotLoop Gateway。它在那里如何运行，EmberNET 文档有说明。
 
 在 EmberNET 文档中查找 HotLoop Gateway：
 

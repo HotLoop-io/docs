@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Μπορείτε να βάλετε οθόνες δίπλα σε ένα runtime CODESYS κατευθείαν από το App Store του EmberNET. Το HotLoop for CODESYS είναι το HotLoop που τρέχει δίπλα στο runtime, και η τεκμηρίωση του EmberNET καλύπτει πώς το EmberNET το πακετάρει και το αναπτύσσει.
+Εγκαταστήστε το HotLoop for CODESYS από το App Store του EmberNET και τρέχει δίπλα στο runtime σας. Η τεκμηρίωση του EmberNET καλύπτει την εγκατάσταση.
 
 Βρείτε το HotLoop for CODESYS στην τεκμηρίωση του EmberNET:
 

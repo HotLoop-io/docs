@@ -5,7 +5,7 @@ sidebar:
   label: "EmberNET दस्तावेज़ों में"
 ---
 
-आप EmberNET App Store से पूरा हिस्टोरियन, अलार्म सर्वर, ऑटोमेशन इंजन और MCP सतह तैनात कर सकते हैं। HotLoop Gateway वही प्रोडक्ट है। EmberNET के दस्तावेज़ बताते हैं कि EmberNET इसे कैसे पैकेज और तैनात करता है।
+EmberNET App Store से हिस्टोरियन, अलार्म और MCP वाला HotLoop Gateway एक ही इंस्टॉल में पाएँ। वह वहाँ कैसे चलता है, यह EmberNET के दस्तावेज़ों में है।
 
 EmberNET दस्तावेज़ों में HotLoop Gateway खोजें:
 

@@ -5,7 +5,7 @@ sidebar:
   label: "Trong tài liệu EmberNET"
 ---
 
-Bạn có thể triển khai đầy đủ historian, máy chủ báo động, bộ máy tự động hóa và bề mặt MCP từ App Store của EmberNET. HotLoop Gateway là sản phẩm đó. Tài liệu EmberNET nói về cách EmberNET đóng gói và triển khai nó.
+Nhận HotLoop Gateway, cùng historian, báo động và MCP, từ App Store của EmberNET chỉ với một lần cài. Tài liệu EmberNET nói nó chạy ở đó thế nào.
 
 Tìm HotLoop Gateway trong tài liệu EmberNET:
 

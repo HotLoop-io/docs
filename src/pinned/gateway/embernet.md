@@ -5,7 +5,7 @@ sidebar:
   label: "On the EmberNET docs"
 ---
 
-You can deploy the full historian, alarm server, automation engine and MCP surface from the EmberNET App Store. HotLoop Gateway is that product. The EmberNET docs cover how EmberNET packages and deploys it.
+Get HotLoop Gateway, with its historian, alarms and MCP, from the EmberNET App Store in one install. The EmberNET docs cover how it runs there.
 
 Find HotLoop Gateway on the EmberNET docs:
 

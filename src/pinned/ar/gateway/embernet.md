@@ -5,7 +5,7 @@ sidebar:
   label: "في وثائق EmberNET"
 ---
 
-يمكنك نشر المؤرشف الكامل وخادم الإنذارات ومحرك الأتمتة وواجهة MCP من متجر تطبيقات EmberNET. HotLoop Gateway هو ذلك المنتج. تغطي وثائق EmberNET كيف تحزمه EmberNET وتنشره.
+احصل على HotLoop Gateway، مع المؤرشف والإنذارات وMCP، من متجر تطبيقات EmberNET بتثبيت واحد. تغطي وثائق EmberNET كيف يعمل هناك.
 
 اعثر على HotLoop Gateway في وثائق EmberNET:
 

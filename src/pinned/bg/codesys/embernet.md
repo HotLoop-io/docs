@@ -5,7 +5,7 @@ sidebar:
   label: "В документацията на EmberNET"
 ---
 
-Можете да поставите екрани до CODESYS runtime направо от App Store на EmberNET. HotLoop for CODESYS е HotLoop, който работи до runtime, а документацията на EmberNET описва как EmberNET го пакетира и разполага.
+Инсталирайте HotLoop for CODESYS от App Store на EmberNET и той работи до вашия runtime. Документацията на EmberNET описва инсталацията.
 
 Намерете HotLoop for CODESYS в документацията на EmberNET:
 

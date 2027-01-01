@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Du kan rulle ut hele historianen, alarmserveren, automasjonsmotoren og MCP-flaten fra EmberNET App Store. HotLoop Gateway er det produktet. EmberNET-dokumentasjonen dekker hvordan EmberNET pakker og ruller det ut.
+Få HotLoop Gateway, med historian, alarmer og MCP, fra EmberNET App Store i én installasjon. EmberNET-dokumentasjonen dekker hvordan det kjører der.
 
 Finn HotLoop Gateway i EmberNET-dokumentasjonen:
 

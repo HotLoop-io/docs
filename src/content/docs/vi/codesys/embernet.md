@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Bạn có thể đặt màn hình cạnh một runtime CODESYS ngay từ App Store của EmberNET. HotLoop for CODESYS là HotLoop chạy cạnh runtime, và tài liệu EmberNET nói về cách EmberNET đóng gói và triển khai nó.
+Cài HotLoop for CODESYS từ App Store của EmberNET và nó chạy cạnh runtime của bạn. Tài liệu EmberNET nói về cách cài đặt.
 
 Tìm HotLoop for CODESYS trong tài liệu EmberNET:
 

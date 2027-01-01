@@ -5,7 +5,7 @@ sidebar:
   label: "EmberNET ドキュメントで"
 ---
 
-EmberNETのApp Storeから、完全なヒストリアン、アラームサーバー、オートメーションエンジン、MCPの窓口を展開できます。HotLoop Gatewayがその製品です。EmberNETのドキュメントでは、EmberNETがこれをどうパッケージ化して展開するかを説明しています。
+EmberNETのApp Storeから、ヒストリアン、アラーム、MCPを備えたHotLoop Gatewayを1回の導入で入手できます。そこでの動作はEmberNETのドキュメントにあります。
 
 EmberNETのドキュメントでHotLoop Gatewayを探す:
 

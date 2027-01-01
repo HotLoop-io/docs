@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Du kan sette skjermer ved siden av en CODESYS-runtime rett fra EmberNET App Store. HotLoop for CODESYS er HotLoop som kjører ved siden av runtime, og EmberNET-dokumentasjonen dekker hvordan EmberNET pakker og ruller det ut.
+Installer HotLoop for CODESYS fra EmberNET App Store, så kjører det ved siden av runtimen din. EmberNET-dokumentasjonen dekker installasjonen.
 
 Finn HotLoop for CODESYS i EmberNET-dokumentasjonen:
 

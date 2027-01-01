@@ -5,7 +5,7 @@ sidebar:
   label: "On the EmberNET docs"
 ---
 
-You can put screens beside a CODESYS runtime straight from the EmberNET App Store. HotLoop for CODESYS is HotLoop running beside the runtime, and the EmberNET docs cover how EmberNET packages and deploys it.
+Install HotLoop for CODESYS from the EmberNET App Store and it runs next to your runtime. The EmberNET docs cover the install.
 
 Find HotLoop for CODESYS on the EmberNET docs:
 

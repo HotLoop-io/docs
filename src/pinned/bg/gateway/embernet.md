@@ -5,7 +5,7 @@ sidebar:
   label: "В документацията на EmberNET"
 ---
 
-Можете да разположите пълния историк, сървъра за аларми, машината за автоматизация и MCP повърхността от App Store на EmberNET. HotLoop Gateway е този продукт. Документацията на EmberNET описва как EmberNET го пакетира и разполага.
+Вземете HotLoop Gateway с неговия историк, аларми и MCP от App Store на EmberNET с една инсталация. Документацията на EmberNET описва как работи там.
 
 Намерете HotLoop Gateway в документацията на EmberNET:
 

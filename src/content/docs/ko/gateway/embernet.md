@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-EmberNET App Store에서 전체 히스토리안, 알람 서버, 자동화 엔진, MCP 인터페이스를 배포할 수 있습니다. HotLoop Gateway가 그 제품입니다. EmberNET 문서는 EmberNET이 이를 어떻게 패키징하고 배포하는지 다룹니다.
+EmberNET App Store에서 히스토리안, 알람, MCP가 포함된 HotLoop Gateway를 한 번의 설치로 받으세요. 그곳에서 어떻게 동작하는지는 EmberNET 문서에 있습니다.
 
 EmberNET 문서에서 HotLoop Gateway 찾기:
 

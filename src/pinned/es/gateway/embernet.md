@@ -5,7 +5,7 @@ sidebar:
   label: "En la documentación de EmberNET"
 ---
 
-Puede desplegar el historiador completo, el servidor de alarmas, el motor de automatización y la superficie MCP desde el App Store de EmberNET. HotLoop Gateway es ese producto. La documentación de EmberNET explica cómo EmberNET lo empaqueta y lo despliega.
+Obtenga HotLoop Gateway, con su historiador, alarmas y MCP, desde el App Store de EmberNET en una sola instalación. La documentación de EmberNET explica cómo funciona allí.
 
 Encuentre HotLoop Gateway en la documentación de EmberNET:
 
