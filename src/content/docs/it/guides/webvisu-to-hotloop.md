@@ -5,36 +5,36 @@ sidebar:
   label: "Da WebVisu a HotLoop"
 ---
 
-I vostri operatori hanno già una schermata CODESYS. Ecco come convertire CODESYS WebVisu in HTML5: la schermata gira in HotLoop, in qualsiasi browser e fuori dal runtime, sulle stesse variabili del PLC.
+I vostri operatori hanno già una schermata CODESYS. Convertite CODESYS WebVisu in HTML5 e fate girare la schermata in HotLoop, fuori dal runtime, sulle stesse variabili del PLC. Si apre in qualsiasi browser.
 
-## Prima di iniziare
+## Prima di iniziare: lasciate che HotLoop legga il PLC
 
-HotLoop deve leggere il PLC. [HotLoop for CODESYS](/it/codesys/overview/) lo fa tramite il server OPC UA del runtime stesso, senza installare nulla in CODESYS. Il PLC pubblica le variabili con una Symbol Configuration nell'IDE, e la schermata le legge con i nomi che il programmatore ha dato loro.
+[HotLoop for CODESYS](/it/codesys/overview/) legge il PLC attraverso il server OPC UA del runtime stesso, senza installare nulla in CODESYS. Il PLC pubblica le variabili con una Symbol Configuration nell'IDE. La schermata le legge con i nomi dati dal programmatore.
 
 ## 1. Esportare dall'IDE
 
-Selezionate la visualizzazione nell'albero del progetto e usate **Progetto, Esporta**, che scrive un file `.export`. Non usate **Esporta PLCopenXML**, che non contiene alcuna visualizzazione, e HotLoop lo dice se lo scegliete. Un file `.TcVIS` di TwinCAT passa dallo stesso convertitore.
+Selezionate la visualizzazione nell'albero del progetto e usate **Project, Export**, che scrive un file `.export`. **Export PLCopenXML** non contiene alcuna visualizzazione, e HotLoop ve lo dice se scegliete quello. Un file `.TcVIS` di TwinCAT passa dallo stesso convertitore.
 
-## 2. Leggere il file
+## 2. Leggete il file e vedete cosa arriva prima di salvare qualsiasi cosa
 
 Nella schermata Glass scegliete **Importa**, selezionate il file `.export` e premete **Leggi il file**. Prima che qualcosa venga salvato, vi dice:
 
 - la visualizzazione trovata, e quale scegliere se il file ne contiene più di una,
-- ogni tag che la schermata legge e che questa installazione non ha,
-- **da controllare**: ogni elemento che non ha potuto mettere sulla schermata, con il motivo.
+- ogni tag che la schermata legge e di cui questa installazione ha ancora bisogno,
+- **Da controllare**: ogni elemento che ha lasciato fuori dalla schermata, con il motivo.
 
-## 3. Associare le variabili
+## 3. Associate le variabili del PLC ai vostri tag in un colpo solo
 
-Le variabili arrivano come `plc/<GVL>.<variable>`. Associate il dispositivo `plc` al dispositivo HotLoop su cui si trova il PLC e tutti i tag si spostano insieme, oppure associateli uno per uno.
+Associate il dispositivo `plc` al dispositivo HotLoop su cui si trova il PLC e tutti i tag si spostano con lui. Potete anche associarli uno per uno. Le variabili arrivano come `plc/<GVL>.<variable>`.
 
-## 4. Importare
+## 4. Importate quando non c'è più nulla di bloccante
 
-Non viene salvato nulla finché nulla è di intralcio. Un pulsante o un setpoint su un tag non marcato come scrivibile viene rifiutato, come in una build, così la schermata non ha mai un controllo che il punto di scrittura rifiuterebbe.
+Non viene salvato nulla finché qualcosa è di ostacolo. Un pulsante o un setpoint su un tag non contrassegnato come scrivibile viene rifiutato, come in una compilazione. La schermata non ha mai un controllo che il write gate rifiuterebbe.
 
-## Che cosa ottenete
+## Cosa ottenete: l'intera schermata, al suo posto al pixel
 
-Passano indicatori, etichette, spie, interruttori, pulsanti, strumenti e le tubazioni e i serbatoi dietro di essi, ogni elemento al suo posto al pixel e la schermata disegnata come un'unica immagine scalata, così mantiene la forma su un pannello a parete come su un telefono. Le variabili Invisible e Toggle color diventano regole sui simboli. [Importazione schermate CODESYS](/it/iot/codesys-screen-import/) ha la tabella completa e l'elenco di ciò che non passa, detto in una riga ciascuno all'importazione e mai scartato in silenzio.
+Arrivano indicatori, etichette, spie, interruttori, pulsanti, strumenti, e le tubazioni e i serbatoi che stanno dietro. Ogni elemento resta al suo posto al pixel, e la schermata è disegnata come un'unica immagine scalata. Mantiene la sua forma su un pannello a parete e su un telefono. Le variabili di visibilità e di cambio colore diventano regole sui simboli. [L'importazione delle schermate CODESYS](/it/iot/codesys-screen-import/) ha la tabella completa e l'elenco di ciò che non arriva. L'importazione lo dice in una riga per ciascuno e non ne scarta mai uno in silenzio.
 
-## Poi
+## Poi aprite la schermata e fatela vostra
 
-Aprite la schermata, controllate gli indicatori sull'impianto e mettete le schede di setpoint e di pulsante dove i vostri operatori se le aspettano. Da qui una schermata importata e una costruita a mano sono uguali: si esporta come [file di schermata](/it/iot/screen-file/), tiene le versioni a ogni salvataggio e va a un'altra installazione allo stesso modo.
+Aprite la schermata. Confrontate gli indicatori con l'impianto, poi mettete le schede di setpoint e di pulsante dove i vostri operatori se le aspettano. Da qui in poi una schermata importata e una costruita a mano sono la stessa cosa. Ciascuna si esporta come [file di schermata](/it/iot/screen-file/) e tiene una versione a ogni salvataggio. Ciascuna passa a un'altra installazione allo stesso modo.

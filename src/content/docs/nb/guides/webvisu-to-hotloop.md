@@ -5,36 +5,36 @@ sidebar:
   label: "WebVisu til HotLoop"
 ---
 
-Operatørene dine har allerede en CODESYS-skjerm. Slik konverterer du CODESYS WebVisu til HTML5: du kjører skjermen i HotLoop, i hvilken som helst nettleser og utenfor runtimen, på de samme PLS-variablene.
+Operatørene dine har allerede en CODESYS-skjerm. Konverter CODESYS WebVisu til HTML5 og kjør skjermen i HotLoop, utenfor runtimen, på de samme PLS-variablene. Den åpnes i alle nettlesere.
 
-## Før du begynner
+## Før du begynner: la HotLoop lese PLS-en
 
-HotLoop må lese PLS-en. [HotLoop for CODESYS](/nb/codesys/overview/) gjør det gjennom runtimens egen OPC UA-server, uten at noe installeres i CODESYS. PLS-en publiserer variablene med en Symbol Configuration i IDE-en, og skjermen leser dem med navnene programmereren ga dem.
+[HotLoop for CODESYS](/nb/codesys/overview/) leser PLS-en gjennom runtimens egen OPC UA-server, uten at noe installeres i CODESYS. PLS-en publiserer variablene med en Symbol Configuration i IDE-en. Skjermen leser dem med navnene programmereren ga dem.
 
 ## 1. Eksporter fra IDE-en
 
-Velg visualiseringen i prosjekttreet og bruk **Prosjekt, Eksporter**, som skriver en `.export`-fil. Ikke bruk **Eksporter PLCopenXML**, som ikke har noen visualisering i seg, og HotLoop sier fra hvis du velger den. En TwinCAT `.TcVIS`-fil går gjennom den samme konverteren.
+Velg visualiseringen i prosjekttreet og bruk **Project, Export**, som skriver en `.export`-fil. **Export PLCopenXML** inneholder ingen visualisering, og HotLoop sier fra hvis du velger den. En TwinCAT-fil `.TcVIS` går gjennom den samme konverteren.
 
-## 2. Les filen
+## 2. Les filen og se hva som kommer inn før noe lagres
 
 På Glass-skjermen velger du **Importer**, velger `.export`-filen og trykker **Les filen**. Før noe lagres, forteller den deg:
 
 - visualiseringen den fant, og spør hvilken hvis filen har flere,
-- hver tag skjermen leser som denne installasjonen ikke har,
-- **verdt å se på**: hvert element den ikke kunne legge på skjermen, med årsaken.
+- hver tag skjermen leser som denne installasjonen fortsatt trenger,
+- **Verdt et blikk**: hvert element som ble utelatt fra skjermen, med årsaken.
 
-## 3. Koble variablene
+## 3. Knytt PLS-variablene til taggene dine i ett grep
 
-Variablene kommer som `plc/<GVL>.<variable>`. Koble enheten `plc` til HotLoop-enheten PLS-en står på, så flytter alle taggene seg samtidig, eller koble dem én og én.
+Knytt enheten `plc` til HotLoop-enheten PLS-en din sitter på, så flytter alle taggene seg. Du kan også knytte dem én og én. Variablene kommer inn som `plc/<GVL>.<variable>`.
 
-## 4. Importer
+## 4. Importer når ingenting står i veien
 
-Ingenting lagres før ingenting er i veien. En knapp eller et settpunkt på en tag som ikke er markert som skrivbar, avvises, på samme måte som i en bygging, så skjermen har aldri en kontroll som skriveporten ville avvist.
+Ingenting lagres før ingenting står i veien. En knapp eller et settpunkt på en tag som ikke er merket skrivbar, avvises, på samme måte som i et bygg. Skjermen har aldri en kontroll som skriveporten ville avvist.
 
-## Det du får
+## Dette får du: hele skjermen, på pikselen riktig sted
 
-Avlesninger, etiketter, lamper, brytere, knapper, målere og rørene og beholderne bak dem kommer med, hvert element på sin pikselplass og skjermen tegnet som ett skalert bilde, så den holder formen på et veggpanel og på en telefon. Invisible- og Toggle color-variabler blir regler på symbolene. [CODESYS-skjermimport](/nb/iot/codesys-screen-import/) har hele tabellen og listen over det som ikke kommer med, sagt på én linje hver i importen og aldri droppet i det stille.
+Visninger, etiketter, lamper, brytere, knapper, målere og rørene og beholderne bak dem kommer med. Hvert element står på pikselen riktig sted, og skjermen tegnes som ett skalert bilde. Den beholder formen på et veggpanel og på en telefon. Variabler for usynlighet og fargeskifte blir regler på symbolene. [CODESYS-skjermimporten](/nb/iot/codesys-screen-import/) har hele tabellen og listen over det som ikke kommer med. Importen sier fra om hvert enkelt i én linje og dropper aldri noe i stillhet.
 
-## Deretter
+## Åpne deretter skjermen og gjør den til din
 
-Åpne skjermen, sjekk avlesningene mot anlegget og legg settpunkt- og knappekortene der operatørene dine venter dem. Herfra er en importert skjerm og en håndbygd skjerm like: den eksporteres som en [skjermfil](/nb/iot/screen-file/), får en versjon ved hver lagring og går til en annen installasjon på samme måte.
+Åpne skjermen. Sammenlign visningene med anlegget, og plasser så settpunkt- og knappekortene der operatørene dine forventer dem. Herfra er en importert skjerm og en håndbygd skjerm det samme. Hver eksporteres som en [skjermfil](/nb/iot/screen-file/) og får en versjon ved hver lagring. Hver går til en annen installasjon på samme måte.
