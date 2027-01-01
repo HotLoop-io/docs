@@ -243,6 +243,8 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: LOCALES,
       routeMiddleware: './src/routeData.ts',
+      // The search box is the one on every public site (search.embernet.ai), so the build no longer makes its own Pagefind index.
+      pagefind: false,
       components: {
         Header: './src/components/Header.astro',
         SiteTitle: './src/components/SiteTitle.astro',
@@ -268,6 +270,8 @@ export default defineConfig({
         './src/styles/theme.css',
       ],
       head: [
+        // The search box that finds every page on all of our public sites (search.embernet.ai).
+        { tag: 'script', attrs: { src: 'https://search.embernet.ai/widget.js', defer: true } },
         // Microsoft Clarity, HotLoop project, behind the cookie banner. Starlight puts this in every page head,
         // in every language. The loader is src/analytics-loader.js.
         { tag: 'script', content: readFileSync(new URL('./src/analytics-loader.js', import.meta.url), 'utf8') },

@@ -1,4 +1,7 @@
 {
+  "c.search": "모든 페이지 검색",
+  "s.none": "{q}와(과) 일치하는 페이지가 없습니다.",
+  "s.all": "모든 결과 보기",
   "c.primary": "주 메뉴",
   "c.products": "제품",
   "c.github": "GitHub의 HotLoop",

@@ -1,14 +1,15 @@
 ---
 // hotloop.io's header, with the docs' product picker in it. The primary links are the
 // same ones, so the two sites read as one.
-import Search from 'virtual:starlight/components/Search';
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import LanguageSelect from 'virtual:starlight/components/LanguageSelect';
 import sync from '../data/sync.json';
 import { forPage } from '../i18n/page';
 
-const { route: path, t, to } = forPage(Astro.url.pathname);
+const { route: path, locale, t, to } = forPage(Astro.url.pathname);
+// One search for every public site (search.embernet.ai). Its results page is hotloop.io's, in the reader's language, on this same origin.
+const resultsPath = `/${locale.path ? locale.path + '/' : ''}search/`;
 const products = sync.products.map((p) => ({ ...p, href: to(`/${p.id}/overview/`), tagline: t(`m.${p.id}`) }));
 const inProducts = products.some((p) => path.startsWith(`/${p.id}/`)) || path === '/products/';
 const links = [
@@ -41,13 +42,14 @@ const links = [
   </nav>
 
   <div class="end">
-    <Search />
+    <ember-site-search class="hdr-search" data-brand="hotloop" data-label={t('c.search')} data-results-path={resultsPath} data-none={t('s.none')} data-all={t('s.all')}></ember-site-search>
     <details class="site-menu">
       <summary aria-label={t('n.siteMenu')}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
         <span>{t('n.site')}</span>
       </summary>
       <div class="site-sheet">
+        <ember-site-search class="sheet-search" data-brand="hotloop" data-label={t('c.search')} data-results-path={resultsPath} data-none={t('s.none')} data-all={t('s.all')}></ember-site-search>
         <p>{t('c.products')}</p>
         {products.map((p) => <a href={p.href}>{p.name}</a>)}
         <a href={to('/products/')}>{t('f.lineup')}</a>
@@ -66,6 +68,11 @@ const links = [
     <ThemeSelect />
   </div>
 </div>
+
+<style is:global>
+  /* If the search script is slow or down, the box stays out of sight and the header holds its shape: nothing breaks and no error shows. */
+  ember-site-search:not(:defined), .searchmenu:has(ember-site-search:not(:defined)) { visibility: hidden; }
+</style>
 
 <style>
   .header { display: flex; align-items: center; justify-content: space-between; gap: var(--hl-s5); height: 100%; }
@@ -93,6 +100,9 @@ const links = [
   .sheet a:hover { background: var(--hl-sunken); }
 
   .end { display: flex; align-items: center; gap: var(--hl-s2); }
+  .hdr-search { width: 200px; display: none; }
+  .sheet-search { margin: 0.25em 0.5em 0.5em; }
+  @media (min-width: 72rem) { .hdr-search { display: block; } .sheet-search { display: none; } }
   .gh {
     display: none; align-items: center; gap: 8px;
     padding: 0 16px; height: 40px; border-radius: var(--hl-r-pill);

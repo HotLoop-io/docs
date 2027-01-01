@@ -1,4 +1,7 @@
 {
+  "c.search": "搜索所有页面",
+  "s.none": "没有与 {q} 匹配的页面。",
+  "s.all": "查看全部结果",
   "c.primary": "主导航",
   "c.products": "产品",
   "c.github": "GitHub 上的 HotLoop",
