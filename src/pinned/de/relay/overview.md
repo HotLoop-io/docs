@@ -15,7 +15,7 @@ Sie aktualisieren ein Relay? [Upgrade ab 4.18.10](/de/gateway/upgrading/#quadlet
 
 ## Ein Relay bindet nur ein, was es zum Abfragen und Weiterleiten braucht
 
-Das Relay ist eine eigene Binärdatei und kein kleineres Gateway mit abgeschalteten Optionen. Es bindet nie die Datenbank, die Web-Oberfläche samt Authentifizierung, die Automatisierungs-Engine, das Entitätsregister oder MCP ein. Der Test `TestEdgeRelayDoesNotImportGatewayOnlyPackages` fragt `go list -deps`, was die Binärdatei einbindet, und schlägt fehl, wenn eines davon über ein gemeinsames Paket hereinkommt. Im Gateway versteckt sich kein Relay-Modus. Ein Modus ist ein Schalter, und eine falsche Umgebungsvariable auf einer unbeaufsichtigten Box kann einen Schalter umlegen. Ein Paket, das nie eingebunden wurde, lässt sich nicht einschalten.
+Das Relay ist eine eigene Binärdatei und kein kleineres Gateway mit abgeschalteten Optionen. Es bindet nie die Datenbank, die Web-Oberfläche samt Authentifizierung, die Automatisierungs-Engine, das Entitätsregister oder MCP ein. Das Relay trägt nur, was es braucht, und jeder Build wird geprüft, damit keines dieser Pakete über ein gemeinsames hereinrutscht. Im Gateway versteckt sich kein Relay-Modus. Ein Modus ist ein Schalter, und eine falsche Umgebungsvariable auf einer unbeaufsichtigten Box kann einen Schalter umlegen. Ein Paket, das nie eingebunden wurde, lässt sich nicht einschalten.
 
 Schreibvorgänge, Bildschirme und Agentenantworten brauchen eine angemeldete Person, der man die Aktion zuordnen kann. Ein Relay hat keine Benutzer, also liest und leitet es weiter, und das ist seine ganze Aufgabe.
 

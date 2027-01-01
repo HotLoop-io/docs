@@ -17,7 +17,7 @@ Stai aggiornando un Relay? [Aggiornamento dalla 4.18.10](/it/gateway/upgrading/#
 
 ## Un Relay collega solo ciò che gli serve per interrogare e inoltrare
 
-Il Relay è un binario a sé, e non è un Gateway più piccolo con le opzioni spente. Non collega mai il database, l'interfaccia web e la sua autenticazione, il motore di automazione, il registro di entità né MCP. Il test `TestEdgeRelayDoesNotImportGatewayOnlyPackages` chiede a `go list -deps` cosa collega il binario, e fallisce se uno di essi arriva tramite un pacchetto condiviso. Nessuna modalità Relay si nasconde nel Gateway. Una modalità è un interruttore, e una variabile d'ambiente sbagliata su un dispositivo senza sorveglianza può farlo scattare. Un pacchetto che non è mai stato collegato non può essere attivato.
+Il Relay è un binario a sé, e non è un Gateway più piccolo con le opzioni spente. Non collega mai il database, l'interfaccia web e la sua autenticazione, il motore di automazione, il registro di entità né MCP. Il Relay porta solo ciò che gli serve, e ogni build viene controllata perché nessuno di quei pacchetti si infili tramite uno condiviso. Nessuna modalità Relay si nasconde nel Gateway. Una modalità è un interruttore, e una variabile d'ambiente sbagliata su un dispositivo senza sorveglianza può farlo scattare. Un pacchetto che non è mai stato collegato non può essere attivato.
 
 Scritture, schermate e risposte degli agenti richiedono una persona autenticata a cui attribuire l'azione. Un Relay non ha utenti, quindi legge e inoltra, e questo è tutto il suo lavoro.
 

@@ -17,7 +17,7 @@ Relay dùng chung số phiên bản với Gateway. Một bản phát hành từ 
 
 ## Relay chỉ liên kết những gì nó cần để thăm dò và chuyển tiếp
 
-Relay là tệp nhị phân riêng, không phải một Gateway nhỏ hơn với các tùy chọn bị tắt. Nó không bao giờ liên kết cơ sở dữ liệu, giao diện web cùng xác thực của nó, bộ máy tự động hóa, sổ đăng ký thực thể hay MCP. Bài kiểm tra `TestEdgeRelayDoesNotImportGatewayOnlyPackages` hỏi `go list -deps` xem tệp nhị phân liên kết gì, và thất bại nếu bất kỳ thứ nào lọt vào qua một gói dùng chung. Không có chế độ Relay nào ẩn trong Gateway. Một chế độ là một công tắc, và một biến môi trường sai trên thiết bị không ai trông coi có thể gạt công tắc. Một gói chưa từng được liên kết thì không thể bật.
+Relay là tệp nhị phân riêng, không phải một Gateway nhỏ hơn với các tùy chọn bị tắt. Nó không bao giờ liên kết cơ sở dữ liệu, giao diện web cùng xác thực của nó, bộ máy tự động hóa, sổ đăng ký thực thể hay MCP. Relay chỉ mang những gì nó cần, và mọi bản build đều được kiểm tra để không gói nào trong số đó lọt vào qua một gói dùng chung. Không có chế độ Relay nào ẩn trong Gateway. Một chế độ là một công tắc, và một biến môi trường sai trên thiết bị không ai trông coi có thể gạt công tắc. Một gói chưa từng được liên kết thì không thể bật.
 
 Lệnh ghi, màn hình và câu trả lời của agent đều cần một người đã đăng nhập để gán hành động cho họ. Relay không có người dùng, nên nó đọc và chuyển tiếp, và đó là toàn bộ công việc.
 

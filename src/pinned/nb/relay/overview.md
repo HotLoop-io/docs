@@ -15,7 +15,7 @@ Oppgraderer du en Relay? [Oppgradering fra 4.18.10](/nb/gateway/upgrading/#quadl
 
 ## En Relay linker bare det den trenger for å spørre og videresende
 
-Relay er sin egen binærfil, og den er ikke en mindre Gateway med valgene slått av. Den linker aldri databasen, webgrensesnittet og autentiseringen, automasjonsmotoren, entitetsregisteret eller MCP. Testen `TestEdgeRelayDoesNotImportGatewayOnlyPackages` spør `go list -deps` hva binærfilen linker, og feiler hvis noe av det kommer inn gjennom en delt pakke. Ingen Relay-modus gjemmer seg i Gateway. En modus er en bryter, og én feil miljøvariabel på en boks uten tilsyn kan flippe en bryter. En pakke som aldri ble linket kan ikke slås på.
+Relay er sin egen binærfil, og den er ikke en mindre Gateway med valgene slått av. Den linker aldri databasen, webgrensesnittet og autentiseringen, automasjonsmotoren, entitetsregisteret eller MCP. Relay bærer bare det den trenger, og hvert bygg kontrolleres slik at ingen av disse pakkene glipper inn gjennom en delt pakke. Ingen Relay-modus gjemmer seg i Gateway. En modus er en bryter, og én feil miljøvariabel på en boks uten tilsyn kan flippe en bryter. En pakke som aldri ble linket kan ikke slås på.
 
 Skrivinger, skjermer og agentsvar trenger en innlogget person å feste handlingen på. En Relay har ingen brukere, så den leser og videresender, og det er hele jobben.
 

@@ -17,7 +17,7 @@ El Relay comparte número de versión con el Gateway. Una versión se niega a sa
 
 ## Un Relay enlaza solo lo que necesita para consultar y reenviar
 
-El Relay es su propio binario, y no es un Gateway más pequeño con las opciones apagadas. Nunca enlaza la base de datos, la interfaz web y su autenticación, el motor de automatización, el registro de entidades ni MCP. La prueba `TestEdgeRelayDoesNotImportGatewayOnlyPackages` le pregunta a `go list -deps` qué enlaza el binario, y falla si alguno llega por un paquete compartido. No hay ningún modo Relay escondido en el Gateway. Un modo es un interruptor, y una variable de entorno equivocada en un equipo sin vigilancia puede moverlo. Un paquete que nunca se enlazó no se puede activar.
+El Relay es su propio binario, y no es un Gateway más pequeño con las opciones apagadas. Nunca enlaza la base de datos, la interfaz web y su autenticación, el motor de automatización, el registro de entidades ni MCP. El Relay lleva solo lo que necesita, y cada compilación se comprueba para que ninguno de esos paquetes se cuele por uno compartido. No hay ningún modo Relay escondido en el Gateway. Un modo es un interruptor, y una variable de entorno equivocada en un equipo sin vigilancia puede moverlo. Un paquete que nunca se enlazó no se puede activar.
 
 Las escrituras, las pantallas y las respuestas de los agentes necesitan a una persona con sesión iniciada a quien atribuir la acción. Un Relay no tiene usuarios, así que lee y reenvía, y ese es todo su trabajo.
 

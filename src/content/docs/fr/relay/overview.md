@@ -17,7 +17,7 @@ Vous mettez à niveau un Relay ? [Mise à niveau depuis la 4.18.10](/fr/gateway/
 
 ## Un Relay ne lie que ce qu'il lui faut pour interroger et transmettre
 
-Le Relay est son propre binaire, et ce n'est pas un Gateway plus petit aux options désactivées. Il ne lie jamais la base de données, l'interface web et son authentification, le moteur d'automatisation, le registre d'entités ni MCP. Le test `TestEdgeRelayDoesNotImportGatewayOnlyPackages` demande à `go list -deps` ce que le binaire lie, et échoue si l'un d'eux arrive par un paquet partagé. Aucun mode Relay ne se cache dans le Gateway. Un mode est un interrupteur, et une mauvaise variable d'environnement sur un boîtier sans surveillance peut le basculer. Un paquet qui n'a jamais été lié ne peut pas être activé.
+Le Relay est son propre binaire, et ce n'est pas un Gateway plus petit aux options désactivées. Il ne lie jamais la base de données, l'interface web et son authentification, le moteur d'automatisation, le registre d'entités ni MCP. Le Relay ne porte que ce dont il a besoin, et chaque build est contrôlé pour qu'aucun de ces paquets ne s'y glisse par un paquet partagé. Aucun mode Relay ne se cache dans le Gateway. Un mode est un interrupteur, et une mauvaise variable d'environnement sur un boîtier sans surveillance peut le basculer. Un paquet qui n'a jamais été lié ne peut pas être activé.
 
 Les écritures, les écrans et les réponses d'agents ont besoin d'une personne connectée à qui rattacher l'action. Un Relay n'a pas d'utilisateurs, donc il lit et transmet, et c'est tout son travail.
 
