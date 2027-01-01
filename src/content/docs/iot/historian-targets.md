@@ -31,7 +31,7 @@ Databases HotLoop writes to:
 | Amazon S3 and S3-compatible stores | Garage 2.4.1 (signed in a region of its own); Amazon S3 itself is next | [below](#amazon-s3-and-s3-compatible-stores) |
 | Azure Event Hubs and Microsoft Fabric Eventstream | Apache Kafka 4.4.0 with the services' login; the Azure services themselves are next | [below](#azure-event-hubs-and-microsoft-fabric) |
 
-## Adding one
+## Add a target
 
 **Settings, Historian targets, Add a target**, or `POST /api/historian/targets`
 (see [the HTTP API](/iot/api/#historian-targets)). It's admin only, because a target is
@@ -49,7 +49,7 @@ HotLoop made (it doesn't have the six columns below), the target is down and
 says which columns are missing, rather than having every reading refused one
 at a time.
 
-## What lands in the table
+## Check what lands in the target's table
 
 The same six columns HotLoop's own history has, so a query written for one
 reads the other:
@@ -67,7 +67,7 @@ The primary key is `(device_id, tag_name, ts)`, device and tag first because
 a trend asks for one tag over time. That key is also why sending a reading
 twice is harmless: it's one row. The catch-up below leans on that.
 
-## When a target is down
+## What happens to readings when a target is down
 
 This is the part that matters, so here's exactly what happens.
 
@@ -130,7 +130,7 @@ The catch-up waits a minute behind the newest reading it's owed, and for the
 built-in historian to be keeping up, because a reading still in that queue
 isn't in the database yet. Reading past it would skip it for good.
 
-## Switching one off, changing one, removing one
+## Switch a target off, change it or remove it
 
 Switched off, a target gets nothing and is owed nothing for the time it's
 off. What it was already owed stays owed. A change (a new password, a new
@@ -512,6 +512,6 @@ package is on [gokrb5](https://github.com/jcmturner/gokrb5) (permissively licens
 golang.org/x/oauth2 (BSD-3-Clause) handles the OAuth token, while
 `NOTICE` credits all three. It added about 5 MiB to the binary.
 
-## How it's tested
+## What it has been run against
 
 Every kind of target has been run against the real database or broker, through an outage that was cut and restored for real: the target ends up holding exactly what HotLoop holds, a restart while it is down catches up on the next start, and a target that hangs holds up neither polling nor the built-in historian.

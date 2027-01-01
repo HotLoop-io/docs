@@ -5,13 +5,9 @@ description: "A broker in the same process, so one small box can be the whole in
 editUrl: false
 ---
 
-HotLoop can run its own MQTT broker in-process, since 4.11.0, so a small, single-box HotLoop install has nothing extra to
-deploy. On by default (`HOTLOOP_BROKER_ENABLED`), in the binary and in the Helm chart. It listens on :1883 (in the Helm charts the Service always publishes 1883 and, with TLS on, 8883 as `broker.service.port` and `broker.tls.service.port`, pointing at the container's named ports, so a pod on the node's network that has to listen elsewhere with `broker.port` because the node already runs a broker on 1883 is still reached at `<release>-broker:1883`); if that port is taken by another broker on the box, the embedded broker idles and says so in the log, and HotLoop starts (set `HOTLOOP_BROKER_LISTEN_ADDR` to a free address, or turn it off). A port you chose that cannot be bound is still an error: a deployment that already
-runs Mosquitto or EMQX has nothing to point this at, and starting a second
-broker beside one that already exists is not a safe default to guess into
-existence.
+A small install should not need a second box just for MQTT, so HotLoop runs its own MQTT broker in the same process, since 4.11.0. It is on by default (`HOTLOOP_BROKER_ENABLED`), in the binary and in the Helm chart. It listens on :1883. In the Helm charts the Service always publishes 1883 and, with TLS on, 8883 as `broker.service.port` and `broker.tls.service.port`, pointing at the container's named ports. A pod on the node's network that listens elsewhere with `broker.port`, because the node already runs a broker on 1883, is still reached at `<release>-broker:1883`. If another broker on the box holds the port, the embedded broker idles and says so in the log, and HotLoop starts. Set `HOTLOOP_BROKER_LISTEN_ADDR` to a free address, or turn it off. A port you chose that cannot be bound is still an error: a deployment that already runs Mosquitto or EMQX has nothing to point this at, and a second broker beside an existing one is not a safe default to guess into existence.
 
-## Why this exists
+## Why HotLoop runs a broker itself
 
 Edge publish (the Gateway acting as a Sparkplug edge node) and fleet management (tracking registered relays) both connect *outward* to
 an MQTT broker over `BrokerAddress`, they have never run one themselves.
@@ -26,24 +22,13 @@ With `HOTLOOP_BROKER_ENABLED=true`, this same process listens for MQTT
 connections on its own address. Edge publish, fleet management, or an external relay's `HOTLOOP_EDGE_PUBLISH_BROKER` can all be pointed at
 `localhost:1883` (in-cluster, the Gateway's own Service address) instead.
 
-## When to use this, and when not to
+## Pick the embedded broker or a dedicated one
 
-**Use it** for a single Gateway, a handful of relays, and traffic
-volumes an embedded broker sharing a process with the historian, the
-alarm engine and the HTTP API can comfortably absorb, the common case this
-whole project targets: one plant, one box, minimal infrastructure.
+**Use it** for a single Gateway, a handful of relays, and traffic an embedded broker can absorb while it shares a process with the historian, the alarm engine and the HTTP API. That is the common case this whole project targets: one plant, one box, minimal infrastructure.
 
-**Do not use it** as a substitute for a production-grade broker at real
-scale: multiple independent Sparkplug host applications, very high fan-out,
-bridging between sites, or workloads that need clustering, horizontal
-scaling, or a broker's own dedicated operational tooling (detailed metrics,
-dynamic ACLs, plugin ecosystems) are all real reasons to run Mosquitto,
-EMQX, or another dedicated broker instead, and to point the Gateway's own
-`EdgePublishConfig`/`FleetConfig` at it like any other deployment already
-can. This package does not compete with that use case; it exists for the
-deployments that would otherwise have no broker at all.
+**Use a dedicated broker** when you need real scale: several independent Sparkplug host applications, very high fan-out, bridging between sites, clustering, horizontal scaling, or a broker's own operational tooling (detailed metrics, dynamic ACLs, plugin ecosystems). Run Mosquitto, EMQX or another dedicated broker, and point the Gateway's own `EdgePublishConfig` and `FleetConfig` at it like any other deployment already can. The embedded broker is for the deployments that would otherwise have no broker at all.
 
-## Logins, and what each one may touch
+## Logins, and what each one is allowed to touch
 
 Three kinds of login get in, and they are not equal.
 
@@ -104,7 +89,7 @@ Other brokers are their own business. On Mosquitto or EMQX, the ACLs are that
 broker's to enforce, the same boundary [Fleet management](/gateway/fleet/) draws, and
 [MQTT discovery](/iot/mqtt-discovery/) has an ACL for HotLoop's own login there.
 
-## Discovery, and HotLoop's own login
+## Discover devices on the broker, with HotLoop's own login
 
 With the broker on, HotLoop listens on it for devices that announce
 themselves (see [MQTT discovery](/iot/mqtt-discovery/)). The broker notes which login and
@@ -147,7 +132,7 @@ otherwise, nothing downstream would end up trusting one it invented, so a
 real certificate (from an internal CA, `cert-manager`, or any other source)
 is always the operator's to provide.
 
-## Switching it off and on
+## Turn the broker off and on with no restart
 
 An admin turns it off or back on from Settings, Built-in services, or with MCP's `save_settings` (`ui.brokerEnabled`, true or false). Off closes the MQTT port and disconnects every client, and the devices that came through the broker read bad saying their broker is not running here; on opens it again with a new internal login, discovery listens to it again and those devices reconnect, with no restart. The logins made in HotLoop are kept. The choice is kept in the database, wins over `HOTLOOP_BROKER_ENABLED`, and stays through a restart and an upgrade; the variable is only the default for an install that has never chosen. The entry shows whether it is running, and when it is on and not running, why (its port is taken by another broker on the box). Every change is on the record in the system log with who made it.
 

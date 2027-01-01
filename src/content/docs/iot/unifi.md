@@ -20,7 +20,7 @@ Safe writes like any tag: nothing sends one until somebody marks that tag
 writable, and a console account that is View Only is refused by the console itself.
 For everything except the commands the account it uses can be View Only.
 
-## Adding a console
+## Add your UniFi console
 
 One HotLoop device is **one site on one console**. The Cloud Gateway and the
 Express behind it are two consoles, so two devices, with two logins, because
@@ -91,7 +91,7 @@ account out. Twice. So:
   what earns the 429. Its UniFi devices stay down there while they run in the
   Gateway.
 
-## Tags
+## Every switch, port and WAN link arrives as a tag
 
 Every tag is made by the driver, read-only until a person arms it, named from MAC addresses and port
 numbers, never display names, so renaming a switch in the UniFi app breaks
@@ -145,7 +145,7 @@ bad, never a made-up zero: a switch that reports no PoE draw has its `poe_w` tag
 The Relay can poll a console too. It reads the tags its device file
 declares and doesn't add any, because it has nowhere to keep them.
 
-## Commands
+## Arm a command before HotLoop sends it
 
 Eight kinds of point are commands. Each is created read-only like every other tag, and
 does nothing until someone marks it writable. The account HotLoop logs in with has
@@ -286,7 +286,7 @@ loop, costs the console nothing and can't be what earns the 429. The flip side:
 an `--mcp-stdio` helper, which never logs in, says there's no console read in
 its process.
 
-## The screens
+## Screens for the network
 
 The UniFi tab has six views and a console picker. Everything on it is the
 driver's last read of the console, so leaving it open costs the console nothing
@@ -461,6 +461,6 @@ A separate device, protocol `unifi-access`, with its API token and port 12445. S
 person arms `door.<id>.unlock`, and Safe writes and the audit apply, from the screen,
 an automation or MCP alike.
 
-## What is verified
+## What it has been run against
 
 The UniFi driver and screens have been run against real UniFi Network Applications and UniFi OS consoles, read-only as a View Only account, and on bare metal on 2026-11-17: the login and its one session, the device, port, PoE, WAN and client tags, the live events stream, and the screens built on them.

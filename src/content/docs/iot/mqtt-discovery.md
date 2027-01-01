@@ -9,12 +9,7 @@ Point a device at HotLoop's broker and it shows up. Its sensors read, its
 switches show their state, its entities have the names, units and classes it
 announced. Nobody types a tag list.
 
-And it can't command anything. Every point discovery makes is read-only, and
-it stays that way until an admin accepts the device and then arms each point by
-hand, looking at the exact topic the command will go to. A device announcing
-itself is a device telling you what it is. That's useful. It is not a device
-earning the right to flip a relay on your plant, and HotLoop doesn't pretend it
-is.
+Discovery never commands anything by itself. Every point it makes is read-only, and it stays that way until an admin accepts the device and then arms each point by hand, looking at the exact topic the command will go to. A device announcing itself is a device telling you what it is. That is useful, and it is not a device earning the right to flip a relay on your plant.
 
 That is the rule for a plant, and it is the default. A house is the one place
 it is turned around: see [The home profile](#the-home-profile).
@@ -38,7 +33,7 @@ What it does, exactly:
 
 What does not change: a plant, an Edge box and every install without the profile keep the rule above. They also keep `safety.allowWrites: false`. What a person may command is still HotLoop's roles. A kid still cannot unlock the door, because the role holds only `light`, `fan` and `switch` ([Authentication and users](/iot/authentication/)). The profile arms the points, and the person's role decides who may use them.
 
-## What speaks it
+## Which devices announce themselves
 
 The format is the one with topics like `homeassistant/sensor/kitchen/power/config`.
 It carries the name of the project that defined it; HotLoop speaks it because
@@ -271,7 +266,7 @@ things to try first.
    discovered device is the same as ignoring it, because one that keeps
    announcing would just come back.
 
-## When it changes its mind
+## What happens when a device changes its announcement
 
 **A different login is held for review, whatever it says.** On the embedded
 broker, a device remembers the login it was accepted from. The same device announced by another login is held
@@ -306,7 +301,7 @@ is gone, because nobody built on it.
 new ones with the same unique IDs. HotLoop keys components on the unique ID, so
 that's a withdrawal and a reinstatement a second apart, and nothing is lost.
 
-## Reading
+## How a discovered device reads
 
 A state goes through the component's value template, if it has one, and then
 through the component's own matching: `payload_on`/`payload_off` for a binary
@@ -341,7 +336,7 @@ up to 64 keys and 8 KiB, under HotLoop's own (`friendly_name`, `source`,
 A component with no state topic reads bad forever. HotLoop never assumes a
 state from a command.
 
-## Commands
+## Arm a command, point by point
 
 Nothing is commanded until three things are true, in this order:
 
@@ -559,7 +554,7 @@ Entity IDs are HotLoop's, made from the device and the tag. A config's
 `object_id` and `default_entity_id` are ignored: a config doesn't get to pick a
 name in HotLoop's namespace, and a hostile one would pick `switch.boiler_main`.
 
-## Untrusted, all of it
+## Every announcement is untrusted until a person accepts it
 
 Everything a config says came from whoever can publish on the prefix. So:
 
@@ -582,7 +577,7 @@ its profile, named after its topic ([The embedded MQTT broker](/iot/broker/)): t
 announce itself and nothing else, and it can't touch another device's command
 topic.
 
-## The broker side
+## Set up the broker side
 
 Discovery runs on the embedded broker (see [the embedded MQTT broker](/iot/broker/)), on by
 default whenever the broker is. HotLoop's own client logs in with a login made
@@ -602,7 +597,7 @@ with the same id would kick the Gateway's off the broker every few seconds. With
 several replicas on one database, only the one holding the discovery lock
 listens.
 
-## Other brokers
+## Use a broker other than HotLoop's own
 
 Plenty of plants already run a broker: a Mosquitto that's the UNS, the one a
 Zigbee2MQTT box brought with it. HotLoop listens to those too. Settings, MQTT,
@@ -657,7 +652,7 @@ the new settings. Switch one off and its devices stay, reading bad and saying
 their broker isn't running here. Removing one takes the inbox with it, and is
 refused, naming them, while devices somebody accepted from it still exist.
 
-## On a Relay
+## Run discovery on a Relay
 
 A Relay discovers too, with the same code, but it has no database to keep
 a decision in and no screen to make one on. So it takes whatever it hears,

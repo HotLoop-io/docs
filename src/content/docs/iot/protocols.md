@@ -5,18 +5,13 @@ description: "A PLC gateway with twenty native drivers: OPC UA gateway, Modbus T
 editUrl: false
 ---
 
-This document says exactly what the gateway speaks, exactly how far each driver
-has been verified, and what to do about everything else. It is the first thing
-to read and the one to trust when something disagrees with it.
+Here is exactly what the gateway speaks, how far each driver has been verified, and what to do about everything else. Read it first, and trust it when anything else disagrees.
 
-The list of native protocols is derived from the drivers compiled into the
-binary, `/api/protocols`, the Protocols screen and the MCP `describe_protocol`
-tool all read the same registry. The catalog cannot advertise a protocol the
-binary does not have.
+The list comes from the drivers compiled into the binary. `/api/protocols`, the Protocols screen and the MCP `describe_protocol` tool all read the same registry, so the catalog advertises only the protocols the binary has.
 
 ## EtherNet/IP gateway software for the plant floor
 
-Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Try HotLoop free](/iot/install/).
+Bring EtherNet/IP tags into the same namespace as Modbus, OPC UA and MQTT. [Set up a free demo](https://hotloop.io/free-demo/).
 
 ## Is HotLoop a PLC gateway for more than Modbus?
 

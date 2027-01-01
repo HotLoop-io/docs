@@ -1100,3 +1100,45 @@ releaseRule("releases/flow-2-23-2", "- On a busy panel, a slow tap on a write bu
 // 4.34.0 is tagged and cannot change, and its notes are one paragraph of sentences past 20 words, which the Language Guide caps. Same facts, shorter sentences.
 releaseRule('releases/hotloop-4-34-0', "Glass now has an on-screen keyboard, a number pad and a PIN pad, so an operator can type a PIN or a setpoint on a touch panel that runs Firefox in kiosk mode and draws no keyboard of its own. It comes up on a tap, works in all 14 languages, and Settings has a Keyboard card where you choose Automatic, Always or Off for the screen in front of you. A panel's address can set it outright, such as /?screen=press&keys=off, which is how you tell one panel from the next. The pad stays up through a slow press on a dialog button, so the click lands where you aimed it. The S7 driver now serves what a Flow node needs, with new tags on a live connection, block writes, single bit writes that change only that bit, and raw bytes, while every Gateway read and write stays the same code as before. Flow sends its writes through the same write gate and audit trail as Gateway, because that gate now lives in driverkit where Flow can use it. The phone app caught up with the web app, with the Vision screen, the machine tile, bit grids, wall TVs, MQTT brokers, historian targets, OPC UA certificates, alarm escalation, blueprints, protocols, sites, events and users. A camera's snapshot now rides on the email of an alarm raised on its tags.", "Glass now has an on-screen keyboard, a number pad and a PIN pad. An operator can type a PIN or a setpoint on a touch panel that draws no keyboard of its own. It comes up on a tap and works in all 14 languages. Settings has a Keyboard card where you choose Automatic, Always or Off for the screen in front of you. A panel's address can set it outright, such as /?screen=press&keys=off. That tells one panel from the next. The pad stays up through a slow press on a dialog button, so the click lands where you aimed. The S7 driver now serves what a Flow node needs. That means new tags on a live connection, block writes, single bit writes and raw bytes. Every Gateway read and write stays the same code as before. Flow sends its writes through Gateway's write gate and audit trail, because that gate now lives in driverkit. The phone app caught up with the web app. It now has the Vision screen, the machine tile, bit grids, wall TVs and MQTT brokers. It also has historian targets, OPC UA certificates, alarm escalation, blueprints, protocols, sites, events and users. A camera's snapshot now rides on the email of an alarm raised on its tags.");
 releaseRule('releases/hotloop-4-34-1', "4.34.1 is the multi-arch build of 4.34.0: the same code, built for arm64 (and arm/v7 for Edge, IoT and the Relay) as well as amd64. Everything in 4.34.0 is in it, so read [4.34.0](/releases/hotloop-4-34-0/) for what changed.", "4.34.1 is the multi-arch build of 4.34.0. It is the same code, built for arm64 and amd64, and for arm/v7 on Edge, IoT and the Relay. Everything in 4.34.0 is in it, so read [4.34.0](/releases/hotloop-4-34-0/) for what changed.");
+
+// DOCSVOICE-H, the connectors pages of HotLoop IoT: the opening of each page says what the reader gets, headings are full thoughts, and a limit is stated as the positive decision. Facts, values and commands are untouched.
+add('iot/broker',
+  { sub: [/^HotLoop can run its own MQTT broker in-process[\s\S]*?into\s+existence\.$/m, "A small install should not need a second box just for MQTT, so HotLoop runs its own MQTT broker in the same process, since 4.11.0. It is on by default (`HOTLOOP_BROKER_ENABLED`), in the binary and in the Helm chart. It listens on :1883. In the Helm charts the Service always publishes 1883 and, with TLS on, 8883 as `broker.service.port` and `broker.tls.service.port`, pointing at the container's named ports. A pod on the node's network that listens elsewhere with `broker.port`, because the node already runs a broker on 1883, is still reached at `<release>-broker:1883`. If another broker on the box holds the port, the embedded broker idles and says so in the log, and HotLoop starts. Set `HOTLOOP_BROKER_LISTEN_ADDR` to a free address, or turn it off. A port you chose that cannot be bound is still an error: a deployment that already runs Mosquitto or EMQX has nothing to point this at, and a second broker beside an existing one is not a safe default to guess into existence."] },
+  { sub: [/^## Why this exists$/m, '## Why HotLoop runs a broker itself'] },
+  { sub: [/^## When to use this, and when not to$/m, '## Pick the embedded broker or a dedicated one'] },
+  { sub: [/^\*\*Use it\*\* for a single Gateway[\s\S]*?minimal infrastructure\.$/m, "**Use it** for a single Gateway, a handful of relays, and traffic an embedded broker can absorb while it shares a process with the historian, the alarm engine and the HTTP API. That is the common case this whole project targets: one plant, one box, minimal infrastructure."] },
+  { sub: [/^\*\*Do not use it\*\* as a substitute[\s\S]*?no broker at all\.$/m, "**Use a dedicated broker** when you need real scale: several independent Sparkplug host applications, very high fan-out, bridging between sites, clustering, horizontal scaling, or a broker's own operational tooling (detailed metrics, dynamic ACLs, plugin ecosystems). Run Mosquitto, EMQX or another dedicated broker, and point the Gateway's own `EdgePublishConfig` and `FleetConfig` at it like any other deployment already can. The embedded broker is for the deployments that would otherwise have no broker at all."] },
+  { sub: [/^## Logins, and what each one may touch$/m, '## Logins, and what each one is allowed to touch'] },
+  { sub: [/^## Discovery, and HotLoop's own login$/m, "## Discover devices on the broker, with HotLoop's own login"] },
+  { sub: [/^## Switching it off and on$/m, '## Turn the broker off and on with no restart'] });
+add('iot/protocols',
+  { sub: [/^This document says exactly what the gateway speaks[\s\S]*?when something disagrees with it\.$/m, "Here is exactly what the gateway speaks, how far each driver has been verified, and what to do about everything else. Read it first, and trust it when anything else disagrees."] },
+  { sub: [/^The list of native protocols is derived from the drivers compiled into the\s+binary, [\s\S]*?binary does not have\.$/m, "The list comes from the drivers compiled into the binary. `/api/protocols`, the Protocols screen and the MCP `describe_protocol` tool all read the same registry, so the catalog advertises only the protocols the binary has."] },
+  { sub: [ws('[Try HotLoop free](/iot/install/)'), '[Set up a free demo](https://hotloop.io/free-demo/)'] });
+add('iot/mqtt-discovery',
+  { sub: [/^And it can't command anything\.[\s\S]*?doesn't pretend it\s+is\.$/m, "Discovery never commands anything by itself. Every point it makes is read-only, and it stays that way until an admin accepts the device and then arms each point by hand, looking at the exact topic the command will go to. A device announcing itself is a device telling you what it is. That is useful, and it is not a device earning the right to flip a relay on your plant."] },
+  { sub: [/^## What speaks it$/m, '## Which devices announce themselves'] },
+  { sub: [/^## When it changes its mind$/m, '## What happens when a device changes its announcement'] },
+  { sub: [/^## Reading$/m, '## How a discovered device reads'] },
+  { sub: [/^## Commands$/m, '## Arm a command, point by point'] },
+  { sub: [/^## Untrusted, all of it$/m, '## Every announcement is untrusted until a person accepts it'] },
+  { sub: [/^## The broker side$/m, '## Set up the broker side'] },
+  { sub: [/^## Other brokers$/m, "## Use a broker other than HotLoop's own"] },
+  { sub: [/^## On a Relay$/m, '## Run discovery on a Relay'] });
+add('iot/integrations',
+  { sub: [/^## What is here$/m, '## Pick the integration that matches your device'] },
+  { sub: [/^## The flow$/m, '## The steps from an address to your tags'] },
+  { sub: [/^## Where it sits in the product$/m, '## Where integrations fit beside discovery'] },
+  { sub: [/^## Adding one$/m, '## Add an integration'] });
+add('iot/unifi',
+  { sub: [/^## Adding a console$/m, '## Add your UniFi console'] },
+  { sub: [/^## Tags$/m, '## Every switch, port and WAN link arrives as a tag'] },
+  { sub: [/^## Commands$/m, '## Arm a command before HotLoop sends it'] },
+  { sub: [/^## The screens$/m, '## Screens for the network'] },
+  { sub: [/^## What is verified$/m, '## What it has been run against'] });
+add('iot/historian-targets',
+  { sub: [/^## Adding one$/m, '## Add a target'] },
+  { sub: [/^## What lands in the table$/m, "## Check what lands in the target's table"] },
+  { sub: [/^## When a target is down$/m, '## What happens to readings when a target is down'] },
+  { sub: [/^## Switching one off, changing one, removing one$/m, '## Switch a target off, change it or remove it'] },
+  { sub: [/^## How it's tested$/m, '## What it has been run against'] });

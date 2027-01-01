@@ -26,7 +26,7 @@ commanded, so every tag a setup creates is read-only until someone arms it, one
 at a time, in the tag editor, the same as a tag from any other source. Once a
 person has armed one, it is written through Safe writes like any tag.
 
-## What is here
+## Pick the integration that matches your device
 
 | Integration | Protocol | Verified against |
 |---|---|---|
@@ -126,7 +126,7 @@ still read-only until armed.
 A PLC with a restarting runtime or a new program downloaded is picked up again
 by itself: see [the CODESYS driver](/iot/protocols/#codesys).
 
-## The flow
+## The steps from an address to your tags
 
 Three calls, in order, and the first two save nothing.
 
@@ -185,13 +185,13 @@ then didn't answer. That is the device's answer to read, not a fault in
 HotLoop and not a bad request. A closed port, a wrong community or a firewall
 all end up here, and the message is the driver's own.
 
-## Where it sits in the product
+## Where integrations fit beside discovery
 
 Probe and setup reach across the network from the HotLoop box, so both need
 `devices.write`, the same as saving a device. Listing needs `devices.read`.
 Every product carries them. The routes are in [the HTTP API](/iot/api/#integrations).
 
-## Adding one
+## Add an integration
 
 * `Info()` says what it is: id, name, the driver's protocol, how to ask for
   the address, and the questions;
