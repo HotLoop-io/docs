@@ -5,21 +5,13 @@ description: "Write every reading HotLoop keeps out to the plant's own PostgreSQ
 editUrl: false
 ---
 
-HotLoop keeps its own history, and it isn't going anywhere. But a plant
-already has a database. IT backs it up, patches it, points Power BI at it and
-answers for it in an audit, and they are not adopting ours to get a trend.
-So HotLoop writes history out to theirs as well.
+Your plant already has a database. IT backs it up, patches it, points Power BI at it and answers for it in an audit. HotLoop keeps its own history too, and that stays. Nobody should adopt a second database to get a trend, so HotLoop writes history out to yours as well.
 
-Every reading the built-in historian keeps goes to every target: the same
-readings, after the same deadband, with the same quality. Not more, not
-fewer. A trend drawn from the target and one drawn in HotLoop agree, because
-they're the same rows.
+Every reading the built-in historian keeps goes to every target. They are the same readings, after the same deadband, with the same quality. A trend drawn from the target and one drawn in HotLoop agree, because they are the same rows.
 
-Targets are in HotLoop IoT, Edge and Gateway. Not the Relay: it has no
-history of its own to catch a target up from, and a relay's whole job is
-getting readings to a Gateway, which can write them anywhere.
+Targets are in HotLoop IoT, Edge and Gateway. The Relay has no history of its own to catch a target up from. Its whole job is getting readings to a Gateway, which can write them anywhere.
 
-Databases HotLoop writes to:
+HotLoop writes to these databases:
 
 | Kind | Versions run against | <span class="sr-only">Details</span> |
 |---|---|---|
@@ -142,9 +134,9 @@ helper running beside it doesn't, or everything would go out twice.
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- The port defaults to 5432, and the table to `hotloop_history`. The table can carry a schema (`history.hotloop`), which has to exist. - If the database has the TimescaleDB extension, the table HotLoop makes is a hypertable on `ts`. If making it one fails, the table stays plain, it still takes every reading, and the system log says why. - The login needs to connect, create the table the first time (or you create it, with the six columns above), and insert into it. Nothing else. A login that can read the table but not insert into it is a target that's down, not one refusing readings. - `useTls` checks the server's certificate (`sslmode=verify-full`). `insecureSkipVerify` encrypts without checking it (`sslmode=require`). Without `useTls` the connection isn't encrypted (`sslmode=disable`). - NaN and the infinities go in as they are: `double precision` holds them. - Statements aren't prepared, so a PgBouncer in transaction mode in front of the database is fine.
+- The port defaults to 5432, and the table to `hotloop_history`. The table can carry a schema (`history.hotloop`), which has to exist. - If the database has the TimescaleDB extension, the table HotLoop makes is a hypertable on `ts`. If making it one fails, the table stays plain and still takes every reading, and the system log says why. - The login needs to connect, create the table the first time, and insert into it. You can create the table yourself, with the six columns above. The login needs nothing more. A login that can read the table but not insert is a target that is down. It is not one refusing readings. - `useTls` checks the server's certificate (`sslmode=verify-full`), while `insecureSkipVerify` encrypts without checking it (`sslmode=require`). Without `useTls` the connection isn't encrypted (`sslmode=disable`). - NaN and the infinities go in as they are, because `double precision` holds them. - Statements aren't prepared, so a PgBouncer in transaction mode in front of the database is fine.
 
-The table, if you'd rather make it yourself:
+Here is the table, if you'd rather make it yourself:
 
 ```sql
 CREATE TABLE hotloop_history (
@@ -165,9 +157,9 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- The port defaults to 1433, the table to `hotloop_history` in the `dbo` schema. A schema in front (`history.hotloop`) is used as given, and has to exist. - The database has to exist. HotLoop makes the table, not the database. - The table HotLoop makes has `ts` as `datetime2(6)`, the names as `nvarchar`, `value` as `float`, `string_val` as `nvarchar(max)`, and the primary key `(device_id, tag_name, ts)`. That key is why a tag name can be 380 characters at most, and a longer one is refused as a reading and said so: a clustered key may be 900 bytes. - The login needs to connect, create the table the first time (or you create it, with those six columns), and insert into it. A login that can read the table but not insert is a target that's down, not one refusing readings. - **NaN and the infinities go in with their time and quality and no number.** SQL Server's `float` can't hold them, so the reading is there and `value` is NULL. - SQL Server encrypts the login itself, so the password never crosses in the clear. `useTls` encrypts the readings too and checks the server's certificate; `insecureSkipVerify` encrypts without checking it. - A reading already there is skipped, so sending one twice is one row.
+- The port defaults to 1433, and the table to `hotloop_history` in the `dbo` schema. A schema in front (`history.hotloop`) is used as given, and has to exist. - The database has to exist, because HotLoop makes the table and not the database. - The table HotLoop makes has `ts` as `datetime2(6)` and the names as `nvarchar`. It has `value` as `float` and `string_val` as `nvarchar(max)`. The primary key is `(device_id, tag_name, ts)`. That key is why a tag name can be 380 characters at most. HotLoop refuses a longer one as a reading and says so, because a clustered key can be 900 bytes. - The login needs to connect, create the table the first time, and insert into it. You can create the table yourself, with those six columns. A login that can read the table but not insert is a target that is down. It is not one refusing readings. - **NaN and the infinities go in with their time and quality and no number.** SQL Server's `float` can't hold them, so the reading is there and `value` is NULL. - SQL Server encrypts the login itself, so the password never crosses in the clear. `useTls` encrypts the readings too and checks the server's certificate. `insecureSkipVerify` encrypts without checking it. - A reading already there is skipped, so sending one twice is one row.
 
-The table, if you'd rather make it yourself:
+Here is the table, if you'd rather make it yourself:
 
 ```sql
 CREATE TABLE dbo.hotloop_history (
@@ -188,12 +180,11 @@ CREATE TABLE dbo.hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-One kind for both: they speak the same protocol and take the same statements
-here, and both are run in the test suite.
+One kind covers both. They speak the same protocol and take the same statements here, and both are run in the test suite.
 
-- The port defaults to 3306, the table to `hotloop_history`. A name with the database in front (`other.hotloop`) is used as given. The database has to exist; HotLoop makes the table, not the database. - The table HotLoop makes is InnoDB with `ts` as `DATETIME(6)` in UTC, `value` as `DOUBLE`, `string_val` as `LONGTEXT`, and the primary key `(device_id, tag_name, ts)`. The names are `utf8mb4_bin`, because HotLoop's tag names are case sensitive and the servers' default collation isn't: `Temp` and `TEMP` would be one key. That key is why a tag name can be 512 characters at most, and a longer one is refused as a reading and said so. - **INSERT is the only privilege it needs** once the table is there, and CREATE the first time if you'd rather HotLoop made it. It doesn't read the table, and it doesn't use `ON DUPLICATE KEY UPDATE`, which would ask for UPDATE too: a reading that's already there is a duplicate on the primary key, and that is skipped. - **NaN and the infinities go in with their time and quality and no number.** `DOUBLE` can't hold them, so `value` is NULL. - A duplicate on some other unique index somebody added is not the same reading: it's refused and said so, like a check constraint. - `useTls` encrypts and checks the server's certificate; `insecureSkipVerify` encrypts without checking it. Without `useTls` the password still doesn't cross in the clear (MySQL 8's default login sends it encrypted with the server's key), but anybody in the middle could swap that key, so say `useTls` for anything that isn't on the plant's own wire.
+- The port defaults to 3306, and the table to `hotloop_history`. A name with the database in front (`other.hotloop`) is used as given. The database has to exist, because HotLoop makes the table and not the database. - The table HotLoop makes is InnoDB. Its `ts` is `DATETIME(6)` in UTC, its `value` is `DOUBLE` and its `string_val` is `LONGTEXT`. The primary key is `(device_id, tag_name, ts)`. The names are `utf8mb4_bin`. HotLoop's tag names are case sensitive and the servers' default collation isn't, so `Temp` and `TEMP` would be one key. That key is why a tag name can be 512 characters at most. HotLoop refuses a longer one as a reading and says so. - **INSERT is the only privilege it needs** once the table is there. Add CREATE the first time if you'd rather HotLoop made the table. HotLoop doesn't read the table, and it doesn't use `ON DUPLICATE KEY UPDATE`, which would ask for UPDATE too. A reading that is already there is a duplicate on the primary key, and HotLoop skips it. - **NaN and the infinities go in with their time and quality and no number.** `DOUBLE` can't hold them, so `value` is NULL. - A duplicate on some other unique index somebody added is not the same reading. HotLoop refuses it and says so, like a check constraint. - `useTls` encrypts and checks the server's certificate, while `insecureSkipVerify` encrypts without checking it. Without `useTls` the password still doesn't cross in the clear. MySQL 8's default login sends it encrypted with the server's key. Anybody in the middle can swap that key, though. Say `useTls` for anything that isn't on the plant's own wire.
 
-The table, if you'd rather make it yourself:
+Here is the table, if you'd rather make it yourself:
 
 ```sql
 CREATE TABLE hotloop_history (
@@ -214,50 +205,19 @@ CREATE TABLE hotloop_history (
  "org":"plant","database":"hotloop","password":"<an API token>","useTls":true}
 ```
 
-The same target talks to InfluxDB 2 and to InfluxDB 3, over plain HTTP
-(`/api/v2/write`, line protocol, microsecond timestamps). Both answer it, so
-there is no driver to pin and nothing to choose.
+One target talks to InfluxDB 2 and InfluxDB 3, over plain HTTP (`/api/v2/write`, line protocol, microsecond timestamps). Both answer it, so there is no driver to pin and nothing to choose.
 
-- The port defaults to 8086, InfluxDB 2's. InfluxDB 3 listens on 8181 unless
-  you changed it, so give the port.
-- `database` is the bucket. `org` is InfluxDB 2's organization, and InfluxDB 2
-  wants one: without it every write is a 400 that says so, and the target is
-  down with that message. InfluxDB 3 has no organizations, so leave it out.
-- `password` is the API token. It needs write on the bucket (InfluxDB 2) or
-  on the database (InfluxDB 3). HotLoop doesn't make the bucket. A bucket that
-  isn't there is a 404, which is the target down, not readings refused.
-  InfluxDB 3 makes a database when one is written to.
-- `table` is the measurement, `hotloop_history` unless you say otherwise.
-- A reading is a point. The device and the tag are tags, so each HotLoop tag
-  is one series. The number (`value`) or the text (`string_val`) and the
-  quality (`quality`) are fields. Sending a reading twice overwrites itself.
-- **NaN and the infinities go in with their time and quality and no `value`
-  field.** Line protocol has no way to write them.
-- InfluxDB holds a field's type for good (per shard in 2, per column in 3). If
-  something else already wrote a number into `string_val` or text into
-  `value`, HotLoop's readings of the other kind are refused, counted, and
-  named in the system log, and the rest go in.
-- A 401 or 403 (a token it doesn't know or one that can't write) is the target
-  down, not a refusal: nothing is thrown away, and the readings go in the
-  moment the token is right.
-- `useTls` switches to `https` and checks the certificate;
-  `insecureSkipVerify` doesn't check it.
+- The port defaults to 8086, InfluxDB 2's. InfluxDB 3 listens on 8181 unless you changed it, so give the port. - `database` is the bucket. `org` is InfluxDB 2's organization, and InfluxDB 2 wants one. Without it every write is a 400 that says so, and the target is down with that message. InfluxDB 3 has no organizations, so leave it out. - `password` is the API token, and it needs write on the bucket (InfluxDB 2) or on the database (InfluxDB 3). HotLoop doesn't make the bucket. A bucket that isn't there is a 404, which is the target down and not readings refused. InfluxDB 3 makes a database when one is written to. - `table` is the measurement, `hotloop_history` unless you say otherwise. - A reading is a point. The device and the tag are tags, so each HotLoop tag is one series. The number (`value`) or the text (`string_val`) and the quality (`quality`) are fields. Sending a reading twice overwrites itself. - **NaN and the infinities go in with their time and quality and no `value` field.** Line protocol can't write them. - InfluxDB holds a field's type for good (per shard in 2, per column in 3). Suppose something else already wrote a number into `string_val` or text into `value`. HotLoop's readings of the other kind are then refused, counted and named in the system log. The rest go in. - A 401 or 403 is the target down and not a refusal. It means a token HotLoop doesn't know, or one that can't write. HotLoop throws nothing away, and the readings go in the moment the token is right. - `useTls` switches to `https` and checks the certificate, and `insecureSkipVerify` doesn't check it.
 
 ### From the chart
 
-A deployment can name its InfluxDB so nobody adds it in Settings. In the chart that is `historian.influx`: `address`
-(host:port), `database` (the bucket), `org`, and `existingSecret` holding the API token. It is on by default and waits for
-an address, the way the edge publisher waits for a broker. On start HotLoop makes a target named by `historian.influx.id`. That is `influxdb` unless you change it. If the target is already there, HotLoop updates it. What the chart names, the address, bucket,
-organization and token, the chart owns. A target somebody switched off in Settings stays off. The EmberNET App Store's Unified namespace starter fills these in. It uses the InfluxDB it installs beside HotLoop and Grafana. So history lands where Grafana reads it.
+A deployment can name its InfluxDB, so nobody has to add it in Settings. In the chart that is `historian.influx`: `address` (host:port), `database` (the bucket), `org`, and `existingSecret` holding the API token. It is on by default and waits for an address, the way the edge publisher waits for a broker. On start HotLoop makes a target named by `historian.influx.id`. That is `influxdb` unless you change it. If the target is already there, HotLoop updates it.
+
+The chart owns what it names: the address, bucket, organization and token. A target somebody switched off in Settings stays off. The EmberNET App Store's Unified namespace starter fills these in. It uses the InfluxDB it installs beside HotLoop and Grafana, so history lands where Grafana reads it.
 
 ## Kafka API (event stream)
 
-Not a database: a stream. Every reading the historian keeps goes to a Kafka
-topic, and, if you give it a second topic, so does every line HotLoop writes to
-its own system log (alarms, devices going up and down, configuration changes).
-It speaks the Kafka API, so Apache Kafka, Redpanda and anything else that
-answers that protocol take it. Same queue, same catch-up from HotLoop's own
-history, same "a broker that's down slows nothing down" as every other target.
+A Kafka target is a stream and not a database. Every reading the historian keeps goes to a Kafka topic. Give it a second topic, and every line HotLoop writes to its own system log goes there too. That covers alarms, devices going up and down, and configuration changes. It speaks the Kafka API, so Apache Kafka, Redpanda and anything else that answers that protocol take it. It uses the same queue and the same catch-up from HotLoop's own history as every other target. It makes the same promise too: a broker that's down slows nothing down.
 
 ```json
 {"id":"plant-stream","name":"Plant event stream","kind":"kafka","address":"kafka1.plant.local:9093,kafka2.plant.local:9093",
@@ -265,34 +225,13 @@ history, same "a broker that's down slows nothing down" as every other target.
  "options":{"sasl":"scram-sha-512","caCert":"-----BEGIN CERTIFICATE-----...","eventsTopic":"hotloop.events"}}
 ```
 
-- `address` is a list of brokers, comma separated, port 9092 unless given. One
-  is enough to start from: the broker says where the rest are.
-- `table` is the topic for readings (`hotloop.tags` unless you say otherwise).
-  `options.eventsTopic` is the topic for events, `hotloop.events` when you add
-  the target from the form or leave it out of the API call, and empty for no
-  events. The two can't be the same topic.
-- HotLoop makes the topics if they aren't there, with the broker's own default
-  partitions and replication. A login that can't make them is a target that's
-  down with the broker's reason, so make them first if yours can't.
-- `options.sasl` is `scram-sha-512`, `scram-sha-256` or `plain`, with the
-  `username` and `password`. PLAIN sends the password as it is, so HotLoop
-  refuses it without `useTls`. A login the broker turns down is **down**, with
-  "the broker refused the login" in the status, never "refusing readings".
-- `useTls` checks the broker's certificate. If it was signed by your own CA,
-  put the CA in `options.caCert` as PEM. `insecureSkipVerify` encrypts without
-  checking.
-- Mutual TLS, Kerberos, OAuth and a schema registry are set up the same way, in the sections below.
+- `address` is a list of brokers, comma separated, port 9092 unless given. One is enough to start from, because the broker says where the rest are. - `table` is the topic for readings (`hotloop.tags` unless you say otherwise). `options.eventsTopic` is the topic for events. It is `hotloop.events` when you add the target from the form or leave it out of the API call. It is empty for no events. The two can't be the same topic. - HotLoop makes the topics if they aren't there, with the broker's own default partitions and replication. A login that can't make them is a target that is down with the broker's reason. Make the topics first if yours can't. - `options.sasl` is `scram-sha-512`, `scram-sha-256` or `plain`, with the `username` and `password`. PLAIN sends the password as it is, so HotLoop refuses it without `useTls`. A login the broker turns down is **down**, with "the broker refused the login" in the status. It is never "refusing readings". - `useTls` checks the broker's certificate, and a certificate from your own CA goes in `options.caCert` as PEM. `insecureSkipVerify` encrypts without checking. - Mutual TLS, Kerberos, OAuth and a schema registry are set up the same way, in the sections below.
 
 ### Signing in
 
-Everything here is on the same form as the rest (Settings, Historian targets), and in the same API body. Secrets are written and never read back. The API says which are stored (`secretsSet`). A secret left out of an update stays as it is, while `""` clears it. They are sealed with the key in
-`HOTLOOP_SECRET_KEY_FILE`, the same as the password.
+Everything here is on the same form as the rest (Settings, Historian targets), and in the same API body. HotLoop writes secrets and never reads them back, and the API says which are stored (`secretsSet`). A secret left out of an update stays as it is, and `""` clears it. HotLoop seals them with the key in `HOTLOOP_SECRET_KEY_FILE`, the same as the password.
 
-**Mutual TLS.** For a broker that asks every client for a certificate
-(`ssl.client.auth=required`). Put the client certificate, and any chain behind
-it, in `options.clientCert` as PEM. Put its key in `secrets.clientKey`. It works
-with or without a SASL login on top, and needs `useTls`. A broker that wants a certificate and gets none is **down**, with its own words
-(`tls: certificate required`).
+**Mutual TLS.** Use it for a broker that asks every client for a certificate (`ssl.client.auth=required`). Put the client certificate, and any chain behind it, in `options.clientCert` as PEM. Put its key in `secrets.clientKey`. It works with or without a SASL login on top, and needs `useTls`. A broker that wants a certificate and gets none is **down**, with its own words (`tls: certificate required`).
 
 ```json
 {"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
@@ -312,9 +251,7 @@ down makes the target **down**, with the KDC's reason.
  "secrets":{"keytab":"BQIAAAA..."}}
 ```
 
-**OAuth (SASL/OAUTHBEARER).** `options.sasl` is `oauthbearer`. HotLoop is a client of your identity provider (Keycloak, Entra ID, Okta, anything that has the client credentials grant). `username` is the client id and `options.oauthTokenUrl` is the token endpoint. `secrets.oauthSecret` is the client secret, and `options.oauthScope` is an optional scope. HotLoop takes a token when
-a connection signs in and keeps it until it is about to end. It needs `useTls`,
-because a bearer token is as good as a password to whoever reads it. A secret the identity provider turns down is **down** with its answer. A token the broker doesn't accept is the broker's.
+**OAuth (SASL/OAUTHBEARER).** Set `options.sasl` to `oauthbearer`. HotLoop is a client of your identity provider, and anything with the client credentials grant works (Keycloak, Entra ID, Okta). `username` is the client id and `options.oauthTokenUrl` is the token endpoint. `secrets.oauthSecret` is the client secret, and `options.oauthScope` is an optional scope. HotLoop takes a token when a connection signs in and keeps it until it is about to end. It needs `useTls`, because a bearer token is as good as a password to whoever reads it. A secret the identity provider turns down is **down** with its answer. A token the broker doesn't accept is the broker's.
 
 ```json
 {"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
@@ -326,15 +263,7 @@ because a bearer token is as good as a password to whoever reads it. A secret th
 
 Give `options.registryUrl` and the records carry their schema by number, the way Confluent's serializers write them. So Confluent's own consumers, ksqlDB, Flink, Spark and kcat read them with no code of ours. It works with any registry that speaks Confluent's REST API. That covers Confluent Schema Registry, Apicurio Registry (its `/apis/ccompat/v7` address), Karapace and Redpanda's.
 
-- `options.registryFormat` is `avro` (the default once there is a registry URL),
-  `json` (JSON Schema) or `protobuf`.
-- `options.registryUser` and `secrets.registryPassword` are the registry's
-  basic login, when it has one.
-- HotLoop registers its schemas under `<topic>-value` (the registry's default
-  subject naming) each time the target connects. Registering what the registry
-  already holds is a no-op. If the subject holds a schema this one clashes with, the target is **down** with the registry's words. It does not write records nobody can read.
-- With `https`, the target's `caCert` and `insecureSkipVerify` apply to the
-  registry too.
+- `options.registryFormat` is `avro` (the default once there is a registry URL), `json` (JSON Schema) or `protobuf`. - `options.registryUser` and `secrets.registryPassword` are the registry's basic login, when it has one. - HotLoop registers its schemas under `<topic>-value` (the registry's default subject naming) each time the target connects. Registering what the registry already holds is a no-op. If the subject holds a schema this one clashes with, the target is **down** with the registry's words. It writes no records nobody can read. - With `https`, the target's `caCert` and `insecureSkipVerify` apply to the registry too.
 
 Each record's value is the wire format. It is byte `0`, then the 4 byte schema id from the registry (big endian). For Protobuf, the message index `0` follows. The payload is Avro binary, Protobuf, or, for JSON Schema, the same JSON as above. The key stays
 `deviceId/tag`. `content-type` says `application/avro`, `application/x-protobuf`
@@ -345,8 +274,7 @@ set to backward compatibility keeps taking them.
 
 Avro is HotLoop's own encoder over [hamba/avro](https://github.com/hamba/avro) (MIT). Protobuf is written with the Go protobuf library's wire encoding.
 
-**What lands on the readings topic.** One JSON object per reading, keyed
-`deviceId/tag` so one tag's readings stay in order on one partition:
+**What lands on the readings topic.** HotLoop writes one JSON object per reading. The key is `deviceId/tag`, so one tag's readings stay in order on one partition:
 
 ```json
 {"ts":"2026-10-31T12:00:00.123456Z","deviceId":"press-01","tag":"Zone1_Temp","value":21.5,"quality":"good","unit":"°C"}
@@ -354,97 +282,48 @@ Avro is HotLoop's own encoder over [hamba/avro](https://github.com/hamba/avro) (
 {"ts":"2026-10-31T12:00:00Z","deviceId":"press-01","tag":"Speed","value":null,"nonFinite":"NaN","quality":"bad"}
 ```
 
-A number is `value`; text is `text` with `value` null; JSON can't carry NaN or
-an infinity, so those say `nonFinite` (`NaN`, `+Inf`, `-Inf`) and `value` is
-null. A field is only ever added to this, never changed. Headers:
-`hotloop-type: reading` and `content-type: application/json`. The record's own
-timestamp is when it was produced; the time of the reading is `ts`.
+A number is `value`, and text is `text` with `value` null. JSON can't carry NaN or an infinity, so those say `nonFinite` (`NaN`, `+Inf`, `-Inf`) and `value` is null. HotLoop only ever adds a field to this and never changes one. The headers are `hotloop-type: reading` and `content-type: application/json`. The record's own timestamp is when it was produced, and the time of the reading is `ts`.
 
-**What lands on the events topic.** One JSON object per system log line, keyed
-by its subject (or its category when it has none), `hotloop-type: event`:
+**What lands on the events topic.** HotLoop writes one JSON object per system log line. The key is its subject, or its category when it has none, and the header is `hotloop-type: event`:
 
 ```json
 {"at":"2026-10-31T12:00:00.456Z","severity":"warning","category":"alarm","subject":"press-01/Zone1_Temp",
  "actor":"system","message":"Zone 1 is over 250","detail":{"limit":250,"value":251.5}}
 ```
 
-`detail` is the JSON the line carried, as JSON, or text when it wasn't JSON.
-Lines about the historian targets themselves are left out, or a broker that's
-down would report itself down to itself.
+`detail` is the JSON the line carried, as JSON, or text when it wasn't JSON. HotLoop leaves out lines about the historian targets themselves, because a broker that's down would report itself down to itself.
 
-**It is at least once, and events are best effort.**
-- Readings: delivery is acknowledged by every in-sync replica, and the catch-up
-  after an outage overlaps what already went out, so a reading can
-  arrive twice. `deviceId`, `tag` and `ts` name a duplicate; a consumer that
-  cares drops the repeat. A reading that never reaches the broker is owed and
-  sent from HotLoop's own history, the same as for a database.
-- Events are the live feed. There is no history of them to catch up from, so
-  one produced while the broker is away, or past a full buffer, is lost, and
-  the target's status counts it (`eventsLost`) and the Settings card says so.
-- A broker that vanishes in the middle of a write turns the target **down**
-  within 25 seconds, and the readings in that write are owed. (franz-go would
-  otherwise wait forever on a write it can't prove didn't land; HotLoop lets it
-  give up, which is why a duplicate is possible.)
-- A reading the broker will never take (bigger than a message may be) is
-  refused on its own, counted, and named in the system log, and the rest of its
-  batch still goes.
+**Readings are at least once, and events are best effort.** - Readings: the broker's in-sync replicas all acknowledge delivery. The catch-up after an outage overlaps what went out before, so a reading can arrive twice. `deviceId`, `tag` and `ts` name a duplicate, and a consumer that cares drops the repeat. A reading that never reaches the broker is owed and sent from HotLoop's own history, as for a database. - Events are the live feed, with no history to catch up from. One produced while the broker is away, or past a full buffer, is lost. The target's status counts it (`eventsLost`), and the Settings card says so. - A broker that vanishes in the middle of a write turns the target **down** within 25 seconds. The readings in that write are owed. franz-go would otherwise wait forever on a write it can't prove didn't land. HotLoop lets it give up, and that is why a duplicate is possible. - A reading bigger than a message can be is one the broker will never take. HotLoop refuses it on its own, counts it and names it in the system log. The rest of its batch still goes.
 
 ## Azure Event Hubs and Microsoft Fabric
 
-Readings to Azure Event Hubs, and to a Microsoft Fabric Eventstream through its custom endpoint. Both answer on the Kafka API at port 9093. They are two kinds, `eventhubs` and `fabric`. Everything above holds for them. It is the same JSON on the topic, the same queue, the same catch-up, the same at-least-once.
-What they fix for you is the login.
+Send readings to Azure Event Hubs, or to a Microsoft Fabric Eventstream through its custom endpoint. Both answer on the Kafka API at port 9093. They are two kinds, `eventhubs` and `fabric`. Everything above holds for them. The JSON on the topic, the queue, the catch-up and the at-least-once promise are all the same. What they fix for you is the login.
 
 ```json
 {"id":"cloud","name":"Plant to Azure","kind":"eventhubs",
  "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
 ```
 
-- The password is the **connection string** Azure gives out for the event hub. It is under Settings, Shared access policies. For Fabric, it is the Eventstream's custom endpoint, Kafka tab. HotLoop reads the namespace from `Endpoint=` and the hub
-  from `EntityPath=`, so the string alone is a whole target. Give `address` (`name.servicebus.windows.net`) and `table` (the hub) too when the string is the namespace's. It has no `EntityPath`.
-- TLS is on, the login is SASL PLAIN with the user `$ConnectionString`, and the
-  port is 9093. None of that can be changed on these kinds, and `insecureSkipVerify`
-  is ignored.
-- **The event hub has to exist.** Azure does not make one when a Kafka client
-  asks, so HotLoop doesn't try. A hub that isn't there is the target down, with "there is no event hub named ...". It connects by itself once the hub is made.
-- The system log feed (`eventsTopic`) is off unless you set it through the API
-  to a second hub you made.
-- The producer asks every replica to confirm, and does not ask for an idempotent
-  write. A retry can
-  land twice, which the stream already says: `deviceId`, `tag` and `ts` name it.
-- A shared access policy with **Send** is enough. A namespace on the Basic tier
-  has no Kafka endpoint at all (Azure's limit): use Standard or above.
+- The password is the **connection string** Azure gives out for the event hub. It is under Settings, Shared access policies. For Fabric, it is the Eventstream's custom endpoint, Kafka tab. HotLoop reads the namespace from `Endpoint=` and the hub from `EntityPath=`, so the string alone is a whole target. Give `address` (`name.servicebus.windows.net`) and `table` (the hub) too when the string is the namespace's. It has no `EntityPath`. - TLS is on, the login is SASL PLAIN with the user `$ConnectionString`, and the port is 9093. None of that can be changed on these kinds, and `insecureSkipVerify` is ignored. - **The event hub has to exist.** Azure does not make one when a Kafka client asks, so HotLoop doesn't try. A hub that isn't there is the target down, with "there is no event hub named ...". It connects by itself once the hub is made. - The system log feed (`eventsTopic`) is off unless you set it through the API to a second hub you made. - The producer asks every replica to confirm. It does not ask for an idempotent write. A retry can land twice, which the stream already says: `deviceId`, `tag` and `ts` name it. - A shared access policy with **Send** is enough. A namespace on the Basic tier has no Kafka endpoint at all (Azure's limit), so use Standard or above.
 
-**Verified:** the login, the connection string, the missing hub and the whole target contract (outage, restart, hung broker, retention). The proof is a real Apache Kafka 4.4.0 with TLS, the `$ConnectionString` login and topic auto-creation off.
-**Next:** the same contract run against an Azure Event Hubs namespace and a Fabric Eventstream.
+**Verified:** the login, the connection string, the missing hub and the target contract, against Apache Kafka 4.4.0. The contract covers outage, restart, hung broker and retention. The broker ran with TLS, the `$ConnectionString` login and topic auto-creation off. **Next:** the same contract run against an Azure Event Hubs namespace and a Fabric Eventstream.
 
 ## Amazon S3 and S3-compatible stores
 
-Readings written as objects to Amazon S3, or to anything that speaks its API. That is Garage (the store EmberNET runs itself), MinIO, Ceph, Wasabi and Cloudflare R2. One object for each batch, newline-delimited JSON, one reading to a line. It is the same JSON the Kafka kind puts on a topic (see above). So what reads one reads the other. Athena, Fabric, Spark and DuckDB all read it as it lies.
+You can write readings as objects to Amazon S3 or to anything that speaks its API. That covers Garage (the store EmberNET runs itself), MinIO, Ceph, Wasabi and Cloudflare R2. Each batch is one object of newline-delimited JSON, with one reading to a line. It is the same JSON the Kafka kind puts on a topic (see above). So what reads one reads the other, and Athena, Fabric, Spark and DuckDB all read it as it lies.
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
  "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
 ```
 
-- `address` is the endpoint. Empty means Amazon S3 in `options.region`
-  (`s3.us-east-2.amazonaws.com`, over TLS). A store of your own is
-  `host:port`, with `useTls` on or off as it is set up. Amazon's own endpoints are addressed with the bucket in the host name. Every other endpoint has it in the path, which is what Garage and MinIO want.
-- `database` is the bucket and `table` is the folder in it (`hotloop` unless you
-  say otherwise). The bucket has to exist: HotLoop makes none.
-- `username` is the access key id and `password` the secret access key. The key
-  needs `s3:PutObject` and `s3:ListBucket` (HotLoop looks at the bucket when it
-  connects, and writes).
-- `options.region` is the region the request is signed for, `us-east-1` unless you
-  say otherwise. Garage answers only to the one it was set up with, and says so.
-- The CA of a store with a certificate of its own goes in `options.caCert`, as for Kafka.
+- `address` is the endpoint. Empty means Amazon S3 in `options.region` (`s3.us-east-2.amazonaws.com`, over TLS). A store of your own is `host:port`, with `useTls` on or off as it is set up. Amazon's own endpoints put the bucket in the host name. Every other endpoint puts it in the path, which is what Garage and MinIO want. - `database` is the bucket and `table` is the folder in it (`hotloop` unless you say otherwise). The bucket has to exist, because HotLoop makes none. - `username` is the access key id and `password` the secret access key. The key needs `s3:PutObject` and `s3:ListBucket`, because HotLoop looks at the bucket when it connects, and writes. - `options.region` is the region the request is signed for, `us-east-1` unless you say otherwise. Garage answers only to the one it was set up with, and says so. - The CA of a store with a certificate of its own goes in `options.caCert`, as for Kafka.
 
-**What the keys look like:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. The folder and hour are those of the first reading in the batch (UTC). The tail is eight hex digits of the batch's own hash. The same batch sent twice is the same key and replaces itself. The catch-up after an outage overlaps what went out live. A batch that only overlaps is another object. So the stream is at least once, as the Kafka kind's is. `deviceId`, `tag` and `ts` name a duplicate. The `dt=` and `hh=` folders are what Athena and Spark read as partitions.
+**What the keys look like:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. The folder and hour are those of the first reading in the batch (UTC). The tail is eight hex digits of the batch's own hash. The same batch sent twice is the same key and replaces itself. The catch-up after an outage overlaps what went out live. A batch that only overlaps is another object, so the stream is at least once, as the Kafka kind's is. `deviceId`, `tag` and `ts` name a duplicate. The `dt=` and `hh=` folders are what Athena and Spark read as partitions.
 
-A wrong key is the target down. So is a wrong secret, a wrong region and a bucket that is not there. The status shows what S3 said. No Amazon SDK is in HotLoop. HotLoop signs the requests itself with Signature Version 4. The test holds the signer to Amazon's own worked examples.
+A wrong key is the target down. So is a wrong secret, a wrong region and a bucket that is not there. The status says what S3 said. No Amazon SDK is in HotLoop. HotLoop signs the requests with Signature Version 4 itself, and its test holds the signer to Amazon's own worked examples.
 
-**Verified:** the whole target contract (outage, restart, hung store, retention),
-the login and region refusals, and every object read back. The proof is Garage 2.4.1. The signer is checked against two examples out of Amazon's documentation.
-**Next:** the same contract run against Amazon S3 itself.
+**Verified:** the whole target contract, the login and region refusals, and every object read back, against Garage 2.4.1. The contract covers outage, restart, hung store and retention. The signer was checked against two examples out of Amazon's documentation. **Next:** the same contract run against Amazon S3 itself.
 
 HotLoop speaks the Kafka API through
 [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause). Its Kerberos

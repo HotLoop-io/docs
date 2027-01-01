@@ -177,7 +177,7 @@ Gateway beside it already holds the session. Ask the Gateway's endpoint. See
 
 ### The logbook
 
-`get_logbook` is the timeline `GET /api/logbook` serves (see [LOGBOOK.md](LOGBOOK.md)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment`, by `actor`, by `kinds`, and by `minutes` back (default a day). An `equipment` is an id, name or path, and everything under it, and a name that matches two nodes is an error listing both. An `actor` is part of the name, so `mcp:` finds everything any agent did. A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
+`get_logbook` is the timeline `GET /api/logbook` serves (see [Logbook](/iot/logbook/)): state changes, writes, alarm transitions, automation runs and configuration changes, newest first. It narrows by `entity`, by `equipment`, by `actor`, by `kinds`, and by `minutes` back (default a day). An `equipment` is an id, name or path, and everything under it, and a name that matches two nodes is an error listing both. An `actor` is part of the name, so `mcp:` finds everything any agent did. A page with more after it ends by saying what to pass as `before` for the next. For "what happened before this went wrong" it is the better `recent_events`: the equipment's own state changes are in it, and the Safe writes' lines are not in it twice.
 
 ### Scripts
 

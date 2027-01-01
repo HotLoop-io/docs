@@ -9,7 +9,7 @@ editUrl: false
 Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
-Your operators already run the line from an Ignition Perspective project, and nobody wants to rebuild every view by hand. Hand HotLoop the project and every view comes across as a Glass screen. Each one keeps its layout and its components, and its colors and text still follow the plant. Its buttons write, and its faceplates, popups, page navigation and role checks all stay. The line runs from HotLoop Edge, Gateway or IoT. The old screens are the customer's data, imported and never part of the product.
+Your operators already run the line from an Ignition Perspective project. Hand HotLoop the project, and every view comes across as a Glass screen. It keeps its layout, its components, and its colors and text that follow the plant. It keeps its buttons that write, its faceplates and popups, its page navigation and its role checks. The line runs from HotLoop Edge, Gateway or IoT. The old screens are the customer's data, imported and never part of the product.
 
 ## Hand HotLoop the project: a dry run first, then the import
 
@@ -20,7 +20,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` says which HotLoop device each Ignition tag provider is. For example, `[edge]Motor1/Sts_Run` is the tag `Motor1/Sts_Run` on the device `plc-1`. Run it with `dryRun=true` first, because the report says everything and saves nothing. Then run it without. It checks every screen and every tag before it saves the first, so an import with any problem saves nothing. The route is [`POST /api/dashboards/import/perspective`](/iot/api/). An agent has `perspective_import` ([Agent access](/iot/mcp/)), which is a dry run unless it says otherwise.
+`provider` says which HotLoop device each Ignition tag provider is. For example, `[edge]Motor1/Sts_Run` is the tag `Motor1/Sts_Run` on the device `plc-1`. Run it with `dryRun=true` first. The report says everything and saves nothing. Then run it without. It checks every screen and every tag before it saves the first. An import with any problem saves nothing. The route is [`POST /api/dashboards/import/perspective`](/iot/api/). An agent has `perspective_import` ([Agent access](/iot/mcp/)), which is a dry run unless it says otherwise.
 
 The import needs two things from the install. The first is the tags the screens read and write, imported on the device first. The tags of the project come over with the device's tag import. The second is a device for every provider. Every tag that is not there is listed in the report.
 
@@ -57,19 +57,19 @@ Nothing is dropped quietly. The report lists, with the view and the element:
 * every picture that was scaled to fit,
 * every tag provider that has no device, and every tag that is not here.
 
-It also says what came across, so you see elements by type, bindings, handlers, and which tags the screens write. It lists the security levels the project checks and how many places check each.
+It also says what came across. That is elements by type, bindings and handlers. It lists the security levels the project checks and how many places check each. It lists which tags the screens write.
 
 ## The import arms exactly the tags your buttons write
 
-Ignition tags are read and write unless they say otherwise. HotLoop imports a device's tags read only, and never arms a few thousand points at once. The import finds the tags the screens write by running every handler with the parameters its opener gives it. So a motor faceplate that builds `devicePath/OCmd_Start` from the path it was opened with is found. No handler has to name the tag outright. It marks exactly those tags writable, and the answer lists them as `armed`. A point on a discovered device nobody has accepted is not armed, so accept the device first. A tag Ignition marks Read_Only stays read only.
+Ignition tags are read and write unless they say otherwise. HotLoop imports a device's tags read only, because a few thousand points should not be armed at once. The import finds the tags the screens write by running every handler with the parameters its opener gives it. A motor faceplate builds `devicePath/OCmd_Start` from the path it was opened with, so no handler names it outright. The import marks exactly those tags writable. The answer lists them as `armed`. A point on a discovered device nobody has accepted is not armed; accept the device first. A tag Ignition marks Read_Only stays read only.
 
 Every write still meets the write gate, the tag's range, the role, and the audit trail. A button is never a way round them.
 
 ## Security levels
 
-Ignition's `isAuthorized` checks a person's security levels. HotLoop has the same ([Authentication and users](/iot/authentication/)). Levels are named, a person holds them, and a level is a path like `Authenticated/Roles/Maintenance`. A person who holds a level also meets the levels above it on its path.
+Ignition's `isAuthorized` checks a person's security levels. HotLoop has the same ([Authentication and users](/iot/authentication/)). A person holds named levels, such as the path `Authenticated/Roles/Maintenance`. A person who holds a level also meets the levels above it on its path.
 
-The import reads what each handler's guard asks for. A tag that a handler writes only for an authorized person gets those levels as `writeLevels`. The server then refuses a write from anybody who holds none of them, whatever screen or client sent it. A Maintenance technician gets exactly the Maintenance writes, and an operator gets the writes no guard stood in front of. An admin holds every level. The report lists them as `levelled`. Give a person their levels in Settings, Users, or `securityLevels` through the API. The names are the ones the project already uses.
+The import reads what each handler's guard asks for. A tag a handler writes only for a person who is authorized gets those levels as `writeLevels`. The server then refuses a write to it from anybody who holds none of them. That holds whatever screen or client the write came from. A Maintenance technician gets exactly the Maintenance writes. An operator gets the writes no guard stood in front of. An admin holds every level. The report lists them as `levelled`. Give a person their levels in Settings, Users, or `securityLevels` through the API. The names are the ones the project already uses.
 
 ## What the import leaves behind
 

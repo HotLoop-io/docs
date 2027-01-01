@@ -5,90 +5,32 @@ description: "Send alarms to ntfy, Gotify, Discord, webhooks and email, and ackn
 editUrl: false
 ---
 
-Alarm paging, since 4.10.0, page a phone when an alarm is raised at
-03:00. When an alarm is **raised**, HotLoop sends a notification
-through every configured, enabled channel whose priority floor the alarm
-meets. On in the Helm chart since 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), sending nothing until a channel is enabled with its target: a deployment with nobody to
-page has nothing to configure this against.
+Nobody watches a screen at 03:00, so HotLoop pages the person who can act. When an alarm is **raised**, it sends a notification through every enabled channel whose priority floor the alarm meets. Alarm paging has shipped since 4.10.0 and is on in the Helm chart since 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`). It sends nothing until you give a channel its target. A deployment with nobody to page has nothing to configure.
 
-## Why only "raised"
+## Why only "raised" pages a phone
 
-`alarm.Engine.OnTransition` fires on every ISA-18.2 transition, raised,
-cleared, acked, shelved, unshelved. This package listens to all of them but
-acts on exactly one. Paging on every transition would mean an operator's
-phone buzzing when they acknowledge their own alarm, when it clears on its
-own, when someone shelves it for a shift, training them to swipe pages away
-unread the same way a chattering alarm trains them to ignore alarms. Raised
-is the one event that means "something needs a human who might not already be
-looking at a screen," which is the entire reason this package exists.
+The alarm engine fires on every ISA-18.2 transition: raised, cleared, acked, shelved and unshelved. This package listens to all of them and acts on exactly one. A page on every transition would buzz an operator's phone when they acknowledge their own alarm. It would buzz again when the alarm clears and when someone shelves it. That trains people to swipe pages away unread, the way a chattering alarm trains them to ignore alarms. Raised is the one event that needs a human who is not at a screen. So it is the only one that pages.
 
-The one other page is an escalation: the alarm was raised, nobody has
-acknowledged it, and the policy says to tell the next person. It's the same
-alarm still needing somebody, said again to someone else, not a new event. See
-"Escalation".
+The one other page is an escalation. Nobody acknowledged the alarm, and the policy says to tell the next person, so the same alarm reaches someone else. See "Escalation".
 
-One case that looks like an unshelve is really a raise. If the condition comes
-up while an alarm is shelved, nobody has been told, so when the shelve ends
-(timed out or unshelved by hand) the engine records the unshelve and then a
-raise, and the raise pages. An alarm that was already in alarm when it was
-shelved and still is comes back unacknowledged but doesn't page again: it paged
-the first time.
+One case that looks like an unshelve is really a raise. If the condition comes up while an alarm is shelved, nobody has been told. When the shelve ends, by timeout or by hand, the engine records the unshelve and then a raise. The raise pages. An alarm that was in alarm when shelved, and still is, comes back unacknowledged with no second page. It paged the first time.
 
-## Pick the channel that reaches your people
+## Six channels that page a phone with no vendor SDK and no paid account
 
-Six, and that's the list (see "Notifications" in [HotLoop roadmap](/roadmap/) for
-what we're not doing and why). Every one needs no vendor SDK and no paid
-account, matching this project's plan of record: cloud integrations are opt-in
-outbound connections an operator configures, never something this app requires
-to run.
+Six channels ship, and that is the whole list. See "Notifications" in [HotLoop roadmap](/roadmap/) for what we are not doing and why. Every one needs no vendor SDK and no paid account. Cloud integrations are opt-in outbound connections an operator configures, and the app never needs one to run.
 
-- **ntfy**: a push to a phone, with an **Acknowledge** button that acks the
-  alarm straight back into HotLoop. Free, and you can run the server on the
-  plant network with no internet at all. See "Setting up ntfy".
-- **Gotify**: a push to a phone. Free, self-hosted, works with no internet.
-  No buttons and no iPhone app, so it's a pager, not a two-way. See "Setting
-  up Gotify".
-- **Text message**: an SMS to a phone, sent through your EmberNET phone system
-  (Rung). One short text to each number you list, with the alarm's priority,
-  name, message and source. No buttons, so it's a pager. See "Text messages".
-- **Discord webhook**: an embed in a Discord channel, colored by priority,
-  with the tag, value, limit, area and line. Paste a URL and it works. Critical
-  alarms can ping a role. No buttons. See "Discord".
-- **Discord bot**: the same message, with **Acknowledge** and **Shelve**
-  buttons that act on the alarm and record who pressed them. The presses come
-  back over a connection HotLoop opens to Discord, so the plant needs no public
-  address. See "Discord".
+- **ntfy**: a push to a phone with an **Acknowledge** button that acks the alarm straight back into HotLoop. It is free, and the server can run on the plant network with no internet at all. See "Set up ntfy pushes with an Acknowledge button". - **Gotify**: a free, self-hosted push that works with no internet. It has no buttons and no iPhone app, so it pages and does not take a reply. See "Set up Gotify pushes on a plant with no internet". - **Text message**: an SMS through your EmberNET phone system (Rung). Each number you list gets one short text with the alarm's priority, name, message and source. It has no buttons, so it pages only. See "Send alarm texts through the phone system you already run". - **Discord webhook**: an embed in a Discord channel, colored by priority, with the tag, value, limit, area and line. Paste a URL and it works, and Critical alarms can ping a role. It has no buttons. See "Discord pages a channel and takes Acknowledge and Shelve presses". - **Discord bot**: the same message with **Acknowledge** and **Shelve** buttons that act on the alarm and record who pressed them. The presses return over a connection HotLoop opens to Discord, so the plant needs no public address. See "Discord pages a channel and takes Acknowledge and Shelve presses".
+- **Webhook**: a POST of HotLoop's own JSON body to a configured URL. The fields are `alarmId`, `name`, `priority`, `priorityLabel`, `message`, `deviceId`, `tagName`, `raisedAt` and `event`. The `event` is `raised`, or `escalated` for an escalation. It works with anything that takes the JSON you send it, such as your own script behind a small HTTP listener, Node-RED, or a "catch any webhook" trigger in a workflow tool. Pointed at an ntfy topic it pages with the raw JSON as the text, so use the ntfy channel instead. A summary (see "Rate limits and summaries") has `event` `summary` and an `alarms` list naming every alarm in it.
 
-- **Webhook**: a POST of HotLoop's own JSON body (`alarmId`, `name`,
-  `priority`, `priorityLabel`, `message`, `deviceId`, `tagName`, `raisedAt`,
-  `event`, which is `raised`, or `escalated` for an escalation) to a configured URL. It works with anything that takes whatever
-  JSON you send it: your own script behind a small HTTP listener, Node-RED, or a "catch any webhook" trigger in a workflow tool. (Pointed at an ntfy
-  topic it pages, with the raw JSON as the text; use the ntfy channel above
-  instead.) A summary (see "Rate limits and summaries") has `event`
-  `summary` and an `alarms` list naming every alarm in it. It does not work with services that want the body in their own
-  shape. Discord answers 400 because there's no `content` or `embeds`. Slack,
-  Teams and Google Chat want their own text field. Pushover wants its `token`,
-  `user` and `message` fields, and PagerDuty's Events API wants a
-  `routing_key`, an `event_action` and a `payload`. Point the webhook at one of
-  those and every page fails. Discord has channels of its own that build the
-  body Discord expects; use those.
-- **Email over SMTP**: sent through whatever relay an operator already has
-  (a corporate mail server, a transactional-email provider's SMTP endpoint, a
-  self-hosted relay). No API key, no vendor library: `net/smtp` and a
-  hand-built plain-text message. Many phones already surface email as a push
-  notification on their own, and many paging tools accept an email-to-SMS
-  bridge address as a "contact method", so this one channel alone covers a
-  meaningful slice of "pages a phone" with zero paid dependency.
+The webhook does not fit services that want the body in their own shape. Discord answers 400 because there is no `content` or `embeds`. Slack, Teams and Google Chat want their own text field. Pushover wants its `token`, `user` and `message` fields, and PagerDuty's Events API wants a `routing_key`, an `event_action` and a `payload`. For Discord, use the Discord channels, which build the body Discord expects. - **Email over SMTP**: sent through the relay you already run, whether a corporate mail server, a provider's SMTP endpoint or a self-hosted relay. It needs no API key and no vendor library, only a plain-text message HotLoop builds itself. Many phones surface email as a push on their own. Many paging tools also accept an email-to-SMS bridge address as a contact method, so this one channel covers most of "page a phone" with nothing to buy.
 
 ## Where alarms go: Settings
 
-Every channel is on by default and idle until it has somewhere to send. An enabled
-channel with no destination never stops HotLoop starting, it waits and says so.
-An admin gives each one its destination under Settings, "Where alarms and readings
-go": the webhook URL, the email relay and recipients, the ntfy server and topic,
-the Gotify server and token, the Discord webhook URL, the Discord bot's token and
-channel, and the edge publisher's broker and Sparkplug group. Each shows what it
-is doing (sending, waiting for a destination, off) and what it is missing.
+Every channel is on by default and idle until it has somewhere to send. An enabled channel with no destination never stops HotLoop starting, so it waits and says so. An admin gives each channel its destination under Settings, "Where alarms and readings go":
+
+- the webhook URL - the email relay and recipients - the ntfy server and topic - the Gotify server and token - the Discord webhook URL - the Discord bot's token and channel - the edge publisher's broker and Sparkplug group
+
+Each channel shows what it is doing (sending, waiting for a destination, off) and what it is missing.
 
 - The alarm channels apply the moment the setting is saved: the dispatcher is
   rebuilt in place, what the old channels were holding back goes out first, and
@@ -106,42 +48,22 @@ is doing (sending, waiting for a destination, off) and what it is missing.
 - `GET /api/destinations` and `PUT /api/destinations/{kind}` are the routes; the
   PUT needs `settings.write`. See [the HTTP API](/iot/api/).
 
-## The webhook URL is never printed
+## Keep the webhook URL out of every log
 
-For a lot of receivers the URL is the password. Discord puts the token in the
-path (`/api/webhooks/{id}/{token}`), ntfy takes it as `?auth=`, Google Chat as
-`?key=` and `?token=`. Anyone holding the URL can post to your channel. So when
-a send fails, the error names the scheme and host and nothing else:
+For many receivers the URL is the password. Discord puts the token in the path (`/api/webhooks/{id}/{token}`), ntfy takes it as `?auth=`, and Google Chat as `?key=` and `?token=`. Anyone holding the URL can post to your channel. So when a send fails, the error names the scheme and host and nothing else:
 
 ```
 webhook request to https://discord.com failed: context deadline exceeded
 webhook https://ntfy.example.com returned 401 Unauthorized
 ```
 
-That's the same text in the log, in the audit event and in the
-`POST /api/notify/test` response. The host is enough to tell which receiver
-broke; the path and the query never leave the process. A URL that fails
-validation at startup isn't repeated in that error either. If you need to see
-the URL, look at `HOTLOOP_NOTIFY_WEBHOOK_URL` where you set it.
+The same text appears in the log, in the audit event and in the `POST /api/notify/test` response. The host is enough to tell which receiver broke, and the path and query never leave the process. A URL that fails validation at startup is not repeated in that error either. To see the URL, read `HOTLOOP_NOTIFY_WEBHOOK_URL` where you set it.
 
-## Set up ntfy
+## Set up ntfy pushes with an Acknowledge button
 
-[ntfy](https://ntfy.sh) is a publish/subscribe push server. HotLoop publishes
-each alarm to a topic; the ntfy app on the phone subscribes to it.
+[ntfy](https://ntfy.sh) is a publish/subscribe push server. HotLoop publishes each alarm to a topic, and the ntfy app on the phone subscribes to it.
 
-1. Run a server, or use ntfy.sh. On a plant network, run your own
-   (`binwiederhier/ntfy`, one container) and lock it down: set
-   `auth-default-access: deny-all`, create a user for HotLoop that may write
-   the topic, and one per person that may read it. On ntfy.sh, or any server
-   anyone can reach, **the topic name is the password**: anybody who guesses it
-   reads your alarms. Make it long and random.
-2. Give HotLoop an access token (`ntfy token add hotloop`) or a username and
-   password for that user.
-3. Set `HOTLOOP_PUBLIC_URL` to the address a phone reaches HotLoop at, for
-   example `https://hotloop.plant.example`. Without it the notification still
-   arrives, but with no Acknowledge button and no tap-to-open, because the phone
-   would have nowhere to send either.
-4. Configure it and restart:
+1. Run a server, or use ntfy.sh. On a plant network, run your own (`binwiederhier/ntfy`, one container) and lock it down. Set `auth-default-access: deny-all`, create a user for HotLoop that can write the topic, and one user per person that can read it. On ntfy.sh, or any server anyone can reach, **the topic name is the password**, because anybody who guesses it reads your alarms. Make it long and random. 2. Give HotLoop an access token (`ntfy token add hotloop`) or a username and password for that user. 3. Set `HOTLOOP_PUBLIC_URL` to the address a phone reaches HotLoop at, for example `https://hotloop.plant.example`. Without it the notification still arrives, but with no Acknowledge button and no tap-to-open, because the phone has nowhere to send either. 4. Configure it and restart:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -152,12 +74,9 @@ HOTLOOP_NOTIFY_NTFY_TOKEN=tk_...
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-5. `POST /api/notify/test` sends a test notification. It has no Acknowledge
-   button, because there's no alarm behind it to acknowledge.
+5. `POST /api/notify/test` sends a test notification. It has no Acknowledge button, because no alarm sits behind it to acknowledge.
 
-The URL is the server alone. The topic goes in its own setting, never in the
-URL: that way HotLoop knows which part is the secret and keeps it out of every
-error, log line and audit event.
+The URL is the server alone. The topic goes in its own setting and never in the URL. That tells HotLoop which part is the secret, so it stays out of every error, log line and audit event.
 
 What arrives:
 
@@ -170,29 +89,17 @@ What arrives:
 | Tap | Opens HotLoop's alarm list, when `HOTLOOP_PUBLIC_URL` is set |
 | Button | **Acknowledge**, when `HOTLOOP_PUBLIC_URL` is set. See "Acknowledge links" |
 
-### How iPhone alerts work
+### iPhone and ntfy on a plant with no internet
 
-Android works with no internet at all: the ntfy app keeps its own connection to
-your server and gets every message instantly over the plant Wi-Fi.
+Android works with no internet at all. The ntfy app keeps its own connection to your server and gets every message instantly over the plant Wi-Fi.
 
-iPhones don't. Apple only lets a push through its own servers (APNs), and only
-ntfy.sh can talk to APNs. A self-hosted server has to be configured with
-`upstream-base-url: https://ntfy.sh`, and then it forwards a poll request (no
-message content, just "something arrived on this topic") to ntfy.sh, which
-wakes the phone, which then fetches the message from your server. So on a plant
-with no internet, iPhones do not get instant notifications from a self-hosted
-ntfy. They see them when the app is opened. If your people carry iPhones and
-the plant is air-gapped, ntfy is not your pager; email through a relay is, or
-Discord if the plant can reach it. Gotify has no iPhone app at all.
+iPhones take one extra step. Apple only lets a push through its own servers (APNs), and only ntfy.sh can talk to APNs. Configure a self-hosted server with `upstream-base-url: https://ntfy.sh`. It then forwards a poll request to ntfy.sh with no message content, only "something arrived on this topic". ntfy.sh wakes the phone. The phone fetches the message from your server. On a plant with no internet, iPhones see self-hosted ntfy messages when the app is opened. Do your people carry iPhones in an air-gapped plant? Page through email over a relay, or through Discord if the plant can reach it. Gotify has no iPhone app at all.
 
-The Acknowledge button is a request from the phone to `HOTLOOP_PUBLIC_URL`, so
-the phone has to be able to reach that address: on the plant Wi-Fi, or through
-whatever VPN you use. It works the same on either platform.
+The Acknowledge button is a request from the phone to `HOTLOOP_PUBLIC_URL`. The phone needs a route to that address, on the plant Wi-Fi or through your VPN. It works the same on either platform.
 
-## Set up Gotify
+## Set up Gotify pushes on a plant with no internet
 
-[Gotify](https://gotify.net) is a small self-hosted push server with an Android
-app. No internet needed, no account anywhere.
+[Gotify](https://gotify.net) is a small self-hosted push server with an Android app. It needs no internet and no account anywhere.
 
 1. Run `gotify/server` and log in to its web UI.
 2. Under **Apps**, create an application called HotLoop. Copy its token.
@@ -206,50 +113,25 @@ HOTLOOP_NOTIFY_GOTIFY_TOKEN=A...
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-The token goes in the `X-Gotify-Key` header, never as `?token=` in the URL,
-where it would end up in every proxy's access log.
+The token goes in the `X-Gotify-Key` header. It never goes in the URL as `?token=`, where it would land in every proxy's access log.
 
-Priorities map onto what the Android app does with them: Critical 10 and High 8
-are high importance (sound and a heads-up pop-up), Medium 5 is a normal
-notification with sound, Low 2 is silent. The message is Markdown (the alarm's
-name bold, the details as a list, the alarm's own text escaped so a name with an
-asterisk in it reads as that name), and tapping it opens HotLoop's alarm list
-when `HOTLOOP_PUBLIC_URL` is set.
+Priorities map onto what the Android app does with them. Critical 10 and High 8 are high importance, with sound and a heads-up pop-up. Medium 5 is a normal notification with sound, and Low 2 is silent. The message is Markdown, with the alarm's name in bold and the details as a list. The alarm's own text is escaped, so a name with an asterisk in it reads as that name. Tapping it opens HotLoop's alarm list when `HOTLOOP_PUBLIC_URL` is set.
 
-**No acknowledge.** Gotify notifications have no action buttons, so there's no
-way to put an Acknowledge button on one, and we won't fake it with a link that
-acknowledges on a plain GET: link previewers and security scanners open links
-on their own, and an alarm must never be acknowledged by a robot. Acknowledge
-in HotLoop. **No iPhone app** either.
+**Acknowledge in HotLoop.** Gotify notifications have no action buttons, and we do not fake one with a link that acknowledges on a plain GET. Link previewers and security scanners open links on their own. A robot must never acknowledge an alarm. Gotify also has **no iPhone app**.
 
-## Send text messages
+## Send alarm texts through the phone system you already run
 
-HotLoop sends a text through the phone system you already run, Rung, and never
-talks to a carrier itself. Under **Settings > Where alarms and readings go**,
-open **Text message** and enter three things:
+HotLoop sends a text through Rung, the phone system you already run, and never talks to a carrier itself. Under **Settings > Where alarms and readings go**, open **Text message** and enter three things:
 
-- **Phone system endpoint**: your Rung's text endpoint. An install without the
-  identity starts and runs as always, with no tunnel and no texts.
-- **Token**: the token Rung minted for this deployment. It is a secret and is
-  never shown again.
-- **Phone numbers**: comma separated, US or Canada, written any way (`216-555-0100`,
-  `+1 216 555 0100`).
+- **Phone system endpoint**: your Rung's text endpoint. On EmberNET a pod has no DNS for Flux names, so HotLoop runs EmberNET's Flux tunnel beside the app (the chart's Flux sidecar, on by default, started when the Store has made the release's Flux identity). An install without the identity starts and runs as always, with no tunnel and no texts. - **Token**: the token Rung minted for this deployment. It is a secret and is never shown again. - **Phone numbers**: comma separated, US or Canada, written any way (`216-555-0100`, `+1 216 555 0100`).
 
-Each alarm at or above the channel's priority (High by default) becomes one text to every number. An example is `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. A text is cut at 450 characters. A
-summary names the first three alarms and counts the rest. A number Rung refuses
-does not hold back the others, and the error says how many failed, never which
-number. The chart takes the same settings under `notify.sms` (`url`, `token` or `existingSecret`, `to`, `minPriority`). The environment takes them as `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` and `_ENABLED`.
+Each alarm at or above the channel's priority (High by default) becomes one text to every number. An example is `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. A text is cut at 450 characters, and a summary names the first three alarms and counts the rest. A number Rung refuses does not hold back the others. The error says how many failed and never which number. The chart takes the same settings under `notify.sms` (`url`, `token` or `existingSecret`, `to`, `minPriority`). The environment takes them as `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` and `_ENABLED`.
 
-## Discord
+## Discord pages a channel and takes Acknowledge and Shelve presses
 
-Two ways in. The webhook is a pager: paste a URL, get alarms in a channel. The
-bot is a two-way: the same messages with **Acknowledge** and **Shelve**
-buttons, and the audit trail says which person pressed them. Both need the
-plant to reach Discord over the internet (outbound HTTPS to `discord.com`, and
-for the bot a WebSocket to `*.discord.gg`). Neither needs Discord to reach the
-plant.
+Discord comes in two ways. The webhook is a pager, so you paste a URL and alarms land in a channel. The bot is a two-way that sends the same messages plus **Acknowledge** and **Shelve** buttons, and the audit trail says which person pressed them. Both need the plant to reach Discord over the internet. That means outbound HTTPS to `discord.com` and, for the bot, a WebSocket to `*.discord.gg`. Neither needs Discord to reach the plant.
 
-### What arrives
+### What arrives in the Discord channel
 
 | <span class="sr-only">Details</span> | <span class="sr-only">Details</span> |
 |---|---|
@@ -261,48 +143,21 @@ plant.
 | Footer | `HotLoop | <HOTLOOP_PLANT_NAME>`, so a server with several plants in it can tell them apart (just `HotLoop` when the plant name isn't set) |
 | Buttons (bot only) | Acknowledge, Shelve 1h, Open in HotLoop |
 
-A flood becomes a summary, the same as every other channel: the first five go
-out, then one message listing the rest, as many names as fit and a count of
-the others, so the count is never cut off.
+A flood becomes a summary, the same as on every other channel. The first five go out. One message then lists the rest, with a count of the others so the count is never cut off.
 
-Discord refuses a message that's too long (2000 characters of text, 256 of
-title, 4096 of description, 25 fields, 6000 in all), and a refused message is a
-page that didn't go out. So HotLoop cuts to fit, on a character boundary, with
-`...` where it cut.
+Discord refuses a message that is too long: 2000 characters of text, 256 of title, 4096 of description, 25 fields and 6000 in all. A refused message is a page that never went out. So HotLoop cuts to fit on a character boundary and marks the cut with `...`.
 
 ### Nobody gets pinged by accident
 
-Every message goes out with `allowed_mentions: {"parse": []}`. Without it
-Discord pings whatever the text mentions, so an alarm somebody named
-"@everyone tank overflow" would wake the whole server. With it, nothing in the
-text pings anyone. The one exception is the role you configure for Critical
-(`..._CRITICAL_ROLE`), which is named explicitly as the only mention allowed, and
-only on a Critical alarm or a summary with a Critical alarm in it. A test
-notification never pings. The alarm's own text is Markdown-escaped too, so a
-name with `*` in it reads as that name and a `<@&role>` in a name is shown, not
-used.
+Every message goes out with `allowed_mentions: {"parse": []}`. Without it Discord pings whatever the text mentions, so an alarm someone named "@everyone tank overflow" would wake the whole server. With it, nothing in the text pings anyone. The one exception is the role you configure for Critical (`..._CRITICAL_ROLE`). It is the only mention allowed, and only on a Critical alarm or a summary that holds one. A test notification never pings. The alarm's own text is Markdown-escaped too. A name with `*` in it reads as that name, and a `<@&role>` in a name is shown and never used.
 
-For the ping to work the role has to be mentionable: in the server's role
-settings turn on **Allow anyone to @mention this role**, or give the bot the
-**Mention @everyone, @here, and All Roles** permission.
+For the ping to work, the role has to be mentionable. In the server's role settings, turn on **Allow anyone to @mention this role**. Or give the bot the **Mention @everyone, @here, and All Roles** permission.
 
 ### Discord's rate limits and bans
 
-Discord answers "too fast" with a 429 and says how long to wait, in the body
-(`retry_after`, to the millisecond) and in `X-RateLimit-Reset-After`. That's
-how long HotLoop waits before the retry, inside the usual three attempts and
-30 seconds (see "Retries"). When Discord says the budget is spent before it
-refuses (`X-RateLimit-Remaining: 0`), the next send waits for the reset
-instead of drawing a 429.
+Discord answers "too fast" with a 429 and says how long to wait. It gives the time in the body (`retry_after`, to the millisecond) and in `X-RateLimit-Reset-After`. HotLoop waits that long before the retry, inside the usual three attempts and 30 seconds (see "Retries"). When Discord says the budget is spent before it refuses (`X-RateLimit-Remaining: 0`), the next send waits for the reset and never draws a 429.
 
-Discord bans the address of anything that racks up 10,000 refused requests
-(401, 403, 429) in ten minutes, and the ban takes every Discord integration on
-that address with it. So when Discord answers **401, 403 or 404** (a wrong or
-deleted webhook, a bad bot token, a channel the bot can't see), HotLoop
-**switches that channel off** after that one request. It logs it once, every
-alarm after that is refused without a request (and audited as not sent, so
-"was anybody told" still has an answer), and it shows in `GET /api/diagnostics`
-under `notify.channels`, with the reason and when:
+Discord bans the address of anything that racks up 10,000 refused requests (401, 403, 429) in ten minutes. The ban takes every Discord integration on that address with it. So when Discord answers **401, 403 or 404**, HotLoop **switches that channel off** after that one request. Those answers mean a wrong or deleted webhook, a bad bot token or a channel the bot cannot see. HotLoop logs it once. Every alarm after that is refused without a request and audited as not sent. So "was anybody told" still has an answer. The channel shows in `GET /api/diagnostics` under `notify.channels`, with the reason and the time:
 
 ```json
 {"channel": "discord-webhook", "broken": true,
@@ -310,17 +165,11 @@ under `notify.channels`, with the reason and when:
  "since": "2026-09-27T03:00:01Z"}
 ```
 
-Fix the setting and restart HotLoop. A 500 or no answer at all doesn't switch
-anything off; those are retried like any other channel's.
+Fix the setting and restart HotLoop. A 500 or no answer at all switches nothing off, and HotLoop retries those like any other channel's.
 
-### Setting up the webhook
+### Set up the Discord webhook
 
-1. In Discord, open the channel's settings (the gear), **Integrations**,
-   **Webhooks**, **New Webhook**. Name it HotLoop. **Copy Webhook URL**.
-2. Optional: a role to ping on Critical. Turn on **Developer Mode** (User
-   Settings, Advanced), then right-click the role in Server Settings, Roles,
-   and **Copy Role ID**. It's a number, not a name.
-3. Configure it and restart:
+1. In Discord, open the channel's settings (the gear), then **Integrations**, **Webhooks**, **New Webhook**. Name it HotLoop and choose **Copy Webhook URL**. 2. Optional: pick a role to ping on Critical. Turn on **Developer Mode** (User Settings, Advanced), then right-click the role in Server Settings, Roles, and choose **Copy Role ID**. It is a number, not a name. 3. Configure it and restart:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -332,44 +181,19 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 
 4. `POST /api/notify/test` sends a test message.
 
-**The whole URL is the password.** Anyone holding it can post to your channel
-as the webhook. HotLoop never prints it: not in the log, not in an error, not
-in an audit event, not in an API response, and a URL that fails validation at
-startup isn't repeated in that error either. In the Helm chart it goes into a
-Secret. If it leaks, delete the webhook in Discord and make a new one.
+**The whole URL is the password.** Anyone holding it can post to your channel as the webhook. HotLoop never prints it, so it stays out of the log, every error, every audit event and every API response. A URL that fails validation at startup is not repeated in that error either. In the Helm chart it goes into a Secret. If it leaks, delete the webhook in Discord and make a new one.
 
-A webhook can't carry a button that does anything, so there's no Acknowledge
-here. The title links to the alarm list in HotLoop. For buttons, use the bot.
+A webhook cannot carry a button that does anything, so it has no Acknowledge. The title links to the alarm list in HotLoop. For buttons, use the bot.
 
-### Setting up the bot
+### Set up the Discord bot for Acknowledge and Shelve buttons
 
-1. Go to the [Discord developer portal](https://discord.com/developers/applications),
-   **New Application**, call it HotLoop. The **Application ID** on the General
-   Information page is what the invite link needs.
-2. **Bot** tab: **Reset Token** and copy it. Discord shows it once. That's
-   `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. On the same page turn **Public Bot**
-   off, so nobody but you can add it to a server, and leave all three
-   **Privileged Gateway Intents** off. HotLoop asks Discord for no events at
-   all (intents 0); button presses arrive regardless.
-3. Invite it to your server with the least it needs, View Channels, Send
-   Messages and Embed Links (permissions `19456`), and no other scope than
-   `bot`:
+1. Go to the [Discord developer portal](https://discord.com/developers/applications), choose **New Application** and call it HotLoop. The **Application ID** on the General Information page is what the invite link needs. 2. On the **Bot** tab, choose **Reset Token** and copy it, because Discord shows it once. That is `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. On the same page turn **Public Bot** off, so only you can add it to a server, and leave all three **Privileged Gateway Intents** off. HotLoop asks Discord for no events at all (intents 0), and button presses arrive regardless. 3. Invite it to your server with the least it needs: View Channels, Send Messages and Embed Links (permissions `19456`), and no scope other than `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Add **Mention @everyone, @here, and All Roles** (`permissions=150528`) only
-   if the Critical role isn't mentionable and you'd rather not make it so.
-   Editing its own message after a press needs no permission; that goes
-   through the press itself.
-4. The channel: with Developer Mode on, right-click it, **Copy Channel ID**. If
-   the channel is private, add the bot's role to it.
-5. The roles that may press the buttons. Make a role (say, "Alarm ack"), give
-   it to the people who may acknowledge from Discord, and copy its id. Shelving
-   takes an alarm off the list for an hour, so it has its own setting; it can
-   be the same role or a narrower one.
-6. Configure it and restart:
+   Add **Mention @everyone, @here, and All Roles** (`permissions=150528`) when the Critical role is not mentionable and you would rather keep it that way. Editing its own message after a press needs no permission, because that goes through the press itself. 4. Copy the channel id. With Developer Mode on, right-click the channel and choose **Copy Channel ID**. If the channel is private, add the bot's role to it. 5. Name the roles that can press the buttons. Make a role, say "Alarm ack", give it to the people who can acknowledge from Discord, and copy its id. Shelving takes an alarm off the list for an hour, so it has its own setting. It can be the same role or a narrower one. 6. Configure it and restart:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -382,111 +206,41 @@ HOTLOOP_NOTIFY_DISCORD_BOT_CRITICAL_ROLE=323456789012345678
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-7. The log says `connected to the Discord Gateway; Discord buttons work`, and
-   `GET /api/diagnostics` shows `"gateway": {"connected": true}` under the
-   `discord` channel. `POST /api/notify/test` posts a test message (no
-   buttons, there's no alarm behind it).
+7. The log says `connected to the Discord Gateway; Discord buttons work`, and `GET /api/diagnostics` shows `"gateway": {"connected": true}` under the `discord` channel. `POST /api/notify/test` posts a test message with no buttons, because no alarm sits behind it.
 
-**Until you set the roles, nobody can press anything.** With
-`HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES` or `_SHELVE_ROLES` empty, every press of
-that button is refused, the person pressing it is told which setting is empty,
-and HotLoop says so at startup:
+**Until you set the roles, nobody can press anything.** With `HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES` or `_SHELVE_ROLES` empty, every press of that button is refused. The person pressing it is told which setting is empty, and HotLoop says so at startup:
 
 ```
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-A button anyone in the server can press is not a default to
-ship: servers collect people.
+A button anyone in the server can press is no default to ship, because servers collect people.
 
-**Who pressed it.** An acknowledgement from Discord is recorded under
-`discord:<username>#<user id>` (the id, because a Discord username can be
-changed and the id can't), with the note "acknowledged from Discord by alice
-(1010...)". To record it under the HotLoop user instead, map them:
-`HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`.
-The mapping only names the actor. It doesn't check the HotLoop user's
-permissions: the Discord role is what decides who may press.
+**Who pressed it.** An acknowledgement from Discord is recorded under `discord:<username>#<user id>`, with the note "acknowledged from Discord by alice (1010...)". It uses the id because a Discord username can change and the id cannot. To record it under the HotLoop user instead, map them: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. The mapping only names the actor. It does not check the HotLoop user's permissions, because the Discord role decides who can press.
 
-**Shelve** shelves for `HOTLOOP_NOTIFY_DISCORD_BOT_SHELVE`, one hour by
-default, at most 24 hours like any shelve. It's a fixed time, not a menu:
-at 03:00 one button that does one known thing beats a dropdown. It refuses an
-alarm that's back to normal (shelving it would hide whatever trips it next)
-and one that's already shelved.
+**Shelve** shelves for `HOTLOOP_NOTIFY_DISCORD_BOT_SHELVE`, one hour by default and 24 hours at most, like any shelve. It is a fixed time and not a menu. At 03:00 one button that does one known thing beats a dropdown. It refuses an alarm that is back to normal, since shelving it would hide the next trip. It also refuses one that is already shelved.
 
-After a press, the message says who did what and when, and both buttons go
-gray, so the next person to look at the channel sees it's handled. A refused
-press is answered only to the person who pressed it, with the reason, and
-recorded in the system log.
+After a press, the message says who did what and when, and both buttons go gray. The next person to open the channel sees it is handled. A refused press is answered only to the person who pressed it, with the reason. HotLoop also records it in the system log.
 
-### How a press is authorized
+### How a button press is authorized
 
-The same machinery as ntfy's Acknowledge link (see "Acknowledge links"), plus
-Discord's own word on who pressed:
+A press uses the same machinery as ntfy's Acknowledge link (see "Acknowledge links"), plus Discord's own word on who pressed:
 
-- **The button is signed.** Each button carries a token signed with the same
-  secret as the ack links, for that action (acknowledge or shelve, signed in,
-  so one can't be replayed as the other), on that alarm, raised at that
-  moment. Discord allows a button 100 characters of data and an alarm id can
-  be 64, so this is a compact form of the same claim: 8 bytes of raise time, 4
-  of expiry and a 96-bit HMAC. Forging one means guessing 96 bits, one Discord
-  press per guess, from inside the server with the right role.
-- **The person holds a role you named.** Discord tells the bot the presser's
-  roles with the press, over the bot's own authenticated connection. Anyone
-  who can hand out roles in your server can hand out this one, so treat those
-  roles like the permission they are.
-- **The occurrence is still current.** The engine checks, under its own lock,
-  that the alarm's current raise is the one on the button. Yesterday's message
-  can't acknowledge today's trip.
-- **Once.** The first action on an occurrence from any notification (ntfy or
-  Discord) is recorded and every later one refused. Two people pressing at
-  once: one wins, the other is told.
-- **Expiring.** After `HOTLOOP_NOTIFY_ACK_TTL` (12 hours) the buttons stop
-  working; act in HotLoop instead.
+- **The button is signed.** Each button carries a token signed with the same secret as the ack links, for that action, on that alarm, raised at that moment. The action (acknowledge or shelve) is signed in, so one cannot be replayed as the other. Discord allows a button 100 characters of data and an alarm id can run to 64, so this is a compact form of the same claim: 8 bytes of raise time, 4 of expiry and a 96-bit HMAC. Forging one means guessing 96 bits, one Discord press per guess, from inside the server with the right role. - **The person holds a role you named.** Discord tells the bot the presser's roles with the press, over the bot's own authenticated connection. Anyone who can hand out roles in your server can hand out this one, so treat those roles like the permission they are. - **The occurrence is still current.** The engine checks, under its own lock, that the alarm's current raise is the one on the button, so yesterday's message cannot acknowledge today's trip. - **Once.** The first action on an occurrence from any notification, ntfy or Discord, is recorded and every later one is refused. When two people press at once, one wins and the other is told. - **Expiring.** After `HOTLOOP_NOTIFY_ACK_TTL` (12 hours) the buttons stop working, so you act in HotLoop instead.
 
-The bot token is a credential for the whole bot. It is never logged, never in
-an error, never in an API response; in the Helm chart it goes in a Secret. So
-is each press's own interaction token, which Discord gives the bot for fifteen
-minutes to answer it. If the bot token leaks, reset it in the developer
-portal.
+The bot token is a credential for the whole bot. HotLoop never logs it and never puts it in an error or an API response. In the Helm chart it goes in a Secret. The same holds for each press's own interaction token, which Discord gives the bot for fifteen minutes to answer it. If the bot token leaks, reset it in the developer portal.
 
-### The Gateway connection
+### The Discord Gateway connection that carries the presses
 
-Presses arrive over the Discord Gateway, a WebSocket HotLoop opens to Discord
-and keeps open. The client is HotLoop's own, on
-[gorilla/websocket](https://github.com/gorilla/websocket) (v1.5.3, pinned; it
-was already in this module's dependency graph, it's small and it's the most
-used WebSocket library in Go). We didn't take a Discord library such as
-discordgo: it's a whole Discord SDK (REST, voice, a state cache) for the one
-event we need, and this project doesn't carry vendor SDKs. The client:
+Presses arrive over the Discord Gateway, a WebSocket that HotLoop opens to Discord and keeps open. The client is HotLoop's own, on [gorilla/websocket](https://github.com/gorilla/websocket) (v1.5.3, pinned). It was already in this module's dependency graph, and it is small and the most used WebSocket library in Go. We skipped a Discord library such as discordgo, because a whole Discord SDK is far more than the one event we need. This project carries no vendor SDKs. The client does this:
 
-- identifies with intents 0, so Discord sends it nothing but presses;
-- heartbeats at the interval Discord gives, answers a heartbeat request at
-  once, and treats a heartbeat that isn't acknowledged as a dead connection;
-- resumes the session after a drop, a Reconnect (op 7) or a resumable Invalid
-  Session (op 9), so a press made while it was reconnecting is replayed, not
-  lost; a session that can't be resumed waits one to five seconds and starts
-  a new one;
-- identifies no more than once every five seconds, and not at all when
-  Discord says the day's session starts are used up, until they reset;
-- reconnects with a backoff that doubles from one second to a minute;
-- stops for good on a refused token or refused intents, switches the channel
-  off and shows it in `/api/diagnostics`, rather than reconnecting forever.
+- It identifies with intents 0, so Discord sends it nothing but presses. - It heartbeats at the interval Discord gives and answers a heartbeat request at once. A heartbeat that is not acknowledged counts as a dead connection. - It resumes the session after a drop, a Reconnect (op 7) or a resumable Invalid Session (op 9). A press made while it was reconnecting is replayed and never lost. A session that cannot be resumed waits one to five seconds and starts a new one. - It identifies no more than once every five seconds. When Discord says the day's session starts are used up, it waits for the reset. - It reconnects with a backoff that doubles from one second to a minute. - It stops for good on a refused token or refused intents, switches the channel off and shows it in `/api/diagnostics`. It never reconnects forever.
 
-Discord gives the bot three seconds to answer a press, so the first thing
-HotLoop does is answer "got it" (a deferred update), then does the work. That
-answer is also what keeps two HotLoop replicas from both acting on one press:
-both receive it, Discord takes the first answer and refuses the second, and
-the replica that was refused stops. Run as an MCP helper (`--mcp-stdio`),
-HotLoop doesn't open a Gateway connection at all; the real one handles the
-presses.
+Discord gives the bot three seconds to answer a press. HotLoop first answers "got it" (a deferred update) and then does the work. That answer also keeps two HotLoop replicas from both acting on one press. Both receive it, Discord takes the first answer and refuses the second, and the refused replica stops. Run as an MCP helper (`--mcp-stdio`), HotLoop opens no Gateway connection at all, and the real one handles the presses.
 
-## Rate limits and summaries
+## Rate limits and summaries keep a flood from burying the one alarm that matters
 
-A power dip or a PLC reboot trips forty alarms in a second. One send per alarm
-gets a Discord webhook's IP banned, trips ntfy's per-IP limit, and buries the
-one alarm that matters under thirty-nine that don't on the phone that gets them.
-So every channel has a budget, a token bucket: a burst that may go out at once,
-then one more every refill.
+A power dip or a PLC reboot trips forty alarms in a second. One send per alarm gets a Discord webhook's IP banned and trips ntfy's per-IP limit. It also buries the one alarm that matters under thirty-nine that do not. So every channel has a budget, a token bucket. A burst goes out at once, then one more every refill.
 
 | Channel | Default burst | Then one every |
 |---|---|---|
@@ -502,9 +256,7 @@ Change them per channel with `HOTLOOP_NOTIFY_<CHANNEL>_BURST` and
 `HOTLOOP_NOTIFY_<CHANNEL>_REFILL` (`WEBHOOK`, `SMTP`, `NTFY`, `GOTIFY`,
 `DISCORD_WEBHOOK`, `DISCORD_BOT`).
 
-What the budget allows goes out on its own, straight away. What it doesn't is
-held, and when the next send is due everything held goes out as **one**
-summary:
+What the budget allows goes out on its own, straight away. HotLoop holds the rest, and when the next send is due everything held goes out as **one** summary:
 
 ```
 7 more alarms raised in the last 12 s:
@@ -513,90 +265,27 @@ summary:
 ...
 ```
 
-No alarm is dropped: the summary names every one, up to 25, and counts the
-rest ("...and 13 more"). It's as severe as the worst alarm in it, and the audit
-event for it lists every alarm id it stood for. It has no Acknowledge button,
-because there's no single alarm for it to acknowledge. If only one alarm was
-held, it goes out as itself, button and all. Once alarms are being held, new
-ones join the batch even if the budget has come back, so a summary never
-arrives after an alarm raised later than everything in it. On shutdown, whatever
-is still held goes out at once, over budget: the choice then is between one
-send too many and alarms nobody is ever told about.
+No alarm is dropped. The summary names every one, up to 25, and counts the rest ("...and 13 more"). It is as severe as the worst alarm in it. The audit event for it lists every alarm id it stood for. It has no Acknowledge button, because no single alarm exists for it to acknowledge. If only one alarm was held, it goes out as itself, button and all. Once alarms are being held, new ones join the batch even when the budget has come back. A summary never arrives after an alarm raised later than everything in it. On shutdown, whatever is still held goes out at once, over budget. One send too many beats alarms nobody hears about.
 
-The budget is per channel, so a flood that has the SMTP relay queueing doesn't
-hold up ntfy, and each channel's floor still applies: a Low alarm never ends up
-in the summary of a channel set to High and above.
+The budget is per channel, so a flood that has the SMTP relay queueing does not hold up ntfy. Each channel's floor still applies. A Low alarm never ends up in the summary of a channel set to High and above.
 
-## Retries
+## Retries finish inside 30 seconds and report the failure
 
-A send that gets a 429, a 5xx, or no answer at all (refused, reset, timed out)
-is tried again, up to three attempts in all, all inside 30 seconds of the first.
-When the receiver says how long to wait (`Retry-After`, in seconds or as a
-date), that's how long we wait; otherwise one second, then two. A receiver that
-asks for longer than the 30 seconds has left is not waited on: the failure is
-reported now, saying so. After 30 seconds a page that hasn't gone out is better
-reported as failed, in the log and the audit trail, than retried quietly for
-minutes while the alarm sits there.
+A send that gets a 429, a 5xx or no answer at all (refused, reset, timed out) is tried again. It gets up to three attempts, all inside 30 seconds of the first. The receiver can say how long to wait (`Retry-After`, in seconds or as a date). HotLoop waits exactly that long. Otherwise it waits one second, then two. HotLoop does not wait on a receiver that asks for longer than the 30 seconds left. It reports the failure at once and says why. After 30 seconds, a page that has not gone out is reported as failed in the log and the audit trail. That beats retrying quietly for minutes while the alarm sits there.
 
-Any other 4xx (a wrong token, a topic the user can't write, a malformed
-request) is never retried. It'll be the same answer every time until somebody
-fixes the configuration, and Discord bans an IP that keeps sending requests it
-has already refused.
+Any other 4xx (a wrong token, a topic the user cannot write, a malformed request) is never retried. It gives the same answer every time until somebody fixes the configuration. Discord also bans an IP that keeps sending requests it has already refused.
 
-`POST /api/notify/test` makes exactly one attempt per channel. A test is asking
-what the channel does right now, and a retry would make a flaky receiver look
-fine.
+`POST /api/notify/test` makes exactly one attempt per channel. A test asks what the channel does right now, and a retry would make a flaky receiver look fine.
 
 ## Acknowledge links
 
-The Acknowledge button on an ntfy notification is a request to
-`POST /api/notify/ack/{token}` on `HOTLOOP_PUBLIC_URL`. The person pressing it
-at 03:00 isn't logged in to anything, so **the token is the whole
-authorization**. That only works if the token is unforgeable, narrow, single use
-and short-lived, and each of those is enforced:
+The Acknowledge button on an ntfy notification is a request to `POST /api/notify/ack/{token}` on `HOTLOOP_PUBLIC_URL`. The person pressing it at 03:00 is not logged in to anything, so **the token is the whole authorization**. That works because the token is unforgeable, narrow, single use and short-lived, and HotLoop enforces each of those:
 
-- **Unforgeable.** The token is a claim (which alarm, when it was raised, which
-  channel, when the link expires) plus an HMAC-SHA256 of it with a server
-  secret. Change one byte, or sign with any other key, and it's refused. The
-  secret is `HOTLOOP_NOTIFY_ACK_SECRET` if you set it (32 characters at least;
-  `openssl rand -hex 32`). If you don't, HotLoop generates 32 random bytes the
-  first time it needs them and keeps them in its database (the `settings` table,
-  key `notify.ackSecret`), so links keep working across a restart and every
-  replica agrees. It's never shown on the settings screen or in any API
-  response. It is in database backups, like everything else in the database; if
-  that's a problem for you, set the variable from a Kubernetes Secret instead
-  (`notify.ackSecret.existingSecret` in the chart), and it never touches the
-  database. Changing the secret invalidates every link already sent, which is
-  also how you revoke them all at once.
-- **Narrow.** The claim names one alarm **and the moment it was raised**. A
-  button from yesterday's trip of the same alarm can't acknowledge today's,
-  which nobody has seen yet: the engine checks, under the same lock as the
-  acknowledgement, that the alarm's current raise is the one in the claim
-  (`alarm.Engine.AckOccurrence`). The link can acknowledge and nothing else. It
-  can't shelve, clear, write a tag or read anything, so the worst a leaked link
-  can do is exactly what pressing the button would have done.
-- **Single use.** The first use of a link for an occurrence is recorded in the
-  database (`notify_ack_links`), and every later use is refused, even when the
-  alarm needs acknowledging again without a new raise (shelved while still in
-  alarm and unshelved, it comes back unacknowledged). The alarm's own state
-  isn't enough for this; the record is.
-- **Short-lived.** It expires, 12 hours after it's sent by default
-  (`HOTLOOP_NOTIFY_ACK_TTL`, at most 168h). Long enough for "I'll look when I
-  get in", short enough that a screenshot of a notification is not a standing
-  credential.
+- **Unforgeable.** The token is a claim (which alarm, when it was raised, which channel, when the link expires) plus an HMAC-SHA256 of it with a server secret. Change one byte, or sign with any other key, and it is refused. The secret is `HOTLOOP_NOTIFY_ACK_SECRET` if you set it (32 characters at least; `openssl rand -hex 32`). Otherwise HotLoop generates 32 random bytes the first time it needs them and keeps them in its database (the `settings` table, key `notify.ackSecret`). Links keep working across a restart, and every replica agrees. It is never shown on the settings screen or in any API response. It is in database backups, like everything else in the database. To keep it out of the database, set the variable from a Kubernetes Secret (`notify.ackSecret.existingSecret` in the chart). Changing the secret invalidates every link already sent, which is also how you revoke them all at once. - **Narrow.** The claim names one alarm **and the moment it was raised**. A button from yesterday's trip of the same alarm cannot acknowledge today's, which nobody has seen yet. The engine checks, under the same lock as the acknowledgement, that the alarm's current raise is the one in the claim (`alarm.Engine.AckOccurrence`). The link can acknowledge and nothing else. It cannot shelve, clear, write a tag or read anything, so a leaked link can do exactly what pressing the button would have done. - **Single use.** The first use of a link for an occurrence is recorded in the database (`notify_ack_links`), and every later use is refused. That holds even when the alarm needs acknowledging again without a new raise. It happens when an alarm is shelved while still in alarm, then unshelved, and comes back unacknowledged. The alarm's own state is not enough for this, so the record decides. - **Short-lived.** It expires 12 hours after it is sent by default (`HOTLOOP_NOTIFY_ACK_TTL`, at most 168h). That is long enough for "I'll look when I get in" and short enough that a screenshot is no standing credential.
 
-A successful press is an ordinary ISA-18.2 acknowledgement through the alarm
-engine, audited exactly like one from the alarm screen: an alarm event and a
-system-log entry with the actor `notify:ntfy` and the note "acknowledged from
-the ntfy notification". ntfy's HTTP actions don't say which phone pressed the
-button, so there's no person's name to add. When several people share a topic,
-the audit trail says the phone did it, not who. The Discord bot knows the user
-and puts it there (see "Discord").
+A successful press is an ordinary ISA-18.2 acknowledgement through the alarm engine. It is audited exactly like one from the alarm screen, with an alarm event and a system-log entry. The actor is `notify:ntfy` and the note reads "acknowledged from the ntfy notification". ntfy does not say which phone pressed the button. When several people share a topic, the audit trail names the phone and not the person. The Discord bot knows the user and records the person (see "Discord pages a channel and takes Acknowledge and Shelve presses").
 
-Every refusal is answered with what went wrong and recorded in the system log
-under `notify:<channel>` (or `notify:ack-link` for a token too broken to say
-which channel sent it), because a button that silently did nothing is
-indistinguishable from one nobody pressed:
+Every refusal is answered with what went wrong. It is also recorded in the system log under `notify:<channel>`, or `notify:ack-link` for a token too broken to say which channel sent it. A button that silently did nothing looks the same as one nobody pressed, so each refusal says why:
 
 | Answer | Why |
 |---|---|
@@ -605,31 +294,15 @@ indistinguishable from one nobody pressed:
 | 409 | Already used, or the alarm was raised again since, or there's nothing left to acknowledge |
 | 404 | The alarm no longer exists, or acknowledge links are off |
 
-The token itself is never logged, never put in an audit event and never
-returned by any API: for as long as it's valid it's a credential. It does sit in
-the ntfy message, necessarily, so anyone who can read your ntfy topic can press
-the button. Lock the topic down.
+The token is a credential for as long as it is valid. HotLoop never logs it, never puts it in an audit event and never returns it from any API. It does sit in the ntfy message, necessarily, so anyone who can read your ntfy topic can press the button. Lock the topic down.
 
-The endpoint answers with `Access-Control-Allow-Origin: *` so the button also
-works from the ntfy web app, which presses it from its own origin. That gives
-nothing away: nothing on this route reads a cookie or a session.
+The endpoint answers with `Access-Control-Allow-Origin: *`. That makes the button work from the ntfy web app too, which presses it from its own origin. That gives nothing away, because nothing on this route reads a cookie or a session.
 
 ## Escalation
 
-Nobody acknowledged the alarm in N minutes, so the next person gets it. The
-first page goes out exactly as it always did, to every channel whose floor the
-alarm meets. Escalation is what happens after that, if the alarm is still
-sitting there unacknowledged. A page that went to a phone nobody was holding is
-the failure this exists for: at 03:00 the person on call is asleep, and the
-alarm should not wait for them.
+When nobody acknowledges the alarm in N minutes, the next person gets it. The first page goes out exactly as it always did, to every channel whose floor the alarm meets. Escalation is what happens after that, while the alarm still sits there unacknowledged. A page that went to a phone nobody was holding is the failure this exists for. At 03:00 the person on call is asleep, and the alarm does not wait for them.
 
-You set it up in **Settings, Alarm escalation**, or over the API
-(`GET` and `PUT /api/notify/escalation`). It's admin only, because it holds
-people's ntfy topics and decides who gets woken. Unlike the channels, which are
-read from the environment when HotLoop starts, the policy is data you edit and
-it takes effect when you save it. The channels it can use are the ones the
-deployment already configured. Nothing new is added to the list of four, plus
-the webhook and email.
+You set it up in **Settings, Alarm escalation**, or over the API (`GET` and `PUT /api/notify/escalation`). It is admin only, because it holds people's ntfy topics and decides who gets woken. HotLoop reads the channels from the environment when it starts. The policy is data you edit, and it takes effect when you save it. It uses the channels the deployment already configured, which are the four push channels plus the webhook and email.
 
 ### The policy
 
@@ -641,27 +314,13 @@ the webhook and email.
 | `steps` | Up to 10. Each has `afterMinutes` (1 to 1440) and who to tell: `contacts` by name, `channels` by name, or both |
 | `repeatEveryMinutes`, `repeatTimes` | After the last step, send it again this often, this many more times (at most 20). Both zero for no repeat |
 
-A **person** gets a notification of their own. Their `ntfyTopic` is a topic on
-the ntfy server this HotLoop already publishes to, with the same login, so
-their phone subscribes to a topic that is only theirs. Their `emails` go through
-the SMTP relay HotLoop already has. A person with a topic needs ntfy configured,
-and one with an address needs email configured, and the policy is refused with
-that said if they aren't. On a server anybody can reach, a topic is a password:
-make it long and random. The API shows topics to admins and nobody else, and
-they are never in the logbook, the system log or an error.
+A **person** gets a notification of their own. Their `ntfyTopic` is a topic on the ntfy server this HotLoop already publishes to, with the same login. Their phone subscribes to a topic that is only theirs. Their `emails` go through the SMTP relay HotLoop already has. A person with a topic needs ntfy configured, and one with an address needs email configured. HotLoop refuses the policy and says so when either is missing. On a server anybody can reach, a topic is a password, so make it long and random. The API shows topics to admins and nobody else. They never appear in the logbook, the system log or an error.
 
-A **channel** in a step is one of the deployment's own (`ntfy`, `gotify`,
-`smtp`, `webhook`, `discord-webhook`, `discord`) and reaches whoever is on it:
-the shared Discord channel, a Gotify app a crew shares, a webhook into
-something that pages. The policy is refused if a step names one this HotLoop
-hasn't configured, and the answer lists the ones it has.
+A **channel** in a step is one of the deployment's own (`ntfy`, `gotify`, `smtp`, `webhook`, `discord-webhook`, `discord`). It reaches whoever is on it. Examples are the shared Discord channel, a Gotify app a crew shares, or a webhook into something that pages. HotLoop refuses the policy when a step names a channel it has not configured. The answer lists the ones it has.
 
-### When things go out
+### When each escalation step goes out
 
-A step is due `afterMinutes` after the one before it, and the first step
-`afterMinutes` after the alarm was raised. It's a sum from the raise, not from
-when the last send finished, so a slow relay or a restart doesn't stretch the
-schedule you wrote. With steps of 5 and 10 and a repeat of 15 minutes, twice:
+A step is due `afterMinutes` after the one before it. The first step is due `afterMinutes` after the alarm was raised. It is a sum from the raise and not from when the last send finished. A slow relay or a restart never stretches the schedule you wrote. With steps of 5 and 10 and a repeat of 15 minutes, twice:
 
 ```
  0 min  alarm raised: the first page, as always
@@ -671,28 +330,15 @@ schedule you wrote. With steps of 5 and 10 and a repeat of 15 minutes, twice:
 45 min  step 2 again (repeat 2), and that is the last
 ```
 
-### What stops it
+### What stops an escalation
 
-The chain is for one occurrence of one alarm, and it stops, with a row saying
-why, when any of these happens:
+The chain covers one occurrence of one alarm. It stops, with a row saying why, when any of these happens:
 
-- **Somebody acknowledges it.** From anywhere: the alarm screen, the
-  Acknowledge button on ntfy or Discord, the API, an automation. They all end in
-  the alarm engine, and before every step goes out the escalator asks the engine
-  whether this occurrence is still unacknowledged. A hook that arrives late
-  can't make it page an alarm somebody already answered.
-- **It returns to normal.** The alarm is still on the alarm list needing
-  somebody to acknowledge it, but nobody is woken up for something that fixed
-  itself. Change the floor or the steps if you
-  want a different one.
-- **It's shelved.**
-- **It trips again.** That's a new occurrence with its own chain, counted from
-  its own raise. Yesterday's chain never pages for today's alarm.
+- **Somebody acknowledges it.** From anywhere: the alarm screen, the Acknowledge button on ntfy or Discord, the API or an automation. They all end in the alarm engine, and before every step goes out the escalator asks the engine whether this occurrence is still unacknowledged. A hook that arrives late cannot page an alarm somebody already answered. - **It returns to normal.** The alarm stays on the alarm list until somebody acknowledges it, and nobody is woken for something that fixed itself. We made that call, and you change the floor or the steps for a different one. - **It is shelved.** - **It trips again.** That is a new occurrence with its own chain, counted from its own raise, so yesterday's chain never pages for today's alarm.
 
-An alarm somebody answers before step 1 is due leaves no trace in the
-escalation trail at all, which is the system working.
+An alarm somebody answers before step 1 is due leaves no trace in the escalation trail. That means the system is working.
 
-### What arrives
+### What an escalation looks like on the phone
 
 An escalation is the alarm's own notification with its title changed and a line
 added:
@@ -702,152 +348,67 @@ NOT ACKNOWLEDGED 15 min: Boiler Trip
 Nobody has acknowledged this alarm in 15 minutes (step 2 of 4). boiler/Pressure hi 90 (now 95)
 ```
 
-It keeps the alarm's priority, so a Critical one is still max priority on
-Android. It carries the same signed Acknowledge button as the first page on
-ntfy and Discord (see "Acknowledge links"), so the person it wakes can
-acknowledge from where they were told. Gotify and email have no button. A
-webhook gets HotLoop's usual JSON with `event` set to `escalated`.
+It keeps the alarm's priority, so a Critical one is still max priority on Android. On ntfy and Discord it carries the same signed Acknowledge button as the first page (see "Acknowledge links"). The person it wakes acknowledges from where they were told. Gotify and email have no button. A webhook gets HotLoop's usual JSON with `event` set to `escalated`.
 
-A shared channel is paced like any other (see "Rate limits and summaries"), so a
-power dip that leaves forty alarms unacknowledged escalates as one summary,
-"40 alarms nobody has acknowledged", not forty pages and a ban. A person's own
-notification is a send of its own.
+A shared channel is paced like any other (see "Rate limits and summaries"). A power dip that leaves forty alarms unacknowledged escalates as one summary, "40 alarms nobody has acknowledged". It never becomes forty pages and a ban. A person's own notification is a send of its own.
 
-### The audit trail
+### The audit trail for every escalation
 
-Every escalation is a row in the alarm's own trail, which is what the
-[logbook](/iot/logbook/) reads, so it shows up there with no extra setup, filed
-under the alarm with the actor `escalation`:
+Every escalation is a row in the alarm's own trail, which is what the [logbook](/iot/logbook/) reads. It shows up there with no extra setup, filed under the alarm with the actor `escalation`:
 
 ```
 alarm Boiler Trip escalated: boiler/Pressure hi 90 (now 95) (note: step 1 of 2: nobody acknowledged it in 5 min; notified Ana (email), Ana (ntfy))
 alarm Boiler Trip escalation-ended: boiler/Pressure hi 90 (now 95) (note: escalation stopped after 1 sent: acknowledged by notify:ntfy)
 ```
 
-`GET /api/alarms/events` and the logbook's `alarm` kind carry the same rows as
-types `escalated` and `escalation-ended`. A step that reached nobody says so in
-capitals (`NOBODY WAS REACHED`) with each failure after it, and the chain
-carries on to the next step anyway: one dead relay shouldn't stop the page that
-goes out a different way. Saving the policy is in the system log without the
-topics.
+`GET /api/alarms/events` and the logbook's `alarm` kind carry the same rows as types `escalated` and `escalation-ended`. A step that reached nobody says so in capitals (`NOBODY WAS REACHED`) with each failure after it. The chain carries on to the next step anyway. One dead relay never stops the page that goes out a different way. Saving the policy is in the system log without the topics.
 
-### Restarts, and where it runs
+### Escalation survives a restart
 
-The chains live in memory, so a restart at 03:00 in the middle of one can't be
-allowed to lose it. When HotLoop starts it looks at every alarm still
-unacknowledged, reads how many steps the audit rows say went out for that
-occurrence, and carries on from there: it doesn't send step 1 again and it
-doesn't skip step 2. A step that came due while HotLoop was down goes out in
-the first few seconds after it's back. A step that was in flight when the
-process was killed may go out twice, which is the right way round to be wrong
-for an alarm.
+The chains live in memory, and a restart at 03:00 in the middle of one must not lose it. When HotLoop starts it looks at every alarm still unacknowledged. It reads how many steps the audit rows say went out for that occurrence. It carries on from there, so it never sends step 1 again and never skips step 2. A step that came due while HotLoop was down goes out in the first few seconds after it is back. A step in flight when the process was killed can go out twice. That is the right way round to be wrong for an alarm.
 
 A saved policy applies to alarms raised after you save it. A restart picks up
 every alarm still unacknowledged, whenever it was raised.
 
-The Gateway runs it. An `--mcp-stdio` helper doesn't, so one alarm is never
-escalated by two processes.
+The Gateway runs escalation. An `--mcp-stdio` helper does not, so two processes never escalate one alarm.
 
-## TLS on the SMTP channel
+## Email over SMTP upgrades to TLS on its own
 
-The channel upgrades to TLS via STARTTLS automatically whenever the relay
-advertises the extension, regardless of any setting below. This is not
-optional behavior to opt into: Go's own `net/smtp.PlainAuth` refuses to
-transmit a username and password over a connection that is not already TLS
-(or to a server literally named `localhost`), and essentially every real
-provider that requires authentication, Gmail, SendGrid, Mailgun, an ISP's
-relay, requires STARTTLS on port 587 or implicit TLS on 465 (see below) to
-get there. A relay with no
-authentication configured, reachable on an isolated network, may not offer
-STARTTLS at all, and this channel does not require it in that case.
+The channel upgrades to TLS through STARTTLS automatically whenever the relay advertises the extension, whatever the settings below say. Go's own mail library refuses to send a username and password over a connection that is not already TLS. It also refuses a server literally named `localhost`. Essentially every real provider that requires authentication requires STARTTLS on port 587 or implicit TLS on 465 (see below). That includes Gmail, SendGrid, Mailgun and an ISP's relay. A relay with no authentication on an isolated network can skip STARTTLS, and this channel does not require it there.
 
-`HOTLOOP_NOTIFY_SMTP_TLS` does not turn the upgrade on, it turns the
-*absence* of it into a hard failure: if set and the relay does not advertise
-STARTTLS, `Send` refuses before ever attempting `AUTH`, rather than quietly
-authenticating in plaintext against a relay that merely happens to be
-reachable as `localhost`. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` skips
-certificate verification on the upgrade, the same escape hatch
-`HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` and `HOTLOOP_FLEET_TLS_SKIP_VERIFY`
-already provide for their own MQTT connections, for a relay presenting a
-self-signed certificate.
+`HOTLOOP_NOTIFY_SMTP_TLS` does not turn the upgrade on. It turns the *absence* of the upgrade into a hard failure. With it set and no STARTTLS advertised, `Send` refuses before it attempts `AUTH`. HotLoop never authenticates in plaintext against a relay that happens to answer as `localhost`. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` skips certificate verification on the upgrade, for a relay presenting a self-signed certificate. `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` and `HOTLOOP_FLEET_TLS_SKIP_VERIFY` do the same for their own MQTT connections.
 
 ### Implicit TLS, port 465
 
-A relay on port 465 expects the whole connection to be TLS from the first byte
-(RFC 8314), not a plaintext greeting and an upgrade. HotLoop used to only do
-the upgrade, so on 465 the first thing it said was plaintext to a relay
-waiting for a TLS handshake and the send died. Now **port 465 is implicit TLS**
-and every other port is STARTTLS as before, with no setting to touch:
+A relay on port 465 expects TLS from the first byte (RFC 8314), with no plaintext greeting and no upgrade. HotLoop used to do only the upgrade. On 465 it spoke plaintext to a relay waiting for a TLS handshake, and the send died. Now **port 465 is implicit TLS** and every other port is STARTTLS as before, with no setting to touch:
 
 ```
 HOTLOOP_NOTIFY_SMTP_PORT=465
 ```
 
-If a relay does implicit TLS on a port of its own, or speaks STARTTLS on 465,
-`HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` says which, `true` or `false`, and wins over
-the port. In the Helm chart set it under `extraEnv`. Everything else is the
-same on both: the username and password go over the encrypted connection,
-`HOTLOOP_NOTIFY_SMTP_TLS` is met by it (there is nothing to require), and
-`HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` skips the certificate check on its
-handshake. The relay's certificate is checked unless you turn that off.
-Scheduled reports use the same relay settings and so the same rule.
+A relay that does implicit TLS on a port of its own, or speaks STARTTLS on 465, takes `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS`. Set `true` or `false` there and it wins over the port. In the Helm chart, set it under `extraEnv`. Everything else is the same on both. The username and password go over the encrypted connection. `HOTLOOP_NOTIFY_SMTP_TLS` is met by it, so there is nothing to require. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` skips the certificate check on its handshake, and the relay's certificate is checked unless you turn that off. Scheduled reports use the same relay settings and the same rule.
 
-If the handshake fails, the error says so and names
-`HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS=false`, which is what a relay that starts in
-plaintext needs.
+If the handshake fails, the error says so and names `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS=false`. A relay that starts in plaintext needs that setting.
 
-Proved against a real SMTP server library with a TLS-only listener, and against
-Mailpit run with `--smtp-require-tls`, the pinned lab version v1.31.2. Not
-verified against a commercial provider's 465 endpoint.
+Proved against a real SMTP server library with a TLS-only listener. Also proved against Mailpit run with `--smtp-require-tls`, the pinned lab version v1.31.2. Not verified against a commercial provider's 465 endpoint.
 
-## One SMTP code path, shared with scheduled reports
+## Alarm email and scheduled reports share one SMTP code path
 
-Since 4.14.0 the alarm channel sends through `notify.SendMessage`, a general
-function that sends one message, with optional attachments, to a list of
-recipients. Scheduled reports (see [Scheduled reports](/gateway/reports/)) send their CSV and
-HTML files through the same function and the same relay settings
-(`HOTLOOP_NOTIFY_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_FROM`, `_TLS`,
-`_TLS_SKIP_VERIFY`), so there is one place that dials, upgrades with STARTTLS,
-authenticates, and decides what a header may contain. Only the relay is shared:
-`HOTLOOP_NOTIFY_ENABLED`, `HOTLOOP_NOTIFY_SMTP_ENABLED`, and
-`HOTLOOP_NOTIFY_SMTP_TO` are about alarms, and a relay configured for reports
-does not turn the alarm channel on.
+Since 4.14.0 the alarm channel sends through one shared mail function. It sends one message, with optional attachments, to a list of recipients. Scheduled reports (see [Scheduled reports](/gateway/reports/)) send their CSV and HTML files through the same function. They use the same relay settings (`HOTLOOP_NOTIFY_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_FROM`, `_TLS`, `_TLS_SKIP_VERIFY`). One place dials, upgrades with STARTTLS, authenticates and decides what a header can contain. Only the relay is shared. `HOTLOOP_NOTIFY_ENABLED`, `HOTLOOP_NOTIFY_SMTP_ENABLED` and `HOTLOOP_NOTIFY_SMTP_TO` are about alarms, and a relay configured for reports does not turn the alarm channel on.
 
-Two behaviors of the alarm email changed, both in the direction of safety. The
-sender and every recipient are now validated as plain addresses before anything
-is dialed, where before a malformed one failed at the relay. And a subject with
-non-ASCII characters is sent as an RFC 2047 encoded word instead of raw UTF-8. An alarm name
-that contains a control character is flattened to spaces rather than refused,
-because a page has to go out whatever an alarm is called.
+Two behaviors of the alarm email changed, both toward safety. HotLoop validates the sender and every recipient as plain addresses before it dials anything. A malformed one used to fail at the relay. A subject with non-ASCII characters is sent as an RFC 2047 encoded word and no longer as raw UTF-8. An alarm name with a control character is flattened to spaces and never refused. A page has to go out whatever an alarm is called.
 
-## Priority floors
+## Priority floors let each channel watch a different set of alarms
 
-Each channel has its own `MinPriority`, the least severe alarm priority it
-still fires for. `model.AlarmPriority` runs 1 (Critical, most severe) to 4
-(Low), so "High and above" is `MinPriority = 2`: an alarm meets a channel's
-floor when its own priority number is less than or equal to the floor.
-A webhook configured for Critical-only and an SMTP relay configured for
-Medium-and-above can watch the same alarm engine and fire on entirely
-different sets of alarms, nothing requires them to agree.
+Each channel has its own `MinPriority`. It is the least severe priority the channel still fires for. Alarm priority runs from 1 (Critical, most severe) to 4 (Low), so "High and above" is `MinPriority = 2`. An alarm meets a channel's floor when its own priority number is less than or equal to the floor. A webhook set to Critical only and an SMTP relay set to Medium and above watch the same alarm engine. They fire on different sets of alarms, and nothing makes them agree.
 
-## What it is not
+## What alarm paging leaves to you
 
-**Channels saved in Settings apply at once.** An admin who saves a destination under Settings rebuilds the alarm channels in place, so the next alarm uses the new target with no restart. `HOTLOOP_NOTIFY_*` seeds those channels at startup, and what is saved in Settings wins. Changing an environment variable still needs a restart. Turning notifications on after a start with `HOTLOOP_NOTIFY_ENABLED` false also needs a restart, because the dispatcher is built only when notifications were on at start. The edge publisher's destination applies on restart, because it owns a queue file and a Sparkplug node. The escalation policy is data you edit, and it takes effect when you save it (see "Escalation").
+**Channels saved in Settings apply at once.** An admin who saves a destination under Settings rebuilds the alarm channels in place. The next alarm uses the new target with no restart. `HOTLOOP_NOTIFY_*` seeds those channels at startup, and what is saved in Settings wins. Changing an environment variable still needs a restart. Turning notifications on after a start with `HOTLOOP_NOTIFY_ENABLED` false also needs a restart. HotLoop builds the dispatcher only when notifications were on at start. The edge publisher's destination applies on restart, because it owns a queue file and a Sparkplug node. The escalation policy is data you edit, and it takes effect when you save it (see "Escalation").
 
-**Not a table of its own.** Every notification attempt, success or
-failure, is written through `runtime.Manager.Event`, the same generic
-audit-event mechanism every alarm and fleet action already logs through.
-There was no need invented for a dedicated `notifications` table for a
-feature this size; the system log already answers "was a notification sent,
-and did it work."
+**No table of its own.** HotLoop writes every notification attempt, success or failure, as an audit event. That is the same mechanism every alarm and fleet action already logs through. A feature this size needs no dedicated `notifications` table. The system log already answers "was a notification sent, and did it work."
 
-**Not a durable queue.** Retries are bounded (three attempts, 30 seconds,
-see "Retries") and held alarms live in memory until their summary goes out. A
-page that still fails is logged and audited and the dispatcher moves on. An
-alarm that stays raised because nobody acknowledged it is still visible on the
-alarms screen and in `alarm_events` regardless of whether a page ever arrived:
-the notification is a convenience on top of the alarm system, not a
-replacement for it.
+**No durable queue.** Retries are bounded (three attempts, 30 seconds, see "Retries") and held alarms live in memory until their summary goes out. A page that still fails is logged and audited, and the dispatcher moves on. An alarm nobody acknowledged stays visible on the alarms screen and in the alarm event history, whether or not a page ever arrived. The notification is a convenience on top of the alarm system and never a replacement for it.
 
 ## Configuration
 
@@ -902,11 +463,7 @@ replacement for it.
 | `HOTLOOP_NOTIFY_ACK_SECRET` | generated | Signs acknowledge links. At least 32 characters. Unset: generated once and kept in the database |
 | `HOTLOOP_NOTIFY_ACK_TTL` | `12h` | How long an acknowledge link works. At most `168h` |
 
-In the Helm chart these are under `notify.ntfy`, `notify.gotify`,
-`notify.discordWebhook`, `notify.discordBot`, `notify.ackSecret`,
-`notify.ackTtl` and the top-level `publicUrl`. Tokens, passwords and the
-Discord webhook URL go into a Secret the chart manages, or name your own with
-`existingSecret`.
+In the Helm chart these sit under `notify.ntfy`, `notify.gotify`, `notify.discordWebhook`, `notify.discordBot`, `notify.ackSecret`, `notify.ackTtl` and the top-level `publicUrl`. Tokens, passwords and the Discord webhook URL go into a Secret the chart manages, or you name your own with `existingSecret`.
 
 ## API
 
@@ -918,18 +475,11 @@ Discord webhook URL go into a Secret the chart manages, or name your own with
 | `PUT /api/notify/escalation` | `notify.escalation` | Replaces the whole policy. Refused with the reason if a step names nobody or a channel that isn't configured |
 | `GET /api/diagnostics` | `status.read` | Under `notify.channels`, each channel's standing: whether Discord has refused it (and why, and since when), and the Discord bot's Gateway connection |
 
-`notify.escalation` is admin-only the same way. Reading the policy needs it too,
-because it holds people's ntfy topics.
+`notify.escalation` is admin-only the same way, and reading the policy needs it too, because the policy holds people's ntfy topics.
 
-`notify.test` is admin-only, granted by the wildcard the admin role already
-carries and deliberately not added to the operator role's permission list, sending a real external message and spending whatever quota a paging
-provider or SMTP relay allows is closer in kind to `fleet.restart` and
-`fleet.config` (also admin-only, also "do something to the outside world
-right now") than to a read, the same narrowing this app already applies to
-those two.
+`notify.test` is admin-only. The wildcard the admin role already carries grants it, and it is deliberately absent from the operator role's permission list. Sending a real external message spends whatever quota a paging provider or SMTP relay allows. That puts it closer to `fleet.restart` and `fleet.config` than to a read. Those two are also admin-only, and both do something to the outside world right now.
 
-The response reports each channel's own outcome rather than a single
-pass/fail for the request:
+The response reports each channel's own outcome and not a single pass or fail for the request:
 
 ```json
 {
