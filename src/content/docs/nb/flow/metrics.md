@@ -3,7 +3,7 @@ title: "Flow-måledata"
 description: "Prometheus-måledataene Flow viser per node, slik at en opphopet kobling eller en full innboks vises i en graf før den vises som et driftsstopp."
 ---
 
-Prometheus på `/metrics`, per node, med `node`- og `type`-etiketter på alt som er per node. Ingen eksportør-sidecar, fordi en kantboks ikke har plass til en, og du skal ikke trenge en ekstra container for å finne ut at innboksen din er full.
+Prometheus på `/metrics`, per node, med etikettene `node` og `type` på alt som måles per node. Flow trenger ingen egen eksportør ved siden av, fordi en edge-boks ikke har plass til en. Du trenger aldri en ekstra container for å finne ut at innboksen din er full.
 
 | Måledata | Type | Hva den forteller deg |
 |---|---|---|
@@ -46,4 +46,4 @@ Prometheus på `/metrics`, per node, med `node`- og `type`-etiketter på alt som
 | `hotloop_flow_otlp_spans_dropped_total` | counter | Spans forkastet fordi eksportkøen var full. |
 | `hotloop_flow_otlp_spans_failed_total` | counter | Spans samleren ikke tok imot etter et nytt forsøk. Over null betyr at den ikke får dem. |
 
-Den du bør varsle på er `hotloop_flow_node_queue_high_water` mot `hotloop_flow_node_queue_capacity`. Høyvannsmerket er tidligvarselet om at en flyt nærmer seg taket sitt, som kommer før noe forkastes og lenge før noen er våkne. Det varselet er hele grunnen til at vi bygde den avgrensede innboksen. Du kan ikke melde hvor nær du er en grense som ikke finnes, så grensen måtte finnes først.
+Det du bør varsle på er `hotloop_flow_node_queue_high_water` mot `hotloop_flow_node_queue_capacity`. Høyvannsmerket er tidligvarselet om at en flyt nærmer seg taket sitt. Det kommer før noe kastes, og lenge før noen er våkne. Det varselet er hele grunnen til at vi bygde den begrensede innboksen. Du kan ikke melde hvor nær du er en grense som ikke finnes, så grensen måtte finnes først.

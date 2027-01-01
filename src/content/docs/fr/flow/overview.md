@@ -37,7 +37,7 @@ La version actuelle est `2.23.2`. L'image est `ghcr.io/hotloop-io/hotloop-flow:2
 
 ## Les chiffres
 
-Uniquement des chiffres absolus, pour que vous puissiez les vérifier sur votre propre matériel. Trois exécutions chacun, et la plage est ce qui est affiché.
+Chaque chiffre ci-dessous est une mesure absolue que vous pouvez reproduire sur votre propre matériel. Chaque mesure comporte trois exécutions, et la plage est ce qui est affiché.
 
 | Mesure | Résultat |
 |---|---|
@@ -50,11 +50,11 @@ Uniquement des chiffres absolus, pour que vous puissiez les vérifier sur votre 
 | Latence HTTP p50 / p99 | **0.39 à 0.41 ms / 1.78 à 4.03 ms** |
 | Moteur, chaîne de cinq nœuds, sans E/S | **2.20 à 3.11 µs par message**, 3.9 KB alloués |
 
-Sachez ce que ces chiffres ne sont pas. Le chiffre HTTP traverse toute la pile HTTP exprès, parce que c'est ce que voit un client de votre flux. Et sous saturation, tout environnement d'exécution met en file, et la file domine la queue de distribution, c'est pourquoi p99 varie plus que p50 d'une exécution à l'autre.
+La ligne HTTP traverse toute la pile HTTP, parce que c'est ce que voit un client de votre flux. Sous saturation, chaque environnement d'exécution met les requêtes en file et cette file fixe la queue de distribution, si bien que p99 varie davantage que p50 d'une exécution à l'autre.
 
 ### Résultats sur une carte ARM64 à bas coût
 
-Le même flux et les mêmes commandes, le 2026-10-22, sur une carte ARM économique (8 GB, quatre cœurs Cortex-A76) dont l'horloge est plafonnée à 2.0 GHz, avec l'image arm64 publiée `2.2.0` comme pod, sans rien d'autre sur le nœud hormis les DaemonSets du cluster. Trois exécutions, la plage est affichée.
+Le même flux et les mêmes commandes ont été exécutés le 2026-10-22 sur une carte ARM économique (8 Go, quatre cœurs Cortex-A76) dont l'horloge était plafonnée à 2.0 GHz. Elle a fait tourner l'image arm64 publiée `2.2.0` comme pod, seule sur le nœud en dehors des services du cluster. Chaque résultat correspond à trois exécutions, avec la plage affichée.
 
 | Mesure | Résultat |
 |---|---|
@@ -66,7 +66,7 @@ Le même flux et les mêmes commandes, le 2026-10-22, sur une carte ARM économi
 | Moteur, chaîne de cinq nœuds, sans E/S | **7.74 à 8.15 µs par message**, 4.0 KB alloués |
 | HTTP, la même commande tenue 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-La dernière ligne est la plus honnête pour une machine qui reste chargée. La carte a atteint sa limite de température douce en moins d'une minute, a commencé à brider vers la deuxième minute, et est restée entre 83 et 86 C avec l'horloge entre 1.5 et 1.7 GHz pour le reste. La [page des benchmarks](/fr/flow/benchmarks/#résultats-sur-une-carte-arm64-à-bas-coût) donne l'essai complet sur la carte.
+Maintenue à pleine charge pendant 600 secondes, la carte servait encore 11.4k requêtes par seconde. Elle a atteint sa limite de température souple en moins d'une minute et a réduit sa fréquence à partir d'environ deux minutes. Le reste du temps, elle a tourné entre 83 et 86 C avec l'horloge entre 1.5 et 1.7 GHz. La [page des benchmarks](/fr/flow/benchmarks/#résultats-sur-une-carte-arm64-à-bas-coût) détaille l'essai sur la carte.
 
 La [page des benchmarks](/fr/flow/benchmarks/) donne la méthode et les limites mesurées.
 

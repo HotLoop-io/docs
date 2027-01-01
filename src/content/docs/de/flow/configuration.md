@@ -3,7 +3,7 @@ title: "Konfiguration"
 description: "Jede Einstellung, die Flow liest, ihr Standardwert, ihre Umgebungsvariable und was ein falscher Wert beim Start bewirkt."
 ---
 
-Deklaratives YAML mit Überschreibung per Umgebungsvariablen. Sie können es validieren, vergleichen, aus einer ConfigMap erzeugen und darüber nachdenken, ohne es auszuführen, und das ist alles, was eine Konfigurationsdatei erlauben sollte, und nicht mehr. Jedes Feld unten ist optional und mit seinem Standardwert dargestellt.
+Deklaratives YAML mit Überschreibung per Umgebungsvariablen. Sie können es validieren, vergleichen, aus einer ConfigMap erzeugen und darüber nachdenken, ohne es auszuführen. Mehr sollte eine Konfigurationsdatei Ihnen nicht abverlangen. Jedes Feld unten ist optional und mit seinem Standardwert angegeben.
 
 ```yaml
 server:
@@ -119,11 +119,11 @@ trace:                      # where every message went, kept in memory, bounded
     interval: 2s            # the longest a finished hop waits to be sent
 ```
 
-Ein Tippfehler in dieser Datei führt zu einem Startfehler und nicht zu einer Einstellung, die stillschweigend nichts bewirkt, denn unbekannte Felder werden abgelehnt. Wer `credentialSecret` falsch schreibt, soll es sofort merken und nicht sechs Monate später, wenn auffällt, dass die Zugangsdatendatei im Klartext vorliegt.
+Ein Tippfehler in dieser Datei führt zu einem Startfehler, weil unbekannte Felder abgelehnt werden und eine Einstellung nie stillschweigend nichts bewirkt. Wer `credentialSecret` falsch schreibt, merkt es sofort und nicht sechs Monate später, wenn auffällt, dass die Zugangsdatei im Klartext liegt.
 
 ## Überschreibung per Umgebungsvariablen
 
-Die Umgebung hat Vorrang vor der Datei, und das ist die einzige praktikable Aufteilung auf Kubernetes: Ein Helm-Chart legt die gewöhnlichen Einstellungen in eine ConfigMap und fügt die Geheimnisse aus einem Secret ein.
+Die Umgebung hat Vorrang vor der Datei, und das ist die Aufteilung, die auf Kubernetes funktioniert. Ein Helm-Chart legt die gewöhnlichen Einstellungen in eine ConfigMap und fügt die Geheimnisse aus einem Secret ein.
 
 | Variable | Setzt |
 |---|---|
@@ -155,6 +155,6 @@ Die Umgebung hat Vorrang vor der Datei, und das ist die einzige praktikable Auft
 | `HOTLOOP_FLOW_INSECURE` | `true` läuft ohne Authentifizierung, und nichts sonst bewirkt das. Nur `1`, `true`, `yes` und `on` zählen, sodass `false` oder `0` sie nicht versehentlich abschalten können. Für ein isoliertes Netz, dessen Verantwortung Sie übernommen haben. Es entbindet nicht vom Zugangsdaten-Geheimnis. |
 | `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS` | Erlaubt unverschlüsselte Zugangsdaten im Ruhezustand. |
 
-Die Ein/Aus-Variablen akzeptieren nur `1`, `true`, `yes` und `on`, in beliebiger Groß- und Kleinschreibung. Alles andere ist aus, also bedeutet `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` nein und nicht „sie ist gesetzt, also ja“. Ein Sicherheitsschalter, der umspringt, weil jemand `=false` getippt hat, ist genau die Art von Ding, die in einem Vorfallbericht endet.
+Die Ein/Aus-Variablen akzeptieren nur `1`, `true`, `yes` und `on`, in beliebiger Groß- und Kleinschreibung. Alles andere ist aus, also bedeutet `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` nein und nicht „sie ist gesetzt, also ja“. Ein Sicherheitsschalter, der umspringt, weil jemand `=false` getippt hat, landet erfahrungsgemäß in einem Störungsbericht.
 
-Alles, was nicht in dieser Tabelle steht, gibt es nur in der Datei, und das ist Absicht: Sitzungs-TTL, Backup-Generationen, Größenlimits für Anfragen und die Server-Timeouts sind Entscheidungen, die jemand in einer ConfigMap prüfen sollte und nicht nachts um 3 Uhr in eine Shell tippen, während eine Linie steht.
+Alles, was nicht in dieser Tabelle steht, gibt es nur in der Datei. Sitzungs-TTL, Backup-Generationen, Größenlimits für Anfragen und die Server-Timeouts sind Entscheidungen, die jemand in einer ConfigMap prüft, und nichts, was man nachts um 3 Uhr in eine Shell tippt, während eine Linie steht.

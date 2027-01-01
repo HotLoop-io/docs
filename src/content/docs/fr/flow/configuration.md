@@ -3,7 +3,7 @@ title: "Configuration de Flow"
 description: "Chaque réglage que lit Flow, sa valeur par défaut, sa variable d'environnement et ce que fait une mauvaise valeur au démarrage."
 ---
 
-Du YAML déclaratif avec des surcharges par variables d'environnement. Vous pouvez le valider, le comparer, le générer à partir d'un ConfigMap et raisonner dessus sans l'exécuter, ce qui est tout ce qu'un fichier de configuration doit permettre, et rien de plus. Chaque champ ci-dessous est facultatif et indiqué avec sa valeur par défaut.
+Du YAML déclaratif avec surcharge par variables d'environnement. Vous pouvez le valider, le comparer, le générer depuis un ConfigMap et raisonner dessus sans l'exécuter. C'est tout ce qu'un fichier de configuration devrait vous permettre. Chaque champ ci-dessous est facultatif et présenté avec sa valeur par défaut.
 
 ```yaml
 server:
@@ -119,11 +119,11 @@ trace:                      # where every message went, kept in memory, bounded
     interval: 2s            # the longest a finished hop waits to be sent
 ```
 
-Une faute de frappe dans ce fichier provoque un échec au démarrage plutôt qu'un réglage qui ne fait rien en silence, car les champs inconnus sont rejetés. Un opérateur qui écrit mal `credentialSecret` doit le découvrir tout de suite, pas six mois plus tard en s'apercevant que le fichier d'identifiants est en clair.
+Une faute de frappe dans ce fichier fait échouer le démarrage, car les champs inconnus sont rejetés et aucun réglage ne reste jamais silencieusement sans effet. Celui qui écrit mal `credentialSecret` le découvre tout de suite, et non six mois plus tard, en s'apercevant que le fichier d'identifiants est en clair.
 
 ## Surcharges par variables d'environnement
 
-L'environnement l'emporte sur le fichier, ce qui est le seul partage viable sur Kubernetes : un chart Helm place les réglages courants dans un ConfigMap et injecte les secrets depuis un Secret.
+L'environnement l'emporte sur le fichier, ce qui est le partage qui fonctionne sur Kubernetes. Un chart Helm place les réglages courants dans un ConfigMap et injecte les secrets depuis un Secret.
 
 | Variable | Définit |
 |---|---|
@@ -155,6 +155,6 @@ L'environnement l'emporte sur le fichier, ce qui est le seul partage viable sur 
 | `HOTLOOP_FLOW_INSECURE` | `true` exécute avec l'authentification désactivée, et rien d'autre ne le fait. Seuls `1`, `true`, `yes` et `on` comptent, si bien que `false` ou `0` ne peuvent pas la désactiver par accident. Pour un réseau isolé que vous avez décidé d'assumer. Cela ne dispense pas du secret d'identifiants. |
 | `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS` | Autorise les identifiants non chiffrés au repos. |
 
-Les variables d'activation n'acceptent que `1`, `true`, `yes` et `on`, quelle que soit la casse. Tout le reste vaut désactivé, donc `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` veut dire non, pas « elle est définie, donc oui ». Un interrupteur de sécurité qui s'active parce que quelqu'un a tapé `=false` est exactement le genre de chose qui finit dans un rapport d'incident.
+Les variables d'activation n'acceptent que `1`, `true`, `yes` et `on`, quelle que soit la casse. Tout le reste vaut désactivé, donc `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` veut dire non, et non « elle est définie, donc oui ». Un interrupteur de sécurité qui s'active parce que quelqu'un a tapé `=false` finit typiquement dans un rapport d'incident.
 
-Tout ce qui ne figure pas dans ce tableau relève du seul fichier, et c'est voulu : la durée de vie des sessions, les générations de sauvegardes, les limites de taille des requêtes et les délais d'expiration du serveur sont des décisions qu'on doit relire dans un ConfigMap, pas taper dans un shell à 3 h du matin pendant qu'une ligne est à l'arrêt.
+Tout ce qui ne figure pas dans ce tableau relève du fichier seul. Le TTL de session, les générations de sauvegarde, les limites de taille de requête et les délais d'expiration du serveur sont des décisions qu'on relit dans un ConfigMap, et non des réglages à taper dans un shell à 3 h du matin pendant qu'une ligne est à l'arrêt.

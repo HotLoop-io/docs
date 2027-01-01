@@ -3,7 +3,7 @@ title: "Flow 配置"
 description: "Flow 读取的每项设置、默认值、环境变量覆盖方式，以及错误的值在启动时会造成什么后果。"
 ---
 
-声明式 YAML，可用环境变量覆盖。您无需运行它，就可以验证、比较、用 ConfigMap 生成它并对其进行推演，这就是配置文件该做到的一切，别无其他。下面的每个字段都是可选的，并按默认值显示。
+声明式 YAML，可用环境变量覆盖。您无需运行它，就能校验、比对、从 ConfigMap 生成模板并推断其行为。这正是配置文件应当让您做到的全部。下面每个字段都是可选的，并按默认值列出。
 
 ```yaml
 server:
@@ -119,11 +119,11 @@ trace:                      # where every message went, kept in memory, bounded
     interval: 2s            # the longest a finished hop waits to be sent
 ```
 
-该文件中的拼写错误会导致启动失败，而不是一项悄悄不起作用的设置，因为未知字段会被拒绝。把 `credentialSecret` 拼错的运维人员应当立即发现，而不是六个月后才注意到凭据文件是明文的。
+该文件中的拼写错误会导致启动失败，因为未知字段会被拒绝，任何设置都不会悄无声息地失效。把 `credentialSecret` 拼错的运维人员会立刻发现，而不是六个月后才注意到凭据文件是明文。
 
 ## 环境变量覆盖
 
-环境变量优先于文件，这是在 Kubernetes 上唯一可行的划分：Helm chart 把普通设置放进 ConfigMap，再从 Secret 注入密钥。
+环境变量优先于文件，这是在 Kubernetes 上行之有效的分工。Helm chart 把常规设置放进 ConfigMap，并从 Secret 注入机密信息。
 
 | 变量 | 设置 |
 |---|---|
@@ -155,6 +155,6 @@ trace:                      # where every message went, kept in memory, bounded
 | `HOTLOOP_FLOW_INSECURE` | `true` 会在关闭认证的情况下运行，其他任何值都不会。只有 `1`、`true`、`yes` 和 `on` 有效，所以 `false` 或 `0` 不会意外将其关闭。适用于您已决定自行负责的隔离网络。它并不免除凭据密钥。 |
 | `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS` | 允许静态存放未加密的凭据。 |
 
-开关类变量只接受 `1`、`true`、`yes` 和 `on`，不区分大小写。其他一切都是关闭，所以 `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` 表示否，而不是“已设置，所以是”。一个因为有人输入了 `=false` 就打开的安全开关，正是会出现在事故报告里的那类事情。
+开关类变量只接受 `1`、`true`、`yes` 和 `on`，不区分大小写。其他任何值都视为关闭，所以 `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` 表示否，而不是“已设置，所以是”。安全开关因为有人输入了 `=false` 而被打开，正是会写进事故报告的那类问题。
 
-不在该表中的内容只能在文件中设置，这是有意为之：会话 TTL、备份代数、请求大小限制和服务器超时，都是应该有人在 ConfigMap 中审阅的决定，而不是在产线停机的凌晨 3 点往 shell 里敲的东西。
+不在该表中的内容只能在文件中设置。会话 TTL、备份代数、请求大小上限和服务器超时是在 ConfigMap 中评审的决定，而不是产线停机时凌晨 3 点在 shell 里现敲的东西。
