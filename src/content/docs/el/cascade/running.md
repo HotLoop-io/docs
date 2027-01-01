@@ -8,7 +8,7 @@ description: "Εκτελέστε το Cascade με Podman Quadlet ή με Helm �
 Για να τραβήξετε μια έκδοση με το χέρι:
 
 ```sh
-podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
+podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.7
 ```
 
 Οι μονάδες ακολουθούν το `:stable` και ο χρονοδιακόπτης αυτόματης ενημέρωσης του Podman τις μετακινεί.
@@ -16,7 +16,7 @@ podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
 Στο k3s, το `charts/hotloop-cascade` είναι το chart του Helm:
 
 ```sh
-helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
+helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.7
 ```
 
 Το chart βάζει στο Service και στα pods του επεξεργαστή τις ετικέτες που διαβάζει ο πίνακας ελέγχου του EmberNET. Έτσι ένα Cascade που εγκαταστάθηκε από το κατάστημα εμφανίζεται στα Running Apps με κουμπί LAUNCH. Ορίστε τα `gui.appName`, `gui.port` και `gui.displayName` για να αλλάξετε ό,τι εμφανίζει.
