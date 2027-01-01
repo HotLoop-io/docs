@@ -5,9 +5,13 @@ description: "A PLC gateway with twenty native drivers: OPC UA gateway, Modbus T
 editUrl: false
 ---
 
-Here is exactly what the gateway speaks, how far each driver has been verified, and what to do about everything else. Read it first, and trust it when anything else disagrees.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
 
-The list comes from the drivers compiled into the binary. `/api/protocols`, the Protocols screen and the MCP `describe_protocol` tool all read the same registry, so the catalog advertises only the protocols the binary has.
+Connect the equipment you already run, and know before you start exactly what the gateway speaks and how far each driver has been verified. This page also says what to do about everything else. Read it first, and trust it when something disagrees with it.
+
+The list of native protocols comes from the drivers compiled into the binary. `/api/protocols`, the Protocols screen and the MCP `describe_protocol` tool all read the same registry, so the catalog cannot advertise a protocol the binary does not have.
 
 ## EtherNet/IP gateway software for the plant floor
 
@@ -24,8 +28,7 @@ They are OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP and I
 They are also MQTT and Sparkplug B, OPC UA PubSub, HTTP and REST, and SNMP.
 UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata and ONVIF are there too.
 So are CODESYS, Box health and the text and serial protocols, where one driver
-covers every protocol a definition describes (see [Serial and text protocol devices](/iot/serial-protocols/)). There is no plugin to
-install and no driver pack to buy. Eight more protocols (PROFINET, EtherCAT,
+covers every protocol a definition describes (see [Serial and text protocol devices](/iot/serial-protocols/)). You install no plugin and buy no driver pack. Eight more protocols (PROFINET, EtherCAT,
 HART, DNP3, FINS, MELSEC/SLMP, CANopen and FANUC FOCAS) come in through
 [gateway mode](#everything-else-gateway-mode).
 
@@ -790,7 +793,11 @@ override per tag with the fourth address field.
 Reads are merged into blocks: adjacent and near-adjacent registers become one
 request. `maxGap` controls how many unused registers are worth reading to avoid a
 second round trip (default 8), `maxBlock` caps a single request (default 120,
-protocol ceiling 125).
+protocol ceiling 125). `maxBitBlock` does the same for coils and discrete inputs
+(default the same as `maxBlock`, protocol ceiling 2000). When a box has one port
+that carries several VLANs reusing the same subnet, `networkInterface` binds the
+device's socket to one of them, such as `enp2s0.14`, so every request leaves on
+the VLAN you named.
 
 Writing a single bit of a holding register is a read-modify-write, because
 Modbus has no atomic bit-set there. The other fifteen bits are preserved.
@@ -900,6 +907,7 @@ REST side of a gateway that speaks something proprietary underneath.
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -966,7 +974,7 @@ faceplates, the clients, the networks and the WiFi. Everything about it is in
 
 ### UniFi Protect
 
-A Protect NVR's cameras, sensors, lights and sirens, through the Protect Integration API with an API key from the console's Integrations page (the key goes in `{"apiKey":"..."}`, sealed like a console password, and the certificate is pinned with `certFingerprint` as for UniFi Network). Add a device with the protocol `unifi-protect` and the console's address. Tags add themselves, read-only until armed: `cam.<id>.online`, `.motion`, and `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` and `.smart_animal` for the kinds a camera supports; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. A camera's motion and smart detections come from the console's events websocket, since the REST record has none, so they read bad, never "no motion", while it is down. Every event is in the logbook under the device. A siren's `.play` is armed for writing (`true` plays, `false` stops), and so is `alarm.<trigger>.fire`, which sends the alarm manager's webhook for the trigger id the person made in Protect, so a HotLoop alarm that writes it makes the cameras record. A camera's snapshot is `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, a JPEG fetched when asked for. Built from Ubiquiti's OpenAPI document for Protect 7.4.102; not yet run against a console. See [UniFi Network](/iot/unifi/#unifi-protect).
+A Protect NVR's cameras, sensors, lights and sirens, through the Protect Integration API with an API key from the console's Integrations page (the key goes in `{"apiKey":"..."}`, sealed like a console password, and the certificate is pinned with `certFingerprint` as for UniFi Network). Add a device with the protocol `unifi-protect` and the console's address. Tags add themselves, read-only until armed: `cam.<id>.online`, `.motion`, and `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` and `.smart_animal` for the kinds a camera supports; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. A camera's motion and smart detections come from the console's events websocket, since the REST record has none, so they read bad, never "no motion", while it is down. Every event is in the logbook under the device. A siren's `.play` is armed for writing (`true` plays, `false` stops), and so is `alarm.<trigger>.fire`, which sends the alarm manager's webhook for the trigger id the person made in Protect, so a HotLoop alarm that writes it makes the cameras record. A camera's snapshot is `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, a JPEG fetched when asked for. An alarm raised on a camera's tag (`cam.<id>.motion` and the rest) goes out by email with that camera's current snapshot attached as a JPEG; a camera that does not answer in two seconds leaves the email as it was. The stand-in's lists and the driver's calls are held to Ubiquiti's OpenAPI document for Protect 7.4.119 by a test; the driver was first written to 7.4.102 and its paths are the same in both. Not yet run against a console. See [UniFi Network](/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 
