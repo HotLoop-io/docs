@@ -3,22 +3,22 @@ title: "Solen"
 description: "Soloppgang, solnedgang, demring og solens posisjon regnet ut på boksen fra breddegrad og lengdegrad, uten værtjeneste og uten internett."
 ---
 
-Si fra til HotLoop hvor anlegget ligger, så vet det hvor solen er. Soloppgang, solnedgang, demring, solhøyde midt på dagen, solens høyde og retning, alt regnet ut på boksen fra en breddegrad og en lengdegrad. Ingen værtjeneste, ingen API-nøkkel, ikke noe internett. Et anlegg som mistet oppkoblingen for tre uker siden slår fortsatt på gårdslyset når det skumrer, og det er hele grunnen til at dette ikke er et kall til skyen til noen andre.
+Fortell HotLoop hvor anlegget ligger, så vet den hvor solen står. Den regner ut soloppgang, solnedgang, daggry, skumring og solhøyde på boksen. Den regner også ut solens høyde og retning. Alt kommer fra en breddegrad og en lengdegrad. Det finnes ingen værtjeneste, ingen API-nøkkel og ingen internettforbindelse. Et anlegg der opplinken døde for tre uker siden, skrur fortsatt på gårdslysene i skumringen. Det er hele grunnen til at dette ikke er et kall til noens sky.
 
-## Slik setter du det opp
+## Sett to variabler, så dukker sol-entitiene opp
 
-To variabler, desimalgrader, nord og øst positive:
+To variabler, i desimalgrader, nord og øst positive:
 
 | Variabel | Eksempel | <span class="sr-only">Detaljer</span> |
 |---|---|---|
 | `HOTLOOP_SITE_LATITUDE` | `41.4993` | nord positiv |
 | `HOTLOOP_SITE_LONGITUDE` | `-81.6944` | øst positiv, så hele Amerika er negativ |
 
-I chartet heter de `plant.latitude` og `plant.longitude`. Begge eller ingen. En halv posisjon, et tall utenfor planeten eller `41°29'58"N` stopper HotLoop ved oppstart og nevner variabelen, fordi en soloppgang regnet ut fra en tastefeil er flere timer feil og ser helt rimelig ut på skjermen. Hent tallene fra et hvilket som helst kart: høyreklikk, kopier koordinatene.
+I chartet er de `plant.latitude` og `plant.longitude`. Sett begge eller ingen. En halv posisjon, et tall utenfor planeten eller `41°29'58"N` stopper HotLoop ved oppstart, med variabelen navngitt. En soloppgang regnet ut fra en skrivefeil er flere timer feil og ser helt rimelig ut på en skjerm. Hent tallene fra et hvilket som helst kart: høyreklikk, kopier koordinatene.
 
-Utelater du dem, finnes det ingen sol-entiteter, og en regel med solutløser blir ikke armert (systemloggen sier hvilke to variabler som skal settes). Innstillinger-skjermen viser begge, bare for lesing. En soloppgang er noe regler utløses på, så den endres med en gjennomgått utrulling.
+La dem utgå, så finnes ingen sol-entities. En regel med en soltrigger armeres ikke, og systemloggen sier hvilke to variabler som skal settes. Settings-skjermen viser begge, skrivebeskyttet. En soloppgang er noe regler utløses på, så den flytter seg med en gjennomgått utrulling.
 
-## Entitetene
+## Tre entities gir regler solens tilstand
 
 | Entitet | Tilstand | <span class="sr-only">Detaljer</span> |
 |---|---|---|
@@ -26,35 +26,43 @@ Utelater du dem, finnes det ingen sol-entiteter, og en regel med solutløser bli
 | `sensor.sun_elevation` | grader over horisonten, negativ under | hele grader |
 | `sensor.sun_azimuth` | grader med klokken fra sann nord, 90 er øst | hele grader |
 
-De er plattform `sun`, de leses, og de tar ingen tjenester. `sun_up` regnes ut nøyaktig, så den skifter i samme sekund som utløserne for soloppgang og solnedgang utløses, ikke etter den avrundede høyden.
+De er plattformen `sun`, de leses, og de tar ingen tjenester. `sun_up` regnes ut nøyaktig. Den snur i samme sekund som soloppgang- og solnedgangstriggerne utløses, ikke ut fra den avrundede høyden.
 
-Høyde og asimut er hele grader. Solen flytter seg omtrent en kvart grad i minuttet. Med en tiendedels grad ville det blitt en ny tilstand, en loggbokrad og et historikkpunkt hvert 24. sekund, hele dagen, hver dag, per sensor, for en presisjon ingen automatiserer på. En regel som vil ha «solen står mer enn 10 grader opp» får det på graden.
+Elevation og azimuth er hele grader. Solen beveger seg omtrent en kvart grad i minuttet. En tiendedels grad ville gitt en ny tilstand, en loggbokrad og et historikkpunkt hvert 24. sekund. Ingen automatiserer på den presisjonen. En regel som vil ha «solen er mer enn 10 grader oppe», får det på graden.
 
-Under midnattssolen eller i mørketiden kan neste solnedgang eller soloppgang være uker unna, og attributtet sier når. Finnes det ingen innen et år, står det `none within a year` i stedet for at den bare uteblir i det stille.
+Under midnattssolen eller i polarnatten kan neste solnedgang eller soloppgang ligge uker unna. Attributtet sier når. Hvis det ikke er noen innen et år, står det `none within a year`, og det utelates aldri i det stille.
 
-## Utløsere
+## Utløs en regel ved solnedgang, minus en halv time
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
 ```
 
-`dawn`, `sunrise`, `noon`, `sunset` eller `dusk`, flyttet med `offsetSec` (negativ er før, høyst seks timer til hver side). Se [Automasjoner](/nb/iot/automations/#solutløsere). `binary_sensor.sun_up` fungerer også med en vanlig `state`-utløser, og med `states['binary_sensor.sun_up'] == 'off'` i en betingelse, for «bare etter mørkets frembrudd».
+Hendelsen er `dawn`, `sunrise`, `noon`, `sunset` eller `dusk`. `offsetSec` flytter den, negativ for før og høyst seks timer i hver retning (se [Automations](/nb/iot/automations/#solutløsere)). `binary_sensor.sun_up` virker også med en vanlig `state`-trigger. I en betingelse betyr `states['binary_sensor.sun_up'] == 'off'` «bare etter mørkets frembrudd».
 
-## Hva tallene betyr
+## Hva hver soltid betyr
 
-- **Soloppgang og solnedgang** er når solens øvre kant er på horisonten, med det vanlige tillegget for at lufta bøyer lyset: sentrum 0,833 grader under horisonten. Det er det alle almanakker og alle telefoner mener med soloppgang.
-- **Demring og skumring** er borgerlig tussmørke, sentrum 6 grader under. Det er linjen utendørsbelysning skrives rundt: etter borgerlig skumring trenger du lys for å jobbe ute.
-- **Solhøyde midt på dagen** er når solen står rett mot sør (rett mot nord, sør for ekvator) og er høyest. Det er sjelden 12:00 på klokka; på vestkanten av en tidssone om sommeren er det godt over ett.
-- **Høyden** er der solen ser ut til å stå, korrigert for refraksjon. Asimut regnes fra sann nord, ikke magnetisk.
+* **Soloppgang og solnedgang** er når solens øvre kant er på horisonten. Standardtillegget for at luften bøyer lyset, legger sentrum 0.833 grader under horisonten. Det er det hver almanakk og hver telefon mener med soloppgang.
+* **Daggry og skumring** er sivil tussmørke, med sentrum 6 grader under. Utelys skrives rundt den linja, for etter sivil skumring trenger du lys for å jobbe utendørs.
+* **Solmiddag** er når solen står rett i sør (rett i nord, sør for ekvator) og høyest. Den er sjelden 12:00 på klokka. På vestkanten av en tidssone om sommeren er den godt over ett.
+* **Elevation** er der solen ser ut til å stå, korrigert for refraksjon. Azimuth regnes fra sann nord, ikke magnetisk.
 
-Soltidene er satt for en horisont på havnivå. Et anlegg i en dal mister solen bak åsryggen før solnedgang, og HotLoop kjenner ikke åsryggen. Legg en forskyvning på utløseren.
+Soltidene gjelder for en horisont ved havnivå. Et anlegg i en dal mister solen bak åsen før solnedgang. HotLoop vet ikke om åsen, så sett en forskyvning på triggeren.
 
-## Hvordan vi vet at det stemmer
+## Matematikken er NOAAs, og den stemmer med NOAAs publiserte tabeller
 
-Matematikken er NOAAs: likningene bak solkalkulatoren til Global Monitoring Laboratory (gml.noaa.gov/grad/solcalc), som er Jean Meeus' *Astronomical Algorithms*. Overført slik de er, rarheten inkludert (NOAAs solhøyde midt på dagen leser tidsekvasjonen rundt midnatt UT i stedet for ved middag, verdt sekunder, og beholdt slik at vi treffer NOAA på sekundet).
+Matematikken er NOAAs, fra ligningene bak deres Global Monitoring Laboratory [solkalkulator](https://gml.noaa.gov/grad/solcalc/). Ligningene er Jean Meeus' *Astronomical Algorithms*. HotLoop porterer dem som de er, den merkelige biten inkludert. NOAAs solmiddag leser tidsligningen rundt midnatt UT i stedet for ved middag. Det er verdt sekunder, og det beholdes så HotLoop stemmer med NOAA på sekundet.
 
-Testen leser alle 4 380 cellene for soloppgang og solnedgang og holder hver passering til minuttet NOAA trykket, pluss to sekunder, og hver av de 2 190 middagene til innen ett sekund. Rundt 97 prosent runder av til nøyaktig samme minutt; resten ligger omtrent ett sekund fra et halvt minutt, som er to kalkulatorer som er uenige i siste siffer, ikke om solen. Hver dag NOAA sier har ingen soloppgang eller ingen solnedgang, sier HotLoop det samme.
+Testdataene har tabellene NOAAs kalkulator publiserte for 2026 for seks steder, med hver celle kopiert slik den er skrevet ut. Tabellene dekker soloppgang, solnedgang og solmiddag. De seks stedene er:
 
-NOAA publiserer ingen tabell for tussmørke, så demring og skumring holdes mot definisjonen sin: i øyeblikket HotLoop sier det er skumring, setter den samme posisjonsmatematikken solens sentrum 6 grader nede, til en femtiendedels grad.
+* Cleveland og Austin, på hver sin side av en sommertidsendring.
+* London, på meridianen.
+* Sydney, på den sørlige halvkule.
+* Quito, på ekvator.
+* Utqiagvik, nord for polarsirkelen, med to måneder polarnatt og nesten tre med midnattssol.
 
-NOAA sier at metoden er god til omtrent ett minutt mellom polarsirklene og blir dårligere mot polene, der solen skraper horisonten og en liten feil i høyden blir minutter på klokka. Utqiagvik består samme prøve som alle andre steder. På selve polene kan dag-for-dag-metoden gå glipp av den ene soloppgangen i året; driver du et anlegg på Sydpolen, legg en tidsplan på det.
+Testen leser alle 4,380 soloppgang- og solnedgangscellene. Hver krysning må lande innen to sekunder av minuttet NOAA skrev ut. Hver av de 2,190 solmiddagene må lande innen ett sekund, og omtrent 97 prosent runder til samme minutt. Resten ligger et sekund eller så fra et halvt minutt. Det er to kalkulatorer som er uenige i siste siffer, ikke om solen. Hver dag NOAA sier ikke har soloppgang eller solnedgang, sier HotLoop det samme.
+
+NOAA publiserer ingen tussmørketabell, så daggry og skumring holdes til definisjonen sin i stedet. Ved HotLoops skumring setter den samme matematikken solens sentrum 6 grader ned, innen en femtiendedels grad.
+
+NOAA sier metoden er god til omtrent ett minutt mellom polarsirklene. Den blir dårligere mot polene. Solen skraper horisonten der, og en liten feil i høyden er minutter på klokka. Utqiagvik består samme test som alle andre steder. På selve polene kan dag-for-dag-metoden gå glipp av årets ene soloppgang. Hvis du driver et anlegg på Sydpolen, sett en tidsplan på det.

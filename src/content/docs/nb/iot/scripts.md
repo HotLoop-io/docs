@@ -38,18 +38,22 @@ Et skript snakker automatiseringsspråket og kjører på den samme sekvenskjøre
 
 * **`id`** er små bokstaver, sifre og understreker, og begynner med en bokstav. Den er også entityens objekt-id, så dette er `script.cip_cycle`, og den endres aldri.
 * **`fields`** er det en kjøring tar. De er de samme typede inngangene overalt i HotLoop:
-  * `number` med `min`, `max`, `step` og `unit`.
-  * `text` med `max_length` og `pattern`.
-  * `boolean`.
-  * `select` med `options`.
-  * `entity` med `domain`-ene den tar.
-  * `duration` (sekunder, eller `90s`, `1h30m`).
-  * `alarm` og `tag`.
 
-  Hvert felt kan være `required` eller ha en `default`. En standardverdi feltet selv ville avvist, avvises når du lagrer. Et steg leser et felt som `vars.<name>`.
+* `number` med `min`, `max`, `step` og `unit`.
+* `text` med `max_length` og `pattern`.
+* `boolean`.
+* `select` med `options`.
+* `entity` med `domain`-ene den tar.
+* `duration` (sekunder, eller `90s`, `1h30m`).
+* `alarm` og `tag`.
+
+Hvert felt kan være `required` eller ha en `default`. En standardverdi feltet selv ville avvist, avvises når du lagrer. Et steg leser et felt som `vars.<name>`.
+
 * **`sequence`** er hele automatiseringsspråket, og [Automations](/nb/iot/automations/) har alle stegene. Stegtypene er:
-  * `call_service`, `write_tag`, `condition`, `wait` og `stop`.
-  * `call_script`, `set_variable`, `delay`, `log_event` og resten.
+
+* `call_service`, `write_tag`, `condition`, `wait` og `stop`.
+* `call_script`, `set_variable`, `delay`, `log_event` og resten.
+
 * **`mode`** og **`maxRuntimeSec`** står nedenfor.
 
 Et skript kompileres når det lagres, som en regel. Alt dette avvises ved lagring:

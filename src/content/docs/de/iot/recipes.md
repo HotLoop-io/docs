@@ -77,19 +77,22 @@ Sie wenden eines von jedem dieser Orte an, und jeder von ihnen tut genau das, wa
 Bevor ein einziger Wert irgendwohin geht, prüft HotLoop all das:
 
 * Die Parameter werden gegen ihre Felder geprüft. **Ein Wert wird nie zurechtgerückt.** Die Zahl, die zum Werk geht, ist genau die, die jemand eingegeben hat, oder es geht nichts:
-  * 450 bei einem Feld mit dem Maximum 400 wird abgelehnt und nicht auf 400 begrenzt.
-  * `"250"` für eine Zahl wird abgelehnt und nicht geparst.
-  * 255 bei einer Schrittweite von 10 wird abgelehnt und nicht gerundet.
+
+* 450 bei einem Feld mit dem Maximum 400 wird abgelehnt und nicht auf 400 begrenzt.
+* `"250"` für eine Zahl wird abgelehnt und nicht geparst.
+* 255 bei einer Schrittweite von 10 wird abgelehnt und nicht gerundet.
+
 * Die eigene Berechtigung des Rezepts, wenn es eine nennt (unten), und die MCP-Schreibschalter für einen Agenten.
 * Die Vorbedingung, ausgewertet gegen das Werk, wie es jetzt ist.
 * Jeder Datenausdruck. Einer, der scheitert, lässt das Rezept ablehnen, denn ein Ziel wird nie ohne den Wert gesendet, den es haben sollte.
 * Nichts anderes in diesem Prozess schreibt gerade in eine seiner Entitäten (siehe Überlappung unten).
 * **Jedes Ziel, gegen dieselben Prüfungen von Safe writes, auf die sein Schreibzugriff treffen wird, ohne dass etwas geschrieben oder protokolliert wird.** Die Prüfungen sind:
-  * Schreibzugriffe sind eingeschaltet.
-  * Das Tag ist beschreibbar.
-  * Der Wert liegt im Bereich des Tags.
-      * Die Entität ist aktiviert und nimmt den Wert an. Das umfasst ihre Schrittweite, ihre Optionen und einen Regelkreis in Hand für seinen Ausgang.
-  * Das Gerät ist verbunden.
+
+* Schreibzugriffe sind eingeschaltet.
+* Das Tag ist beschreibbar.
+* Der Wert liegt im Bereich des Tags.
+* Die Entität ist aktiviert und nimmt den Wert an. Das umfasst ihre Schrittweite, ihre Optionen und einen Regelkreis in Hand für seinen Ausgang.
+* Das Gerät ist verbunden.
 
 **Schlägt irgendetwas fehl, wird das ganze Rezept abgelehnt, und nichts wird geschrieben.** Sie bekommen nie die ersten zehn Ziele und dann eine Ablehnung. Sie bekommen jeden Grund, nicht nur den ersten, damit ein Bediener ein Rezept mit vierzig Zielen in einem Zug behebt. Jedes Ziel sagt, was es war: `would_write`, `refused` mit den Worten des Gates oder `not_sent`.
 
@@ -133,7 +136,9 @@ Eine SPS kann einen Schreibzugriff annehmen, und ihre eigene Logik kann ihn im n
 
 * Bei einem Ziel auf einem Gerät akzeptiert es nur einen Messwert, der **nach dem Schreibzugriff** genommen wurde. Der Cache, der sich merkt, was das Gerät vorher sagte, kann nichts bestätigen.
 * Es liest aus dem Zustand der Entität. Bei einem Ventil, einem Motor und einem Regelkreis liest es das Attribut, das der Dienst setzt, also eines dieser:
-  * `current_position`, `speed`, `setpoint` oder `mode`.
+
+* `current_position`, `speed`, `setpoint` oder `mode`.
+
 * Eine Zahl stimmt überein, wenn sie innerhalb eines Millionstels ihrer selbst liegt. Ein Float-Register gibt 0,1 als 0,10000000149 zurück, was derselbe Sollwert ist. Alles andere stimmt genau überein.
 
 Jedes geschriebene Ziel ist **`verified`**, sobald es zurückgelesen wird. Es ist **`unconfirmed`**, wenn das innerhalb von `verify_sec` nicht geschah, und die Zeile sagt, was stattdessen gelesen wurde:

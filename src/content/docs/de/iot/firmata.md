@@ -3,19 +3,30 @@ title: "Arduino-E/A"
 description: "Schließen Sie einen Arduino an, und seine Pins werden zu Tags. Schalter lesen, Relais schalten, LED dimmen, Servo drehen oder I2C lesen, über USB oder TCP."
 ---
 
-Ein Arduino am USB-Kabel wird Teil der Anlage. Laden Sie den StandardFirmata-Sketch aus der Arduino IDE. Fügen Sie die Platine in HotLoop hinzu, und ihre Pins sind Tags. Lesen Sie einen Schalter, schalten Sie ein Relais, dimmen Sie eine LED, drehen Sie einen Servo oder lesen Sie einen Sensor am I2C-Bus. Auf dem Host läuft nichts außer HotLoop.
+Ein Arduino an einem USB-Kabel wird Teil des Werks. Laden Sie den Sketch StandardFirmata, der mit der Arduino-IDE kommt, und fügen Sie die Platine zu HotLoop hinzu. Ihre Pins sind dann Tags. Lesen Sie einen Schalter, steuern Sie ein Relais, dimmen Sie eine LED, drehen Sie einen Servo oder lesen Sie einen Sensor am I2C-Bus. Auf dem Host läuft nichts außer HotLoop.
 
 Es funktioniert mit dem Arduino Uno und jeder anderen Platine mit Firmata-Firmware. Verbinden Sie sich über USB-Seriell oder über einen TCP-Socket für Platinen im Netzwerk.
 
-## Platine hinzufügen
+## Eine Platine in drei Schritten hinzufügen
 
 1. Spielen Sie StandardFirmata auf die Platine (Datei, Beispiele, Firmata, StandardFirmata).
-2. Fügen Sie ein Gerät mit dem Protokoll `firmata` hinzu. Die Adresse ist der serielle Port, etwa `/dev/ttyACM0` oder `serial:/dev/ttyUSB0`. Für eine Platine im Netzwerk nutzen Sie `host:port`.
-3. Die Optionen, alle optional: `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. 57600 ist die Geschwindigkeit von StandardFirmata. Neuere Sketches nutzen 115200. `bootWaitMs` ist die Wartezeit für eine Platine, die beim Öffnen ihres Ports neu startet.
+2. Fügen Sie ein Gerät mit dem Protokoll `firmata` hinzu. Die Adresse ist eine der folgenden:
 
-HotLoop fragt die Platine, was sie hat. Es legt für jeden digitalen Pin ein schreibgeschütztes Tag an (`D2`, `D3`, ... so, wie die Platine sie nummeriert). Auch für jeden analogen Eingang legt es eines an (`A0` bis `A5` auf einem Uno). Die Pins 0 und 1 sind die serielle Leitung und bleiben unberührt.
+* Ein serieller Port, etwa `/dev/ttyACM0` oder `serial:/dev/ttyUSB0`.
+* `host:port`, für eine Platine im Netzwerk.
 
-## Pins
+3. Jede Option ist optional. Ein vollständiger Satz sieht so aus: `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`.
+
+`bootWaitMs` ist, wie lange auf eine Platine gewartet wird, die beim Öffnen ihres Ports neu startet. StandardFirmata läuft mit 57600, neuere Sketche nutzen 115200.
+
+HotLoop fragt die Platine, was sie hat, und legt ein schreibgeschütztes Tag an für:
+
+* Jeden digitalen Pin (`D2`, `D3`, ... wie die Platine sie nummeriert).
+* Jeden analogen Eingang (`A0` bis `A5` bei einem Uno).
+
+Die Pins 0 und 1 sind die serielle Leitung und bleiben unberührt.
+
+## Pin-Adressen sagen, was jeder Pin tut
 
 | Adresse | Was es ist |
 |---|---|
@@ -29,8 +40,8 @@ HotLoop fragt die Platine, was sie hat. Es legt für jeden digitalen Pin ein sch
 
 I2C-Schreibvorgänge senden Register und Wert in genau dieser Zahl von Bytes. Geben Sie `I2C:0x40:0x01:1` zum Schreiben frei und schreiben Sie 126, um Register 1 auf 0x7E zu setzen. Lassen Sie das Register weg (`I2C:0x48::2`) bei einem Gerät, das keines hat. Ein Gerät, das nicht antwortet, liefert schlechte Qualität mit der Adresse im Grund, nie eine veraltete Zahl.
 
-## Immer ehrlich
+## Eine ausgefallene Platine erscheint innerhalb einer Abfrage als weg
 
-Ein digitaler Eingang meldet nur, wenn er sich ändert, daher sehen ein ruhiger Pin und eine tote Platine gleich aus. HotLoop fragt die Platine bei jeder Abfrage nach ihrer Protokollversion. Die Platine antwortet immer, sodass eine verschwundene Platine innerhalb einer Abfrage als weg erscheint. Eine Platine, die von allein neu startet, wird bemerkt (sie meldet ungefragt ihre Firmware), und HotLoop richtet alle Pins neu ein.
+Ein digitaler Eingang meldet sich nur, wenn er sich ändert, also sehen ein ruhiger Pin und eine tote Platine gleich aus. HotLoop fragt die Platine bei jeder Abfrage nach ihrer Protokollversion. Die Platine antwortet immer, also erscheint eine Platine, die verschwunden ist, innerhalb einer Abfrage als weg. HotLoop bemerkt eine Platine, die von selbst neu startet, denn sie meldet ihre Firmware ungefragt. Es richtet dann jeden Pin neu ein.
 
-Jeder Schreibvorgang läuft wie jeder andere über Safe writes, und ein Pin, den Sie nicht freigegeben haben, wird nie angesteuert.
+Jeder Schreibzugriff läuft wie jeder andere über Safe writes, und ein Pin, den Sie nicht scharf geschaltet haben, wird nie angesteuert.

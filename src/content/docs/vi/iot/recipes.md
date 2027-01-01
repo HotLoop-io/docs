@@ -77,19 +77,22 @@ Bạn áp dụng nó từ bất kỳ nơi nào trong số này, và mỗi nơi �
 Trước khi bất kỳ giá trị nào đi đâu, HotLoop kiểm tra tất cả những điều này:
 
 * Các tham số được kiểm tra với trường của chúng. **Giá trị không bao giờ bị dời đi cho vừa.** Con số đi tới nhà máy chính là con số ai đó đã nhập, hoặc không có gì đi:
-  * 450 ở trường có tối đa 400 bị từ chối, không bị cắt còn 400.
-  * `"250"` cho một số bị từ chối, không được phân tích.
-  * 255 ở bước 10 bị từ chối, không được làm tròn.
+
+* 450 ở trường có tối đa 400 bị từ chối, không bị cắt còn 400.
+* `"250"` cho một số bị từ chối, không được phân tích.
+* 255 ở bước 10 bị từ chối, không được làm tròn.
+
 * Quyền riêng của công thức, khi nó nêu một quyền (bên dưới), và các công tắc ghi MCP, cho một agent.
 * Điều kiện tiên quyết, được đánh giá với nhà máy như hiện tại.
 * Mọi biểu thức dữ liệu. Biểu thức nào thất bại sẽ làm công thức bị từ chối, vì target không bao giờ được gửi mà thiếu giá trị nó lẽ ra phải có.
 * Không gì khác trong tiến trình này đang ghi vào một trong các thực thể của nó (xem Chồng lấn bên dưới).
 * **Mọi target, với cùng các kiểm tra của Safe writes mà lệnh ghi của nó sẽ gặp, mà không ghi hay kiểm toán gì.** Các kiểm tra là:
-  * Ghi đang bật.
-  * Tag ghi được.
-  * Giá trị nằm trong khoảng của tag.
-      * Thực thể được bật và nhận giá trị. Điều đó gồm bước, các lựa chọn của nó và vòng điều khiển ở manual cho đầu ra của nó.
-  * Thiết bị đã kết nối.
+
+* Ghi đang bật.
+* Tag ghi được.
+* Giá trị nằm trong khoảng của tag.
+* Thực thể được bật và nhận giá trị. Điều đó gồm bước, các lựa chọn của nó và vòng điều khiển ở manual cho đầu ra của nó.
+* Thiết bị đã kết nối.
 
 **Nếu bất cứ gì thất bại, cả công thức bị từ chối và không gì được ghi.** Bạn không bao giờ nhận mười target đầu rồi mới bị từ chối. Bạn nhận mọi lý do, không chỉ lý do đầu tiên, để operator sửa một công thức bốn mươi target trong một lần. Mỗi target nói nó là gì: `would_write`, `refused` với lời của cổng, hoặc `not_sent`.
 
@@ -133,7 +136,9 @@ PLC có thể nhận một lệnh ghi và logic của chính nó ghi đè ở l�
 
 * Với target trên thiết bị, nó chỉ chấp nhận số đọc **được lấy sau lệnh ghi**. Bộ đệm nhớ những gì thiết bị nói trước đó không xác nhận được gì.
 * Nó đọc từ trạng thái của thực thể. Với van, động cơ và vòng điều khiển nó đọc thuộc tính mà service đặt, tức là một trong các thuộc tính này:
-  * `current_position`, `speed`, `setpoint` hoặc `mode`.
+
+* `current_position`, `speed`, `setpoint` hoặc `mode`.
+
 * Một số khớp trong phạm vi một phần triệu của chính nó. Thanh ghi float trả lại 0,1 thành 0,10000000149, đó là cùng một setpoint. Mọi thứ khác phải khớp đúng.
 
 Mỗi target đã ghi là **`verified`** khi đọc lại được. Nó là **`unconfirmed`** nếu chưa được trong `verify_sec`, và dòng nói thay vào đó đã đọc được gì:

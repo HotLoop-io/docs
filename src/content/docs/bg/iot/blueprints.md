@@ -49,15 +49,17 @@ Blueprint е правило, написано веднъж, с празни ме
 
 * **`id`** е от малки букви, цифри и долни черти и започва с буква.
 * **`inputs`** са празните места, типизирани. Това са същите полета като навсякъде в HotLoop:
-  * `number` с `min`, `max`, `step` и `unit`.
-  * `text` с `max_length` и `pattern`.
-  * `boolean`.
-  * `select` с `options`.
-  * `entity` с `domain`-ите, които приема.
-  * `duration` (секунди или `90s`, `1h30m`).
-  * `alarm` и `tag`.
 
-  Всеки може да е `required` или да има `default`.
+* `number` с `min`, `max`, `step` и `unit`.
+* `text` с `max_length` и `pattern`.
+* `boolean`.
+* `select` с `options`.
+* `entity` с `domain`-ите, които приема.
+* `duration` (секунди или `90s`, `1h30m`).
+* `alarm` и `tag`.
+
+Всеки може да е `required` или да има `default`.
+
 * **`template`** е правилото, на езика на автоматизациите ([Автоматизации](/bg/iot/automations/)). Съдържа `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` и `maxRuntimeSec`. Не съдържа `id`, `name` и `enabled`, защото те принадлежат на всяко правило, направено от него.
 
 ### Всяко празно място става стойността на параметъра, с неговия тип
@@ -67,12 +69,14 @@ Blueprint е правило, написано веднъж, с празни ме
 **`${pump}`** в низ също се заменя, а как, зависи от мястото:
 
 * В израз влиза като **литерал**. Това обхваща тези места:
-  * `condition` на правило.
-  * `expression` на действие.
-  * Стойност в `dataExpressions`, `argExpressions`, `fieldExpressions` или `paramExpressions`.
-  * Всичко между `{{` и `}}` в съобщение.
 
-  Низът се слага в кавички, числото е число, а `true`, `false` и `nil` остават каквито са. Условието по-горе, с граница 40, е `float(states['sensor.tank_level']) < 40`.
+* `condition` на правило.
+* `expression` на действие.
+* Стойност в `dataExpressions`, `argExpressions`, `fieldExpressions` или `paramExpressions`.
+* Всичко между `{{` и `}}` в съобщение.
+
+Низът се слага в кавички, числото е число, а `true`, `false` и `nil` остават каквито са. Условието по-горе, с граница 40, е `float(states['sensor.tank_level']) < 40`.
+
 * Навсякъде другаде е обикновен текст: `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`** е домейнът на параметър от тип същност. Ползвайте го за име на услуга, което трябва да съвпада с вида на избраната същност. `"${counter.domain}.reset"` е `counter.reset` за брояч на PLC и `input_counter.reset` за брояч helper.
@@ -140,10 +144,12 @@ Blueprint е правило, написано веднъж, с празни ме
 * **Blueprint-ите**, написани от завода, са в таблицата `blueprints`. Вградените са в двоичния файл и никога не се съхраняват.
 * **Правило, направено от такъв,** е ред в `automations` като всеки друг. Носи `blueprint_id`, `blueprint_version` и `blueprint_inputs`, които казват откъде идва. `GET /api/automations` ги дава като `blueprintId`, `blueprintVersion` и `blueprintInputs`.
 * **Всяка промяна** е в системния дневник и в дневника, с кой я е направил:
-  * *blueprint created*.
-  * *blueprint saved, now version 2*.
-  * *automation made from blueprint motor_running_too_long version 1*.
-  * *automation upgraded from blueprint pump_watch version 1 to 2*.
-  * *blueprint deleted*.
+
+* *blueprint created*.
+* *blueprint saved, now version 2*.
+* *automation made from blueprint motor_running_too_long version 1*.
+* *automation upgraded from blueprint pump_watch version 1 to 2*.
+* *blueprint deleted*.
+
 * **Архивите** носят и blueprint-ите, и закачването на всяко правило, така че възстановен завод предлага точно надграждането, което е предлагал преди. Архив отпреди blueprint-ите възстановява всяко правило като написано на ръка.
 * Правило, чийто blueprint е изчезнал, продължава да работи точно както е, например на вграден blueprint, който по-късно издание е махнало. Просто няма към какво да се надгради.

@@ -3,19 +3,30 @@ title: "E/S con Arduino"
 description: "Conecte un Arduino y sus pines se convierten en tags. Lea un interruptor, active un relé, regule un LED, mueva un servo o lea I2C, por USB o TCP."
 ---
 
-Un Arduino en un cable USB pasa a formar parte de la planta. Cargue el sketch StandardFirmata que viene con el Arduino IDE. Añada la placa a HotLoop y sus pines son tags. Lea un interruptor, active un relé, regule un LED, mueva un servo o lea un sensor del bus I2C. En el equipo no se ejecuta nada más que HotLoop.
+Un Arduino en un cable USB pasa a formar parte de la planta. Cargue el sketch StandardFirmata que viene con el IDE de Arduino y añada la placa a HotLoop. Sus pines son entonces tags. Lea un interruptor, maneje un relé, atenúe un LED, gire un servo o lea un sensor del bus I2C. En el host no se ejecuta nada más que HotLoop.
 
 Funciona con el Arduino Uno y con cualquier otra placa que ejecute un firmware Firmata. Conecte por serie USB, o por un socket TCP para placas en red.
 
-## Cómo añadir una placa
+## Añada una placa en tres pasos
 
 1. Cargue StandardFirmata en la placa (Archivo, Ejemplos, Firmata, StandardFirmata).
-2. Añada un dispositivo con el protocolo `firmata`. La dirección es el puerto serie, como `/dev/ttyACM0` o `serial:/dev/ttyUSB0`. Para una placa en la red, use `host:port`.
-3. Las opciones, todas opcionales: `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. 57600 es la velocidad de StandardFirmata. Los sketches más nuevos usan 115200. `bootWaitMs` es el tiempo de espera para una placa que se reinicia al abrir su puerto.
+2. Añada un dispositivo con el protocolo `firmata`. La dirección es una de estas:
 
-HotLoop pregunta a la placa qué tiene. Crea un tag de solo lectura para cada pin digital (`D2`, `D3`, ... según la numeración de la placa). También crea uno para cada entrada analógica (`A0` a `A5` en un Uno). Los pines 0 y 1 son la línea serie y no se tocan.
+* Un puerto serie, como `/dev/ttyACM0` o `serial:/dev/ttyUSB0`.
+* `host:port`, para una placa en la red.
 
-## Pines
+3. Todas las opciones son opcionales. Un conjunto completo se ve así: `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`.
+
+`bootWaitMs` es cuánto esperar a una placa que se reinicia al abrir su puerto. StandardFirmata funciona a 57600, mientras que los sketches más nuevos usan 115200.
+
+HotLoop pregunta a la placa qué tiene y crea un tag de solo lectura para:
+
+* Cada pin digital (`D2`, `D3`, ... según los numera la placa).
+* Cada entrada analógica (`A0` a `A5` en un Uno).
+
+Los pines 0 y 1 son la línea serie y se dejan en paz.
+
+## Las direcciones de pin dicen qué hace cada pin
 
 | Dirección | Qué es |
 |---|---|
@@ -29,8 +40,8 @@ HotLoop pregunta a la placa qué tiene. Crea un tag de solo lectura para cada pi
 
 Las escrituras I2C envían el registro y el valor con ese número de bytes. Habilite `I2C:0x40:0x01:1` para escribir y escriba 126 para poner el registro 1 en 0x7E. Omita el registro (`I2C:0x48::2`) para un dispositivo que no tiene. Un dispositivo que no responde da calidad mala con la dirección en el motivo, nunca un número antiguo.
 
-## Siempre con la verdad
+## Una placa muerta aparece como ausente en un solo sondeo
 
-Una entrada digital solo informa cuando cambia, así que un pin tranquilo y una placa muerta se parecen. HotLoop pide a la placa su versión de protocolo en cada sondeo. La placa siempre responde, de modo que una placa que ha desaparecido se ve como ausente en un solo sondeo. Una placa que se reinicia sola se detecta (informa de su firmware sin que se lo pidan) y HotLoop vuelve a configurar todos los pines.
+Una entrada digital solo informa cuando cambia, así que un pin tranquilo y una placa muerta se parecen. HotLoop pregunta a la placa su versión de protocolo en cada sondeo. La placa siempre responde, así que una placa que ha desaparecido aparece como ausente en un solo sondeo. HotLoop se da cuenta de que una placa se reinicia sola, porque informa de su firmware sin que se le pida. Entonces vuelve a configurar cada pin.
 
-Toda escritura pasa por Safe writes como cualquier otra, y un pin que no habilitó nunca se acciona.
+Toda escritura pasa por Safe writes como cualquier otra, y un pin que no armó nunca se maneja.

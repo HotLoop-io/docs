@@ -49,15 +49,17 @@ description: "नियम को खाली जगहों के साथ 
 
 * **`id`** छोटे अक्षर, अंक और अंडरस्कोर है, जो अक्षर से शुरू होती है।
 * **`inputs`** खाली जगहें हैं, टाइप के साथ। ये वही फ़ील्ड हैं जो HotLoop में बाकी हर जगह हैं:
-  * `min`, `max`, `step` और `unit` के साथ `number`।
-  * `max_length` और `pattern` के साथ `text`।
-  * `boolean`।
-  * `options` के साथ `select`।
-  * उन `domain` के साथ `entity` जिन्हें वह लेता है।
-  * `duration` (सेकंड, या `90s`, `1h30m`)।
-  * `alarm` और `tag`।
 
-  हर एक `required` हो सकता है या उसका `default` हो सकता है।
+* `min`, `max`, `step` और `unit` के साथ `number`।
+* `max_length` और `pattern` के साथ `text`।
+* `boolean`।
+* `options` के साथ `select`।
+* उन `domain` के साथ `entity` जिन्हें वह लेता है।
+* `duration` (सेकंड, या `90s`, `1h30m`)।
+* `alarm` और `tag`।
+
+हर एक `required` हो सकता है या उसका `default` हो सकता है।
+
 * **`template`** ऑटोमेशन की भाषा में नियम है ([ऑटोमेशन](/hi/iot/automations/))। इसमें `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` और `maxRuntimeSec` होते हैं। इसमें `id`, `name` या `enabled` नहीं होते, क्योंकि वे उससे बने हर नियम के अपने हैं।
 
 ### हर खाली जगह इनपुट का मान बन जाती है, उसके टाइप के साथ
@@ -67,12 +69,14 @@ description: "नियम को खाली जगहों के साथ 
 स्ट्रिंग के अंदर **`${pump}`** भी बदला जाता है, और कैसे, यह इस पर निर्भर है कि वह कहाँ है:
 
 * एक्सप्रेशन में यह **लिटरल** के रूप में जाता है। यह इन जगहों को शामिल करता है:
-  * नियम की `condition`।
-  * किसी कार्रवाई की `expression`।
-  * `dataExpressions`, `argExpressions`, `fieldExpressions` या `paramExpressions` में कोई मान।
-  * संदेश में `{{` और `}}` के बीच कुछ भी।
 
-  स्ट्रिंग उद्धरण में जाती है, संख्या संख्या रहती है, और `true`, `false` और `nil` जैसे हैं वैसे रहते हैं। ऊपर की शर्त, 40 की सीमा के साथ, `float(states['sensor.tank_level']) < 40` है।
+* नियम की `condition`।
+* किसी कार्रवाई की `expression`।
+* `dataExpressions`, `argExpressions`, `fieldExpressions` या `paramExpressions` में कोई मान।
+* संदेश में `{{` और `}}` के बीच कुछ भी।
+
+स्ट्रिंग उद्धरण में जाती है, संख्या संख्या रहती है, और `true`, `false` और `nil` जैसे हैं वैसे रहते हैं। ऊपर की शर्त, 40 की सीमा के साथ, `float(states['sensor.tank_level']) < 40` है।
+
 * बाकी हर जगह यह सादा टेक्स्ट है: `switch.pump_1 started, running to 40%`।
 
 **`${counter.domain}`** एंटिटी इनपुट का डोमेन है। इसे उस सर्विस नाम के लिए इस्तेमाल करें जिसे हर चुनी गई तरह की एंटिटी से मेल खाना है। `"${counter.domain}.reset"` PLC के काउंटर के लिए `counter.reset` है और काउंटर हेल्पर के लिए `input_counter.reset`।
@@ -140,10 +144,12 @@ operator नियम बना सकते हैं क्योंकि ब
 * प्लांट के लिखे **ब्लूप्रिंट** `blueprints` टेबल में हैं। बने-बनाए बाइनरी में हैं और कभी सेव नहीं होते।
 * **उससे बना नियम** `automations` में किसी भी और की तरह एक पंक्ति है। उसमें `blueprint_id`, `blueprint_version` और `blueprint_inputs` होते हैं, जो बताते हैं कि वह कहाँ से आया। `GET /api/automations` उन्हें `blueprintId`, `blueprintVersion` और `blueprintInputs` के रूप में देता है।
 * **हर बदलाव** सिस्टम लॉग और लॉगबुक में है, किसने किया यह बताते हुए:
-  * *blueprint created*।
-  * *blueprint saved, now version 2*।
-  * *automation made from blueprint motor_running_too_long version 1*।
-  * *automation upgraded from blueprint pump_watch version 1 to 2*।
-  * *blueprint deleted*।
+
+* *blueprint created*।
+* *blueprint saved, now version 2*।
+* *automation made from blueprint motor_running_too_long version 1*।
+* *automation upgraded from blueprint pump_watch version 1 to 2*।
+* *blueprint deleted*।
+
 * **बैकअप** ब्लूप्रिंट और हर नियम का पिन दोनों ले जाते हैं, इसलिए रिस्टोर किया गया प्लांट ठीक वही अपग्रेड देता है जो पहले देता था। ब्लूप्रिंट के होने से पहले का बैकअप हर नियम को हाथ से लिखा हुआ रिस्टोर करता है।
 * जिस नियम का ब्लूप्रिंट चला गया, वह ठीक वैसा ही चलता रहता है। एक उदाहरण बना-बनाया वह ब्लूप्रिंट है जिसे बाद के रिलीज़ ने हटा दिया। बस उसे अपग्रेड करने को कुछ नहीं है।

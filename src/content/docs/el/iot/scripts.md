@@ -38,18 +38,22 @@ description: "Γράψτε έναν κύκλο μία φορά, δώστε το�
 
 * Το **`id`** είναι πεζά γράμματα, ψηφία και κάτω παύλες, με πρώτο ένα γράμμα. Είναι επίσης το object id της οντότητάς του, οπότε αυτό εδώ είναι το `script.cip_cycle`, και δεν αλλάζει ποτέ.
 * Τα **`fields`** είναι όσα δέχεται μια εκτέλεση. Είναι οι ίδιες είσοδοι με τύπο παντού στο HotLoop:
-  * `number` με `min`, `max`, `step` και `unit`.
-  * `text` με `max_length` και `pattern`.
-  * `boolean`.
-  * `select` με `options`.
-  * `entity` με τα `domain` που δέχεται.
-  * `duration` (δευτερόλεπτα, ή `90s`, `1h30m`).
-  * `alarm` και `tag`.
 
-  Κάθε πεδίο μπορεί να είναι `required` ή να έχει `default`. Μια προεπιλογή που το ίδιο της το πεδίο θα απέρριπτε απορρίπτεται όταν αποθηκεύετε. Ένα βήμα διαβάζει ένα πεδίο ως `vars.<name>`.
+* `number` με `min`, `max`, `step` και `unit`.
+* `text` με `max_length` και `pattern`.
+* `boolean`.
+* `select` με `options`.
+* `entity` με τα `domain` που δέχεται.
+* `duration` (δευτερόλεπτα, ή `90s`, `1h30m`).
+* `alarm` και `tag`.
+
+Κάθε πεδίο μπορεί να είναι `required` ή να έχει `default`. Μια προεπιλογή που το ίδιο της το πεδίο θα απέρριπτε απορρίπτεται όταν αποθηκεύετε. Ένα βήμα διαβάζει ένα πεδίο ως `vars.<name>`.
+
 * Η **`sequence`** είναι ολόκληρη η γλώσσα αυτοματισμών, και οι [Αυτοματισμοί](/el/iot/automations/) έχουν κάθε βήμα. Οι τύποι βημάτων είναι:
-  * `call_service`, `write_tag`, `condition`, `wait` και `stop`.
-  * `call_script`, `set_variable`, `delay`, `log_event` και τα υπόλοιπα.
+
+* `call_service`, `write_tag`, `condition`, `wait` και `stop`.
+* `call_script`, `set_variable`, `delay`, `log_event` και τα υπόλοιπα.
+
 * Το **`mode`** και το **`maxRuntimeSec`** είναι παρακάτω.
 
 Ένα script μεταγλωττίζεται όταν αποθηκεύεται, όπως ένας κανόνας. Όλα αυτά απορρίπτονται κατά την αποθήκευση:

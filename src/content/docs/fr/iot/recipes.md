@@ -77,19 +77,22 @@ Vous en appliquez une depuis n'importe lequel de ces endroits, et chacun fait ex
 Avant qu'une seule valeur parte où que ce soit, HotLoop vérifie tout ceci :
 
 * Les paramètres sont vérifiés contre leurs champs. **Une valeur n'est jamais déplacée pour rentrer.** Le nombre qui part vers l'usine est exactement celui que quelqu'un a saisi, sinon rien ne part :
-  * 450 sur un champ dont le maximum est 400 est refusé, pas ramené à 400.
-  * `"250"` pour un nombre est refusé, pas interprété.
-  * 255 sur un pas de 10 est refusé, pas arrondi.
+
+* 450 sur un champ dont le maximum est 400 est refusé, pas ramené à 400.
+* `"250"` pour un nombre est refusé, pas interprété.
+* 255 sur un pas de 10 est refusé, pas arrondi.
+
 * La permission propre à la recette, quand elle en nomme une (plus bas), et les interrupteurs d'écriture MCP, pour un agent.
 * La précondition, évaluée contre l'usine telle qu'elle est maintenant.
 * Chaque expression de données. Celle qui échoue fait refuser la recette, parce qu'une cible n'est jamais envoyée sans la valeur qu'elle devait avoir.
 * Rien d'autre dans ce processus n'écrit sur l'une de ses entités (voir Chevauchement plus bas).
 * **Chaque cible, contre les mêmes contrôles de Safe writes que rencontrera son écriture, sans rien écrire ni auditer.** Les contrôles sont :
-  * Les écritures sont activées.
-  * Le tag est inscriptible.
-  * La valeur est dans la plage du tag.
-      * L'entité est activée et accepte la valeur. Cela couvre son pas, ses options et une boucle en manuel pour sa sortie.
-  * L'appareil est connecté.
+
+* Les écritures sont activées.
+* Le tag est inscriptible.
+* La valeur est dans la plage du tag.
+* L'entité est activée et accepte la valeur. Cela couvre son pas, ses options et une boucle en manuel pour sa sortie.
+* L'appareil est connecté.
 
 **Si quoi que ce soit échoue, la recette entière est refusée et rien n'est écrit.** Vous n'obtenez jamais les dix premières cibles puis un refus. Vous obtenez chaque raison, pas seulement la première, si bien qu'un opérateur corrige une recette de quarante cibles d'un coup. Chaque cible dit ce qu'elle était : `would_write`, `refused` avec les mots de la porte, ou `not_sent`.
 
@@ -133,7 +136,9 @@ Un automate peut accepter une écriture et sa propre logique la réécrire au cy
 
 * Pour une cible sur un appareil, il n'accepte qu'une lecture **prise après l'écriture**. Le cache qui se souvient de ce que l'appareil disait avant ne peut rien confirmer.
 * Il lit depuis l'état de l'entité. Pour une vanne, un moteur et une boucle, il lit l'attribut que règle le service, c'est-à-dire l'un de ceux-ci :
-  * `current_position`, `speed`, `setpoint` ou `mode`.
+
+* `current_position`, `speed`, `setpoint` ou `mode`.
+
 * Un nombre correspond à un millionième près. Un registre flottant rend 0,1 sous la forme 0,10000000149, ce qui est la même consigne. Tout le reste doit correspondre exactement.
 
 Chaque cible écrite est **`verified`** dès qu'elle est relue. Elle est **`unconfirmed`** si elle ne l'a pas été dans `verify_sec`, et la ligne dit ce qui a été lu à la place :

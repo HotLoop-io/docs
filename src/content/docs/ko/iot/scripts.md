@@ -38,18 +38,22 @@ description: "사이클을 한 번만 작성하고 이름을 붙여 규칙, 화�
 
 * **`id`**는 영문자로 시작하는 소문자, 숫자, 밑줄입니다. 엔티티의 오브젝트 ID이기도 하므로 이것은 `script.cip_cycle`이며 절대 바뀌지 않습니다.
 * **`fields`**는 실행이 받는 것입니다. HotLoop 어디서나 같은, 형식이 있는 입력입니다.
-  * `min`, `max`, `step`, `unit`이 있는 `number`.
-  * `max_length`와 `pattern`이 있는 `text`.
-  * `boolean`.
-  * `options`가 있는 `select`.
-  * 받을 수 있는 `domain`이 있는 `entity`.
-  * `duration`(초, 또는 `90s`, `1h30m`).
-  * `alarm`과 `tag`.
 
-  각 필드는 `required`로 하거나 `default`를 줄 수 있습니다. 필드 자신이 거부할 기본값은 저장할 때 거부됩니다. 단계는 필드를 `vars.<name>`으로 읽습니다.
+* `min`, `max`, `step`, `unit`이 있는 `number`.
+* `max_length`와 `pattern`이 있는 `text`.
+* `boolean`.
+* `options`가 있는 `select`.
+* 받을 수 있는 `domain`이 있는 `entity`.
+* `duration`(초, 또는 `90s`, `1h30m`).
+* `alarm`과 `tag`.
+
+각 필드는 `required`로 하거나 `default`를 줄 수 있습니다. 필드 자신이 거부할 기본값은 저장할 때 거부됩니다. 단계는 필드를 `vars.<name>`으로 읽습니다.
+
 * **`sequence`**는 자동화 언어 전체이며 모든 단계는 [자동화](/ko/iot/automations/)에 있습니다. 단계의 종류는 다음과 같습니다.
-  * `call_service`, `write_tag`, `condition`, `wait`, `stop`.
-  * `call_script`, `set_variable`, `delay`, `log_event`, 그 밖의 것.
+
+* `call_service`, `write_tag`, `condition`, `wait`, `stop`.
+* `call_script`, `set_variable`, `delay`, `log_event`, 그 밖의 것.
+
 * **`mode`**와 **`maxRuntimeSec`**는 아래에 있습니다.
 
 스크립트는 규칙처럼 저장할 때 컴파일됩니다. 다음은 모두 저장할 때 거부됩니다.

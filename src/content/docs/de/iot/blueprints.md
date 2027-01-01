@@ -49,15 +49,17 @@ Hat jemand die Regel seit ihrer Erstellung von Hand bearbeitet, zeigt die Prüfu
 
 * **`id`** besteht aus Kleinbuchstaben, Ziffern und Unterstrichen und beginnt mit einem Buchstaben.
 * **`inputs`** sind die Lücken, mit Typ. Es sind dieselben Felder wie überall sonst in HotLoop:
-  * `number` mit `min`, `max`, `step` und `unit`.
-  * `text` mit `max_length` und `pattern`.
-  * `boolean`.
-  * `select` mit `options`.
-  * `entity` mit den `domain`s, die sie annimmt.
-  * `duration` (Sekunden oder `90s`, `1h30m`).
-  * `alarm` und `tag`.
 
-  Jede kann `required` sein oder einen `default` haben.
+* `number` mit `min`, `max`, `step` und `unit`.
+* `text` mit `max_length` und `pattern`.
+* `boolean`.
+* `select` mit `options`.
+* `entity` mit den `domain`s, die sie annimmt.
+* `duration` (Sekunden oder `90s`, `1h30m`).
+* `alarm` und `tag`.
+
+Jede kann `required` sein oder einen `default` haben.
+
 * **`template`** ist die Regel, in der Sprache der Automatisierungen ([Automatisierungen](/de/iot/automations/)). Sie enthält `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` und `maxRuntimeSec`. Sie enthält weder `id` noch `name` noch `enabled`, denn die gehören zu jeder daraus erstellten Regel.
 
 ### Jede Lücke wird zum Wert der Eingabe, mit ihrem Typ
@@ -67,12 +69,14 @@ Hat jemand die Regel seit ihrer Erstellung von Hand bearbeitet, zeigt die Prüfu
 **`${pump}`** innerhalb einer Zeichenfolge wird ebenfalls ersetzt, und wie, hängt davon ab, wo es steht:
 
 * In einem Ausdruck wird er als **Literal** eingesetzt. Das betrifft diese Stellen:
-  * Die `condition` einer Regel.
-  * Den `expression` einer Aktion.
-  * Einen Wert in `dataExpressions`, `argExpressions`, `fieldExpressions` oder `paramExpressions`.
-  * Alles zwischen `{{` und `}}` in einer Nachricht.
 
-  Eine Zeichenkette wird in Anführungszeichen gesetzt, eine Zahl ist eine Zahl, und `true`, `false` und `nil` bleiben, wie sie sind. Die Bedingung oben ist mit einem Grenzwert von 40 `float(states['sensor.tank_level']) < 40`.
+* Die `condition` einer Regel.
+* Den `expression` einer Aktion.
+* Einen Wert in `dataExpressions`, `argExpressions`, `fieldExpressions` oder `paramExpressions`.
+* Alles zwischen `{{` und `}}` in einer Nachricht.
+
+Eine Zeichenkette wird in Anführungszeichen gesetzt, eine Zahl ist eine Zahl, und `true`, `false` und `nil` bleiben, wie sie sind. Die Bedingung oben ist mit einem Grenzwert von 40 `float(states['sensor.tank_level']) < 40`.
+
 * Überall sonst ist er einfacher Text: `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`** ist die Domäne einer Entitäts-Eingabe. Verwenden Sie es für einen Dienstnamen, der zu der Art von Entität passen muss, die gewählt wurde. `"${counter.domain}.reset"` ist `counter.reset` für den Zähler einer SPS und `input_counter.reset` für einen Zählerhelfer.
@@ -140,10 +144,12 @@ Eine Regel ist ein Dauerauftrag, Anlagen bei jedem Auslösen ihres Triggers zu b
 * **Blueprints**, die das Werk geschrieben hat, liegen in der Tabelle `blueprints`. Die eingebauten sind im Binary und werden nie gespeichert.
 * **Eine daraus erstellte Regel** ist eine Zeile in `automations` wie jede andere. Sie trägt `blueprint_id`, `blueprint_version` und `blueprint_inputs`, die sagen, woher sie kommt. `GET /api/automations` hat sie als `blueprintId`, `blueprintVersion` und `blueprintInputs`.
 * **Jede Änderung** steht im Systemprotokoll und im Logbuch, mit dem, der sie vorgenommen hat:
-  * *Blueprint erstellt*.
-  * *Blueprint gespeichert, jetzt Version 2*.
-  * *Automatisierung aus Blueprint motor_running_too_long Version 1 erstellt*.
-  * *Automatisierung aus Blueprint pump_watch von Version 1 auf 2 aktualisiert*.
-  * *Blueprint gelöscht*.
+
+* *Blueprint erstellt*.
+* *Blueprint gespeichert, jetzt Version 2*.
+* *Automatisierung aus Blueprint motor_running_too_long Version 1 erstellt*.
+* *Automatisierung aus Blueprint pump_watch von Version 1 auf 2 aktualisiert*.
+* *Blueprint gelöscht*.
+
 * **Sicherungen** tragen sowohl die Blueprints als auch die Markierung jeder Regel, sodass ein wiederhergestelltes Werk genau die Upgrades anbietet, die es vorher angeboten hat. Eine Sicherung aus der Zeit vor den Blueprints stellt jede Regel als von Hand geschrieben wieder her.
 * Eine Regel, deren Blueprint weg ist, läuft genau so weiter, wie sie ist. Ein Beispiel ist ein eingebauter, den ein späteres Release entfernt hat. Es gibt dann nur nichts, auf das sie aktualisiert werden könnte.

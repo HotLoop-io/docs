@@ -38,18 +38,22 @@ description: "Напишете цикъл веднъж, дайте му име �
 
 * **`id`** е от малки букви, цифри и долни черти и започва с буква. Това е и идентификаторът на обекта на неговата същност: този е `script.cip_cycle` и никога не се променя.
 * **`fields`** са онова, което приема едно изпълнение. Това са същите типизирани параметри като навсякъде в HotLoop:
-  * `number` с `min`, `max`, `step` и `unit`.
-  * `text` с `max_length` и `pattern`.
-  * `boolean`.
-  * `select` с `options`.
-  * `entity` с `domain`-ите, които приема.
-  * `duration` (секунди или `90s`, `1h30m`).
-  * `alarm` и `tag`.
 
-  Всяко поле може да е `required` или да има `default`. Стойност по подразбиране, която собственото ѝ поле би отказало, се отказва при запис. Стъпката чете поле като `vars.<name>`.
+* `number` с `min`, `max`, `step` и `unit`.
+* `text` с `max_length` и `pattern`.
+* `boolean`.
+* `select` с `options`.
+* `entity` с `domain`-ите, които приема.
+* `duration` (секунди или `90s`, `1h30m`).
+* `alarm` и `tag`.
+
+Всяко поле може да е `required` или да има `default`. Стойност по подразбиране, която собственото ѝ поле би отказало, се отказва при запис. Стъпката чете поле като `vars.<name>`.
+
 * **`sequence`** е целият език на автоматизациите, а [Автоматизации](/bg/iot/automations/) има всяка стъпка. Типовете стъпки са:
-  * `call_service`, `write_tag`, `condition`, `wait` и `stop`.
-  * `call_script`, `set_variable`, `delay`, `log_event` и останалите.
+
+* `call_service`, `write_tag`, `condition`, `wait` и `stop`.
+* `call_script`, `set_variable`, `delay`, `log_event` и останалите.
+
 * **`mode`** и **`maxRuntimeSec`** са по-долу.
 
 Скриптът се компилира при запис, както правилото. Всичко това се отказва при запис:

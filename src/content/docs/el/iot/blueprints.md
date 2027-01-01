@@ -49,15 +49,17 @@ description: "Γράψτε έναν κανόνα μία φορά, με κενά,
 
 * Το **`id`** είναι πεζά γράμματα, ψηφία και κάτω παύλες, με πρώτο ένα γράμμα.
 * Οι **`inputs`** είναι τα κενά, με τύπο. Είναι τα ίδια πεδία όπως παντού στο HotLoop:
-  * `number` με `min`, `max`, `step` και `unit`.
-  * `text` με `max_length` και `pattern`.
-  * `boolean`.
-  * `select` με `options`.
-  * `entity` με τα `domain` που δέχεται.
-  * `duration` (δευτερόλεπτα, ή `90s`, `1h30m`).
-  * `alarm` και `tag`.
 
-  Κάθε ένα μπορεί να είναι `required` ή να έχει `default`.
+* `number` με `min`, `max`, `step` και `unit`.
+* `text` με `max_length` και `pattern`.
+* `boolean`.
+* `select` με `options`.
+* `entity` με τα `domain` που δέχεται.
+* `duration` (δευτερόλεπτα, ή `90s`, `1h30m`).
+* `alarm` και `tag`.
+
+Κάθε ένα μπορεί να είναι `required` ή να έχει `default`.
+
 * Το **`template`** είναι ο κανόνας, στη γλώσσα αυτοματισμών ([Αυτοματισμοί](/el/iot/automations/)). Κρατά `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` και `maxRuntimeSec`. Δεν κρατά `id`, `name` ή `enabled`, επειδή αυτά ανήκουν σε κάθε κανόνα που φτιάχνεται από αυτό.
 
 ### Κάθε κενό γίνεται η τιμή της εισόδου, με τον τύπο της
@@ -67,12 +69,14 @@ description: "Γράψτε έναν κανόνα μία φορά, με κενά,
 Το **`${pump}`** μέσα σε συμβολοσειρά αντικαθίσταται επίσης, και το πώς εξαρτάται από το πού βρίσκεται:
 
 * Σε μια έκφραση μπαίνει ως **κυριολεκτικό**. Αυτό καλύπτει αυτά τα σημεία:
-  * Το `condition` ενός κανόνα.
-  * Το `expression` μιας ενέργειας.
-  * Μια τιμή στα `dataExpressions`, `argExpressions`, `fieldExpressions` ή `paramExpressions`.
-  * Οτιδήποτε ανάμεσα σε `{{` και `}}` σε ένα μήνυμα.
 
-  Μια συμβολοσειρά μπαίνει σε εισαγωγικά, ένας αριθμός είναι αριθμός, και τα `true`, `false` και `nil` μένουν όπως είναι. Η παραπάνω συνθήκη, με όριο 40, είναι `float(states['sensor.tank_level']) < 40`.
+* Το `condition` ενός κανόνα.
+* Το `expression` μιας ενέργειας.
+* Μια τιμή στα `dataExpressions`, `argExpressions`, `fieldExpressions` ή `paramExpressions`.
+* Οτιδήποτε ανάμεσα σε `{{` και `}}` σε ένα μήνυμα.
+
+Μια συμβολοσειρά μπαίνει σε εισαγωγικά, ένας αριθμός είναι αριθμός, και τα `true`, `false` και `nil` μένουν όπως είναι. Η παραπάνω συνθήκη, με όριο 40, είναι `float(states['sensor.tank_level']) < 40`.
+
 * Οπουδήποτε αλλού είναι απλό κείμενο: `switch.pump_1 started, running to 40%`.
 
 Το **`${counter.domain}`** είναι το domain μιας εισόδου entity. Χρησιμοποιήστε το για όνομα υπηρεσίας που πρέπει να ταιριάζει με όποιο είδος οντότητας διαλέχτηκε. Το `"${counter.domain}.reset"` είναι `counter.reset` για τον μετρητή ενός PLC και `input_counter.reset` για έναν βοηθό μετρητή.
@@ -140,10 +144,12 @@ description: "Γράψτε έναν κανόνα μία φορά, με κενά,
 * Τα **blueprints** που έγραψε το εργοστάσιο είναι στον πίνακα `blueprints`. Τα ενσωματωμένα είναι στο binary και δεν αποθηκεύονται ποτέ.
 * **Ένας κανόνας που φτιάχτηκε από ένα** είναι μια γραμμή στο `automations` όπως κάθε άλλη. Κουβαλά `blueprint_id`, `blueprint_version` και `blueprint_inputs`, που λένε από πού προήλθε. Το `GET /api/automations` τα έχει ως `blueprintId`, `blueprintVersion` και `blueprintInputs`.
 * **Κάθε αλλαγή** είναι στο αρχείο συστήματος και στο logbook, με το ποιος την έκανε:
-  * *blueprint created*.
-  * *blueprint saved, now version 2*.
-  * *automation made from blueprint motor_running_too_long version 1*.
-  * *automation upgraded from blueprint pump_watch version 1 to 2*.
-  * *blueprint deleted*.
+
+* *blueprint created*.
+* *blueprint saved, now version 2*.
+* *automation made from blueprint motor_running_too_long version 1*.
+* *automation upgraded from blueprint pump_watch version 1 to 2*.
+* *blueprint deleted*.
+
 * Τα **αντίγραφα ασφαλείας** κουβαλούν και τα blueprints και το καρφίτσωμα κάθε κανόνα, οπότε ένα εργοστάσιο που επαναφέρεται προσφέρει ακριβώς τις αναβαθμίσεις που πρόσφερε πριν. Ένα αντίγραφο από πριν υπάρξουν τα blueprints επαναφέρει κάθε κανόνα ως γραμμένο με το χέρι.
 * Ένας κανόνας του οποίου το blueprint έχει φύγει συνεχίζει να τρέχει ακριβώς όπως είναι. Ένα παράδειγμα είναι ένα ενσωματωμένο που μια μεταγενέστερη έκδοση το αφαίρεσε. Απλώς δεν υπάρχει τίποτα για να αναβαθμιστεί.

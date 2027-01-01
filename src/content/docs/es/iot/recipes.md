@@ -77,19 +77,22 @@ La aplica desde cualquiera de estos, y cada uno hace exactamente lo que sigue:
 Antes de que un solo valor vaya a ningún sitio, HotLoop comprueba todo esto:
 
 * Los parámetros se comprueban contra sus campos. **Un valor nunca se mueve para que encaje.** El número que va a la planta es exactamente el que alguien introdujo, o no va nada:
-  * 450 en un campo cuyo máximo es 400 se rechaza, no se limita a 400.
-  * `"250"` para un número se rechaza, no se interpreta.
-  * 255 en un paso de 10 se rechaza, no se redondea.
+
+* 450 en un campo cuyo máximo es 400 se rechaza, no se limita a 400.
+* `"250"` para un número se rechaza, no se interpreta.
+* 255 en un paso de 10 se rechaza, no se redondea.
+
 * El permiso propio de la receta, cuando nombra uno (más abajo), y los interruptores de escritura de MCP, en el caso de un agente.
 * La precondición, evaluada contra la planta tal como está ahora.
 * Cada expresión de datos. Una que falla rechaza la receta, porque nunca se envía un destino sin el valor que debía tener.
 * Nada más en este proceso está escribiendo en una de sus entidades (vea Solapamiento más abajo).
 * **Cada destino, contra las mismas comprobaciones de Safe writes que encontrará su escritura, sin escribir ni auditar nada.** Las comprobaciones son:
-  * Las escrituras están activadas.
-  * El tag admite escritura.
-  * El valor está dentro del rango del tag.
-      * La entidad está habilitada y acepta el valor. Eso abarca su paso, sus opciones y un lazo en manual para su salida.
-  * El dispositivo está conectado.
+
+* Las escrituras están activadas.
+* El tag admite escritura.
+* El valor está dentro del rango del tag.
+* La entidad está habilitada y acepta el valor. Eso abarca su paso, sus opciones y un lazo en manual para su salida.
+* El dispositivo está conectado.
 
 **Si algo falla, se rechaza la receta entera y no se escribe nada.** Nunca obtiene los diez primeros destinos y después un rechazo. Obtiene todos los motivos, no solo el primero, para que un operador corrija una receta de cuarenta destinos de una vez. Cada destino dice cuál fue: `would_write`, `refused` con las palabras de la puerta, o `not_sent`.
 
@@ -133,7 +136,9 @@ Un PLC puede aceptar una escritura y su propia lógica puede sobrescribirla en e
 
 * Para un destino en un dispositivo, solo acepta una lectura **tomada después de la escritura**. La caché que recuerda lo que dijo el dispositivo antes no puede confirmar nada.
 * Lee del estado de la entidad. Para una válvula, un motor y un lazo lee el atributo que fija el servicio, es decir, uno de estos:
-  * `current_position`, `speed`, `setpoint` o `mode`.
+
+* `current_position`, `speed`, `setpoint` o `mode`.
+
 * Un número coincide con una millonésima de sí mismo. Un registro float devuelve 0.1 como 0.10000000149, que es la misma consigna. Todo lo demás coincide exactamente.
 
 Cada destino escrito queda **`verified`** cuando se lee de vuelta. Queda **`unconfirmed`** si no se ha leído dentro de `verify_sec`, y la línea dice qué se leyó en su lugar:

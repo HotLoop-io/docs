@@ -3,17 +3,17 @@ title: "Shelly-enheter"
 description: "Legg til en Shelly av hvilken som helst generasjon med adressen. Hver bryter, lys, persienne, inngang, måler og sensor blir en tagg, uten sky imellom."
 ---
 
-Koble til en Shelly og gi HotLoop adressen. Hver bryter, lys, persienne, inngang, strømmåler og sensor den har dukker opp som en tagg. Det er ingen broker og ingen sky imellom. Slå av et relé på veggen, og HotLoop vet det i samme øyeblikk.
+Koble til en Shelly og gi HotLoop adressen. Hver bryter, hvert lys, hver rullegardin, inngang, strømmåler og sensor den har, dukker opp som en tag. Det finnes ingen megler og ingen sky imellom. Slå av et relé ved veggen, og HotLoop ser det i samme øyeblikk.
 
-Alle generasjoner fungerer. Enheter av Gen2, Gen3 og Gen4 snakker HotLoops egen tilkobling (et HTTP-kall og en live websocket). De første Gen1-enhetene leses over sitt eget HTTP-grensesnitt. Det gjelder Shelly 1, 1PM, 2.5, Plug S, Dimmer og resten av den første serien.
+Hver generasjon virker. Gen2-, Gen3- og Gen4-enheter snakker HotLoops egen tilkobling, som er et HTTP-kall og en levende websocket. De opprinnelige Gen1-enhetene leses over sitt eget HTTP-grensesnitt. Det dekker Shelly 1, 1PM, 2.5, Plug S, Dimmer og resten av den første serien.
 
-## Legg til en
+## Legg til en Shelly i tre steg
 
 1. Legg til en enhet med protokollen `shelly` og vertsnavnet eller IP-adressen til Shellyen.
-2. Hvis du har satt en pålogging på den, legg `{"password":"..."}` i enhetens alternativer. Brukeren er `admin`. En Gen2-enhet eller nyere svarer med sin egen digest-pålogging og en Gen1-enhet med Basic.
-3. Taggene legger seg til selv ved neste polling. Ingenting er gitt skrivetilgang før en person gir det.
+2. Hvis du har satt en innlogging på den, legg `{"password":"..."}` i enhetsvalgene. Brukeren er `admin`. En Gen2- eller senere enhet besvares med sin egen digest-innlogging, og en Gen1-enhet med Basic.
+3. Taggene legges til av seg selv ved neste polling. Ingenting armeres for skriving før et menneske armerer det.
 
-## Det du får
+## Hver komponent blir taggene du forventer
 
 | Komponent | Tagger |
 |---|---|
@@ -28,12 +28,12 @@ Alle generasjoner fungerer. Enheter av Gen2, Gen3 og Gen4 snakker HotLoops egen 
 
 Et felt en enhet ikke sender blir ikke en tagg. Så en Shelly uten strømmåler har ingen effekttagger.
 
-Energitellere fra en Gen1-enhet (som teller wattminutter) oppgis i Wh som alle de andre.
+Energitellere fra en Gen1-enhet, som teller wattminutter, oppgis i Wh som alle andre.
 
-## Styring
+## Armer en tag, så sender HotLoop kommandoen gjennom Safe writes
 
-Gi en tagg skrivetilgang, så sender HotLoop kommandoen gjennom Safe writes som enhver annen skriving. Det gjelder `output` på en bryter eller et relé og `output` og `brightness` på et lys. Det gjelder også `current_pos` på et dekke og settpunktet på en termostat. En verdi enheten ville avvist (en lysstyrke på 140) avvises før den forlater HotLoop.
+Armer en tag for skriving, så sender HotLoop kommandoen gjennom Safe writes som enhver annen skriving. Det dekker en brytes eller et releés `output` og et lys' `output` og `brightness`. Det dekker `current_pos` på et dekke og måltemperaturen til en termostat. Å skrive en verdi enheten ville avvist, som en lysstyrke på 140, avvises før den forlater.
 
-## I samme øyeblikk det skjer
+## En endring når taggen i samme øyeblikk den skjer
 
 En Gen2-Shelly eller nyere holder en websocket åpen mot HotLoop. En endring i en hvilken som helst komponent når taggen med en gang. Et knappetrykk ("input:0 double push") står i loggboken under enheten. Så lenge websocketen er oppe, koster den vanlige pollingen Shellyen ingenting. Faller websocketen, leser HotLoop enheten over HTTP til den er tilbake. Så en tagg blir aldri utdatert av en grunn ingen så.

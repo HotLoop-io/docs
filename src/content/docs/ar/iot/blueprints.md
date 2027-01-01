@@ -49,15 +49,17 @@ description: "اكتب القاعدة مرة واحدة بفراغات وامل�
 
 * **`id`** أحرف صغيرة وأرقام وشرطات سفلية، يبدأ بحرف.
 * **`inputs`** هي الفراغات، بأنواع. وهي الحقول نفسها كما في كل مكان في HotLoop:
-  * `number` مع `min` و`max` و`step` و`unit`.
-  * `text` مع `max_length` و`pattern`.
-  * `boolean`.
-  * `select` مع `options`.
-  * `entity` مع الـ`domain` التي يقبلها.
-  * `duration` (ثوانٍ، أو `90s`، `1h30m`).
-  * `alarm` و`tag`.
 
-  ويمكن أن يكون كل منها `required` أو أن يكون له `default`.
+* `number` مع `min` و`max` و`step` و`unit`.
+* `text` مع `max_length` و`pattern`.
+* `boolean`.
+* `select` مع `options`.
+* `entity` مع الـ`domain` التي يقبلها.
+* `duration` (ثوانٍ، أو `90s`، `1h30m`).
+* `alarm` و`tag`.
+
+ويمكن أن يكون كل منها `required` أو أن يكون له `default`.
+
 * **`template`** هو القاعدة، بلغة الأتمتة ([الأتمتة](/ar/iot/automations/)). ويحمل `description` و`triggers` و`condition` و`actions` و`mode` و`minIntervalSec` و`maxRuntimeSec`. ولا يحمل `id` ولا `name` ولا `enabled`، لأن هذه تخص كل قاعدة تُصنع منه.
 
 ### كل فراغ يصبح قيمة المدخل، بنوعها
@@ -67,12 +69,14 @@ description: "اكتب القاعدة مرة واحدة بفراغات وامل�
 **`${pump}`** داخل سلسلة يُستبدل أيضًا، وطريقة ذلك تعتمد على موضعه:
 
 * وفي التعبير يدخل كـ**literal**. ويشمل ذلك هذه المواضع:
-  * `condition` للقاعدة.
-  * `expression` لإجراء.
-  * قيمة في `dataExpressions` أو `argExpressions` أو `fieldExpressions` أو `paramExpressions`.
-  * أي شيء بين `{{` و`}}` في رسالة.
 
-  تُوضع السلسلة بين علامتي اقتباس، والرقم رقم، وتبقى `true` و`false` و`nil` كما هي. والشرط أعلاه، بحد 40، هو `float(states['sensor.tank_level']) < 40`.
+* `condition` للقاعدة.
+* `expression` لإجراء.
+* قيمة في `dataExpressions` أو `argExpressions` أو `fieldExpressions` أو `paramExpressions`.
+* أي شيء بين `{{` و`}}` في رسالة.
+
+تُوضع السلسلة بين علامتي اقتباس، والرقم رقم، وتبقى `true` و`false` و`nil` كما هي. والشرط أعلاه، بحد 40، هو `float(states['sensor.tank_level']) < 40`.
+
 * وفي أي مكان آخر هو نص عادي: `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`** هو domain مدخل entity. استخدمه لاسم خدمة يجب أن يطابق أي نوع كيان جرى اختياره. `"${counter.domain}.reset"` هو `counter.reset` لعدّاد PLC و`input_counter.reset` لـhelper عدّاد.
@@ -140,10 +144,12 @@ description: "اكتب القاعدة مرة واحدة بفراغات وامل�
 * الـ**blueprints** التي كتبها المصنع في جدول `blueprints`. والمدمجة في الـbinary ولا تُخزَّن أبدًا.
 * **القاعدة المصنوعة من واحد** صف في `automations` كأي صف آخر. وتحمل `blueprint_id` و`blueprint_version` و`blueprint_inputs`، وهي تقول من أين جاءت. ويعرضها `GET /api/automations` باسم `blueprintId` و`blueprintVersion` و`blueprintInputs`.
 * **كل تغيير** في سجل النظام وlogbook، مع من أجراه:
-  * *blueprint created*.
-  * *blueprint saved, now version 2*.
-  * *automation made from blueprint motor_running_too_long version 1*.
-  * *automation upgraded from blueprint pump_watch version 1 to 2*.
-  * *blueprint deleted*.
+
+* *blueprint created*.
+* *blueprint saved, now version 2*.
+* *automation made from blueprint motor_running_too_long version 1*.
+* *automation upgraded from blueprint pump_watch version 1 to 2*.
+* *blueprint deleted*.
+
 * **النسخ الاحتياطية** تحمل الـblueprints وتثبيت كل قاعدة، فيعرض المصنع المستعاد الترقيات نفسها التي كان يعرضها. والنسخة الاحتياطية من قبل وجود الـblueprints تستعيد كل قاعدة على أنها مكتوبة يدويًا.
 * القاعدة التي ذهب الـblueprint الخاص بها تستمر في العمل تمامًا كما هي. ومثال ذلك blueprint مدمج أسقطه إصدار لاحق. فلا يوجد ما يُرقَّى إليه فحسب.

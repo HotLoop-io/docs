@@ -49,15 +49,17 @@ description: "규칙을 빈칸과 함께 한 번만 작성하고 펌프마다 �
 
 * **`id`**는 영문자로 시작하는 소문자, 숫자, 밑줄입니다.
 * **`inputs`**는 형식이 있는 빈칸입니다. HotLoop의 다른 곳과 같은 필드입니다.
-  * `min`, `max`, `step`, `unit`이 있는 `number`.
-  * `max_length`와 `pattern`이 있는 `text`.
-  * `boolean`.
-  * `options`가 있는 `select`.
-  * 받을 수 있는 `domain`이 있는 `entity`.
-  * `duration`(초, 또는 `90s`, `1h30m`).
-  * `alarm`과 `tag`.
 
-  각각 `required`로 하거나 `default`를 줄 수 있습니다.
+* `min`, `max`, `step`, `unit`이 있는 `number`.
+* `max_length`와 `pattern`이 있는 `text`.
+* `boolean`.
+* `options`가 있는 `select`.
+* 받을 수 있는 `domain`이 있는 `entity`.
+* `duration`(초, 또는 `90s`, `1h30m`).
+* `alarm`과 `tag`.
+
+각각 `required`로 하거나 `default`를 줄 수 있습니다.
+
 * **`template`**은 자동화 언어로 쓴 규칙입니다([자동화](/ko/iot/automations/)). `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec`, `maxRuntimeSec`을 담습니다. `id`, `name`, `enabled`는 담지 않습니다. 그것들은 그것으로 만들어진 각 규칙의 것이기 때문입니다.
 
 ### 각 빈칸은 입력의 값이 되며 그 형식을 유지합니다
@@ -67,12 +69,14 @@ description: "규칙을 빈칸과 함께 한 번만 작성하고 펌프마다 �
 문자열 안의 **`${pump}`**도 대체되며, 방식은 위치에 따라 다릅니다.
 
 * 식 안에서는 **리터럴**로 들어갑니다. 해당하는 곳은 다음과 같습니다.
-  * 규칙의 `condition`.
-  * 동작의 `expression`.
-  * `dataExpressions`, `argExpressions`, `fieldExpressions`, `paramExpressions`의 값.
-  * 메시지에서 `{{`와 `}}` 사이의 모든 것.
 
-  문자열은 따옴표로 감싸이고, 숫자는 숫자이며, `true`, `false`, `nil`은 그대로입니다. 위의 조건에 한도 40이면 `float(states['sensor.tank_level']) < 40`입니다.
+* 규칙의 `condition`.
+* 동작의 `expression`.
+* `dataExpressions`, `argExpressions`, `fieldExpressions`, `paramExpressions`의 값.
+* 메시지에서 `{{`와 `}}` 사이의 모든 것.
+
+문자열은 따옴표로 감싸이고, 숫자는 숫자이며, `true`, `false`, `nil`은 그대로입니다. 위의 조건에 한도 40이면 `float(states['sensor.tank_level']) < 40`입니다.
+
 * 그 밖의 모든 곳에서는 평범한 텍스트입니다. `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`**은 엔티티 입력의 도메인입니다. 어떤 종류의 엔티티가 선택되든 맞춰야 하는 서비스 이름에 쓰십시오. `"${counter.domain}.reset"`은 PLC의 카운터에서는 `counter.reset`, 카운터 헬퍼에서는 `input_counter.reset`입니다.
@@ -140,10 +144,12 @@ operator가 규칙을 만들 수 있는 것은 규칙이 무엇을 하는지를 
 * 공장이 쓴 **블루프린트**는 `blueprints` 테이블에 있습니다. 기본 제공 블루프린트는 바이너리에 있으며 저장되지 않습니다.
 * **블루프린트로 만든 규칙**은 다른 규칙과 같은 `automations`의 한 행입니다. 어디서 왔는지 알려 주는 `blueprint_id`, `blueprint_version`, `blueprint_inputs`를 갖습니다. `GET /api/automations`에서는 `blueprintId`, `blueprintVersion`, `blueprintInputs`로 나옵니다.
 * **모든 변경**은 누가 했는지와 함께 시스템 로그와 로그북에 남습니다.
-  * *blueprint created*.
-  * *blueprint saved, now version 2*.
-  * *automation made from blueprint motor_running_too_long version 1*.
-  * *automation upgraded from blueprint pump_watch version 1 to 2*.
-  * *blueprint deleted*.
+
+* *blueprint created*.
+* *blueprint saved, now version 2*.
+* *automation made from blueprint motor_running_too_long version 1*.
+* *automation upgraded from blueprint pump_watch version 1 to 2*.
+* *blueprint deleted*.
+
 * **백업**에는 블루프린트와 모든 규칙의 고정값이 모두 들어 있으므로, 복원된 공장은 이전과 똑같은 업그레이드를 제시합니다. 블루프린트가 생기기 전의 백업은 모든 규칙을 손으로 쓴 것으로 복원합니다.
 * 블루프린트가 사라진 규칙은 지금 그대로 계속 동작합니다. 이후 릴리스가 없앤 기본 제공 블루프린트가 그 예입니다. 업그레이드할 대상이 없을 뿐입니다.

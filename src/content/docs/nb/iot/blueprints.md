@@ -49,15 +49,17 @@ Hvis noen har redigert regelen for hånd siden den ble laget, viser gjennomgange
 
 * **`id`** er små bokstaver, sifre og understreker, og begynner med en bokstav.
 * **`inputs`** er tomrommene, med typer. De er de samme feltene som alle andre steder i HotLoop:
-  * `number` med `min`, `max`, `step` og `unit`.
-  * `text` med `max_length` og `pattern`.
-  * `boolean`.
-  * `select` med `options`.
-  * `entity` med `domain`-ene den tar.
-  * `duration` (sekunder, eller `90s`, `1h30m`).
-  * `alarm` og `tag`.
 
-  Hver kan være `required` eller ha en `default`.
+* `number` med `min`, `max`, `step` og `unit`.
+* `text` med `max_length` og `pattern`.
+* `boolean`.
+* `select` med `options`.
+* `entity` med `domain`-ene den tar.
+* `duration` (sekunder, eller `90s`, `1h30m`).
+* `alarm` og `tag`.
+
+Hver kan være `required` eller ha en `default`.
+
 * **`template`** er regelen, i automatiseringsspråket ([Automations](/nb/iot/automations/)). Den har `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` og `maxRuntimeSec`. Den har ikke `id`, `name` eller `enabled`, fordi de tilhører hver regel laget fra den.
 
 ### Hvert tomrom blir inngangens verdi, med typen sin
@@ -67,12 +69,14 @@ Hvis noen har redigert regelen for hånd siden den ble laget, viser gjennomgange
 **`${pump}`** inne i en streng byttes også ut, og hvordan avhenger av hvor den står:
 
 * I et uttrykk settes den inn som en **literal**. Det gjelder disse stedene:
-  * En regels `condition`.
-  * En handlings `expression`.
-  * En verdi i `dataExpressions`, `argExpressions`, `fieldExpressions` eller `paramExpressions`.
-  * Alt mellom `{{` og `}}` i en melding.
 
-  En streng settes i anførselstegn, et tall er et tall, og `true`, `false` og `nil` står som de er. Betingelsen ovenfor, med en grense på 40, er `float(states['sensor.tank_level']) < 40`.
+* En regels `condition`.
+* En handlings `expression`.
+* En verdi i `dataExpressions`, `argExpressions`, `fieldExpressions` eller `paramExpressions`.
+* Alt mellom `{{` og `}}` i en melding.
+
+En streng settes i anførselstegn, et tall er et tall, og `true`, `false` og `nil` står som de er. Betingelsen ovenfor, med en grense på 40, er `float(states['sensor.tank_level']) < 40`.
+
 * Alle andre steder er den ren tekst: `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`** er domenet til en entity-inngang. Bruk den til et tjenestenavn som må stemme med hvilken type entity som ble valgt. `"${counter.domain}.reset"` er `counter.reset` for en PLS-teller og `input_counter.reset` for en teller-helper.
@@ -140,10 +144,12 @@ En regel er en stående ordre om å styre utstyr hver gang triggeren utløses, s
 * **Blueprints** anlegget skrev, ligger i tabellen `blueprints`. De innebygde ligger i binærfilen og lagres aldri.
 * **En regel laget fra en** er en rad i `automations` som alle andre. Den har `blueprint_id`, `blueprint_version` og `blueprint_inputs`, som sier hvor den kom fra. `GET /api/automations` har dem som `blueprintId`, `blueprintVersion` og `blueprintInputs`.
 * **Hver endring** står i systemloggen og loggboken, med hvem som gjorde den:
-  * *blueprint created*.
-  * *blueprint saved, now version 2*.
-  * *automation made from blueprint motor_running_too_long version 1*.
-  * *automation upgraded from blueprint pump_watch version 1 to 2*.
-  * *blueprint deleted*.
+
+* *blueprint created*.
+* *blueprint saved, now version 2*.
+* *automation made from blueprint motor_running_too_long version 1*.
+* *automation upgraded from blueprint pump_watch version 1 to 2*.
+* *blueprint deleted*.
+
 * **Sikkerhetskopier** bærer både blueprintene og hver regels festing, så et gjenopprettet anlegg tilbyr nøyaktig de oppgraderingene det tilbød før. En sikkerhetskopi fra før blueprints fantes, gjenoppretter hver regel som skrevet for hånd.
 * En regel hvis blueprint er borte, fortsetter å kjøre akkurat som den er. Et eksempel er en innebygd en som en senere utgave fjernet. Det er bare ingenting å oppgradere den til.

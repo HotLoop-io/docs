@@ -3,22 +3,22 @@ title: "Mặt trời"
 description: "Giờ mặt trời mọc, lặn, rạng đông, hoàng hôn và vị trí mặt trời tính ngay trên hộp từ vĩ độ và kinh độ, không cần dịch vụ thời tiết hay internet."
 ---
 
-Cho HotLoop biết nhà máy ở đâu và nó biết mặt trời ở đâu. Mặt trời mọc, mặt trời lặn, rạng đông, hoàng hôn, buổi trưa mặt trời, độ cao và hướng của mặt trời, tất cả được tính ngay trên hộp từ một vĩ độ và một kinh độ. Không dịch vụ thời tiết, không khóa API, không internet. Một địa điểm mất đường truyền lên từ ba tuần trước vẫn bật đèn sân khi trời tối, và đó là toàn bộ lý do việc này không phải là một cuộc gọi tới đám mây của người khác.
+Cho HotLoop biết nhà máy ở đâu và nó biết mặt trời ở đâu. Nó tính bình minh, hoàng hôn, rạng đông, chạng vạng và trưa mặt trời ngay trên hộp. Nó cũng tính độ cao và phương vị của mặt trời. Tất cả đến từ một vĩ độ và một kinh độ. Không có dịch vụ thời tiết, không có khóa API và không có internet. Một site mà uplink đã chết ba tuần trước vẫn bật đèn sân lúc chạng vạng. Đó là toàn bộ lý do việc này không phải một lệnh gọi tới đám mây của ai đó.
 
-## Thiết lập
+## Đặt hai biến và các thực thể mặt trời xuất hiện
 
-Hai biến, tính bằng độ thập phân, bắc và đông là số dương:
+Hai biến, theo độ thập phân, dương là bắc và đông:
 
 | Biến | Ví dụ | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
 | `HOTLOOP_SITE_LATITUDE` | `41.4993` | bắc là dương |
 | `HOTLOOP_SITE_LONGITUDE` | `-81.6944` | đông là dương, nên toàn bộ châu Mỹ là số âm |
 
-Trong chart chúng là `plant.latitude` và `plant.longitude`. Cả hai hoặc không cái nào. Một nửa vị trí, một con số nằm ngoài hành tinh, hoặc `41°29'58"N` sẽ làm HotLoop dừng khi khởi động và nêu tên biến, vì giờ mặt trời mọc tính từ một lỗi gõ sẽ lệch hàng giờ mà trên màn hình vẫn trông hoàn toàn hợp lý. Lấy các con số từ bất kỳ bản đồ nào: bấm chuột phải, sao chép tọa độ.
+Trong chart chúng là `plant.latitude` và `plant.longitude`. Đặt cả hai hoặc không cái nào. Nửa vị trí, một con số ngoài hành tinh, hoặc `41°29'58"N` sẽ dừng HotLoop lúc khởi động và nêu tên biến. Bình minh tính từ một lỗi gõ sai lệch hàng giờ và trông hoàn toàn hợp lý trên màn hình. Lấy con số từ bất kỳ bản đồ nào: nhấp chuột phải, sao chép tọa độ.
 
-Nếu bỏ trống, sẽ không có thực thể mặt trời, và một quy tắc có trigger mặt trời sẽ không được kích hoạt (nhật ký hệ thống cho biết cần đặt hai biến nào). Màn hình Cài đặt hiển thị cả hai, chỉ để đọc. Mặt trời mọc là thứ mà các quy tắc chạy theo, nên nó chỉ đổi qua một lần triển khai đã được xem xét.
+Bỏ chúng ra thì không có thực thể mặt trời. Quy tắc có trigger sun không được kích hoạt, và nhật ký hệ thống nói nên đặt hai biến nào. Màn hình Settings hiện cả hai, chỉ đọc. Bình minh là thứ mà quy tắc kích hoạt theo, nên nó chỉ đổi qua một lần triển khai đã được xem xét.
 
-## Các thực thể
+## Ba thực thể cho quy tắc trạng thái của mặt trời
 
 | Thực thể | Trạng thái | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
@@ -26,35 +26,43 @@ Nếu bỏ trống, sẽ không có thực thể mặt trời, và một quy t�
 | `sensor.sun_elevation` | số độ trên đường chân trời, âm khi ở dưới | độ nguyên |
 | `sensor.sun_azimuth` | số độ theo chiều kim đồng hồ từ hướng bắc thật, 90 là hướng đông | độ nguyên |
 
-Chúng thuộc nền tảng `sun`, chỉ đọc và không nhận dịch vụ nào. `sun_up` được tính chính xác, nên nó đổi đúng giây mà các trigger mặt trời mọc và lặn chạy, không dựa vào độ cao đã làm tròn.
+Chúng thuộc platform `sun`, chúng đọc, và không nhận service. `sun_up` được tính chính xác. Nó lật đúng giây mà trigger bình minh và hoàng hôn kích hoạt, không theo độ cao đã làm tròn.
 
-Độ cao và phương vị là độ nguyên. Mặt trời di chuyển khoảng một phần tư độ mỗi phút. Ở mức một phần mười độ, cứ 24 giây sẽ có một trạng thái mới, một dòng nhật ký và một điểm lịch sử, cả ngày, mỗi ngày, cho từng cảm biến, chỉ để có độ chính xác mà không ai dùng để tự động hóa. Một quy tắc cần «mặt trời cao hơn 10 độ» có được điều đó theo từng độ.
+Độ cao và phương vị là độ nguyên. Mặt trời di chuyển khoảng một phần tư độ mỗi phút. Một phần mười độ sẽ nghĩa là một trạng thái mới, một hàng logbook và một điểm lịch sử mỗi 24 giây. Không ai tự động hóa theo độ chính xác đó. Quy tắc muốn "mặt trời cao hơn 10 độ" có được nó chính xác đến từng độ.
 
-Dưới mặt trời nửa đêm hay trong đêm địa cực, lần mặt trời lặn hoặc mọc kế tiếp có thể còn vài tuần, và thuộc tính cho biết khi nào. Nếu trong một năm không có lần nào, nó ghi `none within a year` thay vì lặng lẽ bị bỏ qua.
+Dưới mặt trời nửa đêm hoặc trong đêm địa cực, lần hoàng hôn hoặc bình minh kế tiếp có thể cách vài tuần. Thuộc tính nói khi nào. Nếu không có trong vòng một năm, nó ghi `none within a year` và không bao giờ bị lặng lẽ bỏ đi.
 
-## Trigger
+## Kích hoạt quy tắc lúc hoàng hôn, trừ nửa giờ
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
 ```
 
-`dawn`, `sunrise`, `noon`, `sunset` hoặc `dusk`, dời đi theo `offsetSec` (âm là trước, tối đa sáu giờ mỗi chiều). Xem [Tự động hóa](/vi/iot/automations/#trình-kích-hoạt-theo-mặt-trời). `binary_sensor.sun_up` cũng dùng được với trigger `state` thông thường, và với `states['binary_sensor.sun_up'] == 'off'` trong một điều kiện, cho trường hợp «chỉ sau khi trời tối».
+Sự kiện là `dawn`, `sunrise`, `noon`, `sunset` hoặc `dusk`. `offsetSec` dịch nó, số âm là trước và tối đa sáu giờ mỗi chiều (xem [Tự động hóa](/vi/iot/automations/#trình-kích-hoạt-theo-mặt-trời)). `binary_sensor.sun_up` cũng dùng được với trigger `state` thông thường. Trong điều kiện, `states['binary_sensor.sun_up'] == 'off'` nghĩa là "chỉ sau khi trời tối".
 
-## Ý nghĩa của các con số
+## Mỗi mốc thời gian mặt trời nghĩa là gì
 
-- **Mặt trời mọc và lặn** là lúc mép trên của mặt trời chạm đường chân trời, với mức hiệu chỉnh chuẩn cho việc không khí bẻ cong ánh sáng: tâm ở dưới đường chân trời 0,833 độ. Đó là điều mọi niên giám và mọi chiếc điện thoại gọi là mặt trời mọc.
-- **Rạng đông và hoàng hôn** là chạng vạng dân dụng, tâm ở dưới 6 độ. Đây là mốc mà chiếu sáng ngoài trời được viết theo: sau hoàng hôn dân dụng cần có đèn để làm việc bên ngoài.
-- **Buổi trưa mặt trời** là lúc mặt trời đúng hướng nam (đúng hướng bắc, ở phía nam xích đạo) và ở điểm cao nhất. Hiếm khi đó là 12:00 trên đồng hồ; ở rìa phía tây của một múi giờ vào mùa hè, nó muộn hơn một giờ chiều khá nhiều.
-- **Độ cao** là chỗ mặt trời trông thấy, đã hiệu chỉnh khúc xạ. Phương vị tính từ hướng bắc thật, không phải bắc từ.
+* **Bình minh và hoàng hôn** là khi mép trên của mặt trời ở chân trời. Mức bù tiêu chuẩn cho không khí bẻ cong ánh sáng đặt tâm thấp hơn chân trời 0,833 độ. Đó là điều mọi niên giám và mọi điện thoại gọi là bình minh.
+* **Rạng đông và chạng vạng** là hoàng hôn dân sự, với tâm thấp hơn 6 độ. Chiếu sáng ngoài trời được viết quanh đường đó, vì sau chạng vạng dân sự bạn cần đèn để làm việc ngoài trời.
+* **Trưa mặt trời** là khi mặt trời đúng hướng nam (đúng hướng bắc ở phía nam đường xích đạo) và cao nhất. Hiếm khi là 12:00 trên đồng hồ. Ở rìa phía tây của múi giờ vào mùa hè, nó muộn hơn một giờ nhiều.
+* **Độ cao** là nơi mặt trời trông thấy, đã hiệu chỉnh khúc xạ. Phương vị tính từ bắc thật, không phải bắc từ.
 
-Giờ mặt trời được đặt theo đường chân trời ngang mực nước biển. Một nhà máy trong thung lũng mất mặt trời sau sườn núi trước lúc lặn, và HotLoop không biết về sườn núi. Hãy đặt một độ lệch cho trigger.
+Giờ mặt trời được đặt cho chân trời ngang mực nước biển. Nhà máy trong thung lũng mất mặt trời sau sườn núi trước hoàng hôn. HotLoop không biết về sườn núi, nên hãy đặt offset trên trigger.
 
-## Làm sao chúng tôi biết là đúng
+## Phép toán là của NOAA, và khớp với các bảng NOAA đã công bố
 
-Phép tính là của NOAA: các phương trình đằng sau máy tính mặt trời của Global Monitoring Laboratory (gml.noaa.gov/grad/solcalc), vốn là của *Astronomical Algorithms* do Jean Meeus viết. Được chuyển nguyên vẹn, kể cả chỗ lạ (buổi trưa mặt trời của NOAA đọc phương trình thời gian quanh nửa đêm UT thay vì buổi trưa, chênh vài giây, và được giữ nguyên để chúng tôi khớp NOAA đến từng giây).
+Phép toán là của NOAA, từ các phương trình đằng sau [máy tính mặt trời](https://gml.noaa.gov/grad/solcalc/) của Global Monitoring Laboratory. Các phương trình đó là *Astronomical Algorithms* của Jean Meeus. HotLoop chuyển chúng nguyên trạng, cả chỗ kỳ quặc. Trưa mặt trời của NOAA đọc phương trình thời gian quanh nửa đêm UT chứ không phải buổi trưa. Điều đó đáng vài giây, và được giữ để HotLoop khớp NOAA đến từng giây.
 
-Bài kiểm tra đọc cả 4.380 ô mặt trời mọc và lặn, giữ mọi thời điểm cắt trong phút mà NOAA in ra cộng thêm hai giây, và mỗi một trong 2.190 buổi trưa trong vòng một giây. Khoảng 97 phần trăm làm tròn ra đúng cùng một phút; phần còn lại cách mốc nửa phút khoảng một giây, tức là hai máy tính bất đồng ở chữ số cuối, không phải về mặt trời. Mọi ngày NOAA nói không có mặt trời mọc hay không có mặt trời lặn, HotLoop cũng nói y như vậy.
+Dữ liệu kiểm thử giữ các bảng mà máy tính của NOAA đã công bố cho năm 2026 ở sáu nơi, từng ô được chép đúng như in. Các bảng phủ bình minh, hoàng hôn và trưa mặt trời. Sáu nơi là:
 
-NOAA không công bố bảng chạng vạng, nên rạng đông và hoàng hôn được kiểm theo định nghĩa của chúng: vào lúc HotLoop nói là hoàng hôn, cùng phép tính vị trí đó đặt tâm mặt trời thấp hơn 6 độ, chính xác đến một phần năm mươi độ.
+* Cleveland và Austin, ở hai phía của một lần đổi giờ mùa hè.
+* London, trên kinh tuyến gốc.
+* Sydney, ở bán cầu nam.
+* Quito, trên xích đạo.
+* Utqiagvik, phía bắc Vòng Bắc Cực, với hai tháng đêm địa cực và gần ba tháng mặt trời nửa đêm.
 
-NOAA nói phương pháp của họ tốt đến khoảng một phút giữa hai vòng cực và kém đi về phía hai cực, nơi mặt trời lướt sát đường chân trời và một sai số nhỏ về độ cao là vài phút trên đồng hồ. Utqiagvik vượt qua cùng ngưỡng như mọi nơi khác. Ở chính hai cực, phương pháp từng ngày có thể bỏ lỡ lần mặt trời mọc duy nhất trong năm; nếu bạn vận hành một nhà máy ở Nam Cực, hãy đặt một lịch.
+Bài kiểm thử đọc cả 4.380 ô bình minh và hoàng hôn. Mỗi lần mặt trời qua chân trời phải rơi trong vòng hai giây so với phút mà NOAA in. Mỗi buổi trưa trong 2.190 phải rơi trong vòng một giây, và khoảng 97 phần trăm làm tròn về cùng một phút. Phần còn lại lệch chừng một giây so với nửa phút. Đó là hai máy tính bất đồng ở chữ số cuối, không phải về mặt trời. Mọi ngày NOAA nói không có bình minh hay hoàng hôn, HotLoop nói giống vậy.
+
+NOAA không công bố bảng hoàng hôn dân sự, nên rạng đông và chạng vạng được giữ theo định nghĩa của chúng. Ở chạng vạng của HotLoop, cùng phép toán đặt tâm mặt trời thấp hơn 6 độ, trong phạm vi một phần năm mươi độ.
+
+NOAA nói phương pháp của nó tốt đến khoảng một phút giữa các vòng cực. Nó tệ hơn khi về phía cực. Mặt trời lướt sát chân trời ở đó, và sai số nhỏ về độ cao thành vài phút trên đồng hồ. Utqiagvik qua cùng mức như mọi nơi khác. Ngay tại các cực, phương pháp từng ngày có thể bỏ lỡ lần bình minh duy nhất trong năm. Nếu bạn vận hành một nhà máy ở Nam Cực, hãy đặt lịch cho nó.

@@ -3,22 +3,22 @@ title: "Die Sonne"
 description: "Sonnenaufgang, Sonnenuntergang, Dämmerung und Sonnenstand, auf der Box aus Breiten- und Längengrad berechnet, ohne Wetterdienst und ohne Internet."
 ---
 
-Sagen Sie HotLoop, wo die Anlage steht, und es weiß, wo die Sonne steht. Sonnenaufgang, Sonnenuntergang, Morgen- und Abenddämmerung, Sonnenhöchststand, die Höhe der Sonne und ihre Richtung, alles auf der Box aus Breiten- und Längengrad berechnet. Kein Wetterdienst, kein API-Schlüssel, kein Internet. Ein Standort, dessen Uplink vor drei Wochen ausgefallen ist, schaltet das Hoflicht trotzdem bei Einbruch der Dunkelheit ein, und genau deshalb ist das kein Anruf bei der Cloud eines anderen.
+Sagen Sie HotLoop, wo das Werk liegt, und es weiß, wo die Sonne steht. Es berechnet Sonnenaufgang, Sonnenuntergang, Morgen- und Abenddämmerung und den Sonnenhöchststand auf der Box. Es berechnet auch die Höhe der Sonne und ihre Himmelsrichtung. Alles stammt aus einem Breiten- und einem Längengrad. Es gibt keinen Wetterdienst, keinen API-Schlüssel und kein Internet. Ein Standort, dessen Uplink vor drei Wochen ausgefallen ist, schaltet die Hofbeleuchtung trotzdem in der Dämmerung ein. Das ist der ganze Grund, warum dies kein Aufruf in die Cloud von irgendwem ist.
 
-## Einrichten
+## Zwei Variablen setzen, und die Sonnen-Entitäten erscheinen
 
-Zwei Variablen, Dezimalgrad, Nord und Ost positiv:
+Zwei Variablen, in Dezimalgrad, Nord und Ost positiv:
 
 | Variable | Beispiel | <span class="sr-only">Details</span> |
 |---|---|---|
 | `HOTLOOP_SITE_LATITUDE` | `41.4993` | Nord positiv |
 | `HOTLOOP_SITE_LONGITUDE` | `-81.6944` | Ost positiv, ganz Amerika ist also negativ |
 
-Im Chart heißen sie `plant.latitude` und `plant.longitude`. Beide oder keine. Ein halber Standort, eine Zahl von jenseits des Planeten oder `41°29'58"N` stoppen HotLoop beim Start und nennen die Variable, denn ein Sonnenaufgang, der aus einem Tippfehler berechnet wurde, liegt um Stunden daneben und sieht auf dem Bildschirm trotzdem völlig plausibel aus. Nehmen Sie die Zahlen aus einer beliebigen Karte: Rechtsklick, Koordinaten kopieren.
+Im Chart sind es `plant.latitude` und `plant.longitude`. Setzen Sie beide oder keine. Ein halber Standort, eine Zahl neben dem Planeten oder `41°29'58"N` hält HotLoop beim Start an, mit dem Namen der Variable. Ein Sonnenaufgang, der aus einem Tippfehler berechnet wurde, ist um Stunden falsch und sieht auf einem Bildschirm völlig vernünftig aus. Holen Sie sich die Zahlen von einer beliebigen Karte: Rechtsklick, Koordinaten kopieren.
 
-Lassen Sie sie weg, gibt es keine Sonnen-Entitäten, und eine Regel mit Sonnen-Auslöser wird nicht scharf geschaltet (das Systemprotokoll nennt die beiden Variablen, die zu setzen sind). Der Bildschirm Einstellungen zeigt beide, nur lesbar. Ein Sonnenaufgang ist etwas, worauf Regeln auslösen, deshalb ändert er sich mit einem geprüften Deployment.
+Lassen Sie sie weg, gibt es keine Sonnen-Entitäten. Eine Regel mit einem Sonnenauslöser wird nicht scharf geschaltet, und das Systemprotokoll sagt, welche zwei Variablen zu setzen sind. Der Bildschirm Einstellungen zeigt beide, schreibgeschützt. Ein Sonnenaufgang ist etwas, worauf Regeln auslösen, also bewegt er sich mit einem geprüften Deploy.
 
-## Die Entitäten
+## Drei Entitäten geben Regeln den Zustand der Sonne
 
 | Entität | Zustand | <span class="sr-only">Details</span> |
 |---|---|---|
@@ -26,35 +26,43 @@ Lassen Sie sie weg, gibt es keine Sonnen-Entitäten, und eine Regel mit Sonnen-A
 | `sensor.sun_elevation` | Grad über dem Horizont, negativ darunter | ganze Grad |
 | `sensor.sun_azimuth` | Grad im Uhrzeigersinn von geografisch Nord, 90 ist Ost | ganze Grad |
 
-Sie gehören zur Plattform `sun`, sie werden gelesen und nehmen keine Services an. `sun_up` wird exakt berechnet, es wechselt also in derselben Sekunde, in der die Auslöser für Sonnenaufgang und Sonnenuntergang feuern, und nicht anhand der gerundeten Elevation.
+Sie haben die Plattform `sun`, sie lesen und nehmen keine Dienste an. `sun_up` wird exakt berechnet. Es kippt in derselben Sekunde, in der die Auslöser für Sonnenaufgang und Sonnenuntergang feuern, und nicht an der gerundeten Höhe.
 
-Elevation und Azimut sind ganze Grad. Die Sonne wandert etwa ein Viertelgrad pro Minute. Bei einem Zehntelgrad wäre das alle 24 Sekunden ein neuer Zustand, eine Logbuchzeile und ein Verlaufspunkt, den ganzen Tag, jeden Tag, pro Sensor, für eine Genauigkeit, auf die niemand automatisiert. Eine Regel, die »die Sonne steht mehr als 10 Grad hoch« will, bekommt das auf das Grad genau.
+Höhe und Azimut sind ganze Grad. Die Sonne bewegt sich etwa ein Viertelgrad pro Minute. Ein Zehntelgrad würde alle 24 Sekunden einen neuen Zustand, eine Logbuchzeile und einen Verlaufspunkt bedeuten. Niemand automatisiert auf diese Genauigkeit. Eine Regel, die „die Sonne steht mehr als 10 Grad hoch“ will, bekommt es auf das Grad genau.
 
-Unter der Mitternachtssonne oder in der Polarnacht kann der nächste Sonnenuntergang oder Sonnenaufgang Wochen entfernt sein, und das Attribut sagt, wann. Gibt es innerhalb eines Jahres keinen, steht dort `none within a year`, statt dass es stillschweigend fehlt.
+Unter der Mitternachtssonne oder in der Polarnacht kann der nächste Sonnenuntergang oder Sonnenaufgang Wochen entfernt sein. Das Attribut sagt, wann. Gibt es innerhalb eines Jahres keinen, steht dort `none within a year`, und es wird nie stillschweigend weggelassen.
 
-## Auslöser
+## Eine Regel bei Sonnenuntergang auslösen, minus eine halbe Stunde
 
 ```json
 {"type": "sun", "event": "sunset", "offsetSec": -1800}
 ```
 
-`dawn`, `sunrise`, `noon`, `sunset` oder `dusk`, verschoben um `offsetSec` (negativ heißt davor, höchstens sechs Stunden in jede Richtung). Siehe [Automatisierungen](/de/iot/automations/#sonnenauslöser). `binary_sensor.sun_up` funktioniert auch mit einem gewöhnlichen `state`-Auslöser und mit `states['binary_sensor.sun_up'] == 'off'` in einer Bedingung, für »erst nach Einbruch der Dunkelheit«.
+Das Ereignis ist `dawn`, `sunrise`, `noon`, `sunset` oder `dusk`. `offsetSec` verschiebt es, negativ für davor und höchstens sechs Stunden in jede Richtung (siehe [Automatisierungen](/de/iot/automations/#sonnenauslöser)). `binary_sensor.sun_up` funktioniert auch mit einem gewöhnlichen `state`-Auslöser. In einer Bedingung bedeutet `states['binary_sensor.sun_up'] == 'off'` „nur nach Einbruch der Dunkelheit“.
 
-## Was die Zahlen bedeuten
+## Was jede Sonnenzeit bedeutet
 
-- **Sonnenaufgang und Sonnenuntergang** sind der Moment, in dem der obere Rand der Sonne am Horizont steht, mit der üblichen Zugabe dafür, dass die Luft das Licht beugt: der Mittelpunkt 0,833 Grad unter dem Horizont. Das meint jeder Almanach und jedes Telefon mit Sonnenaufgang.
-- **Morgen- und Abenddämmerung** sind die bürgerliche Dämmerung, der Mittelpunkt 6 Grad darunter. Das ist die Linie, um die Außenbeleuchtung geschrieben wird: nach der bürgerlichen Abenddämmerung braucht man Licht, um draußen zu arbeiten.
-- **Der Sonnenhöchststand** ist, wenn die Sonne genau im Süden steht (genau im Norden südlich des Äquators) und am höchsten. Es ist selten 12:00 Uhr auf der Uhr; am Westrand einer Zeitzone ist es im Sommer deutlich nach eins.
-- **Die Elevation** ist, wo die Sonne zu sein scheint, korrigiert um die Refraktion. Der Azimut wird von geografisch Nord gemessen, nicht von magnetisch Nord.
+* **Sonnenaufgang und Sonnenuntergang** sind der Moment, in dem der obere Rand der Sonne auf dem Horizont liegt. Die übliche Berücksichtigung der Lichtbrechung in der Luft setzt den Mittelpunkt 0,833 Grad unter den Horizont. Das meint jeder Almanach und jedes Telefon mit Sonnenaufgang.
+* **Morgen- und Abenddämmerung** sind die bürgerliche Dämmerung, mit dem Mittelpunkt 6 Grad darunter. Außenbeleuchtung wird um diese Linie herum geschrieben, denn nach der bürgerlichen Abenddämmerung braucht man Licht, um draußen zu arbeiten.
+* **Der Sonnenhöchststand** ist, wenn die Sonne genau im Süden steht (genau im Norden, südlich des Äquators) und am höchsten ist. Er liegt selten um 12:00 auf der Uhr. Am westlichen Rand einer Zeitzone liegt er im Sommer deutlich nach eins.
+* **Die Höhe** ist, wo die Sonne zu sehen ist, korrigiert um die Refraktion. Das Azimut wird von geografisch Nord gemessen, nicht von magnetisch Nord.
 
-Die Sonnenzeiten gelten für einen Horizont auf Meereshöhe. Eine Anlage in einem Tal verliert die Sonne vor Sonnenuntergang hinter dem Kamm, und HotLoop kennt den Kamm nicht. Setzen Sie einen Versatz auf den Auslöser.
+Sonnenzeiten gelten für einen Horizont auf Meereshöhe. Ein Werk in einem Tal verliert die Sonne vor dem Sonnenuntergang hinter dem Bergrücken. HotLoop weiß nichts vom Bergrücken, setzen Sie also einen Versatz auf den Auslöser.
 
-## Woher wir wissen, dass es stimmt
+## Die Mathematik ist die der NOAA, und sie stimmt mit den veröffentlichten Tabellen der NOAA überein
 
-Die Mathematik stammt von der NOAA: die Gleichungen hinter dem Sonnenrechner des Global Monitoring Laboratory (gml.noaa.gov/grad/solcalc), die auf *Astronomical Algorithms* von Jean Meeus beruhen. So übernommen, wie sie sind, samt der Eigenheit (der Sonnenhöchststand der NOAA liest die Zeitgleichung um Mitternacht UT statt am Mittag, eine Sache von Sekunden, und bleibt so, damit wir die NOAA auf die Sekunde treffen).
+Die Mathematik ist die der NOAA, aus den Gleichungen hinter ihrem [Solarrechner](https://gml.noaa.gov/grad/solcalc/) des Global Monitoring Laboratory. Diese Gleichungen stammen aus *Astronomical Algorithms* von Jean Meeus. HotLoop übernimmt sie, wie sie sind, die Eigenart eingeschlossen. Der Sonnenhöchststand der NOAA liest die Zeitgleichung um Mitternacht UT statt um Mittag. Das macht Sekunden aus und bleibt erhalten, damit HotLoop der NOAA auf die Sekunde entspricht.
 
-Der Test liest alle 4.380 Zellen für Sonnenaufgang und Sonnenuntergang und hält jeden Durchgang auf die von der NOAA gedruckte Minute plus zwei Sekunden, und jeden der 2.190 Mittage auf eine Sekunde genau. Etwa 97 Prozent runden auf genau dieselbe Minute; der Rest liegt etwa eine Sekunde neben einer halben Minute, das sind zwei Rechner, die in der letzten Stelle uneins sind, nicht über die Sonne. An jedem Tag, an dem die NOAA keinen Sonnenaufgang oder keinen Sonnenuntergang angibt, sagt HotLoop dasselbe.
+Die Testdaten enthalten die Tabellen, die der Rechner der NOAA für 2026 an sechs Orten veröffentlicht hat, jede Zelle so kopiert, wie sie gedruckt ist. Die Tabellen decken Sonnenaufgang, Sonnenuntergang und Sonnenhöchststand ab. Die sechs Orte sind:
 
-Die NOAA veröffentlicht keine Dämmerungstabelle, deshalb werden Morgen- und Abenddämmerung an ihrer Definition gemessen: In dem Moment, in dem HotLoop sagt, es ist Abenddämmerung, setzt dieselbe Positionsrechnung den Mittelpunkt der Sonne 6 Grad tiefer, auf ein Fünfzigstel Grad genau.
+* Cleveland und Austin, auf beiden Seiten einer Zeitumstellung.
+* London, auf dem Meridian.
+* Sydney, auf der Südhalbkugel.
+* Quito, am Äquator.
+* Utqiagvik, nördlich des Polarkreises, mit zwei Monaten Polarnacht und fast drei Monaten Mitternachtssonne.
 
-Die NOAA sagt, ihr Verfahren sei zwischen den Polarkreisen auf etwa eine Minute genau und werde zu den Polen hin schlechter, wo die Sonne den Horizont streift und ein winziger Fehler in ihrer Höhe Minuten auf der Uhr ausmacht. Utqiagvik besteht dieselbe Prüfung wie jeder andere Ort. An den Polen selbst kann das Tag-für-Tag-Verfahren den einen Sonnenaufgang des Jahres verpassen; wenn Sie eine Anlage am Südpol betreiben, legen Sie einen Zeitplan darauf.
+Der Test liest alle 4.380 Zellen für Sonnenaufgang und Sonnenuntergang. Jeder Durchgang muss innerhalb von zwei Sekunden der Minute liegen, die die NOAA gedruckt hat. Jeder der 2.190 Mittage muss innerhalb einer Sekunde liegen, und etwa 97 Prozent runden auf dieselbe Minute. Der Rest liegt eine Sekunde oder so neben einer halben Minute. Das sind zwei Rechner, die in der letzten Ziffer uneins sind, und kein Streit über die Sonne. Jeder Tag, für den die NOAA keinen Sonnenaufgang oder keinen Sonnenuntergang nennt, hat bei HotLoop ebenfalls keinen.
+
+Die NOAA veröffentlicht keine Dämmerungstabelle, darum werden Morgen- und Abenddämmerung an ihrer Definition gemessen. Bei der Abenddämmerung von HotLoop setzt dieselbe Mathematik den Mittelpunkt der Sonne 6 Grad tief, auf ein Fünfzigstel Grad genau.
+
+Die NOAA sagt, ihre Methode sei zwischen den Polarkreisen auf etwa eine Minute genau. Zu den Polen hin wird sie schlechter. Die Sonne streift dort den Horizont, und ein winziger Fehler in ihrer Höhe sind Minuten auf der Uhr. Utqiagvik besteht dieselbe Hürde wie alle anderen Orte. An den Polen selbst kann die Tag-für-Tag-Methode den einen Sonnenaufgang des Jahres verpassen. Wenn Sie ein Werk am Südpol betreiben, legen Sie einen Zeitplan darauf.

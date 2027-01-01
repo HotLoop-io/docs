@@ -77,19 +77,22 @@ Du bruker en fra hvilken som helst av disse, og hver eneste gjør nøyaktig det 
 Før en eneste verdi går noe sted, sjekker HotLoop alt dette:
 
 * Parameterne sjekkes mot feltene sine. **En verdi flyttes aldri for å passe.** Tallet som går til anlegget, er nøyaktig det noen skrev inn, ellers går ingenting:
-  * 450 på et felt med maksimum 400 avvises, ikke klemt til 400.
-  * `"250"` for et tall avvises, ikke tolket.
-  * 255 på et steg på 10 avvises, ikke avrundet.
+
+* 450 på et felt med maksimum 400 avvises, ikke klemt til 400.
+* `"250"` for et tall avvises, ikke tolket.
+* 255 på et steg på 10 avvises, ikke avrundet.
+
 * Oppskriftens egen tillatelse, når den nevner en (nedenfor), og MCP-skrivebryterne, for en agent.
 * Forutsetningen, evaluert mot anlegget slik det er nå.
 * Hvert datauttrykk. Et som feiler, avviser oppskriften, fordi et mål aldri sendes uten verdien det var ment å ha.
 * Ingenting annet i denne prosessen skriver til en av entitiene (se Overlapp nedenfor).
 * **Hvert mål, mot de samme Safe writes-sjekkene skrivingen vil møte, uten at noe skrives eller revideres.** Sjekkene er:
-  * Skriving er på.
-  * Taggen er skrivbar.
-  * Verdien er innenfor taggens område.
-      * Entityen er aktivert og godtar verdien. Det omfatter steget, valgene og en sløyfe i manuell for utgangen.
-  * Enheten er tilkoblet.
+
+* Skriving er på.
+* Taggen er skrivbar.
+* Verdien er innenfor taggens område.
+* Entityen er aktivert og godtar verdien. Det omfatter steget, valgene og en sløyfe i manuell for utgangen.
+* Enheten er tilkoblet.
 
 **Hvis noe feiler, avvises hele oppskriften og ingenting skrives.** Du får aldri de ti første målene og så en avvisning. Du får alle årsakene, ikke bare den første, så en operatør retter en oppskrift med førti mål i ett jafs. Hvert mål sier hva det ble: `would_write`, `refused` med portens ord, eller `not_sent`.
 
@@ -133,7 +136,9 @@ En PLS kan godta en skriving og egen logikk kan overskrive den på neste scan. E
 
 * For et mål på en enhet godtar den bare en avlesning **tatt etter skrivingen**. Hurtiglageret som husker hva enheten sa før, kan ikke bekrefte noe.
 * Den leser fra entityens tilstand. For en ventil, en motor og en sløyfe leser den attributtet tjenesten setter, altså ett av disse:
-  * `current_position`, `speed`, `setpoint` eller `mode`.
+
+* `current_position`, `speed`, `setpoint` eller `mode`.
+
 * Et tall stemmer innenfor en milliondel av seg selv. Et flyttallsregister gir 0.1 tilbake som 0.10000000149, som er det samme settpunktet. Alt annet må stemme nøyaktig.
 
 Hvert skrevne mål er **`verified`** når det leses tilbake. Det er **`unconfirmed`** hvis det ikke har gjort det innen `verify_sec`, og linjen sier hva som ble lest i stedet:

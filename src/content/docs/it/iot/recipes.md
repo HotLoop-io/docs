@@ -77,19 +77,22 @@ Ne applichi una da uno qualsiasi di questi, e ognuno fa esattamente ciò che seg
 Prima che un solo valore vada da qualche parte, HotLoop controlla tutto questo:
 
 * I parametri vengono controllati contro i loro campi. **Un valore non viene mai spostato per adattarlo.** Il numero che va all'impianto è esattamente quello che qualcuno ha inserito, oppure non va nulla:
-  * 450 su un campo il cui massimo è 400 viene rifiutato, non ridotto a 400.
-  * `"250"` per un numero viene rifiutato, non interpretato.
-  * 255 su un passo di 10 viene rifiutato, non arrotondato.
+
+* 450 su un campo il cui massimo è 400 viene rifiutato, non ridotto a 400.
+* `"250"` per un numero viene rifiutato, non interpretato.
+* 255 su un passo di 10 viene rifiutato, non arrotondato.
+
 * Il permesso proprio della ricetta, quando ne nomina uno (più sotto), e gli interruttori di scrittura MCP, per un agente.
 * La precondizione, valutata contro l'impianto com'è adesso.
 * Ogni espressione di dati. Una che fallisce fa rifiutare la ricetta, perché una destinazione non viene mai inviata senza il valore che doveva avere.
 * Nient'altro in questo processo sta scrivendo su una delle sue entità (vedi Sovrapposizione più sotto).
 * **Ogni destinazione, contro gli stessi controlli di Safe writes che la sua scrittura incontrerà, senza scrivere né registrare nulla.** I controlli sono:
-  * Le scritture sono attive.
-  * Il tag è scrivibile.
-  * Il valore è nell'intervallo del tag.
-      * L'entità è abilitata e accetta il valore. Comprende il suo passo, le sue opzioni e un anello in manuale per la sua uscita.
-  * Il dispositivo è connesso.
+
+* Le scritture sono attive.
+* Il tag è scrivibile.
+* Il valore è nell'intervallo del tag.
+* L'entità è abilitata e accetta il valore. Comprende il suo passo, le sue opzioni e un anello in manuale per la sua uscita.
+* Il dispositivo è connesso.
 
 **Se qualcosa fallisce, l'intera ricetta viene rifiutata e nulla viene scritto.** Non ottieni mai le prime dieci destinazioni e poi un rifiuto. Ottieni ogni motivo, non solo il primo, così un operatore corregge una ricetta da quaranta destinazioni in un colpo. Ogni destinazione dice cos'era: `would_write`, `refused` con le parole del gate, o `not_sent`.
 
@@ -133,7 +136,9 @@ Un PLC può accettare una scrittura e la sua stessa logica sovrascriverla alla s
 
 * Per una destinazione su un dispositivo, accetta solo una lettura **presa dopo la scrittura**. La cache che ricorda ciò che il dispositivo diceva prima non può confermare nulla.
 * Legge dallo stato dell'entità. Per una valvola, un motore e un anello legge l'attributo che il servizio imposta, cioè uno di questi:
-  * `current_position`, `speed`, `setpoint` o `mode`.
+
+* `current_position`, `speed`, `setpoint` o `mode`.
+
 * Un numero corrisponde entro un milionesimo di sé stesso. Un registro float restituisce 0,1 come 0,10000000149, che è lo stesso setpoint. Tutto il resto deve corrispondere esattamente.
 
 Ogni destinazione scritta è **`verified`** una volta riletta. È **`unconfirmed`** se non lo è stata entro `verify_sec`, e la riga dice cosa è stato letto al suo posto:
