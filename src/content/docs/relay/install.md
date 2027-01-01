@@ -16,7 +16,7 @@ Whichever path you pick, the Relay needs two things: a broker to publish to and 
 Edge Relay is now HotLoop Relay. An install that is already running keeps working. The image `ghcr.io/hotloop-io/hotloop-edge-relay` is the same image, including `:stable`. Upgrade an existing Helm release with the chart `hotloop-edge-relay`, so the pod selector stays the same. A new install uses `hotloop-relay`. The `/edge-relay` binary is the same file as `/relay`. `HOTLOOP_EDGE_RELAY_*` is read when `HOTLOOP_RELAY_*` is unset. The Quadlet file `edge-relay.container` still installs `edge-relay.service`. Install only one of the two files, `edge-relay.container` or `relay.container`. The config topic `hotloop/edge-relay-config/<group>/<node>` is unchanged.
 
 :::note[Coming from 4.17.0 or 4.16.0]
-Upgrade the chart with `--reset-then-reuse-values`, and Quadlet users take the new `relay.container`, which follows `:stable` instead of pinning a release. [Upgrading from 4.18.10](/gateway/upgrading/#quadlet-and-the-relay) has the relay's part.
+Upgrade the chart with `--reset-then-reuse-values`, and Quadlet users take the new `relay.container`, which follows `:stable` instead of pinning a release. [Upgrading from 4.18.10](/gateway/upgrading/#quadlet-and-the-relay) has the Relay's part.
 :::
 
 ## Describe your devices and tags in one device file
@@ -51,9 +51,9 @@ These are the same device and tag shapes the Gateway's API takes, checked with t
 
 The Relay reads the local file at start and again when a push is cleared, so restart the Relay after you change it. A device file pushed from a Gateway is the one that applies live, and it wins over the local file for as long as it exists.
 
-The file can also carry a `discovery` list of MQTT brokers the relay listens to for devices that announce themselves, read-only. [The reference](/relay/reference/) has the format.
+The file can also carry a `discovery` list of MQTT brokers the Relay listens to for devices that announce themselves, read-only. [The reference](/relay/reference/) has the format.
 
-A device's `config` block can hold credentials, like an OPC UA `username` and `password`. They sit in that file in the clear, and the relay has no API to hide them behind, so where the file lives matters. Both paths below cover it.
+A device's `config` block can hold credentials, like an OPC UA `username` and `password`. They sit in that file in the clear, and the Relay has no API to hide them behind, so where the file lives matters. Both paths below cover it.
 
 ## Install on a cluster with Helm
 
@@ -112,11 +112,11 @@ curl localhost:8081/status
 
 The forward queue lives on its own PVC, 256Mi by default (`persistence.size`), so buffered readings survive the pod moving. The same volume holds the OPC UA client certificate and its trust store at `/data/opcua-client-pki`. A secured server then trusts the Relay once and not after every restart.
 
-`edgePublish.queueMaxBytes` is 64 MiB by default (`67108864`), where it used to be `0`, unbounded. Past the cap the oldest readings are dropped and counted. That is about 248,000 readings, about two minutes at 2,000 readings a second, so size it from your own rate, about 240 bytes a reading with short tag names (measured on the same queue in Edge 4.21.1), and keep it comfortably under `persistence.size`. Set it to `0` and it is unbounded again: a long enough broker outage then fills the volume instead of dropping old readings, a full volume is a second outage stacked on the first, and the install notes say so. A relay upgraded with `--reuse-values` keeps whatever it had.
+`edgePublish.queueMaxBytes` is 64 MiB by default (`67108864`), where it used to be `0`, unbounded. Past the cap the oldest readings are dropped and counted. That is about 248,000 readings, about two minutes at 2,000 readings a second, so size it from your own rate, about 240 bytes a reading with short tag names (measured on the same queue in Edge 4.21.1), and keep it comfortably under `persistence.size`. Set it to `0` and it is unbounded again: a long enough broker outage then fills the volume instead of dropping old readings, a full volume is a second outage stacked on the first, and the install notes say so. A Relay upgraded with `--reuse-values` keeps whatever it had.
 
 You can run with `persistence.enabled=false` since 4.17.0 (on 4.16.0 it killed the Relay at boot). The Relay then uses an emptyDir at `/data` capped at `persistence.size`. Every pod replacement loses the forward queue and every reading buffered in it. A node drain, an eviction, a `kubectl delete pod` and a `helm upgrade` that rolls the pod all replace it. The replacement also loses any pushed device file, so the Relay goes back to the chart's `devices`, and it loses the OPC UA client certificate, so every secured server trusts the Relay again from scratch. The install notes print that warning. That suits a trial, and a Relay whose readings matter keeps the PVC.
 
-A pushed device file lives on that same volume, at `/data/pushed-devices.json` (`pushedDevicesFile` in the chart's values). It wins over the chart's `devices` for as long as it exists, through restarts, reschedules and a `helm upgrade` that changes `devices`. The relay logs which file it booted from. To go back to the chart's list, clear the push with `DELETE /api/fleet/{id}/config` on the Gateway while the relay is connected, and it switches to the chart's list on the spot. A push applies live as well, with no restart.
+A pushed device file lives on that same volume, at `/data/pushed-devices.json` (`pushedDevicesFile` in the chart's values). It wins over the chart's `devices` for as long as it exists, through restarts, reschedules and a `helm upgrade` that changes `devices`. The Relay logs which file it booted from. To go back to the chart's list, clear the push with `DELETE /api/fleet/{id}/config` on the Gateway while the Relay is connected, and it switches to the chart's list on the spot. A push applies live as well, with no restart.
 
 ## Install on a box with Podman Quadlet
 
@@ -219,7 +219,7 @@ curl localhost:8081/status
 
 If your broker takes anonymous connections, skip the secret and delete the `Secret=` line, which suits an isolated OT network. The `:Z` on the device file mount is for SELinux, and harmless on a distro without it.
 
-To change devices from the box, edit the file and run `sudo systemctl restart relay.service`. A device file pushed from the Gateway needs none of that, because it applies live. While a push is in place it is what the Relay runs and boots from, so your edits to the local file take effect once you clear the push with `DELETE /api/fleet/{id}/config` on the Gateway. When something looks wrong, `sudo journalctl -u relay.service` before anything else. The relay says which file it is on, and why it rejected a device file or a push, and reading that takes less time than second-guessing your JSON.
+To change devices from the box, edit the file and run `sudo systemctl restart relay.service`. A device file pushed from the Gateway needs none of that, because it applies live. While a push is in place it is what the Relay runs and boots from, so your edits to the local file take effect once you clear the push with `DELETE /api/fleet/{id}/config` on the Gateway. When something looks wrong, `sudo journalctl -u relay.service` before anything else. The Relay says which file it is on, and why it rejected a device file or a push, and reading that takes less time than second-guessing your JSON.
 
 ### Let Podman update the Relay and roll back a bad image
 
@@ -229,9 +229,9 @@ The unit follows `:stable`, and Podman moves it once its timer is on:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-When the timer fires, Podman pulls `:stable`, and if the digest changed it restarts the unit on the new image. The unit isn't up until the relay's own healthcheck passes, so if the new image never does, Podman puts the previous one back and starts that. A release that can't start costs a few minutes on one box, and the Relay does not stay down. The forward queue and a pushed device file live on the data volume, which a new image doesn't touch. The Gateway's fleet list shows each relay's version and image digest and logs a line when one changes.
+When the timer fires, Podman pulls `:stable`, and if the digest changed it restarts the unit on the new image. The unit isn't up until the Relay's own healthcheck passes, so if the new image never does, Podman puts the previous one back and starts that. A release that can't start costs a few minutes on one box, and the Relay does not stay down. The forward queue and a pushed device file live on the data volume, which a new image doesn't touch. The Gateway's fleet list shows each Relay's version and image digest and logs a line when one changes.
 
-Podman updates every labeled container on the machine when it runs, not just this one. A site that wants a person to say when has two opt-ins, both in `deploy/quadlet/`. `relay-hold.conf` holds updates until an admin on the Gateway approves them with `POST /api/fleet/{id}/update`, and it needs the timer off for the whole machine. `update-window.conf` lets the timer fire only in a window, like Sunday at 03:00. The Gateway lists what each Relay runs now. The hold was run with a real update held for 30 seconds, then taken on approval, and the reference page, [Updating a relay](/relay/reference/#updating-a-relay), has everything it does and can't do.
+Podman updates every labeled container on the machine when it runs, not just this one. A site that wants a person to say when has two opt-ins, both in `deploy/quadlet/`. `relay-hold.conf` holds updates until an admin on the Gateway approves them with `POST /api/fleet/{id}/update`, and it needs the timer off for the whole machine. `update-window.conf` lets the timer fire only in a window, like Sunday at 03:00. The Gateway lists what each Relay runs now. The hold was run with a real update held for 30 seconds, then taken on approval, and the reference page, [Updating a Relay](/relay/reference/#updating-a-relay), has everything it does and can't do.
 
 ## Manage every Relay from one Gateway
 
@@ -245,7 +245,7 @@ extraEnv:
     value: tcp://gateway.plant.local:1883
 ```
 
-Then register each relay by its group and node. A Relay that shows up on the broker becomes a fleet member when you register it. `POST` this to `/api/fleet` as a user with `fleet.write`:
+Then register each Relay by its group and node. A Relay that shows up on the broker becomes a fleet member when you register it. `POST` this to `/api/fleet` as a user with `fleet.write`:
 
 ```json
 {
@@ -257,6 +257,6 @@ Then register each relay by its group and node. A Relay that shows up on the bro
 }
 ```
 
-`statusUrl` is optional. Without it the Gateway knows online and offline from births and deaths. With it, the Gateway also polls the relay's `/status` for queue depth and device counts. A Relay it can't reach shows as unreachable, never as a healthy zero. The Quadlet unit above publishes 8081 on `127.0.0.1`. Change `PublishPort=` so a Gateway on another box reaches `/status`, and then anyone on that network reaches it too.
+`statusUrl` is optional. Without it the Gateway knows online and offline from births and deaths. With it, the Gateway also polls the Relay's `/status` for queue depth and device counts. A Relay it can't reach shows as unreachable, never as a healthy zero. The Quadlet unit above publishes 8081 on `127.0.0.1`. Change `PublishPort=` so a Gateway on another box reaches `/status`, and then anyone on that network reaches it too.
 
-From then on the Gateway tracks the Relay. It can send `POST /api/fleet/{id}/rebirth`, `POST /api/fleet/{id}/restart`, `POST /api/fleet/{id}/update` or `POST /api/fleet/{id}/config`. That last one is the push, available from 4.17.0 and applying live from 4.18.10. `DELETE /api/fleet/{id}/config` clears a push, and the relay goes back to its local file on the spot. You drive all of this through the API and MCP. Before you rely on any of it, lock the broker's ACL down so only the Gateway can publish commands and device files. [The overview](/relay/overview/#who-gets-to-command-it) says why.
+From then on the Gateway tracks the Relay. It can send `POST /api/fleet/{id}/rebirth`, `POST /api/fleet/{id}/restart`, `POST /api/fleet/{id}/update` or `POST /api/fleet/{id}/config`. That last one is the push, available from 4.17.0 and applying live from 4.18.10. `DELETE /api/fleet/{id}/config` clears a push, and the Relay goes back to its local file on the spot. You drive all of this through the API and MCP. Before you rely on any of it, lock the broker's ACL down so only the Gateway can publish commands and device files. [The overview](/relay/overview/#who-gets-to-command-it) says why.

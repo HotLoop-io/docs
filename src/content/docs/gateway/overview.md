@@ -80,7 +80,7 @@ New in 4.17.0, and not in 4.16.0:
 
 ## Start small and grow to the Gateway without rework
 
-HotLoop is one codebase shipped as four products, all released together from one tag: IoT, Edge, the Gateway and the Relay. The Gateway is the top of the line. It has everything in IoT and Edge, plus fleet management, multi-site roll-ups and scheduled reports. Features split the products, but protocols never will. Every product speaks every protocol we have, so nobody buys up a tier to read the PLC on their bench. [The lineup](/products/) has what each one carries.
+HotLoop is one codebase shipped as four products, all released together from one tag: IoT, Edge, the Gateway and the Relay. The Gateway is the top of the line. It has everything in IoT and Edge, plus fleet management, multi-site roll-ups and scheduled reports. Features split the products, but protocols never will. Every product speaks every protocol we have, so nobody buys up a tier to read the PLC on their bench. Install the Gateway, and one chart replaces the historian, the alarm server, the rules engine and the glue. [The lineup](/products/) has what each one carries.
 
 All four are installable today, all 4.33.1. The Relay is its own image and chart, about 20 MB against the Gateway's 70, with no database and no UI. The Gateway's Fleet management tracks and commands every registered Relay over the API and MCP (`/api/fleet`).
 
