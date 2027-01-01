@@ -69,6 +69,11 @@ const links = [
   </div>
 </div>
 
+<style is:global>
+  /* If the search script is slow or down, the box stays out of sight and the header holds its shape: nothing breaks and no error shows. */
+  ember-site-search:not(:defined), .searchmenu:has(ember-site-search:not(:defined)) { visibility: hidden; }
+</style>
+
 <style>
   .header { display: flex; align-items: center; justify-content: space-between; gap: var(--hl-s5); height: 100%; }
   .title-wrapper { flex: none; }
