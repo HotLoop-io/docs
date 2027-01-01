@@ -27,8 +27,7 @@ HotLoop speaks twenty protocols natively, all compiled into the one binary.
 They are OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP and IEC 61850.
 They are also MQTT and Sparkplug B, OPC UA PubSub, HTTP and REST, and SNMP.
 UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata and ONVIF are there too.
-So are CODESYS, Box health and the text and serial protocols, where one driver
-covers every protocol a definition describes (see [Serial and text protocol devices](/iot/serial-protocols/)). You install no plugin and buy no driver pack. Eight more protocols (PROFINET, EtherCAT,
+So are CODESYS, Box health and the text and serial protocols. One driver covers every protocol a definition describes (see [Serial and text protocol devices](/iot/serial-protocols/)). You install no plugin and buy no driver pack. Eight more protocols (PROFINET, EtherCAT,
 HART, DNP3, FINS, MELSEC/SLMP, CANopen and FANUC FOCAS) come in through
 [gateway mode](#everything-else-gateway-mode).
 
@@ -45,18 +44,11 @@ Vendors differ about their defaults: which certificates and token policies an OP
 Prefer this one when a device offers a choice. It browses, it is properly
 secured, and it subscribes.
 
-The driver **subscribes rather than polls**. The server sends a value when it
-changes, at a rate it can sustain, instead of being asked the same question
-every scan by a client with no idea whether anything moved. If a server refuses
+The driver **subscribes rather than polls**. The server sends a value when it changes, at a rate it can sustain. A client no longer asks the same question every scan with no idea whether anything moved. If a server refuses
 a subscription the driver falls back to batched reads rather than failing the
 device.
 
-It also falls back when a subscription delivers nothing at all. A server sends
-every node's current value in its first publish and never again until it
-changes, so a lost first publish means a setpoint that reads bad for as long as
-the session lasts. If ten publishing intervals pass (five seconds at least) with
-no value from the subscription, the driver logs a warning, deletes the
-subscription and reads the tags on every poll until the device next reconnects.
+It also falls back when a subscription delivers nothing at all. A server sends every node's current value in its first publish and never again until it changes. A lost first publish therefore means a setpoint that reads bad for as long as the session lasts. If ten publishing intervals pass (five seconds at least) with no value from the subscription, the driver logs a warning and deletes the subscription. It then reads the tags on every poll until the device next reconnects.
 The OPC UA client library this driver is built on can start its publish loop
 paused on a loaded host and never send a publish request; that is the case this
 exists for.
@@ -65,10 +57,7 @@ It falls back when a subscription stops after values have arrived, too. The
 library keeps its keep-alives to itself, so a stopped publish loop looks just
 like a plant where nothing is changing. After a subscription has been quiet for
 ten publishing intervals (thirty seconds at least), the driver reads every node
-once and compares it with what the subscription last delivered. If any node
-differs in value or quality, the server is holding something it would have sent,
-so the driver logs a warning, deletes the subscription and reads on every poll
-until the device reconnects. If they match, it carries on, and checks again after
+once and compares it with what the subscription last delivered. If any node differs in value or quality, the server is holding something it would have sent. The driver then logs a warning, deletes the subscription and reads on every poll until the device reconnects. If they match, it carries on, and checks again after
 the same quiet. A healthy quiet subscription costs one batched read every thirty
 seconds.
 
@@ -104,9 +93,7 @@ that way. Tags imported before the fix keep their type: change a text tag to
 Configuration: the security, identity and certificate options are described under
 [OPC UA: security and credentials](#opc-ua-security-and-credentials). The rest
 are `subscribe`, `publishIntervalMs`, `samplingIntervalMs`, `queueSize`,
-`sessionTimeoutMs`, `browseMaxNodes`, `browseRoot`, and `browseServerNodes`. An
-option name the driver does not know is an error that lists the ones it does,
-not a setting that is silently ignored: a typo in `securityMode` would
+`sessionTimeoutMs`, `browseMaxNodes`, `browseRoot`, and `browseServerNodes`. An option name the driver does not know is an error that lists the ones it does. It is never a setting that is silently ignored, because a typo in `securityMode` would
 otherwise connect with no security at all and look exactly like a working
 device.
 
@@ -116,10 +103,7 @@ the device to get them back, or set `browseRoot` to `i=2253` to look inside it; 
 
 ### OPC UA: security and credentials
 
-Until 4.15.0 the driver could only make an anonymous, unsecured connection, and
-not to any server that follows the specification: it never asked the server which
-identity token policies it offered, so it sent an empty token policy id, which a
-compliant server refuses. That included HotLoop's own OPC UA server. The driver
+Until 4.15.0 the driver made only anonymous, unsecured connections, and it failed against any server that follows the specification. It never asked the server which identity token policies it offered, so it sent an empty token policy id, which a compliant server refuses. That included HotLoop's own OPC UA server. The driver
 now discovers the server's endpoints, picks one that matches the device, and
 echoes the policy id that endpoint listed.
 
@@ -142,9 +126,7 @@ unsecured channel.
 
 #### How the driver picks an endpoint
 
-The driver asks the server for its endpoints over an unsecured channel, which
-the specification requires servers to allow for discovery and which carries
-nothing secret, since the endpoint list is public by design. It keeps the
+The driver asks the server for its endpoints over an unsecured channel. The specification requires servers to allow that for discovery, and it carries nothing secret, since the endpoint list is public by design. It keeps the
 endpoints whose security mode and policy match the device, and among those the
 token policy for the device's identity (anonymous, or user name when a `username`
 is set). The identity token it then sends carries the policy id that endpoint
@@ -1240,7 +1222,7 @@ list of options known not to be. See
    MTConnect, MQTT (after a Sparkplug birth), HTTP, SNMP, BACnet/IP, CODESYS. Modbus and S7comm cannot
    enumerate their own points, so declare those from the device documentation.
 3. Imported tags are created **read-only**. A point the device happens to expose
-   is not a point somebody has decided may be commanded. Mark tags writable one
+   is not a point somebody has decided is allowed to be commanded. Mark tags writable one
    at a time, deliberately.
 4. Set `scale` and `offset` for raw counts: `engineering = raw × scale + offset`.
    If the instrument sends a code when a channel is dead or out of range, list

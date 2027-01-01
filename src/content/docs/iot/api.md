@@ -11,7 +11,7 @@ This page also covers a few things that are newer than HotLoop core 4.33.1, the 
 
 Anything the web UI can do, your script can do with the same calls and the same permissions. This page lists every call the Gateway answers over HTTP, what it needs, what it takes and what it gives back. The web UI uses nothing else, because there is no private API behind the screens.
 
-Every build checks this file against the code. It fails if a route is missing from the [endpoint index](#endpoint-index), if the index lists a route that does not exist, or if a permission written here is not the one the code checks. The [permissions table](#permissions) gets the same check. So the list of routes and who can call them matches the API as it runs today. The request and response shapes below were taken from a running Gateway, and the checks skip those, so a change to a handler changes its section here too.
+Every build checks this file against the code. It fails if a route is missing from the [endpoint index](#endpoint-index). It also fails if the index lists a route that does not exist, or if a permission written here is not the one the code checks. The [permissions table](#permissions) gets the same check. So the list of routes and who can call them matches the API as it runs today. The request and response shapes below were taken from a running Gateway, and the checks skip those. So a change to a handler changes its section here too.
 
 Deeper background lives with each feature: [Authentication and users](/iot/authentication/),
 [Entities](/iot/entities/), [Plant tree](/iot/equipment/),
@@ -24,14 +24,11 @@ Deeper background lives with each feature: [Authentication and users](/iot/authe
 ### Where it lives
 
 Everything is on the app's one HTTP port (`HOTLOOP_LISTEN_ADDR`, `:8080` by
-default). Behind a proxy that serves the app under a path, set
-`HOTLOOP_BASE_PATH` and the Gateway strips it, so `/hotloop/api/devices` and
-`/api/devices` are the same call. The paths below are written without it.
+default). Behind a proxy that serves the app under a path, set `HOTLOOP_BASE_PATH` and the Gateway strips it. Then `/hotloop/api/devices` and `/api/devices` are the same call. The paths below are written without it.
 
 ### Logging in: a cookie or a bearer token
 
-Every `/api/` route needs a session, except logging in (with a password, or with
-a PIN or badge at a kiosk panel), inbound webhooks and alarm acknowledge links, each of which carries its own proof in the request.
+Every `/api/` route needs a session, except logging in (with a password, or with a PIN or badge at a kiosk panel), inbound webhooks and alarm acknowledge links. Each of those carries its own proof in the request.
 `POST /api/auth/login` answers with a token and also sets it as the
 `iiot_session` cookie (HttpOnly, SameSite=Lax, Secure when the request came in
 over TLS or with `X-Forwarded-Proto: https`). A browser uses the cookie and
@@ -55,9 +52,7 @@ WWW-Authenticate: Bearer realm="hotloop"
 or `"the session is invalid or has expired"` for a token that was revoked or ran
 out, or `"this account no longer has access"` for an account that was disabled.
 
-With `HOTLOOP_AUTH_INSECURE=true` there is no login at all: nothing is checked,
-every permission below is granted to everyone, and the name recorded against a
-write comes from the proxy's `X-EmberNET-User`, `X-Forwarded-User`,
+With `HOTLOOP_AUTH_INSECURE=true` there is no login at all. Nothing is checked, every permission below is granted to everyone, and the name recorded against a write comes from the proxy's `X-EmberNET-User`, `X-Forwarded-User`,
 `X-Auth-Request-User`, `X-Remote-User` or `X-Forwarded-Email` header, or
 `operator` if none is set. That is only reasonable behind a NetworkPolicy that
 lets nothing but the dashboard proxy reach the pod. See
@@ -107,9 +102,7 @@ Anything the API can't place is a 500, never a 400. A database outage answered
 as 400 tells the operator they typed something wrong, and they go hunting for a
 typo that isn't there.
 
-Two failures do not come from the API and are plain text, not JSON: a path that
-matches no route answers `404 page not found`, and a known path called with the
-wrong method answers `405 method not allowed`.
+Two failures do not come from the API and are plain text, not JSON. A path that matches no route answers `404 page not found`, and a known path called with the wrong method answers `405 method not allowed`.
 
 A refused write is never a 500. A plant screen that shows a policy refusal as a
 server fault teaches operators to ignore errors.
@@ -142,11 +135,7 @@ in the address) is never sent back, to any role, admin included. It shows as
 "config": {"clientId": "docs-api-tankfarm", "password": "[redacted]", "username": "tank"}
 ```
 
-When you save the device, send the placeholder (or leave the key out) to keep
-the stored value, send a new value to replace it, and send `""` or `null` to
-clear it. A new device cannot be saved with the placeholder, and a save that
-moves the device to a different host with a kept credential is refused, so a
-stored password cannot be walked off to a listener of somebody else's. The full
+When you save the device, send the placeholder (or leave the key out) to keep the stored value. Send a new value to replace it, and send `""` or `null` to clear it. A new device cannot be saved with the placeholder. A save that moves the device to a different host with a kept credential is refused, so a stored password cannot be walked off to a listener of somebody else's. The full
 rules are in [Authentication and users](/iot/authentication/#device-credentials-are-write-only). The same goes
 for every other credential the Gateway holds: settings show `set` or
 `not set`, diagnostics scrub credentials out of outbound MCP targets, and nothing in this API
