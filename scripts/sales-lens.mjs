@@ -8,6 +8,7 @@
 //   { cut: RE }                    remove every sentence that matches, and the block if nothing is left
 //   { drop: RE }                   remove every block whose text matches
 //   { sub: [RE, text] }            replace inside the page
+//   any rule can carry opt: true: it has to match nothing, so a source that already says it better never stops a sync
 //   { section: 'Heading' }         remove the section with that heading, down to the next heading at the same or a higher level
 //   { all: text }                  replace the whole page body
 //   { rewrite: 'Heading', text }   keep the heading, replace the section's body
@@ -151,7 +152,7 @@ export function applyLens(slug, body, global, page = [], lenient = false, pre = 
           blocks.splice(s.idx + 1, s.end - s.idx - 1, { kind: 'blank', lines: [''] }, ...toBlocks(r.text), { kind: 'blank', lines: [''] });
         }
       }
-      if (must && fromBlocks(blocks) === before) fails.push(r);
+      if (must && !r.opt && fromBlocks(blocks) === before) fails.push(r);
     }
   };
   run(pre, true);
