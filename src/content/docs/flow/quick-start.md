@@ -39,13 +39,14 @@ hash-password -password 'something-long'`. The image is distroless and runs as
 nonroot with no shell in it. There is nothing to `exec` into and nothing to
 pivot with.
 
-Open <http://localhost:1880> and build the flow in the editor, or drop a
+Open <http://localhost:1880> to build the flow in the editor. Or drop a
 `flows.json` into the data directory and restart. The editor is Astro with Svelte
 islands over a canvas of plain TypeScript and native SVG. It is built to static
-files inside the binary. Gzipped, the JS is 62.5 kB and the CSS is 6.8 kB, down from
-190.7 kB and 30.1 kB minified. Both sizes are read from `web/dist/_astro`
-after `npm run build`. Everything it
-needs ships in the binary, so it works on a box with no internet.
+files inside the binary, so it works on a box with no internet. Read from
+`web/dist/_astro` after `npm run build`, its size is:
+
+- JS: 62.5 kB gzipped, 190.7 kB minified
+- CSS: 6.8 kB gzipped, 30.1 kB minified
 
 ## Every command the binary runs
 
