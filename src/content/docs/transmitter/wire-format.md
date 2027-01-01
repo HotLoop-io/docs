@@ -1,10 +1,10 @@
 ---
-title: "What goes on the wire"
-description: "The NetworkMessage and DataSetMessage HotLoop Transmitter sends, byte by byte, with the OPC 10000-14 and 10000-6 sections that define each one."
+title: "Transmitter wire format, byte by byte"
+description: "Read the NetworkMessage and DataSetMessage HotLoop Transmitter sends, byte by byte, with the OPC 10000-14 and 10000-6 sections that define each."
 ---
 
-Every byte below comes from OPC 10000-14 (Part 14, PubSub) version 1.05 and OPC 10000-6 (Part 6, mappings),
-read at reference.opcfoundation.org on 2026-10-31. The section numbers are the ones to open when a byte looks wrong.
+Every byte below comes from OPC 10000-14 (Part 14, PubSub) version 1.05 and OPC 10000-6 (Part 6, mappings).
+We read both at reference.opcfoundation.org on 2026-10-31. The section numbers are the ones to open when a byte looks wrong.
 Nothing here was learned by looking at another vendor's packets.
 
 One publisher block sends one NetworkMessage per publishing interval. A NetworkMessage carries one DataSetMessage,
@@ -50,11 +50,11 @@ promoted fields or a security header, and a receiver that requires one of those 
 
 After `AddDataSet` the PayloadHeader Count is the number of DataSets and lists each DataSetWriterId, and the payload starts with the Sizes array, one UInt16 byte size per DataSetMessage (7.2.4.5.3), then the DataSetMessages one after the other. DataSet 1 uses the block's own writer id, sequence number and ConfigurationVersion; every other DataSet has its own writer id, major version and DataSetMessage sequence number. The NetworkMessage Timestamp and every DataSetMessage Timestamp are the same instant. Without `AddDataSet` the message is exactly what it was, Count 1 and no Sizes.
 
-## Delta frames and KeepAlives
+## Delta frames and KeepAlives send only what changed
 
 With `bDeltaFrames` the DataSetMessage type in DataSetFlags2 (bits 0 to 3) is 0 for a key frame, 1 for a Data Delta Frame and 3 for a KeepAlive, and the Timestamp bit stays as before. A key frame goes out first and every `uiKeyFrameEvery` messages. Between them the block compares every field's variable (and its status) with what the last message carried: a delta frame is `FieldCount` of the changed fields (UInt16), then for each its zero based `FieldIndex` (UInt16) and its Variant; when nothing changed the message is a KeepAlive, the DataSetMessage header and no payload. A KeepAlive carries the sequence number of the next DataSetMessage and does not use it up, while the NetworkMessage sequence number still counts it. RawData DataSets always send key frames.
 
-## The timestamp
+## The timestamp comes from the PLC's own clock
 
 The block reads the PLC's real-time clock once per message with `SysTimeRtcHighResGet` (the SysTimeRtc system library, which the runtime provides), which is milliseconds since 1970-01-01 UTC, and writes `milliseconds * 10000 + 11644473600 * 10000000` as the DateTime. Both timestamps in a message are that one value. If the runtime cannot answer the high resolution call, or `bHighResTimestamp` is FALSE, it reads `SysTimeRtcGet` (whole seconds) and writes `(seconds + 11644473600) * 10000000`, as 1.1.0 did. Two things follow from it:
 
@@ -112,7 +112,7 @@ fields are "handled like a Structure DataType", so each value is encoded as a St
 
 This is the reading of the OPC Foundation's own reference stack. In UA-.NETStandard (commit `fcfc84eab5c105780d7268474a47d344d100aca1`), `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs` lines 389 to 403 say a string is "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding", and that for an array "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements". `TryReadPaddedArray` at lines 593 to 648 implements it, and `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` asserts it. `docs/PROOF.md` has the rest.
 
-## Size
+## Every message fits one packet
 
 The block builds the message in a 1472 byte buffer: 1500 bytes of Ethernet payload less 20 of IP and 8 of UDP, so a
 message never fragments. A field list that does not fit puts the block in `ConfigError` with error `TooBig`; it does
