@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 A small install should not need a second box just for MQTT. So HotLoop runs its own MQTT broker in the same process, since 4.11.0. It is on by default (`HOTLOOP_BROKER_ENABLED`), in the binary and in the Helm chart. It listens on :1883.
@@ -68,7 +68,7 @@ HotLoop's own client on this broker is the discovery listener and the drivers of
 
 ## Encrypt broker connections with TLS
 
-A plain TCP listener (`HOTLOOP_BROKER_LISTEN_ADDR`, default `:1883`) is always available once the broker is enabled. Set `HOTLOOP_BROKER_TLS_ENABLED=true` to add a second, independent listener. Point `HOTLOOP_BROKER_TLS_CERT_FILE` and `HOTLOOP_BROKER_TLS_KEY_FILE` at its certificate and key. The listener is `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, default `:8883`. Both listeners run at once when TLS is enabled, and nothing closes the plaintext one. To allow TLS only, enforce it at the network layer, with a NetworkPolicy or a firewall rule. The chart leaves broader network exposure to `networkPolicy.ingress` in the same way.
+A plain TCP listener (`HOTLOOP_BROKER_LISTEN_ADDR`, default `:1883`) is always available once the broker is enabled. Set `HOTLOOP_BROKER_TLS_ENABLED=true` to add a second, independent listener, and point `HOTLOOP_BROKER_TLS_CERT_FILE` and `HOTLOOP_BROKER_TLS_KEY_FILE` at its certificate and key. The listener is `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, default `:8883`. Both listeners run at once when TLS is enabled, and nothing closes the plaintext one. To allow TLS only, enforce it at the network layer, with a NetworkPolicy or a firewall rule. The chart leaves broader network exposure to `networkPolicy.ingress` in the same way.
 
 A broker that accepts credentials only in plaintext has the same problem as an SMTP channel that does. The problem is more direct here, because this process asks for the password. The TLS listener is a second, separate socket. Mosquitto, EMQX and most MQTT brokers use the same shape for a plaintext port beside a TLS one. It fits MQTT, which has no widely implemented in-band upgrade of its own.
 
@@ -76,7 +76,7 @@ HotLoop generates no certificate of its own, self-signed or otherwise, because n
 
 ## Turn the broker off and on with no restart
 
-An admin turns the broker off or back on in Settings, Built-in services. MCP's `save_settings` does the same with `ui.brokerEnabled`, true or false. Off closes the MQTT port and disconnects every client. The devices that came through the broker read bad, saying their broker is not running here. On opens the port again with a new internal login. Discovery listens again and those devices reconnect, with no restart. The logins made in HotLoop are kept. The choice is kept in the database and wins over `HOTLOOP_BROKER_ENABLED`. It stays through a restart and an upgrade. The variable is only the default for an install that has never chosen. The entry shows whether the broker is running. When it is on and not running, it says why, for example that another broker on the box holds its port. Every change is in the system log with who made it.
+An admin turns the broker off or back on in Settings, Built-in services. MCP's `save_settings` does the same with `ui.brokerEnabled`, true or false. Turning it off closes the MQTT port and disconnects every client, and the devices that came through the broker read bad, saying their broker is not running here. On opens the port again with a new internal login. Discovery listens again and those devices reconnect with no restart, and the logins made in HotLoop are kept. The choice is kept in the database and wins over `HOTLOOP_BROKER_ENABLED`, and it stays through a restart and an upgrade. The variable is only the default for an install that has never chosen. The entry shows whether the broker is running, and when it is on and not running, it says why, for example that another broker on the box holds its port. Every change is in the system log with who made it.
 
 ## Settings that control the broker
 

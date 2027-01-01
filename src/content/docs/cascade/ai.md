@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Cascade 1.9.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+Some of this page is newer than HotLoop Cascade 1.9.5, so the [release notes](/releases/) say what your install holds.
 :::
 
 Two steps ask a language model. **AI: ask a model** (`ai.chat`) gets one answer, while **AI: run an agent** (`ai.agent`) works toward a goal. An agent's tools are your other workflows and the tools of outside MCP servers.
