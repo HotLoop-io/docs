@@ -1,13 +1,13 @@
 ---
-title: "Install HotLoop"
-description: "How every HotLoop product installs: Helm on k3s or any Kubernetes, or Podman Quadlet on a box, with boxes that follow the stable tag and update themselves."
+title: "Install HotLoop and read your PLC today"
+description: "Install any HotLoop product with Helm on k3s or with Podman Quadlet on a box, and let every box follow the stable tag and update itself."
 sidebar:
   label: "Install"
 ---
 
-There are two ways to run a HotLoop product for real: Helm on k3s or any Kubernetes, or Podman with Quadlet on a box that isn't in a cluster. No Docker, no Compose, and no bare `podman run` from a shell that dies with the session. A plain `podman run` is fine to kick the tires, and Flow's page says so, but it isn't an install.
+You want HotLoop reading your equipment without a long setup, and two real install paths get you there. Use Helm on k3s or any Kubernetes, or use Podman with Quadlet on a box that isn't in a cluster. Both keep running after the shell that started them is gone. A plain `podman run` is a quick way to kick the tires, and Flow's page says so, but it isn't an install.
 
-## Pick the way
+## Pick the install path that fits your box
 
 | You have | Use | Page |
 |---|---|---|
@@ -15,7 +15,7 @@ There are two ways to run a HotLoop product for real: Helm on k3s or any Kuberne
 | A low-cost box, a NUC or a small industrial PC, no cluster | Podman Quadlet | [Podman Quadlet](/install/quadlet/) |
 | Either, and you want to know how updates behave | | [Safe updates](/install/auto-update/) |
 
-## What you can install today
+## Install any of eight products today
 
 | Product | Latest release | Helm | Quadlet | Start here |
 |---|---|---|---|---|
@@ -28,11 +28,11 @@ There are two ways to run a HotLoop product for real: Helm on k3s or any Kuberne
 | [HotLoop for CODESYS](/codesys/overview/) | {{codesys}} | Yes, or the EmberCORE App Store | No | [Install HotLoop for CODESYS](/codesys/install/) |
 | [HotLoop Transmitter](/transmitter/overview/) | 1.3.0 | No, it is a CODESYS library | No, it is a CODESYS library | [Install Transmitter](/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway, and the Relay come out of one tag, in lockstep, so they share a version number. Flow, Cascade, HotLoop for CODESYS, and Transmitter have their own. The IoT, Edge, and Gateway Quadlet units need Podman 5.0 or newer, and the relay's unit was run on Podman 4.9.3. Debian Bookworm ships 4.3, which has no Quadlet at all, so a low-cost box wants Trixie or newer.
+HotLoop IoT, Edge, Gateway and Relay come out of one tag in lockstep, so they share a version number. Flow, Cascade, HotLoop for CODESYS and Transmitter each have their own. The IoT, Edge and Gateway Quadlet units need Podman 5.0 or newer, and the Relay's unit was run on Podman 4.9.3. Debian Bookworm ships Podman 4.3, which has no Quadlet, so put a low-cost box on Trixie or newer.
 
-## Install from the EmberNET App Store
+## Install from the EmberNET App Store in 1 minute 7 seconds
 
-On EmberNET, the install is the App Store. It runs the same Helm chart for you, on the node you pick, so there is no chart to add, no values file, and no command line. We timed it on a real node: 1 minute 7 seconds from opening the App Store to live readings on the board.
+On EmberNET, the App Store is the install. It runs the same Helm chart for you on the node you pick, so you skip the chart, the values file and the command line. We timed it on a real node: 1 minute 7 seconds from opening the App Store to live readings on the board.
 
 <figure>
 <video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNET App Store, start to live data in 1 minute 7 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
@@ -73,9 +73,9 @@ Your browser cannot play this video. <a href="/embernet-install/install-hotloop-
 
 The EmberNET docs walk the same install with a page for each app: [HotLoop Gateway on EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
-## Before you put one on a real plant
+## Protect your data before a real plant depends on it
 
-- Read [the write gate](/gateway/write-gate/). It is the same in every product, and it's why nothing moves a machine you didn't arm.
-- Put the database on a USB SSD and not the SD card, if it's a low-cost box. History writes all day, every day, and SD cards die of exactly that.
-- Back up the device password key. It isn't in the database and it isn't in a backup, so it is part of your data. [Backups](/iot/backup/) says how.
+- Read [the write gate](/gateway/write-gate/). It is the same in every product, and it is why nothing moves a machine you didn't arm.
+- On a low-cost box, put the database on a USB SSD and not the SD card. History writes all day, every day, and SD cards wear out from exactly that.
+- Back up the device password key. It lives outside the database and outside a backup, so it is part of your data. [Backups](/iot/backup/) says how.
 - Take a backup before you move a site up a product or upgrade across a release, and copy it off the box.
