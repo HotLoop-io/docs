@@ -3,15 +3,15 @@ title: "Styre en Cascade-instans"
 description: "Variabler, mapper, kommenterte kjøringer, sladding, Insights, eksterne hemmeligheter og loggstrømming, for et anlegg med stadig flere arbeidsflyter."
 ---
 
-Hvordan et anlegg holder kontroll på en voksende haug med arbeidsflyter: felles innstillinger, mapper, kommenterte kjøringer, sladding, tall over tid, eksterne hemmeligheter, loggstrømming og hvor store data lever. Alt dette er gratis og med i hver build.
+Hold en voksende bunke med arbeidsflyter under kontroll. Denne siden dekker delte innstillinger, mapper, annoterte kjøringer, sladding, tall over tid, eksterne hemmeligheter, loggstrømming og et sted for store data. Alt her er gratis og med i hver build.
 
-Hvert endepunkt som nevnes nedenfor står i OpenAPI-dokumentet på `/api/v1/openapi.json`, og hvert av dem har en test som kaller det, på SQLite og på Postgres.
+Hvert endepunkt som nevnes nedenfor, står i OpenAPI-dokumentet på `/api/v1/openapi.json`. Hvert av dem har en test som kaller det, på SQLite og på Postgres.
 
 ## Variabler
 
-I editoren: Variabler, i den øverste linjen. De som gjelder hele instansen, står øverst, og hvert prosjekts under navnet sitt. Du får bare tilbudt det rollen din tillater.
+I redigeringsvinduet finner du Variables i den øvre linjen. De for hele instansen ligger øverst og hvert prosjekts under navnet sitt, og redigeringsvinduet tilbyr bare det rollen din tillater.
 
-En variabel er en navngitt verdi som en arbeidsflyt leser som `vars.NAME`: en øvre grense for et settpunkt, navnet på et anlegg, en basis-URL som er forskjellig mellom pilotlinjen og den ekte.
+En variabel er en navngitt verdi en arbeidsflyt leser som `vars.NAME`. Eksempler er et settpunkttak, navnet på et anlegg eller en base-URL som er ulik mellom pilotlinjen og den ekte.
 
 ```yaml
 - name: Check limit
@@ -23,8 +23,8 @@ En variabel er en navngitt verdi som en arbeidsflyt leser som `vars.NAME`: en ø
 
 - En variabel gjelder **hele instansen** eller tilhører **ett prosjekt**. Når begge har et navn, vinner prosjektets, og bare for arbeidsflytene i det prosjektet.
 - En verdi er tekst, opptil 8 KiB. Bruk `toNumber(vars.X)` når du trenger et tall.
-- Et navn er bokstaver, sifre og understreker, begynner med en bokstav eller en understrek og er opptil 64 tegn langt, fordi det må kunne leses som `vars.NAME`.
-- **Variabler er ikke hemmeligheter.** Alle som kan lese prosjektet, leser variablene dets, og verdien fjernes ikke fra kjøringsdata. Et passord, et token eller en nøkkel hører hjemme i legitimasjonsvelvet, eller i et eksternt hemmelighetslager (nedenfor).
+- Et navn er bokstaver, sifre og understreker, opptil 64 tegn langt, og starter med en bokstav eller en understrek, fordi det må leses som `vars.NAME`.
+- **Variabler er ikke hemmeligheter.** Alle som kan lese prosjektet, leser variablene dets, og verdien blir i kjøringsdata. Et passord, et token eller en nøkkel hører hjemme i Credential vault, eller i et eksternt hemmelighetslager (nedenfor).
 - En kjøring leser variablene sine når den starter, og igjen hvis den gjenopptas etter en pause eller en omstart. En endring når den neste kjøringen, ikke en som allerede er midt i et trinn. Et navn som ikke finnes, leses som ingenting, ikke som en feil.
 
 | Kall | Hva det gjør |
@@ -34,18 +34,18 @@ En variabel er en navngitt verdi som en arbeidsflyt leser som `vars.NAME`: en ø
 | `PUT /api/v1/variables/{variable}` | Endrer navn og verdi. |
 | `DELETE /api/v1/variables/{variable}` | Sletter den. |
 
-Hvem som kan: i et prosjekt lister tillatelsen `variable.read` dem, og `variable.create`, `variable.update` og `variable.delete` endrer dem. Viewere og operatorer leser, editorer og admins endrer. Variabler som gjelder hele instansen, kan leses av alle som er logget inn, fordi arbeidsflyten i et hvilket som helst prosjekt kan lese dem, og bare en eier eller administrator av instansen endrer dem. En egen rolle kan ha hvilken som helst av disse fire tillatelsene. Endringer står i revisjonsloggen som `variable.created`, `variable.updated` og `variable.deleted`, med navnet og aldri verdien.
+Hvem som kan bruke dem: i et prosjekt lister tillatelsen `variable.read` dem, og `variable.create`, `variable.update` og `variable.delete` endrer dem. Visere og operatører leser, redaktører og administratorer endrer. Alle som er logget inn, kan lese variabler for hele instansen, fordi arbeidsflyten i et hvilket som helst prosjekt kan lese dem. Bare en instanseier eller administrator endrer dem. En egendefinert rolle kan bære hver av de fire tillatelsene. Endringer står i revisjonsloggen som `variable.created`, `variable.updated` og `variable.deleted`, med navnet og aldri verdien.
 
 ## Mapper
 
-I editoren: arbeidsflytlisten er mappene. Lag en med Ny mappe, nøst den med Legg til undermappe, og flytt en arbeidsflyt fra raden den står på i listen. Velger du en mappe når du lager en arbeidsflyt, havner den der.
+I redigeringsvinduet: arbeidsflytlisten er mappene. Lag en med New folder og nest den med Add subfolder, og flytt en arbeidsflyt fra listen, på sin egen rad. Velger du en mappe når du lager en arbeidsflyt, havner den der.
 
 Mapper grupperer et prosjekts arbeidsflyter og nøstes, slik et anlegg er bygget opp: område, linje, celle.
 
 - En mappe ligger i ett prosjekt. Navn er unike blant mapper ved siden av hverandre, og et navn er opptil 100 tegn langt.
 - Mapper nøstes opptil 10 nivåer dypt.
 - En arbeidsflyt ligger i én mappe eller øverst i prosjektet sitt. Å lagre en ny versjon flytter den ikke.
-- En mappe med arbeidsflyter eller mapper i kan ikke slettes (409), så å slette en mappe er aldri måten en arbeidsflyt forsvinner på. En mappe kan ikke flyttes inn i seg selv eller en av sine egne undermapper, og kan ikke flyttes til et annet prosjekt.
+- En mappe med arbeidsflyter eller mapper i kan ikke slettes (409), så ingen arbeidsflyt forsvinner med en mappe. En mappe kan ikke flyttes inn i seg selv eller en av undermappene sine, og kan ikke flyttes til et annet prosjekt.
 
 | Kall | Hva det gjør |
 |---|---|
@@ -60,9 +60,9 @@ Hver arbeidsflyt API-et returnerer, oppgir sin `folderId`. Tillatelsene `folder.
 
 ## Merknader på kjøringer
 
-I editoren: siden til hver kjøring har en Merknad-boks med tommel opp eller ned, et notat og tagger, og kjøringslisten filtrerer på tagg og på stemme.
+I redigeringsvinduet har hver kjørings side en Annotation-boks med tommel opp eller ned, et notat og tagger. Kjøringslisten filtrerer på tagg og stemme.
 
-En person kan si noe om en kjøring etter at den har skjedd: tommel opp eller ned, et notat og tagger å finne den på. «Første gode parti etter verktøybyttet» og `scrap` er typiske ting som hører hjemme her.
+En person kan si noe om en kjøring etter at den har skjedd, med tommel opp eller ned, et notat og tagger å finne den med. Notater som «Første gode parti etter verktøybyttet» og tagger som `scrap` hører hjemme her.
 
 ```sh
 curl -X PUT $CASCADE/api/v1/executions/$RUN/annotation -H "Authorization: Bearer $KEY" \
@@ -74,26 +74,26 @@ curl -X PUT $CASCADE/api/v1/executions/$RUN/annotation -H "Authorization: Bearer
 - Hver kjøring API-et returnerer, har merknaden sin, og listen har den på hver rad. `GET /api/v1/executions?tag=scrap` og `?vote=down` filtrerer, og de kombineres med de andre filtrene.
 - Merknaden registrerer hvem som la den igjen og når, fra samme identitet som revisjonsloggen bruker.
 - Å legge inn merknader krever tillatelsen `execution.annotate`, som operatorer, editorer og admins har, og viewere ikke har. Viewere leser merknader.
-- En merknad forsvinner når kjøringen slettes. Revisjonsloggen beholder `execution.annotated` og `execution.annotation_cleared` med stemmen og taggene, og registrerer bare at et notat ble lagt igjen, ikke hva det sa.
+- En annotering forsvinner når kjøringen slettes. Revisjonsloggen beholder `execution.annotated` og `execution.annotation_cleared` med stemmen og taggene. Den registrerer at et notat ble lagt igjen, og holder notatets ord utenfor.
 
 ## Beholde ferdige kjøringer
 
 I editoren: Innstillinger, Behold ferdige kjøringer i (dager). Gjennom API-et: `PATCH /api/v1/settings` med `{"retentionDays": 90}`, som krever tillatelsen `instance.settings` som resten av innstillingene.
 
-Som standard beholdes hver ferdige kjøring for alltid, slik det alltid har vært. Sett et antall dager, og en main sletter ferdige kjøringer (vellykkede, mislykkede eller avbrutte) som endte for lenger siden enn det, med trinndataene deres, én gang i timen. 0 slår det av igjen.
+Som standard beholdes hver ferdige kjøring for alltid, slik det alltid har vært. Skriv inn et antall dager, og en hovedprosess sletter de ferdige kjøringene (vellykkede, mislykkede eller avbrutte) som endte for lenger siden enn det. Den sletter også stegdataene deres, én gang i timen. 0 slår det av igjen.
 
-- En kjøring som står i kø, kjører eller venter, røres aldri, og heller ikke en kjøring hvis forelder fortsatt pågår, fordi forelderen kommer til å spørre hva den gjorde.
-- Hver bolk på opptil 500 kjøringer er en egen transaksjon og skriver én `execution.pruned`-rad til revisjonsloggen, med hvor mange som gikk og skjæringstidspunktet. Å endre innstillingen skriver `instance.retention`.
+- En kjøring som står i kø, kjører eller venter, røres aldri. Det gjør heller ikke en kjøring der forelderen fortsatt går, fordi forelderen kommer til å spørre hva den gjorde.
+- Hvert parti på opptil 500 kjøringer er sin egen transaksjon. Det skriver én `execution.pruned`-rad i revisjonsloggen, med hvor mange som gikk og skjæringstidspunktet. Å endre innstillingen skriver `instance.retention`.
 - Hver main kjører runden, og to samtidig finner bare mindre å gjøre.
-- Blob-opprydding følger samme runde, og kjører én gang i timen enten oppbevaring er på eller ikke, slik at en kjøring slettet for hånd også ryddes opp. Se «Blob-opprydding» nedenfor.
+- Blob-opprydding følger i samme runde. Den kjører én gang i timen enten oppbevaring er på eller ikke, så en kjøring slettet for hånd blir også ryddet. Se «Blob cleanup» nedenfor.
 
 ## Begrense en API-nøkkel
 
 I editoren: Innstillinger, API-forespørsler per nøkkel per minutt. Gjennom API-et: `PATCH /api/v1/settings` med `{"apiRateLimit": 120}`, med tillatelsen `instance.settings`.
 
-Som standard kan en nøkkel kalle så ofte den vil. Sett et tall, og hver API-nøkkel, og hver agent som er logget inn over MCP med en, kan gjøre så mange forespørsler i minuttet. Et kall over grensen besvares med `429` og en `Retry-After`-header som sier hvor mange sekunder du skal vente. Hver nøkkel har sin egen telling, så ett skript på avveie kan ikke bruke opp en annens. Folk som er logget inn i editoren, er ikke bundet av den.
+Som standard kan en nøkkel kalle så ofte den vil. Sett et tall, så gjør hver API-nøkkel så mange forespørsler i minuttet. Hver agent som er logget inn over MCP med en nøkkel, gjør like mange. Et kall over grensen besvares med `429` og en `Retry-After`-header som sier hvor mange sekunder du skal vente. Hver nøkkel har sin egen telling, så ett løpsk skript kan ikke bruke opp en annens. Personer som er logget inn i redigeringsvinduet, er ikke underlagt den.
 
-Tellingen er hver prosess sin egen, fordi det er den som beskytter prosessen: med tre mains kan en nøkkel gjøre opptil tre ganger tallet, fordelt på dem. En endring av innstillingen når hver main innen fem sekunder. Å endre den skriver `instance.api_rate_limit` til revisjonsloggen, med det gamle og det nye tallet.
+Tellingen er hver prosess sin egen, fordi det er det som beskytter prosessen. Med tre hovedprosesser gjør en nøkkel opptil tre ganger tallet, fordelt på dem. En endring av innstillingen når hver hovedprosess innen fem sekunder. Å endre den skriver `instance.api_rate_limit` til revisjonsloggen, med det gamle og det nye tallet.
 
 En webhook har sin egen grense, satt på triggeren, og en konto låses etter gjentatte feil passord; ingen av delene endres.
 
@@ -104,25 +104,25 @@ hotloop-cascade backup /backups/2026-11-20
 hotloop-cascade restore /backups/2026-11-20
 ```
 
-`backup` skriver en ny katalog med en konsistent kopi av SQLite-databasen (tatt mens serveren kjører, med `VACUUM INTO`), nøkkelfilen som forsegler all lagret legitimasjon, blob-filene og `manifest.json` med SHA-256 for hver. Den tar de samme innstillingene `--database`, `--key-file` og `--blob-dir` som serveren, fra de samme miljøvariablene. Katalogen må ikke finnes ennå, eller må være tom; en sikkerhetskopi blandes aldri inn i en gammel. Uten nøkkelfil er det ingen sikkerhetskopi, fordi en database uten nøkkelen har legitimasjon ingen kan lese.
+`backup` skriver en ny katalog. Den inneholder en konsistent kopi av SQLite-databasen, tatt mens serveren kjører, med `VACUUM INTO`. Den inneholder også nøkkelfilen som forsegler hver lagret legitimasjon, blob-filene og `manifest.json` med SHA-256 for hver. Den tar de samme innstillingene `--database`, `--key-file` og `--blob-dir` som serveren, fra de samme miljøvariablene. Katalogen må ikke finnes ennå, eller være tom; en sikkerhetskopi blandes aldri inn i en gammel. Uten nøkkelfil er det ingen sikkerhetskopi, fordi en database uten nøkkelen sin har legitimasjon ingen kan lese.
 
-`restore` legger dem tilbake, og serveren må stoppes først. Den sjekker hver fil mot manifestet før den skriver noe, så en skadet eller ufullstendig sikkerhetskopi endrer ingenting. Den nekter å overskrive en database, eller en nøkkelfil som er forskjellig, som allerede finnes; `--replace` sier at du mener det. Start serveren etterpå: den oppdaterer skjemaet, og avviser en sikkerhetskopi tatt av en nyere utgave enn den selv.
+`restore` legger dem tilbake, og serveren må stoppes først. Den sjekker hver fil mot manifestet før den skriver noe, så en skadet eller ufullstendig sikkerhetskopi endrer ingenting. Den lar en database, eller en nøkkelfil som er forskjellig, som allerede finnes, være urørt. `--replace` sier at du mener å overskrive. Start serveren etterpå, så oppdaterer den skjemaet. Den avviser en sikkerhetskopi tatt av en nyere utgivelse enn seg selv.
 
-PostgreSQL: `backup` skriver nøkkelen, blobene og manifestet, og skriver ut kommandoen `pg_dump --format=custom` som lager databasens halvdel, fordi det programmet er PostgreSQLs eget og Cascade-imaget ikke har det med. `restore` legger nøkkelen og blobene tilbake og skriver ut kommandoen `pg_restore`. Blober lagret i S3 eller Azure kopieres ikke; ta sikkerhetskopi av bøtta der.
+PostgreSQL: `backup` skriver nøkkelen, blobene og manifestet. Den skriver ut kommandoen `pg_dump --format=custom` som lager databasens halvdel, fordi det programmet er PostgreSQLs eget og Cascade-avbildet ikke har det med. `restore` legger nøkkelen og blobene tilbake og skriver ut kommandoen `pg_restore`. Blober lagret i S3 eller Azure kopieres ikke; ta sikkerhetskopi av bøtten der.
 
-Før du oppgraderer til en utgave som migrerer, ta en: migreringer går bare fremover, og å gå tilbake til det gamle imaget krever sikkerhetskopien.
+Før du oppgraderer til en utgivelse som migrerer, ta en. Migreringer går bare framover, så å gå tilbake til det gamle avbildet trenger sikkerhetskopien.
 
 ## Sladdingspolicyer for kjøringer
 
 I editoren: Innstillinger, Sladding lager policyene. En arbeidsflyt velger en i editorens sidepanel uten noe valgt, under Arbeidsflytinnstillinger.
 
-Legitimasjonsvelvet holder allerede hemmeligheter ute av alt en kjøring lagrer. En sladdingspolicy er for data som ikke er legitimasjon, men som heller ikke hører hjemme i kjøringshistorikken: et adgangskortnummer, navnet på en operatør, et kortnummer som kom inn via en webhook.
+Credential vault holder allerede hemmeligheter ute av alt en kjøring lagrer. En sladdingspolicy dekker data som ikke er legitimasjon, men som ikke hører hjemme i kjøringshistorikken heller. Eksempler er et adgangskortnummer, en operatørs navn eller et kortnummer som kom inn på en webhook.
 
 En policy er et navn og regler:
 
 - **fields**: nøkkelnavn på elementer. En nøkkel som en policy nevner, får hele verdien erstattet med `[redacted]`, på alle dybder, uansett hvilken type verdien har. Sammenligningen ignorerer store og små bokstaver, og `*` og `?` virker som jokertegn, slik at `*secret*` tar `plant_secret` og `SecretKey`.
 - **patterns**: regulære uttrykk, i Gos RE2-syntaks. Hvert treff i hvilken som helst tekst erstattes med `[redacted]`. Et mønster som treffer den tomme teksten, avvises.
-- **steps**: valgfritt. Policyen dekker bare trinnene som er oppført. Tomt betyr alle trinn.
+- **steps**: valgfri. Policyen dekker bare stegene som står på listen, mens tom betyr hvert steg.
 - **appliesToAll**: valgfritt. Policyen dekker alle arbeidsflyter, enten de nevner den eller ikke.
 
 En arbeidsflyt velger en med navn i innstillingene sine:
@@ -136,9 +136,9 @@ Hva den gjør og når:
 
 - Den kjører **når kjøringen er ferdig**, i samme transaksjon som markerer den som ferdig: vellykket, mislykket eller stoppet. Frem til da har kjøringen sine ekte data, fordi neste trinn trenger dem og en omstart fortsetter fra dem. En kjøring som venter, har fortsatt sine ekte data.
 - Den renser hvert trinns lagrede utdata, hvert trinns lagrede feilmelding, kjøringens egen feil og et lagret webhook-svar. Den rører ikke filinnhold: en policy leser elementdata, og en fil er en referanse til byte.
-- Det som ble lagret, er det en gjentakelse eller et nytt forsøk fra midten av den kjøringen starter fra, så en gjentakelse ser de rensede verdiene. Arbeidsflytens triggerelementer står i det første trinnets utdata, og de renses også.
-- Den leser arbeidsflyten slik den var for den kjøringen, så å redigere en arbeidsflyt, eller policyen, endrer aldri en kjøring som allerede er over.
-- En arbeidsflyt som nevner en policy som ikke finnes, **feiler lukket**: kjøringene dens beholder ingen elementdata i det hele tatt, slik lagringsinnstillingen `metadata` virker, og arbeidsflytens `problems` sier det. En manglende policy må aldri bety at data beholdes som noen mente skulle renses.
+- En avspilling eller et nytt forsøk fra midt i den kjøringen starter fra det som ble lagret, så en avspilling ser de rensede verdiene. Arbeidsflytens trigger-elementer ligger i det første stegets utdata, og de renses også.
+- Den leser arbeidsflyten slik den kjøringen hadde den. Å redigere en arbeidsflyt, eller policyen, endrer aldri en kjøring som allerede er over.
+- En arbeidsflyt som navngir en policy som ikke finnes, **feiler lukket**. Kjøringene beholder ingen elementdata i det hele tatt, slik lagringsinnstillingen `metadata` virker. Arbeidsflytens `problems` sier det. En manglende policy må aldri bety at data beholdes som noen mente å rense.
 - En policy som arbeidsflyter nevner, kan ikke slettes (409), og navnet kan ikke endres. Reglene kan.
 
 | Kall | Hva det gjør |
@@ -152,9 +152,9 @@ Hva den gjør og når:
 
 ## Insights
 
-I editoren: Insights, i den øverste linjen. Velg et vindu, et prosjekt og en arbeidsflyt; den viser totalene, et diagram og en tabell per dag, og en tabell per arbeidsflyt.
+I redigeringsvinduet: Insights, i den øvre linjen. Velg et vindu, et prosjekt og en arbeidsflyt. Siden viser summene, en graf og en tabell per dag, og en tabell per arbeidsflyt.
 
-`GET /api/v1/insights` summerer kjøringene i et vindu: hvordan de endte, hvor lenge de tok, per dag og per arbeidsflyt.
+`GET /api/v1/insights` legger sammen kjøringene i et vindu, per dag og per arbeidsflyt. Den rapporterer hvordan de endte og hvor lang tid de tok.
 
 ```sh
 curl "$CASCADE/api/v1/insights?from=2026-10-10&to=2026-10-14&project=$PROJECT" -H "Authorization: Bearer $KEY"
@@ -163,17 +163,17 @@ curl "$CASCADE/api/v1/insights?from=2026-10-10&to=2026-10-14&project=$PROJECT" -
 - `from` og `to` er et RFC 3339-tidspunkt eller en dato (midnatt UTC). Uten noen av dem er det de siste sju dagene frem til nå. Det meste den svarer for, er 366 dager.
 - `project` og `workflow` begrenser det. Uten dem teller den alle prosjekter der den som kaller, kan lese kjøringer, så hver persons tall er deres egne.
 - En kjøring teller på UTC-dagen den ble opprettet.
-- `totals` og hver rad i `days` og `workflows` har `total`, `succeeded`, `failed`, `canceled` og `unfinished` (i kø, kjørende eller ventende), gjennomsnittlig og lengste kjøretid i millisekunder over kjøringer som har både start og slutt, og `failureRate`.
+- `totals` og hver rad i `days` og `workflows` bærer `total`, `succeeded`, `failed`, `canceled` og `unfinished` (i kø, kjører eller venter). De bærer også `failureRate`, og gjennomsnittlig og lengste kjøretid i millisekunder over kjøringer som har både start og slutt.
 - `failureRate` er mislykkede delt på vellykkede pluss mislykkede. En avbrutt kjøring er ikke en feil og en uferdig har ikke avgjort seg, så ingen av dem er med. Den er 0 når ingenting har blitt ferdig i den ene eller andre retningen.
-- `days` lister hver UTC-dag i vinduet, med nuller for en dag der ingenting kjørte, så et diagram ikke har hull å gjette på. `workflows` er de 50 travleste, den travleste først.
+- `days` lister hver UTC-dag i vinduet, med nuller for en dag der ingenting kjørte, så en graf ikke har hull. `workflows` holder de 50 travleste, den travleste først.
 
-Den leser de samme kjøringsradene som kjøringslisten, så den trenger tillatelsen `execution.read` og en nøkkel med omfang for den.
+Den leser de samme kjøringsradene som kjøringslisten. Den trenger derfor tillatelsen `execution.read` og en nøkkel med det omfanget.
 
 ## Eksterne hemmeligheter
 
-I editoren: Innstillinger, Eksterne hemmeligheter. Legg til en leverandør, prøv den mot en sti fra samme kort, og se hvordan referansen til den ser ut.
+I redigeringsvinduet: Settings, External secrets. Legg til en leverandør og prøv den mot en sti fra samme kort. Kortet viser også hvordan referansen ser ut.
 
-Hemmelighetsfeltet i en legitimasjon kan peke på en hemmelighet som ligger i HashiCorp Vault eller OpenBao, i stedet for å holde hemmeligheten selv. Roter passordet i lageret, og hver arbeidsflyt bruker det nye ved neste kjøring, uten at noen redigerer en legitimasjon, og en kopi av databasen din har aldri passordet.
+Hemmelighetsfeltet i en legitimasjon kan peke på en hemmelighet som ligger i HashiCorp Vault eller OpenBao. Legitimasjonen holder da ingen hemmelighet selv. Roter passordet i lageret, så bruker hver arbeidsflyt det nye ved neste kjøring. Ingen redigerer en legitimasjon. En kopi av databasen din inneholder aldri passordet.
 
 En referanse ser slik ut, i et hvilket som helst hemmelighetsfelt i en legitimasjon:
 
@@ -181,11 +181,11 @@ En referanse ser slik ut, i et hvilket som helst hemmelighetsfelt i en legitimas
 secret://bao/plant/line-3/db#password
 ```
 
-Det er leverandøren som heter `bao`, hemmeligheten på `plant/line-3/db` og nøkkelen `password`. Legitimasjonen lagrer den teksten, forseglet som enhver hemmelighet. Ingenting den peker på, lagres noen gang her: verdien leses når en kjøring åpner legitimasjonen, holdes i minnet så lenge leverandørens cache-tid varer, og renses fra alt kjøringen lagrer, på samme måte som et passord fra velvet. Bare hemmelighetsfelt tar imot referanser. En referanse skrevet i et felt som ikke er en hemmelighet, er bare tekst.
+Det er leverandøren som heter `bao`, hemmeligheten på `plant/line-3/db` og nøkkelen `password`. Legitimasjonen lagrer den teksten, forseglet som enhver hemmelighet. Ingenting den peker på, lagres her. Verdien leses når en kjøring åpner legitimasjonen og holdes i minnet så lenge leverandørens bufferetid er. Den renses ut av alt kjøringen lagrer, som et passord i Credential vault. Bare hemmelighetsfelt tar referanser. En referanse skrevet i et felt som ikke er en hemmelighet, er bare tekst.
 
 ### Sette opp en leverandør
 
-En leverandør er serveren, hvordan Cascade logger inn på den, og hvor den kan lese. Å lage, endre og fjerne en er en oppgave for en eier eller administrator av instansen, tillatelsen `secrets.manage`, og må gjøres av en person som er logget inn, ikke av en API-nøkkel.
+En leverandør er serveren, hvordan Cascade logger inn på den, og hvor den kan lese. En instanseier eller administrator lager, endrer og fjerner en, med tillatelsen `secrets.manage`. Det krever en person som er logget inn, ikke en API-nøkkel.
 
 ```sh
 curl -X POST $CASCADE/api/v1/secret-providers -H "X-CSRF-Token: ..." -d '{
@@ -208,23 +208,23 @@ curl -X POST $CASCADE/api/v1/secret-providers -H "X-CSRF-Token: ..." -d '{
 | `projects` | Valgfritt. De eneste prosjektene som kan bruke leverandøren. Er det tomt, kan alle prosjekter. |
 | `cacheSeconds` | Hvor lenge en lest hemmelighet holdes i minnet, 0 til 3600. 30 som standard. 0 leser hver gang. |
 
-Hvordan Cascade logger inn (tokenet, eller AppRole-id og hemmelighet) forsegles under instansnøkkelen, pakkes om igjen av en nøkkelrotasjon sammen med alt annet, og vises aldri av noe kall. La det stå ute av en endring, så blir det lagrede stående.
+Hvordan Cascade logger inn (tokenet, eller AppRole-ID og hemmelighet) er forseglet under instansnøkkelen. En nøkkelrotasjon pakker det inn på nytt sammen med alt annet, og ingen kall viser det noen gang. Utelat det i en endring, så blir det lagrede stående.
 
 `POST /api/v1/secret-providers/{provider}/test` logger inn og, med en `path`, leser den, og sier om det virket. Den returnerer aldri en verdi. `GET /api/v1/secret-providers` lister leverandører for alle som er logget inn, fordi de som lager legitimasjon, trenger navnene. Kallene står i revisjonsloggen som `secrets.provider_created`, `_updated` og `_deleted`.
 
 ### Hva det ikke gjør
 
-- **En leverandør trenger tillatte stier.** Et token for Vault kan vanligvis lese langt mer enn den som redigerer legitimasjon bør kunne navngi, og uten en liste kunne hvem som helst som kan lage en legitimasjon peke en mot en hvilken som helst hemmelighet tokenet når, og få en arbeidsflyt til å sende den et sted. Gi leverandøren stiene legitimasjonen dens trenger, og policyen dens det samme.
-- **En referanse sjekkes når legitimasjonen lagres**, ikke bare når en kjøring bruker den: leverandøren må finnes, være åpen for legitimasjonens prosjekt og tillate stien. En sti med en tom del, et punktum eller en `..` avvises.
-- **En kjøring som ikke kan lese hemmeligheten, feiler og sier hvorfor**, med leverandør, sti og nøkkel og aldri en verdi: ingen slik leverandør, en sti leverandøren ikke tillater, ingen hemmelighet der, ingen slik nøkkel, eller serverens eget avslag (en policy som ikke tillater lesingen, er «permission denied»).
-- **Å slette en leverandør redigerer ikke legitimasjon.** De som peker på den, feiler når en kjøring åpner dem, og sier at leverandøren er borte.
+- **En leverandør trenger tillatte stier.** Et token for Vault leser som regel langt mer enn den som redigerer legitimasjon bør navngi. Listen over tillatte stier hindrer en legitimasjon i å peke på enhver hemmelighet tokenet rekker og i at en arbeidsflyt sender den et annet sted. Gi leverandøren stiene legitimasjonen trenger, og policyen dens de samme.
+- **En referanse sjekkes når legitimasjonen lagres**, og igjen når en kjøring bruker den. Leverandøren må finnes, være åpen for legitimasjonens prosjekt og tillate stien. En sti med en tom del, et punktum eller en `..` avvises.
+- **En kjøring som ikke kan lese hemmeligheten, feiler og sier hvorfor.** Den navngir leverandøren, stien og nøkkelen, og aldri en verdi. Årsakene er ingen slik leverandør, en sti leverandøren ikke tillater, ingen hemmelighet der, ingen slik nøkkel, eller serverens egen avvisning. En policy som ikke tillater lesingen, gir «permission denied».
+- **Å slette en leverandør lar legitimasjonen stå som den er.** De som peker på den, feiler når en kjøring åpner dem, og sier at leverandøren er borte.
 - En hemmelighetsverdi som virkelig begynner med `secret://`, kan ikke lagres som hemmelighet, fordi den leses som en referanse.
 - Verdier som er tall eller sann eller usann, leses som tekst. En verdi som er et helt objekt eller en liste, avvises.
 ## Loggstrømming
 
-I editoren: Innstillinger, Loggstrømming (eiere og administratorer). Hvert mål viser hvor mye det har sendt, når det sist leverte og siste feil, med en knapp som sender én testhendelse.
+I redigeringsvinduet: Settings, Log streaming (eiere og administratorer). Hvert mål viser hvor mye det har sendt, når det sist leverte og siste feil. En knapp sender én testhendelse.
 
-Send revisjonsloggen, og en linje for hver kjøring som blir ferdig, til stedene et anlegg allerede har loggene sine: en syslog-server, eller alt som tar imot OTLP-logger over HTTP (en OpenTelemetry-collector, Loki, en loggplattform). Hendelser forlater systemet når de skjer, så et SIEM ser en mislykket innlogging i løpet av sekunder, og revisjonssporet finnes et sted der en administrator av denne instansen ikke kan skrive det om.
+Send revisjonsloggen, og en linje for hver kjøring som avsluttes, dit anlegget ditt allerede oppbevarer loggene sine. Det betyr en syslog-server, eller noe som tar imot OTLP-logger over HTTP, som en OpenTelemetry-samler, Loki eller en loggplattform. Hendelsene forlater systemet etter hvert som de skjer, så et SIEM ser en mislykket innlogging i løpet av sekunder. Revisjonssporet finnes også et sted en administrator for denne instansen ikke kan skrive det om.
 
 Et mål er ett sted. Lag så mange du trenger:
 
@@ -240,19 +240,19 @@ curl -X POST $CASCADE/api/v1/log-destinations -H "X-CSRF-Token: ..." -d '{
 }'
 ```
 
-Å lage, endre og fjerne mål er for eiere og administratorer av instansen (`logstream.manage`), av en person som er logget inn og ikke av en API-nøkkel, fordi et mål er stedet revisjonsloggen går til. Kallene står i revisjonsloggen som `logstream.destination_created`, `_updated` og `_deleted`.
+Instanseiere og administratorer (`logstream.manage`) lager, endrer og fjerner mål. En person som er logget inn, gjør det, ikke en API-nøkkel, fordi et mål er stedet revisjonsloggen går til. Kallene står i revisjonsloggen som `logstream.destination_created`, `_updated` og `_deleted`.
 
 ### Hva som sendes
 
-- **Revisjonshendelser**: hver rad i revisjonsloggen, med sekvensnummeret og hashen sin. Sekvensnummeret og hashen er hvordan en mottaker oppdager en gjentakelse, og hashen er radens egen, så kjeden kan kontrolleres ut fra det som kom frem. En mislykket eller avvist innlogging er en advarsel, alt annet en melding.
-- **Kjøringshendelser**: én for hver kjøring som blir ferdig, uansett hvordan den ender: kjøringens id, arbeidsflytens id og navn, prosjektet, status, modus, når den ble opprettet, startet og ferdig, hvor lenge den kjørte, og feilen og trinnet den feilet ved. En mislykket kjøring er en feil, en stoppet en melding, en vellykket informasjon. De sendes et par sekunder etter at kjøringen er ferdig.
+- **Revisjonshendelser**: hver rad i revisjonsloggen, med sekvensnummeret og hashen sin. Sekvensnummeret og hashen er hvordan en mottaker oppdager en gjentakelse. Hashen er radens egen, så kjeden kan sjekkes ut fra det som kom fram. En mislykket eller avvist innlogging er en advarsel, alt annet en merknad.
+- **Kjøringshendelser**: én for hver kjøring som avsluttes, uansett hvordan den ender. En hendelse holder kjøringens ID, arbeidsflytens ID og navn, prosjektet, statusen og modusen dens, og når den ble opprettet, startet og avsluttet. Den holder også hvor lenge den kjørte, og feilen dens og steget den feilet på. En mislykket kjøring er en feil, en stoppet en merknad, en vellykket informasjon. De sendes et par sekunder etter at kjøringen er slutt.
 - **Aldri elementdata.** Det trinnene i en kjøring så og lagde, blir i kjøringen, der sladdingspolicyene beskytter det. Revisjonsloggen har aldri en hemmelighet.
 
-`events` velger én eller begge (`["audit"]`, `["execution"]`, begge som standard). `start` sier hvor et nytt mål begynner: `now`, standarden, sender det som skjer etter at det er laget, og `beginning` sender hele revisjonsloggen og hver ferdige kjøring først.
+`events` velger én eller begge (`["audit"]`, `["execution"]`, som standard begge). `start` sier hvor et nytt mål begynner: `now`, standarden, sender det som skjer etter at det er laget, og `beginning` sender først hele revisjonsloggen og hver ferdige kjøring.
 
 ### Syslog
 
-En melding er RFC 5424: `<priority>1 time host hotloop-cascade pid msgid - {json}`, med hendelsen som én linje JSON. Prioriteten er facility ganger åtte pluss alvorlighetsgraden. Msgid er revisjonshandlingen (`workflow.saved`) eller kjøringens status.
+En melding følger RFC 5424, som `<priority>1 time host hotloop-cascade pid msgid - {json}`, med hendelsen som én linje JSON. Prioriteten er facility ganger åtte pluss alvorlighetsgraden. Msgid er revisjonshandlingen (`workflow.saved`) eller kjøringens status.
 
 | Felt | Hva det gjør |
 |---|---|
@@ -265,20 +265,20 @@ En melding er RFC 5424: `<priority>1 time host hotloop-cascade pid msgid - {json
 
 ### OTLP
 
-Logger går til `endpoint` som OTLP over HTTP med en JSON-body: en loggpost for hver hendelse, med hendelsen som JSON i bodyen og delene som attributter (`cascade.event`, `cascade.action`, `cascade.status`, `cascade.project`, `cascade.actor.name` og så videre) slik at en mottaker kan filtrere uten å parse. Ressursen sier `service.name=hotloop-cascade`, versjonen og verten. `headers` sendes med hver forespørsel, for et token eller en tenant. De forsegles under instansnøkkelen, pakkes om av en nøkkelrotasjon og vises aldri: listen sier bare navnene deres. `caCert` og `serverName` virker som for syslog.
+Logger går til `endpoint` som OTLP over HTTP med en JSON-kropp. Hver hendelse er en loggpost med hendelsen som JSON i kroppen. Delene er attributter (`cascade.event`, `cascade.action`, `cascade.status`, `cascade.project`, `cascade.actor.name` og resten), så en mottaker kan filtrere uten å tolke. Ressursen sier `service.name=hotloop-cascade`, versjonen og verten. `headers` sendes med hver forespørsel, for et token eller en tenant. De forsegles under instansnøkkelen og pakkes inn på nytt av en nøkkelrotasjon, og listen viser bare navnene deres. `caCert` og `serverName` virker som for syslog.
 
 ### Hvordan leveringen oppfører seg
 
-- **Minst én gang, i rekkefølge.** Et mål husker den siste revisjonsraden og den siste ferdige kjøringen det sendte. Et som er nede, får alt det gikk glipp av når det kommer tilbake, i rekkefølge, og en omstart fortsetter der det stoppet. Hvis senderen blir avbrutt mellom sending og notering, sendes de hendelsene på nytt, og det er det sekvensnumrene er til for.
-- **Et mål som feiler, venter stadig lenger**, ett sekund og dobbelt opp til fem minutter, og statusen sier hva som gikk galt og når: `lastError`, `lastErrorAt`. En vellykket sending fjerner den. Ingenting forkastes mens det er nede, så grensen er revisjonsloggen, ikke en kø.
-- **Én sender om gangen.** Med flere mains sender den som holder et måls lease, til det; de andre venter og overtar hvis den stopper.
+- **Minst én gang, i rekkefølge.** Et mål husker den siste revisjonsraden og den siste ferdige kjøringen det sendte. Et som er nede, får alt det gikk glipp av når det er tilbake, i rekkefølge. En omstart fortsetter der den stoppet. Hvis senderen blir avskåret mellom sending og notering, sendes de hendelsene på nytt, og det er det sekvensnumrene er til for.
+- **Et mål som feiler, trekker seg tilbake**, fra ett sekund og doblet opp til fem minutter. Statusen dens sier hva som gikk galt og når, i `lastError` og `lastErrorAt`. En suksess fjerner den. Ingenting forkastes mens det er nede, så revisjonsloggen er grensen, ikke en kø.
+- **Én sender om gangen.** Med flere hovedprosesser sender den som holder et måls lease, til det. De andre venter og tar over hvis den stopper.
 - **Å endre et mål beholder plassen det har.** Å flytte det til en annen adresse sender aldri noe på nytt og hopper aldri over noe. Headere som utelates i en endring, beholdes, og et tomt objekt fjerner dem. Navnet og typen kan ikke endres.
-- `POST /api/v1/log-destinations/{destination}/test` sender én oppdiktet hendelse gjennom samme vei og sier om den kom frem, med grunnen når den ikke gjorde det. Den flytter ingenting.
-- `GET /api/v1/log-destinations` viser statusen til hvert mål: hvor mange hendelser det har sendt, det siste leverte revisjonssekvensnummeret, når det sist lyktes og siste feil.
+- `POST /api/v1/log-destinations/{destination}/test` sender én oppdiktet hendelse gjennom samme vei. Den sier om hendelsen kom fram, med årsaken når den ikke gjorde det. Den flytter ingenting.
+- `GET /api/v1/log-destinations` viser statusen til hvert mål. Det dekker hvor mange hendelser det har sendt, det siste leverte revisjonssekvensnummeret, når det sist lyktes og siste feil.
 
 ## Hvor store data lever
 
-Filer og store nyttelaster som en kjøring bærer med seg (en nedlastet PDF, et kamerabilde, et regneark) lagres som blober, atskilt fra databasen. Som standard ligger de på instansens disk. Sett `HOTLOOP_CASCADE_BLOB_STORE` for å legge dem i en S3-bøtte eller en Azure-blobcontainer i stedet, slik at main kan bygges opp igjen uten å bære dem med seg og flere mains deler én kopi.
+En kjøring lagrer filene og de store nyttelastene den bærer, som blober, atskilt fra databasen. En nedlastet PDF, et kamerabilde og et regneark er eksempler. Som standard ligger de på instansens disk. Sett `HOTLOOP_CASCADE_BLOB_STORE` for å legge dem i en S3-bøtte eller en Azure-blobbeholder i stedet. Hovedprosessen kan da bygges opp på nytt uten å bære dem med seg, og flere hovedprosesser deler én kopi.
 
 | Innstilling | Betydning |
 | --- | --- |
@@ -295,13 +295,13 @@ Filer og store nyttelaster som en kjøring bærer med seg (en nedlastet PDF, et 
 
 På charten setter du disse gjennom `env` og `extraEnv`, med hemmelighetene fra en Kubernetes-Secret.
 
-- **Adressert etter innhold.** En blob lagres under SHA-256 (`sha256/ab/cdef...`), så den samme filen lagres én gang uansett hvor mange kjøringer som bærer den. Å legge den inn igjen gjør ingenting, også når to kjøringer gjør det i samme øyeblikk.
-- **Hashet før opplasting.** Dataene leses én gang inn i spool-filen, hashes og sendes deretter, så minnebruken holder seg flat uansett størrelse. En blob over størrelsesgrensen avvises, og en avbrutt opplasting etterlater ingenting i bøtta.
-- **Kontrollert på vei ut.** En lesing verifiseres mot hashen mens den strømmes, så et skadet objekt feiler høyt i stedet for å gi en kjøring dårlige data.
-- **Størrelse.** En enkelt opplasting går opp som en flerdelt overføring på S3 og i blokker på Azure, så den vanlige grensen på 5 GiB per forespørsel gjelder ikke.
-- **Blob-opprydding.** Én gang i timen fjerner en runde blobene ingen rad peker på lenger: en trinnutdata som ble lagret som fil fordi den var for stor for databasen, og vedleggene elementer bærer. En blob beholdes så lenge et trinnkjøring, delvis utdata, lagret svar eller en arbeidsflyt fortsatt nevner den, direkte eller gjennom en lagret utdata som holder vedlegget, så en fil som deles av to kjøringer med identisk utdata, blir til den siste er borte. Bare blober sist skrevet for mer enn 24 timer siden blir vurdert, og å legge inn byte som allerede er lagret, teller som å skrive dem på nytt etter den første timen, så en fil som et trinn nettopp har lagret og ikke ennå har registrert, fjernes aldri. En runde som ikke kan lese en lagret utdata, fjerner ingenting. Den skriver én `blobs.collected`-rad til revisjonsloggen med hvor mange filer og byte som gikk. Runden forutsetter at blob-lageret tilhører én instans (workerne og main i én installasjon deler det); to installasjoner som peker på samme bøtte eller mappe, ville hver fjerne den andres filer, så gi hver sitt eget (`HOTLOOP_CASCADE_BLOB_S3_PREFIX` finnes for dette).
-- **Bytte lager senere.** Eksisterende blober blir der de ble skrevet. Flytt dem til det nye lageret før du bytter, fordi en referanse til en blob det nye lageret ikke har, er en manglende fil.
+- **Adressert etter innhold.** En blob lagres under SHA-256 (`sha256/ab/cdef...`), så den samme filen lagres én gang, uansett hvor mange kjøringer som bærer den. Å legge den inn igjen gjør ingenting, også når to kjøringer gjør det i samme øyeblikk.
+- **Hashet før opplasting.** Dataene leses én gang inn i spool-filen og hashes. Så sendes de, så minnet holder seg flatt for enhver størrelse. En blob over størrelsesgrensen avvises, og en avbrutt opplasting etterlater ingenting i bøtten.
+- **Sjekket på vei ut.** En lesing verifiseres mot hashen sin mens den strømmer. Et ødelagt objekt feiler høylytt i stedet for å gi en kjøring dårlige data.
+- **Størrelse.** En enkelt opplasting går opp som en flerdelt overføring på S3 og i blokker på Azure, så den vanlige grensen på 5 GiB for en enkelt forespørsel gjelder ikke.
+- **Blob-opprydding.** En gang i timen fjerner en runde blobene ingen rad peker på. Det er en stegutdata lagret som fil fordi den var for stor for databasen, og vedleggene elementer bærer. En blob beholdes så lenge en stegkjøring, delutdata, lagret svar eller arbeidsflyt fortsatt navngir den. Den kan navngi blobben direkte, eller gjennom en lagret utdata som holder vedlegget. En fil som deles av to kjøringer med identisk utdata, blir derfor stående til den siste er borte. Bare blober sist skrevet for mer enn 24 timer siden blir sett på. Å legge inn bytes som allerede er lagret, teller som å skrive dem på nytt etter den første timen. En fil et steg nettopp har lagret og ennå ikke notert, fjernes derfor aldri. En runde som ikke kan lese en lagret utdata, fjerner ingenting. Den skriver én `blobs.collected`-rad i revisjonsloggen med hvor mange filer og byte som gikk. Runden forutsetter at blob-lageret tilhører én instans, altså at workerne og hovedprosessen i én installasjon deler det. To installasjoner pekt mot samme bøtte eller mappe ville fjernet hverandres filer. Gi hver sin egen, og bruk `HOTLOOP_CASCADE_BLOB_S3_PREFIX` til det.
+- **Bytte lager senere.** Eksisterende blober blir der de ble skrevet. Flytt dem til det nye lageret før du bytter, for en referanse til en blob det nye lageret mangler, er en manglende fil.
 
-Disse to backendene prøves mot Garage og Azurite i teststakken, med samme samsvarssuite som disklageret: skriv og les, tomme blober, deduplisering under samtidighet, skade, grensen, ugyldige id-er, sletting, listing, en avbrutt opplasting og en strømmet opplasting på 192 MiB med en heap-kontroll.
+Disse to backendene prøves mot Garage og Azurite i teststakken, med samme samsvarssuite som disklageret. Den dekker skriving og lesing, tomme blober, deduplisering under samtidighet, ødeleggelse, grensen, ugyldige ID-er, sletting, listing og en avbrutt skriving. Den dekker også en strømmet opplasting på 192 MiB med en heap-sjekk.
 
 Hva det betyr for deg: en main som er bygd opp igjen eller byttet ut, finner hver fil kjøringene dens bar med seg, uten å kopiere noe.
