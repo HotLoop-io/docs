@@ -3,7 +3,7 @@ title: "Métricas de Flow"
 description: "Las métricas de Prometheus que Flow expone por nodo, para que un cable saturado o una bandeja llena aparezcan en un gráfico antes de la caída."
 ---
 
-Prometheus en `/metrics`, por nodo, con las etiquetas `node` y `type` en todo lo que es por nodo. Sin sidecar exportador, porque una caja de borde no tiene espacio para uno y no debería hacerle falta un segundo contenedor para saber que su bandeja de entrada está llena.
+Prometheus en `/metrics`, por nodo, con las etiquetas `node` y `type` en todo lo que se mide por nodo. Flow no necesita un exportador auxiliar, porque una caja de borde no tiene espacio para uno. Nunca hace falta un segundo contenedor para saber que su bandeja de entrada está llena.
 
 | Métrica | Tipo | Qué le dice |
 |---|---|---|
@@ -46,4 +46,4 @@ Prometheus en `/metrics`, por nodo, con las etiquetas `node` y `type` en todo lo
 | `hotloop_flow_otlp_spans_dropped_total` | counter | Spans descartados porque la cola de exportación estaba llena. |
 | `hotloop_flow_otlp_spans_failed_total` | counter | Spans que el colector no aceptó tras un reintento. Por encima de cero significa que no los recibe. |
 
-La que conviene vigilar con una alerta es `hotloop_flow_node_queue_high_water` frente a `hotloop_flow_node_queue_capacity`. La marca máxima es el aviso temprano de que un flujo se acerca a su techo, que llega antes de que se descarte nada y mucho antes de que alguien esté despierto. Esa alerta es la razón de ser de la bandeja de entrada acotada. No se puede informar de lo cerca que se está de un límite que no existe, así que el límite tenía que existir primero.
+La métrica sobre la que debe alertar es `hotloop_flow_node_queue_high_water` frente a `hotloop_flow_node_queue_capacity`. La marca máxima es el aviso temprano de que un flujo se acerca a su techo. Llega antes de que se descarte nada, y mucho antes de que alguien esté despierto. Esa alerta es la razón de ser de la bandeja acotada. No se puede informar de lo cerca que está de un límite que no existe, así que el límite tenía que existir primero.

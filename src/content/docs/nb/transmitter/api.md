@@ -1,11 +1,11 @@
 ---
-title: "API for HotLoop Transmitter"
-description: "Hver inngang, utgang og metode på publisher-funksjonsblokken i HotLoop Transmitter."
+title: "Transmitter-API: alle innganger og metoder"
+description: "Slå opp hver inngang, utgang og metode i publisher-funksjonsblokken til HotLoop Transmitter, og sett opp publiseringen uten å gjette."
 ---
 
-Alt ligger i navnerommet `HLTX`. Blokken er `HLTX.FB_HLTX_Publisher`.
+Alt ligger i navnerommet `HLTX`, og blokken er `HLTX.FB_HLTX_Publisher`.
 
-## Innganger
+## Innganger: sett opp publisheren
 
 | Inngang | Type | Standard | Betydning |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Alt ligger i navnerommet `HLTX`. Blokken er `HLTX.FB_HLTX_Publisher`.
 | `bHighResTimestamp` | BOOL | TRUE | stempler med klokkens millisekundtid når runtime har den. FALSE stempler hele sekunder, slik 1.1.0 gjorde |
 | `tRetry` | TIME | T#2S | hvor lenge det ventes før socketen åpnes på nytt etter ti mislykkede sendinger på rad |
 
-## Utganger
+## Utganger: les tilstanden og tellerne til blokken
 
 | Utgang | Type | Betydning |
 |---|---|---|
@@ -46,7 +46,7 @@ Alt ligger i navnerommet `HLTX`. Blokken er `HLTX.FB_HLTX_Publisher`.
 | `udiLastCallUs`, `udiMaxCallUs` | UDINT | mikrosekunder brukt i det siste kallet til blokken, og det lengste siden aktivering eller `Clear()` |
 | `udiMaxEncodeUs`, `udiMaxSendUs` | UDINT | den lengste tiden brukt på å bygge én melding, og i selve sendekallet, siden aktivering eller `Clear()` |
 
-## Metoder
+## Metoder: legg til feltene du publiserer
 
 Legg til feltene én gang, før det første kallet, i den rekkefølgen en mottaker skal lese dem. Hver metode returnerer TRUE når feltet ble godtatt. Opptil 128 felt.
 
@@ -63,18 +63,18 @@ Legg til feltene én gang, før det første kallet, i den rekkefølgen en mottak
 
 Blokken beholder adressene du gir den, så etter en online-endring som flytter variabler må du kalle `Clear()` og legge til feltene på nytt. WORD, DWORD og LWORD går inn som UINT, UDINT og ULINT gjennom metoden av samme størrelse.
 
-## Å kalle den
+## Kall den én gang per syklus fra én task
 
 Kall instansen én gang per syklus fra én oppgave. Ikke kall én instans fra to oppgaver. Flere publishere i ett program er greit, og hver har sin egen socket; gi hver sin egen writer group id og dataset writer id.
 
-## FB_HLTX_TaskInfo: syklustidene til en oppgave
+## FB_HLTX_TaskInfo: les skannetidene til en task
 
-En blokk leser kjøretidens egen oppgavestatistikk, tallene CODESYS' oppgavemonitor viser, inn i vanlige variabler. Syklustiden til en oppgave når dermed HotLoop, EmberCORE og enhver OPC UA-klient som en variabel i programmet ditt. Gi instansen navnet `HLTX_Task<navn>`: HotLoop leser den som enhver variabel, HotLoop for CODESYS beholder hver `HLTX_Task`-variabel uten endring i profilen, og EmberCORE viser oppgaven under syklustidene til den kjøretiden.
+En blokk leser kjøretidens egen oppgavestatistikk, tallene CODESYS' oppgavemonitor viser, inn i vanlige variabler. Syklustiden til en oppgave når dermed HotLoop, EmberCORE og enhver OPC UA-klient som en variabel i programmet ditt. Gi instansen navnet `HLTX_Task<name>`: HotLoop leser den som enhver variabel, HotLoop for CODESYS beholder hver `HLTX_Task`-variabel uten endring i profilen, og EmberCORE viser oppgaven under syklustidene til den kjøretiden.
 
 ```iecst
-GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // eksporter den i symbolkonfigurasjonen
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
 
-// på slutten av programmet som kjører i oppgaven
+// at the end of the program that runs in the task
 GVL_Scan.HLTX_TaskMain();
 ```
 
@@ -92,6 +92,6 @@ GVL_Scan.HLTX_TaskMain();
 | `bValid` | TRUE når blokken har lest oppgaven |
 | `udiResult` | kjøretidens eget resultat av siste lesing, 0 er bra |
 
-### Kall
+### Én instans per task
 
 Kall én instans per oppgave, én gang per syklus, på slutten av et program som kjører i den oppgaven, slik at `udiCycleUs` er syklusen som nettopp ble ferdig. Den leser tellere og skriver ingenting til kjøretiden. Gi hver oppgave sin egen instans: en instans som kalles fra to oppgaver rapporterer den som kalte den sist.

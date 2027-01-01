@@ -5,4 +5,4 @@ sidebar:
   label: "4.31.3"
 ---
 
-4.31.3 ist der Multi-Architektur-Build von 4.31.2: derselbe Code, gebaut für arm64 (und arm/v7 für Edge, IoT und das Relay) sowie amd64. Alles aus 4.31.2 ist enthalten. Lesen Sie [4.31.2](/releases/hotloop-4-31-2/), um zu erfahren, was sich geändert hat.
+4.31.3 ist der Multi-Architektur-Build von 4.31.2: derselbe Code, gebaut für arm64 (und arm/v7 für Edge, IoT und das Relay) sowie amd64. Alles aus 4.31.2 ist enthalten. Lesen Sie [4.31.2](/de/releases/hotloop-4-31-2/), um zu erfahren, was sich geändert hat.

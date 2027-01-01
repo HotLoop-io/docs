@@ -3,7 +3,7 @@ title: "Flow 指标"
 description: "Flow 按节点公开的 Prometheus 指标，让积压的连线或已满的收件箱在变成故障之前先出现在图表上。"
 ---
 
-Prometheus 在 `/metrics`，按节点提供，所有按节点的指标都带有 `node` 和 `type` 标签。没有导出器 sidecar，因为边缘盒子放不下，而且你不该需要第二个容器才能知道收件箱满了。
+Prometheus 位于 `/metrics`，按节点提供，所有按节点统计的指标都带有 `node` 和 `type` 标签。Flow 不需要额外的导出器 sidecar，因为边缘设备上没有空间再放一个。您无需再启动第二个容器，就能知道收件箱已满。
 
 | 指标 | 类型 | 它告诉你什么 |
 |---|---|---|
@@ -46,4 +46,4 @@ Prometheus 在 `/metrics`，按节点提供，所有按节点的指标都带有 
 | `hotloop_flow_otlp_spans_dropped_total` | counter | 因导出队列已满而被丢弃的 span 数。 |
 | `hotloop_flow_otlp_spans_failed_total` | counter | 重试后收集器仍未接收的 span 数。大于零表示它没有收到这些 span。 |
 
-应该设置告警的是 `hotloop_flow_node_queue_high_water` 相对于 `hotloop_flow_node_queue_capacity`。高水位是流程正接近其上限的早期预警，它出现在任何东西被丢弃之前，也远早于有人醒来。这个告警就是我们构建有界收件箱的全部原因。你无法报告离一个不存在的限制有多近，所以必须先有这个限制。
+应当设置告警的指标是 `hotloop_flow_node_queue_high_water` 与 `hotloop_flow_node_queue_capacity` 的对比。高水位是流程逼近上限的早期预警。它在任何数据被丢弃之前出现，比任何人醒来都早得多。这条告警正是我们构建有界收件箱的全部原因。不存在的上限，您无法报告自己离它有多近，所以上限必须先存在。

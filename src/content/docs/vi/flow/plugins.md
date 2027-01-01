@@ -3,9 +3,9 @@ title: "Plugin không cần npm"
 description: "Plugin là một mô-đun WebAssembly đã ký, có trần bộ nhớ, thời gian chờ và bộ mô tả, và nó không có quyền truy cập máy chủ trừ khi bạn cấp."
 ---
 
-Một nút cộng đồng của Node-RED là một gói npm. Nó cần Node.js trên hộp, và khi đã cài, nó chạy ngay trong tiến trình của runtime với mọi thứ mà tiến trình đó có thể chạm tới. Flow không chạy những nút đó và sẽ không bao giờ chạy, nên đây là điều nó làm thay thế: plugin là một mô-đun WebAssembly trong sandbox có trần bộ nhớ và thời gian chờ, đi kèm một bộ mô tả mà trình chỉnh sửa dùng để vẽ hộp thoại của nó, được ký, và không có quyền truy cập máy chủ trừ khi nó yêu cầu và bạn cấp.
+Một node cộng đồng của Node-RED là một gói npm. Nó cần Node.js trên thiết bị và, sau khi cài, chạy bên trong chính tiến trình của runtime với mọi thứ tiến trình đó chạm tới được. Flow chạy một loại plugin khác. Plugin là một module WebAssembly trong sandbox với giới hạn bộ nhớ và thời gian chờ. Nó đi kèm một descriptor để trình chỉnh sửa vẽ hộp thoại, và nó được ký. Nó chỉ có quyền truy cập host khi nó yêu cầu và bạn cấp.
 
-Điều đó có nghĩa là với bạn: bạn đọc được toàn bộ hợp đồng của một plugin trong một tệp JSON trước khi nó chạy, hộp từ chối mọi thứ không được ký bằng khóa bạn đã chọn, và điều tệ nhất một plugin lỗi có thể làm là làm hỏng các thông điệp của chính nó.
+Với bạn, điều đó có nghĩa là ba việc. Bạn đọc toàn bộ hợp đồng của một plugin trong một tệp JSON duy nhất trước khi nó chạy. Thiết bị từ chối mọi thứ không được ký bởi khóa bạn đã chọn. Điều tệ nhất mà một plugin lỗi làm được là khiến chính các message của nó thất bại.
 
 ## Plugin là gì
 
@@ -23,13 +23,13 @@ Mỗi plugin trở thành một loại nút, `wasm-<name>`, trong mục Function
 
 ### Mô-đun
 
-ABI là cái trong [README](/vi/flow/sandboxes/): `hotloop_flow_process` và `hotloop_flow_alloc` là bắt buộc, `hotloop_flow_free` là tùy chọn, và mọi thứ đi qua dưới dạng JSON. Một guest nhận `{"msg": {...}, "config": {...}}` và trả về `{"send": [[msgs for output 0], [msgs for output 1]], "status": {...}, "error": "...", "logs": [...]}`. Thuộc tính thông điệp không phải JSON thuần, như tay cầm phản hồi mà nút HTTP In gắn vào hay một buffer nhị phân, không được đưa cho guest. Nút giữ nó và đặt lại lên mọi thông điệp mà guest gửi đi, trừ khi chính guest đã đặt thuộc tính đó, nên một plugin có thể nằm giữa HTTP In và HTTP Response. `config` là những gì hộp thoại của nút chứa. `error` làm thông điệp thất bại tới một nút Catch, và những gì đã gửi trước đó vẫn được gửi.
+ABI là ABI trong [README](/vi/flow/sandboxes/). `hotloop_flow_process` và `hotloop_flow_alloc` là bắt buộc, `hotloop_flow_free` là tùy chọn, và mọi thứ đi qua dưới dạng JSON. Một guest nhận `{"msg": {...}, "config": {...}}` và trả về `{"send": [[msgs for output 0], [msgs for output 1]], "status": {...}, "error": "...", "logs": [...]}`. Guest không nhận thuộc tính message nào không phải JSON thuần, như handle phản hồi mà node HTTP In đính kèm hay một buffer nhị phân. Node giữ nó và gắn lại vào mọi message mà guest gửi đi, trừ khi chính guest đã đặt thuộc tính đó. Vì vậy một plugin có thể nằm giữa HTTP In và HTTP Response. `config` là những gì hộp thoại của node chứa. Một `error` làm message thất bại sang node Catch, và những gì đã gửi trước đó vẫn được gửi.
 
-Mô-đun có thể import WASI và, nếu nó đã khai báo capability ngữ cảnh, hai hàm ngữ cảnh bên dưới. Mọi thứ khác nó import đều bị từ chối khi plugin được nạp, và lời từ chối nêu tên import đó.
+Module có thể import WASI và, nếu đã khai báo khả năng context, hai hàm context bên dưới. Mọi thứ khác nó import đều bị từ chối khi plugin được nạp, và lời từ chối nêu tên phần import đó.
 
 ### Bộ mô tả
 
-`plugin.json` được đọc nghiêm ngặt. Trường mà Flow không biết là một lý do từ chối, nên `"capabilites"` viết sai chính tả sẽ bị bắt thay vì trở thành một plugin lặng lẽ không yêu cầu gì.
+`plugin.json` được đọc nghiêm ngặt. Trường mà Flow không biết sẽ bị từ chối, nên một `"capabilites"` viết sai chính tả sẽ bị phát hiện và không bao giờ trở thành một plugin lặng lẽ chẳng yêu cầu gì.
 
 | Trường | <span class="sr-only">Chi tiết</span> |
 |---|---|
@@ -46,20 +46,20 @@ Trình chỉnh sửa vẽ hộp thoại từ `props` mà không có mã nào c�
 
 ## Giới hạn, và một cái bẫy trông thế nào
 
-Mỗi nút plugin có trần bộ nhớ riêng và thời gian chờ riêng. Bộ mô tả của plugin đặt giá trị mặc định (16 MiB và một giây khi nó không nói gì), nút có thể đổi chúng trong hộp thoại, còn `plugins.maxMemoryMiB` (64) và `plugins.maxTimeout` (5s) là mức hộp cho phép tối đa. Một nút yêu cầu nhiều hơn mức hộp cho phép sẽ làm việc triển khai thất bại và nói cần nâng cài đặt nào.
+Mỗi node plugin có giới hạn bộ nhớ và thời gian chờ riêng. Descriptor của plugin đặt giá trị mặc định, 16 MiB và một giây khi nó không nói gì. Node có thể đổi chúng trong hộp thoại của mình. `plugins.maxMemoryMiB` (64) và `plugins.maxTimeout` (5s) là mức tối đa mà thiết bị cho phép. Node nào xin nhiều hơn mức thiết bị cho phép sẽ làm lần triển khai thất bại và nói rõ cài đặt nào cần tăng.
 
-Một guest tăng vượt trần sẽ rơi vào bẫy. Một guest vẫn đang chạy khi hết thời gian chờ sẽ bị dừng. Dù trường hợp nào, thông điệp đi tới nút Catch gần nhất, thực thể bị bỏ để thông điệp tiếp theo bắt đầu sạch, và không nút nào khác bị ảnh hưởng. Điều nút Catch thấy trong `msg.error.message`:
+Guest tăng vượt giới hạn sẽ bị trap. Guest vẫn đang chạy khi hết thời gian chờ sẽ bị dừng. Dù thế nào, message cũng đi tới node Catch gần nhất. Instance bị bỏ đi để message kế tiếp bắt đầu sạch, và không node nào khác bị động đến. Những gì node Catch thấy trong `msg.error.message`:
 
 ```
 plugin hog: wasm guest exceeded its memory limit (calling hotloop_flow_process): wasm error: out of bounds memory access
 plugin spin: wasm guest timed out while calling hotloop_flow_process
 ```
 
-Trần được giữ trước: một nút có trần 64 MiB tính 64 MiB của heap Go chừng nào thực thể của nó còn tồn tại, dù guest có chạm vào hay không, vì việc tăng buffer bằng cách sao chép sẽ khiến máy chủ tạm thời giữ nhiều lần trần. Bài kiểm thử chứng minh điều đó đo xem một lần gọi đã cấp phát tổng cộng bao nhiêu (256 MiB cho trần 256 MiB) và heap có trở lại điểm xuất phát sau cái bẫy hay không. Vì vậy hãy đặt trần ở mức một plugin cần, không phải con số lớn nhất bạn gõ được.
+Giới hạn được giữ trước. Một node có giới hạn 64 MiB tính 64 MiB của heap Go suốt thời gian instance còn tồn tại, dù guest có đụng tới hay không. Mở rộng buffer bằng cách sao chép sẽ khiến host giữ tạm thời gấp nhiều lần giới hạn. Bài kiểm thử chứng minh điều này đo tổng số một lời gọi đã cấp phát (256 MiB cho giới hạn 256 MiB). Nó cũng kiểm tra heap quay về mức ban đầu sau trap. Vì vậy hãy đặt giới hạn đúng bằng những gì plugin cần, đừng đặt bằng con số lớn nhất bạn gõ được.
 
 ## Capability
 
-Không có capability thì không có quyền truy cập. Mỗi cái chỉ được nối vào khi bộ mô tả yêu cầu và `plugins.grants` cấp cho plugin đó theo tên.
+Không có khả năng thì không có quyền truy cập. Mỗi khả năng được nối vào khi descriptor yêu cầu và `plugins.grants` cấp cho plugin đó theo tên.
 
 | Capability | Nó cho gì | Khi không có |
 |---|---|---|
@@ -76,28 +76,28 @@ plugins:
     remember: [context.flow]
 ```
 
-Yêu cầu thứ chưa được cấp không thất bại vào lúc xử lý thông điệp. Nó làm việc triển khai thất bại: luồng bị từ chối với mã 422 trước khi ghi bất cứ thứ gì, các luồng đang chạy không hề hay biết, và thông điệp nêu tên nút và dòng cần thêm:
+Yêu cầu một thứ chưa được cấp không làm thất bại ở thời điểm xử lý message, mà làm thất bại lần triển khai. Flow bị từ chối với mã 422 trước khi ghi bất cứ thứ gì, các flow đang chạy không hề hay biết, và thông báo nêu tên node cùng dòng cần thêm:
 
 ```
 the deploy was refused because of its plugins: node stamp (n1) is a wasm-stamp: the plugin asks for host access the operator has not granted: clock. Add it to plugins.grants.stamp, or remove the capability from the plugin
 ```
 
-Quay lui là một lần triển khai, nên quay lui về các luồng dùng một plugin mà quyền cấp đã bị thu hồi từ đó cũng bị từ chối theo cách tương tự. Một plugin đã cài nhưng chưa được cấp quyền vẫn hiện trong bảng nút, với các capability của nó trong phần trợ giúp.
+Hoàn tác là một lần triển khai, nên hoàn tác về các flow dùng một plugin mà quyền đã bị thu hồi từ đó cũng bị từ chối theo cách tương tự. Plugin đã cài nhưng chưa được cấp quyền vẫn hiện trong bảng công cụ, với các khả năng của nó trong phần trợ giúp.
 
 ### Các hàm ngữ cảnh
 
-Một guest khai báo capability ngữ cảnh có thể import các hàm này từ mô-đun `hotloop_flow`. Giá trị đi qua dưới dạng JSON.
+Guest khai báo khả năng context có thể import những hàm này từ module `hotloop_flow`. Giá trị đi qua dưới dạng JSON.
 
 ```
 context_get(scope i32, keyPtr i32, keyLen i32, outPtr i32, outCap i32) -> i32
 context_set(scope i32, keyPtr i32, keyLen i32, valPtr i32, valLen i32) -> i32
 ```
 
-Phạm vi là `0` cho luồng và `1` cho toàn cục. `context_get` trả về độ dài của JSON và chỉ ghi nó nếu vừa trong `outCap`, nên guest nhận lại nhiều hơn mức đã đưa sẽ thử lại với buffer lớn hơn. Khóa không tồn tại là `-1`, và `-2` nghĩa là bị từ chối: phạm vi chưa được cấp, khóa hoặc JSON sai, hoặc kho lưu trữ nói không. Guest không thể đọc một phạm vi chưa được cấp bằng cách thử.
+Phạm vi là `0` cho flow và `1` cho global. `context_get` trả về độ dài của JSON và ghi nó khi vừa trong `outCap`. Guest nhận về nhiều hơn mức nó đề nghị sẽ thử lại với buffer lớn hơn. Khóa không tồn tại cho `-1`, và `-2` nghĩa là bị từ chối. Bị từ chối bao gồm phạm vi chưa được cấp, khóa hoặc JSON sai, và kho lưu trữ đã nói không. Guest không thể đọc một phạm vi chưa được cấp bằng cách thử.
 
 ## Ký, và tin tưởng một nhà phát hành
 
-Plugin được ký bằng khóa ed25519. Chữ ký bao phủ cả hai tệp, không chỉ mô-đun, vì bộ mô tả là nơi plugin yêu cầu quyền truy cập. Nếu chỉ ký mô-đun, bất kỳ ai có quyền ghi vào thư mục đều có thể thêm một capability vào plugin đã ký. Thông điệp được ký là:
+Một plugin được ký bằng khóa ed25519. Chữ ký bao gồm cả hai tệp, không chỉ module, vì descriptor là nơi plugin yêu cầu quyền truy cập. Nếu chỉ ký module, bất kỳ ai có quyền ghi vào thư mục đều có thể thêm một khả năng vào plugin đã ký. Thông điệp được ký là:
 
 ```
 hotloop-flow-plugin-v1
@@ -105,7 +105,7 @@ module sha256 <hex of plugin.wasm>
 descriptor sha256 <hex of plugin.json>
 ```
 
-Không có gì được tra cứu khi nạp plugin: không mạng, không nhật ký minh bạch, không chuỗi chứng chỉ. Việc kiểm tra là chữ ký, khóa mà nó nêu và danh sách khóa của bạn. Đó là lựa chọn có chủ đích cho một hộp trên mạng nhà máy có thể không có đường ra. Nó cũng có nghĩa là không có dịch vụ thu hồi, nên thu hồi một khóa là gỡ nó khỏi `plugins.trustedKeys` rồi khởi động lại.
+Không có gì được tra cứu khi nạp plugin: không mạng, không nhật ký minh bạch, không chuỗi chứng chỉ. Việc kiểm tra gồm chữ ký, khóa mà nó nêu và danh sách khóa của bạn. Đây là lựa chọn có chủ ý cho một thiết bị trên mạng nhà máy có thể không có đường ra. Nó cũng có nghĩa là không có dịch vụ thu hồi, nên thu hồi một khóa là gỡ nó khỏi `plugins.trustedKeys` rồi khởi động lại.
 
 ### Với tư cách nhà phát hành
 
@@ -115,13 +115,13 @@ hotloop-flow plugin sign -key acme.key plugins/moving-average
 hotloop-flow plugin verify -trust acme.pub plugins/moving-average
 ```
 
-`keygen` ghi một khóa riêng PKCS #8 và một khóa công khai PKIX dưới dạng PEM, cùng loại tệp mà `openssl genpkey -algorithm ed25519` và `openssl pkey -pubout` tạo ra, và từ chối ghi đè cả hai. Nó in id khóa và dạng một dòng của khóa công khai. Hãy giữ khóa riêng ngoài git. Không khóa nào được commit.
+`keygen` ghi một khóa riêng PKCS #8 và một khóa công khai PKIX dưới dạng PEM, cùng loại tệp mà `openssl genpkey -algorithm ed25519` và `openssl pkey -pubout` tạo ra. Nó từ chối ghi đè cả hai, và in ra id khóa cùng dạng một dòng của khóa công khai. Hãy để khóa riêng ngoài git. Không có khóa nào được commit.
 
 ### Với tư cách người vận hành
 
 Trên Helm chart, đó là `plugins.trustedKeys`, `plugins.grants` và `plugins.volume`, trong [Triển khai Flow](/vi/flow/deploying/).
 
-Bạn tin một nhà phát hành bằng cách đặt khóa công khai của họ vào `plugins.trustedKeys`, hoặc vào `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS`, ngăn cách bằng dấu phẩy. Mỗi mục là dòng `ed25519:<base64>`, một khóa công khai PEM hoặc đường dẫn của tệp chứa một khóa, đó là cách một Secret hay ConfigMap được gắn vào đi vào:
+Bạn tin một nhà xuất bản bằng cách đặt khóa công khai của họ vào `plugins.trustedKeys`, hoặc vào `HOTLOOP_FLOW_PLUGIN_TRUSTED_KEYS`, phân tách bằng dấu phẩy. Mỗi mục là dòng `ed25519:<base64>`, một khóa công khai PEM, hoặc đường dẫn của tệp chứa một khóa. Đường dẫn là cách một Secret hay ConfigMap được gắn vào đi vào:
 
 ```yaml
 plugins:
@@ -130,11 +130,11 @@ plugins:
     - /etc/hotloop-flow/keys/acme.pub
 ```
 
-Không có khóa tin cậy thì mọi plugin đều bị từ chối. Khóa không phân tích được là lỗi khi khởi động. Sự tin cậy tính theo khóa chứ không theo plugin, nên tin một nhà phát hành là tin mọi thứ họ ký. Việc plugin sau đó được dùng gì là một quyết định riêng, đưa ra trong `plugins.grants` theo tên.
+Không có khóa tin cậy thì mọi plugin đều bị từ chối. Khóa không phân tích được là lỗi khởi động. Sự tin cậy tính theo khóa chứ không theo plugin, nên tin một nhà xuất bản là tin mọi thứ họ ký. Những gì plugin sau đó được dùng là một quyết định riêng, đưa ra theo tên trong `plugins.grants`.
 
 ## Khi nó từ chối
 
-Một plugin không nạp được sẽ được ghi nhật ký khi khởi động, liệt kê kèm lý do trong `GET /plugins`, vắng mặt khỏi bảng nút và được nêu tên trong lời từ chối khi một luồng dùng nó được triển khai. Một plugin xấu không bao giờ ngăn phần còn lại của Flow khởi động. `hotloop-flow plugin verify` chạy cùng các phép kiểm tra, nên nhà phát hành thấy được điều mà người vận hành sẽ thấy.
+Plugin không nạp được sẽ được ghi log lúc khởi động và liệt kê cùng lý do trong `GET /plugins`. Nó vắng mặt trong bảng công cụ, và được nêu tên trong lời từ chối khi một flow dùng nó được triển khai. Một plugin hỏng không bao giờ ngăn phần còn lại của Flow khởi động. `hotloop-flow plugin verify` chạy cùng các bước kiểm tra, nên nhà xuất bản thấy đúng những gì một người vận hành sẽ thấy.
 
 | Cái gì sai | Nó nói gì |
 |---|---|
@@ -148,19 +148,21 @@ Một plugin không nạp được sẽ được ghi nhật ký khi khởi độ
 | Mô-đun dùng các hàm ngữ cảnh mà không khai báo capability | `the module is not usable: guest imports hotloop_flow.context_set but was not given a context capability` |
 | Tên thư mục và `name` khác nhau | `the directory is called "x" and plugin.json says the plugin is "y"; they have to match` |
 
-Chữ ký được kiểm tra trước khi bộ mô tả được phân tích và trước khi mô-đun được biên dịch, nên mã chưa ký không bao giờ được biên dịch.
+Chữ ký được kiểm tra trước khi phân tích descriptor và trước khi biên dịch module, nên mã chưa ký không bao giờ được biên dịch.
 
 ## Hai ví dụ
 
 * `moving-average` là Rust. Nó lấy trung bình một số đo trên N thông điệp gần nhất và giữ cửa sổ của nó trong bộ nhớ riêng. Nó không yêu cầu gì. `cargo build --locked --release --target wasm32-wasip1`, rồi `plugin.wasm` là `moving_average.wasm` mà nó build ra.
 * `stamp` là TinyGo. Nó thêm giờ vào mỗi thông điệp, nên yêu cầu `clock`. Nó được build bằng container riêng của TinyGo, dùng Podman: `podman run --rm -v "$PWD/stamp:/src:ro" -v "$PWD/out:/out" -w /src docker.io/tinygo/tinygo:0.43.0 tinygo build -target=wasip1 -buildmode=c-shared -o /out/plugin.wasm .`
 
-Flow là một ngôi nhà Go. Máy chủ, việc ký, CLI và mọi bài kiểm thử đều là Go, và ví dụ TinyGo cũng là Go. Ví dụ Rust có mặt vì một định dạng plugin chỉ hoạt động với ngôn ngữ mà máy chủ được viết bằng thì không phải là định dạng plugin, và vì Rust là ngôn ngữ mà một thư viện xử lý tín hiệu nhiều khả năng đã được viết sẵn. Đó là lý do bằng văn bản cho ví dụ duy nhất không phải Go. Các crate nó build cùng là `serde` và `serde_json`, đều có giấy phép dễ dãi, được biên dịch vào mô-đun ví dụ chứ không vào Flow.
+Nó sửa trái phép một tệp và kiểm tra rằng tệp đó bị từ chối, và nó thất bại nếu các bài kiểm thử nạp chúng bị bỏ qua.
+
+Flow là nhà của Go. Host, việc ký, CLI và mọi bài kiểm thử đều là Go, và ví dụ TinyGo cũng là Go. Ví dụ Rust có mặt vì một định dạng plugin chỉ chạy được cho một ngôn ngữ thì không phải là định dạng plugin. Rust cũng là ngôn ngữ mà một thư viện xử lý tín hiệu thường đã được viết sẵn. Đó là lý do bằng văn bản cho ví dụ duy nhất không phải Go. Các crate nó dùng để build là `serde` và `serde_json`, cả hai đều có giấy phép cho phép rộng rãi. Chúng được biên dịch vào module ví dụ chứ không vào Flow.
 
 ## Plugin trong thực tế
 
 * Plugin đã được chạy trên phần cứng thật (2026-11-17).
-* Trên Kubernetes, các tệp của plugin đến qua `plugins.volume`, bất kỳ nguồn volume nào. ConfigMap chỉ chứa được một plugin tới giới hạn 1 MiB của nó, nên một plugin cỡ ví dụ TinyGo cần một claim.
+* Trên Kubernetes, các tệp plugin đến qua `plugins.volume`, bất kỳ nguồn volume nào. ConfigMap chứa được plugin tối đa 1 MiB, nên một plugin cỡ ví dụ TinyGo cần một claim.
 * Plugin không có khả năng mạng: nó không thể gửi yêu cầu.
 * Các bài kiểm thử Flow chạy plugin thật, trong cùng tiến trình con với mọi nút khác. Các capability của plugin giống như những gì việc triển khai sẽ cấp cho nó.
 * `hotloop-flow test` chạy bằng tay từ shell không nạp plugin. Cổng triển khai và các lần chạy kiểm thử của trình chỉnh sửa thì có.

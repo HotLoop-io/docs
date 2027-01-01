@@ -1,21 +1,21 @@
 ---
 title: "HotLoop Transmitter : présentation"
-description: "Une bibliothèque CODESYS en Structured Text sur SysSocket UDP qui publie les valeurs de l'automate en OPC UA PubSub (UADP), sans autre bibliothèque."
+description: "Publiez les valeurs de l'automate en OPC UA PubSub (UADP) avec une seule bibliothèque CODESYS en Structured Text. Sans autre bibliothèque ni configurateur."
 ---
 
-HotLoop Transmitter met les valeurs d'un automate sur le réseau en OPC UA PubSub, comme le prévoit la partie 14 de la spécification OPC UA, à partir d'une bibliothèque que vous ajoutez au projet CODESYS. C'est un transmetteur au sens de la boucle d'instrumentation : l'élément qui met la valeur du procédé sur le fil pour que quelqu'un d'autre puisse la lire.
+HotLoop Transmitter met les valeurs de l'automate sur le réseau en OPC UA PubSub, selon la Partie 14. C'est une bibliothèque que vous déposez dans le projet CODESYS. C'est un transmetteur au sens de la boucle d'instrumentation : il met la valeur de procédé sur le câble pour que n'importe qui la lise.
 
-Elle est écrite en Structured Text sur `SysSocket` UDP, et ne demande ni autre bibliothèque, ni licence supplémentaire, ni configurateur. Vous ajoutez la bibliothèque, vous appelez un bloc fonctionnel une fois par cycle, et un NetworkMessage UADP part à chaque intervalle de publication vers une adresse unicast ou un groupe multicast.
+Elle est écrite en Structured Text sur l'UDP de `SysSocket`. Elle n'exige aucune autre bibliothèque, aucune licence supplémentaire et aucun configurateur. Vous ajoutez la bibliothèque et appelez un bloc fonction une fois par cycle. Un NetworkMessage UADP part alors à chaque intervalle de publication, vers une adresse unicast ou un groupe multicast.
 
-Ce que cela change pour vous : un automate sans bibliothèque PubSub peut alimenter tout ce qui s'abonne à OPC UA PubSub, HotLoop compris, avec quelques lignes de Structured Text. Chaque message porte un horodatage de l'horloge de l'automate, sauf si vous le désactivez avec `bTimestamp`.
+Quelques lignes de Structured Text suffisent pour qu'un automate CODESYS alimente tout abonné OPC UA PubSub, HotLoop compris. Chaque message porte un horodatage issu de l'horloge de l'automate, et `bTimestamp` le désactive.
 
-## Pourquoi du Structured Text et pas du Go
+## Elle s'exécute dans le propre cycle de votre automate, en Structured Text
 
-Tout nouvel outil HotLoop est écrit en Go, sauf raison réelle. Voici la raison réelle : il doit s'exécuter dans le cycle de scrutation même de l'automate, dans le runtime IEC 61131-3, comme une bibliothèque que le programmeur référence depuis son projet. Un runtime CODESYS exécute du Structured Text, pas du Go. Les tests et les outils autour de la bibliothèque (l'outil de capture, le vérificateur) sont en Go.
+La bibliothèque s'exécute dans le propre cycle de l'automate, dans le runtime IEC 61131-3, et le projet la référence. Un runtime CODESYS exécute du Structured Text, c'est donc dans ce langage qu'elle est écrite. Les tests et outils autour (l'outil de capture, le vérificateur) sont en Go.
 
-## L'utiliser
+## Publiez vos premières valeurs en deux étapes
 
-1. Installez `HotLoopTransmitter-1.3.0.library` dans le dépôt de bibliothèques CODESYS (Tools, Library Repository, Install), ou installez `HotLoopTransmitter-1.3.0.package` avec le CODESYS Installer, puis ajoutez-la au Library Manager du projet. La [page d'installation](/fr/transmitter/install/) donne les téléchargements et les détails.
+1. Installez `HotLoopTransmitter-1.3.0.library` depuis Tools, Library Repository, Install, ou installez `HotLoopTransmitter-1.3.0.package` avec CODESYS Installer. Ajoutez-la ensuite au Library Manager du projet. La [page d'installation](/fr/transmitter/install/) donne les téléchargements et les détails.
 2. Déclarez un éditeur de publication, ajoutez une fois au démarrage les variables à publier, et appelez-le à chaque cycle :
 
 ```iecst
@@ -41,18 +41,18 @@ pub.bEnable := TRUE;
 pub();
 ```
 
-La [page API](/fr/transmitter/api/) liste chaque entrée, sortie et méthode. La [page du format sur le fil](/fr/transmitter/wire-format/) décrit le paquet octet par octet, avec les sections de la spécification qui définissent chaque octet.
+La [page API](/fr/transmitter/api/) liste chaque entrée, sortie et méthode. La [page du format de trame](/fr/transmitter/wire-format/) montre le paquet octet par octet, avec les sections de la spécification qui définissent chaque octet.
 
-## Ce que cela fera et ne fera pas à votre cycle
+## Votre cycle garde son temps
 
 * Elle ne bloque jamais. Le socket est non bloquant et le message est construit dans un tampon fixe.
-* Le coût d'un appel est celui de la construction d'un message, et il n'est payé que sur les cycles où un message part. Mesuré sur une tâche de 20 ms avec deux éditeurs et horodatage activé : environ 9,6 us ajoutées par cycle en moyenne, de 10 à 100 us sur les cycles qui envoient, et le cycle le plus long de l'essai a duré 81 us. Un hôte chargé a déjà étiré un envoi isolé jusqu'à des millisecondes. Les chiffres mesurés et leurs limites sont sur la [page de timing](/fr/transmitter/timing/).
-* Une erreur de socket, une mauvaise adresse ou une liste de champs trop grande ne met jamais l'application en défaut. Le bloc renvoie un `eState` et un `eError`, compte l'échec, et le programme continue de scruter.
-* Elle ne fragmente pas. Un message fait au plus 1472 octets. Une liste de champs qui ne tient pas met le bloc en `ConfigError` et n'envoie rien.
+* Un appel coûte la construction d'un message, payée uniquement sur les cycles qui envoient. Sur une tâche de 20 ms avec deux éditeurs et les horodatages activés, il ajoute environ 9,6 us par cycle en moyenne. Les cycles qui envoient ajoutent de 10 à 100 us, et le cycle le plus long de l'essai a été de 81 us. Un hôte chargé a déjà étiré un seul envoi jusqu'à des millisecondes. La [page des temps](/fr/transmitter/timing/) donne les chiffres mesurés et leurs limites.
+* Une erreur de socket, une adresse erronée ou une liste de champs trop grande ne fait jamais tomber l'application. Le bloc rapporte un `eState` et un `eError`, compte l'échec, et le programme continue son cycle.
+* Chaque message tient dans un paquet, au maximum 1472 octets, donc rien n'est fragmenté. Une liste de champs qui ne tient pas met le bloc en `ConfigError` et n'envoie rien.
 
-## Testée avec
+## Preuve : elle a tourné sur CODESYS Control pour Linux et sur matériel réel
 
-Le runtime CODESYS Control for Linux SL 4.22.0.0, et sur machine physique sans système d'exploitation (2026-11-17). Voir la [page de timing](/fr/transmitter/timing/) et la [page de preuves](/fr/transmitter/proof/) pour ce qui a été exécuté et relu.
+Elle a tourné sur CODESYS Control for Linux SL 4.22.0.0 et sur matériel réel (2026-11-17). La [page des temps](/fr/transmitter/timing/) et la [page de preuves](/fr/transmitter/proof/) montrent ce qui a été exécuté et ce qui a été relu.
 
 Vous l'utilisez dans une usine ? [Utiliser HotLoop en entreprise](/fr/business/) couvre les licences et la façon de nous joindre.
 

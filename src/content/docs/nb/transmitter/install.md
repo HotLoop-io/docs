@@ -1,31 +1,31 @@
 ---
 title: "Slik installerer du HotLoop Transmitter"
-description: "Installer biblioteket i CODESYS-bibliotekarkivet, legg det til i et prosjekt, og se hva du gjør når blokken rapporterer en feil."
+description: "Installer biblioteket i CODESYS-biblioteksdepotet, legg det til i prosjektet og løs enhver blokkfeil med tabellen."
 ---
 
-Du trenger et CODESYS-utviklingssystem, 3.5 SP22 eller nyere, og en kjøretid der målet har komponentene SysSocket og SysTimeRtc, som CODESYS Control-kjøretidene for Linux SL har (den andre er ny i 1.1.0, for tidsstempelet).
+Du trenger CODESYS 3.5 SP22 eller nyere og en runtime der målet har komponentene SysSocket og SysTimeRtc. CODESYS Control-runtimene for Linux SL har begge. SysTimeRtc er nytt i 1.1.0 og gir tidsstempelet.
 
-## Fra CODESYS Installer
+## Installer alt i ett steg med CODESYS Installer
 
-Siden 1.1.0 har utgivelsen også `HotLoopTransmitter-1.3.0.package`, på https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installer den med CODESYS Installer (i IDE-en: Tools, CODESYS Installer), eller uten vindu med kommandolinjen, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Installer legger biblioteket i bibliotekarkivet til den profilen, under firmaet HotLoop, og du går videre til trinn 3 nedenfor. Pakken er samme bibliotek som `.library`-filen, i en ZIP som Installer leser, så de to veiene gir samme bibliotek.
+Siden 1.1.0 følger også `HotLoopTransmitter-1.3.0.package` med utgivelsen, og du finner den på https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installer den med CODESYS Installer i IDE-en: Tools, CODESYS Installer, eller hopp over vinduet og bruk kommandolinjen, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Installeren legger biblioteket i depotet til den profilen, under selskapet HotLoop, så du går videre til trinn 3. Begge veier gir samme bibliotek, fordi pakken er `.library`-filen i en ZIP som Installeren leser.
 
-## Fra bibliotekfilen
+## Installer fra biblioteksfilen, trinn for trinn
 
 1. Last ned `HotLoopTransmitter-1.3.0.library` fra https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.library, og kontroller den mot `SHA256SUMS` i samme mappe (`sha256sum -c SHA256SUMS`).
-2. I CODESYS IDE: Tools, Library Repository, Install, velg filen. Den ligger nå i arkivet under firmaet HotLoop.
+2. I CODESYS-IDE-en: Tools, Library Repository, Install, velg filen, så havner den i depotet under selskapet HotLoop.
 3. Åpne Library Manager for applikasjonen i prosjektet ditt, Add Library, og velg HotLoop Transmitter. SysSocket, SysTimeRtc og grensesnittbibliotekene deres følger med som avhengigheter og trenger ingenting fra deg.
 4. Deklarer en `HLTX.FB_HLTX_Publisher`, legg til feltene dine, og kall den hver syklus (README har eksempelet).
-5. Last ned til kontrolleren. Målet må kunne nås fra kontrollerens nettverk; for multicast må bryterne i nettverket føre gruppen videre.
+5. Last ned til kontrolleren, hvis nettverk må nå målet; for multicast må nettverkets svitsjer føre gruppen videre.
 
-Filen `.compiled-library` er det samme biblioteket uten kildekoden. Installer den hvis du vil at Structured Text skal være skjult i Library Manager. Den ligger i samme mappe, som `HotLoopTransmitter-1.3.0.compiled-library`.
+Filen `.compiled-library` er det samme biblioteket uten kildekoden, i samme mappe som `HotLoopTransmitter-1.3.0.compiled-library`. Installer den for å holde Structured Text skjult.
 
-For å kontrollere hva som kommer frem, fungerer hvilken som helst UDP-lytter på målporten. Et lite Go-program som lytter på en port eller blir med i en multicast-gruppe og skriver ut hver datagram som en JSON-linje med hex fungerer godt.
+Enhver UDP-lytter på målporten viser hva som kommer inn. Et lite Go-program fungerer fint, fordi det lytter på en port eller blir med i en multicast-gruppe. Det skriver ut hver datagram som én JSON-linje med hex.
 
-## HotLoop Alarms
+## Legg til HotLoop Alarms for PLS-ens egne alarmer
 
-Fra 1.2.0 har utgivelsen også `HotLoopAlarms-1.0.0.0.library` og `HotLoopAlarms-1.0.0.0.compiled-library`, biblioteket for PLS-ens egne alarmer, i samme mappe. Installer en av dem på samme måte som Transmitter-biblioteket og legg den til i applikasjonens Library Manager. Prosjektet trenger en Alarm Configuration, og HotLoop 4.23.6 og nyere leser blokken.
+Siden 1.2.0 ligger også `HotLoopAlarms-1.0.0.0.library` og `HotLoopAlarms-1.0.0.0.compiled-library` i samme mappe, biblioteket for en PLS-s egne alarmer. Installer en av dem på samme måte som Transmitter-biblioteket og legg den til i applikasjonens Library Manager. Prosjektet trenger en Alarm Configuration, og HotLoop 4.23.6 og nyere leser blokken.
 
-## Hvis blokken rapporterer en feil
+## Løs en blokkfeil med tabellen
 
 | `eError` | Betydning | Gjør |
 |---|---|---|

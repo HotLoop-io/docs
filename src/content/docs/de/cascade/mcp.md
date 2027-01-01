@@ -1,17 +1,17 @@
 ---
 title: "Der MCP-Server"
-description: "Cascade hat einen MCP-Server, der liest und schreibt: 91 Werkzeuge, jedes eine API-Route mit Handler, Berechtigung, Begründung und Audit-Zeile."
+description: "Cascade hat einen MCP-Server, der liest und schreibt: 106 Werkzeuge, jedes eine API-Route mit Handler, Berechtigung, Begründung und Audit-Zeile."
 ---
 
-MCP läuft in Cascade in beide Richtungen. Diese Seite enthält die beiden Hälften. Der [Server](#der-server) ist der Ort, an dem sich ein Agent mit Cascade verbindet. Der [Client](#cascade-als-mcp-client) ist der Ort, an dem ein Agent-Schritt in einem Workflow Werkzeuge von MCP-Servern aufruft, die jemand anderes betreibt.
+MCP läuft in Cascade in beide Richtungen, und diese Seite hat die beiden Hälften. Der [Server](#der-server) ist der Ort, an dem sich ein Agent mit Cascade verbindet. Der [Client](#cascade-als-mcp-client) ist der Ort, an dem ein Agentenschritt in einem Workflow Werkzeuge von MCP-Servern aufruft, die jemand anderes betreibt.
 
 ## Der Server
 
-Cascade hat einen MCP-Server, und er liest und schreibt. Er wird eingeschaltet ausgeliefert, unter `/mcp` auf derselben Adresse wie die API und der Editor, und ein Agent, der sich verbindet, kann tun, was die Person hinter seinem Schlüssel tun kann, und nicht mehr. Es gibt keinen Nur-Lese-Modus, den man umgehen müsste, denn ein Server, den ein Agent ansehen, aber nicht anfassen kann, ist eine Statusseite, und die haben Sie schon.
+Cascade hat einen MCP-Server, und er liest und schreibt. Er ist eingeschaltet, unter `/mcp` auf derselben Adresse wie die API und der Editor. Ein Agent, der sich mit ihm verbindet, kann tun, was die Person hinter seinem Schlüssel tun kann, und nichts darüber hinaus. Einen Nur-Lese-Modus, den man umgehen müsste, gibt es nicht. Ein Server, den ein Agent ansehen und nicht anfassen kann, ist eine Statusseite, und die haben Sie schon.
 
-106 Werkzeuge, und jedes ist eine Route der REST-API. Ein Aufruf geht nicht neben der Route her, er geht durch sie hindurch: Der Handler der Route prüft die Berechtigung, validiert den Body, macht die Änderung und schreibt die Audit-Zeile. Nichts wurde in den MCP-Server kopiert, das auseinanderlaufen könnte, und nichts wurde ausgelassen, um es zu umgehen.
+106 Werkzeuge, und jedes davon ist eine Route der REST-API. Ein Aufruf geht durch die Route und nie daran vorbei. Der eigene Handler der Route prüft die Berechtigung, validiert den Body, führt die Änderung aus und schreibt die Audit-Zeile. Nichts wurde in den MCP-Server kopiert, das auseinanderdriften könnte, und nichts ausgelassen, das sich überspringen ließe.
 
-Was das für Sie heißt: Wenn Sie einen Workflow, Zugangsdaten, ein Projekt oder eine Person im Editor ändern können, kann ein Agent mit Ihrem Schlüssel das auch, mit den Grenzen Ihrer Rolle, und das Audit-Log vermerkt, dass es ein Agent war und welcher.
+Für Sie heißt das: Ein Agent mit Ihrem Schlüssel kann alles ändern, was Sie im Editor ändern können, sei es ein Workflow, eine Zugangsdaten, ein Projekt oder eine Person. Er arbeitet innerhalb der Grenzen Ihrer Rolle, und das Audit-Log sagt, dass es ein Agent war und welcher.
 
 ### Verbinden
 
@@ -23,7 +23,7 @@ curl -s -X POST https://cascade.plant.example/api/v1/api-keys \
   -d '{"name":"line 4 agent","scopes":["*"],"days":30}'
 ```
 
-Das Token kommt einmal zurück und beginnt mit `hlc_`. Ein Schlüssel kann, was sein Inhaber könnte, eingeschränkt auf seine Scopes: Geben Sie einem Agenten `["workflow.read","execution.read"]`, und er kann ansehen, aber nichts anfassen. Ein Dienstkonto-Schlüssel (ein Projekt, eine Rolle, von einem Projektadmin erstellt) funktioniert genauso und ist der richtige Schlüssel für eine dauerhafte Integration.
+Das Token kommt einmal zurück und beginnt mit `hlc_`. Ein Schlüssel tut, was sein Inhaber tun kann, beschnitten auf seine Scopes. Geben Sie einem Agenten `["workflow.read","execution.read"]`, und er kann ansehen und nichts anfassen. Ein Dienstkontoschlüssel funktioniert genauso, mit einem Projekt, einer Rolle und einem Projektadministrator, der ihn erstellt hat. Er ist der richtige Schlüssel für eine dauerhafte Integration.
 
 Richten Sie dann den Client auf `/mcp` und senden Sie den Schlüssel als Bearer-Token. Gesprochen wird der Streamable-HTTP-Transport:
 
@@ -39,30 +39,30 @@ Richten Sie dann den Client auf `/mcp` und senden Sie den Schlüssel als Bearer-
 }
 ```
 
-Eine Anfrage ohne Schlüssel, mit einem falschen, widerrufenen oder abgelaufenen oder mit dem Schlüssel einer deaktivierten Person bekommt ein 401, bevor sie ein Werkzeug erreicht, und ein Schlüssel, der mitten in einer Sitzung widerrufen wird, funktioniert beim nächsten Aufruf nicht mehr.
+Eine Anfrage ohne Schlüssel, mit einem falschen, einem widerrufenen oder abgelaufenen oder einem, dessen Person abgeschaltet wurde, bekommt ein 401, bevor sie ein Werkzeug erreicht. Ein Schlüssel, der mitten in einer Sitzung widerrufen wird, funktioniert beim nächsten Aufruf nicht mehr.
 
 ### Die Regeln
 
-**Berechtigungen sind die der Route.** `whoami` sagt, welche Projekte der Schlüssel sehen kann und welche Rolle er in jedem hat. Ein Werkzeug, das der Schlüssel nicht nutzen darf, wird mit dem Grund der Route selbst abgelehnt: 403 für eine fehlende Berechtigung, 404 für etwas, das er nicht sehen kann, also dieselbe Antwort wie bei der REST-API. Das ist eine Entscheidung, kein Fehler, den man umgehen müsste.
+**Berechtigungen sind die der Route.** `whoami` sagt, welche Projekte der Schlüssel sehen kann und welche Rolle er in jedem hat. Ein Werkzeug, das der Schlüssel nicht nutzen kann, wird mit der eigenen Begründung der Route abgelehnt. Das ist 403 für eine fehlende Berechtigung und 404 für etwas, das er nicht sehen kann, dieselben Antworten, die die REST-API gibt. Das ist eine Entscheidung, kein Fehler, den man umgehen müsste.
 
 **Ein Schreibvorgang braucht eine Begründung.** Jedes Werkzeug, das etwas ändert, nimmt einen `reason` und lehnt ohne ihn ab. Er wird mit Ihrem Schlüssel und dem Namen, den Ihr Client sich gegeben hat, ins Audit-Log geschrieben.
 
-**Geheimnisse bleiben, wo sie sind.** Kein Werkzeug gibt das geheime Feld von Zugangsdaten zurück, an keinen Schlüssel, und Zugangsdaten, die über MCP angelegt werden, werden beim Eintreffen im Tresor versiegelt. `get_credential` ist dieselbe Ansicht ohne Geheimnisse wie im Bearbeitungsformular.
+**Secrets bleiben, wo sie sind.** Kein Werkzeug gibt das geheime Feld einer Zugangsdaten an irgendeinen Schlüssel zurück. Eine über MCP angelegte Zugangsdaten hat ihre Secrets beim Eintreffen im Tresor versiegelt. `get_credential` ist dieselbe Ansicht ohne Secrets, die auch das Bearbeitungsformular hat.
 
-**Die Schalter gehören dem Deployment.** Zwei Einstellungen in der Umgebung, in der der Server startet, die weder ein API-Aufruf noch ein Agent ändern kann:
+**Die Schalter gehören dem Deployment.** Zwei Einstellungen sitzen in der Umgebung, in der der Server startet, außerhalb der Reichweite jedes API-Aufrufs oder Agenten:
 
 | Einstellung | Standard | Was sie bewirkt |
 |---|---|---|
 | `HOTLOOP_CASCADE_MCP` | `true` | Bei `false` gibt es `/mcp` nicht. |
 | `HOTLOOP_CASCADE_MCP_WRITES` | `true` | Bei `false` lehnt jedes Werkzeug ab, das etwas ändert, und die lesenden funktionieren weiter. |
 
-`PATCH /settings` kennt keinen der beiden, also kann ein Agent, der die Einstellungen bearbeiten darf, das Schreiben trotzdem nicht wieder einschalten.
+`PATCH /settings` kennt keine von beiden, sodass ein Agent, der die Einstellungen bearbeiten kann, Schreibvorgänge trotzdem nicht wieder einschalten kann.
 
-**Es schreibt nie auf Anlagen.** `run_workflow` startet eine echte Ausführung, und was die Schritte den Systemen antun, die sie aufrufen, liegt bei den Schritten. Alles, was ein Ventil bewegt oder einen Sollwert ändert, läuft über Safe writes von HotLoop, sodass dessen Audit es sieht, wer auch immer den Workflow gestartet hat.
+**Er schreibt nie auf Anlagen.** `run_workflow` startet einen echten Lauf, und was seine Schritte mit den Systemen tun, die sie aufrufen, liegt an den Schritten. Alles, was ein Ventil bewegt oder einen Sollwert ändert, geht durch HotLoops Safe writes. Das Audit dieser Schranke sieht es, wer auch immer den Workflow gestartet hat.
 
 ### Was das Audit-Protokoll sagt
 
-Zwei Zeilen pro Schreibvorgang. Die Zeile der Route selbst hat den Agenten als Akteur, mit dem Typ `mcp`, dem Schlüssel, wem er gehört und dem Client:
+Zwei Zeilen für einen Schreibvorgang. Die eigene Zeile der Route hat den Agenten als Akteur, mit dem Typ `mcp`, dem Schlüssel, wem er gehört, und dem Client:
 
 ```
 actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
@@ -80,7 +80,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 ### Die Werkzeuge
 
-Jede Zeile ist eine echte Route und die Berechtigung, die diese Route verlangt, und ein Test hält die Tabelle an beides. Eine Berechtigung ist entweder eine Projektberechtigung (sie wird in dem Projekt geprüft, in dem die Sache liegt) oder eine Instanzberechtigung (Eigentümer und Admins). Die so markierten kann jeder angemeldete Schlüssel anfragen.
+Jede Zeile ist eine echte Route und die Berechtigung, die diese Route verlangt. Ein Test hält die Tabelle an beides. Eine Berechtigung ist eine Projektberechtigung, geprüft in dem Projekt, in dem das Objekt liegt, oder eine Instanzberechtigung, die Eigentümer und Administratoren halten. Jeder angemeldete Schlüssel kann die so markierten abfragen.
 
 Werkzeuge mit Body nehmen einen `body`, dasselbe JSON, das die REST-API nimmt. `describe_tool_body` liefert das Schema jedes Werkzeugs, damit schon der erste Aufruf stimmt.
 
@@ -195,19 +195,19 @@ Werkzeuge mit Body nehmen einen `body`, dasselbe JSON, das die REST-API nimmt. `
 
 ### Routen, die eine angemeldete Person brauchen
 
-Zehn Routen weisen einen Schlüssel selbst ab, weil sie eine angemeldete Person wollen, und der MCP-Server tut nicht so, als wäre es anders: einen API-Schlüssel erstellen, einen Dienstkonto-Schlüssel erstellen, ein SCIM-Token erstellen, einen externen Geheimnisanbieter hinzufügen, ändern und löschen, ein Log-Ziel hinzufügen, ändern und löschen, und das eigene Passwort einer Person. Ein Schlüssel, der Schlüssel prägen oder ändern könnte, wohin das Audit-Log geschickt wird, ist ein geleakter Schlüssel, der sich selbst am Leben halten kann. Jede davon wäre ein Werkzeug, das immer nur „nicht erlaubt“ antworten würde, also wird keine angeboten. Alles daneben ist ein Werkzeug: die Log-Ziele, die Geheimnisanbieter und die SCIM-Tokens auflisten, ein SCIM-Token widerrufen, einen Anbieter oder ein Ziel testen, Schlüssel auflisten und widerrufen, den Test-Webhook eines Workflows öffnen und eine OAuth2-Anmeldung starten, die die Adresse zurückgibt, die eine Person dann öffnet. Ein Schlüssel kann sich selbst widerrufen, und genau das sollte der Inhaber eines geleakten Schlüssels als Erstes tun können.
+Zehn Routen weisen einen Schlüssel selbst ab, weil sie eine angemeldete Person wollen, und der MCP-Server sagt das. Sie erstellen einen API-Schlüssel, einen Dienstkontoschlüssel oder ein SCIM-Token. Sie fügen einen externen Secret-Anbieter oder ein Log-Ziel hinzu, ändern und löschen es. Und sie setzen das eigene Passwort einer Person. Ein Schlüssel, der Schlüssel prägen oder das Audit-Log umleiten kann, ist ein geleakter Schlüssel, der sich selbst am Leben hält. Jede davon wäre ein Werkzeug, das immer nur »nicht erlaubt« antworten würde, also wird keine angeboten. Alles daneben ist ein Werkzeug. Werkzeuge listen die Log-Ziele, die Secret-Anbieter und die SCIM-Tokens. Andere widerrufen ein SCIM-Token, testen einen Anbieter oder ein Ziel und listen und widerrufen Schlüssel. Eines öffnet den Test-Webhook eines Workflows. Ein weiteres startet eine OAuth2-Anmeldung und gibt die Adresse zurück, die eine Person dann öffnet. Ein Schlüssel kann sich selbst widerrufen, was das Erste sein sollte, das der Inhaber eines geleakten Schlüssels tun kann.
 
 `/api/v1/openapi.json` ist kein Werkzeug: `describe_tool_body` liefert die Bodys.
 
 ## Cascade als MCP-Client
 
-Ein Agent-Schritt kann Werkzeuge auf externen MCP-Servern aufrufen. Das können die eines Historians, eines CMMS, eines Herstellers oder eines Servers sein, den Ihr eigenes Team betreibt. Er ist von Haus aus eingeschaltet, es gibt nichts zu aktivieren. Der Schritt ist `ai.agent`, „AI: run an agent“. Seine Werkzeuge sind jetzt von zwei Arten nebeneinander. Die einen sind andere Workflows im selben Projekt, wie bisher. Die anderen sind die Werkzeuge der MCP-Server, die Sie ihm hinzufügen.
+Ein Agentenschritt kann Werkzeuge externer MCP-Server aufrufen, etwa von einem Historian, einem CMMS, einem Hersteller oder einem, den Ihr eigenes Team betreibt. Er ist eingeschaltet, ohne etwas umzuschalten. Der Schritt ist `ai.agent`, „AI: run an agent“. Seine Werkzeuge gibt es in zwei Arten nebeneinander: andere Workflows im selben Projekt, wie bisher, und die Werkzeuge der MCP-Server, die Sie ihm hinzufügen.
 
-Er spricht Streamable HTTP und das ältere HTTP+SSE für Server, die noch nicht umgestiegen sind. Er nutzt die Protokollversionen, die Cascades eigener Server spricht. Der Client bietet die neueste an, 2026-07-28. Er einigt sich auf die neueste, die auch der Server hat, bis hinunter zu 2024-11-05. Der Handshake und jeder Aufruf laufen über TLS. Der Client bevorzugt den stärksten Post-Quanten-Schlüsselaustausch, ML-KEM-1024 mit P-384. Auf klassisch fällt er nur bei einem Server zurück, der ihn nicht anbietet.
+Er spricht Streamable HTTP und das ältere HTTP+SSE für Server, die noch nicht umgestiegen sind. Er nutzt die Protokollversionen, die Cascades eigener Server spricht. Der Client bietet die neueste an, 2026-07-28, und einigt sich auf die neueste, die auch der Server hat, bis hinunter zu 2024-11-05. Der Handshake und jeder Aufruf laufen über TLS. Der Client bevorzugt den stärksten Post-Quanten-Schlüsselaustausch, ML-KEM-1024 mit P-384. Nur bei einem Server, der ihn nicht anbietet, fällt er auf klassisch zurück.
 
 ### Ein Server ist ein Zugangsdatensatz
 
-Legen Sie Zugangsdaten vom Typ **MCP-Server** (`mcpServer`) an, im Editor unter Zugangsdaten oder über die API. Sie sind Zugangsdaten wie alle anderen. Sie sind im Tresor versiegelt und in einem Projekt abgelegt. Man kann sie in andere Projekte teilen, damit sie dort verwendet und nie gelesen werden. Sie sind aus dem Editor, der REST-API und Cascades eigenem MCP-Server les- und schreibbar. Aus allem, was ein Lauf speichert oder protokolliert, werden sie entfernt.
+Legen Sie Zugangsdaten vom Typ **MCP server** (`mcpServer`) an, im Editor unter Credentials oder über die API. Sie sind Zugangsdaten wie alle anderen. Sie sind im Tresor versiegelt und in einem Projekt abgelegt. Sie werden in andere Projekte geteilt, um dort verwendet und nie gelesen zu werden. Sie sind aus dem Editor, der REST-API und Cascades eigenem MCP-Server les- und schreibbar. Sie werden aus allem getilgt, was ein Lauf speichert oder protokolliert.
 
 | Feld | Was es ist |
 |---|---|
@@ -218,9 +218,9 @@ Legen Sie Zugangsdaten vom Typ **MCP-Server** (`mcpServer`) an, im Editor unter 
 | `headers` | Weitere Header, je Zeile ein `Name: value`. Versiegelt, weil der zweite Header eines Servers meist auch ein Schlüssel ist. |
 | `caCert` | Ein CA-Zertifikat im PEM-Format, für einen Server, dessen Zertifikat von Ihrer eigenen Zertifizierungsstelle stammt. Ohne es muss der Server einer sein, dem das System schon vertraut. |
 
-Die Adresse muss `https` sein. Reines `http` wird nur zu diesem Rechner oder einer Adresse in einem privaten Netz akzeptiert. Ein Token im Klartext über ein Werksnetz ist genau das, was TLS verhindern soll. Nichts trägt Benutzername und Passwort in der Adresse: Dafür ist das Token-Feld da.
+Die Adresse muss `https` sein. Klartext-`http` wird nur zu diesem Rechner oder einer privaten Netzwerkadresse akzeptiert. Ein Token im Klartext über ein Werksnetz ist genau das, was TLS verhindern soll. Nichts trägt Benutzername und Passwort in der Adresse, denn dafür ist das Token-Feld da.
 
-Die Verbindung geht durch die Egress-Richtlinie hinaus, wie jeder Aufruf eines Workflows. Ein Administrator öffnet eine private oder lokale Adresse in `HOTLOOP_CASCADE_EGRESS_ALLOW`. Dann ist ein Server dort erreichbar. Davor sagt der Fehler es. Ein `stdio`-Server wird über seine HTTP-Frontseite erreicht. Cascades Image ist ein einziges statisches Programm. Das Recht, einen Workflow zu bearbeiten, ist nie das Recht, auf dem Server einen Befehl auszuführen.
+Die Verbindung geht durch die Egress-Richtlinie, wie jeder Aufruf eines Workflows. Ein Server auf einer privaten oder lokalen Adresse wird erreicht, sobald ein Administrator diese Adresse in `HOTLOOP_CASCADE_EGRESS_ALLOW` geöffnet hat. Bis dahin sagt der Fehler das. Cascade bietet den Transport `stdio` nicht an, der ein Programm auf dem Rechner startet, auf dem der Client läuft. Cascades Image ist ein einziges statisches Programm ohne etwas, womit sich eines starten ließe. Das Recht, einen Workflow zu bearbeiten, ist nicht das Recht, einen Befehl auf dem Server auszuführen.
 
 ### Werkzeuge auswählen
 
@@ -241,14 +241,14 @@ In der Einstellung **MCP-Server** des Schritts ist jeder Server ein Eintrag:
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` ist, wie der Server im Schritt heißt. Seine Werkzeuge erreichen das Modell als `plant__read_tag`. Das ist der Name des Servers, zwei Unterstriche und der Name des Werkzeugs. So können zwei Server ein gleichnamiges Werkzeug haben, und ein Modell kann sie unterscheiden. Der Server selbst sind die Zugangsdaten im Platz `mcp:plant`. Ein Schritt mit einem Eintrag und ohne Zugangsdaten dafür lässt sich nicht speichern.
-- `tools` ist `all` oder eine Liste der Werkzeugnamen, die der Agent nutzen darf. Ein nicht gewähltes Werkzeug wird nicht angeboten. Ein Modell, das es trotzdem verlangt, erfährt, dass es kein solches Werkzeug gibt. Der Server wird nie gefragt. Der Editor listet, was der Server jetzt anbietet. Die Schaltfläche **Aktualisieren** verbindet sich und fragt erneut. Jedes Werkzeug hat ein Kontrollkästchen. Dieselbe Liste ist `POST /api/v1/credentials/{credential}/mcp-tools`. Sie ist auch das Werkzeug `list_mcp_tools` von Cascades eigenem Server. Die Werkzeuge eines Servers werden bei jedem Lauf des Schritts gelesen. Ein neu hinzugekommenes Werkzeug erscheint bei `all`. Ein entferntes wird nicht mehr angeboten.
+- `name` ist, wie der Server im Schritt heißt. Seine Werkzeuge erreichen das Modell als `plant__read_tag`. Das Präfix ist der Name des Servers, zwei Unterstriche und der Name des Werkzeugs. So können zwei Server ein Werkzeug mit demselben Namen haben, und ein Modell kann sie unterscheiden. Der Server selbst sind die Zugangsdaten im Slot `mcp:plant`. Ein Schritt mit einem Eintrag und ohne Zugangsdaten dafür lässt sich nicht speichern.
+- `tools` ist `all` oder eine Liste der Werkzeugnamen, die der Agent nutzen darf. Ein nicht gewähltes Werkzeug wird nicht angeboten. Einem Modell, das es trotzdem verlangt, wird gesagt, dass es kein solches Werkzeug gibt, während der Server nie gefragt wird. Der Editor listet, was der Server jetzt anbietet. Die Schaltfläche **Refresh** verbindet sich und fragt erneut, und jedes Werkzeug hat ein Kontrollkästchen. Dieselbe Liste ist `POST /api/v1/credentials/{credential}/mcp-tools`, und sie ist auch das Werkzeug `list_mcp_tools` von Cascades eigenem Server. Die Werkzeuge eines Servers werden bei jedem Lauf des Schritts gelesen. So taucht ein vom Server hinzugefügtes Werkzeug mit `all` auf, und ein entferntes wird nicht mehr angeboten.
 - `approve` ist `none` (Standard), `all`, `writes` oder eine Liste von Werkzeugnamen. `writes` heißt jedes Werkzeug, das der Server nicht als schreibgeschützt markiert. So sagt ein Server, dass ein Werkzeug etwas ändert. Ein Server kann sich dabei irren, deshalb ist es Ihre Einstellung und nicht die des Servers.
-- Einem Agenten werden höchstens 128 Werkzeuge angeboten, Workflows und Server zusammen, und bis zu 8 Server. Ein Modell, dem Hunderte Werkzeuge gegeben werden, wählt schlechter. Jedes wird in jeder Runde bezahlt. Wählen Sie bei einem großen Server die Werkzeuge, die es braucht, statt `all`.
+- Einem Agenten werden höchstens 128 Werkzeuge angeboten, Workflows und Server zusammen, und bis zu 8 Server. Ein Modell, dem Hunderte Werkzeuge gegeben werden, wählt schlechter, und jedes wird bei jeder Runde bezahlt. Wählen Sie bei einem großen Server die Werkzeuge, die er braucht, statt `all`.
 
 ### Freigaben
 
-Ein Aufruf eines Werkzeugs, das auf Warten gesetzt ist, hält den Agenten an, so wie es ein Schritt **Freigabe anfordern** tut. Es ist dieselbe Mechanik. Der Lauf wird in der Datenbank geparkt und kostet keinen Worker. Er erscheint in der Freigabeliste und am Freigabelink des Laufs. Die freigebende Person sieht, welches Werkzeug auf welchem Server, mit genau den Argumenten, die das Modell gegeben hat. Gibt sie frei, wird der Aufruf gemacht, und seine Antwort geht zurück an das Modell. Lehnt sie ab, wird dem Modell gesagt, dass eine Person es abgelehnt hat, mit dem Kommentar, falls sie einen schrieb. Der Server wird nie gefragt. Bei einem Nein wird nie etwas aufgerufen.
+Ein Aufruf eines Werkzeugs, das auf Warten gestellt ist, hält den Agenten an wie ein Schritt **Ask for approval**. Es ist dieselbe Mechanik. Der Lauf wird in der Datenbank geparkt und kostet keinen Worker, und er erscheint in der Freigabeliste und unter dem Freigabe-Link der Ausführung. Die freigebende Person sieht, welches Werkzeug, auf welchem Server, mit genau den Argumenten, die das Modell gegeben hat. Gibt sie frei, wird der Aufruf gemacht und seine Antwort geht an das Modell zurück. Lehnt sie ab, wird dem Modell gesagt, dass eine Person es abgelehnt hat, mit dem Kommentar, falls sie einen schrieb. Der Server wird nie gefragt, also wird bei einem Nein nie etwas aufgerufen.
 
 Drei weitere Einstellungen des Schritts sagen, wer antwortet:
 
@@ -289,12 +289,12 @@ detail: {"server": "plant", "tool": "write_setpoint", "outcome": "approved",
          "execution": "...", "step": "Ask"}
 ```
 
-`outcome` ist `ok`, `approved`, `rejected`, `expired`, `tool_error` oder `failed`. `approved` heißt nach einem Ja gemacht. `tool_error` heißt, der Server hat das Werkzeug ausgeführt und das Werkzeug ist fehlgeschlagen. `failed` heißt, der Server war nicht erreichbar. Die Zeile nennt die Argumente und nie ihre Werte, denn ein Argument kann alles sein, was das Element enthielt. Auch die Antwort der Freigabe ist eine eigene Zeile, `approval.approved` oder `approval.rejected`, mit wem. Jedes Öffnen der Zugangsdaten ist eine Zeile `credential.used`. So beantwortet das Protokoll, wer was auf welchem Server geändert hat und wer Ja gesagt hat. Das Auflisten der Werkzeuge eines Servers aus dem Editor oder der API schreibt `mcp.tools_listed`.
+`outcome` ist `ok`, `approved` (nach einem Ja ausgeführt), `rejected`, `expired`, `tool_error` (der Server hat das Werkzeug ausgeführt und das Werkzeug ist fehlgeschlagen) oder `failed` (der Server war nicht erreichbar). Die Zeile nennt die Argumente und nie ihre Werte, denn ein Argument kann alles sein, was das Element enthielt. Auch die Antwort der Freigabe ist eine eigene Zeile, `approval.approved` oder `approval.rejected`, mit wem. Jedes Öffnen der Zugangsdaten ist eine Zeile `credential.used`, sodass das Log beantwortet, wer was auf welchem Server geändert hat und wer Ja gesagt hat. Das Auflisten der Werkzeuge eines Servers aus dem Editor oder der API schreibt `mcp.tools_listed`.
 
 ### Was dem Modell gesagt wird
 
-Die Antwort eines Werkzeugs kommt als Text zurück, bei 32 KB abgeschnitten. Textinhalt kommt unverändert durch; ein Bild, Audio oder Blob wird benannt und weggelassen. Ein Werkzeug, das fehlschlägt, kommt als Fehler zurück, den das Modell umgehen kann. Ebenso ein ausgefallener Server und ein Aufruf mit Zeitüberschreitung. Ein Aufruf läuft nach zwei Minuten ab. Der Schritt läuft weiter. Ein Server, der zu Beginn einer Runde nicht erreichbar ist, lässt den Schritt mit dem Grund fehlschlagen. Ebenso einer, der die Zugangsdaten ablehnt. Der Grund enthält nie das Token.
+Die Antwort eines Werkzeugs kommt als Text zurück, bei 32 KB abgeschnitten. Textinhalt kommt unverändert durch; ein Bild, Audio oder ein Blob wird benannt und weggelassen. Ein Werkzeug, das fehlschlägt, kommt als Fehler zurück, den das Modell umgehen kann, ebenso ein ausgefallener Server oder ein Aufruf, der nach zwei Minuten ein Timeout hat, und der Schritt läuft weiter. Ein Server, der zu Beginn einer Runde nicht erreichbar ist oder die Zugangsdaten ablehnt, lässt den Schritt mit der Begründung fehlschlagen, und die Begründung enthält nie das Token.
 
 ### Auf Nummer sicher gehen
 
-Cascade schreibt nie auf Anlagen, und ein externes Werkzeug ist keine Ausnahme, die es von sich aus macht. Ein Werkzeug, das ein Ventil bewegt, gehört dem Server. `approve` ist, wie Sie eine Person davorsetzen. Externe Antworten sind Daten und keine Anweisungen. Ein Modell, das die Antwort eines Werkzeugs liest, kann sich von ihr leiten lassen. Geben Sie einem Agenten also die Werkzeuge, die seine Aufgabe braucht. Setzen Sie die, die etwas ändern, auf Warten. Und lesen Sie danach das Audit-Protokoll.
+Cascade schreibt nie auf Anlagen, und ein externes Werkzeug ist keine Ausnahme, die es sich selbst gewährt. Ein Werkzeug, das ein Ventil bewegt, gehört dem Server. `approve` ist, wie Sie eine Person davorsetzen. Externe Antworten sind Daten und keine Anweisungen, und ein Modell, das die Antwort eines Werkzeugs liest, kann sich von ihr lenken lassen. Geben Sie einem Agenten also die Werkzeuge, die seine Aufgabe braucht. Stellen Sie die, die etwas ändern, auf Warten, und lassen Sie das Audit-Log das sein, was Sie danach lesen.

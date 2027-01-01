@@ -37,7 +37,7 @@ La versione attuale è `2.23.2`. L'immagine è `ghcr.io/hotloop-io/hotloop-flow:
 
 ## I numeri
 
-Solo numeri assoluti, così da poterli verificare sul proprio hardware. Tre esecuzioni ciascuno, e viene riportato l'intervallo.
+Ogni numero qui sotto è una misura assoluta che puoi ripetere sul tuo hardware. Tre esecuzioni per ciascuno, e viene stampato l'intervallo.
 
 | Misura | Risultato |
 |---|---|
@@ -50,11 +50,11 @@ Solo numeri assoluti, così da poterli verificare sul proprio hardware. Tre esec
 | Latenza HTTP p50 / p99 | **0.39 a 0.41 ms / 1.78 a 4.03 ms** |
 | Motore, catena di cinque nodi, senza I/O | **2.20 a 3.11 µs a messaggio**, 3.9 KB allocati |
 
-Conviene chiarire che cosa questi numeri non sono. Il numero HTTP attraversa apposta tutto lo stack HTTP, perché è ciò che vede un client del flusso. E sotto saturazione ogni runtime accoda e l'accodamento domina la coda della distribuzione, ed è per questo che p99 oscilla più di p50 da una esecuzione all'altra.
+La riga HTTP attraversa l'intero stack HTTP, perché è ciò che vede un client del tuo flusso. In saturazione ogni runtime accoda le richieste e la coda determina la coda della distribuzione, quindi p99 si sposta più di p50 da un'esecuzione all'altra.
 
 ### Risultati su una scheda ARM64 a basso costo
 
-Lo stesso flusso e gli stessi comandi, il 2026-10-22, su una scheda ARM economica (8 GB, quattro core Cortex-A76) con il clock limitato a 2.0 GHz, con l'immagine arm64 pubblicata `2.2.0` come pod e nient'altro sul nodo oltre ai DaemonSet del cluster. Tre esecuzioni, viene riportato l'intervallo.
+Lo stesso flusso e gli stessi comandi sono stati eseguiti il 2026-10-22 su una scheda ARM economica (8 GB, quattro core Cortex-A76) con il clock limitato a 2.0 GHz. Ha eseguito l'immagine arm64 pubblicata `2.2.0` come pod, da sola sul nodo a parte i servizi del cluster. Ogni risultato è di tre esecuzioni, con l'intervallo stampato.
 
 | Misura | Risultato |
 |---|---|
@@ -66,7 +66,7 @@ Lo stesso flusso e gli stessi comandi, il 2026-10-22, su una scheda ARM economic
 | Motore, catena di cinque nodi, senza I/O | **7.74 a 8.15 µs a messaggio**, 4.0 KB allocati |
 | HTTP, lo stesso comando mantenuto per 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-L'ultima riga è quella onesta per una macchina che resta sotto carico. La scheda ha raggiunto il limite di temperatura morbido in meno di un minuto, ha iniziato a ridurre la frequenza dopo circa due minuti ed è rimasta a 83 a 86 C con il clock a 1.5 a 1.7 GHz per il resto del tempo. La [pagina dei benchmark](/it/flow/benchmarks/#risultati-su-una-scheda-arm64-a-basso-costo) riporta la prova completa sulla scheda.
+Tenuta a pieno carico per 600 secondi, la scheda serviva ancora 11.4k richieste al secondo. Ha raggiunto il limite di temperatura morbido in meno di un minuto e ha ridotto la frequenza dopo circa due minuti. Per il resto del tempo ha lavorato tra 83 e 86 C con il clock tra 1.5 e 1.7 GHz. La [pagina dei benchmark](/it/flow/benchmarks/#risultati-su-una-scheda-arm64-a-basso-costo) riporta per intero la prova sulla scheda.
 
 La [pagina dei benchmark](/it/flow/benchmarks/) ha il metodo e i limiti misurati.
 

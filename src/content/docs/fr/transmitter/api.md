@@ -1,11 +1,11 @@
 ---
-title: "API HotLoop Transmitter"
-description: "Toutes les entrées, sorties et méthodes du bloc fonctionnel éditeur de HotLoop Transmitter."
+title: "API Transmitter : chaque entrée et méthode"
+description: "Consultez chaque entrée, sortie et méthode du bloc fonction éditeur de HotLoop Transmitter et configurez votre publication sans rien deviner."
 ---
 
-Tout se trouve dans l'espace de noms `HLTX`. Le bloc est `HLTX.FB_HLTX_Publisher`.
+Tout se trouve dans l'espace de noms `HLTX`, et le bloc est `HLTX.FB_HLTX_Publisher`.
 
-## Entrées
+## Entrées : configurez l'éditeur
 
 | Entrée | Type | Par défaut | Signification |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Tout se trouve dans l'espace de noms `HLTX`. Le bloc est `HLTX.FB_HLTX_Publisher
 | `bHighResTimestamp` | BOOL | TRUE | horodate avec l’heure en millisecondes de l’horloge quand le runtime l’a. FALSE horodate en secondes entières, comme la 1.1.0 |
 | `tRetry` | TIME | T#2S | délai avant de rouvrir le socket après dix envois consécutifs en échec |
 
-## Sorties
+## Sorties : lisez l'état et les compteurs du bloc
 
 | Sortie | Type | Signification |
 |---|---|---|
@@ -46,7 +46,7 @@ Tout se trouve dans l'espace de noms `HLTX`. Le bloc est `HLTX.FB_HLTX_Publisher
 | `udiLastCallUs`, `udiMaxCallUs` | UDINT | microsecondes passées dans le dernier appel du bloc, et la plus longue depuis l'activation ou `Clear()` |
 | `udiMaxEncodeUs`, `udiMaxSendUs` | UDINT | le plus long temps passé à construire un message, et dans l'appel d'envoi lui-même, depuis l'activation ou `Clear()` |
 
-## Méthodes
+## Méthodes : ajoutez les champs à publier
 
 Ajoutez les champs une fois, avant le premier appel, dans l'ordre où un récepteur doit les lire. Chaque méthode renvoie TRUE quand le champ a été accepté. Jusqu'à 128 champs.
 
@@ -63,18 +63,18 @@ Ajoutez les champs une fois, avant le premier appel, dans l'ordre où un récept
 
 Le bloc conserve les adresses que vous lui donnez, donc après un changement en ligne qui déplace des variables, appelez `Clear()` et ajoutez de nouveau les champs. WORD, DWORD et LWORD entrent comme UINT, UDINT et ULINT par la méthode de même taille.
 
-## L'appeler
+## Appelez-le une fois par cycle depuis une seule tâche
 
 Appelez l'instance une fois par cycle depuis une seule tâche. N'appelez pas une instance depuis deux tâches. Plusieurs éditeurs dans un même programme ne posent pas de problème et chacun possède son propre socket ; donnez à chacun son propre writer group id et dataset writer id.
 
-## FB_HLTX_TaskInfo : les temps de cycle d'une tâche
+## FB_HLTX_TaskInfo : lisez les temps de scrutation d'une tâche
 
-Un bloc lit les statistiques de tâche du runtime lui-même, les chiffres que montre le moniteur de tâches CODESYS, dans des variables simples. Le temps de cycle d'une tâche arrive ainsi à HotLoop, EmberCORE et tout client OPC UA comme une variable de votre programme. Nommez l'instance `HLTX_Task<nom>` : HotLoop la lit comme n'importe quelle variable, HotLoop for CODESYS garde chaque variable `HLTX_Task` sans changer son profil, et EmberCORE liste la tâche dans les temps de cycle de ce runtime.
+Un bloc lit les statistiques de tâche du runtime lui-même, les chiffres que montre le moniteur de tâches CODESYS, dans des variables simples. Le temps de cycle d'une tâche arrive ainsi à HotLoop, EmberCORE et tout client OPC UA comme une variable de votre programme. Nommez l'instance `HLTX_Task<name>` : HotLoop la lit comme n'importe quelle variable, HotLoop for CODESYS garde chaque variable `HLTX_Task` sans changer son profil, et EmberCORE liste la tâche dans les temps de cycle de ce runtime.
 
 ```iecst
-GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // exportez-la dans la configuration des symboles
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
 
-// à la fin du programme qui s'exécute dans la tâche
+// at the end of the program that runs in the task
 GVL_Scan.HLTX_TaskMain();
 ```
 
@@ -92,6 +92,6 @@ GVL_Scan.HLTX_TaskMain();
 | `bValid` | TRUE dès que le bloc a lu la tâche |
 | `udiResult` | le résultat du runtime lui-même à la dernière lecture, 0 est correct |
 
-### L'appeler
+### Une instance par tâche
 
 Appelez une instance par tâche, une fois par cycle, à la fin d'un programme qui s'exécute dans cette tâche, pour que `udiCycleUs` soit le cycle qui vient de finir. Il lit des compteurs et n'écrit rien dans le runtime. Donnez à chaque tâche sa propre instance : une instance appelée depuis deux tâches rapporte la dernière qui l'a appelée.

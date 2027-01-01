@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Edge finnes fra versjon 4.18.10]
-Hent imaget `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, bygget for amd64, arm64 og arm/v7, eller charten `hotloop-edge` fra `https://hotloop.io/hotloop`. Imaget er omtrent 68 MB på amd64 og 64 MB på arm, og begge lastes ned uten pålogging. Quadlet-enhetene ligger i katalogen `edge/` i [Podman Quadlet](/nb/install/quadlet/), og [installasjonssiden](/nb/edge/install/) viser hver vei. Gatewayen har publisert Sparkplug oppover fra kanten siden 4.5.0. Siden 4.18.10 gjør Edge den samme jobben i sitt eget lille image.
+Hent imaget `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, bygget for amd64, arm64 og arm/v7, eller charten `hotloop-edge` fra `https://hotloop.io/hotloop`. Imaget er omtrent 69 MB på amd64 og 64 MB på arm, og begge lastes ned uten pålogging. Quadlet-enhetene ligger i katalogen `edge/` i [Podman Quadlet](/nb/install/quadlet/), og [installasjonssiden](/nb/edge/install/) viser hver vei. Gatewayen har publisert Sparkplug oppover fra kanten siden 4.5.0. Siden 4.18.10 gjør Edge den samme jobben i sitt eget lille image.
 :::
 
 Et WAN-brudd skal aldri gjøre skjermen ved maskinen din svart, og med Edge gjør det ikke det. Edge er en boks montert ved siden av linjen. Den leser maskinen og kjører reglene dine på stedet, så linjen holder seg synlig. Når lenken kommer tilbake, forteller den resten av anlegget hva den så. Hver skriving går gjennom den samme skriveporten som resten av HotLoop.

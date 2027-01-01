@@ -40,6 +40,7 @@ import { IMAGE_ROOT, imageTarget } from './sync-images.mjs';
 import { render as renderLegal, status as legalStatus } from './sync-legal.mjs';
 import { oxfordHeadings } from './oxford.mjs';
 import { scan } from './forbidden.mjs';
+import { orphanTranslation, deletableGenerated } from './pinned-translations.mjs';
 import { report as translationReport, bump as bumpVersions } from './i18n-source.mjs';
 import { applyLens } from './sales-lens.mjs';
 import { GLOBAL as LENS_GLOBAL, PAGE as LENS_PAGE, PRE as LENS_PRE } from './sales-lens-rules.mjs';
@@ -584,6 +585,8 @@ if (existsSync(PINNED)) {
   const walk = (d) => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
   for (const f of walk(PINNED)) {
     const rel = relative(PINNED, f).split('\\').join('/');
+    // A pinned translation of a page whose English is generated would overwrite the translation under src/content/docs with an older one.
+    if (orphanTranslation(rel, (r) => existsSync(join(PINNED, r)))) { warn(`${rel} is a pinned translation of a page whose English is not pinned, so the sync does not write it; delete it`); continue; }
     let t = readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
     // A pinned page says which release it was last read against. When a newer release
     // is out, somebody reads it again and bumps the line, or the sync stops here.
@@ -628,7 +631,7 @@ out.set('__sync.json', JSON.stringify(sync, null, 2) + '\n');
 const existing = [];
 const walkC = (d) => readdirSync(d).forEach((n) => { const p = join(d, n); statSync(p).isDirectory() ? walkC(p) : existing.push(p); });
 walkC(CONTENT);
-const stale = ONLY ? [] : existing.filter((p) => /\.md$/.test(p) && readFileSync(p, 'utf8').includes(MARK) && !out.has(relative(CONTENT, p).split('\\').join('/')));
+const stale = ONLY ? [] : existing.filter((p) => /\.md$/.test(p) && readFileSync(p, 'utf8').includes(MARK) && !out.has(relative(CONTENT, p).split('\\').join('/')) && deletableGenerated(relative(CONTENT, p).split('\\').join('/')));
 
 // Synced images on disk that no page references any more.
 const staleAssets = [];

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Edge 从 4.18.10 版起提供]
-拉取为 amd64、arm64 和 arm/v7 构建的镜像 `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`，或来自 `https://hotloop.io/hotloop` 的图表 `hotloop-edge`。镜像在 amd64 上约 68 MB，在 arm 上为 64 MB，两者都无需登录即可拉取。Quadlet 单元在 [Podman Quadlet](/zh-hans/install/quadlet/) 的 `edge/` 目录中，[安装页面](/zh-hans/edge/install/)会带你走完每条路径。从 4.5.0 起，Gateway 就能从边缘向上游发布 Sparkplug。从 4.18.10 起，Edge 用自己的小镜像完成同样的工作。
+拉取为 amd64、arm64 和 arm/v7 构建的镜像 `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`，或来自 `https://hotloop.io/hotloop` 的图表 `hotloop-edge`。镜像在 amd64 上约 69 MB，在 arm 上为 64 MB，两者都无需登录即可拉取。Quadlet 单元在 [Podman Quadlet](/zh-hans/install/quadlet/) 的 `edge/` 目录中，[安装页面](/zh-hans/edge/install/)会带你走完每条路径。从 4.5.0 起，Gateway 就能从边缘向上游发布 Sparkplug。从 4.18.10 起，Edge 用自己的小镜像完成同样的工作。
 :::
 
 WAN 故障绝不该让机器旁的屏幕变黑，用了 Edge 就不会。Edge 是装在产线旁的一个盒子。它读取机器并在现场运行你的规则，所以产线始终可见。链路恢复后，它把所见告诉工厂的其余部分。每一次写入都经过与 HotLoop 其余部分相同的写入门。

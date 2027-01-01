@@ -3,7 +3,7 @@ title: "Cấu hình"
 description: "Mọi cài đặt mà Flow đọc, giá trị mặc định, biến môi trường ghi đè và việc một giá trị sai gây ra khi khởi động."
 ---
 
-YAML khai báo với phần ghi đè bằng biến môi trường. Bạn có thể kiểm tra tính hợp lệ, so sánh, tạo nó từ một ConfigMap và suy xét về nó mà không cần chạy, đó là tất cả những gì một tệp cấu hình nên cho phép và không hơn. Mọi trường bên dưới đều là tùy chọn và được hiển thị ở giá trị mặc định.
+YAML khai báo với khả năng ghi đè bằng biến môi trường. Bạn có thể kiểm tra, so sánh, tạo mẫu từ một ConfigMap và suy luận về nó mà không cần chạy. Đó là tất cả những gì một tệp cấu hình nên cho phép bạn làm. Mọi trường bên dưới đều tùy chọn và được hiển thị với giá trị mặc định.
 
 ```yaml
 server:
@@ -119,11 +119,11 @@ trace:                      # where every message went, kept in memory, bounded
     interval: 2s            # the longest a finished hop waits to be sent
 ```
 
-Một lỗi chính tả trong tệp đó là lỗi khi khởi động chứ không phải một cài đặt lặng lẽ không làm gì, vì các trường không xác định bị từ chối. Người vận hành viết sai `credentialSecret` sẽ biết ngay, chứ không phải sáu tháng sau khi nhận ra tệp thông tin xác thực là văn bản thuần.
+Một lỗi gõ sai trong tệp đó sẽ khiến việc khởi động thất bại, vì các trường không xác định bị từ chối và một thiết lập không bao giờ lặng lẽ không làm gì. Người gõ sai `credentialSecret` sẽ phát hiện ngay, chứ không phải sáu tháng sau khi nhận ra tệp thông tin xác thực ở dạng văn bản thuần.
 
 ## Biến môi trường ghi đè
 
-Môi trường được ưu tiên hơn tệp, đây là cách chia duy nhất dùng được trên Kubernetes: một chart Helm đặt các cài đặt thông thường vào ConfigMap và đưa các bí mật vào từ một Secret.
+Biến môi trường được ưu tiên hơn tệp, đây là cách phân chia hiệu quả trên Kubernetes. Một Helm chart đặt các thiết lập thông thường vào ConfigMap và đưa các bí mật vào từ một Secret.
 
 | Biến | Đặt |
 |---|---|
@@ -155,6 +155,6 @@ Môi trường được ưu tiên hơn tệp, đây là cách chia duy nhất d�
 | `HOTLOOP_FLOW_INSECURE` | `true` chạy với xác thực tắt, và không giá trị nào khác làm vậy. Chỉ `1`, `true`, `yes` và `on` được tính, nên `false` hoặc `0` không thể vô tình tắt nó. Dành cho mạng cô lập mà bạn đã quyết định tự chịu trách nhiệm. Nó không miễn trừ bí mật thông tin xác thực. |
 | `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS` | Cho phép thông tin xác thực không mã hóa khi lưu trữ. |
 
-Các biến bật/tắt chỉ chấp nhận `1`, `true`, `yes` và `on`, viết hoa hay thường đều được. Mọi giá trị khác là tắt, nên `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` nghĩa là không, chứ không phải "đã đặt, vậy là có". Một công tắc an toàn bật lên vì ai đó gõ `=false` chính là loại chuyện kết thúc trong một báo cáo sự cố.
+Các biến bật tắt chỉ chấp nhận `1`, `true`, `yes` và `on`, không phân biệt hoa thường. Mọi giá trị khác đều là tắt, nên `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` nghĩa là không, chứ không phải "đã đặt nên là có". Một công tắc an toàn tự bật vì ai đó gõ `=false` là kiểu chuyện sẽ nằm trong báo cáo sự cố.
 
-Mọi thứ không có trong bảng đó chỉ có trong tệp, và đó là cố ý: TTL phiên, số thế hệ bản sao lưu, giới hạn kích thước yêu cầu và thời gian chờ của máy chủ là những quyết định cần được ai đó xem xét trong ConfigMap, chứ không phải gõ vào shell lúc 3 giờ sáng khi một dây chuyền đang dừng.
+Mọi thứ không có trong bảng đó chỉ đặt được trong tệp. TTL phiên, số thế hệ bản sao lưu, giới hạn kích thước yêu cầu và thời gian chờ của máy chủ là những quyết định được xem xét trong ConfigMap, chứ không phải thứ gõ vào shell lúc 3 giờ sáng khi một dây chuyền đang dừng.

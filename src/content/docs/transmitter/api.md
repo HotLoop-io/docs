@@ -1,11 +1,11 @@
 ---
-title: "HotLoop Transmitter API"
-description: "Every input, output and method of the HotLoop Transmitter publisher function block."
+title: "Transmitter API: every input and method"
+description: "Look up every input, output and method of the HotLoop Transmitter publisher function block."
 ---
 
-Everything is in the `HLTX` namespace. The block is `HLTX.FB_HLTX_Publisher`.
+Everything is in the `HLTX` namespace, and the block is `HLTX.FB_HLTX_Publisher`.
 
-## Inputs
+## Inputs: configure the publisher
 
 | Input | Type | Default | Meaning |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Everything is in the `HLTX` namespace. The block is `HLTX.FB_HLTX_Publisher`.
 | `bHighResTimestamp` | BOOL | TRUE | stamp with the clock's millisecond time when the runtime has it. FALSE stamps whole seconds, as 1.1.0 did |
 | `tRetry` | TIME | T#2S | how long to wait before reopening the socket after ten sends in a row failed |
 
-## Outputs
+## Outputs: read the block's state and counters
 
 | Output | Type | Meaning |
 |---|---|---|
@@ -46,7 +46,7 @@ Everything is in the `HLTX` namespace. The block is `HLTX.FB_HLTX_Publisher`.
 | `udiLastCallUs`, `udiMaxCallUs` | UDINT | microseconds spent in the last call of the block, and the longest since enable or `Clear()` |
 | `udiMaxEncodeUs`, `udiMaxSendUs` | UDINT | the longest time spent building one message, and in the send call itself, since enable or `Clear()` |
 
-## Methods
+## Methods: add the fields you publish
 
 Add fields once, before the first call, in the order a receiver should read them. Each returns TRUE when the field
 was accepted. Up to 128 fields.
@@ -65,12 +65,12 @@ was accepted. Up to 128 fields.
 The block keeps the addresses you give it, so after an online change that moves variables, call `Clear()` and add
 the fields again. WORD, DWORD and LWORD go in as UINT, UDINT and ULINT through the same-sized method.
 
-## Calling it
+## Call it once per cycle from one task
 
 Call the instance once per cycle from one task. Do not call one instance from two tasks. Several publishers in
 one program are fine and each owns its own socket; give each its own writer group and dataset writer id.
 
-## FB_HLTX_TaskInfo: the scan times of a task
+## FB_HLTX_TaskInfo: read the scan times of a task
 
 One block reads the runtime's own task statistics into plain variables. They are the numbers the CODESYS task monitor shows. A task's scan time then reaches HotLoop, EmberCORE and any OPC UA client as a variable of your program. Name the instance `HLTX_Task<name>`. HotLoop reads it like any variable. HotLoop for CODESYS keeps every `HLTX_Task` variable with no change to its profile. EmberCORE lists the task under that runtime's scan times.
 
@@ -95,6 +95,6 @@ GVL_Scan.HLTX_TaskMain();
 | `bValid` | TRUE once the block has read the task |
 | `udiResult` | the runtime's own result of the last read, 0 is fine |
 
-### Calling it
+### Call one instance per task
 
 Call one instance per task, once per cycle, at the end of a program that runs in that task. Then `udiCycleUs` is the cycle that just finished. It reads counters and writes nothing to the runtime. Give each task its own instance. An instance called from two tasks reports whichever called it last.

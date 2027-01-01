@@ -37,7 +37,7 @@ Gjeldende utgivelse er `2.23.2`. Avbildet er `ghcr.io/hotloop-io/hotloop-flow:2.
 
 ## Tallene
 
-Bare absolutte tall, så du kan sjekke dem på din egen maskinvare. Tre kjøringer hver, og området er det som skrives ut.
+Hvert tall nedenfor er en absolutt måling du kan gjenta på din egen maskinvare. Tre kjøringer hver, og området er det som skrives ut.
 
 | Mål | Resultat |
 |---|---|
@@ -50,11 +50,11 @@ Bare absolutte tall, så du kan sjekke dem på din egen maskinvare. Tre kjøring
 | HTTP-latens p50 / p99 | **0.39 til 0.41 ms / 1.78 til 4.03 ms** |
 | Motor, kjede med fem noder, uten I/O | **2.20 til 3.11 µs per melding**, 3.9 KB allokert |
 
-Vit hva disse tallene ikke er. HTTP-tallet går med vilje gjennom hele HTTP-stakken, fordi det er det en klient av flyten din ser. Og under metning køer enhver kjøretid, og køingen eier halen, og det er derfor p99 svinger mer enn p50 mellom kjøringene.
+HTTP-raden går gjennom hele HTTP-stakken, fordi det er det en klient av flyten din ser. Under metning lager hver kjøretid kø, og køen setter halen, så p99 flytter seg mer enn p50 mellom kjøringene.
 
 ### Resultater på en rimelig ARM64-boks
 
-Samme flyt og samme kommandoer, 2026-10-22, på en rimelig ARM-boks (8 GB, fire Cortex-A76-kjerner) med klokken begrenset til 2.0 GHz, med det publiserte arm64-imaget `2.2.0` som en pod og ingenting annet på noden enn klyngens DaemonSets. Tre kjøringer, området skrives ut.
+Den samme flyten og de samme kommandoene ble kjørt 2026-10-22 på et rimelig ARM-kort (8 GB, fire Cortex-A76-kjerner) med klokka begrenset til 2.0 GHz. Det kjørte det publiserte arm64-bildet `2.2.0` som en pod, alene på noden bortsett fra klustertjenestene. Hvert resultat er tre kjøringer, med området skrevet ut.
 
 | Mål | Resultat |
 |---|---|
@@ -66,7 +66,7 @@ Samme flyt og samme kommandoer, 2026-10-22, på en rimelig ARM-boks (8 GB, fire 
 | Motor, kjede med fem noder, uten I/O | **7.74 til 8.15 µs per melding**, 4.0 KB allokert |
 | HTTP, samme kommando holdt i 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-Den siste raden er den ærlige for en maskin som holder seg belastet. Boksen nådde den myke temperaturgrensen på under et minutt, strupet fra omtrent to minutter og ble liggende på 83 til 86 C med klokken på 1.5 til 1.7 GHz resten av tiden. [Referansetestsiden](/nb/flow/benchmarks/#resultater-på-en-rimelig-arm64-boks) har hele kjøringen på boksen.
+Holdt på full last i 600 sekunder leverte kortet fortsatt 11.4k forespørsler i sekundet. Det nådde den myke temperaturgrensen på under et minutt og strupet farten fra omtrent to minutter inn. Resten av tiden gikk det på 83 til 86 C med klokka på 1.5 til 1.7 GHz. [Benchmark-siden](/nb/flow/benchmarks/#resultater-på-en-rimelig-arm64-boks) har hele kjøringen på kortet.
 
 [Referansetestsiden](/nb/flow/benchmarks/) har metoden og de målte grensene.
 

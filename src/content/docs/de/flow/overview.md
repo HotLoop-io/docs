@@ -37,7 +37,7 @@ Die aktuelle Version ist `2.23.2`. Das Image ist `ghcr.io/hotloop-io/hotloop-flo
 
 ## Die Zahlen
 
-Nur absolute Zahlen, damit Sie sie auf Ihrer eigenen Hardware nachprüfen können. Je drei Läufe, gedruckt wird der Bereich.
+Jede Zahl unten ist eine absolute Messung, die Sie auf Ihrer eigenen Hardware wiederholen können. Jeweils drei Läufe, und gedruckt wird die Spanne.
 
 | Messwert | Ergebnis |
 |---|---|
@@ -50,11 +50,11 @@ Nur absolute Zahlen, damit Sie sie auf Ihrer eigenen Hardware nachprüfen könne
 | HTTP-Latenz p50 / p99 | **0.39 bis 0.41 ms / 1.78 bis 4.03 ms** |
 | Engine, Kette aus fünf Knoten, ohne E/A | **2.20 bis 3.11 µs pro Nachricht**, 3.9 KB zugewiesen |
 
-Wissen Sie, was diese Zahlen nicht sind. Die HTTP-Zahl läuft absichtlich durch den ganzen HTTP-Stack, denn das sieht ein Client Ihres Flows. Und unter Sättigung reiht jede Laufzeit ein, und das Einreihen bestimmt das Ende der Verteilung, weshalb p99 zwischen den Läufen stärker schwankt als p50.
+Die HTTP-Zeile läuft durch den gesamten HTTP-Stack, weil genau das ein Client Ihres Flows sieht. Unter Sättigung bildet jede Laufzeitumgebung eine Warteschlange, und die Warteschlange bestimmt das Ende der Verteilung, deshalb schwankt p99 zwischen den Läufen stärker als p50.
 
 ### Ergebnisse auf einem günstigen ARM64-Board
 
-Derselbe Flow und dieselben Befehle, am 2026-10-22, auf einem günstigen ARM-Board (8 GB, vier Cortex-A76-Kerne) mit auf 2.0 GHz begrenztem Takt, mit dem veröffentlichten arm64-Image `2.2.0` als Pod und sonst nichts auf dem Knoten außer den DaemonSets des Clusters. Drei Läufe, gedruckt wird der Bereich.
+Derselbe Flow und dieselben Befehle liefen am 2026-10-22 auf einem günstigen ARM-Board (8 GB, vier Cortex-A76-Kerne) mit auf 2.0 GHz begrenztem Takt. Es führte das veröffentlichte arm64-Image `2.2.0` als Pod aus, allein auf dem Knoten, abgesehen von den Cluster-Diensten. Jedes Ergebnis besteht aus drei Läufen, mit gedruckter Spanne.
 
 | Messwert | Ergebnis |
 |---|---|
@@ -66,7 +66,7 @@ Derselbe Flow und dieselben Befehle, am 2026-10-22, auf einem günstigen ARM-Boa
 | Engine, Kette aus fünf Knoten, ohne E/A | **7.74 bis 8.15 µs pro Nachricht**, 4.0 KB zugewiesen |
 | HTTP, derselbe Befehl 600 s lang gehalten | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-Die letzte Zeile ist die ehrliche für eine Maschine, die dauerhaft unter Last bleibt. Das Board erreichte seine weiche Temperaturgrenze nach weniger als einer Minute, drosselte ab etwa der zweiten Minute und blieb den Rest der Zeit bei 83 bis 86 C mit einem Takt von 1.5 bis 1.7 GHz. Die [Benchmark-Seite](/de/flow/benchmarks/#ergebnisse-auf-einem-günstigen-arm64-board) hat den Lauf auf dem Board vollständig.
+Bei 600 Sekunden Volllast lieferte das Board weiterhin 11.4k Anfragen pro Sekunde. Es erreichte sein weiches Temperaturlimit in unter einer Minute und drosselte nach etwa zwei Minuten. Für den Rest der Zeit lief es bei 83 bis 86 C mit einem Takt von 1.5 bis 1.7 GHz. Die [Benchmark-Seite](/de/flow/benchmarks/#ergebnisse-auf-einem-günstigen-arm64-board) zeigt den Lauf auf dem Board vollständig.
 
 Die [Benchmark-Seite](/de/flow/benchmarks/) hat die Methode und die gemessenen Grenzen.
 

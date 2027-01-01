@@ -5,16 +5,16 @@ sidebar:
   label: "Das Write Gate"
 ---
 
-Dieses System kann Maschinen bewegen. Deshalb steht hier genau, was zwischen einer Anfrage und einem Gerät liegt, in der Reihenfolge, in der der Code es ausführt.
+Bevor ein Wert eine Maschine bewegt, besteht er sieben Prüfungen. Diese Seite zeigt jede in der Reihenfolge, in der der Code sie ausführt. Ihre Anlage bewegt sich nur, wenn der Tag scharfgestellt ist, Schreiben eingeschaltet ist und der Wert im Bereich liegt. Jeder Versuch hinterlässt eine Audit-Zeile.
 
-Jeder Wert auf dem Weg zu einem Gerät läuft durch **eine einzige Funktion, die sich nicht umgehen lässt**: ein Klick auf einem Bildschirm, `POST /api/write`, ein Aufruf eines Entitätsdienstes, eine Automatisierung, ein Skript, ein Rezept, ein Agent über MCP. Die Richtlinie lebt dort und nur dort, denn eine Prüfung, die an sechs Stellen kopiert wurde, ist eine Prüfung, die jemand an der siebten vergisst, und die siebte ist immer die, die auf die laufende Presse schreibt. Ein Test lässt den Build scheitern, wenn irgendetwas in der Laufzeit den Schreibzugriff eines Geräts erreichen kann, ohne durch das Gate zu laufen, und er beweist, dass er scheitern kann, indem er in einer Kopie des Pakets vier Arten von Umgehung einbaut und jede davon erkennt.
+Jeder Wert, der zu einem Gerät will, geht durch **eine einzige Funktion, die sich nicht umgehen lässt**: ein Klick auf einem Bildschirm, `POST /api/write`, ein Service-Aufruf einer Entität, eine Automatisierung, ein Skript, ein Rezept, ein Agent über MCP. Die Richtlinie lebt dort und nur dort, denn eine Prüfung, die an sechs Stellen kopiert wurde, ist eine Prüfung, die jemand an der siebten vergisst, und die siebte ist immer die, die auf die laufende Presse schreibt. Ein Test lässt den Build fehlschlagen, wenn irgendetwas in der Runtime das Schreiben eines Geräts anders als über das Gate erreichen kann. Der Test beweist, dass er fehlschlagen kann, indem er vier Arten von Umgehung in eine Kopie des Pakets pflanzt und jede davon fängt.
 
-Lieber fühlen als lesen? [hotloop.io hat eine interaktive Version](https://hotloop.io/gateway/#the-gate). Legen Sie die Schalter um, senden Sie einen Sollwert und sehen Sie genau, wo er abprallt.
+Probieren Sie das Gate in [der interaktiven Version auf hotloop.io](https://hotloop.io/gateway/#the-gate) aus. Legen Sie die Schalter um, senden Sie einen Sollwert und sehen Sie, wo er abprallt.
 
-## Die Prüfungen, in der Reihenfolge
+## Sieben Prüfungen stehen zwischen einer Anfrage und Ihrer Maschine
 
-1. **Der Aufrufer darf schreiben.** Das passiert an der Tür der API, vor dem Gate. Ein angemeldeter Benutzer braucht `values.write`, um `POST /api/write` aufzurufen: Bediener und Administratoren haben es, Betrachter nicht, und ohne es antwortet die API mit 403. Die Tür eines Agenten ist das MCP-Bearer-Token, und ohne es bekommt er ein 401 und sieht nicht einmal die Werkzeugliste. In beiden Fällen erfährt das Gate nichts davon, daher steht es nicht im Schreib-Audit. (Ein Aufruf eines Entitätsdienstes funktioniert anders, [weiter unten](#jede-tür-dasselbe-gate).)
-2. **Schreiben ist eingeschaltet.** `safety.allowWrites`, der Hauptschalter. Seit 4.4.0 standardmäßig aus.
+1. **Der Aufrufer darf schreiben.** Das geschieht an der Tür der API, vor dem Gate. Ein angemeldeter Benutzer braucht `values.write`, um `POST /api/write` aufzurufen: Bediener und Admins haben es, Betrachter nicht, und ohne es antwortet die API mit 403. Die Tür eines Agenten ist das MCP-Bearer-Token, und ohne es bekommt er ein 401 und sieht nicht einmal die Werkzeugliste. In beiden Fällen hört das Gate kein Wort, also steht es nicht im Schreib-Audit. (Ein Service-Aufruf einer Entität funktioniert anders, [unten](#jede-tür-dasselbe-gate).)
+2. **Schreiben ist eingeschaltet.** `safety.allowWrites` ist der Hauptschalter, und er ist seit 4.4.0 standardmäßig aus.
 3. **Agent-Schreibzugriffe sind eingeschaltet.** `safety.allowMcpWrites`, nur geprüft, wenn die Anfrage über MCP kam. Er schränkt den Hauptschalter ein und kann ihn nie umgehen: Bei eingeschaltetem Schreiben und ausgeschaltetem Agentenschalter kann ein Bediener ein Tag ansteuern, ein Agent nicht. Wird er bei ausgeschaltetem `safety.allowWrites` eingeschaltet, weigert sich das Gateway zu starten, statt Sie raten zu lassen, welcher gewinnt.
 4. **Das Tag ist scharf.** Jedes Tag ist schreibgeschützt, bis jemand es `writable` markiert, eines nach dem anderen und. Ein Browse-Import von 4.000 Tags macht keines davon scharf. Ein Tag, das nicht existiert, wird hier ebenfalls abgelehnt.
 5. **Der Wert liegt im Bereich.** Hat das Tag einen Bereich und ist der Wert eine Zahl, wird ein Wert außerhalb davon **abgelehnt, nie begrenzt**. Wer 500 bei einem Tag eingegeben hat, das bei 400 endet, hat einen Fehler gemacht und muss davon erfahren. Stillschweigend 400 zu senden heißt, etwas zu tun, das niemand verlangt hat, und niemand merkt es.
@@ -25,7 +25,7 @@ Lieber fühlen als lesen? [hotloop.io hat eine interaktive Version](https://hotl
 
 Jede Ablehnung ab Prüfung 2 wird als Ablehnung auditiert: eine Zeile mit Akteur, Quelle, dem angefragten Wert, dem Wert, den er ersetzt hätte, und `refused:` mit dem Grund, dazu eine Warnung im Systemprotokoll. Wer wiederholt versucht, ein Tag anzusteuern, das er nicht darf, bleibt unsichtbar, wenn es nicht aufgeschrieben wird, und ein Ingenieur soll es hinterher finden können. Prüfung 1 steht nicht im Schreib-Audit, weil das Gate sie nie gesehen hat.
 
-### Warum diese Reihenfolge
+### Warum die Reihenfolge jede Ablehnung im Protokoll hält
 
 Die Richtlinie läuft, bevor die Audit-Zeile geöffnet wird, also wird eine Ablehnung als Ablehnung festgehalten und nicht als Versuch, der zufällig scheiterte. Die Audit-Zeile wird geöffnet, bevor der Wert die Leitung erreicht, also hat ein Schreibzugriff, der hängt oder den Prozess mitreißt, trotzdem Spuren des Versuchs hinterlassen. In einer Fertigung ist "wir wissen nicht, ob dieser Befehl hinausgegangen ist" die schlimmste Antwort.
 
@@ -33,7 +33,7 @@ Die Richtlinie läuft, bevor die Audit-Zeile geöffnet wird, also wird eine Able
 
 Prüfung 7 fragt, ob das Gerät einen Worker hat, nicht ob seine Sitzung in genau diesem Moment steht. Ein Gerät, das vom Netz gefallen ist und sich neu verbindet, besteht sie. Die Audit-Zeile wird geöffnet, der Treiber hat keine Sitzung, und der Schreibzugriff scheitert als `the device is not connected`, festgehalten als fehlgeschlagener Versuch, nicht als Ablehnung. In beiden Fällen erreicht nichts das Gerät. Der [Probelauf](#vor-dem-senden-fragen-der-probelauf) prüft auch die Sitzung und sagt das gleich vorab.
 
-## Was jede Ablehnung antwortet
+## Lesen Sie jede Ablehnung an ihrem Statuscode
 
 Der Statuscode sagt, wessen Problem es ist, denn so liest ein Bediener ihn.
 
@@ -83,30 +83,30 @@ In 4.16.0 erscheint das Urteil des Probelaufs etwa eine Viertelsekunde, nachdem 
 
 ## Jede Tür, dasselbe Gate
 
-- **Die Bildschirme und `POST /api/write`.** Der Akteur ist der angemeldete Benutzername, nicht ein Header, den jeder setzen könnte.
+- **Die Bildschirme und `POST /api/write`.** Der Akteur ist der angemeldete Benutzername, nicht ein Header, den jeder setzen kann.
 - **Entitätsdienste**, `POST /api/services/{domain}/{service}`. `switch.turn_on` auf `switch.press_01_pump` ist ein Tag-Schreibzugriff durch dieses Gate, auditiert gegen die Entität mit ihrer entity_id, dem Dienst und einer Aufruf-ID. Ein Tastendruck sind zwei Schreibzugriffe unter einer Aufruf-ID. Ein Benutzer ohne `values.write` wird hier nicht an der Tür gestoppt: Die fehlende Berechtigung wird dem Gate als eigene Prüfung des Aufrufers übergeben, sodass ein abgelehnter Entitätsaufruf wie jede andere Ablehnung gegen die Entität auditiert wird, mit dem angefragten Wert, und trotzdem 403 antwortet.
-- **Automatisierungen** schreiben als `automation:<rule-id>`. Eine Regel bekommt nicht mehr Rechte als ein Mensch. Siehe [Automatisierungen](/de/iot/automations/).
+- **Automatisierungen** schreiben als `automation:<rule-id>`, und eine Regel bekommt nicht mehr Rechte als ein Mensch. Siehe [Automatisierungen](/de/iot/automations/).
 - **Skripte**, neu in 4.17.0, schreiben als `script:<id>` und behalten die Quelle dessen, der sie gestartet hat, sodass ein Skript, das ein Agent anstößt, den Agentenschalter genauso trifft wie das eigene `write_tag` des Agenten.
 - **Rezepte**, neu in 4.17.0, schreiben jedes Ziel unter einer Aufruf-ID, sodass `GET /api/writes?call=<id>` die ganze Anwendung im Audit-Pfad ist.
 - **Agenten** schreiben als `mcp:<client name>`. `write_tag` und `call_service` durchlaufen dieselben Prüfungen wie ein Bediener, und beide weigern sich zu laufen, ohne dass ein Grund angegeben ist, der neben dem Schreibzugriff im Systemprotokoll landet. Eine Audit-Zeile, die sechs Monate später niemand erklären kann, ist nur ein Zeitstempel mit schlechtem Gewissen. `trigger_automation` verweigert sich ganz, solange Agent-Schreibzugriffe aus sind, ebenso `run_script` und `apply_recipe`, weil eine Regel, ein Skript oder ein Rezept Anlagen ansteuern kann und sonst ein Weg um den Schalter wäre. Siehe [Model Context Protocol](/de/iot/mcp/).
 
-## Warum Schreiben standardmäßig aus ist
+## Warum eine frische Installation nichts steuert
 
 Vor 4.4.0 waren `safety.allowWrites` und `safety.allowMcpWrites` standardmäßig `true`. Jetzt sind sie `false`. Ein Tag war immer schreibgeschützt, bis es scharf gemacht wurde, aber eine frische Installation soll nicht ein `writable`-Flag davon entfernt sein, Anlagen anzusteuern, bevor jemand sie sich angesehen hat.
 
 Zusätzlich zum Gate sorgt `safety.confirmWrites` (standardmäßig an) dafür, dass die Bildschirme vor dem Senden um Bestätigung bitten. Das ist eine Abfrage im Browser, keine Prüfung im Gate, und es ist die einzige Sicherheitseinstellung, die Sie im Einstellungsbildschirm ändern können. `safety.allowWrites` und `safety.allowMcpWrites` sind dort schreibgeschützt: Die Hauptkontrolle darüber, ob dieser Prozess Anlagen ansteuern kann, gehört nicht hinter dieselbe Browsersitzung, die die Schreibzugriffe auslöst.
 
-## Schreiben bewusst einschalten
+## Schalten Sie Schreiben bewusst ein, einen scharfgestellten Tag nach dem anderen
 
 1. Fügen Sie das Gerät hinzu und entdecken Sie seine Tags, wo das Protokoll sie auflisten kann. Modbus und S7comm können ihre eigenen Punkte nicht aufzählen, deklarieren Sie diese also nach der Dokumentation des Geräts.
 2. Markieren Sie Tags einzeln als schreibbar, und nur die, die Sie meinen.
 3. Setzen Sie `safety.allowWrites: true` in Ihrer Werte-Datei und führen Sie `helm upgrade` aus. Bis dahin kann nichts aus den Schritten 1 und 2 ein Ventil bewegen.
-4. Nur wenn auch Agenten Anlagen ansteuern sollen, setzen Sie `safety.allowMcpWrites: true`.
+4. Damit auch Agenten Anlagen steuern dürfen, setzen Sie `safety.allowMcpWrites: true`.
 
-## Was es nicht tut
+## Kombinieren Sie das Gate mit einer Verriegelung und einem abgesicherten Broker
 
-Die Anwendung kann nicht alles erzwingen, und es ist besser, das zu sagen, als Sie es annehmen zu lassen.
+Das Gate deckt jeden Schreibvorgang ab, der es erreicht, und drei Dinge liegen außerhalb, planen Sie sie also mit ein.
 
-- **Es ist keine Verriegelung.** Eine Abschaltung, die Menschen oder die Anlage schützt, gehört in die SPS, fest verdrahtet, wo sie hingehört, und nicht in etwas, das in einem Netzwerk läuft.
-- **Es überwacht Ihren Broker nicht.** Wenn Sie Knotenbefehle per MQTT a Relays senden, muss die eigene Zugriffskontrolle des Brokers einschränken, wer sie veröffentlichen darf, nämlich auf die Zugangsdaten des Gateways.
+- **Legen Sie Verriegelungen in die SPS.** Eine Abschaltung, die Menschen oder die Anlage schützt, gehört in die SPS, fest verdrahtet, wo es nötig ist, und nicht in irgendetwas, das in einem Netzwerk läuft.
+- **Sichern Sie Ihren Broker.** Wenn Sie Knotenbefehle per MQTT an Relays schicken, beschränken Sie mit der eigenen Zugriffskontrolle des Brokers das Veröffentlichen auf die Zugangsdaten des Gateways.
 - **Der OPC-UA-Server schreibt über Safe writes.** Ein angemeldeter Benutzer mit `values.write` schreibt einen als schreibbar markierten Tag, und `safety.allowWrites` muss weiter an sein. Eine anonyme Sitzung bleibt schreibgeschützt. [Einen Tag schreiben](/de/edge/opc-ua-server/#ein-tag-schreiben) hat die Statuscodes.

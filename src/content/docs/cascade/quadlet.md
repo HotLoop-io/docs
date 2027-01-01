@@ -33,8 +33,7 @@ Postgres is the queue, so the workers take work from the same place. The
 database sits on a network of its own and publishes no port.
 
 Three secrets first, made once. The commands are at the top of
-`postgres/hotloop-cascade.container`. The key one matters most: lose it and
-every stored credential is unreadable. Keep a copy somewhere that is not this
+`postgres/hotloop-cascade.container`. The key one matters most, because losing it makes every stored credential unreadable. Keep a copy somewhere that is not this
 box.
 
 ```sh
@@ -51,8 +50,7 @@ volume, so they have to be on the same box. Past one box, use the Helm chart.
 
 ## Settings
 
-`/etc/hotloop-cascade/cascade.env`, one `NAME=value` per line, and it has to
-exist even if it is empty (the `install` line makes it). The ones you will want:
+`/etc/hotloop-cascade/cascade.env`, one `NAME=value` per line. It has to exist even if it is empty, and the `install` line makes it. The ones you will want:
 
 | Setting | What it does |
 |---|---|
@@ -60,8 +58,7 @@ exist even if it is empty (the `install` line makes it). The ones you will want:
 | `HOTLOOP_CASCADE_METRICS_TOKEN` | Requires `Authorization: Bearer` on `/metrics`. |
 | `HOTLOOP_CASCADE_FILES_DIR` | Turns on the file steps, in this directory. Mount it into the container too. |
 
-The units set only the data directory, the ports and the key, and a value set in a
-unit beats one in the env file, so leave those alone. After a change:
+The units set only the data directory, the ports and the key. A value set in a unit beats one in the env file, so leave those alone. After a change:
 `sudo systemctl restart hotloop-cascade`.
 
 ## Checking it
@@ -86,9 +83,7 @@ sudo systemctl enable --now podman-auto-update.timer
 ```
 
 When it fires, Podman pulls `:stable`, and if the digest changed it restarts the
-unit on the new image. The unit is not counted as started until the container
-passes its health check (`Notify=healthy`; the check is the binary asking its own
-`/readyz`, as a JSON array because the image has no shell). If the new image
+unit on the new image. The unit is not counted as started until the container passes its health check (`Notify=healthy`). The check is the binary asking its own `/readyz`, as a JSON array because the image has no shell. If the new image
 never gets there, Podman puts the previous one back under `:stable` and starts
 that. The wait is up to 15 minutes, because a new image migrates the database on
 its way up.
@@ -100,43 +95,18 @@ window, install `update-window.conf` (its header says how).
 Two things a rollback can't undo. Migrations only go forward, so take a backup
 before you turn updates on. A release that changes a table in a way the old one
 can't read says so in its release notes. And the database: its image is pinned
-to an exact tag and carries no update label, so a database upgrade is always a step you take. A new server image that
-can't start is undone by putting the old image back, and a new database image
-can start, change the data directory, and only then turn out to be a mistake.
+to an exact tag and carries no update label, so a database upgrade is always a step you take. A new server image that can't start is undone by putting the old image back. A new database image can start, change the data directory, and only then turn out to be a mistake.
 Within PostgreSQL 18 that is an edit to the tag, after the release notes and a
 backup.
 
-In the PostgreSQL flavour the server and each worker are separate units, so an
-update that can't start rolls back that one unit and not the one beside it.
+In the PostgreSQL flavour the server and each worker are separate units. An update that can't start rolls back that one unit and not the one beside it.
 
 ## What was tried
 
-The units were run for real on Podman 6.1.3, rootless under systemd, with a
-local registry standing in for ghcr.io and the shipped units unedited except
-for host ports. Standalone and PostgreSQL both: a first start that waits for a
-healthy container; an update to a new digest, which came back healthy with the
-data intact and, in the PostgreSQL flavour, the database container untouched;
-and an update to an image that exits at start, which `podman auto-update`
-reported as `rolled back`, with the previous digest running healthy again and
-the earlier workflow still running. As a root install on Podman 4.9.3 the
-earlier version of the units started and restarted under systemd; and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.
+The units were run for real on Podman 6.1.3, rootless under systemd. A local registry stood in for ghcr.io, and the shipped units were unedited except for host ports. Standalone and PostgreSQL both ran three checks. A first start waited for a healthy container. An update to a new digest came back healthy with the data intact and, in the PostgreSQL flavour, the database container untouched. An update to an image that exits at start was reported by `podman auto-update` as `rolled back`, with the previous digest running healthy again and the earlier workflow still running. As a root install on Podman 4.9.3 the earlier version of the units started and restarted under systemd. `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.
 
-Then both flavours again as a root install, which is how the units say to run
-them, on Podman 5.8.7 under systemd in a throwaway privileged container, with
-the same local registry standing in for ghcr.io as a mirror and the units
-unedited. Standalone: the start waited for a healthy container, a killed
-container came back healthy, an update to a good image came up healthy on the
-new digest, an update to an image that exits at start was reported
-`rolled back` with the good one running again, and a workflow ran after each.
-PostgreSQL, with the server and one extra worker: `systemctl start` on the
-server held until the database and then the server were healthy, a killed
-server came back, an update to a good image moved the server and the worker and
-left the database container alone, an update to an image that exits at start
-came back `rolled back` with both on the good image again and the database
-still untouched, and a workflow ran before, between and after. One thing to
-know when you read that output: the server and the worker share one image, and
-when the first of them rolled back the other showed `true` instead, with a
-restart, and it ended up on the good image anyway. Which one rolls back first
+Then both flavours ran again as a root install, which is how the units say to run them, on Podman 5.8.7 under systemd in a throwaway privileged container. The same local registry stood in for ghcr.io as a mirror, and the units were unedited. Standalone: the start waited for a healthy container, and a killed container came back healthy. An update to a good image came up healthy on the new digest, and an update to an image that exits at start was reported `rolled back` with the good one running again. A workflow ran after each.
+PostgreSQL, with the server and one extra worker: `systemctl start` on the server held until the database and then the server were healthy, and a killed server came back. An update to a good image moved the server and the worker and left the database container alone. An update to an image that exits at start came back `rolled back` with both on the good image again and the database still untouched. A workflow ran before, between and after. One thing to know when you read that output is that the server and the worker share one image. When the first of them rolled back, the other showed `true` instead, with a restart, and it ended up on the good image anyway. Which one rolls back first
 changed from run to run.
 
 Run on bare metal (2026-11-17), on a real low-cost ARM board and with a Quadlet auto-update against ghcr.io itself.

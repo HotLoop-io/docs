@@ -11,17 +11,17 @@ Tre modi per entrare, tutti con la stessa immagine, `ghcr.io/hotloop-io/hotloop-
 | Una macchina Linux con systemd | [Podman con Quadlet](#podman-con-quadlet) |
 | Dieci minuti e curiosità | [`podman run`](#podman-run) |
 
-Nessun file Docker Compose, e non ce ne sarà uno. Quadlet affida il container a systemd, che sa già riavviare le cose, ordinarle dopo la rete e conservarne i log. Un secondo supervisore sopra è solo un'altra cosa che può essere ferma quando serve.
+Nessun file Docker Compose, e non ce ne sarà uno. Quadlet affida il container a systemd. Systemd sa già riavviare le cose, ordinarle dopo la rete e tenerne i log. Un secondo supervisore sopra è solo un'altra cosa che può essere ferma quando ti serve.
 
 ## Cosa serve a ogni installazione
 
 Qualunque strada scegliate, Flow non si avvia senza tre cose:
 
-- **Un account amministratore.** Un nome utente e un **hash bcrypt** della sua password, mai la password stessa. `hotloop-flow hash-password -password '...'` ne genera uno, e l'immagine può eseguirlo per voi. Tutto ciò che non è un hash bcrypt è un errore di avvio, quindi una password in chiaro non può finire in un file di configurazione per caso.
+- **Un account amministratore.** Un nome utente e un **hash bcrypt** della sua password, mai la password stessa, e `hotloop-flow hash-password -password '...'` ne produce uno. L'immagine può eseguirlo per te. Tutto ciò che non è un hash bcrypt è un errore all'avvio, quindi una password in chiaro non finisce mai per caso in un file di configurazione.
 - **Un segreto delle credenziali.** Cifra ogni password di broker e ogni accesso a database che i vostri flussi contengono. **Se lo perdete, quelle credenziali sono perse**, e sembra un avvio perfettamente pulito finché MQTT non smette di autenticarsi. Generatelo una volta, conservatelo in un posto che sopravviva alla macchina e non lasciate che nulla lo rigeneri.
 - **Un posto dove viva `/data`.** Lì vanno flussi, credenziali e tre generazioni di backup. Un container senza volume funziona fino al riavvio.
 
-Il contesto (di flusso, globale e di nodo) è conservato in un file SQLite, `state.db`, sullo stesso volume, e sopravvive a un riavvio in qualunque modo distribuiate. Così le code dietro i fili durevoli. Un container senza volume perde il file insieme a tutto il resto, quindi conserva il contesto solo finché il container non viene sostituito. Cosa viene scritto, con che frequenza e quanto costa a una scheda flash è in [Stato durevole, misurato](/it/flow/durable-state/).
+Il contesto (di flusso, globale e di nodo) è conservato in un file SQLite, `state.db`, su quello stesso volume. Sopravvive a un riavvio in qualunque modo tu faccia il deploy. Così anche le code dei fili durevoli. Un container senza volume conserva il contesto solo finché il container non viene sostituito. Cosa viene scritto, quanto spesso e quanto costa a una scheda flash è in [Stato durevole, misurato](/it/flow/durable-state/).
 
 ---
 
@@ -32,13 +32,13 @@ helm repo add hotloop-flow https://hotloop.io/hotloop-flow/
 helm install line3-flows hotloop-flow/hotloop-flow
 ```
 
-Questa è l'intera installazione, su qualsiasi cluster. Il chart genera la password di amministrazione e il segreto delle credenziali alla prima installazione e conserva entrambi in un Secret che porta il nome della release. Rileggete la password con:
+Questa è l'intera installazione, su qualsiasi cluster. Il chart genera la password amministratore e il segreto delle credenziali alla prima installazione. Salva entrambi in un Secret che porta il nome della release. Rileggi la password con:
 
 ```bash
 kubectl get secret line3-flows-auth -o jsonpath='{.data.admin-password}' | base64 -d
 ```
 
-**Con un aggiornamento rilegge entrambi da quel Secret invece di crearne di nuovi.** È la linea tra un aggiornamento e la perdita di ogni credenziale sul PVC. (La password generata non funzionava affatto prima della 2.0.2: l'hash controllato dall'app era fatto da una password casuale diversa da quella conservata dal chart. Corretto, e una release installata con il difetto si ripara sul posto aggiornando, senza cambiare la password né il segreto delle credenziali.)
+**Negli aggiornamenti legge entrambi da quel Secret invece di crearne di nuovi.** Così ogni credenziale sul PVC resta leggibile dopo un aggiornamento.
 
 Per sceglierle voi:
 
@@ -52,7 +52,7 @@ helm install line3-flows hotloop-flow/hotloop-flow \
 
 ### Un'istanza, un pod
 
-Multi-istanza significa più **release**, non più repliche, e il chart fissa `replicaCount: 1`, il che mantiene un'unica fonte di verità per l'istanza. Flow detiene lo stato dei flussi e connessioni aperte verso broker e PLC, quindi due pod dietro un solo Service si sottoscriverebbero entrambi e scriverebbero entrambi, e il vostro historian riceverebbe tutto due volte senza dirlo. Ne serve di più? Installate una seconda release con i propri flussi.
+Multi-istanza significa più **release**, non più repliche, e il chart fissa `replicaCount: 1`, che mantiene una sola fonte di verità per l'istanza. Flow tiene lo stato dei flussi e le connessioni aperte verso broker e PLC. Due pod dietro lo stesso Service si iscriverebbero entrambi e scriverebbero entrambi, e il tuo storico riceverebbe tutto due volte. Ti serve di più? Installa una seconda release con i suoi flussi.
 
 ### Risorse
 
@@ -64,9 +64,9 @@ Preset, non numeri grezzi. `resources.preset` è `small` (il valore predefinito)
 | `medium` | 50m CPU, 128Mi | 1 CPU, 512Mi |
 | `large` | 200m CPU, 512Mi | 2 CPU, 2Gi |
 
-A riposo, il processo occupa circa 16,6 MiB residenti (metodo e comando in [docs/bench/](/it/flow/benchmarks/#memoria)), quindi `small` si pianifica su un nodo edge con 64Mi liberi.
+A riposo, il processo occupa circa 16.6 MiB residenti (metodo e comando in [docs/bench/](/it/flow/benchmarks/#memoria)). Quindi `small` si schedula su un nodo edge con 64Mi di margine.
 
-Flow legge il limite di memoria del container all'avvio e chiede al runtime Go di tenere il proprio heap sotto l'85% di esso, così il collector lavora di più man mano che l'heap si avvicina al limite invece di lasciarlo raddoppiare e farsi uccidere. Il log lo dice all'avvio (`memory limit for the collector`). Impostate voi `GOMEMLIMIT` e prevale quello. Il limite deve lasciare spazio a ciò che è vivo: un file di flussi di circa 13.000 nodi occupa circa 800 MiB, quindi dimensionate un impianto di quella taglia a 3Gi o più con `custom`.
+Flow legge il limite di memoria del container all'avvio e chiede al runtime Go di tenere l'heap sotto l'85% di quel limite. Il garbage collector lavora di più man mano che l'heap si avvicina al limite, invece di lasciare che l'heap raddoppi e venga terminato. Il log lo segnala all'avvio (`memory limit for the collector`). Se imposti tu `GOMEMLIMIT`, vince quello. Il limite deve lasciare spazio a ciò che è vivo. Un file di flussi di circa 13,000 nodi occupa circa 800 MiB, quindi dimensiona un impianto di quella taglia a 3Gi o più con `custom`.
 
 ### Modalità di rete
 
@@ -78,27 +78,27 @@ Ecco perché Flow si guadagna un posto in un impianto industriale. Un motore di 
 | `host` | Le interfacce, la tabella ARP e il dominio di broadcast del nodo. | una, la porta è quella del nodo |
 | `macvlan` | Il suo **MAC e IP propri** sulla VLAN di destinazione, direttamente sul segmento con i PLC. Richiede Multus. | illimitate |
 
-`macvlan` è la più interessante: è sicuro eseguirne diverse su un nodo **e** sul segmento OT, senza collisioni di porte perché ogni istanza ha il proprio indirizzo. Impostate `network.macvlan.master` sull'interfaccia del nodo su quella VLAN e compilate `network.macvlan.ipam`.
+`macvlan` è la scelta per più istanze su un nodo **e** sul segmento OT. Non ci sono conflitti di porte, perché ogni istanza ha il suo indirizzo. Imposta `network.macvlan.master` sull'interfaccia del nodo su quella VLAN e compila `network.macvlan.ipam`.
 
 ### Cosa può fare il pod
 
-Distroless non root come uid 65532, file system radice in sola lettura, nessuna escalation di privilegi, seccomp `RuntimeDefault`, tutte le capability rimosse. Discovery compresa: `scan` fa solo connessioni TCP, che non richiedono alcuna capability, e completa l'handshake invece di lasciare connessioni semiaperte su un PLC.
+Distroless non root come uid 65532, filesystem root in sola lettura, nessuna escalation di privilegi, seccomp `RuntimeDefault`, ogni capability rimossa. La discovery è inclusa. `scan` apre solo connessioni TCP, che non richiedono alcuna capability, e completa l'handshake invece di lasciare connessioni semiaperte su un PLC.
 
-Un valore aggiunge una capability, e solo quando lo impostate: `bindToInterface.netRaw`. Un nodo può legare le proprie connessioni a un'interfaccia di rete (`SO_BINDTODEVICE`), per una macchina la cui porta trasporta una VLAN per ogni apparecchiatura con la stessa sottorete su tutte. Su Linux 5.7 e successivi questo non richiede alcuna capability e il valore resta `false`. Su un kernel più vecchio richiede `CAP_NET_RAW`: impostatelo a `true` e il pod aggiunge quell'unica capability, con tutte le altre ancora rimosse. Il pod deve inoltre vedere le interfacce dell'host, cioè `network.mode: host`. Come una scheda sceglie la propria interfaccia è in node-red-types.md.
+Un solo valore aggiunge una capability, e solo quando lo imposti: `bindToInterface.netRaw`. Un nodo può legare le sue connessioni a un'interfaccia di rete (`SO_BINDTODEVICE`), per un dispositivo la cui porta trasporta una VLAN per macchina, con la stessa subnet su tutte. Su Linux 5.7 e successivi non serve alcuna capability e il valore resta `false`. Su un kernel più vecchio serve `CAP_NET_RAW`. Impostalo a `true` e il pod aggiunge quella sola capability, con tutte le altre ancora rimosse. Il pod deve anche vedere le interfacce dell'host, cioè `network.mode: host`. Come una scheda sceglie la sua interfaccia è in node-red-types.md.
 
 ### Impianti con una VLAN per macchina
 
-Una macchina, una porta, una VLAN per ogni essiccatore, ogni VLAN con la stessa `192.168.1.0/24` e gli stessi indirizzi di dispositivo. Eseguite un Flow con `network.mode: host`, date alla scheda di ogni essiccatore la variabile d'ambiente `FLOW_NETWORK_INTERFACE` (`enp2s0.14`, `enp2s0.15` e così via), e ogni client su quella scheda raggiunge solo la propria VLAN. Con Podman e Quadlet, `Network=host`, e `AddCapability=NET_RAW` solo su un kernel precedente alla 5.7. I dettagli, l'ordine in cui un nodo sceglie la propria interfaccia e ciò che è stato dimostrato sono in node-red-types.md.
+Un dispositivo, una porta, una VLAN per ogni essiccatore, ogni VLAN con la stessa `192.168.1.0/24` e gli stessi indirizzi di dispositivo. Esegui un solo Flow con `network.mode: host` e dai alla scheda di ogni essiccatore la variabile d'ambiente `FLOW_NETWORK_INTERFACE` (`enp2s0.14`, `enp2s0.15` e le altre). Ogni client su quella scheda raggiunge allora solo la propria VLAN. Con Podman e Quadlet, `Network=host`, e `AddCapability=NET_RAW` solo su un kernel precedente alla 5.7. I dettagli, l'ordine in cui un nodo sceglie la sua interfaccia e ciò che è stato provato sono in node-red-types.md.
 
 ### Accesso dalla dashboard EmberCORE
 
-Quando la dashboard distribuisce Flow dall'App Store, consegna al chart la propria chiave pubblica (`embernetSignin.publicKey`), e da allora la dashboard è la via d'ingresso. Mette un token che ha firmato in `X-Embernet-Assertion` su ogni richiesta che inoltra, websocket dell'editor compreso, e Flow lo verifica con quella chiave: la firma (ES256), l'emittente (`embernet-dashboard`), che sia stato creato per questa app in questo tenant (l'audience è `<tenant>/<release>`, quindi un token per un'altra app qui non apre nulla) e la sua scadenza (circa un minuto, quindi non c'è nulla da revocare e un ruolo cambiato nella dashboard arriva alla richiesta successiva).
+Quando la dashboard distribuisce Flow dall'App Store, passa al chart la sua chiave pubblica (`embernetSignin.publicKey`). Da lì in poi la dashboard è la via d'accesso. Mette un token firmato da lei in `X-Embernet-Assertion` su ogni richiesta che inoltra, websocket dell'editor compreso. Flow verifica quattro cose con quella chiave: la firma (ES256), l'emittente (`embernet-dashboard`), che sia stato creato per questa app in questo tenant e la scadenza. L'audience è `<tenant>/<release>`, quindi un token per un'altra app qui non apre nulla. La scadenza è di circa un minuto, quindi non c'è nulla da revocare e un ruolo cambiato nella dashboard vale dalla richiesta successiva.
 
-Il permesso viene dalla mappa dei ruoli del tenant nella dashboard: `*` è accesso completo, `read` è sola lettura (i flussi, la palette, le impostazioni e lo stato, e nulla che li modifichi, niente registro dei deploy e niente inject). Un ruolo che non sia nessuno dei due, o nessun ruolo, non ottiene accesso. Chi accede così compare nel registro dei deploy e nella traccia di audit come `dashboard:<email>`.
+Il permesso arriva dalla mappa dei ruoli del tenant nella dashboard. `*` è accesso completo. `read` è sola lettura: copre i flussi, la palette, le impostazioni e lo stato, senza poter cambiare nulla, senza log dei deploy e senza inject. Un ruolo che non sia né l'uno né l'altro, o nessuno, non ha accesso. Chi entra così compare nel log dei deploy e nel registro di audit come `dashboard:<email>`.
 
-Disattivato a meno che la chiave sia impostata. Senza chiave Flow ignora l'intestazione e si comporta come ha sempre fatto. Con una chiave, un token errato viene rifiutato senza appello e nient'altro nella richiesta lo salva. L'accesso amministratore e i token bearer continuano a funzionare accanto, ed è l'accesso di emergenza per il personale e l'automazione, e l'editor mostra "Open this from the EmberCORE dashboard" al posto del proprio modulo di accesso (`embernetSignin.hideLoginForm`).
+Disattivato finché non imposti la chiave. Senza chiave, Flow ignora l'header e si comporta come sempre. Con una chiave, un token sbagliato viene rifiutato del tutto e nient'altro nella richiesta lo salva. Il login amministratore e i token bearer continuano a funzionare accanto, come accesso di emergenza per il personale e l'automazione. L'editor mostra «Aprilo dalla dashboard EmberCORE» al posto del proprio modulo di accesso (`embernetSignin.hideLoginForm`).
 
-Su un pod che eseguite voi stessi, montate il PEM e impostate `HOTLOOP_FLOW_ASSERTION_PUBLIC_KEY_FILE` e `HOTLOOP_FLOW_ASSERTION_AUDIENCE`; Flow rifiuta di avviarsi con una chiave che non riesce a leggere o senza audience.
+Su un pod che gestisci tu, monta il PEM e imposta `HOTLOOP_FLOW_ASSERTION_PUBLIC_KEY_FILE` e `HOTLOOP_FLOW_ASSERTION_AUDIENCE`. Flow rifiuta di partire con una chiave che non riesce a leggere o senza audience.
 
 ### I valori che toccherete davvero
 
@@ -131,7 +131,7 @@ Su un pod che eseguite voi stessi, montate il PEM e impostate `HOTLOOP_FLOW_ASSE
 | `metrics.serviceMonitor.enabled` | disattivato | Scraping con Prometheus Operator. |
 | `ingress.enabled` | disattivato | Se lo volete raggiungibile dall'esterno del cluster. |
 
-Anche un render predefinito deve coincidere con i valori predefiniti del binario, così un'impostazione in `values.yaml` fa sempre nel processo ciò che dice.
+Ogni valore `trace.*`, `store.*`, `history.*`, `audit.*` e `tests.*` deve finire nel campo con lo stesso nome in `config.yaml`. Anche un render predefinito deve coincidere con i valori predefiniti del binario, quindi un'impostazione in `values.yaml` fa sempre nel processo ciò che dice.
 
 Il Service ascolta sulla 8080 e inoltra alla 1880 del binario. Tutto il resto è documentato accanto al valore in `charts/hotloop-flow/values.yaml`.
 
@@ -139,9 +139,9 @@ Il Service ascolta sulla 8080 e inoltra alla 1880 del binario. Tutto il resto è
 
 ## Podman con Quadlet
 
-Per una singola macchina che non esegue Kubernetes: un PC industriale, un gateway, una VM accanto all'historian. Quadlet trasforma un breve file di unità in un servizio systemd che esegue il container, così Flow parte all'avvio, riparte quando muore e scrive nel journal come tutto il resto sulla macchina.
+Per un solo dispositivo che non esegue Kubernetes: un PC industriale, un gateway, una VM accanto allo storico. Quadlet trasforma un breve file di unità in un servizio systemd che esegue il container. Flow parte quindi all'avvio, si riavvia se muore e scrive nel journal come tutto il resto sul dispositivo.
 
-Serve un Podman che includa Quadlet (esiste `/usr/libexec/podman/quadlet`). I passaggi qui sotto sono stati eseguiti esattamente come scritti, come root, su Podman 4.9.3 con l'immagine 2.0.5: è partito, ha accettato un accesso, ha accettato un deploy ed è tornato dopo `systemctl restart` con i flussi e le credenziali cifrate intatti.
+Ti serve un Podman che includa Quadlet (`/usr/libexec/podman/quadlet` esiste). I passaggi qui sotto sono stati eseguiti esattamente come scritti, come root, su Podman 4.9.3 con l'immagine 2.0.5. Flow è partito, ha accettato un login, ha accettato un deploy ed è tornato dopo `systemctl restart` con i flussi e le credenziali cifrate intatti.
 
 **1. Tenete i due segreti fuori dal file di unità.** I segreti Podman vivono fuori da esso, così l'unità può essere copiata, committata e revisionata senza portare con sé nulla di importante.
 
@@ -151,7 +151,7 @@ printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.23.2 \
 printf '%s' "$(openssl rand -hex 32)" | podman secret create hotloop-flow-credential-secret -
 ```
 
-Il `printf '%s' "$(...)"` toglie l'a capo finale. Senza di esso l'a capo diventa parte del segreto, e un hash con un a capo in fondo non corrisponde a nulla.
+`printf '%s' "$(...)"` elimina il newline finale. Senza, il newline diventa parte del segreto, e un hash con un newline in fondo non corrisponde a nulla.
 
 **2. L'unità.** `/etc/containers/systemd/hotloop-flow.container`:
 
@@ -190,11 +190,11 @@ systemctl start hotloop-flow.service
 journalctl -u hotloop-flow -f
 ```
 
-Quadlet genera il servizio con `daemon-reload`, e la sezione `[Install]` è ciò che lo avvia all'avvio. Non c'è alcun passaggio `systemctl enable`: la documentazione di Podman dice che un'unità generata non può essere abilitata, e il generatore applica `[Install]` da sé.
+Quadlet genera il servizio con `daemon-reload`, e la sezione `[Install]` lo avvia all'avvio. Non serve alcun passaggio `systemctl enable`. La documentazione di Podman dice che un'unità generata non può essere abilitata, e il generatore applica da sé `[Install]`.
 
 Rootless funziona allo stesso modo con il file in `~/.config/containers/systemd/`, `systemctl --user` al posto di `systemctl` e `WantedBy=default.target`. Eseguite anche `loginctl enable-linger <user>`, altrimenti systemd ferma i servizi di quell'utente quando si disconnette, e Flow con loro. È il comportamento documentato di [Podman](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html) e di systemd. L'unità rootful qui sopra è quella che abbiamo eseguito.
 
-**L'invio alle altre stazioni del tenant** da questa unità richiede quattro impostazioni e due segreti Podman montati come file (vedere [Invio alle stazioni di un tenant](/it/flow/stations/)). Create i segreti con `podman secret create`, poi aggiungete a `[Container]`:
+**Inviare alle altre stazioni del tenant** da questa unità richiede quattro impostazioni e due segreti Podman montati come file (vedi [Inviare alle stazioni di un tenant](/it/flow/stations/)). Crea i segreti con `podman secret create`, poi aggiungi a `[Container]`:
 
 ```ini
 Environment=HOTLOOP_FLOW_STATIONS_DASHBOARD_URL=https://dashboard.example
@@ -205,9 +205,9 @@ Secret=hotloop-flow-dashboard-token,type=mount,target=stations-dashboard-token
 Secret=hotloop-flow-station-token,type=mount,target=stations-deploy-token
 ```
 
-Tutte e quattro le impostazioni o nessuna: Flow rifiuta di avviarsi con solo alcune. Il token di deploy si crea con `hotloop-flow token` e si dà a ogni stazione come token API con `flows.read`, `flows.write` e `status.read`.
+Tutte e quattro le impostazioni o nessuna: Flow rifiuta di partire con solo alcune. Crea il token di deploy con `hotloop-flow token` e daglielo a ogni stazione come token API con `flows.read`, `flows.write` e `status.read`.
 
-**Una coppia di failover** sono due unità come questa, ciascuna con il proprio volume, e le stesse tre righe in ogni sezione `[Container]` (vedere [Standby caldo con un lease](/it/flow/failover/)); il nome host della seconda unità è il proprio, quindi le due non condividono mai un nome di titolare:
+**Una coppia di failover** sono due unità come questa, ognuna con il proprio volume e le stesse tre righe in ogni sezione `[Container]` (vedi [Una standby a caldo con lease](/it/flow/failover/)). Il nome host della seconda unità è suo, quindi le due non condividono mai un nome di titolare:
 
 ```ini
 Environment=HOTLOOP_FLOW_FAILOVER_URL_FILE=/run/secrets/flow-lease-url
@@ -217,7 +217,7 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 
 **Aggiornare** significa cambiare il tag in `Image=`, poi `daemon-reload` e `restart`. Flussi, credenziali e segreto restano dove erano. Fissate il tag. `:latest` in un impianto industriale significa scoprire cosa è cambiato quando si rompe.
 
-**Attivare funzioni** significa altre righe `Environment=`: `HOTLOOP_FLOW_EXEC_ENABLED` e `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS`, `HOTLOOP_FLOW_DISCOVERY_ENABLED` e `HOTLOOP_FLOW_DISCOVERY_CIDRS`, e il resto della tabella nel [README](/it/flow/configuration/#variabili-dambiente). Per le impostazioni solo da file (TTL di sessione, generazioni di backup, timeout), montate un file YAML e puntate `HOTLOOP_FLOW_CONFIG` su di esso.
+**Attivare le funzioni** richiede altre righe `Environment=`. Sono `HOTLOOP_FLOW_EXEC_ENABLED` e `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS`, `HOTLOOP_FLOW_DISCOVERY_ENABLED` e `HOTLOOP_FLOW_DISCOVERY_CIDRS`, e il resto della tabella nel [README](/it/flow/configuration/#variabili-dambiente). Per le impostazioni solo da file (TTL di sessione, generazioni di backup, timeout), monta un file YAML e punta `HOTLOOP_FLOW_CONFIG` a esso.
 
 Per la discovery su un segmento OT, `Network=host` dà al container le interfacce della macchina. Stesso compromesso della modalità `host` su Kubernetes: un'istanza per porta.
 
@@ -235,12 +235,12 @@ podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   ghcr.io/hotloop-io/hotloop-flow:2.23.2
 ```
 
-Poi aprite <http://localhost:1880>. Quel segreto delle credenziali è nuovo a ogni esecuzione del comando, quindi una credenziale salvata in un'esecuzione non può essere letta nella successiva. Va bene per dare un'occhiata. È esattamente per questo che l'installazione Quadlet lo tiene in un segreto Podman.
+Poi apri <http://localhost:1880>. Quel segreto delle credenziali è nuovo a ogni esecuzione del comando, quindi una credenziale salvata in un'esecuzione non è leggibile nella successiva. Va bene per dare un'occhiata. È esattamente per questo che l'installazione Quadlet lo tiene in un segreto Podman.
 
-L'immagine è distroless non root senza shell, quindi non c'è nulla in cui fare `exec`, e nulla da cui spostarsi per chi ottenga esecuzione di codice.
+L'immagine è distroless non root senza shell, quindi non c'è nulla in cui fare `exec` e nulla da cui fare pivot.
 
 ---
 
 ## Backup
 
-Tutto ciò che vale la pena conservare è in `/data`: `flows.json`, `credentials.json`, da `flows.json.bak.1` a `.bak.3`, il registro dei deploy in `deployments/` (un file per deploy), la traccia di audit in `audit.log`, le registrazioni a due fattori in `mfa.json` e le sessioni di accesso in `sessions.json`. I record del registro e le registrazioni sono cifrati con lo stesso segreto delle credenziali, e le sessioni sono hash. `git-mirror/` è solo un clone, ricostruito dal repository se va perso. Fate il backup della directory e del segreto delle credenziali, **separatamente**. Il file delle credenziali è inutile senza il segreto, ed è questo il punto, e un backup che contiene entrambi nello stesso posto è un backup che consegna entrambi a chiunque lo rubi.
+Tutto ciò che vale la pena conservare sta in `/data`. Sono `flows.json`, `credentials.json`, `flows.json.bak.1` fino a `.bak.3`, il log dei deploy in `deployments/` (un file per deploy), il registro di audit in `audit.log`, le iscrizioni all'autenticazione a due fattori in `mfa.json` e le sessioni di accesso in `sessions.json`. I record del log e le iscrizioni sono cifrati con lo stesso segreto delle credenziali, e le sessioni sono hash. `git-mirror/` è solo un clone, ricostruito dal repository se va perso. Fai il backup della directory e del segreto delle credenziali, **separatamente**. Il file delle credenziali è inutile senza il segreto, ed è questo il punto. Un backup che tiene entrambi nello stesso posto li consegna a chi lo ruba.

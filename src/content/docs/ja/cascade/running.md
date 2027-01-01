@@ -8,7 +8,7 @@ description: "Podman Quadletまたはk3sのHelmでCascadeを実行します。SQ
 バージョンを手動で取得するには次のようにします。
 
 ```sh
-podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
+podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.7
 ```
 
 ユニットは`:stable`に従い、Podmanの自動更新タイマーがそれを更新します。
@@ -16,7 +16,7 @@ podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
 k3sでは、`charts/hotloop-cascade`がHelmチャートです。
 
 ```sh
-helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
+helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.7
 ```
 
 チャートは、EmberNETダッシュボードが読むラベルをServiceとエディタのPodに付けます。そのため、ストアから展開したCascadeは、Running AppsにLAUNCHボタン付きで表示されます。表示内容を変えるには、`gui.appName`、`gui.port`、`gui.displayName` を設定します。

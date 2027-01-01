@@ -1,9 +1,9 @@
 ---
-title: "ワイヤー上の内容"
-description: "HotLoop Transmitter が送る NetworkMessage と DataSetMessage をバイト単位で、それぞれを定める OPC 10000-14 と 10000-6 の節とともに説明します。"
+title: "Transmitter パケットのバイト構造"
+description: "HotLoop Transmitter が送る NetworkMessage と DataSetMessage をバイト単位で読み、各バイトを定める OPC 10000-14 と 10000-6 の節も確認できます。"
 ---
 
-以下のすべてのバイトは、2026-10-31 に reference.opcfoundation.org で読んだ OPC 10000-14 (パート 14、PubSub) バージョン 1.05 と OPC 10000-6 (パート 6、マッピング) に基づいています。バイトがおかしく見えたときに開く先が、節番号です。ほかのベンダーのパケットを見て知ったことは、ここには何もありません。
+以下のバイトはすべて、OPC 10000-14 (Part 14, PubSub) バージョン 1.05 と OPC 10000-6 (Part 6, マッピング) に基づきます。どちらも 2026-10-31 に reference.opcfoundation.org で読みました。バイトの内容に疑問があれば、示した節番号を開いてください。ここに書いたことは、他社製品のパケットを見て知ったものではありません。
 
 パブリッシャーブロック 1 つが、発行間隔ごとに NetworkMessage 1 つを送ります。NetworkMessage は DataSetMessage 1 つ、つまり Data Key Frame を運ぶので、すべてのメッセージにすべてのフィールドが入ります。1.1.0 以降は、`bTimestamp` が FALSE でない限り、すべてのメッセージが NetworkMessage と DataSetMessage の両方に PLC の時計のタイムスタンプを持ちます。FALSE のときのバイトは 1.0.0 とまったく同じです。表は両方を示し、「タイムスタンプあり」と記した行はタイムスタンプがオンのときだけ存在します。
 
@@ -44,11 +44,11 @@ Count が 1 なので、ペイロードに Sizes 配列はありません。ブ�
 
 `AddDataSet` の後、PayloadHeader の Count は DataSet の数で、各 DataSetWriterId を並べ、ペイロードは Sizes 配列(DataSetMessage ごとに UInt16 のバイトサイズ 1 つ、7.2.4.5.3)で始まり、続いて DataSetMessage が順に並びます。DataSet 1 はブロック自身の writer id、シーケンス番号、ConfigurationVersion を使い、他の DataSet はそれぞれ独自の writer id、メジャーバージョン、DataSetMessage シーケンス番号を持ちます。NetworkMessage の Timestamp とすべての DataSetMessage の Timestamp は同じ時刻です。`AddDataSet` がなければ、メッセージは従来どおり Count 1 で Sizes はありません。
 
-## デルタフレームと KeepAlive
+## デルタフレームと KeepAlive は変わった分だけを送ります
 
 `bDeltaFrames` を使うと、DataSetFlags2(ビット 0~3)の DataSetMessage タイプは、キーフレームが 0、Data Delta Frame が 1、KeepAlive が 3 になり、Timestamp ビットは従来どおりです。最初にキーフレームが出て、以降 `uiKeyFrameEvery` メッセージごとに出ます。その間、ブロックは各フィールドの変数(とそのステータス)を直前のメッセージが運んだ内容と比べます。デルタフレームは、変化したフィールドの `FieldCount`(UInt16)に続き、各フィールドの 0 始まりの `FieldIndex`(UInt16)とその Variant が並びます。何も変わらなければ、メッセージは KeepAlive、つまりペイロードのない DataSetMessage ヘッダーです。KeepAlive は次の DataSetMessage のシーケンス番号を運び、その番号は消費せず、NetworkMessage のシーケンス番号は数えます。RawData の DataSet は常にキーフレームを送ります。
 
-## タイムスタンプ
+## タイムスタンプは PLC 自身のクロックから取得します
 
 ブロックはメッセージごとに 1 回、`SysTimeRtcHighResGet`(ランタイムが提供するシステムライブラリ SysTimeRtc)で PLC のリアルタイムクロックを読みます。値は 1970-01-01 UTC からのミリ秒で、`milliseconds * 10000 + 11644473600 * 10000000` を DateTime として書きます。1 つのメッセージの 2 つのタイムスタンプは、この 1 つの値です。ランタイムが高分解能の呼び出しに答えられない場合や `bHighResTimestamp` が FALSE の場合は、`SysTimeRtcGet`(整数秒)を読み、1.1.0 と同じく `(seconds + 11644473600) * 10000000` を書きます。ここから次の 2 点が言えます:
 
@@ -93,6 +93,6 @@ CODESYS の WSTRING は UTF-16 で、何の仮定も要りません。16 ビッ�
 
 これは OPC Foundation 自身のリファレンススタックの読み方です。UA-.NETStandard(コミット `fcfc84eab5c105780d7268474a47d344d100aca1`)の `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs` の 389 行目から 403 行目は、文字列は "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding" と述べ、配列については "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements" と述べています。593 行目から 648 行目の `TryReadPaddedArray` がそれを実装し、`tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` がそれを検証します。残りは `docs/PROOF.md` にあります。
 
-## サイズ
+## すべてのメッセージは 1 パケットに収まります
 
 ブロックは 1472 バイトのバッファにメッセージを組み立てます。イーサネットのペイロード 1500 バイトから IP の 20 バイトと UDP の 8 バイトを引いた値で、メッセージが断片化することはありません。収まらないフィールドリストは、ブロックをエラー `TooBig` で `ConfigError` にし、切り詰めはしません。Variant エンコーディングで 250 要素の REAL 配列は 1005 バイトなので、その配列とヘッダーのメッセージは収まり、2 つは収まりません。

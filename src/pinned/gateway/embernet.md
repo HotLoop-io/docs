@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Gateway on the EmberNET docs"
-description: "The docs.embernet.ai pages that cover HotLoop Gateway: its App Store listing and every page that mentions it."
+title: "Deploy HotLoop Gateway from the App Store"
+description: "Find every docs.embernet.ai page on HotLoop Gateway, from its App Store listing to the platform pages that cover deploying it."
 sidebar:
   label: "On the EmberNET docs"
 ---
 
-HotLoop Gateway is the full historian, alarm server, automation engine, and MCP surface. EmberNET packages and deploys it from the App Store, and the EmberNET docs cover that side.
+One install from the EmberNET App Store gives you HotLoop Gateway with the historian, alarm server, automation engine and MCP. The EmberNET docs cover how it runs there.
 
-Where it is on the EmberNET docs:
+Find HotLoop Gateway on the EmberNET docs:
 
 - [HotLoop Gateway on EmberNET](https://embernet.ai/docs/app-store/hotloop)
 - [App Store Overview](https://embernet.ai/docs/app-store/overview)

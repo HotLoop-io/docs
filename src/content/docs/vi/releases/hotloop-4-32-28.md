@@ -5,4 +5,4 @@ sidebar:
   label: "4.32.28"
 ---
 
-4.32.28 là bản dựng đa kiến trúc của 4.32.27: cùng một mã, dựng cho arm64 (và arm/v7 với Edge, IoT và Relay) ngoài amd64. Mọi thứ trong 4.32.27 đều có trong đó. Hãy đọc [4.32.27](/releases/hotloop-4-32-27/) để biết đã thay đổi những gì.
+4.32.28 là bản dựng đa kiến trúc của 4.32.27: cùng một mã, dựng cho arm64 (và arm/v7 với Edge, IoT và Relay) ngoài amd64. Mọi thứ trong 4.32.27 đều có trong đó. Hãy đọc [4.32.27](/vi/releases/hotloop-4-32-27/) để biết đã thay đổi những gì.

@@ -1,11 +1,11 @@
 ---
-title: "HotLoop Transmitter API: Referenz"
-description: "Jeder Eingang, Ausgang und jede Methode des Publisher-Funktionsbausteins von HotLoop Transmitter."
+title: "Transmitter-API: jeder Eingang, jede Methode"
+description: "Schlagen Sie jeden Eingang, Ausgang und jede Methode des Publisher-Funktionsbausteins von HotLoop Transmitter nach und konfigurieren Sie ohne Raten."
 ---
 
-Alles liegt im Namensraum `HLTX`. Der Baustein ist `HLTX.FB_HLTX_Publisher`.
+Alles liegt im Namensraum `HLTX`, und der Baustein heißt `HLTX.FB_HLTX_Publisher`.
 
-## Eingänge
+## Eingänge: den Publisher konfigurieren
 
 | Eingang | Typ | Standard | Bedeutung |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Alles liegt im Namensraum `HLTX`. Der Baustein ist `HLTX.FB_HLTX_Publisher`.
 | `bHighResTimestamp` | BOOL | TRUE | stempelt mit der Millisekundenzeit der Uhr, wenn die Runtime sie hat. FALSE stempelt ganze Sekunden, wie 1.1.0 es tat |
 | `tRetry` | TIME | T#2S | wie lange gewartet wird, bevor der Socket nach zehn fehlgeschlagenen Sendungen in Folge neu geöffnet wird |
 
-## Ausgänge
+## Ausgänge: Zustand und Zähler des Bausteins lesen
 
 | Ausgang | Typ | Bedeutung |
 |---|---|---|
@@ -46,7 +46,7 @@ Alles liegt im Namensraum `HLTX`. Der Baustein ist `HLTX.FB_HLTX_Publisher`.
 | `udiLastCallUs`, `udiMaxCallUs` | UDINT | Mikrosekunden im letzten Aufruf des Bausteins und der längste seit Aktivierung oder `Clear()` |
 | `udiMaxEncodeUs`, `udiMaxSendUs` | UDINT | die längste Zeit für den Aufbau einer Nachricht und im Sendeaufruf selbst, seit Aktivierung oder `Clear()` |
 
-## Methoden
+## Methoden: die zu veröffentlichenden Felder hinzufügen
 
 Fügen Sie die Felder einmal vor dem ersten Aufruf hinzu, in der Reihenfolge, in der ein Empfänger sie lesen soll. Jede Methode liefert TRUE, wenn das Feld angenommen wurde. Bis zu 128 Felder.
 
@@ -63,18 +63,18 @@ Fügen Sie die Felder einmal vor dem ersten Aufruf hinzu, in der Reihenfolge, in
 
 Der Baustein behält die Adressen, die Sie ihm geben. Rufen Sie nach einer Online-Änderung, die Variablen verschiebt, also `Clear()` auf und fügen Sie die Felder neu hinzu. WORD, DWORD und LWORD gehen über die gleich große Methode als UINT, UDINT und ULINT hinein.
 
-## Aufruf
+## Einmal pro Zyklus aus einer einzigen Task aufrufen
 
 Rufen Sie die Instanz einmal pro Zyklus aus einer einzigen Task auf. Rufen Sie eine Instanz nicht aus zwei Tasks auf. Mehrere Publisher in einem Programm sind in Ordnung, und jeder hat seinen eigenen Socket; geben Sie jedem seine eigene Writer-Group-ID und DataSetWriter-ID.
 
-## FB_HLTX_TaskInfo: die Zykluszeiten einer Task
+## FB_HLTX_TaskInfo: die Zykluszeiten einer Task lesen
 
-Ein Baustein liest die eigenen Task-Statistiken der Runtime, die Zahlen des CODESYS-Task-Monitors, in einfache Variablen. Die Zykluszeit einer Task erreicht so HotLoop, EmberCORE und jeden OPC-UA-Client als Variable Ihres Programms. Nennen Sie die Instanz `HLTX_Task<Name>`: HotLoop liest sie wie jede Variable, HotLoop for CODESYS behält jede `HLTX_Task`-Variable ohne Änderung am Profil, und EmberCORE führt die Task unter den Zykluszeiten dieser Runtime auf.
+Ein Baustein liest die eigenen Task-Statistiken der Runtime, die Zahlen des CODESYS-Task-Monitors, in einfache Variablen. Die Zykluszeit einer Task erreicht so HotLoop, EmberCORE und jeden OPC-UA-Client als Variable Ihres Programms. Nennen Sie die Instanz `HLTX_Task<name>`: HotLoop liest sie wie jede Variable, HotLoop for CODESYS behält jede `HLTX_Task`-Variable ohne Änderung am Profil, und EmberCORE führt die Task unter den Zykluszeiten dieser Runtime auf.
 
 ```iecst
-GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // in der Symbolkonfiguration exportieren
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
 
-// am Ende des Programms, das in der Task läuft
+// at the end of the program that runs in the task
 GVL_Scan.HLTX_TaskMain();
 ```
 
@@ -92,6 +92,6 @@ GVL_Scan.HLTX_TaskMain();
 | `bValid` | TRUE, sobald der Baustein die Task gelesen hat |
 | `udiResult` | das eigene Ergebnis der Runtime beim letzten Lesen, 0 ist in Ordnung |
 
-### Aufruf
+### Eine Instanz pro Task
 
 Rufen Sie eine Instanz pro Task einmal je Zyklus am Ende eines Programms auf, das in dieser Task läuft, damit `udiCycleUs` der gerade beendete Zyklus ist. Der Baustein liest Zähler und schreibt nichts in die Runtime. Geben Sie jeder Task eine eigene Instanz: Eine Instanz, die aus zwei Tasks aufgerufen wird, meldet die Task, die sie zuletzt aufgerufen hat.

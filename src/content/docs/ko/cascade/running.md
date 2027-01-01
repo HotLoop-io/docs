@@ -8,7 +8,7 @@ description: "Podman Quadlet 또는 k3s의 Helm으로 Cascade를 실행합니다
 버전을 직접 받으려면 다음과 같이 합니다.
 
 ```sh
-podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
+podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.7
 ```
 
 유닛은 `:stable`을 따르며 Podman의 자동 업데이트 타이머가 이를 갱신합니다.
@@ -16,7 +16,7 @@ podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
 k3s에서는 `charts/hotloop-cascade`가 Helm 차트입니다.
 
 ```sh
-helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
+helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.7
 ```
 
 차트는 EmberNET 대시보드가 읽는 레이블을 Service와 편집기 파드에 붙입니다. 그래서 스토어에서 배포한 Cascade는 Running Apps에 LAUNCH 버튼과 함께 나타납니다. 표시되는 내용을 바꾸려면 `gui.appName`, `gui.port`, `gui.displayName`을 설정하세요.

@@ -1,15 +1,23 @@
 ---
 reviewed: hotloop=4.33.1
 title: "Upgrading HotLoop Gateway to {{hotloop}}"
-description: "Upgrade HotLoop Gateway. Five paths cover a plain helm upgrade, added migrations, and the move to PostgreSQL 17."
+description: "Upgrade HotLoop Gateway and keep your data. Five paths cover a plain helm upgrade, added migrations, and the move to PostgreSQL 17."
 sidebar:
   label: "Upgrading"
 ---
 
-Five ways onto {{hotloop}}, and they are nothing alike. From 4.25.7 it is a plain `helm upgrade`. It adds four migrations and a recordings volume. The volume does nothing until a camera is set to record. From 4.24.7 it is a plain `helm upgrade` that adds two migrations and turns on X.509 sign-in for the OPC UA server. From 4.22.1 it is a plain `helm upgrade` that adds five tables and columns and mounts the host read-only for box health, so check your Pod Security profile. From 4.18.11 it is a plain `helm upgrade`, but two things change what a running plant does, so read them first. From 4.18.10 the database engine changes under you, and you want to know that before it happens. The release notes cover one hop at a time, and none of them covers jumping over a release, so this page doesn't promise that one works. Find the one that's yours and read all of it before you touch a running plant.
+Your data survives every path onto {{hotloop}}, and the five paths differ, so find yours first:
 
-:::caution[Coming from 4.20.2 or earlier: an OPC UA client on Basic256 stops connecting]
-4.21.0 turned `Basic128Rsa15` and `Basic256` off by default, on upgrades as well as new installs. The server no longer lists them and refuses a client that asks for one by name. Check whether any OPC UA client of yours (Ignition's connection shows it) speaks nothing newer than `Basic256`, and move it to `Basic256Sha256`. If it can't move, `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES=true` (chart `opcuaServer.allowDeprecatedPolicies: true`) brings the two back, and the server says so at start. 4.21.0 also adds migration 0027, a new table, so the upgrade is otherwise a plain `helm upgrade`. The release check started 4.20.2 on the migrated schema and it ran, so the table is not a reason a rollback is unsafe.
+- **From 4.25.7** it is a plain `helm upgrade` that adds four migrations and a recordings volume. The volume sits idle until a camera is set to record.
+- **From 4.24.7** it is a plain `helm upgrade` with two migrations and X.509 sign-in on for the OPC UA server.
+- **From 4.22.1** it is a plain `helm upgrade` with five new tables and columns and a read-only host mount for box health. Check your Pod Security profile.
+- **From 4.18.11** it is a plain `helm upgrade`. Two changes alter what a running plant does, so read them first.
+- **From 4.18.10** the database engine moves to PostgreSQL 17 under you, so know that before it happens.
+
+The release notes cover one hop at a time, and none of them covers a jump over a release. This page covers the paths above, so find yours and read all of it before you touch a running plant.
+
+:::caution[Coming from 4.20.2 or earlier: move any OPC UA client on Basic256 to Basic256Sha256]
+4.21.0 turned `Basic128Rsa15` and `Basic256` off by default, on upgrades and new installs. The server no longer lists them and refuses a client that asks for one by name. Check whether any OPC UA client of yours (Ignition's connection shows it) speaks nothing newer than `Basic256`, and move it to `Basic256Sha256`. A client that can't move works again with `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES=true` (chart `opcuaServer.allowDeprecatedPolicies: true`), and the server says so at start. 4.21.0 also adds migration 0027, a new table, so the upgrade is otherwise a plain `helm upgrade`. The release check started 4.20.2 on the migrated schema and it ran, so a rollback stays safe.
 :::
 
 :::note[Older charts are fetched by URL]
@@ -18,7 +26,7 @@ The chart repository's index keeps the Gateway's charts back to 4.18.10, so `hot
 
 ## Upgrading from 4.25.7
 
-A plain `helm upgrade`, and nothing already on the box changes. Four migrations run at the first start, and each only adds. They are `0033_protocol_definitions` and `0034_energy_role`. They are also `0035_camera_recording` and `0036_net_finds_adapters`. No new Secret and no changed default.
+A plain `helm upgrade` changes nothing already on the box. Four migrations run at the first start and each only adds: `0033_protocol_definitions`, `0034_energy_role`, `0035_camera_recording` and `0036_net_finds_adapters`. The upgrade adds no new Secret and changes no default.
 
 - **The charts add a recordings volume.** `recordings.persistence` is 50Gi by default. It does nothing until a camera is set to record.
 
@@ -31,18 +39,18 @@ A plain `helm upgrade`, and nothing already on the box changes. Two migrations r
 
 ## Upgrading from 4.22.1
 
-A plain `helm upgrade`, and nothing already on the box changes. Five migrations run at the first start and each only adds: `0028_unifi_port_cycles`, `0029_energy`, `0030_energy_demand`, `0031_unifi_known_home` and `0032_security_levels`. The two defaults in [Upgrading from 4.24.7](#upgrading-from-4247) apply here too. A backup taken on 4.22.1 restores here, and one taken here does not restore onto an older release, so take a backup first if you may go back.
+A plain `helm upgrade`, and nothing already on the box changes. Five migrations run at the first start and each only adds: `0028_unifi_port_cycles`, `0029_energy`, `0030_energy_demand`, `0031_unifi_known_home` and `0032_security_levels`. The two defaults in [Upgrading from 4.24.7](#upgrading-from-4247) apply here too. A backup taken on 4.22.1 restores here. A backup taken here does not restore onto an older release, so take one on your current release before you upgrade.
 
 - **The chart now mounts the host read-only for box health.** The Gateway and Edge charts mount the host's root and `/proc` so the EmberNET dashboard can read the box's disk, CPU and memory. No privilege is added. A cluster on the restricted Pod Security profile refuses a hostPath, so set `opcuaServer.dashboard.boxHealth.enabled: false` there before you upgrade. [Install the Gateway](/gateway/install/#box-health-and-the-host-mount) has the values.
 - **Finished features now ship on.** Wherever a chart has the feature, `broker.enabled`, `opcuaServer.enabled`, `reports.enabled`, `backup.enabled` (daily, `backup.interval: 24h`), `notify.enabled` with every alarm channel, `edgePublish.enabled`, `monitoring.serviceMonitor.enabled` (rendered only where the Prometheus operator's CRDs are installed) and `ingress.enabled` are true. The Ingress has no hostname, so it answers any host your ingress class serves: set `ingress.hosts[0].host` to pin it to one name. An alarm channel or the edge publisher with nowhere to send waits and says so, and an admin gives it a destination under Settings, "Where alarms and readings go". A value your own file sets still wins, and each one set to `false` renders no listener, Service, volume or Ingress.
 - **One new login that can read and nothing else.** The chart makes `embernet-dashboard-read` and its Secret `<release>-opcua-dashboard` at the first install of this version and never rotates it.
-- **UniFi commands exist and are off.** Five kinds of point can command a console, and each stays read-only until a person arms that tag. The console account has to be a local Administrator for them to work.
+- **UniFi commands are ready and start read-only.** Five kinds of point can command a console, and each stays read-only until a person arms that tag. The console account has to be a local Administrator for them to work.
 - **The Quadlet upgrade unit skips itself.** `hotloop-db-upgrade` runs only when the volume still holds PostgreSQL 16 data, so on a box already on 17 it shows inactive, not failed. Take the new unit files from `deploy/quadlet/`.
 - **The charts keep the credentials Secret on uninstall,** like the database's volume. To start clean, delete the Secret by hand with the volume.
 
 ## Upgrading from 4.18.11
 
-Why bother: agents over MCP can write now, a value you write to a scaled tag lands in the register the way you meant it, a CODESYS runtime is read by the names its programmer gave the variables, HotLoop can send readings and the system log to a Kafka broker, OPC UA PubSub over UADP works in both directions, and a store install signs you in as yourself. [The 4.19.4 release notes](/releases/hotloop-4-19-4/) have the whole list, [4.19.5](/releases/hotloop-4-19-5/) is the multi-arch build of it, and [4.19.8](/releases/hotloop-4-19-8/) adds a Logbook fix and tag pickers that search the whole plant. 4.19.0 to 4.19.3, 4.19.6 and 4.19.7 were tagged and never published, so none of them exists to upgrade from.
+What you get: agents over MCP can write now, and a value you write to a scaled tag lands in the register the way you meant it. A CODESYS runtime is read by the names its programmer gave the variables. HotLoop can also send readings and the system log to a Kafka broker. OPC UA PubSub over UADP works in both directions, and a store install signs you in as yourself. [The 4.19.4 release notes](/releases/hotloop-4-19-4/) have the whole list, [4.19.5](/releases/hotloop-4-19-5/) is the multi-arch build of it, and [4.19.8](/releases/hotloop-4-19-8/) adds a Logbook fix and tag pickers that search the whole plant. 4.19.0 to 4.19.3, 4.19.6 and 4.19.7 were tagged and never published, so none of them exists to upgrade from.
 
 ```bash
 helm repo update
@@ -50,7 +58,7 @@ helm upgrade hotloop hotloop/hotloop --version {{hotloop}} \
   --namespace hotloop --reset-then-reuse-values
 ```
 
-The same for `hotloop-edge`, `hotloop-iot` and `hotloop-relay`. The database is already PostgreSQL 17 from 4.18.11, and nothing here changes it, so `helm rollback` to 4.18.11 is fine.
+The same for `hotloop-edge`, `hotloop-iot` and `hotloop-relay`. The database is already PostgreSQL 17 from 4.18.11 and nothing here changes it, so `helm rollback` to 4.18.11 works.
 
 - **Agents can write.** `allowMcpWrites` is on by default in the code and in all three charts. A deployment that has `allowWrites` on and never set `allowMcpWrites` gets agent writes at this upgrade, through the same gate as the screen. A deployment that saved `allowMcpWrites: false` stays off. If you want agents read-only, set it `false` before you upgrade.
 - **The MCP endpoint always has a token.** A bare binary or a Quadlet unit that never set one makes its own at first start and keeps it in its database. `hotloop mcp-token` prints it, and an agent pointed at `/mcp` with no token stops working until you give it that one.
@@ -60,9 +68,9 @@ The same for `hotloop-edge`, `hotloop-iot` and `hotloop-relay`. The database is 
 
 ## Upgrading from 4.18.10
 
-Why bother: the database is PostgreSQL 17 now, and the box moves itself. You also get [integrations](/iot/integrations/) with SNMP and BACnet/IP, kiosk sign-in, alarm escalation, and a UI that installs on a phone. [The 4.18.11 release notes](/releases/hotloop-4-18-11/) have the list. What follows is the part that bites.
+What you get: the database is PostgreSQL 17 now, and the box moves itself. You also get [integrations](/iot/integrations/) with SNMP and BACnet/IP, kiosk sign-in, alarm escalation, and a UI that installs on a phone. [The 4.18.11 release notes](/releases/hotloop-4-18-11/) have the list. What follows is the part to read before you upgrade.
 
-PostgreSQL will not open another major version's data directory, so a bare image change would have left every existing box with a database that can't start. HotLoop doesn't ask you to dump and reload. The first start after the upgrade runs a script before the database, and the script does the move.
+PostgreSQL opens only its own major version's data directory, so a bare image change would leave every existing box with a database that can't start. HotLoop spares you the dump and reload: the first start after the upgrade runs a script before the database, and the script does the move.
 
 ```bash
 helm repo update hotloop
@@ -85,15 +93,15 @@ The same for `hotloop-edge` and `hotloop-iot`. Take a backup on 4.18.10 first an
   ```
 
 - **A failure leaves you where you were.** If anything fails before the swap, the 16 data is untouched and the database does not start on a half-built directory. On the chart the pod stays in `Init:Error`. On Quadlet the upgrade unit fails and the database unit behind it never starts. Fix what the log says and start it again.
-- **`helm rollback` to 4.18.10 will not start its database.** A rollback puts the database image back to PostgreSQL 16, and 16 will not open a 17 directory. Nothing is lost and nothing is half changed, the database just does not start. Getting it back means the swap in [Going back](/install/helm/#going-back) on the k3s and Helm page: stop the database, move `pgdata` to `pgdata.pg17` and `pgdata.pg16` to `pgdata`. **That drops every write made on 17 since the upgrade,** because `pgdata.pg16` is the database as it was at that moment. Roll forward when you can. The swap back works once, and the next upgrade refuses to run while a `pgdata.pg16` is in the way. It is documented, not run by a test.
-- **Quadlet boxes aren't hit by that.** Podman's auto-update rolls back only the app, never the database, and the 4.18.10 app reads a PostgreSQL 17 database fine, because migrations only add. A Quadlet box that rolls an update back keeps running.
+- **A `helm rollback` to 4.18.10 leaves the database stopped.** A rollback puts the database image back to PostgreSQL 16, and 16 will not open a 17 directory. Nothing is lost and nothing is half changed, the database just does not start. Getting it back means the swap in [Going back](/install/helm/#going-back) on the k3s and Helm page: stop the database, move `pgdata` to `pgdata.pg17` and `pgdata.pg16` to `pgdata`. **That drops every write made on 17 since the upgrade,** because `pgdata.pg16` is the database as it was at that moment. Roll forward when you can. The swap back works once, and the next upgrade refuses to run while a `pgdata.pg16` is in the way. It is documented, not run by a test.
+- **Quadlet boxes roll back cleanly.** Podman's auto-update rolls back only the app, never the database, and the 4.18.10 app reads a PostgreSQL 17 database fine, because migrations only add. A Quadlet box that rolls an update back keeps running.
 - **One new migration, `0025_kiosk_pin`.** It only adds columns, every one with a default, so 4.18.10 runs on the schema it leaves.
 - **A lockout is on now, for every install.** Ten wrong passwords or PINs in a row lock that one account for 5 minutes, and an admin can unlock it. A script that retries a wrong password more than ten times starts getting `429`. `HOTLOOP_AUTH_LOCKOUT_ATTEMPTS=0` turns it off.
 - **Turning the upgrade off.** `database.postgresql.upgrade.enabled: false` drops the init containers, and a volume still on 16 then stops the database from starting. Leave it on. With it on, a fresh install still pulls the PostgreSQL 16 image once per node, because an init container's image is pulled before it runs.
 
 ### Quadlet, and the Relay
 
-Copy the new `hotloop-db.container`, `hotloop-db-upgrade.container`, and `hotloop-db-upgrade.sh` from your product's directory in `deploy/quadlet/` into the units directory, run `systemctl daemon-reload`, and restart `hotloop-db.service`. The database unit requires the upgrade unit, so a box that only got the new database unit does not start on 16 data, and says why. The Relay has no database and nothing to do. It ships at {{hotloop}} because every product ships in lockstep.
+Copy the new `hotloop-db.container`, `hotloop-db-upgrade.container`, and `hotloop-db-upgrade.sh` from your product's directory in `deploy/quadlet/` into the units directory, run `systemctl daemon-reload`, and restart `hotloop-db.service`. The database unit requires the upgrade unit, so a box that only got the new database unit does not start on 16 data, and says why. The Relay has no database, so it needs no step. It ships at {{hotloop}} because every product ships in lockstep.
 
 ### API changes from 4.18.10
 

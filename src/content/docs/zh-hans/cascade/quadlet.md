@@ -22,7 +22,7 @@ sudo systemctl start hotloop-cascade
 
 `postgres/`。包含数据库、服务器，以及需要时更多的 worker。Postgres 就是队列，所以 worker 都从同一个地方领取任务。数据库位于自己的网络中，不发布任何端口。
 
-先创建三个密钥，只需创建一次。命令在 `postgres/hotloop-cascade.container` 的开头。其中密钥最重要：一旦丢失，所有已存凭据都将无法读取。请把一份副本保存在这台设备以外的地方。
+先是三个密钥，只需创建一次。命令在 `postgres/hotloop-cascade.container` 的顶部。其中的密钥最重要，因为丢失它会让所有已存储的凭据无法读取。请把副本保存在这台设备以外的地方。
 
 ```sh
 cd postgres
@@ -37,7 +37,7 @@ sudo systemctl start hotloop-cascade
 
 ## 设置
 
-`/etc/hotloop-cascade/cascade.env`，每行一个 `NAME=value`，即使为空文件也必须存在（`install` 那一行会创建它）。您可能会用到的有：
+`/etc/hotloop-cascade/cascade.env`，每行一个 `NAME=value`。即使为空也必须存在，`install` 这一行会创建它。您会用到的有：
 
 | 设置 | 作用 |
 |---|---|
@@ -45,7 +45,7 @@ sudo systemctl start hotloop-cascade
 | `HOTLOOP_CASCADE_METRICS_TOKEN` | 要求 `/metrics` 带上 `Authorization: Bearer`。 |
 | `HOTLOOP_CASCADE_FILES_DIR` | 在这个目录中启用文件步骤。也请把它挂载到容器里。 |
 
-单元只设置数据目录、端口和密钥，而且单元里设置的值优先于 env 文件里的值，所以请不要改动这几项。修改之后：`sudo systemctl restart hotloop-cascade`。
+这些单元只设置数据目录、端口和密钥。单元中设置的值优先于 env 文件中的值，所以请不要动它们。更改之后：`sudo systemctl restart hotloop-cascade`。
 
 ## 检查
 
@@ -65,18 +65,18 @@ sudo podman exec hotloop-cascade /usr/local/bin/hotloop-cascade workflows import
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-定时器触发时，Podman 拉取 `:stable`，如果摘要变了，就用新镜像重启单元。只有当容器通过健康检查后，单元才算启动完成（`Notify=healthy`；检查方式是程序自己查询自己的 `/readyz`，因为镜像里没有 shell，所以写成 JSON 数组）。如果新镜像始终达不到这一步，Podman 会把上一个镜像放回 `:stable` 并启动它。等待时间最长 15 分钟，因为新镜像在启动过程中会迁移数据库。
+触发时，Podman 会拉取 `:stable`，如果摘要变了，就用新镜像重启该单元。只有容器通过健康检查（`Notify=healthy`）后，该单元才算已启动。检查由二进制文件自己询问它的 `/readyz`，因为镜像里没有 shell，所以写成 JSON 数组。如果新镜像始终达不到这一步，Podman 会把上一个镜像放回 `:stable` 并启动它。等待最长 15 分钟，因为新镜像在启动过程中会迁移数据库。
 
 如果想等您发话再更新，就让定时器保持关闭，准备好时运行 `sudo podman auto-update`。如果只想在某个时间窗口内更新，请安装 `update-window.conf`（它的开头说明了做法）。
 
-有两件事回滚无法撤销。迁移只会向前，所以在打开更新之前请先备份。如果某个版本以旧版本读不了的方式修改了表，它的发布说明里会写明。还有数据库：它的镜像固定在一个精确的标签上，而且，因此数据库升级始终是由您来迈出的一步不带更新标签。无法启动的新服务器，把旧镜像放回去就能撤销；而新的数据库镜像可能先启动、修改数据目录，之后才发现是个错误。在 PostgreSQL 18 之内，这只需修改标签，前提是先读发布说明并做好备份。
+有两件事回滚无法撤销。迁移只会向前，所以在开启更新之前请先备份。如果某个版本以旧版本读不了的方式修改了表，它会在发布说明中写明。还有数据库：它的镜像固定在一个确切的标签上，没有更新标签，所以数据库升级始终是由您来做的一步。无法启动的新服务器镜像，把旧镜像放回去即可撤销。新的数据库镜像可以启动、改动数据目录，然后才发现是个错误。在 PostgreSQL 18 之内，这是改一下标签，在阅读发布说明并备份之后。
 
-在 PostgreSQL 方案中，服务器和每个 worker 都是独立的单元，所以无法启动的更新只回滚那一个单元，不会影响旁边的单元。
+在 PostgreSQL 版本中，服务器和每个 worker 都是各自独立的单元。无法启动的更新只会回滚那一个单元，而不会回滚旁边的单元。
 
 ## 测试过什么
 
-这些单元在 Podman 6.1.3 上以 rootless 方式在 systemd 下真实运行过，用本地镜像仓库代替 ghcr.io，除主机端口外，随附的单元未作任何修改。独立方案和 PostgreSQL 方案都测了：首次启动会等待容器健康；更新到新摘要后恢复健康，数据完好，PostgreSQL 方案中数据库容器纹丝未动；更新到启动即退出的镜像时，`podman auto-update` 报告为 `rolled back`，之前的摘要重新健康运行，之前的工作流仍在运行。在 Podman 4.9.3 上以 root 安装时，单元的早期版本在 systemd 下可以启动和重启；而 Quadlet 4.9 不支持 `Notify=healthy`，所以单元还带有 `--sdnotify=healthy`。
+这些单元在 systemd 下以无 root 方式、在 Podman 6.1.3 上真实运行过。本地注册表代替了 ghcr.io，除主机端口外，随附的单元未作任何编辑。独立版和 PostgreSQL 版都做了三项检查。首次启动会等待容器健康。更新到新摘要后恢复健康，数据完好，在 PostgreSQL 版本中数据库容器未受触动。更新到一个启动即退出的镜像时，`podman auto-update` 报告为 `rolled back`，之前的摘要重新健康运行，之前的工作流仍在运行。以 root 安装在 Podman 4.9.3 上时，这些单元的早期版本在 systemd 下启动并重启。4.9 的 Quadlet 不支持 `Notify=healthy`，所以这些单元还带有 `--sdnotify=healthy`。
 
-然后两种方案又以 root 安装的方式各测了一遍，这正是单元所说的运行方式，在 Podman 5.8.7 上、systemd 下、一个一次性的特权容器中，用同一个本地镜像仓库作为 ghcr.io 的镜像，单元未作修改。独立方案：启动等待容器健康；被杀掉的容器恢复健康；更新到良好镜像后在新摘要上健康启动；更新到启动即退出的镜像时报告为 `rolled back`，良好镜像重新运行；每一步之后都运行了一个工作流。PostgreSQL 方案，含服务器和一个额外 worker：对服务器执行 `systemctl start` 时，先等数据库再等服务器健康；被杀掉的服务器恢复了；更新到良好镜像后，服务器和 worker 都切换了，数据库容器未受影响；更新到启动即退出的镜像时，结果为 `rolled back`，两者都回到良好镜像，数据库纹丝未动；更新之前、之间和之后各运行了一个工作流。阅读这些输出时有一点需要知道：服务器和 worker 共用同一个镜像，当其中一个先回滚时，另一个显示的是 `true`，并伴随一次重启，最后同样落在良好镜像上。哪一个先回滚，每次运行都不一样。
+随后两个版本又以 root 安装的方式运行了一遍，这正是这些单元所说的运行方式，在 systemd 下的一次性特权容器里使用 Podman 5.8.7。同一个本地注册表充当 ghcr.io 的镜像，单元未作编辑。独立版：启动等待容器健康，被杀掉的容器恢复健康。更新到良好镜像后在新摘要上健康启动，更新到启动即退出的镜像时报告为 `rolled back`，良好的镜像重新运行。每次之后都运行了一个工作流。PostgreSQL，带服务器和一个额外的 worker：对服务器执行 `systemctl start` 会等到数据库、然后服务器都健康，被杀掉的服务器恢复了。更新到良好镜像后，服务器和 worker 都迁移了，数据库容器未受触动。更新到启动即退出的镜像后报告为 `rolled back`，两者都回到良好镜像，数据库依然未受触动。工作流在之前、之间和之后都运行过。阅读该输出时需要知道的一点是，服务器和 worker 共用一个镜像。当第一个回滚时，另一个转而显示 `true` 并伴随一次重启，最终仍落在良好镜像上。哪一个先回滚，每次运行都不同。
 
 在裸机上运行（2026-11-17），用的是真实的低成本 ARM 开发板，并针对 ghcr.io 本身做了 Quadlet 自动更新。

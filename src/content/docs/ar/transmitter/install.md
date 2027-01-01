@@ -1,31 +1,31 @@
 ---
 title: "تثبيت HotLoop Transmitter"
-description: "ثبّت المكتبة في مستودع مكتبات CODESYS وأضفها إلى مشروع، وتعرّف على ما يجب فعله عندما تبلّغ الكتلة عن خطأ."
+description: "ثبّت المكتبة في مستودع مكتبات CODESYS وأضفها إلى مشروعك، ثم عالج أي خطأ في الكتلة من الجدول."
 ---
 
-تحتاج إلى نظام تطوير CODESYS بالإصدار 3.5 SP22 أو أحدث، وبيئة تشغيل يحتوي هدفها على المكوّنين SysSocket وSysTimeRtc، وهما موجودان في بيئات تشغيل CODESYS Control لنظام Linux SL (والثاني جديد في 1.1.0 من أجل الطابع الزمني).
+تحتاج إلى CODESYS 3.5 SP22 أو أحدث، وإلى runtime يحتوي هدفه على المكوّنين SysSocket وSysTimeRtc. تحتوي بيئات CODESYS Control لنظام Linux SL على كليهما. المكوّن SysTimeRtc جديد في الإصدار 1.1.0 ويوفّر الطابع الزمني.
 
-## من CODESYS Installer
+## ثبّت كل شيء دفعة واحدة باستخدام CODESYS Installer
 
-منذ 1.1.0 تتضمن النسخة أيضًا `HotLoopTransmitter-1.3.0.package` على العنوان https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. ثبّتها بواسطة CODESYS Installer (في بيئة التطوير: Tools, CODESYS Installer)، أو دون نافذة بواسطة سطر الأوامر الخاص به، `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. يضع Installer المكتبة في مستودع مكتبات ذلك الملف الشخصي تحت الشركة HotLoop، وتنتقل إلى الخطوة 3 أدناه. الحزمة هي نفسها مكتبة ملف `.library` داخل ملف ZIP يقرؤه Installer، فالطريقتان تعطيان المكتبة نفسها.
+منذ الإصدار 1.1.0 يتضمن الإصدار أيضًا الملف `HotLoopTransmitter-1.3.0.package`، وتجده على https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. ثبّته عبر CODESYS Installer في بيئة التطوير: Tools, CODESYS Installer، أو تجاوز النافذة واستخدم سطر الأوامر الخاص به، `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. يضع Installer المكتبة في مستودع ذلك الملف الشخصي تحت اسم الشركة HotLoop، فانتقل إلى الخطوة 3. تعطي الطريقتان المكتبة نفسها، لأن الحزمة هي الملف `.library` داخل ZIP يقرؤه Installer.
 
-## من ملف المكتبة
+## ثبّت من ملف المكتبة خطوة بخطوة
 
 1. نزّل `HotLoopTransmitter-1.3.0.library` من https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.library وتحقق منه مقابل `SHA256SUMS` في المجلد نفسه (`sha256sum -c SHA256SUMS`).
-2. في بيئة تطوير CODESYS: Tools, Library Repository, Install، ثم اختر الملف. صار الآن في المستودع تحت الشركة HotLoop.
+2. في بيئة CODESYS: Tools, Library Repository, Install، اختر الملف فيستقر في المستودع تحت اسم الشركة HotLoop.
 3. في مشروعك، افتح Library Manager للتطبيق، ثم Add Library، واختر HotLoop Transmitter. تأتي SysSocket وSysTimeRtc ومكتبات واجهاتهما معها كاعتماديات ولا تحتاج منك إلى شيء.
 4. عرّف `HLTX.FB_HLTX_Publisher`، وأضف حقولك، واستدعِه في كل دورة (المثال في README).
-5. نزّل إلى وحدة التحكم. يجب أن يكون الوجهة قابلًا للوصول من شبكة وحدة التحكم؛ وفي multicast يجب أن تمرّر مبدّلات الشبكة المجموعة.
+5. نزّل إلى وحدة التحكم، التي يجب أن تصل شبكتها إلى الوجهة؛ وفي multicast يجب أن تمرّر مبدّلات الشبكة المجموعة.
 
-ملف `.compiled-library` هو المكتبة نفسها بلا شيفرتها المصدرية. ثبّته بدلًا من الآخر إن كنت تريد أن يبقى Structured Text مخفيًا في Library Manager. وهو في المجلد نفسه باسم `HotLoopTransmitter-1.3.0.compiled-library`.
+الملف `.compiled-library` هو المكتبة نفسها بدون شيفرتها المصدرية، وهو في المجلد نفسه باسم `HotLoopTransmitter-1.3.0.compiled-library`. ثبّت هذا الملف لإبقاء Structured Text مخفيًا.
 
-للتحقق مما يصل، يصلح أي مستمع UDP على منفذ الوجهة. برنامج Go صغير يستمع على منفذ أو ينضم إلى مجموعة multicast ويطبع كل حزمة بيانات سطرَ JSON مع قيمتها السداسية عشرية يؤدي الغرض جيدًا.
+أي مستمع UDP على منفذ الوجهة يُظهر لك ما يصل. ويكفي برنامج صغير بلغة Go، لأنه يستمع على منفذ أو ينضم إلى مجموعة multicast. ويطبع كل datagram في سطر JSON مع تمثيله السداسي عشري.
 
-## HotLoop Alarms
+## أضف HotLoop Alarms لإنذارات وحدة PLC نفسها
 
-منذ 1.2.0 يحتوي الإصدار أيضًا في المجلد نفسه على `HotLoopAlarms-1.0.0.0.library` و`HotLoopAlarms-1.0.0.0.compiled-library`، مكتبة إنذارات وحدة التحكم نفسها. ثبّت أيًّا منهما بالطريقة نفسها التي تثبّت بها مكتبة Transmitter وأضفه إلى Library Manager للتطبيق. يحتاج المشروع إلى Alarm Configuration، ويقرأ HotLoop 4.23.6 وما بعده الكتلة.
+منذ الإصدار 1.2.0 يحتوي المجلد نفسه أيضًا على `HotLoopAlarms-1.0.0.0.library` و`HotLoopAlarms-1.0.0.0.compiled-library`، وهما المكتبة الخاصة بإنذارات وحدة PLC نفسها. ثبّت أيًّا منهما بالطريقة نفسها التي ثبّتّ بها مكتبة Transmitter وأضفه إلى Library Manager في التطبيق. يحتاج المشروع إلى Alarm Configuration، ويقرأ HotLoop 4.23.6 وما بعده هذه الكتلة.
 
-## إذا أبلغت الكتلة عن خطأ
+## عالج خطأ الكتلة من الجدول
 
 | `eError` | المعنى | ما يجب فعله |
 |---|---|---|

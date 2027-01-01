@@ -3,7 +3,7 @@ title: "Chỉ số của Flow"
 description: "Các chỉ số Prometheus mà Flow cung cấp cho từng nút, để một dây bị kẹt hay hộp thư đến đầy hiện lên trên biểu đồ trước khi nó hiện ra thành sự cố."
 ---
 
-Prometheus tại `/metrics`, theo từng nút, với nhãn `node` và `type` trên mọi thứ tính theo nút. Không có sidecar xuất dữ liệu, vì một hộp biên không có chỗ cho nó và bạn không nên cần container thứ hai để biết hộp thư đến của mình đã đầy.
+Prometheus tại `/metrics`, theo từng nút, với nhãn `node` và `type` trên mọi thứ đo theo từng nút. Flow không cần exporter sidecar, vì một thiết bị edge không còn chỗ cho thêm một thành phần nào. Bạn không bao giờ cần một container thứ hai chỉ để biết hộp thư đến của mình đã đầy.
 
 | Chỉ số | Loại | Nó cho bạn biết điều gì |
 |---|---|---|
@@ -46,4 +46,4 @@ Prometheus tại `/metrics`, theo từng nút, với nhãn `node` và `type` tr�
 | `hotloop_flow_otlp_spans_dropped_total` | counter | Số span bị loại bỏ vì hàng đợi xuất đã đầy. |
 | `hotloop_flow_otlp_spans_failed_total` | counter | Số span mà bộ thu không nhận sau một lần thử lại. Trên không nghĩa là nó không nhận được chúng. |
 
-Chỉ số nên đặt cảnh báo là `hotloop_flow_node_queue_high_water` so với `hotloop_flow_node_queue_capacity`. Mức nước cao là cảnh báo sớm rằng một luồng đang tiến gần tới trần của nó, đến trước khi có gì bị loại bỏ và rất lâu trước khi có ai tỉnh dậy. Cảnh báo đó là toàn bộ lý do chúng tôi xây dựng hộp thư đến có giới hạn. Bạn không thể báo cáo mình gần một giới hạn đến mức nào nếu giới hạn đó không tồn tại, nên giới hạn phải tồn tại trước.
+Chỉ số bạn nên đặt cảnh báo là `hotloop_flow_node_queue_high_water` so với `hotloop_flow_node_queue_capacity`. Mức cao nhất là cảnh báo sớm rằng một luồng đang tiến gần trần của nó. Nó đến trước khi có bất cứ thứ gì bị loại bỏ, và rất lâu trước khi có ai thức dậy. Cảnh báo đó là toàn bộ lý do chúng tôi xây dựng hộp thư đến có giới hạn. Bạn không thể báo cáo mình đang gần một giới hạn không tồn tại đến mức nào, nên giới hạn phải tồn tại trước.

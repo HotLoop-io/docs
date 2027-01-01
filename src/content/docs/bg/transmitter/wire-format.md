@@ -1,9 +1,9 @@
 ---
-title: "Какво върви по кабела"
-description: "NetworkMessage и DataSetMessage, които HotLoop Transmitter изпраща, байт по байт, със секциите на OPC 10000-14 и 10000-6, които определят всяко от тях."
+title: "Пакетите на Transmitter, байт по байт"
+description: "Прочетете NetworkMessage и DataSetMessage, които изпраща HotLoop Transmitter, байт по байт, със секциите от OPC 10000-14 и 10000-6, които определят всеки."
 ---
 
-Всеки байт по-долу идва от OPC 10000-14 (част 14, PubSub) версия 1.05 и OPC 10000-6 (част 6, съпоставяния), прочетени на reference.opcfoundation.org на 2026-10-31. Номерата на секциите са тези, които трябва да отворите, когато някой байт изглежда грешен. Нищо от това не е научено, като са се гледали пакети на друг производител.
+Всеки байт по-долу идва от OPC 10000-14 (Част 14, PubSub) версия 1.05 и OPC 10000-6 (Част 6, съпоставяния). Прочетохме и двата на reference.opcfoundation.org на 2026-10-31. Номерата на секциите са тези, които отваряте, когато някой байт изглежда грешен. Нищо тук не е научено от пакетите на друг доставчик.
 
 Един публикуващ блок изпраща един NetworkMessage на интервал на публикуване. NetworkMessage носи един DataSetMessage, Data Key Frame, така че всяко съобщение съдържа всяко поле. От 1.1.0 всяко съобщение носи времева марка от часовника на PLC, и в NetworkMessage, и в DataSetMessage, освен ако `bTimestamp` е FALSE, като тогава байтовете са точно тези от 1.0.0. Таблиците показват и двата случая: редовете, отбелязани като с марка, има само когато времевата марка е включена.
 
@@ -44,11 +44,11 @@ description: "NetworkMessage и DataSetMessage, които HotLoop Transmitter �
 
 След `AddDataSet` Count в PayloadHeader е броят на DataSet-овете и изброява всеки DataSetWriterId, а полезният товар започва с масива Sizes, по един UInt16 размер в байтове за всеки DataSetMessage (7.2.4.5.3), последван от DataSetMessage-ите един след друг. DataSet 1 използва собствените writer id, пореден номер и ConfigurationVersion на блока; всеки друг DataSet има свой writer id, главна версия и пореден номер на DataSetMessage. Timestamp на NetworkMessage и на всеки DataSetMessage са един и същ момент. Без `AddDataSet` съобщението е точно каквото е било, Count 1 и без Sizes.
 
-## Делта кадри и KeepAlive
+## Делта кадрите и KeepAlive изпращат само това, което се е променило
 
 С `bDeltaFrames` типът на DataSetMessage в DataSetFlags2 (битове 0 до 3) е 0 за ключов кадър, 1 за Data Delta Frame и 3 за KeepAlive, а битът за Timestamp остава както преди. Първо излиза ключов кадър, след това на всеки `uiKeyFrameEvery` съобщения. Между тях блокът сравнява променливата на всяко поле (и статуса му) с това, което е носило последното съобщение: делта кадърът е `FieldCount` на променените полета (UInt16), след това за всяко неговият `FieldIndex` с отчитане от нула (UInt16) и неговият Variant; когато нищо не се е променило, съобщението е KeepAlive, заглавката на DataSetMessage без полезен товар. KeepAlive носи поредния номер на следващия DataSetMessage и не го изразходва, докато поредният номер на NetworkMessage го отчита. RawData DataSet-овете винаги изпращат ключови кадри.
 
-## Времевата марка
+## Времевият печат идва от часовника на самия PLC
 
 Блокът чете часовника в реално време на PLC веднъж на съобщение с `SysTimeRtcHighResGet` (системната библиотека SysTimeRtc, която осигурява средата за изпълнение), което са милисекунди от 1970-01-01 UTC, и записва `milliseconds * 10000 + 11644473600 * 10000000` като DateTime. И двата времеви печата в съобщението са тази единствена стойност. Ако средата за изпълнение не може да отговори на повикването с висока разделителна способност, или `bHighResTimestamp` е FALSE, чете `SysTimeRtcGet` (цели секунди) и записва `(seconds + 11644473600) * 10000000`, както правеше 1.1.0. От това следват две неща:
 
@@ -93,6 +93,6 @@ WSTRING в CODESYS е UTF-16 и не изисква предположение: 
 
 Това е четенето на собствения референтен стек на OPC Foundation. В UA-.NETStandard (commit `fcfc84eab5c105780d7268474a47d344d100aca1`) `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs`, редове 389 до 403, казва, че низът се "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding", а за масив "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements". `TryReadPaddedArray` на редове 593 до 648 го реализира, а `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` го проверява. `docs/PROOF.md` съдържа останалото.
 
-## Размер
+## Всяко съобщение се побира в един пакет
 
 Блокът изгражда съобщението в буфер от 1472 байта: 1500 байта Ethernet полезен товар минус 20 за IP и 8 за UDP, така че съобщението никога не се фрагментира. Списък с полета, който не се събира, поставя блока в `ConfigError` с грешка `TooBig`; не се отрязва. Масив REAL от 250 елемента в кодиране Variant е 1005 байта, така че съобщение с този масив плюс заглавката се събира, а две не.

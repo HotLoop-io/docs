@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Edge gibt es ab Version 4.18.10]
-Laden Sie das Image `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, gebaut für amd64, arm64 und arm/v7, oder das Chart `hotloop-edge` von `https://hotloop.io/hotloop`. Das Image ist auf amd64 etwa 68 MB und auf arm 64 MB groß, und beides lädt ohne Anmeldung. Die Quadlet-Units liegen im Verzeichnis `edge/` von [Podman Quadlet](/de/install/quadlet/), und [die Installationsseite](/de/edge/install/) führt durch jeden Weg. Das Gateway veröffentlicht seit 4.5.0 Sparkplug vom Edge nach oben. Seit 4.18.10 erledigt Edge dieselbe Aufgabe in einem eigenen kleinen Image.
+Laden Sie das Image `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, gebaut für amd64, arm64 und arm/v7, oder das Chart `hotloop-edge` von `https://hotloop.io/hotloop`. Das Image ist auf amd64 etwa 69 MB und auf arm 64 MB groß, und beides lädt ohne Anmeldung. Die Quadlet-Units liegen im Verzeichnis `edge/` von [Podman Quadlet](/de/install/quadlet/), und [die Installationsseite](/de/edge/install/) führt durch jeden Weg. Das Gateway veröffentlicht seit 4.5.0 Sparkplug vom Edge nach oben. Seit 4.18.10 erledigt Edge dieselbe Aufgabe in einem eigenen kleinen Image.
 :::
 
 Ein WAN-Ausfall sollte den Bildschirm an Ihrer Maschine nie dunkel machen, und mit Edge tut er es nicht. Edge ist eine Box neben der Linie. Sie liest die Maschine und führt Ihre Regeln vor Ort aus, sodass die Linie sichtbar bleibt. Wenn die Verbindung zurückkehrt, meldet sie dem Rest des Werks, was sie gesehen hat. Jeder Schreibzugriff läuft durch dasselbe Schreib-Gate wie im übrigen HotLoop.

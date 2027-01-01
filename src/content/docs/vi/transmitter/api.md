@@ -1,11 +1,11 @@
 ---
-title: "API của HotLoop Transmitter"
-description: "Mọi đầu vào, đầu ra và phương thức của khối hàm publisher HotLoop Transmitter."
+title: "API Transmitter: mọi đầu vào và phương thức"
+description: "Tra cứu mọi đầu vào, đầu ra và phương thức của khối hàm publisher HotLoop Transmitter để cấu hình việc phát hành mà không phải đoán."
 ---
 
-Mọi thứ nằm trong không gian tên `HLTX`. Khối là `HLTX.FB_HLTX_Publisher`.
+Mọi thứ nằm trong không gian tên `HLTX`, và khối là `HLTX.FB_HLTX_Publisher`.
 
-## Đầu vào
+## Đầu vào: cấu hình publisher
 
 | Đầu vào | Kiểu | Mặc định | Ý nghĩa |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Mọi thứ nằm trong không gian tên `HLTX`. Khối là `HLTX.FB_HLTX_Publis
 | `bHighResTimestamp` | BOOL | TRUE | gắn dấu thời gian bằng thời gian mili giây của đồng hồ khi runtime có. FALSE gắn giây nguyên, như 1.1.0 |
 | `tRetry` | TIME | T#2S | thời gian chờ trước khi mở lại socket sau mười lần gửi liên tiếp thất bại |
 
-## Đầu ra
+## Đầu ra: đọc trạng thái và bộ đếm của khối
 
 | Đầu ra | Kiểu | Ý nghĩa |
 |---|---|---|
@@ -46,7 +46,7 @@ Mọi thứ nằm trong không gian tên `HLTX`. Khối là `HLTX.FB_HLTX_Publis
 | `udiLastCallUs`, `udiMaxCallUs` | UDINT | số micro giây dùng trong lần gọi gần nhất của khối, và lâu nhất kể từ khi bật hoặc `Clear()` |
 | `udiMaxEncodeUs`, `udiMaxSendUs` | UDINT | thời gian lâu nhất để dựng một thông điệp, và trong chính lệnh gọi gửi, kể từ khi bật hoặc `Clear()` |
 
-## Phương thức
+## Phương thức: thêm các trường bạn phát hành
 
 Thêm các trường một lần, trước lần gọi đầu tiên, theo thứ tự mà bên nhận cần đọc. Mỗi phương thức trả về TRUE khi trường được chấp nhận. Tối đa 128 trường.
 
@@ -63,18 +63,18 @@ Thêm các trường một lần, trước lần gọi đầu tiên, theo thứ 
 
 Khối giữ các địa chỉ bạn đưa, nên sau một thay đổi trực tuyến làm dời biến, hãy gọi `Clear()` và thêm lại các trường. WORD, DWORD và LWORD đi vào dưới dạng UINT, UDINT và ULINT qua phương thức cùng kích thước.
 
-## Cách gọi
+## Gọi một lần mỗi chu kỳ từ một task
 
 Gọi thực thể một lần mỗi chu kỳ từ một tác vụ. Đừng gọi một thực thể từ hai tác vụ. Nhiều publisher trong một chương trình là bình thường và mỗi cái có socket riêng; hãy cho mỗi cái writer group id và dataset writer id riêng.
 
-## FB_HLTX_TaskInfo: thời gian quét của một tác vụ
+## FB_HLTX_TaskInfo: đọc thời gian quét của một task
 
-Một khối đọc thống kê tác vụ của chính runtime, những con số mà bộ giám sát tác vụ CODESYS hiển thị, vào các biến thông thường. Thời gian quét của một tác vụ nhờ đó đến được HotLoop, EmberCORE và mọi máy khách OPC UA như một biến trong chương trình của bạn. Đặt tên thể hiện là `HLTX_Task<tên>`: HotLoop đọc nó như mọi biến, HotLoop for CODESYS giữ mọi biến `HLTX_Task` mà không đổi hồ sơ của nó, và EmberCORE liệt kê tác vụ trong thời gian quét của runtime đó.
+Một khối đọc thống kê tác vụ của chính runtime, những con số mà bộ giám sát tác vụ CODESYS hiển thị, vào các biến thông thường. Thời gian quét của một tác vụ nhờ đó đến được HotLoop, EmberCORE và mọi máy khách OPC UA như một biến trong chương trình của bạn. Đặt tên thể hiện là `HLTX_Task<name>`: HotLoop đọc nó như mọi biến, HotLoop for CODESYS giữ mọi biến `HLTX_Task` mà không đổi hồ sơ của nó, và EmberCORE liệt kê tác vụ trong thời gian quét của runtime đó.
 
 ```iecst
-GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // xuất nó trong cấu hình ký hiệu
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
 
-// ở cuối chương trình chạy trong tác vụ
+// at the end of the program that runs in the task
 GVL_Scan.HLTX_TaskMain();
 ```
 
@@ -92,6 +92,6 @@ GVL_Scan.HLTX_TaskMain();
 | `bValid` | TRUE khi khối đã đọc được tác vụ |
 | `udiResult` | kết quả của chính runtime ở lần đọc cuối, 0 là bình thường |
 
-### Cách gọi
+### Mỗi task một instance
 
 Gọi một thể hiện cho mỗi tác vụ, một lần mỗi chu kỳ, ở cuối chương trình chạy trong tác vụ đó, để `udiCycleUs` là chu kỳ vừa kết thúc. Nó đọc bộ đếm và không ghi gì vào runtime. Cho mỗi tác vụ thể hiện riêng: một thể hiện được gọi từ hai tác vụ sẽ báo cáo tác vụ gọi nó sau cùng.

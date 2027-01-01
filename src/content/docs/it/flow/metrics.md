@@ -3,7 +3,7 @@ title: "Metriche di Flow"
 description: "Le metriche Prometheus che Flow espone per nodo, così un filo intasato o una casella piena compaiono su un grafico prima di diventare un'interruzione."
 ---
 
-Prometheus su `/metrics`, per nodo, con le etichette `node` e `type` su tutto ciò che è per nodo. Nessun sidecar exporter, perché un box edge non ha spazio per uno e non dovresti aver bisogno di un secondo container per scoprire che la tua casella in ingresso è piena.
+Prometheus su `/metrics`, per nodo, con le etichette `node` e `type` su tutto ciò che si misura per nodo. Flow non richiede un exporter sidecar, perché un dispositivo edge non ha spazio per ospitarne uno. Non ti serve mai un secondo container per scoprire che la tua casella in ingresso è piena.
 
 | Metrica | Tipo | Cosa ti dice |
 |---|---|---|
@@ -46,4 +46,4 @@ Prometheus su `/metrics`, per nodo, con le etichette `node` e `type` su tutto ci
 | `hotloop_flow_otlp_spans_dropped_total` | counter | Span scartati perché la coda di esportazione era piena. |
 | `hotloop_flow_otlp_spans_failed_total` | counter | Span che il collector non ha preso dopo un nuovo tentativo. Sopra zero significa che non li riceve. |
 
-Quella su cui impostare un allarme è `hotloop_flow_node_queue_high_water` rispetto a `hotloop_flow_node_queue_capacity`. Il livello massimo è l'avviso precoce che un flusso si avvicina al suo tetto, che arriva prima che si scarti qualcosa e molto prima che qualcuno sia sveglio. Quell'allarme è l'intera ragione per cui abbiamo costruito la casella in ingresso limitata. Non puoi riferire quanto sei vicino a un limite che non esiste, quindi il limite doveva esistere per primo.
+La metrica su cui impostare l'allarme è `hotloop_flow_node_queue_high_water` rispetto a `hotloop_flow_node_queue_capacity`. Il picco massimo è l'avviso anticipato che un flusso si sta avvicinando al suo limite. Arriva prima che venga scartato qualsiasi dato, e molto prima che qualcuno sia sveglio. Quell'allarme è l'intera ragione per cui abbiamo costruito la casella in ingresso limitata. Non puoi segnalare quanto sei vicino a un limite che non esiste, quindi il limite doveva esistere per primo.

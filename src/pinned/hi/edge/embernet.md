@@ -1,13 +1,13 @@
 ---
-title: "EmberNET पर HotLoop Edge"
-description: "docs.embernet.ai के वे पृष्ठ जो HotLoop Edge के बारे में हैं: App Store में उसकी लिस्टिंग और हर वह पृष्ठ जिसमें उसका ज़िक्र है।"
+title: "App Store से HotLoop Edge तैनात करें"
+description: "HotLoop Edge पर docs.embernet.ai के सभी पेज खोजें, उसकी App Store लिस्टिंग से लेकर उसे तैनात करने वाले पेज तक।"
 sidebar:
   label: "EmberNET दस्तावेज़ों में"
 ---
 
-HotLoop Edge, IoT के साथ एक OPC UA सर्वर और स्टोर-एंड-फ़ॉरवर्ड वाला Sparkplug B प्रकाशन है। EmberNET इसे App Store से पैकेज करके तैनात करता है, और EmberNET दस्तावेज़ उस पक्ष को कवर करते हैं।
+आप EmberNET App Store से OPC UA सर्वर वाला एज HMI किसी नोड पर रख सकते हैं। HotLoop Edge IoT के साथ वह सर्वर और स्टोर-एंड-फ़ॉरवर्ड वाला Sparkplug B पब्लिशिंग है। EmberNET के दस्तावेज़ बताते हैं कि EmberNET इसे कैसे पैकेज और तैनात करता है।
 
-EmberNET दस्तावेज़ों में यह कहाँ है:
+EmberNET दस्तावेज़ों में HotLoop Edge खोजें:
 
 - [EmberNET पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
 - [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
@@ -17,7 +17,7 @@ EmberNET दस्तावेज़ों में यह कहाँ है:
 - [EmberNET पर FUXA](https://embernet.ai/docs/app-store/fuxa)
 - [EmberNET पर HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
-FUXA, OPC UA के ज़रिए Edge को पढ़ता है, और HotLoop for CODESYS उसे रनटाइम के बगल में इंस्टॉल करता है।
+FUXA OPC UA से Edge पढ़ता है, जबकि HotLoop for CODESYS उसे रनटाइम के पास इंस्टॉल करता है।
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 

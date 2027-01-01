@@ -1,9 +1,9 @@
 ---
-title: "Những gì đi trên đường truyền"
-description: "NetworkMessage và DataSetMessage mà HotLoop Transmitter gửi, từng byte một, kèm các mục OPC 10000-14 và 10000-6 quy định từng thứ."
+title: "Định dạng gói Transmitter, từng byte"
+description: "Đọc NetworkMessage và DataSetMessage mà HotLoop Transmitter gửi, từng byte, kèm các mục OPC 10000-14 và 10000-6 quy định từng byte."
 ---
 
-Mọi byte bên dưới đều lấy từ OPC 10000-14 (Phần 14, PubSub) phiên bản 1.05 và OPC 10000-6 (Phần 6, ánh xạ), đọc tại reference.opcfoundation.org ngày 2026-10-31. Số mục là nơi cần mở khi một byte trông có vẻ sai. Không có điều gì ở đây được biết bằng cách xem gói tin của nhà cung cấp khác.
+Mọi byte bên dưới đều lấy từ OPC 10000-14 (Phần 14, PubSub) phiên bản 1.05 và OPC 10000-6 (Phần 6, ánh xạ). Chúng tôi đã đọc cả hai trên reference.opcfoundation.org vào 2026-10-31. Số mục là những mục cần mở khi một byte trông có vẻ sai. Không có gì ở đây được rút ra từ việc xem gói tin của nhà cung cấp khác.
 
 Một khối publisher gửi một NetworkMessage mỗi khoảng xuất bản. Một NetworkMessage mang một DataSetMessage, là một Data Key Frame, nên mỗi thông điệp chứa mọi trường. Từ 1.1.0, mỗi thông điệp mang một dấu thời gian từ đồng hồ PLC, trong cả NetworkMessage lẫn DataSetMessage, trừ khi `bTimestamp` là FALSE, khi đó các byte đúng như 1.0.0. Các bảng hiển thị cả hai: những dòng đánh dấu có dấu chỉ xuất hiện khi dấu thời gian được bật.
 
@@ -44,11 +44,11 @@ Vì Count là 1, phần tải không có mảng Sizes. Khối không gửi thôn
 
 Sau `AddDataSet`, Count của PayloadHeader là số DataSet và liệt kê từng DataSetWriterId, còn payload bắt đầu bằng mảng Sizes, mỗi DataSetMessage một kích thước byte UInt16 (7.2.4.5.3), rồi đến các DataSetMessage nối tiếp nhau. DataSet 1 dùng writer id, số thứ tự và ConfigurationVersion riêng của khối; mỗi DataSet khác có writer id, phiên bản chính và số thứ tự DataSetMessage riêng. Timestamp của NetworkMessage và của mọi DataSetMessage là cùng một thời điểm. Không có `AddDataSet`, thông điệp đúng như trước, Count 1 và không có Sizes.
 
-## Khung delta và KeepAlive
+## Khung delta và KeepAlive chỉ gửi phần đã thay đổi
 
 Với `bDeltaFrames`, loại DataSetMessage trong DataSetFlags2 (bit 0 đến 3) là 0 cho khung khóa, 1 cho Data Delta Frame và 3 cho KeepAlive, còn bit Timestamp giữ nguyên. Khung khóa được gửi trước rồi cứ mỗi `uiKeyFrameEvery` thông điệp. Ở giữa, khối so sánh biến của từng trường (và trạng thái của nó) với những gì thông điệp trước mang: khung delta là `FieldCount` của các trường đã đổi (UInt16), rồi với mỗi trường là `FieldIndex` tính từ không (UInt16) và Variant của nó; khi không có gì đổi, thông điệp là KeepAlive, phần đầu DataSetMessage không có payload. KeepAlive mang số thứ tự của DataSetMessage kế tiếp và không dùng hết nó, trong khi số thứ tự NetworkMessage vẫn đếm nó. DataSet RawData luôn gửi khung khóa.
 
-## Dấu thời gian
+## Dấu thời gian lấy từ đồng hồ của chính PLC
 
 Khối đọc đồng hồ thời gian thực của PLC mỗi thông điệp một lần bằng `SysTimeRtcHighResGet` (thư viện hệ thống SysTimeRtc, do runtime cung cấp), là số mili giây kể từ 1970-01-01 UTC, và ghi `milliseconds * 10000 + 11644473600 * 10000000` làm DateTime. Cả hai dấu thời gian của một thông điệp là giá trị duy nhất đó. Nếu runtime không trả lời được lệnh gọi độ phân giải cao, hoặc `bHighResTimestamp` là FALSE, khối đọc `SysTimeRtcGet` (giây nguyên) và ghi `(seconds + 11644473600) * 10000000`, như 1.1.0. Từ đó có hai điều:
 
@@ -93,6 +93,6 @@ Không có mặt nạ và không có số đếm: mỗi trường chỉ là giá
 
 Đây là cách đọc của chính ngăn xếp tham chiếu của OPC Foundation. Trong UA-.NETStandard (commit `fcfc84eab5c105780d7268474a47d344d100aca1`), `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs`, dòng 389 đến 403, nói rằng một chuỗi được "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding", và với mảng thì "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements". `TryReadPaddedArray` ở dòng 593 đến 648 hiện thực điều đó, và `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` kiểm chứng nó. `docs/PROOF.md` có phần còn lại.
 
-## Kích thước
+## Mỗi thông điệp vừa trong một gói
 
 Khối dựng thông điệp trong một bộ đệm 1472 byte: 1500 byte tải Ethernet trừ 20 của IP và 8 của UDP, nên thông điệp không bao giờ bị phân mảnh. Danh sách trường không vừa sẽ đưa khối vào `ConfigError` với lỗi `TooBig`; nó không cắt bớt. Một mảng REAL 250 phần tử ở mã hóa Variant là 1005 byte, nên một thông điệp gồm mảng đó cộng tiêu đề thì vừa, còn hai mảng thì không.

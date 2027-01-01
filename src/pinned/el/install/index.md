@@ -1,13 +1,13 @@
 ---
-title: "Εγκατάσταση του HotLoop"
-description: "Πώς εγκαθίσταται κάθε προϊόν HotLoop: Helm σε k3s ή Kubernetes, ή Podman Quadlet σε κουτί που ακολουθεί την ετικέτα stable και ενημερώνεται μόνο του."
+title: "Εγκαταστήστε το HotLoop, διαβάστε PLC"
+description: "Εγκαταστήστε κάθε προϊόν HotLoop με Helm σε k3s ή Podman Quadlet σε κουτί και αφήστε το να ακολουθεί το tag stable και να ενημερώνεται μόνο του."
 sidebar:
   label: "Εγκατάσταση"
 ---
 
-Υπάρχουν δύο τρόποι να τρέξετε ένα προϊόν HotLoop στα σοβαρά: Helm σε k3s ή οποιοδήποτε Kubernetes, ή Podman με Quadlet σε ένα κουτί που δεν είναι σε cluster. Χωρίς Docker, χωρίς Compose και χωρίς μεμονωμένο `podman run` από κέλυφος που πεθαίνει με τη συνεδρία. Ένα απλό `podman run` κάνει για δοκιμή, και η σελίδα του Flow το λέει, αλλά δεν είναι εγκατάσταση.
+Θέλετε το HotLoop να διαβάζει τον εξοπλισμό σας χωρίς μακρά εγκατάσταση, και δύο πραγματικοί τρόποι εγκατάστασης σας οδηγούν εκεί. Χρησιμοποιήστε Helm σε k3s ή σε οποιοδήποτε Kubernetes, ή Podman με Quadlet σε ένα κουτί που δεν ανήκει σε cluster. Και οι δύο συνεχίζουν να τρέχουν αφού το shell που τους ξεκίνησε έχει κλείσει. Ένα απλό `podman run` είναι γρήγορος τρόπος για δοκιμή, και η σελίδα του Flow το λέει, αλλά δεν είναι εγκατάσταση.
 
-## Διαλέξτε τον δρόμο
+## Διαλέξτε τον τρόπο εγκατάστασης που ταιριάζει στο κουτί σας
 
 | Έχετε | Χρησιμοποιήστε | Σελίδα |
 |---|---|---|
@@ -15,7 +15,7 @@ sidebar:
 | Μια οικονομική πλακέτα ARM, ένα NUC ή ένας μικρός βιομηχανικός υπολογιστής, χωρίς cluster | Podman Quadlet | [Podman Quadlet](/el/install/quadlet/) |
 | Όποιο από τα δύο, και θέλετε να ξέρετε πώς συμπεριφέρονται οι ενημερώσεις | | [Ασφαλείς ενημερώσεις](/el/install/auto-update/) |
 
-## Τι μπορείτε να εγκαταστήσετε σήμερα
+## Εγκαταστήστε σήμερα οποιοδήποτε από τα οκτώ προϊόντα
 
 | Προϊόν | Τελευταία έκδοση | Helm | Quadlet | Ξεκινήστε από εδώ |
 |---|---|---|---|---|
@@ -28,19 +28,19 @@ sidebar:
 | [HotLoop for CODESYS](/el/codesys/overview/) | {{codesys}} | Ναι, ή το App Store του EmberCORE | Όχι | [Εγκατάσταση του HotLoop for CODESYS](/el/codesys/install/) |
 | [HotLoop Transmitter](/el/transmitter/overview/) | 1.3.0 | Όχι, είναι βιβλιοθήκη CODESYS | Όχι, είναι βιβλιοθήκη CODESYS | [Εγκατάσταση του Transmitter](/el/transmitter/install/) |
 
-Τα HotLoop IoT, Edge, Gateway και Relay βγαίνουν από μία ετικέτα, μαζί, γι' αυτό μοιράζονται έναν αριθμό έκδοσης. Τα Flow, Cascade, HotLoop for CODESYS και Transmitter έχουν τον δικό τους. Οι μονάδες Quadlet των IoT, Edge και Gateway χρειάζονται Podman 5.0 ή νεότερο, και η μονάδα του relay έτρεξε σε Podman 4.9.3. Το Debian Bookworm έρχεται με το 4.3, που δεν έχει καθόλου Quadlet, οπότε μια πλακέτα ARM χρειάζεται Debian Trixie ή νεότερο.
+Τα HotLoop IoT, Edge, Gateway και Relay βγαίνουν μαζί από ένα tag, άρα μοιράζονται τον ίδιο αριθμό έκδοσης. Τα Flow, Cascade, HotLoop for CODESYS και Transmitter έχουν το καθένα τον δικό του. Οι μονάδες Quadlet των IoT, Edge και Gateway θέλουν Podman 5.0 ή νεότερο, και η μονάδα του Relay δοκιμάστηκε σε Podman 4.9.3. Το Debian Bookworm έρχεται με Podman 4.3, που δεν έχει Quadlet, οπότε ένα κουτί χαμηλού κόστους πρέπει να περάσει σε Trixie ή νεότερο.
 
-## Εγκατάσταση από το EmberNET App Store
+## Εγκαταστήστε από το App Store του EmberNET σε 1 λεπτό και 7 δευτερόλεπτα
 
-Στο EmberNET, η εγκατάσταση είναι το App Store. Εκτελεί για εσάς το ίδιο Helm chart στον κόμβο που επιλέγετε, οπότε δεν προσθέτετε chart, δεν χρειάζεστε αρχείο τιμών και δεν γράφετε εντολές. Το χρονομετρήσαμε σε πραγματικό κόμβο: 1 λεπτό και 7 δευτερόλεπτα από το άνοιγμα του App Store μέχρι τις ζωντανές μετρήσεις στον πίνακα.
+Στο EmberNET, το App Store είναι η εγκατάσταση. Τρέχει για εσάς το ίδιο Helm chart στον κόμβο που διαλέγετε, οπότε παραλείπετε το chart, το αρχείο τιμών και τη γραμμή εντολών. Το χρονομετρήσαμε σε πραγματικό κόμβο: 1 λεπτό και 7 δευτερόλεπτα από το άνοιγμα του App Store ως τις ζωντανές μετρήσεις στον πίνακα.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Εγκατάσταση του HotLoop Gateway από το EmberNET App Store, από την αρχή έως τα ζωντανά δεδομένα σε 1 λεπτό και 7 δευτερόλεπτα" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNET App Store, start to live data in 1 minute 7 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Το πρόγραμμα περιήγησής σας δεν μπορεί να αναπαραγάγει αυτό το βίντεο. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Κατεβάστε το</a>.
 </video>
-<figcaption>Μία λήψη, σε πραγματικό χρόνο. Το ρολόι τρέχει από το άνοιγμα του App Store μέχρι να διαβάσει δεδομένα το HotLoop, και η αναμονή της εγκατάστασης φαίνεται με τετραπλάσια ταχύτητα.</figcaption>
+<figcaption>One take, real time. The clock runs from the moment the App Store opens until HotLoop is reading data, and the wait for the install is shown at four times speed.</figcaption>
 </figure>
 
 1. Στο EmberCORE ανοίξτε το **App Store**.
@@ -73,9 +73,9 @@ sidebar:
 
 Η τεκμηρίωση του EmberNET δείχνει την ίδια εγκατάσταση σελίδα προς σελίδα: [HotLoop Gateway στο EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
-## Πριν το βάλετε σε πραγματικό εργοστάσιο
+## Προστατέψτε τα δεδομένα σας πριν εξαρτηθεί από αυτά ένα πραγματικό εργοστάσιο
 
 - Διαβάστε [την πύλη εγγραφής](/el/gateway/write-gate/). Είναι ίδια σε κάθε προϊόν, και γι' αυτό τίποτα δεν κινεί μια μηχανή που δεν οπλίσατε.
-- Βάλτε τη βάση δεδομένων σε USB SSD και όχι στην κάρτα SD, αν είναι πλακέτα ARM. Το ιστορικό γράφει όλη μέρα, κάθε μέρα, και οι κάρτες SD πεθαίνουν ακριβώς από αυτό.
-- Κρατήστε αντίγραφο ασφαλείας του κλειδιού των κωδικών των συσκευών. Δεν είναι στη βάση δεδομένων ούτε σε αντίγραφο ασφαλείας, άρα είναι μέρος των δεδομένων σας. Τα [Αντίγραφα ασφαλείας](/el/iot/backup/) εξηγούν πώς.
+- Σε κουτί χαμηλού κόστους, βάλτε τη βάση δεδομένων σε USB SSD και όχι στην κάρτα SD. Το ιστορικό γράφει όλη μέρα, κάθε μέρα, και οι κάρτες SD φθείρονται ακριβώς από αυτό.
+- Κρατήστε αντίγραφο ασφαλείας του κλειδιού για τους κωδικούς των συσκευών. Βρίσκεται έξω από τη βάση δεδομένων και έξω από ένα αντίγραφο ασφαλείας, άρα είναι μέρος των δεδομένων σας. Η σελίδα [Αντίγραφα ασφαλείας](/el/iot/backup/) εξηγεί πώς.
 - Κρατήστε αντίγραφο ασφαλείας πριν ανεβάσετε μια τοποθεσία σε άλλο προϊόν ή αναβαθμίσετε ανάμεσα σε εκδόσεις, και αντιγράψτε το εκτός κουτιού.

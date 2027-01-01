@@ -11,14 +11,14 @@ description: "Οκτώ προϊόντα σε πέντε γραμμές εκδό�
 
 | Προϊόν | Γραμμή εκδόσεων | Τεκμηρίωση | Εγκατάσταση | Σημειώσεις έκδοσης | Οδικός χάρτης |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Τεκμηρίωση</a> | <a href="/iot/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Τεκμηρίωση</a> | <a href="/edge/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Τεκμηρίωση</a> | <a href="/gateway/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Τεκμηρίωση</a> | <a href="/relay/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-core">Σημειώσεις</a> | <a href="/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop Flow** | Flow | <a href="/flow/overview/">Τεκμηρίωση</a> | <a href="/flow/install/">Εγκατάσταση</a> | <a href="/releases/#hotloop-flow">Σημειώσεις</a> | <a href="/flow/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Τεκμηρίωση</a> | <a href="/cascade/running/">Εγκατάσταση</a> | <a href="/releases/#hotloop-cascade">Σημειώσεις</a> | <a href="/cascade/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Τεκμηρίωση</a> | <a href="/codesys/install/">Εγκατάσταση</a> | <a href="/releases/codesys-0-3-15/">Σημειώσεις</a> | <a href="/codesys/roadmap/">Οδικός χάρτης</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Τεκμηρίωση</a> | <a href="/transmitter/install/">Εγκατάσταση</a> | <a href="/releases/transmitter-1-4-0/">Σημειώσεις</a> | <a href="/transmitter/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/el/iot/overview/">Τεκμηρίωση</a> | <a href="/el/iot/install/">Εγκατάσταση</a> | <a href="/el/releases/#hotloop-core">Σημειώσεις</a> | <a href="/el/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/el/edge/overview/">Τεκμηρίωση</a> | <a href="/el/edge/install/">Εγκατάσταση</a> | <a href="/el/releases/#hotloop-core">Σημειώσεις</a> | <a href="/el/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/el/gateway/overview/">Τεκμηρίωση</a> | <a href="/el/gateway/install/">Εγκατάσταση</a> | <a href="/el/releases/#hotloop-core">Σημειώσεις</a> | <a href="/el/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/el/relay/overview/">Τεκμηρίωση</a> | <a href="/el/relay/install/">Εγκατάσταση</a> | <a href="/el/releases/#hotloop-core">Σημειώσεις</a> | <a href="/el/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop Flow** | Flow | <a href="/el/flow/overview/">Τεκμηρίωση</a> | <a href="/el/flow/install/">Εγκατάσταση</a> | <a href="/el/releases/#hotloop-flow">Σημειώσεις</a> | <a href="/el/flow/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop Cascade** | Cascade | <a href="/el/cascade/overview/">Τεκμηρίωση</a> | <a href="/el/cascade/running/">Εγκατάσταση</a> | <a href="/el/releases/#hotloop-cascade">Σημειώσεις</a> | <a href="/el/cascade/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/el/codesys/overview/">Τεκμηρίωση</a> | <a href="/el/codesys/install/">Εγκατάσταση</a> | <a href="/el/releases/codesys-0-3-15/">Σημειώσεις</a> | <a href="/el/codesys/roadmap/">Οδικός χάρτης</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/el/transmitter/overview/">Τεκμηρίωση</a> | <a href="/el/transmitter/install/">Εγκατάσταση</a> | <a href="/el/releases/transmitter-1-4-0/">Σημειώσεις</a> | <a href="/el/transmitter/roadmap/">Οδικός χάρτης</a> |
 
 Ο πίνακας που ακολουθεί συγκρίνει τα τέσσερα προϊόντα του core.
 

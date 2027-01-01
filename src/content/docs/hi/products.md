@@ -11,14 +11,14 @@ HotLoop प्लांट के लिए आठ उत्पाद हैं:
 
 | उत्पाद | रिलीज़ लाइन | दस्तावेज़ | इंस्टॉल | रिलीज़ नोट्स | रोडमैप |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">दस्तावेज़</a> | <a href="/iot/install/">इंस्टॉल</a> | <a href="/releases/#hotloop-core">नोट्स</a> | <a href="/roadmap/">रोडमैप</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">दस्तावेज़</a> | <a href="/edge/install/">इंस्टॉल</a> | <a href="/releases/#hotloop-core">नोट्स</a> | <a href="/roadmap/">रोडमैप</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">दस्तावेज़</a> | <a href="/gateway/install/">इंस्टॉल</a> | <a href="/releases/#hotloop-core">नोट्स</a> | <a href="/roadmap/">रोडमैप</a> |
-| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">दस्तावेज़</a> | <a href="/relay/install/">इंस्टॉल</a> | <a href="/releases/#hotloop-core">नोट्स</a> | <a href="/roadmap/">रोडमैप</a> |
-| **HotLoop Flow** | Flow | <a href="/flow/overview/">दस्तावेज़</a> | <a href="/flow/install/">इंस्टॉल</a> | <a href="/releases/#hotloop-flow">नोट्स</a> | <a href="/flow/roadmap/">रोडमैप</a> |
-| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">दस्तावेज़</a> | <a href="/cascade/running/">इंस्टॉल</a> | <a href="/releases/#hotloop-cascade">नोट्स</a> | <a href="/cascade/roadmap/">रोडमैप</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">दस्तावेज़</a> | <a href="/codesys/install/">इंस्टॉल</a> | <a href="/releases/codesys-0-3-15/">नोट्स</a> | <a href="/codesys/roadmap/">रोडमैप</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">दस्तावेज़</a> | <a href="/transmitter/install/">इंस्टॉल</a> | <a href="/releases/transmitter-1-4-0/">नोट्स</a> | <a href="/transmitter/roadmap/">रोडमैप</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/hi/iot/overview/">दस्तावेज़</a> | <a href="/hi/iot/install/">इंस्टॉल</a> | <a href="/hi/releases/#hotloop-core">नोट्स</a> | <a href="/hi/roadmap/">रोडमैप</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/hi/edge/overview/">दस्तावेज़</a> | <a href="/hi/edge/install/">इंस्टॉल</a> | <a href="/hi/releases/#hotloop-core">नोट्स</a> | <a href="/hi/roadmap/">रोडमैप</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/hi/gateway/overview/">दस्तावेज़</a> | <a href="/hi/gateway/install/">इंस्टॉल</a> | <a href="/hi/releases/#hotloop-core">नोट्स</a> | <a href="/hi/roadmap/">रोडमैप</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/hi/relay/overview/">दस्तावेज़</a> | <a href="/hi/relay/install/">इंस्टॉल</a> | <a href="/hi/releases/#hotloop-core">नोट्स</a> | <a href="/hi/roadmap/">रोडमैप</a> |
+| **HotLoop Flow** | Flow | <a href="/hi/flow/overview/">दस्तावेज़</a> | <a href="/hi/flow/install/">इंस्टॉल</a> | <a href="/hi/releases/#hotloop-flow">नोट्स</a> | <a href="/hi/flow/roadmap/">रोडमैप</a> |
+| **HotLoop Cascade** | Cascade | <a href="/hi/cascade/overview/">दस्तावेज़</a> | <a href="/hi/cascade/running/">इंस्टॉल</a> | <a href="/hi/releases/#hotloop-cascade">नोट्स</a> | <a href="/hi/cascade/roadmap/">रोडमैप</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/hi/codesys/overview/">दस्तावेज़</a> | <a href="/hi/codesys/install/">इंस्टॉल</a> | <a href="/hi/releases/codesys-0-3-15/">नोट्स</a> | <a href="/hi/codesys/roadmap/">रोडमैप</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/hi/transmitter/overview/">दस्तावेज़</a> | <a href="/hi/transmitter/install/">इंस्टॉल</a> | <a href="/hi/releases/transmitter-1-4-0/">नोट्स</a> | <a href="/hi/transmitter/roadmap/">रोडमैप</a> |
 
 नीचे की तालिका कोर के चारों उत्पादों की तुलना करती है।
 

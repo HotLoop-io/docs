@@ -1,11 +1,11 @@
 ---
-title: "API di HotLoop Transmitter"
-description: "Ogni ingresso, uscita e metodo del function block publisher di HotLoop Transmitter."
+title: "API di Transmitter: ogni ingresso e metodo"
+description: "Consulta ogni ingresso, uscita e metodo del function block publisher di HotLoop Transmitter e configura la pubblicazione senza tirare a indovinare."
 ---
 
-Tutto è nel namespace `HLTX`. Il blocco è `HLTX.FB_HLTX_Publisher`.
+Tutto sta nel namespace `HLTX`, e il blocco è `HLTX.FB_HLTX_Publisher`.
 
-## Ingressi
+## Ingressi: configura il publisher
 
 | Ingresso | Tipo | Predefinito | Significato |
 |---|---|---|---|
@@ -27,7 +27,7 @@ Tutto è nel namespace `HLTX`. Il blocco è `HLTX.FB_HLTX_Publisher`.
 | `bHighResTimestamp` | BOOL | TRUE | marca con l’ora in millisecondi dell’orologio quando il runtime la ha. FALSE marca i secondi interi, come faceva la 1.1.0 |
 | `tRetry` | TIME | T#2S | quanto attendere prima di riaprire il socket dopo dieci invii consecutivi falliti |
 
-## Uscite
+## Uscite: leggi lo stato e i contatori del blocco
 
 | Uscita | Tipo | Significato |
 |---|---|---|
@@ -46,7 +46,7 @@ Tutto è nel namespace `HLTX`. Il blocco è `HLTX.FB_HLTX_Publisher`.
 | `udiLastCallUs`, `udiMaxCallUs` | UDINT | microsecondi trascorsi nell'ultima chiamata del blocco, e il massimo da abilitazione o da `Clear()` |
 | `udiMaxEncodeUs`, `udiMaxSendUs` | UDINT | il tempo massimo impiegato a costruire un messaggio e nella chiamata di invio stessa, da abilitazione o da `Clear()` |
 
-## Metodi
+## Metodi: aggiungi i campi da pubblicare
 
 Aggiunga i campi una volta, prima della prima chiamata, nell'ordine in cui un ricevitore deve leggerli. Ogni metodo restituisce TRUE quando il campo è stato accettato. Fino a 128 campi.
 
@@ -63,18 +63,18 @@ Aggiunga i campi una volta, prima della prima chiamata, nell'ordine in cui un ri
 
 Il blocco conserva gli indirizzi che gli dà, quindi dopo una modifica online che sposta le variabili, chiami `Clear()` e aggiunga di nuovo i campi. WORD, DWORD e LWORD entrano come UINT, UDINT e ULINT tramite il metodo della stessa dimensione.
 
-## Come chiamarlo
+## Chiamalo una volta per ciclo da un solo task
 
 Chiami l'istanza una volta per ciclo da un solo task. Non chiami un'istanza da due task. Più publisher in un programma vanno bene e ognuno ha il proprio socket; dia a ciascuno il proprio writer group id e dataset writer id.
 
-## FB_HLTX_TaskInfo: i tempi di scansione di un task
+## FB_HLTX_TaskInfo: leggi i tempi di scansione di un task
 
-Un blocco legge le statistiche del task del runtime stesso, i numeri che mostra il monitor dei task di CODESYS, in variabili semplici. Il tempo di scansione di un task arriva così a HotLoop, EmberCORE e a qualsiasi client OPC UA come variabile del tuo programma. Chiama l'istanza `HLTX_Task<nome>`: HotLoop la legge come ogni variabile, HotLoop for CODESYS conserva ogni variabile `HLTX_Task` senza cambiare il suo profilo, ed EmberCORE elenca il task nei tempi di scansione di quel runtime.
+Un blocco legge le statistiche del task del runtime stesso, i numeri che mostra il monitor dei task di CODESYS, in variabili semplici. Il tempo di scansione di un task arriva così a HotLoop, EmberCORE e a qualsiasi client OPC UA come variabile del tuo programma. Chiama l'istanza `HLTX_Task<name>`: HotLoop la legge come ogni variabile, HotLoop for CODESYS conserva ogni variabile `HLTX_Task` senza cambiare il suo profilo, ed EmberCORE elenca il task nei tempi di scansione di quel runtime.
 
 ```iecst
-GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // esportala nella configurazione dei simboli
+GVL_Scan.HLTX_TaskMain : HLTX.FB_HLTX_TaskInfo;   // export it in the Symbol Configuration
 
-// alla fine del programma che gira nel task
+// at the end of the program that runs in the task
 GVL_Scan.HLTX_TaskMain();
 ```
 
@@ -92,6 +92,6 @@ GVL_Scan.HLTX_TaskMain();
 | `bValid` | TRUE quando il blocco ha letto il task |
 | `udiResult` | il risultato del runtime stesso all'ultima lettura, 0 va bene |
 
-### Come chiamarlo
+### Una istanza per task
 
 Chiama un'istanza per task, una volta per ciclo, alla fine di un programma che gira in quel task, così `udiCycleUs` è il ciclo appena finito. Legge contatori e non scrive nulla nel runtime. Dai a ogni task la sua istanza: un'istanza chiamata da due task riporta l'ultimo che l'ha chiamata.

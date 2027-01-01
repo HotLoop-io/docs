@@ -37,7 +37,7 @@ La versión actual es `2.23.2`. La imagen es `ghcr.io/hotloop-io/hotloop-flow:2.
 
 ## Las cifras
 
-Solo cifras absolutas, para que pueda comprobarlas en su propio hardware. Tres ejecuciones de cada una, y se imprime el rango.
+Cada cifra de abajo es una medición absoluta que puede repetir en su propio hardware. Se hacen tres ejecuciones de cada una y se imprime el rango.
 
 | Medida | Resultado |
 |---|---|
@@ -50,11 +50,11 @@ Solo cifras absolutas, para que pueda comprobarlas en su propio hardware. Tres e
 | Latencia HTTP p50 / p99 | **0.39 a 0.41 ms / 1.78 a 4.03 ms** |
 | Motor, cadena de cinco nodos, sin E/S | **2.20 a 3.11 µs por mensaje**, 3.9 KB asignados |
 
-Tenga claro lo que estas cifras no son. La cifra HTTP pasa por toda la pila HTTP a propósito, porque eso es lo que ve un cliente de su flujo. Y bajo saturación todo entorno de ejecución hace cola y la cola manda en la cola de la distribución, por eso p99 varía más que p50 entre ejecuciones.
+La fila HTTP recorre toda la pila HTTP, porque eso es lo que ve un cliente de su flujo. Bajo saturación todo entorno de ejecución hace cola, y esa cola fija los valores extremos, así que p99 se mueve más que p50 entre ejecuciones.
 
 ### Resultados en una placa ARM64 de bajo costo
 
-El mismo flujo y los mismos comandos, el 2026-10-22, en una placa ARM económica (8 GB, cuatro núcleos Cortex-A76) con el reloj limitado a 2.0 GHz, ejecutando la imagen arm64 publicada `2.2.0` como un pod sin nada más en el nodo salvo los DaemonSets del clúster. Tres ejecuciones, se imprime el rango.
+El mismo flujo y los mismos comandos se ejecutaron el 2026-10-22 en una placa ARM económica (8 GB, cuatro núcleos Cortex-A76) con el reloj limitado a 2.0 GHz. Ejecutó la imagen arm64 publicada `2.2.0` como pod, sola en el nodo aparte de los servicios del clúster. Cada resultado son tres ejecuciones, con el rango impreso.
 
 | Medida | Resultado |
 |---|---|
@@ -66,7 +66,7 @@ El mismo flujo y los mismos comandos, el 2026-10-22, en una placa ARM económica
 | Motor, cadena de cinco nodos, sin E/S | **7.74 a 8.15 µs por mensaje**, 4.0 KB asignados |
 | HTTP, el mismo comando sostenido durante 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-La última fila es la honesta para una máquina que se mantiene cargada. La placa llegó a su límite de temperatura suave en menos de un minuto, empezó a reducir la frecuencia a partir de los dos minutos y se quedó a 83 a 86 C con el reloj a 1.5 a 1.7 GHz el resto del tiempo. La [página de benchmarks](/es/flow/benchmarks/#resultados-en-una-placa-arm64-de-bajo-costo) tiene la ejecución en la placa completa.
+Mantenida a plena carga durante 600 segundos, la placa siguió sirviendo 11.4k peticiones por segundo. Alcanzó su límite de temperatura suave en menos de un minuto y redujo la frecuencia a partir de los dos minutos. El resto del tiempo funcionó a 83 a 86 C con el reloj a 1.5 a 1.7 GHz. La [página de benchmarks](/es/flow/benchmarks/#resultados-en-una-placa-arm64-de-bajo-costo) recoge la prueba en la placa completa.
 
 La [página de benchmarks](/es/flow/benchmarks/) tiene el método y los límites medidos.
 

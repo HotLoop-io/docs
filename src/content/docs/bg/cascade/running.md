@@ -8,7 +8,7 @@ description: "Стартирайте Cascade с Podman Quadlet или с Helm н
 За да изтеглите версия ръчно:
 
 ```sh
-podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
+podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.7
 ```
 
 Единиците следват `:stable`, а таймерът за автоматично обновяване на Podman ги обновява.
@@ -16,7 +16,7 @@ podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
 На k3s `charts/hotloop-cascade` е Helm чартът:
 
 ```sh
-helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
+helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.7
 ```
 
 Chart-ът поставя етикетите, които чете таблото на EmberNET, върху Service и върху подовете на редактора. Затова Cascade, инсталиран от магазина, се показва в Running Apps с бутон LAUNCH. Задайте `gui.appName`, `gui.port` и `gui.displayName`, за да промените какво показва.

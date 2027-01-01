@@ -37,7 +37,7 @@ Bản phát hành hiện tại là `2.23.2`. Image là `ghcr.io/hotloop-io/hotlo
 
 ## Các con số
 
-Chỉ có số tuyệt đối, để bạn kiểm tra trên phần cứng của mình. Mỗi mục chạy ba lần, và khoảng giá trị được in ra.
+Mọi con số bên dưới đều là phép đo tuyệt đối mà bạn có thể lặp lại trên phần cứng của chính mình. Mỗi số chạy ba lần, và khoảng giá trị là thứ được in ra.
 
 | Chỉ số | Kết quả |
 |---|---|
@@ -50,11 +50,11 @@ Chỉ có số tuyệt đối, để bạn kiểm tra trên phần cứng của 
 | Độ trễ HTTP p50 / p99 | **0.39 đến 0.41 ms / 1.78 đến 4.03 ms** |
 | Engine, chuỗi năm nút, không có I/O | **2.20 đến 3.11 µs mỗi thông điệp**, cấp phát 3.9 KB |
 
-Hãy biết những con số này không phải là gì. Con số HTTP cố ý đi qua toàn bộ ngăn xếp HTTP, vì đó là thứ mà một client của luồng bạn nhìn thấy. Và khi bão hòa, mọi runtime đều xếp hàng và việc xếp hàng quyết định phần đuôi, nên p99 dao động giữa các lần chạy nhiều hơn p50.
+Hàng HTTP đi qua toàn bộ ngăn xếp HTTP, vì đó là thứ mà một máy khách của luồng bạn nhìn thấy. Khi bão hòa, mọi runtime đều xếp hàng và hàng đợi quyết định phần đuôi, nên p99 dao động nhiều hơn p50 giữa các lần chạy.
 
 ### Kết quả trên bo mạch ARM64 giá rẻ
 
-Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một bo mạch ARM giá rẻ (8 GB, bốn lõi Cortex-A76) với xung nhịp giới hạn ở 2.0 GHz, chạy image arm64 đã phát hành `2.2.0` dưới dạng một pod, không có gì khác trên nút ngoài các DaemonSet của cụm. Ba lần chạy, khoảng giá trị được in ra.
+Cùng một luồng và cùng các lệnh đã được chạy vào 2026-10-22 trên một bo mạch ARM giá rẻ (8 GB, bốn lõi Cortex-A76) với xung nhịp giới hạn ở 2.0 GHz. Bo mạch chạy ảnh arm64 đã phát hành `2.2.0` dưới dạng pod, một mình trên nút ngoài các dịch vụ của cụm. Mỗi kết quả là ba lần chạy, kèm khoảng giá trị được in ra.
 
 | Chỉ số | Kết quả |
 |---|---|
@@ -66,7 +66,7 @@ Cùng luồng và cùng lệnh, ngày 2026-10-22, trên một bo mạch ARM giá
 | Engine, chuỗi năm nút, không có I/O | **7.74 đến 8.15 µs mỗi thông điệp**, cấp phát 4.0 KB |
 | HTTP, cùng lệnh giữ trong 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-Dòng cuối là dòng trung thực cho một máy luôn có tải. Bo mạch chạm ngưỡng nhiệt mềm trong chưa đầy một phút, bị giảm xung từ khoảng phút thứ hai và nằm ở 83 đến 86 C với xung nhịp 1.5 đến 1.7 GHz trong phần còn lại. [Trang benchmark](/vi/flow/benchmarks/#kết-quả-trên-bo-mạch-arm64-giá-rẻ) có toàn bộ lần chạy trên bo mạch.
+Giữ ở tải tối đa trong 600 giây, bo mạch vẫn phục vụ 11.4k yêu cầu mỗi giây. Nó chạm ngưỡng nhiệt mềm trong chưa đầy một phút và giảm xung nhịp từ khoảng phút thứ hai. Phần còn lại nó chạy ở 83 đến 86 C với xung nhịp 1.5 đến 1.7 GHz. [Trang benchmark](/vi/flow/benchmarks/#kết-quả-trên-bo-mạch-arm64-giá-rẻ) có toàn bộ lần chạy trên bo mạch.
 
 [Trang benchmark](/vi/flow/benchmarks/) có phương pháp và các giới hạn đã đo.
 

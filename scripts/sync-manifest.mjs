@@ -66,6 +66,8 @@ export const GLOBAL_RULES = [
   [/moves the Flux tunnel that runs beside HotLoop to 2\.3\.13 in the Edge, IoT and core charts, so every install with a Flux sidecar gets the current tunneler on its next update\./g, 'moves the Flux tunnel in all three charts up to the 2.3.13 release. Every install with a Flux sidecar gets the current tunneler on its next update.'],
   // The Core 4.34.3 note opens on engineering words ("multi-arch build") and runs 29 words in one sentence, over the gate's 20.
   [/4\.34\.3 is the multi-arch build of 4\.34\.2: the same code, built for arm64 \(and arm\/v7 for Edge, IoT and the Relay\) as well as amd64\./g, '4.34.3 puts every Arm box on the same code as your x86 boxes. Gateway, Edge, IoT and Relay run on 64-bit Arm. Edge, IoT and Relay also run on 32-bit Arm.'],
+  // The Core 4.34.6 note says the same thing as 4.34.3 in the same engineering words and 29 words in one sentence, over the gate's 20.
+  [/4\.34\.6 is the multi-arch build of 4\.34\.5: the same code, built for arm64 \(and arm\/v7 for Edge, IoT and the Relay\) as well as amd64\./g, '4.34.6 puts every Arm box on the same code as your x86 boxes. Gateway, Edge, IoT and Relay run on 64-bit Arm. Edge, IoT and Relay also run on 32-bit Arm.'],
   // The Cascade 1.9.7 note joins two thoughts with a colon into one sentence of 29 words, over the gate's 20.
   [/what amd64 boxes already have: Cascade opens/g, 'what amd64 boxes already have. Cascade opens'],
   [/\bA Pi\b/g, 'A low-cost box'],
@@ -204,7 +206,7 @@ export const PAGES = [
   { product: 'cascade', group: 'Governance', slug: 'cascade/git', repo: 'cascade', file: 'docs/GIT.md', title: 'Git, environments and protected instances', description: 'Keep a project\'s workflows in a Git repository, name an instance development or production, and make production change only by pulling.' },
   { product: 'cascade', group: 'Use it', slug: 'cascade/importing', repo: 'cascade', file: 'README.md', sections: ['Bringing a workflow in'], title: 'Bring a workflow in and see what needs you', description: 'Import an existing workflow into Cascade and read the report of what maps across and what arrives switched off.' },
   { product: 'cascade', group: 'Use it', slug: 'cascade/observability', repo: 'cascade', file: 'README.md', sections: ['Watching it'], title: 'Spot a stuck job before anyone complains', description: 'Read health, readiness, Prometheus metrics and traces for every run and step, so a stuck job shows up on a graph and not in a complaint.' },
-  { product: 'cascade', group: 'Use it', slug: 'cascade/mcp', repo: 'cascade', file: 'docs/MCP.md', title: 'The MCP server', description: 'Cascade has an MCP server that reads and writes: 91 tools, each an API route run through its own handler, with its permission, a reason and an audit row.' },
+  { product: 'cascade', group: 'Use it', slug: 'cascade/mcp', repo: 'cascade', file: 'docs/MCP.md', title: 'The MCP server', description: 'Cascade has an MCP server that reads and writes: 106 tools, each an API route run through its own handler, with its permission, a reason and an audit row.' },
   { product: 'cascade', group: 'Use it', slug: 'cascade/file-steps', repo: 'cascade', file: 'README.md', sections: ['The file steps'], title: 'Read, write and move files in one folder', description: 'Read, write, list and move files, build CSV or Excel, and read a PDF, all inside one directory you choose and on by default.' },
   { product: 'cascade', group: 'Identity', slug: 'cascade/identity', repo: 'cascade', file: 'docs/IDENTITY.md', title: 'Identity and access', description: 'Custom roles, sign-in with LDAP, Active Directory and SAML, and SCIM provisioning, all in every Cascade with no paid tier.' },
   { product: 'cascade', group: 'Governance', slug: 'cascade/governance', repo: 'cascade', file: 'docs/GOVERNANCE.md', title: 'Governing a Cascade instance', description: 'Variables, folders, annotated runs, redaction, insights, outside secrets and log streaming, for a plant with a growing pile of workflows.' },
@@ -251,8 +253,8 @@ export const SLUG_RULES = {
   ],
   // The write gate paragraphs in the Flow README run past 20 words a sentence, which the Language Guide caps. Same facts, shorter sentences.
   'flow/write-gate': [
-    [ws("Every Modbus write a flow makes goes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range, writes an audit row before the value is sent and completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries, and the row names the device and unit, the target (such as `holding:100:float32`), the value or list, and the flow and node that asked."),
-      "Every Modbus write a flow makes goes through the write gate HotLoop Gateway uses. No value reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range. It writes an audit row before the value is sent, completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries. The row names the device and unit, the target (such as `holding:100:float32`) and the value or list. It also names the flow and node that asked."],
+    [ws("Every Modbus and Siemens S7 write a flow makes goes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range, writes an audit row before the value is sent and completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries, and the row names the device (the unit for Modbus, the rack and slot for S7), the target (such as `holding:100:float32` or `DB2.DBW50`), the value or list, and the flow and node that asked."),
+      "Every Modbus and Siemens S7 write a flow makes goes through the write gate HotLoop Gateway uses. No value reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range. It writes an audit row before the value is sent, completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries. The row names the device: the unit for Modbus, the rack and slot for S7. It names the target, such as `holding:100:float32` or `DB2.DBW50`, and the value or list. It also names the flow and node that asked."],
     [ws("The state database holds the two tables: `write_tag` (set `writable` to 0 to switch a target off, or set `has_range`, `min_value` and `max_value` to refuse a number outside its limits) and `write_audit`."),
       "The state database holds two tables: `write_tag`, which keeps each target's switch and limits, and `write_audit`. In `write_tag`, set `writable` to 0 to switch a target off. Set `has_range`, `min_value` and `max_value` to refuse a number outside its limits."],
   ],
@@ -269,6 +271,18 @@ export const SLUG_RULES = {
     [ws('The ported Node-RED files keep their Apache-2.0 headers and credits, so the Apache text now ships in `LICENSES/Apache-2.0.txt` next to `NOTICE`,'), 'The ported Node-RED files keep their original license headers and credits, so their license text now ships in `LICENSES/` next to `NOTICE`,'],
   ],
 };
+
+Object.assign(SLUG_RULES, {
+  // The 4.34.5 note runs sentences of 22 to 31 words, over the Language Guide's 20. Same facts, shorter sentences, and the buyer's payoff first.
+  'releases/hotloop-4-34-5': [
+    [/A plant screen that asks while HotLoop starts now reads[\s\S]*?There are no new migrations\./,
+      'After a power cut, your plant screen reads "HotLoop is starting" and shows what it waits on. A browser error used to sit there for minutes. The page becomes the real screen the moment HotLoop answers, and after two minutes it names the slow step. It speaks all 14 languages of the UI.\n\n'
+      + 'Your logbook stays light on a big box. The live feed reads only the lines written since its last look, and it waits when a look runs long. Every month of the logbook has an index on its time. On a month of 39 million lines, the look fell from 4 seconds to 12 milliseconds. A device that drops every few seconds no longer writes a line for each flip between unknown and unavailable. So your logbook holds what happened on the plant.\n\n'
+      + 'Three screen files ship ready to import: an operator line, a maintenance machine and per-container usage. A plant starts from a working layout and changes it.\n\n'
+      + 'A historian database that takes the connection and stops answering now reads Down after the write timeout. The target says why and tries again on a fresh connection. It used to sit on Starting with no word. Readings wait in its queue and go out the moment the database answers.\n\n'
+      + 'Upgrade in one command with `helm upgrade`, and every setting and reading carries over. There are no new migrations.'],
+  ],
+});
 
 Object.assign(SLUG_RULES, {
   // Sentry's 2026-12-05 run: plcopen.org moved the information model PDF off /system/files, and the examples use role inboxes, not a person's name.
@@ -308,15 +322,15 @@ Object.assign(SLUG_RULES, {
     [ws(" The 4.18.10 release notes quote about two and three quarter minutes and about 180 bytes a reading; those were an estimate, and these are measured."), ''],
   ],
   'flow/durable-state': [
-    [ws("A historian going down for an hour shouldn't cost you an hour of readings, and a counter in a flow"), "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1), and a counter in a flow"],
+    [ws("A historian going down for an hour shouldn't cost you an hour of readings. A counter in a flow"), "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1). A counter in a flow"],
   ],
   // The queue behind "backfilled, not a hole" is bounded, and the overview sentence did not say so. Say how long the default holds at a stated rate.
   // The sync refuses the license name on purpose. These sentences are about libraries Flow links, not about a HotLoop product, so they say permissive and keep the facts.
   'flow/plugins': [
-    [ws('both MIT or Apache-2.0, compiled into'), 'both permissively licensed, compiled into'],
+    [ws('both MIT or Apache-2.0. They compile into'), 'both permissively licensed. They compile into'],
   ],
   'flow/mcp': [
-    [ws('Apache-2.0 with some files still MIT while the project finishes relicensing,'), 'permissively licensed, with some files still MIT while the project finishes relicensing,'],
+    [ws('Apache-2.0 with some files still MIT while the project finishes relicensing'), 'permissively licensed, with some files still MIT while the project finishes relicensing'],
   ],
   'flow/typed-wires': [
     [ws('(Apache-2.0, pure Go)'), '(permissively licensed, pure Go)'],

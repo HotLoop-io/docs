@@ -11,14 +11,14 @@ HotLoop са осем продукта за производствения це�
 
 | Продукт | Линия на версиите | Документация | Инсталиране | Бележки към версиите | Пътна карта |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Документация</a> | <a href="/iot/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Документация</a> | <a href="/edge/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Документация</a> | <a href="/gateway/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
-| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Документация</a> | <a href="/relay/install/">Инсталиране</a> | <a href="/releases/#hotloop-core">Бележки</a> | <a href="/roadmap/">Пътна карта</a> |
-| **HotLoop Flow** | Flow | <a href="/flow/overview/">Документация</a> | <a href="/flow/install/">Инсталиране</a> | <a href="/releases/#hotloop-flow">Бележки</a> | <a href="/flow/roadmap/">Пътна карта</a> |
-| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Документация</a> | <a href="/cascade/running/">Инсталиране</a> | <a href="/releases/#hotloop-cascade">Бележки</a> | <a href="/cascade/roadmap/">Пътна карта</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Документация</a> | <a href="/codesys/install/">Инсталиране</a> | <a href="/releases/codesys-0-3-15/">Бележки</a> | <a href="/codesys/roadmap/">Пътна карта</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Документация</a> | <a href="/transmitter/install/">Инсталиране</a> | <a href="/releases/transmitter-1-4-0/">Бележки</a> | <a href="/transmitter/roadmap/">Пътна карта</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/bg/iot/overview/">Документация</a> | <a href="/bg/iot/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-core">Бележки</a> | <a href="/bg/roadmap/">Пътна карта</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/bg/edge/overview/">Документация</a> | <a href="/bg/edge/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-core">Бележки</a> | <a href="/bg/roadmap/">Пътна карта</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/bg/gateway/overview/">Документация</a> | <a href="/bg/gateway/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-core">Бележки</a> | <a href="/bg/roadmap/">Пътна карта</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/bg/relay/overview/">Документация</a> | <a href="/bg/relay/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-core">Бележки</a> | <a href="/bg/roadmap/">Пътна карта</a> |
+| **HotLoop Flow** | Flow | <a href="/bg/flow/overview/">Документация</a> | <a href="/bg/flow/install/">Инсталиране</a> | <a href="/bg/releases/#hotloop-flow">Бележки</a> | <a href="/bg/flow/roadmap/">Пътна карта</a> |
+| **HotLoop Cascade** | Cascade | <a href="/bg/cascade/overview/">Документация</a> | <a href="/bg/cascade/running/">Инсталиране</a> | <a href="/bg/releases/#hotloop-cascade">Бележки</a> | <a href="/bg/cascade/roadmap/">Пътна карта</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/bg/codesys/overview/">Документация</a> | <a href="/bg/codesys/install/">Инсталиране</a> | <a href="/bg/releases/codesys-0-3-15/">Бележки</a> | <a href="/bg/codesys/roadmap/">Пътна карта</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/bg/transmitter/overview/">Документация</a> | <a href="/bg/transmitter/install/">Инсталиране</a> | <a href="/bg/releases/transmitter-1-4-0/">Бележки</a> | <a href="/bg/transmitter/roadmap/">Пътна карта</a> |
 
 Следващата таблица сравнява четирите продукта на core.
 

@@ -1,9 +1,9 @@
 ---
-title: "线路上有什么"
-description: "HotLoop Transmitter 发送的 NetworkMessage 和 DataSetMessage，逐字节说明，并附上定义每个字节的 OPC 10000-14 和 10000-6 章节。"
+title: "Transmitter 报文格式，逐字节解读"
+description: "逐字节解读 HotLoop Transmitter 发送的 NetworkMessage 和 DataSetMessage，并附上定义每个字节的 OPC 10000-14 与 10000-6 章节。"
 ---
 
-下面的每个字节都来自 OPC 10000-14（第 14 部分，PubSub）1.05 版和 OPC 10000-6（第 6 部分，映射），于 2026-10-31 在 reference.opcfoundation.org 上读取。某个字节看起来不对时，就去翻对应的章节号。这里的任何内容都不是通过查看其他厂商的数据包得来的。
+下面的每个字节都来自 OPC 10000-14（第 14 部分，PubSub）1.05 版和 OPC 10000-6（第 6 部分，映射）。我们在 2026-10-31 于 reference.opcfoundation.org 读过这两份文档。某个字节看起来不对时，就打开对应的章节编号核对。这里的内容没有一条是通过查看其他厂商的数据包得来的。
 
 一个发布器功能块每个发布间隔发送一条 NetworkMessage。一条 NetworkMessage 携带一条 DataSetMessage，即一个 Data Key Frame，所以每条消息都包含所有字段。从 1.1.0 起，除非 `bTimestamp` 为 FALSE，每条消息都在 NetworkMessage 和 DataSetMessage 中携带来自 PLC 时钟的时间戳；为 FALSE 时，字节与 1.0.0 完全相同。表格同时给出两种情况：标为带时间戳的行只在时间戳开启时才有。
 
@@ -44,11 +44,11 @@ description: "HotLoop Transmitter 发送的 NetworkMessage 和 DataSetMessage，
 
 调用 `AddDataSet` 后,PayloadHeader 的 Count 是 DataSet 的数量并列出每个 DataSetWriterId,载荷以 Sizes 数组开头(每个 DataSetMessage 一个 UInt16 字节大小,7.2.4.5.3),随后是依次排列的 DataSetMessage。DataSet 1 使用功能块自身的 writer id、序列号和 ConfigurationVersion;其他每个 DataSet 有自己的 writer id、主版本号和 DataSetMessage 序列号。NetworkMessage 的 Timestamp 与每个 DataSetMessage 的 Timestamp 是同一时刻。没有 `AddDataSet` 时,消息与以前完全一样,Count 为 1 且没有 Sizes。
 
-## 增量帧与 KeepAlive
+## 增量帧和 KeepAlive 只发送变化的部分
 
 启用 `bDeltaFrames` 后,DataSetFlags2(位 0 到 3)中的 DataSetMessage 类型,关键帧为 0,Data Delta Frame 为 1,KeepAlive 为 3,Timestamp 位保持不变。先发送一个关键帧,之后每 `uiKeyFrameEvery` 条消息发送一次。其间,功能块把每个字段的变量(及其状态)与上一条消息所携带的内容比较:增量帧是变化字段的 `FieldCount`(UInt16),随后每个字段是其从零开始的 `FieldIndex`(UInt16)和 Variant;若没有变化,消息就是 KeepAlive,即没有载荷的 DataSetMessage 头。KeepAlive 携带下一个 DataSetMessage 的序列号且不消耗它,而 NetworkMessage 序列号仍会计数。RawData 的 DataSet 始终发送关键帧。
 
-## 时间戳
+## 时间戳来自 PLC 自己的时钟
 
 功能块每条消息用 `SysTimeRtcHighResGet`(运行时提供的系统库 SysTimeRtc)读取一次 PLC 的实时时钟,其值为自 1970-01-01 UTC 起的毫秒数,并把 `milliseconds * 10000 + 11644473600 * 10000000` 写为 DateTime。一条消息中的两个时间戳是同一个值。若运行时无法响应高分辨率调用,或 `bHighResTimestamp` 为 FALSE,则读取 `SysTimeRtcGet`(整秒)并写入 `(seconds + 11644473600) * 10000000`,与 1.1.0 相同。由此得出两点:
 
@@ -93,6 +93,6 @@ CODESYS 的 WSTRING 是 UTF-16,无需任何假设:每个 16 位单元写为 UTF-
 
 这是 OPC Foundation 自己的参考栈的读法。在 UA-.NETStandard(提交 `fcfc84eab5c105780d7268474a47d344d100aca1`)中,`src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs` 第 389 到 403 行说明字符串被"read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding",而对于数组"the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements"。第 593 到 648 行的 `TryReadPaddedArray` 实现了它,`tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` 对其进行断言。其余内容见 `docs/PROOF.md`。
 
-## 大小
+## 每条消息都装得进一个数据包
 
 功能块在一个 1472 字节的缓冲区中构建消息：1500 字节的以太网负载减去 IP 的 20 字节和 UDP 的 8 字节，所以消息永远不会分片。放不下的字段列表会使功能块进入 `ConfigError`，错误为 `TooBig`；它不会截断。Variant 编码下一个 250 个元素的 REAL 数组是 1005 字节，所以一条包含该数组加头部的消息放得下，两个则放不下。

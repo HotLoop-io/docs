@@ -1,23 +1,23 @@
 ---
-title: "Installare il Relay con Helm o Quadlet"
-description: "Esegua HotLoop Relay su un cluster con Helm, o su un box economico o un PC industriale come servizio systemd con Podman Quadlet. Le unità, per intero."
+title: "Installa HotLoop Relay con Helm o Quadlet"
+description: "Esegui HotLoop Relay su un cluster con Helm, o su un dispositivo a basso costo o un PC industriale con Podman Quadlet, file di unità inclusi."
 sidebar:
   label: "Installazione"
 ---
 
-## Aggiornare un Edge Relay già installato
+Due strade di installazione mantengono inoltrate le letture della tua macchina quando il collegamento cade. HotLoop Relay gira dal chart Helm su un cluster o da un'unità Podman Quadlet su un dispositivo che non ne fa parte. Entrambi partono all'avvio e si riavviano se si fermano. Un semplice `podman run` da una sessione SSH è un modo rapido per provare il Relay. Il container se ne va con la sessione quando qualcuno si disconnette, e lo storico si ritrova con un buco che nessuno nota, quindi usa Helm o Quadlet per un Relay che conta.
 
-Edge Relay ora è HotLoop Relay. Un'installazione già in funzione continua a funzionare. L'immagine `ghcr.io/hotloop-io/hotloop-edge-relay` è la stessa immagine, `:stable` compreso. Aggiornate una release Helm esistente con il chart `hotloop-edge-relay`, così il selettore del pod resta lo stesso. Un'installazione nuova usa `hotloop-relay`. `/edge-relay` è lo stesso binario di `/relay`, e `HOTLOOP_EDGE_RELAY_*` viene letta quando la variabile `HOTLOOP_RELAY_*` corrispondente non è impostata. Il file Quadlet `edge-relay.container` installa ancora `edge-relay.service`. Non installatelo accanto a `relay.container`. Il topic di configurazione `hotloop/edge-relay-config/<group>/<node>` non cambia.
+Qualunque strada scegli, il Relay ha bisogno di due cose: un broker su cui pubblicare e un id di gruppo Sparkplug. L'immagine si scarica senza login.
 
-Due modi supportati, entrambi con container, entrambi con avvio al boot e riavvio se si fermano: il chart Helm su un cluster e un'unità Podman Quadlet su una macchina che non ne fa parte. Un semplice `podman run` lanciato da una sessione SSH non è nessuno dei due. È così che una macchina di edge smette in silenzio di inoltrare la prima volta che qualcuno si disconnette e il container se ne va con lui, e nessuno se ne accorge finché lo storico (historian) non ha un buco. Non esiste nemmeno una via Docker.
+## Aggiorna sul posto un Edge Relay esistente
 
-Qualunque strada scelga, il relay ha bisogno di due cose: un broker su cui pubblicare e un id di gruppo Sparkplug. L'immagine si scarica senza login.
+Edge Relay ora è HotLoop Relay. Un'installazione già in funzione continua a funzionare. L'immagine `ghcr.io/hotloop-io/hotloop-edge-relay` è la stessa immagine, `:stable` compreso. Aggiorna una release Helm esistente con il chart `hotloop-edge-relay`, così il selettore del pod resta lo stesso. Una nuova installazione usa `hotloop-relay`. Il binario `/edge-relay` è lo stesso file di `/relay`. `HOTLOOP_EDGE_RELAY_*` viene letto quando `HOTLOOP_RELAY_*` non è impostato. Il file Quadlet `edge-relay.container` installa ancora `edge-relay.service`. Installa uno solo dei due file, `edge-relay.container` o `relay.container`. Il topic di configurazione `hotloop/edge-relay-config/<group>/<node>` non cambia.
 
 :::note[Se arriva dalla 4.17.0 o dalla 4.16.0]
-Aggiorni il chart con `--reset-then-reuse-values`, e chi usa Quadlet prende il nuovo `relay.container`, che segue `:stable` invece di fissare una versione. [Aggiornamento da 4.18.10](/it/gateway/upgrading/#quadlet-e-il-relay) contiene la parte del relay.
+Aggiorna il chart con `--reset-then-reuse-values`, e chi usa Quadlet prende il nuovo `relay.container`, che segue `:stable` invece di fissare una versione. [Aggiornamento dalla 4.18.10](/it/gateway/upgrading/#quadlet-e-il-relay) ha la parte del Relay.
 :::
 
-## Il file dei dispositivi
+## Descrivi i tuoi dispositivi e tag in un unico file di dispositivi
 
 Entrambi i modi leggono lo stesso documento: i dispositivi da interrogare e i tag da leggere su di essi.
 
@@ -45,15 +45,15 @@ Entrambi i modi leggono lo stesso documento: i dispositivi da interrogare e i ta
 }
 ```
 
-Sono le stesse forme di dispositivo e tag che accetta l'API del Gateway, controllate con le stesse regole: un dispositivo ha bisogno di un protocollo che HotLoop conosca, e un tag ha bisogno di un dispositivo che esista. In più il relay rifiuta un id di dispositivo dichiarato due volte e un tag che punta a un dispositivo mai dichiarato, i due errori che commette un file modificato a mano e che un database avrebbe intercettato per lei.
+Sono le stesse forme di dispositivo e tag che accetta l'API del Gateway, controllate con le stesse regole: un dispositivo ha bisogno di un protocollo che HotLoop conosca, e un tag ha bisogno di un dispositivo che esista. In più il Relay intercetta i due errori che fa un file modificato a mano e che un database avrebbe intercettato. Rifiuta un id di dispositivo dichiarato due volte e un tag che punta a un dispositivo mai dichiarato.
 
-Il file locale viene letto all'avvio, e di nuovo quando un invio viene cancellato. Lo modifichi, riavvii il relay. Non viene monitorato. Un file di dispositivi inviato da un Gateway è quello che si applica in tempo reale, e prevale su questo finché esiste.
+Il Relay legge il file locale all'avvio e di nuovo quando un invio viene cancellato, quindi riavvia il Relay dopo averlo modificato. Un file di dispositivi inviato da un Gateway è quello che si applica dal vivo, e prevale sul file locale finché esiste.
 
-Il file può anche contenere un elenco `discovery` di broker MQTT che il relay ascolta per scoprire dispositivi che si annunciano, in sola lettura. [Il riferimento](/it/relay/reference/) ha il formato.
+Il file può anche contenere un elenco `discovery` di broker MQTT che il Relay ascolta per trovare dispositivi che si annunciano da soli, in sola lettura. [Il riferimento](/it/relay/reference/) ha il formato.
 
-Il blocco `config` di un dispositivo può contenere credenziali, come `username` e `password` di OPC UA. Stanno in quel file in chiaro, e il relay non ha un'API dietro cui nasconderle, quindi conta dove sta il file. Entrambi i percorsi qui sotto se ne occupano.
+Il blocco `config` di un dispositivo può contenere credenziali, come `username` e `password` OPC UA. Stanno in quel file in chiaro, e il Relay non ha alcuna API dietro cui nasconderle, quindi conta dove vive il file. Entrambe le strade qui sotto se ne occupano.
 
-## Helm
+## Installa su un cluster con Helm
 
 ```bash
 helm repo add hotloop https://hotloop.io/hotloop
@@ -66,7 +66,7 @@ helm install press-line-3 hotloop/hotloop-relay \
   -f devices.yaml
 ```
 
-`edgePublish.broker` e `edgePublish.group` sono obbligatori, e il chart si rifiuta di renderizzare senza di essi. Imposti anche `edgePublish.node`. Se lasciato vuoto, è l'hostname del pod, e il pod di un Deployment riceve un nome nuovo a ogni sostituzione. Dopo il prossimo drain del nodo, la flotta del Gateway e ogni host Sparkplug a monte vedono un nodo di edge nuovo di zecca, e quello che aveva registrato risulta offline.
+Imposta `edgePublish.broker` e `edgePublish.group`, perché il chart rifiuta di generarsi senza. Imposta anche `edgePublish.node`. Se lasciato vuoto, è l'hostname del pod, e il pod di un Deployment riceve un nuovo nome a ogni sostituzione. Dopo il prossimo drain del nodo, la flotta del Gateway e ogni host Sparkplug a monte vedrebbero un nodo edge del tutto nuovo, e quello che hai registrato risulterebbe offline.
 
 Password del broker: la metta in `edgePublish.password`, oppure indichi un Secret con una chiave `password` in `edgePublish.existingSecret`. Attivi `edgePublish.tls` se il broker parla TLS.
 
@@ -88,7 +88,7 @@ tags:
     enabled: true
 ```
 
-Finiscono in un ConfigMap e nel record della release Helm, e chiunque possa leggere i ConfigMap nel namespace può leggerle. Se un dispositivo ha una password, metta l'intero file dei dispositivi in un Secret sotto la chiave `devices.json` e lo indichi al suo posto. Il Secret viene montato al posto del ConfigMap, e `devices` e `tags` vengono ignorati:
+Questi finiscono in un ConfigMap e nel record della release Helm. Chiunque possa leggere i ConfigMap nel namespace può leggerli. Se un dispositivo ha una password, metti l'intero file di dispositivi in un Secret sotto la chiave `devices.json` e nominalo. Il Secret viene montato al posto del ConfigMap, e `devices` e `tags` vengono ignorati:
 
 ```bash
 kubectl -n hotloop create secret generic press-devices --from-file=devices.json
@@ -96,9 +96,9 @@ helm upgrade press-line-3 hotloop/hotloop-relay --version {{hotloop}} \
   --reset-then-reuse-values --set devicesSecret=press-devices
 ```
 
-`--reset-then-reuse-values`, non `--reuse-values`. Quello semplice riapplica i valori che la release ha già e salta qualsiasi valore predefinito aggiunto da un chart più recente. Lo esegua su un relay installato con la 4.16.0 e perde `pushedDevicesFile`, quindi un invio torna a fallire sul mount in sola lettura, e nulla fallisce per avvisarla.
+Usa `--reset-then-reuse-values` ed evita `--reuse-values`. Quello semplice ripropone i valori che la release ha già e salta ogni valore predefinito aggiunto da un chart più recente. Su un Relay installato alla 4.16.0 scarta `pushedDevicesFile`, quindi un invio torna a morire sul mount di sola lettura, e nulla fallisce per dirtelo.
 
-Le note di installazione segnaleranno allora che non ci sono dispositivi configurati. Stanno contando l'elenco `devices` del chart, che lei ha lasciato vuoto. Controlli invece `/status`:
+Le note di installazione avvertono poi che non ci sono dispositivi configurati, perché contano l'elenco `devices` del chart, che hai lasciato vuoto. Controlla invece `/status`:
 
 ```bash
 kubectl -n hotloop logs deploy/press-line-3
@@ -108,17 +108,17 @@ curl localhost:8081/status
 
 ### La coda di inoltro e il suo volume
 
-La coda di inoltro vive su un PVC suo, di 256Mi per impostazione predefinita (`persistence.size`), così le letture in buffer sopravvivono allo spostamento del pod. Lo stesso volume contiene il certificato client OPC UA e il suo trust store in `/data/opcua-client-pki`, in modo che un server protetto si fidi del relay una volta, non dopo ogni riavvio.
+La coda di inoltro vive su un PVC proprio, da 256Mi per impostazione predefinita (`persistence.size`), quindi le letture in buffer sopravvivono allo spostamento del pod. Lo stesso volume contiene il certificato client OPC UA e il suo trust store in `/data/opcua-client-pki`. Un server protetto si fida allora del Relay una volta sola e non dopo ogni riavvio.
 
-`edgePublish.queueMaxBytes` è 64 MiB per impostazione predefinita (`67108864`), mentre prima era `0`, senza limite. Oltre il tetto le letture più vecchie vengono scartate e contate. Sono circa 248.000 letture, circa due minuti a 2.000 letture al secondo, quindi lo dimensioni in base al suo ritmo, circa 240 byte a lettura con nomi di tag brevi (misurato sulla stessa coda in Edge 4.21.1), e lo tenga ben sotto `persistence.size`. Lo imposti a `0` ed è di nuovo senza limite: un'interruzione del broker abbastanza lunga riempie allora il volume invece di scartare le letture vecchie, un volume pieno è un secondo guasto sommato al primo, e le note di installazione lo dicono. Un relay aggiornato con `--reuse-values` mantiene ciò che aveva.
+`edgePublish.queueMaxBytes` è 64 MiB per impostazione predefinita (`67108864`), dove prima era `0`, senza limite. Oltre il limite le letture più vecchie vengono scartate e contate. Sono circa 248.000 letture, circa due minuti a 2.000 letture al secondo, quindi dimensionalo sul tuo ritmo, circa 240 byte a lettura con nomi di tag brevi (misurato sulla stessa coda in Edge 4.21.1), e tienilo ben sotto `persistence.size`. Impostalo a `0` ed è di nuovo senza limite: un'interruzione del broker abbastanza lunga riempie allora il volume invece di scartare le letture vecchie, un volume pieno è una seconda interruzione sopra la prima, e le note di installazione lo dicono. Un Relay aggiornato con `--reuse-values` mantiene ciò che aveva.
 
-`persistence.enabled=false` parte dalla 4.17.0 (nella 4.16.0 uccideva il relay all'avvio), con un emptyDir su `/data` limitato a `persistence.size`. Sappia cosa costa prima di sceglierlo: ogni volta che il pod viene sostituito (un drain del nodo, uno sfratto, un `kubectl delete pod`, un `helm upgrade` che lo riavvia) perde la coda di inoltro e tutte le letture in buffer, qualsiasi file di dispositivi inviato (il relay torna in silenzio ai `devices` del chart) e il certificato client OPC UA, quindi ogni server protetto deve fidarsi di nuovo del relay. Le note di installazione stampano quell'avviso. Va bene per una prova. Per un relay le cui letture contano, tenga il PVC.
+Puoi eseguire con `persistence.enabled=false` dalla 4.17.0 (sulla 4.16.0 uccideva il Relay all'avvio). Il Relay usa allora un emptyDir in `/data` limitato a `persistence.size`. Ogni sostituzione del pod perde la coda di inoltro e ogni lettura che conteneva. Un drain del nodo, uno sfratto, un `kubectl delete pod` e un `helm upgrade` che rinnova il pod lo sostituiscono tutti. La sostituzione perde anche ogni file di dispositivi inviato, quindi il Relay torna ai `devices` del chart, e perde il certificato client OPC UA, quindi ogni server protetto si fida di nuovo del Relay da zero. Le note di installazione stampano questo avviso. Va bene per una prova, e un Relay le cui letture contano mantiene il PVC.
 
-Un file di dispositivi inviato vive sullo stesso volume, in `/data/pushed-devices.json` (`pushedDevicesFile` nei valori del chart), e prevale sui `devices` del chart finché esiste, attraverso riavvii, ripianificazioni e un `helm upgrade` che cambia `devices`. Il relay registra da quale file è partito. Per tornare all'elenco del chart, cancelli l'invio con `DELETE /api/fleet/{id}/config` sul Gateway mentre il relay è connesso, e passa subito all'elenco del chart. Un invio si applica anche in tempo reale, senza riavvio.
+Un file di dispositivi inviato vive su quello stesso volume, in `/data/pushed-devices.json` (`pushedDevicesFile` nei valori del chart). Prevale sui `devices` del chart finché esiste, attraverso riavvii, ripianificazioni e un `helm upgrade` che cambia `devices`. Il Relay registra da quale file è partito. Per tornare all'elenco del chart, cancella l'invio con `DELETE /api/fleet/{id}/config` sul Gateway mentre il Relay è connesso, e passa subito all'elenco del chart. Un invio si applica anche dal vivo, senza riavvio.
 
-## Quadlet
+## Installa su un dispositivo con Podman Quadlet
 
-Per una scheda o un PC industriale fuori da qualsiasi cluster. Quadlet trasforma il container in un vero servizio systemd: parte al boot senza nessuno connesso, si riavvia se si ferma e scrive nel journal. Questa unità è stata eseguita su Podman 4.9.3, e le sue chiavi sono state controllate con il binario `quadlet` di Podman 5.8.6. Debian Bookworm include la 4.3, che non ha Quadlet affatto, quindi usi Trixie o successivo.
+Usa Quadlet su un dispositivo a basso costo o un PC industriale fuori da qualsiasi cluster. Trasforma il container in un vero servizio systemd. Il servizio parte all'avvio senza nessuno connesso, si riavvia se si ferma e scrive nel journal. Questa unità è stata eseguita su Podman 4.9.3, e le sue chiavi sono state controllate con il binario `quadlet` di Podman 5.8.6. Debian Bookworm include Podman 4.3, che non ha Quadlet, quindi usa Trixie o successivo.
 
 L'unità e il suo volume dati sono in `deploy/quadlet/` nel repository di HotLoop, accanto a `devices.example.json`. Crei prima le directory:
 
@@ -215,11 +215,11 @@ sudo systemctl status relay.service
 curl localhost:8081/status
 ```
 
-Il broker accetta connessioni anonime? Salti il segreto ed elimini la riga `Secret=`. Su una rete OT isolata è una configurazione reale, non un errore da aggirare. Il `:Z` sul mount del file dei dispositivi serve a SELinux, ed è innocuo su una distribuzione che non lo ha.
+Se il tuo broker accetta connessioni anonime, salta il secret ed elimina la riga `Secret=`, cosa che va bene per una rete OT isolata. Il `:Z` sul mount del file di dispositivi serve per SELinux, ed è innocuo su una distribuzione che non lo ha.
 
-Per cambiare i dispositivi dalla macchina: modifichi il file, poi `sudo systemctl restart relay.service`. Un file di dispositivi inviato dal Gateway non ha bisogno di nulla di tutto ciò, perché si applica in tempo reale. Finché un invio è in vigore, è ciò che il relay esegue e da cui parte, quindi le sue modifiche al file locale non fanno nulla finché non cancella l'invio con `DELETE /api/fleet/{id}/config` sul Gateway. Quando qualcosa sembra sbagliato, `sudo journalctl -u relay.service` prima di tutto. Il relay dice su quale file si trova, e perché ha rifiutato un file di dispositivi o un invio, e leggerlo richiede meno tempo che dubitare del suo JSON.
+Per cambiare i dispositivi dal dispositivo stesso, modifica il file ed esegui `sudo systemctl restart relay.service`. Un file di dispositivi inviato dal Gateway non ha bisogno di nulla di tutto questo, perché si applica dal vivo. Finché un invio è presente, è ciò che il Relay esegue e da cui parte, quindi le tue modifiche al file locale hanno effetto quando cancelli l'invio con `DELETE /api/fleet/{id}/config` sul Gateway. Quando qualcosa sembra sbagliato, fai `sudo journalctl -u relay.service` prima di tutto. Il Relay dice su quale file si trova, e perché ha rifiutato un file di dispositivi o un invio, e leggerlo richiede meno tempo che dubitare del tuo JSON.
 
-### Aggiornamenti
+### Lascia che Podman aggiorni il Relay e torni indietro da un'immagine cattiva
 
 L'unità segue `:stable`, e Podman la aggiorna quando il suo timer è attivo:
 
@@ -227,13 +227,13 @@ L'unità segue `:stable`, e Podman la aggiorna quando il suo timer è attivo:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Quando il timer scatta, Podman scarica `:stable`, e se il digest è cambiato riavvia l'unità sulla nuova immagine. L'unità non è considerata attiva finché non passa l'healthcheck del relay stesso, quindi se la nuova immagine non lo passa mai, Podman rimette la precedente e la avvia. Una release che non parte costa pochi minuti su una macchina, e non un relay che resta fermo. La coda di inoltro e un file di dispositivi inviato vivono sul volume dati, che una nuova immagine non tocca. L'elenco della flotta del Gateway mostra la versione e il digest dell'immagine di ogni relay e registra una riga quando uno cambia.
+Quando scatta il timer, Podman scarica `:stable`, e se il digest è cambiato riavvia l'unità sulla nuova immagine. L'unità non è attiva finché non passa l'healthcheck del Relay, quindi se la nuova immagine non lo passa mai, Podman rimette la precedente e la avvia. Una versione che non riesce a partire costa qualche minuto su un dispositivo, e il Relay non resta fermo. La coda di inoltro e un file di dispositivi inviato vivono sul volume dati, che una nuova immagine non tocca. L'elenco della flotta del Gateway mostra versione e digest dell'immagine di ogni Relay e registra una riga quando uno cambia.
 
-Podman aggiorna ogni container etichettato sulla macchina quando gira, non solo questo. Un sito che vuole che sia una persona a decidere quando ha due opzioni, entrambe in `deploy/quadlet/`. `relay-hold.conf` trattiene gli aggiornamenti finché un amministratore sul Gateway non li approva con `POST /api/fleet/{id}/update`, e richiede il timer spento per l'intera macchina. `update-window.conf` lascia scattare il timer solo in una finestra, come la domenica alle 03:00. Il Gateway non può dirle che un aggiornamento è in attesa, solo cosa esegue ora ogni relay. La trattenuta è stata provata con un aggiornamento reale trattenuto per 30 secondi e poi applicato su approvazione, e la pagina di riferimento, [Aggiornare un relay](/it/relay/reference/#aggiornare-un-relay), ha tutto ciò che fa e non può fare.
+Podman aggiorna ogni container etichettato sulla macchina quando gira, non solo questo. Un sito che vuole che una persona dica quando ha due opt-in, entrambi in `deploy/quadlet/`. `relay-hold.conf` trattiene gli aggiornamenti finché un amministratore sul Gateway non li approva con `POST /api/fleet/{id}/update`, e richiede il timer spento per l'intera macchina. `update-window.conf` lascia scattare il timer solo in una finestra, come la domenica alle 03:00. Il Gateway elenca cosa esegue ora ogni Relay. Il blocco è stato eseguito con un vero aggiornamento trattenuto per 30 secondi e poi accettato con l'approvazione, e la pagina di riferimento, [Aggiornare un Relay](/it/relay/reference/#aggiornare-un-relay), ha tutto ciò che fa e non può fare.
 
-## Poi: gestirlo da un Gateway
+## Gestisci ogni Relay da un solo Gateway
 
-La gestione della flotta è disattivata nel Gateway finché non la attiva, perché un Gateway senza relay non ha un broker a cui puntare. Imposti `HOTLOOP_FLEET_ENABLED` a `true` e punti `HOTLOOP_FLEET_BROKER` allo stesso broker su cui pubblicano i relay, con `HOTLOOP_FLEET_USER`, `HOTLOOP_FLEET_PASSWORD` e `HOTLOOP_FLEET_TLS` se servono. Il chart del Gateway non ha valori di flotta propri, quindi vanno nel suo `extraEnv`:
+La gestione della flotta è attiva per impostazione predefinita nel Gateway. Senza `HOTLOOP_FLEET_BROKER`, ascolta sul broker integrato del Gateway stesso, quindi un Relay puntato al Gateway compare senza configurare nulla. Per usare un altro broker, punta `HOTLOOP_FLEET_BROKER` al broker su cui pubblicano i Relay, con `HOTLOOP_FLEET_USER`, `HOTLOOP_FLEET_PASSWORD` e `HOTLOOP_FLEET_TLS` se servono. Il chart del Gateway non ha valori di flotta propri, quindi vanno nel suo `extraEnv`:
 
 ```yaml
 extraEnv:
@@ -243,7 +243,7 @@ extraEnv:
     value: tcp://gateway.plant.local:1883
 ```
 
-Poi registri ogni relay per gruppo e nodo. Un relay che compare semplicemente sul broker non è un membro della flotta finché qualcuno non lo dice. Invii con `POST` questo a `/api/fleet` come utente con `fleet.write`:
+Poi registra ogni Relay per gruppo e nodo. Un Relay che compare sul broker diventa membro della flotta quando lo registri. Fai `POST` di questo a `/api/fleet` come utente con `fleet.write`:
 
 ```json
 {
@@ -255,6 +255,6 @@ Poi registri ogni relay per gruppo e nodo. Un relay che compare semplicemente su
 }
 ```
 
-`statusUrl` è facoltativo. Senza, il Gateway sa se è online o offline dalle nascite e dalle morti. Con, il Gateway interroga anche il `/status` del relay per la profondità della coda e il numero di dispositivi, e un relay che non riesce a raggiungere appare come irraggiungibile, mai come uno zero sano. L'unità Quadlet qui sopra pubblica 8081 solo su `127.0.0.1`, quindi un Gateway su un'altra macchina non può raggiungere `/status` finché non cambia `PublishPort=`, e a quel punto è raggiungibile anche da chiunque sia su quella rete.
+`statusUrl` è facoltativo. Senza, il Gateway sa se è online o offline dai birth e death. Con, il Gateway interroga anche il `/status` del Relay per profondità della coda e numero di dispositivi. Un Relay che non raggiunge risulta irraggiungibile, mai come uno zero sano. L'unità Quadlet qui sopra pubblica la 8081 su `127.0.0.1`. Cambia `PublishPort=` perché un Gateway su un altro dispositivo raggiunga `/status`, e allora lo raggiunge anche chiunque sia su quella rete.
 
-Da allora il Gateway segue il relay e può inviargli `POST /api/fleet/{id}/rebirth`, `POST /api/fleet/{id}/restart`, `POST /api/fleet/{id}/update` o `POST /api/fleet/{id}/config`. Quest'ultimo è l'invio, che funziona dalla 4.17.0 e non ha mai funzionato nella 4.16.0, e si applica in tempo reale dalla 4.18.10. `DELETE /api/fleet/{id}/config` cancella un invio, e il relay torna subito al suo file locale. Tutto questo è API e MCP: non c'è una schermata Flotta nell'interfaccia del Gateway. Prima di fare affidamento su tutto ciò, restringa l'ACL del broker in modo che solo il Gateway possa pubblicare comandi e file di dispositivi. [La panoramica](/it/relay/overview/#chi-può-comandarlo) spiega perché.
+Da quel momento il Gateway segue il Relay. Può inviare `POST /api/fleet/{id}/rebirth`, `POST /api/fleet/{id}/restart`, `POST /api/fleet/{id}/update` o `POST /api/fleet/{id}/config`. Quest'ultimo è l'invio, disponibile dalla 4.17.0 e applicato dal vivo dalla 4.18.10. `DELETE /api/fleet/{id}/config` cancella un invio, e il Relay torna subito al suo file locale. Guidi tutto questo tramite l'API e MCP. Prima di fare affidamento su qualcosa di tutto ciò, chiudi la ACL del broker in modo che solo il Gateway possa pubblicare comandi e file di dispositivi. [La panoramica](/it/relay/overview/#chi-può-comandarlo) spiega perché.

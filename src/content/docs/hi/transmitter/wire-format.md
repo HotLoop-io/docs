@@ -1,9 +1,9 @@
 ---
-title: "तार पर क्या जाता है"
-description: "HotLoop Transmitter जो NetworkMessage और DataSetMessage भेजता है, बाइट दर बाइट, उन OPC 10000-14 और 10000-6 अनुभागों के साथ जो हर एक को परिभाषित करते हैं।"
+title: "Transmitter वायर फ़ॉर्मैट, बाइट दर बाइट"
+description: "HotLoop Transmitter जो NetworkMessage और DataSetMessage भेजता है उसे बाइट दर बाइट पढ़ें, हर बाइट को परिभाषित करने वाले OPC 10000-14 और 10000-6 खंडों के साथ।"
 ---
 
-नीचे का हर बाइट OPC 10000-14 (भाग 14, PubSub) संस्करण 1.05 और OPC 10000-6 (भाग 6, मैपिंग) से है, जिन्हें reference.opcfoundation.org पर 2026-10-31 को पढ़ा गया। जब कोई बाइट गलत लगे तो वही अनुभाग संख्याएँ खोलनी हैं। यहाँ कुछ भी किसी और विक्रेता के पैकेट देखकर नहीं सीखा गया।
+नीचे का हर बाइट OPC 10000-14 (Part 14, PubSub) संस्करण 1.05 और OPC 10000-6 (Part 6, मैपिंग) से लिया गया है। हमने दोनों को 2026-10-31 को reference.opcfoundation.org पर पढ़ा। जब कोई बाइट गलत लगे तो खंड संख्याएं वही हैं जिन्हें खोलना है। यहां कुछ भी किसी और विक्रेता के पैकेट देखकर नहीं सीखा गया।
 
 एक पब्लिशर ब्लॉक हर प्रकाशन अंतराल पर एक NetworkMessage भेजता है। एक NetworkMessage में एक DataSetMessage होता है, एक Data Key Frame, इसलिए हर संदेश में हर फ़ील्ड होता है। 1.1.0 से हर संदेश में PLC की घड़ी का टाइमस्टैम्प होता है, NetworkMessage और DataSetMessage दोनों में, जब तक `bTimestamp` FALSE न हो, जिस स्थिति में बाइट ठीक 1.0.0 वाले होते हैं। तालिकाएँ दोनों दिखाती हैं: "मुहर वाली" चिह्नित पंक्तियाँ तभी होती हैं जब टाइमस्टैम्प चालू हो।
 
@@ -44,11 +44,11 @@ description: "HotLoop Transmitter जो NetworkMessage और DataSetMessage �
 
 `AddDataSet` के बाद PayloadHeader का Count DataSet की संख्या है और हर DataSetWriterId सूचीबद्ध करता है, और पेलोड Sizes ऐरे से शुरू होता है, हर DataSetMessage के लिए एक UInt16 बाइट आकार (7.2.4.5.3), फिर DataSetMessage एक के बाद एक आते हैं। DataSet 1 ब्लॉक का अपना writer id, सीक्वेंस नंबर और ConfigurationVersion उपयोग करता है; हर दूसरे DataSet का अपना writer id, मेजर संस्करण और DataSetMessage सीक्वेंस नंबर होता है। NetworkMessage का Timestamp और हर DataSetMessage का Timestamp एक ही क्षण हैं। `AddDataSet` के बिना संदेश ठीक वही है जो था, Count 1 और कोई Sizes नहीं।
 
-## डेल्टा फ़्रेम और KeepAlive
+## डेल्टा फ़्रेम और KeepAlive केवल वही भेजते हैं जो बदला है
 
 `bDeltaFrames` के साथ DataSetFlags2 (बिट 0 से 3) में DataSetMessage का प्रकार की फ़्रेम के लिए 0, Data Delta Frame के लिए 1 और KeepAlive के लिए 3 होता है, और Timestamp बिट पहले जैसा रहता है। पहले एक की फ़्रेम जाता है और फिर हर `uiKeyFrameEvery` संदेशों पर। इनके बीच ब्लॉक हर फ़ील्ड के वेरिएबल (और उसके स्टेटस) की तुलना उससे करता है जो पिछले संदेश में गया था: डेल्टा फ़्रेम बदले हुए फ़ील्ड का `FieldCount` (UInt16) है, फिर हर एक का शून्य-आधारित `FieldIndex` (UInt16) और उसका Variant; कुछ न बदला हो तो संदेश KeepAlive होता है, बिना पेलोड का DataSetMessage हेडर। KeepAlive अगले DataSetMessage का सीक्वेंस नंबर ले जाता है और उसे खर्च नहीं करता, जबकि NetworkMessage का सीक्वेंस नंबर उसे गिनता है। RawData DataSet हमेशा की फ़्रेम भेजते हैं।
 
-## टाइमस्टैम्प
+## टाइमस्टैम्प PLC की अपनी घड़ी से आता है
 
 ब्लॉक प्रति संदेश एक बार `SysTimeRtcHighResGet` (SysTimeRtc सिस्टम लाइब्रेरी, जो रनटाइम देता है) से PLC की रियल-टाइम घड़ी पढ़ता है, जो 1970-01-01 UTC से मिलीसेकंड है, और `milliseconds * 10000 + 11644473600 * 10000000` को DateTime के रूप में लिखता है। एक संदेश के दोनों टाइमस्टैम्प यही एक मान हैं। अगर रनटाइम उच्च रिज़ॉल्यूशन वाली कॉल का उत्तर नहीं दे सकता, या `bHighResTimestamp` FALSE है, तो वह `SysTimeRtcGet` (पूरे सेकंड) पढ़ता है और 1.1.0 की तरह `(seconds + 11644473600) * 10000000` लिखता है। इससे दो बातें निकलती हैं:
 
@@ -93,6 +93,6 @@ CODESYS का WSTRING UTF-16 है और उसे किसी अनुम�
 
 यह OPC Foundation के अपने रेफ़रेंस स्टैक की व्याख्या है। UA-.NETStandard (commit `fcfc84eab5c105780d7268474a47d344d100aca1`) में `src/Opc.Ua.PubSub/Encoding/Uadp/UadpBinaryReader.cs`, पंक्तियाँ 389 से 403, कहती है कि स्ट्रिंग "read like a Structure field (Int32 length prefix and value) from a fixed-size 4 + MaxStringLength byte block whose remainder is zero padding", और ऐरे के लिए "the array's Part 6 length (or dimensions) prefix gives the actual element count and the block is padded to product(arrayDimensions) elements"। पंक्तियाँ 593 से 648 में `TryReadPaddedArray` इसे लागू करता है, और `tests/Opc.Ua.PubSub.Tests/Encoding/Uadp/UadpRawDataPaddingTests.cs` इसकी पुष्टि करता है। बाकी `docs/PROOF.md` में है।
 
-## आकार
+## हर संदेश एक पैकेट में समा जाता है
 
 ब्लॉक संदेश को 1472 बाइट के बफ़र में बनाता है: 1500 बाइट का Ethernet पेलोड घटाकर IP के 20 और UDP के 8, इसलिए कोई संदेश कभी फ़्रैगमेंट नहीं होता। जो फ़ील्ड सूची नहीं समाती वह ब्लॉक को त्रुटि `TooBig` के साथ `ConfigError` में डाल देती है; वह काटता नहीं। Variant एन्कोडिंग में 250 तत्वों का REAL ऐरे 1005 बाइट का है, इसलिए उस ऐरे और हेडर वाला एक संदेश समा जाता है, और दो नहीं समाते।

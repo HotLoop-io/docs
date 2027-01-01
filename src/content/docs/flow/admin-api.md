@@ -45,8 +45,7 @@ editUrl: false
 | `POST /mcp` (and `GET` and `DELETE`, for the older revisions of the protocol) | `mcp.call` | The [MCP endpoint](/flow/mcp/), where flows are served as tools. A session or API token like any other. The tools a caller is offered, and may call, are the ones its permissions reach. 403 with authentication switched off. |
 
 `/metrics` and `/health` being unauthenticated is a decision rather than an
-oversight. A Prometheus scraper carries no bearer token, so requiring one means
-either handing a credential to your monitoring stack or having no monitoring.
+oversight. A Prometheus scraper carries no bearer token. Requiring one would mean handing a credential to your monitoring stack, or having no monitoring.
 
 A user with two-factor sign-in on sends `"code"` with the username and password
 to `POST /auth/token`. Without it the answer is a 401 with `"mfa": "required"`.
@@ -55,19 +54,10 @@ Permissions are `"*"` for everything, an exact string such as `flows.read`, or a
 prefix grant such as `flows.*`. An agent calling flows as MCP tools needs `mcp.call`. A read-only account for a dashboard that just
 wants to render flow status is `["flows.read", "status.read"]` and nothing more.
 
-Deploys take an optional `HotLoop-Flow-Deployment-Rev` header. Send the revision you
-last read and a deploy racing another editor is rejected with a 409 instead of
-silently overwriting somebody's work, which is the failure mode you only find out
-about from whoever lost their afternoon.
+Deploys take an optional `HotLoop-Flow-Deployment-Rev` header. Send the revision you last read and a deploy racing another editor is rejected with a 409. Nobody's work is silently overwritten, so nobody loses an afternoon.
 
-A deploy restarts only what you changed. A node stays up when nothing it leans
-on moved: its settings, its tab, its group, its environment, its credentials,
-and every config node it names. Dragging it across the canvas or rewiring it
-doesn't count, because new wires go onto the running node. So fixing a typo in
-one function node no longer drops every MQTT session on the box, and a Delay
-node sitting on ten minutes of readings keeps sitting on them. That's the whole
-reason it exists: when every save bounces the plant, operators stop saving
-during a shift, and the fix waits for Saturday.
+A deploy restarts only what you changed. A node stays up when nothing it leans on moved. That covers its settings, its tab, its group, its environment, its credentials, and every config node it names. Dragging it across the canvas or rewiring it
+doesn't count, because new wires go onto the running node. So fixing a typo in one function node keeps every MQTT session on the box up. A Delay node sitting on ten minutes of readings keeps sitting on them. That is the whole reason it exists. When every save bounces the plant, operators stop saving during a shift, and the fix waits for Saturday.
 
 Pick how much restarts with a `HotLoop-Flow-Deployment-Type` header. Node-RED's
 `Node-RED-Deployment-Type` works too, so a deploy script you already have gets
@@ -80,7 +70,4 @@ the restart it asks for.
 | `full` | Everything. Same as restarting the process. |
 
 The response says what it did: `type`, `started`, `restarted`, `stopped` and
-`unchanged`. Nothing in flight gets lost on the way. Work already queued at a
-node being replaced finishes on the old instance, anything that shows up during
-the swap waits for the new one, and a message headed for a node you deleted is
-counted and shows up as a drop instead of vanishing.
+`unchanged`. Nothing in flight gets lost on the way. Work already queued at a node being replaced finishes on the old instance. Anything that shows up during the swap waits for the new one. A message headed for a node you deleted is counted and shows up as a drop.
