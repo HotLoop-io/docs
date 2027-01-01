@@ -3,15 +3,15 @@ title: "Đẩy tới các trạm của một tenant"
 description: "Một tệp luồng và các sơ đồ FlowLab của nó tới mọi bản cài Flow của tenant, từng trạm một, kiểm tra sau mỗi trạm và hoàn tác trạm nào hỏng."
 ---
 
-Một tenant trong EmberNET có thể chạy nhiều bản cài HotLoop Flow, mỗi nhà máy hoặc dây chuyền một bản. Chúng tôi gọi mỗi bản là một trạm. Trang này nói về việc đặt một tệp luồng, và do đó một bộ sơ đồ FlowLab, lên tất cả các trạm, kiểm tra từng trạm và đưa một trạm về trạng thái cũ nếu nó hỏng.
+Một tenant trong EmberNET có thể chạy nhiều bản cài HotLoop Flow, mỗi nhà máy hoặc mỗi dây chuyền một bản. Chúng tôi gọi mỗi bản là một trạm. Trang này đưa một tệp luồng, tức một bộ sơ đồ FlowLab, lên tất cả các trạm, kiểm tra từng trạm và trả trạm về trạng thái cũ nếu nó bị lỗi.
 
-Tóm tắt: `hotloop-flow stations push -tenant acme -file flows.json` đẩy tới các trạm mà EmberNET hiển thị là đang chạy cho `acme`, từng trạm một. Nếu sau đó một trạm không ổn, trạm đó quay về những gì nó có và việc đẩy dừng lại. Nếu tệp sẽ khởi động lại một logger đang chạy, sẽ không có gì xảy ra cho đến khi bạn nói rằng được phép.
+Tóm lại, `hotloop-flow stations push -tenant acme -file flows.json` đẩy tới các trạm mà EmberNET hiển thị là đang chạy cho `acme`, lần lượt từng trạm. Nếu sau đó một trạm không ổn, chính trạm đó quay về trạng thái trước và lệnh đẩy dừng lại. Nếu tệp sẽ khởi động lại một logger đang chạy thì chưa có gì xảy ra cho đến khi bạn đồng ý việc khởi động lại.
 
 ## Các trạm đến từ đâu
 
-Không ai gõ vào một trạm. Danh sách là những gì bảng điều khiển EmberNET hiển thị là đang chạy cho tenant, cùng danh sách với trang Running Apps của nó: mọi ứng dụng có nhãn `hotloop-flow` đang chạy và thuộc về tenant. Trạm được truy cập qua địa chỉ Flux khi bảng điều khiển báo có địa chỉ đó, và qua địa chỉ cluster nếu không, nên hãy chạy việc đẩy từ nơi phân giải được địa chỉ này.
+Không ai nhập tay một trạm. Danh sách là danh sách mà bảng điều khiển EmberNET hiển thị là đang chạy cho tenant, cũng là danh sách ở trang Running Apps của nó. Danh sách gồm mọi ứng dụng có nhãn `hotloop-flow` đang chạy và thuộc về tenant. Trạm được truy cập qua địa chỉ Flux khi bảng điều khiển báo có, còn không thì qua địa chỉ cluster. Hãy chạy lệnh đẩy từ nơi phân giải được địa chỉ đó.
 
-Tenant luôn được nêu tên, và một lần đẩy luôn chỉ dành cho đúng tenant đó. Bảng điều khiển được hỏi bằng token bảng điều khiển của bạn và giới hạn bạn trong các tenant bạn được xem, và chúng tôi kiểm tra lại câu trả lời: một dòng đến cho tenant khác bị loại bỏ và được đếm, không bao giờ được dùng. Tenant không có Flow nào đang chạy sẽ trả lời bằng một lỗi.
+Tenant luôn được chỉ định, và một lệnh đẩy chỉ dành cho đúng tenant đó. Bảng điều khiển được hỏi bằng token bảng điều khiển của bạn và giới hạn bạn trong các tenant bạn nhìn thấy. Câu trả lời được kiểm tra lại: một hàng đến từ tenant khác sẽ bị loại bỏ và được đếm, không bao giờ được dùng. Tenant không có Flow nào đang chạy sẽ trả về lỗi.
 
 ## Lệnh
 
@@ -20,7 +20,7 @@ hotloop-flow stations list -tenant acme
 hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logger"
 ```
 
-Địa chỉ bảng điều khiển lấy từ `-dashboard` hoặc `HOTLOOP_FLOW_DASHBOARD_URL`, và token của nó từ `-dashboard-token-file` hoặc `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Token mà các trạm chấp nhận lấy từ `-token-file` hoặc `HOTLOOP_FLOW_TOKEN`, như với `hotloop-flow deploy`. Tạo nó bằng `hotloop-flow token`, và cấp cho mỗi trạm token đó dưới dạng token API có `flows.read`, `flows.write` và `status.read` (token triển khai thông thường chỉ có hai quyền đầu): bước kiểm tra cần đọc các sơ đồ của từng trạm, và token triển khai thông thường không làm được. Các trạm của một tenant dùng cùng một token.
+Địa chỉ bảng điều khiển lấy từ `-dashboard` hoặc `HOTLOOP_FLOW_DASHBOARD_URL`, còn token của nó lấy từ `-dashboard-token-file` hoặc `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Token mà các trạm chấp nhận lấy từ `-token-file` hoặc `HOTLOOP_FLOW_TOKEN`, giống như với `hotloop-flow deploy`. Tạo nó bằng `hotloop-flow token`, rồi cấp cho mỗi trạm token đó dưới dạng token API có `flows.read`, `flows.write` và `status.read`. Token triển khai thông thường chỉ có hai quyền đầu, còn bước kiểm tra cần quyền thứ ba để đọc sơ đồ của từng trạm. Các trạm của cùng một tenant dùng chung một token.
 
 | Cờ | Chức năng |
 |---|---|
@@ -30,15 +30,15 @@ hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logge
 | `-settle 5s` | Thời gian các sơ đồ của một trạm có để khởi động trước khi bước kiểm tra coi chúng là không chạy. |
 | `-json` | Báo cáo dưới dạng JSON. |
 
-Mã thoát 0 là mọi trạm đã xong. 3 là một trạm hỏng và việc đẩy đã dừng. 4 là việc đẩy đang chờ bạn đồng ý các lần khởi động lại. 5 là các trạm bị bỏ qua vì không trả lời hoặc không lập kế hoạch được.
+Mã thoát 0 nghĩa là mọi trạm đã xong. Mã 3 nghĩa là một trạm bị lỗi và lệnh đẩy đã dừng, còn 4 nghĩa là lệnh đẩy đang chờ bạn đồng ý các lần khởi động lại. Mã 5 nghĩa là một số trạm bị bỏ qua vì chúng không trả lời hoặc không thể lập kế hoạch.
 
 ## Một lần đẩy làm gì
 
-Trước hết nó lập kế hoạch cho mọi trạm mà không thay đổi trạm nào. Với mỗi trạm, nó đọc tệp luồng đang chạy và bản sửa đổi, tìm bản ghi triển khai mà trạm có thể quay về, liệt kê các sơ đồ và tính xem tệp sẽ khởi động lại logger nào đang chạy. Sau đó, nếu không có gì cần một lời đồng ý, nó đi từng trạm một theo thứ tự tên.
+Trước tiên nó lập kế hoạch cho mọi trạm mà không thay đổi trạm nào. Với mỗi trạm, nó đọc tệp luồng và bản sửa đổi đang chạy, tìm bản ghi triển khai có thể quay về, rồi liệt kê các sơ đồ. Sau đó nó tính xem tệp sẽ khởi động lại những logger đang chạy nào. Rồi, nếu không có gì cần một lời đồng ý, nó đi từng trạm theo thứ tự tên.
 
-1. **Triển khai** tệp với bản sửa đổi mà kế hoạch đã thấy, nhờ vậy một lần triển khai ai đó làm ở giữa sẽ bị từ chối thay vì bị ghi đè. Chỉ phần đã thay đổi mới khởi động lại. Thông tin xác thực không bao giờ di chuyển: mỗi trạm giữ mật khẩu riêng, và việc ghi của một thiết bị đo vẫn tắt cho đến khi ai đó ở trạm đó bật lên.
-2. **Kiểm tra.** Trạm phải trả lời bằng bản sửa đổi mà mọi trạm đều phải có. Bản sửa đổi được lấy từ nội dung tệp, nên cùng một tệp là cùng một bản sửa đổi ở mọi nơi, và việc đẩy nói nó là gì trước khi bắt đầu. Mọi sơ đồ trong tệp tự khởi động phải có trên trạm, không có vấn đề, và đang chạy hoặc đã xong trong thời gian ổn định. Một nút không khởi động cũng làm bước kiểm tra thất bại.
-3. **Trạm không qua bước kiểm tra sẽ quay lại.** Nó được hoàn tác về lần triển khai trước đó, như một lần triển khai riêng, và được kiểm tra là đã trở lại bản sửa đổi cũ. Việc đẩy dừng ở đó.
+1. **Triển khai** tệp với bản sửa đổi mà kế hoạch đã thấy, nhờ đó một lần triển khai do người khác thực hiện ở giữa sẽ bị từ chối và không bao giờ bị ghi đè. Chỉ phần nào thay đổi mới khởi động lại. Thông tin xác thực không bao giờ được gửi đi. Mỗi trạm giữ mật khẩu riêng, và việc ghi vào thiết bị vẫn tắt cho đến khi có người ở trạm đó bật lên.
+2. **Kiểm tra.** Trạm phải trả lời đúng bản sửa đổi mà mọi trạm phải có. Bản sửa đổi được tính từ nội dung tệp, nên cùng một tệp là cùng một bản sửa đổi ở mọi nơi. Lệnh đẩy nêu rõ đó là bản nào trước khi bắt đầu. Mọi sơ đồ trong tệp tự khởi động đều phải có trên trạm, không có vấn đề, và đang chạy hoặc đã xong trong thời gian ổn định. Một node không khởi động được cũng khiến bước kiểm tra thất bại.
+3. **Trạm không qua được bước kiểm tra sẽ được trả về.** Nó được hoàn về lần triển khai trước đó, như một lần triển khai riêng, rồi được kiểm tra để bảo đảm đã về bản sửa đổi cũ. Lệnh đẩy dừng tại đó.
 
 Báo cáo cho biết điều gì đã xảy ra với từng trạm:
 
@@ -53,11 +53,11 @@ Báo cáo cho biết điều gì đã xảy ra với từng trạm:
 | `not-started` | Việc đẩy đã dừng trước trạm này. Nó vẫn như cũ. |
 | `planned` | Câu trả lời của một lần chạy thử. |
 
-Các trạm bị bỏ qua không làm việc đẩy dừng lại. Một lần đẩy có thể lặp lại: một trạm đã ở bản sửa đổi là `unchanged`, nên lần đẩy thứ hai chỉ hoàn tất những gì lần đầu chưa làm.
+Các trạm bị bỏ qua không làm dừng lệnh đẩy. Lệnh đẩy có thể lặp lại: một trạm đã ở đúng bản sửa đổi được ghi là `unchanged`, nên lần đẩy thứ hai chỉ hoàn tất phần lần đầu chưa làm được.
 
 ## Khởi động lại
 
-Một sơ đồ tự khởi động là một logger. Triển khai một sơ đồ đã thay đổi sẽ khởi động lại nó, và một sơ đồ bị gỡ sẽ dừng. Một lần đẩy sẽ làm vậy với một logger đang chạy sẽ dừng trước khi đụng tới bất cứ thứ gì, và báo cáo nêu tên từng trạm và từng logger. Sau đó một trong ba điều cho phép nó tiếp tục:
+Sơ đồ tự khởi động là một logger. Triển khai bản đã thay đổi sẽ khởi động lại nó, còn sơ đồ bị xóa thì dừng. Lệnh đẩy mà sẽ làm vậy với một logger đang chạy sẽ dừng trước khi chạm vào bất cứ thứ gì. Báo cáo nêu tên từng trạm và từng logger. Sau đó một trong ba điều này cho phép nó tiếp tục:
 
 - bạn trả lời có ở dấu nhắc, khi lệnh được chạy trong terminal;
 - bạn truyền `-confirm-restart`;
@@ -67,7 +67,7 @@ Không gì khởi động lại nếu thiếu một trong số đó. Một sơ �
 
 ## Từ một instance, và cho một tác nhân
 
-Một instance có thể đẩy tới các trạm của tenant của chính nó qua API quản trị, cũng là thứ các công cụ MCP `list_stations` và `push_to_stations` dùng. Đặt cả bốn mục sau, trong tệp cấu hình dưới `stations:` hoặc qua biến môi trường, và các tuyến `GET /stations` và `POST /stations/push` sẽ xuất hiện. Không có chúng thì các tuyến này không tồn tại.
+Một instance có thể đẩy tới các trạm của tenant mình qua API quản trị, và các công cụ MCP `list_stations` và `push_to_stations` dùng đường này. Hãy đặt cả bốn giá trị sau, trong tệp cấu hình dưới `stations:` hoặc bằng biến môi trường. Khi đó các route `GET /stations` và `POST /stations/push` xuất hiện. Thiếu chúng thì các route này không tồn tại.
 
 | Cài đặt | Biến môi trường | Là gì |
 |---|---|---|
@@ -76,10 +76,10 @@ Một instance có thể đẩy tới các trạm của tenant của chính nó 
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | Một tệp chứa token bảng điều khiển. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | Một tệp chứa token triển khai mà các trạm chấp nhận. |
 
-Trong chart chúng là `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` và `stations.deployTokenSecret`, mỗi Secret chứa một token và được gắn như một tệp; với Podman và Quadlet chúng là bốn biến môi trường và hai secret được gắn trong [Triển khai Flow](/vi/flow/deploying/). Đặt cả bốn hoặc không đặt cái nào: một lần render chart với một số trong đó bị từ chối, và một lần khởi động với một số trong đó cũng vậy.
+Trong chart, chúng là `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` và `stations.deployTokenSecret`, mỗi Secret chứa một token và được gắn như một tệp. Với Podman và Quadlet, chúng là bốn biến môi trường và hai secret được gắn trong [Triển khai Flow](/vi/flow/deploying/). Hãy đặt cả bốn hoặc không đặt gì: bản render chart chỉ có một số sẽ bị từ chối, và việc khởi động chỉ có một số cũng vậy.
 
-`POST /stations/push` cần `flows.write` và nhận `{flows, note, confirmRestart, window, windowZone, dryRun}`. Bỏ `flows` thì nó đẩy những gì instance này đang chạy. Nó trả lời bằng cùng báo cáo, thêm `ok`, và một lần đẩy nằm trong nhật ký kiểm toán là `stations.push`. `GET /stations` cần `flows.read`. Một lần đẩy đang chờ một lời đồng ý trả lời với `needsConfirm` là true và chưa thay đổi gì: hãy gửi lại với `confirmRestart` hoặc một khung giờ.
+`POST /stations/push` cần `flows.write` và nhận `{flows, note, confirmRestart, window, windowZone, dryRun}`. Bỏ `flows` thì nó đẩy những gì instance này đang chạy. Nó trả về cùng báo cáo, thêm `ok`, và một lần đẩy nằm trong nhật ký kiểm toán dưới tên `stations.push`. `GET /stations` cần `flows.read`. Lệnh đẩy đang chờ một lời đồng ý sẽ trả về `needsConfirm` true và chưa thay đổi gì. Hãy gửi lại với `confirmRestart` hoặc một khung giờ.
 
 ## Đã chạy với những gì
 
-Dạng của danh sách trên bảng điều khiển được đọc từ bảng điều khiển thật của một tenant thật. Hãy kiểm tra bằng `stations list` và một `-dry-run` rằng địa chỉ bảng điều khiển đưa ra truy cập được từ nơi bạn chạy push.
+Một bản thay thế đã phục vụ câu trả lời của bảng điều khiển, vì bảng điều khiển cần một người đã đăng nhập và một cluster. Dạng của danh sách ở bảng điều khiển được đọc từ bảng điều khiển thật cho một tenant thật. Hãy kiểm tra bằng `stations list` và `-dry-run` rằng địa chỉ bảng điều khiển đưa ra truy cập được từ nơi bạn chạy lệnh đẩy.

@@ -3,15 +3,15 @@ title: "Senden an die Stationen eines Tenants"
 description: "Eine Flow-Datei und ihre FlowLab-Diagramme auf jede Flow-Installation eines Tenants, eine nach der anderen, jeweils geprüft und bei Fehlern zurückgesetzt."
 ---
 
-Ein Tenant in EmberNET kann mehrere HotLoop-Flow-Installationen betreiben, eine je Werk oder Linie. Jede nennen wir eine Station. Diese Seite beschreibt, wie man eine Flow-Datei und damit einen Satz FlowLab-Diagramme auf alle bringt, jede prüft und eine Station zurücksetzt, wenn sie fehlschlägt.
+Ein Tenant in EmberNET kann mehrere HotLoop-Flow-Installationen betreiben, eine je Werk oder Linie. Jede nennen wir eine Station. Diese Seite bringt eine Flow-Datei und damit einen Satz FlowLab-Diagramme auf alle, prüft jede einzelne und setzt eine Station zurück, wenn sie scheitert.
 
-Die Kurzfassung: `hotloop-flow stations push -tenant acme -file flows.json` sendet an die Stationen, die EmberNET für `acme` als laufend anzeigt, eine nach der anderen. Ist eine Station danach nicht in Ordnung, geht diese Station auf den vorherigen Stand zurück, und das Senden stoppt. Würde die Datei einen laufenden Logger neu starten, passiert nichts, bis Sie sagen, dass das erlaubt ist.
+Kurz gesagt: `hotloop-flow stations push -tenant acme -file flows.json` pusht auf die Stationen, die EmberNET für `acme` als laufend anzeigt, eine nach der anderen. Stimmt eine Station danach nicht, geht genau diese Station auf ihren vorherigen Stand zurück und der Push stoppt. Würde die Datei einen laufenden Logger neu starten, passiert nichts, bis Sie den Neustart bestätigt haben.
 
 ## Woher die Stationen kommen
 
-Niemand tippt eine Station ein. Die Liste ist das, was das EmberNET-Dashboard für den Tenant als laufend anzeigt, dieselbe Liste wie auf seiner Seite Running Apps: jede App mit dem Label `hotloop-flow`, die läuft und zum Tenant gehört. Eine Station wird unter ihrer Flux-Adresse erreicht, wenn das Dashboard eine meldet, sonst unter ihrer Cluster-Adresse. Führen Sie das Senden daher von einem Ort aus, an dem sich diese Adresse auflösen lässt.
+Niemand tippt eine Station ein. Die Liste ist die, die das EmberNET-Dashboard für den Tenant als laufend anzeigt, dieselbe wie auf seiner Seite Running Apps. Sie enthält jede laufende App mit dem Label `hotloop-flow`, die zum Tenant gehört. Eine Station wird unter ihrer Flux-Adresse erreicht, wenn das Dashboard eine meldet, sonst unter ihrer Cluster-Adresse. Führen Sie den Push von einem Ort aus, an dem sich diese Adresse auflösen lässt.
 
-Der Tenant wird immer genannt, und ein Senden gilt immer nur für diesen einen Tenant. Das Dashboard wird mit Ihrem Dashboard-Token gefragt und beschränkt Sie auf die Tenants, die Sie sehen dürfen, und wir prüfen die Antwort noch einmal: Eine Zeile, die für einen anderen Tenant ankommt, wird verworfen und gezählt, nie verwendet. Ein Tenant ohne laufendes Flow antwortet mit einem Fehler.
+Der Tenant wird immer benannt, und ein Push gilt immer nur für diesen einen Tenant. Das Dashboard wird mit Ihrem Dashboard-Token gefragt und hält Sie auf die Tenants, die Sie sehen dürfen. Die Antwort wird noch einmal geprüft: Eine Zeile, die für einen anderen Tenant ankommt, wird verworfen und gezählt, nie verwendet. Ein Tenant ohne laufenden Flow antwortet mit einem Fehler.
 
 ## Der Befehl
 
@@ -20,7 +20,7 @@ hotloop-flow stations list -tenant acme
 hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logger"
 ```
 
-Die Dashboard-Adresse stammt aus `-dashboard` oder `HOTLOOP_FLOW_DASHBOARD_URL`, sein Token aus `-dashboard-token-file` oder `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Das Token, das die Stationen akzeptieren, stammt aus `-token-file` oder `HOTLOOP_FLOW_TOKEN`, wie bei `hotloop-flow deploy`. Erzeugen Sie es mit `hotloop-flow token` und geben Sie jeder Station dieses Token als API-Token mit `flows.read`, `flows.write` und `status.read` (ein einfaches Deploy-Token hat nur die ersten beiden): Die Prüfung muss die Diagramme jeder Station lesen, und das kann ein einfaches Deploy-Token nicht. Die Stationen eines Tenants nehmen dasselbe Token.
+Die Dashboard-Adresse kommt aus `-dashboard` oder `HOTLOOP_FLOW_DASHBOARD_URL`, ihr Token aus `-dashboard-token-file` oder `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Das Token, das die Stationen akzeptieren, kommt aus `-token-file` oder `HOTLOOP_FLOW_TOKEN`, wie bei `hotloop-flow deploy`. Erzeugen Sie es mit `hotloop-flow token` und geben Sie jeder Station dieses Token als API-Token mit `flows.read`, `flows.write` und `status.read`. Ein einfaches Deploy-Token hat nur die ersten beiden, und die Prüfung braucht das dritte, um die Diagramme jeder Station zu lesen. Die Stationen eines Tenants nehmen dasselbe Token.
 
 | Option | Was sie bewirkt |
 |---|---|
@@ -30,15 +30,15 @@ Die Dashboard-Adresse stammt aus `-dashboard` oder `HOTLOOP_FLOW_DASHBOARD_URL`,
 | `-settle 5s` | Wie lange die Diagramme einer Station zum Starten haben, bevor die Prüfung sie als nicht laufend wertet. |
 | `-json` | Der Bericht als JSON. |
 
-Exit-Status 0 heißt, jede Station ist fertig. 3 heißt, eine Station ist fehlgeschlagen und das Senden hat gestoppt. 4 heißt, das Senden wartet darauf, dass Sie Neustarts zustimmen. 5 heißt, Stationen wurden übersprungen, weil sie nicht antworteten oder nicht geplant werden konnten.
+Exit-Status 0 heißt, jede Station ist fertig. Status 3 heißt, eine Station ist gescheitert und der Push hat gestoppt, und 4, dass der Push auf Ihre Zustimmung zu Neustarts wartet. Status 5 heißt, Stationen wurden übersprungen, weil sie nicht antworteten oder sich nicht planen lassen.
 
 ## Was ein Senden tut
 
-Zuerst plant es jede Station, ohne eine zu ändern. Für jede liest es die laufende Flow-Datei und Revision, findet den Deployment-Eintrag, auf den sie zurückgehen könnte, listet ihre Diagramme auf und ermittelt, welche laufenden Logger die Datei neu starten würde. Wenn dann nichts ein Ja braucht, geht es Station für Station in der Reihenfolge der Namen vor.
+Zuerst plant er alle Stationen, ohne eine zu ändern. Von jeder Station liest er die laufende Flow-Datei und Revision, findet den Deployment-Eintrag, auf den er zurückgehen kann, und listet ihre Diagramme auf. Dann ermittelt er, welche laufenden Logger die Datei neu starten würde. Braucht nichts ein Ja, geht er danach Station für Station in Namensreihenfolge vor.
 
-1. **Deployt** die Datei mit der Revision, die der Plan gesehen hat, sodass ein Deployment, das jemand zwischendurch gemacht hat, abgelehnt statt überschrieben wird. Nur was sich geändert hat, startet neu. Zugangsdaten wandern nie: Jede Station behält ihre eigenen Passwörter, und die Schreibzugriffe eines Instruments bleiben aus, bis jemand an dieser Station sie einschaltet.
-2. **Prüft.** Die Station muss die Revision melden, die jede Station haben soll. Die Revision ergibt sich aus dem Inhalt der Datei, dieselbe Datei ist also überall dieselbe Revision, und das Senden nennt sie, bevor es beginnt. Jedes Diagramm in der Datei, das von selbst startet, muss auf der Station sein, ohne Problem, und innerhalb der Beruhigungszeit laufen oder beendet sein. Auch ein Knoten, der nicht gestartet ist, lässt die Prüfung fehlschlagen.
-3. **Eine Station, die die Prüfung nicht besteht, geht zurück.** Sie wird auf das Deployment zurückgesetzt, auf dem sie war, als eigenes Deployment, und es wird geprüft, dass sie wieder auf ihrer alten Revision ist. Dort stoppt das Senden.
+1. **Deployen** der Datei mit der Revision, die der Plan gesehen hat, sodass ein Deployment, das jemand dazwischen gemacht hat, abgelehnt und nie überschrieben wird. Nur was sich geändert hat, startet neu. Zugangsdaten reisen nie mit. Jede Station behält ihre eigenen Passwörter, und Schreibzugriffe auf ein Gerät bleiben aus, bis jemand an dieser Station sie einschaltet.
+2. **Prüfen.** Die Station muss die Revision melden, die alle Stationen haben sollen. Die Revision ergibt sich aus dem Inhalt der Datei, dieselbe Datei ist also überall dieselbe Revision. Der Push nennt sie, bevor er beginnt. Jedes Diagramm der Datei, das von selbst startet, muss auf der Station sein, ohne Problem, und innerhalb der Beruhigungszeit laufen oder beendet sein. Auch ein Knoten, der nicht gestartet ist, lässt die Prüfung scheitern.
+3. **Eine Station, die die Prüfung nicht besteht, wird zurückgesetzt.** Sie geht auf das Deployment zurück, auf dem sie war, als eigenes Deployment, und es wird geprüft, dass sie wieder auf ihrer alten Revision ist. Der Push stoppt dort.
 
 Der Bericht sagt, was mit jeder Station geschah:
 
@@ -53,11 +53,11 @@ Der Bericht sagt, was mit jeder Station geschah:
 | `not-started` | Das Senden stoppte vor dieser Station. Sie ist, wie sie war. |
 | `planned` | Die Antwort eines Probelaufs. |
 
-Übersprungene Stationen stoppen das Senden nicht. Ein Senden ist wiederholbar: Eine Station, die schon auf der Revision ist, ist `unchanged`, sodass ein zweites Senden nur zu Ende bringt, was das erste nicht geschafft hat.
+Übersprungene Stationen stoppen den Push nicht. Ein Push lässt sich wiederholen: Eine Station, die schon auf der Revision ist, steht als `unchanged`, sodass ein zweiter Push nur fertigstellt, was der erste nicht geschafft hat.
 
 ## Neustarts
 
-Ein Diagramm, das von selbst startet, ist ein Logger. Ein geändertes zu deployen startet es neu, und ein entferntes wird gestoppt. Ein Senden, das das einem laufenden Logger antun würde, stoppt, bevor es irgendetwas anfasst, und der Bericht nennt jede Station und jeden Logger. Dann lässt eines von drei Dingen es weiterlaufen:
+Ein Diagramm, das von selbst startet, ist ein Logger. Ein geändertes zu deployen startet ihn neu, ein entferntes stoppt ihn. Ein Push, der das mit einem laufenden Logger täte, stoppt, bevor er irgendetwas anfasst. Der Bericht nennt jede Station und jeden Logger. Dann lässt ihn eines von drei Dingen weiterlaufen:
 
 - Sie antworten an der Eingabeaufforderung mit Ja, wenn der Befehl in einem Terminal läuft;
 - Sie übergeben `-confirm-restart`;
@@ -67,7 +67,7 @@ Ohne eines davon startet nichts neu. Ein Diagramm, das sich nicht geändert hat,
 
 ## Aus einer Instanz und für einen Agenten
 
-Eine Instanz kann über ihre Admin-API an die Stationen ihres eigenen Tenants senden, und genau das nutzen die MCP-Tools `list_stations` und `push_to_stations`. Setzen Sie alle vier der folgenden, in der Konfigurationsdatei unter `stations:` oder per Umgebung, und die Routen `GET /stations` und `POST /stations/push` erscheinen. Ohne sie gibt es sie nicht.
+Eine Instanz kann über ihre Admin-API auf die Stationen ihres eigenen Tenants pushen, und die MCP-Tools `list_stations` und `push_to_stations` nutzen diesen Weg. Setzen Sie alle vier davon, in der Konfigurationsdatei unter `stations:` oder per Umgebung. Dann erscheinen die Routen `GET /stations` und `POST /stations/push`. Ohne sie gibt es sie nicht.
 
 | Einstellung | Umgebung | Was es ist |
 |---|---|---|
@@ -76,10 +76,10 @@ Eine Instanz kann über ihre Admin-API an die Stationen ihres eigenen Tenants se
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | Eine Datei mit dem Dashboard-Token. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | Eine Datei mit dem Deploy-Token, das die Stationen akzeptieren. |
 
-Im Chart sind es `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` und `stations.deployTokenSecret`, jedes Secret mit einem Token und als Datei eingehängt; mit Podman und Quadlet sind es die vier Umgebungsvariablen und die zwei eingehängten Secrets in [Flow bereitstellen](/de/flow/deploying/). Setzen Sie alle vier oder keine: Ein Chart-Rendering mit einigen wird abgelehnt, ebenso ein Start mit einigen.
+Im Chart sind das `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` und `stations.deployTokenSecret`, jedes Secret mit genau einem Token und als Datei eingehängt. Mit Podman und Quadlet sind es die vier Umgebungsvariablen und die zwei eingehängten Secrets aus [Flow deployen](/de/flow/deploying/). Setzen Sie alle vier oder keine: Ein Chart-Render mit nur einigen wird abgelehnt, ein Start mit nur einigen ebenso.
 
-`POST /stations/push` braucht `flows.write` und nimmt `{flows, note, confirmRestart, window, windowZone, dryRun}`. Lassen Sie `flows` weg, sendet es, was diese Instanz ausführt. Es antwortet mit demselben Bericht plus `ok`, und ein Senden steht im Audit-Log als `stations.push`. `GET /stations` braucht `flows.read`. Ein Senden, das auf ein Ja wartet, antwortet mit `needsConfirm` true und hat nichts geändert: Senden Sie es erneut mit `confirmRestart` oder einem Fenster.
+`POST /stations/push` braucht `flows.write` und nimmt `{flows, note, confirmRestart, window, windowZone, dryRun}`. Lassen Sie `flows` weg, pusht er, was diese Instanz betreibt. Er antwortet mit demselben Bericht plus `ok`, und ein Push steht im Audit-Log als `stations.push`. `GET /stations` braucht `flows.read`. Ein Push, der auf ein Ja wartet, antwortet mit `needsConfirm` true und hat nichts verändert. Senden Sie ihn erneut mit `confirmRestart` oder einem Zeitfenster.
 
 ## Wogegen es gelaufen ist
 
-Die Form der Liste des Dashboards wurde vom echten Dashboard eines echten Mandanten gelesen. Prüfen Sie mit `stations list` und einem `-dry-run`, dass die vom Dashboard gelieferte Adresse von dort erreichbar ist, wo Sie den Push ausführen.
+Ein Platzhalter lieferte die Antwort des Dashboards, weil das Dashboard eine angemeldete Person und einen Cluster braucht. Die Form der Dashboard-Liste wurde am echten Dashboard für einen echten Tenant abgelesen. Prüfen Sie mit `stations list` und `-dry-run`, dass die Adresse, die das Dashboard nennt, von dort erreichbar ist, wo Sie den Push ausführen.

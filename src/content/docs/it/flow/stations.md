@@ -3,15 +3,15 @@ title: "Invio alle stazioni di un tenant"
 description: "Un file di flussi e i suoi diagrammi FlowLab su ogni installazione Flow di un tenant, una alla volta, con verifica e ripristino in caso di errore."
 ---
 
-Un tenant EmberNET può eseguire più installazioni di HotLoop Flow, una per ogni stabilimento o linea. Ognuna la chiamiamo stazione. Questa pagina spiega come mettere un file di flussi, e quindi un insieme di diagrammi FlowLab, su tutte, verificare ciascuna e riportare una stazione allo stato precedente se fallisce.
+Un tenant in EmberNET può eseguire più installazioni di HotLoop Flow, una per ogni stabilimento o linea. Chiamiamo ciascuna una stazione. Questa pagina porta un unico file di flussi, e quindi un unico insieme di diagrammi FlowLab, su tutte, controlla ciascuna e rimette com'era la stazione che fallisce.
 
-La versione breve: `hotloop-flow stations push -tenant acme -file flows.json` invia alle stazioni che EmberNET mostra in esecuzione per `acme`, una alla volta. Se dopo una stazione non è a posto, quella stazione torna a ciò che aveva e l'invio si ferma. Se il file riavviasse un logger in esecuzione, non succede nulla finché non dite che si può.
+In breve, `hotloop-flow stations push -tenant acme -file flows.json` invia alle stazioni che EmberNET mostra in esecuzione per `acme`, una alla volta. Se dopo una stazione non è a posto, quella stazione torna a ciò che aveva e l'invio si ferma. Se il file riavviasse un logger in esecuzione, non succede nulla finché non confermi il riavvio.
 
 ## Da dove arrivano le stazioni
 
-Nessuno digita una stazione. L'elenco è ciò che la dashboard EmberNET mostra in esecuzione per il tenant, lo stesso elenco della sua pagina Running Apps: ogni app con l'etichetta `hotloop-flow` che è in esecuzione e appartiene al tenant. Una stazione si raggiunge al suo indirizzo Flux quando la dashboard ne riporta uno, e altrimenti al suo indirizzo di cluster, quindi eseguite l'invio da un luogo in cui quell'indirizzo si risolve.
+Nessuno digita una stazione a mano. L'elenco è quello che la dashboard di EmberNET mostra in esecuzione per il tenant, lo stesso della sua pagina Running Apps. Comprende ogni app con l'etichetta `hotloop-flow` che è in esecuzione e appartiene al tenant. Una stazione si raggiunge al suo indirizzo Flux quando la dashboard ne segnala uno, altrimenti al suo indirizzo di cluster. Esegui l'invio da un posto in cui quell'indirizzo si risolve.
 
-Il tenant è sempre indicato, e un invio riguarda sempre quell'unico tenant. La dashboard viene interrogata con il vostro token della dashboard, che vi limita ai tenant che potete vedere, e controlliamo di nuovo la risposta: una riga che arriva per un altro tenant viene scartata e contata, mai usata. Un tenant senza Flow in esecuzione risponde con un errore.
+Il tenant è sempre indicato, e un invio riguarda sempre e solo quel tenant. La dashboard viene interrogata con il tuo token della dashboard e ti limita ai tenant che puoi vedere. La risposta viene ricontrollata: una riga che arriva per un altro tenant viene scartata e contata, mai usata. Un tenant senza Flow in esecuzione risponde con un errore.
 
 ## Il comando
 
@@ -20,7 +20,7 @@ hotloop-flow stations list -tenant acme
 hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logger"
 ```
 
-L'indirizzo della dashboard viene da `-dashboard` o da `HOTLOOP_FLOW_DASHBOARD_URL`, e il suo token da `-dashboard-token-file` o da `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Il token che le stazioni accettano viene da `-token-file` o da `HOTLOOP_FLOW_TOKEN`, come per `hotloop-flow deploy`. Createlo con `hotloop-flow token` e date a ogni stazione quel token come token API con `flows.read`, `flows.write` e `status.read` (un semplice token di deploy ha solo i primi due): la verifica deve leggere i diagrammi di ogni stazione, cosa che un semplice token di deploy non può fare. Le stazioni di uno stesso tenant accettano lo stesso token.
+L'indirizzo della dashboard viene da `-dashboard` o da `HOTLOOP_FLOW_DASHBOARD_URL`, e il suo token da `-dashboard-token-file` o da `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Il token che le stazioni accettano viene da `-token-file` o da `HOTLOOP_FLOW_TOKEN`, come per `hotloop-flow deploy`. Crealo con `hotloop-flow token` e dai a ogni stazione quel token come token API con `flows.read`, `flows.write` e `status.read`. Un semplice token di deploy ha solo i primi due, e il controllo ha bisogno del terzo per leggere i diagrammi di ogni stazione. Le stazioni di uno stesso tenant usano lo stesso token.
 
 | Opzione | Cosa fa |
 |---|---|
@@ -30,15 +30,15 @@ L'indirizzo della dashboard viene da `-dashboard` o da `HOTLOOP_FLOW_DASHBOARD_U
 | `-settle 5s` | Quanto tempo hanno i diagrammi di una stazione per partire prima che la verifica li dichiari non in esecuzione. |
 | `-json` | Il report in JSON. |
 
-Il codice di uscita 0 significa che ogni stazione è completata. 3 significa che una stazione è fallita e l'invio si è fermato. 4 significa che l'invio attende che accettiate i riavvii. 5 significa stazioni saltate perché non hanno risposto o non è stato possibile pianificarle.
+Lo stato di uscita 0 significa che ogni stazione è a posto. Il 3 significa che una stazione è fallita e l'invio si è fermato, e il 4 che l'invio aspetta il tuo consenso ai riavvii. Il 5 significa che alcune stazioni sono state saltate perché non hanno risposto o non si possono pianificare.
 
 ## Cosa fa un invio
 
-Prima pianifica ogni stazione senza modificarne nessuna. Per ciascuna legge il file di flussi e la revisione in produzione, trova il record di deploy a cui potrebbe tornare, elenca i suoi diagrammi e calcola quali logger in esecuzione il file riavvierebbe. Poi, se nulla richiede un sì, procede stazione per stazione in ordine di nome.
+Per prima cosa pianifica tutte le stazioni senza modificarne nessuna. Per ciascuna legge il file di flussi e la revisione attivi, trova il record di deploy a cui può tornare ed elenca i suoi diagrammi. Poi calcola quali logger in esecuzione il file riavvierebbe. Quindi, se nulla richiede un sì, procede stazione per stazione in ordine di nome.
 
-1. **Distribuisce** il file con la revisione vista dal piano, così un deploy fatto da qualcuno nel frattempo viene rifiutato invece di essere sovrascritto. Si riavvia solo ciò che è cambiato. Le credenziali non viaggiano mai: ogni stazione conserva le proprie password, e le scritture di uno strumento restano disattivate finché qualcuno su quella stazione non le attiva.
-2. **Verifica.** La stazione deve rispondere con la revisione che ogni stazione deve avere. La revisione deriva dal contenuto del file, quindi lo stesso file è la stessa revisione ovunque, e l'invio dice quale sia prima di iniziare. Ogni diagramma del file che parte da solo deve essere sulla stazione, senza problemi, e in esecuzione o terminato entro il tempo di assestamento. Anche un nodo che non è partito fa fallire la verifica.
-3. **Una stazione che fallisce la verifica torna indietro.** Viene riportata al deploy in cui si trovava, come un deploy a sé, e si verifica che sia sulla sua vecchia revisione. L'invio si ferma lì.
+1. **Distribuire** il file con la revisione vista dal piano, così un deploy fatto da qualcun altro nel frattempo viene rifiutato e mai sovrascritto. Si riavvia solo ciò che è cambiato. Le credenziali non viaggiano mai. Ogni stazione tiene le proprie password, e le scritture di uno strumento restano disattivate finché qualcuno su quella stazione non le attiva.
+2. **Controllare.** La stazione deve rispondere con la revisione che tutte le stazioni devono avere. La revisione deriva dal contenuto del file, quindi lo stesso file è la stessa revisione ovunque. L'invio dice qual è prima di iniziare. Ogni diagramma del file che parte da solo deve essere sulla stazione, senza problemi, e in esecuzione o terminato entro il tempo di assestamento. Anche un nodo che non è partito fa fallire il controllo.
+3. **Una stazione che non supera il controllo torna indietro.** Viene riportata al deploy in cui si trovava, come deploy a sé, e poi si verifica che sia sulla sua vecchia revisione. L'invio si ferma lì.
 
 Il report dice cosa è successo a ogni stazione:
 
@@ -53,11 +53,11 @@ Il report dice cosa è successo a ogni stazione:
 | `not-started` | L'invio si è fermato prima di questa stazione. È com'era. |
 | `planned` | La risposta di una simulazione. |
 
-Le stazioni saltate non fermano l'invio. Un invio è ripetibile: una stazione già sulla revisione è `unchanged`, quindi un secondo invio completa solo ciò che il primo non ha fatto.
+Le stazioni saltate non fermano l'invio. Un invio è ripetibile: una stazione già sulla revisione risulta `unchanged`, quindi un secondo invio completa solo ciò che il primo non ha fatto.
 
 ## Riavvii
 
-Un diagramma che parte da solo è un logger. Distribuirne uno modificato lo riavvia, e uno rimosso si ferma. Un invio che farebbe questo a un logger in esecuzione si ferma prima di toccare qualsiasi cosa, e il report nomina ogni stazione e ogni logger. Poi una di tre cose lo lascia procedere:
+Un diagramma che parte da solo è un logger. Distribuirne uno modificato lo riavvia, e uno rimosso si ferma. Un invio che farebbe questo a un logger in esecuzione si ferma prima di toccare qualsiasi cosa. Il rapporto nomina ogni stazione e ogni logger. Poi una di queste tre cose lo lascia procedere:
 
 - rispondete sì al prompt, quando il comando è eseguito in un terminale;
 - passate `-confirm-restart`;
@@ -67,7 +67,7 @@ Niente si riavvia senza una di esse. Un diagramma che non è cambiato mantiene l
 
 ## Da un'istanza, e per un agente
 
-Un'istanza può inviare alle stazioni del proprio tenant tramite la sua API di amministrazione, che è ciò che usano gli strumenti MCP `list_stations` e `push_to_stations`. Impostate tutte e quattro le seguenti, nel file di configurazione sotto `stations:` o tramite ambiente, e compaiono le rotte `GET /stations` e `POST /stations/push`. Senza di esse non esistono.
+Un'istanza può inviare alle stazioni del proprio tenant tramite la sua API di amministrazione, e gli strumenti MCP `list_stations` e `push_to_stations` usano questo percorso. Imposta tutti e quattro questi valori, nel file di configurazione sotto `stations:` o tramite ambiente. Compaiono allora le rotte `GET /stations` e `POST /stations/push`. Senza, non esistono.
 
 | Impostazione | Ambiente | Cos'è |
 |---|---|---|
@@ -76,10 +76,10 @@ Un'istanza può inviare alle stazioni del proprio tenant tramite la sua API di a
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | Un file che contiene il token della dashboard. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | Un file che contiene il token di deploy che le stazioni accettano. |
 
-Nel chart sono `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` e `stations.deployTokenSecret`, ciascun Secret con un solo token e montato come file; con Podman e Quadlet sono le quattro variabili d'ambiente e i due segreti montati in [Distribuzione di Flow](/it/flow/deploying/). Impostatele tutte e quattro o nessuna: un render del chart con solo alcune viene rifiutato, e così un avvio con solo alcune.
+Nel chart sono `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` e `stations.deployTokenSecret`, ciascun Secret con un solo token e montato come file. Con Podman e Quadlet sono le quattro variabili d'ambiente e i due segreti montati di [Distribuire Flow](/it/flow/deploying/). Imposta tutti e quattro o nessuno: un render del chart con solo alcuni viene rifiutato, e così un avvio con solo alcuni.
 
-`POST /stations/push` richiede `flows.write` e accetta `{flows, note, confirmRestart, window, windowZone, dryRun}`. Se omettete `flows`, invia ciò che esegue questa istanza. Risponde con lo stesso report, più `ok`, e un invio compare nel registro di audit come `stations.push`. `GET /stations` richiede `flows.read`. Un invio che attende un sì risponde con `needsConfirm` true e non ha cambiato nulla: inviatelo di nuovo con `confirmRestart` o una finestra.
+`POST /stations/push` richiede `flows.write` e accetta `{flows, note, confirmRestart, window, windowZone, dryRun}`. Se ometti `flows`, invia ciò che esegue questa istanza. Risponde con lo stesso rapporto più `ok`, e un invio compare nel registro di audit come `stations.push`. `GET /stations` richiede `flows.read`. Un invio in attesa di un sì risponde con `needsConfirm` true e non ha cambiato nulla. Rinvialo con `confirmRestart` o con una finestra.
 
 ## Contro che cosa è stato eseguito
 
-La forma dell'elenco della dashboard è stata letta dalla dashboard reale di un tenant reale. Verificate con `stations list` e un `-dry-run` che l'indirizzo fornito dalla dashboard sia raggiungibile da dove eseguite il push.
+Un sostituto ha servito la risposta della dashboard, perché la dashboard richiede una persona autenticata e un cluster. La forma dell'elenco della dashboard è stata letta dalla dashboard reale per un tenant reale. Verifica con `stations list` e `-dry-run` che l'indirizzo dato dalla dashboard sia raggiungibile da dove esegui l'invio.
