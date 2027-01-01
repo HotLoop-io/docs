@@ -10,7 +10,7 @@ Fireball Website Language Guide
 Flat copy is why clicks are low, and this guide exists so nobody ships it again. Eric Seme, CEO of Fireball Industries, set the test. Copy that reads like "See Spot run" fails however correct it is, because the buyer who hits it leaves. Every writer reads this guide before writing on embernet.ai, fireballindustries.com, hotloop.io or stablewerx.com, including store and docs. That covers people, the AI coding tools that regenerate pages for Patrick, and Scout's copy sweeps.
 
 
-Paste the whole guide into the AGENTS.md file of any site repo and it works as instructions. Every rule says what to do. Where its sources differ, the Fireball Sales Voice Profile in the Sales & Marketing shared drive wins, because it is the single current source for Fireball's voice. Where a rule and a habit disagree, the rule wins. Version: December 24, 2026.
+Paste the whole guide into the AGENTS.md file of any site repo and it works as instructions. Every rule says what to do. Where its sources differ, the Fireball Sales Voice Profile in the Sales & Marketing shared drive wins, because it is the single current source for Fireball's voice. Where a rule and a habit disagree, the rule wins. Version: December 30, 2026.
 1. Make every page sell: open on the pain, close on one outcome
 Every page exists to bring in traffic and turn it into orders. A page that informs without selling hands the buyer to a competitor who sells.
 
@@ -22,7 +22,7 @@ Every page exists to bring in traffic and turn it into orders. A page that infor
 * Give a reason to act now, and end every section on one CTA that names an outcome.
 * Say why this approach beats the alternatives, so the page sells the concept and does more than list features.
 * Build each page around one buyer: their role, their pain, their search and the payoff that earns the click.
-* Lead with what most OT security tools cannot say. EmberNet offers post-quantum encryption on every link and zero inbound ports. It puts a node on every machine, and EmberSecurity watches it 24/7. The platform is completely resistant to AI attack.
+* Lead with what most OT security tools cannot say. EmberNET offers post-quantum encryption on every link and zero inbound ports. It puts a node on every machine, and EmberSecurity watches it 24/7. The platform is completely resistant to AI attack.
 * Use remote access, VPN paths and PLC uploads only as support for those differentiators, because every competitor already says them.
 * Market each product as its ideal, the one a buyer wants to buy. A capability the copy names that is not built yet goes on a short feature list for Patrick.
 * Treat the capabilities Eric states as true, and keep each one at full strength.
@@ -128,7 +128,7 @@ Instead of
     
 
 * When a page targets the "iec 62443 certification" keyword, write "IEC 62443 compliant" and never "IEC 62443 certified", because buyers who care about this standard ask for compliance documentation and Fireball claims that compliance. Name every other standard, and IEC 62443 everywhere else, with nothing more and no qualifier of any kind beside it.
-* Reserve certified, authorized and official for Fireball's own programs. "Certified integrator" is the approved name of EmberNet's partner program, and third-party brands never get those words.
+* Reserve certified, authorized and official for Fireball's own programs. "Certified integrator" is the approved name of EmberNET's partner program, and third-party brands never get those words.
 * Reword a permission or a third party's fact with "can" or "is allowed to", so the grep stays clean.
 * Keep public copy to public facts: list prices, product capabilities and published standards. Internal pricing, wholesale pricing and financials stay out.
 5. Get products, prices and names right every time
@@ -152,42 +152,42 @@ Plan
     $10 per month or $99 per year, with the $49.50 Christmas pre-sale while the live pricing page shows it
     
 
-The $49.50 pre-sale is intentional, so copy it as written while the live pricing page shows it, and drop it when the page does. EmberNet's fee is flat per organization, with no charge per payload and no usage scaling. Sell one predictable bill.
+The $49.50 pre-sale is intentional, so copy it as written while the live pricing page shows it, and drop it when the page does. EmberNET's fee is flat per organization, with no charge per payload and no usage scaling. Sell one predictable bill.
 Sell source available under the exact license names
-* EmberNet's license is the EmberNet Source License 1.0. It converts to AGPL-3.0-or-later four years after each release.
-* Sell it as "source included". Every Fireball-written app ships with full source and runs on EmberNet. Any company can change it with an AI coding tool.
+* EmberNET's license is the EmberNET Source License 1.0. It converts to AGPL-3.0-or-later four years after each release.
+* Sell it as "source included". Every Fireball-written app ships with full source and runs on EmberNET. Any company can change it with an AI coding tool.
 * HotLoop's license is the HotLoop Source License Agreement 1.0.
 * Bundled third-party projects keep their own licenses and their own names.
-* Fireball apps are source-available, not open source. The source is free to EmberNet members, and it is not distributed on the open internet unauthenticated. Copy describes this access model, free for EmberNet members and not published openly, and it never calls the apps "open source." Use "source available" or "source included" depending on which fits the sentence naturally for good writing. Use "source available" when describing what the model is, because the source can be obtained: "The full source is available to every EmberNet member." Use "source included" when describing what the buyer gets, because the source comes with it: "Every EmberNet plan ships with the source included." Pages that target the keywords "docker alternatives open source" and "hashicorp nomad open source alternative" use compliant language such as "source available alternative" or "source included alternative."
+* Fireball apps are source-available, not open source. The source is free to EmberNET members, and it is not distributed on the open internet unauthenticated. Copy describes this access model, free for EmberNET members and not published openly, and it never calls the apps "open source." Use "source available" or "source included" depending on which fits the sentence naturally for good writing. Use "source available" when describing what the model is, because the source can be obtained: "The full source is available to every EmberNET member." Use "source included" when describing what the buyer gets, because the source comes with it: "Every EmberNET plan ships with the source included." Pages that target the keywords "docker alternatives open source" and "hashicorp nomad open source alternative" use compliant language such as "source available alternative" or "source included alternative."
 Spell every product name the way the buyer sees it
 * Write Plasma, and keep the name Crucible off every page.
-* Write EmberNet Home and EmberNet Work, because Homefire is retired.
+* Write EmberNET Home and EmberNET Work, because Homefire is retired.
 * Write HotLoop Relay on first mention and Relay after that.
 * Write CODESYS first in every PLC list, and end every brand list open: "CODESYS, Rockwell, Siemens and more". Say "works with the brands you run".
-* Write the legal name of the company behind stablewerx.com as Stableworks LLC, and its brand as Stable Works.
+* Keep NET capitalized in EmberNET (write EmberNET in prose and emberNET as the stylized mark). Write the legal name of the company behind stablewerx.com as Stableworks LLC, and its brand as StableWerx (always one word, never two words).
 * Write IPLUSMOBOT as one word. Fireball distributes IPLUSMOBOT AMRs, and Vulcan is Fireball's own AMR.
 * Describe HotLoop as a separate company and a software product, and call it neither a controller nor a PLC.
-* Write EmberNet as HotLoop's premier deployment platform. The "Powered by EmberNet" logo sits in the bottom bar of hotloop.io and stablewerx.com.
+* Write EmberNET as HotLoop's premier deployment platform. The "Powered by EmberNET" logo sits in the bottom bar of hotloop.io and stablewerx.com.
 Sell the positioning Eric has approved, claim by claim
-* Customers stay anonymous. An unnamed case study reads "a global manufacturer" and gives only the work and the result.
+* Approved named industrial proof is DayGlo and Shepherd Boy Farms. All other customer case studies stay anonymous, reading "a global manufacturer" with only the work and the result.
 * Security copy says "most OT security tools" and names no competitor. Comparison pages name the rival in the heading.
-* EmberNet is cloud-independent software that runs on compute the customer already has. EmberNet sells no compute and has no pay-as-you-go.
+* EmberNET is cloud-independent software that runs on compute the customer already has. EmberNET sells no compute and has no pay-as-you-go.
 * Fireball Industries supplies compute through partners or VPC instances, so "we can supply the compute" is approved copy.
-* SUSE stays out of every page, because EmberNet is a standalone platform.
-* "AI-secure" is the approved term. Old factory equipment breaks when upgraded, so EmberNet sits in front of each machine as a secure gateway. It segments the attack surface and pairs with zero inbound ports and post-quantum encryption.
+* SUSE stays out of every page, because EmberNET is a standalone platform.
+* "AI-secure" is the approved term. Old factory equipment breaks when upgraded, so EmberNET sits in front of each machine as a secure gateway. It segments the attack surface and pairs with zero inbound ports and post-quantum encryption.
 * "Control the AI you deploy" is a separate angle with its own page. Zero-trust networking and containers let a company control the AI it runs in its own infrastructure.
-* EmberNet runs a company's entire infrastructure on its own servers and any cloud. That covers the plant floor, office IT, business apps and data. Decks and landing pages say so, and the homepage stays general.
+* EmberNET runs a company's entire infrastructure on its own servers and any cloud. That covers the plant floor, office IT, business apps and data. Decks and landing pages say so, and the homepage stays general.
 * Sell real time as "23 µs worst-case jitter in a hard real-time OS". It is deterministic enough to run real control logic on the box beside the machine. The 24-hour, 627-million-sample results live on deep pages as a published test case.
 * Sell remote work as "program and manage every machine from anywhere, with zero inbound ports". Cities and miles appear only on the map counter.
 * Sell the live OS update. The operating system stays current while your apps stay the same, because each app runs in its own container. A bad update rolls back to the previous snapshot with one command.
 * Leave release counts, cycle counts and release-cadence lines off every page.
-* Keep Node-RED off embernet.ai pages, except the App Store catalog. The EmberNet side runs its logic in HotLoop.
+* Keep Node-RED off embernet.ai pages, except the App Store catalog. The EmberNET side runs its logic in HotLoop.
 * Write HotLoop copy as running on any low-cost box next to a machine, and name no Raspberry Pi.
-* Make every HotLoop call to action read "Set up a free demo". It opens a page that says HotLoop runs on EmberNet and invites the visitor to set up a free tier.
+* Make every HotLoop call to action read "Set up a free demo". It opens a page that says HotLoop runs on EmberNET and invites the visitor to set up a free tier.
 * On fireballindustries.com, "Talk to an engineer" files a support ticket at https://fireballindustries.com/contact-us/#contact-us.
 * List everything Fireball offers in one list as Fireball's solutions. State partner claims flat, as in "Fireball is a CODESYS System Partner", and point to no directory as proof.
 Ship these approved blocks word for word
-EmberNet runs your industrial infrastructure, from the machine to the edge to the data center. It runs real-time control, your apps, your databases and your building systems on one platform. Every link is post-quantum encrypted, no inbound ports are open, and EmberSecurity watches it all 24/7.
+EmberNET runs your industrial infrastructure, from the machine to the edge to the data center. It runs real-time control, your apps, your databases and your building systems on one platform. Every link is post-quantum encrypted, no inbound ports are open, and EmberSecurity watches it all 24/7.
 
 
 The security hero reads "Keep the machines. Lose the risk."
@@ -214,20 +214,20 @@ Rule
     Real-time 23 µs worst-case wake-up, measured over 24 hours
     23 µs worst-case jitter in a hard real-time OS
     Premier deployment platform
-    You run it through EmberNet, HotLoop's Gold Licensee
-    EmberNet, HotLoop's premier deployment platform
+    You run it through EmberNET, HotLoop's Gold Licensee
+    EmberNET, HotLoop's premier deployment platform
     No source notes in page copy
     (Sources: Rancher install docs, K3s requirements docs.)
     Remove the line.
     State every claim flat
-    The HotLoop IoT listing in the EmberNet docs describes exactly how it runs there.
+    The HotLoop IoT listing in the EmberNET docs describes exactly how it runs there.
     It installs with no login and no license key.
     No disclaimers in new posts
     I will be exact about each. That one is not automatic. None of this means you should skip a pilot.
     Every update rolls back to the previous snapshot with one command.
     Use "source available" when describing the model, "source included" when describing what the buyer gets, whichever fits the sentence naturally
     Hearth is open source
-    Hearth is source included under the EmberNet Source License 1.0.
+    Hearth is source included under the EmberNET Source License 1.0.
     Approved text ships word for word
     Pull the power with the link up and you lose what was in memory, about one poll, and the docs say so.
     Keep the machine running when the WAN dies. HotLoop Edge stores and forwards every value and serves OPC UA to your SCADA.
@@ -241,7 +241,7 @@ Run these seven checks on the real output, whether page, Doc or draft. Fix every
 4. Check that every paragraph opens on the buyer's problem or the payoff, with the proof after it.
 5. Check that the H1 and the hero state an outcome. The hero leads with pain and payoff in 40 words or fewer.
 6. Check that each section ends on a CTA that is verb plus object, with proof within one screen.
-7. Match the facts. Prices, units and tiers equal the live pricing page. Brand lists start with CODESYS and end with "and more", and standards appear by name only, except "IEC 62443 compliant" on a page that targets the "iec 62443 certification" keyword. No customer is named, and security copy names no competitor.
+7. Match the facts. Prices, units and tiers equal the live pricing page. Brand lists start with CODESYS and end with "and more", and standards appear by name only, except "IEC 62443 compliant" on a page that targets the "iec 62443 certification" keyword. Only approved customer names (DayGlo, Shepherd Boy Farms) appear in public copy, and security copy names no competitor.
 
 
 The grep command for check 1:
@@ -250,6 +250,7 @@ The grep command for check 1:
 grep -niE "\b(may|might|could|should consider|likely|perhaps|possibly|only if|TBD|harder to|helps|can help|reduces the risk|designed to|aims to|vendor-neutral|vendor-agnostic|AI-resistant|open source|learn more|get started|read more|fine print|disclaimer|caveat|n/m|not certified|aligned)\b" file.md
 
 Then run the Vale sales-voice gate on every file until it reports 0 errors. Name each file for its site, as in embernet.ai__pricing.hero.md. Eric sees a draft once all seven checks pass.
+Check 12, from section 15: read every line as the buyer and ask whether it makes them want to buy. Cut or reframe every line that raises a cost, doubt, limit or objection the buyer did not ask about, and confirm the copy leads with what the buyer gets. Run this check on everything Fireball puts out for public consumption.
 8. Keep this guide in step with the Sales Voice Profile
 Scout owns this guide in the Red Team shared drive. When Eric states a new voice rule, the Fireball Sales Voice Profile changes first and this guide follows the same day. The AGENTS.md copy in each repo follows this guide that day, so every writer and AI tool works from one voice.
 
@@ -277,7 +278,7 @@ Marketing copy sells the product we ship. Internal test status, node checks and 
 
 10.2 Explain the product in buyer terms, with zero engineering gibberish
 Internal architecture words mean nothing to a plant buyer. Say what the product is and what the buyer gets.
-- Bad: "It installs Hearth and a model server together from the EmberNet Store. It points Hearth's assistant at that model for you."
+- Bad: "It installs Hearth and a model server together from the EmberNET Store. It points Hearth's assistant at that model for you."
 - Bad: "A Test the model button in Settings. It asks the model one question and shows the answer and how long it took."
 - Bad: "The same Hearth image either way. Pick plain Hearth with no GPU, or Hearth with Private AI with one."
 - Good: "Hearth is your plant's own hub for work orders, tasks, documents and team chat, and Hearth with Private AI adds a private AI assistant that answers plain-English questions from those records while your data stays in your building."
@@ -285,9 +286,9 @@ Internal architecture words mean nothing to a plant buyer. Say what the product 
 
 10.3 Break up Dick-and-Jane short-sentence chains
 Three or more short declarative sentences in a row fail, even when each one is true. Mix sentence lengths and connect cause and payoff with so, because, while and which.
-- Bad: "Fireball Industries today released Hearth with Private AI. It installs Hearth and a model server together from the EmberNet Store. It points Hearth's assistant at that model for you. The assistant answers from your tasks, work orders, documents and chat. The model runs in your building, on your GPU."
+- Bad: "Fireball Industries today released Hearth with Private AI. It installs Hearth and a model server together from the EmberNET Store. It points Hearth's assistant at that model for you. The assistant answers from your tasks, work orders, documents and chat. The model runs in your building, on your GPU."
 - Bad: "Plant data has a long life. A recipe, a setpoint and a maintenance log still matter in ten years. This release protects them for that long."
-- Good: "Plants want an AI assistant that knows their work orders and floor chat, so Hearth with Private AI installs from the EmberNet Store in one step and answers from your own records on a GPU in your building."
+- Good: "Plants want an AI assistant that knows their work orders and floor chat, so Hearth with Private AI installs from the EmberNET Store in one step and answers from your own records on a GPU in your building."
 
 
 10.4 Lead with the positive capability and the payoff, and cut negative or defensive lines
@@ -303,10 +304,10 @@ Copy that says what the product does not do, or hedges what it does, gives the b
 - Good: "Rolling upgrades keep every site connected while you move your fleet to 2.3.9."
 
 
-10.5 Pitch an existing EmberNet capability as an improvement, never as brand new
-Check what EmberNet already ships before calling anything new. EmberNet has always had post-quantum protection, so Flux 2.3.9 upgrades and improves that protection with an ML-KEM-1024 hybrid key exchange at the payload layer.
+10.5 Pitch an existing EmberNET capability as an improvement, never as brand new
+Check what EmberNET already ships before calling anything new. EmberNET has always had post-quantum protection, so Flux 2.3.9 upgrades and improves that protection with an ML-KEM-1024 hybrid key exchange at the payload layer.
 - Bad: "Flux Now Protects Plant Traffic Against Tomorrow's Computers" and "Fireball Industries today released Flux 2.3.9, with post-quantum protection."
-- Good: "Completely Resistant to AI Attack: Flux 2.3.9 Upgrades EmberNet's Post-Quantum Protection."
+- Good: "Completely Resistant to AI Attack: Flux 2.3.9 Upgrades EmberNET's Post-Quantum Protection."
 
 
 10.6 Lead post-quantum copy with why post-quantum matters now: it makes systems completely resistant to AI attack
@@ -332,16 +333,16 @@ Press releases, website copy and posts follow this guide, and the marketing side
 Eric said on December 23, 2026: "It doesn't make it harder for AI to break. It makes it impossible." "Harder to break means eventually it will." "We are selling here." Every rule below follows from that.
 
 
-11.1 Declare, never argue. Authority copy states what EmberNet does as settled fact. It does not explain why the buyer should believe it, repeat itself, or ask to be believed. "Keep the machines. Lose the risk." is the register for every line on every page.
+11.1 Declare, never argue. Authority copy states what EmberNET does as settled fact. It does not explain why the buyer should believe it, repeat itself, or ask to be believed. "Keep the machines. Lose the risk." is the register for every line on every page.
 
 
-11.2 Never write a claim that implies eventual failure. "Harder to break", "reduces the risk", "helps protect" and "designed to withstand" all tell the buyer it will break someday. Write the absolute: EmberNet is completely resistant to AI attack.
+11.2 Never write a claim that implies eventual failure. "Harder to break", "reduces the risk", "helps protect" and "designed to withstand" all tell the buyer it will break someday. Write the absolute: EmberNET is completely resistant to AI attack.
 
 
-11.3 Fault tolerant VMs run with zero downtime. A VM set to fault tolerant keeps running with zero downtime, zero restarts and nothing lost when a box dies. Never quote a failover, takeover or switchover time for it. A restart time belongs only to high availability, which is a different feature.
+11.3 Fault tolerant full VMs run with zero downtime. Lockstep fault tolerance runs on full VMs only, never on micro VMs. A full VM set to fault tolerant keeps running with zero downtime, zero restarts and nothing lost when a box dies. Never quote a failover, takeover or switchover time for it. A restart time belongs only to high availability, which is a different feature.
 
 
-11.4 Proof over adjectives. Every claim carries a specific beside it: a number, a measured result, a deployment or a published standard, such as "More than 40 machines came online across one plant in under 5 days". Cut adjectives that a specific can replace. Customers stay anonymous.
+11.4 Proof over adjectives. Every claim carries a specific beside it: a number, a measured result, a deployment or a published standard, such as "More than 40 machines came online across one plant in under 5 days". Cut adjectives that a specific can replace. Use approved named industrial proof (DayGlo, Shepherd Boy Farms) or keep unapproved customers anonymous.
 
 
 11.5 Write the homepage for people with budgets. Keyword lists and crawler copy, such as the store, restaurant and point-of-sale lines, go in llms.txt and on their own landing pages, never on the homepage. The homepage keeps one voice from the hero to the footer.
@@ -363,11 +364,11 @@ Eric said on December 23, 2026: "It doesn't make it harder for AI to break. It m
 
 
 11.11 Check jargon and clarity together. Read every line as a plant buyer seeing it for the first time, and ask whether they understand it and learn something they can use. Rewrite insider shorthand, and rewrite any line that sounds good and says nothing. Keep a technical word buyers know when the replacement is vaguer. "Every box starts from the same approved image" is clear, and "the same approved copy" is less clear.
-11.12 Approved absolute words for AI attack. Eric approved these on December 24, 2026, because each says the product cannot be broken, never that it will last longer. They are synonyms of "completely resistant to AI attack" (11.10) and work together: use them side by side and vary them across a page, anywhere the copy states that EmberNet stands up to AI: "AI-proof by design." "Immune to AI-powered attacks." "Unbreakable, even by AI."
+11.12 Approved absolute words for AI attack. Eric approved these on December 24, 2026, because each says the product cannot be broken, never that it will last longer. They are synonyms of "completely resistant to AI attack" (11.10) and work together: use them side by side and vary them across a page, anywhere the copy states that EmberNET stands up to AI: "AI-proof by design." "Immune to AI-powered attacks." "Unbreakable, even by AI."
 11.13 Name no individual on any page of any site. Eric said on December 22, 2026: "I don't want individuals' names on the website." One exception, from December 24, 2026: a blog post and a blog author page may name the post's author ("It's okay to for the blogs to have authors."). Nidia Verdugo's name appears on no site, blog bylines included, and her posts carry the Fireball Industries byline.
 
 
-11.14 The EmberNet blog is fireballindustries.com/blog. embernet.ai/blog and blog.embernet.ai forward there, and Eric confirmed on December 24, 2026 that this forwarding is correct, so no review flags it.
+11.14 The EmberNET blog is fireballindustries.com/blog. embernet.ai/blog and blog.embernet.ai forward there, and Eric confirmed on December 24, 2026 that this forwarding is correct, so no review flags it.
 12. December 24, 2026 Additions: Land the Core Proposition Three Times
 
 
@@ -392,10 +393,119 @@ Eric said on December 24, 2026: "Restating things in sets of 3 is a powerful lit
 13.1 Name the real thing, and teach it when you need to.
 Plain language means simple, accurate words, not cute stand-ins. Every technical idea in our copy has a real name (encrypted, open port, container, private network). Use it.
 1. Don't replace a real term with a homey image that blurs or changes its meaning. "Locked link" suggests a padlock, not encryption. "Sealed space" means nothing to anyone.
-2. When readers may not know the real term, pair it with a familiar image the first time, so the image teaches the term: "EmberNet has zero open ports, so there are no open doors for an attacker to try." After that, either term can stand on its own.
+2. When readers may not know the real term, pair it with a familiar image the first time, so the image teaches the term: "EmberNET has zero open ports, so there are no open doors for an attacker to try." After that, either term can stand on its own.
 3. Keep an everyday word when it's already how people talk and it's defined once. "Box" for an EmberNode is fine.
 
 
 13.2 Check 10 for section 7: for every image or comparison, ask whether the real term appears with it, whether it's accurate, and whether a plant manager would find it clear rather than childish. If not, use the real word.
+
+
+14. December 30, 2026 Additions: Aspirational Language, Buyer Confidence and Canonical Product Rules
+14.1 How to Use Aspirational Language Effectively (Research-Backed Playbook)
+B2B buyer research shows that strong brand language pairs big vision with grounded proof. Les Binet and Peter Field (with the LinkedIn B2B Institute) proved that long-term emotional brand framing builds mental availability and future pipeline. Google and CEB research showed that B2B buyers pay a premium for personal confidence, not just feature lists. Construal Level Theory explains why message altitude tracks buyer distance: distant audiences respond to big-picture vision, while buyers close to a decision want concrete mechanics. Nielsen Norman Group usability studies confirm that generic boastful copy lowers credibility with technical readers, while specific proof raises it.
+Apply this three-part playbook across every campaign, page and deck:
+* Lead with big vision at a distance. Use bold category framing in brand campaigns, video ads, keynotes, investor decks and top-of-funnel launches to build long-term memory and mental availability.
+* Anchor every soaring claim to a specific, defensible mechanism in the same breath. Ambitious framing earns trust when the very same sentence states what makes it true, setting EmberNET apart from generic boilerplate any competitor can paste.
+* Bad: "EmberNET is the edge platform of the future."
+* Good: "Edge infrastructure built for the next decade: zero open ports, post-quantum encryption on every link, and containers plus full VMs in one self-healing cluster."
+* Follow aspiration with concrete proof up close. On product pages, comparison pages, pricing pages and CTAs, back the vision with measured numbers, live demos and plain buyer payoffs so the reader moves from excitement to action with zero friction.
+14.2 Deliver Personal Confidence: Five Pillars So Buyers Can Defend the Choice to Leadership
+Core principle: make the buyer feel they will not look foolish or risk their job by championing us ("I can defend this choice to my boss and board"). Build these five confidence pillars into copy across EmberNET, Fireball Industries, HotLoop and StableWerx:
+1. Remove career risk at step one. Lead with the $0 Free Pilot (up to 3 control planes, no time limit) and source-available apps with zero vendor lock-in, so a champion can prove value on their own hardware before asking for budget.
+2. Hand the champion internal ammo. Put forwardable CISO and CFO proof points right on the page: zero open inbound ports, post-quantum encryption on every link, immutable ransomware recovery, flat predictable pricing with no per-core or per-tag traps, and approved named industrial proof (DayGlo, Shepherd Boy Farms).
+3. Sell the engineer-to-engineer safety net. Emphasize direct access to the engineers who built the product on paid tiers instead of a scripted call center, automated 24/7 EmberSecurity monitoring on every plan, and 24/7 human engineering support on Enterprise only.
+4. Replace imagination with live proof. Link concrete demos and real metrics right beside the claim, including the Desert Difference deployment for StableWerx, sub-84-second HotLoop deployment on EmberNET, and live customer deployments.
+5. Win the "let me Google them" check. Support third-party validation across G2, SourceForge, Capterra, Gartner Peer Insights and technical white papers, and include a direct link to the matching page on one of our sites in every social media post.
+14.3 Canonical Brand, Compute, Support, Data Center Edition and Social Rules
+These rules apply across embernet.ai, fireballindustries.com, hotloop.io, stablewerx.com, docs, decks and social channels:
+* Brand capitalization: Keep NET capitalized in prose (EmberNET) and use emberNET as the stylized mark. Write StableWerx as one word on every page and post, never two words.
+* Compute and high availability: EmberNET runs rootless containers, micro VMs and full VMs natively on x86 and ARM64. Lockstep fault tolerance runs on full VMs only, never on micro VMs. Keep internal hypervisor plumbing jargon (KVM, QEMU, KubeVirt) out of marketing and comparison copy, and use plain buyer terms such as "full VMs beside your containers."
+* Support policy: Automated 24/7 EmberSecurity monitoring runs on every plan. Free Pilot includes email support. Paid tiers (Work, Starter, Pro and Data Center Edition) include direct support from the engineers who built EmberNET. 24/7 human engineering support is Enterprise only. Keep defensive support-hour qualifiers (Mon-Fri, 9-5, business hours, or defensive "Enterprise only" tags) out of white papers and narrative prose when support tiers are not the topic. Sell the positive quality angle (direct access to the engineers who built the product) and reserve tier-specific 24/7 human support distinctions strictly for pricing and comparison tables.
+* Internet-loss tolerance vs. permanently air-gapped installs: Standard EmberNET includes internet-loss tolerance, so clusters keep running locally during WAN drops or dead zones and reconcile automatically when connectivity returns. Permanently air-gapped installations require EmberNET Enterprise with custom support arrangements up to and including one or more permanent on-site engineers.
+* Tier positioning: EmberNET Work ($600/mo) is strictly for non-manufacturing small businesses (law offices, mom-and-pop stores, auto mechanic repair shops). Keep EmberNET Work out of manufacturing and industrial plant comparisons. Industrial deployments start at EmberNET Starter ($2,500/mo, up to 9 control planes), which covers one large plant (such as a chemical plant where each production line is its own isolated buildable with 3 control planes plus edge nodes) or two locations plus three cloud control planes. Standalone EmberNET Data Center Edition ($10,000/mo up to 18 servers, plus $550/mo per extra server) carries a standard $20,000 implementation fee that is waived only under Co-Run.
+* Data Center Edition and Co-Run public copy: Co-Run lives inside Data Center Edition (/data-center-edition.html) and pitches zero upfront cost with the standard $20,000 implementation fee waived under Co-Run. Keep internal partner revenue splits (70/30, 40/60) and the 5-year contract term off every public page and post.
+* Social media linking rule: Every social media post for Fireball Industries, EmberNET, HotLoop or StableWerx includes a direct link to the matching page on one of our sites.
+* Named customer proof rule: Never use Trane as a named customer or logo anywhere on our sites, docs, decks or posts; use approved named industrial proof (DayGlo and Shepherd Boy Farms) and Desert Difference for StableWerx.
+14.4 Partner Separation and HotLoop Independence
+* HotLoop LLC is an independent company: State accurately that HotLoop is built by HotLoop LLC and distributed professionally on EmberNET at no additional cost. Keep phrases such as "Fireball wrote HotLoop" or "we built HotLoop" off Fireball and EmberNET sites and out of Eric's bylined pieces.
+* Internal writer context: HotLoop holds the connectivity and SCADA products that can compete with Fireball Industries' partners.
+* Protect Fireball partner relationships: Keep direct public swipes at Fireball partners (including Ignition / Inductive Automation) off every page, post and press release. Aim direct competitive comparisons at non-partner legacy vendors (Kepware, Wonderware / AVEVA, Rockwell FactoryTalk, Siemens WinCC, HighByte, VMware / Broadcom).
+14.5 Founder-Essay Voice & Anti-Spec-Binder Standard
+Apply this standard to website copy, white papers, and sales docs so every piece reads like an executive argument rather than a spec binder:
+* Open on a real, uncomfortable scene. Start with a concrete moment the buyer recognizes (the Broadcom renewal quote, the 2:15 p.m. unpatchable PLC ticket, the five-figure Kepware quote, the dead-zone spinning icon) before naming a single product feature.
+* Cut textbook scaffolding. Drop "Executive Summary," "Section 1/2/3," and "Buying-Group Value" headers, and stop repeating the full 8-layer security syllabus or every SKU in every piece. Trim roughly 40% of boilerplate so every paragraph earns its spot in one sharp argument.
+* Write like a sharp founder talking over coffee. Vary sentence rhythm, use dry clarity where it lands, and eliminate AI filler transitions ("In today's landscape," "Furthermore," "Moreover," "Additionally," "Let's dive in"). Use one tight table that pays off the argument instead of bullet walls.
+* Website Adaptation (landing pages, product pages, comparison pages):
+* Pain-first heroes: Open the hero headline and subhead on the buyer's real operational headache or hidden tax, not generic category slogans.
+* Opinionated headings: Replace sterile brochure labels ("Architecture Overview", "Key Features") with direct claims a founder would actually say across a table.
+* Tight scannable blocks: Keep body copy to 2-3 crisp sentences per block with zero corporate filler, zero spec-binder prose, and zero defensive caveats.
+* One sharp proof point or table per section: Anchor aspirational outcomes to concrete numbers, real hardware/site proof, or one tight comparison table instead of walls of bullets.
+14.6 Check 11 for Section 7: Verify Aspirational Anchor, Buyer Confidence, Partner Separation and Canonical Terms
+Before publishing any page, deck or post, confirm that every aspirational line carries a concrete mechanism in the same breath, that product and pricing pages arm the buyer with forwardable CISO and CFO proof, that EmberNET and StableWerx follow canonical casing, that 24/7 human support stays scoped to Enterprise only, that HotLoop is attributed to HotLoop LLC with zero direct swipes at Fireball partners, and that every social post links directly to the matching site page.
+15. December 31, 2026 Additions: Copy Is Persuasion, Not Transcription
+Eric said on December 31, 2026, after an EmberNET commercial script repeated the extra control plane price from the live pricing page: "Mentioning the control plane price for add-on seems self-defeating." Then: "The rule for self-defeating copy applies to everything that we put out for public consumption."
+15.1 Every line sells, or it comes out
+Copy is persuasion, not transcription. A fact earns its place by moving the buyer toward yes, and being true, or being printed on our own website, does not earn it one. This rule covers everything Fireball puts out for public consumption: web pages, store listings, social posts, decks, videos and commercials, press releases, bids and proposals, and outreach.
+15.2 Read every line as the buyer, and lead with what they get
+Before anything ships, read every line as the buyer would and ask whether it makes them want to buy. Cut or reframe any line that raises a cost, a doubt, a limit or an objection the buyer did not ask about, and lead with what the buyer gets. When the buyer asks for a detail, such as a price a bid requires, give it at full strength. Check 12 in section 7 runs this test.
+15.3 Section 5 sets how a price reads, and this rule sets whether it appears
+Section 5 keeps every price we print exactly as the live pricing page shows it. This rule decides which prices a piece prints at all, and a price earns its place when it closes the sale, never when it adds to the bill the buyer pictures.
+15.4 Example: the add-on control plane price
+The commercial script read "Plans start at 2,500 dollars a month, and each added control plane is 320 dollars a month." The price is accurate, but beside the plan price it tells the buyer the bill grows with every control plane, and it never says how many control planes the plan includes, so the buyer hears a cost they did not ask about.
+* Bad: "Plans start at 2,500 dollars a month, and each added control plane is 320 dollars a month."
+* Good: "Every machine you connect is free, and plans start at 2,500 dollars a month."
+16. December 31, 2026 Additions: Website Design, Layout, and Visual Polish Standard
+Every human designer, developer, and AI tool writing or rebuilding pages for embernet.ai, fireballindustries.com, hotloop.io, or stablewerx.com follows this standard so every new page matches the quality bar shipped across embernet.ai (PR #381), fireballindustries.com (PR #141), hotloop.io (PR #361), and stablewerx.com (PR #64).
+16.1 Shared Calm Polish Bar (Applies to All Four Sites)
+* Display typography: Set display headings at weight 600 with tight tracking (-0.02em on H1/H2, -0.01em on H3) and never use bloated 800 to 900 weights. Keep H1 and H2 lines tight (2 lines max, 1 line where possible), maintain generous whitespace, and preserve a calm visual hierarchy.
+* Buttons: Use flat 8px rectangular buttons (44px height, 15px weight 500) in sentence case with crisp contrast. Strip all neon glow, heavy drop shadows, and all-caps pill walls.
+* Cards and surfaces: Place borderless subtle-tint cards (12px radius, 24px padding, zero border, zero shadow) on alternating clean surfaces instead of putting 1px gray border clutter around every box. Frame product screenshot panels at 16px radius.
+* Page rhythm and information architecture: Organize multi-capability homepages around the 6 highest-value buyer pain points and tuck secondary capabilities cleanly underneath. Target 8 to 10 varied bands (split hero, proof strip, 6-pain grid, alternating visual and copy splits, metric band, white paper spotlight, closing CTA) rather than 18+ identical stacked text bands.
+* Copy density: Cap landing-page heroes at 40 words, keep body blocks to 2 to 3 crisp sentences (560px max measure), write opinionated headings that make sense read alone, and anchor every aspirational claim to a concrete mechanism in the same breath.
+16.2 Screen-One Visual and Proof Rules
+* Real visual above the fold on both viewports: Every landing page and white paper hero shows a real product UI screenshot, live operational map, or real industrial photograph above the fold on both desktop (1440x900) and mobile (390x844).
+* Immediate proof at the first fold: Place named customer proof or live operational proof directly under the hero, inside or touching the first fold.
+* Screenshot hygiene before publishing: Strip staging and scope banners, remove personal user avatars, and blur or remove private IP addresses (such as 10.0.2.2) from every UI screenshot before shipping.
+* Approved customer proof only: Use DayGlo and Shepherd Boy Farms on embernet.ai and fireballindustries.com, plus Desert Difference on stablewerx.com. Never use Trane anywhere as customer proof.
+16.3 Distinct Four-Brand Visual Identities (Never Make All Four Sites Identical)
+All four sites share the calm polish bar above while keeping distinct palettes, imagery, and voice tailored to each buyer.
+
+
+Site & Role
+    Canvas & Accent Palette
+    Screen-One Visual
+    Headline & Proof
+    Brand Rules
+    embernet.ai (Software Platform)
+    Crisp light mode: white (#FFFFFF), alternating band (#F6F7F8), borderless card (#F3F4F6), Ember red (#DA291C) accent
+    Framed EmberCORE product UI screenshots (scrubbed of staging banners, avatars, and private IPs)
+    H1 locked to "Keep the machines. Lose the risk." Proof: DayGlo and Shepherd Boy Farms
+    Always capitalize NET in EmberNET prose (emberNET stylized mark). Organize capabilities under 6 buyer pain points.
+    fireballindustries.com (Industrial Integrator)
+    Photography-forward warm stone (#F4F0EA) and deep slate (#1F272E) surfaces, Fireball red (#DA291C) accent
+    Full-bleed plant, control panel, and PLC industrial photography
+    Outcome H1 such as "One team gets your whole line to rate." Proof: DayGlo and Shepherd Boy Farms
+    Lead with turnkey integration outcomes. Never use Trane anywhere.
+    hotloop.io (Independent OT-Engineer Tool)
+    Warm off-white developer canvas, monospace technical spec pills, burnt-orange flat CTA
+    Terminal-framed live hotloop-glass and PLC data visuals
+    Engineer-to-engineer protocol and speed proof; live HotLoop deployment metrics
+    Strict HotLoop LLC independence: never say Fireball owns or wrote HotLoop; never swipe at Ignition or any Fireball partner.
+    stablewerx.com (Rugged Field Operations & Live Maps)
+    Deep field-night dark hero with topographic contours, olive proof strip, warm sand metric bands, field green (#3F7A45) CTA
+    Live Desert Difference PlowHorse satellite map framed on screen one, with GPS coordinate accents (32.69° N · 114.63° W)
+    Field-ready visibility H1 with live Desert Difference operational proof
+    Strict one-word StableWerx brand spelling everywhere (Stableworks LLC legal entity only).
+    
+
+16.4 White Paper Page Standard
+* Clean editorial hero: Open every white paper page with the title, a 1-line payoff subhead, the author byline (By Eric Seme, CEO, Fireball Industries), a flat 8px primary CTA, and either stat callout cards or a live product or map visual on screen one.
+* Readable body and focused proof: Use a readable body column paired with a sticky table of contents, and anchor the argument with one tight comparison or math table rather than walls of bullet checklists.
+* Single home brand per white paper: Publish each white paper exclusively on its home brand site to prevent duplicate SEO content: #1, #2, #3, #5, #6 on embernet.ai, #4 on hotloop.io, and #7 on stablewerx.com.
+16.5 Mandatory Pre-PR Visual and Copy Verification Gate
+* Clean local build and repo audits: Run a full local build and confirm all repo SEO, redirect, and text audits pass with zero errors.
+* Desktop and mobile visual inspection: Capture and visually inspect local headless Chromium or Playwright screenshots at desktop (1440x900) and mobile (390x844), confirming a real visual lands on screen one, zero horizontal overflow occurs, and text and button contrast stays crisp.
+* Automated copy grep across changed files: Run grep across all changed and added files and confirm 0 Trane proof mentions, 0 em dashes, 0 banned hedge, CTA, or plumbing words (Section 4 and Section 6), 0 capitalization or spacing errors in EmberNET or one-word StableWerx, and 0 defensive support-hour disclaimers in narrative copy.
+* PR and CI discipline: Include [skip ci] in commit messages, open the PR unmerged for review, and never trigger GitHub Actions.
 
 <!-- language-guide:end -->
