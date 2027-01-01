@@ -7,7 +7,7 @@ You need CODESYS 3.5 SP22 or later and a runtime whose target has the SysSocket 
 
 ## Install in one pass with the CODESYS Installer
 
-Since 1.1.0 the release also carries `HotLoopTransmitter-1.3.0.package`. Find it at https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Install it with the CODESYS Installer in the IDE: Tools, CODESYS Installer. Or skip the window and use its command line, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. The Installer puts the library into that profile's library repository under the company HotLoop. Then go to step 3 below. The package is the same library as the `.library` file, in a ZIP the Installer reads, so both routes give the same library.
+Since 1.1.0 the release also carries `HotLoopTransmitter-1.3.0.package`, which you find at https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Install it with the CODESYS Installer in the IDE: Tools, CODESYS Installer. Or skip the window and use its command line, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. The Installer puts the library into that profile's library repository under the company HotLoop. Then go to step 3 below. The package is the same library as the `.library` file, in a ZIP the Installer reads, so both routes give the same library.
 
 ## Install from the library file, step by step
 
@@ -22,7 +22,7 @@ Since 1.1.0 the release also carries `HotLoopTransmitter-1.3.0.package`. Find it
 
 The `.compiled-library` file is the same library without its source. Install that one to keep the Structured Text hidden in the Library Manager. It is in the same folder, as `HotLoopTransmitter-1.3.0.compiled-library`.
 
-Any UDP listener on the destination port shows what arrives. A small Go program works well. It listens on a port or joins a multicast group. It prints each datagram as a line of JSON with its hex.
+Any UDP listener on the destination port shows what arrives. A small Go program works well, because it listens on a port or joins a multicast group. It prints each datagram as a line of JSON with its hex.
 
 ## Add HotLoop Alarms for a PLC's own alarms
 
