@@ -3,13 +3,13 @@ title: "Sending til en tenants stasjoner"
 description: "Én flytfil og FlowLab-diagrammene den inneholder til hver Flow-installasjon en tenant kjører, én om gangen, sjekket etter hver, og tilbakestilt ved feil."
 ---
 
-En tenant i EmberNet kan kjøre flere HotLoop Flow-installasjoner, én på hvert anlegg eller hver linje. Vi kaller hver av dem en stasjon. Denne siden handler om å legge én flytfil, og dermed ett sett FlowLab-diagrammer, på alle, sjekke hver av dem og sette en stasjon tilbake hvis den feiler.
+En tenant i EmberNET kan kjøre flere HotLoop Flow-installasjoner, én på hvert anlegg eller hver linje. Vi kaller hver av dem en stasjon. Denne siden handler om å legge én flytfil, og dermed ett sett FlowLab-diagrammer, på alle, sjekke hver av dem og sette en stasjon tilbake hvis den feiler.
 
-Kortversjonen: `hotloop-flow stations push -tenant acme -file flows.json` sender til stasjonene EmberNet viser som kjørende for `acme`, én om gangen. Hvis en stasjon ikke er i orden etterpå, går den stasjonen tilbake til det den hadde, og sendingen stopper. Hvis filen ville startet en kjørende logger på nytt, skjer ingenting før du sier at det er greit.
+Kortversjonen: `hotloop-flow stations push -tenant acme -file flows.json` sender til stasjonene EmberNET viser som kjørende for `acme`, én om gangen. Hvis en stasjon ikke er i orden etterpå, går den stasjonen tilbake til det den hadde, og sendingen stopper. Hvis filen ville startet en kjørende logger på nytt, skjer ingenting før du sier at det er greit.
 
 ## Hvor stasjonene kommer fra
 
-Ingen skriver inn en stasjon. Listen er det EmberNet-dashbordet viser som kjørende for tenanten, den samme listen som siden Running Apps: hver app merket `hotloop-flow` som kjører og tilhører tenanten. En stasjon nås på sin Flux-adresse når dashbordet oppgir en, og ellers på klyngeadressen, så kjør sendingen fra et sted der den adressen kan slås opp.
+Ingen skriver inn en stasjon. Listen er det EmberNET-dashbordet viser som kjørende for tenanten, den samme listen som siden Running Apps: hver app merket `hotloop-flow` som kjører og tilhører tenanten. En stasjon nås på sin Flux-adresse når dashbordet oppgir en, og ellers på klyngeadressen, så kjør sendingen fra et sted der den adressen kan slås opp.
 
 Tenanten oppgis alltid, og en sending gjelder alltid bare den ene tenanten. Dashbordet spørres med dashbordtokenet ditt og holder deg til tenantene du får se, og vi kontrollerer svaret på nytt: en rad som kommer for en annen tenant, forkastes og telles, aldri brukes. En tenant uten kjørende Flow svarer med en feil.
 
@@ -71,7 +71,7 @@ En instans kan sende til sin egen tenants stasjoner gjennom admin-API-et, og det
 
 | Innstilling | Miljø | Hva det er |
 |---|---|---|
-| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | EmberNet-dashbordet som kjenner tenantens installasjoner. |
+| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | EmberNET-dashbordet som kjenner tenantens installasjoner. |
 | `stations.tenant` | `HOTLOOP_FLOW_STATIONS_TENANT` | Den ene tenanten denne instansen sender for. En forespørsel kan ikke oppgi en annen. |
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | En fil med dashbordtokenet. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | En fil med utrullingstokenet stasjonene godtar. |

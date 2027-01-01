@@ -192,7 +192,7 @@ Cùng một đích nói chuyện được với cả InfluxDB 2 và InfluxDB 3, 
 
 ### Từ chart
 
-Một lần triển khai có thể nêu tên InfluxDB của mình để không ai phải thêm nó trong Cài đặt. Trong chart đó là `historian.influx`: `address` (host:port), `database` (bucket), `org` và `existingSecret` chứa token API. Nó bật sẵn và chờ một địa chỉ, như bộ xuất bản ở biên chờ một broker. Khi khởi động, HotLoop tạo một đích với tên lấy từ `historian.influx.id`. Đó là `influxdb` trừ khi bạn đổi. Nếu đích đã có, HotLoop cập nhật nó. Những gì chart nêu, địa chỉ, bucket, tổ chức và token, thuộc về chart. Một đích mà ai đó đã tắt trong Cài đặt vẫn tắt. Trình khởi tạo Unified namespace trong EmberNet App Store điền các giá trị này. Nó dùng InfluxDB mà nó cài cạnh HotLoop và Grafana. Nhờ vậy lịch sử đến đúng nơi Grafana đọc.
+Một lần triển khai có thể nêu tên InfluxDB của mình để không ai phải thêm nó trong Cài đặt. Trong chart đó là `historian.influx`: `address` (host:port), `database` (bucket), `org` và `existingSecret` chứa token API. Nó bật sẵn và chờ một địa chỉ, như bộ xuất bản ở biên chờ một broker. Khi khởi động, HotLoop tạo một đích với tên lấy từ `historian.influx.id`. Đó là `influxdb` trừ khi bạn đổi. Nếu đích đã có, HotLoop cập nhật nó. Những gì chart nêu, địa chỉ, bucket, tổ chức và token, thuộc về chart. Một đích mà ai đó đã tắt trong Cài đặt vẫn tắt. Trình khởi tạo Unified namespace trong EmberNET App Store điền các giá trị này. Nó dùng InfluxDB mà nó cài cạnh HotLoop và Grafana. Nhờ vậy lịch sử đến đúng nơi Grafana đọc.
 
 ## Kafka API (luồng sự kiện)
 
@@ -299,7 +299,7 @@ Gửi các số đọc tới Azure Event Hubs, và tới một Microsoft Fabric 
 
 ## Amazon S3 và các kho tương thích S3
 
-Các số đọc được ghi dưới dạng đối tượng vào Amazon S3, hoặc vào bất kỳ thứ gì nói API của nó. Đó là Garage (kho mà EmberNet tự vận hành), MinIO, Ceph, Wasabi và Cloudflare R2. Mỗi lô một đối tượng, JSON phân tách bằng dòng mới, mỗi dòng một số đọc. Đó là cùng JSON mà loại Kafka đặt lên một topic (xem ở trên). Nên thứ đọc được loại này cũng đọc được loại kia. Athena, Fabric, Spark và DuckDB đều đọc nó nguyên trạng.
+Các số đọc được ghi dưới dạng đối tượng vào Amazon S3, hoặc vào bất kỳ thứ gì nói API của nó. Đó là Garage (kho mà EmberNET tự vận hành), MinIO, Ceph, Wasabi và Cloudflare R2. Mỗi lô một đối tượng, JSON phân tách bằng dòng mới, mỗi dòng một số đọc. Đó là cùng JSON mà loại Kafka đặt lên một topic (xem ở trên). Nên thứ đọc được loại này cũng đọc được loại kia. Athena, Fabric, Spark và DuckDB đều đọc nó nguyên trạng.
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",

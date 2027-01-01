@@ -30,7 +30,7 @@ Chart giữ Secret đó qua các lần nâng cấp, và cả sau `helm uninstall
 
 Vì vậy hãy sao lưu Secret như bạn sao lưu các bí mật khác của cụm, và để ở nơi khác chứ không để cạnh các bản sao lưu. Một khóa nằm cạnh chính những bản sao lưu mà nó bảo vệ thì chẳng bảo vệ được gì.
 
-**Chỉ render chart chứ không cài? Hãy mang theo khóa của riêng bạn.** Khóa được tạo bởi một `lookup` mà chỉ `helm install` hoặc `helm upgrade` thật mới làm được. Mọi thứ chạy `helm template` rồi áp dụng kết quả sẽ có khóa mới ở mỗi lần render, và lần đồng bộ kế tiếp khóa chặn mọi mật khẩu đã niêm phong. Hãy tạo khóa bằng `hotloop gen-secret-key`, đặt vào một Secret do bạn quản lý dưới khóa `secret.key`, và nêu Secret đó trong `secretKey.existingSecret`. Helm, Fleet và App Store của EmberNet đều cài thật và không cần việc này.
+**Chỉ render chart chứ không cài? Hãy mang theo khóa của riêng bạn.** Khóa được tạo bởi một `lookup` mà chỉ `helm install` hoặc `helm upgrade` thật mới làm được. Mọi thứ chạy `helm template` rồi áp dụng kết quả sẽ có khóa mới ở mỗi lần render, và lần đồng bộ kế tiếp khóa chặn mọi mật khẩu đã niêm phong. Hãy tạo khóa bằng `hotloop gen-secret-key`, đặt vào một Secret do bạn quản lý dưới khóa `secret.key`, và nêu Secret đó trong `secretKey.existingSecret`. Helm, Fleet và App Store của EmberNET đều cài thật và không cần việc này.
 
 Thông tin đăng nhập viết trong một URL (`mqtt://user:pass@host`) hoặc trong văn bản tự do vẫn ở dạng rõ. Hãy đặt nó vào `password`. [Thông tin đăng nhập của thiết bị](/vi/iot/protocols/#thông-tin-xác-thực-của-thiết-bị) có danh sách đầy đủ những gì được mã hóa.
 
@@ -50,7 +50,7 @@ Bây giờ hãy thêm một thiết bị, khám phá các tag của nó và th�
 
 ## Tình trạng hộp và phần gắn của host
 
-Máy chủ OPC UA của chart cũng phục vụ tình trạng của chính hộp này (CPU, bộ nhớ, đĩa và jitter thời gian thực khi một agent ghi tệp) cho bảng điều khiển EmberNet, và tạo một đăng nhập cho bảng điều khiển chỉ đọc được tag và giá trị, mật khẩu của nó được giữ trong Secret `<release>-opcua-dashboard` qua các lần nâng cấp. Các phần gắn được bật theo mặc định: chart gắn gốc của host vào `/host` và `/proc` của nó vào `/host/proc`, cả hai chỉ đọc, và không thêm đặc quyền. Một cụm áp dụng hồ sơ Pod Security restricted sẽ từ chối hostPath, nên ở đó bạn đặt `opcuaServer.dashboard.boxHealth.enabled: false` để không có thiết bị và không có phần gắn, hoặc `opcuaServer.dashboard.boxHealth.hostMount: false` để giữ thiết bị với đĩa và CPU hiển thị là không hợp lệ và nói rõ cần gắn gì. Drop-in của Quadlet là `deploy/quadlet/opcua-dashboard.conf`.
+Máy chủ OPC UA của chart cũng phục vụ tình trạng của chính hộp này (CPU, bộ nhớ, đĩa và jitter thời gian thực khi một agent ghi tệp) cho bảng điều khiển EmberNET, và tạo một đăng nhập cho bảng điều khiển chỉ đọc được tag và giá trị, mật khẩu của nó được giữ trong Secret `<release>-opcua-dashboard` qua các lần nâng cấp. Các phần gắn được bật theo mặc định: chart gắn gốc của host vào `/host` và `/proc` của nó vào `/host/proc`, cả hai chỉ đọc, và không thêm đặc quyền. Một cụm áp dụng hồ sơ Pod Security restricted sẽ từ chối hostPath, nên ở đó bạn đặt `opcuaServer.dashboard.boxHealth.enabled: false` để không có thiết bị và không có phần gắn, hoặc `opcuaServer.dashboard.boxHealth.hostMount: false` để giữ thiết bị với đĩa và CPU hiển thị là không hợp lệ và nói rõ cần gắn gì. Drop-in của Quadlet là `deploy/quadlet/opcua-dashboard.conf`.
 
 ## Những gì cần đặt trước khi nhà máy thật nhìn thấy
 

@@ -18,7 +18,7 @@ description: "Flow 自带的每一种节点类型，标注为完全、部分、�
 | 配置 | hotloop-flow-ntfy, hotloop-flow-gotify, hotloop-flow-discord-bot, hotloop-flow-kafka, mqtt-broker, websocket-listener, websocket-client, influxdb, postgres, modbus, s7, ethernetip, opcua, sparkplug, hotloop, mcp-server, modbus-client, postgreSQLConfig |
 | FlowLab | constant, math, compare, logic, wait, bundle, field, build array, while loop, for loop, body in, body out, serial port, serial read, serial write, parse reading, stable value, log to text file, log to TDMS file, statistics, integral, derivative, filter, read DAQ task, mqtt out, postgres out, control, indicator, chart |
 
-FlowLab 这一行是另一类节点。它运行在作为图的标签页上，节点在每个输入都有值时运行一次，从不接收消息。FlowLab 是什么，以及它的循环、错误连线、面板和调试器如何工作，见 [FlowLab](/zh-hans/flow/flowlab/)。一个流程文件，也就是一组图，可以推送到租户在 EmberNet 中运行的每一个 Flow 安装，每个都会被检查，失败的会被还原：[推送到租户的工作站](/zh-hans/flow/stations/)。两个安装可以分担一个的工作，对设备的每次写入都带有租约和围栏，只有一个能写：[带租约的热备](/zh-hans/flow/failover/)。
+FlowLab 这一行是另一类节点。它运行在作为图的标签页上，节点在每个输入都有值时运行一次，从不接收消息。FlowLab 是什么，以及它的循环、错误连线、面板和调试器如何工作，见 [FlowLab](/zh-hans/flow/flowlab/)。一个流程文件，也就是一组图，可以推送到租户在 EmberNET 中运行的每一个 Flow 安装，每个都会被检查，失败的会被还原：[推送到租户的工作站](/zh-hans/flow/stations/)。两个安装可以分担一个的工作，对设备的每次写入都带有租约和围栏，只有一个能写：[带租约的热备](/zh-hans/flow/failover/)。
 
 ## 通知相关人员，以及 Kafka
 

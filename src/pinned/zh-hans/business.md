@@ -15,11 +15,11 @@ sidebar:
 
 ## 做好准备
 
-HotLoop 的首选部署平台 EmberNet 负责打包 HotLoop 并为您配置许可证。请发邮件到 [info@hotloop.io](mailto:info@hotloop.io)。告诉我们您想运行什么、在多少台机器上、在哪里，我们会为您配好合适的许可证。
+HotLoop 的首选部署平台 EmberNET 负责打包 HotLoop 并为您配置许可证。请发邮件到 [info@hotloop.io](mailto:info@hotloop.io)。告诉我们您想运行什么、在多少台机器上、在哪里，我们会为您配好合适的许可证。
 
 ## 合作伙伴平台
 
-HotLoop 运行在合作伙伴平台上，EmberNet 就是其中之一。每款产品的文档里都有一页，说明如何在那里运行。
+HotLoop 运行在合作伙伴平台上，EmberNET 就是其中之一。每款产品的文档里都有一页，说明如何在那里运行。
 
 ## 支持
 

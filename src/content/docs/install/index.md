@@ -32,12 +32,12 @@ There are two ways to run a HotLoop product for real: Helm on k3s or any Kuberne
 
 HotLoop IoT, Edge, Gateway, and the Relay come out of one tag, in lockstep, so they share a version number. Flow, Cascade, HotLoop for CODESYS, and Transmitter have their own. The IoT, Edge, and Gateway Quadlet units need Podman 5.0 or newer, and the relay's unit was run on Podman 4.9.3. Debian Bookworm ships 4.3, which has no Quadlet at all, so a low-cost box wants Trixie or newer.
 
-## Install from the EmberNet App Store
+## Install from the EmberNET App Store
 
-On EmberNet, the install is the App Store. It runs the same Helm chart for you, on the node you pick, so there is no chart to add, no values file, and no command line. We timed it on a real node: 1 minute 7 seconds from opening the App Store to live readings on the board.
+On EmberNET, the install is the App Store. It runs the same Helm chart for you, on the node you pick, so there is no chart to add, no values file, and no command line. We timed it on a real node: 1 minute 7 seconds from opening the App Store to live readings on the board.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNet App Store, start to live data in 1 minute 7 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNET App Store, start to live data in 1 minute 7 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Your browser cannot play this video. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Download it</a>.
@@ -73,7 +73,7 @@ Your browser cannot play this video. <a href="/embernet-install/install-hotloop-
 
    ![The HotLoop board with live gauges for CPU, memory, and disk utilization on the node, with Glass in the menu](/embernet-install/hotloop-install-08-board-live.webp)
 
-The EmberNet docs walk the same install with a page for each app: [HotLoop Gateway on EmberNet](https://embernet.ai/docs/app-store/hotloop).
+The EmberNET docs walk the same install with a page for each app: [HotLoop Gateway on EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
 ## Before you put one on a real plant
 

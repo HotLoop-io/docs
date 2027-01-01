@@ -5,7 +5,7 @@ sidebar:
   label: "Инсталиране"
 ---
 
-HotLoop for CODESYS е Helm чарт, `hotloop-codesys`, който инсталира HotLoop Edge и инсталатор на профила на същия възел като CODESYS runtime. Чартът е публикуван на `{{codesysChartRepo}}`, с {{codesys}} като най-нова, а образът на инсталатора се изтегля без вход. В EmberNet е приложение в App Store. Без EmberNet е Helm върху k3s.
+HotLoop for CODESYS е Helm чарт, `hotloop-codesys`, който инсталира HotLoop Edge и инсталатор на профила на същия възел като CODESYS runtime. Чартът е публикуван на `{{codesysChartRepo}}`, с {{codesys}} като най-нова, а образът на инсталатора се изтегля без вход. В EmberNET е приложение в App Store. Без EmberNET е Helm върху k3s.
 
 ## Какво трябва първо на възела
 
@@ -16,7 +16,7 @@ HotLoop for CODESYS е Helm чарт, `hotloop-codesys`, който инстал
 
 ## От App Store на EmberCORE
 
-Чартът е маркиран за персонала, затова Store го показва за персонала на EmberNet, който го инсталира в tenant-а на клиента. Не е бутон, който tenant-ът натиска сам, така че питайте този, който се грижи за вашия tenant. Store записва профила в namespace-а на tenant-а като `<release>-profile`, подава на чарта избрания възел и етикетите на tenant-а и подава публичния ключ на таблото за вход. След това няма какво да се прави.
+Чартът е маркиран за персонала, затова Store го показва за персонала на EmberNET, който го инсталира в tenant-а на клиента. Не е бутон, който tenant-ът натиска сам, така че питайте този, който се грижи за вашия tenant. Store записва профила в namespace-а на tenant-а като `<release>-profile`, подава на чарта избрания възел и етикетите на tenant-а и подава публичния ключ на таблото за вход. След това няма какво да се прави.
 
 ## С Helm
 

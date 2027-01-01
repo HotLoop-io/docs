@@ -91,7 +91,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Ονομάστε την έκδοση `hotloop`, όποιο κι αν είναι το προϊόν. Από το όνομα της έκδοσης παίρνουν το όνομά τους ο τόμος της βάσης δεδομένων, τα Secrets και το Service, και η διατήρησή του είναι αυτό που επιτρέπει σε μια τοποθεσία να ανέβει αργότερα προϊόν (παρακάτω).
 
-Στο EmberNet, το καθένα είναι δική του κάρτα στο App Store: «HotLoop IoT», «HotLoop Edge», «HotLoop Gateway» και «HotLoop Relay». Μια εγκατάσταση από το κατάστημα ενσωματώνει τις ετικέτες ενοικιαστή του πίνακα ελέγχου σε ό,τι παράγει το chart, και το Running Apps τα εμφανίζει ως `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` και `HotLoop-Edge-Relay`.
+Στο EmberNET, το καθένα είναι δική του κάρτα στο App Store: «HotLoop IoT», «HotLoop Edge», «HotLoop Gateway» και «HotLoop Relay». Μια εγκατάσταση από το κατάστημα ενσωματώνει τις ετικέτες ενοικιαστή του πίνακα ελέγχου σε ό,τι παράγει το chart, και το Running Apps τα εμφανίζει ως `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` και `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 

@@ -7,7 +7,7 @@ sidebar:
   label: "4.32.8"
 ---
 
-An alarm reaches a phone with no app on it. Settings has a new Text message destination: enter the endpoint of your EmberNet phone system, the token it gave this deployment and the numbers to reach, and every alarm at the channel's priority arrives as one short text with its priority, name, message and source.
+An alarm reaches a phone with no app on it. Settings has a new Text message destination: enter the endpoint of your EmberNET phone system, the token it gave this deployment and the numbers to reach, and every alarm at the channel's priority arrives as one short text with its priority, name, message and source.
 
 A burst of alarms becomes one text that names the first three and counts the rest, so a phone buzzes once and not forty times. One number that fails never holds back the others. The chart takes the same settings under `notify.sms`, and the text is available in every language HotLoop speaks.
 

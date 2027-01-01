@@ -7,7 +7,7 @@ description: "انشر أي chart من HotLoop على k3s أو أي Kubernetes: 
 
 ## التثبيت
 
-عبر App Store في لوحة EmberNet، أو مباشرة:
+عبر App Store في لوحة EmberNET، أو مباشرة:
 
 ```bash
 helm install hotloop ./charts/hotloop \

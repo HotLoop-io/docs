@@ -9,7 +9,7 @@ editUrl: false
 
 ## Cosa è cambiato
 
-- Il server OPC UA è attivo. Un SCADA, un HMI o uno storico legge i tag di HotLoop, e la dashboard EmberNet legge la salute della box. L'accesso è obbligatorio, senza sessione anonima.
+- Il server OPC UA è attivo. Un SCADA, un HMI o uno storico legge i tag di HotLoop, e la dashboard EmberNET legge la salute della box. L'accesso è obbligatorio, senza sessione anonima.
 
 - Lo store and forward è attivo. Dagli un host Sparkplug e ogni lettura viene tenuta su disco mentre l'host è assente. Viene inviata in ordine quando l'host torna.
 

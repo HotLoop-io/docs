@@ -9,7 +9,7 @@ editUrl: false
 
 ## 变更内容
 
-- OPC UA 服务器已开启。SCADA、HMI 或历史数据库读取 HotLoop 的 tag，EmberNet 仪表板读取盒子的健康状况。需要登录，没有匿名会话。
+- OPC UA 服务器已开启。SCADA、HMI 或历史数据库读取 HotLoop 的 tag，EmberNET 仪表板读取盒子的健康状况。需要登录，没有匿名会话。
 
 - store and forward 已开启。给它一个 Sparkplug 主机，主机不在时每个读数都保存在磁盘上。主机回来后按顺序发送。
 

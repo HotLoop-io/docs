@@ -19,7 +19,7 @@ Son seis, y esa es la lista (consulte "Notificaciones" en la [hoja de ruta de Ho
 
 - **ntfy**: una notificación push al teléfono, con un botón **Reconocer** que reconoce la alarma directamente en HotLoop. Gratis, y puede ejecutar el servidor en la red de la planta sin internet. Consulte "Configurar ntfy".
 - **Gotify**: una notificación push al teléfono. Gratis, autoalojado, funciona sin internet. Sin botones y sin app para iPhone, así que es un buscapersonas, no una vía de doble sentido. Consulte "Configurar Gotify".
-- **Mensaje de texto**: un SMS a un teléfono, enviado a través de su sistema telefónico EmberNet (Rung). Un texto corto a cada número de su lista, con la prioridad, el nombre, el mensaje y el origen de la alarma. Sin botones, así que es un buscapersonas. Vea "Mensajes de texto".
+- **Mensaje de texto**: un SMS a un teléfono, enviado a través de su sistema telefónico EmberNET (Rung). Un texto corto a cada número de su lista, con la prioridad, el nombre, el mensaje y el origen de la alarma. Sin botones, así que es un buscapersonas. Vea "Mensajes de texto".
 - **Webhook de Discord**: un mensaje incrustado en un canal de Discord, con color según la prioridad, con el tag, el valor, el límite, el área y la línea. Pegue una URL y funciona. Las alarmas críticas pueden mencionar a un rol. Sin botones. Consulte "Discord".
 - **Bot de Discord**: el mismo mensaje, con botones **Reconocer** y **Posponer** que actúan sobre la alarma y registran quién los pulsó. Las pulsaciones llegan por una conexión que HotLoop abre hacia Discord, así que la planta no necesita dirección pública. Consulte "Discord".
 

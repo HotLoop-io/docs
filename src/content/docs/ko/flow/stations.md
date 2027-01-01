@@ -9,7 +9,7 @@ EmberNet의 테넌트는 공장이나 라인마다 하나씩, HotLoop Flow 설�
 
 ## 스테이션은 어디서 오는가
 
-스테이션은 아무도 직접 입력하지 않습니다. 목록은 EmberNet 대시보드가 테넌트에 대해 실행 중으로 표시하는 것, 즉 Running Apps 페이지와 같은 목록입니다. `hotloop-flow` 레이블이 붙어 있고 실행 중이며 테넌트에 속한 모든 앱입니다. 스테이션은 대시보드가 Flux 주소를 알려 주면 그 주소로, 아니면 클러스터 주소로 접속하므로, 그 주소가 해석되는 곳에서 푸시를 실행하십시오.
+스테이션은 아무도 직접 입력하지 않습니다. 목록은 EmberNET 대시보드가 테넌트에 대해 실행 중으로 표시하는 것, 즉 Running Apps 페이지와 같은 목록입니다. `hotloop-flow` 레이블이 붙어 있고 실행 중이며 테넌트에 속한 모든 앱입니다. 스테이션은 대시보드가 Flux 주소를 알려 주면 그 주소로, 아니면 클러스터 주소로 접속하므로, 그 주소가 해석되는 곳에서 푸시를 실행하십시오.
 
 테넌트는 항상 지정하며, 푸시는 언제나 그 테넌트 하나만 대상으로 합니다. 대시보드에는 대시보드 토큰으로 질의하고 볼 수 있는 테넌트로 제한되며, 우리는 응답을 다시 확인합니다. 다른 테넌트로 도착한 행은 버려지고 집계될 뿐 사용되지 않습니다. 실행 중인 Flow가 없는 테넌트는 오류로 응답합니다.
 
@@ -71,7 +71,7 @@ hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logge
 
 | 설정 | 환경 변수 | 설명 |
 |---|---|---|
-| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | 테넌트의 설치본을 아는 EmberNet 대시보드. |
+| `stations.dashboardUrl` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_URL` | 테넌트의 설치본을 아는 EmberNET 대시보드. |
 | `stations.tenant` | `HOTLOOP_FLOW_STATIONS_TENANT` | 이 인스턴스가 푸시하는 단 하나의 테넌트. 요청으로 다른 테넌트를 지정할 수 없습니다. |
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | 대시보드 토큰이 든 파일. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | 스테이션이 받아들이는 배포 토큰이 든 파일. |

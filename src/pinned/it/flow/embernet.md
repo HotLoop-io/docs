@@ -1,23 +1,23 @@
 ---
-title: "HotLoop Flow su EmberNet"
+title: "HotLoop Flow su EmberNET"
 description: "Le pagine di docs.embernet.ai che trattano HotLoop Flow: la sua scheda nell'App Store e ogni pagina che lo cita."
 sidebar:
-  label: "Nella documentazione EmberNet"
+  label: "Nella documentazione EmberNET"
 ---
 
-HotLoop Flow è un motore di flussi visuale per l'impianto. EmberNet lo impacchetta e lo distribuisce dall'App Store, e la documentazione EmberNet copre questo lato.
+HotLoop Flow è un motore di flussi visuale per l'impianto. EmberNET lo impacchetta e lo distribuisce dall'App Store, e la documentazione EmberNET copre questo lato.
 
-Dove si trova nella documentazione EmberNet:
+Dove si trova nella documentazione EmberNET:
 
-- [HotLoop Flow su EmberNet](https://embernet.ai/docs/app-store/hotloop-flow)
+- [HotLoop Flow su EmberNET](https://embernet.ai/docs/app-store/hotloop-flow)
 - [Panoramica dell'App Store](https://embernet.ai/docs/app-store/overview)
-- [Node-RED su EmberNet](https://embernet.ai/docs/app-store/node-red)
-- [AnvilMQ su EmberNet](https://embernet.ai/docs/app-store/anvilmq)
+- [Node-RED su EmberNET](https://embernet.ai/docs/app-store/node-red)
+- [AnvilMQ su EmberNET](https://embernet.ai/docs/app-store/anvilmq)
 - [Broker di messaggi AnvilMQ](https://embernet.ai/docs/services/anvilmq)
 - [Accesso a EmberCORE](https://embernet.ai/docs/dashboard/access)
-- [HotLoop Gateway su EmberNet](https://embernet.ai/docs/app-store/hotloop)
-- [HotLoop Relay su EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
-- [HotLoop Cascade su EmberNet](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [HotLoop Gateway su EmberNET](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Relay su EmberNET](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Cascade su EmberNET](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 [Usare HotLoop in un'azienda](/it/business/) spiega la licenza e come contattarci.
 

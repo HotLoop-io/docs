@@ -7,7 +7,7 @@ sidebar:
   label: "4.32.10"
 ---
 
-An alarm on a tenant cluster reaches a phone. When EmberNet has made the release's Flux identity, HotLoop runs EmberNet's own Flux tunnel beside the app, and the Text message channel dials your phone system through it, with the address filled in for you. Nothing to wire by hand.
+An alarm on a tenant cluster reaches a phone. When EmberNET has made the release's Flux identity, HotLoop runs EmberNET's own Flux tunnel beside the app, and the Text message channel dials your phone system through it, with the address filled in for you. Nothing to wire by hand.
 
 An install that has no Flux identity starts and runs exactly as it did, with no tunnel and no texts. The tunnel appears only when the identity is there.
 

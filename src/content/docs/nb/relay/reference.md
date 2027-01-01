@@ -276,7 +276,7 @@ En emptyDir lever så lenge poden. En container-omstart i samme pod beholder den
 
 Å fylle taket, noe en ubegrenset kø (`queueMaxBytes: 0`; standard er 64 MiB) vil gjøre i et langt nok avbrudd, får poden evicted og mister alle tre samtidig. Det er fortsatt bedre enn å fylle nodens disk under alt annet på den. Installasjonsnotatene skriver ut en advarsel når persistens er av. Det går fint for en prøve. For en relay hvis målinger betyr noe, gi den PVC-en.
 
-### Fra EmberNet App Store
+### Fra EmberNET App Store
 
 Butikken lister relayen som HotLoop Relay, én per node. En butikk-utrulling gir charten tre ting: visningsnavnet (release-navnet), en nodevelger og tenant-etikettene. Den har intet skjema å spørre om noe annet, og relayen kan ikke kjøre uten en megler og en Sparkplug-gruppe. Derfor stopper en butikk-utrulling av relayen ved rendringen, med en feil i loggen til helm-install-jobben som navngir det som mangler og skriver ut den nøyaktige kommandoen for å rette det.
 

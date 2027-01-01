@@ -7,7 +7,7 @@ description: "k3s や任意の Kubernetes に HotLoop のチャートをデプ�
 
 ## インストール
 
-EmberNet ダッシュボードの App Store から、または直接インストールします。
+EmberNET ダッシュボードの App Store から、または直接インストールします。
 
 ```bash
 helm install hotloop ./charts/hotloop \

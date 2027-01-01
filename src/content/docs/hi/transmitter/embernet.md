@@ -1,17 +1,17 @@
 ---
-title: "EmberNet में HotLoop Transmitter"
+title: "EmberNET में HotLoop Transmitter"
 description: "docs.embernet.ai के वे पेज जो HotLoop Transmitter का ज़िक्र करते हैं, वह CODESYS लाइब्रेरी जो OPC UA PubSub प्रकाशित करती है।"
 sidebar:
-  label: "EmberNet दस्तावेज़ में"
+  label: "EmberNET दस्तावेज़ में"
 editUrl: false
 ---
 
-HotLoop Transmitter एक CODESYS लाइब्रेरी है जो PLC के मान UDP पर OPC UA PubSub के रूप में प्रकाशित करती है। यह App Store ऐप नहीं है, लेकिन EmberNet दस्तावेज़ इसका ज़िक्र करते हैं, और EmberNet का उपयोगकर्ता इसे वहीं पाएगा।
+HotLoop Transmitter एक CODESYS लाइब्रेरी है जो PLC के मान UDP पर OPC UA PubSub के रूप में प्रकाशित करती है। यह App Store ऐप नहीं है, लेकिन EmberNET दस्तावेज़ इसका ज़िक्र करते हैं, और EmberNET का उपयोगकर्ता इसे वहीं पाएगा।
 
-वे EmberNet पेज जो इसका ज़िक्र करते हैं:
+वे EmberNET पेज जो इसका ज़िक्र करते हैं:
 
-- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNET पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET पर HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) में लाइसेंस और हमसे संपर्क करने का तरीका है।
 

@@ -17,11 +17,11 @@ Plus que les gens ne l'imaginent, pour que la ligne soit claire pour tout le mon
 
 ## Se mettre en place
 
-EmberNet, la plateforme de déploiement de référence de HotLoop, empaquette HotLoop et prépare votre licence. Écrivez à [info@hotloop.io](mailto:info@hotloop.io). Dites-nous ce que vous voulez exécuter, sur combien de machines et où, et nous vous mettrons en règle avec la licence qui convient.
+EmberNET, la plateforme de déploiement de référence de HotLoop, empaquette HotLoop et prépare votre licence. Écrivez à [info@hotloop.io](mailto:info@hotloop.io). Dites-nous ce que vous voulez exécuter, sur combien de machines et où, et nous vous mettrons en règle avec la licence qui convient.
 
 ## Plateformes partenaires
 
-HotLoop fonctionne sur des plateformes partenaires, et EmberNet en est une. La documentation de chaque produit a une page pour l'y exécuter.
+HotLoop fonctionne sur des plateformes partenaires, et EmberNET en est une. La documentation de chaque produit a une page pour l'y exécuter.
 
 ## Support
 

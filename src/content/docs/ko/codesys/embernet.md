@@ -1,14 +1,14 @@
 ---
-title: "EmberNet 문서의 CODESYS"
+title: "EmberNET 문서의 CODESYS"
 description: "HotLoop for CODESYS를 다루는 docs.embernet.ai 페이지: App Store 등록 정보와 이를 언급하는 모든 페이지."
 sidebar:
-  label: "EmberNet 문서에서"
+  label: "EmberNET 문서에서"
 editUrl: false
 ---
 
-HotLoop for CODESYS는 CODESYS 런타임 옆에서 동작하는 HotLoop입니다. EmberNet이 App Store에서 이를 패키징하고 배포하며, EmberNet 문서가 그쪽을 다룹니다.
+HotLoop for CODESYS는 CODESYS 런타임 옆에서 동작하는 HotLoop입니다. EmberNet이 App Store에서 이를 패키징하고 배포하며, EmberNET 문서가 그쪽을 다룹니다.
 
-EmberNet 문서에서의 위치:
+EmberNET 문서에서의 위치:
 
 - [EmberNet의 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 - [App Store 개요](https://embernet.ai/docs/app-store/overview)

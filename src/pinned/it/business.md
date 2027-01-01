@@ -15,11 +15,11 @@ Più di quanto la gente si aspetti, così il confine è chiaro per tutti. Se lo 
 
 ## Metterti in regola
 
-EmberNet, la piattaforma di distribuzione principale di HotLoop, impacchetta HotLoop e prepara la tua licenza. Scrivi a [info@hotloop.io](mailto:info@hotloop.io). Dicci cosa vuoi eseguire, su quante macchine e dove, e ti metteremo in regola con la licenza giusta.
+EmberNET, la piattaforma di distribuzione principale di HotLoop, impacchetta HotLoop e prepara la tua licenza. Scrivi a [info@hotloop.io](mailto:info@hotloop.io). Dicci cosa vuoi eseguire, su quante macchine e dove, e ti metteremo in regola con la licenza giusta.
 
 ## Piattaforme partner
 
-HotLoop funziona su piattaforme partner, ed EmberNet è una di queste. La documentazione di ogni prodotto ha una pagina su come eseguirlo lì.
+HotLoop funziona su piattaforme partner, ed EmberNET è una di queste. La documentazione di ogni prodotto ha una pagina su come eseguirlo lì.
 
 ## Supporto
 

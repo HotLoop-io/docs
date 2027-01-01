@@ -7,7 +7,7 @@ description: "在 k3s 或任何 Kubernetes 上部署任意 HotLoop chart：值�
 
 ## 安装
 
-通过 EmberNet 仪表板的 App Store，或直接安装：
+通过 EmberNET 仪表板的 App Store，或直接安装：
 
 ```bash
 helm install hotloop ./charts/hotloop \

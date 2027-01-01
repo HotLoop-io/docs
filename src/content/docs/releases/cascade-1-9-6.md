@@ -9,7 +9,7 @@ sidebar:
 
 ## What this is
 
-1.9.6 opens Cascade inside the EmberNet dashboard with you already signed in. The dashboard vouches for you on every request, so nobody types a password twice.
+1.9.6 opens Cascade inside the EmberNET dashboard with you already signed in. The dashboard vouches for you on every request, so nobody types a password twice.
 
 ## What changed
 

@@ -7,7 +7,7 @@ description: "Αναπτύξτε οποιοδήποτε chart του HotLoop σ�
 
 ## Εγκατάσταση
 
-Μέσω του App Store του πίνακα EmberNet, ή απευθείας:
+Μέσω του App Store του πίνακα EmberNET, ή απευθείας:
 
 ```bash
 helm install hotloop ./charts/hotloop \

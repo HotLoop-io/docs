@@ -5,12 +5,12 @@ sidebar:
   label: "4.23.2"
 ---
 
-En CODESYS-skjerm kommer nå over som en HotLoop-skjerm, boksen melder sin egen helse til EmberNet-dashbordet, og en energimåler kan bære en effektavgift. Det er også en opprydding av testpakkens feil på trege noder, hver en ekte venting eller et ekte kappløp rettet. Bygd bare for amd64; multi-arch-bygget følger som neste versjon.
+En CODESYS-skjerm kommer nå over som en HotLoop-skjerm, boksen melder sin egen helse til EmberNET-dashbordet, og en energimåler kan bære en effektavgift. Det er også en opprydding av testpakkens feil på trege noder, hver en ekte venting eller et ekte kappløp rettet. Bygd bare for amd64; multi-arch-bygget følger som neste versjon.
 
 ## Hva som er endret
 
 - **En CODESYS-visualisering importeres som en skjerm.** Eksporter den fra IDE-en (Project, Export, den opprinnelige `.export`-filen, ikke PLCopenXML), og Import på Dashboards-skjermen leser den som en HotLoop-skjerm på PLS-ens variabler. Hver tag skjermen leser som denne installasjonen mangler, listes, med en enhetstilordning, og hvert element HotLoop ikke kunne plassere, listes med årsaken før noe lagres. En knapp eller et settpunkt på en tag som ikke er skrivbar, avvises, som ved et bygg. Se [CODESYS-skjermimport](/nb/iot/codesys-screen-import/).
-- **Bokshelse for EmberNet-dashbordet.** En enhet oppkalt etter Kubernetes-noden publiserer boksens CPU-, minne-, disk- og datavolumbruk, og sanntidsjitteren til tre kjerner når en agent skriver filen for den. Verdier som ikke kan leses, har dårlig kvalitet med årsaken, aldri null. OPC UA-serveren serverer historikken deres. Se [OPC UA-server](/nb/edge/opc-ua-server/#maskinhelse-for-embernet-dashbordet) og [Innebygde drivere](/nb/iot/protocols/#boksens-helse).
+- **Bokshelse for EmberNET-dashbordet.** En enhet oppkalt etter Kubernetes-noden publiserer boksens CPU-, minne-, disk- og datavolumbruk, og sanntidsjitteren til tre kjerner når en agent skriver filen for den. Verdier som ikke kan leses, har dårlig kvalitet med årsaken, aldri null. OPC UA-serveren serverer historikken deres. Se [OPC UA-server](/nb/edge/opc-ua-server/#maskinhelse-for-embernet-dashbordet) og [Innebygde drivere](/nb/iot/protocols/#boksens-helse).
 - **En innlogging som kan lese og ingenting annet.** Et deployment kan lage én konto med akkurat `tags.read` og `values.read` (`HOTLOOP_READER_USER` og `HOTLOOP_READER_PASSWORD_HASH`). Chartet lager `embernet-dashboard-read` ved første installasjon, holder passordet i Secret `<release>-opcua-dashboard` og roterer det aldri ved oppgradering.
 - **Dashbordets sertifikat stoles på fra en Secret.** Chartet monterer `<release>-opcua-trust` (valgfri), og OPC UA-serveren holder sin trusted-mappe i takt: et nytt sertifikat legges til innen 30 sekunder, ett som forlater Secret, tas ut, og en fil en operatør la dit for hånd, røres aldri. Serveren tar fortsatt bare Basic256Sha256 SignAndEncrypt, ingen anonyme sesjoner, ingen trust-all. Versjonens Service lister nå port 4840 når serveren er på.
 - **Energi: en effektavgift og skift.** En måler i Wh, kWh eller MWh tar en `demand_price`, hva ett kilowatt av dens høyeste kvarter i et vindu koster, og oppsummeringen viser toppen, når den startet og hvor mye av det kvarteret som ble lest. Et skift er et vindu, `shift:06:00-14:00` for det siste som har startet og `last_shift:06:00-14:00` for det før. Energy-skjermen har en Shift-boks og en effektpris, på alle tretten språk.
@@ -38,6 +38,6 @@ En vanlig `helm upgrade`. Migreringen kjører ved første oppstart. Chartet lage
 
 - Elementer den ikke kjenner, listes og utelates, aldri gjettes, og en skjerm fra et annet prosjekt kan liste flere.
 - Sanntidsjitter-taggene trenger en agent som skriver filen, og ingen installeres av denne versjonen.
-- Den skrivebeskyttede innloggingen og sertifikattilliten ble bevist mot HotLoops egen klient. EmberNet-dashbordets side er sin egen versjon.
+- Den skrivebeskyttede innloggingen og sertifikattilliten ble bevist mot HotLoops egen klient. EmberNET-dashbordets side er sin egen versjon.
 - Det sikre CODESYS-endepunktet ble bevist i testing på én runtimeversjon. HotLoops driver endret seg ikke for det, og ingen oppsettskjerm for det sikre endepunktet er en del av denne versjonen.
 - Effekttariffer ble sjekket mot innspilte målinger, ikke mot et nettselskaps regning.

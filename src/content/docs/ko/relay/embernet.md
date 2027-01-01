@@ -3,13 +3,13 @@
 title: "HotLoop Relay 문서 위치"
 description: "HotLoop Relay을(를) 다루는 docs.embernet.ai 페이지: App Store 등록 정보와 이를 언급하는 모든 페이지입니다."
 sidebar:
-  label: "EmberNet 문서에서"
+  label: "EmberNET 문서에서"
 editUrl: false
 ---
 
-HotLoop Relay는 폴링하고 전달하는, 화면이 없는 Sparkplug B 엣지 노드입니다. EmberNet이 App Store에서 패키징하고 배포하며, EmberNet 문서가 그 부분을 다룹니다.
+HotLoop Relay는 폴링하고 전달하는, 화면이 없는 Sparkplug B 엣지 노드입니다. EmberNet이 App Store에서 패키징하고 배포하며, EmberNET 문서가 그 부분을 다룹니다.
 
-EmberNet 문서에서 볼 수 있는 곳입니다.
+EmberNET 문서에서 볼 수 있는 곳입니다.
 
 - [EmberNet의 HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 - [App Store 개요](https://embernet.ai/docs/app-store/overview)

@@ -276,7 +276,7 @@ Un emptyDir vit aussi longtemps que le pod. Un redémarrage de conteneur dans le
 
 Remplir le plafond, ce que fera une file sans limite (`queueMaxBytes: 0` ; le défaut est 64 MiB) lors d'une panne assez longue, fait expulser le pod et perdre les trois d'un coup. C'est quand même mieux que de remplir le disque du nœud sous tout le reste. Les notes d'installation affichent un avertissement quand la persistance est désactivée. C'est acceptable pour un essai. Pour un relay dont les lectures comptent, donnez-lui le PVC.
 
-### Depuis l'App Store EmberNet
+### Depuis l'App Store EmberNET
 
 Le store liste le relay sous le nom HotLoop Relay, un par nœud. Un déploiement depuis le store transmet au chart trois choses: le nom d'affichage (le nom de la release), un sélecteur de nœud et les labels du tenant. Il n'a pas de formulaire pour demander autre chose, et le relay ne peut pas tourner sans broker ni groupe Sparkplug. Un déploiement du relay depuis le store s'arrête donc au rendu, avec une erreur dans le journal du job helm-install qui nomme ce qui manque et affiche la commande exacte pour y remédier.
 

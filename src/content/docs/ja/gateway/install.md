@@ -30,7 +30,7 @@ helm install hotloop hotloop/hotloop --version 4.33.1 \
 
 ですから、クラスターのほかのシークレットをバックアップするのと同じようにこの Secret もバックアップし、バックアップの隣ではない別の場所に保管してください。守る対象のバックアップのそばにあるキーは、何も守りません。
 
-**インストールせずにチャートをレンダリングするだけですか。自前のキーを持ち込んでください。** キーは、本物の `helm install` か `helm upgrade` にしかできない `lookup` で生成されます。`helm template` を実行してその結果を適用する方法では、レンダリングのたびに新しいキーができ、次の同期で封印されたパスワードがすべて開かなくなります。`hotloop gen-secret-key` でキーを作り、自分で管理する Secret のキー `secret.key` に入れて、その Secret を `secretKey.existingSecret` に指定してください。Helm、Fleet、EmberNet の App Store はいずれも実際にインストールするので、これは不要です。
+**インストールせずにチャートをレンダリングするだけですか。自前のキーを持ち込んでください。** キーは、本物の `helm install` か `helm upgrade` にしかできない `lookup` で生成されます。`helm template` を実行してその結果を適用する方法では、レンダリングのたびに新しいキーができ、次の同期で封印されたパスワードがすべて開かなくなります。`hotloop gen-secret-key` でキーを作り、自分で管理する Secret のキー `secret.key` に入れて、その Secret を `secretKey.existingSecret` に指定してください。Helm、Fleet、EmberNET の App Store はいずれも実際にインストールするので、これは不要です。
 
 URL(`mqtt://user:pass@host`)や自由記述の中に書いた認証情報は平文のままです。`password` に入れてください。何が暗号化されるかの一覧は[機器の認証情報](/ja/iot/protocols/#デバイスの認証情報)にあります。
 
@@ -50,7 +50,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## ボックスの状態とホストのマウント
 
-チャートの OPC UA サーバーは、このボックス自身の状態(CPU、メモリ、ディスク、エージェントがファイルを書き込む場合はリアルタイムのジッター)も EmberNet ダッシュボードに提供し、タグと値の読み取りだけができるダッシュボード用のログインを作ります。そのパスワードはアップグレードをまたいで Secret `<release>-opcua-dashboard` に保持されます。マウントは既定でオンです。チャートはホストのルートを `/host` に、`/proc` を `/host/proc` に、どちらも読み取り専用でマウントし、権限は追加しません。制限付きの Pod Security プロファイルを強制するクラスターは hostPath を拒否するので、その場合は、デバイスもマウントも不要なら `opcuaServer.dashboard.boxHealth.enabled: false` を、デバイスは残してディスクと CPU を無効値として表示し何をマウントすべきかを伝えさせるなら `opcuaServer.dashboard.boxHealth.hostMount: false` を設定します。Quadlet のドロップインは `deploy/quadlet/opcua-dashboard.conf` です。
+チャートの OPC UA サーバーは、このボックス自身の状態(CPU、メモリ、ディスク、エージェントがファイルを書き込む場合はリアルタイムのジッター)も EmberNET ダッシュボードに提供し、タグと値の読み取りだけができるダッシュボード用のログインを作ります。そのパスワードはアップグレードをまたいで Secret `<release>-opcua-dashboard` に保持されます。マウントは既定でオンです。チャートはホストのルートを `/host` に、`/proc` を `/host/proc` に、どちらも読み取り専用でマウントし、権限は追加しません。制限付きの Pod Security プロファイルを強制するクラスターは hostPath を拒否するので、その場合は、デバイスもマウントも不要なら `opcuaServer.dashboard.boxHealth.enabled: false` を、デバイスは残してディスクと CPU を無効値として表示し何をマウントすべきかを伝えさせるなら `opcuaServer.dashboard.boxHealth.hostMount: false` を設定します。Quadlet のドロップインは `deploy/quadlet/opcua-dashboard.conf` です。
 
 ## 実際の工場に見せる前に設定すること
 

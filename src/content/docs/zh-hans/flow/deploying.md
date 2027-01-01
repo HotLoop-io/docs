@@ -116,7 +116,7 @@ Flow 在启动时读取容器的内存限制，并要求 Go 运行时把堆保�
 | `history.retain` | `100` | 在 `/data/deployments` 下保留多少条部署记录。`0` 表示全部保留，这是关于磁盘的决定，因为每条记录都是流程文件的副本。 |
 | `history.git.url` | 空 | 把每次部署以部署者的提交形式镜像到一个 git 仓库。为空表示关闭。`history.git.branch`、`.path`、`.emailDomain` 和 `.username` 与它配套，留空时使用二进制文件自己的默认值。 |
 | `history.git.passwordSecret.name`, `.key` | 空，`password` | 一个 Secret，保存该仓库的访问令牌。它以 `HOTLOOP_FLOW_GIT_PASSWORD` 的形式到达 pod，绝不会接触 ConfigMap。 |
-| `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | 空，空，空，`token`，空，`token` | 把一个流程文件推送到租户在 EmberNet 中运行的每个 Flow 安装，并在每一个之后做检查（[推送到租户的工作站](/zh-hans/flow/stations/)）。仪表板、租户和两个 Secret 名称这四个值要么全部设置，要么都不设置；只设置其中一部分的渲染会被拒绝。每个 Secret 保存一个令牌并作为文件挂载，绝不放进 ConfigMap。部署令牌是工作站接受的那个，需要 `flows.read`、`flows.write` 和 `status.read`。 |
+| `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret.name`, `.key`, `stations.deployTokenSecret.name`, `.key` | 空，空，空，`token`，空，`token` | 把一个流程文件推送到租户在 EmberNET 中运行的每个 Flow 安装，并在每一个之后做检查（[推送到租户的工作站](/zh-hans/flow/stations/)）。仪表板、租户和两个 Secret 名称这四个值要么全部设置，要么都不设置；只设置其中一部分的渲染会被拒绝。每个 Secret 保存一个令牌并作为文件挂载，绝不放进 ConfigMap。部署令牌是工作站接受的那个，需要 `flows.read`、`flows.write` 和 `status.read`。 |
 | `failover.urlSecret.name`, `.key`, `failover.name`, `failover.ttl`, `failover.renewEvery`, `failover.writeMargin` | 空，`url`，`flow`，`15s`，ttl 的三分之一，`5s` | 一个故障转移对：两个安装共享 PostgreSQL 中的一份租约，一个写入设备，另一个在接管之前扣留它的写入（[基于租约的热备](/zh-hans/flow/failover/)）。在指定 Secret 名称之前关闭。该 Secret 的键中保存 PostgreSQL URL，并作为文件挂载，绝不放进 ConfigMap。 |
 | `audit.maxBytes`, `audit.keep` | 16 MiB，`4` | `/data/audit.log` 何时轮转，以及在它旁边保留多少个已轮转的文件。 |
 | `tests.gate`, `tests.timeout` | 开启，`2m` | `true` 会拒绝流程未通过 `/data/flows.test.yaml` 的部署。没有套件时没有可失败的东西，部署照常进行。`false` 不检查直接部署。 |

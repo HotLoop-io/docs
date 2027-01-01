@@ -267,13 +267,13 @@ registra `j.smith`, il nome utente della sessione che ha fatto la chiamata, non 
 
 Impostate `HOTLOOP_AUTH_INSECURE=true` (o `auth.insecure: true` nel chart) per funzionare esattamente come ogni versione precedente alla 4.4.0: nessuna sessione richiesta, l'attore registrato per una scrittura viene da `X-EmberNET-User` o da intestazioni di proxy simili, e ricade su `"operator"` se non ce n'è nessuna.
 
-È una scelta reale e difendibile per un'installazione in cui la NetworkPolicy della dashboard EmberNet è il vero perimetro e nient'altro può raggiungere il pod. Non è più l'impostazione predefinita perché è facile credere che quella condizione sia vera e difficile verificarla da dentro il pod: il senso della 4.4.0 è che un errore in una NetworkPolicy, o un'installazione che si scopre non essere dietro la dashboard dopotutto, non deve significare anche che `actor(r)` restituisca qualcosa scelto da un attaccante.
+È una scelta reale e difendibile per un'installazione in cui la NetworkPolicy della dashboard EmberNET è il vero perimetro e nient'altro può raggiungere il pod. Non è più l'impostazione predefinita perché è facile credere che quella condizione sia vera e difficile verificarla da dentro il pod: il senso della 4.4.0 è che un errore in una NetworkPolicy, o un'installazione che si scopre non essere dietro la dashboard dopotutto, non deve significare anche che `actor(r)` restituisca qualcosa scelto da un attaccante.
 
 `config.Validate` rifiuta di avviarsi con l'autenticazione né abilitata né riconosciuta in questo modo, proprio perché "nessuna autenticazione" sia sempre una decisione che qualcuno ha preso scritta nella configurazione stessa dell'installazione, e non un valore predefinito che nessuno ha scelto.
 
-## Accedere dalla dashboard EmberNet
+## Accedere dalla dashboard EmberNET
 
-Un tenant che installa HotLoop dall'App Store EmberNet va da LAUNCH nell'app già connesso come sé stesso, senza che venga distribuita alcuna password. L'host delle app della dashboard mette `X-Embernet-Assertion` su ogni richiesta che porta a questo pod: un token ES256, valido per circa un minuto, firmato con una chiave privata che solo la dashboard possiede. Nomina la persona (`email`), il tenant, l'unica app per cui è stato fatto (`aud`, `<tenant>/<Service name>`) e il ruolo HotLoop a cui il tenant associa il ruolo dashboard di quella persona (`role`: `admin`, `operator` o `viewer`).
+Un tenant che installa HotLoop dall'App Store EmberNET va da LAUNCH nell'app già connesso come sé stesso, senza che venga distribuita alcuna password. L'host delle app della dashboard mette `X-Embernet-Assertion` su ogni richiesta che porta a questo pod: un token ES256, valido per circa un minuto, firmato con una chiave privata che solo la dashboard possiede. Nomina la persona (`email`), il tenant, l'unica app per cui è stato fatto (`aud`, `<tenant>/<Service name>`) e il ruolo HotLoop a cui il tenant associa il ruolo dashboard di quella persona (`role`: `admin`, `operator` o `viewer`).
 
 È disattivato a meno che non sia configurata una chiave pubblica, e in tal caso tutto il resto funziona come prima: account locali, il cookie, il token bearer, il pannello kiosk.
 

@@ -276,7 +276,7 @@ Un emptyDir vive quanto il pod. Un riavvio del container nello stesso pod lo man
 
 Riempire il tetto, cosa che una coda illimitata (`queueMaxBytes: 0`; il predefinito è 64 MiB) farà in un'interruzione abbastanza lunga, fa sfrattare il pod e perdere tutti e tre insieme. È comunque meglio che riempire il disco del nodo sotto tutto il resto. Le note di installazione stampano un avviso quando la persistenza è disattivata. Va bene per una prova. Per un relay le cui letture contano, gli dia il PVC.
 
-### Dall'App Store EmberNet
+### Dall'App Store EmberNET
 
 Lo store elenca il relay come HotLoop Relay, uno per nodo. Un deploy dallo store passa al chart tre cose: il nome visualizzato (il nome della release), un selettore di nodo e le etichette del tenant. Non ha un modulo per chiedere altro, e il relay non può girare senza un broker e un gruppo Sparkplug. Quindi un deploy del relay dallo store si ferma al rendering, con un errore nel log del job helm-install che nomina ciò che manca e stampa il comando esatto per rimediare.
 

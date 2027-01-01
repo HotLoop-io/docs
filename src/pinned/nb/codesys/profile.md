@@ -5,7 +5,7 @@ sidebar:
   label: "Profilen"
 ---
 
-En profil er én JSON-fil i en Secret i installasjonens namespace, under nøkkelen `profile.json`. Den ligger ikke i chartet eller i klargjørerens image, så begge er generiske og offentlige, og ingenting i noen av dem nevner noens variabler. Den som installerer appen, leverer den. På EmberNet skriver Store den som `<release>-profile`.
+En profil er én JSON-fil i en Secret i installasjonens namespace, under nøkkelen `profile.json`. Den ligger ikke i chartet eller i klargjørerens image, så begge er generiske og offentlige, og ingenting i noen av dem nevner noens variabler. Den som installerer appen, leverer den. På EmberNET skriver Store den som `<release>-profile`.
 
 Klargjøreren leser den på nytt ved hver runde, slik at en nyere profil når en installasjon som kjører, uten omstart.
 

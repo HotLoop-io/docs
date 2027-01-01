@@ -13,7 +13,7 @@ Todo lo que figura en Disponible hoy está en Flow hoy. Lo siguiente es lo que h
 - **Pruebas de flujo junto a los flujos.** Un flujo viaja con las pruebas que lo demuestran, y cada despliegue las ejecuta.
 - **Traza de mensajes y repetición.** Haga clic en un mensaje de depuración, vea adónde fue y cómo era en cada salto, y repítalo en un borrador.
 - **Estado duradero.** Cables duraderos que sobreviven a un kill, un almacén de contexto en SQLite sin cgo y cifras medidas en una placa ARM económica real: memoria, tiempo de arranque y rendimiento sostenido.
-- **La planta.** Sesiones de instrumentos por sockets y serie, nodos de análisis, subdiagramas, repetición de una ejecución terminada, un `postgres out` duradero y el envío a estaciones, que lleva un archivo de flujo a cada instalación de Flow que un inquilino ejecuta en EmberNet.
+- **La planta.** Sesiones de instrumentos por sockets y serie, nodos de análisis, subdiagramas, repetición de una ejecución terminada, un `postgres out` duradero y el envío a estaciones, que lleva un archivo de flujo a cada instalación de Flow que un inquilino ejecuta en EmberNET.
 - **Plugins sin npm.** Los plugins firmados solo se cargan cuando están firmados.
 - **Cables tipados y acceso para agentes.** Flujos como herramientas de agentes, con MCP en ambos sentidos.
 - **El editor, reescrito.** Un editor nuevo en Astro y FlowLab para diagramas, bancos de pruebas y registradores de datos.

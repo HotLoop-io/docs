@@ -7,7 +7,7 @@ Chart triển khai hai khối lượng công việc: gateway (một Deployment, 
 
 ## Cài đặt
 
-Qua App Store của bảng điều khiển EmberNet, hoặc trực tiếp:
+Qua App Store của bảng điều khiển EmberNET, hoặc trực tiếp:
 
 ```bash
 helm install hotloop ./charts/hotloop \

@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Un profilo è un file JSON in un Secret nel namespace dell'installazione, sotto la chiave `profile.json`. Non è nel chart né nell'immagine del provisioner, quindi entrambi sono generici e pubblici, e nulla in nessuno dei due nomina le variabili di qualcuno. Lo fornisce chi installa l'app. Su EmberNet lo Store lo scrive come `<release>-profile`.
+Un profilo è un file JSON in un Secret nel namespace dell'installazione, sotto la chiave `profile.json`. Non è nel chart né nell'immagine del provisioner, quindi entrambi sono generici e pubblici, e nulla in nessuno dei due nomina le variabili di qualcuno. Lo fornisce chi installa l'app. Su EmberNET lo Store lo scrive come `<release>-profile`.
 
 Il provisioner lo rilegge a ogni passaggio, quindi un profilo più recente raggiunge un'installazione in esecuzione senza riavvio.
 

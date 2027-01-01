@@ -32,12 +32,12 @@ editUrl: false
 
 تخرج HotLoop IoT وEdge وGateway وRelay من وسم واحد، معًا، لذا تتشارك رقم إصدار واحدًا. أما Flow وCascade وHotLoop for CODESYS وTransmitter فلكل منها رقمه. وحدات Quadlet الخاصة بـ IoT وEdge وGateway تحتاج إلى Podman 5.0 أو أحدث، وقد شُغّلت وحدة Relay على Podman 4.9.3. يأتي Debian Bookworm بالإصدار 4.3 الذي لا يدعم Quadlet إطلاقًا، لذا تحتاج لوحة ARM إلى Debian Trixie أو أحدث.
 
-## التثبيت من EmberNet App Store
+## التثبيت من EmberNET App Store
 
-على EmberNet، التثبيت هو App Store. يشغّل لك مخطط Helm نفسه على العقدة التي تختارها، فلا مخطط تضيفه ولا ملف قيم ولا سطر أوامر. قسنا الزمن على عقدة حقيقية: دقيقة و7 ثوانٍ من فتح App Store إلى ظهور القراءات الحية على اللوحة.
+على EmberNET، التثبيت هو App Store. يشغّل لك مخطط Helm نفسه على العقدة التي تختارها، فلا مخطط تضيفه ولا ملف قيم ولا سطر أوامر. قسنا الزمن على عقدة حقيقية: دقيقة و7 ثوانٍ من فتح App Store إلى ظهور القراءات الحية على اللوحة.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="تثبيت HotLoop Gateway من EmberNet App Store، من البداية إلى البيانات الحية في دقيقة و7 ثوانٍ" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="تثبيت HotLoop Gateway من EmberNET App Store، من البداية إلى البيانات الحية في دقيقة و7 ثوانٍ" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 لا يستطيع متصفحك تشغيل هذا الفيديو. <a href="/embernet-install/install-hotloop-on-embernet.mp4">نزّله</a>.
@@ -73,7 +73,7 @@ editUrl: false
 
    ![لوحة HotLoop بمؤشرات حية لاستخدام المعالج والذاكرة والقرص على العقدة، مع Glass في القائمة](/embernet-install/hotloop-install-08-board-live.webp)
 
-توثيق EmberNet يشرح التثبيت نفسه صفحة بصفحة: [HotLoop Gateway على EmberNet](https://embernet.ai/docs/app-store/hotloop).
+توثيق EmberNET يشرح التثبيت نفسه صفحة بصفحة: [HotLoop Gateway على EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
 ## قبل وضع أحدها في مصنع حقيقي
 

@@ -12,7 +12,7 @@ editUrl: false
 
 - **Chart.** `hotloop-codesys` 0.3.8 е в индекса на `https://hotloop.io/hotloop-codesys/`, публикуван на 2026-12-20, като всички по-ранни версии са все още до него. Обвива HotLoop 4.22.0. Инсталирайте 0.3.8: [бележките към изданията](/bg/releases/codesys-0-3-5/) казват какво е променил всеки chart.
 - **Образът на provisioner.** `ghcr.io/hotloop-io/hotloop-provision` в 0.3.3 се тегли без вход, за amd64 и за arm64, и chart го пуска.
-- **Записът в App Store.** Той е в App Store на EmberCORE и EmberNet го инсталира във вашия tenant.
+- **Записът в App Store.** Той е в App Store на EmberCORE и EmberNET го инсталира във вашия tenant.
 
 ## Срещу какво е работил
 

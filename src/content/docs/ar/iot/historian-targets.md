@@ -192,7 +192,7 @@ CREATE TABLE hotloop_history (
 
 ### من الـ chart
 
-يمكن لأي نشر أن يسمّي InfluxDB الخاص به حتى لا يضطر أحد إلى إضافته في الإعدادات. وهو في الـ chart `historian.influx`: `address` (المضيف:المنفذ) و`database` (الـ bucket) و`org` و`existingSecret` الذي يحمل رمز API. وهو مفعّل افتراضيًا وينتظر عنوانًا، كما ينتظر ناشر الحافة وسيطًا. عند البدء ينشئ HotLoop هدفًا باسم `historian.influx.id`. وهو `influxdb` ما لم تغيّره. وإذا كان الهدف موجودًا يحدّثه HotLoop. وما يسمّيه الـ chart، العنوان والـ bucket والمؤسسة والرمز، يملكه الـ chart. والهدف الذي أطفأه أحدهم في الإعدادات يبقى مطفأً. ويملأ مُبتدئ Unified namespace في متجر تطبيقات EmberNet هذه القيم. ويستخدم InfluxDB الذي يثبّته بجوار HotLoop وGrafana. وهكذا يصل السجل إلى حيث يقرؤه Grafana.
+يمكن لأي نشر أن يسمّي InfluxDB الخاص به حتى لا يضطر أحد إلى إضافته في الإعدادات. وهو في الـ chart `historian.influx`: `address` (المضيف:المنفذ) و`database` (الـ bucket) و`org` و`existingSecret` الذي يحمل رمز API. وهو مفعّل افتراضيًا وينتظر عنوانًا، كما ينتظر ناشر الحافة وسيطًا. عند البدء ينشئ HotLoop هدفًا باسم `historian.influx.id`. وهو `influxdb` ما لم تغيّره. وإذا كان الهدف موجودًا يحدّثه HotLoop. وما يسمّيه الـ chart، العنوان والـ bucket والمؤسسة والرمز، يملكه الـ chart. والهدف الذي أطفأه أحدهم في الإعدادات يبقى مطفأً. ويملأ مُبتدئ Unified namespace في متجر تطبيقات EmberNET هذه القيم. ويستخدم InfluxDB الذي يثبّته بجوار HotLoop وGrafana. وهكذا يصل السجل إلى حيث يقرؤه Grafana.
 
 ## واجهة Kafka API (تدفق الأحداث)
 
@@ -299,7 +299,7 @@ Avro هو مرمّز HotLoop الخاص فوق [hamba/avro](https://github.com/h
 
 ## Amazon S3 والمخازن المتوافقة مع S3
 
-تُكتب القراءات كائناتٍ في Amazon S3، أو في أي شيء يتحدث واجهته. ذلك هو Garage (المخزن الذي تشغّله EmberNet بنفسها) وMinIO وCeph وWasabi وCloudflare R2. كائن لكل دفعة، بصيغة JSON مفصولة بأسطر جديدة، قراءة واحدة في كل سطر. هو JSON نفسه الذي يضعه نوع Kafka على موضوع (انظر أعلاه). فما يقرأ أحدهما يقرأ الآخر. وتقرؤه Athena وFabric وSpark وDuckDB كما هو.
+تُكتب القراءات كائناتٍ في Amazon S3، أو في أي شيء يتحدث واجهته. ذلك هو Garage (المخزن الذي تشغّله EmberNET بنفسها) وMinIO وCeph وWasabi وCloudflare R2. كائن لكل دفعة، بصيغة JSON مفصولة بأسطر جديدة، قراءة واحدة في كل سطر. هو JSON نفسه الذي يضعه نوع Kafka على موضوع (انظر أعلاه). فما يقرأ أحدهما يقرأ الآخر. وتقرؤه Athena وFabric وSpark وDuckDB كما هو.
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",

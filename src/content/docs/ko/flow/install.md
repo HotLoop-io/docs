@@ -119,7 +119,7 @@ kubectl port-forward svc/line3-flows 1880:8080
 `macvlan`이 모드가 존재하는 이유입니다. 클러스터가 라우팅해 주는 것만 보이는 파드에서 PLC 네트워크를 스캔하는 것은 의미가 없기 때문입니다. 여러 인스턴스에 안전하고 그 세그먼트에 바로 위치하며, 인스턴스마다 자기 주소를 가지므로 포트 충돌이 없습니다. [Flow README](https://github.com/HotLoop-io/hotloop-flow#deploying-on-kubernetes)에 모드와 리소스 프리셋이 모두 나와 있습니다.
 
 :::note[차트를 실행해 본 곳]
-차트는 노드 네 개짜리 k3s 클러스터에서 기본 `cluster` 네트워크 모드로 설치해 확인했습니다. 로그인, API를 통해 배포한 플로, 파드를 재시작해도 유지되는 그 플로, 업그레이드, 그리고 Fleet을 통한 EmberNet App Store 배포까지 확인했습니다. `host`와 `macvlan` 모드는 렌더링되고 lint를 통과하며 잘못 구성하면 거부되고, 실제 장비에서 실행했습니다(2026-11-17).
+차트는 노드 네 개짜리 k3s 클러스터에서 기본 `cluster` 네트워크 모드로 설치해 확인했습니다. 로그인, API를 통해 배포한 플로, 파드를 재시작해도 유지되는 그 플로, 업그레이드, 그리고 Fleet을 통한 EmberNET App Store 배포까지 확인했습니다. `host`와 `macvlan` 모드는 렌더링되고 lint를 통과하며 잘못 구성하면 거부되고, 실제 장비에서 실행했습니다(2026-11-17).
 :::
 
 ## 탭당 VLAN 하나
@@ -128,9 +128,9 @@ kubectl port-forward svc/line3-flows 1880:8080
 
 파드가 VLAN 인터페이스를 볼 수 있어야 하므로 호스트 네트워크로 실행하십시오. 차트에서는 `network.mode: host`, Quadlet 유닛에서는 `Network=host`입니다. 소켓을 인터페이스에 바인딩하는 데는 Linux 5.7 이상에서 어떤 기능도 필요하지 않습니다. 더 오래된 커널에서는 `CAP_NET_RAW`가 필요하며, 차트 값 `bindToInterface.netRaw`(기본값 `false`)가 그 기능 하나만 추가합니다. `192.168.1.0/24`를 공유하는 네트워크 네임스페이스 두 개로 이루어진 실험실에서 검증했으며, 생산 현장의 실제 네트워크에서는 아무것도 실행하지 않았습니다.
 
-## EmberNet App Store에서
+## EmberNET App Store에서
 
-이것은 필요하지 않으며, Flow를 실행하는 데 EmberNet 단계는 어디에도 없습니다. 다만 차트에는 EmberNet App Store가 찾는 레이블이 달려 있어서, 이미 EmberCORE를 운영하신다면 Flow가 카탈로그에 있고 타일로 표시됩니다.
+이것은 필요하지 않으며, Flow를 실행하는 데 EmberNET 단계는 어디에도 없습니다. 다만 차트에는 EmberNET App Store가 찾는 레이블이 달려 있어서, 이미 EmberCORE를 운영하신다면 Flow가 카탈로그에 있고 타일로 표시됩니다.
 
 자체 클러스터를 쓰는 테넌트의 경우 EmberCORE가 Fleet을 통해 배포하며, EmberCORE 4.9.37 이상이 필요합니다. 이전 버전은 아무것도 설치하지 않는 Fleet 번들을 만들었습니다. Flow 2.0.3부터 차트는 만드는 모든 것에 EmberCORE의 테넌트 레이블을 붙입니다.
 

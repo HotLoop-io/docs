@@ -21,7 +21,7 @@ k3s पर `charts/hotloop-cascade` Helm चार्ट है:
 helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.5.1
 ```
 
-चार्ट पर वे लेबल लगे होते हैं जिन्हें EmberNet डैशबोर्ड पढ़ता है, Service पर और एडिटर परोसने वाले पॉड पर, इसलिए App Store से डिप्लॉय किया गया Cascade Running Apps में LAUNCH बटन के साथ दिखता है। `gui.appName`, `gui.port` और `gui.displayName` बदलने से जो दिखता है वह बदल जाता है।
+चार्ट पर वे लेबल लगे होते हैं जिन्हें EmberNET डैशबोर्ड पढ़ता है, Service पर और एडिटर परोसने वाले पॉड पर, इसलिए App Store से डिप्लॉय किया गया Cascade Running Apps में LAUNCH बटन के साथ दिखता है। `gui.appName`, `gui.port` और `gui.displayName` बदलने से जो दिखता है वह बदल जाता है।
 
 यह वॉल्यूम के साथ SQLite पर एक पॉड है। PostgreSQL के साथ `--set split=true` (चार्ट जो चलाता है उसके लिए `--set postgresql.enabled=true`, या आपके अपने के लिए `externalDatabase.existingSecret`) इसे API, वेबहुक और वर्कर पॉड में बांट देता है, जिन्हें आप अलग-अलग स्केल करते हैं। सहेजे गए क्रेडेंशियल को सील करने वाली कुंजी पहली इंस्टॉलेशन पर बनती है और रिलीज़ अनइंस्टॉल करने पर भी रखी जाती है, क्योंकि रिलीज़ के साथ चली जाने वाली कुंजी रखे गए डेटाबेस के हर क्रेडेंशियल को भी साथ ले जाती है। इसका बैकअप रखें।
 

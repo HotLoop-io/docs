@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop for CODESYS هو chart من Helm، `hotloop-codesys`، يثبّت HotLoop Edge ومُهيِّئًا على العقدة نفسها التي عليها بيئة تشغيل CODESYS. يُنشر الـ chart على `https://hotloop.io/hotloop-codesys/`، مع 0.3.15 بوصفه الأحدث، وتُسحب صورة المُهيِّئ دون تسجيل دخول. على EmberNet هو تطبيق في App Store. ومن دون EmberNet هو Helm على k3s.
+HotLoop for CODESYS هو chart من Helm، `hotloop-codesys`، يثبّت HotLoop Edge ومُهيِّئًا على العقدة نفسها التي عليها بيئة تشغيل CODESYS. يُنشر الـ chart على `https://hotloop.io/hotloop-codesys/`، مع 0.3.15 بوصفه الأحدث، وتُسحب صورة المُهيِّئ دون تسجيل دخول. على EmberNET هو تطبيق في App Store. ومن دون EmberNET هو Helm على k3s.
 
 ## ما تحتاجه العقدة أولًا
 
@@ -18,7 +18,7 @@ HotLoop for CODESYS هو chart من Helm، `hotloop-codesys`، يثبّت HotLoo
 
 ## من App Store في EmberCORE
 
-الـ chart معلَّم للموظفين، فيعرضه Store لموظفي EmberNet، وهم يثبّتونه على tenant العميل. وليس زرًّا يضغطه الـ tenant بنفسه، فاسأل من يتولى شأن الـ tenant الخاص بك. يكتب Store ملف التعريف في namespace الخاص بالـ tenant باسم `<release>-profile`، ويمرّر إلى الـ chart العقدة المختارة وتسميات الـ tenant، ويمرّر المفتاح العام للوحة التحكم لتسجيل الدخول. وبعد ذلك لا يبقى شيء تفعله.
+الـ chart معلَّم للموظفين، فيعرضه Store لموظفي EmberNET، وهم يثبّتونه على tenant العميل. وليس زرًّا يضغطه الـ tenant بنفسه، فاسأل من يتولى شأن الـ tenant الخاص بك. يكتب Store ملف التعريف في namespace الخاص بالـ tenant باسم `<release>-profile`، ويمرّر إلى الـ chart العقدة المختارة وتسميات الـ tenant، ويمرّر المفتاح العام للوحة التحكم لتسجيل الدخول. وبعد ذلك لا يبقى شيء تفعله.
 
 ## مع Helm
 

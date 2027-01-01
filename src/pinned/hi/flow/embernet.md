@@ -1,23 +1,23 @@
 ---
-title: "EmberNet पर HotLoop Flow"
+title: "EmberNET पर HotLoop Flow"
 description: "docs.embernet.ai के वे पृष्ठ जो HotLoop Flow के बारे में हैं: App Store में उसकी लिस्टिंग और हर वह पृष्ठ जिसमें उसका ज़िक्र है।"
 sidebar:
-  label: "EmberNet दस्तावेज़ों में"
+  label: "EmberNET दस्तावेज़ों में"
 ---
 
-HotLoop Flow प्लांट के लिए एक विज़ुअल फ़्लो इंजन है। EmberNet इसे App Store से पैकेज करके तैनात करता है, और EmberNet दस्तावेज़ उस पक्ष को कवर करते हैं।
+HotLoop Flow प्लांट के लिए एक विज़ुअल फ़्लो इंजन है। EmberNET इसे App Store से पैकेज करके तैनात करता है, और EmberNET दस्तावेज़ उस पक्ष को कवर करते हैं।
 
-EmberNet दस्तावेज़ों में यह कहाँ है:
+EmberNET दस्तावेज़ों में यह कहाँ है:
 
-- [EmberNet पर HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
+- [EmberNET पर HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
 - [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
-- [EmberNet पर Node-RED](https://embernet.ai/docs/app-store/node-red)
-- [EmberNet पर AnvilMQ](https://embernet.ai/docs/app-store/anvilmq)
+- [EmberNET पर Node-RED](https://embernet.ai/docs/app-store/node-red)
+- [EmberNET पर AnvilMQ](https://embernet.ai/docs/app-store/anvilmq)
 - [AnvilMQ मैसेज ब्रोकर](https://embernet.ai/docs/services/anvilmq)
 - [EmberCORE तक पहुँच](https://embernet.ai/docs/dashboard/access)
-- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet पर HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [EmberNET पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNET पर HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 [व्यवसाय में HotLoop का उपयोग](/hi/business/) लाइसेंस और हमसे संपर्क करने का तरीका बताता है।
 

@@ -91,7 +91,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Hãy đặt tên bản phát hành là `hotloop`, bất kể sản phẩm nào. Tên bản phát hành là tên mà ổ lưu trữ của cơ sở dữ liệu, các Secret và Service được đặt theo, và giữ nguyên nó là điều cho phép một địa điểm sau này nâng lên sản phẩm lớn hơn (xem bên dưới).
 
-Trên EmberNet, mỗi sản phẩm là một thẻ riêng trong App Store: "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway" và "HotLoop Relay". Một lần triển khai từ cửa hàng gắn các nhãn tenant của bảng điều khiển vào mọi thứ chart tạo ra, và Running Apps hiển thị chúng là `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` và `HotLoop-Edge-Relay`.
+Trên EmberNET, mỗi sản phẩm là một thẻ riêng trong App Store: "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway" và "HotLoop Relay". Một lần triển khai từ cửa hàng gắn các nhãn tenant của bảng điều khiển vào mọi thứ chart tạo ra, và Running Apps hiển thị chúng là `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` và `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 

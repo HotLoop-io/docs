@@ -28,7 +28,7 @@ helm install hotloop hotloop/hotloop --version {{hotloop}} \
 
 所以要像备份集群里其他机密那样备份这个 Secret，并把它放在备份之外的别处。放在它所保护的备份旁边的密钥，什么也保护不了。
 
-**只是渲染图表而不是安装它？请自带密钥。** 密钥由一个 `lookup` 生成，只有真正的 `helm install` 或 `helm upgrade` 才能执行它。任何运行 `helm template` 再应用结果的做法，每次渲染都会得到新密钥，下一次同步就会把所有封存的密码锁在门外。用 `hotloop gen-secret-key` 生成一个密钥，放进你自己管理的 Secret 的 `secret.key` 项，再在 `secretKey.existingSecret` 中写上这个 Secret 的名称。Helm、Fleet 和 EmberNet App Store 都是真正安装，不需要这样做。
+**只是渲染图表而不是安装它？请自带密钥。** 密钥由一个 `lookup` 生成，只有真正的 `helm install` 或 `helm upgrade` 才能执行它。任何运行 `helm template` 再应用结果的做法，每次渲染都会得到新密钥，下一次同步就会把所有封存的密码锁在门外。用 `hotloop gen-secret-key` 生成一个密钥，放进你自己管理的 Secret 的 `secret.key` 项，再在 `secretKey.existingSecret` 中写上这个 Secret 的名称。Helm、Fleet 和 EmberNET App Store 都是真正安装，不需要这样做。
 
 写在 URL（`mqtt://user:pass@host`）或自由文本里的凭据仍是明文。请把它放进 `password`。哪些内容会被加密，完整列表见[设备凭据](/zh-hans/iot/protocols/#设备凭据)。
 
@@ -48,7 +48,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## 机器健康状况和宿主机挂载
 
-图表的 OPC UA 服务器还会为 EmberNet 仪表板提供这台机器自身的健康状况（CPU、内存、磁盘，以及代理写入文件时的实时抖动），并为仪表板创建一个只能读取标签和值、别无其他权限的登录，其密码在升级之间保存在 Secret `<release>-opcua-dashboard` 中。挂载默认开启：图表把宿主机的根挂载到 `/host`，把它的 `/proc` 挂载到 `/host/proc`，两者都是只读，并且不增加任何权限。强制执行受限 Pod Security 配置的集群会拒绝 hostPath，所以在那里要设置 `opcuaServer.dashboard.boxHealth.enabled: false`，这样既没有设备也没有挂载，或者设置 `opcuaServer.dashboard.boxHealth.hostMount: false`，保留设备，但磁盘和 CPU 显示为无效，并说明需要挂载什么。Quadlet 的 drop-in 是 `deploy/quadlet/opcua-dashboard.conf`。
+图表的 OPC UA 服务器还会为 EmberNET 仪表板提供这台机器自身的健康状况（CPU、内存、磁盘，以及代理写入文件时的实时抖动），并为仪表板创建一个只能读取标签和值、别无其他权限的登录，其密码在升级之间保存在 Secret `<release>-opcua-dashboard` 中。挂载默认开启：图表把宿主机的根挂载到 `/host`，把它的 `/proc` 挂载到 `/host/proc`，两者都是只读，并且不增加任何权限。强制执行受限 Pod Security 配置的集群会拒绝 hostPath，所以在那里要设置 `opcuaServer.dashboard.boxHealth.enabled: false`，这样既没有设备也没有挂载，或者设置 `opcuaServer.dashboard.boxHealth.hostMount: false`，保留设备，但磁盘和 CPU 显示为无效，并说明需要挂载什么。Quadlet 的 drop-in 是 `deploy/quadlet/opcua-dashboard.conf`。
 
 ## 在真实工厂看到它之前要设置什么
 

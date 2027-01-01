@@ -128,7 +128,7 @@ Call the release `hotloop` whichever product it is. The release name is what
 the database's volume, the Secrets and the Service are named after, and keeping
 it is what lets a site move up a product later (below).
 
-On EmberNet, each one is its own card in the App Store: "HotLoop IoT", "HotLoop
+On EmberNET, each one is its own card in the App Store: "HotLoop IoT", "HotLoop
 Edge", "HotLoop Gateway" and "HotLoop Relay". A store deploy folds the
 dashboard's tenant labels into everything the chart renders, and Running Apps
 shows them as `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` and

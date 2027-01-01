@@ -2,22 +2,22 @@
 title: "HotLoop Flow の掲載先"
 description: "HotLoop Flow を扱う docs.embernet.ai のページです。App Store の掲載情報と、これに触れているすべてのページを載せています。"
 sidebar:
-  label: "EmberNet ドキュメントで"
+  label: "EmberNET ドキュメントで"
 ---
 
-HotLoop Flow は現場向けのビジュアルなフローエンジンです。EmberNet が App Store からパッケージ化して展開し、その部分は EmberNet ドキュメントで説明しています。
+HotLoop Flow は現場向けのビジュアルなフローエンジンです。EmberNET が App Store からパッケージ化して展開し、その部分は EmberNET ドキュメントで説明しています。
 
-EmberNet ドキュメントでの掲載場所です。
+EmberNET ドキュメントでの掲載場所です。
 
-- [EmberNet の HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
+- [EmberNET の HotLoop Flow](https://embernet.ai/docs/app-store/hotloop-flow)
 - [App Store 概要](https://embernet.ai/docs/app-store/overview)
-- [EmberNet の Node-RED](https://embernet.ai/docs/app-store/node-red)
-- [EmberNet の AnvilMQ](https://embernet.ai/docs/app-store/anvilmq)
+- [EmberNET の Node-RED](https://embernet.ai/docs/app-store/node-red)
+- [EmberNET の AnvilMQ](https://embernet.ai/docs/app-store/anvilmq)
 - [AnvilMQ メッセージブローカー](https://embernet.ai/docs/services/anvilmq)
 - [EmberCORE へのアクセス](https://embernet.ai/docs/dashboard/access)
-- [EmberNet の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
-- [EmberNet の HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet の HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
+- [EmberNET の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET の HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNET の HotLoop Cascade](https://embernet.ai/docs/app-store/hotloop-cascade)
 
 [企業での HotLoop の利用](/ja/business/)では、ライセンスと連絡方法を説明しています。
 

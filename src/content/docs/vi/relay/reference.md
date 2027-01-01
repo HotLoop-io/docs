@@ -276,7 +276,7 @@ Một emptyDir sống bao lâu thì Pod sống bấy lâu. Container khởi đ�
 
 Làm đầy giới hạn, điều mà một hàng đợi đặt không giới hạn (`queueMaxBytes: 0`; mặc định là 64 MiB) sẽ gây ra trong một sự cố đủ dài, khiến Pod bị trục xuất và mất cả ba cùng lúc. Vậy vẫn tốt hơn là làm đầy đĩa của nút đè lên mọi thứ khác trên đó. Ghi chú cài đặt in một cảnh báo khi lưu trữ bền vững bị tắt. Dùng thử thì không sao. Với một Relay mà các giá trị đọc quan trọng, hãy cấp cho nó PVC.
 
-### Từ EmberNet App Store
+### Từ EmberNET App Store
 
 Cửa hàng liệt kê Relay là HotLoop Relay, mỗi nút một cái. Một lần triển khai từ cửa hàng đưa cho biểu đồ ba thứ: tên hiển thị (tên bản phát hành), một bộ chọn nút và các nhãn của tenant. Nó không có biểu mẫu để hỏi thêm gì khác, và Relay không thể chạy nếu thiếu broker và một nhóm Sparkplug. Vì vậy một lần triển khai Relay từ cửa hàng dừng ở bước kết xuất, với một lỗi trong nhật ký của tác vụ helm-install nêu rõ còn thiếu gì và in ra đúng lệnh để sửa.
 

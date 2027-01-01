@@ -134,7 +134,7 @@ Mọi nút tag đều được lưu lịch sử và mang mức truy cập Histor
 
 Historian lưu một giá trị đọc khi nó vượt khỏi vùng chết, không phải mỗi lần thăm dò, nên một tag yên tĩnh có ít dòng: hãy đọc At time, hoặc một cửa sổ Processed quanh giá trị đọc cuối của tag, khi cần biết nó đã có gì chứ không chỉ khi nào nó đổi. `HistoryServerCapabilities` cho biết có thể đọc lịch sử và một lần gọi trả về tối đa 10.000 giá trị.
 
-## Tình trạng máy, cho bảng điều khiển EmberNet
+## Tình trạng máy, cho bảng điều khiển EmberNET
 
 Task Manager của bảng điều khiển đọc CPU, bộ nhớ, ổ đĩa và độ trễ biến thiên thời gian thực của một máy từ chính máy đó: HotLoop công bố chúng thành một thiết bị và máy chủ phục vụ lịch sử của chúng ([Lịch sử](#lịch-sử)), nên bảng điều khiển không bao giờ đọc cơ sở dữ liệu của chính nó cho việc này. Những gì đã được xây dựng, và cách bật:
 

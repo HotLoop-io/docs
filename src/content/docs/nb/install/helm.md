@@ -7,7 +7,7 @@ Chartet distribuerer to arbeidslaster: gatewayen (en Deployment, som ikke har no
 
 ## Installasjon
 
-Gjennom App Store i EmberNet-dashbordet, eller direkte:
+Gjennom App Store i EmberNET-dashbordet, eller direkte:
 
 ```bash
 helm install hotloop ./charts/hotloop \

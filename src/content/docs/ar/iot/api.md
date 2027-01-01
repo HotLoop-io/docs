@@ -102,7 +102,7 @@ HTTP/1.1 403 Forbidden
 
 ### camelCase، إلا حيث يكون snake_case
 
-معظم الواجهة البرمجية بصيغة camelCase (`deviceId` و`pollIntervalMs` و`createdAt`)، كما كانت منذ الإصدار الأول وكما يتطلب عقد `TagValue` للوحة معلومات EmberNet.
+معظم الواجهة البرمجية بصيغة camelCase (`deviceId` و`pollIntervalMs` و`createdAt`)، كما كانت منذ الإصدار الأول وكما يتطلب عقد `TagValue` للوحة معلومات EmberNET.
 
 نقاط النهاية الخاصة بالكيانات والحالات والخدمات والمعدات والتسميات بصيغة snake_case (`entity_id` و`last_changed` و`parent_id` و`label_id`). تستخدم واجهة الكيانات الشكل الشائع للكيان والحالة والخدمة، فكل ما يتكلمه أصلًا يتكلم هذه أيضًا، وشجرة المعدات هي سجل المناطق في نموذج الكيانات، بشكل مناسب للمستهلكين أنفسهم. وحيث يلتقي الاثنان، يحتفظ كل جانب بصيغته: للجهاز `equipmentId` وللكيان `equipment_id`.
 
@@ -733,11 +733,11 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-التعريف في ملف حزمة (`hotloop-protocol/1`)، مع التوقيع الذي ثُبّت به، لعقدة أخرى أو لمراجعة App Store في EmberNet. `?version=` لنسخة أقدم.
+التعريف في ملف حزمة (`hotloop-protocol/1`)، مع التوقيع الذي ثُبّت به، لعقدة أخرى أو لمراجعة App Store في EmberNET. `?version=` لنسخة أقدم.
 
 ### `GET /api/protocols/catalogue`
 
-مكتبة البروتوكولات في EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. لكل إدخال `id` و`version` و`label` و`description` و`transport` و`port` و`vectors` و`script` و`docs` و`state`. و`state` هي `included` أو `installed` أو `update` أو `available`. وتعني `included` أنه يأتي مع HotLoop هذا. وتعني `update` أن في المتجر إصدارًا أحدث من هذه العقدة. ويبيّن الحقلان `have` و`haveOrigin` ما لدى هذه العقدة. تقرأ العقدة `https://hotloop.io/protocols/index.json` أو العنوان في `HOTLOOP_PROTOCOL_CATALOGUE`. `503` عند تعذّر الوصول.
+مكتبة البروتوكولات في EmberNET App Store: `{"url", "signer", "generated", "entries": [...]}`. لكل إدخال `id` و`version` و`label` و`description` و`transport` و`port` و`vectors` و`script` و`docs` و`state`. و`state` هي `included` أو `installed` أو `update` أو `available`. وتعني `included` أنه يأتي مع HotLoop هذا. وتعني `update` أن في المتجر إصدارًا أحدث من هذه العقدة. ويبيّن الحقلان `have` و`haveOrigin` ما لدى هذه العقدة. تقرأ العقدة `https://hotloop.io/protocols/index.json` أو العنوان في `HOTLOOP_PROTOCOL_CATALOGUE`. `503` عند تعذّر الوصول.
 
 ### `POST /api/protocols/catalogue/install`
 
@@ -1431,7 +1431,7 @@ Readiness. يرسل ping إلى قاعدة البيانات بمهلة 5 ثوا�
 [{"deviceId":"extruder-1","protocol":"opcua","tagName":"Temperature","tagValue":20.645294745260895,"unit":"C","quality":"good","timestamp":"2026-09-27T20:21:58.255722Z"}]
 ```
 
-هذا الشكل هو `TagValue` الخاص بلوحة معلومات EmberNet وهو عقد. `quality` هي `good` أو `uncertain` أو `bad`؛ **القراءة الرديئة تعني أن القيمة غير معروفة، لا أنها صفر**. قراءة السلسلة تحمل `stringVal`، و`tagValue` الخاص بها لا معنى له.
+هذا الشكل هو `TagValue` الخاص بلوحة معلومات EmberNET وهو عقد. `quality` هي `good` أو `uncertain` أو `bad`؛ **القراءة الرديئة تعني أن القيمة غير معروفة، لا أنها صفر**. قراءة السلسلة تحمل `stringVal`، و`tagValue` الخاص بها لا معنى له.
 
 القراءة غير الجيدة تحمل `reason` حين يعرف المشغّل السبب، ليستطيع العرض أن يقول أكثر من «رديئة»:
 
@@ -2906,4 +2906,4 @@ Accept: application/json, text/event-stream
 
 ### `/`
 
-واجهة الويب، مبنية من `web/` داخل الملف التنفيذي: صفحة وسكربتاتها وأنماطها وخطوطها، وservice worker وأيقونات التطبيق القابل للتثبيت، وكل عنوان URL فيها نسبي إلى الصفحة فتعمل عند جذر مضيف، أو تحت مسار، أو خلف وكيل، أو داخل iframe لوحة معلومات EmberNet. يملأ الخادم العنوان وكتلة بيانات واحدة، `<script type="application/json" id="iiot">`، بما لا يعرفه سواه: المصنع والموقع والمنتج والميزات وسياسة الكتابة والمنطقة الزمنية. `GET` و`HEAD` فقط؛ وأي أسلوب آخر `405`. المسار الذي ليس أحد ملفاتها هو `404`، لأن تقديم الصفحة عند خطأ مطبعي سيجعلها تبدو كشاشة تعمل، والملف التنفيذي المبني بدون الواجهة يقول ذلك بنص عادي وكيفية بنائها. بلا جلسة: الصفحة هي نموذج تسجيل الدخول حتى تسجّل الدخول.
+واجهة الويب، مبنية من `web/` داخل الملف التنفيذي: صفحة وسكربتاتها وأنماطها وخطوطها، وservice worker وأيقونات التطبيق القابل للتثبيت، وكل عنوان URL فيها نسبي إلى الصفحة فتعمل عند جذر مضيف، أو تحت مسار، أو خلف وكيل، أو داخل iframe لوحة معلومات EmberNET. يملأ الخادم العنوان وكتلة بيانات واحدة، `<script type="application/json" id="iiot">`، بما لا يعرفه سواه: المصنع والموقع والمنتج والميزات وسياسة الكتابة والمنطقة الزمنية. `GET` و`HEAD` فقط؛ وأي أسلوب آخر `405`. المسار الذي ليس أحد ملفاتها هو `404`، لأن تقديم الصفحة عند خطأ مطبعي سيجعلها تبدو كشاشة تعمل، والملف التنفيذي المبني بدون الواجهة يقول ذلك بنص عادي وكيفية بنائها. بلا جلسة: الصفحة هي نموذج تسجيل الدخول حتى تسجّل الدخول.

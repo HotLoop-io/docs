@@ -21,7 +21,7 @@ Su k3s, `charts/hotloop-cascade` è il chart Helm:
 helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.5.1
 ```
 
-Il chart porta le etichette lette dalla dashboard EmberNet, sul Service e sui pod che servono l'editor, così un Cascade installato dall'App Store compare in Running Apps con un pulsante LAUNCH. `gui.appName`, `gui.port` e `gui.displayName` cambiano ciò che viene mostrato.
+Il chart porta le etichette lette dalla dashboard EmberNET, sul Service e sui pod che servono l'editor, così un Cascade installato dall'App Store compare in Running Apps con un pulsante LAUNCH. `gui.appName`, `gui.port` e `gui.displayName` cambiano ciò che viene mostrato.
 
 È un solo pod su SQLite con un volume. `--set split=true` con PostgreSQL (`--set postgresql.enabled=true` per uno gestito dal chart, oppure `externalDatabase.existingSecret` per il proprio) lo divide in pod API, webhook e worker che si scalano separatamente. La chiave che protegge le credenziali memorizzate viene creata alla prima installazione e conservata quando la release viene disinstallata, perché una chiave che se ne va con la release si porta via ogni credenziale di un database conservato. Va salvata in un backup.
 

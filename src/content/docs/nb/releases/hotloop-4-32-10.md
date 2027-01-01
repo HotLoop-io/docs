@@ -5,7 +5,7 @@ sidebar:
   label: "4.32.10"
 ---
 
-En alarm på en tenant-klynge når en telefon. Når EmberNet har laget utgivelsens Flux-identitet, kjører HotLoop EmberNets egen Flux-tunnel ved siden av appen, og kanalen for tekstmeldinger ringer telefonsystemet ditt gjennom den, med adressen utfylt. Ingenting å koble for hånd.
+En alarm på en tenant-klynge når en telefon. Når EmberNET har laget utgivelsens Flux-identitet, kjører HotLoop EmberNets egen Flux-tunnel ved siden av appen, og kanalen for tekstmeldinger ringer telefonsystemet ditt gjennom den, med adressen utfylt. Ingenting å koble for hånd.
 
 En installasjon uten Flux-identitet starter og kjører akkurat som før, uten tunnel og uten tekstmeldinger. Tunnelen dukker bare opp når identiteten finnes.
 

@@ -9,7 +9,7 @@ editUrl: false
 
 ## Có gì thay đổi
 
-- Máy chủ OPC UA đã bật. Một SCADA, một HMI hay một historian đọc tag của HotLoop, và dashboard EmberNet đọc tình trạng của hộp. Cần đăng nhập, không có phiên ẩn danh.
+- Máy chủ OPC UA đã bật. Một SCADA, một HMI hay một historian đọc tag của HotLoop, và dashboard EmberNET đọc tình trạng của hộp. Cần đăng nhập, không có phiên ẩn danh.
 
 - Store and forward đã bật. Cho nó một host Sparkplug và mọi lần đọc được giữ trên đĩa trong lúc host vắng mặt. Chúng được gửi theo thứ tự khi host trở lại.
 

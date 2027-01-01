@@ -5,6 +5,6 @@ sidebar:
   label: "4.32.17"
 ---
 
-Der Flux-Tunnel neben HotLoop startet bei jeder Installation, sodass SMS-Alarme Ihre Telefonanlage durch ihn erreichen. Er läuft mit denselben Rechten und Einstellungen wie der Tunnel von EmberNet selbst.
+Der Flux-Tunnel neben HotLoop startet bei jeder Installation, sodass SMS-Alarme Ihre Telefonanlage durch ihn erreichen. Er läuft mit denselben Rechten und Einstellungen wie der Tunnel von EmberNET selbst.
 
 Führen Sie ein einfaches `helm upgrade` aus, und jede Einstellung und jeder Messwert bleibt erhalten.

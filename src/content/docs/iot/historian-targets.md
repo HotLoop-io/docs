@@ -308,7 +308,7 @@ there is no driver to pin and nothing to choose.
 A deployment can name its InfluxDB so nobody adds it in Settings. In the chart that is `historian.influx`: `address`
 (host:port), `database` (the bucket), `org`, and `existingSecret` holding the API token. It is on by default and waits for
 an address, the way the edge publisher waits for a broker. On start HotLoop makes a target named by `historian.influx.id`. That is `influxdb` unless you change it. If the target is already there, HotLoop updates it. What the chart names, the address, bucket,
-organization and token, the chart owns. A target somebody switched off in Settings stays off. The EmberNet App Store's Unified namespace starter fills these in. It uses the InfluxDB it installs beside HotLoop and Grafana. So history lands where Grafana reads it.
+organization and token, the chart owns. A target somebody switched off in Settings stays off. The EmberNET App Store's Unified namespace starter fills these in. It uses the InfluxDB it installs beside HotLoop and Grafana. So history lands where Grafana reads it.
 
 ## Kafka API (event stream)
 
@@ -479,7 +479,7 @@ What they fix for you is the login.
 
 ## Amazon S3 and S3-compatible stores
 
-Readings written as objects to Amazon S3, or to anything that speaks its API. That is Garage (the store EmberNet runs itself), MinIO, Ceph, Wasabi and Cloudflare R2. One object for each batch, newline-delimited JSON, one reading to a line. It is the same JSON the Kafka kind puts on a topic (see above). So what reads one reads the other. Athena, Fabric, Spark and DuckDB all read it as it lies.
+Readings written as objects to Amazon S3, or to anything that speaks its API. That is Garage (the store EmberNET runs itself), MinIO, Ceph, Wasabi and Cloudflare R2. One object for each batch, newline-delimited JSON, one reading to a line. It is the same JSON the Kafka kind puts on a topic (see above). So what reads one reads the other. Athena, Fabric, Spark and DuckDB all read it as it lies.
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",

@@ -7,7 +7,7 @@ description: "k3s나 모든 Kubernetes에 HotLoop 차트를 배포하세요. 설
 
 ## 설치
 
-EmberNet 대시보드의 App Store를 통하거나 직접 설치합니다.
+EmberNET 대시보드의 App Store를 통하거나 직접 설치합니다.
 
 ```bash
 helm install hotloop ./charts/hotloop \

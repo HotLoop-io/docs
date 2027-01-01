@@ -13,7 +13,7 @@ Tout ce qui figure sous Disponible aujourd'hui est dans Flow aujourd'hui. Ensuit
 - **Des tests de flux à côté des flux.** Un flux voyage avec les tests qui le prouvent, et chaque déploiement les exécute.
 - **Trace des messages et rejeu.** Cliquez sur un message de débogage, voyez où il est allé et à quoi il ressemblait à chaque saut, puis rejouez-le dans un brouillon.
 - **État durable.** Des fils durables qui survivent à un kill, un magasin de contexte en SQLite sans cgo et des chiffres mesurés sur une vraie carte ARM économique : mémoire, temps de démarrage et débit soutenu.
-- **L'atelier.** Des sessions d'instruments sur sockets bruts et série, des nœuds d'analyse, des sous-diagrammes, le rejeu d'une exécution terminée, un `postgres out` durable et la diffusion vers les stations, qui envoie un fichier de flux à chaque installation de Flow qu'un locataire exploite dans EmberNet.
+- **L'atelier.** Des sessions d'instruments sur sockets bruts et série, des nœuds d'analyse, des sous-diagrammes, le rejeu d'une exécution terminée, un `postgres out` durable et la diffusion vers les stations, qui envoie un fichier de flux à chaque installation de Flow qu'un locataire exploite dans EmberNET.
 - **Des plugins sans npm.** Les plugins signés ne se chargent que s'ils sont signés.
 - **Fils typés et accès pour les agents.** Des flux comme outils d'agent, avec MCP dans les deux sens.
 - **L'éditeur, réécrit.** Un nouvel éditeur en Astro et FlowLab pour les diagrammes, les bancs d'essai et les enregistreurs de données.

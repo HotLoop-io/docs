@@ -30,7 +30,7 @@ helm install hotloop hotloop/hotloop --version 4.33.1 \
 
 لذا انسخ Secret احتياطيًا كما تنسخ بقية أسرار العنقود، واحفظه في مكان غير بجانب نسخك الاحتياطية. مفتاح بجانب النسخ التي يحميها لا يحمي شيئًا.
 
-**هل تعرض المخطط بدل أن تثبّته؟ أحضر مفتاحك الخاص.** يُولَّد المفتاح بواسطة `lookup` لا يستطيع تنفيذه إلا `helm install` أو `helm upgrade` حقيقي. كل ما يشغّل `helm template` ويطبّق الناتج يحصل على مفتاح جديد في كل عرض، وتقفل المزامنة التالية كل كلمة مرور مختومة. أنشئ مفتاحًا بالأمر `hotloop gen-secret-key`، وضعه في Secret تديره أنت تحت المفتاح `secret.key`، وسمِّ ذلك Secret في `secretKey.existingSecret`. Helm وFleet وApp Store في EmberNet كلها تثبّت فعليًا ولا تحتاج إلى هذا.
+**هل تعرض المخطط بدل أن تثبّته؟ أحضر مفتاحك الخاص.** يُولَّد المفتاح بواسطة `lookup` لا يستطيع تنفيذه إلا `helm install` أو `helm upgrade` حقيقي. كل ما يشغّل `helm template` ويطبّق الناتج يحصل على مفتاح جديد في كل عرض، وتقفل المزامنة التالية كل كلمة مرور مختومة. أنشئ مفتاحًا بالأمر `hotloop gen-secret-key`، وضعه في Secret تديره أنت تحت المفتاح `secret.key`، وسمِّ ذلك Secret في `secretKey.existingSecret`. Helm وFleet وApp Store في EmberNET كلها تثبّت فعليًا ولا تحتاج إلى هذا.
 
 بيانات الاعتماد المكتوبة داخل عنوان URL (`mqtt://user:pass@host`) أو في نص حر تبقى واضحة. ضعها في `password`. [بيانات اعتماد الأجهزة](/ar/iot/protocols/#بيانات-اعتماد-الجهاز) فيها القائمة الكاملة لما يُشفَّر.
 
@@ -50,7 +50,7 @@ kubectl -n hotloop port-forward svc/hotloop 8080:8080
 
 ## سلامة الصندوق وتركيب المضيف
 
-يقدّم خادم OPC UA في المخطط أيضًا سلامة هذا الصندوق نفسه (المعالج والذاكرة والقرص واهتزاز الزمن الحقيقي عندما يكتب وكيل الملف) للوحة EmberNet، وينشئ لها تسجيل دخول يقرأ الوسوم والقيم ولا شيء غير ذلك، وتُحفظ كلمة مروره في Secret `<release>-opcua-dashboard` عبر الترقيات. التركيبات مفعّلة افتراضيًا: يركّب المخطط جذر المضيف على `/host` و`/proc` الخاص به على `/host/proc`، كلاهما للقراءة فقط، ولا يضيف أي امتياز. العنقود الذي يفرض ملف Pod Security المقيَّد يرفض hostPath، فهناك تضبط `opcuaServer.dashboard.boxHealth.enabled: false` فلا جهاز ولا تركيبات، أو `opcuaServer.dashboard.boxHealth.hostMount: false` لإبقاء الجهاز مع ظهور القرص والمعالج غير صالحين وبيان ما يجب تركيبه. ملف Quadlet الإضافي هو `deploy/quadlet/opcua-dashboard.conf`.
+يقدّم خادم OPC UA في المخطط أيضًا سلامة هذا الصندوق نفسه (المعالج والذاكرة والقرص واهتزاز الزمن الحقيقي عندما يكتب وكيل الملف) للوحة EmberNET، وينشئ لها تسجيل دخول يقرأ الوسوم والقيم ولا شيء غير ذلك، وتُحفظ كلمة مروره في Secret `<release>-opcua-dashboard` عبر الترقيات. التركيبات مفعّلة افتراضيًا: يركّب المخطط جذر المضيف على `/host` و`/proc` الخاص به على `/host/proc`، كلاهما للقراءة فقط، ولا يضيف أي امتياز. العنقود الذي يفرض ملف Pod Security المقيَّد يرفض hostPath، فهناك تضبط `opcuaServer.dashboard.boxHealth.enabled: false` فلا جهاز ولا تركيبات، أو `opcuaServer.dashboard.boxHealth.hostMount: false` لإبقاء الجهاز مع ظهور القرص والمعالج غير صالحين وبيان ما يجب تركيبه. ملف Quadlet الإضافي هو `deploy/quadlet/opcua-dashboard.conf`.
 
 ## ما تضبطه قبل أن يراه مصنع حقيقي
 

@@ -53,4 +53,4 @@ Jeder Zonenwechsel einer Person ist ein Zustandswechsel. Er steht im Logbuch (�
 
 Personen, Zonen und die letzten Positionen liegen in den Einstellungen der Datenbank. So sehen das Gateway und ein Agentenprozess daneben denselben Haushalt. Das Gateway nimmt die Meldungen entgegen; jeder Prozess liest alle drei Sekunden neu.
 
-Der Fernzugriff läuft nur über das EmberNet-Mesh. Ein Telefon außer Haus erreicht HotLoop mit seiner eigenen Mesh-Identität. Am Haus ist kein Port offen.
+Der Fernzugriff läuft nur über das EmberNET-Mesh. Ein Telefon außer Haus erreicht HotLoop mit seiner eigenen Mesh-Identität. Am Haus ist kein Port offen.

@@ -13,7 +13,7 @@ Mọi thứ trong mục Có sẵn hôm nay đã có trong Flow từ hôm nay. Ti
 - **Kiểm thử luồng ngay cạnh luồng.** Một luồng đi kèm các bài kiểm thử chứng minh nó, và mỗi lần triển khai đều chạy chúng.
 - **Truy vết thông điệp và phát lại.** Nhấp vào một thông điệp gỡ lỗi, xem nó đã đi đâu và trông ra sao ở mỗi chặng, rồi phát lại vào một bản nháp.
 - **Trạng thái bền.** Dây bền sống sót sau kill, kho ngữ cảnh bằng SQLite không cgo và số liệu đo trên bo mạch ARM giá rẻ thật: bộ nhớ, thời gian khởi động và thông lượng bền vững.
-- **Sàn nhà máy.** Phiên làm việc với thiết bị đo qua socket thô và cổng nối tiếp, nút phân tích, sơ đồ con, phát lại một lần chạy đã xong, `postgres out` bền và đẩy tới trạm, gửi một tệp luồng đến mọi bản cài Flow mà một tenant chạy trong EmberNet.
+- **Sàn nhà máy.** Phiên làm việc với thiết bị đo qua socket thô và cổng nối tiếp, nút phân tích, sơ đồ con, phát lại một lần chạy đã xong, `postgres out` bền và đẩy tới trạm, gửi một tệp luồng đến mọi bản cài Flow mà một tenant chạy trong EmberNET.
 - **Plugin không cần npm.** Plugin đã ký chỉ được nạp khi đã ký.
 - **Dây định kiểu và truy cập cho tác tử.** Luồng làm công cụ cho tác tử, với MCP hai chiều.
 - **Trình soạn thảo được viết lại.** Một trình soạn thảo mới bằng Astro và FlowLab cho sơ đồ, bàn thử nghiệm và bộ ghi dữ liệu.

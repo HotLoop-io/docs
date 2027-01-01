@@ -1,19 +1,19 @@
 ---
-title: "HotLoop IoT в EmberNet"
+title: "HotLoop IoT в EmberNET"
 description: "Страниците на docs.embernet.ai за HotLoop IoT: описанието му в App Store и всяка страница, която го споменава."
 sidebar:
-  label: "В документацията на EmberNet"
+  label: "В документацията на EmberNET"
 ---
 
-HotLoop IoT е основата за автоматизация, достатъчно малка за всяка евтина платка до машина. EmberNet го пакетира и внедрява от App Store, а документацията на EmberNet покрива тази страна.
+HotLoop IoT е основата за автоматизация, достатъчно малка за всяка евтина платка до машина. EmberNET го пакетира и внедрява от App Store, а документацията на EmberNET покрива тази страна.
 
-Къде се намира в документацията на EmberNet:
+Къде се намира в документацията на EmberNET:
 
-- [HotLoop IoT в EmberNet](https://embernet.ai/docs/app-store/hotloop-iot)
+- [HotLoop IoT в EmberNET](https://embernet.ai/docs/app-store/hotloop-iot)
 - [Общ преглед на App Store](https://embernet.ai/docs/app-store/overview)
-- [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop)
-- [HotLoop Edge в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge)
-- [HotLoop Relay в EmberNet](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [HotLoop Gateway в EmberNET](https://embernet.ai/docs/app-store/hotloop)
+- [HotLoop Edge в EmberNET](https://embernet.ai/docs/app-store/hotloop-edge)
+- [HotLoop Relay в EmberNET](https://embernet.ai/docs/app-store/hotloop-edge-relay)
 
 [HotLoop в бизнеса](/bg/business/) обяснява лиценза и как да се свържете с нас.
 

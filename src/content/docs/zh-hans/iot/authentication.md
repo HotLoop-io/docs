@@ -267,13 +267,13 @@ curl -X POST -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/jso
 
 设置 `HOTLOOP_AUTH_INSECURE=true`（或图表的 `auth.insecure: true`），就能和 4.4.0 之前的每个版本一样运行：不需要会话，写入所记录的操作者来自 `X-EmberNET-User` 或类似的代理请求头，没有设置时回退为 `"operator"`。
 
-对于 EmberNet 仪表板自己的 NetworkPolicy 才是真正的边界、没有其他东西能访问该 Pod 的部署，这是一个真实且站得住脚的选择。它不再是默认值，是因为这个条件很容易让人相信成立，却很难从 Pod 内部验证，4.4.0 的全部意义在于：NetworkPolicy 的一次失误，或者一个最终发现并不在仪表板之后的部署，不应该同时意味着 `actor(r)` 返回攻击者选的内容。
+对于 EmberNET 仪表板自己的 NetworkPolicy 才是真正的边界、没有其他东西能访问该 Pod 的部署，这是一个真实且站得住脚的选择。它不再是默认值，是因为这个条件很容易让人相信成立，却很难从 Pod 内部验证，4.4.0 的全部意义在于：NetworkPolicy 的一次失误，或者一个最终发现并不在仪表板之后的部署，不应该同时意味着 `actor(r)` 返回攻击者选的内容。
 
 当认证既没有启用、也没有以这种方式确认时，`config.Validate` 拒绝启动，正是为了让“不认证”始终是某人做出的决定，写在部署自己的配置中，而不是一个没人选过的默认值。
 
-## 从 EmberNet 仪表板登录
+## 从 EmberNET 仪表板登录
 
-从 EmberNet App Store 安装 HotLoop 的租户，从 LAUNCH 进入应用时已经以自己的身份登录，无需分发任何密码。仪表板的应用主机会在它转发给此 Pod 的每个请求上加上 `X-Embernet-Assertion`：一个 ES256 令牌，有效期约一分钟，用只有仪表板持有的私钥签名。它写明了这个人（`email`）、租户、它为之生成的那一个应用（`aud`，`<tenant>/<Service name>`），以及租户把这个人的仪表板角色映射到的 HotLoop 角色（`role`：`admin`、`operator` 或 `viewer`）。
+从 EmberNET App Store 安装 HotLoop 的租户，从 LAUNCH 进入应用时已经以自己的身份登录，无需分发任何密码。仪表板的应用主机会在它转发给此 Pod 的每个请求上加上 `X-Embernet-Assertion`：一个 ES256 令牌，有效期约一分钟，用只有仪表板持有的私钥签名。它写明了这个人（`email`）、租户、它为之生成的那一个应用（`aud`，`<tenant>/<Service name>`），以及租户把这个人的仪表板角色映射到的 HotLoop 角色（`role`：`admin`、`operator` 或 `viewer`）。
 
 除非配置了公钥，否则它是关闭的，配置之后其他一切仍和以前一样工作：本地账号、Cookie、Bearer 令牌、自助终端面板。
 

@@ -134,7 +134,7 @@ Hver tag-node er historisert og har tilgangsnivået HistoryRead. Serveren besvar
 
 Historian lagrer en måling når den går ut av dødbåndet, ikke ved hver avspørring, så en rolig tag har få rader: les At time, eller et Processed-vindu rundt siste måling på en tag, når du trenger det den hadde og ikke bare når den endret seg. `HistoryServerCapabilities` sier at historikk kan leses og at ett kall returnerer høyst 10 000 verdier.
 
-## Maskinhelse, for EmberNet-dashbordet
+## Maskinhelse, for EmberNET-dashbordet
 
 Oppgavebehandleren i dashbordet leser CPU, minne, disk og sanntidsjitter fra selve maskinen: HotLoop publiserer dem som en enhet og serveren leverer historikken deres ([Historikk](#historikk)), så dashbordet leser aldri sin egen database for dem. Hva som er bygget, og hvordan det slås på:
 

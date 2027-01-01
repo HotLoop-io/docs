@@ -7,7 +7,7 @@ sidebar:
 
 ## Hva dette er
 
-1.9.6 åpner Cascade inni EmberNet-dashbordet med innloggingen du allerede har. Dashbordet går god for deg ved hver forespørsel, så ingen skriver et passord to ganger.
+1.9.6 åpner Cascade inni EmberNET-dashbordet med innloggingen du allerede har. Dashbordet går god for deg ved hver forespørsel, så ingen skriver et passord to ganger.
 
 ## Hva som er endret
 

@@ -260,7 +260,7 @@ tag's last reading, when you need what it held and not only when it changed.
 `HistoryServerCapabilities` says history can be read and that a call returns at
 most 10,000 values.
 
-## Box health, for the EmberNet dashboard
+## Box health, for the EmberNET dashboard
 
 The dashboard's Task Manager reads a box's CPU, memory, disk and real-time jitter
 from the box itself: HotLoop publishes them as a device and the server serves

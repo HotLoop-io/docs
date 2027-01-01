@@ -19,7 +19,7 @@ podman pull ghcr.io/hotloop-io/hotloop-cascade:1.5.1
 helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.5.1
 ```
 
-Чартът носи етикетите, които таблото на EmberNet чете, върху Service и върху подовете, които обслужват редактора, така че Cascade, внедрен от App Store, се показва в Running Apps с бутон LAUNCH. `gui.appName`, `gui.port` и `gui.displayName` променят какво се показва.
+Чартът носи етикетите, които таблото на EmberNET чете, върху Service и върху подовете, които обслужват редактора, така че Cascade, внедрен от App Store, се показва в Running Apps с бутон LAUNCH. `gui.appName`, `gui.port` и `gui.displayName` променят какво се показва.
 
 Това е един под върху SQLite с том. `--set split=true` с PostgreSQL (`--set postgresql.enabled=true` за такъв, който чартът пуска, или `externalDatabase.existingSecret` за вашия) го разделя на API, webhook и worker подове, които мащабирате поотделно. Ключът, който запечатва съхранените данни за вход, се създава при първата инсталация и се запазва при деинсталиране на release-а, защото ключ, който си отива с release-а, отнася със себе си всички данни за вход в запазена база данни. Направете резервно копие.
 

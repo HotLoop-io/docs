@@ -30,12 +30,12 @@ sidebar:
 
 HotLoop IoT, Edge, Gateway и Relay излизат от един етикет, наведнъж, затова споделят един номер на версията. Flow, Cascade, HotLoop for CODESYS и Transmitter имат собствени. Quadlet единиците за IoT, Edge и Gateway изискват Podman 5.0 или по-нов, а тази на релето е пускана на Podman 4.9.3. Debian Bookworm е с 4.3, който изобщо няма Quadlet, така че платка изисква Debian Trixie или по-нов.
 
-## Инсталиране от EmberNet App Store
+## Инсталиране от EmberNET App Store
 
-В EmberNet инсталирането е App Store. Той изпълнява вместо вас същата Helm диаграма на избрания от вас възел, така че няма диаграма за добавяне, файл със стойности или команден ред. Засякохме времето на истински възел: 1 минута и 7 секунди от отварянето на App Store до показанията на живо върху таблото.
+В EmberNET инсталирането е App Store. Той изпълнява вместо вас същата Helm диаграма на избрания от вас възел, така че няма диаграма за добавяне, файл със стойности или команден ред. Засякохме времето на истински възел: 1 минута и 7 секунди от отварянето на App Store до показанията на живо върху таблото.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Инсталиране на HotLoop Gateway от EmberNet App Store, от началото до данните на живо за 1 минута и 7 секунди" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Инсталиране на HotLoop Gateway от EmberNET App Store, от началото до данните на живо за 1 минута и 7 секунди" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Браузърът ви не може да възпроизведе това видео. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Изтеглете го</a>.
@@ -71,7 +71,7 @@ HotLoop IoT, Edge, Gateway и Relay излизат от един етикет, �
 
    ![Таблото на HotLoop с индикатори на живо за процесора, паметта и диска на възела, с Glass в менюто](/embernet-install/hotloop-install-08-board-live.webp)
 
-Документацията на EmberNet показва същото инсталиране страница по страница: [HotLoop Gateway в EmberNet](https://embernet.ai/docs/app-store/hotloop).
+Документацията на EmberNET показва същото инсталиране страница по страница: [HotLoop Gateway в EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
 ## Преди да го сложите в истински завод
 

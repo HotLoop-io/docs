@@ -91,7 +91,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 रिलीज़ का नाम `hotloop` ही रखें, चाहे कोई भी उत्पाद हो। डेटाबेस का वॉल्यूम, Secrets और Service इसी रिलीज़ नाम पर नामित होते हैं, और इसे रखने से ही साइट बाद में ऊपर के उत्पाद पर जा सकती है (नीचे देखें)।
 
-EmberNet पर हर एक App Store में अपना अलग कार्ड है: "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway" और "HotLoop Relay"। स्टोर से डिप्लॉय करने पर डैशबोर्ड के टेनेंट लेबल चार्ट के बनाए हर संसाधन में जुड़ जाते हैं, और Running Apps उन्हें `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` और `HotLoop-Edge-Relay` के रूप में दिखाता है।
+EmberNET पर हर एक App Store में अपना अलग कार्ड है: "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway" और "HotLoop Relay"। स्टोर से डिप्लॉय करने पर डैशबोर्ड के टेनेंट लेबल चार्ट के बनाए हर संसाधन में जुड़ जाते हैं, और Running Apps उन्हें `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` और `HotLoop-Edge-Relay` के रूप में दिखाता है।
 
 ### Podman Quadlet
 

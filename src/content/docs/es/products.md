@@ -91,7 +91,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 Llame `hotloop` a la versión desplegada, sea cual sea el producto. El nombre de la versión es el que llevan el volumen de la base de datos, los Secrets y el Service, y conservarlo es lo que permite que un sitio pase después a un producto mayor (más abajo).
 
-En EmberNet, cada uno es su propia tarjeta en el App Store: "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway" y "HotLoop Relay". Un despliegue desde la tienda incorpora las etiquetas de inquilino del panel en todo lo que genera el chart, y Running Apps los muestra como `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` y `HotLoop-Edge-Relay`.
+En EmberNET, cada uno es su propia tarjeta en el App Store: "HotLoop IoT", "HotLoop Edge", "HotLoop Gateway" y "HotLoop Relay". Un despliegue desde la tienda incorpora las etiquetas de inquilino del panel en todo lo que genera el chart, y Running Apps los muestra como `HotLoop-IoT`, `HotLoop-Edge`, `HotLoop-Gateway` y `HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 

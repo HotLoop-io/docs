@@ -7,7 +7,7 @@ description: "k3s या किसी भी Kubernetes पर कोई भी 
 
 ## इंस्टॉल
 
-EmberNet डैशबोर्ड के App Store से, या सीधे:
+EmberNET डैशबोर्ड के App Store से, या सीधे:
 
 ```bash
 helm install hotloop ./charts/hotloop \

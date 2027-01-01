@@ -30,12 +30,12 @@ HotLoop 製品を本番で動かす方法は 2 つです。k3s など任意の K
 
 HotLoop IoT、Edge、Gateway、Relay は 1 つのタグから同時に出るため、同じバージョン番号を共有します。Flow、Cascade、HotLoop for CODESYS、Transmitter はそれぞれ独自のバージョンです。IoT、Edge、Gateway の Quadlet ユニットには Podman 5.0 以降が必要で、Relay のユニットは Podman 4.9.3 で動作確認しました。Debian Bookworm には Quadlet が全くない 4.3 が入っているので、ボードには Debian Trixie 以降が必要です。
 
-## EmberNet App Store からインストールする
+## EmberNET App Store からインストールする
 
-EmberNet では、インストールは App Store です。選んだノードに、同じ Helm チャートを代わりに入れるので、チャートの追加も、値ファイルも、コマンドラインも要りません。実機のノードで計ったところ、App Store を開いてからボードにライブの値が出るまで1分7秒でした。
+EmberNET では、インストールは App Store です。選んだノードに、同じ Helm チャートを代わりに入れるので、チャートの追加も、値ファイルも、コマンドラインも要りません。実機のノードで計ったところ、App Store を開いてからボードにライブの値が出るまで1分7秒でした。
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNet App Store から HotLoop Gateway をインストールする様子。開始からライブデータまで1分7秒" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="EmberNET App Store から HotLoop Gateway をインストールする様子。開始からライブデータまで1分7秒" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 お使いのブラウザではこの動画を再生できません。 <a href="/embernet-install/install-hotloop-on-embernet.mp4">ダウンロード</a>.
@@ -71,7 +71,7 @@ EmberNet では、インストールは App Store です。選んだノードに
 
    ![ノードの CPU、メモリ、ディスク使用率のライブゲージが並ぶ HotLoop のボード、メニューに Glass がある](/embernet-install/hotloop-install-08-board-live.webp)
 
-EmberNet のドキュメントでも、同じインストールをページごとに順に説明しています。[EmberNet 上の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+EmberNET のドキュメントでも、同じインストールをページごとに順に説明しています。[EmberNET 上の HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
 
 ## 実際の工場に入れる前に
 

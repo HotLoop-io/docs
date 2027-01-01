@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-A profile is one JSON file in a Secret in the install's namespace, under the key `profile.json`. It is not in the chart or in the provisioner image, so both are generic and public, and nothing in either names anyone's variables. Whoever installs the app gives it. On EmberNet the Store writes it as `<release>-profile`.
+A profile is one JSON file in a Secret in the install's namespace, under the key `profile.json`. It is not in the chart or in the provisioner image, so both are generic and public, and nothing in either names anyone's variables. Whoever installs the app gives it. On EmberNET the Store writes it as `<release>-profile`.
 
 The provisioner reads it again at every pass, so a newer profile reaches a running install without a restart.
 

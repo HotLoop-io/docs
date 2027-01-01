@@ -117,7 +117,7 @@ Das Chart hat drei Netzwerkmodi:
 `macvlan` ist der Grund, warum es die Modi gibt, denn einen SPS-Netzwerkbereich zu scannen ist sinnlos von einem Pod aus, der nur sieht, was der Cluster ihm routet. Er ist mehrinstanzensicher und sitzt direkt in diesem Segment, ohne Portkollisionen, weil jede Instanz ihre eigene Adresse trägt. Das [Flow-README](https://github.com/HotLoop-io/hotloop-flow#deploying-on-kubernetes) behandelt die Modi und die Ressourcen-Presets vollständig.
 
 :::note[Wo das Chart gelaufen ist]
-Das Chart wurde auf einem Vier-Knoten-k3s-Cluster im Standard-Netzwerkmodus `cluster` installiert und erprobt: Anmeldung, ein über die API bereitgestellter Flow, dieser Flow übersteht einen Pod-Neustart, Upgrades und ein Deployment aus dem EmberNet App Store über Fleet. Die Modi `host` und `macvlan` rendern, bestehen Lint und werden bei Fehlkonfiguration abgelehnt, und sie sind auf echter Hardware gelaufen (2026-11-17).
+Das Chart wurde auf einem Vier-Knoten-k3s-Cluster im Standard-Netzwerkmodus `cluster` installiert und erprobt: Anmeldung, ein über die API bereitgestellter Flow, dieser Flow übersteht einen Pod-Neustart, Upgrades und ein Deployment aus dem EmberNET App Store über Fleet. Die Modi `host` und `macvlan` rendern, bestehen Lint und werden bei Fehlkonfiguration abgelehnt, und sie sind auf echter Hardware gelaufen (2026-11-17).
 :::
 
 ## Ein VLAN pro Tab
@@ -126,9 +126,9 @@ Das Chart wurde auf einem Vier-Knoten-k3s-Cluster im Standard-Netzwerkmodus `clu
 
 Der Pod muss die VLAN-Schnittstelle sehen, also starten Sie ihn mit dem Netzwerk des Hosts: `network.mode: host` im Chart oder `Network=host` in einer Quadlet-Unit. Einen Socket an eine Schnittstelle zu binden braucht unter Linux 5.7 und neuer keine Capability. Auf einem älteren Kernel braucht es `CAP_NET_RAW`, und der Chart-Wert `bindToInterface.netRaw` (Standard `false`) fügt genau diese eine Capability hinzu und sonst nichts. Es wurde in einem Labor aus zwei Netzwerk-Namespaces belegt, die sich `192.168.1.0/24` teilen, und nichts lief im eigenen Netzwerk einer Anlage.
 
-## Aus dem EmberNet App Store
+## Aus dem EmberNET App Store
 
-Sie brauchen das nicht, und es gibt nirgends einen EmberNet-Schritt, um Flow zu betreiben. Aber das Chart trägt die Labels, nach denen der EmberNet App Store sucht, sodass Flow, wenn Sie EmberCORE schon betreiben, in dessen Katalog steht und als Kachel erscheint.
+Sie brauchen das nicht, und es gibt nirgends einen EmberNET-Schritt, um Flow zu betreiben. Aber das Chart trägt die Labels, nach denen der EmberNET App Store sucht, sodass Flow, wenn Sie EmberCORE schon betreiben, in dessen Katalog steht und als Kachel erscheint.
 
 Für einen Tenant auf einem eigenen Cluster stellt EmberCORE es über Fleet bereit, was EmberCORE 4.9.37 oder neuer braucht. Frühere Versionen erzeugten ein Fleet-Bundle, das nichts installierte. Ab Flow 2.0.3 setzt das Chart die Tenant-Labels von EmberCORE auf alles, was es erzeugt.
 

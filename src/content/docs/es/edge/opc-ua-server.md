@@ -134,7 +134,7 @@ Cada nodo de tag es historizable y lleva el nivel de acceso HistoryRead. El serv
 
 El historiador guarda una lectura cuando supera la banda muerta, no en cada sondeo, así que un tag tranquilo tiene pocas filas: lea At time, o una ventana Processed alrededor de la última lectura de un tag, cuando necesite lo que tenía y no solo cuándo cambió. `HistoryServerCapabilities` indica que se puede leer el historial y que una llamada devuelve como máximo 10.000 valores.
 
-## Salud del equipo, para el panel de EmberNet
+## Salud del equipo, para el panel de EmberNET
 
 El Administrador de tareas del panel lee de la propia máquina la CPU, la memoria, el disco y el jitter de tiempo real: HotLoop los publica como un dispositivo y el servidor sirve su historial ([Historial](#historial)), de modo que el panel nunca lee su propia base de datos para ellos. Qué está construido y cómo se activa:
 

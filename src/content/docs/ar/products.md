@@ -91,7 +91,7 @@ helm install hotloop hotloop/hotloop      --namespace hotloop --create-namespace
 
 سمِّ الإصدار `hotloop` أيًّا كان المنتج. فاسم الإصدار هو ما تُسمّى به وحدة تخزين قاعدة البيانات وSecrets وService، والاحتفاظ به هو ما يتيح للموقع أن ينتقل لاحقًا إلى منتج أكبر (انظر أدناه).
 
-في EmberNet، لكل منتج بطاقته الخاصة في App Store: "HotLoop IoT" و"HotLoop Edge" و"HotLoop Gateway" و"HotLoop Relay". ينشر النشر من المتجر وسوم المستأجر الخاصة بلوحة المعلومات في كل ما يولّده المخطط، ويعرضها Running Apps بالأسماء `HotLoop-IoT` و`HotLoop-Edge` و`HotLoop-Gateway` و`HotLoop-Edge-Relay`.
+في EmberNET، لكل منتج بطاقته الخاصة في App Store: "HotLoop IoT" و"HotLoop Edge" و"HotLoop Gateway" و"HotLoop Relay". ينشر النشر من المتجر وسوم المستأجر الخاصة بلوحة المعلومات في كل ما يولّده المخطط، ويعرضها Running Apps بالأسماء `HotLoop-IoT` و`HotLoop-Edge` و`HotLoop-Gateway` و`HotLoop-Edge-Relay`.
 
 ### Podman Quadlet
 

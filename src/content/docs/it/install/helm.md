@@ -7,7 +7,7 @@ Il chart distribuisce due carichi di lavoro: il gateway (un Deployment, che non 
 
 ## Installazione
 
-Dall'App Store della dashboard EmberNet, oppure direttamente:
+Dall'App Store della dashboard EmberNET, oppure direttamente:
 
 ```bash
 helm install hotloop ./charts/hotloop \

@@ -7,7 +7,7 @@ Chart-ът разгръща две натоварвания: gateway (Deployment
 
 ## Инсталиране
 
-През App Store на таблото на EmberNet или директно:
+През App Store на таблото на EmberNET или директно:
 
 ```bash
 helm install hotloop ./charts/hotloop \

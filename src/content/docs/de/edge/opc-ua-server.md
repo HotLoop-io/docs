@@ -134,7 +134,7 @@ Jeder Tag-Knoten wird historisiert und trägt die Zugriffsstufe HistoryRead. Der
 
 Der Historian speichert einen Messwert, wenn er die Totzone verlässt, nicht bei jeder Abfrage, daher hat ein ruhiger Tag wenige Zeilen: Lesen Sie At time oder ein Processed-Fenster um den letzten Messwert eines Tags, wenn Sie wissen wollen, was er hatte und nicht nur, wann er sich änderte. `HistoryServerCapabilities` sagt, dass der Verlauf gelesen werden kann und dass ein Aufruf höchstens 10.000 Werte liefert.
 
-## Gerätezustand für das EmberNet-Dashboard
+## Gerätezustand für das EmberNET-Dashboard
 
 Der Task-Manager des Dashboards liest CPU, Arbeitsspeicher, Datenträger und Echtzeit-Jitter einer Maschine von der Maschine selbst: HotLoop veröffentlicht sie als Gerät, und der Server liefert ihren Verlauf ([Verlauf](#verlauf)), sodass das Dashboard dafür nie seine eigene Datenbank liest. Was gebaut ist und wie es eingeschaltet wird:
 

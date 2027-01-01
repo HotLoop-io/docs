@@ -102,7 +102,7 @@ Khi lưu thiết bị, hãy gửi chỗ giữ chỗ (hoặc bỏ khóa đi) đ�
 
 ### camelCase, trừ chỗ dùng snake_case
 
-Phần lớn API dùng camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), như từ phiên bản đầu tiên và như hợp đồng `TagValue` của bảng điều khiển EmberNet yêu cầu.
+Phần lớn API dùng camelCase (`deviceId`, `pollIntervalMs`, `createdAt`), như từ phiên bản đầu tiên và như hợp đồng `TagValue` của bảng điều khiển EmberNET yêu cầu.
 
 Các endpoint về thực thể, trạng thái, dịch vụ, thiết bị trong cây và nhãn dùng snake_case (`entity_id`, `last_changed`, `parent_id`, `label_id`). API thực thể dùng dạng thông thường của thực thể, trạng thái và dịch vụ, để bất cứ thứ gì đã nói được dạng đó cũng nói được API này, và cây thiết bị là sổ đăng ký khu vực của mô hình thực thể, có dạng dành cho cùng những bên dùng. Ở chỗ hai bên gặp nhau, mỗi bên giữ kiểu viết của mình: thiết bị có `equipmentId`, thực thể có `equipment_id`.
 
@@ -733,11 +733,11 @@ Xóa định nghĩa của nhà máy, mọi phiên bản. Chỉ quản trị viê
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-Định nghĩa dưới dạng tệp bundle (`hotloop-protocol/1`), với chữ ký mà nó được cài đặt, dành cho node khác hoặc cho việc xét duyệt của EmberNet App Store. `?version=` cho phiên bản cũ hơn.
+Định nghĩa dưới dạng tệp bundle (`hotloop-protocol/1`), với chữ ký mà nó được cài đặt, dành cho node khác hoặc cho việc xét duyệt của EmberNET App Store. `?version=` cho phiên bản cũ hơn.
 
 ### `GET /api/protocols/catalogue`
 
-Thư viện giao thức của EmberNet App Store: `{"url", "signer", "generated", "entries": [...]}`. Mỗi mục có `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` và `state`. `state` là `included`, `installed`, `update` hoặc `available`. `included` nghĩa là đi kèm HotLoop này. `update` nghĩa là cửa hàng có phiên bản mới hơn nút này. Các trường `have` và `haveOrigin` cho biết nút này có gì. Nút đọc `https://hotloop.io/protocols/index.json`, hoặc địa chỉ trong `HOTLOOP_PROTOCOL_CATALOGUE`. `503` khi không thể truy cập.
+Thư viện giao thức của EmberNET App Store: `{"url", "signer", "generated", "entries": [...]}`. Mỗi mục có `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs` và `state`. `state` là `included`, `installed`, `update` hoặc `available`. `included` nghĩa là đi kèm HotLoop này. `update` nghĩa là cửa hàng có phiên bản mới hơn nút này. Các trường `have` và `haveOrigin` cho biết nút này có gì. Nút đọc `https://hotloop.io/protocols/index.json`, hoặc địa chỉ trong `HOTLOOP_PROTOCOL_CATALOGUE`. `503` khi không thể truy cập.
 
 ### `POST /api/protocols/catalogue/install`
 
@@ -1431,7 +1431,7 @@ Lần đọc mới nhất của mọi tag, từ bộ nhớ. `?device=` thu hẹp
 [{"deviceId":"extruder-1","protocol":"opcua","tagName":"Temperature","tagValue":20.645294745260895,"unit":"C","quality":"good","timestamp":"2026-09-27T20:21:58.255722Z"}]
 ```
 
-Dạng này là `TagValue` của bảng điều khiển EmberNet và là một hợp đồng. `quality` là `good`, `uncertain` hoặc `bad`; **một lần đọc xấu có nghĩa là giá trị không biết, chứ không phải bằng không**. Một lần đọc chuỗi mang `stringVal`, và `tagValue` của nó không có nghĩa gì.
+Dạng này là `TagValue` của bảng điều khiển EmberNET và là một hợp đồng. `quality` là `good`, `uncertain` hoặc `bad`; **một lần đọc xấu có nghĩa là giá trị không biết, chứ không phải bằng không**. Một lần đọc chuỗi mang `stringVal`, và `tagValue` của nó không có nghĩa gì.
 
 Một lần đọc không tốt mang `reason` khi trình điều khiển biết vì sao, để màn hình nói được nhiều hơn "xấu":
 
@@ -2906,4 +2906,4 @@ Nơi giao diện từng nằm khi giao diện cũ còn là mặc định. Cả h
 
 ### `/`
 
-Giao diện web, được dựng từ `web/` vào trong tệp nhị phân: một trang, các script, kiểu và phông chữ của nó, một service worker và các biểu tượng của ứng dụng cài được, mọi URL trong đó đều tương đối so với trang nên nó chạy ở gốc của một host, dưới một đường dẫn, sau một proxy hoặc bên trong iframe của bảng điều khiển EmberNet. Máy chủ điền tiêu đề và một khối dữ liệu, `<script type="application/json" id="iiot">`, với những gì chỉ nó biết: nhà máy, địa điểm, sản phẩm, các tính năng, chính sách ghi và múi giờ. Chỉ `GET` và `HEAD`; mọi phương thức khác là `405`. Một đường dẫn không phải một trong các tệp của nó là `404`, vì phục vụ trang cho một lỗi gõ sẽ khiến nó trông như một màn hình đang hoạt động, và một tệp nhị phân được dựng không có giao diện sẽ nói điều đó bằng văn bản thuần cùng cách dựng. Không có phiên: trang là biểu mẫu đăng nhập cho đến khi bạn đăng nhập.
+Giao diện web, được dựng từ `web/` vào trong tệp nhị phân: một trang, các script, kiểu và phông chữ của nó, một service worker và các biểu tượng của ứng dụng cài được, mọi URL trong đó đều tương đối so với trang nên nó chạy ở gốc của một host, dưới một đường dẫn, sau một proxy hoặc bên trong iframe của bảng điều khiển EmberNET. Máy chủ điền tiêu đề và một khối dữ liệu, `<script type="application/json" id="iiot">`, với những gì chỉ nó biết: nhà máy, địa điểm, sản phẩm, các tính năng, chính sách ghi và múi giờ. Chỉ `GET` và `HEAD`; mọi phương thức khác là `405`. Một đường dẫn không phải một trong các tệp của nó là `404`, vì phục vụ trang cho một lỗi gõ sẽ khiến nó trông như một màn hình đang hoạt động, và một tệp nhị phân được dựng không có giao diện sẽ nói điều đó bằng văn bản thuần cùng cách dựng. Không có phiên: trang là biểu mẫu đăng nhập cho đến khi bạn đăng nhập.

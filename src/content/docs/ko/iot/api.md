@@ -102,7 +102,7 @@ API가 분류할 수 없는 것은 모두 500이며 400이 아닙니다. 데이�
 
 ### camelCase, 단 snake_case인 곳은 예외
 
-API 대부분은 camelCase(`deviceId`, `pollIntervalMs`, `createdAt`)이며, 첫 버전부터 그랬고 EmberNet 대시보드의 `TagValue` 계약도 그렇게 요구합니다.
+API 대부분은 camelCase(`deviceId`, `pollIntervalMs`, `createdAt`)이며, 첫 버전부터 그랬고 EmberNET 대시보드의 `TagValue` 계약도 그렇게 요구합니다.
 
 엔티티, 상태, 서비스, 설비, 레이블 엔드포인트는 Snake_case(`entity_id`, `last_changed`, `parent_id`, `label_id`)입니다. 엔티티 API는 일반적인 엔티티, 상태, 서비스 형태를 쓰므로 그 형태를 이미 쓰는 것은 이 API도 그대로 쓰며, 설비 트리는 엔티티 모델의 영역 레지스트리로서 같은 소비자에 맞춰져 있습니다. 둘이 만나는 곳에서는 각자 자기 표기를 유지합니다. 장치에는 `equipmentId`가, 엔티티에는 `equipment_id`가 있습니다.
 
@@ -733,11 +733,11 @@ Gateway가 아는 모든 프로토콜과, 이 빌드에 그 드라이버가 있�
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-정의를 번들 파일(`hotloop-protocol/1`)로, 설치 때의 서명과 함께 내보냅니다. 다른 노드나 EmberNet App Store 검토용입니다. 이전 버전은 `?version=`.
+정의를 번들 파일(`hotloop-protocol/1`)로, 설치 때의 서명과 함께 내보냅니다. 다른 노드나 EmberNET App Store 검토용입니다. 이전 버전은 `?version=`.
 
 ### `GET /api/protocols/catalogue`
 
-EmberNet App Store의 프로토콜 라이브러리입니다: `{"url", "signer", "generated", "entries": [...]}`. 각 항목에는 `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, `state`가 있습니다. `state`는 `included`, `installed`, `update`, `available` 중 하나입니다. `included`는 이 HotLoop에 포함되어 있다는 뜻입니다. `update`는 스토어에 이 노드보다 새 버전이 있다는 뜻입니다. `have`와 `haveOrigin`은 이 노드가 가진 것을 알려 줍니다. 노드는 `https://hotloop.io/protocols/index.json` 또는 `HOTLOOP_PROTOCOL_CATALOGUE`의 주소를 읽습니다. 연결할 수 없으면 `503`.
+EmberNET App Store의 프로토콜 라이브러리입니다: `{"url", "signer", "generated", "entries": [...]}`. 각 항목에는 `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, `state`가 있습니다. `state`는 `included`, `installed`, `update`, `available` 중 하나입니다. `included`는 이 HotLoop에 포함되어 있다는 뜻입니다. `update`는 스토어에 이 노드보다 새 버전이 있다는 뜻입니다. `have`와 `haveOrigin`은 이 노드가 가진 것을 알려 줍니다. 노드는 `https://hotloop.io/protocols/index.json` 또는 `HOTLOOP_PROTOCOL_CATALOGUE`의 주소를 읽습니다. 연결할 수 없으면 `503`.
 
 ### `POST /api/protocols/catalogue/install`
 
@@ -1431,7 +1431,7 @@ HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입
 [{"deviceId":"extruder-1","protocol":"opcua","tagName":"Temperature","tagValue":20.645294745260895,"unit":"C","quality":"good","timestamp":"2026-09-27T20:21:58.255722Z"}]
 ```
 
-이 형태는 EmberNet 대시보드의 `TagValue`이며 계약입니다. `quality`는 `good`, `uncertain`, `bad` 중 하나입니다. **불량 읽기값은 값을 알 수 없다는 뜻이지 0이라는 뜻이 아닙니다.** 문자열 읽기값은 `stringVal`을 가지며 그 `tagValue`는 의미가 없습니다.
+이 형태는 EmberNET 대시보드의 `TagValue`이며 계약입니다. `quality`는 `good`, `uncertain`, `bad` 중 하나입니다. **불량 읽기값은 값을 알 수 없다는 뜻이지 0이라는 뜻이 아닙니다.** 문자열 읽기값은 `stringVal`을 가지며 그 `tagValue`는 의미가 없습니다.
 
 좋지 않은 읽기값은 드라이버가 이유를 알면 `reason`을 가지므로, 화면이 "불량" 이상의 정보를 보여 줄 수 있습니다.
 
@@ -2906,4 +2906,4 @@ HotLoop이 마운트된 곳의 루트에 있는 서비스 워커로, 범위가 �
 
 ### `/`
 
-`web/`에서 바이너리로 빌드된 웹 UI입니다. 페이지와 그 스크립트, 스타일, 글꼴, 서비스 워커, 설치형 앱의 아이콘으로 이루어져 있으며, 그 안의 모든 URL은 페이지를 기준으로 한 상대 경로이므로 호스트의 루트, 경로 아래, 프록시 뒤, EmberNet 대시보드의 iframe 안에서도 실행됩니다. 서버는 제목과 하나의 데이터 블록 `<script type="application/json" id="iiot">`을 채우는데, 서버만 아는 것들입니다. 공장, 사이트, 제품, 기능, 쓰기 정책, 시간대입니다. `GET`과 `HEAD`만 가능하며 다른 메서드는 `405`입니다. 자신의 파일이 아닌 경로는 `404`입니다. 오타에 대해 페이지를 제공하면 작동하는 화면처럼 보이기 때문이며, UI 없이 빌드된 바이너리는 그 사실과 빌드 방법을 일반 텍스트로 알려 줍니다. 세션 없음: 로그인하기 전까지 페이지는 로그인 양식입니다.
+`web/`에서 바이너리로 빌드된 웹 UI입니다. 페이지와 그 스크립트, 스타일, 글꼴, 서비스 워커, 설치형 앱의 아이콘으로 이루어져 있으며, 그 안의 모든 URL은 페이지를 기준으로 한 상대 경로이므로 호스트의 루트, 경로 아래, 프록시 뒤, EmberNET 대시보드의 iframe 안에서도 실행됩니다. 서버는 제목과 하나의 데이터 블록 `<script type="application/json" id="iiot">`을 채우는데, 서버만 아는 것들입니다. 공장, 사이트, 제품, 기능, 쓰기 정책, 시간대입니다. `GET`과 `HEAD`만 가능하며 다른 메서드는 `405`입니다. 자신의 파일이 아닌 경로는 `404`입니다. 오타에 대해 페이지를 제공하면 작동하는 화면처럼 보이기 때문이며, UI 없이 빌드된 바이너리는 그 사실과 빌드 방법을 일반 텍스트로 알려 줍니다. 세션 없음: 로그인하기 전까지 페이지는 로그인 양식입니다.

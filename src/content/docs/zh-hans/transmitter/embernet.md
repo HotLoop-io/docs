@@ -1,17 +1,17 @@
 ---
-title: "EmberNet 中的 Transmitter"
+title: "EmberNET 中的 Transmitter"
 description: "docs.embernet.ai 中提到 HotLoop Transmitter（发布 OPC UA PubSub 的 CODESYS 库）的页面。"
 sidebar:
-  label: "在 EmberNet 文档中"
+  label: "在 EmberNET 文档中"
 editUrl: false
 ---
 
-HotLoop Transmitter 是一个 CODESYS 库，通过 UDP 把 PLC 的值以 OPC UA PubSub 的形式发布出去。它不是 App Store 应用，但 EmberNet 文档提到了它，EmberNet 用户会在那里遇到它。
+HotLoop Transmitter 是一个 CODESYS 库，通过 UDP 把 PLC 的值以 OPC UA PubSub 的形式发布出去。它不是 App Store 应用，但 EmberNET 文档提到了它，EmberNET 用户会在那里遇到它。
 
-提到它的 EmberNet 页面：
+提到它的 EmberNET 页面：
 
-- [EmberNet 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
-- [EmberNet 上的 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNET 上的 HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET 上的 HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 [在企业中使用 HotLoop](/zh-hans/business/)介绍了许可以及如何联系我们。
 

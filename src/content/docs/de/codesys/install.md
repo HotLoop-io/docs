@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop for CODESYS ist ein Helm-Chart, `hotloop-codesys`, das HotLoop Edge und einen Provisioner auf demselben Knoten wie eine CODESYS-Runtime installiert. Das Chart ist unter `https://hotloop.io/hotloop-codesys/` veröffentlicht, mit 0.3.15 als der neuesten, und das Provisioner-Image lässt sich ohne Anmeldung laden. Auf EmberNet ist es eine App im App Store. Ohne EmberNet ist es Helm auf k3s.
+HotLoop for CODESYS ist ein Helm-Chart, `hotloop-codesys`, das HotLoop Edge und einen Provisioner auf demselben Knoten wie eine CODESYS-Runtime installiert. Das Chart ist unter `https://hotloop.io/hotloop-codesys/` veröffentlicht, mit 0.3.15 als der neuesten, und das Provisioner-Image lässt sich ohne Anmeldung laden. Auf EmberNET ist es eine App im App Store. Ohne EmberNET ist es Helm auf k3s.
 
 ## Was der Knoten zuerst braucht
 
@@ -18,7 +18,7 @@ HotLoop for CODESYS ist ein Helm-Chart, `hotloop-codesys`, das HotLoop Edge und 
 
 ## Aus dem EmberCORE App Store
 
-Das Chart ist für Mitarbeitende markiert, deshalb listet der Store es für das EmberNet-Personal, das es auf dem Tenant des Kunden installiert. Es ist kein Knopf, den ein Tenant selbst drückt, fragen Sie also bei dem nach, der Ihren Tenant betreut. Der Store schreibt das Profil als `<release>-profile` in den Namespace des Tenants, gibt dem Chart den gewählten Knoten und die Labels des Tenants mit und reicht den öffentlichen Schlüssel des Dashboards für die Anmeldung weiter. Danach ist nichts mehr zu tun.
+Das Chart ist für Mitarbeitende markiert, deshalb listet der Store es für das EmberNET-Personal, das es auf dem Tenant des Kunden installiert. Es ist kein Knopf, den ein Tenant selbst drückt, fragen Sie also bei dem nach, der Ihren Tenant betreut. Der Store schreibt das Profil als `<release>-profile` in den Namespace des Tenants, gibt dem Chart den gewählten Knoten und die Labels des Tenants mit und reicht den öffentlichen Schlüssel des Dashboards für die Anmeldung weiter. Danach ist nichts mehr zu tun.
 
 ## Mit Helm
 

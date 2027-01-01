@@ -59,7 +59,7 @@ because it's a feature, not the point.
 Current release is `2.23.2`. The image is `ghcr.io/hotloop-io/hotloop-flow:2.23.2`
 for amd64 and arm64, the Helm repo is `https://hotloop.io/hotloop-flow/`, and
 [Deploying Flow](/flow/deploying/) has Kubernetes, Podman and Quadlet. It has 117 node types for messages and 39 for FlowLab diagrams. Home use is free, so is use by schools, nonprofits and government, and
-use through EmberNet, a partner platform, business use included, is unrestricted, under the HotLoop Source License Agreement.
+use through EmberNET, a partner platform, business use included, is unrestricted, under the HotLoop Source License Agreement.
 
 ## The numbers
 

@@ -267,13 +267,13 @@ ghi `j.smith`, tên người dùng trên phiên đã thực hiện lời gọi, 
 
 Đặt `HOTLOOP_AUTH_INSECURE=true` (hoặc `auth.insecure: true` của chart) để chạy đúng như mọi phiên bản trước 4.4.0: không cần phiên, actor được ghi cho một lần ghi lấy từ `X-EmberNET-User` hoặc header proxy tương tự, và quay về `"operator"` nếu không có gì được đặt.
 
-Đây là một lựa chọn thực tế, có thể bảo vệ được cho hệ thống mà NetworkPolicy của chính bảng điều khiển EmberNet là vành đai thật sự và không gì khác tới được pod. Nó không còn là mặc định vì điều kiện đó dễ tin là đúng mà khó kiểm chứng từ bên trong pod, toàn bộ ý nghĩa của 4.4.0 là một sai sót trong NetworkPolicy, hay một hệ thống hóa ra không nằm sau bảng điều khiển, cũng không được khiến `actor(r)` trả về thứ mà kẻ tấn công đã chọn.
+Đây là một lựa chọn thực tế, có thể bảo vệ được cho hệ thống mà NetworkPolicy của chính bảng điều khiển EmberNET là vành đai thật sự và không gì khác tới được pod. Nó không còn là mặc định vì điều kiện đó dễ tin là đúng mà khó kiểm chứng từ bên trong pod, toàn bộ ý nghĩa của 4.4.0 là một sai sót trong NetworkPolicy, hay một hệ thống hóa ra không nằm sau bảng điều khiển, cũng không được khiến `actor(r)` trả về thứ mà kẻ tấn công đã chọn.
 
 `config.Validate` từ chối khởi động khi xác thực không được bật cũng không được xác nhận theo cách này, chính để "không xác thực" luôn là quyết định ai đó đưa ra được viết ra trong cấu hình của chính hệ thống, chứ không phải một mặc định không ai chọn.
 
-## Đăng nhập từ bảng điều khiển EmberNet
+## Đăng nhập từ bảng điều khiển EmberNET
 
-Một khách hàng cài HotLoop từ EmberNet App Store đi từ LAUNCH vào ứng dụng đã đăng nhập sẵn bằng chính mình, không có mật khẩu nào được phát. Máy chủ ứng dụng của bảng điều khiển đặt `X-Embernet-Assertion` lên mọi yêu cầu nó chuyển đến pod này: một token ES256, có hiệu lực khoảng một phút, ký bằng khóa riêng mà chỉ bảng điều khiển giữ. Nó nêu tên người (`email`), khách hàng, ứng dụng duy nhất mà nó được tạo ra cho (`aud`, `<tenant>/<Service name>`) và vai trò HotLoop mà khách hàng ánh xạ vai trò bảng điều khiển của người đó tới (`role`: `admin`, `operator` hoặc `viewer`).
+Một khách hàng cài HotLoop từ EmberNET App Store đi từ LAUNCH vào ứng dụng đã đăng nhập sẵn bằng chính mình, không có mật khẩu nào được phát. Máy chủ ứng dụng của bảng điều khiển đặt `X-Embernet-Assertion` lên mọi yêu cầu nó chuyển đến pod này: một token ES256, có hiệu lực khoảng một phút, ký bằng khóa riêng mà chỉ bảng điều khiển giữ. Nó nêu tên người (`email`), khách hàng, ứng dụng duy nhất mà nó được tạo ra cho (`aud`, `<tenant>/<Service name>`) và vai trò HotLoop mà khách hàng ánh xạ vai trò bảng điều khiển của người đó tới (`role`: `admin`, `operator` hoặc `viewer`).
 
 Nó tắt trừ khi có cấu hình khóa công khai, và khi đó mọi thứ khác vẫn hoạt động như trước: tài khoản cục bộ, cookie, bearer token, bảng kiosk.
 

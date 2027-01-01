@@ -117,7 +117,7 @@ chart 有三种网络模式：
 `macvlan` 正是这些模式存在的原因，因为从只能看到集群路由给它的内容的 Pod 里扫描 PLC 网络毫无意义。它对多实例是安全的，并且直接位于那个网段上，没有端口冲突，因为每个实例都有自己的地址。[Flow README](https://github.com/HotLoop-io/hotloop-flow#deploying-on-kubernetes)完整介绍了这些模式和资源预设。
 
 :::note[chart 在哪里运行过]
-chart 已在一个四节点 k3s 集群上以默认的 `cluster` 网络模式安装并验证：登录、通过 API 部署的流程、该流程在 Pod 重启后依然存在、升级，以及通过 Fleet 从 EmberNet App Store 部署。`host` 和 `macvlan` 模式可以渲染，通过 lint，配置错误时会被拒绝，并且已在真实硬件上运行（2026-11-17）。
+chart 已在一个四节点 k3s 集群上以默认的 `cluster` 网络模式安装并验证：登录、通过 API 部署的流程、该流程在 Pod 重启后依然存在、升级，以及通过 Fleet 从 EmberNET App Store 部署。`host` 和 `macvlan` 模式可以渲染，通过 lint，配置错误时会被拒绝，并且已在真实硬件上运行（2026-11-17）。
 :::
 
 ## 每个标签页一个 VLAN
@@ -126,9 +126,9 @@ chart 已在一个四节点 k3s 集群上以默认的 `cluster` 网络模式安�
 
 Pod 必须能看到 VLAN 接口，所以请使用主机网络运行：chart 中用 `network.mode: host`，Quadlet 单元中用 `Network=host`。在 Linux 5.7 及更高版本上，把套接字绑定到接口不需要任何 capability。在更旧的内核上需要 `CAP_NET_RAW`，而 chart 的值 `bindToInterface.netRaw`（默认 `false`）只添加这一个 capability，别无其他。这已在共享 `192.168.1.0/24` 的两个网络命名空间组成的实验环境中得到验证，没有任何东西在工厂自己的网络上运行。
 
-## 从 EmberNet App Store 安装
+## 从 EmberNET App Store 安装
 
-您不需要这样做，运行 Flow 也没有任何 EmberNet 步骤。但 chart 带有 EmberNet App Store 所查找的标签，所以如果您已经在运行 EmberCORE，Flow 就在它的目录中，并显示为一个磁贴。
+您不需要这样做，运行 Flow 也没有任何 EmberNET 步骤。但 chart 带有 EmberNET App Store 所查找的标签，所以如果您已经在运行 EmberCORE，Flow 就在它的目录中，并显示为一个磁贴。
 
 对于拥有自己集群的租户，EmberCORE 通过 Fleet 部署它，这需要 EmberCORE 4.9.37 或更新版本。更早的版本会创建一个什么都不安装的 Fleet bundle。从 Flow 2.0.3 起，chart 会把 EmberCORE 的租户标签放到它创建的一切对象上。
 

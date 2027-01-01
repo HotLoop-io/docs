@@ -114,7 +114,7 @@ a definition saved here is the plant's own.
 
 ### The App Store library
 
-The EmberNet App Store publishes a **catalog** of definitions. It is `https://hotloop.io/protocols/index.json` and one bundle per definition under `bundles/`. The store signs each with **ML-DSA-87** (FIPS 204).
+The EmberNET App Store publishes a **catalog** of definitions. It is `https://hotloop.io/protocols/index.json` and one bundle per definition under `bundles/`. The store signs each with **ML-DSA-87** (FIPS 204).
 The store's public key is built into every HotLoop, so what it signed is trusted with no setup. A classical Ed25519 signer in `HOTLOOP_PROTOCOL_SIGNERS` still works as a fallback. A signature's kind is told by its length. **Build, Serial protocols, App Store library** lists it. It says for each entry if it is included, installed, has an update or is available. An admin installs one with a click. The node checks the bundle's checksum against the index, and its signature, before anything is stored. It runs the same test vectors as saving. `HOTLOOP_PROTOCOL_CATALOGUE` points a
 node at a mirror.
 

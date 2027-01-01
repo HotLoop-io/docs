@@ -7,7 +7,7 @@ sidebar:
 
 ## 바뀐 내용
 
-- OPC UA 서버가 켜져 있습니다. SCADA, HMI, 히스토리안이 HotLoop의 태그를 읽고, EmberNet 대시보드가 박스의 상태를 읽습니다. 로그인이 필요하며 익명 세션은 없습니다.
+- OPC UA 서버가 켜져 있습니다. SCADA, HMI, 히스토리안이 HotLoop의 태그를 읽고, EmberNET 대시보드가 박스의 상태를 읽습니다. 로그인이 필요하며 익명 세션은 없습니다.
 
 - store and forward가 켜져 있습니다. Sparkplug 호스트를 주면 호스트가 없는 동안 모든 측정값이 디스크에 보관됩니다. 호스트가 돌아오면 순서대로 전송됩니다.
 

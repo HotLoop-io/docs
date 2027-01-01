@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop for CODESYS 是一个 Helm Chart，名为 `hotloop-codesys`，它在运行 CODESYS 运行时的同一节点上安装 HotLoop Edge 和一个配置器。Chart 发布在 `https://hotloop.io/hotloop-codesys/`，最新版本是 0.3.15，配置器镜像无需登录即可拉取。在 EmberNet 上它是 App Store 应用。没有 EmberNet 时，它就是 k3s 上的 Helm。
+HotLoop for CODESYS 是一个 Helm Chart，名为 `hotloop-codesys`，它在运行 CODESYS 运行时的同一节点上安装 HotLoop Edge 和一个配置器。Chart 发布在 `https://hotloop.io/hotloop-codesys/`，最新版本是 0.3.15，配置器镜像无需登录即可拉取。在 EmberNET 上它是 App Store 应用。没有 EmberNET 时，它就是 k3s 上的 Helm。
 
 ## 节点首先需要什么
 
@@ -18,7 +18,7 @@ HotLoop for CODESYS 是一个 Helm Chart，名为 `hotloop-codesys`，它在运�
 
 ## 通过 EmberCORE App Store
 
-该 Chart 标记为供员工使用，所以 Store 只向 EmberNet 员工列出它，由他们安装到客户的租户上。这不是租户自己点的按钮，所以请询问负责你的租户的人。Store 会把配置文件以 `<release>-profile` 的名称写入租户的命名空间，把选定的节点和租户的标签传给 Chart，并传入仪表板的公钥用于登录。之后就没有别的事要做了。
+该 Chart 标记为供员工使用，所以 Store 只向 EmberNET 员工列出它，由他们安装到客户的租户上。这不是租户自己点的按钮，所以请询问负责你的租户的人。Store 会把配置文件以 `<release>-profile` 的名称写入租户的命名空间，把选定的节点和租户的标签传给 Chart，并传入仪表板的公钥用于登录。之后就没有别的事要做了。
 
 ## 通过 Helm
 

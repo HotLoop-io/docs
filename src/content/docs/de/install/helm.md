@@ -7,7 +7,7 @@ Das Chart stellt zwei Workloads bereit: das Gateway (ein Deployment, das selbst 
 
 ## Installation
 
-Über den App Store des EmberNet-Dashboards oder direkt:
+Über den App Store des EmberNET-Dashboards oder direkt:
 
 ```bash
 helm install hotloop ./charts/hotloop \

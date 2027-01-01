@@ -19,7 +19,7 @@ Seks, og det er hele listen (se "Varsler" i [veikartet for HotLoop](/nb/roadmap/
 
 - **ntfy**: et push-varsel til en telefon, med en **Kvitter**-knapp som kvitterer alarmen rett tilbake i HotLoop. Gratis, og du kan kjøre serveren på anleggsnettverket uten internett i det hele tatt. Se "Sette opp ntfy".
 - **Gotify**: et push-varsel til en telefon. Gratis, selvhostet, fungerer uten internett. Ingen knapper og ingen iPhone-app, så det er en personsøker, ikke toveis. Se "Sette opp Gotify".
-- **Tekstmelding**: en SMS til en telefon, sendt gjennom ditt EmberNet-telefonsystem (Rung). Én kort tekst til hvert nummer du lister opp, med alarmens prioritet, navn, melding og kilde. Ingen knapper, så det er en personsøker. Se «Tekstmeldinger».
+- **Tekstmelding**: en SMS til en telefon, sendt gjennom ditt EmberNET-telefonsystem (Rung). Én kort tekst til hvert nummer du lister opp, med alarmens prioritet, navn, melding og kilde. Ingen knapper, så det er en personsøker. Se «Tekstmeldinger».
 - **Discord-webhook**: en innbygging i en Discord-kanal, farget etter prioritet, med tag, verdi, grense, område og linje. Lim inn en URL, så fungerer det. Kritiske alarmer kan pinge en rolle. Ingen knapper. Se "Discord".
 - **Discord-bot**: den samme meldingen, med knappene **Kvitter** og **Utsett** som virker på alarmen og registrerer hvem som trykket. Trykkene kommer tilbake over en forbindelse HotLoop åpner til Discord, så anlegget trenger ingen offentlig adresse. Se "Discord".
 

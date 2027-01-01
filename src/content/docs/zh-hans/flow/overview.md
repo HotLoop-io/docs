@@ -33,7 +33,7 @@ Node-RED 无序蔓延正在让您付出代价。HotLoop 把同样的连接带进
 
 它也能原样运行您现有的流程。这部分在[后面](/zh-hans/flow/migrating-from-node-red/)，因为它是一项功能，不是重点。
 
-当前版本是 `2.23.2`。镜像是适用于 amd64 和 arm64 的 `ghcr.io/hotloop-io/hotloop-flow:2.23.2`，Helm 仓库是 `https://hotloop.io/hotloop-flow/`，[部署 Flow](/zh-hans/flow/deploying/) 介绍了 Kubernetes、Podman 和 Quadlet。它有 117 种消息节点类型和 39 种 FlowLab 图节点类型。家庭使用免费，学校、非营利组织和政府的使用也免费，通过合作伙伴平台 EmberNet 的使用（包括商业使用）不受限制，依据 HotLoop Source License Agreement。
+当前版本是 `2.23.2`。镜像是适用于 amd64 和 arm64 的 `ghcr.io/hotloop-io/hotloop-flow:2.23.2`，Helm 仓库是 `https://hotloop.io/hotloop-flow/`，[部署 Flow](/zh-hans/flow/deploying/) 介绍了 Kubernetes、Podman 和 Quadlet。它有 117 种消息节点类型和 39 种 FlowLab 图节点类型。家庭使用免费，学校、非营利组织和政府的使用也免费，通过合作伙伴平台 EmberNET 的使用（包括商业使用）不受限制，依据 HotLoop Source License Agreement。
 
 ## 数据
 

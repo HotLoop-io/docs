@@ -1,21 +1,21 @@
 ---
-title: "EmberNet पर HotLoop Edge"
+title: "EmberNET पर HotLoop Edge"
 description: "docs.embernet.ai के वे पृष्ठ जो HotLoop Edge के बारे में हैं: App Store में उसकी लिस्टिंग और हर वह पृष्ठ जिसमें उसका ज़िक्र है।"
 sidebar:
-  label: "EmberNet दस्तावेज़ों में"
+  label: "EmberNET दस्तावेज़ों में"
 ---
 
-HotLoop Edge, IoT के साथ एक OPC UA सर्वर और स्टोर-एंड-फ़ॉरवर्ड वाला Sparkplug B प्रकाशन है। EmberNet इसे App Store से पैकेज करके तैनात करता है, और EmberNet दस्तावेज़ उस पक्ष को कवर करते हैं।
+HotLoop Edge, IoT के साथ एक OPC UA सर्वर और स्टोर-एंड-फ़ॉरवर्ड वाला Sparkplug B प्रकाशन है। EmberNET इसे App Store से पैकेज करके तैनात करता है, और EmberNET दस्तावेज़ उस पक्ष को कवर करते हैं।
 
-EmberNet दस्तावेज़ों में यह कहाँ है:
+EmberNET दस्तावेज़ों में यह कहाँ है:
 
-- [EmberNet पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
+- [EmberNET पर HotLoop Edge](https://embernet.ai/docs/app-store/hotloop-edge)
 - [App Store का सारांश](https://embernet.ai/docs/app-store/overview)
-- [EmberNet पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
-- [EmberNet पर HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
-- [EmberNet पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
-- [EmberNet पर FUXA](https://embernet.ai/docs/app-store/fuxa)
-- [EmberNet पर HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
+- [EmberNET पर HotLoop Gateway](https://embernet.ai/docs/app-store/hotloop)
+- [EmberNET पर HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
+- [EmberNET पर HotLoop Relay](https://embernet.ai/docs/app-store/hotloop-edge-relay)
+- [EmberNET पर FUXA](https://embernet.ai/docs/app-store/fuxa)
+- [EmberNET पर HotLoop for CODESYS](https://embernet.ai/docs/app-store/hotloop-codesys)
 
 FUXA, OPC UA के ज़रिए Edge को पढ़ता है, और HotLoop for CODESYS उसे रनटाइम के बगल में इंस्टॉल करता है।
 

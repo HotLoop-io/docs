@@ -21,7 +21,7 @@ podman pull ghcr.io/hotloop-io/hotloop-cascade:1.5.1
 helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.5.1
 ```
 
-يحمل الـ chart الوسوم التي تقرؤها لوحة تحكم EmberNet، على Service وعلى الـ pods التي تقدّم المحرر، ولذلك يظهر Cascade المنشور من App Store تحت Running Apps مع زر LAUNCH. وتغيّر `gui.appName` و`gui.port` و`gui.displayName` ما يعرضه.
+يحمل الـ chart الوسوم التي تقرؤها لوحة تحكم EmberNET، على Service وعلى الـ pods التي تقدّم المحرر، ولذلك يظهر Cascade المنشور من App Store تحت Running Apps مع زر LAUNCH. وتغيّر `gui.appName` و`gui.port` و`gui.displayName` ما يعرضه.
 
 هذا pod واحد على SQLite مع وحدة تخزين. أما `--set split=true` مع PostgreSQL (`--set postgresql.enabled=true` لقاعدة يشغّلها الـ chart، أو `externalDatabase.existingSecret` لقاعدتك الخاصة) فيقسّمه إلى pods لـ API وwebhook وworker تقوم بتوسيعها كلاً على حدة. يُنشأ المفتاح الذي يختم بيانات الاعتماد المخزنة عند التثبيت الأول ويُحتفظ به عند إزالة الـ release، لأن مفتاحًا يذهب مع الـ release يأخذ معه كل بيانات الاعتماد في قاعدة بيانات محفوظة. احتفظ بنسخة احتياطية منه.
 

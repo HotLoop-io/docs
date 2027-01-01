@@ -102,7 +102,7 @@ API から来ない失敗が 2 つあり、JSON ではなくプレーンテキ�
 
 ### camelCase、ただし snake_case のところを除く
 
-API の大部分は camelCase(`deviceId`、`pollIntervalMs`、`createdAt`)で、最初のバージョンからそうであり、EmberNet ダッシュボードの `TagValue` 契約もそれを求めています。
+API の大部分は camelCase(`deviceId`、`pollIntervalMs`、`createdAt`)で、最初のバージョンからそうであり、EmberNET ダッシュボードの `TagValue` 契約もそれを求めています。
 
 エンティティ、状態、サービス、設備、ラベルのエンドポイントは Snake_case(`entity_id`、`last_changed`、`parent_id`、`label_id`)です。エンティティ API は一般的なエンティティ、状態、サービスの形を使うので、その形を話せるものはこの API も話せます。設備ツリーはエンティティモデルのエリアレジストリであり、同じ利用者向けの形になっています。両者が出会う場所では、それぞれが自分の表記を保ちます。デバイスには `equipmentId`、エンティティには `equipment_id` があります。
 
@@ -733,11 +733,11 @@ Gateway が知っているすべてのプロトコルと、このビルドにそ
 
 ### `GET /api/protocols/defs/{id}/bundle`
 
-定義をバンドルファイル(`hotloop-protocol/1`)として、インストール時の署名とともに返します。別のノード向け、または EmberNet App Store のレビュー向けです。古いバージョンには `?version=` を付けます。
+定義をバンドルファイル(`hotloop-protocol/1`)として、インストール時の署名とともに返します。別のノード向け、または EmberNET App Store のレビュー向けです。古いバージョンには `?version=` を付けます。
 
 ### `GET /api/protocols/catalogue`
 
-EmberNet App Store のプロトコルライブラリです: `{"url", "signer", "generated", "entries": [...]}`。各エントリには `id`、`version`、`label`、`description`、`transport`、`port`、`vectors`、`script`、`docs`、`state` があります。`state` は `included`、`installed`、`update`、`available` のいずれかです。`included` はこの HotLoop に同梱という意味です。`update` はストアにこのノードより新しいバージョンがあるという意味です。`have` と `haveOrigin` はこのノードが持っているものを示します。ノードは `https://hotloop.io/protocols/index.json`、または `HOTLOOP_PROTOCOL_CATALOGUE` のアドレスを読みます。到達できない場合は `503`。
+EmberNET App Store のプロトコルライブラリです: `{"url", "signer", "generated", "entries": [...]}`。各エントリには `id`、`version`、`label`、`description`、`transport`、`port`、`vectors`、`script`、`docs`、`state` があります。`state` は `included`、`installed`、`update`、`available` のいずれかです。`included` はこの HotLoop に同梱という意味です。`update` はストアにこのノードより新しいバージョンがあるという意味です。`have` と `haveOrigin` はこのノードが持っているものを示します。ノードは `https://hotloop.io/protocols/index.json`、または `HOTLOOP_PROTOCOL_CATALOGUE` のアドレスを読みます。到達できない場合は `503`。
 
 ### `POST /api/protocols/catalogue/install`
 
@@ -1431,7 +1431,7 @@ HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブロ
 [{"deviceId":"extruder-1","protocol":"opcua","tagName":"Temperature","tagValue":20.645294745260895,"unit":"C","quality":"good","timestamp":"2026-09-27T20:21:58.255722Z"}]
 ```
 
-この形は EmberNet ダッシュボードの `TagValue` であり、契約です。`quality` は `good`、`uncertain`、`bad` のいずれかです。**不良の読み取り値は、値が分からないという意味であり、0 という意味ではありません。** 文字列の読み取り値は `stringVal` を持ち、その `tagValue` に意味はありません。
+この形は EmberNET ダッシュボードの `TagValue` であり、契約です。`quality` は `good`、`uncertain`、`bad` のいずれかです。**不良の読み取り値は、値が分からないという意味であり、0 という意味ではありません。** 文字列の読み取り値は `stringVal` を持ち、その `tagValue` に意味はありません。
 
 良好でない読み取り値は、ドライバーが理由を知っていれば `reason` を持つので、画面は「不良」以上のことを伝えられます。
 
@@ -2906,4 +2906,4 @@ HotLoop がマウントされた場所のルートにあるサービスワーカ
 
 ### `/`
 
-`web/` からバイナリにビルドされた Web UI です。ページ、そのスクリプト、スタイル、フォント、サービスワーカー、インストール可能なアプリのアイコンで構成され、その中のすべての URL はページを基準にした相対パスなので、ホストのルート、パスの下、プロキシの背後、EmberNet ダッシュボードの iframe の中でも動作します。サーバーはタイトルと1つのデータブロック `<script type="application/json" id="iiot">` を埋め込み、そこにはサーバーだけが知っていること、つまりプラント、サイト、製品、機能、書き込みポリシー、タイムゾーンが入ります。`GET` と `HEAD` のみで、ほかのメソッドは `405` です。自身のファイルではないパスは `404` です。タイプミスに対してページを返すと動作している画面のように見えてしまうためで、UI なしでビルドされたバイナリは、そのこととビルド方法をプレーンテキストで伝えます。セッションなし: ログインするまでページはログインフォームです。
+`web/` からバイナリにビルドされた Web UI です。ページ、そのスクリプト、スタイル、フォント、サービスワーカー、インストール可能なアプリのアイコンで構成され、その中のすべての URL はページを基準にした相対パスなので、ホストのルート、パスの下、プロキシの背後、EmberNET ダッシュボードの iframe の中でも動作します。サーバーはタイトルと1つのデータブロック `<script type="application/json" id="iiot">` を埋め込み、そこにはサーバーだけが知っていること、つまりプラント、サイト、製品、機能、書き込みポリシー、タイムゾーンが入ります。`GET` と `HEAD` のみで、ほかのメソッドは `405` です。自身のファイルではないパスは `404` です。タイプミスに対してページを返すと動作している画面のように見えてしまうためで、UI なしでビルドされたバイナリは、そのこととビルド方法をプレーンテキストで伝えます。セッションなし: ログインするまでページはログインフォームです。

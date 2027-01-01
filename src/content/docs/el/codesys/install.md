@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-Το HotLoop for CODESYS είναι ένα Helm chart, το `hotloop-codesys`, που εγκαθιστά το HotLoop Edge και έναν εγκαταστάτη προφίλ στον ίδιο κόμβο με ένα runtime CODESYS. Το chart δημοσιεύεται στο `https://hotloop.io/hotloop-codesys/`, με την 0.3.15 ως νεότερη, και το image του εγκαταστάτη τραβιέται χωρίς σύνδεση. Στο EmberNet είναι εφαρμογή του App Store. Χωρίς EmberNet είναι Helm σε k3s.
+Το HotLoop for CODESYS είναι ένα Helm chart, το `hotloop-codesys`, που εγκαθιστά το HotLoop Edge και έναν εγκαταστάτη προφίλ στον ίδιο κόμβο με ένα runtime CODESYS. Το chart δημοσιεύεται στο `https://hotloop.io/hotloop-codesys/`, με την 0.3.15 ως νεότερη, και το image του εγκαταστάτη τραβιέται χωρίς σύνδεση. Στο EmberNET είναι εφαρμογή του App Store. Χωρίς EmberNET είναι Helm σε k3s.
 
 ## Τι χρειάζεται πρώτα ο κόμβος
 
@@ -18,7 +18,7 @@ editUrl: false
 
 ## Από το App Store του EmberCORE
 
-Το chart είναι σημαδεμένο για το προσωπικό, οπότε το Store το απαριθμεί για το προσωπικό του EmberNet, που το εγκαθιστά στον tenant του πελάτη. Δεν είναι κουμπί που πατά ο ίδιος ο tenant, οπότε ρωτήστε όποιον φροντίζει τον tenant σας. Το Store γράφει το προφίλ στο namespace του tenant ως `<release>-profile`, περνά στο chart τον κόμβο που επιλέχθηκε και τις ετικέτες του tenant, και περνά το δημόσιο κλειδί του dashboard για τη σύνδεση. Μετά δεν υπάρχει τίποτα να κάνετε.
+Το chart είναι σημαδεμένο για το προσωπικό, οπότε το Store το απαριθμεί για το προσωπικό του EmberNET, που το εγκαθιστά στον tenant του πελάτη. Δεν είναι κουμπί που πατά ο ίδιος ο tenant, οπότε ρωτήστε όποιον φροντίζει τον tenant σας. Το Store γράφει το προφίλ στο namespace του tenant ως `<release>-profile`, περνά στο chart τον κόμβο που επιλέχθηκε και τις ετικέτες του tenant, και περνά το δημόσιο κλειδί του dashboard για τη σύνδεση. Μετά δεν υπάρχει τίποτα να κάνετε.
 
 ## Με Helm
 

@@ -32,12 +32,12 @@ Det er to måter å kjøre et HotLoop-produkt på for alvor: Helm på k3s eller 
 
 HotLoop IoT, Edge, Gateway og Relay kommer fra én tagg, i takt, så de deler et versjonsnummer. Flow, Cascade, HotLoop for CODESYS og Transmitter har sitt eget. Quadlet-enhetene for IoT, Edge og Gateway trenger Podman 5.0 eller nyere, og Relays enhet ble kjørt på Podman 4.9.3. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Debian Trixie eller nyere.
 
-## Installer fra EmberNet App Store
+## Installer fra EmberNET App Store
 
-På EmberNet er installasjonen App Store. Den kjører den samme Helm-charten for deg, på noden du velger, så du trenger ingen chart å legge til, ingen verdifil og ingen kommandolinje. Vi tok tiden på en ekte node: 1 minutt og 7 sekunder fra App Store åpnes til levende målinger på tavlen.
+På EmberNET er installasjonen App Store. Den kjører den samme Helm-charten for deg, på noden du velger, så du trenger ingen chart å legge til, ingen verdifil og ingen kommandolinje. Vi tok tiden på en ekte node: 1 minutt og 7 sekunder fra App Store åpnes til levende målinger på tavlen.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="HotLoop Gateway installeres fra EmberNet App Store, fra start til levende data på 1 minutt og 7 sekunder" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="HotLoop Gateway installeres fra EmberNET App Store, fra start til levende data på 1 minutt og 7 sekunder" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Nettleseren din kan ikke spille av denne videoen. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Last den ned</a>.
@@ -73,7 +73,7 @@ Nettleseren din kan ikke spille av denne videoen. <a href="/embernet-install/ins
 
    ![HotLoop-tavlen med levende målere for CPU-, minne- og diskbruk på noden, med Glass i menyen](/embernet-install/hotloop-install-08-board-live.webp)
 
-EmberNet-dokumentasjonen går gjennom den samme installasjonen side for side: [HotLoop Gateway på EmberNet](https://embernet.ai/docs/app-store/hotloop).
+EmberNET-dokumentasjonen går gjennom den samme installasjonen side for side: [HotLoop Gateway på EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
 ## Før du setter en på et ekte anlegg
 

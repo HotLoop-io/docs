@@ -13,7 +13,7 @@ Tutto ciò che è sotto Già disponibile è in Flow oggi. Prossimamente indica c
 - **Test dei flussi accanto ai flussi.** Un flusso viaggia con i test che lo dimostrano e ogni deploy li esegue.
 - **Traccia dei messaggi e replay.** Fate clic su un messaggio di debug, vedete dove è andato e che aspetto aveva a ogni salto, e riproducetelo in una bozza.
 - **Stato durevole.** Fili durevoli che sopravvivono a un kill, un archivio di contesto in SQLite senza cgo e numeri misurati su una vera scheda ARM economica: memoria, tempo di avvio e throughput sostenuto.
-- **Il reparto produttivo.** Sessioni di strumenti su socket grezzi e seriale, nodi di analisi, sotto-diagrammi, replay di un'esecuzione conclusa, un `postgres out` durevole e l'invio alle stazioni, che porta un file di flusso a ogni installazione di Flow che un tenant gestisce in EmberNet.
+- **Il reparto produttivo.** Sessioni di strumenti su socket grezzi e seriale, nodi di analisi, sotto-diagrammi, replay di un'esecuzione conclusa, un `postgres out` durevole e l'invio alle stazioni, che porta un file di flusso a ogni installazione di Flow che un tenant gestisce in EmberNET.
 - **Plugin senza npm.** I plugin firmati si caricano solo se firmati.
 - **Fili tipizzati e accesso per gli agenti.** Flussi come strumenti per gli agenti, con MCP in entrambe le direzioni.
 - **L'editor, riscritto.** Un nuovo editor in Astro e FlowLab per diagrammi, banchi di prova e registratori di dati.

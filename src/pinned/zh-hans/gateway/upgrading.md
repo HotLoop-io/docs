@@ -32,7 +32,7 @@ chart 仓库的索引保留 Gateway 的 chart 直到 4.18.10，因此 `hotloop/h
 
 一次普通的 `helm upgrade`，设备上已有的任何东西都不会变。首次启动时运行五项迁移，每项都只做新增：`0028_unifi_port_cycles`、`0029_energy`、`0030_energy_demand`、`0031_unifi_known_home` 和 `0032_security_levels`。[从 4.24.7 升级](#从-4247-升级)中的两个默认值在这里同样适用。在 4.22.1 上做的备份可以在这里恢复，而在这里做的备份不能恢复到更旧的版本，所以如果可能要回退，请先做备份。
 
-- **chart 现在以只读方式挂载主机，用于设备健康状态。** Gateway 和 Edge 的 chart 会挂载主机的根目录和 `/proc`，让 EmberNet 仪表板可以读取设备的磁盘、CPU 和内存。不会增加任何权限。使用 restricted Pod Security 配置的集群会拒绝 hostPath，所以在那里请在升级前设置 `opcuaServer.dashboard.boxHealth.enabled: false`。具体取值见[安装 Gateway](/zh-hans/gateway/install/#机器健康状况和宿主机挂载)。
+- **chart 现在以只读方式挂载主机，用于设备健康状态。** Gateway 和 Edge 的 chart 会挂载主机的根目录和 `/proc`，让 EmberNET 仪表板可以读取设备的磁盘、CPU 和内存。不会增加任何权限。使用 restricted Pod Security 配置的集群会拒绝 hostPath，所以在那里请在升级前设置 `opcuaServer.dashboard.boxHealth.enabled: false`。具体取值见[安装 Gateway](/zh-hans/gateway/install/#机器健康状况和宿主机挂载)。
 - **已完成的功能现在默认开启。** 凡是 chart 里有该功能的地方，`broker.enabled`、`opcuaServer.enabled`、`reports.enabled`、`backup.enabled`（每天，`backup.interval: 24h`）、包含所有报警通道的 `notify.enabled`、`edgePublish.enabled`、`monitoring.serviceMonitor.enabled`（仅在安装了 Prometheus operator 的 CRD 时才生成）和 `ingress.enabled` 都为 true。Ingress 没有主机名，所以它会响应您的 ingress 类所服务的任何主机：设置 `ingress.hosts[0].host` 可把它固定到一个名称。没有发送目标的报警通道或 edge 发布器会等待并给出说明，管理员在设置的“报警和读数发往何处”中为它指定目标。您自己文件里设置的值仍然优先，每个设为 `false` 的项都不会生成监听器、Service、卷或 Ingress。
 - **新增一个只能读取的登录。** chart 在这个版本首次安装时创建 `embernet-dashboard-read` 及其 Secret `<release>-opcua-dashboard`，并且从不轮换它。
 - **UniFi 命令已存在，但默认关闭。** 五类点位可以向控制台下发命令，每一类在有人启用该变量之前都保持只读。控制台账户必须是本地管理员，这些命令才能工作。

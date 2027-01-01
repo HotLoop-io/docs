@@ -99,7 +99,7 @@ tests:
 
 ### App Store 库
 
-EmberNet App Store 发布一份定义的**目录**。它就是 `https://hotloop.io/protocols/index.json`，加上 `bundles/` 下每个定义一个包。商店用 **ML-DSA-87**（FIPS 204）为每个包签名。商店的公钥内置于每个 HotLoop，所以它签过名的内容无需配置即被信任。`HOTLOOP_PROTOCOL_SIGNERS` 中经典的 Ed25519 签名方仍可作为后备。签名的类型由其长度判断。**Build, Serial protocols, App Store library** 列出它。它对每个条目说明是已包含、已安装、有更新还是可获取。管理员点一下即可安装。节点在保存任何内容之前，会用索引核对包的校验和，并核对其签名。它运行与保存时相同的测试向量。`HOTLOOP_PROTOCOL_CATALOGUE` 让节点指向某个镜像。
+EmberNET App Store 发布一份定义的**目录**。它就是 `https://hotloop.io/protocols/index.json`，加上 `bundles/` 下每个定义一个包。商店用 **ML-DSA-87**（FIPS 204）为每个包签名。商店的公钥内置于每个 HotLoop，所以它签过名的内容无需配置即被信任。`HOTLOOP_PROTOCOL_SIGNERS` 中经典的 Ed25519 签名方仍可作为后备。签名的类型由其长度判断。**Build, Serial protocols, App Store library** 列出它。它对每个条目说明是已包含、已安装、有更新还是可获取。管理员点一下即可安装。节点在保存任何内容之前，会用索引核对包的校验和，并核对其签名。它运行与保存时相同的测试向量。`HOTLOOP_PROTOCOL_CATALOGUE` 让节点指向某个镜像。
 
 目录包含随产品提供的每个定义，这样落后的节点能看到商店有什么。它也包含只存在于目录中的定义（仓库里的 `protocols/`，例如 `atlona-matrix`）。随产品提供的 id 是只读的，所以它的更新随下个版本到达。只在目录中的定义会自行更新。`protopublish publish` 写出目录。它运行每个定义的每个测试向量，并拒绝失败的定义。它签名，并检查刚生成的签名。它写出文件，这些文件随商店网站一起发布。
 
