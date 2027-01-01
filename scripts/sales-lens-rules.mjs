@@ -489,16 +489,13 @@ Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a
       'HotLoop has its own login, since 4.4.0, and every product requires it by default. Running without one is still available, deliberately,'] },
   ],
   'cascade/overview': [
-    { sub: [ws('a retry is a row in the database, not a goroutine praying nobody pulls the plug.'), 'a retry is a row in the database.'] },
-    { sub: [ws("Running JavaScript in every field is a remote code execution bug factory, and we're not opening one."), 'Keeping it out of every other field keeps remote code execution out of them.'] },
     { sub: [ws('opt-in, off by default, and documented down to the field when it lands.'), `opt-in, off by default, and documented down to the field when it lands.
 
-## Where to go next
+## Put Cascade to work on your plant
 
-[Run Cascade](/cascade/running/), run it [with Podman Quadlet](/cascade/quadlet/), or read [the Cascade roadmap](/cascade/roadmap/). ${PLANT}`] },
+Every job Cascade runs finishes after an outage, because every step is checkpointed. [Run Cascade](/cascade/running/), run it [with Podman Quadlet](/cascade/quadlet/), or read [the Cascade roadmap](/cascade/roadmap/). ${PLANT}`] },
   ],
   'flow/overview': [
-    { sub: [ws('a real InfluxDB that we killed for ten minutes.'), 'a real InfluxDB that was stopped for ten minutes.'] },
     { sub: [ws('so you can go disagree with me on your own hardware.'), 'so you can check them on your own hardware.'] },
     { sub: [/\s+It isn't a scheduler\s+benchmark and we won't let anybody quote it as one\./, ''] },
     { sub: [/\s+The\s+idle RSS is about five times the x86 figure above and we don't know why yet\./, ''] },
@@ -821,9 +818,6 @@ add('cascade/status',
   { sub: [ws("1.7.1 makes Cascade an MCP client: an agent step can call the tools of MCP servers you add, and one step calls a single tool."), "1.7.1 makes Cascade an MCP client. An agent step can call the tools of MCP servers you add. One step calls a single tool."] },
   { sub: [ws("Nothing migrates between 1.0.0 and 1.5.1, 1.6.0 adds three tables, and 1.7.1 adds none."), "Nothing migrates between 1.0.0 and 1.5.1. 1.6.0 adds three tables. 1.7.1 adds none."] },
 );
-add('cascade/file-steps',
-  { sub: [ws("The file steps (read, write, list, move, delete, build a CSV or Excel file, read Excel or a PDF's text, and the trigger for a file that shows up) work in one directory, `HOTLOOP_CASCADE_FILES_DIR`, and can't reach anything outside it. They are on: with none named they work in `files/` inside the data directory, and the chart gives them a volume of their own mounted at `/files`."), "The file steps work in one directory, `HOTLOOP_CASCADE_FILES_DIR`, and can't reach anything outside it. They read, write, list, move and delete files. They build a CSV or Excel file, and read Excel or a PDF's text. A trigger fires when a file shows up. They are on. With none named they work in `files/` inside the data directory. The chart gives them a volume of their own mounted at `/files`."] },
-);
 add('releases/cascade-1-7-1',
   { rewrite: 'What this is', text: "1.7.1 makes Cascade an MCP client. Until now, an agent could work Cascade from outside, through the MCP server. Now a workflow can reach the other way. An AI agent step can use the tools of MCP servers somebody else runs. A historian, a maintenance system or a vendor's service all work. The step uses them the way it uses your other workflows." },
   { rewrite: 'Add a server, choose its tools', text: "An MCP server is a new kind of credential, MCP server. Its address and token live in the Credential vault like every other secret. They are sealed, never shown again and never in a log. It speaks the current MCP transports over TLS. It goes out through the egress policy, like every other call a workflow makes. It takes a CA certificate if the server uses your own authority.\n\nOn the agent step, add the server and press Load the tools. Cascade connects and lists what the server offers. You tick the tools the agent may use, or leave every tool on. Refresh asks the server again. A tool you didn't choose is never offered. If the model asks for it anyway, it is told there is no such tool. The server is never called." },
@@ -1022,9 +1016,6 @@ add('iot/api',
 );
 
 // Language Guide fixes, 2026-12-24: HotLoop runs on any low-cost box next to a machine, and no heading or line says caveat.
-add('cascade/overview',
-  { sub: [ws('SQLite on a low-cost ARM box, or'), 'SQLite on a low-cost box, or'] },
-);
 add('flow/overview',
   { sub: [/^### On a low-cost ARM board$/m, '### Results on a low-cost ARM64 box'] },
 );
