@@ -3,9 +3,9 @@ title: "Geführte Integrationen"
 description: "Richten Sie HotLoop auf ein Gerät mit bekannter Adresse, sehen Sie, was darauf ist, und behalten Sie die Punkte. SNMP, BACnet/IP, OPC UA, nur lesend."
 ---
 
-Eine Integration ist der Weg, HotLoop auf eine Art Gerät zu richten, dessen Adresse Sie kennen, ein paar Fragen zu beantworten, zu sehen, was tatsächlich darauf ist, und die gewünschten Punkte zu behalten. Sie legt das Gerät und seine Tags an. Die Entitäten ergeben sich aus den Tags wie bei jedem Tag, sodass die neuen Punkte eine Minute später in der Entitäten-API, in Automatisierungen und auf Glass-Bildschirmseiten erscheinen.
+Sie kennen die Adresse eines Geräts und wollen seine Messwerte heute Nachmittag auf einem Glass-Bildschirm sehen. Eine Integration bringt sie dorthin. Sie zeigen HotLoop das Gerät, beantworten ein paar Fragen und sehen, was darauf ist. Dann behalten Sie die Punkte, die Sie wollen, und die Integration legt das Gerät und seine Tags an. Entitäten ergeben sich aus den Tags, wie bei jedem Tag. Die neuen Punkte sind eine Minute später in der Entitäts-API, in Automatisierungen und auf Glass-Bildschirmen.
 
-Es gibt drei Wege, wie ein Gerät in HotLoop gelangt, und sie sind dafür gedacht, nebeneinander zu bestehen:
+Es gibt drei Wege, wie ein Gerät in HotLoop kommt, und sie sind dafür gedacht, nebeneinander zu bestehen:
 
 | <span class="sr-only">Details</span> | Wer es startet | Was es braucht |
 |---|---|---|
@@ -13,9 +13,9 @@ Es gibt drei Wege, wie ein Gerät in HotLoop gelangt, und sie sind dafür gedach
 | [Netzwerk-Erkennung](/de/iot/network-discovery/) | Das Netzwerk, indem es abgehört wird | Nichts vom Gerät; sie sagt Ihnen, was sie gehört hat und wie HotLoop mit ihm sprechen könnte |
 | **Integrationen** (diese Seite) | Sie, mit einer Adresse | Ein Gerät, das sein eigenes Protokoll beantwortet |
 
-Eine Integration schreibt beim Einrichten nie auf das Gerät, und nichts, was sie anlegt, ist scharfgeschaltet. Ein gefundener Punkt ist ein Punkt, über den noch niemand entschieden hat, dass er angesteuert werden darf, also ist jedes Tag, das eine Einrichtung anlegt, schreibgeschützt, bis jemand es scharfschaltet, eines nach dem anderen, im Tag-Editor, wie ein Tag aus jeder anderen Quelle. Hat eine Person eines scharfgeschaltet, wird es wie jedes Tag über Safe writes beschrieben.
+Eine Integration schreibt beim Einrichten nie auf das Gerät. Nichts, was sie anlegt, ist scharf geschaltet. Ein gefundener Punkt ist ein Punkt, von dem noch niemand entschieden hat, dass er befehligt werden darf. Jedes Tag, das ein Setup anlegt, ist deshalb schreibgeschützt, bis jemand es scharf schaltet. Sie schalten Tags einzeln im Tag-Editor scharf, wie bei einem Tag aus jeder anderen Quelle. Sobald eine Person eines scharf geschaltet hat, wird es wie jedes Tag über Safe writes geschrieben.
 
-## Was es gibt
+## Vier Integrationen werden mitgeliefert, jede gegen einen echten Server nachgewiesen
 
 | Integration | Protokoll | Geprüft mit |
 |---|---|---|
@@ -26,80 +26,132 @@ Eine Integration schreibt beim Einrichten nie auf das Gerät, und nichts, was si
 
 Weitere kommen auf diesem Gerüst hinzu, sobald sie sich gegen einen echten Server beweisen lassen.
 
-## In die andere Richtung
+## HotLoops Messwerte hinaussenden, statt ein Gerät hereinzuholen
 
-Eine Integration holt ein Gerät herein. Um die Messwerte und Ereignisse von HotLoop an einen Kafka-Broker zu senden, siehe [den Kafka-API-Ereignisstrom](/de/iot/historian-targets/#kafka-api-ereignisstrom) unter den Historian-Zielen: Apache Kafka und Redpanda, TLS, SASL, Clientzertifikate, Kerberos und OAuth, mit einer Schema-Registry, falls Sie eine betreiben, die Messwerte auf einem Topic und das Systemprotokoll auf einem anderen. Um sie als OPC UA PubSub (UADP über UDP) zu senden oder die eines Publishers zu lesen, siehe [OPC UA PubSub](/de/iot/protocols/#opc-ua-pubsub-uadp): Eines zu lesen ist ein Gerät mit dem Protokoll `opcua-pubsub`, ohne Einrichtungsablauf, weil ein Datagramm Feldpositionen trägt und keine Namen.
+Eine Integration holt ein Gerät herein. Um die Messwerte und Ereignisse von HotLoop an einen Kafka-Broker zu senden, siehe [den Kafka-API-Ereignisstrom](/de/iot/historian-targets/#kafka-api-ereignisstrom) unter den Historian-Zielen. Er deckt Apache Kafka und Redpanda mit TLS, SASL, Client-Zertifikaten, Kerberos und OAuth ab. Er ergänzt eine Schema-Registry, wenn Sie eine betreiben, mit den Messwerten in einem Topic und dem Systemprotokoll in einem anderen.
+
+Um sie als OPC UA PubSub (UADP über UDP) zu senden oder die eines Publishers zu lesen, siehe [OPC UA PubSub](/de/iot/protocols/#opc-ua-pubsub-uadp). Einen zu lesen ist ein Gerät mit dem Protokoll `opcua-pubsub`. Es hat keinen Einrichtungsablauf, denn ein Datagramm trägt Feldpositionen und keine Namen.
 
 ## SNMP
 
-Für einen Switch, eine USV, eine PDU, einen Energiezähler oder alles, was einen SNMP-Agenten ausführt. Die Fragen richten sich nach der Version: v2c fragt nach einer Community, v3 nach einem Benutzer und nur den Passphrasen, die seine Sicherheitsstufe braucht. Es gibt keine Standard-Community.
+Nutzen Sie es für einen Switch, eine USV, eine PDU, einen Leistungsmesser oder alles, was einen SNMP-Agenten betreibt. Die Fragen richten sich nach der Version, und es gibt keine Standard-Community:
 
-Die Sonde durchläuft die system-Gruppe, die Schnittstellentabellen, die Host-Ressourcen, die Lasttabelle und die extend-Ausgaben eines SNMP-Agenten, also die Objekte, die HotLoop benennen kann, und zeigt jedes mit dem, was der Agent als aktuellen Inhalt angab. Sie **schlägt** die vor, die jemand haben will, der auf ein neues Gerät zeigt: Name, Standort und Betriebszeit des Geräts (in Sekunden, nicht in den Hundertsteln des Agenten), Betriebszustand und Fehlerzahlen jeder Schnittstelle, ihre Byte-Zähler (die 64-Bit-Zähler, wo der Agent sie hat), die Lastmittelwerte und alle extend-Zeilen. In ihren Hinweisen steht, wie viele der vorgeschlagenen Punkte Zähler sind, denn ein Zähler in einem Diagramm braucht eine Rate.
+* Version 2c fragt nach einer Community.
+* Version 3 fragt nach einem Benutzer und nur den Passphrasen, die ihre Sicherheitsstufe braucht.
 
-Alles andere, was der Agent hat, ist weiterhin lesbar: Richten Sie es von Hand als Tag ein, dessen Adresse die OID ist. Siehe [den SNMP-Treiber](/de/iot/protocols/#snmp), was ein Tag wird, was ein fehlendes Objekt bewirkt und warum eine falsche v2c-Community wie ein totes Gerät aussieht.
+Der Probe durchläuft die Systemgruppe, die Schnittstellentabellen, die Host-Ressourcen, die Lasttabelle und die Extend-Ausgaben eines SNMP-Agenten. Das sind die Objekte, die HotLoop benennen kann. Der Probe zeigt jedes mit dem, was der Agent sagte, dass er gerade hält. Er **schlägt** die vor, die jemand haben will, der auf ein neues Gerät zeigt:
 
-Das Einrichten liest nur. Ein Tag, das Sie scharfschalten, wird mit einem SNMP SET über Safe writes beschrieben: siehe [den SNMP-Treiber](/de/iot/protocols/#snmp).
+* Name, Standort und Betriebszeit des Geräts, in Sekunden angezeigt und nicht in den Hundertsteln des Agenten.
+* Den Betriebszustand und die Fehlerzähler jeder Schnittstelle.
+* Die Byte-Zähler jeder Schnittstelle, die 64-Bit-Zähler, wo der Agent sie hat.
+* Die Lastmittelwerte.
+* Alle Extend-Zeilen.
+
+Die Hinweise des Probes sagen, wie viele vorgeschlagene Punkte Zähler sind, denn ein Zähler in einem Diagramm will eine Rate.
+
+Alles andere, was der Agent hat, bleibt lesbar. Richten Sie es von Hand als Tag ein, dessen Adresse die OID ist. [Der SNMP-Treiber](/de/iot/protocols/#snmp) behandelt, was ein Tag wird und was ein fehlendes Objekt bewirkt. Er sagt auch, warum eine falsche v2c-Community wie ein totes Gerät aussieht.
+
+Die Einrichtung liest nur. Ein Tag, das Sie scharf schalten, wird mit einem SNMP-SET über Safe writes geschrieben: siehe [den SNMP-Treiber](/de/iot/protocols/#snmp).
 
 ## BACnet/IP
 
-Für einen Gebäudeautomations-Controller, einen Zähler, einen Thermostat: alles im IP-Netzwerk, das BACnet spricht. Die Fragen sind die Adresse des Geräts, die Geräteinstanz, falls Sie sie kennen (HotLoop weist dann ein anderes Gerät ab, das unter dieser Adresse antwortet), und von welcher Netzwerkkarte aus gesendet wird, wenn die Maschine zwei hat.
+Nutzen Sie es für einen Gebäudeautomations-Controller, einen Zähler, einen Thermostat oder alles im IP-Netzwerk, das BACnet spricht. Die Fragen sind:
 
-Die Sonde fragt das Gerät, wer es ist, liest seine Objektliste und liest jedes analoge, binäre und Multi-State-Objekt, das sie findet (und die Integer-, Large-Analog-, Accumulator- und Zeichenketten-Werte): Name, Beschreibung, Einheiten, aktueller Wert und Statusflags. Sie zeigt jedes mit dem, was sie gerade gelesen hat, und schlägt die ersten hundert vor. Einheiten kommen als Bezeichnung und, wo sie eine bedeuten, als Geräteklasse an, sodass ein Eingang `degrees-celsius` eine Temperatur in `°C` ist.
+* Die Adresse des Geräts.
+* Die Geräteinstanz, wenn Sie sie kennen. HotLoop lehnt dann ein anderes Gerät ab, das an dieser Adresse antwortet.
+* Von welcher Netzwerkkarte gesendet wird, wenn der Rechner zwei hat.
 
-In ihren Hinweisen steht, wie viele Objekte einen Fehler melden (sie lesen schlecht, bis das Gerät ihn löscht) und wie viele außer Betrieb sind (sie lesen unsicher, weil der Wert der ist, der ihnen geschrieben wurde). Die Beschreibung eines Multi-State-Objekts listet seine Zustände auf, und sein Beispiel zeigt den Zustand zusätzlich zur Zahl.
+Der Probe fragt das Gerät, wer es ist, und liest seine Objektliste. Dann liest er:
 
-Das Einrichten liest nur. Ein Tag, das Sie scharfschalten, wird mit WriteProperty über Safe writes beschrieben, mit der Priorität, die seine Adresse nennt. HotLoop erreicht kein Gerät hinter einem BACnet-Router: siehe [den BACnet/IP-Treiber](/de/iot/protocols/#bacnetip) dazu, was abgedeckt ist und was nicht.
+* Jedes analoge, binäre und Multi-State-Objekt, das er findet.
+* Die Werte vom Typ Integer, Large Analog, Accumulator und Character String.
+
+Bei jedem liest er den Namen, die Beschreibung, die Einheiten, den aktuellen Wert und die Statusflags. Er zeigt jedes mit dem, was er gerade gelesen hat, und schlägt die ersten hundert vor. Einheiten kommen als Bezeichnung und, wo sie eine meinen, als Geräteklasse herüber. Ein `degrees-celsius`-Eingang ist deshalb eine Temperatur in `°C`.
+
+Die Hinweise des Probes sagen, wie viele Objekte einen Fehler melden und wie viele außer Betrieb sind. Ein Objekt mit Fehler liest sich schlecht, bis das Gerät ihn löscht. Ein Objekt außer Betrieb liest sich ungewiss, denn sein Wert ist das, was hineingeschrieben wurde. Die Beschreibung eines Multi-State-Objekts listet seine Zustände auf, und seine Stichprobe zeigt den Zustand ebenso wie die Zahl.
+
+Die Einrichtung liest nur. Ein Tag, das Sie scharf schalten, wird mit WriteProperty über Safe writes geschrieben, mit der Priorität, die seine Adresse nennt. HotLoop erreicht kein Gerät hinter einem BACnet-Router. Siehe [den BACnet/IP-Treiber](/de/iot/protocols/#bacnetip), was abgedeckt ist und was nicht.
 
 ## CODESYS
 
-Für eine SPS, die eine CODESYS-Control-Runtime ausführt. Die Fragen sind die von OPC UA (Adresse, Sicherheit, Benutzername und Passwort, wenn die Benutzerverwaltung der SPS aktiv ist) und, nur falls Sie sie brauchen, der aufzulistende Teil der Anwendung, die Namen von SPS und Anwendung und wie viele Elemente eines Arrays aufgelistet werden.
+Nutzen Sie es für eine SPS, die eine CODESYS-Control-Laufzeit betreibt. Die Fragen sind die von OPC UA. Es sind die Adresse, die Sicherheit und ein Benutzername und Passwort, wenn die Benutzerverwaltung der SPS an ist. Drei weitere sind optional:
 
-Die Sonde verbindet sich mit dem OPC-UA-Server der Runtime, findet die SPS und ihre Anwendung und listet die Variablen auf, die die Anwendung exportiert (ihre Symbol Configuration), unter den Namen, die der Programmierer geschrieben hat, mit ihren Typen und ob jede beschreibbar ist. Sie schlägt die eigenen Variablen der Anwendung vor, nicht die Elemente ihrer Puffer, und sagt in ihren Hinweisen, wie viele Arrays sie nur teilweise aufgelistet hat. Eine SPS, die nichts exportiert, bekommt gesagt, wie man etwas exportiert.
+* Der aufzulistende Teil der Anwendung.
+* Die Namen von SPS und Anwendung.
+* Wie viele Elemente eines Arrays aufgelistet werden.
 
-Ein CODESYS-Gerät wird einmal pro Sekunde gelesen, so oft, wie der Treiber den OPC-UA-Server der Runtime bittet, jede Variable zu beobachten, sodass ein Bildschirm der SPS höchstens etwa eine Sekunde hinterherhinkt. Der Standard der Runtime selbst sind fünf Sekunden, was für einen Bildschirm langsam ist: Eine Pumpe startet, und die Seite sagt es fünf Sekunden später. Ändern Sie das Abfrageintervall des Geräts oder sein `samplingIntervalMs`, um mehr zu verlangen; die Untergrenze, an die jedes Gerät gebunden ist, und die OperationLimits des Servers gelten weiterhin.
+Der Probe verbindet sich mit dem OPC-UA-Server der Laufzeit und findet die SPS und ihre Anwendung. Er listet die Variablen auf, die die Anwendung exportiert (ihre Symbolkonfiguration), unter den Namen, die der Programmierer geschrieben hat. Jede kommt mit ihrem Typ und damit, ob sie beschrieben werden kann. Er schlägt die eigenen Variablen der Anwendung vor und nicht die Elemente ihrer Puffer. Seine Hinweise sagen, wie viele Arrays er nur teilweise aufgelistet hat. Einer SPS, in der nichts exportiert ist, wird gesagt, wie man etwas exportiert.
 
-Richten Sie mit `"dashboard": true` in der Anfrage ein, und die Punkte, die Sie behalten, bekommen außerdem eine nach dem Gerät benannte Glass-Bildschirmseite: eine Überschrift, einen Trend der Zahlen, die sich bewegen, die Alarme des Geräts und eine Wertkarte für jeden Punkt unter einer Überschrift für seine Variablenliste. Es ist ein erster Bildschirm, gebaut aus dem Programm, wie es ist, und er wird wie jede Glass-Bildschirmseite bearbeitet. Nichts darauf steuert irgendetwas, und jeder Tag bleibt schreibgeschützt, bis er scharfgeschaltet wird.
+Ein CODESYS-Gerät wird einmal pro Sekunde gelesen. So oft bittet der Treiber den OPC-UA-Server der Laufzeit, jede Variable anzusehen. Ein Bildschirm liegt deshalb etwa eine Sekunde hinter der SPS und nicht mehr. Der eigene Standard der Laufzeit ist fünf Sekunden, und das ist für einen Bildschirm langsam. Eine Pumpe startet, und die Seite sagt es fünf Sekunden später. Ändern Sie das Abfrageintervall des Geräts oder sein `samplingIntervalMs`, um mehr zu verlangen. Die Untergrenze, an die jedes Gerät gebunden ist, und die OperationLimits des Servers gelten weiterhin.
 
-Eine SPS, deren Runtime neu startet oder auf die ein neues Programm geladen wird, wird von selbst wieder aufgenommen: Siehe [den CODESYS-Treiber](/de/iot/protocols/#codesys).
+Fügen Sie der Einrichtungsanfrage `"dashboard": true` hinzu, und die Punkte, die Sie behalten, bekommen auch einen Glass-Bildschirm. Er ist nach dem Gerät benannt und hat:
 
-## Der Ablauf
+* Eine Überschrift.
+* Einen Trend der Zahlen, die sich bewegen.
+* Die Alarme des Geräts.
+* Eine Wertkarte für jeden Punkt, unter einer Überschrift für seine Variablenliste. Es ist ein erster Bildschirm, der aus dem Programm gebaut wird, wie es ist, und er wird wie jeder Glass-Bildschirm bearbeitet. Nichts darauf befehligt irgendetwas, und jedes Tag ist weiterhin schreibgeschützt, bis es scharf geschaltet wird.
 
-Drei Aufrufe, der Reihe nach, und die ersten beiden speichern nichts.
+Eine SPS mit neu startender Laufzeit oder einem neu heruntergeladenen Programm wird von selbst wieder aufgenommen. Siehe [den CODESYS-Treiber](/de/iot/protocols/#codesys).
 
-1. **Fragen.** `GET /api/integrations` listet jede Integration und ihre Fragen auf. Jede Frage hat eine Art (`text`, `number`, `bool`, `choice` oder `secret`), einen Standardwert, die Angabe, ob sie erforderlich ist, und, wenn sie erst nach einer anderen Antwort zählt, `showWhen`. Ein Bildschirm wird daraus und aus nichts sonst gezeichnet, weshalb eine neue Integration keinen neuen Bildschirm braucht.
-2. **Ansehen.** `POST /api/integrations/{id}/probe` nimmt die Antworten, prüft sie, verbindet sich mit dem echten Gerät über den eigenen Treiber der Integration und meldet, was es ist und was es hat: einen vorgeschlagenen Namen, was es über sich selbst sagt, lesenswerte Hinweise und jeden gefundenen Punkt als Tag-förmigen Datensatz mit einem `sample` des Gelesenen, sodass Sie ihn mit der Zahl auf dem Display der Maschine selbst vergleichen können.
-3. **Behalten.** `POST /api/integrations/{id}/setup` nimmt dieselben Antworten und die Namen der zu behaltenden Punkte (ohne Nennung behält es die als `suggested` markierten), legt das Gerät und seine Tags an und lädt die Runtime neu. Das Gerät ist aktiviert und wird abgefragt. Eine Integration, die eine erste Glass-Bildschirmseite anlegen kann (CODESYS), tut das, wenn die Anfrage `"dashboard": true` enthält, und antwortet mit der ID der Glass-Bildschirmseite.
+## Drei Aufrufe führen von einer Adresse zu einem Gerät mit Tags
 
-Die Einrichtung sieht sich das Gerät erneut an, statt der Sonde zu trauen. Was ein Client vor einer Minute gefunden zu haben glaubt, ist eine Behauptung, und die Punkte werden gegen das Gerät geprüft, wie es beim Anlegen ist. Ein Name, den es nicht gibt, ist ein `400`, kein übersprungener Punkt, weil jemand ihn ausdrücklich verlangt hat.
+Die ersten beiden Aufrufe speichern nichts.
 
-Eine Einrichtung, die auf halbem Weg scheitert (das Gerät gespeichert, die Tags nicht), entfernt das Gerät, das sie gerade angelegt hat. Ein bereits vorhandenes Gerät wird mit einem `400` abgelehnt, statt überschrieben zu werden: Um einem vorhandenen Gerät Punkte hinzuzufügen, nutzen Sie sein Browse und Import.
+1. **Fragen.** `GET /api/integrations` listet jede Integration und ihre Fragen auf. Jede Frage hat eine Art (`text`, `number`, `bool`, `choice` oder `secret`), einen Standardwert und ob sie erforderlich ist. Wenn sie erst nach einer anderen Antwort zählt, hat sie `showWhen`. Ein Bildschirm wird daraus gezeichnet und aus nichts sonst, darum braucht eine neue Integration keinen neuen Bildschirm.
+2. **Ansehen.** `POST /api/integrations/{id}/probe` nimmt die Antworten und prüft sie. Es verbindet sich mit dem Treiber der Integration mit dem echten Gerät und meldet, was es ist und was es hat. Der Bericht enthält einen vorgeschlagenen Namen, was das Gerät über sich selbst sagt, und lesenswerte Hinweise. Er enthält auch jeden gefundenen Punkt als Tag-förmigen Datensatz mit einem `sample` dessen, was gelesen wurde. Sie können das mit der Zahl auf der eigenen Anzeige der Maschine vergleichen.
+3. **Behalten.** `POST /api/integrations/{id}/setup` nimmt dieselben Antworten und die Namen der Punkte, die behalten werden.
+   * Keine genannten behält die mit der Markierung `suggested`.
+   * Es legt das Gerät und seine Tags an und lädt die Laufzeit neu, damit das Gerät aktiviert ist und abgefragt wird.
+   * Eine Integration, die einen ersten Glass-Bildschirm anlegen kann (CODESYS), tut das, wenn die Anfrage `"dashboard": true` enthält. Sie antwortet dann mit der ID des Glass-Bildschirms.
+
+Die Einrichtung sieht das Gerät erneut an, statt dem Probe zu trauen. Die Vorstellung eines Clients davon, was er vor einer Minute gefunden hat, ist eine Behauptung. Die Punkte werden gegen das Gerät geprüft, wie es ist, wenn das Gerät angelegt wird. Ein Name, der nicht darauf ist, ist ein `400` und kein übersprungener Punkt, denn jemand hat ihn namentlich verlangt.
+
+Eine Einrichtung, die auf halbem Weg scheitert, mit gespeichertem Gerät und ohne Tags, entfernt das Gerät, das sie gerade angelegt hat. Ein Gerät, das schon existiert, wird mit einem `400` abgelehnt und nie überschrieben. Um einem vorhandenen Gerät Punkte hinzuzufügen, nutzen Sie sein Browse und Import.
 
 ## Antworten werden geprüft, bevor etwas versucht wird
 
-Das Gerüst prüft jede Antwort gegen ihre Frage, bevor eine Integration sie sieht, und meldet alle Probleme auf einmal, sodass ein Formular nur einmal korrigiert werden muss:
+Das Framework prüft jede Antwort gegen ihre Frage, bevor eine Integration sie sieht, und meldet jedes Problem auf einmal. Ein Formular wird einmal korrigiert und nicht einmal pro Fehler:
 
-* eine erforderliche Frage, die leer ist, ergibt "X is required";
-* eine Zahl muss eine ganze Zahl im Bereich der Frage sein, eine Auswahl muss eine ihrer Möglichkeiten sein, ein bool muss ein bool sein;
-* eine Antwort auf eine Frage, die die Integration nicht stellt, wird abgelehnt, nicht ignoriert, denn ein falsch geschriebenes `pasword`, das wortlos verworfen wird, ist ein Gerät, das sich nicht anmelden kann, ohne dass es einen Hinweis gibt, warum;
-* ein Geheimnis darf nicht der Platzhalter `[redacted]` sein, den die API anstelle eines gespeicherten zeigt. Ihn zurückzusenden würde den Platzhalter als Passwort speichern;
-* eine Frage, die nicht angezeigt wird (`showWhen`), wird ignoriert und ist nicht erforderlich.
+* Eine erforderliche Frage, die leer ist, ist „X is required“.
+* Eine Zahl muss eine ganze Zahl innerhalb des Bereichs der Frage sein.
+* Eine Auswahl muss eine ihrer Auswahlmöglichkeiten sein.
+* Ein Bool muss ein Bool sein.
+* Eine Antwort auf eine Frage, die die Integration nicht stellt, wird abgelehnt und nicht ignoriert. Ein falsch geschriebenes `pasword`, das ohne ein Wort verworfen wird, ist ein Gerät, das sich ohne Hinweis nicht anmelden kann.
+* Ein Secret darf nicht der Platzhalter `[redacted]` sein, den die API anstelle eines gespeicherten zeigt. Ihn zurückzusenden würde den Platzhalter als Passwort speichern.
+* Eine Frage, die nicht angezeigt wird (`showWhen`), wird ignoriert und ist nicht erforderlich.
 
-Zugangsdaten werden so gehalten wie die eines Geräts: im Ruhezustand versiegelt, wenn HotLoop einen Siegelschlüssel hat, und in jeder API-Antwort und jedem Fehler verborgen. Eine Sonde speichert nie, was ihr gegeben wurde.
+Zugangsdaten werden so gehalten wie die eines Geräts. Sie werden im Ruhezustand versiegelt, wenn HotLoop einen Siegelschlüssel hat, und vor jeder API-Antwort und jedem Fehler verborgen. Ein Probe speichert nie, was ihm gegeben wurde.
 
-## Wenn das Gerät nicht antwortet
+## Ein Gerät, das nicht antwortet, bekommt die eigene Meldung des Treibers
 
-`502`, mit dem, was schiefging: "could not reach the device: ..." wenn nichts verbunden wurde, "connected, but could not list its points: ..." wenn es verbunden war und dann nicht antwortete. Das ist die Antwort des Geräts, die es zu lesen gilt, kein Fehler in HotLoop und keine fehlerhafte Anfrage. Ein geschlossener Port, eine falsche Community oder eine Firewall enden alle hier, und die Meldung stammt vom Treiber selbst.
+Die Antwort ist ein `502` mit dem, was schiefging, und sie lautet „could not reach the device: ...“, wenn sich nichts verbunden hat, und „connected, but could not list its points: ...“, wenn es sich verbunden und dann nicht geantwortet hat. Das ist die Antwort des Geräts zum Lesen, kein Fehler in HotLoop und keine schlechte Anfrage. Ein geschlossener Port, eine falsche Community oder eine Firewall enden alle hier, und die Meldung ist die des Treibers selbst.
 
-## Wo es im Produkt sitzt
+## Wer proben und einrichten darf
 
-Sonde und Einrichtung greifen von der HotLoop-Box aus über das Netzwerk, daher brauchen beide `devices.write`, genau wie das Speichern eines Geräts. Das Auflisten braucht `devices.read`. Jedes Produkt bringt sie mit. Die Routen stehen in [der HTTP-API](/de/iot/api/#integrationen).
+Jedes Produkt trägt zwei Berechtigungen:
 
-## Eine hinzufügen
+* `devices.write` für Probe und Einrichtung, die von der HotLoop-Box aus über das Netzwerk greifen. Auch das Speichern eines Geräts braucht sie.
+* `devices.read` zum Auflisten.
 
-* `Info()` sagt, was sie ist: ID, Name, das Protokoll des Treibers, wie nach der Adresse gefragt wird, und die Fragen;
-* `Configure()` macht aus geprüften Antworten eine Adresse und den eigenen Konfigurationsblock des Treibers und weist zurück, was eine Frage nicht ausdrücken kann;
+Die Routen stehen in [der HTTP-API](/de/iot/api/#integrationen).
+
+## Eine Integration für ein Protokoll hinzufügen, das Sie gegen einen echten Server nachweisen können
+
+Eine Integration ist ein Go-Typ mit drei Methoden und einem `Register`-Aufruf in seinem `init`:
+
+* `Info()` sagt, was sie ist: ID, Name, das Protokoll des Treibers, wie nach der Adresse gefragt wird, und die Fragen.
+* `Configure()` macht aus geprüften Antworten eine Adresse und den eigenen Konfigurationsblock des Treibers. Es lehnt ab, was eine Frage nicht ausdrücken kann.
 * `Discover()` erreicht das echte Gerät und meldet, was darauf ist.
 
-Das Gerüst weist beim Start eine Integration ab, die kein Katalogeintrag sein kann: eine doppelte ID, ein Protokoll, das das Modell nicht deklariert, eine Frage ohne Bezeichnung, eine Auswahl ohne Möglichkeiten, einen Standardwert, der keine gültige Antwort ist, oder ein `showWhen`, das eine nicht vorhandene Frage benennt. Ein Test verpflichtet außerdem jede Integration auf ein Protokoll mit einkompiliertem Treiber.
+Beim Start lehnt das Framework eine Integration ab, die kein Katalogeintrag sein kann. Das sind die Fälle:
 
-Wo es keinen echten Server zum Ausführen gibt, gibt es keine Integration, und die [Roadmap](/de/roadmap/) sagt, welche auf Hardware warten.
+* Eine doppelte ID.
+* Ein Protokoll, das das Modell nicht deklariert.
+* Eine Frage ohne Bezeichnung.
+* Eine Auswahl ohne Auswahlmöglichkeiten.
+* Ein Standardwert, der keine gültige Antwort ist.
+* Ein `showWhen`, das eine Frage nennt, die es nicht gibt.
+
+Ein Test bindet außerdem jede Integration an ein Protokoll mit einkompiliertem Treiber.
+
+Wo es keinen echten Server zum Ausführen gibt, gibt es keine Integration. Die [Roadmap](/de/roadmap/) sagt, welche auf Hardware warten.

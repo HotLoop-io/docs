@@ -3,9 +3,15 @@ title: "Allarmi di un PLC CODESYS"
 description: "Vedi gli allarmi propri di un PLC CODESYS nella lista allarmi di HotLoop. Riconoscine uno in HotLoop e il gestore allarmi del PLC lo riceve."
 ---
 
-Un progetto CODESYS può avere una configurazione degli allarmi: gruppi e classi di allarme, e allarmi che controllano una variabile. Il gestore allarmi del PLC tiene gli allarmi attivi. Tiene quelli in attesa di essere riconosciuti. Tiene quelli riconosciuti mentre la condizione persiste. HotLoop li mostra nella sua lista allarmi. Un riconoscimento fatto in HotLoop torna al gestore allarmi del PLC. Non c'è nulla da attivare. Un dispositivo CODESYS legge gli allarmi del suo PLC dal momento in cui è connesso. Un PLC che non ne ha da dare viene lasciato in pace.
+:::note[Comprende anche ciò che sta arrivando]
+Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+:::
 
-## Che cosa serve al PLC
+Il tuo PLC CODESYS sa già quali allarmi sono attivi e quali aspettano un riconoscimento. HotLoop li mette nel suo elenco allarmi accanto a tutti gli altri, così gli operatori lavorano da un'unica lista. Un riconoscimento fatto in HotLoop torna al gestore allarmi del PLC. Un dispositivo CODESYS legge gli allarmi del suo PLC dal momento in cui è connesso, quindi non c'è nulla da attivare. Un PLC che non ne ha da dare viene lasciato in pace.
+
+Un progetto CODESYS può contenere una Alarm Configuration: gruppi, classi e allarmi che osservano una variabile. Il gestore allarmi tiene gli allarmi attivi, quelli in attesa di riconoscimento e quelli riconosciuti mentre la condizione persiste.
+
+## Aggiungi un blocco al progetto e gli allarmi del PLC arrivano in HotLoop
 
 Il progetto richiede la libreria HotLoop Alarms (`hotloop-transmitter/alarms`, installata nel repository delle librerie CODESYS). Richiede anche un blocco di essa:
 
@@ -20,17 +26,17 @@ END_VAR
 GVL_HLAL.Alarms(bEnable := TRUE);
 ```
 
-Aggiungi la lista di variabili globali alla configurazione dei simboli, come ogni variabile che HotLoop legge. Il blocco è un client del gestore allarmi. Legge le interfacce proprie del gestore, quindi non c'è codice generato. Non serve una libreria di connettore allarmi OPC UA. Copia gli allarmi attivi del gestore in una tabella di variabili semplici (`aAlarms`, 64 righe). Il server OPC UA del runtime esporta quella tabella come ogni altra.
+Aggiungi l'elenco delle variabili globali alla Symbol Configuration, come qualsiasi variabile che HotLoop legge. Il blocco è un client del gestore allarmi e legge le sue interfacce proprie. Non c'è codice generato e non serve alcuna libreria di connettore allarmi OPC UA. Copia gli allarmi attivi in una tabella di variabili semplici (`aAlarms`, 64 righe) che il server OPC UA del runtime esporta come ogni altra.
 
-HotLoop trova il blocco da ciò che contiene: una variabile `aAlarms` e una variabile `udiAckRequest` nello stesso oggetto. Cerca sotto le liste di variabili globali e i programmi dell'applicazione. Un'opzione del dispositivo lo indica quando un progetto è così grande che la ricerca non dovrebbe partire:
+HotLoop trova il blocco da ciò che contiene: una variabile `aAlarms` e una variabile `udiAckRequest` nello stesso oggetto. Cerca sotto gli elenchi di variabili globali e i programmi dell'applicazione. In un progetto grande puoi nominare il blocco in un'opzione del dispositivo, così la ricerca non viene eseguita:
 
 ```json
 { "alarmSymbol": "GVL_HLAL.Alarms" }
 ```
 
-## Che cosa ne fa HotLoop
+## HotLoop crea un allarme per ciascuno e rimanda il tuo riconoscimento
 
-Una volta al secondo la sincronizzazione degli allarmi chiede a ogni dispositivo CODESYS la sua tabella. Il driver legge la tabella solo quando il PLC dice che è cambiata (`udiChanges`). Così un PLC tranquillo costa due variabili. Per ogni allarme HotLoop crea un allarme proprio la prima volta che lo vede. Ha la condizione `plc`, è elencato con gli altri e si può mettere in pausa e notificare come ogni altro. Prende il nome dal messaggio del gestore allarmi. Se il progetto non ne dà, prende il nome dal gruppo e dal numero dell'allarme.
+Una volta al secondo la sincronizzazione degli allarmi chiede la tabella a ogni dispositivo CODESYS. Il driver la legge solo quando il PLC segnala un cambiamento (`udiChanges`): un PLC tranquillo costa quindi due variabili. HotLoop crea un allarme proprio la prima volta che vede ciascuno. Ha la condizione `plc`, compare nell'elenco con gli altri, e si mette in pausa e notifica come ogni altro. Prende il nome dal messaggio del gestore allarmi; quando il progetto non ne dà, prende quello del gruppo e del numero dell'allarme.
 
 | Il gestore allarmi del PLC dice | HotLoop mostra |
 |---|---|
@@ -39,16 +45,16 @@ Una volta al secondo la sincronizzazione degli allarmi chiede a ogni dispositivo
 | In attesa di conferma (3), oppure inattivo e non riconosciuto (5) | tornato normale, in attesa di essere riconosciuto, che sia stato riconosciuto o no mentre era attivo |
 | non è nella tabella | normale |
 
-Un riconoscimento fatto in HotLoop viene scritto nelle variabili di comando del blocco. Questo include la lista allarmi, un pulsante di notifica e lo strumento MCP. Il blocco lo esegue tramite il gestore allarmi: `SetAcknowledge` sull'allarme, trovato dal suo numero interno. Un riconoscimento o una conferma fatti nel PLC (una tabella allarmi WebVisu) arrivano nel verso opposto. Arrivano come lo stato qui sopra, e HotLoop lo registra come riconosciuto da `plc`.
+Un riconoscimento fatto in HotLoop viene scritto nelle variabili di comando del blocco. Può venire dall'elenco allarmi, da un pulsante di notifica o dallo strumento MCP. Il blocco lo esegue tramite il gestore allarmi: chiama `SetAcknowledge` sull'allarme, trovato dal suo numero interno. Una conferma o un riconoscimento fatto nel PLC arriva come lo stato sopra: una tabella allarmi WebVisu è un posto dove accade. HotLoop lo registra come riconosciuto da `plc`.
 
-Il riconoscimento è dell'operatore, quindi non passa da Safe writes. Richiede il diritto di riconoscere gli allarmi. Richiede anche le variabili di comando del blocco esportate in lettura e scrittura nella configurazione dei simboli. Altrimenti il runtime rifiuta la scrittura e HotLoop registra il perché.
+Il riconoscimento è dell'operatore, quindi non passa da Safe writes. Richiede il diritto di riconoscere gli allarmi e le variabili di comando del blocco esportate in lettura e scrittura nella Symbol Configuration. Altrimenti il runtime rifiuta la scrittura, e HotLoop registra il perché.
 
-La classe di allarme decide quali stati esistono. Una classe che non riconosce nulla riporta un allarme a normale nel momento in cui la sua condizione cessa. È il valore predefinito di una classe creata a mano. Non c'è nulla da riconoscere nel PLC. Una classe con un metodo di riconoscimento (`ACK_REP_ACK` nelle prove) dà gli stati qui sopra.
+La classe dell'allarme decide quali stati esistono. Una classe che non riconosce nulla riporta un allarme alla normalità nel momento in cui la sua condizione cessa. È il valore predefinito di una classe creata a mano, quindi il PLC non ha nulla da riconoscere. Una classe con un metodo di riconoscimento (`ACK_REP_ACK`) dà gli stati sopra.
 
-## Orari
+## I timestamp di qualsiasi unità arrivano all'ora giusta
 
-Il gestore allarmi marca l'ora con un TIMESTAMP CODESYS. La sua guida dice che è lo stesso tipo di numero dell'ora di sistema, e non indica un'unità. Un runtime 4.22 marca passi di 100 nanosecondi dal 1601, come un'ora di file di Windows. HotLoop legge l'unità dalla dimensione del numero. Così si leggono anche secondi, millisecondi, microsecondi e nanosecondi dal 1970.
+Il gestore allarmi appone un TIMESTAMP CODESYS, e la sua guida non dà alcuna unità. È lo stesso tipo di numero dell'ora di sistema. Un runtime 4.22 marca a passi di 100 nanosecondi dal 1601, come un'ora di file Windows. HotLoop legge l'unità dalla dimensione del numero: si leggono quindi anche secondi, millisecondi, microsecondi e nanosecondi dal 1970.
 
 ## Contro che cosa è stato eseguito
 
-Un vero runtime CODESYS Control for Linux SL 4.22.0.0 con una configurazione allarmi di due allarmi digitali. Ha una classe di allarme con il metodo `ACK_REP_ACK`. La libreria HotLoop Alarms è installata come ce l'ha un cliente. Il primo allarme ha percorso tutta la strada. HotLoop lo ha sollevato quando la sua variabile è scattata. Un riconoscimento in HotLoop è stato riletto come attivo e riconosciuto nella tabella del PLC. Dopo il ripristino, HotLoop lo ha mostrato in attesa della sua conferma. Una conferma in HotLoop ha svuotato la tabella del PLC, e HotLoop ha mostrato normale. Il secondo allarme ha percorso l'altro ordine.
+Un vero runtime CODESYS Control for Linux SL 4.22.0.0 ha eseguito due allarmi digitali in una classe con il metodo `ACK_REP_ACK`. La libreria HotLoop Alarms era installata come ce l'ha un cliente. Il primo allarme ha percorso l'intero cammino: HotLoop l'ha sollevato quando la sua variabile è scattata, e un riconoscimento in HotLoop si è riletto come attivo e riconosciuto nella tabella del PLC. Dopo il reset, HotLoop lo ha mostrato in attesa della sua conferma. Una conferma in HotLoop ha svuotato la tabella del PLC mentre HotLoop mostrava normale. Il secondo allarme ha seguito l'altro ordine.
