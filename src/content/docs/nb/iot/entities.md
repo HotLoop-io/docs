@@ -1,17 +1,23 @@
 ---
-title: "Entiteter"
-description: "Entitetsregisteret som alle automatiseringer, hjelpere, skript og skjermbilder bygger på: faste id-er, domener, tjenester og API-et som leser dem."
+title: "Entiteter med faste id-er"
+description: "Entitetsregisteret som hver automasjon, hjelper, skript og skjerm bygger på: id-er som aldri endrer seg, domener, tjenester og API-et som leser dem."
+sidebar:
+  label: "Entiteter"
 ---
 
-Entitetsregisteret og motoren som beregner tilstanden til entitetene er grunnmuren som alle automatiseringer, hjelpere, skript og skjermbilder i HotLoop bygger på.
+:::note[Dekker også det som kommer]
+Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+:::
+
+Teamet ditt snakker om temperaturen i sone 1 og kjørebryteren til transportbåndet, mens en driver snakker om registre. Entitetsregisteret gir hvert punkt og hver maskin et navn som aldri endrer seg. Motoren bak beregner tilstanden som hver automasjon, hjelper, skript og skjerm i HotLoop leser.
 
 ## Hvorfor entiteter, når vi allerede har tags
 
-En tag er det en driver snakker om: et holderegister, en NodeId, en S7 DB-offset. Den identifiseres med enhet og tag-navn, kan ikke gis nytt navn, og betyr nøyaktig ett punkt på én ledning.
+En tag er det en driver snakker om: et holderegister, en NodeId, en S7 DB-offset. Den nøkles på enhet og tag-navn, kan ikke gis nytt navn og betyr ett punkt på én ledning.
 
-En entitet er det folk og regler snakker om: "temperaturen i sone 1", "kjørebryteren på transportbåndet". Den har et eget, stabilt navn (`sensor.zone_1_temperature`), en type som sier hvordan den vises og hva man kan gjøre med den, og et sett bindinger til taggene den er laget av.
+En entitet er det mennesker og regler snakker om: "temperaturen i sone 1", "kjørebryteren til transportbåndet". Den har et eget stabilt navn (`sensor.zone_1_temperature`). Typen sier hvordan den vises og hva du kan gjøre med den. Den har også et sett bindinger til taggene den er laget av.
 
-Entiteter pakker inn tags. De erstatter dem ikke, og ingenting ved taggene er endret for å gjøre plass. Det finnes ingen ny verdipipeline og ingen ny historian: tilstanden til en entitet beregnes fra den samme levende cachen som `/api/values`, alarmmotoren og OPC UA-serveren allerede leser. Alle eksisterende tag-endepunkter, tavlen, `/api/write`, MCP-verktøyene og automatiseringsreglene som fantes før entitetene, oppfører seg nøyaktig som de gjorde; entiteter kommer ved siden av dem, ikke i stedet for dem.
+Entiteter pakker inn tagger. De erstatter dem ikke, og ingenting ved taggene er endret for å gi plass til dem. Det finnes ingen ny verdi-pipeline og ingen ny historian. Tilstanden til en entitet kommer fra den samme levende cachen som `/api/values`, alarmmotoren og OPC UA-serveren leser. Hvert tag-endepunkt, tavla, `/api/write`, MCP-verktøyene og de eldre automasjonsreglene oppfører seg akkurat som før. Entiteter står ved siden av dem, ikke i stedet for dem.
 
 ## Det du får uten å løfte en finger
 
@@ -30,19 +36,19 @@ Første gang en tag gjøres skrivbar, får den også en **styre-entitet**:
 | int- og float-familiene | `number` |
 | `string`, `text`, `char` | `text` |
 
-En kontrollentitet fjernes aldri fordi taggen er avarmert. Safe writes avviser skrivinger til en avarmert tag slik den alltid har gjort, og entitetens `armed`-attributt blir `false` så en skjerm kan gråne ut kontrollen. Å beholde entiteten er poenget: en automasjon eller en Glass-skjerm som nevner `switch.press_01_pump` skal ikke gå i stykker fordi noen avarmerte pumpen for et skift.
+En kontrollentitet fjernes aldri fordi taggen ble avarmert. Safe writes avviser skriving til en avarmert tag slik den alltid har gjort. Attributtet `armed` på entiteten går til `false`, så et skjermbilde kan gråe ut kontrollen. Å beholde entiteten betyr at en automasjon eller et Glass-skjermbilde som nevner `switch.press_01_pump`, fortsetter å virke mens pumpen er avarmert.
 
-Eksisterende tags får entitetene sine i selve oppgraderingen: migreringen `0005_entities.sql` fyller inn en lese-entitet for hver tag og en styre-entitet for hver tag som allerede er skrivbar, i den samme transaksjonen som oppretter tabellene. Enten har hver tag entiteten sin når den nye versjonen betjener sin første forespørsel, eller så er ingenting endret.
+Eksisterende tagger får entitetene sine i selve oppgraderingen. Migreringen `0005_entities.sql` fyller inn en leseentitet for hver tag og en kontrollentitet for hver skrivbare tag. Den kjører i samme transaksjon som oppretter tabellene. Enten har hver tag entiteten sin når den nye versjonen betjener sin første forespørsel, eller så har ingenting endret seg.
 
 Hver alarmdefinisjon får også en **alarm-entitet**, på samme måte: se [Alarm-entiteter](#alarm-entiteter).
 
-Å kommandere en kontrollentitet (slå på en bryter, sette et tall) er et tjenestekall, og et tjenestekall er tag-skrivinger gjennom `runtime.Manager.Write` og Safe writes som alle andre skrivinger. Det finnes ingen annen dør. Se [Tjenester](#tjenester).
+Å styre en kontrollentitet (slå på en bryter, sette et tall) er et tjenestekall. Et tjenestekall er tag-skrivinger gjennom `runtime.Manager.Write` og Safe writes, som alle andre skrivinger. Det finnes ingen annen dør. Se [Tjenester](#services).
 
-Utstyr som er mer enn én tag (en pumpe med startkommando, en gå-kontakt og en feil; en ventil med endebrytere; en PID-sløyfe) er et **sammensatt utstyr** som du bygger av taggene det består av. Se [Sammensatt utstyr](#sammensatt-utstyr).
+Utstyr som består av mer enn én tag, er en **sammensatt** entitet som du bygger av disse taggene. En pumpe har en kjørekommando, en gangkontakt og en feil, og en ventil har endebrytere. Bygg begge slik det står i [Sammensatt utstyr](#sammensatt-utstyr).
 
-## Entitets-id-er
+## Entitets-id-er endrer seg aldri
 
-En `entity_id` er `<domain>.<object_id>`: små bokstaver, sifre og understreker, høyst 255 tegn. Den automatiske for en tag er `<domain>.<device>_<tag>`, der begge halvdelene gjøres om til små bokstaver og hver rekke tegn som ikke er en ASCII-bokstav eller et siffer blir én understrek:
+En `entity_id` er `<domain>.<object_id>`: små bokstaver, sifre og understreker, høyst 255 tegn. Den automatiske for en tag er `<domain>.<device>_<tag>`. Begge halvdelene får små bokstaver, og hver rekke av tegn som ikke er en ASCII-bokstav eller et siffer, blir til én understrek:
 
 | Enhet | Tag | Lese-entitet |
 |---|---|---|
@@ -52,7 +58,7 @@ En `entity_id` er `<domain>.<object_id>`: små bokstaver, sifre og understreker,
 
 To tags som ender likt får `_2`, `_3` og så videre, i den rekkefølgen de ble registrert. Et navn som er for langt for 255 tegn kuttes før suffikset, aldri gjennom det.
 
-**En `entity_id` genereres én gang, lagres og genereres aldri på nytt.** Å endre beskrivelsen til en tag, endre datatypen, flytte den til et annet register: ingenting av dette rører entity_id. Det eneste som endrer den er en uttrykkelig omdøping gjennom `PUT /api/entities/{entity_id}`, som er en administratorhandling og havner i systemloggen (kategori `config`, emne den nye id-en, den gamle id-en i meldingen og i detaljene).
+**En `entity_id` lages én gang, lagres og lages aldri på nytt.** Å endre beskrivelsen til en tag, endre datatypen, flytte den til et annet register: Ingenting av det rører entity_id. Bare en uttrykkelig omdøping gjennom `PUT /api/entities/{entity_id}` endrer den. Det er en admin-handling. Den havner i systemloggen under kategorien `config`, med den nye id-en som emne.
 
 En omdøping beholder domenet. Identiteten til en entitet er databasens `id` og `unique_id`, og ingen av dem flytter seg noen gang:
 
@@ -63,33 +69,33 @@ En omdøping beholder domenet. Identiteten til en entitet er databasens `id` og 
 | en alarm-entitet | `alarm:<definition id>` |
 | et sammensatt utstyr | `composite:<32 random hex digits>` |
 
-De tre første utledes av det entiteten pakker inn, og det er det som lar en slettet tag eller alarmdefinisjon som kommer tilbake ta over entiteten sin igjen. Et sammensatt utstyr har ikke noe slikt å utlede fra: to like pumper på én PLS er bundet til forskjellige tags, og de samme taggene kan med vilje ligge bak to sammensatte utstyr. Derfor er `unique_id` tilfeldig, laget én gang når utstyret opprettes. Den kan aldri kollidere med noen annen entitets, heller ikke med et sammensatt utstyr som ble slettet og bygd på nytt, som er en ny entitet og skal være det.
+De tre første kommer fra det entiteten pakker inn. Så en slettet tag eller alarmdefinisjon som kommer tilbake, overtar entiteten sin igjen. En sammensatt har ingenting å utlede en fra. To like pumper på én PLS bruker forskjellige tagger, og de samme taggene kan ligge under to sammensatte. Så `unique_id` er tilfeldig og lages én gang, og den kolliderer aldri med noen annens. En sammensatt som ble slettet og bygd på nytt, er en ny entitet, slik det skal være.
 
 ## Slettede tags, foreldreløse entiteter og gjenovertakelse
 
-Slett en tag, og entitetene blir **foreldreløse**, ikke slettet: `orphaned_at` settes og tilstanden blir `unavailable`. Hvis samme tag kommer tilbake, gjennom tag-editoren eller en ny import fra nettleseren, finner registeret den foreldreløse entiteten gjennom `unique_id` og tar den over igjen. Entity_id, navn, enhetsklasse, ikon og alle andre tilpasninger kommer tilbake med den.
+Slett en tag, og entitetene blir **foreldreløse**, ikke slettet: `orphaned_at` settes, og tilstanden går til `unavailable`. Ta samme tag tilbake gjennom tag-editoren eller en ny browse-import. Registeret finner den foreldreløse entiteten på `unique_id` og overtar den igjen. Entity_id, navn, enhetsklasse, ikon og alle andre tilpasninger kommer tilbake med den.
 
-Det er bevisst. På et anlegg slettes og importeres en tag på nytt mye oftere enn noen mener "glem alt om dette punktet", og en automatisering som nevner `sensor.oven_temperature` skal fortsette å virke gjennom det.
+Det er med vilje. En fabrikk sletter og importerer tagger langt oftere enn noen mener "glem alt om dette punktet". Så en automasjon som nevner `sensor.oven_temperature`, fortsetter å virke.
 
 Å slette en hel enhet er noe annet: entitetene går med den, på samme måte som taggene. Det gjelder også et sammensatt utstyr der alle taggene ligger på den enheten. Et sammensatt utstyr som spenner over flere enheter tilhører ingen, og mister bare tilstanden når én av dem forsvinner.
 
-Alarm-entiteter følger alarmdefinisjonene sine etter de samme reglene: slett definisjonen, og entiteten blir foreldreløs; lagre en definisjon med samme id, og den tas over igjen.
+Alarmentiteter følger alarmdefinisjonene sine etter samme regler. Slett definisjonen, så blir entiteten foreldreløs, og lagre en definisjon med samme id for å overta den igjen.
 
-Et sammensatt utstyr blir aldri foreldreløst. Det ble bygd så det blir stående til noen sletter det; mens en av taggene mangler, er det `unavailable`.
+En sammensatt blir aldri foreldreløs, fordi du bygde den. Den blir til noen sletter den, og den er `unavailable` mens en av taggene mangler.
 
-`DELETE /api/entities/{entity_id}` sletter et sammensatt utstyr eller en foreldreløs entitet. Det avviser (409) entiteten til en tag eller alarmdefinisjon som fortsatt har det den pakker inn, og sier hvordan den forsvinner: slett taggen eller definisjonen, deretter den foreldreløse. Å slette en levende ville bare fått neste synkronisering til å legge den tilbake under en ny id, og ødelagt alt som nevner den i mellomtiden. For å ta den bort fra skjermbildene, skjul eller deaktiver den.
+`DELETE /api/entities/{entity_id}` sletter en sammensatt eller en foreldreløs. Den avviser (409) entiteten til en tag eller alarmdefinisjon så lenge det den pakker inn, fortsatt finnes. Den sier hvordan du fjerner den: slett taggen eller definisjonen, så den foreldreløse. Å slette en levende gjør bare at neste synkronisering gjenoppretter den under en ny id, og det ødelegger alt som nevner den. For å ta en bort fra skjermbildene, skjul eller deaktiver den.
 
 ## Hvordan registeret holder seg à jour
 
-Registeret henger seg ikke på hvert sted en tag kan endre seg. Det avstemmer: leser hver tag og hver entitet, oppretter det som mangler, gjør foreldreløst det som mistet taggen sin, og tar over igjen det som fikk den tilbake. En avstemming kan ikke gå glipp av en vei som noen legger til neste år, og å kjøre den to ganger er det samme som å kjøre den én gang. Den kjører:
+Registeret hekter seg ikke på hvert sted en tag kan endre seg. Det avstemmer i stedet. Det leser hver tag og entitet, lager det som mangler, gjør foreldreløst det som mistet taggen sin og overtar igjen det som kom tilbake. En avstemming kan ikke gå glipp av en vei noen legger til neste år, og å kjøre den to ganger er å kjøre den én gang. Den kjører:
 
 - ved oppstart, som dekker en oppgradering og en gjenoppretting fra sikkerhetskopi;
 - etter hver omlasting av runtime, som alle tag- og enhetsendringer allerede utløser;
-- synkront i API-håndtererne som endrer tags (`POST /api/tags`, `DELETE /api/tags/...`, `POST /api/devices/{id}/import`, `DELETE /api/devices/{id}`) og alarmdefinisjoner (`POST /api/alarms`, `DELETE /api/alarms/{id}`), slik at en klient som oppretter en tag eller en definisjon og straks spør etter entiteten, finner den.
+- synkront i API-handlerne for tagger (`POST /api/tags`, `DELETE /api/tags/...`, `POST /api/devices/{id}/import`, `DELETE /api/devices/{id}`) og alarmdefinisjoner (`POST /api/alarms`, `DELETE /api/alarms/{id}`). En klient som lager en tag eller en definisjon og straks ber om entiteten, finner den.
 
-Registreringen serialiseres på tvers av replikaer med en rådgivende lås i databasen, så to replikaer som importerer den samme enheten ikke kan dele ut samme `_2`. Hver avstemming som endrer noe skriver én linje i systemloggen, ikke én per entitet: en import av fem tusen punkter er én hendelse.
+En advisory-lås i databasen serialiserer registreringen på tvers av replikaer, så to replikaer som importerer én enhet, deler aldri ut samme `_2`. Hver avstemming som endrer noe, skriver én systemlogglinje, ikke én per entitet. En import av fem tusen punkter er én hendelse.
 
-## Tilstand
+## Les tilstanden til en entitet
 
 `GET /api/states/{entity_id}`:
 
@@ -110,9 +116,9 @@ Registreringen serialiseres på tvers av replikaer med en rådgivende lås i dat
 }
 ```
 
-`state` er verdien gjengitt uten enheten: et tall slik `/api/values` viser det, `on` eller `off` for `binary_sensor` og `switch`, selve teksten for en streng. Enheten er et attributt. En tilstand som noen ganger er `212.5` og noen ganger `212.5 F` er en tilstand ingenting kan sammenligne.
+`state` er verdien gjengitt uten enheten. Et tall leses slik `/api/values` viser det. En `binary_sensor` eller `switch` leses `on` eller `off`, og en streng leses som sin egen tekst. Enheten er et attributt. En tilstand som noen ganger er `212.5` og noen ganger `212.5 F`, er en tilstand ingenting kan sammenligne.
 
-Reglene, i den rekkefølgen de brukes. De er de samme som OPC UA-serveren bruker for statuskodene sine, av samme grunn: **en tilstand er aldri bedre enn beviset for den.**
+Reglene gjelder i denne rekkefølgen. OPC UA-serveren bruker de samme reglene på statuskodene sine, for **en tilstand er aldri bedre enn beviset for den.**
 
 | Vilkår | `state` | `quality` |
 |---|---|---|
@@ -123,13 +129,13 @@ Reglene, i den rekkefølgen de brukes. De er de samme som OPC UA-serveren bruker
 | God avlesning, men andre punkter på enheten feiler (redusert) | verdien | `uncertain` |
 | God avlesning | verdien | `good` |
 
-Regelen om dårlig avlesning betyr mer enn den ser ut til. En driver melder et punkt den ikke kunne lese som en dårlig avlesning av null, og å vise den nullen som tilstand gjør "nivåtransmitteren har sluttet å svare" til "tanken er tom". Entiteten fortsetter å vise den siste verdien man kunne stole på, og sier i `quality` at den ikke lenger kan gå god for den.
+Regelen om dårlige lesinger betyr mer enn den ser ut til. En driver melder et punkt den ikke klarte å lese, som en dårlig lesing med null. Å vise den nullen som tilstand ville gjort "nivåtransmitteren sluttet å svare" til "tanken er tom". Så entiteten viser fortsatt den siste verdien den kunne stole på, og `quality` sier at den ikke kan stå inne for den.
 
-Merk forskjellen på at et punkt feiler og at en enhet feiler. En Modbus-enhet der hver blokk feiler, mister økten sin og kobler til på nytt, så entitetene blir `unavailable`. En enhet som svarer for noen punkter og ikke for andre, forblir tilkoblet (redusert), og bare entitetene til de feilende punktene viser `bad`.
+Merk forskjellen på at et punkt svikter og at en enhet svikter. En Modbus-enhet der hver blokk feiler, slipper sesjonen og kobler til på nytt, så entitetene går til `unavailable`. En enhet som svarer på noen punkter og ikke andre, forblir tilkoblet (degradert). Bare entitetene til de punktene som svikter, viser `bad`.
 
-**Hvor raskt en død Modbus-enhet viser seg.** En som nekter eller lukker forbindelsen er `unavailable` ved neste polling. En som bare slutter å svare (en utrukket kabel, en hengt PLS, en svitsj som startet på nytt) holder socketen åpen og vurderes etter pollingens tidsavbrudd: entitetene er `unavailable` innen ett polleintervall pluss to ganger enhetens tidsavbrudd, pluss høyst ett sekund for motorens reserveberegning. Vanligvis er det ett tidsavbrudd; to er når enheten dør midt i en polling, fordi forespørselen som allerede ligger på ledningen får hele tidsavbruddet sitt. Frem til da er ingenting nytt lest, så entiteten viser fortsatt siste avlesning slik den var. En hengt enhet som fortsatt tar imot forbindelser kobles til igjen med en gang, så etter det veksler entitetene mellom `unavailable` og `unknown` (tilkoblet, ingenting lest) til den svarer igjen; ingen av dem forveksles noen gang med en verdi. Tidsavbruddet er rattet: en enhet med 20 sekunders tidsavbrudd kan se grei ut i 20 til 40 sekunder etter at den dør, så ikke sett det lengre enn enheten trenger for å svare.
+**Hvor raskt en død Modbus-enhet vises.** En som avviser eller lukker forbindelsen, er `unavailable` ved neste polling. En som bare slutter å svare, holder socketen åpen, så polling-tidsavbruddet dømmer den. En utkoblet kabel, en hengt PLS og en switch som startet på nytt, gjør alle dette. Entitetene er `unavailable` innen ett pollingintervall pluss to ganger tidsavbruddet til enheten. Motorens reserveberegning legger til høyst ett sekund. Vanligvis er det ett tidsavbrudd. Det er to når enheten dør midt i pollingen, fordi forespørselen som allerede er på ledningen, får hele tidsavbruddet sitt. Til da er ingenting nytt lest, så entiteten viser fortsatt siste lesing slik den var. En hengt enhet som fortsatt tar imot tilkoblinger, kobles til på nytt med en gang. Entitetene veksler da mellom `unavailable` og `unknown` (tilkoblet, ingenting lest) til den svarer. Ingen av dem forveksles noen gang med en verdi. Tidsavbruddet er rattet: En enhet med 20 sekunders tidsavbrudd kan se fin ut i 20 til 40 sekunder etter at den dør. Sett det ikke lengre enn enheten trenger for å svare.
 
-Den tabellen gjelder entiteter for én tag. Et sammensatt utstyr er strengere (en dårlig avlesning beholder aldri siste verdi, se [Hvordan tilstanden til et sammensatt utstyr avgjøres](#hvordan-tilstanden-til-et-sammensatt-utstyr-avgjøres)), og tilstanden til en alarm-entitet er alarmmotorens (se [Alarm-entiteter](#alarm-entiteter)).
+Den tabellen gjelder entiteter for én tag. En sammensatt er strengere, fordi en dårlig lesing aldri beholder sin siste verdi (se [Hvordan tilstanden til en sammensatt avgjøres](#hvordan-tilstanden-til-et-sammensatt-utstyr-avgjøres)). Tilstanden til en alarmentitet er alarmmotorens (se [Alarmentiteter](#alarm-entiteter)).
 
 ### Tidsstempler
 
@@ -137,7 +143,7 @@ Den tabellen gjelder entiteter for én tag. Et sammensatt utstyr er strengere (e
 - `last_updated` flytter seg når `state`, `quality` eller et attributt endres.
 - `last_reported` er tidsstemplet for avlesningen tilstanden kom fra. Det mangler til det finnes en.
 
-Tilstanden beregnes, den lagres ikke, men loggboken beholder den nyeste tilstanden til hver entitet og når den sist endret seg (`entity_last_state`, se [Loggbok](/nb/iot/logbook/)). Etter en omstart **beholder** en entitet der tilstanden kommer tilbake lik, sin `last_changed`: en pumpe som har gått siden tirsdag sier fortsatt tirsdag. Tilstandene unavailable og unknown som en tag-entitet går gjennom mens enheten kobler til på nytt, teller ikke som en endring. En tilstand som endret seg mens Gateway var nede, får en ny `last_changed` og en linje i loggboken. Numeriske entiteter (sensorer, tall, sløyfer, tellere) og knapper spores ikke, så deres, som `last_updated` for alle entiteter, begynner på nytt fra omstarten.
+Tilstanden beregnes, ikke lagres. Loggboken holder den nyeste tilstanden til hver entitet og når den sist endret seg (`entity_last_state`, se [Loggbok](/nb/iot/logbook/)). Etter en omstart **beholder** en entitet der tilstanden kommer tilbake lik, sin `last_changed`. En pumpe som har gått siden tirsdag, sier fortsatt tirsdag. unavailable og unknown som en tag-entitet går gjennom mens enheten kobler til på nytt, teller ikke som en endring. En tilstand som endret seg mens Gateway var nede, får en ny `last_changed` og en linje i loggboken. Numeriske entiteter (sensorer, tall, sløyfer, tellere) og knapper spores ikke. `last_changed` starter på nytt ved omstarten, slik `last_updated` gjør for hver entitet.
 
 ### Attributter
 
@@ -155,13 +161,13 @@ Hver entitet har `friendly_name` og `source` (tag-nøklene den er bundet til). D
 
 ### Deaktivert og skjult
 
-En **deaktivert** entitet har ingen tilstand i det hele tatt: den mangler i `/api/states`, og å spørre etter den med id svarer at den er deaktivert i stedet for at den mangler. En **skjult** entitet har tilstanden sin som vanlig; flagget er for skjermbilder som vil holde den utenfor standardvisningene.
+En **deaktivert** entitet har ingen tilstand i det hele tatt. Den mangler i `/api/states`, og å spørre etter den med id sier at den er deaktivert, ikke at den mangler. En **skjult** entitet har tilstanden sin som vanlig; flagget er for at skjermbilder skal utelate den fra standardvisninger.
 
 ### Hvordan motoren kjører
 
-Motoren abonnerer på tag-bussen som `entities` med en kø på 256 grupper, den samme kontrakten med tap som alarm- og automatiseringsmotorene: en treg forbruker mister grupper, den stanser aldri en polling. En gruppe som går tapt her koster høyst ett sekund, fordi motoren også beregner alle entiteter på nytt fra cachen én gang i sekundet. Den takten fanger også opp endringer ingenting varsler om, som at den første pollingen til en enhet kommer inn.
+Motoren abonnerer på tag-bussen som `entities` med en kø på 256 batcher. Det er den samme kontrakten med tap som alarm- og automasjonsmotorene har. En treg forbruker mister batcher og stopper aldri en polling. En droppet batch koster høyst ett sekund, fordi motoren beregner hver entitet på nytt fra cachen hvert sekund. Det taktslaget fanger også opp endringer ingenting varsler om, som at den første pollingen til en enhet lander.
 
-Abonnenter inne i prosessen registrerer seg med `Engine.OnStateChanged`. De kalles på motorens egen goroutine, i den rekkefølgen endringene skjedde, som er det en regel som bryr seg om "fra X til Y" trenger. De må være raske. Motoren venter aldri på dem; hvis de havner mer enn 10 000 endringer etter, kastes de eldste og telles.
+Abonnenter inne i prosessen registrerer seg med `Engine.OnStateChanged`. De kjører på motorens egen goroutine i den rekkefølgen endringene skjedde. En regel om "fra X til Y" trenger det. De må være raske. Motoren venter aldri på dem; faller de mer enn 10 000 endringer bak, droppes de eldste og telles.
 
 `GET /api/diagnostics` rapporterer det under `entities`:
 
@@ -173,10 +179,10 @@ Abonnenter inne i prosessen registrerer seg med `Engine.OnStateChanged`. De kall
 
 ## Enhetsklasser og enheter
 
-En enhetsklasse sier hva en verdi er (`temperature`, `pressure`, `volume_flow_rate`, `running`, `problem`) slik at et skjermbilde kan velge et ikon og en statistikkforbruker vet hva den skal gjøre med den. Hver klasse har de enhetene den vanligvis kommer i. Hele tabellen er `model.DeviceClasses`.
+En enhetsklasse sier hva en verdi er (`temperature`, `pressure`, `volume_flow_rate`, `running`, `problem`). Et skjermbilde kan da velge et ikon, og en statistikkforbruker vet hva den skal gjøre med den. Hver klasse har enhetene den vanligvis kommer i. Hele tabellen er `model.DeviceClasses`.
 
 - En enhetsklasse som er ukjent for domenet avvises.
-- En enhet som klassen vanligvis ikke har, **lagres, med en advarsel** i svaret. Anlegg merker ting slik anlegg merker ting, og `degF` på en temperatur er ikke verdt å blokkere en lagring for. Vanlig `F` og `C` godtas for temperatur uten advarsel, fordi det er det de fleste PLS-tag-databaser faktisk bruker.
+- En enhet klassen vanligvis ikke har, **lagres med en advarsel** i svaret. Fabrikker merker ting slik fabrikker merker ting, og `degF` på en temperatur er ikke verdt å blokkere en lagring over. Vanlig `F` og `C` godtas for temperatur uten advarsel, fordi de fleste PLS-tag-databaser har akkurat det.
 - `state_class` (`measurement`, `total`, `total_increasing`) er bare for sensorer.
 - **Det finnes ingen enhetskonvertering.** Enheten er en merkelapp.
 
@@ -194,10 +200,10 @@ Entitets-endepunktene bruker feltnavn i snake_case (`entity_id`, `last_changed`)
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Sletter et sammensatt utstyr eller en foreldreløs entitet. Alt annet er 409 |
 | `GET /api/states` | `entities.read` | Tilstanden til hver aktivert entitet, sortert etter entity_id. Filter: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Én tilstand |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` for `alarm`) | Kaller en tjeneste på én entitet. Se [Tjenester](#tjenester). `?dry_run=true` spør hva den ville gjort i stedet for å gjøre det; se [Spørre først](#spørre-først-prøvekjøringen) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` for `alarm`) | Kaller en tjeneste på én entitet. Se [Tjenester](#services). `?dry_run=true` spør hva den ville gjort i stedet for å gjøre det; se [Spørre først](#spørre-først-prøvekjøringen) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Hver skriving tjenestekall har gjort eller fått avvist på én entitet, nyeste først |
 
-Hver rolle har `entities.read`: tilstanden til en entitet er verdien til en tag under et annet navn, som en leser allerede kan lese. Bare administrator har `entities.write`: entity_id er navnet hver automatisering, Glass-skjermbilde og agent viser til entiteten med, og å endre det er konfigurasjon, ikke drift.
+Hver rolle har `entities.read`: Tilstanden til en entitet er verdien til en tag under et annet navn, som en viewer allerede kan lese. Bare admin har `entities.write`. Entity_id er navnet hver automasjon, hvert Glass-skjermbilde og hver agent bruker, så å endre den er konfigurasjon, ikke drift.
 
 En `PUT`-body endrer bare feltene den nevner. Ukjente felt avvises, og det samme gjelder identitetsfeltene (`unique_id`, `domain`, `platform`, enheten og bindingene):
 
@@ -216,13 +222,13 @@ En `PUT`-body endrer bare feltene den nevner. Ukjente felt avvises, og det samme
 }
 ```
 
-`options` tar `min`, `max` og `step` på et `number` (de snevrer inn hva en skjerm tilbyr; Safe writes sjekker likevel taggens eget område) og `max_length` og `pattern` på en `text`. En sammensatt entitets valg er dens egne (se hvert domene nedenfor), og en `PUT` som endrer dem, sjekkes mot taggene nøyaktig som opprettingen. `sensor`, `binary_sensor`, `switch` og `alarm` tar ingen.
+`options` tar `min`, `max` og `step` på en `number`. De snevrer inn hva et skjermbilde tilbyr, og Safe writes sjekker fortsatt selve området til taggen. Den tar `max_length` og `pattern` på en `text`. Alternativene til en sammensatt er dens egne (se hvert domene under). En `PUT` som endrer dem, sjekkes mot taggene som ved opprettelsen. Domenene `sensor`, `binary_sensor`, `switch` og `alarm` tar ingen.
 
-En entitet har også en plass i utstyrstreet og et sett etiketter: `equipment_id` (null for å følge enheten sin), den skrivebeskyttede `area_id` som klienter grupperer etter, og `labels`. `PUT` tar `equipment_id` og `labels` som alle andre felt. Se [Anleggstre](/nb/iot/equipment/).
+En entitet har også en plass i utstyrstreet og et sett etiketter. De er `equipment_id` (null for å følge enheten), den skrivebeskyttede `area_id` som klienter grupperer etter, og `labels`. `PUT` tar `equipment_id` og `labels` som alle andre felt. Se [Anleggstreet](/nb/iot/equipment/).
 
-## Tjenester
+## Kall tjenester for å endre en entitet
 
-En tjeneste er det man kan gjøre med en entitet: `switch.turn_on`, `number.set_value`. Den navngir det du vil ha gjort med entiteten, og under er den ikke noe annet enn tag-skriving.
+En tjeneste er det du kan gjøre med en entitet, for eksempel `switch.turn_on` eller `number.set_value`. Den navngir handlingen du vil ha, og under den er det ingenting annet enn tag-skrivinger.
 
 ```
 POST /api/services/switch/turn_on
@@ -328,9 +334,9 @@ Skrivingene i ett kall går ut i rekkefølge, den første som ikke lykkes avslut
 
 Det finnes ett unntak, og det er den korte kommandoen: et knappetrykk, en motor-reset, en ventil-stopp, en teller-reset på en bit. Det er to skrivinger, trykket og, pulse_ms senere, slippet, og slippet hopper man ikke lett over, for å hoppe over det etterlater en trykknapp holdt inne. Derfor:
 
-- Slippet sendes likevel når trykket gikk ut og meldte en feil (`failed`): det kan ha virket. Det hoppes bare over når trykket var `not_sent`, for da holdes ingenting.
+- Frigivingen sendes likevel når trykket gikk ut og meldte en feil (`failed`): Om det tok, vet man ikke. Den hoppes bare over når trykket var `not_sent`, for da holdes ingenting.
 - Slippet sendes selv om den som ringer legger på under pulsen. Kallet fortsetter uten ham.
-- Hvis trykket ble skrevet og slippet ble avvist eller feilet, feiler kallet med en 500 og sier det: taggen **kan fortsatt holde trykkverdien**, sjekk den og slipp den for hånd. Avvisningen eller feilen på slippet står i revisjonssporet under samme kall-id, og kallet loggføres under entiteten med alvorlighet feil, ikke advarsel.
+- Hvis trykket ble skrevet og frigivingen ble avvist eller feilet, feiler kallet med en 500 og sier det: Taggen **kan fortsatt holde trykkverdien**, så sjekk den og frigi den for hånd. Avvisningen eller feilen til frigivingen står i revisjonssporet under samme call-id, og kallet loggføres under entiteten med alvorlighet error, ikke warning.
 
 En puls er `pulse_ms` lang, 500 som standard, høyst 10 000. Kallet svarer når slippet er gjort, så den som kaller venter på pulsen.
 
@@ -362,7 +368,7 @@ Kommandoprompten i skjermbildet Entiteter og i entitetsskuffen bruker den: når 
 
 ## Sammensatt utstyr
 
-En tag svarer til én entitet. En pumpe svarer ikke til én tag: den har en startkommando, en gå-kontakt, en feil, en reset og kanskje en hastighet, og operatøren tenker på den som én ting. Et sammensatt utstyr er den ene tingen, bundet til hver av taggene sine i en navngitt **rolle**.
+En tag tilsvarer én entitet, men en pumpe tilsvarer ikke én tag. Den har en kjørekommando, en gangkontakt, en feil, en tilbakestilling og kanskje en hastighet, og operatøren tenker på den som én maskin. En sammensatt er den ene maskinen, bundet til hver av taggene sine i en navngitt **rolle**.
 
 En administrator bygger ett med `POST /api/entities`:
 
@@ -510,7 +516,7 @@ En knapp har ingen tilbakemelding. Tilstanden er tidspunktet for siste trykk gje
 
 ## Lys, persienner og hendelser
 
-Laget av [MQTT-oppdagelse](/nb/iot/mqtt-discovery/) for en enhet som har meldt seg selv, bundet til taggene oppdagelsen laget for den. Ingen bygger disse av PLS-tags, så `POST /api/entities` tar dem ikke. Samme regler som for hvert sammensatt utstyr: tilstanden er det tilbakemeldingen sier, aldri det HotLoop sist sendte, og hver tjeneste er skrivinger gjennom porten, hver tag armert først av et menneske.
+[MQTT discovery](/nb/iot/mqtt-discovery/) lager disse for en enhet som har kunngjort en, bundet til taggene discovery laget for den. Ingen bygger dem av PLS-tagger, så `POST /api/entities` tar dem ikke. Reglene er de samme som for hver sammensatt. Tilstanden er det tilbakemeldingen sier, aldri det HotLoop sist sendte, og hver tjeneste er skrivinger gjennom gaten, der et menneske armerer hver tag først.
 
 | Domene | Rolle | Tag-type | <span class="sr-only">Detaljer</span> |
 |---|---|---|---|
@@ -573,7 +579,7 @@ Tilstanden til en hendelse er **når** den sist ble utløst (RFC 3339), og `even
 
 ## Alarm-entiteter
 
-Hver alarmdefinisjon er en entitet: `alarm.<definition id>` (gjort om til slug på samme måte som en tags, så `oven-temp-hi` blir `alarm.oven_temp_hi`), plattform `alarm`, `unique_id` `alarm:<definition id>`, oppkalt etter definisjonen. Den har ingen bindinger og ingen enhet: tilstanden er alarmmotorens, ikke en tags, og en definisjon tilhører ikke enheten sin slik en tag gjør (å slette en enhet lar alarmdefinisjonene bli). Taggen den overvåker er attributtet `source`.
+Hver alarmdefinisjon er en entitet: `alarm.<definition id>`, slugget på samme måte som en tag, så `oven-temp-hi` blir `alarm.oven_temp_hi`. Plattformen er `alarm`, `unique_id` er `alarm:<definition id>`, og den er oppkalt etter definisjonen. Den har ingen bindinger og ingen enhet, fordi tilstanden er alarmmotorens, ikke en tags. En definisjon tilhører ikke enheten sin slik en tag gjør, så å slette en enhet lar alarmdefinisjonene bli. Taggen den overvåker, er attributtet `source`.
 
 Tilstanden er ISA-18.2-tilstanden alarmmotoren holder, skrevet slik en entitetstilstand skrives:
 
@@ -633,7 +639,7 @@ Begge følger motorens `OnStateChanged`-krok, og det er derfor reglene i [Hvorda
 
 ## Skjermbilder
 
-**Entiteter** lister hver entitet under plassen sin i utstyrstreet (sin egen, ellers enhetens), med treet ved siden av, og filtrerer på plass, domene, etikett, tekst og kvalitet. Innenfor en plass kommer utstyret først (alarmer, motorer, ventiler, sløyfer, selects, knapper, tellere), så det som kan styres, så de rå avlesningene.
+**Entities** lister hver entitet under plassen sin i utstyrstreet, sin egen eller enhetens, med treet ved siden av. Du filtrerer på plass, domene, etikett, tekst og kvalitet. Inne i en plass kommer utstyret først (alarmer, motorer, ventiler, sløyfer, selects, knapper, tellere), så det som kan styres, så de rå lesingene.
 
 Som standard viser skjermbildet hvert signal én gang. Entitetsmodellen gir ett punkt flere entiteter, og hver beholder id-en sin, men tegnet som fliser er det samme signalet to eller tre ganger: en armert tag er en sensor og en bryter, og en tag bundet inn i en motor er fortsatt sin egen sensor. På en ekte linje doblet det omtrent flisene og begravde utstyret. Så skjermbildet folder:
 
@@ -666,7 +672,7 @@ Skuffen har tilstanden og tidsstemplene, kontrollene, en time, seks timer eller 
 
 ## Sikkerhetskopi og gjenoppretting
 
-`entities` og `entity_bindings` er med i sikkerhetskopien, entity_id, tilpasninger og alt. Det gjelder også sammensatte utstyr, hver rolle og hvert alternativ, som betyr mer for dem enn for noe annet: entiteten til en tag kunne bygges opp igjen fra taggen, men ingenting kan bygge opp et sammensatt utstyr unntatt sikkerhetskopien. Alarm-entiteter kommer tilbake med definisjonene sine, og en gjenopprettet definisjon uten entitet får en ved første synkronisering. En sikkerhetskopi tatt før denne versjonen har ingen av tabellene; gjenopprett den, start Gateway, og registerets første synkronisering gir hver gjenopprettet tag entiteten sin. `entity_labels` er også med i sikkerhetskopien, og gjenoppretting av en sikkerhetskopi fra før utstyrstreet er dekket i [Anleggstre](/nb/iot/equipment/).
+`entities` og `entity_bindings` er med i sikkerhetskopien, med entity_id, tilpasninger og alt. Det gjelder også sammensatte, hver rolle og hvert alternativ. Det betyr mest for sammensatte, for entiteten til en tag kan bygges opp igjen fra taggen, mens ingenting unntatt sikkerhetskopien kan bygge opp igjen en sammensatt. Alarmentiteter kommer tilbake med definisjonene sine, og en gjenopprettet definisjon uten entitet får en ved første synkronisering. En sikkerhetskopi tatt før denne versjonen har ingen av tabellene; gjenopprett den, start Gateway, så gir den første synkroniseringen til registeret hver gjenopprettede tag entiteten sin. `entity_labels` er også med i sikkerhetskopien, og gjenoppretting av en sikkerhetskopi fra før utstyrstreet står i [Anleggstreet](/nb/iot/equipment/).
 
 Migrering 0007 legger til tre kolonner i `write_audit`. En sikkerhetskopi tatt før den kan fortsatt gjenopprettes: gjenopprettingen laster en fil med færre kolonner enn dagens tabell inn i de første kolonnene og lar de nye få standardverdiene sine, fordi en migrering som legger til en kolonne alltid legger den til bakerst. En sikkerhetskopi fra en nyere versjon avvises fortsatt. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/).
 

@@ -1,17 +1,23 @@
 ---
-title: "Thực thể trong HotLoop"
-description: "Sổ đăng ký thực thể làm nền cho mọi tự động hóa, helper, script và màn hình: ID không bao giờ đổi, miền, dịch vụ và API để đọc chúng."
+title: "Thực thể: ID không bao giờ đổi"
+description: "Sổ đăng ký thực thể mà mọi tự động hóa, script và màn hình dựa vào: ID không bao giờ đổi, domain, service và API để đọc chúng."
+sidebar:
+  label: "Thực thể"
 ---
 
-Sổ đăng ký thực thể và công cụ tính trạng thái thực thể là nền tảng cho mọi tự động hóa, helper, script và màn hình trong HotLoop.
+:::note[Sắp có gì nữa]
+Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+:::
+
+Đội của bạn nói về nhiệt độ vùng 1 và công tắc chạy băng tải, trong khi trình điều khiển nói về thanh ghi. Sổ đăng ký thực thể đặt cho mỗi điểm và mỗi máy một cái tên không bao giờ đổi. Bộ máy phía sau nó tính ra trạng thái mà mọi tự động hóa, trình trợ giúp, script và màn hình trong HotLoop đều đọc.
 
 ## Vì sao cần thực thể khi đã có Tag
 
-Tag là thứ trình điều khiển nói tới: một thanh ghi lưu giữ, một NodeId, một độ lệch DB của S7. Tag được xác định bằng thiết bị và tên Tag, không thể đổi tên, và chỉ có nghĩa là đúng một điểm trên một đường dây.
+Tag là thứ trình điều khiển nói tới: một holding register, một NodeId, một offset DB của S7. Nó được định danh theo thiết bị và tên tag, không thể đổi tên, và chỉ một điểm trên một dây.
 
-Thực thể là thứ con người và các quy tắc nói tới: "nhiệt độ vùng 1", "công tắc chạy băng tải". Nó có một cái tên ổn định riêng (`sensor.zone_1_temperature`), một kiểu cho biết cách hiển thị và có thể làm gì với nó, và một tập liên kết tới các Tag tạo nên nó.
+Thực thể là thứ con người và các quy tắc nói tới: "nhiệt độ vùng 1", "công tắc chạy băng tải". Nó có tên ổn định của riêng mình (`sensor.zone_1_temperature`). Loại của nó cho biết cách hiển thị và bạn có thể làm gì với nó. Nó cũng có một tập liên kết tới các tag tạo nên nó.
 
-Thực thể bao quanh Tag. Chúng không thay thế Tag, và không có gì về Tag bị đổi để nhường chỗ cho chúng. Không có đường ống giá trị thứ hai và không có historian thứ hai: trạng thái của thực thể được tính từ cùng bộ nhớ đệm trực tiếp mà `/api/values`, công cụ báo động và máy chủ OPC UA vốn đã đọc. Mọi endpoint Tag hiện có, bảng điều khiển, `/api/write`, các công cụ MCP và các quy tắc tự động hóa có từ trước khi có thực thể vẫn hoạt động y như cũ; thực thể được thêm vào bên cạnh chúng, không thay chỗ chúng.
+Thực thể bọc các tag. Chúng không thay thế tag, và không có gì ở tag bị đổi để nhường chỗ cho chúng. Không có đường giá trị thứ hai và không có historian thứ hai. Trạng thái của thực thể đến từ cùng bộ nhớ đệm trực tiếp mà `/api/values`, bộ máy báo động và máy chủ OPC UA đọc. Mọi endpoint tag, bảng, `/api/write`, các công cụ MCP và các quy tắc tự động hóa cũ hoạt động y như trước. Thực thể nằm cạnh chúng, không thay chỗ chúng.
 
 ## Những gì bạn có mà không cần làm gì
 
@@ -30,19 +36,19 @@ Lần đầu một Tag được cho phép ghi, nó cũng có thêm một **thự
 | nhóm int và float | `number` |
 | `string`, `text`, `char` | `text` |
 
-Một thực thể điều khiển không bao giờ bị gỡ vì tag của nó đã bị tháo kích hoạt. Safe writes từ chối các lần ghi vào một tag đã tháo kích hoạt như vẫn luôn làm, và thuộc tính `armed` của thực thể chuyển thành `false` để màn hình có thể làm mờ điều khiển. Giữ lại thực thể là điều quan trọng: một tự động hóa hay màn hình Glass nêu `switch.press_01_pump` không được hỏng chỉ vì ai đó đã tháo kích hoạt máy bơm cho một ca.
+Thực thể điều khiển không bao giờ bị gỡ chỉ vì tag của nó bị tắt kích hoạt. Safe writes từ chối lệnh ghi vào tag đã tắt kích hoạt như vẫn luôn làm. Thuộc tính `armed` của thực thể chuyển thành `false`, để màn hình làm xám điều khiển đó. Giữ thực thể nghĩa là tự động hóa hay màn hình Glass gọi tên `switch.press_01_pump` vẫn chạy khi máy bơm chưa được kích hoạt.
 
-Các Tag có sẵn có thực thể ngay trong lúc nâng cấp: migration `0005_entities.sql` điền một thực thể đọc cho mọi Tag và một thực thể điều khiển cho mọi Tag đã cho phép ghi, trong cùng giao dịch tạo các bảng. Hoặc là mọi Tag đều có thực thể khi phiên bản mới phục vụ yêu cầu đầu tiên, hoặc là không có gì thay đổi.
+Các tag hiện có nhận thực thể của chúng ngay trong lần nâng cấp. Migration `0005_entities.sql` tạo một thực thể đọc cho mỗi tag và một thực thể điều khiển cho mỗi tag ghi được. Nó chạy trong cùng giao dịch tạo các bảng. Hoặc mọi tag đều có thực thể khi phiên bản mới phục vụ yêu cầu đầu tiên, hoặc không có gì thay đổi.
 
 Mọi định nghĩa báo động cũng có một **thực thể báo động** theo cách tương tự: xem [Thực thể báo động](#thực-thể-báo-động).
 
-Ra lệnh cho một thực thể điều khiển (bật một công tắc, đặt một số) là một lệnh gọi dịch vụ, và một lệnh gọi dịch vụ là các lần ghi tag qua `runtime.Manager.Write` và Safe writes như mọi lần ghi khác. Không có cánh cửa nào khác. Xem [Dịch vụ](#dịch-vụ).
+Ra lệnh cho một thực thể điều khiển (bật công tắc, đặt một số) là một service call. Service call là các lệnh ghi tag qua `runtime.Manager.Write` và Safe writes, như mọi lệnh ghi khác. Không có cửa nào khác. Xem [Service](#services).
 
-Thiết bị gồm nhiều Tag (một máy bơm có lệnh chạy, tiếp điểm đang chạy và lỗi; một van có công tắc hành trình; một vòng PID) là một **thực thể ghép** do bạn chủ động tạo từ các Tag của nó. Xem [Thiết bị ghép](#thiết-bị-ghép).
+Thiết bị gồm nhiều hơn một tag là một **thực thể tổng hợp** mà bạn dựng từ các tag đó. Máy bơm có lệnh chạy, tiếp điểm đang chạy và lỗi, còn van có công tắc hành trình. Hãy dựng cả hai như mô tả ở [Thiết bị tổng hợp](#thiết-bị-ghép).
 
-## ID thực thể
+## ID thực thể không bao giờ đổi
 
-`entity_id` có dạng `<domain>.<object_id>`: chữ thường, chữ số và dấu gạch dưới, tối đa 255 ký tự. ID tự động của một Tag là `<domain>.<device>_<tag>`, trong đó cả hai nửa được chuyển thành chữ thường và mỗi chuỗi ký tự không phải chữ cái hay chữ số ASCII được thay bằng một dấu gạch dưới:
+`entity_id` có dạng `<domain>.<object_id>`: chữ thường, chữ số và dấu gạch dưới, tối đa 255 ký tự. ID tự động cho một tag là `<domain>.<device>_<tag>`. Cả hai nửa đều viết thường, và mỗi chuỗi ký tự không phải chữ cái hay chữ số ASCII đều thành một dấu gạch dưới:
 
 | Thiết bị | Tag | Thực thể đọc |
 |---|---|---|
@@ -52,7 +58,7 @@ Thiết bị gồm nhiều Tag (một máy bơm có lệnh chạy, tiếp điể
 
 Hai Tag cho ra cùng một ID thì được thêm `_2`, `_3` và cứ thế, theo thứ tự đăng ký. Tên quá 255 ký tự bị cắt trước hậu tố, không bao giờ cắt ngang hậu tố.
 
-**Một `entity_id` được tạo một lần, được lưu lại và không bao giờ được tạo lại.** Đổi mô tả của Tag, đổi kiểu dữ liệu, chuyển sang thanh ghi khác: không việc nào chạm tới entity_id. Thứ duy nhất làm nó đổi là một thao tác đổi tên tường minh qua `PUT /api/entities/{entity_id}`, đó là thao tác của quản trị viên và được ghi vào nhật ký hệ thống (danh mục `config`, đối tượng là ID mới, ID cũ nằm trong thông điệp và chi tiết).
+**`entity_id` được tạo một lần, được lưu, và không bao giờ tạo lại.** Đổi mô tả của tag, đổi kiểu dữ liệu, chuyển sang thanh ghi khác: không việc nào đụng tới entity_id. Chỉ một lần đổi tên tường minh qua `PUT /api/entities/{entity_id}` mới thay đổi nó. Đó là thao tác của quản trị viên. Nó được ghi vào nhật ký hệ thống ở danh mục `config`, với ID mới làm chủ thể.
 
 Đổi tên vẫn giữ nguyên miền. Danh tính của một thực thể là `id` trong cơ sở dữ liệu và `unique_id` của nó, và cả hai không bao giờ thay đổi:
 
@@ -63,33 +69,33 @@ Hai Tag cho ra cùng một ID thì được thêm `_2`, `_3` và cứ thế, the
 | một thực thể báo động | `alarm:<definition id>` |
 | một thực thể ghép | `composite:<32 random hex digits>` |
 
-Ba loại đầu được suy ra từ thứ mà thực thể bao quanh, nhờ đó một Tag hay một định nghĩa báo động đã bị xóa mà quay lại sẽ nhận lại đúng thực thể của nó. Thực thể ghép không có gì như vậy để suy ra: hai máy bơm giống hệt nhau trên một PLC được liên kết với các Tag khác nhau, và cùng những Tag đó có thể chủ ý làm nền cho hai thực thể ghép. Vì vậy `unique_id` của nó là ngẫu nhiên, được tạo một lần khi nó ra đời. Nó không bao giờ trùng với bất cứ thứ gì khác, kể cả một thực thể ghép đã bị xóa rồi tạo lại, vốn là một thực thể mới và đúng là nên như vậy.
+Ba cái đầu đến từ thứ mà thực thể bọc. Vì vậy tag hay định nghĩa báo động đã bị xóa rồi quay lại sẽ nhận lại thực thể của nó. Thực thể tổng hợp không có gì để suy ra. Hai máy bơm giống hệt trên một PLC dùng các tag khác nhau, và cùng các tag có thể là nền cho hai thực thể tổng hợp. Vì vậy `unique_id` của nó là ngẫu nhiên, tạo một lần, và không bao giờ trùng với bất cứ thứ gì khác. Thực thể tổng hợp đã xóa rồi dựng lại là một thực thể mới, đúng như vậy.
 
 ## Tag bị xóa, thực thể mồ côi và việc nhận lại
 
-Xóa một Tag thì các thực thể của nó bị **mồ côi** chứ không bị xóa: `orphaned_at` được đặt và trạng thái chuyển sang `unavailable`. Đưa chính Tag đó trở lại, bằng trình soạn thảo Tag hoặc bằng cách nhập lại từ duyệt, sổ đăng ký sẽ tìm thấy thực thể mồ côi qua `unique_id` và nhận lại nó. Entity_id, tên, lớp thiết bị, biểu tượng và mọi tùy chỉnh khác quay lại cùng nó.
+Xóa một tag và các thực thể của nó bị **mồ côi**, không bị xóa: `orphaned_at` được đặt và trạng thái thành `unavailable`. Đưa chính tag đó trở lại qua trình soạn tag hoặc nhập lại từ browse. Sổ đăng ký tìm thực thể mồ côi theo `unique_id` và nhận lại nó. Entity_id, tên, loại thiết bị, biểu tượng và mọi tùy chỉnh khác của nó quay lại cùng.
 
-Điều đó là có chủ ý. Trong nhà máy, một Tag bị xóa rồi nhập lại thường xuyên hơn nhiều so với lúc có ai thật sự muốn "quên hết mọi thứ về điểm này", và một tự động hóa gọi `sensor.oven_temperature` nên tiếp tục chạy qua việc đó.
+Đó là chủ ý. Nhà máy xóa và nhập lại tag thường xuyên hơn nhiều so với khi ai đó thực sự muốn "quên hết về điểm này". Vì vậy một tự động hóa gọi tên `sensor.oven_temperature` vẫn chạy qua việc đó.
 
 Xóa cả một thiết bị thì khác: các thực thể của nó đi cùng, giống như các Tag của nó. Điều đó bao gồm một thực thể ghép có mọi Tag nằm trên thiết bị này. Một thực thể ghép trải trên nhiều thiết bị không thuộc thiết bị nào, và khi một thiết bị mất đi thì nó chỉ mất trạng thái.
 
-Thực thể báo động theo định nghĩa báo động của chúng bằng cùng các quy tắc: xóa định nghĩa thì thực thể bị mồ côi, lưu một định nghĩa có cùng id thì thực thể được nhận lại.
+Thực thể báo động theo định nghĩa báo động của chúng bằng cùng các quy tắc. Xóa định nghĩa thì thực thể của nó thành mồ côi, và lưu một định nghĩa có cùng id để nhận lại.
 
-Thực thể ghép không bao giờ bị mồ côi. Nó được tạo nên nó tồn tại cho đến khi ai đó xóa; trong lúc một Tag của nó đã mất, nó ở trạng thái `unavailable`.
+Thực thể tổng hợp không bao giờ thành mồ côi, vì chính bạn dựng nó. Nó ở lại cho đến khi ai đó xóa, và nó là `unavailable` khi một trong các tag của nó biến mất.
 
-`DELETE /api/entities/{entity_id}` xóa một thực thể ghép hoặc một thực thể mồ côi. Nó từ chối (409) thực thể của một Tag hay một định nghĩa báo động mà thứ nó bao quanh vẫn còn, và cho biết cách để nó biến mất: xóa Tag hoặc định nghĩa, rồi xóa thực thể mồ côi. Xóa một thực thể còn sống chỉ khiến lần đồng bộ kế tiếp tạo lại nó dưới một ID mới, và làm hỏng mọi thứ gọi tên nó trong khoảng giữa. Để gỡ nó khỏi màn hình, hãy ẩn hoặc tắt nó.
+`DELETE /api/entities/{entity_id}` xóa một thực thể tổng hợp hoặc một thực thể mồ côi. Nó từ chối (409) thực thể của tag hay định nghĩa báo động khi thứ nó bọc vẫn còn. Nó nói cách gỡ: xóa tag hoặc định nghĩa, rồi xóa thực thể mồ côi. Xóa một thực thể đang sống chỉ khiến lần đồng bộ kế tiếp khôi phục nó dưới id mới, làm hỏng mọi thứ đang gọi tên nó. Để gỡ nó khỏi các màn hình, hãy ẩn hoặc vô hiệu hóa nó.
 
 ## Sổ đăng ký bắt kịp thay đổi như thế nào
 
-Sổ đăng ký không móc vào từng nơi một Tag có thể thay đổi. Nó đối chiếu: đọc mọi Tag và mọi thực thể, tạo thứ còn thiếu, làm mồ côi thứ đã mất Tag, nhận lại thứ có Tag quay về. Một lần đối chiếu không thể bỏ sót đường đi nào mà ai đó thêm vào năm sau, và chạy nó hai lần cũng như chạy một lần. Nó chạy:
+Sổ đăng ký không móc vào từng nơi mà một tag có thể thay đổi. Thay vào đó nó đối chiếu. Nó đọc mọi tag và thực thể, tạo những gì còn thiếu, cho mồ côi những gì mất tag và nhận lại những gì đã quay về. Một lần đối chiếu không thể bỏ sót đường mà ai đó thêm vào năm sau, và chạy hai lần cũng như chạy một lần. Nó chạy:
 
 - khi khởi động, bao gồm cả nâng cấp và khôi phục từ bản sao lưu;
 - sau mỗi lần nạp lại runtime, mà mọi thay đổi về Tag và thiết bị vốn đã kích hoạt;
-- đồng bộ trong các trình xử lý API làm thay đổi Tag (`POST /api/tags`, `DELETE /api/tags/...`, `POST /api/devices/{id}/import`, `DELETE /api/devices/{id}`) và định nghĩa báo động (`POST /api/alarms`, `DELETE /api/alarms/{id}`), để một client vừa tạo Tag hoặc định nghĩa rồi hỏi ngay thực thể của nó sẽ thấy nó.
+- đồng bộ trong các handler API cho tag (`POST /api/tags`, `DELETE /api/tags/...`, `POST /api/devices/{id}/import`, `DELETE /api/devices/{id}`) và định nghĩa báo động (`POST /api/alarms`, `DELETE /api/alarms/{id}`). Client tạo một tag hay định nghĩa rồi hỏi ngay thực thể của nó sẽ thấy nó.
 
-Việc đăng ký được tuần tự hóa giữa các bản sao bằng khóa tư vấn của cơ sở dữ liệu, nên hai bản sao cùng nhập một thiết bị không thể cấp phát trùng một `_2`. Mỗi lần đối chiếu có thay đổi ghi một dòng vào nhật ký hệ thống, không phải một dòng cho mỗi thực thể: nhập năm nghìn điểm là một sự kiện.
+Một advisory lock của cơ sở dữ liệu tuần tự hóa việc đăng ký giữa các replica, nên hai replica nhập cùng một thiết bị không bao giờ cấp trùng `_2`. Mỗi lần đối chiếu có thay đổi ghi một dòng nhật ký hệ thống, không phải một dòng cho mỗi thực thể. Nhập năm nghìn điểm chỉ là một sự kiện.
 
-## Trạng thái
+## Đọc trạng thái của thực thể
 
 `GET /api/states/{entity_id}`:
 
@@ -110,9 +116,9 @@ Việc đăng ký được tuần tự hóa giữa các bản sao bằng khóa t
 }
 ```
 
-`state` là giá trị được hiển thị không kèm đơn vị: một số theo cách `/api/values` hiển thị, `on` hoặc `off` cho `binary_sensor` và `switch`, và chính đoạn văn bản cho chuỗi. Đơn vị là một thuộc tính. Một trạng thái lúc là `212.5` lúc là `212.5 F` thì không gì so sánh được.
+`state` là giá trị đã hiển thị, không kèm đơn vị. Số được đọc như `/api/values` hiển thị. `binary_sensor` hay `switch` đọc là `on` hoặc `off`, và chuỗi đọc là chính văn bản của nó. Đơn vị là một attribute. Trạng thái lúc là `212.5` lúc là `212.5 F` là trạng thái mà không gì so sánh được.
 
-Các quy tắc, theo thứ tự được áp dụng. Chúng giống các quy tắc máy chủ OPC UA dùng cho mã trạng thái của nó, vì cùng một lý do: **trạng thái không bao giờ tốt hơn bằng chứng của nó.**
+Các quy tắc áp dụng theo thứ tự này. Máy chủ OPC UA áp dụng cùng các quy tắc cho mã trạng thái của nó, vì **trạng thái không bao giờ tốt hơn bằng chứng của nó.**
 
 | Điều kiện | `state` | `quality` |
 |---|---|---|
@@ -123,13 +129,13 @@ Các quy tắc, theo thứ tự được áp dụng. Chúng giống các quy t�
 | Lần đọc tốt, nhưng các điểm khác trên thiết bị đang lỗi (suy giảm) | giá trị | `uncertain` |
 | Lần đọc tốt | giá trị | `good` |
 
-Quy tắc về lần đọc xấu quan trọng hơn vẻ ngoài của nó. Trình điều khiển báo một điểm không đọc được thành một lần đọc xấu có giá trị bằng không, và hiển thị số không đó làm trạng thái sẽ biến "bộ phát tín hiệu mức đã ngừng trả lời" thành "bồn đã cạn". Thực thể tiếp tục hiển thị giá trị tin cậy được gần nhất và cho biết, trong `quality`, rằng nó không còn đảm bảo được giá trị đó.
+Quy tắc lần đọc xấu quan trọng hơn vẻ ngoài của nó. Trình điều khiển báo một điểm đọc không được là lần đọc xấu bằng không. Nếu hiển thị số không đó làm trạng thái thì "cảm biến mức ngừng trả lời" sẽ thành "bồn rỗng". Vì vậy thực thể tiếp tục hiển thị giá trị cuối cùng mà nó còn tin được, và `quality` cho biết nó không thể bảo đảm giá trị đó.
 
-Hãy chú ý sự khác nhau giữa một điểm lỗi và một thiết bị lỗi. Một thiết bị Modbus có mọi khối đều lỗi sẽ bỏ phiên và kết nối lại, nên các thực thể của nó chuyển sang `unavailable`. Một thiết bị trả lời một số điểm mà không trả lời các điểm khác vẫn giữ kết nối (suy giảm), và chỉ các thực thể của những điểm lỗi mới hiện `bad`.
+Hãy chú ý sự khác nhau giữa một điểm lỗi và một thiết bị lỗi. Thiết bị Modbus có mọi khối đều lỗi sẽ bỏ phiên và kết nối lại, nên các thực thể của nó thành `unavailable`. Thiết bị trả lời một số điểm mà không trả lời điểm khác vẫn giữ kết nối (suy giảm). Chỉ thực thể của các điểm lỗi mới hiện `bad`.
 
-**Một thiết bị Modbus đã chết hiển thị nhanh đến đâu.** Thiết bị từ chối hoặc đóng kết nối thì chuyển sang `unavailable` ở lần thăm dò kế tiếp. Thiết bị chỉ đơn giản ngừng trả lời (cáp bị rút, PLC bị treo, một switch vừa khởi động lại) giữ nguyên socket mở và được phán xét theo thời gian chờ của lần thăm dò: các thực thể của nó chuyển sang `unavailable` trong vòng một chu kỳ thăm dò cộng hai lần thời gian chờ của thiết bị, cộng thêm tối đa một giây cho lần tính lại dự phòng của công cụ. Thường là một lần thời gian chờ; hai lần là khi thiết bị chết giữa lúc một lần thăm dò đang dở, vì yêu cầu đã nằm trên đường dây vẫn được cho đủ thời gian chờ. Cho đến lúc đó chưa đọc được gì mới, nên thực thể vẫn hiển thị lần đọc gần nhất đúng như nó đã có. Một thiết bị treo nhưng vẫn nhận kết nối được kết nối lại ngay, nên sau đó các thực thể của nó luân phiên giữa `unavailable` và `unknown` (đã kết nối, chưa đọc gì) cho đến khi nó trả lời lại; không cái nào bị nhầm là một giá trị. Thời gian chờ là núm điều chỉnh: một thiết bị có thời gian chờ 20 giây có thể trông vẫn ổn trong 20 đến 40 giây sau khi chết, nên đừng đặt nó dài hơn mức thiết bị cần để trả lời.
+**Thiết bị Modbus chết hiện nhanh đến mức nào.** Thiết bị từ chối hoặc đóng kết nối sẽ `unavailable` ngay lần polling kế tiếp. Thiết bị chỉ ngừng trả lời giữ nguyên socket mở, nên timeout của polling sẽ phán xét nó. Cáp bị rút, PLC bị treo và switch khởi động lại đều như vậy. Các thực thể của nó `unavailable` trong vòng một chu kỳ polling cộng hai lần timeout của thiết bị. Lưới an toàn của bộ máy cộng thêm tối đa một giây. Thường là một timeout. Là hai lần khi thiết bị chết giữa lúc polling, vì yêu cầu đã nằm trên dây nhận đủ timeout. Cho đến lúc đó chưa đọc được gì mới, nên thực thể vẫn hiện lần đọc cuối như nó đã có. Thiết bị bị treo mà vẫn nhận kết nối sẽ được kết nối lại ngay. Các thực thể của nó khi đó luân phiên giữa `unavailable` và `unknown` (đã kết nối, chưa đọc gì) cho đến khi nó trả lời. Không cái nào bị nhầm là giá trị. Timeout là núm chỉnh: thiết bị đặt timeout 20 giây có thể trông ổn trong 20 đến 40 giây sau khi chết. Hãy đặt nó không dài hơn thời gian thiết bị cần để trả lời.
 
-Bảng đó dành cho thực thể của một Tag. Thực thể ghép nghiêm ngặt hơn (một lần đọc xấu không bao giờ giữ giá trị cuối, xem [Trạng thái của thực thể ghép được quyết định thế nào](#trạng-thái-của-thực-thể-ghép-được-quyết-định-thế-nào)), và trạng thái của thực thể báo động là của công cụ báo động (xem [Thực thể báo động](#thực-thể-báo-động)).
+Bảng đó dành cho thực thể của một tag. Thực thể tổng hợp nghiêm hơn, vì lần đọc xấu không bao giờ giữ giá trị cuối (xem [Trạng thái của thực thể tổng hợp được quyết định thế nào](#trạng-thái-của-thực-thể-ghép-được-quyết-định-thế-nào)). Trạng thái của thực thể báo động là của bộ máy báo động (xem [Thực thể báo động](#thực-thể-báo-động)).
 
 ### Dấu thời gian
 
@@ -137,7 +143,7 @@ Bảng đó dành cho thực thể của một Tag. Thực thể ghép nghiêm n
 - `last_updated` di chuyển khi `state`, `quality` hoặc bất kỳ thuộc tính nào thay đổi.
 - `last_reported` là dấu thời gian của lần đọc mà trạng thái được lấy từ đó. Nó không có cho đến khi có một lần đọc.
 
-Trạng thái được tính chứ không được lưu, nhưng sổ nhật ký giữ trạng thái mới nhất của mọi thực thể và lúc nó thay đổi lần cuối (`entity_last_state`, xem [Nhật ký](/vi/iot/logbook/)). Sau khi khởi động lại, một thực thể có trạng thái quay lại giống như trước **giữ nguyên `last_changed`**: một máy bơm chạy từ thứ Ba vẫn báo thứ Ba. Các trạng thái unavailable và unknown mà thực thể Tag đi qua trong lúc thiết bị kết nối lại không tính là một thay đổi. Một trạng thái thật sự đã thay đổi trong lúc Gateway ngừng hoạt động sẽ nhận `last_changed` mới, và một dòng trong sổ nhật ký. Các thực thể số (cảm biến, số, vòng điều khiển, bộ đếm) và nút bấm không được theo dõi, nên `last_updated` của chúng, như của mọi thực thể, bắt đầu lại từ lúc khởi động lại.
+Trạng thái được tính, không lưu. Logbook giữ trạng thái mới nhất của mỗi thực thể và lúc nó đổi lần cuối (`entity_last_state`, xem [Logbook](/vi/iot/logbook/)). Sau khi khởi động lại, thực thể có trạng thái trở về như cũ **giữ `last_changed` của nó**. Máy bơm chạy từ thứ Ba vẫn ghi thứ Ba. Các trạng thái unavailable và unknown mà thực thể của tag đi qua trong lúc thiết bị kết nối lại không tính là một thay đổi. Trạng thái đã thật sự đổi trong lúc Gateway ngừng sẽ có `last_changed` mới và một dòng trong logbook. Thực thể số (cảm biến, số, vòng điều khiển, bộ đếm) và nút bấm không được theo dõi. `last_changed` của chúng bắt đầu lại từ lúc khởi động lại, như `last_updated` của mọi thực thể.
 
 ### Thuộc tính
 
@@ -155,13 +161,13 @@ Mọi thực thể đều có `friendly_name` và `source` (các khóa Tag mà n
 
 ### Bị tắt và bị ẩn
 
-Một thực thể **bị tắt** không có trạng thái nào cả: nó không xuất hiện trong `/api/states`, và hỏi nó theo id thì được trả lời là nó bị tắt chứ không phải là không tìm thấy. Một thực thể **bị ẩn** vẫn có trạng thái như bình thường; cờ này để màn hình bỏ nó khỏi các chế độ xem mặc định.
+Thực thể **bị vô hiệu hóa** hoàn toàn không có trạng thái. Nó vắng mặt khỏi `/api/states`, và hỏi nó theo id sẽ được trả lời là nó bị vô hiệu hóa, không phải là thiếu. Thực thể **bị ẩn** vẫn có trạng thái như thường; cờ này để các màn hình bỏ nó khỏi các chế độ xem mặc định.
 
 ### Công cụ chạy thế nào
 
-Công cụ đăng ký vào bus Tag với tên `entities`, hàng đợi 256 lô, cùng cam kết có thể mất dữ liệu như công cụ báo động và công cụ tự động hóa: một bên tiêu thụ chậm sẽ mất các lô, nhưng không bao giờ làm kẹt một lần thăm dò. Một lô bị rơi ở đây tốn tối đa một giây, vì công cụ cũng tính lại mọi thực thể từ bộ nhớ đệm mỗi giây một lần. Nhịp đó cũng bắt được các thay đổi mà không ai báo, chẳng hạn lần thăm dò đầu tiên của một thiết bị vừa đến.
+Bộ máy subscribe tag bus với tên `entities` và hàng đợi 256 lô. Đó là cùng hợp đồng cho phép mất mát như bộ máy báo động và tự động hóa. Bên tiêu thụ chậm sẽ mất lô và không bao giờ làm đứng một lần polling. Một lô bị rơi tốn tối đa một giây, vì bộ máy tính lại mọi thực thể từ bộ đệm mỗi giây. Nhịp đó cũng bắt được những thay đổi mà không gì thông báo, như lần polling đầu tiên của thiết bị vừa tới.
 
-Các bên đăng ký bên trong tiến trình đăng ký bằng `Engine.OnStateChanged`. Chúng được gọi trên goroutine riêng của công cụ, theo thứ tự các thay đổi xảy ra, điều mà một quy tắc quan tâm đến "từ X sang Y" cần. Chúng phải nhanh. Công cụ không bao giờ chờ chúng; nếu chúng chậm hơn quá 10.000 thay đổi, các thay đổi cũ nhất bị bỏ và được đếm.
+Các bên đăng ký bên trong tiến trình dùng `Engine.OnStateChanged`. Chúng chạy trên goroutine riêng của bộ máy, theo thứ tự các thay đổi xảy ra. Quy tắc "từ X sang Y" cần điều đó. Chúng phải nhanh. Bộ máy không bao giờ chờ chúng; nếu chúng chậm hơn hơn 10.000 thay đổi, những thay đổi cũ nhất bị bỏ và được đếm.
 
 `GET /api/diagnostics` báo cáo nó dưới `entities`:
 
@@ -173,10 +179,10 @@ Các bên đăng ký bên trong tiến trình đăng ký bằng `Engine.OnStateC
 
 ## Lớp thiết bị và đơn vị
 
-Một lớp thiết bị cho biết một giá trị là gì (`temperature`, `pressure`, `volume_flow_rate`, `running`, `problem`) để màn hình chọn được biểu tượng và bên dùng số liệu thống kê biết phải làm gì với nó. Mỗi lớp có những đơn vị nó thường đi kèm. Bảng đầy đủ là `model.DeviceClasses`.
+Device class cho biết giá trị là gì (`temperature`, `pressure`, `volume_flow_rate`, `running`, `problem`). Nhờ đó màn hình có thể chọn biểu tượng, và bên tiêu thụ thống kê biết phải xử lý nó ra sao. Mỗi class có các đơn vị thường dùng của nó. Bảng đầy đủ là `model.DeviceClasses`.
 
 - Một lớp thiết bị không có trong miền sẽ bị từ chối.
-- Một đơn vị mà lớp thường không có sẽ được **lưu, kèm một cảnh báo** trong phản hồi. Nhà máy ghi nhãn theo cách nhà máy ghi nhãn, và `degF` trên một nhiệt độ không đáng để chặn việc lưu. `F` và `C` được chấp nhận cho nhiệt độ mà không cảnh báo, vì đó là thứ hầu hết cơ sở dữ liệu Tag của PLC thực sự dùng.
+- Đơn vị mà class thường không có sẽ **được lưu, kèm cảnh báo** trong phản hồi. Nhà máy gắn nhãn theo cách nhà máy vẫn làm, và `degF` trên nhiệt độ không đáng để chặn một lần lưu. `F` và `C` thuần được chấp nhận cho nhiệt độ mà không cảnh báo, vì hầu hết cơ sở dữ liệu tag của PLC đều dùng đúng như vậy.
 - `state_class` (`measurement`, `total`, `total_increasing`) chỉ dành cho cảm biến.
 - **Không có chuyển đổi đơn vị.** Đơn vị chỉ là một nhãn.
 
@@ -194,10 +200,10 @@ Các endpoint thực thể dùng tên trường snake_case (`entity_id`, `last_c
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Xóa một thực thể ghép hoặc một thực thể mồ côi. Mọi thứ khác là 409 |
 | `GET /api/states` | `entities.read` | Trạng thái của mọi thực thể đang bật, sắp theo entity_id. Bộ lọc: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Một trạng thái |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` cho `alarm`) | Gọi một dịch vụ trên một thực thể. Xem [Dịch vụ](#dịch-vụ). `?dry_run=true` hỏi nó sẽ làm gì thay vì làm; xem [Hỏi trước](#hỏi-trước-chạy-thử) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` cho `alarm`) | Gọi một dịch vụ trên một thực thể. Xem [Dịch vụ](#services). `?dry_run=true` hỏi nó sẽ làm gì thay vì làm; xem [Hỏi trước](#hỏi-trước-chạy-thử) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Mọi lần ghi mà các lệnh gọi dịch vụ đã thực hiện hoặc bị từ chối trên một thực thể, mới nhất trước |
 
-Mọi vai trò đều có `entities.read`: trạng thái của một thực thể là giá trị của một Tag dưới một tên khác, mà người xem vốn đã đọc được. Chỉ quản trị viên có `entities.write`: entity_id là tên mà mọi tự động hóa, màn hình Glass và tác tử dùng để gọi thực thể, và đổi nó là cấu hình chứ không phải vận hành.
+Mọi vai trò đều có `entities.read`: trạng thái của thực thể là giá trị của tag dưới tên khác, mà người xem vốn đã đọc được. Chỉ admin có `entities.write`. Entity_id là tên mà mọi tự động hóa, màn hình Glass và agent dùng, nên đổi nó là cấu hình, không phải vận hành.
 
 Một `PUT` chỉ đổi những trường mà nó nêu tên. Trường không xác định bị từ chối, trường danh tính cũng vậy (`unique_id`, `domain`, `platform`, thiết bị và các liên kết):
 
@@ -216,13 +222,13 @@ Một `PUT` chỉ đổi những trường mà nó nêu tên. Trường không x
 }
 ```
 
-`options` nhận `min`, `max` và `step` trên một `number` (chúng thu hẹp những gì màn hình đưa ra; Safe writes vẫn kiểm tra dải riêng của tag trong mọi trường hợp) và `max_length` và `pattern` trên một `text`. Tùy chọn của một thực thể ghép là của riêng nó (xem từng miền bên dưới), và một `PUT` thay đổi chúng được kiểm tra theo các tag của nó đúng như lúc tạo. `sensor`, `binary_sensor`, `switch` và `alarm` không nhận tùy chọn nào.
+`options` nhận `min`, `max` và `step` trên một `number`. Chúng thu hẹp những gì màn hình đưa ra, và Safe writes vẫn kiểm tra phạm vi riêng của tag. Nó nhận `max_length` và `pattern` trên một `text`. Options của thực thể tổng hợp là của riêng nó (xem từng domain bên dưới). Một `PUT` làm đổi chúng được kiểm tra với các tag của nó như lúc tạo. Các domain `sensor`, `binary_sensor`, `switch` và `alarm` không nhận option nào.
 
-Một thực thể cũng có một vị trí trên cây thiết bị và một tập nhãn: `equipment_id` (null để theo thiết bị của nó), `area_id` chỉ đọc mà client dùng để nhóm, và `labels`. `PUT` nhận `equipment_id` và `labels` như mọi trường khác. Xem [Cây nhà máy](/vi/iot/equipment/).
+Thực thể cũng có một vị trí trên cây thiết bị và một tập nhãn. Đó là `equipment_id` (null để theo thiết bị của nó), `area_id` chỉ đọc mà client dùng để nhóm, và `labels`. `PUT` nhận `equipment_id` và `labels` như mọi trường khác. Xem [Cây nhà máy](/vi/iot/equipment/).
 
-## Dịch vụ
+## Gọi service để thay đổi một thực thể
 
-Một dịch vụ là thứ bạn có thể làm với một thực thể: `switch.turn_on`, `number.set_value`. Nó gọi tên điều bạn muốn làm với thực thể, và bên dưới nó không là gì khác ngoài các lần ghi Tag.
+Service là thứ bạn có thể làm với một thực thể, như `switch.turn_on` hay `number.set_value`. Nó nêu tên hành động bạn muốn, và bên dưới chỉ là các lệnh ghi tag.
 
 ```
 POST /api/services/switch/turn_on
@@ -328,9 +334,9 @@ Các lần ghi của một lệnh gọi đi ra theo thứ tự, lần đầu ti�
 
 Có một ngoại lệ, và đó là lệnh tức thời: nhấn một nút, đặt lại động cơ, dừng van, đặt lại bộ đếm trên một bit. Đó là hai lần ghi, lần nhấn và lần nhả sau pulse_ms, và lần nhả không phải thứ có thể bỏ qua tùy tiện, vì bỏ nó sẽ để một nút bấm bị giữ xuống. Vì vậy:
 
-- Lần nhả vẫn được gửi khi lần nhấn đã đi ra và báo lỗi (`failed`): nó có thể đã có hiệu lực. Nó chỉ bị bỏ qua khi lần nhấn là `not_sent`, vì khi đó không có gì bị giữ.
+- Lệnh nhả vẫn được gửi khi lệnh nhấn đã đi ra và báo lỗi (`failed`): không biết nó có tác dụng hay không. Nó chỉ bị bỏ qua khi lệnh nhấn là `not_sent`, vì khi đó không có gì đang bị giữ.
 - Lần nhả vẫn được gửi kể cả khi bên gọi ngắt kết nối giữa xung. Lệnh gọi tiếp tục mà không có họ.
-- Nếu lần nhấn đã được ghi mà lần nhả bị từ chối hoặc lỗi, lệnh gọi thất bại với 500 và nói rõ như vậy: Tag **có thể vẫn đang giữ giá trị nhấn**, hãy kiểm tra và nhả nó bằng tay. Việc lần nhả bị từ chối hoặc lỗi nằm trong dấu vết kiểm toán dưới cùng id lệnh gọi, và lệnh gọi được ghi dưới thực thể ở mức nghiêm trọng là lỗi, không phải cảnh báo.
+- Nếu lệnh nhấn đã được ghi và lệnh nhả bị từ chối hoặc lỗi, cuộc gọi thất bại với 500 và nói rõ như vậy: tag **vẫn có thể đang giữ giá trị nhấn**, nên hãy kiểm tra và nhả bằng tay. Việc từ chối hay lỗi của lệnh nhả nằm trong dấu vết kiểm toán với cùng call id, và cuộc gọi được ghi dưới thực thể ở mức severity error, không phải warning.
 
 Một xung dài `pulse_ms`, mặc định 500, tối đa 10.000. Lệnh gọi trả lời khi lần nhả xong, nên bên gọi chờ hết xung.
 
@@ -362,7 +368,7 @@ Dấu nhắc lệnh trên màn hình Thực thể và trong ngăn bên của th�
 
 ## Thiết bị ghép
 
-Một Tag ứng với một thực thể. Một máy bơm không ứng với một Tag: nó có lệnh chạy, tiếp điểm đang chạy, lỗi, đặt lại và có thể có tốc độ, và người vận hành nghĩ về nó như một thứ duy nhất. Thực thể ghép là thứ duy nhất đó, được liên kết với từng Tag của nó theo một **vai trò** có tên.
+Một tag ứng với một thực thể, nhưng máy bơm không ứng với một tag. Nó có lệnh chạy, tiếp điểm đang chạy, lỗi, reset và có thể có tốc độ, và người vận hành nghĩ về nó như một cỗ máy. Thực thể tổng hợp là cỗ máy đó, gắn với từng tag của nó theo một **vai trò** có tên.
 
 Quản trị viên tạo nó bằng `POST /api/entities`:
 
@@ -510,7 +516,7 @@ Một nút bấm không có phản hồi. Trạng thái của nó là thời đi
 
 ## Đèn, cửa che và sự kiện
 
-Được tạo bởi [phát hiện MQTT](/vi/iot/mqtt-discovery/) cho một thiết bị đã tự báo, liên kết với các Tag mà phát hiện đã tạo cho nó. Không ai xây những thứ này từ Tag PLC, nên `POST /api/entities` không nhận chúng. Cùng quy tắc như mọi thực thể ghép: trạng thái là điều phản hồi cho biết, không bao giờ là điều HotLoop gửi lần cuối, và mọi dịch vụ là các lần ghi qua cổng, từng Tag do một người kích hoạt trước.
+[MQTT discovery](/vi/iot/mqtt-discovery/) tạo những thực thể này cho thiết bị đã thông báo một thứ như vậy, gắn với các tag mà discovery đã tạo cho nó. Không ai dựng chúng từ tag PLC, nên `POST /api/entities` không nhận chúng. Quy tắc giống mọi thực thể tổng hợp. Trạng thái là điều phản hồi nói, không bao giờ là điều HotLoop gửi lần cuối, và mọi service là lệnh ghi qua cổng, với từng tag do một người kích hoạt trước.
 
 | Miền | Vai trò | Kiểu Tag | <span class="sr-only">Chi tiết</span> |
 |---|---|---|---|
@@ -573,7 +579,7 @@ Trạng thái của một sự kiện là **lúc** nó phát gần nhất (RFC 3
 
 ## Thực thể báo động
 
-Mọi định nghĩa báo động là một thực thể: `alarm.<definition id>` (được chuyển thành slug giống cách của một Tag, nên `oven-temp-hi` là `alarm.oven_temp_hi`), nền tảng `alarm`, `unique_id` là `alarm:<definition id>`, đặt tên theo định nghĩa. Nó không có liên kết và không có thiết bị: trạng thái của nó là của công cụ báo động chứ không phải của một Tag, và một định nghĩa không thuộc về thiết bị của nó như một Tag (xóa một thiết bị vẫn để lại các định nghĩa báo động của nó). Tag mà nó theo dõi là thuộc tính `source` của nó.
+Mỗi định nghĩa báo động là một thực thể: `alarm.<definition id>`, slug giống như của tag, nên `oven-temp-hi` thành `alarm.oven_temp_hi`. Platform của nó là `alarm`, `unique_id` là `alarm:<definition id>`, và nó được đặt tên theo định nghĩa. Nó không có liên kết và không có thiết bị, vì trạng thái của nó là của bộ máy báo động, không phải của tag. Định nghĩa không thuộc về thiết bị của nó như tag, nên xóa một thiết bị vẫn để lại các định nghĩa báo động của nó. Tag mà nó theo dõi là thuộc tính `source` của nó.
 
 Trạng thái là trạng thái ISA-18.2 mà công cụ báo động đang giữ, viết theo cách một trạng thái thực thể được viết:
 
@@ -633,7 +639,7 @@ Cả hai đều theo móc `OnStateChanged` của công cụ, đó là lý do cá
 
 ## Màn hình
 
-**Thực thể** liệt kê mọi thực thể dưới vị trí của nó trên cây thiết bị (vị trí riêng của nó, nếu không thì của thiết bị), với cây ở bên cạnh, và lọc theo vị trí, miền, nhãn, văn bản và chất lượng. Bên trong một vị trí, thiết bị đứng trước (báo động, động cơ, van, vòng điều khiển, select, nút bấm, bộ đếm), rồi đến những gì có thể ra lệnh, rồi đến các số đọc thô.
+**Entities** liệt kê mọi thực thể dưới vị trí của nó trên cây thiết bị, vị trí riêng hoặc của thiết bị của nó, với cây ở bên cạnh. Bạn lọc theo vị trí, domain, nhãn, văn bản và chất lượng. Trong một vị trí, thiết bị đứng đầu (báo động, động cơ, van, vòng điều khiển, select, nút bấm, bộ đếm), rồi đến những gì ra lệnh được, rồi đến các lần đọc thô.
 
 Theo mặc định màn hình hiện mỗi tín hiệu một lần. Mô hình thực thể cho một điểm vài thực thể, và mỗi cái giữ ID của nó, nhưng vẽ thành các ô thì đó là cùng một tín hiệu hai hay ba lần: một Tag đã kích hoạt là một cảm biến và một công tắc, và một Tag đã liên kết vào một động cơ vẫn là cảm biến riêng của nó. Trên một dây chuyền thật, điều đó làm số ô tăng gần gấp đôi và chôn vùi thiết bị. Vì vậy màn hình gộp:
 
@@ -666,7 +672,7 @@ Ngăn bên có trạng thái và các dấu thời gian của nó, các điều 
 
 ## Sao lưu và khôi phục
 
-`entities` và `entity_bindings` nằm trong bản sao lưu, cả entity_id lẫn các tùy chỉnh. Điều đó bao gồm các thực thể ghép, mọi vai trò và mọi tùy chọn, vốn quan trọng với chúng hơn bất cứ thứ gì: thực thể của một Tag có thể được dựng lại từ Tag của nó, nhưng không gì dựng lại được một thực thể ghép ngoài bản sao lưu. Thực thể báo động quay lại cùng các định nghĩa của chúng, và một định nghĩa đã khôi phục mà chưa có thực thể sẽ nhận một cái ở lần đồng bộ đầu tiên. Bản sao lưu được tạo trước phiên bản này không có bảng nào trong hai bảng đó; hãy khôi phục nó, khởi động Gateway, và lần đồng bộ đầu tiên của sổ đăng ký sẽ cho mọi Tag đã khôi phục thực thể của nó. `entity_labels` cũng nằm trong bản sao lưu, và việc khôi phục một bản sao lưu từ trước khi có cây thiết bị được nêu trong [Cây nhà máy](/vi/iot/equipment/).
+`entities` và `entity_bindings` nằm trong bản sao lưu, cả entity_id, tùy chỉnh và mọi thứ. Điều đó gồm thực thể tổng hợp, mọi vai trò và mọi option. Điều này quan trọng nhất với thực thể tổng hợp, vì thực thể của tag có thể dựng lại từ tag của nó trong khi chỉ bản sao lưu mới dựng lại được thực thể tổng hợp. Thực thể báo động quay lại cùng định nghĩa của chúng, và định nghĩa được khôi phục mà chưa có thực thể sẽ có một thực thể ở lần đồng bộ đầu tiên. Bản sao lưu lấy trước phiên bản này không có cả hai bảng; hãy khôi phục nó, khởi động Gateway, và lần đồng bộ đầu tiên của sổ đăng ký cho mỗi tag được khôi phục thực thể của nó. `entity_labels` cũng nằm trong bản sao lưu, và việc khôi phục bản sao lưu từ trước cây thiết bị được nói ở [Cây nhà máy](/vi/iot/equipment/).
 
 Migration 0007 thêm ba cột vào `write_audit`. Bản sao lưu được tạo trước nó vẫn khôi phục được: việc khôi phục nạp một tệp có ít cột hơn bảng hiện nay vào các cột đầu và để các cột mới nhận giá trị mặc định, vì một migration thêm cột luôn thêm nó vào cuối. Bản sao lưu từ một phiên bản mới hơn vẫn bị từ chối. Xem [Sao lưu và khôi phục](/vi/iot/backup/).
 
