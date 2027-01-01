@@ -21,7 +21,7 @@ Bases de datos en las que escribe HotLoop:
 | Amazon S3 y almacenes compatibles con S3 | Garage 2.4.1 (firmado en una región propia); Amazon S3 en sí es lo siguiente | [abajo](#amazon-s3-y-almacenes-compatibles-con-s3) |
 | Azure Event Hubs y Microsoft Fabric Eventstream | Apache Kafka 4.4.0 con el inicio de sesión de los servicios; los servicios de Azure en sí son lo siguiente | [abajo](#azure-event-hubs-y-microsoft-fabric) |
 
-## Añadir uno
+## Añada un destino
 
 **Ajustes, Destinos del historiador, Añadir un destino**, o `POST /api/historian/targets` (consulte [la API HTTP](/es/iot/api/#destinos-del-historiador)). Es solo para administradores, porque un destino es un lugar al que van los datos de la planta, y decidir cuál es cosa de un administrador. Quien pueda leer los ajustes ve los destinos y cómo va cada uno.
 
@@ -29,7 +29,7 @@ Un destino es un tipo, una dirección (`host` o `host:port`), una base de datos,
 
 HotLoop crea la tabla si no existe. Si existe pero no es una que HotLoop haya creado (no tiene las seis columnas de abajo), el destino queda caído e indica qué columnas faltan, en lugar de rechazar las lecturas una por una.
 
-## Qué llega a la tabla
+## Compruebe lo que llega a la tabla del destino
 
 Las mismas seis columnas que tiene el historial propio de HotLoop, de modo que una consulta escrita para uno sirve para el otro:
 
@@ -44,7 +44,7 @@ Las mismas seis columnas que tiene el historial propio de HotLoop, de modo que u
 
 La clave primaria es `(device_id, tag_name, ts)`, con dispositivo y tag primero porque una tendencia pide un tag a lo largo del tiempo. Esa clave es también la razón de que enviar una lectura dos veces sea inofensivo: es una sola fila. La puesta al día de abajo se apoya en eso.
 
-## Cuando un destino está caído
+## Qué pasa con las lecturas cuando un destino está caído
 
 Esta es la parte que importa, así que aquí está exactamente lo que ocurre.
 
@@ -78,7 +78,7 @@ La tarjeta de Ajustes muestra lo mismo en vivo: el estado (`writing`, `catching 
 
 La puesta al día espera un minuto por detrás de la lectura más reciente que se debe, y a que el historiador integrado vaya al día, porque una lectura que sigue en esa cola todavía no está en la base de datos. Leer más allá la saltaría para siempre.
 
-## Apagar uno, cambiarlo, eliminarlo
+## Apague un destino, cámbielo o elimínelo
 
 Apagado, un destino no recibe nada y no se le debe nada por el tiempo que está apagado. Lo que ya se le debía se le sigue debiendo. Un cambio (una contraseña nueva, una dirección nueva) lo reinicia con los nuevos ajustes, y lo que se le debía se le sigue debiendo. Eliminarlo borra lo que se le debía. Lo que ya contiene se queda en su base de datos.
 
@@ -320,6 +320,6 @@ Una clave incorrecta es el destino caído. También lo son un secreto incorrecto
 
 HotLoop habla la API de Kafka a través de [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), con su paquete de Kerberos sobre [gokrb5](https://github.com/jcmturner/gokrb5) (con licencia permisiva) y golang.org/x/oauth2 (BSD-3-Clause) para el token de OAuth, todo citado en `NOTICE`. Añadió unos 5 MiB al binario.
 
-## Cómo se prueba
+## Contra qué se ha probado
 
 Cada tipo de destino se ha ejecutado contra la base de datos o el broker reales, con una caída cortada y restaurada de verdad: el destino acaba con exactamente lo que tiene HotLoop, un reinicio mientras está caído se pone al día en el siguiente arranque, y un destino que se cuelga no retiene ni el sondeo ni el historiador integrado.

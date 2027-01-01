@@ -3,13 +3,17 @@ title: "Driver gốc cho gateway PLC"
 description: "Một gateway PLC với hai mươi driver gốc: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect và HTTP."
 ---
 
-Tài liệu này nói chính xác gateway nói được những gì, mỗi trình điều khiển đã được kiểm chứng đến đâu và phải làm gì với mọi thứ còn lại. Đây là tài liệu nên đọc đầu tiên, và là tài liệu đáng tin khi có điều gì mâu thuẫn với nó.
+:::note[Sắp có gì nữa]
+Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+:::
 
-Danh sách giao thức gốc được lấy từ các trình điều khiển được biên dịch vào tệp nhị phân. `/api/protocols`, màn hình Giao thức và công cụ MCP `describe_protocol` đều đọc cùng một sổ đăng ký, nên danh mục không thể quảng cáo một giao thức mà tệp nhị phân không có.
+Kết nối thiết bị bạn đang chạy, và biết trước khi bắt đầu chính xác gateway nói được gì và mỗi trình điều khiển đã được kiểm chứng đến đâu. Trang này cũng nói phải làm gì với mọi thứ còn lại. Hãy đọc nó trước, và tin nó khi có gì bất đồng với nó.
+
+Danh sách giao thức gốc đến từ các trình điều khiển được biên dịch vào binary. `/api/protocols`, màn hình Protocols và công cụ MCP `describe_protocol` đều đọc cùng một registry, nên danh mục không thể quảng cáo giao thức mà binary không có.
 
 ## Phần mềm gateway EtherNet/IP cho sàn nhà máy
 
-Đưa các tag EtherNet/IP vào cùng không gian tên với Modbus, OPC UA và MQTT. [Dùng thử HotLoop miễn phí](/vi/iot/install/).
+Đưa các tag EtherNet/IP vào cùng không gian tên với Modbus, OPC UA và MQTT. [Thiết lập bản demo miễn phí](https://hotloop.io/free-demo/).
 
 ## HotLoop có phải gateway PLC cho nhiều hơn Modbus không?
 
@@ -17,7 +21,7 @@ Có. HotLoop đi kèm hai mươi driver gốc, trong đó có OPC UA, Modbus TCP
 
 ## Trình điều khiển gốc
 
-HotLoop nói hai mươi giao thức một cách gốc, tất cả được biên dịch vào một tệp nhị phân duy nhất: OPC UA, Modbus TCP/RTU, MQTT và Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP và REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health và các giao thức văn bản và nối tiếp (một driver cho mỗi giao thức mà một định nghĩa mô tả, xem [Thiết bị giao thức nối tiếp và văn bản](/vi/iot/serial-protocols/)). Không có plugin nào để cài và không có gói driver nào để mua. Tám giao thức nữa (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen và FANUC FOCAS) đi vào qua [chế độ gateway](#mọi-thứ-còn-lại-chế-độ-gateway).
+HotLoop nói hai mươi giao thức một cách gốc, tất cả được biên dịch vào một binary. Đó là OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP và IEC 61850. Còn có MQTT và Sparkplug B, OPC UA PubSub, HTTP và REST, và SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata và ONVIF cũng có ở đó. CODESYS, Box health và các giao thức văn bản và nối tiếp cũng vậy, nơi một trình điều khiển phủ mọi giao thức mà một định nghĩa mô tả (xem [Thiết bị giao thức nối tiếp và văn bản](/vi/iot/serial-protocols/)). Bạn không cài plugin nào và không mua gói driver nào. Tám giao thức nữa (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen và FANUC FOCAS) vào qua [chế độ gateway](#mọi-thứ-còn-lại-chế-độ-gateway).
 
 ## Mỗi driver đã được chạy với những gì
 
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **Địa chỉ** là thô và bắt đầu từ không. Nếu bản vẽ của bạn dùng cách đánh số truyền thống kiểu 40001, hãy đặt `oneBased: true` và viết các số từ bản vẽ: `holding:40021` và `holding:400021` đều là thanh ghi 20, `input:30002` là thanh ghi đầu vào 1, và một `holding:21` trơn cũng là thanh ghi 20. Sai lệch một đơn vị là lỗi Modbus lâu đời nhất.
 
-Các lần đọc được gộp thành khối: các thanh ghi liền kề và gần kề trở thành một yêu cầu. `maxGap` kiểm soát bao nhiêu thanh ghi không dùng đáng đọc để tránh một lượt đi về thứ hai (mặc định 8), `maxBlock` giới hạn một yêu cầu đơn (mặc định 120, trần của giao thức là 125).
+Các lần đọc được gộp thành khối: thanh ghi liền kề và gần liền kề trở thành một yêu cầu. `maxGap` điều khiển bao nhiêu thanh ghi không dùng đáng để đọc nhằm tránh một vòng đi về thứ hai (mặc định 8), và `maxBlock` giới hạn một yêu cầu (mặc định 120, trần của giao thức 125). `maxBitBlock` làm điều tương tự cho coil và discrete input (mặc định bằng `maxBlock`, trần của giao thức 2000). Khi một hộp có một cổng mang nhiều VLAN dùng lại cùng subnet, `networkInterface` gắn socket của thiết bị vào một trong số đó, như `enp2s0.14`, để mọi yêu cầu rời đi trên VLAN bạn đã nêu.
 
 Ghi một bit đơn của holding register là đọc-sửa-ghi, vì Modbus không có thao tác đặt bit nguyên tử ở đó. Mười lăm bit còn lại được giữ nguyên.
 
@@ -437,6 +441,7 @@ Phương án gom mọi thứ, cho đồng hồ năng lượng, cảm biến môi
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -482,7 +487,7 @@ Mạng nhà máy như một thiết bị: một site trên một bộ điều kh
 
 ### UniFi Protect
 
-Camera, cảm biến, đèn và còi của một Protect NVR, qua Protect Integration API với khóa API từ trang Integrations của console (khóa đặt trong `{"apiKey":"..."}`, được niêm phong như mật khẩu console, và chứng chỉ được ghim bằng `certFingerprint` như với UniFi Network). Thêm thiết bị với giao thức `unifi-protect` và địa chỉ của console. Các tag tự thêm vào, chỉ đọc cho đến khi được lên cò: `cam.<id>.online`, `.motion`, và `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` và `.smart_animal` cho các loại camera hỗ trợ; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Chuyển động và nhận diện thông minh của camera đến từ websocket sự kiện của console, vì bản ghi REST không có, nên chúng đọc ra lỗi, không bao giờ là "không có chuyển động", khi nó ngừng. Mọi sự kiện đều nằm trong nhật ký dưới thiết bị. `.play` của còi được lên cò để ghi (`true` phát, `false` dừng), và `alarm.<trigger>.fire` cũng vậy, nó gửi webhook của trình quản lý báo động cho id bộ kích hoạt mà người dùng đã tạo trong Protect, nên một báo động HotLoop ghi vào nó khiến các camera ghi hình. Ảnh chụp của một camera là `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, một JPEG được lấy khi được yêu cầu. Xây từ tài liệu OpenAPI của Ubiquiti cho Protect 7.4.102; chưa chạy với console. Xem [UniFi Network](/vi/iot/unifi/#unifi-protect).
+Camera, cảm biến, đèn và còi của một Protect NVR, qua Protect Integration API với API key từ trang Integrations của bảng điều khiển (khóa đặt trong `{"apiKey":"..."}`, được niêm phong như mật khẩu bảng điều khiển, và chứng chỉ được ghim bằng `certFingerprint` như với UniFi Network). Thêm thiết bị với giao thức `unifi-protect` và địa chỉ của bảng điều khiển. Các tag tự thêm vào, chỉ đọc cho đến khi được kích hoạt: `cam.<id>.online`, `.motion`, và `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` và `.smart_animal` cho các loại mà camera hỗ trợ; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Chuyển động và các phát hiện thông minh của camera đến từ websocket sự kiện của bảng điều khiển, vì bản ghi REST không có, nên chúng đọc là xấu, không bao giờ là "không có chuyển động", khi nó ngừng. Mọi sự kiện đều nằm trong logbook dưới thiết bị. `.play` của còi được kích hoạt để ghi (`true` phát, `false` dừng), và `alarm.<trigger>.fire` cũng vậy, nó gửi webhook của alarm manager cho trigger id mà người dùng đã tạo trong Protect, nên báo động HotLoop ghi vào nó sẽ làm camera ghi hình. Ảnh chụp của camera là `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, một JPEG được lấy khi có yêu cầu. Báo động nâng lên trên tag của camera (`cam.<id>.motion` và các tag còn lại) được gửi qua email kèm ảnh chụp hiện tại của camera đó dưới dạng JPEG; camera không trả lời trong hai giây thì email giữ nguyên như cũ. Danh sách của bản thay thế và các lệnh gọi của trình điều khiển được một bài kiểm thử buộc theo tài liệu OpenAPI của Ubiquiti cho Protect 7.4.119; trình điều khiển ban đầu được viết cho 7.4.102 và đường dẫn của nó giống nhau ở cả hai. Chưa được chạy với một bảng điều khiển. Xem [UniFi Network](/vi/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 

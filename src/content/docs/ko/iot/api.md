@@ -3,9 +3,13 @@ title: "HTTP API 안내"
 description: "HotLoop이 HTTP로 응답하는 모든 호출과 필요한 것, 받는 것, 돌려주는 것을 담았습니다. 웹 UI는 이것 외에는 아무것도 쓰지 않습니다."
 ---
 
-Gateway가 HTTP로 응답하는 모든 호출과 각 호출에 필요한 것, 받는 것, 돌려주는 것을 정리한 문서입니다. 웹 UI는 이것만 사용합니다. 화면 뒤에 숨은 비공개 API는 없으므로, UI에서 할 수 있는 일은 스크립트가 같은 호출과 같은 권한으로 모두 할 수 있습니다.
+:::note[곧 나올 내용도 다룹니다]
+이 페이지는 최신 릴리스인 HotLoop core 4.33.1보다 새로운 내용도 일부 다룹니다. 설치하신 버전에 없는 부분이 있을 수 있습니다. 무엇이 바뀌었는지는 [릴리스 노트](/ko/releases/)에서 확인하세요.
+:::
 
-이 페이지는 코드와 대조해 검사합니다. 따라서 경로 목록과 호출 가능한 사용자는 예전 API를 설명한 것이 아닙니다. 아래의 요청과 응답 형식은 실행 중인 Gateway에서 가져온 것이며 테스트는 이를 검사하지 않으므로, 핸들러를 바꾸면 이 페이지의 해당 섹션도 함께 바꾸십시오.
+웹 UI에서 할 수 있는 일은 같은 호출과 같은 권한으로 스크립트에서도 할 수 있습니다. 이 페이지는 Gateway가 HTTP로 응답하는 모든 호출과 그 호출에 필요한 것, 받는 것, 돌려주는 것을 나열합니다. 화면 뒤에 비공개 API는 없으므로 웹 UI도 이것만 사용합니다.
+
+빌드할 때마다 이 파일을 코드와 대조합니다. [엔드포인트 색인](#엔드포인트-색인)에 라우트가 빠져 있거나, 색인에 없는 라우트가 올라 있거나, 여기 적힌 권한이 코드가 확인하는 권한과 다르면 빌드가 실패합니다. [권한 표](#권한)도 같은 검사를 받습니다. 그래서 라우트 목록과 호출할 수 있는 사람은 오늘 동작하는 API와 일치합니다. 아래의 요청과 응답 형태는 실행 중인 Gateway에서 가져온 것이고 검사는 이를 건너뛰므로, 핸들러가 바뀌면 여기 해당 섹션도 바뀝니다.
 
 각 기능의 배경은 해당 기능 페이지에 있습니다. [인증과 사용자](/ko/iot/authentication/), [엔티티](/ko/iot/entities/), [플랜트 트리](/ko/iot/equipment/), [자동화](/ko/iot/automations/), [예약 보고서](/ko/gateway/reports/), [플릿 관리](/ko/gateway/fleet/), [알람 알림](/ko/iot/notifications/), [백업과 복원](/ko/iot/backup/), [에이전트 액세스](/ko/iot/mcp/). 이 페이지는 목록이고, 그 페이지들은 이유를 설명합니다.
 
@@ -427,6 +431,8 @@ HotLoop은 하나의 코드베이스에서 IoT, Edge, Gateway, Relay로 제공�
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -689,7 +695,7 @@ OPC UA 서버 로그인을 위해 사용자에 연결된 모든 X.509 인증서�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -1346,7 +1352,7 @@ mDNS, SSDP, DHCP로 공장 네트워크에서 들린 장치와, 각 장치에 �
 
 ## MQTT 브로커
 
-HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입니다. 공장의 Mosquitto나 Zigbee2MQTT 장비가 가져온 브로커 등입니다. [MQTT 디스커버리](/ko/iot/mqtt-discovery/#다른-브로커)를 참고하십시오. 비밀번호는 장치 자격 증명 키(`HOTLOOP_SECRET_KEY_FILE`)로 봉인되며 응답으로 돌려주지 않습니다. `passwordSet`은 저장된 것이 있는지, `passwordProblem`은 저장된 것을 열 수 없는 이유를 알려 줍니다. 모든 변경은 로그에 남고 즉시 적용되며, 그 브로커의 리스너와 장치가 다시 연결됩니다.
+HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입니다. 공장의 Mosquitto나 Zigbee2MQTT 장비가 가져온 브로커 등입니다. [MQTT 디스커버리](/ko/iot/mqtt-discovery/#hotloop-자체가-아닌-브로커-사용하기)를 참고하십시오. 비밀번호는 장치 자격 증명 키(`HOTLOOP_SECRET_KEY_FILE`)로 봉인되며 응답으로 돌려주지 않습니다. `passwordSet`은 저장된 것이 있는지, `passwordProblem`은 저장된 것을 열 수 없는 이유를 알려 줍니다. 모든 변경은 로그에 남고 즉시 적용되며, 그 브로커의 리스너와 장치가 다시 연결됩니다.
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ HotLoop 자체 브로커가 아닌, 디스커버리가 수신하는 브로커입
 
 저장된 태그를 응답합니다. `writable: true`로 저장하면 그대로 로그에 남습니다. 태그를 활성화하는 것은 안전에 관한 결정이므로 이름이 함께 기록됩니다. 태그의 엔티티는 응답 전에 만들거나 갱신되므로, 클라이언트는 바로 요청할 수 있습니다.
 
-아무도 수락하지 않은 발견된 장치의 태그는 활성화할 수 없습니다. `400`, "accept the device first"입니다. [MQTT 디스커버리](/ko/iot/mqtt-discovery/#명령)를 참고하십시오.
+아무도 수락하지 않은 발견된 장치의 태그는 활성화할 수 없습니다. `400`, "accept the device first"입니다. [MQTT 디스커버리](/ko/iot/mqtt-discovery/#명령은-포인트마다-활성화하십시오)를 참고하십시오.
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ Home Assistant 백업을 가져옵니다. 그 자동화, 스크립트, 씬은 Ho
 ```
 
 빠진 참조는 첫 번째만이 아니라 모두 나열됩니다. `kind`는 `file`(화면 파일이 아님, 잘못된 형식, 이 빌드가 읽는 것보다 새로운 형식 버전, 또는 모르는 필드), `screen`(Glass 화면 자체의 규칙: 잘못된 카드, 존재하지 않는 역할, 너무 큼), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable`(쓸 수 없는 태그의 버튼 또는 설정값), `assignment`(다른 Glass 화면이 가진 화면 이름 또는 역할의 홈), `exists`(id가 이미 쓰임) 중 하나입니다. 문제가 하나라도 있는 가져오기는 아무것도 저장하지 않습니다. `400`이며, 문제가 `exists`나 `assignment`뿐이면 같은 보고서와 함께 `409`입니다. 성공은 `201`이고, 기존 것을 교체하면 `200`이며 보고서와 저장된 `dashboard`가 함께 옵니다. 주체 `dashboard:<id>`에 대한 `config` 이벤트로 기록됩니다.
+
+### `GET /api/screen-templates`
+
+HotLoop에 화면 파일로 함께 제공되는 Glass 화면을 id별로 보여 줍니다. 라인의 운영자 화면, 기계의 정비 화면, EmberNET App Store의 Prometheus 앱을 읽는 컨테이너 사용량 화면입니다. 각 항목에는 `id`, `name`, `description`, `cards`, `tags`(읽는 대상), `writes`(그중 버튼이나 설정값이 쓰는 태그 수)가 있습니다. `dashboards.write`가 필요합니다. 현장에는 아무것도 배치되지 않습니다. SCREEN-TEMPLATES.md를 참고하세요.
+
+### `GET /api/screen-templates/{id}`
+
+템플릿 하나를 화면 파일로 돌려줍니다. `<id>.hotloop-screen.json`이라는 이름의 첨부 파일이며 [`POST /api/dashboards/import`](#post-apidashboardsimport)에 바로 쓸 수 있습니다. 가져오기는 필요한 것을 읽고, 각 태그를 내 태그에 연결하게 해 주며, 만들어 둔 화면이 통과하는 모든 검사를 거쳐 저장합니다. 템플릿이 아닌 id는 `404`입니다.
 
 ### `POST /api/dashboards/import/perspective`
 

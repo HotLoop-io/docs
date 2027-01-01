@@ -29,7 +29,7 @@ Ein Ziel besteht aus einer Art, einer Adresse (`host` oder `host:port`), einer D
 
 HotLoop legt die Tabelle an, wenn sie fehlt. Gibt es sie, stammt aber nicht von HotLoop (ihr fehlen die sechs Spalten unten), ist das Ziel nicht erreichbar und nennt die fehlenden Spalten, statt jede Messung einzeln abzulehnen.
 
-## Was in der Tabelle landet
+## Prüfen, was in der Tabelle des Ziels ankommt
 
 Dieselben sechs Spalten wie in der eigenen Historie von HotLoop, damit eine Abfrage, die für die eine geschrieben ist, auch die andere liest:
 
@@ -44,7 +44,7 @@ Dieselben sechs Spalten wie in der eigenen Historie von HotLoop, damit eine Abfr
 
 Der Primärschlüssel ist `(device_id, tag_name, ts)`, Gerät und Tag zuerst, weil ein Verlauf einen Tag über die Zeit abfragt. Dieser Schlüssel ist auch der Grund, warum es harmlos ist, eine Messung zweimal zu senden: Es ist eine Zeile. Das Nachholen unten stützt sich darauf.
 
-## Wenn ein Ziel nicht erreichbar ist
+## Was mit den Messwerten passiert, wenn ein Ziel ausfällt
 
 Das ist der Teil, auf den es ankommt, deshalb hier genau, was passiert.
 
@@ -78,7 +78,7 @@ Die Karte in den Einstellungen zeigt dasselbe live: den Zustand (`writing`, `cat
 
 Das Nachholen bleibt eine Minute hinter der neuesten geschuldeten Messung zurück und wartet darauf, dass der eingebaute Historian mitkommt, denn eine Messung, die noch in dieser Warteschlange ist, steht noch nicht in der Datenbank. Darüber hinauszulesen würde sie für immer überspringen.
 
-## Ausschalten, ändern, entfernen
+## Ein Ziel abschalten, ändern oder entfernen
 
 Ausgeschaltet bekommt ein Ziel nichts und ihm wird für die Zeit des Ausschaltens nichts geschuldet. Was ihm schon geschuldet wurde, bleibt geschuldet. Eine Änderung (neues Passwort, neue Adresse) startet es mit den neuen Einstellungen neu, und was ihm geschuldet wurde, bleibt geschuldet. Beim Entfernen wird vergessen, was ihm geschuldet wurde. Was es schon enthält, bleibt in seiner Datenbank.
 
@@ -320,6 +320,6 @@ Ein falscher Schlüssel ist das Ziel als nicht erreichbar. Ebenso ein falsches G
 
 HotLoop spricht die Kafka-API über [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), mit dessen Kerberos-Paket auf [gokrb5](https://github.com/jcmturner/gokrb5) (permissiv lizenziert) und golang.org/x/oauth2 (BSD-3-Clause) für das OAuth-Token, alles in `NOTICE` aufgeführt. Es hat dem Binary etwa 5 MiB hinzugefügt.
 
-## So wird getestet
+## Womit es getestet wurde
 
 Jede Art von Ziel wurde gegen die echte Datenbank oder den echten Broker ausgeführt, durch einen Ausfall, der wirklich getrennt und wiederhergestellt wurde: Das Ziel enthält am Ende genau das, was HotLoop enthält, ein Neustart während des Ausfalls holt beim nächsten Start nach, und ein Ziel, das hängt, hält weder das Abfragen noch den eingebauten Historian auf.

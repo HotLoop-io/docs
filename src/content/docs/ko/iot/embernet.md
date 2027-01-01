@@ -7,9 +7,9 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT는 기계 옆의 어떤 저렴한 보드에서도 돌아갈 만큼 작은 자동화 기반입니다. EmberNet이 App Store에서 패키징하고 배포하며, EmberNET 문서가 그 부분을 다룹니다.
+EmberNET App Store에서 HotLoop IoT를 설치하면 장비 옆에 둔 저가 기기 어디서든 실행됩니다. HotLoop IoT는 자동화의 기반이고, EmberNET이 이를 패키징하고 배포하며, 그 부분은 EmberNET 문서가 다룹니다.
 
-EmberNET 문서에서 볼 수 있는 곳입니다.
+EmberNET 문서의 다음 페이지에서 HotLoop IoT를 찾을 수 있습니다.
 
 - [EmberNet의 HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
 - [App Store 개요](https://embernet.ai/docs/app-store/overview)

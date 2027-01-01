@@ -3,13 +3,17 @@ title: "PLC ゲートウェイのネイティブドライバー"
 description: "ネイティブドライバー 20 種の PLC ゲートウェイ。OPC UA、Modbus TCP、MQTT Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP。"
 ---
 
-このドキュメントは、ゲートウェイが何を話せるのか、各ドライバーをどこまで検証したのか、それ以外のものにはどう対処するのかを正確に説明します。最初に読むべきドキュメントであり、他の記述と食い違うときに信頼すべきものです。
+:::note[これから出る機能も含みます]
+このページには、最新リリースの HotLoop core 4.33.1 より新しい内容も含まれます。お使いの環境にまだ入っていない部分があるかもしれません。何が変わったかは[リリースノート](/ja/releases/)で確認できます。
+:::
 
-ネイティブプロトコルの一覧は、バイナリにコンパイルされたドライバーから導かれます。`/api/protocols`、プロトコル画面、MCP の `describe_protocol` ツールはすべて同じレジストリを読むため、カタログがバイナリにないプロトコルを載せることはありません。
+いま動かしている設備をつなぎ、始める前に、ゲートウェイが何を話せるか、各ドライバーをどこまで検証したかを正確に把握できます。そのほかのものをどうするかも、このページに書いてあります。最初にお読みください。このページと食い違うものがあれば、このページを信頼してください。
+
+ネイティブプロトコルの一覧は、バイナリにコンパイルされたドライバーから作られます。`/api/protocols`、Protocols 画面、MCP の `describe_protocol` ツールは、すべて同じレジストリを読むので、カタログが、バイナリにないプロトコルを宣伝することはありません。
 
 ## 現場向けの EtherNet/IP ゲートウェイソフトウェア
 
-EtherNet/IP のタグを、Modbus、OPC UA、MQTT と同じ名前空間に取り込みます。[HotLoop を無料でお試しください](/ja/iot/install/)。
+EtherNet/IP のタグを、Modbus、OPC UA、MQTT と同じ名前空間に取り込みます。[無料デモを設定する](https://hotloop.io/free-demo/)。
 
 ## HotLoop は Modbus 以外にも使える PLC ゲートウェイですか
 
@@ -17,7 +21,7 @@ EtherNet/IP のタグを、Modbus、OPC UA、MQTT と同じ名前空間に取り
 
 ## ネイティブドライバー
 
-HotLoop は 20 のプロトコルをネイティブに話し、すべて 1 つのバイナリにコンパイルされています。OPC UA、Modbus TCP/RTU、MQTT と Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP と REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、IEC 61850、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access、Box health、そしてテキストとシリアルのプロトコル(定義が記述するすべてのプロトコルに対して 1 つのドライバー。[シリアルとテキストプロトコルのデバイス](/ja/iot/serial-protocols/)を参照)です。インストールするプラグインも、購入するドライバーパックもありません。さらに 8 つのプロトコル(PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen、FANUC FOCAS)は[ゲートウェイモード](#それ以外すべて-ゲートウェイモード)経由で入ります。
+HotLoop は、1 つのバイナリにすべてコンパイルされた 20 のプロトコルをネイティブに話します。OPC UA、Modbus TCP/RTU、EtherNet/IP、S7comm、MTConnect、BACnet/IP、IEC 61850 です。MQTT と Sparkplug B、OPC UA PubSub、HTTP と REST、SNMP もあります。UniFi Network、UniFi Protect、UniFi Access、Shelly、Firmata、ONVIF も含まれます。CODESYS、Box health、そしてテキストとシリアルのプロトコルもあり、後者は 1 つのドライバーが、定義で記述されたすべてのプロトコルをカバーします([シリアルとテキストのプロトコルデバイス](/ja/iot/serial-protocols/)を参照)。プラグインのインストールも、ドライバーパックの購入も不要です。さらに 8 つのプロトコル(PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen、FANUC FOCAS)は、[ゲートウェイモード](#それ以外すべて-ゲートウェイモード)から接続できます。
 
 ## 各ドライバーを何に対して動かしたか
 
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **アドレス指定**は生の 0 始まりです。図面が 40001 形式の従来の番号付けを使っている場合は、`oneBased: true` を設定し、図面の番号をそのまま書いてください。`holding:40021` と `holding:400021` はどちらもレジスター 20、`input:30002` は入力レジスター 1、単なる `holding:21` もレジスター 20 です。1 つずれるのは、Modbus で最も古いバグです。
 
-読み取りはブロックにまとめられます。隣接または近接するレジスターは 1 つのリクエストになります。`maxGap` は、往復をもう 1 回するのを避けるために、使っていないレジスターをいくつまで一緒に読む価値があるか(既定 8)を制御し、`maxBlock` は 1 リクエストの上限です(既定 120、プロトコルの上限 125)。
+読み取りは、ブロックにまとめられます。隣り合うレジスタや近接したレジスタは 1 つのリクエストになります。`maxGap` は、2 回目のやり取りを避けるために、使わないレジスタをいくつまで読む価値があるかを制御します(既定は 8)。`maxBlock` は 1 つのリクエストの上限です(既定は 120、プロトコルの上限は 125)。`maxBitBlock` は、コイルとディスクリート入力に対して同じことを行います(既定は `maxBlock` と同じで、プロトコルの上限は 2000)。1 つのポートが、同じサブネットを再利用する複数の VLAN を運んでいる機器では、`networkInterface` が、デバイスのソケットを `enp2s0.14` のようなそのうちの 1 つに結び付けるので、すべてのリクエストが、指定した VLAN から出ていきます。
 
 ホールディングレジスターの 1 ビットを書き込むのは、読み取り、変更、書き込みです。Modbus にはそこにアトミックなビット設定がないからです。他の 15 ビットは保たれます。
 
@@ -437,6 +441,7 @@ q:2:byte          output byte QB2
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -482,7 +487,7 @@ ONVIFのCore、Media、Media2、PTZ、Event仕様（onvif.org/specs）から構�
 
 ### UniFi Protect
 
-Protect NVRのカメラ、センサー、ライト、サイレンを、コンソールのIntegrationsページで取得したAPIキーを使い、Protect Integration API経由で扱います（キーは`{"apiKey":"..."}`に入れ、コンソールのパスワードと同様に封印され、証明書はUniFi Networkと同じく`certFingerprint`で固定します）。プロトコル`unifi-protect`とコンソールのアドレスでデバイスを追加します。タグは自動で追加され、武装するまでは読み取り専用です。`cam.<id>.online`、`.motion`、そしてカメラが対応する種類に応じた`.smart_person`、`.smart_vehicle`、`.smart_package`、`.smart_licensePlate`、`.smart_face`、`.smart_animal`、さらに`sen.<id>.online`、`.open`、`.motion`、`.leak`、`.tamper`、`.temp_c`、`.humidity_pct`、`.light_lux`、`light.<id>.online`、`.on`、`.motion`、`siren.<id>.online`です。カメラの動きとスマート検知は、RESTのレコードにはないため、コンソールのイベントのウェブソケットから来ます。そのため、ウェブソケットが落ちている間は「動きなし」ではなく不良として読まれます。すべてのイベントは、デバイスの下のログブックにあります。サイレンの`.play`は書き込み用に武装されており（`true`で鳴動、`false`で停止）、`alarm.<trigger>.fire`も同様です。これは、人がProtectで作ったトリガーidに対するアラームマネージャーのWebhookを送るので、これを書き込むHotLoopのアラームがカメラに録画させます。カメラのスナップショットは`GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`で、要求されたときに取得するJPEGです。UbiquitiのProtect 7.4.102向けOpenAPIドキュメントから構築しており、コンソールに対してはまだ実行していません。[UniFi Network](/ja/iot/unifi/#unifi-protect)を参照してください。
+Protect NVR のカメラ、センサー、ライト、サイレンを、コンソールの Integrations ページで作成した API キーを使って、Protect Integration API 経由で扱います(キーは `{"apiKey":"..."}` に入れ、コンソールのパスワードと同じように封印され、証明書は UniFi Network と同じく `certFingerprint` でピン留めされます)。プロトコル `unifi-protect` とコンソールのアドレスで、デバイスを追加します。タグは自動で追加され、有効にするまで読み取り専用です。`cam.<id>.online`、`.motion`、そしてカメラが対応する種類に応じて `.smart_person`、`.smart_vehicle`、`.smart_package`、`.smart_licensePlate`、`.smart_face`、`.smart_animal` があります。`sen.<id>.online`、`.open`、`.motion`、`.leak`、`.tamper`、`.temp_c`、`.humidity_pct`、`.light_lux` があります。`light.<id>.online`、`.on`、`.motion` があります。`siren.<id>.online` があります。カメラのモーションとスマート検知は、REST レコードにはないため、コンソールのイベント用ウェブソケットから取得します。そのため、停止している間は「モーションなし」ではなく不良として読み取られます。すべてのイベントは、デバイスの下のログブックにあります。サイレンの `.play` は書き込みが有効で(`true` で再生、`false` で停止)、`alarm.<trigger>.fire` も同じです。これは、Protect で作ったトリガー ID に対して、アラームマネージャーの Webhook を送ります。そのため、これに書き込む HotLoop のアラームで、カメラが録画を始められます。カメラのスナップショットは `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot` で、要求されたときに取得する JPEG です。カメラのタグ(`cam.<id>.motion` など)に上がったアラームは、そのカメラの現在のスナップショットを JPEG で添付したメールで送られます。2 秒以内に応答しないカメラの場合、メールは添付なしで送られます。スタンドインの一覧とドライバーの呼び出しは、テストによって Protect 7.4.119 用の Ubiquiti の OpenAPI ドキュメントに照らして確認されています。ドライバーは最初 7.4.102 に合わせて書かれましたが、パスはどちらでも同じです。コンソールに対してはまだ実行していません。[UniFi Network](/ja/iot/unifi/#unifi-protect)を参照してください。
 
 ### UniFi Access
 

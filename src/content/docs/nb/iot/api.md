@@ -3,9 +3,13 @@ title: "HTTP-APIet"
 description: "Hvert kall HotLoop svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Nettgrensesnittet bruker ingenting annet."
 ---
 
-Hvert kall Gateway svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Nettgrensesnittet bruker ikke noe annet: det finnes ikke noe privat API bak skjermbildene, så alt grensesnittet kan gjøre, kan et skript gjøre med de samme kallene og de samme tillatelsene.
+:::note[Dekker også det som kommer]
+Denne siden dekker også noen ting som er nyere enn HotLoop core 4.33.1, den nyeste utgivelsen. Deler av den er kanskje ikke med i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har flyttet seg.
+:::
 
-Denne siden kontrolleres mot koden. Listen over ruter og hvem som kan kalle dem er derfor ikke en beskrivelse av API-et slik det en gang var. Formene på forespørslene og svarene nedenfor er hentet fra en Gateway som kjørte; testene sjekker dem ikke, så hvis du endrer en handler, endre seksjonen dens her også.
+Alt webgrensesnittet kan gjøre, kan skriptet ditt gjøre med de samme kallene og de samme tillatelsene. Denne siden lister hvert kall Gateway svarer på over HTTP, hva det trenger, hva det tar imot og hva det gir tilbake. Webgrensesnittet bruker ingenting annet, fordi det ikke finnes noe privat API bak skjermbildene.
+
+Hver bygging sjekker denne filen mot koden. Den feiler hvis en rute mangler i [endepunktindeksen](#endepunktindeks), hvis indeksen lister en rute som ikke finnes, eller hvis en tillatelse som står her ikke er den koden sjekker. [Tillatelsestabellen](#tillatelser) får den samme sjekken. Listen over ruter og hvem som kan kalle dem stemmer derfor med API-et slik det kjører i dag. Forespørsels- og svarformene under er hentet fra en kjørende Gateway, og sjekkene hopper over dem, så en endring i en håndterer endrer også seksjonen her.
 
 Bakgrunnen for hver funksjon ligger på funksjonens egen side: [Autentisering og brukere](/nb/iot/authentication/), [Entiteter](/nb/iot/entities/), [Anleggstre](/nb/iot/equipment/), [Automasjoner](/nb/iot/automations/), [Planlagte rapporter](/nb/gateway/reports/), [Flåtestyring](/nb/gateway/fleet/), [Alarmvarsler](/nb/iot/notifications/), [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/) og [Agenttilgang](/nb/iot/mcp/). Denne siden er listen, de andre gir begrunnelsene.
 
@@ -427,6 +431,8 @@ Produktkolonnen viser den minste HotLoop som har ruten: `all` er IoT, Edge og Ga
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -689,7 +695,7 @@ Toppraden: kjøretidstellere, alarmoppsummeringen, anleggets navn og hvilket pro
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -1346,7 +1352,7 @@ Punktene sjekkes mot enheten slik den er nå, ikke mot det en klient sier den fa
 
 ## MQTT-brokere
 
-Andre brokere enn HotLoops egen som oppdagelsen lytter til: et anleggs Mosquitto, brokeren en Zigbee2MQTT-boks hadde med seg. Se [MQTT-oppdagelse](/nb/iot/mqtt-discovery/#andre-meglere). Passordene deres er forseglet med enhetspåloggingsnøkkelen (`HOTLOOP_SECRET_KEY_FILE`) og returneres aldri; `passwordSet` sier om ett er lagret, og `passwordProblem` hvorfor et lagret ikke lar seg åpne. Hver endring havner i loggen og får virkning med en gang: lytteren og enhetene fra den brokeren kobler til på nytt.
+Andre brokere enn HotLoops egen som oppdagelsen lytter til: et anleggs Mosquitto, brokeren en Zigbee2MQTT-boks hadde med seg. Se [MQTT-oppdagelse](/nb/iot/mqtt-discovery/#bruk-en-annen-megler-enn-hotloops-egen). Passordene deres er forseglet med enhetspåloggingsnøkkelen (`HOTLOOP_SECRET_KEY_FILE`) og returneres aldri; `passwordSet` sier om ett er lagret, og `passwordProblem` hvorfor et lagret ikke lar seg åpne. Hver endring havner i loggen og får virkning med en gang: lytteren og enhetene fra den brokeren kobler til på nytt.
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ Oppretter taggen hvis `deviceId` og `name` er nye, og erstatter den ellers.
 
 Svarer med den lagrede taggen. Å lagre en med `writable: true` logges som sådan: å armere en tag er en sikkerhetsbeslutning og får et navn ved siden av. Taggens entiteter opprettes eller oppdateres før svaret, så en klient kan be om dem med en gang.
 
-En tag på en oppdaget enhet ingen har godtatt, kan ikke armeres: `400`, «accept the device first». Se [MQTT-oppdagelse](/nb/iot/mqtt-discovery/#kommandoer).
+En tag på en oppdaget enhet ingen har godtatt, kan ikke armeres: `400`, «accept the device first». Se [MQTT-oppdagelse](/nb/iot/mqtt-discovery/#armer-en-kommando-punkt-for-punkt).
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ Svaret er en rapport enten noe ble lagret eller ikke:
 ```
 
 Hver manglende referanse listes, ikke bare den første. En `kind` er `file` (ikke en skjermfil, feil format, en nyere formatversjon enn denne bygget leser, eller et felt den ikke kjenner), `screen` (Glass-skjermbildets egne regler: et dårlig kort, en rolle som ikke finnes, for stort), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (en knapp eller et settpunkt på en tag som ikke er skrivbar), `assignment` (et skjermnavn eller en rollestartside som et annet Glass-skjermbilde har) eller `exists` (id-en er tatt). En import med et eneste problem lagrer ingenting: `400`, eller `409` når det eneste problemet er `exists` eller `assignment`, med samme rapport. Suksess er `201`, eller `200` når den erstattet et, med rapporten og det lagrede `dashboard`. Det logges som en `config`-hendelse på subjektet `dashboard:<id>`.
+
+### `GET /api/screen-templates`
+
+Glass-skjermbildene som følger med HotLoop som skjermbildefiler, etter id: et operatørskjermbilde for en linje, et vedlikeholdsskjermbilde for en maskin og et skjermbilde for containerbruk som leser Prometheus-appen i EmberNET App Store. Hver oppføring har `id`, `name`, `description`, `cards`, `tags` (det den leser) og `writes` (hvor mange av disse taggene en knapp eller et settpunkt skriver til). Den trenger `dashboards.write`. Ingenting legges ut på anlegget: se SCREEN-TEMPLATES.md.
+
+### `GET /api/screen-templates/{id}`
+
+Én mal som skjermbildefil, et vedlegg med navnet `<id>.hotloop-screen.json`, klart for [`POST /api/dashboards/import`](#post-apidashboardsimport), som leser det det trenger, lar deg koble hver tag til en av dine egne og lagrer det gjennom alle sjekkene et bygd skjermbilde møter. En id som ikke er en mal, gir `404`.
 
 ### `POST /api/dashboards/import/perspective`
 

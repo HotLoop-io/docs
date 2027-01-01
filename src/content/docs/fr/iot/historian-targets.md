@@ -21,7 +21,7 @@ Bases de données dans lesquelles HotLoop écrit :
 | Amazon S3 et magasins compatibles S3 | Garage 2.4.1 (signé dans une région à lui) ; Amazon S3 lui-même vient ensuite | [ci-dessous](#amazon-s3-et-magasins-compatibles-s3) |
 | Azure Event Hubs et Microsoft Fabric Eventstream | Apache Kafka 4.4.0 avec la connexion des services ; les services Azure eux-mêmes viennent ensuite | [ci-dessous](#azure-event-hubs-et-microsoft-fabric) |
 
-## En ajouter une
+## Ajoutez une cible
 
 **Paramètres, Cibles de l'historien, Ajouter une cible**, ou `POST /api/historian/targets` (voir [l'API HTTP](/fr/iot/api/#cibles-de-lhistorien)). Réservé aux administrateurs, car une cible est un endroit où partent les données de l'usine, et choisir lequel est une décision d'administrateur. Toute personne qui peut lire les paramètres voit les cibles et l'état de chacune.
 
@@ -29,7 +29,7 @@ Une cible se compose d'un type, d'une adresse (`host` ou `host:port`), d'une bas
 
 HotLoop crée la table si elle n'existe pas. Si elle existe mais n'a pas été créée par HotLoop (elle n'a pas les six colonnes ci-dessous), la cible est indisponible et indique quelles colonnes manquent, au lieu de refuser chaque mesure une à une.
 
-## Ce qui arrive dans la table
+## Vérifiez ce qui arrive dans la table de la cible
 
 Les six mêmes colonnes que l'historique propre de HotLoop, si bien qu'une requête écrite pour l'un lit l'autre :
 
@@ -44,7 +44,7 @@ Les six mêmes colonnes que l'historique propre de HotLoop, si bien qu'une requ�
 
 La clé primaire est `(device_id, tag_name, ts)`, appareil et tag en premier car une tendance demande un tag dans le temps. Cette clé explique aussi pourquoi envoyer une mesure deux fois est sans danger: cela donne une seule ligne. Le rattrapage ci-dessous s'appuie là-dessus.
 
-## Quand une cible est indisponible
+## Ce qu'il advient des mesures quand une cible est en panne
 
 C'est la partie qui compte, voici donc exactement ce qui se passe.
 
@@ -78,7 +78,7 @@ La carte Paramètres montre la même chose en direct : l'état (`writing`, `catc
 
 Le rattrapage attend une minute derrière la mesure la plus récente qui est due, et que l'historien intégré soit à jour, car une mesure encore dans cette file n'est pas encore dans la base. Lire au-delà la ferait sauter définitivement.
 
-## Désactiver, modifier ou supprimer une cible
+## Désactivez une cible, modifiez-la ou supprimez-la
 
 Désactivée, une cible ne reçoit rien et on ne lui doit rien pour la durée de l'arrêt. Ce qu'on lui devait déjà reste dû. Une modification (nouveau mot de passe, nouvelle adresse) la relance avec les nouveaux paramètres, et ce qu'on lui devait reste dû. La supprimer fait oublier ce qu'on lui devait. Ce qu'elle contient déjà reste dans sa base de données.
 
@@ -320,6 +320,6 @@ Une mauvaise clé met la cible hors service. Il en va de même d'un mauvais secr
 
 HotLoop parle l'API Kafka via [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), avec son paquet Kerberos reposant sur [gokrb5](https://github.com/jcmturner/gokrb5) (sous licence permissive) et golang.org/x/oauth2 (BSD-3-Clause) pour le jeton OAuth, le tout cité dans `NOTICE`. Il a ajouté environ 5 MiB au binaire.
 
-## Comment c'est testé
+## Avec quoi il a été testé
 
 Chaque type de cible a été exécuté contre la vraie base de données ou le vrai broker, à travers une panne réellement coupée puis rétablie : la cible finit par contenir exactement ce que contient HotLoop, un redémarrage pendant la panne se rattrape au démarrage suivant, et une cible qui se fige ne retient ni l'interrogation ni l'historien intégré.

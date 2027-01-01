@@ -3,9 +3,13 @@ title: "La API HTTP"
 description: "Cada llamada que HotLoop responde por HTTP, lo que necesita, lo que acepta y lo que devuelve. La interfaz web no usa nada más."
 ---
 
-Todas las llamadas que atiende el Gateway por HTTP, lo que necesita cada una, lo que recibe y lo que devuelve. La interfaz web no usa nada más: no hay una API privada detrás de las pantallas, así que todo lo que puede hacer la interfaz lo puede hacer un script con las mismas llamadas y los mismos permisos.
+:::note[También cubre lo que viene]
+Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Es posible que partes no estén en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
+:::
 
-Esta página se comprueba contra el código. Por eso la lista de rutas y de quién puede llamarlas no es una descripción de cómo era la API en otro momento. Las formas de las solicitudes y las respuestas de más abajo se tomaron de un Gateway en ejecución; las pruebas no las comprueban, así que si cambia un manejador, cambie también su sección aquí.
+Todo lo que puede hacer la interfaz web, lo puede hacer su script con las mismas llamadas y los mismos permisos. Esta página lista cada llamada que el Gateway responde por HTTP, qué necesita, qué acepta y qué devuelve. La interfaz web no usa nada más, porque no hay una API privada detrás de las pantallas.
+
+Cada compilación comprueba este archivo contra el código. Falla si falta una ruta en el [índice de endpoints](#índice-de-endpoints), si el índice lista una ruta que no existe o si un permiso escrito aquí no es el que comprueba el código. La [tabla de permisos](#permisos) pasa la misma comprobación. Así, la lista de rutas y de quién puede llamarlas coincide con la API tal como funciona hoy. Las formas de petición y respuesta de más abajo se tomaron de un Gateway en marcha, y las comprobaciones las omiten, así que un cambio en un manejador cambia también su sección aquí.
 
 El contexto de cada función está en su propia página: [Autenticación y usuarios](/es/iot/authentication/), [Entidades](/es/iot/entities/), [Árbol de planta](/es/iot/equipment/), [Automatizaciones](/es/iot/automations/), [Informes programados](/es/gateway/reports/), [Gestión de flota](/es/gateway/fleet/), [Notificaciones de alarmas](/es/iot/notifications/), [Copias de seguridad y restauración](/es/iot/backup/) y [Acceso para agentes](/es/iot/mcp/). Esta página es la lista; aquellas explican el porqué.
 
@@ -427,6 +431,8 @@ La columna de producto indica el HotLoop más pequeño que tiene la ruta: `all` 
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -689,7 +695,7 @@ La barra de cabecera: contadores del runtime, el resumen de alarmas, el nombre d
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -1346,7 +1352,7 @@ Los puntos se comprueban contra el dispositivo tal como está ahora, no contra l
 
 ## Brokers MQTT
 
-Brokers distintos del propio de HotLoop a los que escucha el descubrimiento: el Mosquitto de una planta, el broker que trajo una caja de Zigbee2MQTT. Consulte [Descubrimiento MQTT](/es/iot/mqtt-discovery/#otros-brokers). Sus contraseñas se sellan con la clave de credenciales de dispositivo (`HOTLOOP_SECRET_KEY_FILE`) y nunca se devuelven; `passwordSet` dice si hay una guardada, y `passwordProblem` por qué una guardada no se puede abrir. Cada cambio queda en el registro y surte efecto al instante: el oyente y los dispositivos de ese broker se vuelven a conectar.
+Brokers distintos del propio de HotLoop a los que escucha el descubrimiento: el Mosquitto de una planta, el broker que trajo una caja de Zigbee2MQTT. Consulte [Descubrimiento MQTT](/es/iot/mqtt-discovery/#use-un-broker-distinto-al-de-hotloop). Sus contraseñas se sellan con la clave de credenciales de dispositivo (`HOTLOOP_SECRET_KEY_FILE`) y nunca se devuelven; `passwordSet` dice si hay una guardada, y `passwordProblem` por qué una guardada no se puede abrir. Cada cambio queda en el registro y surte efecto al instante: el oyente y los dispositivos de ese broker se vuelven a conectar.
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ Crea el tag si `deviceId` y `name` son nuevos, y lo reemplaza si no.
 
 Responde con el tag guardado. Guardar uno con `writable: true` se registra como tal: armar un tag es una decisión de seguridad y lleva un nombre al lado. Las entidades del tag se crean o actualizan antes de la respuesta, así que un cliente puede pedirlas de inmediato.
 
-Un tag de un dispositivo descubierto que nadie ha aceptado no se puede armar: `400`, «accept the device first». Consulte [Descubrimiento MQTT](/es/iot/mqtt-discovery/#comandos).
+Un tag de un dispositivo descubierto que nadie ha aceptado no se puede armar: `400`, «accept the device first». Consulte [Descubrimiento MQTT](/es/iot/mqtt-discovery/#arme-un-comando-punto-por-punto).
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ La respuesta es un informe, se haya guardado algo o no:
 ```
 
 Se lista cada referencia que falta, no solo la primera. Un `kind` es `file` (no es un archivo de pantalla, el formato equivocado, una versión de formato más nueva de la que lee esta compilación, o un campo que no conoce), `screen` (las reglas propias de la pantalla Glass: una tarjeta incorrecta, un rol que no existe, demasiado grande), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (un botón o consigna sobre un tag que no es escribible), `assignment` (un nombre de pantalla o una página de inicio de rol que tiene otra pantalla Glass) o `exists` (el id está en uso). Una importación con cualquier problema no guarda nada: `400`, o `409` cuando el único problema es `exists` o `assignment`, con el mismo informe. El éxito es `201`, o `200` cuando reemplazó uno, con el informe y el `dashboard` guardado. Se registra como un evento `config` sobre el sujeto `dashboard:<id>`.
+
+### `GET /api/screen-templates`
+
+Las pantallas Glass que vienen con HotLoop como archivos de pantalla, por id: una pantalla de operador para una línea, una de mantenimiento para una máquina y una de uso de contenedores que lee la app Prometheus de la EmberNET App Store. Cada entrada tiene `id`, `name`, `description`, `cards`, `tags` (lo que lee) y `writes` (a cuántos de esos tags escribe un botón o un punto de consigna). Necesita `dashboards.write`. No se instala nada en la planta: vea SCREEN-TEMPLATES.md.
+
+### `GET /api/screen-templates/{id}`
+
+Una plantilla como archivo de pantalla, un adjunto llamado `<id>.hotloop-screen.json`, listo para [`POST /api/dashboards/import`](#post-apidashboardsimport), que lee lo que necesita, le deja asignar cada tag a uno de los suyos y la guarda pasando todas las comprobaciones que cumple una pantalla construida. Un id que no es una plantilla da un `404`.
 
 ### `POST /api/dashboards/import/perspective`
 

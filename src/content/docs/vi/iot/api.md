@@ -3,9 +3,13 @@ title: "API HTTP"
 description: "Mọi lệnh gọi mà HotLoop trả lời qua HTTP, nó cần gì, nhận gì và trả về gì. Giao diện web không dùng thứ gì khác."
 ---
 
-Mọi lệnh gọi mà Gateway trả lời qua HTTP, mỗi lệnh cần gì, nhận gì và trả về gì. Giao diện web không dùng thứ gì khác: không có API riêng nào phía sau các màn hình, nên bất cứ việc gì giao diện làm được, một script cũng làm được bằng đúng những lệnh gọi và đúng những quyền đó.
+:::note[Bao gồm cả phần sắp ra mắt]
+Trang này cũng bao gồm một vài điều mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
+:::
 
-Trang này được kiểm tra đối chiếu với mã nguồn. Vì vậy danh sách các route và người được gọi chúng không phải là mô tả một API như nó từng là. Hình dạng của các yêu cầu và phản hồi bên dưới được lấy từ một Gateway đang chạy; các bài kiểm thử không kiểm tra chúng, nên nếu bạn đổi một handler, hãy đổi cả mục của nó ở đây.
+Bất cứ việc gì giao diện web làm được, script của bạn cũng làm được bằng cùng các lệnh gọi và cùng quyền. Trang này liệt kê mọi lệnh gọi mà Gateway trả lời qua HTTP, nó cần gì, nhận gì và trả về gì. Giao diện web không dùng gì khác, vì không có API riêng nào đứng sau các màn hình.
+
+Mỗi lần build đều kiểm tra tệp này với mã nguồn. Build sẽ lỗi nếu thiếu một route trong [chỉ mục endpoint](#chỉ-mục-endpoint), nếu chỉ mục liệt kê một route không tồn tại, hoặc nếu một quyền viết ở đây không phải quyền mà mã kiểm tra. [Bảng quyền](#quyền) cũng qua cùng bước kiểm tra. Nhờ vậy danh sách route và người được gọi chúng khớp với API như đang chạy hôm nay. Dạng yêu cầu và phản hồi bên dưới được lấy từ một Gateway đang chạy, và các bước kiểm tra bỏ qua chúng, nên thay đổi ở một handler cũng làm đổi phần của nó ở đây.
 
 Bối cảnh sâu hơn của từng tính năng nằm ở trang riêng của tính năng đó: [Xác thực và người dùng](/vi/iot/authentication/), [Thực thể](/vi/iot/entities/), [Cây nhà máy](/vi/iot/equipment/), [Tự động hóa](/vi/iot/automations/), [Báo cáo theo lịch](/vi/gateway/reports/), [Quản lý đội thiết bị](/vi/gateway/fleet/), [Thông báo báo động](/vi/iot/notifications/), [Sao lưu và khôi phục](/vi/iot/backup/) và [Truy cập cho tác tử](/vi/iot/mcp/). Trang này là danh sách; các trang kia nêu lý do.
 
@@ -427,6 +431,8 @@ Cột sản phẩm cho biết HotLoop nhỏ nhất có route đó: `all` là IoT
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -689,7 +695,7 @@ Thanh tiêu đề: bộ đếm runtime, tóm tắt báo động, tên nhà máy 
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -1346,7 +1352,7 @@ Các điểm được kiểm tra với thiết bị như hiện tại, không ph
 
 ## Broker MQTT
 
-Các broker khác broker riêng của HotLoop mà việc khám phá lắng nghe: Mosquitto của nhà máy, broker mà một thiết bị Zigbee2MQTT mang theo. Xem [Khám phá MQTT](/vi/iot/mqtt-discovery/#các-broker-khác). Mật khẩu của chúng được niêm phong bằng khóa thông tin xác thực thiết bị (`HOTLOOP_SECRET_KEY_FILE`) và không bao giờ được trả về; `passwordSet` cho biết có mật khẩu nào được lưu không, và `passwordProblem` vì sao mật khẩu đã lưu không mở được. Mỗi thay đổi đi vào nhật ký và có hiệu lực ngay: bộ lắng nghe và các thiết bị từ broker đó kết nối lại.
+Các broker khác broker riêng của HotLoop mà việc khám phá lắng nghe: Mosquitto của nhà máy, broker mà một thiết bị Zigbee2MQTT mang theo. Xem [Khám phá MQTT](/vi/iot/mqtt-discovery/#dùng-broker-khác-ngoài-broker-của-hotloop). Mật khẩu của chúng được niêm phong bằng khóa thông tin xác thực thiết bị (`HOTLOOP_SECRET_KEY_FILE`) và không bao giờ được trả về; `passwordSet` cho biết có mật khẩu nào được lưu không, và `passwordProblem` vì sao mật khẩu đã lưu không mở được. Mỗi thay đổi đi vào nhật ký và có hiệu lực ngay: bộ lắng nghe và các thiết bị từ broker đó kết nối lại.
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ Tạo tag nếu `deviceId` và `name` là mới, thay thế nếu không.
 
 Trả về tag đã lưu. Lưu một tag với `writable: true` được ghi nhật ký đúng như vậy: kích hoạt một tag là quyết định về an toàn và có tên người kèm theo. Các thực thể của tag được tạo hoặc cập nhật trước khi trả lời, nên máy khách có thể yêu cầu chúng ngay.
 
-Tag trên thiết bị đã khám phá mà chưa ai chấp nhận không thể kích hoạt: `400`, "accept the device first". Xem [Khám phá MQTT](/vi/iot/mqtt-discovery/#lệnh).
+Tag trên thiết bị đã khám phá mà chưa ai chấp nhận không thể kích hoạt: `400`, "accept the device first". Xem [Khám phá MQTT](/vi/iot/mqtt-discovery/#kích-hoạt-một-lệnh-từng-điểm-một).
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ Phản hồi là một báo cáo dù có lưu gì hay không:
 ```
 
 Mọi tham chiếu thiếu đều được liệt kê, không chỉ cái đầu tiên. Một `kind` là `file` (không phải tệp màn hình, sai định dạng, phiên bản định dạng mới hơn bản dựng này đọc được, hoặc một trường mà nó không biết), `screen` (các quy tắc riêng của màn hình Glass: một thẻ sai, một vai trò không tồn tại, quá lớn), `tag`, `entity`, `script`, `recipe`, `device`, `equipment`, `writable` (một nút hoặc giá trị đặt trên tag không ghi được), `assignment` (tên màn hình hoặc trang chủ của một vai trò mà màn hình Glass khác đang giữ) hoặc `exists` (id đã có người dùng). Một lần nhập có bất kỳ vấn đề nào sẽ không lưu gì: `400`, hoặc `409` khi vấn đề duy nhất là `exists` hoặc `assignment`, với cùng báo cáo. Thành công là `201`, hoặc `200` khi nó đã thay thế một màn hình Glass, kèm báo cáo và `dashboard` đã lưu. Nó được ghi nhật ký là sự kiện `config` trên đối tượng `dashboard:<id>`.
+
+### `GET /api/screen-templates`
+
+Các màn hình Glass đi kèm HotLoop dưới dạng tệp màn hình, theo id: một màn hình vận hành cho một dây chuyền, một màn hình bảo trì cho một máy và một màn hình mức dùng container đọc ứng dụng Prometheus trong EmberNET App Store. Mỗi mục có `id`, `name`, `description`, `cards`, `tags` (những gì nó đọc) và `writes` (bao nhiêu tag trong số đó mà một nút hoặc giá trị đặt ghi vào). Nó cần `dashboards.write`. Không có gì được đưa lên nhà máy: xem SCREEN-TEMPLATES.md.
+
+### `GET /api/screen-templates/{id}`
+
+Một mẫu dưới dạng tệp màn hình, một tệp đính kèm tên `<id>.hotloop-screen.json`, sẵn sàng cho [`POST /api/dashboards/import`](#post-apidashboardsimport), nơi đọc những gì nó cần, cho bạn ánh xạ từng tag sang tag của bạn và lưu nó qua mọi bước kiểm tra mà một màn hình dựng tay phải qua. Một id không phải mẫu sẽ trả `404`.
 
 ### `POST /api/dashboards/import/perspective`
 

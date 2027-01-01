@@ -3,9 +3,13 @@ title: "HTTP API リファレンス"
 description: "HotLoop が HTTP で応答するすべての呼び出しと、必要なもの、受け取るもの、返すものをまとめています。Web UI はこれ以外を使いません。"
 ---
 
-Gateway が HTTP で応答するすべての呼び出しについて、必要なもの、受け取るもの、返すものをまとめています。Web UI はこれ以外を使いません。画面の裏に非公開の API はないので、UI でできることは、同じ呼び出しと同じ権限でスクリプトからもできます。
+:::note[今後の内容も含みます]
+このページには、最新リリースのHotLoop core 4.33.1より新しい内容も少し含まれています。インストール済みのものに入っていない部分があるかもしれません。変更点は[リリースノート](/ja/releases/)で確認できます。
+:::
 
-このページはコードと照合して検査されます。そのため、ルートの一覧と呼び出せる人は、かつての API の説明ではありません。以下のリクエストとレスポンスの形は、稼働中の Gateway から取得したものです。テストはこれを検査しないので、ハンドラーを変更したら、このページの該当セクションも変更してください。
+Web UIでできることは、同じ呼び出しと同じ権限でスクリプトからもできます。このページには、Gatewayが HTTP で応答するすべての呼び出しについて、必要なもの、受け取るもの、返すものを載せています。画面の裏にプライベートなAPIはないので、Web UIが使うのはこれだけです。
+
+ビルドのたびに、このファイルをコードと照合します。[エンドポイント索引](#エンドポイント索引)にルートが欠けている場合、索引に存在しないルートが載っている場合、ここに書いた権限がコードの確認する権限と違う場合は、ビルドが失敗します。[権限の表](#権限)にも同じ照合をかけています。そのため、ルートの一覧と呼び出せる人は、現在動作しているAPIと一致します。以下のリクエストとレスポンスの形は稼働中のGatewayから取ったもので、照合はこれを対象にしないため、ハンドラーを変更すればここの該当セクションも変わります。
 
 各機能の背景は、それぞれのページにあります。[認証とユーザー](/ja/iot/authentication/)、[エンティティ](/ja/iot/entities/)、[プラントツリー](/ja/iot/equipment/)、[オートメーション](/ja/iot/automations/)、[スケジュールレポート](/ja/gateway/reports/)、[フリート管理](/ja/gateway/fleet/)、[アラーム通知](/ja/iot/notifications/)、[バックアップと復元](/ja/iot/backup/)、[エージェントアクセス](/ja/iot/mcp/)。このページは一覧で、理由は各ページに書かれています。
 
@@ -427,6 +431,8 @@ HotLoop は 1 つのコードベースから IoT、Edge、Gateway、Relay とし
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -689,7 +695,7 @@ OPC UA サーバーへのサインイン用にユーザーに紐づけられた�
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -1346,7 +1352,7 @@ mDNS、SSDP、DHCP でプラントのネットワーク上に聞こえたデバ�
 
 ## MQTT ブローカー
 
-HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブローカーです。プラントの Mosquitto や、Zigbee2MQTT の機器が持ち込んだブローカーなどです。[MQTT ディスカバリー](/ja/iot/mqtt-discovery/#他のブローカー)を参照してください。パスワードはデバイス認証情報キー(`HOTLOOP_SECRET_KEY_FILE`)で封印され、返されることはありません。`passwordSet` は保存済みのものがあるか、`passwordProblem` は保存済みのものが開けない理由を示します。変更はすべてログに残り、すぐに有効になります。そのブローカーのリスナーとデバイスが再接続します。
+HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブローカーです。プラントの Mosquitto や、Zigbee2MQTT の機器が持ち込んだブローカーなどです。[MQTT ディスカバリー](/ja/iot/mqtt-discovery/#hotloop-自身のもの以外のブローカーを使う)を参照してください。パスワードはデバイス認証情報キー(`HOTLOOP_SECRET_KEY_FILE`)で封印され、返されることはありません。`passwordSet` は保存済みのものがあるか、`passwordProblem` は保存済みのものが開けない理由を示します。変更はすべてログに残り、すぐに有効になります。そのブローカーのリスナーとデバイスが再接続します。
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ HotLoop 自身のもの以外で、ディスカバリーが待ち受けるブロ
 
 保存されたタグを返します。`writable: true` で保存すると、そのとおりにログに残ります。タグを有効化するのは安全に関わる判断なので、名前が付きます。タグのエンティティはレスポンスの前に作成または更新されるので、クライアントはすぐに要求できます。
 
-誰も受け入れていない発見済みデバイスのタグは、有効化できません。`400`、「accept the device first」です。[MQTT ディスカバリー](/ja/iot/mqtt-discovery/#コマンド)を参照してください。
+誰も受け入れていない発見済みデバイスのタグは、有効化できません。`400`、「accept the device first」です。[MQTT ディスカバリー](/ja/iot/mqtt-discovery/#コマンドをポイントごとに有効にする)を参照してください。
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ Home Assistant のバックアップを取り込みます。そのオートメ�
 ```
 
 欠けている参照は、最初の1つだけでなくすべてが一覧になります。`kind` は `file`(画面ファイルではない、形式が違う、このビルドが読むより新しい形式バージョン、または未知のフィールド)、`screen`(Glass画面自体の規則: 不正なカード、存在しないロール、大きすぎる)、`tag`、`entity`、`script`、`recipe`、`device`、`equipment`、`writable`(書き込み不可のタグのボタンまたは設定値)、`assignment`(別のGlass画面が持つ画面名またはロールのホーム)、`exists`(id が使用済み)のいずれかです。問題が1つでもあるインポートは何も保存せず、`400` になります。問題が `exists` または `assignment` だけの場合は、同じレポートとともに `409` です。成功は `201`、既存のものを置き換えた場合は `200` で、レポートと保存された `dashboard` が付きます。サブジェクト `dashboard:<id>` の `config` イベントとして記録されます。
+
+### `GET /api/screen-templates`
+
+HotLoopに画面ファイルとして同梱されているGlass画面を、idごとに示します。ラインのオペレーター画面、機械の保守画面、EmberNET App StoreのPrometheusアプリを読むコンテナ使用量の画面です。各エントリーには `id`、`name`、`description`、`cards`、`tags`（読み取る対象）、`writes`（そのうちボタンや設定値が書き込むタグの数）があります。`dashboards.write` が必要です。工場側には何も置かれません。SCREEN-TEMPLATES.md を参照してください。
+
+### `GET /api/screen-templates/{id}`
+
+テンプレート1つを画面ファイルとして返します。`<id>.hotloop-screen.json` という名前の添付ファイルで、[`POST /api/dashboards/import`](#post-apidashboardsimport) にそのまま渡せます。インポートでは、必要なものを読み取り、各タグを自分のタグに対応づけ、作成済みの画面が通るすべてのチェックを通して保存します。テンプレートではないidは `404` になります。
 
 ### `POST /api/dashboards/import/perspective`
 

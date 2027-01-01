@@ -3,13 +3,17 @@ title: "مشغّلات أصيلة لبوابة PLC"
 description: "بوابة PLC بعشرين مشغّلًا أصليًّا: بوابة OPC UA وبوابة Modbus TCP وMQTT Sparkplug B وبوابة EtherNet/IP وS7comm وMTConnect وHTTP."
 ---
 
-يوضح هذا المستند بدقة ما يتحدث به البوابة، ومدى التحقق من كل برنامج تشغيل، وما يجب فعله مع كل ما عدا ذلك. إنه أول ما ينبغي قراءته، والمرجع الذي يُعتمد عليه عند أي تعارض معه.
+:::note[ما الذي يأتي لاحقًا]
+تغطي هذه الصفحة أيضًا أشياء أحدث من HotLoop core 4.33.1، وهو آخر إصدار. قد لا يكون بعض أجزائها موجودًا في النسخة المثبّتة لديك. تبيّن [ملاحظات الإصدار](/ar/releases/) ما الذي تغيّر.
+:::
 
-تُشتق قائمة البروتوكولات الأصلية من برامج التشغيل المضمّنة في الملف التنفيذي. وتقرأ `/api/protocols` وشاشة البروتوكولات وأداة MCP `describe_protocol` السجل نفسه، ولذلك لا يمكن للفهرس أن يعلن عن بروتوكول لا يملكه الملف التنفيذي.
+صِل المعدات التي تشغّلها أصلًا، واعرف قبل أن تبدأ بالضبط ما الذي يتحدث به الـgateway ومدى التحقق من كل برنامج تشغيل. وتقول هذه الصفحة أيضًا ما تفعله مع كل ما عدا ذلك. اقرأها أولًا، وثق بها حين يخالفها شيء.
+
+تأتي قائمة البروتوكولات الأصلية من برامج التشغيل المترجمة داخل الـbinary. ويقرأ `/api/protocols` وشاشة Protocols وأداة MCP `describe_protocol` السجل نفسه، فلا يستطيع الكتالوج أن يعلن عن بروتوكول لا يملكه الـbinary.
 
 ## برنامج بوابة EtherNet/IP لأرضية المصنع
 
-اجلب وسوم EtherNet/IP إلى فضاء الأسماء نفسه الذي تستخدمه Modbus وOPC UA وMQTT. [جرّب HotLoop مجانًا](/ar/iot/install/).
+أدخل وسوم EtherNet/IP في فضاء الأسماء نفسه مع Modbus وOPC UA وMQTT. [جهّز عرضًا تجريبيًا مجانيًا](https://hotloop.io/free-demo/).
 
 ## هل HotLoop بوابة PLC لأكثر من Modbus؟
 
@@ -17,7 +21,7 @@ description: "بوابة PLC بعشرين مشغّلًا أصليًّا: بوا�
 
 ## برامج التشغيل الأصلية
 
-يتحدث HotLoop عشرين بروتوكولًا بصورة أصلية، كلها مجمَّعة في ملف تنفيذي واحد: OPC UA وModbus TCP/RTU وMQTT وSparkplug B وEtherNet/IP وS7comm وMTConnect وHTTP وREST وUniFi Network وSNMP وBACnet/IP وCODESYS وOPC UA PubSub وIEC 61850 وShelly وFirmata وONVIF وUniFi Protect وUniFi Access وBox health وبروتوكولات النص والبروتوكولات التسلسلية (مشغّل واحد لكل بروتوكول يصفه تعريف، راجع [أجهزة البروتوكولات التسلسلية والنصية](/ar/iot/serial-protocols/)). لا إضافة تُثبَّت ولا حزمة مشغّلات تُشترى. وتدخل ثمانية بروتوكولات أخرى (PROFINET وEtherCAT وHART وDNP3 وFINS وMELSEC/SLMP وCANopen وFANUC FOCAS) عبر [وضع البوابة](#كل-ما-عدا-ذلك-وضع-البوابة).
+يتحدث HotLoop عشرين بروتوكولًا أصليًا، كلها مترجمة داخل binary واحد. وهي OPC UA وModbus TCP/RTU وEtherNet/IP وS7comm وMTConnect وBACnet/IP وIEC 61850. وهي أيضًا MQTT وSparkplug B وOPC UA PubSub وHTTP وREST وSNMP. وUniFi Network وUniFi Protect وUniFi Access وShelly وFirmata وONVIF موجودة هناك كذلك. وكذلك CODESYS وBox health وبروتوكولات النص والتسلسلي، حيث يغطي برنامج تشغيل واحد كل بروتوكول يصفه التعريف (راجع [أجهزة البروتوكولات التسلسلية والنصية](/ar/iot/serial-protocols/)). فلا تثبّت إضافة ولا تشتري حزمة drivers. وثمانية بروتوكولات أخرى (PROFINET وEtherCAT وHART وDNP3 وFINS وMELSEC/SLMP وCANopen وFANUC FOCAS) تدخل عبر [وضع gateway](#كل-ما-عدا-ذلك-وضع-البوابة).
 
 ## ما الذي شُغِّل عليه كل برنامج تشغيل
 
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **العنونة** خام وتبدأ من الصفر. إذا كانت مخططاتك تستخدم الترقيم التقليدي بنمط 40001، فاضبط `oneBased: true` واكتب الأرقام من المخططات: `holding:40021` و`holding:400021` كلاهما المسجّل 20، و`input:30002` هو مسجّل الإدخال 1، و`holding:21` المجرّد هو أيضًا المسجّل 20. والخطأ بمقدار واحد هو أقدم خطأ في Modbus.
 
-تُدمج القراءات في كتل: تصبح السجلات المتجاورة وشبه المتجاورة طلباً واحداً. يتحكم `maxGap` في عدد السجلات غير المستخدمة التي تستحق القراءة لتجنب رحلة ذهاب وإياب ثانية (الافتراضي 8)، ويحدد `maxBlock` سقف الطلب الواحد (الافتراضي 120، وسقف البروتوكول 125).
+تُدمج القراءات في كتل: تصبح المسجّلات المتجاورة وشبه المتجاورة طلبًا واحدًا. ويتحكم `maxGap` في عدد المسجّلات غير المستخدمة التي يستحق قراءتها لتجنب رحلة ثانية (الافتراضي 8)، ويضع `maxBlock` حدًّا لطلب واحد (الافتراضي 120، وسقف البروتوكول 125). ويفعل `maxBitBlock` الشيء نفسه للـcoils والـdiscrete inputs (الافتراضي مثل `maxBlock`، وسقف البروتوكول 2000). وحين يكون لصندوق منفذ واحد يحمل عدة VLAN تعيد استخدام الشبكة الفرعية نفسها، يربط `networkInterface` مقبس الجهاز بأحدها، مثل `enp2s0.14`، فيغادر كل طلب على الـVLAN الذي سمّيته.
 
 كتابة بت واحد من سجل احتفاظ هي قراءة ثم تعديل ثم كتابة، لأن Modbus لا يملك هناك ضبطاً ذرياً للبت. وتُحفظ البتات الخمس عشرة الأخرى.
 
@@ -437,6 +441,7 @@ q:2:byte          output byte QB2
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -482,7 +487,7 @@ Arduino، أو أي لوحة تشغّل برنامجًا ثابتًا Firmata، 
 
 ### UniFi Protect
 
-كاميرات NVR من Protect ومستشعراته وأضواؤه وصفاراته، عبر Protect Integration API بمفتاح API من صفحة Integrations في وحدة التحكم (يوضع المفتاح في `{"apiKey":"..."}`، مختومًا كما تُختم كلمة مرور وحدة التحكم، وتُثبَّت الشهادة بـ `certFingerprint` كما في UniFi Network). أضف جهازًا بالبروتوكول `unifi-protect` وعنوان وحدة التحكم. تُضاف الوسوم من تلقاء نفسها، للقراءة فقط إلى أن تُسلَّح: `cam.<id>.online` و`.motion`، و`.smart_person` و`.smart_vehicle` و`.smart_package` و`.smart_licensePlate` و`.smart_face` و`.smart_animal` للأنواع التي تدعمها الكاميرا؛ و`sen.<id>.online` و`.open` و`.motion` و`.leak` و`.tamper` و`.temp_c` و`.humidity_pct` و`.light_lux`؛ و`light.<id>.online` و`.on` و`.motion`؛ و`siren.<id>.online`. وتأتي حركة الكاميرا وكشفها الذكي من websocket الأحداث في وحدة التحكم لأن سجل REST لا يحتوي عليهما، فتُقرأ رديئة، لا "بلا حركة" أبدًا، ما دام متوقفًا. وكل حدث في دفتر السجل تحت الجهاز. و`.play` للصفارة مسلَّح للكتابة (`true` يشغّل و`false` يوقف)، وكذلك `alarm.<trigger>.fire` الذي يرسل webhook مدير الإنذارات لمعرّف المشغّل الذي أنشأه الشخص في Protect، فيجعل إنذار HotLoop الذي يكتبه الكاميرات تسجّل. ولقطة الكاميرا هي `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`، وهي صورة JPEG تُجلب عند طلبها. بُني من وثيقة OpenAPI من Ubiquiti لـ Protect 7.4.102؛ ولم يُشغَّل بعد مقابل وحدة تحكم. انظر [UniFi Network](/ar/iot/unifi/#unifi-protect).
+كاميرات Protect NVR وحسّاساته وأضواؤه وصفاراته، عبر Protect Integration API بمفتاح API من صفحة Integrations في وحدة التحكم (يوضع المفتاح في `{"apiKey":"..."}`، مختومًا مثل كلمة مرور وحدة التحكم، وتُثبَّت الشهادة بـ`certFingerprint` كما في UniFi Network). أضف جهازًا بالبروتوكول `unifi-protect` وعنوان وحدة التحكم. وتُضاف الوسوم من تلقاء نفسها، للقراءة فقط حتى تُفعَّل: `cam.<id>.online` و`.motion` و`.smart_person` و`.smart_vehicle` و`.smart_package` و`.smart_licensePlate` و`.smart_face` و`.smart_animal` للأنواع التي تدعمها الكاميرا؛ و`sen.<id>.online` و`.open` و`.motion` و`.leak` و`.tamper` و`.temp_c` و`.humidity_pct` و`.light_lux`؛ و`light.<id>.online` و`.on` و`.motion`؛ و`siren.<id>.online`. وتأتي حركة الكاميرا وكشوفاتها الذكية من websocket الأحداث في وحدة التحكم، لأن سجل REST لا يحتوي عليها، فتُقرأ سيئة، لا «لا حركة» أبدًا، ما دام متوقفًا. وكل حدث في logbook تحت الجهاز. و`.play` للصفارة مفعّل للكتابة (`true` يشغّل و`false` يوقف)، وكذلك `alarm.<trigger>.fire`، الذي يرسل webhook مدير الإنذارات لمعرّف trigger الذي أنشأه الشخص في Protect، فيجعل إنذار HotLoop الذي يكتب إليه الكاميرات تسجّل. ولقطة الكاميرا هي `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`، وهي JPEG تُجلب عند الطلب. والإنذار المرفوع على وسم كاميرا (`cam.<id>.motion` وغيره) يخرج بالبريد الإلكتروني مع لقطة تلك الكاميرا الحالية مرفقة بصيغة JPEG؛ والكاميرا التي لا ترد خلال ثانيتين تترك البريد كما كان. وقوائم البديل واستدعاءات برنامج التشغيل مُلزَمة بوثيقة OpenAPI من Ubiquiti لـProtect 7.4.119 باختبار؛ وقد كُتب برنامج التشغيل أولًا لـ7.4.102 ومساراته هي نفسها في الاثنين. لم يُشغَّل بعد مع وحدة تحكم. راجع [UniFi Network](/ar/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 

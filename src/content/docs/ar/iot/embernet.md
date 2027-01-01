@@ -7,9 +7,9 @@ sidebar:
 editUrl: false
 ---
 
-HotLoop IoT هو أساس الأتمتة، صغير بما يكفي لأي لوحة منخفضة التكلفة بجوار آلة. تقوم EmberNET بتجميعه ونشره من App Store، وتغطي وثائق EmberNET هذا الجانب.
+ثبّت HotLoop IoT من EmberNET App Store فيعمل على أي صندوق منخفض التكلفة بجانب آلتك. HotLoop IoT هو قاعدة الأتمتة، وتقوم EmberNET بتغليفه ونشره، وتغطي وثائق EmberNET ذلك الجانب.
 
-مكانه في وثائق EmberNET:
+اعثر على HotLoop IoT في وثائق EmberNET في هذه الصفحات:
 
 - [HotLoop IoT على EmberNET](https://embernet.ai/docs/app-store/hotloop-iot)
 - [نظرة عامة على App Store](https://embernet.ai/docs/app-store/overview)

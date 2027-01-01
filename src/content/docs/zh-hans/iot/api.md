@@ -3,9 +3,13 @@ title: "HTTP API 接口"
 description: "HotLoop 通过 HTTP 响应的每个调用,它需要什么、接受什么、返回什么。Web 界面只使用这些调用,不使用其他任何接口。"
 ---
 
-Gateway 通过 HTTP 响应的每一个调用，以及每个调用需要什么、接收什么、返回什么。Web 界面只用这些调用：界面背后没有私有 API，所以界面能做的事，脚本用同样的调用和同样的权限都能做。
+:::note[也涵盖即将到来的内容]
+本页也涵盖一些比最新版本 HotLoop core 4.33.1 更新的内容。其中部分内容可能不在您已安装的版本里。[发布说明](/zh-hans/releases/)会说明有哪些变化。
+:::
 
-本页会与代码对照检查。因此路由列表以及谁可以调用它们，并不是对某个旧版 API 的描述。下面的请求和响应格式取自一个正在运行的 Gateway，测试并不检查这些格式，所以如果您修改了某个处理程序，请同时修改本页中对应的部分。
+网页界面能做的，您的脚本用同样的调用和同样的权限也能做。本页列出 Gateway 通过 HTTP 响应的每一个调用：它需要什么、接受什么、返回什么。网页界面只用这些，因为画面背后没有私有 API。
+
+每次构建都会把这个文件与代码核对。如果[端点索引](#端点索引)缺了某条路由，如果索引列出了不存在的路由，或者这里写的权限不是代码实际检查的权限，构建就会失败。[权限表](#权限)同样要过这道检查。所以路由清单以及谁能调用它们，与当前运行的 API 保持一致。下面的请求和响应格式取自一台正在运行的 Gateway，检查会跳过这些内容，所以处理程序一旦改动，这里对应的部分也会随之改变。
 
 每项功能更深入的背景见各自的页面：[认证与用户](/zh-hans/iot/authentication/)、[实体](/zh-hans/iot/entities/)、[工厂树](/zh-hans/iot/equipment/)、[自动化](/zh-hans/iot/automations/)、[计划报表](/zh-hans/gateway/reports/)、[设备群管理](/zh-hans/gateway/fleet/)、[报警通知](/zh-hans/iot/notifications/)、[备份与恢复](/zh-hans/iot/backup/)和 [代理访问](/zh-hans/iot/mcp/)。本页是清单，那些页面讲原因。
 
@@ -427,6 +431,8 @@ HotLoop 以 IoT、Edge、Gateway 和 Relay 的形式由同一套代码发布，�
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -689,7 +695,7 @@ Readiness。用 5 秒的时间预算对数据库做 ping。
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -1346,7 +1352,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 ## MQTT 代理
 
-除 HotLoop 自己的之外、发现功能所监听的代理：工厂的 Mosquitto，或 Zigbee2MQTT 盒子自带的代理。参见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/#其他代理)。它们的密码用设备凭据密钥（`HOTLOOP_SECRET_KEY_FILE`）加封，绝不会返回；`passwordSet` 说明是否存有密码，`passwordProblem` 说明已存的密码为何无法打开。每项更改都会记入日志并立即生效：该代理的监听器和来自它的设备会重新连接。
+除 HotLoop 自己的之外、发现功能所监听的代理：工厂的 Mosquitto，或 Zigbee2MQTT 盒子自带的代理。参见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/#使用-hotloop-自带代理之外的代理)。它们的密码用设备凭据密钥（`HOTLOOP_SECRET_KEY_FILE`）加封，绝不会返回；`passwordSet` 说明是否存有密码，`passwordProblem` 说明已存的密码为何无法打开。每项更改都会记入日志并立即生效：该代理的监听器和来自它的设备会重新连接。
 
 ### `GET /api/mqtt/brokers`
 
@@ -1415,7 +1421,7 @@ ONVIF 摄像机的画面以片段形式保存在节点自己的磁盘上，带�
 
 返回已保存的变量。用 `writable: true` 保存会如实记入日志：启用变量是一项安全决定，会记下是谁做的。变量的实体在响应之前就已创建或更新，所以客户端可以立即请求它们。
 
-尚无人接受的已发现设备上的变量不能被启用：返回 `400`，“accept the device first”。参见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/#命令)。
+尚无人接受的已发现设备上的变量不能被启用：返回 `400`，“accept the device first”。参见 [MQTT 发现](/zh-hans/iot/mqtt-discovery/#逐点启用命令)。
 
 ### `DELETE /api/tags/{device}/{name}`
 
@@ -2388,6 +2394,14 @@ ISA-18.2：触发、确认和恢复正常是三件不同的事，日志能分清
 ```
 
 每个缺失的引用都会被列出,而不仅仅是第一个。`kind` 为 `file`(不是屏幕文件、格式错误、比此版本所能读取的更新的格式版本,或它不认识的字段)、`screen`(Glass 画面自身的规则:错误的卡片、不存在的角色、过大)、`tag`、`entity`、`script`、`recipe`、`device`、`equipment`、`writable`(不可写变量上的按钮或设定值)、`assignment`(另一个 Glass 画面持有的屏幕名称或角色主页)或 `exists`(id 已被占用)。有任何问题的导入不会保存任何内容:返回 `400`,当唯一的问题是 `exists` 或 `assignment` 时返回 `409`,报告相同。成功为 `201`,替换了已有 Glass 画面时为 `200`,带有报告和已保存的 `dashboard`。它会作为 `config` 事件记录在主体 `dashboard:<id>` 上。
+
+### `GET /api/screen-templates`
+
+HotLoop 以画面文件形式自带的 Glass 画面，按 id 列出：一个产线操作员画面、一个设备维护画面，以及一个读取 EmberNET App Store 中 Prometheus 应用的容器用量画面。每个条目包含 `id`、`name`、`description`、`cards`、`tags`（它读取的内容）和 `writes`（其中有多少个 tag 会被按钮或设定值写入）。它需要 `dashboards.write`。不会有任何内容被放到工厂里：参见 SCREEN-TEMPLATES.md。
+
+### `GET /api/screen-templates/{id}`
+
+一个模板，以画面文件形式提供，是名为 `<id>.hotloop-screen.json` 的附件，可直接用于 [`POST /api/dashboards/import`](#post-apidashboardsimport)。它会读取所需内容，让您把每个 tag 对应到自己的 tag，并让它通过已搭建画面所经过的每一项检查后保存。不是模板的 id 会返回 `404`。
 
 ### `POST /api/dashboards/import/perspective`
 

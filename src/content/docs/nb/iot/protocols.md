@@ -3,13 +3,17 @@ title: "Native drivere for en PLS-gateway"
 description: "Et PLS-gateway med tjue native drivere: OPC UA-gateway, Modbus TCP-gateway, MQTT Sparkplug B, EtherNet/IP-gateway, S7comm, MTConnect og HTTP."
 ---
 
-Dette dokumentet sier nøyaktig hva gatewayen snakker, nøyaktig hvor langt hver driver er verifisert, og hva du gjør med alt annet. Det er det første du bør lese, og det du kan stole på når noe er uenig med det.
+:::note[Dekker også det som kommer]
+Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+:::
 
-Listen over native protokoller utledes fra driverne som er kompilert inn i binærfilen: `/api/protocols`, Protokoller-skjermen og MCP-verktøyet `describe_protocol` leser alle samme register. Katalogen kan ikke love en protokoll som binærfilen ikke har.
+Koble til utstyret du allerede kjører, og vit før du begynner nøyaktig hva gatewayen snakker og hvor langt hver driver er verifisert. Denne siden sier også hva du gjør med alt annet. Les den først, og stol på den når noe er uenig med den.
+
+Listen over native protokoller kommer fra driverne som er kompilert inn i binærfilen. `/api/protocols`, protokollskjermen og MCP-verktøyet `describe_protocol` leser alle samme register, så katalogen kan ikke love en protokoll binærfilen ikke har.
 
 ## EtherNet/IP-gateway-programvare for fabrikkgulvet
 
-Ta EtherNet/IP-tagger inn i samme navnerom som Modbus, OPC UA og MQTT. [Prøv HotLoop gratis](/nb/iot/install/).
+Ta EtherNet/IP-tagger inn i samme navnerom som Modbus, OPC UA og MQTT. [Sett opp en gratis demo](https://hotloop.io/free-demo/).
 
 ## Er HotLoop en PLS-gateway for mer enn Modbus?
 
@@ -17,7 +21,7 @@ Ja. HotLoop leveres med tjue native drivere, blant dem OPC UA, Modbus TCP og RTU
 
 ## Innebygde drivere
 
-HotLoop snakker tjue protokoller nativt, alle kompilert inn i én binærfil: OPC UA, Modbus TCP/RTU, MQTT og Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP og REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health og tekst- og serieprotokollene (én driver for hver protokoll en definisjon beskriver, se [Serie- og tekstprotokollenheter](/nb/iot/serial-protocols/)). Ingen plugin å installere og ingen driverpakke å kjøpe. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
+HotLoop snakker tjue protokoller nativt, alle kompilert inn i én binærfil. De er OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP og IEC 61850. De er også MQTT og Sparkplug B, OPC UA PubSub, HTTP og REST, og SNMP. UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata og ONVIF er også med. Det samme er CODESYS, Box health og tekst- og serieprotokollene, der én driver dekker hver protokoll en definisjon beskriver (se [Serielle og tekstbaserte enheter](/nb/iot/serial-protocols/)). Du installerer ingen plugin og kjøper ingen driverpakke. Åtte protokoller til (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen og FANUC FOCAS) kommer inn gjennom [gateway-modus](#alt-annet-gateway-modus).
 
 ## Hva hver driver er kjørt mot
 
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **Adresseringen** er rå og nullbasert. Hvis tegningene dine bruker den tradisjonelle nummereringen i 40001-stil, sett `oneBased: true` og skriv numrene fra tegningene: `holding:40021` og `holding:400021` er begge register 20, `input:30002` er inngangsregister 1, og et enkelt `holding:21` er også register 20. Å ta feil med én er den eldste Modbus-feilen som finnes.
 
-Lesinger slås sammen til blokker: tilstøtende og nesten tilstøtende registre blir én forespørsel. `maxGap` styrer hvor mange ubrukte registre det er verdt å lese for å unngå en ekstra runde (standard 8), `maxBlock` setter tak på én forespørsel (standard 120, protokollens tak 125).
+Lesinger slås sammen til blokker: Tilstøtende og nesten tilstøtende registre blir én forespørsel. `maxGap` styrer hvor mange ubrukte registre det er verdt å lese for å unngå en ekstra runde (standard 8), `maxBlock` setter tak på én forespørsel (standard 120, protokolltak 125). `maxBitBlock` gjør det samme for coils og discrete inputs (standard som `maxBlock`, protokolltak 2000). Når en boks har én port som fører flere VLAN med samme subnett, binder `networkInterface` socketen til enheten til ett av dem, for eksempel `enp2s0.14`, så hver forespørsel går ut på VLAN-et du navnga.
 
 Å skrive én enkelt bit i et holding-register er en les-endre-skriv, fordi Modbus ikke har noen atomisk bitsetting der. De andre femten bitene bevares.
 
@@ -437,6 +441,7 @@ Samlepunktet, for energimålere, miljøsensorer, OEM-kontrollere og REST-siden a
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -482,7 +487,7 @@ Anleggsnettverket som en enhet: ett område på én UniFi-konsoll, svitsjene, hv
 
 ### UniFi Protect
 
-Kameraene, sensorene, lysene og sirenene til en Protect-NVR, gjennom Protect Integration API med en API-nøkkel fra konsollens Integrations-side (nøkkelen går i `{"apiKey":"..."}`, forseglet som et konsollpassord, og sertifikatet festes med `certFingerprint` som for UniFi Network). Legg til en enhet med protokollen `unifi-protect` og konsollens adresse. Taggene legger seg til selv, skrivebeskyttet til de armeres: `cam.<id>.online`, `.motion`, og `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` og `.smart_animal` for typene et kamera støtter; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Et kameras bevegelse og smarte deteksjoner kommer fra konsollens hendelses-websocket, siden REST-posten ikke har noen, så de leses som dårlige, aldri som "ingen bevegelse", mens den er nede. Hver hendelse er i loggboken under enheten. En sirenes `.play` er armert for skriving (`true` spiller, `false` stopper), og det samme er `alarm.<trigger>.fire`, som sender alarmbehandlerens webhook for utløser-id-en personen laget i Protect, slik at en HotLoop-alarm som skriver den får kameraene til å ta opp. Et kameras øyeblikksbilde er `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, en JPEG hentet når det blir bedt om. Bygget fra Ubiquitis OpenAPI-dokument for Protect 7.4.102; ikke ennå kjørt mot en konsoll. Se [UniFi Network](/nb/iot/unifi/#unifi-protect).
+Kameraene, sensorene, lysene og sirenene til en Protect-NVR, gjennom Protect Integration API med en API-nøkkel fra Integrations-siden til konsollen (nøkkelen står i `{"apiKey":"..."}`, forseglet som et konsollpassord, og sertifikatet festes med `certFingerprint` som for UniFi Network). Legg til en enhet med protokollen `unifi-protect` og adressen til konsollen. Tagger legger seg til selv, skrivebeskyttet til de armeres: `cam.<id>.online`, `.motion` og `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` og `.smart_animal` for typene et kamera støtter; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Bevegelse og smarte deteksjoner fra et kamera kommer fra hendelses-websocketen til konsollen, siden REST-oppføringen ikke har noen, så de leser dårlig, aldri "ingen bevegelse", mens den er nede. Hver hendelse står i loggboken under enheten. `.play` på en sirene er armert for skriving (`true` spiller, `false` stopper), og det samme er `alarm.<trigger>.fire`, som sender webhooken til alarmbehandleren for trigger-id-en personen laget i Protect, så en HotLoop-alarm som skriver den, får kameraene til å ta opp. Et kameras øyeblikksbilde er `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, en JPEG som hentes når den etterspørres. En alarm som utløses på taggen til et kamera (`cam.<id>.motion` og resten), sendes på e-post med det gjeldende øyeblikksbildet fra det kameraet vedlagt som JPEG; et kamera som ikke svarer på to sekunder, lar e-posten gå ut som den var. Listene til attrappen og kallene til driveren holdes av en test mot OpenAPI-dokumentet til Ubiquiti for Protect 7.4.119; driveren ble først skrevet mot 7.4.102, og banene er de samme i begge. Ikke kjørt mot en konsoll ennå. Se [UniFi-nettverk](/nb/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 

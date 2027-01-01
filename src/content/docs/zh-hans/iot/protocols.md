@@ -3,13 +3,17 @@ title: "PLC 网关的原生驱动"
 description: "拥有二十个原生驱动的 PLC 网关：OPC UA 网关、Modbus TCP 网关、MQTT Sparkplug B、EtherNet/IP 网关、S7comm、MTConnect 和 HTTP。"
 ---
 
-本文准确说明网关支持哪些协议、每个驱动已验证到什么程度，以及其余协议该怎么处理。请先读这一篇，与它不一致时，以它为准。
+:::note[也涵盖即将到来的内容]
+本页还涵盖了一些比最新版本 HotLoop core 4.33.1 更新的内容。其中有些部分可能不在您已安装的版本中。[发布说明](/zh-hans/releases/)会说明有哪些变化。
+:::
 
-原生协议列表来自编译进二进制文件的驱动。`/api/protocols`、协议界面和 MCP 的 `describe_protocol` 工具读取的是同一个注册表，因此目录不会宣称二进制文件中没有的协议。
+连接您已经在运行的设备，并在开始之前就清楚地知道网关支持什么，以及每个驱动验证到了什么程度。本页也说明其余所有情况该怎么做。请先读它，当其他内容与它不一致时，以它为准。
+
+原生协议列表来自编译进二进制文件的驱动。`/api/protocols`、协议界面和 MCP 的 `describe_protocol` 工具读取的都是同一个注册表，所以目录绝不会宣称二进制文件里没有的协议。
 
 ## 面向车间的 EtherNet/IP 网关软件
 
-把 EtherNet/IP 标签带进与 Modbus、OPC UA 和 MQTT 相同的命名空间。[免费试用 HotLoop](/zh-hans/iot/install/)。
+把 EtherNet/IP 变量带进与 Modbus、OPC UA 和 MQTT 相同的命名空间。[设置免费演示](https://hotloop.io/free-demo/)。
 
 ## HotLoop 是不止 Modbus 的 PLC 网关吗？
 
@@ -17,7 +21,7 @@ description: "拥有二十个原生驱动的 PLC 网关：OPC UA 网关、Modbus
 
 ## 原生驱动
 
-HotLoop 原生支持二十种协议，全部编译在同一个二进制文件里：OPC UA、Modbus TCP/RTU、MQTT 和 Sparkplug B、EtherNet/IP、S7comm、MTConnect、HTTP 和 REST、UniFi Network、SNMP、BACnet/IP、CODESYS、OPC UA PubSub、IEC 61850、Shelly、Firmata、ONVIF、UniFi Protect、UniFi Access、Box health，以及文本和串行协议（每个由定义描述的协议对应一个驱动，参见[串行和文本协议设备](/zh-hans/iot/serial-protocols/)）。无需安装插件，也无需购买驱动包。另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过[网关模式](#其他一切网关模式)接入。
+HotLoop 原生支持二十种协议，全部编译在同一个二进制文件里。它们是 OPC UA、Modbus TCP/RTU、EtherNet/IP、S7comm、MTConnect、BACnet/IP 和 IEC 61850，还有 MQTT 和 Sparkplug B、OPC UA PubSub、HTTP 和 REST，以及 SNMP。UniFi Network、UniFi Protect、UniFi Access、Shelly、Firmata 和 ONVIF 也在其中。CODESYS、Box health 以及文本和串口协议同样如此，其中一个驱动就涵盖定义所描述的每一种协议（见[串口与文本协议设备](/zh-hans/iot/serial-protocols/)）。您无需安装插件，也无需购买驱动包。另外八种协议（PROFINET、EtherCAT、HART、DNP3、FINS、MELSEC/SLMP、CANopen 和 FANUC FOCAS）通过[网关模式](#其他一切网关模式)接入。
 
 ## 每个驱动都对照什么运行过
 
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **寻址**是原始的，从零开始。如果你的图纸使用传统的 40001 风格编号，请设置 `oneBased: true`，并照图纸写编号：`holding:40021` 和 `holding:400021` 都是寄存器 20，`input:30002` 是输入寄存器 1，普通的 `holding:21` 也是寄存器 20。差一位是 Modbus 最古老的错误。
 
-读取会合并成块：相邻和接近相邻的寄存器合并成一个请求。`maxGap` 控制为避免第二次往返而值得多读多少个未使用的寄存器(默认 8),`maxBlock` 限制单个请求的大小(默认 120，协议上限 125)。
+读取会合并成块：相邻和近乎相邻的寄存器合成一个请求。`maxGap` 控制为避免第二次往返，值得多读多少个未使用的寄存器（默认 8），`maxBlock` 限制单个请求的大小（默认 120，协议上限 125）。`maxBitBlock` 对线圈和离散输入起同样的作用（默认与 `maxBlock` 相同，协议上限 2000）。当一台设备的一个端口承载多个复用同一子网的 VLAN 时，`networkInterface` 会把设备的套接字绑定到其中一个，例如 `enp2s0.14`，这样每个请求都从您指定的 VLAN 发出。
 
 向保持寄存器写入单个位是读取-修改-写入，因为 Modbus 在那里没有原子的置位操作。其余十五位会被保留。
 
@@ -437,6 +441,7 @@ q:2:byte          output byte QB2
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -482,7 +487,7 @@ IP 摄像机、编码器或 NVR。见 [ONVIF 摄像机](/zh-hans/iot/onvif/)。�
 
 ### UniFi Protect
 
-Protect NVR 的摄像头、传感器、灯和警报器，通过 Protect Integration API，使用控制台 Integrations 页面中的 API 密钥（密钥放入 `{"apiKey":"..."}`，像控制台密码一样被封存，证书像 UniFi Network 一样用 `certFingerprint` 固定）。用协议 `unifi-protect` 和控制台地址添加设备。变量会自动添加，在被设为待命之前保持只读：`cam.<id>.online`、`.motion`，以及摄像头支持的类型对应的 `.smart_person`、`.smart_vehicle`、`.smart_package`、`.smart_licensePlate`、`.smart_face` 和 `.smart_animal`；`sen.<id>.online`、`.open`、`.motion`、`.leak`、`.tamper`、`.temp_c`、`.humidity_pct`、`.light_lux`；`light.<id>.online`、`.on`、`.motion`；`siren.<id>.online`。摄像头的移动和智能检测来自控制台的事件 websocket，因为 REST 记录中没有这些，所以在它断开期间它们读作坏值，绝不是“没有移动”。每个事件都在该设备名下的日志中。警报器的 `.play` 被设为待命以便写入（`true` 播放，`false` 停止），`alarm.<trigger>.fire` 也是如此，它为人在 Protect 中创建的触发器 id 发送报警管理器的 webhook，所以写入它的 HotLoop 报警会让摄像头录像。摄像头的快照是 `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`，在被请求时获取的 JPEG。根据 Ubiquiti 针对 Protect 7.4.102 的 OpenAPI 文档构建；尚未针对控制台运行。参见 [UniFi Network](/zh-hans/iot/unifi/#unifi-protect)。
+Protect NVR 的摄像头、传感器、灯和警报器，通过 Protect Integration API 接入，使用控制台 Integrations 页面里的 API 密钥（密钥放在 `{"apiKey":"..."}` 中，像控制台密码一样被封存，证书则与 UniFi Network 一样用 `certFingerprint` 固定）。用协议 `unifi-protect` 和控制台的地址添加设备。变量会自动添加，在启用之前只读：摄像头有 `cam.<id>.online`、`.motion`，以及按摄像头支持的类型提供的 `.smart_person`、`.smart_vehicle`、`.smart_package`、`.smart_licensePlate`、`.smart_face` 和 `.smart_animal`；传感器有 `sen.<id>.online`、`.open`、`.motion`、`.leak`、`.tamper`、`.temp_c`、`.humidity_pct`、`.light_lux`；灯有 `light.<id>.online`、`.on`、`.motion`；警报器有 `siren.<id>.online`。摄像头的移动和智能检测来自控制台的事件 websocket，因为 REST 记录里没有这些，所以它断开期间读数为坏值，绝不会显示“无移动”。每个事件都记在设备下的日志簿里。警报器的 `.play` 已启用写入（`true` 播放，`false` 停止），`alarm.<trigger>.fire` 也是如此，它会为人在 Protect 中创建的触发器 id 发出警报管理器的 webhook，所以写入它的 HotLoop 报警会让摄像头开始录像。摄像头的快照是 `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`，在被请求时获取的 JPEG。在摄像头的变量（`cam.<id>.motion` 等）上触发的报警，会通过电子邮件发出，并附上该摄像头当前快照的 JPEG；2 秒内没有应答的摄像头，邮件里就没有快照。测试用的替身返回的列表和驱动的调用，都经测试核对过 Ubiquiti 针对 Protect 7.4.119 的 OpenAPI 文档；驱动最初按 7.4.102 编写，两者的路径相同。尚未对真实控制台运行。参见 [UniFi Network](/zh-hans/iot/unifi/#unifi-protect)。
 
 ### UniFi Access
 

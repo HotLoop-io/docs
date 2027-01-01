@@ -21,7 +21,7 @@ Database in cui scrive HotLoop:
 | Amazon S3 e store compatibili con S3 | Garage 2.4.1 (firmato in una regione propria); Amazon S3 stesso è il passo successivo | [sotto](#amazon-s3-e-store-compatibili-con-s3) |
 | Azure Event Hubs e Microsoft Fabric Eventstream | Apache Kafka 4.4.0 con il login dei servizi; i servizi Azure stessi sono il passo successivo | [sotto](#azure-event-hubs-e-microsoft-fabric) |
 
-## Aggiungerne una
+## Aggiungi una destinazione
 
 **Impostazioni, Destinazioni dello storico, Aggiungi una destinazione**, oppure `POST /api/historian/targets` (vedere [l'API HTTP](/it/iot/api/#destinazioni-dello-storico)). È solo per gli amministratori, perché una destinazione è un posto dove vanno i dati dell'impianto, e deciderlo spetta a un amministratore. Chiunque possa leggere le impostazioni vede le destinazioni e come sta andando ciascuna.
 
@@ -29,7 +29,7 @@ Una destinazione è un tipo, un indirizzo (`host` o `host:port`), un database, u
 
 HotLoop crea la tabella se non esiste. Se esiste ma non è stata creata da HotLoop (non ha le sei colonne qui sotto), la destinazione risulta non attiva e indica quali colonne mancano, invece di rifiutare ogni lettura una per una.
 
-## Cosa arriva nella tabella
+## Controlla cosa arriva nella tabella della destinazione
 
 Le stesse sei colonne dello storico di HotLoop, così una query scritta per uno legge anche l'altro:
 
@@ -44,7 +44,7 @@ Le stesse sei colonne dello storico di HotLoop, così una query scritta per uno 
 
 La chiave primaria è `(device_id, tag_name, ts)`, con dispositivo e tag per primi perché un andamento chiede un tag nel tempo. Quella chiave è anche il motivo per cui inviare una lettura due volte è innocuo: è una sola riga. L'allineamento qui sotto si appoggia su questo.
 
-## Quando una destinazione non è attiva
+## Cosa succede alle letture quando una destinazione è ferma
 
 Questa è la parte che conta, quindi ecco esattamente cosa succede.
 
@@ -78,7 +78,7 @@ La scheda Impostazioni mostra la stessa cosa in tempo reale: lo stato (`writing`
 
 L'allineamento resta un minuto dietro la lettura più recente che è dovuta, e aspetta che lo storico integrato sia al passo, perché una lettura ancora in quella coda non è ancora nel database. Leggere oltre la farebbe saltare per sempre.
 
-## Spegnerne una, modificarla, rimuoverla
+## Disattiva una destinazione, modificala o rimuovila
 
 Spenta, una destinazione non riceve nulla e non le è dovuto nulla per il tempo in cui resta spenta. Ciò che le era già dovuto resta dovuto. Una modifica (una nuova password, un nuovo indirizzo) la riavvia con le nuove impostazioni, e ciò che le era dovuto resta dovuto. Rimuoverla fa dimenticare ciò che le era dovuto. Ciò che contiene già resta nel suo database.
 
@@ -320,6 +320,6 @@ Una chiave sbagliata è il target in errore. Lo sono anche un segreto sbagliato,
 
 HotLoop parla l'API Kafka tramite [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), con il suo pacchetto Kerberos basato su [gokrb5](https://github.com/jcmturner/gokrb5) (con licenza permissiva) e golang.org/x/oauth2 (BSD-3-Clause) per il token OAuth, il tutto citato in `NOTICE`. Ha aggiunto circa 5 MiB al binario.
 
-## Come viene provato
+## Con cosa è stato provato
 
 Ogni tipo di destinazione è stato eseguito contro il vero database o broker, attraverso un'interruzione tagliata e ripristinata davvero: la destinazione finisce per contenere esattamente ciò che contiene HotLoop, un riavvio mentre è non attiva si allinea al successivo avvio, e una destinazione che si blocca non trattiene né il polling né lo storico integrato.

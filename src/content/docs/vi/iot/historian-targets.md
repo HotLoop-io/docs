@@ -29,7 +29,7 @@ Một đích gồm loại, địa chỉ (`host` hoặc `host:port`), cơ sở d�
 
 HotLoop tạo bảng nếu chưa có. Nếu bảng đã có nhưng không phải do HotLoop tạo (không có sáu cột bên dưới), đích sẽ ở trạng thái ngừng và cho biết cột nào còn thiếu, thay vì từ chối từng số đo một.
 
-## Những gì vào bảng
+## Kiểm tra những gì đến bảng của đích
 
 Cùng sáu cột như lịch sử riêng của HotLoop, nên truy vấn viết cho bên này đọc được bên kia:
 
@@ -44,7 +44,7 @@ Cùng sáu cột như lịch sử riêng của HotLoop, nên truy vấn viết c
 
 Khóa chính là `(device_id, tag_name, ts)`, thiết bị và tag đứng trước vì xu hướng hỏi một tag theo thời gian. Khóa đó cũng là lý do gửi một số đo hai lần là vô hại: vẫn chỉ là một hàng. Phần bắt kịp bên dưới dựa vào điều này một cách.
 
-## Khi một đích ngừng hoạt động
+## Điều gì xảy ra với số đọc khi một đích ngừng chạy
 
 Đây là phần quan trọng, nên sau đây là chính xác những gì xảy ra.
 
@@ -78,7 +78,7 @@ Thẻ Cài đặt hiển thị điều tương tự theo thời gian thực: tr�
 
 Việc bắt kịp đi sau số đo mới nhất còn nợ một phút, và chờ historian tích hợp theo kịp, vì một số đo còn trong hàng đợi đó thì chưa nằm trong cơ sở dữ liệu. Đọc vượt qua nó sẽ bỏ qua số đo đó vĩnh viễn.
 
-## Tắt, đổi, gỡ một đích
+## Tắt một đích, thay đổi hoặc gỡ bỏ nó
 
 Khi tắt, đích không nhận gì và không nợ gì cho khoảng thời gian bị tắt. Phần đã nợ từ trước vẫn còn nợ. Một thay đổi (mật khẩu mới, địa chỉ mới) khởi động lại đích với cài đặt mới, và phần đã nợ vẫn còn nợ. Gỡ đích thì quên phần đã nợ. Những gì đích đã có vẫn nằm trong cơ sở dữ liệu của nó.
 
@@ -320,6 +320,6 @@ Khóa sai khiến đích bị ngừng. Bí mật sai, vùng sai và bucket khôn
 
 HotLoop nói API Kafka qua [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), với gói Kerberos của nó trên [gokrb5](https://github.com/jcmturner/gokrb5) (giấy phép cho phép rộng rãi) và golang.org/x/oauth2 (BSD-3-Clause) cho token OAuth, tất cả được ghi nhận trong `NOTICE`. Nó làm tệp nhị phân tăng thêm khoảng 5 MiB.
 
-## Cách kiểm thử
+## Nó đã được chạy với những gì
 
 Mọi loại đích đều đã được chạy với cơ sở dữ liệu hoặc broker thật, qua một sự cố thật sự bị cắt rồi khôi phục: đích cuối cùng giữ đúng những gì HotLoop giữ, khởi động lại trong lúc đích ngừng sẽ bắt kịp ở lần khởi động sau, và một đích bị treo không giữ chân việc thăm dò lẫn historian tích hợp.

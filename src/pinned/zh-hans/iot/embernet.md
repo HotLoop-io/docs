@@ -5,9 +5,9 @@ sidebar:
   label: "在 EmberNET 文档中"
 ---
 
-HotLoop IoT 是自动化的基础，小到可以在机器旁任何低成本开发板上运行。EmberNET 从 App Store 打包并部署它，EmberNET 文档介绍这一部分。
+从 EmberNET App Store 安装 HotLoop IoT，它就能运行在您机器旁边任何低成本的设备上。HotLoop IoT 是自动化的基础，EmberNET 负责打包和部署它，这一部分由 EmberNET 文档涵盖。
 
-它在 EmberNET 文档中的位置：
+在 EmberNET 文档的以下页面中可以找到 HotLoop IoT：
 
 - [EmberNET 上的 HotLoop IoT](https://embernet.ai/docs/app-store/hotloop-iot)
 - [App Store 概览](https://embernet.ai/docs/app-store/overview)

@@ -3,13 +3,17 @@ title: "Driver nativi per un gateway PLC"
 description: "Un gateway per PLC con venti driver nativi: gateway OPC UA, gateway Modbus TCP, MQTT Sparkplug B, gateway EtherNet/IP, S7comm, MTConnect e HTTP."
 ---
 
-Questo documento dice esattamente che cosa parla il gateway, fino a che punto è stato verificato ogni driver e che cosa fare per tutto il resto. È la prima cosa da leggere e quella di cui fidarsi quando qualcosa non coincide.
+:::note[Comprende anche ciò che sta arrivando]
+Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+:::
 
-L'elenco dei protocolli nativi deriva dai driver compilati nel binario: `/api/protocols`, la schermata Protocolli e lo strumento MCP `describe_protocol` leggono tutti lo stesso registro. Il catalogo non può annunciare un protocollo che il binario non ha.
+Collega le apparecchiature che già usi, e sappi prima di cominciare esattamente cosa parla il gateway e fino a che punto ogni driver è stato verificato. Questa pagina dice anche cosa fare per tutto il resto. Leggila per prima, e fidati di lei quando qualcosa la contraddice.
+
+L'elenco dei protocolli nativi viene dai driver compilati nel binario. `/api/protocols`, la schermata Protocolli e lo strumento MCP `describe_protocol` leggono tutti lo stesso registro: il catalogo non può quindi annunciare un protocollo che il binario non ha.
 
 ## Software gateway EtherNet/IP per il reparto produttivo
 
-Porti i tag EtherNet/IP nello stesso namespace di Modbus, OPC UA e MQTT. [Provi HotLoop gratis](/it/iot/install/).
+Porta i tag EtherNet/IP nello stesso namespace di Modbus, OPC UA e MQTT. [Richiedi una demo gratuita](https://hotloop.io/free-demo/).
 
 ## HotLoop è un gateway PLC per più del solo Modbus?
 
@@ -17,7 +21,7 @@ Sì. HotLoop include venti driver nativi, tra cui OPC UA, Modbus TCP e RTU, MQTT
 
 ## Driver nativi
 
-HotLoop parla nativamente venti protocolli, tutti compilati in un unico binario: OPC UA, Modbus TCP/RTU, MQTT e Sparkplug B, EtherNet/IP, S7comm, MTConnect, HTTP e REST, UniFi Network, SNMP, BACnet/IP, CODESYS, OPC UA PubSub, IEC 61850, Shelly, Firmata, ONVIF, UniFi Protect, UniFi Access, Box health e i protocolli testuali e seriali (un driver per ogni protocollo che una definizione descrive, vedi [Dispositivi seriali e di testo](/it/iot/serial-protocols/)). Nessun plugin da installare e nessun pacchetto di driver da acquistare. Altri otto protocolli (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen e FANUC FOCAS) entrano tramite la [modalità gateway](#tutto-il-resto-modalità-gateway).
+HotLoop parla venti protocolli in modo nativo, tutti compilati in un solo binario: OPC UA, Modbus TCP/RTU, EtherNet/IP, S7comm, MTConnect, BACnet/IP e IEC 61850, oltre a MQTT e Sparkplug B, OPC UA PubSub, HTTP e REST, e SNMP. Ci sono anche UniFi Network, UniFi Protect, UniFi Access, Shelly, Firmata e ONVIF, come CODESYS, Box health e i protocolli di testo e seriali, dove un solo driver copre ogni protocollo che una definizione descrive (vedi [Dispositivi con protocollo seriale e di testo](/it/iot/serial-protocols/)). Non installi alcun plugin e non compri alcun pacchetto di driver. Otto protocolli in più (PROFINET, EtherCAT, HART, DNP3, FINS, MELSEC/SLMP, CANopen e FANUC FOCAS) entrano tramite la [modalità gateway](#tutto-il-resto-modalità-gateway).
 
 ## Contro che cosa è stato provato ogni driver
 
@@ -354,7 +358,7 @@ coil:5                      a single coil
 
 **L'indirizzamento** è grezzo e a base zero. Se i tuoi disegni usano la numerazione tradizionale in stile 40001, imposta `oneBased: true` e scrivi i numeri dei disegni: `holding:40021` e `holding:400021` sono entrambi il registro 20, `input:30002` è il registro di input 1, e un semplice `holding:21` è anch'esso il registro 20. Sbagliare di uno è il bug più antico di Modbus.
 
-Le letture vengono unite in blocchi: registri adiacenti e quasi adiacenti diventano una sola richiesta. `maxGap` controlla quanti registri inutilizzati conviene leggere per evitare un secondo giro (8 per impostazione predefinita), `maxBlock` limita una singola richiesta (120 per impostazione predefinita, limite del protocollo 125).
+Le letture vengono fuse in blocchi: registri adiacenti e quasi adiacenti diventano una sola richiesta. `maxGap` controlla quanti registri inutilizzati vale la pena leggere per evitare un secondo viaggio (8 per impostazione predefinita), `maxBlock` limita una singola richiesta (120 per impostazione predefinita, limite del protocollo 125). `maxBitBlock` fa lo stesso per le bobine e gli ingressi discreti (per impostazione predefinita uguale a `maxBlock`, limite del protocollo 2000). Quando un box ha una sola porta che porta più VLAN che riusano la stessa subnet, `networkInterface` lega il socket del dispositivo a una di esse, come `enp2s0.14`, così ogni richiesta parte sulla VLAN che hai indicato.
 
 Scrivere un singolo bit di un registro holding è una lettura-modifica-scrittura, perché Modbus non ha un'impostazione atomica di bit lì. Gli altri quindici bit vengono preservati.
 
@@ -437,6 +441,7 @@ Il jolly, per misuratori di energia, sensori ambientali, controller di costrutto
 power.kw                      nested fields
 readings[0].value             array indexing
 zones[name=Zone1].temp        select an array element by a field value
+result[metric.container=web].value[1]   select by a field inside the element (a Prometheus query answer)
 $.data.temperature            a leading $. is accepted
 ```
 
@@ -482,7 +487,7 @@ La rete dell'impianto come dispositivo: un sito su una console UniFi, i suoi swi
 
 ### UniFi Protect
 
-Telecamere, sensori, luci e sirene di un NVR Protect, tramite la Protect Integration API con una chiave API dalla pagina Integrations della console (la chiave va in `{"apiKey":"..."}`, sigillata come una password di console, e il certificato è fissato con `certFingerprint` come per UniFi Network). Aggiungi un dispositivo con il protocollo `unifi-protect` e l'indirizzo della console. I tag si aggiungono da soli, di sola lettura finché non vengono armati: `cam.<id>.online`, `.motion`, e `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` e `.smart_animal` per i tipi che una telecamera supporta; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Il movimento e i rilevamenti intelligenti di una telecamera vengono dal websocket degli eventi della console, dato che il record REST non ne ha, quindi si leggono come cattivi, mai come "nessun movimento", finché è giù. Ogni evento è nel registro sotto il dispositivo. Il `.play` di una sirena è armato per la scrittura (`true` suona, `false` ferma), così come `alarm.<trigger>.fire`, che invia il webhook dell'alarm manager per l'id del trigger creato dalla persona in Protect, così un allarme HotLoop che lo scrive fa registrare le telecamere. L'istantanea di una telecamera è `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, un JPEG prelevato quando richiesto. Costruito dal documento OpenAPI di Ubiquiti per Protect 7.4.102; non ancora eseguito contro una console. Vedi [UniFi Network](/it/iot/unifi/#unifi-protect).
+Le telecamere, i sensori, le luci e le sirene di un NVR Protect, tramite l'Integration API di Protect con una chiave API presa dalla pagina Integrations della console (la chiave va in `{"apiKey":"..."}`, sigillata come una password di console, e il certificato è fissato con `certFingerprint` come per UniFi Network). Aggiungi un dispositivo con il protocollo `unifi-protect` e l'indirizzo della console. I tag si aggiungono da soli, di sola lettura finché non armati: `cam.<id>.online`, `.motion`, e `.smart_person`, `.smart_vehicle`, `.smart_package`, `.smart_licensePlate`, `.smart_face` e `.smart_animal` per i tipi che una telecamera supporta; `sen.<id>.online`, `.open`, `.motion`, `.leak`, `.tamper`, `.temp_c`, `.humidity_pct`, `.light_lux`; `light.<id>.online`, `.on`, `.motion`; `siren.<id>.online`. Il movimento e i rilevamenti smart di una telecamera vengono dal websocket degli eventi della console, dato che il record REST non li ha: leggono quindi non valido, mai «nessun movimento», finché è giù. Ogni evento è nel registro sotto il dispositivo. Il `.play` di una sirena è armato per la scrittura (`true` suona, `false` ferma), come `alarm.<trigger>.fire`, che invia il webhook del gestore allarmi per l'id di trigger creato dalla persona in Protect: un allarme HotLoop che lo scrive fa registrare le telecamere. Lo snapshot di una telecamera è `GET /api/unifi-protect/<device>/cameras/<camera>/snapshot`, un JPEG recuperato su richiesta. Un allarme sollevato sul tag di una telecamera (`cam.<id>.motion` e gli altri) parte per e-mail con lo snapshot corrente di quella telecamera allegato come JPEG; una telecamera che non risponde entro due secondi lascia l'e-mail com'era. Gli elenchi del simulatore e le chiamate del driver sono tenuti da un test al documento OpenAPI di Ubiquiti per Protect 7.4.119; il driver è stato scritto prima per la 7.4.102 e i suoi percorsi sono gli stessi in entrambe. Non ancora eseguito contro una console. Vedi [UniFi Network](/it/iot/unifi/#unifi-protect).
 
 ### UniFi Access
 

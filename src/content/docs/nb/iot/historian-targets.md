@@ -21,7 +21,7 @@ Databaser HotLoop skriver til:
 | Amazon S3 og S3-kompatible lagre | Garage 2.4.1 (signert i en egen region); Amazon S3 selv er neste | [nedenfor](#amazon-s3-og-s3-kompatible-lagre) |
 | Azure Event Hubs og Microsoft Fabric Eventstream | Apache Kafka 4.4.0 med tjenestenes innlogging; selve Azure-tjenestene er neste | [nedenfor](#azure-event-hubs-og-microsoft-fabric) |
 
-## Legge til et mål
+## Legg til et mål
 
 **Innstillinger, Historian-mål, Legg til et mål**, eller `POST /api/historian/targets` (se [HTTP-API-et](/nb/iot/api/#historian-mål)). Det er bare for administratorer, fordi et mål er et sted anleggsdata havner, og å bestemme hvor er en administrators sak. Alle som kan lese innstillingene, ser målene og hvordan det går med hvert enkelt.
 
@@ -29,7 +29,7 @@ Et mål er en type, en adresse (`host` eller `host:port`), en database, en tabel
 
 HotLoop lager tabellen hvis den ikke finnes. Hvis den finnes, men ikke er en HotLoop har laget (den har ikke de seks kolonnene nedenfor), er målet nede og sier hvilke kolonner som mangler, i stedet for at hver måling avvises én etter én.
 
-## Hva som havner i tabellen
+## Sjekk hva som havner i tabellen til målet
 
 De samme seks kolonnene som HotLoops egen historikk har, slik at et søk skrevet for den ene leser den andre:
 
@@ -44,7 +44,7 @@ De samme seks kolonnene som HotLoops egen historikk har, slik at et søk skrevet
 
 Primærnøkkelen er `(device_id, tag_name, ts)`, enhet og tag først fordi en trend ber om én tag over tid. Den nøkkelen er også grunnen til at det er ufarlig å sende en måling to ganger: det blir én rad. Innhentingen nedenfor bygger på det.
 
-## Når et mål er nede
+## Hva som skjer med målingene når et mål er nede
 
 Dette er delen som teller, så her er nøyaktig hva som skjer.
 
@@ -78,7 +78,7 @@ Innstillingskortet viser det samme live: tilstanden (`writing`, `catching up`, `
 
 Innhentingen holder seg et minutt bak den nyeste målingen som er skyldt, og venter på at den innebygde historianen henger med, fordi en måling som fortsatt står i den køen, ikke er i databasen ennå. Å lese forbi den ville hoppet over den for godt.
 
-## Slå av, endre, fjerne
+## Slå av et mål, endre det eller fjern det
 
 Slått av får et mål ingenting og skylder ingenting for tiden det er av. Det det allerede var skyldt, forblir skyldt. En endring (nytt passord, ny adresse) starter det på nytt med de nye innstillingene, og det det var skyldt, forblir skyldt. Å fjerne et mål glemmer det det var skyldt. Det det allerede har, blir værende i databasen dets.
 
@@ -320,6 +320,6 @@ En feil nøkkel er målet nede. Det er også en feil hemmelighet, en feil region
 
 HotLoop snakker Kafka-API-et gjennom [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), med Kerberos-pakken på [gokrb5](https://github.com/jcmturner/gokrb5) (permissivt lisensiert) og golang.org/x/oauth2 (BSD-3-Clause) for OAuth-tokenet, alt kreditert i `NOTICE`. Det la omtrent 5 MiB til binærfilen.
 
-## Hvordan det testes
+## Hva det er kjørt mot
 
 Hver type mål er kjørt mot den virkelige databasen eller brokeren, gjennom et avbrudd som faktisk ble kuttet og gjenopprettet: målet ender med å inneholde nøyaktig det HotLoop inneholder, en omstart mens det er nede tar igjen ved neste oppstart, og et mål som henger, holder ikke igjen verken pollingen eller den innebygde historianen.
