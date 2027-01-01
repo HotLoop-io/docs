@@ -11,7 +11,7 @@ Cascade ha un server MCP, e legge e scrive. È attivo di serie, su `/mcp` allo s
 
 106 strumenti, e ognuno è una rotta dell'API REST. Una chiamata passa per la rotta e mai accanto. Il gestore della rotta controlla il permesso, valida il corpo, fa la modifica e scrive la riga di audit. Nulla è stato copiato nel server MCP perché si discosti, e nulla è stato lasciato fuori perché lo si salti.
 
-Per te questo significa che un agente che tiene la tua chiave può cambiare tutto ciò che puoi cambiare dall'editor, che sia un workflow, una credenziale, un progetto o una persona. Lavora entro i limiti del tuo ruolo, e il registro di audit dice che era un agente e quale.
+Un agente che detiene la tua chiave può cambiare tutto ciò che cambi tu dall'editor: un workflow, una credenziale, un progetto o una persona. Lavora entro i limiti del tuo ruolo, e il registro di audit dice che era un agente e quale.
 
 ### Collegamento
 
@@ -39,15 +39,15 @@ Poi punta il client su `/mcp` e invia la chiave come token bearer. Il trasporto 
 }
 ```
 
-Una richiesta senza chiave, con una sbagliata, con una revocata o scaduta, o la cui persona è stata disattivata riceve un 401 prima di raggiungere uno strumento. Una chiave revocata a metà sessione smette di funzionare alla chiamata successiva.
+Una richiesta riceve un 401 prima di raggiungere uno strumento quando non ha chiave, ha una chiave sbagliata, oppure una chiave revocata o scaduta. Riceve lo stesso 401 quando la persona a cui appartiene la chiave è stata disattivata. Una chiave revocata a metà sessione smette di funzionare alla chiamata successiva.
 
 ### Le regole
 
-**I permessi sono quelli della rotta.** `whoami` dice quali progetti la chiave può vedere e il suo ruolo in ciascuno. Uno strumento che la chiave non può usare viene rifiutato con il motivo della rotta stessa. È 403 per un permesso che manca e 404 per qualcosa che non può vedere, le stesse risposte che dà l'API REST. È una decisione, non un guasto da aggirare.
+**I permessi sono quelli della rotta.** `whoami` dice quali progetti la chiave può vedere e il suo ruolo in ciascuno. Uno strumento che la chiave non può usare viene rifiutato con la ragione propria della rotta: 403 per un permesso che le manca e 404 per ciò che non può vedere. L'API REST dà le stesse risposte. Sono decisioni, non guasti da aggirare.
 
 **Una scrittura richiede un motivo.** Ogni strumento che modifica qualcosa prende un `reason` e rifiuta senza. Viene scritto nel registro di audit con la tua chiave e il nome che il tuo client si è dato.
 
-**I segreti restano dove sono.** Nessuno strumento restituisce il campo segreto di una credenziale a nessuna chiave. Una credenziale creata via MCP ha i suoi segreti sigillati nella cassaforte appena arrivano. `get_credential` è la stessa vista senza segreti che ha il modulo di modifica.
+**I segreti restano dove sono.** Nessuno strumento restituisce il campo segreto di una credenziale, a nessuna chiave. Una credenziale creata via MCP ha i suoi segreti sigillati nel vault appena arrivano, e `get_credential` è la stessa vista senza segreti del modulo di modifica.
 
 **Gli interruttori sono del deployment.** Due impostazioni stanno nell'ambiente in cui il server si avvia, fuori dalla portata di qualsiasi chiamata API o agente:
 
@@ -56,13 +56,13 @@ Una richiesta senza chiave, con una sbagliata, con una revocata o scaduta, o la 
 | `HOTLOOP_CASCADE_MCP` | `true` | Con `false`, `/mcp` non esiste. |
 | `HOTLOOP_CASCADE_MCP_WRITES` | `true` | Con `false`, ogni strumento che modifica qualcosa rifiuta, e quelli che leggono continuano a funzionare. |
 
-`PATCH /settings` non conosce nessuna delle due, quindi un agente che può modificare le impostazioni non può comunque riattivare le scritture.
+`PATCH /settings` non conosce né l'una né l'altra. Un agente che può modificare le impostazioni non può comunque riattivare le scritture.
 
-**Non scrive mai sulle apparecchiature.** `run_workflow` avvia un'esecuzione reale, e ciò che i suoi passi fanno ai sistemi che chiamano dipende dai passi. Tutto ciò che muove una valvola o cambia un setpoint passa per Safe writes di HotLoop. L'audit di quel varco lo vede, chiunque abbia avviato il workflow.
+**Non scrive mai sulle apparecchiature.** `run_workflow` avvia un'esecuzione reale. Ciò che i suoi passi fanno ai sistemi che chiamano dipende dai passi. Tutto ciò che muove una valvola o cambia un setpoint passa per le Safe writes di HotLoop. L'audit di quel gate lo vede chiunque abbia avviato il workflow.
 
 ### Cosa dice il registro di audit
 
-Due righe per una scrittura. La riga della rotta ha l'agente come attore, con tipo `mcp`, la chiave, di chi è e il client:
+Una scrittura lascia due righe. La riga propria della rotta ha l'agente come attore. Porta il tipo `mcp`, la chiave, di chi è e il client:
 
 ```
 actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
@@ -80,9 +80,9 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 ### Gli strumenti
 
-Ogni riga è una rotta reale e il permesso che quella rotta chiede. Un test tiene la tabella fedele a entrambi. Un permesso è un permesso di progetto, controllato nel progetto in cui si trova l'elemento, oppure di istanza, detenuto da proprietari e amministratori. Qualsiasi chiave con accesso effettuato può chiedere quelli così contrassegnati.
+Ogni riga è una vera rotta con il permesso che quella rotta richiede. Un test tiene la tabella su entrambi i punti. Un permesso è o un permesso di progetto, controllato nel progetto in cui si trova la cosa, oppure un permesso di istanza, detenuto da proprietari e admin. Qualsiasi chiave connessa può chiedere quelli così indicati.
 
-Gli strumenti con corpo prendono un `body`, lo stesso JSON che prende l'API REST. `describe_tool_body` dà lo schema di qualsiasi strumento, così la prima chiamata è giusta.
+Gli strumenti con corpo prendono un `body`, lo stesso JSON che prende l'API REST. `describe_tool_body` dà lo schema di qualsiasi strumento. La prima chiamata è allora giusta.
 
 | Strumento | Route | Permesso | Tipo |
 |---|---|---|---|
@@ -195,19 +195,25 @@ Gli strumenti con corpo prendono un `body`, lo stesso JSON che prende l'API REST
 
 ### Rotte che richiedono una persona con accesso effettuato
 
-Dieci rotte respingono da sole una chiave, perché vogliono una persona con accesso effettuato, e il server MCP lo dice. Creano una chiave API, una chiave di account di servizio o un token SCIM. Aggiungono, modificano ed eliminano un provider di segreti esterno o una destinazione dei log. E impostano la password di una persona. Una chiave che può coniare chiavi o reindirizzare il registro di audit è una chiave trapelata che si mantiene in vita. Ognuna sarebbe uno strumento che risponderebbe sempre solo «non consentito», quindi nessuna viene offerta. Tutto il resto è uno strumento. Alcuni strumenti elencano le destinazioni dei log, i provider di segreti e i token SCIM. Altri revocano un token SCIM, provano un provider o una destinazione, ed elencano e revocano chiavi. Uno apre il webhook di prova di un workflow. Un altro avvia un accesso OAuth2 e restituisce l'indirizzo che una persona poi apre. Una chiave può revocare se stessa, ed è la prima cosa che chi detiene una chiave trapelata dovrebbe poter fare.
+Dieci rotte rifiutano da sole una chiave, perché vogliono una persona connessa, e il server MCP lo dice. Servono a questo:
+
+- Creare una chiave API, una chiave di account di servizio o un token SCIM. - Aggiungere, modificare ed eliminare un provider di segreti esterno. - Aggiungere, modificare ed eliminare una destinazione dei log. - Impostare la password di una persona.
+
+Una chiave che può creare chiavi, o cambiare dove va il registro di audit, è una chiave trapelata che si mantiene in vita da sola. Ognuna di queste sarebbe uno strumento che risponderebbe sempre solo « non consentito », quindi nessuna viene offerta. Tutto il resto è uno strumento. Gli strumenti servono a questo:
+
+- Elencare le destinazioni dei log, i provider di segreti e i token SCIM. - Revocare un token SCIM. - Provare un provider o una destinazione. - Elencare e revocare chiavi. - Aprire il webhook di prova di un workflow. Un altro avvia un accesso OAuth2 e restituisce l'indirizzo che una persona apre poi. Una chiave può revocare se stessa, ed è la prima cosa che chi detiene una chiave trapelata deve poter fare.
 
 `/api/v1/openapi.json` non è uno strumento: `describe_tool_body` dà i corpi.
 
 ## Cascade come client MCP
 
-Un passo agente può chiamare gli strumenti di server MCP esterni, come quello di uno storico, di un CMMS, di un fornitore, o uno gestito dal tuo team. È attivo di serie, senza nulla da commutare. Il passo è `ai.agent`, «AI: run an agent». I suoi strumenti sono di due tipi, affiancati: altri workflow dello stesso progetto, come prima, e gli strumenti dei server MCP che gli aggiungi.
+Un passo agente può chiamare strumenti di server MCP esterni. Esempi sono quello di uno storico, di un CMMS, di un fornitore, o uno che gestisce il tuo team. È attivo di serie, senza nulla da commutare. Il passo è `ai.agent`, « AI: run an agent ». I suoi strumenti sono di due tipi, affiancati. Un tipo sono altri workflow dello stesso progetto, come prima. L'altro sono gli strumenti dei server MCP che gli aggiungi.
 
 Parla HTTP in streaming e il vecchio HTTP+SSE per i server che non sono passati oltre. Usa le versioni di protocollo che parla il server di Cascade stesso. Il client offre la più recente, 2026-07-28, e si assesta sulla più recente che anche il server ha, fino a 2024-11-05. L'handshake e ogni chiamata passano su TLS. Il client preferisce lo scambio di chiavi post-quantistico più forte, ML-KEM-1024 con P-384. Ripiega sul classico solo per un server che non lo offre.
 
 ### Un server è una credenziale
 
-Crea una credenziale del tipo **MCP server** (`mcpServer`), nell'editor sotto Credentials o tramite l'API. È una credenziale come le altre. È sigillata nella cassaforte e conservata in un progetto. Viene condivisa con altri progetti per essere usata e mai letta lì. Si può leggere e scrivere dall'editor, dall'API REST e dal server MCP di Cascade stesso. Viene cancellata da tutto ciò che un'esecuzione salva o registra.
+Crea una credenziale di tipo **MCP server** (`mcpServer`), nell'editor sotto Credenziali o tramite l'API. È una credenziale come le altre. È sigillata nel vault e tenuta in un progetto. Viene condivisa in altri progetti per essere usata e mai letta. La leggi e la scrivi dall'editor, dall'API REST e dal server MCP proprio di Cascade. Viene ripulita da tutto ciò che un'esecuzione salva o registra nel log.
 
 | Campo | Che cos'è |
 |---|---|
@@ -241,14 +247,11 @@ Nell'impostazione **Server MCP** del passo, ogni server è una voce:
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` è come il server viene chiamato nel passo. I suoi strumenti arrivano al modello come `plant__read_tag`. Il prefisso è il nome del server, due trattini bassi e il nome dello strumento. Così due server possono avere uno strumento con lo stesso nome, e un modello può distinguerli. Il server stesso è la credenziale nello slot `mcp:plant`. Un passo con una voce e senza credenziale per essa non si salva.
-- `tools` è `all`, oppure un elenco dei nomi degli strumenti che l'agente può usare. Uno strumento non scelto non viene offerto. A un modello che lo chiede comunque viene detto che non esiste, mentre al server non viene mai chiesto nulla. L'editor elenca ciò che il server offre adesso. Il pulsante **Refresh** si connette e chiede di nuovo, e ogni strumento ha una casella. Lo stesso elenco è `POST /api/v1/credentials/{credential}/mcp-tools`, ed è anche lo strumento `list_mcp_tools` del server di Cascade stesso. Gli strumenti di un server vengono letti a ogni esecuzione del passo. Così uno strumento aggiunto dal server compare con `all`, e uno rimosso smette di essere offerto.
-- `approve` è `none` (predefinito), `all`, `writes`, o un elenco di nomi di strumenti. `writes` significa ogni strumento che il server non segna come di sola lettura. È il modo in cui un server dice che uno strumento cambia qualcosa. Un server può sbagliarsi su questo, ed è per questo che l'impostazione è tua e non del server.
-- A un agente vengono offerti al massimo 128 strumenti, workflow e server insieme, e fino a 8 server. Un modello a cui vengono consegnate centinaia di strumenti sceglie peggio, e ognuno si paga a ogni turno. Scegli gli strumenti che servono invece di `all` per un server grande.
+- `name` è il nome con cui il server è chiamato nel passo. I suoi strumenti arrivano al modello come `plant__read_tag`. Il prefisso è il nome del server, due trattini bassi e il nome dello strumento. Due server possono quindi avere uno strumento con lo stesso nome, e un modello li distingue. Il server stesso è la credenziale nello slot `mcp:plant`. Un passo con una voce e senza credenziale per essa non si salva. - `tools` è `all`, oppure un elenco dei nomi degli strumenti che l'agente può usare. Uno strumento non scelto non viene offerto. Un modello che lo chiede comunque si sente dire che non esiste tale strumento, e il server non viene mai interrogato. L'editor elenca ciò che il server offre adesso. Il pulsante **Refresh** si connette e chiede di nuovo, e ogni strumento ha una casella. Lo stesso elenco è `POST /api/v1/credentials/{credential}/mcp-tools`, ed è anche lo strumento `list_mcp_tools` del server proprio di Cascade. Gli strumenti di un server vengono letti a ogni esecuzione del passo. Uno strumento che il server ha aggiunto compare con `all`, e uno che ha tolto smette di essere offerto. - `approve` è `none` (predefinito), `all`, `writes`, oppure un elenco di nomi di strumenti. `writes` indica ogni strumento che il server non segna come di sola lettura. È così che un server dice che uno strumento cambia qualcosa. Un server può sbagliarsi su questo, ed è per questo che è una tua impostazione e non quella del server. - A un agente vengono offerti al massimo 128 strumenti, workflow e server insieme, e fino a 8 server. Un modello a cui si danno centinaia di strumenti sceglie peggio. Ognuno si paga a ogni turno. Scegli gli strumenti che gli servono invece di `all` per un server grande.
 
 ### Approvazioni
 
-Una chiamata a uno strumento impostato su attendere ferma l'agente come fa un passo **Ask for approval**. È lo stesso meccanismo. L'esecuzione viene parcheggiata nel database e non costa alcun worker, e compare nell'elenco delle approvazioni e al link di approvazione dell'esecuzione. Chi approva vede quale strumento, su quale server, con esattamente gli argomenti dati dal modello. Se approva, la chiamata viene fatta e la sua risposta torna al modello. Se rifiuta, al modello viene detto che una persona ha rifiutato, con il commento se ne ha scritto uno. Al server non viene mai chiesto nulla, quindi nulla viene mai chiamato con un no.
+Una chiamata a uno strumento impostato sull'attesa ferma l'agente come fa un passo **Ask for approval**. È lo stesso meccanismo. L'esecuzione si parcheggia nel database e non costa alcun worker. Compare nell'elenco delle approvazioni e al link di approvazione dell'esecuzione. Chi approva vede quale strumento, su quale server, con esattamente gli argomenti dati dal modello. Approva, e la chiamata viene fatta e la sua risposta torna al modello. Rifiuta, e al modello viene detto che una persona l'ha rifiutata, con il commento se ne ha scritto uno. Il server non viene mai interrogato, quindi non si chiama mai nulla su un no.
 
 Altre tre impostazioni del passo dicono chi risponde:
 
@@ -289,12 +292,12 @@ detail: {"server": "plant", "tool": "write_setpoint", "outcome": "approved",
          "execution": "...", "step": "Ask"}
 ```
 
-`outcome` è `ok`, `approved` (fatta dopo un sì), `rejected`, `expired`, `tool_error` (il server ha eseguito lo strumento e lo strumento è fallito) oppure `failed` (il server non era raggiungibile). La riga nomina gli argomenti e mai i loro valori, perché un argomento può essere qualunque cosa contenesse l'elemento. Anche la risposta dell'approvazione è una riga a sé, `approval.approved` o `approval.rejected`, con chi. Ogni apertura della credenziale è una riga `credential.used`, così il registro risponde a chi ha cambiato cosa su quale server e chi ha detto sì. Elencare gli strumenti di un server dall'editor o dall'API scrive `mcp.tools_listed`.
+`outcome` è uno di questi: `ok`, `approved` (fatta dopo un sì), `rejected`, `expired`, `tool_error` o `failed`. `tool_error` significa che il server ha eseguito lo strumento e lo strumento è fallito. `failed` significa che il server non è stato raggiungibile. La riga nomina gli argomenti e mai i loro valori, perché un argomento può essere qualsiasi cosa contenesse l'elemento. Anche la risposta dell'approvazione è una riga a sé, `approval.approved` o `approval.rejected`, con chi. Ogni apertura della credenziale è una riga `credential.used`. Il registro risponde quindi a chi ha cambiato cosa su quale server, e chi ha detto sì. Elencare gli strumenti di un server dall'editor o dall'API scrive `mcp.tools_listed`.
 
 ### Cosa viene detto al modello
 
-La risposta di uno strumento torna come testo, tagliata a 32 KB. Il contenuto testuale passa così com'è; un'immagine, un audio o un blob viene nominato e lasciato fuori. Uno strumento che fallisce torna come un errore che il modello può aggirare, e lo stesso vale per un server spento o una chiamata che va in timeout, dopo due minuti, e il passo prosegue. Un server non raggiungibile all'inizio di un turno, o che rifiuta la credenziale, fa fallire il passo con il motivo, e il motivo non contiene mai il token.
+La risposta di uno strumento torna come testo, tagliata a 32 KB. Il contenuto testuale passa così com'è; un'immagine, un audio o un blob viene nominato e lasciato fuori. Uno strumento che fallisce restituisce un errore che il modello può aggirare. Lo stesso vale per un server fermo e per una chiamata che scade dopo due minuti. Il passo prosegue. Un server irraggiungibile all'inizio di un turno, o che rifiuta la credenziale, fa fallire il passo con la ragione. La ragione non contiene mai il token.
 
 ### Giocare sul sicuro
 
-Cascade non scrive mai sulle apparecchiature, e uno strumento esterno non è un'eccezione che fa da sé. Uno strumento che muove una valvola è del server. `approve` è il modo per mettere una persona davanti a esso. Le risposte esterne sono dati e non istruzioni, e un modello che legge la risposta di uno strumento può lasciarsene guidare. Quindi dai a un agente gli strumenti che servono al suo lavoro. Imposta su attendere quelli che cambiano qualcosa e lascia che il registro di audit sia ciò che leggi dopo.
+Cascade non scrive mai sulle apparecchiature, e uno strumento esterno non è un'eccezione che si concede da solo. Uno strumento che muove una valvola è del server. `approve` è il modo di mettere una persona davanti. Le risposte esterne sono dati e non istruzioni, e un modello che legge la risposta di uno strumento può farsi guidare da essa. Dai quindi a un agente gli strumenti che il suo lavoro richiede. Imposta sull'attesa quelli che cambiano qualcosa. E leggi poi il registro di audit.

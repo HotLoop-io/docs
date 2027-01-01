@@ -11,7 +11,7 @@ Cascade có một máy chủ MCP, và nó đọc lẫn ghi. Nó được phát h
 
 106 công cụ, và mỗi công cụ là một route của REST API. Một lệnh gọi đi qua route và không bao giờ đi bên cạnh. Bộ xử lý riêng của route kiểm tra quyền, xác thực nội dung, thực hiện thay đổi và ghi dòng kiểm toán. Không có gì được sao chép vào máy chủ MCP để rồi lệch đi, và không có gì bị bỏ ra ngoài để có thể bỏ qua.
 
-Với bạn, điều này có nghĩa là một tác tử giữ khóa của bạn có thể thay đổi mọi thứ bạn thay đổi được từ trình chỉnh sửa, dù là quy trình, thông tin xác thực, dự án hay một người. Nó làm việc trong giới hạn vai trò của bạn, và nhật ký kiểm toán ghi rằng đó là một tác tử và là tác tử nào.
+Một tác tử giữ khóa của bạn có thể đổi bất cứ thứ gì bạn đổi được từ editor: một quy trình, một thông tin xác thực, một dự án hay một người. Nó làm việc trong giới hạn vai trò của bạn, và nhật ký kiểm toán ghi rằng đó là một tác tử và là tác tử nào.
 
 ### Kết nối
 
@@ -39,15 +39,15 @@ Sau đó trỏ ứng dụng khách tới `/mcp` và gửi khóa dưới dạng b
 }
 ```
 
-Một yêu cầu không có khóa, sai khóa, khóa đã thu hồi hoặc hết hạn, hoặc khóa của người đã bị tắt sẽ nhận 401 trước khi đến một công cụ. Một khóa bị thu hồi giữa phiên sẽ ngừng hoạt động ở lệnh gọi tiếp theo.
+Một yêu cầu nhận 401 trước khi tới công cụ khi nó không có khóa, sai khóa, hoặc khóa đã bị thu hồi hay hết hạn. Nó nhận cùng 401 đó khi người sở hữu khóa đã bị tắt. Khóa bị thu hồi giữa phiên sẽ ngừng hoạt động ở lần gọi kế tiếp.
 
 ### Các quy tắc
 
-**Quyền là của route.** `whoami` cho biết khóa thấy được những dự án nào và vai trò của nó trong từng dự án. Một công cụ mà khóa không dùng được sẽ bị từ chối với lý do riêng của route. Đó là 403 cho quyền còn thiếu và 404 cho thứ nó không thấy, cùng những câu trả lời REST API đưa ra. Đó là một quyết định, không phải lỗi để vòng qua.
+**Quyền là của route.** `whoami` cho biết khóa thấy được những dự án nào và vai trò của nó trong từng dự án. Một công cụ mà khóa không dùng được bị từ chối kèm lý do riêng của route. Đó là 403 cho quyền còn thiếu và 404 cho thứ nó không thấy. REST API cho cùng câu trả lời. Cả hai đều là quyết định, không phải lỗi để đi vòng.
 
 **Một lần ghi cần có lý do.** Mọi công cụ làm thay đổi gì đó đều nhận một `reason` và từ chối nếu thiếu. Lý do được ghi vào nhật ký kiểm toán cùng khóa của bạn và cái tên mà ứng dụng khách tự đặt.
 
-**Bí mật ở yên chỗ của chúng.** Không công cụ nào trả trường bí mật của thông tin xác thực cho bất kỳ khóa nào. Thông tin xác thực được tạo qua MCP có bí mật được niêm phong trong kho ngay khi chúng đến. `get_credential` là cùng chế độ xem không có bí mật mà biểu mẫu chỉnh sửa có.
+**Bí mật ở yên chỗ.** Không công cụ nào trả trường bí mật của một thông tin xác thực cho bất kỳ khóa nào. Thông tin xác thực tạo qua MCP có bí mật được niêm phong trong vault ngay khi chúng đến, và `get_credential` là cùng chế độ xem không có bí mật mà biểu mẫu chỉnh sửa có.
 
 **Các công tắc thuộc về việc triển khai.** Hai cài đặt nằm trong môi trường mà máy chủ khởi động, ngoài tầm với của mọi lệnh gọi API hay tác tử:
 
@@ -56,13 +56,13 @@ Một yêu cầu không có khóa, sai khóa, khóa đã thu hồi hoặc hết 
 | `HOTLOOP_CASCADE_MCP` | `true` | Với `false`, `/mcp` không còn. |
 | `HOTLOOP_CASCADE_MCP_WRITES` | `true` | Với `false`, mọi công cụ làm thay đổi gì đó đều từ chối, còn các công cụ đọc vẫn chạy. |
 
-`PATCH /settings` không biết cái nào trong hai cái đó, nên một tác tử chỉnh sửa được cài đặt vẫn không thể bật lại việc ghi.
+`PATCH /settings` không biết đến cả hai. Một tác tử sửa được cài đặt vẫn không thể bật lại việc ghi.
 
-**Nó không bao giờ ghi vào thiết bị.** `run_workflow` bắt đầu một lần chạy thật, và những gì các bước của nó làm với hệ thống chúng gọi là tùy ở các bước. Bất cứ thứ gì di chuyển van hay đổi điểm đặt đều đi qua Safe writes của HotLoop. Bản kiểm toán của cổng đó thấy nó, dù ai đã bắt đầu quy trình.
+**Nó không bao giờ ghi vào thiết bị.** `run_workflow` bắt đầu một lần chạy thật. Các bước của nó làm gì với hệ thống chúng gọi là tùy các bước. Bất cứ thứ gì làm dịch chuyển một van hay đổi một setpoint đều đi qua Safe writes của HotLoop. Nhật ký của cổng đó thấy nó dù ai khởi động quy trình.
 
 ### Nhật ký kiểm toán cho biết gì
 
-Hai dòng cho một lần ghi. Dòng riêng của route có tác tử làm người thực hiện, với loại `mcp`, khóa, khóa của ai, và máy khách:
+Một lần ghi để lại hai dòng. Dòng của chính route có tác tử là người thực hiện. Nó mang kiểu `mcp`, khóa, khóa của ai và client:
 
 ```
 actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
@@ -80,9 +80,9 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 ### Các công cụ
 
-Mỗi dòng là một route thật và quyền mà route đó yêu cầu. Một bài kiểm thử giữ bảng đúng với cả hai. Một quyền là quyền dự án, được kiểm tra trong dự án chứa đối tượng, hoặc quyền instance, do chủ sở hữu và quản trị viên giữ. Bất kỳ khóa đã đăng nhập nào cũng có thể yêu cầu những quyền được đánh dấu như vậy.
+Mỗi dòng là một route thật và quyền mà route đó yêu cầu. Một bài kiểm thử giữ bảng đúng với cả hai. Một quyền hoặc là quyền dự án, kiểm tra trong dự án chứa thứ đó, hoặc là quyền cấp bản cài, do chủ sở hữu và quản trị viên nắm. Mọi khóa đã đăng nhập đều hỏi được những cái được đánh dấu như vậy.
 
-Các công cụ có nội dung nhận một `body`, cùng JSON mà REST API nhận. `describe_tool_body` cho lược đồ của bất kỳ công cụ nào, để lời gọi đầu tiên đã đúng.
+Công cụ có phần thân nhận một `body`, cùng JSON mà REST API nhận. `describe_tool_body` đưa ra schema của bất kỳ công cụ nào. Nhờ đó lần gọi đầu tiên đã đúng.
 
 | Công cụ | Tuyến | Quyền | Loại |
 |---|---|---|---|
@@ -195,19 +195,25 @@ Các công cụ có nội dung nhận một `body`, cùng JSON mà REST API nh�
 
 ### Các tuyến cần người đã đăng nhập
 
-Mười route tự từ chối một khóa, vì chúng cần một người đã đăng nhập, và máy chủ MCP nói vậy. Chúng tạo khóa API, khóa tài khoản dịch vụ hoặc token SCIM. Chúng thêm, sửa và xóa nhà cung cấp bí mật bên ngoài hoặc đích log. Và chúng đặt mật khẩu của chính một người. Một khóa có thể đúc khóa hoặc chuyển hướng nhật ký kiểm toán là một khóa bị lộ tự giữ mình sống. Mỗi cái sẽ là một công cụ chỉ luôn trả lời "không được phép", nên không cái nào được cung cấp. Mọi thứ bên cạnh chúng đều là công cụ. Các công cụ liệt kê đích log, nhà cung cấp bí mật và token SCIM. Các công cụ khác thu hồi một token SCIM, kiểm thử một nhà cung cấp hay một đích, liệt kê và thu hồi khóa. Một công cụ mở webhook kiểm thử của một quy trình. Một công cụ khác bắt đầu đăng nhập OAuth2 và trả về địa chỉ mà một người sau đó mở. Một khóa có thể tự thu hồi, đó là điều đầu tiên mà người giữ khóa bị lộ nên làm được.
+Mười route tự từ chối khóa, vì chúng cần một người đã đăng nhập, và máy chủ MCP nói rõ điều đó. Chúng làm những việc này:
+
+- Tạo khóa API, khóa tài khoản dịch vụ hoặc token SCIM. - Thêm, đổi và xóa nhà cung cấp bí mật bên ngoài. - Thêm, đổi và xóa đích log. - Đặt mật khẩu riêng của một người.
+
+Một khóa có thể tạo khóa, hoặc đổi nơi nhật ký kiểm toán được gửi tới, là một khóa bị lộ tự giữ mình sống. Mỗi thứ đó sẽ là một công cụ chỉ luôn trả lời "không được phép", nên không cái nào được cung cấp. Mọi thứ bên cạnh chúng đều là công cụ. Công cụ làm những việc này:
+
+- Liệt kê đích log, nhà cung cấp bí mật và token SCIM. - Thu hồi một token SCIM. - Thử một nhà cung cấp hay một đích. - Liệt kê và thu hồi khóa. - Mở test webhook của một quy trình. Một công cụ khác bắt đầu đăng nhập OAuth2 và trả về địa chỉ để một người mở tiếp. Một khóa có thể tự thu hồi, đó là điều người giữ một khóa bị lộ nên làm được trước tiên.
 
 `/api/v1/openapi.json` không phải công cụ: `describe_tool_body` cho các nội dung.
 
 ## Cascade làm máy khách MCP
 
-Một bước tác tử có thể gọi công cụ trên các máy chủ MCP bên ngoài, như của một historian, một CMMS, một nhà cung cấp, hay một máy chủ do chính đội của bạn vận hành. Nó được phát hành ở trạng thái bật, không có gì để chuyển. Bước đó là `ai.agent`, "AI: run an agent". Công cụ của nó có hai loại đặt cạnh nhau: các quy trình khác trong cùng dự án, như trước, và công cụ của các máy chủ MCP bạn thêm vào.
+Một bước tác tử có thể gọi công cụ trên các máy chủ MCP bên ngoài. Ví dụ là của một historian, một CMMS, một nhà cung cấp, hoặc máy chủ do chính đội bạn chạy. Nó có sẵn và bật, không có gì để gạt. Bước đó là `ai.agent`, "AI: run an agent". Công cụ của nó gồm hai loại đứng cạnh nhau. Một loại là các quy trình khác trong cùng dự án, như trước. Loại kia là công cụ của các máy chủ MCP bạn thêm vào.
 
 Nó nói HTTP có thể truyền luồng, và HTTP+SSE cũ hơn cho các máy chủ chưa chuyển sang. Nó dùng các phiên bản giao thức mà chính máy chủ của Cascade nói. Máy khách đề xuất bản mới nhất, 2026-07-28, và chốt ở bản mới nhất mà máy chủ cũng có, xuống đến 2024-11-05. Bắt tay và mọi lệnh gọi đều chạy qua TLS. Máy khách ưu tiên phép trao đổi khóa hậu lượng tử mạnh nhất, ML-KEM-1024 với P-384. Nó chỉ lùi về cổ điển với máy chủ không cung cấp nó.
 
 ### Máy chủ là một thông tin xác thực
 
-Tạo một thông tin xác thực loại **MCP server** (`mcpServer`), trong trình chỉnh sửa dưới Credentials hoặc qua API. Nó là một thông tin xác thực như mọi cái khác. Nó được niêm phong trong kho và giữ trong một dự án. Nó được chia sẻ sang các dự án khác để được dùng mà không bao giờ bị đọc ở đó. Nó đọc và ghi được từ trình chỉnh sửa, REST API và chính máy chủ MCP của Cascade. Nó bị xóa khỏi mọi thứ một lần chạy lưu hoặc ghi log.
+Tạo một thông tin xác thực kiểu **MCP server** (`mcpServer`), trong editor ở Credentials hoặc qua API. Nó là thông tin xác thực như mọi cái khác. Nó được niêm phong trong vault và giữ trong một dự án. Nó được chia sẻ sang các dự án khác để dùng và không bao giờ đọc được ở đó. Bạn đọc và ghi nó từ editor, REST API và chính máy chủ MCP của Cascade. Nó bị xóa khỏi mọi thứ mà một lần chạy lưu hoặc ghi log.
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -241,14 +247,11 @@ Trong cài đặt **Máy chủ MCP** của bước, mỗi máy chủ là một m
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` là tên gọi máy chủ trong bước. Các công cụ của nó đến mô hình dưới dạng `plant__read_tag`. Tiền tố là tên máy chủ, hai dấu gạch dưới và tên công cụ. Nên hai máy chủ có thể có công cụ trùng tên và mô hình vẫn phân biệt được. Bản thân máy chủ là thông tin xác thực trong ô `mcp:plant`. Một bước có mục mà không có thông tin xác thực cho nó sẽ không lưu được.
-- `tools` là `all`, hoặc danh sách tên các công cụ mà tác tử được dùng. Công cụ không được chọn sẽ không được cung cấp. Một mô hình vẫn yêu cầu nó sẽ được báo là không có công cụ như vậy, trong khi máy chủ không bao giờ được hỏi. Trình chỉnh sửa liệt kê những gì máy chủ hiện cung cấp. Nút **Refresh** kết nối và hỏi lại, và mỗi công cụ có một ô đánh dấu. Cùng danh sách đó là `POST /api/v1/credentials/{credential}/mcp-tools`, và cũng là công cụ `list_mcp_tools` của chính máy chủ Cascade. Công cụ của một máy chủ được đọc mỗi lần bước chạy. Nên công cụ máy chủ thêm vào sẽ hiện với `all`, và công cụ nó gỡ đi thôi được cung cấp.
-- `approve` là `none` (mặc định), `all`, `writes`, hoặc danh sách tên công cụ. `writes` nghĩa là mọi công cụ mà máy chủ không đánh dấu chỉ đọc. Đó là cách máy chủ nói một công cụ thay đổi thứ gì đó. Máy chủ có thể sai ở điểm này, nên đây là cài đặt của bạn chứ không phải của máy chủ.
-- Một tác tử được cung cấp tối đa 128 công cụ, gồm quy trình và máy chủ cộng lại, và tối đa 8 máy chủ. Một mô hình được đưa hàng trăm công cụ sẽ chọn kém hơn, và mỗi công cụ đều tốn chi phí ở mọi lượt. Với một máy chủ lớn, hãy chọn các công cụ nó cần thay vì `all`.
+- `name` là cách máy chủ được gọi trong bước. Công cụ của nó đến mô hình dưới dạng `plant__read_tag`. Tiền tố là tên máy chủ, hai dấu gạch dưới, rồi tên công cụ. Vì vậy hai máy chủ có thể có công cụ trùng tên, và mô hình vẫn phân biệt được. Bản thân máy chủ là thông tin xác thực ở ô `mcp:plant`. Một bước có mục nhập mà không có thông tin xác thực cho nó thì không lưu được. - `tools` là `all`, hoặc danh sách tên công cụ mà tác tử được dùng. Công cụ không được chọn thì không được đưa ra. Mô hình vẫn đòi nó sẽ được báo là không có công cụ như vậy, và máy chủ không bao giờ bị hỏi. Editor liệt kê những gì máy chủ cung cấp lúc này. Nút **Refresh** kết nối và hỏi lại, và mỗi công cụ có một checkbox. Cùng danh sách đó là `POST /api/v1/credentials/{credential}/mcp-tools`, và cũng là công cụ `list_mcp_tools` của chính máy chủ Cascade. Công cụ của máy chủ được đọc mỗi lần bước chạy. Một công cụ máy chủ vừa thêm sẽ xuất hiện với `all`, và một công cụ nó gỡ đi thì thôi được đưa ra. - `approve` là `none` (mặc định), `all`, `writes`, hoặc danh sách tên công cụ. `writes` nghĩa là mọi công cụ mà máy chủ không đánh dấu chỉ đọc. Đó là cách một máy chủ nói một công cụ thay đổi thứ gì. Máy chủ có thể sai về điều đó, nên đó là cài đặt của bạn chứ không phải của máy chủ. - Một tác tử được đưa tối đa 128 công cụ, gồm cả quy trình và máy chủ, và tối đa 8 máy chủ. Mô hình bị giao hàng trăm công cụ sẽ chọn tệ hơn. Mỗi cái phải trả tiền ở mỗi lượt. Hãy chọn các công cụ nó cần thay vì `all` cho một máy chủ lớn.
 
 ### Phê duyệt
 
-Một lệnh gọi tới công cụ được đặt là chờ sẽ dừng tác tử giống như một bước **Ask for approval**. Đó là cùng một cơ chế. Lần chạy được giữ trong cơ sở dữ liệu và không tốn worker, và nó hiện trong danh sách phê duyệt và tại liên kết phê duyệt của lần thực thi. Người phê duyệt thấy công cụ nào, trên máy chủ nào, với chính xác các đối số mô hình đã đưa. Phê duyệt, và lệnh gọi được thực hiện rồi câu trả lời quay về mô hình. Từ chối, và mô hình được báo rằng một người đã từ chối, kèm bình luận nếu có. Máy chủ không bao giờ được hỏi, nên không có gì được gọi khi câu trả lời là không.
+Một lần gọi công cụ được đặt là chờ sẽ dừng tác tử như một bước **Ask for approval**. Đó là cùng cơ chế. Lần chạy được đỗ trong cơ sở dữ liệu và không tốn worker nào. Nó hiện trong danh sách phê duyệt và ở liên kết phê duyệt của lần thực thi. Người duyệt thấy công cụ nào, trên máy chủ nào, với đúng các đối số mô hình đã đưa. Duyệt, và lời gọi được thực hiện rồi câu trả lời của nó quay về mô hình. Từ chối, và mô hình được báo rằng một người đã từ chối, kèm bình luận nếu họ viết. Máy chủ không bao giờ bị hỏi, nên không có gì được gọi khi câu trả lời là không.
 
 Ba cài đặt nữa của bước cho biết ai trả lời:
 
@@ -289,12 +292,12 @@ detail: {"server": "plant", "tool": "write_setpoint", "outcome": "approved",
          "execution": "...", "step": "Ask"}
 ```
 
-`outcome` là `ok`, `approved` (thực hiện sau một đồng ý), `rejected`, `expired`, `tool_error` (máy chủ đã chạy công cụ và công cụ bị lỗi) hoặc `failed` (không tiếp cận được máy chủ). Dòng nêu tên các đối số và không bao giờ nêu giá trị của chúng, vì một đối số có thể là bất cứ thứ gì mục đó chứa. Câu trả lời của chính phê duyệt cũng là một dòng riêng, `approval.approved` hoặc `approval.rejected`, kèm ai. Mỗi lần mở thông tin xác thực là một dòng `credential.used`, nên nhật ký trả lời ai đã đổi gì trên máy chủ nào, và ai đã đồng ý. Liệt kê công cụ của một máy chủ từ trình chỉnh sửa hoặc API sẽ ghi `mcp.tools_listed`.
+`outcome` là một trong các giá trị: `ok`, `approved` (thực hiện sau khi đồng ý), `rejected`, `expired`, `tool_error` hoặc `failed`. `tool_error` nghĩa là máy chủ đã chạy công cụ và công cụ thất bại. `failed` nghĩa là không liên lạc được với máy chủ. Dòng ghi nêu các đối số và không bao giờ nêu giá trị của chúng, vì một đối số có thể là bất cứ thứ gì mục đó giữ. Câu trả lời của chính phê duyệt cũng là một dòng riêng, `approval.approved` hoặc `approval.rejected`, kèm ai. Mỗi lần mở thông tin xác thực là một dòng `credential.used`. Nhờ vậy nhật ký trả lời ai đã đổi gì trên máy chủ nào, và ai đã đồng ý. Liệt kê công cụ của một máy chủ từ editor hoặc API ghi `mcp.tools_listed`.
 
 ### Điều mô hình được báo
 
-Câu trả lời của một công cụ quay về dưới dạng văn bản, cắt ở 32 KB. Nội dung văn bản đi qua nguyên vẹn; ảnh, âm thanh hoặc blob được nêu tên và bỏ ra ngoài. Một công cụ bị lỗi quay về như một lỗi mà mô hình có thể vòng qua, và máy chủ ngừng hoạt động hay lệnh gọi quá thời gian, sau hai phút, cũng vậy, và bước tiếp tục. Một máy chủ không tiếp cận được vào đầu một lượt, hoặc từ chối thông tin xác thực, làm bước thất bại kèm lý do, và lý do không bao giờ chứa token.
+Câu trả lời của một công cụ quay về dưới dạng văn bản, cắt ở 32 KB. Nội dung văn bản đi qua nguyên vẹn; hình ảnh, âm thanh hoặc blob được nêu tên và bỏ ra. Công cụ thất bại trả về dưới dạng lỗi mà mô hình có thể đi vòng. Máy chủ đang ngừng và lời gọi hết thời gian sau hai phút cũng vậy. Bước vẫn tiếp tục. Máy chủ không liên lạc được ở đầu một lượt, hoặc từ chối thông tin xác thực, làm bước thất bại kèm lý do. Lý do không bao giờ chứa token.
 
 ### Dùng cho an toàn
 
-Cascade không bao giờ ghi vào thiết bị, và một công cụ bên ngoài không phải là ngoại lệ mà nó tự tạo ra. Công cụ di chuyển van là của máy chủ. `approve` là cách bạn đặt một người trước nó. Câu trả lời bên ngoài là dữ liệu chứ không phải chỉ dẫn, và một mô hình đọc câu trả lời của công cụ có thể bị dẫn dắt bởi nó. Vì vậy hãy cho tác tử những công cụ công việc của nó cần. Đặt những công cụ làm thay đổi gì đó ở chế độ chờ, và để nhật ký kiểm toán là thứ bạn đọc sau đó.
+Cascade không bao giờ ghi vào thiết bị, và một công cụ bên ngoài không phải ngoại lệ nó tự tạo ra. Công cụ làm dịch chuyển một van thuộc về máy chủ. `approve` là cách bạn đặt một người trước nó. Câu trả lời bên ngoài là dữ liệu chứ không phải chỉ thị, và mô hình đọc câu trả lời của công cụ có thể bị dẫn dắt bởi nó. Vì vậy hãy giao cho tác tử những công cụ công việc của nó cần. Đặt những công cụ làm thay đổi thứ gì sang chế độ chờ. Để nhật ký kiểm toán là thứ bạn đọc sau đó.
