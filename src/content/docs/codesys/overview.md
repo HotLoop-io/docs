@@ -9,7 +9,7 @@ editUrl: false
 
 Your operators need a screen, and you do not want to download one into the PLC. HotLoop for CODESYS is HotLoop running on the same node as a CODESYS runtime. It reads the PLC's variables through the runtime's own OPC UA server. It puts them on screens that work on a panel PC, a phone or a wall, raises alarms on them and keeps the history. Nothing is installed in CODESYS and nothing writes to the PLC. It is the screen you would otherwise build in CODESYS WebVisu, drawn outside the runtime. The operators get a screen with no download to the PLC, and the PLC gets a second set of eyes that depends on nothing else on the node.
 
-It is one of the eight HotLoop products, with its own release line. The newest chart is {{codesys}}, published on 2026-12-20. Under it sits HotLoop Edge, so everything on the [Edge pages](/edge/overview/) is true here too.
+It is one of the eight HotLoop products, with its own release line. The newest chart is 0.3.15, published on 2026-12-20. Under it sits HotLoop Edge, so everything on the [Edge pages](/edge/overview/) is true here too.
 
 ![The Line 2 Glass screen: four value cards, a gauge, a fifteen minute trend, and an alarm list](/codesys/screen.png)
 ![The same, in dark](/codesys/screen-dark.png)
@@ -20,7 +20,7 @@ These screens come from a real run: HotLoop's default interface reading a CODESY
 
 | Part | What it is | Where it lives |
 |---|---|---|
-| The chart, `hotloop-codesys` | A wrapper around `hotloop-edge` with defaults for a runtime on a node: SQLite, one replica, and every HotLoop Edge feature switched on. Every HotLoop chart fix reaches it. | `{{codesysChartRepo}}` |
+| The chart, `hotloop-codesys` | A wrapper around `hotloop-edge` with defaults for a runtime on a node: SQLite, one replica, and every HotLoop Edge feature switched on. Every HotLoop chart fix reaches it. | `https://hotloop.io/hotloop-codesys/` |
 | The provisioner | One static Go binary that applies a profile to HotLoop and keeps it right. It holds no profile. | `ghcr.io/hotloop-io/hotloop-provision` |
 | A profile | One JSON file: the device, the variables to keep, the alarms, and one screen. The one input you give. | A Secret in the install's namespace, [described here](/codesys/profile/) |
 
