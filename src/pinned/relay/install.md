@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.33.1
+reviewed: hotloop=4.34.7
 title: "Install HotLoop Relay with Helm or Quadlet"
 description: "Run HotLoop Relay on a cluster with Helm, or on a low-cost box or industrial PC with Podman Quadlet, with the unit files included."
 sidebar:

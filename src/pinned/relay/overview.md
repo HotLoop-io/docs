@@ -1,5 +1,5 @@
 ---
-reviewed: hotloop=4.33.1
+reviewed: hotloop=4.34.7
 title: "HotLoop Relay: backfill uplink outages"
 description: "Poll your machines from a small box, forward every reading over Sparkplug B, and queue to disk when the uplink drops, with no database to run."
 sidebar:
