@@ -489,11 +489,11 @@ Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a
       'HotLoop has its own login, since 4.4.0, and every product requires it by default. Running without one is still available, deliberately,'] },
   ],
   'cascade/overview': [
-    { sub: [ws('opt-in, off by default, and documented down to the field when it lands.'), `opt-in, off by default, and documented down to the field when it lands.
+    { sub: [ws('Nothing is sent anywhere until you name it.'), `Nothing is sent anywhere until you name it.
 
 ## Put Cascade to work on your plant
 
-Every job Cascade runs finishes after an outage, because every step is checkpointed. [Run Cascade](/cascade/running/), run it [with Podman Quadlet](/cascade/quadlet/), or read [the Cascade roadmap](/cascade/roadmap/). ${PLANT}`] },
+Every finished step is checkpointed, so a job picks up where it stopped after an outage. [Run Cascade](/cascade/running/), run it [with Podman Quadlet](/cascade/quadlet/), or read [the Cascade roadmap](/cascade/roadmap/). ${PLANT}`] },
   ],
   'flow/overview': [
     { sub: [ws('so you can go disagree with me on your own hardware.'), 'so you can check them on your own hardware.'] },

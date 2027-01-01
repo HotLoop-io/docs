@@ -42,8 +42,8 @@ pivot with.
 Open <http://localhost:1880> and build the flow in the editor, or drop a
 `flows.json` into the data directory and restart. The editor is Astro with Svelte
 islands over a canvas of plain TypeScript and native SVG. It is built to static
-files inside the binary. Minified, the JS is 190.7 kB and the CSS is 30.1 kB, which
-gzip to 62.5 kB and 6.8 kB. Both sizes are read from `web/dist/_astro`
+files inside the binary. Gzipped, the JS is 62.5 kB and the CSS is 6.8 kB, down from
+190.7 kB and 30.1 kB minified. Both sizes are read from `web/dist/_astro`
 after `npm run build`. Everything it
 needs ships in the binary, so it works on a box with no internet.
 

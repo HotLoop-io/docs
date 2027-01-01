@@ -29,8 +29,8 @@ Here is what that buys you on a bad night:
 
 - **Every queue has a ceiling, and Flow counts every message that doesn't fit.**
   A fast sensor in front of a slow historian backs up, blocks or drops by the
-  policy you picked. You see it on a graph before it turns into an OOM kill
-  with nothing in the log.
+  policy you picked. Every node's queue length, high-water mark and drop count
+  show on a graph, so you see it coming.
 - **When the historian goes down for an hour, your readings wait on disk.** Mark a wire
   durable and, when the node behind it stops taking messages, they go to disk in
   order. They are still there after a `kill -9`. While the node is healthy, nothing is

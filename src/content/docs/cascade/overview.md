@@ -8,13 +8,15 @@ editUrl: false
 Cascade gets the plant talking to everything else, and keeps it talking when a
 link breaks. An alarm, a webhook, a schedule, a new row or an MQTT burst becomes
 a batch of items. The items run through steps that call real systems with real
-credentials. If an API is down or the box reboots halfway through, the job
-still finishes, because every step is checkpointed. A retry is a row in the
-database, not a goroutine praying nobody pulls the plug.
+credentials. If the box reboots or a worker dies halfway through, another worker takes over
+at the next unfinished step. Every finished step is checkpointed, so the job
+resumes within a minute. A step that was cut off runs again with the same
+idempotency key. If an API is down, a step with a retry policy waits and tries
+again. Each retry is a row in the database, so it survives a reboot.
 
 It's one static Go binary. Run it on SQLite on a low-cost box, or on Postgres
 with as many k3s workers as you like. Postgres is the queue too, so a plant cluster
-has no Redis to babysit.
+has no Redis to run.
 
 ## What Cascade keeps safe and open
 
@@ -38,8 +40,10 @@ history, scoped API keys and HA workers ship to everyone. There is no license
 check anywhere in the code, so nothing gets taken back later.
 
 **Cascade runs without the cloud.** There is no license server and no cloud
-dependency. Telemetry is opt-in, off by default, and documented down to the field when it lands.
+dependency. The only connections that leave the box are the calls your steps
+make and the OTLP endpoint you name. Every call a step makes goes through one
+egress policy. Nothing is sent anywhere until you name it.
 
 ## Put Cascade to work on your plant
 
-Every job Cascade runs finishes after an outage, because every step is checkpointed. [Run Cascade](/cascade/running/), run it [with Podman Quadlet](/cascade/quadlet/), or read [the Cascade roadmap](/cascade/roadmap/). Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
+Every finished step is checkpointed, so a job picks up where it stopped after an outage. [Run Cascade](/cascade/running/), run it [with Podman Quadlet](/cascade/quadlet/), or read [the Cascade roadmap](/cascade/roadmap/). Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.

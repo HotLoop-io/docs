@@ -7,8 +7,11 @@ editUrl: false
 
 The signature failure of a flow engine on an edge box is a pod that inflates
 until Kubernetes kills it. The log it leaves explains nothing to whoever is holding the pager. So Flow
-puts a ceiling on every place a message or a byte can pile up. You see the
-pressure on a graph long before the kill. Every ceiling is a written,
+puts a ceiling on every place a message or a byte can pile up. Each node's
+queue length, high-water mark, blocked sends and drops are metrics you can graph
+and alert on. Flow also sets its Go memory limit to 85 percent of the
+container's limit. The collector then works harder as the heap nears it. Every
+ceiling is a written,
 documented decision in [Node-RED compatibility](/flow/compatibility/), so no cap
 is ever a surprise.
 
@@ -49,8 +52,8 @@ keep moving.
 
 When a wire fans out, every node on the other end gets its own copy of the
 message. Two branches that each think they own it cannot corrupt each other.
-The order you wired the branches in never changes how a sibling behaves. The bug
-that reproduces only on Tuesdays does not exist here.
+The order you wired the branches in never changes how a sibling behaves, so
+order-dependent bugs cannot happen here.
 
 Copying a small message (a reading and a topic) takes 411 to 453 ns and 680
 bytes. A five-node chain moves a message every 1.14 to 1.40 µs, copies
