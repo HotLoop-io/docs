@@ -121,10 +121,6 @@ export const PRE = {
     { sub: [ws('The update path was not run there, and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'), '`Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'] },
   ],
   'install/quadlet': [
-    { sub: [ws('Edge and IoT were generated and compared, not run. Under systemd on a real Pi: not yet.'), 'Edge and IoT run on the same units, and have been run under systemd on a real low-cost box, on bare metal (2026-11-17).'] },
-    { sub: [ws('and were checked by the guard, not run. Under systemd as root on a real Pi: not yet.'), 'and have been run under systemd as root on a real low-cost box, on bare metal (2026-11-17).'] },
-    { sub: [ws("That move has been run, IoT to Edge to the Gateway on one set of volumes. Going back down a product hasn't been yet, so don't, on a box you care about."),
-      "That move has been run, IoT to Edge to the Gateway on one set of volumes. Going back down a product is not a move to make on a box you care about."] },
   ],
   'flow/plugins': [
     { sub: [ws("Plugins have run on x86 only. No Pi."), 'Plugins have been run on bare metal (2026-11-17).'] },
@@ -185,13 +181,7 @@ export const PRE = {
   'iot/entities': [
   ],
   'edge/opc-ua-server': [
-    { sub: [ws("In earlier releases the library this server is built on offered both in every endpoint list with no way to remove them. The server now runs on a copy of it (`third_party/awcullen-opcua`, see its `HOTLOOP_PATCH.txt`) that can, and `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` (chart: `opcuaServer.allowDeprecatedPolicies`, default `false`) decides:"),
-      "In earlier releases both were offered in every endpoint list with no way to remove them. `HOTLOOP_OPCUA_SERVER_ALLOW_DEPRECATED_POLICIES` (chart: `opcuaServer.allowDeprecatedPolicies`, default `false`) decides:"] },
-    { sub: [/\*\*A key can be unusable, and the server refuses it\.\*\*[\s\S]*?can go\./,
-      '**A key can be unusable, and the server refuses it.** About one RSA key in twenty cannot carry an encrypted OPC UA login, and every encrypted login against that key then fails, every time, with the client seeing only "the secure channel has been closed". Anonymous and unencrypted sessions are unaffected, which is what makes it easy to misdiagnose. A generated key is drawn again until it is not one of these; an operator-supplied key that is one is refused at start with an error that says why.'] },
-    { sub: [ws("`<PKI_DIR>/issuers/` and `<PKI_DIR>/crl` are passed through for CA-issued client certificates; that path is the library's own and is not exercised by this repository's tests."), '`<PKI_DIR>/issuers/` and `<PKI_DIR>/crl` are passed through for CA-issued client certificates.'] },
     { sub: [ws('so the lab compares them for equality, not closeness.'), 'so they compare for equality, not closeness.'] },
-    { sub: [ws('(which is how the lab does it)'), ''] },
   ],
   'iot/broker': [
     { sub: [ws('`internal/edgepublish` (the Gateway acting as a Sparkplug edge node) and `internal/fleet` (tracking registered relays) both connect'), 'Edge publish (the Gateway acting as a Sparkplug edge node) and fleet management (tracking registered relays) both connect'] },
@@ -206,7 +196,6 @@ export const PRE = {
   'gateway/fleet': [
   ],
   'gateway/reports': [
-    { sub: [ws('Alarm email is `internal/notify`.'), 'Alarm email is its own feature, [alarm notifications](/iot/notifications/).'] },
   ],
   'iot/notifications': [
     { sub: [ws('HotLoop registers with `alarm.Engine`\'s existing `OnTransition` hook and, when an alarm is **raised**, sends'),
@@ -215,12 +204,9 @@ export const PRE = {
       '**Channels saved in Settings apply at once.** An admin who saves a destination under Settings rebuilds the alarm channels in place, so the next alarm uses the new target with no restart. `HOTLOOP_NOTIFY_*` seeds those channels at startup, and what is saved in Settings wins. Changing an environment variable still needs a restart. Turning notifications on after a start with `HOTLOOP_NOTIFY_ENABLED` false also needs a restart, because the dispatcher is built only when notifications were on at start. The edge publisher\'s destination applies on restart, because it owns a queue file and a Sparkplug node. The escalation policy is data you edit, and it takes effect when you save it (see "Escalation").'] },
   ],
   'edge/edge-publish': [
-    { sub: [ws('`internal/edgepublish` is the implementation; this is what it means to run it.'), 'This is what it means to run it.'] },
-    { sub: [ws('All of it is measured by `test/storeforward`: a real HotLoop Edge polling 20 HTTP devices with 25 tags each every 250 ms (2000 readings a second), publishing to a real Mosquitto.'), 'All of it is measured with a real HotLoop Edge polling 20 HTTP devices with 25 tags each every 250 ms (2000 readings a second), publishing to a real Mosquitto.'] },
     { sub: [ws('from about 160 bbolt commits a second at eight pages each'), 'from about 160 queue commits a second at eight pages each'] },
     { sub: [ws("bbolt's file is the data plus page"), "The queue's file is the data plus page"] },
     { sub: [ws("(bbolt's own count of leaf bytes)"), "(the queue's own count of leaf bytes)"] },
-    { drop: /It only\s+creates and removes containers named `sfp-\*`/ },
   ],
   'relay/reference': [
     { sub: [/^\| Source \| `cmd\/relay`[^\n]*\n/m, ''] },
@@ -535,7 +521,6 @@ const SELL = {
 };
 for (const slug of Object.keys(SELL)) PAGE[slug] = [...(PAGE[slug] || []), { sub: [/^## What has and has not been verified$/m, '## What it has been run against'] }];
 const add = (slug, ...rules) => { PAGE[slug] = [...(PAGE[slug] || []), ...rules]; };
-add('edge/opc-ua-server', { drop: /^Not built: a certificate authority/ });
 add('flow/stations',
   { sub: [/^## What is not proven$/m, '## What it has been run against'] },
   { sub: [ws("It has not been pushed to a tenant's stations through Flux, so whether the address the dashboard gives is reachable from where you run the push is yours to check with `stations list` and a `-dry-run`."), 'Check that the address the dashboard gives is reachable from where you run the push with `stations list` and a `-dry-run`.'] });
@@ -889,8 +874,6 @@ add('iot/automations',
   { sub: [ws("An attribute the entity does not have reads as `\"\"`, so a trigger on an attribute that appears fires when it first has a value."), "An attribute the entity does not have reads as `\"\"`. A trigger on an attribute that appears fires when it first has a value."] },
   { sub: [ws("The trace says it: `climate.hall attribute temperature changed from 20 to 21`, and `entity` is the entity as with any state trigger."), "The trace says it: `climate.hall attribute temperature changed from 20 to 21`. `entity` is the entity as with any state trigger."] });
 add('edge/edge-publish',
-  { sub: [ws("The policy has to let the client id `iiot-edge-<group>-<node>` connect, publish to `spBv1.0/<group>/*` and subscribe to `spBv1.0/<group>/NCMD/<node>`, and the same node's config topic. A broker that turns the handshake away is the uplink being down, so readings wait on disk and go when it is fixed."), "The policy has to let the client id `iiot-edge-<group>-<node>` connect, publish to `spBv1.0/<group>/*` and subscribe to `spBv1.0/<group>/NCMD/<node>`. It also has to let it subscribe to the same node's config topic. A broker that turns the handshake away is the uplink being down. Readings wait on disk and go when it is fixed."] },
-  { sub: [ws("`edgePublish.clientCertSecret` names a Secret holding `tls.crt`, `tls.key` and, only for a private CA, `ca.crt`; the chart mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`."), "`edgePublish.clientCertSecret` names a Secret. It holds `tls.crt` and `tls.key`, and `ca.crt` only for a private CA. The chart mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`."] },
   { sub: [ws("the login, a node without a certificate and a node with one from another CA being turned away, and a node with the right one publishing NBIRTH and NDATA, against a real Mosquitto 2.1.2 with `require_certificate`."), "the login, a node without a certificate and a node with one from another CA being turned away. Also a node with the right one publishing NBIRTH and NDATA. The proof is a real Mosquitto 2.1.2 with `require_certificate`."] });
 add('iot/energy',
   { sub: [ws("A role other than `grid` is only for `electricity`, and takes no tariff, so the bill, the cost per unit made and the demand charge stay the grid's. The meters' sensors carry the role's icon, and `sensor.<meter>_today` is what the home screens show."), "A role other than `grid` is only for `electricity`, and takes no tariff. So the bill, the cost per unit made and the demand charge stay the grid's. The meters' sensors carry the role's icon. `sensor.<meter>_today` is what the home screens show."] },
@@ -1029,8 +1012,6 @@ releaseRule('releases/flow-2-22-1', 'One image now covers your x86 boxes and you
 releaseRule('releases/flow-2-22-1', 'The chart takes its image tag from its own version, so an arm64 box on a 2.22.0 chart install moves to 2.22.1 to get its image.', 'The chart takes its image tag from its own version. An arm64 box on a 2.22.0 chart install moves to 2.22.1 to get its image.');
 // The Cascade status page: new release sentences that run past 20 words, split without changing a fact.
 // The source says Pi in these three places. The site says what the box is, so a buyer reads "low-cost box" and no board's name.
-add('relay/reference',
-  { sub: [ws('because a low-cost box 3 or a 32-bit Pi OS install'), 'because a low-cost 32-bit ARM box or a 32-bit Debian install'] });
 add('iot/backup',
   { sub: [ws('The Pi that outgrew its file.'), 'The box that outgrew its file.'] });
 
