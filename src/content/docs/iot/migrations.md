@@ -56,7 +56,7 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-On a box that follows `:stable` the next update fixes it. That is because `:stable` moves to the newest release, which knows every migration. The unit sits "activating" until it does. That is, because a box that is down and says why beats a box that is up and wrong.
+On a box that follows `:stable` the next update fixes it. That is because `:stable` moves to the newest release, which knows every migration. The unit sits "activating" until it does. We leave it there because a box that is down and says why beats a box that is up and wrong.
 
 The guard runs whether or not the start migrates (`HOTLOOP_DB_MIGRATE`). It also runs on a restore, which opens the database the same way. A database from before the guard has no `app_version` column. It can't hold a migration newer than the release that is reading it, so it starts. The column is added on the first start of a release that has the guard.
 
