@@ -1,6 +1,6 @@
 ---
-title: "Les étapes de fichiers"
-description: "Lire, écrire, lister, déplacer des fichiers, créer du CSV ou Excel, lire un PDF : étapes confinées à un dossier, inactives tant qu'il n'est pas défini."
+title: "Lisez, écrivez et déplacez des fichiers"
+description: "Lisez, écrivez, listez et déplacez des fichiers, créez du CSV ou de l'Excel et lisez un PDF, dans un seul dossier que vous choisissez, activé par défaut."
 ---
 
-Les étapes de fichier (lire, écrire, lister, déplacer, supprimer, créer un fichier CSV ou Excel, lire un Excel ou le texte d'un PDF, et le déclencheur pour un fichier qui apparaît) travaillent dans un seul répertoire, `HOTLOOP_CASCADE_FILES_DIR`, et ne peuvent rien atteindre en dehors. Elles sont activées : si aucun n'est indiqué, elles travaillent dans `files/` à l'intérieur du répertoire de données, et le chart leur donne un volume à elles, monté sur `/files`. Mettez la variable à `off` pour les désactiver.
+Laissez un workflow traiter des fichiers dans un seul répertoire que vous choisissez. Les étapes de fichier travaillent à l'intérieur de `HOTLOOP_CASCADE_FILES_DIR`, donc rien en dehors de ce répertoire n'est touché. Elles lisent, écrivent, listent, déplacent et suppriment des fichiers, et elles créent des fichiers CSV ou Excel. Elles lisent aussi Excel et le texte d'un PDF, et un déclencheur part quand un fichier arrive. Les étapes sont activées : sans nom indiqué, elles travaillent dans `files/` à l'intérieur du répertoire de données. Le chart leur donne un volume à part monté sur `/files`. Mettez la variable sur `off` pour les désactiver.

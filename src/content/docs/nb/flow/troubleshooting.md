@@ -1,9 +1,9 @@
 ---
-title: "Når Flow nekter å starte"
-description: "Oppstartsfeilene Flow gir hva hver av dem betyr og løsningen på én linje."
+title: "Løs en oppstartsnekt i Flow på én linje"
+description: "Les hver oppstartsnekt Flow gir, hva den betyr og løsningen på én linje."
 ---
 
-Utenom de vanlige konfigurasjonsfeilene (en skrivefeil i YAML, en port utenfor området) nekter den å starte av fem grunner. Hver av dem skriver ut løsningen i stedet for en stakksporing, fordi den som leser den ser på en CrashLoopBackOff og ikke trenger Go-stiene mine.
+Utover vanlige konfigurasjonsfeil som en YAML-skrivefeil eller en dårlig port nekter Flow å starte av fem grunner. Hver nekt beskytter anlegget. Hver av dem skriver ut løsningen i stedet for en stakktrace. Den som stirrer på en CrashLoopBackOff, leser svaret i loggen.
 
 | Avvisning | Løsning |
 |---|---|
@@ -13,6 +13,6 @@ Utenom de vanlige konfigurasjonsfeilene (en skrivefeil i YAML, en port utenfor o
 | Ingen legitimasjonshemmelighet | Sett `HOTLOOP_FLOW_CREDENTIAL_SECRET`. Eller `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=true` hvis denne instansen ikke holder noen hemmeligheter i det hele tatt. |
 | `discovery` eller `exec` slått på med tom tillatelsesliste | List opp hva som er tillatt, eller slå funksjonen av. En tom tillatelsesliste lest tillatende er nøyaktig slik en smal egenskap blir til et shell. |
 
-Det den *ikke* nekter å starte for, er én dårlig node. En flyt med én ødelagt node kjører alle de andre nodene og logger feilen, fordi å ta ned en linje på grunn av én skrivefeil i én dialog er verre enn å kjøre 40 noder av 41 og si fra om det. Det samme gjelder en exec-tillatelsesliste som nevner noe som ikke er i `PATH` ennå: den advarer ved oppstart og løser det opp på nytt når en flyt bruker det, siden en init-container eller et montert volum legitimt kan bringe det inn etter oppstart.
+En dårlig node stopper aldri Flow fra å starte. En flyt med én ødelagt node kjører alle de andre nodene og logger feilen. Å kjøre 40 noder av 41 og si fra om det er bedre enn å ta ned en linje på grunn av én skrivefeil i én dialog. En exec-tillatelsesliste som nevner noe som ikke ligger i `PATH` ennå, advarer ved oppstart. Den løses opp igjen når en flyt bruker den, siden et montert volum kan bringe den inn etter oppstart.
 
-Hvis flytfilen ikke lar seg tolke, prøver den sikkerhetskopiene, nyeste først, beholder den ødelagte filen ved siden av som `.corrupt` og logger nøyaktig hvilken sikkerhetskopi den falt tilbake til. Hvis ingen av dem lar seg tolke heller, stopper den der, i stedet for å komme opp tom og se frisk ut mens alle flytene dine er borte. Og en utrulling skriver flytfilen *før* den stopper den gamle kjøretiden, så hvis lagringen feiler, fortsetter de forrige flytene å kjøre i stedet for at linjen går ned på grunn av en dårlig lagring. Den rekkefølgen er ikke den åpenbare, den er ikke tilfeldig, og en test feiler hvis noen bytter den.
+Hvis flytfilen ikke lar seg tolke, prøver Flow sikkerhetskopiene fra den nyeste. Den beholder den ødelagte filen ved siden av som `.corrupt` og logger nøyaktig hvilken sikkerhetskopi den falt tilbake på. Lar ingen seg tolke, stopper den der. Den starter aldri tom og ser frisk ut mens alle flytene dine er borte. En utrulling skriver flytfilen *før* den stopper den gamle kjøretiden. Mislykkes lagringen, fortsetter de forrige flytene å kjøre. Den rekkefølgen er bevisst, og en test feiler hvis noen bytter den.

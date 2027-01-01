@@ -1,9 +1,9 @@
 ---
-title: "Plafonds de file"
-description: "Un plafond sur chaque file, une règle pour ce qui l'atteint et un graphique de chaque message écarté, avant l'arrêt par manque de mémoire."
+title: "Plafonds de file contre les OOM kill"
+description: "Mettez un plafond à chaque file, choisissez ce qui se passe à ce plafond et voyez sur un graphe chaque message qui n'a pas tenu avant un OOM kill."
 ---
 
-Voilà tout le projet. La défaillance typique d'un moteur de flux sur un boîtier en périphérie est un pod qui gonfle en silence jusqu'à ce que le kubelet le tue, et le journal qu'il laisse n'explique rien à celui qui tient l'astreinte. Alors chaque endroit où un message ou un octet peut s'accumuler a un plafond, et chaque plafond est une décision écrite et documentée dans [Compatibilité Node-RED](/fr/flow/compatibility/), pas une limite que nous avons fixée sans jamais la mentionner.
+La panne classique d'un moteur de flux sur une machine en périphérie, c'est un pod qui gonfle jusqu'à ce que Kubernetes le tue. Le journal qu'il laisse n'explique rien à celui qui tient l'astreinte. Flow met donc un plafond à chaque endroit où un message ou un octet peut s'accumuler. La longueur de file, le pic, les envois bloqués et les abandons de chaque nœud sont des métriques que vous pouvez tracer et sur lesquelles vous pouvez alerter. Flow règle aussi sa limite mémoire Go à 85 pour cent de celle du conteneur, si bien que le ramasse-miettes travaille davantage à mesure que le tas s'en approche. Chaque plafond est une décision écrite et documentée dans la [compatibilité Node-RED](/fr/flow/compatibility/), donc aucune limite n'est jamais une surprise.
 
 | Ce qui peut s'accumuler | Ce qui l'arrête |
 |---|---|
@@ -18,7 +18,7 @@ Voilà tout le projet. La défaillance typique d'un moteur de flux sur un boîti
 | Connexions et trames TCP | Bornées |
 | Files d'envoi WebSocket | Bornées ; un client lent est déconnecté |
 
-Les politiques de débordement, définies globalement et modifiables par nœud :
+Vous définissez la politique de débordement globalement et la surchargez par nœud :
 
 | Politique | Ce qui se passe |
 |---|---|
@@ -27,20 +27,20 @@ Les politiques de débordement, définies globalement et modifiables par nœud :
 | `drop-oldest` | La tête de la file part pour faire de la place. Compté et annoncé. Pour « seule la dernière mesure compte ». |
 | `error` | L'envoi est refusé et remonté à un nœud Catch, pour que le flux décide. |
 
-Rien n'est jeté en silence. Chaque abandon est compté, poussé vers l'éditeur comme un événement et exporté comme une métrique sur laquelle vous pouvez alerter. Quand une limite mord, vous l'apprenez par un graphique, pas par un opérateur.
+Chaque abandon est compté, poussé vers l'éditeur comme événement et exporté comme métrique sur laquelle vous pouvez alerter. Quand une limite mord, vous l'apprenez par un graphe, pas par un opérateur.
 
-## Une goroutine par nœud
+## Un nœud occupé ne ralentit jamais le reste du flux
 
-Chaque instance de nœud a sa propre goroutine et sa propre boîte de réception. Ordonné dans un nœud, parallèle entre les nœuds. Un nœud Function qui fait un vrai travail occupe un cœur pendant que l'éditeur, l'API, le websocket et tous les autres flux continuent d'avancer.
+Chaque instance de nœud a sa propre goroutine et sa propre boîte d'entrée. Les messages restent ordonnés au sein d'un nœud et s'exécutent en parallèle entre les nœuds. Un nœud Function qui fait un vrai travail occupe un cœur, donc l'éditeur, l'API, le websocket et tous les autres flux continuent d'avancer.
 
-## Chaque destinataire reçoit sa propre copie
+## Deux branches ne peuvent jamais corrompre le message l'une de l'autre
 
-Quand un fil se divise, chaque nœud à l'autre bout reçoit sa propre copie du message, si bien que deux branches qui se croient propriétaires du message ne peuvent pas se corrompre l'une l'autre, et une branche ne se comporte jamais autrement que ses sœurs d'apparence identique à cause de l'ordre dans lequel vous les avez câblées. C'est un bogue qui se reproduit les mardis, et il n'existe pas ici.
+Quand une liaison se divise, chaque nœud à l'autre bout reçoit sa propre copie du message. Deux branches qui se croient propriétaires du message ne peuvent pas se corrompre. L'ordre dans lequel vous avez câblé les branches ne change jamais le comportement d'une sœur, donc les bogues dépendant de l'ordre ne peuvent pas apparaître ici.
 
-Ce n'est pas gratuit. Copier un petit message (une mesure et un sujet) coûte de 411 à 453 ns et 680 octets, et une chaîne de cinq nœuds fait avancer un message toutes les 1,14 à 1,40 µs, copies comprises. Là où la copie fait mal, c'est sur une grosse charge utile binaire : un tampon de 1 MiB coûte de 128 à 156 µs et un mégaoctet de plus sur le tas pour chaque destinataire. Les grosses charges utiles binaires voyagent donc sous forme d'`ImmutableBytes`, qui partage le tampon au lieu de le copier : **de 250 à 279 ns et 360 octets pour le même message de 1 MiB.** Les nœuds de fichier et HTTP remettent déjà ainsi les charges utiles binaires, vous l'obtenez donc sans le demander.
+Copier un petit message (une mesure et un topic) prend de 411 à 453 ns et 680 octets. Une chaîne de cinq nœuds déplace un message toutes les 1.14 à 1.40 µs, copies comprises. La copie compte pour une grosse charge binaire. Un tampon de 1 MiB coûte de 128 à 156 µs et un mégaoctet de plus sur le tas pour chaque destinataire. Les grosses charges binaires voyagent donc sous forme d'`ImmutableBytes`, qui partage le tampon au lieu de le copier. Le même message de 1 MiB coûte **de 250 à 279 ns et 360 octets.** Les nœuds de fichier et HTTP livrent déjà leurs charges binaires ainsi, vous en profitez sans rien demander.
 
-## Un contexte qui sait compter
+## Les compteurs restent justes sous charge et survivent à un redémarrage
 
-Les contextes de flux et global ont `get` et `set`, et aussi `CompareAndSwap`, `Increment` et `Update`. Deux branches qui font un get-modify-set sur un même compteur se font concurrence et perdent des mises à jour, et on n'y peut rien avec get et set seuls. Avec `Increment`, il n'y a rien à disputer.
+Le contexte de flux et le contexte global ont `get` et `set`, ainsi que `CompareAndSwap`, `Increment` et `Update`. Deux branches qui font lire-modifier-écrire sur un même compteur se font concurrence et perdent des mises à jour. Avec `Increment`, il n'y a rien à disputer.
 
-Et il survit à un redémarrage. Les contextes de flux, global et de nœud vivent dans un fichier SQLite sur le volume, chargé la première fois qu'un périmètre est utilisé et écrit en différé, si bien qu'un compteur ou un verrou dans un flux est là où vous l'avez laissé quand le pod revient. Les opérations atomiques sont le même code qu'avant. Les changements sont regroupés en une écriture toutes les trente secondes et une valeur fixée à ce qu'elle était déjà n'écrit rien, car nous nous soucions plus de ce que cela fait à une carte SD que de faire preuve d'ingéniosité. Un arrêt propre écrit tout ; un `kill -9` perd jusqu'à ces trente secondes, et `store.context.flushInterval` est le réglage. Les détails, et ce que cela coûte à une carte, sont dans [docs/durable](/fr/flow/durable-state/).
+Le contexte survit aussi à un redémarrage. Les contextes de flux, global et de nœud vivent dans un fichier SQLite sur le volume. Chaque portée se charge à sa première utilisation et écrit en différé. Un compteur ou un verrou dans un flux est là où vous l'avez laissé quand le pod revient. Les opérations atomiques sont le même code qu'avant. Les changements sont regroupés en une écriture toutes les trente secondes. Une valeur fixée à ce qu'elle était n'écrit rien, donc une carte SD ne voit que les vrais changements. Un arrêt propre écrit tout. Un `kill -9` conserve tout jusqu'au dernier lot, et `store.context.flushInterval` règle cet intervalle. Les détails, et ce que cela coûte à une carte, sont dans [docs/durable](/fr/flow/durable-state/).

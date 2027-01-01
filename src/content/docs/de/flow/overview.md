@@ -1,11 +1,11 @@
 ---
-title: "HotLoop Flow, die visuelle Flow-Engine"
+title: "Flow: verdrahten, prüfen wie Code"
 description: "Eine visuelle Flow-Engine für die Fertigung in einem Go-Binary, mit Obergrenze je Warteschlange, prüfbaren Deployments und Ihren Node-RED-Flows 1:1."
 ---
 
 **Verdrahten Sie die Anlage. Prüfen Sie sie wie Code.**
 
-HotLoop Flow ist eine visuelle Flow-Engine für die Fertigung, geschrieben in Go. Sie verdrahten Sensoren, Broker, SPS und Datenbanken auf einer Zeichenfläche, und die Engine führt diese Verbindungen in einem einzigen statischen Binary aus, klein genug für ein Board, mit einem Scheduler, der nicht umfällt, wenn ein Sensor schneller redet, als das Gegenstück ihn lesen kann.
+Ihre Flow-Engine sollte nie der Grund sein, warum eine Linie verstummt. HotLoop Flow ist eine visuelle Flow-Engine, geschrieben in Go. Sie verdrahten Sensoren, Broker, SPS und Datenbanken auf einer Zeichenfläche, und Flow führt diese Verbindungen in einer einzigen statischen Binärdatei aus. Die Binärdatei passt auf eine günstige Box. Ihr Scheduler bleibt in Bewegung, wenn ein Sensor schneller spricht als das, was ihn liest.
 
 ## Node-RED-Alternativen und LabVIEW-Alternativen
 
@@ -23,17 +23,17 @@ Sie wollen die Aufgabe von LabVIEW in der Fertigung. HotLoop ist mit LabVIEW kom
 
 Die [Node-RED-Alternativen](https://hotloop.io/node-red-alternative/) behalten Ihre `flows.json`, und die [LabVIEW-Alternativen](https://hotloop.io/labview-alternative/) starten mit Ihren VIs in FlowLab. Beide lesen die Anlage, die Sie schon betreiben.
 
-Was das in einer schlechten Nacht bedeutet:
+Das bringt Ihnen in einer schlechten Nacht:
 
-- **Jede Warteschlange hat eine Obergrenze, und jede Nachricht, die nicht hineinpasst, wird gezählt.** Ein schneller Sensor vor einem langsamen Historian staut sich, blockiert oder verwirft nach der Richtlinie, die Sie gewählt haben, und das zeigt sich in einem Diagramm, bevor es sich als OOM-Kill ohne Eintrag im Log zeigt.
-- **Ein Historian, der eine Stunde ausfällt, kostet Sie keine Stunde.** Markieren Sie eine Verbindung als dauerhaft: Nimmt der Knoten dahinter keine Nachrichten mehr an, gehen sie der Reihe nach auf die Platte und sind nach einem `kill -9` noch da. Solange alles gesund ist, wird nichts geschrieben. [Store and Forward](/de/flow/store-and-forward/) wurde gegen einen echten InfluxDB geprüft, der zehn Minuten lang angehalten war.
-- **Jeder Knoten läuft für sich.** Eine Goroutine pro Knoten, sodass ein Function-Knoten, der eine große Nutzlast durchkaut, Sie einen Kern kostet, nicht den Editor und alle anderen Flows auf der Maschine.
-- **Die Flow-Datei lässt sich prüfen.** Sie wird Byte für Byte geladen und gespeichert, die Änderung einer Eigenschaft ist ein Diff von einer Zeile, und jedes Speichern ist atomar mit drei Sicherungen dahinter. Jedes Deployment ist [ein Datensatz](/de/flow/deploys/): wer, wann, warum und die genauen Bytes, und zwei beliebige davon lassen sich [Knoten für Knoten vergleichen](/de/flow/deploys/#der-diff-liest-sich-wie-ein-review), in der API, auf der Kommandozeile und in `git diff`. Jedes davon lässt sich [zurückrollen](/de/flow/deploys/#zurücksetzen), samt Zugangsdaten.
-- **Er startet nicht ungeschützt.** Keine Authentifizierung ist ein Startfehler, kein Standardwert. Der Knoten `exec` wird ausgeschaltet ausgeliefert, die Datei-Knoten sind auf das Datenverzeichnis begrenzt, und Zugangsdaten sind mit AES-256-GCM unter einem Argon2id-Schlüssel verschlüsselt.
+- **Jede Warteschlange hat eine Obergrenze, und Flow zählt jede Nachricht, die nicht hineinpasst.** Ein schneller Sensor vor einem langsamen Historian staut sich, blockiert oder verwirft nach der Richtlinie, die Sie gewählt haben. Warteschlangenlänge, Höchststand und Verwurfszahl jedes Nodes erscheinen in einem Diagramm, sodass Sie es kommen sehen.
+- **Fällt der Historian eine Stunde aus, warten Ihre Messwerte auf der Platte.** Markieren Sie eine Verbindung als dauerhaft, und wenn der Node dahinter keine Nachrichten mehr annimmt, gehen sie der Reihe nach auf die Platte. Sie sind nach einem `kill -9` noch da. Solange der Node gesund ist, wird nichts geschrieben. [Store-and-Forward](/de/flow/store-and-forward/) wurde gegen ein echtes InfluxDB bewiesen, das zehn Minuten angehalten war.
+- **Jeder Node läuft für sich.** Eine Goroutine pro Node, sodass ein Function-Node, der an einer großen Nutzlast kaut, Sie einen Kern kostet. Der Editor und jeder andere Flow auf der Box laufen weiter.
+- **Die Flow-Datei liest sich wie Code, den Sie prüfen können.** Sie wird Byte für Byte geladen und gespeichert, sodass die Änderung einer Eigenschaft ein Diff von einer Zeile ist. Jedes Speichern ist atomar, mit drei Backups dahinter. Jedes Deployment ist [ein Eintrag](/de/flow/deploys/): wer, wann, warum und die genauen Bytes. Je zwei davon lassen sich [Node für Node vergleichen](/de/flow/deploys/#der-diff-liest-sich-wie-ein-review), in der API, auf der Kommandozeile und in `git diff`. Jedes lässt sich [zurückrollen](/de/flow/deploys/#zurücksetzen), Zugangsdaten eingeschlossen.
+- **Er startet gesperrt.** Flow startet nur mit konfigurierter Authentifizierung, sodass ein offener Editor nie der Standard ist. Der `exec`-Node wird ausgeschaltet ausgeliefert, während die Datei-Nodes ins Datenverzeichnis eingesperrt sind. Zugangsdaten sind AES-256-GCM unter einem Argon2id-Schlüssel.
 
-Er führt auch Ihre bestehenden Flows unverändert aus. Das steht [weiter unten](/de/flow/migrating-from-node-red/), weil es eine Funktion ist, nicht der Kern.
+Ihre bestehenden Node-RED-Flows laden unverändert, sodass der [Flow-Import](/de/flow/migrating-from-node-red/) ihnen dieselben Obergrenzen, prüfbaren Deployments und den gesperrten Start gibt. Verdrahten Sie die Anlage, prüfen Sie sie wie Code und halten Sie sie am Laufen, auch bei einem Historian-Ausfall oder einer Sensorflut.
 
-Die aktuelle Version ist `2.23.2`. Das Image ist `ghcr.io/hotloop-io/hotloop-flow:2.23.2` für amd64 und arm64, das Helm-Repository ist `https://hotloop.io/hotloop-flow/`, und [Flow bereitstellen](/de/flow/deploying/) behandelt Kubernetes, Podman und Quadlet. Es hat 117 Knotentypen für Nachrichten und 39 für FlowLab-Diagramme. Die Nutzung zu Hause ist kostenlos, ebenso die durch Schulen, gemeinnützige Organisationen und Behörden, und die Nutzung über EmberNET, eine Partnerplattform, gewerbliche Nutzung eingeschlossen, ist uneingeschränkt, unter dem HotLoop Source License Agreement.
+Die aktuelle Version ist `2.23.2`. Das Image ist `ghcr.io/hotloop-io/hotloop-flow:2.23.2` für amd64 und arm64, das Helm-Repository ist `https://hotloop.io/hotloop-flow/`, und [Flow bereitstellen](/de/flow/deploying/) behandelt Kubernetes, Podman und Quadlet. Es hat 117 Node-Typen für Nachrichten und 39 für FlowLab-Diagramme. Die private Nutzung ist kostenlos, ebenso die durch Schulen, gemeinnützige Organisationen und Behörden. Die Nutzung über EmberNET, die Premier-Bereitstellungsplattform von HotLoop, ist uneingeschränkt, einschließlich geschäftlicher Nutzung, unter dem HotLoop Source License Agreement.
 
 ## Die Zahlen
 

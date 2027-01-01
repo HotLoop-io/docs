@@ -1,6 +1,6 @@
 ---
-title: "Hỏi một người"
-description: "Một lần chạy dừng lại và hỏi ai đó trên điện thoại, rồi giữ lại ai đã đồng ý: phê duyệt mọi ngôn ngữ, ghi lại trong trình chỉnh sửa, API và kiểm toán."
+title: "Yêu cầu phê duyệt ngay trên điện thoại"
+description: "Dừng một lần chạy để nhờ ai đó phê duyệt trên điện thoại, và giữ lại ai đã đồng ý, với bản ghi trong trình chỉnh sửa, API và nhật ký kiểm toán."
 ---
 
-Bước Yêu cầu phê duyệt dừng một lần chạy và hỏi ai đó. Họ mở một liên kết trên điện thoại, đọc những gì bạn viết, điền một biểu mẫu nhỏ nếu có và bấm Phê duyệt hoặc Từ chối, và lần chạy tiếp tục kèm ai đã trả lời và nói gì. Cascade giữ mỗi câu trả lời như một bản ghi, trong trình chỉnh sửa, API và máy chủ MCP, và trong nhật ký kiểm toán. Trang có đủ mười bốn ngôn ngữ.
+Đưa một con người vào quy trình: bước Yêu cầu phê duyệt dừng một lần chạy và hỏi ai đó. Họ mở một liên kết trên điện thoại và đọc những gì bạn viết. Nếu có một biểu mẫu nhỏ, họ điền rồi bấm Phê duyệt hoặc Từ chối. Lần chạy tiếp tục kèm ai đã trả lời và nói gì. Cascade giữ mỗi câu trả lời như một bản ghi trong trình chỉnh sửa, API, máy chủ MCP và nhật ký kiểm toán. Trang có đủ mười bốn ngôn ngữ.

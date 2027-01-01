@@ -1,11 +1,11 @@
 ---
-title: "HotLoop Flow 可视化流程引擎"
+title: "Flow：连线，像代码一样审查"
 description: "面向工厂现场的可视化流程引擎，一个 Go 二进制文件即可运行，每个队列都有上限，部署可审阅，您现有的 Node-RED 流程原样加载。"
 ---
 
 **为工厂接线，像审阅代码一样审阅它。**
 
-HotLoop Flow 是面向工厂现场的可视化流程引擎，用 Go 编写。您在画布上把传感器、代理、PLC 和数据库连接起来，它在一个小到能放进低成本 ARM 开发板的静态二进制文件里运行这些连线，调度器不会因为传感器说话比读取它的一方更快而垮掉。
+您的流程引擎绝不该成为产线沉默的原因。HotLoop Flow 是用 Go 编写的可视化流程引擎。您在画布上把传感器、代理、PLC 和数据库连接起来，Flow 用一个静态二进制文件运行这些连线。这个二进制文件放得进低成本设备。即使传感器说话比读取它的一方更快，它的调度器也照样运转。
 
 ## Node-RED 替代方案与 LabVIEW 替代方案
 
@@ -23,17 +23,17 @@ Node-RED 无序蔓延正在让您付出代价。HotLoop 把同样的连接带进
 
 [Node-RED 替代方案](https://hotloop.io/node-red-alternative/)保留您的 `flows.json`，[LabVIEW 替代方案](https://hotloop.io/labview-alternative/)从您在 FlowLab 中的 VI 开始。两者读取的都是您已在运行的工厂。
 
-在糟糕的夜晚，这意味着：
+在糟糕的夜晚，它给您带来这些：
 
-- **每个队列都有上限，放不下的每条消息都会被计数。** 慢速历史数据库前面的快速传感器会按您选定的策略积压、阻塞或丢弃，这会先出现在图表上，而不是以日志里空无一物的 OOM kill 的形式出现。
-- **历史数据库停机一小时，不会让您损失一小时。** 把连线标记为持久，当后面的节点不再接收消息时，消息会按顺序写入磁盘，`kill -9` 之后依然在。运行正常时，不会写入任何内容。[存储并转发](/zh-hans/flow/store-and-forward/)已针对一个停止了十分钟的真实 InfluxDB 验证过。
-- **每个节点各自运行。** 每个节点一个 goroutine，所以处理大负载的 Function 节点只占用一个核心，不会拖累编辑器和这台机器上的其他所有流程。
-- **流程文件可以审阅。** 它按字节原样加载和保存，修改一个属性就是一行 diff，每次保存都是原子的，并留有三份备份。每次部署都是[一条记录](/zh-hans/flow/deploys/)：谁、何时、为何，以及确切的字节，任意两条记录都可以在 API、命令行和 `git diff` 中[逐节点比较](/zh-hans/flow/deploys/#对比读起来像一次评审)。任何一条都可以[回滚](/zh-hans/flow/deploys/#把它改回去)，凭据也包括在内。
-- **不会在未加锁时启动。** 没有身份验证是启动错误，而不是默认值。`exec` 节点出厂时是关闭的，文件节点被限制在数据目录内，凭据使用 Argon2id 密钥下的 AES-256-GCM 加密。
+- **每个队列都有上限，Flow 会统计每一条放不进去的消息。** 慢速历史库前面的快速传感器，会按您选定的策略积压、阻塞或丢弃。每个节点的队列长度、峰值和丢弃数都显示在图表上，所以您能提前看到。
+- **历史库停机一小时，您的读数就在磁盘上等着。** 把一条连线标记为持久，当它后面的节点不再接收消息时，消息会按顺序写到磁盘上。`kill -9` 之后它们仍然在。节点健康时，不写任何内容。[存储转发](/zh-hans/flow/store-and-forward/)已经针对一个停止了十分钟的真实 InfluxDB 验证过。
+- **每个节点各自运行。** 每个节点一个 goroutine，所以一个处理大负载的 Function 节点只会占用您一个核心。编辑器和设备上其他所有流程照常运行。
+- **流程文件读起来像可以审查的代码。** 它逐字节加载和保存，所以改一个属性只是一行的 diff。每次保存都是原子的，背后有三份备份。每次部署都是[一条记录](/zh-hans/flow/deploys/)：谁、何时、为什么，以及确切的字节。任意两条都可以在 API、命令行和 `git diff` 中[逐节点比较](/zh-hans/flow/deploys/#对比读起来像一次评审)。任意一条都可以[回滚](/zh-hans/flow/deploys/#把它改回去)，包括凭据。
+- **它以锁定状态启动。** 只有配置了身份验证，Flow 才会启动，所以开放的编辑器永远不是默认值。`exec` 节点出厂时是关闭的，而文件节点被限制在数据目录内。凭据使用 AES-256-GCM 加密，密钥由 Argon2id 派生。
 
-它也能原样运行您现有的流程。这部分在[后面](/zh-hans/flow/migrating-from-node-red/)，因为它是一项功能，不是重点。
+您现有的 Node-RED 流程可以原样加载，所以 [Flow 导入](/zh-hans/flow/migrating-from-node-red/)会给它们同样的上限、可审查的部署和锁定式启动。把工厂连起来，像代码一样审查，并让它在历史库故障或传感器洪峰中持续运行。
 
-当前版本是 `2.23.2`。镜像是适用于 amd64 和 arm64 的 `ghcr.io/hotloop-io/hotloop-flow:2.23.2`，Helm 仓库是 `https://hotloop.io/hotloop-flow/`，[部署 Flow](/zh-hans/flow/deploying/) 介绍了 Kubernetes、Podman 和 Quadlet。它有 117 种消息节点类型和 39 种 FlowLab 图节点类型。家庭使用免费，学校、非营利组织和政府的使用也免费，通过合作伙伴平台 EmberNET 的使用（包括商业使用）不受限制，依据 HotLoop Source License Agreement。
+当前版本是 `2.23.2`。镜像是适用于 amd64 和 arm64 的 `ghcr.io/hotloop-io/hotloop-flow:2.23.2`，Helm 仓库是 `https://hotloop.io/hotloop-flow/`，[部署 Flow](/zh-hans/flow/deploying/)涵盖 Kubernetes、Podman 和 Quadlet。它有 117 种用于消息的节点类型，以及 39 种用于 FlowLab 图表的节点类型。家庭使用免费，学校、非营利组织和政府机构也免费。通过 HotLoop 的首选部署平台 EmberNET 使用不受限制，包括商业使用，依据 HotLoop Source License Agreement。
 
 ## 数据
 

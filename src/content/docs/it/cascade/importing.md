@@ -1,6 +1,14 @@
 ---
-title: "Importare un flusso di lavoro"
-description: "Come portare in Cascade un flusso di lavoro esistente, che cosa viene riportato e che cosa l'importatore segnala di non aver potuto riportare."
+title: "Importa un workflow e vedi cosa rivedere"
+description: "Importa un workflow esistente in Cascade e leggi il report di ciò che passa e di ciò che arriva disattivato."
 ---
 
-`hotloop-cascade workflows convert export.json -o workflow.yaml --report report.json` converte un flusso di lavoro esportato come JSON da un altro strumento. Riporta ciò di cui può essere sicuro: i passaggi che conosce e le letture di campo nelle loro impostazioni. Tutto il resto arriva disattivato, con le impostazioni originali nelle sue note, e il report elenca ogni elemento e il motivo. Non trasforma mai un'espressione JavaScript in una supposizione su ciò che intendeva, e non porta mai credenziali, perché un'esportazione non le contiene: il report indica quale slot ha bisogno di quali. Poi `workflows import workflow.yaml` lo importa.
+Porta in Cascade i workflow che hai già costruito, con un report di ciò che è arrivato e di ciò che richiede la tua attenzione.
+
+Esegui questo per convertire un workflow esportato come JSON da un altro strumento:
+
+```sh
+hotloop-cascade workflows convert export.json -o workflow.yaml --report report.json
+```
+
+Porta ciò di cui è sicuro: i passi che conosce e le letture dei campi nelle loro impostazioni. Tutto il resto arriva disattivato, e le sue impostazioni originali restano nelle note. Il report elenca ogni caso e il motivo. Non trasforma mai un'espressione JavaScript in un'ipotesi su cosa intendesse. Non porta mai le credenziali, perché un'esportazione non ne contiene, quindi il report dice quale slot ne richiede quale. Poi `workflows import workflow.yaml` lo inserisce.

@@ -1,22 +1,24 @@
 ---
-title: "HotLoop Cascade : flux de travail"
-description: "Des flux de travail qui relient l'usine à tout le reste, avec points de reprise : un nouvel essai n'est qu'une ligne en base. Un binaire Go statique."
+title: "Cascade : jobs qui survivent à un reboot"
+description: "Faites parler l'usine à tout le reste avec des workflows à points de contrôle, où une nouvelle tentative est une ligne en base, dans un binaire Go statique."
 ---
 
-Cascade fait parler l'usine à tout le reste. Une alarme, un webhook, une planification, une nouvelle ligne ou une rafale MQTT devient un lot d'éléments, et ces éléments traversent des étapes qui appellent de vrais systèmes avec de vrais identifiants. Si une API tombe ou si la machine redémarre en cours de route, le travail se termine quand même, car chaque étape est enregistrée comme point de reprise et un nouvel essai est une ligne dans la base de données.
+Cascade fait parler l'usine à tout le reste, et la maintient en conversation quand une liaison casse. Une alarme, un webhook, un planning, une nouvelle ligne ou une rafale MQTT devient un lot d'éléments. Les éléments traversent des étapes qui appellent de vrais systèmes avec de vrais identifiants. Si la machine redémarre ou si un worker meurt en route, un autre worker reprend à la prochaine étape inachevée. Chaque étape terminée a un point de contrôle, donc le job reprend en moins d'une minute. Une étape interrompue s'exécute de nouveau avec la même clé d'idempotence. Si une API est en panne, une étape dotée d'une politique de nouvelle tentative attend et réessaie. Chaque nouvelle tentative est une ligne en base, elle survit donc à un redémarrage.
 
-C'est un seul binaire Go statique. SQLite sur une carte à bas coût, ou Postgres avec autant de workers que vous voulez sur k3s. Postgres sert aussi de file d'attente : pas de Redis à surveiller sur un cluster d'usine.
+C'est un seul binaire Go statique. Lancez-le sur SQLite sur une machine à bas coût, ou sur Postgres avec autant de workers k3s que vous voulez. Postgres sert aussi de file, donc un cluster d'usine n'a pas de Redis à exploiter.
 
-## Ce qu'il ne fait pas
+## Ce que Cascade garde sûr et ouvert
 
-**Il n'écrit pas sur vos équipements.** Cascade lit et s'abonne. Tout ce qui actionne une vanne ou change une consigne passe par Safe writes de HotLoop, donc son audit voit chaque écriture, quel que soit le flux de travail qui l'a lancée. Un moteur de flux avec une porte dérobée vers l'automate, c'est ainsi qu'une piste d'audit cesse d'être honnête.
+Cascade garde l'usine en conversation avec tout le reste, et quatre choix rendent cela sûr pour vos équipements et vos équipes.
 
-**Il n'exécute pas de JavaScript dans vos champs.** Les expressions de champ utilisent expr, le même petit langage que les automatisations de HotLoop. Elles ne peuvent toucher ni au système d'exploitation, ni au réseau, ni au système de fichiers, et elles se terminent toujours. JavaScript vit à un seul endroit, l'étape Code, qui s'exécute dans un processus séparé et cloisonné, sans secrets, sans réseau et sans système de fichiers. Le tenir hors de tous les autres champs garde aussi l'exécution de code à distance hors de ces champs.
+**Vos équipements ne bougent que par Safe writes.** Cascade lit et s'abonne, tandis que tout ce qui déplace une vanne ou change une consigne passe par Safe writes de HotLoop. L'audit de la porte voit donc chaque écriture, quel que soit le workflow qui l'a lancée. Votre piste d'audit reste honnête parce qu'aucun workflow n'a de porte dérobée vers l'automate.
 
-**Il ne bride rien.** SSO, MFA obligatoire, RBAC, audit, historique des versions, clés d'API restreintes et workers en haute disponibilité sont tous dans le même binaire. Il n'y a aucune vérification de licence nulle part dans le code.
+**Les expressions restent petites, sûres et finies.** Les expressions de champ utilisent expr, le même petit langage que celui des automatisations de HotLoop. Il se termine toujours et ne touche ni le système, ni le réseau, ni le système de fichiers, donc expr est sûr dans chaque champ. JavaScript vit à un seul endroit. L'étape Code l'exécute dans un processus séparé et cloisonné, sans secrets, sans réseau et sans système de fichiers. Garder JavaScript hors de tous les autres champs en écarte l'exécution de code à distance.
 
-**Il ne renvoie rien à la maison.** Pas de serveur de licences, pas de dépendance au cloud. La télémétrie est optionnelle, désactivée par défaut, et documentée champ par champ le jour où elle arrive.
+**Chaque fonction arrive chez tout le monde.** SSO, MFA imposée, RBAC, audit, historique des versions, clés d'API à portée limitée et workers haute disponibilité arrivent chez tout le monde. Il n'y a aucune vérification de licence dans le code, donc rien n'est repris plus tard.
 
-## Où aller ensuite
+**Cascade fonctionne sans le cloud.** Il n'y a ni serveur de licences ni dépendance au cloud. Les seules connexions qui quittent la machine sont les appels de vos étapes et l'endpoint OTLP que vous indiquez. Chaque appel d'une étape passe par une seule politique de sortie. Rien n'est envoyé nulle part tant que vous ne l'indiquez pas.
 
-[Exécuter Cascade](/fr/cascade/running/), l'exécuter [avec Podman Quadlet](/fr/cascade/quadlet/), ou lire [la feuille de route de Cascade](/fr/cascade/roadmap/). Vous l'utilisez dans une usine ? [Utiliser HotLoop en entreprise](/fr/business/) explique les licences et comment nous joindre.
+## Mettez Cascade au travail dans votre usine
+
+Chaque étape terminée a un point de contrôle, donc un job reprend là où il s'était arrêté après une panne. [Lancer Cascade](/fr/cascade/running/), le lancer [avec Podman Quadlet](/fr/cascade/quadlet/) ou lire [la feuille de route de Cascade](/fr/cascade/roadmap/). Vous l'utilisez dans une usine ? [Utiliser HotLoop en entreprise](/fr/business/) couvre les licences et la façon de nous joindre.

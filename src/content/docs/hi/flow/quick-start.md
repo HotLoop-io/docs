@@ -1,9 +1,9 @@
 ---
-title: "HotLoop Flow क्विक स्टार्ट"
-description: "HotLoop Flow को बिल्ड या रन करें, उसकी माँगी हुई एडमिन अकाउंट और क्रेडेंशियल सीक्रेट सेट करें, और सोर्स या इमेज से शुरू करें।"
+title: "क्विक स्टार्ट: पोर्ट 1880 पर Flow"
+description: "HotLoop Flow को बिल्ड या रन करें, उसे चाहिए एडमिन अकाउंट और क्रेडेंशियल सीक्रेट सेट करें, और पोर्ट 1880 पर एडिटर खोलें।"
 ---
 
-सोर्स से:
+Flow से पोर्ट 1880 पर उसका एडिटर परोसवाएँ, उस एडमिन अकाउंट और क्रेडेंशियल सीक्रेट के साथ जो उसे शुरू होने के लिए चाहिए। इसे सोर्स से बिल्ड करें:
 
 ```bash
 cd web && npm install && npm run build && cd ..
@@ -17,23 +17,26 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)"
 ./hotloop-flow
 ```
 
-एडिटर बिल्ड पहले आता है और वैकल्पिक नहीं है। बंडल `go:embed` से जुड़ा होता है, इसलिए उसके बिना Go बिल्ड बिना एडिटर वाली बाइनरी बनाने के बजाय किसी पैटर्न के न मिलने पर विफल हो जाता है।
+पहले एडिटर बिल्ड करें। बंडल `go:embed` से जुड़ा होता है, इसलिए Go बिल्ड तभी सफल होता है जब बंडल मौजूद हो। इससे बनने वाली हर बाइनरी के भीतर एडिटर होता है।
 
-या यह सब छोड़ दें:
+या प्रकाशित इमेज चलाएँ और बिल्ड छोड़ दें:
 
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
   -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH='<bcrypt hash>' \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.22.0
+  ghcr.io/hotloop-io/hotloop-flow:2.23.2
 ```
 
-हैश `podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.22.0 hash-password -password 'something-long'` से बनाएँ। इमेज distroless है, बिना root के चलती है और उसमें शेल नहीं है, इसलिए `exec` करने के लिए कुछ नहीं है और कोड एक्ज़ीक्यूशन पा लेने वाले के लिए आगे बढ़ने का कोई सहारा नहीं।
+हैश `podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.23.2 hash-password -password 'something-long'` से बनाएँ। इमेज distroless है और बिना root के चलती है, उसके अंदर कोई शेल नहीं है। `exec` करने को कुछ नहीं है और आगे बढ़ने का कोई ज़रिया नहीं।
 
-फिर <http://localhost:1880> खोलें। डेटा डायरेक्टरी में `flows.json` डालें और रीस्टार्ट करें, या सीधे एडिटर में फ़्लो बनाएँ। एडिटर Astro है जिसमें Svelte आइलैंड सादे TypeScript और नेटिव SVG के कैनवास पर हैं, बाइनरी के भीतर स्टैटिक फ़ाइलों के रूप में बने हुए: 190.7 kB JS और 30.1 kB CSS मिनिफ़ाइड, gzip में 62.5 kB और 6.8 kB, `npm run build` के बाद `web/dist/_astro` से पढ़े गए। इसमें से कुछ भी कहीं से फ़ेच नहीं होता, इसलिए यह बिना इंटरनेट वाली मशीन पर चलता है।
+एडिटर में फ़्लो बनाने के लिए <http://localhost:1880> खोलें। या डेटा डायरेक्टरी में `flows.json` डालकर रीस्टार्ट करें। एडिटर Astro है, जिसमें सादे TypeScript और नेटिव SVG के कैनवास पर Svelte आइलैंड हैं। यह बाइनरी के भीतर स्टैटिक फ़ाइलों के रूप में बनता है, इसलिए बिना इंटरनेट वाले बॉक्स पर भी चलता है। `npm run build` के बाद `web/dist/_astro` से पढ़ने पर उसका आकार है:
 
-## कमांड
+- JS: 62.5 kB gzip किया हुआ, 190.7 kB minify किया हुआ
+- CSS: 6.8 kB gzip किया हुआ, 30.1 kB minify किया हुआ
+
+## बाइनरी जो हर कमांड चलाती है
 
 | कमांड | क्या करती है |
 |---|---|

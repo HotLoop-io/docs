@@ -1,9 +1,9 @@
 ---
-title: "Inicio rápido de HotLoop Flow"
-description: "Compile o ejecute HotLoop Flow, defina la cuenta de administrador y el secreto de credenciales que exige, y arránquelo desde el código o la imagen."
+title: "Inicio rápido: Flow en el puerto 1880"
+description: "Compile o ejecute HotLoop Flow, defina la cuenta de administrador y el secreto de credenciales que necesita, y abra el editor en el puerto 1880."
 ---
 
-Desde el código fuente:
+Haga que Flow sirva su editor en el puerto 1880, con la cuenta de administrador y el secreto de credenciales que necesita para arrancar. Compílelo desde el código fuente:
 
 ```bash
 cd web && npm install && npm run build && cd ..
@@ -17,23 +17,26 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)"
 ./hotloop-flow
 ```
 
-La compilación del editor va primero y no es opcional. El paquete se incrusta con `go:embed`, así que una compilación de Go sin él falla por un patrón que falta en lugar de producir un binario sin editor.
+Compile primero el editor. El paquete se incrusta con `go:embed`, así que una compilación de Go solo tiene éxito cuando el paquete existe. Cada binario que produce lleva el editor dentro.
 
-O sáltese todo eso:
+O ejecute la imagen publicada y sáltese la compilación:
 
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
   -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH='<bcrypt hash>' \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.22.0
+  ghcr.io/hotloop-io/hotloop-flow:2.23.2
 ```
 
-Genere el hash con `podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.22.0 hash-password -password 'something-long'`. La imagen es distroless sin root y no tiene shell, así que no hay nada donde hacer `exec` ni nada que alguien con ejecución de código pueda usar para pivotar.
+Genere el hash con `podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.23.2 hash-password -password 'something-long'`. La imagen es distroless y corre sin root, sin shell dentro. No hay nada en lo que hacer `exec` y nada desde donde pivotar.
 
-Después abra <http://localhost:1880>. Deje un `flows.json` en el directorio de datos y reinicie, o construya el flujo directamente en el editor. El editor es Astro con islas Svelte sobre un lienzo de TypeScript simple y SVG nativo, compilado a archivos estáticos dentro del binario: 190.7 kB de JS y 30.1 kB de CSS minificados, 62.5 kB y 6.8 kB comprimidos con gzip, leídos de `web/dist/_astro` tras `npm run build`. Nada de él se descarga de ninguna parte, así que funciona en una máquina sin internet.
+Abra <http://localhost:1880> para construir el flujo en el editor. O deje un `flows.json` en el directorio de datos y reinicie. El editor es Astro con islas de Svelte sobre un lienzo de TypeScript puro y SVG nativo. Se compila a archivos estáticos dentro del binario, así que funciona en un equipo sin internet. Leído de `web/dist/_astro` después de `npm run build`, su tamaño es:
 
-## Los comandos
+- JS: 62.5 kB comprimido con gzip, 190.7 kB minificado
+- CSS: 6.8 kB comprimido con gzip, 30.1 kB minificado
+
+## Todos los comandos que ejecuta el binario
 
 | Comando | Qué hace |
 |---|---|

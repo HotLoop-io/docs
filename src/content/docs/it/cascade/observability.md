@@ -1,8 +1,17 @@
 ---
-title: "Tenerlo sotto controllo"
-description: "Stato, prontezza, metriche Prometheus e trace per ogni esecuzione e passaggio, così un lavoro bloccato compare su un grafico e non in un reclamo."
+title: "Individua un job bloccato in anticipo"
+description: "Leggi salute, prontezza, metriche Prometheus e tracce di ogni esecuzione e passo, e vedi un job bloccato su un grafico, non in una lamentela."
 ---
 
-`/healthz` indica che il processo è attivo. `/readyz` indica che può svolgere il suo lavoro: il database risponde e ha lo schema di cui questo binario ha bisogno. `/metrics` è Prometheus: esecuzioni per stato e quanto sono durate, il tempo speso in ogni tipo di passaggio, quante esecuzioni sono in coda, in corso o in attesa e da quanto aspetta la più vecchia, la latenza dei webhook, gli errori di rinnovo OAuth e quali trigger tengono una connessione. Condividono l'indirizzo principale oppure hanno un indirizzo proprio con `HOTLOOP_CASCADE_OPS_LISTEN` (un worker non ha altro indirizzo e usa `:8081`). `HOTLOOP_CASCADE_METRICS_TOKEN` fa richiedere a `/metrics` un token bearer.
+Vedi un job bloccato su un grafico prima che diventi una lamentela. `/healthz` dice che il processo è attivo. `/readyz` dice che può fare il suo lavoro: il database risponde e ha lo schema che serve a questo binario. `/metrics` è Prometheus e riporta:
 
-Ogni esecuzione è una trace OpenTelemetry con uno span per ogni passaggio. Indicare un endpoint OTLP con le variabili standard (`OTEL_EXPORTER_OTLP_ENDPOINT` e la sua famiglia) e gli span vengono inviati lì; se non ne è indicato nessuno, non viene inviato nulla. L'id della trace è l'id dell'esecuzione, oppure la trace di chi chiama quando un webhook arriva con un `traceparent`, e il passaggio HTTP ne inoltra una a ciò che chiama.
+- le esecuzioni per stato e quanto sono durate
+- il tempo speso in ogni tipo di passo
+- quante esecuzioni sono in coda, in corso o in attesa, e da quanto aspetta la più vecchia
+- la latenza dei webhook
+- i fallimenti di rinnovo OAuth
+- quali trigger tengono una connessione
+
+I tre endpoint condividono l'indirizzo principale, oppure ne usano uno proprio con `HOTLOOP_CASCADE_OPS_LISTEN`. Un worker non ha altro indirizzo, quindi usa `:8081`. Imposta `HOTLOOP_CASCADE_METRICS_TOKEN` e `/metrics` chiede un token bearer.
+
+Ogni esecuzione è una traccia OpenTelemetry con uno span per ogni passo. Indica un endpoint OTLP con le variabili standard (`OTEL_EXPORTER_OTLP_ENDPOINT` e la sua famiglia) e gli span vanno lì. Se non ne indichi nessuno, non viene inviato nulla. L'id della traccia è l'id dell'esecuzione, oppure la traccia del chiamante quando un webhook arriva con un `traceparent`. Il passo HTTP ne inoltra uno a ciò che chiama.

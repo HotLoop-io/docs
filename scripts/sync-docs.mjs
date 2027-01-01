@@ -444,6 +444,8 @@ function transform(page) {
   });
   body = levelHeadings(body);
   body = applyLens(e.slug, body, LENS_GLOBAL, LENS_PAGE[e.slug], false, LENS_PRE[e.slug]);
+  // Eric's Language Guide 14.3 spells it EmberNET in prose. The house rule above and the lens rules still match the older spelling, so the switch comes last.
+  body = withMasked(body, (t) => t.replace(/\bEmberNet\b/g, 'EmberNET'));
   // Words that may not survive on the site.
   const banned = [[/Home Assistant/i, 'Home Assistant'], [/Apache[- ]?2/i, 'Apache-2.0']];
   for (const [re, name] of banned) if (!(name === 'Home Assistant' && NAMES_HOME_ASSISTANT.has(e.slug)) && re.test(body)) fail(`${e.slug}: "${name}" survived the rules. Add a rule in scripts/sync-manifest.mjs.`);

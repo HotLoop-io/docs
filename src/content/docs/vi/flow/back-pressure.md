@@ -1,9 +1,9 @@
 ---
-title: "Giới hạn hàng đợi"
-description: "Một mức trần cho mọi hàng đợi, một chính sách cho điều xảy ra ở mức trần và một biểu đồ về mọi tin nhắn không vừa, trước khi nó thành một lần bị OOM kill."
+title: "Trần hàng đợi ngăn OOM kill"
+description: "Đặt trần cho mọi hàng đợi, chọn điều xảy ra ở trần, và xem trên biểu đồ mọi thông điệp không vừa trước khi nó thành một OOM kill."
 ---
 
-Đây là toàn bộ dự án. Lỗi điển hình của một công cụ chạy luồng trên hộp biên là một pod âm thầm phình ra cho tới khi kubelet giết nó, và nhật ký nó để lại chẳng giải thích gì cho người đang cầm máy nhắn tin. Vì vậy mọi nơi có thể tích tụ một tin nhắn hay một byte đều có mức trần, và mỗi mức trần là một quyết định được viết ra và ghi tài liệu trong [Tương thích với Node-RED](/vi/flow/compatibility/), chứ không phải một giới hạn chúng tôi đặt ra rồi không bao giờ nhắc tới.
+Lỗi điển hình của một công cụ luồng trên thiết bị biên là một pod phình ra cho đến khi Kubernetes giết nó. Nhật ký nó để lại không giải thích gì cho người đang cầm máy trực. Vì vậy Flow đặt trần ở mọi nơi một thông điệp hay một byte có thể dồn lại. Độ dài hàng đợi, đỉnh cao nhất, lượt gửi bị chặn và số bị bỏ của từng nút là các số liệu bạn có thể vẽ biểu đồ và đặt cảnh báo. Flow cũng đặt giới hạn bộ nhớ Go ở 85 phần trăm giới hạn của container, nên bộ thu gom rác làm việc mạnh hơn khi heap đến gần. Mỗi trần là một quyết định được viết ra và tài liệu hóa trong [khả năng tương thích với Node-RED](/vi/flow/compatibility/), nên không giới hạn nào là điều bất ngờ.
 
 | Thứ có thể tích tụ | Thứ chặn nó lại |
 |---|---|
@@ -18,7 +18,7 @@ description: "Một mức trần cho mọi hàng đợi, một chính sách cho 
 | Kết nối và khung TCP | Có biên |
 | Hàng đợi gửi WebSocket | Có biên; máy khách chậm sẽ bị ngắt |
 
-Các chính sách tràn, đặt toàn cục và có thể ghi đè theo từng nút:
+Bạn đặt chính sách tràn ở cấp toàn cục và ghi đè theo từng nút:
 
 | Chính sách | Điều gì xảy ra |
 |---|---|
@@ -27,20 +27,20 @@ Các chính sách tràn, đặt toàn cục và có thể ghi đè theo từng n
 | `drop-oldest` | Phần đầu hàng đợi bị đẩy đi để lấy chỗ. Được đếm và thông báo. Dành cho "chỉ giá trị đọc mới nhất mới quan trọng". |
 | `error` | Việc gửi bị từ chối và được chuyển tới một nút Catch, để luồng tự quyết định. |
 
-Không có gì bị vứt đi trong im lặng. Mỗi lần loại bỏ đều được đếm, đẩy tới trình soạn thảo như một sự kiện và xuất ra như một chỉ số mà bạn có thể đặt cảnh báo. Khi một giới hạn bị chạm tới, bạn biết qua một biểu đồ, không phải qua một người vận hành.
+Mỗi lần bỏ đều được đếm, đẩy sang trình chỉnh sửa như một sự kiện, và xuất ra thành số liệu để bạn đặt cảnh báo. Khi một giới hạn chạm, bạn biết qua một biểu đồ chứ không phải từ một người vận hành.
 
-## Một goroutine cho mỗi nút
+## Một nút bận không bao giờ làm chậm phần còn lại của luồng
 
-Mỗi bản sao nút có goroutine riêng và hộp thư đến riêng. Có thứ tự trong một nút, song song giữa các nút. Một nút Function làm việc thật chiếm một lõi trong khi trình soạn thảo, API, websocket và mọi luồng khác vẫn tiếp tục chạy.
+Mỗi bản thể nút có goroutine riêng và hộp thư đến riêng. Thông điệp giữ thứ tự trong một nút và chạy song song giữa các nút. Một nút Function làm việc thật chiếm một lõi, nên trình chỉnh sửa, API, websocket và mọi luồng khác vẫn tiếp tục chạy.
 
-## Mỗi bên nhận có bản sao riêng
+## Hai nhánh không bao giờ làm hỏng thông điệp của nhau
 
-Khi một dây rẽ nhánh, mọi nút ở đầu bên kia nhận bản sao riêng của tin nhắn, nên hai nhánh đều tưởng mình sở hữu nó cũng không thể làm hỏng nhau, và một nhánh không bao giờ hành xử khác với các nhánh anh em giống hệt chỉ vì thứ tự bạn nối dây. Đó là một lỗi chỉ tái hiện vào các ngày thứ Ba, và ở đây nó không tồn tại.
+Khi một đường nối tỏa ra, mỗi nút ở đầu kia nhận bản sao riêng của thông điệp. Hai nhánh đều tưởng mình sở hữu nó cũng không thể làm hỏng nhau. Thứ tự bạn đấu các nhánh không bao giờ thay đổi cách một nhánh anh em hoạt động, nên ở đây không thể có lỗi phụ thuộc thứ tự.
 
-Nó không miễn phí. Sao chép một tin nhắn nhỏ (một giá trị đọc và một chủ đề) tốn 411 đến 453 ns và 680 byte, và một chuỗi năm nút chuyển một tin nhắn mỗi 1,14 đến 1,40 µs, đã tính cả bản sao. Chỗ sao chép đau là nội dung nhị phân lớn: một bộ đệm 1 MiB tốn 128 đến 156 µs và thêm một megabyte trên heap cho mỗi bên nhận. Vì vậy nội dung nhị phân lớn đi dưới dạng `ImmutableBytes`, chia sẻ bộ đệm thay vì sao chép: **250 đến 279 ns và 360 byte cho cùng tin nhắn 1 MiB đó.** Các nút tệp và HTTP đã giao nội dung nhị phân theo cách này, nên bạn có nó mà không cần yêu cầu.
+Sao chép một thông điệp nhỏ (một số đọc và một topic) mất từ 411 đến 453 ns và 680 byte. Một chuỗi năm nút chuyển một thông điệp mỗi 1.14 đến 1.40 µs, đã gồm cả sao chép. Sao chép có ý nghĩa với tải nhị phân lớn. Một bộ đệm 1 MiB tốn từ 128 đến 156 µs và thêm một megabyte trên heap cho mỗi bên nhận. Vì vậy các tải nhị phân lớn đi dưới dạng `ImmutableBytes`, dùng chung bộ đệm thay vì sao chép. Cùng thông điệp 1 MiB đó chỉ tốn **từ 250 đến 279 ns và 360 byte.** Các nút tệp và HTTP đã trao tải nhị phân theo cách này, nên bạn có nó mà không cần yêu cầu.
 
-## Ngữ cảnh biết đếm
+## Bộ đếm luôn đúng khi tải cao và sống sót qua khởi động lại
 
-Ngữ cảnh luồng và ngữ cảnh toàn cục có `get` và `set`, cũng như `CompareAndSwap`, `Increment` và `Update`. Hai nhánh cùng làm get-modify-set trên một bộ đếm sẽ tranh nhau và mất các lần cập nhật, và chỉ với get và set thì không làm gì được. Với `Increment` thì không có gì để tranh.
+Ngữ cảnh luồng và ngữ cảnh toàn cục có `get` và `set`, và cả `CompareAndSwap`, `Increment` và `Update`. Hai nhánh cùng đọc, sửa, ghi một bộ đếm sẽ tranh nhau và mất bản cập nhật. Với `Increment` thì không có gì để tranh.
 
-Và nó sống sót qua khởi động lại. Ngữ cảnh luồng, toàn cục và nút nằm trong một tệp SQLite trên ổ lưu trữ, được nạp khi một phạm vi được dùng lần đầu và ghi trễ, nên một bộ đếm hay chốt trong luồng vẫn ở nơi bạn để lại khi pod quay về. Các phép toán nguyên tử là cùng một đoạn mã như trước. Các thay đổi được gom thành một lần ghi mỗi ba mươi giây và một giá trị được đặt về đúng giá trị cũ thì không ghi gì, vì chúng tôi quan tâm điều này tác động thế nào tới thẻ SD hơn là tỏ ra khôn khéo. Dừng sạch sẽ ghi mọi thứ; `kill -9` mất tối đa ba mươi giây đó, và `store.context.flushInterval` là núm chỉnh. Chi tiết, và cái giá với một thẻ, nằm ở [docs/durable](/vi/flow/durable-state/).
+Ngữ cảnh cũng sống sót qua khởi động lại. Ngữ cảnh luồng, toàn cục và nút nằm trong một tệp SQLite trên volume. Mỗi phạm vi được nạp khi dùng lần đầu và ghi trễ. Một bộ đếm hay một chốt trong luồng vẫn ở chỗ bạn để lại khi pod trở về. Các thao tác nguyên tử là cùng một đoạn mã như trước. Các thay đổi được gom thành một lần ghi mỗi ba mươi giây. Một giá trị được đặt về đúng giá trị cũ thì không ghi gì, nên thẻ SD chỉ thấy các thay đổi thật. Dừng êm sẽ ghi tất cả. Một `kill -9` giữ lại mọi thứ đến lô cuối, và `store.context.flushInterval` đặt khoảng đó. Chi tiết, và chi phí đối với một thẻ, nằm trong [docs/durable](/vi/flow/durable-state/).

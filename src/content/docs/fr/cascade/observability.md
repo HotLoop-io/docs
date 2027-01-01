@@ -1,8 +1,17 @@
 ---
-title: "La surveillance"
-description: "Santé, disponibilité, métriques Prometheus et traces par exécution et par étape : un travail bloqué se voit sur un graphique, pas dans une plainte."
+title: "Repérez un job bloqué avant la plainte"
+description: "Lisez santé, disponibilité, métriques Prometheus et traces de chaque exécution et étape, et voyez un job bloqué sur un graphe, pas dans une plainte."
 ---
 
-`/healthz` indique que le processus est en marche. `/readyz` indique qu'il peut faire son travail : la base de données répond et a le schéma dont ce binaire a besoin. `/metrics` est au format Prometheus : exécutions par statut et leur durée, temps passé dans chaque type d'étape, nombre d'exécutions en file, en cours ou en attente et depuis combien de temps la plus ancienne attend, latence des webhooks, échecs de renouvellement OAuth et déclencheurs qui tiennent une connexion. Ils partagent l'adresse principale, ou ont une adresse à eux avec `HOTLOOP_CASCADE_OPS_LISTEN` (un worker n'a pas d'autre adresse et utilise `:8081`). `HOTLOOP_CASCADE_METRICS_TOKEN` fait exiger un jeton porteur à `/metrics`.
+Voyez un job bloqué sur un graphe avant qu'il devienne une plainte. `/healthz` dit que le processus tourne. `/readyz` dit qu'il peut faire son travail : la base répond et possède le schéma dont ce binaire a besoin. `/metrics` est du Prometheus et rapporte :
 
-Chaque exécution est une trace OpenTelemetry avec un span par étape. Indiquez un point de terminaison OTLP avec les variables standard (`OTEL_EXPORTER_OTLP_ENDPOINT` et sa famille) et les spans y sont envoyés ; si aucun n'est indiqué, rien n'est envoyé. L'identifiant de trace est celui de l'exécution, ou la trace de l'appelant quand un webhook arrive avec un `traceparent`, et l'étape HTTP en transmet un à ce qu'elle appelle.
+- les exécutions par statut et leur durée
+- le temps passé dans chaque type d'étape
+- combien d'exécutions sont en file, en cours ou en attente, et depuis combien de temps attend la plus ancienne
+- la latence des webhooks
+- les échecs de renouvellement OAuth
+- quels déclencheurs gardent une connexion
+
+Les trois endpoints partagent l'adresse principale, ou prennent une adresse à eux avec `HOTLOOP_CASCADE_OPS_LISTEN`. Un worker n'a pas d'autre adresse, il utilise donc `:8081`. Définissez `HOTLOOP_CASCADE_METRICS_TOKEN` et `/metrics` demande un jeton bearer.
+
+Chaque exécution est une trace OpenTelemetry avec un span par étape. Indiquez un endpoint OTLP avec les variables standard (`OTEL_EXPORTER_OTLP_ENDPOINT` et sa famille) et les spans y partent. Sans endpoint indiqué, rien n'est envoyé. L'id de trace est celui de l'exécution, ou la trace de l'appelant quand un webhook arrive avec un `traceparent`. L'étape HTTP en transmet un à ce qu'elle appelle.

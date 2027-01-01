@@ -1,9 +1,9 @@
 ---
-title: "Límites de cola"
-description: "Un techo en cada cola, una política para lo que ocurre en el techo y un gráfico de cada mensaje que no cupo, antes de que acabe en un cierre por memoria."
+title: "Techos de cola que evitan los OOM kill"
+description: "Ponga un techo a cada cola, elija qué pasa al alcanzarlo y vea en una gráfica cada mensaje que no cupo antes de que se convierta en un OOM kill."
 ---
 
-Este es todo el proyecto. El fallo típico de un motor de flujos en una caja de borde es un pod que se infla en silencio hasta que el kubelet lo mata, y el registro que deja no le explica nada a quien tiene el localizador. Por eso cada lugar donde pueden acumularse un mensaje o un byte tiene un techo, y cada techo es una decisión escrita y documentada en [Compatibilidad con Node-RED](/es/flow/compatibility/), no un límite que pusimos y nunca mencionamos.
+El fallo típico de un motor de flujos en un equipo de borde es un pod que se infla hasta que Kubernetes lo mata. El registro que deja no le explica nada a quien tiene el busca en la mano. Por eso Flow pone un techo en cada lugar donde puede acumularse un mensaje o un byte. La longitud de cola, la marca máxima, los envíos bloqueados y los descartes de cada nodo son métricas que usted puede graficar y sobre las que puede alertar. Flow también fija su límite de memoria de Go en el 85 por ciento del límite del contenedor, de modo que el recolector trabaja más a medida que el heap se acerca. Cada techo es una decisión escrita y documentada en [compatibilidad con Node-RED](/es/flow/compatibility/), así que ningún tope es nunca una sorpresa.
 
 | Qué puede acumularse | Qué lo detiene |
 |---|---|
@@ -18,7 +18,7 @@ Este es todo el proyecto. El fallo típico de un motor de flujos en una caja de 
 | Conexiones y tramas TCP | Acotadas |
 | Colas de envío de WebSocket | Acotadas; un cliente lento se desconecta |
 
-Las políticas de desbordamiento, definidas de forma global y modificables por nodo:
+Usted define la política de desbordamiento de forma global y la cambia por nodo:
 
 | Política | Qué ocurre |
 |---|---|
@@ -27,20 +27,20 @@ Las políticas de desbordamiento, definidas de forma global y modificables por n
 | `drop-oldest` | Sale la cabeza de la cola para hacer sitio. Se cuenta y se anuncia. Para "solo importa la última lectura". |
 | `error` | Se rechaza el envío y se eleva a un nodo Catch, para que el flujo decida. |
 
-Nada se tira en silencio. Cada descarte se cuenta, se envía al editor como un evento y se exporta como una métrica sobre la que puede crear alertas. Cuando un límite se alcanza, se entera por un gráfico, no por un operador.
+Cada descarte se cuenta, se envía al editor como evento y se exporta como métrica sobre la que puede alertar. Cuando un límite actúa, usted se entera por una gráfica, no por un operador.
 
-## Una goroutine por nodo
+## Un nodo ocupado nunca frena el resto del flujo
 
-Cada instancia de nodo tiene su propia goroutine y su propia bandeja de entrada. Ordenado dentro de un nodo, en paralelo entre nodos. Un nodo Function que hace trabajo real ocupa un núcleo mientras el editor, la API, el websocket y todos los demás flujos siguen avanzando.
+Cada instancia de nodo tiene su propia goroutine y su propia bandeja de entrada. Los mensajes se mantienen en orden dentro de un nodo y corren en paralelo entre nodos. Un nodo Function que hace trabajo real ocupa un núcleo, así que el editor, la API, el websocket y todos los demás flujos siguen avanzando.
 
-## Cada destinatario recibe su propia copia
+## Dos ramas nunca pueden corromper el mensaje de la otra
 
-Cuando un cable se bifurca, cada nodo al otro extremo recibe su propia copia del mensaje, de modo que dos ramas que creen que son dueñas de él no pueden corromperse entre sí, y una rama nunca se comporta distinto de sus hermanas de aspecto idéntico por el orden en que las conectó. Es un fallo que se reproduce los martes, y aquí no existe.
+Cuando un cable se bifurca, cada nodo del otro extremo recibe su propia copia del mensaje. Dos ramas que creen ser dueñas del mensaje no pueden corromperse entre sí. El orden en que cableó las ramas nunca cambia el comportamiento de una hermana, así que aquí no pueden aparecer errores que dependan del orden.
 
-No es gratis. Copiar un mensaje pequeño (una lectura y un tema) cuesta de 411 a 453 ns y 680 bytes, y una cadena de cinco nodos mueve un mensaje cada 1,14 a 1,40 µs, copias incluidas. Donde copiar duele es en una carga útil binaria grande: un búfer de 1 MiB cuesta de 128 a 156 µs y otro megabyte en el heap por cada destinatario. Por eso las cargas útiles binarias grandes viajan como `ImmutableBytes`, que comparte el búfer en lugar de copiarlo: **de 250 a 279 ns y 360 bytes para el mismo mensaje de 1 MiB.** Los nodos de archivo y HTTP ya entregan así las cargas útiles binarias, de modo que lo obtiene sin pedirlo.
+Copiar un mensaje pequeño (una lectura y un topic) cuesta de 411 a 453 ns y 680 bytes. Una cadena de cinco nodos mueve un mensaje cada 1.14 a 1.40 µs, copias incluidas. Copiar importa con una carga binaria grande. Un búfer de 1 MiB cuesta de 128 a 156 µs y otro megabyte en el heap por cada destinatario. Por eso las cargas binarias grandes viajan como `ImmutableBytes`, que comparte el búfer en lugar de copiarlo. El mismo mensaje de 1 MiB cuesta **de 250 a 279 ns y 360 bytes.** Los nodos de archivo y HTTP ya entregan las cargas binarias así, de modo que lo obtiene sin pedirlo.
 
-## Contexto que sabe contar
+## Los contadores siguen siendo correctos bajo carga y sobreviven a un reinicio
 
-El contexto de flujo y el global tienen `get` y `set`, y también `CompareAndSwap`, `Increment` y `Update`. Dos ramas que hacen get-modify-set sobre un mismo contador compiten entre sí y pierden actualizaciones, y con get y set solos no hay nada que hacer. Con `Increment` no hay nada que compita.
+El contexto de flujo y el global tienen `get` y `set`, y también `CompareAndSwap`, `Increment` y `Update`. Dos ramas que hacen leer-modificar-escribir sobre un mismo contador compiten entre sí y pierden actualizaciones. Con `Increment` no hay nada que compita.
 
-Y sobrevive a un reinicio. El contexto de flujo, global y de nodo vive en un archivo SQLite en el volumen, se carga la primera vez que se usa un ámbito y se escribe con retraso, de modo que un contador o un pestillo en un flujo está donde lo dejó cuando el pod vuelve. Las operaciones atómicas son el mismo código de antes. Los cambios se agrupan en una escritura cada treinta segundos y un valor que se establece a lo que ya era no escribe nada, porque nos importa más lo que esto le hace a una tarjeta SD que lucirnos con ingenio. Una parada limpia lo escribe todo; un `kill -9` pierde hasta esos treinta segundos, y `store.context.flushInterval` es el ajuste. Los detalles, y lo que le cuesta a una tarjeta, están en [docs/durable](/es/flow/durable-state/).
+El contexto también sobrevive a un reinicio. El contexto de flujo, global y de nodo vive en un archivo SQLite del volumen. Cada ámbito se carga al usarse por primera vez y escribe en diferido. Un contador o un pestillo de un flujo está donde lo dejó cuando el pod vuelve. Las operaciones atómicas son el mismo código de antes. Los cambios se agrupan en una escritura cada treinta segundos. Un valor que se fija a lo que ya era no escribe nada, así que una tarjeta SD solo ve cambios reales. Una parada limpia lo escribe todo. Un `kill -9` conserva todo hasta el último lote, y `store.context.flushInterval` fija ese intervalo. Los detalles, y lo que cuesta a una tarjeta, están en [docs/durable](/es/flow/durable-state/).

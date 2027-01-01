@@ -1,11 +1,11 @@
 ---
-title: "HotLoop Flow, công cụ luồng trực quan"
+title: "Flow: đấu nối, xem xét như mã"
 description: "Công cụ luồng trực quan cho nhà máy trong một tệp nhị phân Go, mỗi hàng đợi có trần, bản triển khai xem xét được, luồng Node-RED hiện có nạp nguyên vẹn."
 ---
 
 **Đấu dây cho nhà máy. Xem xét nó như xem xét mã.**
 
-HotLoop Flow là công cụ luồng trực quan cho nhà máy, viết bằng Go. Bạn đấu nối cảm biến, broker, PLC và cơ sở dữ liệu trên một canvas, và nó chạy các đường nối đó trong một tệp nhị phân tĩnh đủ nhỏ cho một chiếc bo mạch, với bộ lập lịch không đổ khi một cảm biến bắt đầu gửi nhanh hơn thứ đọc nó.
+Công cụ luồng của bạn không bao giờ nên là lý do khiến một dây chuyền im lặng. HotLoop Flow là công cụ luồng trực quan viết bằng Go. Bạn đấu nối cảm biến, broker, PLC và cơ sở dữ liệu trên một canvas, và Flow chạy các đường nối đó trong một tệp nhị phân tĩnh. Tệp nhị phân này vừa với một thiết bị giá rẻ. Bộ lập lịch của nó vẫn tiếp tục chạy khi một cảm biến gửi nhanh hơn thứ đọc nó.
 
 ## Giải pháp thay thế Node-RED và giải pháp thay thế LabVIEW
 
@@ -23,17 +23,17 @@ Bạn muốn công việc của LabVIEW trên sàn nhà máy. HotLoop tương th
 
 [Giải pháp thay thế Node-RED](https://hotloop.io/node-red-alternative/) giữ nguyên `flows.json` của bạn, còn [giải pháp thay thế LabVIEW](https://hotloop.io/labview-alternative/) bắt đầu từ các VI của bạn trong FlowLab. Cả hai đều đọc nhà máy bạn đang vận hành.
 
-Trong một đêm tồi tệ, điều đó có nghĩa là:
+Đây là những gì bạn nhận được trong một đêm tồi tệ:
 
-- **Mỗi hàng đợi đều có trần, và mỗi thông điệp không vừa đều được đếm.** Một cảm biến nhanh đặt trước một historian chậm sẽ dồn lại, chặn hoặc bỏ theo chính sách bạn đã chọn, và điều đó hiện trên biểu đồ trước khi hiện ra thành một OOM kill mà nhật ký không có gì.
-- **Historian ngừng một giờ không làm bạn mất một giờ.** Đánh dấu một đường nối là bền vững, và khi nút phía sau ngừng nhận thông điệp, chúng được ghi xuống đĩa theo thứ tự, và vẫn còn đó sau một lệnh `kill -9`. Khi mọi thứ khỏe, không có gì được ghi. [Lưu và chuyển tiếp](/vi/flow/store-and-forward/) đã được kiểm chứng với một InfluxDB thật bị dừng mười phút.
-- **Mỗi nút chạy riêng.** Một goroutine cho mỗi nút, nên một nút Function đang xử lý một tải lớn chỉ tốn của bạn một lõi, không ảnh hưởng đến trình soạn thảo và mọi luồng khác trên máy.
-- **Tệp luồng là thứ xem xét được.** Nó được nạp và lưu từng byte một, sửa một thuộc tính chỉ là một diff một dòng, và mỗi lần lưu đều nguyên tử với ba bản sao lưu phía sau. Mỗi lần triển khai là [một bản ghi](/vi/flow/deploys/): ai, khi nào, vì sao và đúng từng byte, và hai bản ghi bất kỳ có thể [so sánh từng nút](/vi/flow/deploys/#phần-khác-biệt-đọc-như-một-buổi-review), trong API, trên dòng lệnh và trong `git diff`. Bản nào cũng có thể [khôi phục](/vi/flow/deploys/#đặt-nó-trở-lại), gồm cả thông tin xác thực.
-- **Nó không khởi động khi chưa khóa.** Thiếu xác thực là lỗi khi khởi động, không phải giá trị mặc định. Nút `exec` được giao ở trạng thái tắt, các nút tệp bị giới hạn trong thư mục dữ liệu, và thông tin xác thực được mã hóa AES-256-GCM dưới khóa Argon2id.
+- **Mỗi hàng đợi có một trần, và Flow đếm mọi thông điệp không vừa.** Một cảm biến nhanh đặt trước một historian chậm sẽ dồn lại, chặn hoặc bỏ theo chính sách bạn chọn. Độ dài hàng đợi, đỉnh cao nhất và số lượng bị bỏ của từng nút hiện trên biểu đồ, nên bạn thấy trước.
+- **Khi historian ngừng một giờ, số đọc của bạn chờ trên đĩa.** Đánh dấu một đường nối là bền và, khi nút phía sau ngừng nhận thông điệp, chúng được ghi ra đĩa theo thứ tự. Chúng vẫn còn sau một lệnh `kill -9`. Khi nút còn khỏe, không có gì được ghi. [Lưu rồi chuyển tiếp](/vi/flow/store-and-forward/) đã được kiểm chứng với một InfluxDB thật bị dừng mười phút.
+- **Mỗi nút chạy độc lập.** Một goroutine cho mỗi nút, nên một nút Function đang nhai một tải lớn chỉ tốn của bạn một lõi. Trình chỉnh sửa và mọi luồng khác trên thiết bị vẫn tiếp tục chạy.
+- **Tệp luồng đọc như mã mà bạn có thể xem xét.** Nó được nạp và lưu từng byte, nên sửa một thuộc tính chỉ là một diff một dòng. Mỗi lần lưu là nguyên tử, với ba bản sao lưu phía sau. Mỗi lần triển khai là [một bản ghi](/vi/flow/deploys/): ai, khi nào, vì sao và các byte chính xác. Hai bản bất kỳ có thể [so sánh từng nút](/vi/flow/deploys/#phần-khác-biệt-đọc-như-một-buổi-review), trong API, trên dòng lệnh và trong `git diff`. Bất kỳ bản nào cũng [khôi phục được](/vi/flow/deploys/#đặt-nó-trở-lại), kể cả thông tin xác thực.
+- **Nó khởi động trong trạng thái khóa.** Flow chỉ khởi động khi đã cấu hình xác thực, nên một trình chỉnh sửa mở toang không bao giờ là mặc định. Nút `exec` được giao ở trạng thái tắt, còn các nút tệp bị giới hạn trong thư mục dữ liệu. Thông tin xác thực là AES-256-GCM dưới một khóa Argon2id.
 
-Nó cũng chạy nguyên vẹn các luồng hiện có của bạn. Phần đó ở [bên dưới](/vi/flow/migrating-from-node-red/), vì đó là một tính năng, không phải điểm chính.
+Các luồng Node-RED sẵn có của bạn được nạp nguyên vẹn, nên [nhập vào Flow](/vi/flow/migrating-from-node-red/) cho chúng cùng mức trần, bản triển khai xem xét được và khởi động có khóa. Đấu nối nhà máy, xem xét như mã, và giữ nó chạy qua lúc historian ngừng hoặc khi cảm biến dồn dập.
 
-Bản phát hành hiện tại là `2.23.2`. Image là `ghcr.io/hotloop-io/hotloop-flow:2.23.2` cho amd64 và arm64, kho Helm là `https://hotloop.io/hotloop-flow/`, và [Triển khai Flow](/vi/flow/deploying/) có Kubernetes, Podman và Quadlet. Nó có 117 loại nút cho thông điệp và 39 cho sơ đồ FlowLab. Dùng tại nhà là miễn phí, trường học, tổ chức phi lợi nhuận và cơ quan nhà nước cũng vậy, và dùng qua EmberNET, một nền tảng đối tác, kể cả dùng cho doanh nghiệp, không bị hạn chế, theo HotLoop Source License Agreement.
+Bản phát hành hiện tại là `2.23.2`. Image là `ghcr.io/hotloop-io/hotloop-flow:2.23.2` cho amd64 và arm64, kho Helm là `https://hotloop.io/hotloop-flow/`, và [Triển khai Flow](/vi/flow/deploying/) bao gồm Kubernetes, Podman và Quadlet. Nó có 117 loại nút cho thông điệp và 39 cho sơ đồ FlowLab. Dùng tại nhà là miễn phí, cũng như dùng bởi trường học, tổ chức phi lợi nhuận và cơ quan chính phủ. Dùng qua EmberNET, nền tảng triển khai hàng đầu của HotLoop, không bị hạn chế, kể cả dùng cho doanh nghiệp, theo HotLoop Source License Agreement.
 
 ## Các con số
 

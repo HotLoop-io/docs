@@ -1,9 +1,9 @@
 ---
-title: "Limiti di coda"
-description: "Un tetto su ogni coda, una regola per ciò che accade al tetto e un grafico di ogni messaggio che non ci è stato, prima che diventi un arresto per memoria."
+title: "Tetti alle code contro gli OOM kill"
+description: "Metti un tetto a ogni coda, scegli cosa succede al tetto e vedi su un grafico ogni messaggio che non ci stava prima che diventi un OOM kill."
 ---
 
-Questo è l'intero progetto. Il guasto tipico di un motore di flussi su un box edge è un pod che si gonfia in silenzio finché il kubelet lo uccide, e il log che lascia non spiega nulla a chi ha il cercapersone in mano. Per questo ogni punto in cui un messaggio o un byte può accumularsi ha un tetto, e ogni tetto è una decisione scritta e documentata in [Compatibilità con Node-RED](/it/flow/compatibility/), non un limite che abbiamo scelto senza mai citarlo.
+Il guasto tipico di un motore di flussi su una macchina edge è un pod che si gonfia finché Kubernetes non lo uccide. Il log che lascia non spiega nulla a chi ha il cercapersone in mano. Per questo Flow mette un tetto in ogni punto in cui un messaggio o un byte può accumularsi. Lunghezza della coda, picco, invii bloccati e scarti di ogni nodo sono metriche che puoi rappresentare in un grafico e su cui puoi allertare. Flow imposta inoltre il limite di memoria di Go all'85 per cento del limite del container, così il garbage collector lavora di più quando l'heap si avvicina. Ogni tetto è una decisione scritta e documentata in [compatibilità con Node-RED](/it/flow/compatibility/), quindi nessun limite è mai una sorpresa.
 
 | Cosa può accumularsi | Cosa lo ferma |
 |---|---|
@@ -18,7 +18,7 @@ Questo è l'intero progetto. Il guasto tipico di un motore di flussi su un box e
 | Connessioni e frame TCP | Delimitati |
 | Code di invio WebSocket | Delimitate; un client lento viene disconnesso |
 
-Le politiche di overflow, impostate globalmente e modificabili per nodo:
+Imposti la politica di overflow a livello globale e la sostituisci per nodo:
 
 | Politica | Cosa succede |
 |---|---|
@@ -27,20 +27,20 @@ Le politiche di overflow, impostate globalmente e modificabili per nodo:
 | `drop-oldest` | La testa della coda esce per fare spazio. Contato e annunciato. Per "conta solo l'ultima lettura". |
 | `error` | L'invio è rifiutato e sollevato a un nodo Catch, così decide il flusso. |
 
-Niente viene buttato via in silenzio. Ogni scarto è contato, inviato all'editor come evento ed esportato come metrica su cui puoi impostare un allarme. Quando un limite morde, lo scopri da un grafico, non da un operatore.
+Ogni scarto viene contato, inviato all'editor come evento ed esportato come metrica su cui puoi allertare. Quando un limite scatta, lo scopri da un grafico, non da un operatore.
 
-## Una goroutine per nodo
+## Un nodo occupato non rallenta mai il resto del flusso
 
-Ogni istanza di nodo ha la propria goroutine e la propria casella in ingresso. Ordinato dentro un nodo, parallelo tra i nodi. Un nodo Function che fa lavoro vero occupa un core mentre l'editor, l'API, il websocket e tutti gli altri flussi continuano a muoversi.
+Ogni istanza di nodo ha la sua goroutine e la sua casella di ingresso. I messaggi restano in ordine dentro un nodo e girano in parallelo tra i nodi. Un nodo Function che fa un lavoro vero occupa un core, quindi editor, API, websocket e tutti gli altri flussi continuano ad avanzare.
 
-## Ogni destinatario riceve la propria copia
+## Due rami non possono mai corrompersi il messaggio a vicenda
 
-Quando un filo si dirama, ogni nodo all'altra estremità riceve la propria copia del messaggio, così due rami che credono di possederlo non possono corromperlo a vicenda, e un ramo non si comporta mai in modo diverso dai suoi gemelli solo per l'ordine in cui li hai collegati. È un bug che si riproduce i martedì, e qui non esiste.
+Quando un collegamento si dirama, ogni nodo all'altro capo riceve la propria copia del messaggio. Due rami che credono di possederlo non possono corromperlo a vicenda. L'ordine in cui hai collegato i rami non cambia mai il comportamento di un ramo fratello, quindi qui non possono nascere bug dipendenti dall'ordine.
 
-Non è gratis. Copiare un messaggio piccolo (una lettura e un topic) costa da 411 a 453 ns e 680 byte, e una catena di cinque nodi sposta un messaggio ogni 1,14 o 1,40 µs, copie incluse. Dove copiare fa male è con un grande payload binario: un buffer da 1 MiB costa da 128 a 156 µs e un altro megabyte sull'heap per ogni destinatario. Quindi i grandi payload binari viaggiano come `ImmutableBytes`, che condivide il buffer invece di copiarlo: **da 250 a 279 ns e 360 byte per lo stesso messaggio da 1 MiB.** I nodi file e HTTP consegnano già così i payload binari, quindi lo ottieni senza chiederlo.
+Copiare un piccolo messaggio (una lettura e un topic) richiede da 411 a 453 ns e 680 byte. Una catena di cinque nodi sposta un messaggio ogni 1.14-1.40 µs, copie comprese. La copia conta per un grosso payload binario. Un buffer da 1 MiB costa da 128 a 156 µs e un altro megabyte sull'heap per ogni destinatario. Per questo i grossi payload binari viaggiano come `ImmutableBytes`, che condivide il buffer invece di copiarlo. Lo stesso messaggio da 1 MiB costa **da 250 a 279 ns e 360 byte.** I nodi file e HTTP consegnano già così i payload binari, quindi lo ottieni senza chiederlo.
 
-## Un contesto che sa contare
+## I contatori restano corretti sotto carico e sopravvivono a un riavvio
 
-Il contesto di flusso e quello globale hanno `get` e `set`, e anche `CompareAndSwap`, `Increment` e `Update`. Due rami che fanno get-modify-set su un solo contatore si contendono il valore e perdono aggiornamenti, e con get e set soltanto non c'è nulla da fare. Con `Increment` non c'è nulla da contendere.
+Il contesto di flusso e quello globale hanno `get` e `set`, e anche `CompareAndSwap`, `Increment` e `Update`. Due rami che fanno leggi-modifica-scrivi su un solo contatore si contendono il valore e perdono aggiornamenti. Con `Increment` non c'è nulla da contendere.
 
-E sopravvive a un riavvio. Il contesto di flusso, globale e di nodo vive in un file SQLite sul volume, caricato la prima volta che si usa un ambito e scritto in differita, così un contatore o un latch in un flusso è dove l'hai lasciato quando il pod torna. Le operazioni atomiche sono lo stesso codice di prima. Le modifiche sono raggruppate in una scrittura ogni trenta secondi e un valore impostato a ciò che era già non scrive nulla, perché ci importa di più di cosa questo fa a una scheda SD che di fare i furbi. Un arresto pulito scrive tutto; un `kill -9` perde fino a quei trenta secondi, e `store.context.flushInterval` è la manopola. I dettagli, e cosa costa a una scheda, sono in [docs/durable](/it/flow/durable-state/).
+Il contesto sopravvive anche a un riavvio. Il contesto di flusso, globale e di nodo vive in un file SQLite sul volume. Ogni ambito si carica al primo uso e scrive in differita. Un contatore o un latch in un flusso è dove l'hai lasciato quando il pod torna. Le operazioni atomiche sono lo stesso codice di prima. Le modifiche sono raggruppate in una scrittura ogni trenta secondi. Un valore impostato a ciò che era già non scrive nulla, quindi una scheda SD vede solo le modifiche reali. Uno stop pulito scrive tutto. Un `kill -9` conserva tutto fino all'ultimo lotto, e `store.context.flushInterval` imposta quell'intervallo. I dettagli, e cosa costa a una scheda, sono in [docs/durable](/it/flow/durable-state/).

@@ -1,9 +1,9 @@
 ---
-title: "Quando Flow rifiuta di partire"
-description: "Gli errori di avvio che Flow dà che cosa significa ciascuno e la correzione in una riga."
+title: "Risolvi un rifiuto di avvio di Flow"
+description: "Leggi ogni rifiuto di avvio di Flow, che cosa significa e la correzione in una riga."
 ---
 
-Oltre ai semplici errori di configurazione (un refuso nel YAML, una porta fuori intervallo), rifiuta di partire per cinque motivi. Ognuno stampa la correzione invece di una traccia dello stack, perché chi la legge sta guardando un CrashLoopBackOff e non ha bisogno dei miei percorsi Go.
+Oltre ai semplici errori di configurazione, come un refuso nel YAML o una porta sbagliata, Flow si rifiuta di avviarsi per cinque motivi. Ogni rifiuto protegge l'impianto. Ognuno stampa la correzione invece di uno stack trace. Chi sta fissando un CrashLoopBackOff legge la risposta nel log.
 
 | Rifiuto | Correzione |
 |---|---|
@@ -13,6 +13,6 @@ Oltre ai semplici errori di configurazione (un refuso nel YAML, una porta fuori 
 | Nessun segreto per le credenziali | Impostare `HOTLOOP_FLOW_CREDENTIAL_SECRET`. Oppure `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=true` se questa istanza non custodisce alcun segreto. |
 | `discovery` o `exec` attivi con una lista di consentiti vuota | Elencare ciò che è permesso, oppure disattivare la funzione. Una lista di consentiti vuota letta in modo permissivo è esattamente il modo in cui una capacità ristretta diventa una shell. |
 
-Ciò per cui *non* rifiuterà di partire è un singolo nodo difettoso. Un flusso con un solo nodo rotto esegue tutti gli altri nodi e registra l'errore, perché fermare una linea per un refuso in una finestra di dialogo è peggio che eseguire 40 nodi su 41 e dirlo. Lo stesso vale per una lista di consentiti di exec che nomina qualcosa non ancora nel `PATH`: avvisa all'avvio e lo risolve di nuovo quando un flusso lo usa, perché un init container o un volume montato possono legittimamente portarlo dopo l'avvio.
+Un singolo nodo difettoso non impedisce mai a Flow di avviarsi. Un flusso con un solo nodo rotto esegue tutti gli altri nodi e registra l'errore. Far girare 40 nodi su 41 e dirlo vale più che fermare una linea per un refuso in una finestra di dialogo. Una allowlist di exec che nomina qualcosa non ancora nel `PATH` avvisa all'avvio. Si risolve di nuovo quando un flusso la usa, perché un volume montato può portarla dopo l'avvio.
 
-Se il file del flusso non si riesce a leggere, prova i backup dal più recente, tiene il file corrotto accanto come `.corrupt` e registra esattamente quale backup ha usato. Se neppure uno di essi si legge, si ferma lì, invece di partire vuoto e sembrare sano mentre tutti i flussi sono spariti. E un rilascio scrive il file del flusso *prima* di fermare il vecchio runtime, quindi se il salvataggio fallisce, i flussi precedenti continuano a girare invece di fermare la linea per un salvataggio andato male. Quell'ordine non è quello ovvio, non è un caso, e un test fallisce se qualcuno lo inverte.
+Se il file del flusso non si riesce a leggere, Flow prova i backup dal più recente. Tiene il file corrotto accanto come `.corrupt` e registra esattamente su quale backup è ripiegato. Se nessuno è leggibile, si ferma lì. Non parte mai vuoto facendo finta di stare bene mentre tutti i tuoi flussi sono spariti. Un deploy scrive il file del flusso *prima* di fermare il vecchio runtime. Se il salvataggio fallisce, i tuoi flussi precedenti continuano a girare. Quell'ordine è voluto, e un test fallisce se qualcuno lo inverte.
