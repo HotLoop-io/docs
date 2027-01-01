@@ -42,7 +42,7 @@ sidebar:
 
 모든 알람 정의도 같은 방식으로 **알람 엔티티**를 얻습니다. [알람 엔티티](#알람-엔티티)를 참고하십시오.
 
-제어 엔티티에 명령하는 것(스위치 켜기, 숫자 설정)은 서비스 호출입니다. 서비스 호출은 `runtime.Manager.Write`와 Safe writes를 거치는 태그 쓰기이며, 다른 모든 쓰기와 같습니다. 다른 문은 없습니다. [서비스](#services)를 참고하십시오.
+제어 엔티티에 명령하는 것(스위치 켜기, 숫자 설정)은 서비스 호출입니다. 서비스 호출은 `runtime.Manager.Write`와 Safe writes를 거치는 태그 쓰기이며, 다른 모든 쓰기와 같습니다. 다른 문은 없습니다. [서비스](#서비스를-호출해-엔티티-바꾸기)를 참고하십시오.
 
 태그가 둘 이상으로 이루어진 설비는 그 태그들로 직접 만드는 **복합 엔티티**입니다. 펌프에는 운전 명령, 운전 중 접점, 고장이 있고, 밸브에는 리밋 스위치가 있습니다. 둘 다 [복합 설비](#복합-설비)에 설명된 대로 만듭니다.
 
@@ -200,7 +200,7 @@ sidebar:
 | `DELETE /api/entities/{entity_id}` | `entities.write` | 복합 엔티티나 고아 엔티티 삭제. 그 밖에는 409 |
 | `GET /api/states` | `entities.read` | 사용 중인 모든 엔티티의 상태를 entity_id 순으로. 필터: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | 상태 하나 |
-| `POST /api/services/{domain}/{service}` | `values.write`(`alarm`은 `alarms.ack`) | 엔티티 하나에 서비스를 호출. [서비스](#services) 참고. `?dry_run=true`는 실행하지 않고 무엇을 할지 묻습니다. [먼저 묻기](#먼저-묻기-드라이런) 참고 |
+| `POST /api/services/{domain}/{service}` | `values.write`(`alarm`은 `alarms.ack`) | 엔티티 하나에 서비스를 호출. [서비스](#서비스를-호출해-엔티티-바꾸기) 참고. `?dry_run=true`는 실행하지 않고 무엇을 할지 묻습니다. [먼저 묻기](#먼저-묻기-드라이런) 참고 |
 | `GET /api/writes?entity={entity_id}` | `values.read` | 한 엔티티에 서비스 호출이 수행했거나 거부당한 모든 쓰기, 최신순 |
 
 모든 역할이 `entities.read`를 가집니다. 엔티티의 상태는 다른 이름으로 본 태그의 값이며, 뷰어가 이미 읽을 수 있는 것이기 때문입니다. `entities.write`는 관리자만 가집니다. entity_id는 모든 자동화, Glass 화면, 에이전트가 쓰는 이름이므로 바꾸는 것은 운영이 아니라 구성 작업입니다.

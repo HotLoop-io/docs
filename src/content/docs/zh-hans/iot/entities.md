@@ -42,7 +42,7 @@ sidebar:
 
 每个报警定义也会以同样的方式得到一个**报警实体**：参见[报警实体](#报警实体)。
 
-对控制实体下命令（打开开关、设定数值）是一次服务调用。服务调用是经由 `runtime.Manager.Write` 和 Safe writes 的变量写入，和其他所有写入一样，没有别的门。见[服务](#services)。
+对控制实体下命令（打开开关、设定数值）是一次服务调用。服务调用是经由 `runtime.Manager.Write` 和 Safe writes 的变量写入，和其他所有写入一样，没有别的门。见[服务](#调用服务来改变实体)。
 
 由多个变量组成的设备是一个**复合实体**，由您用这些变量来搭建。泵有运行命令、运行接点和故障，阀门有限位开关。两者都按[复合设备](#复合设备)里的说明来搭建。
 
@@ -200,7 +200,7 @@ sidebar:
 | `DELETE /api/entities/{entity_id}` | `entities.write` | 删除复合实体或孤儿。其他情况为 409 |
 | `GET /api/states` | `entities.read` | 所有已启用实体的状态，按 entity_id 排序。过滤：`?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | 一个状态 |
-| `POST /api/services/{domain}/{service}` | `values.write`（`alarm` 为 `alarms.ack`） | 对一个实体调用服务。参见[服务](#services)。`?dry_run=true` 询问它会做什么，而不是真的去做；参见[先问一下](#先问一下试运行) |
+| `POST /api/services/{domain}/{service}` | `values.write`（`alarm` 为 `alarms.ack`） | 对一个实体调用服务。参见[服务](#调用服务来改变实体)。`?dry_run=true` 询问它会做什么，而不是真的去做；参见[先问一下](#先问一下试运行) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | 服务调用对某个实体执行过或被拒绝的每一次写入，最新的在前 |
 
 每个角色都拥有 `entities.read`：实体的状态就是换了个名字的变量的值，而查看者本来就可以读取它。只有管理员拥有 `entities.write`。entity_id 是每个自动化、Glass 界面和智能体使用的名字，所以修改它属于配置，不属于操作。

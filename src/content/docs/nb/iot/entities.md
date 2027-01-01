@@ -42,7 +42,7 @@ Eksisterende tagger får entitetene sine i selve oppgraderingen. Migreringen `00
 
 Hver alarmdefinisjon får også en **alarm-entitet**, på samme måte: se [Alarm-entiteter](#alarm-entiteter).
 
-Å styre en kontrollentitet (slå på en bryter, sette et tall) er et tjenestekall. Et tjenestekall er tag-skrivinger gjennom `runtime.Manager.Write` og Safe writes, som alle andre skrivinger. Det finnes ingen annen dør. Se [Tjenester](#services).
+Å styre en kontrollentitet (slå på en bryter, sette et tall) er et tjenestekall. Et tjenestekall er tag-skrivinger gjennom `runtime.Manager.Write` og Safe writes, som alle andre skrivinger. Det finnes ingen annen dør. Se [Tjenester](#kall-tjenester-for-å-endre-en-entitet).
 
 Utstyr som består av mer enn én tag, er en **sammensatt** entitet som du bygger av disse taggene. En pumpe har en kjørekommando, en gangkontakt og en feil, og en ventil har endebrytere. Bygg begge slik det står i [Sammensatt utstyr](#sammensatt-utstyr).
 
@@ -200,7 +200,7 @@ Entitets-endepunktene bruker feltnavn i snake_case (`entity_id`, `last_changed`)
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Sletter et sammensatt utstyr eller en foreldreløs entitet. Alt annet er 409 |
 | `GET /api/states` | `entities.read` | Tilstanden til hver aktivert entitet, sortert etter entity_id. Filter: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Én tilstand |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` for `alarm`) | Kaller en tjeneste på én entitet. Se [Tjenester](#services). `?dry_run=true` spør hva den ville gjort i stedet for å gjøre det; se [Spørre først](#spørre-først-prøvekjøringen) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` for `alarm`) | Kaller en tjeneste på én entitet. Se [Tjenester](#kall-tjenester-for-å-endre-en-entitet). `?dry_run=true` spør hva den ville gjort i stedet for å gjøre det; se [Spørre først](#spørre-først-prøvekjøringen) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Hver skriving tjenestekall har gjort eller fått avvist på én entitet, nyeste først |
 
 Hver rolle har `entities.read`: Tilstanden til en entitet er verdien til en tag under et annet navn, som en viewer allerede kan lese. Bare admin har `entities.write`. Entity_id er navnet hver automasjon, hvert Glass-skjermbilde og hver agent bruker, så å endre den er konfigurasjon, ikke drift.

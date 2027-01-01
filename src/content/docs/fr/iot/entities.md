@@ -42,7 +42,7 @@ Les tags existants reçoivent leurs entités dans la mise à niveau elle-même. 
 
 Chaque définition d'alarme reçoit elle aussi une **entité d'alarme**, de la même façon : voir [Entités d'alarme](#entités-dalarme).
 
-Commander une entité de commande (allumer un interrupteur, régler un nombre) est un appel de service. Un appel de service est un ensemble d'écritures de tags par `runtime.Manager.Write` et Safe writes, comme toute autre écriture. Il n'y a pas d'autre porte. Voir [Services](#services).
+Commander une entité de commande (allumer un interrupteur, régler un nombre) est un appel de service. Un appel de service est un ensemble d'écritures de tags par `runtime.Manager.Write` et Safe writes, comme toute autre écriture. Il n'y a pas d'autre porte. Voir [Services](#appeler-des-services-pour-changer-une-entité).
 
 Un équipement fait de plus d'un tag est un **composite** que vous construisez à partir de ces tags. Une pompe a une commande de marche, un contact de marche et un défaut, et une vanne a des fins de course. Construisez les deux comme décrit dans [Équipement composite](#équipements-composites).
 
@@ -200,7 +200,7 @@ Les endpoints d'entités utilisent des noms de champs en snake_case (`entity_id`
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Supprime un composite ou une orpheline. Tout le reste donne 409 |
 | `GET /api/states` | `entities.read` | L'état de chaque entité activée, trié par entity_id. Filtre : `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Un état |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` pour `alarm`) | Appelle un service sur une entité. Voir [Services](#services). `?dry_run=true` demande ce qu'il ferait au lieu de le faire ; voir [Demander d'abord](#demander-dabord--la-simulation) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` pour `alarm`) | Appelle un service sur une entité. Voir [Services](#appeler-des-services-pour-changer-une-entité). `?dry_run=true` demande ce qu'il ferait au lieu de le faire ; voir [Demander d'abord](#demander-dabord--la-simulation) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Toutes les écritures que des appels de service ont faites ou vu refuser sur une entité, la plus récente d'abord |
 
 Chaque rôle détient `entities.read` : l'état d'une entité est la valeur d'un tag sous un autre nom, qu'un lecteur peut déjà lire. Seul l'administrateur détient `entities.write`. L'entity_id est le nom qu'utilisent chaque automatisation, écran Glass et agent : le changer relève de la configuration, pas de l'exploitation.

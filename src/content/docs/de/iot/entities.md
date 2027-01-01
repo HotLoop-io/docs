@@ -42,7 +42,7 @@ Bestehende Tags bekommen ihre Entitäten im Upgrade selbst. Die Migration `0005_
 
 Jede Alarmdefinition bekommt ebenfalls eine **Alarm-Entität**, auf dieselbe Weise: siehe [Alarm-Entitäten](#alarm-entitäten).
 
-Eine Steuer-Entität zu befehlen (einen Schalter einschalten, eine Zahl setzen) ist ein Dienstaufruf. Ein Dienstaufruf sind Tag-Schreibzugriffe über `runtime.Manager.Write` und Safe writes, wie jeder andere Schreibzugriff. Eine andere Tür gibt es nicht. Siehe [Dienste](#services).
+Eine Steuer-Entität zu befehlen (einen Schalter einschalten, eine Zahl setzen) ist ein Dienstaufruf. Ein Dienstaufruf sind Tag-Schreibzugriffe über `runtime.Manager.Write` und Safe writes, wie jeder andere Schreibzugriff. Eine andere Tür gibt es nicht. Siehe [Dienste](#dienste-aufrufen-um-eine-entität-zu-ändern).
 
 Ein Gerät aus mehr als einem Tag ist ein **Komposit**, das Sie aus diesen Tags bauen. Eine Pumpe hat einen Laufbefehl, einen Rückmeldekontakt und eine Störung, ein Ventil hat Endschalter. Bauen Sie beides wie unter [Zusammengesetzte Geräte](#zusammengesetzte-anlagen) beschrieben.
 
@@ -200,7 +200,7 @@ Die Entitäts-Endpunkte verwenden Feldnamen in snake_case (`entity_id`, `last_ch
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Löscht ein Komposit oder eine verwaiste Entität. Alles andere ist 409 |
 | `GET /api/states` | `entities.read` | Der Zustand jeder aktivierten Entität, nach entity_id sortiert. Filter: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Ein Zustand |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` für `alarm`) | Ruft einen Dienst auf einer Entität auf. Siehe [Dienste](#services). `?dry_run=true` fragt, was er tun würde, statt es zu tun; siehe [Erst fragen](#erst-fragen-der-probelauf) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` für `alarm`) | Ruft einen Dienst auf einer Entität auf. Siehe [Dienste](#dienste-aufrufen-um-eine-entität-zu-ändern). `?dry_run=true` fragt, was er tun würde, statt es zu tun; siehe [Erst fragen](#erst-fragen-der-probelauf) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Jeder Schreibzugriff, den Dienstaufrufe auf einer Entität gemacht haben oder der abgelehnt wurde, neueste zuerst |
 
 Jede Rolle hat `entities.read`: Der Zustand einer Entität ist der Wert eines Tags unter anderem Namen, den ein Viewer ohnehin lesen darf. Nur der Admin hat `entities.write`. Die entity_id ist der Name, den jede Automation, jeder Glass-Bildschirm und jeder Agent benutzt, sie zu ändern ist also Konfiguration, nicht Bedienung.

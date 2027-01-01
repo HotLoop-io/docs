@@ -42,7 +42,7 @@ Các tag hiện có nhận thực thể của chúng ngay trong lần nâng cấ
 
 Mọi định nghĩa báo động cũng có một **thực thể báo động** theo cách tương tự: xem [Thực thể báo động](#thực-thể-báo-động).
 
-Ra lệnh cho một thực thể điều khiển (bật công tắc, đặt một số) là một service call. Service call là các lệnh ghi tag qua `runtime.Manager.Write` và Safe writes, như mọi lệnh ghi khác. Không có cửa nào khác. Xem [Service](#services).
+Ra lệnh cho một thực thể điều khiển (bật công tắc, đặt một số) là một service call. Service call là các lệnh ghi tag qua `runtime.Manager.Write` và Safe writes, như mọi lệnh ghi khác. Không có cửa nào khác. Xem [Service](#gọi-service-để-thay-đổi-một-thực-thể).
 
 Thiết bị gồm nhiều hơn một tag là một **thực thể tổng hợp** mà bạn dựng từ các tag đó. Máy bơm có lệnh chạy, tiếp điểm đang chạy và lỗi, còn van có công tắc hành trình. Hãy dựng cả hai như mô tả ở [Thiết bị tổng hợp](#thiết-bị-ghép).
 
@@ -200,7 +200,7 @@ Các endpoint thực thể dùng tên trường snake_case (`entity_id`, `last_c
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Xóa một thực thể ghép hoặc một thực thể mồ côi. Mọi thứ khác là 409 |
 | `GET /api/states` | `entities.read` | Trạng thái của mọi thực thể đang bật, sắp theo entity_id. Bộ lọc: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Một trạng thái |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` cho `alarm`) | Gọi một dịch vụ trên một thực thể. Xem [Dịch vụ](#services). `?dry_run=true` hỏi nó sẽ làm gì thay vì làm; xem [Hỏi trước](#hỏi-trước-chạy-thử) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` cho `alarm`) | Gọi một dịch vụ trên một thực thể. Xem [Dịch vụ](#gọi-service-để-thay-đổi-một-thực-thể). `?dry_run=true` hỏi nó sẽ làm gì thay vì làm; xem [Hỏi trước](#hỏi-trước-chạy-thử) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Mọi lần ghi mà các lệnh gọi dịch vụ đã thực hiện hoặc bị từ chối trên một thực thể, mới nhất trước |
 
 Mọi vai trò đều có `entities.read`: trạng thái của thực thể là giá trị của tag dưới tên khác, mà người xem vốn đã đọc được. Chỉ admin có `entities.write`. Entity_id là tên mà mọi tự động hóa, màn hình Glass và agent dùng, nên đổi nó là cấu hình, không phải vận hành.

@@ -42,7 +42,7 @@ I tag esistenti ricevono le loro entità nell'aggiornamento stesso. La migrazion
 
 Anche ogni definizione di allarme riceve un' **entità di allarme**, allo stesso modo: vedi [Entità di allarme](#entità-di-allarme).
 
-Comandare un'entità di controllo (accendere un interruttore, impostare un numero) è una chiamata di servizio. Una chiamata di servizio è un insieme di scritture di tag tramite `runtime.Manager.Write` e Safe writes, come ogni altra scrittura. Non c'è un'altra porta. Vedi [Servizi](#services).
+Comandare un'entità di controllo (accendere un interruttore, impostare un numero) è una chiamata di servizio. Una chiamata di servizio è un insieme di scritture di tag tramite `runtime.Manager.Write` e Safe writes, come ogni altra scrittura. Non c'è un'altra porta. Vedi [Servizi](#chiamare-i-servizi-per-cambiare-unentità).
 
 Un'apparecchiatura fatta di più di un tag è un **composito** che costruisci a partire da quei tag. Una pompa ha un comando di marcia, un contatto di marcia e un guasto, e una valvola ha dei finecorsa. Costruisci entrambe come descritto in [Apparecchiature composite](#apparecchiature-composite).
 
@@ -200,7 +200,7 @@ Gli endpoint delle entità usano nomi di campo in snake_case (`entity_id`, `last
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Elimina un composito o un'orfana. Qualsiasi altra cosa è 409 |
 | `GET /api/states` | `entities.read` | Lo stato di ogni entità abilitata, ordinato per entity_id. Filtro: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Uno stato |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` per `alarm`) | Chiama un servizio su un'entità. Vedi [Servizi](#services). `?dry_run=true` chiede che cosa farebbe invece di farlo; vedi [Chiedere prima](#chiedere-prima-la-simulazione) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` per `alarm`) | Chiama un servizio su un'entità. Vedi [Servizi](#chiamare-i-servizi-per-cambiare-unentità). `?dry_run=true` chiede che cosa farebbe invece di farlo; vedi [Chiedere prima](#chiedere-prima-la-simulazione) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Ogni scrittura che le chiamate di servizio hanno fatto o si sono viste rifiutare su un'entità, dalla più recente |
 
 Ogni ruolo possiede `entities.read`: lo stato di un'entità è il valore di un tag sotto un altro nome, che un visualizzatore può già leggere. Solo l'amministratore possiede `entities.write`. L'entity_id è il nome che usano tutte le automazioni, le schermate Glass e gli agenti, quindi cambiarlo è configurazione, non operatività.

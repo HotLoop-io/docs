@@ -42,7 +42,7 @@ Los tags existentes reciben sus entidades en la propia actualización. La migrac
 
 Cada definición de alarma recibe también una **entidad de alarma**, del mismo modo: consulte [Entidades de alarma](#entidades-de-alarma).
 
-Comandar una entidad de control (encender un interruptor, fijar un número) es una llamada a un servicio. Una llamada a un servicio son escrituras de tags mediante `runtime.Manager.Write` y Safe writes, como cualquier otra escritura. No hay otra puerta. Vea [Servicios](#services).
+Comandar una entidad de control (encender un interruptor, fijar un número) es una llamada a un servicio. Una llamada a un servicio son escrituras de tags mediante `runtime.Manager.Write` y Safe writes, como cualquier otra escritura. No hay otra puerta. Vea [Servicios](#llame-a-servicios-para-cambiar-una-entidad).
 
 Un equipo hecho de más de un tag es un **compuesto** que usted construye con esos tags. Una bomba tiene una orden de marcha, un contacto de funcionamiento y un fallo, y una válvula tiene finales de carrera. Construya ambos como se describe en [Equipos compuestos](#equipos-compuestos).
 
@@ -143,7 +143,7 @@ Esa tabla es para entidades de un solo tag. Un compuesto es más estricto, porqu
 - `last_updated` se mueve cuando cambian `state`, `quality` o cualquier atributo.
 - `last_reported` es la marca de tiempo de la lectura de la que salió el estado. No existe hasta que hay una.
 
-El estado se calcula, no se guarda. El diario guarda el estado más reciente de cada entidad y cuándo cambió por última vez (`entity_last_state`, vea [Diario](/es/iot/logbook/)). Tras un reinicio, una entidad cuyo estado vuelve igual **conserva su `last_changed`**. Una bomba que funciona desde el martes sigue diciendo martes. El unavailable y el unknown por los que pasa una entidad de tag mientras su dispositivo se reconecta no cuentan como un cambio. Un estado que sí cambió mientras el Gateway estaba caído recibe un `last_changed` nuevo y una línea en el diario. Las entidades numéricas (sensores, números, lazos, contadores) y los botones no se siguen. Su `last_changed` empieza de nuevo en el reinicio, como el `last_updated` de cada entidad.
+El estado se calcula, no se guarda. El diario guarda el estado más reciente de cada entidad y cuándo cambió por última vez (`entity_last_state`, vea [Registro de actividad](/es/iot/logbook/)). Tras un reinicio, una entidad cuyo estado vuelve igual **conserva su `last_changed`**. Una bomba que funciona desde el martes sigue diciendo martes. El unavailable y el unknown por los que pasa una entidad de tag mientras su dispositivo se reconecta no cuentan como un cambio. Un estado que sí cambió mientras el Gateway estaba caído recibe un `last_changed` nuevo y una línea en el diario. Las entidades numéricas (sensores, números, lazos, contadores) y los botones no se siguen. Su `last_changed` empieza de nuevo en el reinicio, como el `last_updated` de cada entidad.
 
 ### Atributos
 
@@ -200,7 +200,7 @@ Los endpoints de entidades usan nombres de campo en snake_case (`entity_id`, `la
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Elimina un compuesto o una huérfana. Cualquier otra cosa es 409 |
 | `GET /api/states` | `entities.read` | El estado de cada entidad habilitada, ordenado por entity_id. Filtro: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Un estado |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` para `alarm`) | Llama a un servicio sobre una entidad. Consulte [Servicios](#services). `?dry_run=true` pregunta qué haría en lugar de hacerlo; consulte [Preguntar primero](#preguntar-primero-la-simulación) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` para `alarm`) | Llama a un servicio sobre una entidad. Consulte [Servicios](#llame-a-servicios-para-cambiar-una-entidad). `?dry_run=true` pregunta qué haría en lugar de hacerlo; consulte [Preguntar primero](#preguntar-primero-la-simulación) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Todas las escrituras que las llamadas a servicios hicieron o vieron rechazadas sobre una entidad, de la más reciente a la más antigua |
 
 Todos los roles tienen `entities.read`: el estado de una entidad es el valor de un tag con otro nombre, que un viewer ya puede leer. Solo el admin tiene `entities.write`. El entity_id es el nombre que usan todas las automatizaciones, pantallas Glass y agentes, así que cambiarlo es configuración, no operación.
