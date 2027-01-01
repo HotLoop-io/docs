@@ -37,23 +37,8 @@ Un script habla el lenguaje de automatizaciones y se ejecuta en el mismo ejecuto
 ```
 
 * **`id`** son letras minúsculas, dígitos y guiones bajos, y empieza por una letra. Es también el id de objeto de su entidad, así que este es `script.cip_cycle`, y nunca cambia.
-* **`fields`** es lo que admite una ejecución. Son las mismas entradas con tipo que en todo HotLoop:
-
-* `number` con `min`, `max`, `step` y `unit`.
-* `text` con `max_length` y `pattern`.
-* `boolean`.
-* `select` con `options`.
-* `entity` con los `domain`s que admite.
-* `duration` (segundos, o `90s`, `1h30m`).
-* `alarm` y `tag`.
-
-Cada campo puede ser `required` o tener un `default`. Un valor por defecto que su propio campo rechazaría se rechaza al guardar. Un paso lee un campo como `vars.<name>`.
-
-* **`sequence`** es todo el lenguaje de automatizaciones, y [Automatizaciones](/es/iot/automations/) tiene cada paso. Los tipos de paso son:
-
-* `call_service`, `write_tag`, `condition`, `wait` y `stop`.
-* `call_script`, `set_variable`, `delay`, `log_event` y el resto.
-
+* **`fields`** es lo que admite una ejecución. Son las mismas entradas con tipo que en todo HotLoop: `number` con `min`, `max`, `step` y `unit`, `text` con `max_length` y `pattern`, `boolean`, `select` con `options`, `entity` con los `domain`s que admite, `duration` (segundos, o `90s`, `1h30m`), `alarm` y `tag`. Cada campo puede ser `required` o tener un `default`. Un valor por defecto que su propio campo rechazaría se rechaza al guardar. Un paso lee un campo como `vars.<name>`.
+* **`sequence`** es todo el lenguaje de automatizaciones, y [Automatizaciones](/es/iot/automations/) tiene cada paso. Los tipos de paso son `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` y el resto.
 * **`mode`** y **`maxRuntimeSec`** se explican más abajo.
 
 Un script se compila al guardarlo, como una regla. Todo esto se rechaza al guardar:

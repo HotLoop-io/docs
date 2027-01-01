@@ -256,7 +256,7 @@ CREATE INDEX ON chunks USING gin (to_tsvector('simple', content));  -- for hybri
 
 ### 运行它
 
-**Evals: test a workflow**（`eval.run`）对项目中的另一个工作流为每个用例运行一次。该工作流以 **When another workflow runs this one** 开头。用例作为子工作流运行，一次 `parallel` 个（默认 4，最多 32）。它们像智能体的工具一样在数据库中等待。所以很长的评测不占用工作进程，重启也不会丢失任何东西。它接收一个条目。它的回答带有运行的得分，`score`、`passed`、`failed` 和 `pass`，以及每个用例的检查。`pass` 表示得分达到了 `minScore`（默认 0.8）。`failBelow` 在得分不足时使步骤停止。该步骤使用工作流自己的数据集，或它自己的 `cases`。
+**Evals: test a workflow**（`eval.run`）会对项目里的另一个工作流，按每个用例各运行一次。那个工作流以 **When another workflow runs this one** 开头。用例作为子工作流运行，每次 `parallel` 个（默认 4，最多 32）。它们像代理的工具一样在数据库里等待，所以一次很长的 eval 不会占用工作进程，重启也不会丢失任何东西。它接收一个条目，它的回答带有这次运行的 `score`、`passed`、`failed` 和 `pass`，以及每个用例的检查结果。`pass` 表示得分达到了 `minScore`（默认 0.8）。得分不足时，`failBelow` 会停止该步骤。该步骤使用工作流自己的数据集，或它自己的 `cases`。
 
 `judge` 检查需要在步骤的 **judge** 槽位中放一个 AI 模型凭据。它的调用与其他模型调用一样计量并纳入预算。
 

@@ -19,7 +19,7 @@ description: "AV 리시버, 프로젝터, 디스플레이, 매트릭스, 조명,
 | `rfc2217://host:4001` | RFC 2217을 쓰는 네트워크 어댑터의 시리얼 포트. 전송 속도, 데이터 비트, 패리티, 정지 비트가 어댑터로 전달되므로 정의의 설정이 회선에 반영됨 |
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | USB 어댑터 같은, 이 장비의 시리얼 포트 |
 
-3. 옵션을 고릅니다. 예를 들어 `{"definition":"denon-avr-telnet"}`입니다. 모든 옵션은 아래에 있습니다.
+3. 옵션을 고릅니다. 예를 들면 `{"definition":"denon-avr-telnet"}`입니다. 3단계의 모든 옵션은 다음과 같습니다.
 
 * `definition`은 ID입니다.
 * `version`은 버전을 고정하며, 비어 있으면 최신입니다.

@@ -37,23 +37,8 @@ description: "اكتب دورة مرة واحدة وسمِّها وشغّلها 
 ```
 
 * **`id`** أحرف صغيرة وأرقام وشرطات سفلية، يبدأ بحرف. وهو أيضًا object id للكيان الخاص به، فهذا هو `script.cip_cycle`، ولا يتغير أبدًا.
-* **`fields`** هي ما يقبله التشغيل. وهي المدخلات ذات الأنواع نفسها في كل مكان في HotLoop:
-
-* `number` مع `min` و`max` و`step` و`unit`.
-* `text` مع `max_length` و`pattern`.
-* `boolean`.
-* `select` مع `options`.
-* `entity` مع الـ`domain` التي يقبلها.
-* `duration` (ثوانٍ، أو `90s`، `1h30m`).
-* `alarm` و`tag`.
-
-ويمكن أن يكون كل حقل `required` أو أن يكون له `default`. والقيمة الافتراضية التي كان حقلها نفسه سيرفضها تُرفض عند الحفظ. وتقرأ الخطوة الحقل بصيغة `vars.<name>`.
-
-* **`sequence`** هي لغة الأتمتة كاملة، وفي [الأتمتة](/ar/iot/automations/) كل خطوة. وأنواع الخطوات هي:
-
-* `call_service` و`write_tag` و`condition` و`wait` و`stop`.
-* `call_script` و`set_variable` و`delay` و`log_event` وغيرها.
-
+* **`fields`** هي ما يقبله التشغيل. وهي المدخلات ذات الأنواع نفسها في كل مكان في HotLoop: `number` مع `min` و`max` و`step` و`unit`، و`text` مع `max_length` و`pattern`، و`boolean`، و`select` مع `options`، و`entity` مع الـ`domain` التي يقبلها، و`duration` (ثوانٍ، أو `90s`، `1h30m`)، و`alarm` و`tag`. ويمكن أن يكون كل حقل `required` أو أن يكون له `default`. والقيمة الافتراضية التي كان حقلها نفسه سيرفضها تُرفض عند الحفظ. وتقرأ الخطوة الحقل بصيغة `vars.<name>`.
+* **`sequence`** هي لغة الأتمتة كاملة، وفي [الأتمتة](/ar/iot/automations/) كل خطوة. وأنواع الخطوات هي `call_service` و`write_tag` و`condition` و`wait` و`stop` و`call_script` و`set_variable` و`delay` و`log_event` وغيرها.
 * **`mode`** و**`maxRuntimeSec`** أدناه.
 
 يُترجَم الـscript عند حفظه، كالقاعدة. وكل هذه تُرفض عند الحفظ:

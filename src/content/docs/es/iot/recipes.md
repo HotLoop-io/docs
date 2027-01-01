@@ -76,12 +76,7 @@ La aplica desde cualquiera de estos, y cada uno hace exactamente lo que sigue:
 
 Antes de que un solo valor vaya a ningún sitio, HotLoop comprueba todo esto:
 
-* Los parámetros se comprueban contra sus campos. **Un valor nunca se mueve para que encaje.** El número que va a la planta es exactamente el que alguien introdujo, o no va nada:
-
-* 450 en un campo cuyo máximo es 400 se rechaza, no se limita a 400.
-* `"250"` para un número se rechaza, no se interpreta.
-* 255 en un paso de 10 se rechaza, no se redondea.
-
+* Los parámetros se comprueban contra sus campos. **Un valor nunca se mueve para que encaje.** El número que va a la planta es exactamente el que alguien introdujo, o no va nada. Por ejemplo, 450 en un campo cuyo máximo es 400 se rechaza, no se limita a 400. `"250"` para un número se rechaza, no se interpreta. 255 en un paso de 10 se rechaza, no se redondea.
 * El permiso propio de la receta, cuando nombra uno (más abajo), y los interruptores de escritura de MCP, en el caso de un agente.
 * La precondición, evaluada contra la planta tal como está ahora.
 * Cada expresión de datos. Una que falla rechaza la receta, porque nunca se envía un destino sin el valor que debía tener.

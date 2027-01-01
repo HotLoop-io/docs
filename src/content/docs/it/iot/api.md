@@ -671,7 +671,7 @@ Revoca un certificato. Non può più far accedere, una sessione aperta con esso 
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-Dimentica un certificato. Associarlo di nuovo lo fa funzionare di nuovo. `404` quando non è di questo utente. Eliminare l'utente elimina i suoi certificati.
+Dimentica un certificato, e ricollegarlo lo fa funzionare di nuovo. `404` quando non è di questo utente, e cancellare l'utente cancella i suoi certificati.
 
 ## Stato e diagnostica
 
@@ -849,7 +849,7 @@ Il dispositivo, i suoi tag e le sue etichette.
 
 ### `DELETE /api/devices/{id}`
 
-Elimina il dispositivo, i suoi tag e le loro entità. **Il suo storico viene conservato.** `{"deleted":"tank-farm"}`, oppure `404`.
+Cancella il dispositivo, i suoi tag e le loro entità, e **il suo storico viene conservato**. `{"deleted":"tank-farm"}`, oppure `404`.
 
 ### `POST /api/devices/{id}/enabled`
 

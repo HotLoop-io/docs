@@ -19,7 +19,7 @@ Le pilote couvre les équipements qui parlent par lignes de texte ou par trames 
 | `rfc2217://host:4001` | un port série sur un adaptateur réseau qui parle RFC 2217. La vitesse, les bits de données, la parité et les bits d'arrêt sont envoyés à l'adaptateur, donc les réglages de la définition atteignent la ligne |
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | un port série de cette machine, comme un adaptateur USB |
 
-3. Choisissez les options, par exemple `{"definition":"denon-avr-telnet"}`. Toutes les options sont ci-dessous.
+3. Choisissez les options, par exemple `{"definition":"denon-avr-telnet"}`. Voici toutes les options de l'étape 3.
 
 * `definition` est l'id.
 * `version` fixe une version, et vide veut dire la plus récente.

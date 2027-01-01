@@ -75,14 +75,7 @@ Den er for folk og for verktøy som vil se før de importerer. Importen regner d
 Ingenting lagres før hver sjekk består:
 
 1. **Filen.** Den er JSON, med riktig `format` og en versjon denne bygget leser. Den har ingen felt dette bygget ikke kjenner, og typen er `cards`.
-2. **Endringene dine i den.** Du kan gi den en ny id eller et nytt navn, hoppe over tildelingene og sette **map**. Mappen har disse delene:
-
-* `tags` kobler en hel nøkkel til en hel nøkkel. Den gamle nøkkelen er taggen slik filen navngir den, eller slik den leses når enheten har flyttet seg.
-* `devices` kobler id til id. Den flytter også enhetsdelen av hver tag `tags`-mappen ikke navngir. Å flytte en skjerm fra én PLS til en annen er derfor én oppføring.
-* `entities`, `scripts`, `recipes` og `equipment` kobler id-er én og én. Id-er er tall som bare betyr noe der de ble laget.
-
-En trends forklaringstekst flytter seg med taggen sin. En mappeoppføring ingen kort brukte, er en advarsel. En kobling som ikke gjorde noe, er slik en skjerm ender med å peke på det gamle.
-
+2. **Endringene dine i den.** Du kan gi den en ny id eller et nytt navn, hoppe over tildelingene og sette **map**. Mappen har `tags` (hel nøkkel til hel nøkkel, slik filen navngir taggen eller slik den leses når enheten har flyttet seg) og `devices` (id til id, som også flytter enhetsdelen av hver tag `tags`-mappen ikke navngir, så å flytte en skjerm fra én PLS til en annen er én oppføring). Den har også `entities`, `scripts`, `recipes` og `equipment`, som kobler id-er én og én fordi id-er er tall som bare betyr noe der de ble laget. En trends forklaringstekst flytter seg med taggen sin. En mappeoppføring ingen kort brukte, er en advarsel, fordi en kobling som ikke gjorde noe, er slik en skjerm ender med å peke på det gamle.
 3. **Glass-skjermens egne regler.** De dekker id-en, navnet, hvert korts config, størrelsene og bytegrensen. De sjekkes i formen som lagres.
 4. **Alt kortene navngir, alt sammen.** Hver manglende tag, entity, skript, oppskrift, enhet og utstyrs-id listes, ikke bare den første. Én runde sier hva som skal kobles. En knapp eller et settpunkt på en tag som ikke er skrivbar, er `writable`. En knappeverdi eller settpunktgrense utenfor taggens område er `screen`. En rolle som ikke finnes, er også `screen`.
 5. **Id-en og tildelingene.** En id som er tatt, er `exists`, med mindre du ba om å **replace** den. Replace lagrer over den Glass-skjermen ved versjonen den har nå. En lagring gjort mens du så på, er derfor en `409`, ikke en overskriving.

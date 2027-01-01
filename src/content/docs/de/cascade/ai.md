@@ -256,7 +256,7 @@ Speichern Sie einen Datensatz mit `PUT /api/v1/workflows/{workflow}/eval-dataset
 
 ### Führen Sie ihn aus
 
-**Evals: test a workflow** (`eval.run`) führt einen anderen Workflow des Projekts aus, einmal pro Fall. Dieser Workflow beginnt mit **When another workflow runs this one**. Die Fälle laufen als Sub-Workflows, `parallel` gleichzeitig (Standard 4, bis zu 32). Sie warten in der Datenbank wie die Werkzeuge eines Agenten. So hält eine lange Evaluierung keinen Worker, und ein Neustart verliert nichts. Er nimmt ein Element. Seine Antwort trägt die Bewertung des Laufs, `score`, `passed`, `failed` und `pass`, plus die Prüfungen jedes Falls. `pass` heißt, die Bewertung hat `minScore` erreicht (Standard 0,8). `failBelow` stoppt den Schritt, wenn die Bewertung zu niedrig ist. Der Schritt nimmt den eigenen Datensatz des Workflows oder eigene `cases`.
+**Evals: test a workflow** (`eval.run`) führt einen anderen Workflow des Projekts aus, einmal pro Fall. Dieser Workflow beginnt mit **When another workflow runs this one**. Die Fälle laufen als Sub-Workflows, `parallel` gleichzeitig (Standard 4, bis zu 32). Sie warten in der Datenbank wie die Werkzeuge eines Agenten. So hält eine lange Evaluierung keinen Worker, und ein Neustart verliert nichts. Sie nimmt ein Element, und ihre Antwort trägt `score`, `passed`, `failed` und `pass` des Laufs, plus die Prüfungen jedes Falls. `pass` heißt, die Bewertung hat `minScore` erreicht (Standard 0,8). `failBelow` stoppt den Schritt, wenn die Bewertung zu niedrig ist. Der Schritt nimmt den eigenen Datensatz des Workflows oder eigene `cases`.
 
 Eine `judge`-Prüfung braucht Zugangsdaten für ein KI-Modell im **judge**-Slot des Schritts. Ihre Aufrufe werden wie jeder andere Modellaufruf gemessen und budgetiert.
 

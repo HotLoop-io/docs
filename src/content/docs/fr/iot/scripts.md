@@ -37,23 +37,8 @@ Un script parle le langage d'automatisation et s'exécute sur le même exécuteu
 ```
 
 * **`id`** se compose de lettres minuscules, de chiffres et de tirets bas, et commence par une lettre. C'est aussi l'id d'objet de son entité : celui-ci est donc `script.cip_cycle`, et il ne change jamais.
-* **`fields`** sont ce que prend une exécution. Ce sont les mêmes entrées typées que partout dans HotLoop :
-
-* `number` avec `min`, `max`, `step` et `unit`.
-* `text` avec `max_length` et `pattern`.
-* `boolean`.
-* `select` avec `options`.
-* `entity` avec les `domain` qu'il accepte.
-* `duration` (des secondes, ou `90s`, `1h30m`).
-* `alarm` et `tag`.
-
-Chaque champ peut être `required` ou avoir un `default`. Une valeur par défaut que son propre champ refuserait est refusée à l'enregistrement. Une étape lit un champ sous la forme `vars.<name>`.
-
-* **`sequence`** est tout le langage d'automatisation, et [Automatisations](/fr/iot/automations/) donne chaque étape. Les types d'étapes sont :
-
-* `call_service`, `write_tag`, `condition`, `wait` et `stop`.
-* `call_script`, `set_variable`, `delay`, `log_event` et les autres.
-
+* **`fields`** sont ce que prend une exécution. Ce sont les mêmes entrées typées que partout dans HotLoop : `number` avec `min`, `max`, `step` et `unit`, `text` avec `max_length` et `pattern`, `boolean`, `select` avec `options`, `entity` avec les `domain` qu'il accepte, `duration` (des secondes, ou `90s`, `1h30m`), `alarm` et `tag`. Chaque champ peut être `required` ou avoir un `default`. Une valeur par défaut que son propre champ refuserait est refusée à l'enregistrement. Une étape lit un champ sous la forme `vars.<name>`.
+* **`sequence`** est tout le langage d'automatisation, et [Automatisations](/fr/iot/automations/) donne chaque étape. Les types d'étapes sont `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` et les autres.
 * **`mode`** et **`maxRuntimeSec`** sont décrits plus bas.
 
 Un script est compilé à l'enregistrement, comme une règle. Tout ceci est refusé à l'enregistrement :

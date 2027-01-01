@@ -256,7 +256,7 @@ CREATE INDEX ON chunks USING gin (to_tsvector('simple', content));  -- for hybri
 
 ### 실행하기
 
-**Evals: test a workflow**(`eval.run`)는 프로젝트의 다른 워크플로를 케이스마다 한 번씩 실행합니다. 그 워크플로는 **When another workflow runs this one**으로 시작합니다. 케이스는 하위 워크플로로 실행되며 `parallel`개씩 동시에 실행됩니다(기본값 4, 최대 32). 케이스는 에이전트의 도구처럼 데이터베이스에서 기다립니다. 그래서 긴 평가도 워커를 붙잡지 않고, 재시작으로 잃는 것도 없습니다. 항목 하나를 받습니다. 응답에는 실행의 점수인 `score`, `passed`, `failed`, `pass`와 각 케이스의 검사 결과가 들어 있습니다. `pass`는 점수가 `minScore`(기본값 0.8)에 도달했다는 뜻입니다. `failBelow`는 점수가 모자랄 때 스텝을 멈춥니다. 스텝은 워크플로 자체의 데이터셋을 쓰거나 자체 `cases`를 씁니다.
+**Evals: test a workflow**(`eval.run`)는 프로젝트의 다른 워크플로를 케이스마다 한 번씩 실행합니다. 그 워크플로는 **When another workflow runs this one**으로 시작합니다. 케이스는 서브 워크플로로 `parallel`개씩(기본 4, 최대 32) 실행됩니다. 에이전트의 도구처럼 데이터베이스에서 기다리므로, 긴 eval이 워커를 붙잡지 않고 재시작해도 잃는 것이 없습니다. 항목 하나를 받으며, 답에는 실행의 `score`, `passed`, `failed`, `pass`와 모든 케이스의 검사가 담깁니다. `pass`는 점수가 `minScore`(기본 0.8)에 도달했다는 뜻입니다. 점수가 모자라면 `failBelow`가 스텝을 멈춥니다. 스텝은 그 워크플로 자체의 데이터셋이나 자체 `cases`를 사용합니다.
 
 `judge` 검사에는 스텝의 **judge** 슬롯에 AI 모델 자격 증명이 필요합니다. 그 호출은 다른 모델 호출과 똑같이 측정되고 예산에 반영됩니다.
 

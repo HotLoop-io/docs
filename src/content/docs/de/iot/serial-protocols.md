@@ -19,7 +19,7 @@ Der Treiber deckt Anlagen ab, die Textzeilen oder einfache Frames über einen So
 | `rfc2217://host:4001` | eine serielle Schnittstelle an einem Netzwerkadapter, der RFC 2217 spricht. Baudrate, Datenbits, Parität und Stoppbits werden an den Adapter gesendet, sodass die Einstellungen der Definition die Leitung erreichen |
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | eine serielle Schnittstelle dieses Rechners, etwa ein USB-Adapter |
 
-3. Wählen Sie die Optionen, zum Beispiel `{"definition":"denon-avr-telnet"}`. Jede Option steht unten.
+3. Wählen Sie die Optionen, zum Beispiel `{"definition":"denon-avr-telnet"}`. Hier steht jede Option für Schritt 3.
 
 * `definition` ist die ID.
 * `version` legt eine Version fest, und leer ist die neueste.

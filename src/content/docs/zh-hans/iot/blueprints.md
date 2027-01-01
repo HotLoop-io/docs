@@ -48,18 +48,7 @@ description: "规则只写一次，留出空白，再为每台水泵填写。每
 ```
 
 * **`id`** 是小写字母、数字和下划线，以字母开头。
-* **`inputs`** 是空白，有类型。它们和 HotLoop 其他地方用的字段相同：
-
-* 带 `min`、`max`、`step` 和 `unit` 的 `number`。
-* 带 `max_length` 和 `pattern` 的 `text`。
-* `boolean`。
-* 带 `options` 的 `select`。
-* 带它所接受的 `domain` 的 `entity`。
-* `duration`（秒数，或 `90s`、`1h30m`）。
-* `alarm` 和 `tag`。
-
-每一种都可以设为 `required`，或者带有 `default`。
-
+* **`inputs`** 是带类型的空位。它们与 HotLoop 其他各处的字段相同：`number`（带 `min`、`max`、`step` 和 `unit`）、`text`（带 `max_length` 和 `pattern`）、`boolean`、`select`（带 `options`）、`entity`（带它接受的 `domain`）、`duration`（秒，或 `90s`、`1h30m`）、`alarm` 和 `tag`。每个都可以设为 `required`，也可以有 `default`。
 * **`template`** 是用自动化语言写成的规则（[自动化](/zh-hans/iot/automations/)）。它包含 `description`、`triggers`、`condition`、`actions`、`mode`、`minIntervalSec` 和 `maxRuntimeSec`，不包含 `id`、`name` 或 `enabled`，因为这些属于由它生成的每一条规则。
 
 ### 每个空白都变成输入的值，并保持它的类型
@@ -68,15 +57,7 @@ description: "规则只写一次，留出空白，再为每台水泵填写。每
 
 字符串中的 **`${pump}`** 同样会被替换，替换方式取决于它所在的位置：
 
-* 在表达式里，它作为**字面量**放入，涵盖这些位置：
-
-* 规则的 `condition`。
-* 动作的 `expression`。
-* `dataExpressions`、`argExpressions`、`fieldExpressions` 或 `paramExpressions` 里的值。
-* 消息里 `{{` 和 `}}` 之间的任何内容。
-
-字符串会加引号，数值就是数值，`true`、`false` 和 `nil` 保持原样。上面的条件，上限为 40 时，就是 `float(states['sensor.tank_level']) < 40`。
-
+* 在表达式里，它以**字面量**的形式放入。规则的 `condition`、动作的 `expression`、`dataExpressions`、`argExpressions`、`fieldExpressions` 或 `paramExpressions` 里的值，以及消息里 `{{` 和 `}}` 之间的任何内容，都是这样。字符串加引号，数字就是数字，`true`、`false` 和 `nil` 保持原样。上面的条件取上限 40 时，就是 `float(states['sensor.tank_level']) < 40`。
 * 在其他任何地方，它是纯文本：`switch.pump_1 started, running to 40%`。
 
 **`${counter.domain}`** 是实体输入的域。当服务名必须与选中的实体种类匹配时，就用它。`"${counter.domain}.reset"` 对 PLC 的计数器是 `counter.reset`，对计数器辅助项是 `input_counter.reset`。
@@ -143,13 +124,6 @@ operator 可以创建规则，因为规则做什么，是工程师在蓝图里�
 
 * 工厂编写的**蓝图**在 `blueprints` 表里。内置的在二进制里，不会被存储。
 * **由蓝图生成的规则**是 `automations` 里的一行，和其他规则一样。它带有 `blueprint_id`、`blueprint_version` 和 `blueprint_inputs`，说明它来自哪里。`GET /api/automations` 把它们返回为 `blueprintId`、`blueprintVersion` 和 `blueprintInputs`。
-* **每一次变更**都会连同操作人记在系统日志和日志簿里：
-
-* *blueprint created*。
-* *blueprint saved, now version 2*。
-* *automation made from blueprint motor_running_too_long version 1*。
-* *automation upgraded from blueprint pump_watch version 1 to 2*。
-* *blueprint deleted*。
-
+* **每一次更改**都会连同操作者记入系统日志和日志簿。这些行读起来是 *blueprint created*、*blueprint saved, now version 2*、*automation made from blueprint motor_running_too_long version 1*、*automation upgraded from blueprint pump_watch version 1 to 2* 和 *blueprint deleted*。
 * **备份**同时包含蓝图和每条规则的版本固定信息，所以恢复出来的工厂，提供的升级与原来完全一样。在蓝图出现之前做的备份，会把每条规则恢复为手工编写的。
 * 蓝图已经不在的规则，会原样继续运行，比如后来的版本去掉了一份内置蓝图，只是没有可以升级到的目标。

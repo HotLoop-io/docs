@@ -19,7 +19,7 @@ description: "用一个驱动把 AV 接收机、投影机、显示器、矩阵�
 | `rfc2217://host:4001` | 说 RFC 2217 的网络适配器上的串口。波特率、数据位、校验和停止位会发给适配器，所以定义里的设置能传到线路上 |
 | `serial:/dev/ttyUSB0`、`/dev/ttyUSB0`、`COM3` | 本机的串口，例如 USB 适配器 |
 
-3. 选择选项，例如 `{"definition":"denon-avr-telnet"}`。所有选项如下。
+3. 选择选项，例如 `{"definition":"denon-avr-telnet"}`。下面是第 3 步的全部选项。
 
 * `definition` 是 id。
 * `version` 固定一个版本，留空表示最新。

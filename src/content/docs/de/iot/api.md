@@ -671,7 +671,7 @@ Widerruft ein Zertifikat. Es kann sich nicht mehr anmelden, eine damit geöffnet
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-Vergisst ein Zertifikat. Wird es erneut zugeordnet, funktioniert es wieder. `404`, wenn es nicht diesem Benutzer gehört. Das Löschen des Benutzers löscht seine Zertifikate.
+Vergisst ein Zertifikat, und wird es erneut zugeordnet, funktioniert es wieder. `404`, wenn es nicht diesem Benutzer gehört, und das Löschen des Benutzers löscht seine Zertifikate.
 
 ## Status und Diagnose
 
@@ -849,7 +849,7 @@ Das Gerät, seine Tags und seine Bezeichnungen.
 
 ### `DELETE /api/devices/{id}`
 
-Löscht das Gerät, seine Tags und deren Entitäten. **Sein Verlauf bleibt erhalten.** `{"deleted":"tank-farm"}`, oder `404`.
+Löscht das Gerät, seine Tags und deren Entitäten, und **sein Verlauf bleibt erhalten**. `{"deleted":"tank-farm"}`, oder `404`.
 
 ### `POST /api/devices/{id}/enabled`
 

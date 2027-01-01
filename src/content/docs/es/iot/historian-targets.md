@@ -56,8 +56,7 @@ Esta es la parte que importa, así que aquí está exactamente lo que ocurre.
 
 **Dice en voz alta lo que no puede enviar.** Hay dos cosas que no se pueden poner al día, y ambas van al registro del sistema, con cuántas son y cuándo se tomaron:
 
-- Lecturas más antiguas que la retención de HotLoop cuando el destino vuelve. También han desaparecido de HotLoop. El registro nombra el rango exacto.
-- Lecturas que la base de datos del destino rechaza de plano: un valor que su columna no admite, una restricción check que alguien puso en la tabla. El lote se divide hasta encontrar las lecturas que no acepta, de modo que una lectura mala nunca retiene al resto, y se cuentan como rechazadas. Se avisa como máximo una vez por minuto, porque un tag que la base de datos no admite se rechaza en cada sondeo.
+- Lecturas más antiguas que la propia retención de HotLoop cuando el destino vuelve. También han desaparecido de HotLoop, y el registro nombra el intervalo exacto. - Lecturas que la base de datos del destino rechaza de plano: un valor que su columna no admite, una restricción de comprobación que alguien puso en la tabla. El lote se divide hasta encontrar las lecturas que no acepta, así que una lectura mala nunca retiene a las demás, y se cuentan como rechazadas. Eso se dice como máximo una vez por minuto, porque un tag que la base de datos no admite se rechaza en cada sondeo.
 
 Una base de datos que no deja entrar a HotLoop en absoluto (contraseña incorrecta, sin permiso de inserción, a la tabla le falta una columna) está **caída**, nunca "rechazando". Las lecturas esperan, y en cuanto alguien lo arregla, llegan. Solo se da por perdida una lectura cuando el rechazo es sobre la lectura misma.
 
@@ -91,12 +90,7 @@ Solo escribe en los destinos el HotLoop que sirve la interfaz. Un ayudante `--mc
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- El puerto por defecto es 5432. La tabla por defecto es `hotloop_history`, y puede llevar un esquema (`history.hotloop`). El esquema tiene que existir.
-- Si la base de datos tiene la extensión TimescaleDB, la tabla que crea HotLoop es una hypertable sobre `ts`. Si no se consigue convertirla, la tabla queda normal, sigue aceptando todas las lecturas y el registro del sistema dice por qué.
-- El inicio de sesión necesita conectarse, crear la tabla la primera vez (o la crea usted, con las seis columnas de arriba) e insertar en ella. Nada más. Un inicio de sesión que puede leer la tabla pero no insertar en ella es un destino caído, no uno que rechaza lecturas.
-- `useTls` comprueba el certificado del servidor (`sslmode=verify-full`). `insecureSkipVerify` cifra sin comprobarlo (`sslmode=require`). Sin `useTls` la conexión no va cifrada (`sslmode=disable`).
-- NaN y los infinitos entran tal cual: `double precision` los admite.
-- Las sentencias no son preparadas, así que un PgBouncer en modo transacción delante de la base de datos funciona bien.
+- El puerto es 5432 por defecto, y la tabla `hotloop_history`. La tabla puede llevar un esquema (`history.hotloop`), que tiene que existir. - Si la base de datos tiene la extensión TimescaleDB, la tabla que crea HotLoop es una hypertable sobre `ts`. Si no consigue convertirla, la tabla queda normal, sigue admitiendo todas las lecturas, y el registro del sistema dice por qué. - El acceso necesita conectar, crear la tabla la primera vez (o la crea usted, con las seis columnas de arriba) e insertar en ella. Nada más. Un acceso que puede leer la tabla pero no insertar en ella es un destino caído, no uno que rechaza lecturas. - `useTls` comprueba el certificado del servidor (`sslmode=verify-full`). `insecureSkipVerify` cifra sin comprobarlo (`sslmode=require`). Sin `useTls` la conexión no está cifrada (`sslmode=disable`). - NaN y los infinitos entran tal cual: `double precision` los admite. - Las sentencias no se preparan, así que un PgBouncer en modo transacción delante de la base de datos no da problemas.
 
 La tabla, si prefiere crearla usted:
 
@@ -119,13 +113,7 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- El puerto por defecto es 1433, y la tabla `hotloop_history` en el esquema `dbo`. Un esquema delante (`history.hotloop`) se usa tal como se da, y tiene que existir.
-- La base de datos tiene que existir. HotLoop crea la tabla, no la base de datos.
-- La tabla que crea HotLoop tiene `ts` como `datetime2(6)`, los nombres como `nvarchar`, `value` como `float`, `string_val` como `nvarchar(max)` y la clave primaria `(device_id, tag_name, ts)`. Esa clave es la razón de que un nombre de tag pueda tener 380 caracteres como máximo, y uno más largo se rechaza como lectura y se avisa: una clave agrupada puede ocupar 900 bytes.
-- El inicio de sesión necesita conectarse, crear la tabla la primera vez (o la crea usted, con esas seis columnas) e insertar en ella. Un inicio de sesión que puede leer la tabla pero no insertar es un destino caído, no uno que rechaza lecturas.
-- **NaN y los infinitos entran con su hora y su calidad y sin número.** El `float` de SQL Server no los admite. La lectura está, y `value` es NULL.
-- SQL Server cifra el propio inicio de sesión, así que la contraseña nunca viaja en claro. `useTls` cifra también las lecturas y comprueba el certificado del servidor; `insecureSkipVerify` cifra sin comprobarlo.
-- Una lectura que ya está se omite, así que enviarla dos veces deja una sola fila.
+- El puerto es 1433 por defecto, y la tabla `hotloop_history` en el esquema `dbo`. Un esquema delante (`history.hotloop`) se usa tal cual, y tiene que existir. - La base de datos tiene que existir. HotLoop crea la tabla, no la base de datos. - La tabla que crea HotLoop tiene `ts` como `datetime2(6)`, los nombres como `nvarchar`, `value` como `float`, `string_val` como `nvarchar(max)`, y la clave primaria `(device_id, tag_name, ts)`. Esa clave es la razón de que un nombre de tag pueda tener 380 caracteres como máximo, y uno más largo se rechaza como lectura y se dice: una clave agrupada puede ser de 900 bytes. - El acceso necesita conectar, crear la tabla la primera vez (o la crea usted, con esas seis columnas) e insertar en ella. Un acceso que puede leer la tabla pero no insertar es un destino caído, no uno que rechaza lecturas. - **NaN y los infinitos entran con su hora y su calidad y sin número.** El `float` de SQL Server no los admite, así que la lectura está y `value` es NULL. - SQL Server cifra el propio acceso, así que la contraseña nunca viaja en claro. `useTls` cifra también las lecturas y comprueba el certificado del servidor; `insecureSkipVerify` cifra sin comprobarlo. - Una lectura que ya está se omite, así que enviarla dos veces es una sola fila.
 
 La tabla, si prefiere crearla usted:
 
@@ -150,12 +138,7 @@ CREATE TABLE dbo.hotloop_history (
 
 Un solo tipo para ambos: hablan el mismo protocolo y aceptan las mismas sentencias aquí, y los dos se ejecutan en el conjunto de pruebas.
 
-- El puerto por defecto es 3306, y la tabla `hotloop_history`. Un nombre con la base de datos delante (`other.hotloop`) se usa tal como se da. La base de datos tiene que existir; HotLoop crea la tabla, no la base de datos.
-- La tabla que crea HotLoop es InnoDB con `ts` como `DATETIME(6)` en UTC, `value` como `DOUBLE`, `string_val` como `LONGTEXT` y la clave primaria `(device_id, tag_name, ts)`. Los nombres son `utf8mb4_bin`, porque los nombres de tag de HotLoop distinguen mayúsculas y la collation por defecto de los servidores no: `Temp` y `TEMP` serían una sola clave. Esa clave es la razón de que un nombre de tag pueda tener 512 caracteres como máximo, y uno más largo se rechaza como lectura y se avisa.
-- **INSERT es el único privilegio que necesita** una vez que la tabla existe, y CREATE la primera vez si prefiere que la cree HotLoop. No lee la tabla y no usa `ON DUPLICATE KEY UPDATE`, que pediría también UPDATE: una lectura que ya está es un duplicado de la clave primaria, y se omite.
-- **NaN y los infinitos entran con su hora y su calidad y sin número.** `DOUBLE` no los admite. `value` es NULL.
-- Un duplicado en algún otro índice único que alguien haya añadido no es la misma lectura: se rechaza y se avisa, como una restricción check.
-- `useTls` cifra y comprueba el certificado del servidor; `insecureSkipVerify` cifra sin comprobarlo. Sin `useTls` la contraseña tampoco viaja en claro (el inicio de sesión por defecto de MySQL 8 la envía cifrada con la clave del servidor), pero cualquiera en medio podría cambiar esa clave, así que indique `useTls` para todo lo que no esté en la red propia de la planta.
+- El puerto es 3306 por defecto, y la tabla `hotloop_history`. Un nombre con la base de datos delante (`other.hotloop`) se usa tal cual. La base de datos tiene que existir; HotLoop crea la tabla, no la base de datos. - La tabla que crea HotLoop es InnoDB con `ts` como `DATETIME(6)` en UTC, `value` como `DOUBLE`, `string_val` como `LONGTEXT`, y la clave primaria `(device_id, tag_name, ts)`. Los nombres son `utf8mb4_bin`, porque los nombres de tag de HotLoop distinguen mayúsculas y la ordenación por defecto de los servidores no: `Temp` y `TEMP` serían una sola clave. Esa clave es la razón de que un nombre de tag pueda tener 512 caracteres como máximo, y uno más largo se rechaza como lectura y se dice. - **INSERT es el único privilegio que necesita** una vez que la tabla existe, y CREATE la primera vez si prefiere que la cree HotLoop. No lee la tabla, y no usa `ON DUPLICATE KEY UPDATE`, que pediría también UPDATE: una lectura que ya está es un duplicado de la clave primaria, y se omite. - **NaN y los infinitos entran con su hora y su calidad y sin número.** `DOUBLE` no los admite, así que `value` es NULL. - Un duplicado en algún otro índice único que alguien añadió no es la misma lectura: se rechaza y se dice, como una restricción de comprobación. - `useTls` cifra y comprueba el certificado del servidor; `insecureSkipVerify` cifra sin comprobarlo. Sin `useTls` la contraseña tampoco viaja en claro (el acceso por defecto de MySQL 8 la envía cifrada con la clave del servidor), pero cualquiera en medio podría cambiar esa clave, así que indique `useTls` para todo lo que no esté en la propia red de la planta.
 
 La tabla, si prefiere crearla usted:
 

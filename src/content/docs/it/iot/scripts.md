@@ -37,23 +37,8 @@ Uno script parla il linguaggio delle automazioni e gira sullo stesso esecutore d
 ```
 
 * **`id`** è composto da lettere minuscole, cifre e trattini bassi, e inizia con una lettera. È anche l'id oggetto della sua entità: questo è quindi `script.cip_cycle`, e non cambia mai.
-* **`fields`** sono ciò che un'esecuzione accetta. Sono gli stessi input tipizzati che ci sono ovunque in HotLoop:
-
-* `number` con `min`, `max`, `step` e `unit`.
-* `text` con `max_length` e `pattern`.
-* `boolean`.
-* `select` con `options`.
-* `entity` con i `domain` che accetta.
-* `duration` (secondi, oppure `90s`, `1h30m`).
-* `alarm` e `tag`.
-
-Ogni campo può essere `required` o avere un `default`. Un valore predefinito che il suo stesso campo rifiuterebbe viene rifiutato al salvataggio. Un passo legge un campo come `vars.<name>`.
-
-* **`sequence`** è l'intero linguaggio delle automazioni, e [Automazioni](/it/iot/automations/) ha ogni passo. I tipi di passo sono:
-
-* `call_service`, `write_tag`, `condition`, `wait` e `stop`.
-* `call_script`, `set_variable`, `delay`, `log_event` e gli altri.
-
+* **`fields`** sono ciò che un'esecuzione accetta. Sono gli stessi input tipizzati che ci sono ovunque in HotLoop: `number` con `min`, `max`, `step` e `unit`, `text` con `max_length` e `pattern`, `boolean`, `select` con `options`, `entity` con i `domain` che accetta, `duration` (secondi, oppure `90s`, `1h30m`), `alarm` e `tag`. Ogni campo può essere `required` o avere un `default`. Un valore predefinito che il suo stesso campo rifiuterebbe viene rifiutato al salvataggio. Un passo legge un campo come `vars.<name>`.
+* **`sequence`** è l'intero linguaggio delle automazioni, e [Automazioni](/it/iot/automations/) ha ogni passo. I tipi di passo sono `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` e gli altri.
 * **`mode`** e **`maxRuntimeSec`** sono più sotto.
 
 Uno script viene compilato al salvataggio, come una regola. Tutto questo viene rifiutato al salvataggio:

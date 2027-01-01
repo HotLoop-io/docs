@@ -76,12 +76,7 @@ Vous en appliquez une depuis n'importe lequel de ces endroits, et chacun fait ex
 
 Avant qu'une seule valeur parte où que ce soit, HotLoop vérifie tout ceci :
 
-* Les paramètres sont vérifiés contre leurs champs. **Une valeur n'est jamais déplacée pour rentrer.** Le nombre qui part vers l'usine est exactement celui que quelqu'un a saisi, sinon rien ne part :
-
-* 450 sur un champ dont le maximum est 400 est refusé, pas ramené à 400.
-* `"250"` pour un nombre est refusé, pas interprété.
-* 255 sur un pas de 10 est refusé, pas arrondi.
-
+* Les paramètres sont vérifiés contre leurs champs. **Une valeur n'est jamais déplacée pour rentrer.** Le nombre qui part vers l'usine est exactement celui que quelqu'un a saisi, sinon rien ne part. Par exemple, 450 sur un champ dont le maximum est 400 est refusé, pas ramené à 400. `"250"` pour un nombre est refusé, pas interprété. 255 sur un pas de 10 est refusé, pas arrondi.
 * La permission propre à la recette, quand elle en nomme une (plus bas), et les interrupteurs d'écriture MCP, pour un agent.
 * La précondition, évaluée contre l'usine telle qu'elle est maintenant.
 * Chaque expression de données. Celle qui échoue fait refuser la recette, parce qu'une cible n'est jamais envoyée sans la valeur qu'elle devait avoir.

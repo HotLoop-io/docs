@@ -76,12 +76,7 @@ Sie wenden eines von jedem dieser Orte an, und jeder von ihnen tut genau das, wa
 
 Bevor ein einziger Wert irgendwohin geht, prüft HotLoop all das:
 
-* Die Parameter werden gegen ihre Felder geprüft. **Ein Wert wird nie zurechtgerückt.** Die Zahl, die zum Werk geht, ist genau die, die jemand eingegeben hat, oder es geht nichts:
-
-* 450 bei einem Feld mit dem Maximum 400 wird abgelehnt und nicht auf 400 begrenzt.
-* `"250"` für eine Zahl wird abgelehnt und nicht geparst.
-* 255 bei einer Schrittweite von 10 wird abgelehnt und nicht gerundet.
-
+* Die Parameter werden gegen ihre Felder geprüft. **Ein Wert wird nie zurechtgerückt.** Die Zahl, die zum Werk geht, ist genau die, die jemand eingegeben hat, oder es geht nichts. Zum Beispiel wird 450 bei einem Feld mit dem Maximum 400 abgelehnt und nicht auf 400 begrenzt. `"250"` für eine Zahl wird abgelehnt und nicht geparst. 255 bei einer Schrittweite von 10 wird abgelehnt und nicht gerundet.
 * Die eigene Berechtigung des Rezepts, wenn es eine nennt (unten), und die MCP-Schreibschalter für einen Agenten.
 * Die Vorbedingung, ausgewertet gegen das Werk, wie es jetzt ist.
 * Jeder Datenausdruck. Einer, der scheitert, lässt das Rezept ablehnen, denn ein Ziel wird nie ohne den Wert gesendet, den es haben sollte.

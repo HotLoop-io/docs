@@ -75,14 +75,7 @@ Es para las personas y para las herramientas que quieren mirar antes de importar
 No se guarda nada hasta que pasan todas las comprobaciones:
 
 1. **El archivo.** Es JSON, con el `format` correcto y una versión que esta compilación lee. No tiene ningún campo que esta compilación no conozca, y su tipo es `cards`.
-2. **Sus cambios sobre él.** Puede darle un id o nombre nuevos, omitir las asignaciones y definir el **mapa**. El mapa tiene estas partes:
-
-* `tags` asigna una clave entera a una clave entera. La clave antigua es el tag como lo nombra el archivo, o como se lee una vez que el dispositivo se ha movido.
-* `devices` asigna id a id. También mueve la parte de dispositivo de todo tag que el mapa `tags` no nombra. Mover una pantalla de un PLC a otro es, por tanto, una sola entrada.
-* `entities`, `scripts`, `recipes` y `equipment` asignan ids uno a uno. Los ids son números que solo significan algo donde se crearon.
-
-El texto de la leyenda de una tendencia se mueve con su tag. Una entrada de mapa que ninguna tarjeta usó es una advertencia. Una asignación que no hizo nada es como una pantalla acaba apuntando a lo antiguo.
-
+2. **Sus cambios sobre él.** Puede darle un id o nombre nuevos, omitir las asignaciones y definir el **mapa**. El mapa tiene `tags` (clave entera a clave entera, tal como el archivo nombra el tag o como se lee una vez que el dispositivo se ha movido) y `devices` (id a id, que también mueve la parte de dispositivo de todo tag que el mapa `tags` no nombra, así que mover una pantalla de un PLC a otro es una sola entrada). También tiene `entities`, `scripts`, `recipes` y `equipment`, que asignan ids uno a uno porque los ids son números que solo significan algo donde se crearon. El texto de la leyenda de una tendencia se mueve con su tag. Una entrada de mapa que ninguna tarjeta usó es una advertencia, porque una asignación que no hizo nada es como una pantalla acaba apuntando a lo antiguo.
 3. **Las reglas propias de la pantalla Glass.** Abarcan el id, el nombre, el config de cada tarjeta, los tamaños y el límite de bytes. Se comprueban en la forma en que se guarda.
 4. **Todo lo que nombran las tarjetas, todo.** Cada tag, entidad, script, receta, dispositivo e id de equipo que falta se lista, no solo el primero. Una pasada dice qué asignar. Un botón o una consigna sobre un tag que no admite escritura es `writable`. El valor de un botón o el límite de una consigna fuera del rango del tag es `screen`. Un rol que no existe también es `screen`.
 5. **El id y las asignaciones.** Un id que está en uso es `exists`, a menos que pidiera **reemplazar** la pantalla. Reemplazar guarda sobre esa pantalla Glass en la versión que tiene ahora. Un guardado hecho mientras usted miraba es, por tanto, un `409`, no una sobrescritura.

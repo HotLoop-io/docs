@@ -76,12 +76,7 @@ Bạn áp dụng nó từ bất kỳ nơi nào trong số này, và mỗi nơi �
 
 Trước khi bất kỳ giá trị nào đi đâu, HotLoop kiểm tra tất cả những điều này:
 
-* Các tham số được kiểm tra với trường của chúng. **Giá trị không bao giờ bị dời đi cho vừa.** Con số đi tới nhà máy chính là con số ai đó đã nhập, hoặc không có gì đi:
-
-* 450 ở trường có tối đa 400 bị từ chối, không bị cắt còn 400.
-* `"250"` cho một số bị từ chối, không được phân tích.
-* 255 ở bước 10 bị từ chối, không được làm tròn.
-
+* Các tham số được kiểm tra với trường của chúng. **Giá trị không bao giờ bị dời đi cho vừa.** Con số đi tới nhà máy chính là con số ai đó đã nhập, hoặc không có gì đi. Ví dụ, 450 ở trường có tối đa 400 bị từ chối, không bị cắt còn 400. `"250"` cho một số bị từ chối, không được phân tích. 255 ở bước 10 bị từ chối, không được làm tròn.
 * Quyền riêng của công thức, khi nó nêu một quyền (bên dưới), và các công tắc ghi MCP, cho một agent.
 * Điều kiện tiên quyết, được đánh giá với nhà máy như hiện tại.
 * Mọi biểu thức dữ liệu. Biểu thức nào thất bại sẽ làm công thức bị từ chối, vì target không bao giờ được gửi mà thiếu giá trị nó lẽ ra phải có.

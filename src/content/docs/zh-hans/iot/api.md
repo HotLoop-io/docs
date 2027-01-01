@@ -671,7 +671,7 @@ Readiness。用 5 秒的时间预算对数据库做 ping。
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-让系统忘记一张证书。再次附加后它又会生效。不属于该用户时返回 `404`。删除用户会删除它的证书。
+删除一张证书，再次附加它，它就又能用了。不属于该用户时返回 `404`，删除用户会同时删除它的证书。
 
 ## 状态与诊断
 
@@ -849,7 +849,7 @@ AI 定义构建器。一个多部分表单，带有 `document`（PDF 或文本�
 
 ### `DELETE /api/devices/{id}`
 
-删除设备、它的变量及这些变量的实体。**它的历史数据会保留。** `{"deleted":"tank-farm"}`，或 `404`。
+删除设备及其变量和实体，**历史记录会保留。**返回 `{"deleted":"tank-farm"}`，不存在则返回 `404`。
 
 ### `POST /api/devices/{id}/enabled`
 

@@ -76,12 +76,7 @@ Du bruker en fra hvilken som helst av disse, og hver eneste gjør nøyaktig det 
 
 Før en eneste verdi går noe sted, sjekker HotLoop alt dette:
 
-* Parameterne sjekkes mot feltene sine. **En verdi flyttes aldri for å passe.** Tallet som går til anlegget, er nøyaktig det noen skrev inn, ellers går ingenting:
-
-* 450 på et felt med maksimum 400 avvises, ikke klemt til 400.
-* `"250"` for et tall avvises, ikke tolket.
-* 255 på et steg på 10 avvises, ikke avrundet.
-
+* Parameterne sjekkes mot feltene sine. **En verdi flyttes aldri for å passe.** Tallet som går til anlegget, er nøyaktig det noen skrev inn, ellers går ingenting. For eksempel avvises 450 på et felt med maksimum 400, ikke klemt til 400. `"250"` for et tall avvises, ikke tolket. 255 på et steg på 10 avvises, ikke avrundet.
 * Oppskriftens egen tillatelse, når den nevner en (nedenfor), og MCP-skrivebryterne, for en agent.
 * Forutsetningen, evaluert mot anlegget slik det er nå.
 * Hvert datauttrykk. Et som feiler, avviser oppskriften, fordi et mål aldri sendes uten verdien det var ment å ha.

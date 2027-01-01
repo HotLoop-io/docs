@@ -19,7 +19,7 @@ Trình điều khiển phủ thiết bị nói các dòng văn bản hoặc khun
 | `rfc2217://host:4001` | một cổng nối tiếp trên bộ chuyển đổi mạng nói RFC 2217. Tốc độ baud, bit dữ liệu, chẵn lẻ và bit dừng được gửi tới bộ chuyển đổi, nên các thiết lập của định nghĩa tới được đường truyền |
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | một cổng nối tiếp của máy này, như bộ chuyển đổi USB |
 
-3. Chọn các tùy chọn, ví dụ `{"definition":"denon-avr-telnet"}`. Mọi tùy chọn nằm bên dưới.
+3. Chọn các tùy chọn, ví dụ `{"definition":"denon-avr-telnet"}`. Sau đây là mọi tùy chọn cho bước 3.
 
 * `definition` là id.
 * `version` ghim một phiên bản, và để trống là mới nhất.

@@ -19,7 +19,7 @@ Driveren dekker utstyr som snakker tekstlinjer eller enkle rammer over en socket
 | `rfc2217://host:4001` | en serieport på en nettverksadapter som snakker RFC 2217. Baudrate, databit, paritet og stoppbit sendes til adapteren, så definisjonens innstillinger når linjen |
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | en serieport på denne maskinen, som en USB-adapter |
 
-3. Velg valgene, for eksempel `{"definition":"denon-avr-telnet"}`. Alle valgene står nedenfor.
+3. Velg valgene, for eksempel `{"definition":"denon-avr-telnet"}`. Her er alle valgene for steg 3.
 
 * `definition` er id-en.
 * `version` fester en versjon, og tom er den nyeste.

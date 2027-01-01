@@ -37,23 +37,8 @@ description: "把一个周期只写一次，起个名字，再从规则、屏幕
 ```
 
 * **`id`** 是小写字母、数字和下划线，以字母开头。它也是它的实体的对象 id，所以这个脚本是 `script.cip_cycle`，永不改变。
-* **`fields`** 是一次运行所接受的内容。它们是 HotLoop 各处通用的带类型输入：
-
-* 带 `min`、`max`、`step` 和 `unit` 的 `number`。
-* 带 `max_length` 和 `pattern` 的 `text`。
-* `boolean`。
-* 带 `options` 的 `select`。
-* 带它所接受的 `domain` 的 `entity`。
-* `duration`（秒数，或 `90s`、`1h30m`）。
-* `alarm` 和 `tag`。
-
-每个字段可以设为 `required`，或者带有 `default`。字段自己会拒绝的默认值，在保存时就被拒绝。步骤以 `vars.<name>` 读取字段。
-
-* **`sequence`** 是完整的自动化语言，每种步骤见[自动化](/zh-hans/iot/automations/)。步骤类型有：
-
-* `call_service`、`write_tag`、`condition`、`wait` 和 `stop`。
-* `call_script`、`set_variable`、`delay`、`log_event` 等等。
-
+* **`fields`** 是一次运行接收的内容。它们与 HotLoop 其他各处的带类型输入相同：`number`（带 `min`、`max`、`step` 和 `unit`）、`text`（带 `max_length` 和 `pattern`）、`boolean`、`select`（带 `options`）、`entity`（带它接受的 `domain`）、`duration`（秒，或 `90s`、`1h30m`）、`alarm` 和 `tag`。每个字段可以设为 `required`，也可以有 `default`。字段自己会拒绝的默认值，在保存时就会被拒绝。步骤以 `vars.<name>` 读取字段。
+* **`sequence`** 就是整个自动化语言，[自动化](/zh-hans/iot/automations/)列出了每一种步骤。步骤类型有 `call_service`、`write_tag`、`condition`、`wait`、`stop`、`call_script`、`set_variable`、`delay`、`log_event` 等。
 * **`mode`** 和 **`maxRuntimeSec`** 见下文。
 
 脚本和规则一样，在保存时编译。以下情况在保存时都会被拒绝：

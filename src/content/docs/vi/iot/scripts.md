@@ -37,23 +37,8 @@ Script nói ngôn ngữ tự động hóa và chạy trên cùng bộ chạy chu
 ```
 
 * **`id`** là chữ thường, chữ số và dấu gạch dưới, bắt đầu bằng một chữ cái. Nó cũng là object id của thực thể, nên cái này là `script.cip_cycle`, và không bao giờ đổi.
-* **`fields`** là những gì một lần chạy nhận. Chúng là các đầu vào có kiểu giống nhau ở mọi nơi trong HotLoop:
-
-* `number` với `min`, `max`, `step` và `unit`.
-* `text` với `max_length` và `pattern`.
-* `boolean`.
-* `select` với `options`.
-* `entity` với các `domain` mà nó nhận.
-* `duration` (giây, hoặc `90s`, `1h30m`).
-* `alarm` và `tag`.
-
-Mỗi trường có thể là `required` hoặc có `default`. Giá trị mặc định mà chính trường của nó sẽ từ chối bị từ chối khi bạn lưu. Một bước đọc trường dưới dạng `vars.<name>`.
-
-* **`sequence`** là toàn bộ ngôn ngữ tự động hóa, và [Tự động hóa](/vi/iot/automations/) có mọi bước. Các loại bước là:
-
-* `call_service`, `write_tag`, `condition`, `wait` và `stop`.
-* `call_script`, `set_variable`, `delay`, `log_event` và những bước còn lại.
-
+* **`fields`** là những gì một lần chạy nhận. Chúng là các đầu vào có kiểu giống nhau ở mọi nơi trong HotLoop: `number` với `min`, `max`, `step` và `unit`, `text` với `max_length` và `pattern`, `boolean`, `select` với `options`, `entity` với các `domain` mà nó nhận, `duration` (giây, hoặc `90s`, `1h30m`), `alarm` và `tag`. Mỗi trường có thể là `required` hoặc có `default`. Giá trị mặc định mà chính trường của nó sẽ từ chối bị từ chối khi bạn lưu. Một bước đọc trường dưới dạng `vars.<name>`.
+* **`sequence`** là toàn bộ ngôn ngữ tự động hóa, và [Tự động hóa](/vi/iot/automations/) có mọi bước. Các loại bước là `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` và những bước còn lại.
 * **`mode`** và **`maxRuntimeSec`** ở bên dưới.
 
 Script được biên dịch khi lưu, như một quy tắc. Tất cả những điều sau bị từ chối khi lưu:

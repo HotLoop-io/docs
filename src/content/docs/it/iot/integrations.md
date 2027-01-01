@@ -99,11 +99,7 @@ Le prime due chiamate non salvano nulla.
 
 1. **Chiedi.** `GET /api/integrations` elenca ogni integrazione e le sue domande. Ogni domanda ha un genere (`text`, `number`, `bool`, `choice` o `secret`), un valore predefinito, e dice se è obbligatoria. Quando conta solo dopo un'altra risposta, ha `showWhen`. Una schermata si disegna da questo e da nient'altro, ed è per questo che una nuova integrazione non richiede una nuova schermata.
 2. **Guarda.** `POST /api/integrations/{id}/probe` prende le risposte e le controlla. Si connette al dispositivo reale con il driver proprio dell'integrazione e riporta cos'è e cosa ha. Il rapporto contiene un nome suggerito, ciò che il dispositivo dice di sé e note da leggere. Contiene anche ogni punto trovato come record a forma di tag, con un `sample` di ciò che è stato letto: puoi confrontarlo con il numero sul display della macchina.
-3. **Tieni.** `POST /api/integrations/{id}/setup` prende le stesse risposte e i nomi dei punti da tenere.
-
-* Se non ne nomini nessuno, tiene quelli contrassegnati `suggested`.
-* Crea il dispositivo e i suoi tag e ricarica il runtime, così il dispositivo è abilitato e in polling.
-* Un'integrazione in grado di impostare una prima schermata Glass (CODESYS) lo fa quando la richiesta ha `"dashboard": true`. Risponde allora con l'id della schermata Glass.
+3. **Tieni.** `POST /api/integrations/{id}/setup` prende le stesse risposte e i nomi dei punti da tenere. Se non ne nomini nessuno, tiene quelli contrassegnati `suggested`. Crea il dispositivo e i suoi tag e ricarica il runtime, così il dispositivo è abilitato e in polling. Un'integrazione in grado di impostare una prima schermata Glass (CODESYS) lo fa quando la richiesta ha `"dashboard": true`. Risponde allora con l'id della schermata Glass.
 
 La configurazione guarda di nuovo il dispositivo invece di fidarsi del sondaggio: l'idea che un client ha di ciò che ha trovato un minuto fa è un'affermazione. I punti vengono controllati contro il dispositivo com'è nel momento in cui viene creato. Un nome che non c'è è un `400`, non un punto saltato, perché qualcuno l'ha chiesto per nome.
 

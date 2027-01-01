@@ -37,23 +37,8 @@ description: "サイクルを一度書いて名前を付け、ルール、画面
 ```
 
 * **`id`** は、英字で始まる小文字の英字、数字、アンダースコアです。エンティティのオブジェクト ID でもあるので、これは `script.cip_cycle` で、決して変わりません。
-* **`fields`** は、実行が受け取るものです。HotLoop のどこでも同じ、型付きの入力です。
-
-* `number`。`min`、`max`、`step`、`unit` を持てます。
-* `text`。`max_length` と `pattern` を持てます。
-* `boolean`。
-* `select`。`options` を持ちます。
-* `entity`。受け付ける `domain` を指定します。
-* `duration`(秒、または `90s`、`1h30m`)。
-* `alarm` と `tag`。
-
-各フィールドは `required` にすることも、`default` を持たせることもできます。そのフィールド自身が拒否する既定値は、保存するときに拒否されます。ステップは、フィールドを `vars.<name>` として読みます。
-
-* **`sequence`** はオートメーションの言語すべてで、すべてのステップは[オートメーション](/ja/iot/automations/)にあります。ステップの種類は次のとおりです。
-
-* `call_service`、`write_tag`、`condition`、`wait`、`stop`。
-* `call_script`、`set_variable`、`delay`、`log_event` など。
-
+* **`fields`** は、実行が受け取るものです。HotLoop のどこでも同じ型付きの入力で、`number`(`min`、`max`、`step`、`unit` を持てます)、`text`(`max_length` と `pattern`)、`boolean`、`select`(`options`)、`entity`(受け付ける `domain`)、`duration`(秒、または `90s`、`1h30m`)、`alarm`、`tag` があります。各フィールドは `required` にすることも、`default` を持たせることもできます。そのフィールド自身が拒否する既定値は、保存するときに拒否されます。ステップは、フィールドを `vars.<name>` として読みます。
+* **`sequence`** はオートメーションの言語そのもので、すべてのステップは[オートメーション](/ja/iot/automations/)にあります。ステップの種類は `call_service`、`write_tag`、`condition`、`wait`、`stop`、`call_script`、`set_variable`、`delay`、`log_event` などです。
 * **`mode`** と **`maxRuntimeSec`** は、以下で説明します。
 
 スクリプトは、ルールと同じく、保存時にコンパイルされます。次のものは、すべて保存時に拒否されます。

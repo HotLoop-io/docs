@@ -56,8 +56,7 @@ Khóa chính là `(device_id, tag_name, ts)`, thiết bị và tag đứng trư�
 
 **Nó nói rõ những gì không gửi được.** Có hai thứ không thể bắt kịp, và cả hai đều vào nhật ký hệ thống, kèm số lượng và thời điểm đo:
 
-- Số đo cũ hơn thời hạn lưu giữ của HotLoop khi đích quay lại. Chúng cũng đã mất khỏi HotLoop. Nhật ký nêu đúng khoảng thời gian.
-- Số đo mà cơ sở dữ liệu của đích từ chối thẳng: một giá trị cột không chứa được, một ràng buộc check ai đó đặt lên bảng. Lô được chia nhỏ cho đến khi tìm ra các số đo bị từ chối, nên một số đo xấu không bao giờ giữ chân số còn lại, và chúng được đếm là bị từ chối. Việc này chỉ được báo tối đa mỗi phút một lần, vì một tag mà cơ sở dữ liệu không chứa được sẽ bị từ chối ở mỗi lần thăm dò.
+- Số đọc cũ hơn thời hạn lưu giữ riêng của HotLoop vào lúc đích quay lại. Chúng cũng đã mất khỏi HotLoop, và nhật ký nêu chính xác khoảng đó. - Số đọc mà cơ sở dữ liệu của đích từ chối hẳn: giá trị mà cột của nó không chứa được, ràng buộc check mà ai đó đặt trên bảng. Lô được chia nhỏ cho đến khi tìm ra các số đọc nó không nhận, nên một số đọc xấu không bao giờ cản các số còn lại, và chúng được đếm là bị từ chối. Điều đó được nói nhiều nhất mỗi phút một lần, vì tag mà cơ sở dữ liệu không giữ được bị từ chối ở mỗi lần polling.
 
 Một cơ sở dữ liệu không cho HotLoop vào được (sai mật khẩu, không có quyền chèn, bảng thiếu cột) là **ngừng**, không bao giờ là "đang từ chối". Các số đo chờ, và ngay khi ai đó sửa xong, chúng được ghi vào. Chỉ những từ chối liên quan đến chính các số đo mới bị bỏ.
 
@@ -91,12 +90,7 @@ Chỉ HotLoop đang phục vụ giao diện mới ghi vào các đích. Một tr
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- Cổng mặc định là 5432. Bảng mặc định là `hotloop_history`, và có thể kèm một schema (`history.hotloop`). Schema phải tồn tại.
-- Nếu cơ sở dữ liệu có phần mở rộng TimescaleDB, bảng HotLoop tạo ra là một hypertable trên `ts`. Nếu việc chuyển đổi thất bại, bảng vẫn là bảng thường, vẫn nhận mọi số đo, và nhật ký hệ thống cho biết lý do.
-- Tài khoản đăng nhập cần kết nối được, tạo bảng lần đầu (hoặc bạn tự tạo, với sáu cột ở trên) và chèn vào đó. Không cần gì thêm. Tài khoản đọc được bảng nhưng không chèn được là đích ngừng, không phải đích từ chối số đo.
-- `useTls` kiểm tra chứng chỉ của máy chủ (`sslmode=verify-full`). `insecureSkipVerify` mã hóa mà không kiểm tra (`sslmode=require`). Không có `useTls` thì kết nối không được mã hóa (`sslmode=disable`).
-- NaN và các giá trị vô cực đi vào nguyên trạng: `double precision` chứa được chúng.
-- Các câu lệnh không được chuẩn bị trước, nên PgBouncer ở chế độ giao dịch đặt trước cơ sở dữ liệu vẫn ổn.
+- Cổng mặc định là 5432, và bảng là `hotloop_history`. Bảng có thể mang schema (`history.hotloop`), schema đó phải tồn tại. - Nếu cơ sở dữ liệu có extension TimescaleDB, bảng mà HotLoop tạo là hypertable trên `ts`. Nếu việc biến nó thành hypertable thất bại, bảng vẫn là bảng thường, vẫn nhận mọi số đọc, và nhật ký hệ thống nói vì sao. - Tài khoản cần kết nối được, tạo bảng lần đầu (hoặc bạn tạo, với sáu cột ở trên), và insert vào đó. Không gì khác. Tài khoản đọc được bảng mà không insert được là đích đang ngừng, không phải đích từ chối số đọc. - `useTls` kiểm tra chứng chỉ của máy chủ (`sslmode=verify-full`). `insecureSkipVerify` mã hóa mà không kiểm tra (`sslmode=require`). Không có `useTls` thì kết nối không được mã hóa (`sslmode=disable`). - NaN và vô cực đi vào nguyên trạng: `double precision` chứa được chúng. - Câu lệnh không được chuẩn bị trước, nên PgBouncer ở chế độ transaction đặt trước cơ sở dữ liệu vẫn ổn.
 
 Bảng, nếu bạn muốn tự tạo:
 
@@ -119,13 +113,7 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- Cổng mặc định là 1433, bảng là `hotloop_history` trong schema `dbo`. Schema đứng trước (`history.hotloop`) được dùng đúng như đã cho, và phải tồn tại.
-- Cơ sở dữ liệu phải tồn tại. HotLoop tạo bảng, không tạo cơ sở dữ liệu.
-- Bảng HotLoop tạo có `ts` là `datetime2(6)`, các tên là `nvarchar`, `value` là `float`, `string_val` là `nvarchar(max)`, và khóa chính `(device_id, tag_name, ts)`. Khóa đó là lý do tên tag dài tối đa 380 ký tự, còn tên dài hơn bị từ chối như một số đo và được báo: khóa clustered có thể là 900 byte.
-- Tài khoản đăng nhập cần kết nối được, tạo bảng lần đầu (hoặc bạn tự tạo, với sáu cột đó) và chèn vào đó. Tài khoản đọc được bảng nhưng không chèn được là đích ngừng, không phải đích từ chối số đo.
-- **NaN và các giá trị vô cực đi vào cùng thời gian và chất lượng nhưng không có số.** `float` của SQL Server không chứa được chúng. Số đo vẫn có, và `value` là NULL.
-- SQL Server tự mã hóa phần đăng nhập, nên mật khẩu không bao giờ đi qua ở dạng rõ. `useTls` mã hóa cả các số đo và kiểm tra chứng chỉ của máy chủ; `insecureSkipVerify` mã hóa mà không kiểm tra.
-- Số đo đã có thì được bỏ qua, nên gửi hai lần vẫn chỉ là một hàng.
+- Cổng mặc định là 1433, bảng là `hotloop_history` trong schema `dbo`. Schema đặt trước (`history.hotloop`) được dùng nguyên như đưa, và phải tồn tại. - Cơ sở dữ liệu phải tồn tại. HotLoop tạo bảng, không tạo cơ sở dữ liệu. - Bảng mà HotLoop tạo có `ts` là `datetime2(6)`, các tên là `nvarchar`, `value` là `float`, `string_val` là `nvarchar(max)`, và khóa chính `(device_id, tag_name, ts)`. Khóa đó là lý do tên tag dài tối đa 380 ký tự, và tên dài hơn bị từ chối như một số đọc và được nói rõ: khóa clustered có thể dài 900 byte. - Tài khoản cần kết nối được, tạo bảng lần đầu (hoặc bạn tạo, với sáu cột đó), và insert vào đó. Tài khoản đọc được bảng mà không insert được là đích đang ngừng, không phải đích từ chối số đọc. - **NaN và vô cực đi vào cùng thời gian và chất lượng của chúng mà không có số.** `float` của SQL Server không chứa được chúng, nên số đọc vẫn có và `value` là NULL. - SQL Server tự mã hóa đăng nhập, nên mật khẩu không bao giờ đi qua ở dạng thường. `useTls` mã hóa cả số đọc và kiểm tra chứng chỉ của máy chủ; `insecureSkipVerify` mã hóa mà không kiểm tra. - Số đọc đã có thì bị bỏ qua, nên gửi hai lần là một hàng.
 
 Bảng, nếu bạn muốn tự tạo:
 
@@ -150,12 +138,7 @@ CREATE TABLE dbo.hotloop_history (
 
 Một loại cho cả hai: chúng nói cùng một giao thức và nhận cùng các câu lệnh ở đây, và cả hai đều chạy trong bộ kiểm thử.
 
-- Cổng mặc định là 3306, bảng là `hotloop_history`. Tên có cơ sở dữ liệu đứng trước (`other.hotloop`) được dùng đúng như đã cho. Cơ sở dữ liệu phải tồn tại; HotLoop tạo bảng, không tạo cơ sở dữ liệu.
-- Bảng HotLoop tạo là InnoDB với `ts` là `DATETIME(6)` theo UTC, `value` là `DOUBLE`, `string_val` là `LONGTEXT`, và khóa chính `(device_id, tag_name, ts)`. Các tên là `utf8mb4_bin`, vì tên tag của HotLoop phân biệt hoa thường còn collation mặc định của máy chủ thì không: `Temp` và `TEMP` sẽ thành một khóa. Khóa đó là lý do tên tag dài tối đa 512 ký tự, còn tên dài hơn bị từ chối như một số đo và được báo.
-- **INSERT là quyền duy nhất cần thiết** khi bảng đã có, và CREATE ở lần đầu nếu bạn muốn HotLoop tạo. Nó không đọc bảng và không dùng `ON DUPLICATE KEY UPDATE`, vì như vậy sẽ đòi thêm UPDATE: số đo đã có là bản trùng của khóa chính và bị bỏ qua.
-- **NaN và các giá trị vô cực đi vào cùng thời gian và chất lượng nhưng không có số.** `DOUBLE` không chứa được chúng. `value` là NULL.
-- Bản trùng trên một chỉ mục duy nhất khác do ai đó thêm vào không phải cùng một số đo: nó bị từ chối và được báo, giống ràng buộc check.
-- `useTls` mã hóa và kiểm tra chứng chỉ của máy chủ; `insecureSkipVerify` mã hóa mà không kiểm tra. Không có `useTls` thì mật khẩu vẫn không đi qua ở dạng rõ (đăng nhập mặc định của MySQL 8 gửi nó đã mã hóa bằng khóa của máy chủ), nhưng ai đó ở giữa có thể đánh tráo khóa đó, nên hãy đặt `useTls` cho mọi thứ không nằm trên đường truyền riêng của nhà máy.
+- Cổng mặc định là 3306, bảng là `hotloop_history`. Tên có cơ sở dữ liệu đặt trước (`other.hotloop`) được dùng nguyên như đưa. Cơ sở dữ liệu phải tồn tại; HotLoop tạo bảng, không tạo cơ sở dữ liệu. - Bảng mà HotLoop tạo là InnoDB với `ts` là `DATETIME(6)` theo UTC, `value` là `DOUBLE`, `string_val` là `LONGTEXT`, và khóa chính `(device_id, tag_name, ts)`. Các tên là `utf8mb4_bin`, vì tên tag của HotLoop phân biệt chữ hoa thường còn collation mặc định của máy chủ thì không: `Temp` và `TEMP` sẽ thành một khóa. Khóa đó là lý do tên tag dài tối đa 512 ký tự, và tên dài hơn bị từ chối như một số đọc và được nói rõ. - **INSERT là đặc quyền duy nhất nó cần** khi bảng đã có, và CREATE lần đầu nếu bạn muốn HotLoop tạo. Nó không đọc bảng, và không dùng `ON DUPLICATE KEY UPDATE`, vốn cũng đòi UPDATE: số đọc đã có là bản trùng trên khóa chính, và nó bị bỏ qua. - **NaN và vô cực đi vào cùng thời gian và chất lượng của chúng mà không có số.** `DOUBLE` không chứa được chúng, nên `value` là NULL. - Bản trùng trên chỉ mục duy nhất khác mà ai đó thêm không phải cùng một số đọc: nó bị từ chối và được nói rõ, như ràng buộc check. - `useTls` mã hóa và kiểm tra chứng chỉ của máy chủ; `insecureSkipVerify` mã hóa mà không kiểm tra. Không có `useTls` mật khẩu vẫn không đi qua ở dạng thường (đăng nhập mặc định của MySQL 8 gửi nó được mã hóa bằng khóa của máy chủ), nhưng ai đứng giữa có thể đánh tráo khóa đó, nên hãy dùng `useTls` cho bất cứ gì không nằm trên dây riêng của nhà máy.
 
 Bảng, nếu bạn muốn tự tạo:
 

@@ -671,7 +671,7 @@ Tilbakekaller et sertifikat. Det kan ikke lenger logge inn, en økt åpnet med d
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-Glemmer et sertifikat. Å knytte det til igjen får det til å virke igjen. `404` når det ikke tilhører denne brukeren. Å slette brukeren sletter sertifikatene.
+Glemmer et sertifikat, og å feste det på nytt får det til å virke igjen. `404` når det ikke er denne brukerens, og å slette brukeren sletter sertifikatene.
 
 ## Status og diagnostikk
 
@@ -849,7 +849,7 @@ Enheten, tagsene og etikettene.
 
 ### `DELETE /api/devices/{id}`
 
-Sletter enheten, tagsene og entitetene deres. **Historikken beholdes.** `{"deleted":"tank-farm"}`, eller `404`.
+Sletter enheten, taggene og entitiene deres, og **historikken beholdes**. `{"deleted":"tank-farm"}`, eller `404`.
 
 ### `POST /api/devices/{id}/enabled`
 

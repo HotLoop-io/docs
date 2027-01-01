@@ -256,7 +256,7 @@ Conservez un jeu de données avec `PUT /api/v1/workflows/{workflow}/eval-dataset
 
 ### Lancez-le
 
-**Evals: test a workflow** (`eval.run`) exécute un autre workflow du projet, une fois par cas. Ce workflow commence par **When another workflow runs this one**. Les cas s'exécutent comme des sous-workflows, `parallel` à la fois (4 par défaut, jusqu'à 32). Ils attendent dans la base de données comme les outils d'un agent. Ainsi une longue évaluation ne retient aucun worker et un redémarrage ne perd rien. Il prend un élément. Sa réponse porte le score de l'exécution, `score`, `passed`, `failed` et `pass`, plus les vérifications de chaque cas. `pass` signifie que le score a atteint `minScore` (0,8 par défaut). `failBelow` arrête l'étape quand le score est insuffisant. L'étape prend le jeu de données du workflow lui-même, ou ses propres `cases`.
+**Évals : tester un workflow** (`eval.run`) exécute un autre workflow du projet, une fois par cas. Ce workflow commence par **Quand un autre workflow exécute celui-ci**. Les cas tournent comme sous-workflows, `parallel` à la fois (4 par défaut, jusqu'à 32). Ils attendent dans la base de données comme les outils d'un agent : une longue éval ne retient donc aucun worker, et un redémarrage ne perd rien. Elle prend un élément, et sa réponse porte le `score`, `passed`, `failed` et `pass` de l'exécution, plus les contrôles de chaque cas. `pass` veut dire que le score a atteint `minScore` (0,8 par défaut). `failBelow` arrête l'étape quand le score est insuffisant. L'étape prend le jeu de données propre du workflow, ou ses propres `cases`.
 
 Une vérification `judge` a besoin d'un identifiant de modèle d'IA dans l'emplacement **judge** de l'étape. Ses appels sont mesurés et budgétés comme tout autre appel de modèle.
 

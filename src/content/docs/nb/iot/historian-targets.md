@@ -56,8 +56,7 @@ Dette er delen som teller, så her er nøyaktig hva som skjer.
 
 **Det sier høyt hva det ikke kan sende.** To ting kan ikke tas igjen, og begge havner i systemloggen, med hvor mange og når de ble tatt:
 
-- Målinger som er eldre enn HotLoops egen oppbevaringstid når målet er tilbake. De er borte fra HotLoop også. Loggen oppgir det nøyaktige tidsrommet.
-- Målinger målets database avviser helt: en verdi kolonnen ikke kan romme, en check-begrensning noen har lagt på tabellen. Gruppen deles til målingene den ikke tar imot er funnet, så én dårlig måling holder aldri igjen resten, og de telles som avvist. Det sies høyst én gang i minuttet, fordi en tag databasen ikke kan romme, avvises ved hver polling.
+- Målinger som er eldre enn HotLoops egen oppbevaringstid når målet er tilbake. De er borte fra HotLoop også, og loggen navngir det nøyaktige området. - Målinger målets database rett og slett avviser: en verdi kolonnen ikke kan holde, en sjekkbegrensning noen la på tabellen. Batchen deles til målingene den ikke tar, er funnet, så én dårlig måling aldri holder opp resten, og de telles som avvist. Det sies høyst én gang i minuttet, fordi en tag databasen ikke kan holde, avvises ved hver polling.
 
 En database som ikke slipper HotLoop inn i det hele tatt (feil passord, ingen rett til å sette inn, tabellen mangler en kolonne) er **nede**, aldri «avviser». Målingene venter, og i det øyeblikket noen fikser det, havner de. Det er bare en avvisning som gjelder selve målingene, som noen gang gis opp.
 
@@ -91,12 +90,7 @@ Bare HotLoop-en som serverer grensesnittet, skriver til mål. En `--mcp-stdio`-h
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- Porten er som standard 5432. Tabellen er som standard `hotloop_history`, og kan ha et skjema (`history.hotloop`). Skjemaet må finnes.
-- Hvis databasen har TimescaleDB-utvidelsen, er tabellen HotLoop lager en hypertable på `ts`. Hvis det mislykkes, forblir tabellen vanlig, den tar fortsatt imot hver måling, og systemloggen sier hvorfor.
-- Påloggingen må kunne koble til, lage tabellen første gang (eller du lager den, med de seks kolonnene ovenfor) og sette inn i den. Ingenting annet. En pålogging som kan lese tabellen, men ikke sette inn i den, er et mål som er nede, ikke ett som avviser målinger.
-- `useTls` kontrollerer serverens sertifikat (`sslmode=verify-full`). `insecureSkipVerify` krypterer uten å kontrollere det (`sslmode=require`). Uten `useTls` er forbindelsen ikke kryptert (`sslmode=disable`).
-- NaN og uendelighetene går inn som de er: `double precision` rommer dem.
-- Setninger blir ikke forberedt, så en PgBouncer i transaksjonsmodus foran databasen er greit.
+- Porten er 5432 som standard, og tabellen `hotloop_history`. Tabellen kan ha et skjema (`history.hotloop`), som må finnes. - Hvis databasen har TimescaleDB-utvidelsen, er tabellen HotLoop lager, en hypertabell på `ts`. Hvis det å gjøre den til det feiler, forblir tabellen vanlig, den tar fortsatt hver måling, og systemloggen sier hvorfor. - Innloggingen må kunne koble til, lage tabellen første gang (eller du lager den, med de seks kolonnene ovenfor), og sette inn i den. Ingenting annet. En innlogging som kan lese tabellen men ikke sette inn i den, er et mål som er nede, ikke ett som avviser målinger. - `useTls` sjekker serverens sertifikat (`sslmode=verify-full`). `insecureSkipVerify` krypterer uten å sjekke det (`sslmode=require`). Uten `useTls` er tilkoblingen ikke kryptert (`sslmode=disable`). - NaN og uendelighetene går inn som de er: `double precision` holder dem. - Setninger klargjøres ikke, så en PgBouncer i transaksjonsmodus foran databasen er i orden.
 
 Tabellen, hvis du heller vil lage den selv:
 
@@ -119,13 +113,7 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- Porten er som standard 1433, og tabellen `hotloop_history` i skjemaet `dbo`. Et skjema foran (`history.hotloop`) brukes som oppgitt, og må finnes.
-- Databasen må finnes. HotLoop lager tabellen, ikke databasen.
-- Tabellen HotLoop lager, har `ts` som `datetime2(6)`, navnene som `nvarchar`, `value` som `float`, `string_val` som `nvarchar(max)` og primærnøkkelen `(device_id, tag_name, ts)`. Den nøkkelen er grunnen til at et tag-navn kan være høyst 380 tegn, og et lengre avvises som måling og meldes: en klynget nøkkel kan være 900 byte.
-- Påloggingen må kunne koble til, lage tabellen første gang (eller du lager den, med de seks kolonnene) og sette inn i den. En pålogging som kan lese tabellen, men ikke sette inn, er et mål som er nede, ikke ett som avviser målinger.
-- **NaN og uendelighetene går inn med tid og kvalitet og uten tall.** SQL Servers `float` rommer dem ikke. Målingen er der, og `value` er NULL.
-- SQL Server krypterer selve påloggingen, så passordet går aldri i klartekst. `useTls` krypterer målingene også og kontrollerer serverens sertifikat; `insecureSkipVerify` krypterer uten å kontrollere.
-- En måling som allerede finnes, hoppes over, så å sende den to ganger gir én rad.
+- Porten er 1433 som standard, og tabellen `hotloop_history` i `dbo`-skjemaet. Et skjema foran (`history.hotloop`) brukes som oppgitt, og må finnes. - Databasen må finnes. HotLoop lager tabellen, ikke databasen. - Tabellen HotLoop lager, har `ts` som `datetime2(6)`, navnene som `nvarchar`, `value` som `float`, `string_val` som `nvarchar(max)`, og primærnøkkelen `(device_id, tag_name, ts)`. Den nøkkelen er grunnen til at et tagnavn kan være høyst 380 tegn, og et lengre avvises som en måling og sies det: en klynget nøkkel kan være 900 byte. - Innloggingen må kunne koble til, lage tabellen første gang (eller du lager den, med de seks kolonnene), og sette inn i den. En innlogging som kan lese tabellen men ikke sette inn, er et mål som er nede, ikke ett som avviser målinger. - **NaN og uendelighetene går inn med tid og kvalitet og uten tall.** SQL Servers `float` kan ikke holde dem, så målingen er der og `value` er NULL. - SQL Server krypterer selve innloggingen, så passordet krysser aldri i klartekst. `useTls` krypterer målingene også og sjekker serverens sertifikat; `insecureSkipVerify` krypterer uten å sjekke det. - En måling som allerede er der, hoppes over, så å sende én to ganger er én rad.
 
 Tabellen, hvis du heller vil lage den selv:
 
@@ -150,12 +138,7 @@ CREATE TABLE dbo.hotloop_history (
 
 Én type for begge: de snakker samme protokoll og tar de samme setningene her, og begge kjøres i testsuiten.
 
-- Porten er som standard 3306, og tabellen `hotloop_history`. Et navn med databasen foran (`other.hotloop`) brukes som oppgitt. Databasen må finnes; HotLoop lager tabellen, ikke databasen.
-- Tabellen HotLoop lager, er InnoDB med `ts` som `DATETIME(6)` i UTC, `value` som `DOUBLE`, `string_val` som `LONGTEXT` og primærnøkkelen `(device_id, tag_name, ts)`. Navnene er `utf8mb4_bin`, fordi HotLoops tag-navn skiller mellom store og små bokstaver og serverens standard collation ikke gjør det: `Temp` og `TEMP` ville vært én nøkkel. Den nøkkelen er grunnen til at et tag-navn kan være høyst 512 tegn, og et lengre avvises som måling og meldes.
-- **INSERT er den eneste rettigheten det trenger** når tabellen finnes, og CREATE første gang hvis du vil at HotLoop skal lage den. Det leser ikke tabellen, og det bruker ikke `ON DUPLICATE KEY UPDATE`, som også ville bedt om UPDATE: en måling som allerede finnes, er en duplikat på primærnøkkelen, og den hoppes over.
-- **NaN og uendelighetene går inn med tid og kvalitet og uten tall.** `DOUBLE` rommer dem ikke. `value` er NULL.
-- En duplikat på en annen unik indeks noen har lagt til, er ikke den samme målingen: den avvises og meldes, som en check-begrensning.
-- `useTls` krypterer og kontrollerer serverens sertifikat; `insecureSkipVerify` krypterer uten å kontrollere. Uten `useTls` går passordet likevel ikke i klartekst (MySQL 8s standardpålogging sender det kryptert med serverens nøkkel), men hvem som helst i midten kunne byttet ut den nøkkelen, så oppgi `useTls` for alt som ikke ligger på anleggets eget nett.
+- Porten er 3306 som standard, og tabellen `hotloop_history`. Et navn med databasen foran (`other.hotloop`) brukes som oppgitt. Databasen må finnes; HotLoop lager tabellen, ikke databasen. - Tabellen HotLoop lager, er InnoDB med `ts` som `DATETIME(6)` i UTC, `value` som `DOUBLE`, `string_val` som `LONGTEXT`, og primærnøkkelen `(device_id, tag_name, ts)`. Navnene er `utf8mb4_bin`, fordi HotLoops tagnavn skiller store og små bokstaver og serverens standard-collation ikke gjør det: `Temp` og `TEMP` ville vært én nøkkel. Den nøkkelen er grunnen til at et tagnavn kan være høyst 512 tegn, og et lengre avvises som en måling og sies det. - **INSERT er det eneste privilegiet den trenger** når tabellen er der, og CREATE første gang hvis du heller vil at HotLoop skal lage den. Den leser ikke tabellen, og den bruker ikke `ON DUPLICATE KEY UPDATE`, som også ville bedt om UPDATE: en måling som allerede er der, er en duplikat på primærnøkkelen, og den hoppes over. - **NaN og uendelighetene går inn med tid og kvalitet og uten tall.** `DOUBLE` kan ikke holde dem, så `value` er NULL. - En duplikat på en annen unik indeks noen la til, er ikke den samme målingen: den avvises og sies det, som en sjekkbegrensning. - `useTls` krypterer og sjekker serverens sertifikat; `insecureSkipVerify` krypterer uten å sjekke det. Uten `useTls` krysser passordet fortsatt ikke i klartekst (MySQL 8s standardinnlogging sender det kryptert med serverens nøkkel), men hvem som helst i midten kunne byttet den nøkkelen, så si `useTls` for alt som ikke ligger på anleggets egen ledning.
 
 Tabellen, hvis du heller vil lage den selv:
 

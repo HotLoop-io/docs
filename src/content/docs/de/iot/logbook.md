@@ -84,32 +84,10 @@ Aus demselben Grund hält das Logbuch eine Änderung zu nicht verfügbar oder un
 
 ## Die Liste nach Ort, Entität, Person, Art oder Zeit eingrenzen
 
-* **Wo:** ein Knoten des Anlagenbaums und alles darunter. HotLoop macht aus einem Ort jeden Namen, unter dem die Verläufe ihn kennen:
-
-* Die Entitäten dort, nach ihrem eigenen Platz, sonst dem ihres Geräts, dieselbe Regel wie auf dem Bildschirm Entitäten.
-* Die Geräte dort und jedes Tag darauf.
-* Die Alarme auf diesen Tags.
-* Die Automatisierungen mit einem Auslöser auf irgendetwas davon.
-* Der Knoten selbst, für seine Konfigurationsänderungen.
-* Ein Automatisierungslauf ist auch an einem Ort, wenn er dort geschrieben hat, während er lief, was immer ihn ausgelöst hat.
-
+* **Wo:** ein Knoten des Anlagenbaums und alles darunter. HotLoop macht aus einem Ort jeden Namen, unter dem die Verläufe ihn kennen: die Entitäten dort (nach ihrem eigenen Platz, sonst dem ihres Geräts, dieselbe Regel wie auf dem Bildschirm Entitäten), die Geräte dort und jedes Tag darauf, die Alarme auf diesen Tags, die Automatisierungen mit einem Auslöser auf irgendetwas davon und den Knoten selbst für seine Konfigurationsänderungen. Ein Automatisierungslauf ist auch an einem Ort, wenn er dort geschrieben hat, während er lief, was immer ihn ausgelöst hat.
 * **UniFi-Ereignisse:** Die Ereignisse einer UniFi-Konsole werden über das Netzwerk gefunden, nicht über etwas, das jemand im Baum platziert hat. Sie gehören zu dem Switch, an dem ein verknüpftes Gerät hängt, und zu jedem Switch zwischen ihm und dem Gateway. Ein ausfallender Switch erscheint daher unter jeder Linie, die er speist. Eine im Baum platzierte Konsole findet die Ereignisse zu allem, was sie übernommen hat. Siehe [UniFi Network](/de/iot/unifi/#ereignisse).
-* **Entität:** dasselbe für eine einzelne Entität. Es findet:
-
-* Ihre Zustandsänderungen.
-* Schreibzugriffe darauf und auf ihre Tags.
-* Ihre Alarme.
-* Die Regeln, die sie auslöst oder die darauf geschrieben haben.
-* Konfigurationsänderungen daran oder an ihren Tags.
-* Eine Entität, die inzwischen gelöscht wurde, wird weiterhin unter dem Namen gefunden, den sie hatte.
-
-* **Wer:** ein Teil des Akteurs, ohne Beachtung der Groß- und Kleinschreibung. Beispiele:
-
-* `alice`.
-* `automation:cooldown`, das sind die Läufe der Regel und jeder Schreibzugriff, den sie gemacht hat.
-* `mcp:`, das ist alles, was irgendein Agent getan hat.
-* Eine Zustandsänderung, die die Anlage von selbst gemacht hat, hat keinen Akteur.
-
+* **Entität:** dasselbe für eine einzelne Entität: ihre Zustandsänderungen, Schreibzugriffe darauf und auf ihre Tags, ihre Alarme, die Regeln, die sie auslöst oder die darauf geschrieben haben, und Konfigurationsänderungen daran oder an ihren Tags. Eine Entität, die inzwischen gelöscht wurde, wird weiterhin unter dem Namen gefunden, den sie hatte.
+* **Wer:** ein Teil des Akteurs, ohne Beachtung der Groß- und Kleinschreibung: `alice`, `automation:cooldown` (die Läufe der Regel und jeder Schreibzugriff, den sie gemacht hat), `mcp:` (alles, was irgendein Agent getan hat). Eine Zustandsänderung, die die Anlage von selbst gemacht hat, hat keinen Akteur.
 * **Arten:** irgendeine der Arten aus der Tabelle oben.
 * **Wann:** `from` und `to`.
 

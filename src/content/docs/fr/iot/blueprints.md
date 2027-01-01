@@ -48,18 +48,7 @@ Si quelqu'un a modifié la règle à la main depuis sa création, l'examen montr
 ```
 
 * **`id`** se compose de lettres minuscules, de chiffres et de tirets bas, et commence par une lettre.
-* **`inputs`** sont les blancs, typés. Ce sont les mêmes champs que partout ailleurs dans HotLoop :
-
-* `number` avec `min`, `max`, `step` et `unit`.
-* `text` avec `max_length` et `pattern`.
-* `boolean`.
-* `select` avec `options`.
-* `entity` avec les `domain` qu'il accepte.
-* `duration` (des secondes, ou `90s`, `1h30m`).
-* `alarm` et `tag`.
-
-Chacun peut être `required` ou avoir un `default`.
-
+* **`inputs`** sont les blancs, typés. Ce sont les mêmes champs que partout ailleurs dans HotLoop : `number` avec `min`, `max`, `step` et `unit`, `text` avec `max_length` et `pattern`, `boolean`, `select` avec `options`, `entity` avec les `domain` qu'il accepte, `duration` (des secondes, ou `90s`, `1h30m`), `alarm` et `tag`. Chacun peut être `required` ou avoir un `default`.
 * **`template`** est la règle, dans le langage d'automatisation ([Automatisations](/fr/iot/automations/)). Il contient `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` et `maxRuntimeSec`. Il ne contient pas `id`, `name` ni `enabled`, parce qu'ils appartiennent à chaque règle qui en est issue.
 
 ### Chaque blanc devient la valeur de l'entrée, avec son type
@@ -68,15 +57,7 @@ Chacun peut être `required` ou avoir un `default`.
 
 **`${pump}`** à l'intérieur d'une chaîne est remplacé aussi, et la façon dépend de l'endroit :
 
-* Dans une expression, elle entre comme **littéral**. Cela couvre ces endroits :
-
-* La `condition` d'une règle.
-* L'`expression` d'une action.
-* Une valeur dans `dataExpressions`, `argExpressions`, `fieldExpressions` ou `paramExpressions`.
-* Tout ce qui se trouve entre `{{` et `}}` dans un message.
-
-Une chaîne est mise entre guillemets, un nombre est un nombre, et `true`, `false` et `nil` restent tels quels. La condition ci-dessus, avec une limite de 40, devient `float(states['sensor.tank_level']) < 40`.
-
+* Dans une expression, elle entre comme **littéral**. Cela couvre la `condition` d'une règle, l'`expression` d'une action, une valeur dans `dataExpressions`, `argExpressions`, `fieldExpressions` ou `paramExpressions`, et tout ce qui se trouve entre `{{` et `}}` dans un message. Une chaîne est mise entre guillemets, un nombre est un nombre, et `true`, `false` et `nil` restent tels quels. La condition ci-dessus, avec une limite de 40, devient `float(states['sensor.tank_level']) < 40`.
 * Partout ailleurs, c'est du texte brut : `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`** est le domaine d'une entrée de type entité. Utilisez-le pour un nom de service qui doit correspondre au genre d'entité choisi. `"${counter.domain}.reset"` donne `counter.reset` pour un compteur d'automate et `input_counter.reset` pour un compteur helper.
@@ -143,13 +124,6 @@ Une règle est un ordre permanent de commander des équipements chaque fois que 
 
 * **Les blueprints** que l'usine a écrits sont dans la table `blueprints`. Les intégrés sont dans le binaire et ne sont jamais stockés.
 * **Une règle créée depuis un blueprint** est une ligne de `automations` comme les autres. Elle porte `blueprint_id`, `blueprint_version` et `blueprint_inputs`, qui disent d'où elle vient. `GET /api/automations` les donne comme `blueprintId`, `blueprintVersion` et `blueprintInputs`.
-* **Chaque changement** est dans le journal système et dans le journal, avec son auteur :
-
-* *blueprint created*.
-* *blueprint saved, now version 2*.
-* *automation made from blueprint motor_running_too_long version 1*.
-* *automation upgraded from blueprint pump_watch version 1 to 2*.
-* *blueprint deleted*.
-
+* **Chaque changement** est dans le journal système et dans le journal, avec son auteur. Les lignes disent *blueprint created*, *blueprint saved, now version 2*, *automation made from blueprint motor_running_too_long version 1*, *automation upgraded from blueprint pump_watch version 1 to 2* et *blueprint deleted*.
 * **Les sauvegardes** portent à la fois les blueprints et l'épinglage de chaque règle : une usine restaurée propose exactement les mises à niveau qu'elle proposait avant. Une sauvegarde antérieure aux blueprints restaure chaque règle comme écrite à la main.
 * Une règle dont le blueprint a disparu continue de tourner exactement comme elle est, par exemple celle d'un blueprint intégré qu'une version ultérieure a retiré. Il n'y a simplement rien vers quoi la mettre à niveau.

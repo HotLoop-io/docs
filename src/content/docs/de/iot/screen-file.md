@@ -75,14 +75,7 @@ Es ist für Menschen und für Werkzeuge, die vor dem Import nachsehen wollen. De
 Nichts wird gespeichert, bis jede Prüfung besteht:
 
 1. **Die Datei.** Sie ist JSON, mit dem richtigen `format` und einer Version, die dieser Build liest. Sie hat kein Feld, das dieser Build nicht kennt, und ihre Art ist `cards`.
-2. **Ihre Änderungen daran.** Sie können ihr eine neue ID oder einen neuen Namen geben, die Zuweisungen überspringen und die **Zuordnung** setzen. Die Zuordnung hat diese Teile:
-
-* `tags` ordnet einen ganzen Schlüssel einem ganzen Schlüssel zu. Der alte Schlüssel ist das Tag, wie es die Datei nennt, oder wie es sich liest, wenn das Gerät umgezogen ist.
-* `devices` ordnet ID zu ID zu. Es verschiebt auch den Geräteteil jedes Tags, das die Zuordnung `tags` nicht nennt. Einen Bildschirm von einer SPS auf eine andere zu verschieben ist deshalb ein Eintrag.
-* `entities`, `scripts`, `recipes` und `equipment` ordnen IDs eins zu eins zu. IDs sind Zahlen, die nur dort etwas bedeuten, wo sie erzeugt wurden.
-
-Der Legendentext eines Trends zieht mit seinem Tag um. Ein Zuordnungseintrag, den keine Karte benutzt hat, ist eine Warnung. Eine Zuordnung, die nichts bewirkt hat, ist so ein Bildschirm, der am Ende auf das Alte zeigt.
-
+2. **Ihre Änderungen daran.** Sie können ihr eine neue ID oder einen neuen Namen geben, die Zuweisungen überspringen und die **Zuordnung** setzen. Die Zuordnung hat `tags` (ganzer Schlüssel zu ganzem Schlüssel, wie die Datei das Tag nennt oder wie es sich liest, wenn das Gerät umgezogen ist) und `devices` (ID zu ID, das auch den Geräteteil jedes Tags verschiebt, das die Zuordnung `tags` nicht nennt, sodass das Verschieben eines Bildschirms von einer SPS auf eine andere ein Eintrag ist). Sie hat auch `entities`, `scripts`, `recipes` und `equipment`, die IDs eins zu eins zuordnen, weil IDs Zahlen sind, die nur dort etwas bedeuten, wo sie erzeugt wurden. Der Legendentext eines Trends zieht mit seinem Tag um. Ein Zuordnungseintrag, den keine Karte benutzt hat, ist eine Warnung, denn eine Zuordnung, die nichts bewirkt hat, ist so ein Bildschirm, der am Ende auf das Alte zeigt.
 3. **Die eigenen Regeln des Glass-Bildschirms.** Sie betreffen die ID, den Namen, die Konfiguration jeder Karte, die Größen und die Bytegrenze. Sie werden in der gespeicherten Form geprüft.
 4. **Alles, was die Karten nennen, vollständig.** Jedes fehlende Tag, jede Entität, jedes Skript, Rezept, Gerät und jede Anlagen-ID wird aufgelistet, nicht nur das erste. Ein Durchlauf sagt, was zuzuordnen ist. Ein Button oder Sollwert auf einem Tag, das nicht beschreibbar ist, ist `writable`. Ein Button-Wert oder eine Sollwertgrenze außerhalb des Bereichs des Tags ist `screen`. Eine Rolle, die es nicht gibt, ist ebenfalls `screen`.
 5. **Die ID und die Zuweisungen.** Eine ID, die vergeben ist, ist `exists`, es sei denn, Sie haben darum gebeten, sie zu **ersetzen**. Ersetzen speichert über diesen Glass-Bildschirm in der Version, die er jetzt hat. Ein Speichern, das während Ihres Hinsehens gemacht wurde, ergibt deshalb ein `409` und keinen Überschreibvorgang.

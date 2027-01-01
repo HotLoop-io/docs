@@ -84,32 +84,10 @@ Por la misma razón, el registro de actividad retiene un cambio a no disponible 
 
 ## Acote la lista por lugar, entidad, persona, tipo o tiempo
 
-* **Dónde:** un nodo del árbol de planta y todo lo que cuelga de él. HotLoop convierte un lugar en todos los nombres con los que lo conocen los rastros:
-
-* Las entidades que hay allí, por su propio lugar o, si no, por el de su dispositivo, la misma regla que usa la pantalla Entidades.
-* Los dispositivos que hay allí y todos sus tags.
-* Las alarmas de esos tags.
-* Las automatizaciones con un disparador sobre cualquiera de eso.
-* El propio nodo, para los cambios de su configuración.
-* Una ejecución de automatización también está en un lugar si escribió allí mientras se ejecutaba, sea cual sea el disparador.
-
+* **Dónde:** un nodo del árbol de planta y todo lo que cuelga de él. HotLoop convierte un lugar en todos los nombres con los que lo conocen los rastros: las entidades que hay allí (por su propio lugar o, si no, por el de su dispositivo, la misma regla que usa la pantalla Entidades), los dispositivos que hay allí y todos sus tags, las alarmas de esos tags, las automatizaciones con un disparador sobre cualquiera de eso, y el propio nodo para los cambios de su configuración. Una ejecución de automatización también está en un lugar si escribió allí mientras se ejecutaba, sea cual sea el disparador.
 * **Eventos UniFi:** los eventos de una consola UniFi se encuentran por la red, no por nada que una persona haya colocado en el árbol. Pertenecen al conmutador del que cuelga un dispositivo vinculado y a todos los conmutadores entre él y la pasarela. Por eso la caída de un conmutador aparece bajo todas las líneas que alimenta. Una consola colocada en el árbol encuentra los eventos de todo lo que adoptó. Consulte [UniFi Network](/es/iot/unifi/#eventos).
-* **Entidad:** lo mismo, para una entidad. Encuentra:
-
-* Sus cambios de estado.
-* Las escrituras en ella y en sus tags.
-* Sus alarmas.
-* Las reglas que dispara o que escribieron en ella.
-* Los cambios de configuración de ella o de sus tags.
-* Una entidad que se ha borrado desde entonces se sigue encontrando por el nombre que tenía.
-
-* **Quién:** parte del actor, sin distinguir mayúsculas. Ejemplos:
-
-* `alice`.
-* `automation:cooldown`, que son las ejecuciones de la regla y cada escritura que hizo.
-* `mcp:`, que es todo lo que hizo cualquier agente.
-* Un cambio de estado que hizo el equipo por sí solo no tiene actor.
-
+* **Entidad:** lo mismo, para una entidad: sus cambios de estado, las escrituras en ella y en sus tags, sus alarmas, las reglas que dispara o que escribieron en ella, y los cambios de configuración de ella o de sus tags. Una entidad que se ha borrado desde entonces se sigue encontrando por el nombre que tenía.
+* **Quién:** parte del actor, sin distinguir mayúsculas: `alice`, `automation:cooldown` (las ejecuciones de la regla y cada escritura que hizo), `mcp:` (todo lo que hizo cualquier agente). Un cambio de estado que hizo el equipo por sí solo no tiene actor.
 * **Tipos:** cualquiera de los tipos de la tabla de arriba.
 * **Cuándo:** `from` y `to`.
 

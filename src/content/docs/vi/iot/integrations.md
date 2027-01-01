@@ -99,11 +99,7 @@ Hai lệnh gọi đầu không lưu gì.
 
 1. **Hỏi.** `GET /api/integrations` liệt kê mọi tích hợp và câu hỏi của chúng. Mỗi câu hỏi có một loại (`text`, `number`, `bool`, `choice` hoặc `secret`), một mặc định, và có bắt buộc hay không. Khi nó chỉ quan trọng sau một câu trả lời khác, nó có `showWhen`. Màn hình được vẽ từ đó và không gì khác, vì vậy tích hợp mới không cần màn hình mới.
 2. **Xem.** `POST /api/integrations/{id}/probe` nhận các câu trả lời và kiểm tra chúng. Nó kết nối tới thiết bị thật bằng trình điều khiển riêng của tích hợp và báo nó là gì và nó có gì. Báo cáo chứa một tên gợi ý, những gì thiết bị nói về chính nó, và các ghi chú đáng đọc. Nó cũng chứa mọi điểm tìm thấy dưới dạng bản ghi kiểu tag với một `sample` của những gì nó đọc. Bạn có thể so sánh nó với con số trên màn hình của chính máy.
-3. **Giữ.** `POST /api/integrations/{id}/setup` nhận các câu trả lời đó và tên các điểm cần giữ.
-
-* Không nêu tên nào thì giữ những cái được đánh dấu `suggested`.
-* Nó tạo thiết bị và các tag của nó rồi nạp lại runtime, nên thiết bị được bật và đang polling.
-* Tích hợp có thể bày ra một màn hình Glass đầu tiên (CODESYS) làm điều đó khi yêu cầu có `"dashboard": true`. Khi đó nó trả lời bằng id của màn hình Glass.
+3. **Giữ.** `POST /api/integrations/{id}/setup` nhận các câu trả lời đó và tên các điểm cần giữ. Không nêu tên nào thì giữ những cái được đánh dấu `suggested`. Nó tạo thiết bị và các tag của nó rồi nạp lại runtime, nên thiết bị được bật và đang polling. Tích hợp có thể bày ra một màn hình Glass đầu tiên (CODESYS) làm điều đó khi yêu cầu có `"dashboard": true`. Khi đó nó trả lời bằng id của màn hình Glass.
 
 Thiết lập nhìn lại thiết bị thay vì tin vào probe. Ý niệm của client về những gì nó tìm thấy một phút trước chỉ là một lời khẳng định. Các điểm được kiểm tra với thiết bị đúng như lúc thiết bị được tạo. Tên không có trên đó là `400`, không phải điểm bị bỏ qua, vì ai đó đã yêu cầu nó theo tên.
 

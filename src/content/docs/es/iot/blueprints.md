@@ -48,18 +48,7 @@ Si alguien editó la regla a mano desde que se creó, la revisión muestra esa e
 ```
 
 * **`id`** son letras minúsculas, dígitos y guiones bajos, y empieza por una letra.
-* **`inputs`** son los huecos, con tipo. Son los mismos campos que en el resto de HotLoop:
-
-* `number` con `min`, `max`, `step` y `unit`.
-* `text` con `max_length` y `pattern`.
-* `boolean`.
-* `select` con `options`.
-* `entity` con los `domain`s que admite.
-* `duration` (segundos, o `90s`, `1h30m`).
-* `alarm` y `tag`.
-
-Cada una puede ser `required` o tener un `default`.
-
+* **`inputs`** son los huecos, con tipo. Son los mismos campos que en el resto de HotLoop: `number` con `min`, `max`, `step` y `unit`, `text` con `max_length` y `pattern`, `boolean`, `select` con `options`, `entity` con los `domain`s que admite, `duration` (segundos, o `90s`, `1h30m`), `alarm` y `tag`. Cada una puede ser `required` o tener un `default`.
 * **`template`** es la regla, en el lenguaje de automatizaciones ([Automatizaciones](/es/iot/automations/)). Contiene `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` y `maxRuntimeSec`. No contiene `id`, `name` ni `enabled`, porque esos pertenecen a cada regla hecha con ella.
 
 ### Cada hueco se convierte en el valor de la entrada, con su tipo
@@ -68,15 +57,7 @@ Cada una puede ser `required` o tener un `default`.
 
 **`${pump}`** dentro de una cadena también se sustituye, y cómo depende de dónde esté:
 
-* En una expresión entra como **literal**. Eso abarca estos lugares:
-
-* La `condition` de una regla.
-* La `expression` de una acción.
-* Un valor en `dataExpressions`, `argExpressions`, `fieldExpressions` o `paramExpressions`.
-* Todo lo que haya entre `{{` y `}}` en un mensaje.
-
-Una cadena va entre comillas, un número es un número, y `true`, `false` y `nil` se quedan como están. La condición de arriba, con un límite de 40, es `float(states['sensor.tank_level']) < 40`.
-
+* En una expresión entra como **literal**. Eso abarca la `condition` de una regla, la `expression` de una acción, un valor en `dataExpressions`, `argExpressions`, `fieldExpressions` o `paramExpressions`, y todo lo que haya entre `{{` y `}}` en un mensaje. Una cadena va entre comillas, un número es un número, y `true`, `false` y `nil` se quedan como están. La condición de arriba, con un límite de 40, es `float(states['sensor.tank_level']) < 40`.
 * En cualquier otro sitio es texto plano: `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`** es el dominio de una entrada de entidad. Úselo para el nombre de un servicio que debe coincidir con el tipo de entidad que se eligió. `"${counter.domain}.reset"` es `counter.reset` para el contador de un PLC e `input_counter.reset` para un ayudante contador.
@@ -143,13 +124,6 @@ Una regla es una orden permanente de mandar sobre el equipo cada vez que se disp
 
 * Los **blueprints** que escribió la planta están en la tabla `blueprints`. Los integrados están en el binario y nunca se guardan.
 * **Una regla creada a partir de uno** es una fila de `automations` como cualquier otra. Lleva `blueprint_id`, `blueprint_version` y `blueprint_inputs`, que dicen de dónde viene. `GET /api/automations` los devuelve como `blueprintId`, `blueprintVersion` y `blueprintInputs`.
-* **Cada cambio** queda en el registro del sistema y en el registro de actividad, con quién lo hizo:
-
-* *blueprint creado*.
-* *blueprint guardado, ahora versión 2*.
-* *automatización creada a partir del blueprint motor_running_too_long versión 1*.
-* *automatización actualizada del blueprint pump_watch versión 1 a 2*.
-* *blueprint borrado*.
-
+* **Cada cambio** queda en el registro del sistema y en el registro de actividad, con quién lo hizo. Las líneas dicen *blueprint creado*, *blueprint guardado, ahora versión 2*, *automatización creada a partir del blueprint motor_running_too_long versión 1*, *automatización actualizada del blueprint pump_watch versión 1 a 2* y *blueprint borrado*.
 * **Las copias de seguridad** incluyen tanto los blueprints como la versión fijada de cada regla, así que una planta restaurada ofrece exactamente las actualizaciones que ofrecía antes. Una copia anterior a la existencia de los blueprints restaura todas las reglas como escritas a mano.
 * Una regla cuyo blueprint ya no existe sigue funcionando exactamente como está. Un ejemplo es uno integrado que una versión posterior retiró. Simplemente no hay nada a lo que actualizarla.

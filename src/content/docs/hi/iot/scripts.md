@@ -37,23 +37,8 @@ description: "एक चक्र एक बार लिखें, उसे �
 ```
 
 * **`id`** छोटे अक्षर, अंक और अंडरस्कोर है, जो अक्षर से शुरू होती है। यह उसकी एंटिटी की ऑब्जेक्ट id भी है, इसलिए यह `script.cip_cycle` है, और कभी नहीं बदलती।
-* **`fields`** वह है जो एक रन लेता है। ये HotLoop में हर जगह वही टाइप वाले इनपुट हैं:
-
-* `min`, `max`, `step` और `unit` के साथ `number`।
-* `max_length` और `pattern` के साथ `text`।
-* `boolean`।
-* `options` के साथ `select`।
-* उन `domain` के साथ `entity` जिन्हें वह लेता है।
-* `duration` (सेकंड, या `90s`, `1h30m`)।
-* `alarm` और `tag`।
-
-हर फ़ील्ड `required` हो सकता है या उसका `default` हो सकता है। जो डिफ़ॉल्ट उसका अपना फ़ील्ड ठुकरा दे, वह सेव करते समय ठुकरा दिया जाता है। स्टेप फ़ील्ड को `vars.<name>` के रूप में पढ़ता है।
-
-* **`sequence`** पूरी ऑटोमेशन भाषा है, और हर स्टेप [ऑटोमेशन](/hi/iot/automations/) में है। स्टेप के प्रकार हैं:
-
-* `call_service`, `write_tag`, `condition`, `wait` और `stop`।
-* `call_script`, `set_variable`, `delay`, `log_event` और बाकी।
-
+* **`fields`** वह है जो एक रन लेता है। ये HotLoop में हर जगह वही टाइप किए इनपुट हैं: `number` जिसमें `min`, `max`, `step` और `unit` हों, `text` जिसमें `max_length` और `pattern` हों, `boolean`, `select` जिसमें `options` हों, `entity` जिसमें वे `domain` हों जो वह लेती है, `duration` (सेकंड, या `90s`, `1h30m`), `alarm` और `tag`। हर फ़ील्ड `required` हो सकता है या उसका `default` हो सकता है। जो डिफ़ॉल्ट उसका अपना फ़ील्ड ठुकरा दे, वह सेव करते समय ठुकरा दिया जाता है। स्टेप फ़ील्ड को `vars.<name>` के रूप में पढ़ता है।
+* **`sequence`** पूरी ऑटोमेशन भाषा है, और [ऑटोमेशन](/hi/iot/automations/) में हर स्टेप है। स्टेप के प्रकार हैं `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` और बाकी।
 * **`mode`** और **`maxRuntimeSec`** नीचे हैं।
 
 स्क्रिप्ट सेव होते समय नियम की तरह कंपाइल होती है। ये सब सेव पर ठुकरा दिए जाते हैं:

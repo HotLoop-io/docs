@@ -48,18 +48,7 @@ Nếu ai đó đã sửa quy tắc bằng tay từ khi nó được tạo, phầ
 ```
 
 * **`id`** là chữ thường, chữ số và dấu gạch dưới, bắt đầu bằng một chữ cái.
-* **`inputs`** là các chỗ trống, có kiểu. Chúng là cùng các trường như mọi nơi khác trong HotLoop:
-
-* `number` với `min`, `max`, `step` và `unit`.
-* `text` với `max_length` và `pattern`.
-* `boolean`.
-* `select` với `options`.
-* `entity` với các `domain` mà nó nhận.
-* `duration` (giây, hoặc `90s`, `1h30m`).
-* `alarm` và `tag`.
-
-Mỗi cái có thể là `required` hoặc có `default`.
-
+* **`inputs`** là các chỗ trống, có kiểu. Chúng là cùng các trường như mọi nơi khác trong HotLoop: `number` với `min`, `max`, `step` và `unit`, `text` với `max_length` và `pattern`, `boolean`, `select` với `options`, `entity` với các `domain` mà nó nhận, `duration` (giây, hoặc `90s`, `1h30m`), `alarm` và `tag`. Mỗi cái có thể là `required` hoặc có `default`.
 * **`template`** là quy tắc, trong ngôn ngữ tự động hóa ([Tự động hóa](/vi/iot/automations/)). Nó chứa `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` và `maxRuntimeSec`. Nó không chứa `id`, `name` hay `enabled`, vì những thứ đó thuộc về từng quy tắc được tạo từ nó.
 
 ### Mỗi chỗ trống trở thành giá trị của đầu vào, kèm kiểu của nó
@@ -68,15 +57,7 @@ Mỗi cái có thể là `required` hoặc có `default`.
 
 **`${pump}`** bên trong một chuỗi cũng được thay, và cách thay tùy vào vị trí:
 
-* Trong một biểu thức nó vào dưới dạng **literal**. Điều đó gồm những nơi này:
-
-* `condition` của quy tắc.
-* `expression` của một hành động.
-* Một giá trị trong `dataExpressions`, `argExpressions`, `fieldExpressions` hoặc `paramExpressions`.
-* Bất cứ gì giữa `{{` và `}}` trong thông điệp.
-
-Chuỗi được đặt trong dấu nháy, số là số, và `true`, `false` và `nil` giữ nguyên. Điều kiện ở trên, với ngưỡng 40, là `float(states['sensor.tank_level']) < 40`.
-
+* Trong một biểu thức nó vào dưới dạng **literal**. Điều đó gồm `condition` của quy tắc, `expression` của một hành động, một giá trị trong `dataExpressions`, `argExpressions`, `fieldExpressions` hoặc `paramExpressions`, và bất cứ gì giữa `{{` và `}}` trong thông điệp. Chuỗi được đặt trong dấu nháy, số là số, và `true`, `false` và `nil` giữ nguyên. Điều kiện ở trên, với ngưỡng 40, là `float(states['sensor.tank_level']) < 40`.
 * Ở bất cứ nơi nào khác nó là văn bản thuần: `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`** là domain của một đầu vào entity. Dùng nó cho tên service phải khớp với loại thực thể nào được chọn. `"${counter.domain}.reset"` là `counter.reset` cho bộ đếm của PLC và `input_counter.reset` cho helper bộ đếm.
@@ -143,13 +124,6 @@ Quy tắc là mệnh lệnh thường trực ra lệnh cho thiết bị mỗi l�
 
 * **Blueprint** do nhà máy viết nằm trong bảng `blueprints`. Các blueprint tích hợp sẵn nằm trong binary và không bao giờ được lưu.
 * **Quy tắc được tạo từ một blueprint** là một hàng trong `automations` như mọi hàng khác. Nó mang `blueprint_id`, `blueprint_version` và `blueprint_inputs`, cho biết nó đến từ đâu. `GET /api/automations` có chúng dưới dạng `blueprintId`, `blueprintVersion` và `blueprintInputs`.
-* **Mọi thay đổi** nằm trong nhật ký hệ thống và logbook, kèm người thực hiện:
-
-* *blueprint created*.
-* *blueprint saved, now version 2*.
-* *automation made from blueprint motor_running_too_long version 1*.
-* *automation upgraded from blueprint pump_watch version 1 to 2*.
-* *blueprint deleted*.
-
+* **Mọi thay đổi** nằm trong nhật ký hệ thống và logbook, kèm người thực hiện. Các dòng ghi *blueprint created*, *blueprint saved, now version 2*, *automation made from blueprint motor_running_too_long version 1*, *automation upgraded from blueprint pump_watch version 1 to 2* và *blueprint deleted*.
 * **Bản sao lưu** mang cả blueprint lẫn phiên bản được ghim của từng quy tắc, nên nhà máy được khôi phục đưa ra đúng các nâng cấp như trước. Bản sao lưu từ trước khi có blueprint khôi phục mọi quy tắc như viết tay.
 * Quy tắc mà blueprint của nó đã mất vẫn chạy đúng như hiện tại. Ví dụ là một blueprint tích hợp sẵn mà bản phát hành sau đã bỏ. Chỉ là không có gì để nâng cấp lên.

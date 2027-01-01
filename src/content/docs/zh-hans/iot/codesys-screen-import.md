@@ -79,6 +79,6 @@ TwinCAT 的 `.TcVIS` 文件，是 IDE 对象归档 XML 里的同一种可视化�
 - 按钮：按钮输入动作里的每一个简单赋值，都会变成一张把那个值写入 X 的按钮卡片，例如 `X := 5`、`X := TRUE` 和 `X := E_PMLCommand.ePMLCommand_Start`。标题作为标签带过来。配置为 Toggle 的输入变成一对开和关的按钮。多于赋值的代码（条件、调用、算术）会连同它的文本一起报告。
 - 枚举：OMAC PackML 的成员（`E_PMLCommand`、`E_PMLUnitMode`）是已知的。它们的编号来自 Beckhoff 的 PackML_HMI_Example 配置和 SPT-Libraries 的 `E_PMLUnitMode` 声明。任何其他枚举放进导入的 `enums`（`{"E_Own.eOwn_Go": 7}`）。没有已知编号的成员按它的名字写入，报告会说明这一点。
 - 表达式：指示灯的变量和不可见变量，可以把一个变量与数字、TRUE、FALSE 或枚举成员比较。运算符是 `=`, `<>`, `<`, `<=`, `>` 和 `>=`。它们也可以使用 NOT、AND 和 OR，以及括号。它们会变成符号规则。指示灯的 `lit` 规则，以及符号的 `show` 和 `colors` 规则（可以用 `all` 和 `any` 组合规则），见 DASHBOARDS.md。两个变量的比较、算术和调用，会连同规则说不了的那一部分一起报告。
-- 框架：框架显示另一个可视化，所以请把项目的其他文件和第一个文件一起发送。在 API 里是 `codesysRelated`。在对话框里您选择多个文件，第一个是界面。框架的可视化被放进框架里。它接受的每个输入，都绑定到框架所给定的变量上。所以 V_Module 的 `HMI` 变成 `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`。可视化不在这些文件里的框架，会连同它的名字一起报告。
+- Frames：帧显示另一个可视化，所以请把项目的其他文件和第一个文件一起发送。在 API 里是 `codesysRelated`，在对话框里您可以选择多个文件，第一个就是界面。帧的可视化被放进帧里，它接收的每个输入都绑定到给帧的变量上。所以 V_Module 的 `HMI` 就成了 `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`。可视化不在这些文件里的帧，会带着它的名称被报告。
 
 PackML 组（V_Main、V_Module 和 V_MachineModule）映射了 60 个元素，没有一个遗漏。

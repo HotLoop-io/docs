@@ -671,7 +671,7 @@ Thu hồi một chứng chỉ. Nó không còn đăng nhập được, phiên đ
 
 ### `DELETE /api/users/{username}/certificates/{thumbprint}`
 
-Quên một chứng chỉ. Gắn lại thì nó hoạt động lại. `404` khi nó không thuộc người dùng này. Xóa người dùng sẽ xóa các chứng chỉ của họ.
+Quên một chứng chỉ, và gắn lại nó thì nó dùng được trở lại. `404` khi nó không thuộc người dùng này, và xóa người dùng sẽ xóa các chứng chỉ của họ.
 
 ## Trạng thái và chẩn đoán
 
@@ -849,7 +849,7 @@ Thiết bị, các tag và nhãn của nó.
 
 ### `DELETE /api/devices/{id}`
 
-Xóa thiết bị, các tag và thực thể của chúng. **Lịch sử của nó được giữ lại.** `{"deleted":"tank-farm"}`, hoặc `404`.
+Xóa thiết bị, các tag và thực thể của nó, và **lịch sử của nó được giữ lại**. `{"deleted":"tank-farm"}`, hoặc `404`.
 
 ### `POST /api/devices/{id}/enabled`
 

@@ -75,14 +75,7 @@ Il layout è un flusso di schede, mai coordinate in pixel. Una scheda di simboli
 Nulla viene salvato finché ogni controllo non è superato:
 
 1. **Il file.** È JSON, con il `format` giusto e una versione che questa build legge. Non ha campi che questa build non conosce, e il suo tipo è `cards`.
-2. **Le tue modifiche.** Puoi dargli un nuovo id o nome, saltare le assegnazioni e impostare la **mappa**. La mappa ha queste parti:
-
-* `tags` abbina una chiave intera a una chiave intera. La vecchia chiave è il tag come lo nomina il file, o come si legge una volta che il dispositivo si è spostato.
-* `devices` abbina id a id. Sposta anche la parte dispositivo di ogni tag che la mappa `tags` non nomina: spostare una schermata da un PLC a un altro è quindi una sola voce.
-* `entities`, `scripts`, `recipes` ed `equipment` abbinano gli id uno a uno. Gli id sono numeri che hanno significato solo dove sono stati creati.
-
-La legenda di un trend si sposta con il suo tag. Una voce di mappa che nessuna scheda ha usato è un avviso. Una mappatura che non ha fatto nulla è il modo in cui una schermata finisce per puntare alla vecchia cosa.
-
+2. **Le tue modifiche.** Puoi dargli un nuovo id o nome, saltare le assegnazioni e impostare la **mappa**. La mappa ha `tags` (chiave intera a chiave intera, come il file nomina il tag o come si legge una volta che il dispositivo si è spostato) e `devices` (id a id, che sposta anche la parte dispositivo di ogni tag che la mappa `tags` non nomina, così spostare una schermata da un PLC a un altro è una sola voce). Ha anche `entities`, `scripts`, `recipes` ed `equipment`, che abbinano gli id uno a uno perché gli id sono numeri che hanno significato solo dove sono stati creati. La legenda di un trend si sposta con il suo tag. Una voce di mappa che nessuna scheda ha usato è un avviso, perché una mappatura che non ha fatto nulla è il modo in cui una schermata finisce per puntare alla vecchia cosa.
 3. **Le regole proprie della schermata Glass.** Riguardano l'id, il nome, il config di ogni scheda, le dimensioni e il limite in byte. Vengono controllate nella forma memorizzata.
 4. **Tutto ciò che le schede nominano, senza eccezioni.** Ogni tag, entità, script, ricetta, dispositivo e id di apparecchiatura mancante viene elencato, non solo il primo: un solo passaggio dice cosa abbinare. Un pulsante o un setpoint su un tag non scrivibile è `writable`. Un valore di pulsante o un limite di setpoint fuori dall'intervallo del tag è `screen`. Anche un ruolo che non esiste è `screen`.
 5. **L'id e le assegnazioni.** Un id già preso è `exists`, a meno che tu abbia chiesto di **sostituirlo**. Sostituire salva sopra quella schermata Glass alla versione che ha adesso: un salvataggio fatto mentre guardavi dà quindi un `409`, non una sovrascrittura.

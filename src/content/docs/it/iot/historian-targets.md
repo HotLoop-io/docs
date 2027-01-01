@@ -56,8 +56,7 @@ Questa è la parte che conta, quindi ecco esattamente cosa succede.
 
 **Dice ad alta voce ciò che non può inviare.** Due cose non si possono allineare, ed entrambe vanno nel log di sistema, con quante sono e quando sono state rilevate:
 
-- Letture più vecchie della conservazione di HotLoop quando la destinazione torna. Sono sparite anche da HotLoop. Il log indica l'intervallo esatto.
-- Letture che il database della destinazione rifiuta del tutto: un valore che la sua colonna non può contenere, un vincolo check messo da qualcuno sulla tabella. Il lotto viene diviso finché si trovano le letture che non accetta, così una lettura sbagliata non blocca mai le altre, e vengono contate come rifiutate. Viene segnalato al massimo una volta al minuto, perché un tag che il database non può contenere viene rifiutato a ogni polling.
+- Letture più vecchie della conservazione propria di HotLoop nel momento in cui la destinazione torna. Sono perse anche per HotLoop, e il log nomina l'intervallo esatto. - Letture che il database della destinazione rifiuta del tutto: un valore che la sua colonna non può contenere, un vincolo di controllo che qualcuno ha messo sulla tabella. Il lotto viene diviso finché si trovano le letture che non accetta, così una lettura sbagliata non trattiene mai le altre, e quelle vengono contate come rifiutate. Lo si dice al massimo una volta al minuto, perché un tag che il database non può contenere viene rifiutato a ogni lettura.
 
 Un database che non lascia entrare HotLoop (password sbagliata, nessun permesso di inserimento, una colonna mancante nella tabella) è **non attivo**, mai «in rifiuto». Le letture aspettano e, appena qualcuno lo sistema, arrivano. Si rinuncia solo a un rifiuto che riguarda le letture stesse.
 
@@ -91,12 +90,7 @@ Scrive nelle destinazioni solo l'HotLoop che serve l'interfaccia. Un helper `--m
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- La porta predefinita è 5432. La tabella predefinita è `hotloop_history` e può portare uno schema (`history.hotloop`). Lo schema deve esistere.
-- Se il database ha l'estensione TimescaleDB, la tabella creata da HotLoop è una hypertable su `ts`. Se la conversione fallisce, la tabella resta normale, accetta comunque ogni lettura e il log di sistema dice perché.
-- Il login deve potersi connettere, creare la tabella la prima volta (oppure la crea lei, con le sei colonne qui sopra) e inserirvi dati. Nient'altro. Un login che può leggere la tabella ma non inserirvi è una destinazione non attiva, non una che rifiuta letture.
-- `useTls` verifica il certificato del server (`sslmode=verify-full`). `insecureSkipVerify` cifra senza verificarlo (`sslmode=require`). Senza `useTls` la connessione non è cifrata (`sslmode=disable`).
-- NaN e gli infiniti entrano così come sono: `double precision` li contiene.
-- Le istruzioni non sono preparate, quindi un PgBouncer in modalità transazione davanti al database va bene.
+- La porta è 5432 per impostazione predefinita, e la tabella `hotloop_history`. La tabella può portare uno schema (`history.hotloop`), che deve esistere. - Se il database ha l'estensione TimescaleDB, la tabella che HotLoop crea è una hypertable su `ts`. Se renderla tale fallisce, la tabella resta semplice, accetta comunque ogni lettura, e il registro di sistema dice perché. - Il login deve poter connettersi, creare la tabella la prima volta (oppure la crei tu, con le sei colonne sopra) e inserirvi. Nient'altro. Un login che può leggere la tabella ma non inserirvi è una destinazione giù, non una che rifiuta letture. - `useTls` controlla il certificato del server (`sslmode=verify-full`). `insecureSkipVerify` cifra senza controllarlo (`sslmode=require`). Senza `useTls` la connessione non è cifrata (`sslmode=disable`). - NaN e gli infiniti entrano così come sono: `double precision` li contiene. - Le istruzioni non sono preparate, quindi un PgBouncer in modalità transazione davanti al database va bene.
 
 La tabella, se preferisce crearla da sé:
 
@@ -119,13 +113,7 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- La porta predefinita è 1433, la tabella `hotloop_history` nello schema `dbo`. Uno schema davanti (`history.hotloop`) viene usato così com'è e deve esistere.
-- Il database deve esistere. HotLoop crea la tabella, non il database.
-- La tabella creata da HotLoop ha `ts` come `datetime2(6)`, i nomi come `nvarchar`, `value` come `float`, `string_val` come `nvarchar(max)` e la chiave primaria `(device_id, tag_name, ts)`. Quella chiave è il motivo per cui un nome di tag può avere al massimo 380 caratteri, e uno più lungo viene rifiutato come lettura e segnalato: una chiave cluster può essere di 900 byte.
-- Il login deve potersi connettere, creare la tabella la prima volta (oppure la crea lei, con quelle sei colonne) e inserirvi dati. Un login che può leggere la tabella ma non inserirvi è una destinazione non attiva, non una che rifiuta letture.
-- **NaN e gli infiniti entrano con il loro orario e la loro qualità e senza numero.** Il `float` di SQL Server non può contenerli. La lettura c'è, e `value` è NULL.
-- SQL Server cifra il login stesso, quindi la password non viaggia mai in chiaro. `useTls` cifra anche le letture e verifica il certificato del server; `insecureSkipVerify` cifra senza verificarlo.
-- Una lettura già presente viene saltata, quindi inviarla due volte dà una sola riga.
+- La porta è 1433 per impostazione predefinita, la tabella `hotloop_history` nello schema `dbo`. Uno schema davanti (`history.hotloop`) viene usato com'è e deve esistere. - Il database deve esistere. HotLoop crea la tabella, non il database. - La tabella che HotLoop crea ha `ts` come `datetime2(6)`, i nomi come `nvarchar`, `value` come `float`, `string_val` come `nvarchar(max)`, e la chiave primaria `(device_id, tag_name, ts)`. Quella chiave è il motivo per cui un nome di tag può essere lungo al massimo 380 caratteri, e uno più lungo viene rifiutato come lettura e lo si dice: una chiave clusterizzata può essere di 900 byte. - Il login deve poter connettersi, creare la tabella la prima volta (oppure la crei tu, con quelle sei colonne) e inserirvi. Un login che può leggere la tabella ma non inserirvi è una destinazione giù, non una che rifiuta letture. - **NaN e gli infiniti entrano con il loro orario e la loro qualità e senza numero.** Il `float` di SQL Server non può contenerli: la lettura c'è e `value` è NULL. - SQL Server cifra da sé il login: la password non viaggia quindi mai in chiaro. `useTls` cifra anche le letture e controlla il certificato del server; `insecureSkipVerify` cifra senza controllarlo. - Una lettura già presente viene saltata: inviarla due volte dà una sola riga.
 
 La tabella, se preferisce crearla da sé:
 
@@ -150,12 +138,7 @@ CREATE TABLE dbo.hotloop_history (
 
 Un solo tipo per entrambi: parlano lo stesso protocollo e accettano qui le stesse istruzioni, ed entrambi vengono eseguiti nella suite di test.
 
-- La porta predefinita è 3306, la tabella `hotloop_history`. Un nome preceduto dal database (`other.hotloop`) viene usato così com'è. Il database deve esistere; HotLoop crea la tabella, non il database.
-- La tabella creata da HotLoop è InnoDB con `ts` come `DATETIME(6)` in UTC, `value` come `DOUBLE`, `string_val` come `LONGTEXT` e la chiave primaria `(device_id, tag_name, ts)`. I nomi sono `utf8mb4_bin`, perché i nomi dei tag di HotLoop distinguono maiuscole e minuscole e la collation predefinita dei server no: `Temp` e `TEMP` sarebbero una sola chiave. Quella chiave è il motivo per cui un nome di tag può avere al massimo 512 caratteri, e uno più lungo viene rifiutato come lettura e segnalato.
-- **INSERT è l'unico privilegio necessario** una volta che la tabella c'è, e CREATE la prima volta se preferisce che la crei HotLoop. Non legge la tabella e non usa `ON DUPLICATE KEY UPDATE`, che chiederebbe anche UPDATE: una lettura già presente è un duplicato sulla chiave primaria, e viene saltata.
-- **NaN e gli infiniti entrano con il loro orario e la loro qualità e senza numero.** `DOUBLE` non può contenerli. `value` è NULL.
-- Un duplicato su un altro indice univoco aggiunto da qualcuno non è la stessa lettura: viene rifiutata e segnalata, come un vincolo check.
-- `useTls` cifra e verifica il certificato del server; `insecureSkipVerify` cifra senza verificarlo. Senza `useTls` la password comunque non viaggia in chiaro (il login predefinito di MySQL 8 la invia cifrata con la chiave del server), ma chiunque si trovi nel mezzo potrebbe sostituire quella chiave, quindi indichi `useTls` per tutto ciò che non è sulla rete propria dell'impianto.
+- La porta è 3306 per impostazione predefinita, la tabella `hotloop_history`. Un nome con il database davanti (`other.hotloop`) viene usato com'è. Il database deve esistere; HotLoop crea la tabella, non il database. - La tabella che HotLoop crea è InnoDB, con `ts` come `DATETIME(6)` in UTC, `value` come `DOUBLE`, `string_val` come `LONGTEXT`, e la chiave primaria `(device_id, tag_name, ts)`. I nomi sono `utf8mb4_bin`, perché i nomi dei tag di HotLoop distinguono le maiuscole e la collation predefinita dei server no: `Temp` e `TEMP` sarebbero una sola chiave. Quella chiave è il motivo per cui un nome di tag può essere lungo al massimo 512 caratteri, e uno più lungo viene rifiutato come lettura e lo si dice. - **INSERT è l'unico privilegio necessario** una volta che la tabella c'è, e CREATE la prima volta se preferisci che la crei HotLoop. Non legge la tabella e non usa `ON DUPLICATE KEY UPDATE`, che richiederebbe anche UPDATE: una lettura già presente è un duplicato sulla chiave primaria, e viene saltata. - **NaN e gli infiniti entrano con il loro orario e la loro qualità e senza numero.** `DOUBLE` non può contenerli, quindi `value` è NULL. - Un duplicato su un altro indice unico che qualcuno ha aggiunto non è la stessa lettura: viene rifiutato e lo si dice, come un vincolo di controllo. - `useTls` cifra e controlla il certificato del server; `insecureSkipVerify` cifra senza controllarlo. Senza `useTls` la password comunque non viaggia in chiaro (il login predefinito di MySQL 8 la invia cifrata con la chiave del server), ma chiunque sia in mezzo potrebbe scambiare quella chiave: indica `useTls` per tutto ciò che non è sul cablaggio proprio dell'impianto.
 
 La tabella, se preferisce crearla da sé:
 

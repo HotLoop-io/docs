@@ -48,18 +48,7 @@ description: "ルールを空欄つきで一度だけ書き、ポンプごとに
 ```
 
 * **`id`** は、英字で始まる小文字の英字、数字、アンダースコアです。
-* **`inputs`** は、型のある空欄です。HotLoop のほかの場所と同じフィールドです。
-
-* `min`、`max`、`step`、`unit` を持つ `number`。
-* `max_length` と `pattern` を持つ `text`。
-* `boolean`。
-* `options` を持つ `select`。
-* 受け付ける `domain` を持つ `entity`。
-* `duration`(秒、または `90s`、`1h30m`)。
-* `alarm` と `tag`。
-
-それぞれ `required` にすることも、`default` を持たせることもできます。
-
+* **`inputs`** は型付きの空欄です。HotLoop のどこでも同じフィールドで、`number`(`min`、`max`、`step`、`unit` を持てます)、`text`(`max_length` と `pattern`)、`boolean`、`select`(`options`)、`entity`(受け付ける `domain`)、`duration`(秒、または `90s`、`1h30m`)、`alarm`、`tag` があります。どれも `required` にすることも、`default` を持たせることもできます。
 * **`template`** は、オートメーションの言語で書かれたルールです([オートメーション](/ja/iot/automations/))。`description`、`triggers`、`condition`、`actions`、`mode`、`minIntervalSec`、`maxRuntimeSec` を持ちます。`id`、`name`、`enabled` は持ちません。それらは、そこから作られる各ルールのものだからです。
 
 ### 各空欄は、入力の値に、その型のまま置き換わります
@@ -68,15 +57,7 @@ description: "ルールを空欄つきで一度だけ書き、ポンプごとに
 
 文字列の中の **`${pump}`** も置き換えられ、その方法は置かれた場所によって変わります。
 
-* 式の中では**リテラル**として入ります。対象は次の場所です。
-
-* ルールの `condition`。
-* アクションの `expression`。
-* `dataExpressions`、`argExpressions`、`fieldExpressions`、`paramExpressions` の値。
-* メッセージの `{{` と `}}` の間にあるすべて。
-
-文字列は引用符で囲まれ、数値は数値で、`true`、`false`、`nil` はそのままです。上の条件で上限が 40 なら、`float(states['sensor.tank_level']) < 40` です。
-
+* 式の中では**リテラル**として入ります。ルールの `condition`、アクションの `expression`、`dataExpressions`、`argExpressions`、`fieldExpressions`、`paramExpressions` の値、メッセージの `{{` と `}}` の間が対象です。文字列は引用符で囲まれ、数値は数値になり、`true`、`false`、`nil` はそのままです。上の条件に上限 40 を入れると `float(states['sensor.tank_level']) < 40` になります。
 * それ以外の場所では、ただのテキストです。`switch.pump_1 started, running to 40%`。
 
 **`${counter.domain}`** は、エンティティ入力のドメインです。選ばれたエンティティの種類に合わせなければならないサービス名に使います。`"${counter.domain}.reset"` は、PLC のカウンターでは `counter.reset`、カウンターヘルパーでは `input_counter.reset` になります。
@@ -143,13 +124,6 @@ API では `POST /api/blueprints/{id}/instantiate` で、確認には `?dry_run=
 
 * 工場が書いた**ブループリント**は、`blueprints` テーブルにあります。組み込みのものはバイナリの中にあり、保存されません。
 * **ブループリントから作られたルール**は、ほかと同じ `automations` の 1 行です。`blueprint_id`、`blueprint_version`、`blueprint_inputs` を持ち、元の場所を示します。`GET /api/automations` では、`blueprintId`、`blueprintVersion`、`blueprintInputs` として返ります。
-* **すべての変更**は、誰が行ったかとともに、システムログとログブックに記録されます。
-
-* *blueprint created*。
-* *blueprint saved, now version 2*。
-* *automation made from blueprint motor_running_too_long version 1*。
-* *automation upgraded from blueprint pump_watch version 1 to 2*。
-* *blueprint deleted*。
-
+* **すべての変更**は、誰が行ったかとともに、システムログとログブックに残ります。行は、*blueprint created*、*blueprint saved, now version 2*、*automation made from blueprint motor_running_too_long version 1*、*automation upgraded from blueprint pump_watch version 1 to 2*、*blueprint deleted* のように読めます。
 * **バックアップ**には、ブループリントと各ルールのピンの両方が含まれるので、復元された工場は、以前に提示していたのとまったく同じアップグレードを提示します。ブループリントが存在する前のバックアップは、すべてのルールを手書きのものとして復元します。
 * ブループリントがなくなったルールは、そのままの状態で動き続けます。後のリリースが削除した組み込みのものがその例です。アップグレード先がないだけです。

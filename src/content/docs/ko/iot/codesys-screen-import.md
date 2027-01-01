@@ -79,6 +79,6 @@ TwinCAT `.TcVIS` 파일은 IDE의 오브젝트 아카이브 XML에 있는 같은
 - 버튼: 버튼의 입력 동작에 있는 모든 단순 대입은 그 값을 X에 쓰는 버튼 카드가 됩니다. `X := 5`, `X := TRUE`, `X := E_PMLCommand.ePMLCommand_Start`가 그 예입니다. 캡션은 레이블로 넘어옵니다. 구성된 토글 입력은 켜기와 끄기의 버튼 한 쌍이 됩니다. 대입 이상의 코드(조건, 호출, 산술)는 그 텍스트와 함께 보고됩니다.
 - 열거형: OMAC PackML 멤버(`E_PMLCommand`, `E_PMLUnitMode`)는 알려져 있습니다. 그 번호는 Beckhoff의 PackML_HMI_Example 구성과 SPT-Libraries의 `E_PMLUnitMode` 선언에서 옵니다. 다른 모든 열거형은 가져오기의 `enums`(`{"E_Own.eOwn_Go": 7}`)에 넣습니다. 번호를 모르는 멤버는 이름 그대로 쓰이며 보고서가 그렇게 알립니다.
 - 식: 램프의 변수와 보이지 않음 변수는 태그 하나를 숫자, TRUE, FALSE, 열거형 멤버와 비교할 수 있습니다. 연산자는 `=`, `<>`, `<`, `<=`, `>`, `>=`입니다. NOT, AND, OR도 괄호와 함께 쓸 수 있습니다. 그것들은 심볼 규칙이 됩니다. 램프의 `lit` 규칙과 심볼의 `show`, `colors` 규칙(`all`과 `any`로 규칙을 조합할 수 있습니다)은 DASHBOARDS.md를 참고하십시오. 태그 둘의 비교, 산술, 호출은 규칙이 표현할 수 없는 부분과 함께 보고됩니다.
-- 프레임: 프레임은 다른 시각화를 보여 주므로 프로젝트의 다른 파일을 첫 번째 파일과 함께 보내십시오. API에서는 `codesysRelated`입니다. 대화 상자에서는 여러 파일을 고르며 첫 번째가 화면입니다. 프레임의 시각화는 프레임 안에 놓입니다. 그것이 받는 각 입력은 프레임에 주어진 변수에 묶입니다. 그래서 V_Module의 `HMI`는 `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`가 됩니다. 시각화가 파일 안에 없는 프레임은 그 이름과 함께 보고됩니다.
+- Frames: 프레임은 다른 비주얼라이제이션을 보여 주므로, 첫 번째 파일과 함께 프로젝트의 다른 파일도 보내십시오. API에서는 `codesysRelated`이고, 대화 상자에서는 여러 파일을 고르며 첫 번째가 화면이 됩니다. 프레임의 비주얼라이제이션은 프레임 안에 놓이고, 그것이 받는 각 입력은 프레임에 주어진 변수에 바인딩됩니다. 예를 들어 V_Module의 `HMI`는 `MAIN.VFFSDemo.Sealer.PackMLBaseModule_HMI`가 됩니다. 비주얼라이제이션이 파일에 없는 프레임은 그 이름과 함께 보고됩니다.
 
 PackML 세트(V_Main, V_Module, V_MachineModule)는 요소 60개가 대응되며 대응되지 않은 것은 없습니다.

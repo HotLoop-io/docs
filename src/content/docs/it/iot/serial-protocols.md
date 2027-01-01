@@ -19,7 +19,7 @@ Il driver copre le apparecchiature che parlano righe di testo o semplici frame s
 | `rfc2217://host:4001` | una porta seriale su un adattatore di rete che parla RFC 2217. Velocità, bit di dati, parità e bit di stop vengono inviati all'adattatore, così le impostazioni della definizione raggiungono la linea |
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | una porta seriale di questa macchina, come un adattatore USB |
 
-3. Scegli le opzioni, per esempio `{"definition":"denon-avr-telnet"}`. Tutte le opzioni sono qui sotto.
+3. Scegli le opzioni, per esempio `{"definition":"denon-avr-telnet"}`. Ecco tutte le opzioni del passo 3.
 
 * `definition` è l'id.
 * `version` fissa una versione, e vuoto significa la più recente.

@@ -48,18 +48,7 @@ Se qualcuno ha modificato la regola a mano da quando è stata creata, la revisio
 ```
 
 * **`id`** è composto da lettere minuscole, cifre e trattini bassi, e inizia con una lettera.
-* **`inputs`** sono gli spazi vuoti, tipizzati. Sono gli stessi campi che ci sono ovunque in HotLoop:
-
-* `number` con `min`, `max`, `step` e `unit`.
-* `text` con `max_length` e `pattern`.
-* `boolean`.
-* `select` con `options`.
-* `entity` con i `domain` che accetta.
-* `duration` (secondi, oppure `90s`, `1h30m`).
-* `alarm` e `tag`.
-
-Ciascuno può essere `required` o avere un `default`.
-
+* **`inputs`** sono gli spazi vuoti, tipizzati. Sono gli stessi campi che ci sono ovunque in HotLoop: `number` con `min`, `max`, `step` e `unit`, `text` con `max_length` e `pattern`, `boolean`, `select` con `options`, `entity` con i `domain` che accetta, `duration` (secondi, oppure `90s`, `1h30m`), `alarm` e `tag`. Ciascuno può essere `required` o avere un `default`.
 * **`template`** è la regola, nel linguaggio delle automazioni ([Automazioni](/it/iot/automations/)). Contiene `description`, `triggers`, `condition`, `actions`, `mode`, `minIntervalSec` e `maxRuntimeSec`. Non contiene `id`, `name` né `enabled`, perché appartengono a ogni regola che ne nasce.
 
 ### Ogni spazio vuoto diventa il valore dell'input, con il suo tipo
@@ -68,15 +57,7 @@ Ciascuno può essere `required` o avere un `default`.
 
 **`${pump}`** dentro una stringa viene sostituito anch'esso, e il modo dipende da dove si trova:
 
-* In un'espressione, entra come **letterale**. Comprende questi posti:
-
-* La `condition` di una regola.
-* L'`expression` di un'azione.
-* Un valore in `dataExpressions`, `argExpressions`, `fieldExpressions` o `paramExpressions`.
-* Tutto ciò che sta tra `{{` e `}}` in un messaggio.
-
-Una stringa viene messa tra virgolette, un numero è un numero, e `true`, `false` e `nil` restano come sono. La condizione sopra, con un limite di 40, diventa `float(states['sensor.tank_level']) < 40`.
-
+* In un'espressione, entra come **letterale**. Comprende la `condition` di una regola, l'`expression` di un'azione, un valore in `dataExpressions`, `argExpressions`, `fieldExpressions` o `paramExpressions`, e tutto ciò che sta tra `{{` e `}}` in un messaggio. Una stringa viene messa tra virgolette, un numero è un numero, e `true`, `false` e `nil` restano come sono. La condizione sopra, con un limite di 40, diventa `float(states['sensor.tank_level']) < 40`.
 * Ovunque altrove è testo semplice: `switch.pump_1 started, running to 40%`.
 
 **`${counter.domain}`** è il dominio di un input di tipo entità. Usalo per un nome di servizio che deve corrispondere al tipo di entità scelta. `"${counter.domain}.reset"` dà `counter.reset` per un contatore di PLC e `input_counter.reset` per un contatore helper.
@@ -143,13 +124,6 @@ Una regola è un ordine permanente di comandare apparecchiature ogni volta che i
 
 * **I blueprint** scritti dallo stabilimento sono nella tabella `blueprints`. Quelli integrati sono nel binario e non vengono mai memorizzati.
 * **Una regola creata da uno** è una riga di `automations` come le altre. Porta `blueprint_id`, `blueprint_version` e `blueprint_inputs`, che dicono da dove viene. `GET /api/automations` li dà come `blueprintId`, `blueprintVersion` e `blueprintInputs`.
-* **Ogni cambiamento** è nel registro di sistema e nel registro, con chi l'ha fatto:
-
-* *blueprint created*.
-* *blueprint saved, now version 2*.
-* *automation made from blueprint motor_running_too_long version 1*.
-* *automation upgraded from blueprint pump_watch version 1 to 2*.
-* *blueprint deleted*.
-
+* **Ogni cambiamento** è nel registro di sistema e nel registro, con chi l'ha fatto. Le righe dicono *blueprint created*, *blueprint saved, now version 2*, *automation made from blueprint motor_running_too_long version 1*, *automation upgraded from blueprint pump_watch version 1 to 2* e *blueprint deleted*.
 * **I backup** portano sia i blueprint sia l'aggancio di ogni regola, così uno stabilimento ripristinato offre esattamente gli aggiornamenti che offriva prima. Un backup precedente ai blueprint ripristina ogni regola come scritta a mano.
 * Una regola il cui blueprint non c'è più continua a girare esattamente com'è, per esempio quella di un blueprint integrato che un rilascio successivo ha tolto. Semplicemente non c'è nulla a cui aggiornarla.

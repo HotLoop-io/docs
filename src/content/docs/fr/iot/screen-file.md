@@ -75,14 +75,7 @@ Il est destiné aux personnes et aux outils qui veulent regarder avant d'importe
 Rien n'est enregistré tant que chaque contrôle n'est pas passé :
 
 1. **Le fichier.** C'est du JSON, avec le bon `format` et une version que cette version lit. Il n'a aucun champ que cette version ne connaît pas, et son type est `cards`.
-2. **Vos modifications.** Vous pouvez lui donner un nouvel id ou un nouveau nom, ignorer les affectations et régler la **correspondance**. La correspondance a ces parties :
-
-* `tags` associe une clé entière à une clé entière. L'ancienne clé est le tag tel que le fichier le nomme, ou tel qu'il se lit une fois l'appareil déplacé.
-* `devices` associe id à id. Il déplace aussi la partie appareil de chaque tag que la correspondance `tags` ne nomme pas : passer un écran d'un automate à un autre est donc une seule entrée.
-* `entities`, `scripts`, `recipes` et `equipment` associent les ids un par un. Les ids sont des nombres qui n'ont de sens que là où ils ont été créés.
-
-La légende d'une tendance suit son tag. Une entrée de correspondance qu'aucune carte n'a utilisée est un avertissement. Une correspondance qui n'a rien fait, c'est ainsi qu'un écran finit par pointer vers l'ancienne chose.
-
+2. **Vos modifications.** Vous pouvez lui donner un nouvel id ou un nouveau nom, ignorer les affectations et régler la **correspondance**. La correspondance contient `tags` (clé entière vers clé entière, telle que le fichier nomme le tag ou telle qu'il se lit une fois l'appareil déplacé) et `devices` (id vers id, qui déplace aussi la partie appareil de chaque tag que la correspondance `tags` ne nomme pas : passer un écran d'un automate à un autre est donc une seule entrée). Elle contient aussi `entities`, `scripts`, `recipes` et `equipment`, qui associent les ids un par un, parce que les ids sont des nombres qui n'ont de sens que là où ils ont été créés. La légende d'une tendance suit son tag. Une entrée de correspondance qu'aucune carte n'a utilisée est un avertissement, parce qu'une correspondance qui n'a rien fait est la façon dont un écran finit par pointer vers l'ancienne chose.
 3. **Les règles propres de l'écran Glass.** Elles couvrent l'id, le nom, le config de chaque carte, les tailles et la limite en octets. Elles sont vérifiées sous la forme stockée.
 4. **Tout ce que nomment les cartes, sans exception.** Chaque tag, entité, script, recette, appareil et id d'équipement manquant est listé, pas seulement le premier : un seul passage dit quoi associer. Un bouton ou une consigne sur un tag non inscriptible est `writable`. Une valeur de bouton ou une limite de consigne hors de la plage du tag est `screen`. Un rôle qui n'existe pas est aussi `screen`.
 5. **L'id et les affectations.** Un id déjà pris est `exists`, sauf si vous avez demandé de le **remplacer**. Remplacer enregistre par-dessus cet écran Glass à la version qu'il a maintenant : un enregistrement fait pendant que vous regardiez donne donc un `409`, pas un écrasement.

@@ -99,11 +99,7 @@ Las dos primeras llamadas no guardan nada.
 
 1. **Preguntar.** `GET /api/integrations` lista cada integración y sus preguntas. Cada pregunta tiene un tipo (`text`, `number`, `bool`, `choice` o `secret`), un valor por defecto y si es obligatoria. Cuando solo importa después de otra respuesta, tiene `showWhen`. Una pantalla se dibuja a partir de eso y de nada más, por lo que una integración nueva no necesita una pantalla nueva.
 2. **Mirar.** `POST /api/integrations/{id}/probe` toma las respuestas y las comprueba. Se conecta al dispositivo real con el driver propio de la integración e informa de lo que es y de lo que tiene. El informe contiene un nombre sugerido, lo que el dispositivo dice de sí mismo y notas que conviene leer. También contiene cada punto encontrado como un registro con forma de tag, con una `sample` de lo que leyó. Puede compararla con el número de la pantalla propia de la máquina.
-3. **Conservar.** `POST /api/integrations/{id}/setup` toma las mismas respuestas y los nombres de los puntos que se conservan.
-
-* Si no se nombra ninguno, conserva los marcados como `suggested`.
-* Crea el dispositivo y sus tags y recarga el runtime, así que el dispositivo queda habilitado y sondeando.
-* Una integración que puede componer una primera pantalla Glass (CODESYS) lo hace cuando la petición lleva `"dashboard": true`. Entonces responde con el id de la pantalla Glass.
+3. **Conservar.** `POST /api/integrations/{id}/setup` toma las mismas respuestas y los nombres de los puntos que se conservan. Si no se nombra ninguno, conserva los marcados como `suggested`. Crea el dispositivo y sus tags y recarga el runtime, así que el dispositivo queda habilitado y sondeando. Una integración que puede componer una primera pantalla Glass (CODESYS) lo hace cuando la petición lleva `"dashboard": true`. Entonces responde con el id de la pantalla Glass.
 
 La configuración vuelve a mirar el dispositivo en lugar de fiarse del sondeo. La idea que tiene un cliente de lo que encontró hace un minuto es una afirmación. Los puntos se comprueban contra el dispositivo tal como está cuando se crea. Un nombre que no está en él es un `400`, no un punto omitido, porque alguien lo pidió por su nombre.
 

@@ -37,23 +37,8 @@ Ein Skript spricht die Sprache der Automatisierungen und läuft auf demselben Ab
 ```
 
 * **`id`** besteht aus Kleinbuchstaben, Ziffern und Unterstrichen und beginnt mit einem Buchstaben. Sie ist auch die Objekt-ID seiner Entität, diese hier ist also `script.cip_cycle`, und sie ändert sich nie.
-* **`fields`** sind das, was ein Lauf entgegennimmt. Es sind dieselben typisierten Eingaben wie überall in HotLoop:
-
-* `number` mit `min`, `max`, `step` und `unit`.
-* `text` mit `max_length` und `pattern`.
-* `boolean`.
-* `select` mit `options`.
-* `entity` mit den `domain`s, die sie annimmt.
-* `duration` (Sekunden oder `90s`, `1h30m`).
-* `alarm` und `tag`.
-
-Jedes Feld kann `required` sein oder einen `default` haben. Ein Standardwert, den sein eigenes Feld ablehnen würde, wird beim Speichern abgelehnt. Ein Schritt liest ein Feld als `vars.<name>`.
-
-* **`sequence`** ist die ganze Sprache der Automatisierungen, und [Automatisierungen](/de/iot/automations/) hat jeden Schritt. Die Schrittarten sind:
-
-* `call_service`, `write_tag`, `condition`, `wait` und `stop`.
-* `call_script`, `set_variable`, `delay`, `log_event` und der Rest.
-
+* **`fields`** sind das, was ein Lauf entgegennimmt. Es sind dieselben typisierten Eingaben wie überall in HotLoop: `number` mit `min`, `max`, `step` und `unit`, `text` mit `max_length` und `pattern`, `boolean`, `select` mit `options`, `entity` mit den `domain`s, die sie annimmt, `duration` (Sekunden oder `90s`, `1h30m`), `alarm` und `tag`. Jedes Feld kann `required` sein oder einen `default` haben. Ein Standardwert, den sein eigenes Feld ablehnen würde, wird beim Speichern abgelehnt. Ein Schritt liest ein Feld als `vars.<name>`.
+* **`sequence`** ist die ganze Sprache der Automatisierungen, und [Automatisierungen](/de/iot/automations/) hat jeden Schritt. Die Schrittarten sind `call_service`, `write_tag`, `condition`, `wait`, `stop`, `call_script`, `set_variable`, `delay`, `log_event` und der Rest.
 * **`mode`** und **`maxRuntimeSec`** stehen unten.
 
 Ein Skript wird beim Speichern kompiliert, wie eine Regel. Beim Speichern abgelehnt wird all dies:

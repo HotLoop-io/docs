@@ -56,8 +56,7 @@ HotLoop 可以写入的数据库：
 
 **无法发送的内容会明确说出来。** 有两种情况无法追平，都会写入系统日志，并注明数量和采集时间：
 
-- 目标恢复时已经超出 HotLoop 自身保留期的读数。它们在 HotLoop 里也没有了。日志会给出准确的范围。
-- 目标数据库直接拒绝的读数：列放不下的值，或者有人加在表上的 check 约束。批次会被拆分，直到找出它不接受的读数，所以一条坏读数永远不会拖住其余读数，这些读数会被计为已拒绝。这一提示每分钟最多一次，因为数据库放不下的变量在每次轮询时都会被拒绝。
+- 等到目标恢复时，已经超过 HotLoop 自身保留期的读数。它们在 HotLoop 里也没有了，日志会写明确切的范围。 - 目标的数据库直接拒绝的读数：列放不下的值，或者有人给表加的检查约束不允许的值。批次会一直拆分，直到找出它不收的读数，所以一条坏读数不会拖住其余的，这些读数会计为被拒绝。每分钟最多通知一次，因为数据库放不下的变量，每次轮询都会被拒绝。
 
 完全不让 HotLoop 进入的数据库（密码错误、没有插入权限、表缺少列）属于**停止**，绝不是“拒绝”。读数会等待，有人修复的那一刻它们就写入。只有针对读数本身的拒绝才会被放弃。
 
@@ -91,12 +90,7 @@ info     Historian target plant-pg caught up: 182211 readings taken between 2026
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- 端口默认为 5432。表默认为 `hotloop_history`，可以带 schema(`history.hotloop`)。schema 必须已存在。
-- 如果数据库有 TimescaleDB 扩展，HotLoop 创建的表是基于 `ts` 的 hypertable。如果转换失败，表保持普通表，仍然接收每一条读数，系统日志会说明原因。
-- 登录账号需要能连接、首次创建表（或者由您按上面的六列自行创建），并向其中插入数据。不需要其他权限。能读表但不能插入的登录账号，是一个停止运行的目标，而不是拒绝读数的目标。
-- `useTls` 会校验服务器证书（`sslmode=verify-full`）。`insecureSkipVerify` 加密但不校验（`sslmode=require`）。不使用 `useTls` 时连接不加密（`sslmode=disable`）。
-- NaN 和无穷大按原样写入：`double precision` 可以保存它们。
-- 语句不做预编译，因此在数据库前面放一个事务模式的 PgBouncer 没有问题。
+- 端口默认为 5432，表默认为 `hotloop_history`。表名可以带模式（`history.hotloop`），该模式必须存在。 - 如果数据库有 TimescaleDB 扩展，HotLoop 创建的表是以 `ts` 为时间列的超表。如果创建超表失败，表仍然是普通表，仍然接收每一条读数，系统日志会说明原因。 - 登录账号只需要连接、首次创建表（或由您按上面的六列自己创建）以及向表中插入，不需要别的权限。能读表但不能插入的账号，是一个已停机的目标，而不是拒绝读数的目标。 - `useTls` 会校验服务器证书（`sslmode=verify-full`）。`insecureSkipVerify` 加密但不校验（`sslmode=require`）。没有 `useTls` 时连接不加密（`sslmode=disable`）。 - NaN 和无穷大按原样写入，因为 `double precision` 能保存它们。 - 语句不做预处理，所以数据库前面放一个事务模式的 PgBouncer 也没有问题。
 
 如果您想自己建表：
 
@@ -119,13 +113,7 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- 端口默认为 1433，表默认为 `dbo` schema 中的 `hotloop_history`。前面带的 schema(`history.hotloop`)按给定值使用，且必须已存在。
-- 数据库必须已存在。HotLoop 创建表，不创建数据库。
-- HotLoop 创建的表中，`ts` 为 `datetime2(6)`，名称为 `nvarchar`，`value` 为 `float`，`string_val` 为 `nvarchar(max)`，主键为 `(device_id, tag_name, ts)`。这个主键决定了变量名最多 380 个字符，更长的名称会作为读数被拒绝并给出提示：聚集键最大可达 900 字节。
-- 登录账号需要能连接、首次创建表（或者由您按这六列自行创建），并向其中插入数据。能读表但不能插入的登录账号，是一个停止运行的目标，而不是拒绝读数的目标。
-- **NaN 和无穷大会带着时间和质量写入，但没有数值。** SQL Server 的 `float` 保存不了它们。读数还在，`value` 为 NULL。
-- SQL Server 自己会加密登录过程，所以密码从不以明文传输。`useTls` 还会加密读数并校验服务器证书；`insecureSkipVerify` 加密但不校验。
-- 已存在的读数会被跳过，所以发送两次仍然只有一行。
+- 端口默认为 1433，表默认为 `dbo` 模式下的 `hotloop_history`。前面带模式的名称（`history.hotloop`）按原样使用，该模式必须存在。 - 数据库必须存在。HotLoop 创建的是表，不是数据库。 - HotLoop 创建的表，`ts` 是 `datetime2(6)`，名称是 `nvarchar`，`value` 是 `float`，`string_val` 是 `nvarchar(max)`，主键是 `(device_id, tag_name, ts)`。正是这个主键，使变量名最长为 380 个字符，更长的名称会作为读数被拒绝并如实说明，因为聚集键最多 900 字节。 - 登录账号需要连接、首次创建表（或由您按那六列自己创建）以及向表中插入。能读表但不能插入的账号，是一个已停机的目标，而不是拒绝读数的目标。 - **NaN 和无穷大连同时间和质量一起写入，不带数值。**SQL Server 的 `float` 放不下它们，所以读数在，`value` 为 NULL。 - SQL Server 会加密登录本身，所以密码绝不会明文传输。`useTls` 还会加密读数并校验服务器证书；`insecureSkipVerify` 加密但不校验。 - 已经存在的读数会被跳过，所以同一条发送两次也只有一行。
 
 如果您想自己建表：
 
@@ -150,12 +138,7 @@ CREATE TABLE dbo.hotloop_history (
 
 两者是同一种类型：它们使用相同的协议，在这里接受相同的语句，并且都在测试套件中运行。
 
-- 端口默认为 3306，表默认为 `hotloop_history`。前面带数据库的名称（`other.hotloop`）按给定值使用。数据库必须已存在；HotLoop 创建表，不创建数据库。
-- HotLoop 创建的表使用 InnoDB，`ts` 为 UTC 的 `DATETIME(6)`，`value` 为 `DOUBLE`，`string_val` 为 `LONGTEXT`，主键为 `(device_id, tag_name, ts)`。名称使用 `utf8mb4_bin`，因为 HotLoop 的变量名区分大小写，而服务器默认的排序规则不区分：`Temp` 和 `TEMP` 会变成同一个键。这个主键决定了变量名最多 512 个字符，更长的名称会作为读数被拒绝并给出提示。
-- **表建好之后，只需要 INSERT 这一项权限**，首次创建时如果希望由 HotLoop 建表，还需要 CREATE。它不读取表，也不使用 `ON DUPLICATE KEY UPDATE`，因为那还会要求 UPDATE：已存在的读数是主键重复，会被跳过。
-- **NaN 和无穷大会带着时间和质量写入，但没有数值。** `DOUBLE` 保存不了它们。`value` 为 NULL。
-- 别人加的其他唯一索引上的重复，不算同一条读数：它会像 check 约束一样被拒绝并给出提示。
-- `useTls` 会加密并校验服务器证书；`insecureSkipVerify` 加密但不校验。不使用 `useTls` 时密码仍不会以明文传输（MySQL 8 的默认登录会用服务器的密钥加密后发送），但中间的人可能替换那个密钥，所以只要不在工厂自己的线路上，就请指定 `useTls`。
+- 端口默认为 3306，表默认为 `hotloop_history`。前面带数据库的名称（`other.hotloop`）按原样使用。数据库必须存在；HotLoop 创建的是表，不是数据库。 - HotLoop 创建的表是 InnoDB，`ts` 是 UTC 的 `DATETIME(6)`，`value` 是 `DOUBLE`，`string_val` 是 `LONGTEXT`，主键是 `(device_id, tag_name, ts)`。名称使用 `utf8mb4_bin`，因为 HotLoop 的变量名区分大小写，而服务器的默认排序规则不区分，`Temp` 和 `TEMP` 会变成同一个键。正是这个键，使变量名最长为 512 个字符，更长的名称会作为读数被拒绝并如实说明。 - **表建好之后，只需要 INSERT 权限**；如果想让 HotLoop 来建表，首次还需要 CREATE。它不读表，也不使用 `ON DUPLICATE KEY UPDATE`，因为那还会要求 UPDATE 权限：已经存在的读数就是主键重复，会被跳过。 - **NaN 和无穷大连同时间和质量一起写入，不带数值。**`DOUBLE` 放不下它们，所以 `value` 为 NULL。 - 别人另外加的唯一索引上的重复，不算同一条读数：它和检查约束一样会被拒绝并如实说明。 - `useTls` 加密并校验服务器证书；`insecureSkipVerify` 加密但不校验。没有 `useTls` 时，密码仍不会明文传输（MySQL 8 的默认登录用服务器的密钥加密后发送），但中间人可以调换那把密钥，所以凡是不在工厂自己线路上的连接，都请设置 `useTls`。
 
 如果您想自己建表：
 

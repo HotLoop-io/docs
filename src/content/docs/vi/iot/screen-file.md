@@ -75,14 +75,7 @@ Nó dành cho người và công cụ muốn xem trước khi nhập. Việc nh�
 Không gì được lưu cho đến khi mọi kiểm tra qua:
 
 1. **Tệp.** Nó là JSON, với `format` đúng và phiên bản mà bản build này đọc. Nó không có trường mà bản build này không biết, và loại của nó là `cards`.
-2. **Thay đổi của bạn với nó.** Bạn có thể cho nó id hoặc tên mới, bỏ qua các phân công, và đặt **bản đồ ánh xạ**. Bản đồ có các phần này:
-
-* `tags` ánh xạ nguyên khóa sang nguyên khóa. Khóa cũ là tag như tệp nêu tên, hoặc như nó đọc được khi thiết bị đã chuyển.
-* `devices` ánh xạ id sang id. Nó cũng chuyển phần thiết bị của mọi tag mà bản đồ `tags` không nêu. Vì vậy chuyển màn hình từ PLC này sang PLC khác chỉ là một mục.
-* `entities`, `scripts`, `recipes` và `equipment` ánh xạ id từng cái một. Id là những con số chỉ có nghĩa nơi chúng được tạo.
-
-Chữ chú giải của xu hướng di chuyển cùng tag của nó. Mục bản đồ mà không thẻ nào dùng là một cảnh báo. Ánh xạ không làm gì là cách một màn hình kết thúc với việc chỉ vào thứ cũ.
-
+2. **Thay đổi của bạn với nó.** Bạn có thể cho nó id hoặc tên mới, bỏ qua các phân công, và đặt **bản đồ ánh xạ**. Bản đồ có `tags` (nguyên khóa sang nguyên khóa, như tệp nêu tên tag hoặc như nó đọc được khi thiết bị đã chuyển) và `devices` (id sang id, cũng chuyển phần thiết bị của mọi tag mà bản đồ `tags` không nêu, nên chuyển màn hình từ PLC này sang PLC khác chỉ là một mục). Nó cũng có `entities`, `scripts`, `recipes` và `equipment`, ánh xạ id từng cái một vì id là những con số chỉ có nghĩa nơi chúng được tạo. Chữ chú giải của xu hướng di chuyển cùng tag của nó. Mục bản đồ mà không thẻ nào dùng là một cảnh báo, vì ánh xạ không làm gì là cách một màn hình kết thúc với việc chỉ vào thứ cũ.
 3. **Quy tắc riêng của màn hình Glass.** Chúng phủ id, tên, config của từng thẻ, kích thước và giới hạn byte. Chúng được kiểm tra ở dạng được lưu.
 4. **Mọi thứ các thẻ nêu tên, tất cả.** Mỗi tag, thực thể, script, công thức, thiết bị và id thiết bị nhà máy còn thiếu đều được liệt kê, không chỉ cái đầu. Một lượt cho biết cần ánh xạ gì. Nút hoặc setpoint trên tag không ghi được là `writable`. Giá trị nút hoặc giới hạn setpoint ngoài khoảng của tag là `screen`. Vai trò không tồn tại cũng là `screen`.
 5. **Id và các phân công.** Id đã bị chiếm là `exists`, trừ khi bạn yêu cầu **replace**. Replace lưu đè lên màn hình Glass đó ở phiên bản nó có bây giờ. Vì vậy lần lưu được thực hiện trong khi bạn đang xem là `409`, không phải ghi đè.

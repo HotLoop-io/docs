@@ -84,32 +84,10 @@ Vì lý do đó, logbook giữ lại một thay đổi sang unavailable hoặc u
 
 ## Thu hẹp danh sách theo vị trí, thực thể, con người, loại hoặc thời gian
 
-* **Where:** một nút của cây thiết bị và mọi thứ bên dưới. HotLoop biến một vị trí thành mọi tên mà các vết biết nó:
-
-* Các thực thể ở đó, theo vị trí của chính chúng, nếu không thì của thiết bị, cùng quy tắc mà màn hình Entities dùng.
-* Các thiết bị ở đó và mọi tag trên chúng.
-* Các báo động trên những tag đó.
-* Các tự động hóa có trigger trên bất kỳ thứ nào trong số đó.
-* Chính nút đó, cho các thay đổi cấu hình của nó.
-* Một lần chạy tự động hóa cũng ở một vị trí nếu nó đã ghi vào đó trong lúc chạy, bất kể cái gì đã kích hoạt nó.
-
+* **Where:** một nút của cây thiết bị và mọi thứ bên dưới. HotLoop biến một vị trí thành mọi tên mà các vết biết nó: các thực thể ở đó (theo vị trí của chính chúng, nếu không thì của thiết bị, cùng quy tắc mà màn hình Entities dùng), các thiết bị ở đó và mọi tag trên chúng, các báo động trên những tag đó, các tự động hóa có trigger trên bất kỳ thứ nào trong số đó, và chính nút đó cho các thay đổi cấu hình của nó. Một lần chạy tự động hóa cũng ở một vị trí nếu nó đã ghi vào đó trong lúc chạy, bất kể cái gì đã kích hoạt nó.
 * **Sự kiện UniFi:** sự kiện của bảng điều khiển UniFi được tìm theo mạng, không phải theo bất cứ gì con người đặt trên cây. Chúng thuộc về switch mà một thiết bị đã liên kết treo vào và mọi switch giữa nó và gateway. Vì vậy switch rơi hiện dưới mọi dây chuyền nó cấp. Bảng điều khiển đặt trên cây tìm thấy sự kiện về mọi thứ nó đã tiếp nhận. Xem [UniFi Network](/vi/iot/unifi/#sự-kiện).
-* **Entity:** tương tự, cho một thực thể. Nó tìm:
-
-* Các thay đổi trạng thái của nó.
-* Các lệnh ghi vào nó và tag của nó.
-* Các báo động của nó.
-* Các quy tắc mà nó kích hoạt hoặc đã ghi vào nó.
-* Các thay đổi cấu hình của nó hoặc tag của nó.
-* Thực thể đã bị xóa sau đó vẫn được tìm thấy bằng tên nó từng có.
-
-* **Who:** một phần của người thực hiện, không phân biệt hoa thường. Ví dụ:
-
-* `alice`.
-* `automation:cooldown`, là các lần chạy của quy tắc và mọi lệnh ghi nó thực hiện.
-* `mcp:`, là mọi thứ mà bất kỳ agent nào đã làm.
-* Thay đổi trạng thái do thiết bị tự thực hiện không có người thực hiện.
-
+* **Entity:** tương tự, cho một thực thể: các thay đổi trạng thái của nó, các lệnh ghi vào nó và tag của nó, các báo động của nó, các quy tắc mà nó kích hoạt hoặc đã ghi vào nó, và các thay đổi cấu hình của nó hoặc tag của nó. Thực thể đã bị xóa sau đó vẫn được tìm thấy bằng tên nó từng có.
+* **Who:** một phần của người thực hiện, không phân biệt hoa thường: `alice`, `automation:cooldown` (các lần chạy của quy tắc và mọi lệnh ghi nó thực hiện), `mcp:` (mọi thứ mà bất kỳ agent nào đã làm). Thay đổi trạng thái do thiết bị tự thực hiện không có người thực hiện.
 * **Kinds:** bất kỳ loại nào trong bảng ở trên.
 * **When:** `from` và `to`.
 
