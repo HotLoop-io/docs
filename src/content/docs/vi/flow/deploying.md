@@ -11,17 +11,17 @@ Ba cách vào, đều dùng cùng một image, `ghcr.io/hotloop-io/hotloop-flow`
 | Một máy Linux chạy systemd | [Podman với Quadlet](#podman-với-quadlet) |
 | Mười phút và sự tò mò | [`podman run`](#podman-run) |
 
-Không có tệp Docker Compose, và sẽ không có. Quadlet giao container cho systemd, vốn đã biết cách khởi động lại, sắp xếp chúng sau mạng và giữ nhật ký của chúng. Thêm một trình giám sát thứ hai lên trên chỉ là thêm một thứ có thể đang hỏng khi bạn cần.
+Không có tệp Docker Compose, và sẽ không có. Quadlet giao container cho systemd. Systemd vốn đã biết cách khởi động lại mọi thứ, sắp xếp chúng sau mạng và giữ nhật ký của chúng. Thêm một bộ giám sát thứ hai bên trên chỉ là thêm một thứ có thể ngừng hoạt động đúng lúc bạn cần.
 
 ## Mọi bản cài đều cần gì
 
 Dù chọn cách nào, Flow không khởi động nếu thiếu ba thứ:
 
-- **Một tài khoản quản trị.** Một tên người dùng và một **băm bcrypt** của mật khẩu, không bao giờ là chính mật khẩu. `hotloop-flow hash-password -password '...'` tạo ra một cái, và image có thể chạy nó giúp bạn. Bất cứ thứ gì không phải băm bcrypt đều là lỗi khởi động, nên mật khẩu dạng văn bản thuần không thể vô tình lọt vào tệp cấu hình.
+- **Một tài khoản quản trị.** Một tên người dùng và một **mã băm bcrypt** của mật khẩu, không bao giờ là chính mật khẩu, và `hotloop-flow hash-password -password '...'` tạo ra nó. Ảnh có thể chạy lệnh đó giúp bạn. Bất cứ thứ gì không phải mã băm bcrypt đều là lỗi khởi động, nên mật khẩu dạng văn bản thuần không bao giờ vô tình lọt vào tệp cấu hình.
 - **Một bí mật thông tin xác thực.** Nó mã hóa mọi mật khẩu broker và mọi đăng nhập cơ sở dữ liệu mà các luồng của bạn giữ. **Mất nó thì những thông tin xác thực đó mất theo**, và trông như một lần khởi động hoàn toàn sạch sẽ cho đến khi MQTT ngừng xác thực. Hãy tạo một lần, lưu ở nơi sống lâu hơn máy, và đừng bao giờ để thứ gì tạo lại nó.
 - **Một nơi để `/data` sống.** Các luồng, thông tin xác thực và ba thế hệ sao lưu nằm ở đó. Một container không có volume vẫn chạy tốt cho đến khi nó khởi động lại.
 
-Ngữ cảnh (luồng, toàn cục và nút) được lưu trong một tệp SQLite, `state.db`, trên cùng volume đó, và sống sót qua khởi động lại dù bạn triển khai theo cách nào. Các hàng đợi sau dây bền vững cũng vậy. Một container không có volume mất tệp cùng mọi thứ khác, nên nó chỉ giữ ngữ cảnh cho đến khi container bị thay thế. Cái gì được ghi, ghi thường xuyên đến đâu và nó tốn gì với một thẻ flash nằm trong [Trạng thái bền vững, đã đo](/vi/flow/durable-state/).
+Ngữ cảnh (luồng, toàn cục và nút) được giữ trong một tệp SQLite, `state.db`, trên cùng ổ đó. Nó sống sót sau khi khởi động lại dù bạn triển khai theo cách nào. Các hàng đợi phía sau dây bền vững cũng vậy. Một container không có ổ chỉ giữ ngữ cảnh cho đến khi container bị thay. Những gì được ghi, tần suất và chi phí với thẻ flash nằm trong [Trạng thái bền vững, đã đo](/vi/flow/durable-state/).
 
 ---
 
@@ -32,13 +32,13 @@ helm repo add hotloop-flow https://hotloop.io/hotloop-flow/
 helm install line3-flows hotloop-flow/hotloop-flow
 ```
 
-Đó là toàn bộ việc cài đặt, trên bất kỳ cluster nào. Chart tạo mật khẩu quản trị và bí mật thông tin xác thực ở lần cài đầu tiên và lưu cả hai trong một Secret đặt theo tên release. Đọc lại mật khẩu bằng:
+Đó là toàn bộ việc cài đặt, trên bất kỳ cụm nào. Chart tạo mật khẩu quản trị và khóa bí mật thông tin xác thực ở lần cài đặt đầu tiên. Nó lưu cả hai trong một Secret đặt theo tên bản phát hành. Đọc lại mật khẩu bằng:
 
 ```bash
 kubectl get secret line3-flows-auth -o jsonpath='{.data.admin-password}' | base64 -d
 ```
 
-**Khi nâng cấp, nó đọc lại cả hai từ Secret đó thay vì tạo cái mới.** Đó là ranh giới giữa nâng cấp và mất mọi thông tin xác thực trên PVC. (Mật khẩu được tạo hoàn toàn không dùng được trước 2.0.2: băm mà ứng dụng kiểm tra được tạo từ một mật khẩu ngẫu nhiên khác với mật khẩu chart lưu. Đã sửa, và một release cài với lỗi này được sửa tại chỗ khi nâng cấp, mà không đổi mật khẩu hay bí mật thông tin xác thực.)
+**Khi nâng cấp, nó đọc lại cả hai từ Secret đó thay vì tạo mới.** Nhờ vậy mọi thông tin xác thực trên PVC vẫn đọc được sau khi nâng cấp.
 
 Để chọn của riêng bạn:
 
@@ -52,7 +52,7 @@ helm install line3-flows hotloop-flow/hotloop-flow \
 
 ### Một instance, một pod
 
-Nhiều instance nghĩa là nhiều **release**, không phải nhiều replica, và chart cố định `replicaCount: 1`, giúp giữ một nguồn sự thật duy nhất cho phiên bản. Flow giữ trạng thái luồng và các kết nối mở tới broker và PLC, nên hai pod sau một Service sẽ cùng đăng ký và cùng ghi, và historian của bạn sẽ lặng lẽ nhận mọi thứ hai lần. Cần nhiều hơn? Hãy cài release thứ hai với các luồng riêng.
+Nhiều phiên bản chạy nghĩa là nhiều **bản phát hành**, không phải nhiều bản sao, và chart cố định `replicaCount: 1`, giữ một nguồn sự thật duy nhất cho phiên bản đó. Flow giữ trạng thái luồng và các kết nối đang mở tới broker và PLC. Hai pod sau cùng một Service sẽ cùng đăng ký và cùng ghi, và historian của bạn sẽ nhận mọi thứ hai lần. Cần thêm? Hãy cài một bản phát hành thứ hai với các luồng riêng.
 
 ### Tài nguyên
 
@@ -64,9 +64,9 @@ Preset, không phải số thô. `resources.preset` là `small` (mặc định),
 | `medium` | 50m CPU, 128Mi | 1 CPU, 512Mi |
 | `large` | 200m CPU, 512Mi | 2 CPU, 2Gi |
 
-Khi nhàn rỗi, tiến trình giữ khoảng 16,6 MiB resident (phương pháp và lệnh trong [docs/bench/](/vi/flow/benchmarks/#bộ-nhớ)), nên `small` được lên lịch trên một nút biên còn dư 64Mi.
+Khi nghỉ, tiến trình chiếm khoảng 16.6 MiB thường trú (phương pháp và lệnh trong [docs/bench/](/vi/flow/benchmarks/#bộ-nhớ)). Vì vậy `small` lập lịch được trên nút edge còn dư 64Mi.
 
-Flow đọc giới hạn bộ nhớ của container khi khởi động và yêu cầu runtime Go giữ heap của nó dưới 85% giới hạn đó, nhờ vậy bộ thu gom làm việc chăm hơn khi heap gần chạm giới hạn thay vì để nó tăng gấp đôi rồi bị giết. Nhật ký nói điều đó khi khởi động (`memory limit for the collector`). Tự đặt `GOMEMLIMIT` thì giá trị đó thắng. Giới hạn phải chừa chỗ cho những gì đang sống: một tệp luồng khoảng 13.000 nút giữ chừng 800 MiB, nên hãy định cỡ một nhà máy lớn như vậy ở 3Gi trở lên với `custom`.
+Flow đọc giới hạn bộ nhớ của container khi khởi động và yêu cầu runtime Go giữ heap dưới 85% giới hạn đó. Bộ thu gom sẽ làm việc nhiều hơn khi heap tiến gần giới hạn, thay vì để heap nhân đôi rồi bị giết. Nhật ký báo điều này lúc khởi động (`memory limit for the collector`). Nếu bạn tự đặt `GOMEMLIMIT` thì giá trị đó thắng. Giới hạn phải chừa chỗ cho những gì đang sống. Một tệp luồng khoảng 13,000 nút chiếm gần 800 MiB, nên hãy định cỡ một nhà máy lớn như vậy ở 3Gi trở lên với `custom`.
 
 ### Chế độ mạng
 
@@ -78,27 +78,27 @@ Flow đọc giới hạn bộ nhớ của container khi khởi động và yêu 
 | `host` | Các giao diện, bảng ARP và miền quảng bá của nút. | một, cổng là của nút |
 | `macvlan` | **MAC và IP riêng** của nó trên VLAN đích, ngay trên phân đoạn có các PLC. Cần Multus. | không giới hạn |
 
-`macvlan` là cái thú vị: chạy nhiều cái trên một nút **và** trên phân đoạn OT đều an toàn, không xung đột cổng vì mỗi instance có địa chỉ riêng. Đặt `network.macvlan.master` là giao diện của nút trên VLAN đó và điền `network.macvlan.ipam`.
+`macvlan` là lựa chọn cho nhiều phiên bản trên một nút **và** trên phân đoạn OT. Không có xung đột cổng, vì mỗi phiên bản có địa chỉ riêng. Đặt `network.macvlan.master` là giao diện của nút trên VLAN đó và điền `network.macvlan.ipam`.
 
 ### Pod được phép làm gì
 
-Distroless nonroot với uid 65532, hệ thống tệp gốc chỉ đọc, không leo thang đặc quyền, seccomp `RuntimeDefault`, mọi capability bị bỏ. Kể cả khám phá: `scan` chỉ tạo kết nối TCP, không cần capability nào, và hoàn tất bắt tay thay vì để lại các kết nối nửa mở trên một PLC.
+Distroless không phải root với uid 65532, hệ thống tệp gốc chỉ đọc, không leo thang đặc quyền, seccomp `RuntimeDefault`, mọi capability đều bị loại bỏ. Discovery được bao gồm. `scan` chỉ tạo kết nối TCP, vốn không cần capability, và hoàn tất bắt tay thay vì để lại các kết nối nửa mở trên PLC.
 
-Một giá trị thêm một capability, và chỉ khi bạn đặt nó: `bindToInterface.netRaw`. Một nút có thể gắn các kết nối của nó vào một giao diện mạng (`SO_BINDTODEVICE`), cho một máy mà cổng của nó mang một VLAN cho mỗi thiết bị với cùng một mạng con trên tất cả. Trên Linux 5.7 trở lên việc đó không cần capability nào và giá trị giữ là `false`. Trên kernel cũ hơn nó cần `CAP_NET_RAW`: đặt thành `true` và pod thêm đúng capability đó, mọi capability khác vẫn bị bỏ. Pod cũng phải thấy các giao diện của máy chủ, tức `network.mode: host`. Cách một tab chọn giao diện của nó nằm trong node-red-types.md.
+Một giá trị thêm capability, và chỉ khi bạn đặt nó: `bindToInterface.netRaw`. Một nút có thể gắn các kết nối của nó vào một giao diện mạng (`SO_BINDTODEVICE`), cho thiết bị có cổng mang một VLAN cho mỗi máy, với cùng một mạng con trên tất cả. Trên Linux 5.7 trở lên điều đó không cần capability và giá trị giữ `false`. Trên kernel cũ hơn nó cần `CAP_NET_RAW`. Đặt thành `true` và pod chỉ thêm đúng capability đó, mọi capability khác vẫn bị loại bỏ. Pod cũng phải thấy các giao diện của máy chủ, tức là `network.mode: host`. Cách một tab chọn giao diện có trong node-red-types.md.
 
 ### Nhà máy có một VLAN cho mỗi máy
 
-Một máy, một cổng, một VLAN cho mỗi máy sấy, mọi VLAN cùng `192.168.1.0/24` với cùng địa chỉ thiết bị. Chạy một Flow với `network.mode: host`, cho tab của mỗi máy sấy biến môi trường `FLOW_NETWORK_INTERFACE` (`enp2s0.14`, `enp2s0.15` và v.v.), và mọi máy khách trên tab đó chỉ tới được VLAN của riêng nó. Với Podman và Quadlet, `Network=host`, và `AddCapability=NET_RAW` chỉ trên kernel cũ hơn 5.7. Chi tiết, thứ tự một nút chọn giao diện và những gì đã được chứng minh nằm trong node-red-types.md.
+Một thiết bị, một cổng, một VLAN cho mỗi máy sấy, mọi VLAN cùng `192.168.1.0/24` với cùng địa chỉ thiết bị. Chạy một Flow với `network.mode: host` và gán cho tab của mỗi máy sấy biến môi trường `FLOW_NETWORK_INTERFACE` (`enp2s0.14`, `enp2s0.15` và các biến còn lại). Mọi client trên tab đó khi ấy chỉ tới được VLAN của riêng nó. Với Podman và Quadlet, dùng `Network=host`, và `AddCapability=NET_RAW` chỉ trên kernel cũ hơn 5.7. Chi tiết, thứ tự một nút chọn giao diện và những gì đã được chứng minh có trong node-red-types.md.
 
 ### Đăng nhập từ bảng điều khiển EmberCORE
 
-Khi bảng điều khiển triển khai Flow từ App Store, nó đưa cho chart khóa công khai của mình (`embernetSignin.publicKey`), và từ đó bảng điều khiển là lối vào. Nó đặt một token do nó ký vào `X-Embernet-Assertion` trên mọi yêu cầu nó chuyển tiếp, kể cả websocket của trình soạn thảo, và Flow kiểm tra nó bằng khóa đó: chữ ký (ES256), bên phát hành (`embernet-dashboard`), rằng nó được tạo cho ứng dụng này trong tenant này (audience là `<tenant>/<release>`, nên token cho ứng dụng khác không mở được gì ở đây) và hạn dùng của nó (khoảng một phút, nên không có gì để thu hồi và một vai trò đổi trong bảng điều khiển có hiệu lực ở yêu cầu kế tiếp).
+Khi bảng điều khiển triển khai Flow từ App Store, nó đưa cho chart khóa công khai của mình (`embernetSignin.publicKey`). Từ đó bảng điều khiển là cửa vào. Nó đặt một token do chính nó ký vào `X-Embernet-Assertion` trên mọi yêu cầu nó chuyển tiếp, kể cả websocket của trình chỉnh sửa. Flow kiểm tra bốn thứ bằng khóa đó: chữ ký (ES256), bên phát hành (`embernet-dashboard`), rằng token được tạo cho ứng dụng này trong tenant này, và thời hạn. Audience là `<tenant>/<release>`, nên token của ứng dụng khác không mở được gì ở đây. Thời hạn khoảng một phút, nên không có gì phải thu hồi và vai trò đổi trong bảng điều khiển có hiệu lực ở yêu cầu kế tiếp.
 
-Quyền đến từ bản đồ vai trò của tenant trong bảng điều khiển: `*` là toàn quyền, `read` là chỉ đọc (các luồng, bảng nút, cài đặt và trạng thái, và không có gì thay đổi chúng, không có nhật ký triển khai và không có inject). Một vai trò không phải hai loại đó, hoặc không có, thì không có quyền truy cập. Người đăng nhập theo cách này hiện trong nhật ký triển khai và dấu vết kiểm toán là `dashboard:<email>`.
+Quyền đến từ bản đồ vai trò của tenant trong bảng điều khiển. `*` là toàn quyền. `read` là chỉ đọc: bao gồm các luồng, bảng công cụ, cài đặt và trạng thái, không thay đổi được thứ nào, không có nhật ký triển khai và không có inject. Một vai trò không phải hai loại trên, hoặc không có vai trò, thì không có quyền. Người đăng nhập theo cách này xuất hiện trong nhật ký triển khai và dấu vết kiểm toán là `dashboard:<email>`.
 
-Tắt trừ khi khóa được đặt. Không có khóa, Flow bỏ qua tiêu đề và cư xử như mọi khi. Có khóa, một token xấu bị từ chối thẳng và không gì khác trong yêu cầu cứu được nó. Đăng nhập quản trị và bearer token vẫn hoạt động bên cạnh, đó là lối thoát khẩn cấp cho nhân viên và tự động hóa, và trình soạn thảo hiện "Open this from the EmberCORE dashboard" thay cho biểu mẫu đăng nhập của riêng nó (`embernetSignin.hideLoginForm`).
+Tắt trừ khi khóa được đặt. Không có khóa, Flow bỏ qua tiêu đề và hoạt động như mọi khi. Có khóa, token sai bị từ chối thẳng và không gì khác trong yêu cầu cứu được nó. Đăng nhập quản trị và bearer token vẫn hoạt động song song, làm lối thoát khẩn cấp cho nhân viên và tự động hóa. Trình chỉnh sửa hiển thị "Hãy mở mục này từ bảng điều khiển EmberCORE" thay cho biểu mẫu đăng nhập của nó (`embernetSignin.hideLoginForm`).
 
-Trên một pod bạn tự chạy, gắn PEM và đặt `HOTLOOP_FLOW_ASSERTION_PUBLIC_KEY_FILE` và `HOTLOOP_FLOW_ASSERTION_AUDIENCE`; Flow từ chối khởi động với khóa nó không đọc được hoặc không có audience.
+Trên pod bạn tự chạy, hãy gắn PEM và đặt `HOTLOOP_FLOW_ASSERTION_PUBLIC_KEY_FILE` và `HOTLOOP_FLOW_ASSERTION_AUDIENCE`. Flow từ chối khởi động với khóa không đọc được hoặc khi thiếu audience.
 
 ### Những giá trị bạn sẽ thật sự chạm tới
 
@@ -131,7 +131,7 @@ Trên một pod bạn tự chạy, gắn PEM và đặt `HOTLOOP_FLOW_ASSERTION_
 | `metrics.serviceMonitor.enabled` | tắt | Thu thập bằng Prometheus Operator. |
 | `ingress.enabled` | tắt | Nếu bạn muốn truy cập được từ ngoài cluster. |
 
-Một lần render mặc định cũng phải bằng các mặc định của chính tệp nhị phân, để một cài đặt trong `values.yaml` luôn làm đúng điều nó nói trong tiến trình.
+Mọi giá trị `trace.*`, `store.*`, `history.*`, `audit.*` và `tests.*` phải đến đúng trường cùng tên trong `config.yaml`. Một lần render mặc định cũng phải bằng giá trị mặc định của chính tệp nhị phân, nên một thiết lập trong `values.yaml` luôn làm đúng điều nó nói trong tiến trình.
 
 Service lắng nghe trên 8080 và chuyển tiếp tới 1880 của tệp nhị phân. Mọi thứ còn lại được ghi tài liệu cạnh giá trị trong `charts/hotloop-flow/values.yaml`.
 
@@ -139,9 +139,9 @@ Service lắng nghe trên 8080 và chuyển tiếp tới 1880 của tệp nhị 
 
 ## Podman với Quadlet
 
-Cho một máy đơn lẻ không chạy Kubernetes: một PC công nghiệp, một gateway, một VM cạnh historian. Quadlet biến một tệp unit ngắn thành dịch vụ systemd chạy container, nên Flow khởi động lúc boot, khởi động lại khi chết và ghi vào journal như mọi thứ khác trên máy.
+Dành cho một thiết bị đơn lẻ không chạy Kubernetes: một PC công nghiệp, một cổng kết nối, một VM cạnh historian. Quadlet biến một tệp unit ngắn thành dịch vụ systemd chạy container. Khi đó Flow khởi động cùng hệ thống, khởi động lại khi chết và ghi nhật ký vào journal như mọi thứ khác trên thiết bị.
 
-Bạn cần một Podman có kèm Quadlet (`/usr/libexec/podman/quadlet` tồn tại). Các bước dưới đây đã được chạy đúng như viết, bằng root, trên Podman 4.9.3 với image 2.0.5: nó khởi động, nhận một đăng nhập, nhận một lần triển khai và quay lại sau `systemctl restart` với các luồng và thông tin xác thực đã mã hóa còn nguyên.
+Bạn cần một Podman có Quadlet (`/usr/libexec/podman/quadlet` tồn tại). Các bước bên dưới đã được chạy đúng như viết, bằng root, trên Podman 4.9.3 với ảnh 2.0.5. Flow khởi động, nhận một lần đăng nhập, nhận một lần triển khai và trở lại sau `systemctl restart` với các luồng và thông tin xác thực đã mã hóa còn nguyên.
 
 **1. Giữ hai bí mật ngoài tệp unit.** Bí mật Podman nằm bên ngoài nó, nên unit có thể được sao chép, commit và xem xét mà không mang theo thứ gì quan trọng.
 
@@ -151,7 +151,7 @@ printf '%s' "$(podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.23.2 \
 printf '%s' "$(openssl rand -hex 32)" | podman secret create hotloop-flow-credential-secret -
 ```
 
-`printf '%s' "$(...)"` bỏ ký tự xuống dòng ở cuối. Không có nó, ký tự xuống dòng trở thành một phần của bí mật, và một băm có ký tự xuống dòng ở cuối không khớp với gì cả.
+`printf '%s' "$(...)"` loại bỏ ký tự xuống dòng ở cuối. Thiếu nó, ký tự xuống dòng trở thành một phần của khóa bí mật, và mã băm có ký tự xuống dòng ở cuối không khớp với thứ gì.
 
 **2. Unit.** `/etc/containers/systemd/hotloop-flow.container`:
 
@@ -190,11 +190,11 @@ systemctl start hotloop-flow.service
 journalctl -u hotloop-flow -f
 ```
 
-Quadlet tạo dịch vụ khi `daemon-reload`, và phần `[Install]` là thứ khởi động nó lúc boot. Không có bước `systemctl enable`: tài liệu của chính Podman nói một unit được tạo không thể enable, và bộ tạo tự áp dụng `[Install]`.
+Quadlet tạo dịch vụ khi `daemon-reload`, và phần `[Install]` là thứ khởi động nó lúc bật máy. Không cần bước `systemctl enable`. Tài liệu của Podman nói một unit được tạo ra không thể enable, và trình tạo tự áp dụng `[Install]`.
 
 Rootless hoạt động theo cùng cách với tệp trong `~/.config/containers/systemd/`, `systemctl --user` thay cho `systemctl` và `WantedBy=default.target`. Hãy chạy thêm `loginctl enable-linger <user>`, nếu không systemd dừng các dịch vụ của người dùng đó khi họ đăng xuất, và Flow dừng theo. Đó là hành vi được ghi tài liệu của [Podman](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html) và systemd. Unit rootful ở trên là cái chúng tôi đã chạy.
 
-**Đẩy tới các trạm khác của tenant** từ unit này là bốn cài đặt và hai bí mật Podman được gắn như tệp (xem [Đẩy tới các trạm của một tenant](/vi/flow/stations/)). Tạo các bí mật bằng `podman secret create`, rồi thêm vào `[Container]`:
+**Đẩy tới các trạm khác của tenant** từ unit này cần bốn thiết lập và hai Podman secret được gắn dưới dạng tệp (xem [Đẩy tới các trạm của một tenant](/vi/flow/stations/)). Tạo các secret bằng `podman secret create`, rồi thêm vào `[Container]`:
 
 ```ini
 Environment=HOTLOOP_FLOW_STATIONS_DASHBOARD_URL=https://dashboard.example
@@ -205,9 +205,9 @@ Secret=hotloop-flow-dashboard-token,type=mount,target=stations-dashboard-token
 Secret=hotloop-flow-station-token,type=mount,target=stations-deploy-token
 ```
 
-Cả bốn cài đặt hoặc không cái nào: Flow từ chối khởi động với một số trong đó. Token triển khai được tạo bằng `hotloop-flow token` và đưa cho mỗi trạm dưới dạng token API với `flows.read`, `flows.write` và `status.read`.
+Cả bốn thiết lập hoặc không có cái nào: Flow từ chối khởi động nếu chỉ có một số. Tạo token triển khai bằng `hotloop-flow token` và đưa cho mỗi trạm như một API token có `flows.read`, `flows.write` và `status.read`.
 
-**Một cặp failover** là hai unit như thế này, mỗi cái có volume riêng, và cùng ba dòng trong mỗi phần `[Container]` (xem [Dự phòng nóng với lease](/vi/flow/failover/)); tên máy chủ của unit thứ hai là của riêng nó, nên hai bên không bao giờ dùng chung tên bên giữ:
+**Một cặp chuyển đổi dự phòng** là hai unit như thế này, mỗi unit có ổ riêng và cùng ba dòng trong mỗi phần `[Container]` (xem [Dự phòng nóng có cơ chế thuê](/vi/flow/failover/)). Tên máy chủ của unit thứ hai là của riêng nó, nên hai unit không bao giờ dùng chung tên người giữ:
 
 ```ini
 Environment=HOTLOOP_FLOW_FAILOVER_URL_FILE=/run/secrets/flow-lease-url
@@ -217,7 +217,7 @@ Secret=hotloop-flow-lease-url,type=mount,target=flow-lease-url
 
 **Nâng cấp** là đổi tag trong `Image=`, rồi `daemon-reload` và `restart`. Các luồng, thông tin xác thực và bí mật ở nguyên chỗ cũ. Hãy cố định tag. `:latest` trong nhà máy nghĩa là bạn biết cái gì đã đổi khi nó hỏng.
 
-**Bật các thứ** là thêm các dòng `Environment=`: `HOTLOOP_FLOW_EXEC_ENABLED` và `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS`, `HOTLOOP_FLOW_DISCOVERY_ENABLED` và `HOTLOOP_FLOW_DISCOVERY_CIDRS`, và phần còn lại của bảng trong [README](/vi/flow/configuration/#biến-môi-trường-ghi-đè). Với các cài đặt chỉ có trong tệp (TTL phiên, số thế hệ sao lưu, thời gian chờ), gắn một tệp YAML và trỏ `HOTLOOP_FLOW_CONFIG` tới nó.
+**Bật các tính năng** cần thêm các dòng `Environment=`. Đó là `HOTLOOP_FLOW_EXEC_ENABLED` và `HOTLOOP_FLOW_EXEC_ALLOWED_COMMANDS`, `HOTLOOP_FLOW_DISCOVERY_ENABLED` và `HOTLOOP_FLOW_DISCOVERY_CIDRS`, cùng phần còn lại của bảng trong [README](/vi/flow/configuration/#biến-môi-trường-ghi-đè). Với các thiết lập chỉ nằm trong tệp (TTL phiên, số thế hệ bản sao lưu, thời gian chờ), hãy gắn một tệp YAML và trỏ `HOTLOOP_FLOW_CONFIG` tới nó.
 
 Để khám phá trên một phân đoạn OT, `Network=host` đưa cho container các giao diện của chính máy. Cùng sự đánh đổi như chế độ `host` trên Kubernetes: một instance mỗi cổng.
 
@@ -235,12 +235,12 @@ podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   ghcr.io/hotloop-io/hotloop-flow:2.23.2
 ```
 
-Rồi mở <http://localhost:1880>. Bí mật thông tin xác thực đó mới mỗi lần bạn chạy lệnh, nên thông tin xác thực lưu trong một lần chạy không đọc được trong lần sau. Ổn để xem qua. Đó chính là lý do bản cài Quadlet giữ nó trong một bí mật Podman.
+Sau đó mở <http://localhost:1880>. Khóa bí mật thông tin xác thực đó mới mỗi lần bạn chạy lệnh, nên thông tin xác thực lưu ở lần chạy này không đọc được ở lần sau. Đủ để xem qua. Đó chính là lý do bản cài đặt Quadlet giữ nó trong một Podman secret.
 
-Image là distroless nonroot không có shell, nên không có gì để `exec` vào, và không có gì cho ai có được quyền thực thi mã dùng để di chuyển tiếp.
+Ảnh là distroless không phải root và không có shell, nên không có gì để `exec` vào và không có gì để từ đó đi tiếp.
 
 ---
 
 ## Sao lưu
 
-Mọi thứ đáng giữ đều nằm trong `/data`: `flows.json`, `credentials.json`, `flows.json.bak.1` đến `.bak.3`, nhật ký triển khai trong `deployments/` (một tệp cho mỗi lần triển khai), dấu vết kiểm toán trong `audit.log`, các đăng ký hai yếu tố trong `mfa.json` và các phiên đăng nhập trong `sessions.json`. Các bản ghi của nhật ký và các đăng ký được mã hóa dưới cùng bí mật với thông tin xác thực, còn các phiên là băm. `git-mirror/` chỉ là một bản sao, được xây lại từ kho nếu bị mất. Hãy sao lưu thư mục và bí mật thông tin xác thực **riêng biệt**. Tệp thông tin xác thực vô dụng nếu thiếu bí mật, đó chính là mục đích, và một bản sao lưu giữ cả hai ở một nơi là bản sao lưu trao cả hai cho kẻ đánh cắp nó.
+Mọi thứ đáng giữ đều nằm trong `/data`. Đó là `flows.json`, `credentials.json`, `flows.json.bak.1` đến `.bak.3`, nhật ký triển khai trong `deployments/` (mỗi lần triển khai một tệp), dấu vết kiểm toán trong `audit.log`, các đăng ký xác thực hai yếu tố trong `mfa.json` và các phiên đăng nhập trong `sessions.json`. Các bản ghi nhật ký và các đăng ký được mã hóa bằng cùng khóa bí mật với thông tin xác thực, còn các phiên là mã băm. `git-mirror/` chỉ là một bản sao, được dựng lại từ kho nếu mất. Hãy sao lưu thư mục và khóa bí mật thông tin xác thực, **riêng biệt**. Tệp thông tin xác thực vô dụng nếu thiếu khóa bí mật, và đó là chủ ý. Một bản sao lưu giữ cả hai ở một chỗ sẽ trao cả hai cho kẻ đánh cắp nó.
