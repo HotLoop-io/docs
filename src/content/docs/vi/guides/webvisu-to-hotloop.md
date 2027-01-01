@@ -5,36 +5,36 @@ sidebar:
   label: "WebVisu sang HotLoop"
 ---
 
-Người vận hành của bạn đã có một màn hình CODESYS. Đây là cách chuyển CODESYS WebVisu sang HTML5: chạy màn hình đó trong HotLoop, trên bất kỳ trình duyệt nào và ngoài runtime, trên cùng các biến của PLC.
+Người vận hành của bạn đã có sẵn một màn hình CODESYS. Hãy chuyển CODESYS WebVisu sang HTML5 và chạy màn hình đó trong HotLoop, bên ngoài runtime, trên chính các biến PLC cũ. Nó mở được trên mọi trình duyệt.
 
-## Trước khi bắt đầu
+## Trước khi bắt đầu: để HotLoop đọc PLC
 
-HotLoop phải đọc được PLC. [HotLoop for CODESYS](/vi/codesys/overview/) làm việc đó qua chính máy chủ OPC UA của runtime, không cài gì vào CODESYS. PLC công bố các biến bằng Symbol Configuration trong IDE, và màn hình đọc chúng theo tên lập trình viên đã đặt.
+[HotLoop for CODESYS](/vi/codesys/overview/) đọc PLC qua chính máy chủ OPC UA của runtime, không cài gì vào CODESYS. PLC công bố các biến bằng Symbol Configuration trong IDE. Màn hình đọc chúng theo đúng tên lập trình viên đã đặt.
 
 ## 1. Xuất từ IDE
 
-Chọn trực quan hóa trong cây dự án và dùng **Project, Export**, lệnh này ghi ra một tệp `.export`. Đừng dùng **Export PLCopenXML**, vì không có trực quan hóa nào trong đó, và HotLoop sẽ báo như vậy nếu bạn chọn nó. Tệp `.TcVIS` của TwinCAT đi qua cùng bộ chuyển đổi.
+Chọn visualization trong cây dự án và dùng **Project, Export**, lệnh này ghi ra một tệp `.export`. **Export PLCopenXML** không chứa visualization nào, và HotLoop sẽ báo cho bạn nếu bạn chọn mục đó. Tệp `.TcVIS` của TwinCAT đi qua cùng bộ chuyển đổi.
 
-## 2. Đọc tệp
+## 2. Đọc tệp và xem những gì sẽ vào trước khi lưu bất cứ thứ gì
 
 Trên màn hình Glass, chọn **Nhập**, chọn tệp `.export` rồi bấm **Đọc tệp**. Trước khi lưu bất cứ thứ gì, nó cho bạn biết:
 
 - trực quan hóa nó tìm thấy, và hỏi chọn cái nào nếu tệp có nhiều cái,
-- mọi tag mà màn hình đọc mà bản cài đặt này chưa có,
-- **đáng xem lại**: mọi phần tử nó không đặt được lên màn hình, kèm lý do.
+- mọi tag mà màn hình đọc và bản cài đặt này vẫn còn cần,
+- **Nên xem qua**: mọi phần tử nó để ngoài màn hình, kèm lý do.
 
-## 3. Ánh xạ các biến
+## 3. Ánh xạ các biến PLC sang tag của bạn chỉ trong một bước
 
-Các biến đến dưới dạng `plc/<GVL>.<variable>`. Ánh xạ thiết bị `plc` tới thiết bị HotLoop mà PLC đang nối vào và mọi tag chuyển cùng lúc, hoặc ánh xạ từng tag một.
+Ánh xạ thiết bị `plc` sang thiết bị HotLoop mà PLC của bạn đang kết nối, và mọi tag sẽ chuyển theo. Bạn cũng có thể ánh xạ từng cái một. Các biến đến dưới dạng `plc/<GVL>.<variable>`.
 
-## 4. Nhập
+## 4. Nhập khi không còn gì cản trở
 
-Không có gì được lưu cho đến khi không còn gì cản đường. Một nút hoặc một giá trị đặt trên tag chưa được đánh dấu là ghi được sẽ bị từ chối, giống như khi dựng, nên màn hình không bao giờ có điều khiển mà cổng ghi sẽ từ chối.
+Không có gì được lưu khi còn vướng mắc. Nút bấm hay giá trị đặt trên một tag chưa đánh dấu ghi được sẽ bị từ chối, giống như khi biên dịch. Màn hình không bao giờ có điều khiển nào mà cổng ghi sẽ từ chối.
 
-## Bạn nhận được gì
+## Bạn nhận được gì: toàn bộ màn hình, đúng vị trí từng pixel
 
-Các ô hiển thị, nhãn, đèn, công tắc, nút, đồng hồ đo, cùng đường ống và bình chứa phía sau đều được chuyển sang, mỗi phần tử đúng vị trí theo pixel và màn hình được vẽ thành một bức tranh co giãn, nên giữ nguyên hình dạng trên bảng treo tường lẫn trên điện thoại. Các biến Invisible và Toggle color trở thành quy tắc trên ký hiệu. [Nhập màn hình CODESYS](/vi/iot/codesys-screen-import/) có bảng đầy đủ và danh sách những gì không chuyển sang, mỗi mục nói trong một dòng lúc nhập và không bao giờ bị bỏ lặng lẽ.
+Các chỉ số, nhãn, đèn báo, công tắc, nút bấm, đồng hồ, cùng đường ống và bể chứa phía sau đều được chuyển sang. Mỗi phần tử nằm đúng vị trí từng pixel, và màn hình được vẽ thành một hình duy nhất có thể co giãn. Nó giữ nguyên hình dạng trên bảng treo tường lẫn trên điện thoại. Các biến ẩn hiện và đổi màu chuyển thành quy tắc trên các biểu tượng. [Nhập màn hình CODESYS](/vi/iot/codesys-screen-import/) có bảng đầy đủ và danh sách những gì không chuyển sang. Phần nhập báo từng mục bằng một dòng và không bao giờ lặng lẽ bỏ sót mục nào.
 
-## Sau đó
+## Rồi mở màn hình và biến nó thành của bạn
 
-Mở màn hình, đối chiếu các ô hiển thị với nhà máy, và đặt thẻ giá trị đặt và thẻ nút ở nơi người vận hành mong đợi. Từ đây, một màn hình đã nhập và một màn hình dựng tay là như nhau: nó xuất thành [tệp màn hình](/vi/iot/screen-file/), lưu phiên bản mỗi lần lưu và sang bản cài đặt khác theo cùng cách.
+Mở màn hình. Đối chiếu các chỉ số với nhà máy, rồi đặt thẻ giá trị đặt và thẻ nút bấm đúng chỗ người vận hành mong đợi. Từ đây, một màn hình nhập vào và một màn hình tự dựng là như nhau. Mỗi màn hình xuất ra được thành [tệp màn hình](/vi/iot/screen-file/) và có thêm một phiên bản sau mỗi lần lưu. Mỗi màn hình chuyển sang một bản cài đặt khác theo cách giống nhau.

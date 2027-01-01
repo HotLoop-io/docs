@@ -5,36 +5,36 @@ sidebar:
   label: "WebVisu a HotLoop"
 ---
 
-Sus operadores ya tienen una pantalla de CODESYS. Así se convierte CODESYS WebVisu a HTML5: la pantalla se ejecuta en HotLoop, en cualquier navegador y fuera del runtime, sobre las mismas variables del PLC.
+Sus operarios ya tienen una pantalla CODESYS. Convierta CODESYS WebVisu a HTML5 y ejecute esa pantalla en HotLoop, fuera del runtime, sobre las mismas variables del PLC. Se abre en cualquier navegador.
 
-## Antes de empezar
+## Antes de empezar: deje que HotLoop lea el PLC
 
-HotLoop tiene que leer el PLC. [HotLoop for CODESYS](/es/codesys/overview/) lo hace a través del propio servidor OPC UA del runtime, sin instalar nada en CODESYS. El PLC publica las variables con una Symbol Configuration en el IDE, y la pantalla las lee por los nombres que les dio el programador.
+[HotLoop for CODESYS](/es/codesys/overview/) lee el PLC a través del propio servidor OPC UA del runtime, sin instalar nada en CODESYS. El PLC publica las variables con una Symbol Configuration en el IDE. La pantalla las lee por los nombres que les puso el programador.
 
 ## 1. Exportar desde el IDE
 
-Seleccione la visualización en el árbol del proyecto y use **Proyecto, Exportar**, que escribe un archivo `.export`. No use **Exportar PLCopenXML**, que no lleva ninguna visualización, y HotLoop lo dice si lo elige. Un archivo `.TcVIS` de TwinCAT pasa por el mismo conversor.
+Seleccione la visualización en el árbol del proyecto y use **Project, Export**, que escribe un archivo `.export`. **Export PLCopenXML** no contiene ninguna visualización, y HotLoop se lo dice si elige ese. Un archivo `.TcVIS` de TwinCAT pasa por el mismo conversor.
 
-## 2. Leer el archivo
+## 2. Lea el archivo y vea lo que llega antes de guardar nada
 
 En la pantalla Glass elija **Importar**, seleccione el archivo `.export` y pulse **Leer el archivo**. Antes de guardar nada, le dice:
 
 - la visualización que encontró, y le pregunta cuál si el archivo contiene varias,
-- cada tag que la pantalla lee y que esta instalación no tiene,
-- **conviene revisar**: cada elemento que no pudo poner en la pantalla, con el motivo.
+- cada tag que la pantalla lee y que esta instalación todavía necesita,
+- **Vale la pena revisar**: cada elemento que dejó fuera de la pantalla, con el motivo.
 
-## 3. Asignar las variables
+## 3. Asigne las variables del PLC a sus tags de una sola vez
 
-Las variables llegan como `plc/<GVL>.<variable>`. Asigne el dispositivo `plc` al dispositivo de HotLoop en el que está el PLC y todos los tags se mueven a la vez, o asígnelos uno por uno.
+Asigne el dispositivo `plc` al dispositivo HotLoop donde está su PLC y todos los tags se mueven con él. También puede asignarlos uno por uno. Las variables llegan como `plc/<GVL>.<variable>`.
 
-## 4. Importar
+## 4. Importe cuando nada estorbe
 
-No se guarda nada hasta que no haya nada en el camino. Un botón o una consigna sobre un tag que no está marcado como escribible se rechaza, igual que en una construcción, así que la pantalla nunca tiene un control que la puerta de escritura rechazaría.
+No se guarda nada mientras algo esté en el camino. Un botón o una consigna sobre un tag no marcado como escribible se rechaza, igual que en una compilación. La pantalla nunca tiene un control que la puerta de escritura rechazaría.
 
-## Lo que obtiene
+## Qué obtiene: la pantalla completa, en su posición exacta en píxeles
 
-Pasan indicadores, etiquetas, lámparas, interruptores, botones, medidores y las tuberías y recipientes que hay detrás, cada elemento en su lugar en píxeles y la pantalla dibujada como una sola imagen escalada, así que conserva su forma en un panel de pared y en un teléfono. Las variables Invisible y Toggle color se convierten en reglas sobre los símbolos. [Importación de pantallas CODESYS](/es/iot/codesys-screen-import/) trae la tabla completa y la lista de lo que no pasa, dicho en una línea cada uno en la importación y nunca descartado en silencio.
+Llegan los indicadores, etiquetas, lámparas, interruptores, botones, medidores, y las tuberías y depósitos que hay detrás. Cada elemento queda en su posición en píxeles, y la pantalla se dibuja como una sola imagen escalada. Mantiene su forma en un panel de pared y en un teléfono. Las variables de visibilidad y de cambio de color se convierten en reglas sobre los símbolos. [La importación de pantallas CODESYS](/es/iot/codesys-screen-import/) tiene la tabla completa y la lista de lo que no llega. La importación lo dice en una línea para cada caso y nunca descarta ninguno en silencio.
 
-## Después
+## Después abra la pantalla y hágala suya
 
-Abra la pantalla, compruebe los indicadores contra la planta y ponga las tarjetas de consigna y de botón donde sus operadores las esperan. A partir de aquí, una pantalla importada y una hecha a mano son iguales: se exporta como [archivo de pantalla](/es/iot/screen-file/), guarda versiones en cada guardado y llega a otra instalación de la misma manera.
+Abra la pantalla. Compare los indicadores con la planta y después coloque las tarjetas de consigna y de botón donde sus operarios las esperan. A partir de ahí, una pantalla importada y una hecha a mano son lo mismo. Cada una se exporta como [archivo de pantalla](/es/iot/screen-file/) y guarda una versión con cada guardado. Cada una pasa a otra instalación de la misma forma.
