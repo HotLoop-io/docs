@@ -26,7 +26,7 @@ editUrl: false
 | [HotLoop Gateway](/bg/gateway/overview/) | 4.33.1 | Да | Да | [Инсталиране на Gateway](/bg/gateway/install/) |
 | [HotLoop Relay](/bg/relay/overview/) | 4.33.1 | Да | Да | [Инсталиране на Relay](/bg/relay/install/) |
 | [HotLoop Flow](/bg/flow/overview/) | 2.23.2 | Да | Да | [Инсталиране на Flow](/bg/flow/install/) |
-| [HotLoop Cascade](/bg/cascade/overview/) | 1.9.5 | Да, без вход | Да, без вход, вижте [Cascade с Podman Quadlet](/bg/cascade/quadlet/) | [Пускане на Cascade](/bg/cascade/running/) |
+| [HotLoop Cascade](/bg/cascade/overview/) | 1.9.7 | Да, без вход | Да, без вход, вижте [Cascade с Podman Quadlet](/bg/cascade/quadlet/) | [Пускане на Cascade](/bg/cascade/running/) |
 | [HotLoop for CODESYS](/bg/codesys/overview/) | 0.3.15 | Да, или App Store на EmberCORE | Не | [Инсталиране на HotLoop for CODESYS](/bg/codesys/install/) |
 | [HotLoop Transmitter](/bg/transmitter/overview/) | 1.3.0 | Не, това е библиотека за CODESYS | Не, това е библиотека за CODESYS | [Инсталиране на Transmitter](/bg/transmitter/install/) |
 

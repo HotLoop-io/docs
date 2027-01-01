@@ -5,10 +5,6 @@ description: "Keep a project's workflows in a Git repository, name an instance d
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Cascade 1.9.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 A project's workflows can live in a Git repository. You build on a development instance and push, and a production instance pulls the same workflows. So every change to what runs on the line has an author, a message and a commit you can review. A production instance can be protected, and then its workflows change no
 other way.
 

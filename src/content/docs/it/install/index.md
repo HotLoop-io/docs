@@ -26,7 +26,7 @@ Vuoi che HotLoop legga le tue apparecchiature senza una lunga messa in opera, e 
 | [HotLoop Gateway](/it/gateway/overview/) | 4.33.1 | Sì | Sì | [Installa il Gateway](/it/gateway/install/) |
 | [HotLoop Relay](/it/relay/overview/) | 4.33.1 | Sì | Sì | [Installa il Relay](/it/relay/install/) |
 | [HotLoop Flow](/it/flow/overview/) | 2.23.2 | Sì | Sì | [Installa Flow](/it/flow/install/) |
-| [HotLoop Cascade](/it/cascade/overview/) | 1.9.5 | Sì, senza login | Sì, senza login, vedi [Cascade con Podman Quadlet](/it/cascade/quadlet/) | [Eseguire Cascade](/it/cascade/running/) |
+| [HotLoop Cascade](/it/cascade/overview/) | 1.9.7 | Sì, senza login | Sì, senza login, vedi [Cascade con Podman Quadlet](/it/cascade/quadlet/) | [Eseguire Cascade](/it/cascade/running/) |
 | [HotLoop for CODESYS](/it/codesys/overview/) | 0.3.15 | Sì, oppure l'App Store di EmberCORE | No | [Installa HotLoop for CODESYS](/it/codesys/install/) |
 | [HotLoop Transmitter](/it/transmitter/overview/) | 1.3.0 | No, è una libreria CODESYS | No, è una libreria CODESYS | [Installa Transmitter](/it/transmitter/install/) |
 

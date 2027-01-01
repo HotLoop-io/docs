@@ -5,10 +5,6 @@ description: "Ask a model you run or have a key for, or let an agent use your ot
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Cascade 1.9.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 Two steps ask a language model. **AI: ask a model** (`ai.chat`) gets one answer, while **AI: run an agent** (`ai.agent`) works toward a goal. An agent's tools are your other workflows and the tools of outside MCP servers.
 
 The model is yours. A credential of type **AI model** says where it runs and which one to use. Nothing in Cascade sends a prompt anywhere else. There is
