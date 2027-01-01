@@ -3,15 +3,19 @@ title: "Agenttilgang"
 description: "La en agent lese hele anlegget og bare røre det du har armert, gjennom skrive-porten, med oppgitt begrunnelse logget ved siden av hver skriving."
 ---
 
-Gatewayen snakker MCP i begge retninger: agenter kan lese og styre anlegget, og en automasjonsregel kan kalle et verktøy et annet sted.
+:::note[Dekker også det som kommer]
+Denne siden dekker også noen ting som er nyere enn HotLoop core 4.33.1, den nyeste utgivelsen. Deler av den er kanskje ikke med i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har flyttet seg.
+:::
 
-Designregelen er at **en agent er en kaller som alle andre**. Verktøyene leser gjennom den samme cachen som UI-et leser og skriver gjennom den samme porten som UI-et skriver gjennom. Det finnes ingen privilegert vei, ingen omgåelse og ingen egen policy. En skriving en operatør ville fått avvist, avvises; en skriving som lykkes havner i samme revisjonstabell med `mcp:` foran aktøren.
+Agentene dine kan lese og styre anlegget gjennom én revidert dør. Gatewayen snakker MCP i begge retninger, så en agent kaller HotLoop og en automatiseringsregel kaller et verktøy et annet sted.
+
+Designregelen er at **en agent er en kaller som alle andre**. Verktøyene leser gjennom den samme hurtigbufferen som grensesnittet leser, og skriver gjennom den samme porten som grensesnittet skriver gjennom. Det finnes ingen privilegert vei, ingen omgåelse og ingen egen policy. En agent nektes enhver skriving en operatør ville blitt nektet, og en skriving som går gjennom, havner i den samme revisjonstabellen med `mcp:` foran aktøren.
 
 ## Tilbud
 
 ### Over HTTP
 
-Slått på som standard på `/mcp` på appens port, beskyttet av et bearer-token som chartet genererer i releasens Secret.
+Den er på som standard på `/mcp` på appens port. Et bærertoken beskytter den, og charten genererer tokenet i releasens Secret.
 
 ```bash
 kubectl -n hotloop get secret <release> \
@@ -26,7 +30,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 Token-sjekken sitter foran håndtereren, så en uautentisert kaller kan ikke engang liste opp hva som finnes. Å la `mcp.token` stå tomt gjør at chartet genererer ett, standard-utrullingen er ikke ved et uhell den åpne. Kombiner det med NetworkPolicy; et token er en andre forsvarslinje, ikke den eneste.
 
-Endepunktet er aldri åpent. Kjør binærfilen uten `HOTLOOP_MCP_TOKEN` (en Quadlet-enhet, en bar `hotloop`) og den lager et token ved første oppstart og beholder det i databasen sin, slik at det samme kommer tilbake etter en omstart, på hver replika og etter en gjenoppretting. `hotloop mcp-token` skriver det ut (loggen sier at den lagde ett, og aldri hva det er). Sett `HOTLOOP_MCP_TOKEN` for å velge ditt eget; med `HOTLOOP_MCP_OIDC_*` satt tar endepunktet en pålogging og har ikke noe eget token. En klient som tidligere koblet til en bar binærfil uten noe får nå en `401` til den sender `Authorization: Bearer <that token>`.
+Endepunktet er aldri åpent. Kjør binærfilen uten `HOTLOOP_MCP_TOKEN` (en Quadlet-enhet, en bar `hotloop`), så lager den et token ved første oppstart. Den beholder tokenet i databasen sin, så det samme kommer tilbake etter en omstart, på hver replika og etter en gjenoppretting. `hotloop mcp-token` skriver det ut (loggen sier at den lagde ett, og aldri hva det er). Sett `HOTLOOP_MCP_TOKEN` for å velge ditt eget; med `HOTLOOP_MCP_OIDC_*` satt tar endepunktet imot en innlogging og har ikke noe eget token. En klient som før koblet til en bar binærfil uten noe, får nå `401` til den sender `Authorization: Bearer <that token>`.
 
 ### Med en Vord-pålogging eller en hub-assertion
 
@@ -131,7 +135,7 @@ Det går gjennom `entity.Services`, den samme kjøreren som `POST /api/services/
 
 ### Skript
 
-Et skript er en navngitt sekvens av trinn noen skrev én gang, CIP-syklusen eller linjespylingen, så en agent kjører anleggets egen prosedyre i stedet for å finne på en. Se [Skript](/nb/iot/scripts/). `list_scripts` sier hva hvert tar. `run_script` tar `scriptId`, `fields`, en **påkrevd** `reason` og to brytere:
+Et skript er en navngitt rekke trinn noen skrev én gang, som CIP-syklusen eller linjespylingen. En agent kjører da anleggets egen prosedyre i stedet for å finne på en (se [Skript](/nb/iot/scripts/)). `list_scripts` sier hva hvert av dem tar. `run_script` tar `scriptId`, `fields`, en **påkrevd** `reason` og to brytere:
 
 - `dryRun: true` går gjennom skriptet mot anlegget slik det er og sier, trinn for trinn, hva som ville blitt skrevet og det første porten ville avvist, med portens egne ord. Ingenting skrives eller revideres. Spør om dette først.
 - `wait: true` svarer når kjøringen er over, med utfall og spor. Uten den er svaret kjørings-id-en, og `list_scripts` eller `get_logbook` med `kinds: ["script"]` sier hvordan den endte.
@@ -152,7 +156,7 @@ Et blueprint er en regel skrevet én gang med typede tomrom: hvilken motor, hvor
 
 ## Endre konfigurasjon
 
-Alt en agent kan lese, kan den endre. Verktøyene over som leser anlegget, har motstykker som endrer det, sytti av dem, og ingen av dem er en andre implementasjon: hvert er én rute i REST-API-et, og et kall kjøres gjennom den rutens egen behandler. Valideringen, tillatelsessjekken, omlastingen av kjøretiden og revisjonslinjen er rutens, med agenten som aktør (`mcp:<client>`, eller `mcp:<email>` med en Vord-innlogging), så en enhet uten driver, en regel som ikke kompilerer, en blueprint-inndata utenfor området eller en tag den oppdagede enheten ikke er godkjent for, nektes med de ordene skjermen viser, og ingenting ble endret.
+Alt en agent kan lese, kan den endre. Verktøyene over som leser anlegget, har motstykker som endrer det, sytti av dem. Ingen er en andre implementasjon. Hvert er én rute i REST-API-et, og et kall går gjennom den rutens egen håndterer. Valideringen, tillatelsessjekken, omlastingen av kjøretiden og revisjonslinjen er rutens, med agenten som aktør (`mcp:<client>`, eller `mcp:<email>` med en Vord-innlogging). En enhet uten driver, en regel som ikke kompilerer, en blueprint-inngang utenfor rekkevidde eller en tag den oppdagede enheten ikke er akseptert for, blir derfor avvist med ordene skjermbildet viser, og ingenting ble endret.
 
 Hvert tar rutens stiverdier etter navn (`id`, `device`, `name`...), `body`, den samme JSON-en API-et tar ([HTTP-API-et](/nb/iot/api/) har hver body), og en **påkrevd** `reason`. Begrunnelsen registreres som en `config`-linje i systemloggen ved siden av rutens egen, mot tingen som ble endret.
 
@@ -305,7 +309,7 @@ Verktøyene finnes også i `--mcp-stdio`: prosessen bygger den samme API-servere
 
 ### Lesinger og prøvekjøringer
 
-En agent som kan endre et Glass-skjermbilde, en megler eller en node i utstyrstreet må kunne lese hva som er der først, så hvert objekt et verktøy ovenfor endrer har en lesing her, og redigerernes prøvekjøringer er også verktøy. Hver er en rute kjørt gjennom sin egen håndterer med lesetillatelsen den ruten ber om. En lesing svarer uten begrunnelse og uten skrivebryteren, og en kaller skriverollen utelater kan likevel gjøre dem, fordi de bærer en lesetillatelse og ingenting mer. De tre prøvekjøringene (`validate_automation`, `validate_script` og `browse_device`) endrer ingenting; de to som sjekker en body bærer skrivetillatelsen ruten ber om, så de blir bak skriverollen.
+En agent som kan endre et Glass-skjermbilde, en megler eller en node i utstyrstreet, må lese det som er der først. Derfor har hvert objekt som et verktøy over endrer, en lesing her, og editorenes tørrkjøringer er også verktøy. Hver er én rute kjørt gjennom sin egen håndterer med lesetillatelsen den ruten ber om. En lesing svarer uten begrunnelse og uten skrivebryteren, og en kaller skrivetilgangen utelater, kan likevel gjøre dem, fordi de bærer en lesetillatelse og ingenting mer. De tre tørrkjøringene (`validate_automation`, `validate_script` og `browse_device`) endrer ingenting; de to som sjekker en body, bærer skrivetillatelsen ruten ber om, så de blir stående bak skriverollen.
 
 | Verktøy | Rute | Tillatelse |
 |---|---|---|
@@ -511,7 +515,7 @@ Anlegg-skjermen kaller så `get_plant_status` på hver av dem parallelt og slår
 
 To oppførsler er bevisste og verdt å stole på:
 
-- Et anlegg som ikke svarer vises som **utilgjengelig, med grunnen**, og utelates fra sammenslåingen. Å telle et anlegg du ikke når som null alarmer er det verste en skjerm som denne kunne gjort.
+- Et anlegg som ikke svarer, vises som **utilgjengelig, med årsaken**, og utelates fra oppsummeringen. Å telle et anlegg du ikke når som null alarmer er den verste feilen et slikt skjermbilde kan gjøre.
 - Tallene et anlegg sist rapporterte vises aldri. De ser aktuelle ut og er det ikke.
 
 Hvert anlegg får sin egen korte frist, så ett anlegg på en død lenke ikke kan holde opp de som er oppe.

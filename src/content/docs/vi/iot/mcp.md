@@ -3,15 +3,19 @@ title: "Truy cập cho tác tử"
 description: "Cho phép một tác tử đọc toàn bộ nhà máy và chỉ chạm vào những gì bạn đã kích hoạt, qua cổng ghi, với lý do nêu rõ được ghi lại bên cạnh mỗi lần ghi."
 ---
 
-Gateway nói MCP theo cả hai chiều: tác tử có thể đọc và điều khiển nhà máy, và một quy tắc tự động hóa có thể gọi một công cụ ở nơi khác.
+:::note[Bao gồm cả phần sắp ra mắt]
+Trang này cũng bao gồm một vài điều mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
+:::
 
-Quy tắc thiết kế là **một tác tử là một bên gọi như mọi bên gọi khác**. Các công cụ đọc qua cùng bộ nhớ đệm mà giao diện đọc và ghi qua cùng cổng mà giao diện ghi. Không có đường đặc quyền, không có lối vòng, không có chính sách riêng. Một lần ghi mà người vận hành sẽ bị từ chối thì bị từ chối; một lần ghi thành công rơi vào cùng bảng kiểm toán với `mcp:` đứng trước tác nhân.
+Tác nhân của bạn có thể đọc và điều khiển nhà máy qua một cánh cửa duy nhất có kiểm toán. Gateway nói MCP theo cả hai chiều, nên một tác nhân gọi HotLoop và một quy tắc tự động hóa gọi một công cụ ở nơi khác.
+
+Quy tắc thiết kế là **tác nhân là một bên gọi như mọi bên gọi khác**. Các công cụ đọc qua cùng bộ nhớ đệm mà giao diện đọc và ghi qua cùng cổng mà giao diện ghi. Không có đường đặc quyền, không có đường vòng và không có chính sách riêng. Tác nhân bị từ chối mọi lần ghi mà người vận hành cũng bị từ chối, và một lần ghi thành công nằm trong cùng bảng kiểm toán với `mcp:` đứng trước tên tác nhân.
 
 ## Cung cấp
 
 ### Qua HTTP
 
-Bật theo mặc định tại `/mcp` trên cổng của ứng dụng, được bảo vệ bằng bearer token mà chart tạo ra trong Secret của release.
+Mặc định nó bật tại `/mcp` trên cổng của ứng dụng. Một token bearer bảo vệ nó, và chart tạo token đó trong Secret của bản phát hành.
 
 ```bash
 kubectl -n hotloop get secret <release> \
@@ -26,7 +30,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 Việc kiểm tra token nằm trước bộ xử lý, nên một bên gọi chưa xác thực thậm chí không thể liệt kê những gì tồn tại. Để trống `mcp.token` thì chart tạo một cái, nên bản triển khai mặc định không phải là bản mở một cách vô tình. Hãy kết hợp nó với NetworkPolicy; token là tuyến phòng thủ thứ hai, không phải duy nhất.
 
-Điểm cuối không bao giờ mở. Chạy tệp nhị phân không có `HOTLOOP_MCP_TOKEN` (một unit Quadlet, một `hotloop` trần) và nó tạo một token ở lần khởi động đầu tiên rồi giữ trong cơ sở dữ liệu của nó, nên cùng token đó quay lại sau khi khởi động lại, trên mọi bản sao và sau khi khôi phục. `hotloop mcp-token` in nó ra (nhật ký nói rằng nó đã tạo một cái, và không bao giờ nói đó là gì). Đặt `HOTLOOP_MCP_TOKEN` để chọn token của riêng bạn; khi đặt `HOTLOOP_MCP_OIDC_*`, điểm cuối nhận đăng nhập và không giữ token riêng. Một máy khách trước đây kết nối với tệp nhị phân trần mà không có gì giờ nhận `401` cho đến khi nó gửi `Authorization: Bearer <that token>`.
+Endpoint không bao giờ mở. Chạy tệp nhị phân mà không có `HOTLOOP_MCP_TOKEN` (một unit Quadlet, một lệnh `hotloop` trần) thì nó tạo một token ở lần khởi động đầu. Nó giữ token trong cơ sở dữ liệu của mình, nên cùng token đó quay lại sau khi khởi động lại, trên mọi bản sao và sau khi khôi phục. `hotloop mcp-token` in nó ra (nhật ký chỉ nói đã tạo một token, không bao giờ nói nó là gì). Đặt `HOTLOOP_MCP_TOKEN` để tự chọn; khi đặt `HOTLOOP_MCP_OIDC_*`, endpoint nhận đăng nhập và không giữ token riêng. Một máy khách từng kết nối vào tệp nhị phân trần mà không cần gì giờ nhận `401` cho đến khi nó gửi `Authorization: Bearer <that token>`.
 
 ### Với đăng nhập Vord hoặc khẳng định từ hub
 
@@ -131,7 +135,7 @@ Nó đi qua `entity.Services`, cùng bộ chạy mà `POST /api/services/...` d�
 
 ### Script
 
-Script là một chuỗi các bước có tên mà ai đó đã viết một lần, chu trình CIP hay xả đường ống, để tác tử chạy quy trình riêng của nhà máy thay vì bịa ra một cái. Xem [Script](/vi/iot/scripts/). `list_scripts` cho biết mỗi cái nhận gì. `run_script` nhận `scriptId`, `fields`, một `reason` **bắt buộc**, và hai công tắc:
+Script là một chuỗi bước có tên mà ai đó đã viết một lần, như chu trình CIP hay xả đường ống. Khi đó tác nhân chạy quy trình của chính nhà máy thay vì tự nghĩ ra một quy trình (xem [Scripts](/vi/iot/scripts/)). `list_scripts` cho biết mỗi script nhận gì. `run_script` nhận `scriptId`, `fields`, một `reason` **bắt buộc** và hai công tắc:
 
 - `dryRun: true` đi qua script đối chiếu với nhà máy như hiện có và nói, từng bước, điều gì sẽ được ghi và điều đầu tiên cổng sẽ từ chối, bằng lời của cổng. Không có gì được ghi hay kiểm toán. Hãy hỏi điều này trước.
 - `wait: true` trả lời khi lần chạy đã kết thúc, với kết quả và dấu vết của nó. Không có nó, câu trả lời là id lần chạy, và `list_scripts` hoặc `get_logbook` với `kinds: ["script"]` cho biết nó kết thúc ra sao.
@@ -152,7 +156,7 @@ Blueprint là một quy tắc viết một lần với các chỗ trống có ki
 
 ## Thay đổi cấu hình
 
-Mọi thứ một agent đọc được thì nó cũng thay đổi được. Các tool ở trên đọc nhà máy có các tool đối ứng thay đổi nó, bảy mươi cái, và không cái nào là một bản triển khai thứ hai: mỗi cái là một route của REST API, và lệnh gọi được chạy qua chính handler của route đó. Việc kiểm tra hợp lệ, kiểm tra quyền, nạp lại runtime và dòng kiểm toán là của route, với agent là tác nhân (`mcp:<client>`, hoặc `mcp:<email>` với đăng nhập Vord), nên một thiết bị không có driver, một quy tắc không biên dịch được, một đầu vào blueprint ngoài phạm vi hay một tag mà thiết bị được phát hiện chưa được chấp nhận đều bị từ chối bằng đúng lời mà màn hình hiển thị, và không có gì bị thay đổi.
+Mọi thứ tác nhân đọc được thì nó cũng thay đổi được. Các công cụ ở trên đọc nhà máy đều có công cụ đối ứng để thay đổi, bảy mươi cái. Không cái nào là bản triển khai thứ hai. Mỗi cái là một route của REST API, và một lời gọi chạy qua handler riêng của route đó. Việc xác thực, kiểm tra quyền, nạp lại runtime và dòng kiểm toán đều là của route, với tác nhân làm tác nhân thực hiện (`mcp:<client>`, hoặc `mcp:<email>` khi đăng nhập Vord), nên một thiết bị không có driver, một quy tắc không biên dịch được, một đầu vào blueprint ngoài phạm vi hoặc một tag chưa được chấp nhận cho thiết bị đã phát hiện sẽ bị từ chối bằng chính lời mà màn hình hiển thị, và không có gì bị thay đổi.
 
 Mỗi cái nhận các giá trị đường dẫn của route theo tên (`id`, `device`, `name`...), `body`, cùng JSON mà API nhận ([HTTP API](/vi/iot/api/) có mọi body), và một `reason` **bắt buộc**. Lý do được ghi thành một dòng `config` trong nhật ký hệ thống bên cạnh dòng của chính route, gắn với đối tượng bị thay đổi.
 
@@ -305,7 +309,7 @@ Các công cụ cũng tồn tại trong `--mcp-stdio`: tiến trình dựng cùn
 
 ### Đọc và chạy thử
 
-Một tác tử có thể thay đổi một màn hình Glass, một broker hay một nút của cây thiết bị phải có thể đọc trước những gì đang có, nên mỗi đối tượng mà một công cụ ở trên thay đổi đều có một lần đọc ở đây, và các lần chạy thử của trình soạn thảo cũng là công cụ. Mỗi cái là một route chạy qua bộ xử lý riêng của nó với quyền đọc mà route đó yêu cầu. Một lần đọc trả lời không cần lý do và không cần công tắc ghi, và một bên gọi mà vai trò ghi loại trừ vẫn có thể thực hiện chúng, vì chúng mang quyền đọc và không gì hơn. Ba lần chạy thử (`validate_automation`, `validate_script` và `browse_device`) không thay đổi gì; hai cái kiểm tra một thân yêu cầu mang quyền ghi mà route của chúng yêu cầu, nên chúng nằm sau vai trò ghi.
+Tác nhân có thể thay đổi một màn hình Glass, một broker hoặc một nút trong cây thiết bị thì phải đọc trước những gì đang có. Vì vậy mỗi đối tượng mà một công cụ ở trên thay đổi đều có một lệnh đọc ở đây, và các lần chạy thử của trình soạn thảo cũng là công cụ. Mỗi cái là một route chạy qua handler riêng của nó với quyền đọc mà route đó yêu cầu. Lệnh đọc trả lời mà không cần lý do và không cần công tắc ghi, và bên gọi bị vai trò ghi loại ra vẫn gọi được, vì chúng chỉ mang quyền đọc chứ không hơn. Ba lần chạy thử (`validate_automation`, `validate_script` và `browse_device`) không thay đổi gì; hai cái kiểm tra một phần thân mang quyền ghi mà route của chúng yêu cầu, nên vẫn nằm sau vai trò ghi.
 
 | Công cụ | Route | Quyền |
 |---|---|---|
@@ -511,7 +515,7 @@ Màn hình Địa điểm sau đó gọi `get_plant_status` trên từng cái so
 
 Hai hành vi là có chủ ý và đáng tin cậy:
 
-- Một địa điểm không trả lời được hiển thị là **không thể tiếp cận, kèm lý do**, và bị để ngoài phần tổng hợp. Đếm một nhà máy bạn không thể tiếp cận là không có báo động là điều tệ nhất mà một màn hình như thế này có thể làm.
+- Một địa điểm không trả lời được hiển thị là **không truy cập được, kèm lý do**, và bị loại khỏi phần tổng hợp. Đếm một nhà máy không liên lạc được là không có báo động là lỗi tệ nhất mà một màn hình như vậy có thể mắc phải.
 - Các con số mà một địa điểm báo cáo lần cuối không bao giờ được hiển thị. Chúng trông như hiện tại và không phải vậy.
 
 Mỗi địa điểm có thời hạn ngắn riêng, nên một nhà máy trên liên kết chết không thể giữ chân những nhà máy đang hoạt động.

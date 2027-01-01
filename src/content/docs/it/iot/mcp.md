@@ -3,15 +3,19 @@ title: "Accesso per gli agenti"
 description: "Un agente legge tutto l'impianto e tocca solo ciò che avete armato, attraverso il cancello di scrittura, con il motivo di ogni scrittura registrato."
 ---
 
-Il gateway parla MCP in entrambe le direzioni: gli agenti possono leggere e pilotare l'impianto, e una regola di automazione può chiamare uno strumento altrove.
+:::note[Comprende anche ciò che sta arrivando]
+Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+:::
 
-La regola di progetto è che **un agente è un chiamante come ogni altro**. Gli strumenti leggono attraverso la stessa cache che legge la UI e scrivono attraverso lo stesso cancello attraverso cui scrive la UI. Non c'è alcun percorso privilegiato, nessun bypass, nessuna politica separata. Una scrittura che sarebbe rifiutata a un operatore è rifiutata; una scrittura che riesce finisce nella stessa tabella di audit con `mcp:` davanti all'attore.
+I tuoi agenti possono leggere e guidare l'impianto attraverso un'unica porta controllata. Il Gateway parla MCP in entrambe le direzioni: un agente chiama HotLoop, e una regola di automazione chiama uno strumento altrove.
+
+La regola di progetto è che **un agente è un chiamante come un altro**. Gli strumenti leggono attraverso la stessa cache che legge l'interfaccia e scrivono attraverso lo stesso gate attraverso cui scrive l'interfaccia. Non c'è un percorso privilegiato, né un aggiramento, né una politica separata. A un agente viene rifiutata ogni scrittura che verrebbe rifiutata a un operatore, e una scrittura che riesce finisce nella stessa tabella di audit con `mcp:` davanti all'attore.
 
 ## Esposizione
 
 ### Via HTTP
 
-Abilitato per impostazione predefinita su `/mcp` sulla porta dell'applicazione, protetto da un token bearer che il chart genera nel Secret della release.
+È attivo per impostazione predefinita su `/mcp`, sulla porta dell'applicazione. Lo protegge un bearer token, e il chart genera quel token nel Secret della release.
 
 ```bash
 kubectl -n hotloop get secret <release> \
@@ -26,7 +30,7 @@ http://<release>.<namespace>.svc.cluster.local:8080/mcp
 
 Il controllo del token sta davanti al gestore, quindi un chiamante non autenticato non può nemmeno enumerare ciò che esiste. Lasciare `mcp.token` vuoto fa generare un token al chart, il deployment predefinito non è per caso quello aperto. Combinatelo con la NetworkPolicy; un token è una seconda linea di difesa, non l'unica.
 
-L'endpoint non è mai aperto. Eseguite il binario senza `HOTLOOP_MCP_TOKEN` (un'unità Quadlet, un `hotloop` nudo) e crea un token al primo avvio e lo conserva nel proprio database, così lo stesso ritorna dopo un riavvio, su ogni replica e dopo un ripristino. `hotloop mcp-token` lo stampa (il log dice che ne ha creato uno, e mai quale). Impostate `HOTLOOP_MCP_TOKEN` per sceglierne uno vostro; con `HOTLOOP_MCP_OIDC_*` impostato l'endpoint accetta un login e non conserva alcun token proprio. Un client che prima si connetteva a un binario nudo senza nulla ora riceve un `401` finché non invia `Authorization: Bearer <that token>`.
+L'endpoint non è mai aperto. Avvia il binario senza `HOTLOOP_MCP_TOKEN` (un'unità Quadlet, un `hotloop` nudo) e crea un token al primo avvio. Lo conserva nel suo database, quindi lo stesso torna dopo un riavvio, su ogni replica e dopo un ripristino. `hotloop mcp-token` lo stampa (il log dice che ne ha creato uno, mai quale). Imposta `HOTLOOP_MCP_TOKEN` per scegliere il tuo; con `HOTLOOP_MCP_OIDC_*` impostati l'endpoint accetta un login e non tiene alcun token proprio. Un client che un tempo si collegava a un binario nudo senza nulla riceve ora un `401` finché non invia `Authorization: Bearer <that token>`.
 
 ### Con un login Vord o un'asserzione dell'hub
 
@@ -131,7 +135,7 @@ Passa da `entity.Services`, lo stesso esecutore che usa `POST /api/services/...`
 
 ### Script
 
-Uno script è una sequenza di passi con un nome che qualcuno ha scritto una volta, il ciclo CIP o la spurgo di linea, così un agente esegue la procedura propria dell'impianto invece di inventarne una. Vedi [Script](/it/iot/scripts/). `list_scripts` dice cosa richiede ciascuno. `run_script` prende `scriptId`, `fields`, un `reason` **obbligatorio**, e due interruttori:
+Uno script è una sequenza nominata di passi che qualcuno ha scritto una volta, come il ciclo CIP o lo spurgo di linea. Un agente esegue allora la procedura propria dello stabilimento invece di inventarne una (vedi [Script](/it/iot/scripts/)). `list_scripts` dice cosa accetta ognuno. `run_script` accetta `scriptId`, `fields`, un `reason` **obbligatorio** e due interruttori:
 
 - `dryRun: true` percorre lo script contro l'impianto così com'è e dice, passo per passo, cosa verrebbe scritto e la prima cosa che il cancello rifiuterebbe, con le parole del cancello. Nulla viene scritto né registrato. Chiedete prima questo.
 - `wait: true` risponde quando l'esecuzione è terminata, con il suo esito e la traccia. Senza di esso la risposta è l'id dell'esecuzione, e `list_scripts` o `get_logbook` con `kinds: ["script"]` dice come è finita.
@@ -152,7 +156,7 @@ Un blueprint è una regola scritta una volta con spazi tipizzati: quale motore, 
 
 ## Modificare la configurazione
 
-Tutto ciò che un agente può leggere, può cambiarlo. Gli strumenti qui sopra che leggono l'impianto hanno controparti che lo cambiano, settanta, e nessuno è una seconda implementazione: ciascuno è una route dell'API REST, e una chiamata passa dal gestore di quella route. La validazione, il controllo dei permessi, il ricaricamento del runtime e la riga di audit sono della route, con l'agente come autore (`mcp:<client>`, o `mcp:<email>` con un accesso Vord), quindi un dispositivo senza driver, una regola che non compila, un input di blueprint fuori intervallo o un tag per cui il dispositivo scoperto non è stato accettato vengono rifiutati con le parole che mostra la schermata, e nulla è cambiato.
+Tutto ciò che un agente può leggere, può cambiarlo. Gli strumenti qui sopra che leggono l'impianto hanno controparti che lo modificano, settanta in tutto. Nessuno è una seconda implementazione: ognuno è una route dell'API REST, e una chiamata passa dal gestore proprio di quella route. La convalida, il controllo dei permessi, il ricaricamento del runtime e la riga di audit sono quelli della route, con l'agente come attore (`mcp:<client>`, o `mcp:<email>` con un login Vord): un dispositivo senza driver, una regola che non compila, un input di blueprint fuori intervallo o un tag il cui dispositivo scoperto non è stato accettato vengono quindi rifiutati con le parole che mostra la schermata, e nulla è cambiato.
 
 Ognuno prende i valori di percorso della route per nome (`id`, `device`, `name`...), `body`, lo stesso JSON che prende l'API ([L'API HTTP](/it/iot/api/) ha ogni body), e un `reason` **obbligatorio**. Il motivo è registrato come riga `config` nel log di sistema accanto a quella della route, a carico di ciò che è stato modificato.
 
@@ -305,7 +309,7 @@ Gli strumenti esistono anche in `--mcp-stdio`: il processo costruisce lo stesso 
 
 ### Letture e simulazioni
 
-Un agente che può modificare una schermata Glass, un broker o un nodo dell'albero degli equipaggiamenti deve poter leggere prima ciò che c'è, quindi ogni oggetto che uno strumento sopra modifica ha qui una lettura, e anche le simulazioni degli editor sono strumenti. Ciascuna è una route eseguita dal suo gestore con il permesso di lettura che quella route chiede. Una lettura risponde senza motivo e senza l'interruttore di scrittura, e un chiamante che il ruolo di scrittura esclude può comunque farle, perché portano un permesso di lettura e nient'altro. Le tre simulazioni (`validate_automation`, `validate_script` e `browse_device`) non cambiano nulla; le due che controllano un corpo portano il permesso di scrittura che chiede la loro route, quindi restano dietro il ruolo di scrittura.
+Un agente che può cambiare una schermata Glass, un broker o un nodo dell'albero dell'impianto deve prima leggere ciò che c'è. Ogni oggetto che uno strumento qui sopra modifica ha quindi qui una lettura, e anche le prove a secco degli editor sono strumenti. Ognuno è una route eseguita dal suo gestore con il permesso di lettura che quella route richiede. Una lettura risponde senza motivo e senza l'interruttore di scrittura, e un chiamante che il ruolo di scrittura esclude può comunque farle, perché portano solo un permesso di lettura. Le tre prove a secco (`validate_automation`, `validate_script` e `browse_device`) non cambiano nulla; le due che controllano un corpo portano il permesso di scrittura che la loro route richiede, e restano quindi dietro il ruolo di scrittura.
 
 | Strumento | Route | Permesso |
 |---|---|---|
@@ -511,7 +515,7 @@ La schermata Siti poi chiama `get_plant_status` su ciascuno in parallelo e conso
 
 Due comportamenti sono deliberati e ci si può fare affidamento:
 
-- Un sito che non risponde è mostrato come **irraggiungibile, con il motivo**, ed è lasciato fuori dal consolidamento. Contare un impianto che non si riesce a raggiungere come zero allarmi sarebbe la cosa peggiore che una schermata come questa potrebbe fare.
+- Un sito che non risponde viene mostrato come **irraggiungibile, con il motivo**, e lasciato fuori dal riepilogo. Contare come zero allarmi uno stabilimento che non si può raggiungere è il peggior errore che una schermata come questa possa fare.
 - I numeri che un sito ha riportato per ultimi non vengono mai mostrati. Sembrano attuali e non lo sono.
 
 Ogni sito ha una propria breve scadenza, così un impianto su un link morto non può trattenere quelli attivi.
