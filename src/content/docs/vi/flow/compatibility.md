@@ -5,7 +5,7 @@ description: "Mọi điểm khác biệt có chủ ý so với Node-RED, từng 
 
 <!-- Generated from the node registry. Do not edit by hand, change the `Compatibility` field on the node's descriptor and regenerate: -->
 
-Một nút chỉ tương thích một phần mà không nói rõ ở đâu còn tệ hơn một nút vắng mặt hẳn: luồng có vẻ chạy được và âm thầm làm sai. Mỗi mục bên dưới phải nói rõ còn thiếu gì, và một bài kiểm tra sẽ làm hỏng bản dựng nếu có mục không nói.
+Một nút tương thích một phần mà im lặng về điều còn thiếu còn tệ hơn một nút vắng mặt. Luồng trông như chạy được và lặng lẽ làm sai. Mọi mục bên dưới phải nói rõ điều gì còn thiếu, và một bài kiểm thử làm bản build thất bại nếu có mục không nói.
 
 ## Các mức có nghĩa là gì
 
@@ -18,11 +18,11 @@ Một nút chỉ tương thích một phần mà không nói rõ ở đâu còn 
 
 ## Nút của cộng đồng
 
-**Nút gốc cho những nút nhà máy dựa vào nhiều nhất.** Modbus, các nút bảng điều khiển (HotLoop Glass), PostgreSQL và e-mail chạy gốc dưới tên kiểu riêng: xem node-red-types.md. Một nút không có kiểu gốc tự thất bại, nêu tên kiểu của nó, và phần còn lại của luồng vẫn khởi động.
+**Các nút gốc cho những nút mà nhà máy dựa vào.** Modbus, các nút bảng điều khiển (HotLoop Glass), PostgreSQL và email chạy gốc dưới tên kiểu riêng của chúng. Tệp node-red-types.md chứa danh sách đầy đủ. Một nút không có kiểu gốc tự thất bại và nêu tên kiểu của nó, trong khi phần còn lại của luồng vẫn khởi động.
 
 ## JSONata
 
-Mọi thuộc tính kiểu `jsonata` đều được đánh giá bằng gnata, một bản triển khai JSONata 2.x bằng Go thuần, với các hàm riêng của Node-RED được gắn vào: `$flowContext`, `$globalContext`, `$env`, `$clone` và dạng cũ có nêu `msg`. Với bộ kiểm thử đã công bố của jsonata-js 2.2.2, nó vượt qua 1673 trên 1686 trường hợp.
+gnata, một JSONata 2.x thuần Go, đánh giá mọi thuộc tính có kiểu `jsonata`. Các hàm riêng của Node-RED được tích hợp sẵn: `$flowContext`, `$globalContext`, `$env`, `$clone` và dạng cũ có nêu `msg`. Với bộ kiểm thử đã công bố của jsonata-js 2.2.2, nó vượt qua 1673 trong 1686 trường hợp.
 
 Có ba điểm khác với Node-RED. `$moment` bị từ chối bằng một lỗi nêu `$fromMillis` và `$toMillis`, vì moment.js không được cài đặt lại ở đây. Một đối tượng thông điệp không có thứ tự khóa, nên `$keys()` và mọi thứ duyệt qua một đối tượng đều thấy các khóa đã được sắp xếp. Và một phép đánh giá vẫn đang chạy sau 10 giây sẽ bị dừng bằng D1012 thay vì làm đứng cả hàng đợi của nút.
 

@@ -5,7 +5,7 @@ description: "Ogni divergenza voluta da Node-RED, nodo per nodo e con il suo mot
 
 <!-- Generated from the node registry. Do not edit by hand, change the `Compatibility` field on the node's descriptor and regenerate: -->
 
-Un nodo compatibile solo in parte che non dice come è peggio di uno chiaramente assente: il flusso sembra funzionare e fa in silenzio la cosa sbagliata. Ogni voce qui sotto deve dire cosa manca, e un test fa fallire la compilazione se non lo fa.
+Un nodo parzialmente compatibile che tace su ciò che manca è peggio di uno assente. Il flusso sembra funzionare e fa in silenzio la cosa sbagliata. Ogni voce qui sotto deve dire cosa manca, e un test fa fallire la build se una non lo dice.
 
 ## Cosa significano i livelli
 
@@ -18,11 +18,11 @@ Un nodo compatibile solo in parte che non dice come è peggio di uno chiaramente
 
 ## Nodi della community
 
-**Nodi nativi per quelli di cui un impianto ha più bisogno.** Modbus, i nodi della dashboard (HotLoop Glass), PostgreSQL ed e-mail girano in modo nativo con i propri nomi di tipo: vedi node-red-types.md. Un nodo senza tipo nativo fallisce da solo, con il suo tipo indicato, e il resto del flusso parte.
+**Nodi nativi per quelli su cui un impianto fa affidamento.** Modbus, i nodi della dashboard (HotLoop Glass), PostgreSQL ed e-mail girano in modo nativo con i propri nomi di tipo. Il file node-red-types.md contiene l'elenco completo. Un nodo senza tipo nativo fallisce da solo e ne indica il tipo, mentre il resto del flusso parte.
 
 ## JSONata
 
-Ogni proprietà di tipo `jsonata` viene valutata da gnata, un'implementazione di JSONata 2.x in puro Go, con le funzioni proprie di Node-RED collegate: `$flowContext`, `$globalContext`, `$env`, `$clone` e la forma legacy che nomina `msg`. Sulla suite di test pubblicata di jsonata-js 2.2.2 supera 1673 casi su 1686.
+gnata, un JSONata 2.x in puro Go, valuta ogni proprietà di tipo `jsonata`. Le funzioni proprie di Node-RED sono integrate: `$flowContext`, `$globalContext`, `$env`, `$clone` e la forma legacy che nomina `msg`. Sulla suite di test pubblicata di jsonata-js 2.2.2 supera 1673 casi su 1686.
 
 Tre differenze da Node-RED. `$moment` viene rifiutato con un errore che nomina `$fromMillis` e `$toMillis`, perché moment.js non è reimplementato qui. Un oggetto messaggio non ha ordine delle chiavi, quindi `$keys()` e qualsiasi cosa che scorra un oggetto ne vede le chiavi ordinate. E una valutazione ancora in corso dopo 10 secondi viene fermata con D1012 invece di bloccare l'intera coda del nodo.
 

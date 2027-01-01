@@ -5,7 +5,7 @@ description: "Chaque écart volontaire par rapport à Node-RED, nœud par nœud 
 
 <!-- Generated from the node registry. Do not edit by hand, change the `Compatibility` field on the node's descriptor and regenerate: -->
 
-Un nœud en partie compatible qui ne dit pas comment est pire qu'un nœud franchement absent : le flux semble fonctionner et fait discrètement la mauvaise chose. Chaque entrée ci-dessous doit dire ce qui manque, et un test fait échouer la compilation si ce n'est pas le cas.
+Un nœud partiellement compatible qui se tait sur ce qui lui manque est pire qu'un nœud absent. Le flux semble fonctionner et fait discrètement la mauvaise chose. Chaque entrée ci-dessous doit dire ce qui manque, et un test fait échouer la compilation si l'une ne le dit pas.
 
 ## Ce que signifient les niveaux
 
@@ -18,11 +18,11 @@ Un nœud en partie compatible qui ne dit pas comment est pire qu'un nœud franch
 
 ## Nœuds de la communauté
 
-**Des nœuds natifs pour ceux dont une usine a le plus besoin.** Modbus, les nœuds de tableau de bord (HotLoop Glass), PostgreSQL et le courriel tournent en natif sous leurs propres noms de type : voir node-red-types.md. Un nœud sans type natif échoue seul, avec son type nommé, et le reste du flux démarre.
+**Des nœuds natifs pour ceux sur lesquels une usine s'appuie.** Modbus, les nœuds du tableau de bord (HotLoop Glass), PostgreSQL et le courriel s'exécutent nativement sous leurs propres noms de type. Le fichier node-red-types.md contient la liste complète. Un nœud sans type natif échoue seul et nomme son type, tandis que le reste du flux démarre.
 
 ## JSONata
 
-Toute propriété de type `jsonata` est évaluée par gnata, une implémentation de JSONata 2.x en Go pur, avec les fonctions propres à Node-RED liées : `$flowContext`, `$globalContext`, `$env`, `$clone` et la forme historique qui nomme `msg`. Sur la suite de tests publiée de jsonata-js 2.2.2, elle réussit 1673 cas sur 1686.
+gnata, un JSONata 2.x en Go pur, évalue chaque propriété de type `jsonata`. Les propres fonctions de Node-RED y sont intégrées : `$flowContext`, `$globalContext`, `$env`, `$clone`, et la forme héritée qui nomme `msg`. Face à la suite de tests publiée de jsonata-js 2.2.2, il réussit 1673 cas sur 1686.
 
 Trois différences avec Node-RED. `$moment` est refusé avec une erreur qui nomme `$fromMillis` et `$toMillis`, parce que moment.js n'est pas réimplémenté ici. Un objet message n'a pas d'ordre de clés, donc `$keys()` et tout ce qui parcourt un objet voit ses clés triées. Et une évaluation qui dure encore après 10 secondes est arrêtée avec D1012 au lieu de bloquer toute la file du nœud.
 

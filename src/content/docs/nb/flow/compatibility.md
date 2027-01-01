@@ -5,7 +5,7 @@ description: "Hvert bevisste avvik fra Node-RED, node for node og med begrunnels
 
 <!-- Generated from the node registry. Do not edit by hand, change the `Compatibility` field on the node's descriptor and regenerate: -->
 
-En node som bare delvis er kompatibel og ikke sier hvordan, er verre enn en som åpenbart mangler: flyten ser ut til å virke og gjør stille det gale. Hver oppføring nedenfor må si hva som mangler, og en test lar bygget feile hvis den ikke gjør det.
+En delvis kompatibel node som tier om det som mangler er verre enn en som er fraværende. Flyten ser ut til å fungere og gjør i stillhet det gale. Hver oppføring nedenfor må si hva som mangler, og en test lar bygget feile hvis en ikke gjør det.
 
 ## Hva nivåene betyr
 
@@ -18,11 +18,11 @@ En node som bare delvis er kompatibel og ikke sier hvordan, er verre enn en som 
 
 ## Fellesskapsnoder
 
-**Native noder for de et anlegg trenger mest.** Modbus, dashbordnodene (HotLoop Glass), PostgreSQL og e-post kjører nativt under egne typenavn: se node-red-types.md. En node uten nativ type feiler av seg selv, med typen navngitt, og resten av flyten starter.
+**Native noder for dem et anlegg støtter seg på.** Modbus, dashbordnodene (HotLoop Glass), PostgreSQL og e-post kjører nativt under sine egne typenavn. Filen node-red-types.md har hele listen. En node uten nativ type feiler for seg selv og oppgir typen sin, mens resten av flyten starter.
 
 ## JSONata
 
-Hver egenskap av typen `jsonata` evalueres av gnata, en ren Go-implementasjon av JSONata 2.x, med Node-REDs egne funksjoner bundet inn: `$flowContext`, `$globalContext`, `$env`, `$clone` og den eldre formen som nevner `msg`. Mot den publiserte testsuiten til jsonata-js 2.2.2 består den 1673 av 1686 tilfeller.
+gnata, en ren Go-JSONata 2.x, evaluerer hver egenskap av typen `jsonata`. Node-REDs egne funksjoner er bundet inn: `$flowContext`, `$globalContext`, `$env`, `$clone` og den eldre formen som nevner `msg`. Mot den publiserte testsuiten til jsonata-js 2.2.2 består den 1673 av 1686 tilfeller.
 
 Tre forskjeller fra Node-RED. `$moment` avvises med en feil som nevner `$fromMillis` og `$toMillis`, fordi moment.js ikke er gjenskapt her. Et meldingsobjekt har ingen nøkkelrekkefølge, så `$keys()` og alt som går gjennom et objekt ser nøklene sortert. Og en evaluering som fortsatt kjører etter 10 sekunder stoppes med D1012 i stedet for å stanse hele køen til noden.
 
