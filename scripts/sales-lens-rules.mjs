@@ -234,9 +234,6 @@ export const PRE = {
       'Measured with a real InfluxDB 2.9.1 in Podman. Nothing is mocked.'] },
     { drop: /CGO_ENABLED=0 go build[\s\S]*store-and-forward\.sh/ },
   ],
-  'iot/unifi': [
-    { sub: [ws('the emulated switches in the lab report no PoE draw, and their `poe_w` tags read bad.'), 'a switch that reports no PoE draw has its `poe_w` tags read bad.'] },
-  ],
   'flow/roadmap': [
     { sub: [ws('The Pi 5 is measured; the lab has no Pi 4 or Zero 2 W, and a number off any other box would be a made-up one'), 'The Pi 5 is measured; a number off any other box would be a made-up one'] },
   ],

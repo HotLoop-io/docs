@@ -5,45 +5,30 @@ description: "Read switches, ports, PoE, WAN failover and clients from a UniFi c
 editUrl: false
 ---
 
-A plant's network is equipment. When a PLC goes quiet, the first question is
-"is it the PLC, or the switch port it's plugged into", and until now the answer
-lived in the UniFi app on somebody's phone. So HotLoop reads the UniFi console
-itself: every switch, every port, PoE draw, the WAN links and the site's health,
-as ordinary tags. That means alarms, trends, entities, automations, OPC UA and
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
+A plant's network is equipment. When a PLC goes quiet, the first question is whether the fault sits in the PLC or its switch port. Until now the answer lived in the UniFi app on somebody's phone. So HotLoop reads the UniFi console itself. Every switch, every port, PoE draw, the WAN links and the site's health arrive as ordinary tags. That means alarms, trends, entities, automations, OPC UA and
 MCP all work on them without knowing UniFi exists.
 
-This is the driver, the OT watch on top of it, the screens, the events stream
-and the first commands (U1 to U5 on the [roadmap](/roadmap/)). **It reads the
+This page covers the driver and the OT watch on top of it. It also covers the screens, the events stream and the first commands (U1 to U5 on the [roadmap](/roadmap/)). **It reads the
 network, and it changes it only when a person has armed a tag for it.** Every tag
-is made read-only. The few points that are commands (below, "Commands") go through
-Safe writes like any tag: nothing sends one until somebody marks that tag
-writable, and a console account that is View Only is refused by the console itself.
+is made read-only. The few points that are commands (below, "Commands") go through Safe writes like any tag. Nothing sends one until somebody marks that tag writable. The console itself refuses a console account that is View Only.
 For everything except the commands the account it uses can be View Only.
 
 ## Add your UniFi console
 
-One HotLoop device is **one site on one console**. The Cloud Gateway and the
-Express behind it are two consoles, so two devices, with two logins, because
-each console has its own local accounts.
+One HotLoop device is **one site on one console**. The Cloud Gateway and the Express behind it are two consoles. They are two devices with two logins, because each console has its own local accounts.
 
 1. **Make a local account on the console.** Settings, Admins & Users, Add Admin,
-   tick **Restrict to Local Access Only**, role **View Only**. A Ubiquiti cloud
-   account can't log in from anything but the app: it needs MFA, and the console
-   answers a script with 403. We name ours `hotloop-ro`.
-2. **Add the device.** Protocol `unifi`, address the console's URL: `https://host`
-   for a console running UniFi OS (Cloud Gateway, Dream Machine, UniFi OS
-   Server), `https://host:8443` for the self-hosted Network Application. Poll
-   interval 15 s is about right; the driver never reads a console more than once
-   every 10 s whatever it's set to.
+   tick **Restrict to Local Access Only**, role **View Only**. A Ubiquiti cloud account can't log in from anything but the app. It needs MFA, and the console answers a script with 403. We name ours `hotloop-ro`.
+2. **Add the device.** Use protocol `unifi` and the console's URL as the address. For a console running UniFi OS (Cloud Gateway, Dream Machine, UniFi OS Server) that is `https://host`. For the self-hosted Network Application it is `https://host:8443`. A poll interval of 15 s is about right. The driver never reads a console more than once every 10 s, whatever the interval says.
 3. **Save without a fingerprint.** The first connect fails, with the
-   fingerprint of the certificate the console presented. Check it's your console
-   (the console shows its certificate, or `openssl s_client -connect host:443`
-   piped through `openssl x509 -pubkey -noout | openssl pkey -pubin -outform der
-   | sha256sum` gives the same thing), paste it into `certFingerprint`, save.
+   fingerprint of the certificate the console presented. Check it's your console, because the console shows its certificate and you can also compute the fingerprint by hand. Pipe `openssl s_client -connect host:443` through `openssl x509 -pubkey -noout`, then `openssl pkey -pubin -outform der`, then `sha256sum`. Paste it into `certFingerprint` and save.
 4. The tags create themselves on the next poll. See below.
 
-A UniFi device can only be saved when HotLoop has a key to encrypt the password
-with (`HOTLOOP_SECRET_KEY_FILE`, which the chart sets up on its own). See
+HotLoop saves a UniFi device only when it has a key to encrypt the password with. That is `HOTLOOP_SECRET_KEY_FILE`, which the chart sets up on its own. See
 [Backups and restore](/iot/backup/#device-credentials-and-the-secret-key).
 
 | Option | Default | What it does |
@@ -58,15 +43,10 @@ with (`HOTLOOP_SECRET_KEY_FILE`, which the chart sets up on its own). See
 ### Why the certificate is pinned
 
 Consoles ship self-signed certificates, and the lazy answer is to skip
-verification. That's fine for reading a meter. It is not fine for a login that
-can see the whole plant network, and from the write PRs on, cycle its ports. A
-pinned console that presents a different certificate is refused during the TLS
-handshake, **before the username or password is sent**, and the error names both
-fingerprints. The pin is on the public key, so a console that re-issues its
+verification. That's fine for reading a meter. That is not fine for a login that sees the whole plant network. From the write PRs on, it can cycle ports too. A pinned console that presents a different certificate is refused in the TLS handshake. That happens **before the username or password is sent**. The error names both fingerprints. The pin is on the public key, so a console that re-issues its
 certificate on the same key keeps working.
 
-There is no silent "trust on first use". The one moment trusting a certificate
-means anything is when a person is looking at it, so that's when it happens.
+There is no silent "trust on first use". Trusting a certificate means something only when a person is looking at it, so that is when it happens.
 
 ## Logins: once, and not again unless it has to
 
@@ -76,27 +56,18 @@ account out. Twice. So:
 - **One session per console per process.** Every poll, and every site on the
   console, rides the same login. Two devices for two sites on one console with
   the same account are one session.
-- **It logs in again only when the console says the session is gone** (401),
-  one caller at a time, and **never more than once a minute**, whatever happens.
-  A session that dies twice inside a minute makes the device read bad until the
-  minute is up, and that's the trade we want.
-- **A refused login is not retried.** A wrong password, a cloud account, or a
-  429 lockout waits at least five minutes, longer if the console's `Retry-After`
-  says so, and the device's error says which one it was. Switching the device off
+- **It logs in again only when the console says the session is gone** (401). One caller does it at a time, and **never more than once a minute**.
+  A session that dies twice inside a minute makes the device read bad until the minute is up. That is the trade we want.
+- **A refused login is not retried.** A wrong password, a cloud account or a 429 lockout waits at least five minutes. It waits longer if the console's `Retry-After` says so. The device's error says which one it was. Switching the device off
   and on doesn't buy another try: the process remembers.
 - **It logs out** when the last device using a console stops, so restarts don't
   pile sessions up on the console.
-- **An `--mcp-stdio` helper never logs in.** It runs beside the Gateway, which
-  already holds the session, and a second login from the same box is exactly
-  what earns the 429. Its UniFi devices stay down there while they run in the
+- **An `--mcp-stdio` helper never logs in.** It runs beside the Gateway, which already holds the session. A second login from the same box is exactly what earns the 429. Its UniFi devices stay down there while they run in the
   Gateway.
 
 ## Every switch, port and WAN link arrives as a tag
 
-Every tag is made by the driver, read-only until a person arms it, named from MAC addresses and port
-numbers, never display names, so renaming a switch in the UniFi app breaks
-nothing. `<mac>` is the device's MAC in lower case without separators, `<nn>`
-the port number in two digits.
+The driver makes every tag, and it is read-only until a person arms it. Tags are named from MAC addresses and port numbers, never display names, so renaming in the UniFi app breaks nothing. Here `<mac>` is the device's MAC in lower case without separators, and `<nn>` is the two-digit port number.
 
 | Tag | Type | What it is |
 |---|---|---|
@@ -127,20 +98,16 @@ the port number in two digits.
 | `site.last_event` | text | The newest event the console reported on the site, in its own words |
 | `d.<mac>.last_event` | text | The newest event about that device. Empty until it has had one |
 
-The device classes carry through to the entities, so a port's link comes out as
-a connectivity binary sensor and its PoE draw as a power sensor without anybody
-setting them.
+The device classes carry through to the entities, so links read as connectivity sensors and PoE draw as power sensors. Nobody has to set either.
 
 **Tags add themselves, and never go away on their own.** A switch adopted next
 week shows up as tags on the next poll, on the same session, without restarting
-anything. A switch that's unplugged reads `online` 0 and its ports go bad
-quality, so an alarm on it says so instead of vanishing with it. Deleting its
+anything. A switch that's unplugged reads `online` 0 and its ports go bad quality. An alarm on it says so, instead of vanishing with it. Deleting its
 tags is a person's decision. A tag somebody switched off stays off: the driver
 doesn't get a vote.
 
 Only adopted devices get tags. A switch somebody plugged in and nobody adopted
-isn't part of the plant's network yet. A point the console doesn't report reads
-bad, never a made-up zero: a switch that reports no PoE draw has its `poe_w` tags read bad.
+isn't part of the plant's network yet. A point the console doesn't report reads bad, never a made-up zero. A switch that reports no PoE draw has its `poe_w` tags read bad.
 
 The Relay can poll a console too. It reads the tags its device file
 declares and doesn't add any, because it has nowhere to keep them.
@@ -148,9 +115,7 @@ declares and doesn't add any, because it has nowhere to keep them.
 ## Arm a command before HotLoop sends it
 
 Eight kinds of point are commands. Each is created read-only like every other tag, and
-does nothing until someone marks it writable. The account HotLoop logs in with has
-to be a local Administrator for these; as View Only the console answers HTTP 403 and
-HotLoop says so, and nothing changes.
+does nothing until someone marks it writable. The account HotLoop logs in with has to be a local Administrator for these. As View Only, the console answers HTTP 403 and HotLoop says so. Nothing changes.
 
 | Tag | Write | What the console does |
 |---|---|---|
@@ -163,25 +128,14 @@ HotLoop says so, and nothing changes.
 | `w.<id>.enabled` | `true` or `false` | Switches a wireless network on or off. Only that one field is sent, so the passphrase and every other setting stay. `<id>` is the console's id for the network, which a rename does not change. |
 | `c.<mac>.blocked` | `true` or `false` | Blocks a watched client from the network, or lets it back in. The point exists for a client the console has seen. |
 
-It has
-no locate, no PoE mode and no port disable, its client actions are guest authorization only
-(no block), and a Wifi Broadcast update replaces the whole network. It also takes an API
-key, a second credential. So HotLoop sends all of these through the console's own
-commands, one session and one login for everything, as the web UI does.
+It has no locate, no PoE mode and no port disable, and its client actions cover guest authorization only. A Wifi Broadcast update replaces the whole network, and the API wants a key, a second credential. So HotLoop sends all of these through the console's own commands. It uses one session and one login for everything, as the web UI does.
 
-**How a port is turned off.** The console's own "Disabled" port state is a port override with
-`port_security_enabled` on and nothing on its list of allowed MAC addresses (`port_security_mac_address`
-empty): no device may pass. The console then writes `forward: "disabled"` and
+**How a port is turned off.** The console's own "Disabled" port state is a port override with `port_security_enabled` on. Its list of allowed MAC addresses is empty (`port_security_mac_address`). No device can pass. The console then writes `forward: "disabled"` and
 `tagged_vlan_mgmt: "block_all"` itself, and the port table reads `enabled` false. A port override of
-`forward: "disabled"` on its own is stored back as `all`, and the console has no built-in Disabled
-port profile (`rest/portconf` is empty) to point a port at, which is why 10.6 looked as if it could not
-do it. Taking the override back off turns the port on.
+`forward: "disabled"` on its own is stored back as `all`. The console has no built-in Disabled port profile to point a port at, because `rest/portconf` is empty. That is why 10.6 seemed unable to do it. It is the same shape the maintained Terraform provider for UniFi settled on
+(<https://github.com/ubiquiti-community/terraform-provider-unifi/pull/470>). Taking the override back off turns the port on.
 
-A power cycle can hurt a plant (an automation cycling a PLC every two minutes cooks
-its power supply), so two rules hold whoever asks: a port is cycled at most once in
-15 minutes (the time of the last cycle is kept in the database, so a restart does not forget it, and a cycle whose time cannot be checked is refused), and a port that carries the network is never cycled. That is an uplink,
-and any port another piece of equipment hangs off, which the console's own topology
-says; the port that powers a 5G backup is one of them. A refusal says which rule it
+A power cycle can hurt a plant, because an automation cycling a PLC every two minutes cooks its power supply. So two rules hold, whoever asks. A port is cycled at most once in 15 minutes. The time of the last cycle is kept in the database, so a restart does not forget it. HotLoop refuses a cycle whose time it cannot check. A port that carries the network is never cycled. That is an uplink, and any port another piece of equipment hangs off, as the console's own topology says. The port that powers a 5G backup is one of them. A refusal says which rule it
 was. A command the console itself refuses does not use up the cooldown.
 
 ## Clients, OT networks, and where a PLC is plugged in
@@ -189,69 +143,38 @@ was. A command the console itself refuses does not use up the cooldown.
 Two jobs, both read-only.
 
 **Where is it plugged in.** A PLC goes quiet and the first question is whether
-it's the PLC or the switch port. Link the HotLoop device to its client on the
-network once, and its drawer says "on USW Lite 8 PoE port 5, link down" before
-anybody opens the UniFi app. The link also gives the client tags on the
-console's device, so the port's state trends and alarms next to the Modbus
-values that stopped.
+it's the PLC or the switch port. Link the HotLoop device to its client on the network once. Its drawer then says "on USW Lite 8 PoE port 5, link down" before anybody opens the UniFi app. The link also gives the client tags on the console's device. So the port's state trends and alarms next to the Modbus values that stopped.
 
-**What's on the SCADA network.** Mark a network as OT, accept what belongs on
-it, and anything else that shows up on it raises an alarm naming it. Somebody
+**What's on the SCADA network.** Mark a network as OT and accept what belongs on it. Anything else that shows up on it raises an alarm naming it. Somebody
 plugs a laptop into the SCADA switch at 2 a.m., you know at 2 a.m.
 
 ### Nothing keys by IP
 
-The console's client list lags. So:
+So:
 
-- **A client is its MAC.** Linking proposes a client by IP, because that's what
-  you know about your PLC, but a person confirms it once and from then on the
-  MAC is the key. The IP tag says it's the console's opinion.
-- **Online isn't "in the list".** A client is online when the console saw it
-  within `clientTimeoutSec` (90 s) **and**, for a wired one, its switch port has
-  a link. The port is the fast half: pull the cable and the port reads down on
-  the next read, while the list is still catching up.
+- **A client is its MAC.** Linking proposes a client by IP, because that's what you know about your PLC. A person confirms it once, and from then on the MAC is the key. The IP tag says it's the console's opinion.
+- **Online isn't "in the list".** A client is online when the console saw it within `clientTimeoutSec` (90 s). A wired client needs a link on its switch port **as well**. The port is the fast half of that. Pull the cable and the port reads down on the next read, while the list is still catching up.
 
 ### Linking a device
 
-Open a device's drawer. If a UniFi console HotLoop reads lists a client at the
-device's IP, the Network section proposes it; an admin clicks **Link**. No IP
-to go on (a device addressed by name), link it by MAC. Or through the API,
-`PUT /api/devices/{id}/network`, see [the HTTP API](/iot/api/#put-apidevicesidnetwork).
+Open a device's drawer. If a UniFi console HotLoop reads lists a client at the device's IP, the Network section proposes it. An admin clicks **Link**. A device addressed by name has no IP to go on, so link it by MAC. You can also link it through the API, `PUT /api/devices/{id}/network`, see [the HTTP API](/iot/api/#put-apidevicesidnetwork).
 
-A linked device's client gets tags and an alarm, **"PLC-07 off the network"**,
-priority 1, with a 120 s on-delay so a PLC rebooting doesn't page anybody.
+A linked device's client gets tags and an alarm, **"PLC-07 off the network"**, at priority 1. The alarm has a 120 s on-delay, so a PLC rebooting doesn't page anybody.
 
 ### OT networks and the known list
 
-Mark a network OT (`PUT /api/unifi/{id}/networks/{network}` with
-`{"ot": true}`), then accept what's on it: everything as it is now in one call
-(`POST .../accept-all`), or one device at a time. Marking it makes the alarm
-**"Unknown device on SCADA"**, priority 1, on `n.<network>.unknown`. The
-newest stranger is named in `n.<network>.unknown_last`, with its MAC, what it
-calls itself, its IP and the switch port or SSID it came in on.
+Mark a network OT (`PUT /api/unifi/{id}/networks/{network}` with `{"ot": true}`). Then accept what's on it. Accept everything as it is now in one call (`POST .../accept-all`), or one device at a time. Marking it makes the alarm
+**"Unknown device on SCADA"**, priority 1, on `n.<network>.unknown`. `n.<network>.unknown_last` names the newest stranger. It gives its MAC, what it calls itself, its IP and the switch port or SSID it came in on.
 
-A known device can be **watched** (`"watch": true`): it gets the same tags and
-the same off-the-network alarm as a linked one. A watched device that is on a
-cable belongs on the switch port it was plugged into when it was accepted, and a
-second alarm, **"PLC-07 on a different port"**, raises when it turns up anywhere
-else: another port, another switch, or the air. Somebody moved the cable, or
+You can **watch** a known device (`"watch": true`). It gets the same tags and the same off-the-network alarm as a linked one. A watched device on a cable belongs on the switch port it was plugged into when accepted. A second alarm, **"PLC-07 on a different port"**, raises when it turns up anywhere else. That can be another port, another switch, or the air. Somebody moved the cable, or
 somebody is on the rack. Moved on purpose? Accept it again as it is, with
-`{"watch": true, "rehome": true}`, and that port is its home. A device accepted in its
-first seconds on the network, before the console has placed it on a port, takes its home from
-the port the console first puts it on. A PLC is watched. A
-maintenance laptop that's allowed on but comes and goes is known and not
-watched, or it pages somebody every time it leaves.
+`{"watch": true, "rehome": true}`, and that port is its home. The console hasn't placed a device accepted in its first seconds on the network. It gets its home from the first port the console puts it on. A PLC is watched. Keep a maintenance laptop that is allowed on, but comes and goes, known and not watched. Otherwise it pages somebody every time it leaves.
 
 The alarms are ordinary alarm definitions. Shelve them, acknowledge them, send
-them to Discord, edit their delay. Take the watch, the link or the OT mark away
-and HotLoop takes away the alarm it made for it, so a tag nobody reads any more
-doesn't hold an alarm open. One an admin wrote by hand is never touched.
+them to Discord, edit their delay. Take the watch, the link or the OT mark away, and HotLoop takes away the alarm it made for it. A tag nobody reads any more never holds an alarm open. One an admin wrote by hand is never touched.
 
 The record is HotLoop's, in its own database (`unifi_networks`,
-`unifi_known`, `unifi_links`, all in backups), never the console's. A change
-reaches the running driver on its next read, on the session it already has:
-it doesn't restart the device, because a restart logs out and the
-once-a-minute login budget would then keep it out for a minute.
+`unifi_known`, `unifi_links`, all in backups), never the console's. A change reaches the running driver on its next read, on the session it already has. It doesn't restart the device. A restart logs out, and the once-a-minute login budget would keep it out for a minute.
 
 ### The tags
 
@@ -274,80 +197,37 @@ breaks nothing. A network marked OT that the console has since deleted reads
 bad with that reason, never a quiet zero. A client the console has never seen
 reads `online` 0 and the rest bad, saying so.
 
-Only watched and linked clients get `c.*` tags. A guest network churning 300
-phones doesn't make 300 tag sets.
+Only watched and linked clients get `c.*` tags, so a guest network churning 300 phones doesn't make 300 tag sets.
 
 ### Reading it without asking the console
 
 `GET /api/unifi/{id}/networks`, `/clients` and `/known`, the drawer, and the
-MCP tool `find_network_client` all read the driver's last read. None of them
-makes a request of its own, so a screen left open, or an agent asking in a
-loop, costs the console nothing and can't be what earns the 429. The flip side:
+MCP tool `find_network_client` all read the driver's last read. None of them makes a request of its own. A screen left open, or an agent asking in a loop, costs the console nothing and can't earn the 429. The flip side:
 an `--mcp-stdio` helper, which never logs in, says there's no console read in
 its process.
 
 ## Screens for the network
 
-The UniFi tab has six views and a console picker. Everything on it is the
-driver's last read of the console, so leaving it open costs the console nothing
-and it can't be what earns a 429. It asks HotLoop again every few seconds, and
-only repaints when something changed, so a map somebody scrolled to the corner
-stays where they put it.
+The UniFi tab has six views and a console picker. Everything on it is the driver's last read of the console. Leaving it open costs the console nothing and can't earn a 429. It asks HotLoop again every few seconds and repaints only when something changed. A map somebody scrolled to the corner stays where they put it.
 
-- **Overview.** One card per console. At the top of a gateway's is the WAN
-  strip: a segment per WAN, green when the gateway's own health check says
-  it's alive, red when it isn't, the one carrying traffic outlined. When the
+- **Overview.** There is one card per console, and a gateway's card opens with the WAN strip, one segment per WAN. A segment is green when the gateway's own health check says the WAN is alive, and red when it isn't. The one carrying traffic is outlined. When the
   site is running on a backup the whole strip goes amber and says which one
-  and since when. That "since" is when HotLoop first read it that way, not when
-  the gateway switched, and a HotLoop that started while the site was already
-  on the 5G says so from its own start. We won't print a time we don't have.
-  Below it: devices online, clients wired and wireless, clients per network,
-  the devices the console has lost, and the latest events. A WAN the console
+  and since when. That "since" is when HotLoop first read it that way, not when the gateway switched. A HotLoop that started while the site was already on the 5G says so from its own start. We won't print a time we don't have.
+  Below it you see devices online, clients wired and wireless, and clients per network. You also see the devices the console has lost and the latest events. A WAN the console
   says nothing about is gray and says "no liveness reported", never green.
-  Every WAN that reports a latency has a trace beside the number, the same
-  line the entity tiles draw, from HotLoop's own buffer of that tag. Every live WAN
-  also has a download and an upload, each with its own trace, from the gateway's
-  own counters, in Mbit/s or Gbit/s. An admin
+  Every WAN that reports a latency has a trace beside the number. It is the same line the entity tiles draw, from HotLoop's own buffer of that tag. Every live WAN also has a download and an upload, each with its own trace. They come from the gateway's own counters, in Mbit/s or Gbit/s. An admin
   gets **Create the usual alarms** at the bottom of the card, see
   [the starter alarms](#the-starter-alarms).
-- **Map.** Left to right from the gateway. It is laid out the same way every
-  time (a tidy tree, no physics, same read in and the same pixels out), so it
-  doesn't jiggle on a wall board. The cables are the console's own
+- **Map.** It runs left to right from the gateway and is laid out the same way every time. It is a tidy tree with no physics, so one read draws one picture and a wall board holds still. The cables are the console's own
   `downlink_table`: a switch is plugged into another only because the console
   says so. A device nothing lists as plugged into anything stands on its own
-  and says "no uplink listed". We're not going to hang it off the gateway on a
-  guess and then be wrong about where the PLC's network goes. Wired clients sit
-  on the switch and port the console learned them on, wireless ones on their AP
-  and SSID, counted in a chip on the card. Click a device and everything that
-  isn't downstream of it dims, and the side panel lists what is downstream, its
-  clients, and the lines on the Plant tree it feeds: the HotLoop devices linked
-  to a client below it, each with the equipment path it sits at. The map zooms
-  and moves: pinch with two fingers, drag with one, ctrl-scroll or a trackpad's
-  pinch about the pointer, or the plus, minus and Fit buttons, from the whole
-  map up to eight times. It is plain SVG, so it stays sharp at any scale, and
-  where you put it stays put while the screen refreshes. A drag that ends on a
-  device does not pick it. **Plant overlay** puts the HotLoop devices linked to
-  a client in a dashed box per line of the Plant tree, to the right of the
-  network and labeled with the line's path, each with a cable to the switch
-  port it is plugged into, what the network says about it (up, down or not
-  seen) and what HotLoop says about it. A device linked but on no line is in a
-  box called "Not on the Plant tree". It stays on once you turn it on. Two consoles
-  are one picture: a box of another console HotLoop reads that this console
-  lists as a wired client is drawn here with its own subtree, dashed, marked
-  "separate console". The map exports as an SVG for the site binder.
-- **Devices.** A table, and click one for its faceplate: the ports drawn like the
-  front panel, one row for a small switch, two for 24 and 48 ports with the odd
-  ones above the even. Green for a link, gray for none, **red for a port that
-  was up and went down** (HotLoop remembers it was up since it started
-  watching), dashed for a disabled one, a PoE bolt (the watts are in the port's tooltip and
-  detail), an arrow on the uplink. Click a port for who is on it, what is
-  plugged into it, PoE mode and watts and traffic, with a trace of what it has been receiving and sending. A device the console has lost shows no numbers and no port links,
+  and says "no uplink listed". HotLoop does not hang it off the gateway on a guess. A guess would be wrong about where the PLC's network goes. Wired clients sit on the switch and port the console learned them on. Wireless ones sit on their AP and SSID, counted in a chip on the card. Click a device and everything that isn't downstream of it dims. The side panel lists what is downstream, its clients, and the lines on the Plant tree it feeds. Those are the HotLoop devices linked to a client below it, each with the equipment path it sits at. The map zooms and moves. Pinch with two fingers, drag with one, or ctrl-scroll. A trackpad's pinch zooms about the pointer, and the plus, minus and Fit buttons work too. It goes from the whole map up to eight times. It is plain SVG, so it stays sharp at any scale. Where you put it stays put while the screen refreshes. A drag that ends on a
+  device does not pick it. **Plant overlay** puts the HotLoop devices linked to a client in a dashed box per line of the Plant tree. The box sits to the right of the network and carries the line's path. Each device has a cable to the switch port it is plugged into. It also shows what the network says about it (up, down or not seen) and what HotLoop says about it. A device linked but on no line is in a
+  box called "Not on the Plant tree". It stays on once you turn it on. Two consoles are one picture. A box of another console that HotLoop reads is drawn here with its own subtree, dashed and marked "separate console". This console lists it as a wired client. The map exports as an SVG for the site binder.
+- **Devices.** It is a table, and you click a device for its faceplate. The faceplate draws the ports like the front panel. A small switch gets one row, and 24 and 48 ports get two, with the odd ones above the even. Green means a link and gray means none. Red means a port that was up and went down, and HotLoop remembers it was up since it started watching. Dashed means a disabled port. A PoE bolt marks PoE, with the watts in the port's tooltip and detail, and an arrow marks the uplink. Click a port to see who is on it and what is plugged into it. You also see the PoE mode, watts and traffic, with a trace of what it has been receiving and sending. A device the console has lost shows no numbers and no port links,
   because what it said last isn't current.
-- **Clients.** Searchable by name, MAC or IP, with where it is, when the console
-  last saw it, known or unknown on an OT network, and the HotLoop device linked
-  to it. Admins accept an unknown one from the row.
-- **Networks.** The OT switch, per network, and "accept all as they are". That
-  changes HotLoop's record, not the console.
+- **Clients.** Search by name, MAC or IP, and each client shows where it is and when the console last saw it. On an OT network it shows known or unknown, and it shows the HotLoop device linked to it. Admins accept an unknown one from the row.
+- **Networks.** It has the OT switch per network and "accept all as they are", which change HotLoop's record, not the console.
 - **WiFi.** The SSIDs, whether each is broadcasting, which network it's on and
   how many clients are on it. If the console won't show the account its
   wireless networks, the screen says so instead of claiming there are none.
@@ -358,8 +238,7 @@ The routes behind it are `GET /api/unifi/consoles`, `.../overview`,
 
 ### The starter alarms
 
-The alarms a plant wants on its network before anybody has had to think about
-it, made from what the console has now. **Create the usual alarms** on the
+These are the alarms a plant wants on its network before anybody has had to think about it. HotLoop makes them from what the console has now. **Create the usual alarms** on the
 Overview (or `POST /api/unifi/{id}/starter-alarms`, see [the HTTP API](/iot/api/)) makes:
 
 | Alarm | On | Priority | On-delay |
@@ -369,65 +248,33 @@ Overview (or `POST /api/unifi/{id}/starter-alarms`, see [the HTTP API](/iot/api/
 | a gateway on a backup WAN | `d.<mac>.wan.failover`, for a gateway with two or more WANs | 2 | 30 s |
 | a PoE port over a limit | `p.<mac>.<nn>.poe_w`, only when you give a limit in watts | 3 | 30 s |
 
-They are ordinary alarm definitions: shelve them, acknowledge them, send them
-to Discord, edit the delay or the limit, delete one. Pressing it again after
-adopting more gear adds only the new gear, and a tag that already has an alarm
-on it, made by hand or by an earlier press, is left alone. The PoE alarm takes
-a limit you give instead of one HotLoop picks, because no console we read says
-what a port's budget is, and a number we guessed would be a number someone
-trusted. "Unknown device on an OT network" and "a watched client off the
-network" are not in the button: they are made when a network is marked OT and
-when a device is watched or linked, with the record that gives them a meaning.
+They are ordinary alarm definitions. You can shelve them, acknowledge them, send them to Discord, edit the delay or the limit, or delete one. Pressing it again after adopting more gear adds only the new gear. A tag that already has an alarm on it, made by hand or by an earlier press, is left alone. The PoE alarm takes a limit you give, not one HotLoop picks. No console we read says what a port's budget is. A number we guessed would be a number someone trusted. The button does not make "Unknown device on an OT network" or "a watched client off the network". HotLoop makes those tags when a network is OT or a device is watched or linked, and the record gives them meaning.
 
 ## Events
 
 The console's events websocket
 (`/proxy/network/wss/s/<site>/events` on UniFi OS, `/wss/s/<site>/events` on
-the self-hosted application), on the same session as everything else. It never
-logs in on its own: a refused handshake with 401 goes through the same login
-budget as a read, and a refused login is waited out, not retried.
+the self-hosted application), on the same session as everything else. It never logs in on its own. A refused handshake with 401 goes through the same login budget as a read. HotLoop waits out a refused login instead of retrying.
 
-**Polling is still the truth.** An event never writes a tag. What it does:
+**Polling is still the truth.** An event never writes a tag, and what it does is this:
 
 1. It lands in the **logbook** the moment it arrives, with the controller's
    own sentence ("Switch[...] was disconnected") and its key. A switch
    dropping is on the timeline when it happens, not when the next poll
-   notices. It is filed under the switch, access point or gateway it is
-   about, not under the console's own device, because the console is the box
-   the controller runs on and not the thing that dropped. An event that names
-   only a client (the console says who joined, not where) is filed under the
-   switch or AP the last read has that client on, and if the client is new it
-   waits for the read the event has just asked for, up to thirty seconds,
-   then goes under the console if that read never has it. The logbook's
-   **Where** filter finds an event from the plant: a HotLoop device linked to
-   its client, the switch the console says that client is on, and every switch
-   between there and the gateway on the console's own downlink table. A
+   notices. It is filed under the switch, access point or gateway it is about, not under the console's own device. The console is the box the controller runs on, not the thing that dropped. An event that names only a client is filed under the switch or AP where the last read placed it. The console says who joined, not where. If the client is new, it waits up to thirty seconds for the read the event has just asked for. If that read never has the client, the event goes under the console. The logbook's Where filter finds an event from the plant. Start from a HotLoop device linked to its client, or from the switch the console puts that client on. You can also start from every switch between there and the gateway on the console's own downlink table. A
    dropped switch is on the timeline of every line it feeds and on none that
-   it doesn't. Asking for the console itself still works as it always did: the
-   system log by `subject` equal to the console's id, and the logbook with the
-   console among the devices in scope, return all of that console's events,
-   the per-switch ones included.
+   it doesn't. Asking for the console itself works as it always did. The system log by `subject` equal to the console's id returns all of that console's events, the per-switch ones included. So does the logbook with the console among the devices in scope.
 2. It goes in the log the Overview shows, and into `site.last_event` and
    `d.<mac>.last_event`, so an automation can trigger on one.
-3. It asks for the next read now. The read floor is ten seconds; an event
-   shortens it to five, so the tags and entities catch up within the next poll
-   instead of up to ten seconds later. A busy WiFi network sends an event for
-   every phone that walks by, and the console isn't read for each of them.
+3. It asks for the next read now. The read floor is ten seconds, and an event shortens it to five. So the tags and entities catch up within the next poll, not up to ten seconds later. A busy WiFi network sends an event for every phone that walks by. The console isn't read for each of them.
 
-The controller flags the events that mean something went wrong (`is_negative`:
-a switch losing contact is one, a client disconnecting is not), and those are
-warnings in the logbook. Everything else is information, including keys HotLoop
+The controller flags the events that mean something went wrong (`is_negative`), and those are warnings in the logbook. A switch losing contact is one, and a client disconnecting is not. Everything else is information, including keys HotLoop
 has never seen.
 
-**A dead websocket costs speed, never correctness.** It reconnects with a
-backoff of two seconds up to a minute. It pings, and a stream that answers
-nothing for 90 seconds is dead whatever the network says, so it is closed and
-reopened. While it is down, `site.events_live` reads 0, the Overview says
-"polling only" with the reason, and polling carries on exactly as before.
+**A dead websocket costs speed, never correctness.** It reconnects with a backoff of two seconds up to a minute, and it pings. A stream that answers nothing for 90 seconds is dead whatever the network says, so HotLoop closes and reopens it. While it is down, `site.events_live` reads 0 and the Overview says "polling only" with the reason. Polling carries on exactly as before.
 ## SmartPower PDU outlets
 
-A SmartPower PDU is adopted into the Network Application like any device, and its
-`outlet_table` makes the tags of its outlets, in the same device. An outlet is
+A SmartPower PDU is adopted into the Network Application like any device. Its `outlet_table` makes the tags of its outlets, in the same device. An outlet is
 `o.<mac>.<nn>.…`:
 
 | Tag | Write | What it is |
@@ -437,29 +284,21 @@ A SmartPower PDU is adopted into the Network Application like any device, and it
 | `o.<mac>.<nn>.power_w`, `.current_a`, `.voltage_v`, `.pf` | | What the outlet measures. |
 | `d.<mac>.pdu_power_w` | | The PDU's total draw, feeding the energy work. |
 
-An outlet can be a machine, so nothing here switches one unless a person armed that
-tag, and every write goes through the gate. The outlet's own cycle (the PDU's
-auto-recovery, `cycle_enabled`) is not touched. The PDU tests run against a console that keeps state and takes the PUT, and a console learns a PDU's outlet table only from
-the device's own inform, so the tests give it that way.
+An outlet can be a machine. So nothing here switches one unless a person armed that tag, and every write goes through the gate. The outlet's own cycle (the PDU's
+auto-recovery, `cycle_enabled`) is not touched. The PDU tests run against a console that keeps state and takes the PUT. A console learns a PDU's outlet table only from the device's own inform, so the tests give it that way.
 
 ## UniFi Protect
 
 A separate device, protocol `unifi-protect`, because Protect has its own API and its
 own key. See [Native drivers](/iot/protocols/#unifi-protect) for the tags, the events stream
-and the writes. The Integration API is the one the console documents
-(`/proxy/protect/integration/v1`, the key in the `X-API-KEY` header), and the
-key is made in the console's Integrations page; it can be revoked on its own, which
-does not touch the Network login. The certificate is pinned as for the Network
+and the writes. The Integration API is the one the console documents (`/proxy/protect/integration/v1`, the key in the `X-API-KEY` header). You make the key in the console's Integrations page. You can revoke it on its own, and that does not touch the Network login. The certificate is pinned as for the Network
 device. Camera motion needs the events websocket: while it is down the camera's
 motion reads bad and `site.events_live` reads 0. The sensors' own state is on the REST
 record and stays good.
 
 ## UniFi Access
 
-A separate device, protocol `unifi-access`, with its API token and port 12445. See
-[Native drivers](/iot/protocols/#unifi-access). Unlocking is a write like any other: a
-person arms `door.<id>.unlock`, and Safe writes and the audit apply, from the screen,
-an automation or MCP alike.
+It is a separate device, protocol `unifi-access`, with its API token and port 12445 (see [Native drivers](/iot/protocols/#unifi-access)). Unlocking is a write like any other. A person arms `door.<id>.unlock`, and Safe writes and the audit apply, from the screen, an automation or MCP alike.
 
 ## What it has been run against
 
