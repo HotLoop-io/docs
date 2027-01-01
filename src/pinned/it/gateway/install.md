@@ -1,15 +1,15 @@
 ---
 title: "Installare HotLoop Gateway {{hotloop}} con Helm"
-description: "Installate HotLoop Gateway dal chart Helm su k3s o su qualsiasi Kubernetes, accedete e impostate l'essenziale prima che lo veda uno stabilimento."
+description: "Installa HotLoop Gateway dal chart Helm su k3s o qualsiasi Kubernetes, accedi e imposta i pochi valori che contano prima che un impianto reale dipenda da esso."
 sidebar:
   label: "Installazione"
 ---
 
-HotLoop Gateway {{hotloop}} viene distribuito come immagine di container per amd64 e arm64, di circa 69 MB su amd64 e 65 MB su arm64, più un chart Helm. Entrambi si scaricano senza accesso. Mantiene i nomi con cui è uscito fino alla 4.17.0, immagine `ghcr.io/hotloop-io/hotloop` e chart `hotloop`, così chi lo usa non deve cambiare nulla. Avete già in funzione una versione precedente? Non installate sopra. [Aggiornamento](/it/gateway/upgrading/) descrive il percorso dalla 4.17.0, un semplice `helm upgrade`, e i percorsi dalla 4.16.0 e dalla 4.3.1, che procedono a tappe.
+Puoi avere oggi stesso lo storico del Gateway in funzione sul tuo cluster. HotLoop Gateway {{hotloop}} è distribuito come immagine container per amd64 e arm64, circa 70 MB su amd64 e 65 MB su arm64, e come chart Helm. Entrambi si scaricano senza login. Mantiene i nomi con cui è uscito fino alla 4.17.0, immagine `ghcr.io/hotloop-io/hotloop` e chart `hotloop`, quindi chi lo usa già non deve cambiare nulla. Hai già una versione precedente? Segui [Aggiornamento](/it/gateway/upgrading/) invece di installare sopra. Dalla 4.17.0 è un semplice `helm upgrade`, e dalla 4.16.0 e dalla 4.3.1 si procede per salti.
 
-Due modi per usarlo davvero: il chart Helm su qualsiasi Kubernetes, k3s compreso, e Podman Quadlet su una macchina fuori da un cluster, più sotto. Non c'è un percorso con Docker o Compose, e un semplice `podman run` lanciato da una shell che muore con la sessione non è un'installazione.
+Due strade di installazione mantengono il Gateway in funzione anche quando la shell che lo ha avviato non c'è più: il chart Helm su qualsiasi Kubernetes, k3s compreso, e Podman Quadlet su un dispositivo che non sta in un cluster, più sotto. Un semplice `podman run` va bene per provare, e queste due sono le installazioni.
 
-## Helm
+## Installa su un cluster con Helm
 
 ```bash
 helm repo add hotloop https://hotloop.io/hotloop
@@ -18,21 +18,21 @@ helm install hotloop hotloop/hotloop --version {{hotloop}} \
   --namespace hotloop --create-namespace
 ```
 
-Questo distribuisce il Gateway, più TimescaleDB 2.30.1 accanto su un volume da 20 Gi, con 90 giorni di storico. Il database è un'impostazione, `database.type`: `timescaledb` è il valore predefinito, `postgresql` esegue PostgreSQL 17 semplice, e `sqlite` esegue il Gateway su un file senza alcun pod di database, con una sola replica e archiviazione locale, mai NFS. Passare dall'uno all'altro in seguito è un backup e un ripristino, perché il nuovo database parte vuoto. Una macchina che contiene già dati PostgreSQL 16 passa alla 17 al prossimo aggiornamento senza che facciate nulla, quindi [leggete come va](/it/gateway/upgrading/#aggiornamento-da-41810) prima di toccare uno stabilimento in funzione. Il chart genera la password del database, il token MCP e una password di amministratore nel Secret della release, e li riusa a ogni aggiornamento, così un `helm upgrade` non cambia mai una password alle vostre spalle né vi disconnette dal vostro stabilimento.
+Questo distribuisce il Gateway, con accanto TimescaleDB 2.30.1 su un volume da 20 Gi, che conserva 90 giorni di storico. Il database è un'impostazione, `database.type`: `timescaledb` è il predefinito, `postgresql` esegue PostgreSQL 17 semplice e `sqlite` esegue il Gateway su un file senza alcun pod di database, con una replica e storage locale, mai NFS. Passare dall'uno all'altro più avanti richiede un backup e un ripristino, perché il nuovo database parte vuoto. Un dispositivo che contiene già dati PostgreSQL 16 passa alla 17 al prossimo aggiornamento senza che tu esegua nulla, quindi [leggi come funziona](/it/gateway/upgrading/#aggiornamento-da-41810) prima di toccare un impianto in produzione. Il chart genera la password del database, il token MCP e una password di amministratore nel Secret della release, e le riusa a ogni aggiornamento, così un `helm upgrade` mantiene ogni password e ti lascia connesso al tuo impianto.
 
 ## Fate il backup della chiave prima di averne bisogno
 
-Il chart genera anche un secondo Secret, `<release>-secret-key` (`hotloop-secret-key` con il comando qui sopra). Contiene la chiave che cifra ogni password che HotLoop conserva per un dispositivo: la `password` di un dispositivo OPC UA, MQTT, HTTP, MTConnect o UniFi, i valori degli header HTTP e MTConnect come le chiavi API, la password di ogni altro broker MQTT che la discovery ascolta e la password di ogni destinazione dello storico. La chiave non è mai nel database né in un backup, quindi un dump che esce dalla porta su un portatile contiene testo cifrato, non le chiavi dello stabilimento.
+Il chart genera anche un secondo Secret, `<release>-secret-key` (`hotloop-secret-key` con il comando sopra). Contiene la chiave che cifra ogni password che HotLoop conserva per un dispositivo: un `password` OPC UA, MQTT, HTTP, MTConnect o UniFi, i valori di intestazione HTTP e MTConnect come le chiavi API, la password di ogni altro broker MQTT ascoltato dalla discovery e la password di ogni destinazione dello storico. La chiave sta fuori dal database e fuori da ogni backup, quindi un dump che esce dalla porta su un portatile contiene testo cifrato e non le chiavi dell'impianto.
 
-Il chart conserva quel Secret tra un aggiornamento e l'altro, e anche dopo un `helm uninstall`, perché un database rimasto sul suo volume è inutile per le sue credenziali senza di essa. Questo significa anche che **la chiave fa parte dei vostri dati.** Avviate il Gateway senza di essa e ogni dispositivo con una password sigillata resta giù, a riprovare, con un errore che nomina la chiave di cui ha bisogno. Un backup si ripristina solo dove quella chiave è montata, e `--restore-from` lo rifiuta per nome ovunque altrove.
+Il chart conserva quel Secret tra un aggiornamento e l'altro, e anche dopo un `helm uninstall`, perché un database rimasto sul suo volume è inutile per le sue credenziali senza di esso. Significa anche che **la chiave fa parte dei tuoi dati.** Avvia il Gateway senza e ogni dispositivo con una password sigillata resta fermo, a ritentare, con un errore che nomina la chiave di cui ha bisogno. Un backup si ripristina dove quella chiave è montata, e `--restore-from` lo rifiuta per nome ovunque altrove.
 
-Quindi fate il backup del Secret come fate per gli altri segreti del cluster, e conservatelo altrove rispetto ai vostri backup. Una chiave accanto ai backup che protegge non protegge nulla.
+Quindi fai il backup del Secret come fai per gli altri secret del cluster, e tienilo lontano dai tuoi backup. Una chiave accanto ai backup che protegge non protegge nulla.
 
 **Renderizzate il chart invece di installarlo? Portate una chiave vostra.** La chiave è generata da un `lookup` che solo un vero `helm install` o `helm upgrade` può fare. Tutto ciò che esegue `helm template` e applica il risultato ottiene una chiave nuova a ogni rendering, e la sincronizzazione successiva blocca fuori ogni password sigillata. Create una chiave con `hotloop gen-secret-key`, mettetela in un Secret che gestite voi sotto la chiave `secret.key` e nominate quel Secret in `secretKey.existingSecret`. Helm, Fleet e l'App Store di EmberNET installano tutti davvero e non ne hanno bisogno.
 
-Una credenziale scritta in un URL (`mqtt://user:pass@host`) o in testo libero resta in chiaro. Mettetela in `password`. [Credenziali dei dispositivi](/it/iot/protocols/#credenziali-del-dispositivo) ha l'elenco completo di ciò che viene cifrato.
+Per far cifrare una credenziale, mettila in `password`, perché una credenziale scritta in un URL (`mqtt://user:pass@host`) o in testo libero resta in chiaro. [Credenziali dei dispositivi](/it/iot/protocols/#credenziali-del-dispositivo) ha l'elenco completo di ciò che viene cifrato.
 
-## Accedere
+## Accedi e apri la prima schermata
 
 L'utente è `admin`. Le note di installazione stampano il comando che rilegge la password:
 
@@ -42,17 +42,17 @@ kubectl -n hotloop get secret hotloop \
 kubectl -n hotloop port-forward svc/hotloop 8080:8080
 ```
 
-Aprite `http://localhost:8080`. Quell'account admin è un account di avvio, non un interruttore di reset. Una volta creato, cambiare `auth.admin.password` e aggiornare non fa nulla, così una password impostata nell'interfaccia non viene mai sovrascritta dal deploy successivo.
+Apri `http://localhost:8080`. L'account amministratore è un bootstrap, non un interruttore di reset. Una volta creato, cambiare `auth.admin.password` e aggiornare non cambia nulla, quindi una password impostata nell'interfaccia sopravvive al deploy successivo.
 
-Ora aggiungete un dispositivo, scoprite i suoi tag e provate a scrivere su uno. Non potete. Ogni tag parte di sola lettura e si arma uno alla volta, e `safety.allowWrites` resta disattivato finché non decidete che questo pod può muovere macchinari. Nessuno dovrebbe chiudere il primo giorno con HotLoop con una pressa che fa qualcosa che nessuno ha chiesto.
+Ora aggiungi un dispositivo, scopri i suoi tag e prova a scrivere su uno. Ogni tag parte in sola lettura e si arma uno alla volta, e `safety.allowWrites` resta disattivato finché non decidi che questo pod può muovere macchinari. Il tuo primo giorno con HotLoop finisce con ogni macchina che fa solo ciò che hai chiesto.
 
 ## Salute della macchina e mount dell'host
 
 Il server OPC UA del chart serve anche la salute di questa macchina (CPU, memoria, disco e jitter in tempo reale quando un agente scrive il file) per la dashboard EmberNET, e crea per la dashboard un accesso che può leggere tag e valori e nient'altro, con la password conservata nel Secret `<release>-opcua-dashboard` tra un aggiornamento e l'altro. I mount sono attivi per impostazione predefinita: il chart monta la radice dell'host su `/host` e il suo `/proc` su `/host/proc`, entrambi in sola lettura, e non aggiunge privilegi. Un cluster che applica il profilo Pod Security restricted rifiuta un hostPath, quindi lì si imposta `opcuaServer.dashboard.boxHealth.enabled: false` per non avere né dispositivo né mount, oppure `opcuaServer.dashboard.boxHealth.hostMount: false` per tenere il dispositivo con disco e CPU segnati come non validi e con l'indicazione di cosa montare. Il drop-in Quadlet è `deploy/quadlet/opcua-dashboard.conf`.
 
-## Cosa impostare prima che uno stabilimento vero lo veda
+## Imposta questi valori prima che un impianto reale dipenda dal Gateway
 
-Mettete questi valori in un file di valori e installate con `-f`. Non affidatevi a `--set` per nulla che vi servirà di nuovo al prossimo aggiornamento, perché non lo ricorderete voi e non lo ricorderà l'aggiornamento.
+Mettili in un file di valori e installa con `-f`. Tutto ciò che passi con `--set` sparisce al prossimo aggiornamento, quindi un'impostazione che ti serve di nuovo va in un file di valori.
 
 | Valore | Predefinito | Perché modificarlo |
 |---|---|---|
@@ -71,11 +71,11 @@ Mettete questi valori in un file di valori e installate con `-f`. Non affidatevi
 | `opcuaClient.persistence.enabled` | `false` | Attivatelo prima di aggiungere un dispositivo OPC UA protetto. Senza, i certificati del client non hanno dove sopravvivere a un riavvio, e il dispositivo rifiuta di connettersi invece di farvi riapprovare la fiducia su entrambi i lati a ogni nuovo deploy. |
 | `ingress` | attivo, qualsiasi host | L'Ingress risponde a qualsiasi host che la tua classe di ingress serve. Imposta `ingress.hosts[0].host` per limitarlo a un nome, oppure `ingress.enabled: false` per non averne nessuno. |
 
-Le scritture partono disattivate, ed è proprio il punto. Anche con `safety.allowWrites` attivo, un tag è di sola lettura finché non lo armate da solo, e ogni valore viene controllato rispetto all'intervallo del tag, rifiutato e mai limitato. [Il varco di scrittura](/it/gateway/write-gate/) ha ogni controllo, in ordine.
+Ogni tag parte in sola lettura, e questo protegge le tue macchine. Anche con `safety.allowWrites` attivo, un tag resta in sola lettura finché non lo armi da solo, e ogni valore viene controllato rispetto all'intervallo del tag e rifiutato, mai troncato. [Il write gate](/it/gateway/write-gate/) riporta ogni controllo, in ordine.
 
-## Podman Quadlet
+## Installa su un dispositivo con Podman Quadlet
 
-Per una macchina che non è in un cluster. Quadlet trasforma i container in veri servizi systemd: partono all'avvio senza che nessuno sia collegato, ripartono quando muoiono e scrivono nel journal. Serve **Podman 5.0 o successivo**. Debian Bookworm include la 4.3, che non ha Quadlet, quindi una scheda ARM richiede Debian Trixie o successivo. Metti il volume del database su un SSD USB e non sulla scheda SD.
+Usa Quadlet per un dispositivo che non sta in un cluster. Trasforma i container in veri servizi systemd che partono all'avvio senza nessuno connesso, si riavviano se si fermano e scrivono nel journal. Richiede **Podman 5.0 o successivo**. Debian Bookworm include Podman 4.3, che non ha Quadlet, quindi un dispositivo a basso costo deve passare a Trixie o successivo. Metti il volume del database su un SSD USB e non sulla scheda SD.
 
 Le unit si trovano nella directory `gateway/` del repository HotLoop, sotto `deploy/quadlet/`. [Podman Quadlet](/it/install/quadlet/) spiega ogni file.
 
@@ -96,9 +96,9 @@ sudo systemctl status hotloop.service hotloop-db.service
 curl -s localhost:8080/api/status
 ```
 
-Poi aprite `http://<this box>:8080` e accedete come `admin`. I tre secret sono la password del database, la chiave delle password dei dispositivi (conservatene una copia altrove rispetto a questa macchina, per lo stesso motivo di prima) e l'hash bcrypt della password dell'admin, mai la password stessa. La unit conserva 90 giorni di storico e segue `:stable`.
+Poi apri `http://<this box>:8080` e accedi come `admin`. I tre secret sono la password del database, la chiave delle password dei dispositivi (fanne un backup fuori da questo dispositivo, per lo stesso motivo di sopra) e l'hash bcrypt della password dell'amministratore, che prende il posto della password stessa. L'unità conserva 90 giorni di storico e segue `:stable`.
 
-PostgreSQL semplice invece di TimescaleDB è la stessa unit con `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` aggiunto a `hotloop.container`. Un file SQLite sono i file in `gateway/sqlite/` e niente dalla directory sopra, perché condividono i nomi delle unit: `hotloop.container` e `hotloop-data.volume`, e due secret, `hotloop-secret-key` e `hotloop-admin-password-hash`.
+Per PostgreSQL semplice al posto di TimescaleDB, aggiungi `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` a `hotloop.container`. Per un file SQLite, usa i file in `gateway/sqlite/` e nulla dalla directory sopra, perché condividono i nomi delle unità: `hotloop.container` e `hotloop-data.volume`, e due secret, `hotloop-secret-key` e `hotloop-admin-password-hash`.
 
 Attivate il timer di Podman una volta per macchina e il Gateway si aggiorna da solo:
 
@@ -106,12 +106,12 @@ Attivate il timer di Podman una volta per macchina e il Gateway si aggiorna da s
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Il container del database non segue `:stable`, così un aggiornamento del database è sempre un passo che fate voi, e un aggiornamento che non riesce ad avviarsi viene annullato. [Aggiornamenti sicuri](/it/install/auto-update/) dice cosa fa un aggiornamento, cosa un rollback non può annullare e come sospendere gli aggiornamenti finché non lo dite voi. Queste sono le unit che sono state eseguite davvero: senza root sotto systemd, compreso un aggiornamento che migra, poi non riesce ad avviarsi e viene annullato. Da allora è stato eseguito anche su hardware reale (2026-11-17).
+Il container del database non segue `:stable`, quindi decidi tu quando avviene un aggiornamento del database, e un aggiornamento che non riesce a partire viene annullato. [Aggiornamenti sicuri](/it/install/auto-update/) spiega cosa fa un aggiornamento, cosa un rollback non può annullare e come sospendere gli aggiornamenti finché non lo dici tu. Queste sono le unità eseguite davvero: senza privilegi con systemd, incluso un aggiornamento che migra, non riesce a partire e torna indietro. Da allora è stato eseguito anche su bare metal (2026-11-17).
 
-## Poi
+## Aggiungi il tuo primo dispositivo e guarda arrivare i tag
 
 Aggiungete un dispositivo, scoprite i suoi tag e guardateli arrivare. [Protocolli](/it/iot/protocols/) dice fin dove è stato provato ogni driver, compresi i due eseguiti su hardware reale il 2026-11-17, S7comm ed EtherNet/IP. Se lo usate sotto EmberCORE, EmberCORE lo trova da solo e lo inoltra all'indirizzo interno al cluster, senza ingress.
 
-## Licenza
+## Usa il Gateway gratis con la HotLoop Source License
 
 HotLoop Gateway è sotto l'HotLoop Source License Agreement 1.0. Sotto l'HotLoop Source License Agreement 1.0, è gratuito da usare e con sorgenti disponibili. Ogni versione passa ad AGPL-3.0 o successiva quattro anni dopo il rilascio. L'uso domestico è gratuito, così come quello di scuole, organizzazioni non profit ed enti pubblici per le proprie attività. Vedete [la pagina della licenza](/it/license/) e [Usare HotLoop in un'azienda](/it/business/).

@@ -1,13 +1,13 @@
 ---
-title: "HotLoop installieren"
-description: "Jedes HotLoop-Produkt installieren: Helm auf k3s oder Kubernetes, oder Podman Quadlet auf einer Box, die dem Stable-Tag folgt und sich selbst updatet."
+title: "HotLoop installieren und Ihre SPS heute lesen"
+description: "Installieren Sie jedes HotLoop-Produkt mit Helm auf k3s oder Podman Quadlet auf einer Box, und jede Box folgt dem Stable-Tag und aktualisiert sich selbst."
 sidebar:
   label: "Installation"
 ---
 
-Ein HotLoop-Produkt läuft auf zwei Arten richtig: mit Helm auf k3s oder jedem Kubernetes, oder mit Podman und Quadlet auf einer Box, die nicht in einem Cluster steckt. Kein Docker, kein Compose und kein loses `podman run` aus einer Shell, die mit der Sitzung stirbt. Ein einfaches `podman run` ist zum Ausprobieren in Ordnung, und die Flow-Seite sagt das auch, aber es ist keine Installation.
+Sie wollen, dass HotLoop Ihre Anlagen ohne lange Einrichtung liest, und zwei echte Installationswege bringen Sie dorthin. Nutzen Sie Helm auf k3s oder einem beliebigen Kubernetes, oder Podman mit Quadlet auf einer Box, die nicht in einem Cluster läuft. Beide laufen weiter, auch wenn die Shell, die sie gestartet hat, längst beendet ist. Ein einfaches `podman run` eignet sich zum Ausprobieren, und die Seite zu Flow sagt das, aber es ist keine Installation.
 
-## Den Weg wählen
+## Wählen Sie den Installationsweg, der zu Ihrer Box passt
 
 | Sie haben | Nutzen Sie | Seite |
 |---|---|---|
@@ -15,7 +15,7 @@ Ein HotLoop-Produkt läuft auf zwei Arten richtig: mit Helm auf k3s oder jedem K
 | Ein Board, ein NUC oder einen kleinen Industrie-PC, ohne Cluster | Podman Quadlet | [Podman Quadlet](/de/install/quadlet/) |
 | Beides, und Sie wollen wissen, wie sich Updates verhalten | | [Sichere Updates](/de/install/auto-update/) |
 
-## Was Sie heute installieren können
+## Installieren Sie heute eines von acht Produkten
 
 | Produkt | Neuestes Release | Helm | Quadlet | Hier starten |
 |---|---|---|---|---|
@@ -28,19 +28,19 @@ Ein HotLoop-Produkt läuft auf zwei Arten richtig: mit Helm auf k3s oder jedem K
 | [HotLoop for CODESYS](/de/codesys/overview/) | {{codesys}} | Ja, oder der EmberCORE App Store | Nein | [HotLoop for CODESYS installieren](/de/codesys/install/) |
 | [HotLoop Transmitter](/de/transmitter/overview/) | 1.3.0 | Nein, es ist eine CODESYS-Bibliothek | Nein, es ist eine CODESYS-Bibliothek | [Transmitter installieren](/de/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway und Relay kommen aus einem Tag, im Gleichschritt, und teilen sich deshalb eine Versionsnummer. Flow, Cascade, HotLoop for CODESYS und Transmitter haben ihre eigene. Die Quadlet-Units von IoT, Edge und Gateway brauchen Podman 5.0 oder neuer, und die des Relays lief auf Podman 4.9.3. Debian Bookworm liefert 4.3 mit, das Quadlet gar nicht kennt, ein Board braucht also Debian Trixie oder neuer.
+HotLoop IoT, Edge, Gateway und Relay kommen im Gleichschritt aus einem Tag und teilen sich deshalb eine Versionsnummer. Flow, Cascade, HotLoop for CODESYS und Transmitter haben jeweils eine eigene. Die Quadlet-Units für IoT, Edge und Gateway brauchen Podman 5.0 oder neuer, und die Unit für Relay lief auf Podman 4.9.3. Debian Bookworm liefert Podman 4.3 ohne Quadlet, also gehört eine kostengünstige Box auf Trixie oder neuer.
 
-## Aus dem EmberNET App Store installieren
+## Installieren Sie über den EmberNET App Store in 1 Minute 7 Sekunden
 
-Auf EmberNET ist die Installation der App Store. Er führt dasselbe Helm-Chart für Sie aus, auf dem Knoten, den Sie wählen. Sie brauchen also kein Chart hinzuzufügen, keine Values-Datei und keine Kommandozeile. Wir haben es auf einem echten Knoten gestoppt: 1 Minute 7 Sekunden vom Öffnen des App Store bis zu Live-Werten auf dem Board.
+Auf EmberNET ist der App Store die Installation. Er führt dasselbe Helm-Chart für Sie auf dem gewählten Knoten aus, sodass Sie Chart, Values-Datei und Kommandozeile überspringen. Wir haben es auf einem echten Knoten gestoppt: 1 Minute 7 Sekunden vom Öffnen des App Stores bis zu Live-Messwerten auf dem Board.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="HotLoop Gateway wird aus dem EmberNET App Store installiert, vom Start bis zu Live-Daten in 1 Minute 7 Sekunden" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNET App Store, start to live data in 1 minute 7 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Ihr Browser kann dieses Video nicht abspielen. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Herunterladen</a>.
 </video>
-<figcaption>Eine Aufnahme, in Echtzeit. Die Uhr läuft ab dem Öffnen des App Store, bis HotLoop Daten liest, und das Warten auf die Installation ist im Vierfachtempo zu sehen.</figcaption>
+<figcaption>One take, real time. The clock runs from the moment the App Store opens until HotLoop is reading data, and the wait for the install is shown at four times speed.</figcaption>
 </figure>
 
 1. Öffnen Sie in EmberCORE den **App Store**.
@@ -73,9 +73,9 @@ Ihr Browser kann dieses Video nicht abspielen. <a href="/embernet-install/instal
 
 Die EmberNET-Dokumentation führt dieselbe Installation Seite für Seite vor: [HotLoop Gateway auf EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
-## Bevor Sie eines in ein echtes Werk stellen
+## Sichern Sie Ihre Daten, bevor sich eine echte Anlage darauf verlässt
 
-- Lesen Sie [das Schreibtor](/de/gateway/write-gate/). Es ist in jedem Produkt gleich, und deshalb bewegt nichts eine Maschine, die Sie nicht scharf geschaltet haben.
-- Legen Sie die Datenbank auf eine USB-SSD und nicht auf die SD-Karte, wenn es ein Board ist. Der Verlauf schreibt den ganzen Tag, jeden Tag, und SD-Karten sterben genau daran.
-- Sichern Sie den Schlüssel für die Gerätepasswörter. Er steckt weder in der Datenbank noch in einem Backup, ist also Teil Ihrer Daten. [Backups](/de/iot/backup/) erklärt, wie.
+- Lesen Sie [das Write Gate](/de/gateway/write-gate/). Es ist in jedem Produkt gleich, und deshalb bewegt nichts eine Maschine, die Sie nicht scharfgestellt haben.
+- Legen Sie die Datenbank auf einer kostengünstigen Box auf eine USB-SSD und nicht auf die SD-Karte. Der Verlauf schreibt den ganzen Tag, jeden Tag, und genau daran nutzen sich SD-Karten ab.
+- Sichern Sie den Schlüssel für die Gerätepasswörter. Er liegt außerhalb der Datenbank und außerhalb eines Backups, gehört also zu Ihren Daten. [Backups](/de/iot/backup/) erklärt, wie.
 - Machen Sie ein Backup, bevor Sie einen Standort auf ein höheres Produkt heben oder über ein Release hinweg aktualisieren, und kopieren Sie es von der Box weg.

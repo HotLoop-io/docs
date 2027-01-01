@@ -1,15 +1,15 @@
 ---
 title: "Installer HotLoop Gateway {{hotloop}} med Helm"
-description: "Installer HotLoop Gateway fra det publiserte Helm-chartet på k3s eller Kubernetes, logg inn og still inn det viktigste før et anlegg ser det."
+description: "Installer HotLoop Gateway fra Helm-chartet på k3s eller Kubernetes, logg inn og sett de få viktige verdiene før et ekte anlegg avhenger av det."
 sidebar:
   label: "Installasjon"
 ---
 
-HotLoop Gateway {{hotloop}} leveres som et containerbilde for amd64 og arm64, rundt 69 MB på amd64 og 65 MB på arm64, og et Helm-chart. Begge lastes ned uten innlogging. Det beholder navnene det kom ut med til og med 4.17.0, bilde `ghcr.io/hotloop-io/hotloop` og chart `hotloop`, så ingen som kjører det må endre noe. Kjører du allerede en eldre versjon? Ikke installer over den. [Oppgradering](/nb/gateway/upgrading/) har veien fra 4.17.0, som er en vanlig `helm upgrade`, og veiene fra 4.16.0 og 4.3.1, som går i etapper.
+Du kan ha Gateway-historikeren i gang på klyngen din i dag. HotLoop Gateway {{hotloop}} leveres som et containerimage for amd64 og arm64, rundt 70 MB på amd64 og 65 MB på arm64, og som et Helm-chart. Begge hentes uten innlogging. Det beholder navnene det kom med gjennom 4.17.0, image `ghcr.io/hotloop-io/hotloop` og chart `hotloop`, så ingen som kjører det må endre noe. Kjører du allerede en eldre utgave? Gå gjennom [Oppgradering](/nb/gateway/upgrading/) i stedet for å installere oppå. Fra 4.17.0 er det en vanlig `helm upgrade`, og fra 4.16.0 og 4.3.1 går det i etapper.
 
-To måter å kjøre det på for alvor: Helm-chartet på hvilket som helst Kubernetes, k3s inkludert, og Podman Quadlet på en boks som ikke er i en klynge, lenger ned. Det finnes ingen Docker- eller Compose-vei, og en bar `podman run` fra et skall som dør med økten er ikke en installasjon.
+To installasjonsveier holder Gateway i gang etter at skallet som startet det er borte: Helm-chartet på hvilket som helst Kubernetes, k3s inkludert, og Podman Quadlet på en boks som ikke står i en klynge, lenger ned. En enkel `podman run` er en rask måte å prøve på, og disse to er installasjonene.
 
-## Helm
+## Installer på en klynge med Helm
 
 ```bash
 helm repo add hotloop https://hotloop.io/hotloop
@@ -18,21 +18,21 @@ helm install hotloop hotloop/hotloop --version {{hotloop}} \
   --namespace hotloop --create-namespace
 ```
 
-Det setter opp Gateway, pluss TimescaleDB 2.30.1 ved siden av på et volum på 20 Gi, med 90 dagers historikk. Databasen er en innstilling, `database.type`: `timescaledb` er standard, `postgresql` kjører vanlig PostgreSQL 17, og `sqlite` kjører Gateway på en fil uten noen databasepod, med én replika og lokal lagring, aldri NFS. Å bytte mellom dem senere er en sikkerhetskopi og en gjenoppretting, fordi den nye databasen starter tom. En boks som allerede har PostgreSQL 16-data går over til 17 ved neste oppgradering uten at du gjør noe, så [les hvordan det går](/nb/gateway/upgrading/#oppgradering-fra-41810) før du rører et anlegg i drift. Chartet lager databasepassordet, MCP-tokenet og et administratorpassord i release-Secret, og gjenbruker dem ved hver oppgradering, så en `helm upgrade` bytter aldri et passord bak ryggen din eller logger deg ut av ditt eget anlegg.
+Det setter opp Gateway, med TimescaleDB 2.30.1 ved siden av på et 20 Gi-volum som holder 90 dagers historikk. Databasen er en innstilling, `database.type`: `timescaledb` er standard, `postgresql` kjører vanlig PostgreSQL 17, og `sqlite` kjører Gateway på en fil uten databasepod i det hele tatt, på én replika og lokal lagring, aldri NFS. Å bytte mellom dem senere er en sikkerhetskopi og en gjenoppretting, fordi den nye databasen starter tom. En boks som allerede har PostgreSQL 16-data går til 17 ved neste oppgradering uten at du kjører noe, så [les hvordan det går](/nb/gateway/upgrading/#oppgradering-fra-41810) før du rører et anlegg i drift. Chartet lager databasepassordet, MCP-tokenet og et administratorpassord i releasens Secret og gjenbruker dem ved hver oppgradering, så en `helm upgrade` beholder hvert passord og holder deg innlogget på ditt eget anlegg.
 
 ## Ta sikkerhetskopi av nøkkelen før du trenger den
 
-Chartet lager også en andre Secret, `<release>-secret-key` (`hotloop-secret-key` med kommandoen over). Den inneholder nøkkelen som krypterer hvert passord HotLoop lagrer for en enhet: `password` for en OPC UA-, MQTT-, HTTP-, MTConnect- eller UniFi-enhet, HTTP- og MTConnect-headerverdier som API-nøkler, passordet til hver annen MQTT-megler oppdagelsen lytter til, og passordet til hvert historian-mål. Nøkkelen ligger aldri i databasen og aldri i en sikkerhetskopi, så en dump som går ut døren på en bærbar inneholder chiffertekst, ikke nøklene til anlegget.
+Chartet lager også en andre Secret, `<release>-secret-key` (`hotloop-secret-key` med kommandoen over). Den holder nøkkelen som krypterer hvert passord HotLoop beholder for en enhet: et OPC UA-, MQTT-, HTTP-, MTConnect- eller UniFi-`password`, HTTP- og MTConnect-headerverdier som API-nøkler, passordet til hver andre MQTT-megler oppdagelsen lytter til, og passordet til hvert historikkmål. Nøkkelen ligger utenfor databasen og utenfor alle sikkerhetskopier, så en dump som forlater bygget på en bærbar PC inneholder chiffertekst og ikke nøklene til anlegget.
 
-Chartet beholder den Secret på tvers av oppgraderinger, og også gjennom en `helm uninstall`, fordi en database som blir liggende på volumet er ubrukelig for påloggingsopplysningene sine uten den. Det betyr også at **nøkkelen er en del av dataene dine.** Start Gateway uten den, og hver enhet med et forseglet passord blir stående nede og prøve på nytt, med en feil som nevner nøkkelen den trenger. En sikkerhetskopi gjenopprettes bare der nøkkelen er montert, og `--restore-from` avviser den ved navn alle andre steder.
+Chartet beholder den Secret gjennom oppgraderinger, og også gjennom en `helm uninstall`, fordi en database som blir liggende på volumet er ubrukelig for legitimasjonen sin uten den. Det betyr også at **nøkkelen er en del av dataene dine.** Start Gateway uten den, og hver enhet med et forseglet passord blir stående nede og prøve på nytt, med en feil som navngir nøkkelen den trenger. En sikkerhetskopi gjenopprettes der nøkkelen er montert, og `--restore-from` avviser den ved navn alle andre steder.
 
-Ta derfor sikkerhetskopi av Secret på samme måte som du tar kopi av klyngens andre hemmeligheter, og oppbevar den et annet sted enn ved siden av sikkerhetskopiene dine. En nøkkel ved siden av sikkerhetskopiene den beskytter, beskytter ingenting.
+Ta derfor sikkerhetskopi av Secret på samme måte som du gjør med klyngens andre hemmeligheter, og hold den unna sikkerhetskopiene dine. En nøkkel ved siden av sikkerhetskopiene den beskytter, beskytter ingenting.
 
 **Rendrer du chartet i stedet for å installere det? Ta med din egen nøkkel.** Nøkkelen lages av et `lookup` som bare en ekte `helm install` eller `helm upgrade` kan gjøre. Alt som kjører `helm template` og anvender resultatet får en ny nøkkel ved hver rendering, og neste synkronisering låser ute alle forseglede passord. Lag en nøkkel med `hotloop gen-secret-key`, legg den i en Secret du styrer selv under nøkkelen `secret.key`, og navngi den Secret i `secretKey.existingSecret`. Helm, Fleet og EmberNET App Store installerer alle på ekte og trenger ikke dette.
 
-En påloggingsopplysning skrevet inn i en URL (`mqtt://user:pass@host`) eller i fritekst forblir i klartekst. Legg den i `password`. [Enhetslegitimasjon](/nb/iot/protocols/#enhetslegitimasjon) har hele listen over hva som krypteres.
+For å få en legitimasjon kryptert, legg den i `password`, for en legitimasjon skrevet inn i en URL (`mqtt://user:pass@host`) eller i fritekst blir liggende i klartekst. [Enhetslegitimasjon](/nb/iot/protocols/#enhetslegitimasjon) har hele listen over hva som krypteres.
 
-## Logg inn
+## Logg inn og åpne den første skjermen
 
 Brukeren er `admin`. Installasjonsnotatene skriver ut kommandoen som leser passordet tilbake:
 
@@ -42,17 +42,17 @@ kubectl -n hotloop get secret hotloop \
 kubectl -n hotloop port-forward svc/hotloop 8080:8080
 ```
 
-Åpne `http://localhost:8080`. Den admin-kontoen er en oppstartskonto, ikke en tilbakestillingsbryter. Når den først finnes, gjør det ingenting å endre `auth.admin.password` og oppgradere, så et passord noen har satt i grensesnittet blir aldri overskrevet av neste utrulling.
+Åpne `http://localhost:8080`. Administratorkontoen er en oppstart og ikke en tilbakestillingsbryter. Når den finnes, endrer ikke `auth.admin.password` og en oppgradering noe, så et passord noen har satt i grensesnittet overlever neste utrulling.
 
-Legg nå til en enhet, oppdag taggene dens og prøv å skrive til en av dem. Det går ikke. Hver tag starter skrivebeskyttet og slås på én om gangen, og `safety.allowWrites` forblir av til du bestemmer at denne poden får flytte maskineri. Ingens første dag med HotLoop bør ende med en presse som gjør noe ingen ba om.
+Legg nå til en enhet, oppdag taggene dens og prøv å skrive til en. Hver tag starter skrivebeskyttet og armeres én om gangen, og `safety.allowWrites` forblir av til du bestemmer at denne poden kan flytte maskineri. Den første dagen din med HotLoop ender med at hver maskin bare gjør det du ba om.
 
 ## Boksens helse og vertsmonteringen
 
 Chartets OPC UA-server leverer også denne boksens egen helse (CPU, minne, disk og sanntidsjitter når en agent skriver filen) til EmberNET-dashbordet, og lager en pålogging for dashbordet som kan lese tagger og verdier og ingenting annet, med passordet lagret i Secret `<release>-opcua-dashboard` på tvers av oppgraderinger. Monteringene er på som standard: chartet monterer vertens rot på `/host` og dens `/proc` på `/host/proc`, begge skrivebeskyttet, og gir ingen ekstra rettigheter. En klynge som håndhever den begrensede Pod Security-profilen avviser en hostPath, så der setter du `opcuaServer.dashboard.boxHealth.enabled: false` for ingen enhet og ingen monteringer, eller `opcuaServer.dashboard.boxHealth.hostMount: false` for å beholde enheten med disk og CPU markert som ugyldig og en beskjed om hva som må monteres. Quadlet-drop-in-filen er `deploy/quadlet/opcua-dashboard.conf`.
 
-## Hva du bør stille inn før et ekte anlegg ser det
+## Sett disse verdiene før et ekte anlegg avhenger av Gateway
 
-Legg dette i en verdifil og installer med `-f`. Ikke stol på `--set` for noe du trenger igjen ved neste oppgradering, for du husker det ikke, og det gjør ikke oppgraderingen heller.
+Legg dem i en verdifil og installer med `-f`. Alt du sender med `--set` er borte ved neste oppgradering, så en innstilling du trenger igjen hører hjemme i en verdifil.
 
 | Verdi | Standard | Hvorfor du endrer den |
 |---|---|---|
@@ -71,11 +71,11 @@ Legg dette i en verdifil og installer med `-f`. Ikke stol på `--set` for noe du
 | `opcuaClient.persistence.enabled` | `false` | Slå den på før du legger til en sikret OPC UA-enhet. Uten den har klientens sertifikater ingen plass å overleve en omstart, og enheten nekter å koble til i stedet for å la deg godkjenne tilliten på begge sider på nytt etter hver ny utrulling. |
 | `ingress` | på, hvilken som helst vert | Ingress svarer på hvilken som helst vert ingress-klassen din betjener. Sett `ingress.hosts[0].host` for å låse den til ett navn, eller `ingress.enabled: false` for ingen. |
 
-Skriving leveres avslått, og det er poenget. Selv med `safety.allowWrites` på er en tag skrivebeskyttet til du slår den på for seg, og hver verdi sjekkes mot tagens område, avvises og klippes aldri. [Skriveporten](/nb/gateway/write-gate/) har hver sjekk, i rekkefølge.
+Hver tag starter skrivebeskyttet, og det beskytter maskinene dine. Selv med `safety.allowWrites` på er en tag skrivebeskyttet til du armerer den for seg, og hver verdi sjekkes mot taggens område og avvises, aldri avkortet. [Skriveporten](/nb/gateway/write-gate/) har hver sjekk, i rekkefølge.
 
-## Podman Quadlet
+## Installer på en boks med Podman Quadlet
 
-For en boks som ikke er i en klynge. Quadlet gjør containerne til ekte systemd-tjenester: de starter ved oppstart uten at noen er logget inn, starter på nytt når de dør og logger til journalen. Det krever **Podman 5.0 eller nyere**. Debian Bookworm leveres med 4.3, som ikke har Quadlet i det hele tatt, så en ARM-boks trenger Debian Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet.
+Bruk Quadlet for en boks som ikke står i en klynge. Det gjør containerne til ekte systemd-tjenester som starter ved oppstart uten at noen er innlogget, starter på nytt når de dør og logger til journalen. Det trenger **Podman 5.0 eller nyere**. Debian Bookworm leveres med Podman 4.3, som ikke har Quadlet, så en rimelig boks hører hjemme på Trixie eller nyere. Legg databasevolumet på en USB-SSD og ikke på SD-kortet.
 
 Enhetene ligger i katalogen `gateway/` i HotLoop-repositoriet, under `deploy/quadlet/`. [Podman Quadlet](/nb/install/quadlet/) forklarer hver fil.
 
@@ -96,9 +96,9 @@ sudo systemctl status hotloop.service hotloop-db.service
 curl -s localhost:8080/api/status
 ```
 
-Åpne så `http://<this box>:8080` og logg inn som `admin`. De tre hemmelighetene er databasepassordet, nøkkelen til enhetspassordene (ta kopi av den et annet sted enn på denne boksen, av samme grunn som over) og bcrypt-hashen av admins passord, aldri selve passordet. Enheten beholder 90 dagers historikk og følger `:stable`.
+Åpne deretter `http://<this box>:8080` og logg inn som `admin`. De tre hemmelighetene er databasepassordet, nøkkelen til enhetspassordene (ta sikkerhetskopi et annet sted enn på denne boksen, av samme grunn som over) og bcrypt-hashen av administratorens passord, som står i stedet for selve passordet. Enheten beholder 90 dagers historikk og følger `:stable`.
 
-Vanlig PostgreSQL i stedet for TimescaleDB er samme enhet med `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` lagt til i `hotloop.container`. En SQLite-fil er filene i `gateway/sqlite/` og ingenting fra katalogen over, fordi de deler enhetsnavn: `hotloop.container` og `hotloop-data.volume`, og to hemmeligheter, `hotloop-secret-key` og `hotloop-admin-password-hash`.
+For vanlig PostgreSQL i stedet for TimescaleDB legger du `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` til `hotloop.container`. For en SQLite-fil bruker du filene i `gateway/sqlite/` og ingenting fra mappen over, fordi de deler enhetsnavn: `hotloop.container` og `hotloop-data.volume`, og to hemmeligheter, `hotloop-secret-key` og `hotloop-admin-password-hash`.
 
 Slå på Podmans timer én gang per boks, så oppdaterer Gateway seg selv:
 
@@ -106,12 +106,12 @@ Slå på Podmans timer én gang per boks, så oppdaterer Gateway seg selv:
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Databasecontaineren følger ikke `:stable`, slik at en databaseoppgradering alltid er et steg du selv tar, og en oppdatering som ikke kan starte rulles tilbake. [Trygge oppdateringer](/nb/install/auto-update/) forteller hva en oppdatering gjør, hva en tilbakerulling ikke kan angre, og hvordan du holder oppdateringer tilbake til du sier fra. Dette er enhetene som faktisk ble kjørt: rootless under systemd, inkludert en oppdatering som migrerer, så ikke kan starte og rulles tilbake. Siden har de også kjørt på bar metall (2026-11-17).
+Databasecontaineren følger ikke `:stable`, så du velger selv når en databaseoppgradering skjer, og en oppdatering som ikke kan starte rulles tilbake. [Trygge oppdateringer](/nb/install/auto-update/) forklarer hva en oppdatering gjør, hva en tilbakerulling ikke kan angre og hvordan du holder oppdateringer tilbake til du sier fra. Dette er enhetene som ble kjørt på ekte: rootless under systemd, også en oppdatering som migrerer, ikke kan starte og rulles tilbake. Det er siden kjørt på bare metal (2026-11-17).
 
-## Deretter
+## Legg til den første enheten din og se taggene komme inn
 
 Legg til en enhet, oppdag taggene dens og se dem komme inn. [Protokoller](/nb/iot/protocols/) sier hvor langt hver driver er prøvd, inkludert de to som kjørte på bar metall 2026-11-17, S7comm og EtherNet/IP. Kjører du det under EmberCORE, finner EmberCORE det selv og proxyer det på adressen inne i klyngen, uten ingress.
 
-## Lisens
+## Bruk Gateway gratis under HotLoop Source License
 
 HotLoop Gateway er under HotLoop Source License Agreement 1.0. Under HotLoop Source License Agreement 1.0 er det gratis å bruke og har tilgjengelig kildekode. Hver versjon går over til AGPL-3.0 eller nyere fire år etter utgivelsen. Bruk hjemme er gratis, og det samme gjelder skoler, ideelle organisasjoner og offentlige organer for deres egen drift. Se [lisenssiden](/nb/license/) og [Bruke HotLoop i en bedrift](/nb/business/).

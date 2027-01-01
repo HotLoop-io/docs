@@ -1,15 +1,15 @@
 ---
-title: "Instalar HotLoop Edge {{hotloop}}"
-description: "Instale HotLoop Edge en k3s con Helm o en un PC industrial con Podman Quadlet. OPC UA y Sparkplug están activos desde el primer arranque."
+title: "Instale HotLoop Edge {{hotloop}} en k3s o PC"
+description: "Instale HotLoop Edge en k3s con Helm o en un PC industrial con Podman Quadlet, con servidor OPC UA y publicación Sparkplug activos desde el primer arranque."
 sidebar:
   label: "Instalación"
 ---
 
-HotLoop Edge se lanzó por primera vez en la 4.18.10. La imagen es `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, compilada para amd64, arm64 y arm/v7, y el chart es `hotloop-edge` en el mismo repositorio Helm que el resto de la gama. Ambos se descargan sin iniciar sesión. No hay camino con Docker ni Compose, y un simple `podman run` desde una shell que muere con la sesión no es una instalación.
+Puede tener Edge leyendo su máquina esa misma hora, y dos vías de instalación lo mantienen en marcha cuando la shell que lo lanzó ya no existe. HotLoop Edge se publicó por primera vez en la 4.18.10. La imagen es `ghcr.io/hotloop-io/hotloop-edge:{{hotloop}}`, compilada para amd64, arm64 y arm/v7, y el chart es `hotloop-edge`, en el mismo repositorio de Helm que el resto de la gama. Ambos se descargan sin inicio de sesión. Un `podman run` sencillo sirve para probar, y las dos vías de abajo son las instalaciones que siguen funcionando.
 
-Un clúster usa Helm. Un PC industrial o una placa ARM económica sin clúster usa Podman Quadlet. La base de datos se elige una sola vez: TimescaleDB (la predeterminada), PostgreSQL normal o un archivo SQLite sin contenedor de base de datos.
+Un clúster usa Helm, y un PC industrial o un equipo de bajo coste sin clúster usa Podman Quadlet. Elige la base de datos una sola vez: TimescaleDB (la predeterminada), PostgreSQL simple o un archivo SQLite sin ningún contenedor de base de datos.
 
-## Helm
+## Instale en un clúster con Helm
 
 ```bash
 helm repo add hotloop https://hotloop.io/hotloop
@@ -18,13 +18,13 @@ helm install hotloop hotloop/hotloop-edge --version {{hotloop}} \
   --namespace hotloop --create-namespace
 ```
 
-Llame a la versión `hotloop` sea cual sea el producto. El nombre de la versión es el que llevan el volumen de la base de datos, los Secrets y el Service, y mantenerlo es lo que permite a un sitio pasar después a un producto superior.
+Llame a la release `hotloop` sea cual sea el producto. El volumen de la base de datos, los Secrets y el Service llevan el nombre de la release, así que conservar el nombre es lo que permite a un sitio subir de producto más adelante.
 
 Eso despliega Edge más TimescaleDB 2.30.1 sobre PostgreSQL 17 a su lado, en un volumen de 20 Gi, con 90 días de historial. El chart genera la contraseña de la base de datos, el token MCP y una contraseña de administrador en el Secret de la versión, y los reutiliza en cada actualización. También genera `<release>-secret-key`, la clave que cifra cada contraseña de dispositivo que guarda HotLoop. Esa clave forma parte de sus datos, y [la página de instalación del Gateway](/es/gateway/install/#haga-copia-de-la-clave-antes-de-necesitarla) explica por qué y cómo guardarla. Es la misma clave.
 
 Para PostgreSQL normal o un archivo SQLite, ponga `database.type` en `postgresql` o `sqlite` al instalar. Un archivo SQLite es un solo escritor en un solo disco local, así que es una réplica y nunca NFS. Cambiar de base de datos más adelante es una copia de seguridad y una restauración, porque la nueva base empieza vacía. [Copias de seguridad](/es/iot/backup/) tiene la restauración.
 
-### Iniciar sesión
+### Inicie sesión y abra la primera pantalla
 
 El usuario es `admin`. Las notas de instalación imprimen el comando que lee la contraseña:
 
@@ -34,11 +34,11 @@ kubectl -n hotloop get secret hotloop \
 kubectl -n hotloop port-forward svc/hotloop 8080:8080
 ```
 
-Abra `http://localhost:8080`. Las escrituras vienen desactivadas: cada tag es de solo lectura hasta que alguien lo arma, y `safety.allowWrites` sigue en `false` hasta que usted decida que esta caja puede mover maquinaria. [La puerta de escritura](/es/gateway/write-gate/) tiene cada comprobación, en orden.
+Abra `http://localhost:8080`. Cada tag arranca en solo lectura hasta que alguien lo arma, y `safety.allowWrites` sigue en `false` hasta que usted decide que este equipo puede mover maquinaria. [La puerta de escritura](/es/gateway/write-gate/) recoge todas las comprobaciones, en orden.
 
-### Qué añade Edge y adónde apuntarlo
+### Apunte el servidor OPC UA y la publicación Sparkplug a su planta
 
-Ambos vienen activados desde la primera instalación, y cada uno queda inactivo hasta que tiene lo que necesita, así que ninguno impide la instalación ni el arranque. Ponga cualquiera de los dos en `false` y no se genera ningún listener, Service, volumen ni Ingress.
+Ambos están activos desde la primera instalación. Cada uno espera en reposo hasta tener lo que necesita, así que ninguno detiene la instalación ni el arranque. Ponga cualquiera de los dos en `false` y no se crea ningún listener, Service, volumen ni Ingress.
 
 **El servidor OPC UA** está activado (`opcuaServer.enabled`), en el puerto 4840, con la autenticación activada y un inicio de sesión `opcua-reader` generado que un administrador ve en Ajustes. Fije `opcuaServer.endpointHost` al nombre con el que un cliente llega a la máquina, para que el certificado coincida. [El servidor OPC UA](/es/edge/opc-ua-server/) explica el modelo de seguridad, y un cliente escribe un tag armado a través de Safe writes.
 
@@ -46,7 +46,7 @@ Ambos vienen activados desde la primera instalación, y cada uno queda inactivo 
 
 **La publicación Sparkplug** está activada (`edgePublish.enabled`) y espera un destino. Fije `edgePublish.broker` y `edgePublish.group`, o haga que un administrador los introduzca en Ajustes, "Adónde van las alarmas y las lecturas" (lo que se guarda ahí prevalece sobre los valores, y el publicador del edge lo toma en el siguiente reinicio). Fije también `edgePublish.node`, o el id del nodo será el nombre de la release. La cola de reenvío vive en un volumen de 1 Gi, `edgePublish.queueMaxBytes` vale por defecto 64 MiB (unas 248 000 lecturas: unos dos minutos a 2000 lecturas por segundo, con unos 240 bytes por lectura), y al superarlo se descartan las lecturas más antiguas y se cuentan. `0` es sin límite, y una caída lo bastante larga llena entonces el volumen. La publicación en el edge necesita `replicaCount` 1, y el chart se niega a generarse en otro caso. [Publicación en el edge y store-and-forward](/es/edge/edge-publish/) explica qué hace cuando el enlace de subida se cae.
 
-### Qué configurar antes de que lo vea una planta real
+### Ajuste estos valores antes de que una planta real dependa de Edge
 
 | Valor | Predeterminado | Por qué tocarlo |
 |---|---|---|
@@ -59,9 +59,9 @@ Ambos vienen activados desde la primera instalación, y cada uno queda inactivo 
 | `opcuaClient.persistence.enabled` | `false` | Actívelo antes de añadir un dispositivo OPC UA seguro, para que los certificados del cliente sobrevivan a un reinicio. |
 | `secretKey.existingSecret` | vacío | Un Secret que usted gestiona con la clave de contraseñas de dispositivo. Póngalo si genera el chart con `helm template`. |
 
-## Podman Quadlet
+## Instale en un PC con Podman Quadlet
 
-Quadlet convierte los contenedores en verdaderos servicios de systemd: arrancan al iniciar sin nadie conectado, se reinician cuando mueren y registran en el journal. Necesita **Podman 5.0 o posterior**. Debian Bookworm trae la 4.3, que no tiene Quadlet en absoluto, así que una placa necesita Debian Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD.
+Quadlet convierte los contenedores en servicios systemd de verdad. Arrancan con el equipo sin nadie conectado, se reinician si caen y escriben en el journal. Necesita **Podman 5.0 o superior**. Debian Bookworm trae Podman 4.3, que no tiene Quadlet, así que un equipo de bajo coste debe pasar a Trixie o posterior. Ponga el volumen de la base de datos en un SSD USB y no en la tarjeta SD.
 
 Las unidades están en el directorio `edge/` del repositorio de HotLoop, dentro de `deploy/quadlet/`, y tienen los mismos nombres que las de IoT y el Gateway. [Podman Quadlet](/es/install/quadlet/) explica cada archivo.
 
@@ -82,11 +82,11 @@ sudo systemctl status hotloop.service hotloop-db.service
 curl -s localhost:8080/api/status
 ```
 
-Después abra `http://<this box>:8080` e inicie sesión como `admin`. Guarde una copia de la clave en un lugar que no sea esta caja, porque perderla significa volver a escribir cada contraseña de dispositivo.
+Luego abra `http://<this box>:8080` e inicie sesión como `admin`. Guarde una copia de la clave fuera de este equipo: con la clave nunca tendrá que volver a escribir la contraseña de un dispositivo.
 
-La unidad solo publica el puerto 8080. El servidor OPC UA (4840) y el broker MQTT integrado (1883) están activados dentro del contenedor. Para llegar a cualquiera de los dos desde fuera de la máquina, añada una línea `PublishPort=` para él en `hotloop.container`. La unidad Quadlet conserva 90 días de historial por defecto, igual que el chart.
+La unidad publica el puerto 8080. El servidor OPC UA (4840) y el broker MQTT integrado (1883) están activos dentro del contenedor, y una línea `PublishPort=` en `hotloop.container` llega a cualquiera de los dos desde fuera del equipo. La unidad Quadlet conserva 90 días de historial de forma predeterminada, igual que el chart.
 
-¿Quiere PostgreSQL normal en Edge? Es la unidad de TimescaleDB con `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` añadido a `hotloop.container`. ¿Quiere un archivo SQLite? Use los archivos de `edge/sqlite/` y nada del directorio superior, porque comparten nombres de unidad: son `hotloop.container` y `hotloop-data.volume`, y dos secrets, `hotloop-secret-key` y `hotloop-admin-password-hash`.
+Para PostgreSQL simple, tome la unidad de TimescaleDB y añada `Environment=HOTLOOP_HISTORIAN_TIMESCALE=false` a `hotloop.container`. Para un archivo SQLite, use los archivos de `edge/sqlite/` y nada del directorio superior, porque comparten nombres de unidad: `hotloop.container`, `hotloop-data.volume` y dos secretos, `hotloop-secret-key` y `hotloop-admin-password-hash`.
 
 La unidad sigue `:stable`, y Podman la actualiza cuando el temporizador está activado:
 
@@ -94,16 +94,16 @@ La unidad sigue `:stable`, y Podman la actualiza cuando el temporizador está ac
 sudo systemctl enable --now podman-auto-update.timer
 ```
 
-Una imagen nueva migra la base de datos al arrancar, y si no puede arrancar, Podman vuelve a poner la anterior. El contenedor de la base de datos no sigue `:stable`, así que una actualización de la base de datos siempre es un paso que usted da. [Actualizaciones seguras](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer un retroceso y cómo retener las actualizaciones hasta que usted diga. Haga una copia de seguridad antes de activar las actualizaciones.
+Una imagen nueva migra la base de datos al arrancar, y si no puede iniciar, Podman devuelve la anterior. El contenedor de la base de datos no sigue a `:stable`, así que usted decide cuándo se actualiza la base de datos. [Actualizaciones seguras](/es/install/auto-update/) explica qué hace una actualización, qué no puede deshacer una reversión y cómo retener las actualizaciones hasta que usted diga. Haga una copia de seguridad antes de activar las actualizaciones.
 
-## Pasar a un producto superior
+## Suba de producto sin perder el historial
 
-De IoT a Edge y al Gateway se conserva cada dispositivo, tag, entidad, automatización, alarma, usuario y hora de historial. En Quadlet consiste en copiar el `hotloop.container` y el `hotloop-db.container` del producto mayor sobre los suyos, y [la gama](/es/products/) tiene la forma con Helm. El cambio se ha probado en Quadlet, de IoT a Edge y al Gateway sobre un mismo volumen de base de datos, y como `helm upgrade` en un clúster real. Volver a un producto inferior no es un cambio que convenga hacer en una caja que le importa, así que haga antes una copia de seguridad.
+Pasar de IoT a Edge y al Gateway conserva cada dispositivo, tag, entidad, automatización, alarma, usuario y hora de historial. En Quadlet consiste en copiar `hotloop.container` y `hotloop-db.container` del producto mayor sobre los suyos, y [la gama](/es/products/) tiene la forma con Helm. El paso se ha ejecutado en Quadlet, de IoT a Edge y al Gateway sobre un mismo volumen de base de datos, y como `helm upgrade` en un clúster real. Haga antes una copia de seguridad y deje el equipo en su producto una vez que haya subido.
 
-## Hasta dónde se ha probado
+## Probado bajo systemd y en hardware real
 
-Las unidades Quadlet de Edge se han ejecutado bajo systemd, sin root, incluida una actualización que migra, no puede arrancar y se revierte. Una placa real bajo systemd como root y las imágenes arm de 32 bits se han ejecutado en hardware real, en bare metal (2026-11-17).
+Las unidades Quadlet de Edge se han ejecutado bajo systemd, sin privilegios, incluida una actualización que migra, no puede iniciar y se revierte. Un equipo real de bajo coste con systemd como root y las imágenes arm de 32 bits se han ejecutado en hardware real, en bare metal (2026-11-17).
 
-## Licencia
+## Use Edge gratis con la HotLoop Source License
 
 HotLoop Edge está bajo el HotLoop Source License Agreement 1.0. Bajo el HotLoop Source License Agreement 1.0, es de uso gratuito y de código disponible. Cada versión pasa a AGPL-3.0 o posterior cuatro años después de su publicación. El uso doméstico es gratuito, y también el de escuelas, organizaciones sin ánimo de lucro y organismos públicos para su propia actividad. Consulte [la página de licencia](/es/license/) y [Usar HotLoop en una empresa](/es/business/).

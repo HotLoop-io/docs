@@ -1,13 +1,13 @@
 ---
-title: "Cài đặt HotLoop"
-description: "Cách cài đặt từng sản phẩm HotLoop: Helm trên k3s hoặc Kubernetes, hoặc Podman Quadlet trên thiết bị bám theo thẻ stable và tự cập nhật."
+title: "Cài HotLoop và đọc PLC của bạn ngay hôm nay"
+description: "Cài mọi sản phẩm HotLoop bằng Helm trên k3s hoặc Podman Quadlet trên một thiết bị, để mỗi thiết bị theo tag stable và tự cập nhật."
 sidebar:
   label: "Cài đặt"
 ---
 
-Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s hoặc bất kỳ Kubernetes nào, hoặc Podman với Quadlet trên một thiết bị không nằm trong cụm. Không Docker, không Compose, và không `podman run` lẻ từ một shell chết cùng phiên. Một lệnh `podman run` thông thường dùng để thử thì được, và trang của Flow cũng nói vậy, nhưng đó không phải cài đặt.
+Bạn muốn HotLoop đọc thiết bị của mình mà không phải thiết lập dài dòng, và có hai cách cài đặt thực thụ giúp bạn làm được. Dùng Helm trên k3s hoặc bất kỳ Kubernetes nào, hoặc dùng Podman với Quadlet trên thiết bị không nằm trong cụm. Cả hai đều tiếp tục chạy sau khi shell đã khởi động chúng đóng lại. Lệnh `podman run` đơn giản là cách nhanh để dùng thử, và trang Flow cũng nói vậy, nhưng đó không phải là cài đặt.
 
-## Chọn cách
+## Chọn cách cài đặt phù hợp với thiết bị của bạn
 
 | Bạn có | Dùng | Trang |
 |---|---|---|
@@ -15,7 +15,7 @@ Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s
 | Một bo mạch, một NUC hoặc một máy tính công nghiệp nhỏ, không có cụm | Podman Quadlet | [Podman Quadlet](/vi/install/quadlet/) |
 | Cái nào cũng được, và bạn muốn biết các bản cập nhật hoạt động ra sao | | [Cập nhật an toàn](/vi/install/auto-update/) |
 
-## Những gì bạn cài được hôm nay
+## Cài ngay hôm nay bất kỳ sản phẩm nào trong tám sản phẩm
 
 | Sản phẩm | Bản phát hành mới nhất | Helm | Quadlet | Bắt đầu từ đây |
 |---|---|---|---|---|
@@ -28,19 +28,19 @@ Có hai cách để chạy một sản phẩm HotLoop cho thật: Helm trên k3s
 | [HotLoop for CODESYS](/vi/codesys/overview/) | {{codesys}} | Có, hoặc App Store của EmberCORE | Không | [Cài đặt HotLoop for CODESYS](/vi/codesys/install/) |
 | [HotLoop Transmitter](/vi/transmitter/overview/) | 1.3.0 | Không, nó là một thư viện CODESYS | Không, nó là một thư viện CODESYS | [Cài đặt Transmitter](/vi/transmitter/install/) |
 
-HotLoop IoT, Edge, Gateway và Relay ra từ cùng một tag, đồng bộ, nên chung một số phiên bản. Flow, Cascade, HotLoop for CODESYS và Transmitter có số riêng. Các đơn vị Quadlet của IoT, Edge và Gateway cần Podman 5.0 trở lên, còn đơn vị của relay đã được chạy trên Podman 4.9.3. Debian Bookworm đi kèm bản 4.3, hoàn toàn không có Quadlet, nên một bo mạch cần Debian Trixie trở lên.
+HotLoop IoT, Edge, Gateway và Relay ra từ cùng một tag, đồng bộ với nhau, nên dùng chung số phiên bản. Flow, Cascade, HotLoop for CODESYS và Transmitter mỗi sản phẩm có số riêng. Các đơn vị Quadlet của IoT, Edge và Gateway cần Podman 5.0 trở lên, còn đơn vị của Relay đã được chạy trên Podman 4.9.3. Debian Bookworm đi kèm Podman 4.3 vốn không có Quadlet, vì vậy thiết bị giá rẻ nên dùng Trixie trở lên.
 
-## Cài đặt từ EmberNET App Store
+## Cài từ App Store của EmberNET trong 1 phút 7 giây
 
-Trên EmberNET, cài đặt chính là App Store. Nó chạy giúp bạn cùng một biểu đồ Helm trên nút bạn chọn, nên không cần thêm biểu đồ, không cần tệp giá trị và không cần dòng lệnh. Chúng tôi đã bấm giờ trên một nút thật: 1 phút 7 giây từ lúc mở App Store đến khi bảng hiện số đọc trực tiếp.
+Trên EmberNET, App Store chính là bước cài đặt. Nó chạy thay bạn cùng một Helm chart trên nút bạn chọn, nên bạn bỏ qua chart, tệp giá trị và dòng lệnh. Chúng tôi đã đo trên một nút thật: 1 phút 7 giây từ lúc mở App Store đến khi có số liệu trực tiếp trên bảng.
 
 <figure>
-<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Cài đặt HotLoop Gateway từ EmberNET App Store, từ lúc bắt đầu đến dữ liệu trực tiếp trong 1 phút 7 giây" style="width:100%;height:auto;aspect-ratio:16/9">
+<video controls preload="none" playsinline width="1920" height="1080" poster="/embernet-install/poster.webp" aria-label="Installing HotLoop Gateway from the EmberNET App Store, start to live data in 1 minute 7 seconds" style="width:100%;height:auto;aspect-ratio:16/9">
 <source src="/embernet-install/install-hotloop-on-embernet.mp4" type="video/mp4" />
 <source src="/embernet-install/install-hotloop-on-embernet.webm" type="video/webm" />
 Trình duyệt của bạn không phát được video này. <a href="/embernet-install/install-hotloop-on-embernet.mp4">Tải xuống</a>.
 </video>
-<figcaption>Một lần quay liền mạch, theo thời gian thực. Đồng hồ chạy từ lúc mở App Store đến khi HotLoop đọc được dữ liệu, và phần chờ cài đặt được chiếu nhanh gấp bốn lần.</figcaption>
+<figcaption>One take, real time. The clock runs from the moment the App Store opens until HotLoop is reading data, and the wait for the install is shown at four times speed.</figcaption>
 </figure>
 
 1. Trong EmberCORE, mở **App Store**.
@@ -73,9 +73,9 @@ Trình duyệt của bạn không phát được video này. <a href="/embernet-
 
 Tài liệu EmberNET cũng hướng dẫn cùng cách cài đặt này theo từng trang: [HotLoop Gateway trên EmberNET](https://embernet.ai/docs/app-store/hotloop).
 
-## Trước khi đưa một sản phẩm vào nhà máy thật
+## Bảo vệ dữ liệu trước khi một nhà máy thật phụ thuộc vào nó
 
-- Hãy đọc [cổng ghi](/vi/gateway/write-gate/). Nó giống nhau ở mọi sản phẩm, và đó là lý do không gì điều khiển được một máy mà bạn chưa cho phép.
-- Đặt cơ sở dữ liệu trên SSD USB chứ không phải thẻ SD, nếu là bo mạch. Lịch sử ghi cả ngày, mỗi ngày, và thẻ SD chết chính vì điều đó.
-- Sao lưu khóa mật khẩu thiết bị. Nó không nằm trong cơ sở dữ liệu và không nằm trong bản sao lưu, nên nó là một phần dữ liệu của bạn. [Sao lưu](/vi/iot/backup/) giải thích cách làm.
+- Hãy đọc [cổng ghi](/vi/gateway/write-gate/). Cổng này giống nhau ở mọi sản phẩm, và nhờ nó không gì làm máy chuyển động nếu bạn chưa kích hoạt.
+- Trên thiết bị giá rẻ, hãy đặt cơ sở dữ liệu trên SSD USB thay vì thẻ SD. Lịch sử được ghi suốt ngày, ngày nào cũng vậy, và thẻ SD hao mòn đúng vì điều đó.
+- Hãy sao lưu khóa mật khẩu thiết bị. Khóa nằm ngoài cơ sở dữ liệu và ngoài bản sao lưu, nên nó là một phần dữ liệu của bạn. Trang [Sao lưu](/vi/iot/backup/) giải thích cách làm.
 - Sao lưu trước khi nâng một địa điểm lên sản phẩm cao hơn hoặc nâng cấp qua một bản phát hành, và chép nó ra ngoài thiết bị.
