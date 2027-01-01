@@ -85,25 +85,31 @@ Per lo stesso motivo il registro trattiene un passaggio a unavailable o unknown 
 ## Restringi la lista per posto, entità, persona, tipo o ora
 
 * **Dove:** un nodo dell'albero dell'impianto e tutto ciò che c'è sotto. HotLoop trasforma un posto in ogni nome con cui le tracce lo conoscono:
-  * Le entità che ci sono, per il loro posto, altrimenti quello del loro dispositivo, la stessa regola della schermata Entità.
-  * I dispositivi che ci sono e ogni tag che portano.
-  * Gli allarmi su quei tag.
-  * Le automazioni con un trigger su una qualsiasi di queste cose.
-  * Il nodo stesso, per i suoi cambi di configurazione.
-  * Un'esecuzione di automazione è anche in un posto se vi ha scritto mentre girava, qualunque cosa l'abbia fatta scattare.
+
+* Le entità che ci sono, per il loro posto, altrimenti quello del loro dispositivo, la stessa regola della schermata Entità.
+* I dispositivi che ci sono e ogni tag che portano.
+* Gli allarmi su quei tag.
+* Le automazioni con un trigger su una qualsiasi di queste cose.
+* Il nodo stesso, per i suoi cambi di configurazione.
+* Un'esecuzione di automazione è anche in un posto se vi ha scritto mentre girava, qualunque cosa l'abbia fatta scattare.
+
 * **Eventi UniFi:** gli eventi di una console UniFi si trovano dalla rete, non da qualcosa che una persona ha collocato nell'albero. Appartengono allo switch a cui è appeso un dispositivo collegato e a ogni switch tra esso e il gateway. Uno switch che cade compare quindi sotto ogni linea che alimenta. Una console collocata nell'albero trova gli eventi su tutto ciò che ha adottato. Vedi [UniFi Network](/it/iot/unifi/#eventi).
 * **Entità:** lo stesso, per una sola entità. Trova:
-  * I suoi cambi di stato.
-  * Le scritture su di essa e sui suoi tag.
-  * I suoi allarmi.
-  * Le regole che fa scattare o che vi hanno scritto.
-  * I cambi di configurazione su di essa o sui suoi tag.
-  * Un'entità cancellata nel frattempo si trova ancora con il nome che aveva.
+
+* I suoi cambi di stato.
+* Le scritture su di essa e sui suoi tag.
+* I suoi allarmi.
+* Le regole che fa scattare o che vi hanno scritto.
+* I cambi di configurazione su di essa o sui suoi tag.
+* Un'entità cancellata nel frattempo si trova ancora con il nome che aveva.
+
 * **Chi:** una parte dell'attore, senza distinguere le maiuscole. Esempi:
-  * `alice`.
-  * `automation:cooldown`, cioè le esecuzioni della regola e ogni scrittura che ha fatto.
-  * `mcp:`, cioè tutto ciò che ha fatto un qualsiasi agente.
-  * Un cambio di stato che l'apparecchiatura ha fatto da sola non ha attore.
+
+* `alice`.
+* `automation:cooldown`, cioè le esecuzioni della regola e ogni scrittura che ha fatto.
+* `mcp:`, cioè tutto ciò che ha fatto un qualsiasi agente.
+* Un cambio di stato che l'apparecchiatura ha fatto da sola non ha attore.
+
 * **Tipi:** uno qualsiasi dei tipi della tabella sopra.
 * **Quando:** `from` e `to`.
 

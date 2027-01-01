@@ -4,7 +4,7 @@ description: "Ein Broker im selben Prozess, sodass eine kleine Box die ganze Ins
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite behandelt auch einige Dinge, die neuer sind als HotLoop core 4.33.1, das aktuelle Release. Teile davon sind in Ihrer Installation womöglich noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Eine kleine Installation sollte keine zweite Box nur für MQTT brauchen. Darum betreibt HotLoop seit 4.11.0 einen eigenen MQTT-Broker im selben Prozess. Er ist standardmäßig aktiv (`HOTLOOP_BROKER_ENABLED`), im Binary und im Helm-Chart. Er lauscht auf :1883.
@@ -62,7 +62,7 @@ Der eigene Client von HotLoop an diesem Broker ist der Discovery-Listener und di
 
 ## Broker-Verbindungen mit TLS verschlüsseln
 
-Ein unverschlüsselter TCP-Listener (`HOTLOOP_BROKER_LISTEN_ADDR`, Standard `:1883`) ist immer verfügbar, sobald der Broker aktiv ist. Setzen Sie `HOTLOOP_BROKER_TLS_ENABLED=true`, um einen zweiten, unabhängigen Listener hinzuzufügen. Richten Sie `HOTLOOP_BROKER_TLS_CERT_FILE` und `HOTLOOP_BROKER_TLS_KEY_FILE` auf sein Zertifikat und seinen Schlüssel. Der Listener ist `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, Standard `:8883`. Beide Listener laufen gleichzeitig, wenn TLS aktiv ist, und nichts schließt den unverschlüsselten. Um nur TLS zu erlauben, erzwingen Sie es auf der Netzwerkebene, mit einer NetworkPolicy oder einer Firewall-Regel. Die weitergehende Netzwerkfreigabe überlässt das Chart ebenso `networkPolicy.ingress`.
+Ein einfacher TCP-Listener (`HOTLOOP_BROKER_LISTEN_ADDR`, standardmäßig `:1883`) ist immer verfügbar, sobald der Broker aktiviert ist. Setzen Sie `HOTLOOP_BROKER_TLS_ENABLED=true`, um einen zweiten, unabhängigen Listener hinzuzufügen, und richten Sie `HOTLOOP_BROKER_TLS_CERT_FILE` und `HOTLOOP_BROKER_TLS_KEY_FILE` auf sein Zertifikat und seinen Schlüssel. Der Listener ist `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, standardmäßig `:8883`. Beide Listener laufen gleichzeitig, wenn TLS aktiviert ist, und nichts schließt den unverschlüsselten. Um nur TLS zu erlauben, erzwingen Sie es auf der Netzwerkebene, mit einer NetworkPolicy oder einer Firewall-Regel. Das Chart überlässt die weitere Netzwerkfreigabe auf dieselbe Weise `networkPolicy.ingress`.
 
 Ein Broker, der Zugangsdaten nur im Klartext akzeptiert, hat dasselbe Problem wie ein SMTP-Kanal, der das tut. Hier ist das Problem direkter, weil dieser Prozess das Passwort abfragt. Der TLS-Listener ist ein zweiter, getrennter Socket. Mosquitto, EMQX und die meisten MQTT-Broker nutzen dieselbe Form für einen Klartext-Port neben einem TLS-Port. Das passt zu MQTT, das kein weit verbreitetes eigenes In-Band-Upgrade hat.
 
@@ -70,7 +70,7 @@ HotLoop erzeugt kein eigenes Zertifikat, weder selbstsigniert noch anderweitig, 
 
 ## Den Broker ohne Neustart aus- und einschalten
 
-Ein Administrator schaltet den Broker unter Settings, Built-in services aus oder wieder ein. Das `save_settings` von MCP tut dasselbe mit `ui.brokerEnabled`, true oder false. Ausgeschaltet schließt es den MQTT-Port und trennt jeden Client. Die Geräte, die über den Broker kamen, lesen sich als bad, mit dem Hinweis, dass ihr Broker hier nicht läuft. Eingeschaltet öffnet es den Port wieder mit einem neuen internen Login. Discovery lauscht wieder, und diese Geräte verbinden sich neu, ohne Neustart. Die in HotLoop angelegten Anmeldungen bleiben erhalten. Die Wahl liegt in der Datenbank und hat Vorrang vor `HOTLOOP_BROKER_ENABLED`. Sie übersteht einen Neustart und ein Upgrade. Die Variable ist nur der Standard für eine Installation, die nie gewählt hat. Der Eintrag zeigt, ob der Broker läuft. Ist er an und läuft nicht, steht dort der Grund, zum Beispiel dass ein anderer Broker auf der Box seinen Port belegt. Jede Änderung steht mit dem Urheber im Systemlog.
+Ein Administrator schaltet den Broker in Einstellungen, Eingebaute Dienste aus oder wieder ein. `save_settings` von MCP tut dasselbe mit `ui.brokerEnabled`, true oder false. Ihn auszuschalten schließt den MQTT-Port und trennt jeden Client, und die Geräte, die über den Broker kamen, lesen sich schlecht und sagen, dass ihr Broker hier nicht läuft. Beim Einschalten öffnet sich der Port wieder, mit einem neuen internen Login. Die Erkennung lauscht wieder, und diese Geräte verbinden sich ohne Neustart neu, und die in HotLoop angelegten Logins bleiben erhalten. Die Wahl wird in der Datenbank gehalten und gewinnt gegen `HOTLOOP_BROKER_ENABLED`, und sie übersteht einen Neustart und ein Upgrade. Die Variable ist nur der Standard für eine Installation, die nie gewählt hat. Der Eintrag zeigt, ob der Broker läuft, und wenn er an ist und nicht läuft, sagt er warum, etwa dass ein anderer Broker auf der Box seinen Port hält. Jede Änderung steht mit dem, der sie gemacht hat, im Systemprotokoll.
 
 ## Einstellungen, die den Broker steuern
 

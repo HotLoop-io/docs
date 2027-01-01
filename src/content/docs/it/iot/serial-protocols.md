@@ -20,11 +20,13 @@ Il driver copre le apparecchiature che parlano righe di testo o semplici frame s
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | una porta seriale di questa macchina, come un adattatore USB |
 
 3. Scegli le opzioni, per esempio `{"definition":"denon-avr-telnet"}`. Tutte le opzioni sono qui sotto.
-   * `definition` è l'id.
-   * `version` fissa una versione, e vuoto significa la più recente.
-   * `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) sostituisce le impostazioni di linea proprie della definizione.
-   * `username`, `password` e `setId` vanno allo script della definizione, che li legge come `opts.username`, `opts.password` e `opts.id`.
-   * `staleSeconds` fa leggere non valido uno stato più vecchio di quel tempo.
+
+* `definition` è l'id.
+* `version` fissa una versione, e vuoto significa la più recente.
+* `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) sostituisce le impostazioni di linea proprie della definizione.
+* `username`, `password` e `setId` vanno allo script della definizione, che li legge come `opts.username`, `opts.password` e `opts.id`.
+* `staleSeconds` fa leggere non valido uno stato più vecchio di quel tempo.
+
 4. Aggiungi i tag. L'indirizzo di un tag è uno **stato** che la definizione legge (`power`, `volume`). Può anche essere un'**azione** che la definizione invia, per esempio `action:power_on` e `action:output_set?id=3` con parametri fissi. Uno stato è di sola lettura, a meno che un'azione della definizione dica che lo `sets`. Scrivere il tag invia allora quell'azione con il valore scritto. Sfoglia elenca ogni stato e ogni azione della definizione.
 
 La stessa definizione gira invariata su un socket, su un adattatore seriale di rete e su una porta seriale USB: cambiano solo l'indirizzo e le impostazioni di linea. Un dispositivo può tacere mentre la sua linea resta su. HotLoop dichiara la linea caduta quando il dispositivo non ha detto nulla per tre volte la sua lettura più lenta, e il runtime si riconnette allora, come per ogni driver.

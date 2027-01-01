@@ -20,11 +20,13 @@ description: "AV 리시버, 프로젝터, 디스플레이, 매트릭스, 조명,
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | USB 어댑터 같은, 이 장비의 시리얼 포트 |
 
 3. 옵션을 고릅니다. 예를 들어 `{"definition":"denon-avr-telnet"}`입니다. 모든 옵션은 아래에 있습니다.
-   * `definition`은 ID입니다.
-   * `version`은 버전을 고정하며, 비어 있으면 최신입니다.
-   * `transport`(`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`)는 정의 자체의 회선 설정을 덮어씁니다.
-   * `username`, `password`, `setId`는 정의의 스크립트로 가며, 스크립트는 이를 `opts.username`, `opts.password`, `opts.id`로 읽습니다.
-   * `staleSeconds`는 그보다 오래된 상태를 불량으로 읽게 합니다.
+
+* `definition`은 ID입니다.
+* `version`은 버전을 고정하며, 비어 있으면 최신입니다.
+* `transport`(`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`)는 정의 자체의 회선 설정을 덮어씁니다.
+* `username`, `password`, `setId`는 정의의 스크립트로 가며, 스크립트는 이를 `opts.username`, `opts.password`, `opts.id`로 읽습니다.
+* `staleSeconds`는 그보다 오래된 상태를 불량으로 읽게 합니다.
+
 4. 태그를 추가합니다. 태그의 주소는 정의가 읽는 **상태**(`power`, `volume`)입니다. 정의가 보내는 **동작**일 수도 있습니다. `action:power_on`과, 고정 파라미터가 있는 `action:output_set?id=3`이 그 예입니다. 정의 안의 동작이 그 상태를 `sets`한다고 말하지 않는 한 상태는 읽기 전용입니다. 그렇다면 태그에 쓰면 쓴 값과 함께 그 동작이 전송됩니다. Browse는 정의의 모든 상태와 동작을 나열합니다.
 
 같은 정의가 소켓, 네트워크 시리얼 어댑터, USB 시리얼 포트에서 그대로 동작합니다. 바뀌는 것은 주소와 회선 설정뿐입니다. 장치는 회선이 살아 있는 채로 조용해질 수 있습니다. HotLoop은 장치가 가장 느린 폴링의 세 배 동안 아무 말도 하지 않으면 회선이 내려갔다고 봅니다. 그러면 런타임은 다른 모든 드라이버와 마찬가지로 다시 연결합니다.

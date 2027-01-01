@@ -4,7 +4,7 @@ description: "Laissez un agent lire toute l'usine et ne toucher que ce que vous 
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Vos agents peuvent lire et piloter l'usine par une seule porte auditée. Le Gateway parle MCP dans les deux sens : un agent appelle HotLoop, et une règle d'automatisation appelle un outil ailleurs.

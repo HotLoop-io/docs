@@ -4,7 +4,7 @@ description: "Cho phép một tác tử đọc toàn bộ nhà máy và chỉ ch
 ---
 
 :::note[Bao gồm cả phần sắp ra mắt]
-Trang này cũng bao gồm một vài điều mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Tác nhân của bạn có thể đọc và điều khiển nhà máy qua một cánh cửa duy nhất có kiểm toán. Gateway nói MCP theo cả hai chiều, nên một tác nhân gọi HotLoop và một quy tắc tự động hóa gọi một công cụ ở nơi khác.

@@ -4,7 +4,7 @@ description: "Un broker nello stesso processo, così una piccola macchina può e
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 Una piccola installazione non dovrebbe aver bisogno di un secondo dispositivo solo per MQTT. Per questo HotLoop esegue il proprio broker MQTT nello stesso processo, dalla 4.11.0. È attivo per impostazione predefinita (`HOTLOOP_BROKER_ENABLED`), nel binario e nel chart Helm. Ascolta su :1883.
@@ -62,7 +62,7 @@ Il client di HotLoop su questo broker è il listener di discovery e i driver dei
 
 ## Cifra le connessioni del broker con TLS
 
-Un listener TCP in chiaro (`HOTLOOP_BROKER_LISTEN_ADDR`, predefinito `:1883`) è sempre disponibile una volta attivato il broker. Imposta `HOTLOOP_BROKER_TLS_ENABLED=true` per aggiungere un secondo listener, indipendente. Punta `HOTLOOP_BROKER_TLS_CERT_FILE` e `HOTLOOP_BROKER_TLS_KEY_FILE` al suo certificato e alla sua chiave. Il listener è `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, predefinito `:8883`. Entrambi i listener funzionano insieme quando TLS è attivo, e nulla chiude quello in chiaro. Per consentire solo TLS, imponilo a livello di rete, con una NetworkPolicy o una regola del firewall. Il chart lascia allo stesso modo l'esposizione di rete più ampia a `networkPolicy.ingress`.
+Un listener TCP in chiaro (`HOTLOOP_BROKER_LISTEN_ADDR`, predefinito `:1883`) è sempre disponibile una volta attivato il broker. Imposta `HOTLOOP_BROKER_TLS_ENABLED=true` per aggiungere un secondo listener, indipendente, e punta `HOTLOOP_BROKER_TLS_CERT_FILE` e `HOTLOOP_BROKER_TLS_KEY_FILE` al suo certificato e alla sua chiave. Il listener è `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, predefinito `:8883`. Entrambi i listener funzionano insieme quando TLS è attivo, e nulla chiude quello in chiaro. Per consentire solo TLS, imponilo a livello di rete, con una NetworkPolicy o una regola del firewall. Il chart lascia allo stesso modo l'esposizione di rete più ampia a `networkPolicy.ingress`.
 
 Un broker che accetta le credenziali solo in chiaro ha lo stesso problema di un canale SMTP che fa lo stesso. Qui il problema è più diretto, perché è questo processo a chiedere la password. Il listener TLS è un secondo socket, separato. Mosquitto, EMQX e la maggior parte dei broker MQTT usano la stessa forma per una porta in chiaro accanto a una TLS. Si adatta a MQTT, che non ha un upgrade in banda diffusamente implementato.
 
@@ -70,7 +70,7 @@ HotLoop non genera alcun certificato proprio, autofirmato o di altro tipo, perch
 
 ## Spegni e riaccendi il broker senza riavvio
 
-Un amministratore spegne o riaccende il broker in Settings, Built-in services. Il `save_settings` di MCP fa lo stesso con `ui.brokerEnabled`, true o false. Spegnerlo chiude la porta MQTT e disconnette ogni client. I dispositivi passati dal broker si leggono bad, indicando che il loro broker non è in esecuzione qui. Riaccenderlo riapre la porta con un nuovo login interno. La discovery ascolta di nuovo e quei dispositivi si riconnettono, senza riavvio. I login creati in HotLoop vengono conservati. La scelta è salvata nel database e prevale su `HOTLOOP_BROKER_ENABLED`. Resiste a un riavvio e a un aggiornamento. La variabile è solo il valore predefinito per un'installazione che non ha mai scelto. La voce mostra se il broker è in esecuzione. Quando è attivo ma non in esecuzione, dice perché, per esempio che un altro broker sul dispositivo occupa la sua porta. Ogni modifica è nel log di sistema con chi l'ha fatta.
+Un amministratore spegne o riaccende il broker in Settings, Built-in services. Il `save_settings` di MCP fa lo stesso con `ui.brokerEnabled`, true o false. Spegnerlo chiude la porta MQTT e disconnette ogni client, e i dispositivi passati dal broker si leggono bad, indicando che il loro broker non è in esecuzione qui. Riaccenderlo riapre la porta con un nuovo login interno. La discovery ascolta di nuovo e quei dispositivi si riconnettono senza riavvio, e i login creati in HotLoop vengono conservati. La scelta è salvata nel database e prevale su `HOTLOOP_BROKER_ENABLED`, e resiste a un riavvio e a un aggiornamento. La variabile è solo il valore predefinito per un'installazione che non ha mai scelto. La voce mostra se il broker è in esecuzione, e quando è attivo ma non in esecuzione dice perché, per esempio che un altro broker sul dispositivo occupa la sua porta. Ogni modifica è nel log di sistema con chi l'ha fatta.
 
 ## Le impostazioni che controllano il broker
 

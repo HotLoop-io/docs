@@ -4,7 +4,7 @@ description: "Một broker chạy trong cùng tiến trình, để một thiết
 ---
 
 :::note[Bao gồm cả những gì sắp có]
-Trang này cũng nói về một vài điều mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Một bản cài nhỏ không nên cần thêm một thiết bị chỉ để chạy MQTT. Vì vậy, từ 4.11.0 HotLoop chạy broker MQTT riêng ngay trong cùng tiến trình. Nó bật sẵn theo mặc định (`HOTLOOP_BROKER_ENABLED`), cả trong tệp thực thi lẫn Helm chart. Nó lắng nghe ở :1883.
@@ -62,7 +62,7 @@ Client riêng của HotLoop trên broker này là bộ lắng nghe discovery và
 
 ## Mã hóa các kết nối tới broker bằng TLS
 
-Bộ lắng nghe TCP không mã hóa (`HOTLOOP_BROKER_LISTEN_ADDR`, mặc định `:1883`) luôn có sẵn khi broker được bật. Đặt `HOTLOOP_BROKER_TLS_ENABLED=true` để thêm một bộ lắng nghe thứ hai, độc lập. Trỏ `HOTLOOP_BROKER_TLS_CERT_FILE` và `HOTLOOP_BROKER_TLS_KEY_FILE` tới chứng chỉ và khóa của nó. Bộ lắng nghe là `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, mặc định `:8883`. Cả hai bộ lắng nghe chạy cùng lúc khi bật TLS, và không có gì đóng bộ lắng nghe không mã hóa. Để chỉ cho phép TLS, hãy ép ở tầng mạng, bằng NetworkPolicy hoặc quy tắc tường lửa. Chart cũng để phần mở mạng rộng hơn cho `networkPolicy.ingress` theo cách tương tự.
+Trình lắng nghe TCP thường (`HOTLOOP_BROKER_LISTEN_ADDR`, mặc định `:1883`) luôn có sẵn khi broker được bật. Đặt `HOTLOOP_BROKER_TLS_ENABLED=true` để thêm trình lắng nghe thứ hai, độc lập, và trỏ `HOTLOOP_BROKER_TLS_CERT_FILE` và `HOTLOOP_BROKER_TLS_KEY_FILE` tới chứng chỉ và khóa của nó. Trình lắng nghe là `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, mặc định `:8883`. Cả hai trình lắng nghe chạy cùng lúc khi bật TLS, và không gì đóng cái không mã hóa. Để chỉ cho phép TLS, hãy áp dụng ở tầng mạng, bằng NetworkPolicy hoặc quy tắc firewall. Chart để việc phơi mạng rộng hơn cho `networkPolicy.ingress` theo cùng cách.
 
 Một broker chỉ chấp nhận thông tin xác thực ở dạng văn bản thuần có cùng vấn đề với một kênh SMTP làm như vậy. Ở đây vấn đề trực tiếp hơn, vì chính tiến trình này là bên hỏi mật khẩu. Bộ lắng nghe TLS là một socket thứ hai, tách riêng. Mosquitto, EMQX và hầu hết các broker MQTT dùng cùng cấu trúc là một cổng văn bản thuần đặt cạnh một cổng TLS. Cấu trúc này phù hợp với MQTT, vốn không có cơ chế nâng cấp trong cùng kết nối nào được triển khai rộng rãi.
 
@@ -70,7 +70,7 @@ HotLoop không tự tạo chứng chỉ nào, dù tự ký hay loại khác, vì
 
 ## Tắt và bật broker mà không cần khởi động lại
 
-Quản trị viên tắt hoặc bật lại broker trong Settings, Built-in services. `save_settings` của MCP làm điều tương tự với `ui.brokerEnabled`, true hoặc false. Tắt thì đóng cổng MQTT và ngắt mọi client. Các thiết bị đến qua broker sẽ đọc là bad, kèm thông báo broker của chúng không chạy ở đây. Bật thì mở lại cổng với một đăng nhập nội bộ mới. Discovery lắng nghe lại và các thiết bị đó kết nối lại, không cần khởi động lại. Các đăng nhập tạo trong HotLoop được giữ nguyên. Lựa chọn được lưu trong cơ sở dữ liệu và ưu tiên hơn `HOTLOOP_BROKER_ENABLED`. Nó còn nguyên qua khởi động lại và nâng cấp. Biến này chỉ là mặc định cho bản cài chưa từng chọn. Mục này cho biết broker có đang chạy không. Khi đã bật mà không chạy, nó nêu lý do, chẳng hạn một broker khác trên thiết bị đang giữ cổng. Mọi thay đổi đều nằm trong nhật ký hệ thống kèm người thực hiện.
+Admin tắt hoặc bật lại broker trong Settings, Built-in services. `save_settings` của MCP làm điều tương tự với `ui.brokerEnabled`, true hoặc false. Tắt sẽ đóng cổng MQTT và ngắt mọi client, và các thiết bị đến qua broker đọc là xấu, nói rằng broker của chúng không chạy ở đây. Bật mở lại cổng với một tài khoản nội bộ mới. Khám phá lắng nghe lại và các thiết bị đó kết nối lại không cần khởi động lại, và các tài khoản tạo trong HotLoop được giữ. Lựa chọn được giữ trong cơ sở dữ liệu và thắng `HOTLOOP_BROKER_ENABLED`, và giữ qua khởi động lại và nâng cấp. Biến chỉ là mặc định cho bản cài chưa từng chọn. Mục này cho biết broker có đang chạy không, và khi nó bật mà không chạy thì nói vì sao, ví dụ broker khác trên hộp đang giữ cổng của nó. Mọi thay đổi đều nằm trong nhật ký hệ thống kèm người thực hiện.
 
 ## Các thiết lập điều khiển broker
 

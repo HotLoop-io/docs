@@ -20,11 +20,13 @@ Driveren dekker utstyr som snakker tekstlinjer eller enkle rammer over en socket
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | en serieport på denne maskinen, som en USB-adapter |
 
 3. Velg valgene, for eksempel `{"definition":"denon-avr-telnet"}`. Alle valgene står nedenfor.
-   * `definition` er id-en.
-   * `version` fester en versjon, og tom er den nyeste.
-   * `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) overstyrer definisjonens egne linjeinnstillinger.
-   * `username`, `password` og `setId` går til definisjonens skript, som leser dem som `opts.username`, `opts.password` og `opts.id`.
-   * `staleSeconds` får en tilstand som er eldre enn det, til å leses som dårlig.
+
+* `definition` er id-en.
+* `version` fester en versjon, og tom er den nyeste.
+* `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) overstyrer definisjonens egne linjeinnstillinger.
+* `username`, `password` og `setId` går til definisjonens skript, som leser dem som `opts.username`, `opts.password` og `opts.id`.
+* `staleSeconds` får en tilstand som er eldre enn det, til å leses som dårlig.
+
 4. Legg til tagger. Adressen til en tag er en **tilstand** definisjonen leser (`power`, `volume`). Den kan også være en **handling** definisjonen sender. Eksempler er `action:power_on` og `action:output_set?id=3` med faste parametere. En tilstand er skrivebeskyttet med mindre en handling i definisjonen sier at den `sets` den. Da sender skriving til taggen den handlingen med verdien som ble skrevet. Browse lister hver tilstand og handling i definisjonen.
 
 Den samme definisjonen kjører uendret over en socket, en nettverksserieladapter og en USB-serieport. Bare adressen og linjeinnstillingene endres. En enhet kan bli stille mens linja holder seg oppe. HotLoop regner linja som nede når enheten ikke har sagt noe på tre ganger sin tregeste polling. Kjøretiden kobler da til igjen, som den gjør for hver driver.

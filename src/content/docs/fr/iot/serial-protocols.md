@@ -20,11 +20,13 @@ Le pilote couvre les équipements qui parlent par lignes de texte ou par trames 
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | un port série de cette machine, comme un adaptateur USB |
 
 3. Choisissez les options, par exemple `{"definition":"denon-avr-telnet"}`. Toutes les options sont ci-dessous.
-   * `definition` est l'id.
-   * `version` fixe une version, et vide veut dire la plus récente.
-   * `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) remplace les réglages de ligne propres à la définition.
-   * `username`, `password` et `setId` vont au script de la définition, qui les lit comme `opts.username`, `opts.password` et `opts.id`.
-   * `staleSeconds` fait lire mauvais un état plus ancien que cela.
+
+* `definition` est l'id.
+* `version` fixe une version, et vide veut dire la plus récente.
+* `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) remplace les réglages de ligne propres à la définition.
+* `username`, `password` et `setId` vont au script de la définition, qui les lit comme `opts.username`, `opts.password` et `opts.id`.
+* `staleSeconds` fait lire mauvais un état plus ancien que cela.
+
 4. Ajoutez des tags. L'adresse d'un tag est un **état** que la définition lit (`power`, `volume`). Ce peut aussi être une **action** que la définition envoie, par exemple `action:power_on` et `action:output_set?id=3` avec des paramètres fixes. Un état est en lecture seule, sauf si une action de la définition dit qu'elle le `sets`. Écrire le tag envoie alors cette action avec la valeur écrite. Parcourir liste chaque état et chaque action de la définition.
 
 La même définition tourne telle quelle sur un socket, un adaptateur série réseau et un port série USB : seuls l'adresse et les réglages de ligne changent. Un appareil peut se taire alors que sa ligne reste active. HotLoop déclare la ligne tombée quand l'appareil n'a rien dit depuis trois fois son interrogation la plus lente, et le runtime se reconnecte alors, comme pour tout pilote.

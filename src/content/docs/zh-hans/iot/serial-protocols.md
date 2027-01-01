@@ -20,11 +20,13 @@ description: "用一个驱动把 AV 接收机、投影机、显示器、矩阵�
 | `serial:/dev/ttyUSB0`、`/dev/ttyUSB0`、`COM3` | 本机的串口，例如 USB 适配器 |
 
 3. 选择选项，例如 `{"definition":"denon-avr-telnet"}`。所有选项如下。
-   * `definition` 是 id。
-   * `version` 固定一个版本，留空表示最新。
-   * `transport`（`type`、`port`、`baud`、`dataBits`、`parity`、`stopBits`）覆盖定义自己的线路设置。
-   * `username`、`password` 和 `setId` 交给定义的脚本，脚本以 `opts.username`、`opts.password` 和 `opts.id` 读取它们。
-   * `staleSeconds` 让比它更旧的状态读为坏值。
+
+* `definition` 是 id。
+* `version` 固定一个版本，留空表示最新。
+* `transport`（`type`、`port`、`baud`、`dataBits`、`parity`、`stopBits`）覆盖定义自己的线路设置。
+* `username`、`password` 和 `setId` 交给定义的脚本，脚本以 `opts.username`、`opts.password` 和 `opts.id` 读取它们。
+* `staleSeconds` 让比它更旧的状态读为坏值。
+
 4. 添加变量。变量的地址是定义所读取的一个**状态**（`power`、`volume`）。它也可以是定义所发送的一个**动作**，例如 `action:power_on`，以及带固定参数的 `action:output_set?id=3`。除非定义里的某个动作声明它 `sets` 这个状态，否则状态是只读的。声明之后，写入这个变量，就会带着写入的值发送那个动作。Browse 列出定义的每一个状态和动作。
 
 同一份定义，在套接字、网络串口适配器和 USB 串口上都原样运行，变化的只有地址和线路设置。设备可能在线路保持连通时变得沉默。设备在它最慢轮询的三倍时间里什么都没说，HotLoop 就认为线路已断开，随后运行时像对待每个驱动一样，重新连接。

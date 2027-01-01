@@ -100,9 +100,10 @@ Les deux premiers appels n'enregistrent rien.
 1. **Demander.** `GET /api/integrations` liste chaque intégration et ses questions. Chaque question a un genre (`text`, `number`, `bool`, `choice` ou `secret`), une valeur par défaut, et dit si elle est obligatoire. Quand elle ne compte qu'après une autre réponse, elle a `showWhen`. Un écran se dessine à partir de cela et de rien d'autre, ce qui explique qu'une nouvelle intégration n'exige aucun nouvel écran.
 2. **Regarder.** `POST /api/integrations/{id}/probe` prend les réponses et les vérifie. Il se connecte à l'appareil réel avec le pilote propre de l'intégration et rapporte ce qu'il est et ce qu'il contient. Le rapport contient un nom suggéré, ce que l'appareil dit de lui-même et des notes à lire. Il contient aussi chaque point trouvé sous forme d'enregistrement en forme de tag, avec un `sample` de ce qui a été lu : vous pouvez le comparer au chiffre de l'afficheur de la machine.
 3. **Garder.** `POST /api/integrations/{id}/setup` prend les mêmes réponses et les noms des points à garder.
-   * Aucun nommé garde ceux marqués `suggested`.
-   * Il crée l'appareil et ses tags et recharge le runtime : l'appareil est donc activé et interrogé.
-   * Une intégration capable de disposer un premier écran Glass (CODESYS) le fait quand la requête contient `"dashboard": true`. Elle répond alors avec l'id de l'écran Glass.
+
+* Aucun nommé garde ceux marqués `suggested`.
+* Il crée l'appareil et ses tags et recharge le runtime, si bien que l'appareil est activé et interrogé.
+* Une intégration capable de disposer un premier écran Glass (CODESYS) le fait quand la requête contient `"dashboard": true`. Elle répond alors avec l'id de l'écran Glass.
 
 La configuration regarde de nouveau l'appareil au lieu de se fier au sondage : l'idée qu'un client se fait de ce qu'il a trouvé il y a une minute est une affirmation. Les points sont vérifiés contre l'appareil tel qu'il est au moment où il est créé. Un nom qui n'y figure pas est un `400`, pas un point sauté, parce que quelqu'un l'a demandé par son nom.
 

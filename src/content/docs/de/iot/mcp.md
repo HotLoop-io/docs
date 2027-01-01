@@ -4,7 +4,7 @@ description: "Ein Agent liest die Anlage und fasst nur an, was Sie scharf gescha
 ---
 
 :::note[Deckt auch ab, was kommt]
-Diese Seite deckt auch einiges ab, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Teile davon sind in Ihrer Installation womöglich noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich bewegt hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Ihre Agenten können die Anlage über eine einzige protokollierte Tür lesen und steuern. Das Gateway spricht MCP in beide Richtungen, sodass ein Agent HotLoop aufruft und eine Automatisierungsregel ein Werkzeug anderswo.

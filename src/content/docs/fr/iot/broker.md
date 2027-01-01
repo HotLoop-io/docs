@@ -4,7 +4,7 @@ description: "Un broker dans le même processus, pour qu'une petite machine suff
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Une petite installation ne devrait pas avoir besoin d'un second boîtier rien que pour MQTT. HotLoop exécute donc son propre broker MQTT dans le même processus, depuis la 4.11.0. Il est actif par défaut (`HOTLOOP_BROKER_ENABLED`), dans le binaire comme dans le chart Helm. Il écoute sur :1883.
@@ -62,7 +62,7 @@ Le client propre de HotLoop sur ce broker est l'écouteur de discovery et les pi
 
 ## Chiffrez les connexions du broker avec TLS
 
-Un listener TCP en clair (`HOTLOOP_BROKER_LISTEN_ADDR`, par défaut `:1883`) est toujours disponible dès que le broker est activé. Définissez `HOTLOOP_BROKER_TLS_ENABLED=true` pour ajouter un second listener, indépendant. Pointez `HOTLOOP_BROKER_TLS_CERT_FILE` et `HOTLOOP_BROKER_TLS_KEY_FILE` vers son certificat et sa clé. Le listener est `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, par défaut `:8883`. Les deux listeners fonctionnent en même temps quand TLS est activé, et rien ne ferme celui en clair. Pour n'autoriser que TLS, imposez-le au niveau réseau, avec une NetworkPolicy ou une règle de pare-feu. Le chart laisse de la même façon l'exposition réseau plus large à `networkPolicy.ingress`.
+Un listener TCP en clair (`HOTLOOP_BROKER_LISTEN_ADDR`, par défaut `:1883`) est toujours disponible dès que le broker est activé. Définissez `HOTLOOP_BROKER_TLS_ENABLED=true` pour ajouter un second listener, indépendant, et pointez `HOTLOOP_BROKER_TLS_CERT_FILE` et `HOTLOOP_BROKER_TLS_KEY_FILE` vers son certificat et sa clé. Le listener est `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, par défaut `:8883`. Les deux listeners fonctionnent en même temps quand TLS est activé, et rien ne ferme celui en clair. Pour n'autoriser que TLS, imposez-le au niveau réseau, avec une NetworkPolicy ou une règle de pare-feu. Le chart laisse de la même façon l'exposition réseau plus large à `networkPolicy.ingress`.
 
 Un broker qui n'accepte les identifiants qu'en clair pose le même problème qu'un canal SMTP qui en fait autant. Le problème est ici plus direct, parce que ce processus est celui qui demande le mot de passe. Le listener TLS est un second socket, séparé. Mosquitto, EMQX et la plupart des brokers MQTT utilisent la même forme pour un port en clair à côté d'un port TLS. Cela convient à MQTT, qui n'a pas de mise à niveau en bande largement implémentée.
 
@@ -70,7 +70,7 @@ HotLoop ne génère aucun certificat de lui-même, autosigné ou autre, parce qu
 
 ## Éteignez et rallumez le broker sans redémarrage
 
-Un administrateur éteint ou rallume le broker dans Settings, Built-in services. Le `save_settings` de MCP fait de même avec `ui.brokerEnabled`, true ou false. Éteint, il ferme le port MQTT et déconnecte tous les clients. Les appareils passés par le broker se lisent bad, en indiquant que leur broker ne tourne pas ici. Allumé, il rouvre le port avec une nouvelle connexion interne. Discovery écoute à nouveau et ces appareils se reconnectent, sans redémarrage. Les connexions créées dans HotLoop sont conservées. Le choix est gardé dans la base de données et l'emporte sur `HOTLOOP_BROKER_ENABLED`. Il survit à un redémarrage et à une mise à niveau. La variable n'est que la valeur par défaut d'une installation qui n'a jamais choisi. L'entrée indique si le broker tourne. Quand il est activé mais ne tourne pas, elle dit pourquoi, par exemple qu'un autre broker du boîtier occupe son port. Chaque changement figure dans le journal système avec son auteur.
+Un administrateur éteint ou rallume le broker dans Settings, Built-in services. Le `save_settings` de MCP fait de même avec `ui.brokerEnabled`, true ou false. L'éteindre ferme le port MQTT et déconnecte tous les clients, et les appareils passés par le broker se lisent bad, en indiquant que leur broker ne tourne pas ici. Le rallumer rouvre le port avec une nouvelle connexion interne. Discovery écoute à nouveau et ces appareils se reconnectent sans redémarrage, et les connexions créées dans HotLoop sont conservées. Le choix est gardé dans la base de données et l'emporte sur `HOTLOOP_BROKER_ENABLED`, et il survit à un redémarrage et à une mise à niveau. La variable n'est que la valeur par défaut d'une installation qui n'a jamais choisi. L'entrée indique si le broker tourne, et quand il est activé mais ne tourne pas, elle dit pourquoi, par exemple qu'un autre broker du boîtier occupe son port. Chaque changement figure dans le journal système avec son auteur.
 
 ## Les réglages qui contrôlent le broker
 

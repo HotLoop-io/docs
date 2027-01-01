@@ -85,25 +85,31 @@ Pour la même raison, le journal retient un passage à unavailable ou unknown pe
 ## Restreindre la liste par endroit, entité, personne, type ou heure
 
 * **Où :** un nœud de l'arbre de l'usine et tout ce qui est dessous. HotLoop transforme un endroit en chaque nom sous lequel les pistes le connaissent :
-  * Les entités qui s'y trouvent, par leur propre place, sinon celle de leur appareil, la même règle que celle de l'écran Entités.
-  * Les appareils qui s'y trouvent et chaque tag qu'ils portent.
-  * Les alarmes sur ces tags.
-  * Les automatisations dont un déclencheur porte sur l'un d'eux.
-  * Le nœud lui-même, pour ses changements de configuration.
-  * Une exécution d'automatisation est aussi à un endroit si elle y a écrit pendant son déroulement, quel qu'en soit le déclencheur.
+
+* Les entités qui s'y trouvent, par leur propre place, sinon celle de leur appareil, la même règle que celle de l'écran Entités.
+* Les appareils qui s'y trouvent et chaque tag qu'ils portent.
+* Les alarmes sur ces tags.
+* Les automatisations dont un déclencheur porte sur l'un d'eux.
+* Le nœud lui-même, pour ses changements de configuration.
+* Une exécution d'automatisation est aussi à un endroit si elle y a écrit pendant son déroulement, quel qu'en soit le déclencheur.
+
 * **Événements UniFi :** les événements d'une console UniFi se retrouvent par le réseau, pas par quoi que ce soit qu'une personne ait placé dans l'arbre. Ils appartiennent au switch auquel est suspendu un appareil lié et à chaque switch entre lui et la passerelle. Un switch qui tombe apparaît donc sous chaque ligne qu'il alimente. Une console placée dans l'arbre retrouve les événements sur tout ce qu'elle a adopté. Voir [UniFi Network](/fr/iot/unifi/#événements).
 * **Entité :** pareil, pour une seule entité. Il trouve :
-  * Ses changements d'état.
-  * Les écritures sur elle et sur ses tags.
-  * Ses alarmes.
-  * Les règles qu'elle déclenche ou qui ont écrit sur elle.
-  * Les changements de configuration sur elle ou sur ses tags.
-  * Une entité supprimée depuis reste retrouvable par le nom qu'elle avait.
+
+* Ses changements d'état.
+* Les écritures sur elle et sur ses tags.
+* Ses alarmes.
+* Les règles qu'elle déclenche ou qui ont écrit sur elle.
+* Les changements de configuration sur elle ou sur ses tags.
+* Une entité supprimée depuis reste retrouvable par le nom qu'elle avait.
+
 * **Qui :** une partie de l'acteur, sans tenir compte de la casse. Exemples :
-  * `alice`.
-  * `automation:cooldown`, qui désigne les exécutions de la règle et chaque écriture qu'elle a faite.
-  * `mcp:`, qui désigne tout ce qu'un agent a fait.
-  * Un changement d'état que l'équipement a fait de lui-même n'a pas d'acteur.
+
+* `alice`.
+* `automation:cooldown`, qui désigne les exécutions de la règle et chaque écriture qu'elle a faite.
+* `mcp:`, qui désigne tout ce qu'un agent a fait.
+* Un changement d'état que l'équipement a fait de lui-même n'a pas d'acteur.
+
 * **Types :** n'importe lequel des types du tableau ci-dessus.
 * **Quand :** `from` et `to`.
 

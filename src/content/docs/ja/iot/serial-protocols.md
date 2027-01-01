@@ -20,11 +20,13 @@ AV レシーバー、プロジェクター、プールのコントローラー�
 | `serial:/dev/ttyUSB0`、`/dev/ttyUSB0`、`COM3` | USBアダプターなど、このマシンのシリアルポート |
 
 3. オプションを選びます。たとえば `{"definition":"denon-avr-telnet"}` です。すべてのオプションは以下のとおりです。
-   * `definition` は ID です。
-   * `version` はバージョンを固定し、空なら最新です。
-   * `transport`(`type`、`port`、`baud`、`dataBits`、`parity`、`stopBits`)は、定義自身の回線設定を上書きします。
-   * `username`、`password`、`setId` は定義のスクリプトに渡され、スクリプトは `opts.username`、`opts.password`、`opts.id` として読みます。
-   * `staleSeconds` は、それより古い状態を不良として読み取らせます。
+
+* `definition` は ID です。
+* `version` はバージョンを固定し、空なら最新です。
+* `transport`(`type`、`port`、`baud`、`dataBits`、`parity`、`stopBits`)は、定義自身の回線設定を上書きします。
+* `username`、`password`、`setId` は定義のスクリプトに渡され、スクリプトは `opts.username`、`opts.password`、`opts.id` として読みます。
+* `staleSeconds` は、それより古い状態を不良として読み取らせます。
+
 4. タグを追加します。タグのアドレスは、定義が読み取る**状態**(`power`、`volume`)です。定義が送る**アクション**にもできます。`action:power_on` や、固定パラメーター付きの `action:output_set?id=3` がその例です。定義の中のアクションが、その状態を `sets` すると宣言していない限り、状態は読み取り専用です。宣言があれば、タグに書き込むと、書き込んだ値でそのアクションが送られます。Browse は、定義のすべての状態とアクションを一覧にします。
 
 同じ定義が、ソケット、ネットワークシリアルアダプター、USB シリアルポートのどれでも、そのまま動きます。変わるのは、アドレスと回線設定だけです。回線は生きたまま、デバイスが沈黙することがあります。HotLoop は、デバイスが最も遅いポーリングの 3 倍の間、何も言わなかった場合に、回線がダウンしたとみなします。すると、ランタイムは、どのドライバーでも同じく、再接続します。

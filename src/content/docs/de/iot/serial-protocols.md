@@ -20,11 +20,13 @@ Der Treiber deckt Anlagen ab, die Textzeilen oder einfache Frames über einen So
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | eine serielle Schnittstelle dieses Rechners, etwa ein USB-Adapter |
 
 3. Wählen Sie die Optionen, zum Beispiel `{"definition":"denon-avr-telnet"}`. Jede Option steht unten.
-   * `definition` ist die ID.
-   * `version` legt eine Version fest, und leer ist die neueste.
-   * `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) überschreibt die eigenen Leitungseinstellungen der Definition.
-   * `username`, `password` und `setId` gehen an das Skript der Definition, das sie als `opts.username`, `opts.password` und `opts.id` liest.
-   * `staleSeconds` lässt einen Zustand, der älter ist, als schlecht gelten.
+
+* `definition` ist die ID.
+* `version` legt eine Version fest, und leer ist die neueste.
+* `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) überschreibt die eigenen Leitungseinstellungen der Definition.
+* `username`, `password` und `setId` gehen an das Skript der Definition, das sie als `opts.username`, `opts.password` und `opts.id` liest.
+* `staleSeconds` lässt einen Zustand, der älter ist, als schlecht gelten.
+
 4. Fügen Sie Tags hinzu. Die Adresse eines Tags ist ein **Zustand**, den die Definition liest (`power`, `volume`). Sie kann auch eine **Aktion** sein, die die Definition sendet. Beispiele sind `action:power_on` und `action:output_set?id=3` mit festen Parametern. Ein Zustand ist schreibgeschützt, es sei denn, eine Aktion in der Definition sagt, dass sie ihn `sets`. Dann sendet das Schreiben des Tags diese Aktion mit dem geschriebenen Wert. Browse listet jeden Zustand und jede Aktion der Definition auf.
 
 Dieselbe Definition läuft unverändert über einen Socket, einen seriellen Netzwerkadapter und einen seriellen USB-Port. Nur die Adresse und die Leitungseinstellungen ändern sich. Ein Gerät kann verstummen, während seine Leitung steht. HotLoop erklärt die Leitung für unten, sobald das Gerät das Dreifache seiner langsamsten Abfrage nichts gesagt hat. Die Laufzeit verbindet dann neu, wie bei jedem Treiber.

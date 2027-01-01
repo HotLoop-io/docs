@@ -4,7 +4,7 @@ description: "En broker i samme prosess, slik at én liten boks kan være hele i
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden dekker også noen ting som er nyere enn HotLoop core 4.33.1, den nyeste utgivelsen. Deler av den er kanskje ikke med i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
+Deler av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva din installasjon har.
 :::
 
 En liten installasjon bør ikke trenge en ekstra boks bare for MQTT. Derfor kjører HotLoop sin egen MQTT-megler i samme prosess, siden 4.11.0. Den er på som standard (`HOTLOOP_BROKER_ENABLED`), i binærfilen og i Helm-chartet. Den lytter på :1883.
@@ -62,7 +62,7 @@ HotLoops egen klient på denne megleren er discovery-lytteren og driverne til op
 
 ## Krypter meglertilkoblinger med TLS
 
-En ukryptert TCP-lytter (`HOTLOOP_BROKER_LISTEN_ADDR`, standard `:1883`) er alltid tilgjengelig når megleren er slått på. Sett `HOTLOOP_BROKER_TLS_ENABLED=true` for å legge til en andre, uavhengig lytter. Pek `HOTLOOP_BROKER_TLS_CERT_FILE` og `HOTLOOP_BROKER_TLS_KEY_FILE` mot sertifikatet og nøkkelen. Lytteren er `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, standard `:8883`. Begge lyttere kjører samtidig når TLS er på, og ingenting lukker den ukrypterte. For å tillate bare TLS håndhever du det i nettverkslaget, med en NetworkPolicy eller en brannmurregel. Chartet overlater bredere nettverkseksponering til `networkPolicy.ingress` på samme måte.
+En ren TCP-lytter (`HOTLOOP_BROKER_LISTEN_ADDR`, standard `:1883`) er alltid tilgjengelig så snart megleren er aktivert. Sett `HOTLOOP_BROKER_TLS_ENABLED=true` for å legge til en andre, uavhengig lytter, og pek `HOTLOOP_BROKER_TLS_CERT_FILE` og `HOTLOOP_BROKER_TLS_KEY_FILE` mot sertifikatet og nøkkelen. Lytteren er `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, standard `:8883`. Begge lyttere kjører samtidig når TLS er aktivert, og ingenting lukker den ukrypterte. For å tillate bare TLS, håndhev det i nettverkslaget, med en NetworkPolicy eller en brannmurregel. Chartet overlater bredere nettverkseksponering til `networkPolicy.ingress` på samme måte.
 
 En megler som bare godtar påloggingsdata i klartekst, har samme problem som en SMTP-kanal som gjør det. Problemet er mer direkte her, fordi denne prosessen er den som ber om passordet. TLS-lytteren er en andre, separat socket. Mosquitto, EMQX og de fleste MQTT-meglere bruker samme oppsett for en klartekstport ved siden av en TLS-port. Det passer MQTT, som ikke har noen utbredt innebygd oppgradering i båndet.
 
@@ -70,7 +70,7 @@ HotLoop lager ikke noe eget sertifikat, verken selvsignert eller på annen måte
 
 ## Slå megleren av og på uten omstart
 
-En administrator slår megleren av eller på under Settings, Built-in services. MCPs `save_settings` gjør det samme med `ui.brokerEnabled`, true eller false. Av lukker MQTT-porten og kobler fra alle klienter. Enhetene som kom via megleren leses som bad, med beskjed om at megleren deres ikke kjører her. På åpner porten igjen med en ny intern innlogging. Discovery lytter igjen og enhetene kobler til på nytt, uten omstart. Innloggingene laget i HotLoop beholdes. Valget lagres i databasen og går foran `HOTLOOP_BROKER_ENABLED`. Det består gjennom en omstart og en oppgradering. Variabelen er bare standarden for en installasjon som aldri har valgt. Oppføringen viser om megleren kjører. Når den er på og ikke kjører, sier den hvorfor, for eksempel at en annen megler på boksen holder porten. Hver endring står i systemloggen med hvem som gjorde den.
+En admin slår megleren av eller på igjen i Settings, Built-in services. MCPs `save_settings` gjør det samme med `ui.brokerEnabled`, true eller false. Å slå den av lukker MQTT-porten og kobler fra hver klient, og enhetene som kom gjennom megleren, leses som dårlige og sier at megleren deres ikke kjører her. Å slå på åpner porten igjen med en ny intern innlogging. Discovery lytter igjen og enhetene kobler til på nytt uten omstart, og innloggingene laget i HotLoop beholdes. Valget lagres i databasen og vinner over `HOTLOOP_BROKER_ENABLED`, og det består gjennom en omstart og en oppgradering. Variabelen er bare standarden for en installasjon som aldri har valgt. Oppføringen viser om megleren kjører, og når den er på og ikke kjører, sier den hvorfor, for eksempel at en annen megler på boksen holder porten. Hver endring står i systemloggen med hvem som gjorde den.
 
 ## Innstillinger som styrer megleren
 

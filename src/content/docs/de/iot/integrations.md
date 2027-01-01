@@ -100,9 +100,10 @@ Die ersten beiden Aufrufe speichern nichts.
 1. **Fragen.** `GET /api/integrations` listet jede Integration und ihre Fragen auf. Jede Frage hat eine Art (`text`, `number`, `bool`, `choice` oder `secret`), einen Standardwert und ob sie erforderlich ist. Wenn sie erst nach einer anderen Antwort zählt, hat sie `showWhen`. Ein Bildschirm wird daraus gezeichnet und aus nichts sonst, darum braucht eine neue Integration keinen neuen Bildschirm.
 2. **Ansehen.** `POST /api/integrations/{id}/probe` nimmt die Antworten und prüft sie. Es verbindet sich mit dem Treiber der Integration mit dem echten Gerät und meldet, was es ist und was es hat. Der Bericht enthält einen vorgeschlagenen Namen, was das Gerät über sich selbst sagt, und lesenswerte Hinweise. Er enthält auch jeden gefundenen Punkt als Tag-förmigen Datensatz mit einem `sample` dessen, was gelesen wurde. Sie können das mit der Zahl auf der eigenen Anzeige der Maschine vergleichen.
 3. **Behalten.** `POST /api/integrations/{id}/setup` nimmt dieselben Antworten und die Namen der Punkte, die behalten werden.
-   * Keine genannten behält die mit der Markierung `suggested`.
-   * Es legt das Gerät und seine Tags an und lädt die Laufzeit neu, damit das Gerät aktiviert ist und abgefragt wird.
-   * Eine Integration, die einen ersten Glass-Bildschirm anlegen kann (CODESYS), tut das, wenn die Anfrage `"dashboard": true` enthält. Sie antwortet dann mit der ID des Glass-Bildschirms.
+
+* Keine genannten behält die mit der Markierung `suggested`.
+* Es legt das Gerät und seine Tags an und lädt die Laufzeit neu, damit das Gerät aktiviert ist und abgefragt wird.
+* Eine Integration, die einen ersten Glass-Bildschirm anlegen kann (CODESYS), tut das, wenn die Anfrage `"dashboard": true` enthält. Sie antwortet dann mit der ID des Glass-Bildschirms.
 
 Die Einrichtung sieht das Gerät erneut an, statt dem Probe zu trauen. Die Vorstellung eines Clients davon, was er vor einer Minute gefunden hat, ist eine Behauptung. Die Punkte werden gegen das Gerät geprüft, wie es ist, wenn das Gerät angelegt wird. Ein Name, der nicht darauf ist, ist ein `400` und kein übersprungener Punkt, denn jemand hat ihn namentlich verlangt.
 

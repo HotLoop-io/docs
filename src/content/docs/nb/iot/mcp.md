@@ -4,7 +4,7 @@ description: "La en agent lese hele anlegget og bare røre det du har armert, gj
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden dekker også noen ting som er nyere enn HotLoop core 4.33.1, den nyeste utgivelsen. Deler av den er kanskje ikke med i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har flyttet seg.
+Deler av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva din installasjon har.
 :::
 
 Agentene dine kan lese og styre anlegget gjennom én revidert dør. Gatewayen snakker MCP i begge retninger, så en agent kaller HotLoop og en automatiseringsregel kaller et verktøy et annet sted.

@@ -20,11 +20,13 @@ El driver cubre equipos que hablan líneas de texto o tramas simples por un sock
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | un puerto serie de este equipo, como un adaptador USB |
 
 3. Elija las opciones, por ejemplo `{"definition":"denon-avr-telnet"}`. Todas las opciones están más abajo.
-   * `definition` es el id.
-   * `version` fija una versión, y vacío es la más reciente.
-   * `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) sustituye los ajustes de línea propios de la definición.
-   * `username`, `password` y `setId` van al script de la definición, que los lee como `opts.username`, `opts.password` y `opts.id`.
-   * `staleSeconds` hace que un estado más antiguo que eso se lea como malo.
+
+* `definition` es el id.
+* `version` fija una versión, y vacío es la más reciente.
+* `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) sustituye los ajustes de línea propios de la definición.
+* `username`, `password` y `setId` van al script de la definición, que los lee como `opts.username`, `opts.password` y `opts.id`.
+* `staleSeconds` hace que un estado más antiguo que eso se lea como malo.
+
 4. Añada tags. La dirección de un tag es un **estado** que lee la definición (`power`, `volume`). También puede ser una **acción** que envía la definición. Ejemplos son `action:power_on` y `action:output_set?id=3` con parámetros fijos. Un estado es de solo lectura salvo que una acción de la definición diga que lo fija (`sets`). Entonces escribir el tag envía esa acción con el valor escrito. Explorar lista todos los estados y acciones de la definición.
 
 La misma definición se ejecuta sin cambios por un socket, un adaptador serie de red y un puerto serie USB. Solo cambian la dirección y los ajustes de línea. Un dispositivo puede callar mientras su línea sigue arriba. HotLoop da la línea por caída cuando el dispositivo no ha dicho nada en tres veces su sondeo más lento. Entonces el runtime reconecta, como hace con todos los drivers.

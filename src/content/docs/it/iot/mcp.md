@@ -4,7 +4,7 @@ description: "Un agente legge tutto l'impianto e tocca solo ciò che avete armat
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 I tuoi agenti possono leggere e guidare l'impianto attraverso un'unica porta controllata. Il Gateway parla MCP in entrambe le direzioni: un agente chiama HotLoop, e una regola di automazione chiama uno strumento altrove.

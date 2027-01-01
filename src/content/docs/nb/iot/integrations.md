@@ -100,9 +100,10 @@ De to første kallene lagrer ingenting.
 1. **Ask.** `GET /api/integrations` lister hver integrasjon og spørsmålene. Hvert spørsmål har en type (`text`, `number`, `bool`, `choice` eller `secret`), en standardverdi, og om det er påkrevd. Når det bare betyr noe etter et annet svar, har det `showWhen`. En skjerm tegnes ut fra det og ingenting annet, og det er derfor en ny integrasjon ikke trenger noen ny skjerm.
 2. **Look.** `POST /api/integrations/{id}/probe` tar svarene og sjekker dem. Den kobler til den ekte enheten med integrasjonens egen driver og rapporterer hva den er og hva den har. Rapporten har et foreslått navn, hva enheten sier om seg selv, og merknader verdt å lese. Den har også hvert funnet punkt som en tag-formet post med en `sample` av det den leste. Du kan sammenligne den med tallet på maskinens eget display.
 3. **Keep.** `POST /api/integrations/{id}/setup` tar de samme svarene og navnene på punktene som skal beholdes.
-   * Ingen navngitt beholder de som er merket `suggested`.
-   * Den lager enheten og taggene og laster kjøretiden på nytt, så enheten er aktivert og poller.
-   * En integrasjon som kan legge ut en første Glass-skjerm (CODESYS), gjør det når forespørselen har `"dashboard": true`. Den svarer da med Glass-skjermens id.
+
+* Ingen navngitt beholder de som er merket `suggested`.
+* Den lager enheten og taggene og laster kjøretiden på nytt, så enheten er aktivert og poller.
+* En integrasjon som kan legge ut en første Glass-skjerm (CODESYS), gjør det når forespørselen har `"dashboard": true`. Den svarer da med Glass-skjermens id.
 
 Oppsettet ser på enheten på nytt i stedet for å stole på proben. En klients idé om hva den fant for et minutt siden, er en påstand. Punktene sjekkes mot enheten slik den er når enheten lages. Et navn som ikke finnes på den, er en `400`, ikke et punkt som hoppes over, fordi noen ba om det ved navn.
 

@@ -4,7 +4,7 @@ description: "与主程序在同一进程中的 broker，一台小设备就能�
 ---
 
 :::note[也涵盖即将推出的内容]
-本页也涉及一些比最新版本 HotLoop core 4.33.1 更新的内容，其中一部分可能不在您已安装的版本里。具体改了什么，请看[发布说明](/zh-hans/releases/)。
+本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
 :::
 
 小型安装不该为了 MQTT 再多买一台设备。所以从 4.11.0 起，HotLoop 在同一个进程里运行自己的 MQTT 代理。它在二进制和 Helm chart 里都默认开启（`HOTLOOP_BROKER_ENABLED`），监听 :1883。
@@ -62,7 +62,7 @@ Zigbee2MQTT 是个特例。一个网桥会宣告它无线网络里的每台设�
 
 ## 用 TLS 加密代理连接
 
-代理开启后，未加密的 TCP 监听（`HOTLOOP_BROKER_LISTEN_ADDR`，默认 `:1883`）始终可用。设置 `HOTLOOP_BROKER_TLS_ENABLED=true` 可以再加一个独立的监听。把 `HOTLOOP_BROKER_TLS_CERT_FILE` 和 `HOTLOOP_BROKER_TLS_KEY_FILE` 指向它的证书和密钥。监听地址是 `HOTLOOP_BROKER_TLS_LISTEN_ADDR`，默认 `:8883`。开启 TLS 后两个监听同时运行，没有任何东西会关掉明文那个。想只允许 TLS，请在网络层强制，用 NetworkPolicy 或防火墙规则。更大范围的网络暴露，chart 同样交给 `networkPolicy.ingress` 处理。
+一旦启用代理，普通 TCP 监听器（`HOTLOOP_BROKER_LISTEN_ADDR`，默认 `:1883`）就始终可用。设置 `HOTLOOP_BROKER_TLS_ENABLED=true` 会添加第二个独立的监听器，并把 `HOTLOOP_BROKER_TLS_CERT_FILE` 和 `HOTLOOP_BROKER_TLS_KEY_FILE` 指向它的证书和密钥。这个监听器是 `HOTLOOP_BROKER_TLS_LISTEN_ADDR`，默认 `:8883`。启用 TLS 时两个监听器同时运行，没有任何东西会关闭明文的那个。要只允许 TLS，请在网络层强制，用 NetworkPolicy 或防火墙规则。Chart 同样把更广的网络暴露交给 `networkPolicy.ingress`。
 
 只接受明文凭据的代理，和这样做的 SMTP 通道有同样的问题。在这里问题更直接，因为索要密码的正是这个进程。TLS 监听是第二个独立的套接字。Mosquitto、EMQX 和大多数 MQTT 代理，都用同样的方式在明文端口旁再开一个 TLS 端口。这也适合 MQTT，因为它没有自己被广泛实现的带内升级机制。
 
@@ -70,7 +70,7 @@ HotLoop 不会自己生成证书，无论自签名还是别的类型，因为下
 
 ## 无需重启即可关闭和开启代理
 
-管理员在 Settings、Built-in services 里关闭或重新开启代理。MCP 的 `save_settings` 通过 `ui.brokerEnabled`（true 或 false）也能做同样的事。关闭会关掉 MQTT 端口并断开所有客户端；经由代理接入的设备会读成 bad，并提示它们的代理没有在这里运行。开启则用一个新的内部登录重新打开端口，发现功能重新监听，这些设备无需重启就会重连。在 HotLoop 中创建的登录会保留。这个选择保存在数据库中，优先于 `HOTLOOP_BROKER_ENABLED`，重启和升级后依然有效。这个变量只是从未做过选择的安装的默认值。该条目会显示代理是否在运行；如果已开启却没有运行，会说明原因，比如设备上的另一个代理占用了它的端口。每一次更改都会连同操作人一起记入系统日志。
+admin 在 Settings、Built-in services 里关闭或重新开启代理。MCP 的 `save_settings` 用 `ui.brokerEnabled`（true 或 false）做同样的事。关闭会关掉 MQTT 端口并断开每个客户端，通过代理进来的设备读为坏值，并说明它们的代理没有在这里运行。开启会用一个新的内部登录账号重新打开端口。发现功能重新监听，这些设备无需重启就重新连接，在 HotLoop 里创建的登录账号都保留。这个选择保存在数据库里，优先于 `HOTLOOP_BROKER_ENABLED`，重启和升级后仍然保持。这个变量只是从未做过选择的安装的默认值。该项会显示代理是否在运行，开启却没有运行时，会说明原因，例如设备上的另一个代理占用了它的端口。每一次变更都带着操作人记在系统日志里。
 
 ## 控制代理的设置
 

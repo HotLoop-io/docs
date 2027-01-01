@@ -3,8 +3,8 @@ title: "Acceso para agentes"
 description: "Deje que un agente lea toda la planta y toque solo lo que usted armó, a través de la puerta de escritura, con el motivo de cada escritura registrado."
 ---
 
-:::note[También cubre lo que viene]
-Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Es posible que partes no estén en lo que tiene instalado. Las [notas de versión](/es/releases/) dicen qué cambió.
+:::note[Incluye lo que está por llegar]
+Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
 :::
 
 Sus agentes pueden leer y manejar la planta por una sola puerta auditada. El gateway habla MCP en los dos sentidos, de modo que un agente llama a HotLoop y una regla de automatización llama a una herramienta en otro sitio.

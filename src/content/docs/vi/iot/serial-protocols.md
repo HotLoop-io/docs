@@ -20,11 +20,13 @@ Trình điều khiển phủ thiết bị nói các dòng văn bản hoặc khun
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | một cổng nối tiếp của máy này, như bộ chuyển đổi USB |
 
 3. Chọn các tùy chọn, ví dụ `{"definition":"denon-avr-telnet"}`. Mọi tùy chọn nằm bên dưới.
-   * `definition` là id.
-   * `version` ghim một phiên bản, và để trống là mới nhất.
-   * `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) ghi đè các cài đặt đường truyền của chính định nghĩa.
-   * `username`, `password` và `setId` đi tới script của định nghĩa, script đọc chúng dưới dạng `opts.username`, `opts.password` và `opts.id`.
-   * `staleSeconds` làm trạng thái cũ hơn mức đó đọc là xấu.
+
+* `definition` là id.
+* `version` ghim một phiên bản, và để trống là mới nhất.
+* `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) ghi đè các cài đặt đường truyền của chính định nghĩa.
+* `username`, `password` và `setId` đi tới script của định nghĩa, script đọc chúng dưới dạng `opts.username`, `opts.password` và `opts.id`.
+* `staleSeconds` làm trạng thái cũ hơn mức đó đọc là xấu.
+
 4. Thêm tag. Địa chỉ của tag là một **trạng thái** mà định nghĩa đọc (`power`, `volume`). Nó cũng có thể là một **hành động** mà định nghĩa gửi. Ví dụ là `action:power_on` và `action:output_set?id=3` với tham số cố định. Trạng thái chỉ đọc trừ khi một hành động trong định nghĩa nói nó `sets` trạng thái đó. Khi đó ghi tag sẽ gửi hành động đó với giá trị đã ghi. Browse liệt kê mọi trạng thái và hành động của định nghĩa.
 
 Cùng một định nghĩa chạy không đổi qua socket, bộ chuyển đổi nối tiếp mạng và cổng nối tiếp USB. Chỉ địa chỉ và cài đặt đường truyền thay đổi. Thiết bị có thể im lặng trong khi đường truyền của nó vẫn lên. HotLoop coi đường truyền là mất khi thiết bị không nói gì trong ba lần chu kỳ polling chậm nhất của nó. Runtime khi đó kết nối lại, như với mọi trình điều khiển.

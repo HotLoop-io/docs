@@ -85,25 +85,31 @@ Av samme grunn holder loggboken tilbake en endring til unavailable eller unknown
 ## Avgrens listen etter sted, entity, person, type eller tid
 
 * **Hvor:** en node på utstyrstreet og alt under den. HotLoop gjør et sted om til alle navn sporene kjenner det under:
-  * Entities der, etter sin egen plassering, ellers enhetens, samme regel som Entities-skjermen bruker.
-  * Enhetene der og hver tag på dem.
-  * Alarmene på de taggene.
-  * Automatiseringene med en trigger på noe av det.
-  * Selve noden, for konfigurasjonsendringene.
-  * En automatiseringskjøring hører også til et sted hvis den skrev der mens den kjørte, uansett hva som utløste den.
+
+* Entities der, etter sin egen plassering, ellers enhetens, samme regel som Entities-skjermen bruker.
+* Enhetene der og hver tag på dem.
+* Alarmene på de taggene.
+* Automatiseringene med en trigger på noe av det.
+* Selve noden, for konfigurasjonsendringene.
+* En automatiseringskjøring hører også til et sted hvis den skrev der mens den kjørte, uansett hva som utløste den.
+
 * **UniFi-hendelser:** en UniFi-konsolls hendelser finnes via nettverket, ikke via noe en person plasserte på treet. De tilhører svitsjen en koblet enhet henger på, og hver svitsj mellom den og gatewayen. En svitsj som faller ut, vises derfor under hver linje den mater. En konsoll plassert på treet finner hendelsene om alt den adopterte. Se [UniFi Network](/nb/iot/unifi/#hendelser).
 * **Entity:** det samme, for én entity. Den finner:
-  * Tilstandsendringene.
-  * Skrivinger til den og taggene.
-  * Alarmene.
-  * Reglene den trigger, eller som skrev til den.
-  * Konfigurasjonsendringer på den eller taggene.
-  * En entity som siden er slettet, finnes fortsatt under navnet den hadde.
+
+* Tilstandsendringene.
+* Skrivinger til den og taggene.
+* Alarmene.
+* Reglene den trigger, eller som skrev til den.
+* Konfigurasjonsendringer på den eller taggene.
+* En entity som siden er slettet, finnes fortsatt under navnet den hadde.
+
 * **Hvem:** en del av aktøren, uten hensyn til store og små bokstaver. Eksempler:
-  * `alice`.
-  * `automation:cooldown`, som er regelens kjøringer og hver skriving den gjorde.
-  * `mcp:`, som er alt en hvilken som helst agent gjorde.
-  * En tilstandsendring utstyret gjorde på egen hånd, har ingen aktør.
+
+* `alice`.
+* `automation:cooldown`, som er regelens kjøringer og hver skriving den gjorde.
+* `mcp:`, som er alt en hvilken som helst agent gjorde.
+* En tilstandsendring utstyret gjorde på egen hånd, har ingen aktør.
+
 * **Typer:** hvilke som helst av typene i tabellen ovenfor.
 * **Når:** `from` og `to`.
 
