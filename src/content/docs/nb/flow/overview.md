@@ -1,11 +1,11 @@
 ---
-title: "HotLoop Flow, den visuelle flytmotoren"
+title: "Flow: koble, og gjennomgå som kode"
 description: "En visuell flytmotor for fabrikkgulvet i én Go-binær, med tak på hver kø, gjennomgåbare utrullinger og dine Node-RED-flyter lastet uendret."
 ---
 
 **Koble anlegget. Se det over som kode.**
 
-HotLoop Flow er en visuell flytmotor for fabrikkgulvet, skrevet i Go. Du kobler sensorer, brokere, PLS-er og databaser sammen på et lerret, og den kjører koblingene i én statisk binær som er liten nok for en ARM-boks, med en planlegger som ikke faller sammen når en sensor begynner å snakke raskere enn det som leser den.
+Flytmotoren din skal aldri være grunnen til at en linje blir stille. HotLoop Flow er en visuell flytmotor skrevet i Go. Du kobler sensorer, brokere, PLS-er og databaser sammen på et lerret, og Flow kjører koblingene i én statisk binærfil. Binærfilen passer på en rimelig boks. Planleggeren holder gang i det hele når en sensor snakker raskere enn det som leser den.
 
 ## Node-RED-alternativer og LabVIEW-alternativer
 
@@ -23,17 +23,17 @@ Du vil ha LabVIEWs jobb på produksjonsgulvet. HotLoop er kompatibel med LabVIEW
 
 [Node-RED-alternativer](https://hotloop.io/node-red-alternative/) beholder din `flows.json`, og [LabVIEW-alternativer](https://hotloop.io/labview-alternative/) starter fra dine VI-er i FlowLab. Begge leser anlegget du allerede driver.
 
-Hva det betyr en dårlig natt:
+Dette får du ut av det en dårlig natt:
 
-- **Hver kø har et tak, og hver melding som ikke får plass, telles.** En rask sensor foran en treg historian hoper seg opp, blokkerer eller forkaster etter regelen du valgte, og det vises i en graf før det vises som en OOM-kill uten noe i loggen.
-- **En historian som er nede i en time, koster deg ikke en time.** Merk en kobling som varig, og når noden bak slutter å ta imot meldinger, går de til disk i rekkefølge, og de ligger der fortsatt etter en `kill -9`. Mens alt er friskt, skrives ingenting. [Lagre og send videre](/nb/flow/store-and-forward/) ble bevist mot en ekte InfluxDB som sto stoppet i ti minutter.
-- **Hver node kjører for seg selv.** Én goroutine per node, så en Function-node som tygger på en stor nyttelast koster deg én kjerne, ikke editoren og alle andre flyter på maskinen.
-- **Flytfilen kan du se over.** Den lastes og lagres byte for byte, en endring i én egenskap er en diff på én linje, og hver lagring er atomisk med tre sikkerhetskopier bak seg. Hver utrulling er [en post](/nb/flow/deploys/): hvem, når, hvorfor og de nøyaktige bytene, og to av dem kan [sammenlignes node for node](/nb/flow/deploys/#diffen-leses-som-en-gjennomgang), i API-et, på kommandolinjen og i `git diff`. Hver av dem kan [rulles tilbake](/nb/flow/deploys/#sett-det-tilbake), legitimasjon inkludert.
-- **Den starter ikke ulåst.** Ingen autentisering er en oppstartsfeil, ikke en standardverdi. Noden `exec` leveres avslått, filnodene er stengt inne i datamappen, og legitimasjon er AES-256-GCM under en Argon2id-nøkkel.
+- **Hver kø har et tak, og Flow teller hver melding som ikke får plass.** En rask sensor foran en treg historian hoper seg opp, blokkerer eller forkaster etter policyen du valgte. Hver nodes kølengde, toppverdi og antall forkastede vises i en graf, så du ser det komme.
+- **Når historianen er nede en time, venter målingene dine på disk.** Merk en kobling som varig, og når noden bak slutter å ta imot meldinger, går de til disk i rekkefølge. De er der fortsatt etter en `kill -9`. Mens noden er frisk, skrives ingenting. [Lagre og videresende](/nb/flow/store-and-forward/) ble bevist mot en ekte InfluxDB som stod stoppet i ti minutter.
+- **Hver node kjører for seg selv.** Én goroutine per node, så en Function-node som tygger på en stor nyttelast, koster deg én kjerne. Redigeringsvinduet og alle andre flyter på boksen går videre.
+- **Flytfilen leses som kode du kan gjennomgå.** Den lastes og lagres byte for byte, så en endring i én egenskap er en diff på én linje. Hver lagring er atomisk, med tre sikkerhetskopier bak seg. Hver utrulling er [en post](/nb/flow/deploys/): hvem, når, hvorfor og de nøyaktige bytene. Hvilke som helst to av dem kan [sammenlignes node for node](/nb/flow/deploys/#diffen-leses-som-en-gjennomgang), i API-et, på kommandolinjen og i `git diff`. Hver enkelt kan [rulles tilbake](/nb/flow/deploys/#sett-det-tilbake), legitimasjon inkludert.
+- **Den starter låst.** Flow starter bare med autentisering satt opp, så et åpent redigeringsvindu er aldri standard. `exec`-noden leveres avslått, mens filnodene er stengt inne i datakatalogen. Legitimasjon er AES-256-GCM under en Argon2id-nøkkel.
 
-Den kjører også de eksisterende flytene dine uendret. Det står [lenger ned](/nb/flow/migrating-from-node-red/), fordi det er en funksjon, ikke poenget.
+De eksisterende Node-RED-flytene dine lastes uendret, så [Flow-importen](/nb/flow/migrating-from-node-red/) gir dem de samme takene, gjennomgåbare utrullingene og den låste starten. Koble anlegget, gjennomgå det som kode, og hold det i gang gjennom et historian-avbrudd eller en sensorflom.
 
-Gjeldende utgivelse er `2.23.2`. Avbildningen er `ghcr.io/hotloop-io/hotloop-flow:2.23.2` for amd64 og arm64, Helm-repoet er `https://hotloop.io/hotloop-flow/`, og [Deploye Flow](/nb/flow/deploying/) har Kubernetes, Podman og Quadlet. Den har 117 nodetyper for meldinger og 39 for FlowLab-diagrammer. Bruk hjemme er gratis, det samme er bruk i skoler, ideelle organisasjoner og offentlig sektor, og bruk gjennom EmberNET, en partnerplattform, forretningsbruk inkludert, er ubegrenset, under HotLoop Source License Agreement.
+Gjeldende utgivelse er `2.23.2`. Avbildet er `ghcr.io/hotloop-io/hotloop-flow:2.23.2` for amd64 og arm64, Helm-repoet er `https://hotloop.io/hotloop-flow/`, og [Rulle ut Flow](/nb/flow/deploying/) dekker Kubernetes, Podman og Quadlet. Det har 117 nodetyper for meldinger og 39 for FlowLab-diagrammer. Hjemmebruk er gratis, og det samme gjelder skoler, ideelle organisasjoner og offentlig sektor. Bruk gjennom EmberNET, HotLoops premier-utrullingsplattform, er uten begrensninger, forretningsbruk inkludert, under HotLoop Source License Agreement.
 
 ## Tallene
 

@@ -1,10 +1,10 @@
 ---
-title: "Underflyter i HotLoop Flow"
-description: "Pakk et sett noder inn i én gjenbrukbar node med egne egenskaper, og se hva en underflyt deler med flyten rundt seg."
+title: "Subflyter: bygg en node, bruk den igjen"
+description: "Pakk inn et sett noder i én gjenbrukbar node med egne egenskaper, og se hva en subflyt deler med flyten rundt seg."
 ---
 
-Hver instans får sin egen kopi av malens noder, sin egen flytkontekst og sine egne løste egenskaper. Den samme malen viser `4.2 bar` i én instans og `4.2 kPa` i den neste, bekreftet fra ende til ende gjennom en ekte utrulling i stedet for å bli påstått i en enhetstest.
+Pakk inn et sett noder én gang og bruk dem igjen overalt, med hver instans satt opp for seg. Hver instans får sin egen kopi av malens noder, sin egen flytkontekst og sine egne løste egenskaper. Den samme malen viser `4.2 bar` i én instans og `4.2 kPa` i neste. Det er bekreftet fra ende til annen gjennom en ekte utrulling, ikke påstått i en enhetstest.
 
-Utvidelsen lager en **egen graf** i stedet for å skrive om de tolkede flytene, og det er hele designvalget. Flytfilen blir aldri rørt, så rundturen som er identisk byte for byte holder fortsatt, og den utvidede grafen er en vanlig graf, så planleggeren, Catch-rutingen, målingene og editorens statushendelser fungerer inne i en underflyt uten spesialtilfeller noe sted.
+Ekspansjonen lager en **egen graf** i stedet for å skrive om de parsede flytene. Den ene designbeslutningen lar flytfilen være urørt, så rundturen som er identisk byte for byte, holder fortsatt. Den utvidede grafen er en vanlig graf. Planleggeren, Catch-rutingen, målingene og statushendelsene fungerer inne i en subflyt uten spesialtilfeller.
 
-Nesting fungerer. En feil ingen fanger inne i en underflyt, går ut til Catch-noden på fanen som kaller, for ellers er en underflyt bare et sted der feil forsvinner. En konfigurasjonsnode som er deklarert i en mal, er **delt** av alle instanser i stedet for kopiert, siden en MQTT-broker i en underflyt er en forfatter som sier «del dette», og å kopiere den ville åpnet én forbindelse per instans mot noe som nesten sikkert teller dem.
+Nesting fungerer. En feil ingen fanger inne i en subflyt, går ut til Catch-noden på den kallende fanen. Ingen feil forsvinner. En konfigurasjonsnode som er deklarert i en mal, **deles** av alle instanser i stedet for å bli kopiert. En MQTT-megler i en subflyt betyr at forfatteren vil ha én tilkobling. Å kopiere den ville åpnet én tilkobling per instans mot noe som nesten helt sikkert teller dem.

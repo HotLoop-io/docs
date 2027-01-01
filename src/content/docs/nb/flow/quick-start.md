@@ -1,9 +1,9 @@
 ---
-title: "Hurtigstart for HotLoop Flow"
-description: "Bygg eller kjør HotLoop Flow, sett administratorkontoen og legitimasjonshemmeligheten den krever, og start den, fra kildekoden eller fra imaget."
+title: "Hurtigstart: Flow på port 1880"
+description: "Bygg eller kjør HotLoop Flow, sett adminkontoen og legitimasjonshemmeligheten den trenger, og åpne redigeringsvinduet på port 1880."
 ---
 
-Fra kildekoden:
+Få Flow til å tilby redigeringsvinduet på port 1880, med adminkontoen og legitimasjonshemmeligheten det trenger for å starte. Bygg det fra kildekoden:
 
 ```bash
 cd web && npm install && npm run build && cd ..
@@ -17,23 +17,26 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)"
 ./hotloop-flow
 ```
 
-Editorbygget kommer først og er ikke valgfritt. Pakken er innebygd med `go:embed`, så et Go-bygg uten den feiler på et manglende mønster i stedet for å lage en binær uten editor.
+Bygg redigeringsvinduet først. Pakken bygges inn med `go:embed`, så et Go-bygg lykkes først når pakken finnes. Hver binær som kommer ut, har redigeringsvinduet inni seg.
 
-Eller hopp over alt det:
+Eller kjør det publiserte avbildet og hopp over byggingen:
 
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
   -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH='<bcrypt hash>' \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.22.0
+  ghcr.io/hotloop-io/hotloop-flow:2.23.2
 ```
 
-Lag hashen med `podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.22.0 hash-password -password 'something-long'`. Imaget er distroless uten root og har ingen shell, så det er ingenting å kjøre `exec` inn i og ingenting for noen som får kjørt kode å bruke til å komme videre.
+Lag hashen med `podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.23.2 hash-password -password 'something-long'`. Avbildet er distroless og kjører uten root, uten skall inni. Det finnes ingenting å gjøre `exec` i og ingenting å bevege seg videre fra.
 
-Åpne deretter <http://localhost:1880>. Legg en `flows.json` i datamappen og start på nytt, eller bygg flyten rett i editoren. Editoren er Astro med Svelte-øyer over et lerret av ren TypeScript og innebygd SVG, bygget til statiske filer inni binæren: 190.7 kB JS og 30.1 kB CSS minifisert, 62.5 kB og 6.8 kB med gzip, lest fra `web/dist/_astro` etter `npm run build`. Ingenting i den hentes noe sted fra, så den fungerer på en maskin uten internett.
+Åpne <http://localhost:1880> for å bygge flyten i redigeringsvinduet. Eller legg en `flows.json` i datakatalogen og start på nytt. Redigeringsvinduet er Astro med Svelte-øyer over et lerret av rent TypeScript og innebygd SVG. Det bygges til statiske filer inne i binærfilen, så det virker på en boks uten internett. Lest fra `web/dist/_astro` etter `npm run build` er størrelsen:
 
-## Kommandoene
+- JS: 62.5 kB gzippet, 190.7 kB minifisert
+- CSS: 6.8 kB gzippet, 30.1 kB minifisert
+
+## Hver kommando binærfilen kjører
 
 | Kommando | Hva den gjør |
 |---|---|

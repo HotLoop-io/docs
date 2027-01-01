@@ -1,11 +1,11 @@
 ---
-title: "HotLoop Flow, le moteur de flux visuel"
+title: "Flow : câblez, relisez comme du code"
 description: "Un moteur de flux visuel pour l'atelier en un binaire Go, avec un plafond par file, des déploiements relisibles et vos flux Node-RED chargés tels quels."
 ---
 
 **Câblez l'usine. Relisez-la comme du code.**
 
-HotLoop Flow est un moteur de flux visuel pour l'atelier, écrit en Go. Vous reliez capteurs, brokers, automates et bases de données sur un canevas, et il exécute ces liaisons dans un seul binaire statique assez petit pour un boîtier, avec un ordonnanceur qui ne s'effondre pas quand un capteur parle plus vite que ce qui le lit.
+Votre moteur de flux ne devrait jamais être la raison pour laquelle une ligne se tait. HotLoop Flow est un moteur de flux visuel écrit en Go. Vous reliez capteurs, brokers, automates et bases de données sur un canevas, et Flow exécute ces liaisons dans un seul binaire statique. Le binaire tient sur une machine à bas coût. Son ordonnanceur continue d'avancer quand un capteur parle plus vite que ce qui le lit.
 
 ## Alternatives à Node-RED et alternatives à LabVIEW
 
@@ -23,17 +23,17 @@ Vous voulez le travail de LabVIEW sur le terrain. HotLoop est compatible avec La
 
 Les [alternatives à Node-RED](https://hotloop.io/node-red-alternative/) gardent votre `flows.json`, et les [alternatives à LabVIEW](https://hotloop.io/labview-alternative/) partent de vos VI dans FlowLab. Les deux lisent l'usine que vous exploitez déjà.
 
-Ce que cela veut dire par une mauvaise nuit :
+Voici ce que cela vous apporte par une mauvaise nuit :
 
-- **Chaque file a un plafond, et chaque message qui n'y tient pas est compté.** Un capteur rapide devant un historien lent s'accumule, bloque ou abandonne selon la politique choisie, et cela se voit sur un graphique avant de se voir sous la forme d'un OOM kill sans rien dans le journal.
-- **Un historien arrêté pendant une heure ne vous coûte pas une heure.** Marquez une liaison comme durable : quand le nœud derrière elle cesse d'accepter des messages, ils passent sur disque dans l'ordre, et ils y sont encore après un `kill -9`. Tant que tout va bien, rien n'est écrit. [Stockage et retransmission](/fr/flow/store-and-forward/) a été éprouvé contre un vrai InfluxDB arrêté pendant dix minutes.
-- **Chaque nœud tourne seul.** Une goroutine par nœud : un nœud Function qui mouline une grosse charge vous coûte un cœur, pas l'éditeur ni tous les autres flux de la machine.
-- **Le fichier de flux se relit.** Il se charge et s'enregistre octet pour octet, la modification d'une propriété donne un diff d'une ligne, et chaque enregistrement est atomique avec trois sauvegardes derrière. Chaque déploiement est [un enregistrement](/fr/flow/deploys/) : qui, quand, pourquoi et les octets exacts, et deux d'entre eux se [comparent nœud par nœud](/fr/flow/deploys/#le-diff-se-lit-comme-une-relecture), dans l'API, en ligne de commande et dans `git diff`. N'importe lequel peut être [restauré](/fr/flow/deploys/#remettre-comme-avant), identifiants compris.
-- **Il ne démarre pas sans protection.** L'absence d'authentification est une erreur au démarrage, pas une valeur par défaut. Le nœud `exec` est livré désactivé, les nœuds de fichiers sont confinés au répertoire de données, et les identifiants sont chiffrés en AES-256-GCM sous une clé Argon2id.
+- **Chaque file a un plafond, et Flow compte chaque message qui ne tient pas.** Un capteur rapide devant un historien lent s'accumule, bloque ou abandonne selon la politique que vous avez choisie. La longueur de file, le pic et le nombre d'abandons de chaque nœud s'affichent sur un graphe, donc vous le voyez venir.
+- **Quand l'historien tombe une heure, vos mesures attendent sur disque.** Marquez une liaison comme durable et, quand le nœud derrière elle cesse d'accepter des messages, ils passent sur disque dans l'ordre. Ils y sont toujours après un `kill -9`. Tant que le nœud est sain, rien n'est écrit. [Store and forward](/fr/flow/store-and-forward/) a été éprouvé contre un vrai InfluxDB arrêté dix minutes.
+- **Chaque nœud tourne de son côté.** Une goroutine par nœud, donc un nœud Function qui mâche une grosse charge vous coûte un cœur. L'éditeur et tous les autres flux de la machine continuent d'avancer.
+- **Le fichier de flux se lit comme du code que vous pouvez relire.** Il se charge et s'enregistre octet pour octet, donc modifier une propriété donne un diff d'une ligne. Chaque enregistrement est atomique, avec trois sauvegardes derrière. Chaque déploiement est [un enregistrement](/fr/flow/deploys/) : qui, quand, pourquoi et les octets exacts. Deux d'entre eux se [comparent nœud par nœud](/fr/flow/deploys/#le-diff-se-lit-comme-une-relecture), dans l'API, en ligne de commande et dans `git diff`. N'importe lequel peut être [restauré](/fr/flow/deploys/#remettre-comme-avant), identifiants compris.
+- **Il démarre verrouillé.** Flow ne démarre qu'avec l'authentification configurée, donc un éditeur ouvert n'est jamais le réglage par défaut. Le nœud `exec` est livré désactivé, tandis que les nœuds de fichier sont confinés au répertoire de données. Les identifiants sont en AES-256-GCM sous une clé Argon2id.
 
-Il exécute aussi vos flux existants tels quels. C'est [plus bas](/fr/flow/migrating-from-node-red/), parce que c'est une fonctionnalité, pas l'essentiel.
+Vos flux Node-RED existants se chargent sans changement, donc [l'import dans Flow](/fr/flow/migrating-from-node-red/) leur donne les mêmes plafonds, les mêmes déploiements relisibles et le même démarrage verrouillé. Câblez l'usine, relisez-la comme du code et gardez-la en marche malgré une panne d'historien ou un déluge de capteurs.
 
-La version actuelle est `2.23.2`. L'image est `ghcr.io/hotloop-io/hotloop-flow:2.23.2` pour amd64 et arm64, le dépôt Helm est `https://hotloop.io/hotloop-flow/`, et [Déployer Flow](/fr/flow/deploying/) couvre Kubernetes, Podman et Quadlet. Il compte 117 types de nœuds pour les messages et 39 pour les diagrammes FlowLab. L'usage à domicile est gratuit, de même que celui des écoles, des associations et des administrations, et l'usage via EmberNET, une plateforme partenaire, usage professionnel compris, est sans restriction, sous le HotLoop Source License Agreement.
+La version actuelle est `2.23.2`. L'image est `ghcr.io/hotloop-io/hotloop-flow:2.23.2` pour amd64 et arm64, le dépôt Helm est `https://hotloop.io/hotloop-flow/`, et [Déployer Flow](/fr/flow/deploying/) couvre Kubernetes, Podman et Quadlet. Il compte 117 types de nœuds pour les messages et 39 pour les diagrammes FlowLab. L'usage domestique est gratuit, tout comme celui des écoles, des associations et des administrations. L'usage via EmberNET, la plateforme de déploiement premier choix de HotLoop, est sans restriction, usage professionnel compris, sous le HotLoop Source License Agreement.
 
 ## Les chiffres
 

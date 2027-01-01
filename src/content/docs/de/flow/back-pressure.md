@@ -1,9 +1,9 @@
 ---
-title: "Warteschlangen-Obergrenzen"
-description: "Eine Obergrenze für jede Warteschlange, eine Regel für den Fall an der Grenze und ein Diagramm jeder Nachricht, die nicht mehr passte, vor dem OOM-Kill."
+title: "Queue-Obergrenzen gegen OOM-Kills"
+description: "Setzen Sie jeder Warteschlange eine Obergrenze, wählen Sie, was dort geschieht, und sehen Sie jede nicht passende Nachricht im Diagramm vor einem OOM-Kill."
 ---
 
-Das ist das ganze Projekt. Der typische Fehler einer Flow-Engine auf einer Edge-Box ist ein Pod, der still anschwillt, bis der Kubelet ihn beendet, und das Protokoll, das er hinterlässt, erklärt demjenigen mit dem Pager in der Hand nichts. Deshalb hat jede Stelle, an der sich eine Nachricht oder ein Byte aufstauen kann, eine Obergrenze, und jede Obergrenze ist eine aufgeschriebene, dokumentierte Entscheidung in der [Node-RED-Kompatibilität](/de/flow/compatibility/), kein Limit, das wir gesetzt und nie erwähnt haben.
+Der typische Ausfall einer Flow-Engine auf einer Edge-Box ist ein Pod, der sich aufbläht, bis Kubernetes ihn beendet. Das Log, das er hinterlässt, erklärt demjenigen mit dem Bereitschaftstelefon in der Hand nichts. Deshalb setzt Flow an jeder Stelle, an der sich eine Nachricht oder ein Byte stauen kann, eine Obergrenze. Warteschlangenlänge, Höchststand, blockierte Sendungen und Verwürfe jedes Nodes sind Metriken, die Sie grafisch darstellen und auf die Sie alarmieren können. Flow setzt außerdem sein Go-Speicherlimit auf 85 Prozent des Container-Limits, sodass der Garbage Collector härter arbeitet, je näher der Heap kommt. Jede Obergrenze ist eine geschriebene, dokumentierte Entscheidung in [Node-RED-Kompatibilität](/de/flow/compatibility/), sodass keine Grenze je eine Überraschung ist.
 
 | Was sich aufstauen kann | Was es stoppt |
 |---|---|
@@ -18,7 +18,7 @@ Das ist das ganze Projekt. Der typische Fehler einer Flow-Engine auf einer Edge-
 | TCP-Verbindungen und Frames | Beschränkt |
 | WebSocket-Sendewarteschlangen | Beschränkt; ein langsamer Client wird getrennt |
 
-Die Überlaufrichtlinien, global festgelegt und je Knoten überschreibbar:
+Sie legen die Überlaufrichtlinie global fest und überschreiben sie pro Node:
 
 | Richtlinie | Was passiert |
 |---|---|
@@ -27,20 +27,20 @@ Die Überlaufrichtlinien, global festgelegt und je Knoten überschreibbar:
 | `drop-oldest` | Der Kopf der Warteschlange fliegt raus, um Platz zu schaffen. Gezählt und gemeldet. Für "nur der letzte Messwert zählt". |
 | `error` | Das Senden wird abgelehnt und an einen Catch-Knoten gemeldet, damit der Flow entscheidet. |
 
-Nichts wird still weggeworfen. Jedes Verwerfen wird gezählt, als Ereignis an den Editor gesendet und als Metrik exportiert, auf die Sie Alarme setzen können. Wenn ein Limit greift, erfahren Sie es aus einem Diagramm, nicht von einem Bediener.
+Jeder Verwurf wird gezählt, als Ereignis an den Editor gesendet und als Metrik exportiert, auf die Sie alarmieren können. Schlägt ein Limit zu, erfahren Sie es aus einem Diagramm und nicht von einem Bediener.
 
-## Eine Goroutine pro Knoten
+## Ein ausgelasteter Node bremst den Rest des Flows nie
 
-Jede Knoteninstanz hat ihre eigene Goroutine und ihren eigenen Eingang. Innerhalb eines Knotens geordnet, zwischen Knoten parallel. Ein Function-Knoten, der echte Arbeit leistet, belegt einen Kern, während der Editor, die API, der Websocket und jeder andere Flow weiterlaufen.
+Jede Node-Instanz hat ihre eigene Goroutine und ihren eigenen Eingangspuffer. Nachrichten bleiben innerhalb eines Nodes in Reihenfolge und laufen zwischen Nodes parallel. Ein Function-Node, der echte Arbeit leistet, belegt einen Kern, sodass Editor, API, Websocket und jeder andere Flow weiterlaufen.
 
-## Jeder Empfänger bekommt seine eigene Kopie
+## Zwei Zweige können nie die Nachricht des anderen beschädigen
 
-Wenn sich eine Verbindung verzweigt, bekommt jeder Knoten am anderen Ende seine eigene Kopie der Nachricht, sodass zwei Zweige, die beide glauben, sie gehöre ihnen, einander nicht beschädigen können, und ein Zweig sich nie anders verhält als seine gleich aussehenden Geschwister, nur wegen der Reihenfolge, in der Sie sie verdrahtet haben. Das ist ein Fehler, der dienstags auftritt, und den gibt es hier nicht.
+Verzweigt sich eine Verbindung, erhält jeder Node am anderen Ende seine eigene Kopie der Nachricht. Zwei Zweige, die sich für die Besitzer halten, können sich nicht gegenseitig beschädigen. Die Reihenfolge, in der Sie die Zweige verdrahtet haben, ändert nie das Verhalten eines Geschwisterzweigs, sodass hier keine reihenfolgeabhängigen Fehler entstehen können.
 
-Es ist nicht umsonst. Eine kleine Nachricht (ein Messwert und ein Topic) zu kopieren kostet 411 bis 453 ns und 680 Bytes, und eine Kette aus fünf Knoten bewegt alle 1,14 bis 1,40 µs eine Nachricht, Kopien eingerechnet. Wehtun tut das Kopieren bei einer großen binären Nutzlast: Ein 1-MiB-Puffer kostet 128 bis 156 µs und ein weiteres Megabyte auf dem Heap für jeden Empfänger. Deshalb reisen große binäre Nutzlasten als `ImmutableBytes`, das den Puffer teilt, statt ihn zu kopieren: **250 bis 279 ns und 360 Bytes für dieselbe 1-MiB-Nachricht.** Die Datei- und HTTP-Knoten geben binäre Nutzlasten bereits so aus, Sie bekommen es also, ohne darum zu bitten.
+Das Kopieren einer kleinen Nachricht (ein Messwert und ein Topic) dauert 411 bis 453 ns und braucht 680 Byte. Eine Kette aus fünf Nodes bewegt eine Nachricht alle 1.14 bis 1.40 µs, Kopien eingeschlossen. Kopieren fällt bei einer großen binären Nutzlast ins Gewicht. Ein 1-MiB-Puffer kostet 128 bis 156 µs und pro Empfänger ein weiteres Megabyte auf dem Heap. Große binäre Nutzlasten reisen deshalb als `ImmutableBytes`, die den Puffer teilen, statt ihn zu kopieren. Dieselbe 1-MiB-Nachricht kostet **250 bis 279 ns und 360 Byte.** Die Datei- und HTTP-Nodes liefern binäre Nutzlasten bereits so aus, sodass Sie es ohne Zutun erhalten.
 
-## Kontext, der zählen kann
+## Zähler bleiben unter Last korrekt und überstehen einen Neustart
 
-Flow- und globaler Kontext haben `get` und `set`, und außerdem `CompareAndSwap`, `Increment` und `Update`. Zwei Zweige, die auf einem Zähler Get-Modify-Set ausführen, konkurrieren und verlieren Aktualisierungen, und mit Get und Set allein lässt sich dagegen nichts tun. Mit `Increment` gibt es nichts, worum man konkurrieren müsste.
+Flow- und Global-Kontext haben `get` und `set`, und außerdem `CompareAndSwap`, `Increment` und `Update`. Zwei Zweige, die auf einem Zähler lesen, ändern und schreiben, konkurrieren miteinander und verlieren Aktualisierungen. Mit `Increment` gibt es nichts, worum sie konkurrieren könnten.
 
-Und er übersteht einen Neustart. Flow-, globaler und Knotenkontext liegen in einer SQLite-Datei auf dem Volume, werden beim ersten Gebrauch eines Bereichs geladen und verzögert geschrieben, sodass ein Zähler oder eine Sperre in einem Flow dort steht, wo Sie sie verlassen haben, wenn der Pod zurückkommt. Die atomaren Operationen sind derselbe Code wie vorher. Änderungen werden alle dreißig Sekunden zu einem Schreibvorgang gebündelt, und ein Wert, der auf den bereits vorhandenen gesetzt wird, schreibt nichts, denn uns ist wichtiger, was das mit einer SD-Karte macht, als clever zu sein. Ein sauberes Beenden schreibt alles; ein `kill -9` verliert bis zu diesen dreißig Sekunden, und `store.context.flushInterval` ist der Regler. Details und was es eine Karte kostet, stehen unter [docs/durable](/de/flow/durable-state/).
+Der Kontext übersteht auch einen Neustart. Flow-, Global- und Node-Kontext liegen in einer SQLite-Datei auf dem Volume. Jeder Bereich wird bei der ersten Nutzung geladen und schreibt verzögert. Ein Zähler oder ein Latch in einem Flow steht dort, wo Sie ihn verlassen haben, wenn der Pod zurückkommt. Die atomaren Operationen sind derselbe Code wie zuvor. Änderungen werden zu einem Schreibvorgang alle dreißig Sekunden gebündelt. Ein Wert, der auf das gesetzt wird, was er schon war, schreibt nichts, sodass eine SD-Karte nur echte Änderungen sieht. Ein sauberer Stopp schreibt alles. Ein `kill -9` behält alles bis zum letzten Stapel, und `store.context.flushInterval` legt dieses Intervall fest. Details, und was es eine Karte kostet, stehen in [docs/durable](/de/flow/durable-state/).

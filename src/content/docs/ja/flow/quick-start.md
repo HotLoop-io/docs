@@ -1,9 +1,9 @@
 ---
-title: "HotLoop Flow クイックスタート"
-description: "HotLoop Flow をビルドまたは実行し、必須の管理者アカウントと認証情報のシークレットを設定して、ソースまたはイメージから起動します。"
+title: "クイックスタート: 1880番でFlowを動かす"
+description: "HotLoop Flowをビルドまたは実行し、必要な管理者アカウントと認証情報のシークレットを設定して、1880番ポートでエディタを開きます。"
 ---
 
-ソースから:
+Flowがポート1880でエディタを提供するようにします。起動に必要な管理者アカウントと認証情報のシークレットも設定します。ソースからビルドします。
 
 ```bash
 cd web && npm install && npm run build && cd ..
@@ -17,23 +17,26 @@ export HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)"
 ./hotloop-flow
 ```
 
-エディタのビルドが先で、省略はできません。バンドルは `go:embed` で埋め込まれるため、これなしで Go をビルドすると、エディタのないバイナリができるのではなく、パターンが見つからずに失敗します。
+先にエディタをビルドしてください。バンドルは `go:embed` で埋め込まれるため、バンドルができてからでないとGoのビルドは成功しません。生成されるバイナリにはすべてエディタが入っています。
 
-あるいは、これをすべて省いてください。
+または、公開済みのイメージを実行して、ビルドを省略します。
 
 ```bash
 podman run --rm -p 1880:1880 -v hotloop-flow-data:/data \
   -e HOTLOOP_FLOW_ADMIN_USER=admin \
   -e HOTLOOP_FLOW_ADMIN_PASSWORD_HASH='<bcrypt hash>' \
   -e HOTLOOP_FLOW_CREDENTIAL_SECRET="$(openssl rand -hex 32)" \
-  ghcr.io/hotloop-io/hotloop-flow:2.22.0
+  ghcr.io/hotloop-io/hotloop-flow:2.23.2
 ```
 
-ハッシュは `podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.22.0 hash-password -password 'something-long'` で生成します。イメージは distroless の非 root で、中にシェルがないため、`exec` で入る先も、コード実行を得た人が足場にできるものもありません。
+ハッシュは `podman run --rm ghcr.io/hotloop-io/hotloop-flow:2.23.2 hash-password -password 'something-long'` で生成します。イメージはdistrolessで、nonrootで動き、中にシェルがありません。`exec` で入る先も、足がかりにできる先もありません。
 
-次に <http://localhost:1880> を開きます。データディレクトリに `flows.json` を置いて再起動するか、エディタでそのままフローを作ってください。エディタは、素の TypeScript とネイティブ SVG のキャンバスの上に Svelte アイランドを載せた Astro で、バイナリ内の静的ファイルとしてビルドされます。ミニファイ後で JS 190.7 kB と CSS 30.1 kB、gzip で 62.5 kB と 6.8 kB で、`npm run build` のあとに `web/dist/_astro` から読み取った値です。どこからも何も取得しないので、インターネットのないマシンでも動きます。
+エディタでフローを作るには、<http://localhost:1880> を開きます。または、データディレクトリに `flows.json` を置いて再起動します。エディタは、素のTypeScriptとネイティブSVGのキャンバスの上にSvelteアイランドを載せたAstroです。バイナリの中に静的ファイルとしてビルドされるので、インターネットのない機器でも動きます。`npm run build` のあと `web/dist/_astro` から読み取ったサイズは次のとおりです。
 
-## コマンド
+- JS: gzip 62.5 kB、minify 190.7 kB
+- CSS: gzip 6.8 kB、minify 30.1 kB
+
+## バイナリが実行するすべてのコマンド
 
 | コマンド | 内容 |
 |---|---|
