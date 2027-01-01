@@ -3,7 +3,7 @@ title: "Configuración"
 description: "Cada ajuste que lee Flow, su valor por defecto, su variable de entorno y qué hace un valor incorrecto al arrancar."
 ---
 
-YAML declarativo con sustituciones por variables de entorno. Puede validarlo, compararlo, generarlo desde un ConfigMap y razonar sobre él sin ejecutarlo, que es todo lo que debe permitir un archivo de configuración y nada más. Todos los campos de abajo son opcionales y se muestran con su valor por defecto.
+YAML declarativo con sustitución por variables de entorno. Puede validarlo, compararlo, generarlo desde un ConfigMap y razonar sobre él sin ejecutarlo. Es todo lo que un archivo de configuración debería permitirle. Cada campo de abajo es opcional y se muestra con su valor por defecto.
 
 ```yaml
 server:
@@ -119,11 +119,11 @@ trace:                      # where every message went, kept in memory, bounded
     interval: 2s            # the longest a finished hop waits to be sent
 ```
 
-Un error tipográfico en ese archivo es un fallo de arranque, no un ajuste que no hace nada en silencio, porque los campos desconocidos se rechazan. Quien escriba mal `credentialSecret` lo descubrirá al instante, no seis meses después, cuando se dé cuenta de que el archivo de credenciales está en texto plano.
+Un error de escritura en ese archivo detiene el arranque, porque se rechazan los campos desconocidos y ninguna opción se queda en silencio sin hacer nada. Quien escribe mal `credentialSecret` lo descubre al instante, y no seis meses después, cuando nota que el archivo de credenciales está en texto plano.
 
 ## Variables de entorno
 
-El entorno prevalece sobre el archivo, que es la única división viable en Kubernetes: un chart de Helm pone los ajustes corrientes en un ConfigMap e inyecta los secretos desde un Secret.
+El entorno prevalece sobre el archivo, que es el reparto que funciona en Kubernetes. Un chart de Helm pone los ajustes habituales en un ConfigMap e inyecta los secretos desde un Secret.
 
 | Variable | Establece |
 |---|---|
@@ -155,6 +155,6 @@ El entorno prevalece sobre el archivo, que es la única división viable en Kube
 | `HOTLOOP_FLOW_INSECURE` | `true` ejecuta con la autenticación desactivada, y nada más lo hace. Solo `1`, `true`, `yes` y `on` cuentan, de modo que `false` o `0` no pueden desactivarla por accidente. Para una red aislada que ha decidido asumir. No exime del secreto de credenciales. |
 | `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS` | Permite credenciales sin cifrar en reposo. |
 
-Las variables de activar y desactivar solo aceptan `1`, `true`, `yes` y `on`, en cualquier combinación de mayúsculas y minúsculas. Cualquier otra cosa es desactivado, así que `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` significa no, no "está definida, luego sí". Un interruptor de seguridad que se activa porque alguien escribió `=false` es justo el tipo de cosa que acaba en un informe de incidente.
+Las variables de activado y desactivado solo aceptan `1`, `true`, `yes` y `on`, en mayúsculas o minúsculas. Cualquier otra cosa es desactivado, así que `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` significa no, y no «está definida, luego sí». Un interruptor de seguridad que se activa porque alguien escribió `=false` es de lo que acaba en un informe de incidente.
 
-Todo lo que no está en esa tabla es solo de archivo, y es deliberado: el TTL de sesión, las generaciones de copias de seguridad, los límites de tamaño de solicitud y los tiempos de espera del servidor son decisiones que alguien debería revisar en un ConfigMap, no teclear en un shell a las 3 de la madrugada con una línea parada.
+Todo lo que no está en esa tabla es solo del archivo. El TTL de sesión, las generaciones de copias, los límites de tamaño de petición y los tiempos de espera del servidor son decisiones que alguien revisa en un ConfigMap, y no algo que se teclea en una shell a las 3 de la madrugada con una línea parada.

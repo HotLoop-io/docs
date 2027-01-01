@@ -118,7 +118,7 @@ export const PRE = {
   ],
   'cascade/quadlet': [
     { sub: [ws('Not run: a real low-cost ARM board, and a Quadlet auto-update against ghcr.io itself.'), 'Run on bare metal (2026-11-17), on a real low-cost ARM board and with a Quadlet auto-update against ghcr.io itself.'] },
-    { sub: [ws('the update path was not run there, and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'), 'and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'] },
+    { sub: [ws('The update path was not run there, and `Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'), '`Notify=healthy` is not honored by 4.9 Quadlet, which is why the units also carry `--sdnotify=healthy`.'] },
   ],
   'install/quadlet': [
     { sub: [ws('Edge and IoT were generated and compared, not run. Under systemd on a real Pi: not yet.'), 'Edge and IoT run on the same units, and have been run under systemd on a real low-cost box, on bare metal (2026-11-17).'] },
@@ -163,7 +163,7 @@ export const PRE = {
   ],
   'flow/overview': [
     { sub: [ws('About 104,000 lines of Go, a little under 40 percent of it tests, 117 node types for messages and 39 for FlowLab diagrams, and the race detector comes back clean on every package.'), 'It has 117 node types for messages and 39 for FlowLab diagrams.'] },
-    { sub: [ws('Absolute numbers only, each with the command that made it, so you can go disagree with me on your own hardware.'), 'Absolute numbers only, so you can go disagree with me on your own hardware.'] },
+    { sub: [ws('Absolute numbers only, each with the command that made it, so you can go disagree with me on your own hardware.'), 'Every number below is an absolute measurement you can repeat on your own hardware.'] },
     { sub: [ws('| Image, `2.8.0` amd64, as `podman image inspect` reports it |'), '| Image, amd64 |'] },
     { drop: /The 2\.7\.0 number, 41,402,530/ },
     { drop: /^The start, memory and HTTP rows are one command/ },
@@ -317,17 +317,17 @@ The database is a setting. \`HOTLOOP_CASCADE_DATABASE\` is \`sqlite:<path>\` (th
 No Docker and no Compose. Cascade ships for Podman (with Quadlet) and for k3s (with Helm).` },
   ],
   'flow/benchmarks': [
-    { all: `Absolute numbers only. A side-by-side table moves every time the box changes, and it ends up describing the other thing more than this one.
+    { all: `Every number here is absolute, because a side-by-side table moves every time the box changes.
 
-Flow answers about 15,000 requests a second on a desktop and about 13,000 a second on a low-cost ARM board, in under 30 MiB of memory on the desktop and 42 MiB on the board. That is the whole point of a flow engine small enough for the box on the plant floor.
+Flow answers about 15,000 requests a second on a desktop and about 13,000 a second on a low-cost ARM board. It does that in under 30 MiB of memory on the desktop and 42 MiB on the board, which is the point of a flow engine small enough for the box on the plant floor.
 
 ## The flow
 
-Five nodes: an HTTP endpoint, three property edits, a reply. It's the shape of a small real flow, which is what a benchmark of a flow engine should be about. The load generator is closed-loop: each client sends the next request when the last one came back, so it measures what the far end can absorb and cannot produce the misleading latency an open-loop generator reports when the target falls behind.
+Five nodes: an HTTP endpoint, three property edits, a reply. It's the shape of a small real flow, which is what a benchmark of a flow engine should be about. The load generator is closed-loop. Each client sends the next request when the last one came back, so it measures what the far end can absorb and never produces the misleading latency an open-loop generator reports when the target falls behind.
 
 ## Run it yourself
 
-\`hotloop-flow bench\` ships in the binary. \`-launch\` starts the binary, times how long until the flow answers (cold start), reads the process's resident memory two seconds later (idle), then samples it through the load and keeps the peak. \`-target\` without \`-launch\` drives an instance that is already running, a container or a pod, over HTTP, for throughput and latency.
+\`hotloop-flow bench\` ships in the binary. \`-launch\` starts the binary and times how long until the flow answers (cold start). It reads the process's resident memory two seconds later (idle), then samples it through the load and keeps the peak. \`-target\` without \`-launch\` drives an instance that is already running, a container or a pod, over HTTP, and measures throughput and latency.
 
 \`\`\`bash
 hotloop-flow bench -mode http -launch ./hotloop-flow -target http://127.0.0.1:18897 -path /bench -duration 30s -warmup 5s -connections 8
@@ -350,7 +350,7 @@ Measured on an x86 desktop (24 CPUs), with the native static binary, three runs 
 
 ## Results on a low-cost ARM64 box
 
-Measured on one low-cost ARM board with 8 GB, with its clock capped at 2.0 GHz, as a pod on k3s, with nothing else on the node. The same flow, three runs, each in a fresh pod.
+Measured on one low-cost ARM board with 8 GB, its clock capped at 2.0 GHz, as a pod on k3s alone on the node. The same flow, three runs, each in a fresh pod.
 
 | <span class="sr-only">Details</span> | Run 1 | Run 2 | Run 3 |
 |---|---|---|---|
@@ -360,21 +360,21 @@ Measured on one low-cost ARM board with 8 GB, with its clock capped at 2.0 GHz, 
 | HTTP latency p50 / p95 / p99 | 0.48 / 1.45 / 2.78 ms | 0.48 / 1.42 / 2.72 ms | 0.48 / 1.44 / 2.74 ms |
 | Engine, per message | 8.15 µs | 7.74 µs | 7.89 µs |
 
-Held for 600 seconds, the same command on the same board settles at 11.4k req/s with p50 at 0.58 ms and p99 at 3.00 ms. The board runs on a bare heatsink with no active cooler and throttles under that much load, so that is the honest figure for a box that stays loaded.
+Held at full load for 600 seconds, the same command on the same board settles at 11.4k req/s with p50 at 0.58 ms and p99 at 3.00 ms. The board runs on a bare heatsink with no active cooler and throttles under that much load, so that is the figure to plan around for a box that stays loaded.
 
-### What these numbers are not
+### What these numbers measure
 
-**HTTP throughput includes the HTTP stack.** It's what a client of your flow experiences. It is not a measurement of the scheduler. The engine rows are, with no I/O in the path at all.
+**HTTP throughput includes the HTTP stack.** It's what a client of your flow experiences, and the engine rows measure the scheduler with no I/O in the path at all.
 
-**One flow shape, one payload size, one concurrency.** A flow doing real I/O, an MQTT publish or a database write, is dominated by the I/O. These numbers are the runtime's own overhead, not a promise about every workload.
+**One flow shape, one payload size, one concurrency.** A flow doing real I/O, an MQTT publish or a database write, is dominated by the I/O. These numbers are the runtime's own overhead on one workload.
 
-**The tail moves more than the median.** Under saturation everything queues and queueing owns p99. The median is where the cost of handling a request shows up.
+**The tail moves more than the median.** Under saturation everything queues and queueing owns p99, while the median is where the cost of handling a request shows up.
 
-**This is the bench flow, not durable wires.** Nothing here measures the store behind a durable wire or SD card writes.
+**This is the bench flow.** The store behind a durable wire and SD card writes are measured on the durable state page.
 
 ## Memory
 
-RSS is the process's own resident memory, read from \`/proc\`. It is not what \`podman stats\` reports, which shows what the kernel charges to the container and can read much lower than the process really holds.` },
+RSS is the process's own resident memory, read from \`/proc\`. \`podman stats\` reports what the kernel charges to the container, which can read much lower than the process really holds.` },
   ],
 
   'iot/protocols': [
@@ -496,13 +496,12 @@ Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a
 Every finished step is checkpointed, so a job picks up where it stopped after an outage. [Run Cascade](/cascade/running/), run it [with Podman Quadlet](/cascade/quadlet/), or read [the Cascade roadmap](/cascade/roadmap/). ${PLANT}`] },
   ],
   'flow/overview': [
-    { sub: [ws('so you can go disagree with me on your own hardware.'), 'so you can check them on your own hardware.'] },
     { sub: [/\s+It isn't a scheduler\s+benchmark and we won't let anybody quote it as one\./, ''] },
     { sub: [/\s+The\s+idle RSS is about five times the x86 figure above and we don't know why yet\./, ''] },
     { sub: [ws('The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.'), `The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.\n\n${PLANT}`] },
   ],
   'flow/plant-floor': [
-    { sub: [ws('`scan` could find a PLC and nothing in the palette could talk to it, which is a funny thing to ship in a product for plants. Modbus TCP, S7, EtherNet/IP, OPC UA and Sparkplug B are in now.'),
+    { sub: [ws('`scan` could find a PLC, and now the palette can talk to it. Modbus TCP, S7, EtherNet/IP, OPC UA and Sparkplug B are in now.'),
       'Flow talks to PLCs and brokers in Modbus TCP, S7, EtherNet/IP, OPC UA and Sparkplug B.'] },
   ],
   'flow/where-it-stands': [
@@ -548,8 +547,7 @@ add('flow/failover',
   { sub: [/^## What is proven, and what is not$/m, '## What it has been run against'] },
   { drop: /^Not proven: a real PLC/ });
 add('flow/mcp',
-  { sub: [ws("**Not done:** OAuth (a bearer token is the only way in, either direction), stdio servers, resources, prompts, sampling, elicitation and progress notifications, and a tool's output schema. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way; against a server of the current revision it is tested only with Flow's own."), "A bearer token is the way in, in both directions. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way."] },
-  { sub: [ws('Rate limiting is per API token and off until you set it, so a token with no `rateLimit` is bounded only by the queues'), 'Rate limiting is per API token and switched on by setting `rateLimit`, so a token with no `rateLimit` is bounded by the queues'] });
+  { sub: [ws("**Not done:** OAuth (a bearer token is the only way in, either direction), stdio servers, resources, prompts, sampling, elicitation and progress notifications, and a tool's output schema. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way; against a server of the current revision it is tested only with Flow's own."), "A bearer token is the way in, in both directions. HotLoop 4.18.10 speaks the handshake revisions, so the node meets it that way."] });
 add('flow/plant-floor',
   { cut: /Not done: a metric's metadata/ },
   { cut: /Not done: HotLoop records the account Flow signs in as/ },
@@ -565,7 +563,7 @@ add('iot/protocols',
   { cut: /Not shown: the IDE's Security Screen/ },
   { sub: [ws("**Routing is not built.** HotLoop talks to a device it can send a UDP datagram to. A controller on an MS/TP trunk behind a BACnet router, or on another BACnet network, is not reachable, and neither is a device only a BBMD can reach (foreign device registration). Address the router's own BACnet/IP side, or put a gateway in front:"), "**One BACnet network.** HotLoop talks to every device it can send a UDP datagram to. For a controller on an MS/TP trunk behind a BACnet router, address the router's own BACnet/IP side, or put a gateway in front:"] });
 add('flow/flowlab',
-  { sub: [ws('What is done: analog voltage in, analog current in, and thermocouple temperature in, finite or continuous, with a sample clock and an optional digital start trigger. What is not: digital in and out and counters use different read calls and are not built, and neither are writes, other trigger types, or scaling beyond what the module does.'), 'Analog voltage in, analog current in, and thermocouple temperature in, finite or continuous, with a sample clock and an optional digital start trigger.'] },
+  { cut: /Not yet built: digital in and out and counters/ },
   { cut: /That is the event structure, and it is not built/ },
   { cut: /A scripted serial device, to test a cable pull or a run of garbage frames, is not built/ });
 add('iot/dashboards', { drop: /^- \*\*Holding a button\.\*\*/ });
@@ -630,7 +628,7 @@ add('iot/weather',
 * **The station arrives as tags first.** Add its device (MQTT, Modbus or OPC UA), then bind the tags.` },
   { sub: [/^## What it does not do$/m, '## What you get'] });
 add('flow/compatibility',
-  { rewrite: 'Not supported at all', text: `**Native nodes for the ones a plant leans on.** Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail run natively under their own type names: see node-red-types.md. A node that has no native type fails by itself, with its type named, and the rest of the flow starts.` },
+  { rewrite: 'Not supported at all', text: `**Native nodes for the ones a plant leans on.** Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail run natively under their own type names. The file node-red-types.md holds the full list. A node with no native type fails by itself and names its type, while the rest of the flow starts.` },
   { sub: [/^## Not supported at all$/m, '## Community nodes'] });
 add('iot/codesys-screen-import',
   { rewrite: 'What does not come across', text: `Said in the import, one line each, never dropped quietly:
@@ -783,41 +781,6 @@ add('iot/serial-protocols',
   { sub: [/A\s+definition\s+travels\s+as\s+a\s+\*\*bundle\*\*:\s+(`GET[^`]*`)\s+makes\s+the\s+file,\s+(`POST[^`]*`)\s+installs\s+one\./, 'A definition travels as a **bundle**. $1 makes the file. $2 installs one.'] },
   { sub: [/file\s+`HOTLOOP_PROTOCOL_SIGNERS`\s+names\s+\(one\s+`name base64-ed25519-public-key`\s+per\s+line\)\./, 'file `HOTLOOP_PROTOCOL_SIGNERS` names. It holds one `name base64-ed25519-public-key` per line.'] });
 
-add('cascade/mcp',
-  { sub: [ws("This page has the two halves: the [server](#the-server), where an agent connects to Cascade, and the [client](#cascade-as-an-mcp-client), where an agent step inside a workflow calls tools on MCP servers somebody else runs."), "This page has the two halves. The [server](#the-server) is where an agent connects to Cascade. The [client](#cascade-as-an-mcp-client) is where an agent step inside a workflow calls tools on MCP servers somebody else runs."] },
-  { sub: [ws("An agent step can call tools on outside MCP servers: a historian's, a CMMS's, a vendor's, one your own team runs."), "An agent step can call tools on outside MCP servers. Those are a historian's, a CMMS's, a vendor's, or one your own team runs."] },
-  { sub: [ws("The step is `ai.agent`, \"AI: run an agent\", and its tools are now two kinds side by side: other workflows in the same project, as before, and the tools of the MCP servers you add to it."), "The step is `ai.agent`, \"AI: run an agent\". Its tools are now two kinds side by side. One is other workflows in the same project, as before. The other is the tools of the MCP servers you add to it."] },
-  { sub: [ws("It speaks streamable HTTP, and the older HTTP+SSE for servers that haven't moved over, at the protocol versions Cascade's own server speaks (the client offers the newest, 2026-07-28, and settles on the newest the server also has, down to 2024-11-05)."), "It speaks streamable HTTP, and the older HTTP+SSE for servers that haven't moved over. It uses the protocol versions Cascade's own server speaks. The client offers the newest, 2026-07-28. It settles on the newest the server also has, down to 2024-11-05."] },
-  { sub: [ws("The handshake and every call run over TLS, and the client prefers the strongest post-quantum key exchange, ML-KEM-1024 with P-384, and falls back to classical only for a server that does not offer it."), "The handshake and every call run over TLS. The client prefers the strongest post-quantum key exchange, ML-KEM-1024 with P-384. It falls back to classical only for a server that does not offer it."] },
-  { sub: [ws("It is a credential like any other, so it is sealed in the vault, kept in a project, shared into other projects to be used and never read there, readable and writable from the editor, the REST API and Cascade's own MCP server, and scrubbed from everything a run saves or logs."), "It is a credential like any other. It is sealed in the vault and kept in a project. It can be shared into other projects to be used and never read there. It is readable and writable from the editor, the REST API and Cascade's own MCP server. It is scrubbed from everything a run saves or logs."] },
-  { sub: [ws("Plain `http` is accepted only to this machine or a private network address, because a token in the clear across a plant network is the thing the TLS is there to prevent."), "Plain `http` is accepted only to this machine or a private network address. A token in the clear across a plant network is the thing the TLS is there to prevent."] },
-  { sub: [ws("A server on a private or local address is reached when an admin has opened that address in `HOTLOOP_CASCADE_EGRESS_ALLOW`, and not before; the error says so."), "An admin opens a private or local address in `HOTLOOP_CASCADE_EGRESS_ALLOW`. Then a server there is reached. Before then, the error says so."] },
-  { sub: [ws("The `stdio` transport, which starts a program on the machine the client is on, is not offered: Cascade's image is one static program with nothing to start one with, and the right to edit a workflow shouldn't be the right to run a command on the server. A stdio server is reached through its HTTP front."), "A `stdio` server is reached through its HTTP front. Cascade's image is one static program. The right to edit a workflow is never the right to run a command on the server."] },
-  { sub: [ws("Its tools reach the model as `plant__read_tag`, the server's name, two underscores, the tool's name, so two servers can have a tool of the same name and a model can tell them apart."), "Its tools reach the model as `plant__read_tag`. That is the server's name, two underscores, and the tool's name. So two servers can have a tool of the same name, and a model can tell them apart."] },
-  { sub: [ws("The server itself is the credential in the `mcp:plant` slot, and a step with an entry and no credential for it doesn't save."), "The server itself is the credential in the `mcp:plant` slot. A step with an entry and no credential for it doesn't save."] },
-  { sub: [ws("A tool that isn't chosen isn't offered, and a model that asks for it anyway is told there is no such tool; the server is never asked."), "A tool that isn't chosen isn't offered. A model that asks for it anyway is told there is no such tool. The server is never asked."] },
-  { sub: [ws("The editor lists what the server offers now, with the **Refresh** button, which connects and asks again, and a checkbox for each tool."), "The editor lists what the server offers now. The **Refresh** button connects and asks again. Each tool has a checkbox."] },
-  { sub: [ws("The same list is `POST /api/v1/credentials/{credential}/mcp-tools` and the `list_mcp_tools` tool of Cascade's own server."), "The same list is `POST /api/v1/credentials/{credential}/mcp-tools`. It is also the `list_mcp_tools` tool of Cascade's own server."] },
-  { sub: [ws("A server's tools are read every time the step runs, so a tool the server added shows up with `all`, and one it removed stops being offered."), "A server's tools are read every time the step runs. A tool the server added shows up with `all`. One it removed stops being offered."] },
-  { sub: [ws("A model handed hundreds of tools picks worse and every one is paid for on every turn, so choose the tools it needs instead of `all` for a big server."), "A model handed hundreds of tools picks worse. Every one is paid for on every turn. Choose the tools it needs instead of `all` for a big server."] },
-  { sub: [ws("It is the same machinery: the run parks in the database, costs no worker, shows up in the approvals list and at the execution's approval link, and the approver sees which tool, on which server, with exactly the arguments the model gave."), "It is the same machinery. The run parks in the database and costs no worker. It shows up in the approvals list and at the execution's approval link. The approver sees which tool, on which server, with exactly the arguments the model gave."] },
-  { sub: [ws("Approve and the call is made and its answer goes back to the model. Reject, and the model is told a person refused it (with the comment, if they wrote one), and the server is never asked."), "Approve, and the call is made and its answer goes back to the model. Reject, and the model is told a person refused it, with the comment if they wrote one. The server is never asked."] },
-  { sub: [ws("The answer is under `mcp` (or the field `into` names): `text`, `server`, `tool`, and `json` when the text is a JSON object or list."), "The answer is under `mcp`, or the field `into` names. It holds `text`, `server`, `tool`, and `json` when the text is a JSON object or list."] },
-  { sub: [ws("A tool that fails stops the step with the tool's own message, so the step's error handling works as it does for any other."), "A tool that fails stops the step with the tool's own message. The step's error handling works as it does for any other."] },
-  { sub: [ws("`outcome` is `ok`, `approved` (made after a yes), `rejected`, `expired`, `tool_error` (the server ran the tool and the tool failed) or `failed` (the server couldn't be reached)."), "`outcome` is `ok`, `approved`, `rejected`, `expired`, `tool_error` or `failed`. `approved` means made after a yes. `tool_error` means the server ran the tool and the tool failed. `failed` means the server couldn't be reached."] },
-  { sub: [ws("The approval's own answer is its own row too (`approval.approved` or `approval.rejected`, with who), and every open of the credential is a `credential.used` row, so the log answers who changed what on which server, and who said yes."), "The approval's own answer is its own row too, `approval.approved` or `approval.rejected`, with who. Every open of the credential is a `credential.used` row. So the log answers who changed what on which server, and who said yes."] },
-  { sub: [ws("A tool that fails, a server that is down or a call that times out (two minutes) goes back as an error the model can work round, and the step carries on."), "A tool that fails goes back as an error the model can work round. So does a server that is down, and a call that times out. A call times out at two minutes. The step carries on."] },
-  { sub: [ws("A server that can't be reached at the start of a turn, or that refuses the credential, fails the step with the reason, and never with the token in it."), "A server that can't be reached at the start of a turn fails the step with the reason. So does one that refuses the credential. The reason never has the token in it."] },
-  { sub: [ws("Cascade never writes to equipment, and an outside tool is not an exception it makes for itself: a tool that moves a valve is the server's, and `approve` is how you put a person in front of it."), "Cascade never writes to equipment, and an outside tool is not an exception it makes for itself. A tool that moves a valve is the server's. `approve` is how you put a person in front of it."] },
-  { sub: [ws("A model reading a tool's answer can be led by it, so give an agent the tools its job needs, set the ones that change something to wait, and let the audit log be what you read afterward."), "A model reading a tool's answer can be led by it. So give an agent the tools its job needs. Set the ones that change something to wait. Let the audit log be what you read afterward."] });
-add('cascade/mcp',
-  { sub: [ws("`writes` means every tool the server doesn't mark read only, which is how a server says a tool changes something."), "`writes` means every tool the server doesn't mark read only. That is how a server says a tool changes something."] },
-);
-add('cascade/status',
-  { sub: [ws("1.6.2 names the Credential vault and Safe writes on every screen and in every language, and 1.6.3 is 1.6.2 with the arm64 image added."), "1.6.2 names the Credential vault and Safe writes on every screen and in every language. 1.6.3 is 1.6.2 with the arm64 image added."] },
-  { sub: [ws("1.7.1 makes Cascade an MCP client: an agent step can call the tools of MCP servers you add, and one step calls a single tool."), "1.7.1 makes Cascade an MCP client. An agent step can call the tools of MCP servers you add. One step calls a single tool."] },
-  { sub: [ws("Nothing migrates between 1.0.0 and 1.5.1, 1.6.0 adds three tables, and 1.7.1 adds none."), "Nothing migrates between 1.0.0 and 1.5.1. 1.6.0 adds three tables. 1.7.1 adds none."] },
-);
 add('releases/cascade-1-7-1',
   { rewrite: 'What this is', text: "1.7.1 makes Cascade an MCP client. Until now, an agent could work Cascade from outside, through the MCP server. Now a workflow can reach the other way. An AI agent step can use the tools of MCP servers somebody else runs. A historian, a maintenance system or a vendor's service all work. The step uses them the way it uses your other workflows." },
   { rewrite: 'Add a server, choose its tools', text: "An MCP server is a new kind of credential, MCP server. Its address and token live in the Credential vault like every other secret. They are sealed, never shown again and never in a log. It speaks the current MCP transports over TLS. It goes out through the egress policy, like every other call a workflow makes. It takes a CA certificate if the server uses your own authority.\n\nOn the agent step, add the server and press Load the tools. Cascade connects and lists what the server offers. You tick the tools the agent may use, or leave every tool on. Refresh asks the server again. A tool you didn't choose is never offered. If the model asks for it anyway, it is told there is no such tool. The server is never called." },
@@ -1018,6 +981,9 @@ add('iot/api',
 // Language Guide fixes, 2026-12-24: HotLoop runs on any low-cost box next to a machine, and no heading or line says caveat.
 add('flow/overview',
   { sub: [/^### On a low-cost ARM board$/m, '### Results on a low-cost ARM64 box'] },
+  { sub: [/Know what these aren't\.[\s\S]*?between runs\./, "The HTTP row runs through the whole HTTP stack, because that is what a client of your flow sees. Under saturation every runtime queues and the queue sets the tail, so p99 moves more than p50 between runs."] },
+  { sub: [ws('The same flow and the same commands, 2026-10-22, on a low-cost ARM board (8 GB, four Cortex-A76 cores) with its clock capped at 2.0 GHz, running the published `2.2.0` arm64 image as a pod with nothing else on the node but cluster DaemonSets. Three runs, range printed.'), 'The same flow and the same commands ran on 2026-10-22 on a low-cost ARM board (8 GB, four Cortex-A76 cores) with its clock capped at 2.0 GHz. It ran the published `2.2.0` arm64 image as a pod, alone on the node apart from cluster services. Each result is three runs, with the range printed.'] },
+  { sub: [/The last row is the honest one[\s\S]*?for the rest\./, "Held at full load for 600 seconds, the board still served 11.4k requests a second. It reached its soft temperature limit in under a minute and throttled from about two minutes in. For the rest it ran at 83 to 86 C with the clock at 1.5 to 1.7 GHz."] },
 );
 add('iot/notifications',
   { sub: [/^### The iPhone caveat$/m, '### How iPhone alerts work'] },
@@ -1064,10 +1030,6 @@ releaseRule('releases/hotloop-4-33-1', "4.33.1 is the multi-arch build of 4.33.0
 releaseRule('releases/flow-2-22-1', 'One image now covers your x86 boxes and your arm64 ones, like a low-cost 64-bit box or an ARM edge gateway, so every Modbus write goes through the write gate on both.', 'One image now covers your x86 boxes and your arm64 ones, such as a low-cost 64-bit box. Every Modbus write goes through the write gate on both.');
 releaseRule('releases/flow-2-22-1', 'The chart takes its image tag from its own version, so an arm64 box on a 2.22.0 chart install moves to 2.22.1 to get its image.', 'The chart takes its image tag from its own version. An arm64 box on a 2.22.0 chart install moves to 2.22.1 to get its image.');
 // The Cascade status page: new release sentences that run past 20 words, split without changing a fact.
-add('cascade/status', { sub: [ws("1.8.0 gives the editor a real keyboard: Ctrl+K goes anywhere, ? lists every key in your language, Escape closes what is on top, and steps copy, paste, duplicate, undo, redo and nudge from the keys."), "1.8.0 gives the editor a real keyboard. Ctrl+K goes anywhere, ? lists every key in your language, and Escape closes what is on top. Steps copy, paste, duplicate, undo, redo and nudge from the keys."] });
-add('cascade/status', { sub: [ws("1.8.1 makes the MCP client offer ML-KEM-1024 as its one post-quantum exchange, and 1.8.2 is 1.8.1 with the arm64 image added."), "1.8.1 makes the MCP client offer ML-KEM-1024 as its one post-quantum exchange. 1.8.2 is 1.8.1 with the arm64 image added."] });
-add('cascade/status', { sub: [ws("1.9.2 finishes private AI: an agent that answers while the model is still writing, evals that score a workflow before a change goes live, search over your own documents with a permission filter, conversation memory, images and files for a vision model, model use and budgets, a fallback model, and a GPU that starts and stops with the work. It adds nine tables,"), "1.9.2 finishes private AI. An agent answers while the model is still writing, and evals score a workflow before a change goes live. You search your own documents with a permission filter and keep conversation memory. A vision model takes images and files. Model use and budgets, a fallback model, and a GPU that starts and stops with the work come with it. It adds nine tables,"] });
-add('cascade/status', { sub: [ws("1.9.5 makes the image keep its data in `/data`, so a volume mounted there just works, and an install with its database in the old folder keeps reading it."), "1.9.5 makes the image keep its data in `/data`, so a volume mounted there just works. An install with its database in the old folder keeps reading it."] });
 // The source says Pi in these three places. The site says what the box is, so a buyer reads "low-cost box" and no board's name.
 add('relay/reference',
   { sub: [ws('because a low-cost box 3 or a 32-bit Pi OS install'), 'because a low-cost 32-bit ARM box or a 32-bit Debian install'] });

@@ -3,7 +3,7 @@ title: "Métriques de Flow"
 description: "Les métriques Prometheus que Flow expose par nœud, pour qu'un fil saturé ou une boîte pleine apparaisse sur un graphique avant de devenir une panne."
 ---
 
-Prometheus sur `/metrics`, par nœud, avec les étiquettes `node` et `type` sur tout ce qui est par nœud. Pas de conteneur exportateur annexe, parce qu'un boîtier en périphérie n'a pas la place d'en accueillir un et que vous ne devriez pas avoir besoin d'un second conteneur pour savoir que votre boîte de réception est pleine.
+Prometheus sur `/metrics`, par nœud, avec les libellés `node` et `type` sur tout ce qui se mesure par nœud. Flow n'a besoin d'aucun exporteur annexe, car un boîtier en périphérie n'a pas la place d'en accueillir un. Vous n'avez jamais besoin d'un second conteneur pour savoir que votre boîte de réception est pleine.
 
 | Métrique | Type | Ce qu'elle vous dit |
 |---|---|---|
@@ -46,4 +46,4 @@ Prometheus sur `/metrics`, par nœud, avec les étiquettes `node` et `type` sur 
 | `hotloop_flow_otlp_spans_dropped_total` | counter | Spans écartés parce que la file d'export était pleine. |
 | `hotloop_flow_otlp_spans_failed_total` | counter | Spans que le collecteur n'a pas pris après une nouvelle tentative. Au-dessus de zéro, il ne les reçoit pas. |
 
-La métrique à surveiller par une alerte est `hotloop_flow_node_queue_high_water` rapportée à `hotloop_flow_node_queue_capacity`. Le niveau maximal est l'alerte précoce qu'un flux approche de son plafond, qui arrive avant que quoi que ce soit soit écarté et bien avant que quelqu'un soit réveillé. Cette alerte est la raison d'être de la boîte de réception bornée. On ne peut pas dire à quelle distance on se trouve d'une limite qui n'existe pas, il fallait donc que la limite existe d'abord.
+La métrique sur laquelle déclencher l'alerte est `hotloop_flow_node_queue_high_water` rapportée à `hotloop_flow_node_queue_capacity`. Le point haut est l'alerte précoce qu'un flux approche de son plafond. Il arrive avant que quoi que ce soit soit abandonné, et bien avant que quelqu'un soit réveillé. Cette alerte est la raison même de la boîte de réception bornée. On ne peut pas signaler la distance qui reste jusqu'à une limite qui n'existe pas, alors la limite devait exister en premier.

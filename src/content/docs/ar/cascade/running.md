@@ -8,7 +8,7 @@ description: "شغّل Cascade باستخدام Podman Quadlet أو Helm على 
 لسحب إصدار يدويًا:
 
 ```sh
-podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
+podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.7
 ```
 
 تتبع الوحدات `:stable`، ويقوم مؤقّت التحديث التلقائي في Podman بتحريكها.
@@ -16,7 +16,7 @@ podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
 على k3s، يكون `charts/hotloop-cascade` هو Helm chart:
 
 ```sh
-helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
+helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.7
 ```
 
 يضع المخطط التسميات التي تقرؤها لوحة EmberNET على Service وعلى pods المحرر. لذلك يظهر Cascade المثبّت من المتجر ضمن Running Apps مع زر LAUNCH. اضبط `gui.appName` و`gui.port` و`gui.displayName` لتغيير ما يعرضه.

@@ -5,7 +5,7 @@ description: "逐个节点列出与 Node-RED 的每一处有意差异及其原�
 
 <!-- Generated from the node registry. Do not edit by hand, change the `Compatibility` field on the node's descriptor and regenerate: -->
 
-一个只部分兼容却不说明哪里不兼容的节点，比一个明显缺失的节点更糟：流程看起来能运行，却悄悄做错事。下面的每个条目都必须说明缺少什么，如果有条目没有说明，测试会让构建失败。
+对缺失之处保持沉默的部分兼容节点，比缺席的节点更糟。流程看起来能用，却悄悄做错事。下面每个条目都必须说明缺了什么，如果有哪个没说，测试会让构建失败。
 
 ## 各级别的含义
 
@@ -18,11 +18,11 @@ description: "逐个节点列出与 Node-RED 的每一处有意差异及其原�
 
 ## 社区节点
 
-**为工厂最依赖的节点提供原生节点。** Modbus、仪表板节点（HotLoop Glass）、PostgreSQL 和电子邮件以各自的类型名原生运行：参见 node-red-types.md。没有原生类型的节点会自行失败并给出其类型名，流程的其余部分照常启动。
+**为工厂依赖的节点提供原生节点。** Modbus、仪表板节点（HotLoop Glass）、PostgreSQL 和电子邮件，以各自的类型名称原生运行。完整列表见文件 node-red-types.md。没有原生类型的节点会单独失败并指出自己的类型，而流程的其余部分照常启动。
 
 ## JSONata
 
-每个类型为 `jsonata` 的属性都由 gnata 求值，gnata 是纯 Go 实现的 JSONata 2.x，并绑定了 Node-RED 自己的函数：`$flowContext`、`$globalContext`、`$env`、`$clone`，以及指明 `msg` 的旧形式。在已发布的 jsonata-js 2.2.2 测试套件中，1686 个用例通过 1673 个。
+gnata 是纯 Go 实现的 JSONata 2.x，可对每个类型为 `jsonata` 的属性求值。Node-RED 自己的函数已内置：`$flowContext`、`$globalContext`、`$env`、`$clone`，以及点名 `msg` 的旧形式。针对已发布的 jsonata-js 2.2.2 测试套件，它通过 1686 个用例中的 1673 个。
 
 与 Node-RED 有三处差异。`$moment` 会被拒绝，并返回指明 `$fromMillis` 和 `$toMillis` 的错误，因为这里没有重新实现 moment.js。消息对象没有键顺序，所以 `$keys()` 以及任何遍历对象的操作看到的都是排序后的键。运行超过 10 秒的求值会以 D1012 停止，而不是拖住节点的整个队列。
 

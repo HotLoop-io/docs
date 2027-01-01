@@ -20,51 +20,28 @@ editUrl: false
 | Config | hotloop-flow-ntfy, hotloop-flow-gotify, hotloop-flow-discord-bot, hotloop-flow-kafka, mqtt-broker, websocket-listener, websocket-client, influxdb, postgres, modbus, s7, ethernetip, opcua, sparkplug, hotloop, mcp-server, modbus-client, postgreSQLConfig |
 | FlowLab | constant, math, compare, logic, wait, bundle, field, build array, while loop, for loop, body in, body out, serial port, serial read, serial write, parse reading, stable value, log to text file, log to TDMS file, statistics, integral, derivative, filter, read DAQ task, mqtt out, postgres out, control, indicator, chart |
 
-The FlowLab row is a different kind of node. It runs on a tab that is a diagram, where
-a node runs once when every input has a value, and never takes a message. What
+The FlowLab row is a different kind of node. It runs on a tab that is a diagram, where a node runs once when every input has a value. It never takes a message. What
 FlowLab is, and how its loops, error wire, panel and debugger work, is
-[FlowLab](/flow/flowlab/). One flow file, and so one set of diagrams, can be pushed to every Flow install a tenant runs in EmberNET, each checked and a failed one put back: [Pushing to a tenant's stations](/flow/stations/). Two installs can share the job of one, with a lease and a fence on every write to equipment so only one writes: [A warm standby with a lease](/flow/failover/).
+[FlowLab](/flow/flowlab/). One flow file, and so one set of diagrams, can be pushed to every Flow install a tenant runs in EmberNET. Each is checked and a failed one is put back: [Pushing to a tenant's stations](/flow/stations/). Two installs can share the job of one, with a lease and a fence on every write to equipment, so only one writes: [A warm standby with a lease](/flow/failover/).
 
 ## Telling people, and Kafka
 
-Five nodes send what a message carries somewhere and pass the message on: **ntfy out**,
-**gotify out**, **discord out** (a webhook), **discord bot out** and **kafka out**. They
-take the same settings HotLoop core sends its alarms and events with, so a plant that
-already has an ntfy topic, a Gotify application, a Discord webhook or a Kafka cluster
-points Flow at the same ones.
+Five nodes send what a message carries somewhere and pass the message on. They are **ntfy out**, **gotify out**, **discord out** (a webhook), **discord bot out** and **kafka out**. They take the same settings HotLoop core sends its alarms and events with. A plant that already has an ntfy topic, a Gotify application, a Discord webhook or a Kafka cluster points Flow at the same ones.
 
-- **ntfy.** A server config node (address, then an access token or a username and password,
-  or neither for a server that lets anyone publish), and per node a topic, a title, a
-  priority (min to max, or `msg.priority`), tags and a click address. An empty topic or title
-  takes `msg.topic` or `msg.title`. On a public server the topic is the only secret there
-  is, so it is kept out of every error and status.
-- **Gotify.** A server config node with the application's token, and per node a title
-  and a priority from 0 to 10.
-- **Discord webhook.** The webhook URL is the whole credential, on the node, and is never
-  shown in a status, a log or an error, not even in a network error that names the address.
-  A title or a color makes the message an embed. Content is cut at 2,000 characters and an
-  embed's description at 4,096, counted the way Discord counts them, and nothing in a
-  message can ping anyone.
+- **ntfy.** A server config node holds the address, then an access token or a username and password, or neither for a server that lets anyone publish. Each node adds a topic, a title, a priority (min to max, or `msg.priority`), tags and a click address. An empty topic or title
+  takes `msg.topic` or `msg.title`. On a public server the topic is the only secret there is, so Flow keeps it out of every error and status.
+- **Gotify.** A server config node holds the application's token, and each node adds a title and a priority from 0 to 10.
+- **Discord webhook.** The webhook URL is the whole credential, on the node. It is never shown in a status, a log or an error, not even in a network error that names the address.
+  A title or a color makes the message an embed. Content is cut at 2,000 characters and an embed's description at 4,096, counted the way Discord counts them. Nothing in a message can ping anyone.
 - **Discord bot.** A bot config node with its token, and per node a channel ID (or `msg.channel`).
   It posts as the bot and needs the bot to be in the channel with permission to send.
-- **Kafka out.** A cluster config node (brokers, SASL PLAIN or SCRAM-SHA-256 or SCRAM-SHA-512,
-  TLS), and per node a topic and an optional key. The value is `msg.payload`, as text, or as
-  JSON when it is not text, and the message is passed on once the cluster has acknowledged it
-  from every in-sync replica. It uses franz-go, the client core's Kafka output uses.
+- **Kafka out.** A cluster config node holds the brokers, SASL PLAIN or SCRAM-SHA-256 or SCRAM-SHA-512, and TLS. Each node adds a topic and an optional key. The value is `msg.payload`, as text, or as JSON when it is not text. The message is passed on once the cluster has acknowledged it from every in-sync replica. It uses franz-go, the client core's Kafka output uses.
 
-A server that refuses says why in the node's error, with none of what was sent in it. A rate
-limit is waited out once, as long as the server says up to a minute, and after that the
-message fails. There is no Slack and no Teams node, and no UADP node: HotLoop takes UADP in and
+A server that refuses says why in the node's error, with none of what was sent in it. A rate limit is waited out once, for as long as the server says up to a minute, and after that the message fails. There is no Slack and no Teams node, and no UADP node: HotLoop takes UADP in and
 Flow reads those values through the HotLoop nodes.
 
 Proven against a real ntfy, a real Gotify and a real Redpanda: the node publishes and the server is asked what it holds. The Discord nodes follow Discord's documented API for webhooks and bots.
 
-`scan` sweeps a CIDR range and identifies Modbus and EtherNet/IP endpoints, and
-`netinfo` reports the interfaces the runtime can actually see, which in macvlan
-mode is how a flow discovers its own address on the OT VLAN. Modbus TCP, S7,
-EtherNet/IP, OPC UA and Sparkplug B nodes can talk to what `scan` finds now, and
-they're the next section.
+`scan` sweeps a CIDR range and identifies Modbus and EtherNet/IP endpoints. `netinfo` reports the interfaces the runtime can actually see, which in macvlan mode is how a flow discovers its own address on the OT VLAN. Modbus TCP, S7, EtherNet/IP, OPC UA and Sparkplug B nodes can talk to what `scan` finds now, and they're in the next section.
 
-One Go descriptor per node type declares its properties, ports, defaults and
-help text, and the editor renders the dialog from it, so a node can't ship with
-a dialog that disagrees with its runtime.
+One Go descriptor per node type declares its properties, ports, defaults and help text. The editor renders the dialog from it, so a node can't ship with a dialog that disagrees with its runtime.

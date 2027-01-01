@@ -18,22 +18,22 @@ description: "Flow が備えるすべてのノード種別を、完全、一部�
 | 設定 | hotloop-flow-ntfy, hotloop-flow-gotify, hotloop-flow-discord-bot, hotloop-flow-kafka, mqtt-broker, websocket-listener, websocket-client, influxdb, postgres, modbus, s7, ethernetip, opcua, sparkplug, hotloop, mcp-server, modbus-client, postgreSQLConfig |
 | FlowLab | constant, math, compare, logic, wait, bundle, field, build array, while loop, for loop, body in, body out, serial port, serial read, serial write, parse reading, stable value, log to text file, log to TDMS file, statistics, integral, derivative, filter, read DAQ task, mqtt out, postgres out, control, indicator, chart |
 
-FlowLab の行は別の種類のノードです。ダイアグラムであるタブ上で動作し、ノードはすべての入力に値が揃ったときに一度だけ実行され、メッセージを受け取ることはありません。FlowLab とは何か、ループ、エラーワイヤー、パネル、デバッガーがどう動くかは [FlowLab](/ja/flow/flowlab/) にあります。1 つのフローファイル、つまり 1 組のダイアグラムを、テナントが EmberNET で動かしているすべての Flow インストールにプッシュでき、それぞれが検査され、失敗したものは元に戻されます。[テナントのステーションへのプッシュ](/ja/flow/stations/)をご覧ください。2 つのインストールで 1 つの仕事を分担することもでき、機器へのすべての書き込みにリースとフェンスを設けて、書き込むのは 1 つだけにします。[リースを使うウォームスタンバイ](/ja/flow/failover/)をご覧ください。
+FlowLab の行は、別の種類のノードです。ダイアグラムであるタブ上で動作し、すべての入力に値が入ったときにノードが1回実行されます。メッセージは受け取りません。FlowLab とは何か、そのループ、エラーワイヤー、パネル、デバッガーがどう動くかは [FlowLab](/ja/flow/flowlab/) にあります。1つのフローファイル、つまり1組のダイアグラムを、テナントが EmberNET で動かすすべての Flow インストールにプッシュできます。それぞれ検査され、失敗したものは元に戻されます。[テナントのステーションへのプッシュ](/ja/flow/stations/)を参照してください。2つのインストールで1つの仕事を分担することもでき、設備へのすべての書き込みにリースとフェンスを置いて、書き込むのは1つだけにします。[リース付きのウォームスタンバイ](/ja/flow/failover/)を参照してください。
 
 ## 人への通知と Kafka
 
-5 つのノードが、メッセージが運ぶ内容を別の場所へ送り、メッセージはそのまま先へ渡します。**ntfy out**、**gotify out**、**discord out**(Webhook)、**discord bot out**、**kafka out** です。HotLoop コアがアラームやイベントを送るときと同じ設定を使うため、すでに ntfy のトピック、Gotify のアプリケーション、Discord の Webhook、Kafka クラスターを持っている工場は、Flow を同じものに向ければ済みます。
+5つのノードが、メッセージが運ぶものを別の場所に送り、メッセージはそのまま渡します。**ntfy out**、**gotify out**、**discord out**(Webhook)、**discord bot out**、**kafka out** です。HotLoop core がアラームとイベントを送るときと同じ設定を使います。すでに ntfy のトピック、Gotify のアプリケーション、Discord の Webhook、Kafka クラスターを持つプラントは、Flow を同じものに向けるだけです。
 
-- **ntfy.** サーバー設定ノード(アドレス、続いてアクセストークン、またはユーザー名とパスワード。誰でも公開できるサーバーなら不要)と、ノードごとのトピック、タイトル、優先度(min から max、または `msg.priority`)、タグ、クリック先アドレスです。トピックまたはタイトルが空の場合は `msg.topic` または `msg.title` を使います。公開サーバーではトピックが唯一の秘密なので、すべてのエラーとステータスから除外されます。
-- **Gotify.** アプリケーションのトークンを持つサーバー設定ノードと、ノードごとのタイトルおよび 0 から 10 の優先度です。
-- **Discord Webhook.** Webhook URL が資格情報のすべてで、ノードに保持され、アドレスを示すネットワークエラーを含め、ステータス、ログ、エラーのどこにも表示されません。タイトルまたは色を指定すると、メッセージは埋め込みになります。本文は 2,000 文字、埋め込みの説明は 4,096 文字で切り詰められ、Discord と同じ方法で数えます。メッセージ内の何ものも、誰かにメンションを飛ばすことはありません。
+- **ntfy.** サーバー設定ノードがアドレスを持ち、続いてアクセストークン、またはユーザー名とパスワードを持ちます。誰でも投稿できるサーバーなら、どちらも不要です。各ノードは、トピック、タイトル、優先度(min から max、または `msg.priority`)、タグ、クリック先アドレスを加えます。トピックやタイトルが空なら `msg.topic` や `msg.title` を使います。公開サーバーではトピックが唯一の秘密なので、Flow はあらゆるエラーとステータスにトピックを出しません。
+- **Gotify.** サーバー設定ノードがアプリケーションのトークンを持ち、各ノードがタイトルと 0 から 10 の優先度を加えます。
+- **Discord Webhook.** Webhook URL がノード上の認証情報のすべてです。ステータス、ログ、エラーのどこにも表示されず、アドレスを示すネットワークエラーにも出ません。タイトルか色があれば、メッセージは埋め込みになります。内容は 2,000 文字、埋め込みの説明は 4,096 文字で切り詰められ、Discord と同じ数え方で数えます。メッセージの中の何も、誰かにメンションを送ることはできません。
 - **Discord ボット.** トークンを持つボット設定ノードと、ノードごとのチャンネル ID(または `msg.channel`)です。ボットとして投稿し、ボットがチャンネルに参加していて送信権限を持っている必要があります。
-- **Kafka out.** クラスター設定ノード(ブローカー、SASL PLAIN、SCRAM-SHA-256、SCRAM-SHA-512、TLS)と、ノードごとのトピックと任意のキーです。値は `msg.payload` で、テキストとして、テキストでない場合は JSON として送られ、クラスターがすべての同期レプリカから確認応答した後にメッセージが先へ渡されます。コアの Kafka 出力が使うクライアントである franz-go を使用します。
+- **Kafka out.** クラスター設定ノードが、ブローカー、SASL PLAIN または SCRAM-SHA-256 または SCRAM-SHA-512、TLS を持ちます。各ノードは、トピックと任意のキーを加えます。値は `msg.payload` で、テキストならテキストとして、テキストでなければ JSON として送ります。メッセージは、クラスターがすべての同期レプリカから確認したあとで次に渡されます。core の Kafka 出力が使うクライアント、franz-go を使用します。
 
-サーバーが拒否した場合は、その理由がノードのエラーに示され、送信した内容は含まれません。レート制限はサーバーが示す時間(最大 1 分)だけ一度待ち、その後はメッセージが失敗します。Slack ノードも Teams ノードもなく、UADP ノードもありません。HotLoop が UADP を受け取り、Flow はその値を HotLoop のノード経由で読み取ります。
+拒否するサーバーは、送った内容を含めずに、ノードのエラーで理由を示します。レート制限は、サーバーが示す時間(最大1分)だけ1回待ち、その後はメッセージが失敗します。Slack ノードも Teams ノードも UADP ノードもありません。HotLoop が UADP を受け取り、Flow はそれらの値を HotLoop ノード経由で読みます。
 
 本物の ntfy、本物の Gotify、本物の Redpanda に対して検証しています。ノードが発行し、サーバーに何を保持しているかを尋ねます。Discord ノードは、Webhook とボットに関する Discord の公開 API に従っています。
 
-`scan` は CIDR 範囲を走査して Modbus と EtherNet/IP のエンドポイントを識別し、`netinfo` はランタイムが実際に見えるインターフェースを報告します。macvlan モードでは、これがフローが OT VLAN 上の自分のアドレスを見つける方法です。Modbus TCP、S7、EtherNet/IP、OPC UA、Sparkplug B のノードは、`scan` が見つけたものと通信できるようになり、それが次のセクションです。
+`scan` は CIDR 範囲をスキャンして、Modbus と EtherNet/IP のエンドポイントを識別します。`netinfo` は、ランタイムが実際に見えているインターフェースを報告し、macvlan モードでは、フローが OT VLAN 上の自分のアドレスを見つける方法になります。Modbus TCP、S7、EtherNet/IP、OPC UA、Sparkplug B のノードは、`scan` が見つけたものと通信でき、次のセクションにあります。
 
-ノード種別ごとに 1 つの Go ディスクリプターがプロパティ、ポート、既定値、ヘルプテキストを宣言し、エディターはそこからダイアログを描画するので、ノードがランタイムと食い違うダイアログを持ったまま出荷されることはありません。
+ノードタイプごとに1つの Go 記述子が、プロパティ、ポート、既定値、ヘルプテキストを宣言します。エディターはそこからダイアログを描くので、ランタイムと食い違うダイアログを持ったノードが出荷されることはありません。

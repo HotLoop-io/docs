@@ -3,15 +3,15 @@ title: "Envoi vers les stations d'un tenant"
 description: "Un fichier de flux et ses diagrammes FlowLab sur chaque Flow d'un tenant, une à une, vérifiée à chaque fois, avec retour arrière si échec."
 ---
 
-Un tenant EmberNET peut exécuter plusieurs installations de HotLoop Flow, une par usine ou par ligne. Nous appelons chacune une station. Cette page explique comment placer un fichier de flux, donc un ensemble de diagrammes FlowLab, sur toutes, vérifier chacune et remettre une station en l'état si elle échoue.
+Un tenant EmberNET peut exécuter plusieurs installations de HotLoop Flow, une par usine ou par ligne. Nous appelons chacune une station. Cette page déploie un même fichier de flux, donc un même jeu de diagrammes FlowLab, sur toutes, vérifie chacune et remet en l'état la station qui échoue.
 
-La version courte : `hotloop-flow stations push -tenant acme -file flows.json` envoie vers les stations qu'EmberNET affiche comme en cours d'exécution pour `acme`, une à une. Si une station n'est pas correcte ensuite, cette station revient à ce qu'elle avait et l'envoi s'arrête. Si le fichier redémarrait un enregistreur en marche, rien ne se passe tant que vous n'avez pas dit que c'est permis.
+En bref, `hotloop-flow stations push -tenant acme -file flows.json` pousse vers les stations qu'EmberNET affiche en fonctionnement pour `acme`, une par une. Si une station n'est pas correcte ensuite, elle revient à ce qu'elle avait et le push s'arrête. Si le fichier redémarrait un enregistreur en marche, rien ne se passe tant que vous n'avez pas confirmé le redémarrage.
 
 ## D'où viennent les stations
 
-Personne ne saisit une station à la main. La liste est ce que le tableau de bord EmberNET affiche comme en cours d'exécution pour le tenant, la même liste que sa page Running Apps : chaque application portant l'étiquette `hotloop-flow` qui est en cours d'exécution et appartient au tenant. On joint une station à son adresse Flux lorsque le tableau de bord en indique une, et à son adresse de cluster sinon : lancez donc l'envoi depuis un endroit où cette adresse se résout.
+Personne ne saisit une station à la main. La liste est celle que le tableau de bord EmberNET affiche en fonctionnement pour le tenant, la même que sa page Running Apps. Elle contient chaque app étiquetée `hotloop-flow` qui tourne et appartient au tenant. On joint une station à son adresse Flux quand le tableau de bord en indique une, et à son adresse de cluster sinon. Lancez le push depuis un endroit où cette adresse se résout.
 
-Le tenant est toujours nommé, et un envoi ne concerne jamais que ce tenant. Le tableau de bord est interrogé avec votre jeton de tableau de bord, qui vous limite aux tenants que vous pouvez voir, et nous revérifions la réponse : une ligne qui arrive pour un autre tenant est écartée et comptée, jamais utilisée. Un tenant sans Flow en cours d'exécution répond par une erreur.
+Le tenant est toujours nommé, et un push ne concerne jamais que ce tenant. Le tableau de bord est interrogé avec votre jeton de tableau de bord et vous limite aux tenants que vous pouvez voir. La réponse est revérifiée : une ligne qui arrive pour un autre tenant est écartée et comptée, jamais utilisée. Un tenant sans Flow en fonctionnement répond par une erreur.
 
 ## La commande
 
@@ -20,7 +20,7 @@ hotloop-flow stations list -tenant acme
 hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logger"
 ```
 
-L'adresse du tableau de bord vient de `-dashboard` ou de `HOTLOOP_FLOW_DASHBOARD_URL`, et son jeton de `-dashboard-token-file` ou de `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Le jeton qu'acceptent les stations vient de `-token-file` ou de `HOTLOOP_FLOW_TOKEN`, comme pour `hotloop-flow deploy`. Créez-le avec `hotloop-flow token`, et donnez à chaque station ce jeton comme jeton d'API avec `flows.read`, `flows.write` et `status.read` (un simple jeton de déploiement n'a que les deux premiers) : la vérification doit lire les diagrammes de chaque station, ce qu'un simple jeton de déploiement ne peut pas faire. Les stations d'un même tenant acceptent le même jeton.
+L'adresse du tableau de bord vient de `-dashboard` ou de `HOTLOOP_FLOW_DASHBOARD_URL`, et son jeton de `-dashboard-token-file` ou de `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Le jeton que les stations acceptent vient de `-token-file` ou de `HOTLOOP_FLOW_TOKEN`, comme pour `hotloop-flow deploy`. Créez-le avec `hotloop-flow token` et donnez à chaque station ce jeton comme jeton d'API avec `flows.read`, `flows.write` et `status.read`. Un simple jeton de déploiement n'a que les deux premiers, et la vérification a besoin du troisième pour lire les diagrammes de chaque station. Les stations d'un même tenant utilisent le même jeton.
 
 | Option | Ce qu'elle fait |
 |---|---|
@@ -30,15 +30,15 @@ L'adresse du tableau de bord vient de `-dashboard` ou de `HOTLOOP_FLOW_DASHBOARD
 | `-settle 5s` | Le temps dont disposent les diagrammes d'une station pour démarrer avant que la vérification les déclare à l'arrêt. |
 | `-json` | Le rapport en JSON. |
 
-Le code de sortie 0 signifie que toutes les stations sont faites. 3 signifie qu'une station a échoué et que l'envoi s'est arrêté. 4 signifie que l'envoi attend que vous acceptiez les redémarrages. 5 signifie que des stations ont été ignorées parce qu'elles n'ont pas répondu ou n'ont pas pu être planifiées.
+Le code de sortie 0 signifie que toutes les stations sont faites. Le 3 signifie qu'une station a échoué et que le push s'est arrêté, et le 4 que le push attend votre accord pour les redémarrages. Le 5 signifie que des stations ont été ignorées parce qu'elles n'ont pas répondu ou ne peuvent pas être planifiées.
 
 ## Ce que fait un envoi
 
-Il planifie d'abord chaque station sans en modifier aucune. Pour chacune, il lit le fichier de flux et la révision en production, trouve l'enregistrement de déploiement auquel elle pourrait revenir, liste ses diagrammes et détermine quels enregistreurs en marche le fichier redémarrerait. Puis, si rien n'exige un oui, il avance station par station, par ordre de nom.
+Il planifie d'abord toutes les stations sans en modifier aucune. Pour chacune, il lit le fichier de flux et la révision en cours, trouve l'enregistrement de déploiement auquel revenir et liste ses diagrammes. Il détermine ensuite quels enregistreurs en marche le fichier redémarrerait. Puis, si rien n'exige de oui, il passe station par station, par ordre de nom.
 
-1. **Déploie** le fichier avec la révision vue par le plan, de sorte qu'un déploiement fait entre-temps par quelqu'un d'autre soit refusé au lieu d'être écrasé. Seul ce qui a changé redémarre. Les identifiants ne voyagent jamais : chaque station garde ses propres mots de passe, et les écritures d'un instrument restent désactivées tant que quelqu'un sur cette station ne les active pas.
-2. **Vérifie.** La station doit répondre avec la révision que toutes les stations doivent avoir. La révision vient du contenu du fichier, si bien que le même fichier donne la même révision partout, et l'envoi indique laquelle avant de commencer. Chaque diagramme du fichier qui démarre seul doit être sur la station, sans problème, et en cours d'exécution ou terminé dans le délai de stabilisation. Un nœud qui n'a pas démarré fait aussi échouer la vérification.
-3. **Une station qui échoue à la vérification revient en arrière.** Elle est ramenée au déploiement sur lequel elle était, sous la forme d'un déploiement à part entière, et on vérifie qu'elle est revenue à son ancienne révision. L'envoi s'arrête là.
+1. **Déployer** le fichier avec la révision vue par le plan, de sorte qu'un déploiement fait entre-temps par quelqu'un d'autre est refusé et jamais écrasé. Seul ce qui a changé redémarre. Les identifiants ne voyagent jamais. Chaque station garde ses propres mots de passe, et les écritures vers un instrument restent désactivées tant que personne sur cette station ne les active.
+2. **Vérifier.** La station doit répondre avec la révision que toutes les stations doivent avoir. La révision vient du contenu du fichier : le même fichier est donc la même révision partout. Le push indique laquelle avant de commencer. Tout diagramme du fichier qui démarre seul doit être présent sur la station, sans problème, et en marche ou terminé dans le délai de stabilisation. Un nœud qui n'a pas démarré fait aussi échouer la vérification.
+3. **Une station qui échoue à la vérification revient en arrière.** Elle est ramenée au déploiement sur lequel elle était, sous forme de déploiement à part entière, puis on vérifie qu'elle est bien sur son ancienne révision. Le push s'arrête là.
 
 Le rapport indique ce qui est arrivé à chaque station :
 
@@ -53,11 +53,11 @@ Le rapport indique ce qui est arrivé à chaque station :
 | `not-started` | L'envoi s'est arrêté avant cette station. Elle est comme avant. |
 | `planned` | La réponse d'une simulation. |
 
-Les stations ignorées n'arrêtent pas l'envoi. Un envoi est répétable : une station déjà sur la révision est `unchanged`, donc un second envoi ne termine que ce que le premier n'a pas fait.
+Les stations ignorées n'arrêtent pas le push. Un push est répétable : une station déjà sur la révision est `unchanged`, donc un second push termine seulement ce que le premier n'a pas fait.
 
 ## Redémarrages
 
-Un diagramme qui démarre seul est un enregistreur. Déployer un diagramme modifié le redémarre, et un diagramme retiré s'arrête. Un envoi qui ferait cela à un enregistreur en marche s'arrête avant de toucher quoi que ce soit, et le rapport nomme chaque station et chaque enregistreur. Ensuite, l'une de ces trois choses le laisse continuer :
+Un diagramme qui démarre seul est un enregistreur. Déployer un diagramme modifié le redémarre, et un diagramme retiré s'arrête. Un push qui ferait cela à un enregistreur en marche s'arrête avant de toucher à quoi que ce soit. Le rapport nomme chaque station et chaque enregistreur. Ensuite, l'une de ces trois choses le laisse continuer :
 
 - vous répondez oui à l'invite, quand la commande est lancée dans un terminal ;
 - vous passez `-confirm-restart` ;
@@ -67,7 +67,7 @@ Rien ne redémarre sans l'une d'elles. Un diagramme qui n'a pas changé conserve
 
 ## Depuis une instance, et pour un agent
 
-Une instance peut envoyer vers les stations de son propre tenant par son API d'administration, ce qu'utilisent les outils MCP `list_stations` et `push_to_stations`. Définissez les quatre réglages suivants, dans le fichier de configuration sous `stations:` ou par l'environnement, et les routes `GET /stations` et `POST /stations/push` apparaissent. Sans eux, elles n'existent pas.
+Une instance peut pousser vers les stations de son propre tenant par son API d'administration, et les outils MCP `list_stations` et `push_to_stations` empruntent cette route. Définissez ces quatre valeurs, dans le fichier de configuration sous `stations:` ou par variables d'environnement. Les routes `GET /stations` et `POST /stations/push` apparaissent alors. Sans elles, elles n'existent pas.
 
 | Réglage | Environnement | De quoi il s'agit |
 |---|---|---|
@@ -76,10 +76,10 @@ Une instance peut envoyer vers les stations de son propre tenant par son API d'a
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | Un fichier contenant le jeton du tableau de bord. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | Un fichier contenant le jeton de déploiement qu'acceptent les stations. |
 
-Dans le chart, ce sont `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` et `stations.deployTokenSecret`, chaque Secret contenant un seul jeton et monté comme fichier ; avec Podman et Quadlet, ce sont les quatre variables d'environnement et les deux secrets montés de [Déploiement de Flow](/fr/flow/deploying/). Définissez les quatre ou aucun : un rendu de chart avec certains seulement est refusé, tout comme un démarrage avec certains seulement.
+Dans le chart, ce sont `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` et `stations.deployTokenSecret`, chaque Secret contenant un seul jeton et monté comme fichier. Avec Podman et Quadlet, ce sont les quatre variables d'environnement et les deux secrets montés de [Déployer Flow](/fr/flow/deploying/). Définissez les quatre ou aucune : un rendu du chart avec seulement certaines est refusé, et un démarrage aussi.
 
-`POST /stations/push` exige `flows.write` et accepte `{flows, note, confirmRestart, window, windowZone, dryRun}`. Si vous omettez `flows`, il envoie ce que cette instance exécute. Il répond avec le même rapport, plus `ok`, et un envoi figure dans le journal d'audit sous `stations.push`. `GET /stations` exige `flows.read`. Un envoi qui attend un oui répond avec `needsConfirm` à true et n'a rien modifié : renvoyez-le avec `confirmRestart` ou une fenêtre.
+`POST /stations/push` exige `flows.write` et accepte `{flows, note, confirmRestart, window, windowZone, dryRun}`. Sans `flows`, il pousse ce que cette instance exécute. Il répond par le même rapport, plus `ok`, et un push figure dans le journal d'audit sous `stations.push`. `GET /stations` exige `flows.read`. Un push qui attend un oui répond `needsConfirm` à true et n'a rien changé. Renvoyez-le avec `confirmRestart` ou une fenêtre.
 
 ## Ce contre quoi il a tourné
 
-La forme de la liste du tableau de bord a été lue sur le vrai tableau de bord d'un vrai locataire. Vérifiez avec `stations list` et un `-dry-run` que l'adresse donnée par le tableau de bord est joignable depuis l'endroit où vous lancez le push.
+Un substitut a servi la réponse du tableau de bord, car celui-ci a besoin d'une personne connectée et d'un cluster. La forme de la liste du tableau de bord a été relevée sur le vrai tableau de bord pour un vrai tenant. Vérifiez avec `stations list` et `-dry-run` que l'adresse donnée par le tableau de bord est joignable depuis l'endroit où vous lancez le push.

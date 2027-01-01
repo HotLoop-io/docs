@@ -26,7 +26,7 @@ editUrl: false
 | [HotLoop Gateway](/ja/gateway/overview/) | 4.33.1 | 可 | 可 | [Gateway をインストール](/ja/gateway/install/) |
 | [HotLoop Relay](/ja/relay/overview/) | 4.33.1 | 可 | 可 | [Relay をインストール](/ja/relay/install/) |
 | [HotLoop Flow](/ja/flow/overview/) | 2.23.2 | 可 | 可 | [Flow をインストール](/ja/flow/install/) |
-| [HotLoop Cascade](/ja/cascade/overview/) | 1.9.5 | 可、ログイン不要 | 可、ログイン不要, 参照: [Podman Quadlet での Cascade](/ja/cascade/quadlet/) | [Cascade を実行](/ja/cascade/running/) |
+| [HotLoop Cascade](/ja/cascade/overview/) | 1.9.7 | 可、ログイン不要 | 可、ログイン不要, 参照: [Podman Quadlet での Cascade](/ja/cascade/quadlet/) | [Cascade を実行](/ja/cascade/running/) |
 | [HotLoop for CODESYS](/ja/codesys/overview/) | 0.3.15 | 可、または EmberCORE App Store | 不可 | [HotLoop for CODESYS をインストール](/ja/codesys/install/) |
 | [HotLoop Transmitter](/ja/transmitter/overview/) | 1.3.0 | 不可、CODESYS ライブラリです | 不可、CODESYS ライブラリです | [Transmitter をインストール](/ja/transmitter/install/) |
 

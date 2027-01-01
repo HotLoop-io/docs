@@ -5,4 +5,4 @@ sidebar:
   label: "4.32.18"
 ---
 
-4.32.18 ist der Multi-Architektur-Build von 4.32.17: derselbe Code, gebaut für arm64 (und arm/v7 für Edge, IoT und das Relay) sowie amd64. Alles aus 4.32.17 ist enthalten. Lesen Sie [4.32.17](/releases/hotloop-4-32-17/), um zu erfahren, was sich geändert hat.
+4.32.18 ist der Multi-Architektur-Build von 4.32.17: derselbe Code, gebaut für arm64 (und arm/v7 für Edge, IoT und das Relay) sowie amd64. Alles aus 4.32.17 ist enthalten. Lesen Sie [4.32.17](/de/releases/hotloop-4-32-17/), um zu erfahren, was sich geändert hat.

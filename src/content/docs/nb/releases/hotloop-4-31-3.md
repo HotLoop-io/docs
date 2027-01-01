@@ -5,4 +5,4 @@ sidebar:
   label: "4.31.3"
 ---
 
-4.31.3 er flerarkitekturbygget av 4.31.2: den samme koden, bygget for arm64 (og arm/v7 for Edge, IoT og Relay) i tillegg til amd64. Alt i 4.31.2 er med. Les [4.31.2](/releases/hotloop-4-31-2/) for å se hva som har endret seg.
+4.31.3 er flerarkitekturbygget av 4.31.2: den samme koden, bygget for arm64 (og arm/v7 for Edge, IoT og Relay) i tillegg til amd64. Alt i 4.31.2 er med. Les [4.31.2](/nb/releases/hotloop-4-31-2/) for å se hva som har endret seg.

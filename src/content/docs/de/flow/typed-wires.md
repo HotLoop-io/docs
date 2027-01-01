@@ -3,23 +3,23 @@ title: "Typisierte Leitungen"
 description: "Setzen Sie ein JSON Schema auf den json-Knoten und prüfen Sie Nachrichten auf der Leitung: Eine falsche Form landet im Catch-Knoten, der jedes Feld nennt."
 ---
 
-Eine Nachricht mit der falschen Form ist der Fehler, den wir auf einer laufenden Linie am wenigsten wollen. Eine Temperatur, die als Zeichenkette `"hot"` ankommt, eine fehlende `id`, eine Zahl, wo eine Liste sein sollte: Nichts stürzt ab, der Flow läuft weiter, und etwas weiter unten tut leise das Falsche. Flow bringt JSON Schema in drei Schritten an dieses Problem.
+Eine Nachricht mit der falschen Form ist der Fehler, den wir auf einer laufenden Linie am wenigsten wollen. Eine Temperatur, die als Zeichenkette `"hot"` ankommt, eine fehlende `id`, eine Zahl, wo eine Liste sein sollte: Jeder dieser Fälle lässt den Flow weiterlaufen, während weiter unten etwas still das Falsche tut. Flow löst dieses Problem mit JSON Schema in drei Schritten.
 
 ## Schema am `json`-Knoten
 
-Geben Sie dem `json`-Knoten in seinen Einstellungen ein Schema, und jeder Wert, den er verarbeitet, wird dagegen geprüft. Ein passender Wert geht weiter. Ein nicht passender Wert geht an einen Catch-Knoten, läuft nicht weiter die Leitung entlang, und der Fehler nennt jedes fehlerhafte Feld:
+Geben Sie dem `json`-Knoten in seinen Einstellungen ein Schema, und jeder Wert, den er verarbeitet, wird dagegen geprüft. Ein passender Wert geht weiter, ein unpassender geht an einen Catch-Knoten und bleibt dort stehen. Der Fehler nennt jedes fehlerhafte Feld:
 
 ```
 does not match the schema: payload.temp: got string, want number; payload.id: missing property "id"
 ```
 
-`msg.schemaError` trägt dasselbe als Liste von `{path, keyword, message}`-Objekten, für einen Catch-Knoten, der danach verzweigen will. Pfade lesen sich so, wie ein Change-Knoten sie schreibt: `payload.sensors[2].temp`.
+`msg.schemaError` trägt dasselbe als Liste von `{path, keyword, message}`-Objekten, für einen Catch-Knoten, der danach weiterleitet. Pfade werden so geschrieben, wie ein Change-Knoten sie schreibt: `payload.sensors[2].temp`.
 
-Hat der Knoten in seinen Einstellungen kein Schema und eine Nachricht trägt `msg.schema`, validiert der Knoten dagegen, so wie es der `json`-Knoten von Node-RED tut. Eine Nachricht, die besteht, verliert ihr `msg.schema`. Eine, die durchfällt, behält es. Das Schema in den Einstellungen gewinnt, wenn beide da sind.
+Hat der Knoten in seinen Einstellungen kein Schema und eine Nachricht bringt `msg.schema` mit, validiert der Knoten stattdessen dagegen, so wie der `json`-Knoten von Node-RED. Eine Nachricht, die besteht, verliert `msg.schema`, eine, die durchfällt, behält es, und das Schema aus den Einstellungen gewinnt, wenn beide da sind.
 
 - Das Schema ist JSON Schema Draft 2020-12, es sei denn, es nennt mit `$schema` einen anderen Draft. Die Drafts 4, 6, 7 und 2019-09 werden akzeptiert.
 - Ein ungültiges Schema in den Einstellungen lässt das Deploy mit der Begründung des Validators scheitern. Ein ungültiges `msg.schema` ist ein Fehler an dieser Nachricht.
-- Ein Schema ist in sich geschlossen. Ein `$ref` auf eine andere URL oder eine Datei wird abgelehnt, nicht abgerufen, sodass sich eine Edge-Box ohne Weg nach draußen wie jede andere verhält.
+- Ein Schema ist in sich geschlossen. Ein `$ref` auf eine andere URL oder eine Datei wird abgelehnt und nie geladen, sodass sich eine Edge-Box ohne Weg nach draußen wie jede andere verhält.
 - `format` wird für die Formate geprüft, die der Validator kennt, und für den Rest ignoriert, wie bei den meisten Validatoren.
 - Ein Flow ohne irgendein Schema verhält sich genau wie zuvor.
 
@@ -27,7 +27,7 @@ Alles andere in Flow, das einen Wert gegen ein Schema prüfen muss, nutzt dassel
 
 ## Schemas an Ports
 
-Jeder Knoten kann deklarieren, was er annimmt und was jeder Ausgangsport verspricht. Zwei optionale Schlüssel am Knoten, beide in der Flow-Datei, beide von jedem anderen Werkzeug, das sie liest, ignoriert, sodass ein Flow, der sie trägt, weiterhin Byte für Byte hin und zurück geht:
+Jeder Knoten kann angeben, was er annimmt und was jeder Ausgangsport verspricht. Das sind zwei optionale Schlüssel am Knoten, die in der Flow-Datei stehen. Jedes andere Werkzeug, das sie liest, ignoriert sie, sodass ein Flow, der sie trägt, weiterhin Byte für Byte verlustfrei hin und zurück geht:
 
 ```json
 {"id":"sensor","type":"function","outputs":2,"wires":[["limit"],[]],
@@ -37,25 +37,25 @@ Jeder Knoten kann deklarieren, was er annimmt und was jeder Ausgangsport verspri
  "ew_inSchema":{"type":"object","required":["topic"]}}
 ```
 
-`ew_inSchema` ist das, was der Knoten annimmt. `ew_outSchemas` ist eine Liste mit einem Schema oder `null` für jeden Ausgangsport. Ein Schema beschreibt die ganze Nachricht, der Payload ist also `properties.payload`. Schlüssel, die mit einem Unterstrich beginnen, `_msgid` und die übrige interne Buchführung der Runtime, bleiben aus dem heraus, was es sieht, sodass ein geschlossenes Schema sie nicht nennen muss. Es sind JSON Schemas wie das des `json`-Knotens, und dasselbe Paket prüft sie.
+`ew_inSchema` ist das, was der Knoten annimmt. `ew_outSchemas` ist eine Liste mit einem Schema oder `null` für jeden Ausgangsport. Ein Schema beschreibt die ganze Nachricht, der Payload ist also `properties.payload`. Schlüssel, die mit einem Unterstrich beginnen, `_msgid` und die übrige interne Buchführung der Runtime, bleiben aus dem heraus, was das Schema sieht, und ein geschlossenes Schema muss sie nicht nennen. Es sind JSON Schemas wie beim `json`-Knoten, und dasselbe Paket prüft sie.
 
-**Eine Unstimmigkeit, die der Editor sehen kann, wird beim Deploy abgelehnt.** Wenn beide Enden einer Leitung ein Schema deklarieren und keine Nachricht beide erfüllen könnte, wird das Deploy abgelehnt, bevor ein einziges Byte geschrieben ist, wie beim Test-Gate: ein 422, nichts neu gestartet, nichts gespeichert, und ein Eintrag im Audit als `deploy.refused` mit dem Grund `typed wires`.
+**Eine Unstimmigkeit, die der Editor sehen kann, wird beim Deploy abgelehnt.** Wenn beide Enden einer Leitung ein Schema angeben und keine Nachricht beide erfüllen kann, wird das Deployment abgelehnt, bevor ein Byte geschrieben wird, genau wie das Test-Gate. Die Antwort ist ein 422, nichts wird neu gestartet oder gespeichert, und der Audit-Trail hält `deploy.refused` mit dem Grund `typed wires` fest.
 
 ```
 the deploy was refused because of 1 typed wire problem, and the flows already running are untouched; junction "sensor" (sensor) output 1 -> "limit" (limit): payload.temp: the sender sends string and the receiver takes number
 ```
 
-Es lehnt nur ab, was es beweisen kann. Verschiedene Typen im selben Feld, ein Wert außerhalb des `enum` oder Bereichs des anderen Endes, ein Feld, das der Empfänger verlangt und das das geschlossene Schema des Senders ausschließt, ein Feld, das der Sender immer schickt und das das geschlossene Schema des Empfängers verweigert. Ein Sender, der ein vom Empfänger verlangtes Feld einfach nicht erwähnt, wird nicht abgelehnt, weil die Nachricht es sehr wohl tragen kann, und ein Schema, das `$ref`, `allOf`, `anyOf`, `oneOf`, `not` oder `if` nutzt, wird in diesem Teil nicht angezweifelt. Eine falsche Ablehnung hält ein Deploy umsonst auf, und was es nicht beweisen kann, wird zur Laufzeit trotzdem gefangen. Ein Schema, das nicht kompiliert, oder ein `ew_outSchemas`, das länger ist als die Ausgänge des Knotens, wird auf dieselbe Weise abgelehnt. Rollbacks werden nicht geprüft, aus dem Grund, aus dem sie nicht durch Tests geschützt sind.
+Er lehnt nur ab, was er beweisen kann. Abgelehnt werden unterschiedliche Typen im selben Feld, ein Wert außerhalb von `enum` oder Bereich des anderen Endes, ein Feld, das der Empfänger verlangt und das das geschlossene Schema des Senders ausschließt, und ein Feld, das der Sender immer schickt und das das geschlossene Schema des Empfängers verweigert. Ein Sender, der ein vom Empfänger verlangtes Feld einfach nicht erwähnt, wird nicht abgelehnt, denn die Nachricht kann es sehr wohl tragen. Ein Schema mit `$ref`, `allOf`, `anyOf`, `oneOf`, `not` oder `if` wird an dieser Stelle nicht angezweifelt. Eine falsche Ablehnung stoppt ein Deployment ohne Grund, und was er nicht beweisen kann, fängt trotzdem die Laufzeitprüfung ab. Ein Schema, das sich nicht kompilieren lässt, oder ein `ew_outSchemas`, das länger ist als die Ausgänge des Knotens, wird genauso abgelehnt. Rollbacks werden nicht geprüft, aus demselben Grund, aus dem Tests sie nicht sperren.
 
-**Die Literale eines Inject-Knotens zählen als Typ.** Ein Inject hat kein eigenes Schema, aber was er sicher setzt, ist so gut wie eines. Wenn ein Inject direkt mit einem Knoten mit `ew_inSchema` verbunden ist, werden der literale Payload und jede andere literale Eigenschaft, die er setzt, beim Deploy gegen dieses Schema geprüft, und ein Literal, das der Empfänger nie annehmen kann, wird auf dieselbe Weise abgelehnt, mit demselben 422 und demselben `deploy.refused` im Audit:
+**Die Literale eines Inject-Knotens zählen als Typ.** Ein Inject hat kein eigenes Schema, und was er sicher setzt, ist so gut wie eines. Ist ein Inject direkt mit einem Knoten mit `ew_inSchema` verbunden, wird der literale Payload, und jede andere literale Eigenschaft, die er setzt, beim Deploy gegen dieses Schema geprüft. Ein Literal, das der Empfänger nie annehmen kann, wird genauso abgelehnt, mit demselben 422 und demselben `deploy.refused` im Audit-Trail:
 
 ```
 inject "reading" (i1) output 1 -> "limit" (l1): payload: the inject sets "hot", which the receiver does not take: got string, want number
 ```
 
-Geprüft wird nur ein Literal: eine Zeichenkette, eine Zahl, ein Boolean oder JSON. Ein Zeitstempel, eine Umgebungsvariable, der Flow- oder globale Kontext, eine andere Nachrichteneigenschaft, JSONata, ein Buffer oder ein regulärer Ausdruck ist erst bekannt, wenn der Knoten feuert, wird also übersprungen, nie geraten. Eine verlangte Eigenschaft, die der Inject nicht setzt, ist ebenfalls kein Konflikt, weil ein nicht statischer Wert sie setzen kann. Beurteilt wird nur die Leitung vom Inject zum Knoten: Ein Literal, das zuerst durch einen anderen Knoten geht, bleibt der Laufzeitprüfung überlassen. Der Editor zeichnet denselben Konflikt auf dieser Leitung.
+Geprüft wird nur ein Literal: eine Zeichenkette, eine Zahl, ein Boolean oder JSON. Ein Zeitstempel, eine Umgebungsvariable, Flow- oder globaler Kontext, eine andere Nachrichteneigenschaft, JSONata, ein Buffer oder ein regulärer Ausdruck ist erst bekannt, wenn der Knoten auslöst, also überspringt die Prüfung ihn und rät nie. Eine verlangte Eigenschaft, die der Inject nicht setzt, ist ebenfalls kein Konflikt, denn ein nicht statischer Wert kann sie setzen. Beurteilt wird nur die Leitung vom Inject zum Knoten. Ein Literal, das zuerst durch einen anderen Knoten läuft, bleibt der Laufzeitprüfung überlassen. Der Editor zeichnet denselben Konflikt auf dieser Leitung.
 
-**Eine, die er nicht sehen kann, geht an einen Catch-Knoten und an eine Metrik.** Eine Nachricht, die an einem Knoten ankommt und sein `ew_inSchema` verletzt, erreicht den Knoten nie. Eine Nachricht, die einen Port verlässt und sein Schema verletzt, wird beim Sender gestoppt und nie zugestellt. In beiden Fällen wird sie als Fehler des Knotens ausgelöst, der das Schema hielt, und der Catch-Knoten bekommt sie mit dem Pfad jedes fehlerhaften Feldes in `msg.error.message` und als Liste in `msg.error.violations`, jeweils `{path, keyword, message}`:
+**Eine Unstimmigkeit, die der Editor nicht sehen kann, geht an einen Catch-Knoten und an eine Metrik.** Eine Nachricht, die an einem Knoten ankommt und sein `ew_inSchema` verletzt, erreicht den Knoten nie. Eine Nachricht, die einen Port verlässt und sein Schema verletzt, wird beim Sender gestoppt und nie zugestellt. In beiden Fällen wird sie als Fehler von dem Knoten ausgelöst, der das Schema hielt. Der Catch-Knoten erhält den Pfad jedes fehlerhaften Felds in `msg.error.message` und als Liste in `msg.error.violations`, jeweils `{path, keyword, message}`:
 
 ```
 the message does not match the schema of output 1: payload.temp: got string, want number
@@ -65,12 +65,12 @@ the message does not match the schema of output 1: payload.temp: got string, wan
 
 ## Typen an den Leitungen, im Editor
 
-Eine Leitung mit einem Typ an einem der beiden Enden trägt ihn. Der Editor schreibt den Typ auf die Leitung, in die Mitte der Kurve: den des Senders, in wenigen Zeichen (`payload {temp: number}`), und die ganze Geschichte, wenn Sie über die Leitung fahren.
+Eine Leitung mit einem Typ an einem der beiden Enden trägt ihn. Der Editor schreibt den Typ auf die Leitung, in die Mitte der Kurve. Er zeigt den Typ des Senders in wenigen Zeichen (`payload {temp: number}`) und die ganze Geschichte, wenn Sie mit der Maus über die Leitung fahren.
 
 - **Beide Enden deklarieren einen Typ und stimmen überein:** grüne Umrandung, der Typ des Senders.
 - **Nur ein Ende deklariert einen:** gestrichelt und abgedunkelt, damit Sie sehen, wo eine Leitung noch untypisiert ist.
-- **Beide deklarieren einen und können nie übereinstimmen:** Die Leitung und ihr Label werden rot und nennen das Feld, `≠ payload.temp`, und der Tooltip enthält die Begründung der Runtime. Das Deploy würde es ablehnen, und jetzt sehen Sie es, bevor Sie auf Deploy drücken.
+- **Beide geben einen an und können nie übereinstimmen:** Die Leitung und ihr Label werden rot und nennen das Feld, `≠ payload.temp`. Der Tooltip enthält den Grund der Runtime. Das Deployment würde es ablehnen, und Sie sehen es jetzt, bevor Sie auf Deploy klicken.
 
-Das Rot ist nicht der Editor, der rät. Er fragt die Runtime, `POST /flows/types`, die dieselbe Prüfung ausführt, mit der das Deploy ablehnt, sodass Zeichenfläche und Deploy nicht auseinanderlaufen können. Der Editor fragt nur, wenn etwas auf der Zeichenfläche ein Schema hat, kurz nach der letzten Änderung. Ein Flow ohne Schemas macht keinen Aufruf und zeichnet nichts Neues.
+Das Rot ist keine Vermutung des Editors. Er fragt die Runtime, mit `POST /flows/types`, die dieselbe Prüfung ausführt, mit der das Deployment ablehnt. Arbeitsfläche und Deployment können sich daher nicht widersprechen. Der Editor fragt nur, wenn etwas auf der Arbeitsfläche ein Schema hat, kurz nach der letzten Änderung. Ein Flow ohne Schemas macht keinen Aufruf und zeichnet nichts Neues.
 
 Setzen Sie die Typen im Dialog eines Knotens unter **Types**: ein Eingangsschema und eines für jeden Ausgangsport. Leer bedeutet kein Typ, und ein Knoten, den Sie nie typisiert haben, bekommt die Schlüssel nicht. Etwas zu schreiben, das kein JSON oder kein Objekt ist, wird im Dialog abgelehnt.

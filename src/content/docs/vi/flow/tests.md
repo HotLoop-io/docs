@@ -3,7 +3,7 @@ title: "Kiểm thử cạnh các luồng"
 description: "Viết tệp kiểm thử cạnh luồng, chạy trên đồng hồ giả lập, buộc việc triển khai vào kết quả đó, và không có gì thoát ra khỏi bài kiểm thử."
 ---
 
-"Thay đổi của tôi có làm hỏng dây chuyền không?" cần được trả lời trước khi triển khai, bởi người thực hiện thay đổi, chứ không phải lúc 3 giờ sáng bởi người trực. Vì vậy một luồng có thể có các bài kiểm thử, là YAML nằm cạnh tệp luồng và đi qua cùng một quy trình xem xét:
+"Thay đổi của tôi có làm hỏng dây chuyền không?" được trả lời trước khi triển khai, bởi người thực hiện thay đổi, chứ không phải lúc 3 giờ sáng bởi người trực. Vì vậy một luồng có thể có bài kiểm thử. Đó là YAML nằm cạnh tệp luồng và đi qua cùng một lượt rà soát:
 
 ```yaml
 # line3.test.yaml
@@ -43,12 +43,12 @@ hotloop-flow test -junit report.xml line3.test.yaml
 ok	line3.test.yaml	2 passed, 0 failed, 0 errors (0.00s)
 ```
 
-Đó là môi trường chạy thật và các nút thật, ngay trong tiến trình, không cần máy chủ hay trình soạn thảo. Mỗi bài kiểm thử có môi trường chạy riêng, nên không gì mà một bài để lại trong Delay hay trong ngữ cảnh có thể lọt sang bài kế tiếp.
+Đó là runtime thật và các nút thật, trong tiến trình, không có máy chủ và không có trình soạn thảo. Mỗi bài kiểm thử có runtime riêng, nên không gì mà một bài để lại trong Delay hay ngữ cảnh rò sang bài tiếp theo.
 
-- **`inject`** đưa thông điệp vào theo thứ tự, mỗi thông điệp được xử lý xong trước khi thông điệp kế vào. Nút có đầu vào nhận nó ở đó. Một nguồn như Inject hay MQTT In gửi nó ra từ đầu ra đầu tiên như thể tự tạo ra, còn nút Inject không có thông điệp thì được nhấn nút.
+- **`inject`** đưa thông điệp vào theo thứ tự, mỗi thông điệp được xử lý xong trước khi thông điệp kế tiếp vào. Nút có đầu vào nhận nó ở đó. Một nguồn như Inject hay MQTT In gửi nó ra từ đầu ra thứ nhất như thể chính nó tạo ra. Nút Inject không có thông điệp thì được bấm nút.
 - **`expect`** theo dõi đầu ra của một nút, đếm cổng từ 1 như trình soạn thảo. Nút không có đầu ra, như Debug, được kiểm tra theo những gì nó nhận. Một phiên bản luồng con được theo dõi ở chính các đầu ra của nó, bất kể chúng đến từ đâu bên trong.
-- **`msg`** là những gì thông điệp phải chứa. Mọi thuộc tính bạn nêu phải có đó với giá trị ấy, sâu đến tận cùng, còn mọi thứ khác trên thông điệp bị bỏ qua, nên bài kiểm thử về payload không vỡ khi ai đó bắt đầu đặt `msg.topic`. **`assert`** là một biểu thức JSONata phải cho kết quả đúng, dành cho các phép kiểm tra mà giá trị cố định không làm được. **`error`** là văn bản mà lỗi do nút Catch bắt được phải chứa.
-- **`within`** là thời hạn. Thông điệp đến muộn sẽ thất bại, và thất bại cho biết muộn bao lâu. **`nothing: true`** và **`count: N`** được kiểm tra khi luồng đã lặng đi, vì chỉ lúc đó "không có gì ra" mới có nghĩa. Hai kỳ vọng trên một cổng là hai thông điệp, theo thứ tự đó.
+- **`msg`** là những gì thông điệp phải chứa. Mỗi thuộc tính bạn đưa ra phải có ở đó với giá trị ấy, xuống tận đáy. Mọi thứ khác trên thông điệp bị bỏ qua, nên bài kiểm thử về payload vẫn qua khi ai đó bắt đầu đặt `msg.topic`. **`assert`** là một biểu thức JSONata phải cho kết quả đúng, cho những kiểm tra mà một giá trị literal không làm được. **`error`** là văn bản mà lỗi do nút Catch bắt được phải chứa.
+- **`within`** là một hạn chót. Thông điệp đến muộn thì thất bại, và lỗi cho biết muộn bao nhiêu. **`nothing: true`** và **`count: N`** được kiểm tra khi luồng đã yên lặng, vì chỉ khi đó "không có gì ra" mới có nghĩa. Hai kỳ vọng trên một cổng là hai thông điệp, theo thứ tự đó.
 
 Bài kiểm thử kết thúc ngay khi mọi điều nó chờ đã xảy ra và luồng không còn gì để làm. `timeout` là 5 giây nếu bạn không nói khác, tính theo đồng hồ riêng của bài kiểm thử, là mục kế tiếp.
 
@@ -60,11 +60,11 @@ Một thất bại cho biết thay vào đó ra cái gì và khác ở đâu:
       at 0s: {"payload":"HIGH","topic":"line3/temp"}
 ```
 
-Bài kiểm thử không chạy được là một lỗi, không phải một lần đạt: một nút mà nó nêu tên nhưng không có trong luồng, một tên mà hai nút dùng chung, một cổng mà nút không có, hoặc một nút trong luồng không khởi động. Khóa viết sai chính tả cũng vậy. `expcet:` bị từ chối khi đọc tệp, vì một lỗi gõ bị lặng lẽ bỏ qua sẽ để lại bài kiểm thử không có gì để kiểm tra, và bài kiểm thử không có gì để kiểm tra thì luôn đạt. Trạng thái thoát là 1 với mọi kết quả chưa đạt hoàn toàn, và `-junit` ghi báo cáo mà mọi hệ thống CI đều đọc được.
+Bài kiểm thử không chạy được là một lỗi, không phải là đạt. Nguyên nhân là một nút được nêu tên mà không có trong luồng, một tên mà hai nút dùng chung, một cổng mà nút không có, hoặc một nút trong luồng không khởi động. Khóa viết sai chính tả cũng vậy. `expcet:` bị từ chối khi đọc tệp. Một lỗi gõ bị lặng lẽ bỏ qua sẽ để lại một bài kiểm thử không có gì để kiểm tra, và bài kiểm thử không có gì để kiểm tra thì đạt. Trạng thái thoát 1 cho mọi thứ chưa đạt hết, và `-junit` ghi báo cáo mà mọi hệ thống CI đều đọc.
 
 ## Trên đồng hồ của bài kiểm thử
 
-Không ai chạy bộ kiểm thử chờ hết một Delay năm phút, nên bài kiểm thử không chờ. Nó giữ đồng hồ riêng và đẩy thẳng đến thời điểm kế tiếp mà thứ gì đó trong luồng đang chờ: một Delay nhả ra, thông điệp thứ hai của Trigger, một Inject theo khoảng hay crontab, một Join hoặc Batch hết hạn, một Link Call bỏ cuộc. Bộ hẹn giờ kích hoạt, luồng xử lý những gì nó gửi, và chỉ khi đó đồng hồ mới tìm mốc đến hạn kế tiếp, theo cùng thứ tự mà những phút thật sẽ mang lại. Năm phút Delay là một bước và khoảng một mili giây.
+Không ai chạy bộ kiểm thử đứng chờ một Delay năm phút, nên bài kiểm thử không chờ. Nó giữ đồng hồ riêng và đẩy thẳng tới thứ kế tiếp mà một thứ gì đó trong luồng đang chờ. Đó có thể là một Delay nhả ra, thông điệp thứ hai của một Trigger, một Inject theo khoảng hoặc crontab, một Join hay Batch hết thời gian, hoặc một Link Call bỏ cuộc. Bộ hẹn giờ kích hoạt và luồng xử lý những gì nó đã gửi. Chỉ khi đó đồng hồ mới tìm xem cái gì đến hạn kế tiếp, theo cùng thứ tự mà những phút thật sẽ đi. Năm phút Delay là một bước và khoảng một mili giây.
 
 ```yaml
   - name: a reading at 4m pushes the watchdog's off out to 9m
@@ -86,25 +86,25 @@ Không ai chạy bộ kiểm thử chờ hết một Delay năm phút, nên bài
       - {node: watchdog, count: 1}  # the "on", and nothing else yet
 ```
 
-**`at`** đặt một lần chèn vào một thời điểm trên đồng hồ của bài kiểm thử, và mọi thứ đến hạn trước đó xảy ra trước. **`within`** và **`timeout`** cũng tính theo đồng hồ ấy, nên `timeout: 1h` với luồng có Inject mỗi mười phút là sáu nhịp và vài mili giây. **`clock`** đặt thời điểm bài kiểm thử bắt đầu, cho luồng phụ thuộc vào giờ: một crontab kích hoạt lúc sáu giờ rưỡi sẽ kích hoạt khi đồng hồ của bài kiểm thử chỉ sáu giờ rưỡi. `Date` của nút Function, dấu thời gian của Inject, nút Change đặt một ngày và `Expires` của cookie đều đọc cùng một đồng hồ, nên luồng đóng dấu và so sánh thời gian vẫn nhất quán với chính nó khi chạy kiểm thử.
+**`at`** đặt một lần chèn vào một thời điểm trên đồng hồ của bài kiểm thử, và mọi thứ đến hạn trước đó xảy ra trước. **`within`** và **`timeout`** cũng chạy trên đồng hồ đó. `timeout: 1h` trên một luồng có Inject mỗi mười phút là sáu nhịp và vài mili giây. **`clock`** đặt thời điểm bài kiểm thử bắt đầu, cho luồng quan tâm đến mấy giờ. Một crontab kích hoạt lúc sáu giờ rưỡi sẽ kích hoạt khi đồng hồ của bài kiểm thử báo sáu giờ rưỡi. `Date` của nút Function, dấu thời gian của Inject, nút Change đặt một ngày và `Expires` của cookie đều đọc cùng một đồng hồ. Vì vậy một luồng đóng dấu và so sánh thời gian thống nhất với chính nó khi đang được kiểm thử.
 
-Bộ kiểm thử dùng nó để chứng minh mọi nút định thời trong bảng nút, chính xác đến mili giây: Delay ở các chế độ cố định, ngẫu nhiên, theo tốc độ và theo giờ, Trigger có extend, Inject theo khoảng, một lần lúc khởi động và theo crontab, thời hạn của Join và Batch, và Link Call không bao giờ nhận được câu trả lời. Tất cả, kể cả một giờ thời gian nhà máy, chạy xong trong chưa đầy một giây. Thứ bài kiểm thử không dịch chuyển được là CPU: luồng vẫn bận sau một phút thời gian thật sẽ làm bài kiểm thử thất bại thay vì treo cả bộ. `$now()` và `$millis()` của JSONata vẫn đọc đồng hồ treo tường.
+Bộ kiểm thử chứng minh mọi nút thời gian trong bảng màu nút bằng nó, chính xác đến từng mili giây. Điều đó gồm Delay ở chế độ cố định, ngẫu nhiên, theo tốc độ và theo thời điểm, Trigger có gia hạn, Inject theo khoảng, một lần lúc khởi động và theo crontab, thời gian chờ của Join và Batch, và một Link Call không bao giờ nhận được câu trả lời. Tất cả, gồm cả một giờ thời gian nhà máy, chạy trong thời gian ngắn hơn một giây rất nhiều. Đồng hồ không đụng đến CPU, nên một luồng vẫn bận sau một phút thời gian thật sẽ làm bài kiểm thử thất bại thay vì treo bộ kiểm thử. `$now()` và `$millis()` của JSONata vẫn đọc đồng hồ treo tường.
 
 ## Kiểm thử từ trình soạn thảo
 
 Không ai viết bài kiểm thử cho luồng đang chạy tốt. Họ viết vào ngày nó ngừng chạy, tức là muộn một ngày. Vì vậy trình soạn thảo tạo một bài từ những gì luồng vừa làm, chỉ với hai cú nhấp.
 
-Mỗi thông điệp trong thanh bên gỡ lỗi đều có nút **Test**. Nhấp vào và trình soạn thảo soạn một bài kiểm thử từ chính thông điệp đó: những gì đã vào qua nguồn mà nó đã vào, đưa vào lại ở đó, và những gì nút Debug này đã hiển thị, đặt làm kỳ vọng ở đây. Sửa tùy ý, vì một số đọc có dấu thời gian nên được kiểm tra bằng `assert` thay vì ghim chặt đến từng mili giây. Nhấp **Add to tests** và nó nằm trong bộ kiểm thử cạnh tệp luồng, ở cuối, còn mọi thứ đã viết sẵn ở đó giữ nguyên, kể cả chú thích. Tên mà bộ kiểm thử đã có sẽ được thêm số ở cuối thay vì thay thế bất cứ thứ gì.
+Mỗi thông điệp trong thanh bên debug có một nút **Test**. Bấm vào đó và trình soạn thảo soạn một bài kiểm thử từ chính thông điệp ấy. Nó đưa vào lại những gì đã vào ở nguồn, và kỳ vọng những gì nút Debug này đã hiển thị. Hãy đổi bất cứ gì bạn muốn. Một số đọc có dấu thời gian nên được kiểm tra bằng `assert` thì tốt hơn là ghim đến từng mili giây. Bấm **Add to tests** và nó nằm vào bộ kiểm thử cạnh tệp luồng, ở cuối. Những gì đã viết sẵn ở đó giữ nguyên như cũ, kể cả chú thích. Tên mà bộ kiểm thử đã có sẽ được thêm một số ở cuối thay vì thay thế thứ gì.
 
-Cách trình soạn thảo biết những gì đã vào: môi trường chạy giữ 64 thông điệp cuối cùng đã vào luồng tại một nguồn và 64 thông điệp cuối cùng đã tới một nút Debug, theo id mà thông điệp mang từ nút này sang nút khác. Đó là một vòng đệm có giới hạn kích thước, và thông điệp trên 64 KB hoàn toàn không được giữ, nên nó không bao giờ có thể là thứ làm một pod phình ra. Thông điệp đã bị đẩy ra, hoặc bị một nút thay bằng thông điệp mới trên đường đi, không thể soạn thành bài kiểm thử, và trình soạn thảo nói rõ như vậy thay vì đoán cái gì đã vào.
+Trình soạn thảo biết điều gì đã vào vì runtime giữ 64 thông điệp cuối cùng đi vào luồng ở một nguồn và 64 thông điệp cuối cùng tới một nút Debug. Nó lưu chúng theo id mà thông điệp mang từ nút này sang nút khác. Đó là một vòng có giới hạn kích thước, và thông điệp trên 64 KB không được giữ, nên nó không bao giờ làm một pod phình ra. Thông điệp đã bị đẩy ra, hoặc bị một nút thay bằng cái mới giữa đường, không thể soạn thành bài kiểm thử. Trình soạn thảo nói rõ điều đó thay vì đoán xem điều gì đã vào.
 
-Bảng **Tests** chạy bộ kiểm thử trên bản làm việc, đã triển khai hay chưa, và đó chính là điểm mấu chốt: bạn biết trước khi triển khai. Mỗi nút mà một bài đạt đã đi qua nhận một dấu tích, mỗi nút mà một thất bại nói đến nhận một dấu chéo kèm lý do khi di chuột, và nhấp vào một thất bại sẽ đưa bạn đến nút của nó. Sửa bất cứ thứ gì thì các dấu biến mất, vì chúng mô tả một luồng không còn tồn tại. **Edit** mở toàn bộ bộ kiểm thử dưới dạng YAML. Một lần triển khai mà [cổng chặn](#cổng-chặn-triển-khai) từ chối sẽ hiện trong cùng bảng, với các thất bại trên các nút.
+Bảng **Tests** chạy bộ kiểm thử trên bản làm việc, đã triển khai hay chưa, nên bạn biết trước khi triển khai. Mỗi nút mà một bài kiểm thử đạt đi qua được đánh dấu tích. Mỗi nút mà một lỗi nói tới được đánh dấu chéo, kèm lý do khi rê chuột, và bấm vào một lỗi sẽ đưa bạn tới nút của nó. Sửa bất cứ gì thì các dấu biến mất, vì chúng mô tả một luồng không còn tồn tại. **Edit** mở toàn bộ bộ kiểm thử dưới dạng YAML. Một lần triển khai mà [cổng](#cổng-chặn-triển-khai) từ chối sẽ hiện trong cùng bảng đó, với các lỗi nằm trên các nút.
 
 Tất cả chạy trong trình duyệt thật với tệp nhị phân thật ở mỗi pull request.
 
 ## Cổng chặn triển khai
 
-Kiểm thử trên laptop của ai đó chứng minh luồng họ có trên laptop. Cổng chặn chứng minh luồng đang được triển khai. Giữ bộ kiểm thử trên phiên bản, cạnh tệp luồng mà nó kiểm tra (`data/flows.test.yaml` cạnh `data/flows.json`, qua `PUT /tests` hoặc trình soạn thảo), bật `tests.gate`, và mỗi lần triển khai chạy nó với các luồng sắp được đưa vào. Lần nào không đạt sẽ bị từ chối, với mã 422 và toàn bộ báo cáo:
+Kiểm thử trên laptop của ai đó chứng minh luồng họ có trên laptop. Cổng chứng minh luồng đang được triển khai. Hãy giữ bộ kiểm thử trên phiên bản, cạnh tệp luồng mà nó kiểm thử. Nghĩa là `data/flows.test.yaml` cạnh `data/flows.json`, qua `PUT /tests` hoặc trình soạn thảo. Bật `tests.gate`, và mỗi lần triển khai chạy bộ kiểm thử với các luồng sắp được đặt vào. Lần nào không đạt bị từ chối, bằng mã 422 kèm toàn bộ báo cáo:
 
 ```
 $ hotloop-flow deploy -file flows.json -note "raise the alarm at 95"
@@ -124,15 +124,15 @@ hotloop-flow: the deploy was refused: 1 of 2 flow tests didn't pass, and the flo
 FAIL	flows.test.yaml	1 passed, 1 failed, 0 errors (0.00s)
 ```
 
-Đó là một lần chạy thật: tệp nhị phân với cổng chặn bật, bộ kiểm thử ở đầu mục này đặt cạnh tệp luồng của nó, và một token triển khai.
+Đó là một lần chạy thật, với tệp nhị phân, cổng bật, bộ kiểm thử ở đầu phần này được giữ cạnh tệp luồng của nó, và một token triển khai.
 
-**Các luồng đang chạy không hề hay biết.** Cổng chặn chạy trước khi một byte nào được ghi: không có tệp luồng, không có thông tin xác thực, không có bản ghi triển khai, không khởi động lại. Việc từ chối đi vào nhật ký kiểm toán dưới dạng `deploy.refused` cho biết các bài kiểm thử đã thất bại. Và các bài kiểm thử hoàn toàn không chạy trong tiến trình máy chủ. Chúng chạy trong một tiến trình con, chính tệp nhị phân này dưới dạng `hotloop-flow test -stdin`, được đưa các luồng ứng viên và bộ kiểm thử qua stdin, vì một bài kiểm thử khởi động mọi nút trong luồng và một số đăng ký ở nơi cả tiến trình dùng chung: Link In theo id của nó, một tuyến HTTP theo đường dẫn của nó. Chạy ngay trong đó, Link In của ứng viên sẽ trả lời thay cho Link In của luồng đang chạy ngay khi nó khởi động. Trong tiến trình con, nó không thể chạm vào bất cứ thứ gì dây chuyền đang dùng, một nút bị panic trong goroutine riêng chỉ làm sập bài kiểm thử chứ không phải nhà máy, và bộ nhớ được trả lại khi nó thoát. Bài kiểm thử chứng minh điều đó theo cách khó: ứng viên bị từ chối có cùng Link In, và sau khi bị từ chối, một thông điệp đi qua liên kết của luồng đang chạy vẫn tới nơi.
+**Các luồng đang chạy không hề hay biết.** Cổng chạy trước khi một byte nào được ghi, nên không có thay đổi tệp luồng, không thay đổi thông tin xác thực, không có bản ghi triển khai và không khởi động lại. Lời từ chối đi vào nhật ký kiểm toán như một `deploy.refused` cho biết các bài kiểm thử đã thất bại. Và các bài kiểm thử hoàn toàn không chạy trong tiến trình máy chủ. Chúng chạy trong một tiến trình con, chính tệp nhị phân này dưới dạng `hotloop-flow test -stdin`, được giao các luồng ứng viên và bộ kiểm thử qua stdin. Bài kiểm thử khởi động mọi nút trong luồng, và một số nút đăng ký ở nơi cả tiến trình dùng chung, như một Link In theo id hay một tuyến HTTP theo đường dẫn. Chạy ngay trong này, Link In của ứng viên sẽ trả lời thay cho Link In đang chạy ngay khi nó khởi động. Trong tiến trình con, bài kiểm thử không bao giờ chạm vào thứ gì mà dây chuyền đang dùng. Một nút hoảng loạn trên goroutine riêng chỉ làm sập bài kiểm thử chứ không làm sập nhà máy, và bộ nhớ được trả lại khi tiến trình con thoát. Bài kiểm thử chứng minh điều đó theo cách khó. Ứng viên bị từ chối có cùng Link In, và sau khi bị từ chối, một thông điệp qua liên kết của luồng đang chạy vẫn đến nơi.
 
-Ba quyết định đáng biết. **Nó được bật theo mặc định.** Nếu không có bộ kiểm thử nào cạnh tệp luồng thì không có gì để thất bại, và lần triển khai đi qua, nói rằng nó chưa được kiểm tra; ngày ai đó viết một bộ kiểm thử, mọi lần triển khai đều chạy nó. Đặt `tests.gate: false` để triển khai mà không kiểm tra. **Kiểm thử không chạy được thì không đạt**: một tiến trình con không khởi động hoặc một lần chạy dài hơn `tests.timeout` sẽ từ chối triển khai và nói rõ cái nào. Và **việc quay lui không bị chặn.** Quay lui là cách thoát khỏi trạng thái xấu về một trạng thái đã từng chạy, và giữ nó lại vì các kiểm thử hôm nay là cách làm sự cố kéo dài hơn. Khi cổng bật mà không có bộ kiểm thử thì không có gì để thất bại, nên lần triển khai đi tiếp và nhật ký nói vì sao nó không được kiểm tra.
+Ba quyết định đáng biết. **Mặc định là bật.** Không có bộ kiểm thử cạnh tệp luồng thì chẳng có gì để thất bại, nên lần triển khai đi qua và nói rằng nó chưa được kiểm tra. Ngày nào ai đó viết một bộ kiểm thử, mỗi lần triển khai đều chạy nó, và `tests.gate: false` triển khai mà không kiểm tra. **Bài kiểm thử không chạy được thì không đạt.** Tiến trình con không khởi động, hoặc một lần chạy lâu hơn `tests.timeout`, sẽ từ chối việc triển khai và nói rõ là trường hợp nào. **Khôi phục bỏ qua cổng.** Khôi phục là cách người ta thoát khỏi trạng thái xấu, quay về trạng thái đã từng chạy, và giữ nó lại bằng các bài kiểm thử hôm nay sẽ kéo dài một sự cố. Khi cổng bật mà không có bộ kiểm thử thì chẳng có gì để thất bại. Lần triển khai đi qua, và nhật ký nói vì sao nó không được kiểm tra.
 
 ## Ngữ cảnh và thông tin xác thực
 
-Mỗi bài kiểm thử bắt đầu với ngữ cảnh trống, bất kể bài trước để lại gì. Bộ đếm mà một bài đã đẩy lên 42 không phải điểm xuất phát của bài kế tiếp, vì bộ kiểm thử mà bài thứ hai chỉ đạt khi bài thứ nhất đã chạy trước là bộ kiểm thử nói dối vào ngày ai đó chạy riêng một bài. Vậy nên bài cần bộ đếm ở 41 sẽ nói rõ điều đó, và nói ngữ cảnh phải chứa gì khi xong:
+Mỗi bài kiểm thử bắt đầu với ngữ cảnh trống, bất kể bài trước để lại gì. Bộ đếm mà một bài đã đẩy lên 42 không phải là điểm bắt đầu của bài kế tiếp. Một bộ kiểm thử mà bài thứ hai chỉ đạt khi bài thứ nhất chạy trước sẽ gây hiểu nhầm vào ngày ai đó chạy riêng một bài. Vì vậy, bài kiểm thử cần một bộ đếm ở 41 sẽ nói rõ điều đó, và nói ngữ cảnh phải chứa gì khi nó xong:
 
 ```yaml
   - name: picks up where the line left off
@@ -151,17 +151,17 @@ Mỗi bài kiểm thử bắt đầu với ngữ cảnh trống, bất kể bài
           node: {count: {last: 95}} # node context, by node name or id
 ```
 
-`context` trong một kỳ vọng được so khớp như `msg`, và `null` nghĩa là khóa không được đặt. Một thất bại cho biết phạm vi thực sự chứa gì, vì câu trả lời thường gặp là lỗi gõ: `flow context of "Line 3" (t1): cuont: not set; it holds count`.
+`context` trong một kỳ vọng được so khớp như `msg`, và `null` nghĩa là khóa không được đặt. Một lỗi cho biết phạm vi thực sự đang chứa gì, vì nguyên nhân thường gặp là lỗi gõ: `flow context of "Line 3" (t1): cuont: not set; it holds count`.
 
-Bài kiểm thử không bao giờ thấy thông tin xác thực thật. Nó chạy với những gì nó nêu tên, và chính điều đó làm cho việc commit nó an toàn, và chúng đến nút đúng như cách thông tin thật sẽ đến: mật khẩu của một yêu cầu HTTP xuất hiện trong tiêu đề `Authorization` mà nó sẽ gửi, và cấu hình InfluxDB không khởi động được nếu thiếu token sẽ khởi động với token của bài kiểm thử. Nút đọc mật khẩu từ tệp được gắn qua `ew_credentialFiles` nhận thông tin xác thực của bài kiểm thử cho trường đó, vì bài kiểm thử không đọc gì từ đĩa, và một giá trị trống khi bài kiểm thử không nêu giá trị nào.
+Bài kiểm thử không bao giờ thấy thông tin xác thực thật. Nó chạy với những gì nó nêu tên, và đó là điều làm cho một bài kiểm thử an toàn để commit. Chúng đến nút đúng như thông tin thật sẽ đến. Mật khẩu của một yêu cầu HTTP xuất hiện trong tiêu đề `Authorization` mà nó sẽ gửi, và cấu hình InfluxDB không khởi động được nếu thiếu token sẽ khởi động với token của bài kiểm thử. Nút đọc mật khẩu từ một tệp được gắn qua `ew_credentialFiles` thay vào đó nhận thông tin xác thực của bài kiểm thử cho trường ấy, vì bài kiểm thử không đọc gì từ đĩa. Nó nhận một giá trị trống khi bài kiểm thử không nêu tên nào.
 
-Ngữ cảnh sống trong bộ nhớ trong suốt bài kiểm thử, không bao giờ ở cơ sở dữ liệu trạng thái, nên bài kiểm thử không thể đọc những gì các luồng đang chạy để lại, cũng không để lại gì cho chúng. Fixture là YAML trong bài kiểm thử, không phải một tệp giả làm cơ sở dữ liệu.
+Ngữ cảnh nằm trong bộ nhớ đối với một bài kiểm thử, không bao giờ nằm trong cơ sở dữ liệu trạng thái. Vì vậy bài kiểm thử không đọc gì mà các luồng đang chạy để lại và không để lại gì cho chúng. Fixture là YAML trong bài kiểm thử, không phải một tệp giả làm cơ sở dữ liệu.
 
 ## Không gì thoát ra khỏi bài kiểm thử
 
-Bài kiểm thử mà chạy MQTT Out thật sẽ phát hành lên broker của nhà máy, và khi đó nó không còn là kiểm thử mà là triển khai. Vì vậy trong kiểm thử, mọi nút giao tiếp với thế giới bên ngoài tiến trình đều được thay bằng một bản giả: MQTT vào và ra, HTTP in, response và request, PostgreSQL, InfluxDB, TCP và UDP vào, ra và request, WebSocket vào và ra cùng bộ lắng nghe và máy khách phía sau, các nút tệp, `exec`, `scan` và `netinfo`.
+Một bài kiểm thử chạy thật nút MQTT Out của bạn sẽ xuất bản lên broker của nhà máy, và khi đó nó là một lần triển khai chứ không phải kiểm thử. Vì vậy, trong bài kiểm thử, mọi nút giao tiếp với thế giới bên ngoài tiến trình đều có một bản thay thế. Điều đó bao gồm MQTT vào và ra, HTTP vào, phản hồi và yêu cầu, PostgreSQL, InfluxDB, TCP và UDP vào, ra và yêu cầu, WebSocket vào và ra cùng listener và client phía sau, các nút tệp, `exec`, `scan` và `netinfo`.
 
-Nút vẫn làm trọn công việc của mình cho đến sát đường dây. MQTT Out vẫn tính topic, QoS và các byte; HTTP Request vẫn dựng URL, tạo phần thân và theo các chuyển hướng; nút PostgreSQL vẫn dựng SQL và các tham số của nó. Sau đó nó giao kết quả cho bản giả, bản giả ghi lại và trả lời bằng những gì bài kiểm thử đã kịch bản hóa. Nếu không có kịch bản, câu trả lời là không có gì và thành công: không có hàng, một 200 trống, một lệnh thoát với 0. Các nguồn (MQTT In, HTTP In, TCP và UDP In, WebSocket In, Watch) không đăng ký, không lắng nghe, không thăm dò, nên cái đến là cái bài kiểm thử chèn vào.
+Nút vẫn làm toàn bộ công việc của nó cho đến sát dây. MQTT Out vẫn tính topic, QoS và các byte. HTTP Request vẫn dựng URL, xây dựng phần thân và theo các chuyển hướng, còn nút PostgreSQL vẫn dựng SQL và các tham số của nó. Rồi nó trao việc đó cho bản thay thế, bản này ghi lại và trả lời bằng bất cứ gì bài kiểm thử đã kịch bản hóa. Nếu không có kịch bản, câu trả lời là không có gì và thành công: không có dòng nào, một 200 rỗng, một lệnh đã thoát với 0. Các nguồn (MQTT In, HTTP In, TCP và UDP In, WebSocket In, Watch) không đăng ký, không lắng nghe và không thăm dò, nên cái đến là cái bài kiểm thử đưa vào.
 
 ```yaml
   - name: the limit comes from the database and the alarm goes to the broker
@@ -184,7 +184,7 @@ Nút vẫn làm trọn công việc của mình cho đến sát đường dây. 
         error: connection refused
 ```
 
-**`sent`** là những gì nút sẽ gửi, được so khớp như `msg`. **`replies`** kịch bản hóa những gì quay về: phản hồi đầu tiên liệt kê cho một nút trả lời cuộc gọi đầu tiên của nó, phản hồi kế tiếp trả lời cuộc gọi thứ hai, và phản hồi cuối cùng tiếp tục trả lời, nên "nó trả lời rồi ngừng" là hai dòng. **`error`** làm cuộc gọi thất bại như thật, nên đường đi mà luồng của bạn chọn khi hệ thống lưu trữ lịch sử ngừng hoạt động được kiểm thử trước khi nó ngừng.
+**`sent`** là những gì nút sẽ gửi, được so khớp như `msg`. **`replies`** kịch bản hóa những gì trả về. Câu trả lời đầu tiên được liệt kê cho một nút trả lời lần gọi đầu, câu kế tiếp trả lời lần gọi thứ hai, còn câu cuối cùng tiếp tục trả lời, nên "nó đã trả lời, rồi nó dừng" là hai dòng. **`error`** làm lần gọi thất bại đúng như bản thật, nên con đường luồng của bạn đi khi historian ngừng hoạt động được kiểm thử trước khi historian từng ngừng.
 
 | Nút | `sent` | `reply` |
 |---|---|---|
@@ -202,6 +202,6 @@ Nút vẫn làm trọn công việc của mình cho đến sát đường dây. 
 | scan | `range`, `ports` | `devices` |
 | netinfo | | `interfaces` |
 
-Có vài thứ bài kiểm thử không kiểm tra, vì chúng thuộc về thiết bị chứ không phải luồng: danh sách cho phép của `exec`, các phạm vi đường dẫn và khám phá, và chứng chỉ trong `tls-config`. Trong kiểm thử không có gì được chạy, mở, thăm dò hay quay số, nên không có gì để rào lại hay mã hóa, và việc triển khai vẫn chịu trách nhiệm về tất cả chúng trên thiết bị mà nó đến.
+Một số thứ thuộc về hộp chứ không thuộc về luồng, nên bài kiểm thử để chúng cho lần triển khai. Đó là danh sách cho phép của `exec`, các phạm vi đường dẫn và khám phá, và các chứng chỉ trong một `tls-config`. Không có gì chạy, mở, thăm dò hay gọi dưới một bài kiểm thử, nên không có gì để chúng rào lại hay mã hóa. Lần triển khai vẫn chịu trách nhiệm về tất cả những điều đó trên chiếc hộp mà nó đáp xuống.
 
-Bằng chứng là một bài kiểm thử trỏ từng nút trong số đó tới một cổng TCP, một cổng UDP và một thư mục mà bài kiểm thử nắm giữ, cho một số đọc đi qua tất cả, kiểm tra từng byte xem mỗi nút sẽ gửi gì, rồi đếm: không kết nối, không datagram, không tệp nào được ghi, không gì được thực thi. Nút vươn ra ngoài mà không có bản giả sẽ bị từ chối theo tên trước khi có gì chạy, và bài kiểm thử bảng nút thất bại nếu ai đó thêm một nút như vậy.
+Bằng chứng là một bài kiểm thử trỏ từng nút trong số đó vào một cổng TCP, một cổng UDP và một thư mục mà bài kiểm thử nắm giữ. Nó cho một số đọc đi qua tất cả và kiểm tra từng nút sẽ gửi gì, từng byte một. Rồi nó đếm: không kết nối, không datagram, không tệp nào được ghi, không gì được thực thi. Nút vươn ra ngoài mà không có bản thay thế bị từ chối theo tên trước khi bất cứ gì chạy. Bài kiểm thử bảng màu nút thất bại nếu ai đó thêm một nút.

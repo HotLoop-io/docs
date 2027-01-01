@@ -11,14 +11,14 @@ Chúng được phát hành trên năm dòng phiên bản. **HotLoop core** gồ
 
 | Sản phẩm | Dòng phát hành | Tài liệu | Cài đặt | Ghi chú phát hành | Lộ trình |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Tài liệu</a> | <a href="/iot/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Tài liệu</a> | <a href="/edge/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Tài liệu</a> | <a href="/gateway/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
-| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Tài liệu</a> | <a href="/relay/install/">Cài đặt</a> | <a href="/releases/#hotloop-core">Ghi chú</a> | <a href="/roadmap/">Lộ trình</a> |
-| **HotLoop Flow** | Flow | <a href="/flow/overview/">Tài liệu</a> | <a href="/flow/install/">Cài đặt</a> | <a href="/releases/#hotloop-flow">Ghi chú</a> | <a href="/flow/roadmap/">Lộ trình</a> |
-| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Tài liệu</a> | <a href="/cascade/running/">Cài đặt</a> | <a href="/releases/#hotloop-cascade">Ghi chú</a> | <a href="/cascade/roadmap/">Lộ trình</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Tài liệu</a> | <a href="/codesys/install/">Cài đặt</a> | <a href="/releases/codesys-0-3-15/">Ghi chú</a> | <a href="/codesys/roadmap/">Lộ trình</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Tài liệu</a> | <a href="/transmitter/install/">Cài đặt</a> | <a href="/releases/transmitter-1-4-0/">Ghi chú</a> | <a href="/transmitter/roadmap/">Lộ trình</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/vi/iot/overview/">Tài liệu</a> | <a href="/vi/iot/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-core">Ghi chú</a> | <a href="/vi/roadmap/">Lộ trình</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/vi/edge/overview/">Tài liệu</a> | <a href="/vi/edge/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-core">Ghi chú</a> | <a href="/vi/roadmap/">Lộ trình</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/vi/gateway/overview/">Tài liệu</a> | <a href="/vi/gateway/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-core">Ghi chú</a> | <a href="/vi/roadmap/">Lộ trình</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/vi/relay/overview/">Tài liệu</a> | <a href="/vi/relay/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-core">Ghi chú</a> | <a href="/vi/roadmap/">Lộ trình</a> |
+| **HotLoop Flow** | Flow | <a href="/vi/flow/overview/">Tài liệu</a> | <a href="/vi/flow/install/">Cài đặt</a> | <a href="/vi/releases/#hotloop-flow">Ghi chú</a> | <a href="/vi/flow/roadmap/">Lộ trình</a> |
+| **HotLoop Cascade** | Cascade | <a href="/vi/cascade/overview/">Tài liệu</a> | <a href="/vi/cascade/running/">Cài đặt</a> | <a href="/vi/releases/#hotloop-cascade">Ghi chú</a> | <a href="/vi/cascade/roadmap/">Lộ trình</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/vi/codesys/overview/">Tài liệu</a> | <a href="/vi/codesys/install/">Cài đặt</a> | <a href="/vi/releases/codesys-0-3-15/">Ghi chú</a> | <a href="/vi/codesys/roadmap/">Lộ trình</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/vi/transmitter/overview/">Tài liệu</a> | <a href="/vi/transmitter/install/">Cài đặt</a> | <a href="/vi/releases/transmitter-1-4-0/">Ghi chú</a> | <a href="/vi/transmitter/roadmap/">Lộ trình</a> |
 
 Bảng sau so sánh bốn sản phẩm của core.
 

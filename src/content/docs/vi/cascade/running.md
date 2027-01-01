@@ -8,7 +8,7 @@ Chọn cách cài đặt phù hợp với nhà máy của bạn: Podman Quadlet 
 Để tải một phiên bản bằng tay:
 
 ```sh
-podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
+podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.7
 ```
 
 Các unit theo `:stable` và bộ hẹn giờ tự động cập nhật của Podman sẽ cập nhật chúng.
@@ -16,7 +16,7 @@ Các unit theo `:stable` và bộ hẹn giờ tự động cập nhật của Po
 Trên k3s, `charts/hotloop-cascade` là Helm chart:
 
 ```sh
-helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
+helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.7
 ```
 
 Chart gắn các nhãn mà bảng điều khiển EmberNET đọc lên Service và các pod của trình chỉnh sửa. Vì vậy Cascade triển khai từ store hiện trong Running Apps với nút LAUNCH. Đặt `gui.appName`, `gui.port` và `gui.displayName` để đổi những gì nó hiển thị.

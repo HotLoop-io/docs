@@ -5,57 +5,32 @@ description: "The editor is in the Cascade binary. It has folders, a canvas with
 editUrl: false
 ---
 
-The editor is baked into the binary, so there is nothing else to run and nothing it
-fetches from anywhere: open the address the server listens on and sign in. It is an
-Astro app with Svelte islands, built to static files at image build time, in the
-same colors and type as every other HotLoop screen, light or dark following your
-system until you pick.
+The editor is baked into the binary, so there is nothing else to run and nothing it fetches from anywhere. Open the address the server listens on and sign in. It is an Astro app with Svelte islands, built to static files at image build time. It uses the same colors and type as every other HotLoop screen, and it follows your system, light or dark, until you pick.
 
 ![Workflows, in folders](/synced/cascade/docs/screenshots/workflows.png)
 
-Workflows live in projects, and a project's workflows live in folders that nest as
-deep as your plant does: area, line, cell. A workflow moves between folders from
+Workflows live in projects. A project's workflows live in folders that nest as deep as your plant does, from area to line to cell. A workflow moves between folders from
 its own row.
 
 ![The canvas, a step selected and its settings beside it](/synced/cascade/docs/screenshots/editor.png)
 ![The same, in dark](/synced/cascade/docs/screenshots/editor-dark.png)
 
-The canvas is where it has always been: drag from an output to an input, move a
-step, `Ctrl+S` to save, `Delete` to take a step out. Run to here runs what is on
-screen, unsaved, up to the step you picked and shows what it put out as a table,
-its fields or JSON, and you can pin that output so the step stops running while you
-build the ones after it. Every field takes an expression and shows what it comes
+The canvas is where it has always been. Drag from an output to an input, move a step, press `Ctrl+S` to save, and press `Delete` to take a step out. Run to here runs what is on screen, unsaved, up to the step you picked. It shows what the step put out as a table, its fields or JSON. You can pin that output so the step stops running while you build the ones after it. Every field takes an expression and shows what it comes
 to against the last test run. A save over someone else's is told, not obeyed.
 
 ![A failed run, drawn as it ran](/synced/cascade/docs/screenshots/run.png)
 
-A run is drawn with how every step did. Retry it from the step that failed, from
-any step, or debug it in the editor against changes: the steps before the one you
-rerun keep what they did, so a write that already happened doesn't happen twice. A
-person can leave a thumbs up or down, a note and tags on a run after the fact, and
-the executions list finds runs by them.
+A run is drawn with how every step did. Retry it from the step that failed, from any step, or debug it in the editor against changes. The steps before the one you rerun keep what they did, so a write that already happened doesn't happen twice. A person can leave a thumbs up or down, a note and tags on a run after the fact. The executions list finds runs by them.
 
 ![Executions, with what people said about them](/synced/cascade/docs/screenshots/executions.png)
 ![Insights over the last seven days](/synced/cascade/docs/screenshots/insights.png)
 ![Roles](/synced/cascade/docs/screenshots/roles.png)
 ![Redaction policies](/synced/cascade/docs/screenshots/redaction.png)
 
-The rest of the governance work is under Settings: roles and who holds them,
-redaction policies (a workflow picks one in its settings, from the editor),
-external secret providers, log streaming, and sign-in and SCIM. An owner or admin
-changes those; everyone else reads what they're allowed to, is never offered a
-button the server will refuse, and the server still refuses it.
+The rest of the governance work is under Settings. That covers roles and who holds them, redaction policies (a workflow picks one in its settings, from the editor), external secret providers, log streaming, and sign-in and SCIM. An owner or admin changes those. Everyone else reads what they're allowed to and is never offered a button the server will refuse, and the server still refuses it.
 
-Four screens sit beside the workflows. Credentials are made, opened, changed, shared
-with other projects and deleted in their own project; a secret field goes in once
-and the screen only ever says it is set. Projects holds who is in each and as what,
-and the service account keys a standing integration signs in with. Your account
-(the address in the top bar) makes and revokes your API keys, which are what the REST
-API and the MCP server sign in with, and changes your password. For owners and
-admins, Settings has the general settings (second factor, the error workflow),
-Users makes people, turns them off, and lets an owner delete one (their sign-ins and
-keys go, their workflows stay), and the audit log is read, filtered and
-checked for tampering there. Sign-in is the same editor, at `/login`, and keeps
+Four screens sit beside the workflows. Credentials are made, opened, changed, shared with other projects and deleted in their own project. A secret field goes in once, and the screen only ever says it is set. Projects holds who is in each and as what,
+and the service account keys a standing integration signs in with. Your account (the address in the top bar) makes and revokes your API keys, which the REST API and the MCP server sign in with. It also changes your password. For owners and admins, Settings has the general settings (second factor, the error workflow). Users makes people, turns them off, and lets an owner delete one, whose sign-ins and keys go while their workflows stay. The audit log is read, filtered and checked for tampering there. Sign-in is the same editor, at `/login`, and keeps
 single sign-on, directory sign-in, passkeys and recovery codes.
 
 ![Credentials, with the secret never shown](/synced/cascade/docs/screenshots/credentials.png)
@@ -63,23 +38,11 @@ single sign-on, directory sign-in, passkeys and recovery codes.
 ![The audit log, and the check that it is intact](/synced/cascade/docs/screenshots/audit.png)
 ![Your account and its API keys](/synced/cascade/docs/screenshots/account.png)
 
-So what it means for you: everything Cascade can do is something you can do from
-this screen, on a plant box with no internet, without a line of curl.
+What that means for you is that everything Cascade can do is something you can do from this screen, on a plant box with no internet, without a line of curl.
 
-The editor speaks the language of whoever is standing at it. The picker in the
-top bar (and on the sign-in page) lists each language by its own name, remembers
-the pick in that browser, and starts in your browser's language the first time.
-Step titles and their help, credential types, the buttons, the refusals the
-server sends, dates, numbers and durations all come through in the language you
-picked, and Arabic runs right to left, with the workflow canvas still drawn left
-to right like it is for everyone. A language is only offered when every word of
-it is there: `web/src/i18n/check.mjs` fails the build when one is missing a
-line, a placeholder or a plural form, and `web/scripts/i18n-scan.mjs` fails it
-on text typed straight into a screen. The words live in
-`web/src/i18n/locales/<language>/`, and a step type or refusal the server gains
-is checked against them by a Go test.
+The editor speaks the language of whoever is standing at it. The picker in the top bar (and on the sign-in page) lists each language by its own name. It remembers the pick in that browser and starts in your browser's language the first time.
+Step titles and their help, credential types, the buttons, the refusals the server sends, dates, numbers and durations all come through in the language you picked. Arabic runs right to left, with the workflow canvas still drawn left to right like it is for everyone. A language is offered only when every word of it is there. `web/src/i18n/check.mjs` fails the build when one is missing a line, a placeholder or a plural form, and `web/scripts/i18n-scan.mjs` fails it on text typed straight into a screen. The words live in `web/src/i18n/locales/<language>/`. A Go test checks every step type or refusal the server gains against them.
 A run's own output, and anything a program a step called said, is shown as it
 was recorded.
 
-So what it means for you: your operators read the screen in their own language,
-and a new screen can't ship with a line of English nobody translated.
+What that means for you is that your operators read the screen in their own language, and a new screen can't ship with a line of English nobody translated.

@@ -8,7 +8,7 @@ Velg installasjonen som passer anlegget ditt: Podman Quadlet på én maskin, ell
 Slik henter du en versjon for hånd:
 
 ```sh
-podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
+podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.7
 ```
 
 Enhetene følger `:stable`, og Podmans timer for automatisk oppdatering flytter dem.
@@ -16,7 +16,7 @@ Enhetene følger `:stable`, og Podmans timer for automatisk oppdatering flytter 
 På k3s er `charts/hotloop-cascade` Helm-charten:
 
 ```sh
-helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
+helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.7
 ```
 
 Charten legger etikettene som EmberNET-dashbordet leser, på Service og på editor-podene. En Cascade installert fra butikken vises derfor under Running Apps med en LAUNCH-knapp. Sett `gui.appName`, `gui.port` og `gui.displayName` for å endre det den viser.

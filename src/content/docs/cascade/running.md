@@ -15,7 +15,7 @@ walks through it.
 To pull a version by hand:
 
 ```sh
-podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
+podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.7
 ```
 
 The units follow `:stable` and Podman's auto-update timer moves them.
@@ -23,7 +23,7 @@ The units follow `:stable` and Podman's auto-update timer moves them.
 On k3s, `charts/hotloop-cascade` is the Helm chart:
 
 ```sh
-helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
+helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.7
 ```
 
 The chart puts the labels the EmberNET dashboard reads on the Service and the

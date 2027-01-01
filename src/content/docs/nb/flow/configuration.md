@@ -3,7 +3,7 @@ title: "Konfigurasjon"
 description: "Hver innstilling Flow leser, standardverdien, miljøvariabelen som overstyrer den, og hva en ugyldig verdi gjør ved oppstart."
 ---
 
-Deklarativ YAML med overstyring fra miljøvariabler. Du kan validere den, sammenligne den, generere den fra en ConfigMap og resonnere om den uten å kjøre den, og det er alt en konfigurasjonsfil skal la deg gjøre, og ikke mer. Alle feltene nedenfor er valgfrie og vist med standardverdien.
+Deklarativ YAML med overstyring fra miljøvariabler. Du kan validere det, sammenligne det, lage det fra en ConfigMap og tenke deg fram til hva det gjør uten å kjøre det. Det er alt en konfigurasjonsfil bør la deg gjøre. Hvert felt nedenfor er valgfritt og vist med standardverdien.
 
 ```yaml
 server:
@@ -119,11 +119,11 @@ trace:                      # where every message went, kept in memory, bounded
     interval: 2s            # the longest a finished hop waits to be sent
 ```
 
-En skrivefeil i filen gir en oppstartsfeil, ikke en innstilling som stille ikke gjør noe, fordi ukjente felt avvises. En operatør som staver `credentialSecret` feil, skal oppdage det med en gang, ikke seks måneder senere når hun ser at legitimasjonsfilen ligger i klartekst.
+En skrivefeil i den filen stopper oppstarten, fordi ukjente felt avvises og en innstilling aldri stille gjør ingenting. Den som staver `credentialSecret` feil, oppdager det med en gang, og ikke seks måneder senere når det går opp for dem at påloggingsfilen er i klartekst.
 
 ## Overstyring med miljøvariabler
 
-Miljøet går foran filen, som er den eneste fungerende delingen på Kubernetes: et Helm-chart legger de vanlige innstillingene i en ConfigMap og setter inn hemmelighetene fra en Secret.
+Miljøet går foran filen, som er fordelingen som fungerer på Kubernetes. Et Helm-chart legger de vanlige innstillingene i en ConfigMap og henter hemmelighetene inn fra en Secret.
 
 | Variabel | Setter |
 |---|---|
@@ -155,6 +155,6 @@ Miljøet går foran filen, som er den eneste fungerende delingen på Kubernetes:
 | `HOTLOOP_FLOW_INSECURE` | `true` kjører uten autentisering, og ingenting annet gjør det. Bare `1`, `true`, `yes` og `on` gjelder, så `false` eller `0` kan ikke slå den av ved et uhell. For et isolert nettverk du har bestemt deg for å ta ansvar for. Den fritar ikke fra hemmeligheten for legitimasjon. |
 | `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS` | Tillater ukryptert legitimasjon i hvile. |
 
-På/av-variablene godtar bare `1`, `true`, `yes` og `on`, med hvilke som helst store og små bokstaver. Alt annet er av, så `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` betyr nei, ikke «den er satt, altså ja». En sikkerhetsbryter som slår seg på fordi noen skrev `=false`, er akkurat typen ting som havner i en hendelsesrapport.
+På/av-variablene godtar bare `1`, `true`, `yes` og `on`, uansett store og små bokstaver. Alt annet er av, så `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` betyr nei, og ikke «den er satt, altså ja». En sikkerhetsbryter som slår seg på fordi noen skrev `=false` er typisk noe som ender i en hendelsesrapport.
 
-Alt som ikke står i tabellen, gjelder bare i filen, og det er med vilje: sesjons-TTL, antall sikkerhetskopigenerasjoner, grenser for forespørselsstørrelse og servertidsavbrudd er beslutninger noen bør gjennomgå i en ConfigMap, ikke skrive inn i et skall klokka 03 mens en linje står.
+Alt som ikke står i den tabellen, settes bare i filen. Sesjons-TTL, sikkerhetskopigenerasjoner, grenser for forespørselsstørrelse og tidsavbruddene på serveren er beslutninger noen gjennomgår i en ConfigMap, og ikke noe man taster inn i et skall klokka 3 om natten mens en linje står.

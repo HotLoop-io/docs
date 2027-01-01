@@ -5,7 +5,7 @@ description: "Node-RED와 의도적으로 다른 모든 부분을 노드별로 �
 
 <!-- Generated from the node registry. Do not edit by hand, change the `Compatibility` field on the node's descriptor and regenerate: -->
 
-부분적으로만 호환되면서 어떻게 그런지 말하지 않는 노드는 눈에 띄게 없는 노드보다 나쁩니다. 플로는 동작하는 것처럼 보이지만 조용히 엉뚱한 일을 하기 때문입니다. 아래의 모든 항목은 무엇이 빠졌는지 밝혀야 하며, 밝히지 않은 항목이 있으면 테스트가 빌드를 실패시킵니다.
+빠진 것에 대해 침묵하는 부분 호환 노드는 아예 없는 노드보다 나쁩니다. 플로가 동작하는 것처럼 보이지만 조용히 잘못된 일을 합니다. 아래의 모든 항목은 무엇이 빠졌는지 말해야 하며, 말하지 않는 항목이 있으면 테스트가 빌드를 실패시킵니다.
 
 ## 수준의 의미
 
@@ -18,11 +18,11 @@ description: "Node-RED와 의도적으로 다른 모든 부분을 노드별로 �
 
 ## 커뮤니티 노드
 
-**플랜트가 가장 많이 의존하는 노드를 위한 네이티브 노드.** Modbus, 대시보드 노드(HotLoop Glass), PostgreSQL, 이메일은 고유한 타입 이름으로 네이티브 실행됩니다. node-red-types.md를 참고하세요. 네이티브 타입이 없는 노드는 타입 이름과 함께 혼자 실패하고, 플로의 나머지는 시작됩니다.
+**플랜트가 의존하는 노드를 위한 네이티브 노드.** Modbus, 대시보드 노드(HotLoop Glass), PostgreSQL, 이메일은 각자의 타입 이름으로 네이티브 실행됩니다. 전체 목록은 node-red-types.md 파일에 있습니다. 네이티브 타입이 없는 노드는 혼자 실패하며 자신의 타입을 알려 주고, 나머지 플로는 시작됩니다.
 
 ## JSONata
 
-`jsonata` 유형의 모든 속성은 순수 Go로 구현한 JSONata 2.x인 gnata가 평가하며, Node-RED 자체 함수인 `$flowContext`, `$globalContext`, `$env`, `$clone`과 `msg`를 지정하는 레거시 형식이 연결되어 있습니다. 공개된 jsonata-js 2.2.2 테스트 스위트의 1686개 사례 중 1673개를 통과합니다.
+gnata는 순수 Go로 작성된 JSONata 2.x이며 `jsonata` 유형의 모든 속성을 평가합니다. Node-RED 고유의 함수 `$flowContext`, `$globalContext`, `$env`, `$clone`, 그리고 `msg`를 지정하는 레거시 형식이 내장되어 있습니다. 공개된 jsonata-js 2.2.2 테스트 스위트에서 1686개 중 1673개 케이스를 통과합니다.
 
 Node-RED와 다른 점이 세 가지 있습니다. moment.js는 여기서 다시 구현하지 않으므로 `$moment`는 `$fromMillis`와 `$toMillis`를 알려 주는 오류와 함께 거부됩니다. 메시지 객체에는 키 순서가 없으므로 `$keys()`와 객체를 순회하는 모든 것은 정렬된 키를 봅니다. 그리고 10초가 지나도 끝나지 않는 평가는 노드의 큐 전체를 멈추게 하는 대신 D1012로 중단됩니다.
 

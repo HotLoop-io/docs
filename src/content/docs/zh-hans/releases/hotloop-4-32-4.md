@@ -5,4 +5,4 @@ sidebar:
   label: "4.32.4"
 ---
 
-4.32.4 是 4.32.3 的多架构构建：同样的代码，除 amd64 外还为 arm64（Edge、IoT 和 Relay 另有 arm/v7）构建。4.32.3 的全部内容都包含在内。有哪些变化，请阅读 [4.32.3](/releases/hotloop-4-32-3/)。
+4.32.4 是 4.32.3 的多架构构建：同样的代码，除 amd64 外还为 arm64（Edge、IoT 和 Relay 另有 arm/v7）构建。4.32.3 的全部内容都包含在内。有哪些变化，请阅读 [4.32.3](/zh-hans/releases/hotloop-4-32-3/)。

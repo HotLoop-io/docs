@@ -42,15 +42,15 @@ description: "Las llamadas HTTP y websocket que usan el editor y la línea de co
 | `GET /comms` | `status.read` | El websocket de estado y depuración del editor. Envíe el token como el subprotocolo `hotloop-flow.bearer.<token>`, ofrecido junto a `hotloop-flow`. Eso es lo que hace el editor. `?access_token=<token>` en la URL sigue funcionando para los scripts que ya lo usan, y registra una advertencia por cada conexión que lo hace, porque una URL acaba en los registros de proxy y de acceso. |
 | `POST /mcp` (y `GET` y `DELETE`, para las revisiones anteriores del protocolo) | `mcp.call` | El [endpoint MCP](/es/flow/mcp/), donde los flujos se sirven como herramientas. Un token de sesión o de API como cualquier otro. Las herramientas que se ofrecen a quien llama, y que puede invocar, son las que alcanzan sus permisos. 403 con la autenticación desactivada. |
 
-`/metrics` y `/health` sin autenticación es una decisión y no un descuido. Un recolector de Prometheus no lleva token de portador, así que exigir uno significa entregar una credencial a su sistema de monitoreo o quedarse sin monitoreo.
+Que `/metrics` y `/health` no requieran autenticación es una decisión, no un descuido. Un recolector de Prometheus no lleva token bearer. Exigirlo obligaría a entregar una credencial a su pila de monitorización, o a no tener monitorización.
 
 Un usuario con el inicio de sesión en dos pasos activado envía `"code"` junto con el usuario y la contraseña a `POST /auth/token`. Sin él, la respuesta es un 401 con `"mfa": "required"`.
 
 Los permisos son `"*"` para todo, una cadena exacta como `flows.read`, o una concesión por prefijo como `flows.*`. Un agente que llama a flujos como herramientas MCP necesita `mcp.call`. Una cuenta de solo lectura para un panel que solo quiere mostrar el estado del flujo es `["flows.read", "status.read"]` y nada más.
 
-Los despliegues aceptan una cabecera opcional `HotLoop-Flow-Deployment-Rev`. Envíe la revisión que leyó por última vez y un despliegue que compite con otro editor se rechaza con un 409 en lugar de sobrescribir en silencio el trabajo de alguien, que es el fallo del que solo se entera quien perdió su tarde.
+Los despliegues admiten una cabecera opcional `HotLoop-Flow-Deployment-Rev`. Envíe la revisión que leyó por última vez y un despliegue que compita con otro editor se rechaza con un 409. Nadie sobrescribe en silencio el trabajo de nadie, así que nadie pierde una tarde.
 
-Un despliegue reinicia solo lo que usted cambió. Un nodo sigue en marcha cuando no se movió nada de lo que lo sostiene: sus ajustes, su pestaña, su grupo, su entorno, sus credenciales y cada nodo de configuración que nombra. Arrastrarlo por el lienzo o volver a conectarlo no cuenta, porque los cables nuevos se montan sobre el nodo en ejecución. Así, corregir una errata en un nodo de función ya no tira todas las sesiones MQTT de la caja, y un nodo Delay que guarda diez minutos de lecturas sigue guardándolas. Esa es toda la razón de que exista: cuando cada guardado reinicia la planta, los operadores dejan de guardar durante un turno y la corrección espera al sábado.
+Un despliegue reinicia solo lo que usted cambió. Un nodo sigue en marcha cuando nada de lo que usa se movió. Eso cubre sus ajustes, su pestaña, su grupo, su entorno, sus credenciales y cada nodo de configuración que nombra. Arrastrarlo por el lienzo o recablearlo no cuenta, porque los cables nuevos se conectan al nodo en marcha. Así, corregir una errata en un nodo de función mantiene en pie todas las sesiones MQTT de la caja. Un nodo Delay con diez minutos de lecturas sigue reteniéndolas. Para eso existe. Cuando cada guardado reinicia la planta, los operarios dejan de guardar durante un turno, y el arreglo espera al sábado.
 
 Elija cuánto se reinicia con una cabecera `HotLoop-Flow-Deployment-Type`. El `Node-RED-Deployment-Type` de Node-RED también funciona, así que un script de despliegue que ya tiene obtiene el reinicio que pide.
 
@@ -60,4 +60,4 @@ Elija cuánto se reinicia con una cabecera `HotLoop-Flow-Deployment-Type`. El `N
 | `flows` | Cada nodo de cualquier flujo que tenga un cambio. |
 | `full` | Todo. Igual que reiniciar el proceso. |
 
-La respuesta dice lo que hizo: `type`, `started`, `restarted`, `stopped` y `unchanged`. Nada en tránsito se pierde por el camino. El trabajo ya en cola en un nodo que se reemplaza termina en la instancia anterior, lo que llega durante el cambio espera a la nueva, y un mensaje dirigido a un nodo que borró se cuenta y aparece como un descarte en lugar de desvanecerse.
+La respuesta dice lo que hizo: `type`, `started`, `restarted`, `stopped` y `unchanged`. Nada en tránsito se pierde por el camino. El trabajo ya en cola en un nodo que se sustituye termina en la instancia antigua. Lo que llegue durante el cambio espera a la nueva. Un mensaje dirigido a un nodo que borró se cuenta y aparece como descarte.

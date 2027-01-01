@@ -42,15 +42,15 @@ description: "HTTP- og websocket-kallene som editoren og kommandolinjen bruker, 
 | `GET /comms` | `status.read` | Editorens status- og feilsøkings-websocket. Send tokenet som underprotokollen `hotloop-flow.bearer.<token>`, tilbudt ved siden av `hotloop-flow`. Det er det editoren gjør. `?access_token=<token>` i URL-en fungerer fortsatt for skript som allerede bruker det, og logger en advarsel for hver tilkobling som gjør det, fordi en URL havner i proxy- og tilgangslogger. |
 | `POST /mcp` (og `GET` og `DELETE`, for de eldre revisjonene av protokollen) | `mcp.call` | [MCP-endepunktet](/nb/flow/mcp/), der flyter serveres som verktøy. Et sesjons- eller API-token som alle andre. Verktøyene en kaller får tilbud om, og kan kalle, er de tillatelsene hens rekker til. 403 med autentisering slått av. |
 
-At `/metrics` og `/health` er uten autentisering er en beslutning og ikke en forglemmelse. En Prometheus-skraper bærer ikke noe bearer-token, så å kreve ett betyr enten å gi overvåkingsstakken din en legitimasjon eller å ikke ha overvåking.
+At `/metrics` og `/health` er uten autentisering er en beslutning, ikke en forglemmelse. En Prometheus-innsamler har ikke noe bearer-token. Å kreve ett ville bety å gi overvåkingsstakken din en legitimasjon, eller å ikke ha overvåking.
 
 En bruker med tofaktorpålogging på sender `"code"` sammen med brukernavn og passord til `POST /auth/token`. Uten den er svaret en 401 med `"mfa": "required"`.
 
 Tillatelser er `"*"` for alt, en nøyaktig streng som `flows.read`, eller en prefiksgodkjenning som `flows.*`. En agent som kaller flyter som MCP-verktøy trenger `mcp.call`. En skrivebeskyttet konto for et dashbord som bare vil vise flytstatus er `["flows.read", "status.read"]` og ingenting mer.
 
-Utrullinger tar en valgfri `HotLoop-Flow-Deployment-Rev`-header. Send revisjonen du leste sist, så avvises en utrulling som konkurrerer med en annen editor med en 409 i stedet for å stille overskrive noens arbeid, som er feilen du bare hører om fra den som mistet ettermiddagen sin.
+Utrullinger tar en valgfri `HotLoop-Flow-Deployment-Rev`-header. Send revisjonen du sist leste, så avvises en utrulling i kappløp med en annen redaktør med en 409. Ingens arbeid overskrives i stillhet, så ingen mister en ettermiddag.
 
-En utrulling starter bare på nytt det du har endret. En node blir oppe når ingenting den støtter seg på har beveget seg: innstillingene, fanen, gruppen, miljøet, legitimasjonen og hver konfigurasjonsnode den nevner. Å dra den over lerretet eller koble den om teller ikke, fordi nye koblinger settes på den kjørende noden. Så å rette en skrivefeil i én funksjonsnode kaster ikke lenger alle MQTT-sesjoner på boksen, og en Delay-node som sitter på ti minutter med målinger fortsetter å sitte på dem. Det er hele grunnen til at det finnes: når hver lagring får anlegget til å sprette, slutter operatørene å lagre under et skift, og rettelsen venter til lørdag.
+En utrulling starter bare på nytt det du endret. En node blir oppe når ingenting den støtter seg på har flyttet seg. Det gjelder innstillingene, fanen, gruppen, miljøet, legitimasjonen og hver konfigurasjonsnode den nevner. Å dra den over lerretet eller koble den om teller ikke, fordi nye ledninger settes på den kjørende noden. Å rette en skrivefeil i én funksjonsnode holder dermed alle MQTT-sesjoner på boksen oppe. En Delay-node som sitter på ti minutter med målinger fortsetter å sitte på dem. Det er hele grunnen til at den finnes. Når hvert lagring spretter anlegget, slutter operatørene å lagre i løpet av et skift, og rettelsen venter til lørdag.
 
 Velg hvor mye som starter på nytt med en `HotLoop-Flow-Deployment-Type`-header. Node-REDs `Node-RED-Deployment-Type` fungerer også, så et utrullingsskript du allerede har får omstarten det ber om.
 
@@ -60,4 +60,4 @@ Velg hvor mye som starter på nytt med en `HotLoop-Flow-Deployment-Type`-header.
 | `flows` | Hver node i en flyt som har en endring i seg. |
 | `full` | Alt. Det samme som å starte prosessen på nytt. |
 
-Svaret sier hva det gjorde: `type`, `started`, `restarted`, `stopped` og `unchanged`. Ingenting som er underveis går tapt. Arbeid som allerede står i kø på en node som byttes ut, blir ferdig på den gamle instansen, alt som dukker opp under byttet venter på den nye, og en melding på vei til en node du slettet telles og vises som en forkasting i stedet for å forsvinne.
+Svaret sier hva det gjorde: `type`, `started`, `restarted`, `stopped` og `unchanged`. Ingenting underveis går tapt. Arbeid som allerede står i kø ved en node som byttes ut, blir ferdig på den gamle instansen. Alt som dukker opp under byttet venter på den nye. En melding til en node du slettet telles og vises som et tap.

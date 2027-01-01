@@ -26,7 +26,7 @@ You want HotLoop reading your equipment without a long setup, and two real insta
 | [HotLoop Gateway](/gateway/overview/) | 4.33.1 | Yes | Yes | [Install the Gateway](/gateway/install/) |
 | [HotLoop Relay](/relay/overview/) | 4.33.1 | Yes | Yes | [Install the Relay](/relay/install/) |
 | [HotLoop Flow](/flow/overview/) | 2.23.2 | Yes | Yes | [Install Flow](/flow/install/) |
-| [HotLoop Cascade](/cascade/overview/) | 1.9.5 | Yes, no login needed | Yes, no login needed, see [Cascade with Podman Quadlet](/cascade/quadlet/) | [Running Cascade](/cascade/running/) |
+| [HotLoop Cascade](/cascade/overview/) | 1.9.7 | Yes, no login needed | Yes, no login needed, see [Cascade with Podman Quadlet](/cascade/quadlet/) | [Running Cascade](/cascade/running/) |
 | [HotLoop for CODESYS](/codesys/overview/) | 0.3.15 | Yes, or the EmberCORE App Store | No | [Install HotLoop for CODESYS](/codesys/install/) |
 | [HotLoop Transmitter](/transmitter/overview/) | 1.3.0 | No, it is a CODESYS library | No, it is a CODESYS library | [Install Transmitter](/transmitter/install/) |
 

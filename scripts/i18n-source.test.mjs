@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parse, segs, hashes, diff, headingSlugs, normalizeVersions, currentHashes, versionMap, examine, releasePages, bump, view } from './i18n-source.mjs';
+import { parse, segs, hashes, diff, headingSlugs, normalizeVersions, currentHashes, versionMap, examine, releasePages, bump, view, swapCodeVersions } from './i18n-source.mjs';
 
 const page = (body) => `---\ntitle: "T"\ndescription: "D"\n---\n\n${body}\n`;
 
@@ -122,4 +122,16 @@ test('an older release page keeps its own version when a newer release is out, a
   // The real pages on disk are in view too, and they move against these invented versions, so only the fixtures are read.
   const moved = bump({ dry: true, v: view(overlay) }).map((b) => b.id).filter((id) => id === 'flow/bump-fixture' || id === 'releases/flow-9-9-1');
   assert.deepEqual(moved, ['flow/bump-fixture']);
+});
+
+// The Cascade running page kept podman pull ...:1.9.5 in 13 languages after the pin moved to 1.9.7, because a version in a
+// fenced block is in no segment and the bump only swapped segments.
+test('a translated command takes the new version, and a command someone changed is left alone', () => {
+  const en = 'Pull it:\n\n```sh\npodman pull ghcr.io/x/y:1.9.7\n```\n\nThen:\n\n```sh\nhelm install c oci://x --version 1.9.7\n```\n';
+  const es = 'Tire de ella:\n\n```sh\npodman pull ghcr.io/x/y:1.9.5\n```\n\nDespues:\n\n```sh\nhelm install c oci://x --version 1.9.5 --set a=b\n```\n';
+  const r = swapCodeVersions(en, es, ['cascade'], { cascade: '1.9.7' }, { cascade: '1.9.5' });
+  assert.equal(r.touched, 1);
+  assert.match(r.text, /podman pull ghcr\.io\/x\/y:1\.9\.7/);
+  assert.match(r.text, /--version 1\.9\.5 --set a=b/);
+  assert.equal(swapCodeVersions(en, 'no blocks', ['cascade'], { cascade: '1.9.7' }, { cascade: '1.9.5' }).touched, 0);
 });

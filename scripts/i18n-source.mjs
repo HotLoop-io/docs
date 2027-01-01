@@ -415,6 +415,25 @@ export function report(overlay = new Map(), out = console.log) {
 // the retranslation, and a version in a segment where the English names an older release is history and is not touched.
 // A release page is history all the way down: it names the version it was written for, and a line in it that mentions the
 // next release (a follow-up bump, say) must not drag the page's own version forward, so a release page is never bumped.
+// The version a fenced block names (podman pull ...:1.9.7, helm ... --version 1.9.7) sits outside every segment, so the
+// segment swap below never sees it and a translation kept the old number in its commands. A block of the translation that is
+// the English block with the older version in it, and nothing else different, is the same command: it takes the English block.
+export function swapCodeVersions(etext, ttext, moved, now, rv) {
+  const fence = /^(```|~~~)[^\n]*\n[\s\S]*?^\1[ \t]*$/gm;
+  const eb = etext.match(fence) || [];
+  const tb = ttext.match(fence) || [];
+  if (!eb.length || eb.length !== tb.length) return { text: ttext, touched: 0 };
+  let touched = 0;
+  const fixed = eb.map((e, i) => {
+    let older = e;
+    for (const name of moved) older = older.split(now[name]).join(rv[name]);
+    if (older !== e && tb[i] === older) { touched++; return e; }
+    return tb[i];
+  });
+  let k = 0;
+  return { text: ttext.replace(fence, () => fixed[k++]), touched };
+}
+
 export function bump({ dry = false, v = view() } = {}) {
   const now = versionMap(v);
   const done = [];
@@ -457,10 +476,12 @@ export function bump({ dry = false, v = view() } = {}) {
         seg.split('\n').forEach((ln, i) => { lines[first + i] = ln; });
         touched++;
       });
+      const code = swapCodeVersions(etext, lines.join('\n'), moved, now, rv);
+      touched += code.touched;
       if (!touched) continue;
       done.push({ id, lang, touched });
       if (!dry) {
-        writeFileSync(join(ROOT, tp), lines.join('\n'));
+        writeFileSync(join(ROOT, tp), code.text);
         record(id, lang);
       }
     }

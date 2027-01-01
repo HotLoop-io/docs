@@ -3,7 +3,7 @@ title: "Flow-Kennzahlen"
 description: "Prometheus-Kennzahlen, die Flow pro Knoten bereitstellt, damit eine gestaute Verbindung oder ein voller Eingang im Diagramm erscheint, bevor sie ausfällt."
 ---
 
-Prometheus unter `/metrics`, pro Knoten, mit den Labels `node` und `type` auf allem, was pro Knoten gilt. Kein Exporter-Sidecar, weil eine Edge-Box dafür keinen Platz hat und Sie keinen zweiten Container brauchen sollten, um zu erfahren, dass Ihr Eingang voll ist.
+Prometheus unter `/metrics`, pro Knoten, mit den Labels `node` und `type` an allem, was pro Knoten gemessen wird. Flow braucht keinen Exporter-Sidecar, denn eine Edge-Box hat keinen Platz für einen. Sie brauchen nie einen zweiten Container, um zu erfahren, dass Ihr Posteingang voll ist.
 
 | Kennzahl | Typ | Was sie Ihnen sagt |
 |---|---|---|
@@ -46,4 +46,4 @@ Prometheus unter `/metrics`, pro Knoten, mit den Labels `node` und `type` auf al
 | `hotloop_flow_otlp_spans_dropped_total` | counter | Spans, die verworfen wurden, weil die Exportwarteschlange voll war. |
 | `hotloop_flow_otlp_spans_failed_total` | counter | Spans, die der Collector nach einem erneuten Versuch nicht angenommen hat. Über null heißt: Er bekommt sie nicht. |
 
-Auf diese Kennzahl sollten Sie den Alarm setzen: `hotloop_flow_node_queue_high_water` im Verhältnis zu `hotloop_flow_node_queue_capacity`. Der Höchststand ist die Frühwarnung, dass sich ein Flow seiner Obergrenze nähert, und sie kommt, bevor etwas verworfen wird und lange bevor jemand wach ist. Dieser Alarm ist der ganze Grund, warum wir den begrenzten Eingang gebaut haben. Man kann nicht melden, wie nah man an einer Grenze ist, die es nicht gibt, also musste die Grenze zuerst existieren.
+Alarmieren sollten Sie auf `hotloop_flow_node_queue_high_water` im Verhältnis zu `hotloop_flow_node_queue_capacity`. Der Höchststand ist die Frühwarnung, dass ein Flow seine Obergrenze erreicht. Er kommt, bevor irgendetwas verworfen wird, und lange bevor jemand wach ist. Dieser Alarm ist der ganze Grund, warum wir den begrenzten Posteingang gebaut haben. Wie nah Sie an einer Grenze sind, die es nicht gibt, lässt sich nicht melden, also musste die Grenze zuerst da sein.

@@ -62,7 +62,7 @@ Use through EmberNET, HotLoop's premier deployment platform, is unrestricted, bu
 
 ## The numbers
 
-Absolute numbers only, so you can check them on your own hardware. Three runs each, and the range is what's printed.
+Every number below is an absolute measurement you can repeat on your own hardware. Three runs each, and the range is what's printed.
 
 | Measure | Result |
 |---|---|
@@ -75,17 +75,11 @@ Absolute numbers only, so you can check them on your own hardware. Three runs ea
 | HTTP latency p50 / p99 | **0.39 to 0.41 ms / 1.78 to 4.03 ms** |
 | Engine, five-node chain, no I/O | **2.20 to 3.11 µs a message**, 3.9 KB allocated |
 
-Know what these aren't. The HTTP number runs through the whole HTTP stack on
-purpose, because that's what a client of your flow sees. And under saturation every
-runtime queues and queueing owns the tail, which is why p99 wanders more than
-p50 between runs.
+The HTTP row runs through the whole HTTP stack, because that is what a client of your flow sees. Under saturation every runtime queues and the queue sets the tail, so p99 moves more than p50 between runs.
 
 ### Results on a low-cost ARM64 box
 
-The same flow and the same commands, 2026-10-22, on a low-cost ARM board
-(8 GB, four Cortex-A76 cores) with
-its clock capped at 2.0 GHz, running the published `2.2.0` arm64 image as a pod
-with nothing else on the node but cluster DaemonSets. Three runs, range printed.
+The same flow and the same commands ran on 2026-10-22 on a low-cost ARM board (8 GB, four Cortex-A76 cores) with its clock capped at 2.0 GHz. It ran the published `2.2.0` arm64 image as a pod, alone on the node apart from cluster services. Each result is three runs, with the range printed.
 
 | Measure | Result |
 |---|---|
@@ -97,9 +91,7 @@ with nothing else on the node but cluster DaemonSets. Three runs, range printed.
 | Engine, five-node chain, no I/O | **7.74 to 8.15 µs a message**, 4.0 KB allocated |
 | HTTP, the same command held for 600 s | **11.4k req/s**, p50 0.58 ms, p99 3.00 ms |
 
-The last row is the honest one for a box that stays loaded. The board hit its
-soft temperature limit under a minute in, throttled from about two minutes in,
-and sat at 83 to 86 C with the clock at 1.5 to 1.7 GHz for the rest.
+Held at full load for 600 seconds, the board still served 11.4k requests a second. It reached its soft temperature limit in under a minute and throttled from about two minutes in. For the rest it ran at 83 to 86 C with the clock at 1.5 to 1.7 GHz.
 The [benchmarks page](/flow/benchmarks/#results-on-a-low-cost-arm64-box) has the run on the board in full.
 
 The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.

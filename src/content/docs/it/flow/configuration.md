@@ -3,7 +3,7 @@ title: "Configurazione"
 description: "Ogni impostazione che Flow legge, il suo valore predefinito, la variabile d'ambiente e cosa fa un valore errato all'avvio."
 ---
 
-YAML dichiarativo con sostituzioni tramite variabili d'ambiente. Si può validare, confrontare, generare da un ConfigMap e ragionarci sopra senza eseguirlo, che è tutto ciò che un file di configurazione deve permettere e niente di più. Ogni campo qui sotto è facoltativo ed è mostrato al suo valore predefinito.
+YAML dichiarativo con sovrascrittura tramite variabili d'ambiente. Puoi validarlo, confrontarlo, generarlo da un ConfigMap e ragionarci sopra senza eseguirlo. È tutto ciò che un file di configurazione dovrebbe permetterti. Ogni campo qui sotto è facoltativo e mostrato con il suo valore predefinito.
 
 ```yaml
 server:
@@ -119,11 +119,11 @@ trace:                      # where every message went, kept in memory, bounded
     interval: 2s            # the longest a finished hop waits to be sent
 ```
 
-Un errore di battitura in quel file è un errore all'avvio e non un'impostazione che non fa nulla in silenzio, perché i campi sconosciuti vengono rifiutati. Un operatore che scrive male `credentialSecret` deve scoprirlo subito, non sei mesi dopo, quando si accorge che il file delle credenziali è in chiaro.
+Un errore di battitura in quel file blocca l'avvio, perché i campi sconosciuti vengono rifiutati e nessuna impostazione resta mai silenziosamente senza effetto. Chi scrive male `credentialSecret` lo scopre subito, e non sei mesi dopo, quando si accorge che il file delle credenziali è in chiaro.
 
 ## Variabili d'ambiente
 
-L'ambiente prevale sul file, che è l'unica suddivisione praticabile su Kubernetes: un chart Helm mette le impostazioni ordinarie in un ConfigMap e inietta i segreti da un Secret.
+L'ambiente prevale sul file, che è la divisione che funziona su Kubernetes. Un chart Helm mette le impostazioni ordinarie in un ConfigMap e inietta i segreti da un Secret.
 
 | Variabile | Imposta |
 |---|---|
@@ -155,6 +155,6 @@ L'ambiente prevale sul file, che è l'unica suddivisione praticabile su Kubernet
 | `HOTLOOP_FLOW_INSECURE` | `true` esegue con l'autenticazione disattivata, e nient'altro lo fa. Contano solo `1`, `true`, `yes` e `on`, quindi `false` o `0` non possono disattivarla per errore. Per una rete isolata che avete deciso di gestire. Non esonera dal segreto delle credenziali. |
 | `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS` | Consente credenziali non cifrate a riposo. |
 
-Le variabili on/off accettano solo `1`, `true`, `yes` e `on`, in qualsiasi combinazione di maiuscole e minuscole. Qualsiasi altro valore è off, quindi `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` significa no, non "è impostata, quindi sì". Un interruttore di sicurezza che scatta perché qualcuno ha digitato `=false` è esattamente il genere di cosa che finisce in un rapporto di incidente.
+Le variabili on/off accettano solo `1`, `true`, `yes` e `on`, in qualsiasi combinazione di maiuscole. Tutto il resto è spento, quindi `HOTLOOP_FLOW_ALLOW_PLAINTEXT_CREDENTIALS=0` significa no, e non «è impostata, quindi sì». Un interruttore di sicurezza che si accende perché qualcuno ha scritto `=false` è il genere di cosa che finisce in un rapporto sugli incidenti.
 
-Tutto ciò che non è in quella tabella è solo da file, ed è voluto: il TTL di sessione, le generazioni di backup, i limiti di dimensione delle richieste e i timeout del server sono decisioni che qualcuno dovrebbe rivedere in un ConfigMap, non digitare in una shell alle 3 di notte mentre una linea è ferma.
+Tutto ciò che non è in quella tabella si imposta solo nel file. TTL di sessione, generazioni di backup, limiti di dimensione delle richieste e timeout del server sono decisioni che qualcuno rivede in un ConfigMap, e non da digitare in una shell alle 3 di notte con una linea ferma.

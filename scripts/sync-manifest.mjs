@@ -206,7 +206,7 @@ export const PAGES = [
   { product: 'cascade', group: 'Governance', slug: 'cascade/git', repo: 'cascade', file: 'docs/GIT.md', title: 'Git, environments and protected instances', description: 'Keep a project\'s workflows in a Git repository, name an instance development or production, and make production change only by pulling.' },
   { product: 'cascade', group: 'Use it', slug: 'cascade/importing', repo: 'cascade', file: 'README.md', sections: ['Bringing a workflow in'], title: 'Bring a workflow in and see what needs you', description: 'Import an existing workflow into Cascade and read the report of what maps across and what arrives switched off.' },
   { product: 'cascade', group: 'Use it', slug: 'cascade/observability', repo: 'cascade', file: 'README.md', sections: ['Watching it'], title: 'Spot a stuck job before anyone complains', description: 'Read health, readiness, Prometheus metrics and traces for every run and step, so a stuck job shows up on a graph and not in a complaint.' },
-  { product: 'cascade', group: 'Use it', slug: 'cascade/mcp', repo: 'cascade', file: 'docs/MCP.md', title: 'The MCP server', description: 'Cascade has an MCP server that reads and writes: 91 tools, each an API route run through its own handler, with its permission, a reason and an audit row.' },
+  { product: 'cascade', group: 'Use it', slug: 'cascade/mcp', repo: 'cascade', file: 'docs/MCP.md', title: 'The MCP server', description: 'Cascade has an MCP server that reads and writes: 106 tools, each an API route run through its own handler, with its permission, a reason and an audit row.' },
   { product: 'cascade', group: 'Use it', slug: 'cascade/file-steps', repo: 'cascade', file: 'README.md', sections: ['The file steps'], title: 'Read, write and move files in one folder', description: 'Read, write, list and move files, build CSV or Excel, and read a PDF, all inside one directory you choose and on by default.' },
   { product: 'cascade', group: 'Identity', slug: 'cascade/identity', repo: 'cascade', file: 'docs/IDENTITY.md', title: 'Identity and access', description: 'Custom roles, sign-in with LDAP, Active Directory and SAML, and SCIM provisioning, all in every Cascade with no paid tier.' },
   { product: 'cascade', group: 'Governance', slug: 'cascade/governance', repo: 'cascade', file: 'docs/GOVERNANCE.md', title: 'Governing a Cascade instance', description: 'Variables, folders, annotated runs, redaction, insights, outside secrets and log streaming, for a plant with a growing pile of workflows.' },
@@ -253,8 +253,8 @@ export const SLUG_RULES = {
   ],
   // The write gate paragraphs in the Flow README run past 20 words a sentence, which the Language Guide caps. Same facts, shorter sentences.
   'flow/write-gate': [
-    [ws("Every Modbus write a flow makes goes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range, writes an audit row before the value is sent and completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries, and the row names the device and unit, the target (such as `holding:100:float32`), the value or list, and the flow and node that asked."),
-      "Every Modbus write a flow makes goes through the write gate HotLoop Gateway uses. No value reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range. It writes an audit row before the value is sent, completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries. The row names the device and unit, the target (such as `holding:100:float32`) and the value or list. It also names the flow and node that asked."],
+    [ws("Every Modbus and Siemens S7 write a flow makes goes through the same write gate HotLoop Gateway uses, so a value never reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range, writes an audit row before the value is sent and completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries, and the row names the device (the unit for Modbus, the rack and slot for S7), the target (such as `holding:100:float32` or `DB2.DBW50`), the value or list, and the flow and node that asked."),
+      "Every Modbus and Siemens S7 write a flow makes goes through the write gate HotLoop Gateway uses. No value reaches your equipment without a record. The gate checks the master switch, then the target's writable flag and range. It writes an audit row before the value is sent, completes it after, and records a refusal as a refusal. A write request is one audit row, whatever number of registers it carries. The row names the device: the unit for Modbus, the rack and slot for S7. It names the target, such as `holding:100:float32` or `DB2.DBW50`, and the value or list. It also names the flow and node that asked."],
     [ws("The state database holds the two tables: `write_tag` (set `writable` to 0 to switch a target off, or set `has_range`, `min_value` and `max_value` to refuse a number outside its limits) and `write_audit`."),
       "The state database holds two tables: `write_tag`, which keeps each target's switch and limits, and `write_audit`. In `write_tag`, set `writable` to 0 to switch a target off. Set `has_range`, `min_value` and `max_value` to refuse a number outside its limits."],
   ],
@@ -322,15 +322,15 @@ Object.assign(SLUG_RULES, {
     [ws(" The 4.18.10 release notes quote about two and three quarter minutes and about 180 bytes a reading; those were an estimate, and these are measured."), ''],
   ],
   'flow/durable-state': [
-    [ws("A historian going down for an hour shouldn't cost you an hour of readings, and a counter in a flow"), "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1), and a counter in a flow"],
+    [ws("A historian going down for an hour shouldn't cost you an hour of readings. A counter in a flow"), "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1). A counter in a flow"],
   ],
   // The queue behind "backfilled, not a hole" is bounded, and the overview sentence did not say so. Say how long the default holds at a stated rate.
   // The sync refuses the license name on purpose. These sentences are about libraries Flow links, not about a HotLoop product, so they say permissive and keep the facts.
   'flow/plugins': [
-    [ws('both MIT or Apache-2.0, compiled into'), 'both permissively licensed, compiled into'],
+    [ws('both MIT or Apache-2.0. They compile into'), 'both permissively licensed. They compile into'],
   ],
   'flow/mcp': [
-    [ws('Apache-2.0 with some files still MIT while the project finishes relicensing,'), 'permissively licensed, with some files still MIT while the project finishes relicensing,'],
+    [ws('Apache-2.0 with some files still MIT while the project finishes relicensing'), 'permissively licensed, with some files still MIT while the project finishes relicensing'],
   ],
   'flow/typed-wires': [
     [ws('(Apache-2.0, pure Go)'), '(permissively licensed, pure Go)'],

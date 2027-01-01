@@ -42,15 +42,15 @@ description: "Các lệnh gọi HTTP và websocket mà trình soạn thảo và 
 | `GET /comms` | `status.read` | Websocket trạng thái và gỡ lỗi của trình soạn thảo. Gửi mã thông báo dưới dạng giao thức con `hotloop-flow.bearer.<token>`, được đưa ra bên cạnh `hotloop-flow`. Đó là điều trình soạn thảo làm. `?access_token=<token>` trong URL vẫn hoạt động cho các tập lệnh đang dùng nó, và ghi một cảnh báo cho mỗi kết nối làm vậy, vì URL sẽ nằm lại trong nhật ký proxy và nhật ký truy cập. |
 | `POST /mcp` (và `GET` và `DELETE`, cho các bản sửa đổi cũ hơn của giao thức) | `mcp.call` | [Điểm cuối MCP](/vi/flow/mcp/), nơi các luồng được cung cấp như công cụ. Mã phiên hoặc mã API như bất kỳ mã nào khác. Các công cụ được đưa ra cho người gọi, và người đó có thể gọi, là những công cụ nằm trong tầm quyền của họ. 403 khi tắt xác thực. |
 
-Việc `/metrics` và `/health` không cần xác thực là một quyết định chứ không phải sơ suất. Bộ thu thập Prometheus không mang mã bearer, nên yêu cầu một mã nghĩa là hoặc trao thông tin xác thực cho hệ thống giám sát của bạn, hoặc không có giám sát.
+Việc `/metrics` và `/health` không cần xác thực là một quyết định chứ không phải sơ suất. Bộ thu thập Prometheus không mang bearer token. Yêu cầu một token nghĩa là phải trao một thông tin xác thực cho ngăn xếp giám sát của bạn, hoặc không có giám sát.
 
 Người dùng bật đăng nhập hai yếu tố gửi `"code"` cùng với tên người dùng và mật khẩu tới `POST /auth/token`. Không có nó, câu trả lời là 401 kèm `"mfa": "required"`.
 
 Các quyền là `"*"` cho mọi thứ, một chuỗi chính xác như `flows.read`, hoặc một cấp quyền theo tiền tố như `flows.*`. Một tác nhân gọi luồng như công cụ MCP cần `mcp.call`. Một tài khoản chỉ đọc cho bảng điều khiển chỉ muốn hiển thị trạng thái luồng là `["flows.read", "status.read"]` và không gì thêm.
 
-Các lần triển khai nhận một tiêu đề tùy chọn `HotLoop-Flow-Deployment-Rev`. Gửi bản sửa đổi bạn đọc gần nhất và một lần triển khai đua với trình soạn thảo khác sẽ bị từ chối bằng 409 thay vì lặng lẽ ghi đè công việc của ai đó, một lỗi mà bạn chỉ nghe nói tới từ người đã mất cả buổi chiều.
+Các lần triển khai nhận một tiêu đề tùy chọn `HotLoop-Flow-Deployment-Rev`. Gửi bản sửa đổi bạn đọc gần nhất và một lần triển khai đua với người chỉnh sửa khác sẽ bị từ chối bằng 409. Công việc của ai cũng không bị ghi đè lặng lẽ, nên không ai mất một buổi chiều.
 
-Một lần triển khai chỉ khởi động lại những gì bạn đã đổi. Một nút vẫn chạy khi không có gì nó dựa vào bị đổi: cài đặt, tab, nhóm, môi trường, thông tin xác thực của nó và mọi nút cấu hình mà nó nêu tên. Kéo nó trên canvas hay nối lại dây không tính, vì dây mới được gắn vào nút đang chạy. Nhờ vậy sửa một lỗi chính tả trong một nút hàm không còn làm rớt mọi phiên MQTT trên hộp, và một nút Delay đang giữ mười phút giá trị đo vẫn tiếp tục giữ chúng. Đó là toàn bộ lý do nó tồn tại: khi mỗi lần lưu làm nhà máy giật cục, người vận hành ngừng lưu trong ca làm việc và bản sửa phải chờ đến thứ Bảy.
+Một lần triển khai chỉ khởi động lại những gì bạn đã đổi. Một nút vẫn chạy khi không có gì nó dựa vào bị thay đổi. Điều đó bao gồm thiết lập của nó, tab, nhóm, môi trường, thông tin xác thực và mọi nút cấu hình mà nó nêu tên. Kéo nó trên canvas hay nối lại dây không tính, vì dây mới được gắn vào nút đang chạy. Vì vậy sửa một lỗi chính tả trong một nút hàm vẫn giữ mọi phiên MQTT trên thiết bị. Một nút Delay đang giữ mười phút số đọc vẫn giữ chúng. Đó là toàn bộ lý do nó tồn tại. Khi mỗi lần lưu làm nhà máy chao đảo, người vận hành ngừng lưu trong ca, và bản sửa chờ đến thứ Bảy.
 
 Chọn mức khởi động lại bằng tiêu đề `HotLoop-Flow-Deployment-Type`. `Node-RED-Deployment-Type` của Node-RED cũng dùng được, nên một tập lệnh triển khai bạn đã có sẽ nhận được lần khởi động lại mà nó yêu cầu.
 
@@ -60,4 +60,4 @@ Chọn mức khởi động lại bằng tiêu đề `HotLoop-Flow-Deployment-Ty
 | `flows` | Mọi nút trên bất kỳ luồng nào có thay đổi. |
 | `full` | Tất cả. Giống như khởi động lại tiến trình. |
 
-Phản hồi cho biết nó đã làm gì: `type`, `started`, `restarted`, `stopped` và `unchanged`. Không có gì đang xử lý bị mất trên đường. Công việc đã xếp hàng ở nút đang được thay sẽ hoàn tất trên bản cũ, mọi thứ xuất hiện trong lúc đổi sẽ chờ bản mới, và một tin nhắn hướng tới nút bạn đã xóa được đếm và hiện ra như một lần loại bỏ thay vì biến mất.
+Phản hồi cho biết nó đã làm gì: `type`, `started`, `restarted`, `stopped` và `unchanged`. Không có gì đang chạy bị mất trên đường. Công việc đã xếp hàng ở nút đang được thay sẽ hoàn tất trên phiên bản cũ. Mọi thứ đến trong lúc hoán đổi chờ phiên bản mới. Một thông điệp gửi tới nút bạn đã xóa được đếm và hiện ra như một lần rơi.

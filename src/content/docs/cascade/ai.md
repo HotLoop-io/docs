@@ -5,10 +5,6 @@ description: "Ask a model you run or have a key for, or let an agent use your ot
 editUrl: false
 ---
 
-:::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop Cascade 1.9.5, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
-:::
-
 Two steps ask a language model. **AI: ask a model** (`ai.chat`) gets one answer, while **AI: run an agent** (`ai.agent`) works toward a goal. An agent's tools are your other workflows and the tools of outside MCP servers.
 
 The model is yours. A credential of type **AI model** says where it runs and which one to use. Nothing in Cascade sends a prompt anywhere else. There is
@@ -88,7 +84,7 @@ Anthropic's protocol. On the OpenAI protocol it goes as its text, read the way
 
 A message keeps a reference to each file and never its bytes. That holds in a conversation and in an agent's saved turns. The bytes are read from the blob store when a turn is made.
 A conversation that outlives a file's blob is sent a line saying the file is no longer
-kept. A server may refuse an image because the model can't see (a 400 that names
+kept. A server can refuse an image because the model can't see (a 400 that names
 images or vision). Then the step stops and says that, instead of showing the server's
 words. This is tried against a real Ollama with a small vision model. The request shapes are tried against servers written from the OpenAI and Anthropic documentation.
 
@@ -151,7 +147,7 @@ dollars, for the whole project or one credential:
     "fallback:hosted": hosted-key
 ```
 
-The first model may be unreachable, take too long, answer 429 or fail with a 5xx. Then the next one is asked the same thing. A refusal another model would only
+The first model can be unreachable, take too long, answer 429 or fail with a 5xx. Then the next one is asked the same thing. A refusal another model would only
 repeat stops the step, so a fallback never hides a mistake. That covers a 400, a
 prompt the model won't take and an address the egress policy closes. `ai.model` on the
 item names the model that answered. An agent can move to another model between
@@ -258,7 +254,7 @@ to the workflow tools:
     "mcp:plant": my-plant-server
 ```
 
-A server is a credential of the type **MCP server**, so the credential vault seals its address and token. You choose which of its tools the agent may use. You also choose which of them wait for a person's approval before they are called. Those
+A server is a credential of the type **MCP server**, so the credential vault seals its address and token. You choose which of its tools the agent can use. You also choose which of them wait for a person's approval before they are called. Those
 approvals are the same ones an **Ask for approval** step makes. They use the same
 page and record, and every call is a row in the audit log. The MCP page has all of
 it under "Cascade as an MCP client".
@@ -275,7 +271,7 @@ trigger -> doc.convert (Office files, scans) or file.pdfText (PDFs with text)
 trigger -> ai.retrieve -> ai.chat / ai.agent           (ask a question)
 ```
 
-**The table.** Every passage carries the groups that may read it. This is the
+**The table.** Every passage carries the groups that can read it. This is the
 layout the steps expect, with the column names the steps default to:
 
 ```sql
@@ -308,7 +304,7 @@ its vectors in the database every few seconds. So a retry after a failure at the
 `paragraph` or `size` (with `overlap`), and never inside a word. A cut lands on a blank line first. Then it tries the end of a sentence, a line and a space, in that order.
 Japanese and Chinese full stops count as the end of a sentence. A run with no break at all in `maxChars` characters, such as a long URL, is cut at a character.
 Each item has `sourceId`, `chunkIndex`, `text`, `titlePath` and `groups`. `groups` is
-required, because a passage no group may read could never be found.
+required, because a passage no group can read could never be found.
 
 **Convert (`doc.convert`).** Sends an attachment to a docling-serve server and puts
 the Markdown on the item. The **Document conversion server** credential holds the
@@ -380,7 +376,7 @@ nothing to check, is refused with its line number. Up to 1,000 cases.
 ### Run it
 
 **Evals: test a workflow** (`eval.run`) runs another workflow of the project, once per case. That workflow starts with **When another workflow runs this one**.
-The cases run as sub-workflows, `parallel` at a time (default 4, up to 32). They wait in the database like an agent's tools. So a long eval holds no worker, and a restart loses nothing. It takes one item. Its answer carries the run's `score`, `passed`, `failed` and `pass`, plus every case's checks. `pass` means the score reached `minScore` (default 0.8). `failBelow` stops the step when the score is short. The step takes the
+The cases run as sub-workflows, `parallel` at a time (default 4, up to 32). They wait in the database like an agent's tools. So a long eval holds no worker and a restart loses nothing. It takes one item. Its answer carries the run's `score`, `passed`, `failed` and `pass`, plus every case's checks. `pass` means the score reached `minScore` (default 0.8). `failBelow` stops the step when the score is short. The step takes the
 workflow's own dataset, or `cases` of its own.
 
 A `judge` check needs an AI model credential in the step's **judge** slot. Its

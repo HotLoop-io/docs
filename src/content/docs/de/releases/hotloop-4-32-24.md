@@ -5,4 +5,4 @@ sidebar:
   label: "4.32.24"
 ---
 
-4.32.24 ist der Multi-Architektur-Build von 4.32.23: derselbe Code, gebaut für arm64 (und arm/v7 für Edge, IoT und das Relay) sowie amd64. Alles aus 4.32.23 ist enthalten. Lesen Sie [4.32.23](/releases/hotloop-4-32-23/), um zu erfahren, was sich geändert hat.
+4.32.24 ist der Multi-Architektur-Build von 4.32.23: derselbe Code, gebaut für arm64 (und arm/v7 für Edge, IoT und das Relay) sowie amd64. Alles aus 4.32.23 ist enthalten. Lesen Sie [4.32.23](/de/releases/hotloop-4-32-23/), um zu erfahren, was sich geändert hat.

@@ -3,15 +3,15 @@ title: "Sending til en tenants stasjoner"
 description: "Én flytfil og FlowLab-diagrammene den inneholder til hver Flow-installasjon en tenant kjører, én om gangen, sjekket etter hver, og tilbakestilt ved feil."
 ---
 
-En tenant i EmberNET kan kjøre flere HotLoop Flow-installasjoner, én på hvert anlegg eller hver linje. Vi kaller hver av dem en stasjon. Denne siden handler om å legge én flytfil, og dermed ett sett FlowLab-diagrammer, på alle, sjekke hver av dem og sette en stasjon tilbake hvis den feiler.
+En tenant i EmberNET kan kjøre flere HotLoop Flow-installasjoner, én ved hvert anlegg eller hver linje. Vi kaller hver av dem en stasjon. Denne siden legger én flytfil, og dermed ett sett FlowLab-diagrammer, ut på alle, sjekker hver enkelt og setter en stasjon tilbake hvis den feiler.
 
-Kortversjonen: `hotloop-flow stations push -tenant acme -file flows.json` sender til stasjonene EmberNET viser som kjørende for `acme`, én om gangen. Hvis en stasjon ikke er i orden etterpå, går den stasjonen tilbake til det den hadde, og sendingen stopper. Hvis filen ville startet en kjørende logger på nytt, skjer ingenting før du sier at det er greit.
+Kort sagt pusher `hotloop-flow stations push -tenant acme -file flows.json` til stasjonene EmberNET viser som kjørende for `acme`, én om gangen. Er en stasjon ikke i orden etterpå, går akkurat den tilbake til det den hadde, og pushen stopper. Hvis filen ville startet en kjørende logger på nytt, skjer ingenting før du har godkjent omstarten.
 
 ## Hvor stasjonene kommer fra
 
-Ingen skriver inn en stasjon. Listen er det EmberNET-dashbordet viser som kjørende for tenanten, den samme listen som siden Running Apps: hver app merket `hotloop-flow` som kjører og tilhører tenanten. En stasjon nås på sin Flux-adresse når dashbordet oppgir en, og ellers på klyngeadressen, så kjør sendingen fra et sted der den adressen kan slås opp.
+Ingen skriver inn en stasjon. Listen er den EmberNET-dashbordet viser som kjørende for tenanten, den samme som på siden Running Apps. Den inneholder hver app med etiketten `hotloop-flow` som kjører og tilhører tenanten. En stasjon nås på Flux-adressen sin når dashbordet oppgir en, ellers på klusteradressen. Kjør pushen fra et sted der den adressen kan slås opp.
 
-Tenanten oppgis alltid, og en sending gjelder alltid bare den ene tenanten. Dashbordet spørres med dashbordtokenet ditt og holder deg til tenantene du får se, og vi kontrollerer svaret på nytt: en rad som kommer for en annen tenant, forkastes og telles, aldri brukes. En tenant uten kjørende Flow svarer med en feil.
+Tenanten oppgis alltid, og en push gjelder bare den ene tenanten. Dashbordet spørres med dashbordtokenet ditt og holder deg til tenantene du kan se. Svaret sjekkes en gang til: En rad som kommer for en annen tenant, forkastes og telles, aldri brukes. En tenant uten kjørende Flow svarer med en feil.
 
 ## Kommandoen
 
@@ -20,7 +20,7 @@ hotloop-flow stations list -tenant acme
 hotloop-flow stations push -tenant acme -file flows.json -note "new line 3 logger"
 ```
 
-Dashbordadressen kommer fra `-dashboard` eller `HOTLOOP_FLOW_DASHBOARD_URL`, og tokenet fra `-dashboard-token-file` eller `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Tokenet stasjonene godtar, kommer fra `-token-file` eller `HOTLOOP_FLOW_TOKEN`, som for `hotloop-flow deploy`. Lag det med `hotloop-flow token`, og gi hver stasjon det tokenet som et API-token med `flows.read`, `flows.write` og `status.read` (et vanlig utrullingstoken har bare de to første): sjekken må lese hver stasjons diagrammer, og det kan ikke et vanlig utrullingstoken. Stasjonene til én tenant bruker samme token.
+Dashbordadressen kommer fra `-dashboard` eller `HOTLOOP_FLOW_DASHBOARD_URL`, og tokenet fra `-dashboard-token-file` eller `HOTLOOP_FLOW_DASHBOARD_TOKEN`. Tokenet stasjonene godtar, kommer fra `-token-file` eller `HOTLOOP_FLOW_TOKEN`, som for `hotloop-flow deploy`. Lag det med `hotloop-flow token`, og gi hver stasjon det tokenet som et API-token med `flows.read`, `flows.write` og `status.read`. Et vanlig deploy-token har bare de to første, og sjekken trenger det tredje for å lese diagrammene til hver stasjon. Stasjonene til én tenant bruker samme token.
 
 | Flagg | Hva det gjør |
 |---|---|
@@ -30,15 +30,15 @@ Dashbordadressen kommer fra `-dashboard` eller `HOTLOOP_FLOW_DASHBOARD_URL`, og 
 | `-settle 5s` | Hvor lenge en stasjons diagrammer får på seg til å starte før sjekken regner dem som ikke kjørende. |
 | `-json` | Rapporten som JSON. |
 
-Avslutningskode 0 betyr at alle stasjoner er ferdige. 3 betyr at en stasjon feilet og sendingen stoppet. 4 betyr at sendingen venter på at du godtar omstarter. 5 betyr stasjoner som ble hoppet over fordi de ikke svarte eller ikke kunne planlegges.
+Utgangsstatus 0 betyr at hver stasjon er ferdig. Status 3 betyr at en stasjon feilet og pushen stoppet, og 4 at pushen venter på at du godkjenner omstarter. Status 5 betyr at stasjoner ble hoppet over fordi de ikke svarte eller ikke kan planlegges.
 
 ## Hva en sending gjør
 
-Først planlegger den hver stasjon uten å endre noen. For hver leser den den gjeldende flytfilen og revisjonen, finner utrullingsposten den kunne gå tilbake til, lister diagrammene og regner ut hvilke kjørende loggere filen ville startet på nytt. Hvis ingenting trenger et ja, går den så stasjon for stasjon i navnerekkefølge.
+Først planlegger den alle stasjonene uten å endre noen. For hver stasjon leser den den kjørende flytfilen og revisjonen, finner deploy-posten den kan gå tilbake til og lister diagrammene. Så regner den ut hvilke kjørende loggere filen ville startet på nytt. Trenger ingenting et ja, går den stasjon for stasjon i navnerekkefølge.
 
-1. **Ruller ut** filen med revisjonen planen så, slik at en utrulling noen gjorde i mellomtiden, avvises i stedet for å overskrives. Bare det som er endret, starter på nytt. Legitimasjon reiser aldri: hver stasjon beholder sine egne passord, og et instruments skriving forblir av til noen på den stasjonen slår den på.
-2. **Sjekker.** Stasjonen må svare med revisjonen alle stasjoner skal ha. Revisjonen kommer fra filens innhold, så den samme filen er den samme revisjonen overalt, og sendingen sier hva den er før den starter. Hvert diagram i filen som starter av seg selv, må være på stasjonen, uten problem, og kjøre eller være ferdig innen stabiliseringstiden. En node som ikke startet, får også sjekken til å feile.
-3. **En stasjon som feiler sjekken, går tilbake.** Den rulles tilbake til utrullingen den var på, som en utrulling for seg, og det kontrolleres at den er på sin gamle revisjon. Sendingen stopper der.
+1. **Deploy** filen med revisjonen planen så, slik at en deploy noen gjorde i mellomtiden avvises og aldri overskrives. Bare det som er endret, starter på nytt. Legitimasjon reiser aldri med. Hver stasjon beholder sine egne passord, og skriving til et instrument forblir av til noen på den stasjonen slår det på.
+2. **Sjekk.** Stasjonen må svare med revisjonen alle stasjoner skal ha. Revisjonen kommer fra innholdet i filen, så samme fil er samme revisjon overalt. Pushen sier hva den er før den starter. Hvert diagram i filen som starter av seg selv, må være på stasjonen, uten problemer, og kjøre eller være ferdig innen roingstiden. En node som ikke startet, får også sjekken til å feile.
+3. **En stasjon som feiler sjekken, går tilbake.** Den rulles tilbake til deployen den var på, som en egen deploy, og det kontrolleres at den er på den gamle revisjonen. Pushen stopper der.
 
 Rapporten sier hva som skjedde med hver stasjon:
 
@@ -53,11 +53,11 @@ Rapporten sier hva som skjedde med hver stasjon:
 | `not-started` | Sendingen stoppet før denne stasjonen. Den er som den var. |
 | `planned` | Svaret fra en prøvekjøring. |
 
-Stasjoner som ble hoppet over, stopper ikke sendingen. En sending kan gjentas: en stasjon som allerede er på revisjonen, er `unchanged`, så en ny sending gjør bare ferdig det den første ikke rakk.
+Stasjoner som ble hoppet over, stopper ikke pushen. En push kan gjentas: En stasjon som allerede er på revisjonen, står som `unchanged`, så en ny push fullfører bare det den første ikke rakk.
 
 ## Omstarter
 
-Et diagram som starter av seg selv, er en logger. Å rulle ut et endret diagram starter det på nytt, og et fjernet stopper. En sending som ville gjort det mot en logger som kjører, stopper før den rører noe, og rapporten navngir hver stasjon og hver logger. Så lar én av tre ting den fortsette:
+Et diagram som starter av seg selv, er en logger. Å deploye et endret diagram starter det på nytt, og et fjernet stopper. En push som ville gjort det med en kjørende logger, stopper før den rører noe. Rapporten navngir hver stasjon og hver logger. Så slipper én av tre ting den videre:
 
 - du svarer ja på spørsmålet, når kommandoen kjøres i en terminal;
 - du oppgir `-confirm-restart`;
@@ -67,7 +67,7 @@ Ingenting starter på nytt uten en av dem. Et diagram som ikke er endret, behold
 
 ## Fra en instans, og for en agent
 
-En instans kan sende til sin egen tenants stasjoner gjennom admin-API-et, og det er det MCP-verktøyene `list_stations` og `push_to_stations` bruker. Sett alle fire av disse, i konfigurasjonsfilen under `stations:` eller i miljøet, så dukker rutene `GET /stations` og `POST /stations/push` opp. Uten dem finnes de ikke.
+En instans kan pushe til stasjonene i sin egen tenant gjennom admin-API-et, og MCP-verktøyene `list_stations` og `push_to_stations` bruker den veien. Sett alle fire av disse, i konfigurasjonsfilen under `stations:` eller som miljøvariabler. Rutene `GET /stations` og `POST /stations/push` dukker da opp. Uten dem finnes de ikke.
 
 | Innstilling | Miljø | Hva det er |
 |---|---|---|
@@ -76,10 +76,10 @@ En instans kan sende til sin egen tenants stasjoner gjennom admin-API-et, og det
 | `stations.dashboardTokenFile` | `HOTLOOP_FLOW_STATIONS_DASHBOARD_TOKEN_FILE` | En fil med dashbordtokenet. |
 | `stations.deployTokenFile` | `HOTLOOP_FLOW_STATIONS_DEPLOY_TOKEN_FILE` | En fil med utrullingstokenet stasjonene godtar. |
 
-I chartet er disse `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` og `stations.deployTokenSecret`, hver Secret med ett token og montert som en fil; med Podman og Quadlet er de de fire miljøvariablene og de to monterte hemmelighetene i [Utrulling av Flow](/nb/flow/deploying/). Sett alle fire eller ingen: en chart-rendering med noen av dem avvises, og det samme gjelder en oppstart med noen av dem.
+I charten er de `stations.dashboardUrl`, `stations.tenant`, `stations.dashboardTokenSecret` og `stations.deployTokenSecret`, hver Secret med ett token og montert som fil. Med Podman og Quadlet er de de fire miljøvariablene og de to monterte hemmelighetene i [Deploy Flow](/nb/flow/deploying/). Sett alle fire eller ingen: En chart-rendering med bare noen avvises, og det samme gjelder en oppstart med bare noen.
 
-`POST /stations/push` krever `flows.write` og tar `{flows, note, confirmRestart, window, windowZone, dryRun}`. Utelater du `flows`, sender den det denne instansen kjører. Den svarer med samme rapport, pluss `ok`, og en sending står i revisjonsloggen som `stations.push`. `GET /stations` krever `flows.read`. En sending som venter på et ja, svarer med `needsConfirm` true og har ikke endret noe: send den på nytt med `confirmRestart` eller et vindu.
+`POST /stations/push` trenger `flows.write` og tar `{flows, note, confirmRestart, window, windowZone, dryRun}`. Utelater du `flows`, pusher den det denne instansen kjører. Den svarer med samme rapport pluss `ok`, og en push står i revisjonsloggen som `stations.push`. `GET /stations` trenger `flows.read`. En push som venter på et ja, svarer med `needsConfirm` true og har ikke endret noe. Send den på nytt med `confirmRestart` eller et vindu.
 
 ## Det det har kjørt mot
 
-Formen på dashbordets liste ble lest fra det ekte dashbordet til en ekte leietaker. Sjekk med `stations list` og en `-dry-run` at adressen dashbordet oppgir kan nås fra der du kjører pushen.
+En stand-in serverte dashbordets svar, fordi dashbordet trenger en innlogget person og en klynge. Formen på dashbordets liste ble lest fra det ekte dashbordet for en ekte tenant. Sjekk med `stations list` og `-dry-run` at adressen dashbordet oppgir, kan nås fra stedet du kjører pushen.

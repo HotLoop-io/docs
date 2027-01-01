@@ -8,7 +8,7 @@ description: "Cascade को Podman Quadlet या k3s पर Helm से चल
 किसी संस्करण को हाथ से खींचने के लिए:
 
 ```sh
-podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
+podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.7
 ```
 
 यूनिट `:stable` का अनुसरण करती हैं और Podman का ऑटो-अपडेट टाइमर उन्हें आगे बढ़ाता है।
@@ -16,7 +16,7 @@ podman pull ghcr.io/hotloop-io/hotloop-cascade:1.9.5
 k3s पर `charts/hotloop-cascade` Helm चार्ट है:
 
 ```sh
-helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.5
+helm install cascade oci://ghcr.io/hotloop-io/charts/hotloop-cascade --version 1.9.7
 ```
 
 चार्ट वे लेबल Service और एडिटर पॉड पर लगाता है जिन्हें EmberNET डैशबोर्ड पढ़ता है। इसलिए स्टोर से डिप्लॉय किया गया Cascade Running Apps में LAUNCH बटन के साथ दिखता है। जो दिखे उसे बदलने के लिए `gui.appName`, `gui.port` और `gui.displayName` सेट करें।

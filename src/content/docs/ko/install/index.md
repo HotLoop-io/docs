@@ -26,7 +26,7 @@ editUrl: false
 | [HotLoop Gateway](/ko/gateway/overview/) | 4.33.1 | 예 | 예 | [Gateway 설치](/ko/gateway/install/) |
 | [HotLoop Relay](/ko/relay/overview/) | 4.33.1 | 예 | 예 | [Relay 설치](/ko/relay/install/) |
 | [HotLoop Flow](/ko/flow/overview/) | 2.23.2 | 예 | 예 | [Flow 설치](/ko/flow/install/) |
-| [HotLoop Cascade](/ko/cascade/overview/) | 1.9.5 | 예, 로그인 불필요 | 예, 로그인 불필요, 참고: [Podman Quadlet로 Cascade 실행](/ko/cascade/quadlet/) | [Cascade 실행](/ko/cascade/running/) |
+| [HotLoop Cascade](/ko/cascade/overview/) | 1.9.7 | 예, 로그인 불필요 | 예, 로그인 불필요, 참고: [Podman Quadlet로 Cascade 실행](/ko/cascade/quadlet/) | [Cascade 실행](/ko/cascade/running/) |
 | [HotLoop for CODESYS](/ko/codesys/overview/) | 0.3.15 | 예, 또는 EmberCORE App Store | 아니요 | [HotLoop for CODESYS 설치](/ko/codesys/install/) |
 | [HotLoop Transmitter](/ko/transmitter/overview/) | 1.3.0 | 아니요, CODESYS 라이브러리입니다 | 아니요, CODESYS 라이브러리입니다 | [Transmitter 설치](/ko/transmitter/install/) |
 

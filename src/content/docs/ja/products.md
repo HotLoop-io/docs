@@ -11,14 +11,14 @@ HotLoop は現場のための 8 つの製品です。サイトとともに成長
 
 | 製品 | リリースライン | ドキュメント | インストール | リリースノート | ロードマップ |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">ドキュメント</a> | <a href="/iot/install/">インストール</a> | <a href="/releases/#hotloop-core">ノート</a> | <a href="/roadmap/">ロードマップ</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">ドキュメント</a> | <a href="/edge/install/">インストール</a> | <a href="/releases/#hotloop-core">ノート</a> | <a href="/roadmap/">ロードマップ</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">ドキュメント</a> | <a href="/gateway/install/">インストール</a> | <a href="/releases/#hotloop-core">ノート</a> | <a href="/roadmap/">ロードマップ</a> |
-| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">ドキュメント</a> | <a href="/relay/install/">インストール</a> | <a href="/releases/#hotloop-core">ノート</a> | <a href="/roadmap/">ロードマップ</a> |
-| **HotLoop Flow** | Flow | <a href="/flow/overview/">ドキュメント</a> | <a href="/flow/install/">インストール</a> | <a href="/releases/#hotloop-flow">ノート</a> | <a href="/flow/roadmap/">ロードマップ</a> |
-| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">ドキュメント</a> | <a href="/cascade/running/">インストール</a> | <a href="/releases/#hotloop-cascade">ノート</a> | <a href="/cascade/roadmap/">ロードマップ</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">ドキュメント</a> | <a href="/codesys/install/">インストール</a> | <a href="/releases/codesys-0-3-15/">ノート</a> | <a href="/codesys/roadmap/">ロードマップ</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">ドキュメント</a> | <a href="/transmitter/install/">インストール</a> | <a href="/releases/transmitter-1-4-0/">ノート</a> | <a href="/transmitter/roadmap/">ロードマップ</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/ja/iot/overview/">ドキュメント</a> | <a href="/ja/iot/install/">インストール</a> | <a href="/ja/releases/#hotloop-core">ノート</a> | <a href="/ja/roadmap/">ロードマップ</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/ja/edge/overview/">ドキュメント</a> | <a href="/ja/edge/install/">インストール</a> | <a href="/ja/releases/#hotloop-core">ノート</a> | <a href="/ja/roadmap/">ロードマップ</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/ja/gateway/overview/">ドキュメント</a> | <a href="/ja/gateway/install/">インストール</a> | <a href="/ja/releases/#hotloop-core">ノート</a> | <a href="/ja/roadmap/">ロードマップ</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/ja/relay/overview/">ドキュメント</a> | <a href="/ja/relay/install/">インストール</a> | <a href="/ja/releases/#hotloop-core">ノート</a> | <a href="/ja/roadmap/">ロードマップ</a> |
+| **HotLoop Flow** | Flow | <a href="/ja/flow/overview/">ドキュメント</a> | <a href="/ja/flow/install/">インストール</a> | <a href="/ja/releases/#hotloop-flow">ノート</a> | <a href="/ja/flow/roadmap/">ロードマップ</a> |
+| **HotLoop Cascade** | Cascade | <a href="/ja/cascade/overview/">ドキュメント</a> | <a href="/ja/cascade/running/">インストール</a> | <a href="/ja/releases/#hotloop-cascade">ノート</a> | <a href="/ja/cascade/roadmap/">ロードマップ</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/ja/codesys/overview/">ドキュメント</a> | <a href="/ja/codesys/install/">インストール</a> | <a href="/ja/releases/codesys-0-3-15/">ノート</a> | <a href="/ja/codesys/roadmap/">ロードマップ</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/ja/transmitter/overview/">ドキュメント</a> | <a href="/ja/transmitter/install/">インストール</a> | <a href="/ja/releases/transmitter-1-4-0/">ノート</a> | <a href="/ja/transmitter/roadmap/">ロードマップ</a> |
 
 次の表は、コア 4 製品を比較したものです。
 

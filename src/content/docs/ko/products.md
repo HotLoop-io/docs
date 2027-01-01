@@ -11,14 +11,14 @@ HotLoop은 현장을 위한 여덟 가지 제품입니다. 사이트와 함께 �
 
 | 제품 | 릴리스 라인 | 문서 | 설치 | 릴리스 노트 | 로드맵 |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">문서</a> | <a href="/iot/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">문서</a> | <a href="/edge/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">문서</a> | <a href="/gateway/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
-| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">문서</a> | <a href="/relay/install/">설치</a> | <a href="/releases/#hotloop-core">노트</a> | <a href="/roadmap/">로드맵</a> |
-| **HotLoop Flow** | Flow | <a href="/flow/overview/">문서</a> | <a href="/flow/install/">설치</a> | <a href="/releases/#hotloop-flow">노트</a> | <a href="/flow/roadmap/">로드맵</a> |
-| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">문서</a> | <a href="/cascade/running/">설치</a> | <a href="/releases/#hotloop-cascade">노트</a> | <a href="/cascade/roadmap/">로드맵</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">문서</a> | <a href="/codesys/install/">설치</a> | <a href="/releases/codesys-0-3-15/">노트</a> | <a href="/codesys/roadmap/">로드맵</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">문서</a> | <a href="/transmitter/install/">설치</a> | <a href="/releases/transmitter-1-4-0/">노트</a> | <a href="/transmitter/roadmap/">로드맵</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/ko/iot/overview/">문서</a> | <a href="/ko/iot/install/">설치</a> | <a href="/ko/releases/#hotloop-core">노트</a> | <a href="/ko/roadmap/">로드맵</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/ko/edge/overview/">문서</a> | <a href="/ko/edge/install/">설치</a> | <a href="/ko/releases/#hotloop-core">노트</a> | <a href="/ko/roadmap/">로드맵</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/ko/gateway/overview/">문서</a> | <a href="/ko/gateway/install/">설치</a> | <a href="/ko/releases/#hotloop-core">노트</a> | <a href="/ko/roadmap/">로드맵</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/ko/relay/overview/">문서</a> | <a href="/ko/relay/install/">설치</a> | <a href="/ko/releases/#hotloop-core">노트</a> | <a href="/ko/roadmap/">로드맵</a> |
+| **HotLoop Flow** | Flow | <a href="/ko/flow/overview/">문서</a> | <a href="/ko/flow/install/">설치</a> | <a href="/ko/releases/#hotloop-flow">노트</a> | <a href="/ko/flow/roadmap/">로드맵</a> |
+| **HotLoop Cascade** | Cascade | <a href="/ko/cascade/overview/">문서</a> | <a href="/ko/cascade/running/">설치</a> | <a href="/ko/releases/#hotloop-cascade">노트</a> | <a href="/ko/cascade/roadmap/">로드맵</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/ko/codesys/overview/">문서</a> | <a href="/ko/codesys/install/">설치</a> | <a href="/ko/releases/codesys-0-3-15/">노트</a> | <a href="/ko/codesys/roadmap/">로드맵</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/ko/transmitter/overview/">문서</a> | <a href="/ko/transmitter/install/">설치</a> | <a href="/ko/releases/transmitter-1-4-0/">노트</a> | <a href="/ko/transmitter/roadmap/">로드맵</a> |
 
 다음 표는 코어 네 제품을 비교합니다.
 
