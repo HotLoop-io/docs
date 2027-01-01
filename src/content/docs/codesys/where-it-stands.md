@@ -9,15 +9,15 @@ editUrl: false
 
 Before you put HotLoop beside a PLC, you want to know what it has really been run against. This page lists what is published and what has been proven.
 
-## What is published, and where to pull it
+## Pull the published chart and provisioner image
 
-- **The chart.** `hotloop-codesys` 0.3.15 is in the index at `https://hotloop.io/hotloop-codesys/`, published on 2026-12-20, with every earlier version still there beside it. It wraps HotLoop 4.28.0. [The release notes](/releases/codesys-0-3-5/) say what each chart changed, so you know what moved before you install 0.3.15.
+- **The chart.** `hotloop-codesys` 0.3.15 is in the index at `https://hotloop.io/hotloop-codesys/`, published on 2026-12-20, with every earlier version beside it. It wraps HotLoop 4.28.0. [The release notes](/releases/codesys-0-3-5/) say what each chart changed, so you know what moved before you install 0.3.15.
 - **The provisioner image.** `ghcr.io/hotloop-io/hotloop-provision` at 0.3.3 pulls with no login for amd64 and arm64, and the chart runs it.
 - **The App Store listing.** The EmberCORE App Store lists it, and EmberNET installs it onto your tenant.
 
 ## What it has been run against: a real runtime on a k3s node
 
-The test setup is the chart on a k3s node with Store-shaped values. The same node runs a real CODESYS Control for Linux SL 4.22.0.0 runtime with a demo program, plus a HotLoop Edge image. It delivered all of this:
+The chart ran on a k3s node with Store-shaped values. The same node ran a real CODESYS Control for Linux SL 4.22.0.0 runtime with a demo program, and a HotLoop Edge image. It delivered all of this:
 
 - The device, its tags (none writable), its alarm and its screen appeared with no hand step.
 - Every value read good and moved.
@@ -26,8 +26,8 @@ The test setup is the chart on a k3s node with Store-shaped values. The same nod
 - A signed sign-in from the dashboard signed a person in as an operator or an admin. A wrong app, a wrong tenant, an expired one, a wrong issuer and a tampered one were each refused.
 - The published chart renders from the live index with Helm.
 
-HotLoop core's CODESYS driver, the connector under it, is verified live against a CODESYS Control for Linux SL 4.22.0.0 runtime for reads and writes. All of it has also run on bare metal (2026-11-17).
+HotLoop core's CODESYS driver is the connector under it. It is verified live against a CODESYS Control for Linux SL 4.22.0.0 runtime for reads and writes. All of it has also run on bare metal (2026-11-17).
 
 ## One profile makes one screen and any number of devices
 
-A profile makes one screen. It makes one device from `device`, or several of any protocol from `devices`. [The roadmap](/codesys/roadmap/) says what comes next.
+A profile makes one screen, and it makes one device from `device` or several of any protocol from `devices`. [The roadmap](/codesys/roadmap/) says what comes next.

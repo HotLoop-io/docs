@@ -1,13 +1,13 @@
 ---
-title: "HotLoop Edge on the EmberNET docs"
-description: "The docs.embernet.ai pages that cover HotLoop Edge: its App Store listing and every page that mentions it."
+title: "Deploy HotLoop Edge from the EmberNET App Store"
+description: "Find every docs.embernet.ai page on HotLoop Edge, from its App Store listing to the pages that cover deploying it."
 sidebar:
   label: "On the EmberNET docs"
 ---
 
-HotLoop Edge is IoT plus an OPC UA server and Sparkplug B publishing with store and forward. EmberNET packages and deploys it from the App Store, and the EmberNET docs cover that side.
+You can put an edge HMI with an OPC UA server and Sparkplug B publishing on a node from the EmberNET App Store. HotLoop Edge is IoT plus those two, with store and forward, and the EmberNET docs cover how EmberNET packages and deploys it.
 
-Where it is on the EmberNET docs:
+Find HotLoop Edge on the EmberNET docs:
 
 - [HotLoop Edge on EmberNET](https://embernet.ai/docs/app-store/hotloop-edge)
 - [App Store Overview](https://embernet.ai/docs/app-store/overview)
@@ -17,7 +17,7 @@ Where it is on the EmberNET docs:
 - [FUXA on EmberNET](https://embernet.ai/docs/app-store/fuxa)
 - [HotLoop for CODESYS on EmberNET](https://embernet.ai/docs/app-store/hotloop-codesys)
 
-FUXA reads an Edge over OPC UA, and HotLoop for CODESYS installs it beside a runtime.
+FUXA reads an Edge over OPC UA, while HotLoop for CODESYS installs it beside a runtime.
 
 [Using HotLoop in a business](/business/) covers licensing and how to reach us.
 
