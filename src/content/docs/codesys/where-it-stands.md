@@ -28,6 +28,6 @@ The chart ran on a k3s node with Store-shaped values. The same node ran a real C
 
 HotLoop core's CODESYS driver is the connector under it. It is verified live against a CODESYS Control for Linux SL 4.22.0.0 runtime for reads and writes. All of it has also run on bare metal (2026-11-17).
 
-## One profile makes one screen and any number of devices
+## One profile makes one screen and one or several devices
 
 A profile makes one screen, and it makes one device from `device` or several of any protocol from `devices`. [The roadmap](/codesys/roadmap/) says what comes next.

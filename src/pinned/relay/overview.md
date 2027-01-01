@@ -47,8 +47,8 @@ Updates have been run too. That covers the Quadlet unit's rollback and the opt-i
 
 This binary has been run on bare metal (2026-11-17). Its OPC UA, Modbus, EtherNet/IP and S7comm drivers are the same code the Gateway runs.
 
-Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
+Install HotLoop Relay and your next uplink outage leaves a backfilled record, not a hole: [install it on a box beside your machines](/relay/install/). Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
 
-## License
+## Use the Relay free under the HotLoop Source License
 
 The Relay is under the HotLoop Source License Agreement 1.0, like every HotLoop product. Under the HotLoop Source License Agreement 1.0, it is free to use and source available. Each version converts to AGPL-3.0 or later four years after its release. Home use is free, and so is use by schools, nonprofits and government bodies for their own operations. [The License page](/license/) has the text.

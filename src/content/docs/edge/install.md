@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-You can have Edge reading your machine the same hour, and two install paths keep it running after the shell that started it is gone. HotLoop Edge first shipped in 4.18.10. The image is `ghcr.io/hotloop-io/hotloop-edge:4.33.1`, built for amd64, arm64 and arm/v7, and the chart is `hotloop-edge` in the same Helm repository as the rest of the lineup. Both pull with no login.
+You can have Edge reading your machine the same hour, and two install paths keep it running after the shell that started it is gone. HotLoop Edge first shipped in 4.18.10. The image is `ghcr.io/hotloop-io/hotloop-edge:4.33.1`, built for amd64, arm64 and arm/v7, and the chart is `hotloop-edge` in the same Helm repository as the rest of the lineup. Both pull with no login. A plain `podman run` is a quick way to kick the tires, and the two paths below are the installs that keep running.
 
 A cluster gets Helm, and an industrial PC or a low-cost box with no cluster gets Podman Quadlet. You choose the database once: TimescaleDB (the default), plain PostgreSQL, or a SQLite file with no database container at all.
 

@@ -41,6 +41,6 @@ Once HotLoop and the node's own runtime both answer, the provisioner sets up the
 - **Your node stays light.** HotLoop uses SQLite on the node's own storage with one replica, so there is no database pod.
 - **Your screens survive a lost link.** Both pods tolerate an unreachable or not-ready node with no time limit, and the tolerations are in the chart. [Where it stands](/codesys/where-it-stands/) says what has been run on a real node.
 
-## Put screens on your PLC today
+## Put screens beside your PLC today
 
-[Install HotLoop for CODESYS](/codesys/install/), read what a [profile](/codesys/profile/) holds, or see [where it stands](/codesys/where-it-stands/) and the [roadmap](/codesys/roadmap/). Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
+HotLoop sits beside the runtime, reads it through its own OPC UA server, and changes nothing in your PLC project but the Symbol Configuration. [Install HotLoop for CODESYS](/codesys/install/), read what a [profile](/codesys/profile/) holds, or see [where it stands](/codesys/where-it-stands/) and the [roadmap](/codesys/roadmap/). Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
