@@ -197,12 +197,6 @@ export const PRE = {
   ],
   'gateway/reports': [
   ],
-  'iot/notifications': [
-    { sub: [ws('HotLoop registers with `alarm.Engine`\'s existing `OnTransition` hook and, when an alarm is **raised**, sends'),
-      'When an alarm is **raised**, HotLoop sends'] },
-    { sub: [ws("**Not a live-reload of the channels.** Channels are read once, from configuration, at process start, the same as `EdgePublishConfig` and `FleetConfig`. Changing `HOTLOOP_NOTIFY_*` needs a restart to take effect, there is no API to add or remove a channel at runtime in this MVP. The escalation policy is the exception: who is told next, and when, is data you edit and it takes effect when you save it (see \"Escalation\")."),
-      '**Channels saved in Settings apply at once.** An admin who saves a destination under Settings rebuilds the alarm channels in place, so the next alarm uses the new target with no restart. `HOTLOOP_NOTIFY_*` seeds those channels at startup, and what is saved in Settings wins. Changing an environment variable still needs a restart. Turning notifications on after a start with `HOTLOOP_NOTIFY_ENABLED` false also needs a restart, because the dispatcher is built only when notifications were on at start. The edge publisher\'s destination applies on restart, because it owns a queue file and a Sparkplug node. The escalation policy is data you edit, and it takes effect when you save it (see "Escalation").'] },
-  ],
   'edge/edge-publish': [
     { sub: [ws('from about 160 bbolt commits a second at eight pages each'), 'from about 160 queue commits a second at eight pages each'] },
     { sub: [ws("bbolt's file is the data plus page"), "The queue's file is the data plus page"] },
@@ -939,9 +933,6 @@ add('flow/overview',
   { sub: [/Know what these aren't\.[\s\S]*?between runs\./, "The HTTP row runs through the whole HTTP stack, because that is what a client of your flow sees. Under saturation every runtime queues and the queue sets the tail, so p99 moves more than p50 between runs."] },
   { sub: [ws('The same flow and the same commands, 2026-10-22, on a low-cost ARM board (8 GB, four Cortex-A76 cores) with its clock capped at 2.0 GHz, running the published `2.2.0` arm64 image as a pod with nothing else on the node but cluster DaemonSets. Three runs, range printed.'), 'The same flow and the same commands ran on 2026-10-22 on a low-cost ARM board (8 GB, four Cortex-A76 cores) with its clock capped at 2.0 GHz. It ran the published `2.2.0` arm64 image as a pod, alone on the node apart from cluster services. Each result is three runs, with the range printed.'] },
   { sub: [/The last row is the honest one[\s\S]*?for the rest\./, "Held at full load for 600 seconds, the board still served 11.4k requests a second. It reached its soft temperature limit in under a minute and throttled from about two minutes in. For the rest it ran at 83 to 86 C with the clock at 1.5 to 1.7 GHz."] },
-);
-add('iot/notifications',
-  { sub: [/^### The iPhone caveat$/m, '### How iPhone alerts work'] },
 );
 add('iot/sun',
   { sub: [ws('The flat-horizon caveat: these are for a sea-level horizon.'), 'Sun times are set for a sea-level horizon.'] },
