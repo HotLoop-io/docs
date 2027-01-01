@@ -3,13 +3,13 @@ title: "Vær og værstasjon"
 description: "En værstasjon på taket som én entitet, med duggpunkt, varmeindeks og vindkjøling regnet ut på boksen, uten skytjeneste."
 ---
 
-En værstasjon på taket av anlegget, som én ting på skjermen. HotLoop ringer ingen for å finne ut at det regner. Stasjonen sier det: en Ecowitt eller en Tempest over MQTT, en Davis eller en Vaisala over Modbus, hva som helst over OPC UA. En måling fra en av dem er allerede en tag, og en vær-entitet er taggene til én stasjon, hver i sin rolle: temperaturen, fuktigheten, trykket, vinden, regnet og sollyset.
+En værstasjon på taket av anlegget vises som én ting på skjermen. HotLoop ringer ingen for å finne ut at det regner, fordi stasjonen sier det. En Ecowitt eller en Tempest rapporterer over MQTT. En Davis eller en Vaisala rapporterer over Modbus, og alt annet rapporterer over OPC UA. En avlesning fra noen av dem er allerede en tag. En weather-entity er taggene til én stasjon, hver i sin rolle. Rollene er temperatur, fuktighet, trykk, vind, regn og sollys.
 
-Ingen værtjeneste, ingen API-nøkkel, ikke noe internett. Et anlegg som mistet oppkoblingen for tre uker siden viser fortsatt temperaturen på sitt eget tak. (For hvor solen står, se [solen](/nb/iot/sun/); den regnes ut fra anleggets breddegrad og lengdegrad og trenger ingen stasjon i det hele tatt.)
+Ingen værtjeneste, ingen API-nøkkel, ingen internettforbindelse. Et anlegg der opplinken døde for tre uker siden, viser fortsatt temperaturen på sitt eget tak. For hvor solen står, se [solen](/nb/iot/sun/). HotLoop regner det ut fra anleggets breddegrad og lengdegrad, så den trenger ingen stasjon i det hele tatt.
 
-## Slik bygger du en
+## Bygg en stasjon ved å navngi taggene
 
-En vær-entitet lages på samme måte som en motor (se [Entiteter](/nb/iot/entities/#sammensatt-utstyr)): en administrator navngir taggene. På Entiteter-skjermen, Nytt utstyr, Vær. Eller over API-et:
+En admin bygger en weather-entity slik en motor bygges (se [Entities](/nb/iot/entities/#sammensatt-utstyr)): ved å navngi taggene. På Entities-skjermen velger du New equipment, så Weather. Eller bruk API-et:
 
 ```json
 POST /api/entities
@@ -25,7 +25,7 @@ POST /api/entities
 }
 ```
 
-Bare `temperature` er påkrevd. En stasjon uten regnmåler har ingen `rain_rate` og viser ingen regnrad. Hver rolle tar en tall-tag, og ingen av dem skrives: en stasjon leses, den kommanderes aldri, så ingen tag må armeres og entiteten tar ingen tjeneste.
+Bare `temperature` er påkrevd. En stasjon uten regnmåler har ingen `rain_rate` og viser ingen regnrad. Hver rolle tar en tall-tag, og ingen av dem skrives. En stasjon leses og styres aldri, så ingen tag trenger å armeres og entityen tar ingen tjeneste.
 
 | Rolle | <span class="sr-only">Detaljer</span> | Attributt den lager |
 |---|---|---|
@@ -40,11 +40,11 @@ Bare `temperature` er påkrevd. En stasjon uten regnmåler har ingen `rain_rate`
 | `solar_radiation` | sollys på sensoren, vanligvis i W/m² | `solar_radiation` |
 | `uv_index` | UV-indeksen | `uv_index` |
 
-Hvert attributt har også `<name>_unit` med enheten til taggen sin, så en skjerm aldri må gjette om trykket er i hPa eller inHg.
+Hvert attributt har også `<name>_unit` med enheten til taggen sin. En skjerm trenger aldri å gjette om trykket er i hPa eller inHg.
 
-## Hva som regnes ut på boksen
+## Duggpunkt, varmeindeks og vindavkjøling regnes ut på boksen
 
-Tre verdier en stasjon sjelden sender, regnet ut fra egne målinger:
+En stasjon sender sjelden tre verdier, så HotLoop regner dem ut fra sine egne avlesninger:
 
 | Attributt | Fra | Hvordan |
 |---|---|---|
@@ -52,28 +52,48 @@ Tre verdier en stasjon sjelden sender, regnet ut fra egne målinger:
 | `heat_index` | temperatur, fuktighet | Rothfusz-regresjonen til National Weather Service med de to publiserte justeringene. Den finnes bare fra 80 °F (26,7 °C) og opp, fordi det er der NWS slutter å bruke den |
 | `wind_chill` | temperatur, vindhastighet | NWS-indeksen fra 2001. Den finnes bare ved 50 °F (10 °C) eller lavere med vind over 3 mph, området den ble tilpasset |
 
-De kommer tilbake i temperaturens egen enhet, så en stasjon i grader Fahrenheit får et duggpunkt i grader Fahrenheit. Temperaturenhetene HotLoop konverterer er °C, °F og K, og vindenhetene m/s, km/h, mph, knop og ft/s, lest fra taggens enhet. En temperatur-tag uten enhet konverteres ikke ved å gjette: entitetens egen `unit_of_measurement` kan si hva den er, og uten noen av delene regnes ingenting ut fra den.
+De kommer tilbake i temperaturens egen enhet. En stasjon i grader Fahrenheit får et duggpunkt i grader Fahrenheit. HotLoop konverterer disse enhetene, og den leser dem fra taggens enhet:
 
-Det er ikke en feil at varmeindeksen og vindkjølingen mangler. Under 80 °F finnes det ingen varmeindeks, og i stille eller varm luft finnes det ingen vindkjøling, så kortet har ingen rad for dem.
+* Temperatur: °C, °F og K.
+* Vind: m/s, km/h, mph, knop og ft/s.
 
-## En manglende måling er ikke null
+En temperatur-tag uten enhet konverteres ikke ved å gjette. Entityens egen `unit_of_measurement` kan si hva den er, og uten noen av dem regnes ingenting ut fra den.
 
-En vær-entitet er aldri optimistisk, og fyller aldri et hull med et tall.
+En manglende varmeindeks eller vindavkjøling er ikke en feil:
+
+* Under 80 °F finnes ingen varmeindeks.
+* I stille eller varm luft finnes ingen vindavkjøling.
+
+Kortet har ingen rad for noen av dem.
+
+## En manglende avlesning vises aldri som null
+
+En weather-entity er aldri optimistisk, og den fyller aldri et hull med et tall:
 
 * En sensor som ikke er bundet, er ikke en rad.
-* En sensor som er bundet, men ikke kan leses akkurat nå (taggen er dårlig, enheten er nede, ingenting har kommet ennå), utelates fra attributtene og nevnes i `unavailable`. Kortet sier **Utilgjengelig** der tallet ville stått.
-* En måling som ikke kan være en måling, behandles på samme måte: en fuktighet over 105 prosent, en retning utenfor 0 til 360 grader, et negativt regn eller en negativ vindhastighet. En fuktighet på 101 eller 102, som en sensor i tåke leser, vises som
-  100. En pyranometers lille negative måling om natten vises som 0.
-* En verdi som regnes ut fra en utilgjengelig måling, er også utilgjengelig, og nevnes: ingen fuktighet betyr ingen `dew_point` og ingen `heat_index`.
-* Kan ikke temperaturen leses, er tilstanden `unknown` (eller `unavailable` når enheten er nede), med vanlig kvalitet, og resten av kortet viser fortsatt det de andre sensorene sier.
+* En bundet sensor som ikke kan leses akkurat nå, navngis i `unavailable` og utelates fra attributtene. Taggen kan være dårlig, enheten kan være nede, eller ingenting har kommet ennå. Kortet sier **Unavailable** der tallet ville stått.
+* En avlesning som ikke kan være en måling, behandles på samme måte. En fuktighet over 105 prosent er en. Det er også en retning utenfor 0 til 360 grader og en negativ nedbør eller vindhastighet.
+* En fuktighet på 101 eller 102, som en sensor i tåke leser, vises som 100. En pyranometers lille negative avlesning om natten vises som 0.
+* En verdi regnet ut fra en avlesning som er utilgjengelig, er utilgjengelig også, og den navngis. Ingen fuktighet betyr ingen `dew_point` og ingen `heat_index`.
+* Hvis temperaturen ikke kan leses, er tilstanden `unknown`. Den er `unavailable` når enheten er nede. Resten av kortet viser fortsatt hva de andre sensorene sier.
 
-## På skjermen
+## Én flis viser hver avlesning stasjonen gir
 
-På Entiteter-skjermen er en værstasjon én flis: temperaturen i stor skrift, og under den en rad for hver måling stasjonen gir, i fast rekkefølge (fuktighet, trykk, vind, vindretning, vindkast, regnrate, regn i dag, sollys, UV-indeks, duggpunkt, varmeindeks, vindkjøling). Temperaturen har den vanlige trendlinjen. Kortet leses på alle språkene grensesnittet har, og settes opp fra høyre mot venstre på arabisk.
+En værstasjon er én flis på Entities-skjermen. Den viser temperaturen med stor skrift, så en rad for hver avlesning i en fast rekkefølge:
 
-## MCP
+* Fuktighet.
+* Trykk.
+* Vind og vindretning.
+* Vindkast.
+* Regnrate og regn i dag.
+* Sollys og UV-indeks.
+* Duggpunkt, varmeindeks og vindavkjøling.
 
-Agenter leser og bygger en stasjon med verktøyene hver entitet har, og ett som forteller dem hva en stasjon tar:
+Temperaturen har den vanlige trendlinja. Kortet leses på hvert språk brukergrensesnittet har, og det legges ut fra høyre mot venstre på arabisk.
+
+## Agenter leser og bygger en stasjon gjennom fem MCP-verktøy
+
+Agenter bruker verktøyene hver entity har, pluss ett som lister hva en stasjon tar:
 
 | Verktøy | Gjør |
 |---|---|
@@ -83,10 +103,10 @@ Agenter leser og bygger en stasjon med verktøyene hver entitet har, og ett som 
 | `list_entities` | Finner stasjoner med `domain: weather` |
 | `delete_entity` | Fjerner én |
 
-`call_service` på en vær-entitet avvises: den tar ingen tjeneste.
+`call_service` på en weather-entity avvises, fordi den ikke tar noen tjeneste.
 
-## Det du får
+## Hva du får fra en værstasjon
 
 * **Din egen stasjons målinger.** Vær er det stasjonen din måler, uten en prognosetjeneste imellom.
-* **Historikken er taggens.** Trendlinjen på flisen er temperaturtaggens, og alle andre tagger ligger i historianen som alle andre.
+* **Historikken er taggens.** Trendlinja på flisen er temperatur-taggens. Hver annen tag ligger i historian som alle andre.
 * **Stasjonen kommer først som tagger.** Legg til enheten (MQTT, Modbus eller OPC UA) og bind deretter taggene.

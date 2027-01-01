@@ -3,13 +3,13 @@ title: "Thời tiết"
 description: "Một trạm thời tiết trên mái là một thực thể, với điểm sương, chỉ số nhiệt và chỉ số rét do gió tính ngay trên hộp, không gọi dịch vụ đám mây nào."
 ---
 
-Một trạm thời tiết trên mái nhà máy, hiện ra trên màn hình như một thứ duy nhất. HotLoop không gọi điện cho ai để biết trời đang mưa. Trạm sẽ cho biết: một Ecowitt hoặc Tempest qua MQTT, một Davis hoặc Vaisala qua Modbus, bất cứ thứ gì qua OPC UA. Một số đọc từ bất kỳ thiết bị nào trong số đó đã là một tag, và thực thể thời tiết là các tag của một trạm, mỗi tag giữ một vai trò: nhiệt độ, độ ẩm, áp suất, gió, mưa và ánh nắng.
+Một trạm thời tiết trên mái nhà máy hiện ra như một thứ trên màn hình. HotLoop không gọi điện cho ai để biết trời đang mưa, vì trạm nói vậy. Ecowitt hoặc Tempest báo qua MQTT. Davis hoặc Vaisala báo qua Modbus, và bất cứ thứ gì khác báo qua OPC UA. Số đọc từ bất kỳ cái nào trong số đó đã là một tag. Thực thể thời tiết là các tag của một trạm, mỗi cái trong vai trò của nó. Các vai trò là nhiệt độ, độ ẩm, áp suất, gió, mưa và ánh nắng.
 
-Không dịch vụ thời tiết, không khóa API, không internet. Một địa điểm mất đường truyền lên từ ba tuần trước vẫn hiển thị nhiệt độ trên mái của chính nó. (Về vị trí mặt trời, xem [mặt trời](/vi/iot/sun/); vị trí này được tính từ vĩ độ và kinh độ của địa điểm và không cần trạm nào cả.)
+Không dịch vụ thời tiết, không khóa API, không internet. Một site mà uplink đã chết ba tuần trước vẫn hiện nhiệt độ trên mái của chính nó. Để biết mặt trời ở đâu, xem [mặt trời](/vi/iot/sun/). HotLoop tính điều đó từ vĩ độ và kinh độ của site, nên không cần trạm nào cả.
 
-## Tạo một trạm
+## Dựng một trạm bằng cách nêu tên các tag của nó
 
-Một thực thể thời tiết được tạo giống như một động cơ (xem [Thực thể](/vi/iot/entities/#thiết-bị-ghép)): quản trị viên đặt tên các tag. Trên màn hình Thực thể, chọn Thiết bị mới, Thời tiết. Hoặc qua API:
+Admin dựng thực thể thời tiết theo cách dựng một động cơ (xem [Thực thể](/vi/iot/entities/#thiết-bị-ghép)): bằng cách nêu tên các tag. Trên màn hình Entities, chọn New equipment, rồi Weather. Hoặc dùng API:
 
 ```json
 POST /api/entities
@@ -25,7 +25,7 @@ POST /api/entities
 }
 ```
 
-Chỉ `temperature` là bắt buộc. Trạm không có máy đo mưa thì không có `rain_rate` và không hiển thị dòng mưa. Mỗi vai trò nhận một tag số và không vai trò nào được ghi: trạm chỉ được đọc, không bao giờ bị ra lệnh, nên không tag nào cần kích hoạt và thực thể không nhận dịch vụ.
+Chỉ `temperature` là bắt buộc. Trạm không có thước đo mưa thì không có `rain_rate` và không hiện hàng mưa. Mỗi vai trò nhận một tag số, và không cái nào được ghi. Trạm chỉ đọc và không bao giờ bị ra lệnh, nên không tag nào cần kích hoạt và thực thể không nhận service.
 
 | Vai trò | <span class="sr-only">Chi tiết</span> | Thuộc tính tạo ra |
 |---|---|---|
@@ -40,11 +40,11 @@ Chỉ `temperature` là bắt buộc. Trạm không có máy đo mưa thì khôn
 | `solar_radiation` | ánh nắng trên cảm biến, thường tính bằng W/m² | `solar_radiation` |
 | `uv_index` | chỉ số UV | `uv_index` |
 
-Mỗi thuộc tính còn có `<name>_unit` với đơn vị của tag đó, để màn hình không bao giờ phải đoán áp suất đang tính bằng hPa hay inHg.
+Mỗi thuộc tính cũng mang `<name>_unit` với đơn vị của tag. Màn hình không bao giờ phải đoán áp suất tính bằng hPa hay inHg.
 
-## Những gì được tính trên hộp
+## Điểm sương, chỉ số nhiệt và gió lạnh được tính ngay trên hộp
 
-Ba giá trị mà một trạm hiếm khi gửi, được tính từ chính các số đọc của nó:
+Một trạm hiếm khi gửi ba giá trị, nên HotLoop tính chúng từ các số đọc của chính nó:
 
 | Thuộc tính | Từ | Cách tính |
 |---|---|---|
@@ -52,28 +52,48 @@ Ba giá trị mà một trạm hiếm khi gửi, được tính từ chính các
 | `heat_index` | nhiệt độ, độ ẩm | Hồi quy Rothfusz của Cơ quan Thời tiết Quốc gia Hoa Kỳ (NWS) với hai điều chỉnh đã công bố. Chỉ có từ 80 °F (26,7 °C) trở lên, vì đó là nơi NWS thôi dùng nó |
 | `wind_chill` | nhiệt độ, tốc độ gió | Chỉ số NWS năm 2001. Chỉ có ở 50 °F (10 °C) trở xuống với gió trên 3 mph, khoảng mà nó được hiệu chỉnh |
 
-Chúng được trả về theo đơn vị riêng của nhiệt độ, nên một trạm dùng độ Fahrenheit sẽ có điểm sương tính bằng độ Fahrenheit. Các đơn vị nhiệt độ HotLoop quy đổi là °C, °F và K, còn đơn vị gió là m/s, km/h, mph, hải lý/giờ và ft/s, đọc từ đơn vị của tag. Tag nhiệt độ không có đơn vị sẽ không được quy đổi bằng cách đoán: `unit_of_measurement` của chính thực thể có thể cho biết đơn vị, và nếu không có cả hai thì không tính gì từ nó.
+Chúng trả về theo đơn vị của nhiệt độ. Trạm tính bằng độ Fahrenheit nhận điểm sương bằng độ Fahrenheit. HotLoop quy đổi các đơn vị này, và đọc chúng từ đơn vị của tag:
 
-Việc thiếu chỉ số nhiệt và chỉ số rét do gió không phải là lỗi. Dưới 80 °F không có chỉ số nhiệt, và trong không khí lặng hay ấm thì không có chỉ số rét do gió, nên thẻ không có dòng cho chúng.
+* Nhiệt độ: °C, °F và K.
+* Gió: m/s, km/h, mph, knot và ft/s.
 
-## Số đọc bị thiếu không phải là số không
+Tag nhiệt độ không có đơn vị không được quy đổi bằng cách đoán. `unit_of_measurement` của chính thực thể có thể nói nó là gì, và không có cả hai thì không gì được tính từ nó.
 
-Một thực thể thời tiết không bao giờ lạc quan, và không bao giờ lấp chỗ trống bằng một con số.
+Thiếu chỉ số nhiệt hay gió lạnh không phải là thất bại:
+
+* Dưới 80 °F không có chỉ số nhiệt.
+* Trong không khí lặng hoặc ấm không có gió lạnh.
+
+Thẻ không có hàng cho cái nào.
+
+## Số đọc thiếu không bao giờ hiện là số không
+
+Thực thể thời tiết không bao giờ lạc quan, và không bao giờ lấp chỗ trống bằng một con số:
 
 * Cảm biến chưa được gắn thì không có dòng.
-* Cảm biến đã gắn nhưng hiện không đọc được (tag của nó xấu, thiết bị của nó ngừng hoạt động, chưa có gì đến) sẽ bị bỏ khỏi các thuộc tính và được nêu tên trong `unavailable`. Thẻ ghi **Không khả dụng** ở chỗ lẽ ra là con số của nó.
-* Một số đọc không thể là phép đo được xử lý như vậy: độ ẩm trên 105 phần trăm, hướng nằm ngoài 0 đến 360 độ, lượng mưa hoặc tốc độ gió âm. Độ ẩm 101 hoặc 102, mà cảm biến trong sương mù có thể đọc, được hiển thị là
-  100. Số đọc âm nhỏ của một nhật xạ kế vào ban đêm được hiển thị là 0.
-* Một giá trị tính từ số đọc không khả dụng cũng không khả dụng, và được nêu tên: không có độ ẩm thì không có `dew_point` và `heat_index`.
-* Nếu không đọc được nhiệt độ, trạng thái là `unknown` (hoặc `unavailable` khi thiết bị ngừng hoạt động), với chất lượng thông thường, và phần còn lại của thẻ vẫn hiển thị những gì các cảm biến khác báo.
+* Cảm biến gắn kết mà bây giờ không đọc được được nêu tên trong `unavailable` và bị bỏ khỏi các thuộc tính. Tag của nó có thể xấu, thiết bị của nó có thể ngừng, hoặc chưa có gì đến. Thẻ ghi **Unavailable** ở chỗ số của nó.
+* Số đọc không thể là một phép đo được xử lý theo cách tương tự. Độ ẩm trên 105 phần trăm là một trường hợp. Phương vị ngoài 0 đến 360 độ, lượng mưa hay tốc độ gió âm cũng vậy.
+* Độ ẩm 101 hoặc 102, mà cảm biến trong sương mù đọc ra, hiện là 100. Số đọc âm nhỏ của pyranometer ban đêm hiện là 0.
+* Giá trị tính từ số đọc không khả dụng cũng không khả dụng, và được nêu tên. Không có độ ẩm thì không có `dew_point` và `heat_index`.
+* Nếu không đọc được nhiệt độ, trạng thái là `unknown`. Nó là `unavailable` khi thiết bị ngừng. Phần còn lại của thẻ vẫn hiện những gì các cảm biến khác nói.
 
-## Trên màn hình
+## Một ô hiện mọi số đọc mà trạm đưa ra
 
-Trên màn hình Thực thể, một trạm thời tiết là một ô: nhiệt độ cỡ chữ lớn, và bên dưới là một dòng cho mỗi số đọc mà trạm cung cấp, theo thứ tự cố định (độ ẩm, áp suất, gió, hướng gió, gió giật, cường độ mưa, mưa hôm nay, ánh nắng, chỉ số UV, điểm sương, chỉ số nhiệt, chỉ số rét do gió). Nhiệt độ có đường xu hướng quen thuộc. Thẻ được đọc bằng mọi ngôn ngữ của giao diện và bố trí từ phải sang trái trong tiếng Ả Rập.
+Một trạm thời tiết là một ô trên màn hình Entities. Nó hiện nhiệt độ bằng chữ lớn, rồi một hàng cho mỗi số đọc theo thứ tự cố định:
 
-## MCP
+* Độ ẩm.
+* Áp suất.
+* Gió và hướng gió.
+* Gió giật.
+* Lượng mưa tức thời và mưa hôm nay.
+* Ánh nắng và chỉ số UV.
+* Điểm sương, chỉ số nhiệt và gió lạnh.
 
-Các tác nhân đọc và tạo trạm bằng những công cụ mà mọi thực thể đều có, cùng một công cụ cho biết trạm nhận những gì:
+Nhiệt độ có đường xu hướng thông thường. Thẻ hiển thị bằng mọi ngôn ngữ mà UI có, và bố cục từ phải sang trái trong tiếng Ả Rập.
+
+## Agent đọc và dựng một trạm qua năm công cụ MCP
+
+Agent dùng các công cụ mà mọi thực thể có, cộng một công cụ liệt kê những gì trạm nhận:
 
 | Công cụ | Làm gì |
 |---|---|
@@ -83,10 +103,10 @@ Các tác nhân đọc và tạo trạm bằng những công cụ mà mọi th�
 | `list_entities` | Tìm các trạm bằng `domain: weather` |
 | `delete_entity` | Xóa một trạm |
 
-`call_service` trên một thực thể thời tiết bị từ chối: nó không nhận dịch vụ.
+`call_service` trên thực thể thời tiết bị từ chối, vì nó không nhận service.
 
-## Những gì bạn nhận được
+## Bạn nhận được gì từ một trạm thời tiết
 
 * **Số đọc của chính trạm của bạn.** Thời tiết là những gì trạm của bạn đo, không có dịch vụ dự báo xen vào.
-* **Lịch sử là của tag.** Đường xu hướng trên ô là của tag nhiệt độ, và mọi tag khác nằm trong historian như bất kỳ tag nào.
+* **Lịch sử là của tag.** Đường xu hướng trên ô là của tag nhiệt độ. Mọi tag khác nằm trong historian như mọi tag.
 * **Trạm đến trước dưới dạng tag.** Thêm thiết bị của nó (MQTT, Modbus hoặc OPC UA) rồi gắn các tag.

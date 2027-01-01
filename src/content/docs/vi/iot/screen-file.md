@@ -3,19 +3,23 @@ title: "Tệp màn hình"
 description: "Xuất một màn hình Glass ra tệp và nhập vào bản cài đặt khác, với mọi tag, thiết bị và script mà nó nêu được liệt kê và có ánh xạ cho các tên khác nhau."
 ---
 
-Một màn hình là của khách hàng, và nó di chuyển dưới dạng một tệp. Xuất một màn hình Glass từ một bản cài đặt, nhập vào bản khác, và không có gì của nó nằm trong mã của HotLoop: không phải bố cục, không phải tên tag, không phải văn bản. Cùng một tệp chạy được trong HotLoop IoT, Edge và Gateway, vì chúng chạy một bộ màn hình Glass chung ([HotLoop Glass](/vi/iot/dashboards/)).
+Màn hình thuộc về khách hàng, và nó di chuyển dưới dạng một tệp. Xuất màn hình Glass từ một bản cài và nhập vào bản khác. Không gì về nó nằm trong mã của HotLoop: không phải bố cục, không phải tên tag, không phải văn bản. Cùng một tệp chạy trong HotLoop IoT, Edge và Gateway, vì chúng chạy một bộ màn hình Glass ([HotLoop Glass](/vi/iot/dashboards/)).
 
-Relay không có giao diện và không có màn hình. Các màn hình Glass của Flow là một phần của các flow của nó, vốn có phần Nhập và Xuất riêng. Với HotLoop for CODESYS, các màn hình là của Edge.
+Relay không có UI và không có màn hình. Các màn hình Glass của Flow là một phần của các flow của nó, vốn có Import và Export riêng. Với HotLoop for CODESYS, màn hình là của Edge.
 
-## Cách dùng
+## Xuất từ màn hình Glass, nhập ở thanh công cụ
 
-Trên màn hình Glass, **Xuất** (cạnh Sửa, cho màn hình Glass đang hiển thị) lưu `<id>.hotloop-screen.json`. **Nhập** (trên thanh cạnh Màn hình Glass mới) đọc một tệp, cho bạn biết nó cần gì và ở đây thiếu gì, để bạn ánh xạ từng tag, thiết bị, thực thể, script hoặc công thức còn thiếu tới một cái đang có, kiểm tra lại và lưu nó. Việc nhập cần `dashboards.write`, nên đó là việc của quản trị viên. Việc xuất cần `dashboards.read` và màn hình Glass phải là một cái bạn được cung cấp.
+Trên màn hình Glass, **Export** (cạnh Edit) lưu `<id>.hotloop-screen.json`. **Import**, trong thanh cạnh New Glass screen, đọc một tệp. Nó cho bạn biết tệp cần gì và ở đây thiếu gì. Bạn ánh xạ từng tag, thiết bị, thực thể, script hay công thức còn thiếu tới một cái đang có. Sau đó nó kiểm tra lại và lưu.
 
-Qua API là [`GET /api/dashboards/{id}/export`](/vi/iot/api/#get-apidashboardsidexport) và [`POST /api/dashboards/import`](/vi/iot/api/#post-apidashboardsimport), chính là những gì màn hình gọi. Một lần nhập không bao giờ lưu thứ mà việc dựng cùng màn hình Glass đó sẽ từ chối.
+Việc nhập cần `dashboards.write`, nên nó là của admin. Việc xuất cần `dashboards.read`, và màn hình Glass phải là cái được đưa ra cho bạn.
 
-## Tệp
+Qua API, dùng [`GET /api/dashboards/{id}/export`](/vi/iot/api/#get-apidashboardsidexport) và [`POST /api/dashboards/import`](/vi/iot/api/#post-apidashboardsimport). Đó là những gì màn hình gọi. Việc nhập không bao giờ lưu thứ mà việc dựng cùng màn hình Glass đó sẽ từ chối.
 
-JSON UTF-8, tối đa 4 MiB.
+Các màn hình đi kèm HotLoop cũng có dưới dạng tệp màn hình: xem SCREEN-TEMPLATES.md.
+
+## Tệp là JSON thuần, tối đa 4 MiB, với mọi thứ màn hình cần
+
+Tệp là JSON UTF-8, tối đa 4 MiB.
 
 ```json
 {
@@ -41,46 +45,65 @@ JSON UTF-8, tối đa 4 MiB.
 }
 ```
 
-**`format` và `formatVersion`.** `format` luôn là `hotloop-screen`. `formatVersion` là một số nguyên bắt đầu từ 1. Một HotLoop đọc phiên bản của chính nó và các phiên bản cũ hơn, và từ chối phiên bản mới hơn bằng cách nêu tệp là phiên bản nào và nó đọc được phiên bản nào. Một trường được thêm vào tệp là một phiên bản mới, vì trình đọc từ chối một trường nó không biết: một trường bị bỏ mà không nói gì còn tệ hơn một lời từ chối. Đây là phiên bản 1.
+**`format` và `formatVersion`.** `format` luôn là `hotloop-screen`, và `formatVersion` là một số nguyên từ 1. HotLoop đọc phiên bản của chính nó và cũ hơn. Nó từ chối phiên bản mới hơn và nói tệp là phiên bản nào và nó đọc phiên bản nào. Trường được thêm vào tệp là phiên bản mới, vì trình đọc từ chối trường nó không biết và trường bị bỏ lặng lẽ còn tệ hơn từ chối. Đây là phiên bản 1.
 
-**`exported`.** Sản phẩm và phiên bản nào đã ghi nó, và khi nào. Dành cho người đọc tệp. Không có gì được quyết định từ đó: các loại thẻ quyết định liệu một HotLoop có hiển thị được màn hình hay không, và một loại thẻ không biết bị từ chối kèm tên.
+**`exported`.** Nó cho biết sản phẩm và phiên bản nào đã ghi tệp, và khi nào. Nó dành cho người đọc tệp. Không gì được quyết định từ nó. Các loại thẻ quyết định HotLoop có hiển thị được màn hình không, và loại thẻ không biết bị từ chối theo tên.
 
-**`screen`.** Màn hình Glass như API màn hình Glass lưu giữ, không có sổ sách riêng của bản cài (`version`, `updatedBy`, `createdAt`, `updatedAt`). `description` được bỏ khi trống. Các thẻ xếp theo thứ tự đọc, mỗi thẻ có kích thước của nó (`w` trên 12 cột, `h` theo hàng) và `config` của nó, đúng như [HotLoop Glass](/vi/iot/dashboards/#các-thẻ) mô tả từng loại. Bố cục chính là vậy: một dòng các thẻ, không bao giờ là tọa độ điểm ảnh. Một thẻ symbols đặt các ký hiệu của nó theo điểm ảnh trên trang riêng của nó, bên trong config, và các đường ống của nó (cái gì nối điểm kết nối nào của ký hiệu nào, trong môi chất nào, và tag mà nó chảy theo) nằm trong config bên cạnh. Một tuyến đường không bao giờ nằm trong tệp: trang tính lại nó ở bất cứ nơi nào màn hình được mở, nên một P&ID quay về được vẽ đúng như lúc nó đi.
+**`screen`.** Đó là màn hình Glass như API màn hình Glass giữ, không kèm sổ sách riêng của bản cài. Sổ sách đó là `version`, `updatedBy`, `createdAt` và `updatedAt`. `description` được bỏ khi trống.
 
-**Tài nguyên nằm bên trong.** Một mặt bằng trên thẻ bản đồ và nền của thẻ biểu tượng là các data URL PNG base64 trong `config` của thẻ, nên một tệp là toàn bộ màn hình, và gửi nó cũng là gửi cả hình ảnh. Giới hạn là của màn hình Glass: 700 KB mỗi hình và 2 MiB mỗi màn hình.
+Các thẻ theo thứ tự đọc. Mỗi thẻ có kích thước (`w` trên 12 cột, `h` theo hàng) và `config` của nó, đúng như [HotLoop Glass](/vi/iot/dashboards/#các-thẻ) mô tả từng loại.
 
-**Liên kết giữa các màn hình.** `screen` của một thẻ `machine` và một liên kết markdown dạng `[text](screen:dryer-5)` gọi tên một màn hình Glass khác bằng id. Chúng không nằm trong `requires` và việc nhập không kiểm tra chúng, vì các màn hình của một nhà máy được nhập theo thứ tự bất kỳ; khi màn hình không có ở đó, hoặc không được cung cấp cho người dùng, ô và liên kết hiển thị như văn bản thường. Tệp màn hình giữ nguyên các id như đã viết, nên hãy nhập những màn hình mà một ô mở ra bằng cùng các id đó.
+Bố cục là một dòng các thẻ, không bao giờ là tọa độ pixel. Thẻ ký hiệu đặt các ký hiệu của nó theo pixel trên trang riêng, trong config của nó. Các đường ống của nó nằm trong config cạnh chúng. Một đường ống ghi cái gì nối điểm kết nối nào của ký hiệu nào, trong môi chất nào, và tag mà nó chảy theo. Đường đi không bao giờ nằm trong tệp. Trang tính lại nó ở bất cứ nơi nào màn hình mở, nên P&ID trở lại được vẽ như khi nó đi.
 
-**`requires`.** Những gì màn hình cần từ bản cài đặt nơi nó đến, tính từ các thẻ: mọi tag nó đọc (với kiểu và đơn vị nó có ở nơi được xuất, và liệu một nút hay giá trị đặt có ghi vào nó không) và các id thực thể, script, công thức, thiết bị và thiết bị máy móc mà các thẻ nêu. Nó dành cho con người và cho các công cụ muốn xem trước khi nhập. Việc nhập tính lại từ các thẻ và không bao giờ tin khối này. Khi kiểu của một tag trong tệp khác với tag nơi nó đến, đó là một cảnh báo.
+**Tài nguyên nằm bên trong.** Sơ đồ mặt bằng trên thẻ bản đồ và nền của thẻ ký hiệu là data URL PNG base64. Chúng nằm trong `config` của thẻ. Một tệp là cả màn hình, nên gửi nó là gửi cả hình. Giới hạn là của màn hình Glass: 700 KB mỗi hình và 2 MiB mỗi màn hình.
 
-**Bảng treo tường không được xuất.** Nó là các đồng hồ đo được ghim của một bản cài đặt, không phải một bố cục. Xuất nó cho ra `400`, và một tệp có `kind` là `wall` bị từ chối.
+**Liên kết giữa các màn hình.** Thẻ `machine`, với `screen` của nó, và liên kết markdown dạng `[text](screen:dryer-5)` nêu tên một màn hình Glass khác theo id. Chúng không nằm trong `requires`, và việc nhập không kiểm tra chúng. Các màn hình của một nhà máy được nhập theo thứ tự bất kỳ. Nơi màn hình thiếu hoặc không được đưa cho người đó, ô và liên kết hiện dưới dạng văn bản thường. Tệp màn hình giữ id như đã viết. Hãy nhập các màn hình mà một ô mở với cùng id.
 
-**Phân công.** `roles`, `homeFor`, `screens` và `position` nằm trong tệp để một màn hình trở lại như lúc đi. Chúng cũng là phần gắn chặt nhất với một bản cài đặt: tên của một panel thuộc về một màn hình Glass trên một bản cài đặt, và một vai trò có một màn hình chủ. Việc nhập áp dụng chúng, và nói rõ (`assignment`) khi bản cài đặt này đã dành tên màn hình đó hoặc màn hình chủ của vai trò đó cho một màn hình Glass khác. **Bỏ qua các phân công** bỏ `screens` và `homeFor` và giữ `roles`.
+**`requires`.** Nó liệt kê màn hình cần gì từ bản cài nó đáp xuống, tính từ các thẻ:
 
-## Nhập
+* Mọi tag mà màn hình đọc. Mỗi cái đi kèm kiểu và đơn vị nó có nơi được xuất. Nó cũng cho biết nút hay setpoint có ghi vào nó không.
+* Các id thực thể, script, công thức, thiết bị và thiết bị nhà máy mà các thẻ nêu tên.
 
-Các bước kiểm tra chạy theo thứ tự này, và không có gì được lưu cho đến khi tất cả đều qua:
+Nó dành cho người và công cụ muốn xem trước khi nhập. Việc nhập tính lại từ các thẻ và không bao giờ tin khối này. Nơi kiểu của tag trong tệp khác với tag nó đáp xuống, đó là một cảnh báo.
 
-1. **Tệp.** JSON, đúng `format`, một phiên bản mà bản dựng này đọc được, không có trường nào nó không biết, loại `cards`.
-2. **Thay đổi của bạn đối với nó.** Một id hoặc tên mới, không có phân công, và **ánh xạ**: `tags` (khóa đầy đủ sang khóa đầy đủ, như tệp nêu tên tag hoặc như nó đọc được sau khi thiết bị đã chuyển), `devices` (id sang id; cũng chuyển phần thiết bị của mọi tag mà ánh xạ `tags` không nêu, nên chuyển một màn hình từ PLC này sang PLC khác chỉ là một mục), `entities`, `scripts`, `recipes` và `equipment` (id là các số chỉ có nghĩa ở nơi chúng được tạo, nên chúng được ánh xạ từng cái một). Chú giải của một xu hướng đi cùng tag của nó. Một mục ánh xạ mà không thẻ nào dùng là một cảnh báo, vì một ánh xạ không làm gì chính là cách một màn hình cuối cùng vẫn trỏ vào cái cũ.
-3. **Các quy tắc riêng của màn hình Glass.** Id, tên, config của mọi thẻ, kích thước, giới hạn byte, ở dạng được lưu.
-4. **Mọi thứ các thẻ nêu, không sót.** Mỗi tag, thực thể, script, công thức, thiết bị và id thiết bị máy móc còn thiếu đều được liệt kê, không chỉ cái đầu tiên, nên một lượt cho biết cần ánh xạ gì. Một nút hay giá trị đặt trên tag không ghi được là `writable`. Giá trị nút hoặc giới hạn giá trị đặt nằm ngoài phạm vi của tag, và một vai trò không tồn tại, là `screen`.
-5. **Id và các phân công.** Một id đã có người dùng là `exists`, trừ khi bạn yêu cầu **thay thế**, tức là lưu đè lên màn hình Glass đó ở phiên bản hiện tại của nó (nên một lần lưu được thực hiện trong lúc bạn đang xem là `409`, không phải ghi đè).
+**Bảng treo tường không được xuất.** Nó là các đồng hồ được ghim của một bản cài, không phải bố cục. Xuất nó là `400`, và tệp có `kind` là `wall` bị từ chối.
 
-Chạy thử thực hiện tất cả những điều này và không lưu gì. Lần nhập được ghi lại như một sự kiện `config` trên màn hình Glass: ai, từ sản phẩm và phiên bản nào, bao nhiêu thẻ.
+**Phân công.** `roles`, `homeFor`, `screens` và `position` nằm trong tệp, để màn hình trở lại như khi đi. Đó cũng là phần gắn chặt nhất với một bản cài. Tên bảng thuộc về một màn hình Glass trên bản cài, và một vai trò có một trang chủ. Việc nhập áp dụng chúng. Nó nói vậy (`assignment`) khi bản cài này đã giao tên màn hình đó hoặc trang chủ của vai trò đó cho màn hình Glass khác. **Skip the assignments** bỏ `screens` và `homeFor` và giữ `roles`.
 
-## Chuyển một màn hình
+## Việc nhập qua năm kiểm tra trước khi lưu bất cứ gì
 
-Xuất trên bản cài đặt thứ nhất. Trên bản thứ hai, hãy bảo đảm các thiết bị và tag mà màn hình đọc đã tồn tại (chúng mang các địa chỉ thuộc về nhà máy, nên tệp màn hình không mang theo). Nhập. Nếu tên tag khác nhau, hãy ánh xạ chúng trong hộp thoại, hoặc ánh xạ thiết bị nếu chỉ có thiết bị khác. Màn hình mở ra trên bản cài đặt thứ hai đúng như nó đã ở trên bản thứ nhất.
+Không gì được lưu cho đến khi mọi kiểm tra qua:
 
-## Một dự án Perspective
+1. **Tệp.** Nó là JSON, với `format` đúng và phiên bản mà bản build này đọc. Nó không có trường mà bản build này không biết, và loại của nó là `cards`.
+2. **Thay đổi của bạn với nó.** Bạn có thể cho nó id hoặc tên mới, bỏ qua các phân công, và đặt **bản đồ ánh xạ**. Bản đồ có các phần này:
 
-Cả một dự án Ignition Perspective được đưa vào dưới dạng các panel, nhiều màn hình cùng lúc, bằng [cách nhập riêng của nó](/vi/iot/perspective-import/) chứ không qua tệp màn hình. Một panel được xuất và nhập dưới dạng tệp màn hình như mọi thẻ khác.
+* `tags` ánh xạ nguyên khóa sang nguyên khóa. Khóa cũ là tag như tệp nêu tên, hoặc như nó đọc được khi thiết bị đã chuyển.
+* `devices` ánh xạ id sang id. Nó cũng chuyển phần thiết bị của mọi tag mà bản đồ `tags` không nêu. Vì vậy chuyển màn hình từ PLC này sang PLC khác chỉ là một mục.
+* `entities`, `scripts`, `recipes` và `equipment` ánh xạ id từng cái một. Id là những con số chỉ có nghĩa nơi chúng được tạo.
 
-## Một trực quan hóa CODESYS
+Chữ chú giải của xu hướng di chuyển cùng tag của nó. Mục bản đồ mà không thẻ nào dùng là một cảnh báo. Ánh xạ không làm gì là cách một màn hình kết thúc với việc chỉ vào thứ cũ.
 
-Cùng việc nhập đó đọc một trực quan hóa CODESYS (bản xuất gốc của IDE) và tạo màn hình từ đó, nói rõ những gì nó bỏ qua: [Nhập màn hình CODESYS](/vi/iot/codesys-screen-import/).
+3. **Quy tắc riêng của màn hình Glass.** Chúng phủ id, tên, config của từng thẻ, kích thước và giới hạn byte. Chúng được kiểm tra ở dạng được lưu.
+4. **Mọi thứ các thẻ nêu tên, tất cả.** Mỗi tag, thực thể, script, công thức, thiết bị và id thiết bị nhà máy còn thiếu đều được liệt kê, không chỉ cái đầu. Một lượt cho biết cần ánh xạ gì. Nút hoặc setpoint trên tag không ghi được là `writable`. Giá trị nút hoặc giới hạn setpoint ngoài khoảng của tag là `screen`. Vai trò không tồn tại cũng là `screen`.
+5. **Id và các phân công.** Id đã bị chiếm là `exists`, trừ khi bạn yêu cầu **replace**. Replace lưu đè lên màn hình Glass đó ở phiên bản nó có bây giờ. Vì vậy lần lưu được thực hiện trong khi bạn đang xem là `409`, không phải ghi đè.
 
-## Những gì không có trong phiên bản 1
+Lần chạy thử làm tất cả những điều này và không lưu gì. Việc nhập được ghi là sự kiện `config` trên màn hình Glass. Sự kiện nói ai đã nhập, từ sản phẩm và phiên bản nào, và bao nhiêu thẻ.
 
-Các thiết bị và tag mà một màn hình đọc (địa chỉ của chúng là của nhà máy, không phải của màn hình), bảng treo tường, nhiều màn hình trong một tệp, và chữ ký trên tệp. Một tệp là JSON thuần: hãy đọc nó trước khi nhập một tệp mà người khác gửi cho bạn.
+## Chuyển màn hình từ bản cài này sang bản cài khác trong bốn bước
+
+1. Xuất trên bản cài đầu tiên.
+2. Trên bản thứ hai, đảm bảo các thiết bị và tag mà màn hình đọc đã tồn tại. Chúng mang địa chỉ thuộc về nhà máy, nên tệp màn hình không mang chúng.
+3. Nhập. Nếu tên tag khác, ánh xạ chúng trong hộp thoại, hoặc ánh xạ thiết bị nếu chỉ thiết bị khác.
+4. Màn hình mở trên bản cài thứ hai đúng như trên bản đầu.
+
+## Dự án Perspective đến dưới dạng panel
+
+Cả một dự án Ignition Perspective đến dưới dạng panel, nhiều màn hình cùng lúc. Nó dùng [việc nhập riêng của nó](/vi/iot/perspective-import/) chứ không phải tệp màn hình. Panel xuất và nhập dưới dạng tệp màn hình như mọi thẻ khác.
+
+## Một visualization CODESYS đến theo cách tương tự
+
+Cùng việc nhập đó đọc một visualization CODESYS, bản xuất gốc của IDE, và tạo màn hình từ nó. Nó nói những gì đã bỏ: [Nhập màn hình CODESYS](/vi/iot/codesys-screen-import/).
+
+## Phiên bản 1 bỏ thiết bị, tag, bảng treo tường và chữ ký
+
+Phiên bản 1 bỏ các thiết bị và tag mà màn hình đọc. Địa chỉ của chúng là của nhà máy chứ không phải của màn hình. Nó cũng bỏ bảng treo tường, nhiều màn hình trong một tệp, và chữ ký trên tệp. Tệp là JSON thuần, nên hãy đọc nó trước khi nhập tệp bạn được gửi.
