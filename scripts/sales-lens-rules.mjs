@@ -474,10 +474,6 @@ Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a
 
 ## Why it is built this way`] },
   ],
-  'iot/authentication': [
-    { sub: [ws("HotLoop has its own logins, roles and tokens, since 4.4.0. Before that the EmberNet dashboard's reverse proxy and a NetworkPolicy were the whole perimeter, and the actor recorded against a write came from a header the proxy set, spoofable by anything else on the same segment that could reach the port. That is no longer the default. It is still available, deliberately,"),
-      'HotLoop has its own login, since 4.4.0, and every product requires it by default. Running without one is still available, deliberately,'] },
-  ],
   'cascade/overview': [
     { sub: [ws('Nothing is sent anywhere until you name it.'), `Nothing is sent anywhere until you name it.
 
@@ -977,13 +973,6 @@ add('iot/presence',
 add('iot/api',
   { sub: [ws("A phone says where its person is: a position (`latitude`, `longitude`, `accuracyM`) or the zone its own geofence reports (`zone`: a zone id or `not_home`), with an optional `battery` and `source`."), "A phone says where its person is. It sends a position (`latitude`, `longitude`, `accuracyM`). Or it sends the zone its own geofence reports: `zone` is a zone id or `not_home`. It can add a `battery` and a `source`."] },
   { sub: [ws("A fix worse than 200 m that could fall either side of a zone's edge answers `202` with `zoneChanged: false` and leaves the zone where it was."), "A fix worse than 200 m could fall either side of a zone's edge. It answers `202` with `zoneChanged: false`. It leaves the zone where it was."] },
-);
-add('iot/authentication',
-  { sub: [ws("A call on a lock, a cover, a valve or a number from either answers `403` naming the permission, and the refusal is on the entity's record like any other."), "A call on a lock, a cover, a valve or a number from either answers `403` naming the permission. The refusal is on the entity's record like any other."] },
-  { sub: [ws("It signs in as a service account whose permission list is exactly `users.actas`, and sends the person's account name on each call:"), "It signs in as a service account. Its permission list is exactly `users.actas`. It sends the person's account name on each call:"] },
-  { sub: [ws("The call is then Ben's: his permissions decide it, his name is the actor in the write audit and the logbook, and the write's source is `voice`."), "The call is then Ben's. His permissions decide it. His name is the actor in the write audit and the logbook. The write's source is `voice`."] },
-  { sub: [ws("`users.actas` is never part of a role, and a wildcard does not hold it: an admin session cannot be turned into somebody else by a header."), "`users.actas` is never part of a role, and a wildcard does not hold it. An admin session cannot be turned into somebody else by a header."] },
-  { sub: [ws("Any other account that sends `X-HotLoop-Act-As` is refused with `403`, and so is a name that is not an active account, so a call is never quietly made as the wrong person."), "Any other account that sends `X-HotLoop-Act-As` is refused with `403`. So is a name that is not an active account. A call is never quietly made as the wrong person."] },
 );
 add('iot/historian-targets',
   { sub: [ws("On start HotLoop makes a target named by `historian.influx.id` (`influxdb` unless you change it), or updates it when it is already there."), "On start HotLoop makes a target named by `historian.influx.id`. That is `influxdb` unless you change it. If the target is already there, HotLoop updates it."] },
