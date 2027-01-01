@@ -5,23 +5,42 @@ description: "The web UI in English and thirteen more languages, with Arabic lai
 editUrl: false
 ---
 
-The web UI of HotLoop IoT, Edge and Gateway (and HotLoop for CODESYS, which runs the Edge UI) comes in English and 13 more languages: Spanish (es), French (fr), Italian (it), German (de), Norwegian Bokmal (nb), Bulgarian (bg), Greek (el), Korean (ko), Japanese (ja), Vietnamese (vi), Hindi (hi), Simplified Chinese (zh-Hans) and Arabic (ar, laid out right to left).
+An operator who reads the screen in their own language makes fewer mistakes at the panel. The web UI of HotLoop IoT, Edge and Gateway comes in English and 13 more languages. HotLoop for CODESYS runs the Edge UI, so it does too. The languages are:
+
+* Spanish (es), French (fr), Italian (it) and German (de).
+* Norwegian Bokmal (nb), Bulgarian (bg), Greek (el) and Korean (ko).
+* Japanese (ja), Vietnamese (vi), Hindi (hi) and Simplified Chinese (zh-Hans).
+* Arabic (ar), laid out right to left.
 
 Pick one in the language box in the top bar, or on the sign-in card. The choice is kept in this browser. With nothing chosen, the page uses the first of the browser's languages that HotLoop has, and English when none matches. A language is in the picker only when its file is complete.
 
-What follows the language: every word on every screen, the order and marks of numbers (a decimal comma in German, French and Spanish), dates and times (24 hour clock), plural forms (Arabic has six), and the direction of the page. Product and protocol names (HotLoop, Modbus, OPC UA, MQTT, Sparkplug, CODESYS, UniFi) stay as written. Values from the plant, such as tag names, device names, alarm messages somebody typed and error text sent back by the server, are shown as they are.
+The language sets more than the words:
 
-## Built for the people who use it
+* Every word on every screen.
+* The order and marks of numbers, such as a decimal comma in German, French and Spanish.
+* Dates and times, on a 24 hour clock.
+* Plural forms. Arabic has six.
+* The direction of the page.
 
-* Every screen is drawn from one message per sentence, so a language is never half a page of its own words and half English. A language appears in the picker only when every screen is complete.
-* Plurals follow the Unicode CLDR rules for each language, so "1 device", "2 devices" and Arabic's six forms all read the way a native speaker expects.
-* Numbers and dates come from the browser's own formatting for the language you picked, so a German reader sees 1.234,5 and a US reader sees 1,234.5.
-* Switching language redraws every screen at once, with no reload. English is part of the page and loads with it; each other language is fetched only when somebody picks it, so a plant that runs in one language never downloads the other twelve.
-* The layout turns round by itself for Arabic: margins, alignment and spacing all flip with the language.
+Product and protocol names (HotLoop, Modbus, OPC UA, MQTT, Sparkplug, CODESYS, UniFi) stay as written. Values from the plant are shown as they are. That covers tag names, device names, alarm messages somebody typed and error text sent back by the server.
 
-A browser test in the full suite proves it on the real page. It opens HotLoop in each language at a desktop and a phone width and walks every screen. The direction is right, nothing scrolls sideways, no message shows as a placeholder, numbers read the language's way, and the choice survives a reload.
+## Every screen is complete in every language in the picker
 
-## What is not translated
+* Every screen is drawn from one message per sentence. A language is never half a page of its own words and half English. It appears in the picker only when every screen is complete.
+* Plurals follow the Unicode CLDR rules for each language. "1 device", "2 devices" and Arabic's six forms all read the way a native speaker expects.
+* Numbers and dates come from the browser's own formatting for the language you picked. A German reader sees 1.234,5 and a US reader sees 1,234.5.
+* Switching language redraws every screen at once, with no reload, while English loads with the page. Each other language is fetched only when somebody picks it. A plant that runs in one language never downloads the other twelve.
+* The layout turns round by itself for Arabic. Margins, alignment and spacing all flip with the language.
+
+A browser test in the full suite proves it on the real page. It opens HotLoop in each language at a desktop and a phone width and walks every screen. It checks these things:
+
+* The direction is right.
+* Nothing scrolls sideways.
+* No message shows as a placeholder.
+* Numbers read the language's way.
+* The choice survives a reload.
+
+## Server text, docs, and chart values stay in their own words
 
 * Text the server sends: error messages from the API, notification and alarm messages, and the CLI. The UI shows them as they come.
 * The docs, the OPC UA server's names, the MQTT broker and the Helm chart values.

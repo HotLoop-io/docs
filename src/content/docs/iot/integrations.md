@@ -102,9 +102,10 @@ The first two calls save nothing.
 1. **Ask.** `GET /api/integrations` lists every integration and its questions. Each question has a kind (`text`, `number`, `bool`, `choice` or `secret`), a default, and whether it is required. When it only matters after another answer, it has `showWhen`. A screen is drawn from that and nothing else, which is why a new integration needs no new screen.
 2. **Look.** `POST /api/integrations/{id}/probe` takes the answers and checks them. It connects to the real device with the integration's own driver and reports what it is and what it has. The report holds a suggested name, what the device says about itself, and notes worth reading. It also holds every point found as a tag-shaped record with a `sample` of what it read. You can compare that with the number on the machine's own display.
 3. **Keep.** `POST /api/integrations/{id}/setup` takes the same answers and the names of the points to keep.
-   * None named keeps the ones marked `suggested`.
-   * It creates the device and its tags and reloads the runtime, so the device is enabled and polling.
-   * An integration that can lay out a first Glass screen (CODESYS) does so when the request has `"dashboard": true`. It then answers with the Glass screen's id.
+
+* None named keeps the ones marked `suggested`.
+* It creates the device and its tags and reloads the runtime, so the device is enabled and polling.
+* An integration that can lay out a first Glass screen (CODESYS) does so when the request has `"dashboard": true`. It then answers with the Glass screen's id.
 
 Setup looks at the device again instead of trusting the probe. A client's idea of what it found a minute ago is a claim. The points are checked against the device as it is when the device is made. A name that isn't on it is a `400`, not a point skipped, because somebody asked for it by name.
 

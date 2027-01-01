@@ -13,11 +13,11 @@ A bad update should cost you a rollback and nothing else, and it does, because a
 
 ## Why the previous release can always run on the new schema
 
-Every box follows `:stable` and Podman's auto-update moves it. When a release migrates the database and then fails its health check, the update is rolled back. The previous release then starts on the schema the new one left. A migration can't be rolled back with the update. So the previous release has to work on the new schema. The only way to promise that is a new schema that holds everything the old one did, in the same shape. It accepts the same writes.
+Every box follows `:stable` and Podman's auto-update moves it. When a release migrates the database and then fails its health check, the update is rolled back. The previous release then starts on the schema the new one left. A migration can't be rolled back with the update. So the previous release has to work on the new schema. The only way to promise that is a new schema that holds everything the old one did. It has the same shape and accepts the same writes.
 
 Add a column and the old release never looks at it. Drop one and the old release's first query is an error. That happens on a plant, at three in the morning, with nothing left to roll back to.
 
-The Helm chart has the same problem. `helm rollback` puts the old image back but leaves the database where the new one moved it.
+The Helm chart has the same problem. `helm rollback` puts the old image back. It leaves the database where the new one moved it.
 
 ## A change that seems to need a drop is done by adding
 
@@ -56,7 +56,7 @@ HotLoop 4.20.0 or newer against this database (an update to :stable gets
 there), or restore a backup taken by HotLoop 4.18.10 or earlier
 ```
 
-On a box that follows `:stable` the next update fixes it. That is because `:stable` moves to the newest release, which knows every migration. The unit sits "activating" until it does. We leave it there because a box that is down and says why beats a box that is up and wrong.
+On a box that follows `:stable` the next update fixes it. That is because `:stable` moves to the newest release, which knows every migration. The unit sits "activating" until it does. We leave it there because a box that is down and says why beats one that is up and wrong.
 
 The guard runs whether or not the start migrates (`HOTLOOP_DB_MIGRATE`). It also runs on a restore, which opens the database the same way. A database from before the guard has no `app_version` column. It can't hold a migration newer than the release that is reading it, so it starts. The column is added on the first start of a release that has the guard.
 

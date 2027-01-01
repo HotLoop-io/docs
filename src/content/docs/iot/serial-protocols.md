@@ -22,11 +22,13 @@ The driver covers equipment that speaks lines of text or simple frames over a so
 | `serial:/dev/ttyUSB0`, `/dev/ttyUSB0`, `COM3` | a serial port of this box, such as a USB adapter |
 
 3. Pick the options, for example `{"definition":"denon-avr-telnet"}`. Every option is below.
-   * `definition` is the id.
-   * `version` pins a version, and empty is the newest.
-   * `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) overrides the definition's own line settings.
-   * `username`, `password` and `setId` go to the definition's script, which reads them as `opts.username`, `opts.password` and `opts.id`.
-   * `staleSeconds` makes a state older than that read bad.
+
+* `definition` is the id.
+* `version` pins a version, and empty is the newest.
+* `transport` (`type`, `port`, `baud`, `dataBits`, `parity`, `stopBits`) overrides the definition's own line settings.
+* `username`, `password` and `setId` go to the definition's script, which reads them as `opts.username`, `opts.password` and `opts.id`.
+* `staleSeconds` makes a state older than that read bad.
+
 4. Add tags. The address of a tag is a **state** the definition reads (`power`, `volume`). It can also be an **action** the definition sends. Examples are `action:power_on` and `action:output_set?id=3` with fixed parameters. A state is read-only unless an action in the definition says it `sets` it. Then writing the tag sends that action with the value written. Browse lists every state and action of the definition.
 
 The same definition runs unchanged over a socket, a network serial adapter and a USB serial port. Only the address and the line settings change. A device can go silent while its line stays up. HotLoop calls the line down once the device has said nothing for three times its slowest poll. The runtime then reconnects, as it does for every driver.

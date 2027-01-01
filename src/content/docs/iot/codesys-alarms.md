@@ -59,4 +59,4 @@ The alarm manager stamps with a CODESYS TIMESTAMP, and its help gives no unit. I
 
 ## What it has been run against
 
-A real CODESYS Control for Linux SL 4.22.0.0 runtime ran two digital alarms in a class with the `ACK_REP_ACK` method. The HotLoop Alarms library was installed the way a customer has it. The first alarm ran the whole path. HotLoop raised it when its variable tripped, and an acknowledge in HotLoop read back as active and acknowledged in the PLC's table. After the reset, HotLoop showed it waiting for its confirm. A confirm in HotLoop emptied the PLC's table while HotLoop showed normal. The second alarm ran the other order.
+A real CODESYS Control for Linux SL 4.22.0.0 runtime ran two digital alarms. They sit in a class with the `ACK_REP_ACK` method. The HotLoop Alarms library was installed the way a customer has it. The first alarm ran the whole path. HotLoop raised it when its variable tripped. An acknowledge in HotLoop read back as active and acknowledged in the PLC's table. After the reset, HotLoop showed it waiting for its confirm. A confirm in HotLoop emptied the PLC's table while HotLoop showed normal. The second alarm ran the other order.

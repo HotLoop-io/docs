@@ -5,22 +5,28 @@ description: "Add any ONVIF camera, encoder or NVR with its address and login. G
 editUrl: false
 ---
 
-Any IP camera, encoder or NVR that speaks ONVIF joins HotLoop with its address and login. You get its make and firmware. You get a live stream address and snapshot for every profile, and pan, tilt and zoom. The camera's own events (motion, tamper, a digital input) arrive as tags. They reach the logbook the second they happen. A person can arm a camera to move, go to a preset or stop. An alarm in HotLoop can do the same.
+Any IP camera, encoder or NVR that speaks ONVIF joins HotLoop with its address and login. You get:
 
-## Find them
+* Its make and firmware.
+* A live stream address and snapshot for every profile.
+* Pan, tilt and zoom.
+* The camera's own events as tags and in the logbook, the second they happen: motion, tamper and a digital input.
+
+A person can arm a camera to move, go to a preset or stop. An alarm in HotLoop can do the same.
+
+## Find every camera on the network in one call
 
 `POST /api/onvif/discover` sends the standard ONVIF probe from every network interface. It lists each camera that answers: its address, name, hardware and the profiles (S, T, G) it supports. It adds nothing. Add the one you want as a device with the protocol `onvif`.
 
-## Add one
+## Add a camera in three steps
 
 1. Add a device with the protocol `onvif` and the camera's address. Use `192.168.1.50`, `192.168.1.50:8080`, or the full device service URL.
-2. Put its login in the device options: `{"username":"...","password":"..."}`. The
-   password is stored encrypted like every device password.
+2. Put its login in the device options: `{"username":"...","password":"..."}`. The password is stored encrypted like every device password.
 3. The tags add themselves. Nothing is armed for writing until a person arms it.
 
 HotLoop reaches every service of a camera at the address you gave. A camera behind NAT or in a container often reports an address nobody else can reach. If a camera really does have its services on different hosts, add `"keepXAddrHosts":true`.
 
-## What you get
+## Every camera gives you four groups of tags
 
 | Tag | What it is |
 |---|---|
@@ -29,10 +35,9 @@ HotLoop reaches every service of a camera at the address you gave. A camera behi
 | `ptz.<token>.pan`, `.tilt`, `.zoom`, `.moving` | where a PTZ camera is pointing, in ONVIF's own -1 to 1 range |
 | `event.<topic>\|<source>\|<item>` | what the camera says is happening |
 
-Cameras that have Media2 (Profile T) are read through it, and the rest through
-Media. A camera that offers only the older capabilities call is read through that.
+Cameras that have Media2 (Profile T) are read through it, and the rest through Media. A camera that offers only the older capabilities call is read through that.
 
-## Move it
+## Move the camera with a write
 
 | Write | To |
 |---|---|
@@ -41,19 +46,17 @@ Media. A camera that offers only the older capabilities call is read through tha
 | `ptz.<token>.goto_preset` | a preset's name or token |
 | `ptz.<token>.stop`, `.home` | `true`: stop, or go to the home position |
 
-## Pictures
+## Fetch a picture when you ask for it
 
-`GET /api/onvif/<device>/profiles/<token>/snapshot` returns the camera's current
-JPEG, fetched when you ask, with the camera's own login. A Glass screen can show it, an
-automation can attach it to a notification.
+`GET /api/onvif/<device>/profiles/<token>/snapshot` returns the camera's current JPEG. HotLoop fetches it when you ask, with the camera's own login. A Glass screen can show it, and an automation can attach it to a notification.
 
-## Events
+## Motion and tamper reach the logbook the second they happen
 
-HotLoop subscribes to the camera's event service and keeps the subscription alive. It makes a new one if the camera drops it. A camera that holds state (motion now, an input's level) tells HotLoop the state when the subscription starts. So a tag is right from the first second. Every change after is in the logbook under the camera: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
+HotLoop subscribes to the camera's event service and keeps the subscription alive. It makes a new one if the camera drops it. A camera that holds state, such as motion now, tells HotLoop that state when the subscription starts. A tag is right from the first second. Every change after is in the logbook under the camera: "Acme Cam-9 RuleEngine/CellMotionDetector/Motion (Rule=MyMotionDetectorRule): IsMotion=true".
 
 ## Recording to the node
 
-A camera can be recorded to the node's own disk, with nothing sent anywhere. Set one to record and the node opens the camera's stream (RTSP, over TCP, H.264 or H.265). It writes MP4 files as the stream arrives. There is no ffmpeg and no transcoding. A camera costs the node the network it uses and the disk it fills.
+A camera can be recorded to the node's own disk, with nothing sent anywhere. Set one to record and the node opens the camera's stream (RTSP, over TCP, H.264 or H.265). It writes MP4 files as the stream arrives, with no ffmpeg and no transcoding. A camera costs the node the network it uses and the disk it fills.
 
 ```
 PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post_seconds":10,"retention_days":14,"max_gb":20}
@@ -67,14 +70,21 @@ PUT /api/cameras/porch-cam/recording      {"mode":"events","pre_seconds":5,"post
 | `max_gb` | the most this camera's clips take on the disk; the oldest go first |
 | `profile` | which of the camera's profiles; left out, its largest H.264 or H.265 picture |
 
-A clip is a fragmented MP4. It plays in a browser's player, VLC and any phone. A clip cut short by a crash or a full disk plays to where it stopped. A clip begins on a key frame. The seconds before an event start at the key frame before them. A person who walks in during motion makes the clip a person's. A camera that sees motion all night makes a clip every ten minutes, not one file. Clips are under `HOTLOOP_RECORDINGS_DIR`, which is `/data/recordings` in its own volume in the charts. Each camera has a folder, and then the date. List them with `GET /api/cameras/{id}/clips`. Play one at `/api/camera-clips/{clip}/video`. Ask for one now with `POST /api/cameras/{id}/record`.
+A clip is a fragmented MP4. It plays in a browser's player, VLC and any phone. A clip cut short by a crash or a full disk plays to where it stopped. These rules shape a clip:
 
-### Events start flows
+* A clip begins on a key frame, so the seconds before an event start at the key frame before them.
+* A person who walks in during motion makes the clip a person's.
+* A camera that sees motion all night makes a clip every ten minutes, not one file.
 
-Each recorded camera has two sensors, `binary_sensor.<camera>_motion` and
-`binary_sensor.<camera>_person`, on while the camera says so and unknown until it has
-said anything (not every camera detects people). A rule with a state trigger on one
-starts the moment the camera says it:
+Clips are under `HOTLOOP_RECORDINGS_DIR`, which is `/data/recordings` in its own volume in the charts. Each camera has a folder, and then the date. You work with them through three routes:
+
+* List them with `GET /api/cameras/{id}/clips`.
+* Play one at `/api/camera-clips/{clip}/video`.
+* Ask for one now with `POST /api/cameras/{id}/record`.
+
+### A camera's motion and person events start your rules
+
+Each recorded camera has two sensors, `binary_sensor.<camera>_motion` and `binary_sensor.<camera>_person`. They are on while the camera says so. They are unknown until it has said anything, because not every camera detects people. A rule with a state trigger on one starts the moment the camera says it:
 
 ```json
 {"id":"porch-person","name":"Person at the porch","enabled":true,
@@ -82,19 +92,21 @@ starts the moment the camera says it:
  "actions":[{"type":"log_event","params":{"message":"someone is at the porch"}}]}
 ```
 
-The sensor's `clip` attribute is the clip being written, so a flow can carry it in a
-message. The camera's own names for these events are matched on what they say. `CellMotionDetector/Motion` and `MotionAlarm` are motion. Topics with `Person`, `People` or `Human` in them are a person. A tamper, a vehicle, a face or an animal is
-not either.
+The sensor's `clip` attribute is the clip being written, so a flow can carry it in a message. The camera's own names for these events are matched on what they say. `CellMotionDetector/Motion` and `MotionAlarm` are motion. Topics with `Person`, `People` or `Human` in them are a person. A tamper, a vehicle, a face or an animal is not either.
 
-The Cameras screen (Plant group) lists the recorded cameras with what each is seeing now. It asks for a clip, changes or stops a camera's recording, and lists its clips. It plays one in the page. Its words are in all 14 languages. The agent tool `record_camera_now` asks for a clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` and `list_camera_clips` do the rest. The [home pack](/iot/home-pack/) puts a picture and
-the sensors of each camera on a Cameras screen of its own.
+The Cameras screen (Plant group) lists the recorded cameras with what each is seeing now. From it you can:
 
-### Where it keeps them
+* Ask for a clip.
+* Change or stop a camera's recording.
+* List its clips and play one in the page.
+
+Its words are in all 14 languages. The agent tool `record_camera_now` asks for a clip. `set_camera_recording`, `delete_camera_recording`, `list_cameras` and `list_camera_clips` do the rest. The [home pack](/iot/home-pack/) puts a picture and the sensors of each camera on a Cameras screen of its own.
+
+### Where HotLoop keeps the clips, and the settings that govern them
 
 | Setting | Default | Means |
 |---|---|---|
 | `HOTLOOP_RECORDINGS_ENABLED` | `true` | the recorder; it does nothing until a camera is set to record |
 | `HOTLOOP_RECORDINGS_DIR` | `/data/recordings` | where the clips are. In the Helm charts it is its own volume (`recordings.persistence`, 50Gi) |
 
-Recording is written the way the stream arrives. A camera that sends B-frames is
-timed from its own stamps, so the clip plays in order. The node reads the camera's stream over TCP. It goes through NAT and Flux like any other connection to the camera. A camera that drops its stream is opened again after 2 seconds, then after longer, up to a minute.
+Recording is written the way the stream arrives. A camera that sends B-frames is timed from its own stamps, so the clip plays in order. The node reads the camera's stream over TCP. It goes through NAT and Flux like any other connection to the camera. A camera that drops its stream is opened again after 2 seconds, then after longer, up to a minute.

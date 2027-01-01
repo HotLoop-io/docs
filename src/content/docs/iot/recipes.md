@@ -79,19 +79,22 @@ You apply one from any of these, and every one of them does exactly what follows
 Before a single value goes anywhere, HotLoop checks all of this:
 
 * The parameters are checked against their fields. **A value is never moved to fit.** The number that goes to the plant is exactly the one somebody entered, or nothing goes:
-  * 450 on a field whose maximum is 400 is refused, not clamped to 400.
-  * `"250"` for a number is refused, not parsed.
-  * 255 on a step of 10 is refused, not rounded.
+
+* 450 on a field whose maximum is 400 is refused, not clamped to 400.
+* `"250"` for a number is refused, not parsed.
+* 255 on a step of 10 is refused, not rounded.
+
 * The recipe's own permission, when it names one (below), and the MCP write switches, for an agent.
 * The precondition, evaluated against the plant as it is now.
 * Every data expression. One that fails refuses the recipe, because a target is never sent without the value it was meant to have.
 * Nothing else in this process is writing to one of its entities (see Overlap below).
 * **Every target, against the same Safe writes checks its write will meet, with nothing written or audited.** The checks are:
-  * Writes are on.
-  * The tag is writable.
-  * The value is in the tag's range.
-      * The entity is enabled and accepts the value. That covers its step, its options and a loop in manual for its output.
-  * The device is connected.
+
+* Writes are on.
+* The tag is writable.
+* The value is in the tag's range.
+* The entity is enabled and accepts the value. That covers its step, its options and a loop in manual for its output.
+* The device is connected.
 
 **If anything fails, the whole recipe is refused and nothing is written.** You never get the first ten targets and then a refusal. You get every reason, not just the first, so an operator fixes a forty-target recipe in one go. Each target says which it was: `would_write`, `refused` with the gate's words, or `not_sent`.
 
@@ -135,7 +138,9 @@ A PLC can accept a write and its own logic can overwrite it on the next scan. A 
 
 * For a target on a device, it accepts only a reading **taken after the write**. The cache remembering what the device said before cannot confirm anything.
 * It reads from the entity's state. For a valve, a motor and a loop it reads the attribute the service sets, so one of these:
-  * `current_position`, `speed`, `setpoint` or `mode`.
+
+* `current_position`, `speed`, `setpoint` or `mode`.
+
 * A number matches within a millionth of itself. A float register gives 0.1 back as 0.10000000149, which is the same setpoint. Anything else matches exactly.
 
 Each written target is **`verified`** once it reads back. It is **`unconfirmed`** if it has not within `verify_sec`, and the line says what was read instead:

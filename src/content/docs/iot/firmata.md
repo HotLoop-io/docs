@@ -5,19 +5,30 @@ description: "Plug in an Arduino and its pins become tags. Read a switch, drive 
 editUrl: false
 ---
 
-An Arduino on a USB cable becomes part of the plant. Load the StandardFirmata sketch that comes with the Arduino IDE. Add the board to HotLoop, and its pins are tags. Read a switch, drive a relay, dim an LED, turn a servo, or read a sensor on the I2C bus. Nothing runs on the host but HotLoop.
+An Arduino on a USB cable becomes part of the plant. Load the StandardFirmata sketch that comes with the Arduino IDE and add the board to HotLoop. Its pins are then tags. Read a switch, drive a relay, dim an LED, turn a servo, or read a sensor on the I2C bus. Nothing runs on the host but HotLoop.
 
 It works with the Arduino Uno and every other board running a Firmata firmware. Connect over USB serial, or over a TCP socket for boards on a network.
 
-## Add one
+## Add a board in three steps
 
 1. Put StandardFirmata on the board (File, Examples, Firmata, StandardFirmata).
-2. Add a device with the protocol `firmata`. The address is the serial port, such as `/dev/ttyACM0` or `serial:/dev/ttyUSB0`. For a board on the network, use `host:port`.
-3. The options, all optional: `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`. 57600 is StandardFirmata's speed. Newer sketches use 115200. `bootWaitMs` is how long to wait for a board that restarts when its port is opened.
+2. Add a device with the protocol `firmata`. The address is one of these:
 
-HotLoop asks the board what it has. It makes a read-only tag for every digital pin (`D2`, `D3`, ... as the board numbers them). It makes one for every analog input too (`A0` to `A5` on an Uno). Pins 0 and 1 are the serial line and are left alone.
+* A serial port, such as `/dev/ttyACM0` or `serial:/dev/ttyUSB0`.
+* `host:port`, for a board on the network.
 
-## Pins
+3. Every option is optional. A full set looks like `{"baudRate":57600,"samplingMs":19,"bootWaitMs":5000}`.
+
+`bootWaitMs` is how long to wait for a board that restarts when its port is opened. StandardFirmata runs at 57600, while newer sketches use 115200.
+
+HotLoop asks the board what it has and makes a read-only tag for:
+
+* Every digital pin (`D2`, `D3`, ... as the board numbers them).
+* Every analog input (`A0` to `A5` on an Uno).
+
+Pins 0 and 1 are the serial line and are left alone.
+
+## Pin addresses say what each pin does
 
 | Address | What it is |
 |---|---|
@@ -31,9 +42,8 @@ HotLoop asks the board what it has. It makes a read-only tag for every digital p
 
 I2C writes send the register and the value as that many bytes. Arm `I2C:0x40:0x01:1` and write 126 to set register 1 to 0x7E. Leave the register out (`I2C:0x48::2`) for a device that has none. A device that does not answer reads bad quality with the address in the reason, never a stale number.
 
-## Always honest
+## A dead board shows as gone within one poll
 
-A digital input only reports when it changes, so a quiet pin and a dead board look alike. HotLoop asks the board for its protocol version every poll. The board always answers, so a board that has gone away shows as gone within one poll. A board that restarts by itself is noticed (it reports its firmware unasked) and HotLoop sets every pin up again.
+A digital input only reports when it changes, so a quiet pin and a dead board look alike. HotLoop asks the board for its protocol version every poll. The board always answers, so a board that has gone away shows as gone within one poll. HotLoop notices a board that restarts by itself, because it reports its firmware unasked. It then sets every pin up again.
 
-Every write goes through Safe writes like any other, and a pin you did not arm is
-never driven.
+Every write goes through Safe writes like any other, and a pin you did not arm is never driven.
