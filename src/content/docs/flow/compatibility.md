@@ -23,7 +23,7 @@ one does not.
 
 ## Community nodes
 
-**Native nodes for the ones a plant leans on.** Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail run natively under their own type names, and node-red-types.md lists them. A node that has no native type fails by itself, with its type named, and the rest of the flow starts.
+**Native nodes for the ones a plant leans on.** Modbus, the dashboard nodes (HotLoop Glass), PostgreSQL and e-mail run natively under their own type names. The file node-red-types.md holds the full list. A node with no native type fails by itself and names its type, while the rest of the flow starts.
 
 ## JSONata
 
