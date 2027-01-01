@@ -1050,8 +1050,6 @@ add('cascade/status', { sub: [ws("1.9.5 makes the image keep its data in `/data`
 // The source says Pi in these three places. The site says what the box is, so a buyer reads "low-cost box" and no board's name.
 add('relay/reference',
   { sub: [ws('because a low-cost box 3 or a 32-bit Pi OS install'), 'because a low-cost 32-bit ARM box or a 32-bit Debian install'] });
-add('iot/backup',
-  { sub: [ws('The Pi that outgrew its file.'), 'The box that outgrew its file.'] });
 
 // Flow 2.23.0 and 2.23.1 are tagged and cannot change, and sentences in their notes run past 20 words, which the Language Guide caps. Same facts, shorter sentences.
 releaseRule("releases/flow-2-23-0", "HotLoop Flow 2.23.0 puts a touch keyboard and a number pad on your Glass screens, so an operator at a panel can type a setpoint or a value with a finger and no keyboard on the box. Every Glass screen and every flow you have keeps working as it did.", "HotLoop Flow 2.23.0 puts a touch keyboard and a number pad on your Glass screens. An operator at a panel types a setpoint or a value with a finger and no keyboard. Every Glass screen and every flow you have keeps working as it did.");
