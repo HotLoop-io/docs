@@ -1,6 +1,6 @@
 ---
-title: "Die Datei-Schritte"
-description: "Schritte zum Lesen, Schreiben, Auflisten und Verschieben von Dateien, für CSV, Excel und PDF, auf ein Verzeichnis begrenzt und aus, bis Sie es festlegen."
+title: "Dateien in einem Ordner lesen und verschieben"
+description: "Dateien lesen, schreiben, auflisten und verschieben, CSV oder Excel erzeugen und ein PDF lesen, alles in einem Verzeichnis Ihrer Wahl und standardmäßig aktiv."
 ---
 
-Die Dateischritte (lesen, schreiben, auflisten, verschieben, löschen, eine CSV- oder Excel-Datei erzeugen, Excel oder den Text eines PDFs lesen und der Trigger für eine Datei, die auftaucht) arbeiten in einem einzigen Verzeichnis, `HOTLOOP_CASCADE_FILES_DIR`, und kommen an nichts außerhalb heran. Sie sind eingeschaltet: Ist keines angegeben, arbeiten sie in `files/` im Datenverzeichnis, und das Chart gibt ihnen ein eigenes Volume, eingehängt unter `/files`. Setzen Sie die Variable auf `off`, um sie auszuschalten.
+Lassen Sie einen Workflow Dateien in einem Verzeichnis Ihrer Wahl bearbeiten. Die Datei-Schritte arbeiten in `HOTLOOP_CASCADE_FILES_DIR` und bleiben darin, sodass nichts außerhalb dieses Verzeichnisses berührt wird. Sie lesen, schreiben, listen, verschieben und löschen Dateien, erzeugen CSV- oder Excel-Dateien und lesen Excel oder den Text eines PDFs. Ein Trigger löst aus, sobald eine Datei erscheint. Die Schritte sind aktiv: Ohne Angabe arbeiten sie in `files/` im Datenverzeichnis. Das Chart gibt ihnen ein eigenes Volume, das unter `/files` eingehängt ist. Setzen Sie die Variable auf `off`, um sie abzuschalten.

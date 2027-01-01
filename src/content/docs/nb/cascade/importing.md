@@ -1,6 +1,14 @@
 ---
-title: "Ta med en arbeidsflyt"
-description: "Importer en eksisterende arbeidsflyt til Cascade: hva som tas med, og hva importen sier at den ikke kunne ta med."
+title: "Ta inn en arbeidsflyt og se hva som gjenstår"
+description: "Importer en eksisterende arbeidsflyt til Cascade og les rapporten om hva som kommer med og hva som kommer avslått."
 ---
 
-`hotloop-cascade workflows convert export.json -o workflow.yaml --report report.json` konverterer en arbeidsflyt eksportert som JSON fra et annet verktøy. Den tar med det den kan være sikker på: trinnene den kjenner og feltavlesningene i innstillingene deres. Alt annet kommer over avslått, med de opprinnelige innstillingene i notatene, og rapporten lister hver enkelt og hvorfor. Den gjør aldri et JavaScript-uttrykk om til et gjett på hva det mente, og den tar aldri med legitimasjon, fordi en eksport ikke har noen: rapporten sier hvilken plass som trenger hvilken. Deretter legger `workflows import workflow.yaml` den inn.
+Ta med arbeidsflytene du allerede har bygget inn i Cascade, med en rapport over hva som kom med og hva som trenger deg.
+
+Kjør dette for å konvertere en arbeidsflyt eksportert som JSON fra et annet verktøy:
+
+```sh
+hotloop-cascade workflows convert export.json -o workflow.yaml --report report.json
+```
+
+Den tar med det den er sikker på: stegene den kjenner og feltlesingene i innstillingene deres. Alt annet kommer avslått, og de opprinnelige innstillingene ligger i notatene. Rapporten lister hvert tilfelle og hvorfor. Den gjør aldri et JavaScript-uttrykk om til en gjetning om hva det mente. Den tar aldri med legitimasjon, for en eksport har ingen, så rapporten sier hvilken plass som trenger hvilken. Deretter legger `workflows import workflow.yaml` den inn.

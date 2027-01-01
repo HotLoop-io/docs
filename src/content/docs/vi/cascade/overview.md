@@ -1,22 +1,24 @@
 ---
-title: "HotLoop Cascade: quy trình tự động"
-description: "Quy trình giúp nhà máy trò chuyện với mọi hệ thống khác, có điểm kiểm tra nên thử lại chỉ là một dòng trong cơ sở dữ liệu. Chỉ một tệp nhị phân Go tĩnh."
+title: "Cascade: tác vụ sống sót qua khởi động lại"
+description: "Cho nhà máy kết nối với mọi thứ khác bằng quy trình có điểm kiểm tra, nơi mỗi lần thử lại là một dòng trong cơ sở dữ liệu, trong một tệp Go tĩnh."
 ---
 
-Cascade giúp nhà máy trò chuyện với mọi hệ thống khác. Một báo động, một webhook, một lịch chạy, một dòng mới hay một loạt tin MQTT sẽ thành một lô phần tử, và các phần tử chạy qua những bước gọi hệ thống thật bằng thông tin đăng nhập thật. Nếu một API ngừng hoạt động hoặc máy khởi động lại giữa chừng, công việc vẫn hoàn tất, vì mỗi bước đều có điểm kiểm tra và một lần thử lại chỉ là một dòng trong cơ sở dữ liệu.
+Cascade giúp nhà máy nói chuyện với mọi thứ khác, và giữ cuộc trò chuyện đó khi một liên kết đứt. Một báo động, một webhook, một lịch chạy, một dòng mới hay một đợt MQTT dồn dập trở thành một lô phần tử. Các phần tử đi qua những bước gọi hệ thống thật bằng thông tin xác thực thật. Nếu thiết bị khởi động lại hoặc một worker chết giữa chừng, worker khác tiếp quản ở bước chưa xong kế tiếp. Mỗi bước đã xong đều có điểm kiểm tra, nên tác vụ tiếp tục trong vòng một phút. Một bước bị cắt ngang sẽ chạy lại với cùng khóa idempotency. Nếu một API ngừng hoạt động, bước có chính sách thử lại sẽ chờ rồi thử lại. Mỗi lần thử lại là một dòng trong cơ sở dữ liệu, nên nó sống sót qua lần khởi động lại.
 
-Đó là một tệp nhị phân Go tĩnh. SQLite trên bo mạch giá rẻ, hoặc Postgres với bao nhiêu worker tùy bạn trên k3s. Postgres cũng chính là hàng đợi, nên không có Redis nào phải trông chừng trên cụm của nhà máy.
+Đó là một tệp nhị phân Go tĩnh. Chạy nó trên SQLite ở một thiết bị giá rẻ, hoặc trên Postgres với số worker k3s tùy ý. Postgres cũng là hàng đợi, nên cụm nhà máy không có Redis nào phải vận hành.
 
-## Những gì nó không làm
+## Những gì Cascade giữ an toàn và mở
 
-**Nó không ghi vào thiết bị của bạn.** Cascade chỉ đọc và đăng ký theo dõi. Mọi thứ làm van chuyển động hay đổi giá trị đặt đều đi qua Safe writes của HotLoop, nên kiểm toán của Safe writes thấy mọi lần ghi, bất kể quy trình nào khởi động nó. Một công cụ quy trình có cửa sau vào PLC là cách khiến nhật ký kiểm toán không còn trung thực.
+Cascade giữ nhà máy luôn kết nối với mọi thứ khác, và bốn lựa chọn giữ cho việc đó an toàn với thiết bị và đội ngũ của bạn.
 
-**Nó không chạy JavaScript trong các trường của bạn.** Biểu thức trường dùng expr, cùng ngôn ngữ nhỏ mà các tự động hóa của HotLoop dùng. Chúng không thể chạm vào hệ điều hành, mạng hay hệ thống tệp, và luôn kết thúc. JavaScript chỉ có ở đúng một nơi, bước Code, và nó chạy trong một tiến trình riêng bị nhốt, không có bí mật, không có mạng, không có hệ thống tệp. Giữ nó ngoài mọi trường khác cũng là giữ việc thực thi mã từ xa ngoài các trường đó.
+**Thiết bị của bạn chỉ chuyển động qua Safe writes.** Cascade đọc và đăng ký, còn mọi thứ làm dịch chuyển một van hay đổi một điểm đặt đều đi qua Safe writes của HotLoop. Nhờ vậy, kiểm toán của cổng thấy mọi lần ghi, dù quy trình nào bắt đầu nó. Nhật ký kiểm toán của bạn vẫn trung thực vì không quy trình nào có cửa sau vào PLC.
 
-**Nó không khóa gì cả.** SSO, MFA bắt buộc, RBAC, kiểm toán, lịch sử phiên bản, khóa API có phạm vi và worker HA đều nằm trong cùng một tệp nhị phân. Không có đoạn kiểm tra giấy phép nào trong mã.
+**Biểu thức luôn nhỏ, an toàn và hữu hạn.** Biểu thức trường dùng expr, cùng ngôn ngữ nhỏ mà các tự động hóa của HotLoop dùng. Nó luôn kết thúc và không chạm vào hệ điều hành, mạng hay hệ thống tệp, nên expr an toàn ở mọi trường. JavaScript chỉ nằm ở đúng một nơi. Bước Code chạy nó trong một tiến trình riêng, bị cô lập, không có bí mật, không có mạng và không có hệ thống tệp. Giữ JavaScript ngoài mọi trường khác cũng giữ việc thực thi mã từ xa ngoài các trường đó.
 
-**Nó không gửi dữ liệu về nhà.** Không có máy chủ giấy phép, không phụ thuộc vào đám mây. Dữ liệu đo từ xa là tùy chọn bật, mặc định tắt, và được ghi tài liệu đến từng trường khi có.
+**Mọi tính năng đến với tất cả mọi người.** SSO, MFA bắt buộc, RBAC, kiểm toán, lịch sử phiên bản, khóa API có phạm vi và worker HA đến với tất cả mọi người. Không có kiểm tra giấy phép nào trong mã, nên sau này sẽ không có gì bị thu hồi.
 
-## Tiếp theo đi đâu
+**Cascade chạy không cần đám mây.** Không có máy chủ cấp phép và không phụ thuộc đám mây. Những kết nối duy nhất rời khỏi thiết bị là các lệnh gọi từ bước của bạn và endpoint OTLP mà bạn nêu. Mọi lệnh gọi của một bước đều đi qua một chính sách đầu ra. Không có gì được gửi đi đâu cho đến khi bạn nêu tên.
 
-[Chạy Cascade](/vi/cascade/running/), chạy nó [bằng Podman Quadlet](/vi/cascade/quadlet/), hoặc đọc [lộ trình của Cascade](/vi/cascade/roadmap/). Đang dùng tại nhà máy? [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.
+## Đưa Cascade vào làm việc tại nhà máy của bạn
+
+Mỗi bước đã xong đều có điểm kiểm tra, nên một tác vụ tiếp tục từ chỗ nó dừng sau sự cố. [Chạy Cascade](/vi/cascade/running/), chạy nó [bằng Podman Quadlet](/vi/cascade/quadlet/) hoặc đọc [lộ trình của Cascade](/vi/cascade/roadmap/). Bạn dùng nó ở nhà máy? [Dùng HotLoop trong doanh nghiệp](/vi/business/) nói về giấy phép và cách liên hệ với chúng tôi.
