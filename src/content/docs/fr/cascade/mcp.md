@@ -3,15 +3,15 @@ title: "Le serveur MCP"
 description: "Cascade a un serveur MCP qui lit et écrit : 91 outils, chacun une route de l'API avec son gestionnaire, sa permission, un motif et une ligne d'audit."
 ---
 
-MCP fonctionne dans les deux sens dans Cascade. Cette page présente les deux moitiés. Le [serveur](#le-serveur) est l'endroit où un agent se connecte à Cascade. Le [client](#cascade-comme-client-mcp) est l'endroit où une étape d'agent, dans un workflow, appelle les outils de serveurs MCP que quelqu'un d'autre exploite.
+MCP fonctionne dans les deux sens dans Cascade, et cette page en présente les deux moitiés. Le [serveur](#le-serveur) est l'endroit où un agent se connecte à Cascade. Le [client](#cascade-comme-client-mcp) est l'endroit où une étape d'agent, dans un workflow, appelle les outils de serveurs MCP qu'un tiers fait tourner.
 
 ## Le serveur
 
-Cascade a un serveur MCP, et il lit et écrit. Il est livré activé, sur `/mcp`, à la même adresse que l'API et l'éditeur, et un agent qui s'y connecte peut faire ce que peut faire la personne qui détient sa clé, et rien de plus. Il n'y a pas de mode lecture seule à contourner, parce qu'un serveur qu'un agent peut regarder sans y toucher est une page d'état, et vous en avez déjà une.
+Cascade a un serveur MCP, qui lit et qui écrit. Il est livré activé, sur `/mcp`, à la même adresse que l'API et l'éditeur. Un agent qui s'y connecte peut faire ce que peut faire la personne derrière sa clé, et rien de plus. Il n'a pas de mode lecture seule à contourner. Un serveur qu'un agent peut regarder sans toucher est une page d'état, et vous en avez déjà une.
 
-106 outils, et chacun est une route de l'API REST. Un appel ne passe pas à côté de la route, il passe par elle : le gestionnaire de la route vérifie la permission, valide le corps, fait le changement et écrit la ligne d'audit. Rien n'a été copié dans le serveur MCP pour dériver, et rien n'a été laissé de côté pour être contourné.
+106 outils, et chacun d'eux est une route de l'API REST. Un appel passe par la route, jamais à côté. Le gestionnaire propre à la route vérifie la permission, valide le corps, fait la modification et écrit la ligne d'audit. Rien n'a été copié dans le serveur MCP pour dériver, et rien n'y a été laissé de côté pour être contourné.
 
-Ce que cela signifie pour vous : si un flux de travail, un identifiant, un projet ou une personne est quelque chose que vous pouvez modifier depuis l'éditeur, un agent qui détient votre clé peut aussi le modifier, avec les limites de votre rôle, et le journal d'audit indique que c'était un agent et lequel.
+Pour vous, cela signifie qu'un agent qui détient votre clé peut modifier tout ce que vous pouvez modifier depuis l'éditeur, qu'il s'agisse d'un workflow, d'un identifiant, d'un projet ou d'une personne. Il travaille dans les limites de votre rôle, et le journal d'audit indique que c'était un agent, et lequel.
 
 ### Connexion
 
@@ -23,7 +23,7 @@ curl -s -X POST https://cascade.plant.example/api/v1/api-keys \
   -d '{"name":"line 4 agent","scopes":["*"],"days":30}'
 ```
 
-Le jeton n'est renvoyé qu'une fois et commence par `hlc_`. Une clé fait ce que son titulaire pourrait faire, réduit à ses portées : donnez à un agent `["workflow.read","execution.read"]` et il pourra regarder sans toucher. Une clé de compte de service (un projet, un rôle, créée par un administrateur du projet) fonctionne de la même façon et convient pour une intégration permanente.
+Le jeton n'est renvoyé qu'une fois, et commence par `hlc_`. Une clé fait ce que peut faire son titulaire, réduit à ses portées. Donnez à un agent `["workflow.read","execution.read"]` et il pourra regarder sans toucher. Une clé de compte de service fonctionne de la même façon, avec un projet, un rôle et un administrateur de projet qui l'a créée. C'est la bonne clé pour une intégration permanente.
 
 Pointez ensuite le client vers `/mcp` et envoyez la clé comme jeton bearer. Le transport qu'il parle est le HTTP en streaming :
 
@@ -39,30 +39,30 @@ Pointez ensuite le client vers `/mcp` et envoyez la clé comme jeton bearer. Le 
 }
 ```
 
-Une requête sans clé, avec une mauvaise clé, une clé révoquée ou expirée, ou dont la personne a été désactivée reçoit un 401 avant d'atteindre un outil, et une clé révoquée en pleine session cesse de fonctionner à son appel suivant.
+Une requête sans clé, avec une mauvaise clé, une clé révoquée ou expirée, ou dont la personne a été désactivée reçoit un 401 avant d'atteindre un outil. Une clé révoquée au milieu d'une session cesse de fonctionner à son appel suivant.
 
 ### Les règles
 
-**Les permissions sont celles de la route.** `whoami` indique quels projets la clé peut voir et son rôle dans chacun. Un outil que la clé n'a pas le droit d'utiliser est refusé avec le motif de la route elle-même : 403 pour une permission qui lui manque, 404 pour ce qu'elle ne peut pas voir, soit la même réponse que donne l'API REST. C'est une décision, pas une panne à contourner.
+**Les permissions sont celles de la route.** `whoami` indique quels projets la clé peut voir et son rôle dans chacun. Un outil que la clé ne peut pas utiliser est refusé avec le motif propre de la route. C'est 403 pour une permission manquante et 404 pour ce qu'elle ne peut pas voir, les mêmes réponses que donne l'API REST. C'est une décision, pas une panne à contourner.
 
 **Une écriture demande un motif.** Tout outil qui modifie quelque chose prend un `reason` et refuse sans lui. Il est écrit dans le journal d'audit avec votre clé et le nom que votre client s'est donné.
 
-**Les secrets restent en place.** Aucun outil ne renvoie le champ secret d'un identifiant, à aucune clé, et un identifiant créé par MCP a ses secrets scellés dans le coffre à mesure qu'ils arrivent. `get_credential` est la même vue sans secret que celle du formulaire de modification.
+**Les secrets restent en place.** Aucun outil ne renvoie le champ secret d'un identifiant à une clé, quelle qu'elle soit. Un identifiant créé par MCP voit ses secrets scellés dans le coffre à leur arrivée. `get_credential` est la même vue sans secret que celle du formulaire de modification.
 
-**Les interrupteurs appartiennent au déploiement.** Deux réglages, dans l'environnement où le serveur démarre, que ni un appel d'API ni un agent ne peut modifier :
+**Les interrupteurs appartiennent au déploiement.** Deux paramètres se trouvent dans l'environnement où le serveur démarre, hors de portée de tout appel d'API ou de tout agent :
 
 | Réglage | Par défaut | Ce qu'il fait |
 |---|---|---|
 | `HOTLOOP_CASCADE_MCP` | `true` | Avec `false`, `/mcp` n'existe plus. |
 | `HOTLOOP_CASCADE_MCP_WRITES` | `true` | Avec `false`, tout outil qui modifie quoi que ce soit refuse, et ceux qui lisent continuent de fonctionner. |
 
-`PATCH /settings` ne connaît ni l'un ni l'autre, donc un agent qui peut modifier les paramètres ne peut toujours pas réactiver les écritures.
+`PATCH /settings` n'en connaît aucun des deux, si bien qu'un agent qui peut modifier les paramètres ne peut toujours pas rétablir les écritures.
 
-**Il n'écrit jamais sur les équipements.** `run_workflow` lance une vraie exécution, et ce que ses étapes font aux systèmes qu'elles appellent dépend des étapes. Tout ce qui déplace une vanne ou change une consigne passe par Safe writes de HotLoop, donc son audit le voit, quelle que soit la personne qui a lancé le flux de travail.
+**Il n'écrit jamais dans les équipements.** `run_workflow` lance une vraie exécution, et ce que ses étapes font aux systèmes qu'elles appellent dépend des étapes. Tout ce qui actionne une vanne ou modifie une consigne passe par les Safe writes de HotLoop. L'audit de cette porte le voit, quel que soit celui qui a lancé le workflow.
 
 ### Ce que dit le journal d'audit
 
-Deux lignes pour une écriture. La ligne de la route elle-même a l'agent pour acteur, avec le type `mcp`, la clé, à qui elle est et le client :
+Deux lignes pour une écriture. La ligne propre à la route a l'agent pour acteur, avec le type `mcp`, la clé, à qui elle est et le client :
 
 ```
 actor:  mcp, "line 4 agent (service@plant.example) via claude-desktop"
@@ -80,7 +80,7 @@ detail: {"reason": "the line 4 oven needs a setpoint workflow", "method": "POST"
 
 ### Les outils
 
-Chaque ligne est une vraie route et la permission que cette route demande, et un test tient le tableau fidèle aux deux. Une permission est une permission de projet (elle est vérifiée dans le projet où se trouve la ressource) ou d'instance (propriétaires et administrateurs). Toute clé connectée peut demander celles ainsi marquées.
+Chaque ligne est une vraie route et la permission que cette route demande. Un test tient le tableau à ces deux égards. Une permission est une permission de projet, vérifiée dans le projet où se trouve l'élément, ou une permission d'instance, détenue par les propriétaires et les administrateurs. Toute clé connectée peut demander celles ainsi marquées.
 
 Les outils à corps prennent un `body`, le même JSON que prend l'API REST. `describe_tool_body` donne le schéma de n'importe quel outil, pour que le premier appel soit le bon.
 
@@ -195,19 +195,19 @@ Les outils à corps prennent un `body`, le même JSON que prend l'API REST. `des
 
 ### Routes qui demandent une personne connectée
 
-Dix routes écartent d'elles-mêmes une clé, parce qu'elles veulent une personne connectée, et le serveur MCP ne fait pas semblant du contraire : créer une clé d'API, créer une clé de compte de service, créer un jeton SCIM, ajouter, modifier et supprimer un fournisseur de secrets externe, ajouter, modifier et supprimer une destination de journaux, et le mot de passe d'une personne. Une clé qui pourrait fabriquer des clés, ou changer la destination du journal d'audit, est une clé volée qui peut se maintenir en vie. Chacune de ces routes serait un outil qui ne répondrait jamais que « non autorisé », donc aucune n'est proposée. Tout le reste est un outil : lister les destinations de journaux, les fournisseurs de secrets et les jetons SCIM, révoquer un jeton SCIM, tester un fournisseur ou une destination, lister et révoquer des clés, ouvrir le webhook de test d'un flux de travail et lancer une connexion OAuth2, qui renvoie l'adresse qu'une personne ouvre ensuite. Une clé peut se révoquer elle-même, ce que celui qui détient une clé volée devrait pouvoir faire en premier.
+Dix routes refusent elles-mêmes une clé, parce qu'elles veulent une personne connectée, et le serveur MCP le dit. Elles créent une clé d'API, créent une clé de compte de service, créent un jeton SCIM, ajoutent, modifient et suppriment un fournisseur de secrets externe, ajoutent, modifient et suppriment une destination de journaux, et définissent le mot de passe d'une personne. Une clé qui peut frapper des clés, ou changer la destination du journal d'audit, est une clé divulguée qui se maintient en vie. Chacune serait un outil qui ne répondrait jamais que « non autorisé », donc aucune n'est proposée. Tout le reste est un outil. Des outils listent les destinations de journaux, les fournisseurs de secrets et les jetons SCIM, révoquent un jeton SCIM, testent un fournisseur ou une destination, listent et révoquent des clés, et ouvrent le webhook de test d'un workflow. Un autre démarre une connexion OAuth2 et renvoie l'adresse qu'une personne ouvre ensuite. Une clé peut se révoquer elle-même, ce que le détenteur d'une clé divulguée devrait pouvoir faire en premier.
 
 `/api/v1/openapi.json` n'est pas un outil : `describe_tool_body` donne les corps.
 
 ## Cascade comme client MCP
 
-Une étape d'agent peut appeler les outils de serveurs MCP extérieurs. Ce peut être ceux d'un historien, d'une GMAO, d'un fournisseur, ou d'un serveur que votre propre équipe exploite. Elle est activée d'office, sans rien à enclencher. L'étape est `ai.agent`, « AI: run an agent ». Ses outils sont désormais de deux sortes côte à côte. Les uns sont d'autres workflows du même projet, comme avant. Les autres sont les outils des serveurs MCP que vous lui ajoutez.
+Une étape d'agent peut appeler les outils de serveurs MCP extérieurs, comme celui d'un historien, d'une GMAO, d'un fournisseur, ou d'un serveur que fait tourner votre propre équipe. Elle est livrée activée, sans rien à basculer. L'étape est `ai.agent`, « AI: run an agent ». Ses outils sont de deux sortes, côte à côte : les autres workflows du même projet, comme avant, et les outils des serveurs MCP que vous lui ajoutez.
 
-Il parle le HTTP en streaming, et l'ancien HTTP+SSE pour les serveurs qui n'ont pas encore migré. Il utilise les versions du protocole que parle le serveur de Cascade lui-même. Le client propose la plus récente, 2026-07-28. Il s'arrête sur la plus récente que le serveur a aussi, jusqu'à 2024-11-05. La poignée de main et chaque appel passent par TLS. Le client préfère l'échange de clés post-quantique le plus fort, ML-KEM-1024 avec P-384. Il ne retombe sur le classique que pour un serveur qui ne l'offre pas.
+Il parle HTTP en flux continu, et l'ancien HTTP+SSE pour les serveurs qui n'ont pas migré. Il utilise les versions du protocole que parle le serveur de Cascade lui-même, si bien que le client propose la plus récente, 2026-07-28, et retient la plus récente que le serveur possède aussi, jusqu'à 2024-11-05. La négociation et chaque appel passent par TLS. Le client préfère l'échange de clés post-quantique le plus fort, ML-KEM-1024 avec P-384, et ne se replie sur du classique que pour un serveur qui ne le propose pas.
 
 ### Un serveur est un jeu d'identifiants
 
-Créez des identifiants du type **Serveur MCP** (`mcpServer`), dans l'éditeur sous Identifiants, ou par l'API. Ils sont comme n'importe quels autres. Ils sont scellés dans le coffre et gardés dans un projet. On peut les partager avec d'autres projets pour s'en servir, sans jamais les y lire. Ils se lisent et s'écrivent depuis l'éditeur, l'API REST et le serveur MCP de Cascade lui-même. Ils sont effacés de tout ce qu'une exécution enregistre ou journalise.
+Créez un identifiant du type **MCP server** (`mcpServer`), dans l'éditeur sous Credentials ou par l'API. C'est un identifiant comme les autres. Il est scellé dans le coffre, gardé dans un projet et partagé avec d'autres projets pour être utilisé et jamais lu. Il est lisible et modifiable depuis l'éditeur, l'API REST et le serveur MCP de Cascade lui-même, et il est effacé de tout ce qu'une exécution enregistre ou journalise.
 
 | Champ | Ce que c'est |
 |---|---|
@@ -218,9 +218,9 @@ Créez des identifiants du type **Serveur MCP** (`mcpServer`), dans l'éditeur s
 | `headers` | D'autres en-têtes, un `Name: value` par ligne. Scellés, parce que le deuxième en-tête d'un serveur est souvent une clé aussi. |
 | `caCert` | Un certificat d'AC en PEM, pour un serveur dont le certificat vient de votre propre autorité. Sans lui, le serveur doit être un serveur auquel le système fait déjà confiance. |
 
-L'adresse doit être en `https`. Le `http` simple n'est accepté que vers cette machine ou une adresse de réseau privé. Un jeton en clair sur un réseau d'usine, c'est justement ce que TLS est là pour empêcher. Rien ne porte un nom d'utilisateur et un mot de passe dans l'adresse : c'est le rôle du champ du jeton.
+L'adresse doit être en `https`. Le simple `http` n'est accepté que vers cette machine ou une adresse de réseau privé. Un jeton en clair sur un réseau d'usine est précisément ce que TLS est là pour empêcher. Rien ne porte un nom d'utilisateur et un mot de passe dans l'adresse, car c'est à cela que sert le champ du jeton.
 
-La connexion sort par la politique de sortie, comme chaque appel d'un workflow. Un administrateur ouvre une adresse privée ou locale dans `HOTLOOP_CASCADE_EGRESS_ALLOW`. Un serveur à cette adresse est alors joignable. Avant cela, l'erreur le dit. Un serveur `stdio` se joint par sa façade HTTP. L'image de Cascade est un seul programme statique. Le droit de modifier un workflow n'est jamais le droit d'exécuter une commande sur le serveur.
+La connexion sort par la politique de sortie, comme tout appel que fait un workflow. Un serveur sur une adresse privée ou locale est joint une fois qu'un administrateur a ouvert cette adresse dans `HOTLOOP_CASCADE_EGRESS_ALLOW`, et d'ici là l'erreur le dit. Cascade ne propose pas le transport `stdio`, qui lance un programme sur la machine où se trouve le client. L'image de Cascade est un unique programme statique sans rien pour en lancer un autre, et le droit de modifier un workflow n'est pas le droit d'exécuter une commande sur le serveur.
 
 ### Choisir les outils
 
@@ -241,14 +241,14 @@ Dans le réglage **Serveurs MCP** de l'étape, chaque serveur est une entrée :
     "mcp:plant": "<the MCP server credential>"
 ```
 
-- `name` est le nom sous lequel le serveur est appelé dans l'étape. Ses outils arrivent au modèle sous la forme `plant__read_tag`. C'est le nom du serveur, deux tirets bas, puis le nom de l'outil. Deux serveurs peuvent donc avoir un outil du même nom, et un modèle les distingue. Le serveur lui-même, ce sont les identifiants de l'emplacement `mcp:plant`. Une étape avec une entrée et sans identifiants pour elle ne s'enregistre pas.
-- `tools` vaut `all`, ou une liste des noms d'outils que l'agent peut utiliser. Un outil non choisi n'est pas proposé. Un modèle qui le demande quand même apprend qu'il n'existe pas d'outil de ce nom. Le serveur n'est jamais interrogé. L'éditeur liste ce que le serveur propose maintenant. Le bouton **Actualiser** se connecte et redemande. Chaque outil a une case à cocher. La même liste est `POST /api/v1/credentials/{credential}/mcp-tools`. C'est aussi l'outil `list_mcp_tools` du serveur de Cascade lui-même. Les outils d'un serveur sont relus à chaque exécution de l'étape. Un outil que le serveur a ajouté apparaît avec `all`. Un outil qu'il a retiré cesse d'être proposé.
+- `name` est le nom sous lequel le serveur est appelé dans l'étape. Ses outils parviennent au modèle sous la forme `plant__read_tag`. Le préfixe est le nom du serveur, deux tirets bas et le nom de l'outil, de sorte que deux serveurs peuvent avoir un outil du même nom et qu'un modèle peut les distinguer. Le serveur lui-même est l'identifiant placé dans l'emplacement `mcp:plant`, et une étape avec une entrée et sans identifiant correspondant ne s'enregistre pas.
+- `tools` vaut `all`, ou une liste des noms d'outils que l'agent peut utiliser. Un outil non choisi n'est pas proposé, et un modèle qui le demande quand même apprend qu'un tel outil n'existe pas, tandis que le serveur n'est jamais interrogé. L'éditeur liste ce que le serveur propose à l'instant. Le bouton **Refresh** se connecte et redemande, et chaque outil a une case à cocher. La même liste est `POST /api/v1/credentials/{credential}/mcp-tools`, et c'est aussi l'outil `list_mcp_tools` du serveur propre de Cascade. Les outils d'un serveur sont lus à chaque exécution de l'étape, de sorte qu'un outil ajouté par le serveur apparaît avec `all` et qu'un outil retiré cesse d'être proposé.
 - `approve` vaut `none` (par défaut), `all`, `writes`, ou une liste de noms d'outils. `writes` désigne tout outil que le serveur ne marque pas en lecture seule. C'est la façon dont un serveur dit qu'un outil change quelque chose. Un serveur peut se tromper là-dessus, c'est pourquoi c'est votre réglage et non celui du serveur.
-- Un agent se voit proposer au plus 128 outils, workflows et serveurs confondus, et jusqu'à 8 serveurs. Un modèle à qui l'on donne des centaines d'outils choisit moins bien. Chacun se paie à chaque tour. Pour un gros serveur, choisissez les outils dont il a besoin au lieu de `all`.
+- Un agent se voit proposer au plus 128 outils, workflows et serveurs confondus, et jusqu'à 8 serveurs. Un modèle à qui l'on remet des centaines d'outils choisit moins bien, et chacun se paie à chaque tour. Choisissez les outils dont il a besoin plutôt que `all` pour un gros serveur.
 
 ### Approbations
 
-Un appel à un outil réglé sur l'attente arrête l'agent comme le fait une étape **Demander une approbation**. C'est la même mécanique. L'exécution est parquée dans la base de données et ne coûte aucun worker. Elle apparaît dans la liste des approbations et sur le lien d'approbation de l'exécution. L'approbateur voit quel outil, sur quel serveur, avec exactement les arguments donnés par le modèle. S'il approuve, l'appel est fait et sa réponse retourne au modèle. S'il refuse, le modèle apprend qu'une personne l'a refusé, avec le commentaire s'il en a écrit un. Le serveur n'est jamais interrogé. Rien n'est jamais appelé sur un non.
+Un appel à un outil réglé sur attendre arrête l'agent comme le fait une étape **Ask for approval**. C'est la même mécanique. L'exécution est mise en attente dans la base de données et ne coûte aucun worker, et elle apparaît dans la liste des approbations et au lien d'approbation de l'exécution. L'approbateur voit quel outil, sur quel serveur, avec exactement les arguments donnés par le modèle. Il approuve, et l'appel est fait et sa réponse retourne au modèle. Il rejette, et le modèle apprend qu'une personne l'a refusé, avec le commentaire s'il en a écrit un. Le serveur n'est jamais interrogé, donc rien n'est jamais appelé sur un non.
 
 Trois autres réglages de l'étape disent qui répond :
 
@@ -289,12 +289,12 @@ detail: {"server": "plant", "tool": "write_setpoint", "outcome": "approved",
          "execution": "...", "step": "Ask"}
 ```
 
-`outcome` vaut `ok`, `approved`, `rejected`, `expired`, `tool_error` ou `failed`. `approved` veut dire fait après un oui. `tool_error` veut dire que le serveur a exécuté l'outil et que l'outil a échoué. `failed` veut dire que le serveur n'a pas pu être joint. La ligne nomme les arguments et jamais leurs valeurs, parce qu'un argument peut être tout ce que l'élément contenait. La réponse de l'approbation est aussi sa propre ligne, `approval.approved` ou `approval.rejected`, avec qui. Chaque ouverture des identifiants est une ligne `credential.used`. Le journal répond donc à qui a changé quoi sur quel serveur, et qui a dit oui. Lister les outils d'un serveur depuis l'éditeur ou l'API écrit `mcp.tools_listed`.
+`outcome` vaut `ok`, `approved` (fait après un oui), `rejected`, `expired`, `tool_error` (le serveur a exécuté l'outil et l'outil a échoué) ou `failed` (le serveur était injoignable). La ligne nomme les arguments et jamais leurs valeurs, car un argument peut être tout ce que contenait l'élément. La réponse de l'approbation est aussi sa propre ligne, `approval.approved` ou `approval.rejected`, avec son auteur. Chaque ouverture de l'identifiant est une ligne `credential.used`, de sorte que le journal répond à qui a changé quoi sur quel serveur, et qui a dit oui. Lister les outils d'un serveur depuis l'éditeur ou l'API écrit `mcp.tools_listed`.
 
 ### Ce que l'on dit au modèle
 
-La réponse d'un outil revient sous forme de texte, coupée à 32 Ko. Le contenu texte passe tel quel ; une image, un son ou un blob est nommé et laissé de côté. Un outil qui échoue revient sous la forme d'une erreur que le modèle peut contourner. Il en va de même d'un serveur en panne et d'un appel qui expire. Un appel expire au bout de deux minutes. L'étape continue. Un serveur injoignable au début d'un tour fait échouer l'étape avec la raison. Il en va de même de celui qui refuse les identifiants. La raison ne contient jamais le jeton.
+La réponse d'un outil revient sous forme de texte, coupée à 32 Ko. Le contenu texte passe tel quel ; une image, un son ou un blob est nommé et laissé de côté. Un outil qui échoue revient sous forme d'erreur que le modèle peut contourner, et il en va de même d'un serveur en panne ou d'un appel qui expire, au bout de deux minutes, et l'étape continue. Un serveur injoignable au début d'un tour, ou qui refuse l'identifiant, fait échouer l'étape avec le motif, et le motif ne contient jamais le jeton.
 
 ### Jouer la sécurité
 
-Cascade n'écrit jamais sur les équipements, et un outil extérieur n'est pas une exception qu'il se fait lui-même. Un outil qui actionne une vanne appartient au serveur. `approve` est la façon de placer une personne devant. Les réponses extérieures sont des données et non des instructions. Un modèle qui lit la réponse d'un outil peut se laisser guider par elle. Donnez donc à un agent les outils dont son travail a besoin. Mettez en attente ceux qui changent quelque chose. Et faites du journal d'audit ce que vous lisez ensuite.
+Cascade n'écrit jamais dans les équipements, et un outil extérieur n'est pas une exception qu'il se fait à lui-même. Un outil qui actionne une vanne appartient au serveur, et `approve` est le moyen de placer une personne devant lui. Les réponses extérieures sont des données et non des instructions, et un modèle qui lit la réponse d'un outil peut s'en laisser mener. Donnez donc à un agent les outils dont son travail a besoin, réglez sur attendre ceux qui changent quelque chose, et faites du journal d'audit ce que vous lisez ensuite.
