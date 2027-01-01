@@ -7,7 +7,7 @@ description: "Εγκαταστήστε τη βιβλιοθήκη στο αποθ
 
 ## Εγκαταστήστε τα πάντα με μία κίνηση μέσω του CODESYS Installer
 
-Από την 1.1.0 η έκδοση περιλαμβάνει και το `HotLoopTransmitter-1.3.0.package`. Θα το βρείτε στη διεύθυνση https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Εγκαταστήστε το με τον CODESYS Installer στο IDE: Tools, CODESYS Installer. Ή παρακάμψτε το παράθυρο και χρησιμοποιήστε τη γραμμή εντολών του, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Ο Installer τοποθετεί τη βιβλιοθήκη στο αποθετήριο βιβλιοθηκών του προφίλ, κάτω από την εταιρεία HotLoop. Μετά πηγαίνετε στο βήμα 3 παρακάτω. Το πακέτο είναι η ίδια βιβλιοθήκη με το αρχείο `.library`, μέσα σε ένα ZIP που διαβάζει ο Installer, οπότε και οι δύο δρόμοι δίνουν την ίδια βιβλιοθήκη.
+Από την 1.1.0 η έκδοση περιλαμβάνει και το `HotLoopTransmitter-1.3.0.package`, το οποίο θα βρείτε στη διεύθυνση https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Εγκαταστήστε το με τον CODESYS Installer στο IDE: Tools, CODESYS Installer. Ή παρακάμψτε το παράθυρο και χρησιμοποιήστε τη γραμμή εντολών του, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Ο Installer τοποθετεί τη βιβλιοθήκη στο αποθετήριο βιβλιοθηκών του προφίλ, κάτω από την εταιρεία HotLoop. Μετά πηγαίνετε στο βήμα 3 παρακάτω. Το πακέτο είναι η ίδια βιβλιοθήκη με το αρχείο `.library`, μέσα σε ένα ZIP που διαβάζει ο Installer, οπότε και οι δύο δρόμοι δίνουν την ίδια βιβλιοθήκη.
 
 ## Εγκαταστήστε από το αρχείο της βιβλιοθήκης, βήμα βήμα
 
@@ -19,7 +19,7 @@ description: "Εγκαταστήστε τη βιβλιοθήκη στο αποθ
 
 Το αρχείο `.compiled-library` είναι η ίδια βιβλιοθήκη χωρίς τον πηγαίο κώδικά της. Εγκαταστήστε αυτό για να μένει κρυφό το Structured Text στο Library Manager. Βρίσκεται στον ίδιο φάκελο, ως `HotLoopTransmitter-1.3.0.compiled-library`.
 
-Οποιοσδήποτε UDP listener στη θύρα προορισμού σάς δείχνει τι φτάνει. Ένα μικρό πρόγραμμα Go κάνει καλά τη δουλειά: ακούει σε μια θύρα ή μπαίνει σε μια ομάδα multicast και τυπώνει κάθε datagram ως μία γραμμή JSON με το δεκαεξαδικό του.
+Οποιοσδήποτε UDP listener στη θύρα προορισμού σάς δείχνει τι φτάνει. Ένα μικρό πρόγραμμα Go κάνει καλά τη δουλειά, επειδή ακούει σε μια θύρα ή μπαίνει σε μια ομάδα multicast. Τυπώνει κάθε datagram ως μία γραμμή JSON με το δεκαεξαδικό του.
 
 ## Προσθέστε το HotLoop Alarms για τους συναγερμούς του ίδιου του PLC
 

@@ -7,7 +7,7 @@ Ti servono CODESYS 3.5 SP22 o successivo e un runtime il cui target abbia i comp
 
 ## Installa tutto in un colpo con CODESYS Installer
 
-Dalla 1.1.0 il rilascio include anche `HotLoopTransmitter-1.3.0.package`. Lo trovi su https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installalo con CODESYS Installer nell'IDE: Tools, CODESYS Installer. Oppure salta la finestra e usa la riga di comando, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. L'Installer mette la libreria nel repository di librerie di quel profilo, sotto la società HotLoop. Poi passa al punto 3 qui sotto. Il pacchetto è la stessa libreria del file `.library`, dentro uno ZIP che l'Installer legge, quindi le due strade danno la stessa libreria.
+Dalla 1.1.0 il rilascio include anche `HotLoopTransmitter-1.3.0.package`, che trovi su https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installalo con CODESYS Installer nell'IDE: Tools, CODESYS Installer. Oppure salta la finestra e usa la riga di comando, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. L'Installer mette la libreria nel repository di librerie di quel profilo, sotto la società HotLoop. Poi passa al punto 3 qui sotto. Il pacchetto è la stessa libreria del file `.library`, dentro uno ZIP che l'Installer legge, quindi le due strade danno la stessa libreria.
 
 ## Installa dal file della libreria, passo dopo passo
 
@@ -19,7 +19,7 @@ Dalla 1.1.0 il rilascio include anche `HotLoopTransmitter-1.3.0.package`. Lo tro
 
 Il file `.compiled-library` è la stessa libreria senza il suo sorgente. Installa quello per tenere nascosto lo Structured Text nel Library Manager. Si trova nella stessa cartella, come `HotLoopTransmitter-1.3.0.compiled-library`.
 
-Qualsiasi listener UDP sulla porta di destinazione ti mostra cosa arriva. Un piccolo programma Go funziona bene: ascolta su una porta o si unisce a un gruppo multicast e stampa ogni datagramma come una riga di JSON con il suo esadecimale.
+Qualsiasi listener UDP sulla porta di destinazione ti mostra cosa arriva. Un piccolo programma Go funziona bene, perché ascolta su una porta o si unisce a un gruppo multicast. Stampa ogni datagramma come una riga di JSON con il suo esadecimale.
 
 ## Aggiungi HotLoop Alarms per gli allarmi del PLC
 

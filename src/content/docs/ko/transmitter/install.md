@@ -7,7 +7,7 @@ CODESYS 3.5 SP22 이상과, 타깃에 SysSocket과 SysTimeRtc 컴포넌트가 �
 
 ## CODESYS Installer로 한 번에 설치하기
 
-1.1.0부터 릴리스에 `HotLoopTransmitter-1.3.0.package`도 들어 있습니다. 다운로드 주소는 다음과 같습니다: https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. IDE의 CODESYS Installer로 설치하세요: Tools, CODESYS Installer. 창을 쓰지 않고 명령줄로 설치해도 됩니다: `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Installer는 해당 프로필의 라이브러리 저장소에 HotLoop 회사 이름으로 라이브러리를 넣습니다. 그다음 아래 3단계로 넘어가세요. 패키지는 `.library` 파일과 같은 라이브러리를 Installer가 읽는 ZIP에 담은 것이므로, 어느 쪽으로 설치해도 같은 라이브러리가 됩니다.
+1.1.0부터 릴리스에 `HotLoopTransmitter-1.3.0.package`도 들어 있으며, 다운로드 주소는 다음과 같습니다: https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. IDE의 CODESYS Installer로 설치하세요: Tools, CODESYS Installer. 창을 쓰지 않고 명령줄로 설치해도 됩니다: `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Installer는 해당 프로필의 라이브러리 저장소에 HotLoop 회사 이름으로 라이브러리를 넣습니다. 그다음 아래 3단계로 넘어가세요. 패키지는 `.library` 파일과 같은 라이브러리를 Installer가 읽는 ZIP에 담은 것이므로, 어느 쪽으로 설치해도 같은 라이브러리가 됩니다.
 
 ## 라이브러리 파일로 단계별 설치하기
 
@@ -19,7 +19,7 @@ CODESYS 3.5 SP22 이상과, 타깃에 SysSocket과 SysTimeRtc 컴포넌트가 �
 
 `.compiled-library` 파일은 소스 없이 만든 같은 라이브러리입니다. Library Manager에서 Structured Text를 숨기고 싶다면 이 파일을 설치하세요. 같은 폴더에 `HotLoopTransmitter-1.3.0.compiled-library`라는 이름으로 있습니다.
 
-대상 포트에서 듣는 UDP 리스너라면 무엇이든 도착하는 데이터를 보여 줍니다. 작은 Go 프로그램이면 충분합니다. 포트에서 수신하거나 멀티캐스트 그룹에 가입해서, 데이터그램마다 16진수와 함께 JSON 한 줄로 출력합니다.
+대상 포트에서 듣는 UDP 리스너라면 무엇이든 도착하는 데이터를 보여 줍니다. 작은 Go 프로그램이면 충분한데, 포트에서 수신하거나 멀티캐스트 그룹에 가입하기 때문입니다. 데이터그램마다 16진수와 함께 JSON 한 줄로 출력합니다.
 
 ## PLC 자체 알람을 위해 HotLoop Alarms 추가하기
 

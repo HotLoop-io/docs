@@ -7,7 +7,7 @@ description: "लाइब्रेरी को CODESYS लाइब्रे�
 
 ## CODESYS Installer से एक ही बार में इंस्टॉल करें
 
-1.1.0 से रिलीज़ में `HotLoopTransmitter-1.3.0.package` भी शामिल है। यह यहां मिलता है: https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. इसे IDE में CODESYS Installer से इंस्टॉल करें: Tools, CODESYS Installer। या विंडो छोड़कर उसकी कमांड लाइन इस्तेमाल करें, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`। Installer लाइब्रेरी को उस प्रोफ़ाइल की लाइब्रेरी रिपॉज़िटरी में HotLoop कंपनी के नाम के तहत रखता है। फिर नीचे चरण 3 पर जाएं। पैकेज वही लाइब्रेरी है जो `.library` फ़ाइल है, बस एक ZIP में रखी हुई जिसे Installer पढ़ता है, इसलिए दोनों तरीकों से एक ही लाइब्रेरी मिलती है।
+1.1.0 से रिलीज़ में `HotLoopTransmitter-1.3.0.package` भी शामिल है, जो यहां मिलता है: https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. इसे IDE में CODESYS Installer से इंस्टॉल करें: Tools, CODESYS Installer। या विंडो छोड़कर उसकी कमांड लाइन इस्तेमाल करें, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`। Installer लाइब्रेरी को उस प्रोफ़ाइल की लाइब्रेरी रिपॉज़िटरी में HotLoop कंपनी के नाम के तहत रखता है। फिर नीचे चरण 3 पर जाएं। पैकेज वही लाइब्रेरी है जो `.library` फ़ाइल है, बस एक ZIP में रखी हुई जिसे Installer पढ़ता है, इसलिए दोनों तरीकों से एक ही लाइब्रेरी मिलती है।
 
 ## लाइब्रेरी फ़ाइल से चरण दर चरण इंस्टॉल करें
 
@@ -19,7 +19,7 @@ description: "लाइब्रेरी को CODESYS लाइब्रे�
 
 `.compiled-library` फ़ाइल वही लाइब्रेरी है, बस उसके सोर्स के बिना। Library Manager में Structured Text छिपा रखना हो तो यही इंस्टॉल करें। यह उसी फ़ोल्डर में `HotLoopTransmitter-1.3.0.compiled-library` नाम से है।
 
-डेस्टिनेशन पोर्ट पर सुनने वाला कोई भी UDP लिस्नर दिखा देता है कि क्या आ रहा है। एक छोटा Go प्रोग्राम अच्छा काम करता है: वह किसी पोर्ट पर सुनता है या मल्टीकास्ट ग्रुप से जुड़ता है, और हर डेटाग्राम को हेक्स के साथ JSON की एक पंक्ति के रूप में प्रिंट करता है।
+डेस्टिनेशन पोर्ट पर सुनने वाला कोई भी UDP लिस्नर दिखा देता है कि क्या आ रहा है। एक छोटा Go प्रोग्राम अच्छा काम करता है, क्योंकि वह किसी पोर्ट पर सुनता है या मल्टीकास्ट ग्रुप से जुड़ता है। वह हर डेटाग्राम को हेक्स के साथ JSON की एक पंक्ति के रूप में प्रिंट करता है।
 
 ## PLC के अपने अलार्म के लिए HotLoop Alarms जोड़ें
 

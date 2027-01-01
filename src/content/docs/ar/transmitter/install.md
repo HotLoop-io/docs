@@ -7,7 +7,7 @@ description: "ثبّت المكتبة في مستودع مكتبات CODESYS و�
 
 ## ثبّت كل شيء دفعة واحدة باستخدام CODESYS Installer
 
-منذ الإصدار 1.1.0 يتضمن الإصدار أيضًا الملف `HotLoopTransmitter-1.3.0.package`. تجده على https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. ثبّته عبر CODESYS Installer في بيئة التطوير: Tools, CODESYS Installer. أو تجاوز النافذة واستخدم سطر الأوامر الخاص به، `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. يضع Installer المكتبة في مستودع مكتبات ذلك الملف الشخصي تحت اسم الشركة HotLoop. ثم انتقل إلى الخطوة 3 أدناه. الحزمة هي المكتبة نفسها الموجودة في الملف `.library`، داخل ZIP يقرؤه Installer، لذلك تعطي الطريقتان المكتبة نفسها.
+منذ الإصدار 1.1.0 يتضمن الإصدار أيضًا الملف `HotLoopTransmitter-1.3.0.package`، وتجده على https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. ثبّته عبر CODESYS Installer في بيئة التطوير: Tools, CODESYS Installer. أو تجاوز النافذة واستخدم سطر الأوامر الخاص به، `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. يضع Installer المكتبة في مستودع مكتبات ذلك الملف الشخصي تحت اسم الشركة HotLoop. ثم انتقل إلى الخطوة 3 أدناه. الحزمة هي المكتبة نفسها الموجودة في الملف `.library`، داخل ZIP يقرؤه Installer، لذلك تعطي الطريقتان المكتبة نفسها.
 
 ## ثبّت من ملف المكتبة خطوة بخطوة
 
@@ -19,7 +19,7 @@ description: "ثبّت المكتبة في مستودع مكتبات CODESYS و�
 
 الملف `.compiled-library` هو المكتبة نفسها بدون شيفرتها المصدرية. ثبّت هذا الملف إذا أردت إبقاء Structured Text مخفيًا في Library Manager. وهو في المجلد نفسه باسم `HotLoopTransmitter-1.3.0.compiled-library`.
 
-أي مستمع UDP على منفذ الوجهة يُظهر لك ما يصل. ويكفي برنامج صغير بلغة Go: يستمع على منفذ أو ينضم إلى مجموعة multicast، ويطبع كل datagram في سطر JSON مع تمثيله السداسي عشري.
+أي مستمع UDP على منفذ الوجهة يُظهر لك ما يصل. ويكفي برنامج صغير بلغة Go، لأنه يستمع على منفذ أو ينضم إلى مجموعة multicast. ويطبع كل datagram في سطر JSON مع تمثيله السداسي عشري.
 
 ## أضف HotLoop Alarms لإنذارات وحدة PLC نفسها
 

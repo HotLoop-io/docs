@@ -7,7 +7,7 @@ Il vous faut CODESYS 3.5 SP22 ou ultérieur et un runtime dont la cible dispose 
 
 ## Tout installer d'un coup avec CODESYS Installer
 
-Depuis la 1.1.0, la version inclut aussi `HotLoopTransmitter-1.3.0.package`. Vous le trouvez sur https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installez-le avec CODESYS Installer dans l'IDE : Tools, CODESYS Installer. Ou passez la fenêtre et utilisez sa ligne de commande, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. L'Installer place la bibliothèque dans le dépôt de bibliothèques de ce profil, sous la société HotLoop. Passez ensuite à l'étape 3 ci-dessous. Le paquet est la même bibliothèque que le fichier `.library`, dans un ZIP que l'Installer sait lire, donc les deux voies donnent la même bibliothèque.
+Depuis la 1.1.0, la version inclut aussi `HotLoopTransmitter-1.3.0.package`, que vous trouvez sur https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installez-le avec CODESYS Installer dans l'IDE : Tools, CODESYS Installer. Ou passez la fenêtre et utilisez sa ligne de commande, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. L'Installer place la bibliothèque dans le dépôt de bibliothèques de ce profil, sous la société HotLoop. Passez ensuite à l'étape 3 ci-dessous. Le paquet est la même bibliothèque que le fichier `.library`, dans un ZIP que l'Installer sait lire, donc les deux voies donnent la même bibliothèque.
 
 ## Installer depuis le fichier de la bibliothèque, pas à pas
 
@@ -19,7 +19,7 @@ Depuis la 1.1.0, la version inclut aussi `HotLoopTransmitter-1.3.0.package`. Vou
 
 Le fichier `.compiled-library` est la même bibliothèque sans son code source. Installez celui-ci pour garder le Structured Text caché dans le Library Manager. Il se trouve dans le même dossier, sous le nom `HotLoopTransmitter-1.3.0.compiled-library`.
 
-Tout écouteur UDP sur le port de destination vous montre ce qui arrive. Un petit programme Go fait très bien l'affaire : il écoute sur un port ou rejoint un groupe multicast, et affiche chaque datagramme sous forme d'une ligne de JSON avec son hexadécimal.
+Tout écouteur UDP sur le port de destination vous montre ce qui arrive. Un petit programme Go fait très bien l'affaire, car il écoute sur un port ou rejoint un groupe multicast. Il affiche chaque datagramme sous forme d'une ligne de JSON avec son hexadécimal.
 
 ## Ajoutez HotLoop Alarms pour les alarmes propres à l'automate
 

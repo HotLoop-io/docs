@@ -7,7 +7,7 @@ Sie brauchen CODESYS 3.5 SP22 oder neuer und eine Runtime, deren Target die Komp
 
 ## Alles in einem Durchgang mit dem CODESYS Installer installieren
 
-Seit 1.1.0 enthält das Release auch `HotLoopTransmitter-1.3.0.package`. Sie finden es unter https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installieren Sie es mit dem CODESYS Installer in der IDE: Tools, CODESYS Installer. Oder überspringen Sie das Fenster und nutzen Sie die Kommandozeile, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Der Installer legt die Bibliothek im Bibliotheksverzeichnis dieses Profils unter dem Hersteller HotLoop ab. Weiter geht es mit Schritt 3 unten. Das Paket ist dieselbe Bibliothek wie die `.library`-Datei, verpackt in einem ZIP, das der Installer liest, beide Wege führen also zur selben Bibliothek.
+Seit 1.1.0 enthält das Release auch `HotLoopTransmitter-1.3.0.package`, das Sie hier finden: https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installieren Sie es mit dem CODESYS Installer in der IDE: Tools, CODESYS Installer. Oder überspringen Sie das Fenster und nutzen Sie die Kommandozeile, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Der Installer legt die Bibliothek im Bibliotheksverzeichnis dieses Profils unter dem Hersteller HotLoop ab. Weiter geht es mit Schritt 3 unten. Das Paket ist dieselbe Bibliothek wie die `.library`-Datei, verpackt in einem ZIP, das der Installer liest, beide Wege führen also zur selben Bibliothek.
 
 ## Aus der Bibliotheksdatei installieren, Schritt für Schritt
 
@@ -19,7 +19,7 @@ Seit 1.1.0 enthält das Release auch `HotLoopTransmitter-1.3.0.package`. Sie fin
 
 Die Datei `.compiled-library` ist dieselbe Bibliothek ohne ihren Quelltext. Installieren Sie diese, wenn der Structured Text im Library Manager verborgen bleiben soll. Sie liegt im selben Ordner als `HotLoopTransmitter-1.3.0.compiled-library`.
 
-Jeder UDP-Listener auf dem Zielport zeigt Ihnen, was ankommt. Ein kleines Go-Programm eignet sich gut: Es lauscht auf einem Port oder tritt einer Multicast-Gruppe bei und gibt jedes Datagramm als JSON-Zeile mit seinem Hex-Dump aus.
+Jeder UDP-Listener auf dem Zielport zeigt Ihnen, was ankommt. Ein kleines Go-Programm eignet sich gut, weil es auf einem Port lauscht oder einer Multicast-Gruppe beitritt. Es gibt jedes Datagramm als JSON-Zeile mit seinem Hex-Dump aus.
 
 ## HotLoop Alarms für die eigenen Alarme der SPS hinzufügen
 

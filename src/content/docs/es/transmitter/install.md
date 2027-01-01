@@ -7,7 +7,7 @@ Necesita CODESYS 3.5 SP22 o posterior y un runtime cuyo target tenga los compone
 
 ## Instale todo de una vez con CODESYS Installer
 
-Desde la 1.1.0 la versión incluye también `HotLoopTransmitter-1.3.0.package`. Lo encuentra en https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Instálelo con CODESYS Installer en el IDE: Tools, CODESYS Installer. O prescinda de la ventana y use su línea de comandos, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. El Installer coloca la biblioteca en el repositorio de bibliotecas de ese perfil, bajo la empresa HotLoop. Después pase al paso 3 de abajo. El paquete es la misma biblioteca que el archivo `.library`, dentro de un ZIP que el Installer lee, así que ambas vías dan la misma biblioteca.
+Desde la 1.1.0 la versión incluye también `HotLoopTransmitter-1.3.0.package`, que encuentra en https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Instálelo con CODESYS Installer en el IDE: Tools, CODESYS Installer. O prescinda de la ventana y use su línea de comandos, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. El Installer coloca la biblioteca en el repositorio de bibliotecas de ese perfil, bajo la empresa HotLoop. Después pase al paso 3 de abajo. El paquete es la misma biblioteca que el archivo `.library`, dentro de un ZIP que el Installer lee, así que ambas vías dan la misma biblioteca.
 
 ## Instale desde el archivo de la biblioteca, paso a paso
 
@@ -19,7 +19,7 @@ Desde la 1.1.0 la versión incluye también `HotLoopTransmitter-1.3.0.package`. 
 
 El archivo `.compiled-library` es la misma biblioteca sin su código fuente. Instale ese para mantener oculto el Structured Text en el Library Manager. Está en la misma carpeta, como `HotLoopTransmitter-1.3.0.compiled-library`.
 
-Cualquier receptor UDP en el puerto de destino le muestra lo que llega. Un programa pequeño en Go funciona bien: escucha en un puerto o se une a un grupo multicast e imprime cada datagrama como una línea de JSON con su hexadecimal.
+Cualquier receptor UDP en el puerto de destino le muestra lo que llega. Un programa pequeño en Go funciona bien, porque escucha en un puerto o se une a un grupo multicast. Imprime cada datagrama como una línea de JSON con su hexadecimal.
 
 ## Añada HotLoop Alarms para las alarmas propias del PLC
 

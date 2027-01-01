@@ -7,7 +7,7 @@ description: "Инсталирайте библиотеката в хранил�
 
 ## Инсталирайте всичко наведнъж с CODESYS Installer
 
-От 1.1.0 насам изданието включва и `HotLoopTransmitter-1.3.0.package`. Ще го намерите на https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Инсталирайте го с CODESYS Installer в IDE: Tools, CODESYS Installer. Или пропуснете прозореца и използвайте командния му ред, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Installer поставя библиотеката в хранилището на този профил, под компанията HotLoop. След това минете към стъпка 3 по-долу. Пакетът е същата библиотека като файла `.library`, в ZIP, който Installer чете, така че и двата пътя дават една и съща библиотека.
+От 1.1.0 насам изданието включва и `HotLoopTransmitter-1.3.0.package`, който ще намерите на https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Инсталирайте го с CODESYS Installer в IDE: Tools, CODESYS Installer. Или пропуснете прозореца и използвайте командния му ред, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Installer поставя библиотеката в хранилището на този профил, под компанията HotLoop. След това минете към стъпка 3 по-долу. Пакетът е същата библиотека като файла `.library`, в ZIP, който Installer чете, така че и двата пътя дават една и съща библиотека.
 
 ## Инсталирайте от файла на библиотеката, стъпка по стъпка
 
@@ -19,7 +19,7 @@ description: "Инсталирайте библиотеката в хранил�
 
 Файлът `.compiled-library` е същата библиотека без изходния си код. Инсталирайте него, за да остане Structured Text скрит в Library Manager. Намира се в същата папка като `HotLoopTransmitter-1.3.0.compiled-library`.
 
-Всеки UDP слушател на целевия порт показва какво пристига. Малка програма на Go върши работа: слуша на порт или се присъединява към multicast група и отпечатва всяка датаграма като ред JSON с нейния шестнадесетичен запис.
+Всеки UDP слушател на целевия порт показва какво пристига. Малка програма на Go върши работа, защото слуша на порт или се присъединява към multicast група. Отпечатва всяка датаграма като ред JSON с нейния шестнадесетичен запис.
 
 ## Добавете HotLoop Alarms за собствените аларми на PLC
 

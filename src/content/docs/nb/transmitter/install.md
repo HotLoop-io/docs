@@ -7,7 +7,7 @@ Du trenger CODESYS 3.5 SP22 eller nyere og en runtime der målet har komponenten
 
 ## Installer alt i ett steg med CODESYS Installer
 
-Siden 1.1.0 følger også `HotLoopTransmitter-1.3.0.package` med utgivelsen. Du finner den på https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installer den med CODESYS Installer i IDE-en: Tools, CODESYS Installer. Eller hopp over vinduet og bruk kommandolinjen, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Installeren legger biblioteket i biblioteksdepotet til den profilen, under selskapet HotLoop. Gå deretter til trinn 3 nedenfor. Pakken er det samme biblioteket som `.library`-filen, i en ZIP som Installeren leser, så begge veier gir samme bibliotek.
+Siden 1.1.0 følger også `HotLoopTransmitter-1.3.0.package` med utgivelsen, og du finner den på https://hotloop.io/hotloop-transmitter/1.3.0/HotLoopTransmitter-1.3.0.package. Installer den med CODESYS Installer i IDE-en: Tools, CODESYS Installer. Eller hopp over vinduet og bruk kommandolinjen, `PackageManagerCLI.exe --profile="<your profile>" --install=<file>.package --targetProfiles="<your profile>"`. Installeren legger biblioteket i biblioteksdepotet til den profilen, under selskapet HotLoop. Gå deretter til trinn 3 nedenfor. Pakken er det samme biblioteket som `.library`-filen, i en ZIP som Installeren leser, så begge veier gir samme bibliotek.
 
 ## Installer fra biblioteksfilen, trinn for trinn
 
@@ -19,7 +19,7 @@ Siden 1.1.0 følger også `HotLoopTransmitter-1.3.0.package` med utgivelsen. Du 
 
 Filen `.compiled-library` er det samme biblioteket uten kildekoden. Installer den for å holde Structured Text skjult i Library Manager. Den ligger i samme mappe, som `HotLoopTransmitter-1.3.0.compiled-library`.
 
-Enhver UDP-lytter på målporten viser hva som kommer inn. Et lite Go-program fungerer fint: Det lytter på en port eller blir med i en multicast-gruppe og skriver ut hver datagram som én JSON-linje med hex.
+Enhver UDP-lytter på målporten viser hva som kommer inn. Et lite Go-program fungerer fint, fordi det lytter på en port eller blir med i en multicast-gruppe. Det skriver ut hver datagram som én JSON-linje med hex.
 
 ## Legg til HotLoop Alarms for PLS-ens egne alarmer
 

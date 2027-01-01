@@ -19,7 +19,7 @@ description: "把库装进 CODESYS 库仓库，添加到项目里，再对照表
 
 `.compiled-library` 文件是不带源码的同一个库。想让 Structured Text 在 Library Manager 里保持隐藏，就安装这个文件。它和其他文件在同一个文件夹里，名为 `HotLoopTransmitter-1.3.0.compiled-library`。
 
-目标端口上的任何 UDP 监听程序都能显示收到的内容。一个小小的 Go 程序就很好用：它监听一个端口或加入一个组播组，把每个数据报连同十六进制内容打印成一行 JSON。
+目标端口上的任何 UDP 监听程序都能显示收到的内容。一个小小的 Go 程序就很好用，因为它监听一个端口或加入一个组播组。它把每个数据报连同十六进制内容打印成一行 JSON。
 
 ## 添加 HotLoop Alarms，处理 PLC 自身的报警
 
