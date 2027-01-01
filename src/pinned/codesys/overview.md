@@ -41,4 +41,4 @@ Once HotLoop and the node's own runtime both answer, the provisioner sets up the
 
 ## Put screens beside your PLC today
 
-HotLoop sits beside the runtime, reads it through its own OPC UA server, and changes nothing in your PLC project but the Symbol Configuration. [Install HotLoop for CODESYS](/codesys/install/), read what a [profile](/codesys/profile/) holds, or see [where it stands](/codesys/where-it-stands/) and the [roadmap](/codesys/roadmap/). Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.
+HotLoop sits beside the runtime and reads it through its own OPC UA server. Your PLC project changes only by the Symbol Configuration. [Install HotLoop for CODESYS](/codesys/install/), read what a [profile](/codesys/profile/) holds, or see [where it stands](/codesys/where-it-stands/) and the [roadmap](/codesys/roadmap/). Running it at a plant? [Using HotLoop in a business](/business/) covers licensing and how to reach us.

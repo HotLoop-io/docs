@@ -5,7 +5,7 @@ sidebar:
   label: "On the EmberNET docs"
 ---
 
-You can put an edge HMI with an OPC UA server and Sparkplug B publishing on a node from the EmberNET App Store. HotLoop Edge is IoT plus those two, with store and forward, and the EmberNET docs cover how EmberNET packages and deploys it.
+You can put an edge HMI with an OPC UA server on a node from the EmberNET App Store. HotLoop Edge is IoT plus that server and Sparkplug B publishing with store and forward. The EmberNET docs cover how EmberNET packages and deploys it.
 
 Find HotLoop Edge on the EmberNET docs:
 

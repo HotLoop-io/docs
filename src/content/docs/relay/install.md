@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-You want your machine's readings forwarded even when the uplink drops, and two install paths give you that. HotLoop Relay runs from the Helm chart on a cluster or from a Podman Quadlet unit on a box that isn't in one. Both start on boot and restart when they die. A bare `podman run` from an SSH session is a quick way to try the Relay. The container goes with the session when somebody logs out, and the historian ends up with a hole nobody notices, so use Helm or Quadlet for a Relay that matters.
+Two install paths keep your machine's readings forwarded when the uplink drops. HotLoop Relay runs from the Helm chart on a cluster or from a Podman Quadlet unit on a box that isn't in one. Both start on boot and restart when they die. A bare `podman run` from an SSH session is a quick way to try the Relay. The container goes with the session when somebody logs out, and the historian ends up with a hole nobody notices, so use Helm or Quadlet for a Relay that matters.
 
 Whichever path you pick, the Relay needs two things: a broker to publish to and a Sparkplug group id. The image pulls with no login.
 
@@ -90,7 +90,7 @@ tags:
     enabled: true
 ```
 
-Those end up in a ConfigMap and in the Helm release record, and anybody who can read ConfigMaps in the namespace can read them. If a device carries a password, put the whole device file in a Secret under the key `devices.json` and name it instead. The Secret is mounted in place of the ConfigMap, and `devices` and `tags` are ignored:
+Those end up in a ConfigMap and in the Helm release record. Anybody who can read ConfigMaps in the namespace can read them. If a device carries a password, put the whole device file in a Secret under the key `devices.json` and name it instead. The Secret is mounted in place of the ConfigMap, and `devices` and `tags` are ignored:
 
 ```bash
 kubectl -n hotloop create secret generic press-devices --from-file=devices.json
