@@ -156,7 +156,7 @@ export const PRE = {
   ],
   'iot/mqtt-discovery': [
     { sub: [/About ESPHome: the plan was to run a real ESPHome firmware in CI[\s\S]*?which won't start without a Zigbee radio\./, "ESPHome is held to recordings of real nodes, the same as Zigbee2MQTT."] },
-    { sub: [/The recordings are in `internal\/discovery\/testdata`\.[\s\S]*?payload against\./, "The recordings are messages a real install published, captured by the person running it, with the publisher, version and device noted and nothing changed but JSON whitespace."] },
+    { sub: [/The recordings are in `internal\/discovery\/testdata`\.[\s\S]*?payload against\./, "The recordings are messages a real install published. The person running it captured them, with the publisher, version and device noted and nothing changed but JSON whitespace."] },
     { sub: [/\*\*What this was tested against\.\*\* Nine devices' real messages[\s\S]*?redacted MAC\):/, "**What this was tested against.** Nine devices' real messages, captured from Tasmota's own console:"] },
     { sub: [/\*\*What this was tested against\.\*\* Fifteen sets of real messages[\s\S]*?2026-10-12\./, "**What this was tested against.** Fifteen sets of real messages and the maker's own documentation."] },
     { sub: [/How it's checked: Pallets Jinja2[\s\S]*?does there\. The\s+format's own filters/, "The format's own filters"] },
@@ -453,9 +453,6 @@ const VOICE = {
 
 ---` },
     { sub: [/^## Ignition: verify every product against it$/m, '## Interoperability with Ignition'] },
-  ],
-  'iot/mqtt-discovery': [
-    { sub: [ws("And it can't command a damn thing."), "And it can't command anything."] },
   ],
   'iot/protocols': [
     { sub: [ws('would add nine more things to get subtly wrong'), 'would add eight more things to get subtly wrong'] },
@@ -1094,7 +1091,6 @@ add('iot/protocols',
   { sub: [/^The list of native protocols is derived from the drivers compiled into the\s+binary, [\s\S]*?binary does not have\.$/m, "The list comes from the drivers compiled into the binary. `/api/protocols`, the Protocols screen and the MCP `describe_protocol` tool all read the same registry, so the catalog advertises only the protocols the binary has."] },
   { sub: [ws('[Try HotLoop free](/iot/install/)'), '[Set up a free demo](https://hotloop.io/free-demo/)'] });
 add('iot/mqtt-discovery',
-  { sub: [/^And it can't command anything\.[\s\S]*?doesn't pretend it\s+is\.$/m, "Discovery never commands anything by itself. Every point it makes is read-only, and it stays that way until an admin accepts the device and then arms each point by hand, looking at the exact topic the command will go to. A device announcing itself is a device telling you what it is. That is useful, and it is not a device earning the right to flip a relay on your plant."] },
   { sub: [/^## What speaks it$/m, '## Which devices announce themselves'] },
   { sub: [/^## When it changes its mind$/m, '## What happens when a device changes its announcement'] },
   { sub: [/^## Reading$/m, '## How a discovered device reads'] },
