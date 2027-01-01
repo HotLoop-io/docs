@@ -319,7 +319,6 @@ Object.assign(SLUG_RULES, {
   ],
   // Core's source now carries the measured queue figures itself, so the old rewrites are gone. It still ends the paragraph on the estimate the 4.18.10 notes quoted, which is a past figure told for its own sake, so that sentence comes off.
   'edge/edge-publish': [
-    [ws(" The 4.18.10 release notes quote about two and three quarter minutes and about 180 bytes a reading; those were an estimate, and these are measured."), ''],
   ],
   'flow/durable-state': [
     [ws("A historian going down for an hour shouldn't cost you an hour of readings. A counter in a flow"), "A historian going down for an hour shouldn't cost you an hour of readings, as long as the outage fits the disk quota (256 MiB by default: about an hour at 100 readings a second for a 120-byte reading, measured on 2.13.1). A counter in a flow"],
