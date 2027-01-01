@@ -3,25 +3,33 @@ title: "Broker MQTT tích hợp sẵn"
 description: "Một broker chạy trong cùng tiến trình, để một thiết bị nhỏ có thể là toàn bộ bản cài đặt, với các listener, tài khoản và các cài đặt bật nó lên."
 ---
 
-HotLoop có thể chạy broker MQTT riêng ngay trong cùng tiến trình, từ 4.11.0, nên một bản cài HotLoop nhỏ trên một máy không có gì thêm để triển khai. Nó bật theo mặc định (`HOTLOOP_BROKER_ENABLED`), trong binary và trong chart Helm. Nó lắng nghe trên :1883 (trong các chart Helm, Service luôn công bố 1883 và, khi bật TLS, 8883 dưới dạng `broker.service.port` và `broker.tls.service.port`, trỏ vào các cổng có tên của container, nên một pod trên mạng của nút phải lắng nghe chỗ khác bằng `broker.port` vì nút đã chạy một broker trên 1883 vẫn truy cập được tại `<release>-broker:1883`); nếu một broker khác trên máy chiếm cổng đó, broker nhúng nằm nghỉ và ghi điều đó vào nhật ký, còn HotLoop vẫn khởi động (đặt `HOTLOOP_BROKER_LISTEN_ADDR` sang một địa chỉ trống, hoặc tắt nó). Một cổng bạn đã chọn mà không gắn được vẫn là lỗi: một triển khai đã chạy Mosquitto hoặc EMQX không có gì để trỏ thứ này tới, và khởi động broker thứ hai cạnh một broker đã có không phải mặc định có thể tự đoán ra.
+:::note[Bao gồm cả những gì sắp có]
+Trang này cũng nói về một vài điều mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
+:::
 
-## Vì sao nó có mặt
+Một bản cài nhỏ không nên cần thêm một thiết bị chỉ để chạy MQTT. Vì vậy, từ 4.11.0 HotLoop chạy broker MQTT riêng ngay trong cùng tiến trình. Nó bật sẵn theo mặc định (`HOTLOOP_BROKER_ENABLED`), cả trong tệp thực thi lẫn Helm chart. Nó lắng nghe ở :1883.
 
-Xuất bản ở edge (Gateway đóng vai nút edge Sparkplug) và quản lý đội thiết bị (theo dõi các relay đã đăng ký) đều kết nối *ra ngoài* tới một broker MQTT qua `BrokerAddress`, và chưa bao giờ tự chạy broker. Điều đó ổn khi hệ thống đã có broker, dù là một Mosquitto sẵn có hay một broker chạy cạnh HotLoop vì lý do khác. Nhưng không ổn nếu đó là lựa chọn *duy nhất*: dự án này tồn tại để giảm số bộ phận chuyển động mà một nhà máy phụ thuộc vào, và việc đòi hỏi thêm một phần hạ tầng chỉ để có trung tâm Sparkplug cho một Gateway sẽ là đưa một bộ phận chuyển động trở lại bằng cửa sau.
+Service của các Helm chart luôn công bố 1883, và 8883 khi bật TLS. Các cổng là `broker.service.port` và `broker.tls.service.port`, cả hai đều trỏ tới các cổng có tên của container. Nút của bạn đã chạy một broker trên 1883? Hãy đặt `broker.port` để pod lắng nghe ở cổng khác. Vẫn truy cập được tại `<release>-broker:1883`.
 
-Với `HOTLOOP_BROKER_ENABLED=true`, chính tiến trình này lắng nghe các kết nối MQTT trên địa chỉ của nó. Xuất bản ở edge, quản lý đội thiết bị, hoặc `HOTLOOP_EDGE_PUBLISH_BROKER` của một relay bên ngoài đều có thể trỏ tới `localhost:1883` (trong cụm, là địa chỉ Service của chính Gateway).
+Nếu một broker khác đang giữ cổng, broker nhúng sẽ ở trạng thái chờ và ghi điều đó vào nhật ký. HotLoop vẫn khởi động. Hãy đặt `HOTLOOP_BROKER_LISTEN_ADDR` sang một địa chỉ trống, hoặc tắt nó. Một cổng do bạn chọn mà không thể gắn vào thì vẫn là lỗi. Một hệ thống đã chạy Mosquitto hoặc EMQX không có gì để trỏ cái này tới. Một broker thứ hai cạnh broker sẵn có không phải là giá trị mặc định an toàn để tự bịa ra.
 
-## Khi nào dùng, khi nào không
+## Vì sao HotLoop tự chạy một broker
 
-**Hãy dùng nó** cho một Gateway, một số ít relay và lưu lượng mà một broker tích hợp, dùng chung tiến trình với historian, bộ máy cảnh báo và HTTP API, có thể xử lý thoải mái, trường hợp phổ biến mà toàn bộ dự án này nhắm tới: một nhà máy, một thiết bị, hạ tầng tối thiểu.
+Xuất bản từ edge và quản lý đội thiết bị đều kết nối ra ngoài tới một broker MQTT qua `BrokerAddress`. Xuất bản từ edge là Gateway đóng vai nút edge Sparkplug, còn quản lý đội thiết bị theo dõi các relay đã đăng ký. Cả hai chưa bao giờ tự chạy broker, và điều đó ổn khi hệ thống đã có sẵn một cái. Đó có thể là một instance Mosquitto sẵn có, hoặc một cái chạy cạnh HotLoop vì lý do khác. Nhưng nó không ổn nếu là lựa chọn duy nhất. HotLoop tồn tại để giảm các bộ phận chuyển động mà một nhà máy phụ thuộc vào. Thêm một hạ tầng nữa chỉ để làm trung tâm Sparkplug cho một Gateway là đưa một bộ phận chuyển động trở lại bằng cửa sau.
 
-**Đừng dùng nó** thay cho broker cấp sản xuất ở quy mô thật: nhiều ứng dụng host Sparkplug độc lập, phân phối tới rất nhiều bên nhận, cầu nối giữa các site, hoặc tải cần clustering, mở rộng theo chiều ngang hay các công cụ vận hành riêng của một broker (số đo chi tiết, ACL động, hệ sinh thái plugin) đều là lý do chính đáng để chạy Mosquitto, EMQX hay một broker chuyên dụng khác, và trỏ `EdgePublishConfig`/`FleetConfig` của chính Gateway tới đó như mọi hệ thống khác đã có thể làm. Gói này không cạnh tranh với trường hợp sử dụng đó; nó tồn tại cho những hệ thống mà nếu không sẽ không có broker nào cả.
+Với `HOTLOOP_BROKER_ENABLED=true`, chính tiến trình đó lắng nghe các kết nối MQTT trên địa chỉ riêng. Hãy trỏ xuất bản từ edge, quản lý đội thiết bị hoặc `HOTLOOP_EDGE_PUBLISH_BROKER` của relay bên ngoài tới `localhost:1883`. Trong cluster, dùng địa chỉ Service của chính Gateway.
 
-## Đăng nhập, và mỗi loại được chạm vào đâu
+## Chọn broker nhúng hay broker chuyên dụng
+
+**Hãy dùng nó** cho một Gateway, vài relay và lưu lượng mà broker nhúng xử lý nổi. Nó dùng chung tiến trình với historian, bộ máy báo động và API HTTP. Đó là trường hợp phổ biến mà cả dự án này nhắm tới: một nhà máy, một thiết bị, hạ tầng tối thiểu.
+
+**Hãy dùng broker chuyên dụng** khi bạn cần quy mô thật sự. Điều đó nghĩa là nhiều ứng dụng host Sparkplug độc lập, fan-out rất lớn, cầu nối giữa các site, clustering hoặc mở rộng theo chiều ngang. Nó cũng nghĩa là các công cụ vận hành riêng của một broker: chỉ số chi tiết, ACL động, hệ sinh thái plugin. Hãy chạy Mosquitto, EMQX hoặc một broker chuyên dụng khác. Trỏ `EdgePublishConfig` và `FleetConfig` của chính Gateway tới đó, như mọi triển khai khác. Broker nhúng dành cho những triển khai mà nếu không thì sẽ không có broker nào cả.
+
+## Đăng nhập và phạm vi mỗi đăng nhập được truy cập
 
 Có ba loại đăng nhập được vào, và chúng không ngang nhau.
 
-**Đăng nhập tạo trong HotLoop** (Settings, MQTT, hoặc `/api/broker/logins` trong [HTTP API](/vi/iot/api/)) mang theo các quy tắc: những topic mà đăng nhập được phép xuất bản và những topic nó được phép đăng ký. `%u` trong một quy tắc là tên của chính đăng nhập và `%p` là tiền tố khám phá. Chúng bắt đầu từ một hồ sơ và bạn có thể chỉnh sửa sau đó:
+**Các đăng nhập tạo trong HotLoop** (Settings, MQTT, hoặc `/api/broker/logins` trong [API HTTP](/vi/iot/api/)) mang theo các quy tắc: những topic mà đăng nhập được phép phát hành và những topic nó được phép đăng ký. `%u` trong một quy tắc là tên của chính đăng nhập đó, còn `%p` là tiền tố discovery. Chúng bắt đầu từ một profile và bạn chỉnh sửa được sau đó:
 
 | Hồ sơ | Xuất bản | Đăng ký | Dành cho |
 |---|---|---|---|
@@ -32,39 +40,39 @@ Có ba loại đăng nhập được vào, và chúng không ngang nhau.
 | `integration` | không có gì | `#` | một bảng điều khiển, một historian, bạn với MQTT Explorer |
 | `full` | `#` | `#` | bất cứ thứ gì, toàn bộ nhà máy |
 
-Đặt tên đăng nhập của một Shelly theo tiền tố topic của nó thì nó có thể tự thông báo và báo cáo với tư cách chính nó, và chỉ vậy thôi. Nó không thể xuất bản tới `cmnd/boiler/POWER`, không thể thông báo một thiết bị dưới tên người khác và không thể đăng ký `#` để đọc cả nhà máy. Broker kiểm tra mọi lần xuất bản, mọi đăng ký và mọi thông điệp trên đường tới bên đăng ký, nên một quy tắc không thể bị kéo giãn bằng một ký tự đại diện khôn khéo. Last will cũng được kiểm tra khi client kết nối: thư viện broker xuất bản will mà không hỏi ai, nên một đăng nhập có will trỏ tới nơi nó không được phép xuất bản sẽ không vào được. Nếu không, một ổ cắm rẻ tiền có thể để lại một `ON` được giữ lại trên nồi hơi rồi tự rút dây nguồn.
+Đặt tên đăng nhập của một Shelly theo tiền tố topic của nó thì nó tự thông báo và báo cáo dưới tên chính mình. Nó không thể phát hành lên `cmnd/boiler/POWER`. Nó không thể thông báo một thiết bị dưới tên người khác. Nó không thể đăng ký `#` để đọc cả nhà máy. Broker kiểm tra mọi lần phát hành, mọi lần đăng ký và mọi thông điệp gửi đi, nên một ký tự đại diện khôn khéo cũng không thể kéo giãn một quy tắc. Nó còn kiểm tra last will khi client kết nối. Thư viện broker phát hành will mà không hỏi ai. Vì vậy một đăng nhập có will trỏ tới nơi nó không được phát hành sẽ không vào được. Nếu không, một ổ cắm rẻ tiền sẽ để lại một `ON` retained trên nồi hơi rồi tự rút phích cắm của mình.
 
-Thay đổi trên một đăng nhập có hiệu lực từ gói tin kế tiếp của client đó. Thu hẹp một đăng nhập và thiết bị đang kết nối mất các topic ngay lúc đó; xóa một đăng nhập và client vẫn còn treo đó không thể làm gì cả, và không thể kết nối lại. Mật khẩu là băm bcrypt trong `broker_logins`, nằm trong mọi bản sao lưu; API không bao giờ trả lời bằng cái nào trong hai thứ đó.
+Thay đổi đối với một đăng nhập có hiệu lực từ gói tin kế tiếp của client đó. Thu hẹp nó thì thiết bị đang kết nối mất các topic ngay lập tức. Xóa nó thì client đang còn bám vào không làm được gì và không thể kết nối lại. Mật khẩu là băm bcrypt trong `broker_logins`, có mặt trong mọi bản sao lưu, và API không bao giờ trả về cả hai.
 
-Zigbee2MQTT là trường hợp đặc biệt: một cầu nối thông báo mọi thiết bị trên sóng vô tuyến của nó, nên hồ sơ của nó có thể xuất bản ở bất cứ đâu dưới tiền tố. Đó là việc của cầu nối, và là lý do màn hình Discovered cho thấy ai đã thông báo gì.
+Zigbee2MQTT là trường hợp ngoại lệ. Một cầu nối thông báo mọi thiết bị trên sóng vô tuyến của nó, nên profile của nó phát hành ở bất cứ đâu dưới tiền tố. Đó là việc của cầu nối, và cũng là lý do màn hình Discovered cho thấy ai đã thông báo gì.
 
-**`HOTLOOP_BROKER_USERS`** là danh sách cũ các cặp `user:password` (chỉ dấu hai chấm đầu tiên là dấu tách, nên mật khẩu có thể chứa một dấu). Các đăng nhập này có thể làm mọi thứ, trên mọi topic, y như 4.16 và 4.17. Không ai nâng cấp vào một nhà máy mà lưu lượng Sparkplug đột nhiên bị chặn bởi một ACL họ chưa từng viết. Điều đó cũng có nghĩa mỗi đăng nhập này là một chìa khóa cho cả nhà máy. Hãy chuyển thiết bị sang các đăng nhập tạo trong HotLoop và giữ các đăng nhập từ biến môi trường cho những thứ thật sự cần tất cả: đội thiết bị, một relay, bộ xuất bản edge. Được kiểm tra trong thời gian không đổi; tên người dùng với mật khẩu sai bị từ chối.
+**`HOTLOOP_BROKER_USERS`** là danh sách cũ gồm các cặp `user:password`. Chỉ dấu hai chấm đầu tiên là dấu tách, nên mật khẩu có thể chứa một dấu hai chấm. Mỗi cặp làm được mọi thứ, trên mọi topic, y hệt 4.16 và 4.17. Không ai muốn nâng cấp vào một nhà máy mà lưu lượng Sparkplug đột nhiên bị chặn bởi một ACL họ chưa từng viết. Nó cũng biến mỗi đăng nhập đó thành chìa khóa của cả nhà máy. Hãy chuyển thiết bị sang các đăng nhập tạo trong HotLoop. Giữ các đăng nhập theo biến môi trường cho những thứ cần toàn quyền: đội thiết bị, relay, bộ phát hành edge. HotLoop kiểm tra chúng trong thời gian không đổi và từ chối tên người dùng có mật khẩu sai.
 
-**Ẩn danh** (`HOTLOOP_BROKER_ALLOW_ANONYMOUS`, mặc định `false`) là bất cứ thứ gì, cho bất kỳ ai có thể tới được cổng. Đó là lựa chọn bật riêng cho từng hệ thống, dành cho mạng LAN đáng tin cậy hoặc giàn thử nghiệm, không bao giờ là điều tiến trình này tự quyết định là ổn, và màn hình Discovered nói điều đó bằng màu đỏ khi nó đang bật. Nó không nới lỏng gì cho client có gửi tên người dùng: mật khẩu sai vẫn là mật khẩu sai.
+**Ẩn danh** cho phép bất kỳ ai tới được cổng làm mọi thứ. Thiết lập của nó là `HOTLOOP_BROKER_ALLOW_ANONYMOUS`, mặc định `false`. Bạn bật nó theo từng triển khai, cho một mạng LAN tin cậy hoặc một bàn thử nghiệm. HotLoop không bao giờ tự quyết định là ổn, và màn hình Discovered báo bằng màu đỏ khi nó đang bật. Nó không nới lỏng gì với client gửi tên người dùng: mật khẩu sai vẫn là mật khẩu sai.
 
 Broker không có `HOTLOOP_BROKER_USERS` và tắt ẩn danh vẫn khởi động bình thường. Cho đến khi ai đó tạo một đăng nhập trong HotLoop, thứ duy nhất có thể kết nối là HotLoop.
 
-Các broker khác là việc của chúng. Trên Mosquitto hoặc EMQX, ACL do broker đó thực thi, cùng ranh giới mà [quản lý đội thiết bị](/vi/gateway/fleet/) vạch ra, và [khám phá MQTT](/vi/iot/mqtt-discovery/) có một ACL cho đăng nhập riêng của HotLoop ở đó.
+Các broker khác áp dụng ACL riêng của chúng, cùng ranh giới mà [quản lý đội thiết bị](/vi/gateway/fleet/) vạch ra. Trên Mosquitto hoặc EMQX, [MQTT discovery](/vi/iot/mqtt-discovery/) có một ACL cho đăng nhập của chính HotLoop.
 
-## Khám phá, và đăng nhập riêng của HotLoop
+## Khám phá thiết bị trên broker bằng đăng nhập riêng của HotLoop
 
-Khi broker bật, HotLoop lắng nghe trên đó các thiết bị tự thông báo (xem [khám phá MQTT](/vi/iot/mqtt-discovery/)). Broker ghi lại đăng nhập nào và client nào đã xuất bản từng cấu hình khám phá. Màn hình Discovered hiển thị điều đó, và một thiết bị đã chấp nhận từ một đăng nhập mà được thông báo bởi đăng nhập khác sẽ bị giữ lại cho một người, kèm cảnh báo trong nhật ký ("Kitchen re-announced by login garage-node; it was accepted from kitchen-node"). Hoặc ai đó đã chuyển thiết bị sang đăng nhập mới, hoặc một đăng nhập đang giả làm thiết bị không phải của nó. Một người quyết định là trường hợp nào.
+Khi bật broker, HotLoop lắng nghe trên đó các thiết bị tự thông báo (xem [MQTT discovery](/vi/iot/mqtt-discovery/)). Broker ghi lại đăng nhập và client nào đã phát hành từng cấu hình discovery, và màn hình Discovered hiển thị điều đó. Một thiết bị được chấp nhận từ một đăng nhập nhưng lại được thông báo bởi đăng nhập khác sẽ bị giữ lại chờ con người xem. Nhật ký có một cảnh báo: "Kitchen re-announced by login garage-node; it was accepted from kitchen-node". Hoặc ai đó đã chuyển thiết bị sang một đăng nhập mới, hoặc một đăng nhập đang giả làm một thiết bị không phải của nó. Con người quyết định là trường hợp nào.
 
-Client riêng của HotLoop trên broker này (bộ lắng nghe khám phá và các trình điều khiển của thiết bị được khám phá) đăng nhập bằng một đăng nhập mà broker tạo ra ở mỗi lần khởi động và chỉ giữ trong bộ nhớ. Nó có thể làm mọi thứ. Không có gì để cấu hình cho nó, không có gì trên đĩa và không có gì trong bản sao lưu; sau mỗi lần khởi động lại nó là một đăng nhập khác.
+Client riêng của HotLoop trên broker này là bộ lắng nghe discovery và các trình điều khiển của thiết bị được phát hiện. Nó đăng nhập bằng một đăng nhập mà broker tạo ra ở mỗi lần khởi động và chỉ giữ trong bộ nhớ. Nó làm được mọi thứ. Không có gì để cấu hình cho nó, không có gì trên đĩa và không có gì trong bản sao lưu. Sau mỗi lần khởi động lại, nó là một đăng nhập khác.
 
-## TLS
+## Mã hóa các kết nối tới broker bằng TLS
 
-Một listener TCP thường (`HOTLOOP_BROKER_LISTEN_ADDR`, mặc định `:1883`) luôn có sẵn khi broker được bật. Đặt `HOTLOOP_BROKER_TLS_ENABLED=true` cùng `HOTLOOP_BROKER_TLS_CERT_FILE` và `HOTLOOP_BROKER_TLS_KEY_FILE` sẽ thêm một listener thứ hai, độc lập (`HOTLOOP_BROKER_TLS_LISTEN_ADDR`, mặc định `:8883`) được kết thúc bằng chứng chỉ đó. Cả hai listener chạy cùng lúc khi bật TLS, không có gì đóng listener không mã hóa, nên người vận hành muốn chỉ truy cập qua TLS sẽ thực thi điều đó ở tầng mạng (một NetworkPolicy, một quy tắc tường lửa), giống cách chart này vốn đã để các quyết định phơi bày mạng rộng hơn cho `networkPolicy.ingress` thay vì để ứng dụng tự quyết định cổng nào của nó được truy cập.
+Bộ lắng nghe TCP không mã hóa (`HOTLOOP_BROKER_LISTEN_ADDR`, mặc định `:1883`) luôn có sẵn khi broker được bật. Đặt `HOTLOOP_BROKER_TLS_ENABLED=true` để thêm một bộ lắng nghe thứ hai, độc lập. Trỏ `HOTLOOP_BROKER_TLS_CERT_FILE` và `HOTLOOP_BROKER_TLS_KEY_FILE` tới chứng chỉ và khóa của nó. Bộ lắng nghe là `HOTLOOP_BROKER_TLS_LISTEN_ADDR`, mặc định `:8883`. Cả hai bộ lắng nghe chạy cùng lúc khi bật TLS, và không có gì đóng bộ lắng nghe không mã hóa. Để chỉ cho phép TLS, hãy ép ở tầng mạng, bằng NetworkPolicy hoặc quy tắc tường lửa. Chart cũng để phần mở mạng rộng hơn cho `networkPolicy.ingress` theo cách tương tự.
 
-Khác với việc nâng cấp STARTTLS ngay trong một kết nối của kênh SMTP, listener TLS của broker là một socket thứ hai, riêng biệt, cùng hình thức mà Mosquitto, EMQX và hầu hết các broker MQTT dùng cho một cổng không mã hóa đặt cạnh một cổng TLS, và là lựa chọn tự nhiên hơn cho MQTT, vốn (không như SMTP) không có cách nâng cấp trong kết nối được triển khai rộng rãi.
+Một broker chỉ chấp nhận thông tin xác thực ở dạng văn bản thuần có cùng vấn đề với một kênh SMTP làm như vậy. Ở đây vấn đề trực tiếp hơn, vì chính tiến trình này là bên hỏi mật khẩu. Bộ lắng nghe TLS là một socket thứ hai, tách riêng. Mosquitto, EMQX và hầu hết các broker MQTT dùng cùng cấu trúc là một cổng văn bản thuần đặt cạnh một cổng TLS. Cấu trúc này phù hợp với MQTT, vốn không có cơ chế nâng cấp trong cùng kết nối nào được triển khai rộng rãi.
 
-Gói này không tạo chứng chỉ riêng, tự ký hay loại nào khác, vì không thành phần phía sau nào sẽ tin một chứng chỉ do nó tự bịa ra, nên chứng chỉ thật (từ CA nội bộ, `cert-manager` hoặc nguồn khác) luôn do người vận hành cung cấp.
+HotLoop không tự tạo chứng chỉ nào, dù tự ký hay loại khác, vì không thứ gì phía sau sẽ tin một chứng chỉ do nó tự bịa ra. Bạn cung cấp một chứng chỉ thật, từ CA nội bộ, `cert-manager` hoặc bất kỳ nguồn nào khác.
 
-## Tắt và bật
+## Tắt và bật broker mà không cần khởi động lại
 
-Quản trị viên tắt hoặc bật lại nó từ Cài đặt, Dịch vụ tích hợp, hoặc bằng `save_settings` của MCP (`ui.brokerEnabled`, true hoặc false). Tắt thì đóng cổng MQTT và ngắt mọi client, và các thiết bị đến qua broker đọc lỗi, báo rằng broker của chúng không chạy ở đây; bật thì mở lại với một đăng nhập nội bộ mới, tính năng khám phá lắng nghe lại và các thiết bị đó kết nối lại, không cần khởi động lại. Các đăng nhập tạo trong HotLoop được giữ nguyên. Lựa chọn được lưu trong cơ sở dữ liệu, ưu tiên hơn `HOTLOOP_BROKER_ENABLED`, và giữ qua khởi động lại và nâng cấp; biến chỉ là mặc định cho một bản cài chưa từng chọn. Mục này cho biết nó có đang chạy không, và khi bật mà không chạy thì vì sao (cổng của nó bị một broker khác trên máy chiếm). Mỗi thay đổi được ghi vào nhật ký hệ thống cùng người thực hiện.
+Quản trị viên tắt hoặc bật lại broker trong Settings, Built-in services. `save_settings` của MCP làm điều tương tự với `ui.brokerEnabled`, true hoặc false. Tắt thì đóng cổng MQTT và ngắt mọi client. Các thiết bị đến qua broker sẽ đọc là bad, kèm thông báo broker của chúng không chạy ở đây. Bật thì mở lại cổng với một đăng nhập nội bộ mới. Discovery lắng nghe lại và các thiết bị đó kết nối lại, không cần khởi động lại. Các đăng nhập tạo trong HotLoop được giữ nguyên. Lựa chọn được lưu trong cơ sở dữ liệu và ưu tiên hơn `HOTLOOP_BROKER_ENABLED`. Nó còn nguyên qua khởi động lại và nâng cấp. Biến này chỉ là mặc định cho bản cài chưa từng chọn. Mục này cho biết broker có đang chạy không. Khi đã bật mà không chạy, nó nêu lý do, chẳng hạn một broker khác trên thiết bị đang giữ cổng. Mọi thay đổi đều nằm trong nhật ký hệ thống kèm người thực hiện.
 
-## Cấu hình
+## Các thiết lập điều khiển broker
 
 | Biến | Mặc định | <span class="sr-only">Chi tiết</span> |
 |---|---|---|
