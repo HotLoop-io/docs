@@ -8,7 +8,7 @@ editUrl: false
 ---
 
 :::note[Edge는 4.18.10 버전부터 제공됩니다]
-amd64, arm64, arm/v7용으로 빌드된 이미지 `ghcr.io/hotloop-io/hotloop-edge:4.33.1` 또는 `https://hotloop.io/hotloop`의 차트 `hotloop-edge`를 받으세요. 이미지는 amd64에서 약 68MB, arm에서 64MB이며, 둘 다 로그인 없이 받을 수 있습니다. Quadlet 유닛은 [Podman Quadlet](/ko/install/quadlet/)의 `edge/` 디렉터리에 있고, [설치 페이지](/ko/edge/install/)가 각 경로를 안내합니다. Gateway는 4.5.0부터 엣지에서 상위로 Sparkplug를 게시해 왔습니다. 4.18.10부터 Edge가 같은 일을 자체 작은 이미지로 처리합니다.
+amd64, arm64, arm/v7용으로 빌드된 이미지 `ghcr.io/hotloop-io/hotloop-edge:4.33.1` 또는 `https://hotloop.io/hotloop`의 차트 `hotloop-edge`를 받으세요. 이미지는 amd64에서 약 69MB, arm에서 64MB이며, 둘 다 로그인 없이 받을 수 있습니다. Quadlet 유닛은 [Podman Quadlet](/ko/install/quadlet/)의 `edge/` 디렉터리에 있고, [설치 페이지](/ko/edge/install/)가 각 경로를 안내합니다. Gateway는 4.5.0부터 엣지에서 상위로 Sparkplug를 게시해 왔습니다. 4.18.10부터 Edge가 같은 일을 자체 작은 이미지로 처리합니다.
 :::
 
 WAN 장애가 기계 옆 화면을 꺼서는 안 되며, Edge에서는 꺼지지 않습니다. Edge는 라인 옆에 설치하는 박스입니다. 기계를 읽고 그 자리에서 규칙을 실행하므로 라인이 계속 보입니다. 링크가 돌아오면 본 내용을 나머지 공장에 알립니다. 모든 쓰기는 HotLoop 나머지와 같은 쓰기 게이트를 거칩니다.

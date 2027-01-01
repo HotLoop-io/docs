@@ -7,7 +7,7 @@ sidebar:
 editUrl: false
 ---
 
-You can have the Gateway historian running on your cluster today. HotLoop Gateway 4.33.1 ships as a container image for amd64 and arm64, about 69 MB on amd64 and 65 MB on arm64, and as a Helm chart. Both pull with no login. It keeps the names it shipped under through 4.17.0, image `ghcr.io/hotloop-io/hotloop` and chart `hotloop`, so nobody running it has to change a thing. Already running an older release? Go through [Upgrading](/gateway/upgrading/) instead of installing over it. It is a plain `helm upgrade` from 4.17.0, and it goes in hops from 4.16.0 and 4.3.1.
+You can have the Gateway historian running on your cluster today. HotLoop Gateway 4.33.1 ships as a container image for amd64 and arm64, about 70 MB on amd64 and 65 MB on arm64, and as a Helm chart. Both pull with no login. It keeps the names it shipped under through 4.17.0, image `ghcr.io/hotloop-io/hotloop` and chart `hotloop`, so nobody running it has to change a thing. Already running an older release? Go through [Upgrading](/gateway/upgrading/) instead of installing over it. It is a plain `helm upgrade` from 4.17.0, and it goes in hops from 4.16.0 and 4.3.1.
 
 Two install paths keep the Gateway running after the shell that started it is gone: the Helm chart on any Kubernetes, k3s included, and Podman Quadlet on a box that isn't in a cluster, below. A plain `podman run` is a quick way to kick the tires, and these two are the installs.
 

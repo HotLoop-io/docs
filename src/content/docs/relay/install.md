@@ -235,7 +235,7 @@ Podman updates every labeled container on the machine when it runs, not just thi
 
 ## Manage every Relay from one Gateway
 
-Turn fleet management on in the Gateway by setting `HOTLOOP_FLEET_ENABLED` to `true`. Point `HOTLOOP_FLEET_BROKER` at the same broker the relays publish to, with `HOTLOOP_FLEET_USER`, `HOTLOOP_FLEET_PASSWORD`, and `HOTLOOP_FLEET_TLS` if it needs them. The Gateway chart has no fleet values of its own, so they go in its `extraEnv`:
+Fleet management is on by default in the Gateway. With no `HOTLOOP_FLEET_BROKER` it listens on the Gateway's own embedded broker, so a Relay pointed at the Gateway shows up with nothing configured. To use another broker, point `HOTLOOP_FLEET_BROKER` at the broker the Relays publish to, with `HOTLOOP_FLEET_USER`, `HOTLOOP_FLEET_PASSWORD` and `HOTLOOP_FLEET_TLS` if it needs them. The Gateway chart has no fleet values of its own, so they go in its `extraEnv`:
 
 ```yaml
 extraEnv:
