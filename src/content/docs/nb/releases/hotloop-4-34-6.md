@@ -1,0 +1,8 @@
+---
+title: "Utgivelsesnotater: HotLoop core 4.34.6"
+description: "Hva HotLoop core 4.34.6 gir deg, hva som endrer seg ved oppgradering og hva du bør lese før du rører et anlegg i drift."
+sidebar:
+  label: "4.34.6"
+---
+
+4.34.6 setter hver Arm-boks på samme kode som x86-boksene dine. Gateway, Edge, IoT og Relay kjører på 64-bits Arm. Edge, IoT og Relay kjører også på 32-bits Arm. Alt fra 4.34.5 er med, så les [4.34.5](/nb/releases/hotloop-4-34-5/) for å se hva som er endret.

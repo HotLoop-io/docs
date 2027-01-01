@@ -66,6 +66,8 @@ export const GLOBAL_RULES = [
   [/moves the Flux tunnel that runs beside HotLoop to 2\.3\.13 in the Edge, IoT and core charts, so every install with a Flux sidecar gets the current tunneler on its next update\./g, 'moves the Flux tunnel in all three charts up to the 2.3.13 release. Every install with a Flux sidecar gets the current tunneler on its next update.'],
   // The Core 4.34.3 note opens on engineering words ("multi-arch build") and runs 29 words in one sentence, over the gate's 20.
   [/4\.34\.3 is the multi-arch build of 4\.34\.2: the same code, built for arm64 \(and arm\/v7 for Edge, IoT and the Relay\) as well as amd64\./g, '4.34.3 puts every Arm box on the same code as your x86 boxes. Gateway, Edge, IoT and Relay run on 64-bit Arm. Edge, IoT and Relay also run on 32-bit Arm.'],
+  // The Core 4.34.6 note says the same thing as 4.34.3 in the same engineering words and 29 words in one sentence, over the gate's 20.
+  [/4\.34\.6 is the multi-arch build of 4\.34\.5: the same code, built for arm64 \(and arm\/v7 for Edge, IoT and the Relay\) as well as amd64\./g, '4.34.6 puts every Arm box on the same code as your x86 boxes. Gateway, Edge, IoT and Relay run on 64-bit Arm. Edge, IoT and Relay also run on 32-bit Arm.'],
   // The Cascade 1.9.7 note joins two thoughts with a colon into one sentence of 29 words, over the gate's 20.
   [/what amd64 boxes already have: Cascade opens/g, 'what amd64 boxes already have. Cascade opens'],
   [/\bA Pi\b/g, 'A low-cost box'],
@@ -269,6 +271,18 @@ export const SLUG_RULES = {
     [ws('The ported Node-RED files keep their Apache-2.0 headers and credits, so the Apache text now ships in `LICENSES/Apache-2.0.txt` next to `NOTICE`,'), 'The ported Node-RED files keep their original license headers and credits, so their license text now ships in `LICENSES/` next to `NOTICE`,'],
   ],
 };
+
+Object.assign(SLUG_RULES, {
+  // The 4.34.5 note runs sentences of 22 to 31 words, over the Language Guide's 20. Same facts, shorter sentences, and the buyer's payoff first.
+  'releases/hotloop-4-34-5': [
+    [/A plant screen that asks while HotLoop starts now reads[\s\S]*?There are no new migrations\./,
+      'After a power cut, your plant screen reads "HotLoop is starting" and shows what it waits on. A browser error used to sit there for minutes. The page becomes the real screen the moment HotLoop answers, and after two minutes it names the slow step. It speaks all 14 languages of the UI.\n\n'
+      + 'Your logbook stays light on a big box. The live feed reads only the lines written since its last look, and it waits when a look runs long. Every month of the logbook has an index on its time. On a month of 39 million lines, the look fell from 4 seconds to 12 milliseconds. A device that drops every few seconds no longer writes a line for each flip between unknown and unavailable. So your logbook holds what happened on the plant.\n\n'
+      + 'Three screen files ship ready to import: an operator line, a maintenance machine and per-container usage. A plant starts from a working layout and changes it.\n\n'
+      + 'A historian database that takes the connection and stops answering now reads Down after the write timeout. The target says why and tries again on a fresh connection. It used to sit on Starting with no word. Readings wait in its queue and go out the moment the database answers.\n\n'
+      + 'Upgrade in one command with `helm upgrade`, and every setting and reading carries over. There are no new migrations.'],
+  ],
+});
 
 Object.assign(SLUG_RULES, {
   // Sentry's 2026-12-05 run: plcopen.org moved the information model PDF off /system/files, and the examples use role inboxes, not a person's name.
