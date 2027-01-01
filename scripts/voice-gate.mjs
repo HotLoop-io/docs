@@ -23,8 +23,7 @@ const writeBase = args.includes('--write-baseline');
 const dist = resolve(ROOT, args.find((a) => !a.startsWith('--')) || 'dist');
 const VALE = { version: '3.27.0', sha256: 'c80d62f6bce87b81843ac5b512a26e63213927b957adba0a64fc594570da2000' };
 const INFO = new Set(['SalesVoice.HeroLength', 'SalesVoice.PageLength', 'SalesVoice.GuideHeading', 'SalesVoice.GuideSupportHours', 'SalesVoice.GuideOpenSource', 'SalesVoice.GuideFailoverTime']); // warnings a human reviews
-// GuideBrand (EmberNET against EmberNet) waits for Patrick's call between the guide's casing and his 2026-10-21 spelling rule; its hits are dropped.
-const OFF = new Set(['SalesVoice.GuideBrand']);
+const OFF = new Set();
 const SKIP = new Set(['404', 'license', 'terms', 'es', 'fr', 'it', 'de', 'nb', 'bg', 'el', 'ko', 'ja', 'vi', 'hi', 'zh-hans', 'ar']);
 
 async function vale() {

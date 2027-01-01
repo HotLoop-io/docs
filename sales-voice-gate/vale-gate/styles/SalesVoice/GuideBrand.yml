@@ -7,6 +7,6 @@ tokens:
   - '\bEmberNet\b'
   - '\bEMBERNET\b'
   - '\bStable Works\b'
-  - '\bStable-Works\b(?! LLC)'
+  - '\bStable-Works\b(?![ -]LLC)'
   - '\bStableWorks\b'
   - '\bStableworks\b(?! LLC)'
