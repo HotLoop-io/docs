@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 Hver skriving i fabrikken din bør bære navnet til et menneske, og HotLoops egne innlogginger, roller og tokens gjør det slik. De har vært en del av HotLoop siden 4.4.0, og hvert produkt krever nå innlogging som standard. Før 4.4.0 var reverse proxyen til EmberNET-dashbordet og en NetworkPolicy hele perimeteret. Aktøren som ble registrert på en skriving, kom fra en header proxyen satte. Alt annet på samme segment som når porten, kan forfalske den.

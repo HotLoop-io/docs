@@ -4,7 +4,7 @@ description: "在 HotLoop 的报警列表里查看 CODESYS PLC 自身的报警�
 ---
 
 :::note[包含即将推出的内容]
-本页也涉及一些比最新版本 HotLoop core 4.33.1 更新的内容，其中一部分可能不在您已安装的版本里。改动了什么，请看[发布说明](/zh-hans/releases/)。
+本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
 :::
 
 您的 CODESYS PLC 早就知道哪些报警是活动的，哪些在等待确认。HotLoop 把它们和其他所有报警一起放进报警列表，操作员就在一份列表里工作。在 HotLoop 里做的确认，会回到 PLC 的报警管理器。CODESYS 设备从连接的那一刻起就读取它的 PLC 报警，所以没有什么需要打开。没有报警可给的 PLC，保持原样。
@@ -57,4 +57,4 @@ HotLoop 按这个块所含的内容找到它：同一个对象里的变量 `aAla
 
 ## 已运行的对象
 
-在一台真实的 CODESYS Control for Linux SL 4.22.0.0 运行时上，运行了两个数字量报警，所在的类采用 `ACK_REP_ACK` 方式。HotLoop Alarms 库按客户的方式安装。第一个报警走完了整条路径。它的变量跳变时，HotLoop 触发了报警，在 HotLoop 里的确认，在 PLC 的表里读回为活动且已确认。复位之后，HotLoop 显示它在等待应答。在 HotLoop 里应答，清空了 PLC 的表，而 HotLoop 显示为正常。第二个报警按相反的顺序运行。
+在一台真实的 CODESYS Control for Linux SL 4.22.0.0 运行时上，运行了两个数字量报警。它们所在的类采用 `ACK_REP_ACK` 方式。HotLoop Alarms 库按客户的方式安装。第一个报警走完了整条路径。它的变量跳变时，HotLoop 触发了报警。在 HotLoop 里的确认，在 PLC 的表里读回为活动且已确认。复位之后，HotLoop 显示它在等待应答。在 HotLoop 里应答，清空了 PLC 的表，而 HotLoop 显示为正常。第二个报警按相反的顺序运行。

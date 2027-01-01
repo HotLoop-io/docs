@@ -17,18 +17,18 @@
     "ar": ["a2f2af413e97","3105a97df298","15ddd503d7bc","ab312ab0cf00","e310b1eda19b","1fc31d7908c3","73c73d9c6545","0a44c68ba9c5","52cfc395d433","d1403f22e987","a8ccac5cd44f","7bf2a68b74fa","cb45797a6efd","536aca432017","377e6f60973b","eed99625d545","bdb516172a83","b6bf911dd60d","7377983e6e04","4d49f43f7097","4ee6fd0bc091","e9023d899fb1","4b3ca0ea25f5","979b8f3e9045","10dc905abc8d","31fc8e6def95","f5495facb691","549b5e30b4de","f0b5120ee1ba","36b74cff1591","1a567014f819","b49409c1a920","9a923b6ff819","2d5f02ecddaa","4936ec39089f","b6f0bf9da0cd","2e87f8042c88","63b01c61d1f9","5540a536b0d8","b32d6e92b127","4160d0792cc5","3eaf4fa75a23","3a398cd66983","7a7f1113e6d1","f02a7dd368e1","3aa946dc8c25","5d15cc10b52f","805e66fd119e","a41f6096b5ca","21ff7bdd5a15","67661605d8ad","467e3a0c697d","c2be8edbbcac","1baed9befd18","9eef2cda0c10","cfd3002bb934","dd1459ee8f1b","f3bfc92b47d2","0f538efbc345","c46fb13f871f","6ef74acfdc92","e69c33eb18b6","39b8bdc27b42","0cce7492e972","ab2c45de0863","8586bb8df482","78d876845368","0dc33a49d74d","88704f042cd7","70e043b85112","c0d824955f31","105e9facd488","82c25c18fa22","dc3e45c1e8b7","1b9638c6f7ad","f44da4c47846","f549a0322842","9e0ca672edc9","3be219fd9316","65a67a569448","23b1f091fd95","823ac012f5f5","3549abfe2ded","2b3be0cffd1b"]
   },
   "versions": {
-    "es": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "fr": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "it": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "de": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "nb": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "bg": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "el": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "ko": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "ja": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "vi": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "hi": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "zh-hans": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "ar": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"}
+    "es": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "fr": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "it": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "de": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "nb": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "bg": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "el": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "ko": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "ja": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "vi": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "hi": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "zh-hans": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "ar": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"}
   }
 }

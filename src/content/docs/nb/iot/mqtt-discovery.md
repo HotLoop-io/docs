@@ -4,7 +4,7 @@ description: "Pek ESPHome, Zigbee2MQTT, Tasmota eller en Shelly mot megleren, s�
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden dekker også noen ting som er nyere enn HotLoop core 4.33.1, den nyeste utgivelsen. Deler av den er kanskje ikke med i det du har installert. [Utgivelsesnotatene](/nb/releases/) sier hva som har endret seg.
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 Pek en enhet mot HotLoops megler, så dukker den opp. Sensorene leser, bryterne viser tilstanden sin, entitetene har navnene, enhetene og klassene den kunngjorde. Ingen skriver inn en tag-liste.
@@ -352,7 +352,7 @@ Tre ting er annerledes enn HotLoops egen megler:
 
 **Listen-only** er for en megler HotLoop ikke skal snakke på: den produktive UNS-en, en annens fabrikk. HotLoop publiserer aldri noe der, verken en fødselsmelding eller en kommando. Det er regelen til sesjonen, ikke skjermbildet, fordi publiseringen avviser. Safe writes avviser hver kommando til enhetene med "the broker plant-uns is listen-only". Det gjelder også en prøvekjøring, og det gjelder selv for en enhet noen har godkjent og et punkt noen har armert. Innloggingen trenger bare `topic read`-linjer.
 
-Passordet forsegles med enhetsnøkkelen (`HOTLOOP_SECRET_KEY_FILE`), som for en UniFi-konsoll. Det kommer aldri ut av API-et igjen. Uten nøkkel avvises en megler med passord, og lagres ikke i klartekst. En sikkerhetskopi bærer det forseglet og gjenopprettes etter samme regel som legitimasjonen til en enhet ([Sikkerhetskopi og gjenoppretting](/nb/iot/backup/)). En megler der passordet ikke lar seg åpne, står i listen, ikke tilkoblet, og sier hvorfor.
+Passordet forsegles med enhetsnøkkelen (`HOTLOOP_SECRET_KEY_FILE`), som for en UniFi-konsoll. Det kommer aldri ut av API-et igjen. Uten nøkkel avvises en megler med passord, og lagres ikke i klartekst. En sikkerhetskopi bærer det forseglet og gjenopprettes etter samme regel som legitimasjonen til en enhet ([Sikkerhetskopier og gjenoppretting](/nb/iot/backup/)). En megler der passordet ikke lar seg åpne, står i listen, ikke tilkoblet, og sier hvorfor.
 
 Endre en megler, og lytteren og hver enhet fra den kobler til på nytt med de nye innstillingene. Slå en av, og enhetene blir, leser dårlig og sier at megleren deres ikke kjører her. Å fjerne en tar innboksen med seg, og avvises, med navn på dem, så lenge enheter noen godtok fra den fortsatt finnes.
 

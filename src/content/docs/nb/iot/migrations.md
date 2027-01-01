@@ -4,18 +4,18 @@ description: "Hvorfor en migrering aldri sletter, endrer navn på eller endrer t
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 En dårlig oppdatering skal koste deg en tilbakerulling og ingenting annet, og det gjør den, fordi en migrering bare legger til. Den dropper, omdøper eller endrer aldri type på noe. Den strammer aldri inn en kolonne eller en constraint som forrige utgivelse skriver gjennom, og den sletter aldri data. Det er hele regelen, og en test får bygget til å feile når en migrering bryter den.
 
 ## Hvorfor forrige utgivelse alltid kan kjøre på det nye skjemaet
 
-Hver boks følger `:stable`, og Podmans auto-update flytter den. Når en utgivelse migrerer databasen og så feiler helsesjekken, rulles oppdateringen tilbake. Forrige utgivelse starter da på skjemaet den nye etterlot. En migrering kan ikke rulles tilbake med oppdateringen. Så forrige utgivelse må fungere på det nye skjemaet. Den eneste måten å love det på er et nytt skjema som holder alt det gamle gjorde, i samme form. Det tar imot de samme skrivingene.
+Hver boks følger `:stable`, og Podmans auto-update flytter den. Når en utgivelse migrerer databasen og så feiler helsesjekken, rulles oppdateringen tilbake. Forrige utgivelse starter da på skjemaet den nye etterlot. En migrering kan ikke rulles tilbake med oppdateringen. Så forrige utgivelse må fungere på det nye skjemaet. Den eneste måten å love det på er et nytt skjema som holder alt det gamle gjorde. Det har samme form og tar imot de samme skrivingene.
 
 Legg til en kolonne, og den gamle utgivelsen ser aldri på den. Drop en, og den første spørringen til den gamle utgivelsen er en feil. Det skjer på en fabrikk, klokka tre om natten, uten noe å rulle tilbake til.
 
-Helm-chartet har det samme problemet. `helm rollback` setter det gamle bildet tilbake, men lar databasen stå der den nye flyttet den.
+Helm-chartet har det samme problemet. `helm rollback` setter det gamle bildet tilbake. Databasen lar det stå der den nye flyttet den.
 
 ## En endring som ser ut til å trenge en drop, gjøres ved å legge til
 

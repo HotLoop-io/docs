@@ -4,7 +4,7 @@ description: "Vedi gli allarmi propri di un PLC CODESYS nella lista allarmi di H
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 Il tuo PLC CODESYS sa già quali allarmi sono attivi e quali aspettano un riconoscimento. HotLoop li mette nel suo elenco allarmi accanto a tutti gli altri, così gli operatori lavorano da un'unica lista. Un riconoscimento fatto in HotLoop torna al gestore allarmi del PLC. Un dispositivo CODESYS legge gli allarmi del suo PLC dal momento in cui è connesso, quindi non c'è nulla da attivare. Un PLC che non ne ha da dare viene lasciato in pace.
@@ -57,4 +57,4 @@ Il gestore allarmi appone un TIMESTAMP CODESYS, e la sua guida non dà alcuna un
 
 ## Contro che cosa è stato eseguito
 
-Un vero runtime CODESYS Control for Linux SL 4.22.0.0 ha eseguito due allarmi digitali in una classe con il metodo `ACK_REP_ACK`. La libreria HotLoop Alarms era installata come ce l'ha un cliente. Il primo allarme ha percorso l'intero cammino: HotLoop l'ha sollevato quando la sua variabile è scattata, e un riconoscimento in HotLoop si è riletto come attivo e riconosciuto nella tabella del PLC. Dopo il reset, HotLoop lo ha mostrato in attesa della sua conferma. Una conferma in HotLoop ha svuotato la tabella del PLC mentre HotLoop mostrava normale. Il secondo allarme ha seguito l'altro ordine.
+Un vero runtime CODESYS Control for Linux SL 4.22.0.0 ha eseguito due allarmi digitali, in una classe con il metodo `ACK_REP_ACK`. La libreria HotLoop Alarms era installata come ce l'ha un cliente. Il primo allarme ha percorso l'intero cammino: HotLoop l'ha sollevato quando la sua variabile è scattata. Un riconoscimento in HotLoop si è riletto come attivo e riconosciuto nella tabella del PLC. Dopo il reset, HotLoop lo ha mostrato in attesa della sua conferma. Una conferma in HotLoop ha svuotato la tabella del PLC mentre HotLoop mostrava normale. Il secondo allarme ha seguito l'altro ordine.

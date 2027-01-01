@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 Ogni scrittura nel tuo stabilimento dovrebbe portare il nome di una persona, e i login, i ruoli e i token di HotLoop lo rendono possibile. Fanno parte di HotLoop dalla 4.4.0, e ogni prodotto richiede ormai un login per impostazione predefinita. Prima della 4.4.0 il reverse proxy del dashboard EmberNET e una NetworkPolicy erano l'intero perimetro: l'attore registrato per una scrittura veniva da un header impostato dal proxy, e qualsiasi altra cosa sullo stesso segmento in grado di raggiungere la porta poteva falsificarlo.

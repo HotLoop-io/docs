@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Sắp có gì nữa]
-Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Đội của bạn nói về nhiệt độ vùng 1 và công tắc chạy băng tải, trong khi trình điều khiển nói về thanh ghi. Sổ đăng ký thực thể đặt cho mỗi điểm và mỗi máy một cái tên không bao giờ đổi. Bộ máy phía sau nó tính ra trạng thái mà mọi tự động hóa, trình trợ giúp, script và màn hình trong HotLoop đều đọc.
@@ -200,7 +200,7 @@ Các endpoint thực thể dùng tên trường snake_case (`entity_id`, `last_c
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Xóa một thực thể ghép hoặc một thực thể mồ côi. Mọi thứ khác là 409 |
 | `GET /api/states` | `entities.read` | Trạng thái của mọi thực thể đang bật, sắp theo entity_id. Bộ lọc: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Một trạng thái |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` cho `alarm`) | Gọi một dịch vụ trên một thực thể. Xem [Dịch vụ](#gọi-service-để-thay-đổi-một-thực-thể). `?dry_run=true` hỏi nó sẽ làm gì thay vì làm; xem [Hỏi trước](#hỏi-trước-chạy-thử) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` cho `alarm`) | Gọi một service trên một thực thể. Xem [Service](#gọi-service-để-thay-đổi-một-thực-thể). `?dry_run=true` hỏi xem nó sẽ làm gì thay vào đó; xem [Hỏi trước](#hỏi-trước-chạy-thử) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Mọi lần ghi mà các lệnh gọi dịch vụ đã thực hiện hoặc bị từ chối trên một thực thể, mới nhất trước |
 
 Mọi vai trò đều có `entities.read`: trạng thái của thực thể là giá trị của tag dưới tên khác, mà người xem vốn đã đọc được. Chỉ admin có `entities.write`. Entity_id là tên mà mọi tự động hóa, màn hình Glass và agent dùng, nên đổi nó là cấu hình, không phải vận hành.

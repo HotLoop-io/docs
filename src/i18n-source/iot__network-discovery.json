@@ -17,18 +17,18 @@
     "ar": ["2f9aa56edddd","66ef8b81077e","6d5a1f5bb475","94f1ca4fe6b0","fa06ed01e9bc","aea82baeff29","685d1ed73913","77463518d85c","d7cdd90cdbce","d1fd994db3f9","9f8fcc53a68a","781ece8f43d0","1335426fbac2","7344ff29b54a","5aef74cc4e7b","9ee805c49ab3","9247c9867ffa","ac5edc675788","60a11edf2d13","724942d8b1e2","348edf998c93","093d68b12a28","d4029891e6a8","caa619bbf20d","a4ffb844d694","365ff41310ff","62b375ed832c","78dd11ad0145","3b0633053f32","b588509d7119","a7a392cc6557","8ca705982f8b","c8b2d12d4de7","7df100ccc18b","783f1e64b264","c75c3005f39a","3c857976b795","d5b6615104c5","af82990e1b53","fdd34dd1a435","703426706af9","dd1305323a5b","21edbc502386","e938abf81f02","c5ab52554090","daf595521860","d53d1f98d845","3ed587e10f0f","5bff07b3a93b","ac722e694b34","2935c6206f9b","1a3a2899204e","1544fc320253","9812b836c900","cf6f96217fdf","2afc4e9d8625","5b0e3d744700","c446819ccfe6","be473d4ac5b3","2a8631272919","f60b5746696a","d5045516f2ba","bc04f1f9b048","cd460f12bab5","641301735476","a509787083ad"]
   },
   "versions": {
-    "es": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "fr": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "it": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "de": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "nb": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "bg": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "el": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "ko": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "ja": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "vi": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "hi": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "zh-hans": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"},
-    "ar": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.5"}
+    "es": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "fr": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "it": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "de": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "nb": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "bg": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "el": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "ko": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "ja": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "vi": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "hi": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "zh-hans": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"},
+    "ar": {"hotloop":"4.33.1","flow":"2.23.2","cascade":"1.9.7"}
   }
 }

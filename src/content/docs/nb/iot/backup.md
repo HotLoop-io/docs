@@ -4,7 +4,7 @@ description: "Ta logiske øyeblikksbilder av databasen, gjenopprett dem med vern
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 HotLoop sikkerhetskopierer dataene fra fabrikken din hver dag og gjenoppretter dem med én kommando. En død disk koster deg da en gjenoppretting, ikke en gjenoppbygging. Det tar logiske øyeblikksbilder av historian, med bare tabelldata, og gjenoppretter dem, siden 4.12.0. Sikkerhetskopier er på som standard, daglig (`HOTLOOP_BACKUP_ENABLED`, `HOTLOOP_BACKUP_INTERVAL` 24h), i binærfilen og i Helm-chartet. De havner under `HOTLOOP_BACKUP_DIR`, som som standard er `backups` i datamappen til HotLoop. Det er `HOTLOOP_DATA_DIR`, ellers `/data` når den er skrivbar, ellers `~/.local/share/hotloop`. En installasjon uten konfigurert sikkerhetskopivolum skriver derfor aldri sikkerhetskopier i stillhet inn i det flyktige filsystemet til en container.

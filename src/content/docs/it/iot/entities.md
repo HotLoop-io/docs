@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 Il tuo team parla della temperatura della zona 1 e dell'interruttore di marcia del trasportatore, mentre un driver parla di registri. Il registro delle entità dà a ogni punto e a ogni macchina un nome che non cambia mai. Il motore che lo sostiene calcola lo stato che leggono tutte le automazioni, gli helper, gli script e le schermate di HotLoop.
@@ -200,7 +200,7 @@ Gli endpoint delle entità usano nomi di campo in snake_case (`entity_id`, `last
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Elimina un composito o un'orfana. Qualsiasi altra cosa è 409 |
 | `GET /api/states` | `entities.read` | Lo stato di ogni entità abilitata, ordinato per entity_id. Filtro: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Uno stato |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` per `alarm`) | Chiama un servizio su un'entità. Vedi [Servizi](#chiamare-i-servizi-per-cambiare-unentità). `?dry_run=true` chiede che cosa farebbe invece di farlo; vedi [Chiedere prima](#chiedere-prima-la-simulazione) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` per `alarm`) | Chiama un servizio su un'entità. Vedi [Servizi](#chiamare-i-servizi-per-cambiare-unentità). `?dry_run=true` chiede invece cosa farebbe; vedi [Chiedere prima](#chiedere-prima-la-simulazione) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Ogni scrittura che le chiamate di servizio hanno fatto o si sono viste rifiutare su un'entità, dalla più recente |
 
 Ogni ruolo possiede `entities.read`: lo stato di un'entità è il valore di un tag sotto un altro nome, che un visualizzatore può già leggere. Solo l'amministratore possiede `entities.write`. L'entity_id è il nome che usano tutte le automazioni, le schermate Glass e gli agenti, quindi cambiarlo è configurazione, non operatività.

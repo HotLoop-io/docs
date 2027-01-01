@@ -4,7 +4,7 @@ description: "IDE에서 CODESYS 비주얼라이제이션을 내보내 PLC 변수
 ---
 
 :::note[출시 예정 기능도 포함합니다]
-이 페이지에는 최신 릴리스인 HotLoop core 4.33.1보다 새로운 내용도 들어 있습니다. 지금 설치하신 버전에 아직 없는 부분이 있을 수 있습니다. 무엇이 바뀌었는지는 [릴리스 노트](/ko/releases/)에서 확인하십시오.
+이 페이지의 일부는 HotLoop core 4.33.1보다 새로운 내용이므로, 지금 설치하신 버전에 무엇이 들어 있는지는 [릴리스 노트](/ko/releases/)에서 확인하십시오.
 :::
 
 operator는 자신의 CODESYS 화면을 이미 알고 있으므로 그 화면이 함께 갑니다. IDE에서 내보내고 HotLoop으로 가져오십시오. 같은 PLC의 변수를 쓰는 HotLoop 화면으로 열립니다. 이것이 WebVisu에서 벗어나는 길입니다. PLC는 프로그램을 계속 실행하고 HotLoop은 OPC UA 커넥터로 그것을 읽으며 화면은 HotLoop의 것입니다. HotLoop for CODESYS는 Edge를 실행하므로 이것은 그 가져오기이기도 합니다.

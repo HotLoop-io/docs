@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Chaque écriture de votre usine devrait porter le nom d'une personne, et les comptes, rôles et jetons propres à HotLoop en donnent les moyens. Ils font partie de HotLoop depuis la 4.4.0, et chaque produit exige désormais une connexion par défaut. Avant la 4.4.0, le proxy inverse du tableau de bord EmberNET et une NetworkPolicy formaient tout le périmètre : l'acteur enregistré pour une écriture venait d'un en-tête posé par le proxy, et tout ce qui se trouvait sur le même segment et pouvait joindre le port pouvait le falsifier.

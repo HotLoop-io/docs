@@ -4,18 +4,18 @@ description: "Por qué una migración nunca elimina, renombra ni cambia el tipo 
 ---
 
 :::note[Incluye lo que está por llegar]
-Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Puede que partes de ella no estén en lo que usted tiene instalado. Las [notas de versión](/es/releases/) dicen qué se movió.
+Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
 :::
 
 Una mala actualización debería costarle una reversión y nada más, y así es, porque una migración solo añade. Nunca elimina, renombra ni cambia el tipo de nada. Nunca endurece una columna o una restricción por la que escribe la versión anterior, y nunca borra datos. Esa es toda la regla, y una prueba hace fallar la compilación cuando una migración la rompe.
 
 ## Por qué la versión anterior siempre puede funcionar sobre el esquema nuevo
 
-Cada caja sigue `:stable`, y la actualización automática de Podman la mueve. Cuando una versión migra la base de datos y luego falla su comprobación de salud, la actualización se revierte. La versión anterior arranca entonces sobre el esquema que dejó la nueva. Una migración no se puede revertir con la actualización. Así que la versión anterior tiene que funcionar sobre el esquema nuevo. La única forma de prometerlo es un esquema nuevo que contenga todo lo que tenía el viejo, con la misma forma. Acepta las mismas escrituras.
+Cada caja sigue `:stable`, y la actualización automática de Podman la mueve. Cuando una versión migra la base de datos y luego falla su comprobación de salud, la actualización se revierte. La versión anterior arranca entonces sobre el esquema que dejó la nueva. Una migración no se puede revertir con la actualización. Así que la versión anterior tiene que funcionar sobre el esquema nuevo. La única forma de prometerlo es un esquema nuevo que contenga todo lo que tenía el viejo. Tiene la misma forma y acepta las mismas escrituras.
 
 Añada una columna y la versión vieja nunca la mira. Elimine una y la primera consulta de la versión vieja es un error. Eso ocurre en una planta, a las tres de la madrugada, sin nada a lo que volver.
 
-El chart de Helm tiene el mismo problema. `helm rollback` devuelve la imagen vieja pero deja la base de datos donde la movió la nueva.
+El chart de Helm tiene el mismo problema. `helm rollback` devuelve la imagen vieja. La base de datos la deja donde la movió la nueva.
 
 ## Un cambio que parece necesitar eliminar algo se hace añadiendo
 

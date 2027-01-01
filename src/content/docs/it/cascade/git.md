@@ -3,6 +3,10 @@ title: "Git, ambienti e istanze protette"
 description: "Tieni i workflow di un progetto in un repository Git, dai a un'istanza il nome sviluppo o produzione e fai cambiare la produzione solo con un pull."
 ---
 
+:::note[Comprende anche ciò che sta arrivando]
+Una parte di questa pagina è più recente di HotLoop Cascade 1.9.5, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
+:::
+
 I workflow di un progetto possono vivere in un repository Git. Costruisci su un'istanza di sviluppo e fai push, e un'istanza di produzione fa pull degli stessi workflow. Così ogni modifica a ciò che gira sulla linea ha un autore, un messaggio e un commit che puoi rivedere. Un'istanza di produzione può essere protetta, e allora i suoi workflow non cambiano in nessun altro modo.
 
 ## Collegare un progetto

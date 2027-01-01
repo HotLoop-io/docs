@@ -4,7 +4,7 @@ description: "Crea istantanee logiche del database, ripristinale con una guardia
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 HotLoop salva ogni giorno i dati del tuo stabilimento e li ripristina con un solo comando. Un disco morto ti costa allora un ripristino, non una ricostruzione. Dalla 4.12.0 crea istantanee logiche dello storico, limitate ai dati delle tabelle, e le ripristina. I backup sono attivi per impostazione predefinita, ogni giorno (`HOTLOOP_BACKUP_ENABLED`, `HOTLOOP_BACKUP_INTERVAL` 24h), nel binario e nel chart Helm. Vanno sotto `HOTLOOP_BACKUP_DIR`, che per impostazione predefinita è `backups` nella directory dati di HotLoop, cioè `HOTLOOP_DATA_DIR`, altrimenti `/data` se scrivibile, altrimenti `~/.local/share/hotloop`. Un'installazione senza volume di backup configurato non scrive quindi mai backup in silenzio nel filesystem effimero di un container.

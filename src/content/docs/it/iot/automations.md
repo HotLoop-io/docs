@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 Una regola esegue la logica del tuo stabilimento sempre allo stesso modo: succede qualcosa, una condizione è vera e partono delle azioni. Le regole possono comandare le apparecchiature, quindi due proprietà non sono negoziabili.

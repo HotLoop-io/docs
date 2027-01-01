@@ -4,18 +4,18 @@ description: "Pourquoi une migration ne supprime, ne renomme ni ne retype jamais
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Une mauvaise mise à jour doit vous coûter un retour en arrière et rien d'autre, et c'est le cas, parce qu'une migration ajoute. Elle ne supprime, ne renomme et ne change le type de rien. Elle ne durcit jamais une colonne ou une contrainte à travers laquelle écrit la version précédente, et elle ne supprime jamais de données. C'est toute la règle, et un test fait échouer la compilation quand une migration l'enfreint.
 
 ## Pourquoi la version précédente peut toujours tourner sur le nouveau schéma
 
-Chaque boîtier suit `:stable` et la mise à jour automatique de Podman le déplace. Quand une version migre la base puis échoue son contrôle de santé, la mise à jour est annulée, et la version précédente redémarre sur le schéma que la nouvelle a laissé. Une migration ne peut pas être annulée avec la mise à jour : la version précédente doit donc fonctionner sur le nouveau schéma. La seule façon de le promettre est un nouveau schéma qui contient tout ce que contenait l'ancien, dans la même forme, et qui accepte les mêmes écritures.
+Chaque boîtier suit `:stable` et la mise à jour automatique de Podman le déplace. Quand une version migre la base puis échoue son contrôle de santé, la mise à jour est annulée. La version précédente redémarre alors sur le schéma que la nouvelle a laissé. Une migration ne peut pas être annulée avec la mise à jour : la version précédente doit donc fonctionner sur le nouveau schéma. La seule façon de le promettre est un nouveau schéma qui contient tout ce que contenait l'ancien. Il a la même forme et accepte les mêmes écritures.
 
 Ajoutez une colonne et l'ancienne version ne la regarde jamais. Supprimez-en une et la première requête de l'ancienne version est une erreur. Cela se passe dans une usine, à trois heures du matin, sans plus rien vers quoi revenir.
 
-Le chart Helm a le même problème : `helm rollback` remet l'ancienne image mais laisse la base là où la nouvelle l'a amenée.
+Le chart Helm a le même problème. `helm rollback` remet l'ancienne image. Il laisse la base là où la nouvelle l'a amenée.
 
 ## Un changement qui semble exiger une suppression se fait en ajoutant
 

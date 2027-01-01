@@ -4,7 +4,7 @@ description: "Đưa HotLoop một dự án Ignition Perspective. Mỗi view thà
 ---
 
 :::note[Sắp có gì nữa]
-Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Operator của bạn đã điều hành dây chuyền từ một dự án Ignition Perspective, và không ai muốn dựng lại từng view bằng tay. Đưa dự án cho HotLoop và mọi view chuyển sang thành màn hình Glass. Mỗi cái giữ bố cục và các thành phần, và màu sắc cùng văn bản của nó vẫn theo nhà máy. Các nút của nó ghi, và faceplate, popup, điều hướng trang và kiểm tra vai trò đều được giữ. Dây chuyền chạy từ HotLoop Edge, Gateway hoặc IoT. Các màn hình cũ là dữ liệu của khách hàng, được nhập vào và không bao giờ là một phần của sản phẩm.
@@ -18,7 +18,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` cho biết mỗi nhà cung cấp tag của Ignition là thiết bị HotLoop nào. Ví dụ `[edge]Motor1/Sts_Run` là tag `Motor1/Sts_Run` trên thiết bị `plc-1`. Hãy chạy với `dryRun=true` trước, vì báo cáo nói mọi thứ và không lưu gì. Rồi chạy không có nó. Nó kiểm tra mọi màn hình và mọi tag trước khi lưu màn hình đầu tiên, nên lần nhập có bất kỳ vấn đề nào sẽ không lưu gì. Route là [`POST /api/dashboards/import/perspective`](/vi/iot/api/), và agent có `perspective_import` ([Truy cập của agent](/vi/iot/mcp/)), vốn là chạy thử trừ khi nó nói khác.
+`provider` cho biết mỗi nhà cung cấp tag của Ignition là thiết bị HotLoop nào. Ví dụ `[edge]Motor1/Sts_Run` là tag `Motor1/Sts_Run` trên thiết bị `plc-1`. Hãy chạy với `dryRun=true` trước, vì báo cáo nói mọi thứ và không lưu gì. Rồi chạy không có nó. Nó kiểm tra mọi màn hình và mọi tag trước khi lưu màn hình đầu tiên, nên lần nhập có bất kỳ vấn đề nào sẽ không lưu gì. Route là [`POST /api/dashboards/import/perspective`](/vi/iot/api/). Agent có `perspective_import` ([Truy cập của agent](/vi/iot/mcp/)), vốn là chạy thử trừ khi nó nói khác.
 
 Việc nhập cần hai thứ từ bản cài. Thứ nhất là các tag mà màn hình đọc và ghi, được nhập vào thiết bị trước. Các tag của dự án đến cùng việc nhập tag của thiết bị. Thứ hai là một thiết bị cho mỗi provider. Mọi tag không có sẽ được liệt kê trong báo cáo.
 
@@ -59,7 +59,7 @@ Nó cũng nói những gì đã chuyển sang, để bạn thấy phần tử th
 
 ## Việc nhập kích hoạt đúng những tag mà nút của bạn ghi
 
-Tag Ignition là đọc và ghi trừ khi nói khác. HotLoop nhập tag của thiết bị ở chế độ chỉ đọc, và không bao giờ kích hoạt vài nghìn điểm cùng lúc. Việc nhập tìm các tag mà màn hình ghi bằng cách chạy mọi handler với các tham số mà nơi mở nó đưa. Vì vậy faceplate của động cơ dựng `devicePath/OCmd_Start` từ đường dẫn nó được mở với sẽ được tìm thấy, dù không handler nào nêu thẳng tên tag. Nó đánh dấu đúng những tag đó là ghi được, và câu trả lời liệt kê chúng là `armed`. Điểm trên thiết bị được phát hiện mà chưa ai chấp nhận thì không được kích hoạt, nên hãy chấp nhận thiết bị trước. Tag mà Ignition đánh dấu Read_Only vẫn chỉ đọc.
+Tag Ignition là đọc và ghi trừ khi nói khác. HotLoop nhập tag của thiết bị ở chế độ chỉ đọc, và không bao giờ kích hoạt vài nghìn điểm cùng lúc. Việc nhập tìm các tag mà màn hình ghi bằng cách chạy mọi handler với các tham số mà nơi mở nó đưa. Vì vậy faceplate của động cơ dựng `devicePath/OCmd_Start` từ đường dẫn nó được mở với sẽ được tìm thấy. Không handler nào phải nêu thẳng tên tag. Nó đánh dấu đúng những tag đó là ghi được, và câu trả lời liệt kê chúng là `armed`. Điểm trên thiết bị được phát hiện mà chưa ai chấp nhận thì không được kích hoạt, nên hãy chấp nhận thiết bị trước. Tag mà Ignition đánh dấu Read_Only vẫn chỉ đọc.
 
 Mọi lệnh ghi vẫn gặp cổng ghi, khoảng của tag, vai trò và dấu vết kiểm toán. Một nút không bao giờ là đường vòng qua chúng.
 
@@ -67,7 +67,7 @@ Mọi lệnh ghi vẫn gặp cổng ghi, khoảng của tag, vai trò và dấu 
 
 `isAuthorized` của Ignition kiểm tra các mức bảo mật của một người. HotLoop có cùng thứ đó ([Xác thực và người dùng](/vi/iot/authentication/)). Các mức có tên, một người giữ chúng, và một mức là đường dẫn như `Authenticated/Roles/Maintenance`. Người giữ một mức cũng đáp ứng các mức phía trên nó trên đường dẫn.
 
-Việc nhập đọc những gì guard của mỗi handler yêu cầu. Tag mà handler chỉ ghi cho người được ủy quyền nhận các mức đó làm `writeLevels`. Khi đó máy chủ từ chối lệnh ghi từ bất kỳ ai không giữ mức nào trong số đó, bất kể màn hình hay client nào gửi. Kỹ thuật viên bảo trì nhận đúng các lệnh ghi của bảo trì, operator nhận các lệnh ghi mà không guard nào đứng trước, và admin giữ mọi mức. Báo cáo liệt kê chúng là `levelled`. Cấp cho một người các mức của họ trong Settings, Users, hoặc bằng `securityLevels` qua API. Các tên là những tên mà dự án đã dùng.
+Việc nhập đọc những gì guard của mỗi handler yêu cầu. Tag mà handler chỉ ghi cho người được ủy quyền nhận các mức đó làm `writeLevels`. Khi đó máy chủ từ chối lệnh ghi từ bất kỳ ai không giữ mức nào trong số đó, bất kể màn hình hay client nào gửi. Kỹ thuật viên bảo trì nhận đúng các lệnh ghi của bảo trì, và operator nhận các lệnh ghi mà không guard nào đứng trước. Admin giữ mọi mức. Báo cáo liệt kê chúng là `levelled`. Cấp cho một người các mức của họ trong Settings, Users, hoặc bằng `securityLevels` qua API. Các tên là những tên mà dự án đã dùng.
 
 ## Những gì việc nhập để lại
 

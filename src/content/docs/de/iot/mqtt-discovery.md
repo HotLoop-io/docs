@@ -4,7 +4,7 @@ description: "ESPHome, Zigbee2MQTT, Tasmota oder Shelly am Broker anmelden: Das 
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite behandelt auch einige Dinge, die neuer sind als HotLoop core 4.33.1, das aktuelle Release. Teile davon sind in Ihrer Installation womöglich noch nicht enthalten. Die [Versionshinweise](/de/releases/) sagen, was sich geändert hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Richten Sie ein Gerät auf den Broker von HotLoop, und es erscheint. Seine Sensoren lesen, seine Schalter zeigen ihren Zustand, seine Entitäten tragen die Namen, Einheiten und Klassen, die es angekündigt hat. Niemand tippt eine Tag-Liste.
@@ -352,7 +352,7 @@ Drei Dinge sind anders als bei HotLoops eigenem Broker:
 
 **Listen-only** ist für einen Broker, auf dem HotLoop nicht sprechen darf: das produktive UNS, die Anlage eines anderen. HotLoop veröffentlicht dort nie etwas, weder eine Geburtsnachricht noch einen Befehl. Das ist die Regel der Sitzung, nicht des Bildschirms, denn ihr Publish lehnt ab. Safe writes lehnt jeden Befehl an seine Geräte mit "the broker plant-uns is listen-only" ab. Das gilt auch für einen Probelauf, und es gilt selbst für ein Gerät, das jemand akzeptiert hat, und einen Punkt, den jemand scharfgeschaltet hat. Sein Login braucht nur `topic read`-Zeilen.
 
-Das Passwort wird mit dem Gerätezugangsschlüssel (`HOTLOOP_SECRET_KEY_FILE`) versiegelt, wie bei einer UniFi-Konsole. Es kommt nie wieder aus der API heraus. Ohne Schlüssel wird ein Broker mit Passwort abgelehnt und nicht im Klartext gespeichert. Ein Backup trägt es versiegelt und wird unter derselben Regel wie die Zugangsdaten eines Geräts wiederhergestellt ([Backups und Wiederherstellung](/de/iot/backup/)). Ein Broker, dessen Passwort sich nicht öffnen lässt, wird gelistet, nicht verbunden, und sagt warum.
+Das Passwort wird mit dem Gerätezugangsschlüssel (`HOTLOOP_SECRET_KEY_FILE`) versiegelt, wie bei einer UniFi-Konsole. Es kommt nie wieder aus der API heraus. Ohne Schlüssel wird ein Broker mit Passwort abgelehnt und nicht im Klartext gespeichert. Ein Backup trägt es versiegelt und wird unter derselben Regel wie die Zugangsdaten eines Geräts wiederhergestellt ([Sicherungen und Wiederherstellung](/de/iot/backup/)). Ein Broker, dessen Passwort sich nicht öffnen lässt, wird gelistet, nicht verbunden, und sagt warum.
 
 Ändern Sie einen Broker, und der Listener und jedes Gerät von ihm verbinden sich mit den neuen Einstellungen neu. Schalten Sie einen aus, und seine Geräte bleiben, lesen schlecht und sagen, dass ihr Broker hier nicht läuft. Einen zu entfernen nimmt den Posteingang mit und wird abgelehnt, mit Nennung der Geräte, solange von ihm angenommene Geräte noch existieren.
 

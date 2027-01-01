@@ -4,18 +4,18 @@ description: "Perché una migrazione non elimina, non rinomina e non cambia mai 
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 Un aggiornamento sbagliato deve costarti un rollback e nient'altro, ed è così, perché una migrazione aggiunge. Non elimina, non rinomina e non cambia il tipo di nulla. Non restringe mai una colonna o un vincolo attraverso cui scrive il rilascio precedente, e non cancella mai dati. È l'intera regola, e un test fa fallire la build quando una migrazione la viola.
 
 ## Perché il rilascio precedente può sempre girare sul nuovo schema
 
-Ogni box segue `:stable` e l'aggiornamento automatico di Podman lo sposta. Quando un rilascio migra il database e poi fallisce il controllo di stato, l'aggiornamento viene annullato, e il rilascio precedente riparte sullo schema che il nuovo ha lasciato. Una migrazione non può essere annullata con l'aggiornamento: il rilascio precedente deve quindi funzionare sul nuovo schema. L'unico modo di promettere questo è un nuovo schema che contenga tutto ciò che conteneva il vecchio, nella stessa forma, e che accetti le stesse scritture.
+Ogni box segue `:stable` e l'aggiornamento automatico di Podman lo sposta. Quando un rilascio migra il database e poi fallisce il controllo di stato, l'aggiornamento viene annullato. Il rilascio precedente riparte allora sullo schema che il nuovo ha lasciato. Una migrazione non può essere annullata con l'aggiornamento: il rilascio precedente deve quindi funzionare sul nuovo schema. L'unico modo di promettere questo è un nuovo schema che contenga tutto ciò che conteneva il vecchio. Ha la stessa forma e accetta le stesse scritture.
 
 Aggiungi una colonna e il vecchio rilascio non la guarda mai. Eliminane una e la prima query del vecchio rilascio è un errore. Succede in uno stabilimento, alle tre di notte, senza nulla a cui tornare.
 
-Il chart Helm ha lo stesso problema: `helm rollback` rimette la vecchia immagine ma lascia il database dove l'ha portato la nuova.
+Il chart Helm ha lo stesso problema. `helm rollback` rimette la vecchia immagine. Lascia il database dove l'ha portato la nuova.
 
 ## Un cambiamento che sembra richiedere un'eliminazione si fa aggiungendo
 

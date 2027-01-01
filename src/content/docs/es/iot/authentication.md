@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Incluye lo que está por llegar]
-Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Puede que partes de ella no estén en lo que usted tiene instalado. Las [notas de versión](/es/releases/) dicen qué se movió.
+Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
 :::
 
 Cada escritura en su planta debería llevar el nombre de una persona, y los inicios de sesión, roles y tokens propios de HotLoop lo consiguen. Forman parte de HotLoop desde la 4.4.0, y todos los productos exigen ahora un inicio de sesión por defecto. Antes de la 4.4.0, el proxy inverso del dashboard de EmberNET y una NetworkPolicy eran todo el perímetro. El actor registrado en una escritura venía de una cabecera que ponía el proxy. Cualquier otra cosa del mismo segmento que alcance el puerto puede falsificarla.

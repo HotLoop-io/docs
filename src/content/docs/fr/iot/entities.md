@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Votre équipe parle de la température de la zone 1 et de l'interrupteur de marche du convoyeur, alors qu'un driver parle de registres. Le registre d'entités donne à chaque point et à chaque machine un nom qui ne change jamais. Le moteur qui le soutient calcule l'état que lit chaque automatisation, helper, script et écran de HotLoop.
@@ -200,7 +200,7 @@ Les endpoints d'entités utilisent des noms de champs en snake_case (`entity_id`
 | `DELETE /api/entities/{entity_id}` | `entities.write` | Supprime un composite ou une orpheline. Tout le reste donne 409 |
 | `GET /api/states` | `entities.read` | L'état de chaque entité activée, trié par entity_id. Filtre : `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | Un état |
-| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` pour `alarm`) | Appelle un service sur une entité. Voir [Services](#appeler-des-services-pour-changer-une-entité). `?dry_run=true` demande ce qu'il ferait au lieu de le faire ; voir [Demander d'abord](#demander-dabord--la-simulation) |
+| `POST /api/services/{domain}/{service}` | `values.write` (`alarms.ack` pour `alarm`) | Appelle un service sur une entité. Voir [Services](#appeler-des-services-pour-changer-une-entité). `?dry_run=true` demande ce qu'il ferait à la place ; voir [Demander d'abord](#demander-dabord--la-simulation) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | Toutes les écritures que des appels de service ont faites ou vu refuser sur une entité, la plus récente d'abord |
 
 Chaque rôle détient `entities.read` : l'état d'une entité est la valeur d'un tag sous un autre nom, qu'un lecteur peut déjà lire. Seul l'administrateur détient `entities.write`. L'entity_id est le nom qu'utilisent chaque automatisation, écran Glass et agent : le changer relève de la configuration, pas de l'exploitation.

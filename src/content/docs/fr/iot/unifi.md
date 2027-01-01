@@ -4,7 +4,7 @@ description: "Switchs, ports, PoE, bascule WAN et clients d'une console UniFi en
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Le réseau d'une usine fait partie de l'équipement. Quand un automate se tait, la première question est de savoir si la panne vient de l'automate ou de son port de switch. Jusqu'ici, la réponse vivait dans l'application UniFi sur le téléphone de quelqu'un. HotLoop lit donc la console UniFi elle-même : chaque switch, chaque port, la consommation PoE, les liaisons WAN et la santé du site arrivent en tags ordinaires. Les alarmes, les tendances, les entités, les automatisations, OPC UA et MCP fonctionnent ainsi directement dessus, sans savoir qu'UniFi existe.

@@ -4,7 +4,7 @@ description: "Sehen Sie die eigenen Alarme einer CODESYS-SPS in der Alarmliste v
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Ihre CODESYS-SPS weiß bereits, welche Alarme aktiv sind und welche auf eine Quittierung warten. HotLoop legt sie neben jedem anderen Alarm in seine Alarmliste, sodass Ihre Bediener mit einer einzigen Liste arbeiten. Eine Quittierung in HotLoop geht zurück an den Alarm-Manager der SPS. Ein CODESYS-Gerät liest die Alarme seiner SPS ab dem Moment der Verbindung, Sie müssen also nichts einschalten. Eine SPS ohne Alarme bleibt unberührt.
@@ -57,4 +57,4 @@ Der Alarm-Manager stempelt mit einem CODESYS-TIMESTAMP, und seine Hilfe nennt ke
 
 ## Wogegen es gelaufen ist
 
-Eine echte CODESYS-Control-for-Linux-SL-4.22.0.0-Runtime ließ zwei digitale Alarme in einer Klasse mit der Methode `ACK_REP_ACK` laufen. Die HotLoop-Alarms-Bibliothek war so installiert, wie ein Kunde sie hat. Der erste Alarm durchlief den ganzen Weg. HotLoop löste ihn aus, als seine Variable auslöste, und eine Quittierung in HotLoop las sich in der Tabelle der SPS als aktiv und quittiert. Nach dem Zurücksetzen zeigte HotLoop ihn als wartend auf seine Bestätigung. Eine Bestätigung in HotLoop leerte die Tabelle der SPS, während HotLoop normal zeigte. Der zweite Alarm lief in der anderen Reihenfolge.
+Eine echte CODESYS-Control-for-Linux-SL-4.22.0.0-Runtime ließ zwei digitale Alarme laufen. Sie liegen in einer Klasse mit der Methode `ACK_REP_ACK`. Die HotLoop-Alarms-Bibliothek war so installiert, wie ein Kunde sie hat. Der erste Alarm durchlief den ganzen Weg. HotLoop löste ihn aus, als seine Variable auslöste. Eine Quittierung in HotLoop las sich in der Tabelle der SPS als aktiv und quittiert. Nach dem Zurücksetzen zeigte HotLoop ihn als wartend auf seine Bestätigung. Eine Bestätigung in HotLoop leerte die Tabelle der SPS, während HotLoop normal zeigte. Der zweite Alarm lief in der anderen Reihenfolge.

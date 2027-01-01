@@ -4,7 +4,7 @@ description: "对数据库做逻辑快照，带着防止恢复到更新架构的
 ---
 
 :::note[包含即将推出的内容]
-本页也涉及一些比最新版本 HotLoop core 4.33.1 更新的内容，其中一部分可能不在您已安装的版本里。改动了什么，请看[发布说明](/zh-hans/releases/)。
+本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
 :::
 
 HotLoop 每天备份您工厂的数据，并用一条命令恢复。磁盘坏了，您要做的是一次恢复，而不是重建。从 4.12.0 起，它对历史库做逻辑快照（只含表数据）并负责恢复。备份默认开启，每天一次（`HOTLOOP_BACKUP_ENABLED`，`HOTLOOP_BACKUP_INTERVAL` 为 24h），二进制和 Helm Chart 都是如此。备份放在 `HOTLOOP_BACKUP_DIR` 下，默认是 HotLoop 数据目录里的 `backups`。数据目录是 `HOTLOOP_DATA_DIR`，没有的话，可写时用 `/data`，再不行就用 `~/.local/share/hotloop`。所以没有配置备份卷的部署，绝不会悄悄把备份写进临时的容器文件系统。

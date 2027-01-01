@@ -4,7 +4,7 @@ description: "Trỏ ESPHome, Zigbee2MQTT, Tasmota hoặc Shelly tới broker và
 ---
 
 :::note[Bao gồm cả những gì sắp có]
-Trang này cũng nói về một vài điều mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết điều gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Trỏ một thiết bị tới broker của HotLoop và nó hiện ra. Cảm biến của nó đọc, công tắc của nó hiển thị trạng thái, các thực thể của nó mang tên, đơn vị và lớp mà nó đã thông báo. Không ai phải gõ danh sách tag.

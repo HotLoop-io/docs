@@ -3,6 +3,10 @@ title: "Các bước AI"
 description: "Hỏi một mô hình bạn tự chạy hoặc có khóa, hoặc để tác tử dùng các quy trình khác của bạn làm công cụ, không gửi gì ra nơi thông tin xác thực không nêu."
 ---
 
+:::note[Sắp có gì nữa]
+Một phần của trang này mới hơn HotLoop Cascade 1.9.5, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
+:::
+
 Hai bước hỏi một mô hình ngôn ngữ. **AI: ask a model** (`ai.chat`) nhận một câu trả lời, còn **AI: run an agent** (`ai.agent`) làm việc hướng tới một mục tiêu. Công cụ của tác tử là các quy trình khác của bạn và công cụ của các máy chủ MCP bên ngoài.
 
 Mô hình là của bạn. Thông tin xác thực loại **AI model** cho biết nó chạy ở đâu và dùng mô hình nào. Không thứ gì trong Cascade gửi prompt đi nơi khác. Không có dịch vụ lưu trữ, không có tài khoản với chúng tôi và không có gì để bật. Bạn chạy một mô hình trên máy bạn sở hữu, hoặc dùng dịch vụ lưu trữ bằng khóa của chính bạn. Mỗi lệnh gọi đi qua chính sách egress như mọi lệnh gọi đi ra khác. Mô hình trên mạng nhà máy của bạn được cho phép, theo tên máy chủ hoặc CIDR, trong `HOTLOOP_CASCADE_EGRESS_ALLOW`.

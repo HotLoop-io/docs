@@ -4,7 +4,7 @@ description: "Vea las alarmas propias de un PLC CODESYS en la lista de alarmas d
 ---
 
 :::note[Incluye lo que está por llegar]
-Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Puede que partes de ella no estén en lo que usted tiene instalado. Las [notas de versión](/es/releases/) dicen qué se movió.
+Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
 :::
 
 Su PLC CODESYS ya sabe qué alarmas están activas y cuáles esperan un reconocimiento. HotLoop las pone en su lista de alarmas junto a todas las demás, así que los operadores trabajan desde una sola lista. Un reconocimiento hecho en HotLoop vuelve al gestor de alarmas del PLC. Un dispositivo CODESYS lee las alarmas de su PLC desde el momento en que se conecta, así que no hay nada que activar. Un PLC que no tiene ninguna se deja en paz.
@@ -57,4 +57,4 @@ El gestor de alarmas marca con un CODESYS TIMESTAMP, y su ayuda no da ninguna un
 
 ## Contra qué se ha ejecutado
 
-Un runtime real de CODESYS Control for Linux SL 4.22.0.0 ejecutó dos alarmas digitales en una clase con el método `ACK_REP_ACK`. La biblioteca HotLoop Alarms se instaló como la tiene un cliente. La primera alarma recorrió todo el camino. HotLoop la levantó cuando su variable saltó, y un reconocimiento en HotLoop se leyó en la tabla del PLC como activa y reconocida. Tras el reinicio, HotLoop la mostró esperando su confirmación. Una confirmación en HotLoop vació la tabla del PLC mientras HotLoop mostraba normal. La segunda alarma siguió el orden contrario.
+Un runtime real de CODESYS Control for Linux SL 4.22.0.0 ejecutó dos alarmas digitales. Están en una clase con el método `ACK_REP_ACK`. La biblioteca HotLoop Alarms se instaló como la tiene un cliente. La primera alarma recorrió todo el camino. HotLoop la levantó cuando su variable saltó. Un reconocimiento en HotLoop se leyó en la tabla del PLC como activa y reconocida. Tras el reinicio, HotLoop la mostró esperando su confirmación. Una confirmación en HotLoop vació la tabla del PLC mientras HotLoop mostraba normal. La segunda alarma siguió el orden contrario.

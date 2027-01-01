@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 En regel kjører logikken i fabrikken din på samme måte hver gang: Noe skjer, en betingelse holder, og handlinger kjører. Regler kan styre utstyr, så to egenskaper er ikke til forhandling.

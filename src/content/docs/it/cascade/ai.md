@@ -3,6 +3,10 @@ title: "Passi IA"
 description: "Interroga un modello tuo o con la tua chiave, o lascia che un agente usi i tuoi workflow come strumenti, senza inviare nulla oltre quanto indica la credenziale."
 ---
 
+:::note[Comprende anche ciò che sta arrivando]
+Una parte di questa pagina è più recente di HotLoop Cascade 1.9.5, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
+:::
+
 Due passi interrogano un modello linguistico. **AI: ask a model** (`ai.chat`) ottiene una risposta, mentre **AI: run an agent** (`ai.agent`) lavora verso un obiettivo. Gli strumenti di un agente sono gli altri tuoi workflow e gli strumenti di server MCP esterni.
 
 Il modello è tuo. Una credenziale di tipo **AI model** dice dove gira e quale usare. Nulla in Cascade invia un prompt altrove. Non c'è servizio ospitato, né account con noi, né nulla da attivare. Esegui un modello su una macchina tua, oppure usi un servizio ospitato con la tua chiave. Ogni chiamata passa per la policy di uscita come qualsiasi altra chiamata in uscita. Un modello sulla tua rete di impianto è consentito, per nome host o CIDR, in `HOTLOOP_CASCADE_EGRESS_ALLOW`.

@@ -3,6 +3,10 @@ title: "KI-steg"
 description: "Spør en modell du kjører eller har nøkkel til, eller la en agent bruke dine andre workflows som verktøy, uten at noe sendes dit legitimasjonen ikke navngir."
 ---
 
+:::note[Dekker også det som kommer]
+Noe av denne siden er nyere enn HotLoop Cascade 1.9.5, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
+:::
+
 To steg spør en språkmodell. **AI: ask a model** (`ai.chat`) får ett svar, mens **AI: run an agent** (`ai.agent`) arbeider mot et mål. En agents verktøy er dine andre workflows og verktøyene til eksterne MCP-servere.
 
 Modellen er din. En legitimasjon av typen **AI model** sier hvor den kjører og hvilken som skal brukes. Ingenting i Cascade sender en prompt noe annet sted. Det finnes ingen vertstjeneste, ingen konto hos oss og ingenting å slå på. Du kjører en modell på en maskin du eier, eller bruker en vertstjeneste med din egen nøkkel. Hvert kall går gjennom utgangspolicyen som alle andre utgående kall. En modell på anleggsnettverket ditt tillates, med vertsnavn eller CIDR, i `HOTLOOP_CASCADE_EGRESS_ALLOW`.

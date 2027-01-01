@@ -4,7 +4,7 @@ description: "Switches, puertos, PoE, failover de WAN y clientes de una consola 
 ---
 
 :::note[También cubre lo que viene]
-Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Puede que partes de ella no estén en lo que usted tiene instalado. Las [notas de versión](/es/releases/) dicen qué se movió.
+Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
 :::
 
 La red de una planta también es equipo. Cuando un PLC se calla, la primera pregunta es si la falla está en el PLC o en su puerto del switch. Hasta ahora la respuesta vivía en la app de UniFi en el teléfono de alguien. Por eso HotLoop lee la propia consola UniFi. Cada switch, cada puerto, el consumo PoE, los enlaces WAN y el estado del sitio llegan como tags normales. Así, las alarmas, las tendencias, las entidades, las automatizaciones, OPC UA y MCP funcionan sobre ellos sin saber que UniFi existe.

@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[包含即将推出的内容]
-本页也涉及一些比最新版本 HotLoop core 4.33.1 更新的内容，其中一部分可能不在您已安装的版本里。改动了什么，请看[发布说明](/zh-hans/releases/)。
+本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
 :::
 
 您的团队说的是“1 区温度”和“传送带运行开关”，而驱动说的是寄存器。实体注册表给每个点和每台机器一个永不改变的名字。它背后的引擎计算出状态，HotLoop 里的每个自动化、辅助项、脚本和界面读取的都是这个状态。
@@ -200,7 +200,7 @@ sidebar:
 | `DELETE /api/entities/{entity_id}` | `entities.write` | 删除复合实体或孤儿。其他情况为 409 |
 | `GET /api/states` | `entities.read` | 所有已启用实体的状态，按 entity_id 排序。过滤：`?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | 一个状态 |
-| `POST /api/services/{domain}/{service}` | `values.write`（`alarm` 为 `alarms.ack`） | 对一个实体调用服务。参见[服务](#调用服务来改变实体)。`?dry_run=true` 询问它会做什么，而不是真的去做；参见[先问一下](#先问一下试运行) |
+| `POST /api/services/{domain}/{service}` | `values.write`（`alarm` 用 `alarms.ack`） | 对一个实体调用服务。见[服务](#调用服务来改变实体)。`?dry_run=true` 改为询问它会做什么，见[先问一声](#先问一下试运行) |
 | `GET /api/writes?entity={entity_id}` | `values.read` | 服务调用对某个实体执行过或被拒绝的每一次写入，最新的在前 |
 
 每个角色都拥有 `entities.read`：实体的状态就是换了个名字的变量的值，而查看者本来就可以读取它。只有管理员拥有 `entities.write`。entity_id 是每个自动化、Glass 界面和智能体使用的名字，所以修改它属于配置，不属于操作。

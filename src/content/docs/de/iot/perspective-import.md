@@ -4,7 +4,7 @@ description: "Geben Sie HotLoop ein Ignition-Perspective-Projekt. Jede View wird
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Ihre Bediener fahren die Linie schon aus einem Ignition-Perspective-Projekt, und niemand will jede View von Hand neu bauen. Geben Sie HotLoop das Projekt, und jede View kommt als Glass-Bildschirm herüber. Jede behält ihr Layout und ihre Komponenten, und ihre Farben und Texte folgen weiter der Anlage. Ihre Tasten schreiben, und ihre Faceplates, Popups, Seitennavigation und Rollenprüfungen bleiben erhalten. Die Linie läuft auf HotLoop Edge, Gateway oder IoT. Die alten Bildschirme sind die Daten des Kunden, importiert und nie Teil des Produkts.
@@ -18,7 +18,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` sagt, welches HotLoop-Gerät jeder Ignition-Tag-Provider ist. Zum Beispiel ist `[edge]Motor1/Sts_Run` das Tag `Motor1/Sts_Run` am Gerät `plc-1`. Starten Sie zuerst mit `dryRun=true`, denn der Bericht sagt alles und speichert nichts. Dann starten Sie ohne. Es prüft jeden Bildschirm und jedes Tag, bevor es den ersten speichert, sodass ein Import mit einem Problem nichts speichert. Die Route ist [`POST /api/dashboards/import/perspective`](/de/iot/api/), und ein Agent hat `perspective_import` ([Agentenzugriff](/de/iot/mcp/)), das ein Probelauf ist, wenn nichts anderes gesagt wird.
+`provider` sagt, welches HotLoop-Gerät jeder Ignition-Tag-Provider ist. Zum Beispiel ist `[edge]Motor1/Sts_Run` das Tag `Motor1/Sts_Run` am Gerät `plc-1`. Starten Sie zuerst mit `dryRun=true`, denn der Bericht sagt alles und speichert nichts. Dann starten Sie ohne. Es prüft jeden Bildschirm und jedes Tag, bevor es den ersten speichert, sodass ein Import mit einem Problem nichts speichert. Die Route ist [`POST /api/dashboards/import/perspective`](/de/iot/api/). Ein Agent hat `perspective_import` ([Agentenzugriff](/de/iot/mcp/)), das ein Probelauf ist, wenn nichts anderes gesagt wird.
 
 Der Import braucht zwei Dinge von der Installation. Das erste sind die Tags, die die Bildschirme lesen und schreiben, zuerst am Gerät importiert. Die Tags des Projekts kommen mit dem Tag-Import des Geräts. Das zweite ist ein Gerät für jeden Provider. Jedes Tag, das nicht da ist, steht im Bericht.
 
@@ -59,7 +59,7 @@ Er sagt auch, was herübergekommen ist, Sie sehen also Elemente nach Typ, Bindin
 
 ## Der Import schaltet genau die Tags scharf, die Ihre Tasten schreiben
 
-Ignition-Tags sind les- und schreibbar, wenn nichts anderes dasteht. HotLoop importiert die Tags eines Geräts nur lesbar und schaltet nie ein paar Tausend Punkte auf einmal scharf. Der Import findet die Tags, die die Bildschirme schreiben, indem er jeden Handler mit den Parametern ausführt, die sein Öffner ihm gibt. So wird eine Motor-Faceplate, die `devicePath/OCmd_Start` aus dem Pfad baut, mit dem sie geöffnet wurde, gefunden, obwohl kein Handler das Tag ausdrücklich nennt. Er markiert genau diese Tags als beschreibbar, und die Antwort listet sie als `armed`. Ein Punkt an einem entdeckten Gerät, das niemand akzeptiert hat, wird nicht scharfgeschaltet, akzeptieren Sie das Gerät also zuerst. Ein Tag, das Ignition als Read_Only markiert, bleibt schreibgeschützt.
+Ignition-Tags sind les- und schreibbar, wenn nichts anderes dasteht. HotLoop importiert die Tags eines Geräts nur lesbar und schaltet nie ein paar Tausend Punkte auf einmal scharf. Der Import findet die Tags, die die Bildschirme schreiben, indem er jeden Handler mit den Parametern ausführt, die sein Öffner ihm gibt. So wird eine Motor-Faceplate gefunden, die `devicePath/OCmd_Start` aus dem Pfad baut, mit dem sie geöffnet wurde. Kein Handler muss das Tag ausdrücklich nennen. Er markiert genau diese Tags als beschreibbar, und die Antwort listet sie als `armed`. Ein Punkt an einem entdeckten Gerät, das niemand akzeptiert hat, wird nicht scharfgeschaltet, akzeptieren Sie das Gerät also zuerst. Ein Tag, das Ignition als Read_Only markiert, bleibt schreibgeschützt.
 
 Jeder Schreibzugriff trifft weiterhin auf das Write Gate, den Bereich des Tags, die Rolle und den Audit-Trail. Eine Taste ist nie ein Weg daran vorbei.
 
@@ -67,7 +67,7 @@ Jeder Schreibzugriff trifft weiterhin auf das Write Gate, den Bereich des Tags, 
 
 Das `isAuthorized` von Ignition prüft die Sicherheitsstufen einer Person. HotLoop hat dasselbe ([Anmeldung, Rollen und Benutzer](/de/iot/authentication/)). Stufen haben Namen, eine Person hält sie, und eine Stufe ist ein Pfad wie `Authenticated/Roles/Maintenance`. Wer eine Stufe hält, erfüllt auch die Stufen darüber auf ihrem Pfad.
 
-Der Import liest, was die Guard jedes Handlers verlangt. Ein Tag, das ein Handler nur für eine berechtigte Person schreibt, bekommt diese Stufen als `writeLevels`. Der Server lehnt dann einen Schreibzugriff von jedem ab, der keine davon hält, gleich welcher Bildschirm oder Client ihn gesendet hat. Ein Wartungstechniker bekommt genau die Wartungs-Schreibzugriffe, ein Operator die Schreibzugriffe, vor denen keine Guard stand, und ein Admin hält jede Stufe. Der Bericht listet sie als `levelled`. Geben Sie einer Person ihre Stufen unter Einstellungen, Benutzer oder über die API mit `securityLevels`. Die Namen sind die, die das Projekt schon benutzt.
+Der Import liest, was die Guard jedes Handlers verlangt. Ein Tag, das ein Handler nur für eine berechtigte Person schreibt, bekommt diese Stufen als `writeLevels`. Der Server lehnt dann einen Schreibzugriff von jedem ab, der keine davon hält, gleich welcher Bildschirm oder Client ihn gesendet hat. Ein Wartungstechniker bekommt genau die Wartungs-Schreibzugriffe, und ein Operator bekommt die Schreibzugriffe, vor denen keine Guard stand. Ein Admin hält jede Stufe. Der Bericht listet sie als `levelled`. Geben Sie einer Person ihre Stufen unter Einstellungen, Benutzer oder über die API mit `securityLevels`. Die Namen sind die, die das Projekt schon benutzt.
 
 ## Was der Import zurücklässt
 

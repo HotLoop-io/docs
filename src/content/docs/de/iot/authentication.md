@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Jeder Schreibzugriff in Ihrer Anlage sollte den Namen eines Menschen tragen, und die eigenen Anmeldungen, Rollen und Tokens von HotLoop sorgen dafür. Sie sind seit 4.4.0 Teil von HotLoop, und jedes Produkt verlangt jetzt standardmäßig eine Anmeldung. Vor 4.4.0 bildeten der Reverse Proxy des EmberNET-Dashboards und eine NetworkPolicy den gesamten Perimeter. Der Akteur, der zu einem Schreibzugriff vermerkt wurde, stammte aus einem Header, den der Proxy setzte. Alles andere im selben Segment, das den Port erreicht, kann ihn fälschen.

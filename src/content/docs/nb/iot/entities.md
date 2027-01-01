@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 Teamet ditt snakker om temperaturen i sone 1 og kjørebryteren til transportbåndet, mens en driver snakker om registre. Entitetsregisteret gir hvert punkt og hver maskin et navn som aldri endrer seg. Motoren bak beregner tilstanden som hver automasjon, hjelper, skript og skjerm i HotLoop leser.

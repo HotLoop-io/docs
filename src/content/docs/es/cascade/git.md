@@ -3,6 +3,10 @@ title: "Git, entornos e instancias protegidas"
 description: "Guarde los workflows de un proyecto en un repositorio Git, llame a una instancia desarrollo o producción y haga que producción cambie solo al hacer pull."
 ---
 
+:::note[Incluye lo que está por llegar]
+Una parte de esta página es más nueva que HotLoop Cascade 1.9.5, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
+:::
+
 Los workflows de un proyecto pueden vivir en un repositorio Git. Usted construye en una instancia de desarrollo y hace push, y una instancia de producción hace pull de los mismos workflows. Así, cada cambio en lo que se ejecuta en la línea tiene un autor, un mensaje y un commit que puede revisar. Una instancia de producción puede protegerse, y entonces sus workflows no cambian de ninguna otra forma.
 
 ## Conectar un proyecto

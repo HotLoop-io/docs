@@ -4,7 +4,7 @@ description: "Switches, Ports, PoE, WAN-Failover und Clients einer UniFi-Konsole
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Das Netzwerk einer Anlage ist selbst Betriebsmittel. Wenn eine SPS verstummt, lautet die erste Frage: Liegt es an der SPS oder an ihrem Switch-Port? Bisher stand die Antwort in der UniFi-App auf irgendjemandes Handy. Deshalb liest HotLoop die UniFi-Konsole selbst. Jeder Switch, jeder Port, die PoE-Leistung, die WAN-Verbindungen und der Zustand des Standorts kommen als ganz normale Tags an. So funktionieren Alarme, Trends, Entitäten, Automationen, OPC UA und MCP darauf, ohne dass sie von UniFi wissen müssen.
@@ -20,7 +20,7 @@ Ein HotLoop-Gerät ist **ein Standort auf einer Konsole**. Der Cloud Gateway und
 3. **Speichern Sie ohne Fingerabdruck.** Die erste Verbindung schlägt fehl und nennt den Fingerabdruck des Zertifikats, das die Konsole vorgezeigt hat. Prüfen Sie, dass es Ihre Konsole ist: Die Konsole zeigt ihr Zertifikat an, und den Fingerabdruck können Sie auch von Hand berechnen. Leiten Sie `openssl s_client -connect host:443` durch `openssl x509 -pubkey -noout`, dann durch `openssl pkey -pubin -outform der`, dann durch `sha256sum`. Tragen Sie das Ergebnis in `certFingerprint` ein und speichern Sie.
 4. Die Tags legen sich bei der nächsten Abfrage von selbst an. Siehe unten.
 
-HotLoop speichert ein UniFi-Gerät nur, wenn es einen Schlüssel hat, mit dem es das Passwort verschlüsselt. Das ist `HOTLOOP_SECRET_KEY_FILE`, das das Chart von selbst einrichtet. Siehe [Backups und Wiederherstellung](/de/iot/backup/#gerätezugangsdaten-und-der-geheime-schlüssel).
+HotLoop speichert ein UniFi-Gerät nur, wenn es einen Schlüssel hat, mit dem es das Passwort verschlüsselt. Das ist `HOTLOOP_SECRET_KEY_FILE`, das das Chart von selbst einrichtet. Siehe [Sicherungen und Wiederherstellung](/de/iot/backup/#gerätezugangsdaten-und-der-geheime-schlüssel).
 
 | Option | Standard | Was sie bewirkt |
 |---|---|---|
@@ -138,7 +138,7 @@ Ein bekanntes Gerät können Sie **beobachten** (`"watch": true`). Es bekommt di
 
 Die Alarme sind gewöhnliche Alarmdefinitionen. Sie können sie zurückstellen, quittieren, an Discord senden und ihre Verzögerung ändern. Nehmen Sie die Beobachtung, die Verknüpfung oder die OT-Markierung weg, entfernt HotLoop den Alarm, den es dafür erzeugt hat. Ein Tag, das niemand mehr liest, hält nie einen Alarm offen. Einen, den ein Admin von Hand geschrieben hat, fasst es nie an.
 
-Der Datensatz gehört HotLoop, in dessen eigener Datenbank (`unifi_networks`, `unifi_known`, `unifi_links`, alle in den Backups), nie der Konsole. Eine Änderung erreicht den laufenden Treiber bei seiner nächsten Abfrage, in der Sitzung, die er schon hat. Das Gerät wird nicht neu gestartet. Ein Neustart meldet ab, und das Anmeldebudget von einmal pro Minute würde es eine Minute lang draußen halten.
+Der Datensatz gehört HotLoop, in dessen eigener Datenbank (`unifi_networks`, `unifi_known`, `unifi_links`, alle in den Sicherungen), nie der Konsole. Eine Änderung erreicht den laufenden Treiber bei seiner nächsten Abfrage, in der Sitzung, die er schon hat. Das Gerät wird nicht neu gestartet. Ein Neustart meldet ab, und das Anmeldebudget von einmal pro Minute würde es eine Minute lang draußen halten.
 
 ### Die Tags
 

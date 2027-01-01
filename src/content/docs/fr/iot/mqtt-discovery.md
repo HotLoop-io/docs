@@ -4,7 +4,7 @@ description: "Pointez ESPHome, Zigbee2MQTT, Tasmota ou un Shelly vers le broker 
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Pointez un appareil vers le broker de HotLoop et il apparaît. Ses capteurs lisent, ses interrupteurs montrent leur état, ses entités portent les noms, unités et classes qu'il a annoncés. Personne ne saisit de liste de tags.

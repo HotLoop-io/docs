@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Eine Regel führt die Logik Ihrer Anlage jedes Mal gleich aus: Etwas passiert, eine Bedingung trifft zu, und Aktionen laufen. Regeln können Anlagen ansteuern, daher sind zwei Eigenschaften nicht verhandelbar.

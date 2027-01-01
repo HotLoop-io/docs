@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Sắp có gì nữa]
-Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Mọi lệnh ghi trong nhà máy của bạn nên mang tên một con người, và đăng nhập, vai trò và token riêng của HotLoop bảo đảm điều đó. Chúng là một phần của HotLoop từ bản 4.4.0, và mọi sản phẩm giờ đều yêu cầu đăng nhập theo mặc định. Trước 4.4.0, reverse proxy của dashboard EmberNET và một NetworkPolicy là toàn bộ vành đai bảo vệ. Người thực hiện được ghi cho một lệnh ghi lấy từ một header do proxy đặt. Bất cứ thứ gì khác trên cùng phân đoạn mạng mà tới được cổng đều có thể giả nó.

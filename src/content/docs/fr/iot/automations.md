@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Une règle exécute la logique de votre usine de la même façon à chaque fois : quelque chose arrive, une condition est vraie, et des actions s'exécutent. Les règles peuvent commander des équipements, donc deux propriétés ne se négocient pas.

@@ -4,7 +4,7 @@ description: "Svitsjer, porter, PoE, WAN-failover og klienter fra UniFi-konsoll 
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 Nettverket i en fabrikk er også utstyr. Når en PLS blir stille, er det første spørsmålet om feilen sitter i PLS-en eller i switchporten den står på. Til nå lå svaret i UniFi-appen på telefonen til en eller annen. Derfor leser HotLoop selve UniFi-konsollen. Hver switch, hver port, PoE-forbruket, WAN-linjene og tilstanden til anlegget kommer inn som helt vanlige tagger. Da virker alarmer, trender, entiteter, automasjoner, OPC UA og MCP på dem uten å vite at UniFi finnes.
@@ -20,7 +20,7 @@ Denne siden dekker driveren og OT-overvåkingen oppå den, i tillegg til skjermb
 3. **Lagre uten fingeravtrykk.** Den første tilkoblingen feiler og oppgir fingeravtrykket til sertifikatet konsollen viste fram. Sjekk at det er din konsoll, for konsollen viser sertifikatet sitt, og du kan også regne ut fingeravtrykket selv. Send `openssl s_client -connect host:443` gjennom `openssl x509 -pubkey -noout`, så gjennom `openssl pkey -pubin -outform der`, så gjennom `sha256sum`. Lim resultatet inn i `certFingerprint` og lagre.
 4. Taggene opprettes av seg selv ved neste polling. Se nedenfor.
 
-HotLoop lagrer en UniFi-enhet bare når den har en nøkkel å kryptere passordet med. Det er `HOTLOOP_SECRET_KEY_FILE`, som chartet setter opp av seg selv. Se [Sikkerhetskopi og gjenoppretting](/nb/iot/backup/#enhetslegitimasjon-og-den-hemmelige-nøkkelen).
+HotLoop lagrer en UniFi-enhet bare når den har en nøkkel å kryptere passordet med. Det er `HOTLOOP_SECRET_KEY_FILE`, som chartet setter opp av seg selv. Se [Sikkerhetskopier og gjenoppretting](/nb/iot/backup/#enhetslegitimasjon-og-den-hemmelige-nøkkelen).
 
 | Valg | Standard | Hva det gjør |
 |---|---|---|

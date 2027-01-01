@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[출시 예정 기능도 포함합니다]
-이 페이지에는 최신 릴리스인 HotLoop core 4.33.1보다 새로운 내용도 들어 있습니다. 지금 설치하신 버전에 아직 없는 부분이 있을 수 있습니다. 무엇이 바뀌었는지는 [릴리스 노트](/ko/releases/)에서 확인하십시오.
+이 페이지의 일부는 HotLoop core 4.33.1보다 새로운 내용이므로, 지금 설치하신 버전에 무엇이 들어 있는지는 [릴리스 노트](/ko/releases/)에서 확인하십시오.
 :::
 
 현장에서는 "구역 1 온도"와 "컨베이어 운전 스위치"라고 부르는데, 드라이버는 레지스터로 말합니다. 엔티티 레지스트리는 모든 포인트와 모든 기계에 절대 바뀌지 않는 이름을 붙여 줍니다. 그 뒤의 엔진이 HotLoop의 모든 자동화, 헬퍼, 스크립트, 화면이 읽는 상태를 계산합니다.
@@ -200,7 +200,7 @@ sidebar:
 | `DELETE /api/entities/{entity_id}` | `entities.write` | 복합 엔티티나 고아 엔티티 삭제. 그 밖에는 409 |
 | `GET /api/states` | `entities.read` | 사용 중인 모든 엔티티의 상태를 entity_id 순으로. 필터: `?domain=` |
 | `GET /api/states/{entity_id}` | `entities.read` | 상태 하나 |
-| `POST /api/services/{domain}/{service}` | `values.write`(`alarm`은 `alarms.ack`) | 엔티티 하나에 서비스를 호출. [서비스](#서비스를-호출해-엔티티-바꾸기) 참고. `?dry_run=true`는 실행하지 않고 무엇을 할지 묻습니다. [먼저 묻기](#먼저-묻기-드라이런) 참고 |
+| `POST /api/services/{domain}/{service}` | `values.write`(`alarm`은 `alarms.ack`) | 엔티티 하나에 서비스를 호출합니다. [서비스](#서비스를-호출해-엔티티-바꾸기)를 참고하십시오. `?dry_run=true`는 대신 무엇을 하게 될지 묻습니다. [먼저 묻기](#먼저-묻기-드라이런)를 참고하십시오 |
 | `GET /api/writes?entity={entity_id}` | `values.read` | 한 엔티티에 서비스 호출이 수행했거나 거부당한 모든 쓰기, 최신순 |
 
 모든 역할이 `entities.read`를 가집니다. 엔티티의 상태는 다른 이름으로 본 태그의 값이며, 뷰어가 이미 읽을 수 있는 것이기 때문입니다. `entities.write`는 관리자만 가집니다. entity_id는 모든 자동화, Glass 화면, 에이전트가 쓰는 이름이므로 바꾸는 것은 운영이 아니라 구성 작업입니다.

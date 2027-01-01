@@ -4,7 +4,7 @@ description: "Dai a HotLoop un progetto Ignition Perspective. Ogni vista diventa
 ---
 
 :::note[Comprende anche ciò che sta arrivando]
-Questa pagina comprende anche alcune novità successive a HotLoop core 4.33.1, l'ultimo rilascio. Alcune parti potrebbero non essere in ciò che hai installato. Le [note di rilascio](/it/releases/) dicono cosa è cambiato.
+Una parte di questa pagina è più recente di HotLoop core 4.33.1, quindi le [note di rilascio](/it/releases/) dicono cosa contiene la tua installazione.
 :::
 
 I tuoi operatori conducono già la linea da un progetto Ignition Perspective, e nessuno vuole ricostruire ogni vista a mano. Consegna il progetto a HotLoop e ogni vista arriva come schermata Glass. Ognuna mantiene il suo layout e i suoi componenti, e i suoi colori e testi seguono ancora l'impianto. I suoi pulsanti scrivono, e i suoi frontali, popup, navigazione tra pagine e controlli di ruolo restano tutti. La linea gira da HotLoop Edge, Gateway o IoT. Le vecchie schermate sono dati del cliente, importati e mai parte del prodotto.
@@ -18,7 +18,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` dice quale dispositivo HotLoop è ogni provider di tag di Ignition. Per esempio, `[edge]Motor1/Sts_Run` è il tag `Motor1/Sts_Run` sul dispositivo `plc-1`. Eseguilo prima con `dryRun=true`, perché il rapporto dice tutto e non salva nulla. Poi eseguilo senza. Controlla ogni schermata e ogni tag prima di salvare la prima, quindi un'importazione con un qualsiasi problema non salva nulla. La route è [`POST /api/dashboards/import/perspective`](/it/iot/api/), e un agente dispone di `perspective_import` ([Accesso degli agenti](/it/iot/mcp/)), che è una prova a secco salvo diversa indicazione.
+`provider` dice quale dispositivo HotLoop è ogni provider di tag di Ignition. Per esempio, `[edge]Motor1/Sts_Run` è il tag `Motor1/Sts_Run` sul dispositivo `plc-1`. Eseguilo prima con `dryRun=true`, perché il rapporto dice tutto e non salva nulla. Poi eseguilo senza. Controlla ogni schermata e ogni tag prima di salvare la prima, quindi un'importazione con un qualsiasi problema non salva nulla. La route è [`POST /api/dashboards/import/perspective`](/it/iot/api/). Un agente dispone di `perspective_import` ([Accesso degli agenti](/it/iot/mcp/)), che è una prova a secco salvo diversa indicazione.
 
 L'importazione richiede due cose dall'installazione. La prima sono i tag che le schermate leggono e scrivono, importati prima sul dispositivo: quelli del progetto arrivano con l'importazione dei tag del dispositivo. La seconda è un dispositivo per ogni provider. Ogni tag che manca è elencato nel rapporto.
 
@@ -59,7 +59,7 @@ Dice anche cosa è passato: vedi gli elementi per tipo, i binding, i gestori e q
 
 ## L'importazione arma esattamente i tag che i tuoi pulsanti scrivono
 
-I tag di Ignition sono in lettura e scrittura salvo indicazione contraria. HotLoop importa i tag di un dispositivo in sola lettura, e non arma mai qualche migliaio di punti in una volta. L'importazione trova i tag che le schermate scrivono eseguendo ogni gestore con i parametri che gli dà chi lo apre: un frontale di motore che costruisce `devicePath/OCmd_Start` dal percorso con cui è stato aperto viene quindi trovato, anche se nessun gestore nomina il tag in modo esplicito. Marca esattamente quei tag come scrivibili, e la risposta li elenca come `armed`. Un punto su un dispositivo scoperto che nessuno ha accettato non viene armato, quindi accetta prima il dispositivo. Un tag che Ignition marca Read_Only resta di sola lettura.
+I tag di Ignition sono in lettura e scrittura salvo indicazione contraria. HotLoop importa i tag di un dispositivo in sola lettura, e non arma mai qualche migliaio di punti in una volta. L'importazione trova i tag che le schermate scrivono eseguendo ogni gestore con i parametri che gli dà chi lo apre: un frontale di motore che costruisce `devicePath/OCmd_Start` dal percorso con cui è stato aperto viene quindi trovato. Nessun gestore deve nominare il tag in modo esplicito. Marca esattamente quei tag come scrivibili, e la risposta li elenca come `armed`. Un punto su un dispositivo scoperto che nessuno ha accettato non viene armato, quindi accetta prima il dispositivo. Un tag che Ignition marca Read_Only resta di sola lettura.
 
 Ogni scrittura incontra comunque il gate di scrittura, l'intervallo del tag, il ruolo e la traccia di controllo. Un pulsante non è mai un modo per aggirarli.
 
@@ -67,7 +67,7 @@ Ogni scrittura incontra comunque il gate di scrittura, l'intervallo del tag, il 
 
 L'`isAuthorized` di Ignition controlla i livelli di sicurezza di una persona. HotLoop ha gli stessi ([Autenticazione e utenti](/it/iot/authentication/)): i livelli hanno un nome, una persona li possiede, e un livello è un percorso come `Authenticated/Roles/Maintenance`. Una persona che possiede un livello soddisfa anche i livelli sopra di esso lungo il suo percorso.
 
-L'importazione legge ciò che chiede la protezione di ogni gestore. Un tag che un gestore scrive solo per una persona autorizzata riceve quei livelli come `writeLevels`. Il server rifiuta allora una scrittura di chiunque non ne possieda nessuno, qualunque schermata o client l'abbia inviata. Un tecnico di manutenzione ottiene esattamente le scritture di manutenzione, un operatore ottiene le scritture davanti a cui non c'era alcuna protezione, e un admin possiede ogni livello. Il rapporto li elenca come `levelled`. Dai a una persona i suoi livelli in Impostazioni, Utenti, oppure con `securityLevels` tramite l'API. I nomi sono quelli che il progetto usa già.
+L'importazione legge ciò che chiede la protezione di ogni gestore. Un tag che un gestore scrive solo per una persona autorizzata riceve quei livelli come `writeLevels`. Il server rifiuta allora una scrittura di chiunque non ne possieda nessuno, qualunque schermata o client l'abbia inviata. Un tecnico di manutenzione ottiene esattamente le scritture di manutenzione, e un operatore ottiene le scritture davanti a cui non c'era alcuna protezione. Un admin possiede ogni livello. Il rapporto li elenca come `levelled`. Dai a una persona i suoi livelli in Impostazioni, Utenti, oppure con `securityLevels` tramite l'API. I nomi sono quelli che il progetto usa già.
 
 ## Ciò che l'importazione lascia indietro
 

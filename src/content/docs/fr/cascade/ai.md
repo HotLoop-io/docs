@@ -3,6 +3,10 @@ title: "Étapes d'IA"
 description: "Interrogez un modèle à vous ou à votre clé, ou laissez un agent utiliser vos workflows comme outils, sans rien envoyer hors de ce que l'identifiant nomme."
 ---
 
+:::note[Couvre aussi ce qui arrive]
+Une partie de cette page est plus récente que HotLoop Cascade 1.9.5 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
+:::
+
 Deux étapes interrogent un modèle de langage. **AI: ask a model** (`ai.chat`) obtient une réponse, tandis que **AI: run an agent** (`ai.agent`) travaille vers un objectif. Les outils d'un agent sont vos autres workflows et les outils de serveurs MCP extérieurs.
 
 Le modèle est le vôtre. Un identifiant de type **AI model** dit où il s'exécute et lequel utiliser. Rien dans Cascade n'envoie un prompt ailleurs. Il n'y a ni service hébergé, ni compte chez nous, ni rien à activer. Vous exécutez un modèle sur une machine qui vous appartient, ou vous utilisez un service hébergé avec votre propre clé. Chaque appel passe par la politique de sortie comme tout autre appel sortant. Un modèle de votre réseau d'usine est autorisé, par nom d'hôte ou CIDR, dans `HOTLOOP_CASCADE_EGRESS_ALLOW`.

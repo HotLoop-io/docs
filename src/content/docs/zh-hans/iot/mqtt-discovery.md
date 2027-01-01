@@ -4,7 +4,7 @@ description: "把 ESPHome、Zigbee2MQTT、Tasmota 或 Shelly 指向代理，设�
 ---
 
 :::note[也涵盖即将推出的内容]
-本页也涉及一些比最新版本 HotLoop core 4.33.1 更新的内容，其中一部分可能不在您已安装的版本里。具体改了什么，请看[发布说明](/zh-hans/releases/)。
+本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
 :::
 
 把设备指向 HotLoop 的代理，它就会出现。它的传感器会读数，它的开关会显示状态，它的实体带有它声明的名称、单位和类别。没有人需要手敲变量列表。

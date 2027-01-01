@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Ihr Team spricht von der Temperatur in Zone 1 und vom Laufschalter des Förderbands, während ein Treiber von Registern spricht. Das Entity-Register gibt jedem Punkt und jeder Maschine einen Namen, der sich nie ändert. Die Engine dahinter berechnet den Zustand, den jede Automation, jeder Helper, jedes Skript und jeder Bildschirm in HotLoop liest.

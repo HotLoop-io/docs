@@ -3,6 +3,10 @@ title: "KI-Schritte"
 description: "Fragen Sie ein eigenes Modell oder eines mit Ihrem Schlüssel, oder lassen Sie einen Agenten Ihre Workflows nutzen, ohne Daten an ungenannte Orte zu senden."
 ---
 
+:::note[Enthält auch, was noch kommt]
+Ein Teil dieser Seite ist neuer als HotLoop Cascade 1.9.5, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
+:::
+
 Zwei Schritte fragen ein Sprachmodell. **AI: ask a model** (`ai.chat`) erhält eine Antwort, während **AI: run an agent** (`ai.agent`) auf ein Ziel hinarbeitet. Die Werkzeuge eines Agenten sind Ihre anderen Workflows und die Werkzeuge externer MCP-Server.
 
 Das Modell gehört Ihnen. Zugangsdaten vom Typ **AI model** sagen, wo es läuft und welches genutzt wird. Nichts in Cascade schickt einen Prompt woandershin. Es gibt keinen gehosteten Dienst, kein Konto bei uns und nichts einzuschalten. Sie betreiben ein Modell auf einem eigenen Rechner oder nutzen einen gehosteten Dienst mit Ihrem eigenen Schlüssel. Jeder Aufruf geht durch die Egress-Richtlinie wie jeder andere ausgehende Aufruf. Ein Modell in Ihrem Werksnetz wird per Hostname oder CIDR in `HOTLOOP_CASCADE_EGRESS_ALLOW` erlaubt.

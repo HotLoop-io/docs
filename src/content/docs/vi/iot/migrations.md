@@ -4,18 +4,18 @@ description: "Vì sao một migration không bao giờ xóa, đổi tên hay đ�
 ---
 
 :::note[Sắp có gì nữa]
-Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Một bản cập nhật xấu chỉ nên tốn của bạn một lần quay lui và không gì hơn, và đúng là vậy, vì migration chỉ thêm. Nó không bao giờ xóa, đổi tên hay đổi kiểu bất cứ gì. Nó không bao giờ siết một cột hay ràng buộc mà bản phát hành trước ghi vào, và không bao giờ xóa dữ liệu. Đó là toàn bộ quy tắc, và một bài kiểm thử làm hỏng bản build khi migration vi phạm nó.
 
 ## Vì sao bản phát hành trước luôn chạy được trên schema mới
 
-Mọi hộp theo `:stable` và auto-update của Podman di chuyển nó. Khi một bản phát hành di chuyển cơ sở dữ liệu rồi thất bại ở kiểm tra sức khỏe, bản cập nhật được quay lui. Bản phát hành trước khi đó khởi động trên schema mà bản mới để lại. Migration không quay lui được cùng bản cập nhật. Vì vậy bản phát hành trước phải chạy được trên schema mới. Cách duy nhất để hứa điều đó là schema mới giữ mọi thứ schema cũ giữ, ở cùng hình dạng. Nó chấp nhận cùng các lệnh ghi.
+Mọi hộp theo `:stable` và auto-update của Podman di chuyển nó. Khi một bản phát hành di chuyển cơ sở dữ liệu rồi thất bại ở kiểm tra sức khỏe, bản cập nhật được quay lui. Bản phát hành trước khi đó khởi động trên schema mà bản mới để lại. Migration không quay lui được cùng bản cập nhật. Vì vậy bản phát hành trước phải chạy được trên schema mới. Cách duy nhất để hứa điều đó là schema mới giữ mọi thứ schema cũ giữ. Nó có cùng hình dạng và chấp nhận cùng các lệnh ghi.
 
 Thêm một cột và bản phát hành cũ không bao giờ nhìn tới nó. Xóa một cột và truy vấn đầu tiên của bản cũ là một lỗi. Điều đó xảy ra ở nhà máy, lúc ba giờ sáng, khi không còn gì để quay lui.
 
-Chart Helm có cùng vấn đề. `helm rollback` đặt lại image cũ nhưng để cơ sở dữ liệu ở nơi bản mới đã đưa nó tới.
+Chart Helm có cùng vấn đề. `helm rollback` đặt lại image cũ. Nó để cơ sở dữ liệu ở nơi bản mới đã đưa nó tới.
 
 ## Thay đổi có vẻ cần xóa được làm bằng cách thêm
 

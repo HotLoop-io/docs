@@ -4,7 +4,7 @@ description: "Erstellen Sie logische Schnappschüsse der Datenbank, stellen Sie 
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 HotLoop sichert die Daten Ihrer Anlage jeden Tag und stellt sie mit einem Befehl wieder her. Eine tote Platte kostet Sie dann eine Wiederherstellung, keinen Neuaufbau. Es erstellt seit 4.12.0 logische Schnappschüsse des Historians, die nur Tabellendaten enthalten, und stellt sie wieder her. Sicherungen sind standardmäßig an, täglich (`HOTLOOP_BACKUP_ENABLED`, `HOTLOOP_BACKUP_INTERVAL` 24h), in der Binärdatei und im Helm-Chart. Sie liegen unter `HOTLOOP_BACKUP_DIR`, das standardmäßig `backups` im Datenverzeichnis von HotLoop ist. Das ist `HOTLOOP_DATA_DIR`, sonst `/data`, wenn beschreibbar, sonst `~/.local/share/hotloop`. Ein Einsatz ohne konfiguriertes Sicherungsvolume schreibt Sicherungen also nie stillschweigend in das flüchtige Dateisystem eines Containers.

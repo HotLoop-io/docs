@@ -4,7 +4,7 @@ description: "Voyez les alarmes propres d'un automate CODESYS dans la liste d'al
 ---
 
 :::note[Couvre aussi ce qui arrive]
-Cette page couvre aussi quelques éléments plus récents que HotLoop core 4.33.1, la dernière version. Certaines parties peuvent ne pas figurer dans ce que vous avez installé. Les [notes de version](/fr/releases/) disent ce qui a changé.
+Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
 Votre automate CODESYS sait déjà quelles alarmes sont actives et lesquelles attendent un acquittement. HotLoop les place dans sa liste d'alarmes à côté de toutes les autres : les opérateurs travaillent à partir d'une seule liste. Un acquittement fait dans HotLoop retourne au gestionnaire d'alarmes de l'automate. Un appareil CODESYS lit les alarmes de son automate dès qu'il est connecté : il n'y a rien à activer. Un automate qui n'en a aucune à donner est laissé tranquille.
@@ -57,4 +57,4 @@ Le gestionnaire d'alarmes horodate avec un TIMESTAMP CODESYS, dont l'aide ne don
 
 ## Ce contre quoi il a tourné
 
-Un vrai runtime CODESYS Control for Linux SL 4.22.0.0 a exécuté deux alarmes numériques dans une classe avec la méthode `ACK_REP_ACK`. La bibliothèque HotLoop Alarms était installée comme chez un client. La première alarme a parcouru tout le chemin : HotLoop l'a levée quand sa variable s'est déclenchée, et un acquittement dans HotLoop s'est relu comme actif et acquitté dans le tableau de l'automate. Après la remise à zéro, HotLoop l'a montrée en attente de sa confirmation. Une confirmation dans HotLoop a vidé le tableau de l'automate pendant que HotLoop montrait normal. La seconde alarme a suivi l'autre ordre.
+Un vrai runtime CODESYS Control for Linux SL 4.22.0.0 a exécuté deux alarmes numériques, dans une classe avec la méthode `ACK_REP_ACK`. La bibliothèque HotLoop Alarms était installée comme chez un client. La première alarme a parcouru tout le chemin : HotLoop l'a levée quand sa variable s'est déclenchée. Un acquittement dans HotLoop s'est relu comme actif et acquitté dans le tableau de l'automate. Après la remise à zéro, HotLoop l'a montrée en attente de sa confirmation. Une confirmation dans HotLoop a vidé le tableau de l'automate pendant que HotLoop montrait normal. La seconde alarme a suivi l'autre ordre.

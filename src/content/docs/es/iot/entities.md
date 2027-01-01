@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Incluye lo que está por llegar]
-Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Puede que partes de ella no estén en lo que usted tiene instalado. Las [notas de versión](/es/releases/) dicen qué se movió.
+Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
 :::
 
 Su equipo habla de la temperatura de la zona 1 y del interruptor de marcha de la cinta, mientras que un driver habla de registros. El registro de entidades da a cada punto y a cada máquina un nombre que nunca cambia. El motor que hay detrás calcula el estado que leen todas las automatizaciones, helpers, scripts y pantallas de HotLoop.

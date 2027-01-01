@@ -4,18 +4,18 @@ description: "Warum eine Migration nie etwas löscht, umbenennt oder im Typ änd
 ---
 
 :::note[Enthält auch, was noch kommt]
-Diese Seite beschreibt auch einiges, das neuer ist als HotLoop core 4.33.1, die aktuelle Version. Manches davon steckt vielleicht noch nicht in Ihrer Installation. Die [Versionshinweise](/de/releases/) zeigen, was sich bewegt hat.
+Ein Teil dieser Seite ist neuer als HotLoop core 4.33.1, die [Versionshinweise](/de/releases/) sagen daher, was Ihre Installation enthält.
 :::
 
 Ein schlechtes Update sollte Sie einen Rollback kosten und sonst nichts, und genau das tut es, denn eine Migration fügt nur hinzu. Sie löscht, benennt oder typisiert nie etwas um. Sie verschärft nie eine Spalte oder eine Constraint, über die das letzte Release schreibt, und sie löscht nie Daten. Das ist die ganze Regel, und ein Test lässt den Build fehlschlagen, wenn eine Migration sie bricht.
 
 ## Warum das vorherige Release immer auf dem neuen Schema laufen kann
 
-Jede Box folgt `:stable`, und das Auto-Update von Podman bewegt sie. Migriert ein Release die Datenbank und besteht dann seinen Health-Check nicht, wird das Update zurückgerollt. Das vorherige Release startet dann auf dem Schema, das das neue hinterlassen hat. Eine Migration lässt sich mit dem Update nicht zurückrollen. Das vorherige Release muss also auf dem neuen Schema funktionieren. Versprechen lässt sich das nur mit einem neuen Schema, das alles enthält, was das alte enthielt, in derselben Form. Es nimmt dieselben Schreibzugriffe an.
+Jede Box folgt `:stable`, und das Auto-Update von Podman bewegt sie. Migriert ein Release die Datenbank und besteht dann seinen Health-Check nicht, wird das Update zurückgerollt. Das vorherige Release startet dann auf dem Schema, das das neue hinterlassen hat. Eine Migration lässt sich mit dem Update nicht zurückrollen. Das vorherige Release muss also auf dem neuen Schema funktionieren. Versprechen lässt sich das nur mit einem neuen Schema, das alles enthält, was das alte enthielt. Es hat dieselbe Form und nimmt dieselben Schreibzugriffe an.
 
 Fügen Sie eine Spalte hinzu, und das alte Release schaut sie nie an. Löschen Sie eine, und die erste Abfrage des alten Releases ist ein Fehler. Das passiert in einer Anlage, um drei Uhr nachts, ohne dass etwas zum Zurückrollen übrig ist.
 
-Das Helm-Chart hat dasselbe Problem. `helm rollback` spielt das alte Image zurück, lässt die Datenbank aber dort, wohin das neue sie bewegt hat.
+Das Helm-Chart hat dasselbe Problem. `helm rollback` spielt das alte Image zurück. Die Datenbank lässt es dort, wohin das neue sie bewegt hat.
 
 ## Eine Änderung, die ein Löschen zu brauchen scheint, wird durch Hinzufügen gelöst
 

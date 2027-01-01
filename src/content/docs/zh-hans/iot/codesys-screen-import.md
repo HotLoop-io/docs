@@ -4,7 +4,7 @@ description: "从 IDE 导出 CODESYS 可视化，并将其作为基于 PLC 变�
 ---
 
 :::note[包含即将推出的内容]
-本页也涉及一些比最新版本 HotLoop core 4.33.1 更新的内容，其中一部分可能不在您已安装的版本里。改动了什么，请看[发布说明](/zh-hans/releases/)。
+本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
 :::
 
 您的操作员早就熟悉他们的 CODESYS 界面，所以它会随您一起过来。从 IDE 导出，再导入到 HotLoop。它会作为 HotLoop 界面打开，使用同一台 PLC 的变量。这就是离开 WebVisu 的路。PLC 继续运行它的程序，HotLoop 通过 OPC UA 连接器读取它，而界面属于 HotLoop。HotLoop for CODESYS 运行 Edge，所以这也是它的导入方式。

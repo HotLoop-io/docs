@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Sắp có gì nữa]
-Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Một quy tắc chạy logic của nhà máy bạn theo cùng một cách mỗi lần: có chuyện xảy ra, một điều kiện đúng, và các hành động chạy. Quy tắc có thể ra lệnh cho thiết bị, nên có hai tính chất không thể thương lượng.

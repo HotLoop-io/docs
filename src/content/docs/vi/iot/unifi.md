@@ -4,7 +4,7 @@ description: "Switch, cổng, PoE, dự phòng WAN và client từ bảng điề
 ---
 
 :::note[Sắp có gì nữa]
-Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 Mạng của nhà máy cũng là thiết bị. Khi một PLC im lặng, câu hỏi đầu tiên là lỗi nằm ở PLC hay ở cổng switch của nó. Cho đến nay, câu trả lời nằm trong ứng dụng UniFi trên điện thoại của ai đó. Vì vậy HotLoop đọc thẳng bảng điều khiển UniFi. Mọi switch, mọi cổng, mức tiêu thụ PoE, các đường WAN và tình trạng của site đều đến dưới dạng tag bình thường. Nhờ đó báo động, xu hướng, thực thể, tự động hóa, OPC UA và MCP đều chạy trên chúng mà không cần biết UniFi tồn tại.

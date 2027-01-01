@@ -6,7 +6,7 @@ sidebar:
 ---
 
 :::note[Incluye lo que está por llegar]
-Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Puede que partes de ella no estén en lo que usted tiene instalado. Las [notas de versión](/es/releases/) dicen qué se movió.
+Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
 :::
 
 Una regla ejecuta la lógica de su planta de la misma manera cada vez: pasa algo, se cumple una condición y se ejecutan acciones. Las reglas pueden comandar equipos, así que dos propiedades no son negociables.

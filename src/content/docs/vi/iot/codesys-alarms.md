@@ -4,7 +4,7 @@ description: "Xem báo động riêng của PLC CODESYS trong danh sách báo đ
 ---
 
 :::note[Sắp có gì nữa]
-Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 PLC CODESYS của bạn đã biết báo động nào đang hoạt động và báo động nào đang chờ xác nhận. HotLoop đặt chúng vào danh sách báo động của nó cạnh mọi báo động khác, để operator làm việc từ một danh sách. Xác nhận thực hiện trong HotLoop được gửi ngược về trình quản lý báo động của PLC. Thiết bị CODESYS đọc báo động của PLC từ lúc nó kết nối, nên không có gì phải bật. PLC không có báo động nào để đưa thì được để yên.
@@ -57,4 +57,4 @@ Trình quản lý báo động đóng dấu bằng TIMESTAMP của CODESYS, và 
 
 ## Đã chạy với những gì
 
-Một runtime CODESYS Control for Linux SL 4.22.0.0 thật đã chạy hai báo động số trong một lớp có phương thức `ACK_REP_ACK`. Thư viện HotLoop Alarms được cài đặt như khách hàng có nó. Báo động đầu chạy trọn đường đi. HotLoop nâng nó lên khi biến của nó nhảy, và một xác nhận trong HotLoop được đọc lại là đang hoạt động và đã xác nhận trong bảng của PLC. Sau khi đặt lại, HotLoop hiện nó đang chờ xác nhận đã nhận. Một xác nhận đã nhận trong HotLoop làm trống bảng của PLC trong khi HotLoop hiện bình thường. Báo động thứ hai chạy theo thứ tự ngược lại.
+Một runtime CODESYS Control for Linux SL 4.22.0.0 thật đã chạy hai báo động số. Chúng nằm trong một lớp có phương thức `ACK_REP_ACK`. Thư viện HotLoop Alarms được cài đặt như khách hàng có nó. Báo động đầu chạy trọn đường đi. HotLoop nâng nó lên khi biến của nó nhảy. Một xác nhận trong HotLoop được đọc lại là đang hoạt động và đã xác nhận trong bảng của PLC. Sau khi đặt lại, HotLoop hiện nó đang chờ xác nhận đã nhận. Một xác nhận đã nhận trong HotLoop làm trống bảng của PLC trong khi HotLoop hiện bình thường. Báo động thứ hai chạy theo thứ tự ngược lại.

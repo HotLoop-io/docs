@@ -4,7 +4,7 @@ description: "Chụp snapshot logic của cơ sở dữ liệu, khôi phục ch�
 ---
 
 :::note[Sắp có gì nữa]
-Trang này còn nói về một vài thứ mới hơn HotLoop core 4.33.1, bản phát hành mới nhất. Một số phần có thể chưa có trong bản bạn đã cài. [Ghi chú phát hành](/vi/releases/) cho biết cái gì đã thay đổi.
+Một phần của trang này mới hơn HotLoop core 4.33.1, nên [ghi chú phát hành](/vi/releases/) cho biết bản cài của bạn có gì.
 :::
 
 HotLoop sao lưu dữ liệu nhà máy của bạn mỗi ngày và khôi phục chỉ bằng một lệnh. Nhờ đó một ổ đĩa chết chỉ tốn một lần khôi phục, không phải dựng lại từ đầu. Từ 4.12.0 nó chụp các snapshot logic, chỉ gồm dữ liệu bảng, của historian và khôi phục chúng. Sao lưu được bật theo mặc định, hằng ngày (`HOTLOOP_BACKUP_ENABLED`, `HOTLOOP_BACKUP_INTERVAL` 24h), trong binary và trong chart Helm. Chúng nằm dưới `HOTLOOP_BACKUP_DIR`, mặc định là `backups` trong thư mục dữ liệu của HotLoop. Thư mục đó là `HOTLOOP_DATA_DIR`, nếu không thì `/data` khi ghi được, nếu không nữa thì `~/.local/share/hotloop`. Vì vậy một triển khai chưa cấu hình volume sao lưu không bao giờ lặng lẽ ghi bản sao lưu vào hệ thống tệp tạm của container.

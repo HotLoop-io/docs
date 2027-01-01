@@ -4,7 +4,7 @@ description: "Haga instantáneas lógicas de la base de datos, restáurelas con 
 ---
 
 :::note[Incluye lo que está por llegar]
-Esta página también cubre algunas cosas más nuevas que HotLoop core 4.33.1, la última versión. Puede que partes de ella no estén en lo que usted tiene instalado. Las [notas de versión](/es/releases/) dicen qué se movió.
+Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
 :::
 
 HotLoop hace una copia de seguridad de los datos de su planta cada día y los restaura con un solo comando. Un disco muerto le cuesta entonces una restauración, no una reconstrucción. Desde la 4.12.0 toma instantáneas lógicas del historiador, solo con datos de tablas, y las restaura. Las copias están activadas por defecto, a diario (`HOTLOOP_BACKUP_ENABLED`, `HOTLOOP_BACKUP_INTERVAL` 24h), en el binario y en el chart de Helm. Van bajo `HOTLOOP_BACKUP_DIR`, que por defecto es `backups` en el directorio de datos de HotLoop. Ese es `HOTLOOP_DATA_DIR`, si no `/data` cuando se puede escribir, si no `~/.local/share/hotloop`. Un despliegue sin volumen de copias configurado nunca escribe copias en silencio en el sistema de archivos efímero de un contenedor.

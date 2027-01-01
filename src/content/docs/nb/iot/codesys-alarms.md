@@ -4,7 +4,7 @@ description: "Se en CODESYS-PLS sine egne alarmer i alarmlisten til HotLoop. Kvi
 ---
 
 :::note[Dekker også det som kommer]
-Denne siden tar også med noen ting som er nyere enn HotLoop core 4.33.1, den siste utgivelsen. Deler av dette finnes kanskje ikke i det du har installert. [Utgivelsesnotatene](/nb/releases/) viser hva som har flyttet seg.
+Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
 CODESYS-PLS-en din vet allerede hvilke alarmer som er aktive og hvilke som venter på kvittering. HotLoop legger dem i alarmlisten sin ved siden av alle andre alarmer, så operatørene jobber fra én liste. En kvittering i HotLoop går tilbake til alarmbehandleren i PLS-en. En CODESYS-enhet leser alarmene til PLS-en fra det øyeblikket den er koblet til, så du trenger ikke slå på noe. En PLS uten alarmer blir latt i fred.
@@ -57,4 +57,4 @@ Alarmbehandleren stempler med en CODESYS-TIMESTAMP, og hjelpen gir ingen enhet. 
 
 ## Det det har kjørt mot
 
-En ekte CODESYS Control for Linux SL 4.22.0.0-kjøretid kjørte to digitale alarmer i en klasse med metoden `ACK_REP_ACK`. HotLoop Alarms-biblioteket var installert slik en kunde har det. Den første alarmen gikk hele veien. HotLoop løftet den da variabelen utløste, og en kvittering i HotLoop leste tilbake som aktiv og kvittert i tabellen til PLS-en. Etter tilbakestillingen viste HotLoop at den ventet på bekreftelse. En bekreftelse i HotLoop tømte tabellen til PLS-en mens HotLoop viste normal. Den andre alarmen gikk i motsatt rekkefølge.
+En ekte CODESYS Control for Linux SL 4.22.0.0-kjøretid kjørte to digitale alarmer. De ligger i en klasse med metoden `ACK_REP_ACK`. HotLoop Alarms-biblioteket var installert slik en kunde har det. Den første alarmen gikk hele veien. HotLoop løftet den da variabelen utløste. En kvittering i HotLoop leste tilbake som aktiv og kvittert i tabellen til PLS-en. Etter tilbakestillingen viste HotLoop at den ventet på bekreftelse. En bekreftelse i HotLoop tømte tabellen til PLS-en mens HotLoop viste normal. Den andre alarmen gikk i motsatt rekkefølge.
