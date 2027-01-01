@@ -699,8 +699,6 @@ add('releases/hotloop-4-26-3',
   { sub: [ws('from 4.26.0, 4.26.1 and 4.26.2 ship here: the Home Assistant import and home pack, energy meters, camera recording, the Matter, Thread, Zigbee and Z-Wave wizard, the signed protocol library with Draft with AI, serial adapter discovery, AWS IoT Core over mutual TLS, and the Event Hubs, Fabric and S3 historians.'), 'from 4.26.0 to 4.26.2 ship here. You get the smart-home backup import and home pack, energy meters, and camera recording. You get the Matter, Thread, Zigbee and Z-Wave wizard. You get the signed protocol library with Draft with AI, and serial adapter discovery. You get AWS IoT Core over mutual TLS, and the Event Hubs, Fabric and S3 historians.'] });
 
 // 4.26.3: what a page has not been run against is what it runs against next, stated as what it will do.
-add('iot/network-discovery',
-  { sub: [ws(", as other projects' own discovery uses it, not checked against an EW11 here"), ", as other projects' own discovery uses it"] });
 add('iot/protocols',
   { sub: [/,\s+read\s+from\s+the\s+specification\s+and\s+not\s+checked\s+against\s+another\s+stack\./, ', read from the specification.'] },
   { sub: [/Not\s+run\s+against\s+any\s+real\s+device\s+or\s+a\s+physical\s+USB\s+serial\s+adapter\./, 'Next: a real device and a physical USB serial adapter.'] },
@@ -750,8 +748,6 @@ add('iot/automations',
   { sub: [ws("The trace says it: `climate.hall attribute temperature changed from 20 to 21`, and `entity` is the entity as with any state trigger."), "The trace says it: `climate.hall attribute temperature changed from 20 to 21`. `entity` is the entity as with any state trigger."] });
 add('edge/edge-publish',
   { sub: [ws("the login, a node without a certificate and a node with one from another CA being turned away, and a node with the right one publishing NBIRTH and NDATA, against a real Mosquitto 2.1.2 with `require_certificate`."), "the login, a node without a certificate and a node with one from another CA being turned away. Also a node with the right one publishing NBIRTH and NDATA. The proof is a real Mosquitto 2.1.2 with `require_certificate`."] });
-add('iot/network-discovery',
-  { sub: [ws("`net_finds` and `net_finds_adapters` (the serial servers, a table of their own) are in every backup: what was heard, and who accepted or ignored what."), "`net_finds` and `net_finds_adapters` are in every backup. The serial servers have a table of their own. They hold what was heard, and who accepted or ignored what."] });
 
 add('iot/api',
   { sub: [ws("Each entry has `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, and `state`: `included` (it ships in this HotLoop), `installed`, `update` (the store has a newer version than this node) or `available`; `have` and `haveOrigin` say what this node has."), "Each entry has `id`, `version`, `label`, `description`, `transport`, `port`, `vectors`, `script`, `docs`, and `state`. The `state` is `included` (it ships in this HotLoop), `installed`, `update` (the store has a newer version than this node) or `available`. The `have` and `haveOrigin` fields say what this node has."] },
