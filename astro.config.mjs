@@ -243,6 +243,8 @@ export default defineConfig({
       defaultLocale: 'root',
       locales: LOCALES,
       routeMiddleware: './src/routeData.ts',
+      // The search box is the one on every public site (search.embernet.ai), so the build no longer makes its own Pagefind index.
+      pagefind: false,
       components: {
         Header: './src/components/Header.astro',
         SiteTitle: './src/components/SiteTitle.astro',
