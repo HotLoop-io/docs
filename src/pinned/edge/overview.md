@@ -1,6 +1,6 @@
 ---
 reviewed: hotloop=4.33.1
-title: "HotLoop Edge: edge HMI that runs through a WAN outage"
+title: "HotLoop Edge: edge HMI that survives WAN loss"
 description: "Put an edge HMI at the machine with HotLoop Glass, an OPC UA server and Sparkplug B publishing, and keep every reading when the WAN drops."
 sidebar:
   label: "Overview"
