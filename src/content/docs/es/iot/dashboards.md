@@ -200,7 +200,7 @@ En su propio ordenador nada de esto se aplica: usted está identificado con su c
 
 Esto es el modo de panel Glass: una pantalla Glass con `screens` definido, en una máquina que abre esa dirección, con las personas que están ante ella iniciando sesión con PIN o credencial.
 
-## Construir
+## Construya una pantalla
 
 Quien tiene `dashboards.write` (los administradores) ve **Editar** en una pantalla Glass y **Nueva pantalla Glass** en la barra. Mientras se edita:
 
@@ -214,7 +214,7 @@ No se guarda nada hasta **Guardar**. **Descartar** tira los cambios. Un `409` al
 
 **Exportar** (junto a Editar) guarda la pantalla Glass en pantalla como un archivo, e **Importar** (en la barra junto a Nueva pantalla Glass, para quien tiene `dashboards.write`) carga uno en esta instalación, de modo que una pantalla es un dato del cliente y se mueve entre instalaciones sin que nadie la reconstruya. Consulte [Archivos de pantalla](/es/iot/screen-file/).
 
-## Diseño
+## Coloque las tarjetas
 
 | Ancho | Columnas | Una tarjeta de `w` ocupa |
 |---|---|---|
@@ -257,7 +257,7 @@ El service worker no responde, conserva ni encola una escritura, y no tiene sinc
 
 La misma prueba quita el servidor, para la página y el worker por igual, y recarga: la página se abre, la lista de alarmas y una pantalla Glass muestran lo que se conservó, una escritura a un tag y una confirmación se rechazan las dos, la alarma sigue sin confirmar y la auditoría de escrituras vacía cuando vuelve la conexión, y cerrar sesión vacía lo conservado. Se ejecutó en hardware real (2026-11-17), incluida la instalación en un teléfono real, Safari en un iPhone, y la caída del Wi-Fi de una planta real.
 
-## Permisos
+## Decida quién puede abrir y cambiar las pantallas
 
 | Permiso | Visor | Operador | Administrador |
 |---|---|---|---|

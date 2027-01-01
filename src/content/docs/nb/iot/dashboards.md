@@ -200,7 +200,7 @@ På din egen datamaskin gjelder ingenting av dette: du er innlogget med passorde
 
 Dette er Glass-panelmodus: et Glass-skjermbilde med `screens` satt, på en maskin som åpner den adressen, med folkene ved den innlogget med PIN eller adgangskort.
 
-## Bygge
+## Bygg et skjermbilde
 
 Den som har `dashboards.write` (administratorer), ser **Rediger** på et Glass-skjermbilde og **Nytt Glass-skjermbilde** i linjen. Under redigering:
 
@@ -214,7 +214,7 @@ Ingenting lagres før **Lagre**. **Forkast** kaster endringene. En `409` ved lag
 
 **Eksporter** (ved siden av Rediger) lagrer Glass-skjermbildet på skjermen som en fil, og **Importer** (i linjen ved siden av Nytt Glass-skjermbilde, for den som har `dashboards.write`) laster ett inn i denne installasjonen, så en skjerm er kundens data og flyttes mellom installasjoner uten at noen bygger den på nytt. Se [Skjermfiler](/nb/iot/screen-file/).
 
-## Oppsett
+## Legg ut kortene
 
 | Bredde | Kolonner | Et kort med `w` tar |
 |---|---|---|
@@ -257,7 +257,7 @@ Service worker svarer ikke på, beholder ikke og køer ikke en skriving, og det 
 
 Den samme testen tar serveren bort, for siden og workeren likt, og laster på nytt: Siden åpnes, alarmlisten og et Glass-skjermbilde viser det som ble beholdt, en skriving til en tag og en Kvitter avvises begge, alarmen er fortsatt ukvittert og skriverevisjonen tom etter at tilkoblingen er tilbake, og utlogging tømmer det som ble beholdt. Kjørt på ekte maskinvare (2026-11-17), inkludert installasjon på en ekte telefon, Safari på en iPhone, og at Wi-Fi-et i et ekte anlegg falt ut.
 
-## Rettigheter
+## Bestem hvem som kan åpne og endre skjermbilder
 
 | Rettighet | Leser | Operatør | Administrator |
 |---|---|---|---|

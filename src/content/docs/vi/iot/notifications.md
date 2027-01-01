@@ -1,6 +1,6 @@
 ---
 title: "Thông báo báo động"
-description: "ntfy, Gotify, Discord, webhook và email. Nhấn Xác nhận trên điện thoại là báo động được xác nhận, có chữ ký và chỉ dùng một lần."
+description: "Gửi báo động tới ntfy, Gotify, Discord, webhook và email, rồi xác nhận ngay trên điện thoại bằng một liên kết có chữ ký, chỉ dùng được một lần."
 ---
 
 Gọi báo động, từ 4.10.0, gọi điện thoại khi một báo động phát sinh lúc 03:00. Khi một báo động **phát sinh**, HotLoop gửi thông báo qua mọi kênh đã cấu hình và đã bật mà báo động đạt ngưỡng ưu tiên của kênh. Được bật trong chart Helm từ 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), và không gửi gì cho đến khi một kênh được bật cùng đích của nó: một bản triển khai không có ai để gọi thì không có gì phải cấu hình ở đây.
@@ -13,7 +13,7 @@ Thông báo khác duy nhất là leo thang: báo động đã phát sinh, chưa 
 
 Có một trường hợp trông như bỏ hoãn nhưng thực chất là phát sinh. Nếu điều kiện xuất hiện trong lúc báo động đang bị hoãn thì chưa ai được báo, vì vậy khi hết hoãn (hết thời gian hoặc bỏ hoãn thủ công), bộ máy ghi nhận việc bỏ hoãn rồi ghi nhận một lần phát sinh, và lần phát sinh đó sẽ gửi thông báo. Một báo động đã ở trạng thái báo động khi bị hoãn và vẫn còn như vậy sẽ quay lại ở trạng thái chưa xác nhận nhưng không báo lại: nó đã báo lần đầu rồi.
 
-## Các kênh
+## Chọn kênh tới được người của bạn
 
 Có sáu kênh, và đó là toàn bộ danh sách (xem "Thông báo" trong [lộ trình HotLoop](/vi/roadmap/) để biết những gì chúng tôi không làm và vì sao). Không kênh nào cần SDK của nhà cung cấp hay tài khoản trả phí, đúng với kế hoạch của dự án: tích hợp đám mây là các kết nối đi ra tùy chọn do người vận hành cấu hình, không bao giờ là thứ ứng dụng này bắt buộc phải có để chạy.
 
@@ -111,7 +111,7 @@ Mức ưu tiên được ánh xạ theo cách ứng dụng Android xử lý: Ngh
 
 **Không xác nhận được.** Thông báo Gotify không có nút hành động, nên không có cách nào đặt nút Xác nhận lên đó, và chúng tôi sẽ không giả lập bằng một liên kết xác nhận chỉ với GET thường: trình xem trước liên kết và bộ quét bảo mật tự mở liên kết, và một báo động không bao giờ được để robot xác nhận. Hãy xác nhận trong HotLoop. **Cũng không có ứng dụng iPhone.**
 
-## Tin nhắn văn bản
+## Gửi tin nhắn văn bản
 
 HotLoop gửi tin nhắn qua hệ thống điện thoại bạn đã chạy, Rung, và không bao giờ tự nói chuyện với nhà mạng. Trong **Cài đặt > Cảnh báo và giá trị đọc được gửi đến đâu**, mở **Tin nhắn văn bản** và nhập ba thứ:
 

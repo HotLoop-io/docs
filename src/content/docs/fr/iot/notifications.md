@@ -1,6 +1,6 @@
 ---
 title: "Notifications d'alarme"
-description: "ntfy, Gotify, Discord, webhooks et e-mail. Appuyez sur Acquitter sur votre téléphone et l'alarme est acquittée, signée et à usage unique."
+description: "Envoyez les alarmes vers ntfy, Gotify, Discord, webhooks et e-mail, et acquittez-les depuis votre téléphone avec un lien signé à usage unique."
 ---
 
 L'appel d'alarme, depuis la 4.10.0, prévient un téléphone quand une alarme se déclenche à 03:00. Quand une alarme se **déclenche**, HotLoop envoie une notification par chaque canal configuré et activé dont le seuil de priorité est atteint par l'alarme. Activé dans le chart Helm depuis la 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), il n'envoie rien tant qu'un canal n'est pas activé avec sa cible : un déploiement sans personne à prévenir n'a rien à configurer ici.
@@ -13,7 +13,7 @@ Le seul autre message est une escalade : l'alarme s'est déclenchée, personne n
 
 Un cas ressemble à une remise en service alors que c'est un déclenchement. Si la condition apparaît pendant qu'une alarme est en attente, personne n'a été prévenu : quand la mise en attente se termine (par expiration ou remise en service manuelle), le moteur enregistre la remise en service puis un déclenchement, et ce déclenchement prévient. Une alarme déjà en alarme quand elle a été mise en attente et qui l'est encore revient non acquittée mais ne prévient pas une deuxième fois : elle a déjà prévenu la première.
 
-## Les canaux
+## Choisissez le canal qui atteint vos équipes
 
 Six, et c'est la liste (voir « Notifications » dans la [feuille de route de HotLoop](/fr/roadmap/) pour ce que nous ne faisons pas et pourquoi). Aucun ne demande de SDK de fournisseur ni de compte payant, conformément au plan de ce projet : les intégrations cloud sont des connexions sortantes facultatives que configure l'exploitant, jamais quelque chose dont cette application a besoin pour fonctionner.
 
@@ -48,7 +48,7 @@ webhook https://ntfy.example.com returned 401 Unauthorized
 
 C'est le même texte dans le journal, dans l'événement d'audit et dans la réponse de `POST /api/notify/test`. L'hôte suffit à savoir quel récepteur est en cause ; le chemin et la requête ne quittent jamais le processus. Une URL qui échoue à la validation au démarrage n'est pas non plus répétée dans cette erreur. Si vous devez voir l'URL, regardez `HOTLOOP_NOTIFY_WEBHOOK_URL` là où vous l'avez définie.
 
-## Configurer ntfy
+## Configurez ntfy
 
 [ntfy](https://ntfy.sh) est un serveur push de publication et d'abonnement. HotLoop publie chaque alarme sur un sujet ; l'application ntfy du téléphone s'y abonne.
 
@@ -89,7 +89,7 @@ Pas les iPhone. Apple ne laisse passer un push que par ses propres serveurs (APN
 
 Le bouton Acquitter est une requête du téléphone vers `HOTLOOP_PUBLIC_URL`, donc le téléphone doit pouvoir joindre cette adresse : par le Wi-Fi de l'usine, ou par le VPN que vous utilisez. Il fonctionne de la même façon sur les deux plateformes.
 
-## Configurer Gotify
+## Configurez Gotify
 
 [Gotify](https://gotify.net) est un petit serveur push auto-hébergé avec une application Android. Pas besoin d'internet, pas de compte nulle part.
 
@@ -111,7 +111,7 @@ Les priorités correspondent à ce que fait l'application Android : Critique 10 
 
 **Pas d'acquittement.** Les notifications Gotify n'ont pas de boutons d'action, donc impossible d'y mettre un bouton Acquitter, et nous ne le simulerons pas avec un lien qui acquitte sur un simple GET : les aperçus de liens et les scanners de sécurité ouvrent les liens tout seuls, et une alarme ne doit jamais être acquittée par un robot. Acquittez dans HotLoop. **Pas d'application iPhone** non plus.
 
-## Messages texte
+## Envoyez des SMS
 
 HotLoop envoie un texto par le système téléphonique que vous utilisez déjà, Rung, et ne parle jamais lui-même à un opérateur. Sous **Paramètres > Où vont les alarmes et les lectures**, ouvrez **SMS** et saisissez trois choses :
 

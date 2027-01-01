@@ -200,7 +200,7 @@ Auf Ihrem eigenen Computer gilt nichts davon: Sie sind mit Ihrem Passwort angeme
 
 Das ist der Glass-Panel-Modus: eine Glass-Seite mit gesetztem `screens`, auf einer Maschine, die diese Adresse öffnet, wobei sich die Leute davor per PIN oder Badge anmelden.
 
-## Bauen
+## Einen Bildschirm bauen
 
 Wer `dashboards.write` hat (Administratoren), sieht **Bearbeiten** auf einer Glass-Bildschirmseite und **Neue Glass-Bildschirmseite** in der Leiste. Beim Bearbeiten:
 
@@ -214,7 +214,7 @@ Nichts wird gespeichert, bis **Speichern**. **Verwerfen** wirft die Änderungen 
 
 **Exportieren** (neben Bearbeiten) speichert die Glass-Bildschirmseite auf dem Bildschirm als Datei, und **Importieren** (in der Leiste neben Neue Glass-Bildschirmseite, für wen `dashboards.write` hat) lädt eines in diese Installation, sodass ein Bildschirm ein Datensatz des Kunden ist und zwischen Installationen wandert, ohne dass ihn jemand neu baut. Siehe [Bildschirmdateien](/de/iot/screen-file/).
 
-## Layout
+## Die Karten anordnen
 
 | Breite | Spalten | Eine Karte mit `w` nimmt |
 |---|---|---|
@@ -257,7 +257,7 @@ Der Service Worker beantwortet, behält und reiht keinen Schreibzugriff ein, und
 
 Derselbe Test nimmt den Server weg, für Seite und Worker gleichermaßen, und lädt neu: Die Seite öffnet sich, die Alarmliste und eine Glass-Bildschirmseite zeigen, was behalten wurde, ein Schreibzugriff auf ein Tag und ein Quittieren werden beide abgelehnt, der Alarm ist weiterhin unquittiert und das Schreibprotokoll leer, nachdem die Verbindung zurück ist, und das Abmelden leert, was behalten wurde. Ausgeführt auf echter Hardware (2026-11-17), einschließlich Installation auf einem echten Telefon, Safari auf einem iPhone und dem Ausfall des WLANs eines echten Werks.
 
-## Rechte
+## Festlegen, wer Bildschirme öffnen und ändern darf
 
 | Recht | Betrachter | Bediener | Administrator |
 |---|---|---|---|

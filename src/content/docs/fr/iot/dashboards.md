@@ -200,7 +200,7 @@ Sur votre propre ordinateur rien de cela ne s'applique : vous êtes connecté av
 
 Voilà ce qu'est le mode panneau Glass : un écran Glass avec `screens` défini, sur une machine qui ouvre cette adresse, avec les personnes qui s'y trouvent qui se connectent par PIN ou badge.
 
-## Construire
+## Construisez un écran
 
 Celui qui détient `dashboards.write` (les administrateurs) voit **Modifier** sur un écran Glass et **Nouvel écran Glass** dans la barre. Pendant la modification :
 
@@ -214,7 +214,7 @@ Rien n'est enregistré avant **Enregistrer**. **Abandonner** jette les modificat
 
 **Exporter** (à côté de Modifier) enregistre l'écran Glass à l'écran sous forme de fichier, et **Importer** (dans la barre à côté de Nouvel écran Glass, pour qui détient `dashboards.write`) en charge un dans cette installation, si bien qu'un écran est une donnée du client et circule entre installations sans que personne ne le reconstruise. Voir [Fichiers d'écran](/fr/iot/screen-file/).
 
-## Disposition
+## Disposez les cartes
 
 | Largeur | Colonnes | Une carte de `w` prend |
 |---|---|---|
@@ -257,7 +257,7 @@ Le service worker ne répond pas à une écriture, ne la conserve pas et ne la m
 
 Le même test retire le serveur, pour la page et le worker, et recharge : la page s'ouvre, la liste des alarmes et un écran Glass montrent ce qui a été gardé, une écriture vers un tag et un Acquitter sont tous deux refusés, l'alarme est toujours non acquittée et l'audit d'écriture vide une fois la connexion revenue, et se déconnecter vide ce qui a été gardé. Exécuté sur du matériel réel (2026-11-17), y compris l'installation sur un vrai téléphone, Safari sur un iPhone, et la coupure du Wi-Fi d'une vraie usine.
 
-## Droits
+## Décidez qui peut ouvrir et modifier les écrans
 
 | Droit | Lecteur | Opérateur | Administrateur |
 |---|---|---|---|

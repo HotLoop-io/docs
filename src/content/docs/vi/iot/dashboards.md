@@ -200,7 +200,7 @@ Trên máy tính của chính bạn, không điều nào trong số này áp d�
 
 Đó là chế độ bảng điều khiển Glass: một màn hình Glass có đặt `screens`, trên một máy mở địa chỉ đó, với những người trước nó đăng nhập bằng PIN hoặc thẻ.
 
-## Dựng bảng
+## Xây dựng một màn hình
 
 Ai có `dashboards.write` (quản trị viên) thấy **Sửa** trên một màn hình Glass và **Màn hình Glass mới** trên thanh. Khi đang sửa:
 
@@ -214,7 +214,7 @@ Không có gì được lưu cho đến khi bấm **Lưu**. **Hủy bỏ** bỏ 
 
 **Xuất** (cạnh Sửa) lưu màn hình Glass đang hiện thành một tệp, và **Nhập** (trên thanh cạnh Màn hình Glass mới, cho ai có `dashboards.write`) tải một tệp vào bản cài đặt này, nên một màn hình là dữ liệu của khách hàng và di chuyển giữa các bản cài đặt mà không ai phải dựng lại. Xem [Tệp màn hình](/vi/iot/screen-file/).
 
-## Bố cục
+## Bố trí các thẻ
 
 | Chiều rộng | Cột | Một thẻ có `w` chiếm |
 |---|---|---|
@@ -257,7 +257,7 @@ Service worker không trả lời, không giữ và không xếp hàng một l�
 
 Cùng bài kiểm tra này gỡ máy chủ đi, cho cả trang lẫn worker, rồi tải lại: trang mở ra, danh sách báo động và một màn hình Glass hiện những gì đã giữ, một lệnh ghi vào tag và một lần Xác nhận đều bị từ chối, báo động vẫn chưa được xác nhận và nhật ký kiểm toán ghi vẫn trống sau khi có lại kết nối, và đăng xuất làm trống những gì đã giữ. Chạy trên máy thật không ảo hóa (2026-11-17), gồm cả cài lên một điện thoại thật, Safari trên iPhone, và Wi-Fi nhà máy thật bị rớt.
 
-## Quyền
+## Đặt ai được mở và thay đổi màn hình
 
 | Quyền | Người xem | Vận hành viên | Quản trị viên |
 |---|---|---|---|

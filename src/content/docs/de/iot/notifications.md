@@ -1,6 +1,6 @@
 ---
 title: "Alarmbenachrichtigungen"
-description: "ntfy, Gotify, Discord, Webhooks und E-Mail. Tippen Sie auf dem Handy auf Quittieren, und der Alarm ist quittiert, signiert und nur einmal gültig."
+description: "Senden Sie Alarme an ntfy, Gotify, Discord, Webhooks und E-Mail und quittieren Sie sie per signiertem Einmal-Link direkt vom Handy."
 ---
 
 Das Alarm-Paging, seit 4.10.0, ruft ein Telefon an, wenn um 03:00 ein Alarm kommt. Wenn ein Alarm **kommt**, sendet HotLoop eine Benachrichtigung über jeden konfigurierten, aktivierten Kanal, dessen Prioritätsschwelle der Alarm erreicht. Im Helm-Chart seit 4.23.6 eingeschaltet (`HOTLOOP_NOTIFY_ENABLED`), sendet es nichts, bis ein Kanal mit seinem Ziel aktiviert ist: Eine Installation ohne jemanden, der gerufen werden kann, hat hier nichts zu konfigurieren.
@@ -13,7 +13,7 @@ Der einzige andere Ruf ist eine Eskalation: Der Alarm kam, niemand hat quittiert
 
 Ein Fall sieht wie ein Einblenden aus und ist in Wahrheit ein Kommen. Tritt die Bedingung auf, während ein Alarm ausgeblendet ist, wurde niemand informiert. Wenn das Ausblenden endet (per Zeitablauf oder von Hand aufgehoben), erfasst die Engine das Einblenden und danach ein Kommen, und das Kommen ruft. Ein Alarm, der beim Ausblenden schon im Alarmzustand war und es noch ist, kommt unquittiert zurück, ruft aber nicht erneut: Er hat beim ersten Mal gerufen.
 
-## Die Kanäle
+## Wählen Sie den Kanal, der Ihre Leute erreicht
 
 Es sind sechs, und das ist die Liste (siehe "Benachrichtigungen" in der [HotLoop-Roadmap](/de/roadmap/), was wir nicht tun und warum). Keiner braucht ein Hersteller-SDK oder ein kostenpflichtiges Konto, entsprechend dem Plan dieses Projekts: Cloud-Integrationen sind optionale ausgehende Verbindungen, die ein Betreiber einrichtet, nie etwas, das diese Anwendung zum Laufen braucht.
 
@@ -111,7 +111,7 @@ Die Prioritäten entsprechen dem, was die Android-App daraus macht: Kritisch 10 
 
 **Kein Quittieren.** Gotify-Benachrichtigungen haben keine Aktionsschaltflächen, also lässt sich keine Schaltfläche Quittieren anbringen, und wir täuschen sie nicht mit einem Link vor, der bei einem einfachen GET quittiert: Link-Vorschauen und Sicherheitsscanner öffnen Links von selbst, und ein Alarm darf nie von einem Roboter quittiert werden. Quittieren Sie in HotLoop. Auch **keine iPhone-App**.
 
-## Textnachrichten
+## SMS senden
 
 HotLoop sendet eine Textnachricht über das Telefonsystem, das Sie bereits betreiben, Rung, und spricht nie selbst mit einem Mobilfunkanbieter. Öffnen Sie unter **Einstellungen > Wohin Alarme und Messwerte gehen** **Textnachricht** und geben Sie drei Dinge ein:
 

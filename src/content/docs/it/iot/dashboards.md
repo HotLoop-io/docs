@@ -200,7 +200,7 @@ Sul tuo computer nulla di questo si applica: sei connesso con la tua password, l
 
 Questo è la modalità pannello Glass: una schermata Glass con `screens` impostato, su una macchina che apre quell'indirizzo, con le persone davanti che accedono con PIN o badge.
 
-## Costruire
+## Costruisci una schermata
 
 Chi possiede `dashboards.write` (gli amministratori) vede **Modifica** su una schermata Glass e **Nuova schermata Glass** nella barra. Durante la modifica:
 
@@ -214,7 +214,7 @@ Nulla viene salvato finché non premi **Salva**. **Annulla** butta via le modifi
 
 **Esporta** (accanto a Modifica) salva la schermata Glass sullo schermo come file, e **Importa** (nella barra accanto a Nuova schermata Glass, per chi possiede `dashboards.write`) ne carica una in questa installazione, così uno schermo è un dato del cliente e si sposta tra installazioni senza che nessuno lo ricostruisca. Vedi [File di schermo](/it/iot/screen-file/).
 
-## Layout
+## Disponi le schede
 
 | Larghezza | Colonne | Una scheda di `w` occupa |
 |---|---|---|
@@ -257,7 +257,7 @@ Il service worker non risponde a una scrittura, non la conserva e non la mette i
 
 Lo stesso test toglie il server, per la pagina e il worker allo stesso modo, e ricarica: la pagina si apre, l'elenco degli allarmi e una schermata Glass mostrano ciò che è stato conservato, una scrittura a un tag e un Riconosci sono entrambi rifiutati, l'allarme è ancora non riconosciuto e l'audit delle scritture vuoto quando la connessione torna, e uscire svuota ciò che era stato conservato. Eseguito su hardware reale (2026-11-17), compresa l'installazione su un telefono vero, Safari su un iPhone, e il Wi-Fi di uno stabilimento vero che cade.
 
-## Permessi
+## Decidi chi può aprire e modificare le schermate
 
 | Permesso | Visualizzatore | Operatore | Amministratore |
 |---|---|---|---|

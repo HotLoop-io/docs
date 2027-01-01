@@ -1,6 +1,6 @@
 ---
 title: "Notificaciones de alarmas"
-description: "ntfy, Gotify, Discord, webhooks y correo. Pulse Reconocer en su teléfono y la alarma queda reconocida, firmada y de un solo uso."
+description: "Envíe alarmas a ntfy, Gotify, Discord, webhooks y correo, y reconózcalas desde su teléfono con un enlace firmado de un solo uso."
 ---
 
 El aviso de alarmas, desde la versión 4.10.0, avisa a un teléfono cuando se activa una alarma a las 03:00. Cuando una alarma se **activa**, HotLoop envía una notificación por cada canal configurado y habilitado cuyo umbral de prioridad cumpla la alarma. Está activado en el chart de Helm desde la 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`) y no envía nada hasta que se habilita un canal con su destino: una instalación sin nadie a quien avisar no tiene nada que configurar aquí.
@@ -13,7 +13,7 @@ El único otro aviso es una escalada: la alarma se activó, nadie la ha reconoci
 
 Hay un caso que parece una reactivación y en realidad es una activación. Si la condición aparece mientras una alarma está pospuesta, nadie ha sido avisado, así que cuando termina la pospuesta (por tiempo o porque se reactiva a mano) el motor registra la reactivación y después una activación, y esa activación avisa. Una alarma que ya estaba en alarma cuando se pospuso y lo sigue estando vuelve sin reconocer, pero no avisa otra vez: ya avisó la primera vez.
 
-## Los canales
+## Elija el canal que llega a su gente
 
 Son seis, y esa es la lista (consulte "Notificaciones" en la [hoja de ruta de HotLoop](/es/roadmap/) para ver lo que no vamos a hacer y por qué). Ninguno necesita un SDK de proveedor ni una cuenta de pago, de acuerdo con el plan de este proyecto: las integraciones en la nube son conexiones salientes opcionales que configura el operador, nunca algo que esta aplicación necesite para funcionar.
 
@@ -48,7 +48,7 @@ webhook https://ntfy.example.com returned 401 Unauthorized
 
 Es el mismo texto en el registro, en el evento de auditoría y en la respuesta de `POST /api/notify/test`. El host basta para saber qué receptor falló; la ruta y la consulta nunca salen del proceso. Una URL que no supera la validación al arrancar tampoco se repite en ese error. Si necesita ver la URL, búsquela en `HOTLOOP_NOTIFY_WEBHOOK_URL`, donde la configuró.
 
-## Configurar ntfy
+## Configure ntfy
 
 [ntfy](https://ntfy.sh) es un servidor push de publicación y suscripción. HotLoop publica cada alarma en un tema; la app de ntfy en el teléfono se suscribe a él.
 
@@ -89,7 +89,7 @@ Los iPhone no. Apple solo deja pasar una notificación push por sus propios serv
 
 El botón Reconocer es una solicitud del teléfono a `HOTLOOP_PUBLIC_URL`, así que el teléfono tiene que poder llegar a esa dirección: por el Wi-Fi de la planta o por la VPN que use. Funciona igual en ambas plataformas.
 
-## Configurar Gotify
+## Configure Gotify
 
 [Gotify](https://gotify.net) es un pequeño servidor push autoalojado con app para Android. No necesita internet ni una cuenta en ningún sitio.
 
@@ -111,7 +111,7 @@ Las prioridades se corresponden con lo que hace la app de Android con ellas: Cr�
 
 **Sin reconocimiento.** Las notificaciones de Gotify no tienen botones de acción, así que no hay forma de ponerles un botón Reconocer, y no lo vamos a simular con un enlace que reconozca con un simple GET: los visores de enlaces y los escáneres de seguridad abren los enlaces por su cuenta, y una alarma nunca debe ser reconocida por un robot. Reconozca en HotLoop. Tampoco hay **app para iPhone**.
 
-## Mensajes de texto
+## Envíe mensajes de texto
 
 HotLoop envía un texto a través del sistema telefónico que ya usa, Rung, y nunca habla con un operador por sí mismo. En **Ajustes > Adónde van las alarmas y las lecturas**, abra **Mensaje de texto** e introduzca tres cosas:
 

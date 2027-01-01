@@ -1,6 +1,6 @@
 ---
 title: "Alarmvarsler"
-description: "ntfy, Gotify, Discord, webhooks og e-post. Trykk Kvitter på telefonen, så er alarmen kvittert, signert og kan bare brukes én gang."
+description: "Send alarmer til ntfy, Gotify, Discord, webhooks og e-post, og kvitter for dem fra telefonen med en signert lenke som bare virker én gang."
 ---
 
 Alarmvarsling, siden 4.10.0, varsler en telefon når en alarm utløses klokken 03:00. Når en alarm **utløses**, sender HotLoop et varsel gjennom hver konfigurert og aktivert kanal hvis prioritetsgrense alarmen når. På i Helm-chartet siden 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), og sender ingenting før en kanal er aktivert med målet sitt: en installasjon uten noen å varsle har ingenting å konfigurere her.
@@ -13,7 +13,7 @@ Det eneste andre varselet er en eskalering: Alarmen ble utløst, ingen har kvitt
 
 Ett tilfelle ser ut som en gjenopptakelse, men er egentlig en utløsning. Hvis tilstanden oppstår mens en alarm er utsatt, har ingen blitt varslet. Når utsettelsen tar slutt (tiden gikk ut eller den ble gjenopptatt for hånd), registrerer motoren gjenopptakelsen og deretter en utløsning, og utløsningen varsler. En alarm som allerede var i alarm da den ble utsatt og fortsatt er det, kommer tilbake ukvittert, men varsler ikke igjen: Den varslet første gang.
 
-## Kanalene
+## Velg kanalen som når folkene dine
 
 Seks, og det er hele listen (se "Varsler" i [veikartet for HotLoop](/nb/roadmap/) for det vi ikke gjør og hvorfor). Ingen krever noen leverandør-SDK eller betalt konto, i tråd med planen for dette prosjektet: Skyintegrasjoner er valgfrie utgående forbindelser en operatør setter opp, aldri noe denne appen trenger for å kjøre.
 
@@ -48,7 +48,7 @@ webhook https://ntfy.example.com returned 401 Unauthorized
 
 Det er den samme teksten i loggen, i revisjonshendelsen og i svaret fra `POST /api/notify/test`. Verten er nok til å se hvilken mottaker som feilet; stien og spørringen forlater aldri prosessen. En URL som ikke består valideringen ved oppstart, gjentas heller ikke i den feilen. Trenger du å se URL-en, se på `HOTLOOP_NOTIFY_WEBHOOK_URL` der du satte den.
 
-## Sette opp ntfy
+## Sett opp ntfy
 
 [ntfy](https://ntfy.sh) er en publiser/abonner-push-server. HotLoop publiserer hver alarm til et emne; ntfy-appen på telefonen abonnerer på det.
 
@@ -89,7 +89,7 @@ iPhone gjør ikke det. Apple slipper bare push gjennom sine egne servere (APNs),
 
 Kvitter-knappen er en forespørsel fra telefonen til `HOTLOOP_PUBLIC_URL`, så telefonen må kunne nå den adressen: på Wi-Fi på anlegget, eller gjennom det VPN-et du bruker. Den fungerer likt på begge plattformer.
 
-## Sette opp Gotify
+## Sett opp Gotify
 
 [Gotify](https://gotify.net) er en liten selvhostet push-server med en Android-app. Ingen internett nødvendig, ingen konto noe sted.
 
@@ -111,7 +111,7 @@ Prioritetene tilsvarer det Android-appen gjør med dem: Kritisk 10 og Høy 8 er 
 
 **Ingen kvittering.** Gotify-varsler har ingen handlingsknapper, så det er ingen måte å legge en Kvitter-knapp på et, og vi later ikke som med en lenke som kvitterer på en vanlig GET: Lenkeforhåndsvisere og sikkerhetsskannere åpner lenker av seg selv, og en alarm må aldri kvitteres av en robot. Kvitter i HotLoop. **Ingen iPhone-app** heller.
 
-## Tekstmeldinger
+## Send tekstmeldinger
 
 HotLoop sender en tekst gjennom telefonsystemet du allerede kjører, Rung, og snakker aldri selv med en operatør. Under **Innstillinger > Hvor alarmer og avlesninger går**, åpne **Tekstmelding** og skriv inn tre ting:
 
