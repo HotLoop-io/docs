@@ -296,7 +296,6 @@ export const PAGE = {
   ],
   'install/auto-update': [
     { drop: /^- It is a step in the release checklist\.$/ },
-    { sub: [ws('So a rollback no longer has a release-notes caveat.'), 'So a rollback no longer needs a warning in the release notes.'] },
   ],
 
   'flow/building': [
@@ -890,7 +889,6 @@ add('iot/automations',
   { sub: [ws("An attribute the entity does not have reads as `\"\"`, so a trigger on an attribute that appears fires when it first has a value."), "An attribute the entity does not have reads as `\"\"`. A trigger on an attribute that appears fires when it first has a value."] },
   { sub: [ws("The trace says it: `climate.hall attribute temperature changed from 20 to 21`, and `entity` is the entity as with any state trigger."), "The trace says it: `climate.hall attribute temperature changed from 20 to 21`. `entity` is the entity as with any state trigger."] });
 add('edge/edge-publish',
-  { sub: [ws("AWS IoT Core takes a device by its certificate: MQTT over TLS on port 8883, the certificate as the login, no password, and an IoT policy on the certificate that says which topics it may use."), "AWS IoT Core takes a device by its certificate. It is MQTT over TLS on port 8883. The certificate is the login, with no password. An IoT policy on the certificate says which topics it may use."] },
   { sub: [ws("The policy has to let the client id `iiot-edge-<group>-<node>` connect, publish to `spBv1.0/<group>/*` and subscribe to `spBv1.0/<group>/NCMD/<node>`, and the same node's config topic. A broker that turns the handshake away is the uplink being down, so readings wait on disk and go when it is fixed."), "The policy has to let the client id `iiot-edge-<group>-<node>` connect, publish to `spBv1.0/<group>/*` and subscribe to `spBv1.0/<group>/NCMD/<node>`. It also has to let it subscribe to the same node's config topic. A broker that turns the handshake away is the uplink being down. Readings wait on disk and go when it is fixed."] },
   { sub: [ws("`edgePublish.clientCertSecret` names a Secret holding `tls.crt`, `tls.key` and, only for a private CA, `ca.crt`; the chart mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`."), "`edgePublish.clientCertSecret` names a Secret. It holds `tls.crt` and `tls.key`, and `ca.crt` only for a private CA. The chart mounts it and sets the three `_FILE` variables, with `edgePublish.tls: true`."] },
   { sub: [ws("the login, a node without a certificate and a node with one from another CA being turned away, and a node with the right one publishing NBIRTH and NDATA, against a real Mosquitto 2.1.2 with `require_certificate`."), "the login, a node without a certificate and a node with one from another CA being turned away. Also a node with the right one publishing NBIRTH and NDATA. The proof is a real Mosquitto 2.1.2 with `require_certificate`."] });
