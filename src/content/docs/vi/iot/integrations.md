@@ -82,7 +82,7 @@ Dùng nó cho PLC chạy runtime CODESYS Control. Các câu hỏi là của OPC 
 
 Probe kết nối tới máy chủ OPC UA của runtime và tìm PLC cùng ứng dụng của nó. Nó liệt kê các biến mà ứng dụng xuất ra (Symbol Configuration của nó) theo tên mà lập trình viên đã viết. Mỗi biến đi kèm kiểu và việc có ghi được không. Nó gợi ý các biến của riêng ứng dụng chứ không phải các phần tử của buffer. Ghi chú của nó nói có bao nhiêu mảng được liệt kê một phần. PLC không xuất gì được hướng dẫn cách xuất.
 
-Thiết bị CODESYS được đọc mỗi giây một lần. Đó là tần suất trình điều khiển yêu cầu máy chủ OPC UA của runtime xem từng biến. Vì vậy màn hình chậm hơn PLC khoảng một giây và không hơn. Mặc định của chính runtime là năm giây, và thế là chậm cho một màn hình. Máy bơm khởi động và trang báo điều đó năm giây sau. Hãy đổi chu kỳ polling của thiết bị, hoặc `samplingIntervalMs` của nó, để yêu cầu nhiều hơn. Mức sàn mà mọi thiết bị bị giữ theo và OperationLimits của máy chủ vẫn áp dụng.
+Thiết bị CODESYS được đọc mỗi giây một lần. Đó là tần suất trình điều khiển yêu cầu máy chủ OPC UA của runtime xem từng biến. Vì vậy màn hình chậm hơn PLC khoảng một giây và không hơn. Mặc định của chính runtime là năm giây, và thế là chậm cho một màn hình. Máy bơm khởi động và trang báo điều đó năm giây sau. Hãy đổi chu kỳ polling của thiết bị, hoặc `samplingIntervalMs` của nó, để yêu cầu nhiều hơn. Mức sàn mà mọi thiết bị phải tuân theo và OperationLimits của máy chủ vẫn áp dụng.
 
 Thêm `"dashboard": true` vào yêu cầu thiết lập, và các điểm bạn giữ cũng nhận một màn hình Glass. Nó được đặt tên theo thiết bị và có:
 
@@ -100,9 +100,10 @@ Hai lệnh gọi đầu không lưu gì.
 1. **Hỏi.** `GET /api/integrations` liệt kê mọi tích hợp và câu hỏi của chúng. Mỗi câu hỏi có một loại (`text`, `number`, `bool`, `choice` hoặc `secret`), một mặc định, và có bắt buộc hay không. Khi nó chỉ quan trọng sau một câu trả lời khác, nó có `showWhen`. Màn hình được vẽ từ đó và không gì khác, vì vậy tích hợp mới không cần màn hình mới.
 2. **Xem.** `POST /api/integrations/{id}/probe` nhận các câu trả lời và kiểm tra chúng. Nó kết nối tới thiết bị thật bằng trình điều khiển riêng của tích hợp và báo nó là gì và nó có gì. Báo cáo chứa một tên gợi ý, những gì thiết bị nói về chính nó, và các ghi chú đáng đọc. Nó cũng chứa mọi điểm tìm thấy dưới dạng bản ghi kiểu tag với một `sample` của những gì nó đọc. Bạn có thể so sánh nó với con số trên màn hình của chính máy.
 3. **Giữ.** `POST /api/integrations/{id}/setup` nhận các câu trả lời đó và tên các điểm cần giữ.
-   * Không nêu tên nào thì giữ những cái được đánh dấu `suggested`.
-   * Nó tạo thiết bị và các tag của nó rồi nạp lại runtime, nên thiết bị được bật và đang polling.
-   * Tích hợp có thể bày ra một màn hình Glass đầu tiên (CODESYS) làm điều đó khi yêu cầu có `"dashboard": true`. Khi đó nó trả lời bằng id của màn hình Glass.
+
+* Không nêu tên nào thì giữ những cái được đánh dấu `suggested`.
+* Nó tạo thiết bị và các tag của nó rồi nạp lại runtime, nên thiết bị được bật và đang polling.
+* Tích hợp có thể bày ra một màn hình Glass đầu tiên (CODESYS) làm điều đó khi yêu cầu có `"dashboard": true`. Khi đó nó trả lời bằng id của màn hình Glass.
 
 Thiết lập nhìn lại thiết bị thay vì tin vào probe. Ý niệm của client về những gì nó tìm thấy một phút trước chỉ là một lời khẳng định. Các điểm được kiểm tra với thiết bị đúng như lúc thiết bị được tạo. Tên không có trên đó là `400`, không phải điểm bị bỏ qua, vì ai đó đã yêu cầu nó theo tên.
 
