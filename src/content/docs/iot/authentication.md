@@ -7,27 +7,25 @@ sidebar:
   label: "Authentication and users"
 ---
 
-HotLoop has its own login, since 4.4.0, and every product requires it by default. Running without one is still available, deliberately, for a
-deployment that really is isolated behind the dashboard and wants to say so, see [Running without a login](#running-without-a-login), but a bare
-`helm install` or a Podman Quadlet unit now comes up requiring one.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
+
+Every write in your plant should carry a person's name, and HotLoop's own logins, roles and tokens make that so. They have been part of HotLoop since 4.4.0, and every product now requires a login by default. Before 4.4.0 the EmberNET dashboard's reverse proxy and a NetworkPolicy were the whole perimeter. The actor recorded against a write came from a header the proxy set. Anything else on the same segment that can reach the port can fake it.
+
+A bare `helm install` or a Podman Quadlet unit now comes up requiring a login. Running without one is still available, deliberately, for a deployment isolated behind the dashboard: see [Running without a login](#running-without-a-login).
 
 ## The short version: who can sign in and what they can do
 
-- **Local users, bcrypt passwords, server-side sessions.** No external
-  identity provider yet, see [Agent access](/iot/mcp/) for the separate bearer-token
-  perimeter that protects the agent interface, which this does not replace.
+- **Local users, bcrypt passwords, server-side sessions.** There is no external identity provider yet. See [Agent access](/iot/mcp/) for the separate bearer-token perimeter that protects the agent interface, which this does not replace.
 - **Three plant roles, admin, operator and viewer, and three household
-  roles, adult, kid and guest.** Admin can do everything, including
-  manage users. Operator can read everything and write tags, acknowledge
-  alarms and trigger automations. Viewer can read everything and nothing
-  else. A user can also be given an explicit permission list instead of a
+  roles, adult, kid and guest.** Admin can do everything, including manage users. Operator can read everything and write tags, acknowledge alarms and trigger automations, while viewer can read everything and nothing else. A user can also be given an explicit permission list instead of a
   role, for anything narrower. The household roles are in
   [Household roles](#household-roles).
 - **A session is a cookie or a bearer token**, whichever a client finds
   easier. The browser UI uses the cookie; a script or another service uses
   `Authorization: Bearer <token>`.
-- **A shared panel signs people in with a PIN or a badge** and signs them out when
-  nobody is touching it, so every write there is a person's name. See
+- **A shared panel signs people in with a PIN or a badge** and signs them out when nobody touches it. Every write there carries a person's name. See
   [Kiosk panels](#kiosk-panels-pin-or-badge-and-an-idle-sign-out).
 - **Sessions expire.** `HOTLOOP_AUTH_SESSION_TTL`, 12 hours by default. There is
   no "remember me", a session that outlives a work shift is a session nobody
@@ -63,10 +61,7 @@ one:
 hotloop hash-password -password 'something-long'
 ```
 
-The admin account this creates is a **bootstrap**, not a reset switch. Once it
-exists, changing `HOTLOOP_ADMIN_PASSWORD_HASH` and restarting does nothing, `EnsureAdminUser` only creates the account if that username does not already
-exist, so a value here can never overwrite a password an operator has since
-changed through the UI. This matters most on a Helm upgrade: re-applying the
+The admin account this creates is a **bootstrap**, not a reset switch. Once it exists, changing `HOTLOOP_ADMIN_PASSWORD_HASH` and restarting does nothing. `EnsureAdminUser` only creates the account when that username does not exist. So a value here never overwrites a password an operator changed in the UI. This matters most on a Helm upgrade: re-applying the
 same `values.yaml` must not silently revert someone's password.
 
 ## Roles decide what each person can do
@@ -80,18 +75,15 @@ same `values.yaml` must not silently revert someone's password.
 | **kid** | Read the rooms, entities and dashboards. Command lights, fans and switches and nothing else: no lock, cover, valve, climate, number, scene or script, no raw tag write, no logbook, no users. Reports their own phone's place. |
 | **guest** | Read the rooms and dashboards, and command lights. Nothing else: no logbook, no presence, no users. |
 
-A user can be given an explicit `permissions` list instead of a role, which
-**replaces** the role entirely rather than adding to it, a user is either "the
-operator role" or "exactly these permissions," never both, so there is one
-place to look to know what somebody can do.
+A user can be given an explicit `permissions` list instead of a role. The list **replaces** the role entirely and never adds to it. A user is either "the operator role" or "exactly these permissions". So one place shows what somebody can do.
 
 Permission strings are `resource.action`, `tags.write`, `alarms.ack`, or a
-resource wildcard, `tags.*`, or the global wildcard `*`.
+resource wildcard, `tags.*`, or the global wildcard `*`. So it cannot drift from what the code checks.
 
 ## Household roles
 
 A home has three kinds of people, and the plant's operator and viewer are none
-of them. The difference is which kinds of entity a person may
+of them. The difference is which kinds of entity a person can
 command, which is a scoped form of `values.write`:
 
 | Permission | What it lets a person command |
@@ -104,74 +96,49 @@ A kid holds `light`, `fan` and `switch`; a guest holds `light`. A call on a lock
 
 ### Calling as the person who spoke
 
-The voice assistant hears a person and acts for them. It signs in as a service account. Its permission list is exactly `users.actas`. It sends the person's account name on each call:
+The voice assistant hears a person and acts for them. It signs in as a service account whose permission list is exactly `users.actas`. It sends the person's account name on each call:
 
 ```
 Authorization: Bearer <the assistant's token>
 X-HotLoop-Act-As: ben
 ```
 
-The call is then Ben's. His permissions decide it. His name is the actor in the write audit and the logbook. The write's source is `voice`. The service
+The call is then Ben's. His permissions decide it. His name is the actor in the write audit and the logbook, and the write's source is `voice`. The service
 account's own name is only the door and is logged. Nothing about the account
-widens what Ben may do.
+widens what Ben can do.
 
-`users.actas` is never part of a role, and a wildcard does not hold it. An admin session cannot be turned into somebody else by a header. Any other account that sends `X-HotLoop-Act-As` is refused with `403`. So is a name that is not an active account. A call is never quietly made as the wrong person. Give the assistant's account no other permission.
+`users.actas` is never part of a role, and a wildcard does not hold it. So an admin session cannot be turned into somebody else by a header. Any other account that sends `X-HotLoop-Act-As` is refused with `403`. So is a name that is not an active account. A call is never quietly made as the wrong person. Give the assistant's account no other permission.
 
 ## Choose a security level
 
-A role says what a person may do in HotLoop. A **security level** says which
-equipment writes a person may make, the way Ignition does. Levels are named by a
-path, `Authenticated/Roles/Maintenance`, and a person holds a list of them beside
-the role: in **Settings, Users** (Edit, Security levels), or `securityLevels` on
-`POST /api/users` and `PUT /api/users/{username}`. A `PUT` that leaves the field out
+A role says what a person can do in HotLoop. A **security level** says which equipment writes a person can make, the way Ignition does. A level is named by a path, `Authenticated/Roles/Maintenance`, and a person holds a list of them beside the role. Set them in **Settings, Users** (Edit, Security levels), or with `securityLevels` on `POST /api/users` and `PUT /api/users/{username}`. A `PUT` that leaves the field out
 keeps the levels the person has; an empty list takes them away.
 
-A tag can require levels (`writeLevels` on the tag). The server refuses a write to
-it, whatever screen, client or token made it, when the person holds none of
-them: `403`, saying which levels it needs. A held level meets a needed one when it
-is that level or lies below it on its path, so a person who holds
-`Authenticated/Roles/Engineer` meets a check for `Authenticated/Roles`. An account
+A tag can require levels (`writeLevels` on the tag). The server refuses a write to it when the person holds none of them, whatever screen, client or token made it. The answer is `403`, saying which levels it needs. A held level meets a needed one when it is that level or lies below it on its path. So a person who holds `Authenticated/Roles/Engineer` meets a check for `Authenticated/Roles`. An account
 with the `*` permission (the admin role) meets every level, so no admin loses
 anything. A Maintenance technician gets exactly the Maintenance writes.
 
 A tag saved without `writeLevels` keeps the ones it has; an empty list clears them.
 The Perspective import sets them from the guards the old screens had
-([Perspective import](/iot/perspective-import/#security-levels)). The levels are in
-the sign-in answer and `GET /api/auth/session`, so a screen can show or hide a
-control; the server is what refuses.
+([Perspective import](/iot/perspective-import/#security-levels)). The levels are in the sign-in answer and `GET /api/auth/session`, so a screen can show or hide a control. The server is what refuses.
 
 ## Kiosk panels: PIN or badge, and an idle sign-out
 
-On your own computer you are already signed in: you typed your
-password once, and a write goes straight through Safe writes and logs you, as
-it always did. Nothing about that changed. A panel on the wall is nobody's
-computer. If it is signed in as `panel-3`, the audit trail says "panel-3 opened
-the valve", which is not an audit trail. So a panel signs a person in with a PIN
-or a badge, every write is that person's, and the panel signs them out when
-nobody is touching it.
+A shared panel should never write as itself. On your own computer you typed your password once. A write goes straight through Safe writes and logs you, as it always did. A panel on the wall is nobody's computer. Signed in as `panel-3`, it makes the audit trail say "panel-3 opened the valve", which tells you nothing. So a panel signs a person in with a PIN or a badge. Every write is that person's, and the panel signs them out when nobody touches it.
 
 ### What the operator sees
 
 A panel is a physical screen: HotLoop opened at `/?screen=<name>` (see
 [HotLoop Glass](/iot/dashboards/#roles-and-screens)). With nobody signed in, it shows
 one field, "PIN or badge", and nothing of the plant. Type the PIN and press Enter,
-or scan the badge. The panel opens its Glass screen, with who is signed in and a
-**Sign out** button in the corner, because the header that would normally say it
-is gone on a panel. Pressing a write button asks for the confirmation and the
-reason as anywhere else, and the write is recorded against that person.
+or scan the badge. The panel opens its Glass screen with who is signed in and a **Sign out** button in the corner. A write button asks for the confirmation and the reason as anywhere else. The write is recorded against that person.
 
-After the idle limit with nobody touching the screen, the panel signs the person
-out and goes back to the PIN field. The server enforces it as well as the page:
-a kiosk session that has been idle that long is deleted, and a write sent with
-its cookie afterwards is refused with a `401`, so closing the page, or a page
-that hung, does not leave somebody signed in. If the panel has to be used with a
-password instead, "Use a password" under the field is the ordinary sign-in, and
-it has the ordinary 12 hours and no idle limit, because that is somebody's own
-login.
+A panel has no keyboard for the PIN, because its browser (Firefox in kiosk mode on Linux) draws none. So the sign-in shows a **PIN pad** along the bottom of the screen as soon as the panel asks. The pad shows the PIN as dots and keeps every digit. A PIN that starts with a zero is not the same PIN without it. Its Enter key signs in. A badge reader that types still types into the field. A badge value that is not digits has an **abc** key that turns the pad into a keyboard. A wrong PIN clears the field and puts the pad back. The pad can be turned off for a panel
+with `keys=off` in its address; see [On-screen keyboard](/iot/dashboards/#roles-and-screens).
 
-What counts as touching: a tap, a click, a key, or a write. What does not: the
-Glass screen refreshing its numbers, or the live feed, which go on whether anybody
-is there or not.
+After the idle limit, the panel signs the person out and returns to the PIN field. The server enforces the limit as well as the page. It deletes a kiosk session idle that long. A write sent with its cookie afterwards is refused with a `401`, so a closed or hung page never leaves somebody signed in. To use the panel with a password instead, use "Use a password" under the field. That is the ordinary sign-in, with the ordinary 12 hours and no idle limit, because it is somebody's own login.
+
+Touching means a tap, a click, a key or a write. The Glass screen refreshing its numbers and the live feed do not count, because they run with or without anybody there.
 
 ### Setting it up
 
@@ -187,103 +154,49 @@ curl -X PUT -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json
 curl -X DELETE -H "Authorization: Bearer $TOKEN" https://gateway/api/users/olga/pin
 ```
 
-- **A PIN is a credential.** It is stored as a bcrypt hash at the same cost as a
-  password, never in the clear, never in the system log and never in a response.
+- **A PIN is a credential.** It is stored as a bcrypt hash at the same cost as a password. It never appears in the clear, in the system log or in a response.
   The users list says only `hasPin`. A backup holds the hashes exactly as it holds
   the password ones ([Backups and restore](/iot/backup/)).
-- **A badge is a value a keyboard-wedge reader types.** There is no hardware
-  driver. A reader that acts as a keyboard types the badge's number into the
-  panel's one field and presses Enter, which is the form submitting. So a badge
-  is a code like a PIN: whatever the reader types, 6 to 72 characters with no
-  spaces, set on the account in the same place.
-- **One code, one account.** The panel finds the person by the code alone, since
-  a badge reader types no user name, so setting a code another account has is
-  refused.
-- **The code is checked against every account that has one,** with the same bcrypt
-  a password costs, because a salted hash can't be looked up by value. That takes
-  as long as there are accounts with codes, a couple of seconds at the worst with
-  tens of them, and it takes the same time whether the code is right or wrong.
+- **A badge is a value a keyboard-wedge reader types.** There is no hardware driver. A reader that acts as a keyboard types the badge's number into the panel's one field and presses Enter. So a badge is a code like a PIN. It is whatever the reader types, 6 to 72 characters with no spaces, set on the account.
+- **One code, one account.** The panel finds the person by the code alone, because a badge reader types no user name. So setting a code another account has is refused.
+- The code is checked against every account that has one, with the same bcrypt a password costs. A salted hash can't be looked up by value. That takes a couple of seconds at worst with tens of coded accounts. It takes the same time whether the code is right or wrong.
 - **A code signs in with the account's role.** Give it to somebody whose role is
-  what they should have at a panel. A kiosk session is the account's own
-  permissions and nothing narrower, and a viewer's code signs in a viewer, whose
-  writes the gate refuses as ever.
+  what they should have at a panel. A kiosk session is the account's own permissions and nothing narrower. A viewer's code signs in a viewer, whose writes the gate refuses as ever.
 - **Disabling an account** ends its panel sessions with the rest, and a disabled
-  account's code does not sign in. **Taking the code away** signs the account out
-  of the panels and leaves its password and its own computer's session alone.
+  account's code does not sign in. Taking the code away signs the account out of the panels. Its password and its own computer's session stay.
 
 ### The idle sign-out time
 
-Fifteen minutes by default. That is long enough to work a changeover at the panel
-with a clipboard, or to walk to the valve and see it move, and short enough that
-a panel left behind at the end of a job is not still somebody's name when the next
-person walks up. It is my judgment, not a number the code or a standard sets. Change it in **Settings, Plant, Kiosk idle sign-out (seconds)**, from 10
-seconds to 12 hours, with no redeploy, or set a default with
-`HOTLOOP_AUTH_KIOSK_IDLE` (a duration, `15m`). What is set in Settings wins over
+Fifteen minutes by default. That is long enough to work a changeover with a clipboard, or to walk to the valve and watch it move. It is short enough that a panel left at the end of a job is not still somebody's name for the next person. It is my judgment, not a number the code or a standard sets. Change it in **Settings, Plant, Kiosk idle sign-out (seconds)**, from 10 seconds to 12 hours, with no redeploy. Or set a default with `HOTLOOP_AUTH_KIOSK_IDLE` (a duration, `15m`). What is set in Settings wins over
 the variable. The session also still ends at `HOTLOOP_AUTH_SESSION_TTL`, as any
 session does.
 
 ### The lockout after wrong passwords and PINs
 
 A wrong password or PIN is counted against the **account** it was tried on. Ten
-wrong in a row lock that account for five minutes, and nobody else's. A right
-password or PIN before the tenth starts the count again, and a lock that has run
-out gives a fresh ten. A locked account refuses a sign-in whatever is typed,
-right or wrong, with a `429` that says how long to wait. A lock stops new sign-ins and nothing else: a
-session the account already has goes on, its requests and its live feed
-included, so ten wrong guesses by somebody else can't blank an operator's screen
-on the line. It applies to the password sign-in and
-the PIN sign-in alike, and each lock is in the system log (category `auth`).
+wrong in a row lock that account for five minutes, and nobody else's. A right password or PIN before the tenth starts the count again. A lock that has run out gives a fresh ten. A locked account refuses a sign-in whatever is typed, with a `429` that says how long to wait. A lock stops new sign-ins and nothing else. A session the account already has goes on, its requests and live feed included. So ten wrong guesses by somebody else can't blank an operator's screen on the line. The lock applies to the password and PIN sign-ins alike. Each lock is in the system log (category `auth`).
 
-- **Where the numbers come from.** NIST SP 800-63B says a verifier limits the
-  consecutive failed attempts on a single account: revision 3, section 5.2.2, and
-  revision 4, section 3.2.2, both put the most at 100 and say an operator may set
-  it lower. Revision 4 also allows making the claimant wait after failures. This
+- **Where the numbers come from.** NIST SP 800-63B says a verifier limits the consecutive failed attempts on a single account. Revision 3, section 5.2.2, and revision 4, section 3.2.2, both put the most at 100. Both say an operator can set it lower, and revision 4 also allows making the claimant wait after failures. This
   is that wait, not a permanent disabling. Ten is a tenth of NIST's ceiling, and
-  more than anybody mistypes by accident. Five minutes is long enough that ten
-  guesses per five minutes holds a six-character PIN's million possibilities out of
-  reach (about 350 days to try them all), and short enough that an operator who
-  fat-fingered a password is back after a coffee. 6 characters as the least for a
-  PIN is revision 3's section 5.1.1.2 floor for a secret that is assigned, which
-  an admin handing out a PIN is. Ten and five are my choice inside NIST's limit,
+  more than anybody mistypes by accident. At ten guesses per five minutes, a six-character PIN's million possibilities take about 350 days to try. It is also short enough that an operator who fat-fingered a password is back after a coffee. Six characters as the least for a PIN is revision 3's section 5.1.1.2 floor for an assigned secret. An admin handing out a PIN assigns one. Ten and five are my choice inside NIST's limit,
   not NIST's numbers.
-- **Both are settings.** **Settings, Plant**: "Lock an account after this many
-  wrong passwords or PINs" (default 10, from 1 to 100, and 0 turns it off) and "How
-  long a locked account stays locked" (default 5 minutes, from 10 seconds to a day).
+- **Both are settings.** **Settings, Plant**: "Lock an account after this many wrong passwords or PINs" defaults to 10, from 1 to 100, and 0 turns it off. "How long a locked account stays locked" defaults to 5 minutes, from 10 seconds to a day.
   The variables are `HOTLOOP_AUTH_LOCKOUT_ATTEMPTS` and
   `HOTLOOP_AUTH_LOCKOUT_DURATION` (a duration, `5m`). Settings wins over the
   variable.
 - **An admin can unlock an account.** **Settings, Users** shows a locked account
   as `locked` with an **Unlock** button, or `DELETE /api/users/{username}/lockout`.
   It starts the count from zero.
-- **Never the panel.** A wrong code typed at a panel is never counted against the
-  panel, so one person's mistakes don't stop the next at it.
-- **A code on its own can't be counted, so the panel is slowed instead.** A badge
-  reader types only the badge, and a PIN typed alone matches no account when it is
-  wrong, so there is no account to count it against. Counting it against the panel
-  would lock the next worker out for the last one's mistakes, and the panel is
-  never locked. Instead each consecutive wrong one makes that panel wait half a
-  second longer before the next is checked: 0.5 seconds after the first miss, 1
-  after the second, and so on, up to the cap, 3 seconds by default. A right one
-  starts it over. So the next worker gets in after at most the cap, and somebody
-  guessing is held to one try per cap per panel: a million six-digit PINs would
-  take over a month. Tries sent together queue and each waits its turn. A PIN
-  typed with its user name is not slowed; it is the account's, and locks it like a
-  wrong password. The longest wait is **Settings, Plant, Longest a panel waits
-  after wrong PINs (seconds)**, 0 to 30, with `HOTLOOP_AUTH_PANEL_DELAY_CAP` as the
-  default (a duration, `3s`) and 0 turning it off. Three seconds is a pause a worker
-  who mistyped can stand, and slow enough to matter to somebody trying every code.
+- **Never the panel.** A wrong code typed at a panel is never counted against the panel, so one person's mistakes never stop the next person.
+- **A code on its own can't be counted, so the panel is slowed instead.** A badge reader types only the badge, and a wrong PIN typed alone matches no account, so there is no account to count it against. Counting it against the panel would lock the next worker out for the last one's mistakes, which is why the panel is never locked. Instead each consecutive wrong one makes that panel wait half a
+  second longer before the next is checked: The wait is 0.5 seconds after the first miss and 1 after the second, up to the 3 second default cap. A right one
+  starts it over. So the next worker gets in after at most the cap. Somebody guessing gets one try per cap per panel, so a million six-digit PINs would take over a month. Tries sent together queue and each waits its turn. A PIN typed with its user name is not slowed. It is the account's, and it locks the account like a wrong password. Set the longest wait in **Settings, Plant, Longest a panel waits after wrong PINs (seconds)**, 0 to 30. `HOTLOOP_AUTH_PANEL_DELAY_CAP` sets the default (a duration, `3s`), and 0 turns it off. Three seconds is a pause a worker who mistyped can stand. It is slow enough to matter to somebody trying every code.
   The step of half a second is fixed.
-- **Which panel is which.** The client address: the first hop of
-  `X-Forwarded-For` when a proxy set one, else the connection's own, which is what
-  the session list records too. Nothing better is known before sign-in: there is no
-  session yet, and a cookie handed out by the server is one the client can throw
-  away to start the wait over. So behind a proxy that sets `X-Forwarded-For` each
+- **Which panel is which.** It is the client address: the first hop of `X-Forwarded-For` when a proxy set one, else the connection's own. The session list records the same address. Nothing better is known before sign-in. There is no session yet, and a client can throw away a cookie to start the wait over. So behind a proxy that sets `X-Forwarded-For` each
   panel waits on its own. Behind one that doesn't, every panel shares the proxy's
   address and they slow one another, by at most the cap. And a client that can
   reach the port directly can send an `X-Forwarded-For` of its own and dodge the
-  wait. That is why this is a slowing and the lockout on the account is the
-  control: for guessing that matters, use the user name form, or long random badge
-  values.
+  wait. That is why this is a slowing and the lockout on the account is the control. Where guessing matters, use the user name form, or long random badge values.
 - **It says the account exists.** The `429` is for an account that exists, so it
   tells someone trying names which ones do. That is what a lockout is.
 
@@ -296,17 +209,11 @@ the PIN sign-in alike, and each lock is in the system log (category `auth`).
 
 ## Manage users from the users screen
 
-Admin only. In the UI it is **Settings, Users**: every account with its role,
-whether it is on, and when it last signed in, with Add a user, Edit (role, and
-switching it off), New password and Delete. Nothing is drawn for anyone without
-`users.manage`, or when authentication is off. An account whose permissions were
-listed one by one shows as `custom` with how many, and Edit keeps the list unless
-you pick a role, which replaces it. The same things over the REST API:
+Admin only. In the UI it is **Settings, Users**. It lists every account with its role, whether it is on and when it last signed in. It offers Add a user, Edit (role, and switching it off), New password and Delete. Nothing is drawn for anyone without
+`users.manage`, or when authentication is off. An account whose permissions were listed one by one shows as `custom` with how many. Edit keeps the list unless you pick a role, which replaces it. The same things over the REST API:
 
 A password is 8 to 72 bytes: 72 is bcrypt's own limit, and one longer is refused
-with that said. It works the same over OPC UA (see
-[OPC UA server](/edge/opc-ua-server/#who-may-log-in)); in earlier releases a password over
-64 bytes could sign in here and not there.
+with that said. It works the same over OPC UA (see [OPC UA server](/edge/opc-ua-server/#who-may-log-in)). In earlier releases a password over 64 bytes was able to sign in here and not there.
 
 ```sh
 # List
@@ -334,8 +241,7 @@ Two refusals are worth knowing about before they surprise anyone:
   another admin account first.
 - **You cannot disable or delete the last enabled admin account.** Promote a
   second account to admin, or leave one alone, before removing the first.
-  Without this check, a single mistake in a scripted user sync is a lockout
-  with no admin session left to undo it from.
+  Without this check, one mistake in a scripted user sync locks everyone out, with no admin session left to undo it.
 
 Any logged-in user can change their own password without either restriction:
 
@@ -352,7 +258,7 @@ that made the request. The client is expected to log in again.
 
 Added in 4.15.1. Before it, `GET /api/devices` and `GET /api/devices/{id}` returned
 a device's `config` and `address` exactly as stored, so any logged-in user,
-viewers included, could read the MQTT broker password, the HTTP and MTConnect
+viewers included, were able to read the MQTT broker password, the HTTP and MTConnect
 credentials, and anything else saved in a device. 4.15.0 hid the OPC UA password
 only. From 4.15.1 a device's credentials cannot be read back through the API by
 any role, **admin included**. To change one you send a new value.
@@ -370,15 +276,9 @@ any role, **admin included**. To change one you send a new value.
 A path to a key file (`keyFile`) is not key material and is shown. Neither is a
 flag such as `allowInsecureCredentials`.
 
-The lists above are checked in code. A test reads every driver's options struct
-and fails when an option is on neither the list of credentials nor the list of
-options known not to be one (`plainConfigKeys`), when a map of free-form entries
-or a free-text field is not on the credential list, and when either list names
-something no driver reads. So a new option cannot ship without somebody deciding
-which it is.
+The lists above are checked in code. A test reads every driver's options struct. It fails when an option is on neither the list of credentials nor the list of options known not to be one (`plainConfigKeys`). It also fails when a map of free-form entries or a free-text field is not on the credential list, and when either list names something no driver reads. So a new option cannot ship until somebody decides which it is.
 
-As a net under the lists, any key at any depth of a device's configuration is
-hidden by name, in any protocol, when it contains `password`, `passwd`,
+As a net under the lists, any key at any depth of a device's configuration is hidden by name, in any protocol. A key is hidden when it contains `password`, `passwd`,
 `passphrase`, `pwd`, `secret`, `token`, `apikey`, `authorization`, `credential`,
 `private`, `bearer`, `cookie`, `basicauth`, `signature`, `jwt`, `oauth`,
 `sessionid`, or `connectionstring`, or ends in `key`, or has as a whole word one of
@@ -447,7 +347,7 @@ credential to change it.
 ### Moving a device does not carry its secrets along
 
 Kept credentials are sent to whatever the device points at. If they were kept when a
-device was moved, anyone allowed to save a device could read a stored credential by
+device was moved, anyone allowed to save a device was able to read a stored credential by
 pointing it at a listener of their own and letting the gateway present it. So when a
 save changes the host or port in the address, or in `writeUrl`, and would keep a
 stored credential (by placeholder or by leaving it out), it is refused with a 400
@@ -457,8 +357,7 @@ count as a move, and a device with no stored credential can be moved freely.
 
 ### Where a credential does not appear
 
-For a device of every protocol, with a credential in every place it can be, the
-tests search for it in: every device endpoint (list, get, create and update
+For a device of every protocol, with a credential in every place it can be, the tests search for it in these places: every device endpoint (list, get, create and update
 responses) for a viewer, an operator and an admin; every other read endpoint;
 `/api/diagnostics` and `/api/status`; `/api/sites` and the outbound MCP servers it
 lists; the live event stream; the system log and the write audit; error responses;
@@ -480,10 +379,8 @@ places hold them as they are stored:
   and so is an address or an option with a credential written into its text
   (`mqtt://user:pass@host`, `?token=`), sealed whole. See
   [Backups and restore](/iot/backup/#device-credentials-and-the-secret-key).
-- **Backups.** `devices.copy` in a backup holds them, encrypted or not exactly as
-  the database does. See [Backups and restore](/iot/backup/#protect-the-backup-files).
-- **Relay device files.** The relay reads a JSON file that carries the
-  credentials of its devices. See
+- **Backups.** `devices.copy` in a backup holds them, encrypted or not exactly as the database does (see [Backups and restore](/iot/backup/#protect-the-backup-files)).
+- **Relay device files.** The relay reads a JSON file that carries the credentials of its devices, described in
   [Relay reference](/relay/reference/#credentials-in-the-device-file-4150).
 - **Fleet config push.** A device file pushed to a relay is published to an MQTT topic,
   retained, as it is. See [Fleet management](/gateway/fleet/).
@@ -493,7 +390,7 @@ accordingly. Redacting the API does not change any of them.
 
 ### If untrusted users could reach the API
 
-Before 4.15.1, any logged-in user could read stored device credentials through the
+Before 4.15.1, any logged-in user was able to read stored device credentials through the
 API. An operator whose gateway was reachable by users who should not have had them
 (a viewer account handed to a contractor, say) should rotate the credentials of the
 devices it holds: the MQTT broker, the HTTP and MTConnect endpoints, and the OPC UA
@@ -512,11 +409,7 @@ their PIN or badge:
 ```
 
 records `j.smith`, the username on the session that made the call, not
-whatever `X-Forwarded-User` happened to say. Logins, kiosk sign-ins, logouts, password
-changes and every user-management action, including setting or clearing a PIN
-(never the PIN itself), are logged to the system log
-(`GET /api/events`, category `auth`) for the same reason the write audit
-exists: a change six months from now should be explainable, not just visible.
+whatever `X-Forwarded-User` happened to say. The system log (`GET /api/events`, category `auth`) records logins, kiosk sign-ins, logouts, password changes and every user-management action, including setting or clearing a PIN (never the PIN itself). It exists for the same reason as the write audit: a change six months from now should be explainable, not just visible.
 
 ## Running without a login
 
@@ -527,11 +420,7 @@ headers, and falls back to `"operator"` if none is set.
 
 This is a real, defensible choice for a deployment where the EmberNET
 dashboard's own NetworkPolicy is the actual perimeter and nothing else can
-reach the pod. It is no longer the default because that condition is easy to
-believe is true and hard to verify from inside the pod itself, the whole
-point of 4.4.0 is that a mistake in a NetworkPolicy, or a deployment that
-turns out not to be behind the dashboard after all, should not also mean
-`actor(r)` returns something an attacker chose.
+reach the pod. It is no longer the default. That condition is easy to believe and hard to verify from inside the pod itself. The whole point of 4.4.0 is that a mistake in a NetworkPolicy, or a deployment that turns out not to be behind the dashboard after all, never means `actor(r)` returns something an attacker chose.
 
 `config.Validate` refuses to start with auth neither enabled nor
 acknowledged this way, specifically so "no auth" is always a decision someone

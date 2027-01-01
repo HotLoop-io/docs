@@ -474,10 +474,6 @@ Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a
 
 ## Why it is built this way`] },
   ],
-  'iot/authentication': [
-    { sub: [ws("HotLoop has its own logins, roles and tokens, since 4.4.0. Before that the EmberNet dashboard's reverse proxy and a NetworkPolicy were the whole perimeter, and the actor recorded against a write came from a header the proxy set, spoofable by anything else on the same segment that could reach the port. That is no longer the default. It is still available, deliberately,"),
-      'HotLoop has its own login, since 4.4.0, and every product requires it by default. Running without one is still available, deliberately,'] },
-  ],
   'cascade/overview': [
     { sub: [ws('Nothing is sent anywhere until you name it.'), `Nothing is sent anywhere until you name it.
 
@@ -978,13 +974,6 @@ add('iot/api',
   { sub: [ws("A phone says where its person is: a position (`latitude`, `longitude`, `accuracyM`) or the zone its own geofence reports (`zone`: a zone id or `not_home`), with an optional `battery` and `source`."), "A phone says where its person is. It sends a position (`latitude`, `longitude`, `accuracyM`). Or it sends the zone its own geofence reports: `zone` is a zone id or `not_home`. It can add a `battery` and a `source`."] },
   { sub: [ws("A fix worse than 200 m that could fall either side of a zone's edge answers `202` with `zoneChanged: false` and leaves the zone where it was."), "A fix worse than 200 m could fall either side of a zone's edge. It answers `202` with `zoneChanged: false`. It leaves the zone where it was."] },
 );
-add('iot/authentication',
-  { sub: [ws("A call on a lock, a cover, a valve or a number from either answers `403` naming the permission, and the refusal is on the entity's record like any other."), "A call on a lock, a cover, a valve or a number from either answers `403` naming the permission. The refusal is on the entity's record like any other."] },
-  { sub: [ws("It signs in as a service account whose permission list is exactly `users.actas`, and sends the person's account name on each call:"), "It signs in as a service account. Its permission list is exactly `users.actas`. It sends the person's account name on each call:"] },
-  { sub: [ws("The call is then Ben's: his permissions decide it, his name is the actor in the write audit and the logbook, and the write's source is `voice`."), "The call is then Ben's. His permissions decide it. His name is the actor in the write audit and the logbook. The write's source is `voice`."] },
-  { sub: [ws("`users.actas` is never part of a role, and a wildcard does not hold it: an admin session cannot be turned into somebody else by a header."), "`users.actas` is never part of a role, and a wildcard does not hold it. An admin session cannot be turned into somebody else by a header."] },
-  { sub: [ws("Any other account that sends `X-HotLoop-Act-As` is refused with `403`, and so is a name that is not an active account, so a call is never quietly made as the wrong person."), "Any other account that sends `X-HotLoop-Act-As` is refused with `403`. So is a name that is not an active account. A call is never quietly made as the wrong person."] },
-);
 add('iot/historian-targets',
   { sub: [ws("On start HotLoop makes a target named by `historian.influx.id` (`influxdb` unless you change it), or updates it when it is already there."), "On start HotLoop makes a target named by `historian.influx.id`. That is `influxdb` unless you change it. If the target is already there, HotLoop updates it."] },
   { sub: [ws("The EmberNet App Store's Unified namespace starter fills these in from the InfluxDB it installs beside HotLoop and Grafana, so history lands where Grafana reads it."), "The EmberNet App Store's Unified namespace starter fills these in. It uses the InfluxDB it installs beside HotLoop and Grafana. So history lands where Grafana reads it."] },
@@ -1061,8 +1050,6 @@ add('cascade/status', { sub: [ws("1.9.5 makes the image keep its data in `/data`
 // The source says Pi in these three places. The site says what the box is, so a buyer reads "low-cost box" and no board's name.
 add('relay/reference',
   { sub: [ws('because a low-cost box 3 or a 32-bit Pi OS install'), 'because a low-cost 32-bit ARM box or a 32-bit Debian install'] });
-add('iot/backup',
-  { sub: [ws('The Pi that outgrew its file.'), 'The box that outgrew its file.'] });
 
 // Flow 2.23.0 and 2.23.1 are tagged and cannot change, and sentences in their notes run past 20 words, which the Language Guide caps. Same facts, shorter sentences.
 releaseRule("releases/flow-2-23-0", "HotLoop Flow 2.23.0 puts a touch keyboard and a number pad on your Glass screens, so an operator at a panel can type a setpoint or a value with a finger and no keyboard on the box. Every Glass screen and every flow you have keeps working as it did.", "HotLoop Flow 2.23.0 puts a touch keyboard and a number pad on your Glass screens. An operator at a panel types a setpoint or a value with a finger and no keyboard. Every Glass screen and every flow you have keeps working as it did.");
@@ -1084,8 +1071,6 @@ releaseRule('releases/hotloop-4-34-1', "4.34.1 is the multi-arch build of 4.34.0
 
 // DOCSVOICE-H, the connectors pages of HotLoop IoT: the opening of each page says what the reader gets, headings are full thoughts, and a limit is stated as the positive decision. Facts, values and commands are untouched.
 add('iot/protocols',
-  { sub: [/^This document says exactly what the gateway speaks[\s\S]*?when something disagrees with it\.$/m, "Here is exactly what the gateway speaks, how far each driver has been verified, and what to do about everything else. Read it first, and trust it when anything else disagrees."] },
-  { sub: [/^The list of native protocols is derived from the drivers compiled into the\s+binary, [\s\S]*?binary does not have\.$/m, "The list comes from the drivers compiled into the binary. `/api/protocols`, the Protocols screen and the MCP `describe_protocol` tool all read the same registry, so the catalog advertises only the protocols the binary has."] },
   { sub: [ws('[Try HotLoop free](/iot/install/)'), '[Set up a free demo](https://hotloop.io/free-demo/)'] });
 add('iot/mqtt-discovery',
   { sub: [/^## What speaks it$/m, '## Which devices announce themselves'] },

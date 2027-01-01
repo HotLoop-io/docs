@@ -5,15 +5,13 @@ description: "Every call HotLoop answers over HTTP, what it needs, what it takes
 editUrl: false
 ---
 
-Every call the Gateway answers over HTTP, what it needs, what it takes and what
-it gives back. The web UI uses nothing else: there is no private API behind the
-screens, so anything the UI can do, a script can do with the same calls and the
-same permissions.
+:::note[Covers what is coming]
+This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+:::
 
-This file is checked against the code. So the list of routes
-and who may call them is not a description of the API as it once was. The
-request and response shapes below were taken from a running Gateway; the tests
-do not check those, so if you change a handler, change its section here too.
+Anything the web UI can do, your script can do with the same calls and the same permissions. This page lists every call the Gateway answers over HTTP, what it needs, what it takes and what it gives back. The web UI uses nothing else, because there is no private API behind the screens.
+
+Every build checks this file against the code. It fails if a route is missing from the [endpoint index](#endpoint-index), if the index lists a route that does not exist, or if a permission written here is not the one the code checks. The [permissions table](#permissions) gets the same check. So the list of routes and who can call them matches the API as it runs today. The request and response shapes below were taken from a running Gateway, and the checks skip those, so a change to a handler changes its section here too.
 
 Deeper background lives with each feature: [Authentication and users](/iot/authentication/),
 [Entities](/iot/entities/), [Plant tree](/iot/equipment/),
@@ -529,6 +527,8 @@ see [Not in this product](#not-in-this-product).
 | `GET` | `/api/dashboards/{id}/export` | `dashboards.read` | all |
 | `POST` | `/api/dashboards/import` | `dashboards.write` | all |
 | `POST` | `/api/dashboards/import/perspective` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates` | `dashboards.write` | all |
+| `GET` | `/api/screen-templates/{id}` | `dashboards.write` | all |
 | `GET` | `/api/panels` | `dashboards.read` | all |
 | `GET` | `/api/panels/compile` | `dashboards.read` | all |
 | `GET` | `/api/scripts` | `scripts.read` | all |
@@ -877,7 +877,7 @@ binary and a Helm install can't) and is left out otherwise.
     "protocols": ["codesys","ethernet-ip","http","modbus","mqtt","mtconnect","opcua","s7comm","snmp","unifi"]
   },
   "siteId": "docs",
-  "version": "4.33.1"
+  "version": "4.34.6"
 }
 ```
 
@@ -3340,6 +3340,14 @@ saves nothing: `400`, or `409` when the only trouble is `exists` or
 `assignment`, with the same report. Success is `201`, or `200` when it replaced
 one, with the report and the saved `dashboard`. It is logged as a `config`
 event on subject `dashboard:<id>`.
+
+### `GET /api/screen-templates`
+
+The Glass screens that ship with HotLoop as screen files, by id: an operator screen for a line, a maintenance screen for a machine, and a container usage screen that reads the Prometheus app in the EmberNET App Store. Each entry has `id`, `name`, `description`, `cards`, `tags` (what it reads) and `writes` (how many of those tags a button or setpoint writes to). It needs `dashboards.write`. Nothing is put on the plant: see SCREEN-TEMPLATES.md.
+
+### `GET /api/screen-templates/{id}`
+
+One template as a screen file, an attachment named `<id>.hotloop-screen.json`, ready for [`POST /api/dashboards/import`](#post-apidashboardsimport), which reads what it needs, lets you map each tag to one of yours and saves it through every check a built screen meets. An id that is not a template is a `404`.
 
 ### `POST /api/dashboards/import/perspective`
 
