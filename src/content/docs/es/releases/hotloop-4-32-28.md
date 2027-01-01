@@ -5,4 +5,4 @@ sidebar:
   label: "4.32.28"
 ---
 
-La 4.32.28 es la compilación multiarquitectura de la 4.32.27: el mismo código, compilado para arm64 (y arm/v7 en Edge, IoT y Relay) además de amd64. Todo lo de la 4.32.27 está incluido. Lea la [4.32.27](/releases/hotloop-4-32-27/) para saber qué cambió.
+La 4.32.28 es la compilación multiarquitectura de la 4.32.27: el mismo código, compilado para arm64 (y arm/v7 en Edge, IoT y Relay) además de amd64. Todo lo de la 4.32.27 está incluido. Lea la [4.32.27](/es/releases/hotloop-4-32-27/) para saber qué cambió.

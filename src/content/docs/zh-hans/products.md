@@ -11,14 +11,14 @@ HotLoop 是面向工厂现场的八款产品：四款随站点一起成长（IoT
 
 | 产品 | 发布线 | 文档 | 安装 | 发布说明 | 路线图 |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">文档</a> | <a href="/iot/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">文档</a> | <a href="/edge/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">文档</a> | <a href="/gateway/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
-| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">文档</a> | <a href="/relay/install/">安装</a> | <a href="/releases/#hotloop-core">说明</a> | <a href="/roadmap/">路线图</a> |
-| **HotLoop Flow** | Flow | <a href="/flow/overview/">文档</a> | <a href="/flow/install/">安装</a> | <a href="/releases/#hotloop-flow">说明</a> | <a href="/flow/roadmap/">路线图</a> |
-| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">文档</a> | <a href="/cascade/running/">安装</a> | <a href="/releases/#hotloop-cascade">说明</a> | <a href="/cascade/roadmap/">路线图</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">文档</a> | <a href="/codesys/install/">安装</a> | <a href="/releases/codesys-0-3-15/">说明</a> | <a href="/codesys/roadmap/">路线图</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">文档</a> | <a href="/transmitter/install/">安装</a> | <a href="/releases/transmitter-1-4-0/">说明</a> | <a href="/transmitter/roadmap/">路线图</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/zh-hans/iot/overview/">文档</a> | <a href="/zh-hans/iot/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-core">说明</a> | <a href="/zh-hans/roadmap/">路线图</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/zh-hans/edge/overview/">文档</a> | <a href="/zh-hans/edge/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-core">说明</a> | <a href="/zh-hans/roadmap/">路线图</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/zh-hans/gateway/overview/">文档</a> | <a href="/zh-hans/gateway/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-core">说明</a> | <a href="/zh-hans/roadmap/">路线图</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/zh-hans/relay/overview/">文档</a> | <a href="/zh-hans/relay/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-core">说明</a> | <a href="/zh-hans/roadmap/">路线图</a> |
+| **HotLoop Flow** | Flow | <a href="/zh-hans/flow/overview/">文档</a> | <a href="/zh-hans/flow/install/">安装</a> | <a href="/zh-hans/releases/#hotloop-flow">说明</a> | <a href="/zh-hans/flow/roadmap/">路线图</a> |
+| **HotLoop Cascade** | Cascade | <a href="/zh-hans/cascade/overview/">文档</a> | <a href="/zh-hans/cascade/running/">安装</a> | <a href="/zh-hans/releases/#hotloop-cascade">说明</a> | <a href="/zh-hans/cascade/roadmap/">路线图</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/zh-hans/codesys/overview/">文档</a> | <a href="/zh-hans/codesys/install/">安装</a> | <a href="/zh-hans/releases/codesys-0-3-15/">说明</a> | <a href="/zh-hans/codesys/roadmap/">路线图</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/zh-hans/transmitter/overview/">文档</a> | <a href="/zh-hans/transmitter/install/">安装</a> | <a href="/zh-hans/releases/transmitter-1-4-0/">说明</a> | <a href="/zh-hans/transmitter/roadmap/">路线图</a> |
 
 下表对比核心的四款产品。
 

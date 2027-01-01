@@ -11,14 +11,14 @@ Se publican en cinco líneas de versiones. **HotLoop core** son IoT, Edge, Gatew
 
 | Producto | Línea de versiones | Documentación | Instalación | Notas de versión | Hoja de ruta |
 |---|---|---|---|---|---|
-| **HotLoop IoT** | HotLoop core | <a href="/iot/overview/">Documentación</a> | <a href="/iot/install/">Instalación</a> | <a href="/releases/#hotloop-core">Notas</a> | <a href="/roadmap/">Hoja de ruta</a> |
-| **HotLoop Edge** | HotLoop core | <a href="/edge/overview/">Documentación</a> | <a href="/edge/install/">Instalación</a> | <a href="/releases/#hotloop-core">Notas</a> | <a href="/roadmap/">Hoja de ruta</a> |
-| **HotLoop Gateway** | HotLoop core | <a href="/gateway/overview/">Documentación</a> | <a href="/gateway/install/">Instalación</a> | <a href="/releases/#hotloop-core">Notas</a> | <a href="/roadmap/">Hoja de ruta</a> |
-| **HotLoop Relay** | HotLoop core | <a href="/relay/overview/">Documentación</a> | <a href="/relay/install/">Instalación</a> | <a href="/releases/#hotloop-core">Notas</a> | <a href="/roadmap/">Hoja de ruta</a> |
-| **HotLoop Flow** | Flow | <a href="/flow/overview/">Documentación</a> | <a href="/flow/install/">Instalación</a> | <a href="/releases/#hotloop-flow">Notas</a> | <a href="/flow/roadmap/">Hoja de ruta</a> |
-| **HotLoop Cascade** | Cascade | <a href="/cascade/overview/">Documentación</a> | <a href="/cascade/running/">Instalación</a> | <a href="/releases/#hotloop-cascade">Notas</a> | <a href="/cascade/roadmap/">Hoja de ruta</a> |
-| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/codesys/overview/">Documentación</a> | <a href="/codesys/install/">Instalación</a> | <a href="/releases/codesys-0-3-15/">Notas</a> | <a href="/codesys/roadmap/">Hoja de ruta</a> |
-| **HotLoop Transmitter** | Transmitter | <a href="/transmitter/overview/">Documentación</a> | <a href="/transmitter/install/">Instalación</a> | <a href="/releases/transmitter-1-4-0/">Notas</a> | <a href="/transmitter/roadmap/">Hoja de ruta</a> |
+| **HotLoop IoT** | HotLoop core | <a href="/es/iot/overview/">Documentación</a> | <a href="/es/iot/install/">Instalación</a> | <a href="/es/releases/#hotloop-core">Notas</a> | <a href="/es/roadmap/">Hoja de ruta</a> |
+| **HotLoop Edge** | HotLoop core | <a href="/es/edge/overview/">Documentación</a> | <a href="/es/edge/install/">Instalación</a> | <a href="/es/releases/#hotloop-core">Notas</a> | <a href="/es/roadmap/">Hoja de ruta</a> |
+| **HotLoop Gateway** | HotLoop core | <a href="/es/gateway/overview/">Documentación</a> | <a href="/es/gateway/install/">Instalación</a> | <a href="/es/releases/#hotloop-core">Notas</a> | <a href="/es/roadmap/">Hoja de ruta</a> |
+| **HotLoop Relay** | HotLoop core | <a href="/es/relay/overview/">Documentación</a> | <a href="/es/relay/install/">Instalación</a> | <a href="/es/releases/#hotloop-core">Notas</a> | <a href="/es/roadmap/">Hoja de ruta</a> |
+| **HotLoop Flow** | Flow | <a href="/es/flow/overview/">Documentación</a> | <a href="/es/flow/install/">Instalación</a> | <a href="/es/releases/#hotloop-flow">Notas</a> | <a href="/es/flow/roadmap/">Hoja de ruta</a> |
+| **HotLoop Cascade** | Cascade | <a href="/es/cascade/overview/">Documentación</a> | <a href="/es/cascade/running/">Instalación</a> | <a href="/es/releases/#hotloop-cascade">Notas</a> | <a href="/es/cascade/roadmap/">Hoja de ruta</a> |
+| **HotLoop for CODESYS** | HotLoop for CODESYS | <a href="/es/codesys/overview/">Documentación</a> | <a href="/es/codesys/install/">Instalación</a> | <a href="/es/releases/codesys-0-3-15/">Notas</a> | <a href="/es/codesys/roadmap/">Hoja de ruta</a> |
+| **HotLoop Transmitter** | Transmitter | <a href="/es/transmitter/overview/">Documentación</a> | <a href="/es/transmitter/install/">Instalación</a> | <a href="/es/releases/transmitter-1-4-0/">Notas</a> | <a href="/es/transmitter/roadmap/">Hoja de ruta</a> |
 
 La tabla siguiente compara los cuatro productos del core.
 
