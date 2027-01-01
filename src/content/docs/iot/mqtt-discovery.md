@@ -137,7 +137,7 @@ What was learned is kept, per prefix, and only ever grows. A component that goes
 
 The maker's MQTT page lists these commands under MQTT Control, and the tests hold HotLoop to that list. A switch takes `on`, `off` and `toggle`. A light takes `set,<bool>,<brightness>`, and a cover takes `open`, `close`, `stop` and `pos,<n>`. Every one is a write through the gate, armed by a person.
 
-**Asking.** A Shelly publishes a component when it changes, so an unchanged device would read unknown until then. When a device starts being read, HotLoop sends `status_update` to `<prefix>/command`. The same page says that makes the device publish its components' status and moves nothing. It is that one word, sent to a topic that ends in `/command`, and a listen-only source sends nothing at all. It happens each time the device's
+**Asking.** A Shelly publishes a component when it changes, so an unchanged device would read unknown until then. When a device starts being read, HotLoop sends `status_update` to `<prefix>/command`. The same page says that makes the device publish its components' status and moves nothing. It is that one word, sent to a topic that ends in `/command`, while a listen-only source sends nothing. It happens each time the device's
 reading starts, so arming several points in a row asks several times.
 
 **What the device needs switched on.** Switch on MQTT, with the broker's address, and status notifications (`status_ntf`), and for commands switch on control (`enable_control`). HotLoop's own broker has a `shelly` login profile, named after the device's prefix. It lets the device publish its statuses and hear `<prefix>/command`, and nothing else.
@@ -183,7 +183,7 @@ Two of them cannot be built into a device, and the tests say so. The Pro 4PM's p
 real one would.
 
 **This is verified against recordings and the documentation, and not against a
-Shelly on the bench.** None is here yet, so the statuses are what real devices published. The topics HotLoop reads are topics those devices used. The commands are in the forms the maker documents. The recordings do not show a command moving a relay, a cover going to a position, or the `status_update` answer. When a Shelly is on the bench, those are the three things to try first.
+Shelly on the bench.** None is here yet, so the statuses are what real devices published. The topics HotLoop reads are topics those devices used. The commands are in the forms the maker documents. The recordings do not show a command moving a relay or a cover going to a position. They do not show the `status_update` answer either. When a Shelly is on the bench, those are the three things to try first.
 
 ## What happens when something announces itself
 
@@ -200,7 +200,7 @@ Shelly on the bench.** None is here yet, so the statuses are what real devices p
      replays every time the device reconnects;
    - templates HotLoop can't evaluate, and config keys the format doesn't define.
 
-   **Accept** keeps it reading and makes its points armable, one at a time, in the tag editor. It arms nothing, and if the device suggested an area and a tree node has exactly that name, the accept dialog pre-fills it. A publisher
+   **Accept** keeps it reading and makes its points armable, one at a time, in the tag editor. It arms nothing. If the device suggested an area and a tree node has exactly that name, the accept dialog pre-fills it. A publisher
    doesn't get to file itself under Boiler Room; a person clicks accept.
    **Ignore** drops the device, tags and entities (history stays, like any
    device's) and keeps it dropped when it announces again. Deleting a
@@ -260,19 +260,17 @@ state from a command.
 
 Nothing is commanded until three things are true, in this order:
 
-1. **A person accepted the device.** Until then the tag editor will not arm a point on it, and it says "accept the device first". Safe writes also refuses its commands on its own, so a hand-edited row or an old armed backup gets nowhere.
+1. **A person accepted the device.** Until then the tag editor will not arm a point on it, saying "accept the device first". Safe writes also refuses its commands, so a hand-edited row or an old armed backup gets nowhere.
 2. **A person armed the point**, in the tag editor, one at a time. Before the
    checkbox, the editor says where the commands go and what they send:
    "Commands go to `plug/relay/set`, sending ON or OFF."
 3. **Safe writes lets the command through**, like every other write. That takes writes switched on and the MCP switch for an agent. It also takes the tag's range, the entity's own checks and a live session. The call is audited with its call id, refused or not, and the dry run asks exactly the same questions.
 
-What goes out is what the config says: A switch sends `payload_on` and `payload_off`, a button sends `payload_press`, and a select sends the option. A number or a text sends the value. A whole number goes as one (`5` not `5.0`), and the config's command template applies when it has one. A button presses once. Its "release" would be a
+What goes out is what the config says. A switch sends `payload_on` and `payload_off`, a button sends `payload_press`, and a select sends the option. A number or a text sends the value. A whole number goes as one (`5` not `5.0`), and the config's command template applies when it has one. A button presses once. Its "release" would be a
 second command the device never asked for, so a discovered button is single
 shot.
 
-A light gets `payload_on`/`payload_off`. A JSON-schema light gets `{"state":"ON"}`. Brightness goes in percent, scaled to the light's own `brightness_scale` and rounded, on its brightness command topic. A JSON-schema light gets `{"state":"ON", "brightness":128}`. A cover gets `payload_open`, `payload_close` or
-`payload_stop`, and a position scaled from percent into its own
-`position_closed`..`position_open` through `set_position_template`. A valve gets its open and close payloads, and one that reports a position gets `position_open` and `position_closed` too. It also gets a position on its command topic and `payload_stop` once. A discovered valve's stop is single shot, like a button.
+A light gets `payload_on`/`payload_off`, and a JSON-schema light gets `{"state":"ON"}`. Brightness goes on its brightness command topic, in percent, scaled to the light's own `brightness_scale` and rounded. A JSON-schema light gets `{"state":"ON", "brightness":128}`. A cover gets `payload_open`, `payload_close` or `payload_stop`. It also gets a position, scaled from percent into its own `position_closed`..`position_open` through `set_position_template`. A valve gets its open and close payloads. One that reports a position also gets `position_open` and `position_closed`, a position on its command topic, and `payload_stop` once. A discovered valve's stop is single shot, like a button.
 A payload the config switches off with `null` is a command the gate refuses, with the reason. A cover with no stop is one.
 
 The gate refuses a command, with the reason, when:
@@ -394,7 +392,7 @@ exactly what HotLoop can't check against the config.
 A camera's or an image's picture is held in memory, the latest one per component, up to 4 MiB. It is served by `GET /api/entities/{entity_id}/image`.
 HotLoop keeps it only when the bytes are a JPEG, PNG, GIF or WebP, whatever the config's `content_type` claims. An SVG runs script, and a "picture" that runs script on whoever opens the Glass screen is a hole. Its tag
 holds a short hash, so the history says when the picture changed without a
-database full of JPEGs. An image announced by URL is a link. HotLoop shows it only when it is http or https, and never fetches it. A server that fetches whatever address a device names can be pointed at anything on the network. Neither is logged in the logbook; a camera changes every second and
+database full of JPEGs. An image announced by URL is a link, which HotLoop shows only when it is http or https and never fetches. A server that fetches whatever address a device names can be pointed at anything on the network. Neither is logged in the logbook; a camera changes every second and
 tag_history already has every change.
 
 Every component the format defines becomes something. A component it doesn't
@@ -402,7 +400,7 @@ define (a `kettle`) is stored with what it announced and listed as making
 nothing. The format has no date, time or datetime component, so neither does
 this list.
 
-Entity IDs are HotLoop's, made from the device and the tag. HotLoop ignores a config's `object_id` and `default_entity_id`, because a config does not get to pick a name in HotLoop's namespace. A hostile one would pick `switch.boiler_main`.
+Entity IDs are HotLoop's, made from the device and the tag. HotLoop ignores a config's `object_id` and `default_entity_id`, because a config does not pick its own name. A hostile one would pick `switch.boiler_main` in HotLoop's namespace.
 
 ## Every announcement is untrusted until a person accepts it
 
