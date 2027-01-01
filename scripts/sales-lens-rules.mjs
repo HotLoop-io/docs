@@ -163,7 +163,7 @@ export const PRE = {
   ],
   'flow/overview': [
     { sub: [ws('About 104,000 lines of Go, a little under 40 percent of it tests, 117 node types for messages and 39 for FlowLab diagrams, and the race detector comes back clean on every package.'), 'It has 117 node types for messages and 39 for FlowLab diagrams.'] },
-    { sub: [ws('Absolute numbers only, each with the command that made it, so you can go disagree with me on your own hardware.'), 'Absolute numbers only, so you can go disagree with me on your own hardware.'] },
+    { sub: [ws('Absolute numbers only, each with the command that made it, so you can go disagree with me on your own hardware.'), 'Every number below is an absolute measurement you can repeat on your own hardware.'] },
     { sub: [ws('| Image, `2.8.0` amd64, as `podman image inspect` reports it |'), '| Image, amd64 |'] },
     { drop: /The 2\.7\.0 number, 41,402,530/ },
     { drop: /^The start, memory and HTTP rows are one command/ },
@@ -496,7 +496,6 @@ Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a
 Every finished step is checkpointed, so a job picks up where it stopped after an outage. [Run Cascade](/cascade/running/), run it [with Podman Quadlet](/cascade/quadlet/), or read [the Cascade roadmap](/cascade/roadmap/). ${PLANT}`] },
   ],
   'flow/overview': [
-    { sub: [ws('so you can go disagree with me on your own hardware.'), 'so you can check them on your own hardware.'] },
     { sub: [/\s+It isn't a scheduler\s+benchmark and we won't let anybody quote it as one\./, ''] },
     { sub: [/\s+The\s+idle RSS is about five times the x86 figure above and we don't know why yet\./, ''] },
     { sub: [ws('The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.'), `The [benchmarks page](/flow/benchmarks/) has the method and the measured limits.\n\n${PLANT}`] },
@@ -1018,6 +1017,9 @@ add('iot/api',
 // Language Guide fixes, 2026-12-24: HotLoop runs on any low-cost box next to a machine, and no heading or line says caveat.
 add('flow/overview',
   { sub: [/^### On a low-cost ARM board$/m, '### Results on a low-cost ARM64 box'] },
+  { sub: [/Know what these aren't\.[\s\S]*?between runs\./, "The HTTP row runs through the whole HTTP stack, because that is what a client of your flow sees. Under saturation every runtime queues and the queue sets the tail, so p99 moves more than p50 between runs."] },
+  { sub: [ws('The same flow and the same commands, 2026-10-22, on a low-cost ARM board (8 GB, four Cortex-A76 cores) with its clock capped at 2.0 GHz, running the published `2.2.0` arm64 image as a pod with nothing else on the node but cluster DaemonSets. Three runs, range printed.'), 'The same flow and the same commands ran on 2026-10-22 on a low-cost ARM board (8 GB, four Cortex-A76 cores) with its clock capped at 2.0 GHz. It ran the published `2.2.0` arm64 image as a pod, alone on the node apart from cluster services. Each result is three runs, with the range printed.'] },
+  { sub: [/The last row is the honest one[\s\S]*?for the rest\./, "Held at full load for 600 seconds, the board still served 11.4k requests a second. It reached its soft temperature limit in under a minute and throttled from about two minutes in. For the rest it ran at 83 to 86 C with the clock at 1.5 to 1.7 GHz."] },
 );
 add('iot/notifications',
   { sub: [/^### The iPhone caveat$/m, '### How iPhone alerts work'] },
