@@ -1,18 +1,20 @@
 ---
-title: "Tài liệu HotLoop"
-description: "Tài liệu cho mọi sản phẩm HotLoop: IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS và Transmitter. Cài đặt, thiết lập và sử dụng."
+title: "Tài liệu HotLoop: cài đặt và chạy ngay"
+description: "Cài một trong tám sản phẩm HotLoop và đọc PLC của bạn ngay trong giờ đầu, không cần đăng nhập hay khóa cấp phép."
 template: splash
 editUrl: false
 hero:
-  tagline: "Phần mềm cho nhà máy, viết bằng Go. Nó đọc thiết bị của bạn, giữ mọi số đọc và sẽ không điều khiển một máy mà chưa ai cho phép. Tài liệu này hướng dẫn bạn cài đặt, thiết lập và vận hành từng sản phẩm, và nói rõ từng sản phẩm đã được kiểm chứng đến đâu."
+  tagline: "Một dây chuyền dừng mà không có nhật ký khiến bạn phải đoán nguyên nhân. HotLoop đọc thiết bị của bạn, giữ mọi số đọc và không điều khiển máy nào chưa ai cho phép. Tài liệu này đưa bạn từ cài đặt đến một dây chuyền đang chạy."
   actions:
     - text: "Cài đặt HotLoop"
       link: /vi/install/
       icon: right-arrow
-    - text: "Toàn bộ dòng sản phẩm"
+    - text: "Thiết lập bản demo miễn phí"
+      link: https://hotloop.io/vi/free-demo/
+    - text: "So sánh tám sản phẩm"
       link: /vi/products/
       variant: minimal
-    - text: "Ghi chú phát hành"
+    - text: "Xem bản phát hành mới"
       link: /vi/releases/
       variant: minimal
 ---
@@ -21,15 +23,17 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductPicker from '../../../components/ProductPicker.astro';
 import LatestReleases from '../../../components/LatestReleases.astro';
 
-## Cả họ sản phẩm
+## Chọn sản phẩm hợp với thiết bị của bạn và giữ mọi số đọc
 
-HotLoop gồm tám sản phẩm cho nhà máy: bốn sản phẩm lớn lên cùng một địa điểm (IoT, Edge, Gateway và Relay), cùng Flow để nối logic, Cascade cho quy trình công việc, HotLoop for CODESYS cho màn hình riêng của PLC và Transmitter để đưa giá trị của PLC lên mạng. Chúng phát hành trên năm dòng phiên bản, nên mỗi dòng có phiên bản riêng. Mỗi mục ở thanh bên chỉ cho thấy những gì sản phẩm đó phát hành, và sản phẩm lớn hơn liên kết về các trang mà nó kế thừa từ sản phẩm nhỏ hơn.
+HotLoop gồm tám sản phẩm cho nhà máy: bốn sản phẩm lớn lên cùng một địa điểm (IoT, Edge, Gateway và Relay), cùng Flow để nối logic, Cascade cho quy trình công việc, HotLoop for CODESYS cho màn hình riêng của PLC và Transmitter để đưa giá trị của PLC lên mạng. Chúng phát hành trên năm dòng phiên bản, nên mỗi dòng có phiên bản riêng.
+
+Mỗi mục ở thanh bên chỉ cho thấy những gì sản phẩm đó phát hành. Sản phẩm lớn hơn liên kết về các trang mà nó kế thừa từ sản phẩm nhỏ hơn.
 
 <ProductPicker />
 
-Chưa biết sản phẩm nào hợp với thiết bị của bạn? [Toàn bộ dòng sản phẩm](/vi/products/) có bảng so sánh, kích thước và con đường nâng cấp từ sản phẩm này lên sản phẩm kế tiếp.
+Chưa biết sản phẩm nào hợp với thiết bị của bạn? [So sánh tám sản phẩm](/vi/products/) để xem bảng, kích thước và con đường nâng cấp từ sản phẩm này lên sản phẩm kế tiếp.
 
-## Bắt đầu theo việc bạn đang làm
+## Đi thẳng đến việc bạn cần làm
 
 <CardGrid>
   <LinkCard title="Giám sát một máy" description="Đọc thiết bị, lưu lịch sử, phát báo động." href="/vi/iot/overview/" />
@@ -42,20 +46,24 @@ Chưa biết sản phẩm nào hợp với thiết bị của bạn? [Toàn bộ
   <LinkCard title="Phát hành từ bên trong PLC" description="OPC UA PubSub qua UDP từ một thư viện CODESYS trong dự án của bạn." href="/vi/transmitter/overview/" />
 </CardGrid>
 
-## Mới nhất từ mỗi dòng
+## Xem mỗi dòng vừa phát hành gì
 
 <LatestReleases />
 
-## Cách đọc tài liệu này
+## Tin từng khẳng định, vì mỗi khẳng định đều đã chạy với thứ thật
 
-**“Đã kiểm chứng” nghĩa là đã chạy với thứ thật:** một máy chủ OPC UA thật, một broker thật, chính Ignition và thiết bị thật trên phần cứng thật. Đó là chuẩn cho mọi khẳng định trong các trang này, nên khi một trang nói một giao thức hay tính năng hoạt động, nó đã được chạy.
+**“Đã kiểm chứng” nghĩa là đã chạy với thứ thật:** một máy chủ OPC UA thật, một broker thật, chính Ignition và thiết bị thật trên phần cứng thật. Mọi khẳng định ở đây đều đạt chuẩn đó, nên khi một trang nói một giao thức hay tính năng hoạt động, nó đã được chạy.
 
-**Bản phát hành mới nhất là bản bạn đang cài.** Trang mô tả thứ mới hơn bản đã phát hành sẽ có huy hiệu **Bản phát hành tới** và một khung ở đầu trang, để bạn luôn biết bản cài của mình có gì và sắp có gì.
+**Bản phát hành mới nhất là bản bạn đang cài.** Trang mô tả thứ mới hơn sẽ có huy hiệu **Bản phát hành tới** và một khung ở đầu trang. Bạn luôn biết bản cài của mình có gì và sắp có gì.
 
-## Đi tiếp đâu
+## Đi từ việc đọc dữ liệu đến một dây chuyền đang chạy
 
-- [Cài đặt HotLoop](/vi/install/), hai lối vào: Helm trên k3s, hoặc Podman Quadlet trên một thiết bị.
-- [Cổng ghi](/vi/gateway/write-gate/), trang nên đọc trước khi một nhà máy thật thấy bất cứ điều gì trong số này.
-- [Tự động cập nhật của :stable](/vi/install/auto-update/), thiết bị làm gì khi một bản phát hành không khởi động được.
+Bạn chọn sản phẩm nào, HotLoop cũng giữ mọi số đọc và không điều khiển máy nào chưa ai cho phép. Các trang này đưa bạn đến đó.
+
+- [Cài đặt HotLoop](/vi/install/) theo cách hợp với thiết bị của bạn: Helm trên k3s, hoặc Podman Quadlet.
+- [Đọc cổng ghi](/vi/gateway/write-gate/) trước khi một nhà máy thật thấy bất cứ điều gì trong số này, vì đó là nơi HotLoop quyết định nó được phép điều khiển gì.
+- [Theo dõi tự động cập nhật của :stable](/vi/install/auto-update/) để xem thiết bị quay về bản phát hành trước thế nào khi bản mới không khởi động được.
 - Mỗi sản phẩm đang đi về đâu: [lộ trình HotLoop](/vi/roadmap/) cho IoT, Edge, Gateway và Relay, [lộ trình Flow](/vi/flow/roadmap/), [lộ trình Cascade](/vi/cascade/roadmap/), [lộ trình HotLoop for CODESYS](/vi/codesys/roadmap/) và [lộ trình Transmitter](/vi/transmitter/roadmap/).
-- [Dùng HotLoop trong doanh nghiệp](/vi/business/), nếu thiết bị thuộc về một công ty.
+- [Dùng HotLoop trong doanh nghiệp của bạn](/vi/business/) khi thiết bị thuộc về một công ty.
+
+Sẵn sàng đọc thiết bị đầu tiên? [Thiết lập bản demo miễn phí](https://hotloop.io/vi/free-demo/) và thiết bị của bạn sẽ hiện trên màn hình ngay trong giờ đó.

@@ -1,18 +1,20 @@
 ---
-title: "HotLoop-Dokumentation"
-description: "Dokumentation jedes HotLoop-Produkts: IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS und Transmitter. Installieren, einrichten, nutzen."
+title: "HotLoop-Dokumentation: installieren, starten"
+description: "Installieren Sie eines der acht HotLoop-Produkte, lesen Sie Ihre SPS in derselben Stunde, ohne Login und Lizenzschlüssel."
 template: splash
 editUrl: false
 hero:
-  tagline: "Software für die Fertigung, in Go geschrieben. Sie liest Ihre Anlagen, behält jeden Messwert und bewegt keine Maschine, die niemand scharf geschaltet hat. Diese Dokumentation zeigt Ihnen, wie Sie jedes Produkt installieren, einrichten und betreiben, und sagt klar, wie weit jedes erprobt ist."
+  tagline: "Eine Linie, die ohne Aufzeichnung stehen bleibt, lässt Sie über die Ursache rätseln. HotLoop liest Ihre Anlagen, behält jeden Messwert und bewegt keine Maschine, die niemand scharf geschaltet hat. Diese Dokumentation führt Sie von der Installation zur laufenden Linie."
   actions:
     - text: "HotLoop installieren"
       link: /de/install/
       icon: right-arrow
-    - text: "Die Produktpalette"
+    - text: "Kostenlose Demo einrichten"
+      link: https://hotloop.io/de/free-demo/
+    - text: "Die acht Produkte vergleichen"
       link: /de/products/
       variant: minimal
-    - text: "Versionshinweise"
+    - text: "Neuigkeiten ansehen"
       link: /de/releases/
       variant: minimal
 ---
@@ -21,15 +23,17 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductPicker from '../../../components/ProductPicker.astro';
 import LatestReleases from '../../../components/LatestReleases.astro';
 
-## Die Familie
+## Wählen Sie das Produkt, das zu Ihrer Box passt, und behalten Sie jeden Messwert
 
-HotLoop sind acht Produkte für die Fertigung: vier, die mit einem Standort wachsen (IoT, Edge, Gateway und Relay), dazu Flow für die Verdrahtung, Cascade für Workflows, HotLoop for CODESYS für den eigenen Bildschirm der SPS und Transmitter, um die Werte einer SPS ins Netz zu bringen. Sie erscheinen in fünf Release-Linien, jede mit ihrer eigenen Version. Jeder Abschnitt der Seitenleiste zeigt nur, was das Produkt ausliefert, und ein größeres Produkt verweist auf die Seiten, die es von einem kleineren übernimmt.
+HotLoop sind acht Produkte für die Fertigung: vier, die mit einem Standort wachsen (IoT, Edge, Gateway und Relay), dazu Flow für die Verdrahtung, Cascade für Workflows, HotLoop for CODESYS für den eigenen Bildschirm der SPS und Transmitter, um die Werte einer SPS ins Netz zu bringen. Sie erscheinen in fünf Release-Linien, jede mit ihrer eigenen Version.
+
+Jeder Abschnitt der Seitenleiste zeigt nur, was das Produkt ausliefert. Ein größeres Produkt verweist auf die Seiten, die es von einem kleineren übernimmt.
 
 <ProductPicker />
 
-Nicht sicher, welches zu Ihrer Box passt? [Die Produktpalette](/de/products/) hat die Tabelle, die Größen und den Weg von einem Produkt zum nächsten.
+Nicht sicher, welches zu Ihrer Box passt? [Vergleichen Sie die acht Produkte](/de/products/): Tabelle, Größen und der Weg von einem Produkt zum nächsten.
 
-## Starten Sie nach dem, was Sie vorhaben
+## Springen Sie direkt zu Ihrer Aufgabe
 
 <CardGrid>
   <LinkCard title="Eine Maschine überwachen" description="Anlagen lesen, den Verlauf behalten, Alarme auslösen." href="/de/iot/overview/" />
@@ -42,20 +46,24 @@ Nicht sicher, welches zu Ihrer Box passt? [Die Produktpalette](/de/products/) ha
   <LinkCard title="Aus der SPS heraus veröffentlichen" description="OPC UA PubSub über UDP aus einer CODESYS-Bibliothek in Ihrem Projekt." href="/de/transmitter/overview/" />
 </CardGrid>
 
-## Das Neueste aus jeder Linie
+## Sehen Sie, was jede Linie gerade ausgeliefert hat
 
 <LatestReleases />
 
-## So lesen Sie diese Dokumentation
+## Vertrauen Sie jeder Aussage, denn jede lief gegen das echte System
 
-**„Verifiziert“ heißt, es lief gegen das echte System:** einen echten OPC-UA-Server, einen echten Broker, Ignition selbst und echte Anlagen auf physischer Hardware. Das ist die Latte für jede Aussage auf diesen Seiten. Wenn eine Seite sagt, dass ein Protokoll oder eine Funktion funktioniert, ist es gelaufen.
+**„Verifiziert“ heißt, es lief gegen das echte System:** einen echten OPC-UA-Server, einen echten Broker, Ignition selbst und echte Anlagen auf physischer Hardware. Jede Aussage auf diesen Seiten erfüllt diese Latte, und wenn eine Seite sagt, dass ein Protokoll oder eine Funktion funktioniert, ist es gelaufen.
 
-**Das neueste Release ist das, was Sie installiert haben.** Eine Seite, die etwas Neueres beschreibt als das veröffentlichte Release, trägt ein Abzeichen **Nächstes Release** und einen Hinweiskasten oben, damit Sie immer wissen, was in Ihrer Installation steckt und was noch kommt.
+**Das neueste Release ist das, was Sie installiert haben.** Eine Seite, die etwas Neueres beschreibt, trägt ein Abzeichen **Nächstes Release** und einen Hinweiskasten oben. Sie wissen immer, was in Ihrer Installation steckt und was noch kommt.
 
-## Wie es weitergeht
+## Kommen Sie vom Lesen zur laufenden Linie
 
-- [HotLoop installieren](/de/install/), die zwei Wege hinein: Helm auf k3s oder Podman Quadlet auf einer Box.
-- [Das Schreibtor](/de/gateway/write-gate/), die eine Seite, die Sie lesen sollten, bevor ein echtes Werk etwas davon sieht.
-- [Das automatische Update von :stable](/de/install/auto-update/), was eine Box tut, wenn ein Release nicht startet.
+Welches Produkt Sie auch wählen, HotLoop behält jeden Messwert und bewegt keine Maschine, die niemand scharf geschaltet hat. Diese Seiten bringen Sie dorthin.
+
+- [Installieren Sie HotLoop](/de/install/) auf dem Weg, der zu Ihrer Box passt: Helm auf k3s oder Podman Quadlet.
+- [Lesen Sie das Schreibtor](/de/gateway/write-gate/), bevor ein echtes Werk etwas davon sieht, denn dort entscheidet HotLoop, was es bewegen darf.
+- [Folgen Sie dem automatischen Update von :stable](/de/install/auto-update/), um zu sehen, wie eine Box zum vorherigen Release zurückkehrt, wenn ein neues nicht startet.
 - Wohin jedes Produkt geht: die [HotLoop-Roadmap](/de/roadmap/) für IoT, Edge, Gateway und Relay, die [Flow-Roadmap](/de/flow/roadmap/), die [Cascade-Roadmap](/de/cascade/roadmap/), die [Roadmap von HotLoop for CODESYS](/de/codesys/roadmap/) und die [Transmitter-Roadmap](/de/transmitter/roadmap/).
-- [HotLoop im Unternehmen nutzen](/de/business/), wenn die Box einer Firma gehört.
+- [Nutzen Sie HotLoop in Ihrem Unternehmen](/de/business/), wenn die Box einer Firma gehört.
+
+Bereit, Ihr erstes Gerät zu lesen? [Richten Sie eine kostenlose Demo ein](https://hotloop.io/de/free-demo/), und Ihre Anlagen stehen in derselben Stunde auf dem Bildschirm.

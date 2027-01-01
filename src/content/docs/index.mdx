@@ -1,18 +1,20 @@
 ---
-title: HotLoop documentation
-description: "Docs for every HotLoop product. Install it, set it up, and use it. IoT, Edge, Gateway, Relay, Flow, Cascade, HotLoop for CODESYS, and Transmitter."
+title: "HotLoop documentation: install and go live"
+description: "Install any of eight HotLoop products and read your PLC the same hour, with no login and no license key."
 template: splash
 editUrl: false
 hero:
-  tagline: Plant-floor software written in Go. It reads your equipment, keeps every reading, and won't move a machine nobody armed. These docs teach you to install, set up and run every product, and they say plainly how far each one has been proven.
+  tagline: A line that stops without a record leaves you guessing why. HotLoop reads your equipment, keeps every reading, and moves no machine nobody armed. These docs take you from install to a running line.
   actions:
-    - text: Install HotLoop
+    - text: "Install HotLoop"
       link: /install/
       icon: right-arrow
-    - text: The lineup
+    - text: "Set up a free demo"
+      link: https://hotloop.io/free-demo/
+    - text: Compare the eight products
       link: /products/
       variant: minimal
-    - text: Release notes
+    - text: See what shipped
       link: /releases/
       variant: minimal
 ---
@@ -21,15 +23,17 @@ import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 import ProductPicker from '../../components/ProductPicker.astro';
 import LatestReleases from '../../components/LatestReleases.astro';
 
-## The family
+## Pick the product that fits your box and keep every reading
 
-HotLoop is eight products for the plant floor: four that grow with a site (IoT, Edge, Gateway, and Relay), plus Flow for wiring, Cascade for workflows, HotLoop for CODESYS for the PLC's own screen, and Transmitter for putting a PLC's values on the wire. They ship on five release lines, so each carries its own version. Each section in the sidebar shows only what that product ships, and a bigger product links back to the pages it carries from a smaller one.
+HotLoop is eight products for the plant floor: four that grow with a site (IoT, Edge, Gateway, and Relay), plus Flow for wiring, Cascade for workflows, HotLoop for CODESYS for the PLC's own screen, and Transmitter for putting a PLC's values on the wire. They ship on five release lines, so each carries its own version.
+
+Each sidebar section shows only what that product ships. A bigger product links back to the pages it inherits from a smaller one.
 
 <ProductPicker />
 
-Not sure which one fits the box? [The lineup](/products/) has the table, the sizes, and the way up from one product to the next.
+Not sure which one fits the box? [Compare the eight products](/products/) for the table, the sizes, and the way up from one product to the next.
 
-## Start here by what you're doing
+## Jump straight to the job you came to do
 
 <CardGrid>
   <LinkCard title="Monitor a machine" description="Read the equipment, keep the history, raise the alarms." href="/iot/overview/" />
@@ -42,20 +46,24 @@ Not sure which one fits the box? [The lineup](/products/) has the table, the siz
   <LinkCard title="Publish from inside the PLC" description="OPC UA PubSub over UDP from a CODESYS library in your project." href="/transmitter/overview/" />
 </CardGrid>
 
-## The latest from each line
+## Check what each product line just shipped
 
 <LatestReleases />
 
-## How to read these docs
+## Trust every claim, because each one ran against the real thing
 
-**"Verified" means it ran against the real thing:** a real OPC UA server, a real broker, Ignition itself, and real equipment on bare metal. That is the bar for every claim in these pages, so when a page says a protocol or a feature works, it ran.
+**"Verified" means it ran against the real thing:** a real OPC UA server, a real broker, Ignition itself, and real equipment on bare metal. Every claim here meets that bar, so when a page says a protocol or feature works, it ran.
 
-**The latest release is what you have installed.** A page that describes something newer than the release carries a **Next release** badge and a box at the top, so you always know what is in your install and what is coming.
+**The latest release is what you have installed.** A page that describes something newer carries a **Next release** badge and a box at the top. You always know what is in your install and what is coming.
 
-## Where to go next
+## Go from reading to a running line
 
-- [Install HotLoop](/install/), the two ways in: Helm on k3s, or Podman Quadlet on a box.
-- [The write gate](/gateway/write-gate/), the one page to read before a real plant sees any of this.
-- [The :stable auto-update](/install/auto-update/), what a box does when a release can't start.
+Whichever product you pick, HotLoop keeps every reading and moves no machine nobody armed. These pages get you there.
+
+- [Install HotLoop](/install/) with the way that fits your box: Helm on k3s, or Podman Quadlet.
+- [Read the write gate](/gateway/write-gate/) before a real plant sees this: it decides what HotLoop is allowed to move.
+- [Follow the :stable auto-update](/install/auto-update/) to see a box return to its previous release when a new one never comes up.
 - Where each product is headed: the [HotLoop roadmap](/roadmap/) for IoT, Edge, Gateway, and Relay, the [Flow roadmap](/flow/roadmap/), the [Cascade roadmap](/cascade/roadmap/), the [HotLoop for CODESYS roadmap](/codesys/roadmap/), and the [Transmitter roadmap](/transmitter/roadmap/).
-- [Using HotLoop in a business](/business/), if the box belongs to a company.
+- [Run HotLoop in your business](/business/) when the box belongs to a company.
+
+Ready to read your first device? [Set up a free demo](https://hotloop.io/free-demo/) and have your equipment on screen the same hour.
