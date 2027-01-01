@@ -6,7 +6,7 @@ editUrl: false
 ---
 
 :::note[Covers what is coming]
-This page also covers a few things that are newer than HotLoop core 4.33.1, the latest release. Parts of it may not be in what you have installed. The [release notes](/releases/) say what moved.
+Some of this page is newer than HotLoop core 4.33.1, so the [release notes](/releases/) say what your install holds.
 :::
 
 Your operators already know their CODESYS screen, so it comes with you. Export it from the IDE and import it into HotLoop. It opens as a HotLoop screen on the same PLC's variables. This is the way off WebVisu. The PLC keeps running its program while HotLoop reads it through the OPC UA connector, and the screen is HotLoop's. HotLoop for CODESYS runs the Edge, so this is its import too.
