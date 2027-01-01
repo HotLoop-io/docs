@@ -445,7 +445,7 @@ const VOICE = {
     { sub: [ws('The previous version of this product had sixteen protocol files of which fifteen returned `"not implemented"`, while the catalog advertised all sixteen. A test now enforces'), 'A test enforces'] },
   ],
   'iot/dashboards': [
-    { sub: [ws('## Why it is built this way'), `## High performance HMI, built for ISA-101
+    { sub: [ws('## Why a Glass screen never commands the plant and never needs a phone layout'), `## High performance HMI, built for ISA-101
 
 Cluttered screens slow operators down. HotLoop Glass gives you high-performance, ISA-101 operator screens that stay calm when the line is busy. [Talk to an engineer](https://hotloop.io/talk-to-an-engineer/).
 
@@ -461,7 +461,7 @@ Stop building a separate client for every station. HotLoop Glass is web HMI and 
 
 Mobile HMI and browser-based HMI mean the same screen on a phone, a tablet, or a panel. HotLoop Glass is that screen, and it is responsive HMI software: one layout folds from a panel PC down to a phone. [Download HotLoop](/iot/install/) and open Glass on your phone.
 
-## Why it is built this way`] },
+## Why a Glass screen never commands the plant and never needs a phone layout`] },
   ],
   'iot/authentication': [
     { sub: [ws("HotLoop has its own logins, roles and tokens, since 4.4.0. Before that the EmberNET dashboard's reverse proxy and a NetworkPolicy were the whole perimeter, and the actor recorded against a write came from a header the proxy set, spoofable by anything else on the same segment that could reach the port. That is no longer the default. It is still available, deliberately,"),
