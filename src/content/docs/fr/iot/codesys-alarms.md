@@ -9,7 +9,7 @@ Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes 
 
 Votre automate CODESYS sait déjà quelles alarmes sont actives et lesquelles attendent un acquittement. HotLoop les place dans sa liste d'alarmes à côté de toutes les autres : les opérateurs travaillent à partir d'une seule liste. Un acquittement fait dans HotLoop retourne au gestionnaire d'alarmes de l'automate. Un appareil CODESYS lit les alarmes de son automate dès qu'il est connecté : il n'y a rien à activer. Un automate qui n'en a aucune à donner est laissé tranquille.
 
-Un projet CODESYS peut contenir une Alarm Configuration : des groupes, des classes et des alarmes qui surveillent une variable. Le gestionnaire d'alarmes détient les alarmes actives, les alarmes en attente d'acquittement et les alarmes acquittées tant que la condition persiste.
+Un projet CODESYS peut contenir une Alarm Configuration : des groupes et des classes d'alarmes, et des alarmes qui surveillent une variable. Le gestionnaire d'alarmes de l'automate détient les alarmes actives, celles qui attendent d'être acquittées et celles qui ont été acquittées alors que la condition persiste. HotLoop les montre dans sa liste d'alarmes. Un acquittement fait dans HotLoop retourne au gestionnaire d'alarmes de l'automate. Rien n'est à activer : un appareil CODESYS lit les alarmes de son automate dès qu'il est connecté. Un automate qui n'en a aucune à donner est laissé tranquille.
 
 ## Ajoutez un bloc au projet et les alarmes de l'automate arrivent dans HotLoop
 
@@ -26,9 +26,9 @@ END_VAR
 GVL_HLAL.Alarms(bEnable := TRUE);
 ```
 
-Ajoutez la liste de variables globales à la Symbol Configuration, comme n'importe quelle variable que HotLoop lit. Le bloc est un client du gestionnaire d'alarmes et lit ses interfaces propres. Aucun code généré n'est en jeu, et aucune bibliothèque de connecteur d'alarmes OPC UA n'est nécessaire. Il copie les alarmes actives dans un tableau de variables simples (`aAlarms`, 64 lignes) que le serveur OPC UA du runtime exporte comme n'importe quel autre.
+Ajoutez la liste de variables globales à la Symbol Configuration, comme n'importe quelle variable que HotLoop lit. Le bloc est un client du gestionnaire d'alarmes. Il lit ses interfaces propres : aucun code généré n'est donc en jeu. Aucune bibliothèque de connecteur d'alarmes OPC UA n'est nécessaire. Il copie les alarmes actives du gestionnaire d'alarmes dans un tableau de variables simples (`aAlarms`, 64 lignes) que le serveur OPC UA du runtime exporte comme n'importe quel autre.
 
-HotLoop trouve le bloc à ce qu'il contient : une variable `aAlarms` et une variable `udiAckRequest` dans un même objet. Il cherche sous les listes de variables globales et les programmes de l'application. Dans un grand projet, vous pouvez nommer le bloc dans une option de l'appareil, si bien que la recherche n'a pas lieu :
+HotLoop trouve le bloc à ce qu'il contient : une variable `aAlarms` et une variable `udiAckRequest` dans un même objet. Il cherche sous les listes de variables globales et les programmes de l'application. Une option de l'appareil le nomme quand un projet est assez grand pour que la recherche ne doive pas avoir lieu :
 
 ```json
 { "alarmSymbol": "GVL_HLAL.Alarms" }
@@ -36,7 +36,7 @@ HotLoop trouve le bloc à ce qu'il contient : une variable `aAlarms` et une vari
 
 ## HotLoop crée une alarme pour chacune et renvoie votre acquittement
 
-Une fois par seconde, la synchronisation des alarmes demande son tableau à chaque appareil CODESYS. Le pilote ne le lit que lorsque l'automate signale un changement (`udiChanges`) : un automate calme coûte donc deux variables. HotLoop crée une alarme à lui la première fois qu'il voit chacune. Elle a la condition `plc`, figure dans la liste avec les autres, et se met en sommeil et notifie comme n'importe laquelle. Elle prend le nom du message du gestionnaire d'alarmes ; quand le projet n'en donne pas, elle prend celui du groupe et du numéro d'alarme.
+Une fois par seconde, la synchronisation des alarmes demande son tableau à chaque appareil CODESYS. Le pilote ne lit le tableau que lorsque l'automate signale un changement (`udiChanges`) : un automate calme coûte donc deux variables. Pour chaque alarme, HotLoop crée une alarme à lui la première fois qu'il la voit. Elle a la condition `plc`, figure dans la liste avec les autres, et se met en sommeil et notifie comme n'importe laquelle. Elle prend le nom du message du gestionnaire d'alarmes ; quand le projet n'en donne pas, elle prend celui du groupe et du numéro d'alarme.
 
 | Le gestionnaire d'alarmes de l'automate dit | HotLoop affiche |
 |---|---|
@@ -47,13 +47,13 @@ Une fois par seconde, la synchronisation des alarmes demande son tableau à chaq
 
 Un acquittement fait dans HotLoop est écrit dans les variables de commande du bloc. Il peut venir de la liste d'alarmes, d'un bouton de notification ou de l'outil MCP. Le bloc l'exécute par le gestionnaire d'alarmes : il appelle `SetAcknowledge` sur l'alarme, retrouvée par son numéro interne. Une confirmation ou un acquittement fait dans l'automate arrive sous l'état ci-dessus : un tableau d'alarmes WebVisu en est un endroit. HotLoop l'enregistre comme acquitté par `plc`.
 
-L'acquittement est celui de l'opérateur : il ne passe donc pas par Safe writes. Il exige le droit d'acquitter les alarmes et que les variables de commande du bloc soient exportées en lecture et écriture dans la Symbol Configuration. Sinon le runtime refuse l'écriture, et HotLoop consigne pourquoi.
+L'acquittement est celui de l'opérateur : il ne passe donc pas par Safe writes. Il exige le droit d'acquitter les alarmes. Il exige aussi que les variables de commande du bloc soient exportées en lecture et écriture dans la Symbol Configuration. Sinon le runtime refuse l'écriture, et HotLoop consigne pourquoi.
 
-La classe d'alarme décide des états qui existent. Une classe qui n'acquitte rien ramène une alarme à la normale dès que sa condition disparaît : c'est la valeur par défaut d'une classe créée à la main, si bien que l'automate n'a rien à acquitter. Une classe avec une méthode d'acquittement (`ACK_REP_ACK`) donne les états ci-dessus.
+La classe d'alarme décide des états qui existent. Une classe qui n'acquitte rien ramène une alarme à la normale dès que sa condition disparaît. C'est la valeur par défaut d'une classe créée à la main : l'automate n'a rien à acquitter. Une classe avec une méthode d'acquittement (`ACK_REP_ACK` en test) donne les états ci-dessus.
 
 ## Les horodatages de n'importe quelle unité arrivent à la bonne heure
 
-Le gestionnaire d'alarmes horodate avec un TIMESTAMP CODESYS, dont l'aide ne donne aucune unité. C'est le même genre de nombre que l'heure système. Un runtime 4.22 horodate par pas de 100 nanosecondes depuis 1601, comme une heure de fichier Windows. HotLoop lit l'unité d'après la taille du nombre : les secondes, millisecondes, microsecondes et nanosecondes depuis 1970 sont donc lues aussi.
+Le gestionnaire d'alarmes horodate avec un TIMESTAMP CODESYS. Son aide dit que c'est le même genre de nombre que l'heure système, et elle ne donne aucune unité. Un runtime 4.22 horodate par pas de 100 nanosecondes depuis 1601, comme une heure de fichier Windows. HotLoop lit l'unité d'après la taille du nombre : les secondes, millisecondes, microsecondes et nanosecondes depuis 1970 sont donc lues aussi.
 
 ## Ce contre quoi il a tourné
 

@@ -7,7 +7,7 @@ description: "Gi HotLoop et Ignition Perspective-prosjekt. Hver visning blir et 
 Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/nb/releases/) sier hva installasjonen din inneholder.
 :::
 
-Operatørene dine kjører allerede linja fra et Ignition Perspective-prosjekt, og ingen vil bygge hver visning på nytt for hånd. Gi HotLoop prosjektet, så kommer hver visning over som et Glass-skjermbilde. Hver beholder oppsettet og komponentene sine, og fargene og teksten følger fortsatt fabrikken. Knappene skriver, og faceplates, popups, sidenavigasjon og rollesjekker blir alle med. Linja kjører fra HotLoop Edge, Gateway eller IoT. De gamle skjermbildene er kundens data, importert og aldri en del av produktet.
+Operatørene dine kjører allerede linja fra et Ignition Perspective-prosjekt. Gi HotLoop prosjektet, så kommer hver visning over som en Glass-skjerm. Den beholder oppsettet, komponentene og fargene og teksten som følger anlegget. Den beholder knappene som skriver, faceplatene og popup-vinduene, sidenavigasjonen og rollesjekkene. Linja kjører fra HotLoop Edge, Gateway eller IoT. De gamle skjermene er kundens data, importert og aldri en del av produktet.
 
 ## Gi HotLoop prosjektet: først en prøvekjøring, så importen
 
@@ -18,7 +18,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` sier hvilken HotLoop-enhet hver Ignition-tagleverandør er. For eksempel er `[edge]Motor1/Sts_Run` taggen `Motor1/Sts_Run` på enheten `plc-1`. Kjør den med `dryRun=true` først, for rapporten sier alt og lagrer ingenting. Kjør den så uten. Den sjekker hvert skjermbilde og hver tag før den lagrer det første, så en import med et problem lagrer ingenting. Ruten er [`POST /api/dashboards/import/perspective`](/nb/iot/api/). En agent har `perspective_import` ([Agenttilgang](/nb/iot/mcp/)), som er en prøvekjøring med mindre noe annet sies.
+`provider` sier hvilken HotLoop-enhet hver Ignition-tagprovider er. For eksempel er `[edge]Motor1/Sts_Run` taggen `Motor1/Sts_Run` på enheten `plc-1`. Kjør den med `dryRun=true` først. Rapporten sier alt og lagrer ingenting. Kjør den så uten. Den sjekker hver skjerm og hver tag før den lagrer den første. En import med noe problem lagrer ingenting. Ruten er [`POST /api/dashboards/import/perspective`](/nb/iot/api/). En agent har `perspective_import` ([Agent access](/nb/iot/mcp/)), som er en tørrkjøring med mindre den sier noe annet.
 
 Importen trenger to ting fra installasjonen. Det første er taggene skjermbildene leser og skriver, importert på enheten først. Taggene i prosjektet kommer med tagimporten til enheten. Det andre er en enhet for hver leverandør. Hver tag som ikke finnes, står i rapporten.
 
@@ -55,19 +55,19 @@ Ingenting forkastes i det stille. Rapporten lister, med visningen og elementet:
 * hvert bilde som ble skalert for å passe,
 * hver tagg-leverandør uten enhet, og hver tagg som ikke er her.
 
-Den sier også hva som kom over, så du ser elementer etter type, bindinger, handlere og hvilke tagger skjermbildene skriver. Den lister sikkerhetsnivåene prosjektet sjekker og hvor mange steder hvert sjekkes.
+Den sier også hva som kom over. Det er elementer etter type, bindinger og handlere. Den lister sikkerhetsnivåene prosjektet sjekker og hvor mange steder som sjekker hvert. Den lister hvilke tagger skjermene skriver.
 
 ## Importen armerer akkurat taggene knappene dine skriver
 
-Ignition-tagger er lese- og skrivbare med mindre noe annet sies. HotLoop importerer taggene til en enhet som skrivebeskyttet, og armerer aldri noen tusen punkter på én gang. Importen finner taggene skjermbildene skriver ved å kjøre hver handler med parameterne åpneren gir den. Så en motor-faceplate som bygger `devicePath/OCmd_Start` av stien den ble åpnet med, blir funnet. Ingen handler trenger å navngi taggen rett ut. Den markerer akkurat de taggene som skrivbare, og svaret lister dem som `armed`. Et punkt på en oppdaget enhet ingen har godkjent, blir ikke armert, så godkjenn enheten først. En tag Ignition markerer som Read_Only, forblir skrivebeskyttet.
+Ignition-tagger kan leses og skrives med mindre de sier noe annet. HotLoop importerer en enhets tagger skrivebeskyttet, fordi noen tusen punkter ikke bør armeres samtidig. Importen finner taggene skjermene skriver ved å kjøre hver handler med parameterne åpneren gir den. En motor-faceplate bygger `devicePath/OCmd_Start` fra stien den ble åpnet med, så ingen handler navngir den rett ut. Importen markerer akkurat de taggene som skrivbare. Svaret lister dem som `armed`. Et punkt på en oppdaget enhet ingen har godtatt, armeres ikke; godta enheten først. En tag Ignition markerer Read_Only, forblir skrivebeskyttet.
 
 Hver skriving møter fortsatt skriveporten, området til taggen, rollen og revisjonssporet. En knapp er aldri en vei utenom dem.
 
 ## Sikkerhetsnivåer
 
-`isAuthorized` i Ignition sjekker sikkerhetsnivåene til en person. HotLoop har det samme ([Innlogging, roller og brukere](/nb/iot/authentication/)). Nivåer har navn, en person har dem, og et nivå er en sti som `Authenticated/Roles/Maintenance`. En person som har et nivå, oppfyller også nivåene over det på stien.
+Ignitions `isAuthorized` sjekker en persons sikkerhetsnivåer. HotLoop har det samme ([Authentication and users](/nb/iot/authentication/)). En person har navngitte nivåer, som stien `Authenticated/Roles/Maintenance`. En person som har et nivå, møter også nivåene over det på stien.
 
-Importen leser hva vakten til hver handler ber om. En tag som en handler bare skriver for en autorisert person, får de nivåene som `writeLevels`. Serveren avviser så en skriving fra alle som ikke har noen av dem, uansett hvilket skjermbilde eller hvilken klient som sendte den. En vedlikeholdstekniker får akkurat vedlikeholdsskrivingene, og en operatør får skrivingene ingen vakt stod foran. En admin har hvert nivå. Rapporten lister dem som `levelled`. Gi en person nivåene sine i Innstillinger, Brukere, eller med `securityLevels` gjennom API-et. Navnene er de prosjektet allerede bruker.
+Importen leser hva hver handlers vakt ber om. En tag en handler bare skriver for en person som er autorisert, får de nivåene som `writeLevels`. Serveren avviser da en skriving til den fra alle som ikke har noen av dem. Det gjelder uansett hvilken skjerm eller klient skrivingen kom fra. En Maintenance-tekniker får nøyaktig Maintenance-skrivingene. En operatør får skrivingene ingen vakt sto foran. En admin har hvert nivå. Rapporten lister dem som `levelled`. Gi en person nivåene deres i Settings, Users, eller `securityLevels` gjennom API-et. Navnene er de prosjektet allerede bruker.
 
 ## Det importen lar ligge
 

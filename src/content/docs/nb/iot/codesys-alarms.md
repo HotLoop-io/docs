@@ -9,7 +9,7 @@ Noe av denne siden er nyere enn HotLoop core 4.33.1, så [utgivelsesnotatene](/n
 
 CODESYS-PLS-en din vet allerede hvilke alarmer som er aktive og hvilke som venter på kvittering. HotLoop legger dem i alarmlisten sin ved siden av alle andre alarmer, så operatørene jobber fra én liste. En kvittering i HotLoop går tilbake til alarmbehandleren i PLS-en. En CODESYS-enhet leser alarmene til PLS-en fra det øyeblikket den er koblet til, så du trenger ikke slå på noe. En PLS uten alarmer blir latt i fred.
 
-Et CODESYS-prosjekt kan ha en alarmkonfigurasjon: grupper, klasser og alarmer som overvåker en variabel. Alarmbehandleren holder aktive alarmer, alarmer som venter på kvittering, og alarmer som er kvittert mens betingelsen holder.
+Et CODESYS-prosjekt kan ha en Alarm Configuration: alarmgrupper og -klasser, og alarmer som overvåker en variabel. PLS-ens alarmbehandler holder de aktive alarmene. Den holder de som venter på kvittering. Den holder de som ble kvittert mens tilstanden fortsatt gjelder. HotLoop viser dem i alarmlisten sin. En kvittering gjort i HotLoop går tilbake til PLS-ens alarmbehandler. Ingenting slås på. En CODESYS-enhet leser PLS-ens alarmer fra det øyeblikket den er tilkoblet. En PLS som ikke har noen å gi, lades i fred.
 
 ## Én blokk i prosjektet, så når alarmene i PLS-en fram til HotLoop
 
@@ -26,9 +26,9 @@ END_VAR
 GVL_HLAL.Alarms(bEnable := TRUE);
 ```
 
-Legg den globale variabellisten til i Symbol Configuration, som alle variabler HotLoop leser. Blokken er en klient av alarmbehandleren og leser alarmbehandlerens egne grensesnitt. Ingen generert kode er involvert, og det trengs ikke noe OPC UA-bibliotek for alarmkoblinger. Den kopierer de aktive alarmene til en tabell med vanlige variabler (`aAlarms`, 64 rader). OPC UA-serveren i kjøretiden eksporterer den tabellen som alle andre.
+Legg den globale variabellisten til Symbol Configuration, som enhver variabel HotLoop leser. Blokken er en klient av alarmbehandleren. Den leser alarmbehandlerens egne grensesnitt, så ingen generert kode er involvert. Intet OPC UA-alarmkoblingsbibliotek trengs. Den kopierer alarmbehandlerens aktive alarmer til en tabell av vanlige variabler (`aAlarms`, 64 rader). Kjøretidens OPC UA-server eksporterer den tabellen som enhver annen.
 
-HotLoop finner blokken på det den inneholder, en variabel `aAlarms` og en variabel `udiAckRequest` i ett objekt. Den ser under de globale variabellistene og programmene i applikasjonen. I et stort prosjekt kan du navngi blokken i et enhetsalternativ, så søket ikke kjører:
+HotLoop finner blokken ut fra det den inneholder: en variabel `aAlarms` og en variabel `udiAckRequest` i samme objekt. Den ser under applikasjonens globale variabellister og programmer. Et enhetsvalg navngir den når et prosjekt er så stort at søket ikke bør kjøre:
 
 ```json
 { "alarmSymbol": "GVL_HLAL.Alarms" }
@@ -36,7 +36,7 @@ HotLoop finner blokken på det den inneholder, en variabel `aAlarms` og en varia
 
 ## HotLoop lager en alarm for hver og sender kvitteringen din tilbake
 
-Én gang i sekundet ber alarmsynkroniseringen hver CODESYS-enhet om tabellen sin. Driveren leser den bare når PLS-en melder en endring (`udiChanges`). Så en rolig PLS koster to variabler. HotLoop lager en egen alarm første gang den ser hver enkelt. Den har betingelsen `plc`, står i listen sammen med de andre, og settes på vent og varsles som enhver. Navnet kommer fra meldingen til alarmbehandleren. Når prosjektet ikke gir noen, kommer navnet fra gruppen og alarmnummeret.
+Én gang i sekundet ber alarmsynkroniseringen hver CODESYS-enhet om tabellen sin. Driveren leser tabellen bare når PLS-en sier at den har endret seg (`udiChanges`). Så en stille PLS koster to variabler. For hver alarm lager HotLoop en egen alarm første gang den ses. Den har betingelsen `plc`, listes sammen med de andre, og settes på vent og varsles som alle. Den får navn fra alarmbehandlerens melding. Når prosjektet ikke gir noen, får den navn fra gruppen og alarmnummeret.
 
 | PLS-ens alarmbehandler sier | HotLoop viser |
 |---|---|
@@ -47,13 +47,13 @@ HotLoop finner blokken på det den inneholder, en variabel `aAlarms` og en varia
 
 En kvittering i HotLoop skrives til kommandovariablene i blokken. Den kan komme fra alarmlisten, en varselknapp eller MCP-verktøyet. Blokken utfører den gjennom alarmbehandleren. Den kaller `SetAcknowledge` på alarmen, funnet med det interne nummeret. En bekreftelse eller kvittering gjort i PLS-en kommer som tilstanden over. En WebVisu-alarmtabell er ett sted det skjer. HotLoop registrerer den som kvittert av `plc`.
 
-Kvitteringen er operatørens, så den går ikke gjennom Safe writes. Den krever rett til å kvittere alarmer, og at kommandovariablene i blokken er eksportert for lesing og skriving i Symbol Configuration. Ellers avviser kjøretiden skrivingen, og HotLoop logger hvorfor.
+Kvitteringen er operatørens, så den går ikke gjennom Safe writes. Den krever retten til å kvittere alarmer. Den krever også at blokkens kommandovariabler er eksportert for lesing og skriving i Symbol Configuration. Kjøretiden avviser skrivingen ellers, og HotLoop logger hvorfor.
 
-Alarmklassen avgjør hvilke tilstander som finnes. En klasse som ikke kvitterer noe, setter en alarm tilbake til normal i det øyeblikket betingelsen går bort. Det er standarden for en klasse laget for hånd, så PLS-en har ingenting å kvittere. En klasse med en kvitteringsmetode (`ACK_REP_ACK`) gir tilstandene over.
+Alarmklassen avgjør hvilke tilstander som finnes. En klasse som ikke kvitterer noe, setter en alarm tilbake til normal i det øyeblikket tilstanden forsvinner. Det er standarden for en klasse laget for hånd. Det er ingenting å kvittere i PLS-en. En klasse med en kvitteringsmetode (`ACK_REP_ACK` i testing) gir tilstandene ovenfor.
 
 ## Tidsstempler i en hvilken som helst enhet kommer fram som riktig tid
 
-Alarmbehandleren stempler med en CODESYS-TIMESTAMP, og hjelpen gir ingen enhet. Det er samme slags tall som systemtiden. En 4.22-kjøretid stempler i steg på 100 nanosekunder siden 1601, slik en Windows-filtid gjør. HotLoop leser enheten fra størrelsen på tallet. Så sekunder, millisekunder, mikrosekunder og nanosekunder siden 1970 leses også.
+Alarmbehandleren stempler med en CODESYS TIMESTAMP. Hjelpen sier at det er samme slags tall som systemtiden, og den oppgir ingen enhet. En 4.22-runtime stempler i steg på 100 nanosekunder siden 1601, som en Windows-filtid. HotLoop leser enheten fra tallets størrelse. Så sekunder, millisekunder, mikrosekunder og nanosekunder siden 1970 leses også.
 
 ## Det det har kjørt mot
 

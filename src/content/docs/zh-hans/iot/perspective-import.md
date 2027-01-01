@@ -7,7 +7,7 @@ description: "把 Ignition Perspective 项目交给 HotLoop。每个视图都成
 本页有一部分比 HotLoop core 4.33.1 更新，所以您安装的版本里有什么，请看[发布说明](/zh-hans/releases/)。
 :::
 
-您的操作员已经在用 Ignition Perspective 项目运行产线，没有人想手工重建每一个视图。把项目交给 HotLoop，每个视图都会作为 Glass 界面过来。每一个都保留它的布局和组件，它的颜色和文字仍然跟随工厂。它的按钮会写入，它的面板、弹窗、页面导航和角色检查，也都保留。产线从 HotLoop Edge、Gateway 或 IoT 运行。旧的界面是客户的数据，是导入的，绝不是产品的一部分。
+您的操作员早已用 Ignition Perspective 项目在运行产线。把这个项目交给 HotLoop，每个视图都会作为 Glass 界面过来。布局、组件，以及跟随工厂变化的颜色和文字都保留。会写入的按钮、面板和弹窗、页面导航和角色检查也都保留。产线从 HotLoop Edge、Gateway 或 IoT 运行。旧界面是客户的数据，是导入进来的，绝不是产品的一部分。
 
 ## 把项目交给 HotLoop：先演练，再导入
 
@@ -18,7 +18,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` 说明每个 Ignition 标签提供者对应 HotLoop 的哪台设备。例如，`[edge]Motor1/Sts_Run` 就是设备 `plc-1` 上的变量 `Motor1/Sts_Run`。请先用 `dryRun=true` 运行，因为报告会说明一切，而且什么都不保存。然后再不带它运行。它会在保存第一个之前，检查每个界面和每个变量，所以只要有任何问题，这次导入就什么都不保存。路由是 [`POST /api/dashboards/import/perspective`](/zh-hans/iot/api/)。智能体有 `perspective_import`（[智能体访问](/zh-hans/iot/mcp/)），除非它另有说明，否则就是演练。
+`provider` 说明每个 Ignition 变量提供方对应哪台 HotLoop 设备。例如 `[edge]Motor1/Sts_Run` 就是设备 `plc-1` 上的变量 `Motor1/Sts_Run`。请先用 `dryRun=true` 运行。报告会说明一切，什么都不保存。然后再不带它运行。它会先检查每个界面和每个变量，然后才保存第一个。有任何问题的导入，什么都不会保存。路由是 [`POST /api/dashboards/import/perspective`](/zh-hans/iot/api/)。代理有 `perspective_import`（[代理访问](/zh-hans/iot/mcp/)），除非另有说明，它就是演练。
 
 导入需要安装方面的两样东西。第一是界面所读写的变量，要先在设备上导入。项目的变量随设备的变量导入一起过来。第二是每个提供者都有一台设备。所有不存在的变量，都会在报告里列出。
 
@@ -55,19 +55,19 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
 * 每张为适配而缩小的图片，
 * 每个没有设备的变量提供者，以及每个不在这里的变量。
 
-它还会说明哪些过来了，所以您能看到按类型的元素、绑定、处理程序，以及界面所写入的变量。它列出项目检查的安全级别，以及每个级别在多少处被检查。
+它还会说明导入了什么：按类型统计的元素、绑定和处理程序。它会列出项目检查的安全级别，以及每个级别有多少处检查它。它还会列出界面写入哪些变量。
 
 ## 导入只启用您的按钮所写入的那些变量
 
-Ignition 的变量，除非另有说明，都是可读可写的。HotLoop 以只读方式导入设备的变量，绝不会一次启用几千个点。导入会用开启它的一方给出的参数，运行每一个处理程序，以此找出界面所写入的变量。所以一个用打开它时的路径拼出 `devicePath/OCmd_Start` 的电机面板，能被找到。不需要任何处理程序直接点名这个变量。它恰好把这些变量标记为可写，并在答复里以 `armed` 列出。没有被接受的、已发现设备上的点不会被启用，所以请先接受设备。Ignition 标记为 Read_Only 的变量，仍然是只读的。
+Ignition 变量除非另有说明，都是可读可写的。HotLoop 以只读方式导入设备的变量，因为几千个点位不该一次全部放开。导入会用打开它的一方给出的参数，运行每个处理程序，从而找出界面写入的变量。电机面板会用它被打开时的路径拼出 `devicePath/OCmd_Start`，所以没有任何处理程序直接写出它的名字。导入恰好把这些变量标为可写，回答里把它们列为 `armed`。在没人接受的已发现设备上的点位不会放开，请先接受该设备。Ignition 标为 Read_Only 的变量仍是只读的。
 
 每一次写入仍然要遇到写入门、变量的范围、角色和审计记录。按钮绝不是绕过它们的办法。
 
 ## 安全级别
 
-Ignition 的 `isAuthorized` 检查一个人的安全级别。HotLoop 有同样的东西（[认证与用户](/zh-hans/iot/authentication/)）。级别有名字，人持有它们，级别就是像 `Authenticated/Roles/Maintenance` 这样的路径。持有某个级别的人，也满足它路径上更上面的级别。
+Ignition 的 `isAuthorized` 检查一个人的安全级别。HotLoop 也有同样的机制（[认证与用户](/zh-hans/iot/authentication/)）。一个人持有有名字的级别，例如路径 `Authenticated/Roles/Maintenance`。持有某个级别的人，也满足该路径上更高的级别。
 
-导入会读取每个处理程序的保护所要求的东西。一个处理程序只为经过授权的人才写入的变量，会把这些级别作为 `writeLevels` 带上。于是服务器会拒绝不持有其中任何一个级别的人发来的写入，无论是哪个界面或客户端发送的。维修技术员恰好得到维修的写入，操作员得到没有保护挡在前面的写入。admin 持有每一个级别。报告把它们列为 `levelled`。在 Settings、Users 里，或通过 API 的 `securityLevels`，给人分配级别。这些名字就是项目已经在用的名字。
+导入会读出每个处理程序的守卫要求什么。处理程序只为已授权的人写入的变量，会带上这些级别作为 `writeLevels`。此后，服务器会拒绝不持有其中任何一个的人对它的写入，无论写入来自哪个界面或客户端。维护技术员恰好得到维护类的写入权限。操作员得到前面没有守卫的写入权限。管理员持有所有级别。报告把它们列为 `levelled`。请在 Settings、Users 里，或通过 API 的 `securityLevels`，给每个人分配级别。名称就是项目已经在用的那些。
 
 ## 导入留下的内容
 

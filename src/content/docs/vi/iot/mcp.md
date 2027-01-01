@@ -131,7 +131,7 @@ Nó đi qua `entity.Services`, cùng bộ chạy mà `POST /api/services/...` d�
 
 ### Sổ nhật ký
 
-`get_logbook` là dòng thời gian mà `GET /api/logbook` phục vụ (xem [LOGBOOK.md](LOGBOOK.md)): thay đổi trạng thái, lệnh ghi, chuyển trạng thái báo động, lần chạy tự động hóa và thay đổi cấu hình, mới nhất trước. Nó thu hẹp theo `entity`, theo `equipment`, theo `actor`, theo `kinds`, và theo `minutes` lùi lại (mặc định một ngày). `equipment` là một id, tên hoặc đường dẫn, và mọi thứ bên dưới, và tên khớp hai nút là một lỗi liệt kê cả hai. `actor` là một phần của tên, nên `mcp:` tìm mọi thứ mà bất kỳ agent nào đã làm. Trang còn tiếp phía sau kết thúc bằng việc nói cần truyền gì làm `before` cho trang kế. Với "chuyện gì xảy ra trước khi có lỗi" nó là `recent_events` tốt hơn: các thay đổi trạng thái của chính thiết bị nằm trong đó, và các dòng của Safe writes không xuất hiện hai lần.
+`get_logbook` là dòng thời gian mà `GET /api/logbook` phục vụ (xem [Logbook](/vi/iot/logbook/)): thay đổi trạng thái, lệnh ghi, chuyển trạng thái báo động, lần chạy tự động hóa và thay đổi cấu hình, mới nhất trước. Nó thu hẹp theo `entity`, theo `equipment`, theo `actor`, theo `kinds`, và theo `minutes` lùi lại (mặc định một ngày). `equipment` là một id, tên hoặc đường dẫn, và mọi thứ bên dưới, và tên khớp hai nút là một lỗi liệt kê cả hai. `actor` là một phần của tên, nên `mcp:` tìm mọi thứ mà bất kỳ agent nào đã làm. Trang còn tiếp phía sau kết thúc bằng việc nói cần truyền gì làm `before` cho trang kế. Với "chuyện gì xảy ra trước khi có lỗi" nó là `recent_events` tốt hơn: các thay đổi trạng thái của chính thiết bị nằm trong đó, và các dòng của Safe writes không xuất hiện hai lần.
 
 ### Script
 

@@ -7,7 +7,7 @@ description: "Donnez à HotLoop un projet Ignition Perspective. Chaque vue devie
 Une partie de cette page est plus récente que HotLoop core 4.33.1 : les [notes de version](/fr/releases/) disent ce que contient votre installation.
 :::
 
-Vos opérateurs conduisent déjà la ligne depuis un projet Ignition Perspective, et personne ne veut reconstruire chaque vue à la main. Remettez le projet à HotLoop et chaque vue arrive sous forme d'écran Glass. Chacun garde sa mise en page et ses composants, et ses couleurs et ses textes suivent toujours l'usine. Ses boutons écrivent, et ses faces avant, fenêtres contextuelles, navigation entre pages et contrôles de rôle restent tous. La ligne tourne depuis HotLoop Edge, Gateway ou IoT. Les anciens écrans sont des données du client, importées et jamais une partie du produit.
+Vos opérateurs conduisent déjà la ligne depuis un projet Ignition Perspective. Remettez le projet à HotLoop et chaque vue arrive sous forme d'écran Glass. Il garde sa mise en page, ses composants, et ses couleurs et ses textes qui suivent l'usine. Il garde ses boutons qui écrivent, ses faces avant et ses fenêtres contextuelles, sa navigation entre pages et ses contrôles de rôle. La ligne tourne depuis HotLoop Edge, Gateway ou IoT. Les anciens écrans sont des données du client, importées et jamais une partie du produit.
 
 ## Remettez le projet à HotLoop : un essai à blanc d'abord, puis l'import
 
@@ -18,7 +18,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` dit quel appareil HotLoop correspond à chaque fournisseur de tags Ignition. Par exemple, `[edge]Motor1/Sts_Run` est le tag `Motor1/Sts_Run` de l'appareil `plc-1`. Lancez-le d'abord avec `dryRun=true`, parce que le rapport dit tout et n'enregistre rien. Lancez-le ensuite sans. Il vérifie chaque écran et chaque tag avant d'enregistrer le premier : un import qui a un problème n'enregistre donc rien. La route est [`POST /api/dashboards/import/perspective`](/fr/iot/api/). Un agent dispose de `perspective_import` ([Accès des agents](/fr/iot/mcp/)), qui est un essai à blanc sauf indication contraire.
+`provider` dit quel appareil HotLoop correspond à chaque fournisseur de tags Ignition. Par exemple, `[edge]Motor1/Sts_Run` est le tag `Motor1/Sts_Run` de l'appareil `plc-1`. Lancez-le d'abord avec `dryRun=true` : le rapport dit tout et n'enregistre rien. Lancez-le ensuite sans. Il vérifie chaque écran et chaque tag avant d'enregistrer le premier : un import qui a un problème n'enregistre donc rien. La route est [`POST /api/dashboards/import/perspective`](/fr/iot/api/). Un agent dispose de `perspective_import` ([Accès des agents](/fr/iot/mcp/)), qui est un essai à blanc sauf indication contraire.
 
 L'import exige deux choses de l'installation. La première, ce sont les tags que les écrans lisent et écrivent, importés d'abord sur l'appareil : ceux du projet arrivent avec l'import de tags de l'appareil. La seconde, c'est un appareil pour chaque fournisseur. Chaque tag absent figure dans le rapport.
 
@@ -55,19 +55,19 @@ Rien n'est abandonné en silence. Le rapport liste, avec la vue et l'élément :
 * chaque image qui a été réduite pour tenir,
 * chaque fournisseur de tags sans appareil, et chaque tag qui n'est pas là.
 
-Il dit aussi ce qui est passé : vous voyez les éléments par type, les liaisons, les gestionnaires et les tags que les écrans écrivent. Il liste les niveaux de sécurité que vérifie le projet et combien d'endroits vérifient chacun.
+Il dit aussi ce qui est passé : les éléments par type, les liaisons et les gestionnaires. Il liste les niveaux de sécurité que vérifie le projet et combien d'endroits vérifient chacun. Il liste les tags que les écrans écrivent.
 
 ## L'import arme exactement les tags que vos boutons écrivent
 
-Les tags Ignition sont en lecture et écriture sauf indication contraire. HotLoop importe les tags d'un appareil en lecture seule et n'arme jamais quelques milliers de points d'un coup. L'import trouve les tags que les écrans écrivent en exécutant chaque gestionnaire avec les paramètres que lui donne son ouvreur : une face avant de moteur qui construit `devicePath/OCmd_Start` à partir du chemin avec lequel elle a été ouverte est donc trouvée. Aucun gestionnaire n'a besoin de nommer le tag en toutes lettres. Il marque exactement ces tags comme inscriptibles, et la réponse les liste sous `armed`. Un point d'un appareil découvert que personne n'a accepté n'est pas armé : acceptez donc l'appareil d'abord. Un tag qu'Ignition marque Read_Only reste en lecture seule.
+Les tags Ignition sont en lecture et écriture sauf indication contraire. HotLoop importe les tags d'un appareil en lecture seule, parce que quelques milliers de points ne doivent pas être armés d'un coup. L'import trouve les tags que les écrans écrivent en exécutant chaque gestionnaire avec les paramètres que lui donne son ouvreur. Une face avant de moteur construit `devicePath/OCmd_Start` à partir du chemin avec lequel elle a été ouverte : aucun gestionnaire ne le nomme donc en toutes lettres. L'import marque exactement ces tags comme inscriptibles. La réponse les liste sous `armed`. Un point d'un appareil découvert que personne n'a accepté n'est pas armé ; acceptez d'abord l'appareil. Un tag qu'Ignition marque Read_Only reste en lecture seule.
 
 Chaque écriture rencontre toujours la porte d'écriture, la plage du tag, le rôle et la piste d'audit. Un bouton n'est jamais un moyen de les contourner.
 
 ## Niveaux de sécurité
 
-L'`isAuthorized` d'Ignition vérifie les niveaux de sécurité d'une personne. HotLoop a les mêmes ([Authentification et utilisateurs](/fr/iot/authentication/)) : les niveaux sont nommés, une personne les détient, et un niveau est un chemin comme `Authenticated/Roles/Maintenance`. Une personne qui détient un niveau satisfait aussi les niveaux au-dessus sur son chemin.
+L'`isAuthorized` d'Ignition vérifie les niveaux de sécurité d'une personne. HotLoop a les mêmes ([Authentification et utilisateurs](/fr/iot/authentication/)). Une personne détient des niveaux nommés, comme le chemin `Authenticated/Roles/Maintenance`. Une personne qui détient un niveau satisfait aussi les niveaux au-dessus sur son chemin.
 
-L'import lit ce que demande la garde de chaque gestionnaire. Un tag qu'un gestionnaire n'écrit que pour une personne autorisée reçoit ces niveaux comme `writeLevels`. Le serveur refuse alors une écriture de quiconque n'en détient aucun, quels que soient l'écran ou le client qui l'a envoyée. Un technicien de maintenance obtient exactement les écritures de maintenance, et un opérateur obtient les écritures devant lesquelles aucune garde ne se tenait. Un admin détient tous les niveaux. Le rapport les liste sous `levelled`. Donnez à une personne ses niveaux dans Réglages, Utilisateurs, ou par `securityLevels` dans l'API. Les noms sont ceux que le projet utilise déjà.
+L'import lit ce que demande la garde de chaque gestionnaire. Un tag qu'un gestionnaire n'écrit que pour une personne autorisée reçoit ces niveaux comme `writeLevels`. Le serveur refuse alors une écriture sur lui de quiconque n'en détient aucun, quels que soient l'écran ou le client d'où vient l'écriture. Un technicien de maintenance obtient exactement les écritures de maintenance. Un opérateur obtient les écritures devant lesquelles aucune garde ne se tenait. Un admin détient tous les niveaux. Le rapport les liste sous `levelled`. Donnez à une personne ses niveaux dans Réglages, Utilisateurs, ou par `securityLevels` dans l'API. Les noms sont ceux que le projet utilise déjà.
 
 ## Ce que l'import laisse de côté
 

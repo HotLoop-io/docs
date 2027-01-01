@@ -3,13 +3,13 @@ title: "ヒストリアンのターゲット"
 description: "HotLoopが保持するすべての測定値を、工場のPostgreSQL、TimescaleDB、SQL Server、InfluxDB、MySQL、MariaDBにも書き出せます。"
 ---
 
-HotLoopは自前の履歴を保持しており、それは変わりません。ただ、工場にはすでにデータベースがあります。ITがバックアップし、パッチを当て、Power BIをつなぎ、監査で責任を負っているデータベースです。トレンドを見るためだけに当社のものへ乗り換える人はいません。だからHotLoopは履歴を相手側のデータベースにも書き出します。
+プラントにはすでにデータベースがあります。IT がバックアップし、パッチを当て、Power BI をつなぎ、監査で責任を持ちます。HotLoop も自分の履歴を持っており、それはそのまま残ります。トレンドのために 2 つ目のデータベースを導入する必要はないので、HotLoop は履歴をお使いのデータベースにも書き出します。
 
-内蔵ヒストリアンが保持するすべての測定値は、すべてのターゲットに送られます。同じ測定値が、同じ不感帯を通り、同じ品質で届きます。多くも少なくもありません。ターゲットから描いたトレンドとHotLoopで描いたトレンドは同じ行なので一致します。
+内蔵ヒストリアンが保持するすべての読み取り値は、すべてのターゲットに届きます。同じ読み取り値で、同じデッドバンドを通り、同じ品質です。ターゲットから描いたトレンドと HotLoop で描いたトレンドは、同じ行なので一致します。
 
-ターゲットはHotLoop IoT、Edge、Gatewayにあります。Relayにはありません。Relayにはターゲットに追いつかせるための自前の履歴がなく、リレーの役目は測定値をどこにでも書き出せるGatewayへ届けることだからです。
+ターゲットは HotLoop IoT、Edge、Gateway にあります。Relay には、ターゲットに追いつかせるための自前の履歴がありません。Relay の仕事は、読み取り値を Gateway に届けることで、Gateway はそれをどこにでも書けます。
 
-HotLoopが書き込めるデータベース:
+HotLoop は次のデータベースに書き込みます。
 
 | 種類 | 動作確認したバージョン | <span class="sr-only">詳細</span> |
 |---|---|---|
@@ -90,9 +90,9 @@ info     Historian target plant-pg caught up: 182211 readings taken between 2026
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- ポートの既定は 5432、テーブルは `hotloop_history` です。テーブルにはスキーマを付けられます(`history.hotloop`)。スキーマは存在している必要があります。 - データベースに TimescaleDB 拡張があれば、HotLoop が作るテーブルは `ts` のハイパーテーブルになります。ハイパーテーブルにできなかった場合、テーブルは通常のままで、すべての読み取り値を受け付け、システムログが理由を記録します。 - ログインに必要なのは、接続、初回のテーブル作成(または上の 6 列でご自身が作成)、そして挿入だけです。それ以外は不要です。テーブルを読めても挿入できないログインは、読み取り値を拒否するターゲットではなく、停止しているターゲットです。 - `useTls` はサーバー証明書を確認します(`sslmode=verify-full`)。`insecureSkipVerify` は確認せずに暗号化します(`sslmode=require`)。`useTls` がなければ接続は暗号化されません(`sslmode=disable`)。 - NaN と無限大はそのまま入ります。`double precision` が保持できるからです。 - ステートメントは準備されないので、データベースの前にトランザクションモードの PgBouncer があっても問題ありません。
+- ポートの既定は 5432、テーブルは `hotloop_history` です。テーブルにはスキーマを付けられます(`history.hotloop`)。スキーマは存在している必要があります。 - データベースに TimescaleDB 拡張があれば、HotLoop が作るテーブルは `ts` のハイパーテーブルになります。ハイパーテーブルにできなかった場合も、テーブルは通常のままですべての読み取り値を受け付け、システムログが理由を記録します。 - ログインに必要なのは、接続、初回のテーブル作成、そして挿入です。上の 6 列で、ご自身でテーブルを作ることもできます。ログインにそれ以上は要りません。テーブルを読めても挿入できないログインは、停止しているターゲットです。読み取り値を拒否するターゲットではありません。 - `useTls` はサーバー証明書を確認し(`sslmode=verify-full`)、`insecureSkipVerify` は確認せずに暗号化します(`sslmode=require`)。`useTls` がなければ接続は暗号化されません(`sslmode=disable`)。 - NaN と無限大はそのまま入ります。`double precision` が保持できるからです。 - ステートメントは準備されないので、データベースの前にトランザクションモードの PgBouncer があっても問題ありません。
 
-テーブルを自分で作成する場合は次のとおりです。
+ご自身でテーブルを作りたい場合は、次のとおりです。
 
 ```sql
 CREATE TABLE hotloop_history (
@@ -113,9 +113,9 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- ポートの既定は 1433、テーブルは `dbo` スキーマの `hotloop_history` です。前にスキーマを付けた名前(`history.hotloop`)はそのまま使われ、スキーマは存在している必要があります。 - データベースは存在している必要があります。HotLoop が作るのはテーブルで、データベースではありません。 - HotLoop が作るテーブルは、`ts` が `datetime2(6)`、名前が `nvarchar`、`value` が `float`、`string_val` が `nvarchar(max)` で、主キーは `(device_id, tag_name, ts)` です。この主キーのため、タグ名は最大 380 文字で、それより長いものは読み取り値として拒否され、その旨が通知されます。クラスター化キーは 900 バイトまでだからです。 - ログインに必要なのは、接続、初回のテーブル作成(またはその 6 列でご自身が作成)、そして挿入です。テーブルを読めても挿入できないログインは、読み取り値を拒否するターゲットではなく、停止しているターゲットです。 - **NaN と無限大は、時刻と品質つきで、数値なしで入ります。**SQL Server の `float` は保持できないので、読み取り値は存在し、`value` は NULL です。 - SQL Server はログイン自体を暗号化するので、パスワードが平文で流れることはありません。`useTls` は読み取り値も暗号化し、サーバー証明書を確認します。`insecureSkipVerify` は確認せずに暗号化します。 - すでにある読み取り値はスキップされるので、2 回送っても 1 行です。
+- ポートの既定は 1433、テーブルは `dbo` スキーマの `hotloop_history` です。前にスキーマを付けた名前(`history.hotloop`)はそのまま使われ、スキーマは存在している必要があります。 - データベースは存在している必要があります。HotLoop が作るのはテーブルで、データベースではありません。 - HotLoop が作るテーブルは、`ts` が `datetime2(6)`、名前が `nvarchar` です。`value` は `float`、`string_val` は `nvarchar(max)` で、主キーは `(device_id, tag_name, ts)` です。この主キーのため、タグ名は最大 380 文字です。それより長いものは、HotLoop が読み取り値として拒否し、その旨を通知します。クラスター化キーは 900 バイトまでだからです。 - ログインに必要なのは、接続、初回のテーブル作成、そして挿入です。その 6 列で、ご自身でテーブルを作ることもできます。テーブルを読めても挿入できないログインは、停止しているターゲットで、読み取り値を拒否するターゲットではありません。 - **NaN と無限大は、時刻と品質つきで、数値なしで入ります。**SQL Server の `float` は保持できないので、読み取り値は存在し、`value` は NULL です。 - SQL Server はログイン自体を暗号化するので、パスワードが平文で流れることはありません。`useTls` は読み取り値も暗号化し、サーバー証明書を確認します。`insecureSkipVerify` は確認せずに暗号化します。 - すでにある読み取り値はスキップされるので、2 回送っても 1 行です。
 
-テーブルを自分で作成する場合は次のとおりです。
+ご自身でテーブルを作りたい場合は、次のとおりです。
 
 ```sql
 CREATE TABLE dbo.hotloop_history (
@@ -136,11 +136,11 @@ CREATE TABLE dbo.hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-両方で1つの種類です。同じプロトコルを話し、ここでは同じステートメントを受け付け、どちらもテストスイートで実行されています。
+1 つの種類が両方をカバーします。同じプロトコルを話し、ここでは同じステートメントを受け付け、どちらもテストスイートで実行されています。
 
-- ポートの既定は 3306、テーブルは `hotloop_history` です。前にデータベースを付けた名前(`other.hotloop`)はそのまま使われます。データベースは存在している必要があり、HotLoop が作るのはテーブルで、データベースではありません。 - HotLoop が作るテーブルは InnoDB で、`ts` は UTC の `DATETIME(6)`、`value` は `DOUBLE`、`string_val` は `LONGTEXT`、主キーは `(device_id, tag_name, ts)` です。名前は `utf8mb4_bin` です。HotLoop のタグ名は大文字小文字を区別しますが、サーバーの既定の照合順序は区別せず、`Temp` と `TEMP` が 1 つのキーになってしまうからです。このキーのため、タグ名は最大 512 文字で、それより長いものは読み取り値として拒否され、その旨が通知されます。 - **テーブルができていれば、必要な権限は INSERT だけです。**HotLoop にテーブルを作らせたいなら、初回だけ CREATE も必要です。テーブルは読まず、UPDATE も要求してしまう `ON DUPLICATE KEY UPDATE` も使いません。すでにある読み取り値は主キーの重複になり、それはスキップされます。 - **NaN と無限大は、時刻と品質つきで、数値なしで入ります。**`DOUBLE` は保持できないので、`value` は NULL です。 - 誰かが追加した別の一意インデックスでの重複は、同じ読み取り値ではありません。チェック制約と同じく、拒否され、その旨が通知されます。 - `useTls` は暗号化し、サーバー証明書を確認します。`insecureSkipVerify` は確認せずに暗号化します。`useTls` がなくても、パスワードは平文で流れません(MySQL 8 の既定のログインは、サーバーの鍵で暗号化して送ります)。ただし途中の誰かがその鍵をすり替えられるので、プラント自身の回線にないものには `useTls` を指定してください。
+- ポートの既定は 3306、テーブルは `hotloop_history` です。前にデータベースを付けた名前(`other.hotloop`)はそのまま使われます。データベースは存在している必要があります。HotLoop が作るのはテーブルで、データベースではありません。 - HotLoop が作るテーブルは InnoDB です。`ts` は UTC の `DATETIME(6)`、`value` は `DOUBLE`、`string_val` は `LONGTEXT` で、主キーは `(device_id, tag_name, ts)` です。名前は `utf8mb4_bin` です。HotLoop のタグ名は大文字小文字を区別しますが、サーバーの既定の照合順序は区別せず、`Temp` と `TEMP` が 1 つのキーになってしまうからです。このキーのため、タグ名は最大 512 文字です。それより長いものは、HotLoop が読み取り値として拒否し、その旨を通知します。 - **テーブルができていれば、必要な権限は INSERT だけです。**HotLoop にテーブルを作らせたいなら、初回だけ CREATE も加えてください。HotLoop はテーブルを読まず、UPDATE も要求してしまう `ON DUPLICATE KEY UPDATE` も使いません。すでにある読み取り値は主キーの重複で、HotLoop はそれをスキップします。 - **NaN と無限大は、時刻と品質つきで、数値なしで入ります。**`DOUBLE` は保持できないので、`value` は NULL です。 - 誰かが追加した別の一意インデックスでの重複は、同じ読み取り値ではありません。HotLoop はチェック制約と同じく、それを拒否し、その旨を通知します。 - `useTls` は暗号化し、サーバー証明書を確認します。`insecureSkipVerify` は確認せずに暗号化します。`useTls` がなくても、パスワードは平文で流れません。MySQL 8 の既定のログインは、サーバーの鍵で暗号化して送ります。ただし途中の誰かがその鍵をすり替えられるので、プラント自身の回線にないものには `useTls` を指定してください。
 
-テーブルを自分で作成する場合は次のとおりです。
+ご自身でテーブルを作りたい場合は、次のとおりです。
 
 ```sql
 CREATE TABLE hotloop_history (
@@ -161,25 +161,19 @@ CREATE TABLE hotloop_history (
  "org":"plant","database":"hotloop","password":"<an API token>","useTls":true}
 ```
 
-同じターゲットが、通常のHTTP(`/api/v2/write`、line protocol、マイクロ秒のタイムスタンプ)でInfluxDB 2ともInfluxDB 3とも通信します。どちらも応答するため、固定するドライバーも選ぶものもありません。
+1 つのターゲットで InfluxDB 2 と InfluxDB 3 に、通常の HTTP(`/api/v2/write`、ラインプロトコル、マイクロ秒のタイムスタンプ)で接続します。どちらもこれに答えるので、固定するドライバーも、選ぶものもありません。
 
-- ポートの既定値はInfluxDB 2の8086です。InfluxDB 3は変更していなければ8181で待ち受けるため、ポートを指定してください。
-- `database`はbucketです。`org`はInfluxDB 2の組織で、InfluxDB 2では必須です。ないとすべての書き込みがその旨の400になり、ターゲットはそのメッセージとともに停止します。InfluxDB 3には組織がないため、省略してください。
-- `password`はAPIトークンです。bucket(InfluxDB 2)またはデータベース(InfluxDB 3)への書き込み権限が必要です。HotLoopはbucketを作成しません。bucketがなければ404となり、これは測定値の拒否ではなくターゲットの停止です。InfluxDB 3は、書き込まれるとデータベースを作成します。
-- `table`はmeasurementで、指定しなければ`hotloop_history`です。
-- 測定値は1つのポイントです。デバイスとタグはtagなので、HotLoopのタグ1つが1つのseriesになります。数値(`value`)またはテキスト(`string_val`)と品質(`quality`)はfieldです。同じ測定値を2回送ると上書きされます。
-- **NaNと無限大は、時刻と品質はそのままに、`value`フィールドなしで入ります。** Line protocolではこれらを書く方法がありません。
-- InfluxDBはフィールドの型を恒久的に固定します(2ではshardごと、3では列ごと)。ほかのものがすでに`string_val`に数値、`value`にテキストを書いていた場合、もう一方の種類のHotLoopの測定値は拒否され、カウントされ、システムログに名前が記録され、残りは書き込まれます。
-- 401または403(認識できないトークン、または書き込めないトークン)は拒否ではなくターゲットの停止です。何も捨てられず、トークンが正しくなった瞬間に測定値が書き込まれます。
-- `useTls`は`https`に切り替えて証明書を検証します。`insecureSkipVerify`は検証しません。
+- ポートの既定は 8086 で、InfluxDB 2 のものです。InfluxDB 3 は変更しなければ 8181 で待ち受けるので、ポートを指定してください。 - `database` はバケットです。`org` は InfluxDB 2 の組織で、InfluxDB 2 には必要です。なければすべての書き込みが 400 でその旨を返し、ターゲットはそのメッセージとともに停止します。InfluxDB 3 に組織はないので、省略してください。 - `password` は API トークンで、バケット(InfluxDB 2)またはデータベース(InfluxDB 3)への書き込み権限が必要です。HotLoop はバケットを作りません。バケットがなければ 404 で、読み取り値の拒否ではなく、ターゲットの停止です。InfluxDB 3 は、書き込まれるとデータベースを作ります。 - `table` は測定名で、指定しなければ `hotloop_history` です。 - 1 つの読み取り値は 1 つのポイントです。デバイスとタグはタグなので、HotLoop のタグ 1 つが 1 つの系列になります。数値(`value`)またはテキスト(`string_val`)と品質(`quality`)はフィールドです。同じ読み取り値を 2 回送っても、自分自身を上書きします。 - **NaN と無限大は、時刻と品質つきで、`value` フィールドなしで入ります。**ラインプロトコルでは書けないからです。 - InfluxDB はフィールドの型をずっと保持します(2 ではシャードごと、3 では列ごと)。別のものがすでに `string_val` に数値を、または `value` にテキストを書いていたとします。すると、もう一方の種類の HotLoop の読み取り値は拒否され、数えられ、システムログに名前が出ます。残りは入ります。 - 401 または 403 は、拒否ではなく、ターゲットの停止です。HotLoop が知らないトークンか、書き込めないトークンという意味です。HotLoop は何も捨てず、トークンが正しくなった瞬間に読み取り値が入ります。 - `useTls` は `https` に切り替えて証明書を確認し、`insecureSkipVerify` は確認しません。
 
 ### チャートから
 
-デプロイは自分の InfluxDB を名前で指定して、誰も設定で追加しなくて済むようにできます。チャートでは `historian.influx` で、`address`(host:port)、`database`(バケット)、`org`、API トークンを保持する `existingSecret` から成ります。既定でオンで、エッジパブリッシャーがブローカーを待つのと同じように、アドレスを待ちます。起動時に HotLoop は `historian.influx.id` の名前でターゲットを作ります。変更しなければ `influxdb` です。ターゲットがすでにあれば、HotLoop が更新します。チャートが指定するアドレス、バケット、組織、トークンはチャートが管理します。設定で誰かがオフにしたターゲットはオフのままです。EmberNET App Store の Unified namespace スターターがこれらを入力します。HotLoop と Grafana の隣にインストールする InfluxDB を使います。そのため、履歴は Grafana が読む場所に蓄積されます。
+デプロイで InfluxDB を指定できるので、誰も Settings で追加する必要はありません。チャートでは `historian.influx` で、`address`(host:port)、`database`(バケット)、`org`、API トークンを持つ `existingSecret` です。既定でオンで、エッジパブリッシャーがブローカーを待つのと同じく、アドレスを待ちます。起動時に、HotLoop は `historian.influx.id` で名付けたターゲットを作ります。変えなければ `influxdb` です。ターゲットがすでにあれば、HotLoop はそれを更新します。
+
+チャートは、名前を付けたもの、つまりアドレス、バケット、組織、トークンを管理します。Settings で誰かがオフにしたターゲットは、オフのままです。EmberNET App Store の Unified namespace スターターがこれらを埋めます。HotLoop と Grafana の隣にインストールされる InfluxDB を使うので、履歴は Grafana が読む場所に届きます。
 
 ## Kafka API(イベントストリーム)
 
-データベースではなくストリームです。ヒストリアンが保持するすべての測定値がKafkaのトピックに送られ、2つ目のトピックを指定すれば、HotLoopが自身のシステムログに書くすべての行(アラーム、デバイスの接続と切断、構成の変更)も送られます。Kafka APIを話すので、Apache Kafka、Redpanda、そのプロトコルに応答するほかのものも受け取れます。キューも、HotLoop自身の履歴からの追いつきも、「停止したブローカーは何も遅らせない」という点も、ほかのすべてのターゲットと同じです。
+Kafka ターゲットはデータベースではなくストリームです。ヒストリアンが保持するすべての読み取り値が、Kafka のトピックに届きます。2 つ目のトピックを与えれば、HotLoop が自身のシステムログに書くすべての行もそこに届きます。アラーム、デバイスの上下、設定変更が含まれます。Kafka API を話すので、Apache Kafka、Redpanda、そのプロトコルに答えるものなら何でも受け付けます。ほかのすべてのターゲットと同じキューと、HotLoop 自身の履歴からの同じ追いつきを使い、約束も同じです。ブローカーが止まっても、何も遅くなりません。
 
 ```json
 {"id":"plant-stream","name":"Plant event stream","kind":"kafka","address":"kafka1.plant.local:9093,kafka2.plant.local:9093",
@@ -187,18 +181,13 @@ CREATE TABLE hotloop_history (
  "options":{"sasl":"scram-sha-512","caCert":"-----BEGIN CERTIFICATE-----...","eventsTopic":"hotloop.events"}}
 ```
 
-- `address`はカンマ区切りのブローカーの一覧で、指定がなければポート9092です。開始には1つで十分です。残りがどこにあるかはブローカーが教えてくれます。
-- `table`は測定値用のトピックです(指定しなければ`hotloop.tags`)。`options.eventsTopic`はイベント用のトピックで、フォームからターゲットを追加した場合やAPI呼び出しで省略した場合は`hotloop.events`、空にするとイベントなしです。2つを同じトピックにすることはできません。
-- トピックがなければ、HotLoopがブローカー自身の既定のパーティションとレプリケーションで作成します。トピックを作れないログインは、ブローカーが示す理由とともに停止したターゲットになるため、そのログインで作れない場合は先に作成しておいてください。
-- `options.sasl`は`scram-sha-512`、`scram-sha-256`、`plain`のいずれかで、`username`と`password`を使います。PLAINはパスワードをそのまま送るため、HotLoopは`useTls`なしでは拒否します。ブローカーが断ったログインは**停止**で、状態に「the broker refused the login」と表示され、「測定値の拒否」と表示されることはありません。
-- `useTls`はブローカーの証明書を検証します。自前のCAで署名された場合は、そのCAをPEMとして`options.caCert`に指定してください。`insecureSkipVerify`は検証せずに暗号化します。
-- 相互 TLS、Kerberos、OAuth、スキーマレジストリも同じ方法で設定します。すぐ下のセクションを参照してください。
+- `address` はブローカーのカンマ区切りの一覧で、指定しなければポートは 9092 です。ブローカーが残りの場所を教えてくれるので、出発点は 1 つで足ります。 - `table` は読み取り値のトピックです(指定しなければ `hotloop.tags`)。`options.eventsTopic` はイベントのトピックです。フォームからターゲットを追加するか、API 呼び出しで省略すると `hotloop.events` です。空にするとイベントなしです。2 つを同じトピックにはできません。 - トピックがなければ HotLoop が作ります。パーティションとレプリケーションはブローカー自身の既定です。トピックを作れないログインは、ブローカーの理由とともに停止したターゲットです。作れない場合は、先にトピックを作ってください。 - `options.sasl` は `scram-sha-512`、`scram-sha-256`、`plain` のいずれかで、`username` と `password` を伴います。PLAIN はパスワードをそのまま送るので、HotLoop は `useTls` なしでは拒否します。ブローカーが断ったログインは**停止**で、ステータスに「the broker refused the login」と出ます。「読み取り値の拒否」にはなりません。 - `useTls` はブローカーの証明書を確認し、自前の CA の証明書は `options.caCert` に PEM で入れます。`insecureSkipVerify` は確認せずに暗号化します。 - 相互 TLS、Kerberos、OAuth、スキーマレジストリは、以下のセクションで同じように設定します。
 
 ### サインイン
 
-この一覧のものはすべて、ほかと同じフォーム(設定、ヒストリアンターゲット)と同じ API ボディにあります。シークレットは書き込まれるだけで読み戻されません。API は保存されているものを示し(`secretsSet`)、更新で省いたシークレットはそのまま残り、`""` を指定すると消えます。パスワードと同じく、`HOTLOOP_SECRET_KEY_FILE` の鍵で封印されます。
+ここにあるものはすべて、ほかと同じフォーム(Settings、Historian targets)と、同じ API ボディにあります。HotLoop はシークレットを書き込み、読み返すことはなく、API は保存されているものを示します(`secretsSet`)。更新で省略したシークレットはそのままで、`""` で消えます。HotLoop は、パスワードと同じく、`HOTLOOP_SECRET_KEY_FILE` の鍵でそれらを封印します。
 
-**相互 TLS。** すべてのクライアントに証明書を求めるブローカー(`ssl.client.auth=required`)向けです。クライアント証明書とその後ろのチェーンを PEM で `options.clientCert` に、鍵を `secrets.clientKey` に入れてください。SASL ログインを重ねても重ねなくても動作し、`useTls` が必要です。証明書を求めたのに受け取れなかったブローカーは、ブローカー自身の言葉(`tls: certificate required`)とともに **down** になります。
+**相互 TLS。**すべてのクライアントに証明書を求めるブローカー(`ssl.client.auth=required`)に使います。クライアント証明書と、その背後のチェーンを、PEM で `options.clientCert` に入れ、その鍵を `secrets.clientKey` に入れます。SASL ログインの有無にかかわらず動き、`useTls` が必要です。証明書を求めるのに受け取れないブローカーは、そのブローカー自身の言葉(`tls: certificate required`)とともに**停止**です。
 
 ```json
 {"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
@@ -214,7 +203,7 @@ CREATE TABLE hotloop_history (
  "secrets":{"keytab":"BQIAAAA..."}}
 ```
 
-**OAuth (SASL/OAUTHBEARER)。** `options.sasl` は `oauthbearer` です。HotLoop は、お使いの ID プロバイダー(Keycloak、Entra ID、Okta など、クライアントクレデンシャルグラントを持つもの)のクライアントです。`username` はクライアント id、`options.oauthTokenUrl` はトークンエンドポイント、`secrets.oauthSecret` はクライアントシークレット、`options.oauthScope` は省略可能なスコープです。HotLoop は接続がサインインするときにトークンを取得し、期限が近づくまで保持します。ベアラートークンは読んだ人にとってパスワードと同じ価値があるため、`useTls` が必要です。ID プロバイダーが拒否したシークレットは、その応答とともにターゲットを **down** にし、ブローカーが受け付けないトークンはブローカー側の問題です。
+**OAuth(SASL/OAUTHBEARER)。**`options.sasl` を `oauthbearer` にします。HotLoop はお使いの ID プロバイダーのクライアントで、クライアントクレデンシャルグラントに対応するものなら動きます(Keycloak、Entra ID、Okta)。`username` はクライアント ID、`options.oauthTokenUrl` はトークンエンドポイントです。`secrets.oauthSecret` はクライアントシークレットで、`options.oauthScope` は任意のスコープです。HotLoop は接続がサインインするときにトークンを取得し、期限が近づくまで保持します。ベアラートークンは読んだ人にとってパスワードと同じなので、`useTls` が必要です。ID プロバイダーが断ったシークレットは、その答えとともに**停止**です。ブローカーが受け付けないトークンは、ブローカー側の問題です。
 
 ```json
 {"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
@@ -226,10 +215,7 @@ CREATE TABLE hotloop_history (
 
 `options.registryUrl` を指定すると、レコードは Confluent のシリアライザーが書くのと同じ方式でスキーマを番号で持つため、Confluent 自身のコンシューマー、ksqlDB、Flink、Spark、kcat が、こちらのコードなしで読めます。Confluent の REST API を話すあらゆるレジストリで動作します。Confluent Schema Registry、Apicurio Registry(`/apis/ccompat/v7` のアドレス)、Karapace、Redpanda のレジストリです。
 
-- `options.registryFormat` は `avro`(レジストリ URL があれば既定)、`json`(JSON Schema)、`protobuf` のいずれかです。
-- `options.registryUser` と `secrets.registryPassword` は、レジストリにある場合の基本ログインです。
-- HotLoop は、ターゲットが接続するたびに、スキーマを `<topic>-value`(レジストリの既定のサブジェクト名)の下に登録します。レジストリにすでにあるものを登録しても何も起きません。サブジェクトにこのスキーマと互換性のないスキーマがある場合、誰も読めないレコードを書くのではなく、レジストリの言葉とともにターゲットが **down** になります。
-- `https` の場合、ターゲットの `caCert` と `insecureSkipVerify` はレジストリにも適用されます。
+- `options.registryFormat` は `avro`(レジストリの URL があれば既定)、`json`(JSON Schema)、`protobuf` のいずれかです。 - `options.registryUser` と `secrets.registryPassword` は、レジストリにあればその基本ログインです。 - HotLoop は、ターゲットが接続するたびに、スキーマを `<topic>-value`(レジストリの既定のサブジェクト名)で登録します。レジストリがすでに持っているものを登録しても、何も起きません。サブジェクトが、このスキーマと衝突するスキーマを持っていれば、ターゲットはレジストリの言葉とともに**停止**です。誰も読めないレコードは書きません。 - `https` では、ターゲットの `caCert` と `insecureSkipVerify` はレジストリにも適用されます。
 
 各レコードの値はワイヤーフォーマットです。バイト `0`、レジストリからの 4 バイトのスキーマ id(ビッグエンディアン)、Protobuf ならメッセージインデックス `0`、そしてペイロード(Avro バイナリ、Protobuf、JSON Schema の場合は上と同じ JSON)です。キーは引き続き `deviceId/tag` です。`content-type` は `application/avro`、`application/x-protobuf`、`application/json` のいずれかです。
 
@@ -237,7 +223,7 @@ CREATE TABLE hotloop_history (
 
 Avro は [hamba/avro](https://github.com/hamba/avro)(MIT)の上に作った HotLoop 独自のエンコーダーで、Protobuf は Go の protobuf ライブラリのワイヤーエンコーディングで書き出します。
 
-**測定値のトピックに入る内容。** 測定値1件につきJSONオブジェクト1つで、キーは`deviceId/tag`です。これにより1つのタグの測定値が1つのパーティション内で順序を保ちます。
+**読み取り値のトピックに届くもの。**HotLoop は、読み取り値ごとに JSON オブジェクトを 1 つ書きます。キーは `deviceId/tag` なので、1 つのタグの読み取り値は 1 つのパーティションで順序が保たれます。
 
 ```json
 {"ts":"2026-10-31T12:00:00.123456Z","deviceId":"press-01","tag":"Zone1_Temp","value":21.5,"quality":"good","unit":"°C"}
@@ -245,61 +231,48 @@ Avro は [hamba/avro](https://github.com/hamba/avro)(MIT)の上に作った HotL
 {"ts":"2026-10-31T12:00:00Z","deviceId":"press-01","tag":"Speed","value":null,"nonFinite":"NaN","quality":"bad"}
 ```
 
-数値は`value`、テキストは`text`で`value`はnullです。JSONはNaNや無限大を表せないため、それらは`nonFinite`(`NaN`、`+Inf`、`-Inf`)で示され、`value`はnullです。この形式には項目が追加されるだけで、変更されることはありません。ヘッダーは`hotloop-type: reading`と`content-type: application/json`です。レコード自体のタイムスタンプは生成された時刻で、測定値の時刻は`ts`です。
+数値は `value` で、テキストは `text` で `value` は null です。JSON は NaN や無限大を運べないので、それらは `nonFinite`(`NaN`、`+Inf`、`-Inf`)で示され、`value` は null です。HotLoop はここにフィールドを足すだけで、変えることはありません。ヘッダーは `hotloop-type: reading` と `content-type: application/json` です。レコード自身のタイムスタンプは作られた時刻で、読み取りの時刻は `ts` です。
 
-**イベントのトピックに入る内容。** システムログ1行につきJSONオブジェクト1つで、キーはその件名(件名がなければカテゴリ)、`hotloop-type: event`です。
+**イベントのトピックに届くもの。**HotLoop は、システムログの 1 行ごとに JSON オブジェクトを 1 つ書きます。キーはそのサブジェクトで、なければカテゴリーです。ヘッダーは `hotloop-type: event` です。
 
 ```json
 {"at":"2026-10-31T12:00:00.456Z","severity":"warning","category":"alarm","subject":"press-01/Zone1_Temp",
  "actor":"system","message":"Zone 1 is over 250","detail":{"limit":250,"value":251.5}}
 ```
 
-`detail`は、その行が持っていたJSONをそのままJSONとして、JSONでなかった場合はテキストとして入れたものです。ヒストリアンのターゲット自体に関する行は除外されます。そうしないと、停止したブローカーが自分自身の停止を自分に報告することになるからです。
+`detail` は、その行が運んでいた JSON をそのまま JSON として、JSON でなければテキストとして入れたものです。HotLoop は、ヒストリアンのターゲット自身についての行を除きます。止まったブローカーが、自分自身に自分の停止を報告することになるからです。
 
-**少なくとも1回の配信であり、イベントはベストエフォートです。**
-- 測定値: 配信は同期済みのすべてのレプリカが確認し、停止後の追いつきはすでに送った分と重なるため、測定値が2回届くことがあります。`deviceId`、`tag`、`ts`で重複を特定でき、気になるコンシューマーは繰り返しを捨てます。ブローカーに届かなかった測定値は送るべき分として残り、データベースの場合と同様に、HotLoop自身の履歴から送られます。
-- イベントはライブのフィードです。追いつくための履歴はないため、ブローカーが不在の間や、バッファが満杯になった後に生成されたイベントは失われ、ターゲットの状態がそれをカウントし(`eventsLost`)、設定カードに表示されます。
-- 書き込みの途中でブローカーが消えると、25秒以内にターゲットが**停止**となり、その書き込みに含まれていた測定値は送るべき分として残ります。(franz-goは、届かなかったことを証明できない書き込みを永遠に待つことになるため、HotLoopはあきらめさせています。そのため重複が起こりえます。)
-- ブローカーが決して受け付けない測定値(メッセージの上限を超える大きさ)は単独で拒否され、カウントされ、システムログに名前が記録され、同じバッチの残りはそのまま送られます。
+**読み取り値は少なくとも 1 回、イベントはベストエフォートです。** - 読み取り値:ブローカーの同期レプリカがすべて配信を確認します。停止後の追いつきは、先に出たものと重なるので、読み取り値が 2 回届くことがあります。`deviceId`、`tag`、`ts` が重複を示し、気にする消費者は繰り返しを捨てます。ブローカーに届かなかった読み取り値は未送信として残り、データベースと同じく、HotLoop 自身の履歴から送られます。 - イベントはライブのフィードで、追いつくための履歴がありません。ブローカーが不在の間、またはバッファが満杯のときに作られたものは失われます。ターゲットのステータスが数え(`eventsLost`)、Settings のカードがそう伝えます。 - 書き込みの途中で消えたブローカーは、25 秒以内にターゲットを**停止**にします。その書き込みの読み取り値は未送信です。そうでなければ franz-go は、届かなかったと証明できない書き込みを永遠に待ちます。HotLoop はそれをあきらめさせるので、重複がありえます。 - メッセージより大きな読み取り値は、ブローカーが決して受け付けません。HotLoop は自分で拒否し、数え、システムログに名前を出します。同じバッチの残りは送られます。
 
 ## Azure Event Hubs と Microsoft Fabric
 
-Azure Event Hubs へ、またカスタムエンドポイント経由で Microsoft Fabric Eventstream へ読み取り値を送ります。どちらもポート 9093 の Kafka API で応答します。種類は `eventhubs` と `fabric` の 2 つです。上記のすべてがそのまま当てはまります。トピック上の同じ JSON、同じキュー、同じキャッチアップ、同じ at-least-once です。これらが代わりに決めてくれるのはログインです。
+読み取り値を Azure Event Hubs に、またはカスタムエンドポイント経由で Microsoft Fabric Eventstream に送れます。どちらもポート 9093 の Kafka API で答えます。種類は `eventhubs` と `fabric` の 2 つです。上に書いたことはすべて当てはまります。トピック上の JSON、キュー、追いつき、少なくとも 1 回の約束は同じです。これらの種類が代わりに決めるのは、ログインです。
 
 ```json
 {"id":"cloud","name":"Plant to Azure","kind":"eventhubs",
  "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
 ```
 
-- パスワードは、Azure がイベントハブ用に発行する**接続文字列**です。Settings、Shared access policies にあります。Fabric の場合は Eventstream のカスタムエンドポイント、Kafka タブです。HotLoop は `Endpoint=` から名前空間を、`EntityPath=` からハブを読むため、文字列だけでターゲットが完成します。文字列が名前空間のものであるときは、`address`(`name.servicebus.windows.net`)と `table`(ハブ)も指定してください。その文字列には `EntityPath` がありません。
-- TLS はオン、ログインはユーザー `$ConnectionString` での SASL PLAIN、ポートは 9093 です。これらの種類ではどれも変更できず、`insecureSkipVerify` は無視されます。
-- **イベントハブが存在している必要があります。** Kafka クライアントが要求しても Azure はハブを作らないため、HotLoop も作ろうとしません。ハブがなければターゲットは「there is no event hub named ...」を示してダウンします。ハブを作れば自動的につながります。
-- システムログのフィード(`eventsTopic`)は、API で自分で作った 2 つ目のハブを指定しない限りオフです。
-- プロデューサーはすべてのレプリカに確認を求め、冪等な書き込みは求めません。再試行は 2 回届くことがあり、ストリームがすでにそう示しています。`deviceId`、`tag`、`ts` がそれを特定します。
-- **Send** を持つ共有アクセスポリシーがあれば十分です。Basic 層の名前空間には Kafka エンドポイントがそもそもありません(Azure の制限)。Standard 以上を使ってください。
+- パスワードは、Azure がイベントハブに対して出す**接続文字列**です。Settings の Shared access policies にあります。Fabric では、Eventstream のカスタムエンドポイントの Kafka タブです。HotLoop は `Endpoint=` から名前空間を、`EntityPath=` からハブを読むので、文字列だけで 1 つのターゲットになります。文字列が名前空間のもので `EntityPath` がないときは、`address`(`name.servicebus.windows.net`)と `table`(ハブ)も指定してください。 - TLS はオン、ログインはユーザー `$ConnectionString` の SASL PLAIN、ポートは 9093 です。これらの種類では、どれも変えられず、`insecureSkipVerify` は無視されます。 - **イベントハブは存在している必要があります。**Kafka クライアントが求めても Azure は作らないので、HotLoop も作ろうとしません。ハブがなければ、ターゲットは「there is no event hub named ...」とともに停止です。ハブを作れば、自動的に接続します。 - システムログのフィード(`eventsTopic`)は、作った 2 つ目のハブを API で指定しない限りオフです。 - プロデューサーはすべてのレプリカに確認を求めます。冪等な書き込みは求めません。再試行は 2 回届くことがあり、ストリームはそれをすでに示しています。`deviceId`、`tag`、`ts` が重複を示します。 - **Send** 権限の共有アクセスポリシーがあれば足ります。Basic 階層の名前空間には Kafka エンドポイントがまったくない(Azure の制限)ので、Standard 以上を使ってください。
 
-**検証済み:** ログイン、接続文字列、存在しないハブ、そしてターゲット契約の全体(停止、再起動、ハングしたブローカー、保持)。根拠は、TLS、`$ConnectionString` ログイン、トピック自動作成オフの実際の Apache Kafka 4.4.0 です。**次に:** 同じ契約を Azure Event Hubs の名前空間と Fabric Eventstream で実行します。
+**確認済み:**ログイン、接続文字列、存在しないハブ、ターゲットの契約を、Apache Kafka 4.4.0 に対して確認しました。契約は、停止、再起動、ハングしたブローカー、保持期間をカバーします。ブローカーは、TLS、`$ConnectionString` ログイン、トピックの自動作成オフで動かしました。**次:**同じ契約を Azure Event Hubs の名前空間と Fabric Eventstream に対して実行します。
 
 ## Amazon S3 と S3 互換ストア
 
-読み取り値を、Amazon S3 またはその API を話すものにオブジェクトとして書き込みます。EmberNET が自前で運用するストアの Garage、MinIO、Ceph、Wasabi、Cloudflare R2 が対象です。バッチごとに 1 オブジェクト、改行区切りの JSON で、1 行に 1 件の読み取り値です。Kafka の種類がトピックに載せるものと同じ JSON です(上を参照)。そのため、一方を読めるものは他方も読めます。Athena、Fabric、Spark、DuckDB は、そのまま読み取れます。
+読み取り値を、Amazon S3 またはその API を話すものにオブジェクトとして書き込めます。Garage(EmberNET が自前で運用するストア)、MinIO、Ceph、Wasabi、Cloudflare R2 を含みます。各バッチは、1 行に 1 つの読み取り値の、改行区切り JSON の 1 オブジェクトです。Kafka の種類がトピックに置くのと同じ JSON です(上を参照)。そのため、一方を読むものは他方も読み、Athena、Fabric、Spark、DuckDB はどれもそのまま読めます。
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
  "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
 ```
 
-- `address` はエンドポイントです。空にすると `options.region` の Amazon S3(`s3.us-east-2.amazonaws.com`、TLS)になります。自前のストアは `host:port` で、構成に合わせて `useTls` をオンまたはオフにします。Amazon のエンドポイントはバケットをホスト名に入れて指定します。それ以外のエンドポイントはパスに入れ、Garage と MinIO が求めるのはこの形です。
-- `database` はバケット、`table` はその中のフォルダーです(指定しなければ `hotloop`)。バケットは存在している必要があります。HotLoop はバケットを作りません。
-- `username` はアクセスキー id、`password` はシークレットアクセスキーです。キーには `s3:PutObject` と `s3:ListBucket` が必要です(HotLoop は接続時にバケットを確認し、書き込みます)。
-- `options.region` はリクエストに署名するリージョンで、指定しなければ `us-east-1` です。Garage は設定されたリージョンにしか応答せず、そのことを伝えます。
-- 独自の証明書を持つストアの CA は、Kafka と同じく `options.caCert` に入れます。
+- `address` はエンドポイントです。空なら、`options.region` の Amazon S3(`s3.us-east-2.amazonaws.com`、TLS 経由)です。自前のストアは `host:port` で、`useTls` はその設定どおりにオンかオフにします。Amazon 自身のエンドポイントは、バケットをホスト名に入れます。ほかのエンドポイントはパスに入れ、Garage と MinIO はそれを求めます。 - `database` はバケット、`table` はその中のフォルダーです(指定しなければ `hotloop`)。バケットは存在している必要があります。HotLoop は作りません。 - `username` はアクセスキー ID、`password` はシークレットアクセスキーです。キーには `s3:PutObject` と `s3:ListBucket` が必要です。HotLoop は接続時にバケットを確認し、書き込むからです。 - `options.region` は、リクエストを署名するリージョンで、指定しなければ `us-east-1` です。Garage は、設定されたものにしか答えず、そう伝えます。 - 自前の証明書を持つストアの CA は、Kafka と同じく `options.caCert` に入れます。
 
-**キーの形:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`。フォルダーと時間はバッチの最初の読み取り値のものです(UTC)。末尾はバッチ自身のハッシュの 16 進 8 桁です。同じバッチを 2 回送ると、同じキーになり、自分自身を置き換えます。停止後のキャッチアップは、ライブで送られた分と重なります。重なるだけのバッチは別のオブジェクトになります。そのため、Kafka の種類と同じく、ストリームは at-least-once です。重複は `deviceId`、`tag`、`ts` で特定できます。`dt=` と `hh=` のフォルダーは、Athena と Spark がパーティションとして読むものです。
+**キーの形:**`hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`。フォルダーと時間は、バッチの最初の読み取り値のもの(UTC)です。末尾は、バッチ自身のハッシュの 16 進数 8 桁です。同じバッチを 2 回送れば同じキーで、自分自身を置き換えます。停止後の追いつきは、ライブで出たものと重なります。重なるだけのバッチは別のオブジェクトなので、Kafka の種類と同じく、ストリームは少なくとも 1 回です。`deviceId`、`tag`、`ts` が重複を示します。`dt=` と `hh=` のフォルダーは、Athena と Spark がパーティションとして読むものです。
 
-誤ったキーは、ターゲットがダウンした状態です。誤ったシークレット、誤ったリージョン、存在しないバケットも同じです。ステータスに S3 が返した内容が表示されます。HotLoop に Amazon SDK は入っていません。リクエストは HotLoop 自身が Signature Version 4 で署名します。テストで、署名処理を Amazon 自身の計算例と照合します。
+間違ったキーは、ターゲットの停止です。間違ったシークレット、間違ったリージョン、存在しないバケットも同じです。ステータスには S3 が言ったことが出ます。HotLoop に Amazon SDK は入っていません。HotLoop は Signature Version 4 で自分でリクエストに署名し、そのテストは署名器を Amazon 自身の例と突き合わせています。
 
-**検証済み:** ターゲット契約の全体(停止、再起動、ハングしたストア、保持)、ログインとリージョンの拒否、読み戻した全オブジェクトです。根拠は Garage 2.4.1 です。署名処理は Amazon のドキュメントにある 2 つの例で確認しました。**次に:** 同じ契約を Amazon S3 そのもので実行します。
+**確認済み:**ターゲットの契約全体、ログインとリージョンの拒否、書き込まれたすべてのオブジェクトの読み戻しを、Garage 2.4.1 に対して確認しました。契約は、停止、再起動、ハングしたストア、保持期間をカバーします。署名器は、Amazon のドキュメントにある 2 つの例で確認しました。**次:**同じ契約を Amazon S3 自体に対して実行します。
 
 HotLoop は [franz-go](https://github.com/twmb/franz-go)(BSD-3-Clause)を通じて Kafka API を話します。Kerberos は [gokrb5](https://github.com/jcmturner/gokrb5)(寛容なライセンス)上のパッケージ、OAuth トークンは golang.org/x/oauth2(BSD-3-Clause)を使い、すべて `NOTICE` に明記されています。バイナリは約 5 MiB 増えました。
 

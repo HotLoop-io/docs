@@ -131,7 +131,7 @@ Det går gjennom `entity.Services`, den samme kjøreren som `POST /api/services/
 
 ### Loggboken
 
-`get_logbook` er tidslinjen `GET /api/logbook` serverer (se [LOGBOOK.md](LOGBOOK.md)): tilstandsendringer, skrivinger, alarmoverganger, automatiseringskjøringer og konfigurasjonsendringer, nyeste først. Den avgrenser etter `entity`, etter `equipment`, etter `actor`, etter `kinds` og etter `minutes` tilbake (standard ett døgn). En `equipment` er en id, et navn eller en sti, og alt under den, og et navn som matcher to noder, er en feil som lister begge. En `actor` er en del av navnet, så `mcp:` finner alt en hvilken som helst agent gjorde. En side med mer etter seg ender med å si hva som skal sendes som `before` for neste. For «hva skjedde før dette gikk galt» er den den bedre `recent_events`: utstyrets egne tilstandsendringer står i den, og Safe writes' linjer står ikke der to ganger.
+`get_logbook` er tidslinjen `GET /api/logbook` serverer (se [Logbook](/nb/iot/logbook/)): tilstandsendringer, skrivinger, alarmoverganger, automatiseringskjøringer og konfigurasjonsendringer, nyeste først. Den avgrenser etter `entity`, etter `equipment`, etter `actor`, etter `kinds` og etter `minutes` tilbake (standard ett døgn). En `equipment` er en id, et navn eller en sti, og alt under den, og et navn som matcher to noder, er en feil som lister begge. En `actor` er en del av navnet, så `mcp:` finner alt en hvilken som helst agent gjorde. En side med mer etter seg ender med å si hva som skal sendes som `before` for neste. For «hva skjedde før dette gikk galt» er den den bedre `recent_events`: utstyrets egne tilstandsendringer står i den, og Safe writes' linjer står ikke der to ganger.
 
 ### Skript
 

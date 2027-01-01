@@ -131,7 +131,7 @@ Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-
 
 ### 로그북
 
-`get_logbook`은 `GET /api/logbook`이 제공하는 타임라인입니다([LOGBOOK.md](LOGBOOK.md) 참조). 상태 변경, 쓰기, 알람 전이, 자동화 실행, 설정 변경이 최신순으로 나옵니다. `entity`, `equipment`, `actor`, `kinds`, 거슬러 올라갈 `minutes`(기본값 하루)로 좁힙니다. `equipment`는 id, 이름, 또는 경로이며 그 아래의 모든 것을 포함하고, 두 노드에 일치하는 이름은 오류이며 둘 다 나열됩니다. `actor`는 이름의 일부이므로 `mcp:`는 어떤 에이전트가 한 모든 일을 찾습니다. 뒤에 더 있는 페이지는 다음에 `before`로 무엇을 넘길지 알려 주며 끝납니다. "이 일이 잘못되기 전에 무슨 일이 있었나"를 알려면 `recent_events`보다 이쪽이 낫습니다. 설비 자체의 상태 변경이 들어 있고, Safe writes의 줄이 두 번 나오지 않습니다.
+`get_logbook`은 `GET /api/logbook`이 제공하는 타임라인입니다([로그북](/ko/iot/logbook/) 참조). 상태 변경, 쓰기, 알람 전이, 자동화 실행, 설정 변경이 최신순으로 나옵니다. `entity`, `equipment`, `actor`, `kinds`, 거슬러 올라갈 `minutes`(기본값 하루)로 좁힙니다. `equipment`는 id, 이름, 또는 경로이며 그 아래의 모든 것을 포함하고, 두 노드에 일치하는 이름은 오류이며 둘 다 나열됩니다. `actor`는 이름의 일부이므로 `mcp:`는 어떤 에이전트가 한 모든 일을 찾습니다. 뒤에 더 있는 페이지는 다음에 `before`로 무엇을 넘길지 알려 주며 끝납니다. "이 일이 잘못되기 전에 무슨 일이 있었나"를 알려면 `recent_events`보다 이쪽이 낫습니다. 설비 자체의 상태 변경이 들어 있고, Safe writes의 줄이 두 번 나오지 않습니다.
 
 ### 스크립트
 

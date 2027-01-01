@@ -7,7 +7,7 @@ description: "Entregue a HotLoop un proyecto Ignition Perspective. Cada vista pa
 Una parte de esta página es más nueva que HotLoop core 4.33.1, así que las [notas de versión](/es/releases/) dicen qué contiene su instalación.
 :::
 
-Sus operadores ya manejan la línea desde un proyecto de Ignition Perspective, y nadie quiere reconstruir cada vista a mano. Entregue el proyecto a HotLoop y cada vista llega como una pantalla Glass. Cada una conserva su diseño y sus componentes, y sus colores y textos siguen a la planta. Sus botones escriben, y se mantienen sus faceplates, ventanas emergentes, navegación entre páginas y comprobaciones de rol. La línea funciona con HotLoop Edge, Gateway o IoT. Las pantallas viejas son datos del cliente, importadas y nunca parte del producto.
+Sus operadores ya manejan la línea desde un proyecto de Ignition Perspective. Entregue el proyecto a HotLoop, y cada vista llega como una pantalla Glass. Conserva su disposición, sus componentes, y los colores y textos que siguen a la planta. Conserva sus botones que escriben, sus faceplates y ventanas emergentes, su navegación entre páginas y sus comprobaciones de rol. La línea funciona desde HotLoop Edge, Gateway o IoT. Las pantallas antiguas son datos del cliente, importados y nunca parte del producto.
 
 ## Entregue el proyecto a HotLoop: primero una prueba en seco y luego la importación
 
@@ -18,7 +18,7 @@ curl -X POST -H "Authorization: Bearer $TOKEN" --data-binary @gateway.gwbk \
   'https://gateway/api/dashboards/import/perspective?provider=edge:plc-1&dryRun=true'
 ```
 
-`provider` dice qué dispositivo de HotLoop es cada proveedor de tags de Ignition. Por ejemplo, `[edge]Motor1/Sts_Run` es el tag `Motor1/Sts_Run` en el dispositivo `plc-1`. Ejecútela primero con `dryRun=true`, porque el informe lo dice todo y no guarda nada. Luego ejecútela sin ella. Comprueba cada pantalla y cada tag antes de guardar la primera, así que una importación con cualquier problema no guarda nada. La ruta es [`POST /api/dashboards/import/perspective`](/es/iot/api/). Un agente tiene `perspective_import` ([Acceso para agentes](/es/iot/mcp/)), que es una prueba en seco salvo que se diga otra cosa.
+`provider` dice qué dispositivo de HotLoop es cada proveedor de tags de Ignition. Por ejemplo, `[edge]Motor1/Sts_Run` es el tag `Motor1/Sts_Run` del dispositivo `plc-1`. Ejecútelo primero con `dryRun=true`. El informe lo dice todo y no guarda nada. Después ejecútelo sin él. Comprueba cada pantalla y cada tag antes de guardar la primera. Una importación con cualquier problema no guarda nada. La ruta es [`POST /api/dashboards/import/perspective`](/es/iot/api/). Un agente tiene `perspective_import` ([Acceso de agentes](/es/iot/mcp/)), que es una ejecución en seco salvo que diga otra cosa.
 
 La importación necesita dos cosas de la instalación. La primera son los tags que las pantallas leen y escriben, importados antes en el dispositivo. Los tags del proyecto llegan con la importación de tags del dispositivo. La segunda es un dispositivo para cada proveedor. Todo tag que no esté aparece en el informe.
 
@@ -55,19 +55,19 @@ Nada se descarta en silencio. El informe lista, con la vista y el elemento:
 * cada imagen que se redujo para encajar,
 * cada proveedor de tags sin dispositivo, y cada tag que no está aquí.
 
-También dice qué llegó, así que usted ve elementos por tipo, enlaces, manejadores y qué tags escriben las pantallas. Lista los niveles de seguridad que comprueba el proyecto y en cuántos sitios se comprueba cada uno.
+También dice qué llegó. Son elementos por tipo, enlaces y manejadores. Lista los niveles de seguridad que comprueba el proyecto y en cuántos sitios comprueba cada uno. Lista qué tags escriben las pantallas.
 
 ## La importación arma exactamente los tags que escriben sus botones
 
-Los tags de Ignition son de lectura y escritura salvo que digan otra cosa. HotLoop importa los tags de un dispositivo como solo lectura, y nunca arma unos miles de puntos a la vez. La importación encuentra los tags que escriben las pantallas ejecutando cada manejador con los parámetros que le da quien lo abre. Así se encuentra un faceplate de motor que construye `devicePath/OCmd_Start` a partir de la ruta con la que se abrió. Ningún manejador tiene que nombrar el tag de forma explícita. Marca exactamente esos tags como escribibles, y la respuesta los lista como `armed`. Un punto de un dispositivo descubierto que nadie ha aceptado no se arma, así que acepte antes el dispositivo. Un tag que Ignition marca como Read_Only sigue siendo de solo lectura.
+Los tags de Ignition son de lectura y escritura salvo que digan otra cosa. HotLoop importa los tags de un dispositivo como solo lectura, porque unos miles de puntos no deberían armarse a la vez. La importación encuentra los tags que escriben las pantallas ejecutando cada manejador con los parámetros que le da su abridor. Un faceplate de motor construye `devicePath/OCmd_Start` a partir de la ruta con la que se abrió, así que ningún manejador lo nombra directamente. La importación marca exactamente esos tags como escribibles. La respuesta los lista como `armed`. Un punto de un dispositivo descubierto que nadie ha aceptado no se arma; acepte primero el dispositivo. Un tag que Ignition marca Read_Only sigue siendo de solo lectura.
 
 Cada escritura sigue encontrándose con la puerta de escritura, el rango del tag, el rol y el rastro de auditoría. Un botón nunca es una forma de esquivarlos.
 
 ## Niveles de seguridad
 
-El `isAuthorized` de Ignition comprueba los niveles de seguridad de una persona. HotLoop tiene lo mismo ([Autenticación, roles y usuarios](/es/iot/authentication/)). Los niveles tienen nombre, una persona los tiene, y un nivel es una ruta como `Authenticated/Roles/Maintenance`. Quien tiene un nivel cumple también los niveles por encima de él en su ruta.
+`isAuthorized` de Ignition comprueba los niveles de seguridad de una persona. HotLoop tiene lo mismo ([Autenticación y usuarios](/es/iot/authentication/)). Una persona tiene niveles con nombre, como la ruta `Authenticated/Roles/Maintenance`. Una persona que tiene un nivel también cumple los niveles que hay por encima en su ruta.
 
-La importación lee lo que pide la guarda de cada manejador. Un tag que un manejador escribe solo para una persona autorizada recibe esos niveles como `writeLevels`. El servidor rechaza entonces una escritura de cualquiera que no tenga ninguno, sea cual sea la pantalla o el cliente que la envió. Un técnico de mantenimiento recibe exactamente las escrituras de mantenimiento, y un operador recibe las escrituras ante las que no había guarda. Un admin tiene todos los niveles. El informe los lista como `levelled`. Dé a una persona sus niveles en Ajustes, Usuarios, o con `securityLevels` por la API. Los nombres son los que el proyecto ya usa.
+La importación lee lo que pide la guarda de cada manejador. Un tag que un manejador escribe solo para una persona autorizada recibe esos niveles como `writeLevels`. Entonces el servidor rechaza una escritura en él de cualquiera que no tenga ninguno de ellos. Eso vale sea cual sea la pantalla o el cliente de donde venga la escritura. Un técnico de Maintenance obtiene exactamente las escrituras de Maintenance. Un operador obtiene las escrituras ante las que no había ninguna guarda. Un administrador tiene todos los niveles. El informe los lista como `levelled`. Dé a una persona sus niveles en Ajustes, Usuarios, o `securityLevels` por la API. Los nombres son los que el proyecto ya usa.
 
 ## Lo que la importación deja atrás
 

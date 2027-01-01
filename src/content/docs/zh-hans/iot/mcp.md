@@ -131,7 +131,7 @@ Called number.set_value on number.press_01_sp (was 210). Writes: 212.5 to press-
 
 ### 日志簿
 
-`get_logbook` 是 `GET /api/logbook` 提供的时间线（见 [LOGBOOK.md](LOGBOOK.md)）：状态变化、写入、报警转换、自动化运行和配置变更，最新的在前。它可按 `entity`、`equipment`、`actor`、`kinds` 和向前追溯的 `minutes`（默认一天）缩小范围。`equipment` 是 id、名称或路径，包含它之下的一切，一个名称同时匹配两个节点会报错并列出两者。`actor` 是名称的一部分，所以 `mcp:` 能找到任何代理所做的一切。后面还有内容的页面，会在末尾说明下一页要把什么作为 `before` 传入。要查“出问题之前发生了什么”，它比 `recent_events` 更好：设备自己的状态变化都在里面，Safe writes 的行也不会出现两次。
+`get_logbook` 是 `GET /api/logbook` 提供的时间线（见[日志簿](/zh-hans/iot/logbook/)）：状态变化、写入、报警转换、自动化运行和配置变更，最新的在前。它可按 `entity`、`equipment`、`actor`、`kinds` 和向前追溯的 `minutes`（默认一天）缩小范围。`equipment` 是 id、名称或路径，包含它之下的一切，一个名称同时匹配两个节点会报错并列出两者。`actor` 是名称的一部分，所以 `mcp:` 能找到任何代理所做的一切。后面还有内容的页面，会在末尾说明下一页要把什么作为 `before` 传入。要查“出问题之前发生了什么”，它比 `recent_events` 更好：设备自己的状态变化都在里面，Safe writes 的行也不会出现两次。
 
 ### 脚本
 

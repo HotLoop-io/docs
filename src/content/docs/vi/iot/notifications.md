@@ -3,32 +3,32 @@ title: "Thông báo báo động"
 description: "Gửi báo động tới ntfy, Gotify, Discord, webhook và email, rồi xác nhận ngay trên điện thoại bằng một liên kết có chữ ký, chỉ dùng được một lần."
 ---
 
-Gọi báo động, từ 4.10.0, gọi điện thoại khi một báo động phát sinh lúc 03:00. Khi một báo động **phát sinh**, HotLoop gửi thông báo qua mọi kênh đã cấu hình và đã bật mà báo động đạt ngưỡng ưu tiên của kênh. Được bật trong chart Helm từ 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`), và không gửi gì cho đến khi một kênh được bật cùng đích của nó: một bản triển khai không có ai để gọi thì không có gì phải cấu hình ở đây.
+Không ai nhìn màn hình lúc 03:00, nên HotLoop gọi đúng người có thể xử lý. Khi một báo động **phát sinh**, HotLoop gửi thông báo qua mọi kênh đang bật mà ngưỡng ưu tiên của kênh đó báo động đạt tới. Tính năng gọi báo động có từ 4.10.0 và được bật sẵn trong Helm chart từ 4.23.6 (`HOTLOOP_NOTIFY_ENABLED`). Nó không gửi gì cho đến khi bạn đặt đích cho một kênh. Bản triển khai không có ai để gọi thì không có gì phải cấu hình.
 
-## Vì sao chỉ "phát sinh"
+## Vì sao chỉ báo động phát sinh mới gọi điện thoại
 
-`alarm.Engine.OnTransition` kích hoạt ở mọi chuyển trạng thái theo ISA-18.2: phát sinh, trở lại bình thường, xác nhận, hoãn, bỏ hoãn. Gói này lắng nghe tất cả nhưng chỉ hành động với đúng một loại. Nếu báo ở mọi chuyển trạng thái, điện thoại của người vận hành sẽ rung khi họ xác nhận báo động của chính mình, khi báo động tự trở lại bình thường, khi ai đó hoãn nó cho một ca làm việc. Điều đó dạy mọi người gạt thông báo đi mà không đọc, giống như một báo động chập chờn dạy họ phớt lờ báo động. "Phát sinh" là sự kiện duy nhất có nghĩa "có việc cần một người có thể đang không nhìn màn hình", và đó chính là lý do gói này tồn tại.
+Bộ máy báo động kích hoạt ở mọi chuyển trạng thái theo ISA-18.2: phát sinh, xóa, xác nhận, hoãn và bỏ hoãn. Gói này lắng nghe tất cả và chỉ hành động ở đúng một trạng thái. Gọi ở mọi chuyển trạng thái sẽ làm điện thoại người vận hành rung khi họ xác nhận báo động của chính mình. Nó lại rung khi báo động được xóa và khi ai đó hoãn nó. Như vậy người ta quen gạt thông báo đi mà không đọc, giống như báo động chập chờn khiến họ quen phớt lờ báo động. Phát sinh là sự kiện duy nhất cần một người không ngồi trước màn hình. Vì thế nó là sự kiện duy nhất gọi.
 
-Thông báo khác duy nhất là leo thang: báo động đã phát sinh, chưa ai xác nhận, và chính sách yêu cầu báo cho người kế tiếp. Đó là cùng một báo động vẫn cần có người xử lý, nhắc lại cho một người khác, không phải một sự kiện mới. Xem "Leo thang".
+Lần gọi còn lại duy nhất là leo thang. Không ai xác nhận báo động, và chính sách bảo báo cho người kế tiếp, nên cùng báo động đó đến tay người khác. Xem "Leo thang".
 
-Có một trường hợp trông như bỏ hoãn nhưng thực chất là phát sinh. Nếu điều kiện xuất hiện trong lúc báo động đang bị hoãn thì chưa ai được báo, vì vậy khi hết hoãn (hết thời gian hoặc bỏ hoãn thủ công), bộ máy ghi nhận việc bỏ hoãn rồi ghi nhận một lần phát sinh, và lần phát sinh đó sẽ gửi thông báo. Một báo động đã ở trạng thái báo động khi bị hoãn và vẫn còn như vậy sẽ quay lại ở trạng thái chưa xác nhận nhưng không báo lại: nó đã báo lần đầu rồi.
+Có một trường hợp trông như bỏ hoãn nhưng thật ra là phát sinh. Nếu điều kiện xuất hiện trong lúc báo động đang bị hoãn, chưa ai được báo. Khi thời gian hoãn kết thúc, do hết hạn hoặc do bạn làm tay, bộ máy ghi nhận bỏ hoãn rồi đến một lần phát sinh. Lần phát sinh đó gọi. Một báo động đã ở trạng thái báo động khi bị hoãn và vẫn còn, quay lại với trạng thái chưa xác nhận mà không có cuộc gọi thứ hai. Nó đã gọi lần đầu rồi.
 
-## Chọn kênh tới được người của bạn
+## Sáu kênh gọi điện thoại mà không cần SDK của nhà cung cấp hay tài khoản trả phí
 
-Có sáu kênh, và đó là toàn bộ danh sách (xem "Thông báo" trong [lộ trình HotLoop](/vi/roadmap/) để biết những gì chúng tôi không làm và vì sao). Không kênh nào cần SDK của nhà cung cấp hay tài khoản trả phí, đúng với kế hoạch của dự án: tích hợp đám mây là các kết nối đi ra tùy chọn do người vận hành cấu hình, không bao giờ là thứ ứng dụng này bắt buộc phải có để chạy.
+Có sáu kênh, và đó là toàn bộ danh sách. Xem "Thông báo" trong [lộ trình HotLoop](/vi/roadmap/) để biết chúng tôi không làm gì và vì sao. Kênh nào cũng không cần SDK của nhà cung cấp hay tài khoản trả phí. Tích hợp đám mây là các kết nối đi ra tùy chọn do người vận hành cấu hình, và ứng dụng không bao giờ cần chúng để chạy.
 
-- **ntfy**: thông báo đẩy tới điện thoại, kèm nút **Xác nhận** xác nhận báo động ngay trong HotLoop. Miễn phí, và bạn có thể chạy máy chủ trong mạng nhà máy mà không cần internet. Xem "Thiết lập ntfy".
-- **Gotify**: thông báo đẩy tới điện thoại. Miễn phí, tự lưu trữ, chạy được khi không có internet. Không có nút bấm và không có ứng dụng iPhone, nên đó là một máy nhắn tin chứ không phải kênh hai chiều. Xem "Thiết lập Gotify".
-- **Tin nhắn văn bản**: một SMS gửi đến điện thoại, qua hệ thống điện thoại EmberNET của bạn (Rung). Một tin ngắn đến mỗi số bạn liệt kê, kèm mức ưu tiên, tên, thông điệp và nguồn của cảnh báo. Không có nút nào, nên nó là một máy nhắn tin. Xem "Tin nhắn văn bản".
-- **Discord webhook**: một embed trong kênh Discord, tô màu theo mức ưu tiên, kèm tag, giá trị, giới hạn, khu vực và dây chuyền. Dán một URL là chạy. Báo động nghiêm trọng có thể nhắc một vai trò. Không có nút bấm. Xem "Discord".
-- **Discord bot**: cùng nội dung đó, kèm các nút **Xác nhận** và **Hoãn** tác động lên báo động và ghi lại ai đã nhấn. Các lần nhấn quay về qua kết nối HotLoop tự mở tới Discord, nên nhà máy không cần địa chỉ công khai. Xem "Discord".
+- **ntfy**: thông báo đẩy tới điện thoại với nút **Acknowledge** xác nhận báo động ngay trở lại HotLoop. Miễn phí, và máy chủ có thể chạy trên mạng nhà máy mà không cần internet. Xem "Cài thông báo ntfy với nút Acknowledge". - **Gotify**: thông báo đẩy miễn phí, tự lưu trữ, chạy không cần internet. Không có nút và không có ứng dụng iPhone, nên nó chỉ gọi chứ không nhận phản hồi. Xem "Cài thông báo Gotify cho nhà máy không có internet". - **Tin nhắn văn bản**: một SMS qua hệ thống điện thoại EmberNET của bạn (Rung). Mỗi số bạn liệt kê nhận một tin ngắn với mức ưu tiên, tên, nội dung và nguồn của báo động. Không có nút, nên chỉ gọi. Xem "Gửi tin nhắn báo động qua hệ thống điện thoại bạn đang dùng". - **Discord webhook**: một embed trong kênh Discord, tô màu theo mức ưu tiên, kèm tag, giá trị, giới hạn, khu vực và dây chuyền. Dán một URL là chạy, và báo động Critical có thể ping một vai trò. Không có nút. Xem "Discord gọi một kênh và nhận lượt bấm Acknowledge và Shelve". - **Discord bot**: cùng tin nhắn đó với nút **Acknowledge** và **Shelve** tác động lên báo động và ghi lại ai đã bấm. Lượt bấm quay về qua kết nối HotLoop mở tới Discord, nên nhà máy không cần địa chỉ công khai. Xem "Discord gọi một kênh và nhận lượt bấm Acknowledge và Shelve".
+- **Webhook**: một POST với phần thân JSON riêng của HotLoop tới một URL đã cấu hình. Các trường là `alarmId`, `name`, `priority`, `priorityLabel`, `message`, `deviceId`, `tagName`, `raisedAt` và `event`. `event` là `raised`, hoặc `escalated` khi leo thang. Nó chạy với bất cứ thứ gì nhận JSON bạn gửi, như script của bạn sau một HTTP listener nhỏ, Node-RED, hoặc trigger "catch any webhook" trong một công cụ quy trình. Nếu trỏ vào một topic ntfy, nó gọi với JSON thô làm nội dung, nên hãy dùng kênh ntfy thay thế. Một bản tóm tắt (xem "Giới hạn tốc độ và tóm tắt") có `event` `summary` và danh sách `alarms` nêu tên mọi báo động trong đó.
 
-- **Webhook**: một yêu cầu POST với nội dung JSON riêng của HotLoop (`alarmId`, `name`, `priority`, `priorityLabel`, `message`, `deviceId`, `tagName`, `raisedAt`, `event`, có giá trị `raised`, hoặc `escalated` khi leo thang) tới một URL đã cấu hình. Nó chạy với bất cứ thứ gì nhận JSON mà bạn gửi: script của riêng bạn đứng sau một bộ lắng nghe HTTP nhỏ, Node-RED, hoặc một trigger "nhận mọi webhook" trong công cụ quy trình. (Nếu trỏ tới một chủ đề ntfy thì vẫn báo được, nhưng JSON thô thành nội dung văn bản; hãy dùng kênh ntfy ở trên thay thế.) Một bản tóm tắt (xem "Giới hạn tốc độ và bản tóm tắt") có `event` là `summary` và một danh sách `alarms` nêu tên từng báo động trong đó. Nó không chạy với các dịch vụ muốn nội dung theo định dạng riêng của họ. Discord trả lời 400 vì không có `content` hoặc `embeds`. Slack, Teams và Google Chat muốn một trường văn bản riêng. Pushover muốn các trường `token`, `user` và `message`, còn Events API của PagerDuty muốn `routing_key`, `event_action` và `payload`. Trỏ webhook vào một trong số đó thì mọi thông báo đều thất bại. Discord có các kênh riêng tạo đúng nội dung Discord mong đợi; hãy dùng các kênh đó.
-- **Email qua SMTP**: gửi qua bất kỳ máy chủ chuyển tiếp nào người vận hành đã có (máy chủ thư của doanh nghiệp, điểm cuối SMTP của nhà cung cấp email giao dịch, máy chủ chuyển tiếp tự lưu trữ). Không cần khóa API, không cần thư viện của nhà cung cấp: chỉ `net/smtp` và một thư văn bản thuần dựng tay. Nhiều điện thoại đã tự hiển thị email như thông báo đẩy, và nhiều công cụ nhắn gọi chấp nhận địa chỉ cầu nối email sang SMS làm "cách liên lạc", nên riêng kênh này đã phủ một phần đáng kể nhu cầu "gọi điện thoại" mà không cần phụ thuộc trả phí nào.
+Webhook không hợp với các dịch vụ muốn phần thân theo dạng riêng của họ. Discord trả 400 vì không có `content` hay `embeds`. Slack, Teams và Google Chat muốn trường văn bản riêng. Pushover muốn các trường `token`, `user` và `message`, còn Events API của PagerDuty muốn `routing_key`, `event_action` và `payload`. Với Discord, hãy dùng các kênh Discord, vì chúng dựng phần thân đúng như Discord cần. - **Email qua SMTP**: gửi qua relay bạn đang chạy, dù là máy chủ thư của công ty, endpoint SMTP của nhà cung cấp hay relay tự lưu trữ. Không cần API key hay thư viện của nhà cung cấp, chỉ cần một thư văn bản thuần do HotLoop tự dựng. Nhiều điện thoại tự hiện email như thông báo đẩy. Nhiều công cụ gọi cũng nhận địa chỉ cầu nối email sang SMS làm cách liên lạc, nên riêng kênh này đã bao phần lớn việc "gọi điện thoại" mà không phải mua gì.
 
 ## Báo động đi đâu: Cài đặt
 
-Mọi kênh đều mặc định bật và nghỉ cho đến khi có nơi để gửi. Một kênh đã bật mà chưa có đích không bao giờ ngăn HotLoop khởi động, nó chờ và cho biết điều đó. Quản trị viên đặt đích cho từng kênh trong Cài đặt, "Nơi báo động và số đọc được gửi tới": URL webhook, relay email và người nhận, máy chủ và chủ đề ntfy, máy chủ và token Gotify, URL webhook Discord, token và kênh của bot Discord, cùng broker và nhóm Sparkplug của edge publisher. Mỗi kênh cho thấy nó đang làm gì (đang gửi, đang chờ đích, đã tắt) và còn thiếu gì.
+Kênh nào cũng bật sẵn và nằm yên cho đến khi có nơi để gửi. Kênh đã bật mà chưa có đích không bao giờ chặn HotLoop khởi động, nên nó chờ và nói rõ điều đó. Quản trị viên đặt đích cho từng kênh trong Settings, "Nơi báo động và số đọc được gửi tới":
+
+- URL của webhook - email relay và người nhận - máy chủ và topic của ntfy - máy chủ và token của Gotify - URL webhook của Discord - token và kênh của Discord bot - broker và nhóm Sparkplug của edge publisher
+
+Mỗi kênh cho thấy nó đang làm gì (đang gửi, chờ đích, tắt) và còn thiếu gì.
 
 - Các kênh báo động áp dụng ngay khoảnh khắc cài đặt được lưu: bộ điều phối được dựng lại tại chỗ, những gì các kênh cũ đang giữ lại được gửi đi trước, và kết nối của bot Discord được đóng trước khi mở kết nối mới. **Gửi thử** (`POST /api/notify/test`) khi đó tới được kênh vừa lưu.
 - Edge publisher sở hữu một tệp hàng đợi và một nút Sparkplug, nên đích của nó được đọc khi HotLoop khởi động. Màn hình ghi "Saved, applies when HotLoop restarts".
@@ -37,25 +37,22 @@ Mọi kênh đều mặc định bật và nghỉ cho đến khi có nơi để 
 - Một công tắc cho mỗi kênh tắt hẳn kênh đó: tắt nghĩa là không kênh, không gửi.
 - `GET /api/destinations` và `PUT /api/destinations/{kind}` là các route; PUT cần `settings.write`. Xem [HTTP API](/vi/iot/api/).
 
-## URL webhook không bao giờ được in ra
+## Giữ URL của webhook ra khỏi mọi log
 
-Với nhiều bên nhận, URL chính là mật khẩu. Discord đặt token trong đường dẫn (`/api/webhooks/{id}/{token}`), ntfy nhận nó dưới dạng `?auth=`, Google Chat dưới dạng `?key=` và `?token=`. Ai có URL đều có thể đăng vào kênh của bạn. Vì vậy khi gửi lỗi, thông báo lỗi chỉ nêu giao thức và máy chủ, không có gì khác:
+Với nhiều bên nhận, URL chính là mật khẩu. Discord đặt token trong đường dẫn (`/api/webhooks/{id}/{token}`), ntfy nhận nó dạng `?auth=`, và Google Chat dạng `?key=` và `?token=`. Ai có URL đều đăng được vào kênh của bạn. Vì vậy khi gửi thất bại, lỗi chỉ nêu scheme và host, không gì khác:
 
 ```
 webhook request to https://discord.com failed: context deadline exceeded
 webhook https://ntfy.example.com returned 401 Unauthorized
 ```
 
-Đó là cùng một dòng chữ trong nhật ký, trong sự kiện kiểm toán và trong phản hồi của `POST /api/notify/test`. Máy chủ là đủ để biết bên nhận nào gặp sự cố; đường dẫn và chuỗi truy vấn không bao giờ rời khỏi tiến trình. Một URL không qua được bước kiểm tra khi khởi động cũng không bị lặp lại trong lỗi đó. Nếu cần xem URL, hãy xem `HOTLOOP_NOTIFY_WEBHOOK_URL` ở nơi bạn đã đặt nó.
+Cùng đoạn văn bản đó xuất hiện trong log, trong sự kiện kiểm toán và trong phản hồi của `POST /api/notify/test`. Host đủ để biết bên nhận nào hỏng, còn đường dẫn và query không bao giờ rời tiến trình. URL không qua được bước kiểm tra lúc khởi động cũng không được lặp lại trong lỗi đó. Để xem URL, hãy đọc `HOTLOOP_NOTIFY_WEBHOOK_URL` ở nơi bạn đặt nó.
 
-## Thiết lập ntfy
+## Cài thông báo ntfy với nút Acknowledge
 
-[ntfy](https://ntfy.sh) là máy chủ thông báo đẩy theo mô hình đăng và đăng ký. HotLoop đăng từng báo động lên một chủ đề; ứng dụng ntfy trên điện thoại đăng ký chủ đề đó.
+[ntfy](https://ntfy.sh) là máy chủ thông báo đẩy kiểu publish/subscribe. HotLoop đăng mỗi báo động lên một topic, và ứng dụng ntfy trên điện thoại đăng ký nhận topic đó.
 
-1. Chạy một máy chủ, hoặc dùng ntfy.sh. Trong mạng nhà máy, hãy chạy máy chủ riêng (`binwiederhier/ntfy`, một container) và khóa chặt: đặt `auth-default-access: deny-all`, tạo một người dùng cho HotLoop được ghi vào chủ đề, và mỗi người một tài khoản được đọc. Trên ntfy.sh, hoặc bất kỳ máy chủ nào ai cũng truy cập được, **tên chủ đề chính là mật khẩu**: ai đoán ra sẽ đọc được báo động của bạn. Hãy đặt tên dài và ngẫu nhiên.
-2. Cấp cho HotLoop một token truy cập (`ntfy token add hotloop`) hoặc tên người dùng và mật khẩu của người dùng đó.
-3. Đặt `HOTLOOP_PUBLIC_URL` thành địa chỉ mà điện thoại dùng để truy cập HotLoop, ví dụ `https://hotloop.plant.example`. Nếu không có, thông báo vẫn đến nhưng không có nút Xác nhận và không thể chạm để mở, vì điện thoại không có nơi nào để gửi hai thứ đó.
-4. Cấu hình và khởi động lại:
+1. Chạy một máy chủ, hoặc dùng ntfy.sh. Trên mạng nhà máy, hãy chạy máy chủ riêng của bạn (`binwiederhier/ntfy`, một container) và khóa nó lại. Đặt `auth-default-access: deny-all`, tạo một người dùng cho HotLoop có quyền ghi topic, và mỗi người một người dùng có quyền đọc. Trên ntfy.sh, hoặc bất kỳ máy chủ nào ai cũng truy cập được, **tên topic chính là mật khẩu**, vì ai đoán ra nó là đọc được báo động của bạn. Hãy đặt tên dài và ngẫu nhiên. 2. Cấp cho HotLoop một access token (`ntfy token add hotloop`) hoặc tên người dùng và mật khẩu của người dùng đó. 3. Đặt `HOTLOOP_PUBLIC_URL` thành địa chỉ mà điện thoại dùng để tới HotLoop, ví dụ `https://hotloop.plant.example`. Thiếu nó, thông báo vẫn đến, nhưng không có nút Acknowledge và không chạm để mở được, vì điện thoại không có nơi nào để gửi cả hai. 4. Cấu hình và khởi động lại:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -66,9 +63,9 @@ HOTLOOP_NOTIFY_NTFY_TOKEN=tk_...
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-5. `POST /api/notify/test` gửi một thông báo thử. Nó không có nút Xác nhận, vì không có báo động nào phía sau để xác nhận.
+5. `POST /api/notify/test` gửi một thông báo thử. Nó không có nút Acknowledge, vì không có báo động nào phía sau để xác nhận.
 
-URL chỉ là máy chủ. Chủ đề nằm trong một cài đặt riêng, không bao giờ nằm trong URL: nhờ vậy HotLoop biết phần nào là bí mật và giữ nó ngoài mọi lỗi, dòng nhật ký và sự kiện kiểm toán.
+URL chỉ là máy chủ. Topic nằm trong cài đặt riêng và không bao giờ nằm trong URL. Nhờ vậy HotLoop biết phần nào là bí mật, nên nó không lọt vào bất kỳ lỗi, dòng log hay sự kiện kiểm toán nào.
 
 Nội dung nhận được:
 
@@ -81,17 +78,17 @@ Nội dung nhận được:
 | Chạm | Mở danh sách báo động của HotLoop, khi đã đặt `HOTLOOP_PUBLIC_URL` |
 | Nút | **Xác nhận**, khi đã đặt `HOTLOOP_PUBLIC_URL`. Xem "Liên kết xác nhận" |
 
-### Cách cảnh báo trên iPhone hoạt động
+### iPhone và ntfy ở nhà máy không có internet
 
-Android chạy được mà không cần internet: ứng dụng ntfy giữ kết nối riêng tới máy chủ của bạn và nhận mọi tin nhắn ngay lập tức qua Wi-Fi nhà máy.
+Android chạy được mà không cần internet. Ứng dụng ntfy giữ kết nối riêng tới máy chủ của bạn và nhận mọi tin ngay lập tức qua Wi-Fi nhà máy.
 
-iPhone thì không. Apple chỉ cho phép thông báo đẩy đi qua máy chủ của chính họ (APNs), và chỉ ntfy.sh mới nói chuyện được với APNs. Một máy chủ tự lưu trữ phải được cấu hình `upstream-base-url: https://ntfy.sh`, khi đó nó chuyển tiếp một yêu cầu thăm dò (không có nội dung tin nhắn, chỉ "có gì đó vừa đến chủ đề này") tới ntfy.sh, ntfy.sh đánh thức điện thoại, rồi điện thoại lấy tin nhắn từ máy chủ của bạn. Vì vậy ở nhà máy không có internet, iPhone không nhận được thông báo tức thì từ ntfy tự lưu trữ. Họ chỉ thấy khi mở ứng dụng. Nếu nhân viên dùng iPhone và nhà máy bị cách ly khỏi internet, ntfy không phải máy nhắn tin của bạn; email qua máy chủ chuyển tiếp mới phải, hoặc Discord nếu nhà máy truy cập được. Gotify hoàn toàn không có ứng dụng iPhone.
+iPhone cần thêm một bước. Apple chỉ cho thông báo đẩy đi qua máy chủ của chính họ (APNs), và chỉ ntfy.sh nói chuyện được với APNs. Hãy cấu hình máy chủ tự lưu trữ với `upstream-base-url: https://ntfy.sh`. Khi đó nó chuyển một yêu cầu poll tới ntfy.sh mà không kèm nội dung tin, chỉ là "có gì đó vừa đến topic này". ntfy.sh đánh thức điện thoại. Điện thoại lấy tin từ máy chủ của bạn. Ở nhà máy không có internet, iPhone thấy tin ntfy tự lưu trữ khi ứng dụng được mở. Người của bạn có dùng iPhone trong nhà máy tách biệt khỏi internet không? Hãy gọi qua email qua relay, hoặc qua Discord nếu nhà máy truy cập được. Gotify hoàn toàn không có ứng dụng iPhone.
 
-Nút Xác nhận là một yêu cầu từ điện thoại tới `HOTLOOP_PUBLIC_URL`, nên điện thoại phải truy cập được địa chỉ đó: qua Wi-Fi nhà máy, hoặc qua VPN bạn đang dùng. Nó chạy giống nhau trên cả hai nền tảng.
+Nút Acknowledge là một yêu cầu từ điện thoại tới `HOTLOOP_PUBLIC_URL`. Điện thoại cần có đường tới địa chỉ đó, qua Wi-Fi nhà máy hoặc VPN của bạn. Nó chạy như nhau trên cả hai nền tảng.
 
-## Thiết lập Gotify
+## Cài thông báo Gotify cho nhà máy không có internet
 
-[Gotify](https://gotify.net) là một máy chủ thông báo đẩy nhỏ, tự lưu trữ, có ứng dụng Android. Không cần internet, không cần tài khoản ở đâu cả.
+[Gotify](https://gotify.net) là một máy chủ thông báo đẩy nhỏ, tự lưu trữ, có ứng dụng Android. Nó không cần internet và không cần tài khoản ở bất cứ đâu.
 
 1. Chạy `gotify/server` và đăng nhập vào giao diện web của nó.
 2. Trong **Apps**, tạo một ứng dụng tên HotLoop. Sao chép token của nó.
@@ -105,27 +102,25 @@ HOTLOOP_NOTIFY_GOTIFY_TOKEN=A...
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-Token được đặt trong header `X-Gotify-Key`, không bao giờ là `?token=` trong URL, vì như vậy nó sẽ nằm trong nhật ký truy cập của mọi proxy.
+Token nằm trong header `X-Gotify-Key`. Nó không bao giờ nằm trong URL dạng `?token=`, vì như vậy nó sẽ rơi vào access log của mọi proxy.
 
-Mức ưu tiên được ánh xạ theo cách ứng dụng Android xử lý: Nghiêm trọng 10 và Cao 8 là mức quan trọng cao (có âm thanh và cửa sổ nổi), Trung bình 5 là thông báo thường có âm thanh, Thấp 2 là im lặng. Tin nhắn là Markdown (tên báo động in đậm, chi tiết dạng danh sách, văn bản của chính báo động được thoát ký tự để tên có dấu sao vẫn đọc đúng là tên đó), và chạm vào sẽ mở danh sách báo động của HotLoop khi đã đặt `HOTLOOP_PUBLIC_URL`.
+Mức ưu tiên ánh xạ theo cách ứng dụng Android xử lý chúng. Critical 10 và High 8 là mức quan trọng cao, có âm thanh và cửa sổ heads-up bật lên. Medium 5 là thông báo thường có âm thanh, còn Low 2 thì im lặng. Tin nhắn là Markdown, tên báo động in đậm và chi tiết là một danh sách. Văn bản của chính báo động được escape, nên một cái tên có dấu sao vẫn hiển thị đúng là tên đó. Chạm vào nó sẽ mở danh sách báo động của HotLoop khi đã đặt `HOTLOOP_PUBLIC_URL`.
 
-**Không xác nhận được.** Thông báo Gotify không có nút hành động, nên không có cách nào đặt nút Xác nhận lên đó, và chúng tôi sẽ không giả lập bằng một liên kết xác nhận chỉ với GET thường: trình xem trước liên kết và bộ quét bảo mật tự mở liên kết, và một báo động không bao giờ được để robot xác nhận. Hãy xác nhận trong HotLoop. **Cũng không có ứng dụng iPhone.**
+**Xác nhận trong HotLoop.** Thông báo Gotify không có nút hành động, và chúng tôi không giả một nút bằng liên kết xác nhận qua GET thường. Trình xem trước liên kết và trình quét bảo mật tự mở liên kết. Một con bot không bao giờ được xác nhận báo động. Ngoài ra Gotify **không có ứng dụng iPhone**.
 
-## Gửi tin nhắn văn bản
+## Gửi tin nhắn báo động qua hệ thống điện thoại bạn đang dùng
 
-HotLoop gửi tin nhắn qua hệ thống điện thoại bạn đã chạy, Rung, và không bao giờ tự nói chuyện với nhà mạng. Trong **Cài đặt > Cảnh báo và giá trị đọc được gửi đến đâu**, mở **Tin nhắn văn bản** và nhập ba thứ:
+HotLoop gửi tin nhắn qua Rung, hệ thống điện thoại bạn đang dùng, và không bao giờ tự nói chuyện với nhà mạng. Trong **Settings > Nơi báo động và số đọc được gửi tới**, mở **Tin nhắn văn bản** và nhập ba thứ:
 
-- **Điểm cuối của hệ thống điện thoại**: điểm cuối nhắn tin của Rung của bạn. Một bản cài không có danh tính vẫn khởi động và chạy như mọi khi, không có đường hầm và không có tin nhắn.
-- **Token**: token mà Rung đã tạo cho lần triển khai này. Đó là một bí mật và không bao giờ hiển thị lại.
-- **Số điện thoại**: phân tách bằng dấu phẩy, của Hoa Kỳ hoặc Canada, viết theo bất kỳ cách nào (`216-555-0100`, `+1 216 555 0100`).
+- **Endpoint hệ thống điện thoại**: endpoint nhận tin nhắn của Rung bạn. Trên EmberNET, một pod không có DNS cho tên Flux, nên HotLoop chạy đường hầm Flux của EmberNET bên cạnh ứng dụng (sidecar Flux của chart, bật sẵn, khởi động khi Store đã tạo danh tính Flux của bản phát hành). Bản cài không có danh tính đó vẫn khởi động và chạy như mọi khi, không có đường hầm và không có tin nhắn. - **Token**: token Rung cấp cho bản triển khai này. Nó là bí mật và không bao giờ hiện lại. - **Số điện thoại**: phân tách bằng dấu phẩy, Mỹ hoặc Canada, viết kiểu nào cũng được (`216-555-0100`, `+1 216 555 0100`).
 
-Mỗi cảnh báo có mức ưu tiên bằng hoặc cao hơn mức của kênh (mặc định là Cao) trở thành một tin nhắn đến mọi số, ví dụ `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. Một tin nhắn bị cắt ở 450 ký tự. Bản tóm tắt nêu tên ba cảnh báo đầu tiên và đếm phần còn lại. Một số mà Rung từ chối không giữ các số khác lại, và lỗi cho biết bao nhiêu số thất bại, không bao giờ nói số nào. Chart nhận các cài đặt tương tự dưới `notify.sms` (`url`, `token` hoặc `existingSecret`, `to`, `minPriority`), và môi trường dưới dạng `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` và `_ENABLED`.
+Mỗi báo động bằng hoặc cao hơn mức ưu tiên của kênh (mặc định High) thành một tin nhắn tới mọi số. Ví dụ là `Critical: Battery voltage very low, Battery at 41.20 V, below 42 V (shunt/battery_voltage)`. Một tin nhắn bị cắt ở 450 ký tự, và bản tóm tắt nêu tên ba báo động đầu rồi đếm phần còn lại. Một số bị Rung từ chối không làm chậm các số khác. Lỗi cho biết bao nhiêu số thất bại và không bao giờ nói số nào. Chart nhận cùng các cài đặt đó dưới `notify.sms` (`url`, `token` hoặc `existingSecret`, `to`, `minPriority`). Môi trường nhận chúng dưới dạng `HOTLOOP_NOTIFY_SMS_URL`, `_TOKEN`, `_TO`, `_MIN_PRIORITY` và `_ENABLED`.
 
-## Discord
+## Discord gọi một kênh và nhận lượt bấm Acknowledge và Shelve
 
-Có hai cách. Webhook là máy nhắn tin: dán một URL, nhận báo động trong một kênh. Bot là kênh hai chiều: cùng các tin nhắn đó kèm nút **Xác nhận** và **Hoãn**, và vết kiểm toán ghi rõ ai đã nhấn. Cả hai đều cần nhà máy truy cập được Discord qua internet (HTTPS đi ra tới `discord.com`, và với bot là một WebSocket tới `*.discord.gg`). Cả hai đều không cần Discord truy cập được nhà máy.
+Discord có hai cách dùng. Webhook là một máy nhắn tin, nên bạn dán một URL và báo động rơi vào một kênh. Bot là hai chiều: gửi cùng các tin nhắn đó cộng thêm nút **Acknowledge** và **Shelve**, và nhật ký kiểm toán ghi người nào đã bấm. Cả hai cần nhà máy truy cập được Discord qua internet. Nghĩa là HTTPS đi ra tới `discord.com` và, với bot, một WebSocket tới `*.discord.gg`. Không cái nào cần Discord truy cập vào nhà máy.
 
-### Nội dung nhận được
+### Những gì đến kênh Discord
 
 | <span class="sr-only">Chi tiết</span> | <span class="sr-only">Chi tiết</span> |
 |---|---|
@@ -137,21 +132,21 @@ Có hai cách. Webhook là máy nhắn tin: dán một URL, nhận báo động 
 | Chân trang | `HotLoop | <HOTLOOP_PLANT_NAME>`, để máy chủ có nhiều nhà máy phân biệt được từng nhà máy (chỉ `HotLoop` khi chưa đặt tên nhà máy) |
 | Nút (chỉ bot) | Xác nhận, Hoãn 1 giờ, Mở trong HotLoop |
 
-Một đợt báo động dồn dập sẽ thành bản tóm tắt, giống mọi kênh khác: năm cái đầu được gửi đi, sau đó một tin nhắn liệt kê phần còn lại, với số tên vừa đủ chỗ và số lượng các báo động còn lại, nên con số không bao giờ bị cắt.
+Một đợt báo động dồn dập được gộp thành bản tóm tắt, giống như mọi kênh khác. Năm tin đầu được gửi đi. Sau đó một tin liệt kê phần còn lại, kèm số lượng những cái khác để con số không bao giờ bị cắt.
 
-Discord từ chối tin nhắn quá dài (2000 ký tự văn bản, 256 tiêu đề, 4096 mô tả, 25 trường, tổng 6000), và một tin nhắn bị từ chối là một thông báo không đi được. Vì vậy HotLoop cắt cho vừa, tại ranh giới ký tự, kèm `...` ở chỗ cắt.
+Discord từ chối tin quá dài: 2000 ký tự nội dung, 256 ký tự tiêu đề, 4096 ký tự mô tả, 25 trường và tổng cộng 6000. Tin bị từ chối là một cuộc gọi không bao giờ đi ra. Vì vậy HotLoop cắt cho vừa ở ranh giới ký tự và đánh dấu chỗ cắt bằng `...`.
 
 ### Không ai bị nhắc nhầm
 
-Mọi tin nhắn đều gửi đi kèm `allowed_mentions: {"parse": []}`. Nếu thiếu nó, Discord nhắc bất cứ ai mà văn bản nhắc đến, nên một báo động có ai đó đặt tên "@everyone tank overflow" sẽ đánh thức cả máy chủ. Với nó, không có gì trong văn bản nhắc đến ai. Ngoại lệ duy nhất là vai trò bạn cấu hình cho mức Nghiêm trọng (`..._CRITICAL_ROLE`), được nêu rõ là lời nhắc duy nhất được phép, và chỉ khi báo động Nghiêm trọng hoặc bản tóm tắt có báo động Nghiêm trọng trong đó. Thông báo thử không bao giờ nhắc ai. Văn bản của chính báo động cũng được thoát ký tự Markdown, nên một tên có `*` vẫn đọc đúng là tên đó, và `<@&role>` trong tên chỉ được hiển thị chứ không được dùng.
+Mọi tin nhắn đi ra với `allowed_mentions: {"parse": []}`. Thiếu nó, Discord ping bất cứ thứ gì nội dung nhắc tới, nên một báo động có ai đó đặt tên "@everyone tank overflow" sẽ đánh thức cả máy chủ. Có nó, không gì trong nội dung ping được ai. Ngoại lệ duy nhất là vai trò bạn cấu hình cho Critical (`..._CRITICAL_ROLE`). Đó là lần nhắc duy nhất được phép, và chỉ với báo động Critical hoặc bản tóm tắt có chứa một cái. Thông báo thử không bao giờ ping. Văn bản của chính báo động cũng được escape Markdown. Một cái tên có `*` hiển thị đúng là tên đó, và một `<@&role>` trong tên được hiển thị chứ không bao giờ được dùng.
 
-Để lời nhắc hoạt động, vai trò phải cho phép nhắc đến: trong cài đặt vai trò của máy chủ, bật **Allow anyone to @mention this role**, hoặc cấp cho bot quyền **Mention @everyone, @here, and All Roles**.
+Để ping chạy được, vai trò phải cho phép nhắc tới. Trong cài đặt vai trò của máy chủ, bật **Allow anyone to @mention this role**. Hoặc cấp cho bot quyền **Mention @everyone, @here, and All Roles**.
 
 ### Giới hạn tốc độ và lệnh cấm của Discord
 
-Discord trả lời "quá nhanh" bằng mã 429 và cho biết cần chờ bao lâu, trong nội dung (`retry_after`, chính xác đến mili giây) và trong `X-RateLimit-Reset-After`. HotLoop chờ đúng khoảng đó trước khi thử lại, trong phạm vi ba lần thử và 30 giây thông thường (xem "Thử lại"). Khi Discord báo hạn mức đã hết trước khi từ chối (`X-RateLimit-Remaining: 0`), lần gửi tiếp theo chờ đặt lại thay vì chịu một mã 429.
+Discord trả lời "quá nhanh" bằng mã 429 và cho biết phải chờ bao lâu. Nó đưa thời gian trong phần thân (`retry_after`, chính xác đến mili giây) và trong `X-RateLimit-Reset-After`. HotLoop chờ đúng khoảng đó trước khi thử lại, trong ba lần thử và 30 giây thông thường (xem "Thử lại"). Khi Discord báo hạn mức đã hết trước khi từ chối (`X-RateLimit-Remaining: 0`), lần gửi kế tiếp chờ đến khi đặt lại và không bao giờ nhận 429.
 
-Discord cấm địa chỉ của bất kỳ thứ gì tích lũy 10.000 yêu cầu bị từ chối (401, 403, 429) trong mười phút, và lệnh cấm kéo theo mọi tích hợp Discord trên địa chỉ đó. Vì vậy khi Discord trả lời **401, 403 hoặc 404** (webhook sai hoặc đã xóa, token bot sai, kênh mà bot không thấy), HotLoop **tắt kênh đó** sau đúng một yêu cầu ấy. Nó ghi nhật ký một lần, mọi báo động sau đó bị từ chối mà không gửi yêu cầu (và được ghi kiểm toán là chưa gửi, để câu hỏi "có ai được báo chưa" vẫn có câu trả lời), và nó hiện trong `GET /api/diagnostics` dưới `notify.channels`, kèm lý do và thời điểm:
+Discord cấm địa chỉ của bất cứ thứ gì dồn 10.000 yêu cầu bị từ chối (401, 403, 429) trong mười phút. Lệnh cấm kéo theo mọi tích hợp Discord trên địa chỉ đó. Vì vậy khi Discord trả **401, 403 hoặc 404**, HotLoop **tắt kênh đó** sau đúng một yêu cầu ấy. Những câu trả lời đó nghĩa là webhook sai hoặc đã xóa, token bot sai hoặc kênh mà bot không thấy. HotLoop ghi log một lần. Mọi báo động sau đó bị từ chối mà không gửi yêu cầu và được kiểm toán là chưa gửi. Nhờ vậy câu hỏi "có ai được báo không" luôn có câu trả lời. Kênh hiện trong `GET /api/diagnostics` dưới `notify.channels`, kèm lý do và thời điểm:
 
 ```json
 {"channel": "discord-webhook", "broken": true,
@@ -159,13 +154,11 @@ Discord cấm địa chỉ của bất kỳ thứ gì tích lũy 10.000 yêu c�
  "since": "2026-09-27T03:00:01Z"}
 ```
 
-Sửa cài đặt rồi khởi động lại HotLoop. Lỗi 500 hoặc không có phản hồi không tắt gì cả; chúng được thử lại như ở mọi kênh khác.
+Sửa cài đặt và khởi động lại HotLoop. Mã 500 hoặc không có phản hồi nào không tắt gì cả, và HotLoop thử lại chúng như ở mọi kênh khác.
 
-### Thiết lập webhook
+### Cài webhook Discord
 
-1. Trong Discord, mở cài đặt của kênh (biểu tượng bánh răng), **Integrations**, **Webhooks**, **New Webhook**. Đặt tên là HotLoop. **Copy Webhook URL**.
-2. Tùy chọn: một vai trò để nhắc khi có báo động Nghiêm trọng. Bật **Developer Mode** (User Settings, Advanced), rồi nhấp chuột phải vào vai trò trong Server Settings, Roles, và chọn **Copy Role ID**. Đó là một con số, không phải tên.
-3. Cấu hình và khởi động lại:
+1. Trong Discord, mở cài đặt của kênh (biểu tượng bánh răng), rồi **Integrations**, **Webhooks**, **New Webhook**. Đặt tên là HotLoop và chọn **Copy Webhook URL**. 2. Tùy chọn: chọn một vai trò để ping khi Critical. Bật **Developer Mode** (User Settings, Advanced), rồi bấm chuột phải vào vai trò trong Server Settings, Roles, và chọn **Copy Role ID**. Đó là một con số, không phải tên. 3. Cấu hình và khởi động lại:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -177,24 +170,19 @@ HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 
 4. `POST /api/notify/test` gửi một tin nhắn thử.
 
-**Toàn bộ URL là mật khẩu.** Ai có nó đều có thể đăng vào kênh của bạn dưới danh nghĩa webhook. HotLoop không bao giờ in nó ra: không trong nhật ký, không trong lỗi, không trong sự kiện kiểm toán, không trong phản hồi API, và một URL không qua được bước kiểm tra khi khởi động cũng không bị lặp lại trong lỗi đó. Trong Helm chart, nó nằm trong một Secret. Nếu bị lộ, hãy xóa webhook trong Discord và tạo cái mới.
+**Toàn bộ URL là mật khẩu.** Ai có nó đều đăng được vào kênh của bạn với tư cách webhook. HotLoop không bao giờ in nó ra, nên nó nằm ngoài log, mọi lỗi, mọi sự kiện kiểm toán và mọi phản hồi API. URL không qua được bước kiểm tra lúc khởi động cũng không được lặp lại trong lỗi đó. Trong Helm chart nó nằm trong một Secret. Nếu bị lộ, hãy xóa webhook trong Discord và tạo cái mới.
 
-Một webhook không thể mang nút bấm có tác dụng, nên ở đây không có Xác nhận. Tiêu đề liên kết tới danh sách báo động trong HotLoop. Muốn có nút bấm, hãy dùng bot.
+Webhook không mang được nút làm gì cả, nên nó không có Acknowledge. Tiêu đề liên kết tới danh sách báo động trong HotLoop. Cần nút thì dùng bot.
 
-### Thiết lập bot
+### Cài bot Discord cho nút Acknowledge và Shelve
 
-1. Vào [cổng nhà phát triển Discord](https://discord.com/developers/applications), **New Application**, đặt tên là HotLoop. **Application ID** trên trang General Information là thứ liên kết mời cần có.
-2. Thẻ **Bot**: **Reset Token** rồi sao chép. Discord chỉ hiện một lần. Đó là `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Trên cùng trang đó, tắt **Public Bot** để không ai ngoài bạn thêm được nó vào máy chủ, và để cả ba **Privileged Gateway Intents** ở trạng thái tắt. HotLoop không yêu cầu Discord gửi sự kiện nào (intents 0); các lần nhấn nút vẫn đến bình thường.
-3. Mời nó vào máy chủ của bạn với quyền tối thiểu cần thiết, View Channels, Send Messages và Embed Links (quyền `19456`), và không có phạm vi nào khác ngoài `bot`:
+1. Vào [cổng nhà phát triển Discord](https://discord.com/developers/applications), chọn **New Application** và đặt tên HotLoop. **Application ID** trên trang General Information là thứ liên kết mời cần. 2. Ở tab **Bot**, chọn **Reset Token** và sao chép nó, vì Discord chỉ hiện một lần. Đó là `HOTLOOP_NOTIFY_DISCORD_BOT_TOKEN`. Trên cùng trang, tắt **Public Bot** để chỉ bạn thêm được nó vào máy chủ, và để cả ba **Privileged Gateway Intents** ở trạng thái tắt. HotLoop không xin Discord sự kiện nào cả (intents 0), và lượt bấm nút vẫn tới bình thường. 3. Mời nó vào máy chủ của bạn với quyền tối thiểu nó cần: View Channels, Send Messages và Embed Links (quyền `19456`), và không scope nào ngoài `bot`:
 
 ```
 https://discord.com/oauth2/authorize?client_id=<APPLICATION ID>&scope=bot&permissions=19456
 ```
 
-   Chỉ thêm **Mention @everyone, @here, and All Roles** (`permissions=150528`) nếu vai trò Nghiêm trọng không cho phép nhắc đến và bạn không muốn đổi điều đó. Việc sửa tin nhắn của chính nó sau khi nhấn không cần quyền; việc đó đi qua chính lần nhấn.
-4. Kênh: khi đã bật Developer Mode, nhấp chuột phải vào kênh, **Copy Channel ID**. Nếu kênh ở chế độ riêng tư, hãy thêm vai trò của bot vào đó.
-5. Các vai trò được phép nhấn nút. Tạo một vai trò (ví dụ "Alarm ack"), gán cho những người được phép xác nhận từ Discord, và sao chép id của nó. Hoãn đưa một báo động ra khỏi danh sách trong một giờ, nên nó có cài đặt riêng; có thể dùng cùng vai trò hoặc một vai trò hẹp hơn.
-6. Cấu hình và khởi động lại:
+   Thêm **Mention @everyone, @here, and All Roles** (`permissions=150528`) khi vai trò Critical không cho nhắc tới mà bạn muốn giữ nguyên như vậy. Việc sửa tin nhắn của chính nó sau một lượt bấm không cần quyền nào, vì nó đi qua chính lượt bấm. 4. Sao chép id của kênh. Khi Developer Mode bật, bấm chuột phải vào kênh và chọn **Copy Channel ID**. Nếu kênh là riêng tư, thêm vai trò của bot vào đó. 5. Đặt tên các vai trò được bấm nút. Tạo một vai trò, ví dụ "Alarm ack", cấp cho những người được xác nhận từ Discord, và sao chép id của nó. Hoãn một báo động khỏi danh sách trong một giờ, nên nó có cài đặt riêng. Nó có thể là cùng vai trò hoặc một vai trò hẹp hơn. 6. Cấu hình và khởi động lại:
 
 ```
 HOTLOOP_NOTIFY_ENABLED=true
@@ -207,50 +195,41 @@ HOTLOOP_NOTIFY_DISCORD_BOT_CRITICAL_ROLE=323456789012345678
 HOTLOOP_PUBLIC_URL=https://hotloop.plant.example
 ```
 
-7. Nhật ký ghi `connected to the Discord Gateway; Discord buttons work`, và `GET /api/diagnostics` hiện `"gateway": {"connected": true}` dưới kênh `discord`. `POST /api/notify/test` đăng một tin nhắn thử (không có nút, vì không có báo động nào phía sau).
+7. Log ghi `connected to the Discord Gateway; Discord buttons work`, và `GET /api/diagnostics` hiện `"gateway": {"connected": true}` dưới kênh `discord`. `POST /api/notify/test` đăng một tin thử không có nút, vì không có báo động nào phía sau.
 
-**Cho đến khi bạn đặt các vai trò, không ai nhấn được gì.** Khi `HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES` hoặc `_SHELVE_ROLES` để trống, mọi lần nhấn nút đó đều bị từ chối, người nhấn được cho biết cài đặt nào đang trống, và HotLoop cũng thông báo điều đó khi khởi động:
+**Cho đến khi bạn đặt các vai trò, không ai bấm được gì.** Khi `HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES` hoặc `_SHELVE_ROLES` để trống, mọi lượt bấm nút đó đều bị từ chối. Người bấm được cho biết cài đặt nào đang trống, và HotLoop nói điều đó khi khởi động:
 
 ```
 WARN NOBODY can acknowledge alarms from Discord, because HOTLOOP_NOTIFY_DISCORD_BOT_ACK_ROLES is empty...
 ```
 
-Một nút mà ai trong máy chủ cũng nhấn được không phải là mặc định nên giao ra: máy chủ thì lúc nào cũng tích tụ thêm người.
+Một nút ai trong máy chủ cũng bấm được không phải mặc định đáng giao, vì máy chủ thì ai cũng vào.
 
-**Ai đã nhấn.** Một lần xác nhận từ Discord được ghi dưới `discord:<username>#<user id>` (dùng id vì tên người dùng Discord có thể đổi còn id thì không), kèm ghi chú "acknowledged from Discord by alice (1010...)". Để ghi dưới người dùng HotLoop, hãy ánh xạ họ: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. Việc ánh xạ chỉ đặt tên cho người thực hiện. Nó không kiểm tra quyền của người dùng HotLoop: vai trò Discord quyết định ai được nhấn.
+**Ai đã bấm.** Một lần xác nhận từ Discord được ghi dưới `discord:<username>#<user id>`, kèm ghi chú "acknowledged from Discord by alice (1010...)". Nó dùng id vì tên người dùng Discord có thể đổi còn id thì không. Để ghi dưới người dùng HotLoop, hãy ánh xạ họ: `HOTLOOP_NOTIFY_DISCORD_BOT_USERS=101010101010101010=alice,202020202020202020=bob`. Ánh xạ chỉ đặt tên người thực hiện. Nó không kiểm tra quyền của người dùng HotLoop, vì vai trò Discord quyết định ai được bấm.
 
-**Hoãn** hoãn trong thời gian `HOTLOOP_NOTIFY_DISCORD_BOT_SHELVE`, mặc định một giờ, tối đa 24 giờ như mọi lần hoãn. Đó là một khoảng cố định, không phải menu: lúc 03:00, một nút làm một việc đã biết tốt hơn một danh sách thả xuống. Nó từ chối báo động đã trở lại bình thường (hoãn nó sẽ che mất thứ gây ra nó lần sau) và báo động đã bị hoãn.
+**Shelve** hoãn trong `HOTLOOP_NOTIFY_DISCORD_BOT_SHELVE`, mặc định một giờ và tối đa 24 giờ, như mọi lần hoãn. Đó là thời gian cố định, không phải menu. Lúc 03:00, một nút làm một việc đã biết hơn hẳn một danh sách thả xuống. Nó từ chối báo động đã trở lại bình thường, vì hoãn nó sẽ giấu lần vượt ngưỡng kế tiếp. Nó cũng từ chối báo động đã bị hoãn.
 
-Sau mỗi lần nhấn, tin nhắn cho biết ai đã làm gì và khi nào, và cả hai nút chuyển sang màu xám, để người tiếp theo xem kênh thấy việc đã được xử lý. Một lần nhấn bị từ chối chỉ được trả lời cho người đã nhấn, kèm lý do, và được ghi vào nhật ký hệ thống.
+Sau một lượt bấm, tin nhắn cho biết ai đã làm gì và khi nào, và cả hai nút chuyển xám. Người kế tiếp mở kênh thấy việc đã được xử lý. Lượt bấm bị từ chối chỉ được trả lời cho người bấm, kèm lý do. HotLoop cũng ghi nó vào log hệ thống.
 
-### Một lần nhấn được cho phép như thế nào
+### Cách một lượt bấm nút được cấp quyền
 
-Cùng cơ chế với liên kết Xác nhận của ntfy (xem "Liên kết xác nhận"), cộng thêm lời xác nhận của chính Discord về người nhấn:
+Một lượt bấm dùng cùng cơ chế với liên kết Acknowledge của ntfy (xem "Liên kết xác nhận"), cộng thêm lời của chính Discord về việc ai đã bấm:
 
-- **Nút được ký.** Mỗi nút mang một token được ký bằng cùng khóa bí mật với các liên kết xác nhận, cho hành động đó (xác nhận hoặc hoãn, được ký vào trong, để hành động này không thể dùng lại làm hành động kia), cho báo động đó, phát sinh vào đúng thời điểm đó. Discord cho phép mỗi nút 100 ký tự dữ liệu và id báo động có thể dài 64, nên đây là dạng gọn của cùng một khẳng định: 8 byte thời điểm phát sinh, 4 byte hạn dùng và một HMAC 96 bit. Giả mạo nó nghĩa là đoán 96 bit, mỗi lần đoán là một lần nhấn trên Discord, từ bên trong máy chủ với đúng vai trò.
-- **Người nhấn giữ một vai trò bạn đã chỉ định.** Discord báo cho bot các vai trò của người nhấn cùng với lần nhấn, qua kết nối đã xác thực của chính bot. Ai có thể cấp vai trò trong máy chủ của bạn đều có thể cấp vai trò này, vì vậy hãy xem các vai trò đó như chính quyền hạn mà chúng là.
-- **Lần phát sinh vẫn còn hiện hành.** Bộ máy kiểm tra, dưới khóa của chính nó, rằng lần phát sinh hiện tại của báo động đúng là lần ghi trên nút. Tin nhắn hôm qua không thể xác nhận lần ngắt hôm nay.
-- **Một lần.** Hành động đầu tiên trên một lần phát sinh từ bất kỳ thông báo nào (ntfy hoặc Discord) được ghi lại và mọi hành động sau đều bị từ chối. Hai người nhấn cùng lúc: một người thắng, người kia được báo.
-- **Có hạn.** Sau `HOTLOOP_NOTIFY_ACK_TTL` (12 giờ), các nút ngừng hoạt động; hãy xử lý trong HotLoop.
+- **Nút được ký.** Mỗi nút mang một token ký bằng cùng bí mật với các liên kết ack, cho hành động đó, trên báo động đó, phát sinh vào thời điểm đó. Hành động (xác nhận hoặc hoãn) được ký vào trong, nên cái này không phát lại thành cái kia được. Discord cho một nút 100 ký tự dữ liệu và id báo động có thể dài tới 64, nên đây là dạng gọn của cùng một khẳng định: 8 byte thời điểm phát sinh, 4 byte hết hạn và một HMAC 96 bit. Giả mạo một cái nghĩa là đoán 96 bit, mỗi lần đoán một lượt bấm Discord, từ bên trong máy chủ với đúng vai trò. - **Người bấm giữ một vai trò bạn đã nêu.** Discord báo cho bot các vai trò của người bấm cùng với lượt bấm, qua kết nối đã xác thực của chính bot. Ai phát được vai trò trong máy chủ của bạn thì phát được vai trò này, nên hãy coi các vai trò đó như quyền hạn thật sự của chúng. - **Lần phát sinh vẫn là hiện tại.** Bộ máy kiểm tra, dưới khóa của chính nó, rằng lần phát sinh hiện tại của báo động là lần trên nút, nên tin nhắn hôm qua không xác nhận được lần vượt ngưỡng hôm nay. - **Một lần.** Hành động đầu tiên trên một lần phát sinh từ bất kỳ thông báo nào, ntfy hay Discord, được ghi lại và mọi hành động sau bị từ chối. Khi hai người bấm cùng lúc, một người thắng và người kia được báo. - **Hết hạn.** Sau `HOTLOOP_NOTIFY_ACK_TTL` (12 giờ) các nút ngừng hoạt động, nên bạn thao tác trong HotLoop.
 
-Token của bot là thông tin xác thực cho toàn bộ bot. Nó không bao giờ được ghi nhật ký, không bao giờ nằm trong lỗi, không bao giờ nằm trong phản hồi API; trong Helm chart, nó nằm trong một Secret. Token tương tác của từng lần nhấn cũng vậy, thứ mà Discord cấp cho bot mười lăm phút để trả lời. Nếu token bot bị lộ, hãy đặt lại nó trong cổng nhà phát triển.
+Token của bot là thông tin xác thực cho cả bot. HotLoop không bao giờ ghi log nó và không bao giờ đặt nó vào lỗi hay phản hồi API. Trong Helm chart nó nằm trong một Secret. Điều này cũng đúng với token tương tác của mỗi lượt bấm, thứ Discord cấp cho bot mười lăm phút để trả lời. Nếu token bot bị lộ, hãy đặt lại nó trong cổng nhà phát triển.
 
-### Kết nối Gateway
+### Kết nối Discord Gateway mang các lượt bấm về
 
-Các lần nhấn đến qua Discord Gateway, một WebSocket mà HotLoop mở tới Discord và giữ mở. Trình khách là của riêng HotLoop, dựa trên [gorilla/websocket](https://github.com/gorilla/websocket) (v1.5.3, cố định phiên bản; nó đã có sẵn trong đồ thị phụ thuộc của module này, nhỏ gọn và là thư viện WebSocket được dùng nhiều nhất trong Go). Chúng tôi không dùng một thư viện Discord như discordgo: đó là cả một SDK Discord (REST, thoại, bộ nhớ đệm trạng thái) chỉ để dùng một sự kiện cần thiết, và dự án này không mang theo SDK của nhà cung cấp. Trình khách này:
+Các lượt bấm đến qua Discord Gateway, một WebSocket mà HotLoop mở tới Discord và giữ mở. Client là của riêng HotLoop, chạy trên [gorilla/websocket](https://github.com/gorilla/websocket) (v1.5.3, đã ghim). Nó vốn đã nằm trong đồ thị phụ thuộc của module này, nhỏ gọn và là thư viện WebSocket được dùng nhiều nhất trong Go. Chúng tôi bỏ qua thư viện Discord như discordgo, vì cả một SDK Discord lớn hơn nhiều so với một sự kiện chúng tôi cần. Dự án này không mang SDK của nhà cung cấp. Client làm như sau:
 
-- nhận diện với intents 0, nên Discord không gửi gì ngoài các lần nhấn nút;
-- gửi heartbeat theo khoảng thời gian Discord đưa ra, trả lời ngay một yêu cầu heartbeat, và coi một heartbeat không được xác nhận là kết nối đã chết;
-- tiếp tục phiên sau khi bị ngắt, một Reconnect (op 7) hoặc một Invalid Session có thể tiếp tục (op 9), nên một lần nhấn xảy ra trong lúc kết nối lại được phát lại thay vì bị mất; một phiên không thể tiếp tục chờ từ một đến năm giây rồi bắt đầu phiên mới;
-- nhận diện tối đa một lần mỗi năm giây, và hoàn toàn không làm vậy khi Discord báo số lần bắt đầu phiên trong ngày đã hết, cho đến khi được đặt lại;
-- kết nối lại với thời gian chờ tăng gấp đôi từ một giây đến một phút;
-- dừng hẳn khi token hoặc intents bị từ chối, tắt kênh và hiển thị trong `/api/diagnostics`, thay vì kết nối lại mãi mãi.
+- Nó định danh với intents 0, nên Discord không gửi gì ngoài các lượt bấm. - Nó gửi heartbeat theo khoảng Discord đưa ra và trả lời ngay yêu cầu heartbeat. Một heartbeat không được xác nhận coi như kết nối chết. - Nó tiếp tục phiên sau khi rớt, sau Reconnect (op 7) hoặc Invalid Session (op 9) có thể tiếp tục. Lượt bấm xảy ra lúc đang nối lại được phát lại và không bao giờ mất. Phiên không tiếp tục được sẽ chờ từ một đến năm giây rồi bắt đầu phiên mới. - Nó định danh không quá một lần mỗi năm giây. Khi Discord báo số lần bắt đầu phiên trong ngày đã hết, nó chờ đến lúc đặt lại. - Nó nối lại với backoff nhân đôi từ một giây lên một phút. - Nó dừng hẳn khi token hoặc intents bị từ chối, tắt kênh và hiện điều đó trong `/api/diagnostics`. Nó không bao giờ nối lại mãi mãi.
 
-Discord cho bot ba giây để trả lời một lần nhấn, nên việc đầu tiên HotLoop làm là trả lời "đã nhận" (một cập nhật hoãn), rồi mới làm việc. Câu trả lời đó cũng là thứ ngăn hai bản sao HotLoop cùng hành động trên một lần nhấn: cả hai đều nhận được nó, Discord chấp nhận câu trả lời đầu và từ chối câu thứ hai, và bản sao bị từ chối sẽ dừng lại. Khi chạy như một trình trợ giúp MCP (`--mcp-stdio`), HotLoop hoàn toàn không mở kết nối Gateway; bản chính xử lý các lần nhấn.
+Discord cho bot ba giây để trả lời một lượt bấm. HotLoop trước hết trả lời "đã nhận" (một cập nhật hoãn) rồi mới làm việc. Câu trả lời đó cũng ngăn hai bản sao HotLoop cùng hành động trên một lượt bấm. Cả hai đều nhận được nó, Discord nhận câu trả lời đầu và từ chối câu thứ hai, và bản sao bị từ chối dừng lại. Khi chạy làm trợ lý MCP (`--mcp-stdio`), HotLoop không mở kết nối Gateway nào cả, và bản thật xử lý các lượt bấm.
 
-## Giới hạn tốc độ và bản tóm tắt
+## Giới hạn tốc độ và bản tóm tắt không để một đợt dồn dập chôn vùi báo động duy nhất quan trọng
 
-Một lần sụt điện hay khởi động lại PLC làm bốn mươi báo động phát sinh trong một giây. Gửi một tin cho mỗi báo động sẽ khiến IP của webhook Discord bị cấm, chạm giới hạn theo IP của ntfy, và chôn một báo động quan trọng dưới ba mươi chín báo động không quan trọng trên chiếc điện thoại nhận chúng. Vì vậy mỗi kênh có một ngân sách, một thùng token: một loạt có thể đi ra cùng lúc, rồi cứ mỗi lần nạp lại thì thêm một.
+Sụt điện áp hoặc PLC khởi động lại kích hoạt bốn mươi báo động trong một giây. Gửi một tin cho mỗi báo động sẽ khiến IP của webhook Discord bị cấm và chạm giới hạn theo IP của ntfy. Nó cũng chôn báo động duy nhất quan trọng dưới ba mươi chín báo động không quan trọng. Vì vậy mỗi kênh có một ngân sách, tức token bucket. Một loạt đi ra ngay, sau đó mỗi lần nạp lại thêm một.
 
 | Kênh | Loạt mặc định | Sau đó cứ mỗi |
 |---|---|---|
@@ -264,7 +243,7 @@ Một lần sụt điện hay khởi động lại PLC làm bốn mươi báo đ
 
 Thay đổi theo từng kênh bằng `HOTLOOP_NOTIFY_<CHANNEL>_BURST` và `HOTLOOP_NOTIFY_<CHANNEL>_REFILL` (`WEBHOOK`, `SMTP`, `NTFY`, `GOTIFY`, `DISCORD_WEBHOOK`, `DISCORD_BOT`).
 
-Phần ngân sách cho phép sẽ đi ngay lập tức. Phần không cho phép được giữ lại, và khi đến lượt gửi tiếp theo, mọi thứ bị giữ sẽ đi thành **một** bản tóm tắt:
+Phần ngân sách cho phép thì đi ra ngay, không cần chờ. HotLoop giữ phần còn lại, và khi đến hạn lần gửi kế tiếp, mọi thứ đang giữ đi ra thành **một** bản tóm tắt:
 
 ```
 7 more alarms raised in the last 12 s:
@@ -273,30 +252,27 @@ Phần ngân sách cho phép sẽ đi ngay lập tức. Phần không cho phép 
 ...
 ```
 
-Không báo động nào bị bỏ sót: bản tóm tắt nêu tên từng báo động, tối đa 25, và đếm phần còn lại ("...and 13 more"). Nó nghiêm trọng bằng báo động nghiêm trọng nhất trong đó, và sự kiện kiểm toán của nó liệt kê mọi id báo động mà nó đại diện. Nó không có nút Xác nhận, vì không có một báo động đơn lẻ nào để nó xác nhận. Nếu chỉ có một báo động bị giữ, nó đi như chính báo động đó, kèm cả nút bấm. Khi đã có báo động bị giữ, các báo động mới gia nhập cùng nhóm ngay cả khi ngân sách đã quay lại, để một bản tóm tắt không bao giờ đến sau một báo động phát sinh muộn hơn tất cả những gì trong nó. Khi tắt máy, mọi thứ còn đang giữ được gửi ngay, vượt ngân sách: khi đó lựa chọn là giữa một lần gửi thừa và những báo động mà không ai được báo.
+Không báo động nào bị bỏ. Bản tóm tắt nêu tên từng cái, tối đa 25, và đếm phần còn lại ("...và 13 cái nữa"). Nó nghiêm trọng bằng báo động tệ nhất trong đó. Sự kiện kiểm toán của nó liệt kê id của mọi báo động mà nó đại diện. Nó không có nút Acknowledge, vì không có báo động đơn lẻ nào để xác nhận. Nếu chỉ giữ lại một báo động, nó đi ra như chính nó, cả nút. Một khi còn báo động đang bị giữ, báo động mới gia nhập lô dù ngân sách đã trở lại. Một bản tóm tắt không bao giờ đến sau một báo động phát sinh muộn hơn mọi thứ trong nó. Khi tắt máy, những gì còn giữ đi ra ngay, vượt ngân sách. Gửi dư một tin còn hơn có báo động không ai nghe.
 
-Ngân sách tính theo từng kênh, nên một đợt dồn dập khiến máy chủ chuyển tiếp SMTP xếp hàng không làm ntfy chậm lại, và ngưỡng của mỗi kênh vẫn được áp dụng: một báo động mức Thấp không bao giờ vào bản tóm tắt của kênh đặt ở mức Cao trở lên.
+Ngân sách tính theo từng kênh, nên một đợt dồn khiến SMTP relay xếp hàng không làm ntfy bị chậm. Ngưỡng của từng kênh vẫn được áp dụng. Một báo động Low không bao giờ rơi vào bản tóm tắt của kênh đặt từ High trở lên.
 
-## Thử lại
+## Thử lại kết thúc trong 30 giây và báo cáo lỗi
 
-Một lần gửi nhận mã 429, 5xx hoặc không có phản hồi (bị từ chối, bị ngắt, hết thời gian) sẽ được thử lại, tối đa ba lần tổng cộng, tất cả trong vòng 30 giây kể từ lần đầu. Khi bên nhận cho biết cần chờ bao lâu (`Retry-After`, tính bằng giây hoặc dưới dạng ngày giờ), chúng tôi chờ đúng khoảng đó; nếu không thì một giây, rồi hai giây. Bên nhận đòi chờ lâu hơn 30 giây còn lại sẽ không được chờ: lỗi được báo ngay, kèm lý do đó. Sau 30 giây, một thông báo chưa đi được nên được báo là thất bại, trong nhật ký và vết kiểm toán, hơn là lặng lẽ thử lại hàng phút trong khi báo động vẫn còn đó.
+Một lần gửi nhận 429, 5xx hoặc không có phản hồi nào (bị từ chối, bị reset, hết thời gian) sẽ được thử lại. Nó có tối đa ba lần thử, tất cả trong vòng 30 giây kể từ lần đầu. Bên nhận có thể nói phải chờ bao lâu (`Retry-After`, tính bằng giây hoặc dạng ngày). HotLoop chờ đúng khoảng đó. Nếu không, nó chờ một giây, rồi hai giây. HotLoop không chờ bên nhận yêu cầu lâu hơn 30 giây còn lại. Nó báo lỗi ngay và nói lý do. Sau 30 giây, một cuộc gọi chưa đi ra được báo là thất bại trong log và nhật ký kiểm toán. Như vậy còn hơn lặng lẽ thử lại hàng phút trong khi báo động nằm đó.
 
-Mọi mã 4xx khác (token sai, chủ đề người dùng không ghi được, yêu cầu sai định dạng) không bao giờ được thử lại. Câu trả lời sẽ giống nhau mỗi lần cho đến khi ai đó sửa cấu hình, và Discord cấm một IP cứ gửi những yêu cầu đã bị từ chối.
+Mọi mã 4xx khác (token sai, topic người dùng không ghi được, yêu cầu sai định dạng) không bao giờ được thử lại. Nó cho cùng một câu trả lời mỗi lần cho đến khi có người sửa cấu hình. Discord cũng cấm IP cứ gửi các yêu cầu mà nó đã từ chối.
 
-`POST /api/notify/test` chỉ thử đúng một lần cho mỗi kênh. Một lần thử hỏi kênh đang làm gì ngay lúc này, và thử lại sẽ khiến bên nhận chập chờn trông như bình thường.
+`POST /api/notify/test` chỉ thử đúng một lần cho mỗi kênh. Một lần thử hỏi kênh đang làm gì ngay lúc này, và thử lại sẽ khiến bên nhận chập chờn trông như ổn.
 
 ## Liên kết xác nhận
 
-Nút Xác nhận trên thông báo ntfy là một yêu cầu tới `POST /api/notify/ack/{token}` trên `HOTLOOP_PUBLIC_URL`. Người nhấn nó lúc 03:00 không đăng nhập vào đâu cả, nên **token chính là toàn bộ sự cho phép**. Điều đó chỉ đúng nếu token không thể giả mạo, phạm vi hẹp, dùng một lần và sống ngắn, và từng điều đó đều được thực thi:
+Nút Acknowledge trên thông báo ntfy là một yêu cầu `POST /api/notify/ack/{token}` tới `HOTLOOP_PUBLIC_URL`. Người bấm lúc 03:00 chưa đăng nhập vào đâu cả, nên **token chính là toàn bộ sự cấp quyền**. Điều đó chạy được vì token không thể làm giả, hẹp, dùng một lần và sống ngắn, và HotLoop thực thi từng điều đó:
 
-- **Không thể giả mạo.** Token là một khẳng định (báo động nào, phát sinh khi nào, kênh nào, liên kết hết hạn khi nào) cộng với HMAC-SHA256 của nó bằng một khóa bí mật của máy chủ. Đổi một byte, hoặc ký bằng khóa khác, là bị từ chối. Khóa bí mật là `HOTLOOP_NOTIFY_ACK_SECRET` nếu bạn đặt (ít nhất 32 ký tự; `openssl rand -hex 32`). Nếu không, HotLoop tạo 32 byte ngẫu nhiên lần đầu cần đến và giữ trong cơ sở dữ liệu của nó (bảng `settings`, khóa `notify.ackSecret`), nên các liên kết vẫn hoạt động sau khi khởi động lại và mọi bản sao đều thống nhất. Nó không bao giờ hiện trên màn hình cài đặt hay trong bất kỳ phản hồi API nào. Nó có trong bản sao lưu cơ sở dữ liệu, như mọi thứ khác trong cơ sở dữ liệu; nếu đó là vấn đề với bạn, hãy đặt biến từ một Kubernetes Secret (`notify.ackSecret.existingSecret` trong chart), và nó không bao giờ chạm vào cơ sở dữ liệu. Đổi khóa bí mật làm mọi liên kết đã gửi mất hiệu lực, đó cũng là cách thu hồi tất cả cùng một lúc.
-- **Phạm vi hẹp.** Khẳng định nêu một báo động **và thời điểm nó phát sinh**. Một nút từ lần ngắt hôm qua của cùng báo động không thể xác nhận lần ngắt hôm nay mà chưa ai nhìn thấy: bộ máy kiểm tra, dưới cùng khóa với việc xác nhận, rằng lần phát sinh hiện tại của báo động đúng là lần trong khẳng định (`alarm.Engine.AckOccurrence`). Liên kết chỉ có thể xác nhận và không làm gì khác. Nó không thể hoãn, đặt lại, ghi tag hay đọc bất cứ thứ gì, nên điều tệ nhất một liên kết bị lộ có thể làm đúng là điều mà việc nhấn nút sẽ làm.
-- **Dùng một lần.** Lần đầu dùng một liên kết cho một lần phát sinh được ghi vào cơ sở dữ liệu (`notify_ack_links`), và mọi lần dùng sau đều bị từ chối, ngay cả khi báo động cần được xác nhận lại mà không phát sinh mới (bị hoãn khi còn đang báo động rồi bỏ hoãn thì quay lại ở trạng thái chưa xác nhận). Trạng thái của chính báo động là không đủ cho việc này; cần có bản ghi.
-- **Sống ngắn.** Nó hết hạn, mặc định 12 giờ sau khi gửi (`HOTLOOP_NOTIFY_ACK_TTL`, tối đa 168h). Đủ lâu cho "tôi sẽ xem khi đến nơi", đủ ngắn để ảnh chụp màn hình một thông báo không trở thành một thông tin xác thực tồn tại mãi.
+- **Không thể làm giả.** Token là một khẳng định (báo động nào, phát sinh lúc nào, kênh nào, khi nào liên kết hết hạn) cộng với HMAC-SHA256 của nó bằng một bí mật của máy chủ. Đổi một byte, hoặc ký bằng khóa khác, là bị từ chối. Bí mật là `HOTLOOP_NOTIFY_ACK_SECRET` nếu bạn đặt (ít nhất 32 ký tự; `openssl rand -hex 32`). Nếu không, HotLoop tạo 32 byte ngẫu nhiên lần đầu cần đến và giữ trong cơ sở dữ liệu của nó (bảng `settings`, khóa `notify.ackSecret`). Liên kết vẫn chạy qua lần khởi động lại, và mọi bản sao đều đồng thuận. Nó không bao giờ hiện trên màn hình cài đặt hay trong bất kỳ phản hồi API nào. Nó nằm trong bản sao lưu cơ sở dữ liệu, như mọi thứ khác trong cơ sở dữ liệu. Để giữ nó ngoài cơ sở dữ liệu, đặt biến từ một Kubernetes Secret (`notify.ackSecret.existingSecret` trong chart). Đổi bí mật làm mọi liên kết đã gửi mất hiệu lực, và đó cũng là cách thu hồi tất cả cùng lúc. - **Hẹp.** Khẳng định nêu một báo động **và thời điểm nó phát sinh**. Một nút từ lần vượt ngưỡng hôm qua của cùng báo động không xác nhận được lần hôm nay, thứ chưa ai thấy. Bộ máy kiểm tra, dưới cùng khóa với việc xác nhận, rằng lần phát sinh hiện tại của báo động là lần trong khẳng định (`alarm.Engine.AckOccurrence`). Liên kết chỉ xác nhận được và không làm gì khác. Nó không hoãn, không xóa, không ghi tag hay đọc gì, nên một liên kết bị lộ làm đúng điều mà bấm nút sẽ làm. - **Dùng một lần.** Lần dùng đầu của một liên kết cho một lần phát sinh được ghi vào cơ sở dữ liệu (`notify_ack_links`), và mọi lần sau bị từ chối. Điều đó đúng ngay cả khi báo động cần được xác nhận lại mà không có lần phát sinh mới. Chuyện đó xảy ra khi một báo động bị hoãn lúc vẫn đang báo động, rồi bỏ hoãn và quay lại chưa xác nhận. Trạng thái của chính báo động không đủ cho việc này, nên bản ghi quyết định. - **Sống ngắn.** Nó hết hạn sau 12 giờ kể từ khi gửi theo mặc định (`HOTLOOP_NOTIFY_ACK_TTL`, tối đa 168h). Đủ dài cho "tôi sẽ xem khi vào ca" và đủ ngắn để ảnh chụp màn hình không thành thông tin đăng nhập vĩnh viễn.
 
-Một lần nhấn thành công là một lần xác nhận ISA-18.2 thông thường qua bộ máy báo động, được kiểm toán y hệt một lần xác nhận từ màn hình báo động: một sự kiện báo động và một mục nhật ký hệ thống với người thực hiện `notify:ntfy` và ghi chú "acknowledged from the ntfy notification". Các hành động HTTP của ntfy không cho biết điện thoại nào đã nhấn nút, nên không có tên người nào để thêm vào. Khi nhiều người dùng chung một chủ đề, vết kiểm toán ghi rằng chiếc điện thoại đã làm, không phải ai. Bot Discord biết người dùng và ghi lại điều đó (xem "Discord").
+Một lượt bấm thành công là một lần xác nhận ISA-18.2 bình thường qua bộ máy báo động. Nó được kiểm toán y như lần xác nhận từ màn hình báo động, với một sự kiện báo động và một mục log hệ thống. Người thực hiện là `notify:ntfy` và ghi chú là "acknowledged from the ntfy notification". ntfy không cho biết điện thoại nào đã bấm nút. Khi nhiều người dùng chung một topic, nhật ký kiểm toán nêu tên điện thoại chứ không phải người. Discord bot biết người dùng và ghi lại con người (xem "Discord gọi một kênh và nhận lượt bấm Acknowledge và Shelve").
 
-Mọi lần từ chối đều được trả lời kèm điều gì đã sai và được ghi vào nhật ký hệ thống dưới `notify:<channel>` (hoặc `notify:ack-link` cho token hỏng đến mức không cho biết kênh nào đã gửi), vì một nút lặng lẽ không làm gì thì không thể phân biệt với một nút chưa ai nhấn:
+Mọi lần từ chối đều được trả lời kèm điều gì đã sai. Nó cũng được ghi vào log hệ thống dưới `notify:<channel>`, hoặc `notify:ack-link` khi token hỏng đến mức không nói được kênh nào đã gửi. Một nút lặng lẽ không làm gì trông giống một nút không ai bấm, nên mỗi lần từ chối đều nói lý do:
 
 | Phản hồi | Lý do |
 |---|---|
@@ -305,15 +281,15 @@ Mọi lần từ chối đều được trả lời kèm điều gì đã sai v�
 | 409 | Đã dùng, hoặc báo động đã phát sinh lại từ đó, hoặc không còn gì để xác nhận |
 | 404 | Báo động không còn tồn tại, hoặc liên kết xác nhận đã tắt |
 
-Bản thân token không bao giờ được ghi nhật ký, không bao giờ đưa vào sự kiện kiểm toán và không bao giờ được API nào trả về: khi còn hiệu lực, nó là một thông tin xác thực. Nó có nằm trong tin nhắn ntfy, điều đó là không tránh khỏi, nên ai đọc được chủ đề ntfy của bạn đều có thể nhấn nút. Hãy khóa chặt chủ đề.
+Token là một thông tin xác thực trong suốt thời gian còn hiệu lực. HotLoop không bao giờ ghi log nó, không bao giờ đặt nó vào sự kiện kiểm toán và không bao giờ trả nó từ bất kỳ API nào. Nó buộc phải nằm trong tin nhắn ntfy, nên ai đọc được topic ntfy của bạn đều bấm được nút. Hãy khóa chặt topic.
 
-Điểm cuối trả lời với `Access-Control-Allow-Origin: *` để nút cũng hoạt động từ ứng dụng web ntfy, nơi nhấn nút từ nguồn gốc riêng của nó. Điều đó không để lộ gì: không có gì trên tuyến này đọc cookie hay phiên.
+Endpoint trả lời với `Access-Control-Allow-Origin: *`. Nhờ vậy nút cũng chạy được từ ứng dụng web của ntfy, vốn bấm từ origin riêng của nó. Điều đó không để lộ gì, vì không có gì trên route này đọc cookie hay phiên.
 
 ## Leo thang
 
-Không ai xác nhận báo động trong N phút, nên người tiếp theo nhận được nó. Thông báo đầu tiên đi ra y như mọi khi, tới mọi kênh mà báo động đạt ngưỡng. Leo thang là điều xảy ra sau đó, nếu báo động vẫn nằm đó chưa được xác nhận. Một thông báo đến chiếc điện thoại không ai cầm là thất bại mà tính năng này tồn tại để chặn: lúc 03:00 người trực đang ngủ, và báo động không nên chờ họ.
+Khi không ai xác nhận báo động trong N phút, người kế tiếp nhận nó. Lần gọi đầu đi ra đúng như mọi khi, tới mọi kênh mà báo động đạt ngưỡng. Leo thang là những gì xảy ra sau đó, trong khi báo động vẫn nằm đó chưa xác nhận. Một cuộc gọi tới điện thoại không ai cầm là lỗi mà tính năng này sinh ra để xử lý. Lúc 03:00 người trực đang ngủ, và báo động không chờ họ.
 
-Bạn thiết lập nó trong **Settings, Alarm escalation**, hoặc qua API (`GET` và `PUT /api/notify/escalation`). Chỉ dành cho quản trị viên, vì nó chứa chủ đề ntfy của mọi người và quyết định ai bị đánh thức. Khác với các kênh được đọc từ môi trường khi HotLoop khởi động, chính sách là dữ liệu bạn chỉnh sửa và có hiệu lực khi bạn lưu. Các kênh nó có thể dùng là những kênh mà hệ thống đã cấu hình. Không có gì mới được thêm vào danh sách bốn kênh, cộng với webhook và email.
+Bạn cài nó trong **Settings, Leo thang báo động**, hoặc qua API (`GET` và `PUT /api/notify/escalation`). Chỉ quản trị viên dùng được, vì nó giữ topic ntfy của mọi người và quyết định ai bị đánh thức. HotLoop đọc các kênh từ môi trường khi khởi động. Chính sách là dữ liệu bạn chỉnh sửa, và có hiệu lực ngay khi bạn lưu. Nó dùng các kênh mà bản triển khai đã cấu hình, gồm bốn kênh đẩy cộng webhook và email.
 
 ### Chính sách
 
@@ -325,13 +301,13 @@ Bạn thiết lập nó trong **Settings, Alarm escalation**, hoặc qua API (`G
 | `steps` | Tối đa 10. Mỗi bước có `afterMinutes` (1 đến 1440) và người cần báo: `contacts` theo tên, `channels` theo tên, hoặc cả hai |
 | `repeatEveryMinutes`, `repeatTimes` | Sau bước cuối, gửi lại với tần suất này, thêm tối đa số lần này (tối đa 20). Cả hai bằng không là không lặp |
 
-Một **người** nhận thông báo riêng của mình. `ntfyTopic` của họ là một chủ đề trên máy chủ ntfy mà HotLoop này đã đăng lên, dùng cùng thông tin đăng nhập, nên điện thoại của họ đăng ký một chủ đề chỉ của riêng họ. `emails` của họ đi qua máy chủ chuyển tiếp SMTP mà HotLoop đã có. Người có chủ đề cần ntfy được cấu hình, người có địa chỉ cần email được cấu hình, và chính sách bị từ chối kèm điều đó nếu chưa có. Trên máy chủ ai cũng truy cập được, chủ đề là mật khẩu: hãy đặt dài và ngẫu nhiên. API chỉ hiển thị chủ đề cho quản trị viên và không ai khác, và chúng không bao giờ nằm trong sổ nhật ký, nhật ký hệ thống hay lỗi.
+Một **người** nhận thông báo riêng. `ntfyTopic` của họ là một topic trên máy chủ ntfy mà HotLoop này đã đăng lên, với cùng thông tin đăng nhập. Điện thoại của họ đăng ký một topic chỉ của riêng họ. `emails` của họ đi qua SMTP relay mà HotLoop đã có. Người có topic cần ntfy đã cấu hình, và người có địa chỉ cần email đã cấu hình. HotLoop từ chối chính sách và nói rõ khi thiếu một trong hai. Trên máy chủ ai cũng truy cập được, topic là mật khẩu, nên hãy đặt dài và ngẫu nhiên. API chỉ hiện topic cho quản trị viên và không ai khác. Chúng không bao giờ xuất hiện trong logbook, log hệ thống hay lỗi.
 
-Một **kênh** trong một bước là một trong các kênh của hệ thống (`ntfy`, `gotify`, `smtp`, `webhook`, `discord-webhook`, `discord`) và tới được bất kỳ ai đang ở trên đó: kênh Discord dùng chung, ứng dụng Gotify mà cả tổ dùng chung, một webhook dẫn vào thứ gì đó gọi người. Chính sách bị từ chối nếu một bước nêu tên kênh mà HotLoop này chưa cấu hình, và câu trả lời liệt kê những kênh nó có.
+Một **kênh** trong một bước là một trong các kênh của chính bản triển khai (`ntfy`, `gotify`, `smtp`, `webhook`, `discord-webhook`, `discord`). Nó tới bất cứ ai có mặt ở đó. Ví dụ là kênh Discord dùng chung, một ứng dụng Gotify mà cả ca dùng chung, hoặc một webhook vào thứ gì đó biết gọi người. HotLoop từ chối chính sách khi một bước nêu một kênh chưa được cấu hình. Câu trả lời liệt kê những kênh nó có.
 
-### Khi nào thông báo đi
+### Khi nào mỗi bước leo thang được gửi
 
-Một bước đến hạn `afterMinutes` sau bước trước nó, và bước đầu tiên `afterMinutes` sau khi báo động phát sinh. Đó là một tổng tính từ lúc phát sinh, không phải từ khi lần gửi cuối kết thúc, nên một máy chủ chuyển tiếp chậm hay một lần khởi động lại không kéo dài lịch bạn đã viết. Với các bước 5 và 10 phút và lặp lại 15 phút, hai lần:
+Một bước đến hạn `afterMinutes` sau bước trước nó. Bước đầu tiên đến hạn `afterMinutes` sau khi báo động phát sinh. Đó là tổng tính từ lúc phát sinh, không phải từ lúc lần gửi trước kết thúc. Một relay chậm hay một lần khởi động lại không bao giờ kéo dài lịch bạn đã viết. Với các bước 5 và 10 và lặp lại 15 phút, hai lần:
 
 ```
  0 min  alarm raised: the first page, as always
@@ -341,18 +317,15 @@ Một bước đến hạn `afterMinutes` sau bước trước nó, và bước 
 45 min  step 2 again (repeat 2), and that is the last
 ```
 
-### Điều gì làm nó dừng
+### Điều gì dừng một lần leo thang
 
-Chuỗi dành cho một lần phát sinh của một báo động, và nó dừng, kèm một dòng ghi lý do, khi bất kỳ điều nào sau đây xảy ra:
+Chuỗi bao quanh một lần phát sinh của một báo động. Nó dừng, kèm một dòng nói rõ lý do, khi xảy ra bất kỳ điều nào sau đây:
 
-- **Ai đó xác nhận nó.** Từ bất kỳ đâu: màn hình báo động, nút Xác nhận trên ntfy hoặc Discord, API, một tự động hóa. Tất cả đều kết thúc ở bộ máy báo động, và trước khi mỗi bước đi ra, bộ leo thang hỏi bộ máy xem lần phát sinh này còn chưa xác nhận không. Một hook đến muộn không thể khiến nó báo một báo động mà ai đó đã xử lý.
-- **Nó trở lại bình thường.** Báo động vẫn còn trong danh sách báo động chờ người xác nhận, nhưng không ai bị đánh thức vì thứ đã tự hết. Hãy đổi ngưỡng hoặc các bước nếu bạn muốn khác.
-- **Nó bị hoãn.**
-- **Nó ngắt lần nữa.** Đó là một lần phát sinh mới với chuỗi riêng, tính từ lần phát sinh của chính nó. Chuỗi hôm qua không bao giờ báo cho báo động hôm nay.
+- **Có người xác nhận nó.** Từ bất cứ đâu: màn hình báo động, nút Acknowledge trên ntfy hoặc Discord, API hoặc một tự động hóa. Tất cả đều kết thúc ở bộ máy báo động, và trước khi mỗi bước đi ra, bộ leo thang hỏi bộ máy xem lần phát sinh này còn chưa xác nhận không. Một hook đến muộn không thể gọi cho báo động đã có người trả lời. - **Nó trở về bình thường.** Báo động vẫn nằm trong danh sách cho đến khi có người xác nhận, và không ai bị đánh thức vì thứ đã tự khắc phục. Chúng tôi quyết định như vậy, và bạn đổi ngưỡng hoặc các bước nếu muốn khác. - **Nó bị hoãn.** - **Nó vượt ngưỡng lần nữa.** Đó là một lần phát sinh mới với chuỗi riêng, tính từ lần phát sinh của chính nó, nên chuỗi của hôm qua không bao giờ gọi cho báo động hôm nay.
 
-Một báo động được ai đó xử lý trước khi bước 1 đến hạn không để lại dấu vết nào trong vết leo thang, nghĩa là hệ thống đang làm đúng việc của nó.
+Một báo động được ai đó trả lời trước khi đến hạn bước 1 không để lại dấu vết nào trong nhật ký leo thang. Điều đó nghĩa là hệ thống đang làm việc.
 
-### Nội dung nhận được
+### Leo thang hiện ra thế nào trên điện thoại
 
 Một lần leo thang là chính thông báo của báo động với tiêu đề được đổi và thêm một dòng:
 
@@ -361,66 +334,66 @@ NOT ACKNOWLEDGED 15 min: Boiler Trip
 Nobody has acknowledged this alarm in 15 minutes (step 2 of 4). boiler/Pressure hi 90 (now 95)
 ```
 
-Nó giữ mức ưu tiên của báo động, nên báo động Nghiêm trọng vẫn là ưu tiên tối đa trên Android. Nó mang cùng nút Xác nhận có chữ ký như thông báo đầu tiên trên ntfy và Discord (xem "Liên kết xác nhận"), để người bị đánh thức có thể xác nhận ngay từ nơi họ được báo. Gotify và email không có nút. Một webhook nhận JSON thông thường của HotLoop với `event` đặt là `escalated`.
+Nó giữ mức ưu tiên của báo động, nên báo động Critical vẫn là ưu tiên tối đa trên Android. Trên ntfy và Discord nó mang cùng nút Acknowledge đã ký như cuộc gọi đầu (xem "Liên kết xác nhận"). Người bị đánh thức xác nhận ngay tại nơi họ được báo. Gotify và email không có nút. Webhook nhận JSON thường lệ của HotLoop với `event` đặt là `escalated`.
 
-Một kênh dùng chung được điều tiết như mọi kênh khác (xem "Giới hạn tốc độ và bản tóm tắt"), nên một lần sụt điện khiến bốn mươi báo động chưa được xác nhận sẽ leo thang thành một bản tóm tắt, "40 alarms nobody has acknowledged", không phải bốn mươi thông báo và một lệnh cấm. Thông báo riêng của một người là một lần gửi riêng.
+Kênh dùng chung được điều tiết như mọi kênh khác (xem "Giới hạn tốc độ và bản tóm tắt"). Một đợt sụt điện để lại bốn mươi báo động chưa xác nhận sẽ leo thang thành một bản tóm tắt, "40 báo động chưa ai xác nhận". Nó không bao giờ thành bốn mươi cuộc gọi và một lệnh cấm. Thông báo riêng của một người là một lần gửi riêng.
 
-### Vết kiểm toán
+### Nhật ký kiểm toán cho mọi lần leo thang
 
-Mỗi lần leo thang là một dòng trong vết riêng của báo động, thứ mà [sổ nhật ký](/vi/iot/logbook/) đọc, nên nó hiện ở đó mà không cần thiết lập thêm, xếp dưới báo động với người thực hiện `escalation`:
+Mỗi lần leo thang là một dòng trong nhật ký riêng của báo động, thứ mà [logbook](/vi/iot/logbook/) đọc. Nó hiện ở đó mà không cần cài thêm gì, được lưu dưới báo động với người thực hiện `escalation`:
 
 ```
 alarm Boiler Trip escalated: boiler/Pressure hi 90 (now 95) (note: step 1 of 2: nobody acknowledged it in 5 min; notified Ana (email), Ana (ntfy))
 alarm Boiler Trip escalation-ended: boiler/Pressure hi 90 (now 95) (note: escalation stopped after 1 sent: acknowledged by notify:ntfy)
 ```
 
-`GET /api/alarms/events` và loại `alarm` của sổ nhật ký mang cùng các dòng đó với kiểu `escalated` và `escalation-ended`. Một bước không tới được ai sẽ ghi rõ bằng chữ in hoa (`NOBODY WAS REACHED`) kèm từng lỗi theo sau, và chuỗi vẫn tiếp tục sang bước kế tiếp: một máy chủ chuyển tiếp hỏng không nên chặn thông báo đi bằng đường khác. Việc lưu chính sách có trong nhật ký hệ thống nhưng không có các chủ đề.
+`GET /api/alarms/events` và loại `alarm` của logbook mang cùng các dòng đó với kiểu `escalated` và `escalation-ended`. Một bước không tới được ai sẽ nói rõ bằng chữ hoa (`NOBODY WAS REACHED`) kèm từng lỗi sau đó. Chuỗi vẫn đi tiếp sang bước kế tiếp. Một relay chết không bao giờ chặn cuộc gọi đi bằng đường khác. Việc lưu chính sách được ghi trong log hệ thống mà không kèm các topic.
 
-### Khởi động lại, và nơi nó chạy
+### Leo thang vẫn còn sau khi khởi động lại
 
-Các chuỗi nằm trong bộ nhớ, nên một lần khởi động lại lúc 03:00 giữa chừng một chuỗi không được phép làm mất nó. Khi HotLoop khởi động, nó xem mọi báo động còn chưa xác nhận, đọc các dòng kiểm toán cho biết đã đi bao nhiêu bước cho lần phát sinh đó, và tiếp tục từ đó: nó không gửi lại bước 1 và không bỏ qua bước 2. Một bước đến hạn trong lúc HotLoop ngừng chạy sẽ đi trong vài giây đầu sau khi nó quay lại. Một bước đang dở khi tiến trình bị kết thúc có thể đi hai lần, đó là hướng sai đúng đắn với một báo động.
+Các chuỗi sống trong bộ nhớ, và một lần khởi động lại lúc 03:00 giữa chừng không được làm mất một chuỗi. Khi HotLoop khởi động, nó xem mọi báo động còn chưa xác nhận. Nó đọc các dòng kiểm toán cho biết bao nhiêu bước đã đi ra cho lần phát sinh đó. Nó tiếp tục từ đó, nên không bao giờ gửi lại bước 1 và không bao giờ bỏ bước 2. Một bước đến hạn lúc HotLoop đang tắt sẽ đi ra trong vài giây đầu sau khi nó trở lại. Một bước đang bay khi tiến trình bị kill có thể đi ra hai lần. Với một báo động, đó là cách sai đúng chiều.
 
 Một chính sách đã lưu áp dụng cho các báo động phát sinh sau khi bạn lưu. Một lần khởi động lại tiếp nhận mọi báo động còn chưa xác nhận, dù phát sinh lúc nào.
 
-Gateway chạy nó. Một trình trợ giúp `--mcp-stdio` thì không, nên một báo động không bao giờ bị hai tiến trình cùng leo thang.
+Gateway chạy leo thang. Trợ lý `--mcp-stdio` thì không, nên không bao giờ có hai tiến trình leo thang cùng một báo động.
 
-## TLS trên kênh SMTP
+## Email qua SMTP tự nâng cấp lên TLS
 
-Kênh tự động nâng lên TLS qua STARTTLS bất cứ khi nào máy chủ chuyển tiếp công bố phần mở rộng đó, bất kể cài đặt nào bên dưới. Đây không phải hành vi tùy chọn: `net/smtp.PlainAuth` của chính Go từ chối gửi tên người dùng và mật khẩu qua kết nối chưa phải TLS (hoặc tới máy chủ tên đúng là `localhost`), và hầu như mọi nhà cung cấp thật sự yêu cầu xác thực, Gmail, SendGrid, Mailgun, máy chủ chuyển tiếp của nhà mạng, đều yêu cầu STARTTLS trên cổng 587 hoặc TLS ngầm định trên 465 (xem bên dưới) để đến được đó. Một máy chủ chuyển tiếp không cấu hình xác thực, truy cập được trên mạng cô lập, có thể hoàn toàn không cung cấp STARTTLS, và kênh này không bắt buộc nó trong trường hợp đó.
+Kênh tự nâng cấp lên TLS qua STARTTLS bất cứ khi nào relay quảng bá phần mở rộng đó, bất kể các cài đặt bên dưới nói gì. Chính thư viện mail của Go từ chối gửi tên người dùng và mật khẩu qua kết nối chưa phải TLS. Nó cũng từ chối một máy chủ có tên đúng là `localhost`. Về cơ bản mọi nhà cung cấp thật yêu cầu xác thực đều yêu cầu STARTTLS ở cổng 587 hoặc TLS ngầm định ở 465 (xem bên dưới). Gồm cả Gmail, SendGrid, Mailgun và relay của một ISP. Một relay không xác thực trên mạng cô lập có thể bỏ qua STARTTLS, và kênh này không yêu cầu nó ở đó.
 
-`HOTLOOP_NOTIFY_SMTP_TLS` không bật việc nâng cấp, nó biến việc *thiếu* nâng cấp thành một lỗi cứng: nếu được đặt và máy chủ chuyển tiếp không công bố STARTTLS, `Send` từ chối trước khi thử `AUTH`, thay vì lặng lẽ xác thực ở dạng văn bản thuần với một máy chủ chuyển tiếp tình cờ truy cập được là `localhost`. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` bỏ qua việc kiểm tra chứng chỉ khi nâng cấp, cùng lối thoát mà `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` và `HOTLOOP_FLEET_TLS_SKIP_VERIFY` đã cung cấp cho các kết nối MQTT của chúng, dành cho máy chủ chuyển tiếp dùng chứng chỉ tự ký.
+`HOTLOOP_NOTIFY_SMTP_TLS` không bật việc nâng cấp. Nó biến việc *thiếu* nâng cấp thành một lỗi cứng. Khi đã đặt nó mà không có STARTTLS được quảng bá, `Send` từ chối trước khi thử `AUTH`. HotLoop không bao giờ xác thực bằng văn bản thuần với một relay tình cờ trả lời là `localhost`. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` bỏ qua kiểm tra chứng chỉ ở bước nâng cấp, cho relay trình chứng chỉ tự ký. `HOTLOOP_EDGE_PUBLISH_TLS_SKIP_VERIFY` và `HOTLOOP_FLEET_TLS_SKIP_VERIFY` làm điều tương tự cho kết nối MQTT của riêng chúng.
 
 ### TLS ngầm định, cổng 465
 
-Một máy chủ chuyển tiếp trên cổng 465 mong đợi toàn bộ kết nối là TLS từ byte đầu tiên (RFC 8314), không phải lời chào văn bản thuần rồi mới nâng cấp. HotLoop trước đây chỉ làm việc nâng cấp, nên trên 465 điều đầu tiên nó nói là văn bản thuần với một máy chủ đang chờ bắt tay TLS và lần gửi chết ngay. Giờ **cổng 465 là TLS ngầm định** và mọi cổng khác vẫn là STARTTLS như trước, không có cài đặt nào phải chạm tới:
+Một relay ở cổng 465 mong TLS từ byte đầu tiên (RFC 8314), không có lời chào văn bản thuần và không có bước nâng cấp. Trước đây HotLoop chỉ làm bước nâng cấp. Ở 465 nó nói văn bản thuần với relay đang chờ bắt tay TLS, và lần gửi chết. Bây giờ **cổng 465 là TLS ngầm định** và mọi cổng khác là STARTTLS như trước, không có cài đặt nào để đụng tới:
 
 ```
 HOTLOOP_NOTIFY_SMTP_PORT=465
 ```
 
-Nếu một máy chủ chuyển tiếp dùng TLS ngầm định trên cổng riêng, hoặc dùng STARTTLS trên 465, `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS` cho biết là loại nào, `true` hoặc `false`, và ưu tiên hơn cổng. Trong Helm chart, đặt nó dưới `extraEnv`. Mọi thứ khác đều giống nhau ở cả hai: tên người dùng và mật khẩu đi qua kết nối đã mã hóa, `HOTLOOP_NOTIFY_SMTP_TLS` được thỏa mãn bởi nó (không có gì để bắt buộc), và `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` bỏ qua việc kiểm tra chứng chỉ trong lần bắt tay của nó. Chứng chỉ của máy chủ chuyển tiếp được kiểm tra trừ khi bạn tắt. Báo cáo định kỳ dùng cùng cài đặt máy chủ chuyển tiếp và do đó cùng quy tắc.
+Một relay dùng TLS ngầm định trên cổng riêng, hoặc nói STARTTLS trên 465, dùng `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS`. Đặt `true` hoặc `false` ở đó và nó thắng cổng. Trong Helm chart, đặt nó dưới `extraEnv`. Mọi thứ khác giống nhau ở cả hai. Tên người dùng và mật khẩu đi qua kết nối đã mã hóa. `HOTLOOP_NOTIFY_SMTP_TLS` đã được đáp ứng bởi nó, nên không còn gì để yêu cầu. `HOTLOOP_NOTIFY_SMTP_TLS_SKIP_VERIFY` bỏ qua kiểm tra chứng chỉ ở bước bắt tay của nó, và chứng chỉ của relay được kiểm tra trừ khi bạn tắt. Báo cáo theo lịch dùng cùng cài đặt relay và cùng quy tắc.
 
-Nếu bắt tay thất bại, lỗi nói rõ điều đó và nêu `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS=false`, đó là thứ một máy chủ chuyển tiếp bắt đầu bằng văn bản thuần cần.
+Nếu bắt tay thất bại, lỗi nói rõ điều đó và nêu `HOTLOOP_NOTIFY_SMTP_IMPLICIT_TLS=false`. Relay khởi đầu bằng văn bản thuần cần cài đặt đó.
 
-Đã được chứng minh với một thư viện máy chủ SMTP thật có bộ lắng nghe chỉ TLS, và với Mailpit chạy bằng `--smtp-require-tls`, phiên bản cố định của phòng thí nghiệm v1.31.2. Chưa được kiểm chứng với điểm cuối 465 của một nhà cung cấp thương mại.
+Đã được chứng minh với một thư viện máy chủ SMTP thật có listener chỉ TLS. Cũng đã chứng minh với Mailpit chạy với `--smtp-require-tls`, phiên bản phòng thí nghiệm đã ghim v1.31.2. Chưa kiểm chứng với endpoint 465 của nhà cung cấp thương mại.
 
-## Một đường SMTP, dùng chung với báo cáo định kỳ
+## Email báo động và báo cáo theo lịch dùng chung một đường mã SMTP
 
-Từ 4.14.0, kênh báo động gửi qua `notify.SendMessage`, một hàm tổng quát gửi một tin nhắn, có thể kèm tệp đính kèm, tới một danh sách người nhận. Báo cáo định kỳ (xem [Báo cáo định kỳ](/vi/gateway/reports/)) gửi các tệp CSV và HTML qua cùng hàm đó và cùng cài đặt máy chủ chuyển tiếp (`HOTLOOP_NOTIFY_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_FROM`, `_TLS`, `_TLS_SKIP_VERIFY`), nên có một nơi duy nhất thực hiện kết nối, nâng cấp bằng STARTTLS, xác thực và quyết định header được chứa gì. Chỉ máy chủ chuyển tiếp là dùng chung: `HOTLOOP_NOTIFY_ENABLED`, `HOTLOOP_NOTIFY_SMTP_ENABLED` và `HOTLOOP_NOTIFY_SMTP_TO` là dành cho báo động, và một máy chủ chuyển tiếp được cấu hình cho báo cáo không bật kênh báo động.
+Từ 4.14.0, kênh báo động gửi qua một hàm gửi thư dùng chung. Nó gửi một thư, kèm tệp đính kèm tùy chọn, tới một danh sách người nhận. Báo cáo theo lịch (xem [Báo cáo theo lịch](/vi/gateway/reports/)) gửi các tệp CSV và HTML của chúng qua cùng hàm đó. Chúng dùng cùng cài đặt relay (`HOTLOOP_NOTIFY_SMTP_HOST`, `_PORT`, `_USERNAME`, `_PASSWORD`, `_FROM`, `_TLS`, `_TLS_SKIP_VERIFY`). Một nơi duy nhất kết nối, nâng cấp bằng STARTTLS, xác thực và quyết định header được chứa gì. Chỉ relay là dùng chung. `HOTLOOP_NOTIFY_ENABLED`, `HOTLOOP_NOTIFY_SMTP_ENABLED` và `HOTLOOP_NOTIFY_SMTP_TO` là về báo động, và relay được cấu hình cho báo cáo không bật kênh báo động.
 
-Hai hành vi của email báo động đã thay đổi, cả hai theo hướng an toàn hơn. Người gửi và mọi người nhận giờ được kiểm tra là địa chỉ hợp lệ trước khi kết nối, trong khi trước đây địa chỉ sai định dạng thất bại ở máy chủ chuyển tiếp. Và một tiêu đề có ký tự không thuộc ASCII được gửi dưới dạng từ mã hóa RFC 2047 thay vì UTF-8 thô. Tên báo động chứa ký tự điều khiển được đổi thành khoảng trắng thay vì bị từ chối, vì một thông báo phải đi ra dù báo động tên gì.
+Hai hành vi của email báo động đã đổi, cả hai theo hướng an toàn hơn. HotLoop kiểm tra người gửi và mọi người nhận là địa chỉ thuần trước khi kết nối tới đâu. Địa chỉ sai định dạng trước đây thất bại ở relay. Chủ đề có ký tự không phải ASCII được gửi dưới dạng encoded word theo RFC 2047 chứ không còn là UTF-8 thô. Tên báo động có ký tự điều khiển được làm phẳng thành dấu cách và không bao giờ bị từ chối. Một cuộc gọi phải đi ra dù báo động tên gì.
 
-## Ngưỡng ưu tiên
+## Ngưỡng ưu tiên cho mỗi kênh theo dõi một tập báo động khác nhau
 
-Mỗi kênh có `MinPriority` riêng, mức ưu tiên báo động nhẹ nhất mà nó vẫn kích hoạt. `model.AlarmPriority` chạy từ 1 (Nghiêm trọng, nặng nhất) đến 4 (Thấp), nên "Cao trở lên" là `MinPriority = 2`: một báo động đạt ngưỡng của kênh khi số ưu tiên của chính nó nhỏ hơn hoặc bằng ngưỡng. Một webhook cấu hình chỉ cho Nghiêm trọng và một máy chủ chuyển tiếp SMTP cấu hình cho Trung bình trở lên có thể cùng theo dõi một bộ máy báo động và kích hoạt cho những tập báo động hoàn toàn khác nhau, không có gì buộc chúng phải giống nhau.
+Mỗi kênh có `MinPriority` riêng. Đó là mức ưu tiên ít nghiêm trọng nhất mà kênh vẫn kích hoạt. Mức ưu tiên báo động chạy từ 1 (Critical, nghiêm trọng nhất) đến 4 (Low), nên "High trở lên" là `MinPriority = 2`. Một báo động đạt ngưỡng của kênh khi số ưu tiên của nó nhỏ hơn hoặc bằng ngưỡng. Một webhook chỉ đặt Critical và một SMTP relay đặt Medium trở lên cùng theo dõi một bộ máy báo động. Chúng kích hoạt trên các tập báo động khác nhau, và không gì buộc chúng thống nhất.
 
-## Những gì nó không phải
+## Những gì gọi báo động để lại cho bạn
 
-**Các kênh lưu trong Cài đặt có hiệu lực ngay.** Quản trị viên lưu một đích trong Cài đặt sẽ dựng lại các kênh báo động tại chỗ, nên báo động tiếp theo dùng đích mới mà không cần khởi động lại. `HOTLOOP_NOTIFY_*` gieo các kênh đó lúc khởi động, và những gì lưu trong Cài đặt thắng. Đổi một biến môi trường vẫn cần khởi động lại. Bật thông báo sau một lần khởi động với `HOTLOOP_NOTIFY_ENABLED` sai cũng cần khởi động lại, vì bộ điều phối chỉ được dựng khi thông báo đã bật lúc khởi động. Đích của bộ phát Edge áp dụng lúc khởi động lại, vì nó sở hữu một tệp hàng đợi và một nút Sparkplug. Chính sách leo thang là dữ liệu bạn chỉnh sửa, và có hiệu lực khi bạn lưu (xem "Leo thang").
+**Kênh lưu trong Settings có hiệu lực ngay.** Quản trị viên lưu một đích trong Settings sẽ dựng lại các kênh báo động ngay tại chỗ. Báo động kế tiếp dùng đích mới mà không cần khởi động lại. `HOTLOOP_NOTIFY_*` gieo các kênh đó lúc khởi động, và cái lưu trong Settings thắng. Đổi biến môi trường vẫn cần khởi động lại. Bật thông báo sau khi khởi động với `HOTLOOP_NOTIFY_ENABLED` là false cũng cần khởi động lại. HotLoop chỉ dựng dispatcher khi thông báo đã bật lúc khởi động. Đích của edge publisher có hiệu lực khi khởi động lại, vì nó sở hữu một tệp hàng đợi và một nút Sparkplug. Chính sách leo thang là dữ liệu bạn chỉnh sửa, và có hiệu lực khi bạn lưu (xem "Leo thang").
 
-**Không phải một bảng riêng.** Mọi lần thử thông báo, thành công hay thất bại, được ghi qua `runtime.Manager.Event`, cùng cơ chế sự kiện kiểm toán tổng quát mà mọi báo động và thao tác đội thiết bị đã ghi qua. Không cần phát minh một bảng `notifications` riêng cho một tính năng cỡ này; nhật ký hệ thống đã trả lời được câu "thông báo có được gửi không, và có chạy được không".
+**Không có bảng riêng.** HotLoop ghi mọi lần thử thông báo, thành công hay thất bại, thành sự kiện kiểm toán. Đó là cùng cơ chế mà mọi hành động báo động và đội thiết bị đã ghi log. Một tính năng cỡ này không cần bảng `notifications` riêng. Log hệ thống đã trả lời câu "có thông báo nào được gửi không, và nó có chạy không".
 
-**Không phải một hàng đợi bền vững.** Việc thử lại có giới hạn (ba lần, 30 giây, xem "Thử lại") và các báo động bị giữ nằm trong bộ nhớ cho đến khi bản tóm tắt của chúng đi ra. Một thông báo vẫn thất bại được ghi nhật ký và kiểm toán rồi bộ điều phối chuyển sang việc khác. Một báo động vẫn còn phát sinh vì không ai xác nhận vẫn hiện trên màn hình báo động và trong `alarm_events` bất kể thông báo có bao giờ đến hay không: thông báo là một tiện ích đặt trên hệ thống báo động, không thay thế nó.
+**Không có hàng đợi bền vững.** Việc thử lại có giới hạn (ba lần thử, 30 giây, xem "Thử lại") và báo động bị giữ sống trong bộ nhớ cho đến khi bản tóm tắt đi ra. Một cuộc gọi vẫn thất bại sẽ được ghi log và kiểm toán, và dispatcher đi tiếp. Báo động chưa ai xác nhận vẫn hiện trên màn hình báo động và trong lịch sử sự kiện báo động, dù cuộc gọi có tới hay không. Thông báo chỉ là tiện ích đặt trên hệ thống báo động và không bao giờ thay thế nó.
 
 ## Cấu hình
 
@@ -475,7 +448,7 @@ Mỗi kênh có `MinPriority` riêng, mức ưu tiên báo động nhẹ nhất 
 | `HOTLOOP_NOTIFY_ACK_SECRET` | tự tạo | Ký các liên kết xác nhận. Ít nhất 32 ký tự. Không đặt: được tạo một lần và giữ trong cơ sở dữ liệu |
 | `HOTLOOP_NOTIFY_ACK_TTL` | `12h` | Liên kết xác nhận hoạt động trong bao lâu. Tối đa `168h` |
 
-Trong Helm chart, chúng nằm dưới `notify.ntfy`, `notify.gotify`, `notify.discordWebhook`, `notify.discordBot`, `notify.ackSecret`, `notify.ackTtl` và `publicUrl` ở cấp cao nhất. Token, mật khẩu và URL webhook Discord nằm trong một Secret do chart quản lý, hoặc chỉ định Secret của riêng bạn bằng `existingSecret`.
+Trong Helm chart, những thứ này nằm dưới `notify.ntfy`, `notify.gotify`, `notify.discordWebhook`, `notify.discordBot`, `notify.ackSecret`, `notify.ackTtl` và `publicUrl` ở cấp cao nhất. Token, mật khẩu và URL webhook Discord đi vào một Secret mà chart quản lý, hoặc bạn đặt tên Secret của riêng mình bằng `existingSecret`.
 
 ## API
 
@@ -487,11 +460,11 @@ Trong Helm chart, chúng nằm dưới `notify.ntfy`, `notify.gotify`, `notify.d
 | `PUT /api/notify/escalation` | `notify.escalation` | Thay toàn bộ chính sách. Bị từ chối kèm lý do nếu một bước không nêu ai hoặc nêu một kênh chưa được cấu hình |
 | `GET /api/diagnostics` | `status.read` | Dưới `notify.channels`, tình trạng của từng kênh: Discord có từ chối nó không (và vì sao, từ khi nào), và kết nối Gateway của bot Discord |
 
-`notify.escalation` cũng chỉ dành cho quản trị viên theo cách tương tự. Đọc chính sách cũng cần quyền này, vì nó chứa chủ đề ntfy của mọi người.
+`notify.escalation` cũng chỉ dành cho quản trị viên theo cùng cách, và việc đọc chính sách cũng cần nó, vì chính sách giữ các topic ntfy của mọi người.
 
-`notify.test` chỉ dành cho quản trị viên, được cấp bởi ký tự đại diện mà vai trò quản trị viên đã có và cố ý không thêm vào danh sách quyền của vai trò người vận hành, vì gửi một tin nhắn thật ra bên ngoài và tiêu tốn hạn mức mà nhà cung cấp nhắn gọi hay máy chủ chuyển tiếp SMTP cho phép thì gần với `fleet.restart` và `fleet.config` (cũng chỉ dành cho quản trị viên, cũng là "làm gì đó với thế giới bên ngoài ngay bây giờ") hơn là một thao tác đọc, cùng cách thu hẹp mà ứng dụng này đã áp dụng cho hai quyền đó.
+`notify.test` chỉ dành cho quản trị viên. Ký tự đại diện mà vai trò quản trị đã có sẵn cấp quyền này, và nó cố ý không có trong danh sách quyền của vai trò vận hành. Gửi một tin nhắn thật ra bên ngoài tiêu tốn hạn mức mà nhà cung cấp gọi hoặc SMTP relay cho phép. Điều đó đưa nó gần `fleet.restart` và `fleet.config` hơn là một thao tác đọc. Hai quyền đó cũng chỉ dành cho quản trị viên, và cả hai đều tác động ra thế giới bên ngoài ngay lúc này.
 
-Phản hồi báo cáo kết quả của từng kênh thay vì một kết quả đạt hay hỏng chung cho cả yêu cầu:
+Phản hồi báo kết quả của từng kênh chứ không phải một kết quả đạt hay hỏng cho cả yêu cầu:
 
 ```json
 {

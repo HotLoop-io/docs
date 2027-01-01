@@ -3,13 +3,13 @@ title: "Historian-mål"
 description: "Skriv hver måling HotLoop lagrer også til anleggets egen PostgreSQL, TimescaleDB, SQL Server, InfluxDB, MySQL eller MariaDB."
 ---
 
-HotLoop har sin egen historikk, og den forsvinner ikke. Men et anlegg har allerede en database. IT tar sikkerhetskopi av den, oppdaterer den, kobler Power BI til den og svarer for den i en revisjon, og ingen skal ta i bruk vår bare for å få en trend. Derfor skriver HotLoop historikk også til deres.
+Anlegget ditt har allerede en database. IT tar sikkerhetskopi av den, patcher den, peker Power BI mot den og svarer for den i en revisjon. HotLoop beholder også sin egen historikk, og den blir. Ingen bør ta i bruk en andre database for å få en trend, så HotLoop skriver historikk ut til din også.
 
-Hver måling den innebygde historianen lagrer, går til hvert mål: de samme målingene, etter det samme dødbåndet, med den samme kvaliteten. Ikke flere, ikke færre. En trend tegnet fra målet og en tegnet i HotLoop stemmer overens, fordi det er de samme radene.
+Hver måling den innebygde historian beholder, går til hvert mål. Det er de samme målingene, etter samme dødbånd, med samme kvalitet. En trend tegnet fra målet og en tegnet i HotLoop stemmer, fordi de er de samme radene.
 
-Mål finnes i HotLoop IoT, Edge og Gateway. Ikke i Relay: Den har ingen egen historikk å ta igjen et mål fra, og hele jobben til et relé er å få målinger til en Gateway, som kan skrive dem hvor som helst.
+Mål finnes i HotLoop IoT, Edge og Gateway. Relay har ingen egen historikk å ta et mål igjen fra. Hele jobben dens er å få målinger til en Gateway, som kan skrive dem hvor som helst.
 
-Databaser HotLoop skriver til:
+HotLoop skriver til disse databasene:
 
 | Type | Versjoner testet mot | <span class="sr-only">Detaljer</span> |
 |---|---|---|
@@ -90,9 +90,9 @@ Bare HotLoop-en som serverer grensesnittet, skriver til mål. En `--mcp-stdio`-h
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- Porten er 5432 som standard, og tabellen `hotloop_history`. Tabellen kan ha et skjema (`history.hotloop`), som må finnes. - Hvis databasen har TimescaleDB-utvidelsen, er tabellen HotLoop lager, en hypertabell på `ts`. Hvis det å gjøre den til det feiler, forblir tabellen vanlig, den tar fortsatt hver måling, og systemloggen sier hvorfor. - Innloggingen må kunne koble til, lage tabellen første gang (eller du lager den, med de seks kolonnene ovenfor), og sette inn i den. Ingenting annet. En innlogging som kan lese tabellen men ikke sette inn i den, er et mål som er nede, ikke ett som avviser målinger. - `useTls` sjekker serverens sertifikat (`sslmode=verify-full`). `insecureSkipVerify` krypterer uten å sjekke det (`sslmode=require`). Uten `useTls` er tilkoblingen ikke kryptert (`sslmode=disable`). - NaN og uendelighetene går inn som de er: `double precision` holder dem. - Setninger klargjøres ikke, så en PgBouncer i transaksjonsmodus foran databasen er i orden.
+- Porten er 5432 som standard, og tabellen `hotloop_history`. Tabellen kan ha et skjema (`history.hotloop`), som må finnes. - Hvis databasen har TimescaleDB-utvidelsen, er tabellen HotLoop lager, en hypertabell på `ts`. Hvis det å gjøre den til det feiler, forblir tabellen vanlig og tar fortsatt hver måling, og systemloggen sier hvorfor. - Innloggingen må kunne koble til, lage tabellen første gang og sette inn i den. Du kan lage tabellen selv, med de seks kolonnene ovenfor. Innloggingen trenger ikke noe mer. En innlogging som kan lese tabellen men ikke sette inn, er et mål som er nede. Det er ikke ett som avviser målinger. - `useTls` sjekker serverens sertifikat (`sslmode=verify-full`), mens `insecureSkipVerify` krypterer uten å sjekke det (`sslmode=require`). Uten `useTls` er tilkoblingen ikke kryptert (`sslmode=disable`). - NaN og uendelighetene går inn som de er, fordi `double precision` holder dem. - Setninger klargjøres ikke, så en PgBouncer i transaksjonsmodus foran databasen er i orden.
 
-Tabellen, hvis du heller vil lage den selv:
+Her er tabellen, hvis du heller vil lage den selv:
 
 ```sql
 CREATE TABLE hotloop_history (
@@ -113,9 +113,9 @@ CREATE TABLE hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-- Porten er 1433 som standard, og tabellen `hotloop_history` i `dbo`-skjemaet. Et skjema foran (`history.hotloop`) brukes som oppgitt, og må finnes. - Databasen må finnes. HotLoop lager tabellen, ikke databasen. - Tabellen HotLoop lager, har `ts` som `datetime2(6)`, navnene som `nvarchar`, `value` som `float`, `string_val` som `nvarchar(max)`, og primærnøkkelen `(device_id, tag_name, ts)`. Den nøkkelen er grunnen til at et tagnavn kan være høyst 380 tegn, og et lengre avvises som en måling og sies det: en klynget nøkkel kan være 900 byte. - Innloggingen må kunne koble til, lage tabellen første gang (eller du lager den, med de seks kolonnene), og sette inn i den. En innlogging som kan lese tabellen men ikke sette inn, er et mål som er nede, ikke ett som avviser målinger. - **NaN og uendelighetene går inn med tid og kvalitet og uten tall.** SQL Servers `float` kan ikke holde dem, så målingen er der og `value` er NULL. - SQL Server krypterer selve innloggingen, så passordet krysser aldri i klartekst. `useTls` krypterer målingene også og sjekker serverens sertifikat; `insecureSkipVerify` krypterer uten å sjekke det. - En måling som allerede er der, hoppes over, så å sende én to ganger er én rad.
+- Porten er 1433 som standard, og tabellen `hotloop_history` i `dbo`-skjemaet. Et skjema foran (`history.hotloop`) brukes som oppgitt, og må finnes. - Databasen må finnes, fordi HotLoop lager tabellen og ikke databasen. - Tabellen HotLoop lager, har `ts` som `datetime2(6)` og navnene som `nvarchar`. Den har `value` som `float` og `string_val` som `nvarchar(max)`. Primærnøkkelen er `(device_id, tag_name, ts)`. Den nøkkelen er grunnen til at et tagnavn kan være høyst 380 tegn. HotLoop avviser et lengre som en måling og sier det, fordi en klynget nøkkel kan være 900 byte. - Innloggingen må kunne koble til, lage tabellen første gang og sette inn i den. Du kan lage tabellen selv, med de seks kolonnene. En innlogging som kan lese tabellen men ikke sette inn, er et mål som er nede. Det er ikke ett som avviser målinger. - **NaN og uendelighetene går inn med tid og kvalitet og uten tall.** SQL Servers `float` kan ikke holde dem, så målingen er der og `value` er NULL. - SQL Server krypterer selve innloggingen, så passordet krysser aldri i klartekst. `useTls` krypterer målingene også og sjekker serverens sertifikat. `insecureSkipVerify` krypterer uten å sjekke det. - En måling som allerede er der, hoppes over, så å sende én to ganger er én rad.
 
-Tabellen, hvis du heller vil lage den selv:
+Her er tabellen, hvis du heller vil lage den selv:
 
 ```sql
 CREATE TABLE dbo.hotloop_history (
@@ -136,11 +136,11 @@ CREATE TABLE dbo.hotloop_history (
  "username":"hotloop","password":"...","useTls":true}
 ```
 
-Én type for begge: de snakker samme protokoll og tar de samme setningene her, og begge kjøres i testsuiten.
+Én type dekker begge. De snakker samme protokoll og tar de samme setningene her, og begge kjøres i testpakken.
 
-- Porten er 3306 som standard, og tabellen `hotloop_history`. Et navn med databasen foran (`other.hotloop`) brukes som oppgitt. Databasen må finnes; HotLoop lager tabellen, ikke databasen. - Tabellen HotLoop lager, er InnoDB med `ts` som `DATETIME(6)` i UTC, `value` som `DOUBLE`, `string_val` som `LONGTEXT`, og primærnøkkelen `(device_id, tag_name, ts)`. Navnene er `utf8mb4_bin`, fordi HotLoops tagnavn skiller store og små bokstaver og serverens standard-collation ikke gjør det: `Temp` og `TEMP` ville vært én nøkkel. Den nøkkelen er grunnen til at et tagnavn kan være høyst 512 tegn, og et lengre avvises som en måling og sies det. - **INSERT er det eneste privilegiet den trenger** når tabellen er der, og CREATE første gang hvis du heller vil at HotLoop skal lage den. Den leser ikke tabellen, og den bruker ikke `ON DUPLICATE KEY UPDATE`, som også ville bedt om UPDATE: en måling som allerede er der, er en duplikat på primærnøkkelen, og den hoppes over. - **NaN og uendelighetene går inn med tid og kvalitet og uten tall.** `DOUBLE` kan ikke holde dem, så `value` er NULL. - En duplikat på en annen unik indeks noen la til, er ikke den samme målingen: den avvises og sies det, som en sjekkbegrensning. - `useTls` krypterer og sjekker serverens sertifikat; `insecureSkipVerify` krypterer uten å sjekke det. Uten `useTls` krysser passordet fortsatt ikke i klartekst (MySQL 8s standardinnlogging sender det kryptert med serverens nøkkel), men hvem som helst i midten kunne byttet den nøkkelen, så si `useTls` for alt som ikke ligger på anleggets egen ledning.
+- Porten er 3306 som standard, og tabellen `hotloop_history`. Et navn med databasen foran (`other.hotloop`) brukes som oppgitt. Databasen må finnes, fordi HotLoop lager tabellen og ikke databasen. - Tabellen HotLoop lager, er InnoDB. Dens `ts` er `DATETIME(6)` i UTC, dens `value` er `DOUBLE` og dens `string_val` er `LONGTEXT`. Primærnøkkelen er `(device_id, tag_name, ts)`. Navnene er `utf8mb4_bin`. HotLoops tagnavn skiller store og små bokstaver og serverens standard-collation gjør det ikke, så `Temp` og `TEMP` ville vært én nøkkel. Den nøkkelen er grunnen til at et tagnavn kan være høyst 512 tegn. HotLoop avviser et lengre som en måling og sier det. - **INSERT er det eneste privilegiet den trenger** når tabellen er der. Legg til CREATE første gang hvis du heller vil at HotLoop skal lage tabellen. HotLoop leser ikke tabellen, og den bruker ikke `ON DUPLICATE KEY UPDATE`, som også ville bedt om UPDATE. En måling som allerede er der, er en duplikat på primærnøkkelen, og HotLoop hopper over den. - **NaN og uendelighetene går inn med tid og kvalitet og uten tall.** `DOUBLE` kan ikke holde dem, så `value` er NULL. - En duplikat på en annen unik indeks noen la til, er ikke den samme målingen. HotLoop avviser den og sier det, som en sjekkbegrensning. - `useTls` krypterer og sjekker serverens sertifikat, mens `insecureSkipVerify` krypterer uten å sjekke det. Uten `useTls` krysser passordet fortsatt ikke i klartekst. MySQL 8s standardinnlogging sender det kryptert med serverens nøkkel. Hvem som helst i midten kan derimot bytte den nøkkelen. Si `useTls` for alt som ikke ligger på anleggets egen ledning.
 
-Tabellen, hvis du heller vil lage den selv:
+Her er tabellen, hvis du heller vil lage den selv:
 
 ```sql
 CREATE TABLE hotloop_history (
@@ -161,25 +161,19 @@ CREATE TABLE hotloop_history (
  "org":"plant","database":"hotloop","password":"<an API token>","useTls":true}
 ```
 
-Det samme målet snakker med InfluxDB 2 og med InfluxDB 3, over vanlig HTTP (`/api/v2/write`, line protocol, tidsstempler i mikrosekunder). Begge svarer på det, så det er ingen driver å låse og ingenting å velge.
+Ett mål snakker med InfluxDB 2 og InfluxDB 3, over vanlig HTTP (`/api/v2/write`, linjeprotokoll, mikrosekund-tidsstempler). Begge svarer på den, så det finnes ingen driver å feste og ingenting å velge.
 
-- Porten er som standard 8086, InfluxDB 2s. InfluxDB 3 lytter på 8181 hvis du ikke har endret det, så oppgi porten.
-- `database` er bucketen. `org` er InfluxDB 2s organisasjon, og InfluxDB 2 vil ha en: uten den er hver skriving en 400 som sier det, og målet er nede med den meldingen. InfluxDB 3 har ingen organisasjoner, så utelat den.
-- `password` er API-tokenet. Det trenger skriverett på bucketen (InfluxDB 2) eller på databasen (InfluxDB 3). HotLoop lager ikke bucketen. En bucket som ikke finnes, gir en 404, som er målet nede, ikke avviste målinger. InfluxDB 3 lager en database når det skrives til den.
-- `table` er målingen (measurement), `hotloop_history` hvis du ikke sier noe annet.
-- En måling er et punkt. Enheten og taggen er tagger, så hver HotLoop-tag er én serie. Tallet (`value`) eller teksten (`string_val`) og kvaliteten (`quality`) er felter. Å sende en måling to ganger overskriver seg selv.
-- **NaN og uendelighetene går inn med tid og kvalitet og uten feltet `value`.** Line protocol har ingen måte å skrive dem på.
-- InfluxDB låser et felts type for godt (per shard i 2, per kolonne i 3). Hvis noe annet allerede har skrevet et tall til `string_val` eller tekst til `value`, avvises HotLoops målinger av den andre typen, telles og nevnes i systemloggen, og resten går inn.
-- En 401 eller 403 (et token det ikke kjenner eller som ikke kan skrive) er målet nede, ikke en avvisning: ingenting kastes, og målingene går inn i det øyeblikket tokenet er riktig.
-- `useTls` bytter til `https` og kontrollerer sertifikatet; `insecureSkipVerify` kontrollerer det ikke.
+- Porten er 8086 som standard, InfluxDB 2s. InfluxDB 3 lytter på 8181 med mindre du har endret det, så oppgi porten. - `database` er bucketen. `org` er InfluxDB 2s organisasjon, og InfluxDB 2 vil ha en. Uten den er hver skriving en 400 som sier det, og målet er nede med den meldingen. InfluxDB 3 har ingen organisasjoner, så utelat den. - `password` er API-tokenet, og det trenger skriving på bucketen (InfluxDB 2) eller på databasen (InfluxDB 3). HotLoop lager ikke bucketen. En bucket som ikke finnes, er en 404, som er målet nede og ikke avviste målinger. InfluxDB 3 lager en database når det skrives til en. - `table` er målingen (measurement), `hotloop_history` med mindre du sier noe annet. - En måling er et punkt. Enheten og taggen er tagger, så hver HotLoop-tag er én serie. Tallet (`value`) eller teksten (`string_val`) og kvaliteten (`quality`) er felt. Å sende en måling to ganger overskriver seg selv. - **NaN og uendelighetene går inn med tid og kvalitet og uten `value`-felt.** Linjeprotokollen kan ikke skrive dem. - InfluxDB holder et felts type for godt (per shard i 2, per kolonne i 3). Anta at noe annet allerede skrev et tall i `string_val` eller tekst i `value`. HotLoops målinger av den andre typen avvises da, telles og navngis i systemloggen. Resten går inn. - En 401 eller 403 er målet nede og ikke en avvisning. Det betyr et token HotLoop ikke kjenner, eller ett som ikke kan skrive. HotLoop kaster ingenting, og målingene går inn i det øyeblikket tokenet er riktig. - `useTls` bytter til `https` og sjekker sertifikatet, og `insecureSkipVerify` sjekker det ikke.
 
 ### Fra chartet
 
-En utrulling kan navngi sin InfluxDB slik at ingen legger den til i Innstillinger. I chartet er det `historian.influx`: `address` (vert:port), `database` (bøtta), `org` og `existingSecret`, som holder API-tokenet. Den er på som standard og venter på en adresse, slik kantpublisereren venter på en megler. Ved start oppretter HotLoop et mål med navnet fra `historian.influx.id`. Det er `influxdb` med mindre du endrer det. Finnes målet allerede, oppdaterer HotLoop det. Det chartet navngir, adresse, bøtte, organisasjon og token, eier chartet. Et mål noen har slått av i Innstillinger, forblir av. Unified namespace-starteren i EmberNET App Store fyller dette ut. Den bruker InfluxDB-en den installerer ved siden av HotLoop og Grafana. Slik havner historikken der Grafana leser den.
+En utrulling kan navngi sin InfluxDB, så ingen trenger å legge den til i Settings. I chartet er det `historian.influx`: `address` (host:port), `database` (bucketen), `org` og `existingSecret` som holder API-tokenet. Den er på som standard og venter på en adresse, slik edge-utgiveren venter på en megler. Ved oppstart lager HotLoop et mål navngitt av `historian.influx.id`. Det er `influxdb` med mindre du endrer det. Hvis målet allerede er der, oppdaterer HotLoop det.
+
+Chartet eier det det navngir: adressen, bucketen, organisasjonen og tokenet. Et mål noen slo av i Settings, forblir av. Unified namespace-starteren i EmberNET App Store fyller disse ut. Den bruker InfluxDB-en den installerer ved siden av HotLoop og Grafana, så historikken lander der Grafana leser.
 
 ## Kafka-API (hendelsesstrøm)
 
-Ikke en database: en strøm. Hver måling historianen lagrer, går til et Kafka-topic, og hvis du gir det et andre topic, gjør også hver linje HotLoop skriver til sin egen systemlogg (alarmer, enheter som går opp og ned, konfigurasjonsendringer) det. Det snakker Kafka-API-et, så Apache Kafka, Redpanda og alt annet som svarer på den protokollen, tar imot. Samme kø, samme innhenting fra HotLoops egen historikk, samme «en broker som er nede, bremser ingenting» som alle andre mål.
+Et Kafka-mål er en strøm og ikke en database. Hver måling historian beholder, går til et Kafka-emne. Gi det et andre emne, så går hver linje HotLoop skriver til sin egen systemlogg dit også. Det dekker alarmer, enheter som går opp og ned, og konfigurasjonsendringer. Det snakker Kafka API-et, så Apache Kafka, Redpanda og alt annet som svarer på den protokollen, tar det. Det bruker den samme køen og den samme innhentingen fra HotLoops egen historikk som hvert annet mål. Det gir det samme løftet også: en megler som er nede, forsinker ingenting.
 
 ```json
 {"id":"plant-stream","name":"Plant event stream","kind":"kafka","address":"kafka1.plant.local:9093,kafka2.plant.local:9093",
@@ -187,18 +181,13 @@ Ikke en database: en strøm. Hver måling historianen lagrer, går til et Kafka-
  "options":{"sasl":"scram-sha-512","caCert":"-----BEGIN CERTIFICATE-----...","eventsTopic":"hotloop.events"}}
 ```
 
-- `address` er en liste over brokere, kommaseparert, port 9092 hvis ikke oppgitt. Én er nok til å starte fra: brokeren sier hvor de andre er.
-- `table` er topicet for målinger (`hotloop.tags` hvis du ikke sier noe annet). `options.eventsTopic` er topicet for hendelser, `hotloop.events` når du legger til målet fra skjemaet eller utelater det i API-kallet, og tomt for ingen hendelser. De to kan ikke være samme topic.
-- HotLoop lager topicene hvis de ikke finnes, med brokerens egne standard partisjoner og replikering. En pålogging som ikke kan lage dem, er et mål som er nede med brokerens begrunnelse, så lag dem først hvis din ikke kan.
-- `options.sasl` er `scram-sha-512`, `scram-sha-256` eller `plain`, med `username` og `password`. PLAIN sender passordet som det er, så HotLoop avviser det uten `useTls`. En pålogging brokeren avviser, er **nede**, med «the broker refused the login» i statusen, aldri «avviser målinger».
-- `useTls` kontrollerer brokerens sertifikat. Hvis det ble signert av din egen CA, legg CA-en i `options.caCert` som PEM. `insecureSkipVerify` krypterer uten å kontrollere.
-- Gjensidig TLS, Kerberos, OAuth og et skjemaregister settes opp på samme måte, i seksjonene rett under.
+- `address` er en liste over meglere, kommaseparert, port 9092 med mindre oppgitt. Én er nok å starte fra, fordi megleren sier hvor resten er. - `table` er emnet for målinger (`hotloop.tags` med mindre du sier noe annet). `options.eventsTopic` er emnet for hendelser. Det er `hotloop.events` når du legger til målet fra skjemaet eller utelater det i API-kallet. Det er tomt for ingen hendelser. De to kan ikke være samme emne. - HotLoop lager emnene hvis de ikke finnes, med meglerens egne standard partisjoner og replikering. En innlogging som ikke kan lage dem, er et mål som er nede med meglerens begrunnelse. Lag emnene først hvis dine ikke kan det. - `options.sasl` er `scram-sha-512`, `scram-sha-256` eller `plain`, med `username` og `password`. PLAIN sender passordet som det er, så HotLoop avviser det uten `useTls`. En innlogging megleren avviser, er **nede**, med «the broker refused the login» i statusen. Det er aldri «avviser målinger». - `useTls` sjekker meglerens sertifikat, og et sertifikat fra din egen CA legges i `options.caCert` som PEM. `insecureSkipVerify` krypterer uten å sjekke. - Gjensidig TLS, Kerberos, OAuth og et skjemaregister settes opp på samme måte, i seksjonene nedenfor.
 
 ### Logge inn
 
-Alt på denne listen ligger i samme skjema som resten (Innstillinger, Historikermål) og i samme API-body. Hemmeligheter skrives og leses aldri tilbake: API-et sier hvilke som er lagret (`secretsSet`), og en hemmelighet utelatt i en oppdatering blir som den er, mens `""` sletter den. De forsegles med nøkkelen i `HOTLOOP_SECRET_KEY_FILE`, som passordet.
+Alt her ligger på det samme skjemaet som resten (Settings, Historian targets), og i den samme API-kroppen. HotLoop skriver hemmeligheter og leser dem aldri tilbake, og API-et sier hvilke som er lagret (`secretsSet`). En hemmelighet utelatt fra en oppdatering forblir som den er, og `""` fjerner den. HotLoop forsegler dem med nøkkelen i `HOTLOOP_SECRET_KEY_FILE`, som passordet.
 
-**Gjensidig TLS.** For en megler som ber hver klient om et sertifikat (`ssl.client.auth=required`). Legg klientsertifikatet, og en eventuell kjede bak det, i `options.clientCert` som PEM og nøkkelen i `secrets.clientKey`. Det fungerer med eller uten en SASL-innlogging oppå, og trenger `useTls`. En megler som vil ha et sertifikat og ikke får det, er **down**, med meglerens egne ord (`tls: certificate required`).
+**Gjensidig TLS.** Bruk det for en megler som ber hver klient om et sertifikat (`ssl.client.auth=required`). Legg klientsertifikatet, og en eventuell kjede bak det, i `options.clientCert` som PEM. Legg nøkkelen i `secrets.clientKey`. Det virker med eller uten en SASL-innlogging oppå, og trenger `useTls`. En megler som vil ha et sertifikat og ikke får noe, er **nede**, med sine egne ord (`tls: certificate required`).
 
 ```json
 {"kind":"kafka","address":"kafka.plant.local:9095","useTls":true,
@@ -214,7 +203,7 @@ Alt på denne listen ligger i samme skjema som resten (Innstillinger, Historiker
  "secrets":{"keytab":"BQIAAAA..."}}
 ```
 
-**OAuth (SASL/OAUTHBEARER).** `options.sasl` er `oauthbearer`. HotLoop er en klient av identitetsleverandøren din (Keycloak, Entra ID, Okta, alt som har client credentials grant): `username` er klient-id-en, `options.oauthTokenUrl` token-endepunktet, `secrets.oauthSecret` klienthemmeligheten og `options.oauthScope` et valgfritt omfang. HotLoop henter et token når en tilkobling logger inn og beholder det til det snart utløper. Det trenger `useTls`, fordi et bærertoken er like godt som et passord for den som leser det. En hemmelighet identitetsleverandøren avviser, gjør målet **down** med svaret dens; et token megleren ikke godtar, er meglerens sak.
+**OAuth (SASL/OAUTHBEARER).** Sett `options.sasl` til `oauthbearer`. HotLoop er en klient av identitetsleverandøren din, og alt med client credentials-grant virker (Keycloak, Entra ID, Okta). `username` er klient-id-en og `options.oauthTokenUrl` er token-endepunktet. `secrets.oauthSecret` er klienthemmeligheten, og `options.oauthScope` er et valgfritt scope. HotLoop henter et token når en tilkobling logger inn og beholder det til det snart går ut. Det trenger `useTls`, fordi et bærertoken er like godt som et passord for den som leser det. En hemmelighet identitetsleverandøren avviser, er **nede** med svaret dens. Et token megleren ikke godtar, er meglerens.
 
 ```json
 {"kind":"kafka","address":"kafka.plant.local:9096","username":"hotloop-kafka","useTls":true,
@@ -226,10 +215,7 @@ Alt på denne listen ligger i samme skjema som resten (Innstillinger, Historiker
 
 Oppgi `options.registryUrl`, og postene bærer skjemaet sitt som et nummer, slik Confluents serialiserere skriver dem, så Confluents egne konsumenter, ksqlDB, Flink, Spark og kcat leser dem uten kode fra oss. Det fungerer med ethvert register som snakker Confluents REST-API: Confluent Schema Registry, Apicurio Registry (adressen `/apis/ccompat/v7`), Karapace, Redpandas.
 
-- `options.registryFormat` er `avro` (standard når det finnes en register-URL), `json` (JSON Schema) eller `protobuf`.
-- `options.registryUser` og `secrets.registryPassword` er registerets basic-innlogging, når det har en.
-- HotLoop registrerer skjemaene sine under `<topic>-value` (registerets standard emnenavn) hver gang målet kobler til. Å registrere det registeret allerede har, gjør ingenting. Hvis emnet har et skjema dette ikke er kompatibelt med, er målet **down** med registerets ord, i stedet for å skrive poster ingen kan lese.
-- Med `https` gjelder målets `caCert` og `insecureSkipVerify` også for registeret.
+- `options.registryFormat` er `avro` (standard når det finnes en registry-URL), `json` (JSON Schema) eller `protobuf`. - `options.registryUser` og `secrets.registryPassword` er registerets grunnleggende innlogging, når det har en. - HotLoop registrerer skjemaene sine under `<topic>-value` (registerets standard navngiving av subject) hver gang målet kobler til. Å registrere det registeret allerede holder, gjør ingenting. Hvis subjectet holder et skjema dette kolliderer med, er målet **nede** med registerets ord. Det skriver ingen poster ingen kan lese. - Med `https` gjelder målets `caCert` og `insecureSkipVerify` for registeret også.
 
 Verdien i hver post er wire-formatet: byte `0`, den 4-byte store skjema-id-en fra registeret (big endian), for Protobuf meldingsindeksen `0`, så nyttelasten: Avro binær, Protobuf eller, for JSON Schema, den samme JSON-en som over. Nøkkelen forblir `deviceId/tag`. `content-type` sier `application/avro`, `application/x-protobuf` eller `application/json`.
 
@@ -237,7 +223,7 @@ Skjemaene sier det samme som JSON-en, felt for felt. En avlesning er `ts` (`time
 
 Avro er HotLoops egen koder over [hamba/avro](https://github.com/hamba/avro) (MIT); Protobuf skrives med wire-kodingen til Go-protobuf-biblioteket.
 
-**Hva som havner på målingstopicet.** Ett JSON-objekt per måling, med nøkkelen `deviceId/tag` slik at én tags målinger holder rekkefølgen på én partisjon:
+**Hva som lander på målingsemnet.** HotLoop skriver ett JSON-objekt per måling. Nøkkelen er `deviceId/tag`, så én tags målinger holder rekkefølgen på én partisjon:
 
 ```json
 {"ts":"2026-10-31T12:00:00.123456Z","deviceId":"press-01","tag":"Zone1_Temp","value":21.5,"quality":"good","unit":"°C"}
@@ -245,61 +231,48 @@ Avro er HotLoops egen koder over [hamba/avro](https://github.com/hamba/avro) (MI
 {"ts":"2026-10-31T12:00:00Z","deviceId":"press-01","tag":"Speed","value":null,"nonFinite":"NaN","quality":"bad"}
 ```
 
-Et tall er `value`; tekst er `text` med `value` null; JSON kan ikke bære NaN eller en uendelighet, så de sier `nonFinite` (`NaN`, `+Inf`, `-Inf`) og `value` er null. Det legges bare til felter i dette formatet, aldri endres noe. Hoder: `hotloop-type: reading` og `content-type: application/json`. Postens eget tidsstempel er når den ble produsert; målingens tidspunkt er `ts`.
+Et tall er `value`, og tekst er `text` med `value` null. JSON kan ikke bære NaN eller en uendelighet, så de sier `nonFinite` (`NaN`, `+Inf`, `-Inf`) og `value` er null. HotLoop legger bare til et felt her og endrer aldri et. Headerne er `hotloop-type: reading` og `content-type: application/json`. Postens eget tidsstempel er når den ble produsert, og målingens tid er `ts`.
 
-**Hva som havner på hendelsestopicet.** Ett JSON-objekt per linje i systemloggen, med emnet som nøkkel (eller kategorien når det ikke har noe), `hotloop-type: event`:
+**Hva som lander på hendelsesemnet.** HotLoop skriver ett JSON-objekt per systemloggline. Nøkkelen er emnet dets, eller kategorien når det ikke har noe, og headeren er `hotloop-type: event`:
 
 ```json
 {"at":"2026-10-31T12:00:00.456Z","severity":"warning","category":"alarm","subject":"press-01/Zone1_Temp",
  "actor":"system","message":"Zone 1 is over 250","detail":{"limit":250,"value":251.5}}
 ```
 
-`detail` er JSON-en linjen bar, som JSON, eller tekst når den ikke var JSON. Linjer om selve historian-målene er utelatt, ellers ville en broker som er nede, meldt seg selv nede til seg selv.
+`detail` er JSON-en linja bar, som JSON, eller tekst når den ikke var JSON. HotLoop utelater linjer om selve historian-målene, fordi en megler som er nede, ville meldt seg selv nede til seg selv.
 
-**Det er minst én gang, og hendelser er best effort.**
-- Målinger: Leveringen bekreftes av hver synkroniserte replika, og innhentingen etter et avbrudd overlapper det som allerede gikk ut, så en måling kan komme to ganger. `deviceId`, `tag` og `ts` angir en duplikat; en forbruker som bryr seg, kaster gjentakelsen. En måling som aldri når brokeren, er skyldt og sendes fra HotLoops egen historikk, akkurat som for en database.
-- Hendelser er livestrømmen. Det finnes ingen historikk å ta dem igjen fra, så en hendelse som produseres mens brokeren er borte, eller forbi en full buffer, går tapt, og målets status teller den (`eventsLost`) og innstillingskortet sier det.
-- En broker som forsvinner midt i en skriving, gjør målet **nede** innen 25 sekunder, og målingene i den skrivingen er skyldt. (franz-go ville ellers ventet for alltid på en skriving det ikke kan bevise at ikke kom frem; HotLoop lar det gi opp, og det er derfor en duplikat er mulig.)
-- En måling brokeren aldri vil ta imot (større enn en melding kan være) avvises for seg, telles og nevnes i systemloggen, og resten av gruppen går likevel.
+**Målinger er minst én gang, og hendelser er beste innsats.** - Målinger: meglerens in-sync-replikaer bekrefter alle leveransen. Innhentingen etter et brudd overlapper det som gikk ut før, så en måling kan komme to ganger. `deviceId`, `tag` og `ts` navngir en duplikat, og en forbruker som bryr seg, dropper gjentakelsen. En måling som aldri når megleren, er skyldt og sendes fra HotLoops egen historikk, som for en database. - Hendelser er den levende strømmen, uten historikk å ta igjen fra. En produsert mens megleren er borte, eller forbi en full buffer, går tapt. Målets status teller den (`eventsLost`), og Settings-kortet sier det. - En megler som forsvinner midt i en skriving, gjør målet **nede** innen 25 sekunder. Målingene i den skrivingen er skyldt. franz-go ville ellers ventet for alltid på en skriving det ikke kan bevise ikke landet. HotLoop lar det gi opp, og det er derfor en duplikat er mulig. - En måling større enn en melding kan være, er en megleren aldri vil ta. HotLoop avviser den på egen hånd, teller den og navngir den i systemloggen. Resten av batchen går likevel.
 
 ## Azure Event Hubs og Microsoft Fabric
 
-Avlesninger til Azure Event Hubs, og til en Microsoft Fabric Eventstream gjennom det egendefinerte endepunktet. Begge svarer på Kafka-API-et på port 9093. De er to typer, `eventhubs` og `fabric`. Alt ovenfor gjelder for dem. Det er den samme JSON-en på topicen, den samme køen, den samme innhentingen, det samme minst-én-gang. Det de ordner for deg, er innloggingen.
+Send målinger til Azure Event Hubs, eller til en Microsoft Fabric Eventstream gjennom det egendefinerte endepunktet. Begge svarer på Kafka API-et på port 9093. De er to typer, `eventhubs` og `fabric`. Alt ovenfor gjelder dem. JSON-en på emnet, køen, innhentingen og minst-én-gang-løftet er alle det samme. Det de fikser for deg, er innloggingen.
 
 ```json
 {"id":"cloud","name":"Plant to Azure","kind":"eventhubs",
  "password":"Endpoint=sb://plant.servicebus.windows.net/;SharedAccessKeyName=send;SharedAccessKey=...;EntityPath=press-line"}
 ```
 
-- Passordet er **tilkoblingsstrengen** Azure gir ut for event hubben. Den står under Settings, Shared access policies. For Fabric er det Eventstreamens egendefinerte endepunkt, Kafka-fanen. HotLoop leser namespace fra `Endpoint=` og hubben fra `EntityPath=`, så strengen alene er et helt mål. Oppgi også `address` (`name.servicebus.windows.net`) og `table` (hubben) når strengen er namespacets. Den har ikke `EntityPath`.
-- TLS er på, innloggingen er SASL PLAIN med brukeren `$ConnectionString`, og porten er 9093. Ingenting av dette kan endres på disse typene, og `insecureSkipVerify` ignoreres.
-- **Event hubben må finnes.** Azure oppretter ingen når en Kafka-klient ber om det, så HotLoop prøver ikke. En hub som ikke finnes, er målet nede, med «there is no event hub named ...». Det kobler seg til av seg selv så snart hubben er laget.
-- Systemloggstrømmen (`eventsTopic`) er av med mindre du setter den over API-et til en andre hub du har laget.
-- Produsenten ber hver replika om å bekrefte og ber ikke om idempotent skriving. Et nytt forsøk kan komme to ganger, noe strømmen allerede sier: `deviceId`, `tag` og `ts` navngir det.
-- En delt tilgangspolicy med **Send** er nok. Et namespace på Basic-nivå har ikke noe Kafka-endepunkt i det hele tatt (Azures grense): bruk Standard eller høyere.
+- Passordet er **tilkoblingsstrengen** Azure deler ut for event hubben. Den ligger under Settings, Shared access policies. For Fabric er det Eventstreamens egendefinerte endepunkt, Kafka-fanen. HotLoop leser navneområdet fra `Endpoint=` og hubben fra `EntityPath=`, så strengen alene er et helt mål. Oppgi også `address` (`name.servicebus.windows.net`) og `table` (hubben) når strengen er navneområdets. Den har ingen `EntityPath`. - TLS er på, innloggingen er SASL PLAIN med brukeren `$ConnectionString`, og porten er 9093. Ingenting av det kan endres på disse typene, og `insecureSkipVerify` ignoreres. - **Event hubben må finnes.** Azure lager ingen når en Kafka-klient ber om det, så HotLoop prøver ikke. En hub som ikke finnes, er målet nede, med «there is no event hub named ...». Det kobler til av seg selv når hubben er laget. - Systemloggstrømmen (`eventsTopic`) er av med mindre du setter den gjennom API-et til en andre hub du lagde. - Produsenten ber hver replika bekrefte. Den ber ikke om en idempotent skriving. Et nytt forsøk kan lande to ganger, noe strømmen allerede sier: `deviceId`, `tag` og `ts` navngir det. - En shared access policy med **Send** er nok. Et navneområde på Basic-nivået har ikke noe Kafka-endepunkt i det hele tatt (Azures grense), så bruk Standard eller høyere.
 
-**Verifisert:** innloggingen, tilkoblingsstrengen, den manglende hubben og hele målets kontrakt (avbrudd, omstart, hengende broker, oppbevaring). Beviset er en ekte Apache Kafka 4.4.0 med TLS, `$ConnectionString`-innlogging og automatisk topic-opprettelse slått av. **Neste:** den samme kontrakten kjørt mot et Azure Event Hubs-namespace og en Fabric Eventstream.
+**Verifisert:** innloggingen, tilkoblingsstrengen, den manglende hubben og målkontrakten, mot Apache Kafka 4.4.0. Kontrakten dekker brudd, omstart, hengende megler og oppbevaring. Megleren kjørte med TLS, `$ConnectionString`-innloggingen og automatisk emneopprettelse av. **Neste:** den samme kontrakten kjørt mot et Azure Event Hubs-navneområde og en Fabric Eventstream.
 
 ## Amazon S3 og S3-kompatible lagre
 
-Avlesninger skrevet som objekter til Amazon S3, eller til alt som snakker API-et. Det er Garage (lageret EmberNET driver selv), MinIO, Ceph, Wasabi og Cloudflare R2. Ett objekt for hver batch, linjeskilt JSON, én avlesning per linje. Det er den samme JSON-en som Kafka-typen legger på en topic (se ovenfor). Så det som leser det ene, leser det andre. Athena, Fabric, Spark og DuckDB leser det slik det ligger.
+Du kan skrive målinger som objekter til Amazon S3 eller alt som snakker API-et dets. Det dekker Garage (lageret EmberNET driver selv), MinIO, Ceph, Wasabi og Cloudflare R2. Hver batch er ett objekt med linjeskilt JSON, én måling per linje. Det er den samme JSON-en Kafka-typen legger på et emne (se ovenfor). Så det som leser den ene, leser den andre, og Athena, Fabric, Spark og DuckDB leser det som det ligger.
 
 ```json
 {"id":"archive","name":"Plant archive","kind":"s3","address":"","database":"plant-archive","table":"hotloop",
  "username":"AKIA...","password":"<secret access key>","options":{"region":"us-east-2"}}
 ```
 
-- `address` er endepunktet. Tomt betyr Amazon S3 i `options.region` (`s3.us-east-2.amazonaws.com`, over TLS). Et eget lager er `host:port`, med `useTls` på eller av slik det er satt opp. Amazons egne endepunkter adresseres med bucketen i vertsnavnet. Alle andre endepunkter har den i stien, som er det Garage og MinIO vil ha.
-- `database` er bucketen og `table` er mappen i den (`hotloop` med mindre du sier noe annet). Bucketen må finnes: HotLoop lager ingen.
-- `username` er tilgangsnøkkel-id-en og `password` den hemmelige tilgangsnøkkelen. Nøkkelen trenger `s3:PutObject` og `s3:ListBucket` (HotLoop ser på bucketen når den kobler til, og skriver).
-- `options.region` er regionen forespørselen signeres for, `us-east-1` med mindre du sier noe annet. Garage svarer bare på den det ble satt opp med, og sier det.
-- CA-en til et lager med et eget sertifikat settes i `options.caCert`, som for Kafka.
+- `address` er endepunktet. Tomt betyr Amazon S3 i `options.region` (`s3.us-east-2.amazonaws.com`, over TLS). Et eget lager er `host:port`, med `useTls` på eller av slik det er satt opp. Amazons egne endepunkter legger bucketen i vertsnavnet. Hvert annet endepunkt legger den i stien, som er det Garage og MinIO vil ha. - `database` er bucketen og `table` er mappen i den (`hotloop` med mindre du sier noe annet). Bucketen må finnes, fordi HotLoop lager ingen. - `username` er tilgangsnøkkel-id-en og `password` den hemmelige tilgangsnøkkelen. Nøkkelen trenger `s3:PutObject` og `s3:ListBucket`, fordi HotLoop ser på bucketen når den kobler til, og skriver. - `options.region` er regionen forespørselen signeres for, `us-east-1` med mindre du sier noe annet. Garage svarer bare til den det ble satt opp med, og sier det. - CA-en til et lager med et eget sertifikat legges i `options.caCert`, som for Kafka.
 
-**Hvordan nøklene ser ut:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. Mappen og timen er den første avlesningen i batchen (UTC). Halen er åtte heksadesimale sifre av batchens egen hash. Den samme batchen sendt to ganger er den samme nøkkelen og erstatter seg selv. Innhentingen etter et avbrudd overlapper det som gikk ut live. En batch som bare overlapper, er et annet objekt. Så strømmen er minst-én-gang, som Kafka-typens. `deviceId`, `tag` og `ts` navngir en duplikat. Mappene `dt=` og `hh=` er det Athena og Spark leser som partisjoner.
+**Hvordan nøklene ser ut:** `hotloop/dt=2026-12-06/hh=14/20261206T143000.123456Z-1a2b3c4d.jsonl`. Mappen og timen er de til den første målingen i batchen (UTC). Halen er åtte heksadesimale sifre av batchens egen hash. Den samme batchen sendt to ganger er den samme nøkkelen og erstatter seg selv. Innhentingen etter et brudd overlapper det som gikk ut live. En batch som bare overlapper, er et annet objekt, så strømmen er minst én gang, som Kafka-typens. `deviceId`, `tag` og `ts` navngir en duplikat. Mappene `dt=` og `hh=` er det Athena og Spark leser som partisjoner.
 
-En feil nøkkel er målet nede. Det er også en feil hemmelighet, en feil region og en bucket som ikke finnes. Statusen viser det S3 sa. Det er ingen Amazon-SDK i HotLoop. HotLoop signerer forespørslene selv med Signature Version 4. Testen holder signereren opp mot Amazons egne gjennomregnede eksempler.
+En feil nøkkel er målet nede. Det samme er en feil hemmelighet, en feil region og en bucket som ikke finnes. Statusen sier hva S3 sa. Ingen Amazon-SDK er i HotLoop. HotLoop signerer forespørslene med Signature Version 4 selv, og testen holder signereren til Amazons egne gjennomgåtte eksempler.
 
-**Verifisert:** hele målets kontrakt (avbrudd, omstart, hengende lager, oppbevaring), avvisningene av innlogging og region, og hvert objekt lest tilbake. Beviset er Garage 2.4.1. Signereren kontrolleres mot to eksempler fra Amazons dokumentasjon. **Neste:** den samme kontrakten kjørt mot selve Amazon S3.
+**Verifisert:** hele målkontrakten, innloggings- og regionavvisningene, og hvert objekt lest tilbake, mot Garage 2.4.1. Kontrakten dekker brudd, omstart, hengende lager og oppbevaring. Signereren ble sjekket mot to eksempler fra Amazons dokumentasjon. **Neste:** den samme kontrakten kjørt mot Amazon S3 selv.
 
 HotLoop snakker Kafka-API-et gjennom [franz-go](https://github.com/twmb/franz-go) (BSD-3-Clause), med Kerberos-pakken på [gokrb5](https://github.com/jcmturner/gokrb5) (permissivt lisensiert) og golang.org/x/oauth2 (BSD-3-Clause) for OAuth-tokenet, alt kreditert i `NOTICE`. Det la omtrent 5 MiB til binærfilen.
 
